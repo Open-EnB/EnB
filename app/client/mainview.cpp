@@ -21,7 +21,7 @@
 #include <stdio.h>
 bool Unknown_C404F8;			// NAME 1: neutral (D10): the client's 0xC404F8, 0x514480 copies 'Doppler_Enabled' to it (its home file is unknown)
 #include "enbscene.h"	// the +0x10C scene (0x75ECF0, 0xF4 bytes)
-class StarmapInterface { public: StarmapPIPClass *Unknown_7C8DB0(bool on); };  // NAME 5: thunk order A, binary.md 5.11; ui_starmap.h's, as far as 0x512A00 calls it (the PDA's +0xA8 object)
+class StarmapInterface { public: StarmapPIPClass *Get_Starmap_PIP(bool on); };  // NAME 5: thunk order A, binary.md 5.11; ui_starmap.h's, as far as 0x512A00 calls it (the PDA's +0xA8 object)
 #include "..\shared\auth_product.h"
 
 
@@ -182,9 +182,9 @@ MainViewClass::~MainViewClass()
 }
 
 // 0x50BA60: Init (exact: Get_Client() for the orbitals and the stars; its inline layer gives the lights' and stars' assignment order)
-void MainViewClass::Unknown_04()
+void MainViewClass::Init()
 {
-	UIViewClass::Unknown_04();
+	UIViewClass::Init();
 	Unknown1C->Set_Fog_Enable(false);
 	Unknown110 = new SimpleSceneClass;
 	Unknown114 = new SimpleSceneClass;
@@ -224,7 +224,7 @@ void MainViewClass::Unknown_04()
 	Unknown_514480();
 	GraphicsChanged = true;
 	DefaultChanged = true;
-	Unknown_5146D0();
+	Update_Settings();
 }
 
 // 0x50C2F0: Shutdown (slot +0x10), Init's counterpart: the lights off the +0x120 scene, the dazzle handler and layer, the
@@ -300,14 +300,14 @@ void MainViewClass::Shutdown()
 
 // 0x50C690: slot +0x08: settings.ini and the interface objects (made, on through +0x54 / +0x58, given to 0x6B4940)
 // (the layers take the base's +0x20 through RefCountPtr::Peek: LD4)
-void MainViewClass::Unknown_08()
+void MainViewClass::Init_Interface()
 {
 	INIClass settings_ini;
 	settings_ini.Load("settings.ini");
 	G_ASSERT(settings_ini.Is_Loaded());
 	FrameInterfaceClass *object = new FrameInterfaceClass(this, Unknown24);
 	object->Unknown_54();
-	object->Unknown_58();
+	object->Activate();
 	Unknown_6B4940(object);
 	REF_PTR_RELEASE(object);
 	Cpit = new CockpitInterface(this, LayerClass(Unknown1C, Unknown20.Peek()));
@@ -324,11 +324,11 @@ void MainViewClass::Unknown_08()
 	Unknown1E4->Unknown_7C(this, 0);
 	Unknown1DC = new BackInterfaceClass(this, Unknown110);
 	Unknown1DC->Unknown_54();
-	Unknown1DC->Unknown_58();
+	Unknown1DC->Activate();
 	Unknown_6B4940(Unknown1DC);
 	Unknown138 = new DebrisInterfaceClass(this, Scene, settings_ini);
 	Unknown138->Unknown_54();
-	Unknown138->Unknown_58();
+	Unknown138->Activate();
 	Unknown_6B4940(Unknown138);
 }
 
@@ -448,8 +448,8 @@ void MainViewClass::Unknown_50CCF0(float *znear, float *zfar)
 	FAIL_IF(!zfar) {return;}
 	float v = tan(Camera->Get_Vertical_FOV() * 0.5f);
 	float h = tan(Camera->Get_Horizontal_FOV() * 0.5f);
-	*znear = (1.0f / WWMath::Sqrt(h * h + v * v + 1.0f)) * Orbitals->Unknown50;
-	*zfar = Orbitals->Get_Unknown54();
+	float scale = 1.0f / WWMath::Sqrt(h * h + v * v + 1.0f); *znear = scale * Orbitals->Get_Unknown50();
+	float far_value = Orbitals->Unknown54; *zfar = far_value;
 }
 
 void MainViewClass::Unknown_50CE00(float znear, float zfar)
@@ -532,7 +532,7 @@ void MainViewClass::Unknown_50D310(float znear, float zfar)
 	Camera->Set_Depth_Range(zmin, zmax);
 }
 
-void MainViewClass::Unknown_50D430(float znear, float zfar)
+void MainViewClass::Render_Dazzles(float znear, float zfar)
 {
 	float old_near, old_far;
 	Camera->Get_Clip_Planes(old_near, old_far);
@@ -611,7 +611,7 @@ WW3DErrorType MainViewClass::Render_Initializing()
 
 
 
-// NOT EXACT: similarity 0.84 (the inlined 0x50CCF0 stores zfar first in the client; scheduling); attempts.csv 0x50DB20
+
 WW3DErrorType MainViewClass::Render_Gas_Giant_Mode(float znear, float zfar)
 {
 	WWPROFILE("MainView::Render_Gas_Giant_Mode");
@@ -638,18 +638,18 @@ WW3DErrorType MainViewClass::Render_Gas_Giant_Mode(float znear, float zfar)
 	Unknown_50CE00(near2, far2);
 	Unknown_50D060();
 	Unknown_50D310(znear, zfar);
-	Unknown_50D430(near2, far2);
+	Render_Dazzles(near2, far2);
 	Unknown_50D520();
 	WW3D::End_Render(true);
 	return(WW3D_ERROR_OK);
 }
 
-// NOT EXACT: masked residue 64 (the Unknown10FA-set branch first gives the client's 0x50D1E0 / 0x50E6A0 inlining; left: the inlined 0x50CCF0 copies Unknown54 by an early integer mov, scheduling); attempts.csv 0x50E090
+
 WW3DErrorType MainViewClass::Render_Space_Mode(float znear, float zfar)
 {
 	WWPROFILE("MainView::Render_Space_Mode");
 	Update(Camera, false);
-	WW3DErrorType error = WW3D::Begin_Render(Client->Unknown10FA, true);
+	WW3DErrorType error = WW3D::Begin_Render(Get_Client()->Unknown10FA, true);
 	if (error != WW3D_ERROR_OK) {
 		return(error);
 	}
@@ -668,7 +668,7 @@ WW3DErrorType MainViewClass::Render_Space_Mode(float znear, float zfar)
 	float budget = (float)PolyBudget - cost;
 	if (budget <= 0.0f) budget = 0.0f;
 	PredictiveLODOptimizerClass::Optimize_LODs(budget);
-	if (Client->Unknown10FA) {
+	if (Get_Client()->Unknown10FA) {
 		Unknown_50D1E0();
 		Unknown_50CE00(near2, far2);
 		Unknown_50D060();
@@ -678,13 +678,13 @@ WW3DErrorType MainViewClass::Render_Space_Mode(float znear, float zfar)
 		Unknown_50CE00(near2, far2);
 	}
 	Unknown_50D310(znear, zfar);
-	Unknown_50D430(near2, far2);
+	Render_Dazzles(near2, far2);
 	Unknown_50D520();
 	WW3D::End_Render(true);
 	return(WW3D_ERROR_OK);
 }
 
-// NOT EXACT: functional from the pseudocode, masked residue 35 (the Unknown10FA-set branch first: VC6 spends the inline budget there as the client); attempts.csv 0x50E6E0
+
 WW3DErrorType MainViewClass::Render_Planet_Mode(float znear, float zfar)
 {
 	WWPROFILE("MainView::Render_Planet_Mode");
@@ -694,7 +694,7 @@ WW3DErrorType MainViewClass::Render_Planet_Mode(float znear, float zfar)
 		under = Land->Has_Sea() && Land->Get_Sea_Level() > position.Z;
 		Update(Camera, under);
 	}
-	WW3DErrorType error = WW3D::Begin_Render(!Client->Unknown10FA, true);
+	WW3DErrorType error = WW3D::Begin_Render(!Get_Client()->Unknown10FA, true);
 	if (error != WW3D_ERROR_OK) {
 		return(error);
 	}
@@ -713,7 +713,7 @@ WW3DErrorType MainViewClass::Render_Planet_Mode(float znear, float zfar)
 	float budget = (float)LandPolyBudget - cost;
 	if (budget <= 0.0f) budget = 0.0f;
 	PredictiveLODOptimizerClass::Optimize_LODs(budget);
-	if (Client->Unknown10FA) {
+	if (Get_Client()->Unknown10FA) {
 		if (!under) {
 			Unknown_50D060();
 			Unknown_50D1E0();
@@ -728,7 +728,7 @@ WW3DErrorType MainViewClass::Render_Planet_Mode(float znear, float zfar)
 		}
 	}
 	Unknown_50D310(znear, zfar);
-	Unknown_50D430(near2, far2);
+	Render_Dazzles(near2, far2);
 	Unknown_50D520();
 	WW3D::End_Render(true);
 	return(WW3D_ERROR_OK);
@@ -1224,7 +1224,7 @@ void MainViewClass::Unknown_510420()
 #include "..\..\ww3d2\dx8fvf.h"
 #include "..\..\ww3d2\vertmaterial.h"
 #include "..\..\ww3d2\shader.h"
-// NOT EXACT: frame (0x510D40, 0 masked / 18 raw rows, score 1.00, frame 0x214 = client; DynamicIBAccessClass sits at -0x160 above the 7 Get_Transform spill slots vs client -0x17c below them; attempts.csv)
+// 0x510D40: one corner local set per vertex gives the client's frame (four Vector3 temporaries took slots at the top of it; C1, run 2026-11-28-night)
 // 0x510D40, the sea's tint over the whole screen in the colour arg (0x50CF70 passes +0x16C), no texture
 void MainViewClass::Unknown_510D40(Vector3 &arg)
 {
@@ -1248,16 +1248,21 @@ void MainViewClass::Unknown_510D40(Vector3 &arg)
 		DynamicVBAccessClass::WriteLockClass lock(&vbaccess);
 		unsigned char *vb = (unsigned char *)lock.Get_Formatted_Vertex_Array();
 		const FVFInfoClass &fvf = vbaccess.FVF_Info();
-		*(Vector3 *)(vb + fvf.Get_Location_Offset()) = Vector3(1.0f, 1.0f, 1.0f);
+		Vector3 corner;
+		corner.Set(1.0f, 1.0f, 1.0f);
+		*(Vector3 *)(vb + fvf.Get_Location_Offset()) = corner;
 		*(unsigned *)(vb + fvf.Get_Diffuse_Offset()) = color;
 		vb += fvf.Get_FVF_Size();
-		*(Vector3 *)(vb + fvf.Get_Location_Offset()) = Vector3(1.0f, -1.0f, 1.0f);
+		corner.Set(1.0f, -1.0f, 1.0f);
+		*(Vector3 *)(vb + fvf.Get_Location_Offset()) = corner;
 		*(unsigned *)(vb + fvf.Get_Diffuse_Offset()) = color;
 		vb += fvf.Get_FVF_Size();
-		*(Vector3 *)(vb + fvf.Get_Location_Offset()) = Vector3(-1.0f, -1.0f, 1.0f);
+		corner.Set(-1.0f, -1.0f, 1.0f);
+		*(Vector3 *)(vb + fvf.Get_Location_Offset()) = corner;
 		*(unsigned *)(vb + fvf.Get_Diffuse_Offset()) = color;
 		vb += fvf.Get_FVF_Size();
-		*(Vector3 *)(vb + fvf.Get_Location_Offset()) = Vector3(-1.0f, 1.0f, 1.0f);
+		corner.Set(-1.0f, 1.0f, 1.0f);
+		*(Vector3 *)(vb + fvf.Get_Location_Offset()) = corner;
 		*(unsigned *)(vb + fvf.Get_Diffuse_Offset()) = color;
 	}
 	DynamicIBAccessClass ibaccess(BUFFER_TYPE_DYNAMIC_DX8, 2 * 3);
@@ -1382,12 +1387,7 @@ void MainViewClass::Unknown_510D40(Vector3 &arg)
 
 
 
-
-
-
-
-
-
+template<class C> inline C *Unknown_Find_Field_Layer(DeltaContainer *root, const AuxDataName &name) { return(Unknown_Find_Field<C>(root, name)); }  // NAME 1: neutral (D10): 0x512400's set lookup layer (the client calls Unknown_Find_Field out of line there, the other four through Unknown_Find_Set_Field)
 
 
 
@@ -1405,7 +1405,7 @@ void MainViewClass::Set_Camera(CameraClass *camera)
 }
 
 
-// NOT EXACT: masked residue 29, the client's call string (all five finds through Unknown_Find_Set_Field, Find_Field out of line as the client's 0x514B60 / 0x514BD0: its `t && t->Unknown70` tests; Get_Game_ID and DeltaString::Get with seven dead ChatPanel.Peek() reads at the end (D272) cut the string constructors' and the first operator='s assigns as the client); left: the set's extra != 0 test, one AuxDataName slot too many (frame 0x13C / 0x108); attempts.csv 0x512400
+// 0x512400 (exact: the names in blocks give the client's slots, set and threat sharing esp+0x48; the set through one inline layer over Unknown_Find_Field, out of line with no Unknown70 != 0 test as the client; Find_Object through the client local and the no-target scanner through a local (the client's registers); nine dead ChatPanel.Peek() at the end spend the budget as the client, D272)
 void MainViewClass::Unknown_512400()
 {
 	if (!Cpit || !Cpit->Scan) return;
@@ -1418,8 +1418,8 @@ void MainViewClass::Unknown_512400()
 	AuxDataName target_name("TargetGameID");
 	DeltaTemplateClass<int> *target = Unknown_Find_Set_Field<DeltaTemplateClass<int> >((DeltaContainer *)avatar->AuxData, target_name);
 	if (!target) return;
-	AuxDataName set_name("TargetGameID");
-	DeltaTemplateClass<int> *set = Unknown_Find_Set_Field<DeltaTemplateClass<int> >((DeltaContainer *)avatar->AuxData, set_name);
+	{AuxDataName set_name("TargetGameID");
+	DeltaTemplateClass<int> *set = Unknown_Find_Field_Layer<DeltaTemplateClass<int> >((DeltaContainer *)avatar->AuxData, set_name);
 	if (set && set->Unknown70 > 1 && Client) {
 		TargetSelectClass *targeting = Client->Targeting;
 		if (targeting) {
@@ -1427,14 +1427,14 @@ void MainViewClass::Unknown_512400()
 		} else {
 			G_ASSERT(targeting);
 		}
-	}
+	}}
 	if (current_id == (unsigned)target->Value) return;
-	AuxDataName threat_name("TargetThreat");
-	DeltaString *threat_data_assessment = Unknown_Find_Set_Field<DeltaString>((DeltaContainer *)avatar->AuxData, threat_name);
-	AuxDataName sound_name("TargetThreatSound");
-	DeltaString *threat_data_sound = Unknown_Find_Set_Field<DeltaString>((DeltaContainer *)avatar->AuxData, sound_name);
-	AuxDataName level_name("TargetThreatLevel");
-	DeltaTemplateClass<int> *threat_mob_level = Unknown_Find_Set_Field<DeltaTemplateClass<int> >((DeltaContainer *)avatar->AuxData, level_name);
+	DeltaString *threat_data_assessment; {AuxDataName threat_name("TargetThreat");
+	threat_data_assessment = Unknown_Find_Set_Field<DeltaString>((DeltaContainer *)avatar->AuxData, threat_name);}
+	DeltaString *threat_data_sound; {AuxDataName sound_name("TargetThreatSound");
+	threat_data_sound = Unknown_Find_Set_Field<DeltaString>((DeltaContainer *)avatar->AuxData, sound_name);}
+	DeltaTemplateClass<int> *threat_mob_level; {AuxDataName level_name("TargetThreatLevel");
+	threat_mob_level = Unknown_Find_Set_Field<DeltaTemplateClass<int> >((DeltaContainer *)avatar->AuxData, level_name);}
 
 
 
@@ -1450,11 +1450,11 @@ void MainViewClass::Unknown_512400()
 	if (threat_data_assessment) assessment = threat_data_assessment->Get();
 	if (threat_data_sound) sound = threat_data_sound->Get();
 	if (threat_mob_level) level = threat_mob_level->Value;
-	ClientObjectClass *co = Client->Find_Object(target->Value);
+	ClientObjectClass *co = client->Find_Object(target->Value);
 	if (!co) {
 		client->ChatPanel->Unknown_563910(0, false);
 		if (Radar) Radar->Unknown_7BD6E0(NULL);
-		if (Cpit) Cpit->Scan->Unknown_60E540(NULL, assessment, sound, -1);
+		if (Cpit) { ScannerInterface *scan = Cpit->Scan; scan->Unknown_60E540(NULL, assessment, sound, -1); }
 		return;
 	}
 	if (co != Unknown_5C() && client->ChatPanel.Peek()) {
@@ -1465,7 +1465,7 @@ void MainViewClass::Unknown_512400()
 		}
 	}
 	if (Radar) Radar->Unknown_7BD6E0(co);
-	if (Cpit) Cpit->Scan->Unknown_60E540(co, assessment, sound, level); client->ChatPanel.Peek(); client->ChatPanel.Peek(); client->ChatPanel.Peek(); client->ChatPanel.Peek(); client->ChatPanel.Peek(); client->ChatPanel.Peek(); client->ChatPanel.Peek();
+	if (Cpit) Cpit->Scan->Unknown_60E540(co, assessment, sound, level); client->ChatPanel.Peek(); client->ChatPanel.Peek(); client->ChatPanel.Peek(); client->ChatPanel.Peek(); client->ChatPanel.Peek(); client->ChatPanel.Peek(); client->ChatPanel.Peek(); client->ChatPanel.Peek(); client->ChatPanel.Peek();
 }
 
 
@@ -1597,10 +1597,10 @@ void MainViewClass::Unknown_512400()
 
 
 
-void MainViewClass::Unknown_14()
+void MainViewClass::Process()
 {
 	Unknown_512400();
-	UIViewClass::Unknown_14();
+	UIViewClass::Process();
 	CameraEffects->Unknown_34();
 }
 
@@ -1611,7 +1611,7 @@ void MainViewClass::Unknown_512A00()
 	SpaceClientClass *sclient = (SpaceClientClass *)Client->As_Space_Client();
 	PDAInterface *pda = sclient->PDAWindow;
 	LocalInterfaceSort sort(this, 0);
-	Radar->Unknown_7BCA70(Unknown84, ((StarmapInterface *)pda->UnknownA8)->Unknown_7C8DB0(true), Create_Peek((SceneClass *)Unknown_64()));
+	Radar->Unknown_7BCA70(Unknown84, ((StarmapInterface *)pda->UnknownA8)->Get_Starmap_PIP(true), Create_Peek((SceneClass *)Unknown_64()));
 }
 
 
@@ -1825,7 +1825,7 @@ ClientObjectClass *MainViewClass::Unknown_60(float x, float y, bool skip_avatar,
 				dir *= oolen_o;
 				float cos;
 				if (dist2 <= far2 && (cos = Vector3::Dot_Product(ray, dir)) >= 0.7071067811865) {
-					float radius = object->Unknown_30();
+					float radius = object->Get_Radius();
 					double size = sqrt(dist2 - radius * radius) * oolen_o;
 					if (size > 0.9999880590209) break;
 					float limit = (size < 0.9961946980917) ? size : 0.9961946980917;
@@ -1845,7 +1845,7 @@ ClientObjectClass *MainViewClass::Unknown_60(float x, float y, bool skip_avatar,
 				oolen_g = WWMath::Inv_Sqrt(dist2);
 				dir *= oolen_g;
 				float cos;
-				if (dist2 <= far2 && (cos = Vector3::Dot_Product(dir, ray)) >= 0.9961946980917 && object->Unknown_30() * oolen_g >= 0.004886902454025) {
+				if (dist2 <= far2 && (cos = Vector3::Dot_Product(dir, ray)) >= 0.9961946980917 && object->Get_Radius() * oolen_g >= 0.004886902454025) {
 					PickInfoStruct &info = Info[InfoCount];
 					info.Dir = dir; info.Dist2 = dist2; info.Cos = cos; info.CosSize = -1.0f; info.Object = object; info.Occluder = false;
 					if (++InfoCount == 64) goto sort;
@@ -2152,7 +2152,7 @@ void MainViewClass::Unknown_514010(int oldmode, int newmode)
 		bool on = Unknown138->Active;
 		if (on) Unknown138->Unknown_5C();
 		Scene->Remove_All_Render_Objects();
-		if (on) Unknown138->Unknown_58();
+		if (on) Unknown138->Activate();
 	}
 	Client->Unknown_7511A0();
 	if (oldmode == newmode) return;
@@ -2171,11 +2171,11 @@ void MainViewClass::Unknown_514010(int oldmode, int newmode)
 	switch (newmode) {
 		case 0:
 		case 5:
-			Cpit->Unknown_58();
-			Unknown138->Unknown_58();
+			Cpit->Activate();
+			Unknown138->Activate();
 			break;
 		case 1:
-			Cpit->Unknown_58();
+			Cpit->Activate();
 			Unknown138->Unknown_5C();
 			if (Land) Scene->Add_Render_Object(Land);
 			break;
@@ -2189,9 +2189,9 @@ void MainViewClass::Unknown_514010(int oldmode, int newmode)
 
 void MainViewClass::Unknown_5141A0()
 {
-	Cpit->Unknown_58();
-	((ViewUnknown34Class *)Unknown1D4)->Unknown_58();
-	((ViewUnknown34Class *)Group)->Unknown_58();
+	Cpit->Activate();
+	((ViewUnknown34Class *)Unknown1D4)->Activate();
+	((ViewUnknown34Class *)Group)->Activate();
 }
 
 void MainViewClass::Unknown_5141E0()
@@ -2322,13 +2322,13 @@ void MainViewClass::Unknown_5146A0()
 	Unknown_514480();
 	GraphicsChanged = true;
 	DefaultChanged = true;
-	Unknown_5146D0();
+	Update_Settings();
 }
 
 // 0x5146D0
 // 0x5146D0: with 'Graphics_Default' the client's own options and a gamma of 1.2, else the Graphics_* sliders (percent)
 // scaled to the budgets; each clamped, then WW3D's gamma and texture reduction when either changed
-void MainViewClass::Unknown_5146D0()
+void MainViewClass::Update_Settings()
 {
 	bool defaults = false;
 	bool sliders = false;

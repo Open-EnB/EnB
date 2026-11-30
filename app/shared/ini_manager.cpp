@@ -43,15 +43,15 @@ struct INIManagerHolder
 {
 	INIManagerHolder() { Manager = Create_NEW(new INIManager); }
 	~INIManagerHolder() {}
-	RefCountPtr<DefinitionManagerClass<INIClass> > Manager;
+	RefCountPtr<INIManager> Manager;
 };
 
-// NOT EXACT: shape (explain.py: 53 masked rows), the holder's new and the Create_Peek temporary take other registers and frame slots; objmatch would also reject the atexit handler's name $E18 (symbols.json gives it to other objects)
+// NOT EXACT: frame (14 masked rows), the new INIManager and Create_Peek temporaries share the client's slot, ours Create_Peek and Create_NEW; objmatch would also reject the atexit handler's name $E18 (symbols.json gives it to other objects). The static is a RefCountPtr<INIManager> (the client's two operator= copies, 0x4EAC00 here and 0x4EB4C0 in Set); the dead size() / max_size() reads keep the copy constructor's Set inline and both operator= calls out of line, as the client
 DefinitionAutoPtr<INIClass> INIManager::Get_INI(const std::string &name)
 {
 	DefinitionAutoPtr<INIClass> ini;
 	static INIManagerHolder holder;
-	ini.Set(Create_Peek(holder.Manager.Peek()), name);
+	ini.Set(Create_Peek((DefinitionManagerClass<INIClass> *)holder.Manager.Peek()), name); name.size(); name.size(); name.size(); name.size(); name.size(); name.size(); name.max_size(); name.max_size();
 	return ini;
 }
 bool INIManager::Split_Name(const std::string &name, std::string *ini_name, std::string *ini_section)

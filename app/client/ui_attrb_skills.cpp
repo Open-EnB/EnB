@@ -238,7 +238,7 @@ void AttributeSkillsInterface::Unknown_54ACE0()
 			UnknownC4.push_back(gadget);
 		}
 		if (active) {
-			UISkillsClass::Unknown_58();
+			UISkillsClass::Activate();
 		}
 	}
 }
@@ -417,23 +417,23 @@ void AttributeSkillsInterface::Unknown_54AB20()
 
 #include "local_interface_sort.h"
 // 0x54A200
-// NOT EXACT: register (similarity 0.71: the inlined 0x54B370 keeps the count in ecx and the gadget in edx, the client the reverse; 0x54B140 inlines it as the client does)
-void AttributeSkillsInterface::Unknown_58()
+// NOT EXACT: shape (0x54B370's gadget as a reference to *it gives the client's edx count / ecx gadget, but keeps current - 4 where the client reads [eax - 4])
+void AttributeSkillsInterface::Activate()
 {
 	if (!Active) {
 		InterfaceSortScopeClass sort(this);
-		UISkillsClass::Unknown_58();
+		UISkillsClass::Activate();
 		if (!Unknown_62D710()->Unknown_6A7990()) {
 			Unknown_62D710()->Unknown_6A7860();
 		}
 		UnknownEC = -1;
 		UnknownF0 = 5;
 		UnknownE4 = false;
-		UnknownDC->Unknown_40(true);
-		UnknownE0->Unknown_40(false);
-		UnknownD4->Unknown_40(false);
-		UnknownD8->Unknown_40(true);
-		UnknownC0->Unknown_58();
+		UnknownDC->Enable(true);
+		UnknownE0->Enable(false);
+		UnknownD4->Enable(false);
+		UnknownD8->Enable(true);
+		UnknownC0->Activate();
 		Unknown_54B370();
 		Unknown_54A900();
 		Unknown_54A640(true);
@@ -449,7 +449,7 @@ void AttributeSkillsInterface::Unknown_58()
 
 
 // 0x54A480
-bool AttributeSkillsInterface::Unknown_68(int key)
+bool AttributeSkillsInterface::Process_Input(int key)
 {
 	switch (key) {
 		case 5000:
@@ -476,7 +476,7 @@ bool AttributeSkillsInterface::Unknown_68(int key)
 				return(true);
 			}
 	}
-	return(UISkillsClass::Unknown_68(key));
+	return(UISkillsClass::Process_Input(key));
 }
 
 #pragma auto_inline(off)		// (the destructor calls it out of line: VC6 would inline it)
@@ -520,29 +520,29 @@ void AttributeSkillsInterface::Unknown_54B140()
 		if (UnknownF0 == 5) {
 			common = true;
 		} else if (UnknownF0 == 9) {
-			UnknownC0->Unknown_58();
+			UnknownC0->Activate();
 			slider = true;
 		}
 	}
 	if (slider) {
 			if (UnknownE4) {
-				UnknownD4->Unknown_A4(Slider_Value(UnknownD8), false);
+				UnknownD4->Set_Value(Slider_Value(UnknownD8), false);
 			} else {
-				UnknownD8->Unknown_A4(Slider_Value(UnknownD4), false);
+				UnknownD8->Set_Value(Slider_Value(UnknownD4), false);
 			}
-			UnknownDC->Unknown_40(false);
-			UnknownE0->Unknown_40(false);
-			UnknownD4->Unknown_40(false);
-			UnknownD8->Unknown_40(false);
+			UnknownDC->Enable(false);
+			UnknownE0->Enable(false);
+			UnknownD4->Enable(false);
+			UnknownD8->Enable(false);
 		Unknown_54A900();
 		return;
 	}
 	if (common) {
 			Unknown_54B370();
-			UnknownDC->Unknown_40(!UnknownE4);
-			UnknownE0->Unknown_40(UnknownE4);
-			UnknownD4->Unknown_40(UnknownE4);
-			UnknownD8->Unknown_40(!UnknownE4);
+			UnknownDC->Enable(!UnknownE4);
+			UnknownE0->Enable(UnknownE4);
+			UnknownD4->Enable(UnknownE4);
+			UnknownD8->Enable(!UnknownE4);
 	}
 	Unknown_54A900();
 }
@@ -573,7 +573,7 @@ void AttributeSkillsInterface::Unknown_54B370()
 	UnknownF8 = 0;
 	int count = UnknownF0;
 	for (std::vector<AttributeSkillsGadget *>::reverse_iterator it = UnknownC4.rbegin(); it != UnknownC4.rend(); it++) {
-		AttributeSkillsGadget *gadget = *it;
+		AttributeSkillsGadget *&gadget = *it;
 		FAIL_IF(!gadget) return;
 		if (gadget->Unknown110) {
 			count--;

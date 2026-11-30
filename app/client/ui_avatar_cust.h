@@ -38,7 +38,7 @@ public:
 	void Unknown_551320(FlashingGadgetEvent *event, GadgetClass *gadget);	// 0x551320 (FAIL_IFs '!event', '!gadget': the FlashingGadgetEvent handler)  // NAME 2 [event, gadget]: the FAIL_IFs'
 	virtual void Unknown_54();							// +0x54 0x54BD30 (InterfaceClass's: Init calls it after construction)
 	virtual void Unknown_60();							// +0x60 0x54CAE0 (every frame)
-	virtual bool Unknown_68(int key);					// +0x68 0x54CBC0 (the events: the gadgets' ids)  // NAME 1 [key]: InterfaceClass's
+	virtual bool Process_Input(int key);					// +0x68 0x54CBC0 (the events: the gadgets' ids)  // NAME 1 [key]: InterfaceClass's  // NAME 3: override of the NAME 5 virtual
 	void Set_Unknown30C(float u, float v) { Unknown30C.X = u; Unknown30C.Y = v; }	// NAME 1: neutral (D10): inline (0x54F390 computes v first)  // NAME 1 [u, v]: neutral
 	void Unknown_54F390(int arg);						// 0x54F390 (0x54CAE0 in mode 1: 1; the head pull dragged: its point +0x30C)  // NAME 1 [arg]: neutral
 	void Unknown_54FAA0();								// 0x54FAA0 (0x54CAE0: the colour pull dragged, the part's colour from the palette)

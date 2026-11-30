@@ -27,12 +27,12 @@ public:
 	protected: virtual ~GadgetSlider();							// +0x00 0x66E1D0 (deleting 0x66E1A0)  // NAME 5: thunk order confirmed, binary.md 5.11
 	public: virtual RenderObjClass *Unknown_24(Vector3 *position, float *frame, bool indicator);	// +0x24 0x66F8E0
 	virtual bool Unknown_2C(KernelEventClass *event, float x, float y, unsigned int mask);	// +0x2C 0x66F330
-	virtual bool Unknown_30(float x, float y);			// +0x30 0x66EF00
-	virtual void Unknown_40(bool on);					// +0x40 0x66EDE0
+	virtual bool Is_Over(float x, float y);			// +0x30 0x66EF00  // NAME 5: thunk order confirmed, binary.md 5.11
+	virtual void Enable(bool on);					// +0x40 0x66EDE0  // NAME 5: thunk order confirmed, binary.md 5.11
 	virtual void Unknown_74();							// +0x74 0x66F850
 	virtual void Unknown_78();							// +0x78 0x66F8A0
 	virtual void Unknown_8C(bool on);					// +0x8C 0x66EE20
-	virtual void Unknown_A4(float val, bool arg2);		// +0xA4 0x66FC70
+	virtual void Set_Value(float val, bool arg2);		// +0xA4 0x66FC70  // NAME 5: thunk order probable, binary.md 5.11
 
 	void Unknown_66E3A0();								// 0x66E3A0
 	void Unknown_66E460(const RefCountPtr<RenderObjClass> &object, bool is_horizontal, int bone_idx);	// 0x66E460

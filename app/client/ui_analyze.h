@@ -29,10 +29,10 @@ public:
 	UIAnalyzeClass(StarbaseViewClass *view, const LayerClass &layer);	// 0x5435D0 (0x11C bytes: sbaseview.cpp's 0x69F8F0 case 6)  // NAME 1 [view, layer]: as ui_manu.cpp's
 	virtual ~UIAnalyzeClass();							// 0x5437C0 (G_ASSERT 'State == UI_CLOSED', l.116; deleting 0x543790)
 	virtual void Unknown_54();							// 0x5439F0 (the buttons, the three sub-windows, the icons)
-	virtual void Unknown_58();							// 0x544090
+	virtual void Activate();							// 0x544090  // NAME 3: override of the NAME 5 virtual
 	virtual void Unknown_5C();							// 0x544270
 	virtual void Unknown_60();							// 0x5443F0 (the result shown when the attempt ends)
-	virtual bool Unknown_68(int key);					// 0x544BB0  // NAME 1 [key]: InterfaceClass's
+	virtual bool Process_Input(int key);					// 0x544BB0  // NAME 1 [key]: InterfaceClass's  // NAME 3: override of the NAME 5 virtual
 	virtual void Unknown_7C(UIViewClass *view, bool arg);	// 0x544020 (InterfaceClass's, then the three sub-windows')  // NAME 1 [view, arg]: InterfaceClass's
 	void Unknown_544D80();								// 0x544D80: the cost and probability texts
 	void Unknown_545190();								// 0x545190: the cost and probability texts as they change, the 'Validity' message

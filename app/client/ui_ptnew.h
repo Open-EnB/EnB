@@ -39,10 +39,10 @@ public:
 	UIPTNewClass(UIViewClass *view, LayerClass *layer);	// 0x5DF970  // NAME 1 [view, layer]: as LoginInterface's
 	virtual ~UIPTNewClass();							// 0x5DFBB0 (deleting 0x5DFB80)
 	virtual void Unknown_54();							// 0x5DFDC0 (the slot +0x10, as the base's)
-	virtual void Unknown_58();							// 0x5DFDE0 (opens: the rows' styles and the buttons)
+	virtual void Activate();							// 0x5DFDE0 (opens: the rows' styles and the buttons)  // NAME 3: override of the NAME 5 virtual
 	virtual void Unknown_5C();							// 0x5E0180 (closes)
 	virtual void Unknown_60();							// 0x5E0260 (empty)
-	virtual bool Unknown_68(int key);					// 0x5E0280 (the buttons: 1 the list, 5.. a row)
+	virtual bool Process_Input(int key);					// 0x5E0280 (the buttons: 1 the list, 5.. a row)  // NAME 3: override of the NAME 5 virtual
 	void Unknown_5E03A0(int index);						// 0x5E03A0: an item selected  // NAME 1 [index]: neutral
 	void Unknown_5E0470();								// 0x5E0470: the rows filled from the list
 	void Unknown_Make_Rows();							// (inline in 0x5DFDE0: a row per 'Date_%02d_PT_NEWS' style)  // NAME 1: neutral (D10)

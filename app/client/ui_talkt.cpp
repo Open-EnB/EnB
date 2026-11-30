@@ -242,16 +242,16 @@ void TalkTreeInterface::Unknown_54()
 	Reply = Create_Peek(Unknown_BE67C4->Get_Style(name, InterfaceMesh->Peek_Mesh_Object()));
 	sprintf(name, "NAME_%s", Unknown_B8BBC4[Mode]);
 	NPCName = Create_Peek(Unknown_BE67C4->Get_Style(name, InterfaceMesh->Peek_Mesh_Object()));
-	Unknown_64C7B0(std::string(" "));
+	Set_NPC_Name(std::string(" "));
 	Unknown168 = Create_NEW(new DynamicWindowClass("TALK_TREE_WINDOW", 10));
 	Unknown168->Set_Level(3);
-	Unknown_10();
+	Initialize();
 	Unknown_64D230(2);
 	Unknown_64D230(4);
 }
 
 // 0x64C7B0
-void TalkTreeInterface::Unknown_64C7B0(const std::string &name)
+void TalkTreeInterface::Set_NPC_Name(const std::string &name)
 {
 
 
@@ -269,7 +269,7 @@ void TalkTreeInterface::Unknown_64C7B0(const std::string &name)
 }
 
 // 0x64C800
-void TalkTreeInterface::Unknown_58()
+void TalkTreeInterface::Activate()
 {
 	if (!Active) {
 		InterfaceSortScopeClass sort(this);
@@ -280,7 +280,7 @@ void TalkTreeInterface::Unknown_58()
 			Unknown_64EDC0(true);
 		}
 		Unknown158 = 0;
-		Unknown5BB320Class::Unknown_58();
+		Unknown5BB320Class::Activate();
 	}
 }
 
@@ -332,7 +332,7 @@ void TalkTreeInterface::Unknown_5C()
 		InterfaceMesh->Unknown_5B9930(-1);
 		Unknown_64D230(2);
 		Unknown_64D230(4);
-		Unknown_64C7B0(std::string(" "));
+		Set_NPC_Name(std::string(" "));
 		SpaceClientClass *sclient = Client->As_Space_Client();
 		int id = sclient->Unknown1138; sclient->Send_Packet(&SelectTalkTreePacketClass(id, TALK_TREE_QUIT));
 	}
@@ -356,7 +356,7 @@ void TalkTreeInterface::Unknown_7C(UIViewClass *view, bool arg)
 
 static inline void Clear_Responses(std::vector<TalkTreeResponseStruct> &v) { v.erase(v.begin(), v.end()); }	// NAME 1: neutral (D10): the layer that gives 0x64CC90 the client's out-of-line operator= 0x64F0B0 and _Destroy 0x64F070
 // NOT EXACT: 0x64CC90 (Unknown_90: inline-budget: the client calls the SpeechFile erase's _Split and _Eos and inlines the assign's _Eos, ours the reverse; frame 8 vs the client's 4)
-void TalkTreeInterface::Unknown_90(TalkTreePacketClass *packet)
+void TalkTreeInterface::Process_Packet(TalkTreePacketClass *packet)
 {
 
 
@@ -394,7 +394,7 @@ void TalkTreeInterface::Unknown_90(TalkTreePacketClass *packet)
 
 	FAIL_IF(!packet) return;
 	if (!Active && !ActiveUI) {
-		Unknown_58();
+		Activate();
 	}
 	Clear_Responses(Responses);
 	packet->Swap_Responses(Responses);
@@ -433,7 +433,7 @@ void TalkTreeInterface::Unknown_64D100()
 {
 	PlayerText.erase();
 	for (int lp = 1; lp <= ANSWER_COUNT; lp++) {
-		Buttons[lp]->Unknown_40(false);
+		Buttons[lp]->Enable(false);
 	}
 	Unknown_64DF80(true);
 	if (Unknown174 != -1) {
@@ -470,16 +470,16 @@ void TalkTreeInterface::Unknown_64D230(int action)
 			G_ASSERT(false);
 			return;
 		case 1:
-			Buttons[BTTN_SKILL]->Unknown_40(true);
+			Buttons[BTTN_SKILL]->Enable(true);
 			return;
 		case 2:
-			Buttons[BTTN_SKILL]->Unknown_40(false);
+			Buttons[BTTN_SKILL]->Enable(false);
 			return;
 		case 3:
-			Buttons[BTTN_TRADE]->Unknown_40(true);
+			Buttons[BTTN_TRADE]->Enable(true);
 			return;
 		case 4:
-			Buttons[BTTN_TRADE]->Unknown_40(false);
+			Buttons[BTTN_TRADE]->Enable(false);
 			return;
 		case 5:
 			Unknown_64E430(!Active);
@@ -533,7 +533,7 @@ bool TalkTreeInterface::Unknown_64D3E0()
 }
 
 // 0x64D400; D130: the dead Responses.size() read after the second append is not the client's: it sends that append's _Grow out of line as in the client
-bool TalkTreeInterface::Unknown_68(int event_id)
+bool TalkTreeInterface::Process_Input(int event_id)
 {
 	switch (event_id) {
 		case 6:
@@ -547,7 +547,7 @@ bool TalkTreeInterface::Unknown_68(int event_id)
 				return(true);
 			}
 			SoundLibrary::Play_2D_Sound("fontclick.wav", 2);
-			Buttons[BTTN_MORE]->Unknown_40(false);
+			Buttons[BTTN_MORE]->Enable(false);
 			Unknown_64DB20(false);
 			return(true);
 		case 9:
@@ -651,7 +651,7 @@ void TalkTreeInterface::Unknown_64()
 				ActiveUI = NULL;
 				Unknown_5C();
 			} else {
-				Unknown_58();
+				Activate();
 				ActiveUI = NULL;
 			}
 		}
@@ -719,7 +719,7 @@ void TalkTreeInterface::Unknown_64DB20(bool restart)
 			Unknown150 = true;
 		}
 	}
-	Buttons[BTTN_MORE]->Unknown_40(more);
+	Buttons[BTTN_MORE]->Enable(more);
 	Reply->Set_Hidden(more);
 }
 
@@ -787,10 +787,10 @@ bool TalkTreeInterface::Unknown_64DF80(bool clear)
 			}
 			font->Change_Text(text.c_str(), 0);
 			font->Set_Hidden(false);
-			Buttons[lp + 1]->Unknown_40(true);
+			Buttons[lp + 1]->Enable(true);
 		} else {
 			font->Set_Hidden(true);
-			Buttons[lp + 1]->Unknown_40(false);
+			Buttons[lp + 1]->Enable(false);
 			Unknown16C[lp] = false;
 		}
 	}
@@ -801,7 +801,7 @@ bool TalkTreeInterface::Unknown_64DF80(bool clear)
 void TalkTreeInterface::Unknown_64E370(const RefCountPtr<InterfaceClass> &ui, bool quit)
 {
 	if (!Active) {
-		Unknown_58();
+		Activate();
 	}
 
 

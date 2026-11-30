@@ -1,0 +1,402 @@
+[
+  {
+    "unit": "app/shared/referral.cpp",
+    "old_object_sha256": "b5c5fc0ccf344dd25a832d8f25ca9220c943e5ebe251b941501d986e28305792",
+    "new_object_sha256": "94805c928719840d86d7e2ba57597c3a8fee7dc666cd9e73d0ca11d5c0fca550",
+    "checked": 13,
+    "changes": [],
+    "exact_build_source_path_normalized": false
+  },
+  {
+    "unit": "app/shared/ro_funcs.cpp",
+    "old_object_sha256": "3000b85962841259161cee61753436815fb25c4a8423f89515e7d48b1542b7f5",
+    "new_object_sha256": "b1a17a91a148d2f0ac97de05457de43a26b5a5c511e9f00ee40f09d809735d47",
+    "checked": 23,
+    "changes": [],
+    "exact_build_source_path_normalized": false
+  },
+  {
+    "unit": "app/shared/ro_offset.cpp",
+    "old_object_sha256": "f7067b9043746cd15d4667c3a3c0618d87a52f4ab6d0572a537b95a386b93ec6",
+    "new_object_sha256": "a134a1436d3b0389fc3707a3b93698d481b1f867ba13bb7bc34a145a1550df64",
+    "checked": 68,
+    "changes": [],
+    "exact_build_source_path_normalized": false
+  },
+  {
+    "unit": "app/shared/ro_proxy.cpp",
+    "old_object_sha256": "7a40691c9e7cef81275b7238ce4f5e0af9af65344d19ffcbd2688626eecdabe9",
+    "new_object_sha256": "98fbeb69b21db71e4d2e6bb65845c12571d9d1dfbd9bd1739c58114f1a8eeca8",
+    "checked": 144,
+    "changes": [],
+    "exact_build_source_path_normalized": false
+  },
+  {
+    "unit": "app/shared/robj2texture.cpp",
+    "old_object_sha256": "46c21c874ce2ffa44cce02bfbc30024df326959cb5521482ee6eeb9794d1193d",
+    "new_object_sha256": "4c0663a871b224bacf66192fc5a728ab6e7dc82e1ad8ea890da16567dbf9f0d9",
+    "checked": 6,
+    "changes": [],
+    "exact_build_source_path_normalized": false
+  },
+  {
+    "unit": "app/shared/rs.cpp",
+    "old_object_sha256": "58c90ea5ccd4781650aa87383c038590b0b35c051cae8abb945d7db81cb4624b",
+    "new_object_sha256": "7e97cabc395b94dc8547594f4d2633eb3a6381db9f7ec4a429b269e871c84af6",
+    "checked": 42,
+    "changes": [],
+    "exact_build_source_path_normalized": false
+  },
+  {
+    "unit": "app/shared/rs_eff_p.cpp",
+    "old_object_sha256": "3d3fc2cc2002e0b4484dc2ff9ed521f673f3d16039ddf1db156db827402821af",
+    "new_object_sha256": "0cbe5ed026a2ca5813c9bed5d8ec7df21560490361b31c86c0afc653cb3d01d0",
+    "checked": 33,
+    "changes": [],
+    "exact_build_source_path_normalized": false
+  },
+  {
+    "unit": "app/shared/rs_hanim.cpp",
+    "old_object_sha256": "5bbd455d2206f40d3d2452c803ec7d9e2f127150016f754ddc2ba480ceaf2807",
+    "new_object_sha256": "db8eb1e5017b3ab601a8b984474be550c199d64646baa8bfa9479cc5aa8ad2ff",
+    "checked": 26,
+    "changes": [],
+    "exact_build_source_path_normalized": false
+  },
+  {
+    "unit": "app/shared/rs_list.cpp",
+    "old_object_sha256": "18d822daa42c2b5bf80a98102418c70cb09bc0b246fa332020a07506b274eff8",
+    "new_object_sha256": "cb03ac4ab1ea985309671186ab6aa4356b038d5eef1be912a47e4974827ea07d",
+    "checked": 101,
+    "changes": [],
+    "exact_build_source_path_normalized": false
+  },
+  {
+    "unit": "app/shared/rs_proj_sup.cpp",
+    "old_object_sha256": "d3e60a92a78e70f9fccfe161257bebc6ae2254e098570730024c668b561f62eb",
+    "new_object_sha256": "5cf006b2711a858eea85f40f628df8fba83e79310d14b7105403020d652b77c2",
+    "checked": 31,
+    "changes": [],
+    "exact_build_source_path_normalized": false
+  },
+  {
+    "unit": "app/shared/rs_robj.cpp",
+    "old_object_sha256": "5f145dd905ccd6504a418355b2c726ee98c43b355ee8ce29de4c9dd8eb0761a2",
+    "new_object_sha256": "0ba18d4a09b5fb7a1005f8259a376c240c7c3ac812d65e769b3bf0a99097f81f",
+    "checked": 27,
+    "changes": [],
+    "exact_build_source_path_normalized": false
+  },
+  {
+    "unit": "app/shared/rs_sound.cpp",
+    "old_object_sha256": "ea1c7dc8b70cbde21709df631b3e11cfefd408ef948038add95e1e8c244cf7ac",
+    "new_object_sha256": "a52a8842feebd9b6b04cc1ef0adbffd435f43165b8667ecb6c1d05e57eb18493",
+    "checked": 33,
+    "changes": [],
+    "exact_build_source_path_normalized": false
+  },
+  {
+    "unit": "app/shared/rs_track.cpp",
+    "old_object_sha256": "ecbebaac5158a0567eeb26f5086d50f5c26af0cb80b89cce25340111aaeba2aa",
+    "new_object_sha256": "c956903b7a8d85614253d27aa6559d201a1c98e2f04cdf6a85c0493a00bf2632",
+    "checked": 191,
+    "changes": [],
+    "exact_build_source_path_normalized": false
+  },
+  {
+    "unit": "app/shared/safe_ptr.cpp",
+    "old_object_sha256": "802143cd56eebeca86847f9b59f0174c5d10fd4cf4595f0a251eb852bf187265",
+    "new_object_sha256": "88e8d60a9fafb5625a7a4c4aa244f87b7a2f19f8a4d3ae5a5ed2136a410131f5",
+    "checked": 5,
+    "changes": [],
+    "exact_build_source_path_normalized": false
+  },
+  {
+    "unit": "app/shared/segline_create.cpp",
+    "old_object_sha256": "2b833ba3dc4b56809d6abdd5fa4464631d3a2b20ce1d71ae633270fe1d6bd797",
+    "new_object_sha256": "0009fb3e2e6b5ad73ac2387714bba59b72884d5e11d7bd436081e8d1eb0ddaac",
+    "checked": 15,
+    "changes": [],
+    "exact_build_source_path_normalized": false
+  },
+  {
+    "unit": "app/shared/selector.cpp",
+    "old_object_sha256": "50ffdd8cdcb3ff7d8e0c0adac3a41e4452c820287058e267c07111c8dbcf9b5f",
+    "new_object_sha256": "d870c5f84966cb645cf3fe984af9c021761c7e7e9943435698cb7bfc6b1a92ff",
+    "checked": 26,
+    "changes": [],
+    "exact_build_source_path_normalized": false
+  },
+  {
+    "unit": "app/shared/shipcust_desc.cpp",
+    "old_object_sha256": "32e41b63cf0a8eb34dfc5b6ac0ac812bb1e9649f3cb0d7ba745ccae57d94b87c",
+    "new_object_sha256": "acdeec6dda144cf09bab0481d0ba1f9f2a3f653d05bb9992118b8100bc6db5b4",
+    "checked": 68,
+    "changes": [],
+    "exact_build_source_path_normalized": false
+  },
+  {
+    "unit": "app/shared/spline.cpp",
+    "old_object_sha256": "e5571faef3c93914fa98fe707dde36239b6e0c068dcce78a1fb2631f44cf6d58",
+    "new_object_sha256": "762b319e6100efee90509797466bffd0a110238adf397840cf9b771512e23bef",
+    "checked": 14,
+    "changes": [],
+    "exact_build_source_path_normalized": false
+  },
+  {
+    "unit": "app/shared/split_string.cpp",
+    "old_object_sha256": "05439fcbd42154367d21b6dbeb023b6b67828f036d3ec6da87f7ce84b13076c3",
+    "new_object_sha256": "d07dc1effce813173ee89342bcefcb3f063683bcde3150055be1aaa69d749b10",
+    "checked": 27,
+    "changes": [],
+    "exact_build_source_path_normalized": false
+  },
+  {
+    "unit": "app/shared/spln_db.cpp",
+    "old_object_sha256": "405b7a8005c46b495ed27a30e832fd747eeb453b4019c27330e993ab79bab7ab",
+    "new_object_sha256": "406b234eae2f69cb15628820c81b7ddb2ef10241bdd58604f65c4cb4f1af21a1",
+    "checked": 100,
+    "changes": [],
+    "exact_build_source_path_normalized": false
+  },
+  {
+    "unit": "app/shared/stars.cpp",
+    "old_object_sha256": "c60765b36e16f15b3a836f63042f96b0a3860a5c32f482bf7698295033ad2796",
+    "new_object_sha256": "fd0c94d19be5d9b0b88d4b379d5b3c8a3ea070e11341809d4feddbe801efcfda",
+    "checked": 133,
+    "changes": [],
+    "exact_build_source_path_normalized": false
+  },
+  {
+    "unit": "app/shared/strconv_lib.cpp",
+    "old_object_sha256": "1138a5322e61ce54afa00190c062b9e2f49023b12b0b9d1af421e383880fd48a",
+    "new_object_sha256": "ebce7503c5457876dcd3905344e5b9ca690e8b8c60aaa20abab7df2a4186cca2",
+    "checked": 9,
+    "changes": [],
+    "exact_build_source_path_normalized": false
+  },
+  {
+    "unit": "app/shared/string_value.cpp",
+    "old_object_sha256": "aeef27fb169a03e5d248deffc212363d20816906f54b1af8753b7007458c25d9",
+    "new_object_sha256": "8ffa1c408e8b451715bce203533db3b7835b929d3682639fad171a7af2401668",
+    "checked": 0,
+    "changes": [],
+    "exact_build_source_path_normalized": false
+  },
+  {
+    "unit": "app/shared/symbol_substitution.cpp",
+    "old_object_sha256": "a8ed1443108d2a60fe99bac0bb566d0257a5ce56628da575cdb0a55aa7ad88a0",
+    "new_object_sha256": "54ad358baa88a7c73b434171739f83ae55498a8f84527dbfddb13c37a2b992af",
+    "checked": 44,
+    "changes": [],
+    "exact_build_source_path_normalized": false
+  },
+  {
+    "unit": "app/shared/time_string_format.cpp",
+    "old_object_sha256": "7054389fa7ef33f4709112937f020036b281fe05d4a6c1f5311ec56446227be9",
+    "new_object_sha256": "39d11af029d3f1ed9001b3de185cf1ba6ebc6be8a8e949ae19db2bc5bf70e5ff",
+    "checked": 28,
+    "changes": [],
+    "exact_build_source_path_normalized": false
+  },
+  {
+    "unit": "app/shared/timer_manager.cpp",
+    "old_object_sha256": "5bd50b636d24a30caece7f302ee98294b3eadbb47454e77c65081fd4b1b5e859",
+    "new_object_sha256": "38466e80e4b5fcc013a5c99be313ea37480993d81648fcb3fdd9b5e2e06c509e",
+    "checked": 13,
+    "changes": [],
+    "exact_build_source_path_normalized": false
+  },
+  {
+    "unit": "app/shared/unique_design_id_lookup.cpp",
+    "old_object_sha256": "a2c88427eb0ab507f12b8444431f8a419f154ef6bed3420ac1de6ece2c88a1f9",
+    "new_object_sha256": "c9371dfe3d068616c70e202eac3f202b880174e0b2f3aa42d3fbe93340f75fbe",
+    "checked": 166,
+    "changes": [],
+    "exact_build_source_path_normalized": false
+  },
+  {
+    "unit": "app/shared/unknown_445740.cpp",
+    "old_object_sha256": "db4cb6136d646c9cb3382d3fa69f4bfd100ccde5016aa7eaf9d855047cec1dbd",
+    "new_object_sha256": "83ba1f3292f3effe6b4d767ebb21988dfa097b6799f92fac01ba9ecc369883ff",
+    "checked": 52,
+    "changes": [],
+    "exact_build_source_path_normalized": false
+  },
+  {
+    "unit": "app/shared/unknown_458710.cpp",
+    "old_object_sha256": "26db058ad5e7fd19df4cf22122d0778f5ace7789fd71c05875788901b16b1018",
+    "new_object_sha256": "a234d69d8ea64bb61f456ddf0075d41957b9c9278b0e846a22c19af39db53a74",
+    "checked": 21,
+    "changes": [],
+    "exact_build_source_path_normalized": false
+  },
+  {
+    "unit": "app/shared/unknown_45a090.cpp",
+    "old_object_sha256": "0f08a8866c7407141b5aa79553f286063106a864d793cec32874831aa342a524",
+    "new_object_sha256": "826d7dc88f2936324cbbad0472b0072dad6bba8dd5590b237b8eb47dae6ef509",
+    "checked": 22,
+    "changes": [],
+    "exact_build_source_path_normalized": false
+  },
+  {
+    "unit": "app/shared/unknown_45d840.cpp",
+    "old_object_sha256": "d284e4d7ee1e2ef5fa26c7648e020398e5a738efd0714aa45898f01ca465bcce",
+    "new_object_sha256": "581bb9b7039318b2af28a8246b1a4ab1780695b1e12e7edb876923f3ce550207",
+    "checked": 21,
+    "changes": [],
+    "exact_build_source_path_normalized": false
+  },
+  {
+    "unit": "app/shared/unknown_45e3f0.cpp",
+    "old_object_sha256": "f997bd13197aa1163c937c3c89112d7c06bcc5242cb00d271c8bb482b2b2aa66",
+    "new_object_sha256": "fd06eca38a35ae653f14b982bd110cc1f3da61c711ed27769b50d829f742dc6d",
+    "checked": 4,
+    "changes": [],
+    "exact_build_source_path_normalized": false
+  },
+  {
+    "unit": "app/shared/unknown_466920.cpp",
+    "old_object_sha256": "2bee9c64fd5eb7fee4970632e673a96aeab27a90995ba92b98f085866703db72",
+    "new_object_sha256": "0bd72e116b76da6401097f26f32d63190dba81c8514b5f3dfb24d8471352d7ab",
+    "checked": 89,
+    "changes": [],
+    "exact_build_source_path_normalized": false
+  },
+  {
+    "unit": "app/shared/unknown_46c730.cpp",
+    "old_object_sha256": "f555e77eabbda0cc5d84d72cbb5f06e36ebfe5ca8a1bb9894101f7f13fbb0731",
+    "new_object_sha256": "a1de07e2d06ebb0deb8c06a14b6f81ae9318fc190f0e8b166f6ad054ccd3365c",
+    "checked": 33,
+    "changes": [],
+    "exact_build_source_path_normalized": false
+  },
+  {
+    "unit": "app/shared/unknown_474530.cpp",
+    "old_object_sha256": "0d55317b2310f31a83840ab73982855b953a9b8bceb8c5cb0e033a722d086c2f",
+    "new_object_sha256": "1d8cd5bfd4daf551c308694788c723aa0a58385be34d62781649f59850197efd",
+    "checked": 110,
+    "changes": [],
+    "exact_build_source_path_normalized": false
+  },
+  {
+    "unit": "app/shared/unknown_480b10.cpp",
+    "old_object_sha256": "7b42fa83ee16201b5fc4f1fd83e1fc836daee8a1e4bfc9cdc59502e795229027",
+    "new_object_sha256": "647348605dc6700865096982c9aef9aefead767753ba7017b017e0cc70f6f59f",
+    "checked": 99,
+    "changes": [],
+    "exact_build_source_path_normalized": false
+  },
+  {
+    "unit": "app/shared/unknown_490900.cpp",
+    "old_object_sha256": "b81f5683b926cfdd9dec1c62cfcca02d771dde389fc941eea76dfd0fb67753a4",
+    "new_object_sha256": "491081433b5ec4edcbb7d6dd9e3d6400e6b1b68a4bccb41a25ac12dc88eb82f5",
+    "checked": 7,
+    "changes": [],
+    "exact_build_source_path_normalized": false
+  },
+  {
+    "unit": "app/shared/unknown_499180.cpp",
+    "old_object_sha256": "f45247584a5e3883ecdc710a0b6e360e5499b6dbf927ec17b33feb215d095dda",
+    "new_object_sha256": "eeab4f6295538f467c8af228829f2f4cdb7e9567f5ac5a3937a49919285ef318",
+    "checked": 8,
+    "changes": [],
+    "exact_build_source_path_normalized": false
+  },
+  {
+    "unit": "app/shared/unknown_4a2690.cpp",
+    "old_object_sha256": "5c952113e6a6c98fe4c35cacffeadfbed2bd2e33eb220ea43dd7aae04759fa32",
+    "new_object_sha256": "36ca8c8421d89fd27de948d4c287a0d97adde3fbc8c192fc855d2798bc1bb6bd",
+    "checked": 22,
+    "changes": [],
+    "exact_build_source_path_normalized": false
+  },
+  {
+    "unit": "app/shared/unknown_4dfbf0.cpp",
+    "old_object_sha256": "60438f88ef530673533faaafd671b8b8c6b9748986c50392c349f68e73b4d32b",
+    "new_object_sha256": "429f36bb55b31fa82b155ac585279900bf7cb004add869821b4d7ea54385675a",
+    "checked": 32,
+    "changes": [],
+    "exact_build_source_path_normalized": false
+  },
+  {
+    "unit": "app/shared/unknown_4e0700.cpp",
+    "old_object_sha256": "917d1f387d7b9e631fd092f824f1933038fd5f59d0174b7a196b208e6379d50d",
+    "new_object_sha256": "2c5fa436a326eee91031098baa1a9d340baf324feb8bcf7d067e9d8e58032590",
+    "checked": 3,
+    "changes": [],
+    "exact_build_source_path_normalized": false
+  },
+  {
+    "unit": "app/shared/unknown_4e4b00.cpp",
+    "old_object_sha256": "6460492a8850e12398e79cdf630f055038872cdb739691c43e1cf35fc8837b1b",
+    "new_object_sha256": "3a4d596f178a59160732ae600f300e4587fcc9cd81f028b889fc743c28d00c07",
+    "checked": 7,
+    "changes": [],
+    "exact_build_source_path_normalized": false
+  },
+  {
+    "unit": "app/shared/unknown_4f1e20.cpp",
+    "old_object_sha256": "92c8805f1eba5721a3446de059f70c5833729b956de0296ffcdaf76d54bfc580",
+    "new_object_sha256": "f5402d4466500c5722f80249b06bb28ac9a85291a126c9c9892cfd996c94fc2b",
+    "checked": 16,
+    "changes": [],
+    "exact_build_source_path_normalized": false
+  },
+  {
+    "unit": "app/shared/unknown_4f5570.cpp",
+    "old_object_sha256": "4e7fa13ea63a948e0d23f93c17394635eb6f0beea6be07274599c65c6a302473",
+    "new_object_sha256": "9139238e35532ed3ba0ec2a2fb8bf16040c75324cd10f3dc1800e9ed59811f12",
+    "checked": 22,
+    "changes": [],
+    "exact_build_source_path_normalized": false
+  },
+  {
+    "unit": "app/shared/unknown_4fac20.cpp",
+    "old_object_sha256": "08f3e863115866d555d426bd0d5fc116d518667ba2ec6a0cb6a764ab26d19163",
+    "new_object_sha256": "b746f214c57122c283bbd04e35d16791b2f252ba5d8c5a2cb54435f41297312c",
+    "checked": 20,
+    "changes": [],
+    "exact_build_source_path_normalized": false
+  },
+  {
+    "unit": "app/shared/unknown_4fb810.cpp",
+    "old_object_sha256": "78b8a43506ff3964412a97631a9c63eec82fa0cee4b3124875a3e272f720bc43",
+    "new_object_sha256": "b06079402f64c25b426f0c895ee78cbe2ccd478079c9924813fa1d2f82ac75fd",
+    "checked": 29,
+    "changes": [],
+    "exact_build_source_path_normalized": false
+  },
+  {
+    "unit": "app/shared/unknown_8b4560.cpp",
+    "old_object_sha256": "f4ed8505ca717e428e3e2779cce727e758175c29c57e0102c4f6c3b7b131b58e",
+    "new_object_sha256": "826e139fb70cdf59acab2458eed281665b6807d9c02d68881857b9d72bdff07a",
+    "checked": 4,
+    "changes": [],
+    "exact_build_source_path_normalized": false
+  },
+  {
+    "unit": "app/shared/unknown_font_split_string.cpp",
+    "old_object_sha256": "1ca81aaefa7d35f7342c1c09ebb3977f2a738542a18fe7d28947b6cd22ec3a16",
+    "new_object_sha256": "d0da0d65e4c386e2cca76aa954aeb3f304e9dd0ab7f6c34573661a4f7868edc1",
+    "checked": 10,
+    "changes": [],
+    "exact_build_source_path_normalized": false
+  },
+  {
+    "unit": "app/shared/unknown_login_data.cpp",
+    "old_object_sha256": "44acb9bfafd2512b67eb17002b711d4121dd30fb322ae75fce6812f3d1a9f5d4",
+    "new_object_sha256": "f22357e727bb5b26a2ac699562c9250601d28b0b12c23c75368b24eba866e645",
+    "checked": 47,
+    "changes": [],
+    "exact_build_source_path_normalized": false
+  },
+  {
+    "unit": "app/shared/unknown_new.cpp",
+    "old_object_sha256": "bda037f677b71493c430ec5843dc75b8ea44a35c759d8a1b923bd699fcea574f",
+    "new_object_sha256": "f0a0e5bd737660e0b55b97328b9063e1472d305ab2a7e545f3c9568bd193d15c",
+    "checked": 3,
+    "changes": [],
+    "exact_build_source_path_normalized": false
+  }
+]

@@ -472,7 +472,7 @@ int WINAPI WinMain(HINSTANCE hInstance, HINSTANCE hPrevInstance, LPSTR lpCmdLine
 	if (argv.Find("-ENABLE_MESSAGES")) {
 		Unknown_Debug_Begin_Step("starting message server");
 		message_server = new MessageServerClass;
-		message_server->Unknown_8B2230();
+		message_server->Initialize();
 		message_server->Run();
 		Unknown_Debug_End_Step("ok");
 	}

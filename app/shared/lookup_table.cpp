@@ -201,15 +201,15 @@ static bool Compare_Samples(const LookupSampleStruct &a, const LookupSampleStruc
 	return a.Index < b.Index;
 }
 
-// NOT EXACT: order-only, the client stores the sample's Value (atof) after pushing push_back's arguments, ours before; everything else equal
+// Exact with the atof result in a float local stored into the sample just before push_back: the client stores it after pushing push_back's arguments (night 2026-11-28 lever 3)
 SampledLookupTableClass::SampledLookupTableClass(INISection *section)
 {
 	for (INIEntry *entry = section->EntryList.First_Valid(); entry != 0; entry = entry->Next_Valid()) {
 		if (stricmp(entry->Entry, "Type") != 0) {
 			LookupSampleStruct sample;
 			sample.Index = (float)atoi(entry->Entry);
-			sample.Value = (float)atof(entry->Value);
-			Samples.push_back(sample);
+			float value = (float)atof(entry->Value);
+			sample.Value = value; Samples.push_back(sample);
 		}
 	}
 	std::sort(Samples.begin(), Samples.end(), Compare_Samples);

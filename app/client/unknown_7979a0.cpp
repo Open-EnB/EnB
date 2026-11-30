@@ -33,7 +33,7 @@ CameraController02Class::~CameraController02Class()
 }
 
 // 0x797B10
-void CameraController02Class::Unknown_04()
+void CameraController02Class::Start()
 {
 	Unknown10 = 0;
 	Unknown_7981B0();
@@ -82,7 +82,7 @@ void CameraController02Class::Unknown_08(Vector3 *pos, Quaternion *rot, int *mod
 					if (dest) {
 						Vector3 dest_pos = dest->Unknown_24();
 						float dist = (dest_pos - Client->Get_Avatar()->Unknown_24()).Length();
-						dist = dist - (dest->Unknown_30() + range);
+						dist = dist - (dest->Get_Radius() + range);
 						float speed = Client->Get_Avatar()->Unknown_2C().Length();
 						if (speed <= 0.001f) {
 							speed = 0.001f;
@@ -154,7 +154,7 @@ void CameraController02Class::Unknown_08(Vector3 *pos, Quaternion *rot, int *mod
 }
 
 // 0x798130
-void CameraController02Class::Unknown_0C()
+void CameraController02Class::Stop()
 {
 	switch (Unknown10) {
 		case 0:

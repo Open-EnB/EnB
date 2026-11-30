@@ -162,7 +162,7 @@ void Unknown5DB670InterfaceClass::Unknown_60()
 }
 
 // 0x5DBD00
-bool Unknown5DB670InterfaceClass::Unknown_68(int key)
+bool Unknown5DB670InterfaceClass::Process_Input(int key)
 {
 	switch (key) {
 		case 1:

@@ -33,11 +33,11 @@ public:
 	SlotDataInterface(UIViewClass *view, int unknown);	// 0x62DD20 (no caller found)  // NAME 1 [view, unknown]: InterfaceClass's
 	virtual ~SlotDataInterface();						// 0x62E320
 	virtual void Unknown_54();							// 0x62DF90 (FAIL_IF '!SlotData' l.149, G_ASSERT 'SelectedHilight' l.160)
-	virtual void Unknown_58();							// 0x62E7C0
+	virtual void Activate();							// 0x62E7C0  // NAME 3: override of the NAME 5 virtual
 	virtual void Unknown_5C();							// 0x62E800
 	virtual void Unknown_60();							// 0x62E870
 	virtual void Unknown_64();							// 0x62E890
-	virtual bool Unknown_68(int key);					// 0x62E850 (true)  // NAME 1 [key]: InterfaceClass's
+	virtual bool Process_Input(int key);					// 0x62E850 (true)  // NAME 1 [key]: InterfaceClass's  // NAME 3: override of the NAME 5 virtual
 	virtual void Unknown_7C(UIViewClass *view, bool arg);	// 0x62E660  // NAME 1 [view, arg]: InterfaceClass's
 	virtual SlotDataClass *Unknown_88() = 0;			// +0x88 (ui_inv.cpp's 0x59FA00: a new InvDataClass; ui_skills.cpp's 0x62D270)
 	virtual InterfaceClass *Unknown_8C() { return(this); }	// +0x8C 0x549760 (inline)

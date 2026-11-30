@@ -125,9 +125,9 @@ StarbaseViewClass::~StarbaseViewClass()
 // and chat interfaces and the two lights
 // (exact: trade / group get Get_Client(), whose inline layer gives the client's push-before-lea order and store
 // before the temporary's release; one black Vector3 for both lights puts the second light's temporary in the first slot)
-void StarbaseViewClass::Unknown_04()
+void StarbaseViewClass::Init()
 {
-	UIViewClass::Unknown_04();
+	UIViewClass::Init();
 	LocalInterfaceSort sort(this, true);
 	Unknown68 = new ScriptedMovieViewerSettingsStruct;
 	Unknown70 = Create_NEW(new Unknown761C80Class);
@@ -166,10 +166,10 @@ void StarbaseViewClass::Unknown_04()
 	RCamera->Set_Diffuse(black);
 	RCamera->Set_Specular(black);
 	if (Unknown1A8) {
-		Unknown1A8->Unknown_58();
+		Unknown1A8->Activate();
 	}
 	if (Unknown1AC) {
-		Unknown1AC->Unknown_58();
+		Unknown1AC->Activate();
 	}
 }
 
@@ -293,9 +293,9 @@ inline int Unknown_84(Unknown5BB320Class *starbase) { return((int)starbase->Inte
 
 // 0x69C8F0: the base's frame, then the talk interface's choice, the pending view change, the sounds, the trade
 // and the group window
-void StarbaseViewClass::Unknown_14()
+void StarbaseViewClass::Process()
 {
-	UIViewClass::Unknown_14();
+	UIViewClass::Process();
 	if (Unknown5C == 11) {
 		if (Unknown190->Unknown_64CF90()) {
 			switch (Unknown50) {
@@ -343,7 +343,7 @@ void StarbaseViewClass::Unknown_14()
 		}
 	} else {
 		if (Unknown1A8 && !Unknown1A8->Is_Active()) {
-			Unknown1A8->Unknown_58();
+			Unknown1A8->Activate();
 			Unknown1A8->Unknown_596770(true);
 		}
 	}
@@ -401,7 +401,7 @@ void StarbaseViewClass::Unknown_69CDE0()
 		Unknown198 = NULL;
 		AvatarUI = NULL;
 		ShipUI = NULL;
-		((SpaceClientClass *)((ClientClass *)Client)->As_Space_Client())->Unknown_74C9D0(RefCountPtr<TalkTreeInterface>());
+		((SpaceClientClass *)((ClientClass *)Client)->As_Space_Client())->Set_Current_Talk_Tree(RefCountPtr<TalkTreeInterface>());
 		if (Starbase) {
 			Starbase->Unknown_8C();
 			SpaceClientClass *client = (SpaceClientClass *)((ClientClass *)Client)->As_Space_Client();
@@ -430,7 +430,7 @@ void StarbaseViewClass::Unknown_69D030(int index)
 				Unknown_6B4940(Unknown174.Peek());
 				((SpaceClientClass *)((ClientClass *)Client)->As_Space_Client())->Unknown_74CA70();
 			}
-			Unknown174->Unknown_58();
+			Unknown174->Activate();
 			Starbase = Unknown174;
 			break;
 		case 1:
@@ -441,7 +441,7 @@ void StarbaseViewClass::Unknown_69D030(int index)
 				Unknown_6B4940(Unknown178.Peek());
 				((SpaceClientClass *)((ClientClass *)Client)->As_Space_Client())->Unknown_74CA70();
 			}
-			Unknown178->Unknown_58();
+			Unknown178->Activate();
 			Starbase = Unknown178;
 			break;
 		case 3:
@@ -452,7 +452,7 @@ void StarbaseViewClass::Unknown_69D030(int index)
 				Unknown_6B4940(Unknown17C.Peek());
 				((SpaceClientClass *)((ClientClass *)Client)->As_Space_Client())->Unknown_74CA70();
 			}
-			Unknown17C->Unknown_58();
+			Unknown17C->Activate();
 			Starbase = Unknown17C;
 			break;
 		case 2:
@@ -463,7 +463,7 @@ void StarbaseViewClass::Unknown_69D030(int index)
 				Unknown_6B4940(Unknown180.Peek());
 				((SpaceClientClass *)((ClientClass *)Client)->As_Space_Client())->Unknown_74CA70();
 			}
-			Unknown180->Unknown_58();
+			Unknown180->Activate();
 			Starbase = Unknown180;
 			break;
 		default:
@@ -1042,7 +1042,7 @@ void StarbaseViewClass::Unknown_69F8F0(int type, int arg)
 				Unknown184 = Create_Get((SBaseViewUnknown184Class *)(InterfaceClass *)new UIRefineryClass(this, *Unknown7C));	// (ui_refinery.h; sbaseview.h keeps its stand-in type: sclient.cpp's pad, RF1)
 				Unknown184->Unknown_54();
 				Unknown_6B4940(Unknown184.Peek());
-				Unknown184->Unknown_58();
+				Unknown184->Activate();
 				((SpaceClientClass *)((ClientClass *)Client)->As_Space_Client())->Unknown_74CA70();
 			}
 			Unknown64 = Unknown184;
@@ -1053,7 +1053,7 @@ void StarbaseViewClass::Unknown_69F8F0(int type, int arg)
 				Unknown188 = Create_Get((SBaseViewUnknown188Class *)(InterfaceClass *)new UIAnalyzeClass(this, *Unknown7C));	// (ui_analyze.h; sbaseview.h keeps its stand-in type, as case 5)
 				Unknown188->Unknown_54();
 				Unknown_6B4940(Unknown188.Peek());
-				Unknown188->Unknown_58();
+				Unknown188->Activate();
 				((SpaceClientClass *)((ClientClass *)Client)->As_Space_Client())->Unknown_74CA70();
 			}
 			Unknown64 = Unknown188;
@@ -1064,7 +1064,7 @@ void StarbaseViewClass::Unknown_69F8F0(int type, int arg)
 				Unknown18C = Create_Get(new UIManuClass(this, *Unknown7C));
 				Unknown18C->Unknown_54();
 				Unknown_6B4940(Unknown18C.Peek());
-				Unknown18C->Unknown_58();
+				Unknown18C->Activate();
 				((SpaceClientClass *)((ClientClass *)Client)->As_Space_Client())->Unknown_74CA70();
 			}
 			Unknown64 = Unknown18C;
@@ -1079,7 +1079,7 @@ void StarbaseViewClass::Unknown_69F8F0(int type, int arg)
 				Unknown190->Unknown_7C(this, false);
 				((SpaceClientClass *)((ClientClass *)Client)->As_Space_Client())->Unknown_74CA70();
 			}
-			client->Unknown_74C9D0(Unknown190);
+			client->Set_Current_Talk_Tree(Unknown190);
 			Unknown64 = Unknown190;
 			Unknown5C = type;
 			int id = client->Unknown1138;

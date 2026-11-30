@@ -136,7 +136,7 @@ void UIRefineryClass::Unknown_54()
 	if (tutorial) {
 		tutorial->Set_Hidden(true);
 	}
-	Unknown_10();
+	Initialize();
 }
 
 // @0x5EC220
@@ -150,7 +150,7 @@ void UIRefineryClass::Unknown_7C(UIViewClass *view, bool arg)
 static inline int Refinery_Player_Id(SpaceClientClass *sclient) { return sclient->Unknown1138; }  // NAME 2: the player id read as an inline accessor (as ui_manu.cpp's Manu_Player_Id)
 
 // @0x5EC270
-void UIRefineryClass::Unknown_58()
+void UIRefineryClass::Activate()
 {
 	Unknown_Find_Field<DeltaTemplateClass<int> >(NULL, *(AuxDataName *)this); Unknown_Find_Field<DeltaTemplateClass<int> >(NULL, *(AuxDataName *)this); Unknown_Find_Field<DeltaTemplateClass<int> >(NULL, *(AuxDataName *)this);	// not the client's (D130): dead finds spending the inline budget the client spent (it calls 0x5ED310 out of line here; 2 are not enough)
 	SpaceClientClass *sclient = Client->As_Space_Client();
@@ -169,9 +169,9 @@ void UIRefineryClass::Unknown_58()
 			Unknown0F4[i]->Change_Text("", 0);
 		}
 		Unknown0AC->Unknown_69DC40();
-		Unknown0B4->Unknown_58();
-		Unknown0B8->Unknown_58();
-		Unknown5BB320Class::Unknown_58();
+		Unknown0B4->Activate();
+		Unknown0B8->Activate();
+		Unknown5BB320Class::Activate();
 		Unknown_5EDCC0();
 		ClientObjectClass *target = Client->As_Space_Client()->Unknown_74BF80();
 		if (target) {
@@ -283,7 +283,7 @@ slider:
 }
 
 // @0x5EC990
-bool UIRefineryClass::Unknown_68(int key)
+bool UIRefineryClass::Process_Input(int key)
 {
 	Unknown_Find_Field<DeltaTemplateClass<int> >(NULL, *(AuxDataName *)this); Unknown_Find_Field<DeltaTemplateClass<int> >(NULL, *(AuxDataName *)this); Unknown_Find_Field<DeltaTemplateClass<int> >(NULL, *(AuxDataName *)this); Unknown_Find_Field<DeltaTemplateClass<int> >(NULL, *(AuxDataName *)this);	// not the client's (D130): dead finds spending the inline budget the client spent (its inlined 0x5ECCE0 calls the Cast out of line; 3 are not enough)
 	if (Unknown0AF4 != 0.0f) {
@@ -455,25 +455,25 @@ void UIRefineryClass::Unknown_5ECEF0()
 		can_stack = false; can_go = false;
 	}
 	if (can_go) {
-		Unknown0BC[2]->Unknown_40(true);
+		Unknown0BC[2]->Enable(true);
 		go->Unknown_Set_2FC(1.0f);
 	} else {
-		Unknown0BC[2]->Unknown_40(false);
-		Unknown0BC[2]->Unknown_40(false);
+		Unknown0BC[2]->Enable(false);
+		Unknown0BC[2]->Enable(false);
 		go->Unknown_Set_2FC(0.33f);
 	}
 	if (can_stack) {
-		Unknown0BC[3]->Unknown_40(true);
+		Unknown0BC[3]->Enable(true);
 		stack->Unknown_Set_2FC(1.0f);
 		char text[52];
 		sprintf(text, "Refine %d", iterations->Value + 1);
 		stack->Change_Text(text, 0);
 	} else {
-		Unknown0BC[3]->Unknown_40(false);
+		Unknown0BC[3]->Enable(false);
 		stack->Unknown_Set_2FC(0.33f);
 		stack->Change_Text("Refine Stack", 0);
 	}
-	Unknown0BC[1]->Unknown_40(true);
+	Unknown0BC[1]->Enable(true);
 }
 
 // @0x5ED230
@@ -509,10 +509,10 @@ void UIRefineryClass::Unknown_5ED350()
 	int bottom = top + 9;
 	int pick = Unknown0AF8;
 	if (pick < top) {
-		slider->Unknown_A4((float)pick, 0);
+		slider->Set_Value((float)pick, 0);
 		Unknown_5ED310();
 	} else if (pick > bottom) {
-		slider->Unknown_A4((float)(pick - bottom + top), 0);
+		slider->Set_Value((float)(pick - bottom + top), 0);
 		Unknown_5ED310();
 	}
 }
@@ -554,8 +554,8 @@ void UIRefineryClass::Unknown_5ED5F0()
 	if (pick >= 0) {
 		((ClientClass *)Client)->Send_Packet(&ManufactureActionPacketClass(Refinery_Player_Id(Client->As_Space_Client()), 2));
 		Unknown0AF0 = 3;
-		Unknown0BC[2]->Unknown_40(false);
-		Unknown0BC[3]->Unknown_40(false);
+		Unknown0BC[2]->Enable(false);
+		Unknown0BC[3]->Enable(false);
 		RefCountPtr<FontSys> font = Create_Peek(Unknown_BE67C4->Get_Style(Unknown_B85C48[1], InterfaceMesh->Peek_Mesh_Object()));
 		font->Unknown_Set_2FC(0.33f);
 		font = Create_Peek(Unknown_BE67C4->Get_Style(Unknown_B85C48[2], InterfaceMesh->Peek_Mesh_Object()));
@@ -571,8 +571,8 @@ void UIRefineryClass::Unknown_5ED800()
 	if (pick >= 0) {
 		((ClientClass *)Client)->Send_Packet(&ManufactureActionPacketClass(Refinery_Player_Id(Client->As_Space_Client()), 3));
 		Unknown0AF0 = 3;
-		Unknown0BC[2]->Unknown_40(false);
-		Unknown0BC[3]->Unknown_40(false);
+		Unknown0BC[2]->Enable(false);
+		Unknown0BC[3]->Enable(false);
 		RefCountPtr<FontSys> font = Create_Peek(Unknown_BE67C4->Get_Style(Unknown_B85C48[1], InterfaceMesh->Peek_Mesh_Object()));
 		font->Unknown_Set_2FC(0.33f);
 		font = Create_Peek(Unknown_BE67C4->Get_Style(Unknown_B85C48[2], InterfaceMesh->Peek_Mesh_Object()));

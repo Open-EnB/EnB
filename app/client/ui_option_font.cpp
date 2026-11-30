@@ -155,7 +155,7 @@ void OptionFontInterface::Unknown_54()
 		}
 		SameCheck->Unknown_7E8030(same);
 		if (FontNames.size() <= 1) {
-			SameCheck->Unknown_40(false);
+			SameCheck->Enable(false);
 			SameCheck->Unknown_8C(true);
 			RefCountPtr<FontSys> same_text = Unknown_BE67C4->Unknown_6D2700("same_opt_font", InterfaceMesh);	// NAME 1: neutral (D10)
 			if (same_text) {
@@ -179,9 +179,9 @@ void OptionFontInterface::Unknown_54()
 }
 
 // 0x5CCFC0
-void OptionFontInterface::Unknown_58()
+void OptionFontInterface::Activate()
 {
-	ChatPanelUIBase::Unknown_58();
+	ChatPanelUIBase::Activate();
 }
 
 // 0x5CCFE0
@@ -199,7 +199,7 @@ void OptionFontInterface::Unknown_5C()
 }
 
 // 0x5CD0C0
-bool OptionFontInterface::Unknown_68(int key)
+bool OptionFontInterface::Process_Input(int key)
 {
 	switch (key) {
 		case 1:
@@ -378,7 +378,7 @@ void OptionFontInterface::Update_Slider(int index, bool init)
 			if (init) {
 				slider->Unknown_66FA90((float)Labels.size(), 1.0f, true);
 			}
-			slider->Unknown_A4((float)Selected, false);
+			slider->Set_Value((float)Selected, false);
 			if (SameCheck->Checked) {
 				if (text) {
 					text->Set_Hidden(true);
@@ -399,7 +399,7 @@ void OptionFontInterface::Update_Slider(int index, bool init)
 				slider->Unknown_66FA90((float)fontDatabase->AllFonts.size(), 1.0f, true);
 			}
 			int file_index = fontDatabase->Get_Font_File_Index(FontNames[Selected].c_str());
-			slider->Unknown_A4((float)file_index, false);
+			slider->Set_Value((float)file_index, false);
 			if (text) {
 				int length = strlen("font_");
 				char *file_name = (char *)fontDatabase->Get_Font_File_Name(file_index);
@@ -425,7 +425,7 @@ void OptionFontInterface::Update_Slider(int index, bool init)
 				text->Unknown_6CE420(0, "Scale Font (%1.1f)", scale);
 			}
 			float position = (scale - 0.5f) / step;
-			slider->Unknown_A4(position, false);
+			slider->Set_Value(position, false);
 			break;
 		}
 		case 3: {
@@ -436,7 +436,7 @@ void OptionFontInterface::Update_Slider(int index, bool init)
 			if (text) {
 				text->Unknown_6CE420(0, "Letter Spacing (%1d)", spacing);
 			}
-			slider->Unknown_A4((float)(spacing + 3), false);
+			slider->Set_Value((float)(spacing + 3), false);
 			break;
 		}
 		case 4: {
@@ -447,7 +447,7 @@ void OptionFontInterface::Update_Slider(int index, bool init)
 			if (text) {
 				text->Unknown_6CE420(0, "Line Spacing (%1d)", value);
 			}
-			slider->Unknown_A4((float)(value + 12), false);
+			slider->Set_Value((float)(value + 12), false);
 			break;
 		} }
 }

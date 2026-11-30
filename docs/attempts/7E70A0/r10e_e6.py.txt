@@ -1,0 +1,49 @@
+HYPOTHESIS = ('0x7E70A0 R10e batch 6: on all_set (13): our case 1 X product loads x.X first (case 2 loads 1/len first) and our Z '
+              'product keeps 1/len live past the folded Y store (client consumes it): y.Set placement, pos / x order (night lever 3: '
+              'definition order) in the merged tail')
+import importlib.util, os
+_spec = importlib.util.spec_from_file_location('e3', os.path.join(os.path.dirname(os.path.abspath(__file__)), 'e3_7e70a0.py'))
+_e = importlib.util.module_from_spec(_spec); _spec.loader.exec_module(_e)
+FILE, SYMBOL, ADDRESS = _e.FILE, _e.SYMBOL, _e.ADDRESS
+T = '\t\t\t'
+BASE = _e.F()
+YS = T + 'y.Set(0.0f, 1.0f, 0.0f);\n'
+R = 'LoopRadiusScale;\n'
+
+
+def both(fn):
+    h = list(BASE)
+    h[1] = (h[1][0], fn(h[1][1]))
+    h[2] = (h[2][0], fn(h[2][1]))
+    return h
+
+
+def y_top(b):
+    return T + 'y.Set(0.0f, 1.0f, 0.0f);\n' + b.replace(YS, '')
+
+
+def y_before_x(b):
+    b = b.replace(YS, '')
+    i = b.index(T + 'x.Set(')
+    return b[:i] + YS + b[i:]
+
+
+def y_after_r(b):
+    return b.replace(YS, '').replace(R, R + YS, 1)
+
+
+def x_before_pos(b):
+    lines = b.split('\n')
+    pi = [i for i, l in enumerate(lines) if 'pos.Set(' in l][0]
+    p = lines.pop(pi)
+    xi = [i for i, l in enumerate(lines) if 'x.Normalize' in l][0]
+    lines.insert(xi + 1, p)
+    return '\n'.join(lines)
+
+
+FORMS = {
+    'y_top': both(y_top),
+    'y_before_x': both(y_before_x),
+    'y_after_r': both(y_after_r),
+    'pos_after_norm': both(x_before_pos),
+}

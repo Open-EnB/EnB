@@ -20,10 +20,10 @@ public:
 	AttributeSkillsInterface(SpaceClientClass *client);				// 0x549640 (0x124 bytes; deleting 0x549800)  // NAME 1 [client]: as BioInterface's
 	virtual ~AttributeSkillsInterface();						// 0x549830 ('fa_att.ini' unloaded)
 	virtual void Unknown_54();							// 0x549AA0 (FAIL_IF '!InterfaceMesh' l.121, G_ASSERT 'robj' l.147 / 155)
-	virtual void Unknown_58();							// 0x54A200
+	virtual void Activate();							// 0x54A200  // NAME 3: override of the NAME 5 virtual
 	virtual void Unknown_5C();							// 0x54A3C0 (deactivated: the two panels' +0x5C, then the base's)
 	virtual void Unknown_60();							// 0x54A400
-	virtual bool Unknown_68(int key);					// 0x54A480  // NAME 1 [key]: InterfaceClass's
+	virtual bool Process_Input(int key);					// 0x54A480  // NAME 1 [key]: InterfaceClass's  // NAME 3: override of the NAME 5 virtual
 	virtual void Unknown_7C(UIViewClass *view, bool arg);	// 0x54A5B0 (the layer onto the view's scene and camera, the panels', the base's)  // NAME 1 [view, arg]: InterfaceClass's
 	void Unknown_54A640(bool arg);						// 0x54A640  // NAME 1 [arg]: neutral
 	void Unknown_54A860(int skill);						// 0x54A860 (no caller: +0xEC set, 0x54B400, 0x54A900)  // NAME 1 [skill]: neutral

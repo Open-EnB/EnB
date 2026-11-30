@@ -215,7 +215,7 @@ void StarmapPIPClass::Unknown_14()
 	Unknown50 = false;
 	Unknown51 = false;
 	if (ViewportGadget) {
-		ViewportGadget->Unknown_40(false);
+		ViewportGadget->Enable(false);
 	}
 	Unknown48->Set_Hidden(true);
 	Unknown4C->Set_Hidden(true);
@@ -275,8 +275,8 @@ void StarmapPIPClass::Unknown_7C0EA0(bool on)
 
 
 float Unknown_7BF630();								// 0x7BF630 (starmap_data.cpp: the PC icon size)
-// NOT EXACT: shape (0.80): the client loads the gadget's Position.X through its address (add eax, 0x38) and puts the
-// Unknown60 = 0 block after the return; forms tried in attempts.csv
+// NOT EXACT: order-only (residue 2): the else block's Unknown60 = 0 store sits after the saved fs load in the client;
+// a named layer (the client re-takes its address) and Position through a reference (X read through the address)
 // @0x7C0440
 void StarmapPIPClass::Unknown_7C0440(ClientObjectClass *hover, MouseTargeting *mouse_target)
 {
@@ -294,8 +294,8 @@ void StarmapPIPClass::Unknown_7C0440(ClientObjectClass *hover, MouseTargeting *m
 	}
 	if (MouseTarget) {
 		float size = Unknown_7BF630();
-		MouseTarget->Set(ViewportGadget->Position.X, ViewportGadget->Position.Y, size / ViewportSize.X, size / ViewportSize.Y,
-			LayerClass(Scene.Peek(), Camera.Peek()));
+		LayerClass layer(Scene.Peek(), Camera.Peek()); const Vector2 &pos = ViewportGadget->Position;
+		MouseTarget->Set(pos.X, pos.Y, size / ViewportSize.X, size / ViewportSize.Y, layer);
 	}
 	if (Unknown60) {
 		ClientObjectClass *co = Client->Find_Object(Unknown60);
@@ -364,7 +364,7 @@ void StarmapPIPClass::Unknown_7C0620(RadarSystemDataCacheClass *entry)
 	FAIL_IF(!co) return;
 
 	Vector3 pos = co->Unknown_24();
-	float radius = co->Unknown_30();
+	float radius = co->Get_Radius();
 	if (sdata->Update(entry, pos, Scene)) {
 		Unknown_7C1280(pos, radius);
 	}
@@ -866,7 +866,7 @@ bool StarmapPIPClass::Unknown_7C1350()
 		ClientObjectClass *co = node->Get_Record();
 		FAIL_IF(!co) continue;
 		if (co == avatar || Get_Navigation_Data(co, false)) {
-			Unknown_7C1280(co->Unknown_24(), co->Unknown_30());
+			Unknown_7C1280(co->Unknown_24(), co->Get_Radius());
 			found = true;
 		}
 		node = node->Next_Valid();
@@ -876,7 +876,7 @@ bool StarmapPIPClass::Unknown_7C1350()
 	}
 	Unknown50 = true;
 	if (ViewportGadget) {
-		ViewportGadget->Unknown_40(true);
+		ViewportGadget->Enable(true);
 	}
 	Unknown48->Set_Hidden(false);
 	Unknown4C->Set_Hidden(false);
@@ -1376,7 +1376,7 @@ void StarmapPIPClass::Unknown_7C2D30()
 **	0x7C0AF0, 0x7C0BC0, 0x7C0D40, 0x7C0D70, 0x7C0EA0, 0x7C0EE0, 0x7C0FA0, 0x7C1060, 0x7C10D0, 0x7C1120, 0x7C1200, 0x7C1280,
 **	0x7C1350, 0x7C1510, 0x7C1770, 0x7C1A90, 0x7C1B70, 0x7C1C30, 0x7C1C50, 0x7C2280, 0x7C2340, 0x7C25B0, 0x7C2D30, 0x7C3220, 0x7C3720,
 **	0x7C3830, 0x7C3A90. NOT EXACT (D64, functional; attempts.csv): 0x7C0260 (MapPIPClass's slot +0x20 takes an
-**	int, the client tests a byte), 0x7C0440 (the gadget's Position.X load, the else block's place), 0x7C0C80 now exact (its max is a
+**	int, the client tests a byte), 0x7C0440 (the else block's store order), 0x7C0C80 now exact (its max is a
 **	double compare, O5), 0x7C2060 (registers, order); 0x7C2850 exact (Find_Group, Is_Grouped's locals); 0x7C2760 exact (Find_Set_Field's instance spelled out with four dead reads). 0x7C1770 exact with t.Y * diff.Y written diff.Y * t.Y
 **	(the operand order picks the slots; +0x68..+0x70 is one Vector3, copied whole). Not rebuilt: 0x7C2DA0-0x7C30E0 (template instances; the POC and
 **	clienttest get them from generated stubs).

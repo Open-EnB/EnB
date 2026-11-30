@@ -684,19 +684,19 @@ void FontDatabaseClass::Parse_Directions(const char *text, int *values)
 	}
 }
 
-// NOT EXACT: register (2 rows: the inlined += stores through [esi + edx], ours [edx + esi]; Parse_Directions' form, exact there, cut 28 -> 2; the copy loop, the test's sense, ch's / the index's types, the loop's spelling changed nothing)
+static inline void Split_Text(char ch, const char *p, StringClass *parts)		// NAME 1: an inline layer with no client address (its locals take the client's registers in Split_Four)
+{
+	int index = 0;
+	do {
+		if (ch == ',') index++; else parts[index] += ch;
+		ch = *++p;
+	} while (ch != 0);
+}
 void FontDatabaseClass::Split_Four(const char *text, StringClass *values)
 {
 	char ch = *text;
 	StringClass parts[4];
-	if (ch != 0) {
-		int index = 0;
-		const char *p = text;
-		do {
-			if (ch == ',') index++; else parts[index] += ch;
-			ch = *++p;
-		} while (ch != 0);
-	}
+	if (ch != 0) Split_Text(ch, text, parts);
 	for (int i = 0; i < 4; i++) {
 		values[i] = parts[i];
 	}

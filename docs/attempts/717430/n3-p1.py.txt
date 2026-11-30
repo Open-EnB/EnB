@@ -1,0 +1,18 @@
+HYPOTHESIS = 'D272 dead aux_data->Children.size() reads (0x7179A0s own device) cut the nested Cast 0x546970 at the earliest sites: client has sites 1-3 out of line, 4-5 inline; sweep count and position'
+FILE = 'app/client/postate.cpp'
+SYMBOL = 'Unknown717010Class::Unknown_717430'
+ADDRESS = 0x717430
+
+R = ' aux_data->Children.size();'
+END_OLD = '\tUnknown20 = true;\n\tMovementID += count;\n}'
+ACC_OLD = '\t\t\tDeltaTemplateClass<float> *t = Unknown_Find_Set_Field<DeltaTemplateClass<float> >(aux_data, name);\n\t\t\tif (t) {\n\t\t\t\tacceleration_value'
+MAXS_OLD = '\t\t\t\tAuxDataName name("MaxSpeed");\n\t\t\t\tDeltaTemplateClass<float> *t = Unknown_Find_Set_Field<DeltaTemplateClass<float> >(aux_data, name);'
+TILT_OLD = '\t\tAuxDataName name("MaxTiltRate");\n\t\tDeltaTemplateClass<float> *t = Unknown_Find_Set_Field<DeltaTemplateClass<float> >(aux_data, name);'
+
+FORMS = {}
+for n in range(1, 13):
+    FORMS['end%d' % n] = [(END_OLD, '\tUnknown20 = true;\n\tMovementID += count;' + R * n + '\n}')]
+for n in (2, 4, 6, 8, 10):
+    FORMS['acc%d' % n] = [(ACC_OLD, ACC_OLD.replace('(aux_data, name);', '(aux_data, name);' + R * n))]
+    FORMS['maxs%d' % n] = [(MAXS_OLD, MAXS_OLD + R * n)]
+    FORMS['tilt%d' % n] = [(TILT_OLD, TILT_OLD + R * n)]

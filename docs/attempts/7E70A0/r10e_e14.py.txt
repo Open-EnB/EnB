@@ -1,0 +1,37 @@
+HYPOTHESIS = ('0x7E70A0 R10e round 3 batch 14: on the committed x0 (3; frame 0x64 vs 0x68): the client\'s case 2 gives its Cos '
+              'result a slot apart from the angle temporary (slot order angle, c, $T, s as if c is referenced before the Sin); '
+              'case-2 spellings keeping the client\'s code order; e9 xs_first2 (frame 0x68, 21) was already on x0')
+FILE = 'app/client/emote_data.cpp'
+SYMBOL = 'EmoteDataClass::Unknown_7E70A0'
+ADDRESS = 0x7E70A0
+T = '\t\t\t'
+SRC = open(__import__('os').path.join(__import__('os').path.dirname(__import__('os').path.abspath(__file__)), '..', '..', FILE)).read()
+a = SRC.index('\t\tcase 1:\n\t\t{\n')
+b = SRC.index('\t\tcase 2:\n\t\t{\n', a)
+c = SRC.index('\t\tcase 3:\n', b)
+C2 = SRC[b:c]
+S = T + 'float s = WWMath::Sin((0.25f - t) * 6.2831855f);\n'
+C = T + 'float c = WWMath::Cos((0.25f - t) * 6.2831855f);\n'
+P = T + 'pos.Set(c * radius, 0.0f, (s - 1.0f) * radius);\n'
+for x in (S, C, P):
+    assert C2.count(x) == 1, x
+
+
+def F(*reps):
+    n = C2
+    for o, w in reps:
+        assert n.count(o) == 1, o
+        n = n.replace(o, w)
+    return [(C2, n)]
+
+
+FORMS = {
+    'a_named': F((S + C, T + 'float a = 0.25f - t;\n' + T + 'float s = WWMath::Sin(a * 6.2831855f);\n' + T + 'float c = WWMath::Cos(a * 6.2831855f);\n')),
+    'p_rc': F((P, T + 'pos.Set(radius * c, 0.0f, radius * (s - 1.0f));\n')),
+    'p_neg': F((P, T + 'pos.Set(c * radius, 0.0f, -(1.0f - s) * radius);\n')),
+    'p_add': F((P, T + 'pos.Set(c * radius, 0.0f, (s + -1.0f) * radius);\n')),
+    'c_ref': F((S, T + 'float c;\n' + S), (C, T + 'c = WWMath::Cos((0.25f - t) * 6.2831855f);\n')),
+    'c_then_s_decl': F((S + C, T + 'float c, s;\n' + T + 's = WWMath::Sin((0.25f - t) * 6.2831855f);\n' + T + 'c = WWMath::Cos((0.25f - t) * 6.2831855f);\n')),
+    'sc_comma': F((S + C, T + 'float s = WWMath::Sin((0.25f - t) * 6.2831855f), c = WWMath::Cos((0.25f - t) * 6.2831855f);\n\n')),
+    'p_comp': F((P, T + 'pos.X = c * radius;\n' + T + 'pos.Y = 0.0f;\n' + T + 'pos.Z = (s - 1.0f) * radius;\n')),
+}

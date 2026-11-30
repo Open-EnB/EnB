@@ -153,17 +153,17 @@ void RenderObjGadgetClass::Unknown_8C(bool on)
 	}
 }
 
-void RenderObjGadgetClass::Unknown_90(TextureClass *texture)
+void RenderObjGadgetClass::Set_Texture(TextureClass *texture)
 {
 	Unknown_495FD0(RObj, texture, 0);
 }
 
-TextureClass *RenderObjGadgetClass::Unknown_66C4A0()
+TextureClass *RenderObjGadgetClass::Peek_Texture()
 {
 	return(Unknown_4960C0(RObj, 0));
 }
 
-bool RenderObjGadgetClass::Unknown_30(float x, float y)
+bool RenderObjGadgetClass::Is_Over(float x, float y)
 {
 	if (RObj && !RObj->Is_Hidden() && RObj->Peek_Scene()) {
 		return(Unknown_496960(RObj, x, y, Layer));
@@ -225,7 +225,7 @@ void RenderObjGadgetClass::Unknown_58(GadgetListManagerClass *manager)
 	GadgetClass::Unknown_58(manager);
 }
 
-const Matrix3D &RenderObjGadgetClass::Unknown_66C6C0()
+const Matrix3D &RenderObjGadgetClass::Get_Transform() const
 {
 	if (RObj) {
 		return(RObj->Get_Transform());
@@ -245,14 +245,14 @@ const Matrix3D &RenderObjGadgetClass::Unknown_66C6C0()
 
 
 
-void RenderObjGadgetClass::Unknown_64(AABoxClass &box)
+void RenderObjGadgetClass::Get_Bounding_Box(AABoxClass &box) const
 {
 	G_ASSERT(RObj);
 	if (RObj) {
 		box = RObj->Get_Bounding_Box();
 		return;
 	}
-	GadgetClass::Unknown_64(box);
+	GadgetClass::Get_Bounding_Box(box);
 }
 
 Vector3 RenderObjGadgetClass::Unknown_9C()

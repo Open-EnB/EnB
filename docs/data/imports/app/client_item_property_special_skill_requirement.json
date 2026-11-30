@@ -28,6 +28,7 @@
   "0x52EBB0",
   "0x52EBE0",
   "0x52EC50",
+  "0x52F010",
   "0x52F190",
   "0x52F1C0",
   "0x52F1F0",
@@ -38,7 +39,8 @@
   "0x52F560",
   "0x52F710",
   "0x52F8D0",
-  "0x52F940"
+  "0x52F940",
+  "0x52F990"
  ],
  "merged": [],
  "name": "client/item/client_item_property_special_skill_requirement.cpp",
@@ -66,7 +68,8 @@
   "0x52F4D0",
   "0x52F520",
   "0x52F560",
-  "0x52F710"
+  "0x52F710",
+  "0x52F990"
  ],
  "short_known": [
   "0x42B320",

@@ -1,0 +1,25 @@
+HYPOTHESIS = ('0x6B5FD0 frame: the client keeps new\'s EH frame with no state stores (the states died after inlining): '
+              'the constructor calls a function the front end sees as a call and /Ob2 auto-inlines (a file-static helper, '
+              'an inline constructor defined in the .cpp); F1 an out-of-line constructor as a diagnostic')
+FILE = 'app/client/viewbttn.cpp'
+SYMBOL = '?Unknown_6B5FD0@@YAPAVUnknownAFE0B8Class@@XZ'
+ADDRESS = 0x6B5FD0
+
+H = 'app/client/viewbttn.h'
+HC_OLD = '\tUnknownAFE0B8Class() : Unknown04(-1), Unknown08(-1), Unknown0C(0.03125f), Unknown10(0.03125f) {}\n'
+HC_DECL = '\tUnknownAFE0B8Class();\n'
+L17 = 'return(false); }\t// (inline: the bool the client tests with setne)  // NAME 1: neutral (D10)\n'
+
+
+def at17(code):
+    return (FILE, L17, L17[:-1] + ' ' + code + '\n')
+
+
+FORMS = {
+    'f1_outofline': [(H, HC_OLD, HC_DECL), at17('UnknownAFE0B8Class::UnknownAFE0B8Class() : Unknown04(-1), Unknown08(-1), Unknown0C(0.03125f), Unknown10(0.03125f) {}')],
+    'f2_static_reset': [(H, HC_OLD, HC_DECL), at17('static void Unknown_Reset_Cell(UnknownAFE0B8Class *c) { c->Unknown04 = -1; c->Unknown08 = -1; } inline UnknownAFE0B8Class::UnknownAFE0B8Class() { Unknown_Reset_Cell(this); Unknown0C = 0.03125f; Unknown10 = 0.03125f; }')],
+    'f3_static_all': [(H, HC_OLD, HC_DECL), at17('static void Unknown_Init_Cell(UnknownAFE0B8Class *c) { c->Unknown04 = -1; c->Unknown08 = -1; c->Unknown0C = 0.03125f; c->Unknown10 = 0.03125f; } inline UnknownAFE0B8Class::UnknownAFE0B8Class() { Unknown_Init_Cell(this); }')],
+    'f4_inline_cpp': [(H, HC_OLD, HC_DECL), at17('inline UnknownAFE0B8Class::UnknownAFE0B8Class() : Unknown04(-1), Unknown08(-1), Unknown0C(0.03125f), Unknown10(0.03125f) {}')],
+    'f5_static_mem': [(H, HC_OLD, HC_DECL), at17('static void Unknown_Reset_Cell(int &column, int &row) { column = -1; row = -1; } inline UnknownAFE0B8Class::UnknownAFE0B8Class() : Unknown0C(0.03125f), Unknown10(0.03125f) { Unknown_Reset_Cell(Unknown04, Unknown08); }')],
+    'f6_nonstatic_helper': [(H, HC_OLD, HC_DECL), at17('void Unknown_Reset_Cell(UnknownAFE0B8Class *c) { c->Unknown04 = -1; c->Unknown08 = -1; } inline UnknownAFE0B8Class::UnknownAFE0B8Class() { Unknown_Reset_Cell(this); Unknown0C = 0.03125f; Unknown10 = 0.03125f; }')],
+}

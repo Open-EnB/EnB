@@ -1,0 +1,3 @@
+app/client/cpacket.cpp:145: #include "ui_ship_cust.h"	// its +0x1A0, StarbaseShipCustomizeInterface
+app/client/sbaseview.cpp:29: #include "ui_ship_cust.h"	// ShipUI (+0x1A0)
+app/client/ui_ship_cust.cpp:16: #include "ui_ship_cust.h"

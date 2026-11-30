@@ -1,0 +1,89 @@
+FILE = 'app/client/ctrngadg.cpp'
+SYMBOL = 'CtrnGadgetClass::Unknown_2C'
+ADDRESS = 0x50ABC0
+
+SHIFT_END = ("\t\t\t((SpaceClientClass *)Client)->CameraManager->Unknown28 = true;\n\t\t} else {\n\t\t\tif (ctrl) {\n")
+TAIL = ("\t\t\tUnknown_42ED20(0.5f, 0.5f);\n"
+        "\t\t\t((SpaceClientClass *)((ClientClass *)Client)->As_Space_Client())->Mouse->Unknown_5153B0();\n"
+        "\t\t\treturn(true);\n")
+SHIFT_TAIL = ("\t\t\t((SpaceClientClass *)Client)->CameraManager->Unknown28 = true;\n" + TAIL +
+              "\t\t} else {\n\t\t\tif (ctrl) {\n")
+
+CTRL_END = "\t\t\t((SpaceClientClass *)Client)->CameraManager->Unknown28 = true; } else goto release;\n"
+CTRL_TAIL = ("\t\t\t((SpaceClientClass *)Client)->CameraManager->Unknown28 = true;\n" + TAIL +
+             "\t\t\t} else goto release;\n")
+
+SHIFT_GOTO = ("\t\t\t((SpaceClientClass *)Client)->CameraManager->Unknown28 = true;\n\t\t\tgoto done;\n"
+              "\t\t} else {\n\t\t\tif (ctrl) {\n")
+DONE_OLD = "\t}\n\tUnknown_42ED20(0.5f, 0.5f);\n"
+DONE_NEW = "\t}\ndone:\n\tUnknown_42ED20(0.5f, 0.5f);\n"
+
+# the Ctrl arm's Set_ calls through named argument locals at their first site
+CTRL_SETS = ("\t\t\t((SpaceClientClass *)Client)->CameraManager->Set_Heading(x);\n"
+             "\t\t\t((SpaceClientClass *)Client)->CameraManager->Set_Tilt(y);\n")
+CTRL_SETS_SWAP = ("\t\t\tfloat heading = x;\n\t\t\t((SpaceClientClass *)Client)->CameraManager->Set_Heading(heading);\n"
+                  "\t\t\tfloat tilt = y;\n\t\t\t((SpaceClientClass *)Client)->CameraManager->Set_Tilt(tilt);\n")
+
+FORMS = {
+    'shift_tail': [(SHIFT_END, SHIFT_TAIL)],
+    'ctrl_tail': [(CTRL_END, CTRL_TAIL)],
+    'both_tail': [(SHIFT_END, SHIFT_TAIL), (CTRL_END, CTRL_TAIL)],
+    'shift_goto': [(SHIFT_END, SHIFT_GOTO), (DONE_OLD, DONE_NEW)],
+    'arg_locals': [(CTRL_SETS, CTRL_SETS_SWAP)],
+    'shift_tail_args': [(SHIFT_END, SHIFT_TAIL), (CTRL_SETS, CTRL_SETS_SWAP)],
+}
+exec(open('.work/W11a/ctr_v1.py').read().split('FORMS = {')[0])
+
+REL = ("release:\n"
+       "\t((SpaceClientClass *)Client)->CameraManager->Unknown28 = false;\n"
+       "\t((SpaceClientClass *)((ClientClass *)Client)->As_Space_Client())->Mouse->Unknown_515400();\n"
+       "\tUnknown44 = true;\n"
+       "\tCtrnValueHolderClass<unsigned int> holder(Unknown_BE5F34, 1);\n"
+       "\tUnknown_6C();\n")
+
+
+def rel(new):
+    return [(SHIFT_END, SHIFT_TAIL), (REL, new)]
+
+
+FORMS = {
+    'st': [(SHIFT_END, SHIFT_TAIL)],
+    'no_cast': rel(REL.replace("((ClientClass *)Client)->As_Space_Client()", "Client->As_Space_Client()")),
+    'sc_local': rel(REL.replace("\t((SpaceClientClass *)((ClientClass *)Client)->As_Space_Client())->Mouse->Unknown_515400();\n",
+                                "\tSpaceClientClass *sc = (SpaceClientClass *)((ClientClass *)Client)->As_Space_Client();\n"
+                                "\tsc->Mouse->Unknown_515400();\n")),
+    'block_holder': rel(REL.replace("\tCtrnValueHolderClass<unsigned int> holder(Unknown_BE5F34, 1);\n\tUnknown_6C();\n",
+                                    "\t{\n\t\tCtrnValueHolderClass<unsigned int> holder(Unknown_BE5F34, 1);\n\t\tUnknown_6C();\n\t}\n")),
+    'this_6c': rel(REL.replace("\tUnknown_6C();\n", "\tthis->Unknown_6C();\n")),
+    'self_6c': rel(REL.replace("\tUnknown44 = true;\n", "\tCtrnGadgetClass *self = this;\n\tself->Unknown44 = true;\n")
+                   .replace("\tUnknown_6C();\n", "\tself->Unknown_6C();\n")),
+    'mouse_local': rel(REL.replace("\t((SpaceClientClass *)((ClientClass *)Client)->As_Space_Client())->Mouse->Unknown_515400();\n",
+                                   "\tLoginUnknown18Class *mouse = ((SpaceClientClass *)((ClientClass *)Client)->As_Space_Client())->Mouse;\n"
+                                   "\tmouse->Unknown_515400();\n")),
+}
+FILE = 'app/client/ctrngadg.cpp'
+SYMBOL = 'CtrnGadgetClass::Unknown_2C'
+ADDRESS = 0x50ABC0
+
+REL = ("release:\n"
+       "\t((SpaceClientClass *)Client)->CameraManager->Unknown28 = false;\n"
+       "\t((SpaceClientClass *)((ClientClass *)Client)->As_Space_Client())->Mouse->Unknown_515400();\n"
+       "\tUnknown44 = true;\n"
+       "\tCtrnValueHolderClass<unsigned int> holder(Unknown_BE5F34, 1);\n"
+       "\tUnknown_6C();\n")
+OK = ("\tUnknown_42ED20(0.5f, 0.5f);\n"
+      "\t((SpaceClientClass *)((ClientClass *)Client)->As_Space_Client())->Mouse->Unknown_5153B0();\n"
+      "\treturn(true);\n"
+      "release:\n")
+CAM = "\t((SpaceClientClass *)Client)->CameraManager->Unknown28 = false;\n"
+
+FORMS = {
+    # the release block's camera store through a reference local of the camera pointer
+    'cam_ref': [(REL, REL.replace(CAM, "\tCameraManagerClass *const &cam = ((SpaceClientClass *)Client)->CameraManager;\n\tcam->Unknown28 = false;\n"))],
+    'cam_local': [(REL, REL.replace(CAM, "\tCameraManagerClass *cam = ((SpaceClientClass *)Client)->CameraManager;\n\tcam->Unknown28 = false;\n"))],
+    'sc_first': [(REL, REL.replace(CAM, "\tSpaceClientClass *sclient = (SpaceClientClass *)Client;\n\tsclient->CameraManager->Unknown28 = false;\n"))],
+    'holder_top': [(REL, REL.replace("\tUnknown44 = true;\n\tCtrnValueHolderClass<unsigned int> holder(Unknown_BE5F34, 1);\n",
+                                     "\tUnknown44 = true;\n\t{\n\tCtrnValueHolderClass<unsigned int> holder(Unknown_BE5F34, 1);\n")
+                    .replace("\tUnknown_6C();\n", "\tUnknown_6C();\n\t}\n"))],
+    'true_assign': [(REL, REL.replace("\tUnknown44 = true;\n", "\tUnknown44 = 1;\n"))],
+}

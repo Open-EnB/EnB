@@ -33,7 +33,7 @@ CameraController04Class::~CameraController04Class()
 }
 
 // @0x793670
-void CameraController04Class::Unknown_04()
+void CameraController04Class::Start()
 {
 	Unknown_793740();
 	Unknown10 = Client->Unknown10BC;
@@ -52,7 +52,7 @@ void CameraController04Class::Unknown_08(Vector3 *pos, Quaternion *rot, int *mod
 }
 
 // @0x793720
-void CameraController04Class::Unknown_0C()
+void CameraController04Class::Stop()
 {
 	Unknown0C->Unknown_0C();
 }

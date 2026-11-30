@@ -12,7 +12,7 @@ Line2DClass::Line2DClass(const Vector4 &color, const Vector2 &from, const Vector
 }
 
 // @0x6DFA50
-// NOT EXACT: 0.64, stack layout: the client spills end.Y, the width and the angle into dead parameter slots (frame 0x58, ours 0x60) and copies the translation with integer moves
+// NOT EXACT: frame only (masked residue 0): the client has no 8-byte end object (end.Y in from's dead parameter slot: frame 0x58, ours 0x5c); scalar x1 / y1 give the frame but VC6 then sinks y1 into dy (7 rows)
 void Line2DClass::Set(const Vector2 &from, const Vector2 &to, float width)
 {
 	Vector2 start(from.X * 2 - 1, 1 - from.Y * 2);
@@ -45,8 +45,12 @@ void Line2DClass::Set(const Vector2 &from, const Vector2 &to, float width)
 	Move_Vertex(2, -thickness, length, 0);
 	Move_Vertex(3, thickness, length, 0);
 
-	Matrix3D tm(Vector3(start.X, start.Y, 0));
+	Matrix3D tm;
+	tm.Make_Identity();
 	tm.Rotate_Z((float)-atan2(dx, dy));
+	tm[0][3] = start.X;
+	tm[1][3] = start.Y;
+	tm[2][3] = 0;
 	Set_Transform(tm);
 	Set_Dirty();
 }

@@ -52,7 +52,7 @@ void InvTransactionClass::Unknown_6908E0(Unknown6908E0Class *arg)
 	if (View) {
 		QuantityGadget = new SelectGadgetClass(View, 0);
 		QuantityGadget->Set_First_Sort_Group(true);
-		QuantityGadget->Unknown_40(false);
+		QuantityGadget->Enable(false);
 		LayerClass layer((SceneClass *)View->Unknown_50(), (CameraClass *)View->Unknown_54());
 		SpaceClientClass *sclient = (SpaceClientClass *)View->Unknown4C->As_Space_Client();	// NAME 1 [sclient, layer]: neutral
 		if (sclient) {
@@ -141,7 +141,7 @@ bool InvTransactionClass::Unknown_690AA0(int from_inv, int from_slot, int num, b
 		State = 1;
 		QuantityGadget->Set_Max(Num);
 		GadgetListManagerClass *manager = View->Unknown2C;	QuantityGadget->Unknown_54(manager, 0);	// NAME 1 [manager]: the slot's parameter
-		QuantityGadget->Unknown_40(true);
+		QuantityGadget->Enable(true);
 	}
 
 
@@ -176,7 +176,7 @@ void InvTransactionClass::Unknown_690D20()
 	if (State == 1) {
 		Num = QuantityGadget->Value;
 		if (!QuantityGadget->Finished) return;
-		QuantityGadget->Unknown_40(false);
+		QuantityGadget->Enable(false);
 		GadgetListManagerClass *manager = View->Unknown2C;	QuantityGadget->Unknown_58(manager);	// NAME 1 [manager]: the slot's parameter
 		if (Num == 0) {
 			State = 0;
@@ -267,7 +267,7 @@ void InvTransactionClass::Unknown_690FA0()
 	switch (State) {
 		case 1:
 			FAIL_IF(!QuantityGadget) return;
-			QuantityGadget->Unknown_40(false);
+			QuantityGadget->Enable(false);
 			QuantityGadget->Unknown_58(View->Unknown2C);
 			break;
 		case 2:

@@ -35,7 +35,7 @@ void RenderStateEffectClass::Unknown_18()
 {
 	UnaryEffectClass::Unknown_18();
 	if (SourceObject && RenderStateID >= 0) {
-		RenderObjClass *robj = SourceObject->Unknown_6F3BC0();
+		RenderObjClass *robj = SourceObject->Get_Render_Object();
 		if (robj) {
 			if (robj->Class_ID() == 0x10001) {
 				RsTrackClass *track = (RsTrackClass *)robj;

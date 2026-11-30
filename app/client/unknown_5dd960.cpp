@@ -29,9 +29,9 @@ Unknown5DD960Class::~Unknown5DD960Class()
 }
 
 // @0x5DDB20
-void Unknown5DD960Class::Unknown_58()
+void Unknown5DD960Class::Activate()
 {
-	MFDInterface::Unknown_58();
+	MFDInterface::Activate();
 }
 
 // @0x5DDB40
@@ -41,7 +41,7 @@ void Unknown5DD960Class::Unknown_5C()
 }
 
 // @0x5DDB60
-bool Unknown5DD960Class::Unknown_68(int key)
+bool Unknown5DD960Class::Process_Input(int key)
 {
 	SpaceClientClass *sclient = (SpaceClientClass *)Client;
 	switch (key - 5) {
@@ -58,7 +58,7 @@ bool Unknown5DD960Class::Unknown_68(int key)
 			sclient->Unknown_74D990(0x13, "Orient not implemented.", 0);
 			return(true);
 	}
-	return(MFDInterface::Unknown_68(key));
+	return(MFDInterface::Process_Input(key));
 }
 
 // @0x5DDC20

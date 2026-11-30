@@ -1,6 +1,6 @@
 {
  "ambiguous": [
-  "0x4A0B20"
+  "0x436980"
  ],
  "copy": "reconstructed",
  "description": "UIVerbClass (D24 class-from-file), the verb window (0xE0 bytes; the client's __FILE__ 0xB8C43C, 'VerbMangerPtr' on line 107; client 0x6580B0-0x65A01A, the literals from 0xB8C42C, adjustor thunks 0x659FF0 / 0x65A000 / 0x65A010 close it; 0x658090 / 0x6580A0 before it are ui_vault.cpp's thunks) and its button class (VB2)",
@@ -88,6 +88,7 @@
   "0x659B50",
   "0x659B90",
   "0x659BB0",
+  "0x659BF0",
   "0x659C20",
   "0x659C40",
   "0x659CB0",

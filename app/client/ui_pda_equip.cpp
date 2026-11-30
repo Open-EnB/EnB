@@ -216,14 +216,14 @@ void UIPdaEquipClass::Unknown_7C(UIViewClass *view, bool arg)
 
 
 // @0x5D1CA0
-void UIPdaEquipClass::Unknown_58()
+void UIPdaEquipClass::Activate()
 {
 	FAIL_IF(!InterfaceMesh) return;
 	if (Active) return;
 	InterfaceSortScopeClass scope(this);
-	SlotDataInterface::Unknown_58();
+	SlotDataInterface::Activate();
 	Stats->Unknown_6A34E0(true);
-	Exit->Unknown_40(true);
+	Exit->Enable(true);
 	RefCountPtr<RenderObjClass> attach = Create_Get(InterfaceMesh->Get_Sub_Object_By_Name("ship"));
 
 
@@ -258,7 +258,7 @@ void UIPdaEquipClass::Unknown_58()
 void UIPdaEquipClass::Unknown_5C()
 {
 	FAIL_IF(!InterfaceMesh) return;
-	if (Active) { ShipPip->Unknown_7BB110(); UIInvClass::Unknown_5C(); }
+	if (Active) { ShipPip->Hide(); UIInvClass::Unknown_5C(); }
 }
 
 
@@ -272,7 +272,7 @@ void UIPdaEquipClass::Unknown_60()
 
 
 // @0x5D2180
-template <class T> static inline void Close_PDA_Of(T *space) { space->PDAWindow->Unknown_695A00(1, true); } bool UIPdaEquipClass::Unknown_68(int key)
+template <class T> static inline void Close_PDA_Of(T *space) { space->PDAWindow->Unknown_695A00(1, true); } bool UIPdaEquipClass::Process_Input(int key)
 {
 	FAIL_IF(!InterfaceMesh) return(false);
 	switch (key) {
@@ -281,7 +281,7 @@ template <class T> static inline void Close_PDA_Of(T *space) { space->PDAWindow-
 			Close_PDA_Of(Get_Client()->As_Space_Client());
 			return(true);
 		case 0xFFF: break;
-		default: return(UIInvClass::Unknown_68(key));
+		default: return(UIInvClass::Process_Input(key));
 	}
 	return(true);
 }
@@ -373,7 +373,7 @@ void UIPdaEquipClass::Unknown_B0()
 		FAIL_IF(weapon_idx > LAST_WEAPON_SLOT) break;
 		if (Frames[weapon_idx]) {
 			Frames[weapon_idx]->Set_Hidden(0);
-			Buttons[weapon_idx]->RenderObjGadgetClass::Unknown_90(blank.Peek());
+			Buttons[weapon_idx]->RenderObjGadgetClass::Set_Texture(blank.Peek());
 			Buttons[weapon_idx]->Unknown_8C(false);
 			GadgetClass::Set_Tooltip(Buttons[weapon_idx], "UI_PDA_EQUIP", "FUTURE_WEAPON");
 		} weapon_idx++; i++;
@@ -386,7 +386,7 @@ void UIPdaEquipClass::Unknown_B0()
 		FAIL_IF(device_idx > LAST_SYSTEM_SLOT) break;
 		if (Frames[device_idx]) {
 			Frames[device_idx]->Set_Hidden(0);
-			Buttons[device_idx]->RenderObjGadgetClass::Unknown_90(blank.Peek());
+			Buttons[device_idx]->RenderObjGadgetClass::Set_Texture(blank.Peek());
 			Buttons[device_idx]->Unknown_8C(false);
 			GadgetClass::Set_Tooltip(Buttons[device_idx], "UI_PDA_EQUIP", "FUTURE_DEVICE");
 		} device_idx++; i++;

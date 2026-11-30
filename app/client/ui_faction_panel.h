@@ -29,7 +29,7 @@ public:
 	UIFactionPanelClass(SpaceClientClass *client);				// 0x58EB50 (0xC8 bytes)  // NAME 1 [client]: as BioInterface's
 	virtual ~UIFactionPanelClass();						// 0x58ECB0 (deleting 0x58EC80, its thunk 0x58F080)
 	virtual void Unknown_54();							// +0x54 0x58EDC0 (the exit button and the back gadget; G_ASSERT 'WrapGroup')
-	virtual bool Unknown_68(int key);					// +0x68 0x58EF80 (key 1: a sound and Unknown_5C)  // NAME 1 [key]: InterfaceClass's
+	virtual bool Process_Input(int key);					// +0x68 0x58EF80 (key 1: a sound and Unknown_5C)  // NAME 1 [key]: InterfaceClass's  // NAME 3: override of the NAME 5 virtual
 
 	void Set_Faction(const std::string &faction);		// 0x58EFC0 (the faction's name and description, then Unknown_58)  // NAME 1 [Set_Faction, faction]: what it does
 

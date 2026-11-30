@@ -61,8 +61,8 @@ class Wstring
    bit8    replace(IN char replaceThis,IN char withThis);  // E&B: 0x8B7520  // NAME 3: replace's overload for one character
    char    set(IN char *str);
    bit8    set(IN Wstring &other);  // E&B: 0x8B7640  // NAME 3: set's overload for a Wstring
-   void    Unknown_Set(IN char *str);  // E&B: 0x8B7730, set without a result  // NAME 1: no caller
-   void    Unknown_Set(IN Wstring &other);  // E&B: 0x8B7800, set without a result  // NAME 1: no caller
+   void    assign(IN char *str);  // E&B: 0x8B7730, set without a result  // NAME 5: thunk order probable, binary.md 5.11
+   void    assign(IN Wstring &other);  // E&B: 0x8B7800, set without a result  // NAME 5: thunk order probable, binary.md 5.11
    char    set(uint32 size,IN char *str);
    bit8    set(char c, uint32 index);
    char    setFormatted(IN char *str, ...);		// Added by Joe Howes

@@ -1,0 +1,45 @@
+{
+  "pairs": {
+    "before": 43035,
+    "after": 43037,
+    "gained": [
+      [
+        "app/client/ui_shipcust.cpp",
+        "0x620E40"
+      ],
+      [
+        "app/client/ui_shipcust.cpp",
+        "0x621050"
+      ]
+    ],
+    "lost": []
+  },
+  "symbol_pairs": {
+    "before": 43044,
+    "after": 43046,
+    "gained": [
+      [
+        "app/client/ui_shipcust.cpp",
+        "??0ShipCustSettingsClass@@QAE@ABV0@@Z",
+        "0x621050"
+      ],
+      [
+        "app/client/ui_shipcust.cpp",
+        "??0Unknown620D20Class@@QAE@ABVShipCustDescClass@@PAVEnvironmentMapManagerClass@@PAVSClientUnknown1334Class@@@Z",
+        "0x620E40"
+      ],
+      [
+        "app/client/ui_shipcust.cpp",
+        "_$E283",
+        "0x62A6F0"
+      ]
+    ],
+    "lost": [
+      [
+        "app/client/ui_shipcust.cpp",
+        "_$E277",
+        "0x62A6F0"
+      ]
+    ]
+  }
+}

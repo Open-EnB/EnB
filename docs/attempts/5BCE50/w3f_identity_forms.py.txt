@@ -1,0 +1,50 @@
+HYPOTHESIS = ('0x5BCE50 a: line is the client\'s esi, spilled to / reloaded from its argument slot around each inline '
+              'string op (no ebx saved); ours keeps it in ebx. Tonight\'s levers that change how a pointer is '
+              're-read: a codeless identity layer (0x5EB2F0) on line at its uses / at the stores after the string ops, '
+              'a T *const & slot reference, an identity layer around the text passed to the string calls')
+FILE = 'app/client/ui_mfd.cpp'
+SYMBOL = ''
+ADDRESS = 0x5BCE50
+
+import os
+_src = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', FILE), encoding='utf-8').read()
+SIG = 'void MFDInterface::Update_Line(InfoLineStruct &line, bool force)\n'
+_a = _src.index(SIG)
+_b = _src.index('\n}\n', _a) + 3
+BASE = _src[_a:_b]
+MARK = '// NOT EXACT: 0x5BCE50, register only'
+_m = _src.index(MARK)
+MARKLINE = _src[_m:_src.index('\n', _m)]
+ID = 'static inline MFDInterface::InfoLineStruct &Info_Line(MFDInterface::InfoLineStruct &line) { return(line); } '
+IDT = 'static inline char *Text_Of(char *text) { return(text); } '
+
+
+def with_helper(new, helper):
+    # helper on the marker's own line (no line added)
+    return [(MARKLINE + '\n' + BASE, helper + '\n' + new)] if False else [(MARKLINE + '\n' + BASE, MARKLINE.replace('// NOT EXACT', helper + '// NOT EXACT') + '\n' + new)]
+
+
+BODY = BASE[len(SIG):]
+STORE_I = '*(int *)line.Text = value.Int;'
+STORE_F = '*(float *)line.Text = value.Float;'
+
+all_id = SIG + BODY.replace('line.', 'Info_Line(line).')
+store_id = SIG + BODY.replace(STORE_I, '*(int *)Info_Line(line).Text = value.Int;').replace(
+    STORE_F, '*(float *)Info_Line(line).Text = value.Float;')
+cref = SIG + BODY.replace('line.', 'lp->').replace('{\n\tUIMFDValueStruct value;', '{\n\tInfoLineStruct *const &lp = &line; UIMFDValueStruct value;', 1)
+assert cref != SIG + BODY.replace('line.', 'lp->')
+txt_id = SIG + BODY.replace('sprintf(text,', 'sprintf(Text_Of(text),').replace('strcpy(text,', 'strcpy(Text_Of(text),')
+strncpy_id = SIG + BODY.replace('strncpy(line.Text,', 'strncpy(Info_Line(line).Text,').replace(
+    'strcmp(line.Text,', 'strcmp(Info_Line(line).Text,')
+label_id = SIG + BODY.replace('UIMFDLabels[line.Type]', 'UIMFDLabels[Info_Line(line).Type]').replace(
+    'line.Font->', 'Info_Line(line).Font->')
+
+FORMS = {
+    'all_id': with_helper(all_id, ID),
+    'store_id': with_helper(store_id, ID),
+    'cref': [(BASE, cref)],
+    'txt_id': with_helper(txt_id, IDT),
+    'strncpy_id': with_helper(strncpy_id, ID),
+    'label_id': with_helper(label_id, ID),
+    'store_label_id': with_helper(SIG + store_id[len(SIG):].replace('UIMFDLabels[line.Type]', 'UIMFDLabels[Info_Line(line).Type]').replace('line.Font->', 'Info_Line(line).Font->'), ID),
+}

@@ -40,7 +40,7 @@ public:
 	virtual bool Unknown_Dyn24(int a) { return(false); }	// +0x24 0x44B2B0  // NAME 1 [a]: neutral
 	virtual bool Unknown_Dyn28(int a, int b) { return(false); }	// +0x28 0x44B2D0  // NAME 1 [a, b]: neutral
 	virtual bool Unknown_Dyn2C() { return(false); }		// +0x2C 0x44B2F0
-	virtual const char *Unknown_Dyn30() { return("Unnamed ProximityObject"); }	// +0x30 0x44B310
+	virtual const char *Get_Name() { return("Unnamed ProximityObject"); }	// +0x30 0x44B310  // NAME 5: thunk order confirmed, binary.md 5.11
 	virtual Vector3 Unknown_24() = 0;					// +0x34 (named after ClientObjectClass's slot +0x24, see above)
 	virtual Vector3 Unknown_Dyn38() { return(Vector3(1.0f, 0.0f, 0.0f)); }	// +0x38 0x44B330
 	virtual Matrix3D Unknown_Dyn3C() { return(Matrix3D(Unknown_24())); }	// +0x3C 0x44B360 (the identity at slot +0x34's position)
@@ -72,7 +72,7 @@ public:
 	virtual bool Unknown_DynA4(int a) { return(true); }	// +0xA4 0x44B740  // NAME 1 [a]: neutral
 
 	void *Unknown_44AF50(int type, PxCallbackFunction callback, float radius);			// 0x44AF50 (PxWrapper 0x456F60)  // NAME 1 [type, callback, radius]: the factory 0x452140's
-	void *Unknown_44AF80(int type, PxCallbackFunction callback, const Vector3 &extent);	// 0x44AF80 (PxWrapper 0x457190)  // NAME 1 [type, callback, extent]: the factory 0x452460's
+	protected: void *Set_Update_Function(int type, PxCallbackFunction callback, const Vector3 &extent) const; public:	// 0x44AF80 (PxWrapper 0x457190)  // NAME 1 [type, callback, extent]: the factory 0x452460's  // NAME 5: thunk order probable, binary.md 5.11
 	bool Unknown_44AFB0(void *callback);				// 0x44AFB0 (PxWrapper 0x4575E0)  // NAME 1 [callback]: as PxWrapper's
 	bool Unknown_44AFD0();								// 0x44AFD0 (PxWrapper +0x0D; fp_tt.cpp's 0x449EA0 calls it)
 	bool Unknown_44AFF0();								// 0x44AFF0 (PxWrapper +0x0C)

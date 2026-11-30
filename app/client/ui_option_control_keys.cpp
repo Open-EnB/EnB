@@ -161,12 +161,12 @@ void UIOptionControlKeysClass::Unknown_54()
 
 
 // 0x5CA910
-void UIOptionControlKeysClass::Unknown_58()
+void UIOptionControlKeysClass::Activate()
 {
 	if (!Active) {
 		ControlKeysManager *key_manager = ControlKeysManager::Get((SpaceClientClass *)((ClientClass *)Client)->As_Space_Client());
 		FAIL_IF(!key_manager) return;
-		ChatPanelUIBase::Unknown_58();
+		ChatPanelUIBase::Activate();
 	}
 }
 
@@ -184,7 +184,7 @@ void UIOptionControlKeysClass::Unknown_5C()
 }
 // The row first and the button by it, and the font in a local: the client's lea eax for the row and its Create_Peek temp in eax
 // 0x5CA9F0
-bool UIOptionControlKeysClass::Unknown_68(int key)
+bool UIOptionControlKeysClass::Process_Input(int key)
 {
 	if (DialogBoxUI) return(true);
 
@@ -193,7 +193,7 @@ bool UIOptionControlKeysClass::Unknown_68(int key)
 	if (key == 14) return(true);
 
 	if (EditKey) {
-		KeyPress->Unknown_40(false);
+		KeyPress->Enable(false);
 		EditKey = NULL;
 		Refresh();
 	}
@@ -298,7 +298,7 @@ bool UIOptionControlKeysClass::Unknown_68(int key)
 		EditKey = *keys_it;
 		if (EditKey) {
 			FontSys *font = ((RenderObjGadgetClass *)bttn)->Unknown34;	KeyPress->Set_Text(Create_Peek(font));	// NAME 1 [font]: what it holds
-			KeyPress->Unknown_40(true);
+			KeyPress->Enable(true);
 			return(true);
 		}
 		G_ASSERT(false);
@@ -470,7 +470,7 @@ void UIOptionControlKeysClass::Set_Context(int context)
 	Context = context;
 	key_manager->Find_Mappings(&CurrentKeys, context);
 	Slider->Unknown_66FA90((float)CurrentKeys.size(), 11.0f, false);
-	Slider->Unknown_A4(0.0f, false);
+	Slider->Set_Value(0.0f, false);
 	Refresh();
 }
 
@@ -514,22 +514,22 @@ void UIOptionControlKeysClass::Refresh()
 		FAIL_IF(!Secondary[lp]) continue;
 		FAIL_IF(!HardCodedKey[lp]) continue;
 		if (keys_it == CurrentKeys.end()) {
-			Primary[lp]->Unknown_40(false);
-			Secondary[lp]->Unknown_40(false);
+			Primary[lp]->Enable(false);
+			Secondary[lp]->Enable(false);
 			HardCodedKey[lp]->Set_Hidden(true);
 			KeyName[lp]->Change_Text("", 0);
 			continue;
 		}
 		const std::string &hard_coded = (*keys_it)->Get_Unknown20();	// NAME 1: neutral (D10)
 		if (hard_coded.length() == 0) {
-			Primary[lp]->Unknown_40(true);
-			Secondary[lp]->Unknown_40(true);
+			Primary[lp]->Enable(true);
+			Secondary[lp]->Enable(true);
 			std::string key_text;						// NAME 1: neutral (D10)
 			Set_Key_Text(Primary[lp], (*keys_it)->Get_Key_String(0, key_text));
 			Set_Key_Text(Secondary[lp], (*keys_it)->Get_Key_String(1, key_text));
 		} else {
-			Primary[lp]->Unknown_40(false);
-			Secondary[lp]->Unknown_40(false);
+			Primary[lp]->Enable(false);
+			Secondary[lp]->Enable(false);
 			HardCodedKey[lp]->Change_Text(hard_coded.c_str(), 0);
 			HardCodedKey[lp]->Set_Hidden(false);
 			HardCodedKey[lp]->Unknown_6CE910(false);

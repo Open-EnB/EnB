@@ -101,7 +101,22 @@ void Font32Bit::Minimize_Font_Image(SurfaceClass * surface)
 **	Brings each character's cell in to its pixels (font3d.cpp's Make_Proportional): U / width tables,
 **	CharWidthTable, then the common top and the height of all characters.
 */
-// NOT EXACT: (D64) register allocation: the client keeps x0 and this in memory and y0 in ebx; ours this in ebx, y0 in memory (the fallback's arms with left = x0 in each, 84 -> 75 masked rows)
+static inline void Empty_Cell(int x0, int fixed, int spacing, int &left, int &right)	// NAME 2: inline only: Make_Proportional's cell for a character with no pixels (the layer gives the client's registers in 0x6BC120's fallback)
+{
+	if (right <= left) {
+		if (fixed != 0) {
+			left = x0; right = x0 + fixed;
+		} else {
+			left = x0;
+			right = x0 + 1;
+			if (spacing < 0) {
+				right -= spacing;
+			}
+		}
+	}
+}
+
+// NOT EXACT: (D64) register allocation: masked 75 -> 34 with the fallback behind Empty_Cell; left: the client keeps x0 and this in memory (its frame 0x3C, ours 0x38) and MinSpacing in esi
 void Font32Bit::Make_Proportional(SurfaceClass * surface)
 {
 	SurfaceClass::SurfaceDescription sd;
@@ -127,17 +142,7 @@ void Font32Bit::Make_Proportional(SurfaceClass * surface)
 				fixed = 1 - MinSpacing;
 			}
 		}
-		if (right <= left) {
-			if (fixed != 0) {
-				left = x0; right = x0 + fixed;
-			} else {
-				left = x0;
-				right = x0 + 1;
-				if (MinSpacing < 0) {
-					right -= MinSpacing;
-				}
-			}
-		}
+		Empty_Cell(x0, fixed, MinSpacing, left, right);
 		if (minb.J - y0 < top) {
 			top = minb.J - y0;
 		}
@@ -156,11 +161,6 @@ void Font32Bit::Make_Proportional(SurfaceClass * surface)
 	CharHeight = bottom - top + 1;
 	VHeight = (float)CharHeight / height;
 }
-
-
-
-
-
 
 
 

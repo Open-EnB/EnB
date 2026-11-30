@@ -27,20 +27,20 @@ public:
 	MissionInterface(SpaceClientClass *client);						// 0x5C4170 (0xEC bytes; deleting 0x5C42B0)  // NAME 1 [client]: as BioInterface's
 	virtual ~MissionInterface();							// 0x5C42E0 ('fa_TSI22A.ini' unloaded)
 	virtual void Unknown_54();							// 0x5C4610 (FAIL_IFs '!DescriptionPanel' / '!forfeit', G_ASSERTs on the button textures)
-	virtual void Unknown_58();							// 0x5C4BB0 (activated: 0x5C5330(true) under a sort scope)
+	virtual void Activate();							// 0x5C4BB0 (activated: 0x5C5330(true) under a sort scope)  // NAME 3: override of the NAME 5 virtual
 	virtual void Unknown_5C();							// 0x5C4C40 (deactivated: the dialog box's +0x5C, 0x5C5DB0(-1))
 	virtual void Unknown_60();							// 0x5C4C90 (FAIL_IFs '!sclient' / '!ad_player')
-	virtual bool Unknown_68(int key);					// 0x5C4EA0 (keys 1..3 a mission, 6 the slider)  // NAME 1 [key]: InterfaceClass's
+	virtual bool Process_Input(int key);					// 0x5C4EA0 (keys 1..3 a mission, 6 the slider)  // NAME 1 [key]: InterfaceClass's  // NAME 3: override of the NAME 5 virtual
 	virtual void Unknown_7C(UIViewClass *view, bool arg);	// 0x5C4490 (the dialog box made again over the view)  // NAME 1 [view, arg]: InterfaceClass's
 	void Unknown_5C4FC0(std::vector<DeltaMission *> &missions);	// 0x5C4FC0 (FAIL_IFs '!sclient' / '!ad_player' / '!ad_missions' / '!delta_item': the player's named missions, the newest first)  // NAME 1 [missions]: neutral
 	void Unknown_5C5500(unsigned int cur_mission_idx);	// 0x5C5500 (FAIL_IFs / G_ASSERT l.397-450: a row's number, title and description)  // NAME 3 [cur_mission_idx]: the FAIL_IF's
-	void Unknown_5C5AC0(unsigned int cur_mission_idx, bool arg);	// 0x5C5AC0 (a row's time left, 'Time%02d_TSI22A'; FAIL_IF l.473 'cur_mission_idx >= MISSIONS_PER_PAGE')  // NAME 1 [arg]: neutral (cur_mission_idx: the FAIL_IF's)
+	private: void Render_Time(unsigned int cur_mission_idx, bool arg) const; public:	// 0x5C5AC0 (a row's time left, 'Time%02d_TSI22A'; FAIL_IF l.473 'cur_mission_idx >= MISSIONS_PER_PAGE')  // NAME 1 [arg]: neutral (cur_mission_idx: the FAIL_IF's)  // NAME 5: thunk order probable, binary.md 5.11
 	void Unknown_5C5330(bool arg);						// 0x5C5330 (the page shown again; no asserts of its own: l.397-450 are 0x5C5500's)  // NAME 1 [arg]: neutral
 	void Unknown_5C5DB0(int new_mission);				// 0x5C5DB0 (FAIL_IFs l.528-538: the selected mission's details, the forfeit button)  // NAME 3 [new_mission]: the FAIL_IFs'
 	LineDisplayClientClass *Get_Client() { return(Client); }	// (inline: 0x5C5DB0's FAIL_IF '!Get_Client()', as CharacterInfoInterface's)  // NAME 3: the FAIL_IF's
 	void Unknown_5C6610();								// 0x5C6610 (G_ASSERTs l.688-690)
 	void Unknown_5C66D0();								// 0x5C66D0
-
+	void Unknown_5C68C0(bool arg); bool Unknown_5C6960(); // NAME 1: neutral helpers (D10); arg neutral. 0x5C68C0 / 0x5C6960
 	RenderObjClass *DescriptionPanel;					// +0xAC (the 'tsi23a' model: its fonts added to the font manager; 'FORFEIT', 'Forfeit_TSI22A')  // NAME 3: the FAIL_IF's (l.123)
 	TextureClass *StandardBttnTexture;					// +0xB0  // NAME 3: the G_ASSERT's (l.147)
 	TextureClass *SelectedBttnTexture;					// +0xB4  // NAME 3: the G_ASSERT's (l.151)

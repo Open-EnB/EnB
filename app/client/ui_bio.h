@@ -17,10 +17,10 @@ public:
 	BioInterface(SpaceClientClass *client);						// 0x5603E0 (0xB0 bytes; slot 0x560630)  // NAME 1 [client]: what the base's 0x5BB320 takes
 	virtual ~BioInterface();								// 0x560660
 	virtual void Unknown_54();							// 0x560740 (InterfaceClass's: slot +0x10)
-	virtual void Unknown_58();							// 0x560760 (the font for the mesh, when not active)
+	virtual void Activate();							// 0x560760 (the font for the mesh, when not active)  // NAME 3: override of the NAME 5 virtual
 	virtual void Unknown_5C();							// 0x5607A0 (the font taken off, when active)
 	virtual void Unknown_60();							// 0x5607E0 (the base's)
-	virtual bool Unknown_68(int key);					// 0x560800 (keys 1 and 2)  // NAME 1 [key]: InterfaceClass's
+	virtual bool Process_Input(int key);					// 0x560800 (keys 1 and 2)  // NAME 1 [key]: InterfaceClass's  // NAME 3: override of the NAME 5 virtual
 
 	GadgetSlider *UnknownAC;							// +0xAC (the destructor takes its model off)
 };

@@ -1,0 +1,46 @@
+HYPOTHESIS = 'load order SR, CR, CS, SS (client +0x10 +0x18 +0xC +0x14) with SR and CS spilled: unsigned __int64 locals (CP1 next), DurationClass locals and differences, night 2026-11-28 lever 4 (address-taken memory locals) and lever 3 (initialised at the declaration)'
+FILE = 'app/client/cpacket.cpp'
+SYMBOL = '?Process_Packet@SetClientTimePacketClass@@UAE_NPAX@Z'
+ADDRESS = 0x737960
+
+OLD = '''	__int64 server_received = ServerReceived;
+	__int64 client_received = ClientReceived;
+	__int64 client_sent = ClientSent;
+	__int64 server_sent = ServerSent;
+	__int64 client_total = client_received + client_sent; __int64 server_total = server_sent + server_received;
+	__int64 client_time = client_received - client_sent; __int64 server_time = server_sent - server_received; DurationClass rtt(client_time - server_time); __int64 correction = (server_total - client_total) / 2;
+'''
+
+
+def f(t):
+    return [(OLD, t)]
+
+
+FORMS = {
+    'u64': f(OLD.replace('	__int64 server_received', '	unsigned __int64 server_received')
+             .replace('	__int64 client_received', '	unsigned __int64 client_received')
+             .replace('	__int64 client_sent', '	unsigned __int64 client_sent')
+             .replace('	__int64 server_sent', '	unsigned __int64 server_sent')),
+    'dur4': f('''	DurationClass server_received = ServerReceived;
+	DurationClass client_received = ClientReceived;
+	DurationClass client_sent = ClientSent;
+	DurationClass server_sent = ServerSent;
+	__int64 client_total = client_received.Get() + client_sent.Get(); __int64 server_total = server_sent.Get() + server_received.Get();
+	DurationClass client_time = client_received - client_sent; DurationClass server_time = server_sent - server_received; DurationClass rtt(client_time - server_time); __int64 correction = (server_total - client_total) / 2;
+'''),
+    'addr_sr_cs': f(OLD.replace('/ 2;\n', '/ 2; if (0) { Unknown_BE71D4 = (unsigned int)&server_received + (unsigned int)&client_sent; }\n')),
+    'noloc': f('''	__int64 client_total = (__int64)ClientReceived + ClientSent; __int64 server_total = (__int64)ServerSent + ServerReceived;
+	__int64 client_time = (__int64)ClientReceived - ClientSent; __int64 server_time = (__int64)ServerSent - ServerReceived;
+	DurationClass rtt(client_time - server_time); __int64 correction = (server_total - client_total) / 2;
+
+
+
+'''),
+    'sums_first': f('''	__int64 server_received = ServerReceived;
+	__int64 client_received = ClientReceived;
+	__int64 client_sent = ClientSent;
+	__int64 server_sent = ServerSent;
+	__int64 client_total = client_received + client_sent; __int64 server_total = server_sent + server_received; __int64 correction = (server_total - client_total) / 2;
+	__int64 client_time = client_received - client_sent; __int64 server_time = server_sent - server_received; DurationClass rtt(client_time - server_time);
+'''),
+}

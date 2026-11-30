@@ -93,7 +93,7 @@ void UIAvatrPullClass::Unknown_5859A0()
 {
 	if (Gadget && Pull) {
 		AABoxClass box;
-		Gadget->Unknown_64(box);
+		Gadget->Get_Bounding_Box(box);
 		Matrix3D m = Pull->Get_Transform();
 		m.Set_X_Translation(box.Center.X);
 		m.Set_Y_Translation(box.Center.Y);
@@ -273,7 +273,7 @@ void UIAvatrUnknown2ECStruct::Unknown_585F30()
 {
 	for (int i = 0; i < 2; i++) {
 		if (Unknown00[i]) {
-			Unknown00[i]->Unknown_40(true);
+			Unknown00[i]->Enable(true);
 		}
 	}
 }
@@ -284,7 +284,7 @@ void UIAvatrUnknown2ECStruct::Unknown_585F60()
 {
 	for (int i = 0; i < 2; i++) {
 		if (Unknown00[i]) {
-			Unknown00[i]->Unknown_40(false);
+			Unknown00[i]->Enable(false);
 		}
 	}
 }

@@ -58,7 +58,7 @@ class CensusTests(unittest.TestCase):
         self.assertEqual(score['Counter'], 2)
         self.assertEqual(score['m_Value'], 3)
         self.assertEqual(score['m_Unknown10'], 1)         # untagged placeholder (D10)
-        self.assertEqual(score['MODE_A'], 5)              # untagged: counts as 5 (D56)
+        self.assertEqual(score['MODE_A'], 0)              # untagged: its own category 0
 
     def test_out_of_class_definition_takes_the_declaration_score(self):
         text = 'class A {\n int Get();	// NAME 3: x\n};\nint A::Get() { return 1; }\n'

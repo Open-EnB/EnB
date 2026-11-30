@@ -203,7 +203,7 @@ void Unknown_57D6C0(SpaceClientClass *sclient, bool *lock_speed, bool *lock_orie
 
 // gadget.cpp's and view.cpp's gadgets the set-up makes, as far as it makes them
 #include "viewbttn.h"	// ViewButtonClass, 0x6B56A0: viewbttn.cpp's gadget (+0xAC)
-class CtrnGadgetClass : public GadgetClass { public: CtrnGadgetClass(int x, int y, int width, int height, LineDisplayClientClass *client); virtual bool Unknown_30(float x, float y); char Unknown30[0x50 - 0x30]; };	// 0x50A850 (0x50 bytes): ctrngadg.h's, as far as the set-up makes it (that header's gadget.h clashes with this file's GadgetClass)  // NAME 3: ctrngadg.h's (D24 class-from-file)
+class CtrnGadgetClass : public GadgetClass { public: CtrnGadgetClass(int x, int y, int width, int height, LineDisplayClientClass *client); virtual bool Is_Over(float x, float y); char Unknown30[0x50 - 0x30]; };	// 0x50A850 (0x50 bytes): ctrngadg.h's, as far as the set-up makes it (that header's gadget.h clashes with this file's GadgetClass)  // NAME 3: ctrngadg.h's (D24 class-from-file)
 
 RefCountPtr<RenderObjClass> Unknown_497300(RenderObjClass *robj);	// 0x497300 (cdecl, ro_funcs.cpp's neighbourhood)  // NAME 1 [robj]: neutral
 
@@ -370,7 +370,7 @@ void CockpitInterface::Unknown_54()
 	gadget = new UIBackGadget(Unknown_497300(InterfaceMesh->Peek_Object()));
 	gadget->Unknown_28(&Layer);
 	Unknown64.Unknown_6870E0(gadget, 0x4F, View, 1, 0);
-	Unknown_10();
+	Initialize();
 }
 
 #include "camera_manager.h"
@@ -437,17 +437,17 @@ void CockpitInterface::Unknown_7C(UIViewClass *view, bool arg)
 }
 
 // 0x57F080
-void CockpitInterface::Unknown_58()
+void CockpitInterface::Activate()
 {
 	if (Unknown148 == 0) {
 		InterfaceSortScopeClass sort(this);
 		Unknown148 = 1;
 		ClientObjectClass *avatar = ((ClientClass *)Client)->Get_Avatar();
 		if (avatar) Unknown_582190(avatar, 0);
-		UnknownDC->Unknown_58();
-		Scan->Unknown_58();
+		UnknownDC->Activate();
+		Scan->Activate();
 		Unknown_584110();
-		Unknown5BB320Class::Unknown_58();
+		Unknown5BB320Class::Activate();
 		LocalInterfaceSort view_sort(View, 0);
 		Unknown0B0->Add(Layer.Peek_Scene());
 	}
@@ -641,7 +641,7 @@ void CockpitInterface::Unknown_70(ControlKeysManager *manager)
 	manager->Add_Keys((ControlKeyListClass *)Unknown4C, std::string("Warp"), (void *)3, 0x1000);
 }
 // 0x57FCC0
-void CockpitInterface::Unknown_74(ControlKeysManager *manager)
+void CockpitInterface::Set_Control_Keys(ControlKeysManager *manager)
 {
 
 	FAIL_IF(!manager) return;
@@ -699,7 +699,7 @@ template<class C> inline C *Unknown_Cpit_Find_Set_Field2(DeltaContainer *root, c
 
 // 0x5806E0: the steering keys (the client's key ids 2 .. 21; 0x48, 0x4B .. 0x4E taken, others not)
 // (the cases break to one return(true), the client's single 0x58123F; the inner switches list case 3 first, the client's EH state order; the dead Peeks after the case 10 / 11 and case 12 engine tests spend the inline budget so their 0x584000 copies call the find out of line, 0x546710, as the client's: D272)
-bool CockpitInterface::Unknown_68(int key)
+bool CockpitInterface::Process_Input(int key)
 {
 	SpaceClientClass *sclient = (SpaceClientClass *)Client;
 	bool lock_speed;
@@ -1069,7 +1069,7 @@ void CockpitInterface::Unknown_60()
 	if (((SpaceClientClass *)((ClientClass *)Client)->As_Space_Client())->Unknown_750B60()) {
 		if (!Unknown13D) {
 			LoadingViewClass *loading = ((SpaceClientClass *)((ClientClass *)Client)->As_Space_Client())->LoadingView;
-			if (loading && loading->Unknown68) loading->Unknown_692330();
+			if (loading && loading->Unknown68) loading->Stop_Loading();
 			((ClientClass *)Client)->Send_Packet(&MovementPacketClass(Unknown_Avatar_ID(Client), 4));
 			((SpaceClientClass *)((ClientClass *)Client)->As_Space_Client())->Unknown_745E40(0, false);
 			Unknown144 = 0;
@@ -1087,7 +1087,7 @@ void CockpitInterface::Unknown_60()
 			Unknown13F = false;
 		}
 		if (!Unknown13F) {
-			Unknown0B4->Unknown_40(1);
+			Unknown0B4->Enable(1);
 			GadgetClass::Set_Tooltip(Unknown0B4, "UI_CPIT", "RESCUE");
 			Unknown_5845A0();
 		}
@@ -1205,7 +1205,7 @@ void CockpitInterface::Unknown_581F90(ClientObjectClass *hulk)
 
 
 
-		if (HulkUI) HulkUI->Unknown_58(); else G_ASSERT(HulkUI);
+		if (HulkUI) HulkUI->Activate(); else G_ASSERT(HulkUI);
 		((SpaceClientClass *)((ClientClass *)Client)->As_Space_Client())->Unknown_744560(11);
 	}
 }
@@ -1227,7 +1227,7 @@ void CockpitInterface::Unknown_5820C0(bool on)
 		G_ASSERT(CurrentHarvestable == 0);
 		CurrentHarvestable = Scan->Object;
 		G_ASSERT(CurrentHarvestable != 0);
-		Unknown0CC->Unknown_58();
+		Unknown0CC->Activate();
 	} else {
 		CurrentHarvestable = NULL;
 		Unknown0CC->Unknown_5C();
@@ -1289,9 +1289,9 @@ void CockpitInterface::Unknown_5821C0(ClientObjectClass *avatar)
 			bool engine = Unknown_Cpit_Engine(this);
 			bool locked = lock_speed ? lock_speed->Value : false;
 			bool on = engine && !locked;
-			Unknown0B8->Unknown_40(on);
-			Unknown0BC->Unknown_40(on);
-			Unknown0B4->Unknown_40(on);
+			Unknown0B8->Enable(on);
+			Unknown0BC->Enable(on);
+			Unknown0B4->Enable(on);
 			if (engine) Unknown13E = true;
 			Unknown_5845A0();
 		}
@@ -1300,37 +1300,37 @@ void CockpitInterface::Unknown_5821C0(ClientObjectClass *avatar)
 		DeltaTemplateClass<bool> *lock_orient = Unknown_Find_Changed<DeltaTemplateClass<bool> >(aux, "LockOrient");
 		if (lock_orient) {
 			if (lock_orient->Value) {
-				Unknown0C0->Unknown_40(0);
-				Unknown0C4->Unknown_40(0);
+				Unknown0C0->Enable(0);
+				Unknown0C4->Enable(0);
 			} else {
-				Unknown0C0->Unknown_40(1);
-				Unknown0C4->Unknown_40(1);
+				Unknown0C0->Enable(1);
+				Unknown0C4->Enable(1);
 			}
 		}
 	}
 	CameraManagerClass *camera = ((SpaceClientClass *)((ClientClass *)Client)->As_Space_Client())->CameraManager;
 	if (camera && camera->Unknown_79B600()) {
 		if (Unknown0B4->Is_Enabled()) {
-			Unknown0B4->Unknown_40(0);
+			Unknown0B4->Enable(0);
 			GadgetClass::Set_Tooltip(Unknown0B4, "UI_CPIT", "CANNOT_WARP");
 			Unknown13E = true;
 			Unknown_5845A0();
 		}
 	} else if (Unknown13D) {
 		if (!Unknown13E) {
-			Unknown0B4->Unknown_40(1);
+			Unknown0B4->Enable(1);
 			GadgetClass::Set_Tooltip(Unknown0B4, "UI_CPIT", "RESCUE");
 			Unknown13E = true;
 		} else if (Unknown13F) {
-			Unknown0B4->Unknown_40(0);
+			Unknown0B4->Enable(0);
 		}
 	} else if (((SpaceClientClass *)((ClientClass *)Client)->As_Space_Client())->ViewMode == 1) {
 		GadgetClass::Set_Tooltip(Unknown0B4, "UI_CPIT", "ON_PLANET");
-		Unknown0B4->Unknown_40(0);
+		Unknown0B4->Enable(0);
 		Unknown_5845A0();
 	} else if (((SpaceClientClass *)((ClientClass *)Client)->As_Space_Client())->ViewMode == 5) {
 		GadgetClass::Set_Tooltip(Unknown0B4, "UI_CPIT", "GAS_GIANT");
-		Unknown0B4->Unknown_40(0);
+		Unknown0B4->Enable(0);
 		Unknown_5845A0();
 	} else {
 		{
@@ -1338,11 +1338,11 @@ void CockpitInterface::Unknown_5821C0(ClientObjectClass *avatar)
 			if (warp) {
 				if (warp->Value == 2) {
 					Unknown150 = true;
-					Unknown0B4->Unknown_40(1);
+					Unknown0B4->Enable(1);
 					GadgetClass::Set_Tooltip(Unknown0B4, "UI_CPIT", "WARP");
 				} else {
 					Unknown150 = false;
-					Unknown0B4->Unknown_40(0);
+					Unknown0B4->Enable(0);
 					if (warp->Value == 1) GadgetClass::Set_Tooltip(Unknown0B4, "UI_CPIT", "NO_WARP");
 					else GadgetClass::Set_Tooltip(Unknown0B4, "UI_CPIT", "CANNOT_WARP");
 				}
@@ -1356,11 +1356,11 @@ void CockpitInterface::Unknown_5821C0(ClientObjectClass *avatar)
 				switch (state->Value) {
 					case 0:
 						if (Unknown150) {
-							Unknown0B4->Unknown_40(1);
+							Unknown0B4->Enable(1);
 							Unknown_5845A0();
 							GadgetClass::Set_Tooltip(Unknown0B4, "UI_CPIT", "WARP");
 						} else {
-							Unknown0B4->Unknown_40(0);
+							Unknown0B4->Enable(0);
 							Unknown_5845A0();
 							DeltaTemplateClass<int> *warp = Unknown_Find_Valid_Field<DeltaTemplateClass<int> >(aux, "WarpAvailable"); aux->Children.size(); aux->Children.size();
 							if (warp && warp->Value == 1) {
@@ -1371,23 +1371,23 @@ void CockpitInterface::Unknown_5821C0(ClientObjectClass *avatar)
 						}
 						break;
 					case 10:
-						Unknown0B4->Unknown_40(0);
+						Unknown0B4->Enable(0);
 						Unknown_5845A0();
 						GadgetClass::Set_Tooltip(Unknown0B4, "UI_CPIT", "WARP_LOW");
 						break;
 					case 4:
-						Unknown0B4->Unknown_40(0);
+						Unknown0B4->Enable(0);
 						Unknown_5845A0();
 						GadgetClass::Set_Tooltip(Unknown0B4, "UI_CPIT", "WARP_LOCKED");
 						break;
 					case 5:
-						Unknown0B4->Unknown_40(0);
+						Unknown0B4->Enable(0);
 						Unknown_5845A0();
 						GadgetClass::Set_Tooltip(Unknown0B4, "UI_CPIT", "WARP_ENGINE_NOT_INSTALLED");
 						break;
 					case 3: case 6: case 7: case 8: case 9: case 11:
 					{
-						Unknown0B4->Unknown_40(0);
+						Unknown0B4->Enable(0);
 						Unknown_5845A0();
 						GadgetClass::Set_Tooltip(Unknown0B4, "UI_CPIT", "WARP_WAIT");
 						DeltaTemplateClass<DurationClass> *time = Unknown_Cpit_Find_Set_Field<DeltaTemplateClass<DurationClass> >(aux, "WarpTriggerTime");
@@ -2037,7 +2037,7 @@ void CockpitInterface::Unknown_584690(IncapacitanceDetailsPacket *packet)
 	Unknown0E0->Unknown_553370(packet->Unknown128);
 	Unknown0E0->Unknown_553500(first);
 	Unknown0E0->Unknown_5537A0(second);
-	Unknown0E0->Unknown_58();
+	Unknown0E0->Activate();
 	Unknown0E4 = true;
 }
 

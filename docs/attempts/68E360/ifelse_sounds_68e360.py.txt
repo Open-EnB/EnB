@@ -1,0 +1,20 @@
+HYPOTHESIS = '0x68E360 (W2b) batch 3: the per-branch literal pushes are an if / else of two identical calls (VC6 hoists the common push 2 and cross-jumps the calls): ui_buff 0x561B40 and ui_ptrade 0x5E2F70 compile so, exact'
+FILE = 'app/client/inv_render.cpp'
+SYMBOL = 'Unknown68DC20Class::Update_Render'
+ADDRESS = 0x68E360
+W = '\t\t\t\tSoundLibrary::Play_2D_Sound(on ? "shortcut_activate_weapon.wav" : "shortcut_deactivate_weapon.wav", 2);\n'
+D = '\t\t\t\tSoundLibrary::Play_2D_Sound(on ? "shortcut_activate_ability_sn_1.wav" : "shortcut_deactivate_ability.wav", 2);\n'
+WA, WD = '"shortcut_activate_weapon.wav"', '"shortcut_deactivate_weapon.wav"'
+DA, DD = '"shortcut_activate_ability_sn_1.wav"', '"shortcut_deactivate_ability.wav"'
+def ie(a, b, cond='on'):
+    return '\t\t\t\tif (%s) SoundLibrary::Play_2D_Sound(%s, 2); else SoundLibrary::Play_2D_Sound(%s, 2);\n' % (cond, a, b)
+def ieb(a, b, cond='on'):
+    return '\t\t\t\tif (%s) { SoundLibrary::Play_2D_Sound(%s, 2); } else { SoundLibrary::Play_2D_Sound(%s, 2); }\n' % (cond, a, b)
+FORMS = {
+  'ie_both': [(W, ie(WA, WD)), (D, ie(DA, DD))],
+  'ie_w': [(W, ie(WA, WD))],
+  'ie_d': [(D, ie(DA, DD))],
+  'ieb_both': [(W, ieb(WA, WD)), (D, ieb(DA, DD))],
+  'ie_not': [(W, ie(WD, WA, '!on')), (D, ie(DD, DA, '!on'))],
+  'ie_eqfalse': [(W, ie(WD, WA, 'on == false')), (D, ie(DD, DA, 'on == false'))],
+}

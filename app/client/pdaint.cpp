@@ -94,7 +94,7 @@ void PDAInterface::Unknown_54()
 
 	Unknown64.Unknown_6870E0(new UIBackGadget(InterfaceMesh), 0xE, View, 1, 0);
 	Experience = new UIExperienceClass(InterfaceMesh.Peek(), this);
-	Unknown_10();
+	Initialize();
 }
 
 
@@ -152,7 +152,7 @@ void PDAInterface::Unknown_60()
 			Experience->Unknown_10();
 		}
 		if (UnknownB0 && !client->Bridge->Is_Busy()) {
-			UnknownB0->Unknown_58();
+			UnknownB0->Activate();
 			if (UnknownB0.Peek() == Cargo.Peek()) {
 				UnknownB0 = NULL;
 				if (OpenedCargoInterface.Peek() == Equipment.Peek()) {
@@ -206,7 +206,7 @@ inline void PDA_Close_Window(ChatPanelUIBase *window) { window->Unknown_5C(); wi
 
 
 // 0x693E70 (NOT EXACT: layout (0.94): the client has one play block, right after case 10's inner else, that every other path jumps to (eax = the name); ours keeps a second copy after the switch. The 40 name is one label in case 1: the client's cases 2 and 3/8 jump to its block)
-bool PDAInterface::Unknown_68(int key)
+bool PDAInterface::Process_Input(int key)
 {
 	if (!UnknownBC) {
 		return(true);
@@ -343,7 +343,7 @@ play40:
 		if (Ping->Is_Active()) {
 			Ping->Unknown_5C();
 		} else {
-			Ping->Unknown_58();
+			Ping->Activate();
 		}
 		break;
 	default:
@@ -361,9 +361,9 @@ play:
 }
 
 // 0x694AD0
-void PDAInterface::Unknown_58()
+void PDAInterface::Activate()
 {
-	InterfaceClass::Unknown_58();
+	InterfaceClass::Activate();
 }
 
 // 0x694AF0
@@ -467,7 +467,7 @@ void PDAInterface::Unknown_70(ControlKeysManager *manager)
 }
 
 // 0x695110
-void PDAInterface::Unknown_74(ControlKeysManager *manager)
+void PDAInterface::Set_Control_Keys(ControlKeysManager *manager)
 {
 
 	FAIL_IF(!manager) return;
@@ -754,7 +754,7 @@ void PDAInterface::Unknown_695FE0(bool on)
 			Unknown_5C();
 			return;
 		}
-		Unknown_58();
+		Activate();
 	}
 }
 

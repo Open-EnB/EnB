@@ -52,14 +52,14 @@ public:
 	virtual void Unknown_20(int arg);									// +0x20 0x670990 (the tooltip from the render)  // NAME 1 [arg]: the base's
 	virtual RenderObjClass *Unknown_24(Vector3 *position, float *frame, bool indicator);	// +0x24 0x670CF0
 	virtual bool Unknown_2C(KernelEventClass *event, float x, float y, unsigned int mask);	// +0x2C 0x670B20 (highlight, press, report to SlotIFace)
-	virtual bool Unknown_30(float x, float y);							// +0x30 0x670AF0
-	virtual void Unknown_40(bool on);									// +0x40 0x670AB0
-	virtual void Unknown_90(class TextureClass *texture);				// +0x90 0x670D20 (G_ASSERT 'false')
+	virtual bool Is_Over(float x, float y);							// +0x30 0x670AF0  // NAME 5: thunk order confirmed, binary.md 5.11
+	virtual void Enable(bool on);									// +0x40 0x670AB0  // NAME 5: thunk order confirmed, binary.md 5.11
+	virtual void Set_Texture(class TextureClass *texture);				// +0x90 0x670D20 (G_ASSERT 'false')  // NAME 5: thunk order confirmed, binary.md 5.11
 	virtual Vector3 Unknown_9C();										// +0x9C 0x670D50 (the base's, darkened when the render says so)
 	virtual Vector3 Unknown_A0();										// +0xA0 0x670DE0
 	virtual SlotDataShortcutGadget *Unknown_A4() { return(NULL); }			// +0xA4 0x670760
 	virtual void Unknown_A8(bool arg);									// +0xA8 0x670CB0 (the render's +0x2C)  // NAME 1 [arg]: neutral
-	virtual void Unknown_AC(int slot);									// +0xAC 0x670890 (the render's +0x40, the tooltip)  // NAME 1 [slot]: as the render's
+	virtual void Set_Slot(int slot);									// +0xAC 0x670890 (the render's +0x40, the tooltip)  // NAME 1 [slot]: as the render's  // NAME 5: thunk order probable, binary.md 5.11
 
 	int Unknown_670910();												// 0x670910 (the render's +0x20, or -1)
 	int Unknown_670950();												// 0x670950 (the render's +0x08, or 0)

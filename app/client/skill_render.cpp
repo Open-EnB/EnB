@@ -103,9 +103,9 @@ SkillRenderClass::~SkillRenderClass()
 
 
 // 0x6A6250
-bool SkillRenderClass::Unknown_08(SlotDataClass *sd, RenderObjClass *robj)
+bool SkillRenderClass::Init(SlotDataClass *sd, RenderObjClass *robj)
 {
-	if (!SlotDataRenderClass::Unknown_08(sd, robj)) {
+	if (!SlotDataRenderClass::Init(sd, robj)) {
 		return(false);
 	}
 	ValidityIndicator = Create_NEW(WW3DAssetManager::Get_Instance()->Create_Render_Obj("item_dark"));
@@ -136,16 +136,16 @@ bool SkillRenderClass::Unknown_08(SlotDataClass *sd, RenderObjClass *robj)
 
 
 // 0x6A6550
-void SkillRenderClass::Unknown_2C(bool force)
+void SkillRenderClass::Update_Render(bool force)
 {
-	SkillDataClass *skills = Unknown_6A7310();
+	SkillDataClass *skills = Peek_Skill_Data();
 	FAIL_IF(!skills) return;
 
 	int slot = Unknown20;
 	if (slot != -1 && skills->Unknown_6A5470(slot)) {
 		force = true;
 	}
-	SlotDataRenderClass::Unknown_2C(force);
+	SlotDataRenderClass::Update_Render(force);
 
 	if (Unknown38 == 0 || Unknown38 == 1) {
 		int active = skills->Get_Skill_Powerup_Ability_Number();
@@ -199,7 +199,7 @@ void SkillRenderClass::Unknown_2C(bool force)
 			return;
 	}
 
-	SpaceClientClass *sclient = Unknown_6A7310()->Unknown20;
+	SpaceClientClass *sclient = Peek_Skill_Data()->Unknown20;
 
 	FAIL_IF(!sclient) return;
 	ClientObjectClass *a = sclient->Get_Target();
@@ -210,7 +210,7 @@ void SkillRenderClass::Unknown_2C(bool force)
 		}
 	}
 
-	SkillDataClass *skill_data = Unknown_6A7310();
+	SkillDataClass *skill_data = Peek_Skill_Data();
 
 
 
@@ -299,7 +299,7 @@ const char *SkillRenderClass::Unknown_10(const char *serial_string)
 
 	FAIL_IF(string.empty()) return(0);
 	Unknown_6A72E0(SkillAbilityNamesDatabase::Unknown_815260(string), false);
-	Unknown_40(slot);
+	Set_Slot(slot);
 	return(state);
 }
 
@@ -312,7 +312,7 @@ TextureClass *SkillRenderClass::Unknown_34()
 // 0x6A6EC0
 bool SkillRenderClass::Unknown_38(Vector3 &color)
 {
-	unsigned int level = Unknown_6A7310()->Get_Level(Unknown20);
+	unsigned int level = Peek_Skill_Data()->Get_Level(Unknown20);
 	color.Set(0.2f, 0.2f, 0.2f);
 	if (Unknown34 >= 0) {
 		Unknown815320Struct *ability = SkillAbilityNamesDatabase::Unknown_815320(Unknown34);
@@ -346,7 +346,7 @@ void SkillRenderClass::Unknown_44(SlotDataRenderClass *render)
 
 
 // 0x6A7020
-void SkillRenderClass::Unknown_40(int slot)
+void SkillRenderClass::Set_Slot(int slot)
 {
 	if (slot == -1) {
 		Unknown34 = -1;
@@ -354,7 +354,7 @@ void SkillRenderClass::Unknown_40(int slot)
 		const Unknown8155B0Struct &s_ability = SkillAbilityNamesDatabase::Unknown_8155B0(slot);
 		FAIL_IF(!s_ability.NumActivatable) return;
 
-		SkillDataClass *skill_data = Unknown_6A7310();
+		SkillDataClass *skill_data = Peek_Skill_Data();
 
 		FAIL_IF(!skill_data) return;
 		unsigned int level = skill_data->Get_Level(slot);
@@ -365,7 +365,7 @@ void SkillRenderClass::Unknown_40(int slot)
 			}
 		}
 	}
-	SlotDataRenderClass::Unknown_40(slot);
+	SlotDataRenderClass::Set_Slot(slot);
 }
 
 
@@ -386,7 +386,7 @@ const char *SkillRenderClass::Unknown_28(std::string *string)
 		return("LOC_SHORTCUT_OPEN");
 	}
 	Unknown815320Struct *ability = SkillAbilityNamesDatabase::Unknown_815320(Unknown34);
-	unsigned int level = Unknown_6A7310()->Get_Level(Unknown20);
+	unsigned int level = Peek_Skill_Data()->Get_Level(Unknown20);
 	bool enough = ability->Unknown18 <= level;
 	SkillAbilityNamesDatabase::Unknown_815720(string, ability->Unknown10, !enough, level);
 	switch (Unknown38) {
@@ -419,12 +419,12 @@ const char *SkillRenderClass::Unknown_4C() { return(0); }
 void SkillRenderClass::Unknown_6A72E0(int ability, bool update)
 {
 	Unknown34 = ability;
-	if (update) Unknown_2C(true);
+	if (update) Update_Render(true);
 }
 
 
 // 0x6A7310
-SkillDataClass *SkillRenderClass::Unknown_6A7310()
+SkillDataClass *SkillRenderClass::Peek_Skill_Data() const
 {
 	SlotDataClass *sd = SlotData; FAIL_IF(!sd) return(0);
 

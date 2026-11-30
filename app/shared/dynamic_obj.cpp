@@ -68,7 +68,7 @@ DynamicObjectClass::DynamicObjectClass(const DynamicObjectClass &src) :
 DynamicObjectClass::~DynamicObjectClass()
 {
 	FAIL_IF(ProximityObject->Is_In_List()) {
-		ProximityObject->Unknown_456730();
+		ProximityObject->Remove();
 	}
 	delete ProximityObject;
 	ProximityObject = NULL;
@@ -100,7 +100,7 @@ void *DynamicObjectClass::Unknown_44AF50(int type, PxCallbackFunction callback, 
 }
 
 // 0x44AF80
-void *DynamicObjectClass::Unknown_44AF80(int type, PxCallbackFunction callback, const Vector3 &extent)
+void *DynamicObjectClass::Set_Update_Function(int type, PxCallbackFunction callback, const Vector3 &extent) const
 {
 	return(ProximityObject->Unknown_457190(type, callback, extent));
 }

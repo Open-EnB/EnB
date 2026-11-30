@@ -54,17 +54,17 @@ GadgetInvSlider::~GadgetInvSlider()
 
 
 // 0x66A280
-bool GadgetInvSlider::Unknown_30(float x, float y)
+bool GadgetInvSlider::Is_Over(float x, float y)
 {
 	Unknown_66A3C0(false);
-	return(GadgetSlider::Unknown_30(x, y));
+	return(GadgetSlider::Is_Over(x, y));
 }
 
 
 // 0x66A2B0
-void GadgetInvSlider::Unknown_A4(float val, bool arg2)
+void GadgetInvSlider::Set_Value(float val, bool arg2)
 {
-	GadgetSlider::Unknown_A4(val, arg2);
+	GadgetSlider::Set_Value(val, arg2);
 	if (SlotsPerNotch) {
 		Inventory->Unknown_62E940((int)(Value + 0.5f), SlotsPerNotch);
 	}
@@ -126,7 +126,7 @@ void GadgetInvSlider::Unknown_66A4E0(SlotDataEventDataChange *event, SlotDataCla
 
 	FAIL_IF(!event) return;
 	switch (event->Value) {
-		case 2: Unknown_A4(Get_Value(), true); break;
+		case 2: Set_Value(Get_Value(), true); break;	// NAME 3: override of the NAME 5 virtual
 	}
 }
 

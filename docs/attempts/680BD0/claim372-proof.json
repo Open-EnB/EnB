@@ -1,0 +1,51 @@
+{
+  "base_revision": "aa2fe4a30f6d72281b9b1e6a65d3603bfe4ff47e",
+  "before_pairs": 43084,
+  "after_pairs": 43087,
+  "comparison": {
+    "gained": [
+      [
+        "app",
+        "chat_window",
+        "0x680BD0"
+      ],
+      [
+        "app",
+        "chat_window",
+        "0x680BF0"
+      ],
+      [
+        "app",
+        "chat_window",
+        "0x680C30"
+      ]
+    ],
+    "raw_lost": [],
+    "lost": [],
+    "corrected": [],
+    "pad_held": [],
+    "moves": [],
+    "outright": [],
+    "symbol_gained": [],
+    "symbol_lost": []
+  },
+  "baseline_result": "/home/dev/Projects/EnB/.git/local-vc6-preflight/cache/builds/db2213ad06535a8793915e258adcf483c2807771049d12bb3aa3a3b359a9e3e5/result.json",
+  "candidate_result": "/home/dev/Projects/EnB/.work/claim-372/metadata-result/result.json",
+  "source_sha256": {
+    "app/client/chat_window.cpp": "ea55562a8dadebe3081580ec88c265ac8e52fd2b2e74a67f16c9f2dde8c31f73",
+    "app/client/chat_window.h": "67f51e2b2c2f7fcbc24a2f5af0cc65b2488781a4071ebd903741d4553edd7704"
+  },
+  "metadata_artifacts": {
+    "tree": "/home/dev/Projects/EnB/.work/claim-372/metadata-tree",
+    "updated": [
+      {
+        "path": "docs/data/imports/app/chat_window.json",
+        "sha256": "0ad81fec612a5d1a814dc5eb4ccae9cb4cc98be0391940eaa5eb5db916db436c"
+      }
+    ],
+    "removed": [],
+    "document_regeneration": false,
+    "scope": "Canonical ledger.save_state and verify.save_called outputs; no working-tree updates."
+  },
+  "precommit_staging": "Two fresh header consumers plus 758 unchanged source-hashed baseline app objects; final committed preflight separately rebuilds all 1049 registered sources."
+}

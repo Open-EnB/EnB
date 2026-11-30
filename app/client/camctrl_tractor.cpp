@@ -37,7 +37,7 @@ CameraController08Class::~CameraController08Class()
 }
 
 // @0x797490
-void CameraController08Class::Unknown_04()
+void CameraController08Class::Start()
 {
 	Unknown1C = 1;
 	Unknown_797770();
@@ -48,8 +48,8 @@ void CameraController08Class::Unknown_04()
 // @0x797740
 void CameraController08Class::Unknown_797740()
 {
-	Unknown_0C();
-	Unknown_04();
+	Stop();
+	Start();
 }
 
 // @0x7974D0
@@ -91,7 +91,7 @@ void CameraController08Class::Unknown_797570()
 	if (target) {
 		Vector3 target_pos = target->Unknown_24();
 		Vector3 delta = target_pos - ship->Unknown_24();
-		float radius = target->Unknown_30();
+		float radius = target->Get_Radius();
 		float distance = CameraManagerClass::Unknown_79B6B0();
 		if (!(delta.Length2() < radius * radius + distance * distance)) {
 			return;
@@ -107,16 +107,16 @@ void CameraController08Class::Unknown_797570()
 }
 
 // @0x797720
-void CameraController08Class::Unknown_0C()
+void CameraController08Class::Stop()
 {
 	Unknown0C->Unknown_0C();
 }
 
 // @0x797770
-// NOT EXACT: a few operand loads and slots differ (16 rows); functional
+// The target's id in a local first: the no-target branch then loads Client into eax as the client does (W6d)
 void CameraController08Class::Unknown_797770()
 {
-	ClientObjectClass *target = Client->Find_Object(Client->Unknown13B4);
+	int id = Client->Unknown13B4; ClientObjectClass *target = Client->Find_Object(id);
 	if (!target) {
 		Client->CameraManager->Unknown_79B2B0(0x10);
 		return;

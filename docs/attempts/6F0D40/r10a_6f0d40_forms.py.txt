@@ -1,0 +1,96 @@
+HYPOTHESIS = 'round 2 start: re-measure W6e best forms base_len (r2 exact) and f_copy_float (r1 exact) on HEAD'
+FILE = 'app/client/eff_seek.cpp'
+SYMBOL = 'SpiralSeekEffectClass::Unknown_1C'
+ADDRESS = 0x6F0D40
+
+OLD = "\trate.X = direction.Length();\n\tpoint.X = rate.X * t;\n"
+L = "\tfloat length = direction.Length();\n"
+
+FORMS = {
+    'base_len': [(OLD, L + "\tpoint.X = length * t;\n\trate.X = length;\n")],
+    'f_copy_float': [(OLD, L + "\tpoint.X = length * t;\n\tfloat l = length;\n\trate.X = l;\n")],
+}
+HYPOTHESIS = 'f_copy_float (frame and r1 exact, raw 40): the client loads rate.Y / rate.Z before the matrix in Rotate_Vector (rate.X after it) and pushes &position early: night lever 3 (x87 loads first the operand defined later): rate.Y / rate.Z defined late (named floats into a rate built after the matrix), rate.X stored after the matrix call'
+FILE = 'app/client/eff_seek.cpp'
+SYMBOL = 'SpiralSeekEffectClass::Unknown_1C'
+ADDRESS = 0x6F0D40
+
+OLD = "\trate.X = direction.Length();\n\tpoint.X = rate.X * t;\n"
+CP = "\tfloat length = direction.Length();\n\tpoint.X = length * t;\n\tfloat l = length;\n\trate.X = l;\n"
+RYZ_OLD = "\trate.Y = radius_rate * s + radius * c * spin;\n\trate.Z = radius_rate * c - radius * s * spin;\n"
+RYZ_NAMED = "\tfloat rate_y = radius_rate * s + radius * c * spin;\n\tfloat rate_z = radius_rate * c - radius * s * spin;\n"
+DECL = "\tVector3 point;\n\tVector3 rate;\n\tpoint.Y"
+DECL_P = "\tVector3 point;\n\tpoint.Y"
+TM = "\tMatrix3D tm = Unknown_82ECB0(direction, SourcePosition);\n\tVector3 position = tm * point;\n"
+
+
+def after_tm(text):
+    return (TM, TM.replace("\tVector3 position", text + "\tVector3 position"))
+
+
+FORMS = {
+    'f_copy_float': [(OLD, CP)],
+    'ratex_after_tm': [(OLD, "\tfloat length = direction.Length();\n\tpoint.X = length * t;\n\tfloat l = length;\n"),
+                       after_tm("\trate.X = l;\n")],
+    'ratex_after_tm_len': [(OLD, "\tfloat length = direction.Length();\n\tpoint.X = length * t;\n"),
+                           after_tm("\trate.X = length;\n")],
+    'rate_ctor_after_tm': [(DECL, DECL_P), (RYZ_OLD, RYZ_NAMED),
+                           (OLD, "\tfloat length = direction.Length();\n\tpoint.X = length * t;\n\tfloat l = length;\n"),
+                           after_tm("\tVector3 rate(l, rate_y, rate_z);\n")],
+    'rate_yz_after_tm': [(OLD, CP), (RYZ_OLD, RYZ_NAMED), after_tm("\trate.Y = rate_y;\n\trate.Z = rate_z;\n")],
+    'rate_after_pos': [(DECL, DECL_P), (RYZ_OLD, RYZ_NAMED),
+                       (OLD, "\tfloat length = direction.Length();\n\tpoint.X = length * t;\n\tfloat l = length;\n"),
+                       (TM, TM + "\tVector3 rate(l, rate_y, rate_z);\n")],
+}
+HYPOTHESIS = 'f_copy_float r1 (two FPU copies of the length) by other source forms that might keep base_len r2 (the &position push and &facing lea scheduled inside the position products): an assignment chain, a reference / pointer store for rate.X (stores through a reference sink: the day lever), the copy as a cast'
+FILE = 'app/client/eff_seek.cpp'
+SYMBOL = 'SpiralSeekEffectClass::Unknown_1C'
+ADDRESS = 0x6F0D40
+
+OLD = "\trate.X = direction.Length();\n\tpoint.X = rate.X * t;\n"
+L = "\tfloat length = direction.Length();\n"
+
+FORMS = {
+    'chain_in_mul': [(OLD, L + "\tpoint.X = (rate.X = length) * t;\n")],
+    'ref_rate': [(OLD, L + "\tpoint.X = length * t;\n\tVector3 &r = rate; r.X = length;\n")],
+    'ref_float': [(OLD, L + "\tpoint.X = length * t;\n\tfloat &rx = rate.X; rx = length;\n")],
+    'ptr_float': [(OLD, L + "\tpoint.X = length * t;\n\tfloat *rx = &rate.X; *rx = length;\n")],
+    'idx_store': [(OLD, L + "\tpoint.X = length * t;\n\trate[0] = length;\n")],
+    'idx_both': [(OLD, L + "\tpoint[0] = length * t;\n\trate[0] = length;\n")],
+    'cast_copy': [(OLD, L + "\tpoint.X = length * t;\n\trate.X = (float)(double)length;\n")],
+    'set_x': [(OLD, L + "\tpoint.X = length * t;\n\trate.Set(length, rate.Y, rate.Z);\n")],
+}
+HYPOTHESIS = 'f_copy_float raw 40: ours orders rows 1-2 of tm * point X-term first (the point loads of row 0 stay live: position written by RVO stores VC6 knows do not alias point); the client restarts Z, Y, X every row, as if each row store went through a pointer that may alias point (Transform_Vector out pointer, an assignment through a temporary)'
+FILE = 'app/client/eff_seek.cpp'
+SYMBOL = 'SpiralSeekEffectClass::Unknown_1C'
+ADDRESS = 0x6F0D40
+
+OLD = "\trate.X = direction.Length();\n\tpoint.X = rate.X * t;\n"
+CP = "\tfloat length = direction.Length();\n\tpoint.X = length * t;\n\tfloat l = length;\n\trate.X = l;\n"
+POS = "\tVector3 position = tm * point;\n"
+
+FORMS = {
+    'xform_out': [(OLD, CP), (POS, "\tVector3 position;\n\tMatrix3D::Transform_Vector(tm, point, &position);\n")],
+    'assign': [(OLD, CP), (POS, "\tVector3 position;\n\tposition = tm * point;\n")],
+    'ref_out': [(OLD, CP), (POS, "\tVector3 position;\n\tVector3 &p = position; p = tm * point;\n")],
+    'xform_out_tmp_in': [(OLD, CP), (POS, "\tVector3 position;\n\tMatrix3D::Transform_Vector(tm, Vector3(point), &position);\n")],
+}
+HYPOTHESIS = 'xform_out (Transform_Vector: every row restarts, X term first: point.X the latest definition) -> the client restarts Z, Y, X (X earliest): point.X defined before Y / Z by a constructor or a chained assignment after the length (night lever 3)'
+FILE = 'app/client/eff_seek.cpp'
+SYMBOL = 'SpiralSeekEffectClass::Unknown_1C'
+ADDRESS = 0x6F0D40
+
+OLD = "\trate.X = direction.Length();\n\tpoint.X = rate.X * t;\n"
+CP = "\tfloat length = direction.Length();\n\tpoint.X = length * t;\n\tfloat l = length;\n\trate.X = l;\n"
+POS = "\tVector3 position = tm * point;\n"
+XF = "\tVector3 position;\n\tMatrix3D::Transform_Vector(tm, point, &position);\n"
+PYZ = "\tpoint.Y = radius * s;\n\tpoint.Z = radius * c;\n"
+DECL = "\tVector3 point;\n\tVector3 rate;\n\tpoint.Y"
+
+FORMS = {
+    'xf_point_set_after': [(OLD, CP.replace("\tpoint.X = length * t;\n", "\tpoint.Set(length * t, point.Y, point.Z);\n")), (POS, XF)],
+    'xf_point_reassign_yz': [(OLD, CP + "\tpoint.Y = point.Y;\n\tpoint.Z = point.Z;\n"), (POS, XF)],
+    'pos_point_reassign_yz': [(OLD, CP + "\tpoint.Y = point.Y;\n\tpoint.Z = point.Z;\n")],
+    'xf_rate_reassign_yz': [(OLD, CP + "\trate.Y = rate.Y;\n\trate.Z = rate.Z;\n"), (POS, XF)],
+    'pos_rate_reassign_yz': [(OLD, CP + "\trate.Y = rate.Y;\n\trate.Z = rate.Z;\n")],
+}

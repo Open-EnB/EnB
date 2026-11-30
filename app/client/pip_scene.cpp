@@ -199,7 +199,7 @@ bool PIPSceneClass::Unknown_7BB080(UIViewClass *view, int arg1, int arg2)
 }
 
 
-bool PIPSceneClass::Unknown_7BB110()
+bool PIPSceneClass::Hide()
 {
 	if (View) {
 		View->Unknown_65B7E0(Scene);

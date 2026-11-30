@@ -1,0 +1,21 @@
+HYPOTHESIS = 'diagnostic on m6 (res 4): acceleration is not a tracked (register-candidate) local in the client, so its zero is not known at the not-found joins; probe the tracking limit with extra locals declared before / after it (used once in a dead sum, or unused), not a client form'
+FILE = 'app/client/postate.cpp'
+SYMBOL = 'Unknown717010Class::Unknown_717430'
+ADDRESS = 0x717430
+
+R = ' aux_data->Children.size();'
+MAXS_OLD = '\t\t\t\tAuxDataName name("MaxSpeed");\n\t\t\t\tDeltaTemplateClass<float> *t = Unknown_Find_Set_Field<DeltaTemplateClass<float> >(aux_data, name);'
+M6 = (MAXS_OLD, MAXS_OLD + R * 6)
+FIRST = '\tint count = 0;\n'
+LAST = '\tfloat *acceleration = 0;\n'
+USE_OLD = '\tUnknown20 = true;\n\tMovementID += count;\n}'
+USE_NEW = '\tUnknown20 = true;\n\tMovementID += count;'
+
+FORMS = {}
+for n in (4, 8, 16, 32):
+    names = ['dummy%d' % i for i in range(n)]
+    decl = ' '.join('int %s = %d;' % (x, i + 1) for i, x in enumerate(names))
+    use = ' '.join('MovementID += %s;' % x for x in names)
+    FORMS['used_first%d' % n] = [M6, (FIRST, '\t' + decl + ' int count = 0;\n'), (USE_OLD, USE_NEW + use + '\n}')]
+    FORMS['unused_first%d' % n] = [M6, (FIRST, '\t' + decl + ' int count = 0;\n')]
+    FORMS['used_last%d' % n] = [M6, (LAST, '\tfloat *acceleration = 0; ' + decl + '\n'), (USE_OLD, USE_NEW + use + '\n}')]

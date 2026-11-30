@@ -24,7 +24,7 @@
 // (DeltaClass::Unknown_34); the client's decode sets 2 instead. So the harness keeps a server-side
 // version per field: an updated field and its parents get new ones, a defaulted field keeps its
 // own; they go into Unknown70 before the encode. Player uses its own policy and change table
-// (UnknownSendRootClass::Unknown_48, Encode_Changes 0x4A4660); the factory's roots get the same
+// (UnknownSendRootClass::Initialize, Encode_Changes 0x4A4660); the factory's roots get the same
 // ones made here (the same policy: "*" INCLUDE, compiled per root by policy.cpp).
 #include <stdio.h>
 #include <stdlib.h>
@@ -245,7 +245,7 @@ struct Object
 	ChangeTableClass *Changes;
 };
 
-// the policy UnknownSendRootClass::Unknown_48 (0x4A40B0) gives Player: one rule set, always
+// the policy UnknownSendRootClass::Initialize (0x4A40B0) gives Player: one rule set, always
 // enabled, with "*" INCLUDE (the client's classes are local to unknown_root.cpp)
 class HarnessAlwaysClass : public PolicyConditionClass
 {
@@ -274,7 +274,7 @@ public:
 	RefCountPtr<PolicyConditionClass> Condition;
 };
 
-// a factory root's encoder state, as UnknownSendRootClass::Unknown_48 makes Player's
+// a factory root's encoder state, as UnknownSendRootClass::Initialize makes Player's
 static void Encoder_State(Object &o)
 {
 	o.Policy = 0;

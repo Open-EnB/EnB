@@ -1,0 +1,12 @@
+Target 0x680BD0, Terra high individual investigation.
+One actual compiled form, one run: a0-terra-set. No failures, repeats, or noncompiled diagnostics.
+Source overlay: /home/dev/Projects/EnB/.work/claim-372/a0-terra/overlay/app/client
+CPP SHA256 5c8ce9cb3c1aa2f625a56e37b1f7a39b496eecf9172d27dc02e060fc1cc89c95
+Header SHA256 67f51e2b2c2f7fcbc24a2f5af0cc65b2488781a4071ebd903741d4553edd7704
+Definition: void ChatWindowClass::Unknown_680BD0(int arg) { UnknownA0 = arg; }
+Run and lossless inputs: /home/dev/Projects/EnB/.work/claim-372/runs/a0-terra-set
+Full-body audit: /home/dev/Projects/EnB/.work/claim-372/a0-terra/audit.json
+13 raw bytes in both compiled body and retail: [raw bytes kept in scratch]. No relocations, handler or states; raw and masked both exact. Loads argument, stores this+0xA0, returns popping 4 bytes. No virtual call.
+Baseline pair set 220 -> 221: gained app/client/chat_window.cpp 0x680BD0, no losses, both consumers combined; symbol and all-pair sets agree.
+Independent old exact body/ref/literal/EH graph preservation: 145 chat_window symbols and 76 ui_chat_window symbols checked, zero changes; receipts /home/dev/Projects/EnB/.work/claim-372/a0-terra/preserve-chat.json and preserve-ui.json. Counts include symbol aliases, so do not sum to pair count.
+Solved; no further hypotheses needed. Gate released to root after compile.

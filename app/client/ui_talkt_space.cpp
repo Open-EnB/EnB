@@ -111,12 +111,12 @@ void SpaceTalkTreeInterface::Unknown_5C()
 }
 
 // 0x64F520
-void SpaceTalkTreeInterface::Unknown_90(TalkTreePacketClass *packet)
+void SpaceTalkTreeInterface::Process_Packet(TalkTreePacketClass *packet)
 {
 	if (!Active) {
 		AvatarPIP->Unknown_7E36B0(Client->As_Space_Client(), Create_NEW(InterfaceMesh->Get_Sub_Object_By_Name("PICTURE")), 0);
 	}
-	TalkTreeInterface::Unknown_90(packet);
+	TalkTreeInterface::Process_Packet(packet);
 }
 
 // 0x64F600
@@ -136,7 +136,7 @@ void SpaceTalkTreeInterface::Unknown_64F630()
 		RefCountPtr<AvatarClass> &avatar = AvatarPIP->Unknown02C;	// NAME 2: the PIP's +0x2C avatar
 		std::string full_name;	// NAME 2: what Get_Full_Name fills
 		avatar->Desc.Get_Full_Name(full_name);
-		Unknown_64C7B0(full_name);
+		Set_NPC_Name(full_name);
 	}
 	if (name) {
 		Unknown_64CFF0();

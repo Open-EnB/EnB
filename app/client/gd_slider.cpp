@@ -233,9 +233,9 @@ inline float GadgetSlider::Unknown_6705A0()
 }
 
 // @0x66EDE0
-void GadgetSlider::Unknown_40(bool on)
+void GadgetSlider::Enable(bool on)
 {
-	GadgetClass::Unknown_40(on);
+	GadgetClass::Enable(on);
 	Unknown_8C(!on);
 }
 
@@ -263,7 +263,7 @@ void GadgetSlider::Unknown_8C(bool on)
 }
 
 // @0x66EF00
-bool GadgetSlider::Unknown_30(float x, float y)
+bool GadgetSlider::Is_Over(float x, float y)
 {
 	if (Thumb == NULL) {
 		return(false);
@@ -460,16 +460,16 @@ bool GadgetSlider::Unknown_2C(KernelEventClass *event, float x, float y, unsigne
 				return(true);
 			}
 			if (mask & 0x22) {
-				Unknown_30(x, y);
+				Is_Over(x, y);
 				GadgetClass::Unknown_2C(event, x, y, mask);
 			}
 		} else if (mask & 0x1000) {
 			switch (event->Key) {
 				case 0x101:
-					Unknown_A4(Value - 1.0f, false);
+					Set_Value(Value - 1.0f, false);
 					break;
 				case 0x102:
-					Unknown_A4(Value + 1.0f, false);
+					Set_Value(Value + 1.0f, false);
 					break;
 				default:
 
@@ -491,16 +491,16 @@ bool GadgetSlider::Unknown_2C(KernelEventClass *event, float x, float y, unsigne
 			UnknownFC += delay;
 			switch (UnknownE0) {
 				case 1:
-					Unknown_A4(Value - 1.0f, false);
+					Set_Value(Value - 1.0f, false);
 					break;
 				case 2:
-					Unknown_A4(Value - UnknownC8, false);
+					Set_Value(Value - UnknownC8, false);
 					break;
 				case 4:
-					Unknown_A4(Value + UnknownC8, false);
+					Set_Value(Value + UnknownC8, false);
 					break;
 				case 5:
-					Unknown_A4(Value + 1.0f, false);
+					Set_Value(Value + 1.0f, false);
 					break;
 			}
 		}
@@ -603,12 +603,12 @@ void GadgetSlider::Unknown_66FA90(float total, float page, bool a)
 		}
 		UnknownD0 = WWMath::Max(0.0f, UnknownBC - UnknownCC);
 		Unknown_8C(false);
-		Unknown_A4(Value, true);
+		Set_Value(Value, true);
 	}
 }
 
 // @0x66FC70
-void GadgetSlider::Unknown_A4(float val, bool arg2)
+void GadgetSlider::Set_Value(float val, bool arg2)
 {
 	if (val < 0.0f) {
 		val = 0.0f;
@@ -875,7 +875,7 @@ void GadgetSlider::Unknown_670440()
 	if (UnknownD0 > 0.0001f) {
 		if (UnknownE0 == 0 && (UnknownEC < UnknownA4.X - Unknown_B8D448 || Unknown_B8D448 + UnknownAC.X < UnknownEC
 			|| UnknownF0 < UnknownA4.Y - Unknown_B8D448 || Unknown_B8D448 + UnknownAC.Y < UnknownF0)) {
-			Unknown_A4(UnknownF4, false);
+			Set_Value(UnknownF4, false);
 			return;
 		}
 		float pos;
@@ -885,13 +885,13 @@ void GadgetSlider::Unknown_670440()
 			pos = UnknownB4 - (UnknownF0 - UnknownF8);
 		}
 		if (pos < 0.0001f) {
-			Unknown_A4(0.0f, false);
+			Set_Value(0.0f, false);
 			return;
 		}
-		Unknown_A4(pos / UnknownD0 * UnknownC4, false);
+		Set_Value(pos / UnknownD0 * UnknownC4, false);
 		return;
 	}
-	Unknown_A4(0.0f, false);
+	Set_Value(0.0f, false);
 }
 
 /*

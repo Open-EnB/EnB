@@ -106,7 +106,7 @@ void PxWrapper::Create_Boxes()
 PxWrapper::~PxWrapper()
 {
 	FAIL_IF(List) {
-		Unknown_456730();
+		Remove();
 	}
 	for (std::vector<PxCallback *>::iterator it = Callbacks.begin(); it != Callbacks.end(); it++) {
 		delete *it;
@@ -149,7 +149,7 @@ void PxWrapper::Add_To_List(PxList *list)
 
 
 // 0x456730
-void PxWrapper::Unknown_456730()
+void PxWrapper::Remove()
 {
 	FAIL_IF(!List) return;
 	List->Remove(TightBox);

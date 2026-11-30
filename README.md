@@ -15,7 +15,7 @@ engineered** from the executable and rebuilt until its functions match.
 ## Status
 
 <!-- progress:start -->
-As of 2026-11-28, **93.17%** of client.exe's `.text` is rebuilt: 77.27% byte for byte from source, 15.91% runtime libraries and linker output. Of E&B's own code (`.text` less runtime and linker output), **91.88%** is byte-exact (26,395 functions) and **99.62%** written in C++. Of 81,221 declarations in E&B's code, **67.3%** score 4-5 on D56's name scale (untagged names count as 5, 65.7% of all).
+As of 2026-11-29, **94.35%** of client.exe's `.text` is rebuilt: 78.45% byte for byte from source, 15.91% runtime libraries and linker output. Of E&B's own code (`.text` less runtime and linker output), **93.28%** is byte-exact (26,494 functions) and **99.66%** written in C++. Of 81,381 declarations in E&B's code, **1.7%** score 4-5 on D56's name scale (66.0% carry no tag yet).
 
 ![Rebuild progress](docs/progress.svg)
 

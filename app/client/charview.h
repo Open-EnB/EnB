@@ -83,8 +83,8 @@ class CharacterViewClass : public UIViewClass	// NAME 1 [CharacterViewClass]: th
 public:
 	CharacterViewClass(LoginTaskClass *task, int mode);	// 0x678450 (Create_Character_View 0x769D60 passes its Step)  // NAME 2 [mode]: the FAIL_IF's 'mode'
 	// +0x00 the implicit destructor 0x678970 (it stores no vtable; deleting 0x678820)
-	virtual void Unknown_04();							// +0x04 0x678B70 (the constructor calls it: the scenes, cameras, music, env maps)
-	virtual void Unknown_08();							// +0x08 0x679160: the mode's screen
+	virtual void Init();							// +0x04 0x678B70 (the constructor calls it: the scenes, cameras, music, env maps)  // NAME 5: thunk order confirmed, binary.md 5.11
+	virtual void Init_Interface();							// +0x08 0x679160: the mode's screen  // NAME 5: thunk order confirmed, binary.md 5.11
 	virtual int Render(bool on);					// +0x0C 0x679930 (LoginTaskClass::Render passes true): the frame  // NAME 5: thunk order confirmed, binary.md 5.11
 	virtual void Shutdown();							// +0x10 0x679510 Shutdown (LoginTaskClass::Delete_Character_View)  // NAME 5: thunk order confirmed, binary.md 5.11
 	virtual void Unknown_18(bool on);					// +0x18 0x67A210 (the screen's +0x58 when on, +0x5C when not)  // NAME 1 [on]: what it selects
@@ -99,7 +99,7 @@ public:
 #ifdef __CHARVIEW_AVSEL_MEMBERS	// ui_avsel.cpp only: other files' declaration counts move sclient.cpp's SEND_SYMBOL_PAD window (workflow.md 3.4), so they do not see these
 	LayerClass *Get_Unknown070() { return(Unknown070); }	// (ui_avsel.cpp's 0x55E370 reads +0x70 through it)  // NAME 1: neutral (D10)
 	EnvironmentMapManagerClass *Get_Unknown3A4() { return(Unknown3A4); }	// (ui_avsel.cpp's 0x55E370 reads +0x3A4 through it)  // NAME 1: neutral (D10)
-	void Unknown_5594B0(AvatarDescriptionClass desc);			// 0x5594B0 (+0x88 = desc, by value; out of line in ui_avatr.cpp, ui_avsel.cpp calls it)  // NAME 1 [desc]: neutral
+	void Set_Avatar_Description(AvatarDescriptionClass desc);			// 0x5594B0 (+0x88 = desc, by value; out of line in ui_avatr.cpp, ui_avsel.cpp calls it)  // NAME 1 [desc]: neutral  // NAME 5: thunk order probable, binary.md 5.11
 	void Set_Unknown244(const ShipCustDescClass &desc) { Unknown244 = desc; }	// (ui_avsel.cpp's 0x55D060 copies +0x244 through it: the copy one inline level deep, 0x55D8A0 out of line)  // NAME 1: what it stores
 #endif
 	void Unknown_67A250();								// 0x67A250 (every +0x1CC set: 0x67A9B0)
@@ -137,7 +137,7 @@ public:
 	void Unknown_67C380(const Vector3 *in, int index);	// 0x67C380 (+0x4B0)  // NAME 1 [in, index]: neutral
 	void Unknown_67B270();								// 0x67B270 ('Are you sure you want to quit?')
 	bool Unknown_67B2B0();								// 0x67B2B0 (the quit box answered: yes kills the kernel, no returns true)
-	void Unknown_67A6C0();								// 0x67A6C0 (the G_ASSERT 'NarratorRObj': the narrator made, walking on)
+	void Create_Narrator();								// 0x67A6C0 (the G_ASSERT 'NarratorRObj': the narrator made, walking on)  // NAME 5: thunk order probable, binary.md 5.11
 	void Unknown_67B4F0(bool on);						// 0x67B4F0 (the model of type 4's 'platform' shown, or hidden)  // NAME 1 [on]: what it selects
 	void Unknown_67C440(int index, bool now);			// 0x67C440 (+0x4D4 the colour index of 0xBE6018's three; with now, +0x4C8 too)  // NAME 1 [index, now]: what they select
 	void Unknown_67C7B0();								// 0x67C7B0 (the dialog stopped, the queue +0x4E0 emptied)

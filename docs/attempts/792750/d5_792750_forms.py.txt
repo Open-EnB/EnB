@@ -1,0 +1,186 @@
+HYPOTHESIS = ('0x792750 b1 (lever workflow.md 3.1.2 "Off-by-one register rotation ... one inline layer more or less at an '
+              'earlier site"): ours is one step ahead in the eax/ecx/edx rotation from Get_Avatar\'s vtable load on '
+              '(edx/eax/ecx vs the client\'s eax/ecx/edx); a layer at the first sites (Find_Object\'s argument, '
+              'Get_Avatar, the target lookup), helpers on existing blank lines')
+FILE = 'app/client/camctrl_dock.cpp'
+SYMBOL = ''
+ADDRESS = 0x792750
+
+FIND = '\tClientObjectClass *target = Client->Find_Object(Client->Unknown13AC);\n'
+AV = '\tClientObjectClass *ship = Client->Get_Avatar();\n\n\n\tFAIL_IF(!ship) {\n\t\tfailed = true;'
+B24 = '\n\n// The 3x3 part of tm applied to v'
+
+
+def helper(text):
+    return (B24, '\n' + text + '\n// The 3x3 part of tm applied to v')
+
+
+H_ID = 'static inline int Unknown_Dock_Target_ID(SpaceClientClass *client) { return(client->Unknown13AC); }'
+H_FIND = 'static inline ClientObjectClass *Unknown_Dock_Target(SpaceClientClass *client) { return(client->Find_Object(client->Unknown13AC)); }'
+H_AV = 'static inline ClientObjectClass *Unknown_Dock_Ship(SpaceClientClass *client) { return(client->Get_Avatar()); }'
+
+FORMS = {
+    'id_layer': [helper(H_ID), (FIND, '\tClientObjectClass *target = Client->Find_Object(Unknown_Dock_Target_ID(Client));\n')],
+    'find_layer': [helper(H_FIND), (FIND, '\tClientObjectClass *target = Unknown_Dock_Target(Client);\n')],
+    'avatar_layer': [helper(H_AV), (AV, AV.replace('Client->Get_Avatar()', 'Unknown_Dock_Ship(Client)'))],
+    'find_av_layer': [helper(H_FIND + ' ' + H_AV), (FIND, '\tClientObjectClass *target = Unknown_Dock_Target(Client);\n'),
+                      (AV, AV.replace('Client->Get_Avatar()', 'Unknown_Dock_Ship(Client)'))],
+    'id_local': [(FIND, '\tint id = Client->Unknown13AC; ClientObjectClass *target = Client->Find_Object(id);\n')],
+    'client_local': [(FIND, '\tSpaceClientClass *client = Client; ClientObjectClass *target = client->Find_Object(client->Unknown13AC);\n')],
+    'client_local_av': [(FIND, '\tSpaceClientClass *client = Client; ClientObjectClass *target = client->Find_Object(client->Unknown13AC);\n'),
+                        (AV, AV.replace('Client->Get_Avatar()', 'client->Get_Avatar()'))],
+    'failed_after_target': [(FIND + '\tbool failed = false;\n', '\tbool failed = false;\n' + FIND)],
+}
+HYPOTHESIS = ('0x792750 b2 (lever 3.1.2 off-by-one rotation = one inline layer): on id_local (6), the class\'s own '
+              'Get_Avatar_ID() at the module +0x18 store (r38 one step off), forms for r32 (the client tests Flags '
+              'between the Duration fmul and its fstp)')
+FILE = 'app/client/camctrl_dock.cpp'
+SYMBOL = ''
+ADDRESS = 0x792750
+
+FIND = ('\tClientObjectClass *target = Client->Find_Object(Client->Unknown13AC);\n'
+        '\tbool failed = false;\n\n\n\n')
+ID = ('\tint id = Client->Unknown13AC;\n'
+      '\tClientObjectClass *target = Client->Find_Object(id);\n'
+      '\tbool failed = false;\n\n\n')
+UID = ('\tunsigned id = Client->Unknown13AC;\n'
+       '\tClientObjectClass *target = Client->Find_Object(id);\n'
+       '\tbool failed = false;\n\n\n')
+AV = '\tUnknown0C->Unknown18 = Client->AvatarID;\n'
+AVA = '\tUnknown0C->Unknown18 = Client->Get_Avatar_ID();\n'
+DUR = '\t\tUnknown18 = ini.Get_Float(section, "Duration", 4.0f) * 1000.0f;\n'
+FL = '\t\tif (Get_Flag(0)) {\n\t\t\tlead = ini.Get_Float(section, "EnterLead", Unknown_B04AF4);\n'
+
+FORMS = {
+    'id': [(FIND, ID)],
+    'uid': [(FIND, UID)],
+    'id_avid': [(FIND, ID), (AV, AVA)],
+    'uid_avid': [(FIND, UID), (AV, AVA)],
+    'avid': [(AV, AVA)],
+    'id_avid_dur_local': [(FIND, ID), (AV, AVA), (DUR, '\t\tfloat duration = ini.Get_Float(section, "Duration", 4.0f) * 1000.0f; Unknown18 = duration;\n')],
+    'id_avid_dur_this': [(FIND, ID), (AV, AVA), (DUR, DUR.replace('\t\tUnknown18', '\t\tthis->Unknown18'))],
+    'id_avid_dur_mul_first': [(FIND, ID), (AV, AVA), (DUR, '\t\tUnknown18 = 1000.0f * ini.Get_Float(section, "Duration", 4.0f);\n')],
+}
+HYPOTHESIS = ('0x792750 b3: on id (6): r38 (the client reuses eax for Client right after the +0x14 store; ours rotates '
+              'on) and r32 (Flags tested between the Duration fmul and its fstp): conversions, layers, locals')
+FILE = 'app/client/camctrl_dock.cpp'
+SYMBOL = ''
+ADDRESS = 0x792750
+
+FIND = ('\tClientObjectClass *target = Client->Find_Object(Client->Unknown13AC);\n'
+        '\tbool failed = false;\n\n\n\n')
+ID = ('\tint id = Client->Unknown13AC;\n'
+      '\tClientObjectClass *target = Client->Find_Object(id);\n'
+      '\tbool failed = false;\n\n\n')
+AV = '\tUnknown0C->Unknown18 = Client->AvatarID;\n'
+U14 = '\tUnknown0C->Unknown14 = true;\n'
+DUR = '\t\tUnknown18 = ini.Get_Float(section, "Duration", 4.0f) * 1000.0f;\n'
+B24 = '\n\n// The 3x3 part of tm applied to v'
+H_MOD = 'static inline CameraModule79C8E0Class *Unknown_Dock_Module(DockCameraControllerClass *c) { return(c->Unknown0C); }'
+
+
+def F(*h):
+    return [(FIND, ID)] + list(h)
+
+
+FORMS = {
+    'int_cast': F((AV, '\tUnknown0C->Unknown18 = (int)Client->AvatarID;\n')),
+    'avatar_local': F((U14 + AV, '\tunsigned avatar = Client->AvatarID; Unknown0C->Unknown14 = true;\n\tUnknown0C->Unknown18 = avatar;\n')),
+    'client_cast': F((AV, '\tUnknown0C->Unknown18 = ((ClientClass *)Client)->AvatarID;\n')),
+    'this_u0c': F((AV, '\tthis->Unknown0C->Unknown18 = Client->AvatarID;\n')),
+    'mod_layer': F((B24, '\n' + H_MOD + '\n// The 3x3 part of tm applied to v'), (AV, '\tUnknown_Dock_Module(this)->Unknown18 = Client->AvatarID;\n')),
+    'u14_in_block': F((U14, '\t{ Unknown0C->Unknown14 = true; }\n')),
+    'dur_double': F((DUR, '\t\tUnknown18 = (float)(ini.Get_Float(section, "Duration", 4.0f) * 1000.0);\n')),
+    'dur_flag_local': F((DUR + '\t\tif (Get_Flag(0)) {\n', DUR + '\t\tif (Get_Flag(0) != 0) {\n')),
+}
+HYPOTHESIS = ('0x792750 b4: on id (6): r32 (the client issues the Flags test between the Duration fmul and its fstp) '
+              'through the flag read\'s form at that test; r38 (Client reloaded into eax right after the +0x14 store)')
+FILE = 'app/client/camctrl_dock.cpp'
+SYMBOL = ''
+ADDRESS = 0x792750
+
+FIND = ('\tClientObjectClass *target = Client->Find_Object(Client->Unknown13AC);\n'
+        '\tbool failed = false;\n\n\n\n')
+ID = ('\tint id = Client->Unknown13AC;\n'
+      '\tClientObjectClass *target = Client->Find_Object(id);\n'
+      '\tbool failed = false;\n\n\n')
+AV = '\tUnknown0C->Unknown18 = Client->AvatarID;\n'
+U14 = '\tUnknown0C->Unknown14 = true;\n'
+DUR = '\t\tUnknown18 = ini.Get_Float(section, "Duration", 4.0f) * 1000.0f;\n\t\tif (Get_Flag(0)) {\n'
+
+
+def F(*h):
+    return [(FIND, ID)] + list(h)
+
+
+FORMS = {
+    'flags_plain': F((DUR, DUR.replace('if (Get_Flag(0))', 'if (Flags & 1)'))),
+    'flags_volatile_ref': F((DUR, DUR.replace('if (Get_Flag(0))', 'if (*(volatile unsigned *)&Flags & 1)'))),
+    'flags_shift': F((DUR, DUR.replace('if (Get_Flag(0))', 'if ((Flags >> 0) & 1)'))),
+    'dur_bool_first': F((DUR, '\t\tUnknown18 = ini.Get_Float(section, "Duration", 4.0f) * 1000.0f; bool entering = Get_Flag(0);\n\t\tif (entering) {\n')),
+    'u14_bool_store': F((U14, '\tUnknown0C->Unknown14 = 1;\n')),
+    'u14_u18_one_line': F((U14 + AV, '\tUnknown0C->Unknown14 = true; Unknown0C->Unknown18 = Client->AvatarID;\n\n')),
+    'av_paren': F((AV, '\t(*Unknown0C).Unknown18 = (*Client).AvatarID;\n')),
+}
+HYPOTHESIS = ('0x792750 b5: on id + flags_plain (4): r38 only (the client reloads Client into eax right after the '
+              '+0x14 store; ours one step on, ecx): an inline layer at the +0x14 / +0x18 / Position sites (lever 3.1.2 '
+              'off-by-one rotation)')
+FILE = 'app/client/camctrl_dock.cpp'
+SYMBOL = ''
+ADDRESS = 0x792750
+
+FIND = ('\tClientObjectClass *target = Client->Find_Object(Client->Unknown13AC);\n'
+        '\tbool failed = false;\n\n\n\n')
+ID = ('\tint id = Client->Unknown13AC;\n'
+      '\tClientObjectClass *target = Client->Find_Object(id);\n'
+      '\tbool failed = false;\n\n\n')
+DUR = '\t\tUnknown18 = ini.Get_Float(section, "Duration", 4.0f) * 1000.0f;\n\t\tif (Get_Flag(0)) {\n'
+AV = '\tUnknown0C->Unknown18 = Client->AvatarID;\n'
+U14 = '\tUnknown0C->Unknown14 = true;\n'
+POS = '\tVector3 position = tm * offset; { CameraModule79C8E0Class *module = Unknown0C; module->Position.X = position.X; module->Position.Y = position.Y; module->Position.Z = position.Z; }\n'
+B24 = '\n\n// The 3x3 part of tm applied to v'
+
+
+def H(text):
+    return (B24, '\n' + text + '\n// The 3x3 part of tm applied to v')
+
+
+BASE = [(FIND, ID), (DUR, DUR.replace('if (Get_Flag(0))', 'if (Flags & 1)'))]
+H14 = 'static inline void Unknown_Dock_Set14(CameraModule79C8E0Class *m) { m->Unknown14 = true; }'
+H18 = 'static inline void Unknown_Dock_Set18(CameraModule79C8E0Class *m, int id) { m->Unknown18 = id; }'
+HPOS = 'static inline void Unknown_Dock_Set_Position(CameraModule79C8E0Class *m, const Vector3 &p) { m->Position.X = p.X; m->Position.Y = p.Y; m->Position.Z = p.Z; }'
+HCL = 'static inline unsigned Unknown_Dock_Avatar_ID(SpaceClientClass *c) { return(c->AvatarID); }'
+
+FORMS = {
+    'b': BASE,
+    'set14': BASE + [H(H14), (U14, '\tUnknown_Dock_Set14(Unknown0C);\n')],
+    'set18': BASE + [H(H18), (AV, '\tUnknown_Dock_Set18(Unknown0C, Client->AvatarID);\n')],
+    'avid_layer': BASE + [H(HCL), (AV, '\tUnknown0C->Unknown18 = Unknown_Dock_Avatar_ID(Client);\n')],
+    'setpos': BASE + [H(HPOS), (POS, '\tVector3 position = tm * offset; Unknown_Dock_Set_Position(Unknown0C, position);\n')],
+    'avid_local_after14': BASE + [(U14 + AV, '\tUnknown0C->Unknown14 = true; unsigned avatar = Client->AvatarID;\n\tUnknown0C->Unknown18 = avatar;\n')],
+    'av_to_int_local': BASE + [(U14 + AV, U14 + '\tint avatar = Client->AvatarID; Unknown0C->Unknown18 = avatar;\n')],
+}
+HYPOTHESIS = ('0x792750 b6: on set18 (3): the +0x18 setter layer\'s parameter forms (the client loads Client into eax, '
+              'then Unknown0C into ecx, then AvatarID into eax)')
+FILE = 'app/client/camctrl_dock.cpp'
+SYMBOL = ''
+ADDRESS = 0x792750
+
+exec(open(r'C:/EnBDevelopment/EnB/.work/wt/D5/.work/D5/v_dock5.py', encoding='utf-8').read().split('FORMS = {')[0])
+
+V = {
+    'set18': (H18, '\tUnknown_Dock_Set18(Unknown0C, Client->AvatarID);\n'),
+    'set18_u': ('static inline void Unknown_Dock_Set18(CameraModule79C8E0Class *m, unsigned id) { m->Unknown18 = id; }',
+                '\tUnknown_Dock_Set18(Unknown0C, Client->AvatarID);\n'),
+    'set18_idfirst': ('static inline void Unknown_Dock_Set18(int id, CameraModule79C8E0Class *m) { m->Unknown18 = id; }',
+                      '\tUnknown_Dock_Set18(Client->AvatarID, Unknown0C);\n'),
+    'set18_client': ('static inline void Unknown_Dock_Set18(CameraModule79C8E0Class *m, SpaceClientClass *c) { m->Unknown18 = c->AvatarID; }',
+                     '\tUnknown_Dock_Set18(Unknown0C, Client);\n'),
+    'set18_client_first': ('static inline void Unknown_Dock_Set18(SpaceClientClass *c, CameraModule79C8E0Class *m) { m->Unknown18 = c->AvatarID; }',
+                           '\tUnknown_Dock_Set18(Client, Unknown0C);\n'),
+    'set18_ref': ('static inline void Unknown_Dock_Set18(CameraModule79C8E0Class *m, const unsigned &id) { m->Unknown18 = id; }',
+                  '\tUnknown_Dock_Set18(Unknown0C, Client->AvatarID);\n'),
+    'set18_this': ('static inline void Unknown_Dock_Set18(DockCameraControllerClass *d) { d->Unknown0C->Unknown18 = d->Client->AvatarID; }',
+                   '\tUnknown_Dock_Set18(this);\n'),
+}
+FORMS = {k: BASE + [H(h), (AV, call)] for k, (h, call) in V.items()}

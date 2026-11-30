@@ -42,10 +42,10 @@ public:
 	UIPTPplClass(UIViewClass *view, LayerClass *layer);	// 0x5E09D0  // NAME 1 [view, layer]: as LoginInterface's
 	virtual ~UIPTPplClass();							// 0x5E0C60 (deleting 0x5E0C30)
 	virtual void Unknown_54();							// 0x5E0DE0 (the slot +0x10, as the base's)
-	virtual void Unknown_58();							// 0x5E0E00 (opens: the rows' styles and the buttons)
+	virtual void Activate();							// 0x5E0E00 (opens: the rows' styles and the buttons)  // NAME 3: override of the NAME 5 virtual
 	virtual void Unknown_5C();							// 0x5E11E0 (closes)
 	virtual void Unknown_60();							// 0x5E12F0 (empty)
-	virtual bool Unknown_68(int key);					// 0x5E1310 (the buttons: 1 the list, 6.. a row)
+	virtual bool Process_Input(int key);					// 0x5E1310 (the buttons: 1 the list, 6.. a row)  // NAME 3: override of the NAME 5 virtual
 	void Unknown_5E1390(int index);						// 0x5E1390: a person selected  // NAME 1 [index]: neutral
 	void Unknown_5E15F0();								// 0x5E15F0: the rows filled from the list
 	void Unknown_Make_Rows();							// (inline in 0x5E0E00: a row per 'Name_%02d_PT_PEOPLE' style)  // NAME 1: neutral (D10)

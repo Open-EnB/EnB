@@ -56,7 +56,7 @@ void UIRadioEntryClass::Unknown_54()
 			Unknown64.Unknown_6870E0(ConfirmGadget, 8, View, 1, 0);
 		} else {
 			((RenderObjGadgetClass *)Buttons[2])->Unknown_8C(true);
-			Buttons[2]->Unknown_40(false);
+			Buttons[2]->Enable(false);
 		}
 		Add_Back_Gadget(0, Vector3(0.0f, 0.0f, 0.0f));
 		Unknown_5E6BA0();
@@ -64,11 +64,11 @@ void UIRadioEntryClass::Unknown_54()
 }
 
 // 0x5E6610
-void UIRadioEntryClass::Unknown_58()
+void UIRadioEntryClass::Activate()
 {
 	if (!Active) {
 		InterfaceSortScopeClass sort(this);	// NAME 1: neutral (D10)
-		ChatPanelUIBase::Unknown_58();
+		ChatPanelUIBase::Activate();
 		if (Buttons[0]) {
 			((RenderObjGadgetClass *)Buttons[0])->Unknown_66C360();
 		}
@@ -123,7 +123,7 @@ void UIRadioEntryClass::Unknown_60()
 }
 
 // 0x5E6840
-bool UIRadioEntryClass::Unknown_68(int key)
+bool UIRadioEntryClass::Process_Input(int key)
 {
 	switch (key) {
 		case 1:

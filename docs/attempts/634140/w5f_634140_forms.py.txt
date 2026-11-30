@@ -1,0 +1,60 @@
+HYPOTHESIS = 'Unknown_54 0x634140 (NPC loop i ebx / npc edi): night 2026-11-28 lever 12 (T *&slot = Array[i]; slot = new T, one loop at a time, 0x574710) and lever 3 / 8 (a Vector3 local built by its ctor for Set_Color)'
+FILE = 'app/client/ui_starbase.cpp'
+SYMBOL = 'Unknown_54'
+ADDRESS = 0x634140
+
+T = chr(9)
+NL = chr(10)
+
+_amb = T * 4 + 'Unknown13C[i] = new UIStarbaseUnknownCCClass;' + NL + T * 4 + 'Unknown13C[i]->AmbientAvatar'
+_npc = T * 3 + 'Unknown13C[i] = new UIStarbaseUnknownCCClass;' + NL + T * 3 + 'if (npc->Booth == 9) {'
+_f8 = T * 4 + 'UnknownF8[i] = new ButtonGadgetClass(Unknown108[i].Peek(), Layer, 5, 3);'
+_118 = T * 6 + 'Unknown118[i] = new ButtonGadgetClass(Unknown128[i].Peek(), Layer, 5, 3);'
+_col = 'UnknownC0.D->NameTag->Set_Color(Vector3(0.33f, 0.33f, 0.99f));'
+
+S_amb = (_amb, T * 4 + 'UIStarbaseUnknownCCClass *&slot = Unknown13C[i]; slot = new UIStarbaseUnknownCCClass;' + NL + T * 4 + 'Unknown13C[i]->AmbientAvatar')
+S_npc = (_npc, T * 3 + 'UIStarbaseUnknownCCClass *&slot = Unknown13C[i]; slot = new UIStarbaseUnknownCCClass;' + NL + T * 3 + 'if (npc->Booth == 9) {')
+S_f8 = (_f8, T * 4 + 'ButtonGadgetClass *&slot = UnknownF8[i]; slot = new ButtonGadgetClass(Unknown108[i].Peek(), Layer, 5, 3);')
+S_118 = (_118, T * 6 + 'ButtonGadgetClass *&slot = Unknown118[i]; slot = new ButtonGadgetClass(Unknown128[i].Peek(), Layer, 5, 3);')
+S_col = (_col, 'Vector3 tag_color(0.33f, 0.33f, 0.99f); UnknownC0.D->NameTag->Set_Color(tag_color);')
+S_colc = (_col, 'const Vector3 tag_color(0.33f, 0.33f, 0.99f); UnknownC0.D->NameTag->Set_Color(tag_color);')
+
+FORMS = {
+    'amb': [S_amb],
+    'npc': [S_npc],
+    'f8': [S_f8],
+    's118': [S_118],
+    'amb_npc': [S_amb, S_npc],
+    'col': [S_col],
+    'colc': [S_colc],
+    'f8_118': [S_f8, S_118],
+}
+HYPOTHESIS = 'Unknown_54 0x634140 (npc in edi with its [esp+S] home, i in ebx): night 2026-11-28 lever 4 (the client took the address: an unreachable call taking &x after the last statement); lever 12 retried on the gadget arrays with their own type'
+FILE = 'app/client/ui_starbase.cpp'
+SYMBOL = 'Unknown_54'
+ADDRESS = 0x634140
+
+T = chr(9)
+NL = chr(10)
+
+_blank = T * 2 + 'n++; }' + NL + NL + T * 2 + 'Initialize();' + NL + T + '}' + NL + '}'
+_i = T * 2 + 'int i; Get_Info();'
+_npc = T * 3 + 'StarbaseNPCClass *npc = RoomInfo->Find_NPC(i);'
+_f8 = T * 4 + 'UnknownF8[i] = new ButtonGadgetClass(Unknown108[i].Peek(), Layer, 5, 3);'
+_118 = T * 5 + 'Unknown118[i] = new ButtonGadgetClass(Unknown128[i].Peek(), Layer, 5, 3);'
+
+
+def END(x):
+    return (_blank, T * 2 + 'n++; }' + NL + T * 2 + 'extern void Address_Taken(const void *);' + NL + T * 2 + 'Initialize(); if (0) { ' + x + ' }' + NL + T + '}' + NL + '}')
+
+
+NPC_FS = [(_i, T * 2 + 'int i; StarbaseNPCClass *npc; Get_Info();'), (_npc, T * 3 + 'npc = RoomInfo->Find_NPC(i);')]
+
+FORMS = {
+    'addr_i': [END('Address_Taken(&i);')],
+    'addr_npc': NPC_FS + [END('Address_Taken(&npc);')],
+    'addr_both': NPC_FS + [END('Address_Taken(&npc); Address_Taken(&i);')],
+
+
+
+}

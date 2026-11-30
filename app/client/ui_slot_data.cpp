@@ -41,14 +41,14 @@ public:
 class UISlotInfoClass	// NAME 3: class-from-file (D24) for app\Client\ui_slot_info.cpp
 {
 public:
-	virtual void Unknown_00(); virtual void Unknown_04(); virtual void Unknown_08(); virtual void Unknown_0C();
-	virtual void Unknown_10(); virtual void Unknown_14(); virtual void Unknown_18(); virtual void Unknown_1C();
+	virtual void Unknown_00(); virtual void Unknown_04(); virtual void Unknown_08(); virtual void Get_Name();
+	virtual void Initialize(); virtual void Unknown_14(); virtual void Unknown_18(); virtual void Unknown_1C();	// NAME 3: override of the NAME 5 virtual
 	virtual void Unknown_20(); virtual void Unknown_24(); virtual void Unknown_28(); virtual void Unknown_2C();
 	virtual void Unknown_30(); virtual void Unknown_34(); virtual void Unknown_38(); virtual void Unknown_3C();
 	virtual void Unknown_40(); virtual void Unknown_44(); virtual void Unknown_48(); virtual void Unknown_4C();
-	virtual void Unknown_50(); virtual void Unknown_54(); virtual void Unknown_58(); virtual void Unknown_5C();
-	virtual void Unknown_60(); virtual void Unknown_64(); virtual void Unknown_68(); virtual void Unknown_6C();
-	virtual void Unknown_70(); virtual void Unknown_74(); virtual void Unknown_78();
+	virtual void Unknown_50(); virtual void Unknown_54(); virtual void Activate(); virtual void Unknown_5C();
+	virtual void Unknown_60(); virtual void Unknown_64(); virtual void Process_Input(); virtual void Unknown_6C();
+	virtual void Unknown_70(); virtual void Set_Control_Keys(); virtual void Unknown_78();
 	virtual void Unknown_7C(UIViewClass *view, bool arg);	// +0x7C (InterfaceClass's)  // NAME 1 [view, arg]: InterfaceClass's
 	char Unknown04[0x38 - 0x04];
 	RefCountClass Ref;									// +0x38 (InterfaceClass's RefCountClass)  // NAME 1: neutral (D10)
@@ -272,9 +272,9 @@ void SlotDataInterface::Unknown_7C(UIViewClass *view, bool arg)
 }
 
 // 0x62E7C0
-void SlotDataInterface::Unknown_58()
+void SlotDataInterface::Activate()
 {
-	InterfaceClass::Unknown_58();
+	InterfaceClass::Activate();
 	if (!Unknown_94()) {
 		SlotData->Unknown_6A7860();
 	}
@@ -291,7 +291,7 @@ void SlotDataInterface::Unknown_5C()
 }
 
 // 0x62E850
-bool SlotDataInterface::Unknown_68(int key)
+bool SlotDataInterface::Process_Input(int key)
 {
 	return(true);
 }
@@ -564,15 +564,15 @@ void SlotDataInterface::Unknown_B4(int slot, int index)
 	SlotDataGadget *gadget = Buttons[index];
 	FAIL_IF(!gadget) return;
 	if (index < VisibleButtons && slot != -1) {
-		gadget->Unknown_40(true);
+		gadget->Enable(true);
 		gadget->Unknown_8C(false);
-		gadget->Unknown_AC(slot);
+		gadget->Set_Slot(slot);
 	} else {
-		gadget->Unknown_40(false);
+		gadget->Enable(false);
 		if (UnknownB8_3) {
 			gadget->Unknown_8C(true);
 		}
-		gadget->Unknown_AC(-1);
+		gadget->Set_Slot(-1);
 	}
 	std::string name;
 	Unknown_A4(name, slot, index);
@@ -791,7 +791,7 @@ void SlotDataInterface::Unknown_C8()
 		int index = SlotData->Unknown_6A79C0(UnknownB4) - UnknownA8;
 		if (index >= 0 && index < VisibleButtons) {
 			InterfaceSortScopeClass sort(this);
-			Matrix3D tm = Buttons[index]->Unknown_66C6C0();
+			Matrix3D tm = Buttons[index]->Get_Transform();
 			SelectedHilight->Add((SceneClass *)Unknown44);
 			SelectedHilight->Set_Sort_Level(Buttons[index]->RObj->Get_Sort_Level() - 3);
 			tm[2][3] = -1.0f;

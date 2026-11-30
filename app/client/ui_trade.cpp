@@ -186,7 +186,7 @@ void UITradeClass::Unknown_54()
 
 
 
-		StandardBttnTexture = Create_Peek(Unknown108[0]->Unknown_66C4A0());
+		StandardBttnTexture = Create_Peek(Unknown108[0]->Peek_Texture());
 		G_ASSERT(StandardBttnTexture);
 
 
@@ -241,12 +241,12 @@ void UITradeClass::Unknown_54()
 
 
 // @0x651390
-void UITradeClass::Unknown_58()
+void UITradeClass::Activate()
 {
 	InterfaceSortScopeClass scope(this);
 	FAIL_IF(!PDA) return;
 	PDA->Unknown_695DC0(true);
-	UIInvClass::Unknown_58();
+	UIInvClass::Activate();
 	Unknown_652450(true);
 	Unknown_651F60(0);
 	Unknown178 = 3;
@@ -303,11 +303,11 @@ void UITradeClass::Unknown_60()
 		} else {
 			inv->Unknown_688870((Unknown120[Unknown13C] == -1) ? 0 : (1 << Unknown120[Unknown13C]), 0);
 		}
-		Slider->Unknown_A4(value, 0);
+		Slider->Set_Value(value, 0);
 		Unknown178--;
 	}
-	Unknown0D4[8]->Unknown_40(can_sell);
-	Unknown0D4[9]->Unknown_40(can_sell_stack);
+	Unknown0D4[8]->Enable(can_sell);
+	Unknown0D4[9]->Enable(can_sell_stack);
 	int slot = UnknownB4;
 	bool can_buy = false;
 	bool can_buy_stack = false;
@@ -318,8 +318,8 @@ void UITradeClass::Unknown_60()
 			if (item->Unknown50 > 1) can_buy_stack = true;
 		}
 	}
-	if (Unknown0D4[6]->Is_Enabled() != can_buy) Unknown0D4[6]->Unknown_40(can_buy);
-	if (Unknown0D4[7]->Is_Enabled() != can_buy_stack) Unknown0D4[7]->Unknown_40(can_buy_stack);
+	if (Unknown0D4[6]->Is_Enabled() != can_buy) Unknown0D4[6]->Enable(can_buy);
+	if (Unknown0D4[7]->Is_Enabled() != can_buy_stack) Unknown0D4[7]->Enable(can_buy_stack);
 	if (!PDA->Unknown_695CE0()) Unknown_5C();
 	UIInvClass::Unknown_60();
 }
@@ -402,7 +402,7 @@ void UITradeClass::Unknown_60()
 
 
 // @0x651830
-bool UITradeClass::Unknown_68(int key)
+bool UITradeClass::Process_Input(int key)
 {
 	switch (key) {
 		case 5:
@@ -465,7 +465,7 @@ bool UITradeClass::Unknown_68(int key)
 
 				G_ASSERT(false);
 			} else {
-				return(UIInvClass::Unknown_68(key));
+				return(UIInvClass::Process_Input(key));
 			}
 			break; }
 	return(true);
@@ -494,7 +494,7 @@ void UITradeClass::Unknown_D0()
 // @0x651DB0
 void UITradeClass::Unknown_C8()
 {
-	if ((unsigned int)Unknown170 < 5) Unknown108[Unknown170]->Unknown_90(StandardBttnTexture.Peek());
+	if ((unsigned int)Unknown170 < 5) Unknown108[Unknown170]->Set_Texture(StandardBttnTexture.Peek());
 	int slot = UnknownB4;
 	bool changed = (Unknown170 != slot);
 	Unknown170 = slot;
@@ -502,7 +502,7 @@ void UITradeClass::Unknown_C8()
 		Unknown170 = Find_Shown(slot) - UnknownA8;
 	}
 	if ((unsigned int)Unknown170 < 5) {
-		Unknown108[Unknown170]->Unknown_90(SelectedBttnTexture.Peek());
+		Unknown108[Unknown170]->Set_Texture(SelectedBttnTexture.Peek());
 		if (changed) Close_Box();
 	}
 }
@@ -672,7 +672,7 @@ void UITradeClass::Unknown_652360()
 		}
 		ButtonGadgetClass *bttn = Unknown0D4[i];
 		FAIL_IF(!bttn) continue;
-		bttn->Unknown_40(enable);
+		bttn->Enable(enable);
 
 
 

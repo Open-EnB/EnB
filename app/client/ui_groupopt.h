@@ -19,10 +19,10 @@ public:
 	UIGroupOptClass(SpaceClientClass *client);					// 0x59AD10  // NAME 1 [client]: ChatPanelUIBase's
 	virtual ~UIGroupOptClass();							// 0x59AEE0 (deleting 0x59AEB0)
 	virtual void Unknown_54();							// +0x54 0x59AFF0 ('tsi24a', 'fa_tsi24a.ini': the buttons, the check buttons)
-	virtual void Unknown_58();							// +0x58 0x59B150 (activated: the buttons and checks from GroupInfo)
+	virtual void Activate();							// +0x58 0x59B150 (activated: the buttons and checks from GroupInfo)  // NAME 3: override of the NAME 5 virtual
 	virtual void Unknown_5C();							// +0x5C 0x59B1F0 (deactivated: the list window too)
 	virtual void Unknown_60();							// +0x60 0x59B220 (every frame: GroupInfo's members, the avatar, the find button's text; FAIL_IF '!sclient')
-	virtual bool Unknown_68(int key);					// +0x68 0x59B380 (1 exit, 2 look for a group, 3 the list, 4 leave, 5 disband, 7-10 the options)  // NAME 1 [key]: InterfaceClass's
+	virtual bool Process_Input(int key);					// +0x68 0x59B380 (1 exit, 2 look for a group, 3 the list, 4 leave, 5 disband, 7-10 the options)  // NAME 1 [key]: InterfaceClass's  // NAME 3: override of the NAME 5 virtual
 	virtual void Unknown_7C(UIViewClass *view, bool arg);	// +0x7C 0x59B8D0 (the list window moved too)  // NAME 1 [view, arg]: InterfaceClass's
 	virtual int Unknown_90() { return((int)this); }	// +0x90 0x59AE90 (cpacket.cpp's FIND_MEMBER 83 reaches FindUI through it)
 	void Unknown_59B910(bool on);						// 0x59B910: the buttons and checks' slot +0x40, then 0x59B990  // NAME 1 [on]: neutral

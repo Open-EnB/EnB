@@ -1,0 +1,69 @@
+HYPOTHESIS = "0x5BDC20 frame slot swap of a / b (raw 8): declaration order apart from initialisation; block scope (night levers: frame, function-scope vs block-scoped locals)"
+FILE = 'app/client/ui_mfd.cpp'
+SYMBOL = 'MFDInterface::Set_ETA'
+ADDRESS = 0x5BDC20
+
+OLD_A = """		Vector3 a = value.Self->Unknown_24();
+		Vector3 b = value.Target->Unknown_24();
+		float dist = (b - a).Length();
+"""
+
+FORMS = {
+    'b_decl_first': [(OLD_A, """		Vector3 b;
+		Vector3 a = value.Self->Unknown_24();
+		b = value.Target->Unknown_24();
+		float dist = (b - a).Length();
+""")],
+    'ab_assign': [(OLD_A, """		Vector3 a, b;
+		a = value.Self->Unknown_24();
+		b = value.Target->Unknown_24();
+		float dist = (b - a).Length();
+""")],
+    'ba_assign': [(OLD_A, """		Vector3 b, a;
+		a = value.Self->Unknown_24();
+		b = value.Target->Unknown_24();
+		float dist = (b - a).Length();
+""")],
+    'block_ab': [(OLD_A, """		float dist;
+		{
+			Vector3 a = value.Self->Unknown_24();
+			Vector3 b = value.Target->Unknown_24();
+			dist = (b - a).Length();
+		}
+""")],
+    'fn_scope_ab': [("""	if (value.Target != value.Self) {
+		value.Int = -1;
+		value.Flags |= 0x20;
+		Vector3 a = value.Self->Unknown_24();
+		Vector3 b = value.Target->Unknown_24();
+""", """	Vector3 a;
+	Vector3 b;
+	if (value.Target != value.Self) {
+		value.Int = -1;
+		value.Flags |= 0x20;
+		a = value.Self->Unknown_24();
+		b = value.Target->Unknown_24();
+""")],
+    'fn_scope_ba': [("""	if (value.Target != value.Self) {
+		value.Int = -1;
+		value.Flags |= 0x20;
+		Vector3 a = value.Self->Unknown_24();
+		Vector3 b = value.Target->Unknown_24();
+""", """	Vector3 b;
+	Vector3 a;
+	if (value.Target != value.Self) {
+		value.Int = -1;
+		value.Flags |= 0x20;
+		a = value.Self->Unknown_24();
+		b = value.Target->Unknown_24();
+""")],
+    'diff_named': [(OLD_A, """		Vector3 a = value.Self->Unknown_24();
+		Vector3 b = value.Target->Unknown_24();
+		Vector3 d = b - a;
+		float dist = d.Length();
+""")],
+    'neg_diff': [(OLD_A, """		Vector3 a = value.Self->Unknown_24();
+		Vector3 b = value.Target->Unknown_24();
+		float dist = (a - b).Length();
+""")],
+}

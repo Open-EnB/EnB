@@ -212,7 +212,7 @@ ScriptedMovieViewClass::ScriptedMovieViewClass(ClientTaskClass *task, int arg, S
 	ScriptedCamera->Set_View_Plane(DEG_TO_RADF(56.0f), DEG_TO_RADF(41.0f));
 	ScriptedCamera->Set_Viewport(Vector2(0.0f, 0.0f), Vector2(1.0f, 1.0f));
 	for (int i = 0; i < MAX_LIGHTS_PER_SCENE; i++) Lights[i] = NULL;
-	UIViewClass::Unknown_04();
+	UIViewClass::Init();
 	Unknown_7FF230();
 	SpaceClientClass *sclient = (SpaceClientClass *)ClientInterface->Unknown_00()->As_Space_Client();
 	if (sclient != NULL) {
@@ -457,7 +457,7 @@ void Unknown_7FF810();					// 0x7FF810 (the file before this one: the screen fad
 
 // 0x8012C0: the view's render (slot +0x0C): the background, the stars, the orbitals and the dazzles, the scene, the fade;
 // with +0x171 and +0x158 the frame, the frame rate and the polygon / vertex counts as text
-// NOT EXACT: shape (0.83): the client reads the background colour as three dwords and the inlined 0x801D70 copies zfar as an integer before znear
+// the colour copied in a block through a settings pointer local (the client's [eax+4]/[eax+8]/[eax+0xC] reads, the slot shared); 0x801D70 inlined as the client (a named reciprocal times Get_Unknown50, the far plane through a float local)
 int ScriptedMovieViewClass::Render(bool on)
 {
 
@@ -467,7 +467,7 @@ int ScriptedMovieViewClass::Render(bool on)
 
 	G_ASSERT(ViewerSettings);
 	G_ASSERT(ScriptedScene);
-	int result = WW3D::Begin_Render(on, true, Vector3(ViewerSettings->BackgroundColor));
+	int result; { ScriptedMovieViewerSettingsStruct *settings = ViewerSettings; Vector3 color = settings->BackgroundColor; result = WW3D::Begin_Render(on, true, color); }
 	Unknown_801860();
 	Unknown_8019A0();
 	if (OrbitalScene) {
@@ -703,8 +703,8 @@ void ScriptedMovieViewClass::Unknown_801D70(float *znear, float *zfar)
 	G_ASSERT(OrbitalManager);
 	float v = tan(ScriptedCamera->Get_Vertical_FOV() * 0.5f);
 	float h = tan(ScriptedCamera->Get_Horizontal_FOV() * 0.5f);
-	*znear = (1.0f / WWMath::Sqrt(h * h + v * v + 1.0f)) * OrbitalManager->Unknown50;
-	*zfar = OrbitalManager->Get_Unknown54();
+	float scale = 1.0f / WWMath::Sqrt(h * h + v * v + 1.0f); *znear = scale * OrbitalManager->Get_Unknown50();
+	float far_value = OrbitalManager->Unknown54; *zfar = far_value;
 }
 
 
@@ -734,7 +734,7 @@ void Unknown_7FF3D0();					// 0x7FF3D0 (the file before this one: the screen fad
 
 
 // 0x801E60: the view's frame (slot +0x14): the fade-out at the end time, the script, the objects, the sounds, the fades, the orbitals
-void ScriptedMovieViewClass::Unknown_14()
+void ScriptedMovieViewClass::Process()
 {
 	unsigned int frame_time = WW3D::Get_Frame_Time();
 	if (Unknown16C && !Unknown170 && Unknown80 >= Unknown16C) {
@@ -755,7 +755,7 @@ void ScriptedMovieViewClass::Unknown_14()
 		FAIL_IF((*itor).Mesh == NULL) {return;}
 		(*itor).Mesh->Unknown_5B9410();
 	}
-	UIViewClass::Unknown_14();
+	UIViewClass::Process();
 	Unknown_802420();
 	CameraEffects->Unknown_34();
 	Unknown_802AD0(frame_time);
@@ -795,7 +795,7 @@ void ScriptedMovieViewClass::Unknown_14()
 
 #include "..\packets\pkcolorization.h"
 void Unknown_80EFF0(RenderObjClass *model, std::vector<ColorizationRegionStruct> &regions, EnvironmentMapManagerClass *unknown);	// 0x80EFF0 (shiputils.cpp; cpacket.cpp declares it so)
-// NOT EXACT: shape (0.38): the client copies b's half into each region through an out-of-line 16-byte copy (0x780AC0, avatar.cpp's) three times, frame 0x40 to our 0x30
+// Each region constructed from the two halves (avatar.cpp 0x780810's form): the half copy constructor 0x780AC0 called for second at the first three sites, inline at the last
 // 0x8020B0: the ship model's four colourization regions, each a then b, in a metal (shiputils.cpp's 0x80EFF0)
 void ScriptedMovieViewClass::Unknown_8020B0(RenderObjClass *model, Vector3 a, Vector3 b, int metal)
 {
@@ -803,15 +803,15 @@ void ScriptedMovieViewClass::Unknown_8020B0(RenderObjClass *model, Vector3 a, Ve
 	ColorizationHalfStruct second;
 	second.Unknown00 = metal;
 	second.Unknown04 = b;
-	ColorizationRegionStruct region;
-	region.first.Unknown00 = metal; region.first.Unknown04 = a; region.second = second;
-	regions.push_back(region);
-	region.first.Unknown00 = metal; region.first.Unknown04 = a; region.second = second;
-	regions.push_back(region);
-	region.first.Unknown00 = metal; region.first.Unknown04 = a; region.second = second;
-	regions.push_back(region);
-	region.first.Unknown00 = metal; region.first.Unknown04 = a; region.second = second;
-	regions.push_back(region);
+	ColorizationHalfStruct first;
+	first.Unknown00 = metal; first.Unknown04 = a;
+	regions.push_back(ColorizationRegionStruct(first, second));
+	first.Unknown00 = metal; first.Unknown04 = a;
+	regions.push_back(ColorizationRegionStruct(first, second));
+	first.Unknown00 = metal; first.Unknown04 = a;
+	regions.push_back(ColorizationRegionStruct(first, second));
+	first.Unknown00 = metal; first.Unknown04 = a;
+	regions.push_back(ColorizationRegionStruct(first, second));
 	Unknown_80EFF0(model, regions, Unknown140);
 }
 
@@ -1253,7 +1253,7 @@ int ScriptedMovieViewClass::Unknown_803180(RenderObjClass *robj, const char *bon
 	G_ASSERT(robj);
 	ClientObjectClass *object = new ClientObjectClass(client, 0x29, id);
 	object->PositionalState = new Unknown7192A0Class(robj, object->PositionalState, bone_name);
-	object->Unknown_6F33F0(robj, -1, 1.0f);
+	object->Set_Render_Object(robj, -1, 1.0f);
 	if (bone_name) {
 		object->Unknown_34(100.0f);
 	} else {
@@ -1548,7 +1548,7 @@ bool ScriptedMovieViewClass::Create_Skybox(ScriptedMovieLineClass *params)
 
 	G_ASSERT(BackInterface);
 	BackInterface->Unknown_54();
-	BackInterface->Unknown_58();
+	BackInterface->Activate();
 	Unknown_6B4940(BackInterface);
 
 	G_ASSERT(ClientInterface);
@@ -1833,7 +1833,7 @@ bool ScriptedMovieViewClass::Add_Camera(ScriptedMovieLineClass *params)
 			G_ASSERT((*itor).Mesh);
 			param = params->Unknown_7FFDC0();
 			FAIL_IF((param == NULL) && "User error: Add_Camera: Need bone name") {return(false);}
-			RenderObjClass *robj = (*itor).Mesh->Unknown_5B8B20();
+			RenderObjClass *robj = (*itor).Mesh->Get_Object();
 
 			G_ASSERT(robj);
 			ScriptedMovieCameraStruct camera;

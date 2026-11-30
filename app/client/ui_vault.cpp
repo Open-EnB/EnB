@@ -171,12 +171,12 @@ void UIVaultClass::Unknown_54()
 
 
 // 0x657970
-void UIVaultClass::Unknown_58()
+void UIVaultClass::Activate()
 {
 	FAIL_IF(!InterfaceMesh) return;
 	if (!Active) {
-		UIInvClass::Unknown_58();
-		Filter->Unknown_58();
+		UIInvClass::Activate();
+		Filter->Activate();
 		((GadgetListManagerClass *)Client->As_Space_Client()->Unknown1278)->Unknown_661610(this);
 	}
 }
@@ -213,7 +213,7 @@ void UIVaultClass::Unknown_7C(UIViewClass *view, bool arg)
 
 // the filter's tail nested in the non-empty test: one shared exit, the client's late ebx / ebp / edi pushes
 // 0x657AA0
-bool UIVaultClass::Unknown_68(int key)
+bool UIVaultClass::Process_Input(int key)
 {
 	switch (key) {
 		case 37:
@@ -235,7 +235,7 @@ bool UIVaultClass::Unknown_68(int key)
 		case 43:
 			break;
 		default:
-			return(UIInvClass::Unknown_68(key));
+			return(UIInvClass::Process_Input(key));
 	}
 	SoundLibrary::Play_2D_Sound("TextClick03.wav", 2);
 	FilterName = Filter->Get_Selected_Text();

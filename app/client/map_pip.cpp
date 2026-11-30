@@ -125,7 +125,7 @@ bool MapPIPClass::Unknown_04(const RefCountPtr<InterfaceClass> &iface, const Ref
 		return(false);
 	}
 	iface_ptr->Unknown64.Unknown_6870E0(ViewportGadget, arg, iface_ptr->View, true, true);
-	ViewportGadget->Unknown_40(false);
+	ViewportGadget->Enable(false);
 	Interface = iface;
 	if (Unknown48) {
 		Unknown_4967F0(Unknown48.Peek(), -1, vp->Get_Container());
@@ -223,10 +223,10 @@ bool MapPIPClass::Unknown_0C(bool on)
 			if (Unknown4C) {
 				Unknown48->Remove();
 			}
-			Unknown_7BB110();
+			Hide();
 		}
 		Unknown40 = on;
-		ViewportGadget->Unknown_40(on);
+		ViewportGadget->Enable(on);
 		return(true);
 	}
 	return(false);

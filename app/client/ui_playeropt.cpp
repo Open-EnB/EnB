@@ -88,11 +88,11 @@ void PlayerOptionsInterface::Unknown_54()
 }
 
 // 0x5D9410
-void PlayerOptionsInterface::Unknown_58()
+void PlayerOptionsInterface::Activate()
 {
 	if (!Is_Active()) {
 		InterfaceSortScopeClass sort(this);
-		ChatPanelUIBase::Unknown_58();
+		ChatPanelUIBase::Activate();
 		Unknown_5D9BB0();
 		Unknown_5D9C70();
 		Top = -1;
@@ -126,7 +126,7 @@ void PlayerOptionsInterface::Unknown_60()
 }
 
 // 0x5D9870
-bool PlayerOptionsInterface::Unknown_68(int key)
+bool PlayerOptionsInterface::Process_Input(int key)
 {
 	switch (key) {
 		case 1:
@@ -136,7 +136,7 @@ bool PlayerOptionsInterface::Unknown_68(int key)
 			return(true);
 		case 2:
 			SoundLibrary::Play_2D_Sound("Roll_Select02b.wav", 2);
-			Unknown0AC->Unknown_58();
+			Unknown0AC->Activate();
 			Unknown0AC->Unknown_64A2B0("");
 			return(true);
 		case 3:
@@ -197,10 +197,10 @@ void PlayerOptionsInterface::Unknown_5D9B10()
 		unsigned int index = Top + i;
 		if (index < Unknown0B0.size()) {
 			Unknown0F8[i]->Change_Text(Unknown0B0[index].c_str(), 0);
-			Unknown0DC[i]->Unknown_40(true);
+			Unknown0DC[i]->Enable(true);
 		} else {
 			Unknown0F8[i]->Change_Text("", 0);
-			Unknown0DC[i]->Unknown_40(false);
+			Unknown0DC[i]->Enable(false);
 		}
 	}
 }
@@ -237,7 +237,7 @@ void PlayerOptionsInterface::Unknown_5D9D10()
 	Top = -1;
 	Unknown_5D9A40(Unknown0B0.size());
 	Selection = -1;
-	Unknown0CC[2]->Unknown_40(false);
+	Unknown0CC[2]->Enable(false);
 }
 
 // 0x5D9FD0
@@ -247,7 +247,7 @@ void PlayerOptionsInterface::Unknown_5D9FD0()
 	float y;
 	Unknown_42ECF0(&x, &y);
 	for (int i = 0; i < 7; i++) {
-		if (Unknown0DC[i]->Unknown_30(x, y) || Top + i == Selection) {
+		if (Unknown0DC[i]->Is_Over(x, y) || Top + i == Selection) {
 			Unknown0F8[i]->Unknown_6CE910(true);
 		} else {
 			Unknown0F8[i]->Unknown_6CE910(false);
@@ -262,7 +262,7 @@ void PlayerOptionsInterface::Unknown_5DA060(int index)
 	int selection = Top + index;
 	if (selection < size) {
 		Selection = selection;
-		Unknown0CC[2]->Unknown_40(true);
+		Unknown0CC[2]->Enable(true);
 	}
 }
 
@@ -290,19 +290,19 @@ void PlayerOptionsInterface::Unknown_5DA2B0(bool on)
 	int i;
 	for (i = 0; i < 4; i++) {
 		if (Unknown0CC[i]) {
-			Unknown0CC[i]->Unknown_40(on);
+			Unknown0CC[i]->Enable(on);
 		}
 	}
 	for (i = 0; i < 7; i++) {
 		if (Unknown0DC[i]) {
-			Unknown0DC[i]->Unknown_40(on);
+			Unknown0DC[i]->Enable(on);
 		}
 	}
 	if (!on) {
 		return;
 	}
 	if (Selection < 0) {
-		Unknown0CC[2]->Unknown_40(false);
+		Unknown0CC[2]->Enable(false);
 	}
 }
 
@@ -448,9 +448,9 @@ void PlayerOptionsInterface::Unknown_5DAAD0()
 	SpaceClientClass *sclient = Client->As_Space_Client();
 	ClientObjectClass *target;
 	if (!sclient->Unknown_744B60() && sclient && sclient->MainView && (target = sclient->MainView->Unknown_5C()) != NULL && target->Unknown_6F5A40()) {
-		Unknown0CC[3]->Unknown_40(true);
+		Unknown0CC[3]->Enable(true);
 	} else {
-		Unknown0CC[3]->Unknown_40(false);
+		Unknown0CC[3]->Enable(false);
 	}
 }
 

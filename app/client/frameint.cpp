@@ -38,9 +38,9 @@ void FrameInterfaceClass::Unknown_54()
 }
 
 // 0x53EAC0
-void FrameInterfaceClass::Unknown_58()
+void FrameInterfaceClass::Activate()
 {
-	InterfaceClass::Unknown_58();
+	InterfaceClass::Activate();
 }
 
 // 0x53EAE0
@@ -288,7 +288,7 @@ unsigned FastAllocatorGeneral::Get_Fast_Allocation_Count()
 #pragma auto_inline(on)
 
 // 0x53F2A0
-bool FrameInterfaceClass::Unknown_68(int key)
+bool FrameInterfaceClass::Process_Input(int key)
 {
 	switch (key) {
 		case 0:

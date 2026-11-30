@@ -154,7 +154,7 @@ public:
 	void Free_Unused()														// NAME 2: what it does
 	{
 		for (DefinitionMap::iterator it = Definitions.begin(); it != Definitions.end(); ) {
-			if ((*it).second->RefCount == 0) {
+			DefinitionRefCount<T> *drc = (*it).second; if (drc->RefCount == 0) {
 				DefinitionMap::iterator remove = it++;
 				Remove(remove);
 			} else {

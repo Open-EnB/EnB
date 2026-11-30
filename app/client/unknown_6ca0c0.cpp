@@ -72,6 +72,7 @@ static void Rebuild_Texture(FontSys *style, char *buffer, bool reset_spacing)
 	style->Unknown4C4 = style->Unknown2D0.Unknown_6D8DC0(&style->Font, buffer, 0);
 }
 static inline void Add_Dots(StringClass &text) { text += "..."; } static inline void Append_Dots(StringClass &text, bool on) { if (on) { text += "..."; text.Peek_Buffer(); } }	// NAME 2: Update_Text's "..." layer (fontsys.cpp): the client calls the += copy's Get_Length out of line here too (0x6CAC4E, as 0x6D676E); the dead read is the layer's budget (D272)
+static inline void Copy_Text(StringClass &text, const StringClass &from) { text = from; }  // NAME 2: what it does; an inline layer, the client calls the copy's Get_Length out of line (0x6CC2AC)
 static inline void Set_Complete(FontSys *style, bool done) { style->Unknown404 = done; }  // NAME 2: Is_Complete's setter (0x67EEE0 reads +0x404); an inline layer, as the client spends inline budget here
 // NOT EXACT: worked toward the client's bytes (FX1 / FX, runs 2026-11-20 and -21; FS 2026-11-22; B1 2026-11-27: the clamps and products read from the compares, notes at the end): case order, branch senses, inline layers, budget, Append_Dots (RANDLETTER / STAY), STAY's buffer local (pushed to 0x6D8DC0 and String_Pixel_Width, 0x6CC3B8 / 0x6CC3D3)
 void FontSys::Unknown_6CA0C0(FontEffectStruct *effect)
@@ -284,17 +285,17 @@ void FontSys::Unknown_6CA0C0(FontEffectStruct *effect)
 			if (style->Object != NULL) {
 				// a ticker: wraps after WrapWidth (screen widths), or after the attached sub-object's box
 				RefCountPtr<RenderObjClass> attach = Create_Get(style->Object->Get_Sub_Object_By_Name(style->Info.Attach));
-				float &scrolled = style->Unknown458;
+
 				if (attach == NULL || style->Info.WrapWidth != 0.0f) {
 					float move = step / style->Unknown4DC;
 					style->Unknown47C.X = style->Unknown47C.X - move;
 					style->Unknown4C5 = false;
 					if (style->Info.WrapWidth > 0.0f) {
-						scrolled = move + scrolled;
+						style->Unknown458 = move + style->Unknown458;
 						float wrap = style->Info.WrapWidth * 640.0f;
-						if (scrolled > wrap) {
+						if (style->Unknown458 > wrap) {
 							style->Unknown47C.X = wrap + style->Unknown47C.X;
-							scrolled = scrolled - wrap;
+							style->Unknown458 = style->Unknown458 - wrap;
 						}
 					}
 				} else {
@@ -307,10 +308,10 @@ void FontSys::Unknown_6CA0C0(FontEffectStruct *effect)
 						float move = step / style->Unknown4DC;
 						style->Unknown47C.X = style->Unknown47C.X - move;
 						style->Unknown4C5 = false;
-						scrolled = move + scrolled;
-						if (scrolled > width) {
+						style->Unknown458 = move + style->Unknown458;
+						if (style->Unknown458 > width) {
 							style->Unknown47C.X = width + box_width + style->Unknown47C.X;
-							scrolled = (float)-box;
+							style->Unknown458 = (float)-box;
 						}
 					}
 				}
@@ -476,7 +477,7 @@ void FontSys::Unknown_6CA0C0(FontEffectStruct *effect)
 
 		style->Unknown4A4.Color.X = (float)(max(style->Colors[1]->RGB.X, style->Colors[style->Unknown44C]->RGB.X)) * 0.00392156f;
 		style->Unknown4A4.Color.Y = (float)(max(style->Colors[1]->RGB.Y, style->Colors[style->Unknown44C]->RGB.Y)) * 0.00392156f;
-		style->Unknown4A4.Color.Z = (float)(max(style->Colors[1]->RGB.Z, style->Colors[style->Unknown44C]->RGB.Z)) * 0.00392156f;
+		float &z = style->Unknown4A4.Color[2]; z = (float)(max(style->Colors[1]->RGB.Z, style->Colors[style->Unknown44C]->RGB.Z)) * 0.00392156f;
 		style->Unknown254[1] = 2;
 		break;
 	}
@@ -502,7 +503,7 @@ void FontSys::Unknown_6CA0C0(FontEffectStruct *effect)
 		TPoint3D<int> mid(second->RGB.X + current->RGB.X, second->RGB.Y + current->RGB.Y, second->RGB.Z + current->RGB.Z); mid = mid / 2;
 		style->Unknown4A4.Color.X = (half.X * wave + mid.X) * 0.00392156f;
 		style->Unknown4A4.Color.Y = (half.Y * wave + mid.Y) * 0.00392156f;
-		style->Unknown4A4.Color.Z = (half.Z * wave + mid.Z) * 0.00392156f;
+		style->Unknown4A4.Color[2] = (half.Z * wave + mid.Z) * 0.00392156f;
 		style->Unknown254[1] = 2;
 		break;
 	}
@@ -525,9 +526,9 @@ void FontSys::Unknown_6CA0C0(FontEffectStruct *effect)
 		float dx = (float)rand() * effect->Intensity * (1.0f / 32768.0f);
 		float dy = (float)rand() * effect->Intensity * (1.0f / 32768.0f);
 		style->Unknown488[0] = effect->Intensity * 0.5f - dx;
+		style->Unknown488.Y = effect->Intensity * 0.5f - dy;
 		style->Unknown254[0] = 2;
 		Set_Complete(style, true);
-		style->Unknown488[1] = effect->Intensity * 0.5f - dy;
 		break;
 	}
 
@@ -551,7 +552,7 @@ void FontSys::Unknown_6CA0C0(FontEffectStruct *effect)
 			style->Unknown4C5 = false;
 		}
 		if (style->Unknown274[7] == 0 && style->Unknown47C.X != style->Unknown470.X) {
-			style->Unknown47C.X = style->Unknown470.X;
+			style->Unknown47C[0] = style->Unknown470.X;
 			style->Unknown458 = 0;
 			style->Unknown4C5 = false;
 		}
@@ -672,14 +673,14 @@ void FontSys::Unknown_6CA0C0(FontEffectStruct *effect)
 				}
 				if (style->Unknown405) {
 					// the text saved in Unknown2F0 back
-					style->Info.Text = style->Unknown2F0; style->Info.Text.Peek_Buffer();
+					Copy_Text(style->Info.Text, style->Unknown2F0);
 					StringClass text(style->Info.Text); text.Peek_Buffer();
 					Append_Dots(text, style->Unknown406);
 
 
 					char *buffer = text.Get_Buffer(text.Get_Length()); Rebuild_Texture(style, buffer, true);
 					rect[1] = style->Unknown2C4 = style->Font->String_Pixel_Width(buffer);
-					rect[3] = style->Unknown2C8 = style->Font->Get_Height();
+					style->Unknown420[3] = style->Unknown2C8 = style->Font->Get_Height();
 				}
 			} else {
 				rotation = -1.0f;
@@ -694,12 +695,12 @@ void FontSys::Unknown_6CA0C0(FontEffectStruct *effect)
 			rect[3] = style->Unknown2C8;
 			style->Unknown414 = 0;
 			memset(style->Unknown303, 0, sizeof(style->Unknown303));
-			style->Unknown254[0] = 0;
-			style->Unknown254[1] = 0;
-			style->Unknown254[2] = 0;
-			style->Unknown254[3] = 0;
-			style->Unknown254[4] = 0;
-			style->Unknown254[5] = 0;
+			int *changed = style->Unknown254; changed[0] = 0;
+			changed[1] = 0;
+			changed[2] = 0;
+			changed[3] = 0;
+			changed[4] = 0;
+			changed[5] = 0;
 		} else {
 			style->Unknown274[11] += delta;
 		}
@@ -743,4 +744,19 @@ void FontSys::Unknown_6CA0C0(FontEffectStruct *effect)
 **	(fimul after the Initial / Intensity compare, 0x6CA313, 0x6CBE75), STRETCH over a rate local; wipe-out UP keeps its
 **	clamp in a local (cmp ecx, eax after the +0x404 store, 0x6CB6A0); STRETCH stores rect[3] through style (fild
 **	Unknown448 hoisted above the +0x42C store, 0x6CC05E). GLOW is always.h's max(C1, Ck) (B1h: its arguments loaded right to left, Ck first, &Colors[k] kept in eax, 0x6CB6FB-0x6CB715; 69 -> 57).
+**	Stores through Vector3::operator[] (D3, run 2026-11-28; 43 -> 39): GLOW's and CYCLE's Z (Color[2]) and REVERT's
+**	47C[0] go through the returned reference, an alias store that keeps the next store below it as in the client (the
+**	+0x258 mark after the Z fstp, 0x6CB779 / 0x6CB8A6; +0x458 after the 47C store, 0x6CBC29); SHAKE's Y is .Y, the
+**	operator[] it spent going to REVERT's (inline budget, D272: REVERT's alone costs STAY's operator= its call 0x6CC2AC).
+**	STAY clears Unknown254 through a pointer local (39 -> 36): stores through one pointer keep their order, the client's
+**	+0x254 .. +0x268 (0x6CC482; direct stores come out 25C, 260 first). Its live range costs LETTER's shown a stack slot
+**	(it takes esi, 0x6CB2D8) unless another goes: SCROLL's Unknown458 is used directly (the reference local gave the same
+**	SCROLL code), and STAY's operator= has no dead read (the budget that sends its Get_Length out of line, 0x6CC2AC).
+**	SHAKE stores its marks after both offsets (31 from 35): VC6 lets the direct +0x254 / +0x404 stores rise across the
+**	direct +0x48C store into the fmul's latency but not above the Intensity load (effect may alias style), the client's
+**	0x6CBA40-0x6CBA5A; with Y through operator[] (an alias store) they cannot cross it. GLOW's Z goes through a float
+**	reference to the operator[] element (STAY's 274[11] + delta order, 0x6CC0FC).
+**	STAY's Info.Text = Unknown2F0 goes through a one-line Copy_Text layer and its Unknown2C8 store through style, not
+**	rect (31 -> 29: the destructor's lea above the 2C8 store, 0x6CC3EC; alone the rect change costs the copy's
+**	out-of-line Get_Length, 0x6CC2AC, which the layer keeps).
 */

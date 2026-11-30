@@ -1,0 +1,68 @@
+HYPOTHESIS = ('0x7E70A0 R10e batch 2: on all_set (x / y / z / pos at function scope: case 1 tail-merged, 79 -> 13): '
+              'the x.Normalize product order (client: 1/len first, Z consumes it) and the merge point by the x / pos / y spellings '
+              '(night 2026-11-28 lever 3: first definition order)')
+FILE = 'app/client/emote_data.cpp'
+SYMBOL = 'EmoteDataClass::Unknown_7E70A0'
+ADDRESS = 0x7E70A0
+
+T = '\t\t\t'
+OLD_TOP = '\tMatrix3D tm(true);\n\tswitch (Emote) {\n'
+OLD1 = ('\t\t\tVector3 pos(c * radius, 0.0f, (s + 1.0f) * radius);\n'
+        '\t\t\tfloat xs = WWMath::Sin(t * 6.2831855f);\n'
+        '\t\t\tVector3 x(WWMath::Cos(t * 6.2831855f), 0.0f, xs);\n'
+        '\t\t\tx.Normalize();\n'
+        '\t\t\tVector3 y(0.0f, 1.0f, 0.0f);\n'
+        '\t\t\tVector3 z;\n')
+OLD2 = ('\t\t\tVector3 pos(c * radius, 0.0f, (s - 1.0f) * radius);\n'
+        '\t\t\tfloat xs = WWMath::Sin(t * -6.2831855f);\n'
+        '\t\t\tVector3 x(WWMath::Cos(t * -6.2831855f), 0.0f, xs);\n'
+        '\t\t\tx.Normalize();\n'
+        '\t\t\tVector3 y(0.0f, 1.0f, 0.0f);\n'
+        '\t\t\tVector3 z;\n')
+
+
+def body(sign, pos, x, y, pre=''):
+    k = '6.2831855f' if sign == '+' else '-6.2831855f'
+    pargs = 'c * radius, 0.0f, (s %s 1.0f) * radius' % sign
+    return pos(pargs) + x(k) + T + 'x.Normalize();\n' + y
+
+
+def P_set(a): return T + 'pos.Set(%s);\n' % a
+def P_comp(a):
+    xx, yy, zz = [v.strip() for v in a.split(', ')]
+    return T + 'pos.X = %s;\n' % xx + T + 'pos.Y = %s;\n' % yy + T + 'pos.Z = %s;\n' % zz
+
+
+def X_set(k): return T + 'float xs = WWMath::Sin(t * %s);\n' % k + T + 'x.Set(WWMath::Cos(t * %s), 0.0f, xs);\n' % k
+def X_set2(k): return T + 'x.Set(WWMath::Cos(t * %s), 0.0f, WWMath::Sin(t * %s));\n' % (k, k)
+def X_comp(k): return (T + 'float xs = WWMath::Sin(t * %s);\n' % k + T + 'x.X = WWMath::Cos(t * %s);\n' % k
+                       + T + 'x.Y = 0.0f;\n' + T + 'x.Z = xs;\n')
+def X_compz(k): return (T + 'x.Z = WWMath::Sin(t * %s);\n' % k + T + 'x.X = WWMath::Cos(t * %s);\n' % k
+                        + T + 'x.Y = 0.0f;\n')
+def X_xc(k): return (T + 'float xs = WWMath::Sin(t * %s);\n' % k + T + 'float xc = WWMath::Cos(t * %s);\n' % k
+                     + T + 'x.Set(xc, 0.0f, xs);\n')
+
+
+Y_set = T + 'y.Set(0.0f, 1.0f, 0.0f);\n'
+Y_blk = T + 'Vector3 y(0.0f, 1.0f, 0.0f);\n'
+Y_top = ''   # y set once before the switch
+
+
+def F(pos=P_set, x=X_set, y=Y_set, decl='pos, x, y, z', top_extra=''):
+    return [(OLD_TOP, '\tMatrix3D tm(true);\n\tVector3 %s;\n' % decl + top_extra + '\tswitch (Emote) {\n'),
+            (OLD1, body('+', pos, x, y)), (OLD2, body('-', pos, x, y))]
+
+
+FORMS = {
+    'all_set': F(),
+    'x_set2': F(x=X_set2),
+    'x_comp': F(x=X_comp),
+    'x_compz': F(x=X_compz),
+    'x_xc': F(x=X_xc),
+    'pos_comp': F(pos=P_comp),
+    'y_blk': F(y=Y_blk, decl='pos, x, z'),
+    'y_top': F(y=Y_top, top_extra='\ty.Set(0.0f, 1.0f, 0.0f);\n'),
+    'y_ctor_top': F(y=Y_top, decl='pos, x, z', top_extra='\tVector3 y(0.0f, 1.0f, 0.0f);\n'),
+    'decl_zyxp': F(decl='z, y, x, pos'),
+    'decl_sep': F(decl='pos;\n\tVector3 x;\n\tVector3 y;\n\tVector3 z'),
+}

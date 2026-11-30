@@ -38,7 +38,7 @@ public:
 	virtual ~StateNode() {}	// 0x70F320 (scalar deleting), 0x70F610
 	virtual Vector3 Unknown_04(int time);	// +0x04 0x70F040 (Unknown_1C's position)  // NAME 2 [time]: what Unknown_1C takes
 	virtual Quaternion Unknown_08(int time);	// +0x08 0x70F090 (Unknown_1C's orientation)  // NAME 2 [time]: as Unknown_04's
-	virtual Vector3 Unknown_0C(int time);	// +0x0C 0x70F100 (Unknown_1C's velocity)  // NAME 2 [time]: as Unknown_04's
+	virtual Vector3 Get_Velocity(int time);	// +0x0C 0x70F100 (Unknown_1C's velocity)  // NAME 2 [time]: as Unknown_04's  // NAME 5: thunk order probable, binary.md 5.11
 	virtual float Unknown_10(int time);		// +0x10 0x70F150 (Unknown_1C's speed)  // NAME 2 [time]: as Unknown_04's
 	virtual Vector3 Unknown_14(int time);	// +0x14 0x70F180 (Unknown_1C's rotation rate)  // NAME 2 [time]: as Unknown_04's
 	virtual Vector3 Unknown_18(int time) { return(Vector3(0.0f, 0.0f, 0.0f)); }	// +0x18 0x70F2D0  // NAME 2 [time]: as Unknown_04's

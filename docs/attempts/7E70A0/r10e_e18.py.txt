@@ -1,0 +1,43 @@
+HYPOTHESIS = ('0x7E70A0 R10e round 3 batch 18: on XZ (residue 0, frame 0x64 vs 0x68): the client\'s case 2 packs 5 scalar slots; '
+              'the day lever (block-scoped no-dtor locals share slots only when all are block-scoped): inner blocks around the '
+              's / c part or the xs part of case 2 (and case 1)')
+FILE = 'app/client/emote_data.cpp'
+SYMBOL = 'EmoteDataClass::Unknown_7E70A0'
+ADDRESS = 0x7E70A0
+T = '\t\t\t'
+D = '\tVector3 pos, x(0.0f, 0.0f, 0.0f), y, z;\n'
+XZ = '\tVector3 pos, x, y, z;\n\tx.X = 0.0f;\n\tx.Z = 0.0f;\n'
+SRC = open(__import__('os').path.join(__import__('os').path.dirname(__import__('os').path.abspath(__file__)), '..', '..', FILE)).read()
+a = SRC.index('\t\tcase 1:\n\t\t{\n')
+b = SRC.index('\t\tcase 2:\n\t\t{\n', a)
+c = SRC.index('\t\tcase 3:\n', b)
+C1, C2 = SRC[a:b], SRC[b:c]
+
+
+def blk(block, start, end):
+    i = block.index(start)
+    j = block.index(end, i) + len(end)
+    return block[:i] + T + '{\n' + block[i:j] + T + '}\n' + block[j:]
+
+
+def sc(block):
+    return blk(block, T + 'float s = ', 'radius);\n')
+
+
+def xsb(block):
+    return blk(block, T + 'float xs = ', 'xs);\n')
+
+
+def F(f2=None, f1=None):
+    h = [(D, XZ)]
+    n1 = f1(C1) if f1 else C1
+    n2 = f2(C2) if f2 else C2
+    h.append((C1 + C2, n1 + n2))
+    return h
+
+
+FORMS = {
+    'sc2': F(sc), 'xs2': F(xsb), 'both2': F(lambda b: xsb(sc(b))),
+    'sc1': F(None, sc), 'xs1': F(None, xsb),
+    'sc12': F(sc, sc), 'xs12': F(xsb, xsb),
+}

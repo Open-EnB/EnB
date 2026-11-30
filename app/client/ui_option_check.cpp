@@ -79,10 +79,10 @@ void UIOptionCheckClass::Unknown_54()
 			_snprintf(name, sizeof(name), "check%02d", i);
 			Checks[i] = Add_Check_Button(i + 5, name, NULL);
 			if (Unknown_B82D98[Page][i]) {
-				Checks[i]->Unknown_40(true);
+				Checks[i]->Enable(true);
 				((RenderObjGadgetClass *)Checks[i])->Unknown_8C(false);
 			} else {
-				Checks[i]->Unknown_40(false);
+				Checks[i]->Enable(false);
 				((RenderObjGadgetClass *)Checks[i])->Unknown_8C(true);
 			}
 		}
@@ -92,12 +92,12 @@ void UIOptionCheckClass::Unknown_54()
 }
 
 // 0x5C9C00
-void UIOptionCheckClass::Unknown_58()
+void UIOptionCheckClass::Activate()
 {
 	if (!Active) {
 		InterfaceSortScopeClass sort(this);	// NAME 1: neutral (D10)
 		Unknown_5C9EB0();
-		ChatPanelUIBase::Unknown_58();
+		ChatPanelUIBase::Activate();
 	}
 }
 
@@ -110,7 +110,7 @@ void UIOptionCheckClass::Unknown_5C()
 }
 
 // 0x5C9D00
-bool UIOptionCheckClass::Unknown_68(int key)
+bool UIOptionCheckClass::Process_Input(int key)
 {
 	SpaceClientClass *sclient = (SpaceClientClass *)((ClientClass *)Client)->As_Space_Client();	// NAME 1: neutral (D10)
 	ChatPanelInterface *chat = sclient->ChatPanel.Peek();	// NAME 1: neutral (D10)
@@ -152,12 +152,12 @@ void UIOptionCheckClass::Unknown_5C9E40(bool on)
 	int i;
 	for (i = 0; i < 3; i++) {
 		if (Buttons[i]) {
-			Buttons[i]->Unknown_40(on);
+			Buttons[i]->Enable(on);
 		}
 	}
 	for (i = 0; i < 12; i++) {
 		if (Checks[i]) {
-			Checks[i]->Unknown_40(on);
+			Checks[i]->Enable(on);
 		}
 	}
 }

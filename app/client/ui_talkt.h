@@ -19,13 +19,13 @@ public:
 	TalkTreeInterface(SpaceClientClass *client, int mode);	// 0x64B6E0 (the starbase view's 0x69F8F0 passes its client and 1; ui_talkt_space.cpp's 0x64F310 its client and 0)  // NAME 1 [client]: neutral; NAME 2 [mode]: indexes the meshes 'TLI00A' / 'TLI02A'
 	~TalkTreeInterface();							// 0x64B940 (table 0xAF8B4C; slot 0x64B910)
 	virtual void Unknown_54();					// +0x54 0x64BCA0
-	virtual void Unknown_58();					// +0x58 0x64C800
+	virtual void Activate();					// +0x58 0x64C800  // NAME 3: override of the NAME 5 virtual
 	virtual void Unknown_5C();					// +0x5C 0x64C8D0
 	virtual void Unknown_60();					// +0x60 0x64D770
 	virtual void Unknown_64();					// +0x64 0x64DA40
-	virtual bool Unknown_68(int event_id);		// +0x68 0x64D400  // NAME 3 [event_id]: the FAIL_IFs'
+	virtual bool Process_Input(int event_id);		// +0x68 0x64D400  // NAME 3 [event_id]: the FAIL_IFs'  // NAME 3: override of the NAME 5 virtual
 	virtual void Unknown_7C(UIViewClass *view, bool arg);	// +0x7C 0x64CC40
-	virtual void Unknown_90(TalkTreePacketClass *packet);	// +0x90 0x64CC90 (TALK_TREE 84)  // NAME 3 [packet]: the FAIL_IF's '!packet'
+	virtual void Process_Packet(TalkTreePacketClass *packet);	// +0x90 0x64CC90 (TALK_TREE 84)  // NAME 3 [packet]: the FAIL_IF's '!packet'  // NAME 5: thunk order probable, binary.md 5.11
 
 	const char *Unknown_64CF90();				// 0x64CF90: NPCText, NULL when empty (the starbase view's 0x69C8F0)
 	const char *Unknown_64CFC0();				// 0x64CFC0: PlayerText, NULL when empty
@@ -34,7 +34,7 @@ public:
 	bool Unknown_64EEA0();						// 0x64EEA0: the trade window is the active one
 	void Unknown_64EED0();						// 0x64EED0 (0x742530)
 	void Unknown_64D230(int action);			// 0x64D230 (TALK_TREE_ACTION 86)  // NAME 3 [action]: the FAIL_IF's
-	void Unknown_64C7B0(const std::string &name);	// 0x64C7B0 (FAIL_IF '!NPCName'; ui_talkt_space.cpp's 0x64F630 passes the avatar's full name)  // NAME 1 [name]: what 0x64F630 passes
+	void Set_NPC_Name(const std::string &name);	// 0x64C7B0 (FAIL_IF '!NPCName'; ui_talkt_space.cpp's 0x64F630 passes the avatar's full name)  // NAME 1 [name]: what 0x64F630 passes  // NAME 5: thunk order probable, binary.md 5.11
 	void Unknown_64D360(char *text);			// 0x64D360: a line's text up to its '/' markers  // NAME 1 [text]: what it edits
 	void Unknown_64D100();						// 0x64D100: PlayerText, the answers and the full answer's window cleared
 	void Unknown_64DB20(bool restart);			// 0x64DB20: the next page of NPC lines  // NAME 1 [restart]: what it does

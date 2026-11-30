@@ -1,0 +1,43 @@
+HYPOTHESIS = ('0x5A0740 R10d b: on the ShipID local (22, register-only in the drop-on-gadget tail): function-wide register ties from argument locals at '
+              'other call sites (workflow 3.1.2 "a local holding a call\'s argument at its first site"; l.488\'s game_id / inventory form), '
+              'the target\'s list argument, the tail\'s Is_Busy forms on top')
+FILE = 'app/client/ui_inv.cpp'
+SYMBOL = 'UIInvClass::Unknown_5A0740'
+ADDRESS = 0x5A0740
+
+src = open('app/client/ui_inv.cpp', encoding='utf-8').read()
+a = src.index('bool UIInvClass::Unknown_5A0740(SlotDataGadget *slot_gadget)')
+b = src.index('\n}\n', a) + 3
+F = src[a:b]
+P = '\t\t\tsclient->Send_Packet(&UseInventoryPacketClass(sclient->ShipID, InvType, from_slot));'
+assert F.count(P) == 1
+ID = P.replace('\t\t\tsclient->', '\t\t\tunsigned game_id; sclient->').replace('(sclient->ShipID,', '(game_id = sclient->ShipID,')
+
+
+def f(*reps):
+    g = F.replace(P, ID)
+    for old, new, nth in reps:
+        assert g.count(old) > nth, old
+        k = -1
+        for _ in range(nth + 1):
+            k = g.index(old, k + 1)
+        g = g[:k] + new + g[k + len(old):]
+    return [(F, g)]
+
+
+X = 'InvTransaction->Unknown_690AA0(InvType,'
+XI = 'int inventory; InvTransaction->Unknown_690AA0(inventory = InvType,'
+TG = 'GadgetClass *target = GadgetClass::Unknown_65F5F0((GadgetListManagerClass *)Client->As_Space_Client()->Unknown1278, true, false);'
+FORMS = {
+    'x0': f((X, XI, 0)),
+    'x1': f((X, XI, 1)),
+    'x2': f((X, XI, 2)),
+    'tg_list': f((TG, 'GadgetListManagerClass *list = (GadgetListManagerClass *)Client->As_Space_Client()->Unknown1278; GadgetClass *target = GadgetClass::Unknown_65F5F0(list, true, false);', 0)),
+    'tg_sc': f((TG, 'GadgetClass *target = GadgetClass::Unknown_65F5F0((GadgetListManagerClass *)sclient->Unknown1278, true, false);', 0)),
+    'msg': f(('sclient->Unknown_74D990(0x11, ', 'int type; sclient->Unknown_74D990(type = 0x11, ', 0)),
+    'from': f(('UseInventoryPacketClass(game_id = sclient->ShipID, InvType, from_slot)', 'UseInventoryPacketClass(game_id = sclient->ShipID, InvType, slot = from_slot)', 0),
+              ('unsigned game_id;', 'unsigned game_id; int slot;', 0)),
+    'id_last': f(('unsigned game_id; sclient->Send_Packet(&UseInventoryPacketClass(game_id = sclient->ShipID, InvType, from_slot));',
+                  'int slot; sclient->Send_Packet(&UseInventoryPacketClass(sclient->ShipID, InvType, slot = from_slot));', 0)),
+    'drag': f(('int from_slot = SlotDrag->Get_Slot();', 'DragSlotDataClass *drag = SlotDrag; int from_slot = drag->Get_Slot();', 0)),
+}

@@ -1,0 +1,29 @@
+HYPOTHESIS = "0x6F4610: a double turn fixes the vtable eax / edx phase (res 12, frame +4): a float turn read through an inline layer (a co.h member accessor, a file-static helper, a double round trip) changes the turn's IL the same way without the frame"
+FILE = 'app/client/co.cpp'
+SYMBOL = 'ClientObjectClass::Unknown_28'
+ADDRESS = 0x6F4610
+
+src = open(FILE, encoding='latin-1').read().replace('\r\n', '\n')
+start = src.index('Matrix3D ClientObjectClass::Unknown_28(bool thrust)\n{')
+end = src.index('\n}\n', start) + 3
+BASE = src[start:end]
+T0 = '\t\tfloat turn = Unknown144;\n'
+HDR = 'app/client/co.h'
+HA = '\tfloat Unknown144;'
+HELP = 'static inline float Unknown_Turn(ClientObjectClass *object) { return(object->Unknown144); }\n'
+
+def r(*pairs):
+    t = BASE
+    for o, n in pairs:
+        assert o in t, o
+        t = t.replace(o, n, 1)
+    return t
+
+FORMS = {
+    'member_acc': [(HDR, HA, '\tfloat Get_Turn() { return(Unknown144); }\n' + HA), (FILE, BASE, r((T0, '\t\tfloat turn = Get_Turn();\n')))],
+    'member_acc_const': [(HDR, HA, '\tfloat Get_Turn() const { return(Unknown144); }\n' + HA), (FILE, BASE, r((T0, '\t\tfloat turn = Get_Turn();\n')))],
+    'member_acc_ref': [(HDR, HA, '\tconst float &Get_Turn() { return(Unknown144); }\n' + HA), (FILE, BASE, r((T0, '\t\tfloat turn = Get_Turn();\n')))],
+    'static_helper': [(FILE, BASE, HELP + r((T0, '\t\tfloat turn = Unknown_Turn(this);\n')))],
+    'double_trip': [(FILE, BASE, r((T0, '\t\tfloat turn = (float)(double)Unknown144;\n')))],
+    'double_temp': [(FILE, BASE, r((T0, '\t\tdouble value = Unknown144;\n\t\tfloat turn = (float)value;\n')))],
+}

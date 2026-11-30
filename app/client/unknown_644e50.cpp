@@ -260,7 +260,7 @@ void UIStarbaseUnknown1F8Class::Unknown_645510()
 		option->Gadget = new DynamicWindowGadgetClass(option->Window.Peek(), 0x55, 3, false);
 		Unknown64.Unknown_6870E0(option->Gadget, i, View, true, true);
 		option->Gadget->Unknown_65FFA0(-1);
-		option->Gadget->Unknown_40(usable);
+		option->Gadget->Enable(usable);
 		Options.push_back(option);
 	}
 }
@@ -280,7 +280,7 @@ void UIStarbaseUnknown1F8Class::Unknown_645A60()
 }
 
 // 0x645B20
-void UIStarbaseUnknown1F8Class::Unknown_58()
+void UIStarbaseUnknown1F8Class::Activate()
 {
 	if (!Active) {
 		InterfaceSortScopeClass scope(this);
@@ -291,7 +291,7 @@ void UIStarbaseUnknown1F8Class::Unknown_58()
 		y = 240.0f - y * 480.0f;
 		Window->Set_Center(Vector2(x, y));
 		Window->Add_To_Scene((SceneClass *)View->Unknown_50());
-		InterfaceClass::Unknown_58();
+		InterfaceClass::Activate();
 		SoundLibrary::Play_2D_Sound("fontclick.wav", 2);
 	}
 }
@@ -306,7 +306,7 @@ void UIStarbaseUnknown1F8Class::Unknown_5C()
 }
 
 // 0x645C80
-bool UIStarbaseUnknown1F8Class::Unknown_68(int key)
+bool UIStarbaseUnknown1F8Class::Process_Input(int key)
 {
 	if (key) {
 		Unknown84 = key;

@@ -152,7 +152,7 @@ static int Unknown_5746C0(int index, bool forward)
 #pragma auto_inline(on)
 static inline CameraClass *Camera_Of(CharacterViewClass *v) { return v->Unknown068; }
 inline void ClassSelectInterface::Unknown_Dialog(const char *name) { CharacterView->Unknown_67C920(name); }
-// NOT EXACT: register, 5 masked rows (FB7): the first dialog string's inline _Eos in the other register form (the client keeps n in eax and reloads this after the copy: _Ptr loaded before _Len is stored); sites 2-4 are the client's. The four dialog calls go through the inline Unknown_Dialog: that layer alone sends _Grow out of line (_Tidy / _Copy / _Eos inline), the 31 dead Descriptions.size() reads are gone; attempts.py show 0x574710
+// The four dialog calls go through the inline Unknown_Dialog (FB7: that layer sends _Grow out of line, _Tidy / _Copy / _Eos inline); the buttons through a GadgetClass *& slot reference (W3b: gives the first dialog string's _Eos the client's form)
 // @0x574710
 ClassSelectInterface::ClassSelectInterface(UIViewClass *view, LayerClass *layer) :
 	InterfaceClass(view, (int)layer->Peek_Scene()),
@@ -210,8 +210,8 @@ ClassSelectInterface::ClassSelectInterface(UIViewClass *view, LayerClass *layer)
 		if (Unknown_B7DBCC[i].Name != NULL) {
 			RefCountPtr<RenderObjClass> sub = Create_Get(model->Get_Sub_Object_By_Name(Unknown_B7DBCC[i].Name));
 			Unknown_496AE0(sub.Peek(), 0);
-			Buttons[i] = new ButtonGadgetClass(sub.Peek(), *layer, 0x55, 3);
-			Unknown64.Unknown_6870E0(Buttons[i], i + 1, View, 1, 0);
+			GadgetClass *&slot = Buttons[i]; slot = new ButtonGadgetClass(sub.Peek(), *layer, 0x55, 3);
+			Unknown64.Unknown_6870E0(slot, i + 1, View, 1, 0);
 		}
 	}
 
@@ -301,7 +301,7 @@ void ClassSelectInterface::Unknown_60()
 
 // key 7 alone sets the class under `!= 1` and returns in place (the others break to the end): the client's per-case ebx = 1
 // @0x575660
-bool ClassSelectInterface::Unknown_68(int key)
+bool ClassSelectInterface::Process_Input(int key)
 {
 	if (Flags.Unknown13C || Flags.Unknown13D || Flags.Unknown13E || Flags.Unknown13F || Flags.Unknown140 || Flags.Unknown141) {
 		return(false);
@@ -499,7 +499,7 @@ void ClassSelectInterface::Unknown_5760C0(bool arg)
 {
 	for (int i = 0; i < 14; i++) {
 		if (Buttons[i]) {
-			Buttons[i]->Unknown_40(arg);
+			Buttons[i]->Enable(arg);
 			if (Unknown_B7DBCC[i].SubObject) {
 				FontSys *font = Unknown_BE67C4->Get_Style(Unknown_B7DBCC[i].SubObject, CharacterView->Peek_Model());
 				if (font) {
@@ -512,7 +512,7 @@ void ClassSelectInterface::Unknown_5760C0(bool arg)
 			}
 		}
 	}
-	Buttons[4]->Unknown_40(false);
+	Buttons[4]->Enable(false);
 	((RenderObjGadgetClass *)Buttons[4])->Unknown_8C(true);
 	Unknown_BE67C4->Get_Style("skill_fe_class00", CharacterView->Peek_Model())->Set_Hidden(1);
 }
@@ -1015,7 +1015,7 @@ void ClassSelectInterface::Unknown_577F20()
 	float x, y;
 	Unknown_42ECF0(&x, &y);
 	for (int i = 0; i < 8; i++) {
-		if (SkillGadgets[i] && !SkillGadgets[i]->Unknown_30(x, y)) {
+		if (SkillGadgets[i] && !SkillGadgets[i]->Is_Over(x, y)) {
 			SkillGadgets[i]->Unknown2C_06 = 0;
 		}
 	}

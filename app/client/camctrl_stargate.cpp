@@ -31,7 +31,7 @@ StargateCameraControllerClass::~StargateCameraControllerClass()
 }
 
 // @0x795A50
-void StargateCameraControllerClass::Unknown_04()
+void StargateCameraControllerClass::Start()
 {
 	Unknown_795C80(0);
 	Unknown10 = Client->Unknown10BC;
@@ -73,7 +73,7 @@ void StargateCameraControllerClass::Unknown_08(Vector3 *pos, Quaternion *rot, in
 			ClientObjectClass *gate = Client->Find_Object(id);
 			if (gate && gate->Unknown_6F5B70()) {
 				float dist = Vector3::Distance(gate->Unknown_24(), Client->Get_Avatar()->Unknown_24());
-				if (dist < (gate->Unknown_30() + distance) * 0.5f) {
+				if (dist < (gate->Get_Radius() + distance) * 0.5f) {
 					close = true;
 				} }
 			static float Unknown_B05038 = 7000.0f;
@@ -94,7 +94,7 @@ void StargateCameraControllerClass::Unknown_08(Vector3 *pos, Quaternion *rot, in
 }
 
 // @0x795C60
-void StargateCameraControllerClass::Unknown_0C()
+void StargateCameraControllerClass::Stop()
 {
 	Unknown0C->Unknown_0C();
 }

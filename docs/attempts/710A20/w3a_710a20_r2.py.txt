@@ -1,0 +1,65 @@
+HYPOTHESIS = 'W3a r2 (lever from N3b, 0x717430: an unreachable real call taking the local address keeps it memory-homed): the turn stored once and reread'
+FILE = 'app/client/extrap.cpp'
+SYMBOL = 'Unknown710530Class::Unknown_08'
+ADDRESS = 0x710A20
+
+T_OLD = '\t\tTransform.In_Place_Pre_Rotate_Z(Unknown80 + Unknown50);\n\t\tUnknown4C += Unknown80 + Unknown50;\n'
+S = 'Unknown80 + Unknown50'
+TOP_OLD = 'void Unknown710530Class::Unknown_08()\n{\n\tTransform.Translate_X(Speed);\n'
+END_OLD = '\t\t\tUnknown58 = false;\n\t\t}\n\t}\n\tTime += 100;\n}\n'
+H_ANCHOR = '\n\n// NOT EXACT: 0x710A20 order:'
+
+DP = 'void Keep_Float(float * value);'
+DR = 'void Keep_Float(float & value);'
+
+
+def helper(decl):
+    return (H_ANCHOR, '\n' + decl + '\n// NOT EXACT: 0x710A20 order:')
+
+
+def top(decl):
+    return (TOP_OLD, 'void Unknown710530Class::Unknown_08()\n{\n\t' + decl + ' Transform.Translate_X(Speed);\n')
+
+
+def end(tail):
+    return (END_OLD, '\t\t\tUnknown58 = false;\n\t\t}\n\t}\n\tTime += 100; ' + tail + '\n}\n')
+
+
+USE_F = '\t\tturn = ' + S + '; Transform.In_Place_Pre_Rotate_Z(turn);\n\t\tUnknown4C += turn;\n'
+USE_B = '\t\tfloat turn = ' + S + '; Transform.In_Place_Pre_Rotate_Z(turn);\n\t\tUnknown4C += turn;'
+
+FORMS = {
+    'retp': [helper(DP), top('float turn;'), (T_OLD, USE_F), end('return; Keep_Float(&turn);')],
+    'retr': [helper(DR), top('float turn;'), (T_OLD, USE_F), end('return; Keep_Float(turn);')],
+    'if0p': [helper(DP), (T_OLD, USE_B + ' if (0) Keep_Float(&turn);\n')],
+    'if0r': [helper(DR), (T_OLD, USE_B + ' if (0) Keep_Float(turn);\n')],
+    'if0top': [helper(DP), top('float turn;'), (T_OLD, USE_F), end('if (0) Keep_Float(&turn);')],
+    'retp2': [helper(DP), top('float turn;'), (T_OLD, '\t\tturn = Unknown80; turn += Unknown50; Transform.In_Place_Pre_Rotate_Z(turn);\n\t\tUnknown4C += turn;\n'),
+              end('return; Keep_Float(&turn);')],
+    'if0p2': [helper(DP), (T_OLD, '\t\tfloat turn = Unknown80; turn += Unknown50; Transform.In_Place_Pre_Rotate_Z(turn);\n\t\tUnknown4C += turn; if (0) Keep_Float(&turn);\n')],
+}
+
+DI = 'void Keep_Int(int value);'
+DC = 'void Keep_Bytes(const char * value);'
+DIR = 'void Keep_Int_Ref(const int & value);'
+FORMS = {
+    'reti': [helper(DI), top('float turn;'), (T_OLD, USE_F), end('return; Keep_Int(*(int *)&turn);')],
+    'retc': [helper(DC), top('float turn;'), (T_OLD, USE_F), end('return; Keep_Bytes((const char *)&turn);')],
+    'retir': [helper(DIR), top('float turn;'), (T_OLD, USE_F), end('return; Keep_Int_Ref(*(int *)&turn);')],
+    'if0i': [helper(DI), (T_OLD, USE_B + ' if (0) Keep_Int(*(int *)&turn);\n')],
+    'if0c': [helper(DC), (T_OLD, USE_B + ' if (0) Keep_Bytes((const char *)&turn);\n')],
+    'if0ir': [helper(DIR), (T_OLD, USE_B + ' if (0) Keep_Int_Ref(*(int *)&turn);\n')],
+    'live_ir': [helper(DIR), top('float turn;'), (T_OLD, USE_F), end('if (Time == 0x7fffffff) Keep_Int_Ref(*(int *)&turn);')],
+}
+
+DD = 'static void Keep_Float(float * value) { if (value != NULL) { *value += 1.0f; } }'
+DT = 'template <class T> void Keep_Value(T * value) { if (value != NULL) { *value += (T)1; } }'
+DDR = 'static void Keep_Float(float & value) { value += 1.0f; }'
+FORMS = {
+    'retd': [helper(DD), top('float turn;'), (T_OLD, USE_F), end('return; Keep_Float(&turn);')],
+    'rett': [helper(DT), top('float turn;'), (T_OLD, USE_F), end('return; Keep_Value(&turn);')],
+    'retdr': [helper(DDR), top('float turn;'), (T_OLD, USE_F), end('return; Keep_Float(turn);')],
+    'if0d': [helper(DD), (T_OLD, USE_B + ' if (0) Keep_Float(&turn);\n')],
+    'if0t': [helper(DT), (T_OLD, USE_B + ' if (0) Keep_Value(&turn);\n')],
+    'retti': [helper(DT), top('float turn;'), (T_OLD, USE_F), end('return; Keep_Value((int *)&turn);')],
+}

@@ -121,7 +121,7 @@ ItemExaminationInterface::~ItemExaminationInterface()
 	Unknown_BE67BC->Unload("FA_IEI00.INI");
 }
 
-SlotDataClass *ItemExaminationInterface::Unknown_90()
+SlotDataClass *ItemExaminationInterface::Peek_Slot_Data()
 {
 	return(Item.Peek());
 }
@@ -132,11 +132,11 @@ void ItemExaminationInterface::Unknown_54()
 	InterfaceClass::Unknown_54();
 }
 
-void ItemExaminationInterface::Unknown_58()
+void ItemExaminationInterface::Activate()
 {
 	if (State == UI_CLOSED) {
 		State = 2;
-		UISlotInfoClass::Unknown_58();
+		UISlotInfoClass::Activate();
 	}
 }
 
@@ -184,14 +184,14 @@ void ItemExaminationInterface::Unknown_60()
 	UISlotInfoClass::Unknown_60();
 }
 
-bool ItemExaminationInterface::Unknown_68(int key)
+bool ItemExaminationInterface::Process_Input(int key)
 {
 	switch (key) {
 		case 1:
 			Unknown_5C();
 			return(true);
 	}
-	return(UISlotInfoClass::Unknown_68(key));
+	return(UISlotInfoClass::Process_Input(key));
 }
 
 void ItemExaminationInterface::Unknown_7C(UIViewClass *view, bool arg)

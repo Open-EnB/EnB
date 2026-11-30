@@ -1,0 +1,7 @@
+from pathlib import Path
+import json,subprocess,sys
+W=Path(__file__).resolve().parent
+plan=json.loads((W/'ordinary-array-after/plan.json').read_text());number=next(i for i,u in enumerate(plan['units'],1) if u=='app/client/ui_shipcust.cpp')
+after=Path(plan['output'])/str(number)/'ui_shipcust.obj'
+for tag,obj,source,matches,prefix in [('before',W/'baseline/1/ui_shipcust.obj',W/'tree/app/client/ui_shipcust.cpp',W/'baseline/app-matches.json','_$E277'),('after',after,W/'runs/array01b/inputs/app/client/ui_shipcust.cpp',W/'ordinary-array-after/app-matches.json','_$E283')]:
+ subprocess.run([sys.executable,str(W/'audit.py'),str(obj),'--source',str(source),'--matches',str(matches),'--prefix',prefix,'--address','0x62A6F0','--known-map',str(W/'initializer-known.json'),'--out',str(W/('root-initializer-'+tag+'-audit.json'))],check=True)

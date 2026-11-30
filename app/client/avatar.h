@@ -62,7 +62,7 @@ public:
 	void Unknown_77D4A0();								// 0x77D4A0 (the accessories' meshes out of the head prototype, the creation prototypes released, +0x233 cleared)  // NAME 1: neutral
 	void Unknown_77D7F0();								// 0x77D7F0 (0x781680, the fidget delay, 0x77DA20, the morph weights at once, 0x781EA0; unreferenced: the constructor inlines it)  // NAME 1: neutral
 	void Unknown_77DA20();								// 0x77DA20 (the models from Desc: body, collision, head, mask, face animation, weapons, accessories)  // NAME 1: neutral
-	void Unknown_781680();								// 0x781680 (a new PlayerNLP: FAIL_IF 'PlayerNLP != 0'; 0x77D7F0, 0x77E3F0, 0x77E610)  // NAME 1: neutral
+	void Init_NLP();								// 0x781680 (a new PlayerNLP: FAIL_IF 'PlayerNLP != 0'; 0x77D7F0, 0x77E3F0, 0x77E610)  // NAME 5: thunk order probable, binary.md 5.11
 	float Unknown_77D9F0(bool a);						// 0x77D9F0 (0x80E260: false): +0x234, plus 1 when a  // NAME 1 [a]: neutral
 	AvatarClass *Unknown_77E3F0();		// 0x77E3F0 (the models made on first use, +0x221; one more reference; SpaceClientClass's 0x74C7B0)  // NAME 1: neutral
 	AvatarClass *Unknown_77E610();		// 0x77E610 (0x77E3F0 without the reference; SpaceClientClass's 0x74C840)  // NAME 1: neutral
@@ -109,16 +109,16 @@ public:
 	void Unknown_782850();								// 0x782850 (state 3: sit down / stand up)
 	bool Unknown_7829B0(const char *name);				// 0x7829B0 (the animation's face keys from its ini; false: none)  // NAME 1 [name]: neutral
 	bool Unknown_7860C0();								// 0x7860C0 (a narrator's next tutorial line spoken; inlined in 0x783B50)
-	void Unknown_7861B0(const char *speech);			// 0x7861B0 (the speech sound into +0x2E8)  // NAME 1 [speech]: neutral
+	protected: void Play_Sound(const char *speech); public:			// 0x7861B0 (the speech sound into +0x2E8)  // NAME 1 [speech]: neutral  // NAME 5: thunk order probable, binary.md 5.11
 	void Unknown_784C90(const char *name, bool a);		// 0x784C90 ('Idle0', 1; ui_login.cpp's 'RejectedOnce', 1)  // NAME 1 [name, a]: neutral
 	void Unknown_784E00();								// 0x784E00
 	void Unknown_786370(bool on);						// 0x786370  // NAME 1 [on]: neutral
-	bool Unknown_784EA0(const char *name);				// 0x784EA0 (TutorialManagerClass::Was_Just_Finished of the name; ui_shard.cpp's 'AllGood')  // NAME 1 [name]: Was_Just_Finished's
+	bool Is_Tutorial_Done(const char *name);				// 0x784EA0 (TutorialManagerClass::Was_Just_Finished of the name; ui_shard.cpp's 'AllGood')  // NAME 1 [name]: Was_Just_Finished's  // NAME 5: thunk order probable, binary.md 5.11
 	bool Unknown_7863E0();								// 0x7863E0
 	void Unknown_788EF0();								// 0x788EF0
 	void Unknown_788F90(int mode);						// 0x788F90 (the teleport effect: 1..4, 0 none)  // NAME 1 [mode]: neutral
 	void Unknown_7896B0(int a);							// 0x7896B0 (0x67B390: 4)  // NAME 1 [a]: neutral
-	void Unknown_786B60(bool keep);						// 0x786B60 (flag 1)  // NAME 1 [keep]: neutral
+	void Set_Pickable(bool keep);						// 0x786B60 (flag 1)  // NAME 1 [keep]: neutral  // NAME 5: thunk order probable, binary.md 5.11
 	void Unknown_786BF0(bool keep);						// 0x786BF0 (flag 2)  // NAME 1 [keep]: neutral
 	void Unknown_786C70();								// 0x786C70 (flags 1 / 2 off)
 	void Unknown_Inline_786C70() { if (Unknown20C != 2) { Unknown208 = 0; Unknown20C = 2; Unknown214 = true; } Unknown2F8 &= 0xFFFC; }	// (0x786B60 / 0x786BF0: 0x786C70 inline)  // NAME 1: neutral (D10)
@@ -153,7 +153,7 @@ public:
 	void Unknown_783620(float time);					// 0x783620 (the frames on, the body's Set_Animation)  // NAME 1 [time]: neutral
 void Unknown_780AF0();								// 0x780AF0 (the body morph: ARM / SHIRT / PANT meshes scaled, the HTree altered)
 	void Unknown_780F30();								// 0x780F30 (the head morph: every head mesh scaled, the HTree altered)
-	void Unknown_7812A0(MeshClass *source_mesh, MeshClass *dest_mesh);	// 0x7812A0 (the source's vertices into the copy's; '!source_mesh || !dest_mesh')
+	protected: void Copy_Mesh(MeshClass *source_mesh, MeshClass *dest_mesh); public:	// 0x7812A0 (the source's vertices into the copy's; '!source_mesh || !dest_mesh')  // NAME 5: thunk order probable, binary.md 5.11
 	void Unknown_781410(int now, int steps);			// 0x781410 (steps +0x274 toward Desc.Body_Weight, then 0x780AF0; 'Avatar Morphing')  // NAME 1 [now, steps]: neutral
 	void Unknown_781570(int now, int steps);			// 0x781570 (steps +0x288 toward Desc.Head_Weight, then 0x780F30)  // NAME 1 [now, steps]: neutral
 	void Unknown_77E0E0(int kind, const char *part, int num, const char *bone, RefCountPtr<RenderObjClass> *slot);	// 0x77E0E0 (a weapon onto the body's bone; kind 0 '%s%s%s%02d', 1 'a%s%s%02d', 2 'a%s%02d')  // NAME 1 [kind, part, num, bone, slot]: neutral

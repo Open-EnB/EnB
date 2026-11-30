@@ -1,0 +1,33 @@
+HYPOTHESIS = ('on after_4 (48, raw 78, frame 0x60): the gate loops Remove_Item argument re-lead after the converting ctor '
+              '(lea eax,[esp+0x1c]; push eax), a named local, not the ctors returned temporary: RefCountPtr<GalaxyMapRenderItemClass> '
+              'item(render) in the remove branch (gate, and the sector one too), with the end-sum sweep')
+FILE = 'app/client/galaxy_map_render.cpp'
+SYMBOL = 'GalaxyMapRenderClass::Unknown_7A8B70'
+ADDRESS = 0x7A8B70
+
+S = ' (void)(SectorNum + 1);'
+OLD = ('\t\t\tRemove_Item(Sectors, RefCountPtr<GalaxyMapRenderItemClass>(render)); continue;\n'
+       '\t\t} if (render->Needs_Update()) {\n\t\t\tUpdates.insert(Updates.end(), render);\n\t\t}\n')
+NEW = ('\t\t\tRemove_Item(Sectors, RefCountPtr<GalaxyMapRenderItemClass>(render)); continue;\n'
+       '\t\t} bool needs = render->Needs_Update(); if (needs) {\n\t\t\tUpdates.insert(Updates.end(), render);\n\t\t}\n')
+END_OLD = '\tUnknown_7A9500();' + S * 7 + '\n}'
+AFTER = [('\tGalaxyMapSectorIteratorClass sectors(GalaxyMap);\n',
+          '\tGalaxyMapSectorIteratorClass sectors(GalaxyMap); const RefCountPtr<SceneClass> &scene = Scene;\n'),
+         ('\t\tif (!Create_Item(render, Sectors, sectors.Current, Scene)) {\n',
+          '\t\tif (!Create_Item(render, Sectors, sectors.Current, scene)) {\n')]
+GATE_ITEM = ('\t\t\tRemove_Item(Gates, RefCountPtr<GalaxyMapRenderItemClass>(render));\n',
+             '\t\t\tRefCountPtr<GalaxyMapRenderItemClass> item(render); Remove_Item(Gates, item);\n')
+SECT_ITEM = ('\t\t\tRemove_Item(Sectors, RefCountPtr<GalaxyMapRenderItemClass>(render)); continue;\n',
+             '\t\t\tRefCountPtr<GalaxyMapRenderItemClass> item(render); Remove_Item(Sectors, item); continue;\n')
+
+
+def f(n, extra, after=True):
+    out = [(OLD, NEW), (END_OLD, '\tUnknown_7A9500();' + S * n + '\n}')] + extra
+    return out + (AFTER if after else [])
+
+
+FORMS = {}
+for n in (3, 4, 5, 6):
+    FORMS['gi_%d' % n] = f(n, [GATE_ITEM])
+    FORMS['gsi_%d' % n] = f(n, [GATE_ITEM]) + [SECT_ITEM]
+    FORMS['gi_noref_%d' % n] = f(n, [GATE_ITEM], after=False)

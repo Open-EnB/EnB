@@ -1,0 +1,47 @@
+HYPOTHESIS = ('0x5A0740 R10d c: on the ShipID local (22): the client\'s eax is 0 on every edge into the 1C / 18 block (je after ebp / eax tests) '
+              'and it loads the first vtable through edx: a value of the inv_gadget test the source keeps (a bool local, a data local), '
+              'the branches swapped, a goto join to the Is_Busy tail')
+FILE = 'app/client/ui_inv.cpp'
+SYMBOL = 'UIInvClass::Unknown_5A0740'
+ADDRESS = 0x5A0740
+
+src = open('app/client/ui_inv.cpp', encoding='utf-8').read()
+P = '\t\t\tsclient->Send_Packet(&UseInventoryPacketClass(sclient->ShipID, InvType, from_slot));'
+ID = (P, P.replace('\t\t\tsclient->', '\t\t\tunsigned game_id; sclient->').replace('(sclient->ShipID,', '(game_id = sclient->ShipID,'))
+T3 = '\t\t\t'
+OLD = (T3 + 'SlotDataGadget *inv_gadget = (SlotDataGadget *)target->As_SlotDataGadget();\n'
+       + T3 + 'if (inv_gadget && inv_gadget->Unknown_670950() && ((SlotDataClass *)inv_gadget->Unknown_670950())->Unknown_10()) {\n'
+       + T3 + '\tif (!((UIInvSlotGadgetStruct *)inv_gadget)->Unknown68) return(handled);\n'
+       + T3 + '\tUnknown_5A0D00(from_slot, inv_gadget);\n'
+       + T3 + '} else {\n'
+       + T3 + '\tif (!target->Unknown_1C() && !target->Unknown_18()) return(handled);\n'
+       + T3 + '\tUnknown_5A0EB0(from_slot, SlotDrag->Unknown1C);\n'
+       + T3 + '}\n'
+       + T3 + 'return(!Is_Busy());\n')
+assert src.count(OLD) == 1
+assert src.count(P) == 1
+INV = 'SlotDataGadget *inv_gadget = (SlotDataGadget *)target->As_SlotDataGadget();'
+COND = 'inv_gadget && inv_gadget->Unknown_670950() && ((SlotDataClass *)inv_gadget->Unknown_670950())->Unknown_10()'
+A = 'if (!((UIInvSlotGadgetStruct *)inv_gadget)->Unknown68) return(handled); Unknown_5A0D00(from_slot, inv_gadget);'
+B = 'if (!target->Unknown_1C() && !target->Unknown_18()) return(handled); Unknown_5A0EB0(from_slot, SlotDrag->Unknown1C);'
+R = 'return(!Is_Busy());'
+
+
+def blk(body):
+    lines = body.count('\n')
+    n = OLD.count('\n')
+    assert lines <= n, (lines, n)
+    return [ID, (OLD, body + '\n' * (n - lines))]
+
+
+FORMS = {
+    'okloc': blk(T3 + INV + ' bool ok = ' + COND + ';\n' + T3 + 'if (ok) { ' + A + ' } else { ' + B + ' }\n' + T3 + R + '\n'),
+    'okint': blk(T3 + INV + ' int ok = ' + COND + ';\n' + T3 + 'if (ok) { ' + A + ' } else { ' + B + ' }\n' + T3 + R + '\n'),
+    'swap': blk(T3 + INV + '\n' + T3 + 'if (!(' + COND + ')) { ' + B + ' } else { ' + A + ' }\n' + T3 + R + '\n'),
+    'swap_or': blk(T3 + INV + '\n' + T3 + 'if (!inv_gadget || !inv_gadget->Unknown_670950() || !((SlotDataClass *)inv_gadget->Unknown_670950())->Unknown_10()) { ' + B + ' } else { ' + A + ' }\n' + T3 + R + '\n'),
+    'goto': blk(T3 + INV + '\n' + T3 + 'if (' + COND + ') { ' + A + ' goto busy; }\n' + T3 + B + '\n' + T3 + 'busy: ' + R + '\n'),
+    'goto2': blk(T3 + INV + '\n' + T3 + 'if (!(' + COND + ')) goto other;\n' + T3 + A + ' goto busy;\n' + T3 + 'other: ' + B + '\n' + T3 + 'busy: ' + R + '\n'),
+    'nested': blk(T3 + INV + '\n' + T3 + 'if (inv_gadget) { if (inv_gadget->Unknown_670950()) { if (((SlotDataClass *)inv_gadget->Unknown_670950())->Unknown_10()) { ' + A + ' ' + R + ' } } }\n' + T3 + B + '\n' + T3 + R + '\n'),
+    'dup_ret': blk(T3 + INV + '\n' + T3 + 'if (' + COND + ') { ' + A + ' ' + R + ' }\n' + T3 + B + '\n' + T3 + R + '\n'),
+    'dataloc': blk(T3 + INV + ' SlotDataClass *data;\n' + T3 + 'if (inv_gadget && inv_gadget->Unknown_670950() && (data = (SlotDataClass *)inv_gadget->Unknown_670950())->Unknown_10()) { ' + A + ' } else { ' + B + ' }\n' + T3 + R + '\n'),
+}

@@ -26,7 +26,7 @@ public:
 	virtual ~NavigationListBuilder();							// +0x00 0x7B7C30 (0x7B7C60)
 	virtual void Clear();									// +0x04 0x7B81E0
 	bool Unknown_7B7C80(ClientObjectClass *from, ClientObjectClass *to);	// 0x7B7C80  // NAME 1 [from, to]: FAIL_IF '!from'
-	bool Unknown_7B7EF0(float range, ClientObjectClass *co_from, ClientObjectClass *to);	// 0x7B7EF0: the path by the search  // NAME 1 [range, to]: neutral; co_from: the FAIL_IF
+	bool Build_Path(float range, ClientObjectClass *co_from, ClientObjectClass *to);	// 0x7B7EF0: the path by the search  // NAME 1 [range, to]: neutral; co_from: the FAIL_IF  // NAME 5: thunk order probable, binary.md 5.11
 	void Build_Nodes(std::vector<NavNodeStruct *> &nav_points, ClientObjectClass *from, float range, ClientObjectClass *dest);	// 0x7B8210  // NAME 2 [Build_Nodes, range]: what it does; the rest the FAIL_IFs'
 	void Link_Nodes(std::vector<NavNodeStruct *> &nav_points, float range1, float range2);	// 0x7B8510 (ecx unused)  // NAME 2 [Link_Nodes, range1, range2]: what it does
 	bool Find_Path(std::vector<NavNodeStruct *> &nav_points, std::vector<NavNodeStruct *> &result);	// 0x7B8880 (ecx unused)  // NAME 2 [Find_Path]: what it does

@@ -1,0 +1,191 @@
+{
+  "inputs": [
+    {
+      "run": "array01",
+      "classification": "compiled_matching_failure_repeated_control",
+      "compiled": true,
+      "compiler_units": 1,
+      "target_source_form": false,
+      "record": "docs/attempts/620E40/claim356-array01.json"
+    },
+    {
+      "run": "array01b",
+      "classification": "changed_compiled_input",
+      "compiled": true,
+      "compiler_units": 1,
+      "target_source_form": true,
+      "record": "docs/attempts/620E40/claim356-array01b.json"
+    },
+    {
+      "run": "array02",
+      "classification": "changed_compiled_input",
+      "compiled": true,
+      "compiler_units": 1,
+      "target_source_form": true,
+      "record": "docs/attempts/620E40/claim356-array02.json"
+    },
+    {
+      "run": "arrayconsumer01",
+      "classification": "consumer_preservation_control",
+      "compiled": true,
+      "compiler_units": 2,
+      "target_source_form": false,
+      "record": "docs/attempts/620E40/claim356-arrayconsumer01.json"
+    },
+    {
+      "run": "arrayconsumer02",
+      "classification": "consumer_preservation_control",
+      "compiled": true,
+      "compiler_units": 2,
+      "target_source_form": false,
+      "record": "docs/attempts/620E40/claim356-arrayconsumer02.json"
+    },
+    {
+      "run": "root_control",
+      "classification": "coordinator_control",
+      "compiled": true,
+      "compiler_units": 1,
+      "target_source_form": false,
+      "record": "docs/attempts/620E40/claim356-root_control.json"
+    },
+    {
+      "run": "root_final",
+      "classification": "coordinator_control",
+      "compiled": true,
+      "compiler_units": 1,
+      "target_source_form": false,
+      "record": "docs/attempts/620E40/claim356-root_final.json"
+    },
+    {
+      "run": "root_final2",
+      "classification": "coordinator_control",
+      "compiled": true,
+      "compiler_units": 1,
+      "target_source_form": false,
+      "record": "docs/attempts/620E40/claim356-root_final2.json"
+    },
+    {
+      "run": "solheader01",
+      "classification": "changed_compiled_input",
+      "compiled": true,
+      "compiler_units": 1,
+      "target_source_form": true,
+      "record": "docs/attempts/620E40/claim356-solheader01.json"
+    },
+    {
+      "run": "solowner01",
+      "classification": "changed_compiled_input",
+      "compiled": true,
+      "compiler_units": 1,
+      "target_source_form": true,
+      "record": "docs/attempts/620E40/claim356-solowner01.json"
+    },
+    {
+      "run": "terra1",
+      "classification": "guard_failure_before_compiler",
+      "compiled": false,
+      "compiler_units": 0,
+      "target_source_form": false,
+      "record": "docs/attempts/620E40/claim356-terra1.json"
+    },
+    {
+      "run": "terra2",
+      "classification": "changed_compiled_input",
+      "compiled": true,
+      "compiler_units": 1,
+      "target_source_form": true,
+      "record": "docs/attempts/620E40/claim356-terra2.json"
+    },
+    {
+      "run": "terra4",
+      "classification": "changed_compiled_input",
+      "compiled": true,
+      "compiler_units": 1,
+      "target_source_form": true,
+      "record": "docs/attempts/620E40/claim356-terra4.json"
+    },
+    {
+      "run": "terra5",
+      "classification": "changed_compiled_input",
+      "compiled": true,
+      "compiler_units": 1,
+      "target_source_form": true,
+      "record": "docs/attempts/620E40/claim356-terra5.json"
+    },
+    {
+      "run": "terra6",
+      "classification": "changed_compiled_input",
+      "compiled": true,
+      "compiler_units": 1,
+      "target_source_form": true,
+      "record": "docs/attempts/620E40/claim356-terra6.json"
+    },
+    {
+      "run": "terra7",
+      "classification": "changed_compiled_input",
+      "compiled": true,
+      "compiler_units": 1,
+      "target_source_form": true,
+      "record": "docs/attempts/620E40/claim356-terra7.json"
+    },
+    {
+      "run": "terra8",
+      "classification": "rejected_type_alias_lifetime_diagnostic",
+      "compiled": true,
+      "compiler_units": 1,
+      "target_source_form": false,
+      "record": "docs/attempts/620E40/claim356-terra8.json"
+    }
+  ],
+  "groups": {
+    "raw": {
+      "e92f9217eb8e0008cb96e9ab0972bc42bae66a55f5b6ddb1a074f79e238b800e": [
+        "array01b",
+        "array02",
+        "root_final",
+        "root_final2",
+        "solowner01",
+        "terra8"
+      ],
+      "58a0b6ec44d04911b047f0df9d7b2a05fcce64c7be67f156f3ebe7ec15a1b7e2": [
+        "terra2",
+        "terra6"
+      ],
+      "54ee555a6129c172de3a05333a31dec0020ec68f1c6c0555a00671060b4edaf0": [
+        "terra4"
+      ],
+      "87025c880c033eb77db8076351ccfa1ddcc57e7f48b8b76a981c2d5630eec6f2": [
+        "terra5"
+      ],
+      "dfd66d3f23360e85dc7807641f5f7089f8d78da99c2998b204c0f25c114995bf": [
+        "terra7"
+      ]
+    },
+    "masked": {
+      "e92f9217eb8e0008cb96e9ab0972bc42bae66a55f5b6ddb1a074f79e238b800e": [
+        "array01b",
+        "array02",
+        "root_final",
+        "root_final2",
+        "solowner01",
+        "terra8"
+      ],
+      "58a0b6ec44d04911b047f0df9d7b2a05fcce64c7be67f156f3ebe7ec15a1b7e2": [
+        "terra2",
+        "terra6"
+      ],
+      "54ee555a6129c172de3a05333a31dec0020ec68f1c6c0555a00671060b4edaf0": [
+        "terra4"
+      ],
+      "87025c880c033eb77db8076351ccfa1ddcc57e7f48b8b76a981c2d5630eec6f2": [
+        "terra5"
+      ],
+      "dfd66d3f23360e85dc7807641f5f7089f8d78da99c2998b204c0f25c114995bf": [
+        "terra7"
+      ]
+    }
+  },
+  "raw_groups": 5,
+  "masked_groups": 5,
+  "missing_capture": "terra3 failed during overlay preparation, before input capture/compiler launch; no source hash survives, not reconstructed or counted as a compiled form."
+}

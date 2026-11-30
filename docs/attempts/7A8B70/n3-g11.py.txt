@@ -1,0 +1,37 @@
+HYPOTHESIS = 'emp1_5 (25): a top-level dead read before the insert pushes the temporary dtor 0x7AE7E0 out of line but empty() itself goes out (4 call rows): other accessor kinds before the insert that stay inline, with 5 or 7 end sums'
+FILE = 'app/client/galaxy_map_render.cpp'
+SYMBOL = 'GalaxyMapRenderClass::Unknown_7A8B70'
+ADDRESS = 0x7A8B70
+
+S = ' (void)(SectorNum + 1);'
+INS_HEAD = '\t\t} if (render->Needs_Update()) {'
+INS_OLD = INS_HEAD + '\n\t\t\tUpdates.insert(Updates.end(), render);'
+END_OLD = '\tUnknown_7A9500();' + S * 7 + '\n}'
+CALL = 'Updates.insert(Updates.end(), render);'
+
+
+def form(pre, end_n, post=''):
+    return [(INS_OLD, INS_HEAD + pre + '\n\t\t\t' + CALL + post),
+            (END_OLD, '\tUnknown_7A9500();' + S * end_n + '\n}')]
+
+
+READS = {
+    'beg': ' Updates.begin();',
+    'cap': ' Updates.capacity();',
+    'front': ' Updates.front();',
+    'back': ' Updates.back();',
+    'max': ' Updates.max_size();',
+    'secsz': ' Sectors.size();',
+    'secemp': ' Sectors.empty();',
+    'syssz': ' Systems.size();',
+    'gatesz': ' Gates.size();',
+    'need': ' render->Needs_Update();',
+}
+FORMS = {}
+for k, r in READS.items():
+    for n in (5, 7):
+        FORMS['%s_%d' % (k, n)] = form(r, n)
+for n in (1, 2, 4):
+    FORMS['emp1_%d' % n] = form(' Updates.empty();', n)
+for n in (5, 7):
+    FORMS['postemp_%d' % n] = form('', n, ' Updates.empty();')

@@ -81,10 +81,10 @@ void UIFactionPanelClass::Unknown_54()
 	G_ASSERT(WrapGroup);
 	GadgetClass *gadget = new UIBackGadget(Create_Peek(InterfaceMesh->Peek_Object()));
 	Unknown64.Unknown_6870E0(gadget, 2, View, 1, 0);
-	Unknown_10();
+	Initialize();
 }
 
-bool UIFactionPanelClass::Unknown_68(int key)
+bool UIFactionPanelClass::Process_Input(int key)
 {
 	switch (key) {
 		case 1:
@@ -101,7 +101,7 @@ void UIFactionPanelClass::Set_Faction(const std::string &faction)
 		WrapGroup->Unknown_6D0A70("WRAP_NAME_TSI30B", CFactionDatabaseClass::Get_Name(faction).c_str());
 		WrapGroup->Unknown_6D0A70("WRAP_DESC_TSI30B", CFactionDatabaseClass::Get_Description(faction).c_str());
 	}
-	Unknown_58();
+	Activate();
 }
 
 /*

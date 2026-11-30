@@ -157,7 +157,7 @@ void UIAnalyzeClass::Unknown_54()
 	if (tutorial) {
 		tutorial->Set_Hidden(true);
 	}
-	Unknown_10();
+	Initialize();
 }
 
 static inline int Analyze_Player_Id(SpaceClientClass *sclient) { return sclient->Unknown1138; }  // NAME 2: the player id read as an inline accessor (as ui_manu.cpp's Manu_Player_Id)
@@ -178,7 +178,7 @@ void UIAnalyzeClass::Unknown_7C(UIViewClass *view, bool arg)
 }
 
 // @0x544090
-void UIAnalyzeClass::Unknown_58()
+void UIAnalyzeClass::Activate()
 {
 	InterfaceSortScopeClass scope(this);
 	SpaceClientClass *sclient = Client->As_Space_Client();
@@ -189,18 +189,18 @@ void UIAnalyzeClass::Unknown_58()
 		Unknown_BE67C4->Add(InterfaceMesh->Peek_Mesh_Object());
 		Unknown_545610();
 		Unknown0D0->Unknown_69DC40();
-		Unknown0D4->Unknown_58();
-		Unknown0D8->Unknown_58();
-		Unknown0DC->Unknown_58();
-		Unknown5BB320Class::Unknown_58();
+		Unknown0D4->Activate();
+		Unknown0D8->Activate();
+		Unknown0DC->Activate();
+		Unknown5BB320Class::Activate();
 		Unknown_544D80();
 		ClientObjectClass *target = Client->As_Space_Client()->Unknown_74BF80();
 		if (target) {
 			Unknown10C = (DeltaContainer *)target->AuxData;
 		}
-		Unknown0E0[2]->Unknown_40(false);
-		Unknown0E0[3]->Unknown_40(false);
-		Unknown0E0[4]->Unknown_40(false);
+		Unknown0E0[2]->Enable(false);
+		Unknown0E0[3]->Enable(false);
+		Unknown0E0[4]->Enable(false);
 		sclient->Unknown_744560(0x19);
 	}
 }
@@ -401,7 +401,7 @@ void UIAnalyzeClass::Unknown_60()
 }
 
 // @0x544BB0
-bool UIAnalyzeClass::Unknown_68(int key)
+bool UIAnalyzeClass::Process_Input(int key)
 {
 	if (!Unknown110) {
 		switch (key) {
@@ -569,8 +569,8 @@ void UIAnalyzeClass::Unknown_545190()
 // @0x545610
 void UIAnalyzeClass::Unknown_545610()
 {
-	Unknown0E0[6]->Unknown_40(true);
-	Unknown0E0[1]->Unknown_40(true);
+	Unknown0E0[6]->Enable(true);
+	Unknown0E0[1]->Enable(true);
 	Unknown0E0[2]->Unknown_8C(true);
 	Unknown0E0[3]->Unknown_8C(true);
 	Unknown0E0[4]->Unknown_8C(true);
@@ -580,7 +580,7 @@ void UIAnalyzeClass::Unknown_545610()
 	AuxDataName name("Validity");
 	DeltaTemplateClass<UnknownB01394Enum> *validity = Unknown_Find_Set_Field<DeltaTemplateClass<UnknownB01394Enum> >(Unknown10C, name);
 	if (!validity) {
-		Unknown0E0[5]->Unknown_40(false);
+		Unknown0E0[5]->Enable(false);
 		Unknown_544C50(1, true, "");
 		return;
 	}
@@ -607,7 +607,7 @@ void UIAnalyzeClass::Unknown_545610()
 			break;
 	}
 	Unknown_544C50(1, true, go);
-	Unknown0E0[5]->Unknown_40(on);
+	Unknown0E0[5]->Enable(on);
 }
 
 
@@ -638,7 +638,7 @@ void UIAnalyzeClass::Unknown_5458B0()
 	}
 	((ClientClass *)Client)->Send_Packet(&ManufactureActionPacketClass(Analyze_Player_Id(Client->As_Space_Client()), 2));
 	Unknown_546000();
-	Unknown0E0[5]->Unknown_40(false);
+	Unknown0E0[5]->Enable(false);
 	Unknown_544C50(1, true, "");
 }
 
@@ -745,11 +745,11 @@ void UIAnalyzeClass::Unknown_5461C0(int level, int a, int b, int c)
 	}
 	if (texture && !texture->Is_Missing_Texture()) {
 		RenderObjClass *robj = Unknown0E0[level + 2]->RObj; Unknown_495FD0(robj, texture.Peek(), 0);
-		Unknown0E0[level + 2]->Unknown_40(true);
+		Unknown0E0[level + 2]->Enable(true);
 		Unknown0E0[level + 2]->Unknown_8C(false);
 		Unknown0FC[level]->Set_Hidden(false);
 	} else {
-		Unknown0E0[level + 2]->Unknown_40(false);
+		Unknown0E0[level + 2]->Enable(false);
 		Unknown0E0[level + 2]->Unknown_8C(true);
 		Unknown0FC[level]->Set_Hidden(true);
 	}

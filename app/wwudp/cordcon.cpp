@@ -625,33 +625,33 @@ bool CordCon::write(int channel, unsigned int len, const void *data, int priorit
 
 
 
-// 0x850FD0
+// 0x850FD0: m through wlib's getPointer; two dead BytesRead_ sums at the end keep both Ready_.erase expansions whole (D272).
 bool CordCon::read(int *channel, int *len, void *buf, bool peek)
 {
 	WWPROFILE("CordCon::read");
 	FAIL_IF(Udp_ == NULL) return false;
-	int count = (int)Ready_.size();
+	int count = (int)Ready_.size(); CordMessage *m;
 	for (int r = 0; r < count; r++) {
 		CordChannel *c = Ready_[r];
-		bool removed = false;
 		int i = 0;
+		bool removed = false;
 		int n = (int)c->Incoming.Length();
 		for (int k = 0; k < n; k++) {
-			CordMessage &m = *c->Incoming.Get(i);
+			c->Incoming.getPointer(&m, i);
 			if (c->Mode == 3) {
-				if (m.Seq < c->Delivered) {
-					m.Free();
+				if (m->Seq < c->Delivered) {
+					m->Free();
 					c->Incoming.Remove(i);
 					removed = true;
 					continue;
 				}
-				if (m.Seq != c->Delivered) {
+				if (m->Seq != c->Delivered) {
 					i++;
 					continue;
 				}
 			}
-			bool incomplete = (m.Flags & 1) && m.Fragments != 0 && m.Length != 0
-				&& memchr(m.Fragments, 0, (m.TotalLength + CORD_FRAGMENT_SIZE - 1) / CORD_FRAGMENT_SIZE) != 0;
+			bool incomplete = (m->Flags & 1) && m->Fragments != 0 && m->Length != 0
+				&& memchr(m->Fragments, 0, (m->TotalLength + CORD_FRAGMENT_SIZE - 1) / CORD_FRAGMENT_SIZE) != 0;
 			if (incomplete) {
 				i++;
 				continue;
@@ -659,14 +659,14 @@ bool CordCon::read(int *channel, int *len, void *buf, bool peek)
 			if (c->Mode == 3 && !peek) {
 				c->Delivered++;
 			}
-			if (m.Length != 0) {
+			if (m->Length != 0) {
 				if (buf != 0) {
-					memcpy(buf, m.Data, m.Length);
+					memcpy(buf, m->Data, m->Length);
 				}
-				*len = (int)m.Length;
+				*len = (int)m->Length;
 				*channel = c->Index;
 				if (!peek) {
-					m.Free();
+					m->Free();
 					c->Incoming.Remove(i);
 				}
 				BytesRead_ += *len;
@@ -690,7 +690,7 @@ bool CordCon::read(int *channel, int *len, void *buf, bool peek)
 	if (CloseState_ == 3) {
 		CloseState_ = 4;
 	}
-	return false;
+	(void)(BytesRead_ + 1); (void)(BytesRead_ + 1); return false;
 }
 
 int __stdcall Cord_Get_Small(const unsigned char *in, unsigned short *value);
@@ -698,9 +698,9 @@ int __stdcall Cord_Get_Seq(const unsigned char *in, unsigned int *value);
 
 // 0x8514D0: the checks a decrypted datagram must pass before handlePacket reads it, the fields
 // read through the Cord_Get helpers (inlined, as the client's `mov eax, n` / `add edi, eax`).
-// NOT EXACT (0.73, explain.py: shape, 20 masked rows): the client's ntohs / ntohl arguments go through
-// eax (the counter at +3, the CRC at +5, the first loop's seq), ours ecx / edx, and it keeps the channel in
-// ebp over the channel-adding loop where we reload it; attempts.py show 0x8514D0.
+// NOT EXACT (0.96, explain.py: register-only, 13 masked rows): the client's ntohs / ntohl arguments go
+// through eax (the counter at +3, the CRC at +5), ours ecx / edx, and it keeps the channel in ebp and the
+// flags in cl over the channel-adding loop where we reload them; attempts.py show 0x8514D0.
 bool CordCon::examinePacket(unsigned char *data, int datalen)
 {
 	WWPROFILE("CordCon::examinePacket");
@@ -994,10 +994,10 @@ bool CordCon::handlePacket(unsigned char *data, int datalen)
 		}
 	}
 	if (flags & 1) {
-		acks = data[10];
-		pos = 11;
+		unsigned char ab; pos += Cord_Get_Byte(data + pos, &ab); acks = ab;
+		
 	}
-	unsigned char resends = data[pos++]; HeaderIn_ = resends;
+	unsigned char resends; pos += Cord_Get_Byte(data + pos, &resends); HeaderIn_ = resends;
 
 	// The ack list: 0 acks one message, 2 every message up to seq, 1 asks for a resend.
 	for (int a = 0; a < acks; a++) {
@@ -1137,9 +1137,9 @@ bool CordCon::handlePacket(unsigned char *data, int datalen)
 
 
 
-
-				INFMSG("Dup ack");
 				DupAcks_++;
+				INFMSG("Dup ack");
+
 			}
 		} else if (kind == 1) {
 			for (std::vector<CordMessage>::iterator it = c->Sent.begin(); it != c->Sent.end(); ++it) {
@@ -1148,7 +1148,7 @@ bool CordCon::handlePacket(unsigned char *data, int datalen)
 					it->SentTime.setMsec(0);
 					CordMessage m = *it;
 					c->Sent.erase(it);
-					c->Sent.insert(c->Sent.begin(), m);
+					c->Sent.insert(c->Sent.begin(), m); (void)c->Sent.size(); (void)c->Sent.size(); (void)c->Sent.size();
 					CORD_HARNESS_COUNT(this, ResendRequests);
 					break;
 				}
@@ -1159,12 +1159,12 @@ bool CordCon::handlePacket(unsigned char *data, int datalen)
 	// The blocks.
 	CordMessage m;
 	while (true) {
-		if (pos == datalen) {
-			return true;
-		}
-		if (pos > datalen) {
-			return false;
-		}
+		if (pos != datalen) {
+			if (pos >= datalen) {
+				return false;
+			}
+		} else {
+			return true; }
 		unsigned short len, channel;
 		unsigned int seq;
 		pos += Cord_Get_Small(data + pos, &len); int size = len;
@@ -1298,9 +1298,9 @@ bool CordCon::handlePacket(unsigned char *data, int datalen)
 				if (c->Incoming.Length() == 1) {
 					Ready_.push_back(c);
 				}
-				target = (int)c->Incoming.Length() - 1;
+				target = (int)c->Incoming.Length() - 1; c->Incoming.getPointer(&msg, target);
 			}
-			c->Incoming.getPointer(&msg, target); CordMessage &t = *msg;
+			CordMessage &t = *msg;
 			t.Fragments[frag] = 1;
 			memcpy(t.Data + frag * CORD_FRAGMENT_SIZE, data + pos, len);
 			if (seq == first) {
@@ -1324,10 +1324,10 @@ bool CordCon::handlePacket(unsigned char *data, int datalen)
 			}
 		} else {
 			m.Data = new unsigned char[len];
-			m.Fragments = NULL;
-			m.Seq = seq;
 			m.Length = len;
 			m.TotalLength = len;
+			m.Fragments = NULL;
+			m.Seq = seq;
 			m.Time = current.getTime_t();
 			m.Priority = 0;
 			m.Flags = 0;
@@ -1980,7 +1980,7 @@ int __stdcall Cord_Get_Small(const unsigned char *in, unsigned short *value)	// 
 int __stdcall Cord_Get_Seq(const unsigned char *in, unsigned int *value)	// NAME 2: what it does (the client has no name)
 {
 	if (*in < 0x80) {
-		*value = ntohs(*(unsigned short *)in);
+		unsigned short v = *(const unsigned short *)in; v = ntohs(v); *value = v;
 		return 2;
 	}
 	*value = *(unsigned int *)in;

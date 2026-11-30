@@ -43,7 +43,7 @@ public:
 		Add(&BaseAsset);
 		Add(&ExchangeCost);
 		Add(&Status);
-		Unknown_48();
+		Initialize();
 	}
 #else
 	DeltaHullClass(int unknown);

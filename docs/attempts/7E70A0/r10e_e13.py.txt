@@ -1,0 +1,19 @@
+HYPOTHESIS = ('0x7E70A0 R10e batch 13 (diagnostic sweep): on x0 (3): W6g\'s per-function x87 tie-break (count of class-type '
+              'locals, 0x75FB00) for the Z product of x.Normalize and the frame: unused Vector3 locals 1..3 at function scope '
+              'and in case 2')
+FILE = 'app/client/emote_data.cpp'
+SYMBOL = 'EmoteDataClass::Unknown_7E70A0'
+ADDRESS = 0x7E70A0
+OLD = '\tVector3 pos, x(0.0f, 0.0f, 0.0f), y, z;\n'
+C2 = '\t\tcase 2:\n\t\t{\n'
+
+
+def U(n, ind):
+    return ''.join(ind + 'Vector3 unused%d;\n' % i for i in range(n))
+
+
+FORMS = {}
+for n in (1, 2, 3):
+    FORMS['top%d' % n] = [(OLD, OLD + U(n, '\t'))]
+    FORMS['c2_%d' % n] = [(C2, C2 + U(n, '\t\t\t'))]
+FORMS['f1'] = [(OLD, OLD + '\tfloat unusedf;\n')]

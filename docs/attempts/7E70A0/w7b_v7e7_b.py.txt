@@ -1,0 +1,42 @@
+HYPOTHESIS = 'case 1/2: the angle written at each Sin/Cos call (the client stores it twice and copies it to Cos as at the xs pair); radius * 2.0f as fmul [2.0] (forms)'
+FILE = 'app/client/emote_data.cpp'
+SYMBOL = '?Unknown_7E70A0@EmoteDataClass@@QAE?AVMatrix3D@@M@Z'
+ADDRESS = 0x7E70A0
+
+A1 = '''			float angle = (t - 0.25f) * 6.2831855f;
+			float s = WWMath::Sin(angle);
+			float c = WWMath::Cos(angle);
+'''
+A1n = '''			float s = WWMath::Sin((t - 0.25f) * 6.2831855f);
+			float c = WWMath::Cos((t - 0.25f) * 6.2831855f);
+
+'''
+A2 = '''			float angle = (0.25f - t) * 6.2831855f;
+			float s = WWMath::Sin(angle);
+			float c = WWMath::Cos(angle);
+'''
+A2n = '''			float s = WWMath::Sin((0.25f - t) * 6.2831855f);
+			float c = WWMath::Cos((0.25f - t) * 6.2831855f);
+
+'''
+R = '			float radius = Peek_Client_Object()->Get_Radius() * 2.0f;\n'
+ANG = [(A1, A1n), (A2, A2n)]
+
+
+def rad(new):
+    return [(R + A1, new + A1), (R + A2, new + A2)]
+
+
+def both(new):
+    return [(R + A1, new + A1n), (R + A2, new + A2n)]
+
+
+FORMS = {
+    'ang': ANG,
+    'ang_2k': both('			float radius = 2.0f * Peek_Client_Object()->Get_Radius();\n'),
+    'ang_loc': both('			float k = 2.0f; float radius = Peek_Client_Object()->Get_Radius() * k;\n'),
+    'ang_dbl': both('			float radius = (float)(Peek_Client_Object()->Get_Radius() * 2.0);\n'),
+    'ang_div': both('			float radius = Peek_Client_Object()->Get_Radius() / 0.5f;\n'),
+    'ang_sq': both('			float radius = Peek_Client_Object()->Get_Radius(); radius *= 2.0f;\n'),
+    'ang_tmp': both('			float r = Peek_Client_Object()->Get_Radius(); float radius = r * 2.0f;\n'),
+}

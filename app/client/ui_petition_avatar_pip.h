@@ -18,7 +18,7 @@ public:
 	UIPetitionAvatarPipClass(SpaceClientClass *client);			// 0x5D4150 (deleting 0x5D41A0)  // NAME 1 [client]: ChatPanelUIBase's
 	virtual ~UIPetitionAvatarPipClass();				// 0x5D41D0
 	virtual void Unknown_54();							// +0x54 0x5D4310 (FAIL_IF '!Interface_Mesh()', G_ASSERT 'avatar_vp': the avatar 'Megan' and its PIP over 'Avatar')
-	virtual void Unknown_58();							// +0x58 0x5D45D0 (the base's, then the PIP shows the avatar)
+	virtual void Activate();							// +0x58 0x5D45D0 (the base's, then the PIP shows the avatar)  // NAME 3: override of the NAME 5 virtual
 	virtual void Unknown_5C();							// +0x5C 0x5D42E0 (InterfaceClass's, then the PIP's model off)
 	virtual void Unknown_60();							// +0x60 0x5D4660 (the PIP shows the avatar)
 

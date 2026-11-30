@@ -143,7 +143,7 @@ void MissionInterface::Unknown_54()
 
 
 
-	REF_PTR_SET(StandardBttnTexture, UnknownD8[1]->Unknown_66C4A0());
+	REF_PTR_SET(StandardBttnTexture, UnknownD8[1]->Peek_Texture());
 	G_ASSERT(StandardBttnTexture);
 
 
@@ -160,7 +160,7 @@ void MissionInterface::Unknown_54()
 	forfeit->Release_Ref();
 	if (UnknownD8[4]->Is_Enabled()) {
 		FontSys *font = Unknown_BE67C4->Get_Style("Forfeit_TSI22A", DescriptionPanel);
-		UnknownD8[4]->Unknown_40(false);
+		UnknownD8[4]->Enable(false);
 		if (font) {
 			font->Set_Hidden(true);
 		}
@@ -175,7 +175,7 @@ void MissionInterface::Unknown_54()
 	UnknownB8->Unknown_66E460(Create_Peek(InterfaceMesh->Peek_Object()), 0, 0);
 	Unknown64.Unknown_6870E0(UnknownB8, 6, View, 1, 0);
 
-	Unknown_10();
+	Initialize();
 }
 
 // auxdata.h's find through a wrapper whose six dead size() reads (no code) spend the inline budget: 0x5C4C90 then calls the find out of line (0x5AA9D0), as the client does
@@ -185,11 +185,11 @@ template<class C> inline C *Unknown_Find_Field_Outlined(DeltaContainer *root, co
 
 
 // 0x5C4BB0
-void MissionInterface::Unknown_58()
+void MissionInterface::Activate()
 {
 	if (!Active) {
 		InterfaceSortScopeClass sort(this);
-		Unknown5BB320Class::Unknown_58();
+		Unknown5BB320Class::Activate();
 		UnknownBC = 0;
 		Unknown_5C5330(true);
 	}
@@ -222,7 +222,7 @@ void MissionInterface::Unknown_60()
 		Unknown_5C5330(false);
 	} else {
 		for (int i = 0; i < MISSIONS_PER_PAGE; i++) {
-			Unknown_5C5AC0(i, false);
+			Render_Time(i, false);
 		}
 	}
 
@@ -238,7 +238,7 @@ void MissionInterface::Unknown_60()
 	if (!on) {
 		if (UnknownD8[4]->Is_Enabled() != false) {
 			FontSys *font = Unknown_BE67C4->Get_Style("Forfeit_TSI22A", DescriptionPanel);
-			UnknownD8[4]->Unknown_40(false);
+			UnknownD8[4]->Enable(false);
 			if (font) {
 				font->Set_Hidden(true);
 			}
@@ -246,7 +246,7 @@ void MissionInterface::Unknown_60()
 	} else {
 		if (UnknownD8[4]->Is_Enabled() != true) {
 			FontSys *font = Unknown_BE67C4->Get_Style("Forfeit_TSI22A", DescriptionPanel);
-			UnknownD8[4]->Unknown_40(true);
+			UnknownD8[4]->Enable(true);
 			if (font) {
 				font->Set_Hidden(false);
 			}
@@ -257,7 +257,7 @@ void MissionInterface::Unknown_60()
 }
 
 // 0x5C4EA0
-bool MissionInterface::Unknown_68(int key)
+bool MissionInterface::Process_Input(int key)
 {
 	if (key >= 1 && key <= MISSIONS_PER_PAGE) {
 		int index = key - 1;
@@ -359,14 +359,14 @@ void MissionInterface::Unknown_5C5330(bool arg)
 				Unknown_5C5DB0(CurrentMission);
 			}
 		} else {
-			Unknown_5C5AC0(i, true);
+			Render_Time(i, true);
 		}
 	}
 	UnknownB8->Unknown_66FA90((float)count, 3.0f, true);
 	GadgetSlider *slider = UnknownB8;
 	int page = UnknownBC;
 	if ((int)slider->Value != page) {
-		slider->Unknown_A4((float)page, false);
+		slider->Set_Value((float)page, false);
 	}
 }
 
@@ -415,14 +415,14 @@ void MissionInterface::Unknown_5C5500(unsigned int cur_mission_idx)
 	const char *name = mission ? mission->Name.Get() : NULL;
 	if (!name || !*name) {
 		CurrentMissions[cur_mission_idx] = NULL;
-		Unknown_5C5AC0(cur_mission_idx, true);
+		Render_Time(cur_mission_idx, true);
 		mission_num_font->Change_Text(" ", 0);
 		textgrp->Unknown_6D0A70(desc_name, " ");
 		title_grp->Unknown_6D0A70(title_name, " ");
 		return;
 	}
 
-	Unknown_5C5AC0(cur_mission_idx, true);
+	Render_Time(cur_mission_idx, true);
 	int stage = mission->Stage.Value;
 	int stage_idx = stage - 1;
 
@@ -468,7 +468,7 @@ void MissionInterface::Unknown_5C5500(unsigned int cur_mission_idx)
 
 
 // 0x5C5AC0
-void MissionInterface::Unknown_5C5AC0(unsigned int cur_mission_idx, bool arg)
+void MissionInterface::Render_Time(unsigned int cur_mission_idx, bool arg) const
 {
 	FAIL_IF(cur_mission_idx >= MISSIONS_PER_PAGE) return;
 	DeltaMission *mission = CurrentMissions[cur_mission_idx];
@@ -519,7 +519,7 @@ void MissionInterface::Unknown_5C5DB0(int new_mission)
 	}
 	if (UnknownD8[4]->Is_Enabled()) {
 		FontSys *font = Unknown_BE67C4->Get_Style("Forfeit_TSI22A", DescriptionPanel);
-		UnknownD8[4]->Unknown_40(false);
+		UnknownD8[4]->Enable(false);
 		if (font) {
 			font->Set_Hidden(true);
 		}
@@ -529,7 +529,7 @@ void MissionInterface::Unknown_5C5DB0(int new_mission)
 		FAIL_IF(new_mission < 0) return;
 	}
 	if (CurrentMission != NO_CURRENT_MISSION) {
-		UnknownD8[CurrentMission + 1]->Unknown_90(StandardBttnTexture);
+		UnknownD8[CurrentMission + 1]->Set_Texture(StandardBttnTexture);
 	}
 	CurrentMission = new_mission;
 
@@ -552,7 +552,7 @@ void MissionInterface::Unknown_5C5DB0(int new_mission)
 	}
 	sclient->Unknown_744560(8);
 	DescriptionPanel->Set_Hidden(false);
-	UnknownD8[CurrentMission + 1]->Unknown_90(SelectedBttnTexture);
+	UnknownD8[CurrentMission + 1]->Set_Texture(SelectedBttnTexture);
 	std::string text;
 	const char *reward = mission->Reward.Get();
 	if (reward && *reward) {
@@ -610,7 +610,7 @@ void MissionInterface::Unknown_5C5DB0(int new_mission)
 		if (!sclient->Unknown1298 || !sclient->Unknown1298->Active) {
 			if (UnknownD8[4]->Is_Enabled() != true) {
 				FontSys *font = Unknown_BE67C4->Get_Style("Forfeit_TSI22A", DescriptionPanel);
-				UnknownD8[4]->Unknown_40(true);
+				UnknownD8[4]->Enable(true);
 				if (font) {
 					font->Set_Hidden(false);
 				}
@@ -619,7 +619,7 @@ void MissionInterface::Unknown_5C5DB0(int new_mission)
 	} else {
 		if (UnknownD8[4]->Is_Enabled()) {
 			FontSys *font = Unknown_BE67C4->Get_Style("Forfeit_TSI22A", DescriptionPanel);
-			UnknownD8[4]->Unknown_40(false);
+			UnknownD8[4]->Enable(false);
 			if (font) {
 				font->Set_Hidden(true);
 			}
@@ -682,22 +682,48 @@ void MissionInterface::Unknown_5C6610()
 
 
 // 0x5C66D0
-// NOT EXACT: register (the client reloads CurrentMissions[CurrentMission] for the packets' arguments, hoisted above the branch; this keeps the FAIL_IF's pointer)
+// The mission is a reference to its CurrentMissions slot: the client rereads the slot for the packets' arguments
 void MissionInterface::Unknown_5C66D0()
 {
 	FAIL_IF(NO_CURRENT_MISSION == CurrentMission) return;
 	FAIL_IF(!CurrentMissions[CurrentMission]) return;
 	FAIL_IF(!Client) return;
 
-	int id = CurrentMissions[CurrentMission]->ID.Value;
+	DeltaMission *const &m = CurrentMissions[CurrentMission];
 	int playerid = ((ClientClass *)Client)->Unknown1138;
 	if (UnknownC0) {
-		((ClientClass *)Client)->Send_Packet(&MissionForfeitPacketClass(playerid, id));
+		((ClientClass *)Client)->Send_Packet(&MissionForfeitPacketClass(playerid, m->ID.Value));
 		SoundLibrary::Play_2D_Sound("Mission_Forfeited", 2);
 	} else {
-		((ClientClass *)Client)->Send_Packet(&MissionDismissPacketClass(playerid, id));
+		((ClientClass *)Client)->Send_Packet(&MissionDismissPacketClass(playerid, m->ID.Value));
 	}
 	Unknown_5C5DB0(-1);
+}
+
+// 0x5C68C0
+void MissionInterface::Unknown_5C68C0(bool arg)
+{
+	if (UnknownD8[4]->Is_Enabled() != arg) {
+		FontSys *font = Unknown_BE67C4->Get_Style("Forfeit_TSI22A", DescriptionPanel);
+		if (arg) {
+			UnknownD8[4]->Enable(true);
+			if (font) font->Set_Hidden(false);
+		} else {
+			UnknownD8[4]->Enable(false);
+			if (font) font->Set_Hidden(true);
+		}
+	}
+}
+
+// 0x5C6960
+bool MissionInterface::Unknown_5C6960()
+{
+	DeltaMission *mission = CurrentMissions[CurrentMission];
+	if (!mission) return false;
+	if (mission->IsComplete.Value) return true;
+	if (mission->IsFailed.Value) return true;
+	if (mission->IsExpired.Value) return true;
+	return mission->IsForfeitable.Value ? true : false;
 }
 
 		// (0x5C5500 calls it out of line)

@@ -1,0 +1,10 @@
+[
+  {
+    "unit": "app/client/ui_shipcust.cpp",
+    "address": "0x62A6F0",
+    "before": "_$E277",
+    "after": "_$E283",
+    "length": 32,
+    "approval": "User approved keeping claim356 after clarification that upstream vc6-verify preserves file/address pairs, while generated-symbol renumbering is diagnostic. Independently audit both32-byte initializer bodies and all4reference targets/addends to the same retail function before using this graph identity."
+  }
+]

@@ -13,10 +13,10 @@ public:
 	UIPTradeCreditsClass(SpaceClientClass *client, int a, int b);	// 0x649890 (the set-up passes the client, 0, 9)  // NAME 1 [client, a, b]: what the set-up passes
 	~UIPTradeCreditsClass();							// 0x649A00 (table 0xAF88BC; slot 0x6499D0)
 	virtual void Unknown_54();							// +0x54 0x649AA0 (the buttons, the entry, the back)
-	virtual void Unknown_58();							// +0x58 0x649E90 (activated: the entry focused and emptied)
+	virtual void Activate();							// +0x58 0x649E90 (activated: the entry focused and emptied)  // NAME 3: override of the NAME 5 virtual
 	virtual void Unknown_5C();							// +0x5C 0x649F70 (deactivated)
 	virtual void Unknown_60();							// +0x60 0x649FE0 (every frame: the entry redrawn; closed with no button: accepted)
-	virtual bool Unknown_68(int key);					// +0x68 0x64A110 (the buttons: 1, 2 cancel, 3 confirm, 4 the entry again)  // NAME 1 [key]: InterfaceClass's
+	virtual bool Process_Input(int key);					// +0x68 0x64A110 (the buttons: 1, 2 cancel, 3 confirm, 4 the entry again)  // NAME 1 [key]: InterfaceClass's  // NAME 3: override of the NAME 5 virtual
 	int Unknown_64A220();								// 0x64A220: its +0xC0 (0x5E39F0: 0 still open, 2 accepted)
 	const char *Unknown_64A240();						// 0x64A240 (0x5E39F0: the amount typed, to atoi)
 	void Unknown_64A270(const char *text);				// 0x64A270 (the set-up: 'Enter Amount of Credits': the 'TITLE01' style's text)  // NAME 1 [text]: neutral

@@ -114,9 +114,9 @@ AttributeSkillsGadget::~AttributeSkillsGadget()
 }
 
 // 0x663950
-bool AttributeSkillsGadget::Unknown_30(float x, float y)
+bool AttributeSkillsGadget::Is_Over(float x, float y)
 {
-	if (RenderObjGadgetClass::Unknown_30(x, y)) {
+	if (RenderObjGadgetClass::Is_Over(x, y)) {
 	bool changed = false;
 	if (Unknown88 != -1) {
 		if (Unknown_496960(Unknown8C[Unknown88].Peek(), x, y, Layer)) {
@@ -374,7 +374,7 @@ int AttributeSkillsGadget::Unknown_6645A0(int level, bool arg)
 		for (std::vector<SlotDataGadget *>::iterator it = UnknownF0.begin(); it != UnknownF0.end(); it++) {
 			SlotDataGadget *gadget = *it;
 			AbilityIconBox[lp++]->Set_Hidden(false);
-			gadget->Unknown_40(true);
+			gadget->Enable(true);
 			gadget->Unknown_8C(false);
 			SkillRenderClass *skill_render = Unknown_6A7380(gadget);
 
@@ -393,7 +393,7 @@ int AttributeSkillsGadget::Unknown_6645A0(int level, bool arg)
 			gadget->Unknown_670C90(ability->Get_18() <= (unsigned int)Unknown104);
 		}
 	}
-	Unknown_66B770Class::Unknown_40(true);
+	Unknown_66B770Class::Enable(true);
 	return(Unknown110);
 }
 
@@ -401,11 +401,11 @@ int AttributeSkillsGadget::Unknown_6645A0(int level, bool arg)
 void AttributeSkillsGadget::Unknown_6647F0()
 {
 	if (Is_Enabled()) {
-		Unknown_66B770Class::Unknown_40(false);
+		Unknown_66B770Class::Enable(false);
 		int lp = 0;
 		for (std::vector<SlotDataGadget *>::iterator it = UnknownF0.begin(); it != UnknownF0.end(); it++) {
 			SlotDataGadget *gadget = *it;
-			gadget->Unknown_40(false);
+			gadget->Enable(false);
 			gadget->Unknown_8C(true);
 			gadget->Unknown_670C90(false);
 			AbilityIconBox[lp++]->Set_Hidden(true);
@@ -424,7 +424,7 @@ void AttributeSkillsGadget::Unknown_664890(bool on)
 		texture = Create_Get(WW3DAssetManager::Get_Instance()->Get_Texture("co0101.tga", MIP_LEVELS_ALL, WW3D_FORMAT_UNKNOWN, true));
 	}
 	if (texture) {
-		Unknown_90(texture.Peek());
+		Set_Texture(texture.Peek());
 	}
 }
 

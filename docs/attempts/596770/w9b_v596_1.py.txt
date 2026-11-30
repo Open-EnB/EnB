@@ -1,0 +1,32 @@
+HYPOTHESIS = ('0x596770: FB8 b7/b8 accessor in both loops (r8 / r16 exact, temporaries one notch off) + night lever '
+              '0x44C900 grid: dead growers (void)(x + k) at two places x dead size() spenders after Add_Member')
+FILE = 'app/client/ui_group.cpp'
+SYMBOL = ''
+ADDRESS = 0x596770
+
+M = '((DeltaGroupMember *)group->Members.Children[i])'
+MH = 'Unknown_Group_Member(group, i)'
+C_OLD = '\t\t\t\tif ((*it)->Name == ' + M + '->Name.String) {\n'
+ACC1 = [(C_OLD, '\t\t\t\tif ((*it)->Name == ' + MH + '->Name.String) {\n')]
+AM_OLD = '\n\t\t\t\tAdd_Member(name, id, position);\n'
+SZ = ' Members.size();'
+CNT = '\t\tint count = Members.size();\n'
+OLD = '\t\tint old_count = Members.size();\n'
+
+
+def grow(var, n):
+    return ''.join(' (void)(%s + %d);' % (var, k + 1) for k in range(n))
+
+
+FORMS = {'acc': list(ACC1)}
+for place in ('c', 'o'):
+    for g in (1, 2, 4, 8):
+        for a in (0, 1, 2, 3):
+            f = list(ACC1)
+            if place == 'c':
+                f.append((CNT, '\t\tint count = Members.size();' + grow('count', g) + '\n'))
+            else:
+                f.append((OLD, '\t\tint old_count = Members.size();' + grow('old_count', g) + '\n'))
+            if a:
+                f.append((AM_OLD, '\n\t\t\t\tAdd_Member(name, id, position);' + SZ * a + '\n'))
+            FORMS['%s_g%d_a%d' % (place, g, a)] = f

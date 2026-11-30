@@ -109,13 +109,13 @@ void CharacterInfoInterface::Unknown_7C(UIViewClass *view, bool arg)
 }
 
 // 0x573CE0
-void CharacterInfoInterface::Unknown_58()
+void CharacterInfoInterface::Activate()
 {
 	if (!Active) {
-		Unknown5BB320Class::Unknown_58();
+		Unknown5BB320Class::Activate();
 		Unknown_BE67C4->Add(InterfaceMesh->InterfaceMesh);
 		Unknown_573E80(UnknownB0);
-		UnknownC4[4]->Unknown_40(true);
+		UnknownC4[4]->Enable(true);
 	}
 }
 
@@ -137,7 +137,7 @@ void CharacterInfoInterface::Unknown_60()
 }
 
 // 0x573DC0
-bool CharacterInfoInterface::Unknown_68(int key)
+bool CharacterInfoInterface::Process_Input(int key)
 {
 	switch (key) {
 	case 1:
@@ -221,7 +221,7 @@ bool CharacterInfoInterface::Unknown_68(int key)
 
 
 // 0x573E80
-// NOT EXACT: register (the menu fonts' Get_Style arguments load in another register order; 0x5741A0's loop inlined three times)
+// The mesh through UIMeshClass::Peek_Mesh_Object() (the accessor ui_attrb_skill_panel.cpp's Get_Style calls use): the client loads the font manager into ecx before the mesh's +0x1C
 void CharacterInfoInterface::Unknown_573E80(int tab)
 {
 	if (tab == UnknownAC) {
@@ -231,14 +231,14 @@ void CharacterInfoInterface::Unknown_573E80(int tab)
 	switch (UnknownAC) {
 	case 1:
 		UnknownB4->Unknown_5C();
-		font = Unknown_BE67C4->Get_Style("ATTRIBUTES_MENU", InterfaceMesh->InterfaceMesh);
+		font = Unknown_BE67C4->Get_Style("ATTRIBUTES_MENU", InterfaceMesh->Peek_Mesh_Object());
 		break;
 	case 2:
-		font = Unknown_BE67C4->Get_Style("MISSIONS_MENU", InterfaceMesh->InterfaceMesh);
+		font = Unknown_BE67C4->Get_Style("MISSIONS_MENU", InterfaceMesh->Peek_Mesh_Object());
 		UnknownB8->Unknown_5C();
 		break;
 	case 3:
-		font = Unknown_BE67C4->Get_Style("FACTION_MENU", InterfaceMesh->InterfaceMesh);
+		font = Unknown_BE67C4->Get_Style("FACTION_MENU", InterfaceMesh->Peek_Mesh_Object());
 		UnknownBC->Unknown_5C();
 		break;
 	}
@@ -251,20 +251,20 @@ void CharacterInfoInterface::Unknown_573E80(int tab)
 	SpaceClientClass *client = Get_Client()->As_Space_Client();
 	switch (UnknownAC) {
 	case 1:
-		UnknownB4->Unknown_58();
-		font = Unknown_BE67C4->Get_Style("ATTRIBUTES_MENU", InterfaceMesh->InterfaceMesh);
+		UnknownB4->Activate();
+		font = Unknown_BE67C4->Get_Style("ATTRIBUTES_MENU", InterfaceMesh->Peek_Mesh_Object());
 		Unknown_5741A0();
 		client->Unknown_744560(4);
 		break;
 	case 2:
-		UnknownB8->Unknown_58();
-		font = Unknown_BE67C4->Get_Style("MISSIONS_MENU", InterfaceMesh->InterfaceMesh);
+		UnknownB8->Activate();
+		font = Unknown_BE67C4->Get_Style("MISSIONS_MENU", InterfaceMesh->Peek_Mesh_Object());
 		Unknown_5741A0();
 		client->Unknown_744560(5);
 		break;
 	case 3:
-		UnknownBC->Unknown_58();
-		font = Unknown_BE67C4->Get_Style("FACTION_MENU", InterfaceMesh->InterfaceMesh);
+		UnknownBC->Activate();
+		font = Unknown_BE67C4->Get_Style("FACTION_MENU", InterfaceMesh->Peek_Mesh_Object());
 		Unknown_5741A0();
 		client->Unknown_744560(6);
 		break;
@@ -275,13 +275,13 @@ void CharacterInfoInterface::Unknown_573E80(int tab)
 }
 
 // 0x5741A0
-// NOT EXACT: register (this and the index swap ebx / edi; four loop forms tried)
+// The mesh through Peek_Mesh_Object() as 0x573E80's (this and the index then take the client's ebx / edi)
 void CharacterInfoInterface::Unknown_5741A0()
 {
 	for (int i = 0; i < 4; i++) {
 		const char *name = MenuNames[i];
 		if (name) {
-			FontSys *font = Unknown_BE67C4->Get_Style(name, InterfaceMesh->InterfaceMesh);
+			FontSys *font = Unknown_BE67C4->Get_Style(name, InterfaceMesh->Peek_Mesh_Object());
 			if (font) {
 				if (UnknownAC - 1 == i) {
 					font->Unknown_6CE7D0(0);

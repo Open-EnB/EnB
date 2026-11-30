@@ -127,11 +127,6 @@ static const char *Unknown_B89C80[] = { "HULL00_fa_ship01", "HULL01_fa_ship01", 
 static const char *Unknown_B89C8C[] = { "WING00_fa_ship01", "WING01_fa_ship01", "WING02_fa_ship01" };	// NAME 1: neutral (D10)
 
 
-
-
-
-
-
 // @0x620D20
 Unknown620D20Class::Unknown620D20Class() :
 	Unknown174(0),
@@ -139,6 +134,16 @@ Unknown620D20Class::Unknown620D20Class() :
 	Unknown17C(0),
 	Unknown180(0)
 {
+}
+// @0x620E40
+Unknown620D20Class::Unknown620D20Class(const ShipCustDescClass &desc, EnvironmentMapManagerClass *environmentmapmanager, SClientUnknown1334Class *decalmaterialmanager) :
+	Desc(desc),
+	Unknown174(0),
+	Unknown178(0),
+	Unknown17C(0),
+	Unknown180(0)
+{
+	Unknown_621790(environmentmapmanager, Desc.Selected_Decal == 0x7FFFFFF ? 0 : Desc.Selected_Decal + 1, decalmaterialmanager);
 }
 
 
@@ -148,11 +153,6 @@ Unknown620D20Class::~Unknown620D20Class()
 {
 	Unknown_621E20();
 }
-
-
-
-
-
 
 
 
@@ -668,7 +668,7 @@ void ShipCustomizeInterface::Unknown_60()
 
 
 // @0x623080
-bool ShipCustomizeInterface::Unknown_68(int key)
+bool ShipCustomizeInterface::Process_Input(int key)
 {
 	if (Unknown211) { return(false); }
 	switch (key) {
@@ -1257,17 +1257,17 @@ void ShipCustomizeInterface::Unknown_6249D0(bool on)
 {
 	std::map<int, ShipCustGadgetStruct>::iterator it = Gadgets.begin();
 	while (it != Gadgets.end()) {
-		it->second.Gadget->Unknown_40(on);
+		it->second.Gadget->Enable(on);
 		if (it->second.Style != NULL) {
 			FontSys *font = Unknown_BE67C4->Get_Style(it->second.Style, CharacterView->Peek_Model()); font->Unknown_Set_2FC(on ? 1.0f : 0.33f);
 		}
 		it++;
 	}
 	if (Unknown24C != NULL) {
-		Unknown24C->Gadget->Unknown_40(on);
+		Unknown24C->Gadget->Enable(on);
 	}
 	if (Unknown22C != NULL) {
-		Unknown22C->Unknown_40(on);
+		Unknown22C->Enable(on);
 	}
 }
 
@@ -1346,7 +1346,7 @@ void ShipCustomizeInterface::Unknown_624E20()
 }
 
 
-// NOT EXACT: functional (D64)
+// The bone offset through Matrix3D's translation setters (the tm[1][3] store after Control_Bone's pushes) and u / v as one Vector2 built by its constructor (Page compared after the v store): exact (N2)
 // @0x624E50
 void ShipCustomizeInterface::Unknown_624E50()
 {
@@ -1360,7 +1360,7 @@ void ShipCustomizeInterface::Unknown_624E50()
 
 
 		AABoxClass box;
-		Unknown24C->Gadget->Unknown_64(box);
+		Unknown24C->Gadget->Get_Bounding_Box(box);
 		float x;
 		float y;
 		Unknown_42ECF0(&x, &y);
@@ -1382,14 +1382,14 @@ void ShipCustomizeInterface::Unknown_624E50()
 		int bone = model->Get_Sub_Object_Bone_Index(Unknown24C->Pull);
 		model->Capture_Bone(bone);
 		Matrix3D tm = Unknown24C->Pull->Get_Transform();
-		tm[0][3] = x - box.Center.X;
-		tm[1][3] = y - box.Center.Y;
+		tm.Set_X_Translation(x - box.Center.X);
+		tm.Set_Y_Translation(y - box.Center.Y);
 		model->Control_Bone(bone, tm, false);
-		float u = (x - (box.Center.X - box.Extent.X)) / (box.Extent.X + box.Extent.X);
-		float v = (y - (box.Center.Y - box.Extent.Y)) / (box.Extent.Y + box.Extent.Y);
+		Vector2 uv((x - (box.Center.X - box.Extent.X)) / (box.Extent.X + box.Extent.X),
+			(y - (box.Center.Y - box.Extent.Y)) / (box.Extent.Y + box.Extent.Y));
 		Vector3 *color = (Page == 1) ? &Desc.Parts[Unknown258].Settings[Unknown25C].Color : &Desc.Ship_Name_Color;
-		RenderObjClass *robj = ((RenderObjGadgetClass *)Unknown24C->Gadget->As_RObjGadget())->RObj; Unknown_496C00(robj, u, 1.0f - v, color);
-		Unknown_6251F0(Vector2(u, v));
+		RenderObjGadgetClass *gadget = (RenderObjGadgetClass *)Unknown24C->Gadget->As_RObjGadget(); Unknown_496C00(gadget->RObj, uv.X, 1.0f - uv.Y, color);
+		Unknown_6251F0(uv);
 		if (Page == 1) {
 			Unknown_6211D0(CharacterView->Unknown3A4);
 		} else {
@@ -1415,7 +1415,7 @@ void ShipCustomizeInterface::Unknown_6251F0(Vector2 uv)
 void ShipCustomizeInterface::Unknown_625260()
 {
 	AABoxClass box;
-	Unknown24C->Gadget->Unknown_64(box);
+	Unknown24C->Gadget->Get_Bounding_Box(box);
 	float y = box.Center.Y - box.Extent.Y; float x = box.Center.X - box.Extent.X;
 	float width = box.Extent.X * 2.0f; float height = box.Extent.Y * 2.0f;
 	RenderObjClass *model = CharacterView->ViewRObjs[0];
@@ -1861,8 +1861,8 @@ void ShipCustomizeInterface::Unknown_625A60(int page)
 
 
 
-	InterfaceClass::Unknown_58();
-	Unknown_58();
+	InterfaceClass::Activate();
+	Activate();
 	TheDX8MeshRenderer.Invalidate(); Gadgets.size();	// dead read (D272): with case 2's four and case 3's three (0x624D00's loop-test begin() out of line as the client's)
 }
 
@@ -2016,10 +2016,10 @@ void ShipCustomizeInterface::Unknown_6277A0()
 			bool right = (unsigned int)Unknown260 < count - 9;
 			bool left = (unsigned int)Unknown260 > 0;
 			if (Gadgets[0x2A].Gadget->Is_Enabled() != right) {
-				Gadgets[0x2A].Gadget->Unknown_40(right);
+				Gadgets[0x2A].Gadget->Enable(right);
 			}
 			if (Gadgets[0x29].Gadget->Is_Enabled() != left) {
-				Gadgets[0x29].Gadget->Unknown_40(left);
+				Gadgets[0x29].Gadget->Enable(left);
 			}
 			Unknown_6257A0(2);
 			return;
@@ -2062,11 +2062,11 @@ void ShipCustomizeInterface::Unknown_6277A0()
 			}
 			Unknown_625760(*Unknown_6271D0() == METAL_NONE);
 			if (*Unknown_6271D0() != METAL_NONE) {
-				Gadgets[0x11].Gadget->Unknown_40(false);
-				Gadgets[0x10].Gadget->Unknown_40(false);
+				Gadgets[0x11].Gadget->Enable(false);
+				Gadgets[0x10].Gadget->Enable(false);
 			} else {
-				Gadgets[0x11].Gadget->Unknown_40(true);
-				Gadgets[0x10].Gadget->Unknown_40(true);
+				Gadgets[0x11].Gadget->Enable(true);
+				Gadgets[0x10].Gadget->Enable(true);
 			}
 			Unknown_6257A0(4);
 			return;

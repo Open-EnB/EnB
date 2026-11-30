@@ -76,7 +76,7 @@ ChatWindowSplitInterface::ChatWindowSplitInterface(SpaceClientClass *client, Unk
 
 
 
-// 0x572040  // NOT EXACT: register-only (W2, 0.76): the second Remove_Anim_Combo_Data argument is loaded before the first call (esi); the client loads it into ecx after it
+// 0x572040  // NOT EXACT: register-only (D11, residue 3): the second Remove_Anim_Combo_Data argument loads into eax after this; the client's into ecx, pushed before this is loaded
 ChatWindowSplitInterface::~ChatWindowSplitInterface()
 {
 	std::string name; name = Unknown11C;
@@ -98,8 +98,8 @@ ChatWindowSplitInterface::~ChatWindowSplitInterface()
 	}
 	if (UnknownEC) {
 		HAnimComboDataClass *size = UnknownF0.Unknown00;
-		HAnimComboDataClass *split = Unknown104.Unknown00;
 		UnknownEC->Remove_Anim_Combo_Data(size);
+		HAnimComboDataClass *split = Unknown104.Unknown00;
 		UnknownEC->Remove_Anim_Combo_Data(split);
 	}
 	delete UnknownEC;
@@ -190,9 +190,9 @@ void ChatWindowSplitInterface::Unknown_54()
 
 
 // 0x572DE0
-void ChatWindowSplitInterface::Unknown_58()
+void ChatWindowSplitInterface::Activate()
 {
-	ChatWindowInterface::Unknown_58();
+	ChatWindowInterface::Activate();
 }
 
 // 0x572E00
@@ -223,7 +223,7 @@ void ChatWindowSplitInterface::Unknown_60()
 }
 
 // 0x572EE0
-bool ChatWindowSplitInterface::Unknown_68(int key)
+bool ChatWindowSplitInterface::Process_Input(int key)
 {
 	unsigned int mask = Unknown_BE5F34;
 	switch (key) {
@@ -254,7 +254,7 @@ bool ChatWindowSplitInterface::Unknown_68(int key)
 			}
 			break;
 		default:
-			return(ChatWindowInterface::Unknown_68(key));
+			return(ChatWindowInterface::Process_Input(key));
 	}
 	return(true);
 }
@@ -264,11 +264,11 @@ void ChatWindowSplitInterface::Unknown_A8()
 {
 	ChatWindowInterface::Unknown_A8();
 	if (UnknownE4) {
-		UnknownF0.Unknown04->Unknown_40(false);
-		if (UnknownE8) Unknown104.Unknown04->Unknown_40(false);
+		UnknownF0.Unknown04->Enable(false);
+		if (UnknownE8) Unknown104.Unknown04->Enable(false);
 	} else {
-		UnknownF0.Unknown04->Unknown_40(true);
-		if (UnknownE8) Unknown104.Unknown04->Unknown_40(true);
+		UnknownF0.Unknown04->Enable(true);
+		if (UnknownE8) Unknown104.Unknown04->Enable(true);
 	}
 }
 

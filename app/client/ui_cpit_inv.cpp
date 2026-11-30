@@ -43,10 +43,10 @@ UICpitInvClass::~UICpitInvClass()
 }
 
 // @0x5852D0
-void UICpitInvClass::Unknown_58()
+void UICpitInvClass::Activate()
 {
 	InterfaceSortScopeClass scope(this);
-	SlotDataInterface::Unknown_58();
+	SlotDataInterface::Activate();
 
 
 
@@ -78,14 +78,14 @@ void UICpitInvClass::Unknown_58()
 	if (!Unknown0E0) {
 		Unknown_585840();
 	}
-	Unknown0D8->Unknown_40(true);
+	Unknown0D8->Enable(true);
 	((GadgetListManagerClass *)Client->As_Space_Client()->Unknown1278)->Unknown_661610(this);
 }
 
 // @0x585440
 void UICpitInvClass::Unknown_5C()
 {
-	Unknown0D8->Unknown_40(false);
+	Unknown0D8->Enable(false);
 	if (Unknown0E0) {
 		Unknown_585840();
 	}
@@ -112,7 +112,7 @@ void UICpitInvClass::Unknown_54()
 }
 
 // @0x585780
-bool UICpitInvClass::Unknown_68(int key)
+bool UICpitInvClass::Process_Input(int key)
 {
 	switch (key) {
 		case 9:
@@ -121,7 +121,7 @@ bool UICpitInvClass::Unknown_68(int key)
 		case 10:
 			break;
 		default:
-			return(SlotDataInterface::Unknown_68(key));
+			return(SlotDataInterface::Process_Input(key));
 	}
 	return(true);
 }

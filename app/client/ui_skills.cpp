@@ -49,14 +49,14 @@ class UISkillInfoClass;
 class UISlotInfoClass	// NAME 3: class-from-file (D24) for app\Client\ui_slot_info.cpp
 {
 public:
-	virtual void Unknown_00(); virtual void Unknown_04(); virtual void Unknown_08(); virtual void Unknown_0C();
-	virtual void Unknown_10(); virtual void Unknown_14(); virtual void Unknown_18(); virtual void Unknown_1C();
+	virtual void Unknown_00(); virtual void Unknown_04(); virtual void Unknown_08(); virtual void Get_Name();
+	virtual void Initialize(); virtual void Unknown_14(); virtual void Unknown_18(); virtual void Unknown_1C();	// NAME 3: override of the NAME 5 virtual
 	virtual void Unknown_20(); virtual void Unknown_24(); virtual void Unknown_28(); virtual void Unknown_2C();
 	virtual void Unknown_30(); virtual void Unknown_34(); virtual void Unknown_38(); virtual void Unknown_3C();
 	virtual void Unknown_40(); virtual void Unknown_44(); virtual void Unknown_48(); virtual void Unknown_4C();
-	virtual void Unknown_50(); virtual void Unknown_54(); virtual void Unknown_58(); virtual void Unknown_5C();
-	virtual void Unknown_60(); virtual void Unknown_64(); virtual void Unknown_68(); virtual void Unknown_6C();
-	virtual void Unknown_70(); virtual void Unknown_74(); virtual void Unknown_78(); virtual void Unknown_7C();
+	virtual void Unknown_50(); virtual void Unknown_54(); virtual void Activate(); virtual void Unknown_5C();
+	virtual void Unknown_60(); virtual void Unknown_64(); virtual void Process_Input(); virtual void Unknown_6C();
+	virtual void Unknown_70(); virtual void Set_Control_Keys(); virtual void Unknown_78(); virtual void Unknown_7C();
 	virtual void Unknown_80(); virtual void Unknown_84(); virtual void Unknown_88();
 	virtual UISkillInfoClass *Unknown_8C();				// +0x8C (the skill information window, or NULL)
 	char Unknown04[0xB0 - 0x04];
@@ -191,7 +191,7 @@ void UISkillsClass::Unknown_62D730(SlotDataGadget *gadget)
 	if (gadget->Unknown_670910() == -1) return;
 	SkillRenderClass *skill_render = Unknown_6A7380(gadget);
 	FAIL_IF(!skill_render) return;
-	SkillDataClass *data = skill_render->Unknown_6A7310();
+	SkillDataClass *data = skill_render->Peek_Skill_Data();
 	FAIL_IF(!data) return;
 	SkillAbilityDataPeekClass abilities = data->Abilities;
 	int ability = skill_render->Unknown34;
@@ -276,7 +276,7 @@ void UISkillsClass::Unknown_62DA30(SlotDataGadget *gadget)
 
 					FAIL_IF(!new_render) return;
 					new_render->Unknown_6A72E0(ability, true);
-					new_render->Unknown_40(slot);
+					new_render->Set_Slot(slot);
 					ShortcutUI->Save_Current();
 				}
 			}

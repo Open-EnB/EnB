@@ -32,10 +32,10 @@ public:
 	UIPTermClass(UIViewClass *view, LayerClass *layer);	// 0x5DDCA0  // NAME 1 [view, layer]: as its pages'
 	virtual ~UIPTermClass();							// 0x5DDEF0 (deleting 0x5DDEC0)
 	virtual void Unknown_54();							// 0x5DE030 (makes the three pages)
-	virtual void Unknown_58();							// 0x5DE230 (opens: the 'icl01a' animation, the missions page)
+	virtual void Activate();							// 0x5DE230 (opens: the 'icl01a' animation, the missions page)  // NAME 3: override of the NAME 5 virtual
 	virtual void Unknown_5C();							// 0x5DE350 (closes)
 	virtual void Unknown_60();							// 0x5DE410 (every frame)
-	virtual bool Unknown_68(int key);					// 0x5DE480 (the buttons: 1..3 a page, 4 exit)
+	virtual bool Process_Input(int key);					// 0x5DE480 (the buttons: 1..3 a page, 4 exit)  // NAME 3: override of the NAME 5 virtual
 	virtual void Unknown_7C(UIViewClass *view, bool arg);	// 0x5DE1C0 (InterfaceClass's, then the pages')  // NAME 1 [view, arg]: InterfaceClass's
 	void Unknown_5DE500(int page);						// 0x5DE500: a page shown ('MISSIONS_PTERM', 'NEWS_PTERM', 'PEOPLE_PTERM')  // NAME 1 [page]: neutral
 

@@ -13,9 +13,9 @@ public:
 	UIOptionAccountClass(SpaceClientClass *client, int mode);	// 0x5C8870 (deleting 0x5C88C0)  // NAME 1 [client, mode]: what it does with them
 	virtual ~UIOptionAccountClass();					// 0x5C88F0
 	virtual void Unknown_54();							// +0x54 0x5C8980 ('opt05a': the buttons 'exit' and 'ok', the texts, Escape)
-	virtual void Unknown_58();							// +0x58 0x5C8A90 (the base's when not Active)
+	virtual void Activate();							// +0x58 0x5C8A90 (the base's when not Active)  // NAME 3: override of the NAME 5 virtual
 	virtual void Unknown_5C();							// +0x5C 0x5C8AB0 (InterfaceClass's when Active)
-	virtual bool Unknown_68(int key);					// +0x68 0x5C8AD0 (1 exit; 2 ok: the chat panel's page 5 in mode 1, else 1)  // NAME 1 [key]: InterfaceClass's
+	virtual bool Process_Input(int key);					// +0x68 0x5C8AD0 (1 exit; 2 ok: the chat panel's page 5 in mode 1, else 1)  // NAME 1 [key]: InterfaceClass's  // NAME 3: override of the NAME 5 virtual
 	void Unknown_5C8B90();								// 0x5C8B90 (mode 1: 'title_opt05a' and the message to run EBConfig)
 
 	GadgetClass *Buttons[2];							// +0xA0 'exit', 'ok'  // NAME 2: what they are

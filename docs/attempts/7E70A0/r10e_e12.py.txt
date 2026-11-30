@@ -1,0 +1,30 @@
+HYPOTHESIS = ('0x7E70A0 R10e batch 12: on x0 (3): the client\'s case 2 keeps one more scalar slot live across Sin / Cos (its '
+              'Cos result in its own slot, frame 0x68): a scalar of the case initialised at the top of its block and assigned at '
+              'its place (night 2026-11-28 lever 3: first definition earlier), in case 2 only or both cases')
+FILE = 'app/client/emote_data.cpp'
+SYMBOL = 'EmoteDataClass::Unknown_7E70A0'
+ADDRESS = 0x7E70A0
+T = '\t\t\t'
+SRC = open(__import__('os').path.join(__import__('os').path.dirname(__import__('os').path.abspath(__file__)), '..', '..', FILE)).read()
+a = SRC.index('\t\tcase 1:\n\t\t{\n')
+b = SRC.index('\t\tcase 2:\n\t\t{\n', a)
+c = SRC.index('\t\tcase 3:\n', b)
+C1, C2 = SRC[a:b], SRC[b:c]
+
+
+def early(block, names):
+    for n in names:
+        assert block.count('float %s = ' % n) == 1, n
+        block = block.replace('float %s = ' % n, '%s = ' % n)
+    decl = ''.join(T + 'float %s = 0.0f;\n' % n for n in names)
+    return block.replace('\t\t{\n', '\t\t{\n' + decl, 1)
+
+
+def F(names, both=False):
+    return [(C1 + C2, (early(C1, names) if both else C1) + early(C2, names))]
+
+
+FORMS = {
+    'c2': F(('c',)), 's2': F(('s',)), 'xs2': F(('xs',)), 'r2': F(('radius',)),
+    'c12': F(('c',), True), 's12': F(('s',), True), 'xs12': F(('xs',), True), 'sc2': F(('s', 'c')),
+}

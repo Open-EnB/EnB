@@ -108,16 +108,16 @@ VerbInterface::VerbInterface(UIViewClass *view, const LayerClass &layer, UIMeshC
 }
 
 
-VerbInterface::~VerbInterface() { Unknown_88(NULL); }
+VerbInterface::~VerbInterface() { Set_Client_Object(NULL); }
 
 
-void VerbInterface::Unknown_54() { Unknown_10(); }
+void VerbInterface::Unknown_54() { Initialize(); }
 
 
-void VerbInterface::Unknown_58()
+void VerbInterface::Activate()
 {
 	if (!Is_Active()) {
-		InterfaceClass::Unknown_58();
+		InterfaceClass::Activate();
 	}
 }
 
@@ -133,7 +133,7 @@ void VerbInterface::Unknown_5C()
 void VerbInterface::Unknown_60() {}
 
 
-bool VerbInterface::Unknown_68(int event)
+bool VerbInterface::Process_Input(int event)
 {
 	SpaceClientClass *client = (SpaceClientClass *)((Unknown65B810ViewClass *)View->Unknown_20())->Get_Client()->As_Space_Client();
 	MainViewClass *main_view = (MainViewClass *)View->As_Main_View();
@@ -259,8 +259,8 @@ bool VerbInterface::Unknown_68(int event)
 	return(false);
 }
 
-// NOT EXACT: inline budget (the first Clear_Buttons copy: the client calls size(), inlines erase); the second copy matches
-void VerbInterface::Unknown_88(ClientObjectClass *object)
+// NOT EXACT: inline budget (the first Clear_Buttons copy calls size() as the client does, but its erase calls copy() out of line where the client inlines it); the second copy matches
+void VerbInterface::Set_Client_Object(ClientObjectClass *object)
 {
 	ClientObjectClass *old = Object; Buttons.size();	// (dead: VC6's inline budget)
 	if (object != old) {
@@ -292,7 +292,7 @@ void VerbInterface::Unknown_88(ClientObjectClass *object)
 			G_ASSERT(Buttons.empty());
 			Clear_Buttons();
 			VerbMangerPtr->Unknown_81F610(object->Get_Game_ID(), this);
-			Unknown_58();
+			Activate();
 		}
 	}
 }
@@ -315,7 +315,7 @@ void VerbInterface::Unknown_658F40(const std::set<VerbEnum> *verbs)
 		Add_Verb(*it);
 	}
 	if (is_active) {
-		Unknown_58();
+		Activate();
 	}
 }
 
@@ -337,7 +337,7 @@ void VerbInterface::Unknown_659010(const std::set<VerbEnum> *adds, const std::se
 		Add_Verb(*it2);
 	}
 	if (is_active) {
-		Unknown_58();
+		Activate();
 	}
 }
 
@@ -437,10 +437,10 @@ void VerbInterface::Update_Verb(VerbEnum verb)
 	GadgetClass::Set_Tooltip(vb, "UI_VERB", "STRING", text);
 }
 
-
+static inline unsigned int Verb_Count(const std::vector<UIVerbButtonClass *> &buttons) { return(buttons.size()); }	// NAME 1: neutral (D10): one inline layer over size(), so Set_Client_Object's first Clear_Buttons copy calls size() (0x659BF0) as the client does
 void VerbInterface::Clear_Buttons()
 {
-	if (Buttons.size() != 0) {
+	if (Verb_Count(Buttons) != 0) {
 		for (std::vector<UIVerbButtonClass *>::iterator it = Buttons.begin(); it != Buttons.end(); it++) {
 			InterfaceMesh->Peek_Object()->Remove_Sub_Object((*it)->Peek_Render_Obj());
 			Unknown64.Unknown_687150(*it);
@@ -471,10 +471,10 @@ void UIVerbButtonClass::Set_Verb(VerbEnum verb)
 {
 	Verb = verb;
 	if ((verb & 0xFFFF) == 0) {
-		Unknown_40(true);
+		Enable(true);
 		Start_Flash();
 	} else {
-		Unknown_40(false);
+		Enable(false);
 		Stop_Flash();
 	}
 }
@@ -508,4 +508,7 @@ void UIVerbButtonClass::Stop_Flash()
 **	Clear_Buttons, Find_Button and Update_Verb have no callers: the client inlines them everywhere, and they stay
 **	non-inline definitions. Clear_Buttons sits at VC6's auto-inline limit: Buttons.clear() keeps it inlinable,
 **	erase(begin, end) or one more call stops it. char text[129] with a size of 128 gives the frame's 0x84.
+**	2026-11-28 (E5): Clear_Buttons tests Verb_Count (a one-line layer over size()): Set_Client_Object's first copy then
+**	calls size() out of line, as the client does (its COMDAT 0x659BF0 exact); one dead size() read or none is the only
+**	cliff (41 / 189 masked rows); its erase still calls copy() where the client inlines it.
 */

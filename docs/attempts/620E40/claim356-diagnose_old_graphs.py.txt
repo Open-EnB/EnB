@@ -1,0 +1,13 @@
+from pathlib import Path
+import importlib.util,json
+W=Path(__file__).resolve().parent
+spec=importlib.util.spec_from_file_location('preservation',W/'preservation.py');m=importlib.util.module_from_spec(spec);spec.loader.exec_module(m)
+old=m.CoffObject(str(W/'baseline/1/ui_shipcust.obj'));new=m.CoffObject(str(W/'runs/terra8/ui_shipcust/ui_shipcust.obj'))
+fa={f[0]:f for f in old.functions()};fb={f[0]:f for f in new.functions()};changes=[];renames=[];checked=0
+for r in json.loads((W/'baseline/app-matches.json').read_text()):
+ if r['status']!='exact':continue
+ name=r['symbol'];other='_$E283' if name=='_$E277' else name;checked+=1
+ if other not in fb or m.graph(old,fa[name],r['length'])!=m.graph(new,fb[other],r['length']):changes.append(name)
+ if other!=name:renames.append(dict(before=name,after=other,address=r['addresses']))
+receipt=dict(checked=checked,changes=changes,diagnostic_explicit_renames=renames,qualification='DIAGNOSTIC ONLY. Explicit generated-name mapping establishes the source of the raw symbol-set failure; it does not waive that failure or qualify a source change.')
+(W/'terra8-old-graph-diagnosis.json').write_text(json.dumps(receipt,indent=2)+'\n');print(json.dumps(receipt))

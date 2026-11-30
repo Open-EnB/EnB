@@ -318,7 +318,7 @@ void ChatGadgetClass::Unknown_65CCD0()
 		if (*text != 0) {
 
 
-			if (*text != '/' || !Client->Unknown_34(text)) {
+			if (*text != '/' || !Client->Handle_Command(text)) {
 				switch (channel) {
 					case 6:
 					case 7:
@@ -607,7 +607,7 @@ bool ChatGadgetClass::Unknown_65DE90(KernelEventClass *event)
 
 
 
-// 0x65E250  // NOT EXACT: functional (D64)
+// 0x65E250
 bool ChatGadgetClass::Unknown_65E250(int index)
 {
 	FAIL_IF(index < 1) return(false);
@@ -617,19 +617,19 @@ bool ChatGadgetClass::Unknown_65E250(int index)
 	FAIL_IF(!sclient) return(false);
 	char message[0x100];
 	char text[0x100];
-	char entry[0x20];
-	char section[0x18];
-	sprintf(entry, "MSG_%d", index);
+	struct {	// the client's frame holds the two side by side, the section first  // NAME 1: neutral (D10)
+		char section[0x18];
+		char entry[0x20];
+	} key;
+	sprintf(key.entry, "MSG_%d", index);
 	Edit->Get_String(0x100, text);
-	Unknown_8B44E0(sclient->Ticket.Character_ID, section);
-	QuickMessages->Put_String(section, entry, text);
+	Unknown_8B44E0(sclient->Ticket.Character_ID, key.section);
+	QuickMessages->Put_String(key.section, key.entry, text);
 	QuickMessages->Save("chat.ini");
-	sprintf(message, "Quick message %s has been saved in %s.", entry, "chat.ini");
+	sprintf(message, "Quick message %s has been saved in %s.", key.entry, "chat.ini");
 	sclient->Unknown_74D990(0, message, 0);
 	return(true);
 }
-
-
 
 
 

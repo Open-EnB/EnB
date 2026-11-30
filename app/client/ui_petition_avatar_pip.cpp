@@ -67,7 +67,7 @@ void UIPetitionAvatarPipClass::Unknown_5C()
 // 0x5D4310
 void UIPetitionAvatarPipClass::Unknown_54()
 {
-	Unknown_10();
+	Initialize();
 	FAIL_IF(!Interface_Mesh()) return;
 	RefCountPtr<RenderObjClass> avatar_vp = Create_Get(Interface_Mesh()->Get_Sub_Object_By_Name("Avatar"));
 	if (avatar_vp) {
@@ -83,10 +83,10 @@ void UIPetitionAvatarPipClass::Unknown_54()
 	}
 }
 // 0x5D45D0
-void UIPetitionAvatarPipClass::Unknown_58()
+void UIPetitionAvatarPipClass::Activate()
 {
 	InterfaceSortScopeClass scope(this);
-	ChatPanelUIBase::Unknown_58();
+	ChatPanelUIBase::Activate();
 	if (Pip) {
 		Pip->Unknown_7E3A20(NULL, 0, Avatar.Peek());
 	}

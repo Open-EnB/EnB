@@ -122,11 +122,11 @@ void Unknown548D60Class::Unknown_54()
 	UnknownD8 = Create_Peek(Unknown_BE67C4->Get_Style("UPGRADE_COSTS_ATT", InterfaceMesh->Peek_Mesh_Object()));
 	GadgetClass *gadget = new UIBackGadget(Create_Peek(InterfaceMesh->Peek_Object()));
 	Unknown64.Unknown_6870E0(gadget, 3, View, 1, 0);
-	Unknown_10();
+	Initialize();
 }
 
 // @0x548C50
-bool Unknown548D60Class::Unknown_68(int key)
+bool Unknown548D60Class::Process_Input(int key)
 {
 	switch (key) {
 		case 1:
@@ -226,7 +226,7 @@ void Unknown548D60Class::Unknown_548D60(SkillDataClass *list, int skill, int ind
 		_snprintf(buffer, sizeof(buffer), " ");
 	}
 	UnknownD8->Change_Text(buffer, 0);
-	Unknown_58();
+	Activate();
 	if (info->Unknown04 == 0 && !maxed) {
 		Unknown_5494E0(true);
 	} else {
@@ -239,13 +239,13 @@ void Unknown548D60Class::Unknown_548D60(SkillDataClass *list, int skill, int ind
 void Unknown548D60Class::Unknown_5494E0(bool on)
 {
 	if (on) {
-		UnknownB4->Unknown_40(true);
+		UnknownB4->Enable(true);
 		UnknownB4->Unknown_8C(false);
 		UnknownCC->Set_Hidden(false);
 		UnknownD4->Set_Hidden(true);
 		return;
 	}
-	UnknownB4->Unknown_40(false);
+	UnknownB4->Enable(false);
 	UnknownB4->Unknown_8C(true);
 	UnknownCC->Set_Hidden(true);
 	UnknownD4->Set_Hidden(false);

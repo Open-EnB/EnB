@@ -1,0 +1,38 @@
+HYPOTHESIS = "0x611710: the client computes owner+0x4C in ecx (the name temporary in eax): the key list read through an inline member of the interface (its this in ecx), as the cinfo menus' Peek_Mesh_Object() did for 0x573E80"
+FILE = 'app/client/ui_scut.cpp'
+SYMBOL = 'UIScutBarClass::Unknown_611710'
+ADDRESS = 0x611710
+
+src = open(FILE, encoding='latin-1').read().replace('\r\n', '\n')
+i = src.index('void UIScutBarClass::Unknown_611710(ControlKeysManager *manager)\n{')
+BASE = src[i:src.index('\n}\n', i) + 3]
+KL = '(ControlKeyListClass *)Get_Owner()->Unknown4C'
+HDR = 'app/client/intrface.h'
+ANCHOR = '\tbool Is_Partially_Deactivated() { return(PartialDeactivatedGadget != NULL); }'
+ACC_C = '\tControlKeyListClass *Peek_Key_List() { return((ControlKeyListClass *)&Unknown4C); }\n'
+ACC_V = '\tvoid *Peek_Key_List() { return(&Unknown4C); }\n'
+
+def body(kl, which=range(5)):
+    parts = BASE.split(KL)
+    out = parts[0]
+    for k, p in enumerate(parts[1:]):
+        out += (kl if k in which else KL) + p
+    return out
+
+def hdr(acc):
+    return (HDR, ANCHOR, acc + ANCHOR)
+
+FORMS = {
+    'member_acc': [hdr(ACC_C), (FILE, BASE, body('Get_Owner()->Peek_Key_List()'))],
+    'member_acc_void': [hdr(ACC_V), (FILE, BASE, body('(ControlKeyListClass *)Get_Owner()->Peek_Key_List()'))],
+    'member_acc_first2': [hdr(ACC_C), (FILE, BASE, body('Get_Owner()->Peek_Key_List()', range(2)))],
+    'member_acc_last3': [hdr(ACC_C), (FILE, BASE, body('Get_Owner()->Peek_Key_List()', range(2, 5)))],
+}
+SH = 'app/client/ui_scut.h'
+SA = 'class ShortcutInterface : public Unknown5BB320Class  // NAME 5: thunk order A, binary.md 5.11\n{\npublic:\n'
+FORMS = {
+    'scut_acc': [(SH, SA, SA + ACC_C), (FILE, BASE, body('Get_Owner()->Peek_Key_List()'))],
+    'scut_acc_void': [(SH, SA, SA + ACC_V), (FILE, BASE, body('(ControlKeyListClass *)Get_Owner()->Peek_Key_List()'))],
+    'scut_acc_first2': [(SH, SA, SA + ACC_C), (FILE, BASE, body('Get_Owner()->Peek_Key_List()', range(2)))],
+    'scut_acc_last3': [(SH, SA, SA + ACC_C), (FILE, BASE, body('Get_Owner()->Peek_Key_List()', range(2, 5)))],
+}

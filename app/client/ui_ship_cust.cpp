@@ -205,7 +205,7 @@ void StarbaseShipCustomizeInterface::Unknown_54()
 	Unknown330 = new SClientUnknown1334Class;
 	Unknown330->Load("decal_textures.ini", "decal_swatches.ini", "secret_decal_textures.ini");
 	((ControlKeyListClass *)&Unknown4C)->Add(KernelEventClass(0x1B), (void *)0x1B);
-	Unknown_10();
+	Initialize();
 	Unknown_7C((UIViewClass *)SBaseView, true);
 	Unknown_61BD80(Page);
 	Unknown_61E8E0(1);
@@ -242,7 +242,7 @@ void StarbaseShipCustomizeInterface::Unknown_60()
 
 
 // @0x619470
-bool StarbaseShipCustomizeInterface::Unknown_68(int key)
+bool StarbaseShipCustomizeInterface::Process_Input(int key)
 {
 	if (Unknown235) { return(false); }
 	if (!Unknown334) { return(true); }
@@ -745,17 +745,17 @@ void StarbaseShipCustomizeInterface::Unknown_61AC20(bool on)
 {
 	std::map<int, StarbaseShipCustGadgetStruct>::iterator it = Gadgets.begin();
 	while (it != Gadgets.end()) {
-		it->second.Gadget->Unknown_40(on);
+		it->second.Gadget->Enable(on);
 		if (it->second.Style != NULL) {
 			FontSys *font = Unknown_BE67C4->Get_Style(it->second.Style, InterfaceMesh->Peek_Object()); font->Unknown_Set_2FC(on ? 1.0f : 0.33f);
 		}
 		it++;
 	}
 	if (Unknown300 != NULL) {
-		Unknown300->Gadget->Unknown_40(on);
+		Unknown300->Gadget->Enable(on);
 	}
 	if (Unknown2E0 != NULL) {
-		Unknown2E0->Unknown_40(on);
+		Unknown2E0->Enable(on);
 	}
 }
 
@@ -829,7 +829,7 @@ void StarbaseShipCustomizeInterface::Unknown_61B130()
 	Unknown_61F180();
 }
 
-// NOT EXACT: register (0.89: Page's test is scheduled into the u / v arithmetic, the client tests it after; Control_Bone's this loaded before the matrix store)
+// the pull's offset through Matrix3D's Set_X / Set_Y_Translation (the setters sink the stores below Control_Bone's pushes, as the client)
 // @0x61B170
 void StarbaseShipCustomizeInterface::Unknown_61B170()
 {
@@ -841,7 +841,7 @@ void StarbaseShipCustomizeInterface::Unknown_61B170()
 	}
 	if ((Unknown300->Gadget->Unknown64 || Unknown300->Gadget->Unknown65) && Unknown300->Unknown08) {
 		AABoxClass box;
-		Unknown300->Gadget->Unknown_64(box);
+		Unknown300->Gadget->Get_Bounding_Box(box);
 		float x;
 		float y;
 		Unknown_42ECF0(&x, &y);
@@ -855,14 +855,14 @@ void StarbaseShipCustomizeInterface::Unknown_61B170()
 		int bone = model->Get_Sub_Object_Bone_Index(Unknown300->Pull);
 		model->Capture_Bone(bone);
 		Matrix3D tm = Unknown300->Pull->Get_Transform();
-		tm[0][3] = x - box.Center.X;
-		tm[1][3] = y - box.Center.Y;
+		tm.Set_X_Translation(x - box.Center.X);
+		tm.Set_Y_Translation(y - box.Center.Y);
 		model->Control_Bone(bone, tm, false);
-		float u = (x - (box.Center.X - box.Extent.X)) / (box.Extent.X + box.Extent.X);
-		float v = (y - (box.Center.Y - box.Extent.Y)) / (box.Extent.Y + box.Extent.Y);
-		Vector3 *color = (Page == 1) ? &Desc.Parts[Unknown30C].Settings[Unknown310].Color : &Desc.Ship_Name_Color;
-		RenderObjGadgetClass *robj = (RenderObjGadgetClass *)Unknown300->Gadget->As_RObjGadget(); Unknown_496C00(robj->RObj, u, 1.0f - v, color);
-		Unknown_61B510(Vector2(u, v));
+		Vector2 uv;
+		uv = Vector2((x - (box.Center.X - box.Extent.X)) / (box.Extent.X + box.Extent.X), (y - (box.Center.Y - box.Extent.Y)) / (box.Extent.Y + box.Extent.Y));
+		Vector3 *color = Unknown_61D1C0();
+		RenderObjGadgetClass *robj = (RenderObjGadgetClass *)Unknown300->Gadget->As_RObjGadget(); Unknown_496C00(robj->RObj, uv.X, 1.0f - uv.Y, color);
+		Unknown_61B510(uv);
 		if (Page == 1) {
 			Unknown_6211D0(SBaseView->Client->Peek_Environment_Map_Manager());
 			Unknown_61F180();
@@ -888,7 +888,7 @@ void StarbaseShipCustomizeInterface::Unknown_61B510(Vector2 uv)
 void StarbaseShipCustomizeInterface::Unknown_61B580()
 {
 	AABoxClass box;
-	Unknown300->Gadget->Unknown_64(box);
+	Unknown300->Gadget->Get_Bounding_Box(box);
 	float y = box.Center.Y - box.Extent.Y; float x = box.Center.X - box.Extent.X;
 	float width = box.Extent.X * 2.0f; float height = box.Extent.Y * 2.0f;
 	RenderObjClass *model = InterfaceMesh->Peek_Object();
@@ -1228,7 +1228,7 @@ void StarbaseShipCustomizeInterface::Unknown_61BD80(int page)
 			Unknown_61ADA0(0x2F, "ZOOM_OUT", NULL, 0, 0);
 			Unknown_61ADA0(0x30, "PAN", NULL, 0, 0);
 			Unknown_61ADA0(0x31, "TURN", NULL, 0, 0);
-			Unknown_58();
+			Activate();
 			Unknown_61BAC0(1);
 			Unknown_61D260();
 			break;
@@ -1263,7 +1263,7 @@ void StarbaseShipCustomizeInterface::Unknown_61BD80(int page)
 			Unknown_61ADA0(0x30, "PAN", NULL, 0, 0);
 			Unknown_61ADA0(0x31, "TURN", NULL, 0, 0);
 			Unknown_61B760();
-			Unknown_58();
+			Activate();
 			Unknown_61BAC0((Gadgets.size(), Gadgets.size(), 4));	// dead reads (D272), evaluated before the call (after it: 49): with the three at the end, the client's lookup mix
 			Unknown_61B580();
 			Unknown_61D260();
@@ -1287,7 +1287,7 @@ void StarbaseShipCustomizeInterface::Unknown_61BD80(int page)
 			Unknown_61ADA0(0x30, "PAN", NULL, 0, 0);
 			Unknown_61ADA0(0x31, "TURN", NULL, 0, 0);
 			Unknown_61DAB0();
-			Unknown_58();
+			Activate();
 			Unknown_61BAC0(2);
 			{
 				int last = Unknown330->TextureArray.size() - 8;
@@ -1324,7 +1324,7 @@ void StarbaseShipCustomizeInterface::Unknown_61BD80(int page)
 			NameGadget->Unknown78 = 10.0f;
 			NameGadget->Unknown_28(Layer);
 			Unknown64.Unknown_6870E0(NameGadget, 0x35, Get_View(), 1, 0);
-			Unknown_58();
+			Activate();
 			Unknown_61BAC0(3);
 			if (strlen(Desc.Ship_Name) != 0) {
 				FontSys *style = Unknown_BE67C4->Get_Style("NAME_buy_ship04", InterfaceMesh->Peek_Object());
@@ -1380,10 +1380,10 @@ void StarbaseShipCustomizeInterface::Unknown_61D260()
 			bool right = (unsigned int)Unknown314 < count - 8;
 			bool left = (unsigned int)Unknown314 > 0;
 			if (Gadgets[0x29].Gadget->Is_Enabled() != right) {
-				Gadgets[0x29].Gadget->Unknown_40(right);
+				Gadgets[0x29].Gadget->Enable(right);
 			}
 			if (Gadgets[0x28].Gadget->Is_Enabled() != left) {
-				Gadgets[0x28].Gadget->Unknown_40(left);
+				Gadgets[0x28].Gadget->Enable(left);
 			}
 			Unknown_61BAC0(2);
 			return;
@@ -1426,11 +1426,11 @@ void StarbaseShipCustomizeInterface::Unknown_61D260()
 			}
 			Unknown_61BA80(Desc.Parts[Unknown30C].Settings[Unknown310].Metal == METAL_NONE);
 			if (*Unknown_61D230() != METAL_NONE) {
-				Gadgets[0x10].Gadget->Unknown_40(false);
-				Gadgets[0x0F].Gadget->Unknown_40(false);
+				Gadgets[0x10].Gadget->Enable(false);
+				Gadgets[0x0F].Gadget->Enable(false);
 			} else {
-				Gadgets[0x10].Gadget->Unknown_40(true);
-				Gadgets[0x0F].Gadget->Unknown_40(true);
+				Gadgets[0x10].Gadget->Enable(true);
+				Gadgets[0x0F].Gadget->Enable(true);
 			}
 			Unknown_61BAC0(4);
 			return;
@@ -2178,6 +2178,16 @@ void StarbaseShipCustomizeInterface::Unknown_61F690()
 	client->Send_Packet(&RecustomizeShipDonePacketClass(id, Desc));
 }
 
+void StarbaseShipCustomizeInterface::Unknown_61E860()
+{
+	InterfaceMesh->Unknown_5B8850(NULL, 0);
+}
+
+void StarbaseShipCustomizeInterface::Unknown_61E880(const char *name)
+{
+	InterfaceMesh->Unknown_5B8850(name, 1);
+}
+
 // Notes (CS21, 2026-11-05; SC1, 2026-11-05). The file is the client's ui_ship_cust.cpp (__FILE__ 0xB896B8; its
 // asserts' lines 712 (0x61A4D0), 1108 (0x61B760), 2017 and 2020 (0x61E730) are reached through runs of blank lines:
 // a function added before one of them takes its lines out of the run in front of it).
@@ -2196,5 +2206,5 @@ void StarbaseShipCustomizeInterface::Unknown_61F690()
 // the client's two maps are separate instantiations (this file's _Nil / _Nilrefs 0xBE5E28 / 0xBE5E24 in 0x618570 and
 // 0x6209D0, ui_shipcust.cpp's 0xBE5E44 in 0x629B70).
 // The events slot +0x68 0x619470 is functional (its switch on the gadget ids 1-0x32 written with merged cases; jump table
-// 0x61A0D8 / 0x61A144). Not exact or not in: the part's assignment 0x619320 (emitted, not exact: its loop pointer starts at +0x08
-// where the client's starts at +0x18) and 0x61E860 / 0x61E880 (InterfaceMesh's 0x5B8850 with (0, 0) and (arg, 1); no callers).
+// 0x61A0D8 / 0x61A144). Not exact: the part's assignment 0x619320 (its loop pointer starts at +0x08, the client's at +0x18).
+// The mesh wrappers 0x61E860 / 0x61E880 call InterfaceMesh's 0x5B8850 with (NULL, 0) and (name, 1); no callers.

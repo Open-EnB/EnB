@@ -219,7 +219,7 @@ void UIManuClass::Unknown_7C(UIViewClass *view, bool arg)
 
 
 
-void UIManuClass::Unknown_58()
+void UIManuClass::Activate()
 {
 	SpaceClientClass *sclient = Client->As_Space_Client();
 	int player_id; ((ClientClass *)Client)->Send_Packet(&ManufactureItemCatagoryPacketClass(player_id = sclient->Unknown1138, 1));	// NAME 1 [player_id]: neutral (D10)
@@ -249,10 +249,10 @@ void UIManuClass::Unknown_58()
 			Unknown194[i]->Change_Text("", 0);
 		}
 		Unknown0AC->Unknown_69DC40();
-		Unknown0B4->Unknown_58();
-		Unknown0B8->Unknown_58();
-		Unknown0BC->Unknown_58();
-		Unknown5BB320Class::Unknown_58();
+		Unknown0B4->Activate();
+		Unknown0B8->Activate();
+		Unknown0BC->Activate();
+		Unknown5BB320Class::Activate();
 		ClientObjectClass *target = Client->As_Space_Client()->Unknown_74BF80();
 		if (target) {
 			Unknown0BA0 = (DeltaContainer *)target->AuxData;
@@ -422,12 +422,12 @@ void UIManuClass::Unknown_54()
 	for (int level = 1; level <= NUM_TECH_LEVEL_FILTER_CHECK_BUTTONS; level++) {
 		UIManuRowStruct &row = Unknown11C[level - 1]; char name[32]; _snprintf(name, 32, "T_LEV_ON_%02d", level);
 		row.Gadget = Unknown_5B6410(level + 0x20, name, level, false);
-		row.Gadget->Unknown_40(true);
+		row.Gadget->Enable(true);
 		row.Gadget->Unknown_8C(false);
 		row.Gadget->Unknown_7E8030(false);
 		_snprintf(name, 32, "T_LEV_OFF_%02d", level);
 		row.Unknown04 = Unknown_5B6410(level + 0x2A, name, level, true);
-		row.Unknown04->Unknown_40(false);
+		row.Unknown04->Enable(false);
 		row.Unknown04->Unknown_8C(true);
 		row.Unknown04->Unknown_7E8030(false);
 	}
@@ -472,10 +472,10 @@ void UIManuClass::Unknown_54()
 	if (tutorial) {
 		tutorial->Set_Hidden(true);
 	}
-	Unknown_10();
+	Initialize();
 }
 template<class C> C *Unknown_Find_Changed(DeltaContainer *root, const AuxDataName &name) { C *t = Unknown_Find_Field<C>(root, name); if (t && t->Unknown70 > 1) return(t); return(NULL); }	// NAME 1 [Unknown_Find_Changed]: neutral (D10); existing ui_refinery.cpp predicate
-// NOT EXACT: inline budget (the nested PreviousAttempts lookup/Name boundary still differs; ManufactureComponents and Validity Casts 0x5B7210 / 0x5468D0 are recovered) (0x5B1230)
+// NOT EXACT: inline budget (0x5B3640's two dead finds are called out of line in its inlined copy here; without them only registers differ) (0x5B1230)
 void UIManuClass::Unknown_60()
 {
 	Unknown_5B5320();
@@ -507,8 +507,8 @@ void UIManuClass::Unknown_60()
 			}
 		}
 		if (Unknown0BA4 == 2) {
-			AuxDataName name("Validity");
-			DeltaTemplateClass<UnknownB01394Enum> *validity = Unknown_Find_Valid<DeltaTemplateClass<UnknownB01394Enum> >((DeltaContainer *)Unknown0BA0, name);
+			DeltaTemplateClass<UnknownB01394Enum> *validity;	// the name's scope ends before 0x5B3640: the client's frame 0x3C (its inlined 0x5B3580 name shares this block slot)
+			{ AuxDataName name("Validity"); validity = Unknown_Find_Valid<DeltaTemplateClass<UnknownB01394Enum> >((DeltaContainer *)Unknown0BA0, name); }
 			if (Is_Validity_Attempt(validity->Value)) {
 				Unknown0BA4 = 0;
 				Unknown_5B1AF0(4, true, Unknown_B81880[1]);
@@ -543,7 +543,7 @@ slider:
 }
 
 // NOT EXACT: inline budget (in the inlined 0x5B1ED0 the client calls both finds out of line, 0x5B70C0) (0x5B16C0)
-bool UIManuClass::Unknown_68(int key)
+bool UIManuClass::Process_Input(int key)
 {
 	if (Unknown0BA8 != 0.0f) {
 		return(true);
@@ -801,15 +801,15 @@ void UIManuClass::Unknown_5B2480()
 	DeltaTemplateClass<UnknownB01394Enum> *validity = Unknown_Manu_Raw<DeltaTemplateClass<UnknownB01394Enum> >(Unknown0BA0, "Validity");
 	bool valid = (validity && validity->Unknown70 && validity->Value == 13) ? true : false;
 	if (Unknown0BA4 == 0 && valid) {
-		Unknown0CC[6]->Unknown_40(true);
+		Unknown0CC[6]->Enable(true);
 		go->Unknown_Set_2FC(1.0f);
 	} else {
-		Unknown0CC[6]->Unknown_40(false);
+		Unknown0CC[6]->Enable(false);
 		go->Unknown_Set_2FC(0.33f);
 		Unknown_5B1AF0(2, true, "");
 		Unknown_5B1AF0(3, true, "");
 	}
-	Unknown0CC[1]->Unknown_40(true);
+	Unknown0CC[1]->Enable(true);
 }
 
 // 0x5B2820
@@ -852,10 +852,10 @@ void UIManuClass::Unknown_5B2990()
 	int pick = Unknown0B80[3];
 	if (pick >= 0) {
 		if (pick < top) {
-			slider->Unknown_A4((float)pick, 0);
+			slider->Set_Value((float)pick, 0);
 			Unknown_5B2950();
 		} else if (pick > bottom) {
-			slider->Unknown_A4((float)(pick - bottom + top), 0);
+			slider->Set_Value((float)(pick - bottom + top), 0);
 			Unknown_5B2950();
 		}
 	}
@@ -1002,17 +1002,17 @@ void UIManuClass::Unknown_5B3580(bool force)
 	}
 }
 
-// NOT EXACT: inline budget (the client calls rtti.h's Cast out of line, 0x5B7260, in both finds: ours calls the first find 0x5B70C0 and inlines the second Cast) (0x5B3640)
+// 0x5B3640 both finds are 0x5B3580(true) inlined (the first's Unknown0BAD test folds after the store); two dead finds at the end (root NULL: no code, D272) send both Casts out of line as the client's 0x5B7260
 void UIManuClass::Unknown_5B3640(bool all)
 {
 	if (!Unknown0BAD) {
 		Unknown0BB0 = -1;
 	}
 	Unknown0BAD = true;
-	UIManuListClass *list = Unknown_Get_List();	// Unknown0BAD was just set: the 'KnownFormula' branch folds away (the client has no such code here)
-	if (list) {
-		Unknown_5B3260(list);
-	}
+	Unknown_5B3580(true);
+
+
+
 	Unknown_5B6CA0();
 	if (all) {
 		for (int i = 0; i < 4; i++) {
@@ -1023,7 +1023,7 @@ void UIManuClass::Unknown_5B3640(bool all)
 	}
 	Unknown_5B3580(true);
 	Unknown_5B2480();
-	Unknown_5B4850();
+	Unknown_5B4850(); Unknown_Find_Field<UIManuListClass>(NULL, *(AuxDataName *)this); Unknown_Find_Field<UIManuListClass>(NULL, *(AuxDataName *)this);
 }
 
 // 0x5B3850
@@ -1060,7 +1060,7 @@ void UIManuClass::Unknown_5B3A70()
 		if (Unknown0BC) {
 			Unknown0BC->Unknown_62F5B0(false);
 		}
-		Unknown0CC[6]->Unknown_40(false);
+		Unknown0CC[6]->Enable(false);
 		FontSys *style = Unknown_BE67C4->Get_Style(Unknown_B81868[0], InterfaceMesh->Peek_Mesh_Object());
 		style->Unknown2F4[2] = 0.33f;
 		style->Unknown4C5 = false;
@@ -1239,11 +1239,11 @@ void UIManuClass::Unknown_5B42F0(int level)
 	}
 	if (texture && !texture->Is_Missing_Texture()) {
 		RenderObjClass *robj = Unknown0CC[level + 2]->RObj; Unknown_495FD0(robj, texture.Peek(), 0);
-		Unknown0CC[level + 2]->Unknown_40(true);
+		Unknown0CC[level + 2]->Enable(true);
 		Unknown0CC[level + 2]->Unknown_8C(false);
 		Unknown110[level]->Set_Hidden(false);
 	} else {
-		Unknown0CC[level + 2]->Unknown_40(false);
+		Unknown0CC[level + 2]->Enable(false);
 		Unknown0CC[level + 2]->Unknown_8C(true);
 		Unknown110[level]->Set_Hidden(true);
 	}
@@ -1285,7 +1285,7 @@ void UIManuClass::Unknown_5B4850()
 {
 	int player = Client->As_Space_Client()->Unknown1138;
 	((ClientClass *)Client)->Send_Packet(&ManufactureActionPacketClass(player, 0));
-	Unknown0CC[6]->Unknown_40(false);
+	Unknown0CC[6]->Enable(false);
 	RefCountPtr<FontSys> go = Create_Peek(Unknown_BE67C4->Get_Style(Unknown_B81868[0], InterfaceMesh->Peek_Mesh_Object()));
 	go->Unknown_Set_2FC(0.33f);
 	Unknown_5B1AF0(2, true, "");
@@ -1448,7 +1448,7 @@ public:
 };
 
 
-// NOT EXACT: frame (the NegotiatedCost and ExpectedQuality finds out of line as the client, 0x5466A0 / 0x546710, through two inline layers, and the Casts as the client's; the stack slots differ) (0x5B4B10)
+// 0x5B4B10 the names of the Min / Max / filter finds block-scoped locals (the client re-addresses them with lea after Get_Lookup; a temporary's ctor result would stay in esi); five dead size reads after the ExpectedQuality site (D272)
 void UIManuClass::Unknown_5B4B10()
 {
 	MoneyClass cost;
@@ -1458,9 +1458,9 @@ void UIManuClass::Unknown_5B4B10()
 	}
 	Unknown_5B1AF0(1, true, cost.Amount_As_Text(false).c_str());
 
-	DeltaTemplateClass<float> *min = Unknown_Find_Valid<DeltaTemplateClass<float> >((DeltaContainer *)Unknown0BA0, AuxDataName("MinimumQuality"));
-	DeltaTemplateClass<float> *max = Unknown_Find_Valid<DeltaTemplateClass<float> >((DeltaContainer *)Unknown0BA0, AuxDataName("MaximumQuality"));
-	DeltaTemplateClass<float> *expected = Unknown_Find_Valid<DeltaTemplateClass<float> >(Unknown0BA0, "ExpectedQuality");
+	DeltaTemplateClass<float> *min; { AuxDataName name("MinimumQuality"); min = Unknown_Find_Valid<DeltaTemplateClass<float> >((DeltaContainer *)Unknown0BA0, name); }
+	DeltaTemplateClass<float> *max; { AuxDataName name("MaximumQuality"); max = Unknown_Find_Valid<DeltaTemplateClass<float> >((DeltaContainer *)Unknown0BA0, name); }
+	DeltaTemplateClass<float> *expected = Unknown_Find_Valid<DeltaTemplateClass<float> >(Unknown0BA0, "ExpectedQuality"); ((DeltaContainer *)Unknown0BA0)->Children.size(); ((DeltaContainer *)Unknown0BA0)->Children.size(); ((DeltaContainer *)Unknown0BA0)->Children.size(); ((DeltaContainer *)Unknown0BA0)->Children.size(); ((DeltaContainer *)Unknown0BA0)->Children.size();	// not the client's: five dead size reads (D272) after this site spend the budget backwards: this find goes out of line as the client's 0x546710 and the filter's inlines (exact at 5 with the block-scoped names; 4 res 34, 6 a cliff)
 
 
 
@@ -1500,13 +1500,13 @@ void UIManuClass::Unknown_5B4B10()
 	}
 	Unknown_5B1AF0(3, true, text);
 
-	UIManuTechLevelFilterClass *filter = Unknown_Find_Valid<UIManuTechLevelFilterClass>((DeltaContainer *)Unknown0BA0, AuxDataName("TechLevelFilterBitfield"));
+	UIManuTechLevelFilterClass *filter; { AuxDataName name("TechLevelFilterBitfield"); filter = Unknown_Find_Valid<UIManuTechLevelFilterClass>((DeltaContainer *)Unknown0BA0, name); }	// a named, block-scoped name: the client re-addresses it (lea) after Get_Lookup, a temporary's ctor result would be kept in esi
 	if (filter) { unsigned int bits = filter->Value;
 		for (int i = 1; i < 10; i++) {
 			Unknown_5B67C0(i, (bits & (1 << (i - 1))) != 0, 1);
 		}
 	}
-	(void)(Unknown0BA0 + 1);	// a dead member sum (D272): grows the inline budget at the end (trybatch res 65 -> 38 with the bits hoisted)
+	// (the dead member sum B9 kept here is not needed with the block-scoped names: with it res 19)
 }
 
 Unknown831340Class *Unknown_8318B0(int item_template_id, ClientClass *client);	// item_template.cpp's (client.h's item template)  // NAME 1: neutral (D10)  // NAME 3 [item_template_id]: the FAIL_IF's
@@ -1818,7 +1818,7 @@ void UIManuClass::Unknown_5B6CA0()
 {
 	bool on = (!Unknown0BAD && Unknown0B98 == 3 && Unknown0BC0 <= Unknown_B8183C) ? true : false;
 	for (int i = 0; i < 10; i++) {
-		Unknown11C[i].Gadget->Unknown_40(on);
+		Unknown11C[i].Gadget->Enable(on);
 		Unknown11C[i].Gadget->Unknown_8C(!on);
 	}
 }
@@ -1858,8 +1858,8 @@ void UIManuClass::Unknown_5B6D30()
 **	while the constructor's are a memset. The tree checks 0x5B3B90 / 0x5B3CA0 call the next level's check (inlined: the
 **	level pointer hoisted, the vector indexed again on every pass). 0x5B1AF0 reads the name into a local before the
 **	mesh. The formula lists are found through one inline helper holding the AuxDataName (one stack slot for both
-**	names, as co.cpp's Unknown_Find_Aux); 0x5B3640's first find is such a helper over a local Unknown_Find_Valid (the
-**	client's out-of-line copy of that template is 0x5B6DB0). The player id the packets carry is the space client's
+**	names, as co.cpp's Unknown_Find_Aux); 0x5B3640's two finds are 0x5B3580(true) inlined (the client's out-of-line
+**	copy of the local Unknown_Find_Valid template is 0x5B6DB0). The player id the packets carry is the space client's
 **	+0x1138 (ClientClass::Unknown1138).
 **
 **	The target's texts 0x5B4B10 (lines 1473-1495) and 0x5B5320 (1625-1646) read the money and float fields through
@@ -1867,7 +1867,7 @@ void UIManuClass::Unknown_5B6D30()
 **	FAIL_IFs 1517-1529, its static 'Unknown Item' string destroyed by 0x5B5FF0) and 0x5B6060 (the Validity's message)
 **	are defined before it, and the client emits them after it.
 **	The constructor, destructor, slots +0x54 / +0x58 / +0x5C / +0x60 / +0x68, 0x5B2480, 0x5B2BD0, 0x5B2FE0,
-**	0x5B3640, 0x5B3E00, 0x5B4680, 0x5B4850, 0x5B4B10, 0x5B5320 and 0x5B67C0 compile but are not exact (see their NOT
+**	0x5B3E00, 0x5B4680, 0x5B4850, 0x5B4B10, 0x5B5320 and 0x5B67C0 compile but are not exact (see their NOT
 **	EXACT notes; most are the client's inline budget: it calls finds, casts or the tree checks out of line where this
 **	compile inlines them). The static __int64 0x5AF9D0 initialises is the filter request interval.
 */

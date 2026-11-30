@@ -115,9 +115,9 @@ bool GadgetGalaxyMapClass::Unknown_2C(KernelEventClass *event, float x, float y,
 }
 
 
-bool GadgetGalaxyMapClass::Unknown_30(float x, float y)
+bool GadgetGalaxyMapClass::Is_Over(float x, float y)
 {
-	return(GadgetPipSceneClass::Unknown_30(x, y));
+	return(GadgetPipSceneClass::Is_Over(x, y));
 }
 
 

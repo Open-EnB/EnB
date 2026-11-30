@@ -1,0 +1,32 @@
+HYPOTHESIS = ('0x6E0350 order: the last loop counter / bound (block-scoped counter, bound local, test-and-break) and the '
+              '-extent.Z copies (night lever 3: definition position moves load order: corners declared first, assigned later)')
+FILE = 'app/client/linebox.cpp'
+SYMBOL = '?Render@LineBoxClass@@UAEXAAVRenderInfoClass@@@Z'
+ADDRESS = 0x6E0350
+
+LOOP = '\tfor (i = 0; i < NumLines; i++) {\n\t\tLines[i]->Render(rinfo);\n\t}\n'
+P = ['\tVector3 p0 = Vector3(-extent.X, -extent.Y, extent.Z) + center;\n',
+     '\tVector3 p1 = Vector3(extent.X, -extent.Y, extent.Z) + center;\n',
+     '\tVector3 p2 = Vector3(extent.X, extent.Y, extent.Z) + center;\n',
+     '\tVector3 p3 = Vector3(-extent.X, extent.Y, extent.Z) + center;\n',
+     '\tVector3 p4 = Vector3(-extent.X, -extent.Y, -extent.Z) + center;\n',
+     '\tVector3 p5 = Vector3(extent.X, -extent.Y, -extent.Z) + center;\n',
+     '\tVector3 p6 = Vector3(extent.X, extent.Y, -extent.Z) + center;\n',
+     '\tVector3 p7 = Vector3(-extent.X, extent.Y, -extent.Z) + center;\n']
+ALLP = ''.join(P)
+
+
+def assigned(lines):
+    return ''.join(l.replace('Vector3 p', 'p', 1) for l in lines)
+
+
+FORMS = {
+    'loop_j': [(LOOP, '\tfor (int j = 0; j < NumLines; j++) {\n\t\tLines[j]->Render(rinfo);\n\t}\n')],
+    'loop_n': [(LOOP, '\tint n = NumLines; for (i = 0; i < n; i++) {\n\t\tLines[i]->Render(rinfo);\n\t}\n')],
+    'loop_while': [(LOOP, '\ti = 0; while (i < NumLines) {\n\t\tLines[i]->Render(rinfo); i++;\n\t}\n')],
+    'loop_break': [(LOOP, '\tfor (i = 0; ; i++) {\n\t\tif (i >= NumLines) break; Lines[i]->Render(rinfo);\n\t}\n')],
+    'decl_hi_first': [('\tVector3 p0 = Vector3(-extent.X', '\tVector3 p4, p5, p6, p7;\n\tVector3 p0 = Vector3(-extent.X'),
+                      (''.join(P[4:]), assigned(P[4:]))],
+    'decl_all_first': [(ALLP, '\tVector3 p0, p1, p2, p3, p4, p5, p6, p7;\n' + assigned(P))],
+    'decl_lo_late': [(ALLP, '\tVector3 p0, p1, p2, p3;\n' + ''.join(P[4:]) + assigned(P[:4]))],
+}

@@ -131,7 +131,7 @@ bool UISkillInfoClass::Unknown_94()
 }
 
 // 0x62C500
-SlotDataClass *UISkillInfoClass::Unknown_90()
+SlotDataClass *UISkillInfoClass::Peek_Slot_Data()
 {
 	return((SlotDataClass *)SkillData);
 }
@@ -150,7 +150,7 @@ SlotDataClass *UISkillInfoClass::Unknown_90()
 
 
 // 0x62C520
-void UISkillInfoClass::Unknown_58()
+void UISkillInfoClass::Activate()
 {
 	InterfaceSortScopeClass scope(this);
 	int bone = 0;	// NAME 1 [bone, size, box]: neutral
@@ -165,7 +165,7 @@ void UISkillInfoClass::Unknown_58()
 	const AABoxClass &box = scut_robj->Get_Bounding_Box();
 	Unknown_58A580(Vector2(box.Center.X - box.Extent.X + size.X * 0.5f, size.Y * 0.5f + box.Extent.Y + box.Center.Y));
 	UnknownA8 = false;
-	UISlotInfoClass::Unknown_58();
+	UISlotInfoClass::Activate();
 	for (std::vector<UISkillInfoAbilityClass *>::iterator it = UnknownBC.begin(); it != UnknownBC.end(); ++it) {
 		UISkillInfoAbilityClass *ability = *it;
 		if (bone == 0) {
@@ -204,7 +204,7 @@ void UISkillInfoClass::Unknown_5C()
 	}
 }
 // 0x62C910
-bool UISkillInfoClass::Unknown_68(int key)
+bool UISkillInfoClass::Process_Input(int key)
 {
 	FAIL_IF(!SkillRender) return false;
 	unsigned int index = key - 1;	// NAME 1 [index]: neutral
@@ -213,7 +213,7 @@ bool UISkillInfoClass::Unknown_68(int key)
 		Unknown_5C();
 		return true;
 	}
-	return UISlotInfoClass::Unknown_68(key);
+	return UISlotInfoClass::Process_Input(key);
 }
 
 // 0x62C9B0

@@ -100,7 +100,7 @@ class UIScutBankGadgetClass : public ButtonGadgetClass	// NAME 2: its 'bank_%d' 
 public:
 	UIScutBankGadgetClass(int bar, UIMeshClass *mesh, LayerClass *layer);	// 0x6125B0  // NAME 1 [bar, mesh, layer]: what 0x610F80 passes
 	virtual ~UIScutBankGadgetClass();					// 0x612740 (slot 0x612710)
-	virtual void Unknown_40(bool on);					// +0x40 0x6127E0  // NAME 1 [on]: the base's
+	virtual void Enable(bool on);					// +0x40 0x6127E0  // NAME 1 [on]: the base's
 	void Unknown_612820(int num);						// 0x612820 (FAIL_IFs l.1004 / 1005 / 1009): the group shown  // NAME 3 [num]: the FAIL_IFs'
 
 	RenderObjClass *GroupRObj[NUM_GROUPS];				// +0x64 (FAIL_IF '!GroupRObj[lp]' l.978)  // NAME 3: the FAIL_IF's
@@ -135,7 +135,7 @@ void ShortcutInterface::Unknown_70(ControlKeysManager *manager)
 }
 
 
-void ShortcutInterface::Unknown_74(ControlKeysManager *manager)
+void ShortcutInterface::Set_Control_Keys(ControlKeysManager *manager)
 {
 	for (int lp = 0; lp < NUM_SHORTCUT_BARS; lp++) {
 		Bars[lp]->Unknown_611710(manager);
@@ -154,7 +154,7 @@ ShortcutInterface::~ShortcutInterface()
 
 void ShortcutInterface::Unknown_54()
 {
-	Unknown_10();
+	Initialize();
 	for (int lp = 0; lp < NUM_SHORTCUT_BARS; lp++) {
 		Bars[lp]->Unknown_611F60(0);
 	}
@@ -251,7 +251,7 @@ void ShortcutInterface::Unknown_60()
 
 
 
-bool ShortcutInterface::Unknown_68(int key)
+bool ShortcutInterface::Process_Input(int key)
 {
 	switch (key) {
 		default: {
@@ -619,7 +619,7 @@ bool UIScutBarClass::Unknown_611BD0(GadgetClass *gadget, int bttn_idx, int group
 	if (show) {
 		Unknown_611F60(group);
 	} else if (gadget) {
-		Bank->Unknown_40(true);
+		Bank->Enable(true);
 	}
 	return(true);
 }
@@ -724,7 +724,7 @@ void UIScutBarClass::Unknown_611F60(int group)
 			GadgetClass::Set_Tooltip(ProxyButtons[lp], "UI_SCUT", "SHORTCUTS");
 		}
 	}
-	Bank->Unknown_40(groups > 1);
+	Bank->Enable(groups > 1);
 }
 
 
@@ -813,7 +813,7 @@ bool UIScutBarClass::Unknown_6120E0(int key)
 			KernelEventClass event;
 			mouse->Unknown28++;
 			ProxyButtons[index]->Save_Sticky(false);
-			Matrix3D pos = shortcut->Unknown_66C6C0();
+			Matrix3D pos = shortcut->Get_Transform();
 			shortcut->Unknown_2C(&event, pos.Get_X_Translation(), pos.Get_Y_Translation(), ((shortcut->Mask & 1) | 0x1000));
 			sclient->Unknown_743380(&event);
 			ProxyButtons[index]->Pressed = true;
@@ -830,7 +830,7 @@ bool UIScutBarClass::Unknown_6120E0(int key)
 			KernelEventClass event(0, 0x1000);
 			ProxyButtons[index]->Save_Sticky(true);
 			if (shortcut) {
-				Matrix3D pos = shortcut->Unknown_66C6C0();
+				Matrix3D pos = shortcut->Get_Transform();
 				shortcut->Unknown_2C(&event, pos.Get_X_Translation(), pos.Get_Y_Translation(), ((shortcut->Mask & 4) | 0x1000));
 			}
 			sclient->Unknown_743380(&event);
@@ -990,10 +990,10 @@ UIScutBankGadgetClass::~UIScutBankGadgetClass()
 }
 
 
-void UIScutBankGadgetClass::Unknown_40(bool on)
+void UIScutBankGadgetClass::Enable(bool on)
 {
 	GroupRObj[Group]->Set_Hidden(!on);
-	ButtonGadgetClass::Unknown_40(on);
+	ButtonGadgetClass::Enable(on);
 }
 
 

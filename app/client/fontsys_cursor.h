@@ -33,7 +33,7 @@ public:
 
 	void Unknown_685A30(const RefCountPtr<SceneClass> &scene);						// 0x685A30 (taken out of its scene; the scene it is drawn into)  // NAME 1 [scene]: what 0x6AB0F0 passes
 	void Unknown_685AB0(const RefCountPtr<FontSys> &line, int cursorpos, bool insert, bool center);	// 0x685AB0: into the scene, at the line's cursor position  // NAME 2 [line]: the FAIL_IF's '!line'  // NAME 1 [cursorpos, insert, center]: what it does with them
-	void Unknown_685DD0();															// 0x685DD0 (hidden: out of its scene)  // NAME 1: neutral (D10)
+	void Hide();															// 0x685DD0 (hidden: out of its scene)  // NAME 5: thunk order probable, binary.md 5.11
 
 	RefCountPtr<SceneClass> Scene;													// +0xF4  // NAME 2: what it holds
 	InterfaceClass *Iface;															// +0xF8: for the sort scope (local_interface_sort.cpp's 0x6E0E80)  // NAME 2: what it holds

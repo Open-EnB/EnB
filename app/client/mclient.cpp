@@ -113,7 +113,7 @@ MovieClientClass::~MovieClientClass()
 		node = next;
 	}
 
-	RSLRegistry->Unknown_763FF0();
+	RSLRegistry->Shutdown();
 	if (MovieName) {
 		delete MovieName;
 		MovieName = NULL;
@@ -130,7 +130,7 @@ void MovieClientClass::Shutdown()
 {
 }
 
-// NOT EXACT: functional (M1): register allocation, the client keeps the next effect node in ebx where this keeps the flag constant 1 (two forms; attempts.py show 0x7EC7C0)
+// The effect loop tests Next() and breaks before reading it: next then wins ebx over the constant 1 (attempts.py show 0x7EC7C0)
 // 0x7EC7C0
 void MovieClientClass::Unknown_08()
 {
@@ -144,7 +144,7 @@ void MovieClientClass::Unknown_08()
 	// the effects that are done: out of the list, then eff_o.cpp's 0x6E6A90
 	HashNodeClass<EffectClass *> *enode = EffectList.First_Valid();
 	while (enode) {
-		HashNodeClass<EffectClass *> *next = enode->Next(); if (!next) break; EffectClass *effect = enode->Get_Record();
+		if (!enode->Next()) break; HashNodeClass<EffectClass *> *next = enode->Next(); EffectClass *effect = enode->Get_Record();
 
 		if (!effect->Unknown_6E6AD0()) {
 			EffectList.Remove(enode);
@@ -160,7 +160,7 @@ void MovieClientClass::Process_Packets()
 }
 
 // 0x7EC990
-void MovieClientClass::Unknown_10()
+void MovieClientClass::Process_Messages()
 {
 	MSG msg;
 	while (PeekMessage(&msg, NULL, 0, 0, PM_NOREMOVE)) {
@@ -193,7 +193,7 @@ int MovieClientClass::Do_Frame(bool focused)
 	}
 	SoundManager->Unknown_75B320();
 	if (!View->Unknown172) {
-		View->Unknown_14();
+		View->Process();
 		return(0);
 	}
 	unsigned int time = Unknown_Get_Ticks();
@@ -225,7 +225,7 @@ int MovieClientClass::Do_Frame(bool focused)
 		Unknown10BC = View->Unknown164 - PausedTime + time;
 		WW3D::Sync(Unknown10BC);
 	}
-	View->Unknown_14();
+	View->Process();
 	Unknown_08();
 	return(0);
 }

@@ -174,9 +174,9 @@ public:
 	virtual Vector3 Unknown_24();						// +0x24 0x6F4C20: +0x98's slot +0x0C clamped to the client's bounds (G_ASSERT 'pos.Is_Valid()', l.762)
 	virtual Matrix3D Unknown_28(bool thrust);			// +0x28 0x6F4610 the state's transform at the client clock (0x6FEC40 transforms the sphere by it; the per-frame update passes true: the engine-thrust tilt 0x6F3FA0 and the thrust models)  // NAME 2 [thrust]: what true adds
 	virtual Vector3 Unknown_2C();						// +0x2C 0x6F5050
-	virtual float Unknown_30() { return(Radius); }		// +0x30 0x6F2CC0
+	virtual float Get_Radius() { return(Radius); }		// +0x30 0x6F2CC0  // NAME 5: thunk order probable, binary.md 5.11
 	virtual void Unknown_34(float value);				// +0x34 0x6F3BA0  // NAME 1 [value]: neutral
-	virtual void Unknown_38();							// +0x38 0x6F39F0: the radius from cbasset.ini's BASE-n section (FAIL_IF l.331 / 336)
+	virtual void Update_Radius();							// +0x38 0x6F39F0: the radius from cbasset.ini's BASE-n section (FAIL_IF l.331 / 336)  // NAME 5: thunk order probable, binary.md 5.11
 	virtual void Unknown_3C() {}						// +0x3C 0x6F2CE0 (empty)
 	virtual int Unknown_40() { return(0); }				// +0x40 0x6F2D00
 	virtual int Unknown_44() { return(0); }				// +0x44 0x6F2D20
@@ -185,14 +185,14 @@ public:
 	void Get_Name(std::string &name);					// 0x6FF4B0  // NAME 2: Find_Object compares it with a name
 	void Unknown_6FFFF0(std::string &text);				// 0x6FFFF0 (co.cpp; '[guild]', or '[guild rank]' when the client's own guild is the same)  // NAME 2 [text]: what it receives
 	void Unknown_6FF1D0();								// 0x6FF1D0 (co.cpp; the rs_track model's render state from the aux data's PercentFull)
-	void Unknown_6FF330(std::string &text);				// 0x6FF330 (co.cpp; ' (%d)' with the aux data's CombatLevel)  // NAME 2 [text]: what it receives
+	void Get_Combat_Level(std::string &text);				// 0x6FF330 (co.cpp; ' (%d)' with the aux data's CombatLevel)  // NAME 2 [text]: what it receives  // NAME 5: thunk order probable, binary.md 5.11
 	bool Unknown_6FFE90();								// 0x6FFE90 (co.cpp)
 	int Unknown_6FFF00();								// 0x6FFF00 (co.cpp)
 	int Unknown_6FFF50();								// 0x6FFF50 (co.cpp)
 	bool Unknown_700400();								// 0x700400 (co.cpp)
 	bool Unknown_6FFC80(std::string &text);				// 0x6FFC80 (co.cpp; 0x6FF7A0 when Owner, Name, Rank or Title changed)  // NAME 1 [text]: passed on to 0x6FF7A0
 	void Unknown_6FF7A0(std::string &text);				// 0x6FF7A0 (co.cpp, not rebuilt)  // NAME 1 [text]: neutral
-	RenderObjClass *Unknown_6F3BC0();					// 0x6F3BC0 (co.cpp; cpacket.cpp's DECAL 16 releases the model it returns)
+	RenderObjClass *Get_Render_Object();					// 0x6F3BC0 (co.cpp; cpacket.cpp's DECAL 16 releases the model it returns)  // NAME 5: thunk order probable, binary.md 5.11
 	bool Unknown_6F5DC0();								// 0x6F5DC0 (co.cpp; cpacket.cpp's SET_TARGET 25 tests it)
 	void Set_Decal_Name(std::string name) { DecalName = name; }	// 0x736140 (out of line in cpacket.cpp's object, after NAME_DECAL 178, its only caller)  // NAME 2: what it does
 	std::string Get_Decal_Name() { return(DecalName); }	// 0x5D1F60 (out of line in ui_pda_equip.cpp's object, after 0x5D1CA0, its only caller)  // NAME 2: Set_Decal_Name's pair
@@ -208,7 +208,7 @@ public:
 	float Unknown_6F45E0();								// 0x6F45E0
 	float Unknown_6F4590();								// 0x6F4590
 	bool Unknown_6F58B0();								// 0x6F58B0 an organic type (0, 1, 25) that isn't IsOrganic
-	bool Unknown_6F5E40();								// 0x6F5E40 the aux data's IsOrganic
+	bool Is_Organic();								// 0x6F5E40 the aux data's IsOrganic  // NAME 5: thunk order probable, binary.md 5.11
 	bool Unknown_6F5ED0();
 	bool Unknown_6F5F60();								// 0x6F5F60 the aux data's IsInPVP field with +0x70 above 1
 	bool Unknown_7008B0();								// 0x7008B0 0x810750 on the model of an organic object that isn't IsOrganic								// 0x6F5ED0 the aux data's IsInPVP
@@ -229,7 +229,7 @@ public:
 	bool Unknown_6F5B90();
 	bool Unknown_6F5BB0();
 	bool Unknown_6F5BD0();
-	bool Unknown_6F5BF0();
+	private: bool Is_In_Space(); public:	// NAME 5: thunk order probable, binary.md 5.11
 	bool Unknown_6F5C20();
 	bool Unknown_6F5C50();
 	bool Unknown_6F5C80();
@@ -267,7 +267,7 @@ public:
 	void Unknown_7009A0(bool on, bool force);			// 0x7009A0  // NAME 2 [on, force]: what it tests
 	void Unknown_6FEC40(SphereClass *sphere);			// 0x6FEC40 (FAIL_IF '!sphere', l.2232): the bounding sphere in slot +0x28's frame
 	void Unknown_6FEEE0(const RelationshipClass &relationship);	// 0x6FEEE0: sets +0x12C and emits PlayerObjectRelationshipChangeEvent
-	void Unknown_6F33F0(RenderObjClass *model, int base_asset, float scale);	// 0x6F33F0 (CREATE 4: the new model, the packet's BaseAsset and Scale; a NULL Null3DObjClass, -1 and 1.0f for type 10)  // NAME 2 [model, base_asset, scale]: what CREATE passes
+	void Set_Render_Object(RenderObjClass *model, int base_asset, float scale);	// 0x6F33F0 (CREATE 4: the new model, the packet's BaseAsset and Scale; a NULL Null3DObjClass, -1 and 1.0f for type 10)  // NAME 2 [model, base_asset, scale]: what CREATE passes  // NAME 5: thunk order probable, binary.md 5.11
 	void Unknown_6FCB70();								// 0x6FCB70 (Set_Model calls it last)
 	UnknownRootClass *Unknown_Create_Aux_Root(int type, int unknown);	// 0x6F6000 (co.cpp's generated region): the root for a CREATE's type, 0 when it has no aux data  // NAME 1 [Unknown_Create_Aux_Root, unknown]: neutral (D10)
 	static RenderObjClass *Unknown_6F5140(int base_asset, ClientClass *client, float scale, float *hsv);	// 0x6F5140 (cdecl; CREATE 4 and 19 other callers: the model for a BaseAsset)  // NAME 2 [base_asset, client, scale, hsv]: what CREATE passes

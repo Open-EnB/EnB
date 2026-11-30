@@ -563,7 +563,7 @@ void UIInvClass::Unknown_5A00C0(int *count, std::string *name)
 
 
 
-
+#pragma auto_inline(off)
 // 0x5A02E0
 bool UIInvClass::Unknown_5A02E0(bool arg)
 {
@@ -575,11 +575,11 @@ bool UIInvClass::Unknown_5A02E0(bool arg)
 	if (arg) {
 		InvDataClass *inv = SlotData->Unknown_10();
 		InvDataPeekItemStruct *item = inv->Unknown_688830()->Get_Item(slot, false);
-		if (item) num = item->Unknown50;	// (budget-device audit 2026-11-19: a dead item->Name.size() here is no longer needed (the file is exact without it))
+		if (item) num = item->Unknown50;	// (0x5A02E0 is out of line through auto_inline(off) at its definition: the client calls it at all four sites, 0x5A0740 twice; the dead item->Name.size() of before 2026-11-19 did the same)
 	}
 	return(InvTransaction->Unknown_690AA0(InvType, slot, num, true, 1, -1));
 }
-
+#pragma auto_inline(on)
 
 
 
@@ -736,7 +736,7 @@ void UIInvClass::Unknown_5A06C0(SlotDataGadget *gadget)
 
 
 
-// NOT EXACT: 0.74, the client's 1154 bytes and blocks (register-only): the client loads the ship's ID, the views, the stack's inventory and the drag's mode through other scratch registers (eax / edx / ecx turned round) and sets the result through cl where this has dl
+// the drop: a shortcut gadget uses the item, a cargo / vault view transfers it, a vendor buys / sells it, the drag onto a gadget makes a shortcut or moves it (0x5A0D00 / 0x5A0EB0); the inventory-gadget branch returns !Is_Busy() itself (VC6 merges the two tails as the client's registers show) and the use packet takes the ship's ID through a game_id local as the slot event Unknown_98 0x59FE30 above does (l.488); R10d, attempts.py show 0x5A0740
 // 0x5A0740
 bool UIInvClass::Unknown_5A0740(SlotDataGadget *slot_gadget)
 {
@@ -756,7 +756,7 @@ bool UIInvClass::Unknown_5A0740(SlotDataGadget *slot_gadget)
 				sclient->Unknown_74D990(0x11, "Cannot perform action while incapacitated.", 0);
 				return(true);
 			}
-			sclient->Send_Packet(&UseInventoryPacketClass(sclient->ShipID, InvType, from_slot));
+			unsigned game_id; sclient->Send_Packet(&UseInventoryPacketClass(game_id = sclient->ShipID, InvType, from_slot));
 			return(true);
 		} else if (SlotDrag->Unknown1C == 1 || SlotDrag->Unknown1C == 3) {
 			if (SlotDrag->Unknown20) {
@@ -841,10 +841,10 @@ bool UIInvClass::Unknown_5A0740(SlotDataGadget *slot_gadget)
 			if (inv_gadget && inv_gadget->Unknown_670950() && ((SlotDataClass *)inv_gadget->Unknown_670950())->Unknown_10()) {
 				if (!((UIInvSlotGadgetStruct *)inv_gadget)->Unknown68) return(handled);
 				Unknown_5A0D00(from_slot, inv_gadget);
-			} else {
-				if (!target->Unknown_1C() && !target->Unknown_18()) return(handled);
-				Unknown_5A0EB0(from_slot, SlotDrag->Unknown1C);
+				return(!Is_Busy());
 			}
+			if (!target->Unknown_1C() && !target->Unknown_18()) return(handled);
+			Unknown_5A0EB0(from_slot, SlotDrag->Unknown1C);
 			return(!Is_Busy());
 		}
 	}

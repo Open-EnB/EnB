@@ -29,10 +29,10 @@ class InventoryRenderClass : public SlotDataRenderClass  // NAME 5: thunk order 
 public:
 	InventoryRenderClass(bool arg);												// 0x68BF10  // NAME 1 [arg]: neutral
 	virtual ~InventoryRenderClass();												// +0x04 0x68C190 (deleting 0x68C160)
-	virtual bool Unknown_08(SlotDataClass *sd, RenderObjClass *robj);		// +0x08 0x68C2D0
-	virtual void *Unknown_18() { return(this); }							// +0x18 0x68C110
+	protected: virtual bool Init(SlotDataClass *sd, RenderObjClass *robj);		// +0x08 0x68C2D0  // NAME 5: thunk order confirmed, binary.md 5.11
+	public: virtual void *Unknown_18() { return(this); }							// +0x18 0x68C110
 	virtual const char *Unknown_28(std::string *string);					// +0x28 0x68CCC0
-	virtual void Unknown_2C(bool force);									// +0x2C 0x68C6B0
+	virtual void Update_Render(bool force);									// +0x2C 0x68C6B0  // NAME 5: thunk order confirmed, binary.md 5.11
 	virtual int Unknown_30(int level);										// +0x30 0x68D690
 	virtual TextureClass *Unknown_34();										// +0x34 0x68CBA0
 	virtual void Unknown_50(int count);										// +0x50 0x68D790 (the count's text)  // NAME 1 [count]: neutral
@@ -58,8 +58,8 @@ class InvItemRenderClass : public InventoryRenderClass  // NAME 5: thunk order A
 public:
 	InvItemRenderClass();													// 0x68D870
 	virtual ~InvItemRenderClass();											// +0x04 0x68D8E0 (deleting 0x68D8B0)
-	virtual void Unknown_2C(bool force);									// +0x2C 0x68D9E0
-	virtual void Unknown_40(int slot);										// +0x40 0x68D950
+	virtual void Update_Render(bool force);									// +0x2C 0x68D9E0  // NAME 5: thunk order confirmed, binary.md 5.11
+	virtual void Set_Slot(int slot);										// +0x40 0x68D950  // NAME 5: thunk order confirmed, binary.md 5.11
 	virtual void Unknown_50(int count);										// +0x50 0x68D900 (Unknown58's text)
 
 	bool Unknown_68DA20(bool force);										// 0x68DA20
@@ -73,9 +73,9 @@ class Unknown68DC20Class : public InventoryRenderClass	// NAME 1: neutral (D10)
 public:
 	Unknown68DC20Class();													// 0x68DC20
 	virtual ~Unknown68DC20Class();											// +0x04 0x68E120 (deleting 0x68DC90)
-	virtual bool Unknown_08(SlotDataClass *sd, RenderObjClass *robj);		// +0x08 0x68DCC0
+	virtual bool Init(SlotDataClass *sd, RenderObjClass *robj);		// +0x08 0x68DCC0  // NAME 3: override of the NAME 5 virtual
 	virtual const char *Unknown_28(std::string *string);					// +0x28 0x68F510
-	virtual void Unknown_2C(bool force);									// +0x2C 0x68E360
+	virtual void Update_Render(bool force);									// +0x2C 0x68E360  // NAME 3: override of the NAME 5 virtual
 	virtual void Unknown_3C() { Unknown88 = true; }							// +0x3C 0x68E340
 
 	RefCountPtr<RenderObjClass> OnIndicator;	// +0x58  // NAME 3: 0x68DCC0's assert

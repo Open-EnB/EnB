@@ -61,10 +61,10 @@ public:
 	virtual int Unknown_08(const Vector3 &color, const std::string &text);  // +0x08 0x67E250
 	virtual void Unknown_0C(const Vector3 &color, const std::string &text);  // +0x0C 0x67E220
 	virtual int Unknown_10(int unknown);  // +0x10 0x67E480  // NAME 1 [unknown]: neutral (D10)
-	virtual bool Unknown_14(const char *command);  // +0x14 0x67E4C0: '/chat render', '/chat extra', '/chat build'  // NAME 2 [command]: its strings
+	virtual bool Handle_Chat_Command(const char *command);  // +0x14 0x67E4C0: '/chat render', '/chat extra', '/chat build'  // NAME 2 [command]: its strings  // NAME 5: thunk order probable, binary.md 5.11
 
 	void Unknown_67E670();  // 0x67E670  // NAME 1: neutral (D10)
-	void Unknown_67E180(const RefCountPtr<SceneClass> &scene);  // 0x67E180 (FAIL_IF l.147)  // NAME 1 [Unknown_67E180]: neutral (D10)
+	void Change_Scene(const RefCountPtr<SceneClass> &scene);  // 0x67E180 (FAIL_IF l.147)  // NAME 5: thunk order probable, binary.md 5.11
 	bool Unknown_67F7F0(unsigned int max_lines);  // 0x67F7F0  // NAME 1 [max_lines]: neutral (D10)
 	void Unknown_67FC60();  // 0x67FC60 (FAIL_IF l.413, l.421)  // NAME 1: neutral (D10)
 	void Unknown_67FFD0();  // 0x67FFD0 (FAIL_IF l.457, l.473)  // NAME 1: neutral (D10)
@@ -77,7 +77,7 @@ public:
 	void Unknown_6809B0();  // 0x6809B0  // NAME 1: neutral (D10)
 	const RefCountPtr<ChatFontSys> &Get_Font(unsigned int index);  // 0x6808D0 (FAIL_IF '!size' l.598)  // NAME 2 [Get_Font, index]: what it does
 	void Clear_Fonts();  // 0x67F680  // NAME 2: what it does (FAIL_IF '!font_ptr' l.293)
-
+	void Unknown_680BD0(int arg); void Unknown_680BF0(int arg); void Unknown_680C30(int arg); // NAME 1: neutral setters (D10); arg neutral. 0x680BD0 / 0x680BF0 / 0x680C30
 	RefCountPtr<SceneClass> Scene;  // +0x60: passed to the fonts' Add  // NAME 2: what it holds
 	RectClass Rect;  // +0x64: 0x6804E0 copies it; left, top, right, bottom  // NAME 2: what it holds
 	GadgetSlider *Unknown74;  // +0x74: the constructor's owner  // NAME 1: neutral (D10)

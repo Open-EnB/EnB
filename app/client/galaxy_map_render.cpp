@@ -425,7 +425,7 @@ bool GalaxyMapRenderClass::Unknown_7A7070(bool arg)
 	HomeSectorRObj->Set_Transform(tm);
 	return(false);
 }
-// NOT EXACT: written from the client's code (see attempts.csv)
+// 0x7A72C0 (t's first definition before the test and dz a double copy of dir.Z: the client keeps dz twice on the FPU, one copy popped by fdivrp and three pops on the near branch; attempts.py show 0x7A72C0)
 
 
 
@@ -448,11 +448,11 @@ void GalaxyMapRenderClass::Unknown_7A72C0(float x, float y)
 	Vector3 to;
 	Camera->Un_Project(to, Vector2((x + x) - 1.0f, -((y + y) - 1.0f)));
 	Vector3 pos = Camera->Get_Position();
-	Vector3 dir = to - pos;
-	if (fabs(dir.Z) < WWMATH_EPSILON) {
+	Vector3 dir = to - pos; float t = -pos.Z; double dz = dir.Z;
+	if (fabs(dz) < WWMATH_EPSILON) {
 		Point = pos;
 	} else {
-		float t = -pos.Z; t /= dir.Z;
+		t /= dz;
 		Point = pos + dir * t;
 	}
 	bool changed = Unknown_7A7560();

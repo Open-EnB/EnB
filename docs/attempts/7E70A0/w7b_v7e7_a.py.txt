@@ -1,0 +1,51 @@
+HYPOTHESIS = 'frame +4: scalars of cases 1/2 at function scope (brief day lever: block-scoped no-dtor locals share slots only when all are block-scoped)'
+FILE = 'app/client/emote_data.cpp'
+SYMBOL = '?Unknown_7E70A0@EmoteDataClass@@QAE?AVMatrix3D@@M@Z'
+ADDRESS = 0x7E70A0
+
+C1 = '''		case 1:
+		{
+			float radius = Peek_Client_Object()->Get_Radius() * 2.0f;
+			float angle = (t - 0.25f) * 6.2831855f;
+			float s = WWMath::Sin(angle);
+			float c = WWMath::Cos(angle);
+'''
+C2 = '''		case 2:
+		{
+			float radius = Peek_Client_Object()->Get_Radius() * 2.0f;
+			float angle = (0.25f - t) * 6.2831855f;
+			float s = WWMath::Sin(angle);
+			float c = WWMath::Cos(angle);
+'''
+X1 = '''			float xs = WWMath::Sin(t * 6.2831855f);
+'''
+X2 = '''			float xs = WWMath::Sin(t * -6.2831855f);
+'''
+TOP = '''	Matrix3D tm(true);
+	switch (Emote) {
+'''
+
+
+def mk(decl, names):
+    def sub(block, n):
+        for nm in names:
+            block = block.replace('float ' + nm + ' =', nm + ' =')
+        return block
+    decl = ' '.join(d.strip() for d in decl.strip().split('\n'))
+    hunks = [(TOP, '	Matrix3D tm(true); ' + decl + '\n	switch (Emote) {\n'),
+             (C1, sub(C1, names)), (C2, sub(C2, names))]
+    if 'xs' in names:
+        hunks += [(X1, sub(X1, names)), (X2, sub(X2, names))]
+    return hunks
+
+
+FORMS = {
+    'r': mk('	float radius;\n', ['radius']),
+    'ra': mk('	float radius;\n	float angle;\n', ['radius', 'angle']),
+    'rasc': mk('	float radius;\n	float angle;\n	float s;\n	float c;\n', ['radius', 'angle', 's', 'c']),
+    'all': mk('	float radius;\n	float angle;\n	float s;\n	float c;\n	float xs;\n', ['radius', 'angle', 's', 'c', 'xs']),
+    'sc': mk('	float s;\n	float c;\n', ['s', 'c']),
+    'xs': mk('	float xs;\n', ['xs']),
+    'a': mk('	float angle;\n', ['angle']),
+    'c': mk('	float c;\n', ['c']),
+}

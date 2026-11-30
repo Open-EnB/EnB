@@ -272,7 +272,7 @@ int Unknown_4307A0(int message, unsigned int wparam, unsigned int lparam)
 	return 0;
 }
 
-// NOT EXACT: register: the client keeps control in the second argument's slot and alt in ebp, ours the reverse (attempts.csv)
+// one ternary per key on a short copy of unknown2, control kept in unknown2 itself (the client stores it in that argument's slot); VC6 threads the repeated test
 bool Win32KeyboardHandlerClass::Unknown_0C(int unknown1, int unknown2)
 {
 	if (!Unknown_42EE90()) {
@@ -284,18 +284,12 @@ bool Win32KeyboardHandlerClass::Unknown_0C(int unknown1, int unknown2)
 			key = (key != VK_LBUTTON) ? VK_LBUTTON : VK_RBUTTON;
 		}
 	}
-	int shift, control, alt;
-	if ((unsigned short)unknown2 != 0) {
-		shift = GetAsyncKeyState(VK_SHIFT);
-		control = GetAsyncKeyState(VK_CONTROL);
-		alt = GetAsyncKeyState(VK_MENU);
-	} else {
-		shift = 1;
-		control = 1;
-		alt = 1;
-	}
+	unsigned short check = (unsigned short)unknown2;
+	int shift = check ? GetAsyncKeyState(VK_SHIFT) : 1;
+	unknown2 = check ? GetAsyncKeyState(VK_CONTROL) : 1;
+	int alt = check ? GetAsyncKeyState(VK_MENU) : 1;
 	int state = GetAsyncKeyState(key) & ~1;
-	return shift && control && alt && state;
+	return shift && unknown2 && alt && state;
 }
 /*
 **	Reconstruction notes
@@ -303,7 +297,7 @@ bool Win32KeyboardHandlerClass::Unknown_0C(int unknown1, int unknown2)
 **	client.exe: the keyboard handler 0x430490-0x430D40 (the reporter's __LINE__ 124 and 270, D25):
 **	the constructor 0x430490, the destructor 0x430630 (0x430600 its scalar deleting one), Set_Repeat
 **	0x4306D0, the handler's registration 0x430700 / 0x430750, the WM_KEYDOWN / WM_KEYUP /
-**	WM_SYSKEYDOWN / WM_SYSKEYUP handler 0x4307A0 and the key test 0x430CA0 (NOT EXACT, register).
+**	WM_SYSKEYDOWN / WM_SYSKEYUP handler 0x4307A0 and the key test 0x430CA0.
 **	0x430D70 is KeyboardHandlerClass's destructor out of line (input.h). Not rebuilt: the part of the
 **	file before 0x430490, if it is this file's: the window-message handler list (0x42F860-0x430450,
 **	0x42F940 adds, 0x42FAC0 removes, 0x42FBA0 dispatches; winmsg.cpp has

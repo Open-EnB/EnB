@@ -1,0 +1,58 @@
+HYPOTHESIS = ('0x50F1B0 W6f b1, night 2026-11-28 lever 3 (x87 load order follows definition order; by-value result vs '
+              'out-parameter): the frame crosses by value / initialised at declaration, the frame by its ctor, dir '
+              'initialised in place, to flip row 1 of frame * offset to the client stack order Z,Y,X')
+FILE = 'app/client/mainview.cpp'
+SYMBOL = 'MainViewClass::Update'
+ADDRESS = 0x50F1B0
+
+S1 = '\t\t\t\tVector3::Cross_Product(Vector3(0.0f, 0.0f, 1.0f), dir, &side);\n'
+S2 = '\t\t\t\t\tVector3::Cross_Product(Vector3(0.0f, 1.0f, 1.0f), dir, &side);\n'
+UPD = '\t\t\t\tVector3 up;\n\t\t\t\tVector3::Cross_Product(dir, side, &up);\n'
+SIDED = '\t\t\t\tVector3 side;\t\t// the offset in the frame of dir and two perpendiculars\n'
+FR = '\t\t\t\tMatrix3D frame;\tframe.Set(dir, side, up, Vector3(0.0f, 0.0f, 0.0f));\n'
+PROD = '\t\t\t\tdir = dir + frame * offset;\n'
+NORM = '\t\t\t\tup.Normalize();\n'
+
+UP_INIT = '\t\t\t\tVector3 up = Vector3::Cross_Product(dir, side);\n\n'
+UP_ASSIGN = '\t\t\t\tVector3 up;\n\t\t\t\tup = Vector3::Cross_Product(dir, side);\n'
+S1_INIT = (SIDED + S1, '\t\t\t\tVector3 side = Vector3::Cross_Product(Vector3(0.0f, 0.0f, 1.0f), dir);\t\t// the offset in the frame\n\n')
+S1_VAL = (S1, '\t\t\t\tside = Vector3::Cross_Product(Vector3(0.0f, 0.0f, 1.0f), dir);\n')
+S2_VAL = (S2, '\t\t\t\t\tside = Vector3::Cross_Product(Vector3(0.0f, 1.0f, 1.0f), dir);\n')
+
+FORMS = {
+    'up_init': [(UPD, UP_INIT)],
+    'up_assign': [(UPD, UP_ASSIGN)],
+    'side_init': [S1_INIT],
+    'side_val': [S1_VAL],
+    'side_both_val': [S1_VAL, S2_VAL],
+    'side_init_up_init': [S1_INIT, (UPD, UP_INIT)],
+    'all_val_assign': [S1_VAL, S2_VAL, (UPD, UP_ASSIGN)],
+    'up_init_ctor': [(UPD, UP_INIT), (FR, '\t\t\t\tMatrix3D frame(dir, side, up, Vector3(0.0f, 0.0f, 0.0f));\n')],
+    'prod_named_init': [(PROD, '\t\t\t\tVector3 rot = frame * offset;\tdir += rot;\n')],
+    'prod_plus_copy': [(PROD, '\t\t\t\tVector3 rot(frame * offset);\tdir = dir + rot;\n')],
+    'up_norm_val': [(NORM, '\t\t\t\tup = Normalize(up);\n')],
+}
+HYPOTHESIS = ('0x50F1B0 W6f b2, night 2026-11-28 lever 3 (load order follows definition order): the frame rows '
+              'written in place in other row orders (Row[i].Set), so row 1 is defined last / first')
+FILE = 'app/client/mainview.cpp'
+SYMBOL = 'MainViewClass::Update'
+ADDRESS = 0x50F1B0
+
+FR = '\t\t\t\tMatrix3D frame;\tframe.Set(dir, side, up, Vector3(0.0f, 0.0f, 0.0f));\n'
+R = {
+    0: 'frame[0].Set(dir.X, side.X, up.X, 0.0f);',
+    1: 'frame[1].Set(dir.Y, side.Y, up.Y, 0.0f);',
+    2: 'frame[2].Set(dir.Z, side.Z, up.Z, 0.0f);',
+}
+
+def rows(order):
+    return [(FR, '\t\t\t\tMatrix3D frame;\t' + ' '.join(R[i] for i in order) + '\n')]
+
+FORMS = {
+    'r012': rows((0, 1, 2)),
+    'r021': rows((0, 2, 1)),
+    'r102': rows((1, 0, 2)),
+    'r120': rows((1, 2, 0)),
+    'r201': rows((2, 0, 1)),
+    'r210': rows((2, 1, 0)),
+}

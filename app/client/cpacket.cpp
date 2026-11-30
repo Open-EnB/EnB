@@ -133,7 +133,7 @@ bool StartPacketClass::Process_Packet(void *instance)
 	SpaceClientClass *sclient = (SpaceClientClass *)instance;
 	sclient->Unknown1138 = PlayerID;
 	sclient->Unknown_745160();
-	sclient->LoadingView->Unknown_692330();
+	sclient->LoadingView->Stop_Loading();
 	sclient->Send_Packet(&RequestTimePacketClass());
 	sclient->Send_Packet(&StartAckPacketClass(PlayerID));
 	return(true);
@@ -226,7 +226,7 @@ bool CreatePacketClass::Process_Packet(void *instance)
 	if (Type == 2) {
 		robj->Set_LOD_Bias(0.1f);
 	}
-	obj->Unknown_6F33F0(robj, BaseAsset, Scale);
+	obj->Set_Render_Object(robj, BaseAsset, Scale);
 	obj->Unknown_04(BaseAsset);
 	sclient->Add_Object(obj);
 	if (Type == 10) {
@@ -234,7 +234,7 @@ bool CreatePacketClass::Process_Packet(void *instance)
 		nebula->Unknown_10(GameID);
 		sclient->Add_Unknown86C(nebula);
 		RenderObjClass *null_obj = new Null3DObjClass("NULL");
-		obj->Unknown_6F33F0(null_obj, -1, 1.0f);
+		obj->Set_Render_Object(null_obj, -1, 1.0f);
 		null_obj->Release_Ref();
 	}
 	robj->Release_Ref();
@@ -281,10 +281,10 @@ class GalaxyMapClient  // NAME 5: thunk order A, binary.md 5.11
 {
 public:
 	void Unknown_7A4C50(SpaceClientClass *sclient, LinearBuffer &buffer);	// 0x7A4C50 (type 4)  // NAME 1 [sclient, buffer]: what the handler passes
-	void Unknown_7A4FC0(LinearBuffer &buffer);	// 0x7A4FC0 (type 5)  // NAME 1 [buffer]: the packet's data
-	void Unknown_7A50A0(LinearBuffer &buffer);	// 0x7A50A0 (types 6, 7, 8, 11)  // NAME 1 [buffer]: the packet's data
-	void Unknown_7A5180(LinearBuffer &buffer);	// 0x7A5180 (type 9)  // NAME 1 [buffer]: the packet's data
-	void Unknown_7A5260(LinearBuffer &buffer);	// 0x7A5260 (type 2)  // NAME 1 [buffer]: the packet's data
+	void Add_System(LinearBuffer &buffer);	// 0x7A4FC0 (type 5)  // NAME 1 [buffer]: the packet's data  // NAME 5: thunk order probable, binary.md 5.11
+	void Add_Sector(LinearBuffer &buffer);	// 0x7A50A0 (types 6, 7, 8, 11)  // NAME 1 [buffer]: the packet's data  // NAME 5: thunk order probable, binary.md 5.11
+	void Add_Gate(LinearBuffer &buffer);	// 0x7A5180 (type 9)  // NAME 1 [buffer]: the packet's data  // NAME 5: thunk order probable, binary.md 5.11
+	void Remove_Data(LinearBuffer &buffer);	// 0x7A5260 (type 2)  // NAME 1 [buffer]: the packet's data  // NAME 5: thunk order probable, binary.md 5.11
 	void Unknown_7A52F0(LinearBuffer &buffer);	// 0x7A52F0 (type 3)  // NAME 1 [buffer]: the packet's data
 };
 
@@ -399,8 +399,8 @@ bool SimplePositionalUpdatePacketClass::Process_Packet(void *instance)
 }
 
 
-
-// NOT EXACT: register (the clock drift is the client's through Lag_Add; left: the client loads object->Unknown98 into ebp before the three state calls (0x7343CA, 0x734458, 0x7344DB), ours into ecx; cast locals there change the Is_Valid chain's inline budget; attempts.py show 0x734130)
+static inline PositionalStateClass *Positional_State(PositionalStateClass *state) { return(state); }	// NAME 1: neutral (D10): a codeless identity layer (0x5EB2F0's form) on 0x734130's first two state reads
+// 0x734130 exact: locals for the leaf calls' state (ebp), one return after the avatar chain, the null object returning early (its jump shares the avatar return copy) and two Positional_State layers (the Is_Valid chain's cut set)
 // 0x734130
 bool AdvancedPositionalUpdatePacketClass::Process_Packet(void *instance)
 {
@@ -414,30 +414,30 @@ bool AdvancedPositionalUpdatePacketClass::Process_Packet(void *instance)
 		sclient->Unknown_728180();
 	}
 	ClientObjectClass *object = sclient->Find_Object(GameID);
-	if (object) { unsigned id = sclient->AvatarID;
+	if (!object) return(true); { unsigned id = sclient->AvatarID;
 		if (GameID == id) {
 			static int requests;	// 0xBE7D6C  // NAME 1: what it counts
 			if (++requests > 32) {
 				sclient->Send_Packet(&RequestTimePacketClass());
 				requests = 0;
 			}
-			if (object->PositionalState && object->PositionalState->Get_Type() == 4) {
-				((Unknown717010Class *)object->PositionalState)->Unknown_717290(this, sclient->Unknown10BC); return(true);
-			} else if (object->PositionalState && object->PositionalState->Unknown_2C()) {
+			if (object->PositionalState && Positional_State(object->PositionalState)->Get_Type() == 4) {
+				Unknown717010Class *motion = (Unknown717010Class *)object->PositionalState; motion->Unknown_717290(this, sclient->Unknown10BC);
+			} else if (object->PositionalState && Positional_State(object->PositionalState)->Unknown_2C()) {
 				PositionalStateClass *state = object->PositionalState->Unknown_28();
 				if (state && state->Get_Type() == 4) {
-					((Unknown717010Class *)state)->Unknown_717290(this, sclient->Unknown10BC); return(true);
+					((Unknown717010Class *)state)->Unknown_717290(this, sclient->Unknown10BC);
 				} else {
 					delete state;
-					object->PositionalState->Unknown_24(new Unknown717010Class(sclient->Unknown10BC, this)); return(true);
+					object->PositionalState->Unknown_24(new Unknown717010Class(sclient->Unknown10BC, this));
 				}
 			} else {
 				delete object->PositionalState;
-				object->PositionalState = new Unknown717010Class(sclient->Unknown10BC, this); return(true);
-			}
+				object->PositionalState = new Unknown717010Class(sclient->Unknown10BC, this);
+			} return(true);
 		} else {
 			if (object->PositionalState && object->PositionalState->Get_Type() == 8) {
-				((ShipPositionalStateClass *)object->PositionalState)->Unknown_716140(sclient->Unknown10BC, this);
+				ShipPositionalStateClass *ship = (ShipPositionalStateClass *)object->PositionalState; ship->Unknown_716140(sclient->Unknown10BC, this);
 			} else if (object->PositionalState && object->PositionalState->Unknown_2C()) {
 				PositionalStateClass *state = object->PositionalState->Unknown_28();
 				if (state && state->Get_Type() == 8) {
@@ -643,7 +643,7 @@ bool PointEffectPacketClass::Process_Packet(void *instance)
 	FAIL_IF(!effect) return(true);
 	UnaryEffectClass *target = effect->Unknown_10();
 	if (target) {
-		target->Unknown_2C(Matrix3D(Location));
+		target->Set_Transform(Matrix3D(Location));
 	} else {
 
 		Message_Error("A/V Effects", "", __FILE__, __LINE__, "A non-unary effect descriptor %d was given for an effect on a point", EffectDescID);
@@ -836,7 +836,7 @@ bool DecalPacketClass::Process_Packet(void *instance)
 	SpaceClientClass *sclient = (SpaceClientClass *)instance;
 	ClientObjectClass *object = sclient->Find_Object(GameID);
 	if (object) {
-		RenderObjClass *model = object->Unknown_6F3BC0();
+		RenderObjClass *model = object->Get_Render_Object();
 		if (model) {
 			Unknown_80E8C0(model, Decals, sclient->Unknown1334);
 			model->Release_Ref();
@@ -853,7 +853,7 @@ bool ColorizationPacketClass::Process_Packet(void *instance)
 	ClientObjectClass *object = sclient->Find_Object(GameID);
 	if (object) {
 		Unknown_Set_Colorization(object, Regions);
-		RenderObjClass *model = object->Unknown_6F3BC0();
+		RenderObjClass *model = object->Get_Render_Object();
 		if (model) {
 			Unknown_80EFF0(model, Regions, sclient->EnvironmentMapManager);
 			model->Release_Ref();
@@ -1063,7 +1063,7 @@ bool NameDecalPacketClass::Process_Packet(void *instance)
 	ClientObjectClass *object = sclient->Find_Object(GameID);
 	if (object) {
 		object->Set_Decal_Name(Name);
-		RenderObjClass *model = object->Unknown_6F3BC0();
+		RenderObjClass *model = object->Get_Render_Object();
 		if (model) {
 			Unknown_80FF20(model, Name, &ColorRGB.X);
 			model->Release_Ref();
@@ -1247,7 +1247,7 @@ bool ChangeBaseAssetPacketClass::Process_Packet(void *instance)
 	ClientObjectClass *object = sclient->Find_Object(GameID);
 	if (object) {
 		RenderObjClass *robj = ClientObjectClass::Unknown_6F5140(BaseAsset, sclient, Scale, &HSVShift.X);
-		object->Unknown_6F33F0(robj, BaseAsset, Scale);
+		object->Set_Render_Object(robj, BaseAsset, Scale);
 		robj->Release_Ref();
 		if (object->Unknown_6F5A40() && sclient->Unknown_744B60()) {
 			sclient->Unknown_74D950();
@@ -1607,7 +1607,7 @@ bool TalkTreePacketClass::Process_Packet(void *instance)
 	WWPROFILE("TalkTreePacketClass::Process_Packet(void * instance)");
 	SpaceClientClass *sclient = (SpaceClientClass *)((ClientClass *)instance)->As_Space_Client();
 	if (sclient->Unknown1298) {
-		sclient->Unknown1298->Unknown_90(this);
+		sclient->Unknown1298->Process_Packet(this);
 	}
 	return(true);
 }
@@ -1852,8 +1852,8 @@ bool GadgetPacketClass::Process_Packet(void *instance)
 	RenderObjGadgetClass *iface = gadget->As_RObjGadget();
 	if ((Function & 1) && iface) iface->Unknown_8C(true);
 	if ((Function & 2) && iface) iface->Unknown_8C(false);
-	if (Function & 4) gadget->Unknown_40(true);
-	if (Function & 8) gadget->Unknown_40(false);
+	if (Function & 4) gadget->Enable(true);
+	if (Function & 8) gadget->Enable(false);
 	if ((Function & 0x10) && sclient->CurrentView) gadget->Unknown_6603A0(1, sclient->CurrentView->Unknown_1C());
 	if ((Function & 0x20) && sclient->CurrentView) gadget->Unknown_6607D0();
 	return(true);
@@ -2174,7 +2174,7 @@ bool TradePacketClass::Process_Packet(void *instance)
 	}
 	if (!trade) return(true); {
 		switch ((unsigned char)Type) {
-			case 0: { int partner = PartnerID; client->Unknown1134 = partner; } trade->Unknown_58(); if (starbase) starbase->Unknown_640110(8); break;
+			case 0: { int partner = PartnerID; client->Unknown1134 = partner; } trade->Activate(); if (starbase) starbase->Unknown_640110(8); break;
 			case 1: trade->Unknown_5C(); client->Unknown1134 = 0; if (starbase) starbase->Unknown_640110(0); break;
 			case 2: trade->Unknown_5E3130(); client->Unknown1134 = 0; if (starbase) starbase->Unknown_640110(0); break;
 			case 3: trade->Unknown_5E2F70(true); break;
@@ -2359,22 +2359,22 @@ bool GalaxyMapPacketClass::Process_Packet(void *instance)
 	LinearBuffer buffer(Data, Size, 0x400, false);
 	switch (Type) {
 		case 2:
-			map->Unknown_7A5260(buffer);
+			map->Remove_Data(buffer);
 			break;
 		case 4:
 			map->Unknown_7A4C50(sclient, buffer);
 			break;
 		case 5:
-			map->Unknown_7A4FC0(buffer);
+			map->Add_System(buffer);
 			break;
 		case 6:
 		case 7:
 		case 8:
 		case 11:
-			map->Unknown_7A50A0(buffer);
+			map->Add_Sector(buffer);
 			break;
 		case 9:
-			map->Unknown_7A5180(buffer);
+			map->Add_Gate(buffer);
 			break;
 		case 3:
 			map->Unknown_7A52F0(buffer);

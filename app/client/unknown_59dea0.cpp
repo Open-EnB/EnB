@@ -39,12 +39,12 @@ void Unknown59DEA0Class::Unknown_54()
 				Unknown64.Unknown_6870E0(Buttons[i], i + 1, View, 1, 0);
 			}
 		}
-		Unknown_10();
+		Initialize();
 	}
 }
 
 // @0x59E110
-bool Unknown59DEA0Class::Unknown_68(int key)
+bool Unknown59DEA0Class::Process_Input(int key)
 {
 	switch (key) {
 		case 1:

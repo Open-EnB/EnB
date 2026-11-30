@@ -64,7 +64,7 @@ public:
 	void Unknown_5859A0();								// 0x5859A0 (0x556290, once the gadget is in)
 	void Show(bool on)		// NAME 1: neutral (D10): inline (0x556630)
 	{
-		Gadget->Unknown_40(on);
+		Gadget->Enable(on);
 		Gadget->Unknown_8C(!on);
 		Pull->Set_Hidden(!on);
 	}
@@ -164,7 +164,7 @@ public:
 	void Unknown_67C270(const Vector2 *offsets, int size, int which);	// 0x67C270 (charview.h's: the offsets in)
 	void Unknown_67C310(const Vector2 *in, int index);	// 0x67C310
 	void Unknown_67C380(const Vector3 *in, int index);	// 0x67C380
-	void Unknown_5594B0(AvatarDescriptionClass desc);			// 0x5594B0 (out of line in this file: +0x88 = desc; ui_avsel.cpp's too)  // NAME 1 [desc]: neutral
+	void Set_Avatar_Description(AvatarDescriptionClass desc);			// 0x5594B0 (out of line in this file: +0x88 = desc; ui_avsel.cpp's too)  // NAME 1 [desc]: neutral  // NAME 5: thunk order probable, binary.md 5.11
 	void Unknown_67C7B0();								// 0x67C7B0
 	void Unknown_67C920(std::string name);				// 0x67C920
 	char Unknown00[0x14];								// +0x00
@@ -364,7 +364,7 @@ public:
 	AvatarCreationInterface(UIViewClass *view, LayerClass *layer, bool keep);	// 0x553AF0 (charview.cpp's 0x679160, mode 4: keep 0)  // NAME 1 [view, layer, keep]: neutral
 	virtual ~AvatarCreationInterface();					// 0x554B50 (0x554B20 the deleting one)
 	virtual void Unknown_60();							// +0x60 0x554D60 (every frame)
-	virtual bool Unknown_68(int key);					// +0x68 0x554E80 (the events: the gadgets' ids)  // NAME 1 [key]: InterfaceClass's
+	virtual bool Process_Input(int key);					// +0x68 0x554E80 (the events: the gadgets' ids)  // NAME 1 [key]: InterfaceClass's  // NAME 3: override of the NAME 5 virtual
 	void Unknown_557290();								// 0x557290 (id 4)
 	void Unknown_557950(int a, bool b, bool c);			// 0x557950 (the constructor: 2, 1, 0 then 0 .. 6, 1, 0)  // NAME 1 [a, b, c]: neutral
 	void Unknown_5582A0();								// 0x5582A0 (id 1)
@@ -602,7 +602,7 @@ AvatarCreationInterface::AvatarCreationInterface(UIViewClass *view, LayerClass *
 		Unknown094->Unknown_84(Create_Peek(Unknown08C->Peek_Unknown194()));
 	Unknown_556630(0, true);
 	if (Unknown094) {
-		Unknown094->Unknown_40(true);
+		Unknown094->Enable(true);
 	}
 	Unknown_55AFD0();
 	Unknown_556B20(0);
@@ -655,11 +655,11 @@ void AvatarCreationInterface::Unknown_60()
 	if (Unknown08C->Unknown034->Unknown7C && !Unknown1C5) {
 		Unknown1C5 = true;
 		Unknown_556630(0, false);
-		if (Unknown094) Unknown094->Unknown_40(false);
+		if (Unknown094) Unknown094->Enable(false);
 	} else if (!Unknown08C->Unknown034->Unknown7C && Unknown1C5) {
 		Unknown1C5 = false;
 		Unknown_556630(0, true);
-		if (Unknown094) Unknown094->Unknown_40(true);
+		if (Unknown094) Unknown094->Enable(true);
 	}
 	if (Unknown088 == 2) {
 		Unknown_55A1F0(0);
@@ -681,7 +681,7 @@ void AvatarCreationInterface::Unknown_60()
 // helper's model ~RefCountPtr out of line at both palette cases as the client's 0x4740B0 (its palette's stays
 // inline). attempts.py show 0x554E80
 // 0x554E80
-bool AvatarCreationInterface::Unknown_68(int key)
+bool AvatarCreationInterface::Process_Input(int key)
 {
 	if (Unknown1C4 || Unknown1C5 || Unknown1C6 || Unknown1C7 || Unknown1C8 || Unknown1C9) {
 		return(false);
@@ -911,17 +911,17 @@ void AvatarCreationInterface::Unknown_556630(int tab, bool on)
 	switch (tab) {
 		case 0:
 			if (Unknown180) {
-				Unknown180->Gadget->Unknown_40(false);
+				Unknown180->Gadget->Enable(false);
 				Unknown180->Gadget->Unknown_8C(true);
 				Unknown180->Pull->Set_Hidden(true);
 			}
 			if (Unknown160) {
-				Unknown160->Gadget->Unknown_40(false);
+				Unknown160->Gadget->Enable(false);
 				Unknown160->Gadget->Unknown_8C(true);
 				Unknown160->Pull->Set_Hidden(true);
 			}
 			if (Unknown16C) {
-				Unknown16C->Gadget->Unknown_40(false);
+				Unknown16C->Gadget->Enable(false);
 				Unknown16C->Gadget->Unknown_8C(true);
 				Unknown16C->Pull->Set_Hidden(true);
 			}
@@ -929,7 +929,7 @@ void AvatarCreationInterface::Unknown_556630(int tab, bool on)
 		case 1:
 			{
 				for (i = 16; i < 35; i++) {
-					Unknown0D8[i - 16]->Unknown_40(on);
+					Unknown0D8[i - 16]->Enable(on);
 					Unknown0D8[i - 16]->Unknown_8C(!on);
 					if (UIAvatrParts[i].Text) {
 						FontSys *text = Unknown_BE67C4->Get_Style(UIAvatrParts[i].Text, model.Peek());
@@ -937,20 +937,20 @@ void AvatarCreationInterface::Unknown_556630(int tab, bool on)
 					}
 				}
 				if (Unknown180) {
-					Unknown180->Gadget->Unknown_40(on);
+					Unknown180->Gadget->Enable(on);
 					Unknown180->Gadget->Unknown_8C(!on);
 					Unknown180->Pull->Set_Hidden(!on);
 				}
 				if (Unknown160) {
-					Unknown160->Gadget->Unknown_40(false);
+					Unknown160->Gadget->Enable(false);
 					Unknown160->Gadget->Unknown_8C(true);
 					Unknown160->Pull->Set_Hidden(true);
 				}
 				RefCountPtr<AvatarClass> desc = Create_Peek(Unknown08C->Peek_Unknown194());
 				if (desc->Desc.Gender == 1) {
-					Unknown0D8[2]->Unknown_40(false);
+					Unknown0D8[2]->Enable(false);
 					Unknown0D8[2]->Unknown_8C(true);
-					Unknown0D8[3]->Unknown_40(false);
+					Unknown0D8[3]->Enable(false);
 					Unknown0D8[3]->Unknown_8C(true);
 					FontSys *text = Unknown_BE67C4->Get_Style("beard_fe_avatar00", model.Peek());
 					if (text) text->Set_Hidden(true);
@@ -959,7 +959,7 @@ void AvatarCreationInterface::Unknown_556630(int tab, bool on)
 			break;
 		case 2:
 			for (i = 35; i < 50; i++) {
-				Unknown124[i - 35]->Unknown_40(on);
+				Unknown124[i - 35]->Enable(on);
 				Unknown124[i - 35]->Unknown_8C(!on);
 				if (UIAvatrParts[i].Text) {
 					FontSys *text = Unknown_BE67C4->Get_Style(UIAvatrParts[i].Text, model.Peek());
@@ -967,17 +967,17 @@ void AvatarCreationInterface::Unknown_556630(int tab, bool on)
 				}
 			}
 			if (Unknown180) {
-				Unknown180->Gadget->Unknown_40(on);
+				Unknown180->Gadget->Enable(on);
 				Unknown180->Gadget->Unknown_8C(!on);
 				Unknown180->Pull->Set_Hidden(!on);
 			}
 			if (Unknown160) {
-				Unknown160->Gadget->Unknown_40(on);
+				Unknown160->Gadget->Enable(on);
 				Unknown160->Gadget->Unknown_8C(!on);
 				Unknown160->Pull->Set_Hidden(!on);
 			}
 			if (Unknown16C) {
-				Unknown16C->Gadget->Unknown_40(false);
+				Unknown16C->Gadget->Enable(false);
 				Unknown16C->Gadget->Unknown_8C(true);
 				Unknown16C->Pull->Set_Hidden(true);
 			}
@@ -1050,11 +1050,11 @@ void AvatarCreationInterface::Unknown_5571D0()
 	if (Unknown08C->Unknown034->Unknown7C && !Unknown1C5) {
 		Unknown1C5 = true;
 		Unknown_556630(0, false);
-		if (Unknown094) Unknown094->Unknown_40(false);
+		if (Unknown094) Unknown094->Enable(false);
 	} else if (!Unknown08C->Unknown034->Unknown7C && Unknown1C5) {
 		Unknown1C5 = false;
 		Unknown_556630(0, true);
-		if (Unknown094) Unknown094->Unknown_40(true);
+		if (Unknown094) Unknown094->Enable(true);
 	}
 }
 
@@ -1095,14 +1095,14 @@ void AvatarCreationInterface::Unknown_558170()
 void AvatarCreationInterface::Unknown_5598A0()
 {
 	Unknown_556630(0, true);
-	if (Unknown094) Unknown094->Unknown_40(true);
+	if (Unknown094) Unknown094->Enable(true);
 }
 
 // 0x5598D0
 void AvatarCreationInterface::Unknown_5598D0()
 {
 	Unknown_556630(0, false);
-	if (Unknown094) Unknown094->Unknown_40(false);
+	if (Unknown094) Unknown094->Enable(false);
 }
 
 // The avatar's Desc through avatar.h's Get_Desc, out of line in the client (0x559490, emitted here)
@@ -1110,7 +1110,7 @@ void AvatarCreationInterface::Unknown_5598D0()
 void AvatarCreationInterface::Unknown_559350()
 {
 	RefCountPtr<AvatarClass> desc = Create_Peek(Unknown08C->Peek_Unknown194());
-	Unknown08C->Unknown_5594B0(*desc->Get_Desc());
+	Unknown08C->Set_Avatar_Description(*desc->Get_Desc());
 	Unknown08C->Unknown_67C270(Unknown184, 7, desc->Desc.Gender);
 	Unknown08C->Unknown_67C310(&Unknown164, desc->Desc.Gender);
 	Unknown08C->Unknown_67C380(&Unknown170, desc->Desc.Gender);
@@ -1118,7 +1118,7 @@ void AvatarCreationInterface::Unknown_559350()
 
 // From the client's 0x5594B0 (AvatarDescriptionClass's assignment)
 // 0x5594B0
-void CharacterViewClass::Unknown_5594B0(AvatarDescriptionClass desc)
+void CharacterViewClass::Set_Avatar_Description(AvatarDescriptionClass desc)
 {
 	Unknown088 = desc;
 }
@@ -1258,7 +1258,7 @@ void AvatarCreationInterface::Unknown_55B2D0()
 	desc.Get_Facial_Feature(movable, scale);
 	Unknown17C = (float)scale;
 	if (Unknown088 == 1) {
-		Unknown16C->Gadget->Unknown_40(movable);
+		Unknown16C->Gadget->Enable(movable);
 		Unknown16C->Gadget->Unknown_8C(!movable);
 		Unknown16C->Pull->Set_Hidden(!movable);
 		if (!movable) {
@@ -1269,9 +1269,9 @@ void AvatarCreationInterface::Unknown_55B2D0()
 		if (!(Unknown17C > 1.0f)) {
 			zoom = false;
 		}
-		Unknown0D8[17]->Unknown_40(zoom);
+		Unknown0D8[17]->Enable(zoom);
 		Unknown0D8[17]->Unknown_8C(!zoom);
-		Unknown0D8[18]->Unknown_40(zoom);
+		Unknown0D8[18]->Enable(zoom);
 		Unknown0D8[18]->Unknown_8C(!zoom);
 		if (!zoom) {
 			Unknown170.Z = 1.0f;
@@ -1289,15 +1289,15 @@ void AvatarCreationInterface::Unknown_55B540(int zoom)
 	if (zoom == 1) {
 		Unknown170.Z = WWMath::Max(Unknown170.Z - step, 0.5f);
 		if (Unknown170.Z == 0.5f) {
-			Unknown0D8[17]->Unknown_40(false);
+			Unknown0D8[17]->Enable(false);
 		}
-		Unknown0D8[18]->Unknown_40(true);
+		Unknown0D8[18]->Enable(true);
 	} else if (zoom == 2) {
 		Unknown170.Z = WWMath::Min(step + Unknown170.Z, Unknown17C);
 		if (Unknown170.Z == Unknown17C) {
-			Unknown0D8[18]->Unknown_40(false);
+			Unknown0D8[18]->Enable(false);
 		}
-		Unknown0D8[17]->Unknown_40(true);
+		Unknown0D8[17]->Enable(true);
 	}
 	Unknown_55A550(1, 0, 0, 0);
 }
@@ -1484,7 +1484,7 @@ void AvatarCreationInterface::Unknown_55A960()
 	}
 	if ((((Unknown_671300Class *)Unknown180->Gadget)->Unknown64 || ((Unknown_671300Class *)Unknown180->Gadget)->Unknown65) && Unknown180->Unknown08) {
 		AABoxClass box;
-		Unknown180->Gadget->Unknown_64(box);
+		Unknown180->Gadget->Get_Bounding_Box(box);
 		float x;
 		float y;
 		Unknown_42ECF0(&x, &y);
@@ -1769,7 +1769,7 @@ void AvatarCreationInterface::Unknown_55A1F0(int arg)
 	Unknown_671300Class *gadget = (Unknown_671300Class *)pull->Gadget;
 	if ((gadget->Unknown64 || gadget->Unknown65) && pull->Unknown08) {
 		AABoxClass box;
-		gadget->Unknown_64(box);
+		gadget->Get_Bounding_Box(box);
 		float x;
 		float y; float top, left, width, height;
 		Unknown_42ECF0(&x, &y);
@@ -1807,7 +1807,7 @@ void AvatarCreationInterface::Unknown_55A1F0(int arg)
 void AvatarCreationInterface::Unknown_55AE50()
 {
 	AABoxClass box;
-	Unknown180->Gadget->Unknown_64(box);
+	Unknown180->Gadget->Get_Bounding_Box(box);
 	float top = box.Center.Y - box.Extent.Y; float left = box.Center.X - box.Extent.X;
 	float width = box.Extent.X * 2.0f; float height = box.Extent.Y * 2.0f;
 	RenderObjClass *model = Unknown08C->Unknown1B8; int bone = model->Get_Sub_Object_Bone_Index(Unknown180->Pull);
@@ -1845,7 +1845,7 @@ void AvatarCreationInterface::Unknown_55A550(int a, bool random, float c, float 
 		point.Y = WWMath::Max(point.Y + d, 0.0f);
 	}
 	AABoxClass box;
-	pull->Gadget->Unknown_64(box);
+	pull->Gadget->Get_Bounding_Box(box);
 	float top, left, width, height;
 	if (random) {
 		point.X = Unknown_BDBB84(0, 100) * 0.01f;

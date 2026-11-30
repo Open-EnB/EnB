@@ -34,7 +34,7 @@ LandCameraControllerClass::~LandCameraControllerClass()
 }
 
 // @0x793A90
-void LandCameraControllerClass::Unknown_04()
+void LandCameraControllerClass::Start()
 {
 	Unknown_793CE0();
 	Unknown10 = Client->Unknown10BC;
@@ -90,7 +90,7 @@ void LandCameraControllerClass::Unknown_08(Vector3 *pos, Quaternion *rot, int *m
 }
 
 // @0x793C40
-void LandCameraControllerClass::Unknown_0C()
+void LandCameraControllerClass::Stop()
 {
 	Unknown0C->Unknown_0C();
 	ClientObjectClass *ship = Client->Get_Avatar();
@@ -109,10 +109,10 @@ void LandCameraControllerClass::Unknown_0C()
 }
 
 // @0x793CE0
-// NOT EXACT: registers only (432/432 rows, the client's stack slots; D5 2026-11-24: every call, member offset and constant audited against the client's bytes)
+// NOT EXACT: registers only (432/432 rows, the client's stack slots, residue 19; the target's id in an int local as 0x797770 fixes both early exits' vtable registers; D5 2026-11-24: every call, member offset and constant audited against the client's bytes)
 void LandCameraControllerClass::Unknown_793CE0()
 {
-	ClientObjectClass *target = Client->Find_Object(Client->Unknown13B8);
+	int id = Client->Unknown13B8; ClientObjectClass *target = Client->Find_Object(id);
 	FAIL_IF(!target) {
 		return;
 	}
@@ -123,7 +123,7 @@ void LandCameraControllerClass::Unknown_793CE0()
 	Matrix3D tm;
 	Vector3 target_pos = target->Unknown_24();
 	Vector3 ship_pos = ship->Unknown_24();
-	float radius = target->Unknown_30();
+	float radius = target->Get_Radius();
 	Vector3 dir = ship_pos - target_pos;
 	dir.Normalize();
 	Vector3 side; Vector3::Cross_Product(Vector3(0.0f, 0.0f, 1.0f), dir, &side);

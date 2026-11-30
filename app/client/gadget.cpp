@@ -161,7 +161,7 @@ void GadgetClass::Destroy(GadgetClass *del_me)
 {
 	FAIL_IF(!del_me) return;
 	Get_Signal_Map().emit(del_me, DestroyGadgetEvent());
-	del_me->Unknown_40(false);
+	del_me->Enable(false);
 	del_me->Destroyed = true;
 	del_me->Unknown_04();
 	delete del_me;
@@ -421,7 +421,7 @@ GadgetClass *GadgetClass::Unknown_65F5F0(GadgetListManagerClass *manager, bool a
 	return(manager->Unknown_661AA0(a, b));
 }
 
-void GadgetClass::Unknown_40(bool on)
+void GadgetClass::Enable(bool on)
 {
 	Unknown2C_05 = on;
 	if (!on) {
@@ -509,7 +509,7 @@ KernelEventClass GadgetClass::Process_Input(GadgetListManagerClass *manager)
 	}
 	if (sticky && *sticky) {
 		held = *sticky;
-		(*sticky)->Unknown_30(x, y);
+		(*sticky)->Is_Over(x, y);
 		(*sticky)->Unknown_34(&event, x, y, mask);
 		if (*sticky) {
 			handled = *sticky;
@@ -532,7 +532,7 @@ KernelEventClass GadgetClass::Process_Input(GadgetListManagerClass *manager)
 		if (gadget == held) {
 			continue;
 		}
-		if (gadget->Unknown_30(x, y)) {
+		if (gadget->Is_Over(x, y)) {
 			_under.push_back(gadget);
 			gadget->Unknown2C_02 = true;
 			if (!over) {
@@ -807,7 +807,7 @@ void GadgetClass::Unknown_6C()
 	}
 }
 
-void GadgetClass::Unknown_70()
+void GadgetClass::Delete()
 {
 	if (Unknown_BE5F24) {
 		Unknown_BE5F24->Unknown_6C();
@@ -817,7 +817,7 @@ void GadgetClass::Unknown_70()
 	}
 }
 
-void GadgetClass::Unknown_64(AABoxClass &box)
+void GadgetClass::Get_Bounding_Box(AABoxClass &box) const
 {
 	box.Center.X = 0; box.Center.Y = 0; box.Center.Z = 0; box.Extent.X = 0; box.Extent.Y = 0; box.Extent.Z = 0;
 }
@@ -1090,7 +1090,7 @@ RectangleGadgetClass::RectangleGadgetClass(int a, int b, int c, int d, int e) :
 }
 
 // 0x660DD0
-bool RectangleGadgetClass::Unknown_30(float x, float y)
+bool RectangleGadgetClass::Is_Over(float x, float y)
 {
 	float left = X;
 	float top = Y;
@@ -1098,7 +1098,7 @@ bool RectangleGadgetClass::Unknown_30(float x, float y)
 }
 
 // 0x660E40
-void RectangleGadgetClass::Unknown_64(AABoxClass &box)
+void RectangleGadgetClass::Get_Bounding_Box(AABoxClass &box) const
 {
 	box.Center.X = Width * 0.5f + X;
 	box.Center.Y = Height * 0.5f + Y;

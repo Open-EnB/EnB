@@ -1,0 +1,15 @@
+HYPOTHESIS = 'on m6 (res 4): more dead expressions at the end (local and member sums) that keep m6s inline decisions but change VC6s tracking of acceleration at the not-found joins (no threading, the clients reload)'
+FILE = 'app/client/postate.cpp'
+SYMBOL = 'Unknown717010Class::Unknown_717430'
+ADDRESS = 0x717430
+
+R = ' aux_data->Children.size();'
+MAXS_OLD = '\t\t\t\tAuxDataName name("MaxSpeed");\n\t\t\t\tDeltaTemplateClass<float> *t = Unknown_Find_Set_Field<DeltaTemplateClass<float> >(aux_data, name);'
+M6 = (MAXS_OLD, MAXS_OLD + R * 6)
+END_OLD = '\tUnknown20 = true;\n\tMovementID += count;\n}'
+
+FORMS = {}
+for n in (1, 2, 4, 6, 8):
+    FORMS['lsum%d' % n] = [M6, (END_OLD, '\tUnknown20 = true;\n\tMovementID += count;' + ' (void)(count + 1);' * n + '\n}')]
+    FORMS['msum%d' % n] = [M6, (END_OLD, '\tUnknown20 = true;\n\tMovementID += count;' + ' (void)(MovementID + 1);' * n + '\n}')]
+    FORMS['asum%d' % n] = [M6, (END_OLD, '\tUnknown20 = true;\n\tMovementID += count;' + ' (void)(acceleration + 1);' * n + '\n}')]

@@ -56,7 +56,7 @@ SelectGadgetClass::SelectGadgetClass(UIViewClass *view, int max) :
 
 SelectGadgetClass::~SelectGadgetClass()
 {
-	Unknown_40(false);
+	Enable(false);
 	delete Edit;
 	Edit = NULL;
 	REF_PTR_RELEASE(Bar);
@@ -71,7 +71,7 @@ SelectGadgetClass::~SelectGadgetClass()
 }
 
 
-bool SelectGadgetClass::Unknown_30(float x, float y)
+bool SelectGadgetClass::Is_Over(float x, float y)
 {
 	return(Unknown2C_05 && !Finished);
 }
@@ -138,7 +138,7 @@ bool SelectGadgetClass::Unknown_2C(KernelEventClass *event, float x, float y, un
 	GadgetClass::Unknown_2C(event, x, y, mask);
 	if (Armed) {
 		if (Finished) {
-			Unknown_40(false);
+			Enable(false);
 		}
 	} else {
 		float width;
@@ -337,7 +337,7 @@ bool SelectGadgetClass::Unknown_2C(KernelEventClass *event, float x, float y, un
 
 
 
-void SelectGadgetClass::Unknown_40(bool on)
+void SelectGadgetClass::Enable(bool on)
 {
 	if (on) {
 		Finished = false;
@@ -433,7 +433,7 @@ void SelectGadgetClass::Unknown_40(bool on)
 			Text->Remove();
 		}
 	}
-	GadgetClass::Unknown_40(on);
+	GadgetClass::Enable(on);
 }
 
 /*

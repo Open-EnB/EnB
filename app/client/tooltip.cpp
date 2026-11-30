@@ -371,7 +371,7 @@ void ToolTipClass::Unknown_6ABE90()
 	}
 	if (Window->Peek_Scene() == NULL) {
 		AABoxClass box;
-		CurGadget->Unknown_64(box);
+		CurGadget->Get_Bounding_Box(box);
 		Vector2 size = Window->Get_Min_Size();
 		Window->Layout_Size(size);
 		Vector2 center(box.Center.X, size.Y * 0.5f + box.Center.Y + box.Extent.Y);

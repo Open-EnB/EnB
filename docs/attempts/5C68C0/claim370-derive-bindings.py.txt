@@ -1,0 +1,32 @@
+"""Derive helper bindings from the independently exact existing same-class method."""
+from pathlib import Path
+import argparse,hashlib,json,struct,sys
+R=Path('/home/dev/Projects/EnB');sys.path.insert(0,str(R/'tools/re'))
+from objmatch import CoffObject
+from clientimage import ClientImage
+p=argparse.ArgumentParser();p.add_argument('object');p.add_argument('--matches',required=True);p.add_argument('--out',required=True);p.add_argument('--map-out',required=True);a=p.parse_args()
+obj=CoffObject(a.object);rows=json.loads(Path(a.matches).read_text());img=ClientImage('/home/dev/Games/earth-and-beyond/prefix/drive_c/Program Files (x86)/EA GAMES/Earth & Beyond/release/client.exe');thunks=img.incremental_thunks()
+row=next(r for r in rows if r['object']==Path(a.object).name and 'Unknown_5C5DB0@MissionInterface@@' in r['symbol'])
+assert row['status']=='exact' and row['addresses']==['0x5C5DB0'];va=0x5C5DB0
+_,sec,start,end=next(f for f in obj.functions() if f[0]==row['symbol'])
+known={};proof=[]
+for off,width,kind,target,add in obj.reloc_targets(sec,start,obj.pattern(sec,start,end)[2]):
+ name=target['name']
+ if 'Unknown_BE67C4' not in name and 'Get_Style@' not in name:continue
+ assert width==4;addend=struct.unpack('<I',add)[0]
+ if kind==6:value=img.u32(va+off);resolved=value
+ else:
+  assert kind==20
+  value=(va+off+4+struct.unpack('<i',img.data[img.offset(va+off):img.offset(va+off)+4])[0])&0xffffffff
+  resolved=thunks.get(value,value)
+ expected=0xBE67C4 if 'Unknown_BE67C4' in name else 0x6D25D0
+ assert resolved-addend==expected,(name,hex(resolved),addend)
+ known.setdefault(name,[])
+ if f'0x{expected:X}' not in known[name]:known[name].append(f'0x{expected:X}')
+ proof.append(dict(symbol=name,offset=hex(off),kind=kind,addend=addend,linked=hex(value),resolved=hex(resolved)))
+assert any('Unknown_BE67C4' in x for x in known) and any('Get_Style@' in x for x in known)
+receipt=dict(object_sha256=hashlib.sha256(Path(a.object).read_bytes()).hexdigest(),
+ basis='Actual relocation fields in exact same-class0x5C5DB0, including real jump-thunk targets; no assumed alias from symbol spelling.',
+ anchor=row,bindings=proof)
+Path(a.out).write_text(json.dumps(receipt,indent=2)+'\n');Path(a.map_out).write_text(json.dumps(known,indent=2)+'\n')
+print('PASS: exact existing caller binds font manager BE67C4 and Get_Style6D25D0')

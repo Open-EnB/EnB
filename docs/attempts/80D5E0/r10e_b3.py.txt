@@ -1,0 +1,22 @@
+HYPOTHESIS = '0x80D5E0 R10e batch 3: center bound as a const reference to the Get_Translation temporary (one Vector3 local fewer: the W6g class-local count tie-break taken downwards), on nl and bc'
+FILE = 'app/client/ship_pip.cpp'
+SYMBOL = 'ShipPIPClass::Unknown_2C'
+ADDRESS = 0x80D5E0
+Q = '\t\t\tUnknown0E8 = false;\n\t\t\tQuaternion q;\n'
+BACK_OLD = '\t\t\tVector3 back(-center.X, -center.Y, -center.Z);\n\t\t\tUnknown06C.Translate(back);\n\t\t\tUnknown_90();\n\t\t\tUnknown09C'
+BC = '\t\t\tVector3 back(center);\n\t\t\tback = -back;\n\t\t\tUnknown06C.Translate(back);\n\t\t\tUnknown_90();\n\t\t\tUnknown09C'
+NEG = '\t\t\tUnknown06C.Translate(-center);\n\t\t\tUnknown_90();\n\t\t\tUnknown09C'
+NEG3 = '\t\t\tUnknown06C.Translate(Vector3(-center.X, -center.Y, -center.Z));\n\t\t\tUnknown_90();\n\t\t\tUnknown09C'
+C_OLD = ('\t\t\tVector3 center = inverse.Get_Translation();\n\t\t\tUnknown06C.Translate(center);\n'
+         '\t\t\tMatrix3D::Multiply(Unknown06C, Build_Matrix3D(q), &Unknown06C);\n\t\t\tVector3 back(-center.X')
+C_REF = C_OLD.replace('Vector3 center =', 'const Vector3 &center =')
+def F(back=None, cref=True):
+    h = []
+    if cref:
+        h.append((C_OLD, C_REF))
+    if back:
+        h.append((BACK_OLD, back))
+    return h
+FORMS = {
+  'cref': F(), 'bc_cref': F(BC), 'neg_cref': F(NEG), 'neg3_cref': F(NEG3),
+}

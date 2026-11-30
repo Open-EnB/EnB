@@ -67,7 +67,7 @@ RenderStateBoneClass::~RenderStateBoneClass()
 }
 
 // 0x458AE0: the bone path (the old copy is not freed: the client's code)
-void RenderStateBoneClass::Unknown_458AE0(const char *bone_path)
+void RenderStateBoneClass::Set_Bone_Name(const char *bone_path)
 {
 	if (bone_path != NULL && *bone_path != 0) {
 		Unknown44 = nstrdup(bone_path);

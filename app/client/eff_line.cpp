@@ -190,11 +190,11 @@ void LineEffectClass::Unknown_6E5BB0(Vector3 *start, Vector3 *end)
 		Vector3 dir = *end - *start;
 		dir.Normalize();
 		if (StartOffset != 0.0f && SourceObject != NULL) {
-			float offset = SourceObject->Unknown_30() * StartOffset;
+			float offset = SourceObject->Get_Radius() * StartOffset;
 			*start = *start + dir * offset;
 		}
 		if (EndOffset != 0.0f && TargetObject != NULL) {
-			float offset = TargetObject->Unknown_30() * EndOffset;
+			float offset = TargetObject->Get_Radius() * EndOffset;
 			*end = *end - dir * offset;
 		}
 	}

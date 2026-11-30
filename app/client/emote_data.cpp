@@ -16,7 +16,7 @@ static const float WaveTime = 2000.0f;
 static const float LoopTime = 3000.0f;
 static const float RollTime = 2000.0f;
 static const float SpinTime = 1000.0f;
-
+static const float WaveAngle = 0.25f; static const float LoopRadiusScale = 2.0f;	// NAME 1: neutral (D10): client .rdata 0xB075A8 / 0xB075AC, after SpinTime 0xB075A4 (fmul by the named 2.0, not fadd)
 
 
 
@@ -153,26 +153,27 @@ void EmoteDataClass::Unknown_7E6860()
 
 }
 
-// NOT EXACT: frame (the client's frame has 4 more bytes of locals; the cases' x87 code follows from it)
+// NOT EXACT: frame (3 masked rows: the client's frame has 4 more bytes of locals (case 2 packs 5 scalar slots) and x's Normalize consumes 1/len at its Z product; attempts.py show 0x7E70A0)
 Matrix3D EmoteDataClass::Unknown_7E70A0(float t)
 {
 	Matrix3D tm(true);
+	Vector3 pos, x(0.0f, 0.0f, 0.0f), y, z;
+
 	switch (Emote) {
 		case 0:
-			tm.Rotate_X(WWMath::Sin(t * 12.566371f) * 0.25f);
+			tm.Rotate_X(WWMath::Sin(t * 12.566371f) * WaveAngle);
 			break;
 		case 1:
 		{
-			float radius = Peek_Client_Object()->Unknown_30() * 2.0f;
-			float angle = (t - 0.25f) * 6.2831855f;
-			float s = WWMath::Sin(angle);
-			float c = WWMath::Cos(angle);
-			Vector3 pos(c * radius, 0.0f, (s + 1.0f) * radius);
+			float radius = Peek_Client_Object()->Get_Radius() * LoopRadiusScale;
+			float s = WWMath::Sin((t - 0.25f) * 6.2831855f);
+			float c = WWMath::Cos((t - 0.25f) * 6.2831855f);
+
+			pos.Set(c * radius, 0.0f, (s + 1.0f) * radius);
 			float xs = WWMath::Sin(t * 6.2831855f);
-			Vector3 x(WWMath::Cos(t * 6.2831855f), 0.0f, xs);
+			x.Set(WWMath::Cos(t * 6.2831855f), 0.0f, xs);
 			x.Normalize();
-			Vector3 y(0.0f, 1.0f, 0.0f);
-			Vector3 z;
+			y.Set(0.0f, 1.0f, 0.0f);
 			Vector3::Cross_Product(x, y, &z);
 			z.Normalize();
 			tm.Set(x, y, z, pos);
@@ -180,16 +181,15 @@ Matrix3D EmoteDataClass::Unknown_7E70A0(float t)
 		}
 		case 2:
 		{
-			float radius = Peek_Client_Object()->Unknown_30() * 2.0f;
-			float angle = (0.25f - t) * 6.2831855f;
-			float s = WWMath::Sin(angle);
-			float c = WWMath::Cos(angle);
-			Vector3 pos(c * radius, 0.0f, (s - 1.0f) * radius);
+			float radius = Peek_Client_Object()->Get_Radius() * LoopRadiusScale;
+			float s = WWMath::Sin((0.25f - t) * 6.2831855f);
+			float c = WWMath::Cos((0.25f - t) * 6.2831855f);
+
+			pos.Set(c * radius, 0.0f, (s - 1.0f) * radius);
 			float xs = WWMath::Sin(t * -6.2831855f);
-			Vector3 x(WWMath::Cos(t * -6.2831855f), 0.0f, xs);
+			x.Set(WWMath::Cos(t * -6.2831855f), 0.0f, xs);
 			x.Normalize();
-			Vector3 y(0.0f, 1.0f, 0.0f);
-			Vector3 z;
+			y.Set(0.0f, 1.0f, 0.0f);
 			Vector3::Cross_Product(x, y, &z);
 			z.Normalize();
 			tm.Set(x, y, z, pos);
@@ -333,6 +333,11 @@ bool EmoteDataClass::Unknown_7E7A70()
 **	0x7E7AD0, deque's _Buyback 0x7E7B10, _Freefront 0x7E7CD0, _Growmap 0x7E7D70 and its iterator's
 **	constructor 0x7E7E00. 0x7E79D0 is inlined by the destructor, 0x7E6860, 0x7E7620 and 0x7E7700;
 **	0x7E7620 has no caller (0x7E6860 inlines it).
+**	0x7E70A0: case 1 jumps into case 2 at x's Normalize (0x7E7269 jmp 0x7E731E), so the two cases' tails are
+**	one code: VC6 merges tails on symbols (two byte-identical tails on block-scoped vectors stay apart), so
+**	pos / x / y / z are one set of function-scope vectors, set per case. x initialised at its declaration (the
+**	stores are dead and dropped) moves its first definition before case 1, whose Normalize then loads 1/len first
+**	as case 2's does (uninitialised: case 1 loads x.X first and the merge starts one product later).
 **
 **	The asserts' text names co.h's positional state: 'Peek_Client_Object()->PositionalState' and
 **	'Peek_Client_Object()->PositionalState->Get_Type() != PositionalStateClass::CLIENT_SIDE_PROCEDURAL'

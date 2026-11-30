@@ -210,7 +210,7 @@ void UnknownB02C90Class::Unknown_04(int base_asset)
 	char *lasts = NULL;
 	Matrix3D transform(true);
 	if (base_asset != -1) {
-		Buffer.Radius = ((ClientObjectClass *)Unknown04)->Unknown_30();
+		Buffer.Radius = ((ClientObjectClass *)Unknown04)->Get_Radius();
 		char section[256];
 		char entry[256];
 		char value[256];

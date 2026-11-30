@@ -198,7 +198,7 @@ void HeightMapClass::Get_Vertex(unsigned int i, unsigned int j, Vector3 *out)
 	out->Z = Get_Height(i, j);
 }
 
-// NOT EXACT: shape (0x463F00, 27 masked rows: the client pops edi before the last height and doesn't merge case 2's tail into case 3's; attempts.csv)
+// NOT EXACT: order-only (0x463F00, 12 masked rows: the client loads the last height after h00's store and pops edi first; case 2 stores Y first; attempts.csv)
 void HeightMapClass::Get_Downhill(Vector3 *direction, const Vector2 &pos)
 {
 	float fx = pos.X / XSpacing + HalfSize;
@@ -245,8 +245,8 @@ void HeightMapClass::Get_Downhill(Vector3 *direction, const Vector2 &pos)
 			d.Y = -ty;
 			break;
 		case 2:
-			d.X = 1.0f - tx;
 			d.Y = 1.0f - ty;
+			d.X = 1.0f - tx;
 			break;
 		case 3:
 			d.X = -tx;
@@ -259,7 +259,7 @@ void HeightMapClass::Get_Downhill(Vector3 *direction, const Vector2 &pos)
 	*direction = d;
 }
 
-// NOT EXACT: frame (0x464290: 0x34, the client 0x40; it keeps h10 on the FPU, spills h01 and copies one edge component; attempts.csv)
+// NOT EXACT: shape (0x464290: 17 masked rows, frame 0x40 as the client's with the diagonal built in its own vector s; left: the client spills h01 and stores b.Y after s, and builds the else branch's diagonal in memory too; attempts.csv)
 void HeightMapClass::Get_Normal(Vector3 *normal, const Vector2 &pos)
 {
 	float fx = pos.X / XSpacing + HalfSize;
@@ -272,8 +272,10 @@ void HeightMapClass::Get_Normal(Vector3 *normal, const Vector2 &pos)
 	Vector3 n;
 	if (fx - i < fy - j) {
 		float h01 = Get_Height(i, j + 1);
-		Vector3 a(XSpacing, YSpacing, h11 - h00);
-		Vector3 b(0.0f, YSpacing, h01 - h00);
+		Vector3 b;
+		b = Vector3(0.0f, YSpacing, h01 - h00);
+		Vector3 s(XSpacing, YSpacing, h11 - h00);
+		Vector3 a(s.X, s.Y, s.Z);
 		Vector3::Cross_Product(a, b, &n);
 		n.Normalize();
 	} else {
@@ -383,7 +385,7 @@ bool HeightMapClass::Cast_AABox(AABoxCollisionTestClass &boxtest)
 	return hit;
 }
 
-// NOT EXACT: frame (0xAC, the client 0xB0: it keeps tmax_y and the Min on the x87 (ours in memory); 73 masked rows; attempts.csv 0x4647C0)
+// NOT EXACT: frame (0xAC, the client 0xB0: it keeps tmax_y and the Min on the x87 (ours in memory); 66 masked rows; attempts.csv 0x4647C0)
 bool HeightMapClass::Cast_Ray(RayCollisionTestClass &raytest)
 {
 	bool hit = false;
@@ -471,16 +473,16 @@ bool HeightMapClass::Cast_Ray(RayCollisionTestClass &raytest)
 		}
 		float err_x;
 		if (x0 < x1) {
-			err_x = (float)(ceil(x0) - x0);
+			err_x = WWMath::Ceil(x0) - x0;
 		} else {
-			err_x = (float)(x0 - floor(x0));
+			err_x = x0 - WWMath::Floor(x0);
 		}
 		err_x *= dist_y;
 		float err_y;
 		if (y0 < y1) {
-			err_y = (float)(ceil(y0) - y0);
+			err_y = WWMath::Ceil(y0) - y0;
 		} else {
-			err_y = (float)(y0 - floor(y0));
+			err_y = y0 - WWMath::Floor(y0);
 		}
 		err_y *= dist_x;
 		int i = WWMath::Float_To_Long(floor(x0));

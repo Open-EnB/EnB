@@ -1,0 +1,103 @@
+HYPOTHESIS = ("0x6DFA50 R10b round (Opus high): the client keeps end.X on the x87 stack and spills only end.Y (into from's dead slot): "
+              "an end whose Y is a scalar VC6 cannot sink into dy: a float array end, scalars copied out of a Vector2, y1 reused later "
+              "(multi-definition), y1 address-taken by an unreachable by-reference call (night lever 4), y1 computed before x1 with x1 "
+              "initialised at the declaration (night lever 3)")
+FILE = 'app/client/line2d.cpp'
+SYMBOL = 'Line2DClass::Set'
+ADDRESS = 0x6DFA50
+
+E = '\tVector2 end(to.X * 2 - 1, 1 - to.Y * 2);\n'
+DXDY = '''	float dx = end.X - start.X;
+	float adx = (float)fabs(dx);
+	float dy = end.Y - start.Y;
+	float ady = (float)fabs(dy);
+'''
+SC_DXDY = '''	float dx = x1 - start.X;
+	float adx = (float)fabs(dx);
+	float dy = y1 - start.Y;
+	float ady = (float)fabs(dy);
+'''
+TAIL = '\tSet_Transform(tm);\n\tSet_Dirty();\n}\n'
+
+FORMS = {
+	'arr': [(E, '\tfloat end[2] = { to.X * 2 - 1, 1 - to.Y * 2 };\n'),
+	        (DXDY, DXDY.replace('end.X', 'end[0]').replace('end.Y', 'end[1]'))],
+	'copyout': [(E, E + '\tfloat x1 = end.X, y1 = end.Y;\n'), (DXDY, SC_DXDY)],
+	'reuse_y1': [(E, '\tfloat x1 = to.X * 2 - 1;\tfloat y1 = 1 - to.Y * 2;\n'), (DXDY, SC_DXDY),
+	             ('\ttm[2][3] = 0;\n', '\ty1 = 0; tm[2][3] = y1;\n')],
+	'deadref_y1': [(E, '\tfloat x1 = to.X * 2 - 1;\tfloat y1 = 1 - to.Y * 2;\n'), (DXDY, SC_DXDY),
+	               (TAIL, '\tSet_Transform(tm);\n\tSet_Dirty();\n\tif (0) Get_Vertex(1, y1, y1, y1);\n}\n')],
+	'deadptr_y1': [(E, '\tfloat x1 = to.X * 2 - 1;\tfloat y1 = 1 - to.Y * 2;\tfloat *py1 = &y1;\n'), (DXDY, SC_DXDY.replace('y1 - start.Y', '*py1 - start.Y'))],
+	'y1first': [(E, '\tfloat y1 = 1 - to.Y * 2;\tfloat x1 = to.X * 2 - 1;\n'), (DXDY, SC_DXDY)],
+	'endY_only': [(E, '\tfloat x1 = to.X * 2 - 1;\tVector2 end(x1, 1 - to.Y * 2);\n'), (DXDY, DXDY.replace('end.X', 'x1'))],
+	'y1_struct': [(E, '\tstruct { float Y; } e; float x1 = to.X * 2 - 1; e.Y = 1 - to.Y * 2;\n'), (DXDY, DXDY.replace('end.X', 'x1').replace('end.Y', 'e.Y'))],
+}
+HYPOTHESIS = ("0x6DFA50 R10b round b: base (Vector2 end) is the client's code but keeps end's 8-byte home in the frame (shared with bits); "
+              "the client's end.Y sits in from's dead slot where VC6 packs compiler temporaries ($T: ours puts one in a param slot too): "
+              "end as a temporary (bound to a const reference, returned by an inline view-space helper, copy-initialised from a "
+              "temporary), start through the same helper")
+FILE = 'app/client/line2d.cpp'
+SYMBOL = 'Line2DClass::Set'
+ADDRESS = 0x6DFA50
+
+S = '\tVector2 start(from.X * 2 - 1, 1 - from.Y * 2);\n'
+E = '\tVector2 end(to.X * 2 - 1, 1 - to.Y * 2);\n'
+VT = 'Vector2(to.X * 2 - 1, 1 - to.Y * 2)'
+GAP = '}\n\n// @0x6DFA50\n'
+HELP = ('}\nstatic inline Vector2 Line2D_View(const Vector2 &p) { return Vector2(p.X * 2 - 1, 1 - p.Y * 2); }\n'
+        '// @0x6DFA50\n')
+HELPR = ('}\nstatic inline Vector2 Line2D_View(const Vector2 &p) { Vector2 v(p.X * 2 - 1, 1 - p.Y * 2); return v; }\n'
+         '// @0x6DFA50\n')
+
+FORMS = {
+	'cref': [(E, '\tconst Vector2 &end = ' + VT + ';\n')],
+	'copyinit': [(E, '\tVector2 end = ' + VT + ';\n')],
+	'help_end': [(GAP, HELP), (E, '\tVector2 end = Line2D_View(to);\n')],
+	'help_both': [(GAP, HELP), (S, '\tVector2 start = Line2D_View(from);\n'), (E, '\tVector2 end = Line2D_View(to);\n')],
+	'help_cref': [(GAP, HELP), (E, '\tconst Vector2 &end = Line2D_View(to);\n')],
+	'help_both_cref': [(GAP, HELP), (S, '\tVector2 start = Line2D_View(from);\n'), (E, '\tconst Vector2 &end = Line2D_View(to);\n')],
+	'helpr_both': [(GAP, HELPR), (S, '\tVector2 start = Line2D_View(from);\n'), (E, '\tVector2 end = Line2D_View(to);\n')],
+	'set_end': [(E, '\tVector2 end; end.Set(to.X * 2 - 1, 1 - to.Y * 2);\n')],
+	'cref_both': [(S, '\tVector2 start(from.X * 2 - 1, 1 - from.Y * 2);\n'), (E, '\tconst Vector2 &end = Vector2(to.X * 2 - 1, 1 - to.Y * 2);\n')],
+}
+FORMS.pop('cref_both')
+HYPOTHESIS = ("0x6DFA50 R10b round c: deadref_y1 (scalar y1 kept in memory by an unreachable by-reference Get_Vertex: the client's "
+              "spill, res 6, but its own frame slot and computed before x1): the scalars block-scoped (block-scoped locals go to dead "
+              "parameter slots as windowed does), the dead reference inside the block, both declaration orders (night lever 3)")
+FILE = 'app/client/line2d.cpp'
+SYMBOL = 'Line2DClass::Set'
+ADDRESS = 0x6DFA50
+
+E = '\tVector2 end(to.X * 2 - 1, 1 - to.Y * 2);\n'
+DXDY = '''	float dx = end.X - start.X;
+	float adx = (float)fabs(dx);
+	float dy = end.Y - start.Y;
+	float ady = (float)fabs(dy);
+'''
+X1 = 'float x1 = to.X * 2 - 1;'
+Y1 = 'float y1 = 1 - to.Y * 2;'
+REF = 'if (0) Get_Vertex(1, y1, y1, y1);'
+TAIL = '\tSet_Transform(tm);\n\tSet_Dirty();\n}\n'
+
+
+def blk(first, second, ref_in=True, decl_out='\tfloat dx, adx, dy, ady;\n'):
+	return [(E, ''), (DXDY, decl_out + '\t{\n\t\t' + first + ' ' + second + '\n'
+	                  '\t\tdx = x1 - start.X;\n\t\tadx = (float)fabs(dx);\n\t\tdy = y1 - start.Y;\n\t\tady = (float)fabs(dy);' +
+	                  (' ' + REF if ref_in else '') + '\n\t}\n')]
+
+
+SC = '''	float dx = x1 - start.X;
+	float adx = (float)fabs(dx);
+	float dy = y1 - start.Y;
+	float ady = (float)fabs(dy);
+'''
+
+FORMS = {
+	'blk_xy': blk(X1, Y1),
+	'blk_yx': blk(Y1, X1),
+	'blk_xy_norefs': blk(X1, Y1, False),
+	'fn_yx_ref': [(E, '\t' + Y1 + '\t' + X1 + '\n'), (DXDY, SC), (TAIL, '\tSet_Transform(tm);\n\tSet_Dirty();\n\t' + REF + '\n}\n')],
+	'fn_xy_reftop': [(E, '\t' + X1 + '\t' + Y1 + ' ' + REF + '\n'), (DXDY, SC)],
+	'blk_xy_ptr': [(E, ''), (DXDY, '\tfloat dx, adx, dy, ady;\n\t{\n\t\t' + X1 + ' ' + Y1 + ' float *py = &y1;\n'
+	                '\t\tdx = x1 - start.X;\n\t\tadx = (float)fabs(dx);\n\t\tdy = *py - start.Y;\n\t\tady = (float)fabs(dy);\n\t}\n')],
+}

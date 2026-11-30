@@ -1,0 +1,89 @@
+{
+  "claim": 356,
+  "base_revision": "15e534e2edecca69691741d1533b24f1f147f17b",
+  "candidate_source_sha256": {
+    "app/client/ui_shipcust.cpp": "04885b213171004704f8768b9659578934f4b7beaf3ad20b36f7a1f00972815f",
+    "app/client/ui_shipcust.h": "be012a3bfbf9d8f348f9cb4d3541c9e83b698ae8a58eae28141e20e45b8a29b8",
+    "app/shared/shipcust_desc.h": "0134e2461cf8bacc2da8931da8eebdd55a0fb3fcbd0009d6c8163793f768816e"
+  },
+  "target": {
+    "address": "0x620E40",
+    "bytes": 416,
+    "relocations": 12,
+    "EH_states": 5,
+    "whole_executable_reference_addend_literal_and_EH_audit": "PASS; root-array01b-audit.json"
+  },
+  "newly_reconstructed_candidate_functions": [
+    "0x620E40"
+  ],
+  "incidental_additional_holder_of_already_exact_function": "0x621050 (recustomization_cost.cpp already holds it)",
+  "all_consumer_units": 1049,
+  "file_pairs": {
+    "before": 43035,
+    "after": 43037,
+    "gained": [
+      [
+        "app/client/ui_shipcust.cpp",
+        "0x620E40"
+      ],
+      [
+        "app/client/ui_shipcust.cpp",
+        "0x621050"
+      ]
+    ],
+    "lost": []
+  },
+  "raw_symbol_pairs": {
+    "before": 43044,
+    "after": 43046,
+    "gained": [
+      [
+        "app/client/ui_shipcust.cpp",
+        "??0ShipCustSettingsClass@@QAE@ABV0@@Z",
+        "0x621050"
+      ],
+      [
+        "app/client/ui_shipcust.cpp",
+        "??0Unknown620D20Class@@QAE@ABVShipCustDescClass@@PAVEnvironmentMapManagerClass@@PAVSClientUnknown1334Class@@@Z",
+        "0x620E40"
+      ],
+      [
+        "app/client/ui_shipcust.cpp",
+        "_$E283",
+        "0x62A6F0"
+      ]
+    ],
+    "lost": [
+      [
+        "app/client/ui_shipcust.cpp",
+        "_$E277",
+        "0x62A6F0"
+      ]
+    ]
+  },
+  "old_graphs_checked": 43044,
+  "old_graph_changes": [
+    {
+      "unit": "app/client/ui_shipcust.cpp",
+      "changes": [
+        {
+          "symbol": "_$E277",
+          "reason": "missing"
+        }
+      ]
+    }
+  ],
+  "verified_initializer_identity": {
+    "address": "0x62A6F0",
+    "before": "_$E277",
+    "after": "_$E283",
+    "bytes": 32,
+    "relocations": 4,
+    "EH_states": 0,
+    "before_and_after_full_retail_audits": "PASS; initializer before/after audits and roles receipts"
+  },
+  "normalization": "Explicit before/after build-root prefix on source filename literals for non-app units only (existing D283 variation), preserving the identical relative filename and requiring a real file inside the respective snapshot; proven shared buffer symbol identity; followed EH handler/table placement. All other fixed code bytes, relocation symbols/addends/literal bytes, FuncInfo fields, predecessor states and cleanup bodies compared.",
+  "qualification": "SUPERSEDED as-tested candidate record: user approved the independently proven generated initializer identity. Retained final source and full proof are in claim356-proof.json. This record preserves the original preapproval source hashes.",
+  "inferred_source": "Original first argument type/reference spelling cannot be determined without callers: description and preview-owner references at offset0 emit the same body. Source uses the direct description reference, with inferred names. No new dead reads, padding, fake types/declarations/destructors, flags, unsafe bool view or forced inline emission.",
+  "production_cpp_and_headers_unchanged_at_initial_candidate_review": true
+}

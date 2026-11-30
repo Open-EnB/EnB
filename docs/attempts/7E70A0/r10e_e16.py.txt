@@ -1,0 +1,16 @@
+HYPOTHESIS = ('0x7E70A0 R10e round 3 batch 16 (diagnostic): which component of x\'s dead initialisation flips the Normalize operand '
+              'order (x0 flipped X, not Z): x components initialised one by one at the top (night 2026-11-28 lever 3)')
+FILE = 'app/client/emote_data.cpp'
+SYMBOL = 'EmoteDataClass::Unknown_7E70A0'
+ADDRESS = 0x7E70A0
+D = '\tVector3 pos, x(0.0f, 0.0f, 0.0f), y, z;\n'
+N = '\tVector3 pos, x, y, z;\n'
+FORMS = {
+    'X': [(D, N + '\tx.X = 0.0f;\n')],
+    'Y': [(D, N + '\tx.Y = 0.0f;\n')],
+    'Z': [(D, N + '\tx.Z = 0.0f;\n')],
+    'XZ': [(D, N + '\tx.X = 0.0f;\n\tx.Z = 0.0f;\n')],
+    'ZX': [(D, N + '\tx.Z = 0.0f;\n\tx.X = 0.0f;\n')],
+    'none': [(D, N)],
+    'Z1': [(D, N + '\tx.Z = 1.0f;\n')],
+}

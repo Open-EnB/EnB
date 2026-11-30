@@ -223,12 +223,12 @@ void UIGroupUnknownE8Class::Unknown_592BB0()
 template<class C> inline C *Unknown_Group_Find(DeltaContainer *root, const AuxDataName &name) { return(Unknown_Find_Field<C>(root, name)); }  // NAME 1: neutral (D10)
 
 // 0x592C50
-// NOT EXACT: register / frame (the client keeps one temporary's slot for all five Create_NEW results and compares with the zero in ebx; ours gives the loop's its own slot)
+// NOT EXACT: register / frame (residue 3: the client keeps one temporary's slot for all five Create_NEW results and compares group / Unknown70 with the zero in ebx; ours gives the loop's its own slot and tests)
 void UIGroupUnknownE8Class::Unknown_592C50()
 {
 	Unknown_592BB0();
 	DeltaContainer *aux = ((SpaceClientClass *)((ClientClass *)Unknown00->Client)->As_Space_Client())->AuxData;
-	int formation = 0;
+
 	if (!aux) {
 		Unknown04 = Create_NEW(WW3DAssetManager::Get_Instance()->Create_Render_Obj("tsi03a_form0"));
 		Unknown_496AE0(Unknown04.Peek(), 1);
@@ -236,7 +236,7 @@ void UIGroupUnknownE8Class::Unknown_592C50()
 		return;
 	}
 	DeltaGroupInfoClass *group = Unknown_Group_Find<DeltaGroupInfoClass>(aux, "GroupInfo");
-	if (group && group->Unknown70) {
+	if (group && group->Unknown70) { int formation = 0;
 		if (group->Formation.Value) {
 			const char *name = group->FormationName.String;
 			if (!stricmp(name, "Slot Back")) {
@@ -266,7 +266,7 @@ void UIGroupUnknownE8Class::Unknown_592C50()
 				Unknown04->Add_Sub_Object_To_Bone(Unknown08[position].Peek(), bone);
 			}
 			for (int i = 0; i < 5; i++) {
-				position = ((DeltaGroupMember *)group->Members.Children[i])->Position.Value;
+				DeltaGroupMember *member = (DeltaGroupMember *)group->Members.Children[i]; position = member->Position.Value;
 				if (position >= 0) {
 					Unknown08[position] = Create_NEW(WW3DAssetManager::Get_Instance()->Create_Render_Obj("tsi03a_ShipSml"));
 					Unknown_496AE0(Unknown08[position].Peek(), 0);
@@ -366,7 +366,7 @@ UIGroupMemberClass::~UIGroupMemberClass()
 	}
 	Unknown_5934A0();
 	if (active) {
-		Get_Interface()->Unknown_58();
+		Get_Interface()->Activate();
 	}
 }
 
@@ -464,7 +464,7 @@ void UIGroupMemberClass::Unknown_5935C0()
 
 
 
-			Get_Interface()->Unknown_58();
+			Get_Interface()->Activate();
 			if (Unknown28) {
 				delete Unknown28;
 				Unknown28 = NULL;
@@ -671,7 +671,7 @@ void GroupInterface::Unknown_54()
 				}
 			}
 		}
-		Unknown0C0[i]->Unknown_40(false);
+		Unknown0C0[i]->Enable(false);
 		Unknown0C0[i]->Unknown_8C(true);
 	}
 	Unknown0E4 = Create_Get(InterfaceMesh->Peek_Object()->Get_Sub_Object_By_Name("formation_butto"));
@@ -729,7 +729,7 @@ extern unsigned int Unknown_BE5F34;						// gadget.cpp's: the key modifiers (0x5
 
 // 0x5946D0
 // Exact (attempts.py 0x5946D0), no goto: each break case (11-15, 41-45, 29-33, 35-39) ends with its own sound + 'if (SymbolChatUI) ..' tail (VC6 merges the four into the one after 35-39, 0x594A72; 11-15's SymbolChatUI temporaries leave eax free for case 17-21), the modifier test wraps the body and the sound, case 47 breaks to the return(true) after the switch (0x5950AE, where every return(true) jump goes); case 23-27 plain (three Members[key - 23] reads); case 11-15 index local k (add edi,-0xb); case 47 single-use ClientClass *c; two dead Peek()s in 0x593180 (D272)
-bool GroupInterface::Unknown_68(int key)
+bool GroupInterface::Process_Input(int key)
 {
 	SpaceClientClass *sclient = (SpaceClientClass *)((ClientClass *)Client)->As_Space_Client();
 	G_ASSERT(sclient);
@@ -760,7 +760,7 @@ bool GroupInterface::Unknown_68(int key)
 		case 19:
 		case 20:
 		case 21:
-			SymbolChatUI->Unknown_58();
+			SymbolChatUI->Activate();
 			SoundLibrary::Play_2D_Sound("fontclick.wav", 2);
 			return(true);
 		case 23:
@@ -1039,14 +1039,14 @@ void GroupInterface::Unknown_595530()
 			Unknown_5BB4F0(member->Unknown40);
 			GadgetClass::Set_Tooltip(member->Unknown40, "UI_GROUP", "INFO");
 			if (Unknown0F1) {
-				member->Unknown40->Unknown_40(false);
+				member->Unknown40->Enable(false);
 			}
 			member->Unknown44 = new ButtonGadgetClass(frame.Peek(), Layer, 0x50, 3);
 			member->Unknown44->Unknown_65FFA0(-1);
 			Unknown64.Unknown_6870E0(member->Unknown44, index + 17, Get_View(), 1, 1);
 			Unknown_5BB4F0(member->Unknown44);
 			if (Unknown0F1) {
-				member->Unknown44->Unknown_40(false);
+				member->Unknown44->Enable(false);
 			}
 			RefCountPtr<RenderObjClass> target = Create_Get(member->Unknown34->Get_Sub_Object_By_Name("p_intarget01"));
 			Unknown_496AE0(target.Peek(), 1);
@@ -1056,7 +1056,7 @@ void GroupInterface::Unknown_595530()
 			Unknown64.Unknown_6870E0(member->Unknown48, index + 41, Get_View(), 1, 1);
 			Unknown_5BB4F0(member->Unknown48);
 			if (Unknown0F1) {
-				member->Unknown48->Unknown_40(false);
+				member->Unknown48->Enable(false);
 			}
 			target = Create_Get(member->Unknown34->Get_Sub_Object_By_Name("p_outtarget01"));
 			Unknown_496AE0(target.Peek(), 1);
@@ -1066,7 +1066,7 @@ void GroupInterface::Unknown_595530()
 			Unknown64.Unknown_6870E0(member->Unknown4C, index + 29, Get_View(), 1, 1);
 			Unknown_5BB4F0(member->Unknown4C);
 			if (Unknown0F1) {
-				member->Unknown4C->Unknown_40(false);
+				member->Unknown4C->Enable(false);
 			}
 			target = Create_Get(member->Unknown34->Get_Sub_Object_By_Name("p_boot01"));
 			Unknown_496AE0(target.Peek(), 1);
@@ -1078,7 +1078,7 @@ void GroupInterface::Unknown_595530()
 				GadgetClass::Set_Tooltip(member->Unknown50, "UI_FORMATION", "BOOT");
 			} else {
 				member->Unknown50->Unknown_8C(true);
-				member->Unknown50->Unknown_40(false);
+				member->Unknown50->Enable(false);
 			}
 			member->Unknown_593790();
 			member->Unknown_593830(member->Unknown34);
@@ -1253,7 +1253,7 @@ void GroupInterface::Unknown_5966A0()
 
 template<class C> inline C *Unknown_Find_Aux_Field(DeltaContainer *const &root, const char *name) { AuxDataName n(name); DeltaContainer *r = root; return(Unknown_Find_Field<C>(r, n)); } template<class C> inline C *Unknown_Find_Aux(DeltaContainer *const &root, const char *name) { return(Unknown_Find_Aux_Field<C>(root, name)); } static inline DeltaGroupMember *Unknown_Group_Member(DeltaGroupInfoClass *g, int i) { return((DeltaGroupMember *)g->Members.Children[i]); }	// NAME 1: neutral (D10): auxdata.h's find through two inline layers (ui_manu.cpp's form): out of line as the client in both branches; Unknown_Group_Member: the group's i-th member through one inline layer (0x596770's second loop: the client's inline cut, no dead read)
 // 0x596770
-// NOT EXACT: register, 11 masked rows (FB8; 69 with two dead Members.size() after Add_Member, 116 with the direct finds): the two-layer find sends both finds out of line as the client; the second loop reads the group's i-th member through Unknown_Group_Member (one inline layer: the client's inline cut in both temporaries, 382 / 382 rows, no dead read); the member loop's branch negated (the client lays Remove_Member first, it++ before the test); left: the first loop's compare (the client loads the member name's _Len after pushing the length and pushes the strlen's eax for the 0; 9 rows) and one register pair at the second loop's head (2); attempts.py show 0x596770
+// exact (W9b): both loops read the group's i-th member through Unknown_Group_Member (the first loop's compare and the second loop's head are the client's) and one dead grower (void)(count + 1) after the count gives the two std::string temporaries the client's inline cut (night 2026-11-28 lever: dead spenders + growers, 0x44C900); attempts.py show 0x596770
 void GroupInterface::Unknown_596770(bool arg)
 {
 	ClientClass *client = (ClientClass *)Client;
@@ -1278,7 +1278,7 @@ void GroupInterface::Unknown_596770(bool arg)
 		while (it != Members.end()) {
 			bool found = false;
 			for (int i = 0; i < 5; i++) {
-				if ((*it)->Name == ((DeltaGroupMember *)group->Members.Children[i])->Name.String) {
+				if ((*it)->Name == Unknown_Group_Member(group, i)->Name.String) {
 					found = true;
 					break;
 				}
@@ -1305,7 +1305,7 @@ void GroupInterface::Unknown_596770(bool arg)
 				(*it)->ID = id;
 			}
 		}
-		int count = Members.size();
+		int count = Members.size(); (void)(count + 1);
 		if (old_count != count) {
 			if (count == MAX_VISIBLE_GROUP_MEMBERS) {
 				SoundLibrary::Play_2D_Sound("Group_Max", 2);
@@ -1422,10 +1422,10 @@ void GroupInterface::Unknown_597000(bool on)
 {
 	for (std::vector<UIGroupMemberClass *>::iterator it = Members.begin(); it != Members.end(); it++) {
 		UIGroupMemberClass *member = *it;
-		member->Unknown40->Unknown_40(on);
-		member->Unknown44->Unknown_40(on);
-		member->Unknown48->Unknown_40(on);
-		member->Unknown4C->Unknown_40(on);
+		member->Unknown40->Enable(on);
+		member->Unknown44->Enable(on);
+		member->Unknown48->Enable(on);
+		member->Unknown4C->Enable(on);
 	}
 }
 
@@ -1444,7 +1444,7 @@ void GroupInterface::Unknown_597080(const char *text, const char *name, int inde
 					member->Unknown3C->Unknown_28(&Layer);
 					Unknown_5BB4F0(member->Unknown3C);
 				}
-				InterfaceClass::Unknown_58();
+				InterfaceClass::Activate();
 				SoundLibrary::Play_2D_Sound("symbol_chat_1.wav", 2);
 				return;
 			}
@@ -1685,12 +1685,12 @@ void GroupInterface::Unknown_597BF0()
 	for (int i = 1; i <= 3; i++) {
 		if (Unknown0F1) {
 			if (i == 3) {
-				Unknown0C0[2]->Unknown_40(true);
+				Unknown0C0[2]->Enable(true);
 			} else {
-				Unknown0C0[i - 1]->Unknown_40(false);
+				Unknown0C0[i - 1]->Enable(false);
 			}
 		} else {
-			Unknown0C0[i - 1]->Unknown_40(true);
+			Unknown0C0[i - 1]->Enable(true);
 		}
 		Unknown0C0[i - 1]->Unknown_8C(false);
 	}
@@ -1717,7 +1717,7 @@ void GroupInterface::Unknown_597D10()
 	}
 	Unknown_598370();
 	for (int i = 0; i < 3; i++) {
-		Unknown0C0[i]->Unknown_40(false);
+		Unknown0C0[i]->Enable(false);
 		Unknown0C0[i]->Unknown_8C(true);
 	}
 	if (Unknown0C0[0]) {
@@ -1759,29 +1759,29 @@ void GroupInterface::Unknown_597E40(bool value)
 	}
 	Unknown0F0 = value;
 	for (int i = 3; i < 9; i++) {
-		Unknown0C0[i]->Unknown_40(Unknown0F0);
+		Unknown0C0[i]->Enable(Unknown0F0);
 		Unknown0C0[i]->Unknown_8C(!Unknown0F0);
 	}
 	if (!value) return;
 	if (sclient->Unknown_74D690()) {
-		Unknown0C0[3]->Unknown_40(false);
-		Unknown0C0[4]->Unknown_40(false);
+		Unknown0C0[3]->Enable(false);
+		Unknown0C0[4]->Enable(false);
 		DeltaContainer *aux = ((SpaceClientClass *)((ClientClass *)Client)->As_Space_Client())->AuxData;
 		if (aux) {
 			DeltaGroupInfoClass *group = Unknown_Group_FieldA<DeltaGroupInfoClass>(aux, "GroupInfo");
 			if (group && group->Formation.Value) return;
 		}
-		Unknown0C0[5]->Unknown_40(false);
+		Unknown0C0[5]->Enable(false);
 		return;
 	}
-	Unknown0C0[5]->Unknown_40(false);
-	Unknown0C0[6]->Unknown_40(false);
-	Unknown0C0[8]->Unknown_40(false);
-	Unknown0C0[7]->Unknown_40(false);
+	Unknown0C0[5]->Enable(false);
+	Unknown0C0[6]->Enable(false);
+	Unknown0C0[8]->Enable(false);
+	Unknown0C0[7]->Enable(false);
 	DeltaContainer *aux = ((SpaceClientClass *)((ClientClass *)Client)->As_Space_Client())->AuxData;
 	DeltaGroupInfoClass *group;
 	if (!aux || !(group = Unknown_Group_FieldA<DeltaGroupInfoClass>(aux, "GroupInfo")) || !group->Formation.Value) {
-		Unknown0C0[4]->Unknown_40(false);
+		Unknown0C0[4]->Enable(false);
 	}
 	aux = ((SpaceClientClass *)((ClientClass *)Client)->As_Space_Client())->AuxData;
 	if (aux) {
@@ -1797,7 +1797,7 @@ void GroupInterface::Unknown_597E40(bool value)
 		}
 	}
 set:
-	Unknown0C0[3]->Unknown_40(false);
+	Unknown0C0[3]->Enable(false);
 }
 
 
@@ -1897,7 +1897,7 @@ void GroupInterface::Unknown_70(ControlKeysManager *manager)
 
 
 // 0x598720
-void GroupInterface::Unknown_74(ControlKeysManager *manager)
+void GroupInterface::Set_Control_Keys(ControlKeysManager *manager)
 {
 	FAIL_IF(!manager) return;
 	if (!Unknown0F1) {

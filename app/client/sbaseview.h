@@ -52,9 +52,9 @@ class UIStarbaseUnknown1F8Class : public InterfaceClass	// NAME 1: neutral (D10)
 public:
 	UIStarbaseUnknown1F8Class(SpaceClientClass *sclient);		// 0x644F80  // NAME 1 [sclient]: what 0x634140 passes
 	virtual ~UIStarbaseUnknown1F8Class();				// +0x00 0x6452C0 (deleting 0x645290)
-	virtual void Unknown_58();							// +0x58 0x645B20 (opened at the pointer, 'fontclick.wav')
+	virtual void Activate();							// +0x58 0x645B20 (opened at the pointer, 'fontclick.wav')  // NAME 3: override of the NAME 5 virtual
 	virtual void Unknown_5C();							// +0x5C 0x645C50
-	virtual bool Unknown_68(int key);					// +0x68 0x645C80 (an option chosen: kept in +0x84)  // NAME 1 [key]: InterfaceClass's
+	virtual bool Process_Input(int key);					// +0x68 0x645C80 (an option chosen: kept in +0x84)  // NAME 1 [key]: InterfaceClass's  // NAME 3: override of the NAME 5 virtual
 	void Unknown_645510();								// 0x645510 (the four options made, those the player cannot use greyed)
 	void Unknown_645A60();								// 0x645A60 (the options removed)
 	void Unknown_645CC0();								// 0x645CC0 (empty; no caller)
@@ -237,8 +237,8 @@ public:
 	void Unknown_63E5C0(int avatar_id, float orient, Vector3 *position, int action);	// 0x63E5C0 (STARBASE_AVATAR_UPDATE 158)  // NAME 1 [avatar_id, orient, position, action]: the packet's fields
 	void Unknown_6435E0();	// 0x6435E0 (ui_avatar_cust.cpp 0x54EC30, once the new look is sent)
 	virtual ~StarbaseInterface();	// +0x00 0x633B50 (deleting 0x633A90)
-	virtual void Unknown_54(); virtual void Unknown_58(); virtual void Unknown_5C(); virtual void Unknown_60();	// +0x54 0x634140, +0x58 0x6366A0, +0x5C 0x636D50, +0x60 0x638390 (the client's overrides, table 0xAF836C: declared so the constructor's table doesn't emit the base's inline defaults; not rebuilt)
-	virtual bool Unknown_68(int key); virtual void Unknown_70(ControlKeysManager *manager); virtual void Unknown_74(ControlKeysManager *manager);	// +0x68 0x638500, +0x70 0x637130, +0x74 0x637A90 (the keys added and removed; FAIL_IF '!manager')  // NAME 1 [key]: InterfaceClass's; NAME 3 [manager]: the FAIL_IFs'
+	virtual void Unknown_54(); virtual void Activate(); virtual void Unknown_5C(); virtual void Unknown_60();	// +0x54 0x634140, +0x58 0x6366A0, +0x5C 0x636D50, +0x60 0x638390 (the client's overrides, table 0xAF836C: declared so the constructor's table doesn't emit the base's inline defaults; not rebuilt)
+	virtual bool Process_Input(int key); virtual void Unknown_70(ControlKeysManager *manager); virtual void Set_Control_Keys(ControlKeysManager *manager);	// +0x68 0x638500, +0x70 0x637130, +0x74 0x637A90 (the keys added and removed; FAIL_IF '!manager')  // NAME 1 [key]: InterfaceClass's; NAME 3 [manager]: the FAIL_IFs'  // NAME 3: override of the NAME 5 virtual
 	virtual void Unknown_7C(UIViewClass *view, bool arg);	// +0x7C 0x638FF0 (not rebuilt)  // NAME 1 [view, arg]: InterfaceClass's
 	virtual void Unknown_88();	// +0x88
 	virtual void Unknown_8C();	// +0x8C (0x69CDE0 calls it when the view's interfaces go)
@@ -378,10 +378,10 @@ class StarbaseViewClass : public Unknown65B810ViewClass  // NAME 5: thunk order 
 public:
 	StarbaseViewClass(ClientTaskClass *task, int arg);	// 0x69AD30 (table 0xAFD2FC; SpaceClientClass 0x74B680 passes its +0x1384 task and +0x1324)  // NAME 1 [task, arg]: what the base / +0x1F4 get
 	virtual ~StarbaseViewClass();	// +0x00 0x69B0C0 (deleting 0x69B090)
-	virtual void Unknown_04();	// +0x04 0x69B5E0 (Init: the scenes, cameras, layers, text object, interfaces and lights)
+	virtual void Init();	// +0x04 0x69B5E0 (Init: the scenes, cameras, layers, text object, interfaces and lights)  // NAME 5: thunk order confirmed, binary.md 5.11
 	virtual int Render(bool on);	// +0x0C 0x69C5E0 (not rebuilt: the render, WW3D::Begin_Render with on)  // NAME 5: thunk order confirmed, binary.md 5.11
 	virtual void Shutdown();	// +0x10 0x69C0D0 (not rebuilt)  // NAME 5: thunk order confirmed, binary.md 5.11
-	virtual void Unknown_14();	// +0x14 0x69C8F0 (not rebuilt: the frame, the base's 0x6B4860 first)
+	virtual void Process();	// +0x14 0x69C8F0 (not rebuilt: the frame, the base's 0x6B4860 first)  // NAME 5: thunk order confirmed, binary.md 5.11
 	virtual int Unknown_30() { return((int)this); }	// +0x30 0x69B050 (out of line after the constructor)
 	virtual SimpleSceneClass *Unknown_5C();	// +0x5C 0x69B070 (the view's own slot: the +0x70 scene)
 	virtual void Unknown_18(bool arg);	// +0x18 0x69C5A0 (its byte: set, +0x54 = 0 and +0x58 = +0x50; else 0x69D030(-1))  // NAME 1 [arg]: neutral

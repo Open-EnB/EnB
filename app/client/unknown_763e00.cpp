@@ -41,7 +41,7 @@ void RSLRegistryClass::Unknown_763E70(const char *ini_name)
 }
 
 // 0x763FF0
-void RSLRegistryClass::Unknown_763FF0()
+void RSLRegistryClass::Shutdown()
 {
 	for (int i = 0; i < Lists.Length(); i++) {
 		if (Lists[i] != NULL) {

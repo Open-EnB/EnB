@@ -75,7 +75,7 @@ int RenderStateListClass::Unknown_45A4D0(INIClass &ini, const char *section)
 }
 
 // 0x45A500
-float RenderStateListClass::Unknown_45A500(INIClass &ini, const char *section)
+float RenderStateListClass::Get_Duration(INIClass &ini, const char *section)
 {
 	return(ini.Get_Float(section, "DURATION", 0));
 }

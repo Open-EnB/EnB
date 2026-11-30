@@ -87,7 +87,15 @@ void ChangeSentVisitorClass::Visit(DeltaClass *delta)
 
 void ChangeSentVisitorClass::Visit(DeltaContainer *delta)
 {
-	Table->Set_Entry_Sent(delta->Unknown7C, delta->Unknown70)->Dirty = false;
+	ChangeTableClass *table = Table;
+	ChangeEntryClass *entry = &table->Entries[delta->Unknown7C];
+	unsigned int stamp = delta->Unknown70;
+	entry->Changed = 0;
+	entry->Sent = entry->Size;
+	entry->First = table->Time;
+	entry->Last = table->Time;
+	entry->Stamp = stamp;
+	entry->Dirty = false;
 	Visit_Children(delta);
 }
 

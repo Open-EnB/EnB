@@ -546,7 +546,7 @@ void UnaryEffectClass::Unknown_24(int next)
 					unary->Set_Source_Object_ID(SourceObject->Get_Game_ID());
 				}
 			} else {
-				unary->Unknown_2C(Transform);
+				unary->Set_Transform(Transform);
 			}
 			return;
 		}
@@ -692,7 +692,7 @@ void BinaryEffectClass::Unknown_6E82A0(short unknown36, short unknown34, Vector3
 		Matrix3D tm(dir, right, up, TargetObject->Unknown_24());
 		tm.Rotate_X(DEG_TO_RAD(unknown36));
 		TargetOffset.X = tm[0][2]; TargetOffset.Y = tm[1][2]; TargetOffset.Z = tm[2][2];
-		float scale = (unknown34 < 0) ? -unknown34 : unknown34 * spread + TargetObject->Unknown_30() * 0.67f;
+		float scale = (unknown34 < 0) ? -unknown34 : unknown34 * spread + TargetObject->Get_Radius() * 0.67f;
 		TargetOffset *= scale;
 		target_offset = (delta + TargetOffset) * 1.25f;
 		if (SourceObject == NULL) {
@@ -731,7 +731,7 @@ void BinaryEffectClass::Unknown_1C()
 		TargetPosition = TargetObject->Unknown_24() + TargetOffset;
 	}
 	if ((bool)Flag.Unknown13 && TargetObject) {
-		SphereClass sphere(TargetObject->Unknown_24(), TargetObject->Unknown_30());
+		SphereClass sphere(TargetObject->Unknown_24(), TargetObject->Get_Radius());
 		LineSegClass line(SourcePosition, TargetPosition);
 		CastResultStruct result;
 		if (CollisionMath::Collide(line, sphere, &result)) {
@@ -826,7 +826,7 @@ void BinaryEffectClass::Unknown_3C(UnaryEffectClass *unary, int next)
 			unary->Set_Source_Object_ID(TargetObject->Get_Game_ID());
 			return;
 		}
-		unary->Unknown_2C(Unknown_82ECB0(SourcePosition - TargetPosition, TargetPosition));
+		unary->Set_Transform(Unknown_82ECB0(SourcePosition - TargetPosition, TargetPosition));
 	} else {
 		if (SourceObject) {
 			if (!SourceLego.Is_Empty()) {
@@ -836,7 +836,7 @@ void BinaryEffectClass::Unknown_3C(UnaryEffectClass *unary, int next)
 			}
 			return;
 		}
-		unary->Unknown_2C(Unknown_82ECB0(TargetPosition - SourcePosition, SourcePosition));
+		unary->Set_Transform(Unknown_82ECB0(TargetPosition - SourcePosition, SourcePosition));
 	}
 }
 

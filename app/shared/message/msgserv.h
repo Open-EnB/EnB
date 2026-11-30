@@ -34,7 +34,7 @@ public:
 	virtual bool Shutdown();						// +0x40 0x8B2280 clears the reporters' server
 	virtual bool Delete_On_Remove() { return true; }	// +0x44 0x8B2160 (emitted after the constructor: inline)
 
-	void Unknown_8B2230();							// 0x8B2230 listens, installs the server (assert 'Get_Internal_Server_Protocol() == NULL')  // NAME 1: neutral (D10)
+	void Initialize();							// 0x8B2230 listens, installs the server (assert 'Get_Internal_Server_Protocol() == NULL')  // NAME 5: thunk order probable, binary.md 5.11
 
 	MessageServerProtocolClass Server;						// +0x0C  // NAME 2: what it holds
 };

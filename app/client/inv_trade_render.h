@@ -25,7 +25,7 @@ public:
 	InvTradeRenderClass();													// 0x68FB60 ('fa_ce02a.ini')
 	virtual ~InvTradeRenderClass();											// +0x04 0x68FC80 (deleting 0x68FC50)
 	virtual void *Unknown_24() { return(this); }							// +0x24 0x68FC30
-	virtual void Unknown_2C(bool force);									// +0x2C 0x68FE10
+	virtual void Update_Render(bool force);									// +0x2C 0x68FE10  // NAME 5: thunk order confirmed, binary.md 5.11
 
 	void Unknown_6902E0(RenderObjClass *robj, int index, const char *suffix);	// 0x6902E0 (0x650A40 calls it)  // NAME 1 [robj, index, suffix]: neutral
 

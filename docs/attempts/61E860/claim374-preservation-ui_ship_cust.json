@@ -1,0 +1,8 @@
+{
+  "before_sha256": "bbf5afd7ff82944b54cc1b59dea1093c6b23ad3a149802156c80823e90e27022",
+  "after_sha256": "fb40819c060119ab3a6e901c12f5fda412c763f2f8610ee7ad3c5c22e5332c41",
+  "checked": 133,
+  "changes": [],
+  "proven_data_aliases": {},
+  "normalization": "Followed EH handler/table placement and explicitly audited shared-buffer symbol aliases; body fixed bytes, all other relocations/addends/literal payloads, handler, FuncInfo fixed fields, predecessor states and cleanup graphs compared"
+}

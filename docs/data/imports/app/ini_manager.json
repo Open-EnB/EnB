@@ -1,8 +1,6 @@
 {
  "ambiguous": [
-  "0x46BE90",
-  "0x474480",
-  "0x5988A0"
+  "0x46BE90"
  ],
  "copy": "reconstructed",
  "description": "INIManagerClass, client 0x4E9D40-0x4EC260 with definition_manager.h's and definition_auto_ptr.h's instances: the FAIL_IFs on lines 59 / 60 (D25); NOT EXACT: Get_INI 0x4E9E00, the destructors 0x4EA2B0 / 0x4EAFB0",
@@ -33,14 +31,17 @@
   "0x4E9DD0",
   "0x4EA080",
   "0x4EA280",
+  "0x4EA2B0",
   "0x4EA5A0",
   "0x4EA820",
   "0x4EA850",
   "0x4EAA00",
   "0x4EAA30",
   "0x4EAB30",
+  "0x4EAB60",
   "0x4EAB90",
   "0x4EABD0",
+  "0x4EAC00",
   "0x4EAC40",
   "0x4EAC60",
   "0x4EAF00",
@@ -48,6 +49,7 @@
   "0x4EB1B0",
   "0x4EB460",
   "0x4EB490",
+  "0x4EB4C0",
   "0x4EB500",
   "0x4EB570",
   "0x4EB730",
@@ -87,6 +89,7 @@
   "0x4B5740",
   "0x4C39B0",
   "0x4E2C00",
+  "0x4EA820",
   "0x4EAC40"
  ],
  "short_known": [
@@ -94,6 +97,7 @@
   "0x42D120",
   "0x42E170",
   "0x45E1B0",
+  "0x4EA820",
   "0x4EAC40"
  ]
 }

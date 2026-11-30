@@ -112,10 +112,10 @@ bool DragSlotDataClass::Update(float x, float y)
 
 			FAIL_IF(!scene) return(moved);
 			LocalInterfaceSort sort(scene, true);
-			SlotRender->Unknown_6A8B60(scene);
+			SlotRender->Add_To_Scene(scene);
 		}
 		Vector3 position(x * 640.0f - 320.0f, y * -480.0f, -1.0f); position.Y += 240.0f;
-		SlotRender->Unknown_6A8CC0(position);
+		SlotRender->Set_Position(position);
 	}
 	return(moved);
 }
@@ -153,7 +153,7 @@ void DragSlotDataClass::Unknown_685500(int slot, int mode, bool arg)
 	Unknown1C = mode;
 	Unknown20 = arg;
 	FAIL_IF(!SlotRender) return;
-	SlotRender->Unknown_40(slot);
+	SlotRender->Set_Slot(slot);
 }
 
 // 0x685570
@@ -195,7 +195,7 @@ bool DragSlotDataClass::Cancel()
 	if (SMouseDragClass::Cancel()) {
 		FAIL_IF(!SlotRender) return(true);
 		SlotRender->Unknown_6A8C40();
-		SlotRender->Unknown_40(-1);
+		SlotRender->Set_Slot(-1);
 		return(true);
 	}
 	return(false);

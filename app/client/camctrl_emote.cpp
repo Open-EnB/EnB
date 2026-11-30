@@ -23,7 +23,7 @@ EmoteCameraControllerClass::~EmoteCameraControllerClass()
 }
 
 // @0x793230
-void EmoteCameraControllerClass::Unknown_04()
+void EmoteCameraControllerClass::Start()
 {
 	Unknown_7932A0();
 }
@@ -36,7 +36,7 @@ void EmoteCameraControllerClass::Unknown_08(Vector3 *pos, Quaternion *rot, int *
 }
 
 // @0x793280
-void EmoteCameraControllerClass::Unknown_0C()
+void EmoteCameraControllerClass::Stop()
 {
 	Unknown0C->Unknown_0C();
 }

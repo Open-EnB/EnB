@@ -1,0 +1,40 @@
+HYPOTHESIS = ('after_4 (a const RefCountPtr<SceneClass> &scene = Scene reference after the sector iterator, used by its Create_Item; '
+              '48, raw 78, frame 0x60, the sector loop the clients) keeps &Scene in edi into the gate loop where the client re-hoists '
+              'it per loop (lea esi,[ebx+0xc]): the reference in a block around the loop only, also for the gate / system loops')
+FILE = 'app/client/galaxy_map_render.cpp'
+SYMBOL = 'GalaxyMapRenderClass::Unknown_7A8B70'
+ADDRESS = 0x7A8B70
+
+S = ' (void)(SectorNum + 1);'
+OLD = ('\t\t\tRemove_Item(Sectors, RefCountPtr<GalaxyMapRenderItemClass>(render)); continue;\n'
+       '\t\t} if (render->Needs_Update()) {\n\t\t\tUpdates.insert(Updates.end(), render);\n\t\t}\n')
+NEW = ('\t\t\tRemove_Item(Sectors, RefCountPtr<GalaxyMapRenderItemClass>(render)); continue;\n'
+       '\t\t} bool needs = render->Needs_Update(); if (needs) {\n\t\t\tUpdates.insert(Updates.end(), render);\n\t\t}\n')
+END_OLD = '\tUnknown_7A9500();' + S * 7 + '\n}'
+R = 'const RefCountPtr<SceneClass> &scene = Scene;'
+
+SECT = [('\tGalaxyMapSectorIteratorClass sectors(GalaxyMap);\n',
+         '\tGalaxyMapSectorIteratorClass sectors(GalaxyMap); { ' + R + '\n'),
+        ('\t\tif (!Create_Item(render, Sectors, sectors.Current, Scene)) {\n',
+         '\t\tif (!Create_Item(render, Sectors, sectors.Current, scene)) {\n'),
+        ('\t}\n\tGalaxyMapGateIteratorClass gates(GalaxyMap);\n', '\t} }\n\tGalaxyMapGateIteratorClass gates(GalaxyMap);\n')]
+SECT_OPEN = [('\tGalaxyMapSectorIteratorClass sectors(GalaxyMap);\n',
+              '\tGalaxyMapSectorIteratorClass sectors(GalaxyMap); { ' + R + '\n'),
+             ('\t\tif (!Create_Item(render, Sectors, sectors.Current, Scene)) {\n',
+              '\t\tif (!Create_Item(render, Sectors, sectors.Current, scene)) {\n')]
+GATE = [('\tGalaxyMapGateIteratorClass gates(GalaxyMap);\n', '\tGalaxyMapGateIteratorClass gates(GalaxyMap); { ' + R + '\n'),
+        ('\t\tCreate_Item(render, Gates, gates.Current, Scene);\n', '\t\tCreate_Item(render, Gates, gates.Current, scene);\n')]
+GATE_CLOSE = ('\n\t}\n\tUnknown_7A9500();', '\n\t} }\n\tUnknown_7A9500();')
+# the gate block opened, both closed at the gate loop's end
+SECT_CLOSE_LATE = ('\n\t}\n\tUnknown_7A9500();', '\n\t} } }\n\tUnknown_7A9500();')
+
+
+def f(n, extra):
+    return [(OLD, NEW), (END_OLD, '\tUnknown_7A9500();' + S * n + '\n}')] + extra
+
+
+FORMS = {}
+for n in (3, 4, 5, 6):
+    FORMS['blk_s_%d' % n] = f(n, SECT)
+    FORMS['blk_sg_%d' % n] = f(n, SECT + GATE + [GATE_CLOSE])
+    FORMS['blk_s_late_%d' % n] = f(n, SECT_OPEN + [GATE_CLOSE])

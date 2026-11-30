@@ -44,7 +44,7 @@ public:
 	TextGadgetClass(int length, unsigned int flags, const char *chars);	// 0x6AA000 (two StringEditClass of the length)  // NAME 1 [length, flags, chars]: what UnknownTextGadgetClass passes (StringEditClass's)
 	protected: virtual ~TextGadgetClass(); public:										// +0x00 0x6AA140 (deleting 0x6AA110)  // NAME 5: thunk order confirmed, binary.md 5.11
 	virtual bool Unknown_2C(KernelEventClass *event, float x, float y, unsigned int mask);	// +0x2C 0x6AA200 (the keys: tab, enter, escape, the rest to the edit buffer)
-	virtual bool Unknown_30(float x, float y) { return(false); }		// +0x30 0x65C920 (folded)
+	virtual bool Is_Over(float x, float y) { return(false); }		// +0x30 0x65C920 (folded)  // NAME 5: thunk order confirmed, binary.md 5.11
 	virtual void Unknown_74(bool on);									// +0x74 0x6AA720 (G_ASSERT '_ActiveUI == this': the input focus)  // NAME 1 [on]: neutral
 
 	void Unknown_6AA340(char *print, int s_size, int *cursorpos, bool *insert, const char *prompt, bool password);	// 0x6AA340 (the text to draw: the prompt, then the text or its stars)  // NAME 3 [print, s_size, cursorpos, prompt]: the asserts'; NAME 1 [insert, password]: what 0x6AAD10 passes
@@ -73,7 +73,7 @@ public:
 	UnknownTextGadgetClass(InterfaceClass *iface, int length, const char *string_name, RenderObjClass *model, unsigned int flags, const char *chars);	// 0x6AA810  // NAME 5 [string_name]: the assert's; NAME 1 [iface, length, model, flags, chars]: what ui_login.cpp passes (chars: StringEditClass's)
 	virtual ~UnknownTextGadgetClass();											// +0x00 0x6AAB60 (deleting 0x6AAB30)
 	virtual void Unknown_28(LayerClass *layer);							// +0x28 0x6AB0F0 (the cursor into the layer's scene)  // NAME 1 [layer]: what the windows pass
-	virtual void Unknown_64(AABoxClass &box);							// +0x64 0x6AB080 (the text's bounding box)
+	virtual void Get_Bounding_Box(AABoxClass &box) const;							// +0x64 0x6AB080 (the text's bounding box)  // NAME 3: override of the NAME 5 virtual
 	virtual void Unknown_74(bool on);									// +0x74 0x6AACD0 (off: the cursor hidden)  // NAME 1 [on]: neutral
 
 	void Unknown_6AAD10();												// 0x6AAD10 (every frame: G_ASSERT 'font', FAIL_IF 'max >= 255': the text redrawn, the cursor blinked)

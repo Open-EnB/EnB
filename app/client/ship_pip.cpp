@@ -291,7 +291,7 @@ void ShipPIPClass::Unknown_80()
 	}
 }
 
-// NOT EXACT: ShipPIPClass, frame (sub esp 0xA0 against 0x74: the client keeps a Matrix3D temporary for +0x6C's Set(Vector3), the bone index in ebp)
+// +0x6C is an identity Matrix3D local post-translated in Z (the client's 48 bytes at esp+0x80; Translate_Z folds the identity's 0 * z into one fld of 0.0 for X and Y)
 // @0x80C640
 void ShipPIPClass::Unknown_7C(const RefCountPtr<RenderObjClass> &model)
 {
@@ -311,7 +311,9 @@ void ShipPIPClass::Unknown_7C(const RefCountPtr<RenderObjClass> &model)
 		Unknown0B0 = sphere.Radius * Unknown0EC;
 	}
 	Unknown0B4 = distance;
-	Unknown06C.Set(Vector3(0.0f, 0.0f, distance));
+	Matrix3D translation(true);
+	translation.Translate_Z(distance);
+	Unknown06C = translation;
 	Unknown04C->Add(Scene.Peek());
 	Unknown050->Add(Scene.Peek());
 	FloatParent->Add(Scene.Peek());
@@ -373,7 +375,7 @@ void ShipPIPClass::Unknown_84(const RefCountPtr<RenderObjClass> &model)
 	Unknown_90();
 }
 
-// NOT EXACT: ShipPIPClass, frame (the trackball's Matrix3D inverse and Quaternion swap stack slots, 0x64 against 0x24)
+// NOT EXACT: ShipPIPClass, order (one mov ecx, edi two FPU rows late in the inlined Translate(-center); attempts.py show 0x80CE10)
 // @0x80CE10
 void ShipPIPClass::Unknown_78()
 {
@@ -412,7 +414,7 @@ void ShipPIPClass::Unknown_78()
 	}
 	if (Unknown0C0 == 0.0f && Unknown0C4 == 0.0f) {
 		if (Unknown0C8 != 0.0f) {
-			float distance = Unknown_80E7A0() * time * Unknown0C8;
+			float distance = Unknown_80E7A0() * time; distance *= Unknown0C8;
 			Unknown_Zoom(this, distance);
 			Unknown_90();
 			return;
@@ -434,13 +436,13 @@ void ShipPIPClass::Unknown_78()
 			return;
 		}
 	} else {
-		Unknown_80E020(Unknown_80E7A0() * time * Unknown0C0, Unknown_80E7A0() * Unknown0C4 * time);
+		Unknown_80E020((Unknown_80E7A0() * time) * Unknown0C0, Unknown_80E7A0() * Unknown0C4 * time);
 		Unknown_90();
 	}
 }
 
 // @0x80D540
-bool ShipPIPClass::Unknown_30(float x, float y)
+bool ShipPIPClass::Is_Over(float x, float y)
 {
 	if (Is_Enabled()) {
 		int px = (int)(x * 640.0f - Unknown064.X);
@@ -454,7 +456,7 @@ bool ShipPIPClass::Unknown_30(float x, float y)
 	return(false);
 }
 
-// NOT EXACT: r15/zoom matched (res 116->31, raw 147->41); remaining: r17/r19 Translate FPU order and eax vs ecx at 4 Unknown_80E7D0() sites
+// NOT EXACT: res 26 (raw 34); the second Translate on a Vector3 local of the negated center matches; remaining: r17 Translate FPU order and eax vs ecx at 4 Unknown_80E7D0() sites
 // @0x80D5E0
 bool ShipPIPClass::Unknown_2C(KernelEventClass *event, float x, float y, unsigned int mask)
 {
@@ -522,7 +524,8 @@ bool ShipPIPClass::Unknown_2C(KernelEventClass *event, float x, float y, unsigne
 			Vector3 center = inverse.Get_Translation();
 			Unknown06C.Translate(center);
 			Matrix3D::Multiply(Unknown06C, Build_Matrix3D(q), &Unknown06C);
-			Unknown06C.Translate(-center.X, -center.Y, -center.Z);
+			Vector3 back(-center.X, -center.Y, -center.Z);
+			Unknown06C.Translate(back);
 			Unknown_90();
 			Unknown09C = Unknown0A4;
 			Unknown0A0 = Unknown0A8;
@@ -546,7 +549,7 @@ bool ShipPIPClass::Unknown_2C(KernelEventClass *event, float x, float y, unsigne
 				mouse->Unknown_515120(0x18);
 			}
 			Unknown_42ED80();
-			Unknown_30(Unknown_42EC90(), Unknown_42ECC0());
+			Is_Over(Unknown_42EC90(), Unknown_42ECC0());
 			Unknown09C = Unknown0A4;
 			Unknown0A0 = Unknown0A8;
 			return(true);
@@ -569,7 +572,7 @@ bool ShipPIPClass::Unknown_2C(KernelEventClass *event, float x, float y, unsigne
 				}
 			}
 			Unknown_42ED80();
-			Unknown_30(Unknown_42EC90(), Unknown_42ECC0());
+			Is_Over(Unknown_42EC90(), Unknown_42ECC0());
 			Unknown0A0 = Unknown0A8;
 			return(true);
 		}

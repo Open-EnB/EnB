@@ -1,0 +1,31 @@
+HYPOTHESIS = "0x6F4610: a float accessor for the turn (+0x144) gives the vtable phase (246 -> 8) but an x87 copy and the find's eax/edx: keep the integer copy (turn = Unknown144) and spend the accessor as a dead read (D272) at several places, or bind its result other ways"
+FILE = 'app/client/co.cpp'
+SYMBOL = 'ClientObjectClass::Unknown_28'
+ADDRESS = 0x6F4610
+
+src = open(FILE, encoding='latin-1').read().replace('\r\n', '\n')
+start = src.index('Matrix3D ClientObjectClass::Unknown_28(bool thrust)\n{')
+end = src.index('\n}\n', start) + 3
+BASE = src[start:end]
+T0 = '\t\tfloat turn = Unknown144;\n'
+HDR = 'app/client/co.h'
+HA = '\tfloat Unknown144;'
+ACC = (HDR, HA, '\tfloat Get_Turn() { return(Unknown144); }\n' + HA)
+
+def r(*pairs):
+    t = BASE
+    for o, n in pairs:
+        assert o in t, o
+        t = t.replace(o, n, 1)
+    return [ACC, (FILE, BASE, t)]
+
+FIND = '\t\t\t\tDeltaTemplateClass<int> *t = Unknown_Find_Aux('
+FORMS = {
+    'dead_before_turn': r((T0, '\t\tGet_Turn();\n' + T0)),
+    'dead_after_turn': r((T0, T0 + '\t\tGet_Turn();\n')),
+    'dead_in_block': r(('\t\t\tbool on = false;\n\n', '\t\t\tbool on = false;\n\t\t\tGet_Turn();\n')),
+    'dead_at_done': r(('done:\n', 'done:\n\tGet_Turn();\n')),
+    'dead_at_end': r(('\treturn(tm);\n}', '\tGet_Turn();\n\treturn(tm);\n}')),
+    'const_turn': r((T0, '\t\tconst float turn = Get_Turn();\n')),
+    'turn_split_acc': r((T0, '\t\tfloat turn;\n\t\tturn = Get_Turn();\n')),
+}

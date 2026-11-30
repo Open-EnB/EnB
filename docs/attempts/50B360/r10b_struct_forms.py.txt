@@ -1,0 +1,984 @@
+import re
+
+HYPOTHESIS = ("0x50B360 R10b round b: r1 is the scheduler placing the ??_H pushes one slot later than the client among the +0x64..+0x6C "
+              "stores; an inline sub-object constructor changes the IR the scheduler sees: the Graphics_* option group +0x50..+0x69 "
+              "(0x514480 reads / sets it as one group) as a struct member with its own inline ctor (all 8, the 6 options, the 2 flags), "
+              "the 0x5146D0 group +0x6C..+0x7C likewise; all on W9c's k0")
+FILE = 'app/client/mainview.cpp'
+SYMBOL = 'MainViewClass::MainViewClass'
+ADDRESS = 0x50B360
+
+NE = '// NOT EXACT: scheduling only (the array-ctor pushes, the 0.5 / 1.0 constants, one register); attempts.csv 0x50B360\n'
+ACC = 'static inline SpaceClientClass *Task_Client(ClientTaskClass *task) { return(task->Client); }\n'
+NEWL = '\tCameraEffects = new CameraEffectsClass(this, ctask->Client);\n'
+NEWK = '\tCameraEffectsClass *&effects = CameraEffects; effects = new CameraEffectsClass(this, Task_Client(ctask));\n'
+
+CPP = open('app/client/mainview.cpp', encoding='latin-1', newline='').read()
+HDR = open('app/client/sclient.h', encoding='latin-1', newline='').read()
+
+OPT = ['GraphicsDefault', 'GraphicsGamma', 'GraphicsLandPoly', 'GraphicsLandDetail', 'GraphicsSpacePoly', 'GraphicsTextureSize']
+FLG = ['GraphicsChanged', 'DefaultChanged']
+SET = ['Gamma', 'LandPolyBudget', 'LandLOD', 'PolyBudget', 'TextureReduction']
+INIT = {'GraphicsDefault': 'false', 'GraphicsChanged': 'false', 'DefaultChanged': 'false'}
+
+HDR_LINES = {}
+for line in HDR.split('\n'):
+	m = re.match(r'\t(\w[\w ]*?\*?)\s*(\w+);', line)
+	if m and m.group(2) in OPT + FLG + SET and m.group(2) not in HDR_LINES:
+		HDR_LINES[m.group(2)] = (line + '\n', m.group(1).strip())
+
+
+def group(names, sname, iname):
+	"""Header hunks: the first member line becomes the struct with an inline ctor, the others blank lines (no line shift)."""
+	fields = ' '.join('%s %s;' % (HDR_LINES[n][1], n) for n in names)
+	inits = ', '.join('%s(%s)' % (n, INIT.get(n, '0')) for n in names)
+	hunks = []
+	first = HDR_LINES[names[0]][0]
+	hunks.append(('app/client/sclient.h', first, '\tstruct %s { %s %s() : %s {} } %s;\n' % (sname, fields, sname, inits, iname)))
+	for n in names[1:]:
+		hunks.append(('app/client/sclient.h', HDR_LINES[n][0], '\n'))
+	return hunks
+
+
+def cpp_form(groups):
+	text = CPP.replace(NE, ACC, 1).replace(NEWL, NEWK, 1)
+	ctor_start = text.index('MainViewClass::MainViewClass(ClientTaskClass *ctask) :')
+	body = text.index('\n{\n', ctor_start)
+	head, init, tail = text[:ctor_start], text[ctor_start:body], text[body:]
+	for names, iname in groups:
+		for n in names:
+			init = re.sub(r'\b%s\([^()]*\), ?' % n, '', init, count=1)
+		init = init.replace('Unknown65B810ViewClass(ctask, 0),\n', 'Unknown65B810ViewClass(ctask, 0),\n', 1)
+		for n in names:
+			pat = re.compile(r'(?<![\w.>])%s\b' % n)
+			head = pat.sub(iname + '.' + n, head)
+			tail = pat.sub(iname + '.' + n, tail)
+	return [('app/client/mainview.cpp', CPP, head + init + tail)]
+
+
+def form(*groups):
+	hunks = cpp_form([(g[0], g[2]) for g in groups])
+	for names, sname, iname in groups:
+		hunks += group(names, sname, iname)
+	return hunks
+
+
+G8 = (OPT + FLG, 'GraphicsStruct', 'GraphicsOptions')
+G6 = (OPT, 'GraphicsStruct', 'GraphicsOptions')
+G2 = (FLG, 'GraphicsFlagsStruct', 'GraphicsFlags')
+G5 = (SET, 'SettingsStruct', 'Settings')
+
+FORMS = {
+	'k0': [(NE, ACC), (NEWL, NEWK)],
+	's8': form(G8),
+	's6': form(G6),
+	's2': form(G2),
+	's6_2': form(G6, G2),
+	's5': form(G5),
+	's8_5': form(G8, G5),
+}
+import re
+
+HYPOTHESIS = ("0x50B360 R10b round b: r1 is the scheduler placing the ??_H pushes one slot later than the client among the +0x64..+0x6C "
+              "stores; an inline sub-object constructor changes the IR the scheduler sees: the Graphics_* option group +0x50..+0x69 "
+              "(0x514480 reads / sets it as one group) as a struct member with its own inline ctor (all 8, the 6 options, the 2 flags), "
+              "the 0x5146D0 group +0x6C..+0x7C likewise; all on W9c's k0")
+FILE = 'app/client/mainview.cpp'
+SYMBOL = 'MainViewClass::MainViewClass'
+ADDRESS = 0x50B360
+
+NE = '// NOT EXACT: scheduling only (the array-ctor pushes, the 0.5 / 1.0 constants, one register); attempts.csv 0x50B360\n'
+ACC = 'static inline SpaceClientClass *Task_Client(ClientTaskClass *task) { return(task->Client); }\n'
+NEWL = '\tCameraEffects = new CameraEffectsClass(this, ctask->Client);\n'
+NEWK = '\tCameraEffectsClass *&effects = CameraEffects; effects = new CameraEffectsClass(this, Task_Client(ctask));\n'
+
+CPP = open('app/client/mainview.cpp', encoding='latin-1', newline='').read()
+HDR = open('app/client/sclient.h', encoding='latin-1', newline='').read()
+
+OPT = ['GraphicsDefault', 'GraphicsGamma', 'GraphicsLandPoly', 'GraphicsLandDetail', 'GraphicsSpacePoly', 'GraphicsTextureSize']
+FLG = ['GraphicsChanged', 'DefaultChanged']
+SET = ['Gamma', 'LandPolyBudget', 'LandLOD', 'PolyBudget', 'TextureReduction']
+INIT = {'GraphicsDefault': 'false', 'GraphicsChanged': 'false', 'DefaultChanged': 'false'}
+
+HDR_LINES = {}
+for line in HDR.split('\n'):
+	m = re.match(r'\t(\w[\w ]*?\*?)\s*(\w+);', line)
+	if m and m.group(2) in OPT + FLG + SET and m.group(2) not in HDR_LINES:
+		HDR_LINES[m.group(2)] = (line + '\n', m.group(1).strip())
+
+
+def group(names, sname, iname, style='init'):
+	"""Header hunks: the first member line becomes the struct with an inline ctor, the others blank lines (no line shift)."""
+	fields = ' '.join('%s %s;' % (HDR_LINES[n][1], n) for n in names)
+	if style == 'init':
+		ctor = '%s() : %s {}' % (sname, ', '.join('%s(%s)' % (n, INIT.get(n, '0')) for n in names))
+	else:
+		order = names if style == 'body' else list(reversed(names))
+		ctor = '%s() { %s }' % (sname, ' '.join('%s = %s;' % (n, INIT.get(n, '0')) for n in order))
+	hunks = []
+	first = HDR_LINES[names[0]][0]
+	hunks.append(('app/client/sclient.h', first, '\tstruct %s { %s %s } %s;\n' % (sname, fields, ctor, iname)))
+	for n in names[1:]:
+		hunks.append(('app/client/sclient.h', HDR_LINES[n][0], '\n'))
+	return hunks
+
+
+def cpp_form(groups):
+	text = CPP.replace(NE, ACC, 1).replace(NEWL, NEWK, 1)
+	ctor_start = text.index('MainViewClass::MainViewClass(ClientTaskClass *ctask) :')
+	body = text.index('\n{\n', ctor_start)
+	head, init, tail = text[:ctor_start], text[ctor_start:body], text[body:]
+	for names, iname in groups:
+		for n in names:
+			init = re.sub(r'\b%s\([^()]*\), ?' % n, '', init, count=1)
+		init = init.replace('Unknown65B810ViewClass(ctask, 0),\n', 'Unknown65B810ViewClass(ctask, 0),\n', 1)
+		for n in names:
+			pat = re.compile(r'(?<![\w.>])%s\b' % n)
+			head = pat.sub(iname + '.' + n, head)
+			tail = pat.sub(iname + '.' + n, tail)
+	return [('app/client/mainview.cpp', CPP, head + init + tail)]
+
+
+def form(*groups):
+	hunks = cpp_form([(g[0], g[2]) for g in groups])
+	for g in groups:
+		hunks += group(*g)
+	return hunks
+
+
+G2 = (FLG, 'GraphicsFlagsStruct', 'GraphicsFlags')
+G2B = (FLG, 'GraphicsFlagsStruct', 'GraphicsFlags', 'body')
+G2R = (FLG, 'GraphicsFlagsStruct', 'GraphicsFlags', 'rev')
+GA = (['GraphicsChanged'], 'GraphicsChangedStruct', 'GraphicsChangedFlag')
+GB = (['DefaultChanged'], 'DefaultChangedStruct', 'DefaultChangedFlag')
+G6 = (OPT, 'GraphicsStruct', 'GraphicsOptions')
+G5 = (SET, 'SettingsStruct', 'Settings')
+
+
+def nok0(hunks):
+	f = hunks[0]
+	return [(f[0], f[1], f[2].replace(ACC, NE, 1).replace(NEWK, NEWL, 1))] + hunks[1:]
+
+
+def acc_only(hunks):
+	f = hunks[0]
+	return [(f[0], f[1], f[2].replace(NEWK, '\tCameraEffects = new CameraEffectsClass(this, Task_Client(ctask));\n', 1))] + hunks[1:]
+
+
+FORMS = {
+	's2': form(G2),
+	's2body': form(G2B),
+	's2rev': form(G2R),
+	'sa': form(GA),
+	'sb': form(GB),
+	'sab': form(GA, GB),
+	's2_5': form(G2, G5),
+	's2_nok0': nok0(form(G2)),
+	's2_acc': acc_only(form(G2)),
+	's6_2body': form(G6, G2B),
+}
+import re
+
+HYPOTHESIS = ("0x50B360 R10b round b: r1 is the scheduler placing the ??_H pushes one slot later than the client among the +0x64..+0x6C "
+              "stores; an inline sub-object constructor changes the IR the scheduler sees: the Graphics_* option group +0x50..+0x69 "
+              "(0x514480 reads / sets it as one group) as a struct member with its own inline ctor (all 8, the 6 options, the 2 flags), "
+              "the 0x5146D0 group +0x6C..+0x7C likewise; all on W9c's k0")
+FILE = 'app/client/mainview.cpp'
+SYMBOL = 'MainViewClass::MainViewClass'
+ADDRESS = 0x50B360
+
+NE = '// NOT EXACT: scheduling only (the array-ctor pushes, the 0.5 / 1.0 constants, one register); attempts.csv 0x50B360\n'
+ACC = 'static inline SpaceClientClass *Task_Client(ClientTaskClass *task) { return(task->Client); }\n'
+NEWL = '\tCameraEffects = new CameraEffectsClass(this, ctask->Client);\n'
+NEWK = '\tCameraEffectsClass *&effects = CameraEffects; effects = new CameraEffectsClass(this, Task_Client(ctask));\n'
+
+CPP = open('app/client/mainview.cpp', encoding='latin-1', newline='').read()
+HDR = open('app/client/sclient.h', encoding='latin-1', newline='').read()
+
+OPT = ['GraphicsDefault', 'GraphicsGamma', 'GraphicsLandPoly', 'GraphicsLandDetail', 'GraphicsSpacePoly', 'GraphicsTextureSize']
+FLG = ['GraphicsChanged', 'DefaultChanged']
+SET = ['Gamma', 'LandPolyBudget', 'LandLOD', 'PolyBudget', 'TextureReduction']
+INIT = {'GraphicsDefault': 'false', 'GraphicsChanged': 'false', 'DefaultChanged': 'false'}
+
+HDR_LINES = {}
+for line in HDR.split('\n'):
+	m = re.match(r'\t(\w[\w ]*?\*?)\s*(\w+);', line)
+	if m and m.group(2) in OPT + FLG + SET and m.group(2) not in HDR_LINES:
+		HDR_LINES[m.group(2)] = (line + '\n', m.group(1).strip())
+
+
+def group(names, sname, iname, style='init'):
+	"""Header hunks: the first member line becomes the struct with an inline ctor, the others blank lines (no line shift)."""
+	fields = ' '.join('%s %s;' % (HDR_LINES[n][1], n) for n in names)
+	if style == 'init':
+		ctor = '%s() : %s {}' % (sname, ', '.join('%s(%s)' % (n, INIT.get(n, '0')) for n in names))
+	else:
+		order = names if style == 'body' else list(reversed(names))
+		ctor = '%s() { %s }' % (sname, ' '.join('%s = %s;' % (n, INIT.get(n, '0')) for n in order))
+	hunks = []
+	first = HDR_LINES[names[0]][0]
+	hunks.append(('app/client/sclient.h', first, '\tstruct %s { %s %s } %s;\n' % (sname, fields, ctor, iname)))
+	for n in names[1:]:
+		hunks.append(('app/client/sclient.h', HDR_LINES[n][0], '\n'))
+	return hunks
+
+
+def cpp_form(groups):
+	text = CPP.replace(NE, ACC, 1).replace(NEWL, NEWK, 1)
+	ctor_start = text.index('MainViewClass::MainViewClass(ClientTaskClass *ctask) :')
+	body = text.index('\n{\n', ctor_start)
+	head, init, tail = text[:ctor_start], text[ctor_start:body], text[body:]
+	for names, iname in groups:
+		for n in names:
+			init = re.sub(r'\b%s\([^()]*\), ?' % n, '', init, count=1)
+		init = init.replace('Unknown65B810ViewClass(ctask, 0),\n', 'Unknown65B810ViewClass(ctask, 0),\n', 1)
+		for n in names:
+			pat = re.compile(r'(?<![\w.>])%s\b' % n)
+			head = pat.sub(iname + '.' + n, head)
+			tail = pat.sub(iname + '.' + n, tail)
+	return [('app/client/mainview.cpp', CPP, head + init + tail)]
+
+
+def form(*groups):
+	hunks = cpp_form([(g[0], g[2]) for g in groups])
+	for g in groups:
+		hunks += group(*g)
+	return hunks
+
+
+G2 = (FLG, 'GraphicsFlagsStruct', 'GraphicsFlags')
+G2B = (FLG, 'GraphicsFlagsStruct', 'GraphicsFlags', 'body')
+G2R = (FLG, 'GraphicsFlagsStruct', 'GraphicsFlags', 'rev')
+GA = (['GraphicsChanged'], 'GraphicsChangedStruct', 'GraphicsChangedFlag')
+GB = (['DefaultChanged'], 'DefaultChangedStruct', 'DefaultChangedFlag')
+G6 = (OPT, 'GraphicsStruct', 'GraphicsOptions')
+G5 = (SET, 'SettingsStruct', 'Settings')
+
+
+def nok0(hunks):
+	f = hunks[0]
+	return [(f[0], f[1], f[2].replace(ACC, NE, 1).replace(NEWK, NEWL, 1))] + hunks[1:]
+
+
+def acc_only(hunks):
+	f = hunks[0]
+	return [(f[0], f[1], f[2].replace(NEWK, '\tCameraEffects = new CameraEffectsClass(this, Task_Client(ctask));\n', 1))] + hunks[1:]
+
+
+HYPOTHESIS = ("0x50B360 R10b round d: s2 (the +0x68 / +0x69 flags as one sub-object with an inline ctor) cut r1 6 -> 4 (push G now the client's); "
+              "the client's pushes fall at the +0x64|+0x68, +0x68|+0x69 and +0x69|+0x6C boundaries: groupings that split the two flags "
+              "(the options with GraphicsChanged, DefaultChanged alone or with nothing), with the 0x5146D0 group")
+G7 = (OPT + ['GraphicsChanged'], 'GraphicsStruct', 'GraphicsOptions')
+G6A = (OPT, 'GraphicsStruct', 'GraphicsOptions')
+FORMS = {
+	's7': form(G7),
+	's7_b': form(G7, GB),
+	's6_a': form(G6A, GA),
+	's6_a_b': form(G6A, GA, GB),
+	's6_a_b_5': form(G6A, GA, GB, G5),
+	's2_5r': form(G2R, G5),
+	'sab_5': form(GA, GB, G5),
+	's7_b_5': form(G7, GB, G5),
+	'sb_5': form(GB, G5),
+	'sa_5': form(GA, G5),
+}
+import re
+
+HYPOTHESIS = ("0x50B360 R10b round b: r1 is the scheduler placing the ??_H pushes one slot later than the client among the +0x64..+0x6C "
+              "stores; an inline sub-object constructor changes the IR the scheduler sees: the Graphics_* option group +0x50..+0x69 "
+              "(0x514480 reads / sets it as one group) as a struct member with its own inline ctor (all 8, the 6 options, the 2 flags), "
+              "the 0x5146D0 group +0x6C..+0x7C likewise; all on W9c's k0")
+FILE = 'app/client/mainview.cpp'
+SYMBOL = 'MainViewClass::MainViewClass'
+ADDRESS = 0x50B360
+
+NE = '// NOT EXACT: scheduling only (the array-ctor pushes, the 0.5 / 1.0 constants, one register); attempts.csv 0x50B360\n'
+ACC = 'static inline SpaceClientClass *Task_Client(ClientTaskClass *task) { return(task->Client); }\n'
+NEWL = '\tCameraEffects = new CameraEffectsClass(this, ctask->Client);\n'
+NEWK = '\tCameraEffectsClass *&effects = CameraEffects; effects = new CameraEffectsClass(this, Task_Client(ctask));\n'
+
+CPP = open('app/client/mainview.cpp', encoding='latin-1', newline='').read()
+HDR = open('app/client/sclient.h', encoding='latin-1', newline='').read()
+
+OPT = ['GraphicsDefault', 'GraphicsGamma', 'GraphicsLandPoly', 'GraphicsLandDetail', 'GraphicsSpacePoly', 'GraphicsTextureSize']
+FLG = ['GraphicsChanged', 'DefaultChanged']
+SET = ['Gamma', 'LandPolyBudget', 'LandLOD', 'PolyBudget', 'TextureReduction']
+INIT = {'GraphicsDefault': 'false', 'GraphicsChanged': 'false', 'DefaultChanged': 'false'}
+
+HDR_LINES = {}
+for line in HDR.split('\n'):
+	m = re.match(r'\t(\w[\w ]*?\*?)\s*(\w+);', line)
+	if m and m.group(2) in OPT + FLG + SET and m.group(2) not in HDR_LINES:
+		HDR_LINES[m.group(2)] = (line + '\n', m.group(1).strip())
+
+
+def group(names, sname, iname, style='init'):
+	"""Header hunks: the first member line becomes the struct with an inline ctor, the others blank lines (no line shift)."""
+	fields = ' '.join('%s %s;' % (HDR_LINES[n][1], n) for n in names)
+	if style == 'init':
+		ctor = '%s() : %s {}' % (sname, ', '.join('%s(%s)' % (n, INIT.get(n, '0')) for n in names))
+	elif style == 'mixed':
+		ctor = '%s() : %s(%s) { %s }' % (sname, names[0], INIT.get(names[0], '0'),
+		                                  ' '.join('%s = %s;' % (n, INIT.get(n, '0')) for n in names[1:]))
+	elif style.startswith('reset'):
+		order = names if style == 'reset' else list(reversed(names))
+		ctor = 'void Reset() { %s } %s() { Reset(); }' % (' '.join('%s = %s;' % (n, INIT.get(n, '0')) for n in order), sname)
+	elif style.startswith('initreset'):
+		order = names if style == 'initreset' else list(reversed(names))
+		ctor = 'void Reset() { %s } %s() : %s { }' % (' '.join('%s = %s;' % (n, INIT.get(n, '0')) for n in order), sname,
+		                                              ', '.join('%s(%s)' % (n, INIT.get(n, '0')) for n in names))
+	else:
+		order = names if style == 'body' else list(reversed(names))
+		ctor = '%s() { %s }' % (sname, ' '.join('%s = %s;' % (n, INIT.get(n, '0')) for n in order))
+	hunks = []
+	first = HDR_LINES[names[0]][0]
+	hunks.append(('app/client/sclient.h', first, '\tstruct %s { %s %s } %s;\n' % (sname, fields, ctor, iname)))
+	for n in names[1:]:
+		hunks.append(('app/client/sclient.h', HDR_LINES[n][0], '\n'))
+	return hunks
+
+
+def cpp_form(groups):
+	text = CPP.replace(NE, ACC, 1).replace(NEWL, NEWK, 1)
+	ctor_start = text.index('MainViewClass::MainViewClass(ClientTaskClass *ctask) :')
+	body = text.index('\n{\n', ctor_start)
+	head, init, tail = text[:ctor_start], text[ctor_start:body], text[body:]
+	for names, iname in groups:
+		for n in names:
+			init = re.sub(r'\b%s\([^()]*\), ?' % n, '', init, count=1)
+		init = init.replace('Unknown65B810ViewClass(ctask, 0),\n', 'Unknown65B810ViewClass(ctask, 0),\n', 1)
+		for n in names:
+			pat = re.compile(r'(?<![\w.>])%s\b' % n)
+			head = pat.sub(iname + '.' + n, head)
+			tail = pat.sub(iname + '.' + n, tail)
+	return [('app/client/mainview.cpp', CPP, head + init + tail)]
+
+
+def form(*groups):
+	hunks = cpp_form([(g[0], g[2]) for g in groups])
+	for g in groups:
+		hunks += group(*g)
+	return hunks
+
+
+G2 = (FLG, 'GraphicsFlagsStruct', 'GraphicsFlags')
+G2B = (FLG, 'GraphicsFlagsStruct', 'GraphicsFlags', 'body')
+G2R = (FLG, 'GraphicsFlagsStruct', 'GraphicsFlags', 'rev')
+GA = (['GraphicsChanged'], 'GraphicsChangedStruct', 'GraphicsChangedFlag')
+GB = (['DefaultChanged'], 'DefaultChangedStruct', 'DefaultChangedFlag')
+G6 = (OPT, 'GraphicsStruct', 'GraphicsOptions')
+G5 = (SET, 'SettingsStruct', 'Settings')
+
+
+def nok0(hunks):
+	f = hunks[0]
+	return [(f[0], f[1], f[2].replace(ACC, NE, 1).replace(NEWK, NEWL, 1))] + hunks[1:]
+
+
+def acc_only(hunks):
+	f = hunks[0]
+	return [(f[0], f[1], f[2].replace(NEWK, '\tCameraEffects = new CameraEffectsClass(this, Task_Client(ctask));\n', 1))] + hunks[1:]
+
+
+HYPOTHESIS = ("0x50B360 R10b round e on s2 (flags struct, 4: +0x69 stored before lea / push 3, the client's after push 3): the flags "
+              "struct's ctor forms: mixed init / body, an inline Reset() (0x514480 clears DefaultChanged then GraphicsChanged) called "
+              "from the ctor in both orders, a Reset() member beside the init-list ctor; with the options struct")
+FORMS = {
+	's2mixed': form((FLG, 'GraphicsFlagsStruct', 'GraphicsFlags', 'mixed')),
+	's2reset': form((FLG, 'GraphicsFlagsStruct', 'GraphicsFlags', 'reset')),
+	's2resetrev': form((FLG, 'GraphicsFlagsStruct', 'GraphicsFlags', 'resetrev')),
+	's2initreset': form((FLG, 'GraphicsFlagsStruct', 'GraphicsFlags', 'initreset')),
+	's6_2reset': form(G6, (FLG, 'GraphicsFlagsStruct', 'GraphicsFlags', 'reset')),
+	's6_2resetrev': form(G6, (FLG, 'GraphicsFlagsStruct', 'GraphicsFlags', 'resetrev')),
+	's6body_2': form((OPT, 'GraphicsStruct', 'GraphicsOptions', 'body'), G2),
+	's6rev_2': form((OPT, 'GraphicsStruct', 'GraphicsOptions', 'rev'), G2),
+}
+import re
+
+HYPOTHESIS = ("0x50B360 R10b round b: r1 is the scheduler placing the ??_H pushes one slot later than the client among the +0x64..+0x6C "
+              "stores; an inline sub-object constructor changes the IR the scheduler sees: the Graphics_* option group +0x50..+0x69 "
+              "(0x514480 reads / sets it as one group) as a struct member with its own inline ctor (all 8, the 6 options, the 2 flags), "
+              "the 0x5146D0 group +0x6C..+0x7C likewise; all on W9c's k0")
+FILE = 'app/client/mainview.cpp'
+SYMBOL = 'MainViewClass::MainViewClass'
+ADDRESS = 0x50B360
+
+NE = '// NOT EXACT: scheduling only (the array-ctor pushes, the 0.5 / 1.0 constants, one register); attempts.csv 0x50B360\n'
+ACC = 'static inline SpaceClientClass *Task_Client(ClientTaskClass *task) { return(task->Client); }\n'
+NEWL = '\tCameraEffects = new CameraEffectsClass(this, ctask->Client);\n'
+NEWK = '\tCameraEffectsClass *&effects = CameraEffects; effects = new CameraEffectsClass(this, Task_Client(ctask));\n'
+
+CPP = open('app/client/mainview.cpp', encoding='latin-1', newline='').read()
+HDR = open('app/client/sclient.h', encoding='latin-1', newline='').read()
+
+OPT = ['GraphicsDefault', 'GraphicsGamma', 'GraphicsLandPoly', 'GraphicsLandDetail', 'GraphicsSpacePoly', 'GraphicsTextureSize']
+FLG = ['GraphicsChanged', 'DefaultChanged']
+SET = ['Gamma', 'LandPolyBudget', 'LandLOD', 'PolyBudget', 'TextureReduction']
+INIT = {'GraphicsDefault': 'false', 'GraphicsChanged': 'false', 'DefaultChanged': 'false'}
+
+HDR_LINES = {}
+for line in HDR.split('\n'):
+	m = re.match(r'\t(\w[\w ]*?\*?)\s*(\w+);', line)
+	if m and m.group(2) in OPT + FLG + SET and m.group(2) not in HDR_LINES:
+		HDR_LINES[m.group(2)] = (line + '\n', m.group(1).strip())
+
+
+def group(names, sname, iname, style='init'):
+	"""Header hunks: the first member line becomes the struct with an inline ctor, the others blank lines (no line shift)."""
+	fields = ' '.join('%s %s;' % (HDR_LINES[n][1], n) for n in names)
+	if style == 'init':
+		ctor = '%s() : %s {}' % (sname, ', '.join('%s(%s)' % (n, INIT.get(n, '0')) for n in names))
+	elif style == 'mixed':
+		ctor = '%s() : %s(%s) { %s }' % (sname, names[0], INIT.get(names[0], '0'),
+		                                  ' '.join('%s = %s;' % (n, INIT.get(n, '0')) for n in names[1:]))
+	elif style.startswith('reset'):
+		order = names if style == 'reset' else list(reversed(names))
+		ctor = 'void Reset() { %s } %s() { Reset(); }' % (' '.join('%s = %s;' % (n, INIT.get(n, '0')) for n in order), sname)
+	elif style.startswith('initreset'):
+		order = names if style == 'initreset' else list(reversed(names))
+		ctor = 'void Reset() { %s } %s() : %s { }' % (' '.join('%s = %s;' % (n, INIT.get(n, '0')) for n in order), sname,
+		                                              ', '.join('%s(%s)' % (n, INIT.get(n, '0')) for n in names))
+	else:
+		order = names if style == 'body' else list(reversed(names))
+		ctor = '%s() { %s }' % (sname, ' '.join('%s = %s;' % (n, INIT.get(n, '0')) for n in order))
+	hunks = []
+	first = HDR_LINES[names[0]][0]
+	hunks.append(('app/client/sclient.h', first, '\tstruct %s { %s %s } %s;\n' % (sname, fields, ctor, iname)))
+	for n in names[1:]:
+		hunks.append(('app/client/sclient.h', HDR_LINES[n][0], '\n'))
+	return hunks
+
+
+def cpp_form(groups):
+	text = CPP.replace(NE, ACC, 1).replace(NEWL, NEWK, 1)
+	ctor_start = text.index('MainViewClass::MainViewClass(ClientTaskClass *ctask) :')
+	body = text.index('\n{\n', ctor_start)
+	head, init, tail = text[:ctor_start], text[ctor_start:body], text[body:]
+	for names, iname in groups:
+		for n in names:
+			init = re.sub(r'\b%s\([^()]*\), ?' % n, '', init, count=1)
+		init = init.replace('Unknown65B810ViewClass(ctask, 0),\n', 'Unknown65B810ViewClass(ctask, 0),\n', 1)
+		for n in names:
+			pat = re.compile(r'(?<![\w.>])%s\b' % n)
+			head = pat.sub(iname + '.' + n, head)
+			tail = pat.sub(iname + '.' + n, tail)
+	return [('app/client/mainview.cpp', CPP, head + init + tail)]
+
+
+def form(*groups):
+	hunks = cpp_form([(g[0], g[2]) for g in groups])
+	for g in groups:
+		hunks += group(*g)
+	return hunks
+
+
+G2 = (FLG, 'GraphicsFlagsStruct', 'GraphicsFlags')
+G2B = (FLG, 'GraphicsFlagsStruct', 'GraphicsFlags', 'body')
+G2R = (FLG, 'GraphicsFlagsStruct', 'GraphicsFlags', 'rev')
+GA = (['GraphicsChanged'], 'GraphicsChangedStruct', 'GraphicsChangedFlag')
+GB = (['DefaultChanged'], 'DefaultChangedStruct', 'DefaultChangedFlag')
+G6 = (OPT, 'GraphicsStruct', 'GraphicsOptions')
+G5 = (SET, 'SettingsStruct', 'Settings')
+
+
+def nok0(hunks):
+	f = hunks[0]
+	return [(f[0], f[1], f[2].replace(ACC, NE, 1).replace(NEWK, NEWL, 1))] + hunks[1:]
+
+
+def acc_only(hunks):
+	f = hunks[0]
+	return [(f[0], f[1], f[2].replace(NEWK, '\tCameraEffects = new CameraEffectsClass(this, Task_Client(ctask));\n', 1))] + hunks[1:]
+
+
+HYPOTHESIS = ("0x50B360 R10b round f: the pushes land at inline sub-object boundaries (s2: push G before +0x68; s2_5: push 0x10 at "
+              "the end of the +0x6C group); the client's pushes sit before +0x68, between +0x68 / +0x69 and before +0x6C: the flags "
+              "struct with Gamma (+0x68..+0x6F) or the whole 0x5146D0 group (+0x68..+0x7F), the second flag as a nested sub-object")
+
+
+def cpp_prefixed(prefix):
+	"""prefix: {member: 'A.B.'}; members dropped from the MainView init list."""
+	text = CPP.replace(NE, ACC, 1).replace(NEWL, NEWK, 1)
+	ctor_start = text.index('MainViewClass::MainViewClass(ClientTaskClass *ctask) :')
+	body = text.index('\n{\n', ctor_start)
+	head, init, tail = text[:ctor_start], text[ctor_start:body], text[body:]
+	for n, p in prefix.items():
+		init = re.sub(r'\b%s\([^()]*\), ?' % n, '', init, count=1)
+		pat = re.compile(r'(?<![\w.>])%s\b' % n)
+		head = pat.sub(p + n, head)
+		tail = pat.sub(p + n, tail)
+	return [('app/client/mainview.cpp', CPP, head + init + tail)]
+
+
+def hdr(first_name, text, blank_names):
+	h = [('app/client/sclient.h', HDR_LINES[first_name][0], text)]
+	for n in blank_names:
+		h.append(('app/client/sclient.h', HDR_LINES[n][0], '\n'))
+	return h
+
+
+NEST1 = ('\tstruct GraphicsFlagsStruct { bool GraphicsChanged; struct DefaultStruct { bool DefaultChanged; DefaultStruct() : '
+         'DefaultChanged(false) {} } Default; GraphicsFlagsStruct() : GraphicsChanged(false) {} } GraphicsFlags;\n')
+NEST3 = ('\tstruct GraphicsFlagsStruct { struct ChangedStruct { bool GraphicsChanged; ChangedStruct() : GraphicsChanged(false) {} } Changed; '
+         'struct DefaultStruct { bool DefaultChanged; DefaultStruct() : DefaultChanged(false) {} } Default; GraphicsFlagsStruct() {} } GraphicsFlags;\n')
+
+FORMS = {
+	's3g': form((FLG + ['Gamma'], 'GraphicsFlagsStruct', 'GraphicsFlags')),
+	's7g': form((FLG + SET, 'GraphicsFlagsStruct', 'GraphicsFlags')),
+	's6_3g': form(G6, (FLG + ['Gamma'], 'GraphicsFlagsStruct', 'GraphicsFlags')),
+	's6_7g': form(G6, (FLG + SET, 'GraphicsFlagsStruct', 'GraphicsFlags')),
+	'nest1': cpp_prefixed({'GraphicsChanged': 'GraphicsFlags.', 'DefaultChanged': 'GraphicsFlags.Default.'}) +
+	         hdr('GraphicsChanged', NEST1, ['DefaultChanged']),
+	'nest3': cpp_prefixed({'GraphicsChanged': 'GraphicsFlags.Changed.', 'DefaultChanged': 'GraphicsFlags.Default.'}) +
+	         hdr('GraphicsChanged', NEST3, ['DefaultChanged']),
+	's2_g': form(G2, (['Gamma'], 'GammaStruct', 'GammaSetting')),
+	's2_g4': form(G2, (['Gamma'], 'GammaStruct', 'GammaSetting'), (SET[1:], 'BudgetStruct', 'Budgets')),
+}
+import re
+
+HYPOTHESIS = ("0x50B360 R10b round b: r1 is the scheduler placing the ??_H pushes one slot later than the client among the +0x64..+0x6C "
+              "stores; an inline sub-object constructor changes the IR the scheduler sees: the Graphics_* option group +0x50..+0x69 "
+              "(0x514480 reads / sets it as one group) as a struct member with its own inline ctor (all 8, the 6 options, the 2 flags), "
+              "the 0x5146D0 group +0x6C..+0x7C likewise; all on W9c's k0")
+FILE = 'app/client/mainview.cpp'
+SYMBOL = 'MainViewClass::MainViewClass'
+ADDRESS = 0x50B360
+
+NE = '// NOT EXACT: scheduling only (the array-ctor pushes, the 0.5 / 1.0 constants, one register); attempts.csv 0x50B360\n'
+ACC = 'static inline SpaceClientClass *Task_Client(ClientTaskClass *task) { return(task->Client); }\n'
+NEWL = '\tCameraEffects = new CameraEffectsClass(this, ctask->Client);\n'
+NEWK = '\tCameraEffectsClass *&effects = CameraEffects; effects = new CameraEffectsClass(this, Task_Client(ctask));\n'
+
+CPP = open('app/client/mainview.cpp', encoding='latin-1', newline='').read()
+HDR = open('app/client/sclient.h', encoding='latin-1', newline='').read()
+
+OPT = ['GraphicsDefault', 'GraphicsGamma', 'GraphicsLandPoly', 'GraphicsLandDetail', 'GraphicsSpacePoly', 'GraphicsTextureSize']
+FLG = ['GraphicsChanged', 'DefaultChanged']
+SET = ['Gamma', 'LandPolyBudget', 'LandLOD', 'PolyBudget', 'TextureReduction']
+INIT = {'GraphicsDefault': 'false', 'GraphicsChanged': 'false', 'DefaultChanged': 'false'}
+
+HDR_LINES = {}
+for line in HDR.split('\n'):
+	m = re.match(r'\t(\w[\w ]*?\*?)\s*(\w+);', line)
+	if m and m.group(2) in OPT + FLG + SET and m.group(2) not in HDR_LINES:
+		HDR_LINES[m.group(2)] = (line + '\n', m.group(1).strip())
+
+
+def group(names, sname, iname, style='init'):
+	"""Header hunks: the first member line becomes the struct with an inline ctor, the others blank lines (no line shift)."""
+	fields = ' '.join('%s %s;' % (HDR_LINES[n][1], n) for n in names)
+	if style == 'init':
+		ctor = '%s() : %s {}' % (sname, ', '.join('%s(%s)' % (n, INIT.get(n, '0')) for n in names))
+	elif style == 'mixed':
+		ctor = '%s() : %s(%s) { %s }' % (sname, names[0], INIT.get(names[0], '0'),
+		                                  ' '.join('%s = %s;' % (n, INIT.get(n, '0')) for n in names[1:]))
+	elif style.startswith('reset'):
+		order = names if style == 'reset' else list(reversed(names))
+		ctor = 'void Reset() { %s } %s() { Reset(); }' % (' '.join('%s = %s;' % (n, INIT.get(n, '0')) for n in order), sname)
+	elif style.startswith('initreset'):
+		order = names if style == 'initreset' else list(reversed(names))
+		ctor = 'void Reset() { %s } %s() : %s { }' % (' '.join('%s = %s;' % (n, INIT.get(n, '0')) for n in order), sname,
+		                                              ', '.join('%s(%s)' % (n, INIT.get(n, '0')) for n in names))
+	else:
+		order = names if style == 'body' else list(reversed(names))
+		ctor = '%s() { %s }' % (sname, ' '.join('%s = %s;' % (n, INIT.get(n, '0')) for n in order))
+	hunks = []
+	first = HDR_LINES[names[0]][0]
+	hunks.append(('app/client/sclient.h', first, '\tstruct %s { %s %s } %s;\n' % (sname, fields, ctor, iname)))
+	for n in names[1:]:
+		hunks.append(('app/client/sclient.h', HDR_LINES[n][0], '\n'))
+	return hunks
+
+
+def cpp_form(groups):
+	text = CPP.replace(NE, ACC, 1).replace(NEWL, NEWK, 1)
+	ctor_start = text.index('MainViewClass::MainViewClass(ClientTaskClass *ctask) :')
+	body = text.index('\n{\n', ctor_start)
+	head, init, tail = text[:ctor_start], text[ctor_start:body], text[body:]
+	for names, iname in groups:
+		for n in names:
+			init = re.sub(r'\b%s\([^()]*\), ?' % n, '', init, count=1)
+		init = init.replace('Unknown65B810ViewClass(ctask, 0),\n', 'Unknown65B810ViewClass(ctask, 0),\n', 1)
+		for n in names:
+			pat = re.compile(r'(?<![\w.>])%s\b' % n)
+			head = pat.sub(iname + '.' + n, head)
+			tail = pat.sub(iname + '.' + n, tail)
+	return [('app/client/mainview.cpp', CPP, head + init + tail)]
+
+
+def form(*groups):
+	hunks = cpp_form([(g[0], g[2]) for g in groups])
+	for g in groups:
+		hunks += group(*g)
+	return hunks
+
+
+G2 = (FLG, 'GraphicsFlagsStruct', 'GraphicsFlags')
+G2B = (FLG, 'GraphicsFlagsStruct', 'GraphicsFlags', 'body')
+G2R = (FLG, 'GraphicsFlagsStruct', 'GraphicsFlags', 'rev')
+GA = (['GraphicsChanged'], 'GraphicsChangedStruct', 'GraphicsChangedFlag')
+GB = (['DefaultChanged'], 'DefaultChangedStruct', 'DefaultChangedFlag')
+G6 = (OPT, 'GraphicsStruct', 'GraphicsOptions')
+G5 = (SET, 'SettingsStruct', 'Settings')
+
+
+def nok0(hunks):
+	f = hunks[0]
+	return [(f[0], f[1], f[2].replace(ACC, NE, 1).replace(NEWK, NEWL, 1))] + hunks[1:]
+
+
+def acc_only(hunks):
+	f = hunks[0]
+	return [(f[0], f[1], f[2].replace(NEWK, '\tCameraEffects = new CameraEffectsClass(this, Task_Client(ctask));\n', 1))] + hunks[1:]
+
+
+HYPOTHESIS = ("0x50B360 R10b round f: the pushes land at inline sub-object boundaries (s2: push G before +0x68; s2_5: push 0x10 at "
+              "the end of the +0x6C group); the client's pushes sit before +0x68, between +0x68 / +0x69 and before +0x6C: the flags "
+              "struct with Gamma (+0x68..+0x6F) or the whole 0x5146D0 group (+0x68..+0x7F), the second flag as a nested sub-object")
+
+
+def cpp_prefixed(prefix):
+	"""prefix: {member: 'A.B.'}; members dropped from the MainView init list."""
+	text = CPP.replace(NE, ACC, 1).replace(NEWL, NEWK, 1)
+	ctor_start = text.index('MainViewClass::MainViewClass(ClientTaskClass *ctask) :')
+	body = text.index('\n{\n', ctor_start)
+	head, init, tail = text[:ctor_start], text[ctor_start:body], text[body:]
+	for n, p in prefix.items():
+		init = re.sub(r'\b%s\([^()]*\), ?' % n, '', init, count=1)
+		pat = re.compile(r'(?<![\w.>])%s\b' % n)
+		head = pat.sub(p + n, head)
+		tail = pat.sub(p + n, tail)
+	return [('app/client/mainview.cpp', CPP, head + init + tail)]
+
+
+def hdr(first_name, text, blank_names):
+	h = [('app/client/sclient.h', HDR_LINES[first_name][0], text)]
+	for n in blank_names:
+		h.append(('app/client/sclient.h', HDR_LINES[n][0], '\n'))
+	return h
+
+
+NEST1 = ('\tstruct GraphicsFlagsStruct { bool GraphicsChanged; struct DefaultStruct { bool DefaultChanged; DefaultStruct() : '
+         'DefaultChanged(false) {} } Default; GraphicsFlagsStruct() : GraphicsChanged(false) {} } GraphicsFlags;\n')
+NEST3 = ('\tstruct GraphicsFlagsStruct { struct ChangedStruct { bool GraphicsChanged; ChangedStruct() : GraphicsChanged(false) {} } Changed; '
+         'struct DefaultStruct { bool DefaultChanged; DefaultStruct() : DefaultChanged(false) {} } Default; GraphicsFlagsStruct() {} } GraphicsFlags;\n')
+
+HYPOTHESIS = ("0x50B360 R10b round g on s2 (4): the client schedules lea / push 3 ahead of the +0x69 store, as if that store became ready "
+              "a cycle after +0x68's: +0x69 initialised from +0x68 (a chained assignment, night 2026-11-28 lever 7, or "
+              "DefaultChanged(GraphicsChanged) in the init list), in the struct and flat")
+CH_A = ('\tstruct GraphicsFlagsStruct { bool GraphicsChanged; bool DefaultChanged; GraphicsFlagsStruct() { '
+        'DefaultChanged = GraphicsChanged = false; } } GraphicsFlags;\n')
+CH_B = ('\tstruct GraphicsFlagsStruct { bool GraphicsChanged; bool DefaultChanged; GraphicsFlagsStruct() { '
+        'GraphicsChanged = DefaultChanged = false; } } GraphicsFlags;\n')
+CH_C = ('\tstruct GraphicsFlagsStruct { bool GraphicsChanged; bool DefaultChanged; GraphicsFlagsStruct() : '
+        'GraphicsChanged(false), DefaultChanged(GraphicsChanged) {} } GraphicsFlags;\n')
+CH_D = ('\tstruct GraphicsFlagsStruct { bool GraphicsChanged; bool DefaultChanged; GraphicsFlagsStruct() : '
+        'GraphicsChanged(false) { DefaultChanged = GraphicsChanged; } } GraphicsFlags;\n')
+PFX = {'GraphicsChanged': 'GraphicsFlags.', 'DefaultChanged': 'GraphicsFlags.'}
+FLAT_INIT = 'GraphicsChanged(false), DefaultChanged(false),'
+
+
+def flat(new):
+	f = cpp_prefixed({})
+	return [(f[0][0], f[0][1], f[0][2].replace(FLAT_INIT, new, 1))]
+
+
+FORMS = {
+	'ch_a': cpp_prefixed(PFX) + hdr('GraphicsChanged', CH_A, ['DefaultChanged']),
+	'ch_b': cpp_prefixed(PFX) + hdr('GraphicsChanged', CH_B, ['DefaultChanged']),
+	'ch_c': cpp_prefixed(PFX) + hdr('GraphicsChanged', CH_C, ['DefaultChanged']),
+	'ch_d': cpp_prefixed(PFX) + hdr('GraphicsChanged', CH_D, ['DefaultChanged']),
+	'flat_c': flat('GraphicsChanged(false), DefaultChanged(GraphicsChanged),'),
+}
+import re
+
+HYPOTHESIS = ("0x50B360 R10b round b: r1 is the scheduler placing the ??_H pushes one slot later than the client among the +0x64..+0x6C "
+              "stores; an inline sub-object constructor changes the IR the scheduler sees: the Graphics_* option group +0x50..+0x69 "
+              "(0x514480 reads / sets it as one group) as a struct member with its own inline ctor (all 8, the 6 options, the 2 flags), "
+              "the 0x5146D0 group +0x6C..+0x7C likewise; all on W9c's k0")
+FILE = 'app/client/mainview.cpp'
+SYMBOL = 'MainViewClass::MainViewClass'
+ADDRESS = 0x50B360
+
+NE = '// NOT EXACT: scheduling only (the array-ctor pushes, the 0.5 / 1.0 constants, one register); attempts.csv 0x50B360\n'
+ACC = 'static inline SpaceClientClass *Task_Client(ClientTaskClass *task) { return(task->Client); }\n'
+NEWL = '\tCameraEffects = new CameraEffectsClass(this, ctask->Client);\n'
+NEWK = '\tCameraEffectsClass *&effects = CameraEffects; effects = new CameraEffectsClass(this, Task_Client(ctask));\n'
+
+CPP = open('app/client/mainview.cpp', encoding='latin-1', newline='').read()
+HDR = open('app/client/sclient.h', encoding='latin-1', newline='').read()
+
+OPT = ['GraphicsDefault', 'GraphicsGamma', 'GraphicsLandPoly', 'GraphicsLandDetail', 'GraphicsSpacePoly', 'GraphicsTextureSize']
+FLG = ['GraphicsChanged', 'DefaultChanged']
+SET = ['Gamma', 'LandPolyBudget', 'LandLOD', 'PolyBudget', 'TextureReduction']
+INIT = {'GraphicsDefault': 'false', 'GraphicsChanged': 'false', 'DefaultChanged': 'false'}
+
+HDR_LINES = {}
+for line in HDR.split('\n'):
+	m = re.match(r'\t(\w[\w ]*?\*?)\s*(\w+);', line)
+	if m and m.group(2) in OPT + FLG + SET and m.group(2) not in HDR_LINES:
+		HDR_LINES[m.group(2)] = (line + '\n', m.group(1).strip())
+
+
+def group(names, sname, iname, style='init'):
+	"""Header hunks: the first member line becomes the struct with an inline ctor, the others blank lines (no line shift)."""
+	fields = ' '.join('%s %s;' % (HDR_LINES[n][1], n) for n in names)
+	if style == 'init':
+		ctor = '%s() : %s {}' % (sname, ', '.join('%s(%s)' % (n, INIT.get(n, '0')) for n in names))
+	elif style == 'mixed':
+		ctor = '%s() : %s(%s) { %s }' % (sname, names[0], INIT.get(names[0], '0'),
+		                                  ' '.join('%s = %s;' % (n, INIT.get(n, '0')) for n in names[1:]))
+	elif style.startswith('reset'):
+		order = names if style == 'reset' else list(reversed(names))
+		ctor = 'void Reset() { %s } %s() { Reset(); }' % (' '.join('%s = %s;' % (n, INIT.get(n, '0')) for n in order), sname)
+	elif style.startswith('initreset'):
+		order = names if style == 'initreset' else list(reversed(names))
+		ctor = 'void Reset() { %s } %s() : %s { }' % (' '.join('%s = %s;' % (n, INIT.get(n, '0')) for n in order), sname,
+		                                              ', '.join('%s(%s)' % (n, INIT.get(n, '0')) for n in names))
+	else:
+		order = names if style == 'body' else list(reversed(names))
+		ctor = '%s() { %s }' % (sname, ' '.join('%s = %s;' % (n, INIT.get(n, '0')) for n in order))
+	hunks = []
+	first = HDR_LINES[names[0]][0]
+	hunks.append(('app/client/sclient.h', first, '\tstruct %s { %s %s } %s;\n' % (sname, fields, ctor, iname)))
+	for n in names[1:]:
+		hunks.append(('app/client/sclient.h', HDR_LINES[n][0], '\n'))
+	return hunks
+
+
+def cpp_form(groups):
+	text = CPP.replace(NE, ACC, 1).replace(NEWL, NEWK, 1)
+	ctor_start = text.index('MainViewClass::MainViewClass(ClientTaskClass *ctask) :')
+	body = text.index('\n{\n', ctor_start)
+	head, init, tail = text[:ctor_start], text[ctor_start:body], text[body:]
+	for names, iname in groups:
+		for n in names:
+			init = re.sub(r'\b%s\([^()]*\), ?' % n, '', init, count=1)
+		init = init.replace('Unknown65B810ViewClass(ctask, 0),\n', 'Unknown65B810ViewClass(ctask, 0),\n', 1)
+		for n in names:
+			pat = re.compile(r'(?<![\w.>])%s\b' % n)
+			head = pat.sub(iname + '.' + n, head)
+			tail = pat.sub(iname + '.' + n, tail)
+	return [('app/client/mainview.cpp', CPP, head + init + tail)]
+
+
+def form(*groups):
+	hunks = cpp_form([(g[0], g[2]) for g in groups])
+	for g in groups:
+		hunks += group(*g)
+	return hunks
+
+
+G2 = (FLG, 'GraphicsFlagsStruct', 'GraphicsFlags')
+G2B = (FLG, 'GraphicsFlagsStruct', 'GraphicsFlags', 'body')
+G2R = (FLG, 'GraphicsFlagsStruct', 'GraphicsFlags', 'rev')
+GA = (['GraphicsChanged'], 'GraphicsChangedStruct', 'GraphicsChangedFlag')
+GB = (['DefaultChanged'], 'DefaultChangedStruct', 'DefaultChangedFlag')
+G6 = (OPT, 'GraphicsStruct', 'GraphicsOptions')
+G5 = (SET, 'SettingsStruct', 'Settings')
+
+
+def nok0(hunks):
+	f = hunks[0]
+	return [(f[0], f[1], f[2].replace(ACC, NE, 1).replace(NEWK, NEWL, 1))] + hunks[1:]
+
+
+def acc_only(hunks):
+	f = hunks[0]
+	return [(f[0], f[1], f[2].replace(NEWK, '\tCameraEffects = new CameraEffectsClass(this, Task_Client(ctask));\n', 1))] + hunks[1:]
+
+
+HYPOTHESIS = ("0x50B360 R10b round f: the pushes land at inline sub-object boundaries (s2: push G before +0x68; s2_5: push 0x10 at "
+              "the end of the +0x6C group); the client's pushes sit before +0x68, between +0x68 / +0x69 and before +0x6C: the flags "
+              "struct with Gamma (+0x68..+0x6F) or the whole 0x5146D0 group (+0x68..+0x7F), the second flag as a nested sub-object")
+
+
+def cpp_prefixed(prefix):
+	"""prefix: {member: 'A.B.'}; members dropped from the MainView init list."""
+	text = CPP.replace(NE, ACC, 1).replace(NEWL, NEWK, 1)
+	ctor_start = text.index('MainViewClass::MainViewClass(ClientTaskClass *ctask) :')
+	body = text.index('\n{\n', ctor_start)
+	head, init, tail = text[:ctor_start], text[ctor_start:body], text[body:]
+	for n, p in prefix.items():
+		init = re.sub(r'\b%s\([^()]*\), ?' % n, '', init, count=1)
+		pat = re.compile(r'(?<![\w.>])%s\b' % n)
+		head = pat.sub(p + n, head)
+		tail = pat.sub(p + n, tail)
+	return [('app/client/mainview.cpp', CPP, head + init + tail)]
+
+
+def hdr(first_name, text, blank_names):
+	h = [('app/client/sclient.h', HDR_LINES[first_name][0], text)]
+	for n in blank_names:
+		h.append(('app/client/sclient.h', HDR_LINES[n][0], '\n'))
+	return h
+
+
+NEST1 = ('\tstruct GraphicsFlagsStruct { bool GraphicsChanged; struct DefaultStruct { bool DefaultChanged; DefaultStruct() : '
+         'DefaultChanged(false) {} } Default; GraphicsFlagsStruct() : GraphicsChanged(false) {} } GraphicsFlags;\n')
+NEST3 = ('\tstruct GraphicsFlagsStruct { struct ChangedStruct { bool GraphicsChanged; ChangedStruct() : GraphicsChanged(false) {} } Changed; '
+         'struct DefaultStruct { bool DefaultChanged; DefaultStruct() : DefaultChanged(false) {} } Default; GraphicsFlagsStruct() {} } GraphicsFlags;\n')
+
+HYPOTHESIS = ("0x50B360 R10b round h on s2 (4): the IntersectionClass member named in the init list (Intersection()), the flags as "
+              "char / unsigned char in the struct, the struct as a namespace-scope type, the struct with the 0x5146D0 group's "
+              "Gamma alone after it")
+SV = ('\tstruct GraphicsFlagsStruct { %s GraphicsChanged; %s DefaultChanged; GraphicsFlagsStruct() : '
+      'GraphicsChanged(false), DefaultChanged(false) {} } GraphicsFlags;\n')
+PFX = {'GraphicsChanged': 'GraphicsFlags.', 'DefaultChanged': 'GraphicsFlags.'}
+
+
+def with_isect(hunks):
+	f = hunks[0]
+	return [(f[0], f[1], f[2].replace('Unknown84(0),\n', 'Unknown84(0), Intersection(),\n', 1))] + hunks[1:]
+
+
+FORMS = {
+	's2_isect': with_isect(form(G2)),
+	'k0_isect': with_isect(cpp_prefixed({})),
+	's2_char': cpp_prefixed(PFX) + hdr('GraphicsChanged', SV % ('char', 'char'), ['DefaultChanged']),
+	's2_uchar': cpp_prefixed(PFX) + hdr('GraphicsChanged', SV % ('unsigned char', 'unsigned char'), ['DefaultChanged']),
+}
+import re
+
+HYPOTHESIS = ("0x50B360 R10b round b: r1 is the scheduler placing the ??_H pushes one slot later than the client among the +0x64..+0x6C "
+              "stores; an inline sub-object constructor changes the IR the scheduler sees: the Graphics_* option group +0x50..+0x69 "
+              "(0x514480 reads / sets it as one group) as a struct member with its own inline ctor (all 8, the 6 options, the 2 flags), "
+              "the 0x5146D0 group +0x6C..+0x7C likewise; all on W9c's k0")
+FILE = 'app/client/mainview.cpp'
+SYMBOL = 'MainViewClass::MainViewClass'
+ADDRESS = 0x50B360
+
+NE = '// NOT EXACT: scheduling only (the array-ctor pushes, the 0.5 / 1.0 constants, one register); attempts.csv 0x50B360\n'
+ACC = 'static inline SpaceClientClass *Task_Client(ClientTaskClass *task) { return(task->Client); }\n'
+NEWL = '\tCameraEffects = new CameraEffectsClass(this, ctask->Client);\n'
+NEWK = '\tCameraEffectsClass *&effects = CameraEffects; effects = new CameraEffectsClass(this, Task_Client(ctask));\n'
+
+CPP = open('app/client/mainview.cpp', encoding='latin-1', newline='').read()
+HDR = open('app/client/sclient.h', encoding='latin-1', newline='').read()
+
+OPT = ['GraphicsDefault', 'GraphicsGamma', 'GraphicsLandPoly', 'GraphicsLandDetail', 'GraphicsSpacePoly', 'GraphicsTextureSize']
+FLG = ['GraphicsChanged', 'DefaultChanged']
+SET = ['Gamma', 'LandPolyBudget', 'LandLOD', 'PolyBudget', 'TextureReduction']
+INIT = {'GraphicsDefault': 'false', 'GraphicsChanged': 'false', 'DefaultChanged': 'false'}
+
+HDR_LINES = {}
+for line in HDR.split('\n'):
+	m = re.match(r'\t(\w[\w ]*?\*?)\s*(\w+);', line)
+	if m and m.group(2) in OPT + FLG + SET and m.group(2) not in HDR_LINES:
+		HDR_LINES[m.group(2)] = (line + '\n', m.group(1).strip())
+
+
+def group(names, sname, iname, style='init'):
+	"""Header hunks: the first member line becomes the struct with an inline ctor, the others blank lines (no line shift)."""
+	fields = ' '.join('%s %s;' % (HDR_LINES[n][1], n) for n in names)
+	if style == 'init':
+		ctor = '%s() : %s {}' % (sname, ', '.join('%s(%s)' % (n, INIT.get(n, '0')) for n in names))
+	elif style == 'mixed':
+		ctor = '%s() : %s(%s) { %s }' % (sname, names[0], INIT.get(names[0], '0'),
+		                                  ' '.join('%s = %s;' % (n, INIT.get(n, '0')) for n in names[1:]))
+	elif style.startswith('reset'):
+		order = names if style == 'reset' else list(reversed(names))
+		ctor = 'void Reset() { %s } %s() { Reset(); }' % (' '.join('%s = %s;' % (n, INIT.get(n, '0')) for n in order), sname)
+	elif style.startswith('initreset'):
+		order = names if style == 'initreset' else list(reversed(names))
+		ctor = 'void Reset() { %s } %s() : %s { }' % (' '.join('%s = %s;' % (n, INIT.get(n, '0')) for n in order), sname,
+		                                              ', '.join('%s(%s)' % (n, INIT.get(n, '0')) for n in names))
+	else:
+		order = names if style == 'body' else list(reversed(names))
+		ctor = '%s() { %s }' % (sname, ' '.join('%s = %s;' % (n, INIT.get(n, '0')) for n in order))
+	hunks = []
+	first = HDR_LINES[names[0]][0]
+	hunks.append(('app/client/sclient.h', first, '\tstruct %s { %s %s } %s;\n' % (sname, fields, ctor, iname)))
+	for n in names[1:]:
+		hunks.append(('app/client/sclient.h', HDR_LINES[n][0], '\n'))
+	return hunks
+
+
+def cpp_form(groups):
+	text = CPP.replace(NE, ACC, 1).replace(NEWL, NEWK, 1)
+	ctor_start = text.index('MainViewClass::MainViewClass(ClientTaskClass *ctask) :')
+	body = text.index('\n{\n', ctor_start)
+	head, init, tail = text[:ctor_start], text[ctor_start:body], text[body:]
+	for names, iname in groups:
+		for n in names:
+			init = re.sub(r'\b%s\([^()]*\), ?' % n, '', init, count=1)
+		init = init.replace('Unknown65B810ViewClass(ctask, 0),\n', 'Unknown65B810ViewClass(ctask, 0),\n', 1)
+		for n in names:
+			pat = re.compile(r'(?<![\w.>])%s\b' % n)
+			head = pat.sub(iname + '.' + n, head)
+			tail = pat.sub(iname + '.' + n, tail)
+	return [('app/client/mainview.cpp', CPP, head + init + tail)]
+
+
+def form(*groups):
+	hunks = cpp_form([(g[0], g[2]) for g in groups])
+	for g in groups:
+		hunks += group(*g)
+	return hunks
+
+
+G2 = (FLG, 'GraphicsFlagsStruct', 'GraphicsFlags')
+G2B = (FLG, 'GraphicsFlagsStruct', 'GraphicsFlags', 'body')
+G2R = (FLG, 'GraphicsFlagsStruct', 'GraphicsFlags', 'rev')
+GA = (['GraphicsChanged'], 'GraphicsChangedStruct', 'GraphicsChangedFlag')
+GB = (['DefaultChanged'], 'DefaultChangedStruct', 'DefaultChangedFlag')
+G6 = (OPT, 'GraphicsStruct', 'GraphicsOptions')
+G5 = (SET, 'SettingsStruct', 'Settings')
+
+
+def nok0(hunks):
+	f = hunks[0]
+	return [(f[0], f[1], f[2].replace(ACC, NE, 1).replace(NEWK, NEWL, 1))] + hunks[1:]
+
+
+def acc_only(hunks):
+	f = hunks[0]
+	return [(f[0], f[1], f[2].replace(NEWK, '\tCameraEffects = new CameraEffectsClass(this, Task_Client(ctask));\n', 1))] + hunks[1:]
+
+
+HYPOTHESIS = ("0x50B360 R10b round f: the pushes land at inline sub-object boundaries (s2: push G before +0x68; s2_5: push 0x10 at "
+              "the end of the +0x6C group); the client's pushes sit before +0x68, between +0x68 / +0x69 and before +0x6C: the flags "
+              "struct with Gamma (+0x68..+0x6F) or the whole 0x5146D0 group (+0x68..+0x7F), the second flag as a nested sub-object")
+
+
+def cpp_prefixed(prefix):
+	"""prefix: {member: 'A.B.'}; members dropped from the MainView init list."""
+	text = CPP.replace(NE, ACC, 1).replace(NEWL, NEWK, 1)
+	ctor_start = text.index('MainViewClass::MainViewClass(ClientTaskClass *ctask) :')
+	body = text.index('\n{\n', ctor_start)
+	head, init, tail = text[:ctor_start], text[ctor_start:body], text[body:]
+	for n, p in prefix.items():
+		init = re.sub(r'\b%s\([^()]*\), ?' % n, '', init, count=1)
+		pat = re.compile(r'(?<![\w.>])%s\b' % n)
+		head = pat.sub(p + n, head)
+		tail = pat.sub(p + n, tail)
+	return [('app/client/mainview.cpp', CPP, head + init + tail)]
+
+
+def hdr(first_name, text, blank_names):
+	h = [('app/client/sclient.h', HDR_LINES[first_name][0], text)]
+	for n in blank_names:
+		h.append(('app/client/sclient.h', HDR_LINES[n][0], '\n'))
+	return h
+
+
+NEST1 = ('\tstruct GraphicsFlagsStruct { bool GraphicsChanged; struct DefaultStruct { bool DefaultChanged; DefaultStruct() : '
+         'DefaultChanged(false) {} } Default; GraphicsFlagsStruct() : GraphicsChanged(false) {} } GraphicsFlags;\n')
+NEST3 = ('\tstruct GraphicsFlagsStruct { struct ChangedStruct { bool GraphicsChanged; ChangedStruct() : GraphicsChanged(false) {} } Changed; '
+         'struct DefaultStruct { bool DefaultChanged; DefaultStruct() : DefaultChanged(false) {} } Default; GraphicsFlagsStruct() {} } GraphicsFlags;\n')
+
+HYPOTHESIS = ("0x50B360 R10b round i on s2 (4): push 0x10 follows the end of a sub-object after +0x69 (s2_5 put it at +0x80): "
+              "sub-objects over +0x6C.. ending at other members (Gamma + LandPolyBudget, +0x70..+0x7C, +0x6C..+0x84, Radar / Unknown84)")
+for line in HDR.split('\n'):
+	m = re.match(r'\t(\w[\w ]*?\*?)\s*(\w+);', line)
+	if m and m.group(2) in ('Radar', 'Unknown84') and m.group(2) not in HDR_LINES:
+		HDR_LINES[m.group(2)] = (line + '\n', m.group(1).strip())
+
+FORMS = {
+	's2_g2': form(G2, (['Gamma', 'LandPolyBudget'], 'SettingsStruct', 'Settings')),
+	's2_r4': form(G2, (SET[1:], 'BudgetStruct', 'Budgets')),
+	's2_g7': form(G2, (SET + ['Radar', 'Unknown84'], 'SettingsStruct', 'Settings')),
+	's2_rad': form(G2, (['Radar', 'Unknown84'], 'RadarStruct', 'Radars')),
+	's2_5_rad': form(G2, G5, (['Radar', 'Unknown84'], 'RadarStruct', 'Radars')),
+	's2_g3': form(G2, (['Gamma', 'LandPolyBudget', 'LandLOD'], 'SettingsStruct', 'Settings')),
+}

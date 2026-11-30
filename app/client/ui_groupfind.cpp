@@ -100,11 +100,11 @@ void UIGroupFindClass::Unknown_54()
 
 
 // 0x599660
-void UIGroupFindClass::Unknown_58()
+void UIGroupFindClass::Activate()
 {
 	if (!Is_Active()) {
 		InterfaceSortScopeClass sort(this);
-		ChatPanelUIBase::Unknown_58();
+		ChatPanelUIBase::Activate();
 		Unknown_599D00();
 		Unknown_599E60();
 		Top = -1;
@@ -156,7 +156,7 @@ void UIGroupFindClass::Unknown_60()
 }
 
 // 0x599A30
-bool UIGroupFindClass::Unknown_68(int key)
+bool UIGroupFindClass::Process_Input(int key)
 {
 	switch (key) {
 		case 1:
@@ -212,12 +212,12 @@ void UIGroupFindClass::Unknown_599BC0()
 			char level[0x10];
 			_snprintf(level, sizeof(level), "%d", PlayersInfo[index]->Level);
 			Unknown0D8[i].Level->Change_Text(level, 0);
-			Unknown0B8[i]->Unknown_40(true);
+			Unknown0B8[i]->Enable(true);
 		} else {
 			Unknown0D8[i].Name->Change_Text("", 0);
 			Unknown0D8[i].Class->Change_Text("", 0);
 			Unknown0D8[i].Level->Change_Text("", 0);
-			Unknown0B8[i]->Unknown_40(false);
+			Unknown0B8[i]->Enable(false);
 		}
 	}
 }
@@ -289,7 +289,7 @@ void UIGroupFindClass::Unknown_59A1D0()
 	float y;
 	Unknown_42ECF0(&x, &y);
 	for (int i = 0; i < 8; i++) {
-		if (Unknown0B8[i]->Unknown_30(x, y)) {
+		if (Unknown0B8[i]->Is_Over(x, y)) {
 			Unknown0D8[i].Name->Unknown_6CE910(true);
 			Unknown0D8[i].Class->Unknown_6CE910(true);
 			Unknown0D8[i].Level->Unknown_6CE910(true);

@@ -1,0 +1,20 @@
+--- a/app/client/mainview.cpp
++++ b/app/client/mainview.cpp
+@@ -154,7 +154,7 @@
+ 
+ 
+ 
+-// NOT EXACT: scheduling only (the array-ctor pushes, the 0.5 / 1.0 constants, one register); attempts.csv 0x50B360
++static inline SpaceClientClass *Task_Client(ClientTaskClass *task) { return(task->Client); }
+ MainViewClass::MainViewClass(ClientTaskClass *ctask) :
+ 	Unknown65B810ViewClass(ctask, 0),
+ 	GraphicsDefault(false), GraphicsGamma(0), GraphicsLandPoly(0), GraphicsLandDetail(0), GraphicsSpacePoly(0), GraphicsTextureSize(0), GraphicsChanged(false), DefaultChanged(false),
+@@ -174,7 +174,7 @@
+ 	// (0x50B360 sets the table after the members)
+ 	// (line 176 next)
+ 	G_ASSERT(ctask);
+-	CameraEffects = new CameraEffectsClass(this, ctask->Client);
++	CameraEffectsClass *&effects = CameraEffects; effects = new CameraEffectsClass(this, Task_Client(ctask));
+ }
+ 
+ MainViewClass::~MainViewClass()

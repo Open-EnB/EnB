@@ -1,0 +1,36 @@
+HYPOTHESIS = ('0x6D60C0 R10d b: site 2 cuts its second Get_Length\'s Store_Length where the client cuts operator=: one more level on the copy '
+              '(a user-written FontSoundStruct copy ctor, member-wise, with an empty default ctor) re-orders which nested expansion the budget cuts; '
+              'swept with W6d2\'s devices (site-1 reads a, end sums g) and E10\'s Play_Sound_On layer')
+FILE = 'app/client/fontsys.cpp'
+SYMBOL = 'FontSys::Unknown_6D60C0'
+ADDRESS = 0x6D60C0
+
+import runpy
+_a = runpy.run_path('.work/R10d/v6d60c0_a.py')
+form = _a['form']
+IE = _a['IE']
+H = 'app/client/fontstring.h'
+hs = open(H, encoding='utf-8').read()
+RS = '\tvoid Reset() { ID = ""; Vol = 1.0f; Dur = -1.0f; }'
+assert hs.count(RS) == 1
+CC = {
+    'cc': '\tFontSoundStruct() {} FontSoundStruct(const FontSoundStruct &s) : ID(s.ID), Vol(s.Vol), Dur(s.Dur) {}',
+    'ccb': '\tFontSoundStruct() {} FontSoundStruct(const FontSoundStruct &s) : ID(s.ID) { Vol = s.Vol; Dur = s.Dur; }',
+    'ccop': '\tFontSoundStruct() {} FontSoundStruct(const FontSoundStruct &s) { ID = s.ID; Vol = s.Vol; Dur = s.Dur; }',
+    'dflt': '\tFontSoundStruct() {}',
+}
+
+
+def f(cc, *a, **k):
+    hunks = [('app/client/fontsys.cpp', o, n) for o, n in form(*a, **k)]
+    hunks.append((H, RS, CC[cc] + ' ' + RS[1:]))
+    return hunks
+
+
+FORMS = {}
+for cc in CC:
+    FORMS[cc + '_nodev'] = f(cc, 'plain', 0, '', 0)
+    FORMS[cc + '_dev'] = f(cc)
+    for a in (1, 2):
+        for g in (0, 8, 16):
+            FORMS['%s_a%d_g%d' % (cc, a, g)] = f(cc, 'plain', a, IE, g)

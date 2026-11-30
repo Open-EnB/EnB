@@ -96,15 +96,15 @@ public:
 	InterfaceClass(UIViewClass *view, int unknown);										// 0x540A90 (+0x48 the view, +0x44 the second, referenced)  // NAME 2 [view]: the member's assert '!View'; NAME 1 [unknown]: neutral
 	virtual ~InterfaceClass();																// 0x540E90 (slot 0x540D00; G_ASSERT '!View')
 	static SignalMap &Get_Signal_Map();													// 0x540A20: the function-local static 0xBE5AF0 (the chat panel's, chat window's and font option's events)  // NAME 2: as GadgetClass's and ControlKeysManager's
-	virtual void Unknown_54() { Unknown_10(); }												// 0x515690 (the slot +0x10; inline: emitted next to smouse.cpp); Init calls it after construction
-	virtual void Unknown_58();																// 0x541010 (activates: G_ASSERT '!PartialDeactivatedGadget')
+	virtual void Unknown_54() { Initialize(); }												// 0x515690 (the slot +0x10; inline: emitted next to smouse.cpp); Init calls it after construction
+	virtual void Activate();																// 0x541010 (activates: G_ASSERT '!PartialDeactivatedGadget')  // NAME 3: override of the NAME 5 virtual
 	virtual void Unknown_5C();																// 0x541210 (deactivates when Active)
 	virtual void Unknown_60();																// 0x540C70 (the views' slot +0x14 under a sort object when Active)
 	virtual void Unknown_64() {}															// 0x5156B0 (the views' slot +0x14 otherwise)
-	virtual bool Unknown_68(int key) { return(false); }										// 0x5156D0
+	virtual bool Process_Input(int key) { return(false); }										// 0x5156D0  // NAME 3: override of the NAME 5 virtual
 	virtual void Unknown_6C(INIClass &ini) {}												// 0x5156F0 (the views' 0x6B4900: SpaceClientClass 0x745080 saves settings.ini through it)  // NAME 1 [ini]: what 0x745080 passes
 	virtual void Unknown_70(ControlKeysManager *manager) {}							// 0x515710
-	virtual void Unknown_74(ControlKeysManager *manager) {}							// 0x515730
+	virtual void Set_Control_Keys(ControlKeysManager *manager) {}							// 0x515730  // NAME 3: override of the NAME 5 virtual
 	virtual bool Unknown_78(void *arg) { return(false); }									// 0x515750 ( tsk_login.h's screens: the global error packet)  // NAME 1 [arg]: neutral
 	virtual void Unknown_7C(UIViewClass *view, bool arg);									// 0x5412F0 (onto the view, off the old one; the views' slot +0x10 passes NULL, 0)  // NAME 1 [view, arg]: what the callers pass
 	virtual void Unknown_80();																// 0x541550 (FAIL_IF 'PartialDeactivatedGadget', '!Active')
@@ -151,7 +151,7 @@ class InterfaceKeyHandlerClass : public RefCountClass  // NAME 1: neutral (D10)
 {
 public:
 	InterfaceKeyHandlerClass(InterfaceClass *owner) { Owner = owner; }						// NAME 1 [owner]: neutral
-	virtual bool Unknown_08(int key) { return(Owner->Unknown_68(key)); }					// +0x08 0x540C90  // NAME 1 [key]: InterfaceClass's
+	virtual bool Unknown_08(int key) { return(Owner->Process_Input(key)); }					// +0x08 0x540C90  // NAME 1 [key]: InterfaceClass's
 
 	InterfaceClass *Owner;																	// +0x08  // NAME 1: neutral (D10)
 };

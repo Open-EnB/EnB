@@ -155,7 +155,7 @@ public:
 	virtual void Unknown_1C();							// +0x1C 0x6E7870 (with flag 0x80)
 	virtual void Unknown_24(int next);					// +0x24 0x6E78A0 (StartLink or NextLink takes this effect's render object, camera, end and source; G_ASSERT l.553)  // NAME 1 [next]: 0x6E6AD0 passes 1 for NextLink
 	virtual void Set_Source_Object_ID(int game_id);		// +0x28 0x6E7770 (the client's "Set_Source_Object_ID couldn't find the object!", 0xB92FCC)  // NAME 1 [game_id]: OBJECT_EFFECT 9's GameID
-	virtual void Unknown_2C(const Matrix3D &transform) { Transform = transform; }	// +0x2C 0x6E48A0  // NAME 1 [transform]: POINT_EFFECT 10's location
+	virtual void Set_Transform(const Matrix3D &transform) { Transform = transform; }	// +0x2C 0x6E48A0  // NAME 1 [transform]: POINT_EFFECT 10's location  // NAME 5: thunk order probable, binary.md 5.11
 
 	void Unknown_6E7810(int game_id, const LegoIdentifierClass &lego);	// 0x6E7810 (no caller)  // NAME 1 [game_id, lego]: what it sets
 	void Unknown_6E7AA0();								// 0x6E7AA0 (the transform from the source's model: FAIL_IF '!SourceObject')

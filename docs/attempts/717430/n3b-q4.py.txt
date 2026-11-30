@@ -1,0 +1,44 @@
+HYPOTHESIS = ('on m6: acceleration address-taken (q3: an unreachable probe call taking &acceleration after the last statement '
+              'gave res 1 raw 1, slots and the join reload as the clients): which no-code forms keep the address taken, lines kept')
+FILE = 'app/client/postate.cpp'
+SYMBOL = 'Unknown717010Class::Unknown_717430'
+ADDRESS = 0x717430
+
+R = ' aux_data->Children.size();'
+MAXS_OLD = '\t\t\t\tAuxDataName name("MaxSpeed");\n\t\t\t\tDeltaTemplateClass<float> *t = Unknown_Find_Set_Field<DeltaTemplateClass<float> >(aux_data, name);'
+M6 = (MAXS_OLD, MAXS_OLD + R * 6)
+END_OLD = '\tUnknown20 = true;\n\tMovementID += count;\n}'
+DECL_OLD = '\tfloat *acceleration = 0;\n'
+BLANK_OLD = '\n\n// NOT EXACT: inline-budget (the client calls the float field'
+
+
+def end(extra):
+    return (END_OLD, '\tUnknown20 = true;\n\tMovementID += count;' + extra + '\n}')
+
+
+def fwd(text):
+    # the declaration on the existing blank line above the NOT EXACT comment: no line added
+    return (BLANK_OLD, '\n' + text + '\n// NOT EXACT: inline-budget (the client calls the float field')
+
+
+def decl(extra):
+    return (DECL_OLD, '\tfloat *acceleration = 0;' + extra + '\n')
+
+
+P = fwd('void Unknown_717430_Probe(float **);')
+PR = fwd('void Unknown_717430_Probe(float *&);')
+DP = fwd('void Unknown_Debug_Printf(const char *format, ...);')
+
+FORMS = {
+    'probe_end': [M6, P, end(' return; Unknown_717430_Probe(&acceleration);')],
+    'ref_probe_end': [M6, PR, end(' return; Unknown_717430_Probe(acceleration);')],
+    'printf_end': [M6, DP, end(' return; Unknown_Debug_Printf("%p", &acceleration);')],
+    'void_addr_end': [M6, end(' return; (void)&acceleration;')],
+    'ptr_decl_end': [M6, end(' return; float **unused = &acceleration;')],
+    'store_addr_end': [M6, end(' return; *&acceleration = 0;')],
+    'if0_probe': [M6, P, end(' if (0) Unknown_717430_Probe(&acceleration);')],
+    'unused_ptr_decl': [M6, decl(' float **acceleration_ptr = &acceleration;')],
+    'unused_ref_decl': [M6, decl(' float *&acceleration_ref = acceleration;')],
+    'probe_after_ret0': [M6, P, ('\tif (count == 0) {\n\t\treturn;\n\t}\n',
+                                 '\tif (count == 0) {\n\t\treturn; Unknown_717430_Probe(&acceleration);\n\t}\n')],
+}

@@ -19,10 +19,10 @@ public:
 	FactionInterface(SpaceClientClass *client);					// 0x58D080 (0xE4 bytes; deleting 0x58D1B0)  // NAME 1 [client]: as BioInterface's
 	virtual ~FactionInterface();							// 0x58D1E0 ('fa_tsi30a.ini' unloaded)
 	virtual void Unknown_54();							// 0x58D400 (the panel, the buttons, the slider; FAIL_IFs '!InterfaceMesh' / '!mesh')
-	virtual void Unknown_58();							// 0x58D9F0 (activated: 0x58DC20(true) under a sort scope)
+	virtual void Activate();							// 0x58D9F0 (activated: 0x58DC20(true) under a sort scope)  // NAME 5: thunk order probable, binary.md 5.11
 	virtual void Unknown_5C();							// 0x58DA80 (deactivated: the panel's +0x5C)
 	virtual void Unknown_60();							// 0x58DAB0 (FAIL_IFs '!sclient' / '!ad_player': 0x58DC20(false))
-	virtual bool Unknown_68(int key);					// 0x58DB30 (keys 1..6 a faction, 8 the slider, 9 taken)  // NAME 1 [key]: InterfaceClass's
+	virtual bool Process_Input(int key);					// 0x58DB30 (keys 1..6 a faction, 8 the slider, 9 taken)  // NAME 1 [key]: InterfaceClass's  // NAME 3: override of the NAME 5 virtual
 	virtual void Unknown_7C(UIViewClass *view, bool arg);	// 0x58D3C0 (the panel's with false, then the base's)  // NAME 1 [view, arg]: InterfaceClass's
 	void Unknown_58DC20(bool arg);						// 0x58DC20 (FAIL_IFs '!Get_Client()' / '!sclient' / '!aux_data': the reputations)  // NAME 1 [arg]: neutral
 	LineDisplayClientClass *Get_Client() { return(Client); }	// (inline: 0x58DC20's FAIL_IF '!Get_Client()', as CharacterInfoInterface's)  // NAME 3: the FAIL_IF's

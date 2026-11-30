@@ -1,0 +1,26 @@
+import importlib.util, os
+_spec = importlib.util.spec_from_file_location('c', os.path.join(os.path.dirname(os.path.abspath(__file__)), 'v7e7_c.py'))
+_c = importlib.util.module_from_spec(_spec); _spec.loader.exec_module(_c)
+HYPOTHESIS = 'on the consts form: x.Normalize operand order (inv first, last product consuming it) by the count of definitions (workflow 3.1.2 x87 definition-count lever; dead-int diagnostic sweep) and x/z declaration placement'
+FILE = _c.FILE
+SYMBOL = _c.SYMBOL
+ADDRESS = _c.ADDRESS
+BASE = _c.BASE
+TOP = '	Matrix3D tm(true);\n	switch (Emote) {\n'
+FORMS = {}
+for n in range(1, 9):
+    decl = ' '.join('int d%d = 0;' % i for i in range(n))
+    FORMS['dead%d' % n] = BASE + [(TOP, '	Matrix3D tm(true); ' + decl + '\n	switch (Emote) {\n')]
+X1, X2 = _c.X1, _c.X2
+def both(f):
+    return [(X1 + f[0], X1 + f[1]), (X2 + f[0], X2 + f[1])]
+FORMS['zret'] = BASE + both(("""			x.Normalize();
+			Vector3 y(0.0f, 1.0f, 0.0f);
+			Vector3 z;
+			Vector3::Cross_Product(x, y, &z);
+""", """			x.Normalize();
+			Vector3 y(0.0f, 1.0f, 0.0f);
+			Vector3 z = Vector3::Cross_Product(x, y);
+
+"""))
+FORMS['xnorm_glob'] = BASE + both(("			x.Normalize();\n", "			x = Normalize(x);\n"))

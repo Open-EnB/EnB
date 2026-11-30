@@ -39,14 +39,14 @@ public:
 	ChatPanelInterface(SpaceClientClass *client);					// 0x561DD0
 	virtual ~ChatPanelInterface();						// 0x562410
 	virtual void Unknown_54();							// 0x5629E0 (the set-up)
-	virtual void Unknown_58();							// 0x562F50 (the pip set, the chat window and the reply list activated)
+	virtual void Activate();							// 0x562F50 (the pip set, the chat window and the reply list activated)  // NAME 3: override of the NAME 5 virtual
 	virtual void Unknown_5C();							// 0x563060 (the combo released, the chat window deactivated)
 	virtual void Unknown_60();							// 0x5630B0 (every frame)
 	virtual void Unknown_64();							// 0x563260 (empty)
-	virtual bool Unknown_68(int key);					// 0x563280
+	virtual bool Process_Input(int key);					// 0x563280  // NAME 3: override of the NAME 5 virtual
 	virtual void Unknown_7C(UIViewClass *view, bool arg);	// 0x563620 (onto the view with its windows and combos)  // NAME 1 [view, arg]: intrface.h's
 	virtual void Unknown_70(ControlKeysManager *manager);	// 0x56BC10 (FAIL_IF '!manager' l.2309)  // NAME 3 [manager]: the FAIL_IF's
-	virtual void Unknown_74(ControlKeysManager *manager);	// 0x56BD80 (FAIL_IF '!manager' l.2317)  // NAME 3 [manager]: the FAIL_IF's
+	virtual void Set_Control_Keys(ControlKeysManager *manager);	// 0x56BD80 (FAIL_IF '!manager' l.2317)  // NAME 3 [manager]: the FAIL_IF's  // NAME 3: override of the NAME 5 virtual
 
 	void Unknown_563760(int type, const std::string &text);	// 0x563760 (SpaceClientClass's 0x74D990): a chat line logged, kept and shown  // NAME 1 [type, text]: what 0x74D990 passes
 	bool Unknown_5638E0(int key);						// 0x5638E0: the chat window's slot +0xB8, false without one  // NAME 1 [key]: neutral
@@ -72,7 +72,7 @@ public:
 	void Unknown_565F80();								// 0x565F80 (every frame): the window +0x108 asks for opened at +0x104
 	void Unknown_566AF0();								// 0x566AF0 (every frame): the window +0xFC asks for opened at +0xF8						// 0x565F30 (0x7436A0: Esc, 2)  // NAME 1 [arg]: what 0x7436A0 passes
 	void Unknown_567760();								// 0x567760: the reply list's pick
-	void Unknown_567930(int channel);					// 0x567930: the default channel, saved in 'Chat_Default_Channel'  // NAME 1 [channel]: neutral
+	private: void Set_Default_Channel(int channel); public:					// 0x567930: the default channel, saved in 'Chat_Default_Channel'  // NAME 1 [channel]: neutral  // NAME 5: thunk order probable, binary.md 5.11
 	bool Unknown_567540(int arg);						// 0x567540: the reply list over the +0x188 names ("Unable to reply")  // NAME 1 [arg]: neutral
 	bool Unknown_567970();								// 0x567970: +0x1E8 is active
 	void Unknown_5679A0(int event, const std::string &channel, const std::string &name, bool flag);	// 0x5679A0 (CLIENT_CHAT_EVENT 165, events 7, 8, 9, 23, 24)  // NAME 1 [event, channel, name, flag]: cpacket.cpp's

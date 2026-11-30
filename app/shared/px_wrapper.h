@@ -41,7 +41,7 @@ public:
 	bool Is_In_List() const { return(List != NULL); }					// dynamic_obj.cpp's FAIL_IF 'ProximityObject->Is_In_List()'
 	void Create_Boxes();												// 0x456350 (both constructors)  // NAME 2: what it does
 	void Add_To_List(PxList *list);										// 0x456660 (FAIL_IFs '!list' l.128, 'List' l.131)  // NAME 2: what it does
-	void Unknown_456730();												// 0x456730 (FAIL_IF '!List' l.154: leaves the list)
+	void Remove();												// 0x456730 (FAIL_IF '!List' l.154: leaves the list)  // NAME 5: thunk order probable, binary.md 5.11
 	void Unknown_4567D0(bool value);									// 0x4567D0 (sets +0x0E)  // NAME 1 [value]: what it stores
 	void Unknown_456840(bool value);									// 0x456840 (sets +0x0C)  // NAME 1 [value]: what it stores
 	void Unknown_456890(bool value); bool Get_Avoidance() const { return(Unknown0D); }	// 0x456890 (sets +0x0D); Get_Avoidance reads it (the client's name: fp_tt.cpp's G_ASSERT 'proxim.Get_Avoidance()' 0xB705E4)  // NAME 1 [value]: what it stores

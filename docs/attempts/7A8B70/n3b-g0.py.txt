@@ -1,0 +1,15 @@
+HYPOTHESIS = 'remeasure N3 named_2 / named_3 (bool needs = render->Needs_Update(); if (needs), 2-3 end sums; 26) as the starting state, with slots'
+FILE = 'app/client/galaxy_map_render.cpp'
+SYMBOL = 'GalaxyMapRenderClass::Unknown_7A8B70'
+ADDRESS = 0x7A8B70
+
+S = ' (void)(SectorNum + 1);'
+OLD = ('\t\t\tRemove_Item(Sectors, RefCountPtr<GalaxyMapRenderItemClass>(render)); continue;\n'
+       '\t\t} if (render->Needs_Update()) {\n\t\t\tUpdates.insert(Updates.end(), render);\n\t\t}\n')
+NEW = ('\t\t\tRemove_Item(Sectors, RefCountPtr<GalaxyMapRenderItemClass>(render)); continue;\n'
+       '\t\t} bool needs = render->Needs_Update(); if (needs) {\n\t\t\tUpdates.insert(Updates.end(), render);\n\t\t}\n')
+END_OLD = '\tUnknown_7A9500();' + S * 7 + '\n}'
+
+FORMS = {}
+for n in (4, 5, 6):
+    FORMS['named_%d' % n] = [(OLD, NEW), (END_OLD, '\tUnknown_7A9500();' + S * n + '\n}')]

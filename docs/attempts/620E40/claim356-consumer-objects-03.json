@@ -1,0 +1,402 @@
+[
+  {
+    "unit": "app/client/gd_dynamicelement.cpp",
+    "old_object_sha256": "3cb753f1109031347df33b07ee8521166c66a2dcbf9c50a0b99df79f8572941d",
+    "new_object_sha256": "812b147f2518638cc1db41a3f088d99144167e4016dcf1c9e5bf7bc8c378bbea",
+    "checked": 23,
+    "changes": [],
+    "exact_build_source_path_normalized": false
+  },
+  {
+    "unit": "app/client/gd_dynamicwindow.cpp",
+    "old_object_sha256": "c703ac3b6583bcdfb800036b8c82833838b7f4a09cfb350b3b6920b7c40530ac",
+    "new_object_sha256": "8cba10547e94072f52007a5dd3517a4ae5be7691d8ad85a8d0d61b70bd1774a7",
+    "checked": 33,
+    "changes": [],
+    "exact_build_source_path_normalized": false
+  },
+  {
+    "unit": "app/client/gd_galaxy_map.cpp",
+    "old_object_sha256": "6aacf2a501677bb8d11123c63e6904f5c345b7a917da43764890a0bdf8dd193a",
+    "new_object_sha256": "a2d29ea067dd69e365d7c41e3a3800351f9d09365a70f206d4db7298a9141f7a",
+    "checked": 28,
+    "changes": [],
+    "exact_build_source_path_normalized": false
+  },
+  {
+    "unit": "app/client/gd_gauge.cpp",
+    "old_object_sha256": "aa44da6a9d5d2b3be24cea865b315b2908be3b464301fc7591c053ec50b5a0c2",
+    "new_object_sha256": "15ea544c68770813bcf65288b1269441c63f95a55f5eaab2fb209ca5f1b13a54",
+    "checked": 35,
+    "changes": [],
+    "exact_build_source_path_normalized": false
+  },
+  {
+    "unit": "app/client/gd_inv_slider.cpp",
+    "old_object_sha256": "7ef694a012f9e4d19360e9ddb9e854a70d58c293a39170d6a2251f2d68e494bf",
+    "new_object_sha256": "063d3babec6d73e8166701dd2e6b3ee48dd4d2c44692c3a3212471c7957f3b9e",
+    "checked": 41,
+    "changes": [],
+    "exact_build_source_path_normalized": false
+  },
+  {
+    "unit": "app/client/gd_key_press.cpp",
+    "old_object_sha256": "aa2e3c421128e24d07ea8519643c72149272969dbfbf711391dbb1407b325a53",
+    "new_object_sha256": "400d6f3bdc64915f6e5f4ba6d492a8cea7262e66a455851a579e896a4350d56b",
+    "checked": 30,
+    "changes": [],
+    "exact_build_source_path_normalized": false
+  },
+  {
+    "unit": "app/client/gd_pip_scene.cpp",
+    "old_object_sha256": "3561f0e4d73e585101afa9671ac28f7d81a418ea1134c4951012d8ab64fa2e41",
+    "new_object_sha256": "fffdc9d4b021df21fe8b444b4ba8edbe1a028c676712e27bdfe06aeb9d2c6adc",
+    "checked": 27,
+    "changes": [],
+    "exact_build_source_path_normalized": false
+  },
+  {
+    "unit": "app/client/gd_proxy.cpp",
+    "old_object_sha256": "0f7b7ce11534117a70f6a182e1c0299a7d08a0269483cdce70924b757b29c389",
+    "new_object_sha256": "519c700c498cc1be632bd68235f0a6adf24554958508beb6198ddcccacce0876",
+    "checked": 38,
+    "changes": [],
+    "exact_build_source_path_normalized": false
+  },
+  {
+    "unit": "app/client/gd_resize.cpp",
+    "old_object_sha256": "552bb5a5767f5e4e28c2365f859f6973ce1a197591ecaf79a40cd847c81cb4c7",
+    "new_object_sha256": "a97ab49cbf8167f6aeccb1a0ac1db1cefcce44ee9c0cd54235b5fa40e90a2ff4",
+    "checked": 28,
+    "changes": [],
+    "exact_build_source_path_normalized": false
+  },
+  {
+    "unit": "app/client/gd_robj.cpp",
+    "old_object_sha256": "756553ffbe2553474cfe5f56a4f12bbd6c79e40bf0694e0c76d4c5b812980ec2",
+    "new_object_sha256": "e1b70ec8e0cb504b848ea0065b60097df2fc6b5acc4221faa04f37a0b8b92a31",
+    "checked": 46,
+    "changes": [],
+    "exact_build_source_path_normalized": false
+  },
+  {
+    "unit": "app/client/gd_scut_proxy.cpp",
+    "old_object_sha256": "4dfe2eb7ad104b917030ae5239033a84c06733e035408a081c1c6c2400308da1",
+    "new_object_sha256": "bb8568cefc3de540ab3bcf85a2fc7615598f4619df874723a2a23bb5d472766f",
+    "checked": 41,
+    "changes": [],
+    "exact_build_source_path_normalized": false
+  },
+  {
+    "unit": "app/client/gd_selct.cpp",
+    "old_object_sha256": "7183c2837e9024cdc847ff1da139c12be7ae40ecb12795b2793c6c44afae6b62",
+    "new_object_sha256": "7eb3b14fe4a21b60460180173fd06e84b924fc5eee087568c9273305a726e3ef",
+    "checked": 27,
+    "changes": [],
+    "exact_build_source_path_normalized": false
+  },
+  {
+    "unit": "app/client/gd_ship_equip_pip.cpp",
+    "old_object_sha256": "a7a9084551f8d44cc59bdbcc7c264c181b99436f2d3018a3690402520628f259",
+    "new_object_sha256": "17583f425130165d737e852689bbdcbc3462c6340e16bb46a4a146faab0d9be8",
+    "checked": 25,
+    "changes": [],
+    "exact_build_source_path_normalized": false
+  },
+  {
+    "unit": "app/client/gd_slider.cpp",
+    "old_object_sha256": "f13d20cb6083c8b854aad3e6ff1a7d431acd8e0d3ecfcbbeedc21a31ceef3a31",
+    "new_object_sha256": "10c50c1f7b5f721ab35addd675a8ec8d0f18991d28f31a239c4fe33ac155a70d",
+    "checked": 50,
+    "changes": [],
+    "exact_build_source_path_normalized": false
+  },
+  {
+    "unit": "app/client/gd_slot_data.cpp",
+    "old_object_sha256": "424ae83c7e2105940e238688fd649a337a2b8b4ecca646032b949ba9fd2b6b32",
+    "new_object_sha256": "41596192c233aab8ee107ba52a2689b6b6d945dd4241473b81fe1818469d61e8",
+    "checked": 50,
+    "changes": [],
+    "exact_build_source_path_normalized": false
+  },
+  {
+    "unit": "app/client/gd_starmap.cpp",
+    "old_object_sha256": "5220d6a6a46edbca4bf95f6b8ad2e5a941d00122a8e2064900d8a9019bec4c45",
+    "new_object_sha256": "6775c88623ac13cffec229c7a559e77e9ae2b75e91227bd9f69f3c616b0fa600",
+    "checked": 29,
+    "changes": [],
+    "exact_build_source_path_normalized": false
+  },
+  {
+    "unit": "app/client/gd_text_editor.cpp",
+    "old_object_sha256": "14e93820c2baf227aaf86cb7e591e0ac0f780ce9ccaca955bc2f7dffceefbc6c",
+    "new_object_sha256": "46c8b93d7b392cb684cb4391c891dfc5a496202c2eb3a101263a0312b20574d7",
+    "checked": 84,
+    "changes": [],
+    "exact_build_source_path_normalized": false
+  },
+  {
+    "unit": "app/client/gd_uiback.cpp",
+    "old_object_sha256": "7573a5345377a840f52160aaf3582bda9b4676dbb750e8d7e4449acfe6fbf277",
+    "new_object_sha256": "2c6fe3b2c00f334ea58bd7bb222dd9d9b1a29f9bb0a5c4d01156905ba11d42fe",
+    "checked": 60,
+    "changes": [],
+    "exact_build_source_path_normalized": false
+  },
+  {
+    "unit": "app/client/gd_uimesh.cpp",
+    "old_object_sha256": "34b8f5ecf2aeface0efaf41d6d7f98c3c061c47798ec091ee3505299c2675008",
+    "new_object_sha256": "8ef99360676171b1dfcfa7797ea3d9c9bcd944ba99a06d1e82b035bf0a87b205",
+    "checked": 36,
+    "changes": [],
+    "exact_build_source_path_normalized": false
+  },
+  {
+    "unit": "app/client/gd_uisld.cpp",
+    "old_object_sha256": "4c9d38dedd9edbf4a4eba0ccc355654be9c2e35e218c793e2866b9c9fa696410",
+    "new_object_sha256": "0acbebae892cc15657273c8eb4eb04b67733e23f40d8cd04142d5d74435b162b",
+    "checked": 41,
+    "changes": [],
+    "exact_build_source_path_normalized": false
+  },
+  {
+    "unit": "app/client/gutter_data.cpp",
+    "old_object_sha256": "c4404ce46fe71639276615562d49a43ec19f52180dc6265193bbc44b87d0980f",
+    "new_object_sha256": "891b22256f7d113d18781aa2dd1d1968f11ef792f9bcf1b68a46d384dacbbca9",
+    "checked": 33,
+    "changes": [],
+    "exact_build_source_path_normalized": false
+  },
+  {
+    "unit": "app/client/gutter_radar.cpp",
+    "old_object_sha256": "d4a50752c4617430c597f65dcb931e52fcb6b08c262ad8d622af7099db11a47c",
+    "new_object_sha256": "4e0a1f50975b252206ae4a94f947704f91a70702749d0113074a56e41878499b",
+    "checked": 11,
+    "changes": [],
+    "exact_build_source_path_normalized": false
+  },
+  {
+    "unit": "app/client/html/htmlview.cpp",
+    "old_object_sha256": "1c5336ee63d88d23aafc1fcde09675b042dd79e8f8aca2b825cc693ed8eec264",
+    "new_object_sha256": "a7eb3d18433b4bd725ac24f30bcc9a47c1d3cb78979172fffb16d26c7f706168",
+    "checked": 44,
+    "changes": [],
+    "exact_build_source_path_normalized": false
+  },
+  {
+    "unit": "app/client/html/image/gifload.cpp",
+    "old_object_sha256": "4e004b6fb3117f50ea69c95ada05c8fa6de5c4f49c9179031d5757ab5f1fc8e9",
+    "new_object_sha256": "86890ac02566570262237460b13c951ce4eb111ba275f22dcf036d3a198347ad",
+    "checked": 13,
+    "changes": [],
+    "exact_build_source_path_normalized": false
+  },
+  {
+    "unit": "app/client/html/image/image.cpp",
+    "old_object_sha256": "72838ddce2ed109c073d278996dee670723375410a58c8f30de619b330e7d7a6",
+    "new_object_sha256": "16d74ae5b8e70712c0c738802d41ce2854a8d3cb6e1936bb88efbc0ef3e2b378",
+    "checked": 17,
+    "changes": [],
+    "exact_build_source_path_normalized": false
+  },
+  {
+    "unit": "app/client/html/unknown_htmlattrib.cpp",
+    "old_object_sha256": "bdc298e8446c58d4b6cc95e8578f6ca9ffd466f35a8c916b487fbceaba551406",
+    "new_object_sha256": "0cd5ea4e691783e389b47887925fe7db5e36e10cf4191ed78a6a1eadd3f3df50",
+    "checked": 28,
+    "changes": [],
+    "exact_build_source_path_normalized": false
+  },
+  {
+    "unit": "app/client/html/unknown_htmlblock.cpp",
+    "old_object_sha256": "2b435254ae34d237ad5a4a8b83c8b6a3d5b1b7e0c56baff8d6592f2fbea69220",
+    "new_object_sha256": "333efb344aa879426911967a3d84d814ece8c4048a75c9c3d2eea47062c07d8b",
+    "checked": 25,
+    "changes": [],
+    "exact_build_source_path_normalized": false
+  },
+  {
+    "unit": "app/client/influence.cpp",
+    "old_object_sha256": "cf4a16a0668b1e1e2617962ab2cd99314eff72b7e5e053761c60b03d5919d06a",
+    "new_object_sha256": "28135ecfa5cc17b07ea6b49f22a22a1ed2303a7b282789ae2866775921877e5c",
+    "checked": 43,
+    "changes": [],
+    "exact_build_source_path_normalized": false
+  },
+  {
+    "unit": "app/client/interface_scene.cpp",
+    "old_object_sha256": "59f5fca7d74495a62b380ccc6a9833caadf767361b322fc600bd80d903ff8823",
+    "new_object_sha256": "6274bbb44c6eb4e5ded6d5ba054e8a2191d0c489c3160f10da426e00a6ca8a80",
+    "checked": 68,
+    "changes": [],
+    "exact_build_source_path_normalized": false
+  },
+  {
+    "unit": "app/client/interface_static_sort_list.cpp",
+    "old_object_sha256": "56b6014e992c2b86c11e6b8c2397114ff8ea385ea394efd940267596ef84f70e",
+    "new_object_sha256": "e56608c8a94c9f80937c36e5f4115b0f2d30c31a192874703032dd3f527c7a76",
+    "checked": 80,
+    "changes": [],
+    "exact_build_source_path_normalized": false
+  },
+  {
+    "unit": "app/client/intrface.cpp",
+    "old_object_sha256": "eda9c01d04ebc8e5556787774b4646e33d5e69625c5b14b5992841eee4bf86f7",
+    "new_object_sha256": "d0081b08a79ba6b1059cd3d864e6709b1c2fb3f756a852bb721fcdcc6c58030e",
+    "checked": 67,
+    "changes": [],
+    "exact_build_source_path_normalized": false
+  },
+  {
+    "unit": "app/client/intrlist.cpp",
+    "old_object_sha256": "2583750858c551ce7b4a84fbb67da6c7d5b95d622376854c3e4da764f9df24d9",
+    "new_object_sha256": "0318a5c6c3680b024c3a8429c3e1cda8e3d5598a9010e96f2554201d93ddf8d8",
+    "checked": 59,
+    "changes": [],
+    "exact_build_source_path_normalized": false
+  },
+  {
+    "unit": "app/client/inv_data.cpp",
+    "old_object_sha256": "d7db70ee84719da384636c362ae1ba85bd555ba2b0e5f7d3795a8b6f4770942c",
+    "new_object_sha256": "93ef8ac0d5744a70b828880faad5e84f6bd05e435a388f613cdc581aaec676e6",
+    "checked": 44,
+    "changes": [],
+    "exact_build_source_path_normalized": false
+  },
+  {
+    "unit": "app/client/inv_data_peek.cpp",
+    "old_object_sha256": "8d4a62e86c2c554f851411a2b1cc57559616b5298414bb200939e16a47f3ed89",
+    "new_object_sha256": "b31614e0dcaf48cd040a1fbb0f6995fc5ccb8e948e2deb3c138c6c360c69b8a7",
+    "checked": 39,
+    "changes": [],
+    "exact_build_source_path_normalized": false
+  },
+  {
+    "unit": "app/client/inv_manu_render.cpp",
+    "old_object_sha256": "c03ad873323107f9ca749d97fea46c81c28f5ae7e811d81a29540aacfdd65a50",
+    "new_object_sha256": "43c3644f4dcb1e037e332a9a703888e3fe25b74ae53e8237769d6f702806acdf",
+    "checked": 26,
+    "changes": [],
+    "exact_build_source_path_normalized": false
+  },
+  {
+    "unit": "app/client/inv_render.cpp",
+    "old_object_sha256": "b901501983feb81386c3aa934583609104a0b731bd56efaea85f675af50f686a",
+    "new_object_sha256": "72d14a4ca48362ac8503a3ebe5a0404d6cab02cc35cb6f8c4b793c2b63456ea2",
+    "checked": 76,
+    "changes": [],
+    "exact_build_source_path_normalized": false
+  },
+  {
+    "unit": "app/client/inv_trade_render.cpp",
+    "old_object_sha256": "cce06b142ad88f6e0a8e160db7380cf28301c6e6af9ee635e06fb6be3ec569e2",
+    "new_object_sha256": "4fd813c95263781956c19f1dddb0da141d4aa0512456c86780b458dcbb9f2a0a",
+    "checked": 29,
+    "changes": [],
+    "exact_build_source_path_normalized": false
+  },
+  {
+    "unit": "app/client/inv_transaction.cpp",
+    "old_object_sha256": "d901008992260dc167d590ea5de460c55240f5d568fb4470944934a290397723",
+    "new_object_sha256": "4cc3a46ba4342b0bc31b49a3cdbe8fc7f73f6bb479c9a3d9d4e2cb4f56d1bbd1",
+    "checked": 20,
+    "changes": [],
+    "exact_build_source_path_normalized": false
+  },
+  {
+    "unit": "app/client/item/client_item_property.cpp",
+    "old_object_sha256": "ef69d1c7c1a22cfff3fce8cddbbfc78f272abdead78880179d9b32352ac54f38",
+    "new_object_sha256": "88613941915207eaa6ea19916501d472b85dfe2ab946aa35278eec1190e30ccf",
+    "checked": 8,
+    "changes": [],
+    "exact_build_source_path_normalized": false
+  },
+  {
+    "unit": "app/client/item/client_item_property_attribute.cpp",
+    "old_object_sha256": "0238367352f9145bf91abb581d7df54ba586c66d2ff90152bfa800648304d467",
+    "new_object_sha256": "5485d801650c64fb6aa3c5396410b2e8fdeecf665d3bf595b22447e92d839865",
+    "checked": 18,
+    "changes": [],
+    "exact_build_source_path_normalized": false
+  },
+  {
+    "unit": "app/client/item/client_item_property_attribute_distance.cpp",
+    "old_object_sha256": "a668d521cfa7311c90a3336349fbba4930377bcc04dfcb0fa96996fa9f13f9df",
+    "new_object_sha256": "351304e19cca75e8171e14a3682fbc938ea800394a0be83d1c35cf60a9014010",
+    "checked": 14,
+    "changes": [],
+    "exact_build_source_path_normalized": false
+  },
+  {
+    "unit": "app/client/item/client_item_property_attribute_float.cpp",
+    "old_object_sha256": "af05003d664b2750c965188c85b441e88389f3b654f23d55a4dc6673a1411951",
+    "new_object_sha256": "9187966fda4486af98d0413687eb47e8b4f645b9d2a27d8be51ee516401f8bee",
+    "checked": 11,
+    "changes": [],
+    "exact_build_source_path_normalized": false
+  },
+  {
+    "unit": "app/client/item/client_item_property_attribute_integer.cpp",
+    "old_object_sha256": "646f9bee768100a0dcb9f6be62a0dafd7e8745ed189254b01da998d9a534f6be",
+    "new_object_sha256": "1744566dfe1fce216bdde3f36697f207c73cf50fb7739af38f1627a9f519b79f",
+    "checked": 11,
+    "changes": [],
+    "exact_build_source_path_normalized": false
+  },
+  {
+    "unit": "app/client/item/client_item_property_attribute_percent.cpp",
+    "old_object_sha256": "76c695c3bc50bd2ba19008d8a0df558e36c85166c41aed935deff030ad2663c3",
+    "new_object_sha256": "a0990de049715dbaef850510832300adb6b7a86eeac47aaaaab44e760f06bd5c",
+    "checked": 14,
+    "changes": [],
+    "exact_build_source_path_normalized": false
+  },
+  {
+    "unit": "app/client/item/client_item_property_attribute_seconds.cpp",
+    "old_object_sha256": "ee4e8eafbbc98b84d28aab3930c59cc204938dfb23c09817f6272fbf25dc5088",
+    "new_object_sha256": "e5ecd1c827cf02d8dd2389fe102983adbe99e59b0f906c9b80521bfceb6202c4",
+    "checked": 14,
+    "changes": [],
+    "exact_build_source_path_normalized": false
+  },
+  {
+    "unit": "app/client/item/client_item_property_attribute_string.cpp",
+    "old_object_sha256": "5c3533dd1023c588d5ff5ae2a322439c31fdbb4ae2e095340afc98a7108f6d11",
+    "new_object_sha256": "94f729c0fa63d9f2e6d39862093e4e5ccbf7400c948b5b5fa24bd3821f0181d0",
+    "checked": 16,
+    "changes": [],
+    "exact_build_source_path_normalized": false
+  },
+  {
+    "unit": "app/client/item/client_item_property_builder.cpp",
+    "old_object_sha256": "aaabc181eea7d7236b830943a9ce08e6a82f7dcad49f6f51921a97d8e85e8638",
+    "new_object_sha256": "b7aa150b222ef4ed662a492bc410ae73c9cbc95f71a697b06986ce29db6a7cab",
+    "checked": 61,
+    "changes": [],
+    "exact_build_source_path_normalized": false
+  },
+  {
+    "unit": "app/client/item/client_item_property_description.cpp",
+    "old_object_sha256": "4292a2dc606076e1afcb2426715439f84dfc473f3b7798f31f6b9b3a85259caf",
+    "new_object_sha256": "bcd0dae312f734ff4bfbc20b0957569a9d39fa0709ba7ab8e83bd8eba9a3f7d9",
+    "checked": 18,
+    "changes": [],
+    "exact_build_source_path_normalized": false
+  },
+  {
+    "unit": "app/client/item/client_item_property_icon.cpp",
+    "old_object_sha256": "a2151b30699c3f4bbff8780221ef940a16d25ec57c97aa2ea6aac0b9e7a96330",
+    "new_object_sha256": "9f3bb57598cb98a1f756cc94c3767e4fff404beb04217963faf76408a3116915",
+    "checked": 13,
+    "changes": [],
+    "exact_build_source_path_normalized": false
+  },
+  {
+    "unit": "app/client/item/client_item_property_name.cpp",
+    "old_object_sha256": "2b30ddb945daa17d33d4b6fe9baa809cb2b1e44ec47cb38f6d14921091bb3687",
+    "new_object_sha256": "94688d463219ff703603c93ea4035d304c4b6ee41a1f2e5544488f33fa8c823d",
+    "checked": 18,
+    "changes": [],
+    "exact_build_source_path_normalized": false
+  }
+]

@@ -1,0 +1,25 @@
+HYPOTHESIS = ('0x7E70A0 R10e batch 7 (diagnostic, on the committed form, 13): which case loads x.X first in the X product of '
+              'x.Normalize (ours: case 1; the client: neither): the case blocks in the other textual order, and with y set first')
+FILE = 'app/client/emote_data.cpp'
+SYMBOL = 'EmoteDataClass::Unknown_7E70A0'
+ADDRESS = 0x7E70A0
+SRC = open(__import__('os').path.join(__import__('os').path.dirname(__import__('os').path.abspath(__file__)), '..', '..', FILE)).read()
+a = SRC.index('\t\tcase 1:\n\t\t{\n')
+b = SRC.index('\t\tcase 2:\n\t\t{\n')
+c = SRC.index('\t\tcase 3:\n')
+C1 = SRC[a:b]
+C2 = SRC[b:c]
+YS = '\t\t\ty.Set(0.0f, 1.0f, 0.0f);\n'
+
+
+def ytop(s):
+    s = s.replace(YS, '')
+    return s.replace('\t\t{\n', '\t\t{\n' + YS, 1)
+
+
+FORMS = {
+    'swap': [(C1 + C2, C2 + C1)],
+    'swap_ytop': [(C1 + C2, ytop(C2) + ytop(C1))],
+    'ytop1_only': [(C1 + C2, ytop(C1) + C2)],
+    'ytop2_only': [(C1 + C2, C1 + ytop(C2))],
+}

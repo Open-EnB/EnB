@@ -126,7 +126,7 @@ void AccelClass::Set(float current, float target, float accel)
 	Current = current;
 	Target = target;
 	Accel = accel;
-	IsActive = (WWMath::Fabs(current - target) > 0.0001f);
+	IsActive = (WWMath::Fabs(Current - Target) > 0.0001f);
 }
 
 // @0x498F80
@@ -159,7 +159,7 @@ char *Value_To_String(char *buf, int size, const AccelClass &value)
 }
 
 // @0x4990C0
-// NOT EXACT: the inlined Set keeps current and target on the FPU in the client (fld st(0), fst, fxch); see the notes
+// Set inlined: its IsActive test reads the members just stored, so VC6 keeps them on the FPU (see the notes)
 bool String_To_Value(const char *text, AccelClass *value)
 {
 	float target, current, accel;
@@ -180,7 +180,7 @@ bool String_To_Value(const char *text, AccelClass *value)
 **	what the code does (NAME 2). 0.0001f at 0xAE7840 and 0.0f at 0xAE7244 are literals shared with other objects.
 **	* Update 0x498E00 is exact, and stays out of line in Update_Changed 0x498E90, only with the Get_Current() reads
 **	  (without them VC6 inlines it there); a return in the first arm gives a forwarded fst instead of the client's mov.
-**	* String_To_Value 0x4990C0 (0.71): the client keeps current and target on the FPU through the inlined Set
-**	  (fld st(0), fst Target, fxch, fsub st(1)); ours reloads them. `const float &t = target` gave 0.83, both
-**	  references 0.77; helpers, casts, direct stores and a second inline layer did not (attempts.csv).
+**	* String_To_Value 0x4990C0: the client keeps current and target on the FPU through the inlined Set
+**	  (fld st(0), fst Target, fxch, fsub st(1)): Set computes IsActive from Current - Target, the members it has
+**	  just stored (same values; VC6 forwards the stores). Set 0x498F00 compiles the same either way.
 */

@@ -188,18 +188,18 @@ void UIGuildClass::Unknown_54()
 	}
 }
 
-// NOT EXACT: inline budget (the client calls the vector's erase out of line; ours expands it) and one register (0x819FB0)
+// D272: the six dead Unknown0CC.size() reads after the list call are not the client's: with clear()'s layer they spend the inline budget so the vector's erase 0x81DA90 and the list's ??_G 0x81AD50 are called as in the client
 // 0x819FB0
-void UIGuildClass::Unknown_58()
+void UIGuildClass::Activate()
 {
 	if (!Is_Active()) {
-		ChatPanelUIBase::Unknown_58();
+		ChatPanelUIBase::Activate();
 		std::vector<UIGuildMemberClass *>::iterator it;
 		for (it = Unknown0CC.begin(); it != Unknown0CC.end(); it++) {
 			Unknown_Delete_Member(*it);
 		}
-		Unknown0CC.erase(Unknown0CC.begin(), Unknown0CC.end());
-		Unknown_81AE10();
+		Unknown0CC.clear();
+		Unknown_81AE10(); Unknown0CC.size(); Unknown0CC.size(); Unknown0CC.size(); Unknown0CC.size(); Unknown0CC.size(); Unknown0CC.size();	// dead reads (D272)
 		Selection = -1;
 		Top = -1;
 		Unknown_81AAD0(0);
@@ -209,7 +209,7 @@ void UIGuildClass::Unknown_58()
 		}
 		if (!Client->As_Space_Client()->Unknown_728300()) {
 			Unknown0C0->Unknown_64A270("Create a new Guild");
-			Unknown0C0->Unknown_58();
+			Unknown0C0->Activate();
 			Unknown0C0->Unknown_64A2B0("");
 			Unknown0C8 = 24;
 			Unknown_81BA60(false);
@@ -254,7 +254,7 @@ void UIGuildClass::Unknown_60()
 
 // D130: the dead Unknown0CC.size() read after the row click is not the client's: it spends the inline budget so the inlined 0x81B3F0's name assign calls _Eos / _Tidy / _Grow out of line as in the client
 // 0x81A420
-bool UIGuildClass::Unknown_68(int key)
+bool UIGuildClass::Process_Input(int key)
 {
 	switch (key) {
 		case 1:
@@ -266,7 +266,7 @@ bool UIGuildClass::Unknown_68(int key)
 			Unknown0C8 = 2;
 			SoundLibrary::Play_2D_Sound("Roll_Select02b.wav", 2);
 			Unknown0C4->Unknown_64A270("Recruit Member");
-			Unknown0C4->Unknown_58();
+			Unknown0C4->Activate();
 			Unknown0C4->Unknown_64A2B0("");
 			Unknown_81BA60(false);
 			return(true);
@@ -274,7 +274,7 @@ bool UIGuildClass::Unknown_68(int key)
 			Unknown0C8 = 8;
 			SoundLibrary::Play_2D_Sound("Roll_Select02b.wav", 2);
 			Unknown0C0->Unknown_64A270("Enter Guild Message");
-			Unknown0C0->Unknown_58();
+			Unknown0C0->Activate();
 			Unknown0C0->Unknown_64A2B0("");
 			Unknown_81BA60(false);
 			return(true);
@@ -282,7 +282,7 @@ bool UIGuildClass::Unknown_68(int key)
 			Unknown0C8 = 13;
 			SoundLibrary::Play_2D_Sound("Roll_Select02b.wav", 2);
 			Unknown0C0->Unknown_64A270("Enter Guild Name");
-			Unknown0C0->Unknown_58();
+			Unknown0C0->Activate();
 			Unknown0C0->Unknown_64A2B0("");
 			Unknown_81BA60(false);
 			return(true);
@@ -290,7 +290,7 @@ bool UIGuildClass::Unknown_68(int key)
 			Unknown0C8 = 7;
 			SoundLibrary::Play_2D_Sound("Roll_Select02b.wav", 2);
 			Unknown0C4->Unknown_64A270("Set Member Tag");
-			Unknown0C4->Unknown_58();
+			Unknown0C4->Activate();
 			Unknown0C4->Unknown_64A2B0("");
 			Unknown_81BA60(false);
 			return(true);
@@ -374,11 +374,11 @@ void UIGuildClass::Unknown_81ABA0()
 		if (index < Unknown0CC.size()) {
 			Unknown138[i]->Change_Text(Unknown0CC[index]->Name.c_str(), 0);
 			Unknown154[i]->Change_Text(Unknown0CC[index]->Location.c_str(), 0);
-			Unknown11C[i]->Unknown_40(true);
+			Unknown11C[i]->Enable(true);
 		} else {
 			Unknown138[i]->Change_Text(" ", 0);
 			Unknown154[i]->Change_Text(" ", 0);
-			Unknown11C[i]->Unknown_40(false);
+			Unknown11C[i]->Enable(false);
 		}
 	}
 }
@@ -403,7 +403,6 @@ void UIGuildClass::Unknown_81AE10()
 	Unknown0DC.clear();
 }
 
-// NOT EXACT: register only, one row (the cleared selection name's terminator store, [ecx+eax] in the client, [eax+ecx] here) (0x81AEB0)
 // 0x81AEB0
 void UIGuildClass::Unknown_81AEB0()
 {
@@ -440,6 +439,7 @@ void UIGuildClass::Unknown_81AEB0()
 				}
 				i++;
 			} else {
+				Unknown0AC.max_size();	// dead read (D272): the clear's terminator store [ecx+eax] as the client
 				Unknown0AC = "";
 				Selection = -1;
 				break;
@@ -451,11 +451,11 @@ void UIGuildClass::Unknown_81AEB0()
 	int last = Unknown0CC.size() - 1;
 	Top = (Top < last) ? Top : last;
 	Unknown_81AAD0(Unknown0CC.size());
-	Unknown0E8[3]->Unknown_40(false);
-	Unknown0E8[4]->Unknown_40(false);
-	Unknown0E8[2]->Unknown_40(false);
-	Unknown0E8[6]->Unknown_40(false);
-	Unknown0E8[11]->Unknown_40(false);
+	Unknown0E8[3]->Enable(false);
+	Unknown0E8[4]->Enable(false);
+	Unknown0E8[2]->Enable(false);
+	Unknown0E8[6]->Enable(false);
+	Unknown0E8[11]->Enable(false);
 }
 
 // 0x81B350
@@ -465,7 +465,7 @@ void UIGuildClass::Unknown_81B350()
 	float y;
 	Unknown_42ECF0(&x, &y);
 	for (int i = 0; i < 7; i++) {
-		if (Unknown11C[i]->Unknown_30(x, y) || Top + i == Selection) {
+		if (Unknown11C[i]->Is_Over(x, y) || Top + i == Selection) {
 			Unknown138[i]->Unknown_6CE910(true);
 			Unknown154[i]->Unknown_6CE910(true);
 		} else {
@@ -516,7 +516,7 @@ void UIGuildClass::Unknown_81BA60(bool on)
 	int i;
 	for (i = 0; i < 13; i++) {
 		if (Unknown0E8[i]) {
-			Unknown0E8[i]->Unknown_40(on);
+			Unknown0E8[i]->Enable(on);
 			if (on) {
 				GadgetClass::Set_Tooltip(Unknown0E8[i], "UI_GUILD", Unknown_BA7F10[i]);
 			} else {
@@ -526,35 +526,35 @@ void UIGuildClass::Unknown_81BA60(bool on)
 	}
 	for (i = 0; i < 7; i++) {
 		if (Unknown11C[i]) {
-			Unknown11C[i]->Unknown_40(on);
+			Unknown11C[i]->Enable(on);
 		}
 	}
 	if (on && Client->As_Space_Client()->Unknown_728300()) {
-		Unknown0E8[12]->Unknown_40(Unknown170 & 1);
-		Unknown0E8[10]->Unknown_40((Unknown170 >> 2) & 1);
-		Unknown0E8[1]->Unknown_40((Unknown170 >> 3) & 1);
-		Unknown0E8[2]->Unknown_40((Unknown170 >> 4) & 1);
-		Unknown0E8[7]->Unknown_40((Unknown170 >> 5) & 1);
-		Unknown0E8[5]->Unknown_40((Unknown170 >> 8) & 1);
-		Unknown0E8[8]->Unknown_40((Unknown170 >> 10) & 1);
-		Unknown0E8[9]->Unknown_40((Unknown170 >> 11) & 1);
+		Unknown0E8[12]->Enable(Unknown170 & 1);
+		Unknown0E8[10]->Enable((Unknown170 >> 2) & 1);
+		Unknown0E8[1]->Enable((Unknown170 >> 3) & 1);
+		Unknown0E8[2]->Enable((Unknown170 >> 4) & 1);
+		Unknown0E8[7]->Enable((Unknown170 >> 5) & 1);
+		Unknown0E8[5]->Enable((Unknown170 >> 8) & 1);
+		Unknown0E8[8]->Enable((Unknown170 >> 10) & 1);
+		Unknown0E8[9]->Enable((Unknown170 >> 11) & 1);
 	}
 	if (Selection < 0) {
-		Unknown0E8[2]->Unknown_40(false);
-		Unknown0E8[3]->Unknown_40(false);
-		Unknown0E8[4]->Unknown_40(false);
-		Unknown0E8[6]->Unknown_40(false);
-		Unknown0E8[11]->Unknown_40(false);
+		Unknown0E8[2]->Enable(false);
+		Unknown0E8[3]->Enable(false);
+		Unknown0E8[4]->Enable(false);
+		Unknown0E8[6]->Enable(false);
+		Unknown0E8[11]->Enable(false);
 		Unknown_81ABA0();
 		return;
 	}
 	int rank = Unknown_81C930(Unknown0CC[Selection]->Location);
 	int own = Client->As_Space_Client()->Unknown_728370();
-	Unknown0E8[3]->Unknown_40(rank < Unknown174 && rank < own);
-	Unknown0E8[2]->Unknown_40(rank <= Unknown178 && rank <= own);
-	Unknown0E8[4]->Unknown_40(rank > Unknown17C && rank < own);
-	Unknown0E8[6]->Unknown_40((Unknown170 >> 9) & 1);
-	Unknown0E8[11]->Unknown_40((Unknown170 >> 1) & 1);
+	Unknown0E8[3]->Enable(rank < Unknown174 && rank < own);
+	Unknown0E8[2]->Enable(rank <= Unknown178 && rank <= own);
+	Unknown0E8[4]->Enable(rank > Unknown17C && rank < own);
+	Unknown0E8[6]->Enable((Unknown170 >> 9) & 1);
+	Unknown0E8[11]->Enable((Unknown170 >> 1) & 1);
 	Unknown_81ABA0();
 }
 
@@ -582,7 +582,7 @@ void UIGuildClass::Unknown_81C060(std::vector<std::string> lines)
 void UIGuildClass::Unknown_81C1F0(std::vector<std::string> lines)
 {
 	if (!Unknown0BC->Is_Active()) {
-		Unknown0BC->Unknown_58();
+		Unknown0BC->Activate();
 	}
 	Unknown0BC->Unknown_81EEA0(lines);
 }

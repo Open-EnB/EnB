@@ -252,7 +252,7 @@ Vector3 UnknownB027A0Class::Unknown_10(int time)
 		return(Vector3(0.0f, 0.0f, 0.0f));
 	}
 	Extrap = Extrap->Unknown_28(time);
-	return(Extrap->Unknown_0C(time));
+	return(Extrap->Get_Velocity(time));
 }
 
 Vector3 UnknownB027A0Class::Unknown_14(int time)
@@ -423,7 +423,7 @@ void ShipPositionalStateClass::Unknown_30(int time, AdvancedPositionalUpdatePack
 	if ((position - packet->Position).Length2() > 6250000.0f) {
 		duration = 0;
 	} else if (!Unknown_B9489F) {
-		if (!packet->Unknown_8ADB20() && WWMath::Fabs(speed) <= 0.0f) {
+		if (!packet->Is_Moving() && WWMath::Fabs(speed) <= 0.0f) {
 			duration = 500;
 		} else {
 			duration = 5000;
@@ -472,7 +472,7 @@ Vector3 ShipPositionalStateClass::Unknown_10(int time)
 		return(Vector3(0.0f, 0.0f, 0.0f));
 	}
 	Extrap = Extrap->Unknown_28(time);
-	return(Extrap->Unknown_0C(time));
+	return(Extrap->Get_Velocity(time));
 }
 
 Vector3 ShipPositionalStateClass::Unknown_14(int time)
@@ -550,7 +550,7 @@ Unknown717010Class::Unknown717010Class(SpaceClientClass *client, FormationPositi
 void Unknown717010Class::Unknown_717290(AdvancedPositionalUpdatePacketClass *packet, int time)
 {
 	if (Unknown_B9489E) {
-		bool moving = packet->Unknown_8ADB20();
+		bool moving = packet->Is_Moving();
 		Vector3 position;
 		float speed;
 		Extrap->Unknown_1C(packet->TimeStamp, &position, 0, 0, &speed, 0, true);
@@ -917,7 +917,7 @@ void Unknown717010Class::Unknown_717400(FormationPositionalUpdatePacketClass *pa
 
 
 
-// NOT EXACT: inline-budget (the client calls the float field's Cast 0x546970 out of line in the first lookups, ours inlines all; 286 vs 314 instructions; one form; attempts.py show 0x717430)
+// 0x717430 (the six dead aux_data->Children.size() after the MaxSpeed find spend the inline budget: the Cast 0x546970 called out of line at the first three lookups, as the client's, 0x7179A0's device; D272)
 void Unknown717010Class::Unknown_717430(int unknown, DeltaContainer *aux_data, int time, float *turn, float *tilt, int *move_direction, bool fixed_speed)
 {
 	int count = 0;
@@ -954,7 +954,7 @@ void Unknown717010Class::Unknown_717430(int unknown, DeltaContainer *aux_data, i
 				speed_value = 10.0f; speed = &speed_value;
 			} else {
 				AuxDataName name("MaxSpeed");
-				DeltaTemplateClass<float> *t = Unknown_Find_Set_Field<DeltaTemplateClass<float> >(aux_data, name);
+				DeltaTemplateClass<float> *t = Unknown_Find_Set_Field<DeltaTemplateClass<float> >(aux_data, name); aux_data->Children.size(); aux_data->Children.size(); aux_data->Children.size(); aux_data->Children.size(); aux_data->Children.size(); aux_data->Children.size();
 				if (t) {
 					speed_value = t->Value * 0.001f; speed = &speed_value;
 				} else {
@@ -1006,7 +1006,7 @@ void Unknown717010Class::Unknown_717430(int unknown, DeltaContainer *aux_data, i
 		Extrap->Set_Motion(time, speed, acceleration, turn_rate, tilt_rate);
 	}
 	Unknown20 = true;
-	MovementID += count;
+	MovementID += count; return; Unknown_Find_Set_Field<DeltaTemplateClass<float> >(NULL, *(AuxDataName *)&acceleration);	// a dead find (unreachable: no code) takes acceleration's address, so VC6 keeps it in memory untracked: the join after the Acceleration find rereads it and tests (not threaded), and the six rate locals take the client's slots (ui_manu 0x5B6060's device; D272)
 }
 
 // 0x7179A0 (the five dead aux_data->Children.size() after the AutoLevel find spend the inline budget: its Cast 0x584FF0 called out of line, as the client's; D272)
@@ -1160,7 +1160,7 @@ int Unknown718510Class::Get_Type()
 	return(13);
 }
 
-// NOT EXACT: shape (17 rows: the client's first Normalize and the up-vector cross product load their operands in another order; five forms; attempts.py show 0x718830)
+// 0x718830 (the dead up.Y / up.Z re-assignments after Slerp and z built per component make VC6 load x.X before up in y's cross product and oolen before z.X / z.Y in z's Normalize, the client's operand orders; y by the out-parameter Cross_Product keeps the client's slots; attempts.py show 0x718830)
 Matrix3D Unknown718510Class::Unknown_08(int time)
 {
 	Vector3 position = Unknown_0C(time);
@@ -1172,10 +1172,10 @@ Matrix3D Unknown718510Class::Unknown_08(int time)
 	}
 	Quaternion up(StartUp.X, StartUp.Y, StartUp.Z, 1.0f);
 	Quaternion end_up(EndUp.X, EndUp.Y, EndUp.Z, 1.0f);
-	Slerp(up, up, end_up, t);
-	Vector3 y = Vector3::Cross_Product((const Vector3 &)up, x);
+	Slerp(up, up, end_up, t); up.Y = up.Y; up.Z = up.Z;
+	Vector3 y; Vector3::Cross_Product((const Vector3 &)up, x, &y);
 	y.Normalize();
-	Vector3 z = Vector3::Cross_Product(x, y);
+	Vector3 z; z.X = Vector3::Cross_Product_X(x, y); z.Y = Vector3::Cross_Product_Y(x, y); z.Z = Vector3::Cross_Product_Z(x, y);
 	z.Normalize();
 	Matrix3D transform;
 	transform.Set(x, y, z, position);
@@ -1479,7 +1479,7 @@ Vector3 Unknown7192A0Class::Unknown_14(int time)
 **	'PositionState' on 53-90, type 4's '*move_direction == 0' on 977, type 15's on 1422-1457.
 **	Built: the forwarding state (vtable 0xB026EC), type 1 (0xB02728), the record Unknown714E10Struct
 **	(0x714E10-0x7151D0, no callers), type 9 (0xB02764), the extrapolator base (0xB027A0) with types 3
-**	(0xB027DC), 5 (0xB02818), 8 (0xB02854), 4 (0xB028A4; its input steps 0x717430 and 0x7179A0 NOT EXACT)
+**	(0xB027DC), 5 (0xB02818), 8 (0xB02854), 4 (0xB028A4; its input steps 0x717430 and 0x7179A0 exact by D272 devices)
 **	and 11 (0xB028F0), type 12 (0xB0292C), type 13 (0xB029C0, a HermiteSpline3DClass path; its transform
 **	0x718830 NOT EXACT), type 14 (0xB02A00), type 15 (0xB02A40). Not rebuilt: the statics 0x714820 and
 **	after 0x719620, 0x7196C0. extrap.cpp's classes are declared in postate.h only.

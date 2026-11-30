@@ -1,0 +1,6 @@
+0x5C6960 Terra high report; gate released.
+Two compiled forms; zero invalid, guard failures, repeated builds, or semantic diagnostics. Both inputs and replayable edits in runs/terra_predicate_{initial,conditional}/input.json.
+Initial != false: 76 baseline pairs preserved, no new match; 75 executable bytes; matches first 59 raw bytes but tail uses DL, xor ECX, test, setne CL, mov AL, CL.
+Conditional ? true : false: 77 pairs, +0x5C6960, no losses. Complete 71-byte executable body raw equals retail with zero relocation records. Null and all 3 early true branches preserve actual byte displacements, final test CL/setne AL. Both raw and masked output groups distinct. Function has no external references, calls or EH; no extra type or index guard.
+Final overlay: .work/claim-370/terra-predicate/conditional/app/client/ui_missn.cpp SHA256 6a036f0cd25ab3f86f154683045490cf07aff0f9a0300e57da2a42b271f578ee; unchanged common header SHA256 f8617a00ea86cf8716dbc6066dea857dddca894f48a686ac8a263adfab895996. Compiled object runs/terra_predicate_conditional/ui_missn/ui_missn.obj SHA256 0130b18a9728afcd192d56ba3b4d6c81350c942ef9da6c953488f89e39d2561b.
+Exploratory single-TU comparison only; root must audit final integrated source-bound object and all consumers/library pairs. No production, git/index, runner or build snapshot edits made.

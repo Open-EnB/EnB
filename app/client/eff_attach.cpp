@@ -45,7 +45,7 @@ void AttachEffectClass::Unknown_18()
 		Reset_All_Texture_Mappers(RObj.Peek(), false);
 	}
 	if (SourceObject) {
-		RefCountPtr<RenderObjClass> model = Create_Get(SourceObject->Unknown_6F3BC0());
+		RefCountPtr<RenderObjClass> model = Create_Get(SourceObject->Get_Render_Object());
 		if (model) {
 			Unknown_6E4D00(model);
 		}

@@ -67,15 +67,15 @@ void UIPetitionEntryClass::Unknown_54()
 		Unknown64.Unknown_6870E0(Slider, 7, Get_View(), 1, 1);
 		Unknown64.Unknown_6870E0(DetailsEditor, 6, View, 1, 1);
 		Unknown64.Unknown_6870E0(SubjectEditor, 8, View, 1, 1);
-		Unknown_10();
+		Initialize();
 	}
 }
 
 // 0x5D4C20
-void UIPetitionEntryClass::Unknown_58()
+void UIPetitionEntryClass::Activate()
 {
 	Pending = 0;
-	ChatPanelUIBase::Unknown_58();
+	ChatPanelUIBase::Activate();
 }
 
 // 0x5D4C40
@@ -197,7 +197,7 @@ void UIPetitionEntryClass::Unknown_64()
 }
 
 // 0x5D4DE0
-bool UIPetitionEntryClass::Unknown_68(int key)
+bool UIPetitionEntryClass::Process_Input(int key)
 {
 	if (Confirm) return(true);
 	switch (key) {
@@ -285,7 +285,7 @@ bool UIPetitionEntryClass::Show_Dialog(const char *type)
 	Confirm->Unknown_54();
 	View->Unknown_6B4940(Confirm.Peek());
 	Confirm->Unknown_588A70(type, false, NULL, 0, false, false);
-	DetailsEditor->Unknown_40(false);
+	DetailsEditor->Enable(false);
 	SubjectEditor->Unknown_74(false);
 	return(true);
 }
@@ -332,7 +332,7 @@ bool UIPetitionEntryClass::Close_Dialog()
 	FAIL_IF(!Confirm) return(false);
 	Confirm->Unknown_7C(NULL, 0);
 	Confirm = NULL;
-	DetailsEditor->Unknown_40(true);
+	DetailsEditor->Enable(true);
 	return(true);
 }
 

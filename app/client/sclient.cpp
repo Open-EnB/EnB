@@ -435,18 +435,18 @@ void SpaceClientClass::Init()
 	Bridge = new BridgeInterface(this);
 	HotKeys = new UIHotKeysClass(this);
 	MainView = new MainViewClass(Task);
-	MainView->Unknown_04();
-	MainView->Unknown_08();
+	MainView->Init();
+	MainView->Init_Interface();
 	LoadingView = new LoadingViewClass(Task);
-	LoadingView->Unknown_04();
+	LoadingView->Init();
 	EnvironmentMapManager->Load("envmaps.ini");
 	Unknown1358 = new MenuViewClass(Task);
-	Unknown1358->Unknown_04();
-	Unknown1358->Unknown_08();
+	Unknown1358->Init();
+	Unknown1358->Init_Interface();
 	Unknown129C = Create_NEW(new SpaceTalkTreeInterface(this));
 	Unknown129C->Unknown_54();
 	Unknown129C->Unknown_7C(MainView, 0);
-	Unknown_74C9D0(Unknown129C); Unknown129C.Peek(); Unknown129C.Peek(); Unknown129C.Peek(); Unknown129C.Peek(); Unknown129C.Peek(); Unknown129C.Peek(); Unknown129C.Peek(); Unknown129C.Peek(); Unknown129C.Peek();	// dead reads (D272): the site's nested budget, so the converting operator= 0x758970 stays out of line in 0x74C9D0's else branch as the client's call at 0x74165B
+	Set_Current_Talk_Tree(Unknown129C); Unknown129C.Peek(); Unknown129C.Peek(); Unknown129C.Peek(); Unknown129C.Peek(); Unknown129C.Peek(); Unknown129C.Peek(); Unknown129C.Peek(); Unknown129C.Peek(); Unknown129C.Peek();	// dead reads (D272): the site's nested budget, so the converting operator= 0x758970 stays out of line in 0x74C9D0's else branch as the client's call at 0x74165B
 
 
 
@@ -514,7 +514,7 @@ void SpaceClientClass::Unload_INIs()
 void SpaceClientClass::Shutdown()
 {
 	Unknown129C = NULL;
-	Unknown_74C9D0(NULL);
+	Set_Current_Talk_Tree(NULL);
 	// (0x74C9D0 inlined: the talk tree back to the space one)
 
 	Unknown_742530(0);
@@ -588,7 +588,7 @@ void SpaceClientClass::Shutdown()
 	delete LoadingView;
 	LoadingView = NULL;
 	if (RSLRegistry) {
-		RSLRegistry->Unknown_763FF0();
+		RSLRegistry->Shutdown();
 		delete RSLRegistry;
 		RSLRegistry = NULL;
 	}
@@ -683,7 +683,7 @@ void SpaceClientClass::Process_Packets()
 }
 
 // 0x7428F0
-void SpaceClientClass::Unknown_10()
+void SpaceClientClass::Process_Messages()
 {
 	MSG msg;
 	while (PeekMessage(&msg, NULL, 0, 0, PM_NOREMOVE)) {
@@ -738,7 +738,7 @@ void SpaceClientClass::Unknown_744D80() {
 	CameraManager->Unknown_79B4B0(CameraMode == 0);
 	{ float fov = mode.FOV; CameraManager->FOV = fov; }	// the client copies it through the FPU (fld / fstp), as in Init
 	Unknown_744C10(); }
-// NOT EXACT: register (explain.py register-only, 2 rows): the client loads the dialog's table into eax for the button > 1 call, ours into edx; the packet is a temporary (a named local cost 6 rows)
+// The packet is a temporary (a named local cost 6 rows); the avatar id through Get_Avatar_ID() gives the client's eax for the button > 1 call's table
 // 0x7429B0 (Do_Frame, after the lost-connection check: the reset-ship question; out of line as the client has it)
 #pragma auto_inline(off)
 void SpaceClientClass::Unknown_7429B0()
@@ -757,7 +757,7 @@ void SpaceClientClass::Unknown_7429B0()
 		if (button == 1) {
 			dialog->Unknown_5C();
 			Unknown1378 = 0;
-			Send_Packet(&ClientChatPacketClass(AvatarID, "/resetship", 4, NULL));
+			Send_Packet(&ClientChatPacketClass(Get_Avatar_ID(), "/resetship", 4, NULL));
 
 			return;
 		} else if (button > 1) {
@@ -862,7 +862,7 @@ int SpaceClientClass::Do_Frame(bool focused)
 	SoundManager->Unknown_75B320();
 	if (!Unknown1198) {
 		Process_AI();
-		CurrentView->Unknown_14();
+		CurrentView->Process();
 		if (Bridge->Scene.Peek()) {
 			Bridge->Do_Frame((CameraClass *)MainView->Unknown_7C());
 		}
@@ -4089,8 +4089,8 @@ void SpaceClientClass::Unknown_74BC20(int arg)
 
 	G_ASSERT(!Movie3DView);
 	Movie3DView = new Movie3DViewClass(Task, arg);
-	Movie3DView->Unknown_04();
-	Movie3DView->Unknown_08();
+	Movie3DView->Init();
+	Movie3DView->Init_Interface();
 	Unknown1370 = ViewMode;
 	Unknown_745F30(3);
 }
@@ -4147,13 +4147,13 @@ ClientObjectClass *SpaceClientClass::Unknown_74BF80()
 #include "sbaseview.h"	// UIStarbaseClass, SBaseViewClass (0x74BFB0's Info, '/starbase reset', 0x74D950, the chat-event colour)
 #include "sbase_info.h"	// StarbaseInfoClass: the starbase view's Info (0x74BFB0)
 template<class C> inline C *Unknown_Find_Valid(DeltaContainer *root, const AuxDataName &name) { C *t = Unknown_Find_Field<C>(root, name); return((t != NULL && t->Unknown70 != 0) ? t : NULL); }	// (cameraeffects.cpp's, ui_mfd.cpp's)  // NAME 1: neutral (D10)
-// NOT EXACT: registers (masked residue 48, was 81): the type, the avatar's description and the levels through file-static layers and two dead size() reads after the find (D272) give the client's 26 calls (conversions 0x755BD0, the first Find_Field 0x514B60, the Casts 0x531590 out of line); left: the client keeps type in ebp and race in ebx, ours spills type; attempts.py show 0x74BFB0
+// 0x74BFB0's dead reads (D272): each AuxDataName a named block local (the client takes its address by lea), the type through an int & layer, the avatar id a named local in the desc layer; one dead size() after the desc layer and three in it after its find put the MusicID find's Cast 0x531590 and the conversions out of line as the client (exact at 3 and 4 in the layer; 2 after the layer and none in it: the Cast inlined); attempts.py show 0x74BFB0
 // 0x74BFB0 (0x744690, after the listener: every frame): MusicManagerClass::Update's type, level, race and theme race, then the aux data's MusicID
 static inline int Unknown_Field_Value(DeltaContainer *root, const AuxDataName &name) { return(Unknown_Find_Valid<DeltaTemplateClass<int> >(root, name)->Value); }	// NAME 1: neutral (D10)
 // 0x74BFB0's layers (the client calls the conversions 0x755BD0, the first Find_Field and the Casts out of line)
-static inline int Unknown_Music_Type(SpaceClientClass *client, int &theme_race)	// NAME 1: neutral (D10)
+static inline void Unknown_Music_Type(SpaceClientClass *client, int &type, int &theme_race)	// NAME 1: neutral (D10)
 {
-	int type = 0;
+	type = 0;
 	if (client->ViewMode == 6) { type = -1;
 	} else if (client->CameraManager && client->CameraManager->Unknown_79B630()) { type = -1;
 	} else if (client->CameraManager && client->CameraManager->Unknown_79B650()) { type = 4;
@@ -4161,31 +4161,31 @@ static inline int Unknown_Music_Type(SpaceClientClass *client, int &theme_race)	
 		type = 3; StarbaseViewClass *view = (StarbaseViewClass *)client->Unknown135C;
 		if (view && view->Info) { theme_race = view->Info->Style; if (theme_race > 2) theme_race = 8; }
 	} else if (client->ViewMode == 1 || client->ViewMode == 5) { type = 2; }
-	return(type);
+
 }
 static inline AvatarDescriptionClass *Unknown_Avatar_Desc(SpaceClientClass *client)	// NAME 1: neutral (D10)
 {
-	std::hash_map<unsigned, AvatarClass *>::const_iterator it = client->Unknown1394.find(client->Get_Avatar_ID());
+	unsigned id = client->Get_Avatar_ID(); std::hash_map<unsigned, AvatarClass *>::const_iterator it = client->Unknown1394.find(id); client->Unknown1394.size(); client->Unknown1394.size(); client->Unknown1394.size();
 	if (it == client->Unknown1394.end() || !(*it).second) return(NULL);
 	return(&(*it).second->Desc);
 }
 void SpaceClientClass::Unknown_74BFB0()
 {
 	int theme_race = 8;
-	int type = Unknown_Music_Type(this, theme_race);
+	int type; Unknown_Music_Type(this, type, theme_race);
 	if (Unknown_74D730()) type = 1;
 	AvatarDescriptionClass *desc = Unknown_Avatar_Desc(this);
 	Unknown1394.size();
-	Unknown1394.size();
+
 	if (!desc) return;
 	int race = desc->Race;
 
 	G_ASSERT(AuxData);
-	int level = Unknown_Field_Value((DeltaContainer *)AuxData, AuxDataName("RPGInfo.CombatLevel"));
-	level += Unknown_Field_Value((DeltaContainer *)AuxData, AuxDataName("RPGInfo.TradeLevel"));
-	level += Unknown_Field_Value((DeltaContainer *)AuxData, AuxDataName("RPGInfo.ExploreLevel"));
+	int level; { AuxDataName name("RPGInfo.CombatLevel"); level = Unknown_Field_Value((DeltaContainer *)AuxData, name); }
+	{ AuxDataName name("RPGInfo.TradeLevel"); level += Unknown_Field_Value((DeltaContainer *)AuxData, name); }
+	{ AuxDataName name("RPGInfo.ExploreLevel"); level += Unknown_Field_Value((DeltaContainer *)AuxData, name); }
 	MusicManager->Update(type, level, race, theme_race);
-	DeltaTemplateClass<int> *music = Unknown_Find_Field<DeltaTemplateClass<int> >((DeltaContainer *)AuxData, AuxDataName("MusicID"));
+	DeltaTemplateClass<int> *music; { AuxDataName name("MusicID"); music = Unknown_Find_Field<DeltaTemplateClass<int> >((DeltaContainer *)AuxData, name); }
 	if (music && music->Unknown70 > 1) {
 		MusicManager->Play_Music(music->Value);
 	}
@@ -4335,7 +4335,7 @@ int *SpaceClientClass::Unknown_74C960(unsigned id)
 }
 
 // 0x74C9D0
-void SpaceClientClass::Unknown_74C9D0(const RefCountPtr<TalkTreeInterface> &tree)
+void SpaceClientClass::Set_Current_Talk_Tree(const RefCountPtr<TalkTreeInterface> &tree)
 {
 	if (!(tree == Unknown1298)) {
 		if (tree) {
@@ -4496,7 +4496,7 @@ bool SpaceClientClass::Unknown_74D690()
 	return(group && group->Unknown70 && group->IsGroupLeader.Value);
 }
 
-// NOT EXACT: inline budget (explain.py): the client calls UnknownRTTIClass<DeltaTemplateClass<int> >::Cast out of line in auxdata.h's Unknown_Find_Field; here it is inlined (0x744560; the avatar id through Get_Avatar_ID: 9 -> 7 masked rows)
+// 0x744560: the client calls UnknownRTTIClass<DeltaTemplateClass<int> >::Cast out of line in auxdata.h's Unknown_Find_Field: twelve dead Get_Avatar_ID() reads at the end (D272; exact from 11 to 13)
 #include "..\packets\pkuitrigger.h"						// UiTriggerPacketClass (UI_TRIGGER 101): 0x744560 (defined here, after auxdata.h: Unknown_Find_Field)
 
 // 0x744560 (ui_cpit.cpp: 11 when the hulk is let in, 12 when it goes): a UI_TRIGGER packet with the avatar's id
@@ -4507,7 +4507,7 @@ void SpaceClientClass::Unknown_744560(int arg)
 	DeltaTemplateClass<int> *t = Unknown_Find_Field<DeltaTemplateClass<int> >((DeltaContainer *)AuxData, name);
 	if (t && t->Unknown70 && t->Value > 0) {
 		Send_Packet(&UITriggerPacketClass(Get_Avatar_ID(), arg));
-	}
+	}	Get_Avatar_ID();Get_Avatar_ID();Get_Avatar_ID();Get_Avatar_ID();Get_Avatar_ID();Get_Avatar_ID();Get_Avatar_ID();Get_Avatar_ID();Get_Avatar_ID();Get_Avatar_ID();Get_Avatar_ID();Get_Avatar_ID();
 }
 
 
@@ -4528,7 +4528,7 @@ bool SpaceClientClass::Unknown_74D780(ClientObjectClass *co)
 	if (Unknown_70BAC0(this, co)) {
 		return(false);
 	}
-	return(Unknown_74D870() && co->Unknown_6F5ED0());
+	return(Is_In_PVP() && co->Unknown_6F5ED0());
 }
 
 
@@ -4539,9 +4539,9 @@ bool SpaceClientClass::Unknown_74D780(ClientObjectClass *co)
 
 
 // 0x74D870
-bool SpaceClientClass::Unknown_74D870()
+bool SpaceClientClass::Is_In_PVP() const
 {
-	ClientObjectClass *co = Get_Avatar();
+	ClientObjectClass *co = const_cast<SpaceClientClass *>(this)->Get_Avatar();
 	FAIL_IF(!co) return(false);
 	return(co->Unknown_6F5ED0());
 }
@@ -5175,12 +5175,12 @@ void SpaceClientClass::Unknown_750260(bool reset)
 
 
 
-// NOT EXACT: frame (explain.py: 145 instructions, the client 146; its frame 4 bytes larger): the client keeps the chat panel in a named local ([esp+0x18]) and tests it before taking the queues; as a local (ChatPanel.Peek()) VC6 inlines pop_front / erase (169 instructions); three forms
+// The chat panel in a named local tested before the queues are taken (the client's [esp+0x18]); the dead timedlist.size() after the erase sends erase out of line as the client's (D272), Get_Avatar_ID() gives the client's eax / slots
 // 0x750800 (the chat panel's 0x563280, its message button): yes to the oldest type 1 offer, then the button goes
 void SpaceClientClass::Unknown_750800()
 {
-	std::deque<int> &confirmedlist = Unknown11AC[1]; std::deque<int> &timedlist = Unknown120C[1];	// NAME 3 [confirmedlist]: the G_ASSERT's  // NAME 1 [timedlist]: 0x74EB00's queue
-	if (ChatPanel && ChatPanel->Is_Message_Button_Showing()) {
+	ChatPanelInterface *panel = ChatPanel.Peek();
+	if (panel && panel->Is_Message_Button_Showing()) { std::deque<int> &confirmedlist = Unknown11AC[1]; std::deque<int> &timedlist = Unknown120C[1];	// NAME 3 [confirmedlist]: the G_ASSERT's  // NAME 1 [timedlist]: 0x74EB00's queue
 		G_ASSERT(!confirmedlist.empty());
 		if (!confirmedlist.empty()) {
 			int id = confirmedlist.front();
@@ -5188,10 +5188,10 @@ void SpaceClientClass::Unknown_750800()
 			std::deque<int>::iterator it = std::find(timedlist.begin(), timedlist.end(), id);
 			if (it != timedlist.end()) {
 				timedlist.erase(it);
-			}
-			Send_Packet(&ConfirmedActionResponsePacket(AvatarID, id, true));
+			} (void)timedlist.size();
+			Send_Packet(&ConfirmedActionResponsePacket(Get_Avatar_ID(), id, true));
 		}
-		ChatPanel->Unknown_56BAA0(0, NULL);
+		panel->Unknown_56BAA0(0, NULL);
 	}
 }
 
@@ -5277,7 +5277,7 @@ bool SpaceClientClass::Unknown_750B60()
 
 
 
-// NOT EXACT: stack slots and registers (masked residue 64, was 93; explain.py says field offset): AvatarID read once before the lego test and the view as a temporary give the client's loads; left: the client keeps the time in eax at the loop head, the effect in ebp and the binary in esi, and gives count / desc_id / interval / duration other slots (declaration orders, types and loop forms: no better; attempts.py show 0x750C20)
+// The avatar id through Get_Avatar_ID() at every use (the lego branch's id read after Is_Empty) gives the client's registers and slots; AvatarID read directly cost 64 rows
 // 0x750C20 (no caller references it; debug): testeffects.ini's record INDEX played Count times, Interval apart, from or to the avatar and the point Distance ahead of it, and said in the chat panel
 void SpaceClientClass::Unknown_750C20(int index)
 {
@@ -5293,19 +5293,19 @@ void SpaceClientClass::Unknown_750C20(int index)
 		if (effect) {
 			UnaryEffectClass *unary = effect->Unknown_10();
 			if (unary) {
-				unary->Set_Source_Object_ID(AvatarID);
+				unary->Set_Source_Object_ID(Get_Avatar_ID());
 			} else {
 				BinaryEffectClass *binary = effect->Unknown_14();
 				if (binary) {
 					if (target) {
-						binary->Set_Target_Object_ID(AvatarID);
+						binary->Set_Target_Object_ID(Get_Avatar_ID());
 						binary->Unknown_30(position);
 					} else {
-						unsigned id = AvatarID;
+
 						if (!lego.Is_Empty()) {
-							binary->Unknown_2C(id, lego);
+							binary->Unknown_2C(Get_Avatar_ID(), lego);
 						} else {
-							binary->Set_Source_Object_ID(id);
+							binary->Set_Source_Object_ID(Get_Avatar_ID());
 						}
 						binary->Unknown_38(position);
 					}
@@ -5543,7 +5543,7 @@ SpaceClientClass *Unknown_BE5F20;	// NAME 1: neutral (D10)
 
 // NOT EXACT: shape (explain.py: 637 instructions, the client 640, residue 48): the client inlines ~reason at /self tag on's return (0x74B077) and jumps /deco into the logoff tail (0x74AD7D), ours shares the out-of-line _Tidy tail there; the returns in each /deco and /self tag branch, the camp packet as a temporary, an options local, a ?: dialog read: no better
 // 0x74ABC0 (slot +0x34: the chat line's '/' commands; true when the line was a command)
-bool SpaceClientClass::Unknown_34(const char *text)
+bool SpaceClientClass::Handle_Command(const char *text)
 {
 	if (strncmp(text, "/group", strlen("/group")) == 0) {
 		return(Unknown_747510(text));
@@ -5688,7 +5688,7 @@ bool SpaceClientClass::Unknown_34(const char *text)
 		Unknown_74D990(0, "TEXTURES FLUSHED", 0);
 		return(true);
 	}
-	return(ClientClass::Unknown_34(text));
+	return(ClientClass::Handle_Command(text));
 }
 
 // 0x74D950 (cpacket.cpp: CHANGE_BASE_ASSET 38, after 0x744B60, for the objects 0x6F5A40 picks): in the starbase view,
@@ -5838,8 +5838,8 @@ void SpaceClientClass::Unknown_74B680(bool request, int starbase_id)
 		Unknown1324 = starbase_id;
 		Unknown_750A70(starbase_id);
 		Unknown135C = new StarbaseViewClass(Task, Unknown1324);
-		Unknown135C->Unknown_04();
-		Unknown135C->Unknown_08();
+		Unknown135C->Init();
+		Unknown135C->Init_Interface();
 		Unknown_745F30(4);
 	}
 }

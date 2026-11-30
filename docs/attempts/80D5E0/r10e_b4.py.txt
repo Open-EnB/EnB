@@ -1,0 +1,29 @@
+HYPOTHESIS = ('0x80D5E0 R10e batch 4: the 4 Unknown_80E7D0 sites (result in eax then mov ecx, client straight into ecx): one '
+              'mouse variable shared by every site (declared once at function / block scope), so its uses as this pick the register '
+              '(the emote 0x7E70A0 finding of this round: VC6 works on symbols, one symbol for all sites)')
+FILE = 'app/client/ship_pip.cpp'
+SYMBOL = 'ShipPIPClass::Unknown_2C'
+ADDRESS = 0x80D5E0
+HEAD = ('bool ShipPIPClass::Unknown_2C(KernelEventClass *event, float x, float y, unsigned int mask)\n{\n'
+        '\tif (!Is_Enabled()) {\n\t\treturn(false);\n\t}\n\tGadgetClass::Unknown_2C(event, x, y, mask);\n'
+        '\tif (!(mask & 0x11)) {\n')
+SRC = open(__import__('os').path.join(__import__('os').path.dirname(__import__('os').path.abspath(__file__)), '..', '..', FILE)).read()
+start = SRC.index(HEAD)
+end = SRC.index('// @0x80E020')
+BODY = SRC[start:end]
+
+
+def F(decl_where, decl='LoginUnknown18Class *mouse;'):
+    b = BODY.replace('LoginUnknown18Class *mouse = Unknown_80E7D0();', 'mouse = Unknown_80E7D0();')
+    if decl_where == 'func':
+        b = b.replace('{\n\tif (!Is_Enabled()) {', '{\n\t' + decl + '\n\tif (!Is_Enabled()) {', 1)
+    elif decl_where == 'block':
+        b = b.replace('\tif (!(mask & 0x11)) {\n', '\tif (!(mask & 0x11)) {\n\t\t' + decl + '\n', 1)
+    return [(BODY, b)]
+
+
+FORMS = {
+    'mouse_func': F('func'),
+    'mouse_block': F('block'),
+    'mouse_func_null': F('func', 'LoginUnknown18Class *mouse = NULL;'),
+}

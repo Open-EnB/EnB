@@ -75,7 +75,7 @@ CameraManagerClass::CameraManagerClass(SpaceClientClass *client) :
 	controller = new CameraController11Class(Client); Controllers.push_back(controller);
 	G_ASSERT(Controllers.size() == STATE_LAST_CONTROLLER);
 	Controllers[State]->Set_Flag(0);
-	Controllers[State]->Unknown_04();
+	Controllers[State]->Start();
 }
 
 // 0x799220
@@ -207,7 +207,7 @@ void CameraManagerClass::Unknown_7998B0(int id)
 			float znear, zfar;
 			cam->Get_Clip_Planes(znear, zfar);
 			float dist = delta.Length();
-			float t = (object->Unknown_30() + znear) / dist;
+			float t = (object->Get_Radius() + znear) / dist;
 			if (t > 1.0f) {
 				t = 1.0f;
 			}
@@ -272,7 +272,7 @@ void CameraManagerClass::Unknown_799E40()
 			if (dest) {
 				Vector3 dest_pos = dest->Unknown_24();
 				Vector3 diff = dest_pos - Client->Get_Avatar()->Unknown_24(); float dist = diff.Length();
-				if (dist - (dest->Unknown_30() + 75.0f) < 15000.0f) {
+				if (dist - (dest->Get_Radius() + 75.0f) < 15000.0f) {
 					warp = false;
 				}
 			}
@@ -362,7 +362,7 @@ void CameraManagerClass::Unknown_799E40()
 			ClientObjectClass *avatar = Client->Get_Avatar();
 			if (target && avatar) {
 				Vector3 target_pos = target->Unknown_24(); Vector3 diff = target_pos - avatar->Unknown_24();
-				float radius = target->Unknown_30(); float d2 = diff.Length2();
+				float radius = target->Get_Radius(); float d2 = diff.Length2();
 				if (d2 > (radius * radius + 5625.0f) * 2.0f) {
 					Unknown_799DA0(&new_state, 8);
 				}
@@ -487,9 +487,9 @@ void CameraManagerClass::Unknown_799E40()
 
 	if (new_state != -1) {
 		FAIL_IF(new_state == State) {return;}
-		Controllers[State]->Unknown_0C();
+		Controllers[State]->Stop();
 		State = new_state;
-		Controllers[State]->Unknown_04();
+		Controllers[State]->Start();
 	}
 	Vector3 pos = Position;
 	Quaternion rot = Orientation;

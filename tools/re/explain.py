@@ -33,7 +33,10 @@ Classes, in triage order (an earlier one masks the later ones; fix it first):
   shape            everything else
   branch           nothing differs once masked, but an aligned jump is short on one side and near on the
                    other, reaches another row, or the code lengths differ (the target mask hid a logic change)
-  identical        nothing differs once stack offsets are masked (only slot numbers: re-run objmatch)
+  identical        nothing differs once stack offsets are masked (only slot numbers: re-run objmatch).
+                   Not exact: objmatch and the verify compare stack offsets; `residue_raw` (--json) counts
+                   the rows that differ with them unmasked (C1, run 2026-11-28-night: six functions read as
+                   masked 0 were raw 4-18, and two `branch` ones raw 0 with jumps elsewhere: none credited)
 
 A switch's jump table and a two-level switch's byte table (the operands of `jmp dword ptr [reg*4 + T]` and
 `mov cl, byte ptr [reg + T]`) end the code on both sides: they are compared apart (jump entries by rank, which
@@ -413,11 +416,12 @@ def explain(obj_path, symbol, address, n=0, window=3):
     n_s, sm = residue(SL, SR)
     n_r, _ = residue([mask_regs(x) for x in SL], [mask_regs(x) for x in SR])
     BL, BR = [t for _, t in L], [t for _, t in R]
+    n_raw, _ = residue(BL, BR)
     names_at = _names_at()
     known = symbol_addresses()
 
     result = {'symbol': demangle(name), 'mangled': name, 'address': f'0x{addr:06X}', 'ours': len(L),
-              'client': len(R), 'residue': n_s, 'residue_regs': n_r, 'tables': tables,
+              'client': len(R), 'residue': n_s, 'residue_regs': n_r, 'residue_raw': n_raw, 'tables': tables,
               'branch': branch_shape(L, R, sm)}
     branch = result['branch']
 
@@ -471,7 +475,9 @@ def explain(obj_path, symbol, address, n=0, window=3):
                         and rv not in ours_known and not (there & ours_syms):
                     return done('relocation', f'ours references {demangle(lv)} (0x{min(addrs):06X}), the client '
                                 f'0x{rv:06X} {"/".join(sorted(map(demangle, there))) or "(unnamed)"}', (i1 + k, j1 + k))
-                if not addrs and there and lv not in there and not lv.startswith(('$', '__real', '??_C')) \
+                # oldnames.lib maps a POSIX name to its underscore name (`_stricmp` -> `__stricmp`): the same callee
+                if not addrs and there and lv not in there and '_' + lv not in there \
+                        and not lv.startswith(('$', '__real', '??_C')) \
                         and rv not in ours_known and not (there & ours_syms):
                     return done('relocation', f'unresolved: ours references {lv}, the client 0x{rv:06X} is '
                                 f'{"/".join(sorted(there))} (a different declaration?)', (i1 + k, j1 + k))
@@ -517,7 +523,7 @@ def explain(obj_path, symbol, address, n=0, window=3):
                     'entries: case order or case bodies)', None)
     if n_s == 0:
         return done('identical', 'nothing differs once stack offsets are masked' +
-                    (' (stack slots differ)' if BL != BR else ''), first_diff)
+                    (f' (stack slots differ: {n_raw} rows raw, not exact)' if BL != BR else ''), first_diff)
 
     # 4. field offsets, 5. literals
     for cls, fn, why in (('field-offset', mask_field, 'a [reg + N] displacement differs'),
@@ -579,7 +585,7 @@ def show(result, ctx, window):
             diff = not (ia < len(SL) and ib < len(SR) and SL[ia] == SR[ib])
             print(f"{'*' if diff else ' '} {lt:46.46s} | {rt}")
     print(f"masked residue: {result['residue']} rows differ (stack offsets, targets, relocations masked); "
-          f"with registers also masked: {result['residue_regs']}")
+          f"with registers also masked: {result['residue_regs']}; raw (stack offsets too): {result['residue_raw']}")
     b = result.get('branch')
     if b and branch_differs(b):
         print(f"branches: {b['size']} short/near, {b['target']} to another row; code {b['bytes'][0]}/{b['bytes'][1]} bytes")

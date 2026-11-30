@@ -1,0 +1,23 @@
+HYPOTHESIS = '0x80D5E0 R10e batch 2: the class-local count tie-break (W6g, 0x75FB00) swept further (4..6 on nl and bc) and center bound as a const reference to the Get_Translation temporary'
+FILE = 'app/client/ship_pip.cpp'
+SYMBOL = 'ShipPIPClass::Unknown_2C'
+ADDRESS = 0x80D5E0
+Q = '\t\t\tUnknown0E8 = false;\n\t\t\tQuaternion q;\n'
+BACK_OLD = '\t\t\tVector3 back(-center.X, -center.Y, -center.Z);\n'
+BC = '\t\t\tVector3 back(center);\n\t\t\tback = -back;\n'
+C_OLD = '\t\t\tVector3 center = inverse.Get_Translation();\n'
+C_REF = '\t\t\tconst Vector3 &center = inverse.Get_Translation();\n'
+def U(n, kind='Vector3'):
+    return ''.join('\t\t\t%s unused%d;\n' % (kind, i) for i in range(n))
+def F(n, bc=False, cref=False):
+    h = [(Q, '\t\t\tUnknown0E8 = false;\n' + U(n) + '\t\t\tQuaternion q;\n')] if n else []
+    if bc:
+        h.append((BACK_OLD, BC))
+    if cref:
+        h.append((C_OLD, C_REF))
+    return h
+FORMS = {
+  'u4': F(4), 'u6': F(6),
+  'bc_u4': F(4, True), 'bc_u5': F(5, True), 'bc_u6': F(6, True),
+  'cref': F(0, False, True), 'bc_cref': F(0, True, True), 'cref_u1': F(1, False, True), 'bc_cref_u1': F(1, True, True),
+}

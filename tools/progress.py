@@ -61,8 +61,9 @@ written; in "our code" they would only cap both shares near 96 %. They come back
 
 READABLE NAMES. tools/re/declcensus.py counts every declaration (types, functions, members, globals,
 parameters, locals) in app/, stubs/, programs/ and tests/ and scores it on D56's scale by its
-`// NAME n:` tag; an untagged name that is not a placeholder counts as 5 (reported separately as
-"untagged"), an untagged `Unknown...` name as 1. The imported EA library code is counted apart.
+`// NAME n:` tag; an untagged name that is not a placeholder is its own category, 0 "untagged" (5 needs
+a NAME 5 tag: the client's RTTI, asserts, strings or thunk order), an untagged `Unknown...` name scores 1.
+The imported EA library code is counted apart.
 
 HISTORY. docs/data/progress-history.csv has one row per day, measured on that day's last commit
 (`git show REF:path`). The counting rule changed on 2026-10-25 (D80: identical functions that differ
@@ -687,9 +688,9 @@ FONT = "-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans',Helvetica,Arial,
 COLORS = {'exact': '#3fb950', 'notexact': '#d29922', 'stub': '#a371f7', 'third': '#238636',
           'linker': '#1b4d2b', 'unattr': '#30363d'}
 COLORS_LIGHT = {'exact': '#1a7f37', 'third': '#4ac26b', 'linker': '#aceebb', 'unattr': '#d0d7de'}
-NAME_COLORS = {5: '#2ea043', 4: '#56d364', 3: '#d29922', 2: '#f0883e', 1: '#f85149'}
-NAME_LABELS = {5: '5 the client names it', 4: '4 EA / structure-confirmed', 3: '3 by convention',
-               2: '2 descriptive', 1: '1 placeholder'}
+NAME_COLORS = {5: '#2ea043', 4: '#56d364', 3: '#d29922', 2: '#f0883e', 1: '#f85149', 0: '#6e7681'}
+NAME_LABELS = {5: '5 client-named', 4: '4 EA / structure', 3: '3 convention',
+               2: '2 descriptive', 1: '1 placeholder', 0: '0 untagged'}
 STYLE = '''  <style>
     .card { fill: #0d1117; stroke: #30363d; } .strong { fill: #f0f6fc; } .muted { fill: #8b949e; }
     .grid { stroke: #30363d; } .up { fill: #3fb950; } .down { fill: #f85149; }
@@ -793,20 +794,20 @@ def render_card(r, names, hist, today_label):
              '%.2f%% byte-exact + %.2f%% NOT EXACT (D64); stubs not counted.</text>\n'
              % (fmt(own), pct(c['exact'], own), pct(c['notexact'], own)))
     # bar 3: names
-    unt = names['untagged5']
+    unt = eb[0]
     o.append('    <text x="28" y="248" class="strong" font-size="15" font-weight="600">Readable names (D56 scale)</text>\n')
     o.append('    <text x="852" y="248" class="strong" font-size="20" font-weight="700" text-anchor="end">%.1f%% at 4-5</text>\n'
              % pct(eb[5] + eb[4], ntot))
-    o.append('    ' + stacked(28, 258, 824, 16, [(k, eb[k]) for k in (5, 4, 3, 2, 1)], cls_prefix='', colors=NAME_COLORS) + '\n')
+    o.append('    ' + stacked(28, 258, 824, 16, [(k, eb[k]) for k in (5, 4, 3, 2, 1, 0)], cls_prefix='', colors=NAME_COLORS) + '\n')
     lx = 28
-    for k in (5, 4, 3, 2, 1):
+    for k in (5, 4, 3, 2, 1, 0):
         label = '%s %.1f%%' % (NAME_LABELS[k], pct(eb[k], ntot))
         o.append('    <rect x="%d" y="284" width="9" height="9" rx="2" fill="%s"/>' % (lx, NAME_COLORS[k]))
         o.append('<text x="%d" y="292.5" class="muted" font-size="11.5">%s</text>\n' % (lx + 14, esc(label)))
-        lx += 14 + int(len(label) * 5.9) + 12
+        lx += 14 + int(len(label) * 6.1) + 12
     o.append('    <text x="28" y="312" class="muted" font-size="12.5">%s declarations in E&amp;B code (types, functions, members, '
-             'globals, parameters, locals). Untagged names count as 5 per D56: %s of them (%.1f%%).</text>\n'
-             % (fmt(ntot), fmt(unt), pct(unt, ntot)))
+             'globals, parameters, locals). 0 = no NAME tag yet: %s, mostly parameters and locals.</text>\n'
+             % (fmt(ntot), fmt(unt)))
     o.append('    <text x="28" y="332" class="muted" font-size="12.5">Beside the scale: %s declarations in the imported EA '
              'library code (EA source, EA\'s names, not scored).</text>\n' % fmt(names['ea']))
     # per-library functions
@@ -859,7 +860,7 @@ def render_chart(hist):
     wr = [pct(int(h['bytes_exact']) + int(h['bytes_notexact']), n) for h, n in zip(rows, own)]
     top = max(wr + ex + [1.0])
     step = next(s for s in (1, 2, 5, 10, 20, 25, 50) if top / s <= 5)
-    ymax = (int(top // step) + 1) * step
+    ymax = min(100, -(-top // step) * step)          # a share never passes 100 %
     d0 = datetime.date.fromisoformat(rows[0]['date'])
     d1 = datetime.date.fromisoformat(rows[-1]['date'])
     span = max(1, (d1 - d0).days)
@@ -873,14 +874,19 @@ def render_chart(hist):
         v = k * step
         o.append('    <line x1="%d" x2="%d" y1="%.1f" y2="%.1f" class="grid"/><text x="%d" y="%.1f" class="muted" '
                  'font-size="11.5" text-anchor="end">%g%%</text>\n' % (px, px + pw, Y(v), Y(v), px - 8, Y(v) + 4, v))
-    for h in rows:
-        o.append('    <text x="%.1f" y="%d" class="muted" font-size="11.5" text-anchor="middle">%s</text>\n'
-                 % (X(h['date']), py + ph + 20, esc(h['date'][5:])))
+    # dated ticks: every day while they fit (~60 px each), else every 2nd, 7th, 14th ... day from the first
+    every = next(k for k in (1, 2, 7, 14, 28, 56, 91) if span / k <= pw / 60 or k == 91)
+    for k in range(0, span + 1, every):
+        d = d0 + datetime.timedelta(days=k)
+        x = X(d.isoformat())
+        o.append('    <line x1="%.1f" x2="%.1f" y1="%d" y2="%d" class="grid"/><text x="%.1f" y="%d" class="muted" '
+                 'font-size="11.5" text-anchor="middle">%s %d</text>\n'
+                 % (x, x, py + ph, py + ph + 5, x, py + ph + 20, d.strftime('%b'), d.day))
     if d0 <= datetime.date.fromisoformat(RULE_CHANGE) <= d1:
         x = X(RULE_CHANGE)
         o.append('    <line x1="%.1f" x2="%.1f" y1="%d" y2="%d" class="grid" stroke-dasharray="4 3"/>'
-                 '<text x="%.1f" y="%d" class="muted" font-size="11" text-anchor="end">counting rule D80</text>\n'
-                 % (x, x, py, py + ph, x - 4, py + 12))
+                 '<text x="%.1f" y="%d" class="muted" font-size="11" text-anchor="start">counting rule D80</text>\n'
+                 % (x, x, py, py + ph, x + 4, py + ph // 3))
     for cls, vals in (('l-written', wr), ('l-exact', ex)):
         pts = ' '.join('%.1f,%.1f' % (X(h['date']), Y(v)) for h, v in zip(rows, vals))
         o.append('    <polyline points="%s" fill="none" class="%s" stroke-width="2.5" stroke-linejoin="round"/>\n' % (pts, cls))
@@ -999,10 +1005,10 @@ def update_readme(r, names):
             "%.2f%% runtime libraries and linker output. Of E&B's own code (`.text` less runtime and linker output), "
             "**%.2f%%** is byte-exact (%s functions) and **%.2f%%** written in C++. "
             "Of %s declarations in E&B's code, **%.1f%%** score 4-5 on D56's name scale "
-            "(untagged names count as 5, %.1f%% of all)."
+            "(%.1f%% carry no tag yet)."
             % (datetime.date.today().isoformat(), pct(sum(c[s] for s in REBUILT), tot), pct(c['exact'], tot),
                pct(c['third'] + c['linker'], tot), pct(c['exact'], own), fmt(r.exact_functions),
-               pct(c['exact'] + c['notexact'], own), fmt(ntot), pct(eb[5] + eb[4], ntot), pct(names['untagged5'], ntot)))
+               pct(c['exact'] + c['notexact'], own), fmt(ntot), pct(eb[5] + eb[4], ntot), pct(eb[0], ntot)))
     a, b = '<!-- progress:start -->', '<!-- progress:end -->'
     i, j = t.find(a), t.find(b)
     if i < 0 or j < 0:
@@ -1043,7 +1049,7 @@ def main():
             write_history(hist)
     if hist is None:
         hist = read_history()
-    names = names_summary() if not a.no_names else {'eb': {5: 1, 4: 0, 3: 0, 2: 0, 1: 0}, 'untagged5': 0, 'ea': 0}
+    names = names_summary() if not a.no_names else {'eb': {5: 1, 4: 0, 3: 0, 2: 0, 1: 0, 0: 0}, 'ea': 0}
     c = r.counts
     print('.text %s bytes' % fmt(r.total))
     for s in DISPLAY:
@@ -1063,7 +1069,7 @@ def main():
     eb = names['eb']
     nt = sum(eb.values())
     print('  names: ' + ', '.join('%d: %d (%.1f%%)' % (k, eb[k], pct(eb[k], nt)) for k in (5, 4, 3, 2, 1)) +
-          '; untagged counted as 5: %d; EA source %d' % (names['untagged5'], names['ea']))
+          '; untagged (0): %d; EA source %d' % (eb[0], names['ea']))
     if a.show:
         return
     write_text(os.path.join(SVG_DIR, 'progress.svg'), render_card(r, names, hist, today))

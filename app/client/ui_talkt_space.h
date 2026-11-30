@@ -15,7 +15,7 @@ public:
 	virtual void Unknown_54();							// +0x54 0x64F430
 	virtual void Unknown_5C();							// +0x5C 0x64F4F0
 	virtual void Unknown_60();							// +0x60 0x64F600
-	virtual void Unknown_90(TalkTreePacketClass *packet);	// +0x90 0x64F520  // NAME 1 [packet]: the base's
+	virtual void Process_Packet(TalkTreePacketClass *packet);	// +0x90 0x64F520  // NAME 1 [packet]: the base's  // NAME 5: thunk order probable, binary.md 5.11
 
 	void Unknown_64F630();								// 0x64F630 (0x64F600, while Active)
 

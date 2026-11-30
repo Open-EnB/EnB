@@ -35,10 +35,10 @@ public:
 	virtual RenderObjGadgetClass *As_RObjGadget() { return(this); }	// +0x08 0x51AD20 (itself)
 	virtual RenderObjClass *Unknown_24(Vector3 *position, float *frame, bool indicator);	// +0x24 0x66C530 (the model and its position, while bit 3)
 	virtual void Unknown_28(LayerClass *layer);							// +0x28 0x66C5B0 (the layer replaced, the model moved with it)
-	virtual bool Unknown_30(float x, float y);							// +0x30 0x66C4C0 (the pointer on the model: ro_funcs.cpp's pick)
+	virtual bool Is_Over(float x, float y);							// +0x30 0x66C4C0 (the pointer on the model: ro_funcs.cpp's pick)  // NAME 5: thunk order confirmed, binary.md 5.11
 	virtual void Unknown_54(GadgetListManagerClass *manager, InterfaceClass *iface);	// +0x54 0x66C660 (slot +0x74, then the base's)
 	virtual void Unknown_58(GadgetListManagerClass *manager);			// +0x58 0x66C690 (slot +0x78, then the base's)
-	virtual void Unknown_64(AABoxClass &box);							// +0x64 0x66C7D0 (G_ASSERT 'RObj' l.250: the model's bounding box)
+	virtual void Get_Bounding_Box(AABoxClass &box) const;							// +0x64 0x66C7D0 (G_ASSERT 'RObj' l.250: the model's bounding box)  // NAME 5: thunk order probable, binary.md 5.11
 	virtual void Unknown_74();											// +0x74 0x66C5F0 (the model into the layer's scene)
 	virtual void Unknown_78();											// +0x78 0x66C630 (the flash stopped, the model out of its scene)
 	virtual void Unknown_7C(int arg) {}									// +0x7C 0x51AD40 (ui_scut.cpp's 0x611BD0 passes the shortcut bar the gadget goes onto)  // NAME 1 [arg]: neutral
@@ -46,7 +46,7 @@ public:
 	virtual void Unknown_84(int arg) {}									// +0x84 0x51AD80 (the shortcut bar's proxy button showing the gadget passes itself, every frame: 0x66CB50)  // NAME 1 [arg]: neutral
 	virtual bool Unknown_88() { return(false); }						// +0x88 0x51ADA0
 	virtual void Unknown_8C(bool on);									// +0x8C 0x66C3F0 (the model and the style hidden)  // NAME 1 [on]: neutral
-	virtual void Unknown_90(class TextureClass *texture);									// +0x90 0x66C470 (ro_funcs.cpp's 0x495FD0 on the model, index 0)  // NAME 1 [texture]: ro_funcs.cpp's parameter (ui_chat_panel.cpp passes a texture)
+	virtual void Set_Texture(class TextureClass *texture);									// +0x90 0x66C470 (ro_funcs.cpp's 0x495FD0 on the model, index 0)  // NAME 1 [texture]: ro_funcs.cpp's parameter (ui_chat_panel.cpp passes a texture)  // NAME 5: thunk order confirmed, binary.md 5.11
 	virtual void Set_Render_Obj(RenderObjClass *robj);					// +0x94 0x66C000 (the flags carried over to the new model)  // NAME 2: as Peek_Render_Obj; NAME 1 [robj]: neutral
 	virtual void Unknown_98(FontSys *style);						// +0x98 0x66C1E0 (+0x34, referenced)  // NAME 1 [style]: its type
 	virtual Vector3 Unknown_9C();										// +0x9C 0x66C860 (0.35 grey: the highlight's colour)
@@ -58,8 +58,8 @@ public:
 	void Unknown_66C2A0(float opacity);									// 0x66C2A0 (ro_funcs.cpp's 0x496240 on the model; gd_buffgadg.cpp passes 0..1)  // NAME 1 [opacity]: as ro_funcs.cpp's
 	void Unknown_66C2D0();												// 0x66C2D0 (the highlight on: slot +0x9C, the style's 0x6CE910)
 	void Unknown_66C360();												// 0x66C360 (the highlight off: slot +0xA0)
-	TextureClass *Unknown_66C4A0();												// 0x66C4A0 (ro_funcs.cpp's 0x4960C0 on the model, index 0)
-	const Matrix3D &Unknown_66C6C0();									// 0x66C6C0 (the model's transform, or a static identity)
+	TextureClass *Peek_Texture();												// 0x66C4A0 (ro_funcs.cpp's 0x4960C0 on the model, index 0)  // NAME 5: thunk order probable, binary.md 5.11
+	const Matrix3D &Get_Transform() const;									// 0x66C6C0 (the model's transform, or a static identity)  // NAME 5: thunk order probable, binary.md 5.11
 
 	RenderObjClass *RObj;												// +0x30 (G_ASSERT 'RObj' l.250)  // NAME 3: the assert's
 	FontSys *Unknown34;											// +0x34 (slot +0x98; hidden and highlighted with the model)

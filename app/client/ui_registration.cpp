@@ -355,7 +355,7 @@ RegistrationInterface::RegistrationInterface(UIViewClass *view, LayerClass *laye
 	InterfaceSortScopeClass scope(this);
 	UnknownBC->Unknown_67AB20(3, "comp00a");
 	UnknownBC->Unknown_67AB20(4, "FE_NAR_AGG");
-	UnknownBC->Unknown_67A6C0();
+	UnknownBC->Create_Narrator();
 	((ControlKeyListClass *)Unknown4C)->Add(KernelEventClass(0x1B), (void *)0x2D);
 	((ControlKeyListClass *)Unknown4C)->Add(KernelEventClass(0x0D), (void *)6);
 	Unknown_5F8FD0();
@@ -463,7 +463,7 @@ void RegistrationInterface::Unknown_5F1940()
 }
 
 // @0x5F1A10 (the cases in the jump table's layout order, each through the file's own members as the client inlines them; key 0x30 reads 0xBE5BC4 in the case)
-bool RegistrationInterface::Unknown_68(int key)
+bool RegistrationInterface::Process_Input(int key)
 {
 	if (Flags.UnknownC5 || !Active) {
 		return false;
@@ -745,7 +745,7 @@ void RegistrationInterface::Unknown_5F2990(bool on)
 {
 	std::map<int, RegistrationButtonStruct>::iterator button = UnknownE8.begin();
 	while (button != UnknownE8.end()) {
-		(*button).second.Gadget->Unknown_40(on);
+		(*button).second.Gadget->Enable(on);
 		if ((*button).second.Style) {
 			RenderObjClass *model = !(*button).second.InFrame ? DialogRenderObj.Peek() : UnknownBC->Peek_Model();
 			FontSys *style = Unknown_BE67C4->Get_Style((*button).second.Style, model);
@@ -902,7 +902,7 @@ void RegistrationInterface::Unknown_5F2B20(int id, const char *name, const char 
 	button.Selected = false;
 	button.InFrame = in_frame;
 	if (group != 0) {
-		gadget->Unknown_90(Unknown1B8.Peek());
+		gadget->Set_Texture(Unknown1B8.Peek());
 	}
 	UnknownE8.insert(std::map<int, RegistrationButtonStruct>::value_type(id, button));
 	Unknown64.Unknown_6870E0(gadget, id, View, true, false);
@@ -969,7 +969,7 @@ void RegistrationInterface::Unknown_5F3110()
 void RegistrationInterface::Unknown_5F3250(int id)
 {
 	Unknown_5F3470(UnknownE8[id].Group);
-	UnknownE8[id].Gadget->Unknown_90(Unknown1B4.Peek());
+	UnknownE8[id].Gadget->Set_Texture(Unknown1B4.Peek());
 	UnknownE8[id].Selected = true;
 }
 
@@ -999,7 +999,7 @@ void RegistrationInterface::Unknown_5F3470(unsigned short group)
 	std::map<int, RegistrationButtonStruct>::iterator button = UnknownE8.begin();
 	while (button != UnknownE8.end()) {
 		if ((*button).second.Group == group) {
-			(*button).second.Gadget->Unknown_90(Unknown1B8.Peek());
+			(*button).second.Gadget->Set_Texture(Unknown1B8.Peek());
 			(*button).second.Selected = false;
 		}
 		button++;
@@ -1271,8 +1271,8 @@ void RegistrationInterface::Unknown_5F3770(int state)
 	Unknown_5F3600();
 	if (state == 0x18) {
 		UnknownD4 = 0x18;
-		InterfaceClass::Unknown_58();
-		Unknown_58();
+		InterfaceClass::Activate();
+		Activate();
 		TheDX8MeshRenderer.Invalidate();
 		return;
 	}
@@ -1810,8 +1810,8 @@ void RegistrationInterface::Unknown_5F3770(int state)
 			Unknown_5F2B20(6, "RIGHT_BUTTON", "RIGHT_BUTTON_RG_X3", 0, 0, false);
 			break;
 	}
-	InterfaceClass::Unknown_58();
-	Unknown_58();
+	InterfaceClass::Activate();
+	Activate();
 	TheDX8MeshRenderer.Invalidate(); return; UnknownD8.begin(); UnknownD8.begin(); UnknownD8.begin(); UnknownD8.begin();  // D272: dead reads (nested budget for case 0xC 0x6092D0 cuts)
 }
 

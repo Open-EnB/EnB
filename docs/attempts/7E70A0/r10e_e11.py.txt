@@ -1,0 +1,15 @@
+HYPOTHESIS = ('0x7E70A0 R10e batch 11: on x0 (committed, 3): the Z product of x.Normalize (client consumes 1/len) and the frame: '
+              'where x\'s initialised declaration sits among tm / pos / y / z (night 2026-11-28 lever 3: definition order)')
+FILE = 'app/client/emote_data.cpp'
+SYMBOL = 'EmoteDataClass::Unknown_7E70A0'
+ADDRESS = 0x7E70A0
+OLD = '\tMatrix3D tm(true);\n\tVector3 pos, x(0.0f, 0.0f, 0.0f), y, z;\n'
+X = 'x(0.0f, 0.0f, 0.0f)'
+FORMS = {
+    'x_before_tm': [(OLD, '\tVector3 %s;\n\tMatrix3D tm(true);\n\tVector3 pos, y, z;\n' % X)],
+    'x_first': [(OLD, '\tMatrix3D tm(true);\n\tVector3 %s, pos, y, z;\n' % X)],
+    'x_last': [(OLD, '\tMatrix3D tm(true);\n\tVector3 pos, y, z, %s;\n' % X)],
+    'x_own_line': [(OLD, '\tMatrix3D tm(true);\n\tVector3 pos, y, z;\n\tVector3 %s;\n' % X)],
+    'x_z1': [(OLD, OLD.replace(X, 'x(0.0f, 0.0f, 1.0f)'))],
+    'all_before_tm': [(OLD, '\tVector3 pos, %s, y, z;\n\tMatrix3D tm(true);\n' % X)],
+}

@@ -1,0 +1,44 @@
+HYPOTHESIS = ('on m6 (res 4): the client does not know acceleration == 0 at the Acceleration not-found joins because every path '
+              'into the speed block stores through a pointer (speed = &speed_value; *speed = v), which kills VC6s known value of '
+              'the memory local acceleration (a register speed keeps its own); the turn / tilt stores through their pointers too')
+FILE = 'app/client/postate.cpp'
+SYMBOL = 'Unknown717010Class::Unknown_717430'
+ADDRESS = 0x717430
+
+R = ' aux_data->Children.size();'
+MAXS_OLD = '\t\t\t\tAuxDataName name("MaxSpeed");\n\t\t\t\tDeltaTemplateClass<float> *t = Unknown_Find_Set_Field<DeltaTemplateClass<float> >(aux_data, name);'
+M6 = (MAXS_OLD, MAXS_OLD + R * 6)
+
+F10 = ('\t\t\t\tspeed_value = 10.0f; speed = &speed_value;\n', '\t\t\t\tspeed = &speed_value; *speed = 10.0f;\n')
+FM10 = ('\t\t\t\tspeed_value = -10.0f; speed = &speed_value;\n', '\t\t\t\tspeed = &speed_value; *speed = -10.0f;\n')
+Z = ('\t\t\tspeed_value = 0.0f; speed = &speed_value;\n', '\t\t\tspeed = &speed_value; *speed = 0.0f;\n')
+FIND_OLD = '\t\t\t\t\tspeed_value = t->Value * 0.001f; speed = &speed_value;\n'
+FIND_NEW = '\t\t\t\t\tspeed = &speed_value; *speed = t->Value * 0.001f;\n'
+TURN = ('\t\t\tturn_rate_value = -(t->Value * *turn); turn_rate_value *= 0.001f;\n\t\t\tturn_rate = &turn_rate_value;\n',
+        '\t\t\tturn_rate = &turn_rate_value; *turn_rate = -(t->Value * *turn); *turn_rate *= 0.001f;\n\t\t\t\n')
+TILT = ('\t\t\ttilt_rate_value = -(t->Value * *tilt); tilt_rate_value *= 0.001f;\n\t\t\ttilt_rate = &tilt_rate_value;\n',
+        '\t\t\ttilt_rate = &tilt_rate_value; *tilt_rate = -(t->Value * *tilt); *tilt_rate *= 0.001f;\n\t\t\t\n')
+ACC = ('\t\t\t\tacceleration_value = t->Value * 0.000001f;\n\t\t\t\tacceleration = &acceleration_value;\n',
+       '\t\t\t\tacceleration = &acceleration_value;\n\t\t\t\t*acceleration = t->Value * 0.000001f;\n')
+
+
+def finds():
+    # both MaxSpeed and MinSpeed found lines (same text twice): a callable edit is not available, so use a count-2 hunk
+    return (FIND_OLD + '\t\t\t\t} else {\n\t\t\t\t\t\n\t\t\t\t}\n\t\t\t}\n\t\t} else if (*move_direction == -1) {\n',
+            FIND_NEW + '\t\t\t\t} else {\n\t\t\t\t\t\n\t\t\t\t}\n\t\t\t}\n\t\t} else if (*move_direction == -1) {\n')
+
+
+MIN_OLD = FIND_OLD + '\t\t\t\t} else {\n\t\t\t\t\t\n\t\t\t\t}\n\t\t\t}\n\t\t} else {\n'
+MIN_NEW = FIND_NEW + '\t\t\t\t} else {\n\t\t\t\t\t\n\t\t\t\t}\n\t\t\t}\n\t\t} else {\n'
+MAXF = finds()
+MINF = (MIN_OLD, MIN_NEW)
+
+FORMS = {
+    'sp_all': [M6, F10, FM10, Z, MAXF, MINF],
+    'sp_fixed': [M6, F10, FM10],
+    'sp_zero': [M6, Z],
+    'sp_finds': [M6, MAXF, MINF],
+    'sp_all_acc': [M6, F10, FM10, Z, MAXF, MINF, ACC],
+    'all_ptr': [M6, F10, FM10, Z, MAXF, MINF, ACC, TURN, TILT],
+    'tt_ptr': [M6, TURN, TILT],
+}

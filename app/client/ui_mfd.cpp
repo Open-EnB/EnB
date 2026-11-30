@@ -229,7 +229,7 @@ void MFDInterface::Unknown_54()
 		Unknown64.Unknown_6870E0(gadget, i, View, 1, 0);
 	}
 	UnknownC8 = new UIPowerClass(RObj, &Layer, (CockpitInterface *)this, -1);
-	Unknown_10();
+	Initialize();
 	MFDInterface::Unknown_88((ClientObjectClass *)-1);
 }
 
@@ -252,10 +252,10 @@ MFDInterface::~MFDInterface()
 	Unknown_5BF4D0();
 }
 
-void MFDInterface::Unknown_58()
+void MFDInterface::Activate()
 {
 	InterfaceSortScopeClass sort(this);
-	InterfaceClass::Unknown_58();
+	InterfaceClass::Activate();
 	Current = 0;
 	Unknown_5BCB30();
 }
@@ -267,7 +267,7 @@ void MFDInterface::Unknown_5C()
 	Current = 0;
 }
 
-bool MFDInterface::Unknown_68(int key)
+bool MFDInterface::Process_Input(int key)
 {
 	bool shift = ((Unknown_BE5F34 >> 4) & 1) != 0;
 	bool object = Object != NULL;
@@ -491,7 +491,7 @@ ClientObjectClass *MFDInterface::Unknown_5BD500()
 	return((ClientObjectClass *)((ClientClass *)Client)->Get_Avatar());
 }
 ClientObjectClass *MFDInterface::Unknown_5BD520() { return(Object); }
-// NOT EXACT: 0x5BCE50, register only: ours keeps line in ebx (one more saved register), the client in esi, reloading it from its slot
+// NOT EXACT: 0x5BCE50, register only: ours keeps line in ebx for the whole function (one more saved register), the client caches it in esi and reloads it from its slot after each inline string op
 void MFDInterface::Update_Line(InfoLineStruct &line, bool force)
 {
 	UIMFDValueStruct value;
@@ -525,14 +525,16 @@ void MFDInterface::Update_Line(InfoLineStruct &line, bool force)
 			*(int *)line.Text = value.Int;
 		} else {
 			int minutes = value.Int / 60;
-			if (minutes == 0) {
-				sprintf(text, "%is", value.Int);
-				*(int *)line.Text = value.Int;
-			} else if (minutes < 60) {
-				sprintf(text, "%im%is", minutes, value.Int % 60);
-				*(int *)line.Text = value.Int;
+			if (minutes != 0) {
+				if (minutes < 60) {
+					sprintf(text, "%im%is", minutes, value.Int % 60);
+					*(int *)line.Text = value.Int;
+				} else {
+					strcpy(text, "+1hr");
+					*(int *)line.Text = value.Int;
+				}
 			} else {
-				strcpy(text, "+1hr");
+				sprintf(text, "%is", value.Int);
 				*(int *)line.Text = value.Int;
 			}
 		}
@@ -565,7 +567,7 @@ void MFDInterface::Update_Line(InfoLineStruct &line, bool force)
 		strncpy(text, value.String, 0x3F);
 		line.Text[0x3F] = 0;
 		text[0x3F] = 0;
-		if (flags & 1) {
+		if (value.Flags & 1) {
 			delete [] (char *)value.String;
 			value.String = NULL;
 		}
@@ -672,16 +674,17 @@ void MFDInterface::Set_Dist(UIMFDValueStruct &value)
 	}
 }
 
-// NOT EXACT: 0x5BDC20, the two positions' frame slots are swapped (slot order only: binding Self's to a const reference fixes the slots but calls Target's Unknown_30 first)
+// 0x5BDC20: Self's position by const reference gives the client's slots; Target in a local keeps Self's radius call first (C1, run 2026-11-28-night)
 void MFDInterface::Set_ETA(UIMFDValueStruct &value)
 {
 	if (value.Target != value.Self) {
 		value.Int = -1;
 		value.Flags |= 0x20;
-		Vector3 a = value.Self->Unknown_24();
+		const Vector3 &a = value.Self->Unknown_24();
 		Vector3 b = value.Target->Unknown_24();
 		float dist = (b - a).Length();
-		dist = dist - (value.Self->Unknown_30() + value.Target->Unknown_30());
+		ClientObjectClass *target = value.Target;
+		dist = dist - (value.Self->Get_Radius() + target->Get_Radius());
 		if (dist < 0.0f) {
 			dist = 0.0f;
 		}
@@ -691,7 +694,6 @@ void MFDInterface::Set_ETA(UIMFDValueStruct &value)
 		}
 	}
 }
-
 void MFDInterface::Set_Dir(UIMFDValueStruct &value)
 {
 	Matrix3D m = value.Target->Unknown_28(true);
@@ -710,7 +712,7 @@ void MFDInterface::Set_Same_Dir(UIMFDValueStruct &value)
 	}
 }
 
-// NOT EXACT: 0x5BDED0, inline budget: the ShieldPercent find out of line as the client (0x5BF2B0); the client also calls Set_SP_Max's float Cast out of line
+// 0x5BDED0 exact: the ShieldPercent find out of line as the client (0x5BF2B0, two inline layers), Set_SP_Max's Cast<float> out of line through its two dead Get_String reads
 void MFDInterface::Set_SP_Cur(UIMFDValueStruct &value)
 {
 	UIMFDValueStruct max = value;
@@ -718,8 +720,6 @@ void MFDInterface::Set_SP_Cur(UIMFDValueStruct &value)
 	Set_SP_Percent(per, true);
 	Set_SP_Max(max);
 	if (max.Flags != 0 && per.Flags != 0) {
-
-
 
 
 
@@ -908,7 +908,7 @@ void MFDInterface::Set_SP_Max(UIMFDValueStruct &value)
 	DeltaContainer *aux = (DeltaContainer *)value.Target->AuxData;
 	if (aux != NULL) {
 		AuxDataName name("MaxShieldPower");
-		DeltaTemplateClass<float> *max = Unknown_Find_Valid<DeltaTemplateClass<float> >(aux, name);
+		DeltaTemplateClass<float> *max = Unknown_Find_Valid<DeltaTemplateClass<float> >(aux, name); (void)name.Get_String(); (void)name.Get_String();	// two dead reads (D272): the inline budget sends Cast<float> 0x403459 out of line in 0x5BDED0 as the client
 		if (max != NULL) {
 			value.Int = (int)max->Value;
 			value.Flags |= 4;

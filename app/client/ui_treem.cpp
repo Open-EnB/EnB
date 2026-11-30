@@ -162,13 +162,13 @@ void UITreeMClass::Add_Child(int id, const char *string, int parent)
 }
 
 
-void UITreeMClass::Unknown_58()
+void UITreeMClass::Activate()
 {
 	if (!Active) {
 		InterfaceSortScopeClass sort(this);
 		Refresh();
 		Update_Scroll_Bar();
-		InterfaceClass::Unknown_58();
+		InterfaceClass::Activate();
 	}
 }
 
@@ -188,7 +188,7 @@ void UITreeMClass::Unknown_60()
 
 
 // NOT EXACT (0.27, inline-budget): the client calls Next_Sibling (0x655DE0) out of line in the inlined Open / Close loops; ours inlines it
-bool UITreeMClass::Unknown_68(int key)
+bool UITreeMClass::Process_Input(int key)
 {
 	switch (key) {
 		case 1:
@@ -293,28 +293,28 @@ bool UITreeMClass::Refresh()
 				line->String->Change_Text(text, 0);
 			}
 			if (item->Flags & 1) {
-				line->PlusMinus->Unknown_40(true);
-				line->Desc->Unknown_40(true);
+				line->PlusMinus->Enable(true);
+				line->Desc->Enable(true);
 				if (item->Flags & 2) {
-					line->PlusMinus->Unknown_90(MinusTexture);
+					line->PlusMinus->Set_Texture(MinusTexture);
 				} else {
-					line->PlusMinus->Unknown_90(PlusTexture);
+					line->PlusMinus->Set_Texture(PlusTexture);
 				}
 			} else {
 				if (item->Level != 0) {
-					line->PlusMinus->Unknown_40(false);
+					line->PlusMinus->Enable(false);
 				} else {
-					line->PlusMinus->Unknown_90(NoneTexture);
-					line->PlusMinus->Unknown_40(true);
+					line->PlusMinus->Set_Texture(NoneTexture);
+					line->PlusMinus->Enable(true);
 				}
-				line->Desc->Unknown_40(true);
+				line->Desc->Enable(true);
 			}
 			Shown[i] = item;
 			item = Next_Shown(item);
 		} else {
 			line->String->Change_Text(" ", 0);
-			line->PlusMinus->Unknown_40(false);
-			line->Desc->Unknown_40(false);
+			line->PlusMinus->Enable(false);
+			line->Desc->Enable(false);
 			Shown[i] = NULL;
 		}
 	}

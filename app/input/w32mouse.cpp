@@ -282,7 +282,7 @@ void Win32MouseHandlerClass::Get_Position(float *x, float *y)
 	*y = WWMath::Clamp(*y, 0.0f, 1.0f);
 }
 
-// NOT EXACT: register: x and the clamp flag in ecx / al in the client, eax / cl in ours (attempts.csv)
+// one Set_Pixel_Position after both clamps: VC6 threads moved = true into a copy of the call per y branch
 void Win32MouseHandlerClass::Update()
 {
 	RECT rect;
@@ -300,11 +300,12 @@ void Win32MouseHandlerClass::Update()
 	}
 	if (y < rect.top) {
 		y = rect.top;
-		Set_Pixel_Position(x, y);
+		moved = true;
 	} else if (y > rect.bottom) {
 		y = rect.bottom;
-		Set_Pixel_Position(x, y);
-	} else if (moved) {
+		moved = true;
+	}
+	if (moved) {
 		Set_Pixel_Position(x, y);
 	}
 }
@@ -336,7 +337,7 @@ void Win32MouseHandlerClass::Set_Pixel_Position(int x, int y)
 **	handlers' registration 0x430F50 / 0x4310E0, the message handlers 0x431270 / 0x4312A0 /
 **	0x431490 (no reference in the client), WM_ACTIVATEAPP 0x4312C0, WM_MOVE 0x431470, the button
 **	event 0x4314C0 and the button / wheel messages 0x4316A0, the pixel and 0..1 positions 0x431900 /
-**	0x431950 / 0x431B70 / 0x431C30, and Update 0x431AA0 (NOT EXACT, register). 0x431A80 is
+**	0x431950 / 0x431B70 / 0x431C30, and Update 0x431AA0. 0x431A80 is
 **	MouseHandlerClass's destructor out of line (input.h). The next object starts at 0x431CA0 (the main
 **	window).
 **	Forms that matched: Get_Position clamps through WWMath::Clamp (the client's fld / fcom / fld

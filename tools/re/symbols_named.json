@@ -621,8 +621,8 @@
  },
  {
   "address": "0x515730",
-  "symbol": "?Unknown_74@InterfaceClass@@UAEXPAVControlKeysManager@@@Z",
-  "evidence": "InterfaceClass's slot +0x74 (the vtable's proof, as before); its parameter is control_keys_manager.h's ControlKeysManager, the client's RTTI (intrface.h's stand-in ControlKeysManagerClass gone, 2026-11-03)",
+  "symbol": "?Set_Control_Keys@InterfaceClass@@UAEXPAVControlKeysManager@@@Z",
+  "evidence": "InterfaceClass's slot +0x74 (the vtable's proof, as before); its parameter is control_keys_manager.h's ControlKeysManager, the client's RTTI (intrface.h's stand-in ControlKeysManagerClass gone, 2026-11-03); renamed ?Set_Control_Keys@InterfaceClass@@UAEXPAVControlKeysManager@@@Z (R6 2026-11-28)",
   "replaces": "?Unknown_74@InterfaceClass@@UAEXPAVControlKeysManagerClass@@@Z"
  },
  {
@@ -633,8 +633,8 @@
  },
  {
   "address": "0x6107C0",
-  "symbol": "?Unknown_74@ShortcutInterface@@UAEXPAVControlKeysManager@@@Z",
-  "evidence": "UIScutClass's slot +0x74 (the vtable's proof, as before); its parameter is control_keys_manager.h's ControlKeysManager, the client's RTTI (intrface.h's stand-in ControlKeysManagerClass gone, 2026-11-03)",
+  "symbol": "?Set_Control_Keys@ShortcutInterface@@UAEXPAVControlKeysManager@@@Z",
+  "evidence": "UIScutClass's slot +0x74 (the vtable's proof, as before); its parameter is control_keys_manager.h's ControlKeysManager, the client's RTTI (intrface.h's stand-in ControlKeysManagerClass gone, 2026-11-03); renamed ?Set_Control_Keys@ShortcutInterface@@UAEXPAVControlKeysManager@@@Z (R6 2026-11-28)",
   "replaces": "?Unknown_74@ShortcutInterface@@UAEXPAVControlKeysManagerClass@@@Z"
  },
  {
@@ -1530,8 +1530,8 @@
  },
  {
   "address": "0x532460",
-  "symbol": "?Unknown_90@ItemExaminationInterface@@UAEPAVSlotDataClass@@XZ",
-  "evidence": "ui_slot_info.h's phantom UISlotInfoItemClass retired: the item examination window holds the InvDataClass ui_slot_info.cpp's 0x630280 passes it (slot_data's +0x10 Unknown_10), and the slot +0x90 returns its SlotDataClass (X1, 2026-11-14)",
+  "symbol": "?Peek_Slot_Data@ItemExaminationInterface@@UAEPAVSlotDataClass@@XZ",
+  "evidence": "ui_slot_info.h's phantom UISlotInfoItemClass retired: the item examination window holds the InvDataClass ui_slot_info.cpp's 0x630280 passes it (slot_data's +0x10 Unknown_10), and the slot +0x90 returns its SlotDataClass (X1, 2026-11-14); renamed ?Peek_Slot_Data@ItemExaminationInterface@@UAEPAVSlotDataClass@@XZ (R6 2026-11-28)",
   "replaces": "?Unknown_90@ItemExaminationInterface@@UAEPAVUISlotInfoItemClass@@XZ"
  },
  {
@@ -4266,8 +4266,8 @@
  },
  {
   "address": "0x660E40",
-  "symbol": "?Unknown_64@RectangleGadgetClass@@UAEXAAVAABoxClass@@@Z",
-  "evidence": "byte-exact here in the tree's objects (verify 2026-11-17); the exact name it replaces matches no object since the source's rename (stale-name scan .work/sn/stale_scan.py, SN, 2026-11-17)",
+  "symbol": "?Get_Bounding_Box@RectangleGadgetClass@@UBEXAAVAABoxClass@@@Z",
+  "evidence": "byte-exact here in the tree's objects (verify 2026-11-17); the exact name it replaces matches no object since the source's rename (stale-name scan .work/sn/stale_scan.py, SN, 2026-11-17); renamed ?Get_Bounding_Box@RectangleGadgetClass@@UBEXAAVAABoxClass@@@Z (R6 2026-11-28)",
   "replaces": "?Unknown_64@InterfaceDeactivationGadgetClass@@UAEXAAVAABoxClass@@@Z"
  },
  {
@@ -4398,8 +4398,8 @@
  },
  {
   "address": "0x763FF0",
-  "symbol": "?Unknown_763FF0@RSLRegistryClass@@QAEXXZ",
-  "evidence": "byte-exact here in the tree's objects (verify 2026-11-17); the exact name it replaces matches no object since the source's rename (stale-name scan .work/sn/stale_scan.py, SN, 2026-11-17)",
+  "symbol": "?Shutdown@RSLRegistryClass@@QAEXXZ",
+  "evidence": "byte-exact here in the tree's objects (verify 2026-11-17); the exact name it replaces matches no object since the source's rename (stale-name scan .work/sn/stale_scan.py, SN, 2026-11-17); renamed ?Shutdown@RSLRegistryClass@@QAEXXZ (R6 2026-11-28)",
   "replaces": "?Unknown_763FF0@Unknown763E00Class@@QAEXXZ"
  },
  {
@@ -5555,8 +5555,8 @@
  },
  {
   "address": "0x60E1E0",
-  "symbol": "?Unknown_58@ScannerInterface@@UAEXXZ",
-  "evidence": "class renamed to the client's name: the receiver in MemberCallback<ClientObjectClass, ScannerInterface, ..., PlayerObjectRelationshipChangeEvent> (callback table 0xAF7300, its Type() 0x6101A0 returns the descriptor named '.PBV?$MemberCallback@VClientObjectClass@@VScannerInterface@@P82@AEXPAVPlayerObjectRelationshipChangeEvent@@PAV1@@ZV3@@SignalBaseClass@@'; the method 0x60ED10); the name it replaces is the tree's earlier one (M1, run 2026-11-24-night)",
+  "symbol": "?Activate@ScannerInterface@@UAEXXZ",
+  "evidence": "class renamed to the client's name: the receiver in MemberCallback<ClientObjectClass, ScannerInterface, ..., PlayerObjectRelationshipChangeEvent> (callback table 0xAF7300, its Type() 0x6101A0 returns the descriptor named '.PBV?$MemberCallback@VClientObjectClass@@VScannerInterface@@P82@AEXPAVPlayerObjectRelationshipChangeEvent@@PAV1@@ZV3@@SignalBaseClass@@'; the method 0x60ED10); the name it replaces is the tree's earlier one (M1, run 2026-11-24-night); renamed ?Activate@ScannerInterface@@UAEXXZ (R6 2026-11-28)",
   "replaces": "?Unknown_58@ScannerInterface@@UAEXXZ"
  },
  {
@@ -5567,8 +5567,8 @@
  },
  {
   "address": "0x60E300",
-  "symbol": "?Unknown_68@ScannerInterface@@UAE_NH@Z",
-  "evidence": "class renamed to the client's name: the receiver in MemberCallback<ClientObjectClass, ScannerInterface, ..., PlayerObjectRelationshipChangeEvent> (callback table 0xAF7300, its Type() 0x6101A0 returns the descriptor named '.PBV?$MemberCallback@VClientObjectClass@@VScannerInterface@@P82@AEXPAVPlayerObjectRelationshipChangeEvent@@PAV1@@ZV3@@SignalBaseClass@@'; the method 0x60ED10); the name it replaces is the tree's earlier one (M1, run 2026-11-24-night)",
+  "symbol": "?Process_Input@ScannerInterface@@UAE_NH@Z",
+  "evidence": "class renamed to the client's name: the receiver in MemberCallback<ClientObjectClass, ScannerInterface, ..., PlayerObjectRelationshipChangeEvent> (callback table 0xAF7300, its Type() 0x6101A0 returns the descriptor named '.PBV?$MemberCallback@VClientObjectClass@@VScannerInterface@@P82@AEXPAVPlayerObjectRelationshipChangeEvent@@PAV1@@ZV3@@SignalBaseClass@@'; the method 0x60ED10); the name it replaces is the tree's earlier one (M1, run 2026-11-24-night); renamed ?Process_Input@ScannerInterface@@UAE_NH@Z (R6 2026-11-28)",
   "replaces": "?Unknown_68@ScannerInterface@@UAE_NH@Z"
  },
  {
@@ -9816,5 +9816,2203 @@
   "evidence": "Has_DesiredY -> Has_Desired_Y (thunk order, probable); SY1 2026-11-28, symbols_named replaces row for the source rename",
   "replaces": "?Has_DesiredY@AdvancedPositionalUpdatePacketClass@@QAE_NXZ",
   "kind": "function"
+ },
+ {
+  "address": "0x685DD0",
+  "symbol": "?Hide@FontSysCursor@@QAEXXZ",
+  "evidence": "thunk order probable (n2m1 single, slot 0x41344E, D290 (b) checks passed); R6 2026-11-28, symbols_named replaces row for the source rename",
+  "replaces": "?Unknown_685DD0@FontSysCursor@@QAEXXZ",
+  "kind": "function"
+ },
+ {
+  "address": "0x41344E",
+  "symbol": "j_?Hide@FontSysCursor@@QAEXXZ",
+  "evidence": "thunk order probable (n2m1 single, slot 0x41344E, D290 (b) checks passed); R6 2026-11-28, symbols_named replaces row for the source rename",
+  "replaces": "j_?Unknown_685DD0@FontSysCursor@@QAEXXZ",
+  "kind": "thunk"
+ },
+ {
+  "address": "0x7A5AA0",
+  "symbol": "?Rotate@GalaxyMapFocalPoint@@QAEXABVVector2@@@Z",
+  "evidence": "thunk order probable (n2m1 single, slot 0x41146E, D290 (b) checks passed); R6 2026-11-28, symbols_named replaces row for the source rename",
+  "replaces": "?Unknown_7A5AA0@GalaxyMapFocalPoint@@QAEXABVVector2@@@Z",
+  "kind": "function"
+ },
+ {
+  "address": "0x41146E",
+  "symbol": "j_?Rotate@GalaxyMapFocalPoint@@QAEXABVVector2@@@Z",
+  "evidence": "thunk order probable (n2m1 single, slot 0x41146E, D290 (b) checks passed); R6 2026-11-28, symbols_named replaces row for the source rename",
+  "replaces": "j_?Unknown_7A5AA0@GalaxyMapFocalPoint@@QAEXABVVector2@@@Z",
+  "kind": "thunk"
+ },
+ {
+  "address": "0x6E1940",
+  "symbol": "?Change_Current_Position@LocalInterfaceSort@@IAEX_N@Z",
+  "evidence": "thunk order probable (n2m1 single, slot 0x415D52, D290 (b) checks passed); R6 2026-11-28, symbols_named replaces row for the source rename",
+  "replaces": "?Unknown_6E1940@LocalInterfaceSort@@QAEX_N@Z",
+  "kind": "function"
+ },
+ {
+  "address": "0x415D52",
+  "symbol": "j_?Change_Current_Position@LocalInterfaceSort@@IAEX_N@Z",
+  "evidence": "thunk order probable (n2m1 single, slot 0x415D52, D290 (b) checks passed); R6 2026-11-28, symbols_named replaces row for the source rename",
+  "replaces": "j_?Unknown_6E1940@LocalInterfaceSort@@QAEX_N@Z",
+  "kind": "thunk"
+ },
+ {
+  "address": "0x7B7EF0",
+  "symbol": "?Build_Path@NavigationListBuilder@@QAE_NMPAVClientObjectClass@@0@Z",
+  "evidence": "thunk order probable (n2m1 single, slot 0x4036C0, D290 (b) checks passed); R6 2026-11-28, symbols_named replaces row for the source rename",
+  "replaces": "?Unknown_7B7EF0@NavigationListBuilder@@QAE_NMPAVClientObjectClass@@0@Z",
+  "kind": "function"
+ },
+ {
+  "address": "0x4036C0",
+  "symbol": "j_?Build_Path@NavigationListBuilder@@QAE_NMPAVClientObjectClass@@0@Z",
+  "evidence": "thunk order probable (n2m1 single, slot 0x4036C0, D290 (b) checks passed); R6 2026-11-28, symbols_named replaces row for the source rename",
+  "replaces": "j_?Unknown_7B7EF0@NavigationListBuilder@@QAE_NMPAVClientObjectClass@@0@Z",
+  "kind": "thunk"
+ },
+ {
+  "address": "0x7BB110",
+  "symbol": "?Hide@PIPSceneClass@@QAE_NXZ",
+  "evidence": "thunk order probable (n2m1 single, slot 0x403B1B, D290 (b) checks passed); R6 2026-11-28, symbols_named replaces row for the source rename",
+  "replaces": "?Unknown_7BB110@PIPSceneClass@@QAE_NXZ",
+  "kind": "function"
+ },
+ {
+  "address": "0x403B1B",
+  "symbol": "j_?Hide@PIPSceneClass@@QAE_NXZ",
+  "evidence": "thunk order probable (n2m1 single, slot 0x403B1B, D290 (b) checks passed); R6 2026-11-28, symbols_named replaces row for the source rename",
+  "replaces": "j_?Unknown_7BB110@PIPSceneClass@@QAE_NXZ",
+  "kind": "thunk"
+ },
+ {
+  "address": "0x560FA0",
+  "symbol": "?Remove_Buff@BuffInterface@@AAEXH@Z",
+  "evidence": "thunk order probable (n2m1 single, slot 0x40D9EA, D290 (b) checks passed); R6 2026-11-28, symbols_named replaces row for the source rename",
+  "replaces": "?Unknown_560FA0@BuffInterface@@QAEXH@Z",
+  "kind": "function"
+ },
+ {
+  "address": "0x40D9EA",
+  "symbol": "j_?Remove_Buff@BuffInterface@@AAEXH@Z",
+  "evidence": "thunk order probable (n2m1 single, slot 0x40D9EA, D290 (b) checks passed); R6 2026-11-28, symbols_named replaces row for the source rename",
+  "replaces": "j_?Unknown_560FA0@BuffInterface@@QAEXH@Z",
+  "kind": "thunk"
+ },
+ {
+  "address": "0x5C5AC0",
+  "symbol": "?Render_Time@MissionInterface@@ABEXI_N@Z",
+  "evidence": "thunk order probable (n2m1 single, slot 0x404633, D290 (b) checks passed); R6 2026-11-28, symbols_named replaces row for the source rename",
+  "replaces": "?Unknown_5C5AC0@MissionInterface@@QAEXI_N@Z",
+  "kind": "function"
+ },
+ {
+  "address": "0x404633",
+  "symbol": "j_?Render_Time@MissionInterface@@ABEXI_N@Z",
+  "evidence": "thunk order probable (n2m1 single, slot 0x404633, D290 (b) checks passed); R6 2026-11-28, symbols_named replaces row for the source rename",
+  "replaces": "j_?Unknown_5C5AC0@MissionInterface@@QAEXI_N@Z",
+  "kind": "thunk"
+ },
+ {
+  "address": "0x7C8DB0",
+  "symbol": "?Get_Starmap_PIP@StarmapInterface@@QAEPAVStarmapPIPClass@@_N@Z",
+  "evidence": "thunk order probable (n2m1 single, slot 0x40D3C8, D290 (b) checks passed); R6 2026-11-28, symbols_named replaces row for the source rename",
+  "replaces": "?Unknown_7C8DB0@StarmapInterface@@QAEPAVStarmapPIPClass@@_N@Z",
+  "kind": "function"
+ },
+ {
+  "address": "0x40D3C8",
+  "symbol": "j_?Get_Starmap_PIP@StarmapInterface@@QAEPAVStarmapPIPClass@@_N@Z",
+  "evidence": "thunk order probable (n2m1 single, slot 0x40D3C8, D290 (b) checks passed); R6 2026-11-28, symbols_named replaces row for the source rename",
+  "replaces": "j_?Unknown_7C8DB0@StarmapInterface@@QAEPAVStarmapPIPClass@@_N@Z",
+  "kind": "thunk"
+ },
+ {
+  "address": "0x64C7B0",
+  "symbol": "?Set_NPC_Name@TalkTreeInterface@@QAEXABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@Z",
+  "evidence": "thunk order probable (n2m1 single, slot 0x4168C4, D290 (b) checks passed); R6 2026-11-28, symbols_named replaces row for the source rename",
+  "replaces": "?Unknown_64C7B0@TalkTreeInterface@@QAEXABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@Z",
+  "kind": "function"
+ },
+ {
+  "address": "0x4168C4",
+  "symbol": "j_?Set_NPC_Name@TalkTreeInterface@@QAEXABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@Z",
+  "evidence": "thunk order probable (n2m1 single, slot 0x4168C4, D290 (b) checks passed); R6 2026-11-28, symbols_named replaces row for the source rename",
+  "replaces": "j_?Unknown_64C7B0@TalkTreeInterface@@QAEXABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@Z",
+  "kind": "thunk"
+ },
+ {
+  "address": "0x763FF0",
+  "symbol": "?Shutdown@RSLRegistryClass@@QAEXXZ",
+  "evidence": "thunk order probable (n2m1 single, slot 0x4125A8, D290 (b) checks passed); R6 2026-11-28, symbols_named replaces row for the source rename",
+  "replaces": "?Unknown_763FF0@RSLRegistryClass@@QAEXXZ",
+  "kind": "function"
+ },
+ {
+  "address": "0x4125A8",
+  "symbol": "j_?Shutdown@RSLRegistryClass@@QAEXXZ",
+  "evidence": "thunk order probable (n2m1 single, slot 0x4125A8, D290 (b) checks passed); R6 2026-11-28, symbols_named replaces row for the source rename",
+  "replaces": "j_?Unknown_763FF0@RSLRegistryClass@@QAEXXZ",
+  "kind": "thunk"
+ },
+ {
+  "address": "0x67E180",
+  "symbol": "?Change_Scene@ChatWindowClass@@QAEXABV?$RefCountPtr@VSceneClass@@@@@Z",
+  "evidence": "thunk order probable (n2m1 single, slot 0x41592E, D290 (b) checks passed); R6 2026-11-28, symbols_named replaces row for the source rename",
+  "replaces": "?Unknown_67E180@ChatWindowClass@@QAEXABV?$RefCountPtr@VSceneClass@@@@@Z",
+  "kind": "function"
+ },
+ {
+  "address": "0x41592E",
+  "symbol": "j_?Change_Scene@ChatWindowClass@@QAEXABV?$RefCountPtr@VSceneClass@@@@@Z",
+  "evidence": "thunk order probable (n2m1 single, slot 0x41592E, D290 (b) checks passed); R6 2026-11-28, symbols_named replaces row for the source rename",
+  "replaces": "j_?Unknown_67E180@ChatWindowClass@@QAEXABV?$RefCountPtr@VSceneClass@@@@@Z",
+  "kind": "thunk"
+ },
+ {
+  "address": "0x692330",
+  "symbol": "?Stop_Loading@LoadingViewClass@@QAEXXZ",
+  "evidence": "thunk order probable (n2m1 single, slot 0x402A1D, D290 (b) checks passed); R6 2026-11-28, symbols_named replaces row for the source rename",
+  "replaces": "?Unknown_692330@LoadingViewClass@@QAEXXZ",
+  "kind": "function"
+ },
+ {
+  "address": "0x402A1D",
+  "symbol": "j_?Stop_Loading@LoadingViewClass@@QAEXXZ",
+  "evidence": "thunk order probable (n2m1 single, slot 0x402A1D, D290 (b) checks passed); R6 2026-11-28, symbols_named replaces row for the source rename",
+  "replaces": "j_?Unknown_692330@LoadingViewClass@@QAEXXZ",
+  "kind": "thunk"
+ },
+ {
+  "address": "0x567930",
+  "symbol": "?Set_Default_Channel@ChatPanelInterface@@AAEXH@Z",
+  "evidence": "thunk order probable (n2m1 single, slot 0x4117CF, D290 (b) checks passed); R6 2026-11-28, symbols_named replaces row for the source rename",
+  "replaces": "?Unknown_567930@ChatPanelInterface@@QAEXH@Z",
+  "kind": "function"
+ },
+ {
+  "address": "0x4117CF",
+  "symbol": "j_?Set_Default_Channel@ChatPanelInterface@@AAEXH@Z",
+  "evidence": "thunk order probable (n2m1 single, slot 0x4117CF, D290 (b) checks passed); R6 2026-11-28, symbols_named replaces row for the source rename",
+  "replaces": "j_?Unknown_567930@ChatPanelInterface@@QAEXH@Z",
+  "kind": "thunk"
+ },
+ {
+  "address": "0x5BA270",
+  "symbol": "?Play_Sound@UIMeshClass@@QAEXPBD@Z",
+  "evidence": "thunk order probable (n2m1 single, slot 0x40DD00, D290 (b) checks passed); R6 2026-11-28, symbols_named replaces row for the source rename",
+  "replaces": "?Unknown_5BA270@UIMeshClass@@QAEXPBD@Z",
+  "kind": "function"
+ },
+ {
+  "address": "0x40DD00",
+  "symbol": "j_?Play_Sound@UIMeshClass@@QAEXPBD@Z",
+  "evidence": "thunk order probable (n2m1 single, slot 0x40DD00, D290 (b) checks passed); R6 2026-11-28, symbols_named replaces row for the source rename",
+  "replaces": "j_?Unknown_5BA270@UIMeshClass@@QAEXPBD@Z",
+  "kind": "thunk"
+ },
+ {
+  "address": "0x5B8B20",
+  "symbol": "?Get_Object@UIMeshClass@@QAEPAVRenderObjClass@@XZ",
+  "evidence": "thunk order probable (n2m1 single, slot 0x4133D1, D290 (b) checks passed); R6 2026-11-28, symbols_named replaces row for the source rename",
+  "replaces": "?Unknown_5B8B20@UIMeshClass@@QAEPAVRenderObjClass@@XZ",
+  "kind": "function"
+ },
+ {
+  "address": "0x4133D1",
+  "symbol": "j_?Get_Object@UIMeshClass@@QAEPAVRenderObjClass@@XZ",
+  "evidence": "thunk order probable (n2m1 single, slot 0x4133D1, D290 (b) checks passed); R6 2026-11-28, symbols_named replaces row for the source rename",
+  "replaces": "j_?Unknown_5B8B20@UIMeshClass@@QAEPAVRenderObjClass@@XZ",
+  "kind": "thunk"
+ },
+ {
+  "address": "0x7A50A0",
+  "symbol": "?Add_Sector@GalaxyMapClient@@QAEXAAVLinearBuffer@@@Z",
+  "evidence": "thunk order probable (n2m1 single, slot 0x406541, D290 (b) checks passed); R6 2026-11-28, symbols_named replaces row for the source rename",
+  "replaces": "?Unknown_7A50A0@GalaxyMapClient@@QAEXAAVLinearBuffer@@@Z",
+  "kind": "function"
+ },
+ {
+  "address": "0x406541",
+  "symbol": "j_?Add_Sector@GalaxyMapClient@@QAEXAAVLinearBuffer@@@Z",
+  "evidence": "thunk order probable (n2m1 single, slot 0x406541, D290 (b) checks passed); R6 2026-11-28, symbols_named replaces row for the source rename",
+  "replaces": "j_?Unknown_7A50A0@GalaxyMapClient@@QAEXAAVLinearBuffer@@@Z",
+  "kind": "thunk"
+ },
+ {
+  "address": "0x7A4FC0",
+  "symbol": "?Add_System@GalaxyMapClient@@QAEXAAVLinearBuffer@@@Z",
+  "evidence": "thunk order probable (n2m1 single, slot 0x40BA91, D290 (b) checks passed); R6 2026-11-28, symbols_named replaces row for the source rename",
+  "replaces": "?Unknown_7A4FC0@GalaxyMapClient@@QAEXAAVLinearBuffer@@@Z",
+  "kind": "function"
+ },
+ {
+  "address": "0x40BA91",
+  "symbol": "j_?Add_System@GalaxyMapClient@@QAEXAAVLinearBuffer@@@Z",
+  "evidence": "thunk order probable (n2m1 single, slot 0x40BA91, D290 (b) checks passed); R6 2026-11-28, symbols_named replaces row for the source rename",
+  "replaces": "j_?Unknown_7A4FC0@GalaxyMapClient@@QAEXAAVLinearBuffer@@@Z",
+  "kind": "thunk"
+ },
+ {
+  "address": "0x7A5180",
+  "symbol": "?Add_Gate@GalaxyMapClient@@QAEXAAVLinearBuffer@@@Z",
+  "evidence": "thunk order probable (n2m1 single, slot 0x40C5BD, D290 (b) checks passed); R6 2026-11-28, symbols_named replaces row for the source rename",
+  "replaces": "?Unknown_7A5180@GalaxyMapClient@@QAEXAAVLinearBuffer@@@Z",
+  "kind": "function"
+ },
+ {
+  "address": "0x40C5BD",
+  "symbol": "j_?Add_Gate@GalaxyMapClient@@QAEXAAVLinearBuffer@@@Z",
+  "evidence": "thunk order probable (n2m1 single, slot 0x40C5BD, D290 (b) checks passed); R6 2026-11-28, symbols_named replaces row for the source rename",
+  "replaces": "j_?Unknown_7A5180@GalaxyMapClient@@QAEXAAVLinearBuffer@@@Z",
+  "kind": "thunk"
+ },
+ {
+  "address": "0x7A5260",
+  "symbol": "?Remove_Data@GalaxyMapClient@@QAEXAAVLinearBuffer@@@Z",
+  "evidence": "thunk order probable (n2m1 single, slot 0x4150B4, D290 (b) checks passed); R6 2026-11-28, symbols_named replaces row for the source rename",
+  "replaces": "?Unknown_7A5260@GalaxyMapClient@@QAEXAAVLinearBuffer@@@Z",
+  "kind": "function"
+ },
+ {
+  "address": "0x4150B4",
+  "symbol": "j_?Remove_Data@GalaxyMapClient@@QAEXAAVLinearBuffer@@@Z",
+  "evidence": "thunk order probable (n2m1 single, slot 0x4150B4, D290 (b) checks passed); R6 2026-11-28, symbols_named replaces row for the source rename",
+  "replaces": "j_?Unknown_7A5260@GalaxyMapClient@@QAEXAAVLinearBuffer@@@Z",
+  "kind": "thunk"
+ },
+ {
+  "address": "0x74C9D0",
+  "symbol": "?Set_Current_Talk_Tree@SpaceClientClass@@QAEXABV?$RefCountPtr@VTalkTreeInterface@@@@@Z",
+  "evidence": "thunk order probable (n2m1 single, slot 0x4076A8, D290 (b) checks passed); R6 2026-11-28, symbols_named replaces row for the source rename",
+  "replaces": "?Unknown_74C9D0@SpaceClientClass@@QAEXABV?$RefCountPtr@VTalkTreeInterface@@@@@Z",
+  "kind": "function"
+ },
+ {
+  "address": "0x4076A8",
+  "symbol": "j_?Set_Current_Talk_Tree@SpaceClientClass@@QAEXABV?$RefCountPtr@VTalkTreeInterface@@@@@Z",
+  "evidence": "thunk order probable (n2m1 single, slot 0x4076A8, D290 (b) checks passed); R6 2026-11-28, symbols_named replaces row for the source rename",
+  "replaces": "j_?Unknown_74C9D0@SpaceClientClass@@QAEXABV?$RefCountPtr@VTalkTreeInterface@@@@@Z",
+  "kind": "thunk"
+ },
+ {
+  "address": "0x74D870",
+  "symbol": "?Is_In_PVP@SpaceClientClass@@QBE_NXZ",
+  "evidence": "thunk order probable (n2m1 single, slot 0x40FBBE, D290 (b) checks passed); R6 2026-11-28, symbols_named replaces row for the source rename",
+  "replaces": "?Unknown_74D870@SpaceClientClass@@QAE_NXZ",
+  "kind": "function"
+ },
+ {
+  "address": "0x40FBBE",
+  "symbol": "j_?Is_In_PVP@SpaceClientClass@@QBE_NXZ",
+  "evidence": "thunk order probable (n2m1 single, slot 0x40FBBE, D290 (b) checks passed); R6 2026-11-28, symbols_named replaces row for the source rename",
+  "replaces": "j_?Unknown_74D870@SpaceClientClass@@QAE_NXZ",
+  "kind": "thunk"
+ },
+ {
+  "address": "0x6A7310",
+  "symbol": "?Peek_Skill_Data@SkillRenderClass@@QBEPAVSkillDataClass@@XZ",
+  "evidence": "thunk order probable (n2m1 single, slot 0x4179CC, D290 (b) checks passed); R6 2026-11-28, symbols_named replaces row for the source rename",
+  "replaces": "?Unknown_6A7310@SkillRenderClass@@QAEPAVSkillDataClass@@XZ",
+  "kind": "function"
+ },
+ {
+  "address": "0x4179CC",
+  "symbol": "j_?Peek_Skill_Data@SkillRenderClass@@QBEPAVSkillDataClass@@XZ",
+  "evidence": "thunk order probable (n2m1 single, slot 0x4179CC, D290 (b) checks passed); R6 2026-11-28, symbols_named replaces row for the source rename",
+  "replaces": "j_?Unknown_6A7310@SkillRenderClass@@QAEPAVSkillDataClass@@XZ",
+  "kind": "thunk"
+ },
+ {
+  "address": "0x67A6C0",
+  "symbol": "?Create_Narrator@CharacterViewClass@@QAEXXZ",
+  "evidence": "thunk order probable (n2m1 single, slot 0x41000F, D290 (b) checks passed); R6 2026-11-28, symbols_named replaces row for the source rename",
+  "replaces": "?Unknown_67A6C0@CharacterViewClass@@QAEXXZ",
+  "kind": "function"
+ },
+ {
+  "address": "0x41000F",
+  "symbol": "j_?Create_Narrator@CharacterViewClass@@QAEXXZ",
+  "evidence": "thunk order probable (n2m1 single, slot 0x41000F, D290 (b) checks passed); R6 2026-11-28, symbols_named replaces row for the source rename",
+  "replaces": "j_?Unknown_67A6C0@CharacterViewClass@@QAEXXZ",
+  "kind": "thunk"
+ },
+ {
+  "address": "0x50D430",
+  "symbol": "?Render_Dazzles@MainViewClass@@IAEXMM@Z",
+  "evidence": "thunk order probable (n2m1 single, slot 0x40B811, D290 (b) checks passed); R6 2026-11-28, symbols_named replaces row for the source rename",
+  "replaces": "?Unknown_50D430@MainViewClass@@QAEXMM@Z",
+  "kind": "function"
+ },
+ {
+  "address": "0x40B811",
+  "symbol": "j_?Render_Dazzles@MainViewClass@@IAEXMM@Z",
+  "evidence": "thunk order probable (n2m1 single, slot 0x40B811, D290 (b) checks passed); R6 2026-11-28, symbols_named replaces row for the source rename",
+  "replaces": "j_?Unknown_50D430@MainViewClass@@QAEXMM@Z",
+  "kind": "thunk"
+ },
+ {
+  "address": "0x5146D0",
+  "symbol": "?Update_Settings@MainViewClass@@QAEXXZ",
+  "evidence": "thunk order probable (n2m1 single, slot 0x4191D2, D290 (b) checks passed); R6 2026-11-28, symbols_named replaces row for the source rename",
+  "replaces": "?Unknown_5146D0@MainViewClass@@QAEXXZ",
+  "kind": "function"
+ },
+ {
+  "address": "0x4191D2",
+  "symbol": "j_?Update_Settings@MainViewClass@@QAEXXZ",
+  "evidence": "thunk order probable (n2m1 single, slot 0x4191D2, D290 (b) checks passed); R6 2026-11-28, symbols_named replaces row for the source rename",
+  "replaces": "j_?Unknown_5146D0@MainViewClass@@QAEXXZ",
+  "kind": "thunk"
+ },
+ {
+  "address": "0x5594B0",
+  "symbol": "?Set_Avatar_Description@CharacterViewClass@@QAEXVAvatarDescriptionClass@@@Z",
+  "evidence": "thunk order probable (n2m1 single, slot 0x413C82, D290 (b) checks passed); R6 2026-11-28, symbols_named replaces row for the source rename",
+  "replaces": "?Unknown_5594B0@CharacterViewClass@@QAEXVAvatarDescriptionClass@@@Z",
+  "kind": "function"
+ },
+ {
+  "address": "0x413C82",
+  "symbol": "j_?Set_Avatar_Description@CharacterViewClass@@QAEXVAvatarDescriptionClass@@@Z",
+  "evidence": "thunk order probable (n2m1 single, slot 0x413C82, D290 (b) checks passed); R6 2026-11-28, symbols_named replaces row for the source rename",
+  "replaces": "j_?Unknown_5594B0@CharacterViewClass@@QAEXVAvatarDescriptionClass@@@Z",
+  "kind": "thunk"
+ },
+ {
+  "address": "0x6F5E40",
+  "symbol": "?Is_Organic@ClientObjectClass@@QAE_NXZ",
+  "evidence": "thunk order probable (n2m1 single, slot 0x402EAF, D290 (b) checks passed); R6 2026-11-28, symbols_named replaces row for the source rename",
+  "replaces": "?Unknown_6F5E40@ClientObjectClass@@QAE_NXZ",
+  "kind": "function"
+ },
+ {
+  "address": "0x402EAF",
+  "symbol": "j_?Is_Organic@ClientObjectClass@@QAE_NXZ",
+  "evidence": "thunk order probable (n2m1 single, slot 0x402EAF, D290 (b) checks passed); R6 2026-11-28, symbols_named replaces row for the source rename",
+  "replaces": "j_?Unknown_6F5E40@ClientObjectClass@@QAE_NXZ",
+  "kind": "thunk"
+ },
+ {
+  "address": "0x6F33F0",
+  "symbol": "?Set_Render_Object@ClientObjectClass@@QAEXPAVRenderObjClass@@HM@Z",
+  "evidence": "thunk order probable (n2m1 single, slot 0x40370B, D290 (b) checks passed); R6 2026-11-28, symbols_named replaces row for the source rename",
+  "replaces": "?Unknown_6F33F0@ClientObjectClass@@QAEXPAVRenderObjClass@@HM@Z",
+  "kind": "function"
+ },
+ {
+  "address": "0x40370B",
+  "symbol": "j_?Set_Render_Object@ClientObjectClass@@QAEXPAVRenderObjClass@@HM@Z",
+  "evidence": "thunk order probable (n2m1 single, slot 0x40370B, D290 (b) checks passed); R6 2026-11-28, symbols_named replaces row for the source rename",
+  "replaces": "j_?Unknown_6F33F0@ClientObjectClass@@QAEXPAVRenderObjClass@@HM@Z",
+  "kind": "thunk"
+ },
+ {
+  "address": "0x6F5BF0",
+  "symbol": "?Is_In_Space@ClientObjectClass@@AAE_NXZ",
+  "evidence": "thunk order probable (n2m1 single, slot 0x403D69, D290 (b) checks passed); R6 2026-11-28, symbols_named replaces row for the source rename",
+  "replaces": "?Unknown_6F5BF0@ClientObjectClass@@QAE_NXZ",
+  "kind": "function"
+ },
+ {
+  "address": "0x403D69",
+  "symbol": "j_?Is_In_Space@ClientObjectClass@@AAE_NXZ",
+  "evidence": "thunk order probable (n2m1 single, slot 0x403D69, D290 (b) checks passed); R6 2026-11-28, symbols_named replaces row for the source rename",
+  "replaces": "j_?Unknown_6F5BF0@ClientObjectClass@@QAE_NXZ",
+  "kind": "thunk"
+ },
+ {
+  "address": "0x6FF330",
+  "symbol": "?Get_Combat_Level@ClientObjectClass@@QAEXAAV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@Z",
+  "evidence": "thunk order probable (n2m1 single, slot 0x40657D, D290 (b) checks passed); R6 2026-11-28, symbols_named replaces row for the source rename",
+  "replaces": "?Unknown_6FF330@ClientObjectClass@@QAEXAAV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@Z",
+  "kind": "function"
+ },
+ {
+  "address": "0x40657D",
+  "symbol": "j_?Get_Combat_Level@ClientObjectClass@@QAEXAAV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@Z",
+  "evidence": "thunk order probable (n2m1 single, slot 0x40657D, D290 (b) checks passed); R6 2026-11-28, symbols_named replaces row for the source rename",
+  "replaces": "j_?Unknown_6FF330@ClientObjectClass@@QAEXAAV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@Z",
+  "kind": "thunk"
+ },
+ {
+  "address": "0x6F3BC0",
+  "symbol": "?Get_Render_Object@ClientObjectClass@@QAEPAVRenderObjClass@@XZ",
+  "evidence": "thunk order probable (n2m1 single, slot 0x40F146, D290 (b) checks passed); R6 2026-11-28, symbols_named replaces row for the source rename",
+  "replaces": "?Unknown_6F3BC0@ClientObjectClass@@QAEPAVRenderObjClass@@XZ",
+  "kind": "function"
+ },
+ {
+  "address": "0x40F146",
+  "symbol": "j_?Get_Render_Object@ClientObjectClass@@QAEPAVRenderObjClass@@XZ",
+  "evidence": "thunk order probable (n2m1 single, slot 0x40F146, D290 (b) checks passed); R6 2026-11-28, symbols_named replaces row for the source rename",
+  "replaces": "j_?Unknown_6F3BC0@ClientObjectClass@@QAEPAVRenderObjClass@@XZ",
+  "kind": "thunk"
+ },
+ {
+  "address": "0x66C6C0",
+  "symbol": "?Get_Transform@RenderObjGadgetClass@@QBEABVMatrix3D@@XZ",
+  "evidence": "thunk order probable (n2m1 single, slot 0x402AEF, D290 (b) checks passed); R6 2026-11-28, symbols_named replaces row for the source rename",
+  "replaces": "?Unknown_66C6C0@RenderObjGadgetClass@@QAEABVMatrix3D@@XZ",
+  "kind": "function"
+ },
+ {
+  "address": "0x402AEF",
+  "symbol": "j_?Get_Transform@RenderObjGadgetClass@@QBEABVMatrix3D@@XZ",
+  "evidence": "thunk order probable (n2m1 single, slot 0x402AEF, D290 (b) checks passed); R6 2026-11-28, symbols_named replaces row for the source rename",
+  "replaces": "j_?Unknown_66C6C0@RenderObjGadgetClass@@QAEABVMatrix3D@@XZ",
+  "kind": "thunk"
+ },
+ {
+  "address": "0x66C4A0",
+  "symbol": "?Peek_Texture@RenderObjGadgetClass@@QAEPAVTextureClass@@XZ",
+  "evidence": "thunk order probable (n2m1 single, slot 0x415799, D290 (b) checks passed); R6 2026-11-28, symbols_named replaces row for the source rename",
+  "replaces": "?Unknown_66C4A0@RenderObjGadgetClass@@QAEPAVTextureClass@@XZ",
+  "kind": "function"
+ },
+ {
+  "address": "0x415799",
+  "symbol": "j_?Peek_Texture@RenderObjGadgetClass@@QAEPAVTextureClass@@XZ",
+  "evidence": "thunk order probable (n2m1 single, slot 0x415799, D290 (b) checks passed); R6 2026-11-28, symbols_named replaces row for the source rename",
+  "replaces": "j_?Unknown_66C4A0@RenderObjGadgetClass@@QAEPAVTextureClass@@XZ",
+  "kind": "thunk"
+ },
+ {
+  "address": "0x6A89D0",
+  "symbol": "?Set_Texture@SlotDataRenderClass@@IAEXPAVTextureClass@@@Z",
+  "evidence": "thunk order probable (n2m1 single, slot 0x410744, D290 (b) checks passed); R6 2026-11-28, symbols_named replaces row for the source rename",
+  "replaces": "?Unknown_6A89D0@SlotDataRenderClass@@QAEXPAVTextureClass@@@Z",
+  "kind": "function"
+ },
+ {
+  "address": "0x410744",
+  "symbol": "j_?Set_Texture@SlotDataRenderClass@@IAEXPAVTextureClass@@@Z",
+  "evidence": "thunk order probable (n2m1 single, slot 0x410744, D290 (b) checks passed); R6 2026-11-28, symbols_named replaces row for the source rename",
+  "replaces": "j_?Unknown_6A89D0@SlotDataRenderClass@@QAEXPAVTextureClass@@@Z",
+  "kind": "thunk"
+ },
+ {
+  "address": "0x6A8B60",
+  "symbol": "?Add_To_Scene@SlotDataRenderClass@@QAEXPAVSceneClass@@@Z",
+  "evidence": "thunk order probable (n2m1 single, slot 0x412189, D290 (b) checks passed); R6 2026-11-28, symbols_named replaces row for the source rename",
+  "replaces": "?Unknown_6A8B60@SlotDataRenderClass@@QAEXPAVSceneClass@@@Z",
+  "kind": "function"
+ },
+ {
+  "address": "0x412189",
+  "symbol": "j_?Add_To_Scene@SlotDataRenderClass@@QAEXPAVSceneClass@@@Z",
+  "evidence": "thunk order probable (n2m1 single, slot 0x412189, D290 (b) checks passed); R6 2026-11-28, symbols_named replaces row for the source rename",
+  "replaces": "j_?Unknown_6A8B60@SlotDataRenderClass@@QAEXPAVSceneClass@@@Z",
+  "kind": "thunk"
+ },
+ {
+  "address": "0x6A8CC0",
+  "symbol": "?Set_Position@SlotDataRenderClass@@QAEXABVVector3@@@Z",
+  "evidence": "thunk order probable (n2m1 single, slot 0x4140AB, D290 (b) checks passed); R6 2026-11-28, symbols_named replaces row for the source rename",
+  "replaces": "?Unknown_6A8CC0@SlotDataRenderClass@@QAEXABVVector3@@@Z",
+  "kind": "function"
+ },
+ {
+  "address": "0x4140AB",
+  "symbol": "j_?Set_Position@SlotDataRenderClass@@QAEXABVVector3@@@Z",
+  "evidence": "thunk order probable (n2m1 single, slot 0x4140AB, D290 (b) checks passed); R6 2026-11-28, symbols_named replaces row for the source rename",
+  "replaces": "j_?Unknown_6A8CC0@SlotDataRenderClass@@QAEXABVVector3@@@Z",
+  "kind": "thunk"
+ },
+ {
+  "address": "0x786B60",
+  "symbol": "?Set_Pickable@AvatarClass@@QAEX_N@Z",
+  "evidence": "thunk order probable (n2m1 single, slot 0x402509, D290 (b) checks passed); R6 2026-11-28, symbols_named replaces row for the source rename",
+  "replaces": "?Unknown_786B60@AvatarClass@@QAEX_N@Z",
+  "kind": "function"
+ },
+ {
+  "address": "0x402509",
+  "symbol": "j_?Set_Pickable@AvatarClass@@QAEX_N@Z",
+  "evidence": "thunk order probable (n2m1 single, slot 0x402509, D290 (b) checks passed); R6 2026-11-28, symbols_named replaces row for the source rename",
+  "replaces": "j_?Unknown_786B60@AvatarClass@@QAEX_N@Z",
+  "kind": "thunk"
+ },
+ {
+  "address": "0x784EA0",
+  "symbol": "?Is_Tutorial_Done@AvatarClass@@QAE_NPBD@Z",
+  "evidence": "thunk order probable (n2m1 single, slot 0x40524F, D290 (b) checks passed); R6 2026-11-28, symbols_named replaces row for the source rename",
+  "replaces": "?Unknown_784EA0@AvatarClass@@QAE_NPBD@Z",
+  "kind": "function"
+ },
+ {
+  "address": "0x40524F",
+  "symbol": "j_?Is_Tutorial_Done@AvatarClass@@QAE_NPBD@Z",
+  "evidence": "thunk order probable (n2m1 single, slot 0x40524F, D290 (b) checks passed); R6 2026-11-28, symbols_named replaces row for the source rename",
+  "replaces": "j_?Unknown_784EA0@AvatarClass@@QAE_NPBD@Z",
+  "kind": "thunk"
+ },
+ {
+  "address": "0x7861B0",
+  "symbol": "?Play_Sound@AvatarClass@@IAEXPBD@Z",
+  "evidence": "thunk order probable (n2m1 single, slot 0x40D314, D290 (b) checks passed); R6 2026-11-28, symbols_named replaces row for the source rename",
+  "replaces": "?Unknown_7861B0@AvatarClass@@QAEXPBD@Z",
+  "kind": "function"
+ },
+ {
+  "address": "0x40D314",
+  "symbol": "j_?Play_Sound@AvatarClass@@IAEXPBD@Z",
+  "evidence": "thunk order probable (n2m1 single, slot 0x40D314, D290 (b) checks passed); R6 2026-11-28, symbols_named replaces row for the source rename",
+  "replaces": "j_?Unknown_7861B0@AvatarClass@@QAEXPBD@Z",
+  "kind": "thunk"
+ },
+ {
+  "address": "0x781680",
+  "symbol": "?Init_NLP@AvatarClass@@QAEXXZ",
+  "evidence": "thunk order probable (n2m1 single, slot 0x40F61E, D290 (b) checks passed); R6 2026-11-28, symbols_named replaces row for the source rename",
+  "replaces": "?Unknown_781680@AvatarClass@@QAEXXZ",
+  "kind": "function"
+ },
+ {
+  "address": "0x40F61E",
+  "symbol": "j_?Init_NLP@AvatarClass@@QAEXXZ",
+  "evidence": "thunk order probable (n2m1 single, slot 0x40F61E, D290 (b) checks passed); R6 2026-11-28, symbols_named replaces row for the source rename",
+  "replaces": "j_?Unknown_781680@AvatarClass@@QAEXXZ",
+  "kind": "thunk"
+ },
+ {
+  "address": "0x7812A0",
+  "symbol": "?Copy_Mesh@AvatarClass@@IAEXPAVMeshClass@@0@Z",
+  "evidence": "thunk order probable (n2m1 single, slot 0x4111E9, D290 (b) checks passed); R6 2026-11-28, symbols_named replaces row for the source rename",
+  "replaces": "?Unknown_7812A0@AvatarClass@@QAEXPAVMeshClass@@0@Z",
+  "kind": "function"
+ },
+ {
+  "address": "0x4111E9",
+  "symbol": "j_?Copy_Mesh@AvatarClass@@IAEXPAVMeshClass@@0@Z",
+  "evidence": "thunk order probable (n2m1 single, slot 0x4111E9, D290 (b) checks passed); R6 2026-11-28, symbols_named replaces row for the source rename",
+  "replaces": "j_?Unknown_7812A0@AvatarClass@@QAEXPAVMeshClass@@0@Z",
+  "kind": "thunk"
+ },
+ {
+  "address": "0x8ADB20",
+  "symbol": "?Is_Moving@AdvancedPositionalUpdatePacketClass@@QAE_NXZ",
+  "evidence": "thunk order probable (n2m1 single, slot 0x405047, D290 (b) checks passed); R6 2026-11-28, symbols_named replaces row for the source rename",
+  "replaces": "?Unknown_8ADB20@AdvancedPositionalUpdatePacketClass@@QAE_NXZ",
+  "kind": "function"
+ },
+ {
+  "address": "0x405047",
+  "symbol": "j_?Is_Moving@AdvancedPositionalUpdatePacketClass@@QAE_NXZ",
+  "evidence": "thunk order probable (n2m1 single, slot 0x405047, D290 (b) checks passed); R6 2026-11-28, symbols_named replaces row for the source rename",
+  "replaces": "j_?Unknown_8ADB20@AdvancedPositionalUpdatePacketClass@@QAE_NXZ",
+  "kind": "thunk"
+ },
+ {
+  "address": "0x8B2230",
+  "symbol": "?Initialize@MessageServerClass@@QAEXXZ",
+  "evidence": "thunk order probable (n2m1 single, slot 0x413F66, D290 (b) checks passed); R6 2026-11-28, symbols_named replaces row for the source rename",
+  "replaces": "?Unknown_8B2230@MessageServerClass@@QAEXXZ",
+  "kind": "function"
+ },
+ {
+  "address": "0x413F66",
+  "symbol": "j_?Initialize@MessageServerClass@@QAEXXZ",
+  "evidence": "thunk order probable (n2m1 single, slot 0x413F66, D290 (b) checks passed); R6 2026-11-28, symbols_named replaces row for the source rename",
+  "replaces": "j_?Unknown_8B2230@MessageServerClass@@QAEXXZ",
+  "kind": "thunk"
+ },
+ {
+  "address": "0x456730",
+  "symbol": "?Remove@PxWrapper@@QAEXXZ",
+  "evidence": "thunk order probable (n2m1 single, slot 0x410DC0, D290 (b) checks passed); R6 2026-11-28, symbols_named replaces row for the source rename",
+  "replaces": "?Unknown_456730@PxWrapper@@QAEXXZ",
+  "kind": "function"
+ },
+ {
+  "address": "0x410DC0",
+  "symbol": "j_?Remove@PxWrapper@@QAEXXZ",
+  "evidence": "thunk order probable (n2m1 single, slot 0x410DC0, D290 (b) checks passed); R6 2026-11-28, symbols_named replaces row for the source rename",
+  "replaces": "j_?Unknown_456730@PxWrapper@@QAEXXZ",
+  "kind": "thunk"
+ },
+ {
+  "address": "0x458AE0",
+  "symbol": "?Set_Bone_Name@RenderStateBoneClass@@IAEXPBD@Z",
+  "evidence": "thunk order probable (n2m1 single, slot 0x417D19, D290 (b) checks passed); R6 2026-11-28, symbols_named replaces row for the source rename",
+  "replaces": "?Unknown_458AE0@RenderStateBoneClass@@QAEXPBD@Z",
+  "kind": "function"
+ },
+ {
+  "address": "0x417D19",
+  "symbol": "j_?Set_Bone_Name@RenderStateBoneClass@@IAEXPBD@Z",
+  "evidence": "thunk order probable (n2m1 single, slot 0x417D19, D290 (b) checks passed); R6 2026-11-28, symbols_named replaces row for the source rename",
+  "replaces": "j_?Unknown_458AE0@RenderStateBoneClass@@QAEXPBD@Z",
+  "kind": "thunk"
+ },
+ {
+  "address": "0x8B7730",
+  "symbol": "?assign@Wstring@@QAEXPBD@Z",
+  "evidence": "thunk order probable (n2m1 single, slot 0x403378, D290 (b) checks passed); R6 2026-11-28, symbols_named replaces row for the source rename",
+  "replaces": "?Unknown_Set@Wstring@@QAEXPBD@Z",
+  "kind": "function"
+ },
+ {
+  "address": "0x403378",
+  "symbol": "j_?assign@Wstring@@QAEXPBD@Z",
+  "evidence": "thunk order probable (n2m1 single, slot 0x403378, D290 (b) checks passed); R6 2026-11-28, symbols_named replaces row for the source rename",
+  "replaces": "j_?Unknown_Set@Wstring@@QAEXPBD@Z",
+  "kind": "thunk"
+ },
+ {
+  "address": "0x44AF80",
+  "symbol": "?Set_Update_Function@DynamicObjectClass@@IBEPAXHP6AXPAV1@0H@ZABVVector3@@@Z",
+  "evidence": "thunk order probable (n2m1 single, slot 0x40EFED, D290 (b) checks passed); R6 2026-11-28, symbols_named replaces row for the source rename",
+  "replaces": "?Unknown_44AF80@DynamicObjectClass@@QAEPAXHP6AXPAV1@0H@ZABVVector3@@@Z",
+  "kind": "function"
+ },
+ {
+  "address": "0x40EFED",
+  "symbol": "j_?Set_Update_Function@DynamicObjectClass@@IBEPAXHP6AXPAV1@0H@ZABVVector3@@@Z",
+  "evidence": "thunk order probable (n2m1 single, slot 0x40EFED, D290 (b) checks passed); R6 2026-11-28, symbols_named replaces row for the source rename",
+  "replaces": "j_?Unknown_44AF80@DynamicObjectClass@@QAEPAXHP6AXPAV1@0H@ZABVVector3@@@Z",
+  "kind": "thunk"
+ },
+ {
+  "address": "0x45A500",
+  "symbol": "?Get_Duration@RenderStateListClass@@IAEMAAVINIClass@@PBD@Z",
+  "evidence": "thunk order probable (n2m1 single, slot 0x40A3B7, D290 (b) checks passed); R6 2026-11-28, symbols_named replaces row for the source rename",
+  "replaces": "?Unknown_45A500@RenderStateListClass@@QAEMAAVINIClass@@PBD@Z",
+  "kind": "function"
+ },
+ {
+  "address": "0x40A3B7",
+  "symbol": "j_?Get_Duration@RenderStateListClass@@IAEMAAVINIClass@@PBD@Z",
+  "evidence": "thunk order probable (n2m1 single, slot 0x40A3B7, D290 (b) checks passed); R6 2026-11-28, symbols_named replaces row for the source rename",
+  "replaces": "j_?Unknown_45A500@RenderStateListClass@@QAEMAAVINIClass@@PBD@Z",
+  "kind": "thunk"
+ },
+ {
+  "address": "0x8B7800",
+  "symbol": "?assign@Wstring@@QAEXABV1@@Z",
+  "evidence": "the sibling overload of 0x8B7730 assign: ?assign@Wstring@@QAEXABV1@@Z hashes into slot 0x40185C near part (gapguess test, R6); R6 2026-11-28, symbols_named replaces row for the source rename",
+  "replaces": "?Unknown_Set@Wstring@@QAEXABV1@@Z",
+  "kind": "function"
+ },
+ {
+  "address": "0x40185C",
+  "symbol": "j_?assign@Wstring@@QAEXABV1@@Z",
+  "evidence": "the sibling overload of 0x8B7730 assign: ?assign@Wstring@@QAEXABV1@@Z hashes into slot 0x40185C near part (gapguess test, R6); R6 2026-11-28, symbols_named replaces row for the source rename",
+  "replaces": "j_?Unknown_Set@Wstring@@QAEXABV1@@Z",
+  "kind": "thunk"
+ },
+ {
+  "address": "0x6E48A0",
+  "symbol": "?Set_Transform@UnaryEffectClass@@UAEXABVMatrix3D@@@Z",
+  "evidence": "the virtual family renamed from n2m1 singles (thunk order probable, D290 (b) checks passed); R6 2026-11-28, symbols_named replaces row for the source rename",
+  "replaces": "?Unknown_2C@UnaryEffectClass@@UAEXABVMatrix3D@@@Z",
+  "kind": "function"
+ },
+ {
+  "address": "0x41944D",
+  "symbol": "j_?Set_Transform@UnaryEffectClass@@UAEXABVMatrix3D@@@Z",
+  "evidence": "the virtual family renamed from n2m1 singles (thunk order probable, D290 (b) checks passed); R6 2026-11-28, symbols_named replaces row for the source rename",
+  "replaces": "j_?Unknown_2C@UnaryEffectClass@@UAEXABVMatrix3D@@@Z",
+  "kind": "thunk"
+ },
+ {
+  "address": "0x70F100",
+  "symbol": "?Get_Velocity@StateNode@@UAE?AVVector3@@H@Z",
+  "evidence": "the virtual family renamed from n2m1 singles (thunk order probable, D290 (b) checks passed); R6 2026-11-28, symbols_named replaces row for the source rename",
+  "replaces": "?Unknown_0C@StateNode@@UAE?AVVector3@@H@Z",
+  "kind": "function"
+ },
+ {
+  "address": "0x401E51",
+  "symbol": "j_?Get_Velocity@StateNode@@UAE?AVVector3@@H@Z",
+  "evidence": "the virtual family renamed from n2m1 singles (thunk order probable, D290 (b) checks passed); R6 2026-11-28, symbols_named replaces row for the source rename",
+  "replaces": "j_?Unknown_0C@StateNode@@UAE?AVVector3@@H@Z",
+  "kind": "thunk"
+ },
+ {
+  "address": "0x571170",
+  "symbol": "?Set_Destination_Text@ChatWindowInterface@@UAEXPBD@Z",
+  "evidence": "the virtual family renamed from n2m1 singles (thunk order probable, D290 (b) checks passed); R6 2026-11-28, symbols_named replaces row for the source rename",
+  "replaces": "?Unknown_B4@ChatWindowInterface@@UAEXPBD@Z",
+  "kind": "function"
+ },
+ {
+  "address": "0x416810",
+  "symbol": "j_?Set_Destination_Text@ChatWindowInterface@@UAEXPBD@Z",
+  "evidence": "the virtual family renamed from n2m1 singles (thunk order probable, D290 (b) checks passed); R6 2026-11-28, symbols_named replaces row for the source rename",
+  "replaces": "j_?Unknown_B4@ChatWindowInterface@@UAEXPBD@Z",
+  "kind": "thunk"
+ },
+ {
+  "address": "0x562F50",
+  "symbol": "?Activate@ChatPanelInterface@@UAEXXZ",
+  "evidence": "the virtual family renamed from n2m1 singles (thunk order probable, D290 (b) checks passed); R6 2026-11-28, symbols_named replaces row for the source rename",
+  "replaces": "?Unknown_58@ChatPanelInterface@@UAEXXZ",
+  "kind": "function"
+ },
+ {
+  "address": "0x401235",
+  "symbol": "j_?Activate@ChatPanelInterface@@UAEXXZ",
+  "evidence": "the virtual family renamed from n2m1 singles (thunk order probable, D290 (b) checks passed); R6 2026-11-28, symbols_named replaces row for the source rename",
+  "replaces": "j_?Unknown_58@ChatPanelInterface@@UAEXXZ",
+  "kind": "thunk"
+ },
+ {
+  "address": "0x7C81F0",
+  "symbol": "?Activate@StarmapInterface@@UAEXXZ",
+  "evidence": "the virtual family renamed from n2m1 singles (thunk order probable, D290 (b) checks passed); R6 2026-11-28, symbols_named replaces row for the source rename",
+  "replaces": "?Unknown_58@StarmapInterface@@UAEXXZ",
+  "kind": "function"
+ },
+ {
+  "address": "0x4021CB",
+  "symbol": "j_?Activate@StarmapInterface@@UAEXXZ",
+  "evidence": "the virtual family renamed from n2m1 singles (thunk order probable, D290 (b) checks passed); R6 2026-11-28, symbols_named replaces row for the source rename",
+  "replaces": "j_?Unknown_58@StarmapInterface@@UAEXXZ",
+  "kind": "thunk"
+ },
+ {
+  "address": "0x5324D0",
+  "symbol": "?Activate@ItemExaminationInterface@@UAEXXZ",
+  "evidence": "the virtual family renamed from n2m1 singles (thunk order probable, D290 (b) checks passed); R6 2026-11-28, symbols_named replaces row for the source rename",
+  "replaces": "?Unknown_58@ItemExaminationInterface@@UAEXXZ",
+  "kind": "function"
+ },
+ {
+  "address": "0x403A9E",
+  "symbol": "j_?Activate@ItemExaminationInterface@@UAEXXZ",
+  "evidence": "the virtual family renamed from n2m1 singles (thunk order probable, D290 (b) checks passed); R6 2026-11-28, symbols_named replaces row for the source rename",
+  "replaces": "j_?Unknown_58@ItemExaminationInterface@@UAEXXZ",
+  "kind": "thunk"
+ },
+ {
+  "address": "0x544090",
+  "symbol": "?Activate@UIAnalyzeClass@@UAEXXZ",
+  "evidence": "the virtual family renamed from n2m1 singles (thunk order probable, D290 (b) checks passed); R6 2026-11-28, symbols_named replaces row for the source rename",
+  "replaces": "?Unknown_58@UIAnalyzeClass@@UAEXXZ",
+  "kind": "function"
+ },
+ {
+  "address": "0x4041FB",
+  "symbol": "j_?Activate@UIAnalyzeClass@@UAEXXZ",
+  "evidence": "the virtual family renamed from n2m1 singles (thunk order probable, D290 (b) checks passed); R6 2026-11-28, symbols_named replaces row for the source rename",
+  "replaces": "j_?Unknown_58@UIAnalyzeClass@@UAEXXZ",
+  "kind": "thunk"
+ },
+ {
+  "address": "0x588480",
+  "symbol": "?Activate@ViewUnknown34Class@@UAEXXZ",
+  "evidence": "the virtual family renamed from n2m1 singles (thunk order probable, D290 (b) checks passed); R6 2026-11-28, symbols_named replaces row for the source rename",
+  "replaces": "?Unknown_58@ViewUnknown34Class@@UAEXXZ",
+  "kind": "function"
+ },
+ {
+  "address": "0x4042DC",
+  "symbol": "j_?Activate@ViewUnknown34Class@@UAEXXZ",
+  "evidence": "the virtual family renamed from n2m1 singles (thunk order probable, D290 (b) checks passed); R6 2026-11-28, symbols_named replaces row for the source rename",
+  "replaces": "j_?Unknown_58@ViewUnknown34Class@@UAEXXZ",
+  "kind": "thunk"
+ },
+ {
+  "address": "0x515840",
+  "symbol": "?Activate@Unknown515640Class@@UAEXXZ",
+  "evidence": "the virtual family renamed from n2m1 singles (thunk order probable, D290 (b) checks passed); R6 2026-11-28, symbols_named replaces row for the source rename",
+  "replaces": "?Unknown_58@Unknown515640Class@@UAEXXZ",
+  "kind": "function"
+ },
+ {
+  "address": "0x404DC7",
+  "symbol": "j_?Activate@Unknown515640Class@@UAEXXZ",
+  "evidence": "the virtual family renamed from n2m1 singles (thunk order probable, D290 (b) checks passed); R6 2026-11-28, symbols_named replaces row for the source rename",
+  "replaces": "j_?Unknown_58@Unknown515640Class@@UAEXXZ",
+  "kind": "thunk"
+ },
+ {
+  "address": "0x5A6500",
+  "symbol": "?Activate@LineDisplayInterface@@UAEXXZ",
+  "evidence": "the virtual family renamed from n2m1 singles (thunk order probable, D290 (b) checks passed); R6 2026-11-28, symbols_named replaces row for the source rename",
+  "replaces": "?Unknown_58@LineDisplayInterface@@UAEXXZ",
+  "kind": "function"
+ },
+ {
+  "address": "0x404DEA",
+  "symbol": "j_?Activate@LineDisplayInterface@@UAEXXZ",
+  "evidence": "the virtual family renamed from n2m1 singles (thunk order probable, D290 (b) checks passed); R6 2026-11-28, symbols_named replaces row for the source rename",
+  "replaces": "j_?Unknown_58@LineDisplayInterface@@UAEXXZ",
+  "kind": "thunk"
+ },
+ {
+  "address": "0x56D4F0",
+  "symbol": "?Activate@ChatPanelUIBase@@UAEXXZ",
+  "evidence": "the virtual family renamed from n2m1 singles (thunk order probable, D290 (b) checks passed); R6 2026-11-28, symbols_named replaces row for the source rename",
+  "replaces": "?Unknown_58@ChatPanelUIBase@@UAEXXZ",
+  "kind": "function"
+ },
+ {
+  "address": "0x40518C",
+  "symbol": "j_?Activate@ChatPanelUIBase@@UAEXXZ",
+  "evidence": "the virtual family renamed from n2m1 singles (thunk order probable, D290 (b) checks passed); R6 2026-11-28, symbols_named replaces row for the source rename",
+  "replaces": "j_?Unknown_58@ChatPanelUIBase@@UAEXXZ",
+  "kind": "thunk"
+ },
+ {
+  "address": "0x64C800",
+  "symbol": "?Activate@TalkTreeInterface@@UAEXXZ",
+  "evidence": "the virtual family renamed from n2m1 singles (thunk order probable, D290 (b) checks passed); R6 2026-11-28, symbols_named replaces row for the source rename",
+  "replaces": "?Unknown_58@TalkTreeInterface@@UAEXXZ",
+  "kind": "function"
+ },
+ {
+  "address": "0x40647E",
+  "symbol": "j_?Activate@TalkTreeInterface@@UAEXXZ",
+  "evidence": "the virtual family renamed from n2m1 singles (thunk order probable, D290 (b) checks passed); R6 2026-11-28, symbols_named replaces row for the source rename",
+  "replaces": "j_?Unknown_58@TalkTreeInterface@@UAEXXZ",
+  "kind": "thunk"
+ },
+ {
+  "address": "0x58D9F0",
+  "symbol": "?Activate@FactionInterface@@UAEXXZ",
+  "evidence": "the virtual family renamed from n2m1 singles (thunk order probable, D290 (b) checks passed); R6 2026-11-28, symbols_named replaces row for the source rename",
+  "replaces": "?Unknown_58@FactionInterface@@UAEXXZ",
+  "kind": "function"
+ },
+ {
+  "address": "0x40692E",
+  "symbol": "j_?Activate@FactionInterface@@UAEXXZ",
+  "evidence": "the virtual family renamed from n2m1 singles (thunk order probable, D290 (b) checks passed); R6 2026-11-28, symbols_named replaces row for the source rename",
+  "replaces": "j_?Unknown_58@FactionInterface@@UAEXXZ",
+  "kind": "thunk"
+ },
+ {
+  "address": "0x57F080",
+  "symbol": "?Activate@CockpitInterface@@UAEXXZ",
+  "evidence": "the virtual family renamed from n2m1 singles (thunk order probable, D290 (b) checks passed); R6 2026-11-28, symbols_named replaces row for the source rename",
+  "replaces": "?Unknown_58@CockpitInterface@@UAEXXZ",
+  "kind": "function"
+ },
+ {
+  "address": "0x407CD4",
+  "symbol": "j_?Activate@CockpitInterface@@UAEXXZ",
+  "evidence": "the virtual family renamed from n2m1 singles (thunk order probable, D290 (b) checks passed); R6 2026-11-28, symbols_named replaces row for the source rename",
+  "replaces": "j_?Unknown_58@CockpitInterface@@UAEXXZ",
+  "kind": "thunk"
+ },
+ {
+  "address": "0x5D83D0",
+  "symbol": "?Activate@PingInterface@@UAEXXZ",
+  "evidence": "the virtual family renamed from n2m1 singles (thunk order probable, D290 (b) checks passed); R6 2026-11-28, symbols_named replaces row for the source rename",
+  "replaces": "?Unknown_58@PingInterface@@UAEXXZ",
+  "kind": "function"
+ },
+ {
+  "address": "0x408396",
+  "symbol": "j_?Activate@PingInterface@@UAEXXZ",
+  "evidence": "the virtual family renamed from n2m1 singles (thunk order probable, D290 (b) checks passed); R6 2026-11-28, symbols_named replaces row for the source rename",
+  "replaces": "j_?Unknown_58@PingInterface@@UAEXXZ",
+  "kind": "thunk"
+ },
+ {
+  "address": "0x5B0BB0",
+  "symbol": "?Activate@UIManuClass@@UAEXXZ",
+  "evidence": "the virtual family renamed from n2m1 singles (thunk order probable, D290 (b) checks passed); R6 2026-11-28, symbols_named replaces row for the source rename",
+  "replaces": "?Unknown_58@UIManuClass@@UAEXXZ",
+  "kind": "function"
+ },
+ {
+  "address": "0x408D0F",
+  "symbol": "j_?Activate@UIManuClass@@UAEXXZ",
+  "evidence": "the virtual family renamed from n2m1 singles (thunk order probable, D290 (b) checks passed); R6 2026-11-28, symbols_named replaces row for the source rename",
+  "replaces": "j_?Unknown_58@UIManuClass@@UAEXXZ",
+  "kind": "thunk"
+ },
+ {
+  "address": "0x6466F0",
+  "symbol": "?Activate@StarbaseLightInterface@@UAEXXZ",
+  "evidence": "the virtual family renamed from n2m1 singles (thunk order probable, D290 (b) checks passed); R6 2026-11-28, symbols_named replaces row for the source rename",
+  "replaces": "?Unknown_58@StarbaseLightInterface@@UAEXXZ",
+  "kind": "function"
+ },
+ {
+  "address": "0x40957F",
+  "symbol": "j_?Activate@StarbaseLightInterface@@UAEXXZ",
+  "evidence": "the virtual family renamed from n2m1 singles (thunk order probable, D290 (b) checks passed); R6 2026-11-28, symbols_named replaces row for the source rename",
+  "replaces": "j_?Unknown_58@StarbaseLightInterface@@UAEXXZ",
+  "kind": "thunk"
+ },
+ {
+  "address": "0x54A200",
+  "symbol": "?Activate@AttributeSkillsInterface@@UAEXXZ",
+  "evidence": "the virtual family renamed from n2m1 singles (thunk order probable, D290 (b) checks passed); R6 2026-11-28, symbols_named replaces row for the source rename",
+  "replaces": "?Unknown_58@AttributeSkillsInterface@@UAEXXZ",
+  "kind": "function"
+ },
+ {
+  "address": "0x409E2B",
+  "symbol": "j_?Activate@AttributeSkillsInterface@@UAEXXZ",
+  "evidence": "the virtual family renamed from n2m1 singles (thunk order probable, D290 (b) checks passed); R6 2026-11-28, symbols_named replaces row for the source rename",
+  "replaces": "j_?Unknown_58@AttributeSkillsInterface@@UAEXXZ",
+  "kind": "thunk"
+ },
+ {
+  "address": "0x541010",
+  "symbol": "?Activate@InterfaceClass@@UAEXXZ",
+  "evidence": "the virtual family renamed from n2m1 singles (thunk order probable, D290 (b) checks passed); R6 2026-11-28, symbols_named replaces row for the source rename",
+  "replaces": "?Unknown_58@InterfaceClass@@UAEXXZ",
+  "kind": "function"
+ },
+ {
+  "address": "0x40B9FB",
+  "symbol": "j_?Activate@InterfaceClass@@UAEXXZ",
+  "evidence": "the virtual family renamed from n2m1 singles (thunk order probable, D290 (b) checks passed); R6 2026-11-28, symbols_named replaces row for the source rename",
+  "replaces": "j_?Unknown_58@InterfaceClass@@UAEXXZ",
+  "kind": "thunk"
+ },
+ {
+  "address": "0x5BB550",
+  "symbol": "?Activate@Unknown5BB320Class@@UAEXXZ",
+  "evidence": "the virtual family renamed from n2m1 singles (thunk order probable, D290 (b) checks passed); R6 2026-11-28, symbols_named replaces row for the source rename",
+  "replaces": "?Unknown_58@Unknown5BB320Class@@UAEXXZ",
+  "kind": "function"
+ },
+ {
+  "address": "0x40C252",
+  "symbol": "j_?Activate@Unknown5BB320Class@@UAEXXZ",
+  "evidence": "the virtual family renamed from n2m1 singles (thunk order probable, D290 (b) checks passed); R6 2026-11-28, symbols_named replaces row for the source rename",
+  "replaces": "j_?Unknown_58@Unknown5BB320Class@@UAEXXZ",
+  "kind": "thunk"
+ },
+ {
+  "address": "0x572DE0",
+  "symbol": "?Activate@ChatWindowSplitInterface@@UAEXXZ",
+  "evidence": "the virtual family renamed from n2m1 singles (thunk order probable, D290 (b) checks passed); R6 2026-11-28, symbols_named replaces row for the source rename",
+  "replaces": "?Unknown_58@ChatWindowSplitInterface@@UAEXXZ",
+  "kind": "function"
+ },
+ {
+  "address": "0x40C829",
+  "symbol": "j_?Activate@ChatWindowSplitInterface@@UAEXXZ",
+  "evidence": "the virtual family renamed from n2m1 singles (thunk order probable, D290 (b) checks passed); R6 2026-11-28, symbols_named replaces row for the source rename",
+  "replaces": "j_?Unknown_58@ChatWindowSplitInterface@@UAEXXZ",
+  "kind": "thunk"
+ },
+ {
+  "address": "0x6366A0",
+  "symbol": "?Activate@StarbaseInterface@@UAEXXZ",
+  "evidence": "the virtual family renamed from n2m1 singles (thunk order probable, D290 (b) checks passed); R6 2026-11-28, symbols_named replaces row for the source rename",
+  "replaces": "?Unknown_58@StarbaseInterface@@UAEXXZ",
+  "kind": "function"
+ },
+ {
+  "address": "0x40CEFF",
+  "symbol": "j_?Activate@StarbaseInterface@@UAEXXZ",
+  "evidence": "the virtual family renamed from n2m1 singles (thunk order probable, D290 (b) checks passed); R6 2026-11-28, symbols_named replaces row for the source rename",
+  "replaces": "j_?Unknown_58@StarbaseInterface@@UAEXXZ",
+  "kind": "thunk"
+ },
+ {
+  "address": "0x5DB4A0",
+  "symbol": "?Activate@PopupBrowserInterface@@UAEXXZ",
+  "evidence": "the virtual family renamed from n2m1 singles (thunk order probable, D290 (b) checks passed); R6 2026-11-28, symbols_named replaces row for the source rename",
+  "replaces": "?Unknown_58@PopupBrowserInterface@@UAEXXZ",
+  "kind": "function"
+ },
+ {
+  "address": "0x40D12F",
+  "symbol": "j_?Activate@PopupBrowserInterface@@UAEXXZ",
+  "evidence": "the virtual family renamed from n2m1 singles (thunk order probable, D290 (b) checks passed); R6 2026-11-28, symbols_named replaces row for the source rename",
+  "replaces": "j_?Unknown_58@PopupBrowserInterface@@UAEXXZ",
+  "kind": "thunk"
+ },
+ {
+  "address": "0x6583D0",
+  "symbol": "?Activate@VerbInterface@@UAEXXZ",
+  "evidence": "the virtual family renamed from n2m1 singles (thunk order probable, D290 (b) checks passed); R6 2026-11-28, symbols_named replaces row for the source rename",
+  "replaces": "?Unknown_58@VerbInterface@@UAEXXZ",
+  "kind": "function"
+ },
+ {
+  "address": "0x40DA8F",
+  "symbol": "j_?Activate@VerbInterface@@UAEXXZ",
+  "evidence": "the virtual family renamed from n2m1 singles (thunk order probable, D290 (b) checks passed); R6 2026-11-28, symbols_named replaces row for the source rename",
+  "replaces": "j_?Unknown_58@VerbInterface@@UAEXXZ",
+  "kind": "thunk"
+ },
+ {
+  "address": "0x560760",
+  "symbol": "?Activate@BioInterface@@UAEXXZ",
+  "evidence": "the virtual family renamed from n2m1 singles (thunk order probable, D290 (b) checks passed); R6 2026-11-28, symbols_named replaces row for the source rename",
+  "replaces": "?Unknown_58@BioInterface@@UAEXXZ",
+  "kind": "function"
+ },
+ {
+  "address": "0x40E1C4",
+  "symbol": "j_?Activate@BioInterface@@UAEXXZ",
+  "evidence": "the virtual family renamed from n2m1 singles (thunk order probable, D290 (b) checks passed); R6 2026-11-28, symbols_named replaces row for the source rename",
+  "replaces": "j_?Unknown_58@BioInterface@@UAEXXZ",
+  "kind": "thunk"
+ },
+ {
+  "address": "0x5E26F0",
+  "symbol": "?Activate@PlayerTradeInterface@@UAEXXZ",
+  "evidence": "the virtual family renamed from n2m1 singles (thunk order probable, D290 (b) checks passed); R6 2026-11-28, symbols_named replaces row for the source rename",
+  "replaces": "?Unknown_58@PlayerTradeInterface@@UAEXXZ",
+  "kind": "function"
+ },
+ {
+  "address": "0x4100FF",
+  "symbol": "j_?Activate@PlayerTradeInterface@@UAEXXZ",
+  "evidence": "the virtual family renamed from n2m1 singles (thunk order probable, D290 (b) checks passed); R6 2026-11-28, symbols_named replaces row for the source rename",
+  "replaces": "j_?Unknown_58@PlayerTradeInterface@@UAEXXZ",
+  "kind": "thunk"
+ },
+ {
+  "address": "0x5701C0",
+  "symbol": "?Activate@ChatWindowInterface@@UAEXXZ",
+  "evidence": "the virtual family renamed from n2m1 singles (thunk order probable, D290 (b) checks passed); R6 2026-11-28, symbols_named replaces row for the source rename",
+  "replaces": "?Unknown_58@ChatWindowInterface@@UAEXXZ",
+  "kind": "function"
+ },
+ {
+  "address": "0x411F86",
+  "symbol": "j_?Activate@ChatWindowInterface@@UAEXXZ",
+  "evidence": "the virtual family renamed from n2m1 singles (thunk order probable, D290 (b) checks passed); R6 2026-11-28, symbols_named replaces row for the source rename",
+  "replaces": "j_?Unknown_58@ChatWindowInterface@@UAEXXZ",
+  "kind": "thunk"
+ },
+ {
+  "address": "0x53AC00",
+  "symbol": "?Activate@BackInterfaceClass@@UAEXXZ",
+  "evidence": "the virtual family renamed from n2m1 singles (thunk order probable, D290 (b) checks passed); R6 2026-11-28, symbols_named replaces row for the source rename",
+  "replaces": "?Unknown_58@BackInterfaceClass@@UAEXXZ",
+  "kind": "function"
+ },
+ {
+  "address": "0x4149ED",
+  "symbol": "j_?Activate@BackInterfaceClass@@UAEXXZ",
+  "evidence": "the virtual family renamed from n2m1 singles (thunk order probable, D290 (b) checks passed); R6 2026-11-28, symbols_named replaces row for the source rename",
+  "replaces": "j_?Unknown_58@BackInterfaceClass@@UAEXXZ",
+  "kind": "thunk"
+ },
+ {
+  "address": "0x5D9410",
+  "symbol": "?Activate@PlayerOptionsInterface@@UAEXXZ",
+  "evidence": "the virtual family renamed from n2m1 singles (thunk order probable, D290 (b) checks passed); R6 2026-11-28, symbols_named replaces row for the source rename",
+  "replaces": "?Unknown_58@PlayerOptionsInterface@@UAEXXZ",
+  "kind": "function"
+ },
+ {
+  "address": "0x414B32",
+  "symbol": "j_?Activate@PlayerOptionsInterface@@UAEXXZ",
+  "evidence": "the virtual family renamed from n2m1 singles (thunk order probable, D290 (b) checks passed); R6 2026-11-28, symbols_named replaces row for the source rename",
+  "replaces": "j_?Unknown_58@PlayerOptionsInterface@@UAEXXZ",
+  "kind": "thunk"
+ },
+ {
+  "address": "0x415393",
+  "symbol": "j_?Activate@ScannerInterface@@UAEXXZ",
+  "evidence": "the virtual family renamed from n2m1 singles (thunk order probable, D290 (b) checks passed); R6 2026-11-28, symbols_named replaces row for the source rename",
+  "replaces": "j_?Unknown_58@ScannerInterface@@UAEXXZ",
+  "kind": "thunk"
+ },
+ {
+  "address": "0x560B30",
+  "symbol": "?Activate@BuffInterface@@UAEXXZ",
+  "evidence": "the virtual family renamed from n2m1 singles (thunk order probable, D290 (b) checks passed); R6 2026-11-28, symbols_named replaces row for the source rename",
+  "replaces": "?Unknown_58@BuffInterface@@UAEXXZ",
+  "kind": "function"
+ },
+ {
+  "address": "0x41591A",
+  "symbol": "j_?Activate@BuffInterface@@UAEXXZ",
+  "evidence": "the virtual family renamed from n2m1 singles (thunk order probable, D290 (b) checks passed); R6 2026-11-28, symbols_named replaces row for the source rename",
+  "replaces": "j_?Unknown_58@BuffInterface@@UAEXXZ",
+  "kind": "thunk"
+ },
+ {
+  "address": "0x694AD0",
+  "symbol": "?Activate@PDAInterface@@UAEXXZ",
+  "evidence": "the virtual family renamed from n2m1 singles (thunk order probable, D290 (b) checks passed); R6 2026-11-28, symbols_named replaces row for the source rename",
+  "replaces": "?Unknown_58@PDAInterface@@UAEXXZ",
+  "kind": "function"
+ },
+ {
+  "address": "0x415C03",
+  "symbol": "j_?Activate@PDAInterface@@UAEXXZ",
+  "evidence": "the virtual family renamed from n2m1 singles (thunk order probable, D290 (b) checks passed); R6 2026-11-28, symbols_named replaces row for the source rename",
+  "replaces": "j_?Unknown_58@PDAInterface@@UAEXXZ",
+  "kind": "thunk"
+ },
+ {
+  "address": "0x5C4BB0",
+  "symbol": "?Activate@MissionInterface@@UAEXXZ",
+  "evidence": "the virtual family renamed from n2m1 singles (thunk order probable, D290 (b) checks passed); R6 2026-11-28, symbols_named replaces row for the source rename",
+  "replaces": "?Unknown_58@MissionInterface@@UAEXXZ",
+  "kind": "function"
+ },
+ {
+  "address": "0x415DF2",
+  "symbol": "j_?Activate@MissionInterface@@UAEXXZ",
+  "evidence": "the virtual family renamed from n2m1 singles (thunk order probable, D290 (b) checks passed); R6 2026-11-28, symbols_named replaces row for the source rename",
+  "replaces": "j_?Unknown_58@MissionInterface@@UAEXXZ",
+  "kind": "thunk"
+ },
+ {
+  "address": "0x5BC510",
+  "symbol": "?Activate@MFDInterface@@UAEXXZ",
+  "evidence": "the virtual family renamed from n2m1 singles (thunk order probable, D290 (b) checks passed); R6 2026-11-28, symbols_named replaces row for the source rename",
+  "replaces": "?Unknown_58@MFDInterface@@UAEXXZ",
+  "kind": "function"
+ },
+ {
+  "address": "0x4164A5",
+  "symbol": "j_?Activate@MFDInterface@@UAEXXZ",
+  "evidence": "the virtual family renamed from n2m1 singles (thunk order probable, D290 (b) checks passed); R6 2026-11-28, symbols_named replaces row for the source rename",
+  "replaces": "j_?Unknown_58@MFDInterface@@UAEXXZ",
+  "kind": "thunk"
+ },
+ {
+  "address": "0x573CE0",
+  "symbol": "?Activate@CharacterInfoInterface@@UAEXXZ",
+  "evidence": "the virtual family renamed from n2m1 singles (thunk order probable, D290 (b) checks passed); R6 2026-11-28, symbols_named replaces row for the source rename",
+  "replaces": "?Unknown_58@CharacterInfoInterface@@UAEXXZ",
+  "kind": "function"
+ },
+ {
+  "address": "0x418165",
+  "symbol": "j_?Activate@CharacterInfoInterface@@UAEXXZ",
+  "evidence": "the virtual family renamed from n2m1 singles (thunk order probable, D290 (b) checks passed); R6 2026-11-28, symbols_named replaces row for the source rename",
+  "replaces": "j_?Unknown_58@CharacterInfoInterface@@UAEXXZ",
+  "kind": "thunk"
+ },
+ {
+  "address": "0x64CC90",
+  "symbol": "?Process_Packet@TalkTreeInterface@@UAEXPAVTalkTreePacketClass@@@Z",
+  "evidence": "the virtual family renamed from n2m1 singles (thunk order probable, D290 (b) checks passed); R6 2026-11-28, symbols_named replaces row for the source rename",
+  "replaces": "?Unknown_90@TalkTreeInterface@@UAEXPAVTalkTreePacketClass@@@Z",
+  "kind": "function"
+ },
+ {
+  "address": "0x4043C7",
+  "symbol": "j_?Process_Packet@TalkTreeInterface@@UAEXPAVTalkTreePacketClass@@@Z",
+  "evidence": "the virtual family renamed from n2m1 singles (thunk order probable, D290 (b) checks passed); R6 2026-11-28, symbols_named replaces row for the source rename",
+  "replaces": "j_?Unknown_90@TalkTreeInterface@@UAEXPAVTalkTreePacketClass@@@Z",
+  "kind": "thunk"
+ },
+ {
+  "address": "0x64F520",
+  "symbol": "?Process_Packet@SpaceTalkTreeInterface@@UAEXPAVTalkTreePacketClass@@@Z",
+  "evidence": "the virtual family renamed from n2m1 singles (thunk order probable, D290 (b) checks passed); R6 2026-11-28, symbols_named replaces row for the source rename",
+  "replaces": "?Unknown_90@SpaceTalkTreeInterface@@UAEXPAVTalkTreePacketClass@@@Z",
+  "kind": "function"
+ },
+ {
+  "address": "0x407360",
+  "symbol": "j_?Process_Packet@SpaceTalkTreeInterface@@UAEXPAVTalkTreePacketClass@@@Z",
+  "evidence": "the virtual family renamed from n2m1 singles (thunk order probable, D290 (b) checks passed); R6 2026-11-28, symbols_named replaces row for the source rename",
+  "replaces": "j_?Unknown_90@SpaceTalkTreeInterface@@UAEXPAVTalkTreePacketClass@@@Z",
+  "kind": "thunk"
+ },
+ {
+  "address": "0x4A5170",
+  "symbol": "?Initialize@DeltaContainer@@UAEXXZ",
+  "evidence": "the virtual family renamed from n2m1 singles (thunk order probable, D290 (b) checks passed); R6 2026-11-28, symbols_named replaces row for the source rename",
+  "replaces": "?Unknown_48@DeltaContainer@@UAEXXZ",
+  "kind": "function"
+ },
+ {
+  "address": "0x4082D3",
+  "symbol": "j_?Initialize@DeltaContainer@@UAEXXZ",
+  "evidence": "the virtual family renamed from n2m1 singles (thunk order probable, D290 (b) checks passed); R6 2026-11-28, symbols_named replaces row for the source rename",
+  "replaces": "j_?Unknown_48@DeltaContainer@@UAEXXZ",
+  "kind": "thunk"
+ },
+ {
+  "address": "0x4A40B0",
+  "symbol": "?Initialize@UnknownSendRootClass@@UAEXXZ",
+  "evidence": "the virtual family renamed from n2m1 singles (thunk order probable, D290 (b) checks passed); R6 2026-11-28, symbols_named replaces row for the source rename",
+  "replaces": "?Unknown_48@UnknownSendRootClass@@UAEXXZ",
+  "kind": "function"
+ },
+ {
+  "address": "0x40FA60",
+  "symbol": "j_?Initialize@UnknownSendRootClass@@UAEXXZ",
+  "evidence": "the virtual family renamed from n2m1 singles (thunk order probable, D290 (b) checks passed); R6 2026-11-28, symbols_named replaces row for the source rename",
+  "replaces": "j_?Unknown_48@UnknownSendRootClass@@UAEXXZ",
+  "kind": "thunk"
+ },
+ {
+  "address": "0x658C90",
+  "symbol": "?Set_Client_Object@VerbInterface@@UAEXPAVClientObjectClass@@@Z",
+  "evidence": "the virtual family renamed from n2m1 singles (thunk order probable, D290 (b) checks passed); R6 2026-11-28, symbols_named replaces row for the source rename",
+  "replaces": "?Unknown_88@VerbInterface@@UAEXPAVClientObjectClass@@@Z",
+  "kind": "function"
+ },
+ {
+  "address": "0x402667",
+  "symbol": "j_?Set_Client_Object@VerbInterface@@UAEXPAVClientObjectClass@@@Z",
+  "evidence": "the virtual family renamed from n2m1 singles (thunk order probable, D290 (b) checks passed); R6 2026-11-28, symbols_named replaces row for the source rename",
+  "replaces": "j_?Unknown_88@VerbInterface@@UAEXPAVClientObjectClass@@@Z",
+  "kind": "thunk"
+ },
+ {
+  "address": "0x67E4C0",
+  "symbol": "?Handle_Chat_Command@ChatWindowClass@@UAE_NPBD@Z",
+  "evidence": "the virtual family renamed from n2m1 singles (thunk order probable, D290 (b) checks passed); R6 2026-11-28, symbols_named replaces row for the source rename",
+  "replaces": "?Unknown_14@ChatWindowClass@@UAE_NPBD@Z",
+  "kind": "function"
+ },
+ {
+  "address": "0x409F6B",
+  "symbol": "j_?Handle_Chat_Command@ChatWindowClass@@UAE_NPBD@Z",
+  "evidence": "the virtual family renamed from n2m1 singles (thunk order probable, D290 (b) checks passed); R6 2026-11-28, symbols_named replaces row for the source rename",
+  "replaces": "j_?Unknown_14@ChatWindowClass@@UAE_NPBD@Z",
+  "kind": "thunk"
+ },
+ {
+  "address": "0x6828D0",
+  "symbol": "?Handle_Chat_Command@ChatWindowHistory@@UAE_NPBD@Z",
+  "evidence": "the virtual family renamed from n2m1 singles (thunk order probable, D290 (b) checks passed); R6 2026-11-28, symbols_named replaces row for the source rename",
+  "replaces": "?Unknown_14@ChatWindowHistory@@UAE_NPBD@Z",
+  "kind": "function"
+ },
+ {
+  "address": "0x414A1F",
+  "symbol": "j_?Handle_Chat_Command@ChatWindowHistory@@UAE_NPBD@Z",
+  "evidence": "the virtual family renamed from n2m1 singles (thunk order probable, D290 (b) checks passed); R6 2026-11-28, symbols_named replaces row for the source rename",
+  "replaces": "j_?Unknown_14@ChatWindowHistory@@UAE_NPBD@Z",
+  "kind": "thunk"
+ },
+ {
+  "address": "0x70DCD0",
+  "symbol": "?Get_Radius@ClientProximityObjectClass@@UAEMXZ",
+  "evidence": "the virtual family renamed from n2m1 singles (thunk order probable, D290 (b) checks passed); R6 2026-11-28, symbols_named replaces row for the source rename",
+  "replaces": "?Unknown_30@ClientProximityObjectClass@@UAEMXZ",
+  "kind": "function"
+ },
+ {
+  "address": "0x40A853",
+  "symbol": "j_?Get_Radius@ClientProximityObjectClass@@UAEMXZ",
+  "evidence": "the virtual family renamed from n2m1 singles (thunk order probable, D290 (b) checks passed); R6 2026-11-28, symbols_named replaces row for the source rename",
+  "replaces": "j_?Unknown_30@ClientProximityObjectClass@@UAEMXZ",
+  "kind": "thunk"
+ },
+ {
+  "address": "0x6F2CC0",
+  "symbol": "?Get_Radius@ClientObjectClass@@UAEMXZ",
+  "evidence": "the virtual family renamed from n2m1 singles (thunk order probable, D290 (b) checks passed); R6 2026-11-28, symbols_named replaces row for the source rename",
+  "replaces": "?Unknown_30@ClientObjectClass@@UAEMXZ",
+  "kind": "function"
+ },
+ {
+  "address": "0x412DA5",
+  "symbol": "j_?Get_Radius@ClientObjectClass@@UAEMXZ",
+  "evidence": "the virtual family renamed from n2m1 singles (thunk order probable, D290 (b) checks passed); R6 2026-11-28, symbols_named replaces row for the source rename",
+  "replaces": "j_?Unknown_30@ClientObjectClass@@UAEMXZ",
+  "kind": "thunk"
+ },
+ {
+  "address": "0x6602C0",
+  "symbol": "?Delete@GadgetClass@@UAEXXZ",
+  "evidence": "the virtual family renamed from n2m1 singles (thunk order probable, D290 (b) checks passed); R6 2026-11-28, symbols_named replaces row for the source rename",
+  "replaces": "?Unknown_70@GadgetClass@@UAEXXZ",
+  "kind": "function"
+ },
+ {
+  "address": "0x40D805",
+  "symbol": "j_?Delete@GadgetClass@@UAEXXZ",
+  "evidence": "the virtual family renamed from n2m1 singles (thunk order probable, D290 (b) checks passed); R6 2026-11-28, symbols_named replaces row for the source rename",
+  "replaces": "j_?Unknown_70@GadgetClass@@UAEXXZ",
+  "kind": "thunk"
+ },
+ {
+  "address": "0x660E40",
+  "symbol": "?Get_Bounding_Box@RectangleGadgetClass@@UBEXAAVAABoxClass@@@Z",
+  "evidence": "the virtual family renamed from n2m1 singles (thunk order probable, D290 (b) checks passed); R6 2026-11-28, symbols_named replaces row for the source rename",
+  "replaces": "?Unknown_64@RectangleGadgetClass@@UAEXAAVAABoxClass@@@Z",
+  "kind": "function"
+ },
+ {
+  "address": "0x409CDC",
+  "symbol": "j_?Get_Bounding_Box@RectangleGadgetClass@@UBEXAAVAABoxClass@@@Z",
+  "evidence": "the virtual family renamed from n2m1 singles (thunk order probable, D290 (b) checks passed); R6 2026-11-28, symbols_named replaces row for the source rename",
+  "replaces": "j_?Unknown_64@RectangleGadgetClass@@UAEXAAVAABoxClass@@@Z",
+  "kind": "thunk"
+ },
+ {
+  "address": "0x6AB080",
+  "symbol": "?Get_Bounding_Box@UnknownTextGadgetClass@@UBEXAAVAABoxClass@@@Z",
+  "evidence": "the virtual family renamed from n2m1 singles (thunk order probable, D290 (b) checks passed); R6 2026-11-28, symbols_named replaces row for the source rename",
+  "replaces": "?Unknown_64@UnknownTextGadgetClass@@UAEXAAVAABoxClass@@@Z",
+  "kind": "function"
+ },
+ {
+  "address": "0x40BC58",
+  "symbol": "j_?Get_Bounding_Box@UnknownTextGadgetClass@@UBEXAAVAABoxClass@@@Z",
+  "evidence": "the virtual family renamed from n2m1 singles (thunk order probable, D290 (b) checks passed); R6 2026-11-28, symbols_named replaces row for the source rename",
+  "replaces": "j_?Unknown_64@UnknownTextGadgetClass@@UAEXAAVAABoxClass@@@Z",
+  "kind": "thunk"
+ },
+ {
+  "address": "0x66C7D0",
+  "symbol": "?Get_Bounding_Box@RenderObjGadgetClass@@UBEXAAVAABoxClass@@@Z",
+  "evidence": "the virtual family renamed from n2m1 singles (thunk order probable, D290 (b) checks passed); R6 2026-11-28, symbols_named replaces row for the source rename",
+  "replaces": "?Unknown_64@RenderObjGadgetClass@@UAEXAAVAABoxClass@@@Z",
+  "kind": "function"
+ },
+ {
+  "address": "0x418179",
+  "symbol": "j_?Get_Bounding_Box@RenderObjGadgetClass@@UBEXAAVAABoxClass@@@Z",
+  "evidence": "the virtual family renamed from n2m1 singles (thunk order probable, D290 (b) checks passed); R6 2026-11-28, symbols_named replaces row for the source rename",
+  "replaces": "j_?Unknown_64@RenderObjGadgetClass@@UAEXAAVAABoxClass@@@Z",
+  "kind": "thunk"
+ },
+ {
+  "address": "0x6602F0",
+  "symbol": "?Get_Bounding_Box@GadgetClass@@UBEXAAVAABoxClass@@@Z",
+  "evidence": "the virtual family renamed from n2m1 singles (thunk order probable, D290 (b) checks passed); R6 2026-11-28, symbols_named replaces row for the source rename",
+  "replaces": "?Unknown_64@GadgetClass@@UAEXAAVAABoxClass@@@Z",
+  "kind": "function"
+ },
+ {
+  "address": "0x41923B",
+  "symbol": "j_?Get_Bounding_Box@GadgetClass@@UBEXAAVAABoxClass@@@Z",
+  "evidence": "the virtual family renamed from n2m1 singles (thunk order probable, D290 (b) checks passed); R6 2026-11-28, symbols_named replaces row for the source rename",
+  "replaces": "j_?Unknown_64@GadgetClass@@UAEXAAVAABoxClass@@@Z",
+  "kind": "thunk"
+ },
+ {
+  "address": "0x695110",
+  "symbol": "?Set_Control_Keys@PDAInterface@@UAEXPAVControlKeysManager@@@Z",
+  "evidence": "the virtual family renamed from n2m1 singles (thunk order probable, D290 (b) checks passed); R6 2026-11-28, symbols_named replaces row for the source rename",
+  "replaces": "?Unknown_74@PDAInterface@@UAEXPAVControlKeysManager@@@Z",
+  "kind": "function"
+ },
+ {
+  "address": "0x40477D",
+  "symbol": "j_?Set_Control_Keys@PDAInterface@@UAEXPAVControlKeysManager@@@Z",
+  "evidence": "the virtual family renamed from n2m1 singles (thunk order probable, D290 (b) checks passed); R6 2026-11-28, symbols_named replaces row for the source rename",
+  "replaces": "j_?Unknown_74@PDAInterface@@UAEXPAVControlKeysManager@@@Z",
+  "kind": "thunk"
+ },
+ {
+  "address": "0x5708F0",
+  "symbol": "?Set_Control_Keys@ChatWindowInterface@@UAEXPAVControlKeysManager@@@Z",
+  "evidence": "the virtual family renamed from n2m1 singles (thunk order probable, D290 (b) checks passed); R6 2026-11-28, symbols_named replaces row for the source rename",
+  "replaces": "?Unknown_74@ChatWindowInterface@@UAEXPAVControlKeysManager@@@Z",
+  "kind": "function"
+ },
+ {
+  "address": "0x405862",
+  "symbol": "j_?Set_Control_Keys@ChatWindowInterface@@UAEXPAVControlKeysManager@@@Z",
+  "evidence": "the virtual family renamed from n2m1 singles (thunk order probable, D290 (b) checks passed); R6 2026-11-28, symbols_named replaces row for the source rename",
+  "replaces": "j_?Unknown_74@ChatWindowInterface@@UAEXPAVControlKeysManager@@@Z",
+  "kind": "thunk"
+ },
+ {
+  "address": "0x598720",
+  "symbol": "?Set_Control_Keys@GroupInterface@@UAEXPAVControlKeysManager@@@Z",
+  "evidence": "the virtual family renamed from n2m1 singles (thunk order probable, D290 (b) checks passed); R6 2026-11-28, symbols_named replaces row for the source rename",
+  "replaces": "?Unknown_74@GroupInterface@@UAEXPAVControlKeysManager@@@Z",
+  "kind": "function"
+ },
+ {
+  "address": "0x40816B",
+  "symbol": "j_?Set_Control_Keys@GroupInterface@@UAEXPAVControlKeysManager@@@Z",
+  "evidence": "the virtual family renamed from n2m1 singles (thunk order probable, D290 (b) checks passed); R6 2026-11-28, symbols_named replaces row for the source rename",
+  "replaces": "j_?Unknown_74@GroupInterface@@UAEXPAVControlKeysManager@@@Z",
+  "kind": "thunk"
+ },
+ {
+  "address": "0x637A90",
+  "symbol": "?Set_Control_Keys@StarbaseInterface@@UAEXPAVControlKeysManager@@@Z",
+  "evidence": "the virtual family renamed from n2m1 singles (thunk order probable, D290 (b) checks passed); R6 2026-11-28, symbols_named replaces row for the source rename",
+  "replaces": "?Unknown_74@StarbaseInterface@@UAEXPAVControlKeysManager@@@Z",
+  "kind": "function"
+ },
+ {
+  "address": "0x40A2A4",
+  "symbol": "j_?Set_Control_Keys@StarbaseInterface@@UAEXPAVControlKeysManager@@@Z",
+  "evidence": "the virtual family renamed from n2m1 singles (thunk order probable, D290 (b) checks passed); R6 2026-11-28, symbols_named replaces row for the source rename",
+  "replaces": "j_?Unknown_74@StarbaseInterface@@UAEXPAVControlKeysManager@@@Z",
+  "kind": "thunk"
+ },
+ {
+  "address": "0x57FCC0",
+  "symbol": "?Set_Control_Keys@CockpitInterface@@UAEXPAVControlKeysManager@@@Z",
+  "evidence": "the virtual family renamed from n2m1 singles (thunk order probable, D290 (b) checks passed); R6 2026-11-28, symbols_named replaces row for the source rename",
+  "replaces": "?Unknown_74@CockpitInterface@@UAEXPAVControlKeysManager@@@Z",
+  "kind": "function"
+ },
+ {
+  "address": "0x40B0F5",
+  "symbol": "j_?Set_Control_Keys@CockpitInterface@@UAEXPAVControlKeysManager@@@Z",
+  "evidence": "the virtual family renamed from n2m1 singles (thunk order probable, D290 (b) checks passed); R6 2026-11-28, symbols_named replaces row for the source rename",
+  "replaces": "j_?Unknown_74@CockpitInterface@@UAEXPAVControlKeysManager@@@Z",
+  "kind": "thunk"
+ },
+ {
+  "address": "0x56BD80",
+  "symbol": "?Set_Control_Keys@ChatPanelInterface@@UAEXPAVControlKeysManager@@@Z",
+  "evidence": "the virtual family renamed from n2m1 singles (thunk order probable, D290 (b) checks passed); R6 2026-11-28, symbols_named replaces row for the source rename",
+  "replaces": "?Unknown_74@ChatPanelInterface@@UAEXPAVControlKeysManager@@@Z",
+  "kind": "function"
+ },
+ {
+  "address": "0x40CA7C",
+  "symbol": "j_?Set_Control_Keys@ChatPanelInterface@@UAEXPAVControlKeysManager@@@Z",
+  "evidence": "the virtual family renamed from n2m1 singles (thunk order probable, D290 (b) checks passed); R6 2026-11-28, symbols_named replaces row for the source rename",
+  "replaces": "j_?Unknown_74@ChatPanelInterface@@UAEXPAVControlKeysManager@@@Z",
+  "kind": "thunk"
+ },
+ {
+  "address": "0x5A6780",
+  "symbol": "?Set_Control_Keys@LineDisplayInterface@@UAEXPAVControlKeysManager@@@Z",
+  "evidence": "the virtual family renamed from n2m1 singles (thunk order probable, D290 (b) checks passed); R6 2026-11-28, symbols_named replaces row for the source rename",
+  "replaces": "?Unknown_74@LineDisplayInterface@@UAEXPAVControlKeysManager@@@Z",
+  "kind": "function"
+ },
+ {
+  "address": "0x4100AA",
+  "symbol": "j_?Set_Control_Keys@LineDisplayInterface@@UAEXPAVControlKeysManager@@@Z",
+  "evidence": "the virtual family renamed from n2m1 singles (thunk order probable, D290 (b) checks passed); R6 2026-11-28, symbols_named replaces row for the source rename",
+  "replaces": "j_?Unknown_74@LineDisplayInterface@@UAEXPAVControlKeysManager@@@Z",
+  "kind": "thunk"
+ },
+ {
+  "address": "0x515730",
+  "symbol": "?Set_Control_Keys@InterfaceClass@@UAEXPAVControlKeysManager@@@Z",
+  "evidence": "the virtual family renamed from n2m1 singles (thunk order probable, D290 (b) checks passed); R6 2026-11-28, symbols_named replaces row for the source rename",
+  "replaces": "?Unknown_74@InterfaceClass@@UAEXPAVControlKeysManager@@@Z",
+  "kind": "function"
+ },
+ {
+  "address": "0x4126CF",
+  "symbol": "j_?Set_Control_Keys@InterfaceClass@@UAEXPAVControlKeysManager@@@Z",
+  "evidence": "the virtual family renamed from n2m1 singles (thunk order probable, D290 (b) checks passed); R6 2026-11-28, symbols_named replaces row for the source rename",
+  "replaces": "j_?Unknown_74@InterfaceClass@@UAEXPAVControlKeysManager@@@Z",
+  "kind": "thunk"
+ },
+ {
+  "address": "0x6107C0",
+  "symbol": "?Set_Control_Keys@ShortcutInterface@@UAEXPAVControlKeysManager@@@Z",
+  "evidence": "the virtual family renamed from n2m1 singles (thunk order probable, D290 (b) checks passed); R6 2026-11-28, symbols_named replaces row for the source rename",
+  "replaces": "?Unknown_74@ShortcutInterface@@UAEXPAVControlKeysManager@@@Z",
+  "kind": "function"
+ },
+ {
+  "address": "0x415749",
+  "symbol": "j_?Set_Control_Keys@ShortcutInterface@@UAEXPAVControlKeysManager@@@Z",
+  "evidence": "the virtual family renamed from n2m1 singles (thunk order probable, D290 (b) checks passed); R6 2026-11-28, symbols_named replaces row for the source rename",
+  "replaces": "j_?Unknown_74@ShortcutInterface@@UAEXPAVControlKeysManager@@@Z",
+  "kind": "thunk"
+ },
+ {
+  "address": "0x7C7EA0",
+  "symbol": "?Set_Control_Keys@StarmapInterface@@UAEXPAVControlKeysManager@@@Z",
+  "evidence": "the virtual family renamed from n2m1 singles (thunk order probable, D290 (b) checks passed); R6 2026-11-28, symbols_named replaces row for the source rename",
+  "replaces": "?Unknown_74@StarmapInterface@@UAEXPAVControlKeysManager@@@Z",
+  "kind": "function"
+ },
+ {
+  "address": "0x418D63",
+  "symbol": "j_?Set_Control_Keys@StarmapInterface@@UAEXPAVControlKeysManager@@@Z",
+  "evidence": "the virtual family renamed from n2m1 singles (thunk order probable, D290 (b) checks passed); R6 2026-11-28, symbols_named replaces row for the source rename",
+  "replaces": "j_?Unknown_74@StarmapInterface@@UAEXPAVControlKeysManager@@@Z",
+  "kind": "thunk"
+ },
+ {
+  "address": "0x573DC0",
+  "symbol": "?Process_Input@CharacterInfoInterface@@UAE_NH@Z",
+  "evidence": "the virtual family renamed from n2m1 singles (thunk order probable, D290 (b) checks passed); R6 2026-11-28, symbols_named replaces row for the source rename",
+  "replaces": "?Unknown_68@CharacterInfoInterface@@UAE_NH@Z",
+  "kind": "function"
+ },
+ {
+  "address": "0x401C0D",
+  "symbol": "j_?Process_Input@CharacterInfoInterface@@UAE_NH@Z",
+  "evidence": "the virtual family renamed from n2m1 singles (thunk order probable, D290 (b) checks passed); R6 2026-11-28, symbols_named replaces row for the source rename",
+  "replaces": "j_?Unknown_68@CharacterInfoInterface@@UAE_NH@Z",
+  "kind": "thunk"
+ },
+ {
+  "address": "0x5806E0",
+  "symbol": "?Process_Input@CockpitInterface@@UAE_NH@Z",
+  "evidence": "the virtual family renamed from n2m1 singles (thunk order probable, D290 (b) checks passed); R6 2026-11-28, symbols_named replaces row for the source rename",
+  "replaces": "?Unknown_68@CockpitInterface@@UAE_NH@Z",
+  "kind": "function"
+ },
+ {
+  "address": "0x4025B3",
+  "symbol": "j_?Process_Input@CockpitInterface@@UAE_NH@Z",
+  "evidence": "the virtual family renamed from n2m1 singles (thunk order probable, D290 (b) checks passed); R6 2026-11-28, symbols_named replaces row for the source rename",
+  "replaces": "j_?Unknown_68@CockpitInterface@@UAE_NH@Z",
+  "kind": "thunk"
+ },
+ {
+  "address": "0x402D65",
+  "symbol": "j_?Process_Input@ScannerInterface@@UAE_NH@Z",
+  "evidence": "the virtual family renamed from n2m1 singles (thunk order probable, D290 (b) checks passed); R6 2026-11-28, symbols_named replaces row for the source rename",
+  "replaces": "j_?Unknown_68@ScannerInterface@@UAE_NH@Z",
+  "kind": "thunk"
+ },
+ {
+  "address": "0x55D060",
+  "symbol": "?Process_Input@AvatarSelectionInterface@@UAE_NH@Z",
+  "evidence": "the virtual family renamed from n2m1 singles (thunk order probable, D290 (b) checks passed); R6 2026-11-28, symbols_named replaces row for the source rename",
+  "replaces": "?Unknown_68@AvatarSelectionInterface@@UAE_NH@Z",
+  "kind": "function"
+ },
+ {
+  "address": "0x403A67",
+  "symbol": "j_?Process_Input@AvatarSelectionInterface@@UAE_NH@Z",
+  "evidence": "the virtual family renamed from n2m1 singles (thunk order probable, D290 (b) checks passed); R6 2026-11-28, symbols_named replaces row for the source rename",
+  "replaces": "j_?Unknown_68@AvatarSelectionInterface@@UAE_NH@Z",
+  "kind": "thunk"
+ },
+ {
+  "address": "0x58DB30",
+  "symbol": "?Process_Input@FactionInterface@@UAE_NH@Z",
+  "evidence": "the virtual family renamed from n2m1 singles (thunk order probable, D290 (b) checks passed); R6 2026-11-28, symbols_named replaces row for the source rename",
+  "replaces": "?Unknown_68@FactionInterface@@UAE_NH@Z",
+  "kind": "function"
+ },
+ {
+  "address": "0x403B84",
+  "symbol": "j_?Process_Input@FactionInterface@@UAE_NH@Z",
+  "evidence": "the virtual family renamed from n2m1 singles (thunk order probable, D290 (b) checks passed); R6 2026-11-28, symbols_named replaces row for the source rename",
+  "replaces": "j_?Unknown_68@FactionInterface@@UAE_NH@Z",
+  "kind": "thunk"
+ },
+ {
+  "address": "0x619470",
+  "symbol": "?Process_Input@StarbaseShipCustomizeInterface@@UAE_NH@Z",
+  "evidence": "the virtual family renamed from n2m1 singles (thunk order probable, D290 (b) checks passed); R6 2026-11-28, symbols_named replaces row for the source rename",
+  "replaces": "?Unknown_68@StarbaseShipCustomizeInterface@@UAE_NH@Z",
+  "kind": "function"
+ },
+ {
+  "address": "0x403E3B",
+  "symbol": "j_?Process_Input@StarbaseShipCustomizeInterface@@UAE_NH@Z",
+  "evidence": "the virtual family renamed from n2m1 singles (thunk order probable, D290 (b) checks passed); R6 2026-11-28, symbols_named replaces row for the source rename",
+  "replaces": "j_?Unknown_68@StarbaseShipCustomizeInterface@@UAE_NH@Z",
+  "kind": "thunk"
+ },
+ {
+  "address": "0x693E70",
+  "symbol": "?Process_Input@PDAInterface@@UAE_NH@Z",
+  "evidence": "the virtual family renamed from n2m1 singles (thunk order probable, D290 (b) checks passed); R6 2026-11-28, symbols_named replaces row for the source rename",
+  "replaces": "?Unknown_68@PDAInterface@@UAE_NH@Z",
+  "kind": "function"
+ },
+ {
+  "address": "0x404D18",
+  "symbol": "j_?Process_Input@PDAInterface@@UAE_NH@Z",
+  "evidence": "the virtual family renamed from n2m1 singles (thunk order probable, D290 (b) checks passed); R6 2026-11-28, symbols_named replaces row for the source rename",
+  "replaces": "j_?Unknown_68@PDAInterface@@UAE_NH@Z",
+  "kind": "thunk"
+ },
+ {
+  "address": "0x64D400",
+  "symbol": "?Process_Input@TalkTreeInterface@@UAE_NH@Z",
+  "evidence": "the virtual family renamed from n2m1 singles (thunk order probable, D290 (b) checks passed); R6 2026-11-28, symbols_named replaces row for the source rename",
+  "replaces": "?Unknown_68@TalkTreeInterface@@UAE_NH@Z",
+  "kind": "function"
+ },
+ {
+  "address": "0x40553D",
+  "symbol": "j_?Process_Input@TalkTreeInterface@@UAE_NH@Z",
+  "evidence": "the virtual family renamed from n2m1 singles (thunk order probable, D290 (b) checks passed); R6 2026-11-28, symbols_named replaces row for the source rename",
+  "replaces": "j_?Unknown_68@TalkTreeInterface@@UAE_NH@Z",
+  "kind": "thunk"
+ },
+ {
+  "address": "0x5DBD00",
+  "symbol": "?Process_Input@Unknown5DB670InterfaceClass@@UAE_NH@Z",
+  "evidence": "the virtual family renamed from n2m1 singles (thunk order probable, D290 (b) checks passed); R6 2026-11-28, symbols_named replaces row for the source rename",
+  "replaces": "?Unknown_68@Unknown5DB670InterfaceClass@@UAE_NH@Z",
+  "kind": "function"
+ },
+ {
+  "address": "0x4056F0",
+  "symbol": "j_?Process_Input@Unknown5DB670InterfaceClass@@UAE_NH@Z",
+  "evidence": "the virtual family renamed from n2m1 singles (thunk order probable, D290 (b) checks passed); R6 2026-11-28, symbols_named replaces row for the source rename",
+  "replaces": "j_?Unknown_68@Unknown5DB670InterfaceClass@@UAE_NH@Z",
+  "kind": "thunk"
+ },
+ {
+  "address": "0x5C4EA0",
+  "symbol": "?Process_Input@MissionInterface@@UAE_NH@Z",
+  "evidence": "the virtual family renamed from n2m1 singles (thunk order probable, D290 (b) checks passed); R6 2026-11-28, symbols_named replaces row for the source rename",
+  "replaces": "?Unknown_68@MissionInterface@@UAE_NH@Z",
+  "kind": "function"
+ },
+ {
+  "address": "0x405FBA",
+  "symbol": "j_?Process_Input@MissionInterface@@UAE_NH@Z",
+  "evidence": "the virtual family renamed from n2m1 singles (thunk order probable, D290 (b) checks passed); R6 2026-11-28, symbols_named replaces row for the source rename",
+  "replaces": "j_?Unknown_68@MissionInterface@@UAE_NH@Z",
+  "kind": "thunk"
+ },
+ {
+  "address": "0x658430",
+  "symbol": "?Process_Input@VerbInterface@@UAE_NH@Z",
+  "evidence": "the virtual family renamed from n2m1 singles (thunk order probable, D290 (b) checks passed); R6 2026-11-28, symbols_named replaces row for the source rename",
+  "replaces": "?Unknown_68@VerbInterface@@UAE_NH@Z",
+  "kind": "function"
+ },
+ {
+  "address": "0x4076D5",
+  "symbol": "j_?Process_Input@VerbInterface@@UAE_NH@Z",
+  "evidence": "the virtual family renamed from n2m1 singles (thunk order probable, D290 (b) checks passed); R6 2026-11-28, symbols_named replaces row for the source rename",
+  "replaces": "j_?Unknown_68@VerbInterface@@UAE_NH@Z",
+  "kind": "thunk"
+ },
+ {
+  "address": "0x575660",
+  "symbol": "?Process_Input@ClassSelectInterface@@UAE_NH@Z",
+  "evidence": "the virtual family renamed from n2m1 singles (thunk order probable, D290 (b) checks passed); R6 2026-11-28, symbols_named replaces row for the source rename",
+  "replaces": "?Unknown_68@ClassSelectInterface@@UAE_NH@Z",
+  "kind": "function"
+ },
+ {
+  "address": "0x407A13",
+  "symbol": "j_?Process_Input@ClassSelectInterface@@UAE_NH@Z",
+  "evidence": "the virtual family renamed from n2m1 singles (thunk order probable, D290 (b) checks passed); R6 2026-11-28, symbols_named replaces row for the source rename",
+  "replaces": "j_?Unknown_68@ClassSelectInterface@@UAE_NH@Z",
+  "kind": "thunk"
+ },
+ {
+  "address": "0x5E2CE0",
+  "symbol": "?Process_Input@PlayerTradeInterface@@UAE_NH@Z",
+  "evidence": "the virtual family renamed from n2m1 singles (thunk order probable, D290 (b) checks passed); R6 2026-11-28, symbols_named replaces row for the source rename",
+  "replaces": "?Unknown_68@PlayerTradeInterface@@UAE_NH@Z",
+  "kind": "function"
+ },
+ {
+  "address": "0x407DAB",
+  "symbol": "j_?Process_Input@PlayerTradeInterface@@UAE_NH@Z",
+  "evidence": "the virtual family renamed from n2m1 singles (thunk order probable, D290 (b) checks passed); R6 2026-11-28, symbols_named replaces row for the source rename",
+  "replaces": "j_?Unknown_68@PlayerTradeInterface@@UAE_NH@Z",
+  "kind": "thunk"
+ },
+ {
+  "address": "0x5B16C0",
+  "symbol": "?Process_Input@UIManuClass@@UAE_NH@Z",
+  "evidence": "the virtual family renamed from n2m1 singles (thunk order probable, D290 (b) checks passed); R6 2026-11-28, symbols_named replaces row for the source rename",
+  "replaces": "?Unknown_68@UIManuClass@@UAE_NH@Z",
+  "kind": "function"
+ },
+ {
+  "address": "0x40926E",
+  "symbol": "j_?Process_Input@UIManuClass@@UAE_NH@Z",
+  "evidence": "the virtual family renamed from n2m1 singles (thunk order probable, D290 (b) checks passed); R6 2026-11-28, symbols_named replaces row for the source rename",
+  "replaces": "j_?Unknown_68@UIManuClass@@UAE_NH@Z",
+  "kind": "thunk"
+ },
+ {
+  "address": "0x610A40",
+  "symbol": "?Process_Input@ShortcutInterface@@UAE_NH@Z",
+  "evidence": "the virtual family renamed from n2m1 singles (thunk order probable, D290 (b) checks passed); R6 2026-11-28, symbols_named replaces row for the source rename",
+  "replaces": "?Unknown_68@ShortcutInterface@@UAE_NH@Z",
+  "kind": "function"
+ },
+ {
+  "address": "0x40934F",
+  "symbol": "j_?Process_Input@ShortcutInterface@@UAE_NH@Z",
+  "evidence": "the virtual family renamed from n2m1 singles (thunk order probable, D290 (b) checks passed); R6 2026-11-28, symbols_named replaces row for the source rename",
+  "replaces": "j_?Unknown_68@ShortcutInterface@@UAE_NH@Z",
+  "kind": "thunk"
+ },
+ {
+  "address": "0x5325E0",
+  "symbol": "?Process_Input@ItemExaminationInterface@@UAE_NH@Z",
+  "evidence": "the virtual family renamed from n2m1 singles (thunk order probable, D290 (b) checks passed); R6 2026-11-28, symbols_named replaces row for the source rename",
+  "replaces": "?Unknown_68@ItemExaminationInterface@@UAE_NH@Z",
+  "kind": "function"
+ },
+ {
+  "address": "0x40A2B3",
+  "symbol": "j_?Process_Input@ItemExaminationInterface@@UAE_NH@Z",
+  "evidence": "the virtual family renamed from n2m1 singles (thunk order probable, D290 (b) checks passed); R6 2026-11-28, symbols_named replaces row for the source rename",
+  "replaces": "j_?Unknown_68@ItemExaminationInterface@@UAE_NH@Z",
+  "kind": "thunk"
+ },
+ {
+  "address": "0x572EE0",
+  "symbol": "?Process_Input@ChatWindowSplitInterface@@UAE_NH@Z",
+  "evidence": "the virtual family renamed from n2m1 singles (thunk order probable, D290 (b) checks passed); R6 2026-11-28, symbols_named replaces row for the source rename",
+  "replaces": "?Unknown_68@ChatWindowSplitInterface@@UAE_NH@Z",
+  "kind": "function"
+ },
+ {
+  "address": "0x40A7F9",
+  "symbol": "j_?Process_Input@ChatWindowSplitInterface@@UAE_NH@Z",
+  "evidence": "the virtual family renamed from n2m1 singles (thunk order probable, D290 (b) checks passed); R6 2026-11-28, symbols_named replaces row for the source rename",
+  "replaces": "j_?Unknown_68@ChatWindowSplitInterface@@UAE_NH@Z",
+  "kind": "thunk"
+ },
+ {
+  "address": "0x54A480",
+  "symbol": "?Process_Input@AttributeSkillsInterface@@UAE_NH@Z",
+  "evidence": "the virtual family renamed from n2m1 singles (thunk order probable, D290 (b) checks passed); R6 2026-11-28, symbols_named replaces row for the source rename",
+  "replaces": "?Unknown_68@AttributeSkillsInterface@@UAE_NH@Z",
+  "kind": "function"
+ },
+ {
+  "address": "0x40A9A2",
+  "symbol": "j_?Process_Input@AttributeSkillsInterface@@UAE_NH@Z",
+  "evidence": "the virtual family renamed from n2m1 singles (thunk order probable, D290 (b) checks passed); R6 2026-11-28, symbols_named replaces row for the source rename",
+  "replaces": "j_?Unknown_68@AttributeSkillsInterface@@UAE_NH@Z",
+  "kind": "thunk"
+ },
+ {
+  "address": "0x544BB0",
+  "symbol": "?Process_Input@UIAnalyzeClass@@UAE_NH@Z",
+  "evidence": "the virtual family renamed from n2m1 singles (thunk order probable, D290 (b) checks passed); R6 2026-11-28, symbols_named replaces row for the source rename",
+  "replaces": "?Unknown_68@UIAnalyzeClass@@UAE_NH@Z",
+  "kind": "function"
+ },
+ {
+  "address": "0x40BA5F",
+  "symbol": "j_?Process_Input@UIAnalyzeClass@@UAE_NH@Z",
+  "evidence": "the virtual family renamed from n2m1 singles (thunk order probable, D290 (b) checks passed); R6 2026-11-28, symbols_named replaces row for the source rename",
+  "replaces": "j_?Unknown_68@UIAnalyzeClass@@UAE_NH@Z",
+  "kind": "thunk"
+ },
+ {
+  "address": "0x5156D0",
+  "symbol": "?Process_Input@InterfaceClass@@UAE_NH@Z",
+  "evidence": "the virtual family renamed from n2m1 singles (thunk order probable, D290 (b) checks passed); R6 2026-11-28, symbols_named replaces row for the source rename",
+  "replaces": "?Unknown_68@InterfaceClass@@UAE_NH@Z",
+  "kind": "function"
+ },
+ {
+  "address": "0x40CB62",
+  "symbol": "j_?Process_Input@InterfaceClass@@UAE_NH@Z",
+  "evidence": "the virtual family renamed from n2m1 singles (thunk order probable, D290 (b) checks passed); R6 2026-11-28, symbols_named replaces row for the source rename",
+  "replaces": "j_?Unknown_68@InterfaceClass@@UAE_NH@Z",
+  "kind": "thunk"
+ },
+ {
+  "address": "0x646810",
+  "symbol": "?Process_Input@StarbaseLightInterface@@UAE_NH@Z",
+  "evidence": "the virtual family renamed from n2m1 singles (thunk order probable, D290 (b) checks passed); R6 2026-11-28, symbols_named replaces row for the source rename",
+  "replaces": "?Unknown_68@StarbaseLightInterface@@UAE_NH@Z",
+  "kind": "function"
+ },
+ {
+  "address": "0x40E21E",
+  "symbol": "j_?Process_Input@StarbaseLightInterface@@UAE_NH@Z",
+  "evidence": "the virtual family renamed from n2m1 singles (thunk order probable, D290 (b) checks passed); R6 2026-11-28, symbols_named replaces row for the source rename",
+  "replaces": "j_?Unknown_68@StarbaseLightInterface@@UAE_NH@Z",
+  "kind": "thunk"
+ },
+ {
+  "address": "0x6164E0",
+  "symbol": "?Process_Input@ShardInterface@@UAE_NH@Z",
+  "evidence": "the virtual family renamed from n2m1 singles (thunk order probable, D290 (b) checks passed); R6 2026-11-28, symbols_named replaces row for the source rename",
+  "replaces": "?Unknown_68@ShardInterface@@UAE_NH@Z",
+  "kind": "function"
+ },
+ {
+  "address": "0x40E2FF",
+  "symbol": "j_?Process_Input@ShardInterface@@UAE_NH@Z",
+  "evidence": "the virtual family renamed from n2m1 singles (thunk order probable, D290 (b) checks passed); R6 2026-11-28, symbols_named replaces row for the source rename",
+  "replaces": "j_?Unknown_68@ShardInterface@@UAE_NH@Z",
+  "kind": "thunk"
+ },
+ {
+  "address": "0x5D9870",
+  "symbol": "?Process_Input@PlayerOptionsInterface@@UAE_NH@Z",
+  "evidence": "the virtual family renamed from n2m1 singles (thunk order probable, D290 (b) checks passed); R6 2026-11-28, symbols_named replaces row for the source rename",
+  "replaces": "?Unknown_68@PlayerOptionsInterface@@UAE_NH@Z",
+  "kind": "function"
+ },
+ {
+  "address": "0x40E8C2",
+  "symbol": "j_?Process_Input@PlayerOptionsInterface@@UAE_NH@Z",
+  "evidence": "the virtual family renamed from n2m1 singles (thunk order probable, D290 (b) checks passed); R6 2026-11-28, symbols_named replaces row for the source rename",
+  "replaces": "j_?Unknown_68@PlayerOptionsInterface@@UAE_NH@Z",
+  "kind": "thunk"
+ },
+ {
+  "address": "0x5DB530",
+  "symbol": "?Process_Input@PopupBrowserInterface@@UAE_NH@Z",
+  "evidence": "the virtual family renamed from n2m1 singles (thunk order probable, D290 (b) checks passed); R6 2026-11-28, symbols_named replaces row for the source rename",
+  "replaces": "?Unknown_68@PopupBrowserInterface@@UAE_NH@Z",
+  "kind": "function"
+ },
+ {
+  "address": "0x40EC28",
+  "symbol": "j_?Process_Input@PopupBrowserInterface@@UAE_NH@Z",
+  "evidence": "the virtual family renamed from n2m1 singles (thunk order probable, D290 (b) checks passed); R6 2026-11-28, symbols_named replaces row for the source rename",
+  "replaces": "j_?Unknown_68@PopupBrowserInterface@@UAE_NH@Z",
+  "kind": "thunk"
+ },
+ {
+  "address": "0x54CBC0",
+  "symbol": "?Process_Input@StarbaseAvatarCreationInterface@@UAE_NH@Z",
+  "evidence": "the virtual family renamed from n2m1 singles (thunk order probable, D290 (b) checks passed); R6 2026-11-28, symbols_named replaces row for the source rename",
+  "replaces": "?Unknown_68@StarbaseAvatarCreationInterface@@UAE_NH@Z",
+  "kind": "function"
+ },
+ {
+  "address": "0x40ED2C",
+  "symbol": "j_?Process_Input@StarbaseAvatarCreationInterface@@UAE_NH@Z",
+  "evidence": "the virtual family renamed from n2m1 singles (thunk order probable, D290 (b) checks passed); R6 2026-11-28, symbols_named replaces row for the source rename",
+  "replaces": "j_?Unknown_68@StarbaseAvatarCreationInterface@@UAE_NH@Z",
+  "kind": "thunk"
+ },
+ {
+  "address": "0x554E80",
+  "symbol": "?Process_Input@AvatarCreationInterface@@UAE_NH@Z",
+  "evidence": "the virtual family renamed from n2m1 singles (thunk order probable, D290 (b) checks passed); R6 2026-11-28, symbols_named replaces row for the source rename",
+  "replaces": "?Unknown_68@AvatarCreationInterface@@UAE_NH@Z",
+  "kind": "function"
+ },
+ {
+  "address": "0x41307F",
+  "symbol": "j_?Process_Input@AvatarCreationInterface@@UAE_NH@Z",
+  "evidence": "the virtual family renamed from n2m1 singles (thunk order probable, D290 (b) checks passed); R6 2026-11-28, symbols_named replaces row for the source rename",
+  "replaces": "j_?Unknown_68@AvatarCreationInterface@@UAE_NH@Z",
+  "kind": "thunk"
+ },
+ {
+  "address": "0x5D8510",
+  "symbol": "?Process_Input@PingInterface@@UAE_NH@Z",
+  "evidence": "the virtual family renamed from n2m1 singles (thunk order probable, D290 (b) checks passed); R6 2026-11-28, symbols_named replaces row for the source rename",
+  "replaces": "?Unknown_68@PingInterface@@UAE_NH@Z",
+  "kind": "function"
+ },
+ {
+  "address": "0x4136F6",
+  "symbol": "j_?Process_Input@PingInterface@@UAE_NH@Z",
+  "evidence": "the virtual family renamed from n2m1 singles (thunk order probable, D290 (b) checks passed); R6 2026-11-28, symbols_named replaces row for the source rename",
+  "replaces": "j_?Unknown_68@PingInterface@@UAE_NH@Z",
+  "kind": "thunk"
+ },
+ {
+  "address": "0x638500",
+  "symbol": "?Process_Input@StarbaseInterface@@UAE_NH@Z",
+  "evidence": "the virtual family renamed from n2m1 singles (thunk order probable, D290 (b) checks passed); R6 2026-11-28, symbols_named replaces row for the source rename",
+  "replaces": "?Unknown_68@StarbaseInterface@@UAE_NH@Z",
+  "kind": "function"
+ },
+ {
+  "address": "0x41450B",
+  "symbol": "j_?Process_Input@StarbaseInterface@@UAE_NH@Z",
+  "evidence": "the virtual family renamed from n2m1 singles (thunk order probable, D290 (b) checks passed); R6 2026-11-28, symbols_named replaces row for the source rename",
+  "replaces": "j_?Unknown_68@StarbaseInterface@@UAE_NH@Z",
+  "kind": "thunk"
+ },
+ {
+  "address": "0x5AD610",
+  "symbol": "?Process_Input@LoginInterface@@UAE_NH@Z",
+  "evidence": "the virtual family renamed from n2m1 singles (thunk order probable, D290 (b) checks passed); R6 2026-11-28, symbols_named replaces row for the source rename",
+  "replaces": "?Unknown_68@LoginInterface@@UAE_NH@Z",
+  "kind": "function"
+ },
+ {
+  "address": "0x415267",
+  "symbol": "j_?Process_Input@LoginInterface@@UAE_NH@Z",
+  "evidence": "the virtual family renamed from n2m1 singles (thunk order probable, D290 (b) checks passed); R6 2026-11-28, symbols_named replaces row for the source rename",
+  "replaces": "j_?Unknown_68@LoginInterface@@UAE_NH@Z",
+  "kind": "thunk"
+ },
+ {
+  "address": "0x5946D0",
+  "symbol": "?Process_Input@GroupInterface@@UAE_NH@Z",
+  "evidence": "the virtual family renamed from n2m1 singles (thunk order probable, D290 (b) checks passed); R6 2026-11-28, symbols_named replaces row for the source rename",
+  "replaces": "?Unknown_68@GroupInterface@@UAE_NH@Z",
+  "kind": "function"
+ },
+ {
+  "address": "0x4152C6",
+  "symbol": "j_?Process_Input@GroupInterface@@UAE_NH@Z",
+  "evidence": "the virtual family renamed from n2m1 singles (thunk order probable, D290 (b) checks passed); R6 2026-11-28, symbols_named replaces row for the source rename",
+  "replaces": "j_?Unknown_68@GroupInterface@@UAE_NH@Z",
+  "kind": "thunk"
+ },
+ {
+  "address": "0x570390",
+  "symbol": "?Process_Input@ChatWindowInterface@@UAE_NH@Z",
+  "evidence": "the virtual family renamed from n2m1 singles (thunk order probable, D290 (b) checks passed); R6 2026-11-28, symbols_named replaces row for the source rename",
+  "replaces": "?Unknown_68@ChatWindowInterface@@UAE_NH@Z",
+  "kind": "function"
+ },
+ {
+  "address": "0x415703",
+  "symbol": "j_?Process_Input@ChatWindowInterface@@UAE_NH@Z",
+  "evidence": "the virtual family renamed from n2m1 singles (thunk order probable, D290 (b) checks passed); R6 2026-11-28, symbols_named replaces row for the source rename",
+  "replaces": "j_?Unknown_68@ChatWindowInterface@@UAE_NH@Z",
+  "kind": "thunk"
+ },
+ {
+  "address": "0x560800",
+  "symbol": "?Process_Input@BioInterface@@UAE_NH@Z",
+  "evidence": "the virtual family renamed from n2m1 singles (thunk order probable, D290 (b) checks passed); R6 2026-11-28, symbols_named replaces row for the source rename",
+  "replaces": "?Unknown_68@BioInterface@@UAE_NH@Z",
+  "kind": "function"
+ },
+ {
+  "address": "0x415EC4",
+  "symbol": "j_?Process_Input@BioInterface@@UAE_NH@Z",
+  "evidence": "the virtual family renamed from n2m1 singles (thunk order probable, D290 (b) checks passed); R6 2026-11-28, symbols_named replaces row for the source rename",
+  "replaces": "j_?Unknown_68@BioInterface@@UAE_NH@Z",
+  "kind": "thunk"
+ },
+ {
+  "address": "0x7C8490",
+  "symbol": "?Process_Input@StarmapInterface@@UAE_NH@Z",
+  "evidence": "the virtual family renamed from n2m1 singles (thunk order probable, D290 (b) checks passed); R6 2026-11-28, symbols_named replaces row for the source rename",
+  "replaces": "?Unknown_68@StarmapInterface@@UAE_NH@Z",
+  "kind": "function"
+ },
+ {
+  "address": "0x416905",
+  "symbol": "j_?Process_Input@StarmapInterface@@UAE_NH@Z",
+  "evidence": "the virtual family renamed from n2m1 singles (thunk order probable, D290 (b) checks passed); R6 2026-11-28, symbols_named replaces row for the source rename",
+  "replaces": "j_?Unknown_68@StarmapInterface@@UAE_NH@Z",
+  "kind": "thunk"
+ },
+ {
+  "address": "0x548C50",
+  "symbol": "?Process_Input@Unknown548D60Class@@UAE_NH@Z",
+  "evidence": "the virtual family renamed from n2m1 singles (thunk order probable, D290 (b) checks passed); R6 2026-11-28, symbols_named replaces row for the source rename",
+  "replaces": "?Unknown_68@Unknown548D60Class@@UAE_NH@Z",
+  "kind": "function"
+ },
+ {
+  "address": "0x41697D",
+  "symbol": "j_?Process_Input@Unknown548D60Class@@UAE_NH@Z",
+  "evidence": "the virtual family renamed from n2m1 singles (thunk order probable, D290 (b) checks passed); R6 2026-11-28, symbols_named replaces row for the source rename",
+  "replaces": "j_?Unknown_68@Unknown548D60Class@@UAE_NH@Z",
+  "kind": "thunk"
+ },
+ {
+  "address": "0x588A20",
+  "symbol": "?Process_Input@ViewUnknown34Class@@UAE_NH@Z",
+  "evidence": "the virtual family renamed from n2m1 singles (thunk order probable, D290 (b) checks passed); R6 2026-11-28, symbols_named replaces row for the source rename",
+  "replaces": "?Unknown_68@ViewUnknown34Class@@UAE_NH@Z",
+  "kind": "function"
+ },
+ {
+  "address": "0x417FBC",
+  "symbol": "j_?Process_Input@ViewUnknown34Class@@UAE_NH@Z",
+  "evidence": "the virtual family renamed from n2m1 singles (thunk order probable, D290 (b) checks passed); R6 2026-11-28, symbols_named replaces row for the source rename",
+  "replaces": "j_?Unknown_68@ViewUnknown34Class@@UAE_NH@Z",
+  "kind": "thunk"
+ },
+ {
+  "address": "0x623080",
+  "symbol": "?Process_Input@ShipCustomizeInterface@@UAE_NH@Z",
+  "evidence": "the virtual family renamed from n2m1 singles (thunk order probable, D290 (b) checks passed); R6 2026-11-28, symbols_named replaces row for the source rename",
+  "replaces": "?Unknown_68@ShipCustomizeInterface@@UAE_NH@Z",
+  "kind": "function"
+ },
+ {
+  "address": "0x41885E",
+  "symbol": "j_?Process_Input@ShipCustomizeInterface@@UAE_NH@Z",
+  "evidence": "the virtual family renamed from n2m1 singles (thunk order probable, D290 (b) checks passed); R6 2026-11-28, symbols_named replaces row for the source rename",
+  "replaces": "j_?Unknown_68@ShipCustomizeInterface@@UAE_NH@Z",
+  "kind": "thunk"
+ },
+ {
+  "address": "0x5BC5E0",
+  "symbol": "?Process_Input@MFDInterface@@UAE_NH@Z",
+  "evidence": "the virtual family renamed from n2m1 singles (thunk order probable, D290 (b) checks passed); R6 2026-11-28, symbols_named replaces row for the source rename",
+  "replaces": "?Unknown_68@MFDInterface@@UAE_NH@Z",
+  "kind": "function"
+ },
+ {
+  "address": "0x418994",
+  "symbol": "j_?Process_Input@MFDInterface@@UAE_NH@Z",
+  "evidence": "the virtual family renamed from n2m1 singles (thunk order probable, D290 (b) checks passed); R6 2026-11-28, symbols_named replaces row for the source rename",
+  "replaces": "j_?Unknown_68@MFDInterface@@UAE_NH@Z",
+  "kind": "thunk"
+ },
+ {
+  "address": "0x5A70B0",
+  "symbol": "?Process_Input@LineDisplayInterface@@UAE_NH@Z",
+  "evidence": "the virtual family renamed from n2m1 singles (thunk order probable, D290 (b) checks passed); R6 2026-11-28, symbols_named replaces row for the source rename",
+  "replaces": "?Unknown_68@LineDisplayInterface@@UAE_NH@Z",
+  "kind": "function"
+ },
+ {
+  "address": "0x418C05",
+  "symbol": "j_?Process_Input@LineDisplayInterface@@UAE_NH@Z",
+  "evidence": "the virtual family renamed from n2m1 singles (thunk order probable, D290 (b) checks passed); R6 2026-11-28, symbols_named replaces row for the source rename",
+  "replaces": "j_?Unknown_68@LineDisplayInterface@@UAE_NH@Z",
+  "kind": "thunk"
+ },
+ {
+  "address": "0x532460",
+  "symbol": "?Peek_Slot_Data@ItemExaminationInterface@@UAEPAVSlotDataClass@@XZ",
+  "evidence": "the virtual family renamed from n2m1 singles (thunk order probable, D290 (b) checks passed); R6 2026-11-28, symbols_named replaces row for the source rename",
+  "replaces": "?Unknown_90@ItemExaminationInterface@@UAEPAVSlotDataClass@@XZ",
+  "kind": "function"
+ },
+ {
+  "address": "0x4027CF",
+  "symbol": "j_?Peek_Slot_Data@ItemExaminationInterface@@UAEPAVSlotDataClass@@XZ",
+  "evidence": "the virtual family renamed from n2m1 singles (thunk order probable, D290 (b) checks passed); R6 2026-11-28, symbols_named replaces row for the source rename",
+  "replaces": "j_?Unknown_90@ItemExaminationInterface@@UAEPAVSlotDataClass@@XZ",
+  "kind": "thunk"
+ },
+ {
+  "address": "0x4A1A10",
+  "symbol": "?Get_Name@GClass@@UAEPBDXZ",
+  "evidence": "the virtual family renamed from n2m1 singles (thunk order probable, D290 (b) checks passed); R6 2026-11-28, symbols_named replaces row for the source rename",
+  "replaces": "?Unknown_0C@GClass@@UAEPBDXZ",
+  "kind": "function"
+ },
+ {
+  "address": "0x411982",
+  "symbol": "j_?Get_Name@GClass@@UAEPBDXZ",
+  "evidence": "the virtual family renamed from n2m1 singles (thunk order probable, D290 (b) checks passed); R6 2026-11-28, symbols_named replaces row for the source rename",
+  "replaces": "j_?Unknown_0C@GClass@@UAEPBDXZ",
+  "kind": "thunk"
+ },
+ {
+  "address": "0x4A1800",
+  "symbol": "?Initialize@GClass@@UAEXXZ",
+  "evidence": "the virtual family renamed from n2m1 singles (thunk order probable, D290 (b) checks passed); R6 2026-11-28, symbols_named replaces row for the source rename",
+  "replaces": "?Unknown_10@GClass@@UAEXXZ",
+  "kind": "function"
+ },
+ {
+  "address": "0x40EC96",
+  "symbol": "j_?Initialize@GClass@@UAEXXZ",
+  "evidence": "the virtual family renamed from n2m1 singles (thunk order probable, D290 (b) checks passed); R6 2026-11-28, symbols_named replaces row for the source rename",
+  "replaces": "j_?Unknown_10@GClass@@UAEXXZ",
+  "kind": "thunk"
+ },
+ {
+  "address": "0x66FC70",
+  "symbol": "?Set_Value@GadgetSlider@@UAEXM_N@Z",
+  "evidence": "the virtual family renamed from n2m1 singles (thunk order probable, D290 (b) checks passed); R6 2026-11-28, symbols_named replaces row for the source rename",
+  "replaces": "?Unknown_A4@GadgetSlider@@UAEXM_N@Z",
+  "kind": "function"
+ },
+ {
+  "address": "0x402117",
+  "symbol": "j_?Set_Value@GadgetSlider@@UAEXM_N@Z",
+  "evidence": "the virtual family renamed from n2m1 singles (thunk order probable, D290 (b) checks passed); R6 2026-11-28, symbols_named replaces row for the source rename",
+  "replaces": "j_?Unknown_A4@GadgetSlider@@UAEXM_N@Z",
+  "kind": "thunk"
+ },
+ {
+  "address": "0x670890",
+  "symbol": "?Set_Slot@SlotDataGadget@@UAEXH@Z",
+  "evidence": "the virtual family renamed from n2m1 singles (thunk order probable, D290 (b) checks passed); R6 2026-11-28, symbols_named replaces row for the source rename",
+  "replaces": "?Unknown_AC@SlotDataGadget@@UAEXH@Z",
+  "kind": "function"
+ },
+ {
+  "address": "0x40911F",
+  "symbol": "j_?Set_Slot@SlotDataGadget@@UAEXH@Z",
+  "evidence": "the virtual family renamed from n2m1 singles (thunk order probable, D290 (b) checks passed); R6 2026-11-28, symbols_named replaces row for the source rename",
+  "replaces": "j_?Unknown_AC@SlotDataGadget@@UAEXH@Z",
+  "kind": "thunk"
+ },
+ {
+  "address": "0x7428F0",
+  "symbol": "?Process_Messages@SpaceClientClass@@UAEXXZ",
+  "evidence": "the virtual family renamed from n2m1 singles (thunk order probable, D290 (b) checks passed); R6 2026-11-28, symbols_named replaces row for the source rename",
+  "replaces": "?Unknown_10@SpaceClientClass@@UAEXXZ",
+  "kind": "function"
+ },
+ {
+  "address": "0x40F551",
+  "symbol": "j_?Process_Messages@SpaceClientClass@@UAEXXZ",
+  "evidence": "the virtual family renamed from n2m1 singles (thunk order probable, D290 (b) checks passed); R6 2026-11-28, symbols_named replaces row for the source rename",
+  "replaces": "j_?Unknown_10@SpaceClientClass@@UAEXXZ",
+  "kind": "thunk"
+ },
+ {
+  "address": "0x7281F0",
+  "symbol": "?Handle_Command@ClientClass@@UAE_NPBD@Z",
+  "evidence": "the virtual family renamed from n2m1 singles (thunk order probable, D290 (b) checks passed); R6 2026-11-28, symbols_named replaces row for the source rename",
+  "replaces": "?Unknown_34@ClientClass@@UAE_NPBD@Z",
+  "kind": "function"
+ },
+ {
+  "address": "0x406294",
+  "symbol": "j_?Handle_Command@ClientClass@@UAE_NPBD@Z",
+  "evidence": "the virtual family renamed from n2m1 singles (thunk order probable, D290 (b) checks passed); R6 2026-11-28, symbols_named replaces row for the source rename",
+  "replaces": "j_?Unknown_34@ClientClass@@UAE_NPBD@Z",
+  "kind": "thunk"
+ },
+ {
+  "address": "0x74ABC0",
+  "symbol": "?Handle_Command@SpaceClientClass@@UAE_NPBD@Z",
+  "evidence": "the virtual family renamed from n2m1 singles (thunk order probable, D290 (b) checks passed); R6 2026-11-28, symbols_named replaces row for the source rename",
+  "replaces": "?Unknown_34@SpaceClientClass@@UAE_NPBD@Z",
+  "kind": "function"
+ },
+ {
+  "address": "0x40EDC7",
+  "symbol": "j_?Handle_Command@SpaceClientClass@@UAE_NPBD@Z",
+  "evidence": "the virtual family renamed from n2m1 singles (thunk order probable, D290 (b) checks passed); R6 2026-11-28, symbols_named replaces row for the source rename",
+  "replaces": "j_?Unknown_34@SpaceClientClass@@UAE_NPBD@Z",
+  "kind": "thunk"
+ },
+ {
+  "address": "0x6F39F0",
+  "symbol": "?Update_Radius@ClientObjectClass@@UAEXXZ",
+  "evidence": "the virtual family renamed from n2m1 singles (thunk order probable, D290 (b) checks passed); R6 2026-11-28, symbols_named replaces row for the source rename",
+  "replaces": "?Unknown_38@ClientObjectClass@@UAEXXZ",
+  "kind": "function"
+ },
+ {
+  "address": "0x40AEA7",
+  "symbol": "j_?Update_Radius@ClientObjectClass@@UAEXXZ",
+  "evidence": "the virtual family renamed from n2m1 singles (thunk order probable, D290 (b) checks passed); R6 2026-11-28, symbols_named replaces row for the source rename",
+  "replaces": "j_?Unknown_38@ClientObjectClass@@UAEXXZ",
+  "kind": "thunk"
+ },
+ {
+  "address": "0x65A710",
+  "symbol": "?Init_Interface@UIViewClass@@UAEXXZ",
+  "evidence": "the thunk order's confirmed name (n2m1, binary.md 5.11), source renamed Unknown_08 -> Init_Interface in UIViewClass",
+  "replaces": "?Unknown_08@UIViewClass@@UAEXXZ"
+ },
+ {
+  "address": "0x6B4540",
+  "symbol": "?Init_Interface@ViewClass@@UAEXXZ",
+  "evidence": "the thunk order's confirmed name (n2m1, binary.md 5.11), source renamed Unknown_08 -> Init_Interface in ViewClass",
+  "replaces": "?Unknown_08@ViewClass@@UAEXXZ"
+ },
+ {
+  "address": "0x65C920",
+  "symbol": "?Is_Over@TextGadgetClass@@UAE_NMM@Z",
+  "evidence": "the thunk order's confirmed name (n2m1, binary.md 5.11), source renamed Unknown_30 -> Is_Over in TextGadgetClass",
+  "replaces": "?Unknown_30@TextGadgetClass@@UAE_NMM@Z"
+ },
+ {
+  "address": "0x44B310",
+  "symbol": "?Get_Name@DynamicObjectClass@@UAEPBDXZ",
+  "evidence": "the thunk order's confirmed name (n2m1, binary.md 5.11), source renamed Unknown_Dyn30 -> Get_Name in DynamicObjectClass",
+  "replaces": "?Unknown_Dyn30@DynamicObjectClass@@UAEPBDXZ"
+ },
+ {
+  "address": "0x70DD20",
+  "symbol": "?Get_Name@ClientProximityObjectClass@@UAEPBDXZ",
+  "evidence": "the thunk order's confirmed name (n2m1, binary.md 5.11), source renamed Unknown_Dyn30 -> Get_Name in ClientProximityObjectClass",
+  "replaces": "?Unknown_Dyn30@ClientProximityObjectClass@@UAEPBDXZ"
+ },
+ {
+  "address": "0x68C6B0",
+  "symbol": "?Update_Render@InventoryRenderClass@@UAEX_N@Z",
+  "evidence": "the thunk order's confirmed name (n2m1, binary.md 5.11), source renamed Unknown_2C -> Update_Render in InventoryRenderClass (R5); not exact, so symbols.json needs the row",
+  "replaces": "?Unknown_2C@InventoryRenderClass@@UAEX_N@Z"
+ },
+ {
+  "address": "0x68FE10",
+  "symbol": "?Update_Render@InvTradeRenderClass@@UAEX_N@Z",
+  "evidence": "the thunk order's confirmed name (n2m1, binary.md 5.11), source renamed Unknown_2C -> Update_Render in InvTradeRenderClass (R5); not exact, so symbols.json needs the row",
+  "replaces": "?Unknown_2C@InvTradeRenderClass@@UAEX_N@Z"
  }
 ]

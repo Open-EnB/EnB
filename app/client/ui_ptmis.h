@@ -39,10 +39,10 @@ public:
 	UIPTMisClass(UIViewClass *view, LayerClass *layer);	// 0x5DE8A0  // NAME 1 [view, layer]: as LoginInterface's
 	virtual ~UIPTMisClass();							// 0x5DEAE0 (deleting 0x5DEAB0)
 	virtual void Unknown_54();							// 0x5DECF0 (the slot +0x10, as the base's)
-	virtual void Unknown_58();							// 0x5DED10 (opens: the rows' styles and the buttons)
+	virtual void Activate();							// 0x5DED10 (opens: the rows' styles and the buttons)  // NAME 3: override of the NAME 5 virtual
 	virtual void Unknown_5C();							// 0x5DF120 (closes)
 	virtual void Unknown_60();							// 0x5DF200 (empty)
-	virtual bool Unknown_68(int key);					// 0x5DF220 (the buttons: 1 the list, 5.. a row)
+	virtual bool Process_Input(int key);					// 0x5DF220 (the buttons: 1 the list, 5.. a row)  // NAME 3: override of the NAME 5 virtual
 	void Unknown_5DF340(int index);						// 0x5DF340: a mission selected  // NAME 1 [index]: neutral
 	void Unknown_5DF410();								// 0x5DF410: the rows filled from the list
 	void Unknown_Make_Rows();							// (inline in 0x5DED10: a row per 'Mission_%02d_PT_MIS' style)  // NAME 1: neutral (D10)

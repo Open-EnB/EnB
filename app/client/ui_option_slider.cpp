@@ -77,20 +77,20 @@ void UIOptionSliderClass::Unknown_54()
 			Sliders[i] = Add_Slider(i + 6, 0);
 			Sliders[i]->Unknown_66E460(InterfaceMesh, 1, i);
 			if (Unknown_B836F8[Page][i]) {
-				Sliders[i]->Unknown_40(true);
+				Sliders[i]->Enable(true);
 				Sliders[i]->Unknown_8C(false);
 			} else {
 				char name[32];
 				_snprintf(name, sizeof(name), "track%02d", i);
 				RefCountPtr<RenderObjClass> track = Create_Get(InterfaceMesh->Get_Sub_Object_By_Name(name));	// NAME 1: neutral (D10)
 				track->Set_Hidden(true);
-				Sliders[i]->Unknown_40(false);
+				Sliders[i]->Enable(false);
 				Sliders[i]->Unknown_8C(true);
 			}
 		}
 		Check = Add_Check_Button(12, "check00", NULL);
 		if (Page) {
-			Buttons[3]->Unknown_40(false);
+			Buttons[3]->Enable(false);
 			((RenderObjGadgetClass *)Buttons[3])->Unknown_8C(true);
 		}
 		Add_Back_Gadget(0, Vector3(0.0f, 0.0f, 0.0f));
@@ -98,11 +98,11 @@ void UIOptionSliderClass::Unknown_54()
 }
 
 // 0x5CF230
-void UIOptionSliderClass::Unknown_58()
+void UIOptionSliderClass::Activate()
 {
 	if (!Active) {
 		InterfaceSortScopeClass sort(this);	// NAME 1: neutral (D10)
-		ChatPanelUIBase::Unknown_58();
+		ChatPanelUIBase::Activate();
 		Unknown_5CF6C0();
 		Unknown_5CF580();
 	}
@@ -125,7 +125,7 @@ void UIOptionSliderClass::Unknown_60()
 }
 
 // 0x5CF310
-bool UIOptionSliderClass::Unknown_68(int key)
+bool UIOptionSliderClass::Process_Input(int key)
 {
 	SpaceClientClass *sclient = (SpaceClientClass *)((ClientClass *)Client)->As_Space_Client();	// NAME 1: neutral (D10)
 	ChatPanelInterface *chat = sclient->ChatPanel.Peek();	// NAME 1: neutral (D10)
@@ -134,7 +134,7 @@ bool UIOptionSliderClass::Unknown_68(int key)
 			SoundLibrary::Play_2D_Sound("Roll_Select02b.wav", 2);
 			Unknown_5CF880(true);
 			((SpaceClientClass *)((ClientClass *)Client)->As_Space_Client())->MainView->Unknown_514480();
-			((SpaceClientClass *)((ClientClass *)Client)->As_Space_Client())->MainView->Unknown_5146D0();
+			((SpaceClientClass *)((ClientClass *)Client)->As_Space_Client())->MainView->Update_Settings();
 			Unknown_5C();
 			Closed = 1;
 			return(true);
@@ -145,7 +145,7 @@ bool UIOptionSliderClass::Unknown_68(int key)
 			}
 			Unknown_5CF7E0();
 			((SpaceClientClass *)((ClientClass *)Client)->As_Space_Client())->MainView->Unknown_514480();
-			((SpaceClientClass *)((ClientClass *)Client)->As_Space_Client())->MainView->Unknown_5146D0();
+			((SpaceClientClass *)((ClientClass *)Client)->As_Space_Client())->MainView->Update_Settings();
 			Unknown_5C();
 			Closed = 1;
 			return(true);
@@ -156,7 +156,7 @@ bool UIOptionSliderClass::Unknown_68(int key)
 			}
 			Unknown_5CF880(true);
 			((SpaceClientClass *)((ClientClass *)Client)->As_Space_Client())->MainView->Unknown_514480();
-			((SpaceClientClass *)((ClientClass *)Client)->As_Space_Client())->MainView->Unknown_5146D0();
+			((SpaceClientClass *)((ClientClass *)Client)->As_Space_Client())->MainView->Update_Settings();
 			Unknown_5C();
 			Closed = 1;
 			return(true);
@@ -170,7 +170,7 @@ bool UIOptionSliderClass::Unknown_68(int key)
 			SoundLibrary::Play_2D_Sound("fontclick.wav", 2);
 			Unknown_5CF580();
 			((SpaceClientClass *)((ClientClass *)Client)->As_Space_Client())->MainView->Unknown_514480();
-			((SpaceClientClass *)((ClientClass *)Client)->As_Space_Client())->MainView->Unknown_5146D0();
+			((SpaceClientClass *)((ClientClass *)Client)->As_Space_Client())->MainView->Update_Settings();
 			return(true);
 	}
 	return(false);
@@ -187,10 +187,10 @@ void UIOptionSliderClass::Unknown_5CF580()
 			RefCountPtr<FontSys> text = Unknown_BE67C4->Unknown_6D2700(name, InterfaceMesh);	// NAME 1: neutral (D10)
 			if (Check->Checked) {
 				text->Unknown_Set_2FC(0.33f);
-				Sliders[i]->Unknown_40(false);
+				Sliders[i]->Enable(false);
 			} else {
 				text->Unknown_Set_2FC(1.0f);
-				Sliders[i]->Unknown_40(true);
+				Sliders[i]->Enable(true);
 			}
 		}
 	}
@@ -207,14 +207,14 @@ void UIOptionSliderClass::Unknown_5CF6C0()
 		}
 	} else {
 		((RenderObjGadgetClass *)Check)->Unknown_8C(true);
-		Check->Unknown_40(false);
+		Check->Enable(false);
 	}
 	for (int i = 0; i < 5; i++) {
 		if (Unknown_B836F8[Page][i]) {
 			Sliders[i]->Unknown_66FA90(100.0f, 1.0f, true);
 			FloatOptionStruct *option = options->Find_Float(Unknown_B836F8[Page][i]);	// NAME 1: neutral (D10)
 			if (option) {
-				Sliders[i]->Unknown_A4(option->Get_Value(), false);
+				Sliders[i]->Set_Value(option->Get_Value(), false);
 			}
 			Values[i] = option->Get_Value();
 		}

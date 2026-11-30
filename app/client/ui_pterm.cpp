@@ -78,7 +78,7 @@ void UIPTermClass::Unknown_7C(UIViewClass *view, bool arg)
 }
 
 // 0x5DE230
-void UIPTermClass::Unknown_58()
+void UIPTermClass::Activate()
 {
 	if (!Active) {
 		InterfaceSortScopeClass scope(this);
@@ -88,7 +88,7 @@ void UIPTermClass::Unknown_58()
 		Unknown0D0 = new Unknown5DE6E0Class("icl01a", Layer.Scene);
 		Unknown0D0->Unknown_5DE7F0();
 		Unknown_5DE500(1);
-		InterfaceClass::Unknown_58();
+		InterfaceClass::Activate();
 	}
 }
 
@@ -118,13 +118,13 @@ void UIPTermClass::Unknown_60()
 		Unknown_5DE500(1);
 		if (Unknown0AC == 0) return;
 		InterfaceClass::Unknown_5C();
-		Unknown5BB320Class::Unknown_58();
+		Unknown5BB320Class::Activate();
 	}
 	Unknown5BB320Class::Unknown_60();
 }
 
 // 0x5DE480
-bool UIPTermClass::Unknown_68(int key)
+bool UIPTermClass::Process_Input(int key)
 {
 	switch (key) {
 		case 2:
@@ -170,15 +170,15 @@ void UIPTermClass::Unknown_5DE500(int page)
 	Unknown0AC = page;
 	switch (page) {
 		case 1:
-			Unknown0B0->Unknown_58();
+			Unknown0B0->Activate();
 			font = Unknown_BE67C4->Get_Style("MISSIONS_PTERM", InterfaceMesh->Peek_Mesh_Object());
 			break;
 		case 2:
-			Unknown0B4->Unknown_58();
+			Unknown0B4->Activate();
 			font = Unknown_BE67C4->Get_Style("NEWS_PTERM", InterfaceMesh->Peek_Mesh_Object());
 			break;
 		case 3:
-			Unknown0B8->Unknown_58();
+			Unknown0B8->Activate();
 			font = Unknown_BE67C4->Get_Style("PEOPLE_PTERM", InterfaceMesh->Peek_Mesh_Object());
 			break;
 	}

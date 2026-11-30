@@ -1,0 +1,21 @@
+HYPOTHESIS = 'on m6 (res 4): the Acceleration site written over Unknown_Find_Field with its own set test (one threading level more or less at the not-found joins)'
+FILE = 'app/client/postate.cpp'
+SYMBOL = 'Unknown717010Class::Unknown_717430'
+ADDRESS = 0x717430
+
+R = ' aux_data->Children.size();'
+MAXS_OLD = '\t\t\t\tAuxDataName name("MaxSpeed");\n\t\t\t\tDeltaTemplateClass<float> *t = Unknown_Find_Set_Field<DeltaTemplateClass<float> >(aux_data, name);'
+M6 = (MAXS_OLD, MAXS_OLD + R * 6)
+OLD = ('\t\t\tDeltaTemplateClass<float> *t = Unknown_Find_Set_Field<DeltaTemplateClass<float> >(aux_data, name);\n'
+       '\t\t\tif (t) {\n\t\t\t\tacceleration_value = t->Value * 0.000001f;\n\t\t\t\tacceleration = &acceleration_value;\n\t\t\t}\n')
+FF = '\t\t\tDeltaTemplateClass<float> *t = Unknown_Find_Field<DeltaTemplateClass<float> >(aux_data, name);\n'
+BODY = '\t\t\t\tacceleration_value = t->Value * 0.000001f;\n\t\t\t\tacceleration = &acceleration_value;\n'
+
+FORMS = {
+    'ff_and': [M6, (OLD, FF + '\t\t\tif (t && t->Unknown70) {\n' + BODY + '\t\t\t}\n')],
+    'ff_nested': [M6, (OLD, FF + '\t\t\tif (t) { if (t->Unknown70) {\n' + BODY + '\t\t\t} }\n')],
+    'ff_nested_acc': [M6, (OLD, FF + '\t\t\tif (t) { if (t->Unknown70) {\n' + BODY + '\t\t\t} }\n'),
+                      ('\t\t\tif (acceleration) {\n\t\t\t\tcount++;\n', '\t\t\tif (acceleration) {\n\t\t\t\tcount++;\n')],
+    'ff_set_null': [M6, (OLD, FF.replace('*t =', '*f =') + '\t\t\tDeltaTemplateClass<float> *t = (f && f->Unknown70) ? f : NULL; if (t) {\n' + BODY + '\t\t\t}\n')],
+}
+FORMS.pop('ff_nested_acc')

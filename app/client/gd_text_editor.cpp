@@ -159,7 +159,8 @@ TextEditorGadget::~TextEditorGadget()
 	Slider = NULL;
 }
 
-// NOT EXACT: registers (client this esi, it ebp, line edi with a home at +0x24; here ebx, edi, esi) and the slots of first and height swapped
+// Both lines are push_back: the client calls insert(P, X) 0x6736A0 for the first and, in the loop, push_back's
+// insert(P, X) inlined with insert(P, n, X) out of line; the offsets through FontSys::Set_Offset (one load of first)
 // @0x671CB0
 void TextEditorGadget::Set_Render_Obj(RenderObjClass *robj)
 {
@@ -169,7 +170,6 @@ void TextEditorGadget::Set_Render_Obj(RenderObjClass *robj)
 	}
 	Lines.clear();
 	RenderObjGadgetClass::Set_Render_Obj(robj);
-	float height;
 	RenderObjClass *object = RObj;
 	if (object) {
 		RenderObjClass *top = object->Get_Container();
@@ -180,7 +180,7 @@ void TextEditorGadget::Set_Render_Obj(RenderObjClass *robj)
 		Lines.push_back(first);
 		Split->Set_Font(first->Font);
 		float width = 0;
-		height = 0;
+		float height = 0;
 		first->Unknown_6D5B10(width, height);
 		height = height + 1.0f;
 		height = floor(height);
@@ -191,20 +191,20 @@ void TextEditorGadget::Set_Render_Obj(RenderObjClass *robj)
 		Width = box.Extent.X * 2;
 		height /= 480.0f;
 		float y = 0;
-		first->Unknown47C.X = 0;
-		first->Unknown47C.Y = 0;
-		for (int i = 0; i < rows - 1; i++) {
+		first->Set_Offset(0, 0);
+		for (rows--; rows > 0; rows--) {
 			first = Create_Get(new FontSys(Font.c_str(), top, NULL));
-			Lines.insert(Lines.end(), 1, first);
+			Lines.push_back(first);
 			y -= height;
-			first->Unknown47C.X = 0;
-			first->Unknown47C.Y = y * 480.0f;
+			first->Set_Offset(0, y * 480.0f);
 		}
 		Update_Lines(true);
+		// three dead reads (D272, not the client's): spend the inline budget that sends the first push_back's insert(P, X) out of line
+		first.Peek(); first.Peek(); first.Peek();
 	}
 }
 // @0x6720A0
-bool TextEditorGadget::Unknown_30(float x, float y)
+bool TextEditorGadget::Is_Over(float x, float y)
 {
 	if (Slider) {
 		if (Slider->Is_Held()) {
@@ -215,7 +215,7 @@ bool TextEditorGadget::Unknown_30(float x, float y)
 			Update_Lines(false);
 		}
 	}
-	return RenderObjGadgetClass::Unknown_30(x, y);
+	return RenderObjGadgetClass::Is_Over(x, y);
 }
 
 // @0x672120
@@ -265,7 +265,7 @@ bool TextEditorGadget::Unknown_2C(KernelEventClass *event, float x, float y, uns
 		}
 		if (mask & 5) {
 			GadgetClass::Unknown_2C(event, x, y, mask);
-			if (!RenderObjGadgetClass::Unknown_30(x, y) || Unknown_6735A0(x, y)) {
+			if (!RenderObjGadgetClass::Is_Over(x, y) || Unknown_6735A0(x, y)) {
 				Drop_Focus();
 			} else if (mask & 1) {
 				Unknown_6732F0(x, y);
@@ -304,7 +304,7 @@ void TextEditorGadget::Unknown_6C()
 		RefCountPtr<FontSys> line = *it;
 		line->Unknown_6CE910(false);
 	}
-	Cursor->Unknown_685DD0();
+	Cursor->Hide();
 }
 
 // @0x672740
@@ -334,7 +334,7 @@ void TextEditorGadget::Set_Text(std::string &text)
 {
 	Edit->Set_String(const_cast<std::string &>(text));	// the client passes it as a reference
 	Update_Lines(true);
-	Slider->Unknown_A4(0, false);
+	Slider->Set_Value(0, false);
 }
 
 // @0x6729F0
@@ -398,7 +398,7 @@ void TextEditorGadget::Update_Lines(bool split)
 			}
 			if (Slider) {
 				Slider->Unknown_66FA90((float)LineCount, (float)rows, true);
-				Slider->Unknown_A4((float)TopLine, false);
+				Slider->Set_Value((float)TopLine, false);
 			}
 		}
 	}
@@ -414,7 +414,7 @@ void TextEditorGadget::Update_Lines(bool split)
 		index++;
 	}
 	if (!shown || Unknown_BE5F24 != this) {
-		Cursor->Unknown_685DD0();
+		Cursor->Hide();
 	}
 }
 
@@ -549,7 +549,7 @@ bool TextEditorGadget::Unknown_6732A0()
 {
 	if (Unknown_BE5F24 != this) {
 		Unknown_BE5F34 = 1;
-		Unknown_70();
+		Delete();
 		Unknown_68();
 		Unknown_A8 = Unknown_42EE00(true);
 		return true;
@@ -557,11 +557,11 @@ bool TextEditorGadget::Unknown_6732A0()
 	return false;
 }
 
-// NOT EXACT: ebx and ebp swapped (length / line), one fcomp scheduled after the column's copy
+// NOT EXACT: order (one fcomp scheduled after the column's copy; length declared after line gave the client's ebx / ebp)
 // @0x6732F0
 void TextEditorGadget::Unknown_6732F0(float x, float y)
 {
-	const Matrix3D &tm = Unknown_66C6C0();
+	const Matrix3D &tm = Get_Transform();
 	float top = tm[1][3];
 	float left = tm[0][3];
 	float sx = x * 640.0f - 320.0f;
@@ -570,13 +570,13 @@ void TextEditorGadget::Unknown_6732F0(float x, float y)
 	float py = top - sy;
 	int count = Split->Count();
 	int row = py / LineHeight + TopLine;
-	int length = 0;
 	if (count == 0) {
 		row = 0;
 	} else if (row >= count - 1) {
 		row = count - 1;
 	}
 	const char *line = Split->Get(row);
+	int length = 0;
 	if (line) {
 		length = strlen(line);
 	}

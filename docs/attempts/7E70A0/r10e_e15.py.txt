@@ -1,0 +1,21 @@
+HYPOTHESIS = ('0x7E70A0 R10e round 3 batch 15: on x0 (3): the Z product of x.Normalize (ours loads x.Z first, keeps 1/len, pops it; '
+              'client fmul [x.Z] consumes): y initialised at its declaration instead of set per case, x normalised through a '
+              'reference, case-1-only and case-2-only x0-style changes')
+FILE = 'app/client/emote_data.cpp'
+SYMBOL = 'EmoteDataClass::Unknown_7E70A0'
+ADDRESS = 0x7E70A0
+T = '\t\t\t'
+D = '\tVector3 pos, x(0.0f, 0.0f, 0.0f), y, z;\n'
+YS = T + 'y.Set(0.0f, 1.0f, 0.0f);\n'
+SRC = open(__import__('os').path.join(__import__('os').path.dirname(__import__('os').path.abspath(__file__)), '..', '..', FILE)).read()
+a = SRC.index('\t\tcase 1:\n\t\t{\n')
+c = SRC.index('\t\tcase 3:\n', a)
+CASES = SRC[a:c]
+FORMS = {
+    'y_init_noset': [(D, '\tVector3 pos, x(0.0f, 0.0f, 0.0f), y(0.0f, 1.0f, 0.0f), z;\n'), (CASES, CASES.replace(YS, ''))],
+    'xref': [(CASES, CASES.replace(T + 'x.Normalize();\n', T + 'Vector3 &xr = x;\n' + T + 'xr.Normalize();\n'))],
+    'x_int0': [(CASES, CASES.replace(', 0.0f, xs);', ', 0, xs);'))],
+    'z_init_x0': [(D, '\tVector3 pos, x(0.0f, 0.0f, 0.0f), y, z(0.0f, 0.0f, 0.0f);\n')],
+    'x_init_set': [(D, '\tVector3 pos, x, y, z;\n\tx.Set(0.0f, 0.0f, 0.0f);\n')],
+    'x_init_assign': [(D, '\tVector3 pos, y, z;\n\tVector3 x = Vector3(0.0f, 0.0f, 0.0f);\n')],
+}

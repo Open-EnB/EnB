@@ -71,11 +71,11 @@ void UIRadioAdminClass::Unknown_54()
 }
 
 // 0x5E4720
-void UIRadioAdminClass::Unknown_58()
+void UIRadioAdminClass::Activate()
 {
 	if (!Active) {
 		InterfaceSortScopeClass sort(this);	// NAME 1: neutral (D10)
-		ChatPanelUIBase::Unknown_58();
+		ChatPanelUIBase::Activate();
 		Unknown_5E4DB0();
 		Unknown_5E4E70();
 		Top = -1;
@@ -107,7 +107,7 @@ void UIRadioAdminClass::Unknown_60()
 }
 
 // 0x5E4B80
-bool UIRadioAdminClass::Unknown_68(int key)
+bool UIRadioAdminClass::Process_Input(int key)
 {
 	switch (key) {
 		case 1:
@@ -162,10 +162,10 @@ void UIRadioAdminClass::Unknown_5E4D10()
 		unsigned int index = Top + i;	// NAME 1: neutral (D10)
 		if (index < Names.size()) {
 			Texts[i]->Change_Text(Names[index].c_str(), 0);
-			Rows[i]->Unknown_40(true);
+			Rows[i]->Enable(true);
 		} else {
 			Texts[i]->Change_Text(" ", 0);
-			Rows[i]->Unknown_40(false);
+			Rows[i]->Enable(false);
 		}
 	}
 }
@@ -203,11 +203,11 @@ void UIRadioAdminClass::Unknown_5E4F10()
 	Top = -1;
 	Unknown_5E4C60(Names.size());
 	Selection = -1;
-	Buttons[1]->Unknown_40(false);
-	Buttons[2]->Unknown_40(false);
-	Buttons[3]->Unknown_40(false);
-	Buttons[4]->Unknown_40(false);
-	Buttons[5]->Unknown_40(false);
+	Buttons[1]->Enable(false);
+	Buttons[2]->Enable(false);
+	Buttons[3]->Enable(false);
+	Buttons[4]->Enable(false);
+	Buttons[5]->Enable(false);
 }
 
 // 0x5E5200
@@ -217,7 +217,7 @@ void UIRadioAdminClass::Unknown_5E5200()
 	float y;
 	Unknown_42ECF0(&x, &y);
 	for (int i = 0; i < 7; i++) {
-		if (Rows[i]->Unknown_30(x, y) || Top + i == Selection) {
+		if (Rows[i]->Is_Over(x, y) || Top + i == Selection) {
 			Texts[i]->Unknown_6CE910(true);
 		} else {
 			Texts[i]->Unknown_6CE910(false);
@@ -233,11 +233,11 @@ void UIRadioAdminClass::Unknown_5E5290(int index)
 		SpaceClientClass *sclient = (SpaceClientClass *)((ClientClass *)Client)->As_Space_Client();	// NAME 1: neutral (D10)
 		ChatPanelInterface *chat = sclient->ChatPanel.Peek();	// NAME 1: neutral (D10)
 		if (chat && chat->Unknown224) {
-			Buttons[1]->Unknown_40(true);
-			Buttons[2]->Unknown_40(true);
-			Buttons[3]->Unknown_40(true);
-			Buttons[4]->Unknown_40(true);
-			Buttons[5]->Unknown_40(true);
+			Buttons[1]->Enable(true);
+			Buttons[2]->Enable(true);
+			Buttons[3]->Enable(true);
+			Buttons[4]->Enable(true);
+			Buttons[5]->Enable(true);
 		}
 	}
 }
@@ -306,20 +306,20 @@ void UIRadioAdminClass::Unknown_5E5A40(bool on)
 	int i;
 	for (i = 0; i < 7; i++) {
 		if (Buttons[i]) {
-			Buttons[i]->Unknown_40(on);
+			Buttons[i]->Enable(on);
 		}
 	}
 	for (i = 0; i < 7; i++) {
 		if (Rows[i]) {
-			Rows[i]->Unknown_40(on);
+			Rows[i]->Enable(on);
 		}
 	}
 	if (Selection < 0) {
-		Buttons[1]->Unknown_40(false);
-		Buttons[2]->Unknown_40(false);
-		Buttons[3]->Unknown_40(false);
-		Buttons[4]->Unknown_40(false);
-		Buttons[5]->Unknown_40(false);
+		Buttons[1]->Enable(false);
+		Buttons[2]->Enable(false);
+		Buttons[3]->Enable(false);
+		Buttons[4]->Enable(false);
+		Buttons[5]->Enable(false);
 	}
 }
 

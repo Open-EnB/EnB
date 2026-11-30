@@ -1,0 +1,17 @@
+HYPOTHESIS = 'N7 ld5: names.push_back(name) (the implicit string conversion) made 0x479D00 exact with insert(end, 1, x) and a dead decorations.size(): which of the two devices are needed'
+FILE = 'app/shared/unknown_474530.cpp'
+SYMBOL = 'LandClass::Create_Decorations'
+ADDRESS = 0x479D00
+
+END = '\tBuild_Decorations(names, decorations);\n'
+PB = '\t\tdecoration.Transform = tm;\n\t\tdecorations.push_back(decoration);\n'
+INS = [(PB, '\t\tdecoration.Transform = tm;\n\t\tdecorations.insert(decorations.end(), 1, decoration);\n')]
+RD = [(END, '\tBuild_Decorations(names, decorations); decorations.size();\n')]
+NM2 = [('\t\tnames.push_back(std::string(name));\n', '\t\tnames.push_back(name);\n')]
+
+FORMS = {
+    'nm2': NM2,
+    'nm2_ins': NM2 + INS,
+    'nm2_rd': NM2 + RD,
+    'nm2_ins_rd': NM2 + INS + RD,
+}

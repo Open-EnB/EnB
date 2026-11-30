@@ -1,0 +1,31 @@
+HYPOTHESIS = 'N7 dm3: the client cuts sites 0-1 (binary op ctor out) and keeps 2-3 inline; ours (with dead sums) cuts the last sites first. A one-line file-static layer at sites 0-1 makes their expansion deeper (cut first); sweep the dead sums with it'
+FILE = 'app/shared/landdmap.cpp'
+SYMBOL = 'DisplacementMapLandClass::Unknown_468240'
+ADDRESS = 0x468240
+
+HDR = '// NOT EXACT: inline budget (the client inlines the unary operator- at all four sites, ours sends its ctor 0x468730 out; attempts.py show 0x468240)\n'
+S0 = '\tPlanes[0] = -(D3DXVECTOR4(m._41, m._42, m._43, m._44) - D3DXVECTOR4(m._11, m._12, m._13, m._14));\n'
+S1 = '\tPlanes[1] = -(D3DXVECTOR4(m._41, m._42, m._43, m._44) + D3DXVECTOR4(m._11, m._12, m._13, m._14));\n'
+END = '\tPlanes[3] = -(D3DXVECTOR4(m._41, m._42, m._43, m._44) + D3DXVECTOR4(m._21, m._22, m._23, m._24));\n'
+
+# helpers on the NOT EXACT line (no line added)
+HA = HDR.rstrip('\n') + '\nstatic inline D3DXVECTOR4 Side_Minus(const D3DXVECTOR4 &a, const D3DXVECTOR4 &b) { return -(a - b); } static inline D3DXVECTOR4 Side_Plus(const D3DXVECTOR4 &a, const D3DXVECTOR4 &b) { return -(a + b); }\n'
+# keep line count: replace the comment line by the helpers (the comment goes to the same line)
+HA = '// NOT EXACT: inline budget\tstatic inline int Dummy_Never(void);\n'
+LAYER = [(HDR, 'static inline D3DXVECTOR4 Side_Minus(const D3DXVECTOR4 &a, const D3DXVECTOR4 &b) { return -(a - b); } static inline D3DXVECTOR4 Side_Plus(const D3DXVECTOR4 &a, const D3DXVECTOR4 &b) { return -(a + b); }\n'),
+         (S0, '\tPlanes[0] = Side_Minus(D3DXVECTOR4(m._41, m._42, m._43, m._44), D3DXVECTOR4(m._11, m._12, m._13, m._14));\n'),
+         (S1, '\tPlanes[1] = Side_Plus(D3DXVECTOR4(m._41, m._42, m._43, m._44), D3DXVECTOR4(m._11, m._12, m._13, m._14));\n')]
+LAYER1 = [(HDR, 'static inline void Set_Side(D3DXVECTOR4 &p, const D3DXVECTOR4 &v) { p = -v; }\n'),
+          (S0, '\tSet_Side(Planes[0], D3DXVECTOR4(m._41, m._42, m._43, m._44) - D3DXVECTOR4(m._11, m._12, m._13, m._14));\n'),
+          (S1, '\tSet_Side(Planes[1], D3DXVECTOR4(m._41, m._42, m._43, m._44) + D3DXVECTOR4(m._11, m._12, m._13, m._14));\n')]
+
+
+def at(anchor, s):
+    return [(anchor, anchor.rstrip('\n') + s + '\n')]
+
+
+FORMS = {}
+for n in (0, 4, 8, 12, 16, 20, 24, 28):
+    s = ''.join(' (void)(m._11 + %d.0f);' % k for k in range(n))
+    FORMS['L%d' % n] = LAYER + (at(END, s) if n else [])
+    FORMS['S%d' % n] = LAYER1 + (at(END, s) if n else [])

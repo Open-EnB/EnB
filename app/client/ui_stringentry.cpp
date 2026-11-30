@@ -72,19 +72,19 @@ void UIPTradeCreditsClass::Unknown_54()
 	Unknown64.Unknown_6870E0(Unknown0AC, 6, View, 1, 0);
 	GadgetClass *back = new MovableUIBackGadget(Unknown_497300(InterfaceMesh->Peek_Mesh_Object()), Vector3(0.0f, 0.0f, 0.0f));	// NAME 1: neutral (D10)
 	Unknown64.Unknown_6870E0(back, 7, View, 1, 0);
-	Unknown_10();
+	Initialize();
 }
 
 // 0x649E90
-void UIPTradeCreditsClass::Unknown_58()
+void UIPTradeCreditsClass::Activate()
 {
 	if (!Active) {
 		InterfaceSortScopeClass sort(this);	// NAME 1: neutral (D10)
 		Unknown0C0 = 0;
 		for (int i = 0; i < 4; i++) {
-			Unknown0B0[i]->Unknown_40(true);
+			Unknown0B0[i]->Enable(true);
 		}
-		Unknown5BB320Class::Unknown_58();
+		Unknown5BB320Class::Activate();
 		Unknown0AC->Unknown_74(true);
 		Unknown0AC->Set_Text("", 0);
 		Unknown0CC = true;
@@ -99,7 +99,7 @@ void UIPTradeCreditsClass::Unknown_5C()
 			Unknown0AC->Unknown_74(false);
 		}
 		for (int i = 0; i < 4; i++) {
-			Unknown0B0[i]->Unknown_40(false);
+			Unknown0B0[i]->Enable(false);
 		}
 		Unknown5BB320Class::Unknown_5C();
 	}
@@ -122,7 +122,7 @@ void UIPTradeCreditsClass::Unknown_60()
 }
 
 // 0x64A110
-bool UIPTradeCreditsClass::Unknown_68(int key)
+bool UIPTradeCreditsClass::Process_Input(int key)
 {
 	switch (key) {
 		case 1:

@@ -20,10 +20,10 @@ Unknown515640Class::~Unknown515640Class()
 }
 
 // @0x515840
-void Unknown515640Class::Unknown_58()
+void Unknown515640Class::Activate()
 {
 	Unknown84 = new Unknown686010Class(View, Vector4(0.0f, 0.6f, 0.0f, 1.0f), Vector2(0.96f, 0.1f), Vector2(0.03f, 0.3f), 1, 2.4f);
-	InterfaceClass::Unknown_58();
+	InterfaceClass::Activate();
 }
 
 // @0x515930

@@ -1,0 +1,214 @@
+HYPOTHESIS = 'FpTTClass::Unknown_08 0x449EA0: re-measure; night 2026-11-28 lever 8 (a Vector2 built by its ctor stops a later compare hoisting) on heading / dir, lever 3 (x87 load order follows the first definition: initialise at the declaration)'
+FILE = 'app/shared/fp_tt.cpp'
+SYMBOL = 'Unknown_08'
+ADDRESS = 0x449EA0
+
+T = chr(9)
+NL = chr(10)
+
+_head = T + 'Vector2 heading;' + NL + T + 'heading.X = x_axis.X;' + NL + T + 'heading.Y = x_axis.Y;'
+S_head = (_head, T + 'Vector2 heading(x_axis.X, x_axis.Y);' + NL + NL)
+_hinv = T * 2 + 'heading.X = inv * x_axis.X;' + NL + T * 2 + 'heading.Y = inv * x_axis.Y;'
+S_hinv = (_hinv, T * 2 + 'heading = Vector2(inv * x_axis.X, inv * x_axis.Y);' + NL)
+S_hinv_set = (_hinv, T * 2 + 'heading.Set(inv * x_axis.X, inv * x_axis.Y);' + NL)
+_dir1 = T * 4 + 'dir.X = inv * sx;' + NL + T * 4 + 'dir.Y = inv * away.X;'
+S_dir1 = (_dir1, T * 4 + 'dir = Vector2(inv * sx, inv * away.X);' + NL)
+_dir2 = T * 4 + 'dir.X = inv * fx;' + NL + T * 4 + 'dir.Y = inv * fy;'
+S_dir2 = (_dir2, T * 4 + 'dir = Vector2(inv * fx, inv * fy);' + NL)
+_dir3 = T * 4 + 'dir.X = 1.0f;' + NL + T * 4 + 'dir.Y = 0.0f;'
+S_dir3 = (_dir3, T * 4 + 'dir = Vector2(1.0f, 0.0f);' + NL)
+_xy = T + 'float xy_len = 1.0f;'
+
+FORMS = {
+    'head_ctor': [S_head],
+    'head_inv_ctor': [S_hinv],
+    'head_inv_set': [S_hinv_set],
+    'head_both': [S_head, S_hinv],
+    'dir1': [S_dir1],
+    'dir2': [S_dir2],
+    'dir3': [S_dir3],
+    'dir_all': [S_dir1, S_dir2, S_dir3],
+}
+HYPOTHESIS = 'FpTTClass::Unknown_08 0x449EA0 r11: the client stores target_climb (c, c * slope) to memory and drops c, keeping MaxPitchCos / Sin on the FPU; ours keeps c on the FPU (target.X propagated) and copies the members to slots: target_climb built by other ctor / operator forms (night 2026-11-28 lever 8, lever 3: by-value operator result)'
+FILE = 'app/shared/fp_tt.cpp'
+SYMBOL = 'Unknown_08'
+ADDRESS = 0x449EA0
+
+T = chr(9)
+NL = chr(10)
+
+_tc = T * 3 + 'float c = WWMath::Inv_Sqrt(slope * slope + 1.0f);' + NL + T * 3 + 'Vector2 target_climb(c, c * slope);'
+
+
+def R(a, b):
+    return [(_tc, T * 3 + a + NL + T * 3 + b)]
+
+
+FORMS = {
+    'members': R('float c = WWMath::Inv_Sqrt(slope * slope + 1.0f);', 'Vector2 target_climb; target_climb.X = c; target_climb.Y = c * slope;'),
+    'set': R('float c = WWMath::Inv_Sqrt(slope * slope + 1.0f);', 'Vector2 target_climb; target_climb.Set(c, c * slope);'),
+    'op_mul': R('float c = WWMath::Inv_Sqrt(slope * slope + 1.0f);', 'Vector2 target_climb = Vector2(1.0f, slope) * c;'),
+    'op_mul_l': R('float c = WWMath::Inv_Sqrt(slope * slope + 1.0f);', 'Vector2 target_climb = c * Vector2(1.0f, slope);'),
+    'slope_c': R('float c = WWMath::Inv_Sqrt(slope * slope + 1.0f);', 'Vector2 target_climb(c, slope * c);'),
+    'x_then_y': R('Vector2 target_climb(WWMath::Inv_Sqrt(slope * slope + 1.0f), 0.0f);', 'target_climb.Y = target_climb.X * slope;'),
+    'x_then_y2': R('Vector2 target_climb; target_climb.X = WWMath::Inv_Sqrt(slope * slope + 1.0f);', 'target_climb.Y = target_climb.X * slope;'),
+    'copy': R('float c = WWMath::Inv_Sqrt(slope * slope + 1.0f);', 'Vector2 target_climb = Vector2(c, c * slope);'),
+    'mul_assign': R('float c = WWMath::Inv_Sqrt(slope * slope + 1.0f);', 'Vector2 target_climb(1.0f, slope); target_climb *= c;'),
+}
+HYPOTHESIS = 'FpTTClass::Unknown_08 0x449EA0 batch c on op_mul (target_climb = Vector2(1.0f, slope) * c: 185 -> 182, r11 registers-masked 40 -> 11): the tail x / z store-reload pairs and the negative-turn load order (night 2026-11-28 lever 3: definition order / by-value operator results; lever 8)'
+FILE = 'app/shared/fp_tt.cpp'
+SYMBOL = 'Unknown_08'
+ADDRESS = 0x449EA0
+
+T = chr(9)
+NL = chr(10)
+
+_tc = T * 3 + 'float c = WWMath::Inv_Sqrt(slope * slope + 1.0f);' + NL + T * 3 + 'Vector2 target_climb(c, c * slope);'
+OPM = (_tc, T * 3 + 'float c = WWMath::Inv_Sqrt(slope * slope + 1.0f);' + NL + T * 3 + 'Vector2 target_climb = Vector2(1.0f, slope) * c;')
+OPM_NOC = (_tc, T * 3 + NL + T * 3 + 'Vector2 target_climb = Vector2(1.0f, slope) * WWMath::Inv_Sqrt(slope * slope + 1.0f);')
+OPM_CTOR = (_tc, T * 3 + 'float c = WWMath::Inv_Sqrt(slope * slope + 1.0f);' + NL + T * 3 + 'Vector2 target_climb(Vector2(1.0f, slope) * c);')
+
+_x = T * 2 + 'Vector3 x(climb.X * heading.X, climb.X * heading.Y, climb.Y);' + NL + T * 2 + 'pos += x * dist;'
+_z = T * 2 + 'Vector3 z(-(climb.Y * heading.X), y.X * climb.Y, heading.X * x.X - y.X * x.Y);'
+
+
+def X(a, b):
+    return (_x, T * 2 + a + NL + T * 2 + b)
+
+
+FORMS = {
+    'opm': [OPM],
+    'opm_noc': [OPM_NOC],
+    'opm_ctor': [OPM_CTOR],
+    'x_assign': [OPM, X('Vector3 x = Vector3(climb.X * heading.X, climb.X * heading.Y, climb.Y);', 'pos += x * dist;')],
+    'dist_x': [OPM, X('Vector3 x(climb.X * heading.X, climb.X * heading.Y, climb.Y);', 'pos += dist * x;')],
+    'x_heading_climb': [OPM, X('Vector3 x(heading.X * climb.X, heading.Y * climb.X, climb.Y);', 'pos += x * dist;')],
+    'x_members': [OPM, X('Vector3 x; x.X = climb.X * heading.X; x.Y = climb.X * heading.Y; x.Z = climb.Y;', 'pos += x * dist;')],
+    'pos_set': [OPM, X('Vector3 x(climb.X * heading.X, climb.X * heading.Y, climb.Y);', 'pos = pos + x * dist;')],
+    'z_members': [OPM, (_z, T * 2 + 'Vector3 z; z.X = -(climb.Y * heading.X); z.Y = y.X * climb.Y; z.Z = heading.X * x.X - y.X * x.Y;')],
+}
+HYPOTHESIS = 'FpTTClass::Unknown_08 0x449EA0 batch d on x_members (177): the tail copies heading.X into y.Y where the client does not: y / z spelled by members or with heading.X read in place (night 2026-11-28 lever 3 / 8)'
+FILE = 'app/shared/fp_tt.cpp'
+SYMBOL = 'Unknown_08'
+ADDRESS = 0x449EA0
+
+T = chr(9)
+NL = chr(10)
+
+_tc = T * 3 + 'float c = WWMath::Inv_Sqrt(slope * slope + 1.0f);' + NL + T * 3 + 'Vector2 target_climb(c, c * slope);'
+OPM = (_tc, T * 3 + 'float c = WWMath::Inv_Sqrt(slope * slope + 1.0f);' + NL + T * 3 + 'Vector2 target_climb = Vector2(1.0f, slope) * c;')
+_x = T * 2 + 'Vector3 x(climb.X * heading.X, climb.X * heading.Y, climb.Y);'
+XM = (_x, T * 2 + 'Vector3 x; x.X = climb.X * heading.X; x.Y = climb.X * heading.Y; x.Z = climb.Y;')
+_y = T * 2 + 'Vector3 y(-heading.Y, heading.X, 0.0f);'
+_z = T * 2 + 'Vector3 z(-(climb.Y * heading.X), y.X * climb.Y, heading.X * x.X - y.X * x.Y);'
+B = [OPM, XM]
+
+FORMS = {
+    'xm': B,
+    'y_members': B + [(_y, T * 2 + 'Vector3 y; y.X = -heading.Y; y.Y = heading.X; y.Z = 0.0f;')],
+    'y_members_z': B + [(_y, T * 2 + 'Vector3 y; y.X = -heading.Y; y.Y = heading.X; y.Z = 0.0f;'),
+                        (_z, T * 2 + 'Vector3 z; z.X = -(climb.Y * heading.X); z.Y = y.X * climb.Y; z.Z = heading.X * x.X - y.X * x.Y;')],
+    'z_members': B + [(_z, T * 2 + 'Vector3 z; z.X = -(climb.Y * heading.X); z.Y = y.X * climb.Y; z.Z = heading.X * x.X - y.X * x.Y;')],
+    'z_yy': B + [(_z, T * 2 + 'Vector3 z(-(climb.Y * y.Y), y.X * climb.Y, y.Y * x.X - y.X * x.Y);')],
+    'z_members_yy': B + [(_z, T * 2 + 'Vector3 z; z.X = -(climb.Y * heading.X); z.Y = y.X * climb.Y; z.Z = y.Y * x.X - y.X * x.Y;')],
+    'y_set': B + [(_y, T * 2 + 'Vector3 y; y.Set(-heading.Y, heading.X, 0.0f);')],
+}
+HYPOTHESIS = 'FpTTClass::Unknown_08 0x449EA0 batch e on y_members (173): the client copies MaxSlope into a slot with mov (a by-value inline parameter) and compares against -MaxSlope read in place: WWMath::Clamp(slope, -MaxSlope, MaxSlope) (bytes: 0x44A3DA-0x44A426)'
+FILE = 'app/shared/fp_tt.cpp'
+SYMBOL = 'Unknown_08'
+ADDRESS = 0x449EA0
+
+T = chr(9)
+NL = chr(10)
+
+_tc = T * 3 + 'float c = WWMath::Inv_Sqrt(slope * slope + 1.0f);' + NL + T * 3 + 'Vector2 target_climb(c, c * slope);'
+OPM = (_tc, T * 3 + 'float c = WWMath::Inv_Sqrt(slope * slope + 1.0f);' + NL + T * 3 + 'Vector2 target_climb = Vector2(1.0f, slope) * c;')
+_x = T * 2 + 'Vector3 x(climb.X * heading.X, climb.X * heading.Y, climb.Y);'
+XM = (_x, T * 2 + 'Vector3 x; x.X = climb.X * heading.X; x.Y = climb.X * heading.Y; x.Z = climb.Y;')
+_y = T * 2 + 'Vector3 y(-heading.Y, heading.X, 0.0f);'
+YM = (_y, T * 2 + 'Vector3 y; y.X = -heading.Y; y.Y = heading.X; y.Z = 0.0f;')
+B = [OPM, XM, YM]
+_cl = T * 4 + 'float max_s = MaxSlope; slope = -(inv * away.Z); if (slope < -max_s) slope = -max_s; else if (slope > max_s) slope = max_s;'
+
+
+def C(s):
+    return B + [(_cl, T * 4 + s)]
+
+
+FORMS = {
+    'ym': B,
+    'clamp1': C('slope = WWMath::Clamp(-(inv * away.Z), -MaxSlope, MaxSlope);'),
+    'clamp2': C('slope = -(inv * away.Z); slope = WWMath::Clamp(slope, -MaxSlope, MaxSlope);'),
+    'clamp3': C('slope = WWMath::Clamp(-inv * away.Z, -MaxSlope, MaxSlope);'),
+    'clamp4': C('slope = -WWMath::Clamp(inv * away.Z, -MaxSlope, MaxSlope);'),
+    'clamp5': C('slope = WWMath::Clamp(-(away.Z * inv), -MaxSlope, MaxSlope);'),
+}
+HYPOTHESIS = 'FpTTClass::Unknown_08 0x449EA0 batch f on ym + clamp2 (173): this in ebp in the client, target in ebp in ours: weight forms (night 2026-11-28 lever 2: a block-scoped self copy; lever 4: address taken; the box loop reading target through a pointer)'
+FILE = 'app/shared/fp_tt.cpp'
+SYMBOL = 'Unknown_08'
+ADDRESS = 0x449EA0
+
+T = chr(9)
+NL = chr(10)
+
+_tc = T * 3 + 'float c = WWMath::Inv_Sqrt(slope * slope + 1.0f);' + NL + T * 3 + 'Vector2 target_climb(c, c * slope);'
+OPM = (_tc, T * 3 + 'float c = WWMath::Inv_Sqrt(slope * slope + 1.0f);' + NL + T * 3 + 'Vector2 target_climb = Vector2(1.0f, slope) * c;')
+_x = T * 2 + 'Vector3 x(climb.X * heading.X, climb.X * heading.Y, climb.Y);'
+XM = (_x, T * 2 + 'Vector3 x; x.X = climb.X * heading.X; x.Y = climb.X * heading.Y; x.Z = climb.Y;')
+_y = T * 2 + 'Vector3 y(-heading.Y, heading.X, 0.0f);'
+YM = (_y, T * 2 + 'Vector3 y; y.X = -heading.Y; y.Y = heading.X; y.Z = 0.0f;')
+_cl = T * 4 + 'float max_s = MaxSlope; slope = -(inv * away.Z); if (slope < -max_s) slope = -max_s; else if (slope > max_s) slope = max_s;'
+CL2 = (_cl, T * 4 + 'slope = -(inv * away.Z); slope = WWMath::Clamp(slope, -MaxSlope, MaxSlope);')
+B = [OPM, XM, YM, CL2]
+
+_loop1 = T * 2 + 'float over = target[axis] - box_max[axis];'
+_loop2 = T * 3 + 'over = box_min[axis] - target[axis];'
+_reach = T + 'float reach = dist * MaxYawInv * 1.15f;'
+_now = T + 'aims[Unknown_BE350C] = target - now;'
+
+FORMS = {
+    'b': B,
+    'loop_ptr': B + [(_reach, T + 'float reach = dist * MaxYawInv * 1.15f; const Vector3 *goal = &target;'),
+                     (_loop1, T * 2 + 'float over = (*goal)[axis] - box_max[axis];'), (_loop2, T * 3 + 'over = box_min[axis] - (*goal)[axis];')],
+    'loop_fptr': B + [(_reach, T + 'float reach = dist * MaxYawInv * 1.15f; const float *goal = &target.X;'),
+                      (_loop1, T * 2 + 'float over = goal[axis] - box_max[axis];'), (_loop2, T * 3 + 'over = box_min[axis] - goal[axis];')],
+    'tail_self': B + [(_reach, T + 'FpTTClass *tt = this; float reach = dist * tt->MaxYawInv * 1.15f;')],
+    'reach_first': B + [(_now, T + 'aims[Unknown_BE350C] = target - now; float reach = dist * MaxYawInv * 1.15f;'), (_reach, T)],
+    'aim_ref': B + [(_now, T + 'Vector3 &aim = aims[Unknown_BE350C]; aim = target - now;'),
+                    (T + 'aims[Unknown_BE350C].Normalize();', T + 'aim.Normalize();')],
+}
+HYPOTHESIS = 'FpTTClass::Unknown_08 0x449EA0 batch g on the committed form (173): the client keeps list and i in slots and re-reads them in the loop (night 2026-11-28 lever 4: the client took the address; an unreachable call taking &x after the last return)'
+FILE = 'app/shared/fp_tt.cpp'
+SYMBOL = 'Unknown_08'
+ADDRESS = 0x449EA0
+
+T = chr(9)
+NL = chr(10)
+
+_list = T + 'std::vector<DynamicObjectClass *> &list = proxim.Unknown_4568E0();'
+_cnt = T + 'int count = list.size();'
+_for = T * 2 + 'for (int i = 0; i < count; i++) {' + NL + T * 3 + 'DynamicObjectClass *obj = list[i];'
+_ret = T + 'return(result);' + NL + '}' + NL + NL + '// 0x44AC40'
+
+
+def RET(x):
+    return (_ret, T + 'return(result); extern void Address_Taken(const void *); ' + x + NL + '}' + NL + NL + '// 0x44AC40')
+
+
+LP = [(_list, T + 'std::vector<DynamicObjectClass *> *lp = &proxim.Unknown_4568E0();'),
+      (_cnt, T + 'int count = lp->size();'),
+      (_for, T * 2 + 'for (int i = 0; i < count; i++) {' + NL + T * 3 + 'DynamicObjectClass *obj = (*lp)[i];')]
+IFS = [(_for, T * 2 + 'int i; for (i = 0; i < count; i++) {' + NL + T * 3 + 'DynamicObjectClass *obj = list[i];')]
+IFS_LP = [(_list, T + 'std::vector<DynamicObjectClass *> *lp = &proxim.Unknown_4568E0();'),
+          (_cnt, T + 'int count = lp->size(); int i;'),
+          (_for, T * 2 + 'for (i = 0; i < count; i++) {' + NL + T * 3 + 'DynamicObjectClass *obj = (*lp)[i];')]
+FS_I = [(_cnt, T + 'int count = list.size(); int i;'),
+        (_for, T * 2 + 'for (i = 0; i < count; i++) {' + NL + T * 3 + 'DynamicObjectClass *obj = list[i];')]
+
+FORMS = {
+    'lp_addr': LP + [RET('if (0) Address_Taken(&lp);')],
+    'i_addr': FS_I + [RET('if (0) Address_Taken(&i);')],
+    'lp_i_addr': IFS_LP + [RET('if (0) { Address_Taken(&lp); Address_Taken(&i); }')],
+    'list_addr': [RET('if (0) Address_Taken(&list);')],
+    'count_addr': [RET('if (0) Address_Taken(&count);')],
+}

@@ -85,7 +85,7 @@ void UIComboBoxTextClass::Init()
 }
 
 // 0x578490: the pointer (0..1 across the screen) in the 640 x 480 layout the text sits in
-bool UIComboBoxTextClass::Unknown_30(float x, float y)
+bool UIComboBoxTextClass::Is_Over(float x, float y)
 {
 	if (RObj && !RObj->Is_Hidden() && RObj->Peek_Scene() && Is_Enabled()) {
 		Vector3 pos = Text->Get_Position();
@@ -147,7 +147,7 @@ UIComboBoxClass::UIComboBoxClass(InterfaceClass *owner, LayerClass *layer, Rende
 	}
 	AttachBone = Model->Get_Bone_Index(name);
 	Init(NULL);
-	InterfaceClass::Unknown_58();
+	InterfaceClass::Activate();
 }
 
 // Init gets the client, not the owner (0x578C6A pushes [esp+0x28], the second parameter; A4's args audit, 2026-11-26)
@@ -252,7 +252,7 @@ void UIComboBoxClass::Init(SpaceClientClass *client)
 			row = new UIComboBoxTextClass(Mesh, bone, Layer, right - left);
 		}
 		row->Unknown_65FFA0(-3);
-		row->Unknown_40(false);
+		row->Enable(false);
 		row->Unknown_8C(true);
 		Unknown64.Unknown_6870E0(row, i + 3, View, true, false);
 		Rows.push_back(row);
@@ -288,9 +288,9 @@ void UIComboBoxClass::Init(SpaceClientClass *client)
 }
 
 // 0x579D80
-void UIComboBoxClass::Unknown_58()
+void UIComboBoxClass::Activate()
 {
-	InterfaceClass::Unknown_58();
+	InterfaceClass::Activate();
 }
 
 // 0x579DA0
@@ -321,7 +321,7 @@ void UIComboBoxClass::Unknown_7C(UIViewClass *view, bool arg)
 
 // NOT EXACT: inline-budget (the client calls Scroll_To_Selected 0x57B2F0 and the items' size(); ours expands them)
 // 0x57A060
-bool UIComboBoxClass::Unknown_68(int key)
+bool UIComboBoxClass::Process_Input(int key)
 {
 	switch (key) {
 		case 1:
@@ -352,7 +352,7 @@ void UIComboBoxClass::Update_Rows()
 	for (int i = 0; i < NumRows; i++) {
 		if (i <= RowsShown && RowsShown != 0.0f && i + TopItem < Items.size()) {
 			if (Rows[i]->Unknown5C_02) {
-				Rows[i]->Unknown_40(true);
+				Rows[i]->Enable(true);
 				Rows[i]->Unknown_8C(false);
 			}
 			Rows[i]->Text->Change_Text(Items[i + TopItem].c_str(), 0);
@@ -363,7 +363,7 @@ void UIComboBoxClass::Update_Rows()
 			}
 		} else {
 			if (!(Rows[i]->Unknown5C_02)) {
-				Rows[i]->Unknown_40(false);
+				Rows[i]->Enable(false);
 				Rows[i]->Unknown_8C(true);
 			}
 			Rows[i]->Text->Change_Text(" ", 0);
@@ -379,7 +379,7 @@ void UIComboBoxClass::Select(int index)
 	}
 	Selected = index;
 	Show_Selected();
-	Owner->Unknown_68(SelectKey);
+	Owner->Process_Input(SelectKey);
 }
 
 // 0x57AD50
@@ -412,14 +412,14 @@ void UIComboBoxClass::Update_Drop_Down()
 				RowsShown = 0;
 				State = 0;
 				drop->Set_Hidden(1);
-				Rows[0]->Unknown_40(false);
+				Rows[0]->Enable(false);
 				Rows[0]->Unknown_8C(true);
 				Unknown_BE5BC4 = NULL;
 				if ((int)Items.size() > NumRows) {
 					Unknown_5C();
 					Slider->Unknown_66E3A0();
-					Slider->Unknown_40(false);
-					Unknown_58();
+					Slider->Enable(false);
+					Activate();
 				}
 			}
 			Update_Rows();
@@ -429,21 +429,21 @@ void UIComboBoxClass::Update_Drop_Down()
 				Slider->Unknown_66FD80(false);
 			}
 			if (State == 0) {
-				Owner->Unknown_68(ToggleKey);
+				Owner->Process_Input(ToggleKey);
 			}
 			break;
 		case 1:
 			if (drop->Is_Hidden()) {
 				Unknown_BE5BC4 = this;
-				Owner->Unknown_68(ToggleKey);
+				Owner->Process_Input(ToggleKey);
 				Unknown_5C();
 				drop->Set_Hidden(0);
 				if ((int)Items.size() > NumRows) {
 					Slider->Unknown_66E460(Unknown_497300(Mesh->Peek_Object()), false, 0);
 					Slider->Unknown_66FA90((float)(Items.size() - NumRows + 1), 1.0f, true);
-					Slider->Unknown_40(true);
+					Slider->Enable(true);
 					Slider->Unknown_66FD80(false);
-					Slider->Unknown_A4((float)TopItem, 0);
+					Slider->Set_Value((float)TopItem, 0);
 				}
 				if ((int)Items.size() > NumRows && Slider->Is_Enabled()) {
 					TopItem = min((unsigned)Selected, Items.size() - NumRows);
@@ -451,7 +451,7 @@ void UIComboBoxClass::Update_Drop_Down()
 				} else {
 					TopItem = 0;
 				}
-				Unknown_58();
+				Activate();
 			}
 			RowsShown += step;
 			if (RowsShown >= (float)NumRows) {
@@ -468,10 +468,10 @@ void UIComboBoxClass::Update_Drop_Down()
 					Slider->Unknown_66E3A0();
 					Slider->Unknown_66E460(Unknown_497300(Mesh->Peek_Object()), false, 0);
 					Slider->Unknown_66FA90((float)(Items.size() - NumRows + 1), 1.0f, true);
-					Slider->Unknown_40(true);
-					Slider->Unknown_A4((float)TopItem, 0);
+					Slider->Enable(true);
+					Slider->Set_Value((float)TopItem, 0);
 				}
-				Unknown_58();
+				Activate();
 			}
 			Update_Rows();
 			Anim->Set_Frame(1, RowsShown);
@@ -554,10 +554,10 @@ void UIComboBoxClass::Scroll_To_Selected()
 void UIComboBoxClass::Enable(bool on)
 {
 	if (Arrow) {
-		Arrow->Unknown_40(on);
+		Arrow->Enable(on);
 	}
 	if (TextField) {
-		TextField->Unknown_40(on);
+		TextField->Enable(on);
 	}
 	Close_Drop_Down();
 }
@@ -590,7 +590,7 @@ bool UIComboBoxClass::Has_Label()
 void UIComboBoxClass::Hide_Arrow(bool on)
 {
 	ArrowHidden = on;
-	Arrow->Unknown_40(!on);
+	Arrow->Enable(!on);
 	Arrow->Unknown_8C(on);
 }
 
@@ -609,12 +609,12 @@ bool UIComboBoxClass::Is_Pointer_Over()
 {
 	float x, y;
 	Unknown_42ECF0(&x, &y);
-	if (TextField->Unknown_30(x, y)) {
+	if (TextField->Is_Over(x, y)) {
 		return(true);
 	}
 	if (State == 3) {
 		for (int i = 0; i < NumRows; i++) {
-			if (Rows[i]->Unknown_30(x, y)) {
+			if (Rows[i]->Is_Over(x, y)) {
 				return(true);
 			}
 		}

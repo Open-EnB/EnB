@@ -22,10 +22,10 @@ class Unknown5DD960Class : public Unknown5BE4F0Class	// NAME 1: neutral (D10)
 public:
 	Unknown5DD960Class(UIViewClass *view, UIMeshClass *mesh, const LayerClass &layer);	// 0x5DD960  // NAME 1 [view, mesh, layer]: what it does with them
 	virtual ~Unknown5DD960Class();						// 0x5DDAE0 (deleting 0x5DDAB0)
-	virtual void Unknown_58();							// 0x5DDB20
+	virtual void Activate();							// 0x5DDB20  // NAME 3: override of the NAME 5 virtual
 	virtual void Unknown_5C();							// 0x5DDB40
 	virtual void Unknown_60();							// 0x5DDC20
-	virtual bool Unknown_68(int key);					// 0x5DDB60 (ids 6 / 7 / 8: facing, tracking, orient)  // NAME 2 [key]: InterfaceClass's
+	virtual bool Process_Input(int key);					// 0x5DDB60 (ids 6 / 7 / 8: facing, tracking, orient)  // NAME 2 [key]: InterfaceClass's  // NAME 3: override of the NAME 5 virtual
 	virtual int Unknown_8C() { return(10); }			// +0x8C 0x5DDA90
 
 	GadgetClass *Buttons[4];							// +0x188 (the constructor's [1..3]: face, target, orient)  // NAME 2: what it holds

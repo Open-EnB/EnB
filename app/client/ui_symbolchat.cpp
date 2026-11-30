@@ -201,7 +201,7 @@ void UISymbolChatClass::Unknown_64AF80()
 }
 
 // 0x64B050
-void UISymbolChatClass::Unknown_58()
+void UISymbolChatClass::Activate()
 {
 	if (!Is_Active()) {
 		InterfaceSortScopeClass scope(this);
@@ -213,7 +213,7 @@ void UISymbolChatClass::Unknown_58()
 		y = 240.0f - y * 480.0f;
 		Window->Set_Center(Vector2(x, y));
 		Window->Add_To_Scene((SceneClass *)View->Unknown_50());
-		InterfaceClass::Unknown_58();
+		InterfaceClass::Activate();
 		SoundLibrary::Play_2D_Sound("fontclick.wav", 2);
 	}
 }
@@ -229,7 +229,7 @@ void UISymbolChatClass::Unknown_5C()
 }
 
 // 0x64B1C0
-bool UISymbolChatClass::Unknown_68(int key)
+bool UISymbolChatClass::Process_Input(int key)
 {
 	if (key) {
 		Unknown84 = key;
@@ -254,7 +254,7 @@ void UISymbolChatClass::Unknown_60()
 		float x;
 		float y;
 		Unknown_42ECF0(&x, &y);
-		if (!Gadget->Unknown_30(x, y)) {
+		if (!Gadget->Is_Over(x, y)) {
 			if (Unknown_42EC60(1, 0) || Unknown_42EC60(2, 0)) {
 				Unknown_5C();
 			}

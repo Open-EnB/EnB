@@ -9,22 +9,22 @@
 List<DataNode<UnknownGadgetBase00Class *> *> GClass::_Nodes;	// 0xBE39F8 (table 0xAEAB58)
 DynamicVectorClass<GClass *> GClass::_DirtyList;				// 0xBE3A18 (table 0xAEAB5C)
 
-// NOT EXACT: order-only (0.65; the client saves esi before the first test, VC6 after the Is_Valid tests; fifteen forms, attempts.py show 0x4A17B0)
+// 0x4A17B0 calls each listed object's Unknown_08 (the list's end node, whose Next() is NULL, holds none)
 void GClass::Unknown_4A17B0()
 {
 	if (_Nodes.First()->Is_Valid()) {
 		DataNode<UnknownGadgetBase00Class *> *node = _Nodes.First();
 		while (node != NULL) {
+			// the client tests Next() itself and leaves the loop, then reads it again into next
+			if (node->Next() == NULL) break;
 			DataNode<UnknownGadgetBase00Class *> *next = node->Next();
-			if (next != NULL) {
-				node->Get()->Unknown_08();
-			}
+			node->Get()->Unknown_08();
 			node = next;
 		}
 	}
 }
 
-void GClass::Unknown_10()
+void GClass::Initialize()
 {
 	GenericNode *node = Unknown_04();
 	if (node != NULL) {
@@ -76,10 +76,10 @@ bool GClass::Unknown_30(GClass *target, GClassTargetNode *node)
 
 bool GClass::Unknown_14(int unknown1, int unknown2, char *buffer, int size)
 {
-	if (Unknown_0C() == NULL) {
+	if (Get_Name() == NULL) {
 		return(false);
 	}
-	strncpy(buffer, Unknown_0C(), size);
+	strncpy(buffer, Get_Name(), size);
 	bool result = (unknown2 < 1);
 	return(result);
 }

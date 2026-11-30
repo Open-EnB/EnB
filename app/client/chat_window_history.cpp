@@ -437,7 +437,7 @@ int ChatWindowHistory::Unknown_682880()
 	return (count > 0) ? count : 0;
 }
 
-bool ChatWindowHistory::Unknown_14(const char *command)
+bool ChatWindowHistory::Handle_Chat_Command(const char *command)
 {
 	if (strncmp(command, "/chat page", strlen("/chat page")) == 0) {
 		Unknown5C = !Unknown5C;

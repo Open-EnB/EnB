@@ -1,0 +1,11 @@
+HYPOTHESIS = 'night lever (test-Next-and-break, 0x4A17B0 / 0x7EC7C0): the object walk tests Next() inside the loop and breaks'
+FILE = 'app/client/mainview.cpp'
+SYMBOL = 'MainViewClass::Unknown_60'
+ADDRESS = 0x512BB0
+
+OLD = '\twhile (node && node->Next()) {\n\t\tClientObjectClass *object = node->Get_Record();'
+FORMS = {
+    'brk': [(OLD, '\twhile (node) { if (!node->Next()) break;\n\t\tClientObjectClass *object = node->Get_Record();')],
+    'brk_eq': [(OLD, '\twhile (node != NULL) { if (node->Next() == NULL) break;\n\t\tClientObjectClass *object = node->Get_Record();')],
+    'for_brk': [(OLD, '\tfor (; node; ) { if (!node->Next()) break;\n\t\tClientObjectClass *object = node->Get_Record();')],
+}

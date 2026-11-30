@@ -136,12 +136,12 @@ void UIStringListClass::Add(int id, const char *string)
 
 
 
-void UIStringListClass::Unknown_58()
+void UIStringListClass::Activate()
 {
 	if (!Active) {
 		Refresh();
 		Update_Scroll_Bar();
-		InterfaceClass::Unknown_58();
+		InterfaceClass::Activate();
 	}
 }
 
@@ -160,7 +160,7 @@ void UIStringListClass::Unknown_60()
 }
 
 
-bool UIStringListClass::Unknown_68(int key)
+bool UIStringListClass::Process_Input(int key)
 {
 	switch (key) {
 		case 1:

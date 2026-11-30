@@ -234,10 +234,10 @@ void LineDisplayInterface::Unknown_54()
 }
 
 
-void LineDisplayInterface::Unknown_58()
+void LineDisplayInterface::Activate()
 {
 	UnknownB8 = false;
-	InterfaceClass::Unknown_58();
+	InterfaceClass::Activate();
 }
 
 
@@ -285,7 +285,7 @@ void LineDisplayInterface::Unknown_70(ControlKeysManager *manager)
 	manager->Add_Keys((ControlKeyListClass *)Unknown4C, std::string("Next Ephemeral History"), (void *)2, 0);
 }
 
-void LineDisplayInterface::Unknown_74(ControlKeysManager *manager)
+void LineDisplayInterface::Set_Control_Keys(ControlKeysManager *manager)
 {
 	FAIL_IF(!manager) return;
 	manager->Remove_Keys((ControlKeyListClass *)Unknown4C, std::string("Prev Ephemeral History"), 0);
@@ -417,7 +417,7 @@ void LineDisplayInterface::Unknown_60()
 }
 
 
-bool LineDisplayInterface::Unknown_68(int key)
+bool LineDisplayInterface::Process_Input(int key)
 {
 	switch (key) {
 		case 1:

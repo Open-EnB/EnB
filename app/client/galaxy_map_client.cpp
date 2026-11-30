@@ -130,58 +130,58 @@ void GalaxyMapClient::Unknown_7A4C50(SpaceClientClass *sclient, LinearBuffer &bu
 
 
 // 0x7A4FC0
-void GalaxyMapClient::Unknown_7A4FC0(LinearBuffer &buffer)
+void GalaxyMapClient::Add_System(LinearBuffer &buffer)
 {
 	RefCountPtr<GalaxyMapSystemClass> system = GalaxyMapSystemClass::Create();
 	system->Read(&buffer);
-	Add_System(system);
+	GalaxyMapClass::Add_System(system);
 
 	G_ASSERT(Version);
 	Version++;
 }
 // 0x7A50A0
-void GalaxyMapClient::Unknown_7A50A0(LinearBuffer &buffer)
+void GalaxyMapClient::Add_Sector(LinearBuffer &buffer)
 {
 	RefCountPtr<GalaxyMapSectorClass> sector = GalaxyMapSectorClass::Create();
 	sector->Read(&buffer);
-	Add_Sector(sector);
+	GalaxyMapClass::Add_Sector(sector);
 
 	G_ASSERT(Version);
 	Version++;
 }
 // 0x7A5180
-void GalaxyMapClient::Unknown_7A5180(LinearBuffer &buffer)
+void GalaxyMapClient::Add_Gate(LinearBuffer &buffer)
 {
 	RefCountPtr<GalaxyMapGateClass> gate = GalaxyMapGateClass::Create();
 	gate->Read(&buffer);
-	Add_Gate(gate);
+	GalaxyMapClass::Add_Gate(gate);
 
 	G_ASSERT(Version);
 	Version++;
 }
 // 0x7A5260
-void GalaxyMapClient::Unknown_7A5260(LinearBuffer &buffer)
+void GalaxyMapClient::Remove_Data(LinearBuffer &buffer)
 {
 	unsigned int count = buffer.Get_Size() / sizeof(unsigned int);
 	while (count--) {
 		unsigned int id;
 		buffer.Read(&id, sizeof(id));
-		Remove_Data(id);
+		GalaxyMapClass::Remove_Data(id);
 	}
 
 	G_ASSERT(Version);
 	Version++;
 }
 
-// 0x7A52F0  NOT EXACT: the client keeps 0 in ebp and loads buffer.Buffer after new (register / order; attempts.py show 0x7A52F0)
+// 0x7A52F0 (the NULL-initialised data local is the client's zero in ebp; Buffer is read after new's null test)
 void GalaxyMapClient::Unknown_7A52F0(LinearBuffer &buffer)
 {
+	char *data = NULL;
 	if (Unknown80 != NULL) {
 		delete Unknown80;
 		Unknown80 = NULL;
 	}
-	char *data = buffer.Buffer;
-	Unknown80 = new BitSet(data, buffer.Get_Size());
+	Unknown80 = new BitSet(data = buffer.Buffer, buffer.Get_Size());
 	buffer.Skip(buffer.Get_Size());
 
 
@@ -240,6 +240,6 @@ bool GalaxyMapClient::Unknown_7A5540(SpaceClientClass *client)
 **	RefCountPtr<System / Sector / Gate>'s destructors 0x7A5670 / 0x7A56A0 / 0x7A56D0 (the unwind
 **	funclets' and galaxy_map.cpp's callers). The asserts sit on the client's lines 85-224.
 **	GalaxyShift is a Vector2: with two floats the constructor's stores come out of order. The
-**	channel in 0x7A5540 is a local (the inline argument swaps eax / edx). Unknown_7A5260 counts with
+**	channel in 0x7A5540 is a local (the inline argument swaps eax / edx). Remove_Data counts with
 **	'while (count--)' over Get_Size() / sizeof (the client's shr and dec / test).
 */

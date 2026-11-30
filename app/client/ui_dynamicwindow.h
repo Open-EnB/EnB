@@ -26,10 +26,10 @@ class UIDynamicWindowClass : public InterfaceClass, public GadgetCollectionInter
 public:
 	UIDynamicWindowClass(LineDisplayClientClass *client, const char *name, int level);		// 0x589D30 (InterfaceClass 0x540D30; a 'STANDARD_BLANK_WINDOW' without a name; MainWindow's Set_Level(level))  // NAME 1 [client, name]: what it passes on; NAME 2 [level]: Set_Level's
 	virtual ~UIDynamicWindowClass();														// 0x58A0B0 (slot 0x58A080)
-	virtual void Unknown_58();																// 0x58A2C0 (activates: MainWindow laid out and into the view's scene)  // NAME 1: neutral (D10)
+	virtual void Activate();																// 0x58A2C0 (activates: MainWindow laid out and into the view's scene)  // NAME 3: override of the NAME 5 virtual
 	virtual void Unknown_5C();																// 0x58A390 (MainWindow out of the scene)  // NAME 1: neutral (D10)
 	virtual void Unknown_60();																// 0x58A4B0 (UnknownA8: deactivates 1000 ms after the pointer leaves +0x8C)  // NAME 1: neutral (D10)
-	virtual bool Unknown_68(int key);														// 0x58A3C0 (a GadgetEvent with the id; 0xFFFFFF: Unknown_5C when UnknownA9)  // NAME 1 [key]: InterfaceClass's
+	virtual bool Process_Input(int key);														// 0x58A3C0 (a GadgetEvent with the id; 0xFFFFFF: Unknown_5C when UnknownA9)  // NAME 1 [key]: InterfaceClass's  // NAME 3: override of the NAME 5 virtual
 	virtual GadgetClass *Unknown84_04();														// 0x58AA40  // NAME 1: neutral (D10)
 	virtual void Unknown84_08(GadgetClass *gadget, int arg1, int arg2);						// 0x58AA60  // NAME 1: neutral (D10)
 	virtual void Unknown84_0C(GadgetClass *gadget);											// 0x58AD00  // NAME 1: neutral (D10)

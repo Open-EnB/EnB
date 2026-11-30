@@ -1,0 +1,23 @@
+HYPOTHESIS = ('round 2: the client keeps all of z in memory (no copy propagation from rot): z reached through a pointer / '
+              'escaping address as Direction is (pdir), or written by an assignment of a temporary')
+FILE = 'app/shared/orbitalmanager.cpp'
+SYMBOL = ''
+ADDRESS = 0x4F2CB0
+
+ZOLD = '\tVector3 z;\n\trot.Get_X_Vector(&z);\n'
+YOLD = '\tVector3 y;\n\tVector3::Cross_Product(z, x, &y);\n'
+SET = '\ttm.Set(x, y, z, pos);\n'
+
+FORMS = {
+    'pz': [(ZOLD, '\tVector3 z;\n\tVector3 *pz = &z; rot.Get_X_Vector(pz);\n')],
+    'pz_use': [(ZOLD, '\tVector3 z;\n\tVector3 *pz = &z; rot.Get_X_Vector(pz);\n'),
+               (YOLD, '\tVector3 y;\n\tVector3::Cross_Product(*pz, x, &y);\n'), (SET, '\ttm.Set(x, y, *pz, pos);\n')],
+    'pz_ref': [(ZOLD, '\tVector3 zv;\n\tVector3 *pz = &zv; rot.Get_X_Vector(pz); Vector3 &z = *pz;\n')],
+    'zassign': [(ZOLD, '\tVector3 z;\n\tz = Vector3(rot[0][0], rot[1][0], rot[2][0]);\n')],
+    'yassign': [(YOLD, '\tVector3 y;\n\ty = Vector3::Cross_Product(z, x);\n')],
+    'crot': [(ZOLD, '\tVector3 z;\n\tconst Matrix3D &crot = rot; crot.Get_X_Vector(&z);\n')],
+    'pz_y': [(ZOLD, '\tVector3 z;\n\tVector3 *pz = &z; rot.Get_X_Vector(pz);\n'),
+             (YOLD, '\tVector3 y;\n\tVector3 *py = &y; Vector3::Cross_Product(z, x, py);\n')],
+    'px': [('\tVector3 x = -dir;\n', '\tVector3 x = -dir; Vector3 *px = &x;\n'),
+           (YOLD, '\tVector3 y;\n\tVector3::Cross_Product(z, *px, &y);\n')],
+}

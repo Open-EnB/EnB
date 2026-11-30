@@ -145,11 +145,11 @@ void UIFriendsClass::Unknown_54()
 
 // The vector's clear() (one layer over erase) with ten dead Unknown0B0.Peek() reads (D272; 8-12 exact, swept): the erase 0x592640 out of line as the client; 0x591350 inline (the packet destroyed before 0x591030)
 // 0x58FBA0
-void UIFriendsClass::Unknown_58()
+void UIFriendsClass::Activate()
 {
 	if (!Is_Active()) {
 		InterfaceSortScopeClass sort(this);
-		ChatPanelUIBase::Unknown_58();
+		ChatPanelUIBase::Activate();
 		std::vector<FriendsInfoClass *>::iterator it;
 		for (it = PlayersInfo.begin(); it != PlayersInfo.end(); it++) {
 			delete *it;
@@ -193,19 +193,19 @@ void UIFriendsClass::Unknown_60()
 	SpaceClientClass *space = Client->As_Space_Client();
 	ClientObjectClass *target;
 	if (!space->Unknown_744B60() && space && space->MainView && (target = space->MainView->Unknown_5C()) != NULL && target->Unknown_6F5A40()) {
-		Unknown0D0[3]->Unknown_40(true);
+		Unknown0D0[3]->Enable(true);
 	} else {
-		Unknown0D0[3]->Unknown_40(false);
+		Unknown0D0[3]->Enable(false);
 	}
 	if (sclient->Unknown_74D570()) {
-		Unknown0D0[7]->Unknown_40(true);
+		Unknown0D0[7]->Enable(true);
 	} else {
-		Unknown0D0[7]->Unknown_40(false);
+		Unknown0D0[7]->Enable(false);
 	}
 }
 
 // 0x590020
-bool UIFriendsClass::Unknown_68(int key)
+bool UIFriendsClass::Process_Input(int key)
 {
 	switch (key) {
 		case 1:
@@ -215,7 +215,7 @@ bool UIFriendsClass::Unknown_68(int key)
 			return(true);
 		case 2:
 			SoundLibrary::Play_2D_Sound("Roll_Select02b.wav", 2);
-			Unknown0B0->Unknown_58();
+			Unknown0B0->Activate();
 			Unknown0B0->Unknown_64A2B0("");
 			return(true);
 		case 3:
@@ -317,7 +317,7 @@ void UIFriendsClass::Unknown_590550()
 			FriendsInfoClass *info = PlayersInfo[index];
 			Unknown114[i]->Change_Text(info->Name.c_str(), 0);
 			Unknown130[i]->Change_Text(info->Location.c_str(), 0);
-			Unknown0F0[i]->Unknown_40(true);
+			Unknown0F0[i]->Enable(true);
 			if (stricmp(info->Location.c_str(), "offline") == 0) {
 				Unknown114[i]->Unknown_6D8970(false);
 				Unknown114[i]->Unknown_Set_2FC(0.5f);
@@ -330,7 +330,7 @@ void UIFriendsClass::Unknown_590550()
 		} else {
 			Unknown114[i]->Change_Text(" ", 0);
 			Unknown130[i]->Change_Text(" ", 0);
-			Unknown0F0[i]->Unknown_40(false);
+			Unknown0F0[i]->Enable(false);
 		}
 	}
 }
@@ -389,8 +389,8 @@ void UIFriendsClass::Unknown_5908B0()
 	Top = -1;
 	Unknown_590480(PlayersInfo.size());
 	Selection = -1;
-	Unknown0D0[2]->Unknown_40(false);
-	Unknown0D0[4]->Unknown_40(false);
+	Unknown0D0[2]->Enable(false);
+	Unknown0D0[4]->Enable(false);
 }
 
 // 0x590C70
@@ -401,7 +401,7 @@ void UIFriendsClass::Unknown_590C70()
 	Unknown_42ECF0(&x, &y);
 	for (int i = 0; i < 7; i++) {
 		int selected = (Top + i == Selection);
-		if (Unknown0F0[i]->Unknown_30(x, y) || selected) {
+		if (Unknown0F0[i]->Is_Over(x, y) || selected) {
 			Unknown114[i]->Unknown_6CE910(true);
 			Unknown114[i]->Unknown_Set_2FC(1.0f);
 			if (selected) {
@@ -431,8 +431,8 @@ void UIFriendsClass::Unknown_590DB0(int index)
 				Unknown_591EE0();
 			else {
 				Selection = selection;
-				Unknown0D0[2]->Unknown_40(true);
-				Unknown0D0[4]->Unknown_40(true);
+				Unknown0D0[2]->Enable(true);
+				Unknown0D0[4]->Enable(true);
 			}
 		}
 	}
@@ -463,17 +463,17 @@ void UIFriendsClass::Unknown_591030(bool on)
 	int i;
 	for (i = 0; i < 8; i++) {
 		if (Unknown0D0[i]) {
-			Unknown0D0[i]->Unknown_40(on);
+			Unknown0D0[i]->Enable(on);
 		}
 	}
 	for (i = 0; i < 7; i++) {
 		if (Unknown0F0[i]) {
-			Unknown0F0[i]->Unknown_40(on);
+			Unknown0F0[i]->Enable(on);
 		}
 	}
 	if (on && Selection < 0) {
-		Unknown0D0[2]->Unknown_40(false);
-		Unknown0D0[4]->Unknown_40(false);
+		Unknown0D0[2]->Enable(false);
+		Unknown0D0[4]->Enable(false);
 	}
 }
 
@@ -736,14 +736,14 @@ void UIFriendsClass::Unknown_592090()
 	SpaceClientClass *space = Client->As_Space_Client();
 	ClientObjectClass *target;
 	if (!space->Unknown_744B60() && space && space->MainView && (target = space->MainView->Unknown_5C()) != NULL && target->Unknown_6F5A40()) {
-		Unknown0D0[3]->Unknown_40(true);
+		Unknown0D0[3]->Enable(true);
 	} else {
-		Unknown0D0[3]->Unknown_40(false);
+		Unknown0D0[3]->Enable(false);
 	}
 	if (sclient->Unknown_74D570()) {
-		Unknown0D0[7]->Unknown_40(true);
+		Unknown0D0[7]->Enable(true);
 	} else {
-		Unknown0D0[7]->Unknown_40(false);
+		Unknown0D0[7]->Enable(false);
 	}
 }
 

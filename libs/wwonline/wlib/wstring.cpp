@@ -435,13 +435,13 @@ bit8 Wstring::set(IN Wstring &other)
 }
 
 // E&B: set(char *) without its result (0x8B7730); no caller in the client
-void Wstring::Unknown_Set(IN char *s)
+void Wstring::assign(IN char *s)
 {
   set(s);
 }
 
 // E&B: set(Wstring &) without its result (0x8B7800); no caller in the client
-void Wstring::Unknown_Set(IN Wstring &other)
+void Wstring::assign(IN Wstring &other)
 {
   set(other.get());
 }
@@ -644,7 +644,7 @@ void Wstring::strgrow(int length)
 //       0x8B7070, replace 0x8B7230, getToken 0x8B7C60 and getLine 0x8B7EB0 inline it the same way
 // EnB: Line 430 at the freeze: E&B's three after set(char *) 0x8B7570: 0x8B7640 is set(char *) inlined on other.get()
 //       (str, or "" when NULL), returning 1; 0x8B7730 and 0x8B7800 are the same two bodies with no result (no `mov al,
-//       1`), `ret 4`; none has a caller
+//       1`), `ret 4`; none has a caller; the last two are assign (the thunk order, probable)
 // EnB: Wstring::toLower (line 500 at the freeze): E&B's toLower 0x8B79E0 and toUpper 0x8B7A50 count with a signed
 //       index (`test edi, edi; jle`, `cmp esi, edi; jl`), matchbot's with uint32 (`jbe` / `jb`)
 // EnB: Wstring::toUpper (line 515 at the freeze): as toLower: toUpper 0x8B7A50 counts with a signed index

@@ -21,7 +21,7 @@ static float Unknown_B04AF0 = 0.4f;				// NAME 1: neutral (D10): dock.ini's Spee
 static float Unknown_B04AF4 = 1000.0f;			// NAME 1: neutral (D10): EnterLead / ExitLead default
 static float Unknown_B04AF8 = 90.0f;			// NAME 1: neutral (D10): Angle default (degrees)
 static float Unknown_B04AFC = 1.5f;				// NAME 1: neutral (D10): Radius default
-
+static inline void Unknown_Dock_Set14(CameraModule79C8E0Class *m) { m->Unknown14 = true; } static inline void Unknown_Dock_Set18(CameraModule79C8E0Class *m, int id) { m->Unknown18 = id; }	// NAME 1: neutral (D10): 0x792750's module setters (inline layers: the client's eax / ecx / eax at the +0x18 store, D16)
 // The 3x3 part of tm applied to v (0x792750's form: inline, rows built right to left, no translation)
 inline Vector3 Unknown_Rotate(const Matrix3D &tm, const Vector3 &v)	// NAME 1: neutral (D10)
 {
@@ -49,7 +49,7 @@ DockCameraControllerClass::~DockCameraControllerClass()
 }
 
 // @0x792560
-void DockCameraControllerClass::Unknown_04()
+void DockCameraControllerClass::Start()
 {
 	Unknown_792750();
 	Unknown10 = Client->Unknown10BC;
@@ -85,7 +85,7 @@ void DockCameraControllerClass::Unknown_08(Vector3 *pos, Quaternion *rot, int *m
 }
 
 // @0x7926B0
-void DockCameraControllerClass::Unknown_0C()
+void DockCameraControllerClass::Stop()
 {
 	Unknown0C->Unknown_0C();
 	ClientObjectClass *ship = Client->Get_Avatar();
@@ -119,12 +119,12 @@ void DockCameraControllerClass::Unknown_0C()
 }
 
 // @0x792750
-// NOT EXACT: registers only (566/566 rows, the client's stack slots; D5 2026-11-24: every call, member offset and constant audited against the client's bytes)
+// NOT EXACT: registers only (566/566 rows, 4: the module +0x18 store's Client load in ecx where the client reuses eax; D5 2026-11-24: every call, member offset and constant audited against the client's bytes)
 void DockCameraControllerClass::Unknown_792750()
 {
-	ClientObjectClass *target = Client->Find_Object(Client->Unknown13AC);
+	int id = Client->Unknown13AC;
+	ClientObjectClass *target = Client->Find_Object(id);
 	bool failed = false;
-
 
 
 	FAIL_IF(!target) {
@@ -202,7 +202,7 @@ void DockCameraControllerClass::Unknown_792750()
 		start = end + start_offset;
 		speed = ini.Get_Float(section, "Speed", Unknown_B04AF0);
 		Unknown18 = ini.Get_Float(section, "Duration", 4.0f) * 1000.0f;
-		if (Get_Flag(0)) {
+		if (Flags & 1) {
 			lead = ini.Get_Float(section, "EnterLead", Unknown_B04AF4);
 		} else if (Get_Flag(1)) {
 			Vector3 temp = start;
@@ -269,8 +269,8 @@ void DockCameraControllerClass::Unknown_792750()
 	Matrix3D tm;
 	tm.Obj_Look_At(start, end, 0.0f);
 	Vector3 position = tm * offset; { CameraModule79C8E0Class *module = Unknown0C; module->Position.X = position.X; module->Position.Y = position.Y; module->Position.Z = position.Z; }
-	Unknown0C->Unknown14 = true;
-	Unknown0C->Unknown18 = Client->AvatarID;
+	Unknown_Dock_Set14(Unknown0C);
+	Unknown_Dock_Set18(Unknown0C, Client->AvatarID);
 	Unknown0C->Unknown_04();
 	ship->PositionalState = new Unknown718160Class(start, end, speed, Client->Unknown10BC, ship->PositionalState);
 }
@@ -287,4 +287,11 @@ void DockCameraControllerClass::Unknown_792750()
 ** read gives that (camctrl.h's Get_Flag); a plain inline or a bitfield is CSE'd into one load.
 ** 0x792750 reads the rotation inline with rows built right to left (Unknown_Rotate; the library's Rotate_Vector
 ** member is a call) and adds the bone's translation to the end point (end = Get_Translation(); end += rotated).
+** (D5, 2026-11-28) The Duration test is a plain 'Flags & 1': the client issues its 'test byte ptr [esi+8], 1'
+** between the Duration fmul and its fstp, which a volatile read does not allow; the target's id is a local
+** (Find_Object(id)), the inline layer the client's eax / ecx / edx rotation from Get_Avatar on needs.
+** (D16, 2026-11-28) The module's +0x14 and +0x18 stores go through two inline setters (Unknown_Dock_Set14 /
+** Set18, one line between the statics and Unknown_Rotate, no line shift): the client reloads Client into eax
+** after the +0x14 store and puts the module in ecx (eax / ecx / eax); the plain stores give ecx / edx / eax,
+** the +0x18 setter alone 3 rows, both setters exact. The sibling controllers' plain stores are exact as they are.
 */

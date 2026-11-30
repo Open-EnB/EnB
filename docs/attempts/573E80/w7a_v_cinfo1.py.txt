@@ -1,0 +1,27 @@
+HYPOTHESIS = "0x573E80: the client loads the font manager global into ecx before the mesh's +0x1C: the mesh read through UIMeshClass::Peek_Mesh_Object() (the accessor ui_attrb_skill_panel.cpp / ui_analyze.cpp use), per site or everywhere"
+FILE = 'app/client/ui_cinfo.cpp'
+SYMBOL = 'CharacterInfoInterface::Unknown_573E80'
+ADDRESS = 0x573E80
+
+src = open(FILE, encoding='latin-1').read().replace('\r\n', '\n')
+i = src.index('void CharacterInfoInterface::Unknown_573E80(int tab)\n{')
+BASE = src[i:src.index('\n}\n', i) + 3]
+OLD = 'InterfaceMesh->InterfaceMesh'
+NEW = 'InterfaceMesh->Peek_Mesh_Object()'
+
+def nth(text, which):
+    parts = text.split(OLD)
+    out = parts[0]
+    for k, p in enumerate(parts[1:]):
+        out += (NEW if k in which else OLD) + p
+    return out
+
+i2 = src.index('void CharacterInfoInterface::Unknown_5741A0()\n{')
+LOOP = src[i2:src.index('\n}\n', i2) + 3]
+FORMS = {
+    'all': nth(BASE, range(6)),
+    'first3': nth(BASE, range(3)),
+    'last3': nth(BASE, range(3, 6)),
+    'all_loop_too': [(BASE, nth(BASE, range(6))), (LOOP, LOOP.replace(OLD, NEW))],
+    'loop_only': [(LOOP, LOOP.replace(OLD, NEW))],
+}
