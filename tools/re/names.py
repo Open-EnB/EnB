@@ -5,7 +5,9 @@ Scans the committed E&B code (app/, stubs/, programs/, tests/) for
 * tags `// NAME n: evidence` (n = 1..5, see docs/conventions.md "Name certainty"); an optional
   subject in brackets names what the tag is about when the code doesn't show it:
   `// NAME 2 [encode.h]: encode.cpp is the client's; header name assumed`;
-* untagged neutral names (`Unknown...`, `m_Unknown...`, D10), which count as score 1;
+* untagged neutral names (`Unknown...`, `m_Unknown...`, D10; and the parameters and locals spelled
+  `unknown`, `unknown0c`, `unknown_1`), which count as score 1. Only code counts: comments (`//` and
+  `/* */`), string literals and `#include` lines are left out;
 
 and writes docs/data/names-review.md: every name scoring 3 or below, lowest first, with its
 evidence. Names tagged 4 or 5 are settled and only counted; the thunk order's names (score 5,
@@ -31,9 +33,12 @@ DIRS = ('app/', 'stubs/', 'programs/', 'tests/')
 EXTS = ('.cpp', '.h', '.inl', '.c')
 THRESHOLD = 3       # scores at or below this are listed for review
 
-TAG = re.compile(r'//\s*NAME\s+([1-5])\s*(?:\[([^\]]+)\])?\s*:\s*(.*)$')
+# one line may carry several tags: `// NAME 1 [a, b]: neutral; NAME 2 [bar]: ui_cpit.cpp's` (before 2026-11-29 the
+# second was read as the first one's evidence)
+TAG = re.compile(r'(?://|;)\s*NAME\s+([1-5])\s*(?:\[([^\]]+)\])?\s*:\s*(.*?)(?=;\s*NAME\s+[1-5]\b|//\s*NAME\s+[1-5]\b|$)')
 THUNK = re.compile(r'thunk order ([A-C])\b')     # `// NAME 5: thunk order A, binary.md 5.11` (classrename.py)
-UNKNOWN = re.compile(r'\b\w*Unknown\w*\b')     # m_Unknown7C, Unknown_18, DeltaUnknownGlobal
+UNKNOWN = re.compile(r'\b\w*[Uu]nknown\w*\b')  # m_Unknown7C, Unknown_18, DeltaUnknownGlobal, unknown0c (a local)
+NOT_CODE = re.compile(r'/\*.*?\*/|//[^\n]*|"(?:\\.|[^"\\\n])*"|\'(?:\\.|[^\'\\\n])*\'', re.S)
 KEYWORDS = {'const', 'virtual', 'static', 'inline', 'unsigned', 'signed', 'int', 'char', 'void', 'bool',
             'float', 'double', 'long', 'short', 'struct', 'class', 'enum', 'union', 'typedef', 'return',
             'public', 'private', 'protected', 'operator', 'template', 'typename', 'extern', 'explicit'}
@@ -58,7 +63,8 @@ def subject_of(code, path):
     m = re.match(r'(?:template\s*<[^>]*>\s*)?(?:class|struct|enum|union)\s+([A-Za-z_]\w*)', code)
     if m:
         return m.group(1)
-    m = re.search(r'([A-Za-z_][\w:]*(?:::~?[A-Za-z_]\w*)?)\s*(?:\(|;|=|\[|\{|:(?!:))', code)
+    # a qualified name never ends in ':' (`std::vector<int> Name;` gave the subject `std:` before 2026-11-28)
+    m = re.search(r'([A-Za-z_]\w*(?:::~?[A-Za-z_]\w*)*)\s*(?:\(|;|=|\[|\{|:(?!:))', code)
     if m and m.group(1) not in KEYWORDS:
         return m.group(1)
     words = [w for w in re.findall(r'[A-Za-z_][\w:]*', code) if w not in KEYWORDS]
@@ -70,24 +76,26 @@ def scan(path, tree=None):
     lines = text.splitlines()
     tags, tagged_names = [], set()
     for i, line in enumerate(lines):
-        m = TAG.search(line)
-        if not m:
-            continue
-        score, subject, evidence = int(m.group(1)), m.group(2), m.group(3).strip()
-        if not subject:
-            code = line[:m.start()]
-            if not code.strip():            # a tag on its own line describes the next code line
-                for nxt in lines[i + 1:i + 6]:
-                    s = nxt.strip()
-                    if s and not s.startswith('//') and not s.startswith('/*') and not s.startswith('*'):
-                        code = nxt
-                        break
-            subject = subject_of(code, path) or '?'
-        tags.append((score, subject, path, i + 1, evidence))
-        tagged_names.add(subject.split('::')[-1])
+        first = TAG.search(line)
+        for m in TAG.finditer(line):
+            score, subject, evidence = int(m.group(1)), m.group(2), m.group(3).strip()
+            if not subject:
+                code = line[:first.start()]
+                if not code.strip():            # a tag on its own line describes the next code line
+                    for nxt in lines[i + 1:i + 6]:
+                        s = nxt.strip()
+                        if s and not s.startswith('//') and not s.startswith('/*') and not s.startswith('*'):
+                            code = nxt
+                            break
+                subject = subject_of(code, path) or '?'
+            tags.append((score, subject, path, i + 1, evidence))
+            tagged_names.add(subject.split('::')[-1])
     unknowns = {}
-    for i, line in enumerate(lines):
-        code = line.split('//')[0]
+    # comments and literals blanked, line numbers kept
+    code_lines = NOT_CODE.sub(lambda m: re.sub(r'[^\n]', ' ', m.group()), text).splitlines()
+    for i, code in enumerate(code_lines):
+        if code.lstrip().startswith('#include'):
+            continue
         for name in UNKNOWN.findall(code):
             if name not in tagged_names and name not in unknowns:
                 unknowns[name] = i + 1
