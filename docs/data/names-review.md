@@ -10,7 +10,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 5 | the client names it (a string, RTTI, an assert, `__FILE__`, the thunk order) | 1370 | 663 |
 | 4 | unused | 0 | 0 |
 | 3 | two models agree, and the name follows the conventions | 6353 | 0 |
-| 2 | one namer's description of what it is or does | 5560 | 3260 |
+| 2 | one namer's description of what it is or does | 5561 | 3260 |
 | 1 | does not describe: a placeholder, a filler name (untagged declarations score 1 too: declcensus.py) | 18960 | 5379 |
 
 ## For review (score 3 and below)
@@ -23769,6 +23769,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `prefix` | `app/shared/expr/expr_math_parser_factory.cpp:34` | builder: the prefix operators, one group at level 0 |
 | 2 | `expr_math_parser_factory.h` | `app/shared/expr/expr_math_parser_factory.h:14` | d24: header name assumed from the client's expr_math_parser_factory.cpp |
 | 2 | `Add_Operators` | `app/shared/expr/expr_math_parser_factory.h:28` | builder: 'parser' from the assert |
+| 2 | `tree` | `app/shared/expr/expr_math_parser_impl.cpp:96` | builder: the parenthesised subtree |
 | 2 | `expr_math_parser_impl.h` | `app/shared/expr/expr_math_parser_impl.h:17` | d24: header name assumed from the client's expr_math_parser_impl.cpp |
 | 2 | `Type` | `app/shared/expr/expr_math_parser_impl.h:30` | builder: 0 prefix (Parse_Unary), else binary (Parse_Binary) |
 | 2 | `Ops` | `app/shared/expr/expr_math_parser_impl.h:31` | builder: from the argument 'ops' |

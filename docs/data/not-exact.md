@@ -7,7 +7,7 @@ comment. The function is the next signature after a comment at column 0, otherwi
 above the line (best effort: check the line). Regenerate with `python tools/re/notexact.py`;
 edit the comments in the code, not this file.
 
-304 entries in 173 files.
+303 entries in 173 files.
 
 | File:line | Function | Form | Comment |
 |---|---|---|---|
@@ -257,7 +257,6 @@ edit the comments in the code, not this file.
 | `app/shared/dynamic_obj.cpp:18` | `DynamicObjectClass::DynamicObjectClass` | marker | NOT EXACT: register (the source's PxWrapper in edi, ours in ecx; attempts.py show 0x44ADA0) |
 | `app/shared/expr/expr_math_builder.h:71` | `?` | marker | NOT EXACT: 0x4CB260 (float), 0x4CFB00 (int): the client releases left on the first early return and leaves right to a shared exit; ours releases both in place |
 | `app/shared/expr/expr_math_parser_impl.cpp:33` | `ExprMathParserImplClass::Add_Similar` | marker | NOT EXACT: the loop latch reloads it / &it->Ops in the other order (2 instructions swapped, same length) |
-| `app/shared/expr/expr_math_parser_impl.cpp:81` | `ExprMathParserImplClass::Parse_Level` | marker | NOT EXACT: the level > size guard keeps its own return NULL, and the token's destructor is inline / called on the other two exits |
 | `app/shared/fp_ita.cpp:190` | `FpItaClass::Unknown_08` | mention | NOT EXACT (order: the first normalising multiply loads the factor first, inv * dir.X, and the push after Inv_Sqrt takes edx where ours takes ecx). |
 | `app/shared/fp_tt.cpp:41` | `FpTTClass::Steer` | marker | NOT EXACT: 0.82, frame (sub esp 0x48 against 0x44): the client shares stack slots between the target delta, the climb vector and the new axes; it keeps the pitch cos / sin on the FPU and the climb pair in memory |
 | `app/shared/fp_tt.cpp:320` | `FpTTClass::Unknown_08` | marker | NOT EXACT: register (173 masked rows, 55 with registers masked; nearest declared before count gives the client's count in ebx; frame 0x94 and 785 rows as the client; target_climb as Vector2(1, slope) * c keeps the pitch sine / cosine on the FPU as the client, the slope through WWMath::Clamp copies MaxSlope as the client): the pitch turns through Vector2::Rotate_Towards_Vector as the yaw does; this... |
