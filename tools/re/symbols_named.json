@@ -20803,5 +20803,23 @@
   "symbol": "?Unknown_84@SlotDataShortcutGadget@@UAEXPAVGadgetClass@@@Z",
   "evidence": "retyped by AP4 (run 2026-11-30, audit item #4): same address, the parameter / return types the callers show",
   "replaces": "?Unknown_84@SlotDataShortcutGadget@@UAEXH@Z"
+ },
+ {
+  "address": "0x6F2D20",
+  "symbol": "?Unknown_44@ClientObjectClass@@UAEPAVUnknown70E2E0Class@@XZ",
+  "evidence": "retyped by AP4B (run 2026-11-30, audit item #4 follow-up): same address, the parameter / return types the callers and overrides show",
+  "replaces": "?Unknown_44@ClientObjectClass@@UAEHXZ"
+ },
+ {
+  "address": "0x70E330",
+  "symbol": "?Unknown_44@Unknown70E2E0Class@@UAEPAV1@XZ",
+  "evidence": "retyped by AP4B (run 2026-11-30, audit item #4 follow-up): same address, the parameter / return types the callers and overrides show",
+  "replaces": "?Unknown_44@Unknown70E2E0Class@@UAEHXZ"
+ },
+ {
+  "address": "0x725050",
+  "symbol": "??0UnknownB02C90Class@@QAE@PAVClientObjectClass@@@Z",
+  "evidence": "retyped by AP4B (run 2026-11-30, audit item #4 follow-up): same address, the parameter / return types the callers and overrides show",
+  "replaces": "??0UnknownB02C90Class@@QAE@PAX@Z"
  }
 ]
