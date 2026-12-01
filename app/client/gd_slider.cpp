@@ -208,8 +208,8 @@ void GadgetSlider::Attach(const RefCountPtr<RenderObjClass> &object, bool is_hor
 
 class GadgetSliderEvent  // NAME 5: the client's RTTI .?AVGadgetSliderEvent@@
 {
-public:
-	GadgetSliderEvent(int value) : Value(value) {}						// NAME 3 agree qwen+sonnet [value]: neutral
+public: GadgetSliderEvent();  // NAME 5 thunk probable
+	GadgetSliderEvent(int value);  // NAME 5 thunk probable [value 3 agree qwen+sonnet]
 
 	int Value;															// +0x00 (the slider's +0xD8)  // NAME 3 agree qwen+sonnet: neutral (D10)
 };
@@ -606,8 +606,8 @@ void GadgetSlider::Set_Range(float total, float page, bool a)
 		Set_Value(Value, true);
 	}
 }
-
-// @0x66FC70
+GadgetSliderEvent::GadgetSliderEvent(int value) : Value(value) {}  // @0x670600; NAME 5 thunk probable [value 3 agree qwen+sonnet]
+GadgetSliderEvent::GadgetSliderEvent() : Value(0) {}  // @0x6705E0; NAME 5 thunk probable; next: @0x66FC70
 void GadgetSlider::Set_Value(float val, bool arg2)
 {
 	if (val < 0.0f) {

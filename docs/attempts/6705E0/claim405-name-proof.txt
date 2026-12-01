@@ -1,0 +1,46 @@
+{
+  "evidence": "Existing RTTI class, real event use and ABI plus these two fixed signatures; zero signature variants or sweeps. Hash hit alone is not uniqueness proof.",
+  "rows": [
+    {
+      "address": "0x6705e0",
+      "decorated_symbol": "??0GadgetSliderEvent@@QAE@XZ",
+      "length": 9,
+      "grade": "probable",
+      "slots": [
+        {
+          "slot": "0x405e1b",
+          "target": "0x6705e0",
+          "window": [
+            3338,
+            3344,
+            3338,
+            3343
+          ],
+          "bucket": 3341,
+          "near_random_probability": 0.0003662109375
+        }
+      ]
+    },
+    {
+      "address": "0x670600",
+      "decorated_symbol": "??0GadgetSliderEvent@@QAE@H@Z",
+      "length": 11,
+      "grade": "probable",
+      "slots": [
+        {
+          "slot": "0x411cfc",
+          "target": "0x670600",
+          "window": [
+            9996,
+            10003,
+            9997,
+            10003
+          ],
+          "bucket": 10001,
+          "near_random_probability": 0.00042724609375
+        }
+      ]
+    }
+  ],
+  "thunk_state_sha256": "ebc1381faeba6561368ce0991a361b72f202371bf405e10d0d607bda5f4b95b1"
+}

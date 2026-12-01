@@ -1,0 +1,13 @@
+"""Bound objdiff's comparison to executable bytes, excluding alignment and next instruction."""
+from pathlib import Path
+import argparse,difflib,json,os,sys
+R=Path('/home/dev/Projects/EnB');sys.path.insert(0,str(R/'tools/re'))
+os.environ['ENB_RETAIL_INSTALL']='/home/dev/Games/earth-and-beyond/prefix/drive_c/Program Files (x86)/EA GAMES/Earth & Beyond'
+from objdiff import CoffObject,ClientImage,obj_lines,client_lines,norm
+p=argparse.ArgumentParser();p.add_argument('obj');p.add_argument('symbol');p.add_argument('address',type=lambda s:int(s,0));p.add_argument('--out',required=True);a=p.parse_args()
+o=CoffObject(a.obj);name,sec,start,end=next(f for f in o.functions() if f[0]==a.symbol);_,_,n=o.pattern(sec,start,end)
+l=obj_lines(o,sec,start,start+n);r=[row for row in client_lines(ClientImage(),a.address,n) if row[0]<a.address+n]
+assert sum(len(bytes.fromhex(x[1])) for x in l)==n==sum(len(bytes.fromhex(x[1])) for x in r)
+sm=difflib.SequenceMatcher(None,[norm(x[2]) for x in l],[norm(x[2]) for x in r],autojunk=False)
+changes=[x for x in sm.get_opcodes() if x[0]!='equal'];assert not changes
+Path(a.out).write_text(json.dumps(dict(symbol=name,address=hex(a.address),executable_bytes=n,objdiff_changed_groups=len(changes),similarity=sm.ratio(),note='objdiff.py CLI compares section padding plus an instruction at/after length; bounded existing APIs use executable span. Complete raw byte/ref/EH audit is separate.'),indent=2)+'\n');print('PASS bounded objdiff:',name,n,'bytes, 0 changed groups')

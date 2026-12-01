@@ -1,0 +1,33 @@
+{
+  "format": "claim-source-replay-v1",
+  "classification": "precompile guard failure, not compiled",
+  "source_provenance": {
+    "run": "terra-default-1",
+    "base_revision": "0117df124ca2c3a31b0eb7dc11e377d5004c6b5b",
+    "inputs": [
+      {
+        "unit": "app/client/gd_slider.cpp",
+        "base_sha256": "da70284b78895637f55f49c7894e17662a984e55cc8af5aae105ae1d5a1a79a6",
+        "input_sha256": "3b3c55d7dd5d80e1ae4481b58a5b1312956c0a3dc8f0f57712a79720c36d17ef",
+        "edits": [
+          {
+            "start": 4246,
+            "end": 4254,
+            "text": "public: GadgetSliderEvent();  // NAME 5 thunk probable\n"
+          },
+          {
+            "start": 4456,
+            "end": 4457,
+            "text": ""
+          },
+          {
+            "start": 12611,
+            "end": 12611,
+            "text": "GadgetSliderEvent::GadgetSliderEvent() : Value(0) {}\n"
+          }
+        ]
+      }
+    ],
+    "replay_verified": true
+  }
+}
