@@ -73,7 +73,7 @@ public:
 // bytes, the bucket vector, the count), its three-argument constructor 0x643C20 (100 buckets) and destructor 0x633AC0
 // called out of line. A stand-in of hash_map's shape (an inline (n) constructor over the table's three-argument one)
 // until its key and value types are known: as a real std::hash_map<unsigned, int *> ours inlines the table's
-// constructor into 0x6333E0 and calls _M_initialize_buckets out of line (its vector _Ucopy then duplicates 0x644430)
+// constructor into 0x6333E0 and calls initialize_buckets out of line (its vector _Ucopy then duplicates 0x644430)
 struct UIStarbaseUnknownD4Hash {};	// NAME 1: neutral (D10): the hasher
 struct UIStarbaseUnknownD4Equal {};	// NAME 1: neutral (D10): the key test
 struct UIStarbaseUnknownD4GetKey {};	// NAME 1: neutral (D10): the key getter (0x643C20 copies a default one's byte)
@@ -83,7 +83,7 @@ class UIStarbaseUnknownD4TableClass	// NAME 1: neutral (D10)
 public:
 	typedef std::pair<const unsigned int, UIStarbaseUnknownCCClass *> ValueType;	// SGI's value_type (0x644A20 copies one into a node)  // NAME 1: SGI's
 	struct NodeStruct { NodeStruct *Next; unsigned int Key; UIStarbaseUnknownCCClass *Value; ValueType &Get_Value() { return(*(ValueType *)&Key); } };	// the SGI table's _Node (0x641FA0: the key at +0x04, hashed as itself; the entry at +0x08)  // NAME 1: neutral (D10)
-	struct iterator	// SGI's _Hashtable_iterator, as far as 0x641FA0 walks it  // NAME 1: neutral (D10)
+	struct iterator	// SGI's __hashtable_iterator, as far as 0x641FA0 walks it  // NAME 1: neutral (D10)
 	{
 		NodeStruct *Cur;	// SGI's _M_cur  // NAME 1: neutral (D10)
 		UIStarbaseUnknownD4TableClass *Table;	// SGI's _M_ht  // NAME 1: neutral (D10)
@@ -104,7 +104,7 @@ public:
 		}
 		iterator operator++(int) { iterator tmp = *this; ++*this; return(tmp); }
 	};
-	struct const_iterator	// SGI's _Hashtable_const_iterator, as far as 0x63DFE0 uses it  // NAME 1: neutral (D10)
+	struct const_iterator	// SGI's __hashtable_const_iterator, as far as 0x63DFE0 uses it  // NAME 1: neutral (D10)
 	{
 		const NodeStruct *Cur;	// SGI's _M_cur  // NAME 1: neutral (D10)
 		const UIStarbaseUnknownD4TableClass *Table;	// SGI's _M_ht  // NAME 1: neutral (D10)
@@ -145,12 +145,12 @@ public:
 		return(erased);
 	}
 	iterator end() { return(iterator(0, this)); }
-	unsigned int Bucket_Of(unsigned int key) const { return(Bucket_Of_Key(key)); }	// SGI's _M_bkt_num (0x641FA0: the vector's size 0x644470 out of line, three layers down)  // NAME 1: neutral (D10)
-	unsigned int Bucket_Of_Key(unsigned int key) const { return(Bucket_Of_Key(key, Buckets.size())); }	// SGI's _M_bkt_num_key  // NAME 1: neutral (D10)
-	unsigned int Bucket_Of_Key(unsigned int key, unsigned int n) const { return(key % n); }	// SGI's _M_bkt_num_key (the hasher: the key itself)  // NAME 1: neutral (D10)
+	unsigned int Bucket_Of(unsigned int key) const { return(Bucket_Of_Key(key)); }	// SGI's bkt_num (0x641FA0: the vector's size 0x644470 out of line, three layers down)  // NAME 1: neutral (D10)
+	unsigned int Bucket_Of_Key(unsigned int key) const { return(Bucket_Of_Key(key, Buckets.size())); }	// SGI's bkt_num_key  // NAME 1: neutral (D10)
+	unsigned int Bucket_Of_Key(unsigned int key, unsigned int n) const { return(key % n); }	// SGI's bkt_num_key (the hasher: the key itself)  // NAME 1: neutral (D10)
 	UIStarbaseUnknownD4TableClass(unsigned int n, const UIStarbaseUnknownD4Hash &hf, const UIStarbaseUnknownD4Equal &eql);	// 0x643C20  // NAME 1 [n, hf, eql]: the SGI table's
-	unsigned int Next_Size(unsigned int n) const { return(std::__stl_next_prime(n)); }	// SGI's _M_next_size  // NAME 1: neutral (D10)
-	void Initialize_Buckets(unsigned int n)	// SGI's _M_initialize_buckets (inline in 0x643C20)  // NAME 1: neutral (D10)
+	unsigned int Next_Size(unsigned int n) const { return(std::__stl_next_prime(n)); }	// SGI's next_size  // NAME 1: neutral (D10)
+	void Initialize_Buckets(unsigned int n)	// SGI's initialize_buckets (inline in 0x643C20)  // NAME 1: neutral (D10)
 	{
 		const unsigned int n_buckets = Next_Size(n);
 		Buckets.reserve(n_buckets);

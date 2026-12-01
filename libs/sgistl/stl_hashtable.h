@@ -1,6 +1,8 @@
 /*
  * libs/sgistl (D87): SGI STL 3.3 (2000), adapted for VC6 as the Earth & Beyond client's
  * hash_map. The changes are marked "VC6 (E&B, D87)"; tools/vc6/sgistl_adapt.py made them.
+ * The types and member functions that reach decorated names carry SGI STL 3.0's identifiers
+ * (ID30: the client's thunk order spells them so, docs/binary.md 5.11; the code stays 3.3's).
  */
 /*
  * Copyright (c) 1996,1997
@@ -44,9 +46,9 @@
 __STL_BEGIN_NAMESPACE
 
 template <class _Val>
-struct _Hashtable_node
+struct __hashtable_node
 {
-  _Hashtable_node* _M_next;
+  __hashtable_node* _M_next;
   _Val _M_val;
 };  
 
@@ -56,24 +58,24 @@ class hashtable;
 
 template <class _Val, class _Key, class _HashFcn,
           class _ExtractKey, class _EqualKey, class _Alloc>
-struct _Hashtable_iterator;
+struct __hashtable_iterator;
 
 template <class _Val, class _Key, class _HashFcn,
           class _ExtractKey, class _EqualKey, class _Alloc>
-struct _Hashtable_const_iterator;
+struct __hashtable_const_iterator;
 
 template <class _Val, class _Key, class _HashFcn,
           class _ExtractKey, class _EqualKey, class _Alloc>
-struct _Hashtable_iterator {
+struct __hashtable_iterator {
   typedef hashtable<_Val,_Key,_HashFcn,_ExtractKey,_EqualKey,_Alloc>
           _Hashtable;
-  typedef _Hashtable_iterator<_Val, _Key, _HashFcn, 
+  typedef __hashtable_iterator<_Val, _Key, _HashFcn, 
                               _ExtractKey, _EqualKey, _Alloc>
           iterator;
-  typedef _Hashtable_const_iterator<_Val, _Key, _HashFcn, 
+  typedef __hashtable_const_iterator<_Val, _Key, _HashFcn, 
                                     _ExtractKey, _EqualKey, _Alloc>
           const_iterator;
-  typedef _Hashtable_node<_Val> _Node;
+  typedef __hashtable_node<_Val> _Node;
 
   typedef forward_iterator_tag iterator_category;
   typedef _Val value_type;
@@ -85,9 +87,9 @@ struct _Hashtable_iterator {
   _Node* _M_cur;
   _Hashtable* _M_ht;
 
-  _Hashtable_iterator(_Node* __n, _Hashtable* __tab) 
+  __hashtable_iterator(_Node* __n, _Hashtable* __tab) 
     : _M_cur(__n), _M_ht(__tab) {}
-  _Hashtable_iterator() {}
+  __hashtable_iterator() {}
   reference operator*() const { return _M_cur->_M_val; }
 #ifndef __SGI_STL_NO_ARROW_OPERATOR
   pointer operator->() const { return &(operator*()); }
@@ -103,16 +105,16 @@ struct _Hashtable_iterator {
 
 template <class _Val, class _Key, class _HashFcn,
           class _ExtractKey, class _EqualKey, class _Alloc>
-struct _Hashtable_const_iterator {
+struct __hashtable_const_iterator {
   typedef hashtable<_Val,_Key,_HashFcn,_ExtractKey,_EqualKey,_Alloc>
           _Hashtable;
-  typedef _Hashtable_iterator<_Val,_Key,_HashFcn, 
+  typedef __hashtable_iterator<_Val,_Key,_HashFcn, 
                               _ExtractKey,_EqualKey,_Alloc>
           iterator;
-  typedef _Hashtable_const_iterator<_Val, _Key, _HashFcn, 
+  typedef __hashtable_const_iterator<_Val, _Key, _HashFcn, 
                                     _ExtractKey, _EqualKey, _Alloc>
           const_iterator;
-  typedef _Hashtable_node<_Val> _Node;
+  typedef __hashtable_node<_Val> _Node;
 
   typedef forward_iterator_tag iterator_category;
   typedef _Val value_type;
@@ -124,10 +126,10 @@ struct _Hashtable_const_iterator {
   const _Node* _M_cur;
   const _Hashtable* _M_ht;
 
-  _Hashtable_const_iterator(const _Node* __n, const _Hashtable* __tab)
+  __hashtable_const_iterator(const _Node* __n, const _Hashtable* __tab)
     : _M_cur(__n), _M_ht(__tab) {}
-  _Hashtable_const_iterator() {}
-  _Hashtable_const_iterator(const iterator& __it) 
+  __hashtable_const_iterator() {}
+  __hashtable_const_iterator(const iterator& __it) 
     : _M_cur(__it._M_cur), _M_ht(__it._M_ht) {}
   reference operator*() const { return _M_cur->_M_val; }
 #ifndef __SGI_STL_NO_ARROW_OPERATOR
@@ -200,7 +202,7 @@ public:
   key_equal key_eq() const { return _M_equals; }
 
 private:
-  typedef _Hashtable_node<_Val> _Node;
+  typedef __hashtable_node<_Val> _Node;
 
 #ifdef __STL_USE_STD_ALLOCATORS
 public:
@@ -230,16 +232,16 @@ private:
   size_type             _M_num_elements;
 
 public:
-  typedef _Hashtable_iterator<_Val,_Key,_HashFcn,_ExtractKey,_EqualKey,_Alloc>
+  typedef __hashtable_iterator<_Val,_Key,_HashFcn,_ExtractKey,_EqualKey,_Alloc>
           iterator;
-  typedef _Hashtable_const_iterator<_Val,_Key,_HashFcn,_ExtractKey,_EqualKey,
+  typedef __hashtable_const_iterator<_Val,_Key,_HashFcn,_ExtractKey,_EqualKey,
                                     _Alloc>
           const_iterator;
 
   friend struct
-  _Hashtable_iterator<_Val,_Key,_HashFcn,_ExtractKey,_EqualKey,_Alloc>;
+  __hashtable_iterator<_Val,_Key,_HashFcn,_ExtractKey,_EqualKey,_Alloc>;
   friend struct
-  _Hashtable_const_iterator<_Val,_Key,_HashFcn,_ExtractKey,_EqualKey,_Alloc>;
+  __hashtable_const_iterator<_Val,_Key,_HashFcn,_ExtractKey,_EqualKey,_Alloc>;
 
 public:
   hashtable(size_type __n,
@@ -254,7 +256,7 @@ public:
       _M_buckets(),
       _M_num_elements(0)
   {
-    _M_initialize_buckets(__n);
+    initialize_buckets(__n);
   }
 
   hashtable(size_type __n,
@@ -266,7 +268,7 @@ public:
       _M_buckets(),
       _M_num_elements(0)
   {
-    _M_initialize_buckets(__n);
+    initialize_buckets(__n);
   }
 
   hashtable(const hashtable& __ht)
@@ -277,7 +279,7 @@ public:
       _M_buckets(),
       _M_num_elements(0)
   {
-    _M_copy_from(__ht);
+    copy_from(__ht);
   }
 
 #undef __HASH_ALLOC_INIT
@@ -289,7 +291,7 @@ public:
       _M_hash = __ht._M_hash;
       _M_equals = __ht._M_equals;
       _M_get_key = __ht._M_get_key;
-      _M_copy_from(__ht);
+      copy_from(__ht);
     }
     return *this;
   }
@@ -458,7 +460,7 @@ public:
 
   iterator find(const key_type& __key) 
   {
-    size_type __n = _M_bkt_num_key(__key);
+    size_type __n = bkt_num_key(__key);
     _Node* __first;
     for ( __first = _M_buckets[__n];
           __first && !_M_equals(_M_get_key(__first->_M_val), __key);
@@ -469,7 +471,7 @@ public:
 
   const_iterator find(const key_type& __key) const
   {
-    size_type __n = _M_bkt_num_key(__key);
+    size_type __n = bkt_num_key(__key);
     const _Node* __first;
     for ( __first = _M_buckets[__n];
           __first && !_M_equals(_M_get_key(__first->_M_val), __key);
@@ -480,7 +482,7 @@ public:
 
   size_type count(const key_type& __key) const
   {
-    const size_type __n = _M_bkt_num_key(__key);
+    const size_type __n = bkt_num_key(__key);
     size_type __result = 0;
 
     for (const _Node* __cur = _M_buckets[__n]; __cur; __cur = __cur->_M_next)
@@ -506,38 +508,38 @@ public:
   void clear();
 
 private:
-  size_type _M_next_size(size_type __n) const
+  size_type next_size(size_type __n) const
     { return __stl_next_prime(__n); }
 
-  void _M_initialize_buckets(size_type __n)
+  void initialize_buckets(size_type __n)
   {
-    const size_type __n_buckets = _M_next_size(__n);
+    const size_type __n_buckets = next_size(__n);
     _M_buckets.reserve(__n_buckets);
     _M_buckets.insert(_M_buckets.end(), __n_buckets, (_Node*) 0);
     _M_num_elements = 0;
   }
 
-  size_type _M_bkt_num_key(const key_type& __key) const
+  size_type bkt_num_key(const key_type& __key) const
   {
-    return _M_bkt_num_key(__key, _M_buckets.size());
+    return bkt_num_key(__key, _M_buckets.size());
   }
 
-  size_type _M_bkt_num(const value_type& __obj) const
+  size_type bkt_num(const value_type& __obj) const
   {
-    return _M_bkt_num_key(_M_get_key(__obj));
+    return bkt_num_key(_M_get_key(__obj));
   }
 
-  size_type _M_bkt_num_key(const key_type& __key, size_t __n) const
+  size_type bkt_num_key(const key_type& __key, size_t __n) const
   {
     return _M_hash(__key) % __n;
   }
 
-  size_type _M_bkt_num(const value_type& __obj, size_t __n) const
+  size_type bkt_num(const value_type& __obj, size_t __n) const
   {
-    return _M_bkt_num_key(_M_get_key(__obj), __n);
+    return bkt_num_key(_M_get_key(__obj), __n);
   }
 
-  _Node* _M_new_node(const value_type& __obj)
+  _Node* new_node(const value_type& __obj)
   {
     _Node* __n = _M_get_node();
     __n->_M_next = 0;
@@ -548,30 +550,30 @@ private:
     __STL_UNWIND(_M_put_node(__n));
   }
   
-  /* VC6 (E&B, D87): the value's destructor through a member, so the class template's own _Val names it: the client calls the pair's destructor directly (ComboFileFactoryClass's _M_delete_node 0x4E6D00); destroy() / _Destroy(), a function template, give VC6's scalar deleting destructor (push 0; call ??_G) and inline more (H6: KVListClass's destructor 0x4B6520 and ComboFileFactoryClass's 0x4E5230 exact) */
+  /* VC6 (E&B, D87): the value's destructor through a member, so the class template's own _Val names it: the client calls the pair's destructor directly (ComboFileFactoryClass's delete_node 0x4E6D00); destroy() / _Destroy(), a function template, give VC6's scalar deleting destructor (push 0; call ??_G) and inline more (H6: KVListClass's destructor 0x4B6520 and ComboFileFactoryClass's 0x4E5230 exact) */
   void _M_destroy_val(_Val* __p) { __p->~_Val(); }  // NAME 2: describes what it does
-  void _M_delete_node(_Node* __n)
+  void delete_node(_Node* __n)
   {
     _M_destroy_val(&__n->_M_val);
     _M_put_node(__n);
   }
 
-  void _M_erase_bucket(const size_type __n, _Node* __first, _Node* __last);
-  void _M_erase_bucket(const size_type __n, _Node* __last);
+  void erase_bucket(const size_type __n, _Node* __first, _Node* __last);
+  void erase_bucket(const size_type __n, _Node* __last);
 
-  void _M_copy_from(const hashtable& __ht);
+  void copy_from(const hashtable& __ht);
 
 };
 
 template <class _Val, class _Key, class _HF, class _ExK, class _EqK, 
           class _All>
-_Hashtable_iterator<_Val,_Key,_HF,_ExK,_EqK,_All>&
-_Hashtable_iterator<_Val,_Key,_HF,_ExK,_EqK,_All>::operator++()
+__hashtable_iterator<_Val,_Key,_HF,_ExK,_EqK,_All>&
+__hashtable_iterator<_Val,_Key,_HF,_ExK,_EqK,_All>::operator++()
 {
   const _Node* __old = _M_cur;
   _M_cur = _M_cur->_M_next;
   if (!_M_cur) {
-    size_type __bucket = _M_ht->_M_bkt_num(__old->_M_val);
+    size_type __bucket = _M_ht->bkt_num(__old->_M_val);
     while (!_M_cur && ++__bucket < _M_ht->_M_buckets.size())
       _M_cur = _M_ht->_M_buckets[__bucket];
   }
@@ -580,8 +582,8 @@ _Hashtable_iterator<_Val,_Key,_HF,_ExK,_EqK,_All>::operator++()
 
 template <class _Val, class _Key, class _HF, class _ExK, class _EqK, 
           class _All>
-inline _Hashtable_iterator<_Val,_Key,_HF,_ExK,_EqK,_All>
-_Hashtable_iterator<_Val,_Key,_HF,_ExK,_EqK,_All>::operator++(int)
+inline __hashtable_iterator<_Val,_Key,_HF,_ExK,_EqK,_All>
+__hashtable_iterator<_Val,_Key,_HF,_ExK,_EqK,_All>::operator++(int)
 {
   iterator __tmp = *this;
   ++*this;
@@ -590,13 +592,13 @@ _Hashtable_iterator<_Val,_Key,_HF,_ExK,_EqK,_All>::operator++(int)
 
 template <class _Val, class _Key, class _HF, class _ExK, class _EqK, 
           class _All>
-_Hashtable_const_iterator<_Val,_Key,_HF,_ExK,_EqK,_All>&
-_Hashtable_const_iterator<_Val,_Key,_HF,_ExK,_EqK,_All>::operator++()
+__hashtable_const_iterator<_Val,_Key,_HF,_ExK,_EqK,_All>&
+__hashtable_const_iterator<_Val,_Key,_HF,_ExK,_EqK,_All>::operator++()
 {
   const _Node* __old = _M_cur;
   _M_cur = _M_cur->_M_next;
   if (!_M_cur) {
-    size_type __bucket = _M_ht->_M_bkt_num(__old->_M_val);
+    size_type __bucket = _M_ht->bkt_num(__old->_M_val);
     while (!_M_cur && ++__bucket < _M_ht->_M_buckets.size())
       _M_cur = _M_ht->_M_buckets[__bucket];
   }
@@ -605,8 +607,8 @@ _Hashtable_const_iterator<_Val,_Key,_HF,_ExK,_EqK,_All>::operator++()
 
 template <class _Val, class _Key, class _HF, class _ExK, class _EqK, 
           class _All>
-inline _Hashtable_const_iterator<_Val,_Key,_HF,_ExK,_EqK,_All>
-_Hashtable_const_iterator<_Val,_Key,_HF,_ExK,_EqK,_All>::operator++(int)
+inline __hashtable_const_iterator<_Val,_Key,_HF,_ExK,_EqK,_All>
+__hashtable_const_iterator<_Val,_Key,_HF,_ExK,_EqK,_All>::operator++(int)
 {
   const_iterator __tmp = *this;
   ++*this;
@@ -618,7 +620,7 @@ _Hashtable_const_iterator<_Val,_Key,_HF,_ExK,_EqK,_All>::operator++(int)
 template <class _Val, class _Key, class _HF, class _ExK, class _EqK, 
           class _All>
 inline forward_iterator_tag
-iterator_category(const _Hashtable_iterator<_Val,_Key,_HF,_ExK,_EqK,_All>&)
+iterator_category(const __hashtable_iterator<_Val,_Key,_HF,_ExK,_EqK,_All>&)
 {
   return forward_iterator_tag();
 }
@@ -626,7 +628,7 @@ iterator_category(const _Hashtable_iterator<_Val,_Key,_HF,_ExK,_EqK,_All>&)
 template <class _Val, class _Key, class _HF, class _ExK, class _EqK, 
           class _All>
 inline _Val* 
-value_type(const _Hashtable_iterator<_Val,_Key,_HF,_ExK,_EqK,_All>&)
+value_type(const __hashtable_iterator<_Val,_Key,_HF,_ExK,_EqK,_All>&)
 {
   return (_Val*) 0;
 }
@@ -634,7 +636,7 @@ value_type(const _Hashtable_iterator<_Val,_Key,_HF,_ExK,_EqK,_All>&)
 template <class _Val, class _Key, class _HF, class _ExK, class _EqK, 
           class _All>
 inline hashtable<_Val,_Key,_HF,_ExK,_EqK,_All>::difference_type*
-distance_type(const _Hashtable_iterator<_Val,_Key,_HF,_ExK,_EqK,_All>&)
+distance_type(const __hashtable_iterator<_Val,_Key,_HF,_ExK,_EqK,_All>&)
 {
   return (hashtable<_Val,_Key,_HF,_ExK,_EqK,_All>::difference_type*) 0;
 }
@@ -642,7 +644,7 @@ distance_type(const _Hashtable_iterator<_Val,_Key,_HF,_ExK,_EqK,_All>&)
 template <class _Val, class _Key, class _HF, class _ExK, class _EqK, 
           class _All>
 inline forward_iterator_tag
-iterator_category(const _Hashtable_const_iterator<_Val,_Key,_HF,
+iterator_category(const __hashtable_const_iterator<_Val,_Key,_HF,
                                                   _ExK,_EqK,_All>&)
 {
   return forward_iterator_tag();
@@ -651,7 +653,7 @@ iterator_category(const _Hashtable_const_iterator<_Val,_Key,_HF,
 template <class _Val, class _Key, class _HF, class _ExK, class _EqK, 
           class _All>
 inline _Val* 
-value_type(const _Hashtable_const_iterator<_Val,_Key,_HF,_ExK,_EqK,_All>&)
+value_type(const __hashtable_const_iterator<_Val,_Key,_HF,_ExK,_EqK,_All>&)
 {
   return (_Val*) 0;
 }
@@ -659,7 +661,7 @@ value_type(const _Hashtable_const_iterator<_Val,_Key,_HF,_ExK,_EqK,_All>&)
 template <class _Val, class _Key, class _HF, class _ExK, class _EqK, 
           class _All>
 inline hashtable<_Val,_Key,_HF,_ExK,_EqK,_All>::difference_type*
-distance_type(const _Hashtable_const_iterator<_Val,_Key,_HF,_ExK,_EqK,_All>&)
+distance_type(const __hashtable_const_iterator<_Val,_Key,_HF,_ExK,_EqK,_All>&)
 {
   return (hashtable<_Val,_Key,_HF,_ExK,_EqK,_All>::difference_type*) 0;
 }
@@ -708,14 +710,14 @@ pair<hashtable<_Val,_Key,_HF,_Ex,_Eq,_All>::iterator, bool>  /* VC6 (E&B, D87): 
 hashtable<_Val,_Key,_HF,_Ex,_Eq,_All>
   ::insert_unique_noresize(const value_type& __obj)
 {
-  const size_type __n = _M_bkt_num(__obj);
+  const size_type __n = bkt_num(__obj);
   _Node* __first = _M_buckets[__n];
 
   for (_Node* __cur = __first; __cur; __cur = __cur->_M_next) 
     if (_M_equals(_M_get_key(__cur->_M_val), _M_get_key(__obj)))
       return pair<iterator, bool>(iterator(__cur, this), false);
 
-  _Node* __tmp = _M_new_node(__obj);
+  _Node* __tmp = new_node(__obj);
   __tmp->_M_next = __first;
   _M_buckets[__n] = __tmp;
   ++_M_num_elements;
@@ -727,19 +729,19 @@ typename hashtable<_Val,_Key,_HF,_Ex,_Eq,_All>::iterator
 hashtable<_Val,_Key,_HF,_Ex,_Eq,_All>
   ::insert_equal_noresize(const value_type& __obj)
 {
-  const size_type __n = _M_bkt_num(__obj);
+  const size_type __n = bkt_num(__obj);
   _Node* __first = _M_buckets[__n];
 
   for (_Node* __cur = __first; __cur; __cur = __cur->_M_next) 
     if (_M_equals(_M_get_key(__cur->_M_val), _M_get_key(__obj))) {
-      _Node* __tmp = _M_new_node(__obj);
+      _Node* __tmp = new_node(__obj);
       __tmp->_M_next = __cur->_M_next;
       __cur->_M_next = __tmp;
       ++_M_num_elements;
       return iterator(__tmp, this);
     }
 
-  _Node* __tmp = _M_new_node(__obj);
+  _Node* __tmp = new_node(__obj);
   __tmp->_M_next = __first;
   _M_buckets[__n] = __tmp;
   ++_M_num_elements;
@@ -752,14 +754,14 @@ hashtable<_Val,_Key,_HF,_Ex,_Eq,_All>::find_or_insert(const value_type& __obj)
 {
   resize(_M_num_elements + 1);
 
-  size_type __n = _M_bkt_num(__obj);
+  size_type __n = bkt_num(__obj);
   _Node* __first = _M_buckets[__n];
 
   for (_Node* __cur = __first; __cur; __cur = __cur->_M_next)
     if (_M_equals(_M_get_key(__cur->_M_val), _M_get_key(__obj)))
       return __cur->_M_val;
 
-  _Node* __tmp = _M_new_node(__obj);
+  _Node* __tmp = new_node(__obj);
   __tmp->_M_next = __first;
   _M_buckets[__n] = __tmp;
   ++_M_num_elements;
@@ -772,7 +774,7 @@ pair<hashtable<_Val,_Key,_HF,_Ex,_Eq,_All>::iterator,  /* VC6 (E&B, D87): no typ
 hashtable<_Val,_Key,_HF,_Ex,_Eq,_All>::equal_range(const key_type& __key)
 {
   typedef pair<iterator, iterator> _Pii;
-  const size_type __n = _M_bkt_num_key(__key);
+  const size_type __n = bkt_num_key(__key);
 
   for (_Node* __first = _M_buckets[__n]; __first; __first = __first->_M_next)
     if (_M_equals(_M_get_key(__first->_M_val), __key)) {
@@ -795,7 +797,7 @@ hashtable<_Val,_Key,_HF,_Ex,_Eq,_All>
   ::equal_range(const key_type& __key) const
 {
   typedef pair<const_iterator, const_iterator> _Pii;
-  const size_type __n = _M_bkt_num_key(__key);
+  const size_type __n = bkt_num_key(__key);
 
   for (const _Node* __first = _M_buckets[__n] ;
        __first; 
@@ -821,7 +823,7 @@ template <class _Val, class _Key, class _HF, class _Ex, class _Eq, class _All>
 typename hashtable<_Val,_Key,_HF,_Ex,_Eq,_All>::size_type 
 hashtable<_Val,_Key,_HF,_Ex,_Eq,_All>::erase(const key_type& __key)
 {
-  const size_type __n = _M_bkt_num_key(__key);
+  const size_type __n = bkt_num_key(__key);
   _Node* __first = _M_buckets[__n];
   size_type __erased = 0;
 
@@ -831,7 +833,7 @@ hashtable<_Val,_Key,_HF,_Ex,_Eq,_All>::erase(const key_type& __key)
     while (__next) {
       if (_M_equals(_M_get_key(__next->_M_val), __key)) {
         __cur->_M_next = __next->_M_next;
-        _M_delete_node(__next);
+        delete_node(__next);
         __next = __cur->_M_next;
         ++__erased;
         --_M_num_elements;
@@ -843,7 +845,7 @@ hashtable<_Val,_Key,_HF,_Ex,_Eq,_All>::erase(const key_type& __key)
     }
     if (_M_equals(_M_get_key(__first->_M_val), __key)) {
       _M_buckets[__n] = __first->_M_next;
-      _M_delete_node(__first);
+      delete_node(__first);
       ++__erased;
       --_M_num_elements;
     }
@@ -856,12 +858,12 @@ void hashtable<_Val,_Key,_HF,_Ex,_Eq,_All>::erase(const iterator& __it)
 {
   _Node* __p = __it._M_cur;
   if (__p) {
-    const size_type __n = _M_bkt_num(__p->_M_val);
+    const size_type __n = bkt_num(__p->_M_val);
     _Node* __cur = _M_buckets[__n];
 
     if (__cur == __p) {
       _M_buckets[__n] = __cur->_M_next;
-      _M_delete_node(__cur);
+      delete_node(__cur);
       --_M_num_elements;
     }
     else {
@@ -869,7 +871,7 @@ void hashtable<_Val,_Key,_HF,_Ex,_Eq,_All>::erase(const iterator& __it)
       while (__next) {
         if (__next == __p) {
           __cur->_M_next = __next->_M_next;
-          _M_delete_node(__next);
+          delete_node(__next);
           --_M_num_elements;
           break;
         }
@@ -887,20 +889,20 @@ void hashtable<_Val,_Key,_HF,_Ex,_Eq,_All>
   ::erase(iterator __first, iterator __last)
 {
   size_type __f_bucket = __first._M_cur ? 
-    _M_bkt_num(__first._M_cur->_M_val) : _M_buckets.size();
+    bkt_num(__first._M_cur->_M_val) : _M_buckets.size();
   size_type __l_bucket = __last._M_cur ? 
-    _M_bkt_num(__last._M_cur->_M_val) : _M_buckets.size();
+    bkt_num(__last._M_cur->_M_val) : _M_buckets.size();
 
   if (__first._M_cur == __last._M_cur)
     return;
   else if (__f_bucket == __l_bucket)
-    _M_erase_bucket(__f_bucket, __first._M_cur, __last._M_cur);
+    erase_bucket(__f_bucket, __first._M_cur, __last._M_cur);
   else {
-    _M_erase_bucket(__f_bucket, __first._M_cur, 0);
+    erase_bucket(__f_bucket, __first._M_cur, 0);
     for (size_type __n = __f_bucket + 1; __n < __l_bucket; ++__n)
-      _M_erase_bucket(__n, 0);
+      erase_bucket(__n, 0);
     if (__l_bucket != _M_buckets.size())
-      _M_erase_bucket(__l_bucket, __last._M_cur);
+      erase_bucket(__l_bucket, __last._M_cur);
   }
 }
 
@@ -929,14 +931,14 @@ void hashtable<_Val,_Key,_HF,_Ex,_Eq,_All>
 {
   const size_type __old_n = _M_buckets.size();
   if (__num_elements_hint > __old_n) {
-    const size_type __n = _M_next_size(__num_elements_hint);
+    const size_type __n = next_size(__num_elements_hint);
     if (__n > __old_n) {
       vector<_Node*, _Bucket_allocator<_Node*> > __tmp(__n, (_Node*)(0));  /* VC6 (E&B, D87): a default allocator: the client copies no allocator byte from the buckets (0x4B7B80) */
       __STL_TRY {
         for (size_type __bucket = 0; __bucket < __old_n; ++__bucket) {
           _Node* __first = _M_buckets[__bucket];
           while (__first) {
-            size_type __new_bucket = _M_bkt_num(__first->_M_val, __n);
+            size_type __new_bucket = bkt_num(__first->_M_val, __n);
             _M_buckets[__bucket] = __first->_M_next;
             __first->_M_next = __tmp[__new_bucket];
             __tmp[__new_bucket] = __first;
@@ -950,7 +952,7 @@ void hashtable<_Val,_Key,_HF,_Ex,_Eq,_All>
         for (size_type __bucket = 0; __bucket < __tmp.size(); ++__bucket) {
           while (__tmp[__bucket]) {
             _Node* __next = __tmp[__bucket]->_M_next;
-            _M_delete_node(__tmp[__bucket]);
+            delete_node(__tmp[__bucket]);
             __tmp[__bucket] = __next;
           }
         }
@@ -963,11 +965,11 @@ void hashtable<_Val,_Key,_HF,_Ex,_Eq,_All>
 
 template <class _Val, class _Key, class _HF, class _Ex, class _Eq, class _All>
 void hashtable<_Val,_Key,_HF,_Ex,_Eq,_All>
-  ::_M_erase_bucket(const size_type __n, _Node* __first, _Node* __last)
+  ::erase_bucket(const size_type __n, _Node* __first, _Node* __last)
 {
   _Node* __cur = _M_buckets[__n];
   if (__cur == __first)
-    _M_erase_bucket(__n, __last);
+    erase_bucket(__n, __last);
   else {
     _Node* __next;
     for (__next = __cur->_M_next; 
@@ -976,7 +978,7 @@ void hashtable<_Val,_Key,_HF,_Ex,_Eq,_All>
       ;
     while (__next != __last) {
       __cur->_M_next = __next->_M_next;
-      _M_delete_node(__next);
+      delete_node(__next);
       __next = __cur->_M_next;
       --_M_num_elements;
     }
@@ -985,12 +987,12 @@ void hashtable<_Val,_Key,_HF,_Ex,_Eq,_All>
 
 template <class _Val, class _Key, class _HF, class _Ex, class _Eq, class _All>
 void hashtable<_Val,_Key,_HF,_Ex,_Eq,_All>
-  ::_M_erase_bucket(const size_type __n, _Node* __last)
+  ::erase_bucket(const size_type __n, _Node* __last)
 {
   _Node* __cur = _M_buckets[__n];
   while (__cur != __last) {
     _Node* __next = __cur->_M_next;
-    _M_delete_node(__cur);
+    delete_node(__cur);
     __cur = __next;
     _M_buckets[__n] = __cur;
     --_M_num_elements;
@@ -1004,7 +1006,7 @@ void hashtable<_Val,_Key,_HF,_Ex,_Eq,_All>::clear()
     _Node* __cur = _M_buckets[__i];
     while (__cur != 0) {
       _Node* __next = __cur->_M_next;
-      _M_delete_node(__cur);
+      delete_node(__cur);
       __cur = __next;
     }
     _M_buckets[__i] = 0;
@@ -1015,7 +1017,7 @@ void hashtable<_Val,_Key,_HF,_Ex,_Eq,_All>::clear()
     
 template <class _Val, class _Key, class _HF, class _Ex, class _Eq, class _All>
 void hashtable<_Val,_Key,_HF,_Ex,_Eq,_All>
-  ::_M_copy_from(const hashtable& __ht)
+  ::copy_from(const hashtable& __ht)
 {
   _M_buckets.clear();
   _M_buckets.reserve(__ht._M_buckets.size());
@@ -1024,13 +1026,13 @@ void hashtable<_Val,_Key,_HF,_Ex,_Eq,_All>
     for (size_type __i = 0; __i < __ht._M_buckets.size(); ++__i) {
       const _Node* __cur = __ht._M_buckets[__i];
       if (__cur) {
-        _Node* __copy = _M_new_node(__cur->_M_val);
+        _Node* __copy = new_node(__cur->_M_val);
         _M_buckets[__i] = __copy;
 
         for (_Node* __next = __cur->_M_next; 
              __next; 
              __cur = __next, __next = __cur->_M_next) {
-          __copy->_M_next = _M_new_node(__next->_M_val);
+          __copy->_M_next = new_node(__next->_M_val);
           __copy = __copy->_M_next;
         }
       }

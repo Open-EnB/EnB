@@ -29,7 +29,7 @@
  * the hashtable's buckets a VC6 std::vector<_Node *> (hashtable +4), the nodes from operator new,
  * no exception handling inside the table, __stl_prime_list a static array (one copy per translation
  * unit: 0xAE701C, 0xAEB764, ...). This file stands for SGI's configuration (stl_config.h) and the two
- * pieces of SGI's own allocator and function headers the table needs (simple_alloc, _Select1st).
+ * pieces of SGI's own allocator and function headers the table needs (simple_alloc, select1st).
  */
 
 #ifndef __ENB_SGISTL_HASH_MAP_H
@@ -84,7 +84,7 @@ public:
 
 /* stl_function.h */
 template <class _Pair>
-struct _Select1st : public unary_function<_Pair, typename _Pair::first_type> {
+struct select1st : public unary_function<_Pair, typename _Pair::first_type> {
 	const typename _Pair::first_type& operator()(const _Pair& __x) const {
 		return __x.first;
 	}

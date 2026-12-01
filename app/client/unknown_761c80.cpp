@@ -150,7 +150,7 @@ void Unknown761C80Class::Set_Ambient_Color(const Vector3 &color)
 //   0x761BC0); after the class's own code come its hash_map's instances (0x761EE0 the hash_map's destructor, called
 //   from the constructor's and the destructor's unwind code; 0x762980 the const_iterator from an iterator; 0x7629B0
 //   the table's constructor (100 buckets); 0x762B80 find; 0x762BF0 / 0x762C30 / 0x762C60 / 0x762F90 / 0x763010 the
-//   bucket vector's destructor, size, insert, constructor, swap; 0x762F00 _Construct; 0x762F60 _M_bkt_num_key), then
+//   bucket vector's destructor, size, insert, constructor, swap; 0x762F00 _Construct; 0x762F60 bkt_num_key), then
 //   the guarded ctype<unsigned short>::id static 0x762F30; proj_decal_manager.cpp starts at 0x763050.
 // * The vtable 0xB03E4C is SimpleSceneClass's with slots +0x04 (deleting destructor), +0x08 (Get_Scene_ID const:
 //   0x10001), +0x0C / +0x10 (Add / Remove_Render_Object) and +0x50 (Customized_Render) replaced.

@@ -572,7 +572,7 @@ void GalaxyMapStarbaseIteratorClass::First()
 **	unwinding, 0x835FD0 / 0x8360A0 / 0x836170, follow it; the Starbases one, 0x8364C0, follows the
 **	destructor) and runs to 0x8390C0 (__FILE__ 0xBA97D4; the data classes' part below). The
 **	constructor leaves the hash maps to their default constructors (SGI's 100 buckets):
-**	writing Systems(100) ... inlines _M_initialize_buckets into Starbases instead of the client's Gates.
+**	writing Systems(100) ... inlines initialize_buckets into Starbases instead of the client's Gates.
 **	The destructor calls Clear (vtable 0xB08B38's second slot), which the client inlines there with
 **	AllData.clear() and the maps' clear() out of line (inlined in Clear 0x836740 itself). Write / Read
 **	0x836590 / 0x8365C0 carry MaxDataObjects only; Read grows AllData to it.

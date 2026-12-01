@@ -1129,7 +1129,7 @@ void StarbaseInterface::Unknown_63C4B0(RenderObjClass *obj, const char *bone)
 	obj->Set_Transform(tm);
 }
 
-static inline unsigned int Unknown_Bucket_Count(UIStarbaseUnknownD4TableClass &t) { return(t.Buckets.size()); } static inline unsigned int Unknown_Bkt_Num(UIStarbaseUnknownD4TableClass &t, unsigned int key) { return(t.Bucket_Of_Key(key, Unknown_Bucket_Count(t))); } static inline UIStarbaseUnknownD4TableClass::iterator Unknown_Find(UIStarbaseUnknownD4TableClass &t, const unsigned int &key) { const unsigned int n = Unknown_Bkt_Num(t, key); UIStarbaseUnknownD4TableClass::NodeStruct *first; for (first = t.Buckets[n]; first && !(first->Key == key); first = first->Next) {} return(UIStarbaseUnknownD4TableClass::iterator(first, &t)); }	// (SGI's bucket_count(), _M_bkt_num_key and find (0x643E60) written inline: 0x63D280 inlines find with the buckets size() 0x644470 out of line, one layer deeper)  // NAME 1: neutral (D10)
+static inline unsigned int Unknown_Bucket_Count(UIStarbaseUnknownD4TableClass &t) { return(t.Buckets.size()); } static inline unsigned int Unknown_Bkt_Num(UIStarbaseUnknownD4TableClass &t, unsigned int key) { return(t.Bucket_Of_Key(key, Unknown_Bucket_Count(t))); } static inline UIStarbaseUnknownD4TableClass::iterator Unknown_Find(UIStarbaseUnknownD4TableClass &t, const unsigned int &key) { const unsigned int n = Unknown_Bkt_Num(t, key); UIStarbaseUnknownD4TableClass::NodeStruct *first; for (first = t.Buckets[n]; first && !(first->Key == key); first = first->Next) {} return(UIStarbaseUnknownD4TableClass::iterator(first, &t)); }	// (SGI's bucket_count(), bkt_num_key and find (0x643E60) written inline: 0x63D280 inlines find with the buckets size() 0x644470 out of line, one layer deeper)  // NAME 1: neutral (D10)
 // 0x63D280
 UIStarbaseUnknownCCClass *StarbaseInterface::Unknown_63D280(unsigned int id)
 {
@@ -4192,7 +4192,7 @@ void StarbaseInterface::Unknown_6437A0(int unknown, AvatarDescriptionClass *desc
 
 // Out of line as the client's (auto-inlined into the callers above otherwise, though defined after them)
 #pragma auto_inline(off)
-// 0x6439B0 (SGI's _Hashtable_const_iterator(const iterator &), out of line)
+// 0x6439B0 (SGI's __hashtable_const_iterator(const iterator &), out of line)
 UIStarbaseUnknownD4TableClass::const_iterator::const_iterator(const iterator &it) :
 	Cur(it.Cur),
 	Table(it.Table)
@@ -4200,7 +4200,7 @@ UIStarbaseUnknownD4TableClass::const_iterator::const_iterator(const iterator &it
 }
 
 // @0x00643C20
-// 0x643C20 (SGI's hashtable(n, hf, eql) with _M_initialize_buckets inline: the next prime of the table, the vector's
+// 0x643C20 (SGI's hashtable(n, hf, eql) with initialize_buckets inline: the next prime of the table, the vector's
 // reserve and insert(end(), n, 0) 0x644740)
 UIStarbaseUnknownD4TableClass::UIStarbaseUnknownD4TableClass(unsigned int n, const UIStarbaseUnknownD4Hash &hf, const UIStarbaseUnknownD4Equal &eql) :
 	Hash(hf),

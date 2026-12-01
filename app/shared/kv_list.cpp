@@ -7,7 +7,7 @@
 KVListClass::KVListClass()
 {
 }
-// NOT EXACT: inline budget, the hashtable destructor's clear() inlines _M_delete_node (the client calls 0x4B7B60)
+// NOT EXACT: inline budget, the hashtable destructor's clear() inlines delete_node (the client calls 0x4B7B60)
 KVListClass::~KVListClass()
 {
 	for (unsigned int i = 0; i < Pairs.size(); i++) {

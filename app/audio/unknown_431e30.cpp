@@ -125,7 +125,7 @@ int Unknown431E30Class::Is_Playing()
 }
 
 // @0x4328B0
-// The lookup's const_iterator: the client converts end() through _Hashtable_const_iterator(const iterator &) 0x432C00, called out of line here; the three dead size() reads after the Get_Default_Music call are budget devices (no bytes, D272) that keep that conversion out of line as the client
+// The lookup's const_iterator: the client converts end() through __hashtable_const_iterator(const iterator &) 0x432C00, called out of line here; the three dead size() reads after the Get_Default_Music call are budget devices (no bytes, D272) that keep that conversion out of line as the client
 void Unknown431E30Class::Update(bool flag)
 {
 	float volume = WWAudioClass::Get_Instance()->Get_Music_Volume();

@@ -1,6 +1,8 @@
 /*
  * libs/sgistl (D87): SGI STL 3.3 (2000), adapted for VC6 as the Earth & Beyond client's
  * hash_map. The changes are marked "VC6 (E&B, D87)"; tools/vc6/sgistl_adapt.py made them.
+ * The types and member functions that reach decorated names carry SGI STL 3.0's identifiers
+ * (ID30: the client's thunk order spells them so, docs/binary.md 5.11; the code stays 3.3's).
  */
 /*
  * Copyright (c) 1996
@@ -68,7 +70,7 @@ class hash_map
 
 private:
   typedef hashtable<pair<const _Key,_Tp>,_Key,_HashFcn,
-                    _Select1st<pair<const _Key,_Tp> >,_EqualKey,_Alloc> _Ht;
+                    select1st<pair<const _Key,_Tp> >,_EqualKey,_Alloc> _Ht;
   _Ht _M_ht;
 
 public:
@@ -278,7 +280,7 @@ class hash_multimap
 
 private:
   typedef hashtable<pair<const _Key, _Tp>, _Key, _HashFcn,
-                    _Select1st<pair<const _Key, _Tp> >, _EqualKey, _Alloc> 
+                    select1st<pair<const _Key, _Tp> >, _EqualKey, _Alloc> 
           _Ht;
   _Ht _M_ht;
 
