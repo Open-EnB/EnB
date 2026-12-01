@@ -34,11 +34,16 @@ DEFAULT_CLIENT = os.path.join(os.environ.get('ENB_RETAIL_INSTALL') or r'C:\Progr
 
 class ClientImage:
     def __init__(self, path=DEFAULT_CLIENT, check=True):
-        self.data = open(path, 'rb').read()
+        data = open(path, 'rb').read()
         if check:
-            sha = hashlib.sha256(self.data).hexdigest()
+            sha = hashlib.sha256(data).hexdigest()
             if sha not in RETAIL_SHA256:
                 sys.exit(f'{path}: SHA-256 {sha} is neither retail client (EA\'s or the Net-7 install\'s, D287)')
+        self.from_bytes(data)
+
+    def from_bytes(self, data):
+        """Set up from the image's bytes (__init__'s work after the read; objmatch's search workers, TL3)."""
+        self.data = data
         d = self.data
         pe = struct.unpack_from('<I', d, 0x3c)[0]
         count = struct.unpack_from('<H', d, pe + 6)[0]

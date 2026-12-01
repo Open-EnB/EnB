@@ -164,6 +164,13 @@ def rsp_text_of(cmd, work, srcs, listings=False):
 
 
 def build_lib(lib, out, listings=False):
+    """Compile LIB in the thread's VM into out/<lib>/. Under the VM's lock (vc6.vm_lock, TL3): the VM folder
+    build_<lib> and its .tar are one per VM and name, so two processes on one VM must not share them."""
+    with vc6.vm_lock():
+        return _build_lib(lib, out, listings)
+
+
+def _build_lib(lib, out, listings=False):
     paths = sources(lib)
     dirs, setup, groups = compile_lines(lib, paths)
     vc6.sync(dirs)
@@ -252,6 +259,12 @@ def summarize(lib, paths, dst, bat_text):
 
 
 def sys_symbols(out):
+    """build_sdk on the VM: under the VM's lock like build_lib (TL3)."""
+    with vc6.vm_lock():
+        return _sys_symbols(out)
+
+
+def _sys_symbols(out):
     """Save `dumpbin /linkermember:1` of each system library to out/_sys/<name>.txt (once)."""
     d = os.path.join(out, '_sys')
     want = [n for n in SYS_LIBS + SYS_LIBS_EXTRA
@@ -688,6 +701,13 @@ def link_program(name, out, deploy=True, extra_link=(), tag=None, objs=()):
 
 
 def link_one(name, out, extra_srcs=(), force=False, extra_objs=(), extra_link=(), trial=None):
+    """Under the VM's lock (vc6.vm_lock, TL3): the VM folder link_<name>, its .tar and the exact link's subst E:
+    are one per VM, so two processes on one VM must not share them. _link_one says what it does."""
+    with vc6.vm_lock():
+        return _link_one(name, out, extra_srcs, force, extra_objs, extra_link, trial)
+
+
+def _link_one(name, out, extra_srcs=(), force=False, extra_objs=(), extra_link=(), trial=None):
     """Compile a program and the stubs in the VM and link them against out/<lib>/<lib>.lib,
     out/mss32/mss32.lib and the system libraries. Writes out/programs/<name>/: <name>.exe,
     <name>.map, cl.log, link.log, summary.json (unresolved symbols, stubs linked). extra_link: linker

@@ -6,11 +6,16 @@ the ledger (split from importer.py; same options as `importer.py verify`).
                      [--pool K [--holder-pid P]]  on K VMs leased from pool.py (agent importer-<pid>),
                                               released afterwards
                      [--lock-wait S] [--agent NAME]
+                     [--match-jobs N]         objmatch's pattern search in up to N worker processes, shared by the
+                                              libraries matching at once (default $ENB_MATCH_JOBS, else
+                                              min(8, logical cores / 2); 1: in-process; the pairs are the same)
 
 The importer lock (vc6lock.py): in a linked worktree on its own VMs (--pool, or an exported ENB_VC6_HOSTS) only the
 tree's lock, else the global one (main tree; vc6_hosts.json's VMs). app's compile is split over every leased VM free
 when it starts (--pool K: K chunks at once, the same objects); the others then share the VMs, and each library's
 match (host CPU) overlaps the next compile. A `timing:` line gives each library's compile and match seconds.
+The match: objmatch's first phase (each function's pattern search) runs in worker processes (--match-jobs), the tie
+rounds in this process (TL3, 2026-11-30).
 """
 import argparse
 import collections
@@ -30,12 +35,16 @@ sys.path.insert(1, os.path.join(REPO, 'tools', 're'))
 import vc6  # noqa: E402
 import vc6lock  # noqa: E402
 from clientimage import ClientImage  # noqa: E402
-from objmatch import match_objects  # noqa: E402
+from objmatch import default_jobs, match_objects  # noqa: E402
 from libdefs import APP_LIBS, dest, flags_for, flags_of, key_of, late_sync, lib_of, tree_includes  # noqa: E402
 from ledger import load_state, save_state  # noqa: E402
 from vc6lock import hold_lock, pool_lease, set_agent  # noqa: E402
 
 _img = None
+# credit's objmatch jobs: main() sets --match-jobs (default objmatch.default_jobs(): $ENB_MATCH_JOBS, else min(8,
+# cores / 2)); other importers of credit (residue.py, sendpad.py, trybatch.py ...) run their own matches at once, so
+# for them None means $ENB_MATCH_JOBS, else 1 (in-process)
+MATCH_JOBS = None
 # D246 (CR6): each library's call map (the relocated calls its exact functions make to symbols it does not define),
 # written by every verify; the next verify passes the other libraries' maps to objmatch (USE_EXTERN_CALLED)
 CALLED = os.path.join(REPO, 'docs', 'data', 'called.json')
@@ -156,7 +165,7 @@ def credit(objs, paths, ambiguous=None, tiebreak=None, shared=None, extern_calle
     found = collections.defaultdict(set)
     own = {}
     res = match_objects(image(), objs, app and app['region'], callers=True, extern_called=extern_called,
-                        called_out=own) if objs else []
+                        called_out=own, jobs=MATCH_JOBS or int(os.environ.get('ENB_MATCH_JOBS') or 1)) if objs else []
     if called_out is not None:
         defined = {r['symbol'] for r in res}
         called_out.update({k: [f'0x{a:06X}' for a in sorted(v)] for k, v in own.items() if k not in defined})
@@ -316,7 +325,12 @@ def main(argv=None):
     ap.add_argument('--agent', metavar='NAME',
                     help='agent name: lock owner, ENB_AGENT for children, scratch under .work/NAME/tmp '
                          '(default: the git worktree name, else USERNAME@host)')
+    ap.add_argument('--match-jobs', type=int, metavar='N',
+                    help="objmatch's search worker processes, shared by the libraries (default $ENB_MATCH_JOBS, else "
+                         'min(8, logical cores / 2); 1: in-process)')
     a = ap.parse_args(argv)
+    global MATCH_JOBS
+    MATCH_JOBS = max(1, a.match_jobs) if a.match_jobs else default_jobs()
     if a.agent:
         set_agent(a.agent)
     # one lease covers the whole run, released on success, failure and interrupt. Lease before taking the
