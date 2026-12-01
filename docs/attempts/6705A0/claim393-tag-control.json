@@ -1,0 +1,29 @@
+{
+  "format": "claim-source-replay-v1",
+  "target": "0x6705A0",
+  "source_provenance": {
+    "run": "terra6705-h2",
+    "base_revision": "4f9099d0ab916d0159c74ba83213ebeaf947b402",
+    "inputs": [
+      {
+        "unit": "app/client/gd_slider.cpp",
+        "base_sha256": "6d91f47eb316359317521b5c0d54bd78f0946e4c31fdd9310a12106c68db3397",
+        "input_sha256": "550193712000ccaed9bcdff17400f2397398ad28a6e31545f672788d3e805415",
+        "edits": [
+          {
+            "start": 5642,
+            "end": 5686,
+            "text": "float GadgetSlider::Unknown_6705A0()\n"
+          },
+          {
+            "start": 5688,
+            "end": 5731,
+            "text": "\tfloat frame = UnknownCC - Unknown_B8D438;  // NAME 2 builder\n"
+          }
+        ]
+      }
+    ],
+    "replay_verified": true
+  },
+  "classification": "tag-only control, same generated graph"
+}

@@ -1,0 +1,43 @@
+Final claim393 proof after upstream run #380 merged during preflight.
+The source commit was rebased onto bdc1f1f1c8e34b0162c4dade3834900ce2b93a8a.
+The earlier claim393 input/tag/final-source records and reports describe the
+historical 4f9099d0a baseline. They remain truthful replayable evidence of the
+one functional hypothesis and its controls; this rebase is not a new hypothesis.
+
+Upstream already chose ThumbLength at score3 agree and Set_Range at score5
+thunk probable; those names and their evidence were retained unchanged. The
+helper Get_Thumb_Frame and global MinimumThumbLength remain descriptive2,
+with frame and two touched least locals tagged2. No original helper spelling
+is asserted. The ordinary definition and strict conditional are unchanged.
+All original guarded expressions and physical lines survive the integration.
+
+Final source SHA256: {"app/client/gd_slider.cpp": "da70284b78895637f55f49c7894e17662a984e55cc8af5aae105ae1d5a1a79a6", "app/client/gd_slider.h": "0595fd1c41fda950b7dfd53c2f24fd7e934bf8b0b59863ec7ba9fd963cf38ce0"}
+Fresh narrow baseline47 -> final48pairs, target only, no losses. Canonical
+baseline 43170 -> 43171 pairs, exactly claimed
+0x6705A0 gained and no losses against this freshly rebuilt baseline.
+That baseline reproduces every recorded upstream pair: zero raw losses and
+no pad-held or accepted-correction exceptions are needed.
+Full34-byte target, all3relocations/addends, fullzero payload and noEH passed.
+Minimum signedint32 value16 and every data edge in exact Set_Range at66FA90
+anchor both old/new global names to B8D438. All 50 original
+full-context file graphs and 32291 app graphs across
+746 translation units survive, including literal and
+floating payloads and EH graphs. Only generated target ledger and global name
+mapping change. No target-specific or parked-function retry was added.
+
+Precommit metadata: one freshly compiled final TU plus759unchanged source-
+hashed baseline app objects, explicitly not a fresh fullcandidate build.
+The final committed preflight separately compiles1049registered sources;
+coordinator reruns all target/binding/preservation proofs on those objects.
+Final committed receipts stay in .work/claim-393/rebase-bdc1.
+
+The newly merged upstream pad-held.json measurement commit is unavailable
+locally, so its freshness cannot be established. This limitation does not
+justify tuning pads or accepting an unexplained loss. Inspect final preflight
+raw losses and compare upstream's recorded and fresh baseline policies; report
+any listed pad-held differences explicitly. None of its30entries is in the
+three claimed files. No policy/data or verifier tool was changed in this claim.
+
+Models: original fresh Terrahigh and fresh Terraxhigh; coordinator rebase,
+freshbuilds and independent final proof. Accountable @vessellaj. No unmatched
+claim393 target remains. Source-only evidence; no retail listing or binary.

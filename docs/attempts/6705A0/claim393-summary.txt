@@ -1,0 +1,45 @@
+Historical pre-rebase report for 4f9099d0a; final integrated source and proof are in claim393-rebase-summary.txt.
+
+Claim #393: GadgetSlider::Get_Thumb_Frame, 0x6705A0, 34 executable bytes.
+Base: 4f9099d0ab916d0159c74ba83213ebeaf947b402
+Final source hashes: {"app/client/gd_slider.cpp": "5e2efcf23b81d88f7b039a0d0d03b774ae0851e8e53b2e204aec8de0e162d5bb", "app/client/gd_slider.h": "6e48157415e92c5d0f509fcf430215f613ec844c228252e52c28d33922609891"}
+
+Removing explicit inline emits the ordinary member function. VC6 /Ob2 still
+inlines existing callers; no fake caller, address-taking, pragma, flags change,
+padding or fabricated operation is used. The existing strict conditional is
+unchanged: convert the signed 32-bit minimum length to x87, subtract from the
+thumb length, return the difference if strictly positive, otherwise positive
+zero. Unordered, equal and signed-zero cases choose positive zero. The existing
+data read is retained rather than folded to an immediate literal.
+
+Fresh Terra high tested one functional form, followed by a tag-only control.
+Both gain the claimed pair and preserve all 47 original narrow pairs and graphs;
+one raw/masked code group. No compiler/semantic-invalid forms. Root's final
+naming control renames the member, field and minimum constant descriptively and
+tags two touched least locals. This changes no layout, vtable or assertion/log
+expression/physical line. Thunk test not testable; no original spelling asserted.
+Fresh Terra xhigh independently reviewed actual code, references, literal
+payloads, floating behavior and all 47 graphs. No unmatched target remains;
+Sol/Astra escalation is unnecessary for this claim.
+
+Independent root audit proves all 34 executable bytes, all three relocations,
+targets and zero addends, full four-byte zero literal and no EH. The renamed
+minimum's data payload equals retail signed int32 16; every reference in the
+unchanged exact Unknown_66FA90 caller anchors both symbols to 0xB8D438. All
+original file graphs and all 32272 original exact app graphs across
+746 translation units survive, including full floating
+payloads and exception graphs. Source-only audit scripts accompany receipts.
+
+Canonical baseline 43151 pairs -> candidate 43152:
+exactly app/gd_slider/0x6705A0 gained, zero lost. Precommit metadata uses one
+fresh target TU and 759 unchanged source-hashed app objects; this is not a fresh
+full-library build. The committed preflight separately recompiles all 1049
+registered sources and root repeats full target, data-binding and preservation
+audits on its actual final objects. Final committed receipts stay in scratch.
+
+Every compiled changed input has its actual base/result SHA256 and lossless
+source replay edits. Apply edits in reverse offset order. One functional form;
+two naming/tag controls are not additional hypotheses. Individual evidence
+files remain below64KB; no binaries, retail listings/captures or install data.
+Models: gpt-6.1-terra high, fresh gpt-6.1-terra xhigh, Codex coordinator.
+Accountable: @vessellaj. No remaining lead or unmatched target in this claim.

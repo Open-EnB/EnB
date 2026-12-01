@@ -42,7 +42,7 @@ public:
 	bool Flash_Min_Arrow();								// 0x6702A0 (the flash on the up arrow)	// NAME 5 thunk probable; was Unknown_6702A0
 	bool Flash_Max_Arrow();								// 0x6702D0 (the flash on the down arrow)	// NAME 5 thunk probable; was Unknown_6702D0
 	void Unknown_670300();								// 0x670300 (the thumb animated and placed; FAIL_IF '!Thumb')
-	float Unknown_6705A0();								// 0x6705A0 (inline: the thumb animation's frame, never below 0)
+	float Get_Thumb_Frame();								// 0x6705A0  // NAME 2 builder; was Unknown_6705A0: thumb animation frame, clamped at zero
 	void Unknown_670440();								// 0x670440 (the value from the dragged thumb)
 
 	RefCountPtr<RenderObjClass> SliderObject;			// +0x60  // NAME 2 [SliderObject]: FAIL_IF '!SliderObject'

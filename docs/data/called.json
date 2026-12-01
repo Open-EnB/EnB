@@ -2999,6 +2999,9 @@
 "data:?Mgr@CordMgrTask@@2PAVCordMgr@@A": [
 "0xBF16C0"
 ],
+"data:?MinimumThumbLength@@3HB": [
+"0xB8D438"
+],
 "data:?Mono@@3VMonoClass@@A": [
 "0xC1ECC0"
 ],
@@ -3376,9 +3379,6 @@
 ],
 "data:?Unknown_B8D434@@3HB": [
 "0xB8D434"
-],
-"data:?Unknown_B8D438@@3HB": [
-"0xB8D438"
 ],
 "data:?Unknown_B8D43C@@3HB": [
 "0xB8D43C"

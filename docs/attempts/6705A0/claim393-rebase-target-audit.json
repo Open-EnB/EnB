@@ -1,0 +1,43 @@
+{
+  "object_sha256": "c137f81161d95e3a12367566f8523dd76b955483f9958998c8dbde10d211dcb9",
+  "source_sha256": "da70284b78895637f55f49c7894e17662a984e55cc8af5aae105ae1d5a1a79a6",
+  "functions": [
+    {
+      "symbol": "?Get_Thumb_Frame@GadgetSlider@@QAEMXZ",
+      "va": "0x6705a0",
+      "length": 34,
+      "relocations": [
+        {
+          "offset": "0x2",
+          "symbol": "?MinimumThumbLength@@3HB",
+          "kind": 6,
+          "addend": "0x0",
+          "linked": "0xb8d438",
+          "resolved": "0xb8d438"
+        },
+        {
+          "offset": "0xe",
+          "symbol": "__real@4@00000000000000000000",
+          "kind": 6,
+          "addend": "0x0",
+          "linked": "0xae7244",
+          "resolved": "0xae7244"
+        },
+        {
+          "offset": "0x1d",
+          "symbol": "__real@4@00000000000000000000",
+          "kind": 6,
+          "addend": "0x0",
+          "linked": "0xae7244",
+          "resolved": "0xae7244"
+        }
+      ],
+      "handler": null,
+      "states": [],
+      "predecessors": []
+    }
+  ],
+  "semantic_graph_pass": true,
+  "full_literal_payload_parity": true,
+  "exceptions": []
+}

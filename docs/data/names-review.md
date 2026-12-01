@@ -10,8 +10,8 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 5 | the client names it (a string, RTTI, an assert, `__FILE__`, the thunk order) | 1332 | 665 |
 | 4 | unused | 0 | 0 |
 | 3 | two models agree, and the name follows the conventions | 6350 | 0 |
-| 2 | one namer's description of what it is or does | 5278 | 3268 |
-| 1 | does not describe: a placeholder, a filler name (untagged declarations score 1 too: declcensus.py) | 18975 | 5515 |
+| 2 | one namer's description of what it is or does | 5284 | 3268 |
+| 1 | does not describe: a placeholder, a filler name (untagged declarations score 1 too: declcensus.py) | 18972 | 5514 |
 
 ## For review (score 3 and below)
 
@@ -3750,11 +3750,9 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown_66FD80` | `app/client/gd_slider.cpp:199` | untagged neutral name |
 | 1 | `Unknown_B8D430` | `app/client/gd_slider.cpp:221` | neutral |
 | 1 | `Unknown_B8D434` | `app/client/gd_slider.cpp:222` | neutral |
-| 1 | `Unknown_B8D438` | `app/client/gd_slider.cpp:223` | neutral |
 | 1 | `Unknown_B8D43C` | `app/client/gd_slider.cpp:224` | neutral |
 | 1 | `Unknown_B8D444` | `app/client/gd_slider.cpp:225` | neutral |
 | 1 | `Unknown_B8D448` | `app/client/gd_slider.cpp:226` | neutral |
-| 1 | `Unknown_6705A0` | `app/client/gd_slider.cpp:229` | untagged neutral name |
 | 1 | `Unknown_8C` | `app/client/gd_slider.cpp:239` | untagged neutral name |
 | 1 | `Unknown_BE5EB0` | `app/client/gd_slider.cpp:277` | untagged neutral name |
 | 1 | `Unknown_BE5F24` | `app/client/gd_slider.cpp:319` | untagged neutral name |
@@ -3785,7 +3783,6 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `force` | `app/client/gd_slider.h:41` | neutral |
 | 1 | `Unknown_670230` | `app/client/gd_slider.h:41` | untagged neutral name |
 | 1 | `Unknown_670300` | `app/client/gd_slider.h:44` | untagged neutral name |
-| 1 | `Unknown_6705A0` | `app/client/gd_slider.h:45` | untagged neutral name |
 | 1 | `Unknown_670440` | `app/client/gd_slider.h:46` | untagged neutral name |
 | 1 | `UnknownA4` | `app/client/gd_slider.h:61` | untagged neutral name |
 | 1 | `UnknownAC` | `app/client/gd_slider.h:62` | untagged neutral name |
@@ -19971,6 +19968,12 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `gd_ship_equip_pip.h` | `app/client/gd_ship_equip_pip.h:16` | d24: header name assumed from the client's gd_ship_equip_pip.cpp |
 | 2 | `Is_Over` | `app/client/gd_ship_equip_pip.h:29` | d24: override of the NAME 5 virtual |
 | 2 | `ShipPIP` | `app/client/gd_ship_equip_pip.h:34` | builder: the FAIL_IFs' |
+| 2 | `MinimumThumbLength` | `app/client/gd_slider.cpp:223` | builder; was Unknown_B8D438: minimum thumb length (16) |
+| 2 | `frame` | `app/client/gd_slider.cpp:231` | builder |
+| 2 | `least` | `app/client/gd_slider.cpp:580` | builder: minimum thumb length |
+| 2 | `least` | `app/client/gd_slider.cpp:598` | builder: minimum thumb length |
+| 2 | `MinimumThumbLength` | `app/client/gd_slider.cpp:926` | builder; was Unknown_B8D438: minimum thumb length |
+| 2 | `Get_Thumb_Frame` | `app/client/gd_slider.h:45` | builder; was Unknown_6705A0: thumb animation frame, clamped at zero |
 | 2 | `SliderObject` | `app/client/gd_slider.h:48` | FAIL_IF '!SliderObject' |
 | 2 | `MinArrow` | `app/client/gd_slider.h:49` | FAIL_IF '!MinArrow' |
 | 2 | `MaxArrow` | `app/client/gd_slider.h:50` | FAIL_IF '!MaxArrow' |
