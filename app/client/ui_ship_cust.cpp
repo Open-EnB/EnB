@@ -105,7 +105,7 @@ static const char *WingStyleNames[3] = { "WING00_buy_ship01", "WING01_buy_ship01
 
 
 
-template<class C> inline C *UIShipCust_Find_Valid(DeltaContainer *root, const char *name) { AuxDataName n(name); C *t = Unknown_Find_Field<C>(root, n); if (t && t->Unknown70) return(t); return(NULL); }	// NAME 1: neutral (D10): as ui_avatar_cust.cpp's
+// (the set-field find: auxdata.h's Unknown_Find_Set_Field; BD1, was this file's UIShipCust_Find_Valid)
 template<class C> inline C *UIShipCust_Find_Changed(DeltaContainer *root, const char *name) { AuxDataName n(name); C *t = Unknown_Find_Field<C>(root, n); if (t && t->Unknown70 > 1) return(t); return(NULL); }	// NAME 1: neutral (D10): as ui_avatar_cust.cpp's
 // 0xBB9654 is WW3D::ThumbnailEnabled (ww3d.cpp, initial true): WW3D::Set_Thumbnail_Enabled (the constructor clears it, the destructor sets it)
 
@@ -2046,12 +2046,12 @@ void StarbaseShipCustomizeInterface::Unknown_61E8E0(bool any)
 	DeltaContainer *aux = (DeltaContainer *)Client->As_Space_Client()->AuxData;
 	DeltaTemplateClass<MoneyClass> *money;
 	if (any) {
-		money = UIShipCust_Find_Valid<DeltaTemplateClass<MoneyClass> >(aux, "Money");
+		money = Unknown_Find_Set_Field<DeltaTemplateClass<MoneyClass> >(aux, "Money");
 	} else {
 		money = UIShipCust_Find_Changed<DeltaTemplateClass<MoneyClass> >(aux, "Money");
 	}
 	if (money) {
-		Unknown320 = money->Value; Gadgets.size(); Gadgets.size(); Gadgets.size();	// dead reads (D272): with the cost line's direct append they spend what the client spent (its inline _Eos in the credits line, the cost line's append inlined; 1-2 do not)
+		Unknown320 = money->Value; Gadgets.size(); Gadgets.size();	// dead reads (D272; two with auxdata.h's find above, three with the old copy): with the cost line's direct append they spend what the client spent (its inline _Eos in the credits line, the cost line's append inlined; 1-2 do not)
 		FontSys *text = NULL;
 		switch (Page) {
 			case 0: text = TheFontManager->Get_Style("credits_buy_ship01", InterfaceMesh->Peek_Object()); break;
