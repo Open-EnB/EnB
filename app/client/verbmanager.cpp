@@ -61,7 +61,7 @@ void VerbManagerClass::On_Verb_Update(int game_id, const std::set<VerbEnum> *add
 	WindowMapType::iterator found = Windows.find(game_id);
 	if (found != Windows.end()) {
 		WindowListType *windows = (*found).second;
-		for (WindowListType::const_iterator it = windows->begin(); it != windows->end(); it++) {
+		for (WindowListType::const_iterator it = windows->begin(); it != windows->end(); it++) {	// NAME 2 builder: the walk over the game id's windows
 			(*it)->Unknown_659010(adds, drops);
 		}
 

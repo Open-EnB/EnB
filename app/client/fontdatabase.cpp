@@ -616,7 +616,7 @@ void FontDatabaseClass::Unknown_6C2080()
 int FontDatabaseClass::Get_Blend_Type(StringClass &name)
 {
 	int length = name.Get_Length();	// NAME 2 builder: the name's length, for its buffer
-	char *text = name.Get_Buffer(length);
+	char *text = name.Get_Buffer(length);	// NAME 2 builder: the name's text
 	if (stricmp(text, "SCREEN") == 0) return 1;
 	if (stricmp(text, "ADDITIVE") == 0) return 2;
 	if (stricmp(text, "MULTIPLY") == 0) return 3;
