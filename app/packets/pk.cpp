@@ -251,7 +251,7 @@ UnknownPacketBaseClass *Unknown_869790(PacketClass *raw)
 			packet = new BroadcastPacketClass(raw);
 			break;
 		case 108:
-			packet = new Packet_006CClass(raw);
+			packet = new NotePacketClass(raw);
 			break;
 		case 109:
 			packet = new GlobalConnectPacketClass(raw);

@@ -36,8 +36,8 @@ ChatWindowClass::~ChatWindowClass()
 void ChatWindowClass::Change_Scene(const RefCountPtr<SceneClass> &scene)
 {
 	Scene = scene;
-	for (std::vector< RefCountPtr<ChatFontSys> >::iterator it = Fonts.begin(); it != Fonts.end(); ++it) {
-		const RefCountPtr<ChatFontSys> &font_ptr = *it;
+	for (std::vector< RefCountPtr<ChatWindowFont> >::iterator it = Fonts.begin(); it != Fonts.end(); ++it) {  // NAME 2 builder
+		const RefCountPtr<ChatWindowFont> &font_ptr = *it;  // NAME 2 builder
 
 
 
@@ -192,7 +192,7 @@ int ChatWindowClass::Add_Text(const Vector3 &color, const std::string &text)
 
 
 		FAIL_IF(chat_line->Is_Null()) break;
-		const RefCountPtr<ChatFontSys> &line_ptr = Get_Font(chat_line->ID);
+		const RefCountPtr<ChatWindowFont> &line_ptr = Get_Font(chat_line->ID);  // NAME 2 builder
 
 		FAIL_IF(!line_ptr) continue;
 		line_ptr->Set_Line_Always(chat_line);
@@ -250,7 +250,7 @@ bool ChatWindowClass::Unknown_04(unsigned int max_lines, unsigned int width)
 // The clamp is macro-style, 8 / width in each arm: the client tests it against 1 twice (0x67E78C, 0x67E79D)
 void ChatWindowClass::Init_Font()
 {
-	RefCountPtr<ChatFontSys> font = Create_NEW(new ChatFontSys(Name.c_str()));
+	RefCountPtr<ChatWindowFont> font = Create_NEW(new ChatWindowFont(Name.c_str()));  // NAME 2 builder
 	Font = font->Font;
 	int width = (int)(Font->Get_Char_Width(' ', 640.0f) < 1.0f ? 1.0f : Font->Get_Char_Width(' ', 640.0f));
 	int count = (unsigned int)(8 / width < 1 ? 1 : 8 / width) > 3 ?
@@ -262,8 +262,8 @@ void ChatWindowClass::Init_Font()
 
 void ChatWindowClass::Clear_Fonts()
 {
-	for (std::vector< RefCountPtr<ChatFontSys> >::iterator it = Fonts.begin(); it != Fonts.end(); ++it) {
-		const RefCountPtr<ChatFontSys> &font_ptr = *it;
+	for (std::vector< RefCountPtr<ChatWindowFont> >::iterator it = Fonts.begin(); it != Fonts.end(); ++it) {  // NAME 2 builder
+		const RefCountPtr<ChatWindowFont> &font_ptr = *it;  // NAME 2 builder
 
 
 
@@ -312,11 +312,11 @@ bool ChatWindowClass::Resize_Fonts(unsigned int max_lines)
 	} else if (old_size < max_lines + 4) {
 		return false;
 	}
-	std::vector< RefCountPtr<ChatFontSys> > old;
+	std::vector< RefCountPtr<ChatWindowFont> > old;  // NAME 1 neutral: placeholder or filler name, not examined in the class rename
 	old.swap(Fonts);
 	Fonts.resize(max_lines);
 	for (unsigned int i = 0; i < old_size; i++) {
-		RefCountPtr<ChatFontSys> &font = old[i];
+		RefCountPtr<ChatWindowFont> &font = old[i];  // NAME 2 builder
 		if (font.Peek()) {
 			if (font->Line.Peek()) {
 				unsigned int index = font->Line->ID % max_lines;
@@ -329,9 +329,9 @@ bool ChatWindowClass::Resize_Fonts(unsigned int max_lines)
 			font = NULL;
 		}
 	}
-	for (std::vector< RefCountPtr<ChatFontSys> >::iterator it = Fonts.begin(); it != Fonts.end(); ++it) {
+	for (std::vector< RefCountPtr<ChatWindowFont> >::iterator it = Fonts.begin(); it != Fonts.end(); ++it) {  // NAME 2 builder
 		if (!it->Peek()) {
-			*it = Create_NEW(new ChatFontSys(Name.c_str()));
+			*it = Create_NEW(new ChatWindowFont(Name.c_str()));
 		}
 	}
 	return true;
@@ -359,7 +359,7 @@ void ChatWindowClass::Unknown_67FC60()
 			if (line == pos) {
 				Unknown90 = id;
 			}
-			const RefCountPtr<ChatFontSys> &line_ptr = Get_Font(id);
+			const RefCountPtr<ChatWindowFont> &line_ptr = Get_Font(id);  // NAME 2 builder
 
 
 
@@ -415,7 +415,7 @@ void ChatWindowClass::Unknown_67FC60()
 		}
 		id++;
 		for (; i < count; i++, id++) {
-			const RefCountPtr<ChatFontSys> &line_ptr = Get_Font(id);
+			const RefCountPtr<ChatWindowFont> &line_ptr = Get_Font(id);  // NAME 2 builder
 
 
 			FAIL_IF(!line_ptr) continue;
@@ -441,7 +441,7 @@ void ChatWindowClass::Update()
 		int done = 0;
 		unsigned int i = 0;
 		for (; i < VisibleLines && done < limit; i++, id++) {
-			const RefCountPtr<ChatFontSys> &font_ptr = Get_Font(id);
+			const RefCountPtr<ChatWindowFont> &font_ptr = Get_Font(id);  // NAME 2 builder
 
 
 
@@ -466,7 +466,7 @@ void ChatWindowClass::Update()
 		int extra = UnknownA8 ? UnknownA8 : size;
 		done = 0;
 		for (; i < size && done < extra; i++, id++) {
-			const RefCountPtr<ChatFontSys> &font_ptr = Get_Font(id);
+			const RefCountPtr<ChatWindowFont> &font_ptr = Get_Font(id);  // NAME 2 builder
 
 
 
@@ -477,7 +477,7 @@ void ChatWindowClass::Update()
 		NeedsUpdate = false;
 	}
 }
-bool ChatFontSys::Unknown_680320(const char *indent, RefCountPtr<SceneClass> scene)
+bool ChatWindowFont::Unknown_680320(const char *indent, RefCountPtr<SceneClass> scene)  // NAME 1 neutral: placeholder or filler name, not examined in the class rename
 {
 	bool changed = false;
 	if (Line.Peek() && !Line->Unknown29) {
@@ -539,8 +539,8 @@ void ChatWindowClass::Unknown_680700(bool unknown)
 	Hidden = unknown;
 	Update_Slider();
 	if (Hidden) {
-		for (std::vector< RefCountPtr<ChatFontSys> >::iterator it = Fonts.begin(); it != Fonts.end(); ++it) {
-			const RefCountPtr<ChatFontSys> &font_ptr = *it;
+		for (std::vector< RefCountPtr<ChatWindowFont> >::iterator it = Fonts.begin(); it != Fonts.end(); ++it) {  // NAME 2 builder
+			const RefCountPtr<ChatWindowFont> &font_ptr = *it;  // NAME 2 builder
 
 
 
@@ -576,9 +576,9 @@ void ChatWindowClass::Update_Slider()
 	Slider->Unknown_8C(Hidden);
 }
 
-const RefCountPtr<ChatFontSys> &ChatWindowClass::Get_Font(unsigned int index)
+const RefCountPtr<ChatWindowFont> &ChatWindowClass::Get_Font(unsigned int index)
 {
-	static RefCountPtr<ChatFontSys> null_font;
+	static RefCountPtr<ChatWindowFont> null_font;  // NAME 2 builder
 	unsigned int size = Fonts.size();
 
 
@@ -605,7 +605,7 @@ void ChatWindowClass::Unknown_6809B0()
 	unsigned int id = Unknown90;
 	unsigned int i = 0;
 	for (; i < VisibleLines; i++, id++) {
-		const RefCountPtr<ChatFontSys> &font_ptr = Get_Font(id);
+		const RefCountPtr<ChatWindowFont> &font_ptr = Get_Font(id);  // NAME 2 builder
 
 
 
@@ -619,7 +619,7 @@ void ChatWindowClass::Unknown_6809B0()
 	}
 	unsigned int size = Fonts.size();
 	for (; i < size; i++, id++) {
-		const RefCountPtr<ChatFontSys> &font_ptr = Get_Font(id);
+		const RefCountPtr<ChatWindowFont> &font_ptr = Get_Font(id);  // NAME 2 builder
 
 
 

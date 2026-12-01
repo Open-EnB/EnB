@@ -13,13 +13,13 @@
 
 // The string accessor (vtable 0xAEB150: the destructor and three pure slots); DeltaString's
 // is DeltaStringValueClass (delta_string.cpp).
-class StringValueClass  // NAME 2: describes what it does (D38)
+class KVStringAccessorClass  // NAME 5 thunk A: binary.md 5.11
 {
 public:
-	virtual ~StringValueClass() {}									// +0x00 0x4A7F00
+	virtual ~KVStringAccessorClass() {}									// +0x00 0x4A7F00  // NAME 5 thunk A: binary.md 5.11
 	virtual const char *Get() const = 0;							// +0x04  // NAME 2: describes what it does
 	virtual void Set(const char *value) = 0;						// +0x08  // NAME 2: describes what it does
-	virtual StringValueClass *Clone() const = 0;					// +0x0C  // NAME 3 agree qwen+sonnet: describes what it does
+	virtual KVStringAccessorClass *Clone() const = 0;					// +0x0C  // NAME 3 agree qwen+sonnet: describes what it does
 };
 
 #endif

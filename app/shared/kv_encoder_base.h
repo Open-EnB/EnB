@@ -23,7 +23,7 @@
 #include "kv_list_core.h"
 #include "kv_pair.h"
 
-class StringValueClass;
+class KVStringAccessorClass;
 class Vector3;
 class Matrix3D;
 class AccelClass;
@@ -71,7 +71,7 @@ public:
 	// the two bit classes of mask that Flags has (even bits 0x155, odd bits 0x2AA)
 	void Unknown_Test(int mask, bool &even, bool &odd);						// 0x4B4820
 	// hands value to a new pair if mask has either bit class (deletes it otherwise)
-	void Add_String(int mask, const char *name, StringValueClass *value);	// 0x4B48A0  // NAME 2: describes what it does (D38)
+	void Add_String(int mask, const char *name, KVStringAccessorClass *value);	// 0x4B48A0  // NAME 2 builder [mask 2]: describes what it does (D38)
 	// the same for a typed accessor (inlined for float in 0x4A6930; probably the time field's 0x4A8630)
 	template<class T> void Add_Accessor(int mask, const char *name, KVAccessorClass<T> *accessor)	// NAME 5 thunk probable; was Add_Value
 	{

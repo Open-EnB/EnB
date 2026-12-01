@@ -132,7 +132,7 @@ void KVEncoderBaseClass::Unknown_Test(int mask, bool &even, bool &odd)
 	odd = (Data->Flags & mask & 0x2AA) != 0;
 }
 
-void KVEncoderBaseClass::Add_String(int mask, const char *name, StringValueClass *value)
+void KVEncoderBaseClass::Add_String(int mask, const char *name, KVStringAccessorClass *value)  // NAME 2 builder [mask 2, name 2, value 2]
 {
 	bool even;
 	bool odd;

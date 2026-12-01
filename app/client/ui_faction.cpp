@@ -119,7 +119,7 @@ void FactionInterface::Unknown_54()
 	RefCountPtr<RenderObjClass> mesh = Create_Peek(InterfaceMesh->Peek_Mesh_Object());
 	FAIL_IF(!mesh) return;
 
-	FactionPanel = Create_NEW(new UIFactionPanelClass(Client->As_Space_Client()));
+	FactionPanel = Create_NEW(new FactionPanelInterface(Client->As_Space_Client()));
 	FactionPanel->Unknown_54();
 
 	TheFontManager->Add(InterfaceMesh->Peek_Mesh_Object());

@@ -314,7 +314,7 @@ void UIGroupUnknownE8Class::Highlight_Ship(int index)
 
 
 // 0x593200
-UIGroupMemberClass::UIGroupMemberClass(GroupInterface *owner) :
+GroupMemberInfoClass::GroupMemberInfoClass(GroupInterface *owner) :  // NAME 5 thunk A: binary.md 5.11
 	Owner(owner),
 	Name(""),
 	ID(0),
@@ -339,7 +339,7 @@ UIGroupMemberClass::UIGroupMemberClass(GroupInterface *owner) :
 
 // 0x5932E0
 // (the members released through the uncalled 0x593790, inlined here as the client's layer: its RefCountPtr operator=(NULL) 0x5988A0 for +0x38 / +0x30 stays a call)
-UIGroupMemberClass::~UIGroupMemberClass()
+GroupMemberInfoClass::~GroupMemberInfoClass()  // NAME 5 thunk A: binary.md 5.11
 {
 	bool active = Get_Interface()->Is_Active();
 	if (active) {
@@ -398,7 +398,7 @@ UIGroupMemberClass::~UIGroupMemberClass()
 
 
 // 0x5934A0
-void UIGroupMemberClass::Unknown_5934A0()
+void GroupMemberInfoClass::Unknown_5934A0()  // NAME 1 neutral: placeholder or filler name, not examined in the class rename
 {
 	G_ASSERT(Get_Interface()->Is_Partially_Deactivated() || !Get_Interface()->Is_Active());
 	if (InfoButton) {
@@ -444,7 +444,7 @@ void UIGroupMemberClass::Unknown_5934A0()
 
 
 // 0x5935C0
-void UIGroupMemberClass::Unknown_5935C0()
+void GroupMemberInfoClass::Unknown_5935C0()  // NAME 1 neutral: placeholder or filler name, not examined in the class rename
 {
 	if (Unknown2C) {
 		Unknown2C->Unknown_10();
@@ -490,7 +490,7 @@ void UIGroupMemberClass::Unknown_5935C0()
 
 
 // 0x593750
-bool UIGroupMemberClass::Unknown_593750()
+bool GroupMemberInfoClass::Unknown_593750()  // NAME 1 neutral: placeholder or filler name, not examined in the class rename
 {
 	ClientClass *client = Get_Interface()->Client;	// NAME 3 agree qwen+sonnet
 	ClientObjectClass *object = client->Find_Object(ID);	// NAME 3 agree qwen+sonnet
@@ -500,7 +500,7 @@ bool UIGroupMemberClass::Unknown_593750()
 
 
 // 0x593790
-void UIGroupMemberClass::Unknown_593790()
+void GroupMemberInfoClass::Unknown_593790()  // NAME 1 neutral: placeholder or filler name, not examined in the class rename
 {
 	Clear_Symbol();
 
@@ -510,7 +510,7 @@ void UIGroupMemberClass::Unknown_593790()
 
 
 // 0x593830
-void UIGroupMemberClass::Unknown_593830(const RefCountPtr<RenderObjClass> &object)
+void GroupMemberInfoClass::Unknown_593830(const RefCountPtr<RenderObjClass> &object)  // NAME 1 neutral: placeholder or filler name, not examined in the class rename
 {
 	Unknown30 = object;
 }
@@ -540,7 +540,7 @@ void UIGroupMemberClass::Unknown_593830(const RefCountPtr<RenderObjClass> &objec
 
 
 // 0x5938A0
-void UIGroupMemberClass::Show_Symbol(const char *text, float time, int index)
+void GroupMemberInfoClass::Show_Symbol(const char *text, float time, int index)
 {
 	if (Unknown28 == NULL || strcmp(Unknown28, text) != 0) {
 		if (Unknown28) { delete Unknown28; Unknown28 = NULL; }
@@ -568,7 +568,7 @@ void UIGroupMemberClass::Show_Symbol(const char *text, float time, int index)
 
 
 // 0x593B50
-void UIGroupMemberClass::Clear_Symbol()
+void GroupMemberInfoClass::Clear_Symbol()
 {
 	if (SymbolButton) {
 		Get_Interface()->Unknown64.Remove_Gadget(SymbolButton);
@@ -624,7 +624,7 @@ GroupInterface::~GroupInterface()
 		}
 	}
 	SymbolChatUI = NULL;
-	for (std::vector<UIGroupMemberClass *>::iterator it = Members.begin(); it != Members.end(); it++) {
+	for (std::vector<GroupMemberInfoClass *>::iterator it = Members.begin(); it != Members.end(); it++) {  // NAME 2 builder
 		delete *it;
 	}
 	Members.clear();
@@ -1023,8 +1023,8 @@ void GroupInterface::Unknown_595530()
 	Partial_Deactivate();
 	Unknown_5954C0();
 	int index = 0;
-	for (std::vector<UIGroupMemberClass *>::iterator it = Members.begin(); it != Members.end(); it++) {
-		UIGroupMemberClass *member = *it;
+	for (std::vector<GroupMemberInfoClass *>::iterator it = Members.begin(); it != Members.end(); it++) {  // NAME 2 builder
+		GroupMemberInfoClass *member = *it;  // NAME 2 builder
 		member->Unknown_5934A0();
 		member->Unknown34 = Create_NEW(WW3DAssetManager::Get_Instance()->Create_Render_Obj("tsi03a_frame"));
 		if (member->Unknown34) {
@@ -1132,9 +1132,9 @@ int GroupInterface::Unknown_596040(int id)
 
 
 // 0x596090
-std::vector<UIGroupMemberClass *>::iterator GroupInterface::Get_Member(const std::string &name)
+std::vector<GroupMemberInfoClass *>::iterator GroupInterface::Get_Member(const std::string &name)  // NAME 2 builder [name 2]
 {
-	std::vector<UIGroupMemberClass *>::iterator it;
+	std::vector<GroupMemberInfoClass *>::iterator it;  // NAME 2 builder
 	for (it = Members.begin(); it != Members.end(); it++) {
 		if ((*it)->Name == name) {
 			break;
@@ -1161,7 +1161,7 @@ std::vector<UIGroupMemberClass *>::iterator GroupInterface::Get_Member(const std
 // 0x596130
 void GroupInterface::Add_Member(const std::string &name, int id, int position)
 {
-	UIGroupMemberClass *member;
+	GroupMemberInfoClass *member;  // NAME 2 builder
 	FAIL_IF(Get_Member(name) != Members.end()) return;
 
 
@@ -1169,7 +1169,7 @@ void GroupInterface::Add_Member(const std::string &name, int id, int position)
 	if (Members.size() == 0) {
 		Unknown_597BF0();
 	}
-	member = new UIGroupMemberClass(this);
+	member = new GroupMemberInfoClass(this);
 	member->Name = name;
 	member->ID = id;
 	member->Unknown18 = position;
@@ -1193,12 +1193,12 @@ void GroupInterface::Remove_Member(const std::string &name)
 
 
 // 0x596560
-std::vector<UIGroupMemberClass *>::iterator GroupInterface::Remove_Member(const std::vector<UIGroupMemberClass *>::iterator &it)
+std::vector<GroupMemberInfoClass *>::iterator GroupInterface::Remove_Member(const std::vector<GroupMemberInfoClass *>::iterator &it)
 {
 	FAIL_IF(it == Members.end()) return(it);
 	int id = (*it)->ID;	// NAME 3 agree qwen+sonnet
 	delete *it;
-	std::vector<UIGroupMemberClass *>::iterator next = Members.erase(it);
+	std::vector<GroupMemberInfoClass *>::iterator next = Members.erase(it);  // NAME 1 neutral: placeholder or filler name, not examined in the class rename
 	Unknown_597820(id);
 	if (Members.size() == 0) {
 		Unknown_597D10();
@@ -1211,7 +1211,7 @@ std::vector<UIGroupMemberClass *>::iterator GroupInterface::Remove_Member(const 
 void GroupInterface::Unknown_5966A0()
 {
 	int changed = false;
-	std::vector<UIGroupMemberClass *>::iterator it;
+	std::vector<GroupMemberInfoClass *>::iterator it;  // NAME 2 builder
 	for (it = Members.begin(); it != Members.end() && !changed; it++) {
 		changed = (*it)->Unknown_593750();
 	}
@@ -1274,7 +1274,7 @@ void GroupInterface::Unknown_596770(bool arg)
 	}
 	if (group) {
 		int old_count = Members.size();
-		std::vector<UIGroupMemberClass *>::iterator it = Members.begin();
+		std::vector<GroupMemberInfoClass *>::iterator it = Members.begin();  // NAME 2 builder
 		while (it != Members.end()) {
 			bool found = false;
 			for (int i = 0; i < 5; i++) {
@@ -1420,8 +1420,8 @@ void GroupInterface::Unknown_596E20(const char *text, bool leader)
 // 0x597000
 void GroupInterface::Unknown_597000(bool on)
 {
-	for (std::vector<UIGroupMemberClass *>::iterator it = Members.begin(); it != Members.end(); it++) {
-		UIGroupMemberClass *member = *it;
+	for (std::vector<GroupMemberInfoClass *>::iterator it = Members.begin(); it != Members.end(); it++) {  // NAME 2 builder
+		GroupMemberInfoClass *member = *it;  // NAME 2 builder
 		member->InfoButton->Enable(on);
 		member->TargetButton->Enable(on);
 		member->Unknown48->Enable(on);
@@ -1434,8 +1434,8 @@ void GroupInterface::Unknown_597080(const char *text, const char *name, int inde
 {
 	if (text && name && index >= 0) {
 		int i = 0;
-		for (std::vector<UIGroupMemberClass *>::iterator it = Members.begin(); it != Members.end(); it++, i++) {
-			UIGroupMemberClass *member = *it;
+		for (std::vector<GroupMemberInfoClass *>::iterator it = Members.begin(); it != Members.end(); it++, i++) {  // NAME 2 builder
+			GroupMemberInfoClass *member = *it;  // NAME 2 builder
 			if (name == member->Name) {	// (name on the left: the client loads it first with any headers; the other way round the order follows the symbol count)
 				InterfaceClass::Deactivate();
 				member->Unknown1D = (index != 0);
@@ -1844,7 +1844,7 @@ void GroupInterface::Unknown_5982A0(int avatar_id)
 		int index = Unknown_596040(avatar_id);
 		if (index != -1) {
 			if (index < (int)Members.size()) {
-				UIGroupMemberClass *member = Members[index];
+				GroupMemberInfoClass *member = Members[index];  // NAME 2 builder
 				if (member && member->Unknown48) {
 					member->Unknown48->IsSelected = true;
 					member->Unknown48->Start_Flashing(0, NULL);
@@ -1909,7 +1909,7 @@ void GroupInterface::Remove_Control_Keys(ControlKeysManager *manager)
 **	This file is a reconstruction from the retail client.exe (SHA-256 249f8524...51c4).
 **	Original location: e:\build\beta\G\app\Client\ui_group.cpp (its __FILE__)
 **
-**	The group window (ui_group.h's GroupInterface, the main view's +0x1D8): the group's members (UIGroupMemberClass,
+**	The group window (ui_group.h's GroupInterface, the main view's +0x1D8): the group's members (GroupMemberInfoClass,
 **	one 0x54-byte object each, in Members), nine formation buttons, the symbol chat interface (+0xAC, FAIL_IF
 **	'!SymbolChatUI') and the NAMEnn_TSI03A texts of FA_TSI03A.INI over the TSI03A mesh. The client's window runs
 **	0x593180-0x598A60 (claims #27 / #28); the base under it (constructor 0x5BB320) has no file name yet.

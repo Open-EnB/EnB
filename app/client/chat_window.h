@@ -19,10 +19,10 @@
 #include <vector>
 #include <string>
 
-class ChatFontSys : public FontSys  // NAME 2: a FontSys (0x4EC bytes, vtable 0xAFBF28) holding a chat line
+class ChatWindowFont : public FontSys  // NAME 5 thunk A: binary.md 5.11
 {
 public:
-	ChatFontSys(const char *name) : FontSys(name, 0, " ") { Set_Sort_Level(10); }
+	ChatWindowFont(const char *name) : FontSys(name, 0, " ") { Set_Sort_Level(10); }  // NAME 5 thunk A [name 2]: binary.md 5.11
 
 	void Set_Line(const RefCountPtr<ChatLineData> &line)  // NAME 2: what it does
 	{
@@ -75,14 +75,14 @@ public:
 	void Unknown_680700(bool unknown);  // 0x680700 (FAIL_IF l.547)  // NAME 1 [unknown]: neutral (D10)
 	void Update_Slider();  // 0x680790	// NAME 5 thunk probable; was Unknown_680790: (D10)
 	void Unknown_6809B0();  // 0x6809B0  // NAME 1: neutral (D10)
-	const RefCountPtr<ChatFontSys> &Get_Font(unsigned int index);  // 0x6808D0 (FAIL_IF '!size' l.598)  // NAME 2 [Get_Font, index]: what it does
+	const RefCountPtr<ChatWindowFont> &Get_Font(unsigned int index);  // 0x6808D0 (FAIL_IF '!size' l.598)  // NAME 2 [Get_Font, index]: what it does
 	void Clear_Fonts();  // 0x67F680  // NAME 2: what it does (FAIL_IF '!font_ptr' l.293)
 	void Unknown_680BD0(int arg); void Unknown_680BF0(int arg); void Unknown_680C30(int arg); // NAME 1: neutral setters (D10); arg neutral. 0x680BD0 / 0x680BF0 / 0x680C30
 	RefCountPtr<SceneClass> Scene;  // +0x60: passed to the fonts' Add  // NAME 3 agree qwen+sonnet: what it holds
 	RectClass Rect;  // +0x64: 0x6804E0 copies it; left, top, right, bottom  // NAME 2: what it holds
 	GadgetSlider *Slider;  // +0x74: the constructor's owner  // NAME 3 agree qwen+sonnet; was Unknown74: neutral (D10)
 	float LineHeight;  // +0x78: Font->Get_Char_Height(480)  // NAME 3 agree qwen+sonnet: what it holds
-	std::vector< RefCountPtr<ChatFontSys> > Fonts;  // +0x7C  // NAME 2 builder: the asserts' font_ptr
+	std::vector< RefCountPtr<ChatWindowFont> > Fonts;  // +0x7C  // NAME 2 builder: the asserts' font_ptr
 	RefCountPtr<Font32Bit> Font;  // +0x8C  // NAME 2: its class
 	unsigned int Unknown90;  // +0x90  // NAME 1: neutral (D10)
 	int Unknown94;  // +0x94  // NAME 1: neutral (D10)

@@ -2,7 +2,7 @@
 #include "pknote.h"
 #include <stdio.h>
 
-Packet_006CClass::Packet_006CClass(__int64 unknown10, __int64 unknown18) :
+NotePacketClass::NotePacketClass(__int64 unknown10, __int64 unknown18) :  // NAME 5 thunk A [unknown10 1, unknown18 1]: binary.md 5.11
 	Unknown10(unknown10),
 	Unknown18(unknown18),
 	Unknown20(0),
@@ -10,7 +10,7 @@ Packet_006CClass::Packet_006CClass(__int64 unknown10, __int64 unknown18) :
 {
 }
 
-Packet_006CClass::Packet_006CClass(PacketClass *raw) :
+NotePacketClass::NotePacketClass(PacketClass *raw) :  // NAME 5 thunk A [raw 2]: binary.md 5.11
 	Unknown10(0),
 	Unknown18(0),
 	Unknown20(0),
@@ -20,7 +20,7 @@ Packet_006CClass::Packet_006CClass(PacketClass *raw) :
 	raw->Get(Unknown18);
 }
 
-PacketClass *Packet_006CClass::Encode()
+PacketClass *NotePacketClass::Encode()
 {
 	PacketClass *raw = new PacketClass(108, Get_Data_Size());
 	raw->Add(Unknown10);
@@ -28,12 +28,12 @@ PacketClass *Packet_006CClass::Encode()
 	return(raw);
 }
 
-int Packet_006CClass::Get_Data_Size()
+int NotePacketClass::Get_Data_Size()  // NAME 2 builder
 {
 	return(sizeof(Unknown10) + sizeof(Unknown18));
 }
 
-int Packet_006CClass::Print(char *buffer, int)
+int NotePacketClass::Print(char *buffer, int)  // NAME 2 builder [buffer 2]
 {
 	return(sprintf(buffer, "Note:"));
 }

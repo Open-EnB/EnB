@@ -16,7 +16,7 @@
 
 
 
-UIFactionPanelClass::UIFactionPanelClass(SpaceClientClass *client) :
+FactionPanelInterface::FactionPanelInterface(SpaceClientClass *client) :  // NAME 5 thunk C: binary.md 5.11
 	Unknown5BB320Class(new UIMeshClass("TSI30B", 1), client),
 	UnknownBC(0),
 	ExitButton(NULL),
@@ -26,7 +26,7 @@ UIFactionPanelClass::UIFactionPanelClass(SpaceClientClass *client) :
 	TheFontManager->Add(InterfaceMesh->Peek_Mesh_Object());
 }
 
-UIFactionPanelClass::~UIFactionPanelClass()
+FactionPanelInterface::~FactionPanelInterface()  // NAME 5 thunk C: binary.md 5.11
 {
 	TheFontManager->Remove(InterfaceMesh->Peek_Mesh_Object());
 	Unknown_BE67BC->Unload("fa_tsi30a.ini");
@@ -73,7 +73,7 @@ UIFactionPanelClass::~UIFactionPanelClass()
 
 
 
-void UIFactionPanelClass::Unknown_54()
+void FactionPanelInterface::Unknown_54()  // NAME 1 neutral: placeholder or filler name, not examined in the class rename
 {
 	ExitButton = new ButtonGadgetClass(InterfaceMesh, "EXIT01", 0x55, 3);
 	Unknown64.Unknown_6870E0(ExitButton, 1, View, 1, 0);
@@ -84,7 +84,7 @@ void UIFactionPanelClass::Unknown_54()
 	Initialize();
 }
 
-bool UIFactionPanelClass::Process_Input(int key)
+bool FactionPanelInterface::Process_Input(int key)
 {
 	switch (key) {
 		case 1:
@@ -95,7 +95,7 @@ bool UIFactionPanelClass::Process_Input(int key)
 	return(false);
 }
 
-void UIFactionPanelClass::Set_Faction(const std::string &faction)
+void FactionPanelInterface::Set_Faction(const std::string &faction)
 {
 	if (WrapGroup) {
 		WrapGroup->Unknown_6D0A70("WRAP_NAME_TSI30B", FactionDatabaseClass::Get_Name(faction).c_str());

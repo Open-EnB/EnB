@@ -3,7 +3,7 @@
 **	This file is a reconstruction from the retail client.exe (SHA-256 249f8524...51c4).
 **	Original location: ..\shared/kv_acc_array.h (the asserts' __FILE__, relative as E&B's headers are)
 **
-**	A string accessor over an array of values (StringValueClass, kv_pair_string.h): the values as
+**	A string accessor over an array of values (KVStringAccessorClass, kv_pair_string.h): the values as
 **	one text, separated by Separator, for KVEncoderBaseClass::Add_String. avatar_desc.cpp's
 **	body and head weights are its float instance (0x4C3110-0x4C3BE0). The asserts sit on the
 **	client's lines 66, 72 and 93 (D25); notes at the end of the file.
@@ -25,7 +25,7 @@
 #include <string.h>
 
 // vtable 0xAEBA6C (float), 0x20 bytes
-template<class T> class KVArrayAccessorClass : public StringValueClass  // NAME 2 d24: by convention (D24) from kv_acc_array.h
+template<class T> class KVArrayAccessorClass : public KVStringAccessorClass  // NAME 2 d24: by convention (D24) from kv_acc_array.h
 {
 public:
 	KVArrayAccessorClass(T *array, unsigned int capacity, char separator) :
@@ -34,7 +34,7 @@ public:
 	}
 	virtual const char *Get() const;								// +0x04 0x4C32D0 (float)
 	virtual void Set(const char *value);							// +0x08 0x4C34D0 (float)
-	virtual StringValueClass *Clone() const { return new KVArrayAccessorClass<T>(Array, Capacity, Separator); }	// +0x0C 0x4C37E0 (float)
+	virtual KVStringAccessorClass *Clone() const { return new KVArrayAccessorClass<T>(Array, Capacity, Separator); }	// +0x0C 0x4C37E0 (float)  // NAME 2 builder
 
 	T *Array;								// +0x04  // NAME 3 agree qwen+sonnet: what it holds
 	unsigned int Capacity;				// +0x08  // NAME 5: the FAIL_IF 'index >= Capacity'
@@ -43,7 +43,7 @@ public:
 };
 
 // The accessor for an array (0x4C3110 for float: avatar_desc.cpp's weights)
-template<class T> StringValueClass *Make_Array_Accessor(T *array, unsigned int capacity, char separator)  // NAME 2: what it does
+template<class T> KVStringAccessorClass *Make_Array_Accessor(T *array, unsigned int capacity, char separator)  // NAME 2 builder [array 2, capacity 2, separator 2]: what it does
 {
 	return new KVArrayAccessorClass<T>(array, capacity, separator);
 }

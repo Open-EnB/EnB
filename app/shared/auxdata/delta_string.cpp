@@ -146,13 +146,13 @@ DeltaString &DeltaString::operator=(const DeltaString &that)
 }
 
 // The value Unknown_00 hands the encoder: vtable 0xAEB13C
-class DeltaStringValueClass : public StringValueClass  // NAME 2: describes what it does
+class DeltaStringValueClass : public KVStringAccessorClass  // NAME 2: describes what it does
 {
 public:
 	DeltaStringValueClass(DeltaString *owner) : Owner(owner) {}
 	virtual const char *Get() const;
 	virtual void Set(const char *value);
-	virtual StringValueClass *Clone() const;
+	virtual KVStringAccessorClass *Clone() const;  // NAME 2 builder
 
 	DeltaString *Owner;		// +0x04  // NAME 3 agree qwen+sonnet: describes what it does
 };
@@ -172,7 +172,7 @@ void DeltaStringValueClass::Set(const char *value)
 	Owner->Set(value);
 }
 
-StringValueClass *DeltaStringValueClass::Clone() const
+KVStringAccessorClass *DeltaStringValueClass::Clone() const  // NAME 2 builder
 {
 	return new DeltaStringValueClass(Owner);
 }
@@ -187,7 +187,7 @@ StringValueClass *DeltaStringValueClass::Clone() const
 **	118, 124, 130), operator= 0x4A7DC0 (Assign inlined), Unknown_00 0x4A7E60 (kv_encoder_base.cpp's
 **	0x4B48A0 with a DeltaStringValueClass), and DeltaStringValueClass (vtable 0xAEB13C): Get
 **	0x4A7F30, Set 0x4A7F50 (DeltaString::Set inlined), Clone 0x4A8060 (`new ...(Owner)`: the implicit
-**	copy constructor would store the base's vtable too); StringValueClass's
+**	copy constructor would store the base's vtable too); KVStringAccessorClass's
 **	scalar deleting destructor 0x4A7F00 and DeltaStringValueClass's 0x4A7EB0/0x4A7EE0 are the
 **	compiler's. The failure paths are `if (!copy) { G_ASSERT(copy); return; }` (one test, the
 **	assert's expression the pointer). Not rebuilt: this object's initialisers 0x4A77A0 and those

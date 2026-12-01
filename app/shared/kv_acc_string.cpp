@@ -8,7 +8,7 @@ void KVBufferAccessorClass::Set(const char *value)
 }
 
 // @0x4B0CD0
-StringValueClass *KVBufferAccessorClass::Clone() const
+KVStringAccessorClass *KVBufferAccessorClass::Clone() const  // NAME 2 builder
 {
 	return new KVBufferAccessorClass(Buffer, Size);
 }
@@ -24,7 +24,7 @@ void KVNewStringAccessorClass::Set(const char *value)
 }
 
 // @0x4B0E00
-StringValueClass *KVNewStringAccessorClass::Clone() const
+KVStringAccessorClass *KVNewStringAccessorClass::Clone() const  // NAME 2 builder
 {
 	return new KVNewStringAccessorClass(Value);
 }
@@ -37,7 +37,7 @@ void KVDupStringAccessorClass::Set(const char *value)
 }
 
 // @0x4B0EF0
-StringValueClass *KVDupStringAccessorClass::Clone() const
+KVStringAccessorClass *KVDupStringAccessorClass::Clone() const  // NAME 2 builder
 {
 	return new KVDupStringAccessorClass(Value);
 }
@@ -55,7 +55,7 @@ void KVStdStringAccessorClass::Set(const char *value)
 }
 
 // @0x4B10A0
-StringValueClass *KVStdStringAccessorClass::Clone() const
+KVStringAccessorClass *KVStdStringAccessorClass::Clone() const  // NAME 2 builder
 {
 	return new KVStdStringAccessorClass(Value);
 }
