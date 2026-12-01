@@ -1,0 +1,9 @@
+import sys; sys.path.insert(0, r'C:\EnBDevelopment\EnB\.work\run-2026-11-30\nx6')
+from nxgen import form
+HYPOTHESIS = ("NX6 c28_767f50 on 0x767f50 (register residue): NX2B's accessor lever turned round, the member read through its inline accessor (CharacterView->Get_Unknown34() && CharacterView->Get_Unknown34()->Is_Active()) as the client's other code reads it: an inline layer that moves the budget / register choice")
+FILE = 'app/client/tasks/tsk_login.cpp'
+SYMBOL = 'LoginTaskClass::Run'
+ADDRESS = 0x767f50
+SIG = 'LoginTaskClass::Run('
+EDITS = [(295, 'CharacterView->Unknown34 && CharacterView->Unknown34->Active', 'CharacterView->Get_Unknown34() && CharacterView->Get_Unknown34()->Is_Active()')]
+FORMS = {'acc': form(FILE, SIG, EDITS)}

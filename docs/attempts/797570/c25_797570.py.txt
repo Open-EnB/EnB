@@ -1,0 +1,9 @@
+import sys; sys.path.insert(0, r'C:\EnBDevelopment\EnB\.work\run-2026-11-30\nx6')
+from nxgen import form
+HYPOTHESIS = ("NX6 c25_797570 on 0x797570 (register residue): NX2B's accessor lever turned round, the member read through its inline accessor (ship->Get_Game_ID()) as the client's other code reads it: an inline layer that moves the budget / register choice")
+FILE = 'app/client/camctrl_tractor.cpp'
+SYMBOL = 'TractorCameraControllerClass::Update_Phase'
+ADDRESS = 0x797570
+SIG = 'TractorCameraControllerClass::Update_Phase('
+EDITS = [(106, 'ship->GameID', 'ship->Get_Game_ID()')]
+FORMS = {'acc': form(FILE, SIG, EDITS)}
