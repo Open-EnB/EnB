@@ -1,0 +1,23 @@
+{
+  "proof": [
+    {
+      "object_sha256": "360f8ea808efc29d42cb1e55124f1e2dfd01079743fc06d44d69cd372b68c4c8",
+      "anchor": "BuffDataClass::Set_Scrub_Type_Name at0x6651C0",
+      "edge_offset": "0x5",
+      "symbol": "?npos@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@2IB",
+      "unsigned_value": 4294967295
+    },
+    {
+      "object_sha256": "ea8ce995c19b807cd4d63c0956b5528926b5c2bcf5ed623ba4330b49be729369",
+      "anchor": "BuffDataClass::Set_Scrub_Type_Name at0x6651C0",
+      "edge_offset": "0x5",
+      "symbol": "?npos@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@2IB",
+      "unsigned_value": 4294967295
+    }
+  ],
+  "known_map": {
+    "?npos@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@2IB": [
+      "0xAE70A8"
+    ]
+  }
+}

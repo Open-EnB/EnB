@@ -1,0 +1,24 @@
+{
+  "format": "claim-source-replay-v1",
+  "target": "0x6683D0",
+  "classification": "verification-control",
+  "source_provenance": {
+    "run": "baseline",
+    "base_revision": "bdc1f1f1c8e34b0162c4dade3834900ce2b93a8a",
+    "inputs": [
+      {
+        "unit": "app/client/gd_buffgadg.cpp",
+        "base_sha256": "5c413a62aef7f8bcf719339be375800d401c293726c55fb93bc4355d17484409",
+        "input_sha256": "5c413a62aef7f8bcf719339be375800d401c293726c55fb93bc4355d17484409",
+        "edits": []
+      },
+      {
+        "unit": "app/client/gd_buffgadg.h",
+        "base_sha256": "e074ac934fb7ffc29bf2dcabadac043cab9a39ca2aa9595255f9d3330e4aed82",
+        "input_sha256": "e074ac934fb7ffc29bf2dcabadac043cab9a39ca2aa9595255f9d3330e4aed82",
+        "edits": []
+      }
+    ],
+    "replay_verified": true
+  }
+}

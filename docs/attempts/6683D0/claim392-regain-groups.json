@@ -1,0 +1,1127 @@
+[
+  {
+    "run": "regain_assign_cpp",
+    "inputs": [
+      {
+        "unit": "app/client/gd_buffgadg.cpp",
+        "base_sha256": "5c413a62aef7f8bcf719339be375800d401c293726c55fb93bc4355d17484409",
+        "input_sha256": "a37022881ae5b6b313a2a89bff6ff300f29159096f5a204f7834bad36422d773",
+        "edits": [
+          {
+            "start": 2118,
+            "end": 2294,
+            "text": "BuffElementStruct &BuffElementStruct::operator=(const BuffElementStruct &other) { SourceEntity = other.SourceEntity; SourceObject = other.SourceObject; ExpirationTime.Time = other.ExpirationTime.Time; Magnitude = other.Magnitude; IsActive = other.IsActive; return *this; } BuffElementStruct::BuffElementStruct(const std::string &source_entity, const std::string &source_object, int magnitude, const DurationClass &expiration_time, bool is_active) :\n"
+          }
+        ]
+      },
+      {
+        "unit": "app/client/gd_buffgadg.h",
+        "base_sha256": "e074ac934fb7ffc29bf2dcabadac043cab9a39ca2aa9595255f9d3330e4aed82",
+        "input_sha256": "36875234c8c1334241d814e9bd975d8ed7e87cb032f1f7fd4976a5392a35135c",
+        "edits": [
+          {
+            "start": 1371,
+            "end": 1371,
+            "text": "\n\tBuffElementStruct(const BuffElementStruct &other) : SourceEntity(other.SourceEntity), SourceObject(other.SourceObject) { ExpirationTime = other.ExpirationTime; Magnitude = other.Magnitude; IsActive = other.IsActive; }\n\tBuffElementStruct &operator=(const BuffElementStruct &other);\n"
+          }
+        ]
+      }
+    ],
+    "pairs": {
+      "gained": [
+        [
+          "app/client/gd_buffgadg.cpp",
+          "0x6683D0"
+        ]
+      ],
+      "lost": [
+        [
+          "app/client/gd_buffgadg.cpp",
+          "0x666F20"
+        ],
+        [
+          "app/client/gd_buffgadg.cpp",
+          "0x6670A0"
+        ],
+        [
+          "app/client/gd_buffgadg.cpp",
+          "0x667300"
+        ],
+        [
+          "app/client/gd_buffgadg.cpp",
+          "0x667F70"
+        ]
+      ]
+    },
+    "functions": {
+      "0x666F20": {
+        "size": 528,
+        "raw": "ae1946618750fd60",
+        "masked": "8cde190a96294e36"
+      },
+      "0x6670A0": {
+        "size": 551,
+        "raw": "257f9c7afe1bb41b",
+        "masked": "2bc87422bde6cb52"
+      },
+      "0x667230": {
+        "size": 158,
+        "raw": "70b1d4baf211d812",
+        "masked": "a4cd281d44b2c3db"
+      },
+      "0x667300": {
+        "size": 559,
+        "raw": "119db2d47cb892d8",
+        "masked": "90f9274c8510e876"
+      },
+      "0x667A60": {
+        "size": 151,
+        "raw": "cffa126bcd475734",
+        "masked": "092841820216d401"
+      },
+      "0x667F70": {
+        "size": 891,
+        "raw": "4001e8e3414420f4",
+        "masked": "35d27fdc42aaf096",
+        "residue": 15,
+        "residue_regs": 9,
+        "residue_raw": 17
+      },
+      "0x6683D0": {
+        "size": 631,
+        "raw": "547a677ec6888f96",
+        "masked": "7586cc10cc9bf3ba",
+        "residue": 0,
+        "residue_regs": 0,
+        "residue_raw": 0
+      }
+    }
+  },
+  {
+    "run": "regain_assign_header",
+    "inputs": [
+      {
+        "unit": "app/client/gd_buffgadg.h",
+        "base_sha256": "e074ac934fb7ffc29bf2dcabadac043cab9a39ca2aa9595255f9d3330e4aed82",
+        "input_sha256": "f5e464ac6d7f07704c0ba33429d3f22bd5d334a518d6d3e4c9fd5991922e9b2c",
+        "edits": [
+          {
+            "start": 1372,
+            "end": 1372,
+            "text": "\tBuffElementStruct(const BuffElementStruct &other) : SourceEntity(other.SourceEntity), SourceObject(other.SourceObject) { ExpirationTime = other.ExpirationTime; Magnitude = other.Magnitude; IsActive = other.IsActive; }\n\tBuffElementStruct &operator=(const BuffElementStruct &other);\n\n"
+          },
+          {
+            "start": 1802,
+            "end": 1802,
+            "text": "\ninline BuffElementStruct &BuffElementStruct::operator=(const BuffElementStruct &other) { SourceEntity = other.SourceEntity; SourceObject = other.SourceObject; ExpirationTime.Time = other.ExpirationTime.Time; Magnitude = other.Magnitude; IsActive = other.IsActive; return *this; }\n"
+          }
+        ]
+      }
+    ],
+    "pairs": {
+      "gained": [
+        [
+          "app/client/gd_buffgadg.cpp",
+          "0x6683D0"
+        ]
+      ],
+      "lost": [
+        [
+          "app/client/gd_buffgadg.cpp",
+          "0x666F20"
+        ],
+        [
+          "app/client/gd_buffgadg.cpp",
+          "0x6670A0"
+        ],
+        [
+          "app/client/gd_buffgadg.cpp",
+          "0x667300"
+        ],
+        [
+          "app/client/gd_buffgadg.cpp",
+          "0x667F70"
+        ]
+      ]
+    },
+    "functions": {
+      "0x666F20": {
+        "size": 528,
+        "raw": "ae1946618750fd60",
+        "masked": "8cde190a96294e36"
+      },
+      "0x6670A0": {
+        "size": 551,
+        "raw": "257f9c7afe1bb41b",
+        "masked": "2bc87422bde6cb52"
+      },
+      "0x667230": {
+        "size": 158,
+        "raw": "70b1d4baf211d812",
+        "masked": "a4cd281d44b2c3db"
+      },
+      "0x667300": {
+        "size": 559,
+        "raw": "119db2d47cb892d8",
+        "masked": "90f9274c8510e876"
+      },
+      "0x667A60": {
+        "size": 151,
+        "raw": "cffa126bcd475734",
+        "masked": "092841820216d401"
+      },
+      "0x667F70": {
+        "size": 891,
+        "raw": "4001e8e3414420f4",
+        "masked": "35d27fdc42aaf096",
+        "residue": 15,
+        "residue_regs": 9,
+        "residue_raw": 17
+      },
+      "0x6683D0": {
+        "size": 631,
+        "raw": "547a677ec6888f96",
+        "masked": "7586cc10cc9bf3ba",
+        "residue": 0,
+        "residue_regs": 0,
+        "residue_raw": 0
+      }
+    }
+  },
+  {
+    "run": "regain_base_assign",
+    "inputs": [
+      {
+        "unit": "app/client/gd_buffgadg.h",
+        "base_sha256": "e074ac934fb7ffc29bf2dcabadac043cab9a39ca2aa9595255f9d3330e4aed82",
+        "input_sha256": "9e3f34f5619444ec4fc24a60cdb28c566a999ec111ec1c3f05c9b0b8a3040c6d",
+        "edits": [
+          {
+            "start": 1371,
+            "end": 1371,
+            "text": "\n\tBuffElementStruct(const BuffElementStruct &other) : SourceEntity(other.SourceEntity), SourceObject(other.SourceObject) { ExpirationTime = other.ExpirationTime; Magnitude = other.Magnitude; IsActive = other.IsActive; }\n\tBuffElementStruct &operator=(const BuffElementStruct &other) { SourceEntity = other.SourceEntity; SourceObject = other.SourceObject; ExpirationTime.MillisecondsClass::operator=(other.ExpirationTime); Magnitude = other.Magnitude; IsActive = other.IsActive; return *this; }\n"
+          }
+        ]
+      }
+    ],
+    "pairs": {
+      "gained": [
+        [
+          "app/client/gd_buffgadg.cpp",
+          "0x6683D0"
+        ]
+      ],
+      "lost": [
+        [
+          "app/client/gd_buffgadg.cpp",
+          "0x667F70"
+        ]
+      ]
+    },
+    "functions": {
+      "0x666F20": {
+        "size": 289,
+        "raw": "5cc75017f55a2265",
+        "masked": "09854014e1bbe642"
+      },
+      "0x6670A0": {
+        "size": 315,
+        "raw": "2cde997ef63a94bc",
+        "masked": "76d470ed7cceb044"
+      },
+      "0x667230": {
+        "size": 158,
+        "raw": "70b1d4baf211d812",
+        "masked": "a4cd281d44b2c3db"
+      },
+      "0x667300": {
+        "size": 414,
+        "raw": "9755b53b128a392a",
+        "masked": "9ede5aa27bb1fa3f"
+      },
+      "0x667A60": {
+        "size": 151,
+        "raw": "cffa126bcd475734",
+        "masked": "092841820216d401"
+      },
+      "0x667F70": {
+        "size": 891,
+        "raw": "4001e8e3414420f4",
+        "masked": "35d27fdc42aaf096",
+        "residue": 15,
+        "residue_regs": 9,
+        "residue_raw": 17
+      },
+      "0x6683D0": {
+        "size": 631,
+        "raw": "547a677ec6888f96",
+        "masked": "7586cc10cc9bf3ba",
+        "residue": 0,
+        "residue_regs": 0,
+        "residue_raw": 0
+      }
+    }
+  },
+  {
+    "run": "regain_both_cpp",
+    "inputs": [
+      {
+        "unit": "app/client/gd_buffgadg.cpp",
+        "base_sha256": "5c413a62aef7f8bcf719339be375800d401c293726c55fb93bc4355d17484409",
+        "input_sha256": "b9432c8dbce4ea36190523ef367575d88cfc5f3daf46b2ddc60e59f3aac89ab8",
+        "edits": [
+          {
+            "start": 2118,
+            "end": 2294,
+            "text": "BuffElementStruct::BuffElementStruct(const BuffElementStruct &other) : SourceEntity(other.SourceEntity), SourceObject(other.SourceObject) { ExpirationTime = other.ExpirationTime; Magnitude = other.Magnitude; IsActive = other.IsActive; } BuffElementStruct &BuffElementStruct::operator=(const BuffElementStruct &other) { SourceEntity = other.SourceEntity; SourceObject = other.SourceObject; ExpirationTime.Time = other.ExpirationTime.Time; Magnitude = other.Magnitude; IsActive = other.IsActive; return *this; } BuffElementStruct::BuffElementStruct(const std::string &source_entity, const std::string &source_object, int magnitude, const DurationClass &expiration_time, bool is_active) :\n"
+          }
+        ]
+      },
+      {
+        "unit": "app/client/gd_buffgadg.h",
+        "base_sha256": "e074ac934fb7ffc29bf2dcabadac043cab9a39ca2aa9595255f9d3330e4aed82",
+        "input_sha256": "70b989dec6de3ba679c0ebc78fa54addfb7cd5f5456c815ff0ac23a43cec0616",
+        "edits": [
+          {
+            "start": 1371,
+            "end": 1371,
+            "text": "\n\tBuffElementStruct(const BuffElementStruct &other);\n\tBuffElementStruct &operator=(const BuffElementStruct &other);\n"
+          }
+        ]
+      }
+    ],
+    "pairs": {
+      "gained": [
+        [
+          "app/client/gd_buffgadg.cpp",
+          "0x6683D0"
+        ]
+      ],
+      "lost": [
+        [
+          "app/client/gd_buffgadg.cpp",
+          "0x666F20"
+        ],
+        [
+          "app/client/gd_buffgadg.cpp",
+          "0x6670A0"
+        ],
+        [
+          "app/client/gd_buffgadg.cpp",
+          "0x667300"
+        ],
+        [
+          "app/client/gd_buffgadg.cpp",
+          "0x667F70"
+        ]
+      ]
+    },
+    "functions": {
+      "0x666F20": {
+        "size": 528,
+        "raw": "ae1946618750fd60",
+        "masked": "8cde190a96294e36"
+      },
+      "0x6670A0": {
+        "size": 551,
+        "raw": "257f9c7afe1bb41b",
+        "masked": "2bc87422bde6cb52"
+      },
+      "0x667230": {
+        "size": 158,
+        "raw": "70b1d4baf211d812",
+        "masked": "a4cd281d44b2c3db"
+      },
+      "0x667300": {
+        "size": 559,
+        "raw": "119db2d47cb892d8",
+        "masked": "90f9274c8510e876"
+      },
+      "0x667A60": {
+        "size": 151,
+        "raw": "cffa126bcd475734",
+        "masked": "092841820216d401"
+      },
+      "0x667F70": {
+        "size": 891,
+        "raw": "4001e8e3414420f4",
+        "masked": "35d27fdc42aaf096",
+        "residue": 15,
+        "residue_regs": 9,
+        "residue_raw": 17
+      },
+      "0x6683D0": {
+        "size": 631,
+        "raw": "547a677ec6888f96",
+        "masked": "7586cc10cc9bf3ba",
+        "residue": 0,
+        "residue_regs": 0,
+        "residue_raw": 0
+      }
+    }
+  },
+  {
+    "run": "regain_both_header",
+    "inputs": [
+      {
+        "unit": "app/client/gd_buffgadg.h",
+        "base_sha256": "e074ac934fb7ffc29bf2dcabadac043cab9a39ca2aa9595255f9d3330e4aed82",
+        "input_sha256": "2c1208c1f1cfa0de64824a2ed166252855d01ce6ecacbb79377555f62bb9444b",
+        "edits": [
+          {
+            "start": 1372,
+            "end": 1372,
+            "text": "\tBuffElementStruct(const BuffElementStruct &other);\n\tBuffElementStruct &operator=(const BuffElementStruct &other);\n\n"
+          },
+          {
+            "start": 1802,
+            "end": 1802,
+            "text": "\ninline BuffElementStruct::BuffElementStruct(const BuffElementStruct &other) : SourceEntity(other.SourceEntity), SourceObject(other.SourceObject) { ExpirationTime = other.ExpirationTime; Magnitude = other.Magnitude; IsActive = other.IsActive; } inline BuffElementStruct &BuffElementStruct::operator=(const BuffElementStruct &other) { SourceEntity = other.SourceEntity; SourceObject = other.SourceObject; ExpirationTime.Time = other.ExpirationTime.Time; Magnitude = other.Magnitude; IsActive = other.IsActive; return *this; }\n"
+          }
+        ]
+      }
+    ],
+    "pairs": {
+      "gained": [
+        [
+          "app/client/gd_buffgadg.cpp",
+          "0x6683D0"
+        ]
+      ],
+      "lost": [
+        [
+          "app/client/gd_buffgadg.cpp",
+          "0x666F20"
+        ],
+        [
+          "app/client/gd_buffgadg.cpp",
+          "0x6670A0"
+        ],
+        [
+          "app/client/gd_buffgadg.cpp",
+          "0x667300"
+        ],
+        [
+          "app/client/gd_buffgadg.cpp",
+          "0x667F70"
+        ]
+      ]
+    },
+    "functions": {
+      "0x666F20": {
+        "size": 528,
+        "raw": "ae1946618750fd60",
+        "masked": "8cde190a96294e36"
+      },
+      "0x6670A0": {
+        "size": 551,
+        "raw": "257f9c7afe1bb41b",
+        "masked": "2bc87422bde6cb52"
+      },
+      "0x667230": {
+        "size": 158,
+        "raw": "70b1d4baf211d812",
+        "masked": "a4cd281d44b2c3db"
+      },
+      "0x667300": {
+        "size": 559,
+        "raw": "119db2d47cb892d8",
+        "masked": "90f9274c8510e876"
+      },
+      "0x667A60": {
+        "size": 151,
+        "raw": "cffa126bcd475734",
+        "masked": "092841820216d401"
+      },
+      "0x667F70": {
+        "size": 891,
+        "raw": "4001e8e3414420f4",
+        "masked": "35d27fdc42aaf096",
+        "residue": 15,
+        "residue_regs": 9,
+        "residue_raw": 17
+      },
+      "0x6683D0": {
+        "size": 631,
+        "raw": "547a677ec6888f96",
+        "masked": "7586cc10cc9bf3ba",
+        "residue": 0,
+        "residue_regs": 0,
+        "residue_raw": 0
+      }
+    }
+  },
+  {
+    "run": "regain_ctor_cpp",
+    "inputs": [
+      {
+        "unit": "app/client/gd_buffgadg.cpp",
+        "base_sha256": "5c413a62aef7f8bcf719339be375800d401c293726c55fb93bc4355d17484409",
+        "input_sha256": "34b58b651ac6f3b7528ec2eb232e6efa6bd37db3bd19083e104d6c4abadc2d43",
+        "edits": [
+          {
+            "start": 2118,
+            "end": 2294,
+            "text": "BuffElementStruct::BuffElementStruct(const BuffElementStruct &other) : SourceEntity(other.SourceEntity), SourceObject(other.SourceObject) { ExpirationTime = other.ExpirationTime; Magnitude = other.Magnitude; IsActive = other.IsActive; } BuffElementStruct::BuffElementStruct(const std::string &source_entity, const std::string &source_object, int magnitude, const DurationClass &expiration_time, bool is_active) :\n"
+          }
+        ]
+      },
+      {
+        "unit": "app/client/gd_buffgadg.h",
+        "base_sha256": "e074ac934fb7ffc29bf2dcabadac043cab9a39ca2aa9595255f9d3330e4aed82",
+        "input_sha256": "735cb4420fb40c7546198f6a0059f46ce45b2e908d844679dcd86451dd7f018e",
+        "edits": [
+          {
+            "start": 1371,
+            "end": 1371,
+            "text": "\n\tBuffElementStruct(const BuffElementStruct &other);\n\tBuffElementStruct &operator=(const BuffElementStruct &other) { SourceEntity = other.SourceEntity; SourceObject = other.SourceObject; ExpirationTime.Time = other.ExpirationTime.Time; Magnitude = other.Magnitude; IsActive = other.IsActive; return *this; }\n"
+          }
+        ]
+      }
+    ],
+    "pairs": {
+      "gained": [
+        [
+          "app/client/gd_buffgadg.cpp",
+          "0x6683D0"
+        ]
+      ],
+      "lost": [
+        [
+          "app/client/gd_buffgadg.cpp",
+          "0x666F20"
+        ],
+        [
+          "app/client/gd_buffgadg.cpp",
+          "0x6670A0"
+        ],
+        [
+          "app/client/gd_buffgadg.cpp",
+          "0x667300"
+        ],
+        [
+          "app/client/gd_buffgadg.cpp",
+          "0x667F70"
+        ]
+      ]
+    },
+    "functions": {
+      "0x666F20": {
+        "size": 528,
+        "raw": "ae1946618750fd60",
+        "masked": "8cde190a96294e36"
+      },
+      "0x6670A0": {
+        "size": 551,
+        "raw": "257f9c7afe1bb41b",
+        "masked": "2bc87422bde6cb52"
+      },
+      "0x667230": {
+        "size": 158,
+        "raw": "70b1d4baf211d812",
+        "masked": "a4cd281d44b2c3db"
+      },
+      "0x667300": {
+        "size": 559,
+        "raw": "119db2d47cb892d8",
+        "masked": "90f9274c8510e876"
+      },
+      "0x667A60": {
+        "size": 151,
+        "raw": "cffa126bcd475734",
+        "masked": "092841820216d401"
+      },
+      "0x667F70": {
+        "size": 891,
+        "raw": "4001e8e3414420f4",
+        "masked": "35d27fdc42aaf096",
+        "residue": 15,
+        "residue_regs": 9,
+        "residue_raw": 17
+      },
+      "0x6683D0": {
+        "size": 631,
+        "raw": "547a677ec6888f96",
+        "masked": "7586cc10cc9bf3ba",
+        "residue": 0,
+        "residue_regs": 0,
+        "residue_raw": 0
+      }
+    }
+  },
+  {
+    "run": "regain_ctor_header",
+    "inputs": [
+      {
+        "unit": "app/client/gd_buffgadg.h",
+        "base_sha256": "e074ac934fb7ffc29bf2dcabadac043cab9a39ca2aa9595255f9d3330e4aed82",
+        "input_sha256": "ee9604db93af5f9df318d830240a29a7ea27ddf0f72cd7c5031975143f10dc1f",
+        "edits": [
+          {
+            "start": 1372,
+            "end": 1372,
+            "text": "\tBuffElementStruct(const BuffElementStruct &other);\n\tBuffElementStruct &operator=(const BuffElementStruct &other) { SourceEntity = other.SourceEntity; SourceObject = other.SourceObject; ExpirationTime.Time = other.ExpirationTime.Time; Magnitude = other.Magnitude; IsActive = other.IsActive; return *this; }\n\n"
+          },
+          {
+            "start": 1802,
+            "end": 1802,
+            "text": "\ninline BuffElementStruct::BuffElementStruct(const BuffElementStruct &other) : SourceEntity(other.SourceEntity), SourceObject(other.SourceObject) { ExpirationTime = other.ExpirationTime; Magnitude = other.Magnitude; IsActive = other.IsActive; }\n"
+          }
+        ]
+      }
+    ],
+    "pairs": {
+      "gained": [
+        [
+          "app/client/gd_buffgadg.cpp",
+          "0x6683D0"
+        ]
+      ],
+      "lost": [
+        [
+          "app/client/gd_buffgadg.cpp",
+          "0x666F20"
+        ],
+        [
+          "app/client/gd_buffgadg.cpp",
+          "0x6670A0"
+        ],
+        [
+          "app/client/gd_buffgadg.cpp",
+          "0x667300"
+        ],
+        [
+          "app/client/gd_buffgadg.cpp",
+          "0x667F70"
+        ]
+      ]
+    },
+    "functions": {
+      "0x666F20": {
+        "size": 528,
+        "raw": "ae1946618750fd60",
+        "masked": "8cde190a96294e36"
+      },
+      "0x6670A0": {
+        "size": 551,
+        "raw": "257f9c7afe1bb41b",
+        "masked": "2bc87422bde6cb52"
+      },
+      "0x667230": {
+        "size": 158,
+        "raw": "70b1d4baf211d812",
+        "masked": "a4cd281d44b2c3db"
+      },
+      "0x667300": {
+        "size": 559,
+        "raw": "119db2d47cb892d8",
+        "masked": "90f9274c8510e876"
+      },
+      "0x667A60": {
+        "size": 151,
+        "raw": "cffa126bcd475734",
+        "masked": "092841820216d401"
+      },
+      "0x667F70": {
+        "size": 891,
+        "raw": "4001e8e3414420f4",
+        "masked": "35d27fdc42aaf096",
+        "residue": 15,
+        "residue_regs": 9,
+        "residue_raw": 17
+      },
+      "0x6683D0": {
+        "size": 631,
+        "raw": "547a677ec6888f96",
+        "masked": "7586cc10cc9bf3ba",
+        "residue": 0,
+        "residue_regs": 0,
+        "residue_raw": 0
+      }
+    }
+  },
+  {
+    "run": "regain_order0",
+    "inputs": [
+      {
+        "unit": "app/client/gd_buffgadg.h",
+        "base_sha256": "e074ac934fb7ffc29bf2dcabadac043cab9a39ca2aa9595255f9d3330e4aed82",
+        "input_sha256": "a2ed31ec7240cf807e8cd1d101d780592e97f7199ca96a17d99c1ed98cb6dfc8",
+        "edits": [
+          {
+            "start": 1371,
+            "end": 1371,
+            "text": "\n\tBuffElementStruct(const BuffElementStruct &other) : SourceEntity(other.SourceEntity), SourceObject(other.SourceObject) { ExpirationTime.Time = other.ExpirationTime.Time; Magnitude = other.Magnitude; IsActive = other.IsActive; }\n\tBuffElementStruct &operator=(const BuffElementStruct &other) { SourceEntity = other.SourceEntity; SourceObject = other.SourceObject; ExpirationTime.MillisecondsClass::operator=(other.ExpirationTime); Magnitude = other.Magnitude; IsActive = other.IsActive; return *this; }\n"
+          }
+        ]
+      }
+    ],
+    "pairs": {
+      "gained": [
+        [
+          "app/client/gd_buffgadg.cpp",
+          "0x6683D0"
+        ]
+      ],
+      "lost": [
+        [
+          "app/client/gd_buffgadg.cpp",
+          "0x667F70"
+        ]
+      ]
+    },
+    "functions": {
+      "0x666F20": {
+        "size": 289,
+        "raw": "5cc75017f55a2265",
+        "masked": "09854014e1bbe642"
+      },
+      "0x6670A0": {
+        "size": 315,
+        "raw": "2cde997ef63a94bc",
+        "masked": "76d470ed7cceb044"
+      },
+      "0x667230": {
+        "size": 158,
+        "raw": "70b1d4baf211d812",
+        "masked": "a4cd281d44b2c3db"
+      },
+      "0x667300": {
+        "size": 414,
+        "raw": "9755b53b128a392a",
+        "masked": "9ede5aa27bb1fa3f"
+      },
+      "0x667A60": {
+        "size": 151,
+        "raw": "cffa126bcd475734",
+        "masked": "092841820216d401"
+      },
+      "0x667F70": {
+        "size": 886,
+        "raw": "6dc7191ab58a856b",
+        "masked": "a308e6f1e8a8bc26",
+        "residue": 4,
+        "residue_regs": 4,
+        "residue_raw": 4
+      },
+      "0x6683D0": {
+        "size": 631,
+        "raw": "547a677ec6888f96",
+        "masked": "7586cc10cc9bf3ba",
+        "residue": 0,
+        "residue_regs": 0,
+        "residue_raw": 0
+      }
+    }
+  },
+  {
+    "run": "regain_order1",
+    "inputs": [
+      {
+        "unit": "app/client/gd_buffgadg.h",
+        "base_sha256": "e074ac934fb7ffc29bf2dcabadac043cab9a39ca2aa9595255f9d3330e4aed82",
+        "input_sha256": "85b74ecd318fba8367d1a618f64b4e96c8064ef864464466ae7ccaee4f5eb157",
+        "edits": [
+          {
+            "start": 1371,
+            "end": 1371,
+            "text": "\n\tBuffElementStruct(const BuffElementStruct &other) : SourceEntity(other.SourceEntity), SourceObject(other.SourceObject) { ExpirationTime.Time = other.ExpirationTime.Time; IsActive = other.IsActive; Magnitude = other.Magnitude; }\n\tBuffElementStruct &operator=(const BuffElementStruct &other) { SourceEntity = other.SourceEntity; SourceObject = other.SourceObject; ExpirationTime.MillisecondsClass::operator=(other.ExpirationTime); Magnitude = other.Magnitude; IsActive = other.IsActive; return *this; }\n"
+          }
+        ]
+      }
+    ],
+    "pairs": {
+      "gained": [
+        [
+          "app/client/gd_buffgadg.cpp",
+          "0x6683D0"
+        ]
+      ],
+      "lost": [
+        [
+          "app/client/gd_buffgadg.cpp",
+          "0x667230"
+        ],
+        [
+          "app/client/gd_buffgadg.cpp",
+          "0x667A60"
+        ],
+        [
+          "app/client/gd_buffgadg.cpp",
+          "0x667F70"
+        ]
+      ]
+    },
+    "functions": {
+      "0x666F20": {
+        "size": 289,
+        "raw": "5cc75017f55a2265",
+        "masked": "09854014e1bbe642"
+      },
+      "0x6670A0": {
+        "size": 315,
+        "raw": "2cde997ef63a94bc",
+        "masked": "76d470ed7cceb044"
+      },
+      "0x667230": {
+        "size": 158,
+        "raw": "42b0a5e70604518d",
+        "masked": "75532a8fab404d98"
+      },
+      "0x667300": {
+        "size": 414,
+        "raw": "9755b53b128a392a",
+        "masked": "9ede5aa27bb1fa3f"
+      },
+      "0x667A60": {
+        "size": 151,
+        "raw": "386e419087b5c1a9",
+        "masked": "d110b8fcb3b48ff3"
+      },
+      "0x667F70": {
+        "size": 886,
+        "raw": "3d68f0771092723d",
+        "masked": "18f9f10ceb0d5fc7",
+        "residue": 7,
+        "residue_regs": 10,
+        "residue_raw": 7
+      },
+      "0x6683D0": {
+        "size": 631,
+        "raw": "547a677ec6888f96",
+        "masked": "7586cc10cc9bf3ba",
+        "residue": 0,
+        "residue_regs": 0,
+        "residue_raw": 0
+      }
+    }
+  },
+  {
+    "run": "regain_order2",
+    "inputs": [
+      {
+        "unit": "app/client/gd_buffgadg.h",
+        "base_sha256": "e074ac934fb7ffc29bf2dcabadac043cab9a39ca2aa9595255f9d3330e4aed82",
+        "input_sha256": "91db09a1cdaeea9eab16f9bdb151ad602513d4a4c29dc0ba60fe3699af2a5edb",
+        "edits": [
+          {
+            "start": 1371,
+            "end": 1371,
+            "text": "\n\tBuffElementStruct(const BuffElementStruct &other) : SourceEntity(other.SourceEntity), SourceObject(other.SourceObject) { Magnitude = other.Magnitude; ExpirationTime.Time = other.ExpirationTime.Time; IsActive = other.IsActive; }\n\tBuffElementStruct &operator=(const BuffElementStruct &other) { SourceEntity = other.SourceEntity; SourceObject = other.SourceObject; ExpirationTime.MillisecondsClass::operator=(other.ExpirationTime); Magnitude = other.Magnitude; IsActive = other.IsActive; return *this; }\n"
+          }
+        ]
+      }
+    ],
+    "pairs": {
+      "gained": [
+        [
+          "app/client/gd_buffgadg.cpp",
+          "0x6683D0"
+        ]
+      ],
+      "lost": [
+        [
+          "app/client/gd_buffgadg.cpp",
+          "0x667230"
+        ],
+        [
+          "app/client/gd_buffgadg.cpp",
+          "0x667A60"
+        ],
+        [
+          "app/client/gd_buffgadg.cpp",
+          "0x667F70"
+        ]
+      ]
+    },
+    "functions": {
+      "0x666F20": {
+        "size": 289,
+        "raw": "5cc75017f55a2265",
+        "masked": "09854014e1bbe642"
+      },
+      "0x6670A0": {
+        "size": 315,
+        "raw": "2cde997ef63a94bc",
+        "masked": "76d470ed7cceb044"
+      },
+      "0x667230": {
+        "size": 158,
+        "raw": "bfa9d99571b580c3",
+        "masked": "3ddd795b3a01f20d"
+      },
+      "0x667300": {
+        "size": 414,
+        "raw": "9755b53b128a392a",
+        "masked": "9ede5aa27bb1fa3f"
+      },
+      "0x667A60": {
+        "size": 151,
+        "raw": "cbd0112002a393bc",
+        "masked": "86862dc8a703a462"
+      },
+      "0x667F70": {
+        "size": 886,
+        "raw": "093e12e43c2ebc7f",
+        "masked": "015703c293644f3f",
+        "residue": 6,
+        "residue_regs": 5,
+        "residue_raw": 6
+      },
+      "0x6683D0": {
+        "size": 631,
+        "raw": "547a677ec6888f96",
+        "masked": "7586cc10cc9bf3ba",
+        "residue": 0,
+        "residue_regs": 0,
+        "residue_raw": 0
+      }
+    }
+  },
+  {
+    "run": "regain_order3",
+    "inputs": [
+      {
+        "unit": "app/client/gd_buffgadg.h",
+        "base_sha256": "e074ac934fb7ffc29bf2dcabadac043cab9a39ca2aa9595255f9d3330e4aed82",
+        "input_sha256": "ef5bbe4559a2e33dff6b7339975279c53c227ae56dfccaf5153080dad12f64bd",
+        "edits": [
+          {
+            "start": 1371,
+            "end": 1371,
+            "text": "\n\tBuffElementStruct(const BuffElementStruct &other) : SourceEntity(other.SourceEntity), SourceObject(other.SourceObject) { Magnitude = other.Magnitude; IsActive = other.IsActive; ExpirationTime.Time = other.ExpirationTime.Time; }\n\tBuffElementStruct &operator=(const BuffElementStruct &other) { SourceEntity = other.SourceEntity; SourceObject = other.SourceObject; ExpirationTime.MillisecondsClass::operator=(other.ExpirationTime); Magnitude = other.Magnitude; IsActive = other.IsActive; return *this; }\n"
+          }
+        ]
+      }
+    ],
+    "pairs": {
+      "gained": [
+        [
+          "app/client/gd_buffgadg.cpp",
+          "0x6683D0"
+        ]
+      ],
+      "lost": [
+        [
+          "app/client/gd_buffgadg.cpp",
+          "0x667230"
+        ],
+        [
+          "app/client/gd_buffgadg.cpp",
+          "0x667A60"
+        ],
+        [
+          "app/client/gd_buffgadg.cpp",
+          "0x667F70"
+        ]
+      ]
+    },
+    "functions": {
+      "0x666F20": {
+        "size": 289,
+        "raw": "5cc75017f55a2265",
+        "masked": "09854014e1bbe642"
+      },
+      "0x6670A0": {
+        "size": 315,
+        "raw": "2cde997ef63a94bc",
+        "masked": "76d470ed7cceb044"
+      },
+      "0x667230": {
+        "size": 158,
+        "raw": "15d489433d67321a",
+        "masked": "2a2f0b653737b67c"
+      },
+      "0x667300": {
+        "size": 414,
+        "raw": "9755b53b128a392a",
+        "masked": "9ede5aa27bb1fa3f"
+      },
+      "0x667A60": {
+        "size": 151,
+        "raw": "574a72d822478647",
+        "masked": "c0324bdd5fe3a96c"
+      },
+      "0x667F70": {
+        "size": 886,
+        "raw": "ed6f6c354b5a8048",
+        "masked": "4e32ec83b19216f8",
+        "residue": 8,
+        "residue_regs": 8,
+        "residue_raw": 8
+      },
+      "0x6683D0": {
+        "size": 631,
+        "raw": "547a677ec6888f96",
+        "masked": "7586cc10cc9bf3ba",
+        "residue": 0,
+        "residue_regs": 0,
+        "residue_raw": 0
+      }
+    }
+  },
+  {
+    "run": "regain_order4",
+    "inputs": [
+      {
+        "unit": "app/client/gd_buffgadg.h",
+        "base_sha256": "e074ac934fb7ffc29bf2dcabadac043cab9a39ca2aa9595255f9d3330e4aed82",
+        "input_sha256": "cf86ba1a4e96a3cfd43ee3da5e01efa4967166a8bb75c9ec85f89b64659bbe4b",
+        "edits": [
+          {
+            "start": 1371,
+            "end": 1371,
+            "text": "\n\tBuffElementStruct(const BuffElementStruct &other) : SourceEntity(other.SourceEntity), SourceObject(other.SourceObject) { IsActive = other.IsActive; ExpirationTime.Time = other.ExpirationTime.Time; Magnitude = other.Magnitude; }\n\tBuffElementStruct &operator=(const BuffElementStruct &other) { SourceEntity = other.SourceEntity; SourceObject = other.SourceObject; ExpirationTime.MillisecondsClass::operator=(other.ExpirationTime); Magnitude = other.Magnitude; IsActive = other.IsActive; return *this; }\n"
+          }
+        ]
+      }
+    ],
+    "pairs": {
+      "gained": [
+        [
+          "app/client/gd_buffgadg.cpp",
+          "0x6683D0"
+        ]
+      ],
+      "lost": [
+        [
+          "app/client/gd_buffgadg.cpp",
+          "0x667230"
+        ],
+        [
+          "app/client/gd_buffgadg.cpp",
+          "0x667A60"
+        ],
+        [
+          "app/client/gd_buffgadg.cpp",
+          "0x667F70"
+        ]
+      ]
+    },
+    "functions": {
+      "0x666F20": {
+        "size": 289,
+        "raw": "5cc75017f55a2265",
+        "masked": "09854014e1bbe642"
+      },
+      "0x6670A0": {
+        "size": 315,
+        "raw": "2cde997ef63a94bc",
+        "masked": "76d470ed7cceb044"
+      },
+      "0x667230": {
+        "size": 158,
+        "raw": "6ddb8c4f6aa538ea",
+        "masked": "c2e2a282fc2a07ce"
+      },
+      "0x667300": {
+        "size": 414,
+        "raw": "9755b53b128a392a",
+        "masked": "9ede5aa27bb1fa3f"
+      },
+      "0x667A60": {
+        "size": 151,
+        "raw": "025d669819e03cc5",
+        "masked": "6c8a37bf6d16450c"
+      },
+      "0x667F70": {
+        "size": 886,
+        "raw": "96ae0e94d3e6dec5",
+        "masked": "860156441eec320c",
+        "residue": 10,
+        "residue_regs": 6,
+        "residue_raw": 10
+      },
+      "0x6683D0": {
+        "size": 631,
+        "raw": "547a677ec6888f96",
+        "masked": "7586cc10cc9bf3ba",
+        "residue": 0,
+        "residue_regs": 0,
+        "residue_raw": 0
+      }
+    }
+  },
+  {
+    "run": "regain_order5",
+    "inputs": [
+      {
+        "unit": "app/client/gd_buffgadg.h",
+        "base_sha256": "e074ac934fb7ffc29bf2dcabadac043cab9a39ca2aa9595255f9d3330e4aed82",
+        "input_sha256": "9b4db7e5d3b8e9de32a9a8105e68fbc3328b9cbf6393643deeba42573e4c15b2",
+        "edits": [
+          {
+            "start": 1371,
+            "end": 1371,
+            "text": "\n\tBuffElementStruct(const BuffElementStruct &other) : SourceEntity(other.SourceEntity), SourceObject(other.SourceObject) { IsActive = other.IsActive; Magnitude = other.Magnitude; ExpirationTime.Time = other.ExpirationTime.Time; }\n\tBuffElementStruct &operator=(const BuffElementStruct &other) { SourceEntity = other.SourceEntity; SourceObject = other.SourceObject; ExpirationTime.MillisecondsClass::operator=(other.ExpirationTime); Magnitude = other.Magnitude; IsActive = other.IsActive; return *this; }\n"
+          }
+        ]
+      }
+    ],
+    "pairs": {
+      "gained": [
+        [
+          "app/client/gd_buffgadg.cpp",
+          "0x6683D0"
+        ]
+      ],
+      "lost": [
+        [
+          "app/client/gd_buffgadg.cpp",
+          "0x667230"
+        ],
+        [
+          "app/client/gd_buffgadg.cpp",
+          "0x667A60"
+        ],
+        [
+          "app/client/gd_buffgadg.cpp",
+          "0x667F70"
+        ]
+      ]
+    },
+    "functions": {
+      "0x666F20": {
+        "size": 289,
+        "raw": "5cc75017f55a2265",
+        "masked": "09854014e1bbe642"
+      },
+      "0x6670A0": {
+        "size": 315,
+        "raw": "2cde997ef63a94bc",
+        "masked": "76d470ed7cceb044"
+      },
+      "0x667230": {
+        "size": 158,
+        "raw": "fcd5b9437b10be2e",
+        "masked": "18192990c5c72ea2"
+      },
+      "0x667300": {
+        "size": 414,
+        "raw": "9755b53b128a392a",
+        "masked": "9ede5aa27bb1fa3f"
+      },
+      "0x667A60": {
+        "size": 151,
+        "raw": "58dbe69ac9f74a06",
+        "masked": "8c252420296caf9a"
+      },
+      "0x667F70": {
+        "size": 886,
+        "raw": "200fc6111bc89ff9",
+        "masked": "21c10013dc29b700",
+        "residue": 10,
+        "residue_regs": 9,
+        "residue_raw": 10
+      },
+      "0x6683D0": {
+        "size": 631,
+        "raw": "547a677ec6888f96",
+        "masked": "7586cc10cc9bf3ba",
+        "residue": 0,
+        "residue_regs": 0,
+        "residue_raw": 0
+      }
+    }
+  }
+]
