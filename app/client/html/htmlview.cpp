@@ -1483,7 +1483,7 @@ char *HTMLViewer::Click(int x, int y, int)
 	return NULL;
 }
 
-// NOT EXACT: 0x7772C0, the loop top reloads this before i (the client i first); Click's twin
+// 0x7772C0 (byte-exact per the app ledger; was not exact when the loop top reloaded this before i, the client i first); Click's twin
 char *HTMLViewer::Hit_Test(int x, int y, int *type, int *index)
 {
 	for (int i = Blocks.length() - 1; i >= 0; i--) {

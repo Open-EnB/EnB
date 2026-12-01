@@ -7,7 +7,7 @@
 **
 **	// NAME 1 [aux_roots.h]: provisional file name (the client's code is in co.cpp and an unattributed object)
 **	The aux-data root classes (M1.3, D43): one class per compound vtable, fields in the client's
-**	order. NOT EXACT (D42): functional; see the generator's docstring for what differs.
+**	order. Functional (D42): see the generator's docstring for what differs; a function not byte-exact is marked on its own address line.
 */
 
 

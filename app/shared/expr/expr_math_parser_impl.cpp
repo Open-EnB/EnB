@@ -30,7 +30,7 @@ void ExprMathParserImplClass::Add_Group(int type, const char *ops)
 
 // @0x4D0DF0
 // Adds the operators ops to the first group of the given type that holds similar.
-// NOT EXACT: the loop latch reloads it / &it->Ops in the other order (2 instructions swapped, same length)
+// Byte-exact per the app ledger (was not exact while the loop latch reloaded it / &it->Ops in the other order)
 
 
 void ExprMathParserImplClass::Add_Similar(int type, const char *ops, const char *similar)
