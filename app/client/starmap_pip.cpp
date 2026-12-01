@@ -1377,7 +1377,7 @@ void StarmapPIPClass::Clear_Paths()
 **	0x7C1350, 0x7C1510, 0x7C1770, 0x7C1A90, 0x7C1B70, 0x7C1C30, 0x7C1C50, 0x7C2280, 0x7C2340, 0x7C25B0, 0x7C2D30, 0x7C3220, 0x7C3720,
 **	0x7C3830, 0x7C3A90. NOT EXACT (D64, functional; attempts.csv): 0x7C0260 (MapPIPClass's slot +0x20 takes an
 **	int, the client tests a byte), 0x7C0440 (the else block's store order), 0x7C0C80 now exact (its max is a
-**	double compare, O5), 0x7C2060 (registers, order); 0x7C2850 exact (Get_Group_Info, Is_Grouped's locals); 0x7C2760 exact (Find_Set_Field's instance spelled out with four dead reads). 0x7C1770 exact with t.Y * diff.Y written diff.Y * t.Y
+**	double compare, O5), 0x7C2060 now exact (the scene through InterfaceClass's Peek_Scene(), FX3); 0x7C2850 exact (Get_Group_Info, Is_Grouped's locals); 0x7C2760 exact (Find_Set_Field's instance spelled out with four dead reads). 0x7C1770 exact with t.Y * diff.Y written diff.Y * t.Y
 **	(the operand order picks the slots; +0x68..+0x70 is one Vector3, copied whole). Not rebuilt: 0x7C2DA0-0x7C30E0 (template instances; the POC and
 **	clienttest get them from generated stubs).
 */

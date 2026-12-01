@@ -183,7 +183,7 @@ SkillDataClass *SkillsInterfaceClass::Get_Skill_Data()
 
 
 
-static inline ClientClass *Unknown_Client(InterfaceClass *ui) { return(ui->Client); }	// (the send's two Client reads go through an inline accessor, a stand-in for InterfaceClass's: read plainly, ebp goes to skill_render and this is spilled)
+static inline ClientClass *Unknown_Client(InterfaceClass *ui) { return(ui->Client); }	// (the send's two Client reads go through an inline accessor, a stand-in for InterfaceClass's: read plainly, ebp goes to skill_render and this is spilled)  // NAME 1 neutral [ui 2 builder]: a stand-in for an inline accessor of InterfaceClass, no client address
 // 0x62D730
 void SkillsInterfaceClass::Use_Ability(SlotDataGadget *gadget)
 {

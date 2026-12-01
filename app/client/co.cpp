@@ -1675,7 +1675,7 @@ bool ClientObjectClass::Unknown_6FC970()
 	return(false);
 }
 static inline float Get_Float(char *p) { return(*(float *)p); }
-static inline void Set_Floats(char *p, const float &a, const float &b) { ((float *)p)[0] = a; ((float *)p)[1] = b; }
+static inline void Set_Floats(char *p, const float &a, const float &b) { ((float *)p)[0] = a; ((float *)p)[1] = b; }	// NAME 2 builder [p 1 neutral, a 1 neutral, b 1 neutral]: the pair at p; what the two floats are is not shown
 // (Set_Floats takes const float &: by value, case 2's 'pop esi' is scheduled between its two fstp; the client has it after both)
 // 0x6FC9A0
 void ClientObjectClass::Unknown_6FC9A0()

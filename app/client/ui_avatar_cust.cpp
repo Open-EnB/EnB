@@ -956,7 +956,7 @@ void StarbaseAvatarCreationInterface::Unknown_54EAD0(int dir)
 	Unknown_551BF0();
 }
 
-static inline ClientClass *Unknown_Client(InterfaceClass *ui) { return(ui->Client); }	// (both avatar ids go through an inline accessor of Client, a stand-in for InterfaceClass's, and Get_Avatar_ID(): read plainly the ids take ecx / edx where the client reuses eax and ecx)
+static inline ClientClass *Unknown_Client(InterfaceClass *ui) { return(ui->Client); }	// (both avatar ids go through an inline accessor of Client, a stand-in for InterfaceClass's, and Get_Avatar_ID(): read plainly the ids take ecx / edx where the client reuses eax and ecx)  // NAME 1 neutral [ui 2 builder]: a stand-in for an inline accessor of InterfaceClass, no client address
 // 0x54EC30
 void StarbaseAvatarCreationInterface::Unknown_54EC30()
 {
@@ -2351,7 +2351,7 @@ void StarbaseAvatarCreationInterface::Unknown_551C80()
 **	0xB7ABC0 to 'NO_CHANGES' 0xB7AC70) lie in this file's block of literals, around its __FILE__
 **	(0xB7AB88), before the callback's type name and ui_avatar_dialog.cpp's first literal (0xB7AD0C).
 **	Before 0x550670 (TK15, claims #119 / #120): 0x54E610 (the gadgets hidden while the view's +0x34 is
-**	active), 0x54EC30 (NOT EXACT: the new look sent, RECUSTOMIZE_AVATAR_DONE; it brings StarbaseViewClass's
+**	active), 0x54EC30 (the new look sent, RECUSTOMIZE_AVATAR_DONE: exact, FX3; it brings StarbaseViewClass's
 **	Get_Starbase 0x54EDA0 and the packet's implicit destructor 0x54EDD0 out of line), 0x54F2B0 (+0x368..+0x378
 **	deleted), 0x550140 (the part buttons) and 0x550550 (the zoom); exact since (once register) 0x54E690 / 0x54E7F0 (the
 **	body and pants types), 0x54E950 (+0x368's value) and 0x54EAD0 (+0x36C's value); 0x54E3C0 (the model's

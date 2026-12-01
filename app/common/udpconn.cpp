@@ -123,7 +123,7 @@ UDPConnectionClass::UDPConnectionClass(unsigned int ip, unsigned short port, boo
 }
 
 
-static inline unsigned int Unknown_Ip(CordCon *con) { return(con->Ip_); } static inline unsigned short Unknown_Port(CordCon *con) { return(con->Port_); }	// (the accepted connection's address and port go through inline accessors, stand-ins for CordCon's: read plainly, their registers and the openc tail's differ; Encrypt stays unset)
+static inline unsigned int Unknown_Ip(CordCon *con) { return(con->Ip_); } static inline unsigned short Unknown_Port(CordCon *con) { return(con->Port_); }	// (the accepted connection's address and port go through inline accessors, stand-ins for CordCon's: read plainly, their registers and the openc tail's differ; Encrypt stays unset)  // NAME 1 neutral [Unknown_Ip 1 neutral, con 2 builder, Unknown_Port 1 neutral, con 2 builder]: stand-ins for inline accessors of CordCon, no client address
 UDPConnectionClass::UDPConnectionClass(CordCon *con, CordMgr *mgr) :
 	Channels(Channel_Hash), InRate(2), OutRate(2),
 	LastOut(0), LastIn(0),

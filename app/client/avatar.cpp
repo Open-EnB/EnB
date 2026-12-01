@@ -1615,7 +1615,7 @@ std::string AvatarClass::Unknown_781D10(int anim)
 // (the delay through NLP_Of(this), and SpeechSound cleared inside its test: the client's first je lands on the Unknown210 compare, past the store)
 void AvatarClass::Unknown_781EA0()
 {
-	int delay = NLP_Of(this)->Personality->Get_Fidget_Delay();
+	int delay = NLP_Of(this)->Personality->Get_Fidget_Delay();	// NAME 2 builder
 	Unknown220 = true;
 	if (SpeechSound) {
 		SpeechSound->Stop(1);
