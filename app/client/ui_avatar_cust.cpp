@@ -374,7 +374,7 @@ template<class C> inline C *Unknown_Find_Changed(DeltaContainer *root, const cha
 
 
 inline void UIAvatarCust_Set(float &dst, float value) { dst = value; }	// NAME 1: neutral (D10): the non-zero turns go through a float argument (the client stores them with fld / fstp, the zeros from edi); a plain assignment copies them through eax (0.44)
-inline bool UIAvatarCust_Held(GadgetClass *gadget) { return(Unknown_BE5F24 == gadget || Unknown_BE5F28 == gadget); }	// NAME 1: neutral (D10)
+
 
 static const float UIAvatarCustTurn = 2.0f;				// 0xAEF670 (0x54E3C0: the model's turn, +0xB8)  // NAME 1: neutral (D10)
 static const float UIAvatarCustTilt = 0.75f;			// 0xAEF674 (+0xC0 / +0xC4)  // NAME 1: neutral (D10)
@@ -830,39 +830,39 @@ void StarbaseAvatarCreationInterface::Unknown_54DFE0(int mode)
 // 0x54E3C0
 void StarbaseAvatarCreationInterface::Unknown_54E3C0()
 {
-	if (UIAvatarCust_Held(Unknown1CC[3])) {
+	if (Unknown1CC[3]->Is_Held()) {
 		UIAvatarCust_Set(ShipPip->TurnSpeedX, -UIAvatarCustTurn);
-	} else if (UIAvatarCust_Held(Unknown1CC[4])) {
+	} else if (Unknown1CC[4]->Is_Held()) {
 		UIAvatarCust_Set(ShipPip->TurnSpeedX, UIAvatarCustTurn);
 	} else {
 		ShipPip->TurnSpeedX = 0;
 		ShipPip->TurnSpeedY = 0;
 	}
-	if (UIAvatarCust_Held(Unknown1CC[11])) {
+	if (Unknown1CC[11]->Is_Held()) {
 		UIAvatarCust_Set(ShipPip->PanSpeedX, -UIAvatarCustTilt);
-	} else if (UIAvatarCust_Held(Unknown1CC[10])) {
+	} else if (Unknown1CC[10]->Is_Held()) {
 		UIAvatarCust_Set(ShipPip->PanSpeedX, UIAvatarCustTilt);
-	} else if (UIAvatarCust_Held(Unknown1CC[8])) {
+	} else if (Unknown1CC[8]->Is_Held()) {
 		UIAvatarCust_Set(ShipPip->PanSpeedY, -UIAvatarCustTilt);
-	} else if (UIAvatarCust_Held(Unknown1CC[9])) {
+	} else if (Unknown1CC[9]->Is_Held()) {
 		UIAvatarCust_Set(ShipPip->PanSpeedY, UIAvatarCustTilt);
 	} else {
 		ShipPip->PanSpeedX = 0;
 		ShipPip->PanSpeedY = 0;
 	}
-	if (UIAvatarCust_Held(Unknown1CC[5])) {
+	if (Unknown1CC[5]->Is_Held()) {
 		UIAvatarCust_Set(ShipPip->ZoomSpeed, -UIAvatarCustRise);
-	} else if (UIAvatarCust_Held(Unknown1CC[6])) {
+	} else if (Unknown1CC[6]->Is_Held()) {
 		UIAvatarCust_Set(ShipPip->ZoomSpeed, UIAvatarCustRise);
 	} else {
 		ShipPip->ZoomSpeed = 0;
 	}
 	if (Unknown0B0 == 1) {
-		if (UIAvatarCust_Held(Unknown204[13])) {
+		if (Unknown204[13]->Is_Held()) {
 			Unknown_550550(1);
 			return;
 		}
-		if (UIAvatarCust_Held(Unknown204[14])) {
+		if (Unknown204[14]->Is_Held()) {
 			Unknown_550550(2);
 		}
 	}
