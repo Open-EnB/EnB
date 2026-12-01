@@ -298,7 +298,7 @@ public:
 	void Remove_Projection_Source();											// 0x462610  // NAME 3 agree qwen+sonnet; was Unknown_462610: neutral (D10)
 	void Remove_Projection_Target();											// 0x462650  // NAME 3 agree qwen+sonnet; was Unknown_462650: neutral (D10)
 	void Create_Culling_Object();											// 0x462690  // NAME 3 agree qwen+sonnet; was Unknown_462690: neutral (D10)
-
+	void Remove_Culling_Object(); // 0x462760  // NAME 2 builder
 	RenderObjClass *Peek_Render_Object() const
 	{
 		if (!RenderStateList.Current) return NULL;
@@ -311,7 +311,7 @@ public:
 	HAnimComboClass *AnimCombo;										// +0xC4  // NAME 3 agree qwen+sonnet; was UnknownC4: neutral (D10)
 	ProjectionCasterClass *UnknownC8;									// +0xC8  // NAME 1: neutral (D10)
 	Unknown45DC80Class *ProjectionTarget;									// +0xCC  // NAME 3 agree qwen+sonnet; was UnknownCC: neutral (D10)
-	CullableClass *CullingObject;									// +0xD0 (the assert's)
+	CullableClass *CullingObject;									// +0xD0 (the assert's) // NAME 5 assert: CullingObject != 0 at0x462530
 	bool TransformDirty;													// +0xD4  // NAME 3 agree qwen+sonnet; was UnknownD4: neutral (D10)
 	SphereClass ObjSpaceBoundingSphere;											// +0xD8 (object space)  // NAME 3 agree qwen+sonnet; was UnknownD8: neutral (D10)
 	AABoxClass ObjSpaceBoundingBox;											// +0xE8 (object space)  // NAME 3 agree qwen+sonnet; was UnknownE8: neutral (D10)
