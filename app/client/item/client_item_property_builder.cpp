@@ -880,7 +880,7 @@ void ClientItemPropertyBuilderClass::Build_Flag_Properties(UIItemExaminationProp
 **	explicit shift folds to a mask test); 0x521C10 (the name, id, icon, level, description, quality, structure and
 **	maker properties; stack slots), 0x522860 (the template's attributes by id, each compared with the slot's delta
 **	copy: level 0 worse, 1 unchanged, 2 better; the requirements; the asserts on the client's lines 155-796) and
-**	0x527F40 (inline budget) NOT EXACT (0x522860 exact since B34, run 2026-11-27: see its comment). The callees in files the tree does not have yet are declared in
+**	0x527F40 (inline budget), all three exact now (0x522860 since B34, run 2026-11-27: see its comment). The callees in files the tree does not have yet are declared in
 **	client_item_property_builder.h (interim, D137).
 **	CIPB, run 2026-11-17b: 0x527F40 exact once 0x528460 takes the ItemEffectDescriptionClass (its vector at +0) and
 **	reads Get_Effects() in the loop: the extra inline accessor layer is the budget that sends both strings' _Tidy

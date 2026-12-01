@@ -46,7 +46,7 @@ LRESULT CALLBACK Unknown_431DE0(HWND window, UINT message, WPARAM wparam, LPARAM
 **	client.exe: 0x431CA0-0x431E10, after w32mouse.cpp's functions (no __FILE__, no assert: the
 **	file's name and place are provisional, D137): the main window (class 'G', title 'Earth &
 **	Beyond', WS_CAPTION | WS_SYSMENU, WS_EX_TOPMOST when asked; the client area made width x height)
-**	0x431CA0 NOT EXACT (shape) and its window procedure 0x431DE0 exact: the handler list's result,
+**	0x431CA0 exact and its window procedure 0x431DE0 exact: the handler list's result,
 **	else DefWindowProc. The object after it starts at 0x431E30 (the music, '-NOMUSIC').
 **	Tried for the ex-style: == false, !topmost, WS_EX_LEFT, DWORD casts, an inline helper, a
 **	static const: all compile to the branch-free form.

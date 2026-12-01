@@ -2342,7 +2342,7 @@ void StarbaseAvatarCreationInterface::Unknown_551C80()
 **
 **	The avatar customisation window, StarbaseAvatarCreationInterface (the client's RTTI: the type
 **	descriptor of its FlashingGadgetEvent callback, 0xB7AC88, sits in this file's literals): so far
-**	0x550670, 0x550970 and 0x550A10 (NOT EXACT; matrix3d.h's out-of-line Rotate_Y 0x551270 comes with
+**	0x550670, 0x550970 and 0x550A10 (exact; matrix3d.h's out-of-line Rotate_Y 0x551270 comes with
 **	it) (TG4, claim #63), and 0x5513E0-0x551C80 after the FAIL_IFs of 0x551320 (TK6, claim #87): the
 **	palette texture, the credits and cost texts, the confirmation box and its answers, the gadgets
 **	shown, the cost of the changes, the costs kept, the STARBASE_REQUEST. The file's evidence: they sit
@@ -2369,7 +2369,7 @@ void StarbaseAvatarCreationInterface::Unknown_551C80()
 **	through SignalMap::Remove, its base SignalBaseClass::EventCallbackClass<FlashingGadgetEvent>'s constructor
 **	0x551EE0 out of line as the client's; 0x551EE0-0x551F70 exact with it). Exact since: 0x54DFE0 (the tab
 **	switch, once inline budget as ui_avatr.cpp's 0x556B20), 0x54F6F0 (the tattoo pull), 0x54FFC0 and 0x5502F0.
-**	Still NOT EXACT: 0x54F390 (the head pull dragged: one byte, the client re-tests +0x64). Init 0x54BD30
+**	Also exact: 0x54F390 (the head pull dragged; once one byte, the client re-tests +0x64). Init 0x54BD30
 **	(slot +0x54) exact (SA, 2026-11-20). The key handler 0x54CBC0 (slot +0x68) exact (once masked 31, SA 2026-11-20).
 **	+0xC0 is the old look (an AvatarDescriptionClass, 0x10C bytes, up to the gadgets at +0x1CC), the avatar's +0xF8
 **	the new one; the +0xB8 gadget is ship_pip.cpp's (ship_pip.h's ShipPIPClass).

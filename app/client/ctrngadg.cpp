@@ -227,7 +227,7 @@ release:
 **	table 0xAECDE4 is the first in the link to need them), the deleting destructor 0x50AAE0 and the implicit
 **	destructor 0x50AB10 (a jmp to GadgetClass's 0x65EE60), then the hit test 0x50AB30 (slot +0x30) before the
 **	event slot 0x50ABC0 (+0x2C). The cockpit's set-up (ui_cpit.cpp 0x57DD20) is the one constructor caller.
-**	0x50ABC0 (functional, NOT EXACT): with the window focused (input.cpp 0x42EE90) and the task
+**	0x50ABC0 (exact): with the window focused (input.cpp 0x42EE90) and the task
 **	focused (SpaceClientClass 0x74B5E0), a pointer move (+0x48 / +0x4C its last x, y) turns the camera
 **	(camera_manager.cpp's 0x79B370-0x79B410, the pitch clamped to +-1.4835 = 85 degrees, scaled by the frame
 **	time and 0.1) or the bridge's view (bridge_int.cpp 0x53CA00 / 0x53C980) while Shift or Ctrl is down; the

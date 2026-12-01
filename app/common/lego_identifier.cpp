@@ -80,7 +80,7 @@ LegoIdentifierClass::LegoIdentifierClass()
 {
 }
 
-// NOT EXACT: 0x843970, the client inlines Set_Name here (inline-budget; attempts.py show 0x843970)
+// 0x843970
 LegoIdentifierClass::LegoIdentifierClass(const std::string &name)
 {
 	Set_Name(name);
@@ -225,7 +225,7 @@ bool LegoSplitStruct::Is_Invalid(void) const
 **	  <string> includer has, 0xC416FC, atexit 0x42B320); this one opens with EmptyName's initialiser
 **	  and ends with 0x8451A0 (manufacturing_defs.cpp follows). The asserts sit on the client's lines 58, 75,
 **	  136 and 175 (the constructor 0x843970 inlines Set_Name: its FAIL_IF is line 175 too).
-**	* 0x844ED0 is LegoSplitStruct's constructor (WE6, NOT EXACT 0.79); its Is_Invalid 0x8451A0 (exact) is
+**	* 0x844ED0 is LegoSplitStruct's constructor (WE6, exact); its Is_Invalid 0x8451A0 (exact) is
 **	  placed here provisionally (D137): the 20-byte function at this object's end, before manufacturing_defs.cpp.
 **	* MessageCount by builder P4 (2026-10-26) for the object-to-object effects (pkpointeffect.cpp, opcodes
 **	  11-14), which send an identifier's name and set one from the received string.

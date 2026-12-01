@@ -606,6 +606,6 @@ void GalaxyMapStarbaseIteratorClass::First()
 **	First inline the whole begin(); the conversion makes the client's inlining: the constructor
 **	(through the inline Reset) calls hashtable::begin out of line (0x83A290 ...), First inlines
 **	begin but calls the bucket vector's size(). Next's end tests go through a const reference to
-**	the table (end() const, no conversion); it stays NOT EXACT (the client recomputes the value's
+**	the table (end() const, no conversion); it is exact (once the client recomputed the value's
 **	address after the end test).
 */

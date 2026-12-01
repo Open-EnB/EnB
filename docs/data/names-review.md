@@ -7,10 +7,10 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 
 | Score | Meaning | Names | Of them in the old form |
 |---|---|---|---|
-| 5 | the client names it (a string, RTTI, an assert, `__FILE__`, the thunk order) | 1370 | 663 |
+| 5 | the client names it (a string, RTTI, an assert, `__FILE__`, the thunk order) | 1373 | 663 |
 | 4 | unused | 0 | 0 |
 | 3 | two models agree, and the name follows the conventions | 6353 | 0 |
-| 2 | one namer's description of what it is or does | 5763 | 3259 |
+| 2 | one namer's description of what it is or does | 5768 | 3259 |
 | 1 | does not describe: a placeholder, a filler name (untagged declarations score 1 too: declcensus.py) | 18961 | 5374 |
 
 ## For review (score 3 and below)
@@ -1762,7 +1762,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown_6FC9A0` | `app/client/co.h:250` | untagged neutral name |
 | 1 | `Unknown_6FCB20` | `app/client/co.h:251` | untagged neutral name |
 | 1 | `Unknown_6FD2C0` | `app/client/co.h:252` | untagged neutral name |
-| 1 | `Unknown_6FD310` | `app/client/co.h:253` | untagged neutral name |
+| 1 | `Unknown_6FD310` | `app/client/co.h:253` | neutral: the damage decals' update (not testable by thunk order) |
 | 1 | `Unknown_6FDBD0` | `app/client/co.h:254` | untagged neutral name |
 | 1 | `model` | `app/client/co.h:255` | what 0x6FDBD0 passes |
 | 1 | `Unknown_6FD7A0` | `app/client/co.h:255` | untagged neutral name |
@@ -19532,6 +19532,8 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `debris.h` | `app/client/debris.h:16` | d24: the header of debris.cpp |
 | 2 | `all` | `app/client/debris.h:31` | builder: parameter of DebrisFieldClass |
 | 2 | `Class_ID` | `app/client/debris.h:37` | E&B's class id |
+| 2 | `Render` | `app/client/debris.h:39` | builder: RenderObjClass's Render |
+| 2 | `rinfo` | `app/client/debris.h:39` | builder: parameter of Render |
 | 2 | `Size` | `app/client/debris.h:46` | the key's |
 | 2 | `Activate` | `app/client/debrsint.h:58` | d24: override of the NAME 5 virtual |
 | 2 | `Process_Input` | `app/client/debrsint.h:61` | d24: InterfaceClass's / override of the NAME 5 virtual |
@@ -23062,6 +23064,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `RequestType` | `app/packets/pkcta_request.h:34` | gen: the client's Print text 'RequestType=' |
 | 2 | `AvatarID` | `app/packets/pkcta_request.h:49` | gen: the client's Print text 'AvatarID=' |
 | 2 | `RequestType` | `app/packets/pkcta_request.h:50` | gen: the client's Print text 'RequestType=' |
+| 2 | `client` | `app/packets/pkdamage.h:28` | builder: parameter of Process_Packet |
 | 2 | `Modifer` | `app/packets/pkdamage.h:33` | gen: the client's Print text 'Modifer=' |
 | 2 | `Type` | `app/packets/pkdamage.h:34` | gen: the client's Print text 'Type=' |
 | 2 | `pkdebug.h` | `app/packets/pkdebug.h:16` | d24: by convention from the client's pkdebug.cpp (D24) |
@@ -23502,6 +23505,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `Channel` | `app/packets/pkupdate.h:39` | builder; was Unknown2C: Get_Channel result |
 | 2 | `Priority` | `app/packets/pkupdate.h:40` | builder; was Unknown30: Get_Priority result |
 | 2 | `SimplePositionalUpdatePacketClass` | `app/packets/pkupdate.h:44` | gen: the client's Print text 'Simple_Positional_Update' |
+| 2 | `client` | `app/packets/pkupdate.h:51` | builder: parameter of Process_Packet |
 | 2 | `Get_Type` | `app/packets/pkupdate.h:57` | what it returns (the opcode Build sends), as MessageLinePacketClass's |
 | 2 | `GameID` | `app/packets/pkupdate.h:59` | gen: the client's Print text 'GameID=' |
 | 2 | `TimeStamp` | `app/packets/pkupdate.h:60` | gen: the client's Print text 'TimeStamp=' |
@@ -23511,6 +23515,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `Priority` | `app/packets/pkupdate.h:65` | Get_Priority returns it |
 | 2 | `GameID` | `app/packets/pkupdate.h:99` | gen: the client's Print text 'GameID=' |
 | 2 | `Channel` | `app/packets/pkupdate.h:102` | what it holds, as 8's |
+| 2 | `client` | `app/packets/pkupdate.h:113` | builder: parameter of Process_Packet |
 | 2 | `Get_Type` | `app/packets/pkupdate.h:120` | what it returns (the opcode Build sends), as MessageLinePacketClass's |
 | 2 | `Get_Size` | `app/packets/pkupdate.h:122` | what it returns |
 | 2 | `GameID` | `app/packets/pkupdate.h:136` | gen: the client's Print text 'GameID=' |
@@ -31111,7 +31116,7 @@ The thunk order: retail's decorated name hashes into its slot of LINK's thunk ta
 | thunk A | 262 |
 | thunk B | 2 |
 | thunk C | 9 |
-| thunk confirmed | 188 |
+| thunk confirmed | 191 |
 | thunk probable | 200 |
 | thunk probable (slot 0x40EE67, bucket 8133, 5 candidates tried) | 1 |
 

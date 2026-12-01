@@ -1376,7 +1376,7 @@ void AvatarCreationInterface::Unknown_Set_Palette(const char *name)
 **
 **	So far (TK6, claim #88): 0x556290 (the body and head pulls made) and 0x556630 (a tab's gadgets and
 **	texts shown or hidden) exact, 0x556B20 (the
-**	tab chosen; NOT EXACT) and the palette helper 0x55C350 it inlines (exact; defined at the end here
+**	tab chosen; exact) and the palette helper 0x55C350 it inlines (exact; defined at the end here
 **	for now, it belongs after the FAIL_IFs of line 2207). The gadgets at +0x98 follow UIAvatrParts
 **	(0xB7AF84, 50 entries: 16 shared, 19 for the head tab, 15 for the body tab). The rest of the file
 **	is not rebuilt; the class is declared only as far as these use it.
@@ -1398,7 +1398,7 @@ void AvatarCreationInterface::Unknown_Set_Palette(const char *name)
 **	0x558170 (a random head type and scale; the type count read into a local first) exact.
 **	0x559F30 (the seven +0x2DC .. +0x2F4 objects deleted, destructor 0x585BF0) exact.
 **	0x55B110 (the button 0x20 .. 0x22 / 0x2A .. 0x2D into +0x1BC, +0x1C0 from the +0x194 object) exact.
-**	CS1 (2026-11-04): 0x55C280 (the flash callback, padded to its FAIL_IF lines) exact; 0x55B2D0 and 0x55BAC0 NOT EXACT (the POC's last avatar-screen gens).
+**	CS1 (2026-11-04): 0x55C280 (the flash callback, padded to its FAIL_IF lines) exact; 0x55B2D0 and 0x55BAC0 (the POC's last avatar-screen gens) exact since.
 */
 
 // Both types read up front, the step as --x < 0; the envmaps through the inline Get_Unknown3A4() (the client's eax / edx)

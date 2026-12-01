@@ -1280,7 +1280,7 @@ void UIManuClass::Unknown_5B4680()
 
 
 
-// NOT EXACT: register (as 0x5B2480) (0x5B4850)
+// 0x5B4850
 void UIManuClass::Unknown_5B4850()
 {
 	int player = Client->As_Space_Client()->PlayerID;

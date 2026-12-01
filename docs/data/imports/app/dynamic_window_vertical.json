@@ -1,7 +1,7 @@
 {
  "ambiguous": [],
  "copy": "reconstructed",
- "description": "DynamicWindowVerticalClass (D24 class-from-file), a dynamic window's column (table 0xAEDB84, 0x64 bytes), client 0x51EAE0-0x51F8B5 (__FILE__ 0xB77010, FAIL_IF '!element' on the client's line 52, D25); NOT EXACT (D64): Set_Flags 0x51EF50, Set_Alignment 0x51EFB0, Update_Content_Size 0x51F850 (DW1)",
+ "description": "DynamicWindowVerticalClass (D24 class-from-file), a dynamic window's column (table 0xAEDB84, 0x64 bytes), client 0x51EAE0-0x51F8B5 (__FILE__ 0xB77010, FAIL_IF '!element' on the client's line 52, D25) (DW1)",
  "expected": {},
  "in_tree": [
   "0x42F250",

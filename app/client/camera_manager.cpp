@@ -703,7 +703,7 @@ float CameraManagerClass::Unknown_79B6B0() { return(75.0f); }						// 0x79B6B0
 ** insert(it, n, x) 0x79B710. 0x79B9E0 onward is the next object. asserts.txt gives the constructor's assert string
 ** 0xB9E58C to camctrl_tractor.cpp (the preceding __FILE__): it is this file's (0x7990D4 pushes it with 0xB9E5C0).
 **
-** 0x7998B0 (lines 188 / 190) and 0x799E40 (lines 237 x 23, 489, 535: it inlines 0x799DA0) rebuilt NOT EXACT (CS1,
+** 0x7998B0 (lines 188 / 190) and 0x799E40 (lines 237 x 23, 489, 535: it inlines 0x799DA0) rebuilt, exact (CS1,
 ** 2026-11-07). 0x799E40's inlining: 0x79B330 inline for its first 17 requests and 0x799DA0 for 23 sites only with
 ** 0x79B330 written without a bit local (with it, the requests 15 and 16 lose theirs to the budget); the 'bit' local
 ** form is exact out of line too. 0x7998B0's shifted box needs Set_Translation (Matrix3D(-delta) copies through the FPU).

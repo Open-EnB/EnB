@@ -434,7 +434,7 @@ void AttributesPanelClass::Update_XP_Debt(bool all)
 **	0x548260 opens the next object, so the skill panel below now lives in ui_attrb_skill_panel.cpp. Then the skill panel at ui_attrb_skills.cpp's
 **	+0xFC (SkillPanelClass): the constructor 0x5482B0, the deleting destructor 0x548410, the destructor 0x548440, slots
 **	+0x54 0x548610 and +0x68 0x548C50, 0x5494E0 exact (written as if / else, 0x548D60 calls it out of line); 0x548D60
-**	(the selected skill's texts, called by ui_attrb_skills.cpp) NOT EXACT: the title's colour stores (tried: Vector3
+**	(the selected skill's texts, called by ui_attrb_skills.cpp) exact (ui_attrb_skill_panel.cpp's ledger row; tried for the title's colour stores: Vector3
 **	assignment, Set, a FontSys pointer helper, a reference to +0x494, a local pointer, memcpy, a chained Set returning the
 **	struct; attempts.csv). Its flags are bit fields read through bool accessors (the client's word load, shr, test 1;
 **	plain shifts or bare bit fields give a byte test), the last call's argument an if / else of two calls. pkskill.h's inline ~SkillPacketClass 0x548D40 is emitted here between them. After the slots: the adjustor

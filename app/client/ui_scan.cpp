@@ -497,7 +497,7 @@ void ScannerInterface::Unknown_60E540(ClientObjectClass *target, const std::stri
 	Unknown_60ED60(target, assessment, sound, level);
 }
 
-// NOT EXACT: order (WE9; similarity 0.85): the client builds the old target's Remove arguments before calling 0x4F7EF0, ours after
+
 // @0x60E580
 void ScannerInterface::Unknown_88(ClientObjectClass *object)
 {

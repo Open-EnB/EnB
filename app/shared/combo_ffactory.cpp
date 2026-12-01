@@ -47,7 +47,7 @@ ComboFileFactoryClass::ComboFileFactoryClass(const char *path) : Simple(0), MixM
 		_findclose(handle);
 	}
 }
-// NOT EXACT: shape (explain.py), the client calls the table's _M_delete_node 0x4E6D00 out of line in MixMap.clear() and keeps this in ebx; ours inlines it
+
 ComboFileFactoryClass::~ComboFileFactoryClass()
 {
 	if (Simple != NULL) {

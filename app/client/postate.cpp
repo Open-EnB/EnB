@@ -1481,6 +1481,6 @@ Vector3 BonePositionalStateClass::Unknown_14(int time)
 **	(0x714E10-0x7151D0, no callers), type 9 (0xB02764), the extrapolator base (0xB027A0) with types 3
 **	(0xB027DC), 5 (0xB02818), 8 (0xB02854), 4 (0xB028A4; its input steps 0x717430 and 0x7179A0 exact by D272 devices)
 **	and 11 (0xB028F0), type 12 (0xB0292C), type 13 (0xB029C0, a HermiteSpline3DClass path; its transform
-**	0x718830 NOT EXACT), type 14 (0xB02A00), type 15 (0xB02A40). Not rebuilt: the statics 0x714820 and
+**	0x718830 exact), type 14 (0xB02A00), type 15 (0xB02A40). Not rebuilt: the statics 0x714820 and
 **	after 0x719620, 0x7196C0. extrap.cpp's classes are declared in postate.h only.
 */

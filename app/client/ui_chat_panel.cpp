@@ -2250,7 +2250,7 @@ void ChatPanelInterface::Unknown_569A00()
 
 
 
-// NOT EXACT: order-only, 2 rows under verify (the loop end reloads this before options, the client options first; exact under trybatch and with 16-32 extern declarations before it: a declaration-count tie-break). The name in Unknown24 and " " in Unknown34 (the client's packet+0x24 / +0x34; ours wrote +0x14 / +0x24), the 6 packet's id through Get_Unknown1138(), the 0x1C / 0x1D ids in int locals; the channel table by int index (the client's jl); two dead Unknown228.size() after the " " temporary send the name temporary's _Tidy() and the " " one's assign out of line as the client, D272
+// Exact (the ledger, 2026-11-30; once 2 order-only rows under verify: the loop end reloaded this before options). The name in Unknown24 and " " in Unknown34 (the client's packet+0x24 / +0x34; ours wrote +0x14 / +0x24), the 6 packet's id through Get_Unknown1138(), the 0x1C / 0x1D ids in int locals; the channel table by int index (the client's jl); two dead Unknown228.size() after the " " temporary send the name temporary's _Tidy() and the " " one's assign out of line as the client, D272
 // 0x56B700
 void ChatPanelInterface::Send_Chat_Requests()
 {

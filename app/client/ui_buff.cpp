@@ -283,8 +283,8 @@ void BuffInterface::Play_Buff_Sound(bool good)
 **	Notes (BUFF, 2026-11-04)
 **
 **	The client's object 0x5608D0-0x561DC0 (ui_buff.obj: its __FILE__ 'e:\build\beta\G\app\Client\ui_buff.cpp' at 0xB7C18C),
-**	linked after ui_bio's 0x5608BF and before ui_chat_panel.cpp's constructor 0x561DD0. 0x561030 is NOT EXACT
-**	(inline budget); its static helper 0x5615C0 is exact (D9, 2026-11-28: see attempts.csv); the static is defined first (its asserts are on lines 197 / 205, and defined
+**	linked after ui_bio's 0x5608BF and before ui_chat_panel.cpp's constructor 0x561DD0. 0x561030 is exact
+**	(the ledger); its static helper 0x5615C0 is exact (D9, 2026-11-28: see attempts.csv); the static is defined first (its asserts are on lines 197 / 205, and defined
 **	after 0x561030 the BuffDataClass destructor 0x561A60 does not match). The COMDATs they bring: the destructors
 **	0x561A60 / 0x5619D0 and the vector's _Destroy 0x561BD0 match; auxdata.h's find 0x561C40 and ~vector 0x561B80 are
 **	inlined in ours. After the slots: the adjustor thunks 0x561D60 (-4) / 0x561D70 (-0x38) of the deleting

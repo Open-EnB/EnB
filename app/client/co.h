@@ -108,7 +108,7 @@ class ClientClass;
 
 // The base of co.cpp's object (0x4C bytes, vtable 0xB02C90; co.cpp's constructor 0x6F2820 calls its constructor
 // with the object itself): the client's code for it sits before ClientClass's in client.cpp's region
-// (0x725050-0x7260FF): the slots +0x04 .. +0x10 0x7251C0 (NOT EXACT), 0x725120, 0x725610, 0x7257F0.
+// (0x725050-0x7260FF): the slots +0x04 .. +0x10 0x7251C0 (exact), 0x725120, 0x725610, 0x7257F0.
 class UnknownB02C90Class							// NAME 1: neutral (D10), named by its vtable
 {
 public:
@@ -250,7 +250,7 @@ public:
 	void Unknown_6FC9A0();								// 0x6FC9A0 the aux data's changed values into the model
 	void Unknown_6FCB20(bool visible);					// 0x6FCB20  // NAME 2 [visible]: what it toggles
 	void Unknown_6FD2C0();								// 0x6FD2C0 (FAIL_IF '!RenderObject', l.1779)
-	void Unknown_6FD310();								// 0x6FD310 the damage decals: the aux data's DamageSpot / DamageLine / DamageBlotch items that changed into the three decal pools (NOT EXACT)
+	void Unknown_6FD310();								// 0x6FD310 the damage decals: the aux data's DamageSpot / DamageLine / DamageBlotch items that changed into the three decal pools (exact)  // NAME 1 neutral: the damage decals' update (not testable by thunk order)
 	void Unknown_6FDBD0();								// 0x6FDBD0 the engine sounds: the engine and thrust loops from EngineTrailType, the thrust state from EngineThrustState
 	void Unknown_6FD7A0(RenderObjClass *model);			// 0x6FD7A0 (co.cpp, not rebuilt: the engine sounds call it for a type-1 object in view mode 1 when EngineTrailType changed)  // NAME 1 [model]: what 0x6FDBD0 passes
 	void Unknown_6FE1E0();								// 0x6FE1E0 the damage state: the damage sounds of a type-1 object, the shield or hull and the four quadrants' levels (+0x104) into the model

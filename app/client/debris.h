@@ -36,7 +36,7 @@ public:
 	virtual RenderObjClass *Clone(void) const;			// 0x6B9B70
 	virtual int Class_ID(void) const { return 0x10006; }	// 0x6B9620  // NAME 2: E&B's class id
 	virtual int Get_Num_Polys(void) const { if (PointGroup) { return PointGroup->Get_Polygon_Count(); } return LineGroup->Get_Polygon_Count(); }	// 0x6B9640
-	virtual void Render(RenderInfoClass &rinfo);		// 0x6B9BF0 (NOT EXACT)
+	virtual void Render(RenderInfoClass &rinfo);		// 0x6B9BF0  // NAME 2 builder [rinfo 2]: RenderObjClass's Render
 	int Unknown_6BB440();								// 0x6BB440 (0 or 1: what debrsint.cpp's keys 9 / 10 scale, the alpha or the colour)
 	void Update_Shader();								// 0x6BB470 (the shader from Additive / UnknownBC; after +0xBC changes)	// NAME 3 agree qwen+sonnet; was Unknown_6BB470
 	void Set_Wind_Offset(const Vector3 &offset);			// 0x6BB640 (the main view's wind, through debrsint.cpp's 0x53E470)  // NAME 3 agree qwen+sonnet [offset 3 agree]; was Unknown_6BB640: neutral

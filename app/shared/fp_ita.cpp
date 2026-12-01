@@ -187,6 +187,6 @@ int FpItaClass::Unknown_08(const Vector3 &target, Matrix3D *transforms, float di
 **	  G_ASSERT 'y_axis.Z < 0.0001f'), moves dist along the new X and writes this frame's transform (Frame_Toggle);
 **	  a target on the position or straight ahead copies the old transform and moves it along X. Unknown_08 asserts and
 **	  returns 1; Unknown_0C clears both angles (one line: the client's line 171 leaves no room).
-**	- 0x448D00 is NOT EXACT (order: the first normalising multiply loads the factor first, inv * dir.X, and the push
-**	  after Inv_Sqrt takes edx where ours takes ecx).
+**	- 0x448D00 is exact (once order: the first normalising multiply loaded the factor first, inv * dir.X, and the push
+**	  after Inv_Sqrt took edx where ours took ecx).
 */

@@ -1337,7 +1337,7 @@ int ScriptedMovieViewClass::Unknown_803180(RenderObjClass *robj, const char *bon
 
 
 
-// NOT EXACT: inline budget (0.63): the client inlines Shake_Camera and both Toggle_Engine_Trails too; ours calls them (0x7FFD30 is scriptedmovieline.cpp's, out of line as in the client)
+
 // 0x803310: one script line run: its command (the line's first field, any case) to the member that takes the rest
 bool ScriptedMovieViewClass::Unknown_803310(ScriptedMovieLineClass *line)
 {

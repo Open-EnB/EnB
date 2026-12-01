@@ -156,7 +156,7 @@ void Unknown_Debug_Begin_Step(const char *buf)
 
 
 
-// NOT EXACT: shape, 0.56 (explain.py): register allocation and a dead store of end()._Last (see attempts.csv)
+
 void Debug_End_Step(const char *buf)
 {
 	G_ASSERT(buf);

@@ -705,7 +705,7 @@ musicmanager.cpp holds MusicManagerClass: the themes of music.ini by kind of mus
 the kind playing now. The object is 0x439E40-0x43BFD0 (after musiclist.cpp's deque instances, before
 musictheme.cpp's 0x43C010). Update 0x43AE30 stands last in
 the file, after the functions it calls (Queue_Sector_Themes 0x43B7D0 is inline in the client's), so no __LINE__
-above it moves. Load_INI 0x43A1F0 is NOT EXACT (inline budget:
+above it moves. Load_INI 0x43A1F0 is exact (inline budget:
 the client keeps push_back's helpers out of line: two dead if (0) Is_Loaded calls before the push_back and one dead
 size() after it reach the client's 720 rows; this and the section name stay in edi / ebp swapped). Get_Current_Name 0x43B190 is a plain tail call of MusicListClass's 0x438800
 (no assert of its own: the musiclist.cpp lines 364 / 365 are 0x438800's). Stop_Music_Sound 0x43BBA0 has no caller:

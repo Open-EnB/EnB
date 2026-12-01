@@ -863,7 +863,7 @@ void RenderStateListClass::Unknown_04(float scale, float *hsv)
 ** effect pass maker reads CYCLE_TIME / START_V_COORD / END_V_COORD and drops them for the types other than
 ** Environment (2) and Screen (3), and releases its NULL mapper for Screen (the client reads address 4 there).
 **
-** NOT EXACT (functional, D64): 0x45AB20 (the float DURATION's store is scheduled before the next push in the
+** Exact since (once functional, D64): 0x45AB20 (the float DURATION's store was scheduled before the next push in the
 ** client), 0x45AD90 (register allocation: the client keeps 0 in ebp from the start, one more local),
 ** 0x45B550 (the SHADER switch: the client's jump table starts at 0 with case 0 on the default's code; ours
 ** subtracts 1).

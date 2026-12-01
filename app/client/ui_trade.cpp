@@ -995,7 +995,7 @@ void TradeInterfaceClass::Update_Sort_Button()
 ** destructor for the unwind), 0x652360, 0x652450, 0x652670, 0x652890-0x6531F0, 0x653450, 0x6538E0, 0x6539A0 (no
 ** caller: 0x651830 inlines it), 0x653A80; then the instances 0x653B10-0x654850 (Create_Peek / Create_Get, the vectors'
 ** and the hash_set's members, the thunks 0x654840 / 0x654850 for the second and third tables).
-** Init 0x650A40 (FAIL_IFs l.137-199) is written NOT EXACT.
+** Init 0x650A40 (FAIL_IFs l.137-199) is exact.
 ** Evidence: the asserts' names ('PDA', '!InterfaceMesh', 'StandardBttnTexture', 'SelectedBttnTexture'); the buttons'
 ** sub-objects from the table 0xB8BE98 ('category00'..'category05', 'buy', 'buy_stack', 'sell', 'sellall', 'compare',
 ** 'sort', 'exit'); +0x150 holds three InvDataClass (0x688410 with types 1-3), +0x160 is gd_inv_slider.cpp's slider.

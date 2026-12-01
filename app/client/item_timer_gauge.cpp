@@ -124,10 +124,10 @@ void ItemTimerGaugeClass::Update(unsigned int time)
 **	- No client function calls the constructor, the destructor or Update: the class is compiled but unused.
 **	- The constructor makes 'ItemTime' (WW3DAssetManager 0xBFAEE0's Create_Render_Obj), finds its 'timer' sub object,
 **	  captures RObj's 'timer' bone and adds the model to attach's container (or attach) on attach's own bone. Each
-**	  FAIL_IF returns from a braced block (the client's lines are four apart). NOT EXACT: the client stores the three
-**	  zeros as immediates and tests with test; ours keeps 0 in ebp (register class).
+**	  FAIL_IF returns from a braced block (the client's lines are four apart). Exact (attempts.csv,
+**	  2026-11-20).
 **	- Update hides the model at 0, else turns the 'timer' bone by -2 pi * the time (minutes up to 60000 ms, hours
 **	  above) through Control_Bone (an identity Matrix3D and Rotate_Z: the client's 'cos + 0', '0 - sin' terms) and
 **	  colours TimerRObj through 0x496110 when the colour changes ((0, 0.25, 1) for hours, (0.12, 0.924, 0.012) for
-**	  minutes, kept in Last). NOT EXACT: the client stores the angle and reloads it before fcos, ours keeps it (fst).
+**	  minutes, kept in Last). Exact (attempts.csv, 2026-11-20).
 */

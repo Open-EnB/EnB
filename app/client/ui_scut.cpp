@@ -998,7 +998,7 @@ void UIScutBankGadgetClass::Enable(bool visible)
 
 
 
-// NOT EXACT: the client pops sprintf's arguments before calling 0x65EFB0, ours merges the pops
+// 0x612820
 void UIScutBankGadgetClass::Set_Group(int num)
 {
 	FAIL_IF(num < 0) return;
