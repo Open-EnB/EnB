@@ -1,0 +1,17 @@
+"""Prove the incidental target's file literal and assert predate this change."""
+from pathlib import Path
+import argparse,hashlib,json,sys
+R=Path('/home/dev/Projects/EnB');sys.path.insert(0,str(R/'tools/re'))
+from objmatch import CoffObject
+p=argparse.ArgumentParser();p.add_argument('baseline_object');p.add_argument('candidate_object');p.add_argument('--baseline-header',required=True);p.add_argument('--candidate-header',required=True);p.add_argument('--out',required=True);a=p.parse_args()
+def digest(p):return hashlib.sha256(Path(p).read_bytes()).hexdigest()
+def literal(path):
+ obj=CoffObject(path);name='??0DeltaPrimaryCategoryClass@@QAE@PBD@Z';f=next(x for x in obj.functions() if x[0]==name);_,sec,start,end=f;n=obj.pattern(sec,start,end)[2]; hits=[]
+ for off,width,kind,sym,add in obj.reloc_targets(sec,start,n):
+  value=obj.literal(sym)
+  if value and b'delta_item_array.h' in value:hits.append(dict(offset=hex(off),symbol=sym['name'],literal=value.decode('ascii'),kind=kind,addend=add.hex()))
+ assert len(hits)==1,(path,hits);return hits[0]
+old=literal(a.baseline_object);new=literal(a.candidate_object);assert old['literal']==new['literal'] and old['symbol']==new['symbol'] and old['kind']==new['kind'] and old['addend']==new['addend']
+h1=Path(a.baseline_header).read_bytes();h2=Path(a.candidate_header).read_bytes();assert h1==h2; lines=h1.decode('utf8').splitlines(); assert lines[58].strip()=='if (item == 0) {' and lines[59].strip()=='G_ASSERT(item);'
+out=dict(baseline_object_sha256=digest(a.baseline_object),candidate_object_sha256=digest(a.candidate_object),baseline_header_sha256=digest(a.baseline_header),candidate_header_sha256=digest(a.candidate_header),baseline_literal=old,candidate_literal=new,guard={'if_line':59,'if_expression':lines[58].strip(),'assert_line':60,'assert_expression':lines[59].strip()},header_byte_identical=True,literal_byte_identical=True)
+Path(a.out).write_text(json.dumps(out,indent=2)+'\n');print('PASS identical prior/current file literal and unchanged header with assertion at line 60')

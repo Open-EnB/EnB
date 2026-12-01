@@ -1,3 +1,5 @@
+Initial staging report; final fresh full-consumer result and incidental literal limitation are in docs/attempts/729990/claim394-full-consumer-summary.txt.
+
 Claim394 constructor0x729990, 16 executable bytes.
 Base bdc1f1f1c8e34b0162c4dade3834900ce2b93a8a; final sources {"app/client/unknown_7294d0.cpp": "0daf2e936634d56ee07404dbff2602659bfb9b55ec1071182ef93baf99b8e857", "app/client/unknown_7294d0.h": "938dad28b6960dbcd9046a873c9a5324277c1d276a765c1793a3ddc3dcfcf94c"}.
 The real upstream LegoModelInfoStruct keeps its int AssetId at0 and
