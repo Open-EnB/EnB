@@ -92,7 +92,7 @@ void PxCollision::Unknown_453C20()
 }
 
 // 0x453F10
-// NOT EXACT: register-only (masked residue 18: RT1's variant v5, the edge products scalar-first, self / other at the top and no delta local, 151 -> 18; attempts.py show 0x453F10)
+// NOT EXACT: order-only (masked 0, raw 8: four edge products' X terms load the axis component first where the client loads the extent; RT1's variant v5, the edge products scalar-first, self / other at the top, no delta local, Unknown24 stored once after the if (i) arms (NX5: masked 18 -> 0); attempts.py show 0x453F10)
 bool PxCollision::Unknown_453F10(const Vector3 &apos, const Vector3 &bpos)
 {
 	Matrix3D atm = A->Unknown_Dyn3C();
@@ -157,11 +157,11 @@ bool PxCollision::Unknown_453F10(const Vector3 &apos, const Vector3 &bpos)
 				Unknown20 = false;
 				if (i) {
 					Unknown08 = -n;
-					Unknown24 = depth;
 				} else {
 					Unknown08 = n;
-					Unknown24 = depth;
 				}
+				Unknown24 = depth;
+
 			}
 		}
 	}
