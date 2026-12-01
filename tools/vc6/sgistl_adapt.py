@@ -84,6 +84,10 @@ EDITS = {
         ('#else /* __STL_MEMBER_TEMPLATES */\n  friend bool __STD_QUALIFIER\n'
          '  operator== __STL_NULL_TMPL_ARGS (const hash_multiset&,const hash_multiset&);\n',
          '#else /* __STL_MEMBER_TEMPLATES */\n  ' + TAG + 'no friend operator== (VC6 has no <> friends) */\n'),
+        ('      pair<typename _Ht::iterator, bool> __p = _M_ht.insert_unique(__obj);\n',
+         '      pair<_Ht::iterator, bool> __p = _M_ht.insert_unique(__obj);  ' + TAG + 'no typename (C2899) */\n'),
+        ('    pair<typename _Ht::iterator, bool> __p = \n',
+         '    pair<_Ht::iterator, bool> __p =  ' + TAG + 'no typename (C2899) */ \n'),
     ],
 }
 
