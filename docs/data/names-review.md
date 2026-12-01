@@ -10,8 +10,8 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 5 | the client names it (a string, RTTI, an assert, `__FILE__`, the thunk order) | 1370 | 663 |
 | 4 | unused | 0 | 0 |
 | 3 | two models agree, and the name follows the conventions | 6353 | 0 |
-| 2 | one namer's description of what it is or does | 5741 | 3259 |
-| 1 | does not describe: a placeholder, a filler name (untagged declarations score 1 too: declcensus.py) | 18953 | 5374 |
+| 2 | one namer's description of what it is or does | 5763 | 3259 |
+| 1 | does not describe: a placeholder, a filler name (untagged declarations score 1 too: declcensus.py) | 18961 | 5374 |
 
 ## For review (score 3 and below)
 
@@ -774,6 +774,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown_793740` | `app/client/camctrl_entersector.cpp:38` | untagged neutral name |
 | 1 | `Unknown_08` | `app/client/camctrl_entersector.cpp:43` | untagged neutral name |
 | 1 | `Unknown_79B2B0` | `app/client/camctrl_entersector.cpp:47` | untagged neutral name |
+| 1 | `Unknown_Client` | `app/client/camctrl_entersector.cpp:60` | neutral: a stand-in for an inline accessor of CameraControllerClass, no client address |
 | 1 | `Unknown_28` | `app/client/camctrl_entersector.cpp:76` | untagged neutral name |
 | 1 | `Unknown_79B6B0` | `app/client/camctrl_entersector.cpp:81` | untagged neutral name |
 | 1 | `Unknown14` | `app/client/camctrl_entersector.cpp:87` | untagged neutral name |
@@ -822,6 +823,8 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown_2C` | `app/client/camctrl_pland.cpp:104` | untagged neutral name |
 | 1 | `Unknown_28` | `app/client/camctrl_pland.cpp:105` | untagged neutral name |
 | 1 | `Unknown_6E6E30` | `app/client/camctrl_pland.cpp:110` | untagged neutral name |
+| 1 | `Unknown_Set_Unknown14` | `app/client/camctrl_pland.cpp:113` | neutral: stand-ins for inline setters of WarpCameraModuleClass, no client address |
+| 1 | `Unknown_Set_Target_ID` | `app/client/camctrl_pland.cpp:113` | neutral: stand-ins for inline setters of WarpCameraModuleClass, no client address |
 | 1 | `Unknown_30` | `app/client/camctrl_pland.cpp:167` | untagged neutral name |
 | 1 | `Unknown_08` | `app/client/camctrl_pland.h:17` | untagged neutral name |
 | 1 | `Unknown_14` | `app/client/camctrl_pland.h:19` | untagged neutral name |
@@ -852,6 +855,8 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown_24` | `app/client/camctrl_stargate.cpp:75` | untagged neutral name |
 | 1 | `Unknown_B05038` | `app/client/camctrl_stargate.cpp:79` | untagged neutral name |
 | 1 | `Unknown_79B2B0` | `app/client/camctrl_stargate.cpp:84` | untagged neutral name |
+| 1 | `Unknown_Set_Unknown14` | `app/client/camctrl_stargate.cpp:102` | neutral: stand-ins for inline setters of WarpCameraModuleClass, no client address |
+| 1 | `Unknown_Set_Target_ID` | `app/client/camctrl_stargate.cpp:102` | neutral: stand-ins for inline setters of WarpCameraModuleClass, no client address |
 | 1 | `Unknown_28` | `app/client/camctrl_stargate.cpp:115` | untagged neutral name |
 | 1 | `Unknown718160Class` | `app/client/camctrl_stargate.cpp:188` | untagged neutral name |
 | 1 | `Unknown_08` | `app/client/camctrl_stargate.h:17` | untagged neutral name |
@@ -859,9 +864,12 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown10` | `app/client/camctrl_stargate.h:22` | untagged neutral name |
 | 1 | `Unknown14` | `app/client/camctrl_stargate.h:23` | untagged neutral name |
 | 1 | `Unknown18` | `app/client/camctrl_stargate.h:24` | untagged neutral name |
+| 1 | `Unknown_Set_Unknown14` | `app/client/camctrl_takeoff.cpp:21` | neutral: stand-ins for inline setters of WarpCameraModuleClass, no client address |
+| 1 | `Unknown_Set_Target_ID` | `app/client/camctrl_takeoff.cpp:21` | neutral: stand-ins for inline setters of WarpCameraModuleClass, no client address |
+| 1 | `Unknown14` | `app/client/camctrl_takeoff.cpp:21` | untagged neutral name |
+| 1 | `Unknown_B050B0` | `app/client/camctrl_takeoff.cpp:23` | neutral: after its address |
 | 1 | `Unknown0C` | `app/client/camctrl_takeoff.cpp:29` | untagged neutral name |
 | 1 | `Unknown10` | `app/client/camctrl_takeoff.cpp:30` | untagged neutral name |
-| 1 | `Unknown14` | `app/client/camctrl_takeoff.cpp:31` | untagged neutral name |
 | 1 | `Unknown_796920` | `app/client/camctrl_takeoff.cpp:48` | untagged neutral name |
 | 1 | `Unknown5C` | `app/client/camctrl_takeoff.cpp:49` | untagged neutral name |
 | 1 | `Unknown_6E9490` | `app/client/camctrl_takeoff.cpp:52` | untagged neutral name |
@@ -19206,6 +19214,8 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `camctrl_dock.h` | `app/client/camctrl_dock.h:3` | d24: header name from camctrl_dock.cpp (D24) |
 | 2 | `Start` | `app/client/camctrl_dock.h:16` | d24: override of the NAME 5 virtual |
 | 2 | `camctrl_emote.h` | `app/client/camctrl_emote.h:3` | d24: header name from camctrl_emote.cpp (D24) |
+| 2 | `controller` | `app/client/camctrl_entersector.cpp:60` | builder: parameter of Unknown_Client |
+| 2 | `tm` | `app/client/camctrl_entersector.cpp:76` | builder: the avatar's transform |
 | 2 | `camctrl_entersector.h` | `app/client/camctrl_entersector.h:3` | d24: header name from camctrl_entersector.cpp (D24) |
 | 2 | `Start` | `app/client/camctrl_entersector.h:16` | d24: override of the NAME 5 virtual |
 | 2 | `Stop` | `app/client/camctrl_entersector.h:18` | d24: override of the NAME 5 virtual |
@@ -19213,11 +19223,31 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `value` | `app/client/camctrl_land.h:22` | builder: parameter of Set_Unknown38 |
 | 2 | `Set_Axis` | `app/client/camctrl_land.h:24` | builder: what it sets, after the member |
 | 2 | `axis` | `app/client/camctrl_land.h:24` | builder: parameter of Set_Axis |
+| 2 | `module` | `app/client/camctrl_pland.cpp:113` | builder: parameter of Unknown_Set_Unknown14 |
+| 2 | `value` | `app/client/camctrl_pland.cpp:113` | builder: parameter of Unknown_Set_Unknown14 |
+| 2 | `module` | `app/client/camctrl_pland.cpp:113` | builder: parameter of Unknown_Set_Unknown14 |
+| 2 | `id` | `app/client/camctrl_pland.cpp:113` | builder: parameter of Unknown_Set_Unknown14 |
 | 2 | `camctrl_pland.h` | `app/client/camctrl_pland.h:3` | d24: header name from camctrl_pland.cpp (D24) |
 | 2 | `camctrl_rescue.h` | `app/client/camctrl_rescue.h:3` | d24: header name from camctrl_rescue.cpp (D24) |
 | 2 | `Start` | `app/client/camctrl_rescue.h:16` | d24: override of the NAME 5 virtual |
 | 2 | `Stop` | `app/client/camctrl_rescue.h:18` | d24: override of the NAME 5 virtual |
+| 2 | `module` | `app/client/camctrl_stargate.cpp:102` | builder: parameter of Unknown_Set_Unknown14 |
+| 2 | `value` | `app/client/camctrl_stargate.cpp:102` | builder: parameter of Unknown_Set_Unknown14 |
+| 2 | `module` | `app/client/camctrl_stargate.cpp:102` | builder: parameter of Unknown_Set_Unknown14 |
+| 2 | `id` | `app/client/camctrl_stargate.cpp:102` | builder: parameter of Unknown_Set_Unknown14 |
+| 2 | `id` | `app/client/camctrl_stargate.cpp:111` | builder: the gate's object id (a local as 0x795A30's) and the gate |
+| 2 | `gate` | `app/client/camctrl_stargate.cpp:111` | builder: the gate's object id (a local as 0x795A30's) and the gate |
+| 2 | `c` | `app/client/camctrl_stargate.cpp:125` | builder: the angle's cosine |
+| 2 | `c` | `app/client/camctrl_stargate.cpp:140` | builder: the angle's cosine |
+| 2 | `lookat` | `app/client/camctrl_stargate.cpp:141` | builder: the frame looking from the avatar at the gate |
 | 2 | `camctrl_stargate.h` | `app/client/camctrl_stargate.h:3` | d24: header name from camctrl_stargate.cpp (D24) |
+| 2 | `module` | `app/client/camctrl_takeoff.cpp:21` | builder: parameter of Unknown_Set_Unknown14 |
+| 2 | `value` | `app/client/camctrl_takeoff.cpp:21` | builder: parameter of Unknown_Set_Unknown14 |
+| 2 | `module` | `app/client/camctrl_takeoff.cpp:21` | builder: parameter of Unknown_Set_Unknown14 |
+| 2 | `id` | `app/client/camctrl_takeoff.cpp:21` | builder: parameter of Unknown_Set_Unknown14 |
+| 2 | `i` | `app/client/camctrl_takeoff.cpp:226` | builder: the count of casts tried |
+| 2 | `top` | `app/client/camctrl_takeoff.cpp:228` | builder: the climb's top, read through its address as the client's edi |
+| 2 | `offset` | `app/client/camctrl_takeoff.cpp:238` | builder: the sweep from the climb to the cast end |
 | 2 | `model_box` | `app/client/camctrl_takeoff.cpp:241` | 0x796b98 |
 | 2 | `local_box` | `app/client/camctrl_takeoff.cpp:242` | identity basis and model box, 0x796bd8 |
 | 2 | `start_box` | `app/client/camctrl_takeoff.cpp:243` | builder: parameter of end_box |

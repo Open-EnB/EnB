@@ -7,7 +7,7 @@ comment. The function is the next signature after a comment at column 0, otherwi
 above the line (best effort: check the line). Regenerate with `python tools/re/notexact.py`;
 edit the comments in the code, not this file.
 
-280 entries in 167 files.
+278 entries in 165 files.
 
 | File:line | Function | Form | Comment |
 |---|---|---|---|
@@ -30,10 +30,8 @@ edit the comments in the code, not this file.
 | `app/client/avatar_pip.cpp:198` | `AvatarPipClass::Update_Avatar` | marker | NOT EXACT: order (4 masked rows): the client pushes the light's Set_Transform argument before the last translation store; pos is a dead copy here (without it the distance's squares sum in another order) |
 | `app/client/bridge_int.cpp:534` | `BridgeInterface::Play_Animation` | marker | NOT EXACT: shape (explain.py): the same instructions in another block order (the client's numbered code follows 'get_hit' and runs into the call, 'use_controls' jumps back to it; the goto is the nearest form, not the client's) 0x53CD60 |
 | `app/client/camctrl_dock.cpp:122` | `DockCameraControllerClass::Unknown_792750` | marker | NOT EXACT: registers only (566/566 rows, 4: the module +0x18 store's Client load in ecx where the client reuses eax; D5 2026-11-24: every call, member offset and constant audited against the client's bytes) |
-| `app/client/camctrl_entersector.cpp:61` | `EnterSectorCameraControllerClass::Unknown_793740` | marker | NOT EXACT: one operand order (offset.Z *= scale.Z: ours loads scale.Z first); functional |
-| `app/client/camctrl_pland.cpp:115` | `PLandCameraControllerClass::Unknown_794A90` | marker | NOT EXACT: register-only: one moved copy and five tail registers; every call, literal and member offset is the client's; functional |
-| `app/client/camctrl_stargate.cpp:103` | `StargateCameraControllerClass::Place_Camera` | marker | NOT EXACT: register-only: registers and one spill slot; every call, literal and member offset is the client's; functional |
-| `app/client/camctrl_takeoff.cpp:210` | `TakeoffCameraControllerClass::Unknown_796920` | marker | NOT EXACT: shape: the retry counter's slot, loop entry and scheduling; every call, literal and member offset is the client's; functional |
+| `app/client/camctrl_pland.cpp:115` | `PLandCameraControllerClass::Unknown_794A90` | marker | NOT EXACT: order-only: one moved copy (rotated.Z reaches tangent1 two rows late, 0x794E8E); every call, literal, register and member offset is the client's; functional |
+| `app/client/camctrl_takeoff.cpp:210` | `TakeoffCameraControllerClass::Unknown_796920` | marker | NOT EXACT: order-only: scheduling in the retry's body (a push and a load a few rows off at 0x796B58, 0x796CBF, 0x796DC4, 0x796E77); every call, literal, register and member offset is the client's; functional |
 | `app/client/camctrl_tractor.cpp:73` | `TractorCameraControllerClass::Update_Phase` | marker | NOT EXACT: the register choice (edx / ebp for 3) and the duplicated !ship test differ; functional |
 | `app/client/camera_manager.cpp:706` | `CameraManagerClass::Unknown_79B6B0` | mention | NOT EXACT (CS1, 2026-11-07). 0x799E40's inlining: 0x79B330 inline for its first 17 requests and 0x799DA0 for 23 sites only with 0x79B330 written without a bit local (with it, the requests 15 and 16 lose theirs to the budget); the 'bit' local form is exact out of line too. 0x7998B0's shifted box needs Set_Translation (Matrix3D(-delta) copies through the FPU). |
 | `app/client/cammod_chase.cpp:145` | `ChaseCameraModuleClass::Unknown_79BFC0` | marker | NOT EXACT: 0.99, the inlining is the client's; left: the client negates dir.Y before it copies the translation (the copy's X in memory, -dir.Y on the x87) |
