@@ -176,5 +176,7 @@ void PLandCameraControllerClass::Unknown_794A90()
 **
 ** The object 0x7946C0-0x79539F: after the state-1 controller's <string> initialiser 0x7946A0, ending with its own at 0x795380. Its own __FILE__
 ** 0xB9E3B8 (e:\build\beta\G\app\Client\camctrl_pland.cpp, FAIL_IFs l.71 / 100 / 119 / 122 / 125, G_ASSERT l.77): the
-** same shape as camctrl_land.cpp with 0x79C8E0's module and request 14. 0x794A90 places the module, moves the ship along a spline.
+** same shape as camctrl_land.cpp with 0x79C8E0's module and request 14. 0x794A90 places the module, moves the ship along a spline;
+** its module's flag and target id go through the file-static inline setters Unknown_Set_Unknown14 /
+** Unknown_Set_Target_ID (stand-ins for inline setters of the module's, no client address; FX4, 2026-12-01).
 */
