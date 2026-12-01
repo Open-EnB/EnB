@@ -10,7 +10,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 5 | the client names it (a string, RTTI, an assert, `__FILE__`, the thunk order) | 1370 | 663 |
 | 4 | unused | 0 | 0 |
 | 3 | two models agree, and the name follows the conventions | 6353 | 0 |
-| 2 | one namer's description of what it is or does | 5552 | 3260 |
+| 2 | one namer's description of what it is or does | 5560 | 3260 |
 | 1 | does not describe: a placeholder, a filler name (untagged declarations score 1 too: declcensus.py) | 18960 | 5379 |
 
 ## For review (score 3 and below)
@@ -8107,9 +8107,9 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown110` | `app/client/ui_attrb_skills.cpp:578` | untagged neutral name |
 | 1 | `Unknown_548D60` | `app/client/ui_attrb_skills.cpp:594` | untagged neutral name |
 | 1 | `Unknown_60` | `app/client/ui_attrb_skills.cpp:609` | untagged neutral name |
+| 1 | `Unknown_54ABE0` | `app/client/ui_attrb_skills.cpp:613` | untagged neutral name |
 | 1 | `Unknown_7C` | `app/client/ui_attrb_skills.cpp:623` | untagged neutral name |
 | 1 | `Unknown_50` | `app/client/ui_attrb_skills.cpp:626` | untagged neutral name |
-| 1 | `Unknown_54ABE0` | `app/client/ui_attrb_skills.cpp:638` | untagged neutral name |
 | 1 | `Unknown_B0` | `app/client/ui_attrb_skills.cpp:648` | untagged neutral name |
 | 1 | `Unknown_CC` | `app/client/ui_attrb_skills.cpp:653` | untagged neutral name |
 | 1 | `Unknown_D0` | `app/client/ui_attrb_skills.cpp:659` | untagged neutral name |
@@ -19514,6 +19514,8 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `Is_Over` | `app/client/dynamic_window_move.h:31` | d24: override of the NAME 5 virtual |
 | 2 | `Or_Flags` | `app/client/dynamic_window_multi_line_text.cpp:84` | what it does (D185 variant: the returned copy keeps the client's second register) |
 | 2 | `dynamic_window_multi_line_text.h` | `app/client/dynamic_window_multi_line_text.h:17` | d24: header name assumed from the client's dynamic_window_multi_line_text.cpp |
+| 2 | `width` | `app/client/dynamic_window_render_object.cpp:256` | builder: the natural width, twice the box extent |
+| 2 | `height` | `app/client/dynamic_window_render_object.cpp:257` | builder: the natural height |
 | 2 | `dynamic_window_render_object.h` | `app/client/dynamic_window_render_object.h:23` | d24: header name assumed from the client's dynamic_window_render_object.cpp |
 | 2 | `dynamic_window_text.h` | `app/client/dynamic_window_text.h:15` | d24: header name assumed from the client's dynamic_window_text.cpp |
 | 2 | `dynamic_window_toggle.h` | `app/client/dynamic_window_toggle.h:16` | d24: header name assumed from the client's dynamic_window_toggle.cpp |
@@ -19691,6 +19693,8 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `Get_Char_Height` | `app/client/font32bit.h:31` | Get_Height scaled to the screen height (not Get_Height: VC6 groups the overload next to it) |
 | 2 | `Get_Line_Height` | `app/client/font32bit.h:32` | Get_Line_Spacing, scaled |
 | 2 | `Peek_Surface` | `app/client/font32bit.h:34` | Westwood's Peek_ style |
+| 2 | `length` | `app/client/fontdatabase.cpp:618` | builder: the name's length, for its buffer |
+| 2 | `text` | `app/client/fontdatabase.cpp:619` | builder: the name's text |
 | 2 | `fontdatabase.h` | `app/client/fontdatabase.h:19` | d24: header name assumed from the client's fontdatabase.cpp |
 | 2 | `FontInitStruct` | `app/client/fontdatabase.h:36` | one INIT-n section of fontsys.ini (a screen resolution's fonts) |
 | 2 | `Save_Fonts` | `app/client/fontdatabase.h:56` | what it does |
@@ -20062,6 +20066,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `OnScreen` | `app/client/gutter_data.h:47` | 0x7B5BF0's on_screen |
 | 2 | `Update_Name_Label` | `app/client/gutter_data.h:51` | what it does |
 | 2 | `Update_Guild_Label` | `app/client/gutter_data.h:52` | what it does |
+| 2 | `scale` | `app/client/gutter_radar.cpp:251` | builder: the icon scale at that distance |
 | 2 | `gutter_radar.h` | `app/client/gutter_radar.h:15` | d24: header name assumed from the client's gutter_radar.cpp |
 | 2 | `client` | `app/client/gutter_radar.h:32` | builder: parameter of GutterRadarClass |
 | 2 | `scene` | `app/client/gutter_radar.h:32` | builder: parameter of GutterRadarClass |
@@ -20707,6 +20712,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `Find_NPC` | `app/client/sbase_info.h:106` | what it does |
 | 2 | `Type` | `app/client/sbase_info.h:108` | the assert's 'room_type' |
 | 2 | `NPCs` | `app/client/sbase_info.h:122` | the assert's 'npc' |
+| 2 | `model` | `app/client/sbaseview.cpp:490` | builder: the model taken out of its scene |
 | 2 | `Activate` | `app/client/sbaseview.h:55` | d24: override of the NAME 5 virtual |
 | 2 | `Process_Input` | `app/client/sbaseview.h:57` | d24: override of the NAME 5 virtual |
 | 2 | `AmbientAvatar` | `app/client/sbaseview.h:91` | builder: 0x633180's FAIL_IF '!Avatar && !AmbientAvatar' |
@@ -21465,6 +21471,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `bit` | `app/client/ui_inv.cpp:338` | builder: the item type's bit |
 | 2 | `item` | `app/client/ui_inv.cpp:548` | builder: the slot's item template |
 | 2 | `item` | `app/client/ui_inv.cpp:577` | builder: the slot's item template |
+| 2 | `result` | `app/client/ui_inv.cpp:580` | builder: the transaction started |
 | 2 | `handled` | `app/client/ui_inv.cpp:746` | what it holds |
 | 2 | `item` | `app/client/ui_inv.cpp:783` | builder: the slot's item template |
 | 2 | `item` | `app/client/ui_inv.cpp:795` | builder: the slot's item template |
@@ -22237,6 +22244,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `emit` | `app/client/unknown_signalbase.h:143` | the typed form Save's call expands to |
 | 2 | `user_click_indicator.h` | `app/client/user_click_indicator.h:15` | d24: header name assumed from the client's user_click_indicator.cpp |
 | 2 | `scene` | `app/client/user_click_indicator.h:33` | builder: parameter of Add_To_Scene |
+| 2 | `for` | `app/client/verbmanager.cpp:64` | builder: the walk over the game id's windows |
 | 2 | `verbmanager.h` | `app/client/verbmanager.h:6` | d24: the header of verbmanager.cpp (the client's __FILE__ 0xBA8268) |
 | 2 | `viewbttn.h` | `app/client/viewbttn.h:18` | d24: header name assumed from the client's viewbttn.cpp |
 | 2 | `View` | `app/client/viewbttn.h:52` | what it holds |
