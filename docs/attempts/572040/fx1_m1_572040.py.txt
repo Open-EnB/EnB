@@ -1,0 +1,33 @@
+import itertools
+
+HYPOTHESIS = ('FX1 m1 (0x572040): the second Remove_Anim_Combo_Data argument is loaded into ecx and pushed before '
+              'this is loaded (0x5721C3), a value bound before the call; ours loads it into eax after. Tonight '
+              '(0x74ABC0, 0x733440): an inline member in place of a plain store / read turns the registers after '
+              'it: IntOptionStruct::Set_Value at the two option stores, the handles\' data passed without the '
+              'locals, and both.')
+FILE = 'app/client/ui_chat_window_split.cpp'
+SYMBOL = ''
+ADDRESS = 0x572040
+S1 = ('\t\toption->Value = SizeHandle.Unknown08;\n', '\t\toption->Set_Value(SizeHandle.Unknown08);\n')
+S2 = ('\t\toption->Value = SplitHandle.Unknown08;\n', '\t\toption->Set_Value(SplitHandle.Unknown08);\n')
+R_OLD = ('\t\tHAnimComboDataClass *size = SizeHandle.AnimData;\n'
+         '\t\tUnknownEC->Remove_Anim_Combo_Data(size);\n'
+         '\t\tHAnimComboDataClass *split = SplitHandle.AnimData;\n'
+         '\t\tUnknownEC->Remove_Anim_Combo_Data(split);\n')
+R = {
+    'd': ('\t\tUnknownEC->Remove_Anim_Combo_Data(SizeHandle.AnimData);\n\n'
+          '\t\tUnknownEC->Remove_Anim_Combo_Data(SplitHandle.AnimData);\n\n'),
+    'd2': ('\t\tHAnimComboDataClass *size = SizeHandle.AnimData;\n'
+           '\t\tUnknownEC->Remove_Anim_Combo_Data(size);\n'
+           '\t\tUnknownEC->Remove_Anim_Combo_Data(SplitHandle.AnimData);\n\n'),
+    't': ('\t\tHAnimComboDataClass *size = SizeHandle.AnimData; HAnimComboDataClass *split = SplitHandle.AnimData;\n'
+          '\t\tUnknownEC->Remove_Anim_Combo_Data(size);\n'
+          '\t\tUnknownEC->Remove_Anim_Combo_Data(split);\n\n'),
+}
+FORMS = {}
+for a, b in itertools.product((0, 1), repeat=2):
+    for r in ('', 'd', 'd2', 't'):
+        if not (a or b or r):
+            continue
+        h = ([S1] if a else []) + ([S2] if b else []) + ([(R_OLD, R[r])] if r else [])
+        FORMS['s%d%d_%s' % (a, b, r or '0')] = h

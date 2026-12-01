@@ -25,7 +25,7 @@ SplitStringClass::~SplitStringClass()
 }
 
 
-// NOT EXACT: register / inline-budget (residue 167, was 201): the client keeps buf in esi and this in ebx (ours the reverse), stores the too-wide branch's first strlen(buf) in a slot (a named length flips out back into a register here), and at the pad site inlines the constructor's _Tidy and calls assign(const char *, n); the block round the add-line code is what gives the client's frame 0x40 and its two string slots; attempts.py show 0x4F9D90
+// NOT EXACT: inline-budget (residue 105, was 201): the head has the client's registers (buf esi, this ebx: skip declared after the cursor test) and frame 0x40 (the block round the add-line code); left: the client zeroes skip between the cursor compare and its jne, stores the too-wide branch's first strlen(buf) in a slot (a named length flips out back into a register here), builds the fill count with lea, keeps last in memory and at the pad site inlines the constructor's _Tidy and calls assign(const char *, n); attempts.py show 0x4F9D90
 bool SplitStringClass::Split(const char *text, float width, int cursor)
 {
 	Lines.clear();
@@ -38,8 +38,8 @@ bool SplitStringClass::Split(const char *text, float width, int cursor)
 		return true;
 	}
 
-	unsigned int size = strlen(text) + 1;
 	float line_width = 0.0f;
+	unsigned int size = strlen(text) + 1;
 	char *buf = new char[size];
 	memset(buf, 0, size);
 	char *out = buf;
@@ -47,11 +47,11 @@ bool SplitStringClass::Split(const char *text, float width, int cursor)
 	const char *cursor_pos = text + cursor;
 
 	while (*in) {
-		int skip = 0;
 		if (in == cursor_pos) {
 			CursorLine = Lines.size();
 			CursorColumn = strlen(buf);
 		}
+		int skip = 0;
 
 		float char_width = Get_Char_Width(*in);
 		if (width > 0.0f && char_width + line_width > width) {

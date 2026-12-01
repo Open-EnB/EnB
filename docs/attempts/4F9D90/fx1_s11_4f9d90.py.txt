@@ -1,0 +1,54 @@
+import importlib.util
+import itertools
+import os
+
+_s = importlib.util.spec_from_file_location('s10', os.path.join(os.path.dirname(os.path.abspath(__file__)), 's10_4f9d90.py'))
+s10 = importlib.util.module_from_spec(_s)
+_s.loader.exec_module(s10)
+
+HYPOTHESIS = ('FX1 s11 (0x4F9D90), on s10\'s heads: the tail. The client keeps last in memory (stored at 0x4FA360, '
+              'incremented in its slot in the pad loop, decremented in the pop loop with last * 16 beside it) and at '
+              'the pad site inlines the constructor\'s _Tidy and calls assign(const char *, n): the pad and pop '
+              'loops as while / for with their own counters (B33\'s forms), the post-decrement test on last as on '
+              'skip, crossed with the heads.')
+FILE = s10.FILE
+SYMBOL = ''
+ADDRESS = 0x4F9D90
+HEADS = [h.split('+') for h in os.environ.get('FX1_HEADS', 'a+f1+o').split(',')]
+PAD = ('\t\twhile (last++ < CursorLine) {\n'
+       '\t\t\tLines.push_back(std::string(""));\n'
+       '\t\t}\n')
+POP = ('\t\twhile (last > CursorLine) {\n'
+       '\t\t\tif (Lines[last].length() != 0) {\n'
+       '\t\t\t\tbreak;\n'
+       '\t\t\t}\n'
+       '\t\t\tLines.pop_back();\n'
+       '\t\t\tlast--;\n'
+       '\t\t}\n')
+PADS = {
+    'w': PAD,
+    'pi': '\t\tfor (int i = last; i++ < CursorLine; ) {\n\t\t\tLines.push_back(std::string(""));\n\t\t}\n',
+    'pf': '\t\tfor (; last < CursorLine; last++) {\n\t\t\tLines.push_back(std::string(""));\n\t\t}\n',
+    'pw': '\t\twhile (last < CursorLine) {\n\t\t\tLines.push_back(std::string("")); last++;\n\t\t}\n',
+    'pn': '\t\twhile (last++ < CursorLine) {\n\t\t\tstd::string empty(""); Lines.push_back(empty);\n\t\t}\n',
+}
+POPS = {
+    'w': POP,
+    'f': '\t\tfor (; last > CursorLine; last--) {\n\t\t\tif (Lines[last].length() != 0) {\n\t\t\t\tbreak;\n\t\t\t}\n\t\t\tLines.pop_back();\n\n\t\t}\n',
+    'j': '\t\tfor (int j = last; j > CursorLine; j--) {\n\t\t\tif (Lines[j].length() != 0) {\n\t\t\t\tbreak;\n\t\t\t}\n\t\t\tLines.pop_back();\n\n\t\t}\n',
+    'e': '\t\twhile (last > CursorLine && Lines[last].length() == 0) {\n\t\t\tLines.pop_back();\n\t\t\tlast--;\n\t\t}\n\n\n\n',
+    'd': '\t\twhile (last > CursorLine) {\n\t\t\tif (Lines[last].length() != 0) {\n\t\t\t\tbreak;\n\t\t\t}\n\t\t\tLines.pop_back();\n\t\t\t--last;\n\t\t}\n',
+}
+
+
+def rep(s, old, new, count=1):
+    assert s.count(old) == count, (old, s.count(old))
+    return s.replace(old, new)
+
+
+FORMS = {}
+for (sk, fill, ln), pad, pop in itertools.product(HEADS, PADS, POPS):
+    s = s10.build(sk, fill, ln)
+    s = rep(s, PAD, PADS[pad])
+    s = rep(s, POP, POPS[pop])
+    FORMS['%s%s%s_%s_%s' % (sk, fill, ln, pad, pop)] = [(s10.s9.OLD, s)]

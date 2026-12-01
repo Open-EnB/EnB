@@ -1,0 +1,75 @@
+import itertools
+import os
+
+HYPOTHESIS = ('FX1 s9 (0x4F9D90), on the committed form (167): the client stores line_width\'s 0 as an immediate after '
+              'the strlen (0x4F9E04) where ours uses the zero in eax, and ranks buf before this (esi / ebx): the '
+              'declaration order and form of the locals at the top (line_width first, after buf, last, assigned '
+              'before the loop; = 0 or 0.0f), the named length, skip declared after the cursor test, char_width at '
+              'function scope. Scored by score5.py.')
+FILE = 'app/shared/split_string.cpp'
+SYMBOL = ''
+ADDRESS = 0x4F9D90
+
+_src = open(os.path.join(r'C:\EnBDevelopment\EnB\.work\wt\FX1', FILE.replace('/', os.sep)), encoding='utf-8', newline='').read()
+_a = _src.index('bool SplitStringClass::Split(const char *text, float width, int cursor)\n{\n')
+_b = _src.index('unsigned int SplitStringClass::Count()')
+OLD = _src[_a:_b]
+
+TOP = ('\tunsigned int size = strlen(text) + 1;\n'
+       '\tfloat line_width = 0.0f;\n'
+       '\tchar *buf = new char[size];\n'
+       '\tmemset(buf, 0, size);\n'
+       '\tchar *out = buf;\n'
+       '\tconst char *in = text;\n'
+       '\tconst char *cursor_pos = text + cursor;\n')
+SIZE = '\tunsigned int size = strlen(text) + 1;\n'
+BUF = '\tchar *buf = new char[size];\n\tmemset(buf, 0, size);\n'
+REST = '\tchar *out = buf;\n\tconst char *in = text;\n\tconst char *cursor_pos = text + cursor;\n'
+
+
+def top(order, z):
+    lw = {'z0': '\tfloat line_width = 0.0f;\n', 'z1': '\tfloat line_width = 0;\n', 'z2': '\tfloat line_width;\n'}[z]
+    if order == 'o0':
+        t = SIZE + lw + BUF + REST
+    elif order == 'o1':
+        t = lw + SIZE + BUF + REST
+    elif order == 'o2':
+        t = SIZE + BUF + lw + REST
+    elif order == 'o3':
+        t = SIZE + BUF + REST + lw
+    elif order == 'o4':
+        t = SIZE + BUF + '\tchar *out = buf;\n' + lw + '\tconst char *in = text;\n\tconst char *cursor_pos = text + cursor;\n'
+    elif order == 'o5':
+        t = SIZE + lw + BUF + '\tconst char *in = text;\n\tconst char *cursor_pos = text + cursor;\n\tchar *out = buf;\n'
+    return t
+
+
+def rep(s, old, new, count=1):
+    assert s.count(old) == count, (old, s.count(old))
+    return s.replace(old, new)
+
+
+def build(order, z, ln, sk, cw):
+    s = OLD
+    s = rep(s, TOP, top(order, z))
+    if z == 'z2':
+        s = rep(s, '\n\twhile (*in) {\n', '\n\tline_width = 0.0f; while (*in) {\n')
+    if ln == 'u':
+        s = rep(s, '\t\t\tif (strlen(buf) == 0) {\n', '\t\t\tunsigned int len = strlen(buf); if (len == 0) {\n')
+    if sk == 'k1':
+        s = rep(s, '\t\tint skip = 0;\n\t\tif (in == cursor_pos) {\n\t\t\tCursorLine = Lines.size();\n\t\t\tCursorColumn = strlen(buf);\n\t\t}\n',
+                '\t\tif (in == cursor_pos) {\n\t\t\tCursorLine = Lines.size();\n\t\t\tCursorColumn = strlen(buf);\n\t\t}\n\t\tint skip = 0;\n')
+    elif sk == 'k2':
+        s = rep(s, '\t\tint skip = 0;\n', '\t\tint skip; skip = 0;\n')
+    if cw == 'c1':
+        s = rep(s, '\t\tfloat char_width = Get_Char_Width(*in);\n', '\t\tchar_width = Get_Char_Width(*in);\n')
+        s = rep(s, '\n\twhile (*in) {\n', '\n\tfloat char_width; while (*in) {\n') if z != 'z2' else rep(s, '\n\tline_width = 0.0f; while (*in) {\n', '\n\tfloat char_width; line_width = 0.0f; while (*in) {\n')
+    return s
+
+
+FORMS = {}
+for order, z, ln, sk, cw in itertools.product(('o0', 'o1', 'o2', 'o3', 'o4', 'o5'), ('z0', 'z1', 'z2'), ('o', 'u'), ('k0', 'k1', 'k2'), ('c0', 'c1')):
+    name = '_'.join((order, z, ln, sk, cw))
+    if name == 'o0_z0_o_k0_c0':
+        continue
+    FORMS[name] = [(OLD, build(order, z, ln, sk, cw))]
