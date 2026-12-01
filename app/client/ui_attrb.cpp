@@ -99,8 +99,8 @@
 
 
 #include "..\common\chartemplate.h"
-
-
+template<class C> inline C *Unknown_If_Set(C *t) { if (t && t->Unknown70) return(t); return(NULL); }	// NAME 2 builder [t 2 builder]: t when it is set (+0x70), else NULL
+template<class C> inline C *Unknown_Find_Set(DeltaContainer *root, const char *name) { AuxDataName n(name); return(Unknown_If_Set<C>(Unknown_Find_Field<C>(root, n))); }	// NAME 2 builder [root 2 builder, name 2 builder]: the set field named name; the check one inline level below the find keeps the null merge unthreaded (0x547C20, 0x547FD0)
 // auxdata.h's find, set (+0x70) or changed since (+0x70 above 1), else NULL
 template<class C> inline C *Unknown_Find_Valid(DeltaContainer *root, const char *name) { AuxDataName n(name); C *t = Unknown_Find_Field<C>(root, n); if (t && t->Unknown70) return(t); return(NULL); }	// NAME 1: neutral (D10), as ui_avatar_cust.cpp's
 template<class C> inline C *Unknown_Find_Changed(DeltaContainer *root, const char *name) { AuxDataName n(name); C *t = Unknown_Find_Field<C>(root, n); if (t && t->Unknown70 > 1) return(t); return(NULL); }	// NAME 1: neutral (D10), as ui_avatar_cust.cpp's
@@ -312,7 +312,7 @@ void AttributesPanelClass::Update_Levels(bool all)
 	}
 }
 
-// NOT EXACT: layout (similarity 0.61: the client keeps the valid branch's null merge, xor eax / test eax, where ours threads it; the logic is the client's; attempts.csv)
+
 // @0x547C20
 void AttributesPanelClass::Update_Credits(bool all)
 {
@@ -320,7 +320,7 @@ void AttributesPanelClass::Update_Credits(bool all)
 	MoneyClass money;
 	DeltaTemplateClass<MoneyClass> *field;
 	if (all) {
-		field = Unknown_Find_Valid<DeltaTemplateClass<MoneyClass> >(aux, "Money");
+		field = Unknown_Find_Set<DeltaTemplateClass<MoneyClass> >(aux, "Money");
 	} else {
 		field = Unknown_Find_Changed<DeltaTemplateClass<MoneyClass> >(aux, "Money");
 		if (!field) return;
@@ -392,14 +392,14 @@ void AttributesPanelClass::Update_Rank(bool all)
 	}
 }
 
-template<class C> static inline C *Unknown_Find_Valid_547FD0(DeltaContainer *r, const char *s) { return(Unknown_Find_Valid<C>(r, s)); }	// NAME 1: neutral (D10): extra inline layer keeps 0x547FD0's valid null merge unthreaded
+
 // @0x547FD0
 void AttributesPanelClass::Update_XP_Debt(bool all)
 {
 	DeltaContainer *aux = (DeltaContainer *)Client->As_Space_Client()->AuxData;
 	DeltaTemplateClass<int> *debt;
 	if (all) {
-		debt = Unknown_Find_Valid_547FD0<DeltaTemplateClass<int> >(aux, "XPDebt");
+		debt = Unknown_Find_Set<DeltaTemplateClass<int> >(aux, "XPDebt");
 	} else {
 		debt = Unknown_Find_Changed<DeltaTemplateClass<int> >(aux, "XPDebt");
 		if (!debt) return;
@@ -428,8 +428,8 @@ void AttributesPanelClass::Update_XP_Debt(bool all)
 **	them. The forms that matter: the root by reference for 0x547E40 (it reads the avatar's +0x88 again after each
 **	AuxDataName), plain roots elsewhere; 0x547570 reads the id through ClientClass::Get_Avatar_ID(); 0x5477C0 takes the
 **	experience display's +0x04 into a local before the compare (the inline getter costs the third find's inlining);
-**	auto_inline(off) around 0x547E40 / 0x547FD0 keeps them out of 0x5472F0 / 0x5473F0 as the client has them. NOT EXACT
-**	0x547C20 (layout) and 0x547FD0 (inline budget): attempts.csv. PS (run 2026-11-18): the object ends at 0x54825F (CRT
+**	auto_inline(off) around 0x547E40 / 0x547FD0 keeps them out of 0x5472F0 / 0x5473F0 as the client has them. 0x547C20
+**	and 0x547FD0 find their valid field through Unknown_Find_Set (NX3, 2026-11-30). PS (run 2026-11-18): the object ends at 0x54825F (CRT
 **	entries 223-225: permstr.h's static, <string>'s initialiser 0x548190, the numbering 0x548210); permstr.h's static
 **	0x548260 opens the next object, so the skill panel below now lives in ui_attrb_skill_panel.cpp. Then the skill panel at ui_attrb_skills.cpp's
 **	+0xFC (SkillPanelClass): the constructor 0x5482B0, the deleting destructor 0x548410, the destructor 0x548440, slots
