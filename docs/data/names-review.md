@@ -10,7 +10,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 5 | the client names it (a string, RTTI, an assert, `__FILE__`, the thunk order) | 1370 | 663 |
 | 4 | unused | 0 | 0 |
 | 3 | two models agree, and the name follows the conventions | 6353 | 0 |
-| 2 | one namer's description of what it is or does | 5536 | 3260 |
+| 2 | one namer's description of what it is or does | 5552 | 3260 |
 | 1 | does not describe: a placeholder, a filler name (untagged declarations score 1 too: declcensus.py) | 18960 | 5379 |
 
 ## For review (score 3 and below)
@@ -3901,8 +3901,8 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown_BE5F34` | `app/client/gd_text_editor.cpp:524` | untagged neutral name |
 | 1 | `Unknown_42EE00` | `app/client/gd_text_editor.cpp:528` | untagged neutral name |
 | 1 | `Unknown_6732A0` | `app/client/gd_text_editor.cpp:554` | untagged neutral name |
-| 1 | `Get_Unknown34` | `app/client/gd_text_editor.cpp:629` | untagged neutral name |
-| 1 | `Unknown_5898F0` | `app/client/gd_text_editor.cpp:629` | untagged neutral name |
+| 1 | `Get_Unknown34` | `app/client/gd_text_editor.cpp:626` | untagged neutral name |
+| 1 | `Unknown_5898F0` | `app/client/gd_text_editor.cpp:626` | untagged neutral name |
 | 1 | `iface` | `app/client/gd_text_editor.h:32` | what the windows pass |
 | 1 | `model` | `app/client/gd_text_editor.h:32` | what the windows pass |
 | 1 | `font` | `app/client/gd_text_editor.h:32` | what the windows pass |
@@ -20004,6 +20004,11 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `GadgetStarmapClass` | `app/client/gd_starmap.h:24` | class-from-file (D24) for app\client\gd_starmap.cpp, as gd_pip_scene.cpp's GadgetPipSceneClass |
 | 2 | `StarmapPIP` | `app/client/gd_starmap.h:35` | builder: the asserts' |
 | 2 | `move` | `app/client/gd_text_editor.cpp:444` | builder: the cursor move |
+| 2 | `Offset_From_First_Line` | `app/client/gd_text_editor.cpp:567` | builder: what it returns |
+| 2 | `editor` | `app/client/gd_text_editor.cpp:567` | builder: parameter of Offset_From_First_Line |
+| 2 | `px` | `app/client/gd_text_editor.cpp:567` | builder: parameter of Offset_From_First_Line |
+| 2 | `view` | `app/client/gd_text_editor.cpp:625` | builder: what it holds |
+| 2 | `view` | `app/client/gd_text_editor.cpp:630` | builder: what it holds |
 | 2 | `slider` | `app/client/gd_text_editor.h:32` | builder: the FAIL_IF's |
 | 2 | `Set_Render_Obj` | `app/client/gd_text_editor.h:40` | the base's |
 | 2 | `Set_Text` | `app/client/gd_text_editor.h:43` | what it does |
@@ -23768,6 +23773,17 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `g_assert.h` | `app/shared/g_assert.h:30` | chosen file name (D198): the object has no __FILE__ |
 | 2 | `gclass.h` | `app/shared/gclass.h:21` | d24: header name assumed from the client's gclass.cpp |
 | 2 | `graphics_settings.h` | `app/shared/graphics_settings.h:18` | builder: the client's header path |
+| 2 | `Corner_Height` | `app/shared/heightfield.cpp:202` | builder: what it returns |
+| 2 | `map` | `app/shared/heightfield.cpp:202` | builder: parameter of Corner_Height |
+| 2 | `i` | `app/shared/heightfield.cpp:202` | builder: parameter of Corner_Height |
+| 2 | `j` | `app/shared/heightfield.cpp:202` | builder: parameter of Corner_Height |
+| 2 | `One_Minus` | `app/shared/heightfield.cpp:203` | builder: what it returns (case 2's cell fractions) |
+| 2 | `fraction` | `app/shared/heightfield.cpp:203` | builder: parameter of One_Minus |
+| 2 | `fx` | `app/shared/heightfield.cpp:206` | builder: the grid x |
+| 2 | `fy` | `app/shared/heightfield.cpp:207` | builder: the grid y |
+| 2 | `h10` | `app/shared/heightfield.cpp:214` | builder: the height at (i + 1, j) |
+| 2 | `h00` | `app/shared/heightfield.cpp:215` | builder: the height at (i, j) |
+| 2 | `h11` | `app/shared/heightfield.cpp:216` | builder: the height at (i + 1, j + 1) |
 | 2 | `heightfield.h` | `app/shared/heightfield.h:27` | describes the class; no assert or __FILE__ names the file |
 | 2 | `Load` | `app/shared/heightfield.h:47` | methods after what they do (the client's 0x4634F0, 0x4637C0, 0x463BF0, 0x463C80-0x463E70, 0x464600) |
 | 2 | `Cast_Ray` | `app/shared/heightfield.h:60` | after LandClass's Cast_Ray / Cast_AABox / Cast_OBBox (0x46C680-0x46C6E0), which forward to them (0x4647C0, 0x465030, 0x4654E0; not rebuilt) |
