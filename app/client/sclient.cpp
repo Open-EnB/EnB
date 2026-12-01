@@ -5541,7 +5541,7 @@ void SpaceClientClass::Unknown_755600()
 
 SpaceClientClass *Unknown_BE5F20;	// NAME 1: neutral (D10)
 
-// NOT EXACT: shape (explain.py: 637 instructions, the client 640, residue 48): the client inlines ~reason at /self tag on's return (0x74B077) and jumps /deco into the logoff tail (0x74AD7D), ours shares the out-of-line _Tidy tail there; the returns in each /deco and /self tag branch, the camp packet as a temporary, an options local, a ?: dialog read: no better
+
 // 0x74ABC0 (slot +0x34: the chat line's '/' commands; true when the line was a command)
 bool SpaceClientClass::Handle_Command(const char *text)
 {
@@ -5610,15 +5610,15 @@ bool SpaceClientClass::Handle_Command(const char *text)
 		return(true);
 	}
 	if (stricmp(text, "/beacon") == 0) {
-		Connection->Send_Packet(&IncapacitanceDistressBeaconPacket(AvatarID, true));
+		IncapacitanceDistressBeaconPacket packet(Get_Avatar_ID(), true); Connection->Send_Packet(&packet);
 		return(true);
 	}
 	if (stricmp(text, "/beacon off") == 0) {
-		int id = AvatarID; Connection->Send_Packet(&IncapacitanceDistressBeaconPacket(id, false));
+		IncapacitanceDistressBeaconPacket packet(Get_Avatar_ID(), false); Connection->Send_Packet(&packet);
 		return(true);
 	}
 	if (stricmp(text, "/rescue") == 0) {
-		Connection->Send_Packet(&Packet_008FClass(AvatarID));
+		Packet_008FClass packet(Get_Avatar_ID()); Connection->Send_Packet(&packet);
 		return(true);
 	}
 	if (stricmp(text, "/starbase reset") == 0 && CurrentView && CurrentView == StarbaseView) {
@@ -5642,7 +5642,7 @@ bool SpaceClientClass::Handle_Command(const char *text)
 	if (stricmp(text, "/self tag on") == 0) {
 		BoolOptionStruct *option = OptionManagerClass::Instance->Find_Bool("Show_Self_Name");
 		if (option) {
-			option->Value = true;
+			option->Set_Value(true);
 			Unknown_74D990(0x17, "Your own avatar name tag will now be displayed.", 0);
 		}
 		return(true);
@@ -5650,7 +5650,7 @@ bool SpaceClientClass::Handle_Command(const char *text)
 	if (stricmp(text, "/self tag off") == 0) {
 		BoolOptionStruct *option = OptionManagerClass::Instance->Find_Bool("Show_Self_Name");
 		if (option) {
-			option->Value = false;
+			option->Set_Value(false);
 			Unknown_74D990(0x17, "Your own avatar name tag will now be hidden.", 0);
 		}
 		return(true);
@@ -5659,11 +5659,11 @@ bool SpaceClientClass::Handle_Command(const char *text)
 	if (Unknown_749020(text)) return(true);
 	if (Unknown_749590(text)) return(true); if (Unknown_749A70(text)) return(true); if (Unknown_749ED0(text)) return(true);
 	if (text[0] == '/' && text[1] == 'g' && text[2] == ' ') {
-		int id = AvatarID; Connection->Send_Packet(&ClientChatPacketClass(id, (char *)text + 3, 1, NULL));
+		Connection->Send_Packet(&ClientChatPacketClass(Get_Avatar_ID(), (char *)text + 3, 1, NULL));
 		return(true);
 	}
 	if (strnicmp(text, "/gu ", 4) == 0) {
-		Connection->Send_Packet(&ClientChatPacketClass(AvatarID, (char *)text + 4, 2, NULL));
+		Connection->Send_Packet(&ClientChatPacketClass(Get_Avatar_ID(), (char *)text + 4, 2, NULL));
 		return(true);
 	}
 	ClientObjectClass *ship;

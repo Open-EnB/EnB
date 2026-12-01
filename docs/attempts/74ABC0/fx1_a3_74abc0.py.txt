@@ -1,0 +1,26 @@
+import importlib.util, os
+_s = importlib.util.spec_from_file_location('a2', os.path.join(os.path.dirname(os.path.abspath(__file__)), 'a2_74abc0.py'))
+a2 = importlib.util.module_from_spec(_s); _s.loader.exec_module(a2)
+
+HYPOTHESIS = ('FX1 batch a3 (0x74ABC0), on GGG (named packets, Get_Avatar_ID(): 29): the ~reason boundary (client: '
+              '/starbase reset and /deco call _Tidy, /self tag on is the first inline site, and /self tag off joins '
+              "it at push 0x17 as the fall-through predecessor of the inline tail) needs inline mass in the /self tag "
+              'blocks and after them: the tag blocks plain / Set_Value / one of three inline helpers, crossed with '
+              "/g and /gu's id through Get_Avatar_ID() as a temporary or a named packet.")
+FILE = a2.FILE
+SYMBOL = ''
+ADDRESS = 0x74ABC0
+GGG = a2.pk('G', 'G', 'G')
+G0 = '\t\tint id = AvatarID; Connection->Send_Packet(&ClientChatPacketClass(id, (char *)text + 3, 1, NULL));\n'
+U0 = '\t\tConnection->Send_Packet(&ClientChatPacketClass(AvatarID, (char *)text + 4, 2, NULL));\n'
+GT = '\t\tConnection->Send_Packet(&ClientChatPacketClass(Get_Avatar_ID(), (char *)text + 3, 1, NULL));\n'
+UT = '\t\tConnection->Send_Packet(&ClientChatPacketClass(Get_Avatar_ID(), (char *)text + 4, 2, NULL));\n'
+GN = '\t\tClientChatPacketClass packet(Get_Avatar_ID(), (char *)text + 3, 1, NULL); Connection->Send_Packet(&packet);\n'
+UN = '\t\tClientChatPacketClass packet(Get_Avatar_ID(), (char *)text + 4, 2, NULL); Connection->Send_Packet(&packet);\n'
+TAGS = {'p': [], 'sv': a2.SETV, 'h1': a2.H1, 'h2': a2.H2, 'h3': a2.H3}
+CHAT = {'cc': [], 'Tc': [(G0, GT)], 'cT': [(U0, UT)], 'TT': [(G0, GT), (U0, UT)],
+        'NN': [(G0, GN), (U0, UN)], 'Nc': [(G0, GN)], 'cN': [(U0, UN)]}
+FORMS = {}
+for t, th in TAGS.items():
+    for c, ch in CHAT.items():
+        FORMS[t + '_' + c] = GGG + th + ch

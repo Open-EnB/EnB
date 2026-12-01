@@ -1,0 +1,119 @@
+HYPOTHESIS = ('FX1 batch a2 (0x74ABC0), on a1\'s named packets (48 -> 36): (1) the id operand per send site '
+              '(member, Get_Avatar_ID(), an int local) for the lea / vtable registers of /beacon (ecx, eax) and '
+              "/rescue's push order; (2) /self tag: the client stores Value between push 0 and the message push and "
+              "joins the two commands at push 0x17 (as /fps's if / else does): one inline helper taking the value "
+              'and the message, an early return, a message local.')
+FILE = 'app/client/sclient.cpp'
+SYMBOL = ''
+ADDRESS = 0x74ABC0
+
+B1 = '\t\tConnection->Send_Packet(&IncapacitanceDistressBeaconPacket(AvatarID, true));\n'
+B2 = '\t\tint id = AvatarID; Connection->Send_Packet(&IncapacitanceDistressBeaconPacket(id, false));\n'
+B3 = '\t\tConnection->Send_Packet(&Packet_008FClass(AvatarID));\n'
+
+
+def n1(k):
+    return {'A': '\t\tIncapacitanceDistressBeaconPacket packet(AvatarID, true); Connection->Send_Packet(&packet);\n',
+            'G': '\t\tIncapacitanceDistressBeaconPacket packet(Get_Avatar_ID(), true); Connection->Send_Packet(&packet);\n',
+            'I': '\t\tint id = AvatarID; IncapacitanceDistressBeaconPacket packet(id, true); Connection->Send_Packet(&packet);\n'}[k]
+
+
+def n2(k):
+    return {'A': '\t\tIncapacitanceDistressBeaconPacket packet(AvatarID, false); Connection->Send_Packet(&packet);\n',
+            'G': '\t\tIncapacitanceDistressBeaconPacket packet(Get_Avatar_ID(), false); Connection->Send_Packet(&packet);\n',
+            'I': '\t\tint id = AvatarID; IncapacitanceDistressBeaconPacket packet(id, false); Connection->Send_Packet(&packet);\n'}[k]
+
+
+def n3(k):
+    return {'A': '\t\tPacket_008FClass packet(AvatarID); Connection->Send_Packet(&packet);\n',
+            'G': '\t\tPacket_008FClass packet(Get_Avatar_ID()); Connection->Send_Packet(&packet);\n',
+            'I': '\t\tint id = AvatarID; Packet_008FClass packet(id); Connection->Send_Packet(&packet);\n'}[k]
+
+
+def pk(a, b, c):
+    return [(B1, n1(a)), (B2, n2(b)), (B3, n3(c))]
+
+
+PKI = pk('A', 'I', 'A')
+
+TAGON = ('\t\tBoolOptionStruct *option = OptionManagerClass::Instance->Find_Bool("Show_Self_Name");\n'
+         '\t\tif (option) {\n'
+         '\t\t\toption->Value = true;\n'
+         '\t\t\tUnknown_74D990(0x17, "Your own avatar name tag will now be displayed.", 0);\n'
+         '\t\t}\n'
+         '\t\treturn(true);\n')
+TAGOFF = ('\t\tBoolOptionStruct *option = OptionManagerClass::Instance->Find_Bool("Show_Self_Name");\n'
+          '\t\tif (option) {\n'
+          '\t\t\toption->Value = false;\n'
+          '\t\t\tUnknown_74D990(0x17, "Your own avatar name tag will now be hidden.", 0);\n'
+          '\t\t}\n'
+          '\t\treturn(true);\n')
+PADLINE = '\n\n\n\n\n\n\n\nSpaceClientClass *Unknown_BE5F20;'
+HELP1 = ('static inline void Unknown_Self_Tag(SpaceClientClass *client, bool on, char *message)\n{\n'
+         '\tBoolOptionStruct *option = OptionManagerClass::Instance->Find_Bool("Show_Self_Name");\n'
+         '\tif (option) {\n\t\toption->Value = on;\n\t\tclient->Unknown_74D990(0x17, message, 0);\n\t}\n}\n'
+         'SpaceClientClass *Unknown_BE5F20;')
+HELP2 = ('static inline bool Unknown_Set_Bool(const char *name, bool value)\n{\n'
+         '\tBoolOptionStruct *option = OptionManagerClass::Instance->Find_Bool(name);\n'
+         '\tif (option) {\n\t\toption->Value = value;\n\t\treturn(true);\n\t}\n\treturn(false);\n'
+         '}\nSpaceClientClass *Unknown_BE5F20;'.replace('\n}\nSpace', '\n}\nSpace'))
+HELP3 = ('static inline BoolOptionStruct *Unknown_Set_Bool(const char *name, bool value)\n{\n'
+         '\tBoolOptionStruct *option = OptionManagerClass::Instance->Find_Bool(name);\n'
+         '\tif (option) {\n\t\toption->Value = value;\n\t}\n\treturn(option);\n}\n'
+         'SpaceClientClass *Unknown_BE5F20;')
+
+
+def tag(on, off):
+    return [(TAGON, on), (TAGOFF, off)]
+
+
+H1 = [(PADLINE, HELP1)] + tag(
+    '\t\tUnknown_Self_Tag(this, true, "Your own avatar name tag will now be displayed.");\n\n\n\n\n\t\treturn(true);\n',
+    '\t\tUnknown_Self_Tag(this, false, "Your own avatar name tag will now be hidden.");\n\n\n\n\n\t\treturn(true);\n')
+H2 = [(PADLINE, HELP2)] + tag(
+    '\t\tif (Unknown_Set_Bool("Show_Self_Name", true)) {\n'
+    '\t\t\tUnknown_74D990(0x17, "Your own avatar name tag will now be displayed.", 0);\n\t\t}\n\n\n\t\treturn(true);\n',
+    '\t\tif (Unknown_Set_Bool("Show_Self_Name", false)) {\n'
+    '\t\t\tUnknown_74D990(0x17, "Your own avatar name tag will now be hidden.", 0);\n\t\t}\n\n\n\t\treturn(true);\n')
+H3 = [(PADLINE, HELP3)] + tag(
+    '\t\tif (Unknown_Set_Bool("Show_Self_Name", true)) {\n'
+    '\t\t\tUnknown_74D990(0x17, "Your own avatar name tag will now be displayed.", 0);\n\t\t}\n\n\n\t\treturn(true);\n',
+    '\t\tif (Unknown_Set_Bool("Show_Self_Name", false)) {\n'
+    '\t\t\tUnknown_74D990(0x17, "Your own avatar name tag will now be hidden.", 0);\n\t\t}\n\n\n\t\treturn(true);\n')
+EARLY = tag(
+    '\t\tBoolOptionStruct *option = OptionManagerClass::Instance->Find_Bool("Show_Self_Name");\n'
+    '\t\tif (!option) return(true);\n'
+    '\t\toption->Value = true;\n'
+    '\t\tUnknown_74D990(0x17, "Your own avatar name tag will now be displayed.", 0);\n'
+    '\n'
+    '\t\treturn(true);\n',
+    '\t\tBoolOptionStruct *option = OptionManagerClass::Instance->Find_Bool("Show_Self_Name");\n'
+    '\t\tif (!option) return(true);\n'
+    '\t\toption->Value = false;\n'
+    '\t\tUnknown_74D990(0x17, "Your own avatar name tag will now be hidden.", 0);\n'
+    '\n'
+    '\t\treturn(true);\n')
+MSG = tag(
+    '\t\tBoolOptionStruct *option = OptionManagerClass::Instance->Find_Bool("Show_Self_Name");\n'
+    '\t\tif (option) {\n'
+    '\t\t\toption->Value = true; char *message = "Your own avatar name tag will now be displayed.";\n'
+    '\t\t\tUnknown_74D990(0x17, message, 0);\n'
+    '\t\t}\n'
+    '\t\treturn(true);\n',
+    '\t\tBoolOptionStruct *option = OptionManagerClass::Instance->Find_Bool("Show_Self_Name");\n'
+    '\t\tif (option) {\n'
+    '\t\t\toption->Value = false; char *message = "Your own avatar name tag will now be hidden.";\n'
+    '\t\t\tUnknown_74D990(0x17, message, 0);\n'
+    '\t\t}\n'
+    '\t\treturn(true);\n')
+SETV = tag(TAGON.replace('option->Value = true;', 'option->Set_Value(true);'),
+           TAGOFF.replace('option->Value = false;', 'option->Set_Value(false);'))
+
+FORMS = {
+    'GIA': pk('G', 'I', 'A'), 'IIA': pk('I', 'I', 'A'),
+    'AIG': pk('A', 'I', 'G'), 'AII': pk('A', 'I', 'I'),
+    'GIG': pk('G', 'I', 'G'), 'GII': pk('G', 'I', 'I'), 'IIG': pk('I', 'I', 'G'), 'III': pk('I', 'I', 'I'),
+    'AGA': pk('A', 'G', 'A'), 'GGG': pk('G', 'G', 'G'),
+    'h1': PKI + H1, 'h2': PKI + H2, 'h3': PKI + H3, 'early': PKI + EARLY, 'msg': PKI + MSG,
+    'setv': PKI + SETV,
+}
