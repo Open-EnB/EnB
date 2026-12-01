@@ -40,7 +40,7 @@ void RenderStateLinkClass::Unknown_08(RsTrackClass *owner, int link_id)
 	}
 }
 
-RenderObjClass *RenderStateLinkClass::Peek_Render_Object()
+RenderObjClass *RenderStateLinkClass::Peek_Render_Object() const
 {
 	if (Link != NULL) {
 		return(Link->Peek_Render_Object());

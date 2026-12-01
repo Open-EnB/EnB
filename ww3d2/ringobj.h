@@ -340,7 +340,7 @@ public:
 	virtual const char *			Get_Name(void) const;
 	virtual int						Get_Class_ID(void) const;
 	virtual RenderObjClass *	Create(void);
-	virtual void							DeleteSelf()										{ delete this; }
+
 
 	bool								Load (ChunkLoadClass &cload);
 	bool								Save (ChunkSaveClass &csave);
@@ -368,3 +368,7 @@ extern RingLoaderClass			_RingLoader;
 // EOF - ringobj,h
 
 
+
+// Earth & Beyond client (reconstruction): changes to Zero Hour's ringobj.h (frozen 2026-11-07 from importer.py)
+// EnB: class RingPrototypeClass (line 343 at the freeze): no DeleteSelf (Zero Hour's addition; Renegade's has none):
+//       the client's vtable 0xB10900 has 4 slots (deleting destructor 0x912970, Get_Name 0x912F30, Get_Class_ID 0x912F40, Create 0x913180); the next slot, 0x9134E0 at 0xB10910, is RingLoaderClass's Chunk_Type (mov eax, 0x742)
