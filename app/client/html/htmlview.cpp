@@ -1586,7 +1586,7 @@ void HTMLViewer::Draw_Line(int x1, int y1, int x2, int y2, int clipx, int clipy,
 	}
 }
 
-#pragma auto_inline(off)
+
 static unsigned int Alpha32;  // NAME 3 agree qwen+sonnet: 0xC41550, the 32-bit blend's alpha & 0xFF (written, then read back by the products)
 static unsigned int InvAlpha32;  // NAME 3 agree qwen+sonnet: 0xC41554, 0xFF - Alpha32 (assigned first)
 
@@ -1679,7 +1679,7 @@ void HTMLViewer::Draw_Line_32(int x1, int y1, int x2, int y2, int clipx, int cli
 
 	Surf->Unlock();
 }
-#pragma auto_inline(on)
+
 
 #pragma auto_inline(off)
 void HTMLViewer::Draw_Line_24(int, int, int, int, int, int, int, int, int, int)
@@ -1687,7 +1687,7 @@ void HTMLViewer::Draw_Line_24(int, int, int, int, int, int, int, int, int, int)
 }
 #pragma auto_inline(on)
 
-#pragma auto_inline(off)
+
 static unsigned int Alpha16;  // NAME 3 agree qwen+sonnet: 0xC4153C, the 16-bit (555) blend's alpha & 0xFF
 static unsigned int InvAlpha16;  // NAME 3 agree qwen+sonnet: 0xC4154C, 0xFF - Alpha16 (assigned first)
 
@@ -1780,7 +1780,7 @@ void HTMLViewer::Draw_Line_16(int x1, int y1, int x2, int y2, int clipx, int cli
 
 	Surf->Unlock();
 }
-#pragma auto_inline(on)
+
 
 
 // A tag attribute's value from offset on: quoted ("...") or up to the next delimiter; the offset after it, or -1.

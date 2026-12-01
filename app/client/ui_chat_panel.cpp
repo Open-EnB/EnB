@@ -2260,14 +2260,14 @@ void ChatPanelInterface::Send_Chat_Requests()
 			if (channel->Name && atoi(channel->Number) == 5 && options->Get_Bool(channel->OptionName)) {
 				ClientChatRequestPacketClass packet(6, ((ClientClass *)Client)->Get_Unknown1138());
 				packet.Unknown24 = std::string(channel->Name);
-				packet.Unknown34 = std::string(" "); ChannelList.size(); ChannelList.size();
+				packet.Unknown34 = std::string(" ");
 				((ClientClass *)Client)->Send_Packet(&packet);
 			}
 		}
 		if (options->Get_Bool("RestrictedStatus")) {
-			int id = ((ClientClass *)Client)->PlayerID; ((ClientClass *)Client)->Send_Packet(&ClientChatRequestPacketClass(0x1C, id));
+			int id = ((ClientClass *)Client)->Get_Unknown1138(); ((ClientClass *)Client)->Send_Packet(&ClientChatRequestPacketClass(0x1C, id));	// NAME 2 builder: the player id the request carries
 		} else {
-			int id = ((ClientClass *)Client)->PlayerID; ((ClientClass *)Client)->Send_Packet(&ClientChatRequestPacketClass(0x1D, id));
+			int id = ((ClientClass *)Client)->Get_Unknown1138(); ((ClientClass *)Client)->Send_Packet(&ClientChatRequestPacketClass(0x1D, id));	// NAME 2 builder: the player id the request carries
 		}
 	}
 }

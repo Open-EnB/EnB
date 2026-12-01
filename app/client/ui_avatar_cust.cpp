@@ -261,7 +261,7 @@ static const char *UIAvatarCustRaces[3] = { "T", "J", "P" };	// 0xB7A46C: the mo
 
 
 
-template<class C> inline C *Unknown_Find_Valid(DeltaContainer *root, const char *name) { AuxDataName n(name); C *t = Unknown_Find_Field<C>(root, n); if (t && t->Unknown70) return(t); return(NULL); }	// NAME 1: neutral (D10)
+// (the set-field find: auxdata.h's Unknown_Find_Set_Field through an AuxDataName temporary; BD3, was this file's char * copy Unknown_Find_Valid)
 template<class C> inline C *Unknown_Find_Changed(DeltaContainer *root, const char *name) { AuxDataName n(name); C *t = Unknown_Find_Field<C>(root, n); if (t && t->Unknown70 > 1) return(t); return(NULL); }	// NAME 1: neutral (D10)
 
 
@@ -2238,7 +2238,7 @@ void StarbaseAvatarCreationInterface::Unknown_551520(bool any)
 	DeltaContainer *aux = (DeltaContainer *)Client->As_Space_Client()->AuxData;
 	DeltaTemplateClass<MoneyClass> *money;
 	if (any) {
-		money = Unknown_Find_Valid<DeltaTemplateClass<MoneyClass> >(aux, "Money");
+		money = Unknown_Find_Set_Field<DeltaTemplateClass<MoneyClass> >(aux, "Money");
 	} else {
 		money = Unknown_Find_Changed<DeltaTemplateClass<MoneyClass> >(aux, "Money");
 	}
