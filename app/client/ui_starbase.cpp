@@ -189,7 +189,7 @@ StarbaseInterface::StarbaseInterface(UIViewClass *view, LayerClass *layer, int i
 	}
 }
 
-#pragma auto_inline(off)
+
 
 // @0x00633B50
 StarbaseInterface::~StarbaseInterface()
@@ -247,7 +247,7 @@ StarbaseInterface::~StarbaseInterface()
 	}
 	Unknown1A0.clear();
 }
-#pragma auto_inline(on)
+
 // 0x633010
 bool UIStarbaseUnknownCCClass::Unknown_633010()
 {
