@@ -109,6 +109,7 @@ TEXT_VA, TEXT_SIZE = 0x401000, 0x6E58DD      # fallback; read from docs/binary.m
 THUNK_END = 0x419650
 PAD2 = (0xA420AC, 0xAA1C00)           # incremental-link padding (library-matching.md section 3.7)
 EH = (0xAA1C00, 0xAE2830)             # compiler-generated exception-handling stubs
+VACATED = (0x444390, 0x444F60)        # WinMain's vacated full-link slot in main.obj: int3 (binary.md section 5, main.cpp's IM8 note)
 EH_END_FILL = 0xAE2830               # .text's last 16,557 bytes after the EH stubs: all int3 (0xCC) to the section's end
 FIRST_COMMIT_DAY = '2026-10-22'
 RULE_CHANGE = '2026-10-25'            # D80
@@ -214,6 +215,7 @@ def hexint(s):
 
 class Tables:
     """Today's view of client.exe: where every known function starts and how long it is."""
+    d27, start_set, linker_extra = frozenset(), frozenset(), ()      # set by __init__ (defaults for tests' bare tables)
 
     def __init__(self, src):
         b = src.read('docs/binary.md')
@@ -257,18 +259,22 @@ class Tables:
             for v in lib.get('files', {}).values():
                 for a in v.get('in_tree', []) + v.get('ambiguous', []):
                     starts.add(hexint(a))
+        self.fill, self.d27, self.linker_extra = read_fill_table(src)
+        starts |= self.d27                     # D27's verified starts: every function's true extent
         self.starts = sorted(a for a in starts if self.text_va <= a < self.text_end)
+        self.start_set = set(self.starts)
         first_app = min((a for a in self.app_funcs), default=0x429630)
         self.padding1 = (THUNK_END, first_app)
         self.thunks = (self.text_va, THUNK_END)
         self.estimated_sizes = 0
-        self.fill = read_fill_table(src)
         self.fill_keys = sorted(self.fill)
 
     def size(self, addr, length=None):
         i = bisect.bisect_right(self.starts, addr)
         nxt = self.starts[i] if i < len(self.starts) else self.text_end
         gap = nxt - addr
+        if nxt in self.d27 and gap <= 0x10000:     # the next function per client.exe's verified starts
+            return max(1, gap)
         n = length or self.lengths.get(addr)
         if n:
             return max(1, min(gap, ((addr + n + 15) & ~15) - addr))
@@ -412,7 +418,7 @@ def locate_notexact(tab, sets):
         m = NE_NAME_ADDR.search(func)
         if m:
             cand.append(int(m.group(1), 16))
-        own = next((a for a in cand if a is not None and a in tab.app_funcs and a not in sets.proven), None)
+        own = next((a for a in cand if a is not None and (a in tab.app_funcs or a in tab.start_set) and a not in sets.proven), None)
         if own is not None:
             found.add(own)
             continue
@@ -494,14 +500,20 @@ def read_fill_table(src):
     """{start: (run, zero_back, reloc_back)} from FILL_TABLE: for each D27 verified start on a 16-byte
     boundary, the length of the 0xCC / 0x90 / 0x00 run just before it, and how far back from the start the
     nearest 0x00 byte and the nearest relocation target in that run lie (0: none)."""
-    out = {}
+    out, starts, linker = {}, set(), []
     b = src.read(FILL_TABLE)
     for line in (b or b'').decode('ascii', 'replace').splitlines():
         if not line or line.startswith('#'):
             continue
         f = line.split('\t')
-        out[int(f[0], 16)] = (int(f[1]), int(f[2]), int(f[3]))
-    return out
+        if f[0] == 'L':                       # an import-thunk span (jmp [IAT] stubs): linker output
+            linker.append((int(f[1], 16), int(f[2], 16)))
+            continue
+        a = int(f[0], 16)
+        starts.add(a)
+        if int(f[1]):
+            out[a] = (int(f[1]), int(f[2]), int(f[3]))
+    return out, starts, linker
 
 
 def build_fill_table(path):
@@ -529,20 +541,34 @@ def build_fill_table(path):
                     if va <= t < end:
                         targets.add(t)
         o += size
-    lines = ['# progress.py --fill-table: verified start (hex), fill run before it (bytes), distance back to the '
-             'nearest 0x00 and to the nearest relocation target inside the run (0: none)']
+    lines = ['# progress.py --fill-table: every D27 verified start (hex), fill run before it (bytes, 0 when none or unaligned), '
+             'distance back to the nearest 0x00 and to the nearest relocation target inside the run (0: none); '
+             'L lines: import-thunk spans (start, end)']
     for s in starts:
-        if s % 16 or not va < s < end:
+        if not va < s < end:
             continue
         n = zb = rb = 0
-        while s - n - 1 >= va and body[s - n - 1 - va] in FILL_BYTES:
+        while not s % 16 and s - n - 1 >= va and body[s - n - 1 - va] in FILL_BYTES:
             n += 1
             if not zb and body[s - n - va] == 0:
                 zb = n
             if not rb and s - n in targets:
                 rb = n
-        if n:
-            lines.append('%X\t%d\t%d\t%d' % (s, n, zb, rb))
+        lines.append('%X\t%d\t%d\t%d' % (s, n, zb, rb))
+    # import thunks: runs of `jmp dword ptr [IAT]` (FF 25 + an absolute address in the import table), 6 bytes each
+    iat = img.data_directory(12) if hasattr(img, 'data_directory') else None
+    k = 0
+    while k + 6 <= len(body):
+        if body[k] == 0xFF and body[k + 1] == 0x25:
+            j = k
+            while j + 6 <= len(body) and body[j] == 0xFF and body[j + 1] == 0x25 and \
+                    (iat is None or iat[0] <= struct.unpack_from('<I', body, j + 2)[0] < iat[1]):
+                j += 6
+            if j - k >= 12:                   # two or more in a row: a thunk block, not a lone jmp in code
+                lines.append('L\t%X\t%X' % (va + k, va + j))
+            k = max(j, k + 1)
+        else:
+            k += 1
     write_text(path, '\n'.join(lines) + '\n')
     return len(lines) - 1
 
@@ -556,7 +582,7 @@ def charge_fill(buf, tab):
         return st
     saved = tab.estimated_sizes
     starts = tab.starts
-    linker = (tab.thunks, tab.padding1, PAD2, EH, (EH_END_FILL, tab.text_end))
+    linker = (tab.thunks, tab.padding1, PAD2, EH, (EH_END_FILL, tab.text_end), VACATED) + tuple(tab.linker_extra)
     for i, a in enumerate(starts):
         e = a + tab.size(a)
         nxt = starts[i + 1] if i + 1 < len(starts) else tab.text_end
@@ -643,7 +669,7 @@ def measure(src, tab, label='', fill=True):
     for a in sets.exact | sets.amb:
         paint(buf, tab, a, a + tab.size(a), CODE['exact'])
     fill_stats = charge_fill(buf, tab) if fill else None
-    for lo, hi in (tab.thunks, tab.padding1, PAD2, EH, (EH_END_FILL, tab.text_end)):
+    for lo, hi in (tab.thunks, tab.padding1, PAD2, EH, (EH_END_FILL, tab.text_end), VACATED) + tuple(tab.linker_extra):
         paint(buf, tab, lo, hi, CODE['linker'])
     counts = {s: buf.count(CODE[s]) for s in STATES}
     # entries that could not be placed are charged a median function, out of the unattributed bytes

@@ -7,7 +7,7 @@ comment. The function is the next signature after a comment at column 0, otherwi
 above the line (best effort: check the line). Regenerate with `python tools/re/notexact.py`;
 edit the comments in the code, not this file.
 
-227 entries in 120 files.
+231 entries in 123 files.
 
 | File:line | Function | Form | Comment |
 |---|---|---|---|
@@ -238,3 +238,7 @@ edit the comments in the code, not this file.
 | `app/wwudp/cordmgr.cpp:655` | `CordMgr::Process_Go_Away_Packet` | mention | NOT EXACT): 06, the address (4 bytes), the port (2), the type it answers, the session (2). Types 4 / 5: the connection on a socket bound to that port, to the sender's address and port, with that session, goes away. Types 0 / 2 (a refused handshake): every connecting record on such a socket to that address dates from 1970, so Pump_Connections gives up. |
 | `libs/wwonline/wlib/unknown_8b45b0.cpp:188` | `Cord_SHA` | marker | NOT EXACT: the client's 912 bytes against 911, the same instructions but for the registers (explain.py: shape, 29 rows once registers are masked): the digest pointer in ebx, the round counter in ebp @0x8B4A90 |
 | `libs/wwonline/wnet/tcpmgr.cpp:468` | `TCPMgr::pumpConnections` | marker | NOT EXACT (0x8BE270): the client keeps retval (edi) live and tests it after the doh branch's createSocket; ours jumps past the test (VC6 knows it is SOCKET_ERROR there) |
+| `ww3d2/unknown_distortion.cpp:323` | `UnknownRippleClass::Unknown_Distort` | mention | NOT EXACT, run 2026-11-19 BG3): corner1's translation first, the index loop's running row base stepped after j, uvs[i].Set, Matrix4(view) and the end's dead indices.Count() (D272) from the client's bytes; left: the frame (0x1f4 vs 0x208, see attempts.csv) and the loop's registers |
+| `ww3d2/ww3d.cpp:2083` | `WW3D::Set_Gamma` | mention | NOT EXACT (register-only: the same 5-row block as Make_Screen_Shot's 0x918403; attempts.py show 0x918B20) EnB: Line 119 at the freeze: #include "unknown_jpeg.h" (JPEGWriterClass, Make_Screen_Shot's JPG case), on a blank line EnB: Line 1688 at the freeze: Zero Hour's (0x918DA0 with _Invalidate_Textures inlined, 0x918E60), placed as the client orders them EnB: WW3D::On_Deactivate_App (line 1807 at t... |
+| `wwlib/unknown_jpeg.cpp:223` | `JPEGWriterClass::Write` | marker | NOT EXACT: inline budget (the client inlines Write_SOF here and calls the third SOS's Write_Marker out of line, ours the reverse; its frame is 0x14 bigger; attempts.py show 0x9E3870) |
+| `wwlib/unknown_jpeg.cpp:268` | `JPEGWriterClass::Encode_Component` | marker | NOT EXACT: inline budget (the client calls Convert_Color and Get_DC_Code, ours inlines them; last_dc's slot differs; attempts.py show 0x9E3BD0) |

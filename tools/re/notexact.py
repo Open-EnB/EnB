@@ -22,7 +22,7 @@ import names
 
 ROOT = names.ROOT
 OUT = os.path.join(ROOT, 'docs', 'data', 'not-exact.md')
-DIRS = names.DIRS + ('libs/',)      # the scored tree and the libraries (wlib / wnet functions are marked there too)
+DIRS = names.DIRS + ('libs/', 'binkmovie/', 'ww3d2/', 'wwaudio/', 'wwdebug/', 'wwlib/', 'wwmath/', 'wwsaveload/', 'wwshade/')      # the scored tree and the libraries (wlib / wnet functions are marked there too)
 
 MARK = re.compile(r'NOT EXACT\b')
 SIG = re.compile(r'^[A-Za-z_~][^;{}=]*\(')                # a function signature line, at column 0
