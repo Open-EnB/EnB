@@ -44,6 +44,7 @@ DeltaMissionClass	DeltaMission	4	4	1	0.00033	t1c	A	0	4	4	1.3e-11	keep
 DeltaMissionStageClass	DeltaMissionStage	3	3	1	0.00033	t1c	A	0	3	4	1.1e-08	keep
 DeltaSkillAbilityClass	DeltaSkillAbility	4	4	1	0.00027	t1c	A	0	4	4	6.9e-12	keep
 DeltaSkillClass	DeltaSkill	4	4	1	0.00033	t1c	A	0	4	4	5.8e-12	keep
+DeltaStatsClass	DeltaStatsContainer	3	3	1	0.00024	n3c3	A	0	3	333	7.9e-07	keep
 DeltaStringClass	DeltaString	10	5	1	0.00027	r1	A	0	5	291000	6.1e-07	keep
 DynObj	DynamicObjectClass	47	10	1	0.00012	t2fix	A	0	10	8	3.1e-18	keep
 DynamicWindowElementClass	DynamicWindowElement	3	3	1	0.00033	t1c	A	0	3	4	2.1e-08	keep
