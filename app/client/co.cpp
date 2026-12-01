@@ -1941,7 +1941,7 @@ static inline DeltaTemplateClass<int> *Unknown_Find_Engine_Valid(ClientObjectCla
 // 0x6FDBD0 (the engine sounds: the engine and thrust loops when EngineTrailType changed, then EngineThrustState)
 void ClientObjectClass::Unknown_6FDBD0()
 {
-	Unknown_Find_Field<DeltaTemplateClass<int> >(NULL, *(AuxDataName *)this);	// dead find (root NULL: no code, D272) spends the inline budget: IsOrganic's Find_Field<bool> 0x7079B0 and EngineTrailType's Cast<int> 0x531590 out of line, Find_Valid<bool> and EngineThrustState's Cast<int> inline
+	// (a dead NULL-root DeltaTemplateClass<int> find stood here, D272: free since run 2026-11-30; the line stays, since dropping it shifts co.cpp's later lines and loses 11 pairs)
 	if (!Unknown_6F58B0()) {
 		return;
 	}
