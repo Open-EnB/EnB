@@ -649,7 +649,7 @@ void UIFriendsClass::Add_Target_As_Friend()
 		PlayersInfo.size();		// a dead read (D272): with the id read through Get_Unknown1138() below (NX6: the inline accessor stands for the second read) it spends the inline budget so the name's _Tidy(false) stays out of line, as in the client
 		std::string name;
 		target->Get_Name(name);
-		int id = ((ClientClass *)Client)->Get_Unknown1138();
+		int id = ((ClientClass *)Client)->Get_Unknown1138();	// NAME 2 builder: the player id the request packet carries
 		ClientChatRequestPacketClass packet(8, id);
 		packet.Unknown14 = std::string(name.c_str());
 		((ClientClass *)Client)->Send_Packet(&packet);

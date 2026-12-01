@@ -2081,11 +2081,11 @@ static inline int Selected_Year(UIComboBoxClass *box) { return((box->Selected < 
 // @0x5F9460
 void RegistrationInterface::Unknown_5F9460()
 {
-	int month = Unknown108[0x14].Combo->Get_Selected();
-	int day = Unknown108[0x15].Combo->Get_Selected();
+	int month = Unknown108[0x14].Combo->Get_Selected();	// NAME 2 builder: the month combo's selected index (0-based, DaysInMonth's)
+	int day = Unknown108[0x15].Combo->Get_Selected();	// NAME 2 builder: the day combo's selected index
 	int days = DaysInMonth[month];
 	UIComboBoxClass *years = Unknown108[0x16].Combo;
-	int year = Selected_Year(years);	// (NX6: with the month / day read through Get_Selected() the dead years->Items.size() read that left the first two operator[]'s pair ctor out of line is not needed)
+	int year = Selected_Year(years);	// (NX6: with the month / day read through Get_Selected() the dead years->Items.size() read that left the first two operator[]'s pair ctor out of line is not needed)  // NAME 2 builder: the selected year (Selected_Year)
 	if (month == 1 && Unknown_5F8EA0(2, 29, year)) {
 		days = 29;
 	}
