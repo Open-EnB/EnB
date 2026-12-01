@@ -126,7 +126,7 @@ static float Unknown_B07C5C = 0.95f;	// NAME 1: neutral (D10)
 static float Unknown_B07C60 = 1.0f;	// NAME 1: neutral (D10)
 
 #include "co.h"
-#include "..\..\ww3d2\render2d.h"
+#include "..\..\ww3d2\render2d.h"	// 0xC07550 is Render2DClass::ScreenResolution: the text's coordinate range
 #include "font3d.h"
 #include "..\audio\soundlib.h"
 #include "ini.h"
@@ -151,7 +151,7 @@ static float Unknown_B07C60 = 1.0f;	// NAME 1: neutral (D10)
 
 #include "ww3d.h"	// 0xBB9654 is WW3D::ThumbnailEnabled (ww3d.cpp, initial true): WW3D::Set_Thumbnail_Enabled (the constructor clears it, the destructor sets it)
 #include "textureloader.h"	// 0xC01290 is TextureLoader::_UnknownInvalidationTime: 300000 while the scripted movie view is up (the constructor), else 0 (the destructor)
-#include "render2d.h"	// 0xC07550 is Render2DClass::ScreenResolution: the text's coordinate range
+
 // (sclient.h names SpaceClientClass's +0x1338 as the asserts do: EnvironmentMapManager, the constructor's l.231)
 
 // 0x8000C0: the view: its scene, camera, environment maps and decals (SpaceClientClass's, or its own without one), the script
@@ -450,7 +450,7 @@ void ScriptedMovieViewClass::Shutdown()
 
 
 #include "..\..\ww3d2\predlod.h"
-#include "..\..\ww3d2\render2d.h"
+
 #include "..\..\ww3d2\statistics.h"
 // 0xBFAE3C / 0xBFAE40 are WW3D::SyncTime / PreviousSyncTime (WW3D::Sync 0x918200 writes them): read inline through WW3D::Get_Frame_Time
 
@@ -709,7 +709,7 @@ void ScriptedMovieViewClass::Get_Orbital_Clip_Planes(float *znear, float *zfar)
 
 
 
-#include "..\audio\soundlib.h"
+
 // 0xBFAE3C / 0xBFAE40 are WW3D::SyncTime / PreviousSyncTime (WW3D::Sync 0x918200 writes them): read inline through WW3D::Get_Frame_Time
 //	(ww3d.h is included above)
 
@@ -1621,7 +1621,7 @@ public:
 	ScriptedMovieViewClass *View;							// +0x04  // NAME 2: what it holds
 };
 
-#include "ini.h"
+
 // 0x804CA0: the orbitals: their manager and scene, the asset's orbital%04d.ini, the background dazzle layer (CREATE_ORBITAL)
 bool ScriptedMovieViewClass::Create_Orbital(ScriptedMovieLineClass *params)
 {

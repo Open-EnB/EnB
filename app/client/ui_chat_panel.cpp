@@ -183,7 +183,7 @@ static const char *AvatarEmoteTable[][3] = { { "Agree", "Agree", "/agree" }, { "
 
 
 #include "chatgadg.h"	// ChatGadgetClass (0x65BFD0, 0x80 bytes, slot +0x54)
-#include "assetmgr.h"
+
 
 
 
