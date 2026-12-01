@@ -274,7 +274,7 @@ void FrameInterfaceClass::Unknown_60()
 		MaxFrameRate = FrameRate;
 	}
 }
-#pragma auto_inline(off)
+
 
 // 0x53F200
 unsigned FastAllocatorGeneral::Get_Fast_Allocated_Size()
@@ -285,7 +285,7 @@ unsigned FastAllocatorGeneral::Get_Fast_Allocated_Size()
 // 0x53F250
 unsigned FastAllocatorGeneral::Get_Fast_Allocation_Count()
 {	int count=0; for (int i=0;i<MAX_ALLOC_SIZE/ALLOC_STEP;++i) { FastCriticalSectionClass::LockClass lock(CriticalSections[i]); count+=allocators[i].Get_Allocation_Count(); } return count; }
-#pragma auto_inline(on)
+
 
 // 0x53F2A0
 bool FrameInterfaceClass::Process_Input(int key)
@@ -308,7 +308,7 @@ bool FrameInterfaceClass::Process_Input(int key)
 **	G_ASSERT '0' on line 299). Client 0x53E970-0x53F338: the constructor (its key 0x54 with modifier 0x400 reaches slot
 **	+0x68 as key 0), the deleting destructor 0x53EA40 and the destructor, slots +0x54 (empty) / +0x58 / +0x5C / +0x60 /
 **	+0x68, StringClass(int, bool)'s out-of-line copy 0x53F1C0, FastAllocatorGeneral's two sums 0x53F200 / 0x53F250
-**	(defined here after slot +0x60, not inlined into it: auto_inline off), <string>'s guarded initialiser 0x53F2F0 and the closing thunks 0x53F320 / 0x53F330. The class name follows the file (D24).
+**	(defined here after slot +0x60, not inlined into it without a pragma), <string>'s guarded initialiser 0x53F2F0 and the closing thunks 0x53F320 / 0x53F330. The class name follows the file (D24).
 **	The client's display mode (SpaceClientClass +0x14EC) picks what slot +0x60 draws with the client's text (+0x13C4): 4 the
 **	memory statistics, 1 the frame rate and the free texture memory.
 **	Slot +0x60's layers (B8, 2026-11-28): the category line (StringClass line, Format, +=) in Frame_Memory_Line under a

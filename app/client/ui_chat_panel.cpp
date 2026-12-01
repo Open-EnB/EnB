@@ -257,7 +257,7 @@ ChatPanelInterface::ChatPanelInterface(SpaceClientClass *client) :
 #include "ui_log.h"	// UILogClass: ui_log.cpp's log book (0x5AAE40, 0xCC bytes: 'Captain's Log')
 #include "..\packets\pkchatstream.h"	// AvatarEmotePacketClass (0x87DEC0: the avatar's emotes)
 #include "camera_manager.h"	// CameraManagerClass (SClient +0x12A8; 0x79B600 before the ship's emotes)
-// (4 dead size() reads send _Eos out of line; the combo through 0x568910 and the chat window through 0x56C6A0 inlined give 0x56CC30, Remove 0x56CE40 and ChatInt=NULL 0x56CD50 out of line; the deletes' own null tests)
+// (_Eos out of line without dead reads (BD1, 2026-11-30); the combo through 0x568910 and the chat window through 0x56C6A0 inlined give 0x56CC30, Remove 0x56CE40 and ChatInt=NULL 0x56CD50 out of line; the deletes' own null tests)
 // @0x562440
 // 0x562410 / 0x562440
 ChatPanelInterface::~ChatPanelInterface()
@@ -291,7 +291,7 @@ ChatPanelInterface::~ChatPanelInterface()
 	AvatarName.erase();
 	if (ReplyList) ReplyList = NULL;
 	GadgetClass::Destroy(ChatGadget);
-	ChatGadget = NULL; AvatarName.size(); AvatarName.size(); AvatarName.size(); AvatarName.size();
+	ChatGadget = NULL;
 }
 
 
@@ -1080,7 +1080,7 @@ void ChatPanelInterface::Unknown_565D80(const char *name)
 		ReplyList->Deactivate();
 		Unknown_567540(true);
 	}
-	return; Unknown1D8 = name;	// not the client's: a dead assign after the return (unreachable: no code) spends the inline budget the client spent (D130), so the last assign calls _Grow out of line as the client's
+	return;
 }
 
 // 0x565F30
@@ -1365,7 +1365,7 @@ std::string ChatPanelInterface::Unknown_568440()
 	return(Unknown204);
 }
 
-#pragma auto_inline(off)	// the client calls 0x5685C0 out of line (0x56C0C0, slot +0x68)
+// (the client calls 0x5685C0 out of line (0x56C0C0, slot +0x68): no auto_inline pragma needed, BD1)
 // 0x5685C0
 void ChatPanelInterface::Unknown_5685C0()
 {
@@ -1384,7 +1384,7 @@ void ChatPanelInterface::Unknown_5685C0()
 		UnknownEC = NULL;
 	}
 }
-#pragma auto_inline(on)
+
 
 // 0x568690
 void ChatPanelInterface::Unknown_568690()

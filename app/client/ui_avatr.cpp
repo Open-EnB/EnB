@@ -677,9 +677,9 @@ void AvatarCreationInterface::Unknown_60()
 // each ending in its own sound + return (the client's two cross-jumped ButtonClick02 tails 0x555A1B / 0x555AAB,
 // taken by alternate cases); the choices, envmaps and the +0x1CD flag through the view's / chooser's inline
 // accessors (as 0x559010 / 0x5591E0: the six tutorial names' basic_string assign goes out of line as the client's);
-// 0x55A550's bool as false; two dead Peek_Model() reads after the case 0x22 palette site (D272) send the palette
-// helper's model ~RefCountPtr out of line at both palette cases as the client's 0x4740B0 (its palette's stays
-// inline). attempts.py show 0x554E80
+// 0x55A550's bool as false; the helper's model ~RefCountPtr is out of line at both palette cases as the client's
+// 0x4740B0 (its palette's stays inline; the two dead Peek_Model() reads once after case 0x22 are no longer
+// needed: BD1, 2026-11-30). attempts.py show 0x554E80
 // 0x554E80
 bool AvatarCreationInterface::Process_Input(int key)
 {
@@ -801,7 +801,7 @@ bool AvatarCreationInterface::Process_Input(int key)
 			Unknown_55B110(key);
 			SoundLibrary::Play_2D_Sound("ButtonClick02.wav", 2); return(true);
 		case 0x22:
-			Unknown_Set_Palette("fa_skin_color.tga"); Unknown08C->Peek_Model(); Unknown08C->Peek_Model();
+			Unknown_Set_Palette("fa_skin_color.tga");
 			Unknown_55B110(key);
 			SoundLibrary::Play_2D_Sound("ButtonClick02.wav", 2); return(true);
 		case 0x26:
