@@ -1917,7 +1917,7 @@ void MainViewClass::Unknown_513540(int base_asset)
 	model->Release_Ref();
 }
 
-void MainViewClass::Unknown_513600(int arg) { BackInterface->Unknown_8C((RenderObjClass *)arg); }
+void MainViewClass::Unknown_513600(RenderObjClass *skybox) { BackInterface->Unknown_8C(skybox); }
 
 void MainViewClass::Unknown_513630(ClientObjectClass *target, const std::string &assessment, const std::string &sound, int level)
 {

@@ -422,7 +422,7 @@ void SpaceClientClass::Init()
 	Unknown_7451D0();
 	Load_INIs();
 	ControlKeysManager::Create(this);
-	Mouse = new LoginUnknown18Class((int)this);
+	Mouse = new LoginUnknown18Class(this);
 	Mouse->Set_Cursor(2);
 	ChatPanel = Create_NEW(new ChatPanelInterface(this));
 	ChatPanel->Unknown_54();
@@ -635,8 +635,8 @@ UIViewClass *SpaceClientClass::Unknown_742530(UIViewClass *view)
 	UIViewClass *inner = NULL;
 	if (view) {
 		inner = view->Unknown_1C();
-		if (inner) Unknown1278 = (int)inner->Unknown2C; else Unknown1278 = 0;
-		Mouse->Set_Scene((void *)view->Unknown_3C());
+		if (inner) Unknown1278 = inner->Unknown2C; else Unknown1278 = 0;
+		Mouse->Set_Scene(view->Unknown_3C());
 		CurrentView->Unknown_18(true);
 		if (CurrentView == MainView || CurrentView == StarbaseView) {
 			PDAWindow->Unknown_7C(inner, 1);
@@ -840,7 +840,7 @@ int SpaceClientClass::Do_Frame(bool focused)
 			if (Unknown1278) {
 				int i = 0;
 				do {
-					event = GadgetClass::Process_Input((GadgetListManagerClass *)Unknown1278);
+					event = GadgetClass::Process_Input(Unknown1278);
 					if (!Unknown1270->Process_Event(&event) && (!CurrentView || !CurrentView->Get_Unknown04()->Process_Event(&event))) {
 						if (ScriptedMovieView) {
 							ScriptedMovieView->Unknown_802960(event);
@@ -1065,7 +1065,7 @@ void SpaceClientClass::Unknown_743440() {
 	if (LoadingView && LoadingView->IsLoading) return;
 	KernelEventClass event; Unknown_42EDB0();
 	if (Unknown1278) { int i = 0;
-		do { event = GadgetClass::Process_Input((GadgetListManagerClass *)Unknown1278);
+		do { event = GadgetClass::Process_Input(Unknown1278);
 			if (!Unknown1270->Process_Event(&event) && (!CurrentView || !CurrentView->Get_Unknown04()->Process_Event(&event))) {
 				if (ScriptedMovieView) ScriptedMovieView->Unknown_802960(event); else Unknown_7436A0(event); }
 		} while ((Unknown_BE5F34 & 0x1100) && i++ < 20);
@@ -4109,13 +4109,13 @@ void SpaceClientClass::Unknown_74BD10()
 }
 
 // 0x74BD90
-void SpaceClientClass::Unknown_74BD90(int arg)
+void SpaceClientClass::Unknown_74BD90(const char *filename)
 {
 
 
 
 	G_ASSERT(!ScriptedMovieView);
-	ScriptedMovieView = new ScriptedMovieViewClass(Task, arg, new SClientMovieCallbackClass(this));
+	ScriptedMovieView = new ScriptedMovieViewClass(Task, filename, new SClientMovieCallbackClass(this));
 	Unknown1370 = ViewMode;
 	Unknown_745F30(6);
 }

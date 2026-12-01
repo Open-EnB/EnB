@@ -233,7 +233,7 @@ int MovieClientClass::Do_Frame(bool focused)
 // 0x7ECC80
 void MovieClientClass::Load_Movie(const char *filename)
 {
-	View = new ScriptedMovieViewClass((ClientTaskClass *)Task, (int)filename, (SClientMovieCallbackClass *)new MovieClientCallbackClass(this));
+	View = new ScriptedMovieViewClass((ClientTaskClass *)Task, filename, (SClientMovieCallbackClass *)new MovieClientCallbackClass(this));
 	View->Unknown_18(true);
 	Unknown1158 = 0;
 	WWAudioClass::Get_Instance()->Set_Sound_Effects_Volume(1.0f);

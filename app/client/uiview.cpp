@@ -309,10 +309,10 @@ void Unknown65B810ViewClass::Shutdown()
 }
 
 // 0x65B8D0: slot +0x44: the client's software mouse
-int Unknown65B810ViewClass::Unknown_44()
+LoginUnknown18Class *Unknown65B810ViewClass::Unknown_44()
 {
 	if (Client) {
-		return((int)Client->Mouse);
+		return(Client->Mouse);
 	}
 	return(0);
 }

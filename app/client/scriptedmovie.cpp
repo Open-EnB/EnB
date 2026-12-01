@@ -155,7 +155,7 @@ static float Unknown_B07C60 = 1.0f;	// NAME 1: neutral (D10)
 // (sclient.h names SpaceClientClass's +0x1338 as the asserts do: EnvironmentMapManager, the constructor's l.231)
 
 // 0x8000C0: the view: its scene, camera, environment maps and decals (SpaceClientClass's, or its own without one), the script
-ScriptedMovieViewClass::ScriptedMovieViewClass(ClientTaskClass *task, int arg, SClientMovieCallbackClass *callback) :
+ScriptedMovieViewClass::ScriptedMovieViewClass(ClientTaskClass *task, const char *filename, SClientMovieCallbackClass *callback) :
 	UIViewClass(task, 6),
 	ClientInterface((ScriptedMovieInterfaceClass *)callback),
 	ScriptedCamera(NULL),
@@ -239,7 +239,7 @@ ScriptedMovieViewClass::ScriptedMovieViewClass(ClientTaskClass *task, int arg, S
 	}
 	WW3D::Set_Thumbnail_Enabled(false);
 	TextureLoader::_UnknownInvalidationTime = 300000;
-	Unknown_8099B0((const char *)arg);
+	Unknown_8099B0(filename);
 	if (Unknown16C != 0) {
 		Unknown_7FFA30(0.0f, 0.0f, 0.0f, 0.0f);
 		Unknown_7FFBE0(1.0f, 0.0f);
