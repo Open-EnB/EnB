@@ -1748,7 +1748,7 @@ void ClientObjectClass::Unknown_6FCB70()
 	Colorization.size(); Colorization.size(); Colorization.size(); Colorization.size(); Colorization.size(); Colorization.size(); Colorization.size(); Get_Game_ID(); Get_Game_ID(); Unknown_Damage_Reset();
 	Unknown_6FED30();
 	if (!Colorization.empty() && RenderObject) Apply_Ship_Colorization(RenderObject, Colorization);
-	SpaceClientClass *sclient = (SpaceClientClass *)Client->As_Space_Client(); if (sclient && sclient->Get_Avatar_ID() == GameID) sclient->Unknown_74D950();
+	SpaceClientClass *sclient = (SpaceClientClass *)Client->As_Space_Client(); if (sclient && sclient->Get_Avatar_ID() == GameID) sclient->Unknown_74D950();	// NAME 2 builder: the client as its SpaceClientClass
 	if (Is_Ship()) {
 
 

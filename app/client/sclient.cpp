@@ -5610,15 +5610,15 @@ bool SpaceClientClass::Handle_Command(const char *text)
 		return(true);
 	}
 	if (stricmp(text, "/beacon") == 0) {
-		IncapacitanceDistressBeaconPacket packet(Get_Avatar_ID(), true); Connection->Send_Packet(&packet);
+		IncapacitanceDistressBeaconPacket packet(Get_Avatar_ID(), true); Connection->Send_Packet(&packet);	// NAME 2 builder: the packet it sends
 		return(true);
 	}
 	if (stricmp(text, "/beacon off") == 0) {
-		IncapacitanceDistressBeaconPacket packet(Get_Avatar_ID(), false); Connection->Send_Packet(&packet);
+		IncapacitanceDistressBeaconPacket packet(Get_Avatar_ID(), false); Connection->Send_Packet(&packet);	// NAME 2 builder: the packet it sends
 		return(true);
 	}
 	if (stricmp(text, "/rescue") == 0) {
-		Packet_008FClass packet(Get_Avatar_ID()); Connection->Send_Packet(&packet);
+		Packet_008FClass packet(Get_Avatar_ID()); Connection->Send_Packet(&packet);	// NAME 2 builder: the packet it sends
 		return(true);
 	}
 	if (stricmp(text, "/starbase reset") == 0 && CurrentView && CurrentView == StarbaseView) {

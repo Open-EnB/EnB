@@ -96,7 +96,7 @@ add_line:
 			skip++; memset(out, ' ', skip);
 			in += skip;
 		}
-		{ std::string line(buf);
+		{ std::string line(buf);	// NAME 2 builder: the line it adds
 		if (TrimLines) {
 			Lines.push_back(line.substr(0, line.find_last_not_of(' ') + 1));
 		} else {
