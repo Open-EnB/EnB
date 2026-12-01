@@ -220,7 +220,7 @@ JPEGWriterClass::~JPEGWriterClass(void)
 }
 
 
-// NOT EXACT: inline budget (the client inlines Write_SOF here and calls the third SOS's Write_Marker out of line, ours the reverse; its frame is 0x14 bigger; attempts.py show 0x9E3870)
+// NOT EXACT 0x9E3870: inline budget (the client inlines Write_SOF here and calls the third SOS's Write_Marker out of line, ours the reverse; its frame is 0x14 bigger; attempts.py show 0x9E3870)
 bool JPEGWriterClass::Write(const char * filename, const unsigned char * pixels, int width, int height, int pitch)
 {
 	width = width / 8 * 8;
@@ -265,7 +265,7 @@ bool JPEGWriterClass::Write(const char * filename, const unsigned char * pixels,
 }
 
 
-// NOT EXACT: inline budget (the client calls Convert_Color and Get_DC_Code, ours inlines them; last_dc's slot differs; attempts.py show 0x9E3BD0)
+// NOT EXACT 0x9E3BD0: inline budget (the client calls Convert_Color and Get_DC_Code, ours inlines them; last_dc's slot differs; attempts.py show 0x9E3BD0)
 void JPEGWriterClass::Encode_Component(int component, const unsigned char * pixels, int width, int height, int pitch)
 {
 	int blocks_x = width / 8 + 1;

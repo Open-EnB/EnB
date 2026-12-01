@@ -87,3 +87,5 @@ bool INIManager::Split_Name(const std::string &name, std::string *ini_name, std:
 **	the auto pointer's erase(0, -1) (the client pushes -1, not npos from memory); Acquire's pair p
 **	declared before the insert (the client's frame holds the returned pair and p).
 */
+// NOT EXACT 0x4EA9E0: the atexit destructor of Get_INI's function-static holder 0xC416D8 (compiler-generated `_$E`)
+// NOT EXACT 0x4EAB00: ~INIManagerHolder, out of line (its RefCountPtr member's release; called by 0x4EA9E0)

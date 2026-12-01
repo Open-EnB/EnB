@@ -137,3 +137,4 @@ KVAccessorClass<unsigned int> *DurationAccessorClass::Clone() const
 **	0x4A8990, vtable 0xAEB26C). Not rebuilt yet: 0x4A8060 (vtable 0xAEB13C, statics with atexit,
 **	permstr.cpp 0x4AE1E0).
 */
+// NOT EXACT 0x4A8590: the empty atexit destructor of DurationAccessorClass::Get's function-static zero (compiler-generated `_$E`)

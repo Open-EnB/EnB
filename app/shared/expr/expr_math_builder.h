@@ -157,3 +157,4 @@ protected:
 };
 
 #endif
+// NOT EXACT 0x4CFB00: ExprMathBuildVisitorClass<int>::Visit_Binary, the instance of the template above (as 0x4CB260)

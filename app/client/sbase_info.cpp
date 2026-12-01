@@ -394,7 +394,7 @@ StarbaseInfoClass *StarbaseInfoClass::Create_From_Packet(LoungeNPCPacketClass *p
 // Notes (reconstruction):
 // - One object, 0x6974F0-0x69ABC0: the functions above in the client's order (0x6974F0-0x698E96), then the SGI hash_map /
 //   hashtable / vector instances of the three tables (0x699090-0x69AB9F) and the guarded <string> static (0x69ABA0); the
-//   static pair at 0x69ABD0 / 0x69AC00 opens the next object. The instance 0x699150 (hash_map(size_type)) is not exact.
+//   static pair at 0x69ABD0 / 0x69AC00 opens the next object. NOT EXACT 0x699150: the instance hash_map(size_type).
 // - The asserts sit on the client's lines (163-382); the three Add_ functions are also inlined in 0x6987A0, with their lines.
 // - Both destructors declare the iterator before the loop: VC6 then keeps it in registers, as the client does (a
 //   declaration in the for statement builds begin()'s result in place, in memory).

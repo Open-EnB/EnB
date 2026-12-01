@@ -487,3 +487,4 @@ template<class T> void KVEncoderBaseClass::Add_Typed(int mask, const char *name,
 **	* SteeringTurnClass (0x447DD0, 0x447E20): the constructor stores the three angles and cos() of each (the
 **	  double result straight into the member); Turn's yaw and pitch come from acos of the clamped cosine.
 */
+// NOT EXACT 0x448C10: the atexit destructor of this file's PermStringInit static 0x448BE0 (compiler-generated `_$E`; D240 entry)
