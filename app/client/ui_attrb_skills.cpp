@@ -610,11 +610,11 @@ void AttributeSkillsInterface::Unknown_60()
 {
 	SkillsInterfaceClass::Unknown_60();
 	Unknown_54B140();
-	int value = UnknownE4 ? UnknownD4->Value : UnknownD8->Value;
-	if (UnknownE8 != value) {
-		UnknownE8 = value;
-		Unknown_54A900();
-	}
+	Unknown_54ABE0();	// inlined: the same body as 0x54ABE0
+
+
+
+
 	Update_Skill_Points(false);
 	Unknown_54AB20();
 }

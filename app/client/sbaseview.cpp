@@ -487,7 +487,7 @@ done:
 void StarbaseViewClass::Unknown_69D930(int type)
 {
 	if (ViewRObjs[type]) {
-		RenderObjClass *robj = ViewRObjs[type].Peek();	// NAME 2 builder: the model taken out of its scene
+		RenderObjClass *model = ViewRObjs[type].Peek();	// NAME 2 builder: the model taken out of its scene
 		switch (type) {
 			case 0:
 				Unknown1C->Remove_Render_Object(ViewRObjs[0].Peek());
@@ -496,7 +496,7 @@ void StarbaseViewClass::Unknown_69D930(int type)
 				Unknown70->Remove_Render_Object(ViewRObjs[1].Peek());
 				break;
 			case 2:
-				Unknown78->Remove_Render_Object(robj);
+				Unknown78->Remove_Render_Object(model);
 				break;
 		}
 		ViewRObjs[type] = NULL;
