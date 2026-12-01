@@ -667,14 +667,14 @@ void UIFriendsClass::Unknown_591C30()
 {
 	DeltaContainer *aux = Client->As_Space_Client()->AuxData;
 	AuxDataName field("GroupInfo");
-	DeltaGroupInfoClass *group = Unknown_Find_Set_Field<DeltaGroupInfoClass>(aux, field);
+	DeltaGroupInfoClass *group = Unknown_Find_Set_Field<DeltaGroupInfoClass>(aux, field);	// NAME 2 builder: the player's GroupInfo aux field, when set
 	if (group) {
 		for (int i = 0; i < 5; i++) {
 			DeltaGroupMember *member = (DeltaGroupMember *)group->Members.Children[i];
 			std::string name(member->Name.String);
 			PlayersInfo.size();
 			if (name.length()) {
-				int id = ((ClientClass *)Client)->Get_Unknown1138();
+				int id = ((ClientClass *)Client)->Get_Unknown1138();	// NAME 2 builder: the player id the request packet carries
 				ClientChatRequestPacketClass packet(8, id);
 				packet.Unknown14 = std::string(name.c_str());
 				((ClientClass *)Client)->Send_Packet(&packet);

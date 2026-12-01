@@ -1305,7 +1305,7 @@ void GroupInterface::Unknown_596770(bool arg)
 				(*it)->ID = id;
 			}
 		}
-		const int count = Members.size();
+		const int count = Members.size();	// NAME 2 builder: the member count after the update (old_count before it)
 		if (old_count != count) {
 			if (count == MAX_VISIBLE_GROUP_MEMBERS) {
 				SoundLibrary::Play_2D_Sound("Group_Max", 2);
