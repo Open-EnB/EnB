@@ -191,7 +191,7 @@ void StarbaseShipCustomizeInterface::Unknown_54()
 {
 	SBaseView->Unknown_69DC40();
 	InterfaceSortScopeClass sort(this);
-	Desc = ShipCustDescClass(); ShipCustDescClass *d = &Desc;
+	Desc = ShipCustomizationDesc(); ShipCustomizationDesc *d = &Desc;	// NAME 1 neutral
 	d->Set_Race(SBaseView->Client->Unknown_74C960(SBaseView->Client->Get_Avatar_ID())[4]);
 	d->Reset_Parts();
 	d->Set_Profession(SBaseView->Client->Unknown_74C960(SBaseView->Client->Get_Avatar_ID())[5]);
@@ -2044,11 +2044,11 @@ void StarbaseShipCustomizeInterface::Unknown_61E8B0() {
 void StarbaseShipCustomizeInterface::Unknown_61E8E0(bool any)
 {
 	DeltaContainer *aux = (DeltaContainer *)Client->As_Space_Client()->AuxData;
-	DeltaTemplateClass<MoneyClass> *money;
+	DeltaTemplateClass<MoneyType> *money;	// NAME 2 builder
 	if (any) {
-		money = Unknown_Find_Set_Field<DeltaTemplateClass<MoneyClass> >(aux, "Money");
+		money = Unknown_Find_Set_Field<DeltaTemplateClass<MoneyType> >(aux, "Money");
 	} else {
-		money = UIShipCust_Find_Changed<DeltaTemplateClass<MoneyClass> >(aux, "Money");
+		money = UIShipCust_Find_Changed<DeltaTemplateClass<MoneyType> >(aux, "Money");
 	}
 	if (money) {
 		Unknown320 = money->Value; Gadgets.size(); Gadgets.size();	// dead reads (D272; two with auxdata.h's find above, three with the old copy): with the cost line's direct append they spend what the client spent (its inline _Eos in the credits line, the cost line's append inlined; 1-2 do not)
@@ -2092,7 +2092,7 @@ void StarbaseShipCustomizeInterface::Unknown_61E8E0(bool any)
 // @0x61EF60
 void StarbaseShipCustomizeInterface::Unknown_61EF60()
 {
-	if (Unknown328 == MoneyClass()) {
+	if (Unknown328 == MoneyType()) {
 		View->Get_Unknown34()->Unknown_588A70("NO_CHANGES", 0, NULL, 0x140, 0, 0);
 	} else if (Unknown320 >= Unknown328) {
 		char text[128];
@@ -2142,7 +2142,7 @@ void StarbaseShipCustomizeInterface::Unknown_61F1D0()
 
 // NOT EXACT: functional (D64)
 // @0x61F250
-void StarbaseShipCustomizeInterface::Unknown_61F250(ShipCustDescClass *desc, ShipRecustomizationCostClass *cost, int a, int b, int c, int d)
+void StarbaseShipCustomizeInterface::Unknown_61F250(ShipCustomizationDesc *desc, ShipRecustomizationCostClass *cost, int a, int b, int c, int d)	// NAME 1 neutral
 {
 	HullVariant = a;
 	Unknown334 = true;
@@ -2198,7 +2198,7 @@ void StarbaseShipCustomizeInterface::Unknown_61E880(const char *name)
 // constructor 0x6191F0, decal.h's 0x619280, the part's assignment 0x619320, then the class's functions from 0x6193A0
 // to 0x61F690, the map's template copies 0x61F760-0x620B30 and the static initialiser 0x620CA0.
 // The members follow the constructor 0x6181B0 (its stores) and the destructor's EH states (+0x240, the map, +0x304,
-// the two MoneyClass at +0x320 / +0x328: 0x4A7780 in the unwind funclets).
+// the two MoneyType at +0x320 / +0x328: 0x4A7780 in the unwind funclets).
 // decal.h's inlines whose client copies sit here are emitted here: 0x618A50 / 0x618C10 (the destructor's delete of
 // the decal library), 0x619280 (slot +0x54's new) and 0x61DF40 (0x61DBF0); ui_shipcust.cpp emits the same COMDATs,
 // so verify shares them (D137's interim placement there is settled).

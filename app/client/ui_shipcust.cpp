@@ -136,7 +136,7 @@ Unknown620D20Class::Unknown620D20Class() :
 {
 }
 // @0x620E40
-Unknown620D20Class::Unknown620D20Class(const ShipCustDescClass &desc, EnvMapManagerClass *environmentmapmanager, DecalLibraryClass *decalmaterialmanager) :
+Unknown620D20Class::Unknown620D20Class(const ShipCustomizationDesc &desc, EnvMapManagerClass *environmentmapmanager, DecalLibraryClass *decalmaterialmanager) :	// NAME 1 neutral
 	Desc(desc),
 	HullVariant(0),
 	WingVariant(0),
@@ -528,7 +528,7 @@ void Unknown620D20Class::Release_Models()
 }
 
 static EnvMapManagerClass *Get_Environment_Maps(CharacterViewClass *view) { return(view->EnvironmentMapManager); }	// NAME 3 agree qwen+sonnet; was Unknown_Env_Maps: neutral (D10); a file-static accessor layer (ui_avsel.cpp reads +0x3A4 through CharacterViewClass::Get_Unknown3A4)
-// the three models' init-list stores, Selected_Decal through a ShipCustDescClass pointer (ui_ship_cust.cpp's form), the +0x3A4 accessor and View read directly at the calls: the client's registers
+// the three models' init-list stores, Selected_Decal through a ShipCustomizationDesc pointer (ui_ship_cust.cpp's form), the +0x3A4 accessor and View read directly at the calls: the client's registers
 // @0x622180
 ShipCustomizeInterface::ShipCustomizeInterface(UIViewClass *view, LayerClass *layer, int unknown, bool unknown2) :
 	InterfaceClass(view, layer->Peek_Scene()),
@@ -559,7 +559,7 @@ ShipCustomizeInterface::ShipCustomizeInterface(UIViewClass *view, LayerClass *la
 	CharacterView = Get_View()->Unknown_28();
 	LoginTask = CharacterView->Unknown14->Unknown_08();
 	InterfaceSortScopeClass sort(this);
-	Desc = CharacterView->ShipDesc; ShipCustDescClass *d = &Desc;
+	Desc = CharacterView->ShipDesc; ShipCustomizationDesc *d = &Desc;	// NAME 1 neutral
 	if (unknown == 0) {
 		if (!unknown2) {
 			Desc.Set_Race(CharacterView->Unknown088.Race);
@@ -1143,7 +1143,7 @@ static const float Unknown_AF7950 = 1.0f;	// NAME 1 [Unknown_AF7950]: neutral (D
 static const float Unknown_AF7954 = 1.0f;	// NAME 1 [Unknown_AF7954]: neutral (D10)
 static void Set_Float(float &dst, float value) { dst = value; }	// NAME 1 [Set_Float]: neutral (D10)
 static bool Is_Pressed(GadgetClass *gadget) { return Unknown_BE5F24 == gadget || Unknown_BE5F28 == gadget; }	// NAME 3 agree qwen+sonnet: neutral (D10)
-static void Copy_Desc(ShipCustDescClass &dst, const ShipCustDescClass &src) { dst = src; } static void Set_Decal(ShipCustDescClass &d, int index) { d.Selected_Decal = (index == 0) ? 0x7FFFFFF : index - 1; }	// NAME 1 [Copy_Desc, Set_Decal]: neutral (D10); Set_Decal is a layer of its own (0x624270 stores Selected_Decal before it loads CharacterView)
+static void Copy_Desc(ShipCustomizationDesc &dst, const ShipCustomizationDesc &src) { dst = src; } static void Set_Decal(ShipCustomizationDesc &d, int index) { d.Selected_Decal = (index == 0) ? 0x7FFFFFF : index - 1; }	// NAME 1 neutral [Copy_Desc 1, Set_Decal 1, dst 2, src 2, d 1, index 2]: neutral (D10); Set_Decal is a layer of its own (0x624270 stores Selected_Decal before it loads CharacterView)
 
 // @0x624270
 void ShipCustomizeInterface::Unknown_624270()

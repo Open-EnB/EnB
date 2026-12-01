@@ -75,7 +75,7 @@ RefCountPtr<ClientItemPropertySpecialRaceRequirementClass> ClientItemPropertySpe
 }
 
 ClientItemPropertySpecialRaceRequirementClass::ClientItemPropertySpecialRaceRequirementClass(SpaceClientClass *space_client, int sort_order, int races, const std::string &label, const std::string &tooltip) :
-	ClientItemPropertySpecialClass(sort_order, tooltip, 0, 1),
+	ClientItemSpecialProperty(sort_order, tooltip, 0, 1),
 	SpaceClient(space_client),
 	Label(label),
 	Races(races)

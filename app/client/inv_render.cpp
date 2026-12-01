@@ -32,7 +32,7 @@ class ZeroDurationClass : public DurationClass { public: ZeroDurationClass(__int
 #include "..\shared\money_operators.h"	// operator!= (0x4F0640, money.cpp's inequality)
 
 
-#include "item\client_item_property_special.h"	// ClientItemPropertySpecialClass (0x68C680 asks Is_Usable)
+#include "item\client_item_property_special.h"	// ClientItemSpecialProperty (0x68C680 asks Is_Usable)
 
 
 
@@ -46,7 +46,7 @@ class ItemPropertyVisitorBaseClass	// NAME 3 agree qwen+sonnet; was Unknown68C5D
 {
 public:
 	virtual void Unknown_00(ClientItemPropertyOptionClass *property) {}						// +0x00 0x68C580
-	virtual void Unknown_04(ClientItemPropertySpecialClass *property) {}					// +0x04 0x68C5D0
+	virtual void Unknown_04(ClientItemSpecialProperty *property) {}					// +0x04 0x68C5D0	// NAME 1 neutral [property 2]
 	virtual void Unknown_08(ClientItemPropertyAttributeClass *property) {}					// +0x08 0x68C560
 	virtual void Unknown_0C(ClientItemPropertyDescriptionClass *property) {}			// +0x0C 0x68C540
 	virtual void Unknown_10(ClientItemPropertyTypeClass *property) {}				// +0x10 0x68C520
@@ -62,7 +62,7 @@ public:
 	Unknown68C5A0Class();																	// 0x68C5A0
 	virtual void Clear();																	// 0x68C5F0
 	virtual void Route(const RefCountPtr<const ClientItemPropertyClass> &property);				// 0x68C610
-	virtual void Unknown_04(ClientItemPropertySpecialClass *property);						// 0x68C680
+	virtual void Unknown_04(ClientItemSpecialProperty *property);						// 0x68C680	// NAME 1 neutral [property 2]
 
 	bool Usable;																			// +0x08  // NAME 1: what 0x68C6B0 does with it
 };
@@ -169,7 +169,7 @@ void Unknown68C5A0Class::Route(const RefCountPtr<const ClientItemPropertyClass> 
 }
 
 // 0x68C680
-void Unknown68C5A0Class::Unknown_04(ClientItemPropertySpecialClass *property)
+void Unknown68C5A0Class::Unknown_04(ClientItemSpecialProperty *property)	// NAME 1 neutral [property 2]
 {
 	bool usable = property->Is_Usable();	// NAME 1 [usable]: neutral
 	if (!usable) Usable = usable;
@@ -278,8 +278,8 @@ const char *InventoryRenderClass::Unknown_28(std::string *string)
 			sprintf(buffer, "Quality %0.0f%%\n", quality * 100.0f);
 			*string += buffer;
 		}
-		MoneyClass price = data->Get_Price(slot);
-		if (operator!=(price, MoneyClass(-1)) && operator!=(price, MoneyClass(0))) {
+		MoneyType price = data->Get_Price(slot);	// NAME 2 builder
+		if (operator!=(price, MoneyType(-1)) && operator!=(price, MoneyType(0))) {
 			_snprintf(buffer, sizeof(buffer), "Price %s\n", price.Amount_As_Text(true).c_str());
 			*string += buffer;
 		}

@@ -9,7 +9,7 @@ RefCountPtr<ClientItemPropertySpecialEffectClass> ClientItemPropertySpecialEffec
 }
 
 ClientItemPropertySpecialEffectClass::ClientItemPropertySpecialEffectClass(const std::string &text, const std::string &tooltip) :
-	ClientItemPropertySpecialClass(100, tooltip, 0, 1),
+	ClientItemSpecialProperty(100, tooltip, 0, 1),
 	Text(text)
 {
 }

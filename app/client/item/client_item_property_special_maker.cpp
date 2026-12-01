@@ -39,7 +39,7 @@ RefCountPtr<ClientItemPropertySpecialMakerClass> ClientItemPropertySpecialMakerC
 }
 
 ClientItemPropertySpecialMakerClass::ClientItemPropertySpecialMakerClass(const std::string &maker, const std::string &tooltip) :
-	ClientItemPropertySpecialClass(0x6E, tooltip, 0, 1),
+	ClientItemSpecialProperty(0x6E, tooltip, 0, 1),
 	Maker(maker)
 {
 }

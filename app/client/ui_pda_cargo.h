@@ -18,12 +18,12 @@ class PDAInterface;		// pdaint.h's PDA
 // The cargo window (0x10C bytes, tables 0xAF4AD4 / 0xAF4AC8 / 0xAF4ABC; pdaint.cpp's set-up 0x693230 makes it: the key
 // 'Cargo', the PDA's window 0): the 'TSI04A' mesh, twelve slots 'TSI04A.C%02d', five buttons, the filter combo box and
 // the slider; the sort and the filter in the options 'Inv_Sort_Cargo', 'Inv_Sort_Cargo_Reverse', 'Inv_Filter_Cargo'
-class UIPdaCargoClass : public UIInvClass	// NAME 2 d24: class-from-file (D24) for app\Client\ui_pda_cargo.cpp
+class PDACargoInterface : public UIInvClass  // NAME 5 thunk C: binary.md 5.11
 {
 public:
 	enum { NUM_BUTTONS = 5 };							// NAME 3 agree qwen+sonnet: the set-up's loop over 0xB83820 (gadgets 13..17)
-	UIPdaCargoClass(SpaceClientClass *client, PDAInterface *pda);	// 0x5CF9B0 (the kind 10; deleting 0x5CFCB0)  // NAME 1 [client, pda]: what the PDA passes
-	virtual ~UIPdaCargoClass();							// 0x5CFCE0
+	PDACargoInterface(SpaceClientClass *client, PDAInterface *pda);	// 0x5CF9B0 (the kind 10; deleting 0x5CFCB0)  // NAME 5 thunk C [client 1, pda 1]: what the PDA passes
+	virtual ~PDACargoInterface();							// 0x5CFCE0	// NAME 5 thunk C
 	virtual void Unknown_54();							// +0x54 0x5CFE40 (FAIL_IFs '!InterfaceMesh' l.118, '!first_bttn' l.129; G_ASSERT 'font' l.167)
 	virtual void Activate();							// +0x58 0x5D03E0 (FAIL_IFs '!InterfaceMesh' l.184, '!Get_Client()' l.185, '!sc' l.187)  // NAME 2 d24: override of the NAME 5 virtual
 	virtual void Deactivate();							// +0x5C 0x5D05E0 (the options saved, the combo's, the base's)	// NAME 5 thunk confirmed; was Unknown_5C: override of the slot the rows name (0x40182F, 0x403D5A, 0x40508D)

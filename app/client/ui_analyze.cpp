@@ -489,8 +489,8 @@ void UIAnalyzeClass::Unknown_544C50(int index, bool show, const char *text)
 // @0x544D80
 void UIAnalyzeClass::Unknown_544D80()
 {
-	MoneyClass cost;
-	DeltaTemplateClass<MoneyClass> *negotiated = Unknown_Find_Set_Field<DeltaTemplateClass<MoneyClass> >(Unknown10C, "NegotiatedCost");
+	MoneyType cost;	// NAME 2 builder
+	DeltaTemplateClass<MoneyType> *negotiated = Unknown_Find_Set_Field<DeltaTemplateClass<MoneyType> >(Unknown10C, "NegotiatedCost");	// NAME 2 builder
 	if (negotiated) {
 		cost = negotiated->Value;
 	}
@@ -516,8 +516,8 @@ void UIAnalyzeClass::Unknown_544D80()
 // @0x545190
 void UIAnalyzeClass::Update_Changed_Texts()
 {
-	MoneyClass cost;
-	DeltaTemplateClass<MoneyClass> *negotiated = Unknown_Find_Changed<DeltaTemplateClass<MoneyClass> >(Unknown10C, "NegotiatedCost");
+	MoneyType cost;	// NAME 2 builder
+	DeltaTemplateClass<MoneyType> *negotiated = Unknown_Find_Changed<DeltaTemplateClass<MoneyType> >(Unknown10C, "NegotiatedCost");	// NAME 2 builder
 	if (negotiated) {
 		cost = negotiated->Value;
 		Unknown_544C50(3, true, cost.Amount_As_Text(false).c_str());

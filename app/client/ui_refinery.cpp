@@ -617,14 +617,14 @@ void UIRefineryClass::Unknown_5EDA10(UIManuListClass *list)
 
 void UIRefineryClass::Unknown_5EDCC0()
 {
-	MoneyClass credits;
-	DeltaTemplateClass<MoneyClass> *money = Unknown_Manu_Raw<DeltaTemplateClass<MoneyClass> >((DeltaContainer *)Client->As_Space_Client()->AuxData, "Money");
+	MoneyType credits;	// NAME 2 builder
+	DeltaTemplateClass<MoneyType> *money = Unknown_Manu_Raw<DeltaTemplateClass<MoneyType> >((DeltaContainer *)Client->As_Space_Client()->AuxData, "Money");	// NAME 2 builder
 	if (money && money->Unknown70) {
 		credits = money->Value;
 	}
 	int index; Set_Text(index = 0, true, credits.Amount_As_Text(false).c_str()); // NAME 1 [index]: neutral (D10)
-	MoneyClass cost;
-	DeltaTemplateClass<MoneyClass> *negotiated = Unknown_Find_Set_Field<DeltaTemplateClass<MoneyClass> >(TargetAuxData, "NegotiatedCost");
+	MoneyType cost;	// NAME 2 builder
+	DeltaTemplateClass<MoneyType> *negotiated = Unknown_Find_Set_Field<DeltaTemplateClass<MoneyType> >(TargetAuxData, "NegotiatedCost");	// NAME 2 builder
 	if (negotiated) {
 		cost = negotiated->Value;
 	}
@@ -651,14 +651,14 @@ void UIRefineryClass::Unknown_5EDFD0()
 		}
 	}
 
-	MoneyClass credits;
-	DeltaContainer *root = (DeltaContainer *)Client->As_Space_Client()->AuxData; DeltaTemplateClass<MoneyClass> *money = Unknown_Find_Changed<DeltaTemplateClass<MoneyClass> >(root, "Money");
+	MoneyType credits;	// NAME 2 builder
+	DeltaContainer *root = (DeltaContainer *)Client->As_Space_Client()->AuxData; DeltaTemplateClass<MoneyType> *money = Unknown_Find_Changed<DeltaTemplateClass<MoneyType> >(root, "Money");	// NAME 2 builder [money 2]
 	if (money) {
 		credits = money->Value;
 		Set_Text(0, true, credits.Amount_As_Text(false).c_str());
 	}
-	MoneyClass cost;
-	DeltaTemplateClass<MoneyClass> *negotiated = Unknown_Find_Changed<DeltaTemplateClass<MoneyClass> >(TargetAuxData, "NegotiatedCost");
+	MoneyType cost;	// NAME 2 builder
+	DeltaTemplateClass<MoneyType> *negotiated = Unknown_Find_Changed<DeltaTemplateClass<MoneyType> >(TargetAuxData, "NegotiatedCost");	// NAME 2 builder
 	if (negotiated) {
 		cost = negotiated->Value;
 		Set_Text(3, true, cost.Amount_As_Text(false).c_str());

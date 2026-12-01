@@ -36,7 +36,7 @@
 #include "refcount.h"
 #include "slist.h"
 #include "..\shared\land_lighting.h"
-#include "..\shared\money.h"		// MoneyClass (UIPTradeClass +0xE0)
+#include "..\shared\money.h"		// MoneyType (UIPTradeClass +0xE0)
 
 struct KernelEventClass;			// kernel.h: an input event (16 bytes)
 class InputDispatcherClass;		// tsk_login.h: inpdsp.cpp's input dispatcher (0x18 bytes)
@@ -475,7 +475,7 @@ public:
 	bool PDAWasOpen;									// +0xDC	// NAME 3 agree qwen+sonnet; was Unknown0DC
 	bool AwaitingConfirmation;									// +0xDD	// NAME 3 agree qwen+sonnet; was Unknown0DD
 	bool TradeConfirmed;									// +0xDE	// NAME 3 agree qwen+sonnet; was Unknown0DE
-	MoneyClass Unknown0E0;								// +0xE0 the credits offered (0x5E39F0 adds it to the avatar's Money; the destructor's EH states count it)
+	MoneyType Unknown0E0;								// +0xE0 the credits offered (0x5E39F0 adds it to the avatar's Money; the destructor's EH states count it)	// NAME 1 neutral
 };
 
 // what 0x50C690 makes, registers and releases at once (0x90 bytes, over the base's +0x24 scene): frameint.cpp's FrameInterfaceClass

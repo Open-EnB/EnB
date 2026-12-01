@@ -40,7 +40,7 @@ public:
 
 	int Get_Item_Template_ID(int slot);								// 0x689CA0 (-2: none)  // NAME 3 agree qwen+sonnet: the client's field name (0xB8FEB4)
 	int Get_Stack_Count(int slot);										// 0x689D20  // NAME 3 agree qwen+sonnet: the client's field name (0xB8FEB4)
-	MoneyClass Get_Price(int slot);										// 0x689DA0  // NAME 3 agree qwen+sonnet: the client's field name (0xB8FEB4)
+	MoneyType Get_Price(int slot);										// 0x689DA0  // NAME 3 agree qwen+sonnet [slot 2]: the client's field name (0xB8FEB4)
 	float Get_Average_Cost(int slot);											// 0x689F10  // NAME 3 agree qwen+sonnet; was Get_Ave_Cost: the client's field name (0xB8FEB4)
 	float Get_Structure(int slot);										// 0x689F90  // NAME 3 agree qwen+sonnet: the client's field name (0xB8FEB4)
 	float Get_Quality(int slot);											// 0x68A010  // NAME 3 agree qwen+sonnet: the client's field name (0xB8FEB4)
@@ -197,7 +197,7 @@ protected:
 		Status = 2;
 		return(def);
 	}
-	// the money field's (DeltaTemplateClass<MoneyClass>: its value at +0x88), out of line
+	// the money field's (DeltaTemplateClass<MoneyType>: its value at +0x88), out of line
 	template<class T> T Peek_Object(int slot, int field, T def)  // NAME 2: describes what it does
 	{
 		DeltaClass *d = Get_Field(slot, field);

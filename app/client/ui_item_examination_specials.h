@@ -30,7 +30,7 @@ class DynamicElementGadgetClass;
 class UIItemExaminationSpecialRowClass : public HorizontalDynamicWindow  // NAME 3 agree qwen+sonnet; was UIItemExaminationSpecialClass: as the attributes panel's row
 {
 public:
-	UIItemExaminationSpecialRowClass(const RefCountPtr<ClientItemPropertySpecialClass> &special, GadgetCollectionInterface *listener);	// 0x538350  // NAME 1 [special, listener]
+	UIItemExaminationSpecialRowClass(const RefCountPtr<ClientItemSpecialProperty> &special, GadgetCollectionInterface *listener);	// 0x538350  // NAME 1 [special, listener]	// NAME 2 builder [special 2, listener 2]
 	virtual ~UIItemExaminationSpecialRowClass();												// +0x04 0x538770 (deleting 0x538740)
 
 protected:
@@ -44,13 +44,13 @@ public:
 	UIItemExaminationSpecialsClass(GadgetCollectionInterface *listener);		// 0x537AD0  // NAME 1 [listener]	// NAME 3 agree qwen+sonnet
 	virtual ~UIItemExaminationSpecialsClass();											// +0x04 0x537F00 (deleting 0x537ED0)
 
-	void Add_Special(ClientItemPropertySpecialClass *special);						// 0x5380B0  // NAME 1 [Add_Special, special]: appends to Specials
+	void Add_Special(ClientItemSpecialProperty *special);						// 0x5380B0  // NAME 1 [Add_Special, special]: appends to Specials
 	void Rebuild();																			// 0x538150  // NAME 3 agree qwen+sonnet: one row per special, as the options panel's
 	void Clear();																			// 0x5382B0  // NAME 3 agree qwen+sonnet: as the options panel's
 
 protected:
 	GadgetCollectionInterface *Listener;											// +0x64  // NAME 1 [Listener]: passed to each row
-	std::vector< RefCountPtr<ClientItemPropertySpecialClass> > Specials;				// +0x68  // NAME 1 [Specials]
+	std::vector< RefCountPtr<ClientItemSpecialProperty> > Specials;				// +0x68  // NAME 1 [Specials]	// NAME 2 builder
 	RefCountPtr<VerticalDynamicWindow> List;											// +0x78 (the rows)  // NAME 1 [List]
 };
 

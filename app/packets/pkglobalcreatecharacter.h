@@ -23,7 +23,7 @@
 class GlobalCreateCharacterPacketClass : public UnknownPacketBaseClass  // NAME 3 agree qwen+sonnet: Net-7's opcode name GLOBAL_CREATE_CHARACTER (the Net-7 opcode table), the client's Print text 'Global Create Character'
 {
 public:
-	GlobalCreateCharacterPacketClass(int galaxy, int slot, const char *name, const AvatarDescriptionClass *desc, const ShipCustDescClass *ship, unsigned char unknown);	// 0x864090 (LoginTaskClass::Unknown_48)  // NAME 1 [galaxy, slot, unknown]: what the login task passes
+	GlobalCreateCharacterPacketClass(int galaxy, int slot, const char *name, const AvatarDescriptionClass *desc, const ShipCustomizationDesc *ship, unsigned char unknown);	// 0x864090 (LoginTaskClass::Unknown_48)  // NAME 2 builder [galaxy 1, slot 1, unknown 1, name 2, desc 2, ship 2]: what the login task passes
 	GlobalCreateCharacterPacketClass(PacketClass *raw);	// 0x864380
 	virtual ~GlobalCreateCharacterPacketClass();	// +0x00 0x864590 / 0x864350
 	virtual PacketClass *Encode();	// +0x04 0x864610  // NAME 5: thunk order confirmed, binary.md 5.11
@@ -36,7 +36,7 @@ public:
 	int Unknown14;	// +0x14 (the value constructor's byte)  // NAME 1: neutral (D10)
 	char Name[0x41];	// +0x18 (0x41 bytes on the wire; the raw constructor lowers its case)  // NAME 1: the login task's user name
 	AvatarDescriptionClass Desc;	// +0x5C  // NAME 2: what it holds
-	ShipCustDescClass Ship;	// +0x168  // NAME 2: what it holds
+	ShipCustomizationDesc Ship;	// +0x168  // NAME 2: what it holds
 };
 
 #endif

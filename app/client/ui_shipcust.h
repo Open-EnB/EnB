@@ -27,7 +27,7 @@ class UIAvatrPullClass;
 class Unknown620D20Class	// NAME 1: neutral (D10)
 {
 public:
-	Unknown620D20Class(const ShipCustDescClass &desc, EnvMapManagerClass *environmentmapmanager, DecalLibraryClass *decalmaterialmanager);	// 0x620E40; description/reference spelling inferred (no callers)  // NAME 1 [desc, environmentmapmanager, decalmaterialmanager]: neutral
+	Unknown620D20Class(const ShipCustomizationDesc &desc, EnvMapManagerClass *environmentmapmanager, DecalLibraryClass *decalmaterialmanager);	// 0x620E40; description/reference spelling inferred (no callers)  // NAME 1 neutral [desc 1, environmentmapmanager 1, decalmaterialmanager 1]: neutral
 	Unknown620D20Class();								// 0x620D20
 	~Unknown620D20Class();								// 0x6210A0 (0x621E20, then the five models released)
 
@@ -40,7 +40,7 @@ public:
 	void Unknown_621790(EnvMapManagerClass *environmentmapmanager, int decal, DecalLibraryClass *decalmaterialmanager);	// 0x621790 (G_ASSERTs 'result' l.501, 505): the models built from the description  // NAME 1 [all]: as 0x6211D0's / 0x621390's
 	void Release_Models();								// 0x621E20 (the models taken apart and released)	// NAME 3 agree qwen+sonnet; was Unknown_621E20
 
-	ShipCustDescClass Desc;								// +0x000 (a member: the ctor 0x620D20 and dtor 0x6210A0 store no table of their own)  // NAME 3 agree qwen+sonnet: neutral (D10)
+	ShipCustomizationDesc Desc;								// +0x000 (a member: the ctor 0x620D20 and dtor 0x6210A0 store no table of their own)  // NAME 3 agree qwen+sonnet: neutral (D10)
 	RefCountPtr<RenderObjClass> HullModel;				// +0x160 the hull ('S' race 'H' style variant) and the ship  // NAME 3 agree qwen+sonnet; was Unknown160: neutral (D10)
 	RefCountPtr<RenderObjClass> EngineModel;				// +0x164 the engine, on each part's '~03_nn' bones	// NAME 3 agree qwen+sonnet; was Unknown164
 	RefCountPtr<RenderObjClass> WingModel;				// +0x168 the wing (on the hull's '~02')	// NAME 3 agree qwen+sonnet; was Unknown168

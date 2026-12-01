@@ -38,7 +38,7 @@
 
 
 // 0xB83820: the buttons, gadgets 13..17 (tooltips from section 'UI_PDA_CARGO'; 'BUTTON03' twice: sort and reverse)
-static const char *CargoButtonNames[UIPdaCargoClass::NUM_BUTTONS] = {	// NAME 3 agree qwen+sonnet: neutral (D10)
+static const char *CargoButtonNames[PDACargoInterface::NUM_BUTTONS] = {	// NAME 3 agree qwen+sonnet: neutral (D10)
 	"BUTTON01",
 	"BUTTON02",
 	"BUTTON03",
@@ -65,7 +65,7 @@ static const char *CargoFilterNames[] = {	// NAME 3 agree qwen+sonnet: neutral (
 
 // the dead FilterName.size() (D272, no bytes) sends FilterName("")'s _Eos out of line and inlines the Get_String assignment's, as the client (the vault's 0x656FF0)
 // 0x5CF9B0
-UIPdaCargoClass::UIPdaCargoClass(SpaceClientClass *client, PDAInterface *pda) :
+PDACargoInterface::PDACargoInterface(SpaceClientClass *client, PDAInterface *pda) :	// NAME 5 thunk C
 	UIInvClass(client, 10),
 	PDA(pda),
 	Slider(NULL),
@@ -85,7 +85,7 @@ UIPdaCargoClass::UIPdaCargoClass(SpaceClientClass *client, PDAInterface *pda) :
 }
 
 // 0x5CFCE0
-UIPdaCargoClass::~UIPdaCargoClass()
+PDACargoInterface::~PDACargoInterface()	// NAME 5 thunk C
 {
 	TheFontManager->Remove(InterfaceMesh.Peek());
 	Unknown_BE67BC->Unload("fa_pdainv.ini");
@@ -111,7 +111,7 @@ UIPdaCargoClass::~UIPdaCargoClass()
 
 // the button id written i + N at each use (no id local): the client's induction order (slot, name, id)
 // 0x5CFE40
-void UIPdaCargoClass::Unknown_54()
+void PDACargoInterface::Unknown_54()	// NAME 1 neutral
 {
 	UIInvClass::Unknown_54();
 	InterfaceMesh = Create_Get(WW3DAssetManager::Get_Instance()->Create_Render_Obj("TSI04A"));
@@ -179,7 +179,7 @@ void UIPdaCargoClass::Unknown_54()
 
 
 // 0x5D03E0
-void UIPdaCargoClass::Activate()
+void PDACargoInterface::Activate()
 {
 	FAIL_IF(!InterfaceMesh) return;
 	FAIL_IF(!Get_Client()) return;
@@ -202,7 +202,7 @@ void UIPdaCargoClass::Activate()
 
 
 // 0x5D05E0
-void UIPdaCargoClass::Deactivate()
+void PDACargoInterface::Deactivate()
 {
 	if (Active) {
 		if (OptionManagerClass::Instance) {
@@ -215,7 +215,7 @@ void UIPdaCargoClass::Deactivate()
 
 
 // 0x5D0620
-bool UIPdaCargoClass::Process_Input(int key)
+bool PDACargoInterface::Process_Input(int key)
 {
 	switch (key) {
 		case 14:
@@ -264,7 +264,7 @@ bool UIPdaCargoClass::Process_Input(int key)
 
 
 // 0x5D09B0
-void UIPdaCargoClass::Unknown_60()
+void PDACargoInterface::Unknown_60()	// NAME 1 neutral
 {
 	Update_Credits(false);
 	Filter->Unknown_60();
@@ -273,7 +273,7 @@ void UIPdaCargoClass::Unknown_60()
 
 
 // 0x5D09E0
-void UIPdaCargoClass::Unknown_7C(UIViewClass *view, bool arg)
+void PDACargoInterface::Unknown_7C(UIViewClass *view, bool arg)	// NAME 1 neutral
 {
 	if (View != view) {
 		UIInvClass::Unknown_7C(view, arg);
@@ -285,22 +285,22 @@ void UIPdaCargoClass::Unknown_7C(UIViewClass *view, bool arg)
 
 
 // 0x5D0A20
-void UIPdaCargoClass::Unknown_5D0A20(bool on)
+void PDACargoInterface::Unknown_5D0A20(bool on)	// NAME 1 neutral
 {
 	ClickSelects = on;
 }
 
 template<class C> inline C *Cargo_Find_Valid(DeltaContainer *root, const char *str) { AuxDataName n(str); C *t = Unknown_Find_Field<C>(root, n); return (t && t->Unknown70) ? t : NULL; } template<class C> inline C *Cargo_Find_Valid_Outer(DeltaContainer *root, const char *str) { return Cargo_Find_Valid<C>(root, str); } template<class C> inline C *Cargo_Find_Changed(DeltaContainer *root, const char *str) { AuxDataName n(str); C *t = Unknown_Find_Field<C>(root, n); return (t && t->Unknown70 > 1) ? t : NULL; } // NAME 1: neutral; two lookup layers as ui_attrb_skills.cpp 0x54A640
 // 0x5D0A50
-void UIPdaCargoClass::Update_Credits(bool all)
+void PDACargoInterface::Update_Credits(bool all)
 {
 	DeltaContainer *aux = (DeltaContainer *)Client->As_Space_Client()->AuxData;
-	MoneyClass money;
-	DeltaTemplateClass<MoneyClass> *field;
+	MoneyType money;	// NAME 2 builder
+	DeltaTemplateClass<MoneyType> *field;	// NAME 2 builder
 	if (all) {
-		field = Cargo_Find_Valid_Outer<DeltaTemplateClass<MoneyClass> >(aux, "Money");
+		field = Cargo_Find_Valid_Outer<DeltaTemplateClass<MoneyType> >(aux, "Money");
 	} else {
-		field = Cargo_Find_Changed<DeltaTemplateClass<MoneyClass> >(aux, "Money");
+		field = Cargo_Find_Changed<DeltaTemplateClass<MoneyType> >(aux, "Money");
 	}
 	if (!all && !field) return;
 	if (field) money = field->Value;
@@ -314,7 +314,7 @@ void UIPdaCargoClass::Update_Credits(bool all)
 
 // the client's format strings 'Inv_Sort%d_Name' / _primary / _secondary / _tertiary (0xB83A7C, 0xB83A64, 0xB83A48, 0xB83A30)
 // 0x5D0D20
-void UIPdaCargoClass::Unknown_5D0D20(bool reverse)
+void PDACargoInterface::Unknown_5D0D20(bool reverse)	// NAME 1 neutral
 {
 	OptionManagerClass *options = OptionManagerClass::Instance;
 	if (options) {

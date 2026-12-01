@@ -437,12 +437,12 @@ typedef DeltaDerivedItemArrayClass<DeltaBuffClass> DeltaBuffsClass;
 
 
 // vtable 0xB00AB0 (e.g. Ship.BaseStats)
-// NAME 2 net7: Net-7 AuxStats confirmed by structure (C# fields = ours (same names, same order); Net-7 Construct 15 children = ours); C# ShipStats
-class DeltaStatsClass : public DeltaContainer
+// NAME 5: thunk order A, binary.md 5.11; before the rename NAME 4: Net-7 AuxStats confirmed by structure (C# fields = ours (same names, same order); Net-7 Construct 15 children = ours); C# ShipStats
+class DeltaStatsContainer : public DeltaContainer
 {
 public:
 #if defined(AUX_ROOTS_ALL) || defined(AUX_CTORS_SHIP)
-	DeltaStatsClass(const char *name) :
+	DeltaStatsContainer(const char *name) :
 		DeltaContainer(name),
 		Defense("Defense"),
 		MissileDefense("MissileDefense"),
@@ -477,7 +477,7 @@ public:
 		Add(&ResistPsionic);
 	}
 #else
-	DeltaStatsClass(const char *name);
+	DeltaStatsContainer(const char *name);
 #endif
 
 	DeltaTemplateClass<int> Defense;	// +0x9C
@@ -543,7 +543,7 @@ public:
 	DeltaTemplateClass<DurationClass> WarpTriggerTime;	// +0x1640
 	DeltaShakeClass Shake;	// +0x16D0
 	DeltaShipInvClass Inventory;	// +0x1990
-	DeltaTemplateClass<MoneyClass> TradeMoney;	// +0x2090
+	DeltaTemplateClass<MoneyType> TradeMoney;	// +0x2090
 	DeltaArrayClass<float> VisibleQuadrantDamagePercent;	// +0x2120
 	DeltaArrayClass<ProjectedDecalClass> DamageSpot;	// +0x21BC
 	DeltaArrayClass<ProjectedDecalClass> DamageLine;	// +0x2258
@@ -553,8 +553,8 @@ public:
 	int Unknown2398;	// +0x2398  // NAME 1: neutral (D10): a member, not a field of the tree
 	DeltaLegoClass Legos;	// +0x239C
 	DeltaBuffsClass BuffArray;	// +0x255C
-	DeltaStatsClass BaseStats;	// +0x25F8
-	DeltaStatsClass CurrentStats;	// +0x2E8C
+	DeltaStatsContainer BaseStats;	// +0x25F8
+	DeltaStatsContainer CurrentStats;	// +0x2E8C
 	DeltaTemplateClass<int> EngineThrustState;	// +0x3720
 	DeltaTemplateClass<int> EngineTrailType;	// +0x37A8
 	DeltaString GuildName;	// +0x3830
@@ -1093,7 +1093,7 @@ inline DeltaShipClass::DeltaShipClass(int unknown) :
 	WarpTriggerTime("WarpTriggerTime", 0),
 	Shake("Shake"),
 	Inventory("Inventory"),
-	TradeMoney("TradeMoney", MoneyClass(0)),
+	TradeMoney("TradeMoney", MoneyType(0)),
 	VisibleQuadrantDamagePercent("VisibleQuadrantDamagePercent", 4, 1.0f),
 	DamageSpot("DamageSpot", 15),
 	DamageLine("DamageLine", 10),
@@ -1247,8 +1247,8 @@ inline DeltaManufacturingLabClass::DeltaManufacturingLabClass(int unknown) :
 	ManufactureTarget("ManufactureTarget", 2),
 	ManufactureComponents("ManufactureComponents", 6),
 	ManufactureOverride("ManufactureOverride", 1),
-	NegotiatedCost("NegotiatedCost", MoneyClass(0)),
-	BaseCost("BaseCost", MoneyClass(0)),
+	NegotiatedCost("NegotiatedCost", MoneyType(0)),
+	BaseCost("BaseCost", MoneyType(0)),
 	PrimaryCategories("PrimaryCategories", 2),
 	KnownFormula("KnownFormula", 500),
 	PreviousAttempts("PreviousAttempts", 15),

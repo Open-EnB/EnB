@@ -23,7 +23,7 @@
 
 class SpaceClientClass;
 
-class ClientItemPropertySpecialProfessionRequirementClass : public ClientItemPropertySpecialClass  // NAME 3 agree qwen+sonnet: class-from-file (D24) for client_item_property_special_profession_requirement.cpp (__FILE__ 0xB780B4); table 0xAEDFAC, 0x3C bytes
+class ClientItemPropertySpecialProfessionRequirementClass : public ClientItemSpecialProperty  // NAME 3 agree qwen+sonnet: class-from-file (D24) for client_item_property_special_profession_requirement.cpp (__FILE__ 0xB780B4); table 0xAEDFAC, 0x3C bytes
 {
 public:
 	static RefCountPtr<ClientItemPropertySpecialProfessionRequirementClass> Create(SpaceClientClass *space_client, int professions);	// 0x52CF90 (sort order 4; G_ASSERT(0) for none, line 37)  // NAME 3 agree qwen+sonnet [professions 1 neutral]: as the effect's / the bits it tests

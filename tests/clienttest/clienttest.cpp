@@ -1551,7 +1551,7 @@ static void Test_Recustomize(SpaceClientClass *client)
 	client->StarbaseView = (UIViewClass *)view;
 	// 129 and 131 are called directly: their cost classes (shipcust / recustomization costs) are stand-ins here, so
 	// the packets can't go through Build and the factory; 133 goes through the connection
-	ShipCustDescClass desc;
+	ShipCustomizationDesc desc;
 	ShipRecustomizationCostClass ship_cost;
 	RecustomizationCostClass avatar_cost;
 	RecustomizeShipStartPacketClass ship_start(1, desc, ship_cost, 2, 3, 4, 5);

@@ -41,7 +41,7 @@ class Repo(unittest.TestCase):
         self.base = self.commit('base', {
             'app/client/thing.cpp': '// thing\nint Thing::Old(int a)\n{\n\treturn a;\n}\n',
             STUBS: '// stand-ins\nvoid Unrelated_Free(int)\n{\n}\n\n'
-                   'char *Value_To_String(char *buf, int size, const MoneyClass &value)\n{\n\treturn buf;\n}\n',
+                   'char *Value_To_String(char *buf, int size, const MoneyType &value)\n{\n\treturn buf;\n}\n',
             UI: '// UI stand-ins\nvoid Thing::Render(int when)\n{\n}\n'
                  'Thing::Thing() { }\n',
             CT: '#include "x.h"\nint SpaceClientOptionsClass::Get() { return 0; }\n'})
@@ -85,10 +85,10 @@ class Repo(unittest.TestCase):
 
     def test_other_overload_passes(self):
         new = self.commit('money', {'app/shared/money.cpp':
-                                    'char *Value_To_String(char *buf, int size, MoneyClass value)\n{\n\treturn buf;\n}\n'})
+                                    'char *Value_To_String(char *buf, int size, MoneyType value)\n{\n\treturn buf;\n}\n'})
         self.assertEqual(self.check(new)[0], [])
         same = self.commit('money2', {'app/shared/money2.cpp':
-                                      'char *Value_To_String(char *b, int n, const MoneyClass& v)\n{\n\treturn b;\n}\n'})
+                                      'char *Value_To_String(char *b, int n, const MoneyType& v)\n{\n\treturn b;\n}\n'})
         self.assertEqual([f[0] for f in self.check(same)[0]], ['Value_To_String'])
 
     def test_standin_deleted_in_same_change_passes(self):
@@ -150,10 +150,10 @@ class Repo(unittest.TestCase):
 class Signature(unittest.TestCase):
     def test_parameters(self):
         sig = standins.signature
-        self.assertEqual(sig('(char *buf, int size, const MoneyClass &value)'),
-                         ('char*', 'int', 'const MoneyClass&'))
-        self.assertEqual(sig('(char* b,int n,const MoneyClass & v)'), ('char*', 'int', 'const MoneyClass&'))
-        self.assertEqual(sig('(MoneyClass)'), ('MoneyClass',))
+        self.assertEqual(sig('(char *buf, int size, const MoneyType &value)'),
+                         ('char*', 'int', 'const MoneyType&'))
+        self.assertEqual(sig('(char* b,int n,const MoneyType & v)'), ('char*', 'int', 'const MoneyType&'))
+        self.assertEqual(sig('(MoneyType)'), ('MoneyType',))
         self.assertEqual(sig('(unsigned int, unsigned long x = 4)'), ('unsigned int', 'unsigned long'))
         self.assertEqual(sig('(void)'), ())
         self.assertEqual(sig('(std::vector<int, A> &v, char buf[])'), ('std::vector<int,A>&', 'char*'))

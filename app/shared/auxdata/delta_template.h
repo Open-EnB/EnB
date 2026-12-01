@@ -44,7 +44,7 @@ public:
 		}
 	}
 
-	T Value;			// +0x84, or +0x88 for an 8-aligned T (MoneyClass)  // NAME 3 agree qwen+sonnet: describes what it does
+	T Value;			// +0x84, or +0x88 for an 8-aligned T (MoneyType)  // NAME 3 agree qwen+sonnet: describes what it does
 
 	static int UnknownGlobal;	// the per-class global at +0x04 (float: 0xC416F0, time: 0xBE3AA4)
 };

@@ -21,7 +21,7 @@
 #include "..\packets\pk.h"
 
 class AvatarDescriptionClass;
-class ShipCustDescClass;
+class ShipCustomizationDesc;
 class ShipCustSettingsClass;
 class LinearBuffer;
 
@@ -61,9 +61,9 @@ class ShipRecustomizationCostClass : public Unknown_PacketDataClass  // NAME 1: 
 public:
 	ShipRecustomizationCostClass();	// 0x8499C0 (the 12 ints 0)
 	ShipRecustomizationCostClass(const ShipRecustomizationCostDataStruct &data);	// 0x8499F0  // NAME 1 [data]: neutral
-	int Unknown_849A30(int slot, ShipCustDescClass *oldship, ShipCustDescClass *newship);	// 0x849A30 (lines 250-252): the slot's cost (inline in 0x849AC0)  // NAME 5 [slot, oldship, newship]: the FAIL_IFs'
-	int Unknown_849AC0(ShipCustDescClass *oldship, ShipCustDescClass *newship);	// 0x849AC0 (lines 259 / 260): the costs of the slots that differ, summed  // NAME 5 [oldship, newship]: the FAIL_IFs'
-	bool Is_Slot_Changed(int slot, ShipCustDescClass *oldship, ShipCustDescClass *newship);	// 0x849B90: the slot differs  // NAME 3 agree qwen+sonnet [slot 1 neutral, oldship 1 neutral, newship 1 neutral]; was Unknown_849B90: as 0x849A30's
+	int Unknown_849A30(int slot, ShipCustomizationDesc *oldship, ShipCustomizationDesc *newship);	// 0x849A30 (lines 250-252): the slot's cost (inline in 0x849AC0)  // NAME 1 neutral [slot 5 assert, oldship 5 assert, newship 5 assert]: the FAIL_IFs'
+	int Unknown_849AC0(ShipCustomizationDesc *oldship, ShipCustomizationDesc *newship);	// 0x849AC0 (lines 259 / 260): the costs of the slots that differ, summed  // NAME 1 neutral [oldship 5 assert, newship 5 assert]: the FAIL_IFs'
+	bool Is_Slot_Changed(int slot, ShipCustomizationDesc *oldship, ShipCustomizationDesc *newship);	// 0x849B90: the slot differs  // NAME 3 agree qwen+sonnet [slot 1 neutral, oldship 1 neutral, newship 1 neutral]; was Unknown_849B90: as 0x849A30's
 	bool Is_Setting_Changed(ShipCustSettingsClass oldsettings, ShipCustSettingsClass newsettings);	// 0x84A150: a part's colour setting differs  // NAME 3 agree qwen+sonnet [oldsettings 1 neutral, newsettings 1 neutral]; was Unknown_84A150: neutral
 	virtual bool Write(LinearBuffer *buffer);	// +0x00 0x84A1D0
 	virtual bool Read(LinearBuffer *buffer);	// +0x04 0x84A210

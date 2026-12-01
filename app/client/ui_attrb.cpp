@@ -317,12 +317,12 @@ void AttributesPanelClass::Update_Levels(bool all)
 void AttributesPanelClass::Update_Credits(bool all)
 {
 	DeltaContainer *aux = (DeltaContainer *)Client->As_Space_Client()->AuxData;
-	MoneyClass money;
-	DeltaTemplateClass<MoneyClass> *field;
+	MoneyType money;	// NAME 2 builder
+	DeltaTemplateClass<MoneyType> *field;	// NAME 2 builder
 	if (all) {
-		field = Unknown_Find_Set<DeltaTemplateClass<MoneyClass> >(aux, "Money");
+		field = Unknown_Find_Set<DeltaTemplateClass<MoneyType> >(aux, "Money");
 	} else {
-		field = Unknown_Find_Changed<DeltaTemplateClass<MoneyClass> >(aux, "Money");
+		field = Unknown_Find_Changed<DeltaTemplateClass<MoneyType> >(aux, "Money");
 		if (!field) return;
 	}
 	if (field) {

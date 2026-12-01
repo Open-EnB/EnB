@@ -93,7 +93,7 @@ void UIItemExaminationPropertyRouterClass::Unknown_08(ClientItemPropertyAttribut
 	Attributes.Add_Attribute(property);
 }
 
-void UIItemExaminationPropertyRouterClass::Unknown_04(ClientItemPropertySpecialClass *property)
+void UIItemExaminationPropertyRouterClass::Unknown_04(ClientItemSpecialProperty *property)	// NAME 2 builder
 {
 	Specials.Add_Special(property);
 }

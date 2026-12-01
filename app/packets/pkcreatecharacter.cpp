@@ -18,8 +18,8 @@ CreateCharacterPacketClass::CreateCharacterPacketClass(PacketClass *raw) :
 }
 
 // The client calls AvatarDescriptionClass's assignment out of line (0x85CB00, emitted in this object), inlines
-// ShipCustDescClass's and stores the three ints after the members' constructors (assigned in the body)
-CreateCharacterPacketClass::CreateCharacterPacketClass(int unknown0C, int unknown10, const char *name, __int64 unknown60, const AvatarDescriptionClass *desc, const ShipCustDescClass &ship, bool unknown14) :
+// ShipCustomizationDesc's and stores the three ints after the members' constructors (assigned in the body)
+CreateCharacterPacketClass::CreateCharacterPacketClass(int unknown0C, int unknown10, const char *name, __int64 unknown60, const AvatarDescriptionClass *desc, const ShipCustomizationDesc &ship, bool unknown14) :	// NAME 1 neutral [unknown0C 1, unknown10 1, name 2, unknown60 1, desc 2, ship 2, unknown14 1]
 	Unknown2D4(0),
 	Unknown2D8(0),
 	Unknown2DC(0)
@@ -68,7 +68,7 @@ int CreateCharacterPacketClass::Print(char *buffer, int)
 **
 **	* Client 0x85C5F0-0x85D170 (0x85C5C0 is the previous object's guarded static, 0xC416FC; this one's is
 **	  0x85D170): opcode 72, written by hand (builder P7, 2026-10-27): three ints, a 0x41-byte name, an
-**	  __int64, an AvatarDescriptionClass and a ShipCustDescClass. Get_Data_Size counts the description as 0x10C
+**	  __int64, an AvatarDescriptionClass and a ShipCustomizationDesc. Get_Data_Size counts the description as 0x10C
 **	  bytes (0x161 with the rest) and asks only the ship for its size, as the client does.
 **	* The file name is provisional (no assert names it).
 */

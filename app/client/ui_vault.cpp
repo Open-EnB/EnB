@@ -34,7 +34,7 @@
 
 
 // 0xB8C2EC: the buttons, gadgets 37..39 (tooltips from section 'UI_VAULT'; 'BUTTON01' twice: sort and reverse)
-static const char *VaultButtonNames[UIVaultClass::NUM_BUTTONS] = {	// NAME 3 agree qwen+sonnet: neutral (D10)
+static const char *VaultButtonNames[VaultInterface::NUM_BUTTONS] = {	// NAME 3 agree qwen+sonnet: neutral (D10)
 	"EXIT",
 	"BUTTON01",
 	"BUTTON01"
@@ -59,7 +59,7 @@ static const char *VaultFilterNames[] = {	// NAME 3 agree qwen+sonnet: neutral (
 
 // the dead FilterName.size() (D272, no bytes) sends FilterName("")'s _Eos out of line and inlines the Get_String assignment's, as the client
 // 0x656FF0
-UIVaultClass::UIVaultClass(SpaceClientClass *client) :
+VaultInterface::VaultInterface(SpaceClientClass *client) :
 	UIInvClass(client, 17),
 	SortIndex(0),
 	SortReverse(false), FilterName("")
@@ -77,7 +77,7 @@ UIVaultClass::UIVaultClass(SpaceClientClass *client) :
 }
 
 // 0x6572F0
-UIVaultClass::~UIVaultClass()
+VaultInterface::~VaultInterface()	// NAME 5 thunk C
 {
 	TheFontManager->Remove(InterfaceMesh.Peek());
 	Unknown_BE67BC->Unload("fa_vault00a.ini");
@@ -108,7 +108,7 @@ UIVaultClass::~UIVaultClass()
 
 // the button id written i + N at each use (no id local): the client's induction order (slot, name, id)
 // 0x657430
-void UIVaultClass::Unknown_54()
+void VaultInterface::Unknown_54()	// NAME 1 neutral
 {
 	UIInvClass::Unknown_54();
 	InterfaceMesh = Create_Get(WW3DAssetManager::Get_Instance()->Create_Render_Obj("VAULT00"));
@@ -171,7 +171,7 @@ void UIVaultClass::Unknown_54()
 
 
 // 0x657970
-void UIVaultClass::Activate()
+void VaultInterface::Activate()
 {
 	FAIL_IF(!InterfaceMesh) return;
 	if (!Active) {
@@ -182,7 +182,7 @@ void UIVaultClass::Activate()
 }
 
 // 0x6579F0
-void UIVaultClass::Deactivate()
+void VaultInterface::Deactivate()
 {
 	if (Active) {
 		if (OptionManagerClass::Instance) {
@@ -194,14 +194,14 @@ void UIVaultClass::Deactivate()
 }
 
 // 0x657A30
-void UIVaultClass::Unknown_60()
+void VaultInterface::Unknown_60()	// NAME 1 neutral
 {
 	Filter->Unknown_60();
 	UIInvClass::Unknown_60();
 }
 
 // 0x657A60
-void UIVaultClass::Unknown_7C(UIViewClass *view, bool arg)
+void VaultInterface::Unknown_7C(UIViewClass *view, bool arg)	// NAME 1 neutral
 {
 	if (View != view) {
 		UIInvClass::Unknown_7C(view, arg);
@@ -213,7 +213,7 @@ void UIVaultClass::Unknown_7C(UIViewClass *view, bool arg)
 
 // the filter's tail nested in the non-empty test: one shared exit, the client's late ebx / ebp / edi pushes
 // 0x657AA0
-bool UIVaultClass::Process_Input(int key)
+bool VaultInterface::Process_Input(int key)
 {
 	switch (key) {
 		case 37:
@@ -253,7 +253,7 @@ bool UIVaultClass::Process_Input(int key)
 
 // the client's format strings 'Inv_Sort%d_Name' / _primary / _secondary / _tertiary (0xB83A7C, 0xB83A64, 0xB83A48, 0xB83A30)
 // 0x657DA0
-void UIVaultClass::Change_Sort(bool reverse)
+void VaultInterface::Change_Sort(bool reverse)
 {
 	OptionManagerClass *options = OptionManagerClass::Instance;
 	if (options) {

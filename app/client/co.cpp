@@ -1514,8 +1514,8 @@ void ClientObjectClass::Unknown_6FBEF0()
 
 
 
-	DeltaStatsClass *stats;
-	{ AuxDataName stats_name("CurrentStats"); stats = Unknown_Find_Valid_2L<DeltaStatsClass>(this, stats_name); }
+	DeltaStatsContainer *stats;	// NAME 2 builder
+	{ AuxDataName stats_name("CurrentStats"); stats = Unknown_Find_Valid_2L<DeltaStatsContainer>(this, stats_name); }	// NAME 2 builder
 
 	int level = 1;
 	if (stats) {
@@ -2645,7 +2645,7 @@ void ClientObjectClass::Get_Display_Name(std::string &text)
 
 
 }
-template class UnknownRTTIClass<DeltaStatsClass>;	// the CurrentStats find's Cast 0x7099F0: the client calls it out of line (0x6FC0F3 in 0x6FBEF0, whose copy here inlines it: parked, inline budget)
+template class UnknownRTTIClass<DeltaStatsContainer>;	// the CurrentStats find's Cast 0x7099F0: the client calls it out of line (0x6FC0F3 in 0x6FBEF0, whose copy here inlines it: parked, inline budget)
 /*
 **	Reconstruction notes (T11, 2026-10-27)
 **

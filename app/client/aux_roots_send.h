@@ -156,7 +156,7 @@ DeltaMission::DeltaMission(const char *name) :
 inline
 DeltaPlayerClass::DeltaPlayerClass() :
 	UnknownSendRootClass(0, "Player"),
-	Money("Money", MoneyClass(0)),
+	Money("Money", MoneyType(0)),
 	XPDebt("XPDebt"),
 	SecureInventory("SecureInventory", 96),
 	VendorInventory("VendorInventory", 128),

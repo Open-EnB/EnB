@@ -1,6 +1,6 @@
 #include "client_item_property_special.h"
 
-ClientItemPropertySpecialClass::ClientItemPropertySpecialClass(int sort_order, const std::string &tooltip, int unknown_1c, int unknown_20) :
+ClientItemSpecialProperty::ClientItemSpecialProperty(int sort_order, const std::string &tooltip, int unknown_1c, int unknown_20) :	// NAME 5 thunk A
 	SortOrder(sort_order),
 	Tooltip(tooltip),
 	Unknown1C(unknown_1c),
@@ -8,21 +8,21 @@ ClientItemPropertySpecialClass::ClientItemPropertySpecialClass(int sort_order, c
 {
 }
 
-ClientItemPropertySpecialClass::~ClientItemPropertySpecialClass()
+ClientItemSpecialProperty::~ClientItemSpecialProperty()	// NAME 5 thunk A
 {
 }
 
-int ClientItemPropertySpecialClass::Unknown_08()
+int ClientItemSpecialProperty::Unknown_08()	// NAME 1 neutral
 {
 	return(Unknown1C);
 }
 
-std::string ClientItemPropertySpecialClass::Get_Tooltip()
+std::string ClientItemSpecialProperty::Get_Tooltip()
 {
 	return(Tooltip);
 }
 
-void ClientItemPropertySpecialClass::Accept(ClientItemPropertyVisitorClass *visitor)
+void ClientItemSpecialProperty::Accept(ClientItemPropertyVisitorClass *visitor)	// NAME 2 builder [visitor 2]
 {
 	visitor->Unknown_04(this);
 }

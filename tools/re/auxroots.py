@@ -20,7 +20,7 @@ are classes whose constructor takes the count and adds `new` elements named "%d"
 format 0xB71A6C, its assert 'item' in ..\\shared/auxdata/delta_array.h line 71).
 
 Leaf types by vtable: string DeltaString, float/int/bool/time/money DeltaTemplateClass<T>
-(T = float, int, bool, DurationClass, MoneyClass), 0xAEAE54 DeltaInterpolator; every other
+(T = float, int, bool, DurationClass, MoneyType), 0xAEAE54 DeltaInterpolator; every other
 leaf vtable gets a value type of its own (enum: `Unknown<VT>Enum`; 12-byte colour, 12/16/20-byte
 blobs: `Unknown<VT>Type`; the client's name where its KVPair's Get_Type_Name gives one, CLIENT_TYPES)
 with the conversions KVPairTemplateClass needs.
@@ -114,7 +114,7 @@ LEAF = {
     0xB00D34: ('DeltaTemplateClass<int>', None),
     0xB00D8C: ('DeltaTemplateClass<bool>', None),
     0xAEB1EC: ('DeltaTemplateClass<DurationClass>', None),
-    0xAEAFB8: ('DeltaTemplateClass<MoneyClass>', None),
+    0xAEAFB8: ('DeltaTemplateClass<MoneyType>', None),
     # C5 (AR, run 2026-11-16): its slot +0x00 0x703D50 builds KVPairTemplateClass<Vector3> (0xAEB484) with the
     # accessor 0xB01B2C, whose Set 0x705FD0 compares with fld / fcomp: wwmath's Vector3 (aux_roots.h declares
     # strconv_lib.cpp's conversions 0x4A3750 / 0x4A3810 and Type_Name 'Vector3')
@@ -620,7 +620,7 @@ class Gen:
         if f['type'] == 'bool':
             return 'true' if v else 'false'
         if f['type'] == 'money':
-            return f'MoneyClass({i})'
+            return f'MoneyType({i})'
         if f['type'] == 'enum' and cls != 'DeltaTemplateClass<unsigned int>':
             return f'({cls[len("DeltaTemplateClass<"):-1]}){i}'
         return str(i)
@@ -739,9 +739,9 @@ class Gen:
                 ctor_args += ', "' + f.get('default', '').replace('\\', '\\\\').replace('"', '\\"') + '"'
             elif 'value' in f and not (f['type'] == 'money' and f['value'] == 0):
                 ctor_args += ', ' + self.literal(f, cls)
-            elif cls == 'DeltaTemplateClass<MoneyClass>':
-                # a zeroed temporary (MoneyClass() leaves it as it is)
-                ctor_args += ', MoneyClass(0)'
+            elif cls == 'DeltaTemplateClass<MoneyType>':
+                # a zeroed temporary (MoneyType() leaves it as it is)
+                ctor_args += ', MoneyType(0)'
             elif cls == 'DeltaTemplateClass<DurationClass>':
                 # the client passes a zeroed time (two zero stores into the temporary, 0x707430)
                 ctor_args += ', 0'

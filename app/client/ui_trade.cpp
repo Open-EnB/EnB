@@ -690,9 +690,9 @@ void TradeInterfaceClass::Update_Category_Buttons()
 void TradeInterfaceClass::Update_Credits(bool force)
 {
 	DeltaContainer *aux = (DeltaContainer *)Client->As_Space_Client()->AuxData;
-	DeltaTemplateClass<MoneyClass> *t = Unknown_Find_Valid<DeltaTemplateClass<MoneyClass> >(aux, "Money");
+	DeltaTemplateClass<MoneyType> *t = Unknown_Find_Valid<DeltaTemplateClass<MoneyType> >(aux, "Money");	// NAME 1 neutral
 	if (t) {
-		MoneyClass money = t->Value;
+		MoneyType money = t->Value;	// NAME 2 builder
 		if (operator!=(Money, money) || force) {
 			Money = money;
 			FontSys *font = TheFontManager->Get_Style("credits00_ce02a", Get_Interface_Mesh());
@@ -701,7 +701,7 @@ void TradeInterfaceClass::Update_Credits(bool force)
 		}
 		return;
 	}
-	Money = MoneyClass((unsigned int)-1);
+	Money = MoneyType((unsigned int)-1);
 }
 
 // @0x652670
@@ -735,11 +735,11 @@ void TradeInterfaceClass::Unknown_652890()
 		FAIL_IF(!trade_render) return;
 		InvDataPeekClass *peek = trade_render->Peek_Inv_Data()->Unknown_688830();
 		int slot = trade_render->Unknown20;
-		MoneyClass price = peek->Get_Price(slot);
+		MoneyType price = peek->Get_Price(slot);	// NAME 2 builder
 		std::string name("");
 		int count;
 		Unknown_5A00C0(&count, &name);
-		MoneyClass total = (float)count * price;
+		MoneyType total = (float)count * price;	// NAME 2 builder
 		char text[128];
 		_snprintf(text, sizeof(text), "Confirm purchase of %d %s for %s credits?", count, name.c_str(), total.Amount_As_Text(true).c_str());
 		Get_View()->Get_Unknown34()->Unknown_588A70("BUY_CONFIRMATION", false, text, 320, false, false);
@@ -781,14 +781,14 @@ void TradeInterfaceClass::Show_Loss_Warning(bool arg, bool significant)
 void TradeInterfaceClass::Ask_Sell_Stack_Confirmation()
 {
 	Unknown174 = 4;
-	MoneyClass total;
+	MoneyType total;	// NAME 2 builder
 	RefCountPtr<UIInvClass> cargo = PDA->Unknown_695630();
 	if (cargo) {
 		int slot = cargo->SelectedSlot;
 		InvDataPeekClass *peek = cargo->Unknown_59FE10()->Unknown_688830();
-		MoneyClass price = peek->Get_Price(slot);
+		MoneyType price = peek->Get_Price(slot);	// NAME 2 builder
 		unsigned int count = peek->Get_Stack_Count(slot);
-		MoneyClass extra;
+		MoneyType extra;	// NAME 2 builder
 		total = price * (float)count + extra;
 	}
 	char text[128];
@@ -883,10 +883,10 @@ void TradeInterfaceClass::Sell_Item(bool arg)
 	if (cargo) {
 		int slot = cargo->SelectedSlot;
 		InvDataPeekClass *peek = cargo->Unknown_59FE10()->Unknown_688830();
-		MoneyClass price = peek->Get_Price(slot);
+		MoneyType price = peek->Get_Price(slot);	// NAME 2 builder
 		float value = peek->Get_Average_Cost(slot);
-		if (peek->Get_Item(slot, false)->ItemType == 13 && operator<(price, MoneyClass((__int64)value))) {
-			bool significant = operator<(price, MoneyClass((__int64)(value * 0.5f)));
+		if (peek->Get_Item(slot, false)->ItemType == 13 && operator<(price, MoneyType((__int64)value))) {
+			bool significant = operator<(price, MoneyType((__int64)(value * 0.5f)));	// NAME 2 builder
 			Show_Loss_Warning(arg, significant);
 		} else {
 			cargo->Unknown_5A03B0(arg);
@@ -920,7 +920,7 @@ void TradeInterfaceClass::Unknown_653450()
 	bool by_name = OptionManagerClass::Instance->Get_Bool("Trade_Sort_By_Name");
 	for (int i = 0; i < SlotData->Unknown_6A7990(); i++) {
 		int slot = SlotData->Unknown_6A7A00(i);
-		MoneyClass price = peek->Get_Price(slot);
+		MoneyType price = peek->Get_Price(slot);	// NAME 2 builder
 		std::string name("");
 		ItemTemplateClass *item = peek->Get_Item(slot, true);	// NAME 2 builder: the slot's item template
 		if (item) name = item->Name;
@@ -933,7 +933,7 @@ void TradeInterfaceClass::Unknown_653450()
 				if (other_item) other = other_item->Name;
 				if (name.compare(other) < 0) { ShownSlots.insert(it, slot); goto inserted; }
 			} else {
-				MoneyClass other = peek->Get_Price(other_slot);
+				MoneyType other = peek->Get_Price(other_slot);	// NAME 2 builder
 				if (operator<(price, other)) { ShownSlots.insert(it, slot); goto inserted; }
 			}
 		}

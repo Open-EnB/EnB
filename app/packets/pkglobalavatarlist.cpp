@@ -2,10 +2,10 @@
 #include "pkglobalavatarlist.h"
 #include <stdio.h>
 #include "..\shared\auth_product.h"
-GlobalAvatarListPacketClass::GlobalAvatarListPacketClass(LoginCharacterClass *characters, AvatarDescriptionClass *avatars, const std::list<LoginGalaxyClass> *galaxies)
+GlobalAvatarListPacketClass::GlobalAvatarListPacketClass(CharacterInfoClass *characters, AvatarDescriptionClass *avatars, const std::list<LoginGalaxyClass> *galaxies)	// NAME 2 builder
 {
 	if (characters == NULL) {
-		characters = new LoginCharacterClass[5];
+		characters = new CharacterInfoClass[5];
 	}
 	Characters = characters;
 	if (avatars == NULL) {
@@ -19,7 +19,7 @@ GlobalAvatarListPacketClass::GlobalAvatarListPacketClass(LoginCharacterClass *ch
 
 GlobalAvatarListPacketClass::GlobalAvatarListPacketClass(PacketClass *raw)
 {
-	Characters = new LoginCharacterClass[5];
+	Characters = new CharacterInfoClass[5];
 	Avatars = new AvatarDescriptionClass[5];
 	for (int i = 0; i < 5; i++) {
 		raw->Get(&Characters[i]);

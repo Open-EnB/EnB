@@ -24,7 +24,7 @@ template<> char *KVPairTemplateClass<__int64>::Get_Value_String(char *buf, int s
 }
 
 // 0x8C06E0
-LoginCharacterClass::LoginCharacterClass() :
+CharacterInfoClass::CharacterInfoClass() :	// NAME 5 thunk A
 	Slot(0), Sector(0), Galaxy_ID(0), Save_Count(0), ID(0), Account_ID(0), Admin_Level(0), GM_Flag(0),
 	Level_Combat(0), Level_Explore(0), Level_Trade(0)
 {
@@ -32,12 +32,12 @@ LoginCharacterClass::LoginCharacterClass() :
 }
 
 // 0x8C0750
-LoginCharacterClass::~LoginCharacterClass()
+CharacterInfoClass::~CharacterInfoClass()	// NAME 5 thunk A
 {
 }
 
 // 0x8C0770
-bool LoginCharacterClass::Write(LinearBuffer *buffer)
+bool CharacterInfoClass::Write(LinearBuffer *buffer)	// NAME 2 builder [buffer 2]
 {
 	{
 		int net = htonl(Slot);
@@ -88,7 +88,7 @@ bool LoginCharacterClass::Write(LinearBuffer *buffer)
 }
 
 // 0x8C0940
-bool LoginCharacterClass::Read(LinearBuffer *buffer)
+bool CharacterInfoClass::Read(LinearBuffer *buffer)	// NAME 2 builder [buffer 2]
 {
 	buffer->Read(&Slot, 4);
 	Slot = ntohl(Slot);
@@ -117,13 +117,13 @@ bool LoginCharacterClass::Read(LinearBuffer *buffer)
 }
 
 // 0x8C0AC0
-int LoginCharacterClass::Get_Encoded_Size()
+int CharacterInfoClass::Get_Encoded_Size()
 {
 	return(0x85);
 }
 
 // 0x8C0AE0
-void LoginCharacterClass::Unknown_00(KVEncoderClass *object)
+void CharacterInfoClass::Unknown_00(KVEncoderClass *object)	// NAME 1 neutral [object 2]
 {
 	KVEncoderClass *visitor = object;
 

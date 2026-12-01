@@ -25,7 +25,7 @@ class CreateCharacterPacketClass : public UnknownPacketBaseClass  // NAME 3 agre
 public:
 	CreateCharacterPacketClass(PacketClass *raw);	// 0x85C5F0	// NAME 3 agree qwen+sonnet
 	virtual ~CreateCharacterPacketClass();	// +0x00 0x85C7D0 / 0x85CF80
-	CreateCharacterPacketClass(int unknown0C, int unknown10, const char *name, __int64 unknown60, const AvatarDescriptionClass *desc, const ShipCustDescClass &ship, bool unknown14);	// 0x85C800
+	CreateCharacterPacketClass(int unknown0C, int unknown10, const char *name, __int64 unknown60, const AvatarDescriptionClass *desc, const ShipCustomizationDesc &ship, bool unknown14);	// 0x85C800	// NAME 1 neutral [unknown0C 1, unknown10 1, name 2, unknown60 1, desc 2, ship 2, unknown14 1]
 	virtual PacketClass *Encode();	// +0x04 0x85D000  // NAME 5: thunk order confirmed, binary.md 5.11
 	virtual bool Process_Packet(void *client);	// +0x08 0x868040 (clientstub.cpp l.104)
 	virtual int Get_Data_Size();	// +0x0C 0x85D110
@@ -38,7 +38,7 @@ public:
 	char Name[0x41];	// +0x18 (0x41 bytes on the wire)  // NAME 3 agree qwen+sonnet: what the value constructor copies into it (a string)
 	__int64 Unknown60;	// +0x60  // NAME 1: neutral (D10)
 	AvatarDescriptionClass Desc;	// +0x68  // NAME 2: what it holds
-	ShipCustDescClass Ship;	// +0x174  // NAME 2: what it holds
+	ShipCustomizationDesc Ship;	// +0x174  // NAME 2: what it holds
 	int Unknown2D4;	// +0x2D4 (0; not in the message)  // NAME 1: neutral (D10)
 	int Unknown2D8;	// +0x2D8 (0)  // NAME 1: neutral (D10)
 	int Unknown2DC;	// +0x2DC (0)  // NAME 1: neutral (D10)

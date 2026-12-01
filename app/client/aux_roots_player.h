@@ -152,7 +152,7 @@ class DeltaPlayerClass : public UnknownSendRootClass
 public:
 	DeltaPlayerClass();
 
-	DeltaTemplateClass<MoneyClass> Money;	// +0xB0
+	DeltaTemplateClass<MoneyType> Money;	// +0xB0
 	DeltaTemplateClass<int> XPDebt;	// +0x140
 	DeltaItemArrayClass<DeltaItemClass> SecureInventory;	// +0x1C8
 	DeltaItemArrayClass<DeltaItemClass> VendorInventory;	// +0x264

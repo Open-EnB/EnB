@@ -53,13 +53,13 @@ rel	0x4FEDB0	sym-missing	?_Eos@?$basic_string@DU?$char_traits@D@std@@V?$allocato
 rel	0x5443F0	data-content	Unknown_B796A8	0xB796A4	codegen	session 0 (R6): classed codegen / noise / names, or fixed elsewhere
 rel	0x5443F0	data-content	Unknown_B796A8	0xB796AC	codegen	session 0 (R6): classed codegen / noise / names, or fixed elsewhere
 rel	0x5443F0	data-missing	?UnknownGlobal@?$DeltaTemplateClass@W4UnknownB013ECEnum@@@@2HA		codegen	session 0 (R6 mset): classed codegen / noise / names, or fixed elsewhere
-rel	0x544D80	data-missing	?UnknownGlobal@?$DeltaTemplateClass@VMoneyClass@@@@2HA		codegen	session 0 (R6 mset): classed codegen / noise / names, or fixed elsewhere
+rel	0x544D80	data-missing	?UnknownGlobal@?$DeltaTemplateClass@VMoneyType@@@@2HA		codegen	session 0 (R6 mset): classed codegen / noise / names, or fixed elsewhere
 rel	0x544D80	data-missing	?UnknownGlobal@?$DeltaTemplateClass@M@@2HA		codegen	session 0 (R6 mset): classed codegen / noise / names, or fixed elsewhere
 rel	0x545190	call	DeltaContainer::Get_Lookup	0x546710	codegen	session 0 (R6): classed codegen / noise / names, or fixed elsewhere
 rel	0x545190	call	?Cast@?$UnknownRTTIClass@V?$DeltaTemplateClass@M@@@@SAPAV?$DeltaTemplateClass@M@@PAVDeltaClass@@@Z	0x546710	codegen	session 0 (R6): classed codegen / noise / names, or fixed elsewhere
 rel	0x545190	sym-missing	DeltaContainer::Get_Lookup		codegen	session 0 (R6): classed codegen / noise / names, or fixed elsewhere
 rel	0x545190	sym-missing	LookupClass::Find		codegen	session 0 (R6 mset): classed codegen / noise / names, or fixed elsewhere
-rel	0x545190	data-missing	?UnknownGlobal@?$DeltaTemplateClass@VMoneyClass@@@@2HA		codegen	session 0 (R6 mset): classed codegen / noise / names, or fixed elsewhere
+rel	0x545190	data-missing	?UnknownGlobal@?$DeltaTemplateClass@VMoneyType@@@@2HA		codegen	session 0 (R6 mset): classed codegen / noise / names, or fixed elsewhere
 rel	0x545190	data-missing	?UnknownGlobal@?$DeltaTemplateClass@M@@2HA		codegen	session 0 (R6 mset): classed codegen / noise / names, or fixed elsewhere
 rel	0x545190	sym-missing	?Cast@?$UnknownRTTIClass@V?$DeltaTemplateClass@M@@@@SAPAV?$DeltaTemplateClass@M@		codegen	session 0 (R6): classed codegen / noise / names, or fixed elsewhere
 rel	0x545610	data-content	Unknown_B796A8	0xB796A0	codegen	session 0 (R6): classed codegen / noise / names, or fixed elsewhere

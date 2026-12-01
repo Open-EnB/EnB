@@ -23,7 +23,7 @@ public:
 
 	DeltaTemplateClass<int> ItemTemplateID;	// +0x9C
 	DeltaTemplateClass<int> StackCount;	// +0x124
-	DeltaTemplateClass<MoneyClass> Price;	// +0x1B0
+	DeltaTemplateClass<MoneyType> Price;	// +0x1B0
 	DeltaTemplateClass<float> AveCost;	// +0x240
 	DeltaTemplateClass<float> Structure;	// +0x2C8
 	DeltaTemplateClass<float> Quality;	// +0x350

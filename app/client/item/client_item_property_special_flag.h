@@ -20,7 +20,7 @@
 #include <string>
 #include <vector>
 
-class ClientItemPropertySpecialFlagClass : public ClientItemPropertySpecialClass  // NAME 3 agree qwen+sonnet: class-from-file (D24) for client_item_property_special_flag.cpp, itself a NAME 2; table 0xAEE128, 0x34 bytes
+class ClientItemPropertySpecialFlagClass : public ClientItemSpecialProperty  // NAME 3 agree qwen+sonnet: class-from-file (D24) for client_item_property_special_flag.cpp, itself a NAME 2; table 0xAEE128, 0x34 bytes
 {
 public:
 	static RefCountPtr<ClientItemPropertySpecialFlagClass> Create(int sort_order, const std::string &text, const std::string &tooltip, int unknown_1c, int unknown_20);	// 0x52F9E0  // NAME 3 agree qwen+sonnet [sort_order 1 neutral, text 1 neutral, tooltip 1 neutral, unknown_1c 1 neutral, unknown_20 1 neutral]: as the effect's / the members they fill

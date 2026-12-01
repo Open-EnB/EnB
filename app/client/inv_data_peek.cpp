@@ -133,7 +133,7 @@ int InvDataPeekClass::Get_Item_Template_ID(int slot) { return(Get_Field_Value(sl
 int InvDataPeekClass::Get_Stack_Count(int slot) { return(Get_Field_Value(slot, 1, 0)); }
 
 // 0x689DA0 (Peek_Object out of line at 0x689E20)
-MoneyClass InvDataPeekClass::Get_Price(int slot) { return(Peek_Object(slot, 2, MoneyClass())); }
+MoneyType InvDataPeekClass::Get_Price(int slot) { return(Peek_Object(slot, 2, MoneyType())); }	// NAME 2 builder
 
 // 0x689F10
 float InvDataPeekClass::Get_Average_Cost(int slot) { return(Get_Field_Value(slot, 3, 0.0f)); }

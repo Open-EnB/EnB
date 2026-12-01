@@ -25,16 +25,16 @@ UIItemExaminationSpecialsClass::~UIItemExaminationSpecialsClass()
 	List = NULL;
 }
 
-void UIItemExaminationSpecialsClass::Add_Special(ClientItemPropertySpecialClass *special)
+void UIItemExaminationSpecialsClass::Add_Special(ClientItemSpecialProperty *special)
 {
-	RefCountPtr<ClientItemPropertySpecialClass> ptr = Create_Peek(special);
+	RefCountPtr<ClientItemSpecialProperty> ptr = Create_Peek(special);	// NAME 2 builder
 	Specials.push_back(ptr);
 }
 
 void UIItemExaminationSpecialsClass::Rebuild()
 {
 	std::sort(Specials.begin(), Specials.end());
-	for (std::vector< RefCountPtr<ClientItemPropertySpecialClass> >::iterator it = Specials.begin(); it != Specials.end(); ++it) {
+	for (std::vector< RefCountPtr<ClientItemSpecialProperty> >::iterator it = Specials.begin(); it != Specials.end(); ++it) {	// NAME 2 builder
 		RefCountPtr<UIItemExaminationSpecialRowClass> row = Create_NEW(new UIItemExaminationSpecialRowClass(*it, Listener));
 		List->Add_Element(row);
 	}
@@ -46,7 +46,7 @@ void UIItemExaminationSpecialsClass::Clear()
 	Specials.clear();
 }
 
-UIItemExaminationSpecialRowClass::UIItemExaminationSpecialRowClass(const RefCountPtr<ClientItemPropertySpecialClass> &special, GadgetCollectionInterface *listener) :
+UIItemExaminationSpecialRowClass::UIItemExaminationSpecialRowClass(const RefCountPtr<ClientItemSpecialProperty> &special, GadgetCollectionInterface *listener) :	// NAME 2 builder [special 2, listener 2]
 	HorizontalDynamicWindow(0x10),
 	Listener(listener),
 	Gadget(NULL)
@@ -87,7 +87,7 @@ UIItemExaminationSpecialRowClass::~UIItemExaminationSpecialRowClass()
 **	Reconstruction notes (from the retail client.exe, SHA-256 249f8524...51c4).
 **	Original location: assumed e:\build\beta\G\app\Client\ui_item_examination_specials.cpp (interim, D137: the client
 **	holds no string of this file; named after its window section 'ITEM_EXAMINATION_SPECIALS', as
-**	ui_item_examination_attributes.cpp, whose code it repeats for ClientItemPropertySpecialClass).
+**	ui_item_examination_attributes.cpp, whose code it repeats for ClientItemSpecialProperty).
 **
 **	Partial (IE2, run 2026-11-05-night): the constructor 0x537AD0, destructor 0x537F00 (deleting 0x537ED0), Add_Special
 **	0x5380B0, Rebuild 0x538150 and Clear 0x5382B0 exact. IE3 (run 2026-11-10): the row's constructor 0x538350

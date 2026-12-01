@@ -102,8 +102,8 @@ public:
 	DeltaItemArrayClass<DeltaItemClass> ManufactureTarget;	// +0x348
 	DeltaItemArrayClass<DeltaItemClass> ManufactureComponents;	// +0x3E4
 	DeltaItemArrayClass<DeltaItemClass> ManufactureOverride;	// +0x480
-	DeltaTemplateClass<MoneyClass> NegotiatedCost;	// +0x520
-	DeltaTemplateClass<MoneyClass> BaseCost;	// +0x5B0
+	DeltaTemplateClass<MoneyType> NegotiatedCost;	// +0x520
+	DeltaTemplateClass<MoneyType> BaseCost;	// +0x5B0
 	DeltaItemArrayClass<DeltaPrimaryCategoryClass> PrimaryCategories;	// +0x640
 	DeltaItemArrayClass<KnownFormulaData> KnownFormula;	// +0x6DC
 	DeltaItemArrayClass<KnownFormulaData> PreviousAttempts;	// +0x778

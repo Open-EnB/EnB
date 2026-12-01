@@ -1451,8 +1451,8 @@ inline bool UIManuClass::Unknown_All_Levels_Checked()
 // 0x5B4B10 the names of the Min / Max / filter finds block-scoped locals (the client re-addresses them with lea after Get_Lookup; a temporary's ctor result would stay in esi); four dead size reads after the ExpectedQuality site (D272)
 void UIManuClass::Unknown_5B4B10()
 {
-	MoneyClass cost;
-	DeltaTemplateClass<MoneyClass> *negotiated = Unknown_Manu_Raw<DeltaTemplateClass<MoneyClass> >(TargetAuxData, "NegotiatedCost");
+	MoneyType cost;	// NAME 2 builder
+	DeltaTemplateClass<MoneyType> *negotiated = Unknown_Manu_Raw<DeltaTemplateClass<MoneyType> >(TargetAuxData, "NegotiatedCost");	// NAME 2 builder
 	if (negotiated && negotiated->Unknown70) {
 		cost = negotiated->Value;
 	}
@@ -1571,7 +1571,7 @@ void UIManuClass::Unknown_5B5320()
 		}
 	}
 
-	MoneyClass cost;		DeltaTemplateClass<MoneyClass> *negotiated = Unknown_Manu_Raw<DeltaTemplateClass<MoneyClass> >(TargetAuxData, "NegotiatedCost");
+	MoneyType cost;		DeltaTemplateClass<MoneyType> *negotiated = Unknown_Manu_Raw<DeltaTemplateClass<MoneyType> >(TargetAuxData, "NegotiatedCost");	// NAME 2 builder [negotiated 2]
 	if (negotiated && negotiated->Unknown70 > 1) {
 		cost = negotiated->Value;
 		Unknown_5B1AF0(1, true, cost.Amount_As_Text(false).c_str());

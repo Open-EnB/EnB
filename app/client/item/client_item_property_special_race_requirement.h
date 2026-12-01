@@ -23,7 +23,7 @@
 
 class SpaceClientClass;
 
-class ClientItemPropertySpecialRaceRequirementClass : public ClientItemPropertySpecialClass  // NAME 3 agree qwen+sonnet: class-from-file (D24) for client_item_property_special_race_requirement.cpp (__FILE__ 0xB78324); table 0xAEE058, 0x3C bytes
+class ClientItemPropertySpecialRaceRequirementClass : public ClientItemSpecialProperty  // NAME 3 agree qwen+sonnet: class-from-file (D24) for client_item_property_special_race_requirement.cpp (__FILE__ 0xB78324); table 0xAEE058, 0x3C bytes
 {
 public:
 	static RefCountPtr<ClientItemPropertySpecialRaceRequirementClass> Create(SpaceClientClass *space_client, int races, int race);	// 0x52DB60 (sort order 4; G_ASSERT(0) for none, line 43)  // NAME 3 agree qwen+sonnet [races 1 neutral, race 1 neutral]: as the effect's / the bits it tests / the builder's attribute 17, which adds a bit

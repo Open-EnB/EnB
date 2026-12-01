@@ -46,7 +46,7 @@
 
 // ------------------------------------------------------------------------- strconv_lib.h
 
-// (MoneyClass's Type_Name 0x4F0AB0 and Value_To_String 0x4F0BE0 are money.cpp's, by value)
+// (MoneyType's Type_Name 0x4F0AB0 and Value_To_String 0x4F0BE0 are money.cpp's, by value)
 
 
 // ------------------------------------------------------------------------- lego_identifier.cpp's helpers

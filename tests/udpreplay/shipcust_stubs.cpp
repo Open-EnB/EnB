@@ -1,6 +1,6 @@
 // Earth & Beyond client (reconstruction)
 // udpreplay: what app\shared\shipcust_desc.cpp (brought in from app.lib by RECUSTOMIZE_SHIP_DONE 130's
-// ShipCustDescClass, pkrecustomize.cpp) needs that the harness doesn't compile: the key/value visitor's typed adds (not used by the packets: they do
+// ShipCustomizationDesc, pkrecustomize.cpp) needs that the harness doesn't compile: the key/value visitor's typed adds (not used by the packets: they do
 // nothing) and the description's assignment (0x55D8A0, ui_avsel.cpp's window: a copy of the members after
 // the two vtable pointers here). VC6 can't define the member template's specialisations out of the class
 // (C1001) and mangles them without their template arguments, so this file declares its own minimal
@@ -23,14 +23,14 @@ public:
 	char Data[0x20];
 };
 
-class ShipCustDescClass
+class ShipCustomizationDesc  // NAME 5 thunk B: binary.md 5.11
 {
 public:
-	ShipCustDescClass &operator=(const ShipCustDescClass &that);
+	ShipCustomizationDesc &operator=(const ShipCustomizationDesc &that);
 	char Data[0x160];
 };
 
-ShipCustDescClass &ShipCustDescClass::operator=(const ShipCustDescClass &that)
+ShipCustomizationDesc &ShipCustomizationDesc::operator=(const ShipCustomizationDesc &that)
 {
 	memcpy(Data + 8, that.Data + 8, sizeof(Data) - 8);
 	return(*this);

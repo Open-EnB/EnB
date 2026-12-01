@@ -16,12 +16,12 @@ class UIComboBoxClass;			// ui_combobox.h's combo box (the filter)
 // The vault window (0xFC bytes, tables 0xAF92F0 (53 slots) / 0xAF92E4 / 0xAF92D8; pdaint.cpp's set-up 0x693230 makes it:
 // the key 'Vault', the PDA's window 3): the 'VAULT00' mesh, 36 slots 'VAULT00.C%02d', three buttons, the filter combo
 // box and a slider; the sort and the filter in the options 'Inv_Sort_Vault', 'Inv_Sort_Vault_Reverse', 'Inv_Filter_Vault'
-class UIVaultClass : public UIInvClass	// NAME 3 agree qwen+sonnet: (2 d24) / class-from-file (D24) for app\Client\ui_vault.cpp
+class VaultInterface : public UIInvClass  // NAME 5 thunk C: binary.md 5.11
 {
 public:
 	enum { NUM_BUTTONS = 3 };							// NAME 1: the set-up's loop over 0xB8C2EC (gadgets 37..39)
-	UIVaultClass(SpaceClientClass *client);						// 0x656FF0 (the kind 17; deleting 0x6572C0)  // NAME 3 agree qwen+sonnet [client 3 agree]: what the PDA passes
-	virtual ~UIVaultClass();							// 0x6572F0
+	VaultInterface(SpaceClientClass *client);						// 0x656FF0 (the kind 17; deleting 0x6572C0)  // NAME 3 agree qwen+sonnet [client 3 agree]: what the PDA passes
+	virtual ~VaultInterface();							// 0x6572F0	// NAME 5 thunk C
 	virtual void Unknown_54();							// +0x54 0x657430 (FAIL_IFs '!InterfaceMesh' l.115, '!first_bttn' l.126)
 	virtual void Activate();							// +0x58 0x657970 (FAIL_IF '!InterfaceMesh' l.176)  // NAME 2 d24: override of the NAME 5 virtual
 	virtual void Deactivate();							// +0x5C 0x6579F0 (the options saved, the combo's, the base's)	// NAME 5 thunk confirmed; was Unknown_5C: override of the slot the rows name (0x40182F, 0x403D5A, 0x40508D)

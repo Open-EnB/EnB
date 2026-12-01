@@ -75,7 +75,7 @@ void InvTradeRenderClass::Update_Render(bool force)
 			return;
 		}
 		if (CostText) {
-			MoneyClass cost = data->Get_Price(slot);
+			MoneyType cost = data->Get_Price(slot);	// NAME 2 builder
 			CostText->Set_Text(0, "Cost: %s each", cost.Amount_As_Text(true).c_str());
 		}
 		if (StackText) {
