@@ -186,7 +186,7 @@ void UIGroupOptClass::Unknown_60()
 	SpaceClientClass *sclient = Client->As_Space_Client();
 	FAIL_IF(!sclient) return;
 	AuxDataName name("GroupInfo"); DeltaGroupInfoClass *group = (DeltaGroupInfoClass *)Unknown_Find_Field<DeltaContainer>(sclient->AuxData, name);
-	if (group && group->Unknown70 > 1) {
+	if (group && group->Version > VERSION_VALID) {
 		Update_Button_States();
 		Update_From_Group_Info();
 	}
@@ -413,7 +413,7 @@ void UIGroupOptClass::Update_From_Group_Info()
 	FAIL_IF(!sclient) return;
 	FAIL_IF(!sclient->AuxData) return;
 	AuxDataName name("GroupInfo"); DeltaGroupInfoClass *group = (DeltaGroupInfoClass *)Unknown_Find_Field<DeltaContainer>(sclient->AuxData, name);
-	if (group && group->Unknown70) {
+	if (group && group->Version) {
 		Unknown0A0 = group->LookingForGroup.Value;
 		((RenderObjGadgetClass *)Buttons[1])->Unknown34->Change_Text(Looking_Button_Texts[Unknown0A0], 0);
 		CheckButtons[0]->Set_Checked(group->AllowGroupInvite.Value);

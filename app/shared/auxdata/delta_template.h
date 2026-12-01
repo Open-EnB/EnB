@@ -35,12 +35,12 @@ public:
 	virtual bool Read(LinearBuffer &buf, const DurationClass &base);	// +0x2C (float: 0x4A6DF0)
 	virtual bool Write(LinearBuffer &buf);				// +0x30 (float: 0x4A6E60)
 
-	// stores the value and reports the change through Unknown_34 (inlined in 0x4A6590)
+	// stores the value and reports the change through On_Change (inlined in 0x4A6590)
 	void Set_Value(const T &value)  // NAME 3 agree qwen+sonnet: describes what it does
 	{
 		if (Value != value) {
 			Value = value;
-			Unknown_34(this);
+			On_Change(this);
 		}
 	}
 
@@ -66,7 +66,7 @@ public:
 	{
 		if (Value != value) {
 			Value = value;
-			Unknown_34(this);
+			On_Change(this);
 		}
 	}
 
@@ -128,7 +128,7 @@ public:
 
 template<class T> void DeltaTemplateClass<T>::Unknown_00(KVEncoderClass *visitor)
 {
-	visitor->Add_Accessor(Unknown80, Name.Get_String(), new DeltaValueAccessorClass<T>(this));
+	visitor->Add_Accessor(EncoderMask, Name.Get_String(), new DeltaValueAccessorClass<T>(this));
 }
 
 #endif //__DELTA_TEMPLATE_H

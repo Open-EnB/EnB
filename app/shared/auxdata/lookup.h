@@ -35,8 +35,8 @@ public:
 	// The name is the asserts'; the signed/unsigned compare is the client's (jl, then jb).
 	bool Is_Valid_Index(int index) const { return index >= 0 && index < Entries.size(); }
 	DeltaItem *Get_Delta(int index) const;				// 0x4AC850  // NAME 2 builder [index 2]: describes what it does
-	bool Is_Set(int index) const;				// 0x4AC8D0, the field's Unknown70 != 0	// NAME 3 agree qwen+sonnet; was Unknown_Test_70
-	bool Is_Changed(int index) const;		// 0x4AC960, the field's Unknown70 > 1	// NAME 3 agree qwen+sonnet; was Unknown_Test_70_Above_1
+	bool Is_Set(int index) const;				// 0x4AC8D0, the field's Version != VERSION_INVALID	// NAME 3 agree qwen+sonnet [index 2]; was Unknown_Test_70
+	bool Is_Changed(int index) const;		// 0x4AC960, the field's Version > VERSION_VALID	// NAME 3 agree qwen+sonnet [index 2]; was Unknown_Test_70_Above_1
 	DeltaItem *Find(const AuxDataName &name);				// 0x4AC9F0 (no wildcards)  // NAME 2 builder [name 2]: describes what it does
 	bool Is_Set(const AuxDataName &name) const;			// NOT EXACT 0x4ACA90 (lookup.cpp's notes), by name (no wildcards)	// NAME 3 agree qwen+sonnet [name 2]; was Unknown_Test_70
 	bool Is_Changed(const AuxDataName &name) const;	// NOT EXACT 0x4ACB20 (lookup.cpp's notes), by name (no wildcards)	// NAME 3 agree qwen+sonnet [name 2]; was Unknown_Test_70_Above_1

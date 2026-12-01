@@ -82,14 +82,14 @@ void DeltaChangeTableClass::Mark_Sent(DeltaItem *delta)  // NAME 2 builder [delt
 
 void MarkSentVisitorClass::Visit(DeltaItem *delta)  // NAME 2 builder [delta 2]
 {
-	Table->Set_Entry_Sent(delta->Unknown7C, delta->Unknown70);
+	Table->Set_Entry_Sent(delta->Unknown7C, delta->Version);
 }
 
 void MarkSentVisitorClass::Visit(DeltaContainer *delta)
 {
 	DeltaChangeTableClass *table = Table;
 	ChangeEntryClass *entry = &table->Entries[delta->Unknown7C];
-	unsigned int stamp = delta->Unknown70;
+	unsigned int stamp = delta->Version;	// NAME 2 builder [stamp 2]
 	entry->Changed = 0;
 	entry->Sent = entry->Size;
 	entry->First = table->Time;
@@ -178,7 +178,7 @@ void DeltaChangeTableClass::Scan()
 void ScanVisitorClass::Visit(DeltaContainer *delta)
 {
 	ChangeEntryClass *entry = Entry;
-	if (entry->Stamp != delta->Unknown70) {
+	if (entry->Stamp != delta->Version) {
 		Entry = entry->FirstChild;
 		int count = delta->Children.size();
 		for (int i = 0; i < count; i++) {
@@ -189,7 +189,7 @@ void ScanVisitorClass::Visit(DeltaContainer *delta)
 			Entry = Entry->Next;
 		}
 		Entry = entry;
-		entry->Stamp = delta->Unknown70;
+		entry->Stamp = delta->Version;
 	}
 	ChangeEntryClass *current = Entry;
 	if (current->Dirty) {
@@ -216,7 +216,7 @@ void ScanVisitorClass::Visit(DeltaContainer *delta)
 
 void ScanVisitorClass::Visit(DeltaItem *delta)
 {
-	if (Entry->Stamp != delta->Unknown70) {
+	if (Entry->Stamp != delta->Version) {
 		Entry->Changed = 1;
 	}
 }
@@ -266,8 +266,8 @@ void DeltaChangeTableClass::Include(ChangeEntryClass *entry)
 **	unknown_root.cpp; the user decides the name). The order of the functions is the client's. The
 **	entries are kept by field id in a vector (its insert 0x4ABE40 is the STL instance, its
 **	destructor's copy 0x4ABE00); the three visitors are local classes with the two Visit slots only.
-**	How a field counts as changed: Scan compares each field's Unknown70 with the entry's Stamp
-**	(DeltaItem::Unknown_34 counts it up on every change; a compound's moves with any field below,
+**	How a field counts as changed: Scan compares each field's Version with the entry's Stamp
+**	(DeltaItem::On_Change counts it up on every change; a compound's moves with any field below,
 **	so Scan skips a compound whose Stamp is current), and sums Changed, First and Last up the
 **	compounds marked Dirty. Not rebuilt: 0x4AB580 (returns +0x0C less +0x08 of its object; no
 **	caller found) and the file's PermStringInit static 0x4AB5A0 (permstr.h's, compiled with

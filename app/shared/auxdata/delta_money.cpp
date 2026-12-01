@@ -18,7 +18,7 @@
 // Set 0x4A7360). Specialisations: the generic ones use MoneyType's inline member !=
 template<> inline const char *KVPairTemplateClass<MoneyType>::Get_Type_Name() const { return Type_Name(Value); }	// NAME 2 builder
 template<> inline bool KVPairTemplateClass<MoneyType>::Is_Changed() const { return ::operator!=(Value, Accessor->Get()); } template<> char *KVPairTemplateClass<MoneyType>::Get_Value_String(char *buf, int size) const { const MoneyType &v = Accessor->Get(); return Value_To_String(buf, size, v); }	// NAME 2 builder [Get_Value_String 2, v 1, buf 2, size 2]
-void DeltaTemplateClass<MoneyType>::Set_Value(const MoneyType &value) { if (!(Value == value)) { Value = value; Unknown_34(this); } }	// NAME 2 builder [value 2]
+void DeltaTemplateClass<MoneyType>::Set_Value(const MoneyType &value) { if (!(Value == value)) { Value = value; On_Change(this); } }	// NAME 2 builder [value 2]
 // The per-class global (0xBE3A94), the constructor (0x4A7080, delta_template.h's body) and the
 // destructor (0x4A7100): delta_money.h's specialisation declares every member out of line, so the
 // roots call the constructor and destructor as the client does (EH state before the destructor)
@@ -32,9 +32,9 @@ DeltaTemplateClass<MoneyType>::DeltaTemplateClass(const char *name, const MoneyT
 }
 
 DeltaTemplateClass<MoneyType>::~DeltaTemplateClass() {}	// NAME 2 builder
-void DeltaTemplateClass<MoneyType>::Assign(const MoneyType &value) { Value = value; Unknown_34(this); }	// NAME 2 builder [value 2]
-DeltaTemplateClass<MoneyType> &DeltaTemplateClass<MoneyType>::operator=(const DeltaTemplateClass &that) { Value = that.Value; Unknown_34(this); return *this; }	// NAME 2 builder [that 2]
-void DeltaTemplateClass<MoneyType>::Unknown_00(KVEncoderClass *visitor) { visitor->Add_Accessor(Unknown80, Name.Get_String(), new DeltaValueAccessorClass<MoneyType>(this)); }	// NAME 1 neutral [visitor 2]
+void DeltaTemplateClass<MoneyType>::Assign(const MoneyType &value) { Value = value; On_Change(this); }	// NAME 2 builder [value 2]
+DeltaTemplateClass<MoneyType> &DeltaTemplateClass<MoneyType>::operator=(const DeltaTemplateClass &that) { Value = that.Value; On_Change(this); return *this; }	// NAME 2 builder [that 2]
+void DeltaTemplateClass<MoneyType>::Unknown_00(KVEncoderClass *visitor) { visitor->Add_Accessor(EncoderMask, Name.Get_String(), new DeltaValueAccessorClass<MoneyType>(this)); }	// NAME 1 neutral [visitor 2]
 
 
 

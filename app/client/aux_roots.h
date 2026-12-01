@@ -966,8 +966,8 @@ public:
 		Add(&DamageBlotch);
 		Add(&Equipped);
 		Add(&Cargo);
-		Equipped.Unknown80 = 0xCF;
-		Cargo.Unknown80 = 0xCF;
+		Equipped.EncoderMask = 0xCF;
+		Cargo.EncoderMask = 0xCF;
 		DeltaContainer::Initialize();
 	}
 #else

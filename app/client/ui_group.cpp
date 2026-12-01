@@ -223,7 +223,7 @@ void UIGroupUnknownE8Class::Unknown_592BB0()
 template<class C> inline C *Unknown_Group_Find(DeltaContainer *root, const AuxDataName &name) { return(Unknown_Find_Field<C>(root, name)); }  // NAME 1: neutral (D10)
 
 // 0x592C50
-// NOT EXACT: register / frame (residue 3: the client keeps one temporary's slot for all five Create_NEW results and compares group / Unknown70 with the zero in ebx; ours gives the loop's its own slot and tests)
+// NOT EXACT: register / frame (residue 3: the client keeps one temporary's slot for all five Create_NEW results and compares group / Version with the zero in ebx; ours gives the loop's its own slot and tests)
 void UIGroupUnknownE8Class::Build_Formation_Model()
 {
 	Unknown_592BB0();
@@ -236,7 +236,7 @@ void UIGroupUnknownE8Class::Build_Formation_Model()
 		return;
 	}
 	DeltaGroupInfoClass *group = Unknown_Group_Find<DeltaGroupInfoClass>(aux, "GroupInfo");
-	if (group && group->Unknown70) { int formation = 0;
+	if (group && group->Version) { int formation = 0;	// NAME 2 builder [formation 2]
 		if (group->Formation.Value) {
 			const char *name = group->FormationName.String;
 			if (!stricmp(name, "Slot Back")) {
@@ -1267,10 +1267,10 @@ void GroupInterface::Unknown_596770(bool arg)
 	DeltaGroupInfoClass *group;
 	if (arg) {
 		DeltaGroupInfoClass *t = Find_Aux<DeltaGroupInfoClass>(aux, "GroupInfo");
-		group = (t && t->Unknown70) ? t : NULL;
+		group = (t && t->Version) ? t : NULL;
 	} else {
 		DeltaGroupInfoClass *t = Find_Aux<DeltaGroupInfoClass>(aux, "GroupInfo");
-		group = (t && t->Unknown70 > 1) ? t : NULL;
+		group = (t && t->Version > VERSION_VALID) ? t : NULL;
 	}
 	if (group) {
 		int old_count = Members.size();
@@ -1387,7 +1387,7 @@ void GroupInterface::Unknown_596E20(const char *text, bool leader)
 		ClientObjectClass *avatar = Client->Get_Avatar();	// NAME 2 builder: holds Client->Get_Avatar()
 		FAIL_IF(!avatar) return;
 		AuxDataName owner("Owner"); DeltaString *d_name = Unknown_Find_Field<DeltaString>((DeltaContainer *)avatar->AuxData, owner);
-		if (d_name && !d_name->Unknown70) d_name = NULL;
+		if (d_name && !d_name->Version) d_name = NULL;
 		FAIL_IF(!d_name) return;
 		const char *name = d_name->String;
 		const char *space = strchr(name, ' ');
@@ -1610,7 +1610,7 @@ bool GroupInterface::Unknown_5979A0()
 	DeltaContainer *aux = sclient->AuxData;
 	if (aux) {
 		DeltaGroupInfoClass *group = Unknown_Find_Field<DeltaGroupInfoClass>(aux, "GroupInfo");
-		if (group && group->Unknown70) {
+		if (group && group->Version) {
 			if (stricmp(group->FormationName.String, "")) return(true); else return(false);
 		}
 	}
@@ -1628,7 +1628,7 @@ bool GroupInterface::Unknown_597A60()
 	DeltaContainer *aux = sclient->AuxData;
 	if (aux) {
 		DeltaGroupInfoClass *group = Unknown_Find_Field<DeltaGroupInfoClass>(aux, "GroupInfo");
-		if (group && group->Unknown70) {
+		if (group && group->Version) {
 			if (group->Formation.Value) return(true); else return(false);
 		}
 	}
@@ -1737,9 +1737,9 @@ void GroupInterface::Unknown_597D10()
 
 // 0x597E40's GroupInfo lookups: auxdata.h's find, NULL unless set (+0x70); the dead Children.size() reads (6 / 4 / 3, D272) spend the
 // inline budget so A's two sites call the find out of line (0x5927E0) and B / C's sites rtti.h's cast (0x598D80) as the client
-template<class C> inline C *Unknown_Group_FieldA(DeltaContainer *root, const AuxDataName &name) { root->Children.size(); root->Children.size(); root->Children.size(); root->Children.size(); root->Children.size(); root->Children.size(); C *t = Unknown_Find_Field<C>(root, name); return((t && t->Unknown70) ? t : NULL); }  // NAME 1: neutral (D10)
-template<class C> inline C *Unknown_Group_FieldB(DeltaContainer *root, const AuxDataName &name) { root->Children.size(); root->Children.size(); root->Children.size(); root->Children.size(); C *t = Unknown_Find_Field<C>(root, name); return((t && t->Unknown70) ? t : NULL); }  // NAME 1: neutral (D10)
-template<class C> inline C *Unknown_Group_FieldC(DeltaContainer *root, const AuxDataName &name) { root->Children.size(); root->Children.size(); root->Children.size(); C *t = Unknown_Find_Field<C>(root, name); return((t && t->Unknown70) ? t : NULL); }  // NAME 1: neutral (D10)
+template<class C> inline C *Unknown_Group_FieldA(DeltaContainer *root, const AuxDataName &name) { root->Children.size(); root->Children.size(); root->Children.size(); root->Children.size(); root->Children.size(); root->Children.size(); C *t = Unknown_Find_Field<C>(root, name); return((t && t->Version) ? t : NULL); }  // NAME 1 neutral [root 2, name 2, t 1]: neutral (D10)
+template<class C> inline C *Unknown_Group_FieldB(DeltaContainer *root, const AuxDataName &name) { root->Children.size(); root->Children.size(); root->Children.size(); root->Children.size(); C *t = Unknown_Find_Field<C>(root, name); return((t && t->Version) ? t : NULL); }  // NAME 1 neutral [root 2, name 2, t 1]: neutral (D10)
+template<class C> inline C *Unknown_Group_FieldC(DeltaContainer *root, const AuxDataName &name) { root->Children.size(); root->Children.size(); root->Children.size(); C *t = Unknown_Find_Field<C>(root, name); return((t && t->Version) ? t : NULL); }  // NAME 1 neutral [root 2, name 2, t 1]: neutral (D10)
 
 
 
@@ -1855,7 +1855,7 @@ void GroupInterface::Unknown_5982A0(int avatar_id)
 	}
 }
 
-template<class C> inline C *Unknown_Group_Find_Set(DeltaContainer *root, const AuxDataName &name) { root->Children.size(); C *t = Unknown_Find_Field<C>(root, name); return((t && t->Unknown70) ? t : NULL); }  // NAME 1: neutral (D10): auxdata.h's find, NULL unless set (+0x70); the dead read spends the inline budget (0x598370; D130, not the client's code)
+template<class C> inline C *Unknown_Group_Find_Set(DeltaContainer *root, const AuxDataName &name) { root->Children.size(); C *t = Unknown_Find_Field<C>(root, name); return((t && t->Version) ? t : NULL); }  // NAME 1 neutral [root 2, name 2, t 1]: neutral (D10): auxdata.h's find, NULL unless set (+0x70); the dead read spends the inline budget (0x598370; D130, not the client's code)
 
 // 0x598370
 // (its lookup through Unknown_Group_Find_Set: one dead size() read there keeps rtti.h's cast 0x598D80 out of line; 0 or 3+ reads 0.64-0.82)

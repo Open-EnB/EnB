@@ -290,7 +290,7 @@ void PDACargoInterface::Unknown_5D0A20(bool on)	// NAME 1 neutral
 	ClickSelects = on;
 }
 
-template<class C> inline C *Cargo_Find_Valid(DeltaContainer *root, const char *str) { AuxDataName n(str); C *t = Unknown_Find_Field<C>(root, n); return (t && t->Unknown70) ? t : NULL; } template<class C> inline C *Cargo_Find_Valid_Outer(DeltaContainer *root, const char *str) { return Cargo_Find_Valid<C>(root, str); } template<class C> inline C *Cargo_Find_Changed(DeltaContainer *root, const char *str) { AuxDataName n(str); C *t = Unknown_Find_Field<C>(root, n); return (t && t->Unknown70 > 1) ? t : NULL; } // NAME 1: neutral; two lookup layers as ui_attrb_skills.cpp 0x54A640
+template<class C> inline C *Cargo_Find_Valid(DeltaContainer *root, const char *str) { AuxDataName n(str); C *t = Unknown_Find_Field<C>(root, n); return (t && t->Version) ? t : NULL; } template<class C> inline C *Cargo_Find_Valid_Outer(DeltaContainer *root, const char *str) { return Cargo_Find_Valid<C>(root, str); } template<class C> inline C *Cargo_Find_Changed(DeltaContainer *root, const char *str) { AuxDataName n(str); C *t = Unknown_Find_Field<C>(root, n); return (t && t->Version > VERSION_VALID) ? t : NULL; } // NAME 1 neutral [root 2, str 2, n 1, t 1, Cargo_Find_Valid_Outer 2, Cargo_Find_Changed 2, root 2, str 2, root 2, str 2, n 1, t 1]: neutral; two lookup layers as ui_attrb_skills.cpp 0x54A640
 // 0x5D0A50
 void PDACargoInterface::Update_Credits(bool all)
 {

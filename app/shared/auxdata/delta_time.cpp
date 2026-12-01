@@ -83,7 +83,7 @@ static KVAccessorClass<unsigned int> *Make_Accessor(DurationClass *duration);  /
 
 void DeltaTemplateClass<DurationClass>::Unknown_00(KVEncoderClass *visitor)
 {
-	visitor->Add_Accessor(Unknown80, Name.Get_String(), Make_Accessor(&Value));
+	visitor->Add_Accessor(EncoderMask, Name.Get_String(), Make_Accessor(&Value));
 }
 
 static KVAccessorClass<unsigned int> *Make_Accessor(DurationClass *duration)

@@ -6,34 +6,34 @@ int DeltaUnknownGlobal = DeltaTypeCounter++; int DeltaContainer::UnknownGlobal =
 DeltaItem::DeltaItem(const char *name) :  // NAME 2 builder [name 2]
 	Name(name),
 	FullName(name),
-	Unknown70(0),
+	Version(VERSION_INVALID),
 	Parent(0),
 	Unknown78(0),
 	Unknown7C(0),
-	Unknown80(0x3FF)
+	EncoderMask(0x3FF)
 {
 	Unknown04 = DeltaUnknownGlobal;
 }
 
 
-void DeltaItem::Unknown_18()  // NAME 1 neutral
+void DeltaItem::Validate()  // NAME 5 thunk confirmed; was Unknown_18
 {
-	Unknown70 = 2;
-	Unknown_40(this);
+	Version = VERSION_CHANGED;
+	On_Validate(this);
 }
 
 
-void DeltaItem::Unknown_1C()  // NAME 1 neutral
+void DeltaItem::Invalidate()  // NAME 5 thunk confirmed; was Unknown_1C
 {
-	Unknown70 = 0;
-	Unknown_44(this);
+	Version = VERSION_INVALID;
+	On_Invalidate(this);
 }
 
 
-void DeltaItem::Unknown_20()  // NAME 1 neutral
+void DeltaItem::Unknown_20()  // NAME 1 neutral: Clear_Changed hits this slot but misses DeltaContainer's
 {
-	if (Unknown70 > 1) {
-		Unknown70 = 1;
+	if (Version > VERSION_VALID) {
+		Version = VERSION_VALID;
 	}
 }
 
@@ -51,14 +51,14 @@ bool DeltaItem::Peek_Inv_Data(LinearBuffer &buf, const DurationClass &base)  // 
 	if (!Read(buf, base)) {
 		return false;
 	}
-	Unknown_3C(this);
+	On_Read(this);
 	return true;
 }
 
 
 bool DeltaItem::Unknown_0C(LinearBuffer &buf)  // NAME 1 neutral [buf 2]
 {
-	Unknown_38(this);
+	On_Write(this);
 	if (Write(buf)) {
 		return true;
 	}
@@ -66,45 +66,45 @@ bool DeltaItem::Unknown_0C(LinearBuffer &buf)  // NAME 1 neutral [buf 2]
 }
 
 
-void DeltaItem::Unknown_34(DeltaItem *delta)  // NAME 1 neutral [delta 2]
+void DeltaItem::On_Change(DeltaItem *delta)  // NAME 5 thunk probable [delta 2]; was Unknown_34
 {
-	Unknown70++;
+	Version++;
 	if (Parent) {
-		Parent->Unknown_34(delta);
+		Parent->On_Change(delta);
 	}
 }
 
 
-void DeltaItem::Unknown_3C(DeltaItem *delta)  // NAME 1 neutral [delta 2]
+void DeltaItem::On_Read(DeltaItem *delta)  // NAME 2 builder [delta 2]; was Unknown_3C
 {
-	Unknown70 = 2;
+	Version = VERSION_CHANGED;
 	if (Parent) {
-		Parent->Unknown_3C(delta);
+		Parent->On_Read(delta);
 	}
 }
 
 
-void DeltaItem::Unknown_40(DeltaItem *delta)  // NAME 1 neutral [delta 2]
+void DeltaItem::On_Validate(DeltaItem *delta)  // NAME 5 thunk probable [delta 2]; was Unknown_40
 {
-	Unknown70 = 2;
+	Version = VERSION_CHANGED;
 	if (Parent) {
-		Parent->Unknown_40(delta);
+		Parent->On_Validate(delta);
 	}
 }
 
 
-void DeltaItem::Unknown_44(DeltaItem *delta)  // NAME 1 neutral [delta 2]
+void DeltaItem::On_Invalidate(DeltaItem *delta)  // NAME 5 thunk probable [delta 2]; was Unknown_44
 {
 	if (Parent) {
-		Parent->Unknown_44(delta);
+		Parent->On_Invalidate(delta);
 	}
 }
 
 
-void DeltaItem::Unknown_38(DeltaItem *delta)  // NAME 1 neutral [delta 2]
+void DeltaItem::On_Write(DeltaItem *delta)  // NAME 2 builder [delta 2]; was Unknown_38
 {
 	if (Parent) {
-		Parent->Unknown_38(delta);
+		Parent->On_Write(delta);
 	}
 }
 
@@ -186,7 +186,7 @@ bool DeltaContainer::Peek_Inv_Data(LinearBuffer &buf, const DurationClass &base)
 
 void DeltaContainer::Unknown_20()
 {
-	if (Unknown70 > 1) {
+	if (Version > VERSION_VALID) {
 		int count = Children.size();
 		for (int i = 0; i < count; i++) {
 			Children[i]->Unknown_20();
@@ -196,27 +196,27 @@ void DeltaContainer::Unknown_20()
 }
 
 
-void DeltaContainer::Unknown_18()
+void DeltaContainer::Validate()
 {
-	if (Unknown70 == 0) {
+	if (Version == VERSION_INVALID) {
 		int count = Children.size();
 		for (int i = 0; i < count; i++) {
-			Children[i]->Unknown_18();
+			Children[i]->Validate();
 		}
 	}
-	DeltaItem::Unknown_18();
+	DeltaItem::Validate();
 }
 
 
-void DeltaContainer::Unknown_1C()
+void DeltaContainer::Invalidate()
 {
-	if (Unknown70 != 0) {
+	if (Version != VERSION_INVALID) {
 		int count = Children.size();
 		for (int i = 0; i < count; i++) {
-			Children[i]->Unknown_1C();
+			Children[i]->Invalidate();
 		}
 	}
-	DeltaItem::Unknown_1C();
+	DeltaItem::Invalidate();
 }
 
 
@@ -234,7 +234,7 @@ void DeltaContainer::Unknown_00(KVEncoderClass *visitor)
 {
 	int count = Children.size();
 	for (int i = 0; i < count; i++) {
-		visitor->Add_Child(Unknown80, Name.Get_String(), Children[i]);
+		visitor->Add_Child(EncoderMask, Name.Get_String(), Children[i]);
 	}
 }
 

@@ -4,7 +4,7 @@
 #include "aux_lego.h"
 #include "..\shared\auxdata\auxdata.h"
 // The assert text !AuxData->Is_Valid() calls DeltaItem::Is_Valid(), not declared in delta.h (a declaration there moves aux_roots.cpp's pad window: interim, D137)
-#define Is_Valid() Unknown70
+#define Is_Valid() Version
 // Get_Size() is DeltaContainer's member (delta.h), as the FAIL_IF text 0xB95290 names it
 
 
@@ -58,7 +58,7 @@ ClientLegoRootClass::~ClientLegoRootClass(void)
 
 void ClientLegoRootClass::Unknown_1C(void)
 {
-	if (AuxData && AuxData->Unknown70 > 1) {
+	if (AuxData && AuxData->Version > VERSION_VALID) {
 		On_Aux_Data_Changed();
 	}
 	ClientLegoImplClass::Unknown_1C();
@@ -78,13 +78,13 @@ void ClientLegoRootClass::On_Aux_Data_Changed(void)
 {
 	FAIL_IF(!AuxData) return;
 	FAIL_IF(!AuxData->Is_Valid()) return;
-	if (AuxData->Scale.Unknown70 > 1) {
+	if (AuxData->Scale.Version > VERSION_VALID) {
 		Set_Scale(AuxData->Scale.Value);
 	}
-	if (AuxData->Attachments.Unknown70 > 1) {
+	if (AuxData->Attachments.Version > VERSION_VALID) {
 		unsigned int count = AuxData->Attachments.Get_Size();
 		for (unsigned int i = 0; i < count; i++) {
-			if (AuxData->Attachments.Children[i]->Unknown70 > 1) {
+			if (AuxData->Attachments.Children[i]->Version > VERSION_VALID) {
 				Update_Attachment(i);
 			}
 		}
@@ -128,7 +128,7 @@ void ClientLegoRootClass::Update_Attachment(unsigned int aux_data_index)
 
 
 
-	if (attachment->BoneName.Unknown70 > 1) {
+	if (attachment->BoneName.Version > VERSION_VALID) {
 		LegoIdentifierClass old_id(id);
 		if (!old_id.Is_Empty()) {
 			Remove(old_id);
@@ -136,12 +136,12 @@ void ClientLegoRootClass::Update_Attachment(unsigned int aux_data_index)
 		LegoIdentifierClass new_id(std::string(attachment->BoneName.Get()));
 		id = new_id;
 		create = true;
-	} else if (attachment->Type.Unknown70 > 1) {
+	} else if (attachment->Type.Version > VERSION_VALID) {
 		if (!id.Is_Empty()) {
 			Remove(id);
 		}
 		create = true;
-	} else if (attachment->Assets.Unknown70 > 1) {
+	} else if (attachment->Assets.Version > VERSION_VALID) {
 		lego = Find(id);
 		if (lego) {
 			ClientClass *client = Object->Client;
@@ -156,7 +156,7 @@ void ClientLegoRootClass::Update_Attachment(unsigned int aux_data_index)
 			create = true;
 		}
 	}
-	if (attachment->Data.Unknown70 > 1) {
+	if (attachment->Data.Version > VERSION_VALID) {
 		data_changed = true;
 	}
 	if (create) {

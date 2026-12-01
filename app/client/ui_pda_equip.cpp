@@ -494,5 +494,5 @@ void UIPdaEquipClass::Clear_Mounts()
 **	the weapons' count read before the devices' find. The finds go through a file-local Unknown_Find_Valid (co.cpp's
 **	form), which sends Cast out of line as the client has it. The destructor removes the mesh's fonts through
 **	0x6D2310 (the reference form). The FAIL_IF '!future_weapons' (l.363) is the client's own test: it fires when the
-**	ship's 'Inventory.FutureWeapons' is missing or its Unknown70 is clear (0x5D2210's bytes test the same).
+**	ship's 'Inventory.FutureWeapons' is missing or its Version is clear (0x5D2210's bytes test the same).
 */

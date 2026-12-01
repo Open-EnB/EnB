@@ -1405,7 +1405,7 @@ void MainViewClass::Set_Camera(CameraClass *camera)
 }
 
 
-// 0x512400 (exact: the names in blocks give the client's slots, set and threat sharing esp+0x48; the set through one inline layer over Unknown_Find_Field, out of line with no Unknown70 != 0 test as the client; Find_Object through the client local and the no-target scanner through a local (the client's registers); nine dead ChatPanel.Peek() at the end spend the budget as the client, D272)
+// 0x512400 (exact: the names in blocks give the client's slots, set and threat sharing esp+0x48; the set through one inline layer over Unknown_Find_Field, out of line with no Version != 0 test as the client; Find_Object through the client local and the no-target scanner through a local (the client's registers); nine dead ChatPanel.Peek() at the end spend the budget as the client, D272)
 void MainViewClass::Unknown_512400()
 {
 	if (!Cpit || !Cpit->Scan) return;
@@ -1420,7 +1420,7 @@ void MainViewClass::Unknown_512400()
 	if (!target) return;
 	{AuxDataName set_name("TargetGameID");
 	DeltaTemplateClass<int> *set = Unknown_Find_Field_Layer<DeltaTemplateClass<int> >((DeltaContainer *)avatar->AuxData, set_name);
-	if (set && set->Unknown70 > 1 && Client) {
+	if (set && set->Version > VERSION_VALID && Client) {
 		TargetSelectClass *targeting = Client->Targeting;
 		if (targeting) {
 			targeting->Unknown10 = false;

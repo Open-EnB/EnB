@@ -61,6 +61,17 @@ public:
 // DeltaContainer 0xBE3A74 (its static UnknownGlobal: rtti.h's cast 0x598D80 compares it).
 extern int DeltaUnknownGlobal; extern int DeltaTypeCounter;  // NAME 3 agree qwen+sonnet [DeltaTypeCounter, DeltaUnknownGlobal 1 neutral]; was DeltaUnknownCounter: neutral (D10); the counter (0xBE3B44) numbers them
 
+// A field's Version (+0x70): 0 until it holds a value (the client's assert text !AuxData->Is_Valid(), client_lego_root.cpp,
+// tests it), counted up by On_Change on every change (the change tables compare it with the Stamp last sent); the
+// receiving side sets 2 when an update brings the field (On_Read, Validate) and DeltaItem::Unknown_20 takes it back to 1,
+// so above 1 is "changed since the last update". Invalidate (the update's cleared list) sets 0.
+enum DeltaVersionType  // NAME 2 builder: the values the code stores and compares
+{
+	VERSION_INVALID = 0,		// no value (Invalidate, the constructor)  // NAME 2 builder: after the client's Is_Valid()
+	VERSION_VALID = 1,		// a value, no change since the last update (Unknown_20)  // NAME 2 builder: after the client's Is_Valid()
+	VERSION_CHANGED = 2		// changed since the last update (On_Read, Validate, On_Validate); On_Change counts on past it  // NAME 2 builder
+};
+
 // vtable 0xAEAD70, size 0x84
 class DeltaItem : public DeltaInterfaceClass  // NAME 5 thunk A: binary.md 5.11
 {
@@ -69,31 +80,34 @@ public:
 	virtual void Unknown_00(KVEncoderClass *visitor);					// +0x00 0x4A4E10
 	virtual ~DeltaItem() {}															// +0x04 0x4A5150  // NAME 2 builder
 	virtual void Accept(DeltaVisitorClass &visitor);								// +0x08 0x4A4FE0  // NAME 2: describes what it does
-	virtual bool Unknown_0C(LinearBuffer &buf);							// +0x0C 0x4A4EC0, Unknown_38 then Write
-	virtual bool Peek_Inv_Data(LinearBuffer &buf, const DurationClass &base);	// +0x10 0x4A4E80, Read then Unknown_3C	// NAME 5 thunk probable; was Unknown_10: override of the slot the rows name (0x40AC77)
+	virtual bool Unknown_0C(LinearBuffer &buf);							// +0x0C 0x4A4EC0, On_Write then Write
+	virtual bool Peek_Inv_Data(LinearBuffer &buf, const DurationClass &base);	// +0x10 0x4A4E80, Read then On_Read	// NAME 5 thunk probable; was Unknown_10: override of the slot the rows name (0x40AC77)
 	virtual void Set_Parent(DeltaItem *parent, int slot, int &index);		// +0x14 0x4A5000  // NAME 2 builder [parent 2, slot 2, index 2]: describes what it does
-	virtual void Unknown_18();															// +0x18 0x4A4DB0
-	virtual void Unknown_1C();															// +0x1C 0x4A4DD0
-	virtual void Unknown_20();															// +0x20 0x4A4DF0
+	virtual void Validate();															// +0x18 0x4A4DB0 Version = VERSION_CHANGED (the update's defaulted list)	// NAME 5 thunk confirmed; was Unknown_18: DeltaContainer's 0x4A5410 hits too
+	virtual void Invalidate();															// +0x1C 0x4A4DD0 Version = VERSION_INVALID (the update's cleared list)	// NAME 5 thunk confirmed; was Unknown_1C: DeltaContainer's 0x4A5490 hits too
+	virtual void Unknown_20();															// +0x20 0x4A4DF0 VERSION_CHANGED back to VERSION_VALID (the client's age step)	// NAME 1 neutral: Clear_Changed hits this slot but misses DeltaContainer's 0x4A53A0
 	virtual DeltaItem *As_Delta() { return this; }								// +0x24 0x4A3C50  // NAME 2: describes what it does
 	virtual DeltaContainer *As_Container();									// +0x28 0x4A4E30	// NAME 5 thunk probable; was As_Compound: override of the slot the rows name (0x417EE5)
 	virtual bool Read(LinearBuffer &, const DurationClass &) { return true; }	// +0x2C 0x4A3C70 (the leaves read their value;
 																								// the time field subtracts the 8-byte base from its value, 0x4A81D0)
 	virtual bool Write(LinearBuffer &) { return true; }				// +0x30 0x4A3C90 (the leaves write it)  // NAME 3 agree qwen+sonnet: describes what it does
-	virtual void Unknown_34(DeltaItem *delta);									// +0x34 0x4A4EF0  // NAME 1 neutral [delta 2]
-	virtual void Unknown_38(DeltaItem *delta);									// +0x38 0x4A4FB0  // NAME 1 neutral [delta 2]
-	virtual void Unknown_3C(DeltaItem *delta);									// +0x3C 0x4A4F20  // NAME 1 neutral [delta 2]
-	virtual void Unknown_40(DeltaItem *delta);									// +0x40 0x4A4F50  // NAME 1 neutral [delta 2]
-	virtual void Unknown_44(DeltaItem *delta);									// +0x44 0x4A4F80  // NAME 1 neutral [delta 2]
+protected:
+	// each one up the parents: delta is the field the notice started at
+	virtual void On_Change(DeltaItem *delta);									// +0x34 0x4A4EF0 Version++ (the leaves' Set_Value)  // NAME 5 thunk probable [delta 2]; was Unknown_34: protected (MAE)
+	virtual void On_Write(DeltaItem *delta);									// +0x38 0x4A4FB0 before Write (Unknown_0C)  // NAME 2 builder [delta 2]; was Unknown_38: what calls it (thunk miss)
+	virtual void On_Read(DeltaItem *delta);									// +0x3C 0x4A4F20 Version = VERSION_CHANGED after Read (Peek_Inv_Data)  // NAME 2 builder [delta 2]; was Unknown_3C: what calls it (thunk miss)
+	virtual void On_Validate(DeltaItem *delta);									// +0x40 0x4A4F50 Version = VERSION_CHANGED (Validate)  // NAME 5 thunk probable [delta 2]; was Unknown_40: protected (MAE)
+	virtual void On_Invalidate(DeltaItem *delta);									// +0x44 0x4A4F80 (Invalidate)  // NAME 5 thunk probable [delta 2]; was Unknown_44: protected (MAE)
+public:
 
 	int Unknown04;					// +0x04 the class's global (see above)
 	AuxDataName Name;					// +0x08 the constructor's name  // NAME 2: describes what it does
 	AuxDataName FullName;				// +0x3C the parent's FullName, then Name (Set_Parent)  // NAME 3 agree qwen+sonnet: describes what it does
-	unsigned int Unknown70;		// +0x70 0, 1 or 2 (Unknown_18 sets 2, Unknown_1C 0, Unknown_20 caps at 1)
+	unsigned int Version;		// +0x70 a DeltaVersionType value, or above it once On_Change counts  // NAME 2 builder; was Unknown70: counted up per change, compared with the change tables' Stamp
 	DeltaItem *Parent;				// +0x74  // NAME 3 agree qwen+sonnet: describes what it does
 	int Unknown78;					// +0x78 the position in the parent's Children
 	int Unknown7C;					// +0x7C a running index over the tree (Set_Parent)
-	int Unknown80;					// +0x80 0x3FF
+	int EncoderMask;					// +0x80 0x3FF: the mask Unknown_00 hands KVEncoderClass's adds (KVEncoderBaseClass::Unknown_Test's even 0x155 / odd 0x2AA bits); 0xCF for Equipped / Cargo  // NAME 2 builder; was Unknown80
 };
 
 // vtable 0xAEABE4, size 0x9C
@@ -111,8 +125,8 @@ public:
 	virtual bool Unknown_0C(LinearBuffer &buf);							// +0x0C 0x4A5270
 	virtual bool Peek_Inv_Data(LinearBuffer &buf, const DurationClass &base);	// +0x10 0x4A5300	// NAME 5 thunk probable; was Unknown_10
 	virtual void Set_Parent(DeltaItem *parent, int slot, int &index);		// +0x14 0x4A51A0  // NAME 2 builder [parent 2, slot 2, index 2]
-	virtual void Unknown_18();															// +0x18 0x4A5410
-	virtual void Unknown_1C();															// +0x1C 0x4A5490
+	virtual void Validate();															// +0x18 0x4A5410	// NAME 5 thunk confirmed; was Unknown_18
+	virtual void Invalidate();															// +0x1C 0x4A5490	// NAME 5 thunk confirmed; was Unknown_1C
 	virtual void Unknown_20();															// +0x20 0x4A53A0
 	virtual DeltaContainer *As_Container() { return this; }				// +0x28 0x4A3CB0	// NAME 5 thunk probable; was As_Compound
 	virtual void Initialize();															// +0x48 0x4A5170  // NAME 5: thunk order probable, binary.md 5.11

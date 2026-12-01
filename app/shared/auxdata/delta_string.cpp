@@ -53,7 +53,7 @@ void DeltaString::Assign(const char *s)
 	}
 	free(String);
 	String = copy;
-	Unknown_34(this);
+	On_Change(this);
 }
 
 
@@ -159,7 +159,7 @@ public:
 
 void DeltaString::Unknown_00(KVEncoderClass *visitor)
 {
-	visitor->Add_String(Unknown80, Name.Get_String(), new DeltaStringValueClass(this));
+	visitor->Add_String(EncoderMask, Name.Get_String(), new DeltaStringValueClass(this));
 }
 
 const char *DeltaStringValueClass::Get() const

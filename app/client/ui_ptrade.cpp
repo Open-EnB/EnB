@@ -395,7 +395,7 @@ void PlayerTradeInterface::Unknown_5E3210(const char *name, bool visible, const 
 }
 
 // The money field's lookups through two inline layers: with them the client's find 0x5466A0 stays out of line (as ui_avatar_cust.cpp's)
-template<class C> inline C *Unknown_Find_Valid(DeltaContainer *root, const char *name) { AuxDataName n(name); C *t = Unknown_Find_Field<C>(root, n); if (t && t->Unknown70) return(t); return(NULL); }	// NAME 1: neutral (D10)
+template<class C> inline C *Unknown_Find_Valid(DeltaContainer *root, const char *name) { AuxDataName n(name); C *t = Unknown_Find_Field<C>(root, n); if (t && t->Version) return(t); return(NULL); }	// NAME 1 neutral [n 1, t 1]: neutral (D10)
 static inline DeltaTemplateClass<MoneyType> *Find_Money_Field(DeltaContainer *aux, const char *field) { return(Unknown_Find_Valid<DeltaTemplateClass<MoneyType> >(aux, field)); }	// NAME 3 agree qwen+sonnet [aux 2, field 2]; was Unknown_Find_Money: neutral (D10)
 
 // 0x5E3340
@@ -434,7 +434,7 @@ void PlayerTradeInterface::Enable_Buttons(bool on)
 
 // Whether the object's field changed (above 1: LookupClass's test, or the money field's own)
 static inline bool Is_Field_Changed(ClientObjectClass *object, const char *field) { AuxDataName name(field); return(((DeltaContainer *)object->AuxData)->Get_Lookup()->Is_Changed(name)); }	// NAME 3 agree qwen+sonnet; was Unknown_Changed: neutral (D10)
-static inline bool Is_Money_Changed(ClientObjectClass *object, const char *field) { DeltaContainer *aux = (DeltaContainer *)object->AuxData; AuxDataName name(field); DeltaTemplateClass<MoneyType> *t = Unknown_Find_Field<DeltaTemplateClass<MoneyType> >(aux, name); return(t && t->Unknown70 > 1); }	// NAME 3 agree qwen+sonnet [aux 2, object 2, field 2, name 2, t 1]; was Unknown_Changed_Money: neutral (D10)
+static inline bool Is_Money_Changed(ClientObjectClass *object, const char *field) { DeltaContainer *aux = (DeltaContainer *)object->AuxData; AuxDataName name(field); DeltaTemplateClass<MoneyType> *t = Unknown_Find_Field<DeltaTemplateClass<MoneyType> >(aux, name); return(t && t->Version > VERSION_VALID); }	// NAME 3 agree qwen+sonnet [aux 2, object 2, field 2, name 2, t 1]; was Unknown_Changed_Money: neutral (D10)
 
 // 0x5E37F0
 void PlayerTradeInterface::Unknown_5E37F0()

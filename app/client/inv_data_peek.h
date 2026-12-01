@@ -220,7 +220,7 @@ public:	// ui_mfd_extended_context_harvestable.cpp reads Count
 	DeltaArrayClass<InvSlotStruct> *Mounts;	// +0x40 'Inventory.Mounts'  // NAME 3 agree qwen+sonnet: the field's name
 	unsigned int SlotCount;									// +0x44 List's children  // NAME 3 agree qwen+sonnet; was Count: describes what it does
 	int FieldIndex[14];										// +0x48 each field's position in a slot, -1 if it has none  // NAME 3 agree qwen+sonnet; was Fields: describes what it does
-	int Status;												// +0x80 2 after a failed read, else the field's Unknown70 < 2  // NAME 2: describes what it does
+	int Status;												// +0x80 2 after a failed read, else the field's Version < 2  // NAME 2: describes what it does
 };
 
 #endif //__INV_DATA_PEEK_H

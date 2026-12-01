@@ -143,7 +143,7 @@ void UpdateCollectorClass::Visit(DeltaItem *delta)  // NAME 2 builder [delta 2]
 		case 4:
 		{
 			DeltaChangeTableClass *changes = Changes;
-			unsigned int last = delta->Unknown70;
+			unsigned int last = delta->Version;	// NAME 2 builder [last 2]
 			bool sent = changes->Entries[id].Sent > 0;
 			bool changed = last != changes->Entries[id].Stamp;
 			if (!sent && !changed) {
@@ -154,7 +154,7 @@ void UpdateCollectorClass::Visit(DeltaItem *delta)  // NAME 2 builder [delta 2]
 				}
 				Updated.Add(delta);
 			}
-			Changes->Mark_Sent(id, delta->Unknown70);
+			Changes->Mark_Sent(id, delta->Version);
 			return;
 		}
 
@@ -197,7 +197,7 @@ bool RecordCodecClass::Decode(DeltaContainer *root, LinearBuffer &buf, const Dur
 		if (buf.Read(&id, 4) != 4) {
 			return false;
 		}
-		lookup->Get_Delta(id)->Unknown_18();
+		lookup->Get_Delta(id)->Validate();
 	}
 	int cleared = 0;
 	if (buf.Read(&cleared, 4) != 4) {
@@ -208,7 +208,7 @@ bool RecordCodecClass::Decode(DeltaContainer *root, LinearBuffer &buf, const Dur
 		if (buf.Read(&id, 4) != 4) {
 			return false;
 		}
-		lookup->Get_Delta(id)->Unknown_1C();
+		lookup->Get_Delta(id)->Invalidate();
 	}
 	return true;
 }
@@ -279,10 +279,10 @@ void TreeCodecClass::Visit(DeltaItem *delta)  // NAME 2 builder [delta 2]
 			Failed = !delta->Peek_Inv_Data(*Buffer, *Base);
 			break;
 		case 1:
-			delta->Unknown_18();
+			delta->Validate();
 			break;
 		case 2:
-			delta->Unknown_1C();
+			delta->Invalidate();
 			break;
 	}
 }
@@ -394,9 +394,9 @@ void TreeCodecClass::Visit(DeltaContainer *delta)
 		if (updated) {
 			Failed = !delta->Peek_Inv_Data(*Buffer, *Base);
 		} else if (defaulted) {
-			delta->Unknown_18();
+			delta->Validate();
 		} else if (cleared) {
-			delta->Unknown_1C();
+			delta->Invalidate();
 		} else {
 			G_ASSERT(false);
 		}
@@ -741,8 +741,8 @@ void DeltaListClass::Add(DeltaItem * const &delta)  // NAME 2 builder [delta]
 **
 **	client.exe 0x4A8FD0-0x4AA8C3. The decoders (milestones.md 2.3):
 **	* RecordCodecClass::Decode 0x4A8FD0 (vtable 0xAEB29C, the global 0xBE3AB4 made by 0x4A9190):
-**	  updated ids (each field's Unknown_10 reads its value), defaulted ids (Unknown_18), cleared
-**	  ids (Unknown_1C), the ids resolved through the root's LookupClass.
+**	  updated ids (each field's Unknown_10 reads its value), defaulted ids (Validate), cleared
+**	  ids (Invalidate), the ids resolved through the root's LookupClass.
 **	* TreeCodecClass 0x4A9350-0x4A9800 (vtables 0xAEB2AC and, for the DeltaVisitorClass base,
 **	  0xAEB2A0; 0x18 bytes, made by TreeCodecHolderClass 0x4A99E0 at start-up, 0x4A9970). Decode
 **	  sets Buffer/Base, clears Error and has the root Accept the codec; it returns Error (the record

@@ -4146,7 +4146,7 @@ ClientObjectClass *SpaceClientClass::Unknown_74BF80()
 #include "aux_ship_player.h"			// (after auxdata.h: its Type_Name(int *) for kv_pair.h, C2665 without)
 #include "sbaseview.h"	// UIStarbaseClass, SBaseViewClass (0x74BFB0's Info, '/starbase reset', 0x74D950, the chat-event colour)
 #include "sbase_info.h"	// StarbaseInfoClass: the starbase view's Info (0x74BFB0)
-template<class C> inline C *Unknown_Find_Valid(DeltaContainer *root, const AuxDataName &name) { C *t = Unknown_Find_Field<C>(root, name); return((t != NULL && t->Unknown70 != 0) ? t : NULL); }	// (cameraeffects.cpp's, ui_mfd.cpp's)  // NAME 1: neutral (D10)
+template<class C> inline C *Unknown_Find_Valid(DeltaContainer *root, const AuxDataName &name) { C *t = Unknown_Find_Field<C>(root, name); return((t != NULL && t->Version != VERSION_INVALID) ? t : NULL); }	// (cameraeffects.cpp's, ui_mfd.cpp's)  // NAME 1 neutral [t 1]: neutral (D10)
 // 0x74BFB0's dead reads (D272): each AuxDataName a named block local (the client takes its address by lea), the type through an int & layer, the avatar id a named local in the desc layer; one dead size() after the desc layer and three in it after its find put the MusicID find's Cast 0x531590 and the conversions out of line as the client (exact at 3 and 4 in the layer; 2 after the layer and none in it: the Cast inlined); attempts.py show 0x74BFB0
 // 0x74BFB0 (0x744690, after the listener: every frame): MusicManagerClass::Update's type, level, race and theme race, then the aux data's MusicID
 static inline int Unknown_Field_Value(DeltaContainer *root, const AuxDataName &name) { return(Unknown_Find_Valid<DeltaTemplateClass<int> >(root, name)->Value); }	// NAME 1: neutral (D10)
@@ -4186,7 +4186,7 @@ void SpaceClientClass::Unknown_74BFB0()
 	{ AuxDataName name("RPGInfo.ExploreLevel"); level += Unknown_Field_Value((DeltaContainer *)AuxData, name); }
 	MusicManager->Update(type, level, race, theme_race);
 	DeltaTemplateClass<int> *music; { AuxDataName name("MusicID"); music = Unknown_Find_Field<DeltaTemplateClass<int> >((DeltaContainer *)AuxData, name); }
-	if (music && music->Unknown70 > 1) {
+	if (music && music->Version > VERSION_VALID) {
 		MusicManager->Play_Music(music->Value);
 	}
 }
@@ -4480,7 +4480,7 @@ void Unknown_74CA90(const char *filename)
 bool SpaceClientClass::Is_In_Group()
 {
 	AuxDataName name("GroupInfo"); DeltaGroupInfoClass *group = (DeltaGroupInfoClass *)Unknown_Find_Field<DeltaContainer>(AuxData, name);
-	if (group && group->Unknown70) {
+	if (group && group->Version) {
 		for (int i = 0; i < 5; i++) {
 			const char *name = ((DeltaGroupMember *)group->Members.Children[i])->Name.String;
 			if (name && strcmp(name, "") != 0) return(true);
@@ -4493,7 +4493,7 @@ bool SpaceClientClass::Is_In_Group()
 bool SpaceClientClass::Is_Group_Leader()
 {
 	AuxDataName name("GroupInfo"); DeltaGroupInfoClass *group = (DeltaGroupInfoClass *)Unknown_Find_Field<DeltaContainer>(AuxData, name);
-	return(group && group->Unknown70 && group->IsGroupLeader.Value);
+	return(group && group->Version && group->IsGroupLeader.Value);
 }
 
 // 0x744560: the client calls UnknownRTTIClass<DeltaTemplateClass<int> >::Cast out of line in auxdata.h's Unknown_Find_Field: twelve dead Get_Avatar_ID() reads at the end (D272; exact from 11 to 13)
@@ -4505,7 +4505,7 @@ void SpaceClientClass::Unknown_744560(int arg)
 {
 	AuxDataName name("ClientSendUITriggers");
 	DeltaTemplateClass<int> *t = Unknown_Find_Field<DeltaTemplateClass<int> >((DeltaContainer *)AuxData, name);
-	if (t && t->Unknown70 && t->Value > 0) {
+	if (t && t->Version && t->Value > 0) {
 		Send_Packet(&UITriggerPacketClass(Get_Avatar_ID(), arg));
 	}	Get_Avatar_ID();Get_Avatar_ID();Get_Avatar_ID();Get_Avatar_ID();Get_Avatar_ID();Get_Avatar_ID();Get_Avatar_ID();Get_Avatar_ID();Get_Avatar_ID();Get_Avatar_ID();Get_Avatar_ID();Get_Avatar_ID();
 }
@@ -5261,7 +5261,7 @@ bool SpaceClientClass::Unknown_750B60()
 	ClientObjectClass *avatar = Get_Avatar();
 	if (avatar && avatar->AuxData) {
 		AuxDataName name("IsIncapacitated"); DeltaTemplateClass<bool> *t = Unknown_Find_Field<DeltaTemplateClass<bool> >((DeltaContainer *)avatar->AuxData, name);
-		if (t && t->Unknown70) return(t->Value);
+		if (t && t->Version) return(t->Value);
 	}
 	return(false);
 }
@@ -5492,7 +5492,7 @@ template<class T> inline void Unknown_Copy_Root(T *to, T *from)	// NAME 1: neutr
 	from->Unknown_0C(buf);
 	buf.Seek(0);
 	to->Peek_Inv_Data(buf, base);
-	to->Unknown_1C();
+	to->Invalidate();
 }
 
 // 0x755600 (0x745750: SERVER_HANDOFF 58): the roots back to their defaults: a new root's encoding decoded into each

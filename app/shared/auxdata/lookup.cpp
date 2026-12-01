@@ -79,7 +79,7 @@ bool LookupClass::Is_Set(int index) const
 	if (!Is_Valid_Index(index)) {
 		return false;
 	}
-	return Entries[index]->Unknown70 != 0;
+	return Entries[index]->Version != VERSION_INVALID;
 }
 
 
@@ -91,7 +91,7 @@ bool LookupClass::Is_Changed(int index) const
 	if (!Is_Valid_Index(index)) {
 		return false;
 	}
-	return Entries[index]->Unknown70 > 1;
+	return Entries[index]->Version > VERSION_VALID;
 }
 
 
@@ -113,7 +113,7 @@ bool LookupClass::Is_Set(const AuxDataName &name) const
 	if (i == Unknown10.end() || (*i).second == 0) {
 		return false;
 	}
-	return (*i).second->Unknown70 != 0;
+	return (*i).second->Version != VERSION_INVALID;
 }
 bool LookupClass::Is_Changed(const AuxDataName &name) const
 {
@@ -122,7 +122,7 @@ bool LookupClass::Is_Changed(const AuxDataName &name) const
 	if (i == Unknown10.end() || (*i).second == 0) {
 		return false;
 	}
-	return (*i).second->Unknown70 > 1;
+	return (*i).second->Version > VERSION_VALID;
 }
 
 
