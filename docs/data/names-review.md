@@ -7,11 +7,11 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 
 | Score | Meaning | Names | Of them in the old form |
 |---|---|---|---|
-| 5 | the client names it (a string, RTTI, an assert, `__FILE__`, the thunk order) | 1482 | 658 |
+| 5 | the client names it (a string, RTTI, an assert, `__FILE__`, the thunk order) | 1509 | 658 |
 | 4 | unused | 0 | 0 |
 | 3 | two models agree, and the name follows the conventions | 6352 | 0 |
-| 2 | one namer's description of what it is or does | 5983 | 3251 |
-| 1 | does not describe: a placeholder, a filler name (untagged declarations score 1 too: declcensus.py) | 18985 | 5341 |
+| 2 | one namer's description of what it is or does | 6088 | 3243 |
+| 1 | does not describe: a placeholder, a filler name (untagged declarations score 1 too: declcensus.py) | 18993 | 5340 |
 
 ## For review (score 3 and below)
 
@@ -33,6 +33,11 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown_BDADC8` | `app/audio/soundlib.cpp:283` | untagged neutral name |
 | 1 | `Unknown_442650` | `app/audio/soundlib.cpp:427` | untagged neutral name |
 | 1 | `Unknown_442870` | `app/audio/soundlib.cpp:449` | untagged neutral name |
+| 1 | `temp` | `app/audio/soundlib.cpp:490` | neutral: placeholder or filler name, not examined in the class rename |
+| 1 | `temp` | `app/audio/soundlib.cpp:504` | neutral: placeholder or filler name, not examined in the class rename |
+| 1 | `temp` | `app/audio/soundlib.cpp:560` | neutral: placeholder or filler name, not examined in the class rename |
+| 1 | `temp` | `app/audio/soundlib.cpp:569` | neutral: placeholder or filler name, not examined in the class rename |
+| 1 | `temp` | `app/audio/soundlib.cpp:683` | neutral: placeholder or filler name, not examined in the class rename |
 | 1 | `Unknown2C` | `app/audio/starbasesound.cpp:29` | untagged neutral name |
 | 1 | `Unknown2C` | `app/audio/starbasesound.h:32` | untagged neutral name |
 | 1 | `Unknown_442650` | `app/audio/surfacetypes.cpp:23` | 0x442650, surfacetypes.cpp's loader |
@@ -1264,7 +1269,8 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown_67FC60` | `app/client/chat_window.cpp:210` | untagged neutral name |
 | 1 | `Unknown_04` | `app/client/chat_window.cpp:226` | untagged neutral name |
 | 1 | `Unknown54` | `app/client/chat_window.cpp:226` | untagged neutral name |
-| 1 | `Unknown_680320` | `app/client/chat_window.cpp:458` | untagged neutral name |
+| 1 | `old` | `app/client/chat_window.cpp:315` | neutral: placeholder or filler name, not examined in the class rename |
+| 1 | `ChatWindowFont::Unknown_680320` | `app/client/chat_window.cpp:480` | neutral: placeholder or filler name, not examined in the class rename |
 | 1 | `Unknown29` | `app/client/chat_window.cpp:483` | untagged neutral name |
 | 1 | `Unknown_670230` | `app/client/chat_window.cpp:519` | untagged neutral name |
 | 1 | `Unknown_680670` | `app/client/chat_window.cpp:524` | untagged neutral name |
@@ -9740,7 +9746,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown5BB320Class` | `app/client/ui_faction_panel.cpp:20` | untagged neutral name |
 | 1 | `UnknownBC` | `app/client/ui_faction_panel.cpp:21` | untagged neutral name |
 | 1 | `Unknown_BE67BC` | `app/client/ui_faction_panel.cpp:25` | untagged neutral name |
-| 1 | `Unknown_54` | `app/client/ui_faction_panel.cpp:76` | untagged neutral name |
+| 1 | `FactionPanelInterface::Unknown_54` | `app/client/ui_faction_panel.cpp:76` | neutral: placeholder or filler name, not examined in the class rename |
 | 1 | `Unknown64` | `app/client/ui_faction_panel.cpp:79` | untagged neutral name |
 | 1 | `Unknown_6870E0` | `app/client/ui_faction_panel.cpp:79` | untagged neutral name |
 | 1 | `Unknown_6D0A70` | `app/client/ui_faction_panel.cpp:101` | untagged neutral name |
@@ -9842,15 +9848,15 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown1C` | `app/client/ui_group.cpp:322` | untagged neutral name |
 | 1 | `Unknown1D` | `app/client/ui_group.cpp:323` | untagged neutral name |
 | 1 | `Unknown48` | `app/client/ui_group.cpp:331` | untagged neutral name |
-| 1 | `Unknown_593790` | `app/client/ui_group.cpp:348` | untagged neutral name |
-| 1 | `Unknown_5934A0` | `app/client/ui_group.cpp:367` | untagged neutral name |
+| 1 | `GroupMemberInfoClass::Unknown_5934A0` | `app/client/ui_group.cpp:401` | neutral: placeholder or filler name, not examined in the class rename |
 | 1 | `Unknown64` | `app/client/ui_group.cpp:405` | untagged neutral name |
 | 1 | `Unknown34` | `app/client/ui_group.cpp:424` | untagged neutral name |
-| 1 | `Unknown_5935C0` | `app/client/ui_group.cpp:447` | untagged neutral name |
+| 1 | `GroupMemberInfoClass::Unknown_5935C0` | `app/client/ui_group.cpp:447` | neutral: placeholder or filler name, not examined in the class rename |
 | 1 | `Unknown_10` | `app/client/ui_group.cpp:450` | untagged neutral name |
-| 1 | `Unknown_593750` | `app/client/ui_group.cpp:493` | untagged neutral name |
+| 1 | `GroupMemberInfoClass::Unknown_593750` | `app/client/ui_group.cpp:493` | neutral: placeholder or filler name, not examined in the class rename |
+| 1 | `GroupMemberInfoClass::Unknown_593790` | `app/client/ui_group.cpp:503` | neutral: placeholder or filler name, not examined in the class rename |
 | 1 | `Unknown_5DCAE0` | `app/client/ui_group.cpp:507` | untagged neutral name |
-| 1 | `Unknown_593830` | `app/client/ui_group.cpp:513` | untagged neutral name |
+| 1 | `GroupMemberInfoClass::Unknown_593830` | `app/client/ui_group.cpp:513` | neutral: placeholder or filler name, not examined in the class rename |
 | 1 | `Unknown_6870E0` | `app/client/ui_group.cpp:557` | untagged neutral name |
 | 1 | `Unknown5BB320Class` | `app/client/ui_group.cpp:602` | untagged neutral name |
 | 1 | `Unknown0E8` | `app/client/ui_group.cpp:604` | untagged neutral name |
@@ -9884,6 +9890,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown_596040` | `app/client/ui_group.cpp:1121` | untagged neutral name |
 | 1 | `Unknown_597BF0` | `app/client/ui_group.cpp:1170` | untagged neutral name |
 | 1 | `Unknown_597820` | `app/client/ui_group.cpp:1177` | untagged neutral name |
+| 1 | `next` | `app/client/ui_group.cpp:1201` | neutral: placeholder or filler name, not examined in the class rename |
 | 1 | `Unknown_597D10` | `app/client/ui_group.cpp:1204` | untagged neutral name |
 | 1 | `Unknown_597B70` | `app/client/ui_group.cpp:1299` | untagged neutral name |
 | 1 | `Unknown_596E20` | `app/client/ui_group.cpp:1367` | untagged neutral name |
@@ -17213,17 +17220,16 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown_14` | `app/packets/pknavdelete.cpp:14` | untagged neutral name |
 | 1 | `pknavdelete` | `app/packets/pknavdelete.h:16` | provisional, pk + its first named class's name |
 | 1 | `UnknownPacketBaseClass` | `app/packets/pknavdelete.h:22` | untagged neutral name |
-| 1 | `unknown10` | `app/packets/pknote.cpp:5` | untagged neutral name |
-| 1 | `unknown18` | `app/packets/pknote.cpp:5` | untagged neutral name |
+| 1 | `unknown10` | `app/packets/pknote.cpp:5` | neutral: parameter of NotePacketClass::NotePacketClass |
+| 1 | `unknown18` | `app/packets/pknote.cpp:5` | neutral: parameter of NotePacketClass::NotePacketClass |
 | 1 | `Unknown10` | `app/packets/pknote.cpp:6` | untagged neutral name |
 | 1 | `Unknown18` | `app/packets/pknote.cpp:7` | untagged neutral name |
 | 1 | `Unknown20` | `app/packets/pknote.cpp:8` | untagged neutral name |
 | 1 | `Unknown24` | `app/packets/pknote.cpp:9` | untagged neutral name |
 | 1 | `pknote` | `app/packets/pknote.h:15` | provisional, pk + its Print text 'Note:' |
-| 1 | `Packet_006CClass` | `app/packets/pknote.h:21` | neutral (D10): opcode 0x006C |
 | 1 | `UnknownPacketBaseClass` | `app/packets/pknote.h:21` | untagged neutral name |
-| 1 | `unknown10` | `app/packets/pknote.h:24` | untagged neutral name |
-| 1 | `unknown18` | `app/packets/pknote.h:24` | untagged neutral name |
+| 1 | `unknown10` | `app/packets/pknote.h:24` | neutral: parameter of NotePacketClass |
+| 1 | `unknown18` | `app/packets/pknote.h:24` | neutral: parameter of NotePacketClass |
 | 1 | `Unknown10` | `app/packets/pknote.h:31` | untagged neutral name |
 | 1 | `Unknown18` | `app/packets/pknote.h:32` | untagged neutral name |
 | 1 | `Unknown20` | `app/packets/pknote.h:33` | untagged neutral name |
@@ -17622,6 +17628,8 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `convert` | `app/shared/avatar_desc.h:51` | neutral: parameter of Set_First_Name |
 | 1 | `Unknown0C` | `app/shared/avatar_desc.h:68` | untagged neutral name |
 | 1 | `BoolContext` | `app/shared/boolpars.cpp:7` | 0xBE34D8, set only around BoolExpressionClass::Evaluate |
+| 1 | `p` | `app/shared/boolpars.cpp:309` | neutral: parameter of BoolParserClass::Parse_And_Unrolled |
+| 1 | `p` | `app/shared/boolpars.cpp:310` | neutral: parameter of BoolParserClass::Parse_Or_Unrolled |
 | 1 | `callback_manager.h` | `app/shared/callback_manager.h:4` | the .cpp's name (D137) |
 | 1 | `CallbackClass` | `app/shared/callback_manager.h:12` | neutral (D10) |
 | 1 | `CallbackList` | `app/shared/callback_manager.h:32` | neutral (D10) |
@@ -19082,11 +19090,39 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `sound_ini.h` | `app/audio/sound_ini.h:4` | builder: named after its class, the sound code's INI file |
 | 2 | `file` | `app/audio/sound_ini.h:14` | builder: INIClass's |
 | 2 | `SoundINIClass` | `app/audio/sound_ini.h:14` | builder: parameter of file |
+| 2 | `hashtable` | `app/audio/soundlib.cpp:27` | builder: the SGI STL hashtable constructor's own names (libs/sgistl) |
+| 2 | `__n` | `app/audio/soundlib.cpp:27` | builder: the SGI STL hashtable constructor's own names (libs/sgistl) |
+| 2 | `__hf` | `app/audio/soundlib.cpp:27` | builder: the SGI STL hashtable constructor's own names (libs/sgistl) |
+| 2 | `__eql` | `app/audio/soundlib.cpp:27` | builder: the SGI STL hashtable constructor's own names (libs/sgistl) |
+| 2 | `__n_buckets` | `app/audio/soundlib.cpp:27` | builder: the SGI STL hashtable constructor's own names (libs/sgistl) |
 | 2 | `SoundAccessClass` | `app/audio/soundlib.cpp:32` | what it does |
 | 2 | `Sound3DAccessClass` | `app/audio/soundlib.cpp:38` | what it does |
+| 2 | `ini` | `app/audio/soundlib.cpp:158` | builder: parameter of SoundDefinition::SoundDefinition |
+| 2 | `section` | `app/audio/soundlib.cpp:158` | builder: parameter of SoundDefinition::SoundDefinition |
+| 2 | `filename` | `app/audio/soundlib.cpp:241` | builder: parameter of SoundDefinition::SoundDefinition |
+| 2 | `SoundDefinition::Create_Sound` | `app/audio/soundlib.cpp:302` | builder |
+| 2 | `mode` | `app/audio/soundlib.cpp:302` | builder: parameter of SoundDefinition::Create_Sound |
+| 2 | `SoundDefinition::Create_3D_Sound` | `app/audio/soundlib.cpp:345` | builder |
+| 2 | `tm` | `app/audio/soundlib.cpp:345` | builder: parameter of SoundDefinition::Create_3D_Sound |
+| 2 | `mode` | `app/audio/soundlib.cpp:345` | builder: parameter of SoundDefinition::Create_3D_Sound |
+| 2 | `scale` | `app/audio/soundlib.cpp:345` | builder: parameter of SoundDefinition::Create_3D_Sound |
 | 2 | `SoundLibBridgeClass` | `app/audio/soundlib.cpp:398` | what it does (vtable 0xAE74EC) |
+| 2 | `SoundLibrary::_NextDialogDef` | `app/audio/soundlib.cpp:409` | builder |
+| 2 | `for` | `app/audio/soundlib.cpp:444` | builder |
+| 2 | `SoundLibrary::Find` | `app/audio/soundlib.cpp:469` | builder |
+| 2 | `name` | `app/audio/soundlib.cpp:469` | builder: parameter of SoundLibrary::Find |
+| 2 | `it` | `app/audio/soundlib.cpp:475` | builder |
+| 2 | `def` | `app/audio/soundlib.cpp:484` | builder |
+| 2 | `def` | `app/audio/soundlib.cpp:501` | builder |
+| 2 | `SoundLibrary::Play_Dialog` | `app/audio/soundlib.cpp:519` | builder |
+| 2 | `def` | `app/audio/soundlib.cpp:519` | builder: parameter of SoundLibrary::Play_Dialog |
+| 2 | `mode` | `app/audio/soundlib.cpp:519` | builder: parameter of SoundLibrary::Play_Dialog |
+| 2 | `name` | `app/audio/soundlib.cpp:519` | builder: parameter of SoundLibrary::Play_Dialog |
+| 2 | `def` | `app/audio/soundlib.cpp:835` | builder |
 | 2 | `soundlib.h` | `app/audio/soundlib.h:21` | d24: header name assumed from the client's soundlib.cpp |
-| 2 | `SoundDefClass` | `app/audio/soundlib.h:35` | builder: from the client's _NextDialogDef (0x68 bytes) |
+| 2 | `ini` | `app/audio/soundlib.h:38` | builder: parameter of SoundDefinition |
+| 2 | `section` | `app/audio/soundlib.h:38` | builder: parameter of SoundDefinition |
+| 2 | `filename` | `app/audio/soundlib.h:39` | builder: parameter of SoundDefinition |
 | 2 | `Pick_Filename` | `app/audio/soundlib.h:42` | what it does |
 | 2 | `Create_Sound` | `app/audio/soundlib.h:43` | what it does |
 | 2 | `Create_3D_Sound` | `app/audio/soundlib.h:44` | what it does |
@@ -19096,8 +19132,10 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `Init` | `app/audio/soundlib.h:74` | what it does |
 | 2 | `Init_Definitions` | `app/audio/soundlib.h:75` | what it does |
 | 2 | `Free_Definitions` | `app/audio/soundlib.h:77` | what it does |
-| 2 | `Find` | `app/audio/soundlib.h:79` | what it does |
+| 2 | `Find` | `app/audio/soundlib.h:79` | builder: what it does |
+| 2 | `name` | `app/audio/soundlib.h:79` | builder: parameter of Find |
 | 2 | `Play_2D_Sound` | `app/audio/soundlib.h:80` | what it does |
+| 2 | `def` | `app/audio/soundlib.h:83` | builder: parameter of Play_Dialog |
 | 2 | `Set_Listener_Position` | `app/audio/soundlib.h:87` | net7: SoundSceneClass's |
 | 2 | `Get_Listener_Position` | `app/audio/soundlib.h:88` | net7: SoundSceneClass's |
 | 2 | `Set_Listener_Transform` | `app/audio/soundlib.h:89` | net7: SoundSceneClass's |
@@ -19107,6 +19145,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `Load` | `app/audio/soundlib.h:94` | what it does |
 | 2 | `_SoundDefs` | `app/audio/soundlib.h:103` | what it holds |
 | 2 | `_CurrentDialog` | `app/audio/soundlib.h:105` | what it holds |
+| 2 | `_NextDialogDef` | `app/audio/soundlib.h:106` | builder |
 | 2 | `_PlayUndefined` | `app/audio/soundlib.h:108` | what it does |
 | 2 | `starbasesound.h` | `app/audio/starbasesound.h:5` | starbasesound.cpp is the client's; header name assumed |
 | 2 | `Set_Room` | `app/audio/starbasesound.h:25` | what it does |
@@ -19362,7 +19401,24 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `NarratorRObj` | `app/client/charview.h:171` | builder: the assert's |
 | 2 | `Mode` | `app/client/charview.h:177` | the FAIL_IF's |
 | 2 | `ViewRObjs` | `app/client/charview.h:180` | builder: the assert's |
-| 2 | `ChatFontSys` | `app/client/chat_window.h:22` | a FontSys (0x4EC bytes, vtable 0xAFBF28) holding a chat line |
+| 2 | `for` | `app/client/chat_window.cpp:39` | builder |
+| 2 | `font_ptr` | `app/client/chat_window.cpp:40` | builder |
+| 2 | `line_ptr` | `app/client/chat_window.cpp:195` | builder |
+| 2 | `font` | `app/client/chat_window.cpp:253` | builder |
+| 2 | `for` | `app/client/chat_window.cpp:265` | builder |
+| 2 | `font_ptr` | `app/client/chat_window.cpp:266` | builder |
+| 2 | `font` | `app/client/chat_window.cpp:319` | builder |
+| 2 | `for` | `app/client/chat_window.cpp:332` | builder |
+| 2 | `line_ptr` | `app/client/chat_window.cpp:362` | builder |
+| 2 | `line_ptr` | `app/client/chat_window.cpp:418` | builder |
+| 2 | `font_ptr` | `app/client/chat_window.cpp:444` | builder |
+| 2 | `font_ptr` | `app/client/chat_window.cpp:469` | builder |
+| 2 | `for` | `app/client/chat_window.cpp:542` | builder |
+| 2 | `font_ptr` | `app/client/chat_window.cpp:543` | builder |
+| 2 | `null_font` | `app/client/chat_window.cpp:581` | builder |
+| 2 | `font_ptr` | `app/client/chat_window.cpp:608` | builder |
+| 2 | `font_ptr` | `app/client/chat_window.cpp:622` | builder |
+| 2 | `name` | `app/client/chat_window.h:25` | builder: parameter of ChatWindowFont |
 | 2 | `Set_Line` | `app/client/chat_window.h:27` | what it does |
 | 2 | `Set_Line_Always` | `app/client/chat_window.h:38` | Set_Line without its test: 0x67E250 compares first |
 | 2 | `indent` | `app/client/chat_window.h:49` | the text after it; +0x34 Add, +0x40 Peek_Scene |
@@ -21611,7 +21667,6 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `StandardBttnTexture` | `app/client/ui_faction.h:32` | builder: the G_ASSERT's (l.139) |
 | 2 | `SelectedBttnTexture` | `app/client/ui_faction.h:33` | builder: the G_ASSERT's (l.143) |
 | 2 | `ui_faction_panel.h` | `app/client/ui_faction_panel.h:17` | d24: header name assumed from the client's ui_faction_panel.cpp |
-| 2 | `UIFactionPanelClass` | `app/client/ui_faction_panel.h:26` | class from file (D24), ui_faction_panel.cpp |
 | 2 | `Process_Input` | `app/client/ui_faction_panel.h:32` | d24: override of the NAME 5 virtual |
 | 2 | `id` | `app/client/ui_friends.cpp:239` | builder: the client's PlayerID |
 | 2 | `id` | `app/client/ui_friends.cpp:248` | builder: the client's PlayerID |
@@ -21628,12 +21683,25 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `Selection` | `app/client/ui_friends.h:66` | builder: the asserts' |
 | 2 | `PlayersInfo` | `app/client/ui_friends.h:71` | builder: the asserts' |
 | 2 | `aux` | `app/client/ui_group.cpp:230` | builder: holds ((Owner->Client)->As_Space_Client())->AuxData |
+| 2 | `for` | `app/client/ui_group.cpp:627` | builder |
 | 2 | `sclient` | `app/client/ui_group.cpp:734` | builder: the space client (As_Space_Client) |
 | 2 | `c` | `app/client/ui_group.cpp:899` | builder: the client |
+| 2 | `for` | `app/client/ui_group.cpp:1026` | builder |
+| 2 | `member` | `app/client/ui_group.cpp:1027` | builder |
 | 2 | `avatar` | `app/client/ui_group.cpp:1106` | builder: holds Create_NEW((UIGroupAvatarClass *)Client->As_Space_Client()->Unknown_74C7B0(member->ID)) |
+| 2 | `GroupInterface::Get_Member` | `app/client/ui_group.cpp:1135` | builder |
+| 2 | `name` | `app/client/ui_group.cpp:1135` | builder: parameter of GroupInterface::Get_Member |
+| 2 | `it` | `app/client/ui_group.cpp:1137` | builder |
+| 2 | `member` | `app/client/ui_group.cpp:1164` | builder |
+| 2 | `it` | `app/client/ui_group.cpp:1214` | builder |
 | 2 | `sclient` | `app/client/ui_group.cpp:1261` | builder: the space client (As_Space_Client) |
+| 2 | `it` | `app/client/ui_group.cpp:1277` | builder |
 | 2 | `count` | `app/client/ui_group.cpp:1308` | builder: the member count after the update (old_count before it) |
 | 2 | `avatar` | `app/client/ui_group.cpp:1387` | builder: holds Client->Get_Avatar() |
+| 2 | `for` | `app/client/ui_group.cpp:1423` | builder |
+| 2 | `member` | `app/client/ui_group.cpp:1424` | builder |
+| 2 | `for` | `app/client/ui_group.cpp:1437` | builder |
+| 2 | `member` | `app/client/ui_group.cpp:1438` | builder |
 | 2 | `sclient` | `app/client/ui_group.cpp:1609` | builder: the space client (As_Space_Client) |
 | 2 | `sclient` | `app/client/ui_group.cpp:1627` | builder: the space client (As_Space_Client) |
 | 2 | `sclient` | `app/client/ui_group.cpp:1653` | builder: the space client (As_Space_Client) |
@@ -21641,8 +21709,8 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `sclient` | `app/client/ui_group.cpp:1754` | builder: the space client (As_Space_Client) |
 | 2 | `aux` | `app/client/ui_group.cpp:1769` | builder: the space client's AuxData |
 | 2 | `aux` | `app/client/ui_group.cpp:1781` | builder: the space client's AuxData |
+| 2 | `member` | `app/client/ui_group.cpp:1847` | builder |
 | 2 | `sclient` | `app/client/ui_group.cpp:1872` | builder: the space client (As_Space_Client) |
-| 2 | `UIGroupMemberClass` | `app/client/ui_group.h:19` | what GroupInterface's Members holds |
 | 2 | `Get_Interface` | `app/client/ui_group.h:24` | builder: the asserts' |
 | 2 | `Name` | `app/client/ui_group.h:34` | the assert's name |
 | 2 | `ID` | `app/client/ui_group.h:35` | what it holds |
@@ -21650,6 +21718,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `manager` | `app/client/ui_group.h:92` | builder: parameter of Add_Keys |
 | 2 | `manager` | `app/client/ui_group.h:93` | builder: parameter of Remove_Control_Keys |
 | 2 | `Get_Member` | `app/client/ui_group.h:96` | builder: the asserts' |
+| 2 | `name` | `app/client/ui_group.h:96` | builder: parameter of Get_Member |
 | 2 | `it` | `app/client/ui_group.h:106` | builder: parameter of Remove_Member |
 | 2 | `SymbolChatUI` | `app/client/ui_group.h:127` | builder: the FAIL_IF's |
 | 2 | `Members` | `app/client/ui_group.h:128` | builder: the asserts' |
@@ -23038,6 +23107,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `Pump_Messages` | `app/kernel/kernel.h:110` | what it does |
 | 2 | `main.h` | `app/main/main.h:4` | builder: named after main.cpp, the file that defines these |
 | 2 | `VersionStruct` | `app/main/unknown_445560.h:9` | builder: parameter of major |
+| 2 | `NotePacketClass::Process_Packet` | `app/packets/clientstub.cpp:250` | builder |
 | 2 | `pkgeadd.h` | `app/packets/gameedit/pkgeadd.h:15` | d24: by convention from its class GameEditorAddPacketClass (thunk order) and its place in retail's object order (before pkgeaset) |
 | 2 | `Type` | `app/packets/gameedit/pkgeadd.h:32` | gen: the client's Print text 'Type=' |
 | 2 | `pkgeaset.h` | `app/packets/gameedit/pkgeaset.h:15` | d24: the header of the client's gameedit\pkgeaset.cpp |
@@ -23458,6 +23528,11 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `GameID` | `app/packets/pknavdelete.h:33` | gen: the client's Print text 'GameID=' |
 | 2 | `PlayerHasVisited` | `app/packets/pknavdelete.h:35` | gen: the client's Print text 'PlayerHasVisited=' |
 | 2 | `GameID` | `app/packets/pknavdelete.h:53` | gen: the client's Print text 'GameID=' |
+| 2 | `raw` | `app/packets/pknote.cpp:13` | builder: parameter of NotePacketClass::NotePacketClass |
+| 2 | `NotePacketClass::Get_Data_Size` | `app/packets/pknote.cpp:31` | builder |
+| 2 | `NotePacketClass::Print` | `app/packets/pknote.cpp:36` | builder |
+| 2 | `buffer` | `app/packets/pknote.cpp:36` | builder: parameter of NotePacketClass::Print |
+| 2 | `raw` | `app/packets/pknote.h:25` | builder: parameter of NotePacketClass |
 | 2 | `Encode` | `app/packets/pknote.h:26` | d24: override of the NAME 5 virtual Encode |
 | 2 | `Add_Note` | `app/packets/pknotelist.h:44` | what it does |
 | 2 | `game_id` | `app/packets/pkoption.h:25` | builder: parameter of OptionPacketClass |
@@ -23860,6 +23935,8 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `value` | `app/shared/auxdata/delta_money.h:35` | builder: parameter of Set_Value |
 | 2 | `Value` | `app/shared/auxdata/delta_money.h:38` | describes what it does |
 | 2 | `DeltaStringValueClass` | `app/shared/auxdata/delta_string.cpp:149` | describes what it does |
+| 2 | `Clone` | `app/shared/auxdata/delta_string.cpp:155` | builder |
+| 2 | `DeltaStringValueClass::Clone` | `app/shared/auxdata/delta_string.cpp:175` | builder |
 | 2 | `delta_string.h` | `app/shared/auxdata/delta_string.h:18` | d24: header name assumed from the client's delta_string.cpp |
 | 2 | `Assign` | `app/shared/auxdata/delta_string.h:35` | describes what it does |
 | 2 | `Set` | `app/shared/auxdata/delta_string.h:36` | describes what it does |
@@ -24017,6 +24094,15 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `Upgrade` | `app/shared/avatar_desc.h:64` | what it does |
 | 2 | `Convert_Names` | `app/shared/avatar_desc.h:65` | what it does |
 | 2 | `boolpars.cpp` | `app/shared/boolpars.cpp:9` | describes what it does |
+| 2 | `BooleanOperatorClass::Evaluate` | `app/shared/boolpars.cpp:230` | builder |
+| 2 | `left` | `app/shared/boolpars.cpp:230` | builder: parameter of BooleanOperatorClass::Evaluate |
+| 2 | `right` | `app/shared/boolpars.cpp:230` | builder: parameter of BooleanOperatorClass::Evaluate |
+| 2 | `BoolParserClass::Parse_And_Unrolled` | `app/shared/boolpars.cpp:309` | builder |
+| 2 | `left` | `app/shared/boolpars.cpp:309` | builder: parameter of BoolParserClass::Parse_And_Unrolled |
+| 2 | `right` | `app/shared/boolpars.cpp:309` | builder: parameter of BoolParserClass::Parse_And_Unrolled |
+| 2 | `BoolParserClass::Parse_Or_Unrolled` | `app/shared/boolpars.cpp:310` | builder |
+| 2 | `left` | `app/shared/boolpars.cpp:310` | builder: parameter of BoolParserClass::Parse_Or_Unrolled |
+| 2 | `right` | `app/shared/boolpars.cpp:310` | builder: parameter of BoolParserClass::Parse_Or_Unrolled |
 | 2 | `boolpars.h` | `app/shared/boolpars.h:20` | d24: header name assumed from the client's boolpars.cpp |
 | 2 | `BoolValueStruct` | `app/shared/boolpars.h:29` | describes what it holds |
 | 2 | `?` | `app/shared/boolpars.h:31` | describes what they select |
@@ -24032,8 +24118,8 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `Evaluate` | `app/shared/boolpars.h:76` | describes what it does |
 | 2 | `As_Logic` | `app/shared/boolpars.h:77` | describes what it does |
 | 2 | `As_Function` | `app/shared/boolpars.h:78` | describes what it does |
-| 2 | `BoolOperatorClass` | `app/shared/boolpars.h:81` | describes what it is (vtable 0xAEA958) |
 | 2 | `?` | `app/shared/boolpars.h:84` | describes what they select |
+| 2 | `op` | `app/shared/boolpars.h:90` | builder: parameter of BooleanOperatorClass |
 | 2 | `Evaluate` | `app/shared/boolpars.h:93` | describes what it does |
 | 2 | `Op` | `app/shared/boolpars.h:95` | describes what it holds |
 | 2 | `BoolLogicNodeClass` | `app/shared/boolpars.h:98` | describes what it is (vtable 0xAEA944, 0x14 bytes) |
@@ -24191,13 +24277,26 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `Get_INI` | `app/shared/ini_manager.h:38` | what it does |
 | 2 | `Split_Name` | `app/shared/ini_manager.h:39` | what it does |
 | 2 | `KVArrayAccessorClass` | `app/shared/kv_acc_array.h:28` | d24: by convention (D24) from kv_acc_array.h |
+| 2 | `Clone` | `app/shared/kv_acc_array.h:37` | builder |
 | 2 | `Text` | `app/shared/kv_acc_array.h:42` | what it holds |
-| 2 | `Make_Array_Accessor` | `app/shared/kv_acc_array.h:46` | what it does |
+| 2 | `Make_Array_Accessor` | `app/shared/kv_acc_array.h:46` | builder: what it does |
+| 2 | `array` | `app/shared/kv_acc_array.h:46` | builder: parameter of Make_Array_Accessor |
+| 2 | `capacity` | `app/shared/kv_acc_array.h:46` | builder: parameter of Make_Array_Accessor |
+| 2 | `separator` | `app/shared/kv_acc_array.h:46` | builder: parameter of Make_Array_Accessor |
+| 2 | `KVBufferAccessorClass::Clone` | `app/shared/kv_acc_string.cpp:11` | builder |
+| 2 | `KVNewStringAccessorClass::Clone` | `app/shared/kv_acc_string.cpp:27` | builder |
+| 2 | `KVDupStringAccessorClass::Clone` | `app/shared/kv_acc_string.cpp:40` | builder |
+| 2 | `KVStdStringAccessorClass::Clone` | `app/shared/kv_acc_string.cpp:58` | builder |
 | 2 | `kv_acc_string.h` | `app/shared/kv_acc_string.h:10` | builder: PROVISIONAL, as kv_acc_array.h |
 | 2 | `KVFixedStringAccessorClass` | `app/shared/kv_acc_string.h:21` | what it does |
+| 2 | `Clone` | `app/shared/kv_acc_string.h:28` | builder |
 | 2 | `KVBufferAccessorClass` | `app/shared/kv_acc_string.h:34` | what it does |
+| 2 | `Clone` | `app/shared/kv_acc_string.h:40` | builder |
 | 2 | `KVNewStringAccessorClass` | `app/shared/kv_acc_string.h:47` | what it does |
+| 2 | `Clone` | `app/shared/kv_acc_string.h:53` | builder |
 | 2 | `KVDupStringAccessorClass` | `app/shared/kv_acc_string.h:59` | what it does |
+| 2 | `Clone` | `app/shared/kv_acc_string.h:65` | builder |
+| 2 | `Clone` | `app/shared/kv_acc_string.h:77` | builder |
 | 2 | `Round_Tenths` | `app/shared/kv_acc_time.cpp:7` | what it does |
 | 2 | `kv_acc_time.h` | `app/shared/kv_acc_time.h:7` | builder: PROVISIONAL |
 | 2 | `Value` | `app/shared/kv_acc_time.h:21` | what it holds |
@@ -24222,11 +24321,16 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `Add_Vector3_Elements_Frame` | `app/shared/kv_encoder.h:35` | what it does |
 | 2 | `Add_Matrix3D_Elements_Frame` | `app/shared/kv_encoder.h:36` | what it does |
 | 2 | `Excludes` | `app/shared/kv_encoder.h:55` | what it holds |
+| 2 | `KVEncoderBaseClass::Add_String` | `app/shared/kv_encoder_base.cpp:135` | builder |
+| 2 | `mask` | `app/shared/kv_encoder_base.cpp:135` | builder: parameter of KVEncoderBaseClass::Add_String |
+| 2 | `name` | `app/shared/kv_encoder_base.cpp:135` | builder: parameter of KVEncoderBaseClass::Add_String |
+| 2 | `value` | `app/shared/kv_encoder_base.cpp:135` | builder: parameter of KVEncoderBaseClass::Add_String |
 | 2 | `kv_encoder_base.h` | `app/shared/kv_encoder_base.h:18` | d24: header name assumed from the client's kv_encoder_base.cpp |
 | 2 | `KVEncoderDataClass` | `app/shared/kv_encoder_base.h:46` | after the asserts' Data |
 | 2 | `name` | `app/shared/kv_encoder_base.h:63` | describes what it does |
 | 2 | `x4B40F0` | `app/shared/kv_encoder_base.h:64` | describes what it does |
-| 2 | `Add_String` | `app/shared/kv_encoder_base.h:74` | describes what it does (D38) |
+| 2 | `Add_String` | `app/shared/kv_encoder_base.h:74` | builder: describes what it does (D38) |
+| 2 | `mask` | `app/shared/kv_encoder_base.h:74` | builder: parameter of Add_String |
 | 2 | `List` | `app/shared/kv_encoder_base.h:113` | describes what it does |
 | 2 | `pair` | `app/shared/kv_list.cpp:85` | builder |
 | 2 | `Get_KV_Pair` | `app/shared/kv_list.h:71` | checked vector access |
@@ -24247,7 +24351,17 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `Key` | `app/shared/kv_pair.h:39` | builder: after the assert's parameter key (kv_pair.cpp) |
 | 2 | `KVPairTemplateClass` | `app/shared/kv_pair.h:52` | after KVPairClass (D24) and its template role |
 | 2 | `Value` | `app/shared/kv_pair.h:77` | describes what it does |
+| 2 | `KVStringPairClass::KVStringPairClass` | `app/shared/kv_pair_string.cpp:17` | builder |
+| 2 | `key` | `app/shared/kv_pair_string.cpp:17` | builder: parameter of KVStringPairClass::KVStringPairClass |
+| 2 | `accessor` | `app/shared/kv_pair_string.cpp:17` | builder: parameter of KVStringPairClass::KVStringPairClass |
+| 2 | `even` | `app/shared/kv_pair_string.cpp:17` | builder: parameter of KVStringPairClass::KVStringPairClass |
+| 2 | `odd` | `app/shared/kv_pair_string.cpp:17` | builder: parameter of KVStringPairClass::KVStringPairClass |
 | 2 | `kv_pair_string.h` | `app/shared/kv_pair_string.h:18` | d24: header name assumed from the client's kv_pair_string.cpp |
+| 2 | `KVStringPairClass` | `app/shared/kv_pair_string.h:29` | builder |
+| 2 | `key` | `app/shared/kv_pair_string.h:29` | builder: parameter of KVStringPairClass |
+| 2 | `accessor` | `app/shared/kv_pair_string.h:29` | builder: parameter of KVStringPairClass |
+| 2 | `even` | `app/shared/kv_pair_string.h:29` | builder: parameter of KVStringPairClass |
+| 2 | `odd` | `app/shared/kv_pair_string.h:29` | builder: parameter of KVStringPairClass |
 | 2 | `kv_pair_value.h` | `app/shared/kv_pair_value.h:1` | builder: inferred private conversion-header name |
 | 2 | `Pair_Value_String` | `app/shared/kv_pair_value.h:6` | describes the shared conversion |
 | 2 | `buf` | `app/shared/kv_pair_value.h:8` | shared conversion buffer (retail 0xBE3B60) |
@@ -24792,7 +24906,6 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `Type_Name` | `app/shared/strconv_lib.h:50` | describes what it does |
 | 2 | `Value_To_String` | `app/shared/strconv_lib.h:51` | builder |
 | 2 | `String_To_Value` | `app/shared/strconv_lib.h:52` | builder |
-| 2 | `StringValueClass` | `app/shared/string_value.h:16` | describes what it does (D38) |
 | 2 | `Get` | `app/shared/string_value.h:20` | describes what it does |
 | 2 | `Set` | `app/shared/string_value.h:21` | describes what it does |
 | 2 | `Erase_Char` | `app/shared/symbol_substitution.cpp:98` | describes what it does (not in the client: a one-line layer, D272) |
@@ -31351,9 +31464,9 @@ The thunk order: retail's decorated name hashes into its slot of LINK's thunk ta
 | rtti | 2 |
 | string | 77 |
 | thunk | 25 |
-| thunk A | 285 |
+| thunk A | 301 |
 | thunk B | 4 |
-| thunk C | 18 |
+| thunk C | 29 |
 | thunk confirmed | 195 |
 | thunk probable | 200 |
 | thunk probable (slot 0x40EE67, bucket 8133, 5 candidates tried) | 1 |
@@ -31393,6 +31506,10 @@ The thunk order: retail's decorated name hashes into its slot of LINK's thunk ta
 | C | `DeltaFaction` | `app/client/aux_roots_player.h:69` |
 | C | `DeltaFaction` | `app/client/aux_roots_player.h:74` |
 | C | `DeltaFaction` | `app/client/aux_roots_player.h:85` |
+| C | `FactionPanelInterface` | `app/client/ui_faction_panel.h:26` |
+| C | `FactionPanelInterface` | `app/client/ui_faction_panel.h:30` |
+| C | `FactionPanelInterface::FactionPanelInterface` | `app/client/ui_faction_panel.cpp:19` |
+| C | `FactionPanelInterface::~FactionPanelInterface` | `app/client/ui_faction_panel.cpp:29` |
 | C | `GalaxyMapFocalPoint` | `app/client/galaxy_map_focal_point.h:26` |
 | C | `MouseTargeting` | `app/client/mouse_targeting.h:26` |
 | C | `ObserverSubjectClass` | `app/shared/observer.h:21` |
@@ -31402,6 +31519,13 @@ The thunk order: retail's decorated name hashes into its slot of LINK's thunk ta
 | C | `PDACargoInterface::PDACargoInterface` | `app/client/ui_pda_cargo.cpp:68` |
 | C | `PDACargoInterface::~PDACargoInterface` | `app/client/ui_pda_cargo.cpp:88` |
 | C | `PermStringInit` | `app/shared/auxdata/permstr.h:43` |
+| C | `SoundDefinition` | `app/audio/soundlib.h:35` |
+| C | `SoundDefinition` | `app/audio/soundlib.h:38` |
+| C | `SoundDefinition` | `app/audio/soundlib.h:39` |
+| C | `SoundDefinition` | `app/audio/soundlib.h:40` |
+| C | `SoundDefinition::SoundDefinition` | `app/audio/soundlib.cpp:158` |
+| C | `SoundDefinition::SoundDefinition` | `app/audio/soundlib.cpp:241` |
+| C | `SoundDefinition::~SoundDefinition` | `app/audio/soundlib.cpp:266` |
 | C | `SpaceClientOptionsClass` | `app/client/soptions.h:38` |
 | C | `TargetSummaryStrings` | `app/common/target_generator_summary.cpp:7` |
 | C | `VaultInterface` | `app/client/ui_vault.h:19` |
