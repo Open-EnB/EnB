@@ -1,0 +1,13 @@
+HYPOTHESIS = ("FX5 p2 (0x850C70; 0x59FE30 in p1): three parked functions keep fewer values in registers in the client than "
+              "ours (a parameter read from its slot, no zero register): the function compiled under another optimize "
+              "pragma (size / speed, aliasing, frame pointer) as the diagnostic.")
+FILE = 'app/wwudp/cordcon.cpp'
+SYMBOL = 'CordCon::write'
+ADDRESS = 0x850C70
+ANCH = '// 0x850C70: the message in 200-byte records, one sequence number each.'
+END = '\n\t\tQueuedMessageCount++;\n\t}\n\treturn true;\n}\n\n'
+def prag(opt, on='on'):
+    return [(ANCH, '#pragma optimize("%s", %s) %s' % (opt, on, ANCH)), (END, END[:-1] + '#pragma optimize("", on)\n')]
+FORMS = {}
+for name, opt, on in (('s', 's', 'on'), ('t', 't', 'on'), ('a', 'a', 'on'), ('w', 'w', 'on'), ('yoff', 'y', 'off'), ('aoff', 'a', 'off'), ('woff', 'w', 'off'), ('gs', 'gs', 'on'), ('agt', 'agt', 'on'), ('p', 'p', 'on')):
+    FORMS[name] = prag(opt, on)

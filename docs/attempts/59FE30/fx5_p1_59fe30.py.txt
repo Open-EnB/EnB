@@ -1,0 +1,18 @@
+HYPOTHESIS = ("FX5 p1 (0x59FE30; 0x850C70 in p2): three parked functions keep fewer values in registers in the client than "
+              "ours (a parameter read from its slot, no zero register): the function compiled under another optimize "
+              "pragma (size / speed, aliasing, frame pointer) as the diagnostic.")
+FILE = 'app/client/ui_inv.cpp'
+SYMBOL = 'UIInvClass::Unknown_98'
+ADDRESS = 0x59FE30
+ANCH = '// NOT EXACT: 0.62: the client keeps the slot in edi'
+END = '\t\tUnknown_5A05B0(slot_gadget, event, button);\n\t}\n\treturn(false);\n}\n\n'
+DOWN = '\tbool down = ((UIInvEventStruct *)event)->Flags >> 12 & 1;\n'
+SEND = 'unsigned game_id; int inventory; Client->Send_Packet(&UseInventoryPacketClass(game_id = Client->ShipID, inventory = InvType, slot));'
+U = (DOWN, '\tunsigned flags = ((UIInvEventStruct *)event)->Flags; bool down = flags >> 12 & 1;\n')
+P = (SEND, 'Client->Send_Packet(&UseInventoryPacketClass(Client->ShipID, InvType, slot));')
+def prag(opt, on='on'):
+    return [(ANCH, '#pragma optimize("%s", %s) %s' % (opt, on, ANCH)), (END, END[:-1] + '#pragma optimize("", on)\n')]
+FORMS = {}
+for name, opt, on in (('s', 's', 'on'), ('t', 't', 'on'), ('a', 'a', 'on'), ('w', 'w', 'on'), ('yoff', 'y', 'off'), ('aoff', 'a', 'off'), ('woff', 'w', 'off'), ('gs', 'gs', 'on'), ('agt', 'agt', 'on'), ('p', 'p', 'on')):
+    FORMS['b_' + name] = prag(opt, on)
+    FORMS['up_' + name] = [U, P] + prag(opt, on)
