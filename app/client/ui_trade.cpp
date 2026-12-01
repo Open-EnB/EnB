@@ -597,7 +597,7 @@ bool TradeInterfaceClass::Update_Categories()
 
 
 
-// NOT EXACT: 0x651F60's -1 call pushes a zeroed edx twice, ours shares the other call's push 0 (register residue)
+// One Set_Filter call with the mask as a ternary: VC6 splits the call into both arms, the -1 arm's zero folded late into edx (pushed twice)
 // @0x651F60
 void TradeInterfaceClass::Select_Category(int index)
 {
@@ -610,11 +610,11 @@ void TradeInterfaceClass::Select_Category(int index)
 			if (index >= CategoryCount) index = CategoryCount - 1;
 			if (index < 0) index = 0;
 			SelectedCategory = index;
-			if (Unknown120[index] == -1) {
-				inv->Set_Filter(0, 0);
-			} else {
-				inv->Set_Filter(1 << Unknown120[index], 0);
-			}
+			inv->Set_Filter(Unknown120[index] == -1 ? 0 : 1 << Unknown120[index], 0);
+
+
+
+
 		}
 	} else {
 		SelectedCategory = -2;
