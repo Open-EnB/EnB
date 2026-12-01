@@ -417,7 +417,7 @@ void AttributeSkillsInterface::Unknown_54AB20()
 
 #include "local_interface_sort.h"
 // 0x54A200
-// NOT EXACT: shape (0x54B370's gadget as a reference to *it gives the client's edx count / ecx gadget, but keeps current - 4 where the client reads [eax - 4])
+// The inlined 0x54B370 takes the client's registers (count edx, gadget ecx, the flag in ebp) with its flag read into a local
 void AttributeSkillsInterface::Activate()
 {
 	if (!Active) {
@@ -573,9 +573,9 @@ void AttributeSkillsInterface::Unknown_54B370()
 	UnknownF8 = 0;
 	int count = UnknownF0;
 	for (std::vector<AttributeSkillsGadget *>::reverse_iterator it = UnknownC4.rbegin(); it != UnknownC4.rend(); it++) {
-		AttributeSkillsGadget *&gadget = *it;
+		AttributeSkillsGadget *gadget = *it;	// NAME 5 assert: the FAIL_IF's '!gadget'
 		FAIL_IF(!gadget) return;
-		if (gadget->Unknown110) {
+		int flag = gadget->Unknown110; if (flag) {	// NAME 2 builder: what it holds (the gadget's +0x110)
 			count--;
 			UnknownF8++;
 		}

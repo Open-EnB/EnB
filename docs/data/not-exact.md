@@ -7,7 +7,7 @@ comment. The function is the next signature after a comment at column 0, otherwi
 above the line (best effort: check the line). Regenerate with `python tools/re/notexact.py`;
 edit the comments in the code, not this file.
 
-315 entries in 177 files.
+314 entries in 176 files.
 
 | File:line | Function | Form | Comment |
 |---|---|---|---|
@@ -157,7 +157,6 @@ edit the comments in the code, not this file.
 | `app/client/ui_attrb.cpp:315` | `AttributesPanelClass::Update_Credits` | marker | NOT EXACT: layout (similarity 0.61: the client keeps the valid branch's null merge, xor eax / test eax, where ours threads it; the logic is the client's; attempts.csv) @0x547C20 |
 | `app/client/ui_attrb.cpp:431` | `AttributesPanelClass::Update_XP_Debt` | mention | NOT EXACT 0x547C20 (layout) and 0x547FD0 (inline budget): attempts.csv. PS (run 2026-11-18): the object ends at 0x54825F (CRT entries 223-225: permstr.h's static, <string>'s initialiser 0x548190, the numbering 0x548210); permstr.h's static 0x548260 opens the next object, so the skill panel below now lives in ui_attrb_skill_panel.cpp. Then the skill panel at ui_attrb_skills.cpp's +0xFC (SkillPanelC... |
 | `app/client/ui_attrb.cpp:437` | `AttributesPanelClass::Update_XP_Debt` | mention | NOT EXACT: the title's colour stores (tried: Vector3 assignment, Set, a FontSys pointer helper, a reference to +0x494, a local pointer, memcpy, a chained Set returning the struct; attempts.csv). Its flags are bit fields read through bool accessors (the client's word load, shr, test 1; plain shifts or bare bit fields give a byte test), the last call's argument an if / else of two calls. pkskill.h's... |
-| `app/client/ui_attrb_skills.cpp:420` | `AttributeSkillsInterface::Activate` | marker | NOT EXACT: shape (0x54B370's gadget as a reference to *it gives the client's edx count / ecx gadget, but keeps current - 4 where the client reads [eax - 4]) |
 | `app/client/ui_avatar_cust.cpp:959` | `StarbaseAvatarCreationInterface::Unknown_54EC30` | marker | NOT EXACT: register (0.77, 273 bytes against 0x112: the client loads Client's AvatarID through eax / ecx where VC6 here takes edx, and the packet's look into esi; attempts.py show 0x54EC30) 0x54EC30 |
 | `app/client/ui_avatar_cust.cpp:2345` | `StarbaseAvatarCreationInterface::Unknown_551C80` | mention | NOT EXACT; matrix3d.h's out-of-line Rotate_Y 0x551270 comes with it) (TG4, claim #63), and 0x5513E0-0x551C80 after the FAIL_IFs of 0x551320 (TK6, claim #87): the palette texture, the credits and cost texts, the confirmation box and its answers, the gadgets shown, the cost of the changes, the costs kept, the STARBASE_REQUEST. The file's evidence: they sit between ui_attrb_skills.cpp's last function... |
 | `app/client/ui_avatar_cust.cpp:2354` | `StarbaseAvatarCreationInterface::Unknown_551C80` | mention | NOT EXACT: the new look sent, RECUSTOMIZE_AVATAR_DONE; it brings StarbaseViewClass's Get_Starbase 0x54EDA0 and the packet's implicit destructor 0x54EDD0 out of line), 0x54F2B0 (+0x368..+0x378 deleted), 0x550140 (the part buttons) and 0x550550 (the zoom); exact since (once register) 0x54E690 / 0x54E7F0 (the body and pants types), 0x54E950 (+0x368's value) and 0x54EAD0 (+0x36C's value); 0x54E3C0 (th... |
