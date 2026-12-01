@@ -76,14 +76,14 @@ ChatWindowSplitInterface::ChatWindowSplitInterface(SpaceClientClass *client, Cha
 
 
 
-// 0x572040  // NOT EXACT: register-only (D11, residue 3): the second Remove_Anim_Combo_Data argument loads into eax after this; the client's into ecx, pushed before this is loaded
+// 0x572040
 ChatWindowSplitInterface::~ChatWindowSplitInterface()
 {
 	std::string name; name = OptionPrefix;
 	name += "Size";
 	IntOptionStruct *option = OptionManagerClass::Instance->Find_Int(name.c_str());
 	if (option) {
-		option->Value = SizeHandle.Unknown08;
+		option->Set_Value(SizeHandle.Unknown08);
 	} else {
 		G_ASSERT(false);
 	}
@@ -92,15 +92,15 @@ ChatWindowSplitInterface::~ChatWindowSplitInterface()
 	name += "Split";
 	option = OptionManagerClass::Instance->Find_Int(name.c_str());
 	if (option) {
-		option->Value = SplitHandle.Unknown08;
+		option->Set_Value(SplitHandle.Unknown08);
 	} else {
 		G_ASSERT(false);
 	}
 	if (UnknownEC) {
-		HAnimComboDataClass *size = SizeHandle.AnimData;
-		UnknownEC->Remove_Anim_Combo_Data(size);
-		HAnimComboDataClass *split = SplitHandle.AnimData;
-		UnknownEC->Remove_Anim_Combo_Data(split);
+		UnknownEC->Remove_Anim_Combo_Data(SizeHandle.AnimData);
+
+		UnknownEC->Remove_Anim_Combo_Data(SplitHandle.AnimData);
+
 	}
 	delete UnknownEC;
 	UnknownEC = NULL;
