@@ -103,7 +103,7 @@ public:
 	void Set_Same_Dir(UIMFDValueStruct &value);			// 0x5BDDF0 ('Same Dir: ')  // NAME 2 builder: the client's label
 	void Set_SP_Cur(UIMFDValueStruct &value);			// 0x5BDED0 ('SP Cur: ')  // NAME 2 builder: the client's label
 	void Set_SP_Percent(UIMFDValueStruct &value, bool as_float);	// 0x5BE120 ('SP %: ')  // NAME 2 builder: the client's label; NAME 2 [as_float]: what it does
-	void Set_SP_Percent(UIMFDValueStruct &value) { Set_SP_Percent(value, false); }	// (inline only: Get_Value's case 12 inlines this layer and calls 0x5BE120 under it; the client has no copy)  // NAME 2 builder: an overload of the label's (the integer percent)
+	void Set_SP_Percent(UIMFDValueStruct &value) { Set_SP_Percent(value, false); }	// (inline only: Get_Value's case 12 inlines this layer and calls 0x5BE120 under it; the client has no copy)  // NAME 2 builder: an overload of the label's (the integer percent); NAME 2 [value]: the two-argument one's
 	void Set_SP_Max(UIMFDValueStruct &value);			// 0x5BE330 ('SP Max: ')  // NAME 2 builder: the client's label
 	void Set_Level(UIMFDValueStruct &value);			// 0x5BE3F0 ('Lev: ', empty)  // NAME 2 builder: the client's label
 	void Set_Prof(UIMFDValueStruct &value);				// 0x5BE410 ('Prof: ', empty)  // NAME 2 builder: the client's label
