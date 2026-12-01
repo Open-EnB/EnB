@@ -286,7 +286,7 @@ void GMInventoryWindowClass::Remove_Selected()
 	int index = Selected;
 	if (index != -1) {
 		GMDestroyItemRequestPacketClass packet(PlayerID, Items[index].c_str(), false);
-		((ClientClass *)Client)->Send_Packet(&packet);
+		Client->Send_Packet(&packet);
 		Items.erase(Items.begin() + index);
 		Refresh_List(0);
 	}
@@ -296,7 +296,7 @@ void GMInventoryWindowClass::Remove_Selected()
 void GMInventoryWindowClass::Remove_All()
 {
 	GMDestroyItemRequestPacketClass packet(PlayerID, NULL, true);
-	((ClientClass *)Client)->Send_Packet(&packet);
+	Client->Send_Packet(&packet);
 	Deactivate();
 	Closed = 1;
 }

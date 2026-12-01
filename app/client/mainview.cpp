@@ -195,8 +195,8 @@ void MainViewClass::Init()
 	DazzleLayer = new DazzleLayerClass;
 	DazzleHandler = new MainViewDazzleHandlerClass(Client);
 	DazzleRenderObjClass::Install_Dazzle_Visibility_Handler(DazzleHandler);
-	Radar = new RadarSystemClass((SpaceClientClass *)Client->As_Space_Client());
-	GutterRadar = new GutterRadarClass((SpaceClientClass *)Client->As_Space_Client(), Create_Peek(Unknown_50()));
+	Radar = new RadarSystemClass(Client->As_Space_Client());
+	GutterRadar = new GutterRadarClass(Client->As_Space_Client(), Create_Peek(Unknown_50()));
 	Unknown110->Set_Fog_Enable(false);
 	StarScene->Set_Fog_Enable(false);
 	Scene->Set_Fog_Enable(false);
@@ -549,7 +549,7 @@ void MainViewClass::Render_Dazzles(float znear, float zfar)
 // (exact: depth range 0xAECF30/0xAECF2C, Matrix3D rot copy + Rotate_Vector(rot, dir, &dir), Get_Client() on +0x05 / StarBudget)
 void MainViewClass::Render_Overlays()
 {
-	SpaceClientClass *sclient = (SpaceClientClass *)Client->As_Space_Client();
+	SpaceClientClass *sclient = Client->As_Space_Client();
 	BridgeInterface *bridge = sclient->Bridge;
 	if (bridge && bridge->Scene.Peek()) {
 		CameraClass *camera = Camera;
@@ -1135,8 +1135,8 @@ void MainViewClass::Unknown_510440()
 {
 	static StringClass profile_string(1024, true);
 	static StringClass working_string(255, true);
-	if (((SpaceClientClass *)Client->As_Space_Client())->Unknown14EC != 3) return;
-	((SpaceClientClass *)Client->As_Space_Client())->Text->Draw_Text(profile_string, 0xFF00FF00);
+	if (Client->As_Space_Client()->Unknown14EC != 3) return;
+	Client->As_Space_Client()->Text->Draw_Text(profile_string, 0xFF00FF00);
 	// Only update every 1/4 second
 	static unsigned int last_time;
 	if (WW3D::Get_Sync_Time() - last_time < 250) return;
@@ -1608,7 +1608,7 @@ void MainViewClass::Process()
 // the radar from the +0x84 object, the PDA's +0xA8 object and the scene (as a RefCountClass *: the client calls Create_Peek<RefCountClass> 0x514960; ui_starmap.h instantiates RefCountPtr<SceneClass>, whose friend Create_Peek would win otherwise)
 void MainViewClass::Update_Radar()
 {
-	SpaceClientClass *sclient = (SpaceClientClass *)Client->As_Space_Client();
+	SpaceClientClass *sclient = Client->As_Space_Client();
 	PDAInterface *pda = sclient->PDAWindow;
 	LocalInterfaceSort sort(this, 0);
 	Radar->Unknown_7BCA70(GutterRadar, pda->Starmap->Get_Starmap_PIP(true), Create_Peek((RefCountClass *)Unknown_64()));
@@ -1976,7 +1976,7 @@ void MainViewClass::Unknown_5137F0(unsigned sector)
 	sprintf(filename, "land%04d.ini", sector);
 
 
-	SpaceClientClass *sclient = (SpaceClientClass *)Client->As_Space_Client();
+	SpaceClientClass *sclient = Client->As_Space_Client();
 
 	FAIL_IF(!sclient) {return;}
 	bool flag = sclient->Unknown1320; Land = LandClass::Create_Land(filename, flag);	// the flag through a local, as the client (one line: the FAIL_IFs)

@@ -493,7 +493,7 @@ void MissionInterface::Render_Time(unsigned int cur_mission_idx, bool arg) const
 			time = mission->ExpirationTime.Value.Get();
 		}
 	}
-	time -= ((ClientClass *)Client)->CurrentTime;
+	time -= Client->CurrentTime;
 	if (time > 0) {
 		int secs = time / 1000;
 		int minutes = secs / 60;
@@ -690,12 +690,12 @@ void MissionInterface::Unknown_5C66D0()
 	FAIL_IF(!Client) return;
 
 	DeltaMission *const &m = CurrentMissions[CurrentMission];
-	int playerid = ((ClientClass *)Client)->PlayerID;
+	int playerid = Client->PlayerID;
 	if (UnknownC0) {
-		((ClientClass *)Client)->Send_Packet(&MissionForfeitPacketClass(playerid, m->ID.Value));
+		Client->Send_Packet(&MissionForfeitPacketClass(playerid, m->ID.Value));
 		SoundLibrary::Play_2D_Sound("Mission_Forfeited", 2);
 	} else {
-		((ClientClass *)Client)->Send_Packet(&MissionDismissPacketClass(playerid, m->ID.Value));
+		Client->Send_Packet(&MissionDismissPacketClass(playerid, m->ID.Value));
 	}
 	Select_Mission(-1);
 }

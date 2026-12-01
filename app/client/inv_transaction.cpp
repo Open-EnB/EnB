@@ -54,7 +54,7 @@ void InvTransactionClass::Unknown_6908E0(Unknown6908E0Class *arg)
 		QuantityGadget->Set_First_Sort_Group(true);
 		QuantityGadget->Enable(false);
 		LayerClass layer((SceneClass *)View->Unknown_50(), (CameraClass *)View->Unknown_54());
-		SpaceClientClass *sclient = (SpaceClientClass *)View->Client->As_Space_Client();	// NAME 1 [sclient, layer]: neutral
+		SpaceClientClass *sclient = View->Client->As_Space_Client();	// NAME 1 [sclient, layer]: neutral
 		if (sclient) {
 			if (sclient->Is_In_Space()) {
 				DropQuery = sclient->StarbaseView->Get_Unknown34();

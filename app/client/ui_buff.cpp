@@ -95,7 +95,7 @@ void BuffInterface::Unknown_560BC0(const BuffDataClass &info, int slot)
 
 	BuffInfoClass *buffinfo = buff_gadget->BuffInfo;
 	FAIL_IF(!buffinfo) return;
-	if (buff_gadget->Update_Info(info, DurationClass((unsigned int)((ClientClass *)Client)->CurrentTime))) {
+	if (buff_gadget->Update_Info(info, DurationClass((unsigned int)Client->CurrentTime))) {
 		bool good = buffinfo->IsGoodBuff;
 		buff_gadget->Unknown_666440(good);
 		Play_Buff_Sound(good);
@@ -116,7 +116,7 @@ void BuffInterface::Add_Buff(const char *type, const BuffDataClass &info, int sl
 	FAIL_IF(!Client) return;
 
 	// a buff that has run out is not shown
-	DurationClass now((unsigned int)((ClientClass *)Client)->CurrentTime);
+	DurationClass now((unsigned int)Client->CurrentTime);
 	bool permanent = info.IsPermanent;
 	if (!permanent && info.RemovalTime < now) {
 		return;
@@ -142,7 +142,7 @@ void BuffInterface::Add_Buff(const char *type, const BuffDataClass &info, int sl
 		char name[32];
 		sprintf(name, "buff%02d", slot);
 		InterfaceMesh->Peek_Object()->Add_Sub_Object_To_Bone(buff_obj, name);
-		BuffTable[slot] = new BuffGadgetClass((ClientClass *)Client, buffinfo, info, buff_obj, 0, Layer);
+		BuffTable[slot] = new BuffGadgetClass(Client, buffinfo, info, buff_obj, 0, Layer);
 		Unknown64.Unknown_6870E0(BuffTable[slot], slot, View, 1, 1);
 		Unknown_5BB4F0(BuffTable[slot]);
 		buff_obj->Release_Ref();
@@ -216,7 +216,7 @@ static void Unknown_5615C0(BuffDataClass &info, DeltaBuffClass *buff)	// NAME 1 
 static inline const char *Type_Of(BuffInfoClass *d) { return d->Type; } static inline void Add_New_Buff(BuffInterface *ui, DeltaBuffClass *buff, const char *type, int slot) { BuffDataClass info; Unknown_5615C0(info, buff); ui->Add_Buff(type, info, slot); }	// NAME 1: neutral (D10)
 void BuffInterface::Update_Buffs()
 {
-	ClientObjectClass *avatar = ((ClientClass *)Client)->Get_Avatar();
+	ClientObjectClass *avatar = Client->Get_Avatar();
 	if (avatar && avatar->AuxData) {
 		float x, y;
 		Unknown_42ECF0(&x, &y);

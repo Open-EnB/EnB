@@ -227,7 +227,7 @@ template<class C> inline C *Unknown_Group_Find(DeltaContainer *root, const AuxDa
 void UIGroupUnknownE8Class::Build_Formation_Model()
 {
 	Unknown_592BB0();
-	DeltaContainer *aux = ((SpaceClientClass *)((ClientClass *)Owner->Client)->As_Space_Client())->AuxData;
+	DeltaContainer *aux = ((Owner->Client)->As_Space_Client())->AuxData;
 
 	if (!aux) {
 		FormationModel = Create_NEW(WW3DAssetManager::Get_Instance()->Create_Render_Obj("tsi03a_form0"));
@@ -492,7 +492,7 @@ void UIGroupMemberClass::Unknown_5935C0()
 // 0x593750
 bool UIGroupMemberClass::Unknown_593750()
 {
-	ClientClass *client = (ClientClass *)Get_Interface()->Client;	// NAME 3 agree qwen+sonnet
+	ClientClass *client = Get_Interface()->Client;	// NAME 3 agree qwen+sonnet
 	ClientObjectClass *object = client->Find_Object(ID);	// NAME 3 agree qwen+sonnet
 	if ((Unknown1C && object == NULL) || (!Unknown1C && object != NULL)) { return(true); }
 	return(false);
@@ -643,7 +643,7 @@ GroupInterface::~GroupInterface()
 // (the view through InterfaceClass::Get_View(): the client's registers for 0x6870E0 / 0x5BB4F0's arguments)
 void GroupInterface::Unknown_54()
 {
-	SymbolChatUI = Create_NEW(new UISymbolChatClass((SpaceClientClass *)((ClientClass *)Client)->As_Space_Client()));
+	SymbolChatUI = Create_NEW(new UISymbolChatClass(Client->As_Space_Client()));
 	SymbolChatUI->Unknown_54();
 	SymbolChatUI->Unknown_64B2C0();
 	Unknown0E8 = new UIGroupUnknownE8Class(this);
@@ -731,7 +731,7 @@ void GroupInterface::Unknown_60()
 // Exact (attempts.py 0x5946D0), no goto: each break case (11-15, 41-45, 29-33, 35-39) ends with its own sound + 'if (SymbolChatUI) ..' tail (VC6 merges the four into the one after 35-39, 0x594A72; 11-15's SymbolChatUI temporaries leave eax free for case 17-21), the modifier test wraps the body and the sound, case 47 breaks to the return(true) after the switch (0x5950AE, where every return(true) jump goes); case 23-27 plain (three Members[key - 23] reads); case 11-15 index local k (add edi,-0xb); case 47 single-use ClientClass *c; two dead Peek()s in 0x593180 (D272)
 bool GroupInterface::Process_Input(int key)
 {
-	SpaceClientClass *sclient = (SpaceClientClass *)((ClientClass *)Client)->As_Space_Client();
+	SpaceClientClass *sclient = Client->As_Space_Client();
 	G_ASSERT(sclient);
 	bool modifier = (Unknown_BE5F34 & 0x50) != 0;
 
@@ -771,7 +771,7 @@ bool GroupInterface::Process_Input(int key)
 
 			{ if (Members[key - 23] && strcmp(Members[key - 23]->Unknown28, "G_TARGET") == 0) {
 
-				((ClientClass *)Client)->Send_Packet(&RequestTargetTargetPacketClass(((ClientClass *)Client)->Get_Avatar_ID(), Members[key - 23]->ID));
+				Client->Send_Packet(&RequestTargetTargetPacketClass(Client->Get_Avatar_ID(), Members[key - 23]->ID));
 			} }
 			SoundLibrary::Play_2D_Sound("fontclick.wav", 2);
 			if (!SymbolChatUI) return(true);
@@ -787,7 +787,7 @@ bool GroupInterface::Process_Input(int key)
 			if (!modifier) {
 			if (Members[key - 41]) {
 
-				((ClientClass *)Client)->Send_Packet(&RequestTargetTargetPacketClass(((ClientClass *)Client)->Get_Avatar_ID(), Members[key - 41]->ID));
+				Client->Send_Packet(&RequestTargetTargetPacketClass(Client->Get_Avatar_ID(), Members[key - 41]->ID));
 
 				if (Members[key - 41] && Members[key - 41]->Unknown48) {
 					Members[key - 41]->Unknown48->IsSelected = false;
@@ -804,7 +804,7 @@ bool GroupInterface::Process_Input(int key)
 			if (!modifier) {
 			if (Members[key - 29]) {
 
-				((ClientClass *)Client)->Send_Packet(&CTARequestPacketClass(((ClientClass *)Client)->Get_Avatar_ID(), Members[key - 29]->ID, 12));
+				Client->Send_Packet(&CTARequestPacketClass(Client->Get_Avatar_ID(), Members[key - 29]->ID, 12));
 			}
 			SoundLibrary::Play_2D_Sound("fontclick.wav", 2); } if (SymbolChatUI) { SymbolChatUI->Deactivate(); } break;
 		case 35:
@@ -817,9 +817,9 @@ bool GroupInterface::Process_Input(int key)
 			if (Members[key - 35]) {
 
 				if (Members[key - 35]->Unknown1C) {
-					((ClientClass *)Client)->Send_Packet(&ActionPacketClass(((ClientClass *)Client)->Get_Avatar_ID(), 15, Members[key - 35]->ID, 0));
+					Client->Send_Packet(&ActionPacketClass(Client->Get_Avatar_ID(), 15, Members[key - 35]->ID, 0));
 				} else {
-					((ClientClass *)Client)->Send_Packet(&Action2PacketClass(((ClientClass *)Client)->Get_Avatar_ID(), 15, Members[key - 35]->Name.c_str(), 0));
+					Client->Send_Packet(&Action2PacketClass(Client->Get_Avatar_ID(), 15, Members[key - 35]->Name.c_str(), 0));
 				}
 			}
 			SoundLibrary::Play_2D_Sound("fontclick.wav", 2); } if (SymbolChatUI) { SymbolChatUI->Deactivate(); } break;
@@ -837,12 +837,12 @@ bool GroupInterface::Process_Input(int key)
 		case 2:
 			if (!modifier) {
 
-			((ClientClass *)Client)->Send_Packet(&CTARequestPacketClass(((ClientClass *)Client)->Get_Avatar_ID(), -1, 12));
+			Client->Send_Packet(&CTARequestPacketClass(Client->Get_Avatar_ID(), -1, 12));
 			SoundLibrary::Play_2D_Sound("fontclick.wav", 2);
 			}	return(true);
 		case 3:
 			if (!modifier) {
-				if (((SpaceClientClass *)((ClientClass *)Client)->As_Space_Client())->Is_Group_Leader()) {
+				if (Client->As_Space_Client()->Is_Group_Leader()) {
 					View->Get_Unknown34()->Unknown_588A70("GROUP_LEAVE", 0, "Are you sure you want to disband this group?", 0x140, 0, 0);
 					return(true);
 				}
@@ -853,42 +853,42 @@ bool GroupInterface::Process_Input(int key)
 			if (modifier || !sclient->Is_Group_Leader()) return(true);
 			Set_Formation_Buttons_Visible(false);
 
-			((ClientClass *)Client)->Send_Packet(&CTARequestPacketClass(((ClientClass *)Client)->Get_Avatar_ID(), 0, 9));
+			Client->Send_Packet(&CTARequestPacketClass(Client->Get_Avatar_ID(), 0, 9));
 			SoundLibrary::Play_2D_Sound("fontclick.wav", 2);
 			return(true);
 		case 4:
 			if (modifier || sclient->Is_Group_Leader()) return(true);
 			Set_Formation_Buttons_Visible(false);
 
-			((ClientClass *)Client)->Send_Packet(&CTARequestPacketClass(((ClientClass *)Client)->Get_Avatar_ID(), 0, 7));
+			Client->Send_Packet(&CTARequestPacketClass(Client->Get_Avatar_ID(), 0, 7));
 			SoundLibrary::Play_2D_Sound("fontclick.wav", 2);
 			return(true);
 		case 5:
 			if (modifier || sclient->Is_Group_Leader()) return(true);
 			Set_Formation_Buttons_Visible(false);
 
-			((ClientClass *)Client)->Send_Packet(&CTARequestPacketClass(((ClientClass *)Client)->Get_Avatar_ID(), 0, 8));
+			Client->Send_Packet(&CTARequestPacketClass(Client->Get_Avatar_ID(), 0, 8));
 			SoundLibrary::Play_2D_Sound("fontclick.wav", 2);
 			return(true);
 		case 7:
 			if (modifier || !sclient->Is_Group_Leader()) return(true);
 			Set_Formation_Buttons_Visible(false);
 
-			((ClientClass *)Client)->Send_Packet(&CTARequestPacketClass(((ClientClass *)Client)->Get_Avatar_ID(), 0, 4));
+			Client->Send_Packet(&CTARequestPacketClass(Client->Get_Avatar_ID(), 0, 4));
 			SoundLibrary::Play_2D_Sound("fontclick.wav", 2);
 			return(true);
 		case 9:
 			if (modifier || !sclient->Is_Group_Leader()) return(true);
 			Set_Formation_Buttons_Visible(false);
 
-			((ClientClass *)Client)->Send_Packet(&CTARequestPacketClass(((ClientClass *)Client)->Get_Avatar_ID(), 0, 5));
+			Client->Send_Packet(&CTARequestPacketClass(Client->Get_Avatar_ID(), 0, 5));
 			SoundLibrary::Play_2D_Sound("fontclick.wav", 2);
 			return(true);
 		case 8:
 			if (modifier || !sclient->Is_Group_Leader()) return(true);
 			Set_Formation_Buttons_Visible(false);
 
-			((ClientClass *)Client)->Send_Packet(&CTARequestPacketClass(((ClientClass *)Client)->Get_Avatar_ID(), 0, 6));
+			Client->Send_Packet(&CTARequestPacketClass(Client->Get_Avatar_ID(), 0, 6));
 			SoundLibrary::Play_2D_Sound("fontclick.wav", 2);
 			return(true);
 		case 47:
@@ -896,12 +896,12 @@ bool GroupInterface::Process_Input(int key)
 			if (!Unknown_597A60() && Unknown_5979A0()) {
 				Set_Formation_Buttons_Visible(false);
 
-				ClientClass *c = (ClientClass *)Client; ((ClientClass *)Client)->Send_Packet(&CTARequestPacketClass(c->Get_Avatar_ID(), 0, 7));
+				ClientClass *c = Client; Client->Send_Packet(&CTARequestPacketClass(c->Get_Avatar_ID(), 0, 7));
 			} else if (Unknown_597A60()) {
 
 				Set_Formation_Buttons_Visible(false);
 
-				((ClientClass *)Client)->Send_Packet(&CTARequestPacketClass(((ClientClass *)Client)->Get_Avatar_ID(), 0, 8));
+				Client->Send_Packet(&CTARequestPacketClass(Client->Get_Avatar_ID(), 0, 8));
 			} else return(true);
 			SoundLibrary::Play_2D_Sound("fontclick.wav", 2);
 			break;
@@ -1074,7 +1074,7 @@ void GroupInterface::Unknown_595530()
 			member->BootButton->Set_Sort_Order(-1);
 			Unknown64.Unknown_6870E0(member->BootButton, index + 35, Get_View(), 1, 1);
 			Unknown_5BB4F0(member->BootButton);
-			if (((SpaceClientClass *)((ClientClass *)Client)->As_Space_Client())->Is_Group_Leader()) {
+			if (Client->As_Space_Client()->Is_Group_Leader()) {
 				GadgetClass::Set_Tooltip(member->BootButton, "UI_FORMATION", "BOOT");
 			} else {
 				member->BootButton->Unknown_8C(true);
@@ -1083,7 +1083,7 @@ void GroupInterface::Unknown_595530()
 			member->Unknown_593790();
 			member->Unknown_593830(member->Unknown34);
 			member->Unknown2C = new UIPowerClass(member->Unknown34.Peek(), &Layer, (CockpitInterface *)this, -1);
-			ClientObjectClass *object = ((ClientClass *)Client)->Find_Object(member->ID);	// NAME 3 agree qwen+sonnet
+			ClientObjectClass *object = Client->Find_Object(member->ID);	// NAME 3 agree qwen+sonnet
 			if (object) {
 				member->Unknown2C->Unknown_08(object);
 				Unknown_597310(member->Unknown34, false);
@@ -1103,7 +1103,7 @@ void GroupInterface::Unknown_595530()
 			char name[32];
 			_snprintf(name, sizeof(name), "NAME%02d_TSI03A", index);
 			FontSys *text = TheFontManager->Get_Style(name, InterfaceMesh->Peek_Mesh_Object());
-			RefCountPtr<UIGroupAvatarClass> avatar = Create_NEW((UIGroupAvatarClass *)((SpaceClientClass *)((ClientClass *)Client)->As_Space_Client())->Unknown_74C7B0(member->ID));
+			RefCountPtr<UIGroupAvatarClass> avatar = Create_NEW((UIGroupAvatarClass *)Client->As_Space_Client()->Unknown_74C7B0(member->ID));
 			if (avatar) {
 				text->Change_Text(avatar->Name, 0);
 			} else {
@@ -1256,9 +1256,9 @@ template<class C> inline C *Unknown_Find_Aux_Field(DeltaContainer *const &root, 
 // exact (W9b): both loops read the group's i-th member through Get_Group_Member (the first loop's compare and the second loop's head are the client's) and the count as a const local (BD1; it replaced a discarded sum) gives the two std::string temporaries the client's inline cut (night 2026-11-28 lever: dead spenders + growers, 0x44C900); attempts.py show 0x596770
 void GroupInterface::Unknown_596770(bool arg)
 {
-	ClientClass *client = (ClientClass *)Client;	// NAME 3 agree qwen+sonnet
+	ClientClass *client = Client;	// NAME 3 agree qwen+sonnet
 	FAIL_IF(!client) return;
-	SpaceClientClass *sclient = (SpaceClientClass *)client->As_Space_Client();
+	SpaceClientClass *sclient = client->As_Space_Client();
 
 	FAIL_IF(!sclient) return;
 	DeltaContainer *aux = sclient->AuxData;
@@ -1384,7 +1384,7 @@ void GroupInterface::Process_Symbol_Chat()
 void GroupInterface::Unknown_596E20(const char *text, bool leader)
 {
 	if (!Unknown0F1) {
-		ClientObjectClass *avatar = ((ClientClass *)Client)->Get_Avatar();
+		ClientObjectClass *avatar = Client->Get_Avatar();
 		FAIL_IF(!avatar) return;
 		AuxDataName owner("Owner"); DeltaString *d_name = Unknown_Find_Field<DeltaString>((DeltaContainer *)avatar->AuxData, owner);
 		if (d_name && !d_name->Unknown70) d_name = NULL;
@@ -1396,8 +1396,8 @@ void GroupInterface::Unknown_596E20(const char *text, bool leader)
 		}
 		char message[128];
 		_snprintf(message, sizeof(message), "<S>%d%s`%s", leader ? 1 : 0, name, text);
-		int id = ((ClientClass *)Client)->AvatarID;	// NAME 3 agree qwen+sonnet
-		((ClientClass *)Client)->Send_Packet(&ClientChatPacketClass(id, message, 1, NULL));
+		int id = Client->AvatarID;	// NAME 3 agree qwen+sonnet
+		Client->Send_Packet(&ClientChatPacketClass(id, message, 1, NULL));
 	}
 }
 
@@ -1515,7 +1515,7 @@ void GroupInterface::Unknown_597310(RefCountPtr<RenderObjClass> model, bool rais
 // 0x5975D0
 void GroupInterface::Unknown_5975D0()
 {
-	if (((SpaceClientClass *)((ClientClass *)Client)->As_Space_Client())->Is_Group_Leader()) {
+	if (Client->As_Space_Client()->Is_Group_Leader()) {
 		View->Unknown34->Unknown_588A70("GROUP_LEAVE", 0, "Are you sure you want to disband this group?", 320, 0, 0);
 	} else {
 		View->Unknown34->Unknown_588A70("GROUP_LEAVE", 0, "Are you sure you want to leave this group?", 320, 0, 0);
@@ -1533,19 +1533,19 @@ void GroupInterface::Unknown_597650()
 	int button = Get_View()->Get_Unknown34()->Unknown_5890B0("GROUP_INVITE");
 	if (button) {
 		if (button == 1) {
-			((ClientClass *)Client)->Send_Packet(&ActionPacketClass(((ClientClass *)Client)->AvatarID, 11, ((ClientClass *)Client)->AvatarID, 0));
+			Client->Send_Packet(&ActionPacketClass(Client->AvatarID, 11, Client->AvatarID, 0));
 		} else if (button == 2) {
-			((ClientClass *)Client)->Send_Packet(&ActionPacketClass(((ClientClass *)Client)->AvatarID, 12, ((ClientClass *)Client)->AvatarID, 0));
+			Client->Send_Packet(&ActionPacketClass(Client->AvatarID, 12, Client->AvatarID, 0));
 		}
 		Get_View()->Unknown34->Deactivate();
 	}
 	button = Get_View()->Get_Unknown34()->Unknown_5890B0("GROUP_LEAVE");
 	if (button) {
 		if (button == 1) {
-			if (((SpaceClientClass *)((ClientClass *)Client)->As_Space_Client())->Is_Group_Leader()) {
-				((ClientClass *)Client)->Send_Packet(&ActionPacketClass(((ClientClass *)Client)->AvatarID, 13, ((ClientClass *)Client)->AvatarID, 0));
+			if (Client->As_Space_Client()->Is_Group_Leader()) {
+				Client->Send_Packet(&ActionPacketClass(Client->AvatarID, 13, Client->AvatarID, 0));
 			} else {
-				((ClientClass *)Client)->Send_Packet(&ActionPacketClass(((ClientClass *)Client)->AvatarID, 14, ((ClientClass *)Client)->AvatarID, 0));
+				Client->Send_Packet(&ActionPacketClass(Client->AvatarID, 14, Client->AvatarID, 0));
 			}
 			SoundLibrary::Play_2D_Sound("fontclick.wav", 2);
 		}
@@ -1590,7 +1590,7 @@ void GroupInterface::Unknown_5978A0(unsigned int id)
 // 0x597920
 void GroupInterface::Emit_Group_Event(unsigned int id, bool value)
 {
-	ClientClass *client = (ClientClass *)Client;	// NAME 3 agree qwen+sonnet
+	ClientClass *client = Client;	// NAME 3 agree qwen+sonnet
 	FAIL_IF(!client) return;
 	ClientObjectClass *object = client->Find_Object(id);	// NAME 3 agree qwen+sonnet
 	if (!object) return;
@@ -1606,7 +1606,7 @@ void GroupInterface::Emit_Group_Event(unsigned int id, bool value)
 // 0x5979A0
 bool GroupInterface::Unknown_5979A0()
 {
-	SpaceClientClass *sclient = (SpaceClientClass *)((ClientClass *)Client)->As_Space_Client();
+	SpaceClientClass *sclient = Client->As_Space_Client();
 	DeltaContainer *aux = sclient->AuxData;
 	if (aux) {
 		DeltaGroupInfoClass *group = Unknown_Find_Field<DeltaGroupInfoClass>(aux, "GroupInfo");
@@ -1624,7 +1624,7 @@ bool GroupInterface::Unknown_5979A0()
 // 0x597A60
 bool GroupInterface::Unknown_597A60()
 {
-	SpaceClientClass *sclient = (SpaceClientClass *)((ClientClass *)Client)->As_Space_Client();
+	SpaceClientClass *sclient = Client->As_Space_Client();
 	DeltaContainer *aux = sclient->AuxData;
 	if (aux) {
 		DeltaGroupInfoClass *group = Unknown_Find_Field<DeltaGroupInfoClass>(aux, "GroupInfo");
@@ -1648,9 +1648,9 @@ bool GroupInterface::Unknown_597A60()
 // 0x597B00
 bool GroupInterface::Is_Group_Leader()
 {
-	ClientClass *client = (ClientClass *)Client;	// NAME 3 agree qwen+sonnet
+	ClientClass *client = Client;	// NAME 3 agree qwen+sonnet
 	FAIL_IF(!client) return(false);
-	SpaceClientClass *sclient = (SpaceClientClass *)client->As_Space_Client();
+	SpaceClientClass *sclient = client->As_Space_Client();
 
 	FAIL_IF(!sclient) return(false);
 	return(sclient->Is_Group_Leader());
@@ -1661,9 +1661,9 @@ bool GroupInterface::Is_Group_Leader()
 // 0x597B70
 void GroupInterface::Unknown_597B70(bool value)
 {
-	ClientClass *client = (ClientClass *)Client;	// NAME 3 agree qwen+sonnet
+	ClientClass *client = Client;	// NAME 3 agree qwen+sonnet
 	FAIL_IF(!client) return;
-	SpaceClientClass *sclient = (SpaceClientClass *)client->As_Space_Client();
+	SpaceClientClass *sclient = client->As_Space_Client();
 
 	FAIL_IF(!sclient) return;
 	sclient->Unknown13C0 = value;
@@ -1694,7 +1694,7 @@ void GroupInterface::Unknown_597BF0()
 		}
 		FormationButtons[i - 1]->Unknown_8C(false);
 	}
-	if (FormationButtons[2] && ((SpaceClientClass *)((ClientClass *)Client)->As_Space_Client())->Is_Group_Leader()) {
+	if (FormationButtons[2] && Client->As_Space_Client()->Is_Group_Leader()) {
 		GadgetClass::Set_Tooltip(FormationButtons[2], "UI_FORMATION", "GRP_DISBAND");
 		Set_Formation_Buttons_Visible(0);
 		return;
@@ -1749,9 +1749,9 @@ template<class C> inline C *Unknown_Group_FieldC(DeltaContainer *root, const Aux
 
 void GroupInterface::Set_Formation_Buttons_Visible(bool value)
 {
-	ClientClass *client = (ClientClass *)Client;	// NAME 3 agree qwen+sonnet
+	ClientClass *client = Client;	// NAME 3 agree qwen+sonnet
 	FAIL_IF(!client) return;
-	SpaceClientClass *sclient = (SpaceClientClass *)client->As_Space_Client();
+	SpaceClientClass *sclient = client->As_Space_Client();
 
 	FAIL_IF(!sclient) return;
 	if (Unknown0F1) {
@@ -1766,7 +1766,7 @@ void GroupInterface::Set_Formation_Buttons_Visible(bool value)
 	if (sclient->Is_Group_Leader()) {
 		FormationButtons[3]->Enable(false);
 		FormationButtons[4]->Enable(false);
-		DeltaContainer *aux = ((SpaceClientClass *)((ClientClass *)Client)->As_Space_Client())->AuxData;
+		DeltaContainer *aux = Client->As_Space_Client()->AuxData;
 		if (aux) {
 			DeltaGroupInfoClass *group = Unknown_Group_FieldA<DeltaGroupInfoClass>(aux, "GroupInfo");
 			if (group && group->Formation.Value) return;
@@ -1778,17 +1778,17 @@ void GroupInterface::Set_Formation_Buttons_Visible(bool value)
 	FormationButtons[6]->Enable(false);
 	FormationButtons[8]->Enable(false);
 	FormationButtons[7]->Enable(false);
-	DeltaContainer *aux = ((SpaceClientClass *)((ClientClass *)Client)->As_Space_Client())->AuxData;
+	DeltaContainer *aux = Client->As_Space_Client()->AuxData;
 	DeltaGroupInfoClass *group;
 	if (!aux || !(group = Unknown_Group_FieldA<DeltaGroupInfoClass>(aux, "GroupInfo")) || !group->Formation.Value) {
 		FormationButtons[4]->Enable(false);
 	}
-	aux = ((SpaceClientClass *)((ClientClass *)Client)->As_Space_Client())->AuxData;
+	aux = Client->As_Space_Client()->AuxData;
 	if (aux) {
 		DeltaGroupInfoClass *info = Unknown_Group_FieldB<DeltaGroupInfoClass>(aux, "GroupInfo");
 		if (info && info->Formation.Value) goto set;
 	}
-	aux = ((SpaceClientClass *)((ClientClass *)Client)->As_Space_Client())->AuxData;
+	aux = Client->As_Space_Client()->AuxData;
 	if (aux) {
 		DeltaGroupInfoClass *named = Unknown_Group_FieldC<DeltaGroupInfoClass>(aux, "GroupInfo");
 		if (named) {
@@ -1869,7 +1869,7 @@ void GroupInterface::Update_Formation_Display()
 			InterfaceMesh->Peek_Object()->Add_Sub_Object_To_Bone(Unknown0E8->Get_Formation_Model().Peek(), "formation_bone");
 			FormationButtons[0]->Set_Render_Obj(Unknown0E8->Get_Formation_Model().Peek());
 		}
-		SpaceClientClass *sclient = (SpaceClientClass *)((ClientClass *)Client)->As_Space_Client();
+		SpaceClientClass *sclient = Client->As_Space_Client();
 		DeltaContainer *aux = sclient->AuxData;
 		if (aux) {
 			DeltaGroupInfoClass *group = Unknown_Group_Find_Set<DeltaGroupInfoClass>(aux, "GroupInfo");

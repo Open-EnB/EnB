@@ -173,10 +173,10 @@ void Movie3DViewClass::Unknown_18(bool arg)
 {
 	Client->As_Space_Client();
 	if (arg) {
-		((SpaceClientClass *)Client->As_Space_Client())->Unknown_74C370(Camera);
+		Client->As_Space_Client()->Unknown_74C370(Camera);
 		Start_Movie();
 	} else {
-		((SpaceClientClass *)Client->As_Space_Client())->Unknown_74C370(NULL);
+		Client->As_Space_Client()->Unknown_74C370(NULL);
 	}
 }
 

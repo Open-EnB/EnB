@@ -111,7 +111,7 @@ template<class C> inline C *Unknown_FindR(DeltaContainer *const &root, const cha
 
 // @0x546A80
 AttributesPanelClass::AttributesPanelClass(SpaceClientClass *client, RefCountPtr<RenderObjClass> &mesh) :
-	InterfaceClass((ClientClass *)client),
+	InterfaceClass(client),
 	TabMesh(mesh),
 	Experience(NULL),
 	AvatarPip(NULL),
@@ -194,7 +194,7 @@ void AttributesPanelClass::Deactivate()
 void AttributesPanelClass::Unknown_5473B0()
 {
 	if (!UnknownAC) {
-		AvatarPip->Update_Avatar(NULL, ((ClientClass *)Client)->AvatarID, NULL);
+		AvatarPip->Update_Avatar(NULL, Client->AvatarID, NULL);
 	}
 }
 
@@ -224,7 +224,7 @@ bool AttributesPanelClass::Process_Input(int key)
 void AttributesPanelClass::Unknown_547570()
 {
 	if (SkillNamesDatabase::Max_Skill()) {
-		AvatarClass *avatar = Client->As_Space_Client()->Unknown_74C840(((ClientClass *)Client)->Get_Avatar_ID());
+		AvatarClass *avatar = Client->As_Space_Client()->Unknown_74C840(Client->Get_Avatar_ID());
 
 
 

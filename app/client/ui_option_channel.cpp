@@ -130,7 +130,7 @@ void UIOptionChannelClass::Deactivate()
 // 0x5C9170
 bool UIOptionChannelClass::Process_Input(int key)
 {
-	SpaceClientClass *sclient = (SpaceClientClass *)((ClientClass *)Client)->As_Space_Client();	// NAME 3 agree qwen+sonnet: neutral (D10)
+	SpaceClientClass *sclient = Client->As_Space_Client();	// NAME 3 agree qwen+sonnet: neutral (D10)
 	ChatPanelInterface *chat = sclient->ChatPanel.Peek();	// NAME 3 agree qwen+sonnet: neutral (D10)
 	switch (key) {
 		case 1:
@@ -216,7 +216,7 @@ void UIOptionChannelClass::Unknown_5C93B0()
 			}
 		}
 	}
-	SpaceClientClass *sclient = (SpaceClientClass *)((ClientClass *)Client)->As_Space_Client();	// NAME 3 agree qwen+sonnet: neutral (D10)
+	SpaceClientClass *sclient = Client->As_Space_Client();	// NAME 3 agree qwen+sonnet: neutral (D10)
 	ChatPanelInterface *chat = sclient->ChatPanel.Peek();	// NAME 3 agree qwen+sonnet: neutral (D10)
 	if (chat) {
 		chat->Unknown_5689D0(0);
@@ -226,20 +226,20 @@ void UIOptionChannelClass::Unknown_5C93B0()
 // 0x5C9580
 void UIOptionChannelClass::Join_Channel(std::string channel)
 {
-	int id = ((ClientClass *)Client)->PlayerID;	// NAME 1: neutral (D10)
+	int id = Client->PlayerID;	// NAME 1: neutral (D10)
 	ClientChatRequestPacketClass packet(6, id);
 	packet.Unknown24 = channel;
 	packet.Unknown34 = std::string(" ");
-	((ClientClass *)Client)->Send_Packet(&packet);
+	Client->Send_Packet(&packet);
 }
 
 // 0x5C9740
 void UIOptionChannelClass::Leave_Channel(std::string channel)
 {
-	int id = ((ClientClass *)Client)->PlayerID;	// NAME 1: neutral (D10)
+	int id = Client->PlayerID;	// NAME 1: neutral (D10)
 	ClientChatRequestPacketClass packet(7, id);
 	packet.Unknown24 = channel;
-	((ClientClass *)Client)->Send_Packet(&packet);
+	Client->Send_Packet(&packet);
 }
 
 /*

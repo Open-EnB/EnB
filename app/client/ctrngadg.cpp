@@ -127,7 +127,7 @@ bool CockpitCameraGadgetClass::Unknown_2C(KernelEventClass *event, float x, floa
 	LastX = x;
 	LastY = y;
 	if (shift || ctrl) {
-		SpaceClientClass *sclient = (SpaceClientClass *)((ClientClass *)Client)->As_Space_Client();
+		SpaceClientClass *sclient = Client->As_Space_Client();
 		sclient->Unknown12B0 = sclient->CurrentTime;
 
 	}
@@ -184,7 +184,7 @@ bool CockpitCameraGadgetClass::Unknown_2C(KernelEventClass *event, float x, floa
 			((SpaceClientClass *)Client)->CameraManager->Set_Distance(zoom);
 			((SpaceClientClass *)Client)->CameraManager->Unknown28 = true;
 			Unknown_42ED20(0.5f, 0.5f);
-			((SpaceClientClass *)((ClientClass *)Client)->As_Space_Client())->Mouse->Unknown_5153B0();
+			Client->As_Space_Client()->Mouse->Unknown_5153B0();
 			return(true);
 		} else {
 			if (ctrl) {
@@ -206,12 +206,12 @@ bool CockpitCameraGadgetClass::Unknown_2C(KernelEventClass *event, float x, floa
 		}
 	}
 	Unknown_42ED20(0.5f, 0.5f);
-	((SpaceClientClass *)((ClientClass *)Client)->As_Space_Client())->Mouse->Unknown_5153B0();
+	Client->As_Space_Client()->Mouse->Unknown_5153B0();
 	return(true);
 release:
 	CameraManagerClass *cam = ((SpaceClientClass *)Client)->CameraManager;
 	cam->Unknown28 = false;
-	((SpaceClientClass *)((ClientClass *)Client)->As_Space_Client())->Mouse->Unknown_515400();
+	Client->As_Space_Client()->Mouse->Unknown_515400();
 	Unknown44 = true;
 	CtrnValueHolderClass<unsigned int> holder(Unknown_BE5F34, 1);
 	Unknown_6C();

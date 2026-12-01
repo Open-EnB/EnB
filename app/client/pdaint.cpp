@@ -54,7 +54,7 @@ static const char *PDAButtonNames[PDAInterface::NUM_BUTTONS] = {	// NAME 3 agree
 
 // 0x693140
 PDAInterface::PDAInterface(SpaceClientClass *client) :
-	InterfaceClass((ClientClass *)client),
+	InterfaceClass(client),
 	Experience(NULL),
 	UnknownBC(true)
 {

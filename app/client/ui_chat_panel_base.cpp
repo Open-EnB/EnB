@@ -23,7 +23,7 @@
 
 // 0x56D280
 ChatPanelUIBase::ChatPanelUIBase(SpaceClientClass *client) :
-	InterfaceClass((ClientClass *)client),
+	InterfaceClass(client),
 	InterfaceMesh(NULL),
 	Closed(0),
 	MovableBackGadget(0)

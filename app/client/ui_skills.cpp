@@ -199,7 +199,7 @@ void SkillsInterfaceClass::Use_Ability(SlotDataGadget *gadget)
 		if (!abilities.Get_Can_Be_Used_While_Incapacitated(ability) && Client->As_Space_Client()->Unknown_750B60()) {
 			Client->As_Space_Client()->Unknown_74D990(0x11, "Cannot perform action while incapacitated.", 0);
 		} else {
-			((ClientClass *)Client)->Send_Packet(&SkillAbilityPacketClass(((ClientClass *)Client)->AvatarID, 0, ability));
+			Client->Send_Packet(&SkillAbilityPacketClass(Client->AvatarID, 0, ability));
 		}
 	}
 }

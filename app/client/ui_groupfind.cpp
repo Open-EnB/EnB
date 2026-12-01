@@ -252,7 +252,7 @@ void UIGroupFindClass::Sort_Players(int sort)
 
 	for (std::list<UIGroupFindPlayerInfoClass *>::iterator node = Unknown148.begin(); node != Unknown148.end(); node++) {
 		UIGroupFindPlayerInfoClass *info = *node;
-		if (info->ID == ((ClientClass *)Client)->AvatarID) continue;
+		if (info->ID == Client->AvatarID) continue;
 		std::vector<UIGroupFindPlayerInfoClass *>::iterator pos;
 		for (pos = PlayersInfo.begin(); pos != PlayersInfo.end(); pos++) {
 			UIGroupFindPlayerInfoClass *other = *pos;

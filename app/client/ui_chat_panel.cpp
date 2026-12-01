@@ -1426,7 +1426,7 @@ void ChatPanelInterface::Unknown_5689D0(int index)
 {
 	SpaceClientClass *sclient = Client->As_Space_Client();
 	if (!sclient) return;
-	int id = ((ClientClass *)Client)->AvatarID; AvatarClass *avatar = sclient->Unknown_74C840(id);
+	int id = Client->AvatarID; AvatarClass *avatar = sclient->Unknown_74C840(id);
 	int gender = 0;
 	if (avatar) gender = avatar->Get_Desc()->Gender;
 	InterfaceSortScopeClass sort(this);
@@ -1988,7 +1988,7 @@ void ChatPanelInterface::Unknown_5698F0(int id)
 void ChatPanelInterface::Unknown_569A00()
 {
 	if (!ActiveCombo) return;
-	SpaceClientClass *sclient = Client->As_Space_Client(); int id = ((ClientClass *)Client)->AvatarID;
+	SpaceClientClass *sclient = Client->As_Space_Client(); int id = Client->AvatarID;
 	AvatarClass *avatar = sclient->Unknown_74C840(id);
 	std::string text(ActiveCombo->Get_Selected_Text());
 	int gender = 0;
@@ -2154,15 +2154,15 @@ void ChatPanelInterface::Unknown_569A00()
 		for (i = 0; i < 33; i++) {
 			if (!strcmp(AvatarEmoteTable[i][gender], text.c_str()) && avatar) {
 				avatar->Unknown_781760(AvatarEmoteTable[i][2]);
-				int id = ((ClientClass *)Client)->AvatarID;
-				((ClientClass *)Client)->Send_Packet(&ChatstreamPacketClass(id, avatar->Get_Chat_Stream(), 1, NULL));
+				int id = Client->AvatarID;
+				Client->Send_Packet(&ChatstreamPacketClass(id, avatar->Get_Chat_Stream(), 1, NULL));
 				return;
 			}
 		}
 	} else if (sclient->CameraManager && !sclient->CameraManager->Unknown_79B600()) {
 		for (i = 0; i < 7; i++) {
 			if (!strcmp(ShipEmoteTable[i][0], text.c_str())) {
-				((ClientClass *)Client)->Handle_Command(ShipEmoteTable[i][1]);
+				Client->Handle_Command(ShipEmoteTable[i][1]);
 				return;
 			}
 		}
@@ -2258,16 +2258,16 @@ void ChatPanelInterface::Send_Chat_Requests()
 	if (options) {
 		for (int i = 0; i < 17; i++) { ChatChannelStruct *channel = &ChatChannelTable[i];
 			if (channel->Name && atoi(channel->Number) == 5 && options->Get_Bool(channel->OptionName)) {
-				ClientChatRequestPacketClass packet(6, ((ClientClass *)Client)->Get_Unknown1138());
+				ClientChatRequestPacketClass packet(6, Client->Get_Unknown1138());
 				packet.Unknown24 = std::string(channel->Name);
 				packet.Unknown34 = std::string(" ");
-				((ClientClass *)Client)->Send_Packet(&packet);
+				Client->Send_Packet(&packet);
 			}
 		}
 		if (options->Get_Bool("RestrictedStatus")) {
-			int id = ((ClientClass *)Client)->Get_Unknown1138(); ((ClientClass *)Client)->Send_Packet(&ClientChatRequestPacketClass(0x1C, id));	// NAME 2 builder: the player id the request carries
+			int id = Client->Get_Unknown1138(); Client->Send_Packet(&ClientChatRequestPacketClass(0x1C, id));	// NAME 2 builder: the player id the request carries
 		} else {
-			int id = ((ClientClass *)Client)->Get_Unknown1138(); ((ClientClass *)Client)->Send_Packet(&ClientChatRequestPacketClass(0x1D, id));	// NAME 2 builder: the player id the request carries
+			int id = Client->Get_Unknown1138(); Client->Send_Packet(&ClientChatRequestPacketClass(0x1D, id));	// NAME 2 builder: the player id the request carries
 		}
 	}
 }

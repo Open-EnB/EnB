@@ -82,7 +82,7 @@ void UIOptionQuitClass::Deactivate()
 // 0x5CEB00
 bool UIOptionQuitClass::Process_Input(int key)
 {
-	SpaceClientClass *space_client = (SpaceClientClass *)((ClientClass *)Client)->As_Space_Client();	// NAME 3 agree qwen+sonnet; was sclient: neutral (D10)
+	SpaceClientClass *space_client = Client->As_Space_Client();	// NAME 3 agree qwen+sonnet; was sclient: neutral (D10)
 	ChatPanelInterface *chat_panel = space_client->ChatPanel.Peek();	// NAME 3 agree qwen+sonnet; was chat: neutral (D10)
 	SoundLibrary::Play_2D_Sound("Roll_Select02b.wav", 2);
 	switch (key) {
@@ -145,7 +145,7 @@ void UIOptionQuitClass::Unknown_5CEC70(bool on)
 void UIOptionQuitClass::Update_Note_Visibility()
 {
 	RefCountPtr<FontSys> note = TheFontManager->Unknown_6D2700("Note_opt02a", InterfaceMesh);	// NAME 1: neutral (D10)
-	SpaceClientClass *space_client = (SpaceClientClass *)((ClientClass *)Client)->As_Space_Client();	// NAME 3 agree qwen+sonnet; was sclient: neutral (D10)
+	SpaceClientClass *space_client = Client->As_Space_Client();	// NAME 3 agree qwen+sonnet; was sclient: neutral (D10)
 	if (space_client->Is_In_Space()) {
 		note->Set_Hidden(true);
 	} else {

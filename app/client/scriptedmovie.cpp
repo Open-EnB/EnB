@@ -214,7 +214,7 @@ ScriptedMovieViewClass::ScriptedMovieViewClass(ClientTaskClass *task, const char
 	for (int i = 0; i < MAX_LIGHTS_PER_SCENE; i++) Lights[i] = NULL;
 	UIViewClass::Init();
 	Unknown_7FF230();
-	SpaceClientClass *sclient = (SpaceClientClass *)ClientInterface->Unknown_00()->As_Space_Client();
+	SpaceClientClass *sclient = ClientInterface->Unknown_00()->As_Space_Client();
 	if (sclient != NULL) {
 
 
@@ -428,7 +428,7 @@ void ScriptedMovieViewClass::Shutdown()
 		delete BackgroundDazzleLayer;
 		BackgroundDazzleLayer = NULL;
 	}
-	SpaceClientClass *sclient = (SpaceClientClass *)client->As_Space_Client();
+	SpaceClientClass *sclient = client->As_Space_Client();
 	if (sclient) {
 		sclient->Unknown_745050();
 	} else {

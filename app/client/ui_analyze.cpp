@@ -182,7 +182,7 @@ void UIAnalyzeClass::Activate()
 {
 	InterfaceSortScopeClass scope(this);
 	SpaceClientClass *sclient = Client->As_Space_Client();
-	((ClientClass *)Client)->Send_Packet(&ManufactureItemCatagoryPacketClass(sclient->Get_Unknown1138(), 2));
+	Client->Send_Packet(&ManufactureItemCatagoryPacketClass(sclient->Get_Unknown1138(), 2));
 	if (State == UI_CLOSED) {
 		State = UI_OPEN;
 		Unknown118 = sclient->PDAWindow->Open_Window(false);
@@ -210,10 +210,10 @@ void UIAnalyzeClass::Deactivate()
 {
 	if (State == UI_OPEN) {
 		State = UI_CLOSED;
-		((ClientClass *)Client)->Send_Packet(&ManufactureActionPacketClass(Client->As_Space_Client()->Get_Unknown1138(), 0));
+		Client->Send_Packet(&ManufactureActionPacketClass(Client->As_Space_Client()->Get_Unknown1138(), 0));
 		Unknown_546000();
 		SpaceClientClass *sclient = Client->As_Space_Client();
-		((ClientClass *)Client)->Send_Packet(&ManufactureItemCatagoryPacketClass(sclient->Get_Unknown1138(), 0));
+		Client->Send_Packet(&ManufactureItemCatagoryPacketClass(sclient->Get_Unknown1138(), 0));
 		Unknown0D0->Unknown_69DC60();
 		Unknown0D4->Deactivate();
 		ResultStrip->Deactivate();
@@ -332,7 +332,7 @@ void UIAnalyzeClass::Unknown_60()
 			}
 			DeltaTemplateClass<UnknownB01394Enum> *validity = Unknown_Find_Valid<DeltaTemplateClass<UnknownB01394Enum> >(Unknown10C, "Validity");
 			if (validity && validity->Value == 15) {
-				int player = ((SpaceClientClass *)Client)->PlayerID; ManufactureActionPacketClass packet(player, 1); ((ClientClass *)Client)->Send_Packet(&packet);
+				int player = ((SpaceClientClass *)Client)->PlayerID; ManufactureActionPacketClass packet(player, 1); Client->Send_Packet(&packet);
 			}
 		}
 	} else if (IsAnalyzing) {
@@ -636,7 +636,7 @@ void UIAnalyzeClass::Start_Analysis()
 			Unknown_544C50(9, true, Unknown_B796A8[14]);
 		}
 	}
-	((ClientClass *)Client)->Send_Packet(&ManufactureActionPacketClass(Client->As_Space_Client()->Get_Unknown1138(), 2));
+	Client->Send_Packet(&ManufactureActionPacketClass(Client->As_Space_Client()->Get_Unknown1138(), 2));
 	Unknown_546000();
 	Buttons[5]->Enable(false);
 	Unknown_544C50(1, true, "");
@@ -646,7 +646,7 @@ void UIAnalyzeClass::Start_Analysis()
 void UIAnalyzeClass::Unknown_545D30()
 {
 	int player = Client->As_Space_Client()->PlayerID;
-	((ClientClass *)Client)->Send_Packet(&ManufactureActionPacketClass(player, 0));
+	Client->Send_Packet(&ManufactureActionPacketClass(player, 0));
 	Buttons[2]->Unknown_8C(true);
 	Buttons[3]->Unknown_8C(true);
 	Buttons[4]->Unknown_8C(true);

@@ -214,7 +214,7 @@ bool UIGroupOptClass::Process_Input(int key)
 		case 2:
 			SoundLibrary::Play_2D_Sound("Roll_Select02b.wav", 2);
 			Unknown0A0 = !Unknown0A0;
-			((ClientClass *)Client)->Send_Packet(&OptionPacketClass(game_id = ((ClientClass *)Client)->AvatarID, 0, Unknown0A0));
+			Client->Send_Packet(&OptionPacketClass(game_id = Client->AvatarID, 0, Unknown0A0));
 			((RenderObjGadgetClass *)Buttons[1])->Unknown34->Change_Text(Looking_Button_Texts[Unknown0A0], 0);
 			if (Unknown0A0) {
 				GadgetClass::Set_Tooltip(Buttons[1], "UI_FIND_LEAVE", "STOP_LOOKING");
@@ -227,7 +227,7 @@ bool UIGroupOptClass::Process_Input(int key)
 			if (GroupFindWindow->Is_Active()) {
 				GroupFindWindow->Deactivate();
 			} else {
-				((ClientClass *)Client)->Send_Packet(&ActionPacketClass(((ClientClass *)Client)->AvatarID, 16, ((ClientClass *)Client)->AvatarID, 0));
+				Client->Send_Packet(&ActionPacketClass(Client->AvatarID, 16, Client->AvatarID, 0));
 				GroupFindWindow->Activate();
 				((RenderObjGadgetClass *)Buttons[2])->Unknown34->Change_Text(Find_Button_Texts[1], 0);
 				GadgetClass::Set_Tooltip(Buttons[2], "UI_FIND_LEAVE", "CLOSE_LIST");
@@ -235,24 +235,24 @@ bool UIGroupOptClass::Process_Input(int key)
 			return(true);
 		case 4:
 			SoundLibrary::Play_2D_Sound("Roll_Select02b.wav", 2);
-			((ClientClass *)Client)->Send_Packet(&ActionPacketClass(((ClientClass *)Client)->AvatarID, 14, ((ClientClass *)Client)->AvatarID, 0));
+			Client->Send_Packet(&ActionPacketClass(Client->AvatarID, 14, Client->AvatarID, 0));
 			return(true);
 		case 5:
 			SoundLibrary::Play_2D_Sound("Roll_Select02b.wav", 2);
-			((ClientClass *)Client)->Send_Packet(&ActionPacketClass(((ClientClass *)Client)->AvatarID, 13, ((ClientClass *)Client)->AvatarID, 0));
+			Client->Send_Packet(&ActionPacketClass(Client->AvatarID, 13, Client->AvatarID, 0));
 			return(true);
 		case 7:
 			SoundLibrary::Play_2D_Sound("fontclick.wav", 2);
-			((ClientClass *)Client)->Send_Packet(&OptionPacketClass(game_id = ((ClientClass *)Client)->AvatarID, 1, Is_Checked(CheckButtons[0])));
+			Client->Send_Packet(&OptionPacketClass(game_id = Client->AvatarID, 1, Is_Checked(CheckButtons[0])));
 			return(true);
 		case 8:
 			SoundLibrary::Play_2D_Sound("fontclick.wav", 2);
-			((ClientClass *)Client)->Send_Packet(&OptionPacketClass(game_id = ((ClientClass *)Client)->AvatarID, 3, Is_Checked(CheckButtons[1])));
+			Client->Send_Packet(&OptionPacketClass(game_id = Client->AvatarID, 3, Is_Checked(CheckButtons[1])));
 			return(true);
 		case 9: {
 			SoundLibrary::Play_2D_Sound("fontclick.wav", 2);
 			bool checked = Is_Checked(CheckButtons[2]);
-			((ClientClass *)Client)->Send_Packet(&OptionPacketClass(game_id = ((ClientClass *)Client)->AvatarID, 4, checked));
+			Client->Send_Packet(&OptionPacketClass(game_id = Client->AvatarID, 4, checked));
 			if (checked) {
 				CheckButtons[3]->Set_Checked(false);
 			}
@@ -261,7 +261,7 @@ bool UIGroupOptClass::Process_Input(int key)
 		case 10: {
 			SoundLibrary::Play_2D_Sound("fontclick.wav", 2);
 			bool checked = Is_Checked(CheckButtons[3]);
-			((ClientClass *)Client)->Send_Packet(&OptionPacketClass(game_id = ((ClientClass *)Client)->AvatarID, 5, checked));
+			Client->Send_Packet(&OptionPacketClass(game_id = Client->AvatarID, 5, checked));
 			if (checked) {
 				CheckButtons[2]->Set_Checked(false);
 			}

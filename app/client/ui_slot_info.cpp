@@ -243,11 +243,11 @@ SlotInfoInterfaceClass *Create_Slot_Info(SpaceClientClass *client, SlotDataClass
 {
 	InvDataClass *inv = slot_data->Unknown_10();
 	if (inv) {
-		return(new ItemExaminationInterface((ClientClass *)client, Create_Peek(inv)));
+		return(new ItemExaminationInterface(client, Create_Peek(inv)));
 	}
 	SkillDataClass *skill = slot_data->Unknown_14();
 	if (skill) {
-		return(new SkillInfoInterfaceClass((ClientClass *)client, skill));
+		return(new SkillInfoInterfaceClass(client, skill));
 	}
 	G_ASSERT(false);
 	return(NULL);

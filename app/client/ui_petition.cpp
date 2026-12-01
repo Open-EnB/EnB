@@ -99,7 +99,7 @@ bool UIPetitionClass::Process_Input(int key)
 		case 2:
 			if (!Page) {
 				Deactivate();
-				Page = Create_Get(new PopupBrowserInterface((SpaceClientClass *)((ClientClass *)Client)->As_Space_Client(), 0, "Knowledgebase", NULL));
+				Page = Create_Get(new PopupBrowserInterface(Client->As_Space_Client(), 0, "Knowledgebase", NULL));
 				Page->Unknown_54();
 				Page->Unknown_7C(View, 1);
 				SoundLibrary::Play_2D_Sound("Roll_Select02b.wav", 2);
@@ -108,7 +108,7 @@ bool UIPetitionClass::Process_Input(int key)
 		case 3:
 			if (!Page) {
 				Deactivate();
-				Page = Create_Get(new PopupBrowserInterface((SpaceClientClass *)((ClientClass *)Client)->As_Space_Client(), 2, "Bug Submission", NULL));
+				Page = Create_Get(new PopupBrowserInterface(Client->As_Space_Client(), 2, "Bug Submission", NULL));
 				Page->Unknown_54();
 				Page->Unknown_7C(View, 1);
 				SoundLibrary::Play_2D_Sound("Roll_Select02b.wav", 2);
@@ -117,7 +117,7 @@ bool UIPetitionClass::Process_Input(int key)
 		case 4:
 			if (!Page) {
 				Deactivate();
-				Page = Create_Get(new PopupBrowserInterface((SpaceClientClass *)((ClientClass *)Client)->As_Space_Client(), 1, "Tech Support", NULL));
+				Page = Create_Get(new PopupBrowserInterface(Client->As_Space_Client(), 1, "Tech Support", NULL));
 				Page->Unknown_54();
 				Page->Unknown_7C(View, 1);
 				SoundLibrary::Play_2D_Sound("Roll_Select02b.wav", 2);
@@ -131,7 +131,7 @@ bool UIPetitionClass::Process_Input(int key)
 			if (Page) {
 				return(true);
 			}
-			Page = Create_Get(new UIPetitionStuckClass((SpaceClientClass *)((ClientClass *)Client)->As_Space_Client(), (key == 6) ? 2 : 1));
+			Page = Create_Get(new UIPetitionStuckClass(Client->As_Space_Client(), (key == 6) ? 2 : 1));
 			Page->Set_Parent(this);
 			Page->Unknown_54();
 			Page->Unknown_88(InterfaceMesh, "TRANS_BONE");
@@ -144,7 +144,7 @@ bool UIPetitionClass::Process_Input(int key)
 				return(true);
 			}
 			Deactivate();
-			Page = Create_Get(new UIPetitionPlayerClass((SpaceClientClass *)((ClientClass *)Client)->As_Space_Client()));
+			Page = Create_Get(new UIPetitionPlayerClass(Client->As_Space_Client()));
 			Page->Set_Parent(this);
 			Page->Unknown_54();
 			Page->Unknown_7C(View, 1);

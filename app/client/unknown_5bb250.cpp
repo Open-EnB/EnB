@@ -15,7 +15,7 @@ Unknown5BB320Class::Unknown5BB320Class(UIMeshClass *mesh, UIViewClass *view, con
 
 // 0x5BB320
 Unknown5BB320Class::Unknown5BB320Class(UIMeshClass *mesh, SpaceClientClass *client) :
-	InterfaceClass((ClientClass *)client),
+	InterfaceClass(client),
 	InterfaceMesh(mesh)
 {
 }

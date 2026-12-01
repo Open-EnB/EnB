@@ -154,7 +154,7 @@ void UIRefineryClass::Activate()
 {
 	Unknown_Find_Field<DeltaTemplateClass<int> >(NULL, *(AuxDataName *)this); Unknown_Find_Field<DeltaTemplateClass<int> >(NULL, *(AuxDataName *)this);	// not the client's (D130): dead finds spending the inline budget the client spent (it calls 0x5ED310 out of line here; 2 are enough with the row button's render object read through gd_robj.h's inline Peek_Render_Obj() below, NX7; 3 with it read directly)
 	SpaceClientClass *sclient = Client->As_Space_Client();
-	((ClientClass *)Client)->Send_Packet(&ManufactureItemCatagoryPacketClass(sclient->Get_Unknown1138(), 4));
+	Client->Send_Packet(&ManufactureItemCatagoryPacketClass(sclient->Get_Unknown1138(), 4));
 	if (State == UI_CLOSED) {
 		InterfaceSortScopeClass scope(this);
 		State = UI_OPEN;
@@ -190,8 +190,8 @@ void UIRefineryClass::Deactivate()
 	State = UI_CLOSED;
 	StarbaseView->Unknown_69DC60();
 	SpaceClientClass *sclient = Client->As_Space_Client();
-	((ClientClass *)Client)->Send_Packet(&ManufactureActionPacketClass(sclient->Get_Unknown1138(), 0));
-	((ClientClass *)Client)->Send_Packet(&ManufactureItemCatagoryPacketClass(sclient->Get_Unknown1138(), 0));
+	Client->Send_Packet(&ManufactureActionPacketClass(sclient->Get_Unknown1138(), 0));
+	Client->Send_Packet(&ManufactureItemCatagoryPacketClass(sclient->Get_Unknown1138(), 0));
 	Unknown0B4->Deactivate();
 	ResultStrip->Deactivate();
 	if (Unknown0AFC) {
@@ -541,7 +541,7 @@ void UIRefineryClass::Unknown_5ED470()
 void UIRefineryClass::Send_Item_ID(int item_id)
 {
 	if (item_id != -1) {
-		((ClientClass *)Client)->Send_Packet(&RefinerySetItemIDPacketClass(Client->As_Space_Client()->Get_Unknown1138(), item_id));
+		Client->Send_Packet(&RefinerySetItemIDPacketClass(Client->As_Space_Client()->Get_Unknown1138(), item_id));
 		Unknown0AF0 = 1;
 		RequestedItemID = item_id;
 	}
@@ -552,7 +552,7 @@ void UIRefineryClass::Unknown_5ED5F0()
 {
 	int pick = SelectedRow;
 	if (pick >= 0) {
-		((ClientClass *)Client)->Send_Packet(&ManufactureActionPacketClass(Client->As_Space_Client()->Get_Unknown1138(), 2));
+		Client->Send_Packet(&ManufactureActionPacketClass(Client->As_Space_Client()->Get_Unknown1138(), 2));
 		Unknown0AF0 = 3;
 		Unknown0BC[2]->Enable(false);
 		Unknown0BC[3]->Enable(false);
@@ -569,7 +569,7 @@ void UIRefineryClass::Refine_Stack()
 {
 	int pick = SelectedRow;
 	if (pick >= 0) {
-		((ClientClass *)Client)->Send_Packet(&ManufactureActionPacketClass(Client->As_Space_Client()->Get_Unknown1138(), 3));
+		Client->Send_Packet(&ManufactureActionPacketClass(Client->As_Space_Client()->Get_Unknown1138(), 3));
 		Unknown0AF0 = 3;
 		Unknown0BC[2]->Enable(false);
 		Unknown0BC[3]->Enable(false);
@@ -699,7 +699,7 @@ static std::string Get_Target_Item_Name(DeltaContainer *auxdata, ClientClass *cl
 	int item_template_id = ((DeltaItemClass *)target_item_auxdata_set->Children[0])->ItemTemplateID.Value;
 	FAIL_IF(item_template_id == -1) return(unknown_item);
 
-	ItemTemplateClass *item_template = Find_Item_Template(item_template_id, (ClientClass *)client);
+	ItemTemplateClass *item_template = Find_Item_Template(item_template_id, client);
 	FAIL_IF(!item_template) return(unknown_item);
 	return(item_template->Get_Name());
 }

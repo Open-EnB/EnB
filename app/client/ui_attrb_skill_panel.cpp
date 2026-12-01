@@ -136,8 +136,8 @@ bool SkillPanelClass::Process_Input(int key)
 		case 2:
 			SoundLibrary::Play_2D_Sound("skill_train_1.wav", 2);
 			{
-				int id = ((ClientClass *)Client)->AvatarID;
-				((ClientClass *)Client)->Send_Packet(&SkillPacketClass(id, 1, UnknownAC));
+				int id = Client->AvatarID;
+				Client->Send_Packet(&SkillPacketClass(id, 1, UnknownAC));
 			}
 			return(true);
 	}

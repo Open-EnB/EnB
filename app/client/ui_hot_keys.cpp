@@ -21,11 +21,11 @@
 
 
 
-inline unsigned Unknown_Avatar_ID(ClientClass *client) { return(((ClientClass *)client)->AvatarID); }	// NAME 1: neutral (D10), as ui_cpit.cpp's
+inline unsigned Unknown_Avatar_ID(ClientClass *client) { return(client->AvatarID); }	// NAME 1: neutral (D10), as ui_cpit.cpp's
 
 // @0x59C6F0
 HotKeysInterfaceClass::HotKeysInterfaceClass(SpaceClientClass *client) :
-	InterfaceClass((ClientClass *)client)
+	InterfaceClass(client)
 {
 }
 
@@ -114,10 +114,10 @@ bool HotKeysInterfaceClass::Process_Input(int key)
 	}
 	switch (key) {
 		case 0:
-			((ClientClass *)Client)->Send_Packet(&MovementPacketClass(Unknown_Avatar_ID(Client), 12));
+			Client->Send_Packet(&MovementPacketClass(Unknown_Avatar_ID(Client), 12));
 			return(true);
 		case 1:
-			((ClientClass *)Client)->Send_Packet(&ActionPacketClass(Unknown_Avatar_ID(Client), 9, Unknown_Avatar_ID(Client), 0));
+			Client->Send_Packet(&ActionPacketClass(Unknown_Avatar_ID(Client), 9, Unknown_Avatar_ID(Client), 0));
 			return(true);
 		case 2:
 			targeting->Select_Next_Target_Filtered();

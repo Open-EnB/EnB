@@ -127,14 +127,14 @@ void UIOptionSliderClass::Unknown_60()
 // 0x5CF310
 bool UIOptionSliderClass::Process_Input(int key)
 {
-	SpaceClientClass *sclient = (SpaceClientClass *)((ClientClass *)Client)->As_Space_Client();	// NAME 3 agree qwen+sonnet: neutral (D10)
+	SpaceClientClass *sclient = Client->As_Space_Client();	// NAME 3 agree qwen+sonnet: neutral (D10)
 	ChatPanelInterface *chat = sclient->ChatPanel.Peek();	// NAME 1: neutral (D10)
 	switch (key) {
 		case 1:
 			SoundLibrary::Play_2D_Sound("Roll_Select02b.wav", 2);
 			Apply_Sound_Options(true);
-			((SpaceClientClass *)((ClientClass *)Client)->As_Space_Client())->MainView->Unknown_514480();
-			((SpaceClientClass *)((ClientClass *)Client)->As_Space_Client())->MainView->Update_Settings();
+			Client->As_Space_Client()->MainView->Unknown_514480();
+			Client->As_Space_Client()->MainView->Update_Settings();
 			Deactivate();
 			Closed = 1;
 			return(true);
@@ -144,8 +144,8 @@ bool UIOptionSliderClass::Process_Input(int key)
 				chat->Unknown_565F30(1);
 			}
 			Unknown_5CF7E0();
-			((SpaceClientClass *)((ClientClass *)Client)->As_Space_Client())->MainView->Unknown_514480();
-			((SpaceClientClass *)((ClientClass *)Client)->As_Space_Client())->MainView->Update_Settings();
+			Client->As_Space_Client()->MainView->Unknown_514480();
+			Client->As_Space_Client()->MainView->Update_Settings();
 			Deactivate();
 			Closed = 1;
 			return(true);
@@ -155,8 +155,8 @@ bool UIOptionSliderClass::Process_Input(int key)
 				chat->Unknown_565F30(1);
 			}
 			Apply_Sound_Options(true);
-			((SpaceClientClass *)((ClientClass *)Client)->As_Space_Client())->MainView->Unknown_514480();
-			((SpaceClientClass *)((ClientClass *)Client)->As_Space_Client())->MainView->Update_Settings();
+			Client->As_Space_Client()->MainView->Unknown_514480();
+			Client->As_Space_Client()->MainView->Update_Settings();
 			Deactivate();
 			Closed = 1;
 			return(true);
@@ -169,8 +169,8 @@ bool UIOptionSliderClass::Process_Input(int key)
 		case 12:
 			SoundLibrary::Play_2D_Sound("fontclick.wav", 2);
 			Unknown_5CF580();
-			((SpaceClientClass *)((ClientClass *)Client)->As_Space_Client())->MainView->Unknown_514480();
-			((SpaceClientClass *)((ClientClass *)Client)->As_Space_Client())->MainView->Update_Settings();
+			Client->As_Space_Client()->MainView->Unknown_514480();
+			Client->As_Space_Client()->MainView->Update_Settings();
 			return(true);
 	}
 	return(false);

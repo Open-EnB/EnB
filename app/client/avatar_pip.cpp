@@ -298,7 +298,7 @@ void AvatarPipClass::Set_Model(const RefCountPtr<RenderObjClass> &model) {
 		Carrier->Set_Transform(Matrix3D(true));
 		Carrier->Add(Scene.Peek()); int polys;
 		if (OptionManagerClass::Instance->Get_Bool("Graphics_Default")) {
-			polys = (int)((float)((SpaceClientClass *)Client->As_Space_Client())->PolyBudget * 0.1f);
+			polys = (int)((float)Client->As_Space_Client()->PolyBudget * 0.1f);
 		} else {
 			int space = (int)(8000.0f + (OptionManagerClass::Instance->Get_Float("Graphics_Space_Poly") * 0.01f) * (40000.0f - 8000.0f));
 			polys = (int)((float)space * 0.1f); }

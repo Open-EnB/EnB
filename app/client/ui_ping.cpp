@@ -252,7 +252,7 @@ bool PingInterface::Process_Input(int key)
 void PingInterface::Unknown_5D85B0()
 {
 	Timer = 0;
-	ClientClass *client = (ClientClass *)Client;	// NAME 3 agree qwen+sonnet
+	ClientClass *client = Client;	// NAME 3 agree qwen+sonnet
 	FAIL_IF(!client) return;
 
 	float send, recv, rtt, win_size, win_used, pct_loss;

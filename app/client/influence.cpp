@@ -392,7 +392,7 @@ bool NebulaInfluenceClass::Unknown_08(const Vector3 &position)
 		CurrentRoom = found;
 	}
 	if (CurrentRoom != DefaultRoom) {
-		MainViewClass *view = ((SpaceClientClass *)Client->As_Space_Client())->MainView;
+		MainViewClass *view = Client->As_Space_Client()->MainView;
 		view->Unknown_513600(SkyBox);
 		view->RenderStars = false;
 		SimpleSceneClass *scene = view->Unknown_64();

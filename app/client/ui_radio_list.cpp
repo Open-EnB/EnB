@@ -235,7 +235,7 @@ void UIRadioListClass::Unknown_5E8580(int index)
 // 0x5E85F0 (the two dead Names.size() after the packet's name assign spend the inline budget: its self-assign branch's erase called out of line, as the client's; D272)
 void UIRadioListClass::Unknown_5E85F0(int key)
 {
-	SpaceClientClass *space_client = (SpaceClientClass *)((ClientClass *)Client)->As_Space_Client();	// NAME 3 agree qwen+sonnet; was sclient: neutral (D10)
+	SpaceClientClass *space_client = Client->As_Space_Client();	// NAME 3 agree qwen+sonnet; was sclient: neutral (D10)
 	ChatPanelInterface *chat_panel = space_client->ChatPanel.Peek();	// NAME 3 agree qwen+sonnet; was chat: neutral (D10)
 	switch (State) {
 		case 0:
@@ -243,10 +243,10 @@ void UIRadioListClass::Unknown_5E85F0(int key)
 				Deactivate();
 				Closed = 1;
 				if (Selection >= 0) {
-					int player_id = ((ClientClass *)Client)->PlayerID;	// NAME 3 agree qwen+sonnet; was id: neutral (D10)
+					int player_id = Client->PlayerID;	// NAME 3 agree qwen+sonnet; was id: neutral (D10)
 					ClientChatRequestPacketClass packet(6, player_id);
 					packet.Unknown24 = Names[Selection]; Names.size(); Names.size();
-					((ClientClass *)Client)->Send_Packet(&packet);
+					Client->Send_Packet(&packet);
 				}
 			} else if (key == 3) {
 				Deactivate();
@@ -295,18 +295,18 @@ void UIRadioListClass::Unknown_5E8860(bool on)
 // 0x5E8930
 void UIRadioListClass::Request_List()
 {
-	SpaceClientClass *space_client = (SpaceClientClass *)((ClientClass *)Client)->As_Space_Client();	// NAME 3 agree qwen+sonnet; was sclient: neutral (D10)
+	SpaceClientClass *space_client = Client->As_Space_Client();	// NAME 3 agree qwen+sonnet; was sclient: neutral (D10)
 	ChatPanelInterface *chat_panel = space_client->ChatPanel.Peek();	// NAME 3 agree qwen+sonnet; was chat: neutral (D10)
 	if (State == 0) {
-		int player_id = ((ClientClass *)Client)->PlayerID;	// NAME 3 agree qwen+sonnet; was id: neutral (D10)
+		int player_id = Client->PlayerID;	// NAME 3 agree qwen+sonnet; was id: neutral (D10)
 		ClientChatRequestPacketClass packet(0x19, player_id);
 		packet.Unknown24 = chat_panel->Unknown_5682C0();
-		((ClientClass *)Client)->Send_Packet(&packet);
+		Client->Send_Packet(&packet);
 	} else if (State == 1) {
-		int player_id = ((ClientClass *)Client)->PlayerID;	// NAME 3 agree qwen+sonnet; was id: neutral (D10)
+		int player_id = Client->PlayerID;	// NAME 3 agree qwen+sonnet; was id: neutral (D10)
 		ClientChatRequestPacketClass packet(0x1B, player_id);
 		packet.Unknown24 = chat_panel->Unknown_5682C0();
-		((ClientClass *)Client)->Send_Packet(&packet);
+		Client->Send_Packet(&packet);
 	}
 }
 

@@ -194,7 +194,7 @@ void InterfaceClass::Activate()
 		issl->Interface_To_Front(this);
 		Unknown58.Activate();
 		Unknown64.Activate(View->Get_Unknown04(), Unknown70, Unknown78);
-		ControlKeysManager *manager = ControlKeysManager::Get((SpaceClientClass *)(Client ? ((ClientClass *)Client)->As_Space_Client() : 0));
+		ControlKeysManager *manager = ControlKeysManager::Get((SpaceClientClass *)(Client ? Client->As_Space_Client() : 0));
 		Add_Keys(manager);
 		if (manager) {
 			ControlKeysManager::Get_Signal_Map().Add(manager, this, &InterfaceClass::On_Keys_Saved);
@@ -225,7 +225,7 @@ void InterfaceClass::Deactivate()
 {
 	G_ASSERT(!PartialDeactivatedGadget);
 	if (Active) {
-		ControlKeysManager *manager = ControlKeysManager::Get((SpaceClientClass *)(Client ? ((ClientClass *)Client)->As_Space_Client() : 0));
+		ControlKeysManager *manager = ControlKeysManager::Get((SpaceClientClass *)(Client ? Client->As_Space_Client() : 0));
 		KeyList.Deactivate(View->Get_Unknown04(), this);
 		if (manager) {
 			ControlKeysManager::Get_Signal_Map().Remove(manager, this, &InterfaceClass::On_Keys_Saved, KeysSavedEvent());

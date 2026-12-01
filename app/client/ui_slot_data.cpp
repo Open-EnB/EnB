@@ -109,7 +109,7 @@ bool SlotDataInterface::Unknown_9C(int slot, bool arg)
 // 0x62DE80
 
 SlotDataInterface::SlotDataInterface(SpaceClientClass *client) :
-	InterfaceClass((ClientClass *)client),
+	InterfaceClass(client),
 	ShortcutUI(NULL),
 	Buttons(0),
 	SlotData(NULL),

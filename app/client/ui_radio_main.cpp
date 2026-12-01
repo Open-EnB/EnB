@@ -94,7 +94,7 @@ bool UIRadioMainClass::Process_Input(int key)
 // 0x5E9910
 void UIRadioMainClass::Unknown_5E9910(int key)
 {
-	SpaceClientClass *sclient = (SpaceClientClass *)((ClientClass *)Client)->As_Space_Client();	// NAME 1: neutral (D10)
+	SpaceClientClass *sclient = Client->As_Space_Client();	// NAME 1: neutral (D10)
 	ChatPanelInterface *chat = sclient->ChatPanel.Peek();	// NAME 1: neutral (D10)
 	switch (State) {
 		case 0:
@@ -238,46 +238,46 @@ void UIRadioMainClass::Set_Buttons_Enabled(bool on)
 // 0x5EA370
 void UIRadioMainClass::Unknown_5EA370()
 {
-	SpaceClientClass *sclient = (SpaceClientClass *)((ClientClass *)Client)->As_Space_Client();	// NAME 1: neutral (D10)
+	SpaceClientClass *sclient = Client->As_Space_Client();	// NAME 1: neutral (D10)
 	ChatPanelInterface *chat = sclient->ChatPanel.Peek();	// NAME 1: neutral (D10)
 	if (Is_Request_Pending(chat)) {
-		((SpaceClientClass *)((ClientClass *)Client)->As_Space_Client())->Unknown_74D990(0x13, "Another request is pending. Cannot create a new channel.", 0);
+		Client->As_Space_Client()->Unknown_74D990(0x13, "Another request is pending. Cannot create a new channel.", 0);
 		return;
 	}
-	int id = ((ClientClass *)Client)->PlayerID;	// NAME 1: neutral (D10)
+	int id = Client->PlayerID;	// NAME 1: neutral (D10)
 	ClientChatRequestPacketClass packet(4, id);
 	packet.Unknown24 == "";	// a dead comparison (D130; not the client's): it spends VC6's inline budget, so the assignment's assign and the temporary's _Eos stay out of line as the client's
 	packet.Unknown24 = std::string("");
-	((ClientClass *)Client)->Send_Packet(&packet);
+	Client->Send_Packet(&packet);
 	chat->RequestPending = true;
 }
 
 // 0x5EA550
 void UIRadioMainClass::Unknown_5EA550()
 {
-	SpaceClientClass *sclient = (SpaceClientClass *)((ClientClass *)Client)->As_Space_Client();	// NAME 1: neutral (D10)
+	SpaceClientClass *sclient = Client->As_Space_Client();	// NAME 1: neutral (D10)
 	ChatPanelInterface *chat = sclient->ChatPanel.Peek();	// NAME 1: neutral (D10)
-	int id = ((ClientClass *)Client)->PlayerID;	// NAME 1: neutral (D10)
+	int id = Client->PlayerID;	// NAME 1: neutral (D10)
 	ClientChatRequestPacketClass packet(0x15, id);
 	packet.Unknown34 = std::string("none");
 	packet.Unknown24 = chat->Unknown_5682C0();
-	((ClientClass *)Client)->Send_Packet(&packet);
+	Client->Send_Packet(&packet);
 }
 
 // 0x5EA7F0
 void UIRadioMainClass::Leave_Channel()
 {
-	SpaceClientClass *sclient = (SpaceClientClass *)((ClientClass *)Client)->As_Space_Client();	// NAME 1: neutral (D10)
+	SpaceClientClass *sclient = Client->As_Space_Client();	// NAME 1: neutral (D10)
 	ChatPanelInterface *chat = sclient->ChatPanel.Peek();	// NAME 1: neutral (D10)
 	if (Is_Request_Pending(chat)) {
-		((SpaceClientClass *)((ClientClass *)Client)->As_Space_Client())->Unknown_74D990(0x13, "Another request is pending. Cannot leave the channel.", 0);
+		Client->As_Space_Client()->Unknown_74D990(0x13, "Another request is pending. Cannot leave the channel.", 0);
 		return;
 	}
 	if (chat->Unknown_5682C0() != "") {
-		int id = ((ClientClass *)Client)->PlayerID;	// NAME 1: neutral (D10)
+		int id = Client->PlayerID;	// NAME 1: neutral (D10)
 		ClientChatRequestPacketClass packet(7, id);
 		packet.Unknown24 = chat->Unknown_5682C0();
-		((ClientClass *)Client)->Send_Packet(&packet);
+		Client->Send_Packet(&packet);
 	}
 }
 

@@ -180,7 +180,7 @@ void Unknown68C5A0Class::Unknown_04(ClientItemPropertySpecialClass *property)
 void InventoryRenderClass::Update_Render(bool force)
 {
 	FAIL_IF(!Peek_Inv_Data()->Get_Client()) return;
-	SpaceClientClass *space_client = (SpaceClientClass *)Peek_Inv_Data()->Get_Client()->As_Space_Client();	// NAME 3 agree qwen+sonnet: its slot
+	SpaceClientClass *space_client = Peek_Inv_Data()->Get_Client()->As_Space_Client();	// NAME 3 agree qwen+sonnet: its slot
 	int slot = Get_Slot();
 	int count = 0;	// NAME 1 [count, usable, item, level, data, other, item_level, now, inv_data, done]: neutral
 	bool usable = true;
@@ -638,7 +638,7 @@ void Unknown68DC20Class::Update_Render(bool force)
 	Distance = -1.0f;
 	bool flag = false;
 	FAIL_IF(!Peek_Inv_Data()->Get_Client()) return;
-	SpaceClientClass *sclient = (SpaceClientClass *)Peek_Inv_Data()->Get_Client()->As_Space_Client();
+	SpaceClientClass *sclient = Peek_Inv_Data()->Get_Client()->As_Space_Client();
 	FAIL_IF(!sclient) return;
 	InventoryRenderClass::Update_Render(force);
 	int slot = Unknown20;

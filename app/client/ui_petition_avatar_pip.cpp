@@ -74,7 +74,7 @@ void UIPetitionAvatarPipClass::Unknown_54()
 		AvatarDescriptionClass desc(2, "Megan");
 		Avatar = Create_NEW(new AvatarClass(&desc, 1, 0, NULL));
 		Pip = new AvatarPipClass;
-		Pip->Initialize((SpaceClientClass *)((ClientClass *)Client)->As_Space_Client(), avatar_vp, false);
+		Pip->Initialize(Client->As_Space_Client(), avatar_vp, false);
 	} else {
 
 

@@ -485,7 +485,7 @@ bool UIInvClass::Unknown_98(SlotDataGadget *slot_gadget, KernelEventClass *event
 		UIInvGadgetClass *gadget = (UIInvGadgetClass *)slot_gadget;
 		FAIL_IF(!gadget->As_SlotDataShortcutGadget()) return(false);
 		if (down) {
-			unsigned game_id; int inventory; ((ClientClass *)Client)->Send_Packet(&UseInventoryPacketClass(game_id = ((ClientClass *)Client)->ShipID, inventory = InvType, slot));
+			unsigned game_id; int inventory; Client->Send_Packet(&UseInventoryPacketClass(game_id = Client->ShipID, inventory = InvType, slot));
 		}
 		return(true);
 	}

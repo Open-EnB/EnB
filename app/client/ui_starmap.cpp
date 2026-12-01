@@ -89,7 +89,7 @@ inline void StarmapInterface::Show_How_To(const RefCountPtr<DynamicWindowInterfa
 
 // @0x7C63D0
 StarmapInterface::StarmapInterface(SpaceClientClass *client) :
-	InterfaceClass((ClientClass *)client),
+	InterfaceClass(client),
 	CurrentFrame(0),
 	MaxFrame(0),
 	MinFrame(0),
@@ -361,7 +361,7 @@ bool StarmapInterface::Process_Input(int key)
 	case 1:
 		SoundLibrary::Play_2D_Sound("TextClick03.wav", 2);
 		{
-			SpaceClientClass *sclient = (SpaceClientClass *)((ClientClass *)Client)->As_Space_Client();
+			SpaceClientClass *sclient = Client->As_Space_Client();
 			sclient->PDAWindow->Unknown_695A00(4, 1);
 		}
 		return(true);
@@ -370,9 +370,9 @@ bool StarmapInterface::Process_Input(int key)
 		StarmapHowToWindow->Deactivate();
 		GalaxyMapHowToWindow->Deactivate();
 		if (Maximized) {
-			((SpaceClientClass *)((ClientClass *)Client)->As_Space_Client())->Unknown_744560(0x16);
+			Client->As_Space_Client()->Unknown_744560(0x16);
 		} else {
-			((SpaceClientClass *)((ClientClass *)Client)->As_Space_Client())->Unknown_744560(0x15);
+			Client->As_Space_Client()->Unknown_744560(0x15);
 		}
 		Maximized = !Maximized;
 		ResizeUp->Set_Hidden(Maximized);
@@ -695,7 +695,7 @@ bool StarmapInterface::Unknown_7C8E50(bool force)
 	if (StarmapPip->Unknown_693040()) {
 
 		FAIL_IF(!Client) return(false);
-		SpaceClientClass *sclient = (SpaceClientClass *)((ClientClass *)Client)->As_Space_Client();
+		SpaceClientClass *sclient = Client->As_Space_Client();
 
 		FAIL_IF(!sclient) return(false);
 		UIStarmapGalaxyMapClass *galaxy_map = (UIStarmapGalaxyMapClass *)sclient->GalaxyMap;
@@ -747,7 +747,7 @@ bool StarmapInterface::Unknown_7C91A0()
 			id = path->Get(-1);
 		}
 		if (id != DestinationID) {
-			ClientObjectClass *object = ((ClientClass *)Client)->Find_Object(id);
+			ClientObjectClass *object = Client->Find_Object(id);
 			if (object) {
 				AuxDataName field_name("Name");
 				DeltaString *name = Unknown_Find_Set_Field<DeltaString>((DeltaContainer *)object->AuxData, field_name);	// NAME 2 builder

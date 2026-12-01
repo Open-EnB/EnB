@@ -111,7 +111,7 @@ void UISpaceLightsClass::Unknown_60()
 // 0x586800
 bool UISpaceLightsClass::Process_Input(int key)
 {
-	((ClientClass *)Client)->As_Space_Client();
+	Client->As_Space_Client();
 	SoundLibrary::Play_2D_Sound("Roll_Select02b.wav", 2);
 	switch (key) {
 		case 1:
