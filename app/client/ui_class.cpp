@@ -1115,7 +1115,7 @@ void ClassSelectInterface::Unknown_576A80()
 
 // Unknown_60, every frame: the planet turned toward UnknownE8, the class's dialog when it arrives, the moons
 static inline RenderObjClass *Planet_Of(ClassSelectInterface *c) { return c->CharacterView->ViewRObjs[1]; }	// NAME 1: neutral (D10)
-static inline CharacterViewClass *View_Of(ClassSelectInterface *c) { return c->CharacterView; }	// NAME 1: neutral (D10)
+
 // @0x576AC0
 void ClassSelectInterface::Update_Planet_Rotation()
 {
@@ -1139,7 +1139,7 @@ void ClassSelectInterface::Update_Planet_Rotation()
 				CurrentPlanetAngle += 360.0f;
 			}
 			int idx = CurrentClassIndex; angle = CurrentPlanetAngle;
-			View_Of(this)->Unknown_67B390(Unknown_B7DB60[idx].Race, Unknown_B7DB60[idx].Profession);
+			CharacterView->Unknown_67B390(Unknown_B7DB60[idx].Race, Unknown_B7DB60[idx].Profession);
 			CharacterView->Stop_Speech();
 			switch (CurrentClassIndex) {
 				case 0:

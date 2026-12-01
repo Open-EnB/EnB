@@ -499,7 +499,7 @@ void AttributeSkillsInterface::Unknown_54B050()
 
 
 
-static inline float Slider_Value(GadgetSlider *slider) { return(slider->Value); }	// NAME 1: neutral (D10): the value through x87, as the client passes it
+
 // 0x54B140
 void AttributeSkillsInterface::Unknown_54B140()
 {
@@ -526,9 +526,9 @@ void AttributeSkillsInterface::Unknown_54B140()
 	}
 	if (slider) {
 			if (UnknownE4) {
-				UnknownD4->Set_Value(Slider_Value(UnknownD8), false);
+				UnknownD4->Set_Value(UnknownD8->Value, false);
 			} else {
-				UnknownD8->Set_Value(Slider_Value(UnknownD4), false);
+				UnknownD8->Set_Value(UnknownD4->Value, false);
 			}
 			MaximizeButton->Enable(false);
 			MinimizeButton->Enable(false);
