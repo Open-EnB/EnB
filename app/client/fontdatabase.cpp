@@ -612,10 +612,11 @@ void FontDatabaseClass::Unknown_6C2080()
 	}
 }
 
-#pragma auto_inline(off)	// the client calls the word parsers out of line everywhere (Load_String_Template 0x6C0430, 0x6BFD00): 0x6C2340-0x6C2A10
+// the client calls the word parsers out of line everywhere (Load_String_Template 0x6C0430, 0x6BFD00): 0x6C2340-0x6C2A10
 int FontDatabaseClass::Get_Blend_Type(StringClass &name)
 {
-	char *text = name.Get_Buffer(name.Get_Length());
+	int length = name.Get_Length();	// NAME 2 builder: the name's length, for its buffer
+	char *text = name.Get_Buffer(length);
 	if (stricmp(text, "SCREEN") == 0) return 1;
 	if (stricmp(text, "ADDITIVE") == 0) return 2;
 	if (stricmp(text, "MULTIPLY") == 0) return 3;
@@ -624,7 +625,6 @@ int FontDatabaseClass::Get_Blend_Type(StringClass &name)
 	if (stricmp(text, "ALPHA_TEST") == 0) return 6;
 	return 0;
 }
-
 
 int FontDatabaseClass::Get_Direction(StringClass &name)
 {
@@ -683,7 +683,7 @@ void FontDatabaseClass::Parse_Justify(const char *text, int *values)
 		values[i] = Get_Direction(parts[i]);
 	}
 }
-
+#pragma auto_inline(off)	// Split_Four 0x6C2A10 out of line (Get_Blend_Type, Get_Direction, Get_Effect_Type and Parse_Justify need no pragma)
 static inline void Split_Text(char ch, const char *p, StringClass *parts)		// NAME 1: an inline layer with no client address (its locals take the client's registers in Split_Four)
 {
 	int index = 0;

@@ -391,7 +391,7 @@ void AttributesPanelClass::Update_Rank(bool all)
 		RankFont->Change_Text("", 0);
 	}
 }
-
+#pragma auto_inline(on)
 
 // @0x547FD0
 void AttributesPanelClass::Update_XP_Debt(bool all)
@@ -412,7 +412,7 @@ void AttributesPanelClass::Update_XP_Debt(bool all)
 	}
 	UnknownA4->Change_Text(text, 0); UnknownA4.Peek(); UnknownA4.Peek();	// D272: two dead reads push only the valid branch's Cast out of line
 }
-#pragma auto_inline(on)
+
 
 /*
 **	Notes (AT2, 2026-11-06)
@@ -428,7 +428,7 @@ void AttributesPanelClass::Update_XP_Debt(bool all)
 **	them. The forms that matter: the root by reference for 0x547E40 (it reads the avatar's +0x88 again after each
 **	AuxDataName), plain roots elsewhere; 0x547570 reads the id through ClientClass::Get_Avatar_ID(); 0x5477C0 takes the
 **	experience display's +0x04 into a local before the compare (the inline getter costs the third find's inlining);
-**	auto_inline(off) around 0x547E40 / 0x547FD0 keeps them out of 0x5472F0 / 0x5473F0 as the client has them. 0x547C20
+**	auto_inline(off) around 0x547E40 keeps it out of 0x5472F0 / 0x5473F0 as the client has it (0x547FD0 stays out of line without it). 0x547C20
 **	and 0x547FD0 find their valid field through Unknown_Find_Set (NX3, 2026-11-30). PS (run 2026-11-18): the object ends at 0x54825F (CRT
 **	entries 223-225: permstr.h's static, <string>'s initialiser 0x548190, the numbering 0x548210); permstr.h's static
 **	0x548260 opens the next object, so the skill panel below now lives in ui_attrb_skill_panel.cpp. Then the skill panel at ui_attrb_skills.cpp's
