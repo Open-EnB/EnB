@@ -24,7 +24,7 @@ public:
 	virtual std::string Slot10() { return std::string(""); }  // NAME 1 [Slot10]: slot 0x28, 0x5F0170
 	virtual int Slot11() = 0;  // NAME 1 [Slot11]: slot 0x2C (0x5FB950 hands its result to slot 0x30)
 	virtual const char *Get_Status_Text(int arg) = 0;  // NAME 3 agree qwen+sonnet; was Slot12: slot 0x30
-	virtual bool Slot13(SubsRequestClass *request, RegistrationCallbackClass *callback) = 0;  // NAME 1 [Slot13, request, callback]: slot 0x34, sends the request (the request functions' last call; 0x7E1290)
+	virtual bool Slot13(SubsRequestClass *request, RegistrationCallbackClass *callback) = 0;  // NAME 1 neutral [request 1, callback 2]: slot 0x34, sends the request (the request functions' last call; 0x7E1290)
 	virtual void Slot14() {}  // NAME 1 [Slot14]: slot 0x38, 0x5F0280
 	virtual std::string Slot15() { return std::string(""); }  // NAME 1 [Slot15]: slot 0x3C, 0x5F02A0
 	virtual std::string Get_Root_Element() = 0;  // NAME 3 agree qwen+sonnet; was Slot16: slot 0x40, the reply's root element (0x7D1AC0: "" when there is none; 0x7E15B0)

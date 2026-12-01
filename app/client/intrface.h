@@ -103,7 +103,7 @@ public:
 	void Bring_To_Front();																	// 0x541930 (FAIL_IF '!ssl': the static sort list's 0x6DB950)	// NAME 3 agree qwen+sonnet; was Unknown_541930
 #endif
 	UIViewClass *Get_View() { return(View); }												// (map_pip.cpp's 0x692E00: the register after the load matches only so)  // NAME 3 agree qwen+sonnet: what it returns
-	SceneClass *Peek_Scene() { return(Unknown44); }							// (map_pip.cpp's 0x692E00; +0x44 is what the render objects are added to)  // NAME 2: what 0x692E00 does with it
+	SceneClass *Peek_Scene() { return(Unknown44); }							// (map_pip.cpp's 0x692E00; +0x44 is what the render objects are added to)  // NAME 2 builder: what 0x692E00 does with it
 	bool Is_Active() { return(Active); }													// (ui_group.cpp's asserts 'Get_Interface()->Is_Active()')  // NAME 3 agree qwen+sonnet: the asserts'
 	bool Is_Partially_Deactivated() { return(PartialDeactivatedGadget != NULL); }			// (ui_group.cpp's G_ASSERT line 403)  // NAME 2 builder: the assert's
 

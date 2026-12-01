@@ -10,8 +10,8 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 5 | the client names it (a string, RTTI, an assert, `__FILE__`, the thunk order) | 1338 | 664 |
 | 4 | unused | 0 | 0 |
 | 3 | two models agree, and the name follows the conventions | 6360 | 0 |
-| 2 | one namer's description of what it is or does | 5385 | 3266 |
-| 1 | does not describe: a placeholder, a filler name (untagged declarations score 1 too: declcensus.py) | 19085 | 5478 |
+| 2 | one namer's description of what it is or does | 5386 | 3265 |
+| 1 | does not describe: a placeholder, a filler name (untagged declarations score 1 too: declcensus.py) | 19084 | 5475 |
 
 ## For review (score 3 and below)
 
@@ -15225,9 +15225,8 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Slot9` | `app/client/unknown_7cef30.h:23` | slot 0x24, the parse error's code (0 when parsed; 0x7E1940) |
 | 1 | `Slot10` | `app/client/unknown_7cef30.h:24` | slot 0x28, 0x5F0170 |
 | 1 | `Slot11` | `app/client/unknown_7cef30.h:25` | slot 0x2C (0x5FB950 hands its result to slot 0x30) |
-| 1 | `Slot13` | `app/client/unknown_7cef30.h:27` | slot 0x34, sends the request (the request functions' last call; 0x7E1290) |
-| 1 | `request` | `app/client/unknown_7cef30.h:27` | slot 0x34, sends the request (the request functions' last call; 0x7E1290) |
-| 1 | `callback` | `app/client/unknown_7cef30.h:27` | slot 0x34, sends the request (the request functions' last call; 0x7E1290) |
+| 1 | `Slot13` | `app/client/unknown_7cef30.h:27` | neutral: slot 0x34, sends the request (the request functions' last call; 0x7E1290) |
+| 1 | `request` | `app/client/unknown_7cef30.h:27` | neutral: parameter of Slot13 |
 | 1 | `Slot14` | `app/client/unknown_7cef30.h:28` | slot 0x38, 0x5F0280 |
 | 1 | `Slot15` | `app/client/unknown_7cef30.h:29` | slot 0x3C, 0x5F02A0 |
 | 1 | `RegistrationCallbackClass` | `app/client/unknown_7cef30.h:35` | neutral (D10): the server's replies reach the screen through it |
@@ -20258,7 +20257,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `Activate` | `app/client/intrface.h:85` | d24: override of the NAME 5 virtual |
 | 2 | `Process_Input` | `app/client/intrface.h:89` | d24: override of the NAME 5 virtual |
 | 2 | `key_manager` | `app/client/intrface.h:101` | builder: parameter of On_Keys_Saved |
-| 2 | `Peek_Scene` | `app/client/intrface.h:106` | what 0x692E00 does with it |
+| 2 | `Peek_Scene` | `app/client/intrface.h:106` | builder: what 0x692E00 does with it |
 | 2 | `Is_Partially_Deactivated` | `app/client/intrface.h:108` | builder: the assert's |
 | 2 | `Client` | `app/client/intrface.h:110` | builder: the client the window works for |
 | 2 | `View` | `app/client/intrface.h:112` | builder: the assert's |
@@ -22172,6 +22171,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `callback` | `app/client/unknown_7cef30.cpp:658` | builder: parameter of SubsInterfaceClass::Suspend_Entitlement |
 | 2 | `callback` | `app/client/unknown_7cef30.cpp:673` | builder: parameter of SubsInterfaceClass::Unknown_7DB2D0 |
 | 2 | `callback` | `app/client/unknown_7cef30.cpp:688` | builder: parameter of SubsInterfaceClass::Unknown_7DB850 |
+| 2 | `callback` | `app/client/unknown_7cef30.h:27` | builder: parameter of Slot13 |
 | 2 | `callback` | `app/client/unknown_7cef30.h:224` | builder: parameter of Update_Billing_Info |
 | 2 | `callback` | `app/client/unknown_7cef30.h:239` | builder: parameter of Unknown_7D47F0 |
 | 2 | `callback` | `app/client/unknown_7cef30.h:240` | builder: parameter of Unknown_7D5CE0 |
