@@ -19,9 +19,9 @@ public:
 
 	Matrix3D Unknown08;									// +0x08 (0x793CE0: the camera's transform)
 	float Unknown38;									// +0x38 (0x793CE0: +-0.00002 at random)
-	void Set_Unknown38(float value) { Unknown38 = value; }	// (inline: 0x793CE0 stores the rate through it, the client's eax again at the Axis store 0x794060)  // NAME 1: neutral (D10), after the member
+	void Set_Unknown38(float value) { Unknown38 = value; }	// (inline: 0x793CE0 stores the rate through it, the client's eax again at the Axis store 0x794060)  // NAME 1 neutral [value 2]: after the member (D10)
 	int Axis;										// +0x3C (0x793CE0: 2)	// NAME 3 agree qwen+sonnet; was Unknown3C
-	void Set_Axis(int axis) { Axis = axis; }			// (inline: 0x793CE0 stores the axis through it, the client's ecx / eax at Start 0x79406A)  // NAME 2 builder: what it sets, after the member
+	void Set_Axis(int axis) { Axis = axis; }			// (inline: 0x793CE0 stores the axis through it, the client's ecx / eax at Start 0x79406A)  // NAME 2 builder [axis 2]: what it sets, after the member
 	int StartTime;										// +0x40 (0x79C560: the client clock CurrentTime at the start)	// NAME 3 agree qwen+sonnet; was Unknown40
 };
 

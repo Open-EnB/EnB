@@ -259,7 +259,7 @@ bool CordMgr::Pump()
 	CordCon *con = NULL;
 	unsigned char buf[0x400];
 	sockaddr_in from;
-	int data_count = DataSockets_.length(); int i = 0;
+	int data_count = DataSockets_.length(); int i = 0;	// NAME 2 builder [data_count, i]
 	int total = ListenSockets_.length() + data_count;
 	for (; i < total; i++) {
 		bool listening;
@@ -294,7 +294,7 @@ bool CordMgr::Pump()
 			if (len < 4) {
 				continue;
 			}
-			unsigned char type = buf[0];
+			unsigned char type = buf[0];	// NAME 2 builder: the datagram's first byte
 			bool taken = false;
 			if (type == 0) {
 				if (listening == true) {
@@ -319,7 +319,7 @@ bool CordMgr::Pump()
 			}
 			uint32 lip = 0;
 			unsigned short lport = 0;
-			socket->getLocalAddr(lip, lport); in_addr local; local.s_addr = lip;
+			socket->getLocalAddr(lip, lport); in_addr local; local.s_addr = lip;	// NAME 2 builder [local]: the socket's own address
 			char from_text[0x80];
 			char local_text[0x80];
 			char bytes[0x80];
@@ -621,7 +621,7 @@ bool CordMgr::Pump()
 				}
 			}
 			if (reply) {
-				int answered = type; Send_Go_Away(socket, ntohl(from.sin_addr.s_addr), ntohs(from.sin_port), answered, session);
+				int answered = type; Send_Go_Away(socket, ntohl(from.sin_addr.s_addr), ntohs(from.sin_port), answered, session);	// NAME 2 builder [answered]: the type the go-away answers
 			}
 next:
 			;
