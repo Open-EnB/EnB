@@ -88,7 +88,8 @@ def main():
         clist = os.path.join(pdir, 'classes.txt')
         open(clist, 'w', newline='\n').write('\n'.join(classes) + '\n')
         print(f'1. open classes: {len(classes)} -> {clist}')
-        step('ctx', ['tier2_ctx3.py', '--classes', clist, '--batches', '1'], wdir, lambda s: False)
+        step('ctx', ['tier2_ctx3.py', '--classes', clist, '--batches', '1'] + (['--contained'] if a.contained else []),
+             wdir, lambda s: False)
         print('2. contexts written')
         step('local', ['tier2_local.py', '--classes', clist, '--out', props, '--mode', 'off', '--samples',
                        str(a.samples), '--temperature', str(a.temperature), '--parallel', str(a.parallel),

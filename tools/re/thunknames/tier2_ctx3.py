@@ -33,6 +33,8 @@ def main():
     ap.add_argument('--state', default=paths.STATE)
     ap.add_argument('--classes', required=True)
     ap.add_argument('--batches', type=int, default=16)
+    ap.add_argument('--contained', action='store_true',
+                    help='also the functions / containers that spell the class in their arguments (tier2_eval --contained)')
     a = ap.parse_args()
     st = State(a.state)
     classes = open(a.classes).read().split()
@@ -104,10 +106,19 @@ def main():
         for c in ours:
             fam_conf[c] |= conf - {c}
 
+    used_in = collections.defaultdict(list)
+    if a.contained:
+        from mangle import contains
+        want = set(classes)
+        for i, n in enumerate(st.names):
+            if n and i not in st.onset and st.window(i):
+                for C in want:
+                    if C in n and class_of(n) != C and contains(n, C):
+                        used_in[C].append(i)
     texts = []
     for C in classes:
         slots = open_by.get(C, [])
-        if not slots:
+        if not slots and not used_in.get(C):
             continue
         names = [st.names[i] for i in slots]
         dt = [n for n in names if n.startswith(('??_G', '??_E', '??1'))]
@@ -117,6 +128,10 @@ def main():
             out.append('DESTRUCTOR SLOTS (the class name is the ONLY unknown here; signature fixed by the compiler): '
                        + ' '.join(sorted(set(dt))))
         out.append(f'METHODS ({len(meth)}, our decorated names): ' + ' '.join(meth[:20]))
+        if used_in.get(C):
+            u = [st.names[i] for i in used_in[C]]
+            out.append(f'USED IN ({len(u)} other functions and containers that take or hold it; our decorated names, '
+                       f'the class name is spelled out in each): ' + ' '.join(u[:15]))
         t = tried.get(C, [])
         out.append(f'ALREADY TRIED, ALL WRONG ({len(t)} model names + ~{len(own_variants(C))} mechanical variants '
                    f'of our name: +/- Class/Struct/Manager/Interface, UI/Unknown prefix dropped, abbreviations '

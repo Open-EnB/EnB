@@ -105,6 +105,22 @@ def load_props(props):
 
 _PW = {}
 CONTAINED = re.compile(r'(?<=[A-Z0-9@?$])[VU]([A-Za-z_]\w*)@')
+_DECLARED = []
+
+
+def declared_types():
+    """Every class / struct name our source declares (app/, libs/): the only identifiers --contained takes from a
+    name's arguments (a type letter cannot be told from an access code or a name's own letters by context alone)."""
+    if not _DECLARED:
+        decl = re.compile(rb'\b(?:class|struct)\s+(?:__declspec\([^)]*\)\s*)?([A-Za-z_]\w*)\s*(?:[:{;]|$)', re.M)
+        names = set()
+        for top in ('app', 'libs'):
+            for root, _, files in os.walk(os.path.join(paths.REPO, top)):
+                for f in files:
+                    if f.lower().endswith(('.h', '.hpp', '.cpp', '.inl')):
+                        names.update(m.group(1).decode() for m in decl.finditer(open(os.path.join(root, f), 'rb').read()))
+        _DECLARED.append(names)
+    return _DECLARED[0]
 
 
 def open_slots(st):
@@ -122,7 +138,7 @@ def open_slots(st):
         if contained and n and i not in st.onset and st.window(i):
             # --contained (2026-11-30): a type named inside the name's template arguments or parameters (the hash
             # containers' value types, stl30.py) owns the slot too; the rename reaches every spelled-out occurrence
-            for t in sorted(set(CONTAINED.findall(n)) - {c, 'std'}):
+            for t in sorted((set(CONTAINED.findall(n)) & declared_types()) - {c, 'std'}):
                 open_by[t].append(i)
     return open_by
 
