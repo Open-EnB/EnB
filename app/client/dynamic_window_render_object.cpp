@@ -59,7 +59,7 @@ void DynamicWindowRenderObjectClass::Set_Alignment(unsigned int flags)
 		Invalidate();
 	}
 }
-// 0x51CB20: calls Update_Bounds 0x51D0D0 out of line as the client does (auto_inline(off) at its definition)
+// 0x51CB20: calls Update_Bounds 0x51D0D0 out of line as the client does (its named size locals keep it out of line)
 void DynamicWindowRenderObjectClass::Invalidate()
 {
 	Dirty = true;
@@ -243,7 +243,7 @@ void DynamicWindowRenderObjectClass::Replace_Render_Object(const RefCountPtr<Ren
 	}
 }
 
-#pragma auto_inline(off)
+
 void DynamicWindowRenderObjectClass::Update_Bounds(const RefCountPtr<RenderObjClass> &robj)
 {
 	if (!robj) {
@@ -253,11 +253,12 @@ void DynamicWindowRenderObjectClass::Update_Bounds(const RefCountPtr<RenderObjCl
 	}
 	AABoxClass box;
 	robj->Get_Obj_Space_Bounding_Box(box);
-	NaturalSize.Set(box.Extent.X * 2.0f, box.Extent.Y * 2.0f);
+	float width = box.Extent.X * 2.0f;	// NAME 2 builder: the natural width, twice the box extent
+	float height = box.Extent.Y * 2.0f;	// NAME 2 builder: the natural height
+	NaturalSize.Set(width, height);
 	Offset.X = -(box.Center.X - box.Extent.X);
 	Offset.Y = -(box.Center.Y + box.Extent.Y);
 }
-#pragma auto_inline(on)
 
 Vector2 DynamicWindowRenderObjectClass::Fit_Size(const Vector2 &position, const Vector2 &size)
 {
