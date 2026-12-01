@@ -1,0 +1,24 @@
+{
+  "format": "claim-source-replay-v1",
+  "target": "0x6683D0",
+  "classification": "compiled source hypothesis",
+  "source_provenance": {
+    "run": "terra_cmp_duration",
+    "base_revision": "bdc1f1f1c8e34b0162c4dade3834900ce2b93a8a",
+    "inputs": [
+      {
+        "unit": "app/client/gd_buffgadg.cpp",
+        "base_sha256": "5c413a62aef7f8bcf719339be375800d401c293726c55fb93bc4355d17484409",
+        "input_sha256": "1698a28b26d97144c8a88c28d5bda34f5d986ebae88b3c85026fbe93b515617a",
+        "edits": [
+          {
+            "start": 2839,
+            "end": 2885,
+            "text": "\t\tif (a.ExpirationTime.Time != b.ExpirationTime.Time) {\n"
+          }
+        ]
+      }
+    ],
+    "replay_verified": true
+  }
+}

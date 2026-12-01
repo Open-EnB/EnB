@@ -1,0 +1,734 @@
+[
+  {
+    "run": "baseline",
+    "size": 622,
+    "raw": "a9acfede38d3e0a0",
+    "masked": "dd2cd8138158712c",
+    "relocations": "f5c235ded09438f9",
+    "gained": [],
+    "lost": [],
+    "residue": 49,
+    "regs": 23,
+    "raw_rows": 50
+  },
+  {
+    "run": "terra_assign_both",
+    "size": 631,
+    "raw": "547a677ec6888f96",
+    "masked": "7586cc10cc9bf3ba",
+    "relocations": "c7ece1552df7e66f",
+    "gained": [
+      [
+        "app/client/gd_buffgadg.cpp",
+        "0x6683D0"
+      ]
+    ],
+    "lost": [
+      [
+        "app/client/gd_buffgadg.cpp",
+        "0x666F20"
+      ],
+      [
+        "app/client/gd_buffgadg.cpp",
+        "0x6670A0"
+      ],
+      [
+        "app/client/gd_buffgadg.cpp",
+        "0x667300"
+      ],
+      [
+        "app/client/gd_buffgadg.cpp",
+        "0x667F70"
+      ]
+    ],
+    "residue": 0,
+    "regs": 0,
+    "raw_rows": 0
+  },
+  {
+    "run": "terra_assign_duration_temp",
+    "size": 668,
+    "raw": "6f4cefc3af24aa3f",
+    "masked": "0112c37585dae9e6",
+    "relocations": "c3b0ffb8c517af58",
+    "gained": [],
+    "lost": [
+      [
+        "app/client/gd_buffgadg.cpp",
+        "0x666F20"
+      ],
+      [
+        "app/client/gd_buffgadg.cpp",
+        "0x6670A0"
+      ],
+      [
+        "app/client/gd_buffgadg.cpp",
+        "0x667300"
+      ],
+      [
+        "app/client/gd_buffgadg.cpp",
+        "0x667F70"
+      ]
+    ],
+    "residue": 60,
+    "regs": 22,
+    "raw_rows": 91
+  },
+  {
+    "run": "terra_assign_first",
+    "size": 631,
+    "raw": "547a677ec6888f96",
+    "masked": "7586cc10cc9bf3ba",
+    "relocations": "9086847e9af4f979",
+    "gained": [
+      [
+        "app/client/gd_buffgadg.cpp",
+        "0x6683D0"
+      ]
+    ],
+    "lost": [
+      [
+        "app/client/gd_buffgadg.cpp",
+        "0x666F20"
+      ],
+      [
+        "app/client/gd_buffgadg.cpp",
+        "0x6670A0"
+      ],
+      [
+        "app/client/gd_buffgadg.cpp",
+        "0x667300"
+      ],
+      [
+        "app/client/gd_buffgadg.cpp",
+        "0x667F70"
+      ]
+    ],
+    "residue": 0,
+    "regs": 0,
+    "raw_rows": 0
+  },
+  {
+    "run": "terra_assign_inline",
+    "size": 622,
+    "raw": "a9acfede38d3e0a0",
+    "masked": "dd2cd8138158712c",
+    "relocations": "5d87dc604cb0336b",
+    "gained": [],
+    "lost": [],
+    "residue": 49,
+    "regs": 23,
+    "raw_rows": 50
+  },
+  {
+    "run": "terra_assign_second",
+    "size": 631,
+    "raw": "547a677ec6888f96",
+    "masked": "7586cc10cc9bf3ba",
+    "relocations": "cefb6a726a272b7f",
+    "gained": [
+      [
+        "app/client/gd_buffgadg.cpp",
+        "0x6683D0"
+      ]
+    ],
+    "lost": [
+      [
+        "app/client/gd_buffgadg.cpp",
+        "0x666F20"
+      ],
+      [
+        "app/client/gd_buffgadg.cpp",
+        "0x6670A0"
+      ],
+      [
+        "app/client/gd_buffgadg.cpp",
+        "0x667300"
+      ],
+      [
+        "app/client/gd_buffgadg.cpp",
+        "0x667F70"
+      ]
+    ],
+    "residue": 0,
+    "regs": 0,
+    "raw_rows": 0
+  },
+  {
+    "run": "terra_assign_time",
+    "size": 622,
+    "raw": "a9acfede38d3e0a0",
+    "masked": "dd2cd8138158712c",
+    "relocations": "aeb2717ebbc85478",
+    "gained": [],
+    "lost": [
+      [
+        "app/client/gd_buffgadg.cpp",
+        "0x666F20"
+      ],
+      [
+        "app/client/gd_buffgadg.cpp",
+        "0x6670A0"
+      ],
+      [
+        "app/client/gd_buffgadg.cpp",
+        "0x667300"
+      ]
+    ],
+    "residue": 49,
+    "regs": 23,
+    "raw_rows": 50
+  },
+  {
+    "run": "terra_cmp_active",
+    "size": 652,
+    "raw": "88fefd5aadac145d",
+    "masked": "fd276dee8d5b1007",
+    "relocations": "d4b873d8384cfe8c",
+    "gained": [],
+    "lost": [
+      [
+        "app/client/gd_buffgadg.cpp",
+        "0x667950"
+      ],
+      [
+        "app/client/gd_buffgadg.cpp",
+        "0x667D20"
+      ],
+      [
+        "app/client/gd_buffgadg.cpp",
+        "0x667F70"
+      ]
+    ],
+    "residue": 44,
+    "regs": 37,
+    "raw_rows": 48
+  },
+  {
+    "run": "terra_cmp_duration",
+    "size": 622,
+    "raw": "a9acfede38d3e0a0",
+    "masked": "dd2cd8138158712c",
+    "relocations": "e7e5b951cac6461a",
+    "gained": [],
+    "lost": [],
+    "residue": 49,
+    "regs": 23,
+    "raw_rows": 50
+  },
+  {
+    "run": "terra_cmp_exp_reverse",
+    "size": 622,
+    "raw": "2edcec50d0051322",
+    "masked": "38b7fa3bd4782ad9",
+    "relocations": "f5c235ded09438f9",
+    "gained": [],
+    "lost": [
+      [
+        "app/client/gd_buffgadg.cpp",
+        "0x667950"
+      ],
+      [
+        "app/client/gd_buffgadg.cpp",
+        "0x667D20"
+      ],
+      [
+        "app/client/gd_buffgadg.cpp",
+        "0x667F70"
+      ]
+    ],
+    "residue": 59,
+    "regs": 32,
+    "raw_rows": 60
+  },
+  {
+    "run": "terra_cmp_result",
+    "size": 622,
+    "raw": "a9acfede38d3e0a0",
+    "masked": "dd2cd8138158712c",
+    "relocations": "f5c235ded09438f9",
+    "gained": [],
+    "lost": [],
+    "residue": 49,
+    "regs": 23,
+    "raw_rows": 50
+  },
+  {
+    "run": "terra_cmp_reverse",
+    "size": 623,
+    "raw": "ace6edc69a47cadd",
+    "masked": "f2640c724e4efd95",
+    "relocations": "ed82c6b3cad05c89",
+    "gained": [],
+    "lost": [
+      [
+        "app/client/gd_buffgadg.cpp",
+        "0x667950"
+      ],
+      [
+        "app/client/gd_buffgadg.cpp",
+        "0x667D20"
+      ],
+      [
+        "app/client/gd_buffgadg.cpp",
+        "0x667F70"
+      ]
+    ],
+    "residue": 77,
+    "regs": 51,
+    "raw_rows": 78
+  },
+  {
+    "run": "terra_ctor_assign_body",
+    "size": 628,
+    "raw": "1b643ebee6f9bb24",
+    "masked": "d6654723f053337f",
+    "relocations": "df509aebc174ea01",
+    "gained": [],
+    "lost": [
+      [
+        "app/client/gd_buffgadg.cpp",
+        "0x667230"
+      ],
+      [
+        "app/client/gd_buffgadg.cpp",
+        "0x667A60"
+      ],
+      [
+        "app/client/gd_buffgadg.cpp",
+        "0x667F70"
+      ]
+    ],
+    "residue": 47,
+    "regs": 19,
+    "raw_rows": 81
+  },
+  {
+    "run": "terra_ctor_assign_inline",
+    "size": 622,
+    "raw": "a9acfede38d3e0a0",
+    "masked": "dd2cd8138158712c",
+    "relocations": "744d21dc8436f5e1",
+    "gained": [],
+    "lost": [
+      [
+        "app/client/gd_buffgadg.cpp",
+        "0x667F70"
+      ]
+    ],
+    "residue": 49,
+    "regs": 23,
+    "raw_rows": 50
+  },
+  {
+    "run": "terra_ctor_body_time",
+    "size": 628,
+    "raw": "1b643ebee6f9bb24",
+    "masked": "d6654723f053337f",
+    "relocations": "9f2f94e1409d5a0d",
+    "gained": [],
+    "lost": [
+      [
+        "app/client/gd_buffgadg.cpp",
+        "0x667230"
+      ],
+      [
+        "app/client/gd_buffgadg.cpp",
+        "0x667A60"
+      ],
+      [
+        "app/client/gd_buffgadg.cpp",
+        "0x667F70"
+      ]
+    ],
+    "residue": 47,
+    "regs": 19,
+    "raw_rows": 81
+  },
+  {
+    "run": "terra_ctor_inline",
+    "size": 622,
+    "raw": "a9acfede38d3e0a0",
+    "masked": "dd2cd8138158712c",
+    "relocations": "9fe6c3360f8d234a",
+    "gained": [],
+    "lost": [
+      [
+        "app/client/gd_buffgadg.cpp",
+        "0x667F70"
+      ]
+    ],
+    "residue": 49,
+    "regs": 23,
+    "raw_rows": 50
+  },
+  {
+    "run": "terra_ctor_outline",
+    "size": 622,
+    "raw": "a9acfede38d3e0a0",
+    "masked": "dd2cd8138158712c",
+    "relocations": "7a8136cac9021cb5",
+    "gained": [],
+    "lost": [
+      [
+        "app/client/gd_buffgadg.cpp",
+        "0x667F70"
+      ]
+    ],
+    "residue": 49,
+    "regs": 23,
+    "raw_rows": 50
+  },
+  {
+    "run": "terra_ctor_scalar_active",
+    "size": 622,
+    "raw": "a9acfede38d3e0a0",
+    "masked": "dd2cd8138158712c",
+    "relocations": "e4099a2c37076cc4",
+    "gained": [],
+    "lost": [
+      [
+        "app/client/gd_buffgadg.cpp",
+        "0x666F20"
+      ],
+      [
+        "app/client/gd_buffgadg.cpp",
+        "0x6670A0"
+      ],
+      [
+        "app/client/gd_buffgadg.cpp",
+        "0x667300"
+      ],
+      [
+        "app/client/gd_buffgadg.cpp",
+        "0x667F70"
+      ]
+    ],
+    "residue": 49,
+    "regs": 23,
+    "raw_rows": 50
+  },
+  {
+    "run": "terra_ctor_scalar_both",
+    "size": 622,
+    "raw": "a9acfede38d3e0a0",
+    "masked": "dd2cd8138158712c",
+    "relocations": "e4099a2c37076cc4",
+    "gained": [],
+    "lost": [
+      [
+        "app/client/gd_buffgadg.cpp",
+        "0x666F20"
+      ],
+      [
+        "app/client/gd_buffgadg.cpp",
+        "0x6670A0"
+      ],
+      [
+        "app/client/gd_buffgadg.cpp",
+        "0x667300"
+      ],
+      [
+        "app/client/gd_buffgadg.cpp",
+        "0x667F70"
+      ]
+    ],
+    "residue": 49,
+    "regs": 23,
+    "raw_rows": 50
+  },
+  {
+    "run": "terra_ctor_scalar_duration",
+    "size": 631,
+    "raw": "547a677ec6888f96",
+    "masked": "7586cc10cc9bf3ba",
+    "relocations": "3aee88d8435efb59",
+    "gained": [
+      [
+        "app/client/gd_buffgadg.cpp",
+        "0x6683D0"
+      ]
+    ],
+    "lost": [
+      [
+        "app/client/gd_buffgadg.cpp",
+        "0x666F20"
+      ],
+      [
+        "app/client/gd_buffgadg.cpp",
+        "0x6670A0"
+      ],
+      [
+        "app/client/gd_buffgadg.cpp",
+        "0x667230"
+      ],
+      [
+        "app/client/gd_buffgadg.cpp",
+        "0x667300"
+      ],
+      [
+        "app/client/gd_buffgadg.cpp",
+        "0x667A60"
+      ],
+      [
+        "app/client/gd_buffgadg.cpp",
+        "0x667F70"
+      ]
+    ],
+    "residue": 0,
+    "regs": 0,
+    "raw_rows": 0
+  },
+  {
+    "run": "terra_ctor_scalar_magnitude",
+    "size": 622,
+    "raw": "57e04bd9ef1dedb9",
+    "masked": "b76711010c64b68b",
+    "relocations": "e4099a2c37076cc4",
+    "gained": [],
+    "lost": [
+      [
+        "app/client/gd_buffgadg.cpp",
+        "0x666F20"
+      ],
+      [
+        "app/client/gd_buffgadg.cpp",
+        "0x6670A0"
+      ],
+      [
+        "app/client/gd_buffgadg.cpp",
+        "0x667230"
+      ],
+      [
+        "app/client/gd_buffgadg.cpp",
+        "0x667300"
+      ],
+      [
+        "app/client/gd_buffgadg.cpp",
+        "0x667A60"
+      ],
+      [
+        "app/client/gd_buffgadg.cpp",
+        "0x667F70"
+      ]
+    ],
+    "residue": 49,
+    "regs": 23,
+    "raw_rows": 50
+  },
+  {
+    "run": "terra_ctor_strings_scalars",
+    "size": 628,
+    "raw": "1b643ebee6f9bb24",
+    "masked": "d6654723f053337f",
+    "relocations": "beb48cf06123e71f",
+    "gained": [],
+    "lost": [
+      [
+        "app/client/gd_buffgadg.cpp",
+        "0x667F70"
+      ]
+    ],
+    "residue": 47,
+    "regs": 19,
+    "raw_rows": 81
+  },
+  {
+    "run": "terra_ctor_strings_scalars_assign_time",
+    "size": 631,
+    "raw": "547a677ec6888f96",
+    "masked": "7586cc10cc9bf3ba",
+    "relocations": "3aee88d8435efb59",
+    "gained": [
+      [
+        "app/client/gd_buffgadg.cpp",
+        "0x6683D0"
+      ]
+    ],
+    "lost": [
+      [
+        "app/client/gd_buffgadg.cpp",
+        "0x666F20"
+      ],
+      [
+        "app/client/gd_buffgadg.cpp",
+        "0x6670A0"
+      ],
+      [
+        "app/client/gd_buffgadg.cpp",
+        "0x667300"
+      ],
+      [
+        "app/client/gd_buffgadg.cpp",
+        "0x667F70"
+      ]
+    ],
+    "residue": 0,
+    "regs": 0,
+    "raw_rows": 0
+  },
+  {
+    "run": "terra_ctor_strings_scalars_time",
+    "size": 628,
+    "raw": "1b643ebee6f9bb24",
+    "masked": "d6654723f053337f",
+    "relocations": "c724085deafd9d39",
+    "gained": [],
+    "lost": [
+      [
+        "app/client/gd_buffgadg.cpp",
+        "0x667F70"
+      ]
+    ],
+    "residue": 47,
+    "regs": 19,
+    "raw_rows": 81
+  },
+  {
+    "run": "terra_ctor_strings_scalars_time_assign_time",
+    "size": 631,
+    "raw": "547a677ec6888f96",
+    "masked": "7586cc10cc9bf3ba",
+    "relocations": "dbd5dd1fe9445537",
+    "gained": [
+      [
+        "app/client/gd_buffgadg.cpp",
+        "0x6683D0"
+      ]
+    ],
+    "lost": [
+      [
+        "app/client/gd_buffgadg.cpp",
+        "0x666F20"
+      ],
+      [
+        "app/client/gd_buffgadg.cpp",
+        "0x6670A0"
+      ],
+      [
+        "app/client/gd_buffgadg.cpp",
+        "0x667300"
+      ],
+      [
+        "app/client/gd_buffgadg.cpp",
+        "0x667F70"
+      ]
+    ],
+    "residue": 0,
+    "regs": 0,
+    "raw_rows": 0
+  },
+  {
+    "run": "terra_ctor_time",
+    "size": 588,
+    "raw": "a31e6a6a5f68544f",
+    "masked": "91fbbc18ed4611fd",
+    "relocations": "1a277c63327c3e69",
+    "gained": [],
+    "lost": [],
+    "residue": 62,
+    "regs": 37,
+    "raw_rows": 86
+  },
+  {
+    "run": "terra_ctor_time_assign_time",
+    "size": 588,
+    "raw": "a31e6a6a5f68544f",
+    "masked": "91fbbc18ed4611fd",
+    "relocations": "209dfd38534ffd1d",
+    "gained": [],
+    "lost": [
+      [
+        "app/client/gd_buffgadg.cpp",
+        "0x666F20"
+      ],
+      [
+        "app/client/gd_buffgadg.cpp",
+        "0x6670A0"
+      ],
+      [
+        "app/client/gd_buffgadg.cpp",
+        "0x667300"
+      ]
+    ],
+    "residue": 62,
+    "regs": 37,
+    "raw_rows": 86
+  },
+  {
+    "run": "terra_ctor_unresolved",
+    "size": 628,
+    "raw": "1b643ebee6f9bb24",
+    "masked": "d6654723f053337f",
+    "relocations": "cff5b0dd1d7711b5",
+    "gained": [
+      [
+        "app/client/gd_buffgadg.cpp",
+        "0x705760"
+      ]
+    ],
+    "lost": [
+      [
+        "app/client/gd_buffgadg.cpp",
+        "0x667230"
+      ],
+      [
+        "app/client/gd_buffgadg.cpp",
+        "0x667540"
+      ],
+      [
+        "app/client/gd_buffgadg.cpp",
+        "0x667A60"
+      ],
+      [
+        "app/client/gd_buffgadg.cpp",
+        "0x667F70"
+      ]
+    ],
+    "residue": 47,
+    "regs": 19,
+    "raw_rows": 81
+  },
+  {
+    "run": "terra_ctorbody_assign_time",
+    "size": 631,
+    "raw": "547a677ec6888f96",
+    "masked": "7586cc10cc9bf3ba",
+    "relocations": "7c2c53c1a56454af",
+    "gained": [
+      [
+        "app/client/gd_buffgadg.cpp",
+        "0x6683D0"
+      ]
+    ],
+    "lost": [
+      [
+        "app/client/gd_buffgadg.cpp",
+        "0x666F20"
+      ],
+      [
+        "app/client/gd_buffgadg.cpp",
+        "0x6670A0"
+      ],
+      [
+        "app/client/gd_buffgadg.cpp",
+        "0x667230"
+      ],
+      [
+        "app/client/gd_buffgadg.cpp",
+        "0x667300"
+      ],
+      [
+        "app/client/gd_buffgadg.cpp",
+        "0x667A60"
+      ],
+      [
+        "app/client/gd_buffgadg.cpp",
+        "0x667F70"
+      ]
+    ],
+    "residue": 0,
+    "regs": 0,
+    "raw_rows": 0
+  }
+]

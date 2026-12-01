@@ -1,0 +1,295 @@
+{
+  "object_sha256": "ea8ce995c19b807cd4d63c0956b5528926b5c2bcf5ed623ba4330b49be729369",
+  "source_sha256": "90e9b8f4ff512cb62dcc743c51061844f80859905eb1715e481f2d46a04adffb",
+  "functions": [
+    {
+      "symbol": "?_Unguarded_partition@std@@YAPAUBuffElementStruct@@PAU2@0U2@UBuffElementSortClass@@@Z",
+      "va": "0x6683d0",
+      "length": 631,
+      "relocations": [
+        {
+          "offset": "0x3",
+          "symbol": "$L90217",
+          "kind": 6,
+          "addend": "0x0",
+          "linked": "0xabd860",
+          "resolved": "0xabd860"
+        },
+        {
+          "offset": "0x9",
+          "symbol": "__except_list",
+          "kind": 6,
+          "addend": "0x0",
+          "linked": "0x0",
+          "resolved": "0x0"
+        },
+        {
+          "offset": "0x11",
+          "symbol": "__except_list",
+          "kind": 6,
+          "addend": "0x0",
+          "linked": "0x0",
+          "resolved": "0x0"
+        },
+        {
+          "offset": "0xb6",
+          "symbol": "?_C@?1??_Nullstr@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@CAPBDXZ@4DB",
+          "kind": 6,
+          "addend": "0x0",
+          "linked": "0xae70a4",
+          "resolved": "0xae70a4"
+        },
+        {
+          "offset": "0xc2",
+          "symbol": "?_C@?1??_Nullstr@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@CAPBDXZ@4DB",
+          "kind": 6,
+          "addend": "0x0",
+          "linked": "0xae70a4",
+          "resolved": "0xae70a4"
+        },
+        {
+          "offset": "0xc9",
+          "symbol": "_stricmp",
+          "kind": 20,
+          "addend": "0x0",
+          "linked": "0xa2a9a0",
+          "resolved": "0xa2a9a0"
+        },
+        {
+          "offset": "0xdf",
+          "symbol": "?_C@?1??_Nullstr@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@CAPBDXZ@4DB",
+          "kind": 6,
+          "addend": "0x0",
+          "linked": "0xae70a4",
+          "resolved": "0xae70a4"
+        },
+        {
+          "offset": "0xef",
+          "symbol": "?_C@?1??_Nullstr@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@CAPBDXZ@4DB",
+          "kind": 6,
+          "addend": "0x0",
+          "linked": "0xae70a4",
+          "resolved": "0xae70a4"
+        },
+        {
+          "offset": "0xf6",
+          "symbol": "_stricmp",
+          "kind": 20,
+          "addend": "0x0",
+          "linked": "0xa2a9a0",
+          "resolved": "0xa2a9a0"
+        },
+        {
+          "offset": "0x14c",
+          "symbol": "?_C@?1??_Nullstr@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@CAPBDXZ@4DB",
+          "kind": 6,
+          "addend": "0x0",
+          "linked": "0xae70a4",
+          "resolved": "0xae70a4"
+        },
+        {
+          "offset": "0x15f",
+          "symbol": "?_C@?1??_Nullstr@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@CAPBDXZ@4DB",
+          "kind": 6,
+          "addend": "0x0",
+          "linked": "0xae70a4",
+          "resolved": "0xae70a4"
+        },
+        {
+          "offset": "0x166",
+          "symbol": "_stricmp",
+          "kind": 20,
+          "addend": "0x0",
+          "linked": "0xa2a9a0",
+          "resolved": "0xa2a9a0"
+        },
+        {
+          "offset": "0x17e",
+          "symbol": "?_C@?1??_Nullstr@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@CAPBDXZ@4DB",
+          "kind": 6,
+          "addend": "0x0",
+          "linked": "0xae70a4",
+          "resolved": "0xae70a4"
+        },
+        {
+          "offset": "0x18b",
+          "symbol": "?_C@?1??_Nullstr@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@CAPBDXZ@4DB",
+          "kind": 6,
+          "addend": "0x0",
+          "linked": "0xae70a4",
+          "resolved": "0xae70a4"
+        },
+        {
+          "offset": "0x192",
+          "symbol": "_stricmp",
+          "kind": 20,
+          "addend": "0x0",
+          "linked": "0xa2a9a0",
+          "resolved": "0xa2a9a0"
+        },
+        {
+          "offset": "0x1b0",
+          "symbol": "??0BuffElementStruct@@QAE@ABU0@@Z",
+          "kind": 20,
+          "addend": "0x0",
+          "linked": "0x40a06f",
+          "resolved": "0x667a60"
+        },
+        {
+          "offset": "0x1b5",
+          "symbol": "?npos@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@2IB",
+          "kind": 6,
+          "addend": "0x0",
+          "linked": "0xae70a8",
+          "resolved": "0xae70a8"
+        },
+        {
+          "offset": "0x1c5",
+          "symbol": "?assign@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAEAAV12@ABV12@II@Z",
+          "kind": 20,
+          "addend": "0x0",
+          "linked": "0x414e75",
+          "resolved": "0x42cab0"
+        },
+        {
+          "offset": "0x1cb",
+          "symbol": "?npos@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@2IB",
+          "kind": 6,
+          "addend": "0x0",
+          "linked": "0xae70a8",
+          "resolved": "0xae70a8"
+        },
+        {
+          "offset": "0x1dd",
+          "symbol": "?assign@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAEAAV12@ABV12@II@Z",
+          "kind": 20,
+          "addend": "0x0",
+          "linked": "0x414e75",
+          "resolved": "0x42cab0"
+        },
+        {
+          "offset": "0x201",
+          "symbol": "??4BuffElementStruct@@QAEAAU0@ABU0@@Z",
+          "kind": 20,
+          "addend": "0x0",
+          "linked": "0x41713e",
+          "resolved": "0x667300"
+        },
+        {
+          "offset": "0x20f",
+          "symbol": "??1BuffElementStruct@@QAE@XZ",
+          "kind": 20,
+          "addend": "0x0",
+          "linked": "0x403238",
+          "resolved": "0x5619d0"
+        },
+        {
+          "offset": "0x229",
+          "symbol": "?_Tidy@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@AAEX_N@Z",
+          "kind": 20,
+          "addend": "0x0",
+          "linked": "0x402b76",
+          "resolved": "0x42a820"
+        },
+        {
+          "offset": "0x251",
+          "symbol": "__except_list",
+          "kind": 6,
+          "addend": "0x0",
+          "linked": "0x0",
+          "resolved": "0x0"
+        },
+        {
+          "offset": "0x25c",
+          "symbol": "??3@YAXPAX@Z",
+          "kind": 20,
+          "addend": "0x0",
+          "linked": "0x412b7a",
+          "resolved": "0x4e9d10"
+        },
+        {
+          "offset": "0x26f",
+          "symbol": "__except_list",
+          "kind": 6,
+          "addend": "0x0",
+          "linked": "0x0",
+          "resolved": "0x0"
+        }
+      ],
+      "handler": "0xabd860",
+      "states": [
+        {
+          "state": 0,
+          "va": "0xabd850",
+          "relocations": [
+            {
+              "offset": "0x4",
+              "symbol": "??1BuffElementStruct@@QAE@XZ",
+              "kind": 20,
+              "addend": "0x0",
+              "linked": "0x403238",
+              "resolved": "0x5619d0"
+            }
+          ]
+        },
+        {
+          "state": 1,
+          "va": "0xabd858",
+          "relocations": [
+            {
+              "offset": "0x4",
+              "symbol": "??1BuffElementStruct@@QAE@XZ",
+              "kind": 20,
+              "addend": "0x0",
+              "linked": "0x403238",
+              "resolved": "0x5619d0"
+            }
+          ]
+        }
+      ],
+      "predecessors": [
+        -1,
+        0
+      ],
+      "handler_relocations": [
+        {
+          "offset": "0x1",
+          "symbol": "$T90197",
+          "kind": 6,
+          "addend": "0x0",
+          "linked": "0xb3b5d8",
+          "resolved": "0xb3b5d8"
+        },
+        {
+          "offset": "0x6",
+          "symbol": "___CxxFrameHandler",
+          "kind": 20,
+          "addend": "0x0",
+          "linked": "0xa25ac4",
+          "resolved": "0xa25ac4"
+        }
+      ],
+      "funcinfo_values_compiled": [
+        429065504,
+        2,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "funcinfo_values_retail": [
+        429065504,
+        2,
+        11777528,
+        0,
+        0,
+        0,
+        0
+      ]
+    }
+  ],
+  "semantic_graph_pass": true,
+  "full_literal_payload_parity": true,
+  "exceptions": []
+}

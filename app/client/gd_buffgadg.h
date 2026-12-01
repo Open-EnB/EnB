@@ -8,14 +8,11 @@
 **	('BuffCount'), its values (BuffDataClass: the ship's BuffArray.N) and their elements (BuffElementStruct: its
 **	Elements.N), over the 0x80-byte gadget of constructor 0x671300 (table 0xAFB278) over the button gadget.
 */
-
 #if defined(_MSC_VER)
 #pragma once
 #endif
-
 #ifndef GD_BUFFGADG_H
 #define GD_BUFFGADG_H
-
 #include <string>
 #include <vector>
 #include "unknown_671300.h"
@@ -28,13 +25,16 @@ class Vector2;
 struct BuffInfoClass;
 
 // One buff element's values (0x30 bytes; the ship's BuffArray.N.Elements.N)
-struct BuffElementStruct	// NAME 1: neutral (D10)
+struct BuffElementStruct	// NAME 2 builder: one element of a buff and its expiry
 {
-	BuffElementStruct(const std::string &source_entity, const std::string &source_object, int magnitude, const DurationClass &expiration_time, bool is_active);	// 0x665940  // NAME 1 [source_entity, source_object, magnitude, expiration_time, is_active]: the aux fields ui_buff.cpp's 0x5615C0 passes
+	BuffElementStruct(const std::string &source_entity, const std::string &source_object, int magnitude, const DurationClass &expiration_time, bool is_active);	// 0x665940  // NAME 2 builder [source_entity 2, source_object 2, magnitude 2, expiration_time 2, is_active 2]: values from the auxiliary element
+
+	BuffElementStruct(const BuffElementStruct &element) : SourceEntity(element.SourceEntity), SourceObject(element.SourceObject) { ExpirationTime = element.ExpirationTime; Magnitude = element.Magnitude; IsActive = element.IsActive; } // NAME 2 builder [element 2]
+	BuffElementStruct &operator=(const BuffElementStruct &element) { SourceEntity = element.SourceEntity; SourceObject = element.SourceObject; ExpirationTime = element.ExpirationTime; Magnitude = element.Magnitude; IsActive = element.IsActive; return *this; } // NAME 2 builder [element 2]
 
 	std::string SourceEntity;							// +0x00  // NAME 3 agree qwen+sonnet: the aux field's
 	std::string SourceObject;							// +0x10  // NAME 3 agree qwen+sonnet: the aux field's
-	DurationClass ExpirationTime;						// +0x20  // NAME 3 agree qwen+sonnet: the aux field's
+	MillisecondsClass ExpirationTime;						// +0x20  // NAME 3 agree qwen+sonnet: the aux field's
 	int Magnitude;										// +0x28  // NAME 3 agree qwen+sonnet: the aux field's
 	bool IsActive;										// +0x2C  // NAME 3 agree qwen+sonnet: the aux field's
 };

@@ -1,0 +1,62 @@
+Claim392: std::_Unguarded_partition<BuffElementStruct,BuffElementSortClass>
+at0x6683D0;631executablebytes. Base bdc1f1f1c8e34b0162c4dade3834900ce2b93a8a.
+Final source hashes {"app/client/gd_buffgadg.cpp": "90e9b8f4ff512cb62dcc743c51061844f80859905eb1715e481f2d46a04adffb", "app/client/gd_buffgadg.h": "ac9fb56b6fb3879581c5edf0bf286fde58c22bbf2785f3adee84006beb1ddeec"}.
+
+Result: one genuine claimed pair gained, zero raw losses, no remaining claimed
+target. The element uses the existing MillisecondsClass (DurationTemplateClass
+<1>) signed64Time representation. DurationClass publicly derives from that
+base with no additional data; both use1msunits. The value constructor formal
+remains constDurationClass& and still initializes from expiration_time.Time.
+The record layout0x30 and field offsets are unchanged. The original retail
+member declaration is NOT independently known; this is an inferred field type
+supported by observed operations, units, matching and all-consumer proof.
+
+Explicit copy construction initializes SourceEntity/SourceObject in order,
+then assigns the remaining fields. The real time member default construction
+and assignments are nonthrowing. Earlier string exceptions clean up the same
+completed string members. Assignment preserves string order/self-assignment
+behavior and copies the remaining fields in order. Comparator uses the same
+signed Time inequality and ordering directly. No newfakeoperation,deadread,
+volatile,padding,pragma,compilerflag,SDKedit or fabricatedtype/member was used.
+
+Fresh Terrahigh firstpass28forms found a631-byte target pattern but four old
+helper losses. Fresh Terraxhigh group analysis routed concrete source-visible
+leads to fresh high testers:13regainforms narrowed losses toMedian,1mixedform
+duplicated an earlier588-byte output,4realfield-typeforms led to the eligible
+field_body. Full reports/groups are attached.46candidate source forms plus
+baseline/final controls are all replayed separately (48actual input sets,
+no duplicate complete source hashes). Many source forms compile to duplicate
+raw/masked code groups. No compiler-invalid or guard-failing inputs; one
+declaration-only diagnostic (terra_ctor_unresolved) cannot link and was never
+eligible. Conditional target matches with changed callees/lost helpers were
+rejected. No Sol/Astra escalation was needed after the group's genuine solve.
+
+Final coordinator naming/comment cleanup preserves original line counts and
+every assertion/log guard. Class/value ctor/special members/comparator and
+touched parameters/locals receive descriptive2tags. Existing field/class3tags
+are preserved. first_element/second_element/entity_order replace a/b/result;
+no original spelling is asserted. Thunk tests nottestable; census0untagged,
+names0malformed. The stale dead-read constructor comment is corrected; no
+historical dead read was restored. Root controls reproduce the worker gain.
+
+Independent proof covers all631fixed bytes,26relocations and zero addends,
+constant payloads, actual copy667A60/assignment667300 calls and all other
+receivers/targets, EH handler/FuncInfo/predecessors and2cleanupstates. npos at
+AE70A8 has fullunsigned32ffffffff payload in both compiled/retail data and
+is independently anchored through unchanged exact setter6651C0. All
+82oldfull-context owner and56oldui_buff graphs,
+including every copy/assignment/median/sort helper, are unchanged. All
+32291original exact app graphs across746TUs
+survive; only audited EH handler/table placement is normalized.
+
+All760app sources were freshly compiled before commit, not cached consumer
+objects. Canonical43170->43171, exactly
+app/gd_buffgadg6683D0 gained, zero raw losses and no exceptions. Only the
+canonical owner ledger shard changes. The actual final committed preflight
+separately compiles1049registered sources and root repeats full target/npos/
+owner/ui/all-app graph/source-replay checks bound to final hashes. Actual
+committed receipts remain in.work/claim-392. Hosted merge verification remains
+authoritative. Every individual evidence file below64KB, source-only records
+and scripts; no binary, retail byte dump/listing, capture or install data.
+Accountable @vessellaj. Models: gpt-6.1-terra high(first/focused testers),
+fresh gpt-6.1-terra xhigh(group), Codex coordinator integration/proof.

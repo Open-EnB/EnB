@@ -10,8 +10,8 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 5 | the client names it (a string, RTTI, an assert, `__FILE__`, the thunk order) | 1332 | 665 |
 | 4 | unused | 0 | 0 |
 | 3 | two models agree, and the name follows the conventions | 6350 | 0 |
-| 2 | one namer's description of what it is or does | 5278 | 3268 |
-| 1 | does not describe: a placeholder, a filler name (untagged declarations score 1 too: declcensus.py) | 18975 | 5515 |
+| 2 | one namer's description of what it is or does | 5293 | 3268 |
+| 1 | does not describe: a placeholder, a filler name (untagged declarations score 1 too: declcensus.py) | 18969 | 5509 |
 
 ## For review (score 3 and below)
 
@@ -3451,12 +3451,6 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown_666440` | `app/client/gd_buffgadg.cpp:262` | untagged neutral name |
 | 1 | `Unknown_6664E0` | `app/client/gd_buffgadg.cpp:281` | untagged neutral name |
 | 1 | `Unknown2C_06` | `app/client/gd_buffgadg.cpp:286` | untagged neutral name |
-| 1 | `BuffElementStruct` | `app/client/gd_buffgadg.h:31` | neutral (D10) |
-| 1 | `source_entity` | `app/client/gd_buffgadg.h:33` | the aux fields ui_buff.cpp's 0x5615C0 passes |
-| 1 | `source_object` | `app/client/gd_buffgadg.h:33` | the aux fields ui_buff.cpp's 0x5615C0 passes |
-| 1 | `magnitude` | `app/client/gd_buffgadg.h:33` | the aux fields ui_buff.cpp's 0x5615C0 passes |
-| 1 | `expiration_time` | `app/client/gd_buffgadg.h:33` | the aux fields ui_buff.cpp's 0x5615C0 passes |
-| 1 | `is_active` | `app/client/gd_buffgadg.h:33` | the aux fields ui_buff.cpp's 0x5615C0 passes |
 | 1 | `Set_Scrub_Type_Name` | `app/client/gd_buffgadg.h:46` | the member it sets |
 | 1 | `name` | `app/client/gd_buffgadg.h:46` | the member it sets |
 | 1 | `Set_Is_Permanent` | `app/client/gd_buffgadg.h:48` | the member it sets |
@@ -19908,6 +19902,21 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `UpgradeRObj` | `app/client/gd_attrb_skills.h:58` | builder: its assert |
 | 2 | `AbilityIcons` | `app/client/gd_attrb_skills.h:61` | builder: its assert |
 | 2 | `AbilityIconBox` | `app/client/gd_attrb_skills.h:62` | builder: its assert |
+| 2 | `second_element` | `app/client/gd_buffgadg.cpp:111` | builder |
+| 2 | `first_element` | `app/client/gd_buffgadg.cpp:111` | builder: parameter of second_element |
+| 2 | `second_element` | `app/client/gd_buffgadg.cpp:111` | builder: parameter of second_element |
+| 2 | `entity_order` | `app/client/gd_buffgadg.cpp:122` | builder |
+| 2 | `BuffElementStruct` | `app/client/gd_buffgadg.h:28` | builder: one element of a buff and its expiry |
+| 2 | `BuffElementStruct` | `app/client/gd_buffgadg.h:30` | builder: values from the auxiliary element |
+| 2 | `source_entity` | `app/client/gd_buffgadg.h:30` | builder: parameter of BuffElementStruct |
+| 2 | `source_object` | `app/client/gd_buffgadg.h:30` | builder: parameter of BuffElementStruct |
+| 2 | `magnitude` | `app/client/gd_buffgadg.h:30` | builder: parameter of BuffElementStruct |
+| 2 | `expiration_time` | `app/client/gd_buffgadg.h:30` | builder: parameter of BuffElementStruct |
+| 2 | `is_active` | `app/client/gd_buffgadg.h:30` | builder: parameter of BuffElementStruct |
+| 2 | `BuffElementStruct` | `app/client/gd_buffgadg.h:32` | builder |
+| 2 | `element` | `app/client/gd_buffgadg.h:32` | builder: parameter of BuffElementStruct |
+| 2 | `this` | `app/client/gd_buffgadg.h:33` | builder |
+| 2 | `element` | `app/client/gd_buffgadg.h:33` | builder: parameter of this |
 | 2 | `index` | `app/client/gd_buffgadg.h:53` | builder: the FAIL_IF's |
 | 2 | `buffinfo` | `app/client/gd_buffgadg.h:66` | builder: parameter of BuffGadgetClass |
 | 2 | `robj` | `app/client/gd_buffgadg.h:66` | builder: parameter of BuffGadgetClass |

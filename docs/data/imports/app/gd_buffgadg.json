@@ -85,7 +85,8 @@
   "0x667B30",
   "0x667B60",
   "0x667D20",
-  "0x667F70"
+  "0x667F70",
+  "0x6683D0"
  ],
  "merged": [],
  "name": "client/gd_buffgadg.cpp",
