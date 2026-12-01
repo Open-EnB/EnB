@@ -1338,6 +1338,9 @@
 "?Read@RawFileClass@@UAEHPAXH@Z": [
 "0x684420"
 ],
+"?Read@UDP@@QAEJPAEKPAUsockaddr_in@@@Z": [
+"0x8BFE30"
+],
 "?Read_PCX_File@@YAPAVSurface@@AAVFileClass@@PAVPaletteClass@@PAXJ@Z": [
 "0x9DE210"
 ],
@@ -1952,6 +1955,9 @@
 ],
 "?getInt@ConfigFile@@QBEDPBDAAJ0@Z": [
 "0x8B35B0"
+],
+"?getLocalAddr@UDP@@QAEDAAKAAG@Z": [
+"0x8BFCD0"
 ],
 "?getMsec@Xtime@@QBEJXZ": [
 "0x8BA830"

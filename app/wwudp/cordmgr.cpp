@@ -3,8 +3,8 @@
 **	This file is a reconstruction from the retail client.exe (SHA-256 249f8524...51c4).
 **	Original location: e:\build\beta\G\app\wwudp\cordmgr.cpp (client 0x856970-0x85AED0)
 **
-**	Process_CORD_Packet, Process_SYN1_Packet, Process_SYN2_Packet and Find_Data_Socket follow the
-**	client's code; Pump is functional (NOT EXACT, D42: the data path). The client's log calls
+**	Pump, Process_CORD_Packet, Process_SYN1_Packet, Process_SYN2_Packet and Find_Data_Socket follow the
+**	client's code. The client's log calls
 **	(E&B's log 0x4BC130 with __FILE__ / __LINE__, category "UDP") sit on their lines, 592 and 1272, INFMSG on 1120
 **	(D25): the blank stretches below hold the place of the functions not rebuilt. Notes at the end.
 */
@@ -249,7 +249,7 @@ bool CordMgr::Pump_Connections()
 #include <ctype.h>
 
 
-// NOT EXACT: 0x857F20 (frame 0x6E4 vs 0x6EC, registers: the client keeps this in ebp). Every data socket, then every
+// 0x857F20. Every data socket, then every
 // listening one, until Read says nothing more (< 0); SYN1 / SYN2 only on a listening socket, the data only on a data
 // socket. A datagram nobody takes is logged (line 592) and answered with a go-away (Send_Go_Away, inlined) unless it
 // is an ACK1 / ACK2 or the ACK2 of a connection still in the handshake (line 618). Then every connection's pump.
@@ -259,9 +259,9 @@ bool CordMgr::Pump()
 	CordCon *con = NULL;
 	unsigned char buf[0x400];
 	sockaddr_in from;
-	int data_count = DataSockets_.length();
+	int data_count = DataSockets_.length(); int i = 0;
 	int total = ListenSockets_.length() + data_count;
-	for (int i = 0; i < total; i++) {
+	for (; i < total; i++) {
 		bool listening;
 		UDP *socket;
 		int unknown;
@@ -294,7 +294,7 @@ bool CordMgr::Pump()
 			if (len < 4) {
 				continue;
 			}
-			char type = buf[0];
+			unsigned char type = buf[0];
 			bool taken = false;
 			if (type == 0) {
 				if (listening == true) {
@@ -319,12 +319,12 @@ bool CordMgr::Pump()
 			}
 			uint32 lip = 0;
 			unsigned short lport = 0;
-			socket->getLocalAddr(lip, lport);
+			socket->getLocalAddr(lip, lport); in_addr local; local.s_addr = lip;
 			char from_text[0x80];
 			char local_text[0x80];
 			char bytes[0x80];
 			sprintf(from_text, "%s", inet_ntoa(from.sin_addr));
-			sprintf(local_text, "%s", inet_ntoa(*(in_addr *)&lip));
+			sprintf(local_text, "%s", inet_ntoa(local));
 			memset(bytes, 0, sizeof(bytes));
 			for (int k = 0; k < (len > 16 ? 16 : len); k++) {
 				if (isgraph(buf[k])) {
@@ -621,7 +621,7 @@ bool CordMgr::Pump()
 				}
 			}
 			if (reply) {
-				Send_Go_Away(socket, ntohl(from.sin_addr.s_addr), ntohs(from.sin_port), type, session);
+				int answered = type; Send_Go_Away(socket, ntohl(from.sin_addr.s_addr), ntohs(from.sin_port), answered, session);
 			}
 next:
 			;
