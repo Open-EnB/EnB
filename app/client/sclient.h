@@ -153,7 +153,7 @@ class INIClass;
 #include "..\kernel\kernel.h"
 struct ViewUnknown34MessageStruct	// NAME 1: neutral (D10): a box queued while one is shown (0x10 bytes, 0x589140)
 {
-	ViewUnknown34MessageStruct() : Type(NULL), Text(NULL), FollowMouse(false), HideOnKey(false), Width(0) {}
+	ViewUnknown34MessageStruct();						// 0x587540 (out of line, no caller: inlined in 0x589140)  // NAME 1 neutral: the class's constructor (its class name is neutral)
 	~ViewUnknown34MessageStruct();						// 0x587570
 	char *Type;											// +0x00 (nstrdup)  // NAME 1: 0x588A70's argument
 	char *Text;											// +0x04 (nstrdup)  // NAME 1: 0x588A70's argument

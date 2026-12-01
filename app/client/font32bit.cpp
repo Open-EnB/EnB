@@ -423,10 +423,10 @@ bool Font32Bit::Load_Font_Image(const char * filename)
 
 
 
-
-
-
-
+SurfaceClass * Font32Bit::Peek_Surface(void)
+{
+	return(FontSurface.Peek());
+}
 
 /*
 **	Copies str's characters from the font image into dest at y 0, each followed by XSpacing columns of the

@@ -43,6 +43,7 @@ public:
 	int Get_Capacity() const;							// 0x4AB410  // NAME 3 agree qwen+sonnet: describes what it does
 	int Unknown_Set_Size(int size);					// 0x4AB430 (Capacity and Size; Pos below them)
 	int Reallocate(int capacity);					// 0x4AB460 (reallocates)  // NAME 3 agree qwen+sonnet; was Set_Capacity: describes what it does
+	int Get_Free() const;								// 0x4AB580 (Capacity - Size; no caller in the client)  // NAME 2 builder: what it returns
 
 	char *Buffer;					// +0x00  // NAME 3 agree qwen+sonnet: describes what it does
 	int Unknown04;				// +0x04 not set by the constructors

@@ -31,7 +31,7 @@ class Font32Bit : public FontClass, public RefCountClass  // NAME 5: thunk order
 		virtual float Get_Char_Height(float screen_height);							// 0x6BCD60  // NAME 2 [Get_Char_Height]: Get_Height scaled to the screen height (not Get_Height: VC6 groups the overload next to it)
 		virtual float Get_Line_Height(float screen_height);						// 0x6BCDA0  // NAME 2: Get_Line_Spacing, scaled
 
-		SurfaceClass * Peek_Surface(void) { return(FontSurface.Peek()); }						// 0x6BC930  // NAME 2 [Peek_Surface]: Westwood's Peek_ style
+		SurfaceClass * Peek_Surface(void);														// 0x6BC930 (out of line, no caller in the client)  // NAME 2 [Peek_Surface]: Westwood's Peek_ style
 		void Print_To_Surface(char const * str, SurfaceClass * dest);				// 0x6BC950 (FontSys 0x6D8DC0)  // NAME 3 agree qwen+sonnet: copies each character's cells to dest
 		protected: void Update_Screen_Resolution(void);												// 0x6BCDE0, inlined into Load_Font_Image  // NAME 3 agree qwen+sonnet; was Update_Resolution: ScreenWidth / ScreenHeight from WW3D
 

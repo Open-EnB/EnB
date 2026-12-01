@@ -81,12 +81,6 @@
 "??0GridCullSystemClass@@QAE@XZ": [
 "0x8D6FA0"
 ],
-"??0GridWSClassicEnvironmentMapperClass@@QAE@MIIIW4AxisType@GridWSEnvMapperClass@@I@Z": [
-"0x939EE0"
-],
-"??0GridWSEnvironmentMapperClass@@QAE@MIIIW4AxisType@GridWSEnvMapperClass@@I@Z": [
-"0x93A890"
-],
 "??0HAnimComboClass@@QAE@H@Z": [
 "0x931660"
 ],
@@ -945,9 +939,6 @@
 "?Get_Free_Count@WWMemoryLogClass@@SAHXZ": [
 "0x9EDF10"
 ],
-"?Get_Free_Texture_RAM@DX8Wrapper@@SAIXZ": [
-"0x926E60"
-],
 "?Get_Horizontal_FOV@CameraClass@@QBEMXZ": [
 "0x945990"
 ],
@@ -965,9 +956,6 @@
 ],
 "?Get_List_Index@INIClass@@QAEHPBD0HQAPAD@Z": [
 "0x9CB2E0"
-],
-"?Get_Material@MeshMatDescClass@@QBEPAVVertexMaterialClass@@HH@Z": [
-"0x946F80"
 ],
 "?Get_Model@MeshClass@@QAEPAVMeshModelClass@@XZ": [
 "0x93EDB0"
@@ -1010,9 +998,6 @@
 ],
 "?Get_Shader@LineGroupClass@@QAE?AVShaderClass@@XZ": [
 "0x97BAC0"
-],
-"?Get_Shader@MeshMatDescClass@@QBE?AVShaderClass@@HH@Z": [
-"0x946FD0"
 ],
 "?Get_Shader@PointGroupClass@@QAE?AVShaderClass@@XZ": [
 "0x954890"
@@ -3016,6 +3001,9 @@
 ],
 "data:?OverbrightModifyOnLoad@WW3D@@0_NA": [
 "0xBFAE52"
+],
+"data:?Packet_Stats@PacketStatsConnection@@2V?$hash_map@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@UPacketStatsStruct@@U?$hash@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@U?$equal_to@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@V?$allocator@UPacketStatsStruct@@@2@@std@@A": [
+"0xBE9008"
 ],
 "data:?PacketsIn@BandwidthAccountingClass@@2IA": [
 "0xBF406C"

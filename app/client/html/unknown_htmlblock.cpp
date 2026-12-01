@@ -203,6 +203,11 @@ int HtmlBlockClass::Get_Font_Height(HtmlItemStruct *item)
 	return 18;
 }
 
+int HtmlBlockClass::Unknown_76FCC0(void)
+{
+	return 0;
+}
+
 void HtmlBlockClass::Set_Style(char *key, char *value)
 {
 	Styles.Set(key, value);
@@ -265,8 +270,8 @@ char *HtmlBlockClass::Get_Attribute(char *key)
 **	  literals are merged across objects (no file evidence). 0x76EB70 (the font cache before it, called
 **	  from htmlview.cpp) is not this object's: it and 0x76E9D0 (image.cpp's vtable slot, just before it)
 **	  share the static ArrayList at 0xBE82E0, so it ends that object.
-**	* 0x76FCC0 (`xor eax, eax; ret`, between Get_Font_Height and the wrappers) is not written: its class is
-**	  unknown (no caller, no vtable found yet).
+**	* 0x76FCC0 (`xor eax, eax; ret`, between Get_Font_Height and the wrappers): Unknown_76FCC0, a member here
+**	  by its place only (no caller, no vtable found yet; a plain `ret`: no stack arguments).
 **	* Forms: Get_Abs_X / Y read AbsX into a local after the NULL test (the client loads it before the call);
 **	  Set_X / Y's child pointer is uninitialised (it takes the argument's slot, as the client's does).
 */

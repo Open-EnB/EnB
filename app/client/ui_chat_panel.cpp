@@ -1207,7 +1207,7 @@ void ChatPanelInterface::Unknown_566AF0()
 }
 
 // (push_back and the sclient local, as the client: insert's _Buynode out of line, the constructor's inline; the reply failure calls As_Space_Client before its arguments)
-// 0x567540
+void ChatPanelInterface::Unknown_567520() {}	// 0x567520 (empty, no caller in the client); then 0x567540:
 bool ChatPanelInterface::Unknown_567540(int arg)
 {
 	if (!ReplyList->Is_Active()) {

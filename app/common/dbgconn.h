@@ -107,6 +107,8 @@ public:
 	virtual bool Send_Message(PacketClass *packet);					// +0x04 0x825220 (asserts: not counted)
 	virtual bool Send_Packet(UnknownPacketBaseClass *packet);						// +0x08 0x825260
 	virtual UnknownPacketBaseClass *Receive();										// +0x0C 0x825300
+
+	static PacketStatsMap Packet_Stats;									// 0xBE9008, guard 0xBE9020 (the guarded atexit stub 0x823E70: a class static member)  // NAME 2: what it holds
 };
 
 #endif

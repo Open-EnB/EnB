@@ -28,6 +28,7 @@
 class AttribValueFunctionClass : public RefCountClass  // NAME 2: what it is
 {
 public:
+	virtual ~AttribValueFunctionClass();																// 0x4DA7D0 (out of line, no caller: the derived destructors inline it)  // NAME 2 builder: the class's destructor (thunk 0x40F781's bucket 8447 rejects this class name: the client's differs)
 	virtual void Add(float value) = 0;																// slot 2  // NAME 2: what it does
 	virtual void Remove(float value) = 0;															// slot 3  // NAME 2: what it does
 	virtual void Replace(float old_value, float new_value) = 0;								// slot 4  // NAME 2: what it does

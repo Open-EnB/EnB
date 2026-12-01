@@ -401,6 +401,13 @@ void __cdecl FontSys::Set_Text(int unknown, const char *format, ...)
 	}
 }
 
+// 0x6CE4B0: no caller in the client
+void FontSys::Switch_Font()
+{
+	FontIndex = 1 - FontIndex;
+	Unknown_6CE4E0(FontIndex);
+}
+
 void FontSys::Unknown_6CE4E0(int font_index)
 {
 	FontIndex = font_index;

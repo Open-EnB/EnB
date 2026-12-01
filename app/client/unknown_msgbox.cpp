@@ -31,6 +31,11 @@
 
 
 
+// 0x587540 (no caller: inlined in 0x589140; the object's first function)
+ViewUnknown34MessageStruct::ViewUnknown34MessageStruct() : Type(NULL), Text(NULL), FollowMouse(false), HideOnKey(false), Width(0)  // NAME 1 neutral: the class's constructor (its class name is neutral)
+{
+}
+
 // 0x587570
 ViewUnknown34MessageStruct::~ViewUnknown34MessageStruct()
 {
