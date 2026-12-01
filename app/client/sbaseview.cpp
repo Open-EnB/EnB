@@ -883,7 +883,7 @@ void StarbaseViewClass::Unknown_69EB20(Matrix3D tm, int seconds, bool restart)
 	}
 }
 
-#pragma auto_inline(off)
+#pragma auto_inline(off)	// 0x69ED80 out of line: the client calls it from Render 0x69C5E0
 // 0x69ED80: the +0x6C camera between +0x84 and +0xB4 (0x77B7D0 eases the fraction); at the end it is +0xB4
 void StarbaseViewClass::Unknown_69ED80()
 {

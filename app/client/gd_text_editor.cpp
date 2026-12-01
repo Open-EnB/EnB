@@ -433,7 +433,7 @@ bool TextEditorGadget::Cursor_Up(bool update)
 	return moved;
 }
 
-#pragma auto_inline(off)
+#pragma auto_inline(off)	// Cursor_Down 0x672E40 out of line: the client calls it from 0x672120 and Page_Down 0x672FF0
 // @0x672E40
 bool TextEditorGadget::Cursor_Down(bool update)
 {
@@ -608,7 +608,7 @@ void TextEditorGadget::Unknown_6732F0(float x, float y)
 	Update_Lines(false);
 }
 
-#pragma auto_inline(off)
+#pragma auto_inline(off)	// 0x6735A0 out of line: the client calls it from 0x672120
 // NOT EXACT: registers (the client hoists the load of Client between the test and the branch; x and y in edx and ecx)
 // @0x6735A0
 bool TextEditorGadget::Unknown_6735A0(float x, float y)

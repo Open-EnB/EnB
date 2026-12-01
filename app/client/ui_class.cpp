@@ -133,7 +133,7 @@ static ClassSelectTitleStruct ClassTitles[9] = {	// NAME 3 agree qwen+sonnet; wa
 static unsigned char Unknown_B7DC8C[9] = { 0, 0, 1, 0, 1, 0, 0, 1, 0 };	// the client's bytes: 0x577B80 hides Scout, Seeker, Privateer (0x82F3C0's order)
 static unsigned char Unknown_B7DC98[9] = { 0, 1, 0, 0, 1, 0, 0, 1, 0 };	// the client's bytes: 0x575660's arrows skip the same three (Unknown_B7DB60's order)
 
-#pragma auto_inline(off)
+#pragma auto_inline(off)	// 0x5746C0 out of line: the client calls it twice from Process_Input 0x575660
 // the backward step through a local (prev): `index--` reuses dec's flags (jns), the client tests (test / jge)
 // @0x5746C0
 static int Unknown_5746C0(int index, bool forward)

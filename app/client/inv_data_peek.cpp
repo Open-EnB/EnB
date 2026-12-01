@@ -331,7 +331,7 @@ int InvDataPeekClass::Get_Mount_I04(int slot)
 	return(-1);
 }
 
-#pragma auto_inline(off)
+#pragma auto_inline(off)	// out of line as the client: 0x68AF20 from 0x689C60 / 0x68AFF0, 0x68AFF0 from its 19 getters, 0x68B0C0 from 0x689A80 / 0x689AD0 / 0x689AF0
 
 
 

@@ -269,7 +269,7 @@ void ProjectionSceneClass::Create_Dynamic_Culling_System(const Vector3 & min,con
 	}
 }
 
-#pragma auto_inline(off)
+#pragma auto_inline(off)	// 0x4957A0 / 0x495870 out of line: the client calls them from 0x495560 / 0x495680
 // @0x4957A0
 void ProjectionSceneClass::Add_Static_Receiver(RenderObjClass * obj)
 {

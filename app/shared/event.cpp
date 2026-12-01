@@ -88,7 +88,7 @@ struct Unknown4E8700Class : public std::vector<std::list<Listener *>::iterator *
 	Unknown4E8700Class(); ~Unknown4E8700Class();
 };
 static Unknown4E8700Class ActiveIterators;	// NAME 3 agree qwen+sonnet: the iterators of the Send_Event calls in progress (0xBE5610), fixed up by Remove_Listener and ~Subject
-#pragma auto_inline(off)
+#pragma auto_inline(off)	// out of line as the client: the initialiser 0x4E8670 calls the constructor 0x4E8700, 0x4E86A0 jumps to the destructor 0x4E86C0
 Unknown4E8700Class::~Unknown4E8700Class() {}
 Unknown4E8700Class::Unknown4E8700Class() {}
 #pragma auto_inline(on)

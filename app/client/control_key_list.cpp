@@ -17,7 +17,7 @@ struct InterfaceKeyEntryStruct  // NAME 1: neutral (D10)
 	int Data;					// +0x10 (the handler's id: Add_Keys_To_List' handler)
 };
 
-#pragma auto_inline(off)
+#pragma auto_inline(off)	// 0x721CC0 / 0x721CF0 out of line: the client calls them from 0x721F40 / 0x721F80
 
 
 // 0x721CC0
@@ -57,7 +57,7 @@ void ControlKeyListClass::Add(const KernelEventClass &event, void *handler)
 	List.Add_Head(new InterfaceKeyEntryStruct(event, (int)handler));
 }
 
-#pragma auto_inline(off)
+#pragma auto_inline(off)	// the constructor 0x721C70 out of line: the client calls it from Add 0x721E60
 // 0x721C70
 InterfaceKeyEntryStruct::InterfaceKeyEntryStruct(const KernelEventClass &event, int data) :
 	Event()

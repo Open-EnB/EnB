@@ -649,7 +649,7 @@ void CameraManagerClass::Set_Elevation_Offset(float offset) { ChaseModule->Set_E
 float CameraManagerClass::Get_Elevation_Offset() { return(ChaseModule->ElevationOffset); }				// 0x79B490
 void CameraManagerClass::Unknown_79B4B0(bool first_person) { ChaseModule->Unknown_79BEF0(first_person); }	// 0x79B4B0
 bool CameraManagerClass::Unknown_79B4D0() { return(ChaseModule->HideObject); }							// 0x79B4D0
-#pragma auto_inline(off)
+#pragma auto_inline(off)	// Is_State_Allowed 0x79B4F0 out of line: the client calls it from 0x799DA0 and 0x799E40 (and 0x658430)
 
 bool CameraManagerClass::Is_State_Allowed(int state)
 {

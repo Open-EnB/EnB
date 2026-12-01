@@ -172,7 +172,7 @@ int SkillDataPeekClass::Get_Max_Skill_Levels(int skill)
 	return(Peek_Value(skill, 6, (int *)0));
 }
 
-#pragma auto_inline(off)
+#pragma auto_inline(off)	// out of line as the client: 0x6A5A50 from 0x6A5470 / 0x6A5B10, 0x6A5B10 from its 7 getters, 0x6A5BD0 from 0x6A5330 / 0x6A5380 / 0x6A53A0
 // 0x6A5A50
 DeltaContainer *SkillDataPeekClass::Get_Skill(int skill)
 {

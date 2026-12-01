@@ -638,7 +638,7 @@ RenderStateClass *RenderStateListClass::Create_Effect_Pass_State(const char *fil
 
 
 
-#pragma auto_inline(off)
+#pragma auto_inline(off)	// 0x45B990 out of line: the client calls it from 0x45C430
 // 0x45B990
 RenderStateClass *RenderStateListClass::Unknown_45B990(INIClass &ini, const char *section, int id)
 {
