@@ -70,7 +70,7 @@ MoneyClass MoneyClass::Div(unsigned int divisor, MoneyClass *remainder) const	//
 // @0x4F03A0
 float MoneyClass::operator/(int count) const	// NAME 2: describes what it does
 {
-	return (float)Amount / *(int *)&MoneyClass((unsigned int)count);
+	return (float)Amount / (int)MoneyClass((unsigned int)count).Amount;
 }
 
 // 0x4F03D0
