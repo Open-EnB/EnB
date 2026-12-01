@@ -730,7 +730,7 @@ static std::string Unknown_5EE7F0(int validity)	// NAME 1: neutral (D10)  // NAM
 		default:
 			return("Unexpected error.");
 	}
-	return("");	// (unreachable: the final return after the switch spends the inline budget the client spent, as the dead find before it did; BD1)
+	return("");	// (the final return after the switch, unreachable: it gives the client's inline cuts; BD1)
 }
 
 #include "..\shared\auxdata\permstr.h"	// (its PermStringInitClass static: 0xBE5D89, initialised by 0x5EB7C0)

@@ -1253,7 +1253,7 @@ void GroupInterface::Unknown_5966A0()
 
 template<class C> inline C *Unknown_Find_Aux_Field(DeltaContainer *const &root, const char *name) { AuxDataName n(name); DeltaContainer *r = root; return(Unknown_Find_Field<C>(r, n)); } template<class C> inline C *Find_Aux(DeltaContainer *const &root, const char *name) { return(Unknown_Find_Aux_Field<C>(root, name)); } static inline DeltaGroupMember *Get_Group_Member(DeltaGroupInfoClass *g, int i) { return((DeltaGroupMember *)g->Members.Children[i]); }	// NAME 3 agree qwen+sonnet; was Unknown_Find_Aux: neutral (D10): auxdata.h's find through two inline layers (ui_manu.cpp's form): out of line as the client in both branches; Get_Group_Member: the group's i-th member through one inline layer (0x596770's second loop: the client's inline cut, no dead read)
 // 0x596770
-// exact (W9b): both loops read the group's i-th member through Get_Group_Member (the first loop's compare and the second loop's head are the client's) and the count as a const local (BD1: it grows the budget the dead (void)(count + 1) grew) gives the two std::string temporaries the client's inline cut (night 2026-11-28 lever: dead spenders + growers, 0x44C900); attempts.py show 0x596770
+// exact (W9b): both loops read the group's i-th member through Get_Group_Member (the first loop's compare and the second loop's head are the client's) and the count as a const local (BD1; it replaced a discarded sum) gives the two std::string temporaries the client's inline cut (night 2026-11-28 lever: dead spenders + growers, 0x44C900); attempts.py show 0x596770
 void GroupInterface::Unknown_596770(bool arg)
 {
 	ClientClass *client = (ClientClass *)Client;	// NAME 3 agree qwen+sonnet
