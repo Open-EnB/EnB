@@ -10,7 +10,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 5 | the client names it (a string, RTTI, an assert, `__FILE__`, the thunk order) | 1509 | 658 |
 | 4 | unused | 0 | 0 |
 | 3 | two models agree, and the name follows the conventions | 6352 | 0 |
-| 2 | one namer's description of what it is or does | 6095 | 3240 |
+| 2 | one namer's description of what it is or does | 6097 | 3239 |
 | 1 | does not describe: a placeholder, a filler name (untagged declarations score 1 too: declcensus.py) | 18993 | 5340 |
 
 ## For review (score 3 and below)
@@ -19580,7 +19580,9 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `Relationship` | `app/client/co.h:300` | what it holds |
 | 2 | `co_data.h` | `app/client/co_data.h:19` | d24: header name assumed from the client's co_data.cpp |
 | 2 | `Remove_All` | `app/client/co_data.h:44` | what it does |
-| 2 | `Get` | `app/client/co_data.h:59` | what it does |
+| 2 | `Get` | `app/client/co_data.h:59` | builder: what it does |
+| 2 | `co` | `app/client/co_data.h:59` | builder: parameter of Get |
+| 2 | `create` | `app/client/co_data.h:59` | builder: parameter of Get |
 | 2 | `Remove_Radar_Data` | `app/client/co_data.h:96` | what it does |
 | 2 | `Remove_Gutter_Data` | `app/client/co_data.h:98` | what it does |
 | 2 | `Remove_Starmap_Data` | `app/client/co_data.h:100` | what it does |

@@ -42,7 +42,7 @@ edit the comments in the code, not this file.
 | `app/client/co_data.h:56` | `?` | mention | NOT EXACT 0x79E8B0 alike: the gutter's). The dead Get_Game_ID read is not the client's (D130): with |
 | `app/client/co_data.h:57` | `?` | mention | NOT EXACT 0x79EC90 alike: the starmap's; the type map's (n, hash, equal) constructor |
 | `app/client/co_data.h:58` | `?` | mention | NOT EXACT 0x79F070 alike: navigation's (Get_Navigation_Data 0x79DB20) |
-| `app/client/co_data.h:59` | `?` | mention | NOT EXACT 0x79F450 alike: emote's (Get_Emote_Data 0x79DC90) // NAME 2: what it does |
+| `app/client/co_data.h:59` | `?` | mention | NOT EXACT 0x79F450 alike: emote's (Get_Emote_Data 0x79DC90) // NAME 2 builder [co 2 builder, create 2 builder]: what it does |
 | `app/client/co_player_relationship.cpp:149` | `Unknown_70B450` | marker | NOT EXACT: inline budget (the client calls the name string's assign and the copies out of line; attempts.py show 0x70B450) |
 | `app/client/co_player_relationship.cpp:351` | `Unknown_70CD50` | mention | NOT EXACT 0x70B450), Attacking 0x70B790, Group 0x70BC30 (through 0x70BAC0, the GroupInfo aux-data test with asserts on lines 207 / 210 on SpaceClientClass's AuxData +0x12C0; rtti.h's DeltaContainer cast 0x598D80 out of line), PVPAttackable 0x70BF90 (through 0x70BF60), Player 0x70C2A0 and the reaction colours 0x70C5D0; the three packet handlers cpacket.cpp calls (0x70CC40, 0x70CC90, 0x70CD50) and t... |
 | `app/client/co_subtypes.cpp:60` | `Unknown70E5A0Class::Unknown_20` | marker | NOT EXACT: shape (the frame, 0x128, and the temporaries are the client's; the x87 order of the inverse rotation's and the length's sums and of z's Y differs; attempts.py show 0x70E850) 0x70E850 |
