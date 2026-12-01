@@ -1215,7 +1215,7 @@ static void Test_Subtypes(SpaceClientClass *client)
 			"type 24's slot +0x34 (0x70DCF0) put the radius into the proximity object's +0x04 as well; +0x220 is false");
 		Check(proximity->Get_Type() == 24 && strcmp(proximity->Get_Name(), "Unnamed ClientProximityObject") == 0,
 			"through the proximity object: slot +0x20 (0x70E220) gives the type 24, slot +0x30 (0x70DD20) the name 'Unnamed ClientProximityObject'");
-		Check(object24->Unknown_40() == (int)object24 && object24->Unknown_44() == (int)object24,
+		Check(object24->Unknown_40() == (int)object24 && object24->Unknown_44() == object24,
 			"type 24's slots +0x40 (0x70DCB0) and +0x44 (0x70E330) return the object");
 	}
 
@@ -1286,7 +1286,7 @@ static void Test_Gadget(SpaceClientClass *client, FakeMainViewClass *main_view)
 	Gadget_Table[0x24 / 4] = (void *)Gadget_24_Slot;
 	Gadget_Table[0x40 / 4] = (void *)Gadget_40_Slot;
 	Gadget_Iface_Table[0x8C / 4] = (void *)Gadget_Iface_8C_Slot;
-	int list = client->Unknown1278;
+	GadgetListManagerClass *list = client->Unknown1278;
 	UIViewClass *view = client->CurrentView;
 	static FakeGadgetManagerStruct *manager = 0;
 	if (manager == 0) {
@@ -1295,7 +1295,7 @@ static void Test_Gadget(SpaceClientClass *client, FakeMainViewClass *main_view)
 		manager->GroupLists.push_back(&Gadget_Group);
 		Fake_Gadget[0x24 / 4] = (void **)"gadget_test";
 	}
-	client->Unknown1278 = (int)manager;
+	client->Unknown1278 = (GadgetListManagerClass *)manager;
 	client->CurrentView = (UIViewClass *)main_view;
 
 	Gadget_Log = "";
