@@ -143,7 +143,14 @@ class vm_lock:
     cache's scope too): released by the OS when the process dies, so never stale. Re-entrant per thread and host;
     a second thread of the same process on the same VM waits like another process. Local mode: no lock."""
     _held = threading.local()
+    _mutexes = {}               # host -> threading.Lock: threads of one process (POSIX locks are per process)
+    _mutexes_guard = threading.Lock()
     OFFSET = 1 << 20            # the locked byte, past the holder line others read
+
+    @classmethod
+    def _mutex(cls, host):
+        with cls._mutexes_guard:
+            return cls._mutexes.setdefault(host, threading.Lock())
 
     def __init__(self, host=None):
         self.host = host
@@ -157,11 +164,19 @@ class vm_lock:
         if held.get(self.host):
             held[self.host] += 1
             return self
+        # Another thread of this process first: fcntl locks are per process on POSIX (a second thread would get
+        # the byte at once, and its close of the file would drop the holder's lock); msvcrt's are per handle.
+        t0 = time.time()
+        mutex = self._mutex(self.host)
+        if not mutex.acquire(blocking=False):
+            print(f'vc6: VM {self.host} in use by another thread of this process; waiting', flush=True)
+            if not mutex.acquire(timeout=VM_LOCK_WAIT):
+                raise SystemExit(f'vc6: VM {self.host} still in use by another thread after {VM_LOCK_WAIT} s')
         d = _vm_lock_dir()
         os.makedirs(d, exist_ok=True)
         path = os.path.join(d, self.host.split('@')[-1] + '.lock')
         f = open(path, 'a+b')
-        t0, said = time.time(), False
+        said = False
         while not _try_lock(f, self.OFFSET):
             if not said:
                 try:
@@ -173,6 +188,7 @@ class vm_lock:
                 said = True
             if time.time() - t0 > VM_LOCK_WAIT:
                 f.close()
+                mutex.release()
                 raise SystemExit(f'vc6: VM {self.host} still in use after {VM_LOCK_WAIT} s ({path})')
             time.sleep(0.5)
         try:
@@ -197,6 +213,7 @@ class vm_lock:
             if self.f:
                 _unlock(self.f, self.OFFSET)
                 self.f.close()
+            self._mutex(self.host).release()
         return False
 
 
