@@ -10,8 +10,8 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 5 | the client names it (a string, RTTI, an assert, `__FILE__`, the thunk order) | 1370 | 663 |
 | 4 | unused | 0 | 0 |
 | 3 | two models agree, and the name follows the conventions | 6353 | 0 |
-| 2 | one namer's description of what it is or does | 5724 | 3259 |
-| 1 | does not describe: a placeholder, a filler name (untagged declarations score 1 too: declcensus.py) | 18944 | 5374 |
+| 2 | one namer's description of what it is or does | 5733 | 3259 |
+| 1 | does not describe: a placeholder, a filler name (untagged declarations score 1 too: declcensus.py) | 18945 | 5374 |
 
 ## For review (score 3 and below)
 
@@ -796,17 +796,18 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown_6E6E30` | `app/client/camctrl_land.cpp:107` | untagged neutral name |
 | 1 | `Unknown_24` | `app/client/camctrl_land.cpp:124` | untagged neutral name |
 | 1 | `Unknown08` | `app/client/camctrl_land.cpp:138` | untagged neutral name |
-| 1 | `Unknown38` | `app/client/camctrl_land.cpp:139` | untagged neutral name |
+| 1 | `Set_Unknown38` | `app/client/camctrl_land.cpp:139` | untagged neutral name |
 | 1 | `Unknown_30` | `app/client/camctrl_land.cpp:147` | untagged neutral name |
 | 1 | `CameraModule79C4A0Class` | `app/client/camctrl_land.h:12` | neutral (D10) |
 | 1 | `Unknown08` | `app/client/camctrl_land.h:20` | untagged neutral name |
 | 1 | `Unknown38` | `app/client/camctrl_land.h:21` | untagged neutral name |
-| 1 | `Unknown_08` | `app/client/camctrl_land.h:34` | untagged neutral name |
-| 1 | `Unknown_14` | `app/client/camctrl_land.h:36` | untagged neutral name |
-| 1 | `Unknown_793CE0` | `app/client/camctrl_land.h:37` | untagged neutral name |
-| 1 | `Unknown0C` | `app/client/camctrl_land.h:39` | untagged neutral name |
-| 1 | `Unknown10` | `app/client/camctrl_land.h:40` | untagged neutral name |
-| 1 | `Unknown14` | `app/client/camctrl_land.h:41` | untagged neutral name |
+| 1 | `Set_Unknown38` | `app/client/camctrl_land.h:22` | neutral: after the member (D10) |
+| 1 | `Unknown_08` | `app/client/camctrl_land.h:36` | untagged neutral name |
+| 1 | `Unknown_14` | `app/client/camctrl_land.h:38` | untagged neutral name |
+| 1 | `Unknown_793CE0` | `app/client/camctrl_land.h:39` | untagged neutral name |
+| 1 | `Unknown0C` | `app/client/camctrl_land.h:41` | untagged neutral name |
+| 1 | `Unknown10` | `app/client/camctrl_land.h:42` | untagged neutral name |
+| 1 | `Unknown14` | `app/client/camctrl_land.h:43` | untagged neutral name |
 | 1 | `Unknown_Rotate` | `app/client/camctrl_pland.cpp:22` | 794D5E..E8A inline rotation, matching dock helper |
 | 1 | `Unknown_B9E3B0` | `app/client/camctrl_pland.cpp:24` | neutral (D10): 0x794A90's section id |
 | 1 | `Unknown0C` | `app/client/camctrl_pland.cpp:29` | untagged neutral name |
@@ -837,7 +838,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown08` | `app/client/camctrl_rescue.cpp:88` | untagged neutral name |
 | 1 | `Unknown_B04F80` | `app/client/camctrl_rescue.cpp:89` | neutral (D10) |
 | 1 | `Unknown_B04F84` | `app/client/camctrl_rescue.cpp:90` | neutral (D10) |
-| 1 | `Unknown38` | `app/client/camctrl_rescue.cpp:91` | untagged neutral name |
+| 1 | `Set_Unknown38` | `app/client/camctrl_rescue.cpp:91` | untagged neutral name |
 | 1 | `Unknown_08` | `app/client/camctrl_rescue.h:17` | untagged neutral name |
 | 1 | `Unknown0C` | `app/client/camctrl_rescue.h:21` | untagged neutral name |
 | 1 | `Unknown_B04FF8` | `app/client/camctrl_stargate.cpp:12` | neutral (D10): 0x795C80's |
@@ -12811,25 +12812,25 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown44` | `app/client/ui_scut.h:65` | untagged neutral name |
 | 1 | `FirstId` | `app/client/ui_scut.h:68` | neutral |
 | 1 | `Unknown5BB320Class` | `app/client/ui_scut.h:73` | untagged neutral name |
-| 1 | `view` | `app/client/ui_scut.h:76` | what 0x57DD20 passes |
-| 1 | `layer` | `app/client/ui_scut.h:76` | what 0x57DD20 passes |
-| 1 | `Unknown_54` | `app/client/ui_scut.h:78` | untagged neutral name |
-| 1 | `Unknown_60` | `app/client/ui_scut.h:79` | untagged neutral name |
-| 1 | `key` | `app/client/ui_scut.h:80` | the base's |
-| 1 | `manager` | `app/client/ui_scut.h:81` | neutral: parameter of Add_Keys |
-| 1 | `manager` | `app/client/ui_scut.h:82` | neutral: parameter of Remove_Control_Keys |
-| 1 | `gadget` | `app/client/ui_scut.h:84` | 0x611BD0's |
-| 1 | `Unknown_610B00` | `app/client/ui_scut.h:84` | untagged neutral name |
+| 1 | `view` | `app/client/ui_scut.h:77` | what 0x57DD20 passes |
+| 1 | `layer` | `app/client/ui_scut.h:77` | what 0x57DD20 passes |
+| 1 | `Unknown_54` | `app/client/ui_scut.h:79` | untagged neutral name |
+| 1 | `Unknown_60` | `app/client/ui_scut.h:80` | untagged neutral name |
+| 1 | `key` | `app/client/ui_scut.h:81` | the base's |
+| 1 | `manager` | `app/client/ui_scut.h:82` | neutral: parameter of Add_Keys |
+| 1 | `manager` | `app/client/ui_scut.h:83` | neutral: parameter of Remove_Control_Keys |
 | 1 | `gadget` | `app/client/ui_scut.h:85` | 0x611BD0's |
-| 1 | `Unknown_610C70` | `app/client/ui_scut.h:85` | untagged neutral name |
+| 1 | `Unknown_610B00` | `app/client/ui_scut.h:85` | untagged neutral name |
 | 1 | `gadget` | `app/client/ui_scut.h:86` | 0x611BD0's |
-| 1 | `group` | `app/client/ui_scut.h:86` | 0x611BD0's |
-| 1 | `bttn_idx` | `app/client/ui_scut.h:86` | 0x611BD0's |
-| 1 | `Unknown_610D00` | `app/client/ui_scut.h:86` | untagged neutral name |
-| 1 | `gadget` | `app/client/ui_scut.h:87` | 0x611E20's |
-| 1 | `Unknown_610D70` | `app/client/ui_scut.h:87` | untagged neutral name |
-| 1 | `Unknown_610F30` | `app/client/ui_scut.h:89` | untagged neutral name |
-| 1 | `UnknownB4` | `app/client/ui_scut.h:92` | untagged neutral name |
+| 1 | `Unknown_610C70` | `app/client/ui_scut.h:86` | untagged neutral name |
+| 1 | `gadget` | `app/client/ui_scut.h:87` | 0x611BD0's |
+| 1 | `group` | `app/client/ui_scut.h:87` | 0x611BD0's |
+| 1 | `bttn_idx` | `app/client/ui_scut.h:87` | 0x611BD0's |
+| 1 | `Unknown_610D00` | `app/client/ui_scut.h:87` | untagged neutral name |
+| 1 | `gadget` | `app/client/ui_scut.h:88` | 0x611E20's |
+| 1 | `Unknown_610D70` | `app/client/ui_scut.h:88` | untagged neutral name |
+| 1 | `Unknown_610F30` | `app/client/ui_scut.h:90` | untagged neutral name |
+| 1 | `UnknownB4` | `app/client/ui_scut.h:93` | untagged neutral name |
 | 1 | `Unknown_8B44E0` | `app/client/ui_scut_gadgets.cpp:67` | untagged neutral name |
 | 1 | `Unknown_14` | `app/client/ui_scut_gadgets.cpp:146` | untagged neutral name |
 | 1 | `Unknown_610D00` | `app/client/ui_scut_gadgets.cpp:148` | untagged neutral name |
@@ -19200,6 +19201,9 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `Start` | `app/client/camctrl_entersector.h:16` | d24: override of the NAME 5 virtual |
 | 2 | `Stop` | `app/client/camctrl_entersector.h:18` | d24: override of the NAME 5 virtual |
 | 2 | `camctrl_land.h` | `app/client/camctrl_land.h:3` | d24: header name from camctrl_land.cpp (D24) |
+| 2 | `value` | `app/client/camctrl_land.h:22` | builder: parameter of Set_Unknown38 |
+| 2 | `Set_Axis` | `app/client/camctrl_land.h:24` | builder: what it sets, after the member |
+| 2 | `axis` | `app/client/camctrl_land.h:24` | builder: parameter of Set_Axis |
 | 2 | `camctrl_pland.h` | `app/client/camctrl_pland.h:3` | d24: header name from camctrl_pland.cpp (D24) |
 | 2 | `camctrl_rescue.h` | `app/client/camctrl_rescue.h:3` | d24: header name from camctrl_rescue.cpp (D24) |
 | 2 | `Start` | `app/client/camctrl_rescue.h:16` | d24: override of the NAME 5 virtual |
@@ -21997,14 +22001,15 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `Mesh` | `app/client/ui_scut.h:58` | what it holds |
 | 2 | `Bar` | `app/client/ui_scut.h:63` | builder: the FAIL_IFs' 'bar' |
 | 2 | `Bank` | `app/client/ui_scut.h:64` | its 'bank_%d' model |
-| 2 | `Process_Input` | `app/client/ui_scut.h:80` | d24: override of the NAME 5 virtual |
-| 2 | `bar` | `app/client/ui_scut.h:85` | builder: the FAIL_IF's |
+| 2 | `Get_Key_List` | `app/client/ui_scut.h:76` | builder: what it returns, after the member |
+| 2 | `Process_Input` | `app/client/ui_scut.h:81` | d24: override of the NAME 5 virtual |
 | 2 | `bar` | `app/client/ui_scut.h:86` | builder: the FAIL_IF's |
-| 2 | `gadget` | `app/client/ui_scut.h:88` | builder: parameter of Find_Shortcut |
-| 2 | `bar` | `app/client/ui_scut.h:88` | builder: parameter of Find_Shortcut |
-| 2 | `group` | `app/client/ui_scut.h:88` | builder: parameter of Find_Shortcut |
-| 2 | `bttn_idx` | `app/client/ui_scut.h:88` | builder: parameter of Find_Shortcut |
-| 2 | `Bars` | `app/client/ui_scut.h:91` | what it holds |
+| 2 | `bar` | `app/client/ui_scut.h:87` | builder: the FAIL_IF's |
+| 2 | `gadget` | `app/client/ui_scut.h:89` | builder: parameter of Find_Shortcut |
+| 2 | `bar` | `app/client/ui_scut.h:89` | builder: parameter of Find_Shortcut |
+| 2 | `group` | `app/client/ui_scut.h:89` | builder: parameter of Find_Shortcut |
+| 2 | `bttn_idx` | `app/client/ui_scut.h:89` | builder: parameter of Find_Shortcut |
+| 2 | `Bars` | `app/client/ui_scut.h:92` | what it holds |
 | 2 | `ShortcutDataStruct` | `app/client/ui_scut_gadgets.h:20` | what it holds |
 | 2 | `key` | `app/client/ui_scut_gadgets.h:22` | the entries' |
 | 2 | `bar` | `app/client/ui_scut_gadgets.h:22` | the entries' |
@@ -24661,6 +24666,11 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `ExpireCountdown_` | `app/wwudp/cordcon.h:511` | +0x9C pumpInternal drops expired unreliable records every 8 calls |
 | 2 | `LastReceive_` | `app/wwudp/cordcon.h:513` | +0xA4 time_t (pump: the idle close after 90 s) |
 | 2 | `GoneAway_` | `app/wwudp/cordcon.h:515` | +0xAC set by Go_Away: pump sends nothing |
+| 2 | `data_count` | `app/wwudp/cordmgr.cpp:262` | builder |
+| 2 | `i` | `app/wwudp/cordmgr.cpp:262` | builder |
+| 2 | `type` | `app/wwudp/cordmgr.cpp:297` | builder: the datagram's first byte |
+| 2 | `local` | `app/wwudp/cordmgr.cpp:322` | builder: the socket's own address |
+| 2 | `answered` | `app/wwudp/cordmgr.cpp:624` | builder: the type the go-away answers |
 | 2 | `Cord_Put_Short` | `app/wwudp/cordmgr.cpp:1582` | what it does |
 | 2 | `Cord_Put_Long` | `app/wwudp/cordmgr.cpp:1583` | what it does |
 | 2 | `cordmgr.h` | `app/wwudp/cordmgr.h:27` | d24: header name assumed from the client's cordmgr.cpp |
@@ -24919,8 +24929,8 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 3 | `Offset_Scale` | `app/client/camctrl_entersector.cpp:14` | agree qwen+sonnet; was Unknown_BE8688: neutral (D10): the offset's scale (initialiser 0x7934F0) |
 | 3 | `Angle_Spread` | `app/client/camctrl_entersector.cpp:15` | agree qwen+sonnet; was Unknown_B04CBC: neutral (D10): the angle's spread (54 degrees) |
 | 3 | `EnterSectorCameraControllerClass` | `app/client/camctrl_entersector.h:11` | agree qwen+sonnet; was CameraController04Class: neutral (D10) |
-| 3 | `Axis` | `app/client/camctrl_land.h:22` | agree qwen+sonnet; was Unknown3C |
-| 3 | `StartTime` | `app/client/camctrl_land.h:23` | agree qwen+sonnet; was Unknown40 |
+| 3 | `Axis` | `app/client/camctrl_land.h:23` | agree qwen+sonnet; was Unknown3C |
+| 3 | `StartTime` | `app/client/camctrl_land.h:25` | agree qwen+sonnet; was Unknown40 |
 | 3 | `configured_up` | `app/client/camctrl_pland.cpp:135` | agree qwen+sonnet: 794CB9..D00 stores; 7950EE/FC copy into constructor start_up |
 | 3 | `end_pos` | `app/client/camctrl_pland.cpp:136` | agree qwen+sonnet: 794D5A..94 saved endpoint translation |
 | 3 | `rotated` | `app/client/camctrl_pland.cpp:148` | agree qwen+sonnet: 794E3A..E92 rotation-return object copied to raw tangent |
@@ -28467,8 +28477,8 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 3 | `ActiveShortcut` | `app/client/ui_scut.h:66` | agree qwen+sonnet: the assert's |
 | 3 | `Group` | `app/client/ui_scut.h:67` | agree qwen+sonnet: what it holds |
 | 3 | `SecondId` | `app/client/ui_scut.h:69` | agree qwen+sonnet: neutral |
-| 3 | `Add_Keys` | `app/client/ui_scut.h:81` | agree qwen+sonnet; was Unknown_70: the base's |
-| 3 | `Find_Shortcut` | `app/client/ui_scut.h:88` | agree qwen+sonnet; was Unknown_610E10: the FAIL_IFs' |
+| 3 | `Add_Keys` | `app/client/ui_scut.h:82` | agree qwen+sonnet; was Unknown_70: the base's |
+| 3 | `Find_Shortcut` | `app/client/ui_scut.h:89` | agree qwen+sonnet; was Unknown_610E10: the FAIL_IFs' |
 | 3 | `Shortcut_Ini_File` | `app/client/ui_scut_gadgets.cpp:21` | agree qwen+sonnet; was ShortcutIni: what it holds |
 | 3 | `Group` | `app/client/ui_scut_gadgets.h:26` | agree qwen+sonnet: the FAIL_IF's |
 | 3 | `Button` | `app/client/ui_scut_gadgets.h:27` | agree qwen+sonnet: the FAIL_IF's |
