@@ -368,7 +368,7 @@ PRs and the verify service:
 - **Verify waits and lease refusals (2026-11-16):** verify / report give up after 600 s on the lock, and `verify.py --pool K`
   exits at once on a host-memory lease refusal ("4 GB must stay free"): briefs say `--lock-wait 6000` and a bounded
   lease-retry loop. A verify waiting for the lock rmtrees its verify-<lib> scratch when it starts: builders copy objects
-  aside before offline analyses beside a queued verify.
+  aside before offline analyses beside a queued verify. `verify.py --pool K` also waits for K free VMs at the pool cap (K = 3 waited about 25 minutes with the pool leased).
 - **`TaskStop` on a background `sh` retry loop does not kill the loop** (a second verify ran): track PIDs and kill them.
 - **A bring-over that fast-forwards skips the automatic pad retune.
 - **Parallel builders on one tool file invent the same switch under one name** (three USE_CALL_TIES): give parallel tool
