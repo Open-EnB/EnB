@@ -359,16 +359,17 @@ class Sets:
 # ------------------------------------------------------------------------------------ accounting
 
 def own_address(func, row):
-    """The address a NOT EXACT entry names for itself: its function's `Unknown_XXXXXX` name, or the address
-    right after the row's `NOT EXACT` (an address further on is a callee or a neighbour); None when neither."""
-    m = NE_NAME_ADDR.search(func)
-    if not m:
-        cells = row.split('|')
-        m = NE_OWN_ADDR.search(cells[4] if len(cells) > 4 else '')
+    """The address a NOT EXACT entry names for itself: the address right after the row's `NOT EXACT` (an address
+    further on is a callee or a neighbour), else its function's `Unknown_XXXXXX` name; None when neither. The row's
+    own address comes first: notexact.py's function column is the next signature, a guess for a note inside a
+    file's notes block (it can be an exact `Unknown_` neighbour)."""
+    cells = row.split('|')
+    m = NE_OWN_ADDR.search(cells[4] if len(cells) > 4 else '') or NE_NAME_ADDR.search(func)
     return int(m.group(1), 16) if m else None
 
 
-SRC_ADDR = (re.compile(r'^\s*//\s*@0x([0-9A-Fa-f]{6})\b'), re.compile(r'^\s*//\s*0x([0-9A-Fa-f]{6})\b'))
+# `// @0xADDR` / `// 0xADDR`, six hex digits or eight with the image's leading 00 (`// @0x006974F0`)
+SRC_ADDR = (re.compile(r'^\s*//\s*@0x(?:00)?([0-9A-Fa-f]{6})\b'), re.compile(r'^\s*//\s*0x(?:00)?([0-9A-Fa-f]{6})\b'))
 
 
 def source_address(lines, line):
@@ -398,12 +399,20 @@ def locate_notexact(tab, sets):
     by_file = {}
     texts = {}
     for path, line, func, row in sets.notexact:
-        own = own_address(func, row)
-        if own is None and func != '(whole file)':
+        # the row's own address, then the marker block's address comment, then the function's Unknown_ name:
+        # the first that is an app function not proven exact (an exact one is a callee or a guessed neighbour)
+        cells = row.split('|')
+        m = NE_OWN_ADDR.search(cells[4] if len(cells) > 4 else '')
+        cand = [int(m.group(1), 16)] if m else []
+        if func != '(whole file)':
             if path not in texts:
                 texts[path] = (sets.src.read(path) or b'').decode('utf-8', 'replace').split('\n')
-            own = source_address(texts[path], line)
-        if own is not None and own in tab.app_funcs and own not in sets.proven:
+            cand.append(source_address(texts[path], line))
+        m = NE_NAME_ADDR.search(func)
+        if m:
+            cand.append(int(m.group(1), 16))
+        own = next((a for a in cand if a is not None and a in tab.app_funcs and a not in sets.proven), None)
+        if own is not None:
             found.add(own)
             continue
         by_file.setdefault(path, []).append((line, func))
