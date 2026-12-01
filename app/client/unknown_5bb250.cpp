@@ -31,7 +31,7 @@ void Unknown5BB320Class::Unknown_7C(UIViewClass *view, bool arg)
 {
 	if (view) {
 		Layer.Set_Scene((SceneClass *)view->Unknown_50());
-		Layer.Set_Camera((CameraClass *)view->Unknown_54());
+		Layer.Set_Camera(view->Unknown_54());
 	} else {
 		Layer.Set_Scene(NULL);
 		Layer.Set_Camera(NULL);

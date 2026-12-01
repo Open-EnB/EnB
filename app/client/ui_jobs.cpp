@@ -217,7 +217,7 @@ bool UIJobsClass::Process_Input(int key)
 		switch (key) {
 			case 2:
 				SoundLibrary::Play_2D_Sound("INTERFACE_MenuSlide01C.wav", 2);
-				((StarbaseViewClass *)View->Unknown_30())->Unknown_69F440();
+				(View->Unknown_30())->Unknown_69F440();
 				return(true);
 			case 3:
 				Unknown_5A3440(0);

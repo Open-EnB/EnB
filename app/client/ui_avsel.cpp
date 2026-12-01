@@ -311,8 +311,8 @@ AvatarSelectionInterface::AvatarSelectionInterface(UIViewClass *view, LayerClass
 		AvatarGadgets[i] = NULL;
 		SlotUsed[i] = false;
 	}
-	CharacterView = (CharacterViewClass *)View->Unknown_28();
-	LoginTask = (LoginTaskClass *)CharacterView->Unknown14->Unknown_08();
+	CharacterView = View->Unknown_28();
+	LoginTask = CharacterView->Unknown14->Unknown_08();
 	CharacterView->Unknown_67A250();
 	CharacterView->Unknown_67ACE0(0);
 	CharacterView->Unknown_67AB20(0, "FE12A");

@@ -234,7 +234,7 @@ void ToolTipClass::Set_Current_Gadget(GadgetClass *gadget)
 	CurGadget = gadget;
 	if (gadget) {
 		gadget->Unknown_20(1);
-		LoginUnknown18Class *mouse = (LoginUnknown18Class *)View->Unknown_44();
+		LoginUnknown18Class *mouse = View->Unknown_44();
 		if (mouse) {
 			Vector2 pos(mouse->Unknown14, mouse->Y);
 			if (Unknown18 != pos) {
@@ -356,7 +356,7 @@ fits:
 
 void ToolTipClass::Unknown_6ABE90()
 {
-	LoginUnknown18Class *mouse = (LoginUnknown18Class *)View->Unknown_44();
+	LoginUnknown18Class *mouse = View->Unknown_44();
 	if (mouse) {
 		Vector2 coords;
 		View->Unknown_65B650(Vector2(mouse->Unknown14, mouse->Y), &coords);

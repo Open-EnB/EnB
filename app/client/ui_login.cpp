@@ -316,8 +316,8 @@ LoginInterface::LoginInterface(UIViewClass *view, LayerClass *layer) :
 		AccountButtons[j] = NULL;
 	}
 	SettingsStoreClass *settings = Unknown_7CA2D0(); settings->Settings.clear();	// NAME 3 agree qwen+sonnet; was store: neutral (D10)
-	CharacterView = (LoginViewClass *)View->Unknown_28();
-	Task = (LoginTaskClass *)Get_Character_View()->Unknown14->Unknown_08();
+	CharacterView = View->Unknown_28();
+	Task = Get_Character_View()->Unknown14->Unknown_08();
 	Get_Task()->Close_Global_Connection();
 	Get_Task()->Unknown_64();
 	InterfaceSortScopeClass scope(this);

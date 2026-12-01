@@ -388,7 +388,7 @@ StarbaseAvatarCreationInterface::StarbaseAvatarCreationInterface(UIViewClass *vi
 	Unknown5BB320Class(new UIMeshClass("buy_avatar00", -1), view, layer),
 	Unknown0AC(&layer),
 	Unknown0B0(3),
-	StarbaseView((StarbaseViewClass *)view->Unknown_30()),
+	StarbaseView(view->Unknown_30()),
 	ShipPip(NULL),
 	Unknown2FC(NULL),
 	Unknown300(0.5f, 0.5f),

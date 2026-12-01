@@ -262,7 +262,7 @@ void MovieClientClass::Render()
 		}
 		RenderObjClass *camera = ListenerCamera;
 		if (camera == NULL) {
-			camera = (RenderObjClass *)View->Unknown_54();
+			camera = View->Unknown_54();
 		}
 		if (camera != NULL) {
 			Matrix3D tm = camera->Get_Transform();

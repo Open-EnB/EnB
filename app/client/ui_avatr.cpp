@@ -514,8 +514,8 @@ AvatarCreationInterface::AvatarCreationInterface(UIViewClass *view, LayerClass *
 		Unknown184[i] = Vector2(0.5f, 0.5f);
 
 	}
-	Unknown08C = (CharacterViewClass *)View->Unknown_28();
-	Unknown090 = (LoginTaskClass *)Unknown08C->Unknown14->Unknown_08();
+	Unknown08C = View->Unknown_28();
+	Unknown090 = Unknown08C->Unknown14->Unknown_08();
 	InterfaceSortScopeClass sort(this);
 	Unknown08C->Unknown_67A250();
 	Unknown08C->Unknown_67ACE0(0);

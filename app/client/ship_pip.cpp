@@ -685,7 +685,7 @@ float ShipPIPClass::Unknown_80E7A0()
 LoginUnknown18Class *ShipPIPClass::Unknown_80E7D0()
 {
 	if (PIPView->Unknown14->Unknown_08()) {
-		return(((LoginTaskClass *)PIPView->Unknown14->Unknown_08())->Mouse);
+		return((PIPView->Unknown14->Unknown_08())->Mouse);
 	}
 	if (PIPView->Unknown_30()) {
 		return(*(LoginUnknown18Class **)(*(char **)((char *)PIPView->Unknown_30() + 0x4C) + 0x1274));	// the view's +0x4C (its client) +0x1274

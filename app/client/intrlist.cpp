@@ -171,8 +171,8 @@ void InterfaceUnknown64Class::Unknown_687360(UIViewClass *view)
 {
 	LayerClass layer;
 	if (view != NULL) {
-		layer.Set_Scene((SceneClass *)view->Unknown_50());
-		layer.Set_Camera((CameraClass *)view->Unknown_54());
+		layer.Set_Scene(view->Unknown_50());
+		layer.Set_Camera(view->Unknown_54());
 	}
 	for (InterfaceUnknown64NodeStruct *node = (InterfaceUnknown64NodeStruct *)List.Head(); node != NULL; node = node->Next) {
 		node->Data->Set_View(view, &layer);

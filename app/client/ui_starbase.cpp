@@ -170,7 +170,7 @@ StarbaseInterface::StarbaseInterface(UIViewClass *view, LayerClass *layer, int i
 	for (i = 0; i < 14; i++) {
 		Unknown13C[i] = 0;
 	}
-	UnknownB0 = (StarbaseViewClass *)View->Unknown_30();
+	UnknownB0 = View->Unknown_30();
 	KeyList.Add(KernelEventClass(2, 0), (void *)0x2B);
 	KeyList.Add(KernelEventClass(2, 0x1000), (void *)0x2C);
 	RoomInfo = Get_Info()->Find_Room(Unknown_B8A870[Room]);
@@ -3322,7 +3322,7 @@ void StarbaseInterface::Unknown_63FCB0()
 					UnknownB0->Unknown_69F460(room);
 					Unknown_641B00();
 					Unknown21C = true;
-					((StarbaseViewClass *)View->Unknown_30())->Unknown1E0 = Vector3(diff.X * 0.9f, diff.Y * 0.9f, 0);
+					(View->Unknown_30())->Unknown1E0 = Vector3(diff.X * 0.9f, diff.Y * 0.9f, 0);
 				}
 			}
 		}

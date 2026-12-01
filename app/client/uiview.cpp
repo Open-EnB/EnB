@@ -230,7 +230,7 @@ void UIViewClass::Shutdown()
 // 0x65B570: the view plane from the 2-D camera (slot +0x54), scaled by the camera's z
 bool UIViewClass::Unknown_65B570()
 {
-	CameraClass *camera = (CameraClass *)Unknown_54();
+	CameraClass *camera = Unknown_54();
 	FAIL_IF(!camera) {
 		ViewPlaneMin.Set(-1.0f, -1.0f);
 		ViewPlaneMax.Set(1.0f, 1.0f);

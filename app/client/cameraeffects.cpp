@@ -131,7 +131,7 @@ void CameraEffectsClass::Unknown_34()
 				node = node->Next();
 			}
 		} while (node);
-		CameraClass *camera = (CameraClass *)View->Unknown_54();
+		CameraClass *camera = View->Unknown_54();
 		if (Unknown24) {
 			Unknown_Wrap(Unknown18.X);
 			Unknown_Wrap(Unknown18.Y);

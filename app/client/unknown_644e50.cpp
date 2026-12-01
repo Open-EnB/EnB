@@ -290,7 +290,7 @@ void UIStarbaseUnknown1F8Class::Activate()
 		x = x * 640.0f - 320.0f;
 		y = 240.0f - y * 480.0f;
 		Window->Set_Center(Vector2(x, y));
-		Window->Add_To_Scene((SceneClass *)View->Unknown_50());
+		Window->Add_To_Scene(View->Unknown_50());
 		InterfaceClass::Activate();
 		SoundLibrary::Play_2D_Sound("fontclick.wav", 2);
 	}

@@ -122,7 +122,7 @@ typedef SignalBaseClass::MemberCallback<GadgetClass, StarbaseShipCustomizeInterf
 // @0x6181B0
 StarbaseShipCustomizeInterface::StarbaseShipCustomizeInterface(UIViewClass *view, LayerClass &layer) :	// a reference: retail's ...@PAVUIViewClass@@AAVLayerClass@@@Z (thunk order, IM3 / N1)
 	Unknown5BB320Class(new UIMeshClass("BUY_SHIP01", 1), view, layer),
-	SBaseView((StarbaseViewClass *)view->Unknown_30()),
+	SBaseView(view->Unknown_30()),
 	Unknown234(false),
 	Unknown235(false),
 	Unknown236(false),
