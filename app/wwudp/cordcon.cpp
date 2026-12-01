@@ -544,7 +544,7 @@ bool CordCon::write(int channel, unsigned int len, const void *data, int priorit
 	}
 	CordMessage m;
 	int n = (len + CORD_FRAGMENT_SIZE - 1) / CORD_FRAGMENT_SIZE;
-	const char *p = (const char *)data;
+	// the source cursor is data + i * CORD_FRAGMENT_SIZE, strength-reduced: the client sets it in the loop's preheader (0x850DC7, after the zero-trip jle) and keeps it in a slot of its own, data's untouched
 	for (int i = 0; i < n; i++) {
 		m.Seq = c->NextSeq++;
 		unsigned int part = len;
@@ -566,11 +566,11 @@ bool CordCon::write(int channel, unsigned int len, const void *data, int priorit
 		m.SendTime.setDay(0);
 		m.SendTime.setMsec(0);
 		m.SendCount = 0;
-		memcpy(m.Data, p, part);
+		memcpy(m.Data, (const char *)data + i * CORD_FRAGMENT_SIZE, part);
 		c->Queue.push_back(m);
 		c->MessageCount++;
 		c->LastWrite = (unsigned int)time(0);
-		p += CORD_FRAGMENT_SIZE;
+
 		QueuedMessageCount++;
 	}
 	return true;
