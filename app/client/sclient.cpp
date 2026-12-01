@@ -4264,8 +4264,8 @@ void SpaceClientClass::Unknown_74C3B0(int game_id, AvatarDescriptionClass &desc)
 {
 	if (Unknown1394.find(game_id) != Unknown1394.end()) return;
 	AvatarClass *object = new AvatarClass(&desc, false, false, NULL);
-	Unknown1394[game_id] = object; Unknown1394.size(); Unknown1394.size();	// (dead, D130)
-	if (AvatarID == (unsigned)game_id) Bridge->Set_Avatar(&object->Desc);
+	Unknown1394[game_id] = object; Unknown1394.size();	// (dead, D130)
+	if (Get_Avatar_ID() == (unsigned)game_id) Bridge->Set_Avatar(&object->Desc);
 }
 #pragma auto_inline(on)
 // 0x74C530 (cpacket.cpp: REMOVE 7 passes the GameID; ui_starbase): the id's avatar object removed, released and
