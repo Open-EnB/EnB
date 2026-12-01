@@ -522,7 +522,7 @@ void StarbaseAvatarCreationInterface::Unknown_54()
 	Unknown_54DA50();
 	Unknown_54D8A0();
 	Unknown_5513E0("fa_skin_color.tga");
-	Unknown_5513E0("fa_avatar_color.tga"); Avatar.Peek(); Avatar.Peek(); Avatar.Peek(); Avatar.Peek(); Avatar.Peek(); Avatar.Peek(); Avatar.Peek(); Avatar.Peek();
+	Unknown_5513E0("fa_avatar_color.tga"); Avatar.Peek(); Avatar.Peek(); Avatar.Peek(); Avatar.Peek();
 	Avatar->Unknown_780810(client->Peek_Environment_Map_Manager());
 	Avatar->Unknown232 = true;
 	ShipPip->Unknown_84(Avatar);
@@ -531,7 +531,7 @@ void StarbaseAvatarCreationInterface::Unknown_54()
 		ShipPip->Enable(true);
 	}
 	Initialize();
-	Unknown_7C(View, true);
+	Unknown_7C(Get_View(), true);
 	Unknown_54DFE0(2);
 	void (StarbaseAvatarCreationInterface::*function)(FlashingGadgetEvent *, GadgetClass *) = &StarbaseAvatarCreationInterface::Unknown_551320;
 	SignalMap *notifier = &GadgetClass::Get_Signal_Map();
