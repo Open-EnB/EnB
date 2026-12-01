@@ -1,6 +1,8 @@
 /*
  * libs/sgistl (D87): SGI STL 3.3 (2000), adapted for VC6 as the Earth & Beyond client's
  * hash_map. The changes are marked "VC6 (E&B, D87)"; tools/vc6/sgistl_adapt.py made them.
+ * The types and member functions that reach decorated names carry SGI STL 3.0's identifiers
+ * (ID30: the client's thunk order spells them so, docs/binary.md 5.11; the code stays 3.3's).
  */
 /*
  * Copyright (c) 1996
@@ -66,7 +68,7 @@ class hash_set
   __STL_CLASS_BINARY_FUNCTION_CHECK(_EqualKey, bool, _Value, _Value);
 
 private:
-  typedef hashtable<_Value, _Value, _HashFcn, _Identity<_Value>, 
+  typedef hashtable<_Value, _Value, _HashFcn, identity<_Value>, 
                     _EqualKey, _Alloc> _Ht;
   _Ht _M_ht;
 
@@ -269,7 +271,7 @@ class hash_multiset
   __STL_CLASS_BINARY_FUNCTION_CHECK(_EqualKey, bool, _Value, _Value);
 
 private:
-  typedef hashtable<_Value, _Value, _HashFcn, _Identity<_Value>, 
+  typedef hashtable<_Value, _Value, _HashFcn, identity<_Value>, 
                     _EqualKey, _Alloc> _Ht;
   _Ht _M_ht;
 

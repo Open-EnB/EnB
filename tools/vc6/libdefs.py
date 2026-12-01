@@ -207,7 +207,7 @@ def headers(lib, copy):
 
 
 def dest(lib):
-    return os.path.join(REPO, LIB_TREE.get(lib, lib))
+    return os.path.join(REPO, *LIB_TREE.get(lib, lib).split('\\'))   # LIB_TREE is written Windows-style; macOS too
 
 
 def lf(text):

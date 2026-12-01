@@ -26,13 +26,14 @@ import argparse
 import collections
 import csv
 import os
+import re
 import shutil
 import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import paths  # noqa: E402
 from gapguess import State, HIT_COLS  # noqa: E402
-from mangle import class_of, contains  # noqa: E402
+from mangle import class_of, contains, renamed  # noqa: E402
 
 COLS = ['step'] + HIT_COLS
 
@@ -66,8 +67,7 @@ def class_renames(st):
     hits = list(csv.DictReader(open(paths.HITS), delimiter='\t')) if os.path.exists(paths.HITS) else []
     best, first = {}, {}
     for r in hits:
-        a, b = class_of(r.get('before') or ''), class_of(r['name'])
-        if a and b and a != b:
+        for a, b in renamed(r.get('before') or '', r['name'], r.get('note') or ''):
             first.setdefault((a, b), r['step'])
             if r.get('chance'):
                 c = float(r['chance'])
@@ -77,8 +77,7 @@ def class_renames(st):
         o = st.orig[i]
         if not n or not o:
             continue
-        a, b = class_of(o), class_of(n)
-        if a and b and a != b:
+        for a, b in renamed(o, n, st.how[i]):
             p = pairs[(a, b)]
             p['slots'] += 1
             if i in st.onset:

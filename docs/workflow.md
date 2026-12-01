@@ -152,6 +152,8 @@ UTF-8 docs, never waiting for a clean tree) are in CLAUDE.md and builders.md §2
   paths. Prefix the command with `MSYS_NO_PATHCONV=1` (then pass `C:/` script paths) or use PowerShell.
   Windows Python wants `C:/` paths, not `/c/...`; `bash` started from Python is WSL's (name Git's bash.exe);
   Git Bash's `ps` / `pgrep` do not see Windows processes (use `tasklist`); `cat > /dev/null` waits on stdin. Git Bash also rewrites `tasklist /FI` (MSYS_NO_PATHCONV=1), and a foreground Bash call moves to the background after 180 s (2026-11-26).
+* **`git grep -E` has no `\b`.** It matches nothing silently (a check for remaining uses said "none" where 22 app files used the hash containers' 3.3 identifiers, 2026-11-30): use `git grep -w` or `-P` for word boundaries.
+* **On macOS a Windows-style relative path (`libs\wwonline\wnet`) is one file name.** `os.path.join(REPO, r'a\b')` finds no directory and the caller skips it quietly (libdefs.dest: wlib / wnet were never synced to the VM, 47 app files failed to compile): split such paths on `\\` before joining (toolchain.md §1.4).
 * **Line endings: LF everywhere** (D147, `.gitattributes`). Every checkout and worktree is LF; Git normalises
   what it stores, but until a CRLF working file is fixed, byte compares and edit anchors see the CRs. Python's
   text mode writes CRLF on Windows (`open(p, 'w')`, `Path.write_text`): write with `newline='\n'` (or bytes),

@@ -43,7 +43,7 @@ namespace std {
 
 /* stl_function.h */
 template <class _Tp>
-struct _Identity : public unary_function<_Tp,_Tp> {
+struct identity : public unary_function<_Tp,_Tp> {
 	const _Tp& operator()(const _Tp& __x) const { return __x; }
 };
 

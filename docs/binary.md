@@ -1200,3 +1200,43 @@ conditions on locals. Neither build has an RTTI class name retail lacks.
 
 Left open: the 2002 image's eleven incremental updates as data for LINK's update placement (§5.12 Q1), and the
 2002 / 2004 body differences as dating evidence for EA-derived code (the functions that changed between the two).
+
+### 5.14 The hash containers are SGI STL 3.0; classes named inside arguments (2026-11-30)
+
+Measured on a Mac with the VC6 VM (`tools/re/thunknames/stl30.py`; branch names/2026-11-30).
+
+**Retail's hash_map / hash_set / hashtable are spelled as SGI STL 3.0, not the 3.3 that D87 imported.** Of the
+1,442 `std::` names of ours off the order, 699 were hash-container names; none hit in 3.3's spelling. 3.0's
+identifiers (`select1st`, `__hashtable_node` / `__hashtable_iterator`, `new_node`, `delete_node`, `bkt_num_key`,
+`initialize_buckets`, ...) hash 52 of their slots into the near part (at most 0.1 expected false): exactly the
+hashtable members of the nine instantiations whose value types are retail's (`FontSys *`, `MixFileFactoryClass *`,
+`KVTripleClass *`, `SoundDefinition *`, `float`, `std::string`, `AvatarClass *`, most of `AttributeInfo *` and
+`LookupTableClass`), and every member of an instantiation hits or misses together. The names were compiled, not
+edited (a type changed inside a decorated name renumbers its back-references): every instantiation the state's
+names mention, explicitly instantiated over dummy types against SGI 3.0's headers on the VM, paired with the slots
+by demangled form; the same file against libs/sgistl gives our own names back (the control).
+- SGI 3.0's buckets as written (`vector<node*, Alloc>`, Alloc = `allocator<T>`) do not compile in VC6 (its vector
+  takes its types from the allocator): retail adapted the bucket line. Our `vector::insert` 0x4B7420 is byte
+  exact with `_Bucket_allocator` (`_Charalloc` of the byte count), so the buckets are VC6's vector with an
+  allocator that allocates bytes; its **name is open**. Not `allocator<node*>`, `_Bucket_allocator<node*>`,
+  Renegade's `FastSTLAllocator<node*>` (wwlib/FastAllocator.h, the VC6 branch: the same `_Charalloc` idea), nor
+  any of 168,549 identifiers (EA's Renegade / Generals / Zero Hour code, our tree, 1,280 SGI-style synthetic
+  names) as a template in std or the global namespace, class or struct, or a class / struct nested in the
+  hashtable: the best of each form hits as many bucket-vector names as salted random strings (12-17 of 164-168).
+- The kind matters too: `StringInfo` (8 slots) and `BuffInfoClass` (5) hash only as `class` (ours were structs).
+- The 2002 build was compiled by the same VC6 SP4 (rich header: C++ 12.00.8799 x 1,011): the compiler dates nothing
+  here; SGI's hash containers were Westwood's own addition to VC6's Dinkumware library, kept from about 1997.
+
+libs/sgistl now carries 3.0's identifiers for its types and member functions (`sgistl_adapt.py` ID30; data
+members and code stay 3.3's): the full verify gains and loses nothing; our build's off hash-container names are
+3.0's (the control gives back 609 of the state's 634).
+
+**Classes named inside template arguments and parameters (`tier2_eval.py --contained`).** A class owns, besides its
+methods' slots, every slot whose name spells it as a type (only names our source declares as a class / struct:
+a type letter cannot be told from an access code by context). The saved proposals rescored that way accepted 10
+classes (65 slots: `MoneyClass` -> `MoneyType` 15 of 48, `DeltaClass` -> `DeltaItem` 19 of 48, `ChatFontSys` ->
+`ChatWindowFont` 8 of 9, `UIGroupMemberClass` -> `GroupMemberInfoClass` by `vector<T*>`'s members ...); the
+local round n3c1 on the 143 classes it gives slots, 4 more (19 slots). The salted null uses the same slot sets
+(threshold 1e-4, 0.008 expected false classes per run). export.py and rescore.py see such renames through the
+slot's `how` (`mangle.renamed`). With the second round (n3c2: UIPdaCargoClass -> PDACargoInterface), 15 classes
+and 86 slots; 13 of their 15 class-renames rows keep (UIManuClass, AvatarPipClass weak).

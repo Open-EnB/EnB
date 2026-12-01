@@ -19,7 +19,7 @@ static float closest_output[9] = { 0.0f, 0.0f, 0.0f, 0.0f, 10.0f, 10.0f, 20.0f, 
 static float interpolated_output[9] = { 0.0f, 0.0f, 1.0f, 2.0f, 10.0f, 11.0f, 17.0f, 23.0f, 30.0f };	// 0xB752D0
 // Not the client's source (its sgistl form is unknown: P-L21-1, attempts row 0x71DCE0): the hashtable constructor flat gives the client's out-of-line hash_map() 0x4EE810 (reserve's size() inlined: the B form)
 namespace std {
-template<> inline hashtable<pair<std::string const, RefCountPtr<LookupTableClass> >, std::string, hash<std::string >, _Select1st<pair<std::string const, RefCountPtr<LookupTableClass> > >, equal_to<std::string >, allocator<RefCountPtr<LookupTableClass> > >::hashtable(size_type __n, const hasher &__hf, const key_equal &__eql) : _M_hash(__hf), _M_equals(__eql), _M_get_key(_Select1st<pair<std::string const, RefCountPtr<LookupTableClass> > >()), _M_buckets(), _M_num_elements(0) { const size_type __n_buckets = _M_next_size(__n); _M_buckets.reserve(__n_buckets); _M_buckets.insert(_M_buckets.end(), __n_buckets, (_Node *)0); _M_num_elements = 0; }
+template<> inline hashtable<pair<std::string const, RefCountPtr<LookupTableClass> >, std::string, hash<std::string >, select1st<pair<std::string const, RefCountPtr<LookupTableClass> > >, equal_to<std::string >, allocator<RefCountPtr<LookupTableClass> > >::hashtable(size_type __n, const hasher &__hf, const key_equal &__eql) : _M_hash(__hf), _M_equals(__eql), _M_get_key(select1st<pair<std::string const, RefCountPtr<LookupTableClass> > >()), _M_buckets(), _M_num_elements(0) { const size_type __n_buckets = next_size(__n); _M_buckets.reserve(__n_buckets); _M_buckets.insert(_M_buckets.end(), __n_buckets, (_Node *)0); _M_num_elements = 0; }
 }
 
 
@@ -449,7 +449,7 @@ RefCountPtr<LookupTableClass> LookupTableClass::Create(const std::string &type, 
 **	0x4EDB00-0x4EE7D0 (the sort's comparison 0x4EDE30 sits inside the base constructor's window), then
 **	the instances: RefCountPtr (Create_NEW 0x4EE9F0 / 0x4EEA50 / 0x4EEAE0, the destructors), vector<float>,
 **	vector<LookupSampleStruct> (insert 0x4EF160), std::sort (0x4EFCD0, 0x4EFEE0, 0x4EFF50) and the SGI
-**	table (_M_bkt_num_key 0x4EF450 with the string hash 0x42DB00, find_or_insert 0x4EF8A0, resize
+**	table (bkt_num_key 0x4EF450 with the string hash 0x42DB00, find_or_insert 0x4EF8A0, resize
 **	0x4EFA00). The asserts sit on the client's lines 38, 56-59, 74, 81, 89, 95, 97, 100, 121, 132, 147,
 **	170, 229, 412 and 433 (D25). Init, Shutdown and the static Lookup have no caller in the client.
 **	Forms: each Create through a named RefCountPtr of the derived class (Create_NEW's friend for the

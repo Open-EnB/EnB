@@ -5,6 +5,7 @@
 Every change is an exact (old, new) pair that must occur once; the result is LF (D147).
 """
 import os
+import re
 import sys
 
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 're'))
@@ -84,11 +85,32 @@ EDITS = {
         ('#else /* __STL_MEMBER_TEMPLATES */\n  friend bool __STD_QUALIFIER\n'
          '  operator== __STL_NULL_TMPL_ARGS (const hash_multiset&,const hash_multiset&);\n',
          '#else /* __STL_MEMBER_TEMPLATES */\n  ' + TAG + 'no friend operator== (VC6 has no <> friends) */\n'),
+        ('      pair<typename _Ht::iterator, bool> __p = _M_ht.insert_unique(__obj);\n',
+         '      pair<_Ht::iterator, bool> __p = _M_ht.insert_unique(__obj);  ' + TAG + 'no typename (C2899) */\n'),
+        ('    pair<typename _Ht::iterator, bool> __p = \n',
+         '    pair<_Ht::iterator, bool> __p =  ' + TAG + 'no typename (C2899) */ \n'),
     ],
 }
 
 HEAD = ('/*\n * libs/sgistl (D87): SGI STL 3.3 (2000), adapted for VC6 as the Earth & Beyond client\'s\n'
-        ' * hash_map. The changes are marked "VC6 (E&B, D87)"; tools/vc6/sgistl_adapt.py made them.\n */\n')
+        ' * hash_map. The changes are marked "VC6 (E&B, D87)"; tools/vc6/sgistl_adapt.py made them.\n'
+        ' * The types and member functions that reach decorated names carry SGI STL 3.0\'s identifiers\n'
+        ' * (ID30: the client\'s thunk order spells them so, docs/binary.md 5.11; the code stays 3.3\'s).\n */\n')
+
+# SGI STL 3.0's identifiers (2026-11-30): the thunk order hashes retail's hash-container members in 3.0's spelling
+# (52 slots of the nine instantiations whose value types are retail's, tools/re/thunknames/stl30.py); only names
+# that reach a decorated name (types, member functions) change; data members and the code stay 3.3's.
+ID30 = [('_Hashtable_const_iterator', '__hashtable_const_iterator'), ('_Hashtable_iterator', '__hashtable_iterator'),
+        ('_Hashtable_node', '__hashtable_node'), ('_Select1st', 'select1st'), ('_Identity', 'identity'),
+        ('_M_new_node', 'new_node'), ('_M_delete_node', 'delete_node'), ('_M_bkt_num_key', 'bkt_num_key'),
+        ('_M_bkt_num', 'bkt_num'), ('_M_initialize_buckets', 'initialize_buckets'), ('_M_next_size', 'next_size'),
+        ('_M_copy_from', 'copy_from'), ('_M_erase_bucket', 'erase_bucket')]
+
+
+def id30(text):
+    for old, new in ID30:
+        text = re.sub(r'\b' + old + r'\b', new, text)
+    return text
 
 
 # Every occurrence: the containers' constructors call the table's three-argument constructor (above);
@@ -114,7 +136,7 @@ def main():
             if old not in text:
                 sys.exit('%s: no match for %r' % (name, old[:60]))
             text = text.replace(old, new)
-        text = HEAD + text
+        text = HEAD + id30(text)
         with open(os.path.join(DST, name), 'wb') as f:
             f.write(text.encode('ascii'))
         print(name, 'written')

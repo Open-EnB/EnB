@@ -18,7 +18,7 @@
 #include "..\..\ww3d2\dynamesh.h"
 #include "fontstring.h"	// FontStringStruct (FontSys::Info)
 
-struct StringInfo;
+class StringInfo;  // NAME 5 thunk confirmed: a class (stl30k)
 class FontDatabaseClass;
 class Font32Bit;
 

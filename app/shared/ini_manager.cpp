@@ -5,20 +5,20 @@
 // libs/sgistl's insert_unique_noresize as an explicit specialization (the definitions table's copy, SGI's body unchanged): the template's own instance compiles since P-H7-1
 // but loses 2 pairs (0x4EB8E0, 0x4EBB30) here, an explicit instantiation the same (QT1, 2026-10-30)
 typedef std::hashtable<std::pair<const std::string, DefinitionRefCount<INIClass> *>, std::string, std::hash<std::string>,
-	std::_Select1st<std::pair<const std::string, DefinitionRefCount<INIClass> *> >, std::equal_to<std::string>,
+	std::select1st<std::pair<const std::string, DefinitionRefCount<INIClass> *> >, std::equal_to<std::string>,
 	std::allocator<DefinitionRefCount<INIClass> *> > INIDefinitionTable;
 
 template <>
 std::pair<INIDefinitionTable::iterator, bool> INIDefinitionTable::insert_unique_noresize(const value_type& __obj)
 {
-  const size_type __n = _M_bkt_num(__obj);
+  const size_type __n = bkt_num(__obj);
   _Node* __first = _M_buckets[__n];
 
   for (_Node* __cur = __first; __cur; __cur = __cur->_M_next) 
     if (_M_equals(_M_get_key(__cur->_M_val), _M_get_key(__obj)))
       return pair<iterator, bool>(iterator(__cur, this), false);
 
-  _Node* __tmp = _M_new_node(__obj);
+  _Node* __tmp = new_node(__obj);
   __tmp->_M_next = __first;
   _M_buckets[__n] = __tmp;
   ++_M_num_elements;
