@@ -57,7 +57,7 @@ public:
 		MaxSortLevel(0)
 	{
 	}
-	virtual ~InterfaceRenderClass() {}						// NOT EXACT 0x6DAD40 (D64; scalar deleting 0x6DAD10)
+	virtual ~InterfaceRenderClass() {}						// NOT EXACT 0x6DAD40 (D64; scalar deleting 0x6DAD10)  // NAME 2 builder: the class's destructor
 
 	virtual void Add_To_List(RenderObjClass *robj, unsigned int sort_level);	// 0x6DC8B0 (the levels used)
 

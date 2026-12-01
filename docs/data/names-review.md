@@ -10,7 +10,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 5 | the client names it (a string, RTTI, an assert, `__FILE__`, the thunk order) | 1509 | 658 |
 | 4 | unused | 0 | 0 |
 | 3 | two models agree, and the name follows the conventions | 6352 | 0 |
-| 2 | one namer's description of what it is or does | 6088 | 3243 |
+| 2 | one namer's description of what it is or does | 6095 | 3240 |
 | 1 | does not describe: a placeholder, a filler name (untagged declarations score 1 too: declcensus.py) | 18993 | 5340 |
 
 ## For review (score 3 and below)
@@ -1026,7 +1026,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown_79BE90` | `app/client/cammod_chase.h:26` | untagged neutral name |
 | 1 | `Unknown_79BEF0` | `app/client/cammod_chase.h:28` | untagged neutral name |
 | 1 | `id` | `app/client/cammod_chase.h:29` | neutral: parameter of Set_Target_ID |
-| 1 | `Unknown_79BFC0` | `app/client/cammod_chase.h:30` | untagged neutral name |
+| 1 | `Unknown_79BFC0` | `app/client/cammod_chase.h:30` | neutral: the parameters after its FAIL_IFs; what the function is for is not settled |
 | 1 | `Unknown14` | `app/client/cammod_chase.h:35` | untagged neutral name |
 | 1 | `ObjectID` | `app/client/cammod_chase.h:38` | neutral |
 | 1 | `Unknown24` | `app/client/cammod_chase.h:39` | untagged neutral name |
@@ -19366,9 +19366,9 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `des_pos` | `app/client/cammod_chase.h:21` | builder: parameter of Update_Camera |
 | 2 | `des_quat` | `app/client/cammod_chase.h:21` | builder: parameter of Update_Camera |
 | 2 | `Set_Distance` | `app/client/cammod_chase.h:24` | the manager's |
-| 2 | `des_quat` | `app/client/cammod_chase.h:30` | its FAIL_IFs |
-| 2 | `des_pos` | `app/client/cammod_chase.h:30` | its FAIL_IFs |
-| 2 | `obj` | `app/client/cammod_chase.h:30` | its FAIL_IFs |
+| 2 | `des_quat` | `app/client/cammod_chase.h:30` | builder: parameter of Unknown_79BFC0 |
+| 2 | `des_pos` | `app/client/cammod_chase.h:30` | builder: parameter of Unknown_79BFC0 |
+| 2 | `obj` | `app/client/cammod_chase.h:30` | builder: parameter of Unknown_79BFC0 |
 | 2 | `Tilt` | `app/client/cammod_chase.h:34` | sclient.cpp's |
 | 2 | `Empty` | `app/client/cfaction_database.cpp:42` | what Get_Name and Get_Description return for an unknown faction |
 | 2 | `cfaction_database.h` | `app/client/cfaction_database.h:18` | d24: header name assumed from the client's cfaction_database.cpp |
@@ -20344,6 +20344,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `interface_static_sort_list.h` | `app/client/interface_static_sort_list.h:23` | d24: header name assumed from the client's interface_static_sort_list.cpp |
 | 2 | `InterfaceRenderClass` | `app/client/interface_static_sort_list.h:50` | the asserts' ui_render |
 | 2 | `ui` | `app/client/interface_static_sort_list.h:53` | the asserts' |
+| 2 | `InterfaceRenderClass` | `app/client/interface_static_sort_list.h:60` | builder: the class's destructor |
 | 2 | `PIPScenes` | `app/client/interface_static_sort_list.h:69` | the asserts' 'find == PIPScenes.end()' |
 | 2 | `PIPSceneStruct` | `app/client/interface_static_sort_list.h:76` | the asserts' pip_scene |
 | 2 | `InterfaceVector` | `app/client/interface_static_sort_list.h:134` | the asserts' |
@@ -23881,6 +23882,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `Name` | `app/shared/attrib_dir_collective.h:115` | what it holds |
 | 2 | `MemberCallbackClass` | `app/shared/attrib_dir_collective.h:120` | what it is |
 | 2 | `MemberStruct` | `app/shared/attrib_dir_collective.h:130` | what it holds |
+| 2 | `MemberStruct` | `app/shared/attrib_dir_collective.h:132` | builder: the struct's constructor |
 | 2 | `Values` | `app/shared/attrib_dir_collective.h:133` | what it holds |
 | 2 | `Add_Destination` | `app/shared/attrib_dir_collective.h:143` | what it does |
 | 2 | `Add_Member` | `app/shared/attrib_dir_collective.h:144` | what it does |
@@ -23996,6 +23998,8 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `LookupClass` | `app/shared/auxdata/lookup.h:30` | d24: by convention (D24) from the client's file lookup.cpp |
 | 2 | `Get_Delta` | `app/shared/auxdata/lookup.h:37` | describes what it does |
 | 2 | `Find` | `app/shared/auxdata/lookup.h:40` | describes what it does |
+| 2 | `name` | `app/shared/auxdata/lookup.h:41` | builder: parameter of Is_Set |
+| 2 | `name` | `app/shared/auxdata/lookup.h:42` | builder: parameter of Is_Changed |
 | 2 | `Entries` | `app/shared/auxdata/lookup.h:44` | describes what it does |
 | 2 | `name.h` | `app/shared/auxdata/name.h:18` | d24: header name assumed from the client's name.cpp |
 | 2 | `Is_Parent_Of` | `app/shared/auxdata/name.h:34` | describes what it does (D38) |
@@ -24050,6 +24054,8 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `ChangeBuildVisitorClass` | `app/shared/auxdata/unknown_changes.cpp:21` | describes what it does |
 | 2 | `Link` | `app/shared/auxdata/unknown_changes.cpp:29` | describes what it does |
 | 2 | `Head` | `app/shared/auxdata/unknown_changes.cpp:31` | describes what it does |
+| 2 | `Visit` | `app/shared/auxdata/unknown_changes.cpp:40` | builder: the visitor's slot for a container |
+| 2 | `delta` | `app/shared/auxdata/unknown_changes.cpp:40` | builder: parameter of Visit |
 | 2 | `Entry` | `app/shared/auxdata/unknown_changes.cpp:43` | describes what it does |
 | 2 | `ChangeEntryClass` | `app/shared/auxdata/unknown_changes.h:30` | describes what it does |
 | 2 | `Next` | `app/shared/auxdata/unknown_changes.h:50` | describes what it does |
@@ -24277,6 +24283,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `Get_INI` | `app/shared/ini_manager.h:38` | what it does |
 | 2 | `Split_Name` | `app/shared/ini_manager.h:39` | what it does |
 | 2 | `KVArrayAccessorClass` | `app/shared/kv_acc_array.h:28` | d24: by convention (D24) from kv_acc_array.h |
+| 2 | `Get` | `app/shared/kv_acc_array.h:35` | builder: the array as text |
 | 2 | `Clone` | `app/shared/kv_acc_array.h:37` | builder |
 | 2 | `Text` | `app/shared/kv_acc_array.h:42` | what it holds |
 | 2 | `Make_Array_Accessor` | `app/shared/kv_acc_array.h:46` | builder: what it does |

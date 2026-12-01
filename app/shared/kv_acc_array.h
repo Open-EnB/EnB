@@ -32,7 +32,7 @@ public:
 		Array(array), Capacity(capacity), Separator(separator), Text("")
 	{
 	}
-	virtual const char *Get() const;								// +0x04 NOT EXACT 0x4C32D0 (float; the header's __FILE__ string, notes below)
+	virtual const char *Get() const;								// +0x04 NOT EXACT 0x4C32D0 (float; the header's __FILE__ string, notes below)  // NAME 2 builder: the array as text
 	virtual void Set(const char *value);							// +0x08 0x4C34D0 (float)
 	virtual KVStringAccessorClass *Clone() const { return new KVArrayAccessorClass<T>(Array, Capacity, Separator); }	// +0x0C 0x4C37E0 (float)  // NAME 2 builder
 
