@@ -632,10 +632,10 @@ void ChatPanelInterface::Unknown_7C(UIViewClass *view, bool arg)
 	}
 }
 // 0x5638E0
-bool ChatPanelInterface::Unknown_5638E0(int key)
+bool ChatPanelInterface::Unknown_5638E0(const char *command)
 {
 	if (!ChatInt) return(false);
-	return(ChatInt->Unknown_B8(key));
+	return(ChatInt->Unknown_B8(command));
 }
 // (exact: the second branch's name copy inlines assign with _Grow out of line, as the client)
 // 0x563910

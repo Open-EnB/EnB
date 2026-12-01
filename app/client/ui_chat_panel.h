@@ -49,7 +49,7 @@ public:
 	virtual void Remove_Control_Keys(ControlKeysManager *manager);	// 0x56BD80 (FAIL_IF '!manager' l.2317)	// NAME 5 thunk confirmed [manager 2]; was Set_Control_Keys: override of the NAME 5 virtual
 
 	void Unknown_563760(int type, const std::string &text);	// 0x563760 (SpaceClientClass's 0x74D990): a chat line logged, kept and shown  // NAME 1 [type, text]: what 0x74D990 passes
-	bool Unknown_5638E0(int key);						// 0x5638E0: the chat window's slot +0xB8, false without one  // NAME 1 [key]: neutral
+	bool Unknown_5638E0(const char *command);						// 0x5638E0: the chat window's slot +0xB8, false without one  // NAME 2 builder [command]: SpaceClientClass 0x745FF0 passes its chat text, 0x5711C0 hands it to Handle_Chat_Command
 	void Unknown_563910(unsigned id, bool flag);		// 0x563910 (CLIENT_CHAT_EVENT 165: the sender's game id, 0; the main view: the target, true)  // NAME 1 [id, flag]: what cpacket.cpp passes
 	void Unknown_563C50();								// 0x563C50: the pip's target checked
 	void Show_Avatar_Name(bool on);						// 0x563DC0 (G_ASSERT '!font' l.710)  // NAME 3 agree qwen+sonnet [on 1 neutral]; was Unknown_563DC0: neutral

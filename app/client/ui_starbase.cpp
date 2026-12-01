@@ -502,16 +502,16 @@ void StarbaseInterface::Unknown_7C(UIViewClass *view, bool arg)
 }
 
 // 0x639030
-void StarbaseInterface::Unknown_639030(int arg)
+void StarbaseInterface::Unknown_639030(const char *text)
 {
 	if (UnknownC0.B >= 0) {
 		UIStarbaseUnknownCCClass *entry = Unknown13C[UnknownC0.B];
 		if (entry->Avatar != NULL) {
-			entry->Avatar->Unknown_784A50((const char *)arg, true, false);
+			entry->Avatar->Unknown_784A50(text, true, false);
 			return;
 		}
 		if (entry->AmbientAvatar != NULL) {
-			entry->AmbientAvatar->Unknown_784A50((const char *)arg, true, false);
+			entry->AmbientAvatar->Unknown_784A50(text, true, false);
 		}
 	}
 }

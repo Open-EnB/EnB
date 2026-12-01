@@ -20929,5 +20929,53 @@
   "symbol": "?Unknown_54@ScriptedMovieViewClass@@UAEPAVCameraClass@@XZ",
   "evidence": "retyped by AP4B (run 2026-11-30, audit item #4 follow-up): same address, the parameter / return types the callers and overrides show",
   "replaces": "?Unknown_54@ScriptedMovieViewClass@@UAEHXZ"
+ },
+ {
+  "address": "0x443FA0",
+  "symbol": "?Unknown_08@KernelTaskClass@@UAEPAVLoginTaskClass@@XZ",
+  "evidence": "retyped by AP4B (run 2026-11-30, audit item #4 follow-up): same address, the parameter / return types the callers and overrides show",
+  "replaces": "?Unknown_08@KernelTaskClass@@UAEHXZ"
+ },
+ {
+  "address": "0x443FC0",
+  "symbol": "?Unknown_0C@KernelTaskClass@@UAEPAVClientTaskClass@@XZ",
+  "evidence": "retyped by AP4B (run 2026-11-30, audit item #4 follow-up): same address, the parameter / return types the callers and overrides show",
+  "replaces": "?Unknown_0C@KernelTaskClass@@UAEHXZ"
+ },
+ {
+  "address": "0x444020",
+  "symbol": "?Unknown_18@KernelTaskClass@@UAEPAVScriptedMovieTaskClass@@XZ",
+  "evidence": "retyped by AP4B (run 2026-11-30, audit item #4 follow-up): same address, the parameter / return types the callers and overrides show",
+  "replaces": "?Unknown_18@KernelTaskClass@@UAEHXZ"
+ },
+ {
+  "address": "0x5638E0",
+  "symbol": "?Unknown_5638E0@ChatPanelInterface@@QAE_NPBD@Z",
+  "evidence": "retyped by AP4B (run 2026-11-30, audit item #4 follow-up): same address, the parameter / return types the callers and overrides show",
+  "replaces": "?Unknown_5638E0@ChatPanelInterface@@QAE_NH@Z"
+ },
+ {
+  "address": "0x5711C0",
+  "symbol": "?Unknown_B8@ChatWindowInterface@@UAE_NPBD@Z",
+  "evidence": "retyped by AP4B (run 2026-11-30, audit item #4 follow-up): same address, the parameter / return types the callers and overrides show",
+  "replaces": "?Unknown_B8@ChatWindowInterface@@UAE_NH@Z"
+ },
+ {
+  "address": "0x766150",
+  "symbol": "?Unknown_0C@ClientTaskClass@@UAEPAV1@XZ",
+  "evidence": "retyped by AP4B (run 2026-11-30, audit item #4 follow-up): same address, the parameter / return types the callers and overrides show",
+  "replaces": "?Unknown_0C@ClientTaskClass@@UAEHXZ"
+ },
+ {
+  "address": "0x767560",
+  "symbol": "?Unknown_08@LoginTaskClass@@UAEPAV1@XZ",
+  "evidence": "retyped by AP4B (run 2026-11-30, audit item #4 follow-up): same address, the parameter / return types the callers and overrides show",
+  "replaces": "?Unknown_08@LoginTaskClass@@UAEHXZ"
+ },
+ {
+  "address": "0x76C760",
+  "symbol": "?Unknown_18@ScriptedMovieTaskClass@@UAEPAV1@XZ",
+  "evidence": "retyped by AP4B (run 2026-11-30, audit item #4 follow-up): same address, the parameter / return types the callers and overrides show",
+  "replaces": "?Unknown_18@ScriptedMovieTaskClass@@UAEHXZ"
  }
 ]

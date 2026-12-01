@@ -427,10 +427,10 @@ void ChatWindowInterface::Set_Destination_Text(const char *text)
 }
 
 // 0x5711C0
-bool ChatWindowInterface::Unknown_B8(int key)
+bool ChatWindowInterface::Unknown_B8(const char *command)
 {
 	for (std::vector<ChatWinStruct *>::iterator it = ChatWindows.begin(); it != ChatWindows.end(); it++) {
-		ChatWinStruct *chat_win = *it; chat_win->ChatWindow->Handle_Chat_Command((const char *)key);
+		ChatWinStruct *chat_win = *it; chat_win->ChatWindow->Handle_Chat_Command(command);
 	}
 	return(false);
 }

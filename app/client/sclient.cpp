@@ -1353,7 +1353,7 @@ void SpaceClientClass::Unknown_745AA0(float *turn, float *tilt, int *move_direct
 {
 	ClientObjectClass *avatar = Get_Avatar();
 	if (avatar && avatar->PositionalState->Get_Type() == 4) {
-		PlayerPositionalStateClass *state = (PlayerPositionalStateClass *)avatar->PositionalState; state->Unknown_717430((int)&ZBand, (DeltaContainer *)avatar->AuxData, CurrentTime, turn, tilt, move_direction, fixed_speed);
+		PlayerPositionalStateClass *state = (PlayerPositionalStateClass *)avatar->PositionalState; state->Unknown_717430(&ZBand, (DeltaContainer *)avatar->AuxData, CurrentTime, turn, tilt, move_direction, fixed_speed);
 	}
 }
 
@@ -1362,7 +1362,7 @@ void SpaceClientClass::Unknown_745B20(bool level, bool auto_level)
 {
 	ClientObjectClass *avatar = Get_Avatar();
 	if (avatar && avatar->PositionalState->Get_Type() == 4) {
-		PlayerPositionalStateClass *state = (PlayerPositionalStateClass *)avatar->PositionalState; state->Unknown_7179A0((int)&ZBand, (DeltaContainer *)avatar->AuxData, CurrentTime, level, auto_level);
+		PlayerPositionalStateClass *state = (PlayerPositionalStateClass *)avatar->PositionalState; state->Unknown_7179A0(&ZBand, (DeltaContainer *)avatar->AuxData, CurrentTime, level, auto_level);
 	}
 }
 
@@ -1391,7 +1391,7 @@ void SpaceClientClass::Unknown_745D50(float turn, float tilt)
 {
 	ClientObjectClass *avatar = Get_Avatar();
 	if (avatar && avatar->PositionalState->Get_Type() == 4) {
-		((PlayerPositionalStateClass *)avatar->PositionalState)->Unknown_717430((int)&ZBand, (DeltaContainer *)avatar->AuxData, CurrentTime, &turn, &tilt, NULL, false);
+		((PlayerPositionalStateClass *)avatar->PositionalState)->Unknown_717430(&ZBand, (DeltaContainer *)avatar->AuxData, CurrentTime, &turn, &tilt, NULL, false);
 	}
 }
 
@@ -1400,7 +1400,7 @@ void SpaceClientClass::Unknown_745DD0()
 {
 	ClientObjectClass *avatar = Get_Avatar();
 	if (avatar && avatar->PositionalState->Get_Type() == 4) {
-		((PlayerPositionalStateClass *)avatar->PositionalState)->Unknown_7179A0((int)&ZBand, (DeltaContainer *)avatar->AuxData, CurrentTime, true, true);
+		((PlayerPositionalStateClass *)avatar->PositionalState)->Unknown_7179A0(&ZBand, (DeltaContainer *)avatar->AuxData, CurrentTime, true, true);
 	}
 }
 
@@ -2378,7 +2378,7 @@ static const char *CampCommands[] = { "/camp", NULL };	// NAME 2: the command 0x
 // request type, the person, the channel and the text), or the help lines
 bool SpaceClientClass::Unknown_745FF0(const char *text)
 {
-	if (ChatPanel && ChatPanel->Unknown_5638E0((int)text)) {
+	if (ChatPanel && ChatPanel->Unknown_5638E0(text)) {
 		return(true);
 	}
 	bool ok = false;

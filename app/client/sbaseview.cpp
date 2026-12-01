@@ -300,16 +300,16 @@ void StarbaseViewClass::Process()
 		if (Unknown190->Unknown_64CF90()) {
 			switch (Unknown50) {
 				case 0:
-					if (Unknown174) Unknown174->Unknown_639030((int)Unknown190->Unknown_64CF90());
+					if (Unknown174) Unknown174->Unknown_639030(Unknown190->Unknown_64CF90());
 					break;
 				case 1:
-					if (Unknown178) Unknown178->Unknown_639030((int)Unknown190->Unknown_64CF90());
+					if (Unknown178) Unknown178->Unknown_639030(Unknown190->Unknown_64CF90());
 					break;
 				case 3:
-					if (Unknown17C) Unknown17C->Unknown_639030((int)Unknown190->Unknown_64CF90());
+					if (Unknown17C) Unknown17C->Unknown_639030(Unknown190->Unknown_64CF90());
 					break;
 				case 2:
-					if (Unknown180) Unknown180->Unknown_639030((int)Unknown190->Unknown_64CF90());
+					if (Unknown180) Unknown180->Unknown_639030(Unknown190->Unknown_64CF90());
 					break;
 			}
 			Unknown190->Unknown_64CFF0();

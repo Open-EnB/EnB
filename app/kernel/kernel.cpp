@@ -532,11 +532,11 @@ void KernelClass::Pump_Messages()
 
 // ------------------------------------------------------------------------ KernelTaskClass's defaults
 
-int KernelTaskClass::Unknown_08() { return 0; }		// 0x443FA0
-int KernelTaskClass::Unknown_0C() { return 0; }		// 0x443FC0
+LoginTaskClass *KernelTaskClass::Unknown_08() { return 0; }		// 0x443FA0
+ClientTaskClass *KernelTaskClass::Unknown_0C() { return 0; }		// 0x443FC0
 int KernelTaskClass::Unknown_10() { return 0; }		// 0x443FE0
 int KernelTaskClass::Unknown_14() { return 0; }		// 0x444000
-int KernelTaskClass::Unknown_18() { return 0; }		// 0x444020
+ScriptedMovieTaskClass *KernelTaskClass::Unknown_18() { return 0; }		// 0x444020
 int KernelTaskClass::Unknown_1C() { return 0; }		// 0x444040
 int KernelTaskClass::Unknown_20() { return 0; }		// 0x444060
 int KernelTaskClass::Unknown_24() { return 0; }		// 0x444080

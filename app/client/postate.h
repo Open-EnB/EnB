@@ -191,8 +191,8 @@ public:
 	PlayerPositionalStateClass(SpaceClientClass *client, FormationPositionalUpdatePacketClass *packet);	// 0x7171C0  // NAME 1 [client, packet]: what the handler passes
 	void Unknown_717290(AdvancedPositionalUpdatePacketClass *packet, int time);	// 0x717290  // NAME 1 [packet, time]: what the handler passes
 	void Unknown_717400(FormationPositionalUpdatePacketClass *packet, SpaceClientClass *client);	// 0x717400  // NAME 1 [packet, client]: what the handler passes
-	void Unknown_717430(int unknown, DeltaContainer *aux_data, int time, float *turn, float *tilt, int *move_direction, bool fixed_speed);	// 0x717430 (sclient.cpp's input; '*move_direction == 0' on line 977)  // NAME 2 builder [move_direction]: the client's assert  // NAME 1 [unknown, aux_data, time, turn, tilt, fixed_speed]: what it does with them
-	void Unknown_7179A0(int unknown, DeltaContainer *aux_data, int time, bool level, bool auto_level);	// 0x7179A0 (sclient.cpp's input: 0x745B20 ...)  // NAME 1 [unknown, aux_data, time, level, auto_level]: what it does with them
+	void Unknown_717430(Vector2 *zband, DeltaContainer *aux_data, int time, float *turn, float *tilt, int *move_direction, bool fixed_speed);	// 0x717430 (sclient.cpp's input; '*move_direction == 0' on line 977)  // NAME 2 builder [move_direction]: the client's assert  // NAME 1 [aux_data, time, turn, tilt, fixed_speed]: what it does with them; NAME 1 [zband]: sclient.cpp passes &ZBand (unread)
+	void Unknown_7179A0(Vector2 *zband, DeltaContainer *aux_data, int time, bool level, bool auto_level);	// 0x7179A0 (sclient.cpp's input: 0x745B20 ...)  // NAME 1 [aux_data, time, level, auto_level]: what it does with them; NAME 1 [zband]: sclient.cpp passes &ZBand (unread)
 
 	virtual int Get_Type() { return(4); }		// +0x04 0x7170F0
 	virtual void Unknown_34(int time, AdvancedPositionalUpdatePacketClass *packet, unsigned int duration);	// +0x34 0x717CC0  // NAME 1 [time, packet, duration]: as the base's
