@@ -109,6 +109,7 @@ TEXT_VA, TEXT_SIZE = 0x401000, 0x6E58DD      # fallback; read from docs/binary.m
 THUNK_END = 0x419650
 PAD2 = (0xA420AC, 0xAA1C00)           # incremental-link padding (library-matching.md section 3.7)
 EH = (0xAA1C00, 0xAE2830)             # compiler-generated exception-handling stubs
+EH_END_FILL = 0xAE2830               # .text's last 16,557 bytes after the EH stubs: all int3 (0xCC) to the section's end
 FIRST_COMMIT_DAY = '2026-10-22'
 RULE_CHANGE = '2026-10-25'            # D80
 FILL_TABLE = DATA + '/fill-runs.tsv'   # written by --fill-table from client.exe
@@ -555,7 +556,7 @@ def charge_fill(buf, tab):
         return st
     saved = tab.estimated_sizes
     starts = tab.starts
-    linker = (tab.thunks, tab.padding1, PAD2, EH)
+    linker = (tab.thunks, tab.padding1, PAD2, EH, (EH_END_FILL, tab.text_end))
     for i, a in enumerate(starts):
         e = a + tab.size(a)
         nxt = starts[i + 1] if i + 1 < len(starts) else tab.text_end
@@ -642,7 +643,7 @@ def measure(src, tab, label='', fill=True):
     for a in sets.exact | sets.amb:
         paint(buf, tab, a, a + tab.size(a), CODE['exact'])
     fill_stats = charge_fill(buf, tab) if fill else None
-    for lo, hi in (tab.thunks, tab.padding1, PAD2, EH):
+    for lo, hi in (tab.thunks, tab.padding1, PAD2, EH, (EH_END_FILL, tab.text_end)):
         paint(buf, tab, lo, hi, CODE['linker'])
     counts = {s: buf.count(CODE[s]) for s in STATES}
     # entries that could not be placed are charged a median function, out of the unattributed bytes
