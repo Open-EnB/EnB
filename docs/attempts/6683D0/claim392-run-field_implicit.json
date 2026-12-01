@@ -1,0 +1,36 @@
+{
+  "format": "claim-source-replay-v1",
+  "target": "0x6683D0",
+  "classification": "compiled source hypothesis",
+  "source_provenance": {
+    "run": "field_implicit",
+    "base_revision": "bdc1f1f1c8e34b0162c4dade3834900ce2b93a8a",
+    "inputs": [
+      {
+        "unit": "app/client/gd_buffgadg.cpp",
+        "base_sha256": "5c413a62aef7f8bcf719339be375800d401c293726c55fb93bc4355d17484409",
+        "input_sha256": "1698a28b26d97144c8a88c28d5bda34f5d986ebae88b3c85026fbe93b515617a",
+        "edits": [
+          {
+            "start": 2839,
+            "end": 2885,
+            "text": "\t\tif (a.ExpirationTime.Time != b.ExpirationTime.Time) {\n"
+          }
+        ]
+      },
+      {
+        "unit": "app/client/gd_buffgadg.h",
+        "base_sha256": "e074ac934fb7ffc29bf2dcabadac043cab9a39ca2aa9595255f9d3330e4aed82",
+        "input_sha256": "4224207a4088687e7d305ee95d36f27fc7f0309f2acf290b076de0b74971843f",
+        "edits": [
+          {
+            "start": 1548,
+            "end": 1639,
+            "text": "\tMillisecondsClass ExpirationTime;\t\t\t\t\t\t// +0x20  // NAME 3 agree qwen+sonnet: the aux field's\n"
+          }
+        ]
+      }
+    ],
+    "replay_verified": true
+  }
+}

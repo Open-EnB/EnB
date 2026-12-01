@@ -1,0 +1,15 @@
+No names raised to5. Existing BuffElementStruct and value constructor are
+descriptive2, with value parameters at2. Added copy constructor/assignment
+and element parameters are2. Existing comparator class remains3; its operator,
+first_element (was a), second_element (was b), and entity_order (was result)
+are described at2. Existing field names/score3 tags are unchanged.
+The field representation changes from DurationClass to the existing signed
+millisecond base, MillisecondsClass; the original retail field type is not
+independently known. All-consumer source/code proof is required, not a new
+name certainty claim. Constructor formal remains const DurationClass&.
+Shared-header changes are coordinator reviewed. No placeholders remain in
+the rebuilt special-member/comparator scopes. Unrelated class scopes remain.
+Copy ctor667A60, assignment667300 and comparator667950 thunk tests report
+not testable, no decorated name of ours to vary. No HIT or original spelling
+claim. Census0untagged; names.py0malformed. No census false positives.
+Physical source line counts and all original guards/logs are preserved.
