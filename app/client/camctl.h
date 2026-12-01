@@ -27,8 +27,8 @@ public:
 
 	CamCtlControlClass *Control;						// +0x40 the constructor's  // NAME 3 agree qwen+sonnet: what it holds
 	bool Inside;										// +0x44 the pointer in the band (slot +0x68 on entry, +0x50 / +0x6C on leaving)  // NAME 2: what it holds
-	RectClass OuterRect;									// +0x48 outer / 640 and 480: Left, Top, then (Width + 1), (Height + 1) in Right / Bottom  // NAME 3 agree qwen+sonnet; was Outer: the asserts' outer
-	RectClass InnerRect;									// +0x58 inner, the same way  // NAME 3 agree qwen+sonnet; was Inner: the asserts' inner
+	TRect<float> OuterRect;									// +0x48 outer / 640 and 480: X, Y, then (Width + 1), (Height + 1) (0x65B930 copies a 16-byte temporary: no operator= of its own)  // NAME 3 agree qwen+sonnet; was Outer: the asserts' outer
+	TRect<float> InnerRect;									// +0x58 inner, the same way  // NAME 3 agree qwen+sonnet; was Inner: the asserts' inner
 };
 
 #endif // CAMCTL_H

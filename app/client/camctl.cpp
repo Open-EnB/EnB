@@ -9,7 +9,7 @@
 
 
 // @0x65B930
-// NOT EXACT (0.36, attempts.py 0x65B930): the client stores each scaled value to a stack temporary and copies it at once, and keeps this in edi (ours esi)
+// The rectangles are TRect<float> (each built in a 16-byte temporary and copied whole, 0x65BA41); Inside is cleared after the inner one (its store before the inner copy, 0x65BAAE)
 CamCtlGadgetClass::CamCtlGadgetClass(CamCtlControlClass *control, const Rect &outer, const Rect &inner) :
 	RectangleGadgetClass(outer.X, outer.Y, outer.Width, outer.Height, 0x80),
 	Control(control),
@@ -31,16 +31,16 @@ CamCtlGadgetClass::CamCtlGadgetClass(CamCtlControlClass *control, const Rect &ou
 	G_ASSERT(outer.Y <= inner.Y);
 	G_ASSERT(outer.X + outer.Width >= inner.X + inner.Width);
 	G_ASSERT(outer.Y + outer.Height >= inner.Y + inner.Height);
-	OuterRect = RectClass((float)outer.X * 0.0015625f, (float)outer.Y * 0.0020833334f, (float)(outer.Width + 1) * 0.0015625f, (float)(outer.Height + 1) * 0.0020833334f);
+	OuterRect = TRect<float>((float)outer.X * 0.0015625f, (float)outer.Y * 0.0020833334f, (float)(outer.Width + 1) * 0.0015625f, (float)(outer.Height + 1) * 0.0020833334f);
+	InnerRect = TRect<float>((float)inner.X * 0.0015625f, (float)inner.Y * 0.0020833334f, (float)(inner.Width + 1) * 0.0015625f, (float)(inner.Height + 1) * 0.0020833334f);
 	Inside = false;
-	InnerRect = RectClass((float)inner.X * 0.0015625f, (float)inner.Y * 0.0020833334f, (float)(inner.Width + 1) * 0.0015625f, (float)(inner.Height + 1) * 0.0020833334f);
 }
 
 // @0x65BC20
 bool CamCtlGadgetClass::Unknown_34(KernelEventClass *event, float x, float y, unsigned int mask)
 {
-	if ((x < InnerRect.Left || x >= InnerRect.Left + InnerRect.Right || y < InnerRect.Top || y >= InnerRect.Top + InnerRect.Bottom) &&
-		(x >= OuterRect.Left && x < OuterRect.Left + OuterRect.Right && y >= OuterRect.Top && y < OuterRect.Top + OuterRect.Bottom)) {
+	if ((x < InnerRect.X || x >= InnerRect.X + InnerRect.Width || y < InnerRect.Y || y >= InnerRect.Y + InnerRect.Height) &&
+		(x >= OuterRect.X && x < OuterRect.X + OuterRect.Width && y >= OuterRect.Y && y < OuterRect.Y + OuterRect.Height)) {
 		if (Unknown_BE5F28 == this || Unknown_BE5F28 == NULL) {
 			if (!Inside) {
 				Unknown_68();
@@ -48,14 +48,14 @@ bool CamCtlGadgetClass::Unknown_34(KernelEventClass *event, float x, float y, un
 			}
 			float dx = 0.0f;
 			float dy = 0.0f;
-			if (x < InnerRect.Left) {
+			if (x < InnerRect.X) {
 				dx = -1.0f;
-			} else if (x > InnerRect.Left + InnerRect.Right) {
+			} else if (x > InnerRect.X + InnerRect.Width) {
 				dx = 1.0f;
 			}
-			if (y < InnerRect.Top) {
+			if (y < InnerRect.Y) {
 				dy = 1.0f;
-			} else if (y > InnerRect.Top + InnerRect.Bottom) {
+			} else if (y > InnerRect.Y + InnerRect.Height) {
 				dy = -1.0f;
 			}
 			unsigned int keys = 0;
@@ -90,9 +90,9 @@ bool CamCtlGadgetClass::Unknown_34(KernelEventClass *event, float x, float y, un
 **   declares no destructor (a declared empty one stores the table first: 11 bytes).
 ** - Nothing in the client constructs it (no caller of 0x65B930 or of its thunk): a gadget left in.
 ** - The rectangles: OuterRect / Inner hold X and Y over 640 / 480 and (Width + 1), (Height + 1) the same way, in a
-**   RectClass's Left, Top, Right, Bottom (the band test adds Right to Left: a width, not a right edge).
+**   TRect<float>'s X, Y, Width, Height (the band test adds the width to X).
 ** - Unknown_34's form: one return(false) at the end for both the band held by another gadget and the pointer outside
 **   when not Inside (the client's shared exit); early returns put an exit after each test.
-** - NOT EXACT: the constructor (order and register: the client fstp's each scaled value to a stack temporary and
-**   copies it at once; this in edi; the asserts, the base call and the zeroed members match).
+** - The constructor: each rectangle is built in a 16-byte temporary and copied whole (TRect<float> has no operator=
+**   of its own; RectClass's wrote the first value in place); Inside is cleared after the inner rectangle.
 */
