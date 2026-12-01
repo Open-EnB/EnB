@@ -1,0 +1,560 @@
+{
+  "object_sha256": "977e991202ce8d8b44d51455fd91f88f910d37706b53c2133a07457b331cf8d5",
+  "source_sha256": "8b422cd451935ba73eb15aea5daeb6ad1352f5ca6bcdabc4cb28eed84fcb0919",
+  "functions": [
+    {
+      "symbol": "??0DeltaPrimaryCategoryClass@@QAE@PBD@Z",
+      "va": "0x6fb1e0",
+      "length": 657,
+      "relocations": [
+        {
+          "offset": "0x3",
+          "symbol": "$L117549",
+          "kind": 6,
+          "addend": "0x0",
+          "linked": "0xac678f",
+          "resolved": "0xac678f"
+        },
+        {
+          "offset": "0x9",
+          "symbol": "__except_list",
+          "kind": 6,
+          "addend": "0x0",
+          "linked": "0x0",
+          "resolved": "0x0"
+        },
+        {
+          "offset": "0x11",
+          "symbol": "__except_list",
+          "kind": 6,
+          "addend": "0x0",
+          "linked": "0x0",
+          "resolved": "0x0"
+        },
+        {
+          "offset": "0x2e",
+          "symbol": "??0DeltaClass@@QAE@PBD@Z",
+          "kind": 20,
+          "addend": "0x0",
+          "linked": "0x416d33",
+          "resolved": "0x4a4d40"
+        },
+        {
+          "offset": "0x5e",
+          "symbol": "??_7DeltaContainer@@6B@",
+          "kind": 6,
+          "addend": "0x0",
+          "linked": "0xaeabe4",
+          "resolved": "0xaeabe4"
+        },
+        {
+          "offset": "0x64",
+          "symbol": "?UnknownGlobal@DeltaContainer@@2HA",
+          "kind": 6,
+          "addend": "0x0",
+          "linked": "0xbe3a74",
+          "resolved": "0xbe3a74"
+        },
+        {
+          "offset": "0x6c",
+          "symbol": "??_C@_00A@?$AA@",
+          "kind": 6,
+          "addend": "0x0",
+          "linked": "0xbda908",
+          "resolved": "0xbda908"
+        },
+        {
+          "offset": "0x77",
+          "symbol": "??_C@_04EFNI@Name?$AA@",
+          "kind": 6,
+          "addend": "0x0",
+          "linked": "0xb73ca8",
+          "resolved": "0xb73ca8"
+        },
+        {
+          "offset": "0x83",
+          "symbol": "??0DeltaString@@QAE@PBD0@Z",
+          "kind": 20,
+          "addend": "0x0",
+          "linked": "0x412035",
+          "resolved": "0x4a78f0"
+        },
+        {
+          "offset": "0x8e",
+          "symbol": "??_C@_0L@BIGK@Categories?$AA@",
+          "kind": 6,
+          "addend": "0x0",
+          "linked": "0xb940b0",
+          "resolved": "0xb940b0"
+        },
+        {
+          "offset": "0xa1",
+          "symbol": "??0DeltaClass@@QAE@PBD@Z",
+          "kind": 20,
+          "addend": "0x0",
+          "linked": "0x416d33",
+          "resolved": "0x4a4d40"
+        },
+        {
+          "offset": "0xcf",
+          "symbol": "??_7DeltaContainer@@6B@",
+          "kind": 6,
+          "addend": "0x0",
+          "linked": "0xaeabe4",
+          "resolved": "0xaeabe4"
+        },
+        {
+          "offset": "0xd5",
+          "symbol": "?UnknownGlobal@DeltaContainer@@2HA",
+          "kind": 6,
+          "addend": "0x0",
+          "linked": "0xbe3a74",
+          "resolved": "0xbe3a74"
+        },
+        {
+          "offset": "0xde",
+          "symbol": "??_7?$DeltaItemArrayClass@VDeltaCategoryClass@@@@6B@",
+          "kind": 6,
+          "addend": "0x0",
+          "linked": "0xb014fc",
+          "resolved": "0xb014fc"
+        },
+        {
+          "offset": "0xe4",
+          "symbol": "?UnknownGlobal@?$DeltaItemArrayClass@VDeltaCategoryClass@@@@2HA",
+          "kind": 6,
+          "addend": "0x0",
+          "linked": "0xc41620",
+          "resolved": "0xc41620"
+        },
+        {
+          "offset": "0x101",
+          "symbol": "??_C@_02MECO@?$CFd?$AA@",
+          "kind": 6,
+          "addend": "0x0",
+          "linked": "0xb71a6c",
+          "resolved": "0xb71a6c"
+        },
+        {
+          "offset": "0x107",
+          "symbol": "_sprintf",
+          "kind": 20,
+          "addend": "0x0",
+          "linked": "0xa266da",
+          "resolved": "0xa266da"
+        },
+        {
+          "offset": "0x111",
+          "symbol": "??2@YAPAXI@Z",
+          "kind": 20,
+          "addend": "0x0",
+          "linked": "0x41066d",
+          "resolved": "0x4e9cb0"
+        },
+        {
+          "offset": "0x136",
+          "symbol": "??0DeltaClass@@QAE@PBD@Z",
+          "kind": 20,
+          "addend": "0x0",
+          "linked": "0x416d33",
+          "resolved": "0x4a4d40"
+        },
+        {
+          "offset": "0x14e",
+          "symbol": "??0?$vector@PAVDeltaClass@@V?$allocator@PAVDeltaClass@@@std@@@std@@QAE@ABV?$allocator@PAVDeltaClass@@@1@@Z",
+          "kind": 20,
+          "addend": "0x0",
+          "linked": "0x40cfb3",
+          "resolved": "0x700b10"
+        },
+        {
+          "offset": "0x160",
+          "symbol": "??_7DeltaContainer@@6B@",
+          "kind": 6,
+          "addend": "0x0",
+          "linked": "0xaeabe4",
+          "resolved": "0xaeabe4"
+        },
+        {
+          "offset": "0x166",
+          "symbol": "?UnknownGlobal@DeltaContainer@@2HA",
+          "kind": 6,
+          "addend": "0x0",
+          "linked": "0xbe3a74",
+          "resolved": "0xbe3a74"
+        },
+        {
+          "offset": "0x174",
+          "symbol": "??_C@_00A@?$AA@",
+          "kind": 6,
+          "addend": "0x0",
+          "linked": "0xbda908",
+          "resolved": "0xbda908"
+        },
+        {
+          "offset": "0x179",
+          "symbol": "??_C@_04EFNI@Name?$AA@",
+          "kind": 6,
+          "addend": "0x0",
+          "linked": "0xb73ca8",
+          "resolved": "0xb73ca8"
+        },
+        {
+          "offset": "0x188",
+          "symbol": "??0DeltaString@@QAE@PBD0@Z",
+          "kind": 20,
+          "addend": "0x0",
+          "linked": "0x412035",
+          "resolved": "0x4a78f0"
+        },
+        {
+          "offset": "0x193",
+          "symbol": "??_C@_02GMH@ID?$AA@",
+          "kind": 6,
+          "addend": "0x0",
+          "linked": "0xb70f94",
+          "resolved": "0xb70f94"
+        },
+        {
+          "offset": "0x1a2",
+          "symbol": "??0DeltaClass@@QAE@PBD@Z",
+          "kind": 20,
+          "addend": "0x0",
+          "linked": "0x416d33",
+          "resolved": "0x4a4d40"
+        },
+        {
+          "offset": "0x1b2",
+          "symbol": "??_7?$DeltaTemplateClass@H@@6B@",
+          "kind": 6,
+          "addend": "0x0",
+          "linked": "0xb00d34",
+          "resolved": "0xb00d34"
+        },
+        {
+          "offset": "0x1b8",
+          "symbol": "?UnknownGlobal@?$DeltaTemplateClass@H@@2HA",
+          "kind": 6,
+          "addend": "0x0",
+          "linked": "0xc416a8",
+          "resolved": "0xc416a8"
+        },
+        {
+          "offset": "0x1c8",
+          "symbol": "??_C@_0O@LKDM@Subcategories?$AA@",
+          "kind": 6,
+          "addend": "0x0",
+          "linked": "0xb940a0",
+          "resolved": "0xb940a0"
+        },
+        {
+          "offset": "0x1d7",
+          "symbol": "??0?$DeltaItemArrayClass@VDeltaSubCategoryClass@@@@QAE@PBDI@Z",
+          "kind": 20,
+          "addend": "0x0",
+          "linked": "0x404cbe",
+          "resolved": "0x7045f0"
+        },
+        {
+          "offset": "0x1e8",
+          "symbol": "??_7DeltaCategoryClass@@6B@",
+          "kind": 6,
+          "addend": "0x0",
+          "linked": "0xb014a0",
+          "resolved": "0xb014a0"
+        },
+        {
+          "offset": "0x1ed",
+          "symbol": "?Add@DeltaContainer@@QAEXPAVDeltaClass@@@Z",
+          "kind": 20,
+          "addend": "0x0",
+          "linked": "0x408ef4",
+          "resolved": "0x4a5670"
+        },
+        {
+          "offset": "0x1f5",
+          "symbol": "?Add@DeltaContainer@@QAEXPAVDeltaClass@@@Z",
+          "kind": 20,
+          "addend": "0x0",
+          "linked": "0x408ef4",
+          "resolved": "0x4a5670"
+        },
+        {
+          "offset": "0x1fd",
+          "symbol": "?Add@DeltaContainer@@QAEXPAVDeltaClass@@@Z",
+          "kind": 20,
+          "addend": "0x0",
+          "linked": "0x408ef4",
+          "resolved": "0x4a5670"
+        },
+        {
+          "offset": "0x21f",
+          "symbol": "?Add@DeltaContainer@@QAEXPAVDeltaClass@@@Z",
+          "kind": 20,
+          "addend": "0x0",
+          "linked": "0x408ef4",
+          "resolved": "0x4a5670"
+        },
+        {
+          "offset": "0x239",
+          "symbol": "??_C@_0EA@HDMA@e?3?2build?2beta?2G?2app?2client?2?4?4?2sh@",
+          "kind": 6,
+          "addend": "0x0",
+          "linked": "0xb9401c",
+          "resolved": "0xb9401c"
+        },
+        {
+          "offset": "0x23e",
+          "symbol": "??_C@_04MPOO@item?$AA@",
+          "kind": 6,
+          "addend": "0x0",
+          "linked": "0xb738d8",
+          "resolved": "0xb738d8"
+        },
+        {
+          "offset": "0x243",
+          "symbol": "?G_Assert_Report@@YAXPBD0H@Z",
+          "kind": 20,
+          "addend": "0x0",
+          "linked": "0x40aa51",
+          "resolved": "0x4e9410"
+        },
+        {
+          "offset": "0x25d",
+          "symbol": "??_7DeltaPrimaryCategoryClass@@6B@",
+          "kind": 6,
+          "addend": "0x0",
+          "linked": "0xb01444",
+          "resolved": "0xb01444"
+        },
+        {
+          "offset": "0x262",
+          "symbol": "?Add@DeltaContainer@@QAEXPAVDeltaClass@@@Z",
+          "kind": 20,
+          "addend": "0x0",
+          "linked": "0x408ef4",
+          "resolved": "0x4a5670"
+        },
+        {
+          "offset": "0x270",
+          "symbol": "?Add@DeltaContainer@@QAEXPAVDeltaClass@@@Z",
+          "kind": 20,
+          "addend": "0x0",
+          "linked": "0x408ef4",
+          "resolved": "0x4a5670"
+        },
+        {
+          "offset": "0x284",
+          "symbol": "__except_list",
+          "kind": 6,
+          "addend": "0x0",
+          "linked": "0x0",
+          "resolved": "0x0"
+        }
+      ],
+      "handler": "0xac678f",
+      "states": [
+        {
+          "state": 0,
+          "va": "0xac6700",
+          "relocations": [
+            {
+              "offset": "0x7",
+              "symbol": "??1DeltaContainer@@UAE@XZ",
+              "kind": 20,
+              "addend": "0x0",
+              "linked": "0x402973",
+              "resolved": "0x4a5070"
+            }
+          ]
+        },
+        {
+          "state": 1,
+          "va": "0xac670b",
+          "relocations": [
+            {
+              "offset": "0xd",
+              "symbol": "??1DeltaString@@UAE@XZ",
+              "kind": 20,
+              "addend": "0x0",
+              "linked": "0x403e22",
+              "resolved": "0x4a79e0"
+            }
+          ]
+        },
+        {
+          "state": 2,
+          "va": "0xac671c",
+          "relocations": [
+            {
+              "offset": "0x7",
+              "symbol": "??1DeltaContainer@@UAE@XZ",
+              "kind": 20,
+              "addend": "0x0",
+              "linked": "0x402973",
+              "resolved": "0x4a5070"
+            }
+          ]
+        },
+        {
+          "state": 3,
+          "va": "0xac6727",
+          "relocations": [
+            {
+              "offset": "0x8",
+              "symbol": "??3@YAXPAX@Z",
+              "kind": 20,
+              "addend": "0x0",
+              "linked": "0x412b7a",
+              "resolved": "0x4e9d10"
+            }
+          ]
+        },
+        {
+          "state": 4,
+          "va": "0xac6735",
+          "relocations": [
+            {
+              "offset": "0x7",
+              "symbol": "??1DeltaClass@@UAE@XZ",
+              "kind": 20,
+              "addend": "0x0",
+              "linked": "0x41547e",
+              "resolved": "0x4a5150"
+            }
+          ]
+        },
+        {
+          "state": 5,
+          "va": "0xac6740",
+          "relocations": [
+            {
+              "offset": "0x7",
+              "symbol": "??1DeltaContainer@@UAE@XZ",
+              "kind": 20,
+              "addend": "0x0",
+              "linked": "0x402973",
+              "resolved": "0x4a5070"
+            }
+          ]
+        },
+        {
+          "state": 6,
+          "va": "0xac674b",
+          "relocations": [
+            {
+              "offset": "0xd",
+              "symbol": "??1DeltaString@@UAE@XZ",
+              "kind": 20,
+              "addend": "0x0",
+              "linked": "0x403e22",
+              "resolved": "0x4a79e0"
+            }
+          ]
+        },
+        {
+          "state": 7,
+          "va": "0xac675c",
+          "relocations": [
+            {
+              "offset": "0xd",
+              "symbol": "??1?$DeltaTemplateClass@H@@UAE@XZ",
+              "kind": 20,
+              "addend": "0x0",
+              "linked": "0x4059a7",
+              "resolved": "0x6f8660"
+            }
+          ]
+        },
+        {
+          "state": 8,
+          "va": "0xac676d",
+          "relocations": [
+            {
+              "offset": "0xd",
+              "symbol": "??1?$DeltaItemArrayClass@VDeltaSubCategoryClass@@@@UAE@XZ",
+              "kind": 20,
+              "addend": "0x0",
+              "linked": "0x40fd2b",
+              "resolved": "0x704950"
+            }
+          ]
+        },
+        {
+          "state": 9,
+          "va": "0xac677e",
+          "relocations": [
+            {
+              "offset": "0xd",
+              "symbol": "??1?$DeltaItemArrayClass@VDeltaCategoryClass@@@@UAE@XZ",
+              "kind": 20,
+              "addend": "0x0",
+              "linked": "0x413f34",
+              "resolved": "0x7049f0"
+            }
+          ]
+        }
+      ],
+      "predecessors": [
+        -1,
+        0,
+        1,
+        2,
+        3,
+        3,
+        5,
+        6,
+        7,
+        1
+      ],
+      "handler_relocations": [
+        {
+          "offset": "0x1",
+          "symbol": "$T117546",
+          "kind": 6,
+          "addend": "0x0",
+          "linked": "0xb43e78",
+          "resolved": "0xb43e78"
+        },
+        {
+          "offset": "0x6",
+          "symbol": "___CxxFrameHandler",
+          "kind": 20,
+          "addend": "0x0",
+          "linked": "0xa25ac4",
+          "resolved": "0xa25ac4"
+        }
+      ],
+      "funcinfo_values_compiled": [
+        429065504,
+        10,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "funcinfo_values_retail": [
+        429065504,
+        10,
+        11812504,
+        0,
+        0,
+        0,
+        0
+      ]
+    }
+  ],
+  "code_reference_eh_parity": true,
+  "full_literal_payload_parity": false,
+  "full_byte_exact": false,
+  "exceptions": [
+    {
+      "offset": "0x239",
+      "symbol": "??_C@_0EA@HDMA@e?3?2build?2beta?2G?2app?2client?2?4?4?2sh@",
+      "compiled": "e:\\build\\beta\\G\\app\\client\\..\\shared\\auxdata\\delta_item_array.h\u0000",
+      "retail": "..\\shared/auxdata/delta_item_array.h\u0000",
+      "address": "0xb9401c"
+    }
+  ]
+}

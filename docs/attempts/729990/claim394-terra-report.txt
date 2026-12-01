@@ -1,0 +1,33 @@
+Claim 394, default constructor 0x729990, individual first pass.
+Base bdc1f1f1c8e34b0162c4dade3834900ce2b93a8a; immutable tree snapshot.
+No prior recorded attempts (history-729990.txt; attempts.py show confirmed).
+Claim issue394.json reports granted target addresses 0x729990 and 0x7299B0;
+this work changes only the default constructor and leaves the other inline.
+
+One compiled hypothesis: default1. Declare LegoModelInfoStruct(void) in the
+shared header, define it out of line before the real lookup and factory using
+the existing AssetId(-1), Model(NULL) initializer list. Ordinary /Ob2 inlining
+can still apply to real consumers. No fake use or compiler setting change.
+Hypothesis was recorded in default-hypotheses.txt before compilation. Overlay:
+.work/claim-394/default-overlay/app/client/unknown_7294d0.cpp and .h.
+Full lossless replay edits, input SHA-256s, and base SHA-256s:
+.work/claim-394/runs/default1/input.json (replay_verified true).
+Runner built using repository libdefs configuration; no source guard moved.
+
+Narrow matcher: 11 -> 12 pairs; newly matched 0x729990; zero losses and zero
+symbol losses. Result/delta: .work/claim-394/runs/default1/{result,deltas}.json.
+audit.py on explicit default1 object confirms all 16 executable bytes, no
+relocations, no EH. Receipt .work/claim-394/default1-audit.json. Preservation
+against fresh baseline object checked all 11 preexisting exact functions,
+their full fixed bytes, references and addends, literal payloads, EH handler,
+FuncInfo, predecessor states and cleanup graphs: zero changes. Receipt
+.work/claim-394/default1-preservation.json. This covers only this TU; complete
+shared-header consumer and canonical master pair verification remain for the
+coordinator, who must rerun audits against final integrated object/source.
+
+Names: the changed constructor declaration gets NAME 2 builder; existing
+class and member NAME 3 tags are unchanged. No names raised to 5 or placeholders
+renamed. Final naming census and inventory belong to integrated work. Source
+was edited only in scratch overlay, no production/snapshot change, no commit.
+No VM leased; shared compiler gate released promptly after default1 compile.
+Model per assignment: gpt-6.1-terra, high; token usage unavailable locally.

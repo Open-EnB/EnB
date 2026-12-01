@@ -1,0 +1,43 @@
+{
+  "commit": "9a7749a60f5082164ab35baf58a55d8b8f2cbfbd",
+  "source_sha256": {
+    "app/client/unknown_7294d0.cpp": "0daf2e936634d56ee07404dbff2602659bfb9b55ec1071182ef93baf99b8e857",
+    "app/client/unknown_7294d0.h": "938dad28b6960dbcd9046a873c9a5324277c1d276a765c1793a3ddc3dcfcf94c"
+  },
+  "before_pairs": 43170,
+  "after_pairs": 43173,
+  "gained": [
+    [
+      "app",
+      "co",
+      "0x6FB1E0"
+    ],
+    [
+      "app",
+      "unknown_7294d0",
+      "0x729990"
+    ],
+    [
+      "app",
+      "unknown_7294d0",
+      "0x7299B0"
+    ]
+  ],
+  "raw_lost": [],
+  "freshly_compiled_sources": 1049,
+  "canonical_metadata_matches_commit": false,
+  "source_replays": 4,
+  "original_app_graphs_preserved": 32291,
+  "app_translation_units": 746,
+  "checkout_clean": true,
+  "claimed_full_byte_exact_targets": [
+    "0x729990",
+    "0x7299B0"
+  ],
+  "incidental_pair": {
+    "address": "0x6FB1E0",
+    "file": "co.cpp",
+    "full_byte_exact": false,
+    "existing_header_path_payload_mismatch_preserved": true
+  }
+}
