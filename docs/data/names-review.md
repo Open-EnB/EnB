@@ -11,7 +11,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 4 | unused | 0 | 0 |
 | 3 | two models agree, and the name follows the conventions | 6353 | 0 |
 | 2 | one namer's description of what it is or does | 5768 | 3259 |
-| 1 | does not describe: a placeholder, a filler name (untagged declarations score 1 too: declcensus.py) | 18961 | 5374 |
+| 1 | does not describe: a placeholder, a filler name (untagged declarations score 1 too: declcensus.py) | 18962 | 5376 |
 
 ## For review (score 3 and below)
 
@@ -15487,11 +15487,13 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown_6B4940` | `app/client/view.cpp:104` | untagged neutral name |
 | 1 | `Unknown_6B4990` | `app/client/view.cpp:111` | untagged neutral name |
 | 1 | `Unknown144` | `app/client/viewbttn.cpp:17` | untagged neutral name |
+| 1 | `UnknownAFE0B8Class::UnknownAFE0B8Class` | `app/client/viewbttn.cpp:18` | neutral (D10): the class's |
+| 1 | `Unknown04` | `app/client/viewbttn.cpp:18` | untagged neutral name |
+| 1 | `Unknown08` | `app/client/viewbttn.cpp:18` | untagged neutral name |
 | 1 | `Unknown4C` | `app/client/viewbttn.cpp:25` | untagged neutral name |
 | 1 | `Unknown50` | `app/client/viewbttn.cpp:26` | untagged neutral name |
 | 1 | `Unknown54` | `app/client/viewbttn.cpp:27` | untagged neutral name |
 | 1 | `Unknown58` | `app/client/viewbttn.cpp:28` | untagged neutral name |
-| 1 | `UnknownAFE0B8Class` | `app/client/viewbttn.cpp:30` | untagged neutral name |
 | 1 | `Unknown_2C` | `app/client/viewbttn.cpp:161` | untagged neutral name |
 | 1 | `LoginUnknown18Class` | `app/client/viewbttn.cpp:165` | untagged neutral name |
 | 1 | `Unknown_42EC60` | `app/client/viewbttn.cpp:166` | untagged neutral name |
@@ -15504,17 +15506,16 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown_745DD0` | `app/client/viewbttn.cpp:222` | untagged neutral name |
 | 1 | `Unknown_34` | `app/client/viewbttn.cpp:251` | untagged neutral name |
 | 1 | `Unknown_6B5E90` | `app/client/viewbttn.cpp:261` | untagged neutral name |
-| 1 | `Unknown04` | `app/client/viewbttn.cpp:393` | untagged neutral name |
-| 1 | `Unknown08` | `app/client/viewbttn.cpp:393` | untagged neutral name |
-| 1 | `Unknown_6B5FD0` | `app/client/viewbttn.cpp:405` | untagged neutral name |
+| 1 | `Unknown_6B5FD0` | `app/client/viewbttn.cpp:404` | untagged neutral name |
 | 1 | `UnknownAFE0B8Class` | `app/client/viewbttn.h:27` | neutral (D10) |
-| 1 | `Unknown04` | `app/client/viewbttn.h:30` | untagged neutral name |
-| 1 | `Unknown08` | `app/client/viewbttn.h:30` | untagged neutral name |
+| 1 | `UnknownAFE0B8Class` | `app/client/viewbttn.h:30` | neutral (D10): the class's |
 | 1 | `time` | `app/client/viewbttn.h:31` | what the gadget passes (the client's +0x10BC) |
 | 1 | `x` | `app/client/viewbttn.h:31` | what the gadget passes (the client's +0x10BC) |
 | 1 | `y` | `app/client/viewbttn.h:31` | what the gadget passes (the client's +0x10BC) |
 | 1 | `Unknown_00` | `app/client/viewbttn.h:31` | untagged neutral name |
 | 1 | `Unknown_04` | `app/client/viewbttn.h:32` | untagged neutral name |
+| 1 | `Unknown04` | `app/client/viewbttn.h:34` | untagged neutral name |
+| 1 | `Unknown08` | `app/client/viewbttn.h:35` | untagged neutral name |
 | 1 | `x` | `app/client/viewbttn.h:43` | neutral: parameter of ViewButtonClass |
 | 1 | `y` | `app/client/viewbttn.h:43` | neutral: parameter of ViewButtonClass |
 | 1 | `width` | `app/client/viewbttn.h:43` | neutral: parameter of ViewButtonClass |
