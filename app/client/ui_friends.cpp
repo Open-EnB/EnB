@@ -659,22 +659,22 @@ void UIFriendsClass::Add_Target_As_Friend()
 #include "..\shared\auxdata\auxdata.h"
 #include "aux_group.h"				// (after auxdata.h: its Type_Name(int *) for kv_pair.h, C2665 without)
 
-// auxdata.h's find through one more inline level, as ui_group.cpp's; the dead size() reads here and in 0x591C30's loop spend the inline budget (D130, not the client's code) so the find 0x5927E0 and the name's _Eos stay out of line as in the client
-template<class C> inline C *Unknown_Friends_Find(DeltaContainer *root, const AuxDataName &name) { root->Children.size(); return(Unknown_Find_Field<C>(root, name)); }  // NAME 1: neutral (D10)
+// 0x591C30's lookup through auxdata.h's Unknown_Find_Set_Field and its id through client.h's Get_Unknown1138() (BD1: the client's inline cuts, the find 0x5927E0 out of line,
+// without the invented one-level find and its dead read); the dead PlayersInfo.size() in the loop (D272) keeps the name's _Eos out of line as in the client
 
 // 0x591C30
 void UIFriendsClass::Unknown_591C30()
 {
 	DeltaContainer *aux = Client->As_Space_Client()->AuxData;
 	AuxDataName field("GroupInfo");
-	DeltaGroupInfoClass *group = Unknown_Friends_Find<DeltaGroupInfoClass>(aux, field);
-	if (group && group->Unknown70) {
+	DeltaGroupInfoClass *group = Unknown_Find_Set_Field<DeltaGroupInfoClass>(aux, field);
+	if (group) {
 		for (int i = 0; i < 5; i++) {
 			DeltaGroupMember *member = (DeltaGroupMember *)group->Members.Children[i];
 			std::string name(member->Name.String);
 			PlayersInfo.size();
 			if (name.length()) {
-				int id = ((ClientClass *)Client)->PlayerID;
+				int id = ((ClientClass *)Client)->Get_Unknown1138();
 				ClientChatRequestPacketClass packet(8, id);
 				packet.Unknown14 = std::string(name.c_str());
 				((ClientClass *)Client)->Send_Packet(&packet);
