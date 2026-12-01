@@ -1237,19 +1237,19 @@ void ShipCustomizeInterface::Unknown_624270()
 		Unknown_6249D0(true);
 		Unknown_6277A0();
 	}
-	if (CharacterView->Unknown34->Active && !QuitBoxUp) {
+	if (CharacterView->Get_Message_Box()->Is_Active() && !QuitBoxUp) {
 		QuitBoxUp = true;
 		Unknown_6249D0(false);
 		return;
 	}
-	if (!CharacterView->Unknown34->Active && QuitBoxUp) {
+	if (!CharacterView->Get_Message_Box()->Is_Active() && QuitBoxUp) {
 		QuitBoxUp = false;
 		Unknown_6249D0(true);
 		Unknown_6277A0();
 	}
 
 
-	Gadgets.size(); Gadgets.size(); Gadgets.size(); Gadgets.size(); Gadgets.size(); Gadgets.size(); Gadgets.size(); Gadgets.size(); Gadgets.size(); Gadgets.size(); Gadgets.size(); }	// dead reads (D130; not the client's): with the while loop and the file-static inlines they spend VC6's inline budget as the client does: map::insert out of line at the first four lookups, the step's _Inc 0x6296C0 out of line with the group-0 lookup through the inlined 0x625930 (its extra inline layer puts _Tree::begin 0x628F00 out of line too); 13-15 reads, 10-12 leave three lookups deep
+	Gadgets.size(); Gadgets.size(); Gadgets.size(); Gadgets.size(); Gadgets.size(); Gadgets.size(); }	// dead reads (D130; not the client's; 6 since NX6 read the quit box through the inline Get_Message_Box()->Is_Active(), 11 with the members read directly): with the while loop and the file-static inlines they spend VC6's inline budget as the client does: map::insert out of line at the first four lookups, the step's _Inc 0x6296C0 out of line with the group-0 lookup through the inlined 0x625930 (its extra inline layer puts _Tree::begin 0x628F00 out of line too); 13-15 reads, 10-12 leave three lookups deep
 
 
 // @0x6249D0

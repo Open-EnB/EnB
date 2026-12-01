@@ -1,0 +1,18 @@
+import sys; sys.path.insert(0, r'C:\EnBDevelopment\EnB\.work\run-2026-11-30\nx6')
+from nxgen import form
+HYPOTHESIS = ('NX6 c30 on 0x73B150 (inline-budget, residue 218, parked after FB5): NX2B\'s accessor lever (either way): the '
+              'object / avatar ids read through ClientObjectClass::Get_Game_ID() / ClientClass::Get_Avatar_ID() and the chat '
+              'window\'s Active through Is_Active() instead of the public members (inline layers after / before the case sites)')
+FILE = 'app/client/cpacket.cpp'
+SYMBOL = 'ClientChatEventPacketClass::Process_Packet'
+ADDRESS = 0x73B150
+SIG = 'ClientChatEventPacketClass::Process_Packet('
+GID = (2578, 'id = object->GameID', 'id = object->Get_Game_ID()')
+AV = [(l, 'sclient->AvatarID == id', 'sclient->Get_Avatar_ID() == id') for l in (2580, 2584)]
+ACT = (2621, 'sclient->ChatPanel->UnknownE0->Active', 'sclient->ChatPanel->UnknownE0->Is_Active()')
+R2 = ' Unknown54.size(); Unknown54.size();'
+D22 = (2655, R2, '')
+D9 = (2718, R2, '')
+FORMS = {'gid': form(FILE, SIG, [GID]), 'av': form(FILE, SIG, AV), 'act': form(FILE, SIG, [ACT]),
+         'all': form(FILE, SIG, [GID, ACT] + AV), 'all_d22': form(FILE, SIG, [GID, ACT, D22] + AV),
+         'all_d9': form(FILE, SIG, [GID, ACT, D9] + AV), 'all_d0': form(FILE, SIG, [GID, ACT, D9, D22] + AV)}

@@ -542,13 +542,13 @@ bool RegistrationInterface::Process_Input(int key)
 			}
 			break;
 		case 0x2A:
-			Unknown388 = Unknown108[0x2A].Combo->Selected;
+			Unknown388 = Unknown108[0x2A].Combo->Get_Selected();
 			Unknown38C = Unknown598[Unknown388];
 			Unknown_5F84E0("WRAP_EXPLAIN_TEXT_RG_D1", PaymentTypeTexts[Unknown38C]);
 			break;
 		case 0x29:
 			{
-				Unknown384 = Unknown108[0x29].Combo->Selected;
+				Unknown384 = Unknown108[0x29].Combo->Get_Selected();
 				Unknown270 = Unknown578[Unknown384];
 				const char *text = Unknown578[Unknown384].Unknown34.c_str();
 				ManagedFontClass *font = TheFontManager->Find(DialogRenderObj.Peek());
@@ -572,7 +572,7 @@ bool RegistrationInterface::Process_Input(int key)
 			}
 			break;
 	}
-	UnknownF8.size(); UnknownF8.size(); UnknownF8.size(); UnknownF8.size();  // D272: four dead reads (the client's 0x2F / 0x30 sites cut as its own)
+	UnknownF8.size(); UnknownF8.size(); UnknownF8.size();  // D272: three dead reads (the client's 0x2F / 0x30 sites cut as its own; four with the combos' Selected read directly, NX6: Get_Selected() stands for one)
 	return false;
 }
 
@@ -2081,11 +2081,11 @@ static inline int Selected_Year(UIComboBoxClass *box) { return((box->Selected < 
 // @0x5F9460
 void RegistrationInterface::Unknown_5F9460()
 {
-	int month = Unknown108[0x14].Combo->Selected;
-	int day = Unknown108[0x15].Combo->Selected;
+	int month = Unknown108[0x14].Combo->Get_Selected();
+	int day = Unknown108[0x15].Combo->Get_Selected();
 	int days = DaysInMonth[month];
 	UIComboBoxClass *years = Unknown108[0x16].Combo;
-	int year = Selected_Year(years); years->Items.size();	// a dead read: the budget that leaves the first two operator[]'s pair ctor out of line
+	int year = Selected_Year(years);	// (NX6: with the month / day read through Get_Selected() the dead years->Items.size() read that left the first two operator[]'s pair ctor out of line is not needed)
 	if (month == 1 && Unknown_5F8EA0(2, 29, year)) {
 		days = 29;
 	}

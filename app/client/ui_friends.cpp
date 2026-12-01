@@ -646,10 +646,10 @@ void UIFriendsClass::Add_Target_As_Friend()
 	SpaceClientClass *sclient = Client->As_Space_Client();
 	ClientObjectClass *target;
 	if (!sclient->Is_In_Space() && sclient && sclient->MainView && (target = sclient->MainView->Get_Target_Object()) != NULL && target->Unknown_6F5A40()) {
-		PlayersInfo.size(); PlayersInfo.size();		// dead reads: spend the inline budget so the name's _Tidy(false) stays out of line, as in the client
+		PlayersInfo.size();		// a dead read (D272): with the id read through Get_Unknown1138() below (NX6: the inline accessor stands for the second read) it spends the inline budget so the name's _Tidy(false) stays out of line, as in the client
 		std::string name;
 		target->Get_Name(name);
-		int id = ((ClientClass *)Client)->PlayerID;
+		int id = ((ClientClass *)Client)->Get_Unknown1138();
 		ClientChatRequestPacketClass packet(8, id);
 		packet.Unknown14 = std::string(name.c_str());
 		((ClientClass *)Client)->Send_Packet(&packet);
