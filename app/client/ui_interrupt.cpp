@@ -116,7 +116,7 @@ void Unknown59E2C0Class::Unknown_08(ClientObjectClass *object)
 void Unknown59E2C0Class::Unknown_10()
 {
 	if (Object) {
-		DurationClass now((unsigned int)Object->Client->CurrentTime);
+		DurationClass now(Object->Client->CurrentTime);
 		InterruptBar->Set_Value(WWMath::Clamp(Unknown40, 0.0f, 1.0f));
 		if (InterruptBar->Is_Unknown2C_08()) {
 			GadgetClass::Set_Tooltip(InterruptBar, "UI_INTERRUPT", "INT_PROGRESS", (int)(Unknown40 * 100.0f));

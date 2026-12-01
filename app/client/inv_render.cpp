@@ -209,7 +209,7 @@ void InventoryRenderClass::Update_Render(bool force)
 				}
 			}
 			int item_level = item->TechLevel;	// NAME 2 builder
-			DurationClass now((unsigned)space_client->CurrentTime);
+			DurationClass now(space_client->CurrentTime);
 			if (!force && NextRefreshTime.Time <= now.Time) {
 				goto done;
 			}
@@ -736,7 +736,7 @@ void Unknown68DC20Class::Update_Render(bool force)
 	mode = 0;
 have:
 	RangeGauge->Update(Distance, Unknown70, mode, flag);
-	DurationClass now((unsigned)sclient->CurrentTime);
+	DurationClass now(sclient->CurrentTime);
 	ReadyTime = data->Get_Ready_Time(slot);
 	bool update = force;	// NAME 1 [update, on]: neutral
 	bool done;

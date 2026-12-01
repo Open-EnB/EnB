@@ -128,7 +128,7 @@ void ClientProximityObjectClass::Unknown_20()
 // 0x70E1F0
 unsigned ClientProximityObjectClass::Unknown_Dyn1C()
 {
-	return((unsigned)Client->CurrentTime / 100);
+	return(Client->CurrentTime / 100);
 }
 
 // 0x70E220

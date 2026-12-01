@@ -49,7 +49,7 @@ void WarpCameraControllerClass::Unknown_08(Vector3 *pos, Quaternion *rot, int *m
 			if (Get_Flag(1)) {
 				Client->CameraManager->Unknown_79B2B0(5);
 				Clear_Flag(1);
-			} else if ((Flags & 1) || (unsigned)Client->CurrentTime > (unsigned)Unknown14) {
+			} else if ((Flags & 1) || Client->CurrentTime > (unsigned)Unknown14) {
 				Unknown10 = 1;
 				Unknown14 = Client->CurrentTime + 6000;
 				Clear_Flag(0);
@@ -62,7 +62,7 @@ void WarpCameraControllerClass::Unknown_08(Vector3 *pos, Quaternion *rot, int *m
 			if (Get_Flag(1)) {
 				Client->CameraManager->Unknown_79B2B0(5);
 				Clear_Flag(1);
-			} else if ((unsigned)Client->CurrentTime > (unsigned)Unknown14) {
+			} else if (Client->CurrentTime > (unsigned)Unknown14) {
 				Unknown10 = 2;
 				Unknown14 = Client->CurrentTime + 5000;
 				Unknown18 = Client->CurrentTime;
@@ -75,7 +75,7 @@ void WarpCameraControllerClass::Unknown_08(Vector3 *pos, Quaternion *rot, int *m
 			if (Get_Flag(1)) {
 				Client->CameraManager->Unknown_79B2B0(5);
 				Clear_Flag(1);
-			} else if ((unsigned)Client->CurrentTime > (unsigned)Unknown14) {
+			} else if (Client->CurrentTime > (unsigned)Unknown14) {
 				NavigationListClass &path = (NavigationListClass &)Client->MainView->Radar->Get_Target_Path();
 				if (path.Is_Last()) {
 					ClientObjectClass *dest = Client->Find_Object(path.Get_Current());
@@ -117,7 +117,7 @@ void WarpCameraControllerClass::Unknown_08(Vector3 *pos, Quaternion *rot, int *m
 			if (Get_Flag(1)) {
 				Client->CameraManager->Unknown_79B2B0(5);
 				Clear_Flag(1);
-			} else if ((unsigned)Client->CurrentTime > (unsigned)Unknown14) {
+			} else if (Client->CurrentTime > (unsigned)Unknown14) {
 				Unknown10 = 2;
 				Unknown14 = Client->CurrentTime + 5000;
 				Unknown18 = Client->CurrentTime;
@@ -130,7 +130,7 @@ void WarpCameraControllerClass::Unknown_08(Vector3 *pos, Quaternion *rot, int *m
 			if (Get_Flag(1)) {
 				Unknown14 = Client->CurrentTime + 2000;
 				Clear_Flag(1);
-			} else if ((unsigned)Client->CurrentTime > (unsigned)Unknown14) {
+			} else if (Client->CurrentTime > (unsigned)Unknown14) {
 				Client->CameraManager->Unknown_79B2B0(5);
 			}
 			break;

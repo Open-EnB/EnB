@@ -127,7 +127,7 @@ private:
 	std::hash_map<std::string, FloatOptionStruct *> Floats;			// +0x30  // NAME 3 agree qwen+sonnet: what it holds
 	std::hash_map<std::string, Vector3OptionStruct *> Vectors;		// +0x48  // NAME 3 agree qwen+sonnet; was Vector3s: what it holds
 	std::hash_map<std::string, StringOptionStruct *> Strings;		// +0x60  // NAME 3 agree qwen+sonnet: what it holds
-	int CharacterID;										// +0x78: the character's id modulo 1000000000 (the file name)  // NAME 3 agree qwen+sonnet: what it holds
+	public: int CharacterID;										// +0x78: the character's id modulo 1000000000 (the file name; ui_log.cpp's 0x5ABCC0 / 0x5AC0D0 read it inline)  // NAME 3 agree qwen+sonnet: what it holds
 };
 
 #endif //__OPTION_H
