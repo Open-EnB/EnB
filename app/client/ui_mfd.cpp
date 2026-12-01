@@ -580,7 +580,7 @@ void MFDInterface::Update_Line(InfoLineStruct &line, bool force)
 	line.Font->Change_Text(str.c_str(), 0);
 }
 
-// NOT EXACT: 0x5BD540, inline budget: case 12 inlines Set_SP_Percent where the client calls 0x5BE120 (one dead read in Set_SP_Percent sends it out of line, leaving 2 order-only rows in the inlined Set_Turn_To, but 0x5BDED0 then calls it out of line too)
+// NOT EXACT: 0x5BD540, order only: case 2's inlined Set_Turn_To schedules fmul before add eax, -180 (2 rows; the client adds first). Case 12 calls Set_SP_Percent through its inline one-argument overload, so the nested 0x5BE120 is called as the client does (49 -> 2)
 void MFDInterface::Get_Value(int type, UIMFDValueStruct &value)
 {
 	value.Flags = 0;
@@ -630,7 +630,7 @@ void MFDInterface::Get_Value(int type, UIMFDValueStruct &value)
 			Set_SP_Max(value); Set_Level(value); Set_Level(value); Set_Level(value); Set_Level(value);	// four dead Set_Level calls (D130; not the client's): spend the inline budget so the find 0x5BF210 stays out of line (3: inline)
 			break;
 		case 12:
-			Set_SP_Percent(value, false);
+			Set_SP_Percent(value);
 			break;
 		case 14:
 			Set_Rel_Vel(value);
