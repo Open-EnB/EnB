@@ -1,4 +1,5 @@
 // Earth & Beyond client (reconstruction): app\client\ui_mfdm.cpp (per the client's asserts), the display's items
+#include "..\shared\g_assert.h"	// first: FAIL_IF defined before ref_ptr.h is read (its operator==(DummyPtrType *, RefCountPtr) inlines in 0x5C3900)
 #include <stdio.h>
 #include <math.h>
 #include <string.h>
@@ -15,7 +16,6 @@
 #include "sphere.h"
 #include "aabox.h"
 #include "avatar_pip.h"
-#include "..\shared\g_assert.h"
 #include "..\shared\auxdata\auxdata.h"
 #include "ui_mfd.h"
 #include "ui_mfd_extended_context.h"
@@ -624,7 +624,10 @@ void UIMFDExtendedContextItemClass::Unknown_10()
 // 0x5C3900
 bool UIMFDExtendedContextItemClass::Unknown_14()
 {
-	return(Context != NULL);
+	if (NULL == Context) {	// ref_ptr.h's operator==: the client's sete; test al,al; sete
+		return(false);
+	}
+	return(true);
 }
 
 // 0x5C3920

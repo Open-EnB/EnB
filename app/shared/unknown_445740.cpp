@@ -237,7 +237,6 @@ Vector3 SteeringClass::Cohesion(const SteeringVehicleStruct &vehicle, PxWrapper 
 	return Seek(vehicle, center);
 }
 
-// NOT EXACT: order-only (explain.py): the same 127 instructions in another order (the offset's length sums)
 // 0x446CB0
 Vector3 SteeringClass::Alignment(const SteeringVehicleStruct &vehicle, PxWrapper *proxim)
 {
@@ -251,7 +250,8 @@ Vector3 SteeringClass::Alignment(const SteeringVehicleStruct &vehicle, PxWrapper
 	for (int i = 0; i < count; i++) {
 		DynamicObjectClass *obj = list[i];
 		Vector3 offset = obj->Get_Position() - vehicle.Position;
-		if (offset.Length() <= 300.0f) {
+		float dist = offset.Length();	// named: the client's length sums run z, x, y only with the length in a local  // NAME 2 builder: what it holds
+		if (dist <= 300.0f) {
 			n++;
 			sum += obj->Unknown_Dyn54();
 		}
