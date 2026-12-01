@@ -281,7 +281,7 @@ void CockpitInterface::Unknown_54()
 			}
 		}
 	}
-	UIViewClass *view = Get_View()->As_Main_View();
+	UIViewClass *view = Get_View()->As_Main_View();	// NAME 2 builder: the cockpit's main view
 
 
 
@@ -1412,7 +1412,7 @@ void CockpitInterface::Update_Avatar_State(ClientObjectClass *avatar)
 						Unknown174->Set_Hidden(false);
 						WarpButton->Set_State(2, 0);
 						WarpButton->Set_Alpha(1.0f);
-						MainViewClass *view = (MainViewClass *)Get_View()->As_Main_View(); view->CameraEffects->Add_Effect(2, 1.0f, 0);
+						MainViewClass *view = (MainViewClass *)Get_View()->As_Main_View(); view->CameraEffects->Add_Effect(2, 1.0f, 0);	// NAME 2 builder: the main view (its camera effects)
 						SpaceClientClass *client = (SpaceClientClass *)((ClientClass *)Client)->As_Space_Client();
 						if (client && client->Bridge) client->Bridge->On_Warp_Done();
 						break;
