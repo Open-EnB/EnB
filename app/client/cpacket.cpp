@@ -622,7 +622,7 @@ bool ObjectEffectPacketClass::Process_Packet(void *instance)
 		G_ASSERT(0);
 	}
 	MainViewClass *view = sclient->MainView;
-	sclient->Add_Effect(effect, (int)view->Unknown_64(), view->Unknown_7C());
+	sclient->Add_Effect(effect, view->Unknown_64(), view->Unknown_7C());
 	return(true);
 }
 
@@ -650,7 +650,7 @@ bool PointEffectPacketClass::Process_Packet(void *instance)
 		G_ASSERT(0);
 	}
 	MainViewClass *view = sclient->MainView;
-	sclient->Add_Effect(effect, (int)view->Unknown_64(), view->Unknown_7C());
+	sclient->Add_Effect(effect, view->Unknown_64(), view->Unknown_7C());
 	return(true);
 }
 
@@ -688,7 +688,7 @@ bool ObjectToObjectEffectPacketClass::Process_Packet(void *instance)
 		G_ASSERT(0);
 	}
 	MainViewClass *view = sclient->MainView;
-	sclient->Add_Effect(effect, (int)view->Unknown_64(), view->Unknown_7C());
+	sclient->Add_Effect(effect, view->Unknown_64(), view->Unknown_7C());
 	return(true);
 }
 
@@ -737,7 +737,7 @@ bool ObjectToEffectEffectPacketClass::Process_Packet(void *instance)
 		G_ASSERT(0);
 	}
 	MainViewClass *view = sclient->MainView;
-	sclient->Add_Effect(effect, (int)view->Unknown_64(), view->Unknown_7C());
+	sclient->Add_Effect(effect, view->Unknown_64(), view->Unknown_7C());
 	return(true);
 }
 
@@ -777,7 +777,7 @@ bool ObjectToObjectDurationLinkedEffectPacketClass::Process_Packet(void *instanc
 		G_ASSERT(0);
 	}
 	MainViewClass *view = sclient->MainView;
-	sclient->Add_Effect(effect, (int)view->Unknown_64(), view->Unknown_7C());
+	sclient->Add_Effect(effect, view->Unknown_64(), view->Unknown_7C());
 	return(true);
 }
 
@@ -813,7 +813,7 @@ bool ObjectToPointEffectPacketClass::Process_Packet(void *instance)
 		G_ASSERT(0);
 	}
 	MainViewClass *view = sclient->MainView;
-	sclient->Add_Effect(effect, (int)view->Unknown_64(), view->Unknown_7C());
+	sclient->Add_Effect(effect, view->Unknown_64(), view->Unknown_7C());
 	return(true);
 }
 

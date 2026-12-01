@@ -1578,7 +1578,7 @@ void ClientObjectClass::Unknown_6FBEF0()
 				G_ASSERT(0);
 			}
 			MainViewClass *view = ((SpaceClientClass *)Client->As_Space_Client())->MainView;
-			Client->Add_Effect(effect, (int)view->Unknown_64(), view->Unknown_7C());
+			Client->Add_Effect(effect, view->Unknown_64(), view->Unknown_7C());
 			break;
 		}
 
@@ -1620,7 +1620,7 @@ void ClientObjectClass::Unknown_6FBEF0()
 				G_ASSERT(0);
 			}
 			MainViewClass *view = ((SpaceClientClass *)Client->As_Space_Client())->MainView;
-			Client->Add_Effect(effect, (int)view->Unknown_64(), view->Unknown_7C());
+			Client->Add_Effect(effect, view->Unknown_64(), view->Unknown_7C());
 			break;
 		}
 		case 3: case 7: case 8: case 9: case 11:	// (the lines after l.1620 are short: 0x6FC880 follows)

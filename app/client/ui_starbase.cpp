@@ -3824,7 +3824,7 @@ void StarbaseInterface::Unknown_6417D0()
 		source->Set_Source_Object_ID(Unknown190->Get_Unknown90());
 	}
 	StarbaseViewClass *view = (StarbaseViewClass *)((ClientClass *)Client)->As_Space_Client()->StarbaseView;	// NAME 1 neutral: restates StarbaseViewClass
-	((ClientClass *)Client)->Add_Effect(effect, (int)view->Unknown_5C(), (int)view->Unknown6C.Peek());
+	((ClientClass *)Client)->Add_Effect(effect, view->Unknown_5C(), view->Unknown6C.Peek());
 	Unknown220 = effect->ID;
 }
 

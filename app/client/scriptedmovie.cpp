@@ -2618,7 +2618,7 @@ bool ScriptedMovieViewClass::Create_Special_Effect_Between_Objects(ScriptedMovie
 				break;
 			}
 		}
-		client->Add_Effect(effect, (int)Unknown_5C(), (int)ScriptedCamera);
+		client->Add_Effect(effect, Unknown_5C(), ScriptedCamera);
 
 
 
@@ -2699,7 +2699,7 @@ bool ScriptedMovieViewClass::Create_Special_Effect_Between_Bones(ScriptedMovieLi
 
 
 		FAIL_IF((!sourceset || !targetset) && "User error: Create_Special_Effect_Between_Bones: Can't find source and/or target") {return(false);}
-		client->Add_Effect(effect, (int)Unknown_5C(), (int)ScriptedCamera);
+		client->Add_Effect(effect, Unknown_5C(), ScriptedCamera);
 		return(true);
 	}
 	return(false);
@@ -2771,7 +2771,7 @@ bool ScriptedMovieViewClass::Create_Special_Effect_Between_Object_And_Bone(Scrip
 
 
 		FAIL_IF((!sourceset || !targetset) && "User error: Create_Special_Effect_Between_Object_And_Bone: Can't find source and/or target") {return(false);}
-		client->Add_Effect(effect, (int)Unknown_5C(), (int)ScriptedCamera);
+		client->Add_Effect(effect, Unknown_5C(), ScriptedCamera);
 		return(true);
 	}
 	return(false);
@@ -2820,7 +2820,7 @@ bool ScriptedMovieViewClass::Create_Special_Effect_On_Bone(ScriptedMovieLineClas
 			G_ASSERT((*itor).Mesh);
 			int id = Unknown_802D80((*itor).Mesh->Peek_Object(), bone_name);
 			unary_effect->Set_Source_Object_ID(id);
-			client->Add_Effect(effect, (int)Unknown_5C(), (int)ScriptedCamera);
+			client->Add_Effect(effect, Unknown_5C(), ScriptedCamera);
 			return(true);
 		}
 	}
@@ -2872,7 +2872,7 @@ bool ScriptedMovieViewClass::Create_Special_Effect_On_Object(ScriptedMovieLineCl
 				(*itor).Unknown08 = Unknown_803180((*itor).Mesh->Peek_Object(), 0);
 			}
 			unary_effect->Set_Source_Object_ID((*itor).Unknown08);
-			client->Add_Effect(effect, (int)Unknown_5C(), (int)ScriptedCamera);
+			client->Add_Effect(effect, Unknown_5C(), ScriptedCamera);
 			return(true);
 		}
 	}

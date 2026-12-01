@@ -864,7 +864,7 @@ int SpaceClientClass::Do_Frame(bool focused)
 		Process_AI();
 		CurrentView->Process();
 		if (Bridge->Scene.Peek()) {
-			Bridge->Do_Frame((CameraClass *)MainView->Unknown_7C());
+			Bridge->Do_Frame(MainView->Unknown_7C());
 		}
 		if (CurrentView == MainView) {
 			MainView->Update_Radar();
@@ -5311,7 +5311,7 @@ void SpaceClientClass::Unknown_750C20(int index)
 					}
 				}
 			}
-			Add_Effect(effect, (int)MainView->Unknown_64(), MainView->Unknown_7C());
+			Add_Effect(effect, MainView->Unknown_64(), MainView->Unknown_7C());
 		}
 	}
 	if (count > 1) {
@@ -5801,7 +5801,7 @@ void SpaceClientClass::Render()
 		if (camera == NULL) camera = *(RenderObjClass **)((char *)StarbaseView + 0x6C);
 	} else {
 		camera = (RenderObjClass *)Unknown12B8;
-		if (camera == NULL) camera = (RenderObjClass *)MainView->Unknown_7C();
+		if (camera == NULL) camera = MainView->Unknown_7C();
 	}
 	if (camera == NULL) {
 		return;

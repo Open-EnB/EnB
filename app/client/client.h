@@ -35,7 +35,7 @@ class UnknownPacketBaseClass;
 class ConnectionClass;
 class SplineDatabaseClass;
 class ClientClass; class SpaceClientClass; class MovieClientClass;
-class ItemInfoClass;
+class ItemInfoClass; class SimpleSceneClass;
 
 #include "co.h"
 
@@ -126,7 +126,7 @@ public:
 	virtual void Set_Debug_Mode(bool on);				// +0x3C 0x728240 (SpaceClientClass's override logs 'Debug mode turned %s.')  // NAME 2: what it does
 	virtual void Add_Object(ClientObjectClass *object);	// +0x40 0x7274D0 (the assert names 'object')  // NAME 2: what it does
 	virtual ClientObjectClass *Remove_Object(unsigned id);	// +0x44 0x727600  // NAME 2: what it does
-	virtual void Add_Effect(EffectClass *effect, int a, int b);	// +0x48 0x727780  // NAME 2: what it does  // NAME 1 [a, b]: handed to the effect
+	virtual void Add_Effect(EffectClass *effect, SimpleSceneClass *scene, CameraClass *camera);	// +0x48 0x727780  // NAME 2 builder [effect 2, scene 2, camera 2]: what it does; the effect's scene / camera setters (0x6E74B0 stores +0x4C, 0x6E6ED0 +0x50) get them, the callers pass the views' scene / camera slots
 	virtual EffectClass *Remove_Effect(unsigned id);	// +0x4C 0x7278F0: every one with the id; returns the last	// NAME 5 thunk probable; was Remove_Effects
 	virtual EffectClass *Get_Effect(unsigned id);	// +0x50 0x727AD0  // NAME 2: what it does
 	virtual void Add_Unknown86C(Unknown86CRecordClass *record);	// +0x54 0x727B40

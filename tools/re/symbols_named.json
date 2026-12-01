@@ -20977,5 +20977,35 @@
   "symbol": "?Unknown_18@ScriptedMovieTaskClass@@UAEPAV1@XZ",
   "evidence": "retyped by AP4B (run 2026-11-30, audit item #4 follow-up): same address, the parameter / return types the callers and overrides show",
   "replaces": "?Unknown_18@ScriptedMovieTaskClass@@UAEHXZ"
+ },
+ {
+  "address": "0x727780",
+  "symbol": "?Add_Effect@ClientClass@@UAEXPAVEffectClass@@PAVSimpleSceneClass@@PAVCameraClass@@@Z",
+  "evidence": "retyped by AP4C (run 2026-11-30, audit item #4 follow-up): same address; Add_Effect hands its two arguments to the effect's scene / camera setters (0x6E74B0 stores the SceneClass * at +0x4C, 0x6E6ED0 the CameraClass * at +0x50), its callers pass the views' scene / camera slots",
+  "replaces": "?Add_Effect@ClientClass@@UAEXPAVEffectClass@@HH@Z"
+ },
+ {
+  "address": "0x6E74B0",
+  "symbol": "?Unknown_6E74B0@EffectClass@@QAEXPAVSceneClass@@@Z",
+  "evidence": "retyped by AP4C (run 2026-11-30, audit item #4 follow-up): same address; Add_Effect hands its two arguments to the effect's scene / camera setters (0x6E74B0 stores the SceneClass * at +0x4C, 0x6E6ED0 the CameraClass * at +0x50), its callers pass the views' scene / camera slots",
+  "replaces": "?Unknown_6E74B0@EffectClass@@QAEXH@Z"
+ },
+ {
+  "address": "0x6E6ED0",
+  "symbol": "?Unknown_6E6ED0@EffectClass@@QAEXPAVCameraClass@@@Z",
+  "evidence": "retyped by AP4C (run 2026-11-30, audit item #4 follow-up): same address; Add_Effect hands its two arguments to the effect's scene / camera setters (0x6E74B0 stores the SceneClass * at +0x4C, 0x6E6ED0 the CameraClass * at +0x50), its callers pass the views' scene / camera slots",
+  "replaces": "?Unknown_6E6ED0@EffectClass@@QAEXH@Z"
+ },
+ {
+  "address": "0x50B740",
+  "symbol": "?Unknown_48@UIViewClass@@UAEPAVSimpleSceneClass@@XZ",
+  "evidence": "retyped by AP4C (run 2026-11-30, audit item #4 follow-up): same address; Add_Effect hands its two arguments to the effect's scene / camera setters (0x6E74B0 stores the SceneClass * at +0x4C, 0x6E6ED0 the CameraClass * at +0x50), its callers pass the views' scene / camera slots",
+  "replaces": "?Unknown_48@UIViewClass@@UAEHXZ"
+ },
+ {
+  "address": "0x50B8E0",
+  "symbol": "?Unknown_7C@MainViewClass@@UAEPAVCameraClass@@XZ",
+  "evidence": "retyped by AP4C (run 2026-11-30, audit item #4 follow-up): same address; Add_Effect hands its two arguments to the effect's scene / camera setters (0x6E74B0 stores the SceneClass * at +0x4C, 0x6E6ED0 the CameraClass * at +0x50), its callers pass the views' scene / camera slots",
+  "replaces": "?Unknown_7C@MainViewClass@@UAEHXZ"
  }
 ]

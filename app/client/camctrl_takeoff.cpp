@@ -112,7 +112,7 @@ void TakeoffCameraControllerClass::Start()
 		G_ASSERT(0);
 	}
 	MainViewClass *view = Client->MainView;
-	Client->Add_Effect(effect, (int)view->Unknown_64(), view->Unknown_7C());
+	Client->Add_Effect(effect, view->Unknown_64(), view->Unknown_7C());
 }
 
 // @0x796440

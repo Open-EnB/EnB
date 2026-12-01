@@ -262,7 +262,7 @@ public:
 	virtual SimpleSceneClass *Unknown_3C() { return(Unknown24); }	// +0x3C 0x50B7C0  // NAME 1 neutral: the +0x24 scene
 	virtual void Unknown_40();							// +0x40 0x65AB10 (the cameras by the view's kind +0x18, then the view plane 0x65B570)
 	virtual LoginUnknown18Class *Unknown_44() { return(NULL); }	// +0x44 0x514D50 (Unknown65B810ViewClass's 0x65B8D0: the client's software mouse)  // NAME 1 neutral: the client's software mouse, 0 here
-	virtual int Unknown_48() { return((int)Unknown24); }	// +0x48 0x50B740 (CLIENT_DAMAGE 100 hands its result to Add_Effect)
+	virtual SimpleSceneClass *Unknown_48() { return(Unknown24); }	// +0x48 0x50B740 (CLIENT_DAMAGE 100 hands its result to Add_Effect's scene)  // NAME 1 neutral: the +0x24 scene, as +0x3C
 	virtual CameraClass *Unknown_4C() { return(Unknown28); }	// +0x4C 0x50B760  // NAME 1 neutral: the +0x28 camera
 	virtual SimpleSceneClass *Unknown_50() { return(Unknown1C); }	// +0x50 0x50B780 (the main view's 0x50BA60 holds its result in a RefCountPtr)  // NAME 1 neutral: the +0x1C scene
 	virtual CameraClass *Unknown_54() { return(Unknown20.Peek()); }	// +0x54 0x50B7A0  // NAME 1 neutral: the +0x20 camera
@@ -551,7 +551,7 @@ public:
 	virtual SimpleSceneClass *Unknown_70() { return(Unknown118); }	// +0x70 0x50B860
 	virtual SimpleSceneClass *Unknown_74() { return(Unknown11C); }	// +0x74 0x50B880
 	virtual SimpleSceneClass *Unknown_78() { return(BridgeScene); }	// +0x78 0x50B8A0
-	virtual int Unknown_7C() { return((int)Camera); }	// +0x7C 0x50B8E0 (OBJECT_EFFECT 9 hands its result to Add_Effect)
+	virtual CameraClass *Unknown_7C() { return(Camera); }	// +0x7C 0x50B8E0 (OBJECT_EFFECT 9 hands its result to Add_Effect's camera)  // NAME 1 neutral: the +0x12C camera, as +0x58
 	virtual void Add_Object(ClientObjectClass *object);		// +0x80 0x514270 SpaceClientClass::Add_Object  // NAME 2: its caller's
 	virtual void Remove_Object(ClientObjectClass *object);	// +0x84 0x514390 SpaceClientClass::Remove_Object  // NAME 2: its caller's
 

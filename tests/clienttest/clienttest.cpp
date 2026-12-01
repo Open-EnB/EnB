@@ -706,9 +706,9 @@ static void Test_Lists(SpaceClientClass *client)
 	EffectClass *e1 = New_Effect(40);
 	EffectClass *e2 = New_Effect(40);
 	EffectClass *e3 = New_Effect(40 + 257);
-	client->Add_Effect(e1, (int)&Fake_View64, (int)Fake_Camera);
-	client->Add_Effect(e2, (int)&Fake_View64, (int)Fake_Camera);
-	client->Add_Effect(e3, (int)&Fake_View64, (int)Fake_Camera);
+	client->Add_Effect(e1, (SimpleSceneClass *)&Fake_View64, (CameraClass *)Fake_Camera);
+	client->Add_Effect(e2, (SimpleSceneClass *)&Fake_View64, (CameraClass *)Fake_Camera);
+	client->Add_Effect(e3, (SimpleSceneClass *)&Fake_View64, (CameraClass *)Fake_Camera);
 	Check(client->Get_Effect(40 + 257) == e3, "Get_Effect 297");
 	Check(client->Find_Effect(40) == e1 || client->Find_Effect(40) == e2, "Find_Effect 40 finds one of the two");
 	EffectClass *last = client->Remove_Effect(40);

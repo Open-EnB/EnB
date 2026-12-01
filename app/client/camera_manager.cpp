@@ -186,7 +186,7 @@ void CameraManagerClass::Unknown_7998B0(int id)
 
 
 		FAIL_IF(!Client->MainView) {return;}
-		CameraClass *cam = (CameraClass *)Client->MainView->Unknown_7C();
+		CameraClass *cam = Client->MainView->Unknown_7C();	// NAME 2 builder
 		FAIL_IF(!cam) {return;}
 		Matrix3D tm = Build_Matrix3D(Orientation);
 		tm.Set_Translation(Position);
@@ -531,7 +531,7 @@ void CameraManagerClass::Unknown_799E40()
 
 
 
-	CameraClass *cam = (CameraClass *)Client->MainView->Unknown_7C();
+	CameraClass *cam = Client->MainView->Unknown_7C();	// NAME 2 builder
 	FAIL_IF(!cam) {return;}
 	cam->Set_Transform(tm);
 	cam->Set_View_Plane(FOV, -1.0f);
