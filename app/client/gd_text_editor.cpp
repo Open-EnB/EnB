@@ -616,16 +616,21 @@ void TextEditorGadget::Unknown_6732F0(float x, float y)
 }
 
 #pragma auto_inline(off)	// 0x6735A0 out of line: the client calls it from 0x672120
-// NOT EXACT: registers (one Client load after the call as the client, 4 rows: ours holds it in esi before test al, the client in eax between test al and je)
+// 0x6735A0: each arm tests its own view; VC6 merges the two equal tests into one and loads Client once before the branch
 // @0x6735A0
 bool TextEditorGadget::Unknown_6735A0(float x, float y)
 {
 	if (Client) {
-		bool in_space = Client->Is_In_Space();	// NAME 2 builder: what it holds
-		SpaceClientClass *client = Client;	// NAME 2 builder: what it holds
-		UIViewClass *view = in_space ? client->StarbaseView : client->MainView;	// NAME 2 builder: what it holds
-		if (view && view->Get_Unknown34() && view->Get_Unknown34()->Unknown_5898F0(x, y)) {
-			return true;
+		if (Client->Is_In_Space()) {
+			UIViewClass *view = Client->StarbaseView;	// NAME 2 builder: what it holds
+			if (view && view->Get_Unknown34() && view->Get_Unknown34()->Unknown_5898F0(x, y)) {
+				return true;
+			}
+		} else {
+			UIViewClass *view = Client->MainView;	// NAME 2 builder: what it holds
+			if (view && view->Get_Unknown34() && view->Get_Unknown34()->Unknown_5898F0(x, y)) {
+				return true;
+			}
 		}
 	}
 	return false;
