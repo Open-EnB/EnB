@@ -10,7 +10,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 5 | the client names it (a string, RTTI, an assert, `__FILE__`, the thunk order) | 1370 | 663 |
 | 4 | unused | 0 | 0 |
 | 3 | two models agree, and the name follows the conventions | 6353 | 0 |
-| 2 | one namer's description of what it is or does | 5590 | 3259 |
+| 2 | one namer's description of what it is or does | 5597 | 3259 |
 | 1 | does not describe: a placeholder, a filler name (untagged declarations score 1 too: declcensus.py) | 18944 | 5376 |
 
 ## For review (score 3 and below)
@@ -19222,6 +19222,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `Get_Accel_Value` | `app/client/cameraeffects.cpp:69` | builder; was Unknown_Accel_Value: the form 0x6E3710 / 0x6E3B60 inline (an int time, converted after the test; AccelClass::Get_Value takes a float) |
 | 2 | `accel` | `app/client/cameraeffects.cpp:69` | builder: parameter of Get_Accel_Value |
 | 2 | `time` | `app/client/cameraeffects.cpp:69` | builder: parameter of Get_Accel_Value |
+| 2 | `camera` | `app/client/cameraeffects.cpp:134` | builder: the view's camera (slot +0x54) |
 | 2 | `max_power` | `app/client/cameraeffects.cpp:303` | builder: the 'MaxShieldPower' field |
 | 2 | `percent` | `app/client/cameraeffects.cpp:305` | builder: the 'ShieldPercent' field |
 | 2 | `des_pos` | `app/client/cammod.h:26` | builder: parameter of Update_Camera |
@@ -19241,6 +19242,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `FactionStruct` | `app/client/cfaction_database.h:32` | describes what it holds |
 | 2 | `Name` | `app/client/cfaction_database.h:34` | the ini key |
 | 2 | `UseCount` | `app/client/cfaction_database.h:40` | describes what it does |
+| 2 | `task` | `app/client/charview.cpp:299` | builder: the login task (KernelTaskClass slot +0x08) |
 | 2 | `MAX_OFFSET` | `app/client/charview.cpp:1269` | builder: the FAIL_IFs' |
 | 2 | `charview.h` | `app/client/charview.h:17` | d24: the header of charview.cpp (its __FILE__ 'e:\build\beta\G\app\Client\charview.cpp') |
 | 2 | `CHARACTER_POPUP_MESSAGE` | `app/client/charview.h:45` | builder: the FAIL_IF's |
@@ -19974,6 +19976,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `Set_Shortcut` | `app/client/gd_scut_proxy.h:42` | what it does |
 | 2 | `Can_Be_Shortcut` | `app/client/gd_scut_proxy.h:44` | what it answers |
 | 2 | `Owner` | `app/client/gd_scut_proxy.h:46` | builder: the assert's |
+| 2 | `mouse` | `app/client/gd_selct.cpp:348` | builder: the view's mouse (slot +0x44 returns the client's Mouse) |
 | 2 | `gd_selct.h` | `app/client/gd_selct.h:17` | d24: header name assumed from the client's gd_selct.cpp |
 | 2 | `SelectGadgetClass` | `app/client/gd_selct.h:27` | class-from-file (D24) for app\Client\gd_selct.cpp, after its GD_SELECT_FONT |
 | 2 | `Is_Over` | `app/client/gd_selct.h:33` | d24: override of the NAME 5 virtual |
@@ -20751,6 +20754,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `RCamera` | `app/client/sbaseview.h:366` | builder: the lights loader's G_ASSERT '!RCamera.Peek()' (0x6A0590) |
 | 2 | `StarbaseSound` | `app/client/sbaseview.h:370` | what it holds |
 | 2 | `INIUsers` | `app/client/sclient.cpp:299` | what it counts |
+| 2 | `position` | `app/client/sclient.cpp:1031` | builder: the main view camera's position |
 | 2 | `state` | `app/client/sclient.cpp:1356` | builder |
 | 2 | `state` | `app/client/sclient.cpp:1365` | builder |
 | 2 | `ChatCommandHelp` | `app/client/sclient.cpp:2365` | 0x745FF0's '/chat' help lines |
@@ -21214,6 +21218,8 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `Set_Time` | `app/client/time_mgr.h:27` | describes what it does |
 | 2 | `In_Date_Range` | `app/client/time_mgr.h:28` | describes what it does |
 | 2 | `Time` | `app/client/time_mgr.h:32` | 0x8191E0's gmtime |
+| 2 | `mouse` | `app/client/tooltip.cpp:237` | builder: the view's mouse (slot +0x44 returns the client's Mouse) |
+| 2 | `mouse` | `app/client/tooltip.cpp:359` | builder: the view's mouse (slot +0x44 returns the client's Mouse) |
 | 2 | `tooltip.h` | `app/client/tooltip.h:17` | d24: header name assumed from the client's tooltip.cpp |
 | 2 | `tutorial_manager.h` | `app/client/tutorial_manager.h:19` | d24: header name assumed from the client's tutorial_manager.cpp |
 | 2 | `TutorialLineStruct` | `app/client/tutorial_manager.h:28` | what it holds (one Speech%d / Text%d pair, 0xC bytes) |
@@ -22116,6 +22122,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `Stop_Flash` | `app/client/ui_verb.h:31` | what it does |
 | 2 | `Process_Input` | `app/client/ui_verb.h:48` | d24: override of the NAME 5 virtual |
 | 2 | `Update_Verb` | `app/client/ui_verb.h:57` | what it does |
+| 2 | `camera` | `app/client/uiview.cpp:233` | builder: the view's camera (slot +0x54) |
 | 2 | `uiview.h` | `app/client/uiview.h:15` | d24: the header of uiview.cpp (its __FILE__ 'e:\build\beta\G\app\Client\uiview.cpp') |
 | 2 | `scene` | `app/client/unknown_515640.h:20` | builder: parameter of HeightGaugeInterfaceClass |
 | 2 | `Activate` | `app/client/unknown_515640.h:22` | d24: override of the NAME 5 virtual |

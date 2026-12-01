@@ -1028,7 +1028,7 @@ void SpaceClientClass::Process_AI()
 	Unknown_7456B0();
 
 	// the third list's records against the main view's camera position: those that refuse go
-	Vector3 position = (MainView->Unknown_7C())->Get_Position();
+	Vector3 position = (MainView->Unknown_7C())->Get_Position();	// NAME 2 builder: the main view camera's position
 	HashNodeClass<Unknown86CRecordClass *> *rnode = InfluenceList.First_Valid();
 	while (rnode && rnode->Next()) {
 		HashNodeClass<Unknown86CRecordClass *> *next = rnode->Next();

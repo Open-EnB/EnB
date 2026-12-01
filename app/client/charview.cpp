@@ -296,7 +296,7 @@ void CharacterViewClass::Init_Interface()
 	CurrentInterface->Unknown_54();
 	Unknown_6B4940(CurrentInterface);
 	(Unknown14->Unknown_08())->Mouse->Unknown_515400();
-	LoginTaskClass *task = Unknown14->Unknown_08(); task->Mouse->Set_Cursor(2);
+	LoginTaskClass *task = Unknown14->Unknown_08(); task->Mouse->Set_Cursor(2);	// NAME 2 builder: the login task (KernelTaskClass slot +0x08)
 }
 
 // 0x679510: Shutdown, as calls to the file's own helpers (inlined; the client calls the deque's pop_front

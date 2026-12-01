@@ -345,7 +345,7 @@ void SelectGadgetClass::Enable(bool on)
 		Edit->Clear();
 		X = 0.0f;
 		Y = 0.0f;
-		LoginUnknown18Class *mouse = View->Unknown_44();
+		LoginUnknown18Class *mouse = View->Unknown_44();	// NAME 2 builder: the view's mouse (slot +0x44 returns the client's Mouse)
 		if (mouse) {
 			X = mouse->HotSpotX;
 			Y = mouse->Unknown20;
