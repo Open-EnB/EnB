@@ -19,9 +19,19 @@ to the first):
               the toolchain, not source. The EH stubs come back when the code is rebuilt and linked.
   exact       a function proven byte for byte: a (file, address) pair in the ledger (D80 ties
               included), or one of D54's `multiple` exact functions (the identical copies)
+  pad-held    a function of docs/data/pad-held.json (D294) that is not exact today: tools/vc6/residue.py
+              measured it byte for byte from this source at some of the 64 c1xx key shifts, not at the one
+              the tree sits on (c2.dll breaks optimizer ties by symbol key % 64, workflow.md 3.4). Which
+              shift the tree sits on moves with any header change, so such a function drops in and out
+              of the ledger without its source changing; the card keeps it apart from `exact` (its own
+              colour and CSV column) and counts it in "bytes rebuilt" and the byte-exact shares, so the
+              chart moves only with what the source proves. The list is as fresh as its last
+              measurement (each handoff).
   NOT EXACT   functions written functionally (docs/data/not-exact.md, D64); an entry's address comes
               from the entry itself (an app function's address right after its `NOT EXACT`, or the
-              `Unknown_XXXXXX` name of the function), else from symbols.json by name, else from its
+              `Unknown_XXXXXX` name of the function), else from the `// @0xADDR` / `// 0xADDR` comment above the
+              function in the source at the entry's line (so a rename does not unplace it), else from
+              symbols.json by name, else from its
               neighbours in the same source file
               (functions of one object are contiguous and in source order); a whole-file entry takes
               the functions app-functions.json attributes to that file; the few entries that
@@ -47,11 +57,11 @@ on a 16-byte boundary (no table start in between). A run holding a 0x00 byte cou
 than 16 bytes or no relocation target falls inside it. The runs come from docs/data/fill-runs.tsv, written
 from client.exe by `progress.py --fill-table` (the card itself still reads committed data only).
 
-"Bytes rebuilt" (the card's first bar and the README line) is exact plus third-party plus linker: what is
+"Bytes rebuilt" (the card's first bar and the README line) is exact plus pad-held plus third-party plus linker: what is
 proven from our source plus what comes back unchanged by linking the same libraries with the same toolchain.
 The bars show the states in DISPLAY order (those three in greens first).
 
-OWN CODE. "Written in C++" (exact plus NOT EXACT) and the byte-exact share quoted beside it (card title,
+OWN CODE. "Written in C++" (exact plus pad-held plus NOT EXACT) and the byte-exact share (exact plus pad-held) quoted beside it (card title,
 second bar, over-time chart, README line) are measured over E&B's own code: `.text` minus third-party minus
 linker, so both reach 100 % when the tree is complete (over all of `.text` they would cap near 84 %). The EH
 stubs stay in linker although our source produces them: they sit apart at 0xAA1C00-0xAE2830 (cheap to
@@ -126,15 +136,17 @@ REGIONS = [
     ('EH stubs', EH[0], EH[1]),
     ('other', EH[1], None),
 ]
-STATES = ('exact', 'notexact', 'stub', 'third', 'linker', 'unattr')      # the history CSV's column order
-DISPLAY = ('exact', 'third', 'linker', 'notexact', 'stub', 'unattr')     # the bars' and legends' order
-REBUILT = ('exact', 'third', 'linker')                                   # 'Bytes rebuilt'
-SHORT = {'exact': 'byte-exact', 'notexact': 'NOT EXACT', 'stub': 'stubbed', 'third': 'CRT / third-party',
-         'linker': 'linker output', 'unattr': 'unattributed'}
-STATE_NAMES = {'exact': 'byte-exact', 'notexact': 'written, NOT EXACT', 'stub': 'stubbed',
+STATES = ('exact', 'padheld', 'notexact', 'stub', 'third', 'linker', 'unattr')     # the history CSV's column order
+DISPLAY = ('exact', 'padheld', 'third', 'linker', 'notexact', 'stub', 'unattr')    # the bars' and legends' order
+REBUILT = ('exact', 'padheld', 'third', 'linker')                                  # 'Bytes rebuilt'
+PROVEN = ('exact', 'padheld')                                                      # the byte-exact shares
+SHORT = {'exact': 'byte-exact', 'padheld': 'pad-held', 'notexact': 'NOT EXACT', 'stub': 'stubbed',
+         'third': 'CRT / third-party', 'linker': 'linker output', 'unattr': 'unattributed'}
+STATE_NAMES = {'exact': 'byte-exact', 'padheld': 'byte-exact at another key shift (pad-held)',
+               'notexact': 'written, NOT EXACT', 'stub': 'stubbed',
                'third': 'CRT and third-party', 'linker': 'linker padding, thunks, EH stubs',
                'unattr': 'unattributed'}
-PRIO = {'unattr': 0, 'third': 1, 'stub': 2, 'notexact': 3, 'exact': 4, 'linker': 5}
+PRIO = {'unattr': 0, 'third': 1, 'stub': 2, 'notexact': 3, 'padheld': 4, 'exact': 5, 'linker': 6}
 CODE = {s: i for i, s in enumerate(sorted(PRIO, key=PRIO.get))}      # byte value in the painted map
 STATE_OF_CODE = {v: k for k, v in CODE.items()}
 
@@ -310,6 +322,14 @@ class Sets:
                 if m:
                     self.notexact.append((m.group(1), int(m.group(2)), m.group(3), line))
         self.stub_addrs = self._stubs()
+        # docs/data/pad-held.json (D294): listed and not exact at this commit. A measured entry counts when it
+        # has an exact shift; an entry of the older hand-kept list (D279, no exact_shifts) counts as listed.
+        self.padheld = set()
+        for e in (src.json(DATA + '/pad-held.json', {}) or {}).get('pairs', []):
+            if isinstance(e, dict) and e.get('address') and e.get('exact_shifts', True):
+                self.padheld.add(hexint(e['address']))
+        self.padheld -= self.exact | self.amb
+        self.proven = self.exact | self.padheld          # what a NOT EXACT entry is never placed on
 
     def _stubs(self):
         out = set()
@@ -348,13 +368,42 @@ def own_address(func, row):
     return int(m.group(1), 16) if m else None
 
 
+SRC_ADDR = (re.compile(r'^\s*//\s*@0x([0-9A-Fa-f]{6})\b'), re.compile(r'^\s*//\s*0x([0-9A-Fa-f]{6})\b'))
+
+
+def source_address(lines, line):
+    """The address comment (`// @0xADDR`, or a line starting `// 0xADDR`) of the function a NOT EXACT marker at
+    `line` (1-based) belongs to: a line of the comment block the marker sits in. None when the block has none (a header's inline function, a marker
+    inside a body, an older file)."""
+    i = line - 1
+    if not 0 <= i < len(lines) or not lines[i].lstrip().startswith('//'):
+        return None
+    lo = i
+    while lo > 0 and lines[lo - 1].lstrip().startswith('//'):
+        lo -= 1
+    hi = i
+    while hi + 1 < len(lines) and lines[hi + 1].lstrip().startswith('//'):
+        hi += 1
+    for pat in SRC_ADDR:                 # the `@` form first: a line starting with a bare address may name a callee
+        for k in range(lo, hi + 1):
+            m = pat.match(lines[k])
+            if m:
+                return int(m.group(1), 16)
+    return None
+
+
 def locate_notexact(tab, sets):
     """Addresses of the NOT EXACT functions: ({address}, unresolved entry count)."""
     found, unresolved = set(), 0
     by_file = {}
+    texts = {}
     for path, line, func, row in sets.notexact:
         own = own_address(func, row)
-        if own is not None and own in tab.app_funcs and own not in sets.exact:
+        if own is None and func != '(whole file)':
+            if path not in texts:
+                texts[path] = (sets.src.read(path) or b'').decode('utf-8', 'replace').split('\n')
+            own = source_address(texts[path], line)
+        if own is not None and own in tab.app_funcs and own not in sets.proven:
             found.add(own)
             continue
         by_file.setdefault(path, []).append((line, func))
@@ -367,13 +416,13 @@ def locate_notexact(tab, sets):
         anchors = None
         for line, func in entries:
             if func == '(whole file)':
-                got = [a for a in appfile.get(path, []) if a not in sets.exact]
+                got = [a for a in appfile.get(path, []) if a not in sets.proven]
                 if got:
                     found |= set(got)
                 else:
                     unresolved += 1
                 continue
-            cand = [a for a, src in tab.names.get(func, []) if src != 'exact' and a not in sets.exact]
+            cand = [a for a, src in tab.names.get(func, []) if src != 'exact' and a not in sets.proven]
             if cand:
                 found |= set(cand)
                 continue
@@ -421,12 +470,12 @@ def place_by_anchor(tab, sets, anchors, line, taken):
         for a in app[i:]:
             if hi is not None and a >= hi:
                 return None
-            if a not in sets.exact and a not in taken:
+            if a not in sets.proven and a not in taken:
                 return a
         return None
     j = bisect.bisect_left(app, hi)
     for a in reversed(app[:j]):
-        if a not in sets.exact and a not in taken:
+        if a not in sets.proven and a not in taken:
             return a
     return None
 
@@ -579,6 +628,8 @@ def measure(src, tab, label='', fill=True):
         ne_sizes.append(tab.size(a))
     ne_sizes.sort()
     avg = ne_sizes[len(ne_sizes) // 2] if ne_sizes else 0       # the median: a few 10 KB functions skew the mean
+    for a in sets.padheld:
+        paint(buf, tab, a, a + tab.size(a), CODE['padheld'])
     for a in sets.exact | sets.amb:
         paint(buf, tab, a, a + tab.size(a), CODE['exact'])
     fill_stats = charge_fill(buf, tab) if fill else None
@@ -595,6 +646,7 @@ def measure(src, tab, label='', fill=True):
     r.fill = fill_stats
     r.located = len(located)
     r.exact_functions = len(sets.exact | sets.amb)
+    r.padheld_functions = len(sets.padheld)
     r.total = tab.text_size
     return r
 
@@ -602,6 +654,12 @@ def measure(src, tab, label='', fill=True):
 def own_code(total, counts):
     """E&B's own code (OWN CODE above): .text minus third-party minus linker."""
     return total - counts['third'] - counts['linker']
+
+
+def proven(counts):
+    """Bytes proven from our source, exact plus pad-held, of a counts dict or a history row (a row written
+    before the pad-held state has no such column: 0)."""
+    return sum(int(counts.get(s) or counts.get('bytes_' + s) or 0) for s in PROVEN)
 
 
 def region_table(r):
@@ -686,22 +744,22 @@ def names_summary():
 # ------------------------------------------------------------------------------------ SVG
 
 FONT = "-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans',Helvetica,Arial,sans-serif"
-COLORS = {'exact': '#3fb950', 'notexact': '#d29922', 'stub': '#a371f7', 'third': '#238636',
+COLORS = {'exact': '#3fb950', 'padheld': '#7ee787', 'notexact': '#d29922', 'stub': '#a371f7', 'third': '#238636',
           'linker': '#1b4d2b', 'unattr': '#30363d'}
-COLORS_LIGHT = {'exact': '#1a7f37', 'third': '#4ac26b', 'linker': '#aceebb', 'unattr': '#d0d7de'}
+COLORS_LIGHT = {'exact': '#1a7f37', 'padheld': '#2da44e', 'third': '#4ac26b', 'linker': '#aceebb', 'unattr': '#d0d7de'}
 NAME_COLORS = {5: '#2ea043', 4: '#56d364', 3: '#d29922', 2: '#f0883e', 1: '#f85149', 0: '#6e7681'}
 NAME_LABELS = {5: '5 client-named', 4: '4 unused', 3: '3 two models agree',
                2: '2 descriptive', 1: '1 placeholder', 0: 'untagged (1)'}
 STYLE = '''  <style>
     .card { fill: #0d1117; stroke: #30363d; } .strong { fill: #f0f6fc; } .muted { fill: #8b949e; }
     .grid { stroke: #30363d; } .up { fill: #3fb950; } .down { fill: #f85149; }
-    .s-exact { fill: #3fb950; } .s-notexact { fill: #d29922; } .s-stub { fill: #a371f7; }
+    .s-exact { fill: #3fb950; } .s-padheld { fill: #7ee787; } .s-notexact { fill: #d29922; } .s-stub { fill: #a371f7; }
     .s-third { fill: #238636; } .s-linker { fill: #1b4d2b; } .s-unattr { fill: #30363d; }
     .l-exact { stroke: #3fb950; } .l-written { stroke: #58a6ff; }
     @media (prefers-color-scheme: light) {
       .card { fill: #ffffff; stroke: #d0d7de; } .strong { fill: #1f2328; } .muted { fill: #59636e; }
       .grid { stroke: #d0d7de; } .up { fill: #1a7f37; } .down { fill: #cf222e; }
-      .s-exact { fill: #1a7f37; } .s-third { fill: #4ac26b; } .s-linker { fill: #aceebb; } .s-unattr { fill: #d0d7de; }
+      .s-exact { fill: #1a7f37; } .s-padheld { fill: #2da44e; } .s-third { fill: #4ac26b; } .s-linker { fill: #aceebb; } .s-unattr { fill: #d0d7de; }
       .l-exact { stroke: #1a7f37; } .l-written { stroke: #0969da; }
     }
   </style>
@@ -750,13 +808,14 @@ def render_card(r, names, hist, today_label):
     c, tot = r.counts, r.total
     rebuilt = sum(c[s] for s in REBUILT)
     rebuilt_p = pct(rebuilt, tot)
-    written = c['exact'] + c['notexact']
+    exact = proven(c)
+    written = exact + c['notexact']
     own = own_code(tot, c)
     delta = ''
     prev = [h for h in hist if h['date'] < today_label]
     if prev:
         p = prev[-1]
-        d = rebuilt_p - pct(sum(int(p['bytes_' + s]) for s in REBUILT), int(p['text_bytes']) or tot)
+        d = rebuilt_p - pct(sum(int(p.get('bytes_' + s) or 0) for s in REBUILT), int(p['text_bytes']) or tot)
         if abs(d) >= 0.005:
             delta = '<tspan class="%s" dx="10" font-size="13" font-weight="600">%s %.2f</tspan>' % (
                 'up' if d >= 0 else 'down', '▲' if d >= 0 else '▼', abs(d))
@@ -764,10 +823,10 @@ def render_card(r, names, hist, today_label):
     ntot = sum(eb.values()) or 1
     W, H = 880, 536
     o = [svg_open(W, H, 'Earth & Beyond client rebuild: %.2f%% of .text rebuilt; of our own code %.2f%% byte-exact, '
-                  '%.2f%% written in C++' % (rebuilt_p, pct(c['exact'], own), pct(written, own)),
+                  '%.2f%% written in C++' % (rebuilt_p, pct(exact, own), pct(written, own)),
                   '%s of %s bytes of client.exe .text are rebuilt: %s byte for byte from source, the rest runtime libraries '
                   'and linker output; of the %s bytes of E&B\'s own code (.text less runtime and linker output) %s are '
-                  'written in C++.' % (fmt(rebuilt), fmt(tot), fmt(c['exact']), fmt(own), fmt(written)))]
+                  'written in C++.' % (fmt(rebuilt), fmt(tot), fmt(exact), fmt(own), fmt(written)))]
     o.append('    <text x="28" y="30" class="muted" font-size="13" font-weight="600" letter-spacing="1.3">'
              'EARTH &amp; BEYOND CLIENT · REBUILD PROGRESS</text>\n')
     # bar 1
@@ -776,6 +835,8 @@ def render_card(r, names, hist, today_label):
     o.append('    ' + stacked(28, 74, 824, 16, [(s, c[s]) for s in DISPLAY]) + '\n')
     lx = 28
     for s in DISPLAY:
+        if not c[s]:                    # no legend entry for an empty state (the row holds six)
+            continue
         label = '%s %.1f%%' % (SHORT[s], pct(c[s], tot))
         o.append('    <rect x="%d" y="100" width="9" height="9" rx="2" class="s-%s"/>' % (lx, s))
         o.append('<text x="%d" y="108.5" class="muted" font-size="11.5">%s</text>\n' % (lx + 14, esc(label)))
@@ -784,16 +845,16 @@ def render_card(r, names, hist, today_label):
              % (fmt(rebuilt), fmt(tot)))
     o.append('    <text x="28" y="143" class="muted" font-size="12.5">%s KB byte-exact '
              'from source, %s KB runtime and D3DX, %s KB the linker\'s thunks, padding and EH stubs.</text>\n'
-             % (fmt(c['exact'] // 1024), fmt(c['third'] // 1024), fmt(c['linker'] // 1024)))
+             % (fmt(exact // 1024), fmt(c['third'] // 1024), fmt(c['linker'] // 1024)))
     # bar 2
     o.append('    <text x="28" y="164" class="strong" font-size="15" font-weight="600">Written in C++'
              '<tspan class="muted" font-size="12.5" font-weight="400" dx="8">of E&amp;B\'s own code</tspan></text>\n')
     o.append('    <text x="852" y="164" class="strong" font-size="20" font-weight="700" text-anchor="end">%.2f%%</text>\n' % pct(written, own))
-    o.append('    ' + stacked(28, 174, 824, 16, [('exact', c['exact']), ('notexact', c['notexact']),
-                                                  ('unattr', own - written)]) + '\n')
-    o.append('    <text x="28" y="208" class="muted" font-size="12.5">Own code = .text less runtime and linker output (%s bytes): '
-             '%.2f%% byte-exact + %.2f%% NOT EXACT (D64); stubs not counted.</text>\n'
-             % (fmt(own), pct(c['exact'], own), pct(c['notexact'], own)))
+    o.append('    ' + stacked(28, 174, 824, 16, [('exact', c['exact']), ('padheld', c['padheld']),
+                                                  ('notexact', c['notexact']), ('unattr', own - written)]) + '\n')
+    o.append('    <text x="28" y="208" class="muted" font-size="12.5">Own code (.text less runtime and linker, %s bytes): '
+             '%.2f%% byte-exact (%.2f%% pad-held, D294) + %.2f%% NOT EXACT (D64); no stubs.</text>\n'
+             % (fmt(own), pct(exact, own), pct(c['padheld'], own), pct(c['notexact'], own)))
     # bar 3: names
     unt = eb[0]
     o.append('    <text x="28" y="248" class="strong" font-size="15" font-weight="600">Readable names (certainty scale)</text>\n')
@@ -857,8 +918,8 @@ def render_chart(hist):
         o.append('  </g>\n</svg>\n')
         return ''.join(o)
     own = [own_code(int(h['text_bytes']), {s: int(h['bytes_' + s]) for s in ('third', 'linker')}) for h in rows]
-    ex = [pct(int(h['bytes_exact']), n) for h, n in zip(rows, own)]
-    wr = [pct(int(h['bytes_exact']) + int(h['bytes_notexact']), n) for h, n in zip(rows, own)]
+    ex = [pct(proven(h), n) for h, n in zip(rows, own)]
+    wr = [pct(proven(h) + int(h['bytes_notexact']), n) for h, n in zip(rows, own)]
     top = max(wr + ex + [1.0])
     step = next(s for s in (1, 2, 5, 10, 20, 25, 50) if top / s <= 5)
     ymax = min(100, -(-top // step) * step)          # a share never passes 100 %
@@ -961,8 +1022,8 @@ def render_map(r):
     y += 20
     # columns: (x, anchor, header)
     cols = [(28, 'start', 'Region'), (150, 'start', 'Address range'), (330, 'end', 'KB'), (400, 'end', 'exact'),
-            (480, 'end', 'CRT/3rd'), (550, 'end', 'linker'), (630, 'end', 'NOT EX.'), (690, 'end', 'stub'),
-            (770, 'end', 'unattr.')]
+            (470, 'end', 'pad-held'), (540, 'end', 'CRT/3rd'), (605, 'end', 'linker'), (680, 'end', 'NOT EX.'),
+            (735, 'end', 'stub'), (810, 'end', 'unattr.')]
     for x, an, hd in cols:
         body.append('    <text x="%d" y="%d" text-anchor="%s" class="muted" font-size="11" font-weight="600">%s</text>\n'
                     % (x, y, an, hd))
@@ -1007,9 +1068,9 @@ def update_readme(r, names):
             "**%.2f%%** is byte-exact (%s functions) and **%.2f%%** written in C++. "
             "Of %s declarations in E&B's code, **%.1f%%** score 5 on the name-certainty scale "
             "(%.1f%% carry no tag yet)."
-            % (datetime.date.today().isoformat(), pct(sum(c[s] for s in REBUILT), tot), pct(c['exact'], tot),
-               pct(c['third'] + c['linker'], tot), pct(c['exact'], own), fmt(r.exact_functions),
-               pct(c['exact'] + c['notexact'], own), fmt(ntot), pct(eb[5] + eb[4], ntot), pct(eb[0], ntot)))
+            % (datetime.date.today().isoformat(), pct(sum(c[s] for s in REBUILT), tot), pct(proven(c), tot),
+               pct(c['third'] + c['linker'], tot), pct(proven(c), own), fmt(r.exact_functions),
+               pct(proven(c) + c['notexact'], own), fmt(ntot), pct(eb[5] + eb[4], ntot), pct(eb[0], ntot)))
     a, b = '<!-- progress:start -->', '<!-- progress:end -->'
     i, j = t.find(a), t.find(b)
     if i < 0 or j < 0:
@@ -1055,10 +1116,11 @@ def main():
     print('.text %s bytes' % fmt(r.total))
     for s in DISPLAY:
         print('  %-30s %10s  %6.2f%%' % (STATE_NAMES[s], fmt(c[s]), pct(c[s], r.total)))
-    print('  rebuilt (exact + third-party + linker): %.2f%%' % pct(sum(c[s] for s in REBUILT), r.total))
+    print('  rebuilt (exact + pad-held + third-party + linker): %.2f%%' % pct(sum(c[s] for s in REBUILT), r.total))
     own = own_code(r.total, c)
-    print('  own code (.text less third-party and linker): %s bytes; byte-exact %.2f%%, written in C++ (exact + NOT EXACT) '
-          '%.2f%%' % (fmt(own), pct(c['exact'], own), pct(c['exact'] + c['notexact'], own)))
+    print('  own code (.text less third-party and linker): %s bytes; byte-exact (with pad-held) %.2f%%, written in C++ '
+          '(exact + pad-held + NOT EXACT) %.2f%%' % (fmt(own), pct(proven(c), own), pct(proven(c) + c['notexact'], own)))
+    print('  pad-held functions %d (docs/data/pad-held.json, not exact at this commit)' % r.padheld_functions)
     print('  exact functions %s, pairs %s; NOT EXACT located %d, unplaced %d (median %d bytes); sizes estimated for %d functions'
           % (fmt(r.exact_functions), fmt(r.sets.pairs), r.located, r.unresolved, r.avg_ne, r.tab.estimated_sizes))
     if r.fill:
