@@ -232,7 +232,7 @@ void UIRefineryClass::Deactivate()
 
 // (the set-field find: auxdata.h's Unknown_Find_Set_Field; BD1, was this file's copy Unknown_Find_Valid)
 template<class C> inline C *Unknown_Manu_Raw_Field(DeltaContainer *const &root, const char *name) { AuxDataName n(name); DeltaContainer *r = root; return(Unknown_Find_Field<C>(r, n)); } template<class C> inline C *Unknown_Manu_Raw(DeltaContainer *const &root, const char *name) { return(Unknown_Manu_Raw_Field<C>(root, name)); }	// NAME 1: neutral (D10): as ui_manu.cpp's
-template<class C> C *Unknown_Find_Changed(DeltaContainer *root, const AuxDataName &name) { C *t = Unknown_Find_Field<C>(root, name); if (t && t->Version > VERSION_VALID) return(t); return(NULL); }	// NAME 1 neutral [t 1]: neutral (D10): 0x5EEBA0 (out of line after 0x5EDFD0)
+template<class C> C *Unknown_Find_Changed(DeltaContainer *root, const AuxDataName &name) { C *t = Unknown_Find_Field<C>(root, name); if (t && t->ChangeState > DELTA_APPLIED) return(t); return(NULL); }	// NAME 1 neutral [t 1]: neutral (D10): 0x5EEBA0 (out of line after 0x5EDFD0)
 
 // @0x5EC6D0
 void UIRefineryClass::Unknown_60()
@@ -250,7 +250,7 @@ void UIRefineryClass::Unknown_60()
 		if (Unknown0AF0 == 1) {
 			AuxDataName name("ManufactureComponents");
 			UIManuComponentsClass *components = Unknown_Find_Field<UIManuComponentsClass>(TargetAuxData, name);
-			if (components && components->Version > VERSION_VALID) {
+			if (components && components->ChangeState > DELTA_APPLIED) {
 				Unknown0AF0 = 0;
 				Update_Buttons();
 				if (!TutorialPlayed) {
@@ -261,7 +261,7 @@ void UIRefineryClass::Unknown_60()
 		}
 		if (Unknown0AF0 == 3) {
 			AuxDataName name("Validity");
-			DeltaTemplateClass<UnknownB01394Enum> *found = Unknown_Find_Field<DeltaTemplateClass<UnknownB01394Enum> >(TargetAuxData, name); DeltaTemplateClass<UnknownB01394Enum> *validity = (found && found->Version) ? found : NULL;	// NAME 2 builder [found 2, validity 2]
+			DeltaTemplateClass<UnknownB01394Enum> *found = Unknown_Find_Field<DeltaTemplateClass<UnknownB01394Enum> >(TargetAuxData, name); DeltaTemplateClass<UnknownB01394Enum> *validity = (found && found->ChangeState) ? found : NULL;	// NAME 2 builder [found 2, validity 2]
 			int value = validity->Value;
 			if (Is_Validity_Attempt((UnknownB01394Enum)value)) {
 				Unknown0AF0 = 0;
@@ -272,7 +272,7 @@ void UIRefineryClass::Unknown_60()
 			}
 		}
 		goto slider;
-	} else if (((DeltaItem *)TargetAuxData)->Version <= VERSION_VALID) {
+	} else if (((DeltaItem *)TargetAuxData)->ChangeState <= DELTA_APPLIED) {
 		goto slider;
 	}
 refresh:
@@ -439,9 +439,9 @@ void UIRefineryClass::Update_Buttons()
 	go = Create_Peek(TheFontManager->Get_Style(Unknown_B85C48[1], InterfaceMesh->Peek_Mesh_Object()));
 	RefCountPtr<FontSys> stack = Create_Peek(TheFontManager->Get_Style(Unknown_B85C48[2], InterfaceMesh->Peek_Mesh_Object()));
 	DeltaTemplateClass<UnknownB01394Enum> *v = Unknown_Manu_Raw<DeltaTemplateClass<UnknownB01394Enum> >(TargetAuxData, "Validity");
-	DeltaTemplateClass<UnknownB01394Enum> *validity = (v && v->Version) ? v : NULL;	// NAME 2 builder [validity 2]
+	DeltaTemplateClass<UnknownB01394Enum> *validity = (v && v->ChangeState) ? v : NULL;	// NAME 2 builder [validity 2]
 	UIManuTechLevelFilterClass *n = Unknown_Manu_Raw<UIManuTechLevelFilterClass>(TargetAuxData, "AdditionalIterations");
-	UIManuTechLevelFilterClass *iterations = (n && n->Version) ? n : NULL;	// NAME 2 builder [iterations 2]
+	UIManuTechLevelFilterClass *iterations = (n && n->ChangeState) ? n : NULL;	// NAME 2 builder [iterations 2]
 	bool can_go;
 	bool can_stack;
 	can_go = validity && validity->Value == 13;
@@ -619,7 +619,7 @@ void UIRefineryClass::Unknown_5EDCC0()
 {
 	MoneyType credits;	// NAME 2 builder
 	DeltaTemplateClass<MoneyType> *money = Unknown_Manu_Raw<DeltaTemplateClass<MoneyType> >((DeltaContainer *)Client->As_Space_Client()->AuxData, "Money");	// NAME 2 builder
-	if (money && money->Version) {
+	if (money && money->ChangeState) {
 		credits = money->Value;
 	}
 	int index; Set_Text(index = 0, true, credits.Amount_As_Text(false).c_str()); // NAME 1 [index]: neutral (D10)

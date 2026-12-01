@@ -24066,10 +24066,10 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `delta.h` | `app/shared/auxdata/delta.h:19` | d24: header name assumed from the client's delta.cpp |
 | 2 | `DeltaVisitorClass` | `app/shared/auxdata/delta.h:38` | describes what it does |
 | 2 | `delta` | `app/shared/auxdata/delta.h:42` | builder: parameter of Visit |
-| 2 | `DeltaVersionType` | `app/shared/auxdata/delta.h:68` | builder: the values the code stores and compares |
-| 2 | `VERSION_INVALID` | `app/shared/auxdata/delta.h:70` | builder: after the client's Is_Valid() |
-| 2 | `VERSION_VALID` | `app/shared/auxdata/delta.h:71` | builder: after the client's Is_Valid() |
-| 2 | `VERSION_CHANGED` | `app/shared/auxdata/delta.h:72` | builder |
+| 2 | `DeltaChangeStateType` | `app/shared/auxdata/delta.h:68` | builder: the user's names (no client string names them); reset every frame, not monotonic |
+| 2 | `DELTA_UNSET` | `app/shared/auxdata/delta.h:70` | builder: the user's name; set by the constructor and Invalidate |
+| 2 | `DELTA_APPLIED` | `app/shared/auxdata/delta.h:71` | builder: the user's name; set by the per-frame step |
+| 2 | `DELTA_CHANGED` | `app/shared/auxdata/delta.h:72` | builder: the user's name; set when an update brings the field |
 | 2 | `DeltaItem` | `app/shared/auxdata/delta.h:79` | builder |
 | 2 | `name` | `app/shared/auxdata/delta.h:79` | builder: parameter of DeltaItem |
 | 2 | `DeltaItem` | `app/shared/auxdata/delta.h:81` | builder |
@@ -24087,7 +24087,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `delta` | `app/shared/auxdata/delta.h:99` | builder: parameter of On_Validate |
 | 2 | `delta` | `app/shared/auxdata/delta.h:100` | builder: parameter of On_Invalidate |
 | 2 | `Name` | `app/shared/auxdata/delta.h:104` | describes what it does |
-| 2 | `Version` | `app/shared/auxdata/delta.h:106` | builder; was Unknown70: counted up per change, compared with the change tables' Stamp |
+| 2 | `ChangeState` | `app/shared/auxdata/delta.h:106` | builder: the user's name (2026-12-01; no client string names it): reset to DELTA_APPLIED every frame, to DELTA_UNSET by Invalidate, so a change state, not a version; was Version, Unknown70 |
 | 2 | `EncoderMask` | `app/shared/auxdata/delta.h:110` | builder; was Unknown80 |
 | 2 | `DeltaContainer` | `app/shared/auxdata/delta.h:117` | builder |
 | 2 | `name` | `app/shared/auxdata/delta.h:117` | builder: parameter of DeltaContainer |

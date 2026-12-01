@@ -56,7 +56,7 @@ bool SkillDataPeekClass::Unknown_6A5440()
 	if (!List) {
 		return(false);
 	}
-	return(List->Version > VERSION_VALID);
+	return(List->ChangeState > DELTA_APPLIED);
 }
 
 // 0x6A5470
@@ -66,7 +66,7 @@ bool SkillDataPeekClass::Unknown_6A5470(int skill)
 	if (!d) {
 		return(false);
 	}
-	return(d->Version > VERSION_VALID);
+	return(d->ChangeState > DELTA_APPLIED);
 }
 
 // 0x6A54B0
@@ -187,8 +187,8 @@ DeltaContainer *SkillDataPeekClass::Get_Skill(int skill)
 	DeltaContainer *dcont = dskill->As_Container();
 
 	FAIL_IF(!dcont) return(0);
-	if (dcont->Version) {
-		Status = (dcont->Version > VERSION_VALID) ? 0 : 1;
+	if (dcont->ChangeState) {
+		Status = (dcont->ChangeState > DELTA_APPLIED) ? 0 : 1;
 	}
 	return(dcont);
 }
@@ -212,8 +212,8 @@ DeltaItem *SkillDataPeekClass::Get_Field(int skill, int field)  // NAME 2 builde
 		Status = 2;
 		return(0);
 	}
-	if (dskill->Version) {
-		Status = (dskill->Version > VERSION_VALID) ? 0 : 1;
+	if (dskill->ChangeState) {
+		Status = (dskill->ChangeState > DELTA_APPLIED) ? 0 : 1;
 		return(dskill);
 	}
 	Status = 2;

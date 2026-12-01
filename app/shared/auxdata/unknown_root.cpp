@@ -135,7 +135,7 @@ UnknownSendRootClass::~UnknownSendRootClass()
 LinearBuffer *UnknownSendRootClass::Encode_Changes(unsigned int time)
 {
 	Changes->Time = time;
-	if (Changes->Root->Dirty || Changes->Delta->Version != Changes->Root->Stamp) {
+	if (Changes->Root->Dirty || Changes->Delta->ChangeState != Changes->Root->Stamp) {
 		Changes->Scan();
 	}
 	if (Changes->Entries[Unknown7C].Changed > 0) {

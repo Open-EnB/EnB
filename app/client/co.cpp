@@ -492,7 +492,7 @@ Matrix3D ClientObjectClass::Unknown_28(bool thrust)
 			bool on = false;
 
 			DeltaTemplateClass<int> *t = Find_Aux((DeltaTemplateClass<int> *)NULL, this, "EngineThrustState");
-			if (t && t->Version) {
+			if (t && t->ChangeState) {
 				bool full = (t->Value == 2);
 				on = (t->Value == 1 || Unknown_6FC970());
 				if (full) {
@@ -831,7 +831,7 @@ float ClientObjectClass::Unknown_6F4290()
 }
 
 
-template<class C> inline C *Unknown_Find_Valid(DeltaContainer *root, const AuxDataName &name) { C *t = Unknown_Find_Field<C>(root, name); if (t && t->Version) return(t); return(NULL); }	// NAME 1 neutral [t 1]: neutral (D10)
+template<class C> inline C *Unknown_Find_Valid(DeltaContainer *root, const AuxDataName &name) { C *t = Unknown_Find_Field<C>(root, name); if (t && t->ChangeState) return(t); return(NULL); }	// NAME 1 neutral [t 1]: neutral (D10)
 #include "sclient.h"
 #define RSTRACK_CLASSID	0x10001	// NAME 2: the class id the handlers test
 #include "assetmgr.h"
@@ -1184,7 +1184,7 @@ bool ClientObjectClass::Is_In_PVP()
 {
 	AuxDataName name("IsInPVP");
 	DeltaTemplateClass<bool> *t = Unknown_Find_Field<DeltaTemplateClass<bool> >((DeltaContainer *)AuxData, name);
-	if (t && t->Version) return(t->Value);
+	if (t && t->ChangeState) return(t->Value);
 	return(false);
 }
 
@@ -1203,7 +1203,7 @@ bool ClientObjectClass::Unknown_6F5F60()
 	AuxDataName name("IsInPVP");
 	DeltaTemplateClass<bool> *t = Unknown_Find_Field<DeltaTemplateClass<bool> >((DeltaContainer *)AuxData, name);
 	// the valid test as one ternary inside the compare: the client's ja over the NULL store and the duplicated setne tail
-	return((t && t->Version > VERSION_VALID ? t : NULL) != NULL);
+	return((t && t->ChangeState > DELTA_APPLIED ? t : NULL) != NULL);
 }
 
 
@@ -1449,13 +1449,13 @@ template<class C> static inline C *Unknown_Find_Inner(DeltaContainer *root, cons
 	DeltaContainer *r = root; C *t = Unknown_Find_Field<C>(r, name); if (!t) return(NULL); return(t);
 }
 static inline bool Unknown_Read_Changed_2L(ClientObjectClass *o, const AuxDataName &name, int &out) {	// NAME 1: neutral (D10)
-	DeltaContainer *r = (DeltaContainer *)o->AuxData; DeltaTemplateClass<int> *t = Unknown_Find_Inner<DeltaTemplateClass<int> >(r, name); o->Get_Game_ID(); if (!t || t->Version <= VERSION_VALID) return(false); out = t->Value; return(true);	// dead Get_Game_ID() spends inline budget (D272)	// NAME 2 builder [r 1, t 1]
+	DeltaContainer *r = (DeltaContainer *)o->AuxData; DeltaTemplateClass<int> *t = Unknown_Find_Inner<DeltaTemplateClass<int> >(r, name); o->Get_Game_ID(); if (!t || t->ChangeState <= DELTA_APPLIED) return(false); out = t->Value; return(true);	// dead Get_Game_ID() spends inline budget (D272)	// NAME 2 builder [r 1, t 1]
 }
 static inline bool Unknown_Check_Global_2L(ClientObjectClass *o, const AuxDataName &name) {	// NAME 1: neutral (D10)
-	DeltaContainer *r = (DeltaContainer *)o->AuxData; DeltaTemplateClass<int> *t = Unknown_Find_Inner<DeltaTemplateClass<int> >(r, name); o->Get_Game_ID(); if (!t || t->Version <= VERSION_VALID) return(false); if (o->Unknown128) return(false); o->WarpState = t->Value; return(true);	// NAME 2 builder [r 1, t 1]
+	DeltaContainer *r = (DeltaContainer *)o->AuxData; DeltaTemplateClass<int> *t = Unknown_Find_Inner<DeltaTemplateClass<int> >(r, name); o->Get_Game_ID(); if (!t || t->ChangeState <= DELTA_APPLIED) return(false); if (o->Unknown128) return(false); o->WarpState = t->Value; return(true);	// NAME 2 builder [r 1, t 1]
 }
 template<class C> static inline C *Unknown_Find_Valid_2L(ClientObjectClass *o, const AuxDataName &name) {	// NAME 1: neutral (D10)
-	DeltaContainer *r = (DeltaContainer *)o->AuxData; C *t = Unknown_Find_Inner<C>(r, name); o->Get_Game_ID(); if (!t || !t->Version) return(NULL); return(t);	// NAME 2 builder [r 1, t 1]
+	DeltaContainer *r = (DeltaContainer *)o->AuxData; C *t = Unknown_Find_Inner<C>(r, name); o->Get_Game_ID(); if (!t || !t->ChangeState) return(NULL); return(t);	// NAME 2 builder [r 1, t 1]
 }
 
 
@@ -1682,19 +1682,19 @@ void ClientObjectClass::Unknown_6FC9A0()
 {
 	DeltaLightClass *aux = (DeltaLightClass *)AuxData;	// NAME 2 builder: a light's aux root (CREATE type 8)
 	LightClass *light = (LightClass *)RenderObject;	// NAME 2 builder: its model, a ww3d2 light (+0x98 Intensity ... +0xC8 FarAttenStart)
-	if (aux->Intensity.Version > VERSION_VALID) {
+	if (aux->Intensity.ChangeState > DELTA_APPLIED) {
 		light->Set_Intensity(aux->Intensity.Value);
 	}
-	if (aux->DiffuseRGB.Version > VERSION_VALID) {
+	if (aux->DiffuseRGB.ChangeState > DELTA_APPLIED) {
 		light->Set_Diffuse(aux->DiffuseRGB.Value);
 	}
-	if (aux->SpecularRGB.Version > VERSION_VALID) {
+	if (aux->SpecularRGB.ChangeState > DELTA_APPLIED) {
 		light->Set_Specular(aux->SpecularRGB.Value);
 	}
-	if (aux->AmbientRGB.Version > VERSION_VALID) {
+	if (aux->AmbientRGB.ChangeState > DELTA_APPLIED) {
 		light->Set_Ambient(aux->AmbientRGB.Value);
 	}
-	if (aux->Attenuation.Version > VERSION_VALID || aux->AttenuationFactors.Version > VERSION_VALID) {
+	if (aux->Attenuation.ChangeState > DELTA_APPLIED || aux->AttenuationFactors.ChangeState > DELTA_APPLIED) {
 		switch (aux->Attenuation.Value) {
 			case 0:
 				light->Set_Far_Attenuation_Range(1000000.0f, 1000000.0f);
@@ -1781,7 +1781,7 @@ void ClientObjectClass::Unknown_6FD2C0()
 	Unknown_6FDBD0();
 	Unknown_6FE1E0();
 }
-template<class C> static inline C *Unknown_Find_Changed(DeltaContainer *root, const AuxDataName &name) { C *t = Unknown_Find_Inner<C>(root, name); if (t) { if (t->Version > VERSION_VALID) { return(t); } } return(NULL); }	// NAME 1 neutral [t 1]: neutral (D10): a field under root that changed (+0x70 > 1), else NULL (as auxdata.h's Unknown_Find_Set_Field over the NULL-tail Unknown_Find_Inner: 0x6FD310's damage pools, the client's Cast-success test below each pool's loop)
+template<class C> static inline C *Unknown_Find_Changed(DeltaContainer *root, const AuxDataName &name) { C *t = Unknown_Find_Inner<C>(root, name); if (t) { if (t->ChangeState > DELTA_APPLIED) { return(t); } } return(NULL); }	// NAME 1 neutral [t 1]: neutral (D10): a field under root that changed (+0x70 > 1), else NULL (as auxdata.h's Unknown_Find_Set_Field over the NULL-tail Unknown_Find_Inner: 0x6FD310's damage pools, the client's Cast-success test below each pool's loop)
 // 0x6FD310 (the damage decals: the DamageSpot / DamageLine / DamageBlotch items that changed, one decal pool each; the generator first: the client tests ProjDecalAssetID with jl to Clear_Decal_Slot; the array Cast 0x709A40 out of line at Spot / Line, inline at Blotch: the two dead finds after the Line pool)
 void ClientObjectClass::Unknown_6FD310()
 {
@@ -1804,7 +1804,7 @@ void ClientObjectClass::Unknown_6FD310()
 
 		arrays[0] = t;
 		if (t) {
-			for (int i = 0; i < 15; i++) spot_changed[i] = t->Children[i]->Version > VERSION_VALID;	// NAME 2 builder [i 1]
+			for (int i = 0; i < 15; i++) spot_changed[i] = t->Children[i]->ChangeState > DELTA_APPLIED;	// NAME 2 builder [i 1]
 		} else {
 			memset(spot_changed, 0, sizeof(spot_changed));
 		}
@@ -1814,7 +1814,7 @@ void ClientObjectClass::Unknown_6FD310()
 		DeltaArrayClass<ProjectedDecalClass> *t = Unknown_Find_Changed<DeltaArrayClass<ProjectedDecalClass> >((DeltaContainer *)AuxData, name);
 		arrays[1] = t;
 		if (t) {
-			for (int i = 0; i < 10; i++) line_changed[i] = t->Children[i]->Version > VERSION_VALID;	// NAME 2 builder [i 1]
+			for (int i = 0; i < 10; i++) line_changed[i] = t->Children[i]->ChangeState > DELTA_APPLIED;	// NAME 2 builder [i 1]
 		} else {
 			memset(line_changed, 0, sizeof(line_changed));
 		}
@@ -1826,7 +1826,7 @@ void ClientObjectClass::Unknown_6FD310()
 
 		arrays[2] = t;
 		if (t) {
-			for (int i = 0; i < 5; i++) blotch_changed[i] = t->Children[i]->Version > VERSION_VALID;	// NAME 2 builder [i 1]
+			for (int i = 0; i < 5; i++) blotch_changed[i] = t->Children[i]->ChangeState > DELTA_APPLIED;	// NAME 2 builder [i 1]
 		} else {
 			memset(blotch_changed, 0, sizeof(blotch_changed));
 		}
@@ -1933,9 +1933,9 @@ void ClientObjectClass::Unknown_6FD7A0(RenderObjClass *robj)
 
 
 
-static inline DeltaTemplateClass<int> *Unknown_Find_Engine_Changed(ClientObjectClass *o, const char *f) { AuxDataName n(f); DeltaTemplateClass<int> *t = Unknown_Find_Field<DeltaTemplateClass<int> >((DeltaContainer *)o->AuxData, n); if (t && t->Version > VERSION_VALID) return(t); return(NULL); }	// NAME 1 neutral [o 1, f 1, n 1, t 1]: neutral (D10)
+static inline DeltaTemplateClass<int> *Unknown_Find_Engine_Changed(ClientObjectClass *o, const char *f) { AuxDataName n(f); DeltaTemplateClass<int> *t = Unknown_Find_Field<DeltaTemplateClass<int> >((DeltaContainer *)o->AuxData, n); if (t && t->ChangeState > DELTA_APPLIED) return(t); return(NULL); }	// NAME 1 neutral [o 1, f 1, n 1, t 1]: neutral (D10)
 static inline DeltaTemplateClass<int> *Unknown_Find_Engine_Changed_2L(ClientObjectClass *o, const char *f) { return(Unknown_Find_Engine_Changed(o, f)); }	// NAME 1: neutral (D10)
-static inline DeltaTemplateClass<int> *Unknown_Find_Engine_Valid(ClientObjectClass *o, const char *f) { AuxDataName n(f); DeltaTemplateClass<int> *t = Unknown_Find_Field<DeltaTemplateClass<int> >((DeltaContainer *)o->AuxData, n); if (t && t->Version) return(t); return(NULL); }	// NAME 1 neutral [o 1, f 1, n 1, t 1]: neutral (D10)
+static inline DeltaTemplateClass<int> *Unknown_Find_Engine_Valid(ClientObjectClass *o, const char *f) { AuxDataName n(f); DeltaTemplateClass<int> *t = Unknown_Find_Field<DeltaTemplateClass<int> >((DeltaContainer *)o->AuxData, n); if (t && t->ChangeState) return(t); return(NULL); }	// NAME 1 neutral [o 1, f 1, n 1, t 1]: neutral (D10)
 
 
 // 0x6FDBD0 (the engine sounds: the engine and thrust loops when EngineTrailType changed, then EngineThrustState)
@@ -2320,9 +2320,9 @@ void ClientObjectClass::Unknown_6FEF70(SubPartsPacket *packet)
 
 
 
-static __forceinline DeltaString *Unknown_Valid_F(DeltaContainer *root, const AuxDataName &name) { DeltaString *t = Unknown_Find_Field<DeltaString>(root, name); if (t && t->Version) return(t); return(NULL); }	// NAME 1 neutral [root 2, name 2, t 1]: neutral (D10)
+static __forceinline DeltaString *Unknown_Valid_F(DeltaContainer *root, const AuxDataName &name) { DeltaString *t = Unknown_Find_Field<DeltaString>(root, name); if (t && t->ChangeState) return(t); return(NULL); }	// NAME 1 neutral [root 2, name 2, t 1]: neutral (D10)
 static inline DeltaString *Unknown_Name_Sel(ClientObjectClass *o) { DeltaString *t; switch (o->Type) { default: { AuxDataName n1("Name"); t = Unknown_Valid_F((DeltaContainer *)o->AuxData, n1); if (!t) { AuxDataName o1("Owner"); t = Unknown_Valid_F((DeltaContainer *)o->AuxData, o1); } } break; case 1: { AuxDataName o2("Owner"); t = Unknown_Valid_F((DeltaContainer *)o->AuxData, o2); if (!t) { AuxDataName n2("Name"); t = Unknown_Valid_F((DeltaContainer *)o->AuxData, n2); } } break; } return(t); }	// NAME 1: neutral (D10)
-inline unsigned Is_Field_Changed(DeltaItem *d) { return(d->Version); }	// +0x70: 2 when the field changed since the last update, 1 when set, 0 when not  // NAME 3 agree qwen+sonnet [d 1]; was Unknown_Changed: neutral (D10)
+inline unsigned Is_Field_Changed(DeltaItem *d) { return(d->ChangeState); }	// +0x70 ChangeState: DELTA_CHANGED (2) or above for a new value not yet taken up, DELTA_APPLIED (1) taken up, DELTA_UNSET (0) none  // NAME 3 agree qwen+sonnet [d 1]; was Unknown_Changed: neutral (D10)
 // 0x6FF4B0 the Name / Owner pick of 0x6FF7A0 (Unknown_Name_Sel: the client's four unshared AuxDataName slots, frame 0xD0, its Casts out of line in the default arm)  // NOT EXACT: inline-budget (the client also calls rtti.h's cast 0x5469C0 at the type-1 arm's two lookups and the assign's max_size / _Eos; ours inlines them; a dead read after the assign sends the assign's out but Name's whole Find_Field with them)
 void ClientObjectClass::Get_Name(std::string &name)
 {
@@ -2345,7 +2345,7 @@ void ClientObjectClass::Get_Name(std::string &name)
 
 }
 
-// A field of the aux data changed since the last update (+0x70 above 1)
+// A field of the aux data holds a new value not yet taken up (ChangeState above DELTA_APPLIED)
 template<class C> inline bool Unknown_Field_Changed(C *, ClientObjectClass *object, const char *field)  // NAME 1: neutral (D10)
 {
 	AuxDataName name(field);
@@ -2397,7 +2397,7 @@ void ClientObjectClass::Unknown_6FF1D0()
 	if (Type == 38 && RenderObject && RenderObject->Class_ID() == RSTRACK_CLASSID && AuxData) {
 		AuxDataName name("PercentFull");
 		DeltaTemplateClass<float> *t = Unknown_Find_Field<DeltaTemplateClass<float> >((DeltaContainer *)AuxData, name);
-		if (t && t->Version > VERSION_VALID) {
+		if (t && t->ChangeState > DELTA_APPLIED) {
 			float percent = t->Value;
 			int state;
 			if (percent < 0.0001f) state = 3;
@@ -2418,7 +2418,7 @@ void ClientObjectClass::Get_Combat_Level(std::string &text)
 	int level = 0;
 	AuxDataName name("CombatLevel");
 	DeltaTemplateClass<int> *t = Unknown_Find_Field<DeltaTemplateClass<int> >((DeltaContainer *)AuxData, name);
-	if (t && t->Version) level = t->Value;
+	if (t && t->ChangeState) level = t->Value;
 	char buf[64];
 	_snprintf(buf, sizeof(buf), " (%d)", level);
 	text = buf;

@@ -91,7 +91,7 @@ static int Check(int form)
 	}
 	float want[5] = {10.0f, 101.0f, 12.0f, 103.0f, 104.0f};	// f0, f2 updated from a; others b's
 	for (int k = 0; k < 5; k++) {
-		printf("  f%d = %g (Unknown70 %u)\n", k, b.Leaf[k]->Value, b.Leaf[k]->Version);
+		printf("  f%d = %g (Unknown70 %u)\n", k, b.Leaf[k]->Value, b.Leaf[k]->ChangeState);
 		if (b.Leaf[k]->Value != want[k]) {
 			fails++;
 		}

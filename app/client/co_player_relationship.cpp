@@ -198,7 +198,7 @@ bool Unknown_70B790(SpaceClientClass *client, ClientObjectClass *object, GutterC
 template<class C> inline C *Unknown_Relationship_Find_Set_Field(DeltaContainer *root, const AuxDataName &name)	// NAME 1: neutral (D10)
 {
 	root->Children.size(); root->Children.size(); root->Children.size(); root->Children.size(); C *t = Unknown_Find_Field<C>(root, name);
-	return((t && t->Version) ? t : NULL);
+	return((t && t->ChangeState) ? t : NULL);
 }
 bool Unknown_70BAC0(SpaceClientClass *client, ClientObjectClass *object)	// NAME 1 [Unknown_70BAC0]: the object is a player in the client's group (GroupInfo.Members' game ids)
 {

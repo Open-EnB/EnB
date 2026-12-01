@@ -161,7 +161,7 @@ template<class C> inline C *Unknown_Find_Set_Field(DeltaContainer *root, const A
 {
 	C *t = Unknown_Find_Field<C>(root, name);
 	if (t) {
-		if (t->Version) {
+		if (t->ChangeState) {
 			return(t);
 		}
 	}

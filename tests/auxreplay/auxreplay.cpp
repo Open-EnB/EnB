@@ -23,7 +23,7 @@
 // would, if its encoder is the same code. The server's fields count their changes up
 // (DeltaItem::On_Change); the client's decode sets 2 instead. So the harness keeps a server-side
 // version per field: an updated field and its parents get new ones, a defaulted field keeps its
-// own; they go into Version before the encode. Player uses its own policy and change table
+// own; they go into ChangeState before the encode. Player uses its own policy and change table
 // (UnknownSendRootClass::Initialize, Encode_Changes 0x4A4660); the factory's roots get the same
 // ones made here (the same policy: "*" INCLUDE, compiled per root by policy.cpp).
 #include <stdio.h>
@@ -101,7 +101,7 @@ static void Bump(DeltaItem *d)
 static void Sync(DeltaItem *d)
 {
 	std::map<DeltaItem *, unsigned int>::iterator i = Version.find(d);
-	d->Version = i == Version.end() ? 0 : i->second;
+	d->ChangeState = i == Version.end() ? 0 : i->second;
 	DeltaContainer *c = d->As_Container();
 	if (c != 0) {
 		for (size_t j = 0; j < c->Children.size(); j++) {
@@ -291,7 +291,7 @@ static void Encoder_State(Object &o)
 static LinearBuffer *Encode_Changes(UnknownRootClass *root, PolicyClass *policy, DeltaChangeTableClass *changes, unsigned int time)
 {
 	changes->Time = time;
-	if (changes->Root->Dirty || changes->Delta->Version != changes->Root->Stamp) {
+	if (changes->Root->Dirty || changes->Delta->ChangeState != changes->Root->Stamp) {
 		changes->Scan();
 	}
 	if (changes->Entries[root->Unknown7C].Changed > 0) {
@@ -308,7 +308,7 @@ static void Print_Lists(FILE *f, UnknownRootClass *root, PolicyClass *policy, De
 	std::vector<ChangeEntryClass> after = changes->Entries;
 	std::copy(before.begin(), before.end(), changes->Entries.begin());
 	changes->Time = time;
-	if (changes->Root->Dirty || changes->Delta->Version != changes->Root->Stamp) {
+	if (changes->Root->Dirty || changes->Delta->ChangeState != changes->Root->Stamp) {
 		changes->Scan();
 	}
 	UpdateCollectorClass collector(policy, changes);

@@ -143,7 +143,7 @@ void UpdateCollectorClass::Visit(DeltaItem *delta)  // NAME 2 builder [delta 2]
 		case 4:
 		{
 			DeltaChangeTableClass *changes = Changes;
-			unsigned int last = delta->Version;	// NAME 2 builder [last 2]
+			unsigned int last = delta->ChangeState;	// NAME 2 builder [last 2]
 			bool sent = changes->Entries[id].Sent > 0;
 			bool changed = last != changes->Entries[id].Stamp;
 			if (!sent && !changed) {
@@ -154,7 +154,7 @@ void UpdateCollectorClass::Visit(DeltaItem *delta)  // NAME 2 builder [delta 2]
 				}
 				Updated.Add(delta);
 			}
-			Changes->Mark_Sent(id, delta->Version);
+			Changes->Mark_Sent(id, delta->ChangeState);
 			return;
 		}
 

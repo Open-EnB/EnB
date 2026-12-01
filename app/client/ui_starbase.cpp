@@ -3117,7 +3117,7 @@ bool StarbaseInterface::Unknown_641EB0(UIStarbaseUnknownCCClass *savatar)
 		if (aux_data) {
 			AuxDataName name("GroupInfo");
 			DeltaGroupInfoClass *group = (DeltaGroupInfoClass *)Unknown_Find_Field<DeltaContainer>(aux_data, name);
-			if (group && group->Version) {
+			if (group && group->ChangeState) {
 				for (int i = 0; i < 5; i++) {
 					if (savatar->Unknown00 == ((DeltaGroupMember *)group->Members.Children[i])->GameID.Value) {
 						return(true);

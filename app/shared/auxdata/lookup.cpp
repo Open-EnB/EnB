@@ -79,7 +79,7 @@ bool LookupClass::Is_Set(int index) const
 	if (!Is_Valid_Index(index)) {
 		return false;
 	}
-	return Entries[index]->Version != VERSION_INVALID;
+	return Entries[index]->ChangeState != DELTA_UNSET;
 }
 
 
@@ -91,7 +91,7 @@ bool LookupClass::Is_Changed(int index) const
 	if (!Is_Valid_Index(index)) {
 		return false;
 	}
-	return Entries[index]->Version > VERSION_VALID;
+	return Entries[index]->ChangeState > DELTA_APPLIED;
 }
 
 
@@ -113,7 +113,7 @@ bool LookupClass::Is_Set(const AuxDataName &name) const
 	if (i == Unknown10.end() || (*i).second == 0) {
 		return false;
 	}
-	return (*i).second->Version != VERSION_INVALID;
+	return (*i).second->ChangeState != DELTA_UNSET;
 }
 bool LookupClass::Is_Changed(const AuxDataName &name) const
 {
@@ -122,7 +122,7 @@ bool LookupClass::Is_Changed(const AuxDataName &name) const
 	if (i == Unknown10.end() || (*i).second == 0) {
 		return false;
 	}
-	return (*i).second->Version > VERSION_VALID;
+	return (*i).second->ChangeState > DELTA_APPLIED;
 }
 
 

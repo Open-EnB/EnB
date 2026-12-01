@@ -18,9 +18,9 @@
 
 
 #include "..\shared\auth_product.h"
-// The field named string under root when it holds a value (its Version set), else NULL (the name a local of its own:
+// The field named string under root when it holds a value (its ChangeState set), else NULL (the name a local of its own:
 // the two finds of each pair share the caller's two name slots)
-template<class C> inline C *Unknown_Find_Valid(DeltaContainer *root, const char *string) { AuxDataName name(string); C *t = Unknown_Find_Field<C>(root, name); if (t && t->Version) return(t); return(NULL); }	// NAME 1 neutral [Unknown_Find_Valid 1, string 1, name 2, t 1]: neutral (D10), as co.cpp's
+template<class C> inline C *Unknown_Find_Valid(DeltaContainer *root, const char *string) { AuxDataName name(string); C *t = Unknown_Find_Field<C>(root, name); if (t && t->ChangeState) return(t); return(NULL); }	// NAME 1 neutral [Unknown_Find_Valid 1, string 1, name 2, t 1]: neutral (D10), as co.cpp's
 
 // The fields on the display: each one's name (the font style on the mesh, after 'BaseStats.' / 'CurrentStats.' the
 // ship's field) and whether a higher value is the better one (0xBE65E0 / 0xBE661C; its constructor is the static
@@ -158,7 +158,7 @@ void ShipStatsDisplayClass::Unknown_6A34E0(bool on)
 	{
 		DeltaTemplateClass<float> *hull = Unknown_Find_Valid<DeltaTemplateClass<float> >(aux, "HullPoints");
 		DeltaTemplateClass<float> *max_hull = Unknown_Find_Valid<DeltaTemplateClass<float> >(aux, "MaxHullPoints");
-		if (hull && max_hull && (hull->Version > VERSION_VALID || max_hull->Version > VERSION_VALID || on) && Fonts[0]) {
+		if (hull && max_hull && (hull->ChangeState > DELTA_APPLIED || max_hull->ChangeState > DELTA_APPLIED || on) && Fonts[0]) {
 			int hp = (int)hull->Value;
 			int max_hp = (int)max_hull->Value;
 			Fonts[0]->Set_Text(0, "%d/%d", hp, max_hp);
@@ -187,7 +187,7 @@ void ShipStatsDisplayClass::Unknown_6A34E0(bool on)
 		name = "CurrentStats.";
 		name += field;
 		DeltaTemplateClass<int> *current = Unknown_Find_Valid<DeltaTemplateClass<int> >(aux, name.c_str());
-		if (!base || !current || (!on && base->Version <= VERSION_VALID && current->Version <= VERSION_VALID)) continue;
+		if (!base || !current || (!on && base->ChangeState <= DELTA_APPLIED && current->ChangeState <= DELTA_APPLIED)) continue;
 		int base_value = base->Value;
 		int value = current->Value;
 		RefCountPtr<FontSys> &font = Fonts[lp];

@@ -61,15 +61,15 @@ public:
 // DeltaContainer 0xBE3A74 (its static UnknownGlobal: rtti.h's cast 0x598D80 compares it).
 extern int DeltaUnknownGlobal; extern int DeltaTypeCounter;  // NAME 3 agree qwen+sonnet [DeltaTypeCounter, DeltaUnknownGlobal 1 neutral]; was DeltaUnknownCounter: neutral (D10); the counter (0xBE3B44) numbers them
 
-// A field's Version (+0x70): 0 until it holds a value (the client's assert text !AuxData->Is_Valid(), client_lego_root.cpp,
-// tests it), counted up by On_Change on every change (the change tables compare it with the Stamp last sent); the
-// receiving side sets 2 when an update brings the field (On_Read, Validate) and DeltaItem::Unknown_20 takes it back to 1,
-// so above 1 is "changed since the last update". Invalidate (the update's cleared list) sets 0.
-enum DeltaVersionType  // NAME 2 builder: the values the code stores and compares
+// A field's ChangeState (+0x70), a change state, not a version (the user's call, 2026-12-01): the frame step resets it
+// to DELTA_APPLIED every frame and Invalidate to DELTA_UNSET (the client's assert text !AuxData->Is_Valid() tests it);
+// an update's data sets DELTA_CHANGED; local edits (On_Change's ++) count on past it, which the send side's change
+// table compares with its Stamp. Above DELTA_APPLIED is "a new value not yet taken up".
+enum DeltaChangeStateType  // NAME 2 builder: the user's names (no client string names them); reset every frame, not monotonic
 {
-	VERSION_INVALID = 0,		// no value (Invalidate, the constructor)  // NAME 2 builder: after the client's Is_Valid()
-	VERSION_VALID = 1,		// a value, no change since the last update (Unknown_20)  // NAME 2 builder: after the client's Is_Valid()
-	VERSION_CHANGED = 2		// changed since the last update (On_Read, Validate, On_Validate); On_Change counts on past it  // NAME 2 builder
+	DELTA_UNSET = 0,		// no value (the constructor, Invalidate(): the update's cleared list)  // NAME 2 builder: the user's name; set by the constructor and Invalidate
+	DELTA_APPLIED = 1,		// a value the client has taken up (the frame step: Unknown_20, from sclient.cpp's per-frame call and ClientObjectClass's slot +0x1C 0x6F5120)  // NAME 2 builder: the user's name; set by the per-frame step
+	DELTA_CHANGED = 2		// a new value not yet taken up (On_Read, Validate: the update's data and defaulted lists); On_Change's ++ counts on past it  // NAME 2 builder: the user's name; set when an update brings the field
 };
 
 // vtable 0xAEAD70, size 0x84
@@ -83,9 +83,9 @@ public:
 	virtual bool Unknown_0C(LinearBuffer &buf);							// +0x0C 0x4A4EC0, On_Write then Write
 	virtual bool Peek_Inv_Data(LinearBuffer &buf, const DurationClass &base);	// +0x10 0x4A4E80, Read then On_Read	// NAME 5 thunk probable; was Unknown_10: override of the slot the rows name (0x40AC77)
 	virtual void Set_Parent(DeltaItem *parent, int slot, int &index);		// +0x14 0x4A5000  // NAME 2 builder [parent 2, slot 2, index 2]: describes what it does
-	virtual void Validate();															// +0x18 0x4A4DB0 Version = VERSION_CHANGED (the update's defaulted list)	// NAME 5 thunk confirmed; was Unknown_18: DeltaContainer's 0x4A5410 hits too
-	virtual void Invalidate();															// +0x1C 0x4A4DD0 Version = VERSION_INVALID (the update's cleared list)	// NAME 5 thunk confirmed; was Unknown_1C: DeltaContainer's 0x4A5490 hits too
-	virtual void Unknown_20();															// +0x20 0x4A4DF0 VERSION_CHANGED back to VERSION_VALID (the client's age step)	// NAME 1 neutral: Clear_Changed hits this slot but misses DeltaContainer's 0x4A53A0
+	virtual void Validate();															// +0x18 0x4A4DB0 ChangeState = DELTA_CHANGED, a new value not yet taken up (the update's defaulted list)	// NAME 5 thunk confirmed; was Unknown_18: DeltaContainer's 0x4A5410 hits too
+	virtual void Invalidate();															// +0x1C 0x4A4DD0 ChangeState = DELTA_UNSET, no value (the update's cleared list)	// NAME 5 thunk confirmed; was Unknown_1C: DeltaContainer's 0x4A5490 hits too
+	virtual void Unknown_20();															// +0x20 0x4A4DF0 ChangeState above DELTA_APPLIED back to DELTA_APPLIED, the value taken up (the per-frame step)	// NAME 1 neutral: Clear_Changed hits this slot but misses DeltaContainer's 0x4A53A0
 	virtual DeltaItem *As_Delta() { return this; }								// +0x24 0x4A3C50  // NAME 2: describes what it does
 	virtual DeltaContainer *As_Container();									// +0x28 0x4A4E30	// NAME 5 thunk probable; was As_Compound: override of the slot the rows name (0x417EE5)
 	virtual bool Read(LinearBuffer &, const DurationClass &) { return true; }	// +0x2C 0x4A3C70 (the leaves read their value;
@@ -93,17 +93,17 @@ public:
 	virtual bool Write(LinearBuffer &) { return true; }				// +0x30 0x4A3C90 (the leaves write it)  // NAME 3 agree qwen+sonnet: describes what it does
 protected:
 	// each one up the parents: delta is the field the notice started at
-	virtual void On_Change(DeltaItem *delta);									// +0x34 0x4A4EF0 Version++ (the leaves' Set_Value)  // NAME 5 thunk probable [delta 2]; was Unknown_34: protected (MAE)
+	virtual void On_Change(DeltaItem *delta);									// +0x34 0x4A4EF0 ChangeState++, a local edit counted on past DELTA_CHANGED (the leaves' Set_Value)  // NAME 5 thunk probable [delta 2]; was Unknown_34: protected (MAE)
 	virtual void On_Write(DeltaItem *delta);									// +0x38 0x4A4FB0 before Write (Unknown_0C)  // NAME 2 builder [delta 2]; was Unknown_38: what calls it (thunk miss)
-	virtual void On_Read(DeltaItem *delta);									// +0x3C 0x4A4F20 Version = VERSION_CHANGED after Read (Peek_Inv_Data)  // NAME 2 builder [delta 2]; was Unknown_3C: what calls it (thunk miss)
-	virtual void On_Validate(DeltaItem *delta);									// +0x40 0x4A4F50 Version = VERSION_CHANGED (Validate)  // NAME 5 thunk probable [delta 2]; was Unknown_40: protected (MAE)
-	virtual void On_Invalidate(DeltaItem *delta);									// +0x44 0x4A4F80 (Invalidate)  // NAME 5 thunk probable [delta 2]; was Unknown_44: protected (MAE)
+	virtual void On_Read(DeltaItem *delta);									// +0x3C 0x4A4F20 ChangeState = DELTA_CHANGED after Read, the update's data (Peek_Inv_Data)  // NAME 2 builder [delta 2]; was Unknown_3C: what calls it (thunk miss)
+	virtual void On_Validate(DeltaItem *delta);									// +0x40 0x4A4F50 ChangeState = DELTA_CHANGED, a new value not yet taken up (Validate)  // NAME 5 thunk probable [delta 2]; was Unknown_40: protected (MAE)
+	virtual void On_Invalidate(DeltaItem *delta);									// +0x44 0x4A4F80 (Invalidate: ChangeState = DELTA_UNSET)  // NAME 5 thunk probable [delta 2]; was Unknown_44: protected (MAE)
 public:
 
 	int Unknown04;					// +0x04 the class's global (see above)
 	AuxDataName Name;					// +0x08 the constructor's name  // NAME 2: describes what it does
 	AuxDataName FullName;				// +0x3C the parent's FullName, then Name (Set_Parent)  // NAME 3 agree qwen+sonnet: describes what it does
-	unsigned int Version;		// +0x70 a DeltaVersionType value, or above it once On_Change counts  // NAME 2 builder; was Unknown70: counted up per change, compared with the change tables' Stamp
+	unsigned int ChangeState;		// +0x70 a DeltaChangeStateType value, or above DELTA_CHANGED once On_Change counts local edits  // NAME 2 builder: the user's name (2026-12-01; no client string names it): reset to DELTA_APPLIED every frame, to DELTA_UNSET by Invalidate, so a change state, not a version; was Version, Unknown70
 	DeltaItem *Parent;				// +0x74  // NAME 3 agree qwen+sonnet: describes what it does
 	int Unknown78;					// +0x78 the position in the parent's Children
 	int Unknown7C;					// +0x7C a running index over the tree (Set_Parent)

@@ -29,8 +29,8 @@ public:
 	~SkillAbilityDataPeekClass();							// 0x813A40 (0x6A4710's unwind states; it clears, the name stays)
 	void Attach(DeltaContainer *root);					// 0x813A60  // NAME 2: describes what it does
 
-	bool Unknown_813B00();										// the list's Version > 1  // NAME 1: neutral (D10)
-	bool Unknown_813B30(int ability);						// ability's Version > 1  // NAME 1 neutral [ability 2]: neutral (D10)
+	bool Unknown_813B00();										// the list's ChangeState > 1  // NAME 1: neutral (D10)
+	bool Unknown_813B30(int ability);						// ability's ChangeState > 1  // NAME 1 neutral [ability 2]: neutral (D10)
 
 	bool Has_Ability(int ability);						// 0x813B70  // NAME 3 agree qwen+sonnet; was Get_Has_Ability: the client's field name (0xBA7910)
 	EffectGeneratorUsageBF Get_Usage(int ability);		// 0x813BE0  // NAME 3 agree qwen+sonnet: the client's field name (0xBA7910)
@@ -142,7 +142,7 @@ protected:
 	DeltaContainer *List;	// +0x38 what Name finds under Attach's root  // NAME 2: describes what it does
 	unsigned int Count;			// +0x3C List's children  // NAME 2: describes what it does
 	int Fields[7];					// +0x40 each field's position in an ability, -1 if it has none  // NAME 2: describes what it does
-	int Status;						// +0x5C 2 after a failed read, else the field's Version < 2  // NAME 3 agree qwen+sonnet: describes what it does
+	int Status;						// +0x5C 2 after a failed read, else the field's ChangeState < 2  // NAME 3 agree qwen+sonnet: describes what it does
 };
 
 #endif //__SKILL_ABILITY_DATA_PEEK_H

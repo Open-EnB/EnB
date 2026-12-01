@@ -6,7 +6,7 @@ int DeltaUnknownGlobal = DeltaTypeCounter++; int DeltaContainer::UnknownGlobal =
 DeltaItem::DeltaItem(const char *name) :  // NAME 2 builder [name 2]
 	Name(name),
 	FullName(name),
-	Version(VERSION_INVALID),
+	ChangeState(DELTA_UNSET),
 	Parent(0),
 	Unknown78(0),
 	Unknown7C(0),
@@ -18,22 +18,22 @@ DeltaItem::DeltaItem(const char *name) :  // NAME 2 builder [name 2]
 
 void DeltaItem::Validate()  // NAME 5 thunk confirmed; was Unknown_18
 {
-	Version = VERSION_CHANGED;
+	ChangeState = DELTA_CHANGED;
 	On_Validate(this);
 }
 
 
 void DeltaItem::Invalidate()  // NAME 5 thunk confirmed; was Unknown_1C
 {
-	Version = VERSION_INVALID;
+	ChangeState = DELTA_UNSET;
 	On_Invalidate(this);
 }
 
 
 void DeltaItem::Unknown_20()  // NAME 1 neutral: Clear_Changed hits this slot but misses DeltaContainer's
 {
-	if (Version > VERSION_VALID) {
-		Version = VERSION_VALID;
+	if (ChangeState > DELTA_APPLIED) {
+		ChangeState = DELTA_APPLIED;
 	}
 }
 
@@ -68,7 +68,7 @@ bool DeltaItem::Unknown_0C(LinearBuffer &buf)  // NAME 1 neutral [buf 2]
 
 void DeltaItem::On_Change(DeltaItem *delta)  // NAME 5 thunk probable [delta 2]; was Unknown_34
 {
-	Version++;
+	ChangeState++;
 	if (Parent) {
 		Parent->On_Change(delta);
 	}
@@ -77,7 +77,7 @@ void DeltaItem::On_Change(DeltaItem *delta)  // NAME 5 thunk probable [delta 2];
 
 void DeltaItem::On_Read(DeltaItem *delta)  // NAME 2 builder [delta 2]; was Unknown_3C
 {
-	Version = VERSION_CHANGED;
+	ChangeState = DELTA_CHANGED;
 	if (Parent) {
 		Parent->On_Read(delta);
 	}
@@ -86,7 +86,7 @@ void DeltaItem::On_Read(DeltaItem *delta)  // NAME 2 builder [delta 2]; was Unkn
 
 void DeltaItem::On_Validate(DeltaItem *delta)  // NAME 5 thunk probable [delta 2]; was Unknown_40
 {
-	Version = VERSION_CHANGED;
+	ChangeState = DELTA_CHANGED;
 	if (Parent) {
 		Parent->On_Validate(delta);
 	}
@@ -186,7 +186,7 @@ bool DeltaContainer::Peek_Inv_Data(LinearBuffer &buf, const DurationClass &base)
 
 void DeltaContainer::Unknown_20()
 {
-	if (Version > VERSION_VALID) {
+	if (ChangeState > DELTA_APPLIED) {
 		int count = Children.size();
 		for (int i = 0; i < count; i++) {
 			Children[i]->Unknown_20();
@@ -198,7 +198,7 @@ void DeltaContainer::Unknown_20()
 
 void DeltaContainer::Validate()
 {
-	if (Version == VERSION_INVALID) {
+	if (ChangeState == DELTA_UNSET) {
 		int count = Children.size();
 		for (int i = 0; i < count; i++) {
 			Children[i]->Validate();
@@ -210,7 +210,7 @@ void DeltaContainer::Validate()
 
 void DeltaContainer::Invalidate()
 {
-	if (Version != VERSION_INVALID) {
+	if (ChangeState != DELTA_UNSET) {
 		int count = Children.size();
 		for (int i = 0; i < count; i++) {
 			Children[i]->Invalidate();
