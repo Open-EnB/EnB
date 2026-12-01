@@ -71,6 +71,8 @@ def main():
     ap.add_argument('--temperature', type=float, default=1.0)
     ap.add_argument('--parallel', type=int, default=16)
     ap.add_argument('--perm', type=int, default=1000)
+    ap.add_argument('--classes', help='propose for these classes (one per line) instead of the open ones')
+    ap.add_argument('--contained', action='store_true', help="score with tier2_eval.py --contained")
     ap.add_argument('--url', default='http://127.0.0.1:8080/v1/chat/completions')
     ap.add_argument('--model', default='qwen3.8-27b')
     a = ap.parse_args()
@@ -82,7 +84,7 @@ def main():
         if os.path.exists(props):
             raise SystemExit(f'{props} exists: a tag is used once (score it again with tier2_eval.py, or pick a new tag)')
         os.makedirs(pdir, exist_ok=True)
-        classes = open_classes()
+        classes = [l.strip() for l in open(a.classes) if l.strip()] if a.classes else open_classes()
         clist = os.path.join(pdir, 'classes.txt')
         open(clist, 'w', newline='\n').write('\n'.join(classes) + '\n')
         print(f'1. open classes: {len(classes)} -> {clist}')
@@ -92,7 +94,8 @@ def main():
                        str(a.samples), '--temperature', str(a.temperature), '--parallel', str(a.parallel),
                        '--url', a.url, '--model', a.model], wdir, lambda s: 'candidates' in s)
         print('3. candidates written')
-        step('eval', ['tier2_eval.py', '--const', '--no-cross', '--perm', str(a.perm), '--out', wdir],
+        step('eval', ['tier2_eval.py', '--const', '--no-cross', '--perm', str(a.perm), '--out', wdir]
+             + (['--contained'] if a.contained else []),
              wdir, lambda s: 'ACCEPT' in s or s.startswith(('accept threshold', 'accepted classes', '  1e-4')))
         print(f'4. scored: guesses in {guesses}; the whole table in {os.path.join(wdir, "eval.log")}')
         print(f'next: look at the ACCEPT lines, then: python tools/re/thunknames/round_local.py apply --tag {a.tag}')

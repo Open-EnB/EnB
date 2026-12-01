@@ -104,6 +104,7 @@ def load_props(props):
 
 
 _PW = {}
+CONTAINED = re.compile(r'(?<=[A-Z0-9@?$])[VU]([A-Za-z_]\w*)@')
 
 
 def open_slots(st):
@@ -112,11 +113,17 @@ def open_slots(st):
     worker processes see it): they cannot hit, so they only widened C(n, k). Chosen before any hash is looked at,
     and the salted null uses the same slots. First gain: Unknown715EF0Class 3/21 6e-4 -> 3/6 9e-6."""
     known = os.environ.get('ENB_KNOWN_ONLY', '1') != '0'
+    contained = os.environ.get('ENB_CONTAINED') == '1'
     open_by = collections.defaultdict(list)
     for i, n in enumerate(st.names):
         c = n and class_of(n)
         if c and i not in st.onset and st.window(i) and not (known and n.startswith('?Unknown_')):
             open_by[c].append(i)
+        if contained and n and i not in st.onset and st.window(i):
+            # --contained (2026-11-30): a type named inside the name's template arguments or parameters (the hash
+            # containers' value types, stl30.py) owns the slot too; the rename reaches every spelled-out occurrence
+            for t in sorted(set(CONTAINED.findall(n)) - {c, 'std'}):
+                open_by[t].append(i)
     return open_by
 
 
@@ -192,6 +199,9 @@ def main():
     ap.add_argument('--no-cross', action='store_true', help='skip the cross-class search')
     ap.add_argument('--all-slots', action='store_true',
                     help='keep Unknown_XX methods in each class\'s slots (and the null\'s); the rule before 2026-11-27')
+    ap.add_argument('--contained', action='store_true',
+                    help='a class also owns the slots whose names spell it inside template arguments or parameters '
+                         '(the hash containers\' value types; the null uses the same slots)')
     ap.add_argument('--methods', action='store_true',
                     help='also emit the METHOD lines\' single-slot hits (no threshold: the cloud rounds\' rule). '
                          'Off by default: tier2_methods.py scores method names, with a threshold and a null')
@@ -200,6 +210,8 @@ def main():
     CONST = a.const
     if a.all_slots:
         os.environ['ENB_KNOWN_ONLY'] = '0'
+    if a.contained:
+        os.environ['ENB_CONTAINED'] = '1'
     st = State(a.state)
     open_by = open_slots(st)
     cls_c, meth, batch_of = load_props(a.props)
