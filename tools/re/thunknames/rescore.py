@@ -26,6 +26,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import paths  # noqa: E402
 import tier2_eval  # noqa: E402
 from gapguess import State, bk, class_of, prob  # noqa: E402
+from mangle import renamed  # noqa: E402
 
 # candidates tried per class, by the step that found the rename (the multiplier of the chance):
 # round 1's token dictionary, the 1.86M-word dictionary, own variants (classsearch2.own_variants, about 60),
@@ -51,8 +52,9 @@ def _init(state, perm, seed):
     by = collections.defaultdict(list)
     for i, n in enumerate(st.names):
         o = st.orig[i]
-        if n and o and class_of(o) and class_of(n) and class_of(o) != class_of(n):
-            by[(class_of(o), class_of(n))].append(i)
+        if n and o:
+            for pair in renamed(o, n, st.how[i]):
+                by[pair].append(i)
     _W.update(st=st, by=by, perm=perm, seed=seed, path=state)
 
 
@@ -94,9 +96,8 @@ def verdicts(state, pairs, steps, chance=1e-4):
     cls_c = tier2_eval.load_props(paths.PROPOSALS)[0]
     tier = {}
     for r in csv.DictReader(open(paths.HITS), delimiter='\t'):
-        o, n = class_of(r.get('before') or ''), class_of(r['name'])
-        if o and n and o != n:
-            tier.setdefault((o, n), r['tier'])
+        for pair in renamed(r.get('before') or '', r['name'], r.get('note') or ''):
+            tier.setdefault(pair, r['tier'])
     with multiprocessing.Pool(initializer=_init, initargs=(state, 0, 0)) as pool:
         res = pool.map(_one, pairs, chunksize=2)
     out = {}
@@ -121,9 +122,8 @@ def main():
     cls_c = tier2_eval.load_props(paths.PROPOSALS)[0]
     tier = {}
     for r in csv.DictReader(open(paths.HITS), delimiter='\t'):
-        o, n = class_of(r.get('before') or ''), class_of(r['name'])
-        if o and n and o != n:
-            tier.setdefault((o, n), r['tier'])
+        for pair in renamed(r.get('before') or '', r['name'], r.get('note') or ''):
+            tier.setdefault(pair, r['tier'])
     pairs = [(r['ours'], r['retail']) for r in ren]
     with multiprocessing.Pool(initializer=_init, initargs=(a.state, a.perm, a.seed)) as pool:
         res = pool.map(_one, pairs, chunksize=2)

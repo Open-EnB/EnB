@@ -51,6 +51,23 @@ def contains(name, cls):
     return spelling(cls).search(name) is not None
 
 
+RENAMED = re.compile(r'\b([A-Za-z_]\w*)->([A-Za-z_]\w*)\b')
+
+
+def renamed(old, new, how=''):
+    """The class renames from name `old` to `new`: the qualifier's, and every `A->B` that `how` (a state's or hit's
+    note) records where `old` spells A and `new` spells B in its place (since tier2_eval --contained, 2026-11-30:
+    a class named only inside template arguments or parameters, e.g. RefCountPtr<A>'s members)."""
+    out = set()
+    a, b = class_of(old), class_of(new)
+    if a and b and a != b:
+        out.add((a, b))
+    for x, y in RENAMED.findall(how or ''):
+        if x != y and contains(old, x) and contains(new, y) and not contains(new, x):
+            out.add((x, y))
+    return out
+
+
 def _selftest():
     cases = [
         ('??_GPacket_7530Class@@UAEPAXI@Z', 'Packet_7530Class', 'X', '??_GX@@UAEPAXI@Z'),
