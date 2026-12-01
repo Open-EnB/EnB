@@ -1,0 +1,49 @@
+Claim407 camera vector _Ucopy80AD60,56B and _Ufill80ADB0,41B.
+Base 0117df124ca2c3a31b0eb7dc11e377d5004c6b5b; final source hashes {"app/client/sclient.h": "16a155053a40876d90a87ed475acf49967429560e70b75b6d80c6830ab95ec11", "app/client/scriptedmovie.cpp": "691c3a9f33e8b85b086c7dbbb9adc92541ba239547f0913d813b5460a0d6c980"}.
+Evidence-only: executable source and generated ledger remain at master. The tested source is preserved solely as replayable input; it is blocked on a maintainer D66 decision, not parked for a remaining code mismatch.
+
+One meaningful ordinary inline copy constructor delegates to the record's
+existing assignment, preserving shallow pointer/int/two-float copying without
+adding reference operations. The enclosing view releases its owned references.
+Real loops call _Construct80B090 through4130ED, both fully audited including
+branches, stack arguments, return and zero relocation addends. Construct35B
+and assignment80B10031B remain fully exact, no EH. Caller Add_Camera unchanged.
+Both true LoungeNPC helpers899D40/899DB0 independently fully audited as well.
+Source shape is plausible reconstruction, not proof of original spelling.
+No fabricated types/callers/fields/padding/deadwork/volatility/flags/SDK edits.
+
+Fresh Terrahigh each target, fresh Terraxhigh group review, root independent
+final proof. One source hypothesis; first compiled successfully but matcher
+failed missing capstone, native repeat same input, final formatting control.
+One new raw/reference output group per target plus baseline group. All4actual
+source inputs replay from master with SHA256 and lossless reversed-offset edits.
+All original executable assertion/log lines and net header line count preserved.
+Names2builder for descriptive existing type and constructors/assignment and
+source_camera parameters; fields unchanged2, no original name claim/new3vote.
+Names0malformed/census0untagged. Dependency histories50B360/805420 read and
+acknowledged as unchanged consumers only; no parked function was retried.
+
+Fresh all760app compile,0errors, no baseline object reuse. Full canonical
+43175->43176: gains2 camera pairs plus one
+incidental ui_registration5F3770 pair, loses2 scriptedmovie file/address
+pairs899D40/899DB0. Both lost addresses survive under
+pkloungenpc. All 32294 other prior app graphs across
+746TUs unchanged including payloads/refs/addends/EH;
+only the2intentional camera target symbols changed. Do not claim zero rawloss.
+Retail old-helper callers are exclusively real LoungeNPC Add_Facility898790;
+new-helper callers are real camera Add_Camera805420. No evidence supports
+inventing another camera emission to preserve the wrong-owner old bindings.
+The incidental registration function is HELD by @dan51588 in PR395. Its source
+is untouched; shared-header dependency changes its body/codegen and one cleanup
+state, then canonical matching credits it. No retail audit, reconstruction,
+source edit or attempt row for that held function: it is not our solve. We
+stopped at consumer diagnosis. No full correctness claim for that new pair.
+No remaining body mismatch justifies Sol/Astra spelling attempts. A concrete
+new caller/type or consumer discrepancy could reopen investigation.
+
+Upstream verify_pr requires maintainer acceptance of these D66 moves for the
+exact source PR head, or a pre-existing accepted correction. None currently
+exists. D66 classification/ownership evidence does not self-grant acceptance.
+No accepted-corrections edits, no new decisions. Source-only reports/replays,
+each<64KB; no binaries, captures, retail listings or install data. @vessellaj
+accountable; models gpt6.1Terrahigh/xhigh, Codex coordinator integration/proof.

@@ -1,0 +1,14 @@
+Claim 407 first-pass: camera vector _Ucopy 0x80AD60 (and shared _Ufill 0x80ADB0)
+Base 0117df124ca2c3a31b0eb7dc11e377d5004c6b5b. No production edits or commits.
+
+Hypothesis: explicit inline camera copy constructor delegates to existing four-member assignment, preserving pointer/scalar copy semantics. This is a plausible source form, not independently proven as original spelling. Overlay: .work/claim-407/ucopy-assignment/app/client/sclient.h. Same physical line count and guard lines; input hash and replayable edits in runs/ucopy-assignment-native/input.json.
+
+Canonical narrow compile + matcher: 175 exact owner pairs -> 175; gains 80AD60, 80ADB0; losses 899D40, 899DB0, same two helper symbols formerly matched there. Retail thunk names and symbols identify 899D40/899DB0 as LoungeNPCUnknown20Struct vector helpers; their only retail callers are 3 and 2 sites respectively in LoungeNPCPacketClass::Add_Facility 898790. Both addresses already recorded in docs/data/imports/app/pkloungenpc.json. Scriptedmovie also records them, so full-app file/address policy must decide these losses; do not claim unconditional net gain.
+
+Target full body, branch and relocation audits: ucopy-audit.json (56 bytes), ucopy-ufill-audit.json (41 bytes); each calls zero-addend thunk 4130ED -> camera _Construct 80B090, with no EH. Camera _Construct 80B090 (35 bytes) and operator= 80B100 (31 bytes) each independently audited: ucopy-construct-audit.json, ucopy-assignment-audit.json. Preservation: ucopy-preservation.json checks 175 baseline graphs; exactly the two intended template symbols changed, other 173 graphs including Add_Camera 805420, _Construct, operator= unchanged. Header consumer impacts remain for full app canonical verification.
+
+History: no prior attempts recorded 80AD60. One distinct source form compiled; initial system-Python invocation compiled but matcher failed on missing capstone; venv rerun succeeded. No other forms justified before the coordinator's full app proof.
+
+Naming pass: .claude/skills/naming/SKILL.md and docs/conventions.md section 1 read. New ctor parameter that is neutral score 1; shared header rename decisions are coordinator proposals only. Overlay is exploratory, so no census or generated name files altered; final accepted changed-line tags/census/names pass still required. No new scored names, thunk name candidates or shared-header renames proposed.
+
+Compiler gate released. No production files modified; no VM leased.
