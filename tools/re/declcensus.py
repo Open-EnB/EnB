@@ -21,7 +21,8 @@ declaring statement (tools/re/nametag.py's form, the one tools/re/names.py reads
 
 A function's tag scores the function; its bracket list scores each parameter (`[text 2]`). A parameter of a
 definition takes the score its declaration's tag gave that parameter (header and .cpp names match). Only app/
-is scored: stubs/, programs/, tests/ and the libraries are exempt.
+is scored: stubs/, programs/, tests/ and the libraries are exempt. An enum tagged NAME 1 is a build aid (the symbol
+pads CO_PAD_* / AUX_ROOTS_SEND_PAD_*): its untagged enumerators take its score, so a pad value change is no naming case.
 
 This is a lexical census, not a compiler: it tracks braces and parentheses, tells scopes apart
 (namespace / class / enum / function body) and recognises the usual shapes of declarations. It
@@ -264,12 +265,13 @@ def func_info(toks):
 
 
 class Decl:
-    __slots__ = ('kind', 'name', 'line', 'cls', 'score', 'path', 'tagged', 'func')
+    __slots__ = ('kind', 'name', 'line', 'cls', 'score', 'path', 'tagged', 'func', 'enum')
 
     def __init__(self, kind, name, line, cls, path):
         self.kind, self.name, self.line, self.cls, self.path = kind, name, line, cls, path
         self.score, self.tagged = None, False
         self.func = None      # a parameter's function
+        self.enum = None      # an enumerator's enum (its type Decl), when the enum is named
 
 
 class Census:
@@ -279,6 +281,7 @@ class Census:
         self.toks = tokenize(clean)
         self.decls = []
         self.stack = []       # [kind, name]  kind in ns, class, enum, func, block, init
+        self.cur_enum = None  # the type Decl of the enum whose body is open
         self.run()
 
     # -- scopes
@@ -357,8 +360,7 @@ class Census:
         if 'enum' in words:
             idx = words.index('enum')
             nm = next((t for t in toks[idx + 1:] if is_ident(t[0]) and t[0] not in QUAL), None)
-            if nm:
-                self.add('type', nm)
+            self.cur_enum = self.add('type', nm) if nm else None
             self.stack.append(['enum', nm[0] if nm else None])
             return
         kw = next((k for k, w in enumerate(words) if w in ('class', 'struct', 'union')), None)
@@ -461,7 +463,7 @@ class Census:
     def enumerators(self, toks):
         for p in split_top(toks):
             if p and is_ident(p[0][0]):
-                self.add('member', p[0])
+                self.add('member', p[0]).enum = self.cur_enum
 
     def function(self, toks, info, definition):
         name, line, group, idx, _ = info
@@ -661,6 +663,11 @@ def score_all(censuses):
     for c in censuses:
         for d in c.decls:
             if d.tagged:
+                continue
+            if d.enum is not None and d.enum.tagged and d.enum.score == 1:
+                # an enum tagged NAME 1 is a build aid (the symbol pads CO_PAD_* / AUX_ROOTS_SEND_PAD_*): its
+                # untagged enumerators take its score, so a pad value change trips no naming check
+                d.score, d.tagged = 1, True
                 continue
             sc = table.get((d.cls, d.name)) if d.cls else None
             if sc is not None and d.kind in ('function', 'member', 'global', 'type'):

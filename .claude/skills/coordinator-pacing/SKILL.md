@@ -199,9 +199,12 @@ Landing and bring-over (the lander does the landing; these are what you see arou
   you regenerate it.
 - **The pads are tuned once, at the handoff (D279):** pairs_cmp prints the nine pairs of `docs/data/pad-held.json` as
   `pad-held`, never lost; no landing retunes (`wt.py bring-over --sendpad` is off), no builder sweeps, no
-  accepted-corrections entry during the run. When draining, with no builder running: `auxpad.py sweep --lockfree`,
-  `auxpad.py set N`, `sendpad.py --lockfree`, one verify, commit (`--lockfree` refuses outside a git worktree: from
-  the main tree use `--hold --pool 1`). Before the sweep, re-measure the list (D294): `tools/vc6/residue.py run
+  accepted-corrections entry during the run. When draining, with no builder running: `tools/vc6/keyshift.py sweep
+  both --pool 2` (both pads at once, lock-free and with no tree edit, so from the main tree too; it prints per pad the
+  windows where every watched and pad-held address of co.cpp / sclient.cpp is exact, whether the current value is in
+  one, and the value to set; FAITHFUL MISMATCH means its text disagreed with the real compile: fall back to
+  `auxpad.py sweep --lockfree` / `sendpad.py --lockfree` in a worktree), then `keyshift.py set co|send N` only for a
+  pad outside every window, one verify, commit. Before the sweep, re-measure the list (D294): `tools/vc6/residue.py run
   --pool 7 --match-jobs 10`, `report`, `write` (35-45 min; the pool must be quiet: no builder, no verify service
   run; it aborts if HEAD moves, so commit nothing meanwhile), then drop each accepted-corrections entry the list
   now holds. The pad bullets below predate D279 and apply only

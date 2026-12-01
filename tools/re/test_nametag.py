@@ -99,5 +99,20 @@ class CensusTests(unittest.TestCase):
         self.assertEqual((self.d[('local', 'count')], self.d[('local', 'other')]), ([2], [0]))
 
 
+class BuildAidEnumTests(unittest.TestCase):
+    def test_name1_enum_tags_its_enumerators(self):
+        text = ('enum CoSymbolPadType { CO_PAD_00, CO_PAD_01, CO_PAD_02 };\t// NAME 1: a build aid (HX1)\n'
+                'enum ModeType {\n\tMODE_ONE,\t// NAME 3 agree\n\tMODE_TWO\n};\t// NAME 2 builder\n'
+                'enum AuxRootsSendSymbolPadType { };\t// NAME 1: a build aid (SC1)\n'
+                'enum ShortType { SHORT_A, SHORT_B };\t// NAME 2 builder\n')
+        c = declcensus.score_all([declcensus.Census('pad.h', text)])[0]
+        d = {x.name: (x.score, x.tagged) for x in c.decls}
+        for n in ('CO_PAD_00', 'CO_PAD_01', 'CO_PAD_02'):
+            self.assertEqual(d[n], (1, True), n)          # a pad value change adds no untagged declaration
+        self.assertEqual(d['AuxRootsSendSymbolPadType'], (1, True))     # an empty pad (value 0) parses
+        self.assertEqual(d['MODE_ONE'], (3, True))
+        # an enum tagged above 1: its enumerators are tagged one by one
+        self.assertEqual((d['SHORT_A'], d['SHORT_B']), ((0, False), (0, False)))
+
 if __name__ == '__main__':
     unittest.main()
