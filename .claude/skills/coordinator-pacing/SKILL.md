@@ -227,13 +227,16 @@ Landing and bring-over (the lander does the landing; these are what you see arou
 - **A verify that reports "0 client functions" is a tool failure, never a loss:** a bring-over that then reports
   thousands lost outright compared against an empty app. The cause was app's `cl` command line passing Windows'
   32767-character limit (664 sources); `tools/vc6/vc6.py` now uses a response file over 8000 characters.
-- **The importer lock is the limit on parallel builders, not memory:** since D238 it is first-come among waiters with the
-  new code (tools/vc6/lockq.py tickets; `importer.py lock-status`; a ticket untouched for 120 s loses its place). A
-  worktree made before a lock change has the old code, waits without a ticket and starves behind the queue: rebase it, or copy the lock files in uncommitted and restore them before its report. A waiting
-  verify keeps its VM, compiles the tree as it is when it gets the lock (tell builders not to edit while it waits), and report.py takes the lock too (it gives up after 600 s: `--lock-wait`). With six builders a
-  verify cost 30 minutes. Briefs should point at the lock-free loops (workflow.md §3.4: `appfile.py match --pool`,
-  `build.py --pool 1 --allow-dirty` + explain.py) and one verify per commit; keep a slot of lock time for the landings
-  from two hours before the drain.
+- **The importer lock is per worktree for builders, global only for the main tree and landings (TL2, 2026-11-30):**
+  a verify, report.py or sweep in a linked worktree on its own lease (`--pool K`) takes only its tree's lock, so
+  builders' verifies and bring-over's own verify (in `NAME.bo`) run side by side; the global lock (D238's first-come
+  queue, `importer.py lock-status` lists both kinds) is taken by main-tree runs, runs without a lease and wt.py's
+  landing step (seconds). Measured: an `app` verify alone 333 s (compile 105 s on one VM + match 227 s on the host),
+  two at once 366-370 s each (+10 %), `--pool 2` 271 s (compile split, 56 s). The host's match (one core per verify,
+  ~0.8 GB) and the pool cap are the limits now, not the lock. A worktree made before TL2 landed keeps the old code
+  (global lock for everything, safe) until rebased: tell builders started earlier to `wt.py rebase`. Builders must
+  pass `--pool` (an unleased verify takes the global lock and shares VMs). Briefs still point at the lock-free loops
+  (workflow.md §3.4) and one verify per commit.
 - **A landing's pad sweep holds the lock for the whole sweep** (`sendpad.py` / `auxpad.py --hold`, and
   `--first-window` for the send pad: the current pad first, then outward). Without `--hold` a sweep re-queued per
   value behind a round of builders (the landing had to be stopped). It saves no per-value sets
@@ -316,8 +319,11 @@ Landing and bring-over (the lander does the landing; these are what you see arou
   it: read `.work/log/land-<ID>.log` for a `landed:` line, `importer.py lock-status`, and `pool.py list` for
   `importer-<pid>` leases whose pid is gone (`pool.py release --agent importer-<pid>`), commit or discard a builder's
   verified but uncommitted edit by its pairs_cmp, then resume the cut-off builders by SendMessage.
-- **The importer lock, not usage or memory, sets the night's landing capacity:** a batch with a pad sweep holds it
-  25-40 minutes. Close the launch window when the queue of unlanded branches will fill the lock to the drain.
+- **Landing capacity:** since TL2 a landing holds the global lock only for its compare-and-swap; its verify, report
+  and any pad sweep run in the `.bo` worktree under that tree's lock, in parallel with builders' verifies. Landings
+  still go one after another (a target moved by a landing that touched generated files refuses the next: rerun); a
+  batch with a pad sweep takes 25-40 minutes
+  of VM and host time. Close the launch window when the queue of unlanded branches will fill the time to the drain.
 - **Log the real clock:** take the time from `Get-Date` at each entry; times guessed between heartbeats drifted 25-35
   minutes.
 - **Lander and builder subagents leave `tail -f LOG | grep` monitors and `until ...; do sleep; done` loops running

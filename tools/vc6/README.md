@@ -75,8 +75,8 @@ split (docs/pipeline-plan.md §3.3):
 | `ledger.py` | The ledger `docs/data/imports/`: `load(src)` (the tree, a shard directory, a snapshot file or a git revision; imports.json's dict with the counts computed), `save`, `load_state` / `save_state`, `RECONSTRUCTED` (computed from the shards' descriptions); commands `export`, `describe`, `split`, `compare` |
 | `verify.py` | Compile and byte-match the libraries, record the pairs in the ledger; `compile_and_match` |
 | `report.py` | Write docs/imports.md from the ledger |
-| `vc6lock.py` | The importer lock, the agent and its scratch folder `WORK`, `pool_lease`; `status` prints the lock's holder and queue |
-| `lockq.py` | The first-come lock core (D238): tickets, hand-over on release, status; used by vc6lock.py and wt.py |
+| `vc6lock.py` | The importer lock (global or tree scope, below), the agent and its scratch folder `WORK`, `pool_lease`; `status` prints the global lock's holder and queue and every held or queued-for tree lock |
+| `lockq.py` | The first-come lock core (D238): tickets, hand-over on release, status, `tree_lock(root)`; used by vc6lock.py and wt.py |
 | `importer.py` | Transition shim: `import importer` resolves every old attribute in the modules above; `importer.py verify\|report` forwards with a deprecation line |
 
 **The ledger** (`docs/data/imports/`, one JSON shard per source file, so two landings conflict only
@@ -99,10 +99,22 @@ python tools/vc6/ledger.py export [SRC | --rev SHA] [-o FILE]           the sing
 python tools/vc6/ledger.py describe LIB NAME TEXT                       a reconstructed file's description (docs/workflow.md §2.1)
 ```
 
-**Per-agent scratch (D112).** `verify.py --agent NAME` (or `ENB_AGENT=NAME`; `tryv2.py --agent NAME VARIANTS.py` the same) puts the compile output under `.work/NAME/tmp/enb_import/` instead of the shared `%TEMP%\enb_import`, names the importer lock's owner, and prefixes tryv2's tags (`tryv2-NAME-base`), so concurrent builders stop overwriting each other's objects. With no agent, a run from inside a git worktree other than the main tree takes the worktree's directory name; otherwise the scratch is `%TEMP%\enb_import` and the lock owner USERNAME@host, as before. vc6.py's per-host sync cache stays shared (keyed by host IP).
+**Per-agent scratch (D112).** `verify.py --agent NAME` (or `ENB_AGENT=NAME`; `tryv2.py --agent NAME VARIANTS.py` the same) puts the compile output under `.work/NAME/tmp/enb_import/` instead of the shared `%TEMP%\enb_import`, names the importer lock's owner, and prefixes tryv2's tags (`tryv2-NAME-base`), so concurrent builders stop overwriting each other's objects. With no agent, a run from inside a git worktree other than the main tree takes the worktree's directory name; otherwise the scratch is `%TEMP%\enb_import` and the lock owner USERNAME@host, as before. vc6.py's per-host sync cache stays shared (keyed by host IP; its entries are tree-relative paths, so trees never mix) and is written atomically; a sync or compile holds its VM (`vc6.vm_lock`, below).
 
 `verify.py` and `report.py` take `--lock-wait S` (the importer lock, docs/workflow.md §1): the seconds to
-wait before giving up, as before. **First come, first served (D238, `lockq.py`).** The lock is still the file
+wait before giving up, as before. **Two scopes (TL2, 2026-11-30; the audit: `.work/run-2026-11-30/tl2/lock-audit.md`).**
+A run in a linked worktree (`wt.py new`, and bring-over's `NAME.bo`) on its own VMs (`--pool K`, an exported
+`ENB_VC6_HOSTS` / `ENB_VC6_HOST`, or `ENB_VC6_LOCAL`), or one that needs no VM (report.py), takes only its tree's lock
+`<tree>/.work/treelock/importer.lock` (same queue code): it writes nothing outside that tree and its leased VMs, so it
+waits only for another run in the same tree. The main tree, a run on `vc6_hosts.json`'s shared VMs, and
+`ENB_LOCK_SCOPE=global` take the global lock below; so does `wt.py`'s landing step (only the compare-and-swap and the
+write into the target's checkout), which also takes the tree lock of a linked worktree holding the target. The tree is
+the one the running tools belong to (their REPO), not the current directory. **The VM lock**: `vc6.sync` and
+`compile_sources` hold an OS byte-range lock on `%TEMP%\enb_vc6_vmlocks\<ip>.lock` (freed when the process dies;
+`ENB_VM_LOCK_WAIT`, 3600 s), so two processes never share a VM's `sync.tar`, alias junction or sync cache at once (a
+leased VM never waits). **app split**: `verify.py --pool K` compiles app in K chunks on the K VMs at once (the same
+objects), then the other libraries share the VMs; each library frees its VMs before its match; a `timing:` line.
+**First come, first served (D238, `lockq.py`).** The global lock is still the file
 `.work/locks/importer.lock` (worktrees reach it through their `.work/locks` junction); a waiter also writes a
 ticket `.work/locks/importer.lock.queue/<time_ns>-<pid>.json` and touches it while waiting, and only the
 queue's head takes a free lock. A ticket whose process is gone (or untouched for 120 s) is deleted by whoever

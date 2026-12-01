@@ -13,7 +13,7 @@ described in docs/toolchain.md §1.
 | The build VMs' addresses | `.work/vc6_hosts.json` | `python tools/vc6/vc6.py discover` (after the VMs restart: DHCP) |
 | The behaviour audit's rows: literals, relocation targets, switches, immediates, call arguments and data compared by value (what byte matching masks), x87 evaluation order, unadopted stashes; **run at each handoff** on the handoff's fresh build, its open rows go to the behaviour list (real ones to a builder, the rest into `tools/re/behaudit_known.tsv` with their result) | `.work/behaudit/` (`report.md`: the open rows) | `python tools/re/behaudit.py all --objs <build>/app/obj --tree <the tree built>` (~20 min; tools/re/README.md) |
 | Scratch scripts, ledger snapshots (`ledger.py export -o .work/...`), logs | `.work/` | disposable |
-| The importer lock: one run at a time of `verify.py`, `report.py`, `tryvariants.py`, `trydiff.py` (and anything calling `verify.compile_and_match`/`ledger.save_state`; `vc6lock.py`), held until the process exits; JSON with agent (`ENB_AGENT`, else user@host), pid, command, start. A second run prints `importer in use by ...` and waits `--lock-wait` s (env `ENB_LOCK_WAIT`, default 600), then exits 1; a dead holder (same host) or one older than 4 h is taken over | `.work/locks/importer.lock` | nothing to do: removed at exit; if a run dies it is taken over by the next one (delete it by hand only if no importer is running) |
+| The importer lock: one run at a time of `verify.py`, `report.py`, `tryvariants.py`, `trydiff.py` (and anything calling `verify.compile_and_match`/`ledger.save_state`; `vc6lock.py`), held until the process exits; global for the main tree, runs on unleased VMs and landings, per worktree (`<tree>/.work/treelock/importer.lock`) for a worktree's run on its own lease (TL2, §3.4); JSON with agent (`ENB_AGENT`, else user@host), pid, command, start. A second run prints `importer in use by ...` and waits `--lock-wait` s (env `ENB_LOCK_WAIT`, default 600), then exits 1; a dead holder (same host) or one older than 4 h is taken over | `.work/locks/importer.lock` | nothing to do: removed at exit; if a run dies it is taken over by the next one (delete it by hand only if no importer is running) |
 
 `.work/` holds nothing that the repository depends on. Every kept change lives in the tree. In an
 EA-derived file it is also described in the file's end-of-file `// EnB:` block (D211;
@@ -134,8 +134,8 @@ UTF-8 docs, never waiting for a clean tree) are in CLAUDE.md and builders.md §2
   one step. Never write a hand-built ledger shard into the working copy (commit_mine takes the file as it is;
   build a private record elsewhere). names.py reads the working tree, others' untracked drafts and line shifts
   included: commit through commit_mine and restore the leftover diff. `git stash` is shared across worktrees.
-* **The importer lock** (§1). It is global across worktrees: a verify can wait ~10 minutes (`--lock-wait
-  3000`). A script holding it that starts `importer.py`, `tryvariants.py` or `trydiff.py` as a child
+* **The importer lock** (§1). In a worktree on its own lease (`--pool K`) only that tree's lock; global for the
+  main tree, unleased runs and landings (§3.4). A script holding it that starts `importer.py`, `tryvariants.py` or `trydiff.py` as a child
   deadlocks: start children from an unlocked parent or call in-process; release it between variants of a long
   experiment. `tools/vc6/zhall.py` holds it ~15 min (ww3d2); read-only `tools/re/objdiff.py` still works. A
   killed run or a transient `PermissionError` on a tree write (tryv2's restore included) leaves a half-written
@@ -1626,10 +1626,15 @@ are in 3.0.
 * **Verify compiles the tree as it is:** chain a tree writer and verify with `&&` (a failed writer leaves verify
   compiling new headers with old sources), and a worktree script must `git checkout -- .` before `checkout
   --detach`, or the checkout aborts and the next verify runs on a stale tree. `verify.py` imports objmatch at process start: editing objmatch while a verify waits for the lock does not change that verify.
-* **The importer lock is global, first-come among new-code waiters (D238, tools/vc6/lockq.py, `importer.py
-  lock-status`):** a ticket untouched for 120 s loses its place, and a worktree made before that code (or before any
-  lock change) waits without a ticket and starves behind the queue: rebase it or copy the lock files. Every verify, report.py, auxpad.py /
-  sendpad.py sweep and `wt.py bring-over` takes it, and with 6-9 builders a verify waited 20-50 minutes; the
+* **The importer lock has two scopes (TL2, 2026-11-30; D238's first-come queue in both, `importer.py lock-status`
+  lists both):** a verify, report.py or sweep in a linked worktree on its own lease (`--pool K`, an exported
+  `ENB_VC6_HOSTS`) takes only `<tree>/.work/treelock/importer.lock`, so builders' verifies and bring-over's verify
+  (in `NAME.bo`) no longer queue behind each other (run 2026-11-29: 55-70 % of a contended landing was that wait).
+  The global lock stays for main-tree runs, runs without a lease (vc6_hosts.json's VMs are everyone's: always pass
+  `--pool`) and `wt.py`'s landing step. A worktree made before TL2 landed runs the old code until rebased: it takes
+  the global lock for everything (safe; it waits only for the other old-code runs, landings and main-tree runs). A
+  ticket untouched for 120 s loses its place. Two runs in one tree still wait for each other; `vc6.vm_lock` makes
+  two processes on one VM wait too (a VM shared by hand: `vc6: VM ... in use by another process`). The
   default wait (600 s, vc6lock, `ENB_LOCK_WAIT`) gives up. Pass `--lock-wait 6000` to verify.py (it has no `--allow-dirty`; build.py has) and (never wrap a verify in `timeout`: the queue wait counts, and verify's own 600 s default expires behind a `--hold` sweep)
   `wt.py bring-over` (wt.py's default is 3000; it passes it on to its report.py step), set `ENB_LOCK_WAIT` for auxpad.py, iterate with the lock-free
   `appfile.py match FILE --pool` (about 1 minute or ~20 s a form, against a 30-minute lock wait; `--allow-missing`
