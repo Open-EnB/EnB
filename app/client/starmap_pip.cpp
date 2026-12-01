@@ -1178,7 +1178,7 @@ void StarmapPIPClass::Unknown_7C1C50(ClientObjectClass *target, ClientObjectClas
 }
 
 
-// NOT EXACT: written from the pseudocode (D64), functional
+// (the scene through InterfaceClass's inline Peek_Scene() at all three Adds: a plain Interface->Scene turns the later vtable loads' eax / edx)
 // @0x7C2060
 void StarmapPIPClass::Set_Coords_Mode(int mode)
 {
@@ -1196,13 +1196,13 @@ void StarmapPIPClass::Set_Coords_Mode(int mode)
 	} else if (mode > 0 && mode <= 2) {
 		LocalInterfaceSort sort(Interface.Peek());
 		if (!XPos->Peek_Scene()) {
-			XPos->Add(Interface->Scene);
+			XPos->Add(Interface->Peek_Scene());
 		}
 		if (!YPos->Peek_Scene()) {
-			YPos->Add(Interface->Scene);
+			YPos->Add(Interface->Peek_Scene());
 		}
 		if (!ZPos->Peek_Scene()) {
-			ZPos->Add(Interface->Scene);
+			ZPos->Add(Interface->Peek_Scene());
 		}
 	} else {
 		if (XPos->Peek_Scene()) {
