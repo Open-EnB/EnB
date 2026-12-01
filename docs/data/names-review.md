@@ -10,8 +10,8 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 5 | the client names it (a string, RTTI, an assert, `__FILE__`, the thunk order) | 1339 | 664 |
 | 4 | unused | 0 | 0 |
 | 3 | two models agree, and the name follows the conventions | 6357 | 0 |
-| 2 | one namer's description of what it is or does | 5397 | 3264 |
-| 1 | does not describe: a placeholder, a filler name (untagged declarations score 1 too: declcensus.py) | 19072 | 5470 |
+| 2 | one namer's description of what it is or does | 5401 | 3263 |
+| 1 | does not describe: a placeholder, a filler name (untagged declarations score 1 too: declcensus.py) | 19071 | 5467 |
 
 ## For review (score 3 and below)
 
@@ -9835,9 +9835,8 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown_64A240` | `app/client/ui_friends.cpp:449` | untagged neutral name |
 | 1 | `Unknown14` | `app/client/ui_friends.cpp:452` | untagged neutral name |
 | 1 | `Unknown_5913E0` | `app/client/ui_friends.cpp:606` | untagged neutral name |
-| 1 | `Unknown_Friends_Find` | `app/client/ui_friends.cpp:663` | neutral (D10) |
-| 1 | `Unknown_Find_Field` | `app/client/ui_friends.cpp:663` | untagged neutral name |
-| 1 | `Unknown70` | `app/client/ui_friends.cpp:671` | untagged neutral name |
+| 1 | `Unknown_Find_Set_Field` | `app/client/ui_friends.cpp:670` | untagged neutral name |
+| 1 | `Get_Unknown1138` | `app/client/ui_friends.cpp:677` | untagged neutral name |
 | 1 | `Unknown_74D990` | `app/client/ui_friends.cpp:724` | untagged neutral name |
 | 1 | `Unknown_5658B0` | `app/client/ui_friends.cpp:727` | untagged neutral name |
 | 1 | `Unknown_744E70` | `app/client/ui_friends.cpp:728` | untagged neutral name |
@@ -12251,6 +12250,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown_497300` | `app/client/ui_refinery.cpp:126` | untagged neutral name |
 | 1 | `Unknown_7C` | `app/client/ui_refinery.cpp:131` | untagged neutral name |
 | 1 | `Unknown_Find_Field` | `app/client/ui_refinery.cpp:155` | untagged neutral name |
+| 1 | `Get_Unknown1138` | `app/client/ui_refinery.cpp:157` | untagged neutral name |
 | 1 | `Unknown_69DC40` | `app/client/ui_refinery.cpp:171` | untagged neutral name |
 | 1 | `Unknown_5EDCC0` | `app/client/ui_refinery.cpp:175` | untagged neutral name |
 | 1 | `Unknown_74BF80` | `app/client/ui_refinery.cpp:176` | untagged neutral name |
@@ -12258,11 +12258,10 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown_744560` | `app/client/ui_refinery.cpp:183` | untagged neutral name |
 | 1 | `Unknown_69DC60` | `app/client/ui_refinery.cpp:191` | untagged neutral name |
 | 1 | `Unknown_695A00` | `app/client/ui_refinery.cpp:198` | untagged neutral name |
-| 1 | `Unknown_Find_Valid` | `app/client/ui_refinery.cpp:233` | neutral (D10): as ui_manu.cpp's |
-| 1 | `Unknown70` | `app/client/ui_refinery.cpp:233` | untagged neutral name |
 | 1 | `Unknown_Manu_Raw_Field` | `app/client/ui_refinery.cpp:234` | neutral (D10): as ui_manu.cpp's |
 | 1 | `Unknown_Manu_Raw` | `app/client/ui_refinery.cpp:234` | untagged neutral name |
 | 1 | `Unknown_Find_Changed` | `app/client/ui_refinery.cpp:235` | neutral (D10): 0x5EEBA0 (out of line after 0x5EDFD0) |
+| 1 | `Unknown70` | `app/client/ui_refinery.cpp:235` | untagged neutral name |
 | 1 | `Unknown_60` | `app/client/ui_refinery.cpp:238` | untagged neutral name |
 | 1 | `Unknown_5EDFD0` | `app/client/ui_refinery.cpp:241` | untagged neutral name |
 | 1 | `Unknown_5B8DF0` | `app/client/ui_refinery.cpp:257` | untagged neutral name |
@@ -12273,11 +12272,11 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown_5ED470` | `app/client/ui_refinery.cpp:400` | untagged neutral name |
 | 1 | `Unknown_5ECDD0` | `app/client/ui_refinery.cpp:407` | untagged neutral name |
 | 1 | `Unknown4E4` | `app/client/ui_refinery.cpp:429` | untagged neutral name |
+| 1 | `Unknown_Find_Set_Field` | `app/client/ui_refinery.cpp:533` | untagged neutral name |
 | 1 | `Unknown1A8` | `app/client/ui_refinery.cpp:535` | untagged neutral name |
 | 1 | `Unknown_5EDA10` | `app/client/ui_refinery.cpp:585` | untagged neutral name |
 | 1 | `Unknown120` | `app/client/ui_refinery.cpp:593` | untagged neutral name |
 | 1 | `index` | `app/client/ui_refinery.cpp:625` | neutral (D10) |
-| 1 | `Unknown_Find_Set_Field` | `app/client/ui_refinery.cpp:627` | untagged neutral name |
 | 1 | `Unknown_74D990` | `app/client/ui_refinery.cpp:649` | untagged neutral name |
 | 1 | `Unknown_5EE7F0` | `app/client/ui_refinery.cpp:708` | neutral (D10) |
 | 1 | `validity` | `app/client/ui_refinery.cpp:708` | the 'Validity' value |
@@ -13020,10 +13019,9 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `UnknownD4` | `app/client/ui_shard.h:57` | untagged neutral name |
 | 1 | `UnknownD5` | `app/client/ui_shard.h:58` | untagged neutral name |
 | 1 | `UnknownE8` | `app/client/ui_shard.h:60` | untagged neutral name |
-| 1 | `UIShipCust_Find_Valid` | `app/client/ui_ship_cust.cpp:108` | neutral (D10): as ui_avatar_cust.cpp's |
-| 1 | `Unknown_Find_Field` | `app/client/ui_ship_cust.cpp:108` | untagged neutral name |
-| 1 | `Unknown70` | `app/client/ui_ship_cust.cpp:108` | untagged neutral name |
 | 1 | `UIShipCust_Find_Changed` | `app/client/ui_ship_cust.cpp:109` | neutral (D10): as ui_avatar_cust.cpp's |
+| 1 | `Unknown_Find_Field` | `app/client/ui_ship_cust.cpp:109` | untagged neutral name |
+| 1 | `Unknown70` | `app/client/ui_ship_cust.cpp:109` | untagged neutral name |
 | 1 | `Unknown_B894A0` | `app/client/ui_ship_cust.cpp:113` | neutral (D10) |
 | 1 | `StarbaseShipCustCallbackClass` | `app/client/ui_ship_cust.cpp:115` | neutral (D10) |
 | 1 | `Unknown5BB320Class` | `app/client/ui_ship_cust.cpp:124` | untagged neutral name |
@@ -13124,6 +13122,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown3C` | `app/client/ui_ship_cust.cpp:1348` | untagged neutral name |
 | 1 | `Unknown_61D230` | `app/client/ui_ship_cust.cpp:1367` | untagged neutral name |
 | 1 | `Unknown_61E8B0` | `app/client/ui_ship_cust.cpp:2035` | untagged neutral name |
+| 1 | `Unknown_Find_Set_Field` | `app/client/ui_ship_cust.cpp:2049` | untagged neutral name |
 | 1 | `Unknown320` | `app/client/ui_ship_cust.cpp:2054` | untagged neutral name |
 | 1 | `Unknown328` | `app/client/ui_ship_cust.cpp:2077` | untagged neutral name |
 | 1 | `Get_Unknown34` | `app/client/ui_ship_cust.cpp:2096` | untagged neutral name |
@@ -21438,11 +21437,14 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `ui_faction_panel.h` | `app/client/ui_faction_panel.h:17` | d24: header name assumed from the client's ui_faction_panel.cpp |
 | 2 | `UIFactionPanelClass` | `app/client/ui_faction_panel.h:26` | class from file (D24), ui_faction_panel.cpp |
 | 2 | `Process_Input` | `app/client/ui_faction_panel.h:32` | d24: override of the NAME 5 virtual |
+| 2 | `group` | `app/client/ui_friends.cpp:670` | builder: the player's GroupInfo aux field, when set |
+| 2 | `id` | `app/client/ui_friends.cpp:677` | builder: the player id the request packet carries |
 | 2 | `Name` | `app/client/ui_friends.h:26` | its style's |
 | 2 | `Process_Input` | `app/client/ui_friends.h:38` | d24: InterfaceClass's / override of the NAME 5 virtual |
 | 2 | `Activate` | `app/client/ui_friends.h:44` | d24: override of the NAME 5 virtual |
 | 2 | `Selection` | `app/client/ui_friends.h:66` | builder: the asserts' |
 | 2 | `PlayersInfo` | `app/client/ui_friends.h:71` | builder: the asserts' |
+| 2 | `count` | `app/client/ui_group.cpp:1308` | builder: the member count after the update (old_count before it) |
 | 2 | `UIGroupMemberClass` | `app/client/ui_group.h:19` | what GroupInterface's Members holds |
 | 2 | `Get_Interface` | `app/client/ui_group.h:24` | builder: the asserts' |
 | 2 | `Name` | `app/client/ui_group.h:34` | the assert's name |
@@ -21827,11 +21829,12 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `Process_Input` | `app/client/ui_radio_list.h:25` | d24: override of the NAME 5 virtual |
 | 2 | `Activate` | `app/client/ui_radio_main.h:18` | d24: override of the NAME 5 virtual |
 | 2 | `Process_Input` | `app/client/ui_radio_main.h:20` | d24: override of the NAME 5 virtual |
-| 2 | `Refinery_Player_Id` | `app/client/ui_refinery.cpp:150` | the player id read as an inline accessor (as ui_manu.cpp's Manu_Player_Id) |
+| 2 | `list` | `app/client/ui_refinery.cpp:533` | builder: the target's KnownFormula list, when set |
 | 2 | `client` | `app/client/ui_refinery.cpp:647` | builder |
 | 2 | `item` | `app/client/ui_refinery.cpp:647` | builder |
 | 2 | `auxdata` | `app/client/ui_refinery.cpp:688` | builder: parameter of Get_Target_Item_Name |
 | 2 | `client` | `app/client/ui_refinery.cpp:688` | builder: parameter of Get_Target_Item_Name |
+| 2 | `target_item_auxdata_set` | `app/client/ui_refinery.cpp:694` | builder: the target's ManufactureTarget component set, when set |
 | 2 | `UIRefineryClass` | `app/client/ui_refinery.h:20` | d24: class-from-file (D24) for app\client\ui_refinery.cpp |
 | 2 | `Activate` | `app/client/ui_refinery.h:26` | d24: override of the NAME 5 virtual |
 | 2 | `Process_Input` | `app/client/ui_refinery.h:29` | d24: InterfaceClass's / override of the NAME 5 virtual |
