@@ -530,7 +530,7 @@ void UIRefineryClass::Unknown_5ED470()
 	int pick = SelectedRow;
 	if (pick >= 0) {
 		AuxDataName name("KnownFormula");
-		UIManuListClass *list = Unknown_Find_Set_Field<UIManuListClass>(TargetAuxData, name);
+		UIManuListClass *list = Unknown_Find_Set_Field<UIManuListClass>(TargetAuxData, name);	// NAME 2 builder: the target's KnownFormula list, when set
 		if (list) {
 			Send_Item_ID(((FormulaEntryClass *)list->Children[pick])->Unknown1A8);
 		}
@@ -691,7 +691,7 @@ static std::string Get_Target_Item_Name(DeltaContainer *auxdata, ClientClass *cl
 	FAIL_IF(!auxdata) return(unknown_item);
 	FAIL_IF(!client) return(unknown_item);
 	AuxDataName name("ManufactureTarget");
-	UIManuComponentsClass *target_item_auxdata_set = Unknown_Find_Set_Field<UIManuComponentsClass>(auxdata, name);
+	UIManuComponentsClass *target_item_auxdata_set = Unknown_Find_Set_Field<UIManuComponentsClass>(auxdata, name);	// NAME 2 builder: the target's ManufactureTarget component set, when set
 	FAIL_IF(!target_item_auxdata_set) return(unknown_item);
 	target_item_auxdata_set->Children.begin();	// not the client's: a dead read (D130 / D272) spends the inline budget the client spent (the find out of line, 0x5B7050; begin() costs one expansion, Get_Size two: with Get_Size the '!item_template' copy's _Tidy stays a call)
 
