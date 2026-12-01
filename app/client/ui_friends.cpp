@@ -660,7 +660,7 @@ void UIFriendsClass::Add_Target_As_Friend()
 #include "aux_group.h"				// (after auxdata.h: its Type_Name(int *) for kv_pair.h, C2665 without)
 
 // 0x591C30's lookup through auxdata.h's Unknown_Find_Set_Field and its id through client.h's Get_Unknown1138() (BD1: the client's inline cuts, the find 0x5927E0 out of line,
-// without the invented one-level find and its dead read); the dead PlayersInfo.size() in the loop (D272) keeps the name's _Eos out of line as in the client
+// without the invented one-level find and its dead read); the member's name read through delta_string.h's inline Get() keeps the name's _Eos out of line as in the client (NX7: it stands for the dead PlayersInfo.size() the loop held it with, D272)
 
 // 0x591C30
 void UIFriendsClass::Unknown_591C30()
@@ -671,8 +671,8 @@ void UIFriendsClass::Unknown_591C30()
 	if (group) {
 		for (int i = 0; i < 5; i++) {
 			DeltaGroupMember *member = (DeltaGroupMember *)group->Members.Children[i];
-			std::string name(member->Name.String);
-			PlayersInfo.size();
+			std::string name(member->Name.Get());
+
 			if (name.length()) {
 				int id = ((ClientClass *)Client)->Get_Unknown1138();	// NAME 2 builder: the player id the request packet carries
 				ClientChatRequestPacketClass packet(8, id);

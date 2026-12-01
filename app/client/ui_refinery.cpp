@@ -152,7 +152,7 @@ void UIRefineryClass::Unknown_7C(UIViewClass *view, bool arg)
 // @0x5EC270
 void UIRefineryClass::Activate()
 {
-	Unknown_Find_Field<DeltaTemplateClass<int> >(NULL, *(AuxDataName *)this); Unknown_Find_Field<DeltaTemplateClass<int> >(NULL, *(AuxDataName *)this); Unknown_Find_Field<DeltaTemplateClass<int> >(NULL, *(AuxDataName *)this);	// not the client's (D130): dead finds spending the inline budget the client spent (it calls 0x5ED310 out of line here; 2 are not enough)
+	Unknown_Find_Field<DeltaTemplateClass<int> >(NULL, *(AuxDataName *)this); Unknown_Find_Field<DeltaTemplateClass<int> >(NULL, *(AuxDataName *)this);	// not the client's (D130): dead finds spending the inline budget the client spent (it calls 0x5ED310 out of line here; 2 are enough with the row button's render object read through gd_robj.h's inline Peek_Render_Obj() below, NX7; 3 with it read directly)
 	SpaceClientClass *sclient = Client->As_Space_Client();
 	((ClientClass *)Client)->Send_Packet(&ManufactureItemCatagoryPacketClass(sclient->Get_Unknown1138(), 4));
 	if (State == UI_CLOSED) {
@@ -165,7 +165,7 @@ void UIRefineryClass::Activate()
 		for (int i = 0; i < 10; i++) {
 			_snprintf(buffer, sizeof(buffer), "desc%02d_TSM03a", i);
 			Unknown0F4[i] = Create_Peek(TheFontManager->Get_Style(buffer, InterfaceMesh->Peek_Mesh_Object()));
-			Unknown0F4[i]->Set_Sort_Level(RowButtons[i]->RObj->Get_Sort_Level() - 1);
+			Unknown0F4[i]->Set_Sort_Level(RowButtons[i]->Peek_Render_Obj()->Get_Sort_Level() - 1);
 			Unknown0F4[i]->Change_Text("", 0);
 		}
 		StarbaseView->Unknown_69DC40();

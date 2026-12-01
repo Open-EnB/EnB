@@ -282,7 +282,7 @@ static inline SubsInterfaceClass *Get_Unknown1AC()  // NAME 1 [Get_Unknown1AC]: 
 
 
 
-// @0x5EF0B0 (the mode switch as the client lays it out (cmp 3 / je to the end block); the flags +0xC4..+0xCA a member struct with its own constructor (the client loads +0xD0 / +0xD4 / +0xD8's values before the +0xBC store); two dead UnknownD8 reads, D272)
+// @0x5EF0B0 (the mode switch as the client lays it out (cmp 3 / je to the end block); the flags +0xC4..+0xCA a member struct with its own constructor (the client loads +0xD0 / +0xD4 / +0xD8's values before the +0xBC store); a dead UnknownD8 read, D272, and the view read through intrface.h's inline Get_View(): NX7, it stands for the second dead read)
 RegistrationInterface::RegistrationInterface(UIViewClass *view, LayerClass *layer, int mode) :
 	InterfaceClass(view, layer->Peek_Scene()),
 	Unknown98(""),
@@ -336,7 +336,7 @@ RegistrationInterface::RegistrationInterface(UIViewClass *view, LayerClass *laye
 	// +0x560 / +0x564 are Unknown478.UnknownE8 / UnknownEC: its constructor zeroes them
 
 {
-	UnknownD8.size(); UnknownD8.size(); switch (mode) {  // D272: dead reads
+	UnknownD8.size(); switch (mode) {  // D272: a dead read (two with the view read directly below)
 		case 3: UnknownD4 = 0x17;
 		Unknown11D = true;
 		Unknown1C8 = false;
@@ -350,7 +350,7 @@ RegistrationInterface::RegistrationInterface(UIViewClass *view, LayerClass *laye
 		Unknown11C = false;
 		Unknown11D = false;
 	}
-	UnknownBC = (CharacterViewClass *)View->Unknown_28();
+	UnknownBC = (CharacterViewClass *)Get_View()->Unknown_28();
 	UnknownC0 = (LoginTaskClass *)UnknownBC->Unknown14->Unknown_08();
 	InterfaceSortScopeClass scope(this);
 	UnknownBC->Unknown_67AB20(3, "comp00a");

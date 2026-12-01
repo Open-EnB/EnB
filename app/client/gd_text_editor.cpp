@@ -199,8 +199,8 @@ void TextEditorGadget::Set_Render_Obj(RenderObjClass *robj)
 			first->Set_Offset(0, y * 480.0f);
 		}
 		Update_Lines(true);
-		// three dead reads (D272, not the client's): spend the inline budget that sends the first push_back's insert(P, X) out of line
-		first.Peek(); first.Peek(); first.Peek();
+		// two dead reads (D272, not the client's; a third was free, NX7): spend the inline budget that sends the first push_back's insert(P, X) out of line
+		first.Peek(); first.Peek();
 	}
 }
 // @0x6720A0

@@ -263,7 +263,7 @@ CockpitInterface::CockpitInterface(MainViewClass *view, const LayerClass &layer)
 
 
 // 0x57DD20: the cockpit's gutter opacity, gadgets, windows and lights
-// (the dead Unknown0B0.Peek() after the gutter loop spends the inline budget so the name's _Tidy(true) is called out of line, as the client's; D272)
+// (the view read through intrface.h's inline Get_View() after the gutter loop spends the inline budget so the name's _Tidy(true) is called out of line, as the client's; NX7: it stands for the dead Unknown0B0.Peek() that held it, D272)
 void CockpitInterface::Unknown_54()
 {
 	Unknown13C = OptionManagerClass::Instance->Get_Bool("Cpit_ThrottleClickLocks");
@@ -281,7 +281,7 @@ void CockpitInterface::Unknown_54()
 			}
 		}
 	}
-	UIViewClass *view = View->As_Main_View(); Unknown0B0.Peek();
+	UIViewClass *view = Get_View()->As_Main_View();
 
 
 
@@ -1275,7 +1275,7 @@ template<class C> inline C *Unknown_Find_Changed(DeltaContainer *root, const cha
 }
 
 // 0x5821C0: the warp button's state from the avatar's aux data, the throttle lights and the speed display (slot +0x60)
-// (cases 3 / 1 pass "WarpTriggerTime" implicitly to Unknown_Cpit_Find_Set_Field's const AuxDataName & so VC6 allocates temporary slots -0xB8 / -0x84 with lea ecx; the dead Unknown16C.Peek() in Unknown_Cpit_Engine and dead Children.size() reads keep 0x546710 and every Cast but the last two out of line: D272)
+// (cases 3 / 1 pass "WarpTriggerTime" implicitly to Unknown_Cpit_Find_Set_Field's const AuxDataName & so VC6 allocates temporary slots -0xB8 / -0x84 with lea ecx; the dead Unknown16C.Peek() in Unknown_Cpit_Engine and dead Children.size() reads keep 0x546710 and every Cast but the last two out of line: D272; the main view read through intrface.h's inline Get_View() at the end stands for a sixth, NX7)
 void CockpitInterface::Update_Avatar_State(ClientObjectClass *avatar)
 {
 	DeltaContainer *aux = (DeltaContainer *)avatar->AuxData;
@@ -1402,7 +1402,7 @@ void CockpitInterface::Update_Avatar_State(ClientObjectClass *avatar)
 					{
 						GadgetClass::Set_Tooltip(WarpButton, "UI_CPIT", "WARP_DONE");
 						DeltaTemplateClass<DurationClass> *time = Unknown_Cpit_Find_Set_Field<DeltaTemplateClass<DurationClass> >(aux, "WarpTriggerTime");
-						aux->Children.size(); aux->Children.size(); aux->Children.size(); if (time) WarpButton->Set_State(1, time->Value.Get());
+						aux->Children.size(); aux->Children.size(); if (time) WarpButton->Set_State(1, time->Value.Get());
 						WarpButton->Set_Alpha(0);
 						break;
 					}
@@ -1412,7 +1412,7 @@ void CockpitInterface::Update_Avatar_State(ClientObjectClass *avatar)
 						Unknown174->Set_Hidden(false);
 						WarpButton->Set_State(2, 0);
 						WarpButton->Set_Alpha(1.0f);
-						MainViewClass *view = (MainViewClass *)View->As_Main_View(); view->CameraEffects->Add_Effect(2, 1.0f, 0);
+						MainViewClass *view = (MainViewClass *)Get_View()->As_Main_View(); view->CameraEffects->Add_Effect(2, 1.0f, 0);
 						SpaceClientClass *client = (SpaceClientClass *)((ClientClass *)Client)->As_Space_Client();
 						if (client && client->Bridge) client->Bridge->On_Warp_Done();
 						break;
@@ -2127,7 +2127,7 @@ void UICpitHarvestWatchClass::Unknown_Watch_0C()
 **	  the guard's char-array stand-in decayed and cast spent one node more than a plain `&KeyList`, AP4B 2026-11-30), the window close
 **	  0x581CE0, 0x581E60 / 0x581F90 / 0x582070 / 0x5820C0 / 0x582190, the warp and turn buttons 0x583250 / 0x583510,
 **	  0x583DA0, 0x583F70, the font state 0x584110 / 0x5845A0, 0x584A20 / 0x584A60 and both watchers 0x584A80-0x584BE0;
-**	  0x57D6C0, the set-up 0x57DD20 and the steering keys 0x5806E0 (dead spenders after their sites, D272); still differing
+**	  0x57D6C0, the set-up 0x57DD20 and the steering keys 0x5806E0 (dead spenders after their sites, D272; the set-up's is an inline Get_View() read since NX7); still differing
 **	  (the inline budget unless noted): the warp state 0x5821C0, the throttle buttons 0x583790, the damage texts 0x583DC0,
 **	  0x584000 (order) and the incapacitance details 0x584690.
 **	The packets' player ids go through two inline accessors (Unknown_Avatar_ID / Unknown_Player_ID): the client
