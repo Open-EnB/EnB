@@ -285,7 +285,7 @@ slider:
 // @0x5EC990
 bool UIRefineryClass::Process_Input(int key)
 {
-	Unknown_Find_Field<DeltaTemplateClass<int> >(NULL, *(AuxDataName *)this); Unknown_Find_Field<DeltaTemplateClass<int> >(NULL, *(AuxDataName *)this); Unknown_Find_Field<DeltaTemplateClass<int> >(NULL, *(AuxDataName *)this); Unknown_Find_Field<DeltaTemplateClass<int> >(NULL, *(AuxDataName *)this);	// not the client's (D130): dead finds spending the inline budget the client spent (its inlined 0x5ECCE0 calls the Cast out of line; 3 are not enough)
+	Unknown_Find_Field<DeltaTemplateClass<int> >(NULL, *(AuxDataName *)this); Unknown_Find_Field<DeltaTemplateClass<int> >(NULL, *(AuxDataName *)this); Unknown_Find_Field<DeltaTemplateClass<int> >(NULL, *(AuxDataName *)this);	// not the client's (D130): dead finds spending the inline budget the client spent (its inlined 0x5ECCE0 calls the Cast out of line; with 0x5ED470's find through auxdata.h's Unknown_Find_Set_Field, 3 and no fewer, BD1)
 	if (Unknown0AF4 != 0.0f) {
 		return(true);
 	}
@@ -530,8 +530,8 @@ void UIRefineryClass::Unknown_5ED470()
 	int pick = SelectedRow;
 	if (pick >= 0) {
 		AuxDataName name("KnownFormula");
-		UIManuListClass *list = Unknown_Find_Field<UIManuListClass>(TargetAuxData, name);
-		if (list && list->Unknown70) {
+		UIManuListClass *list = Unknown_Find_Set_Field<UIManuListClass>(TargetAuxData, name);
+		if (list) {
 			Send_Item_ID(((FormulaEntryClass *)list->Children[pick])->Unknown1A8);
 		}
 	}
