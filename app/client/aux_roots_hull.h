@@ -49,8 +49,8 @@ public:
 	DeltaHullClass(int unknown);
 #endif
 
-	DeltaString Name;	// +0xAC
-	DeltaString Owner;	// +0x134
+	DeltaString Name;	// +0xAC  // NAME 5 string: the aux tree's field name
+	DeltaString Owner;	// +0x134  // NAME 5 string: the aux tree's field name
 	DeltaShipInvClass Inventory;	// +0x1BC
 	DeltaTemplateClass<int> HullIndex;	// +0x8BC
 	DeltaTemplateClass<int> BaseAsset;	// +0x944

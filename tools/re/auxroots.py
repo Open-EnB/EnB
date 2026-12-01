@@ -479,7 +479,31 @@ def retail_names(text):
         out = classrename.tag_definitions(out, {_RETAIL[k]: _CONFIDENCE[_RETAIL[k]] for k in counts},
                                           collections.Counter())
         out = _TAG_NEW.sub(_committed_tag, out)
-    return out
+    return _tag_renamed_lines(text, out)
+
+
+# A declaration line a class rename changed (this pass, or classrename.py in the generator's own tables: a
+# class-renames.tsv retail name on the line) carries a D292 tag (declcensus.py --changed, the bring-over preflight):
+# a renamed class's in-class constructor scores the class's thunk grade, a member the tree's field name (the
+# client's string; members that are not fields of the tree already carry their NAME 1 tag).
+_MEMBER = re.compile(r'^\t[^\t/]+ (\w+);\t// \+0x[0-9A-F]+$')
+_CTOR = re.compile(r'^\t(\w+)\(const char \*name\)( :|;.*)$')
+
+
+def _tag_renamed_lines(before, after):
+    old, new = before.split('\n'), after.split('\n')
+    if len(old) != len(new):
+        return after
+    retail = re.compile(r'\b(?:' + '|'.join(map(re.escape, _CONFIDENCE)) + r')\b')
+    for i, (a, b) in enumerate(zip(old, new)):
+        if (a == b and not retail.search(b)) or 'NAME' in b:
+            continue
+        m = _CTOR.match(b)
+        if m and m.group(1) in _CONFIDENCE:
+            new[i] = b + f'\t// NAME 5 thunk {_CONFIDENCE[m.group(1)]} [name 2]'
+        elif _MEMBER.match(b):
+            new[i] = b + "  // NAME 5 string: the aux tree's field name"
+    return '\n'.join(new)
 
 
 _RETAIL = _CONFIDENCE = None

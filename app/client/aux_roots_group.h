@@ -22,9 +22,9 @@
 class DeltaGroupMember : public DeltaContainer
 {
 public:
-	DeltaGroupMember(const char *name);	// 0x754DB0
+	DeltaGroupMember(const char *name);	// 0x754DB0	// NAME 5 thunk A [name 2]
 
-	DeltaString Name;	// +0x9C
+	DeltaString Name;	// +0x9C  // NAME 5 string: the aux tree's field name
 	DeltaTemplateClass<int> GameID;	// +0x124
 	DeltaTemplateClass<FormationState> Formation;	// +0x1AC
 	DeltaTemplateClass<int> Position;	// +0x234
@@ -44,10 +44,10 @@ public:
 	DeltaTemplateClass<bool> ForceAutoSplit;	// +0x2BC
 	DeltaTemplateClass<bool> RestrictedLootingRights;	// +0x344
 	DeltaTemplateClass<bool> AutoReleaseLootingRestrictions;	// +0x3CC
-	DeltaString FormationName;	// +0x454
+	DeltaString FormationName;	// +0x454  // NAME 5 string: the aux tree's field name
 	DeltaTemplateClass<FormationState> Formation;	// +0x4DC
 	DeltaTemplateClass<int> Position;	// +0x564
-	DeltaItemArrayClass<DeltaGroupMember> Members;	// +0x5EC
+	DeltaItemArrayClass<DeltaGroupMember> Members;	// +0x5EC  // NAME 5 string: the aux tree's field name
 };
 
 // the constructors here, unless the object compiles the player's tree (aux_roots_send.h includes them in its order)

@@ -23,14 +23,14 @@ public:
 
 	DeltaTemplateClass<int> ItemTemplateID;	// +0x9C
 	DeltaTemplateClass<int> StackCount;	// +0x124
-	DeltaTemplateClass<MoneyType> Price;	// +0x1B0
+	DeltaTemplateClass<MoneyType> Price;	// +0x1B0  // NAME 5 string: the aux tree's field name
 	DeltaTemplateClass<float> AveCost;	// +0x240
 	DeltaTemplateClass<float> Structure;	// +0x2C8
 	DeltaTemplateClass<float> Quality;	// +0x350
-	DeltaString InstanceInfo;	// +0x3D8
-	DeltaString InstanceActivatedEffectInfo;	// +0x460
-	DeltaString InstanceEquipEffectInfo;	// +0x4E8
-	DeltaString BuilderName;	// +0x570
+	DeltaString InstanceInfo;	// +0x3D8  // NAME 5 string: the aux tree's field name
+	DeltaString InstanceActivatedEffectInfo;	// +0x460  // NAME 5 string: the aux tree's field name
+	DeltaString InstanceEquipEffectInfo;	// +0x4E8  // NAME 5 string: the aux tree's field name
+	DeltaString BuilderName;	// +0x570  // NAME 5 string: the aux tree's field name
 };
 
 // vtable 0xB01790 (e.g. Ship.Inventory.Equipped.N.Effects)

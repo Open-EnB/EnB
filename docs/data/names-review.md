@@ -7,10 +7,10 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 
 | Score | Meaning | Names | Of them in the old form |
 |---|---|---|---|
-| 5 | the client names it (a string, RTTI, an assert, `__FILE__`, the thunk order) | 1400 | 658 |
+| 5 | the client names it (a string, RTTI, an assert, `__FILE__`, the thunk order) | 1482 | 658 |
 | 4 | unused | 0 | 0 |
 | 3 | two models agree, and the name follows the conventions | 6352 | 0 |
-| 2 | one namer's description of what it is or does | 5972 | 3251 |
+| 2 | one namer's description of what it is or does | 5983 | 3251 |
 | 1 | does not describe: a placeholder, a filler name (untagged declarations score 1 too: declcensus.py) | 18985 | 5341 |
 
 ## For review (score 3 and below)
@@ -19146,6 +19146,8 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `DeltaElementsClass` | `app/client/aux_roots.h:374` | net7: Net-7 AuxElements at the same place in the tree, its child count differs (Net-7 Construct 4 children != ours 5) |
 | 2 | `DeltaBuffClass` | `app/client/aux_roots.h:391` | net7: Net-7 AuxBuff confirmed by structure (C# fields = ours (same names, same order); Net-7 Construct 5 children = ours); C# Buff |
 | 2 | `DeltaBuffsClass` | `app/client/aux_roots.h:422` | net7: Net-7 AuxBuffs at the same place in the tree, its child count differs (Net-7 Construct 16 children != ours 15) |
+| 2 | `name` | `app/client/aux_roots.h:445` | builder: parameter of DeltaStatsContainer |
+| 2 | `name` | `app/client/aux_roots.h:480` | builder: parameter of DeltaStatsContainer |
 | 2 | `DeltaShipClass` | `app/client/aux_roots.h:501` | d24: the client's root string "Ship", Westwood XxxClass (D24); structure = Net-7 AuxShipIndex / C# ShipObject (C# fields = ours (same names, same order); Net-7 Construct 58 children = ours) |
 | 2 | `DeltaComponentClass` | `app/client/aux_roots.h:573` | d24: the client's root string "Component", Westwood XxxClass (D24); structure = C# ComponentObject (C# fields = ours (same names, same order)) |
 | 2 | `DeltaLightClass` | `app/client/aux_roots.h:583` | d24: the client's root string "Light", Westwood XxxClass (D24); structure = C# LightObject (C# fields = ours (same names, same order)) |
@@ -19155,6 +19157,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `DeltaStarbaseClass` | `app/client/aux_roots.h:1011` | d24: the client's root string "Starbase", Westwood XxxClass (D24); structure = C# StarbaseObject (C# fields = ours (same names, same order)) |
 | 2 | `DeltaStargateClass` | `app/client/aux_roots.h:1031` | d24: the client's root string "Stargate", Westwood XxxClass (D24); structure = C# StargateObject (C# fields = ours (same names, same order)) |
 | 2 | `DeltaDecorationClass` | `app/client/aux_roots_decoration.h:18` | d24: the client's root string "Decoration", Westwood XxxClass (D24); structure = C# DecorationObject (C# fields = ours (same names, same order)) |
+| 2 | `name` | `app/client/aux_roots_group.h:25` | builder: parameter of DeltaGroupMember |
 | 2 | `DeltaGroupInfoClass` | `app/client/aux_roots_group.h:34` | net7: Net-7 AuxGroupInfo confirmed by structure (C# fields = ours (same names, same order); Net-7 Construct 11 children = ours); C# PilotGroupInfo |
 | 2 | `DeltaHullClass` | `app/client/aux_roots_hull.h:24` | d24: the client's root string "Hull", Westwood XxxClass (D24); structure = - (no match) |
 | 2 | `DeltaItemClass` | `app/client/aux_roots_item.h:18` | net7: Net-7 AuxItem confirmed by structure (C# fields = ours (same names, same order); Net-7 Construct 10 children = ours); C# Item |
@@ -19165,10 +19168,18 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `DeltaSubCategoryClass` | `app/client/aux_roots_manu.h:18` | net7: Net-7 AuxSubCategory confirmed by structure (Net-7 Construct 3 = ours; AuxSubCategories holds SubCategory[5]; C# fields = ours (same names, same order)); C# ItemSubcategoryEntry |
 | 2 | `DeltaCategoryClass` | `app/client/aux_roots_manu.h:43` | net7: Net-7 AuxCategory confirmed by structure (Net-7 Construct 3 = ours; AuxCategories holds Category[5]; C# fields = ours (same names, same order)); C# ItemCategoryEntry |
 | 2 | `DeltaPrimaryCategoryClass` | `app/client/aux_roots_manu.h:68` | net7: Net-7 AuxPrimaryCategory confirmed by structure (Net-7 Construct 2 = ours; AuxPrimaryCategories holds PrimaryCategory[2] (Init(0), Init(1)); C# fields = ours (same names, same order)); C# ItemCategoryGroup |
+| 2 | `name` | `app/client/aux_roots_manu.h:83` | builder: parameter of KnownFormulaData |
 | 2 | `DeltaManufacturingLabClass` | `app/client/aux_roots_manu.h:91` | d24: the client's root string "ManufacturingLab", Westwood XxxClass (D24); structure = Net-7 AuxManufacturingIndex / C# ManufacturingLabObject (C# fields = ours (same names, same order); Net-7 Construct 21 children = ours) |
+| 2 | `name` | `app/client/aux_roots_mission.h:23` | builder: parameter of DeltaMissionStage |
+| 2 | `name` | `app/client/aux_roots_mission.h:32` | builder: parameter of DeltaMissionStage |
+| 2 | `name` | `app/client/aux_roots_mission.h:44` | builder: parameter of DeltaMission |
+| 2 | `name` | `app/client/aux_roots_player.h:74` | builder: parameter of DeltaFaction |
+| 2 | `name` | `app/client/aux_roots_player.h:85` | builder: parameter of DeltaFaction |
 | 2 | `DeltaReputationClass` | `app/client/aux_roots_player.h:94` | net7: Net-7 AuxReputation confirmed by structure (C# fields = ours (same names, same order); Net-7 Construct 2 children = ours); C# PilotReputation |
 | 2 | `DeltaPlayerClass` | `app/client/aux_roots_player.h:149` | d24: the client's root string "Player", Westwood XxxClass (D24); structure = Net-7 AuxPlayerIndex / C# PilotData (C# fields = ours (same names, same order); Net-7 Construct 18 children = ours) |
 | 2 | `DeltaShipInvClass` | `app/client/aux_roots_shipinv.h:18` | net7: Net-7 AuxShipInv confirmed by structure (C# fields = ours (same names, same order); Net-7 Construct 11 children = ours); C# ShipInventory |
+| 2 | `name` | `app/client/aux_roots_skill.h:22` | builder: parameter of DeltaSkill |
+| 2 | `name` | `app/client/aux_roots_skill.h:38` | builder: parameter of DeltaSkillAbility |
 | 2 | `DeltaRPGInfoClass` | `app/client/aux_roots_skill.h:50` | net7: Net-7 AuxRPGInfo confirmed by structure (C# fields = ours (same names, same order); Net-7 Construct 16 children = ours); C# PilotRpgInfo |
 | 2 | `Type_Name` | `app/client/aux_roots_types.h:93` | builder: strconv_lib.h's type-name overload |
 | 2 | `delay` | `app/client/avatar.cpp:1618` | builder |
@@ -31338,11 +31349,11 @@ The thunk order: retail's decorated name hashes into its slot of LINK's thunk ta
 | assert | 17 |
 | kind not stated (old form) | 658 |
 | rtti | 2 |
-| string | 6 |
+| string | 77 |
 | thunk | 25 |
-| thunk A | 276 |
+| thunk A | 285 |
 | thunk B | 4 |
-| thunk C | 16 |
+| thunk C | 18 |
 | thunk confirmed | 195 |
 | thunk probable | 200 |
 | thunk probable (slot 0x40EE67, bucket 8133, 5 candidates tried) | 1 |
@@ -31380,6 +31391,8 @@ The thunk order: retail's decorated name hashes into its slot of LINK's thunk ta
 | B | `ShipCustomizationDesc` | `app/shared/shipcust_desc.h:78` |
 | C | `AvatarFileClass` | `app/client/avatar_file.h:41` |
 | C | `DeltaFaction` | `app/client/aux_roots_player.h:69` |
+| C | `DeltaFaction` | `app/client/aux_roots_player.h:74` |
+| C | `DeltaFaction` | `app/client/aux_roots_player.h:85` |
 | C | `GalaxyMapFocalPoint` | `app/client/galaxy_map_focal_point.h:26` |
 | C | `MouseTargeting` | `app/client/mouse_targeting.h:26` |
 | C | `ObserverSubjectClass` | `app/shared/observer.h:21` |

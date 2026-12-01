@@ -51,9 +51,9 @@ public:
 #endif
 
 	DeltaTemplateClass<int> CargoSpace;	// +0x9C
-	DeltaString EquipMountModel;	// +0x124
+	DeltaString EquipMountModel;	// +0x124  // NAME 5 string: the aux tree's field name
 	DeltaArrayClass<InvSlotStruct> Mounts;	// +0x1AC
-	DeltaItemArrayClass<DeltaString> MountBoneNames;	// +0x248
+	DeltaItemArrayClass<DeltaString> MountBoneNames;	// +0x248  // NAME 5 string: the aux tree's field name
 	DeltaTemplateClass<int> FutureWeapons;	// +0x2E4
 	DeltaTemplateClass<int> FutureDevices;	// +0x36C
 	DeltaItemArrayClass<DeltaItemClass> Cargo;	// +0x3F4

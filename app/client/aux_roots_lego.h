@@ -36,10 +36,10 @@ public:
 	DeltaAttachmentClass(const char *name);
 #endif
 
-	DeltaString BoneName;	// +0x9C
+	DeltaString BoneName;	// +0x9C  // NAME 5 string: the aux tree's field name
 	DeltaTemplateClass<int> Type;	// +0x124
 	DeltaTemplateClass<int> Assets;	// +0x1AC
-	DeltaString Data;	// +0x234
+	DeltaString Data;	// +0x234  // NAME 5 string: the aux tree's field name
 };
 
 // vtable 0xB00B68 (e.g. Ship.Legos)
