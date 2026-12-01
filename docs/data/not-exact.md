@@ -7,7 +7,7 @@ comment. The function is the next signature after a comment at column 0, otherwi
 above the line (best effort: check the line). Regenerate with `python tools/re/notexact.py`;
 edit the comments in the code, not this file.
 
-299 entries in 172 files.
+298 entries in 172 files.
 
 | File:line | Function | Form | Comment |
 |---|---|---|---|
@@ -202,7 +202,6 @@ edit the comments in the code, not this file.
 | `app/client/ui_shipcust.cpp:1908` | `ShipCustomizeInterface::Randomize` | marker | NOT EXACT: functional (D64) @0x627200 |
 | `app/client/ui_skills.cpp:187` | `SkillsInterfaceClass::Use_Ability` | marker | NOT EXACT: functional (D64), from the pseudocode |
 | `app/client/ui_starbase.cpp:678` | `StarbaseInterface::Unknown_54` | marker | NOT EXACT: 0x634140, functional from the pseudocode (D64; SU1): the window's set-up (slot +0x54): the full-screen gadget, the +0x1F8 interface, the player's avatar entry with its name and guild texts, the 14 NPC slots, the four terminals, the four doors with their signs, the ship on the hangar's extents, the bar and table models and the '%s_%dmd' animated models (PT3: client bytes read as source, ... |
-| `app/client/ui_starbase.cpp:1619` | `StarbaseInterface::Activate` | marker | NOT EXACT: 0x6366A0, functional (order: the ship block through Unknown_Show_Ship gives the client's ??_H; the +0x138 store through a pointer local holds the UnknownB0 load after it, a room local gives the client's edi / edx; left: the room's load before the door's (the client's in the else); Get_Info() for the column, the map manager through a local, Unknown138 as one dword and the third-person te... |
 | `app/client/ui_starbase.cpp:1872` | `StarbaseInterface::Unknown_639630` | marker | NOT EXACT: 0x639630, functional (register: the lit loop's last Unknown_40(false) through ebp where the client loads ecx; frame 0x28 as the client; O4, UB) 0x639630 (0x638390's frame: the doors', exit's, terminals', NPCs' and avatars' gadgets lit and their tooltips and cursors while the own avatar stands within reach of them; all unlit while it cannot act) |
 | `app/client/ui_starbase.cpp:2962` | `StarbaseInterface::Unknown_63DFE0` | marker | NOT EXACT: 0x63DFE0, functional (frame: 0x50 against the client's 0x54, its three early-out blocks kept in place with their own epilogues where ours merges two at the end; O4; case 3 before case 4: the client's EH states number case 3's packet temporary 0; D4 2026-11-24: every differing region codegen; BD4: over SGI's hash_map ours inlines both const_iterator conversions the client calls (0x6439B0... |
 | `app/client/ui_starbase.cpp:3862` | `StarbaseInterface::Unknown_63E770` | marker | NOT EXACT: 0x63E770, functional (inline budget: over SGI's hash_map ours inlines find and both const_iterator conversions where the client calls find 0x643E60 and end()'s conversion 0x6439B0 (frame 0x14 against 0x24; BD4: iterator / const_iterator / last-first forms all give the same code); with the hand table order-only (SB1, O4)) 0x63E770 |

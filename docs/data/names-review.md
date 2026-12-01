@@ -10,8 +10,8 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 5 | the client names it (a string, RTTI, an assert, `__FILE__`, the thunk order) | 1370 | 663 |
 | 4 | unused | 0 | 0 |
 | 3 | two models agree, and the name follows the conventions | 6353 | 0 |
-| 2 | one namer's description of what it is or does | 5587 | 3259 |
-| 1 | does not describe: a placeholder, a filler name (untagged declarations score 1 too: declcensus.py) | 18943 | 5375 |
+| 2 | one namer's description of what it is or does | 5590 | 3259 |
+| 1 | does not describe: a placeholder, a filler name (untagged declarations score 1 too: declcensus.py) | 18944 | 5376 |
 
 ## For review (score 3 and below)
 
@@ -13724,6 +13724,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `env` | `app/client/ui_starbase.cpp:1628` | neutral: restates EnvMapManagerClass |
 | 1 | `Unknown_760770` | `app/client/ui_starbase.cpp:1628` | untagged neutral name |
 | 1 | `Unknown_69DBA0` | `app/client/ui_starbase.cpp:1629` | untagged neutral name |
+| 1 | `i` | `app/client/ui_starbase.cpp:1637` | neutral (D10) |
 | 1 | `Unknown58` | `app/client/ui_starbase.cpp:1638` | untagged neutral name |
 | 1 | `Unknown_69E260` | `app/client/ui_starbase.cpp:1639` | untagged neutral name |
 | 1 | `Unknown0C` | `app/client/ui_starbase.cpp:1716` | untagged neutral name |
@@ -21996,6 +21997,9 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `client` | `app/client/ui_starbase.cpp:1198` | builder |
 | 2 | `it` | `app/client/ui_starbase.cpp:1280` | builder |
 | 2 | `sclient` | `app/client/ui_starbase.cpp:1462` | builder |
+| 2 | `Unknown_Door_Leads_To` | `app/client/ui_starbase.cpp:1617` | builder: what it returns; the table's row (the room) and column (the door; 0x63FCB0 walks a room's four doors by Room * 4 + i) |
+| 2 | `room` | `app/client/ui_starbase.cpp:1617` | builder: what it returns; the table's row (the room) and column (the door; 0x63FCB0 walks a room's four doors by Room * 4 + i) |
+| 2 | `door` | `app/client/ui_starbase.cpp:1617` | builder: what it returns; the table's row (the room) and column (the door; 0x63FCB0 walks a room's four doors by Room * 4 + i) |
 | 2 | `gadget` | `app/client/ui_starbase.cpp:1871` | builder: parameter of Unknown_Is_Shown |
 | 2 | `sclient` | `app/client/ui_starbase.cpp:1879` | builder |
 | 2 | `it` | `app/client/ui_starbase.cpp:1901` | builder |
