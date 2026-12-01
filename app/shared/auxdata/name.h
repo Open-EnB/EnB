@@ -3,7 +3,7 @@
 **	This file is a reconstruction from the retail client.exe (SHA-256 249f8524...51c4).
 **	Original location: e:\build\beta\G\app\shared\auxdata\name.h (name assumed from name.cpp)
 **
-**	A dotted field name (DeltaClass::Name, FullName): the whole name interned, and its parts
+**	A dotted field name (DeltaItem::Name, FullName): the whole name interned, and its parts
 **	between the dots once Split has run. Names with a '*' match any part there (operator==,
 **	Is_Parent_Of). Members from name.cpp's asserts (Count, MAX_NAME_LENGTH). The client doesn't
 **	name the class (D24).
@@ -22,7 +22,7 @@
 
 #define MAX_NAME_LENGTH	10
 
-// size 0x34 (DeltaClass's Name at +0x08, FullName at +0x3C)
+// size 0x34 (DeltaItem's Name at +0x08, FullName at +0x3C)
 class AuxDataName  // NAME 5: thunk order B, binary.md 5.11
 {
 public:

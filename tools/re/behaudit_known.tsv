@@ -32,10 +32,10 @@ rel	0x671CB0	sym-missing	?_Ufill@?$vector@V?$RefCountPtr@VFontSys@@@@V?$allocato
 rel	0x671CB0	sym-missing	?_Destroy@?$vector@V?$RefCountPtr@VFontSys@@@@V?$allocator@V?$RefCountPtr@VFontS		codegen	session 0 (R6 mset): classed codegen / noise / names, or fixed elsewhere
 rel	0x671CB0	sym-missing	??3@YAXPAX@Z		codegen	session 0 (R6 mset): classed codegen / noise / names, or fixed elsewhere
 rel	0x4E9E00	sym-missing	??_7INIManagerClass@@6B@		codegen	session 0 (R6 mset): classed codegen / noise / names, or fixed elsewhere
-rel	0x4ACA90	call	?_Lbound@?$_Tree@PBDU?$pair@QBDPAVDeltaClass@@@std@@U_Kfn@?$map@PBDPAVDeltaClass@@U?$less@PBD@std@@V?$allocator@PAVDelta	0x4ACBD0	codegen	session 0 (R6): classed codegen / noise / names, or fixed elsewhere
-rel	0x4ACA90	sym-missing	?_Lbound@?$_Tree@PBDU?$pair@QBDPAVDeltaClass@@@std@@U_Kfn@?$map@PBDPAVDeltaClass		codegen	session 0 (R6): classed codegen / noise / names, or fixed elsewhere
-rel	0x4ACB20	call	?_Lbound@?$_Tree@PBDU?$pair@QBDPAVDeltaClass@@@std@@U_Kfn@?$map@PBDPAVDeltaClass@@U?$less@PBD@std@@V?$allocator@PAVDelta	0x4ACBD0	codegen	session 0 (R6): classed codegen / noise / names, or fixed elsewhere
-rel	0x4ACB20	sym-missing	?_Lbound@?$_Tree@PBDU?$pair@QBDPAVDeltaClass@@@std@@U_Kfn@?$map@PBDPAVDeltaClass		codegen	session 0 (R6): classed codegen / noise / names, or fixed elsewhere
+rel	0x4ACA90	call	?_Lbound@?$_Tree@PBDU?$pair@QBDPAVDeltaItem@@@std@@U_Kfn@?$map@PBDPAVDeltaItem@@U?$less@PBD@std@@V?$allocator@PAVDelta	0x4ACBD0	codegen	session 0 (R6): classed codegen / noise / names, or fixed elsewhere
+rel	0x4ACA90	sym-missing	?_Lbound@?$_Tree@PBDU?$pair@QBDPAVDeltaItem@@@std@@U_Kfn@?$map@PBDPAVDeltaClass		codegen	session 0 (R6): classed codegen / noise / names, or fixed elsewhere
+rel	0x4ACB20	call	?_Lbound@?$_Tree@PBDU?$pair@QBDPAVDeltaItem@@@std@@U_Kfn@?$map@PBDPAVDeltaItem@@U?$less@PBD@std@@V?$allocator@PAVDelta	0x4ACBD0	codegen	session 0 (R6): classed codegen / noise / names, or fixed elsewhere
+rel	0x4ACB20	sym-missing	?_Lbound@?$_Tree@PBDU?$pair@QBDPAVDeltaItem@@@std@@U_Kfn@?$map@PBDPAVDeltaClass		codegen	session 0 (R6): classed codegen / noise / names, or fixed elsewhere
 rel	0x74BFB0	data-missing	?UnknownGlobal@?$DeltaTemplateClass@H@@2HA		codegen	session 0 (R6 mset): classed codegen / noise / names, or fixed elsewhere
 rel	0x74CA90	call	?_Eos@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@AAEXI@Z	0x42D050	codegen	session 0 (R6): classed codegen / noise / names, or fixed elsewhere
 rel	0x74CA90	call	?_Tidy@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@AAEX_N@Z	0x4E9D10	codegen	session 0 (R6): classed codegen / noise / names, or fixed elsewhere
@@ -56,7 +56,7 @@ rel	0x5443F0	data-missing	?UnknownGlobal@?$DeltaTemplateClass@W4UnknownB013ECEnu
 rel	0x544D80	data-missing	?UnknownGlobal@?$DeltaTemplateClass@VMoneyType@@@@2HA		codegen	session 0 (R6 mset): classed codegen / noise / names, or fixed elsewhere
 rel	0x544D80	data-missing	?UnknownGlobal@?$DeltaTemplateClass@M@@2HA		codegen	session 0 (R6 mset): classed codegen / noise / names, or fixed elsewhere
 rel	0x545190	call	DeltaContainer::Get_Lookup	0x546710	codegen	session 0 (R6): classed codegen / noise / names, or fixed elsewhere
-rel	0x545190	call	?Cast@?$UnknownRTTIClass@V?$DeltaTemplateClass@M@@@@SAPAV?$DeltaTemplateClass@M@@PAVDeltaClass@@@Z	0x546710	codegen	session 0 (R6): classed codegen / noise / names, or fixed elsewhere
+rel	0x545190	call	?Cast@?$UnknownRTTIClass@V?$DeltaTemplateClass@M@@@@SAPAV?$DeltaTemplateClass@M@@PAVDeltaItem@@@Z	0x546710	codegen	session 0 (R6): classed codegen / noise / names, or fixed elsewhere
 rel	0x545190	sym-missing	DeltaContainer::Get_Lookup		codegen	session 0 (R6): classed codegen / noise / names, or fixed elsewhere
 rel	0x545190	sym-missing	LookupClass::Find		codegen	session 0 (R6 mset): classed codegen / noise / names, or fixed elsewhere
 rel	0x545190	data-missing	?UnknownGlobal@?$DeltaTemplateClass@VMoneyType@@@@2HA		codegen	session 0 (R6 mset): classed codegen / noise / names, or fixed elsewhere

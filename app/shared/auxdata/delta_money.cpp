@@ -25,7 +25,7 @@ void DeltaTemplateClass<MoneyType>::Set_Value(const MoneyType &value) { if (!(Va
 int DeltaTemplateClass<MoneyType>::UnknownGlobal = DeltaTypeCounter++;	// NAME 1 neutral
 
 DeltaTemplateClass<MoneyType>::DeltaTemplateClass(const char *name, const MoneyType &value) :	// NAME 2 builder [name 2, value 2]
-	DeltaClass(name),
+	DeltaItem(name),
 	Value(value)
 {
 	Unknown04 = UnknownGlobal;

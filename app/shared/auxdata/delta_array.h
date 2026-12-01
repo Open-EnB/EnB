@@ -89,7 +89,7 @@ template<class T> DeltaArrayClass<T>::DeltaArrayClass(const char *name, int coun
 
 template<class T> inline T &DeltaArrayClass<T>::Get_Value(unsigned int index)
 {
-	std::vector<DeltaClass *> &Items = Children;
+	std::vector<DeltaItem *> &Items = Children;  // NAME 2 builder [Items]
 	G_ASSERT(index < Items.size());
 	return(((DeltaTemplateClass<T> *)Items[index])->Value);
 }

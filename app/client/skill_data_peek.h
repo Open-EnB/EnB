@@ -43,13 +43,13 @@ public:
 
 protected:
 	DeltaContainer *Get_Skill(int skill);				// 0x6A5A50  // NAME 2: describes what it does
-	DeltaClass *Get_Field(int skill, int field);			// 0x6A5B10  // NAME 3 agree qwen+sonnet: describes what it does
+	DeltaItem *Get_Field(int skill, int field);			// 0x6A5B10  // NAME 3 agree qwen+sonnet [skill 2, field 2]: describes what it does
 	void Update_Fields();										// 0x6A5BD0  // NAME 2: describes what it does
 
 	// VC6 can't take a member template's explicit argument: the unused pointer names T
 	template<class T> T Peek_Value(int skill, int field, T *)  // NAME 2: describes what it does
 	{
-		DeltaClass *d = Get_Field(skill, field);
+		DeltaItem *d = Get_Field(skill, field);  // NAME 1 neutral [d]
 		if (d) {
 			if (d->Unknown04 == DeltaTemplateClass<T>::UnknownGlobal) {
 				return(((DeltaTemplateClass<T> *)d)->Value);

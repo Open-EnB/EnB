@@ -32,13 +32,13 @@ class DurationClass;
 class DeltaListNodeClass : public AutoPoolClass<DeltaListNodeClass, 256>  // NAME 2: describes what it does
 {
 public:
-	DeltaListNodeClass(DeltaClass *delta)
+	DeltaListNodeClass(DeltaItem *delta)  // NAME 2 builder [delta 2]
 		: Delta(delta), Next(0)
 	{
 	}
 
 
-	DeltaClass *Delta;					// +0x00  // NAME 2: describes what it does
+	DeltaItem *Delta;					// +0x00  // NAME 2: describes what it does
 	DeltaListNodeClass *Next;			// +0x04  // NAME 2: describes what it does
 };
 
@@ -48,7 +48,7 @@ class DeltaListClass  // NAME 2: describes what it does
 public:
 	DeltaListClass() : Head(0), Tail(&Head), Count(0) {}
 	~DeltaListClass();													// 0x4AA710 (out of line)
-	void Add(DeltaClass * const &delta);							// 0x4AA750  // NAME 2: describes what it does
+	void Add(DeltaItem * const &delta);							// 0x4AA750  // NAME 2 builder [delta 2]: describes what it does
 
 	DeltaListNodeClass *Head;			// +0x00  // NAME 2: describes what it does
 	DeltaListNodeClass **Tail;			// +0x04 the last node's Next (or Head)  // NAME 2: describes what it does
@@ -81,7 +81,7 @@ public:
 	UpdateCollectorClass(PolicyClass *policy, DeltaChangeTableClass *changes);	// 0x4A8AF0
 	~UpdateCollectorClass();														// 0x4A8B40
 	virtual void Visit(DeltaContainer *delta);							// 0x4A8CA0 (line 103)
-	virtual void Visit(DeltaClass *delta);										// 0x4A8E60 (lines 164, 169)
+	virtual void Visit(DeltaItem *delta);										// 0x4A8E60 (lines 164, 169)  // NAME 2 builder [delta 2]
 
 	DeltaListClass Updated;				// +0x04  // NAME 2: describes what it does
 	DeltaListClass Defaulted;			// +0x10  // NAME 2: describes what it does
@@ -105,11 +105,11 @@ public:
 class LeafRecordClass : public RecordClass, public AutoPoolClass<LeafRecordClass, 128>  // NAME 3 agree qwen+sonnet: describes what it does
 {
 public:
-	LeafRecordClass(DeltaClass *delta, bool updated) : Delta(delta), Updated(updated) {}
+	LeafRecordClass(DeltaItem *delta, bool updated) : Delta(delta), Updated(updated) {}  // NAME 2 builder [delta 2, updated 2]
 	virtual int Unknown_04() { return 0; }										// 0x4AA0F0
 	virtual bool Unknown_08(LinearBuffer *buf);						// 0x4AA110
 
-	DeltaClass *Delta;					// +0x04  // NAME 2: describes what it does
+	DeltaItem *Delta;					// +0x04  // NAME 2: describes what it does
 	bool Updated;							// +0x08 the value is written  // NAME 2: describes what it does
 };
 
@@ -148,7 +148,7 @@ public:
 	bool Whole;								// +0x2C the compound itself is in a list  // NAME 3 agree qwen+sonnet: describes what it does
 };
 
-// The records of a tree's fields, indexed by their ids (DeltaClass::Unknown7C); size 8
+// The records of a tree's fields, indexed by their ids (DeltaItem::Unknown7C); size 8
 class RecordTableClass  // NAME 3 agree qwen+sonnet: describes what it does
 {
 public:
@@ -191,12 +191,12 @@ public:
 	virtual bool Decode(DeltaContainer *root, LinearBuffer &buf, const DurationClass &base);	// 0x4A9350 (returns Error)
 	virtual bool Read_Header(bool *whole, bool *updated, bool *defaulted, bool *cleared);		// 0x4A9710  // NAME 2: describes what it does
 	virtual void Visit(DeltaContainer *delta);			// 0x4A9400
-	virtual void Visit(DeltaClass *delta);						// 0x4A9390
+	virtual void Visit(DeltaItem *delta);						// 0x4A9390  // NAME 2 builder [delta 2]
 
 	LinearBuffer *Buffer;			// +0x08  // NAME 3 agree qwen+sonnet: describes what it does
 	const DurationClass *Base;			// +0x0C  // NAME 2: describes what it does
 	bool Failed;								// +0x10  // NAME 3 agree qwen+sonnet; was Error: describes what it does
-	int Mode;								// +0x14 for Visit(DeltaClass *): 0 updated, 1 defaulted, 2 cleared  // NAME 2: describes what it does
+	int Mode;								// +0x14 for Visit(DeltaItem *): 0 updated, 1 defaulted, 2 cleared  // NAME 2: describes what it does
 };
 
 // Owns the tree codec (0xBE3AB0; the codec pointer is 0xBE3B00)

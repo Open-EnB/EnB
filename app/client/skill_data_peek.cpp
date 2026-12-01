@@ -39,7 +39,7 @@ void SkillDataPeekClass::Attach(DeltaContainer *root)
 	if (root && Name.Get_String()[0]) {
 		const AuxDataName &name = Name;
 		LookupClass *lookup = root->Get_Lookup();
-		DeltaClass *d = lookup->Find(name);
+		DeltaItem *d = lookup->Find(name);  // NAME 1 neutral [d]
 		if (d) {
 			List = d->As_Container();
 			if (List) {
@@ -123,7 +123,7 @@ DurationClass SkillDataPeekClass::Get_Recycle_Time(int skill)
 // 0x6A55B0
 DurationClass SkillDataPeekClass::Get_Last_Activation(int skill)
 {
-	DeltaClass *d = Get_Field(skill, 2);
+	DeltaItem *d = Get_Field(skill, 2);  // NAME 1 neutral [d]
 	if (d) {
 		if (d->Unknown04 == DeltaTemplateClass<DurationClass>::UnknownGlobal)
 			return(((DeltaTemplateClass<DurationClass> *)d)->Value);
@@ -137,7 +137,7 @@ DurationClass SkillDataPeekClass::Get_Last_Activation(int skill)
 SkillLevelAvailabilityStruct &SkillDataPeekClass::Get_Availability(int skill)
 {
 	static UnknownEmptyAvailability empty;
-	DeltaClass *d = Get_Field(skill, 3);
+	DeltaItem *d = Get_Field(skill, 3);  // NAME 1 neutral [d]
 	if (d) {
 		if (d->Unknown04 == DeltaTemplateClass<SkillLevelAvailabilityStruct>::UnknownGlobal)
 			return(((DeltaTemplateClass<SkillLevelAvailabilityStruct> *)d)->Value);
@@ -150,7 +150,7 @@ SkillLevelAvailabilityStruct &SkillDataPeekClass::Get_Availability(int skill)
 // 0x6A5730
 std::string SkillDataPeekClass::Get_Affiliations(int skill)
 {
-	DeltaClass *d = Get_Field(skill, 4);
+	DeltaItem *d = Get_Field(skill, 4);  // NAME 1 neutral [d]
 	if (d) {
 		if (d->Unknown04 == DeltaString::UnknownGlobal) return(std::string(((DeltaString *)d)->Get()));
 		G_ASSERT(false);
@@ -179,7 +179,7 @@ DeltaContainer *SkillDataPeekClass::Get_Skill(int skill)
 	Status = 2;
 	if (!List) return(0);
 	if ((unsigned int)skill >= Count) return(0);
-	DeltaClass *dskill = List->Children[skill];
+	DeltaItem *dskill = List->Children[skill];  // NAME 2 builder [dskill]
 
 
 
@@ -194,7 +194,7 @@ DeltaContainer *SkillDataPeekClass::Get_Skill(int skill)
 }
 
 // 0x6A5B10
-DeltaClass *SkillDataPeekClass::Get_Field(int skill, int field)
+DeltaItem *SkillDataPeekClass::Get_Field(int skill, int field)  // NAME 2 builder [skill, field]
 {
 	Status = 2;
 	int index = Fields[field];
@@ -205,7 +205,7 @@ DeltaClass *SkillDataPeekClass::Get_Field(int skill, int field)
 	if (!dcont) {
 		return(0);
 	}
-	DeltaClass *dskill = dcont->Children[index];
+	DeltaItem *dskill = dcont->Children[index];  // NAME 2 builder [dskill]
 
 
 	FAIL_IF(!dskill) {
@@ -230,7 +230,7 @@ void SkillDataPeekClass::Update_Fields()
 {
 	for (int f = 0; f < 7; f++) Fields[f] = -1;
 	if (List) {
-		DeltaClass *dskill = List->Children[0];
+		DeltaItem *dskill = List->Children[0];  // NAME 2 builder [dskill]
 
 
 		FAIL_IF(!dskill) return;

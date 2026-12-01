@@ -21,7 +21,7 @@
 #include "delta_template.h"
 #include "..\money.h"
 
-template<> class DeltaTemplateClass<MoneyType> : public DeltaClass	// NAME 2 builder
+template<> class DeltaTemplateClass<MoneyType> : public DeltaItem	// NAME 2 builder
 {
 public:
 	DeltaTemplateClass(const char *name, const MoneyType &value = MoneyType());	// 0x4A7080	// NAME 2 builder [name 2, value 2]

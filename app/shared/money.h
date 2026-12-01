@@ -3,7 +3,7 @@
 **	This file is a reconstruction from the retail client.exe (SHA-256 249f8524...51c4).
 **	Original location: e:\build\beta\G\app\shared\money.h (name assumed from money.cpp)
 **
-**	An amount of money: 8 bytes, 8-aligned (the money field keeps it at +0x88, after DeltaClass's
+**	An amount of money: 8 bytes, 8-aligned (the money field keeps it at +0x88, after DeltaItem's
 **	0x84 bytes). money.cpp (0x4F0080-0x4F0CB0) holds the members and the operators. The client
 **	names the member Amount (its asserts); it doesn't name the class (D24).
 */

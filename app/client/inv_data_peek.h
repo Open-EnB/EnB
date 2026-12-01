@@ -64,7 +64,7 @@ public:
 
 protected:
 	DeltaContainer *Get_Slot_Container(int slot);								// 0x68AF20  // NAME 3 agree qwen+sonnet; was Get_Slot: describes what it does
-	DeltaClass *Get_Field(int slot, int field);						// 0x68AFF0  // NAME 2: describes what it does
+	DeltaItem *Get_Field(int slot, int field);						// 0x68AFF0  // NAME 2 builder [slot 2, field 2]: describes what it does
 	void Update_Fields();													// 0x68B0C0  // NAME 2: describes what it does
 
 
@@ -187,7 +187,7 @@ protected:
 	// VC6 can't take a member template's explicit argument: the default names T
 	template<class T> T Get_Field_Value(int slot, int field, T def)  // NAME 3 agree qwen+sonnet; was Peek_Value: describes what it does
 	{
-		DeltaClass *d = Get_Field(slot, field);
+		DeltaItem *d = Get_Field(slot, field);  // NAME 1 neutral [d]
 		if (d) {
 			if (d->Unknown04 == DeltaTemplateClass<T>::UnknownGlobal) {
 				return(((DeltaTemplateClass<T> *)d)->Value);
@@ -200,7 +200,7 @@ protected:
 	// the money field's (DeltaTemplateClass<MoneyType>: its value at +0x88), out of line
 	template<class T> T Peek_Object(int slot, int field, T def)  // NAME 2: describes what it does
 	{
-		DeltaClass *d = Get_Field(slot, field);
+		DeltaItem *d = Get_Field(slot, field);  // NAME 1 neutral [d]
 		if (d) {
 			if (d->Unknown04 == DeltaTemplateClass<T>::UnknownGlobal) {
 				return(((DeltaTemplateClass<T> *)d)->Value);

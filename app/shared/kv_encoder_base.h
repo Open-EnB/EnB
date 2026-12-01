@@ -4,7 +4,7 @@
 **	Original location: e:\build\beta\G\app\shared\kv_encoder_base.h (name assumed from
 **	kv_encoder_base.cpp; no assert names it)
 **
-**	The base of the key/value encoders the Delta fields hand themselves to (DeltaClass's slot 0):
+**	The base of the key/value encoders the Delta fields hand themselves to (DeltaItem's slot 0):
 **	a stack of name prefixes and a stack of flag words, and the list the encoded pairs go to. The
 **	client doesn't name the classes (D24: named after the file).
 */

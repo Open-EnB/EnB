@@ -27,7 +27,7 @@ class DeltaInterpolator : public DeltaContainer  // NAME 5: thunk order A, binar
 public:
 	DeltaInterpolator(const char *name);											// 0x4A6110
 	virtual void Unknown_00(KVEncoderClass *visitor);					// +0x00 0x4A6930
-	virtual void Unknown_3C(DeltaClass *delta);									// +0x3C 0x4A68E0
+	virtual void Unknown_3C(DeltaItem *delta);									// +0x3C 0x4A68E0  // NAME 1 neutral [delta 2]
 
 	float Get_Change() const;																// 0x4A6360  // NAME 2: describes what it does
 	float Update(const DurationClass &time);											// 0x4A6380  // NAME 2: describes what it does

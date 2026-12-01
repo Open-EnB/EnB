@@ -15,7 +15,7 @@
 int DeltaTemplateClass<DurationClass>::UnknownGlobal = DeltaTypeCounter++;
 
 DeltaTemplateClass<DurationClass>::DeltaTemplateClass(const char *name, const DurationClass &value) :
-	DeltaClass(name),
+	DeltaItem(name),
 	Value(value)
 {
 	Unknown04 = UnknownGlobal;

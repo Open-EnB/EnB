@@ -961,7 +961,7 @@ Vector3 ClientObjectClass::Unknown_2C()
 void ClientObjectClass::Unknown_1C()
 {
 	if (AuxData) {
-		((DeltaClass *)AuxData)->Unknown_20();
+		((DeltaItem *)AuxData)->Unknown_20();
 	}
 }
 
@@ -1243,9 +1243,9 @@ UnknownRootClass *ClientObjectClass::Unknown_Create_Aux_Root(int type, int unkno
 }
 
 // Ship's narrow Add (0x6F8C70)
-void DeltaShipClass::Add(int narrow, DeltaClass *child)
+void DeltaShipClass::Add(int narrow, DeltaItem *child)  // NAME 2 builder [narrow 2, child 2]
 {
-	DeltaContainer::Add(child); child->DeltaClass::As_Delta();	// the dead read spends inline budget as the client's (D272): Ship inlines four narrow Adds (Name-Rank), calls the rest
+	DeltaContainer::Add(child); child->DeltaItem::As_Delta();	// the dead read spends inline budget as the client's (D272): Ship inlines four narrow Adds (Name-Rank), calls the rest
 	if (narrow == 1) {
 		child->Unknown80 = 0xCF;
 	}
@@ -1727,7 +1727,7 @@ void ClientObjectClass::Unknown_6FCB20(bool visible)
 
 // delta_array.h's item accessor (its G_ASSERT on that header's line 93, inline in the damage decals 0x6FD310), written
 // here with the client's file string for the assert, 0xB80078 (the header's own Get_Value names the path this tree includes it by)
-template<class T> static inline DeltaTemplateClass<T> *Unknown_Get_Item(DeltaArrayClass<T> *array, unsigned index) { std::vector<DeltaClass *> &Items = array->Children; if (!(index < Items.size())) G_Assert_Report("index < Items.size()", "..\\shared/auxdata/delta_array.h", 93); return((DeltaTemplateClass<T> *)Items[index]); }	// NAME 2: what it does; the client's name is unknown (D198)
+template<class T> static inline DeltaTemplateClass<T> *Unknown_Get_Item(DeltaArrayClass<T> *array, unsigned index) { std::vector<DeltaItem *> &Items = array->Children; if (!(index < Items.size())) G_Assert_Report("index < Items.size()", "..\\shared/auxdata/delta_array.h", 93); return((DeltaTemplateClass<T> *)Items[index]); }	// NAME 2 builder [array 2, index 2, Items 2]: what it does; the client's name is unknown (D198)
 // the decal pools of co.cpp's decal system (the constructor's MultiFixedPoolDecalSystemClass(3, ...))
 #define NUM_DAMAGE_POOLS 3	// NAME 2 builder: the FAIL_IF's name
 #include "proj_decal_manager.h"
@@ -2322,7 +2322,7 @@ void ClientObjectClass::Unknown_6FEF70(SubPartsPacket *packet)
 
 static __forceinline DeltaString *Unknown_Valid_F(DeltaContainer *root, const AuxDataName &name) { DeltaString *t = Unknown_Find_Field<DeltaString>(root, name); if (t && t->Unknown70) return(t); return(NULL); }	// NAME 1: neutral (D10)
 static inline DeltaString *Unknown_Name_Sel(ClientObjectClass *o) { DeltaString *t; switch (o->Type) { default: { AuxDataName n1("Name"); t = Unknown_Valid_F((DeltaContainer *)o->AuxData, n1); if (!t) { AuxDataName o1("Owner"); t = Unknown_Valid_F((DeltaContainer *)o->AuxData, o1); } } break; case 1: { AuxDataName o2("Owner"); t = Unknown_Valid_F((DeltaContainer *)o->AuxData, o2); if (!t) { AuxDataName n2("Name"); t = Unknown_Valid_F((DeltaContainer *)o->AuxData, n2); } } break; } return(t); }	// NAME 1: neutral (D10)
-inline unsigned Is_Field_Changed(DeltaClass *d) { return(d->Unknown70); }	// +0x70: 2 when the field changed since the last update, 1 when set, 0 when not  // NAME 3 agree qwen+sonnet; was Unknown_Changed: neutral (D10)
+inline unsigned Is_Field_Changed(DeltaItem *d) { return(d->Unknown70); }	// +0x70: 2 when the field changed since the last update, 1 when set, 0 when not  // NAME 3 agree qwen+sonnet [d 1]; was Unknown_Changed: neutral (D10)
 // 0x6FF4B0 the Name / Owner pick of 0x6FF7A0 (Unknown_Name_Sel: the client's four unshared AuxDataName slots, frame 0xD0, its Casts out of line in the default arm)  // NOT EXACT: inline-budget (the client also calls rtti.h's cast 0x5469C0 at the type-1 arm's two lookups and the assign's max_size / _Eos; ours inlines them; a dead read after the assign sends the assign's out but Name's whole Find_Field with them)
 void ClientObjectClass::Get_Name(std::string &name)
 {

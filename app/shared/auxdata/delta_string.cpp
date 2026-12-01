@@ -17,7 +17,7 @@
 
 int DeltaString::UnknownGlobal = DeltaTypeCounter++;
 DeltaString::DeltaString(const char *name, const char *string) :
-	DeltaClass(name),
+	DeltaItem(name),
 	String(0)
 {
 	Unknown04 = UnknownGlobal;

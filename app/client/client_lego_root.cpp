@@ -3,7 +3,7 @@
 #include "co.h"
 #include "aux_lego.h"
 #include "..\shared\auxdata\auxdata.h"
-// The asserts name DeltaClass::Is_Valid(), not declared in delta.h (a declaration there moves aux_roots.cpp's pad window: interim, D137)
+// The assert text !AuxData->Is_Valid() calls DeltaItem::Is_Valid(), not declared in delta.h (a declaration there moves aux_roots.cpp's pad window: interim, D137)
 #define Is_Valid() Unknown70
 // Get_Size() is DeltaContainer's member (delta.h), as the FAIL_IF text 0xB95290 names it
 

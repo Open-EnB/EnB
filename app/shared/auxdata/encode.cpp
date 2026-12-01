@@ -126,7 +126,7 @@ void UpdateCollectorClass::Visit(DeltaContainer *delta)
 
 
 // NOT EXACT: shape, the client places the sent test after the return (ours inline)
-void UpdateCollectorClass::Visit(DeltaClass *delta)
+void UpdateCollectorClass::Visit(DeltaItem *delta)  // NAME 2 builder [delta 2]
 {
 	unsigned int value = 0;
 	int id = delta->Unknown7C;
@@ -231,7 +231,7 @@ LinearBuffer *DeltaListSetClass::Write(LinearBuffer *buf)
 	}
 	int id;
 	for (DeltaListNodeClass *node = Lists[0]->Head; node != 0; node = node->Next) {
-		DeltaClass *delta = node->Delta;
+		DeltaItem *delta = node->Delta;  // NAME 2 builder [delta]
 		id = delta->Unknown7C;
 		if (buf->Write(&id, 4) != 4) {
 			return 0;
@@ -272,7 +272,7 @@ bool TreeCodecClass::Decode(DeltaContainer *root, LinearBuffer &buf, const Durat
 	return Failed;
 }
 
-void TreeCodecClass::Visit(DeltaClass *delta)
+void TreeCodecClass::Visit(DeltaItem *delta)  // NAME 2 builder [delta 2]
 {
 	switch (Mode) {
 		case 0:
@@ -563,7 +563,7 @@ LinearBuffer *RecordTableClass::Write_All(LinearBuffer *buf)
 void RecordTableClass::Add(DeltaListClass *list, int kind)	// NAME 1: which of the three lists (0 updated, 1 defaulted, 2 cleared); the client's asserts name the record index id
 {
 	for (DeltaListNodeClass *node = list->Head; node != 0; node = node->Next) {
-		DeltaClass *delta = node->Delta;
+		DeltaItem *delta = node->Delta;  // NAME 2 builder [delta]
 		int id = delta->Unknown7C;
 		G_ASSERT(Records[id] == 0);
 		if (delta->As_Container() != 0) {
@@ -585,7 +585,7 @@ void RecordTableClass::Add(DeltaListClass *list, int kind)	// NAME 1: which of t
 		}
 
 		G_ASSERT(Records[id]);
-		DeltaClass *parent = delta->Parent; int bit = delta->Unknown78;
+		DeltaItem *parent = delta->Parent; int bit = delta->Unknown78;  // NAME 2 builder [parent, bit]
 		for (; parent != 0; parent = parent->Parent) {
 			int parent_index = parent->Unknown7C;
 			CompoundRecordClass *record = (CompoundRecordClass *)Records[parent_index];
@@ -728,7 +728,7 @@ DeltaListClass::~DeltaListClass()
 
 // (the node constructor stores Delta before Next: with Next first the tail registers turn by one
 // and Count loads after the Tail store)
-void DeltaListClass::Add(DeltaClass * const &delta)
+void DeltaListClass::Add(DeltaItem * const &delta)  // NAME 2 builder [delta]
 {
 	DeltaListNodeClass *node = new DeltaListNodeClass(delta);
 	*Tail = node;

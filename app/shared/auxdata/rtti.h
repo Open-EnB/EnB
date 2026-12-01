@@ -27,7 +27,7 @@
 
 
 
-template<class T> class UnknownRTTIClass { public: static T *Cast(DeltaClass *b)  // NAME 1: neutral (D10)
+template<class T> class UnknownRTTIClass { public: static T *Cast(DeltaItem *b)  // NAME 1 neutral [UnknownRTTIClass, Cast, b]: (D10)
 {
 	G_ASSERT(b);
 	if (!b) return(NULL);

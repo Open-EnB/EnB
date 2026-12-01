@@ -21,7 +21,7 @@
 // The client-path encode: after each decode the root writes an update through
 // UnknownRootClass::Encode (0x4A3D50: the collector, the policy, the change table), as the server
 // would, if its encoder is the same code. The server's fields count their changes up
-// (DeltaClass::Unknown_34); the client's decode sets 2 instead. So the harness keeps a server-side
+// (DeltaItem::Unknown_34); the client's decode sets 2 instead. So the harness keeps a server-side
 // version per field: an updated field and its parents get new ones, a defaulted field keeps its
 // own; they go into Unknown70 before the encode. Player uses its own policy and change table
 // (UnknownSendRootClass::Initialize, Encode_Changes 0x4A4660); the factory's roots get the same
@@ -50,31 +50,31 @@
 // compound removes its listed fields: the lists end up as the message gave them.
 struct Collector
 {
-	std::vector<DeltaClass *> List[3];
+	std::vector<DeltaItem *> List[3];
 	void Clear()
 	{
 		for (int k = 0; k < 3; k++) {
 			List[k].clear();
 		}
 	}
-	static bool Under(DeltaClass *d, DeltaClass *ancestor)
+	static bool Under(DeltaItem *d, DeltaItem *ancestor)
 	{
-		for (DeltaClass *p = d->Parent; p != 0; p = p->Parent) {
+		for (DeltaItem *p = d->Parent; p != 0; p = p->Parent) {
 			if (p == ancestor) {
 				return true;
 			}
 		}
 		return false;
 	}
-	void Note(int k, DeltaClass *d)
+	void Note(int k, DeltaItem *d)
 	{
-		std::vector<DeltaClass *> &l = List[k];
+		std::vector<DeltaItem *> &l = List[k];
 		for (size_t i = 0; i < l.size(); i++) {
 			if (l[i] == d || Under(d, l[i])) {
 				return;
 			}
 		}
-		std::vector<DeltaClass *> kept;
+		std::vector<DeltaItem *> kept;
 		for (size_t j = 0; j < l.size(); j++) {
 			if (!Under(l[j], d)) {
 				kept.push_back(l[j]);
@@ -88,19 +88,19 @@ struct Collector
 static Collector Touched;
 
 // the server-side versions (see the top)
-static std::map<DeltaClass *, unsigned int> Version;
+static std::map<DeltaItem *, unsigned int> Version;
 static unsigned int Serial = 0;
 
-static void Bump(DeltaClass *d)
+static void Bump(DeltaItem *d)
 {
-	for (DeltaClass *p = d; p != 0; p = p->Parent) {
+	for (DeltaItem *p = d; p != 0; p = p->Parent) {
 		Version[p] = ++Serial;
 	}
 }
 
-static void Sync(DeltaClass *d)
+static void Sync(DeltaItem *d)
 {
-	std::map<DeltaClass *, unsigned int>::iterator i = Version.find(d);
+	std::map<DeltaItem *, unsigned int>::iterator i = Version.find(d);
 	d->Unknown70 = i == Version.end() ? 0 : i->second;
 	DeltaContainer *c = d->As_Container();
 	if (c != 0) {
@@ -115,9 +115,9 @@ template<class R> class Tracked : public R
 public:
 	Tracked(int unknown) : R(unknown) {}
 	Tracked() {}		// Player (its constructor takes nothing)
-	virtual void Unknown_3C(DeltaClass *delta) { R::Unknown_3C(delta); Touched.Note(0, delta); Bump(delta); }
-	virtual void Unknown_40(DeltaClass *delta) { R::Unknown_40(delta); Touched.Note(1, delta); }
-	virtual void Unknown_44(DeltaClass *delta) { R::Unknown_44(delta); Touched.Note(2, delta); }
+	virtual void Unknown_3C(DeltaItem *delta) { R::Unknown_3C(delta); Touched.Note(0, delta); Bump(delta); }
+	virtual void Unknown_40(DeltaItem *delta) { R::Unknown_40(delta); Touched.Note(1, delta); }
+	virtual void Unknown_44(DeltaItem *delta) { R::Unknown_44(delta); Touched.Note(2, delta); }
 };
 
 // The factory 0x6F6000's cases (co.cpp's Unknown_Create_Aux_Root) with tracked roots
@@ -187,7 +187,7 @@ static void Hex(FILE *f, const void *data, int n)
 // the root by the factory's name (Player's own is "Hull": 0x4A3FF0 names every send root so)
 static const char *RootName = "";
 
-static void Path(DeltaClass *d, std::string &out)
+static void Path(DeltaItem *d, std::string &out)
 {
 	if (d->Parent) {
 		Path(d->Parent, out);
@@ -209,7 +209,7 @@ static void Lists(FILE *f)
 	}
 }
 
-static void Leaves(FILE *f, int k, DeltaClass *d)
+static void Leaves(FILE *f, int k, DeltaItem *d)
 {
 	DeltaContainer *c = d->As_Container();
 	if (c != 0) {

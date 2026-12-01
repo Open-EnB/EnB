@@ -681,7 +681,7 @@ void ScannerInterface::Unknown_60ED60(ClientObjectClass *target, const std::stri
 		ConFont->Set_Hidden(1);
 		return;
 	}
-	if (target->AuxData && !strcmp(((DeltaClass *)target->AuxData)->FullName.Get_String(), "Earth")) {
+	if (target->AuxData && !strcmp(((DeltaItem *)target->AuxData)->FullName.Get_String(), "Earth")) {
 		ConFont->Set_Hidden(1);
 		return;
 	}

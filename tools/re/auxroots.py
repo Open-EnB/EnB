@@ -811,7 +811,7 @@ class Gen:
                     body.append(f'\tAdd({ref});')
                     body.append(f'\t{ref[1:]}.Unknown80 = 0x{mask:X};')
                 else:
-                    body.append(f'\t{{ DeltaClass *field = {ref}; Add(field); field->Unknown80 = 0x{mask:X}; }}')
+                    body.append(f'\t{{ DeltaItem *field = {ref}; Add(field); field->Unknown80 = 0x{mask:X}; }}')
         body += late
         self.layout[vt] = (name, [(off, m) for off, _, m, _ in members])
         for off, count in self.pads.get(vt, []):
@@ -849,8 +849,8 @@ class Gen:
         if root and not inline:
             lines.append(f'\t{sig};')
             if ship:
-                lines.append('\tvoid Add(DeltaClass *child) { DeltaContainer::Add(child); }')
-                lines.append('\tvoid Add(int narrow, DeltaClass *child);\t// 0x6F8C70: narrow sets the mask to 0xCF')
+                lines.append('\tvoid Add(DeltaItem *child) { DeltaContainer::Add(child); }  // NAME 2 builder [child 2]')
+                lines.append('\tvoid Add(int narrow, DeltaItem *child);\t// 0x6F8C70: narrow sets the mask to 0xCF  // NAME 2 builder [narrow 2, child 2]')
         elif vt in self.ooline:
             # the client's out-of-line copy of an inline constructor: VC6 emits it right after its
             # first caller that didn't inline it (0x6FA150 after Harvestable 0x6F9ED0, 0x6FB1E0
@@ -1299,9 +1299,9 @@ def write_co(out_dir, body, pad):
         print(f'auxroots: {CO_CPP}: the generated region rewritten')
 
 SHIP_ADD = '''// Ship's narrow Add (0x6F8C70)
-void DeltaShipClass::Add(int narrow, DeltaClass *child)
+void DeltaShipClass::Add(int narrow, DeltaItem *child)  // NAME 2 builder [narrow 2, child 2]
 {
-	DeltaContainer::Add(child); child->DeltaClass::As_Delta();	// the dead read spends inline budget as the client's (D272): Ship inlines four narrow Adds (Name-Rank), calls the rest
+	DeltaContainer::Add(child); child->DeltaItem::As_Delta();	// the dead read spends inline budget as the client's (D272): Ship inlines four narrow Adds (Name-Rank), calls the rest
 	if (narrow == 1) {
 		child->Unknown80 = 0xCF;
 	}

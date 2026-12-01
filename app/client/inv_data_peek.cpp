@@ -90,7 +90,7 @@ void InvDataPeekClass::Attach(DeltaContainer *root)
 	if (root && Name.Get_String()[0]) {
 		const AuxDataName &name = Name;
 		LookupClass *lookup = root->Get_Lookup();
-		DeltaClass *d = lookup->Find(name);
+		DeltaItem *d = lookup->Find(name);  // NAME 1 neutral [d]
 		if (d) {
 			List = d->As_Container();
 			if (List) {
@@ -240,7 +240,7 @@ GameActionValidityBitFlag InvDataPeekClass::Get_Effect_Validity(int slot)
 // 0x68A720
 DurationClass InvDataPeekClass::Get_Ready_Time(int slot)
 {
-	DeltaClass *d = Get_Field(slot, 5);
+	DeltaItem *d = Get_Field(slot, 5);  // NAME 1 neutral [d]
 	if (d) {
 		if (d->Unknown04 == DeltaTemplateClass<DurationClass>::UnknownGlobal)
 			return(((DeltaTemplateClass<DurationClass> *)d)->Value);
@@ -343,7 +343,7 @@ DeltaContainer *InvDataPeekClass::Get_Slot_Container(int slot)
 	Status = 2;
 	if (!List) return(0);
 	if ((unsigned int)slot >= SlotCount) return(0);
-	DeltaClass *ditem = List->Children[slot];
+	DeltaItem *ditem = List->Children[slot];  // NAME 2 builder [ditem]
 	FAIL_IF(!ditem) return(0);
 	DeltaContainer *dcont = ditem->As_Container();
 
@@ -357,7 +357,7 @@ DeltaContainer *InvDataPeekClass::Get_Slot_Container(int slot)
 
 
 // 0x68AFF0
-DeltaClass *InvDataPeekClass::Get_Field(int slot, int field)
+DeltaItem *InvDataPeekClass::Get_Field(int slot, int field)  // NAME 2 builder [slot, field]
 {
 	Status = 2;
 	int index = FieldIndex[field];
@@ -368,7 +368,7 @@ DeltaClass *InvDataPeekClass::Get_Field(int slot, int field)
 	if (!dcont) {
 		return(0);
 	}
-	DeltaClass *ditem = dcont->Children[index];
+	DeltaItem *ditem = dcont->Children[index];  // NAME 2 builder [ditem]
 	FAIL_IF(!ditem) {
 		Status = 2;
 		return(0);
@@ -393,7 +393,7 @@ void InvDataPeekClass::Update_Fields()
 {
 	for (int f = 0; f < 14; f++) FieldIndex[f] = -1;
 	if (List) {
-		DeltaClass *ditem = List->Children[0];
+		DeltaItem *ditem = List->Children[0];  // NAME 2 builder [ditem]
 		FAIL_IF(!ditem) return;
 		DeltaContainer *dcont = ditem->As_Container();
 

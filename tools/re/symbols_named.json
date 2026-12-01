@@ -907,9 +907,9 @@
  },
  {
   "address": "0x4A4E10",
-  "symbol": "?Unknown_00@DeltaClass@@UAEXPAVKVEncoderClass@@@Z",
+  "symbol": "?Unknown_00@DeltaItem@@UAEXPAVKVEncoderClass@@@Z",
   "evidence": "DeltaChildVisitorClass renamed KVEncoderClass (D206)",
-  "replaces": "?Unknown_00@DeltaClass@@UAEXPAVDeltaChildVisitorClass@@@Z"
+  "replaces": "?Unknown_00@DeltaItem@@UAEXPAVDeltaChildVisitorClass@@@Z"
  },
  {
   "address": "0x4A55D0",
@@ -1774,7 +1774,7 @@
  },
  {
   "address": "0x4A5150",
-  "symbol": "??1DeltaClass@@UAE@XZ",
+  "symbol": "??1DeltaItem@@UAE@XZ",
   "evidence": "DeltaManufacturingLabClass::DeltaManufacturingLabClass 0x6FA6F0 (also 0x6FA6F0, 0x6FB1E0, 0x4A5070, 0x4A78F0, 0x752510, 0x752510, 0x752510) (aux_roots.cpp): unwind funclet 0xAC6490 'mov ecx, dword ptr [ebp - 0x220]; jmp' reaches it, the same state's funclet in the object jumps to this symbol, and its body matches at 0x4A5150 (funclet-only callers, objmatch's tie-break never proposes it); FD 2026-11-15"
  },
  {
@@ -3238,12 +3238,12 @@
  },
  {
   "address": "0x7099F0",
-  "symbol": "?Cast@?$UnknownRTTIClass@VDeltaStatsContainer@@@@SAPAVDeltaStatsContainer@@PAVDeltaClass@@@Z",
+  "symbol": "?Cast@?$UnknownRTTIClass@VDeltaStatsContainer@@@@SAPAVDeltaStatsContainer@@PAVDeltaItem@@@Z",
   "evidence": "rtti.h's Cast (assert line 0x20 in '..\\shared/auxdata/rtti.h'); its one caller 0x6FC0F3 (ClientObjectClass 0x6FBEF0) casts LookupClass::Find's result for 'CurrentStats' (0xB93DCC), the Player root's DeltaStatsClass field (AR run 2026-11-16)"
  },
  {
   "address": "0x709B30",
-  "symbol": "?Cast@?$UnknownRTTIClass@V?$DeltaTemplateClass@W4GuildRankType@@@@@@SAPAV?$DeltaTemplateClass@W4GuildRankType@@@@PAVDeltaClass@@@Z",
+  "symbol": "?Cast@?$UnknownRTTIClass@V?$DeltaTemplateClass@W4GuildRankType@@@@@@SAPAV?$DeltaTemplateClass@W4GuildRankType@@@@PAVDeltaItem@@@Z",
   "evidence": "rtti.h's Cast (assert line 0x20 in '..\\shared/auxdata/rtti.h'); its one caller 0x700496 (ClientObjectClass::Unknown_700400, exact) casts LookupClass::Find's result for 'GuildRank' (0xB93DA0), a DeltaTemplateClass<GuildRankType> (AR run 2026-11-16)"
  },
  {
@@ -12191,15 +12191,15 @@
  },
  {
   "address": "0x4A4E30",
-  "symbol": "?As_Container@DeltaClass@@UAEPAVDeltaContainer@@XZ",
+  "symbol": "?As_Container@DeltaItem@@UAEPAVDeltaContainer@@XZ",
   "evidence": "thunk-order name (binary.md 5.11): the 2026-11-29 name census hash hit, run 2026-11-29 BB2; was DeltaClass::As_Compound",
-  "replaces": "?As_Compound@DeltaClass@@UAEPAVDeltaContainer@@XZ"
+  "replaces": "?As_Compound@DeltaItem@@UAEPAVDeltaContainer@@XZ"
  },
  {
   "address": "0x4A4E80",
-  "symbol": "?Peek_Inv_Data@DeltaClass@@UAE_NAAVLinearBuffer@@ABVDurationClass@@@Z",
+  "symbol": "?Peek_Inv_Data@DeltaItem@@UAE_NAAVLinearBuffer@@ABVDurationClass@@@Z",
   "evidence": "thunk-order name (binary.md 5.11): the 2026-11-29 name census hash hit, run 2026-11-29 BB2; was DeltaClass::Unknown_10",
-  "replaces": "?Unknown_10@DeltaClass@@UAE_NAAVLinearBuffer@@ABVDurationClass@@@Z"
+  "replaces": "?Unknown_10@DeltaItem@@UAE_NAAVLinearBuffer@@ABVDurationClass@@@Z"
  },
  {
   "address": "0x4A5300",
@@ -18257,9 +18257,9 @@
  },
  {
   "address": "0x4A8E60",
-  "symbol": "?Visit@UpdateCollectorClass@@UAEXPAVDeltaClass@@@Z",
+  "symbol": "?Visit@UpdateCollectorClass@@UAEXPAVDeltaItem@@@Z",
   "evidence": "agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was DeltaCollectorClass::Visit",
-  "replaces": "?Visit@DeltaCollectorClass@@UAEXPAVDeltaClass@@@Z"
+  "replaces": "?Visit@DeltaCollectorClass@@UAEXPAVDeltaItem@@@Z"
  },
  {
   "address": "0x4A9BA0",
@@ -18293,15 +18293,15 @@
  },
  {
   "address": "0x4AB6F0",
-  "symbol": "?Mark_Sent@DeltaChangeTableClass@@QAEXPAVDeltaClass@@@Z",
+  "symbol": "?Mark_Sent@DeltaChangeTableClass@@QAEXPAVDeltaItem@@@Z",
   "evidence": "agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was ChangeTableClass::Set_Sent",
-  "replaces": "?Set_Sent@ChangeTableClass@@QAEXPAVDeltaClass@@@Z"
+  "replaces": "?Set_Sent@ChangeTableClass@@QAEXPAVDeltaItem@@@Z"
  },
  {
   "address": "0x4AB780",
-  "symbol": "?Visit@MarkSentVisitorClass@@UAEXPAVDeltaClass@@@Z",
+  "symbol": "?Visit@MarkSentVisitorClass@@UAEXPAVDeltaItem@@@Z",
   "evidence": "agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was ChangeSentVisitorClass::Visit",
-  "replaces": "?Visit@ChangeSentVisitorClass@@UAEXPAVDeltaClass@@@Z"
+  "replaces": "?Visit@ChangeSentVisitorClass@@UAEXPAVDeltaItem@@@Z"
  },
  {
   "address": "0x4AB840",
@@ -18335,9 +18335,9 @@
  },
  {
   "address": "0x4ABCA0",
-  "symbol": "?Visit@ScanVisitorClass@@UAEXPAVDeltaClass@@@Z",
+  "symbol": "?Visit@ScanVisitorClass@@UAEXPAVDeltaItem@@@Z",
   "evidence": "agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was ChangeScanVisitorClass::Visit",
-  "replaces": "?Visit@ChangeScanVisitorClass@@UAEXPAVDeltaClass@@@Z"
+  "replaces": "?Visit@ChangeScanVisitorClass@@UAEXPAVDeltaItem@@@Z"
  },
  {
   "address": "0x4ABCD0",

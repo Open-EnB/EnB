@@ -503,8 +503,8 @@ class DeltaShipClass : public UnknownRootClass
 {
 public:
 	DeltaShipClass(int unknown);
-	void Add(DeltaClass *child) { DeltaContainer::Add(child); }
-	void Add(int narrow, DeltaClass *child);	// 0x6F8C70: narrow sets the mask to 0xCF
+	void Add(DeltaItem *child) { DeltaContainer::Add(child); }  // NAME 2 builder [child 2]
+	void Add(int narrow, DeltaItem *child);	// 0x6F8C70: narrow sets the mask to 0xCF  // NAME 2 builder [narrow 2, child 2]
 
 	DeltaString Name;	// +0xA0  // NAME 5 string: the aux tree's field name
 	DeltaString Owner;	// +0x128  // NAME 5 string: the aux tree's field name

@@ -272,7 +272,7 @@ void UIRefineryClass::Unknown_60()
 			}
 		}
 		goto slider;
-	} else if (((DeltaClass *)TargetAuxData)->Unknown70 <= 1) {
+	} else if (((DeltaItem *)TargetAuxData)->Unknown70 <= 1) {
 		goto slider;
 	}
 refresh:

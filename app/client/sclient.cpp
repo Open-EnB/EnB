@@ -818,7 +818,7 @@ int SpaceClientClass::Do_Frame(bool focused)
 
 	// the age step: the player's aux data, then every object's (co.cpp's slot +0x1C 0x6F5120)
 	if (!IsInitializing) {
-		((DeltaClass *)AuxData)->Unknown_20();
+		((DeltaItem *)AuxData)->Unknown_20();
 		HashNodeClass<ClientObjectClass *> *node = ObjectList.First_Valid();
 		while (node && node->Next()) {
 			node->Get_Record()->Unknown_1C();

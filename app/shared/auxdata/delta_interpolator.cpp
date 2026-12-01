@@ -162,7 +162,7 @@ void DeltaInterpolator::Set_Change(float change, const DurationClass &time)
 	}
 }
 
-void DeltaInterpolator::Unknown_3C(DeltaClass *delta)
+void DeltaInterpolator::Unknown_3C(DeltaItem *delta)  // NAME 1 neutral [delta 2]
 {
 	Unknown24C = false;
 	LastTime = UnknownTime;
@@ -191,8 +191,8 @@ void DeltaInterpolator::Unknown_00(KVEncoderClass *visitor)
 	visitor->Push_Prefix(Name.Get_String());
 	visitor->Push_Flags();
 	visitor->Set_Flags(visitor->Get_Flags() & Unknown80);
-	((DeltaClass &)EndTime).Unknown_00(visitor);
-	((DeltaClass &)ChangePerTick).Unknown_00(visitor);
+	((DeltaItem &)EndTime).Unknown_00(visitor);
+	((DeltaItem &)ChangePerTick).Unknown_00(visitor);
 	visitor->Add_Accessor(4, "CurrentValue", new CurrentValueAccessorClass(this));
 	visitor->Pop_Flags();
 	visitor->Pop_Prefix();
