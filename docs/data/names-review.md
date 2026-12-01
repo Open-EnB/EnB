@@ -4080,8 +4080,8 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown_6D8A80` | `app/client/gutter_data.cpp:100` | untagged neutral name |
 | 1 | `Unknown_6FFC80` | `app/client/gutter_data.cpp:101` | untagged neutral name |
 | 1 | `Unknown_6D87D0` | `app/client/gutter_data.cpp:105` | untagged neutral name |
-| 1 | `Unknown_6FFFF0` | `app/client/gutter_data.cpp:128` | untagged neutral name |
-| 1 | `Unknown_700670` | `app/client/gutter_data.cpp:131` | untagged neutral name |
+| 1 | `Unknown_6FFFF0` | `app/client/gutter_data.cpp:127` | untagged neutral name |
+| 1 | `Unknown_700670` | `app/client/gutter_data.cpp:130` | untagged neutral name |
 | 1 | `Unknown_700400` | `app/client/gutter_data.cpp:135` | untagged neutral name |
 | 1 | `Unknown_7283F0` | `app/client/gutter_data.cpp:135` | untagged neutral name |
 | 1 | `Unknown_6B3F50` | `app/client/gutter_data.cpp:382` | untagged neutral name |
