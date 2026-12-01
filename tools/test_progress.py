@@ -94,6 +94,45 @@ class ProgressTests(unittest.TestCase):
         self.assertIsNone(progress.own_address('C::Get', row % ('C::Get', 'NOT EXACT: shape (calls 0x604280)')))
         self.assertIsNone(progress.own_address('Unknown_7CA2D0Class::Get', row % ('x', 'NOT EXACT: shape')))
 
+    def test_not_exact_entry_takes_the_source_address_comment(self):
+        lines = ['}', '', '// @0x795C80', '// NOT EXACT: register-only (calls 0x604280)', 'void C::Place_Camera(bool phase)',
+                 '{', '\t// NOT EXACT inside a body', '}', '',
+                 '// NOT EXACT: functional', '// 0x6A4020', 'void G::Update()', '',
+                 '// 0x6FEF70 is the caller', '// @0x6FF7A0', '// NOT EXACT: branch', 'void O::Get_Display_Name()', '',
+                 '// NOT EXACT: no address here', 'void H::Run()']
+        self.assertEqual(progress.source_address(lines, 4), 0x795C80)       # the marker's own comment block
+        self.assertEqual(progress.source_address(lines, 10), 0x6A4020)      # a bare address line, below the marker
+        self.assertEqual(progress.source_address(lines, 16), 0x6FF7A0)      # the @ form outranks a bare address
+        self.assertIsNone(progress.source_address(lines, 7))                # a body's comment: no address in its block
+        self.assertIsNone(progress.source_address(lines, 19))
+        self.assertIsNone(progress.source_address(lines, 5))                # not a comment line
+        self.assertIsNone(progress.source_address(lines, 99))
+
+    def test_renamed_not_exact_entry_stays_placed_and_never_on_a_pad_held_function(self):
+        class FakeSrc:
+            def read(self, path):
+                return b'// @0x500040\n// NOT EXACT: order\nvoid C::Renamed()\n{\n}\n'
+        tab = progress.Tables.__new__(progress.Tables)
+        tab.app_funcs = {0x500000: {}, 0x500040: {}, 0x500080: {}}
+        tab.names = {}                                                      # symbols.json does not know the new name
+        sets = progress.Sets.__new__(progress.Sets)
+        sets.src, sets.exact, sets.file_exact = FakeSrc(), {0x500000}, {}
+        sets.notexact = [('app/c.cpp', 2, 'C::Renamed', '| `app/c.cpp:2` | `C::Renamed` | marker | NOT EXACT: order |')]
+        sets.padheld = set()
+        sets.proven = sets.exact | sets.padheld
+        self.assertEqual(progress.locate_notexact(tab, sets), ({0x500040}, 0))
+        sets.padheld = {0x500040}                                           # proven at another shift: not NOT EXACT
+        sets.proven = sets.exact | sets.padheld
+        self.assertEqual(progress.locate_notexact(tab, sets), (set(), 1))
+
+    def test_pad_held_counts_as_proven(self):
+        self.assertEqual(progress.proven({'exact': 10, 'padheld': 3, 'notexact': 5}), 13)
+        self.assertEqual(progress.proven({'bytes_exact': '10', 'bytes_notexact': '5'}), 10)     # a row before the column
+        self.assertEqual(progress.proven({'bytes_exact': '10', 'bytes_padheld': '4'}), 14)
+        self.assertIn('padheld', progress.REBUILT)
+        self.assertGreater(progress.PRIO['exact'], progress.PRIO['padheld'])                    # exact paints over it
+        self.assertGreater(progress.PRIO['padheld'], progress.PRIO['notexact'])
+
     def test_fill_is_charged_to_the_function_before(self):
         tab = progress.Tables.__new__(progress.Tables)
         tab.text_va, tab.text_end, tab.estimated_sizes = 0x1000, 0x1100, 0
