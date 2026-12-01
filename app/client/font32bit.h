@@ -51,7 +51,7 @@ class Font32Bit : public FontClass, public RefCountClass  // NAME 5: thunk order
 		unsigned char CharWidthTable[256];											// +0xC20
 		unsigned char CharHeight;													// +0xD20
 		int YSpacing;																// +0xD24  // NAME 3 agree qwen+sonnet: Set_YSpacing's
-		int XSpacing;																// +0xD28  // NAME 3 agree qwen+sonnet: Set_XSpacing's
+		public: int XSpacing;																// +0xD28 (public: FontSys's print sites store it from MinXSpacing, 0x6CDBC0)  // NAME 3 agree qwen+sonnet: Set_XSpacing's
 		int MinXSpacing;																// +0xD2C  // NAME 3 agree qwen+sonnet; was MinSpacing: Spacing%d, Set_XSpacing's lower bound
 };
 

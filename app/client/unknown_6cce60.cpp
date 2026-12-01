@@ -253,11 +253,10 @@ void FontSys::Unknown_6CDAB0(EffectInfoStruct *effect)
 	}
 }
 
-// Font32Bit::XSpacing (+0xD28) back to MinXSpacing (+0xD2C): the client stores it directly (both protected in
-// font32bit.h; an inline of Font32Bit's or a friend in the original).
+// Font32Bit::XSpacing (+0xD28) back to MinXSpacing (+0xD2C): the client stores it directly
 static inline void Reset_XSpacing(Font32Bit *font)
 {
-	*(int *)((char *)font + 0xD28) = *(int *)((char *)font + 0xD2C);
+	font->XSpacing = font->MinXSpacing;
 }
 
 // The text printed into +0x2D0's texture again: the layer of Change_Text's effects site (the client reads Font through
