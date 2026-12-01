@@ -20785,5 +20785,23 @@
   "symbol": "??0InterfaceClass@@QAE@PAVUIViewClass@@PAVSceneClass@@@Z",
   "evidence": "retyped by AP4 (run 2026-11-30, audit item #4): same address, the parameter / return types the callers show",
   "replaces": "??0InterfaceClass@@QAE@PAVUIViewClass@@H@Z"
+ },
+ {
+  "address": "0x51AD80",
+  "symbol": "?Unknown_84@RenderObjGadgetClass@@UAEXPAVGadgetClass@@@Z",
+  "evidence": "retyped by AP4 (run 2026-11-30, audit item #4): same address, the parameter / return types the callers show",
+  "replaces": "?Unknown_84@RenderObjGadgetClass@@UAEXH@Z"
+ },
+ {
+  "address": "0x670950",
+  "symbol": "?Unknown_670950@SlotDataGadget@@QAEPAVSlotDataClass@@XZ",
+  "evidence": "retyped by AP4 (run 2026-11-30, audit item #4): same address, the parameter / return types the callers show",
+  "replaces": "?Unknown_670950@SlotDataGadget@@QAEHXZ"
+ },
+ {
+  "address": "0x671150",
+  "symbol": "?Unknown_84@SlotDataShortcutGadget@@UAEXPAVGadgetClass@@@Z",
+  "evidence": "retyped by AP4 (run 2026-11-30, audit item #4): same address, the parameter / return types the callers show",
+  "replaces": "?Unknown_84@SlotDataShortcutGadget@@UAEXH@Z"
  }
 ]

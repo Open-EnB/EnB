@@ -838,7 +838,7 @@ bool UIInvClass::Handle_Drop(SlotDataGadget *slot_gadget)
 			}
 		} else if (!gadget->As_SlotDataShortcutGadget() && target) {
 			SlotDataGadget *inv_gadget = (SlotDataGadget *)target->As_SlotDataGadget();
-			if (inv_gadget && inv_gadget->Unknown_670950() && ((SlotDataClass *)inv_gadget->Unknown_670950())->Unknown_10()) {
+			if (inv_gadget && inv_gadget->Unknown_670950() && inv_gadget->Unknown_670950()->Unknown_10()) {
 				if (!((UIInvSlotGadgetStruct *)inv_gadget)->Unknown68) return(handled);
 				Unknown_5A0D00(from_slot, inv_gadget);
 				return(!Is_Busy());
@@ -949,7 +949,7 @@ bool UIInvClass::Unknown_5A0D00(int slot, SlotDataGadget *inv_gadget)
 		num = inv->Unknown_688850()->Get_Stack_Count(slot);
 		if (num == 0) num = peek->Get_Stack_Count(slot);
 	}
-	InvDataClass *to = ((SlotDataClass *)inv_gadget->Unknown_670950())->Unknown_10();
+	InvDataClass *to = inv_gadget->Unknown_670950()->Unknown_10();	// NAME 2 builder: the inventory the item goes to
 
 
 

@@ -7,11 +7,11 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 
 | Score | Meaning | Names | Of them in the old form |
 |---|---|---|---|
-| 5 | the client names it (a string, RTTI, an assert, `__FILE__`, the thunk order) | 1335 | 664 |
+| 5 | the client names it (a string, RTTI, an assert, `__FILE__`, the thunk order) | 1338 | 664 |
 | 4 | unused | 0 | 0 |
 | 3 | two models agree, and the name follows the conventions | 6360 | 0 |
-| 2 | one namer's description of what it is or does | 5384 | 3266 |
-| 1 | does not describe: a placeholder, a filler name (untagged declarations score 1 too: declcensus.py) | 19086 | 5481 |
+| 2 | one namer's description of what it is or does | 5385 | 3266 |
+| 1 | does not describe: a placeholder, a filler name (untagged declarations score 1 too: declcensus.py) | 19085 | 5478 |
 
 ## For review (score 3 and below)
 
@@ -3646,8 +3646,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown_7C` | `app/client/gd_robj.h:44` | untagged neutral name |
 | 1 | `arg` | `app/client/gd_robj.h:45` | neutral |
 | 1 | `Unknown_80` | `app/client/gd_robj.h:45` | untagged neutral name |
-| 1 | `arg` | `app/client/gd_robj.h:46` | neutral |
-| 1 | `Unknown_84` | `app/client/gd_robj.h:46` | untagged neutral name |
+| 1 | `Unknown_84` | `app/client/gd_robj.h:46` | neutral: 0x671150's FAIL_IF '!scut_gadg' (was int arg) |
 | 1 | `Unknown_8C` | `app/client/gd_robj.h:48` | untagged neutral name |
 | 1 | `robj` | `app/client/gd_robj.h:50` | neutral |
 | 1 | `style` | `app/client/gd_robj.h:51` | neutral: parameter of Set_Font_Style |
@@ -3792,7 +3791,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown124` | `app/client/gd_slider.h:88` | untagged neutral name |
 | 1 | `Unknown2C_06` | `app/client/gd_slot_data.cpp:73` | untagged neutral name |
 | 1 | `Unknown20` | `app/client/gd_slot_data.cpp:111` | untagged neutral name |
-| 1 | `Unknown_670950` | `app/client/gd_slot_data.cpp:126` | untagged neutral name |
+| 1 | `SlotDataGadget::Unknown_670950` | `app/client/gd_slot_data.cpp:126` | neutral: the header's |
 | 1 | `Unknown_20` | `app/client/gd_slot_data.cpp:136` | untagged neutral name |
 | 1 | `Unknown_28` | `app/client/gd_slot_data.cpp:140` | untagged neutral name |
 | 1 | `Unknown_66C360` | `app/client/gd_slot_data.cpp:159` | untagged neutral name |
@@ -3813,7 +3812,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown_6A8EC0` | `app/client/gd_slot_data.cpp:298` | untagged neutral name |
 | 1 | `Unknown_7C` | `app/client/gd_slot_data.cpp:322` | untagged neutral name |
 | 1 | `Unknown_80` | `app/client/gd_slot_data.cpp:337` | untagged neutral name |
-| 1 | `Unknown_84` | `app/client/gd_slot_data.cpp:348` | untagged neutral name |
+| 1 | `SlotDataShortcutGadget::Unknown_84` | `app/client/gd_slot_data.cpp:348` | neutral: the header's |
 | 1 | `Is_Unknown2C_08` | `app/client/gd_slot_data.cpp:354` | untagged neutral name |
 | 1 | `SlotDataIFaceClass` | `app/client/gd_slot_data.h:30` | neutral (D10) |
 | 1 | `Unknown_00` | `app/client/gd_slot_data.h:33` | untagged neutral name |
@@ -3849,7 +3848,6 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown_78` | `app/client/gd_slot_data.h:40` | untagged neutral name |
 | 1 | `Unknown_7C` | `app/client/gd_slot_data.h:40` | untagged neutral name |
 | 1 | `Unknown_80` | `app/client/gd_slot_data.h:41` | untagged neutral name |
-| 1 | `Unknown_84` | `app/client/gd_slot_data.h:41` | untagged neutral name |
 | 1 | `Unknown_88` | `app/client/gd_slot_data.h:41` | untagged neutral name |
 | 1 | `Unknown_8C` | `app/client/gd_slot_data.h:41` | untagged neutral name |
 | 1 | `Unknown_90` | `app/client/gd_slot_data.h:42` | untagged neutral name |
@@ -3863,12 +3861,12 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown_A0` | `app/client/gd_slot_data.h:59` | untagged neutral name |
 | 1 | `arg` | `app/client/gd_slot_data.h:61` | neutral |
 | 1 | `Unknown_A8` | `app/client/gd_slot_data.h:61` | untagged neutral name |
-| 1 | `Unknown_670950` | `app/client/gd_slot_data.h:65` | untagged neutral name |
+| 1 | `Unknown_670950` | `app/client/gd_slot_data.h:65` | neutral: returns SlotRender->SlotData (was int) |
 | 1 | `on` | `app/client/gd_slot_data.h:66` | neutral |
 | 1 | `Unknown_670C90` | `app/client/gd_slot_data.h:66` | untagged neutral name |
 | 1 | `arg` | `app/client/gd_slot_data.h:79` | the base's |
 | 1 | `arg` | `app/client/gd_slot_data.h:80` | the base's |
-| 1 | `arg` | `app/client/gd_slot_data.h:81` | the base's |
+| 1 | `Unknown_84` | `app/client/gd_slot_data.h:81` | neutral: its FAIL_IF '!scut_gadg' (was int arg) |
 | 1 | `Unknown_2C` | `app/client/gd_starmap.cpp:73` | untagged neutral name |
 | 1 | `Unknown_68` | `app/client/gd_starmap.cpp:79` | untagged neutral name |
 | 1 | `Unknown_7C1060` | `app/client/gd_starmap.cpp:80` | untagged neutral name |
@@ -5563,7 +5561,8 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown_6A1180` | `app/client/sbaseview.cpp:284` | untagged neutral name |
 | 1 | `Unknown_Avatar_ID` | `app/client/sbaseview.cpp:290` | neutral (D10), as ui_cpit.cpp's |
 | 1 | `Unknown_1134` | `app/client/sbaseview.cpp:291` | neutral (D10) |
-| 1 | `Unknown_84` | `app/client/sbaseview.cpp:292` | neutral (D10) |
+| 1 | `Unknown_84` | `app/client/sbaseview.cpp:292` | neutral: the starbase's InterfaceMesh (was int) |
+| 1 | `starbase` | `app/client/sbaseview.cpp:292` | neutral: parameter of Unknown_84 |
 | 1 | `Unknown5BB320Class` | `app/client/sbaseview.cpp:292` | untagged neutral name |
 | 1 | `Unknown_64CF90` | `app/client/sbaseview.cpp:300` | untagged neutral name |
 | 1 | `Unknown_639030` | `app/client/sbaseview.cpp:303` | untagged neutral name |
@@ -21504,6 +21503,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `handled` | `app/client/ui_inv.cpp:746` | what it holds |
 | 2 | `item` | `app/client/ui_inv.cpp:783` | builder: the slot's item template |
 | 2 | `item` | `app/client/ui_inv.cpp:795` | builder: the slot's item template |
+| 2 | `to` | `app/client/ui_inv.cpp:952` | builder: the inventory the item goes to |
 | 2 | `UIInvClass` | `app/client/ui_inv.h:21` | d24: class-from-file (D24) for app\Client\ui_inv.cpp |
 | 2 | `l` | `app/client/ui_inv.h:24` | builder: the asserts' |
 | 2 | `kind` | `app/client/ui_inv.h:28` | what it chooses |
@@ -30856,7 +30856,7 @@ The thunk order: retail's decorated name hashes into its slot of LINK's thunk ta
 
 | Evidence | Names |
 |---|---|
-| assert | 7 |
+| assert | 10 |
 | kind not stated (old form) | 664 |
 | rtti | 2 |
 | string | 6 |
