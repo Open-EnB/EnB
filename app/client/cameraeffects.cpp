@@ -66,7 +66,7 @@ public:
 	unsigned Unknown0C;								// +0x0C (the tick count it ends at: time seconds from now)
 };
 
-template<class C> inline C *Unknown_Find_Valid(DeltaContainer *root, const AuxDataName &name) { C *t = Unknown_Find_Field<C>(root, name); if (t && t->Unknown70) return(t); return(NULL); }	static inline float Get_Accel_Value(AccelClass &accel, int time) { if (!accel.IsActive) return(accel.Current); return(accel.Update((float)time)); }	// NAME 3 agree qwen+sonnet; was Unknown_Accel_Value: neutral (D10): as co.cpp's; Get_Accel_Value NAME 1: neutral (D10), the form 0x6E3710 / 0x6E3B60 inline (an int time, converted after the test; AccelClass::Get_Value takes a float)
+static inline float Get_Accel_Value(AccelClass &accel, int time) { if (!accel.IsActive) return(accel.Current); return(accel.Update((float)time)); }	// NAME 3 agree qwen+sonnet; was Unknown_Accel_Value: neutral (D10): as co.cpp's; Get_Accel_Value NAME 1: neutral (D10), the form 0x6E3710 / 0x6E3B60 inline (an int time, converted after the test; AccelClass::Get_Value takes a float)
 
 // 0x6E2BD0
 CameraEffectsClass::CameraEffectsClass(MainViewClass *view, SpaceClientClass *client) :
@@ -300,9 +300,9 @@ UnknownAFFE84Class::UnknownAFFE84Class(CameraEffectsClass *owner, float damage) 
 		return;
 	}
 	AuxDataName max_name("MaxShieldPower");
-	DeltaTemplateClass<float> *max_power = Unknown_Find_Valid<DeltaTemplateClass<float> >(aux, max_name);
+	DeltaTemplateClass<float> *max_power = Unknown_Find_Set_Field<DeltaTemplateClass<float> >(aux, max_name);
 	AuxDataName percent_name("ShieldPercent");
-	DeltaInterpolator *percent = Unknown_Find_Valid<DeltaInterpolator>(aux, percent_name);
+	DeltaInterpolator *percent = Unknown_Find_Set_Field<DeltaInterpolator>(aux, percent_name);
 	float power;
 	if (max_power) power = max_power->Value;
 	else power = damage * 4.0f;

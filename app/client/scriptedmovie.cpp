@@ -349,7 +349,7 @@ ScriptedMovieViewClass::~ScriptedMovieViewClass()
 		G_ASSERT(BoneClientObjectList[i].RenderObject);
 		BoneClientObjectList[i].RenderObject->Release_Ref();
 	}
-	BoneClientObjectList.clear(); BoneClientObjectList.size(); BoneClientObjectList.size();	// dead reads (D130)
+	BoneClientObjectList.clear(); BoneClientObjectList.size();	// a dead read (D272; one is enough, two before)
 	for (std::vector<ScriptedMovieCameraStruct>::iterator itor4 = CameraList.begin(); itor4 != CameraList.end(); itor4++) {
 
 

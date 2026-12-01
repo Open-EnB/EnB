@@ -6,7 +6,7 @@
 #include "..\..\shared\auxdata\auxdata.h"
 #include "..\..\shared\auxdata\delta_item_array.h"
 #include "..\..\shared\auth_product.h"
-template<class C> inline C *Unknown_Find_Valid(DeltaContainer *root, const AuxDataName &name) { C *t = Unknown_Find_Field<C>(root, name); if (t && t->Unknown70) return(t); return(NULL); }	// NAME 1: neutral (D10): as co.cpp's
+// (the set-field find by an AuxDataName: auxdata.h's Unknown_Find_Set_Field; BD3, was this file's copy Unknown_Find_Valid)
 
 
 
@@ -91,7 +91,7 @@ bool ClientItemPropertySpecialSkillRequirementClass::Is_Usable()
 	DeltaContainer *aux_data = (DeltaContainer *)SpaceClient->AuxData;
 	FAIL_IF(!aux_data) return(false);
 	AuxDataName name("RPGInfo.Skills");
-	DeltaItemArrayClass<DeltaSkill> *skills_aux_data = Unknown_Find_Valid<DeltaItemArrayClass<DeltaSkill> >(aux_data, name); Skill.max_size(); Skill.max_size(); Skill.max_size();	// dead reads (D272)
+	DeltaItemArrayClass<DeltaSkill> *skills_aux_data = Unknown_Find_Set_Field<DeltaItemArrayClass<DeltaSkill> >(aux_data, name); Skill.max_size(); Skill.max_size(); Skill.max_size();	// dead reads (D272)
 	FAIL_IF(!skills_aux_data) return(false);
 
 	int skill_index = SkillNamesDatabase::Find_Skill(Skill.c_str());

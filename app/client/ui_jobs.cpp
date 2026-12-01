@@ -160,7 +160,7 @@ void UIJobsClass::Unknown_7C(UIViewClass *view, bool arg)
 	}
 }
 
-static inline int Jobs_Player_Id(SpaceClientClass *sclient) { return sclient->PlayerID; }  // NAME 2: the player id read as an inline accessor (as ui_manu.cpp's Manu_Player_Id)
+// (the player id through client.h's Get_Unknown1138(), the accessor 0x74EDB0 reads; BD3, was an inline helper of this file)
 
 // @0x5A2050
 void UIJobsClass::Activate()
@@ -182,7 +182,7 @@ void UIJobsClass::Activate()
 		Refresh_Rows();
 		Unknown_5A3890();
 		sclient->Unknown_744560(0x1B);
-		sclient->Send_Packet(&StarbaseReqPacketClass(Jobs_Player_Id(sclient), 6, 0));
+		sclient->Send_Packet(&StarbaseReqPacketClass(sclient->Get_Unknown1138(), 6, 0));
 		Unknown_5A3440(0);
 	}
 }
@@ -196,7 +196,7 @@ void UIJobsClass::Deactivate()
 		if (sclient->StarbaseView) {
 			((StarbaseViewClass *)sclient->StarbaseView)->Unknown_69DC60();
 		}
-		sclient->Send_Packet(&StarbaseReqPacketClass(Jobs_Player_Id(sclient), 9, 0));
+		sclient->Send_Packet(&StarbaseReqPacketClass(sclient->Get_Unknown1138(), 9, 0));
 		Unknown0B0->Deactivate();
 		Unknown5BB320Class::Deactivate();
 		sclient->Unknown_744560(0x1C);
@@ -362,7 +362,7 @@ void UIJobsClass::Select_Row(int row)
 	SelectedJobId = job_id;
 	Refresh_Rows();
 	Unknown_5A3240();
-	Client->As_Space_Client()->Send_Packet(&StarbaseReqPacketClass(Jobs_Player_Id(Client->As_Space_Client()), 7, JobInfo[SelectedIndex]->Unknown44));
+	Client->As_Space_Client()->Send_Packet(&StarbaseReqPacketClass(Client->As_Space_Client()->Get_Unknown1138(), 7, JobInfo[SelectedIndex]->Unknown44));
 	Unknown0C4 = 2;
 }
 
@@ -597,7 +597,7 @@ void UIJobsClass::Unknown_5A3440(int category)
 void UIJobsClass::Accept_Job()
 {
 	if (SelectedIndex >= 0 && SelectedIndex < (int)JobInfo.size()) {
-		Client->As_Space_Client()->Send_Packet(&StarbaseReqPacketClass(Jobs_Player_Id(Client->As_Space_Client()), 8, JobInfo[SelectedIndex]->Unknown44));
+		Client->As_Space_Client()->Send_Packet(&StarbaseReqPacketClass(Client->As_Space_Client()->Get_Unknown1138(), 8, JobInfo[SelectedIndex]->Unknown44));
 		Unknown0C4 = 3;
 	}
 }

@@ -31,7 +31,7 @@
 #include "..\shared\ro_funcs.h"
 
 
-template<class C> inline C *Unknown_Find_Valid(DeltaContainer *root, const AuxDataName &name) { C *t = Unknown_Find_Field<C>(root, name); return((t != NULL && t->Unknown70 != 0) ? t : NULL); }
+// (the set-field find by an AuxDataName: auxdata.h's Unknown_Find_Set_Field; BD3, was this file's copy Unknown_Find_Valid)
 
 
 
@@ -750,7 +750,7 @@ bool StarmapInterface::Unknown_7C91A0()
 			ClientObjectClass *object = ((ClientClass *)Client)->Find_Object(id);
 			if (object) {
 				AuxDataName field_name("Name");
-				DeltaString *name = Unknown_Find_Valid<DeltaString>((DeltaContainer *)object->AuxData, field_name);
+				DeltaString *name = Unknown_Find_Set_Field<DeltaString>((DeltaContainer *)object->AuxData, field_name);
 				std::string text("Dest: ");
 				text += name ? name->Get() : "?";
 				DestinationFont->Change_Text(text.c_str(), 0);

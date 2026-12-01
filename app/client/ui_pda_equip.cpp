@@ -36,7 +36,7 @@ static Vector2i Unknown_BE5D28(0x100, 0x100);	// 0xBE5D28 (0x5D10A0), as starmap
 
 
 
-template<class C> inline C *Unknown_Find_Valid(DeltaContainer *root, const AuxDataName &name) { C *t = Unknown_Find_Field<C>(root, name); if (t && t->Unknown70) return(t); return(NULL); }	// NAME 1: neutral (D10): as co.cpp's
+// (the set-field find by an AuxDataName: auxdata.h's Unknown_Find_Set_Field; BD3, was this file's copy Unknown_Find_Valid)
 #include "..\shared\auxdata\delta_numbering.h"	// 0x5D32D0 numbers the int field's and the slot array's globals
 // @0x5D10C0
 UIPdaEquipClass::UIPdaEquipClass(SpaceClientClass *client) :
@@ -358,12 +358,12 @@ void UIPdaEquipClass::Unknown_B0()
 	DeltaContainer *aux = (DeltaContainer *)ship->AuxData;
 	if (!aux) return;
 	AuxDataName weapons_name("Inventory.FutureWeapons");
-	DeltaTemplateClass<int> *future_weapons = Unknown_Find_Valid<DeltaTemplateClass<int> >(aux, weapons_name);
+	DeltaTemplateClass<int> *future_weapons = Unknown_Find_Set_Field<DeltaTemplateClass<int> >(aux, weapons_name);
 
 	FAIL_IF(!future_weapons) return;
 	int future_weapon_count = future_weapons->Value;
 	AuxDataName devices_name("Inventory.FutureDevices");
-	DeltaTemplateClass<int> *future_devices = Unknown_Find_Valid<DeltaTemplateClass<int> >(aux, devices_name);
+	DeltaTemplateClass<int> *future_devices = Unknown_Find_Set_Field<DeltaTemplateClass<int> >(aux, devices_name);
 	FAIL_IF(!future_devices) return;
 	int future_device_count = future_devices->Value;
 
@@ -454,7 +454,7 @@ void UIPdaEquipClass::Load_Mounts()
 	DeltaContainer *aux = (DeltaContainer *)ship->AuxData;
 	if (!aux) return;
 	AuxDataName mounts_name("Inventory.Mounts");
-	DeltaArrayClass<InvSlotStruct> *mounts = Unknown_Find_Valid<DeltaArrayClass<InvSlotStruct> >(aux, mounts_name);
+	DeltaArrayClass<InvSlotStruct> *mounts = Unknown_Find_Set_Field<DeltaArrayClass<InvSlotStruct> >(aux, mounts_name);
 	if (!mounts) return;
 	int count = mounts->Children.size();
 	for (int i = 0; i < count; i++) {

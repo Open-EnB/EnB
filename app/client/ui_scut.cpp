@@ -512,8 +512,6 @@ void UIScutBarClass::Unknown_611710(ControlKeysManager *manager)
 	}
 }
 
-#pragma auto_inline(off)
-
 
 
 
@@ -553,7 +551,9 @@ bool UIScutBarClass::Unknown_611B10(int *group, int *bttn_idx)
 	*group = NUM_GROUPS;
 	for (int lp = 0; lp < NUM_GROUPS; lp++) {
 		int g = (Group + lp) % NUM_GROUPS;
-		if (Counts[g] != NUM_SHORTCUT_BUTTONS) {
+		if (Counts[g] == NUM_SHORTCUT_BUTTONS) {
+			continue;
+		} else {
 			for (int b = 0; b < NUM_SHORTCUT_BUTTONS; b++) {
 				if (Shortcuts[g][b] == NULL) {
 					*bttn_idx = b;
@@ -566,7 +566,7 @@ bool UIScutBarClass::Unknown_611B10(int *group, int *bttn_idx)
 	}
 	return(false);
 }
-#pragma auto_inline(on)
+
 
 
 
@@ -1042,8 +1042,8 @@ void UIScutBankGadgetClass::Set_Group(int num)
 **	  pops); the key handler 0x6120E0 is exact with the transform copied by value. std::_Sort_0 0x6129C0 takes the client's
 **	  inline cut (the second _Insertion_sort with operator() out of line, _Unguarded_insert inlined) only with the
 **	  order's tests written as an else-if chain (the same code in operator() 0x613090, a smaller IL body).
-**	0x611B10 sits between #pragma auto_inline(off) / (on): the client calls it out of line from 0x610B00, 0x610C70 and
-**	0x611BD0. The bar's destructor removes it from the mesh's list through the base's inline slot +0x04 (0x53B310),
+**	0x611B10 skips a full group with an explicit continue / else: with it the client's out-of-line calls from
+**	0x610B00, 0x610C70 and 0x611BD0 (identical code; BD3, was an auto_inline(off) bracket). The bar's destructor removes it from the mesh's list through the base's inline slot +0x04 (0x53B310),
 **	which gives the client's schedule inside 0x610800. The sort's operator() returns int (mov eax, 1 in the client).
 **	The active shortcut's setter 0x6124F0 is too short to count (objdiff 0 rows: D99).
 */

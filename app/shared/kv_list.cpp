@@ -74,7 +74,7 @@ const char *KVListClass::Get_Type(const char *key)
 }
 
 
-// 0x4B6B60: the dead Pairs.size() after Find takes its nested budget: the hashtable's find 0x4B7030 out of line (D272)
+// 0x4B6B60: the hashtable's find 0x4B7030 out of line as the client's (with no read after Find: BD3, measured)
 const char *KVListClass::Get_Value_String(const char *key)
 {
 
@@ -82,7 +82,7 @@ const char *KVListClass::Get_Value_String(const char *key)
 		G_ASSERT(key);
 		return 0;
 	}
-	KVPairClass *pair = Find(key); Pairs.size();
+	KVPairClass *pair = Find(key);
 	return pair != 0 ? Pair_Value_String(pair) : 0;
 }
 

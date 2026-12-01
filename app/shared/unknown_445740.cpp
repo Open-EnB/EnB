@@ -263,7 +263,7 @@ Vector3 SteeringClass::Alignment(const SteeringVehicleStruct &vehicle, PxWrapper
 	return sum - vehicle.Velocity;
 }
 
-#pragma auto_inline(off)
+
 // 0x446E60
 Vector3 SteeringClass::Predict(const SteeringVehicleStruct &vehicle, const SteeringTargetStruct &target)
 {
@@ -280,7 +280,7 @@ Vector3 SteeringClass::Predict(const SteeringVehicleStruct &vehicle, const Steer
 	return predicted;
 }
 
-#pragma auto_inline(on)
+
 // 0x447070
 float SteeringClass::Closing_Speed(const SteeringVehicleStruct &vehicle, const SteeringTargetStruct &target)
 {
@@ -471,7 +471,7 @@ template<class T> void KVEncoderBaseClass::Add_Typed(int mask, const char *name,
 **	  steering code is linked but not called (the flight-path code that would call it is not in this object).
 **	  The members are thiscall (this's first float, the speed, is all they read) with the Vector3 returned
 **	  through a hidden pointer; Predict, Avoid_Obstacles and Avoid_Collisions are always called, never inlined
-**	  (client.py callers: 7, 3 and 3 calls), so they sit under auto_inline(off); the rest inline the earlier
+**	  (client.py callers: 7, 3 and 3 calls), and VC6 keeps them out of line as they are; the rest inline the earlier
 **	  behaviours (Pursue = Seek(Predict), 0x445D90 inlined with 500 into 0x447690).
 **	* Encode 0x447CC0 names the settings: their initial values are the client's data (SlowDist 100,
 **	  ObstacleTicks 180, ObstacleComfort 1.4, CollisionTicks 120, CollisionComfort 1.4, SeparationRadius 100,
