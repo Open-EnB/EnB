@@ -10,7 +10,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 5 | the client names it (a string, RTTI, an assert, `__FILE__`, the thunk order) | 1370 | 663 |
 | 4 | unused | 0 | 0 |
 | 3 | two models agree, and the name follows the conventions | 6355 | 0 |
-| 2 | one namer's description of what it is or does | 5477 | 3263 |
+| 2 | one namer's description of what it is or does | 5480 | 3263 |
 | 1 | does not describe: a placeholder, a filler name (untagged declarations score 1 too: declcensus.py) | 18988 | 5403 |
 
 ## For review (score 3 and below)
@@ -21346,7 +21346,9 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `Process_Input` | `app/client/ui_commands.h:36` | d24: override of the NAME 5 virtual |
 | 2 | `Top` | `app/client/ui_commands.h:47` | what it holds |
 | 2 | `Rows` | `app/client/ui_commands.h:50` | what they are |
+| 2 | `view` | `app/client/ui_cpit.cpp:284` | builder: the cockpit's main view |
 | 2 | `client` | `app/client/ui_cpit.cpp:386` | builder: parameter of Unknown_Player_ID |
+| 2 | `view` | `app/client/ui_cpit.cpp:1415` | builder: the main view (its camera effects) |
 | 2 | `owner` | `app/client/ui_cpit.h:28` | what it holds |
 | 2 | `Owner` | `app/client/ui_cpit.h:32` | what it holds |
 | 2 | `owner` | `app/client/ui_cpit.h:39` | what it holds |
@@ -21388,6 +21390,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `Process_Input` | `app/client/ui_faction_panel.h:32` | d24: override of the NAME 5 virtual |
 | 2 | `id` | `app/client/ui_friends.cpp:652` | builder: the player id the request packet carries |
 | 2 | `group` | `app/client/ui_friends.cpp:670` | builder: the player's GroupInfo aux field, when set |
+| 2 | `name` | `app/client/ui_friends.cpp:674` | builder: the group member's name |
 | 2 | `id` | `app/client/ui_friends.cpp:677` | builder: the player id the request packet carries |
 | 2 | `Name` | `app/client/ui_friends.h:26` | its style's |
 | 2 | `Process_Input` | `app/client/ui_friends.h:38` | d24: InterfaceClass's / override of the NAME 5 virtual |
