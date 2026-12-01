@@ -1675,8 +1675,8 @@ bool ClientObjectClass::Unknown_6FC970()
 	return(false);
 }
 static inline float Get_Float(char *p) { return(*(float *)p); }
-static inline void Set_Floats(char *p, float a, float b) { ((float *)p)[0] = a; ((float *)p)[1] = b; }
-// NOT EXACT: shape (case 2's 'pop esi' scheduled between its two stores in ours, after them in the client; 3 forms)
+static inline void Set_Floats(char *p, const float &a, const float &b) { ((float *)p)[0] = a; ((float *)p)[1] = b; }
+// (Set_Floats takes const float &: by value, case 2's 'pop esi' is scheduled between its two fstp; the client has it after both)
 // 0x6FC9A0
 void ClientObjectClass::Unknown_6FC9A0()
 {
