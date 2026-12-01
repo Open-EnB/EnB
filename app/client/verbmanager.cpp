@@ -61,10 +61,10 @@ void VerbManagerClass::On_Verb_Update(int game_id, const std::set<VerbEnum> *add
 	WindowMapType::iterator found = Windows.find(game_id);
 	if (found != Windows.end()) {
 		WindowListType *windows = (*found).second;
-		for (WindowListType::iterator it = windows->begin(); it != windows->end(); it++) {
+		for (WindowListType::const_iterator it = windows->begin(); it != windows->end(); it++) {
 			(*it)->Unknown_659010(adds, drops);
 		}
-		windows->size();
+
 	}
 }
 
@@ -170,8 +170,8 @@ bool VerbManagerClass::Remove_Window(int game_id, VerbInterface *window)
 **	VerbRequestPacketClass (whose destructor 0x81F5F0 lands among them) and 0x81F6A0 inlines 0x81FA40.
 **
 **	0x81F780 walks with erase(it) then it++, the client's own use of the freed node (0x81F7DE reads [esi] after
-**	the delete at 0x81F7CC). The dead windows->size() in 0x81F810 emits nothing: it spends the inline budget that
-**	leaves _Tree::find out of line; 0x81FA40's not-found return written as the inner if's else does the same for
+**	the delete at 0x81F7CC). 0x81F810 walks its list with a const_iterator (the conversion spends the inline budget that
+**	leaves _Tree::find out of line, in place of a dead windows->size() of before; BD5, identical object); 0x81FA40's not-found return written as the inner if's else does the same for
 **	list::erase in 0x81F6A0's inlined copy of 0x81FA40 (the same code).
 **	The assignment inside 0x81F890's if is what lets the new's temporary share found's slot (+0xC).
 **
