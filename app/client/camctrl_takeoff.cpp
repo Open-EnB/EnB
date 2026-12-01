@@ -18,7 +18,7 @@
 #include "enbscene.h"
 #include "..\main\unknown_4441e0.h"	// The_Camera_Random (0xBDB1C0)
 
-static inline void Unknown_Set_Unknown14(WarpCameraModuleClass *module, bool value) { module->Unknown14 = value; } static inline void Unknown_Set_Target_ID(WarpCameraModuleClass *module, int id) { module->TargetID = id; }	// (0x796920 stores the module's flag and target id through inline setters, stand-ins for the module's own: stored plainly the tail's scratch registers rotate against the client's at 0x79707A)  // NAME 1 neutral [Unknown_Set_Unknown14, Unknown_Set_Target_ID, module 2, value 2, id 2]: stand-ins for inline setters of WarpCameraModuleClass, no client address
+static inline void Unknown_Set_Unknown14(WarpCameraModuleClass *module, bool value) { module->Unknown14 = value; } static inline void Unknown_Set_Target_ID(WarpCameraModuleClass *module, int id) { module->TargetID = id; }	// (0x796920 stores the module's flag and target id through inline setters, stand-ins for the module's own: stored plainly the tail's scratch registers rotate against the client's at 0x79707A)  // NAME 1 neutral [Unknown_Set_Unknown14, Unknown_Set_Target_ID, module 2, value 2, module 2, id 2]: stand-ins for inline setters of WarpCameraModuleClass, no client address
 
 
 
@@ -223,7 +223,7 @@ void TakeoffCameraControllerClass::Unknown_796920()
 	Unknown30 = Vector3(Unknown24.X, Unknown24.Y, (The_Camera_Random.Get_Float() * 500.0f + 100.0f) + Unknown24.Z);
 	StartRotation = Build_Quaternion(ship->Unknown_28(true));
 
-	int i = 0; retry: do {
+	int i = 0; retry: do {	// NAME 2 builder: the count of casts tried
 		if (i >= 10) {
 			Unknown18 = Unknown30 + Vector3(0.0f, 0.0f, 1.0f) * 5000.0f;
 			break;

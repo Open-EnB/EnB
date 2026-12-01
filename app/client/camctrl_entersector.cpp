@@ -73,7 +73,7 @@ void EnterSectorCameraControllerClass::Unknown_793740()
 	FAIL_IF(!Client->Get_Avatar()) {
 		return;
 	}
-	Matrix3D tm = Unknown_Client(this)->Get_Avatar()->Unknown_28(true);
+	Matrix3D tm = Unknown_Client(this)->Get_Avatar()->Unknown_28(true);	// NAME 2 builder: the avatar's transform
 	float angle = (The_Camera_Random.Get_Float() - 0.5f) * Angle_Spread;
 	if (The_Camera_Random.Get_Float() > 0.5f) {
 		angle += WWMATH_PI;

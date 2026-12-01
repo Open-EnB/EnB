@@ -99,7 +99,7 @@ void StargateCameraControllerClass::Stop()
 	Unknown0C->Stop();
 }
 
-static inline void Unknown_Set_Unknown14(WarpCameraModuleClass *module, bool value) { module->Unknown14 = value; } static inline void Unknown_Set_Target_ID(WarpCameraModuleClass *module, int id) { module->TargetID = id; }	// (0x795C80 stores the module's flag and target id through inline setters, stand-ins for the module's own: stored plainly the tail's scratch registers rotate, edx / eax / edx against the client's eax / edx / eax at 0x795F99)  // NAME 1 neutral [module, value, id 2 builder; Unknown_Set_Target_ID 2 builder]: stand-ins for inline setters of WarpCameraModuleClass, no client address
+static inline void Unknown_Set_Unknown14(WarpCameraModuleClass *module, bool value) { module->Unknown14 = value; } static inline void Unknown_Set_Target_ID(WarpCameraModuleClass *module, int id) { module->TargetID = id; }	// (0x795C80 stores the module's flag and target id through inline setters, stand-ins for the module's own: stored plainly the tail's scratch registers rotate, edx / eax / edx against the client's eax / edx / eax at 0x795F99)  // NAME 1 neutral [Unknown_Set_Unknown14, Unknown_Set_Target_ID, module 2, value 2, module 2, id 2]: stand-ins for inline setters of WarpCameraModuleClass, no client address
 // @0x795C80
 void StargateCameraControllerClass::Place_Camera(bool phase)
 {
@@ -108,7 +108,7 @@ void StargateCameraControllerClass::Place_Camera(bool phase)
 	}
 
 	float distance = CameraManagerClass::Unknown_79B6B0();
-	unsigned int id = Client->Unknown13BC; ClientObjectClass *gate = Client->Find_Object(id);
+	unsigned int id = Client->Unknown13BC; ClientObjectClass *gate = Client->Find_Object(id);	// NAME 2 builder [id, gate]: the gate's object id (a local as 0x795A30's) and the gate
 	if (gate && gate->Is_Stargate()) {
 		Vector3 pos; Vector3 offset;
 		if (phase) {
@@ -122,7 +122,7 @@ void StargateCameraControllerClass::Place_Camera(bool phase)
 
 
 			float s = WWMath::Sin(angle);
-			float c = WWMath::Cos(angle);
+			float c = WWMath::Cos(angle);	// NAME 2 builder: the angle's cosine
 			offset.Set(distance, c * distance, s * distance); offset.Scale(Vector3(5.0f, 3.0f, 3.0f)); pos = tm * offset;
 		} else {
 			Matrix3D avatar_tm = Client->Get_Avatar()->Unknown_28(false);
@@ -137,8 +137,8 @@ void StargateCameraControllerClass::Place_Camera(bool phase)
 
 
 			float s = WWMath::Sin(angle);
-			float c = WWMath::Cos(angle);
-			offset.Set(distance, c * distance, s * distance); offset.Scale(Vector3(3.0f, 1.5f, 1.5f)); Matrix3D lookat;
+			float c = WWMath::Cos(angle);	// NAME 2 builder: the angle's cosine
+			offset.Set(distance, c * distance, s * distance); offset.Scale(Vector3(3.0f, 1.5f, 1.5f)); Matrix3D lookat;	// NAME 2 builder [lookat]: the frame looking from the avatar at the gate
 			lookat.Obj_Look_At(avatar_tm.Get_Translation(), gate->Unknown_24(), 0.0f);
 			pos = lookat * offset;
 		}
