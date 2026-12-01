@@ -93,7 +93,7 @@ fail:
 		}
 		if (token.Text == "(") {
 			lex->Next();
-			ExprMathTreeNode *tree = Parse_Level(lex, 0);
+			ExprMathTreeNode *tree = Parse_Level(lex, 0);	// NAME 2 builder: the parenthesised subtree
 			if (!tree) {
 				goto fail;
 			}
