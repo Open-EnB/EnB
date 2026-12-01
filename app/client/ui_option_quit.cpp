@@ -1,4 +1,4 @@
-// Earth & Beyond client (reconstruction): app\client\ui_option_quit.cpp, the options' quit page ('opt02a').
+#define __INTRFACE_MEMBERS	// Earth & Beyond client (reconstruction): app\client\ui_option_quit.cpp, the options' quit page ('opt02a').
 // No string names the file (no asserts): the name is provisional (NAME 1, D137). Notes at the end.
 #include <stdio.h>
 #include <string.h>
@@ -54,10 +54,10 @@ void UIOptionQuitClass::Unknown_54()
 			GadgetClass::Set_Tooltip(Buttons[i], "UI_OPTION_QUIT", Unknown_B835F0[i]);
 		}
 		Add_Back_Gadget(0, Vector3(0.0f, 0.0f, 0.0f));
-		((ControlKeyListClass *)&Unknown4C)->Add(KernelEventClass(0x1B, 0), (void *)1);
-		((ControlKeyListClass *)&Unknown4C)->Add(KernelEventClass('Q', 0x400), (void *)3);
-		((ControlKeyListClass *)&Unknown4C)->Add(KernelEventClass('C', 0x400), (void *)4);
-		((ControlKeyListClass *)&Unknown4C)->Add(KernelEventClass('L', 0x400), (void *)5);
+		Unknown4C.Add(KernelEventClass(0x1B, 0), (void *)1);
+		Unknown4C.Add(KernelEventClass('Q', 0x400), (void *)3);
+		Unknown4C.Add(KernelEventClass('C', 0x400), (void *)4);
+		Unknown4C.Add(KernelEventClass('L', 0x400), (void *)5);
 	}
 }
 
@@ -159,4 +159,7 @@ void UIOptionQuitClass::Update_Note_Visibility()
 **	slider pages' constructor 0x5CEDD0 follows. The ui_option_account.cpp pattern (ChatPanelUIBase); Unknown_58 is
 **	ui_option_check.cpp's (a sort scope around the base's). Keys 3-5 ('Q', 'C', 'L' with 0x400) leave the game:
 **	SpaceClientClass's 0x74BB50 takes 1 (desktop), 3 (character selection), 2 (login screen); the client calls slot +0x5C twice.
+**	ui_option_quit.cpp sees intrface.h's real members (__INTRFACE_MEMBERS on line 1, as frameint.cpp and 29 other files):
+**	the +0x4C key list is a ControlKeyListClass, and the declarations' keys put 0x5CE830 in its tie-break window
+**	(D1, key % 64; NX1 2026-11-30: exact with them, residue 8 without).
 */
