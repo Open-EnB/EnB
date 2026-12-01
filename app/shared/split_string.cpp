@@ -25,7 +25,7 @@ SplitStringClass::~SplitStringClass()
 }
 
 
-// NOT EXACT: inline-budget: the client calls the pad lines' std::string("") assign(const char *, n) out of line, ours inlines it; then stack slots (3 forms)
+// NOT EXACT: register / inline-budget (residue 167, was 201): the client keeps buf in esi and this in ebx (ours the reverse), stores the too-wide branch's first strlen(buf) in a slot (a named length flips out back into a register here), and at the pad site inlines the constructor's _Tidy and calls assign(const char *, n); the block round the add-line code is what gives the client's frame 0x40 and its two string slots; attempts.py show 0x4F9D90
 bool SplitStringClass::Split(const char *text, float width, int cursor)
 {
 	Lines.clear();
@@ -57,7 +57,7 @@ bool SplitStringClass::Split(const char *text, float width, int cursor)
 		if (width > 0.0f && char_width + line_width > width) {
 
 			// back to the last space
-			for (; out > buf; out--, in--) {
+			for (; out > buf; in--, out--) {
 				if (*out == ' ') {
 					out[1] = 0;
 					in++;
@@ -92,11 +92,11 @@ bool SplitStringClass::Split(const char *text, float width, int cursor)
 		}
 
 add_line:
-		if (skip) {
-			memset(out, ' ', skip);
+		if (skip--) {
+			skip++; memset(out, ' ', skip);
 			in += skip;
 		}
-		std::string line(buf);
+		{ std::string line(buf);
 		if (TrimLines) {
 			Lines.push_back(line.substr(0, line.find_last_not_of(' ') + 1));
 		} else {
@@ -107,7 +107,7 @@ add_line:
 		if (MaxLineWidth < line_width) {
 			MaxLineWidth = line_width;
 		}
-		line_width = 0.0f;
+		line_width = 0.0f; }
 	}
 
 	if (in <= cursor_pos) {

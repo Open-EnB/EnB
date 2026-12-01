@@ -1,0 +1,29 @@
+HYPOTHESIS = ('FX1 q1 (0x4F9D90, slot rule probe, no candidate form): which earlier object keeps the pad temporary '
+              "from sharing a 16-byte slot (base: {text copy, substr x2}, {line x3}, {pad}; e1: {text copy, line x3}, "
+              '{substr x2, pad}): braces around the pad statement, the text copy, the substr statements removed or '
+              'moved one block in. Read with temps.py.')
+FILE = 'app/shared/split_string.cpp'
+SYMBOL = ''
+ADDRESS = 0x4F9D90
+PADIF = ('\tif (last <= CursorLine) {\n'
+         '\t\twhile (last++ < CursorLine) {\n'
+         '\t\t\tLines.push_back(std::string(""));\n'
+         '\t\t}\n'
+         '\t} else {\n')
+TXT = '\t\t\t\tLines.push_back(std::string(text));\n'
+SUB1 = '\t\t\tLines.push_back(line.substr(0, line.find_last_not_of(\' \') + 1));\n'
+SUB2 = '\t\t\t\tLines.push_back(line.substr(0, pos + 1));\n'
+FORMS = {
+    'q2': [(PADIF, '\tif (last <= CursorLine) {\n\t\twhile (last++ < CursorLine)\n\t\t\tLines.push_back(std::string(""));\n\n\t} else {\n')],
+    'q4': [(PADIF, '\tif (last <= CursorLine) {\n\t\twhile (last++ < CursorLine) {\n\t\t\t{ Lines.push_back(std::string("")); }\n\t\t}\n\t} else {\n')],
+    'q5': [(TXT, '\t\t\t\t{ Lines.push_back(std::string(text)); }\n')],
+    'q6': [(TXT, '\t\t\t\tLines.push_back(Lines[0]);\n')],
+    'q7': [(SUB1, '\t\t\tLines.push_back(line);\n')],
+    'q8': [(SUB2, '\t\t\t\tLines.push_back(line);\n')],
+    'q78': [(SUB1, '\t\t\tLines.push_back(line);\n'), (SUB2, '\t\t\t\tLines.push_back(line);\n')],
+    'q678': [(TXT, '\t\t\t\tLines.push_back(Lines[0]);\n'), (SUB1, '\t\t\tLines.push_back(line);\n'), (SUB2, '\t\t\t\tLines.push_back(line);\n')],
+    'q9': [(SUB1, '\t\t\t{ Lines.push_back(line.substr(0, line.find_last_not_of(\' \') + 1)); }\n')],
+    'q10': [(SUB2, '\t\t\t\t{ Lines.push_back(line.substr(0, pos + 1)); }\n')],
+    'q11': [(PADIF, '\tif (last <= CursorLine) {\n\t\twhile (last++ < CursorLine) {\n\t\t\tstd::string pad(""); Lines.push_back(pad);\n\t\t}\n\t} else {\n')],
+    'q12': [(TXT, '\t\t\t\tstd::string copy(text); Lines.push_back(copy);\n')],
+}

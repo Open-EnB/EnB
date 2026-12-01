@@ -1,0 +1,78 @@
+import itertools
+import os
+
+HYPOTHESIS = ('FX1 s6 (0x4F9D90), on s5 (if (skip--) fill, in--, out--, the add-line code in a block to the end of the '
+              'loop body: frame 0x40, out / in / skip in memory, but this in esi and buf in ebx, the client the '
+              'reverse): (1) the vector through a named reference (ebp holds &Lines for the whole function), which '
+              'takes the Lines uses off this and lets buf rank first; (2) the pad temporary in a block that has its '
+              "own declaration (q1: an inline-constructed temporary is live from its enclosing declaration-bearing "
+              'block\'s start and cannot share the text copy\'s or a line\'s slot); (3) the named length.')
+FILE = 'app/shared/split_string.cpp'
+SYMBOL = ''
+ADDRESS = 0x4F9D90
+
+_src = open(os.path.join(r'C:\EnBDevelopment\EnB\.work\wt\FX1', FILE.replace('/', os.sep)), encoding='utf-8', newline='').read()
+_a = _src.index('bool SplitStringClass::Split(const char *text, float width, int cursor)\n{\n')
+_b = _src.index('unsigned int SplitStringClass::Count()')
+OLD = _src[_a:_b]
+
+FILL = ('\t\tif (skip) {\n'
+        '\t\t\tmemset(out, \' \', skip);\n'
+        '\t\t\tin += skip;\n'
+        '\t\t}\n')
+K1 = '\t\tif (skip--) {\n\t\t\tskip++; memset(out, \' \', skip);\n\t\t\tin += skip;\n\t\t}\n'
+ADD = '\t\tstd::string line(buf);\n\t\tif (TrimLines) {\n'
+ZERO = '\t\tline_width = 0.0f;\n'
+PAD = ('\t\twhile (last++ < CursorLine) {\n'
+       '\t\t\tLines.push_back(std::string(""));\n'
+       '\t\t}\n')
+PADS = {
+    'w': PAD,
+    'pi': '\t\tfor (int i = last; i++ < CursorLine; ) {\n\t\t\tLines.push_back(std::string(""));\n\t\t}\n',
+    'pd': '\t\tint i = last; while (i++ < CursorLine) {\n\t\t\tLines.push_back(std::string(""));\n\t\t}\n',
+    'pe': '\t\twhile (last++ < CursorLine) {\n\t\t\tstd::string empty(""); Lines.push_back(empty);\n\t\t}\n',
+}
+LEN0 = '\t\t\tif (strlen(buf) == 0) {\n'
+LENS = {'o': LEN0, 'u': '\t\t\tunsigned int len = strlen(buf); if (len == 0) {\n',
+        'w': '\t\t\tunsigned int len = strlen(buf);\n\t\t\tif (len == 0) {\n'}
+
+
+def rep(s, old, new, count=1):
+    assert s.count(old) == count, (old, s.count(old))
+    return s.replace(old, new)
+
+
+def build(ref, pad, ln, blk, fill=True):
+    s = OLD
+    s = rep(s, '\t\t\tfor (; out > buf; out--, in--) {\n', '\t\t\tfor (; out > buf; in--, out--) {\n')
+    if fill:
+        s = rep(s, FILL, K1)
+    if blk == 'b3':
+        s = rep(s, ADD, '\t\t{ ' + ADD[2:])
+        s = rep(s, ZERO, ZERO[:-1] + ' }\n')
+    elif blk == 'b4':
+        s = rep(s, K1 if fill else FILL, '\t\t{ ' + (K1 if fill else FILL)[2:])
+        s = rep(s, ZERO, ZERO[:-1] + ' }\n')
+    s = rep(s, PAD, PADS[pad])
+    if ln == 'w':
+        # one more line: take a blank one after the loop
+        s = rep(s, LEN0, LENS[ln])
+        s = rep(s, '\t}\n\n\n\tdelete [] buf;\n\treturn true;\n', '\t}\n\n\tdelete [] buf;\n\treturn true;\n')
+    else:
+        s = rep(s, LEN0, LENS[ln])
+    if ref:
+        body = s.split('{\n', 1)
+        head, rest = body[0] + '{\n', body[1]
+        if ref == 1:
+            rest = rest.replace('\tLines.clear();\n', '\tstd::vector<std::string> &lines = Lines; lines.clear();\n', 1)
+        else:
+            rest = rest.replace('\tLines.clear();\n', '\tstd::vector<std::string> *lines = &Lines; lines->clear();\n', 1)
+        first, tail = rest.split('\n', 1)
+        tail = tail.replace('Lines.', 'lines.' if ref == 1 else 'lines->').replace('Lines[', 'lines[' if ref == 1 else '(*lines)[')
+        s = head + first + '\n' + tail
+    return s
+
+
+FORMS = {}
+for ref, pad, ln, blk in itertools.product((0, 1, 2), ('w', 'pi', 'pd', 'pe'), ('o', 'u'), ('b3', 'b4', 'b0')):
+    FORMS['r%d_%s_%s_%s' % (ref, pad, ln, blk)] = [(OLD, build(ref, pad, ln, blk))]
