@@ -1915,8 +1915,8 @@ bool ScriptedMovieViewClass::Attach_To_Bone(ScriptedMovieLineClass *params)
 	return(true);
 }
 // 0x8059A0: the light slot's light onto a bone of the host slot's mesh
-// NOT EXACT: after the loop the client knows parent is NULL (no second test before the G_ASSERT); forms: the
-// slot and the mesh tested together, the mesh tested after the assignment (this one)
+// (the found test is its own statement after the slot test: the exhausted loop then reaches the parent
+// assert's report with no second test, and the found exit skips it, as in the client)
 bool ScriptedMovieViewClass::Attach_Light_To_Bone(ScriptedMovieLineClass *params)
 {
 	const char *param = params->Unknown_7FFDC0();
@@ -1933,9 +1933,9 @@ bool ScriptedMovieViewClass::Attach_Light_To_Bone(ScriptedMovieLineClass *params
 	for (std::vector<ScriptedMovieObjectStruct>::iterator itor = Objects.begin(); itor != Objects.end(); itor++) {
 		if ((*itor).Slot == host_slot) {
 			parent = (*itor).Mesh;
-			if (parent) {
-				break;
-			}
+		}
+		if (parent != NULL) {
+			break;
 		}
 	}
 
