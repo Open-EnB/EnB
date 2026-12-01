@@ -209,8 +209,8 @@ ChatPanelInterface::ChatPanelInterface(SpaceClientClass *client) :
 	Unknown11C(0),
 	Unknown120(true),
 	Unknown134(0),
-	ChatHistory(0),
-	ChatGadget(0),
+	ChatHistory(NULL),
+	ChatGadget(NULL),
 	DefaultChannel(0),
 	Unknown148(0),
 	Unknown14C(6),
@@ -284,14 +284,14 @@ ChatPanelInterface::~ChatPanelInterface()
 
 
 	Unknown114 = NULL;
-	delete (ChatHistoryClass *)ChatHistory;
-	ChatHistory = 0;
+	delete ChatHistory;
+	ChatHistory = NULL;
 
 
 	AvatarName.erase();
 	if (ReplyList) ReplyList = NULL;
-	GadgetClass::Destroy((GadgetClass *)ChatGadget);
-	ChatGadget = 0; AvatarName.size(); AvatarName.size(); AvatarName.size(); AvatarName.size();
+	GadgetClass::Destroy(ChatGadget);
+	ChatGadget = NULL; AvatarName.size(); AvatarName.size(); AvatarName.size(); AvatarName.size();
 }
 
 
@@ -485,8 +485,8 @@ void ChatPanelInterface::Unknown_54()
 	ReplyList->Unknown_54();
 	AvatarPip = new AvatarPipClass;
 	Show_Avatar_Name(false);
-	ChatHistory = (int)new ChatHistoryClass(200);
-	ChatGadget = (int)new ChatGadgetClass(Client);
+	ChatHistory = new ChatHistoryClass(200);
+	ChatGadget = new ChatGadgetClass(Client);
 	Unknown_56C0C0();
 	DefaultChannel = OptionManagerClass::Instance->Get_Int("Chat_Default_Channel");
 	Unknown1F4 = OptionManagerClass::Instance->Get_String("Channel_Label");
@@ -822,7 +822,7 @@ void ChatPanelInterface::Unknown_563760(int type, const std::string &text)
 			log.Printf("\r\n\r\nLog Started at: %s\r\n", asctime(local));
 		}
 		log.Printf("%s(%d):%2d:%2d:%2d  %s\r\n", Active ? "  " : "**", type, local->tm_hour, local->tm_min, local->tm_sec, text.c_str());
-		((ChatHistoryClass *)ChatHistory)->Unknown_67D780(type, text);
+		ChatHistory->Unknown_67D780(type, text);
 		if (ChatInt) ChatInt->Unknown_B0();
 	}
 }
@@ -1397,7 +1397,7 @@ void ChatPanelInterface::Unknown_568690()
 }
 
 // 0x5688E0
-int ChatPanelInterface::Unknown_5688E0(void **list)
+int ChatPanelInterface::Unknown_5688E0(const char **list)	// NAME 1 neutral [list 1]: the header's
 {
 	int count = 0;
 	while (list[count]) count++;
@@ -1442,7 +1442,7 @@ void ChatPanelInterface::Unknown_5689D0(int index)
 				Combos[0]->Unknown_54();
 			}
 			Combos[0]->Add_Items(ChatComboItems);
-			Combos[0]->Set_Hover_Only(0, Unknown_5688E0((void **)ChatComboItems));
+			Combos[0]->Set_Hover_Only(0, Unknown_5688E0(ChatComboItems));
 			Combos[0]->Hide_Arrow(true);
 			Combos[0]->Set_Label("Chat");
 			bool missing = false;
@@ -1510,8 +1510,8 @@ void ChatPanelInterface::Unknown_5689D0(int index)
 		}
 		case 1:
 			if (!Combos[1]) {
-				int count = Unknown_5688E0((void **)GroupMenuItems);
-				Combos[1] = Create_Get(new UIComboBoxClass(this, sclient, InterfaceMesh.Peek(), "b01", 15, 9, 18, Unknown_5688E0((void **)GroupMenuItems), "Combo01"));
+				int count = Unknown_5688E0(GroupMenuItems);	// NAME 2 builder: the list's count
+				Combos[1] = Create_Get(new UIComboBoxClass(this, sclient, InterfaceMesh.Peek(), "b01", 15, 9, 18, Unknown_5688E0(GroupMenuItems), "Combo01"));
 				Combos[1]->Set_Parent(this);
 				Combos[1]->Unknown_54();
 				Combos[1]->Add_Items(GroupMenuItems);
@@ -1522,8 +1522,8 @@ void ChatPanelInterface::Unknown_5689D0(int index)
 			break;
 		case 2:
 			if (!Combos[2]) {
-				int count = Unknown_5688E0((void **)OptionsMenuItems);
-				Combos[2] = Create_Get(new UIComboBoxClass(this, sclient, InterfaceMesh.Peek(), "b02", 15, 10, 18, Unknown_5688E0((void **)OptionsMenuItems), "Combo01"));
+				int count = Unknown_5688E0(OptionsMenuItems);	// NAME 2 builder: the list's count
+				Combos[2] = Create_Get(new UIComboBoxClass(this, sclient, InterfaceMesh.Peek(), "b02", 15, 10, 18, Unknown_5688E0(OptionsMenuItems), "Combo01"));
 				Combos[2]->Set_Parent(this);
 				Combos[2]->Unknown_54();
 				Combos[2]->Add_Items(OptionsMenuItems);
@@ -1534,8 +1534,8 @@ void ChatPanelInterface::Unknown_5689D0(int index)
 			break;
 		case 3:
 			if (!Combos[3]) {
-				int count = Unknown_5688E0((void **)HelpMenuItems);
-				Combos[3] = Create_Get(new UIComboBoxClass(this, sclient, InterfaceMesh.Peek(), "b03", 15, 11, 18, Unknown_5688E0((void **)HelpMenuItems), "Combo01"));
+				int count = Unknown_5688E0(HelpMenuItems);	// NAME 2 builder: the list's count
+				Combos[3] = Create_Get(new UIComboBoxClass(this, sclient, InterfaceMesh.Peek(), "b03", 15, 11, 18, Unknown_5688E0(HelpMenuItems), "Combo01"));
 				Combos[3]->Set_Parent(this);
 				Combos[3]->Unknown_54();
 				Combos[3]->Add_Items(HelpMenuItems);
@@ -2392,13 +2392,13 @@ void ChatPanelInterface::Set_Chat_Window(int window)
 	Unknown134 = window;
 	switch (window) {
 		case 1:
-			ChatInt = Create_Get(new ChatWindowSplitInterface(Client->As_Space_Client(), (ChatHistoryClass *)ChatHistory, (ChatGadgetClass *)ChatGadget, 0));
+			ChatInt = Create_Get(new ChatWindowSplitInterface(Client->As_Space_Client(), ChatHistory, ChatGadget, 0));
 			break;
 		case 2:
-			ChatInt = Create_Get(new ChatWindowSplitInterface(Client->As_Space_Client(), (ChatHistoryClass *)ChatHistory, (ChatGadgetClass *)ChatGadget, 1));
+			ChatInt = Create_Get(new ChatWindowSplitInterface(Client->As_Space_Client(), ChatHistory, ChatGadget, 1));
 			break;
 		case 3:
-			ChatInt = Create_Get(new ChatWindowSplitInterface(Client->As_Space_Client(), (ChatHistoryClass *)ChatHistory, (ChatGadgetClass *)ChatGadget, 2));
+			ChatInt = Create_Get(new ChatWindowSplitInterface(Client->As_Space_Client(), ChatHistory, ChatGadget, 2));
 			break;
 		default:
 			G_ASSERT(false);

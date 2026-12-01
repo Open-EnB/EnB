@@ -2817,7 +2817,7 @@ bool FindMemberPacketClass::Process_Packet(void *instance)
 	SpaceClientClass *sclient = (SpaceClientClass *)((ClientClass *)instance)->As_Space_Client();
 	ChatPanelInterface *panel = sclient->ChatPanel.Peek();
 	if (panel == NULL || panel->Get_UnknownF8() == NULL) return(true);
-	UIGroupOptClass *find = (UIGroupOptClass *)panel->Get_UnknownF8().Peek()->Unknown_90();
+	UIGroupOptClass *find = panel->Get_UnknownF8().Peek()->Unknown_90();	// NAME 2 builder: the group window found
 	if (!find) return(true);
 	if (find->GroupFindWindow && find->GroupFindWindow->Is_Active()) {
 		find->GroupFindWindow->Unknown_59A400(this);

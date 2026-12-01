@@ -14,6 +14,7 @@ class GadgetSlider;			// gd_slider.h's
 class UIBackGadget;			// gd_uiback.h's
 class MovableUIBackGadget;	// gd_uiback.h's
 class CheckBoxGadgetClass;	// unknown_7e7e00.h's check box
+class UIGroupOptClass;		// ui_groupopt.h's (slot +0x90's override returns it)
 class DestroyGadgetEvent;	class MovableUIBackGadgetMoved;	// gd_uiback.h's (0x56DEE0's event)
 
 // ui_chat_panel_base.cpp's class (0xA0 bytes; constructor 0x56D280 (the client to 0x540D30), destructor 0x56D300,
@@ -29,7 +30,7 @@ public:
 	virtual void Activate();							// +0x58 0x56D4F0 (InterfaceClass's: activates; Closed cleared first)	// NAME 5 thunk probable: override of the NAME 5 virtual
 	virtual void Unknown_88(const RefCountPtr<RenderObjClass> &robj, const char *bone_name);	// +0x88 0x56DD80 (the model out of the layer and onto robj's bone; FAIL_IF '!robj', the assert's bone_name)
 	virtual void Unknown_8C(const RefCountPtr<RenderObjClass> &robj);	// +0x8C 0x56DE60 (the model off robj and back into the layer; FAIL_IF 'robj.Peek() != InterfaceMesh->Get_Container()')
-	virtual int Unknown_90() { return(0); }				// +0x90 0x5623B0 (emitted with the chat panel's table)
+	virtual UIGroupOptClass *Unknown_90() { return(0); }	// +0x90 0x5623B0 (emitted with the chat panel's table)  // NAME 1 neutral: the group window's override returns itself (was int)
 	virtual void Unknown_94() {}						// +0x94 0x5623D0
 	virtual bool Load_Interface_Mesh(const char *name, const char *ini);	// +0x98 0x56DB20 (the model and its ini: ui_starbase.cpp's lights panel passes 'light02a', 'fa_light02a.ini')	// NAME 5 thunk confirmed [name 1, ini 1]; was Unknown_98
 	virtual void Unknown_9C() {}						// +0x9C 0x5623F0 (the movable back gadget moved the window: 0x56DEE0 calls it)

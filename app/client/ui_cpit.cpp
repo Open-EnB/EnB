@@ -1436,7 +1436,7 @@ void CockpitInterface::Update_Avatar_State(ClientObjectClass *avatar)
 		Unknown170->Set_Hidden(true);
 	}
 	if (camera && camera->Unknown_79B600()) {
-		((FontSys *)SpeedDisplay)->Change_Text("100", 0);
+		SpeedDisplay->Change_Text("100", 0);
 		Unknown130 = 100;
 	} else {
 		int shown = (int)speed;
@@ -1444,7 +1444,7 @@ void CockpitInterface::Update_Avatar_State(ClientObjectClass *avatar)
 			Unknown130 = shown;
 
 			sprintf(text, "%03d", shown);
-			((FontSys *)SpeedDisplay)->Change_Text(text, 0);
+			SpeedDisplay->Change_Text(text, 0);
 		}
 	}
 	if (Unknown144 == 1 || Unknown144 == 3) {
@@ -1452,7 +1452,7 @@ void CockpitInterface::Update_Avatar_State(ClientObjectClass *avatar)
 		if (!t) return;
 		if (t->Value * 0.99f < speed) {
 			if (ThrottleButton->Unknown80 == 0) ThrottleButton->Unknown_674120(1);
-			((FontSys *)SpeedDisplay)->Set_Has_Focus(1);
+			SpeedDisplay->Set_Has_Focus(1);
 			return;
 		}
 	} else if (Unknown144 == 2 || Unknown144 == 4) {
@@ -1460,11 +1460,11 @@ void CockpitInterface::Update_Avatar_State(ClientObjectClass *avatar)
 		if (!t) return;
 		if (t->Value * 0.99f > speed) {
 			if (ReverseButton->Unknown80 == 0) ReverseButton->Unknown_674120(1);
-			((FontSys *)SpeedDisplay)->Set_Has_Focus(1);
+			SpeedDisplay->Set_Has_Focus(1);
 			return;
 		}
 	}
-	((FontSys *)SpeedDisplay)->Set_Has_Focus(0);
+	SpeedDisplay->Set_Has_Focus(0);
 
 
 

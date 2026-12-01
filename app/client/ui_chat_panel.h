@@ -83,7 +83,7 @@ public:
 	std::string Unknown_568440();						// 0x568440: +0x204
 	void Unknown_5685C0();								// 0x5685C0: the +0xF8 window released
 	void Unknown_568690(); RefCountPtr<ChatPanelUIBase> Unknown_694AA0() { return(OptionsWindow); }	// 0x568690: the +0x104 window released; 0x694AA0 (inline, out of line in pdaint.cpp's object): +0x104
-	int Unknown_5688E0(void **list);				// 0x5688E0: the count of a NULL-terminated list  // NAME 1 [list]: neutral
+	int Unknown_5688E0(const char **list);				// 0x5688E0: the count of a NULL-terminated list  // NAME 1 neutral [list 1]: the callers pass the static string tables (was void **)
 	void Unknown_568910();								// 0x568910: the combo released
 	void Unknown_568950();								// 0x568950: the five combos rebuilt, the combo released
 	void Unknown_5689D0(int index);						// 0x5689D0  // NAME 1 [index]: neutral
@@ -110,7 +110,7 @@ public:
 	UIGuildClass *UnknownE0;									// +0xE0
 	UIRadioListClass *UnknownE4;									// +0xE4
 	UIRadioAdminClass *UnknownE8;									// +0xE8
-	void *UnknownEC;									// +0xEC
+	ChatPanelUIBase *UnknownEC;							// +0xEC  // NAME 1 neutral: the window last opened, UnknownF8.Peek() or OptionsWindow.Peek() (was void *)
 	RefCountPtr<InterfaceClass> UnknownF0;							// +0xF0
 	bool UnknownF4;										// +0xF4
 	RefCountPtr<ChatPanelUIBase> UnknownF8;		// +0xF8
@@ -129,8 +129,8 @@ public:
 	std::string AvatarName;								// +0x124	// NAME 3 agree qwen+sonnet; was Unknown124
 	int Unknown134;										// +0x134 (the chat window's kind, 'DefaultChatWindow')
 	RefCountPtr<ChatWindowInterface> ChatInt;				// +0x138  // NAME 2 builder: the assert's 'ChatInt.Peek()'
-	int ChatHistory;										// +0x13C	// NAME 3 agree qwen+sonnet; was Unknown13C
-	int ChatGadget;										// +0x140	// NAME 3 agree qwen+sonnet; was Unknown140
+	ChatHistoryClass *ChatHistory;							// +0x13C	// NAME 3 agree qwen+sonnet; was Unknown13C
+	ChatGadgetClass *ChatGadget;							// +0x140	// NAME 3 agree qwen+sonnet; was Unknown140
 	int DefaultChannel;										// +0x144 (the default channel)	// NAME 3 agree qwen+sonnet; was Unknown144
 	int Unknown148;										// +0x148
 	int Unknown14C;										// +0x14C (constructor: 6)
