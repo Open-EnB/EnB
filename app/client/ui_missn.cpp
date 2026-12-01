@@ -307,7 +307,7 @@ struct MissionStartTimeGreater	// NAME 2: describes what it does
 // 0x5C4FC0
 void MissionInterface::Unknown_5C4FC0(std::vector<DeltaMission *> &missions)
 {
-	missions.clear(); missions.size(); missions.size();	// (two dead reads: they spend the inline budget so copy / _Destroy stay out of line, as the client's)
+	missions.clear();
 
 	SpaceClientClass *sclient = Client->As_Space_Client();
 	FAIL_IF(!sclient) return;

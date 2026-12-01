@@ -176,7 +176,7 @@ bool UIOptionSliderClass::Process_Input(int key)
 	return(false);
 }
 
-#pragma auto_inline(off)
+
 // 0x5CF580
 void UIOptionSliderClass::Unknown_5CF580()
 {
@@ -250,20 +250,24 @@ void UIOptionSliderClass::Apply_Sound_Options(bool restore)
 			if (Unknown_B836F8[Page][i]) {
 				FloatOptionStruct *option = options->Find_Float(Unknown_B836F8[Page][i]);	// NAME 3 agree qwen+sonnet: neutral (D10)
 				if (option) {
-					option->Value = restore ? SavedValues[i] : Sliders[i]->Value;
+					if (restore) {
+						option->Set_Value(SavedValues[i]);
+					} else {
+						option->Set_Value(Sliders[i]->Get_Value());
+					}
 				}
 			}
 		}
 	}
 }
 
-#pragma auto_inline(on)
 
 /*
 **	Notes.
 **	Object 0x5CEDD0-0x5CF95F: the adjustor thunks 0x5CF940 / 0x5CF950 of the second and third tables close it. The
-**	ui_option_check.cpp pattern (ChatPanelUIBase, the option tables per page); the four helpers sit under
-**	auto_inline(off): the client calls each out of line. Unknown_5CF6C0 reads the float option's
+**	ui_option_check.cpp pattern (ChatPanelUIBase, the option tables per page); the client calls the four helpers
+**	out of line: Apply_Sound_Options writes through the option's Set_Value and the slider's Get_Value
+**	(the accessors' cost keeps it out of Unknown_60 and Process_Input; the plain field copy is inlined there). Unknown_5CF6C0 reads the float option's
 **	value into Values even when Find_Float found none (as the client does). Page 1 (sound) previews the sliders every frame
 **	(Unknown_60) and puts the kept values back on exit or cancel; MainView's 0x514480 / 0x5146D0 apply the options.
 */
