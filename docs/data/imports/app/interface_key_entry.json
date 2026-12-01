@@ -1,0 +1,21 @@
+{
+ "ambiguous": [],
+ "copy": "reconstructed",
+ "description": "interface_key_entry.cpp, client 0x721C70-0x721D3F: InterfaceKeyEntryStruct's constructor, Activate and Deactivate (the control keys' list entry), their object closed by <string>'s ctype initialiser 0x721D20 before control_key_list.cpp's 0x721D50. Name PROVISIONAL (D137): no string; sorts between control_keys_manager.cpp and mousetbl.cpp",
+ "expected": {},
+ "in_tree": [
+  "0x42B320",
+  "0x721C70",
+  "0x721CC0",
+  "0x721CF0",
+  "0x721D20"
+ ],
+ "merged": [],
+ "name": "client/interface_key_entry.cpp",
+ "shared": [
+  "0x42B320"
+ ],
+ "short_known": [
+  "0x42B320"
+ ]
+}

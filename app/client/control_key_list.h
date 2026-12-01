@@ -1,7 +1,7 @@
 // Earth & Beyond client (reconstruction)
 /*
 **	This file is a reconstruction from the retail client.exe (SHA-256 249f8524...51c4).
-**	File PROVISIONAL (D137), as control_key_list.cpp (client 0x721C70-0x721FC0, no string).
+**	File PROVISIONAL (D137), as control_key_list.cpp (client 0x721D50-0x722750, no string).
 **
 **	The key list of a screen (InterfaceClass +0x4C): the key events a screen answers and the
 **	handler id of each. ControlKeysManager::Add_Keys_To_List / Remove_Keys_From_List fill it from the user's key

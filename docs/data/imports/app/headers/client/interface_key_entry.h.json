@@ -1,0 +1,4 @@
+{
+ "copy": "reconstructed",
+ "description": "interface_key_entry.h: InterfaceKeyEntryStruct (0x14 bytes, the key event and its handler id) for interface_key_entry.cpp and control_key_list.cpp. Name PROVISIONAL (D137), as interface_key_entry.cpp"
+}
