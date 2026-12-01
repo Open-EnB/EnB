@@ -10,7 +10,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 5 | the client names it (a string, RTTI, an assert, `__FILE__`, the thunk order) | 1370 | 663 |
 | 4 | unused | 0 | 0 |
 | 3 | two models agree, and the name follows the conventions | 6353 | 0 |
-| 2 | one namer's description of what it is or does | 5561 | 3260 |
+| 2 | one namer's description of what it is or does | 5570 | 3260 |
 | 1 | does not describe: a placeholder, a filler name (untagged declarations score 1 too: declcensus.py) | 18960 | 5379 |
 
 ## For review (score 3 and below)
@@ -1684,117 +1684,117 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown_3C` | `app/client/co.h:172` | untagged neutral name |
 | 1 | `Unknown_40` | `app/client/co.h:173` | untagged neutral name |
 | 1 | `Unknown_44` | `app/client/co.h:174` | neutral: 0 here; the type-24 object 0x70E330 returns itself |
-| 1 | `Unknown_6FFFF0` | `app/client/co.h:178` | untagged neutral name |
-| 1 | `Unknown_6FF1D0` | `app/client/co.h:179` | untagged neutral name |
-| 1 | `Unknown_6FFE90` | `app/client/co.h:181` | untagged neutral name |
-| 1 | `Unknown_6FFF00` | `app/client/co.h:182` | untagged neutral name |
-| 1 | `Unknown_6FFF50` | `app/client/co.h:183` | untagged neutral name |
-| 1 | `Unknown_700400` | `app/client/co.h:184` | untagged neutral name |
-| 1 | `text` | `app/client/co.h:185` | passed on to 0x6FF7A0 |
-| 1 | `Unknown_6FFC80` | `app/client/co.h:185` | untagged neutral name |
-| 1 | `text` | `app/client/co.h:186` | neutral: parameter of Get_Display_Name |
-| 1 | `Unknown_6F5DC0` | `app/client/co.h:188` | untagged neutral name |
-| 1 | `packet` | `app/client/co.h:191` | the handler's packet |
-| 1 | `Unknown_6FEF70` | `app/client/co.h:191` | untagged neutral name |
-| 1 | `Unknown_6F3810` | `app/client/co.h:192` | untagged neutral name |
-| 1 | `Unknown_6F3ED0` | `app/client/co.h:193` | untagged neutral name |
-| 1 | `pos` | `app/client/co.h:194` | a Vector3 |
-| 1 | `Unknown_6F4E70` | `app/client/co.h:194` | untagged neutral name |
+| 1 | `Unknown_6FFFF0` | `app/client/co.h:179` | untagged neutral name |
+| 1 | `Unknown_6FF1D0` | `app/client/co.h:180` | untagged neutral name |
+| 1 | `Unknown_6FFE90` | `app/client/co.h:182` | untagged neutral name |
+| 1 | `Unknown_6FFF00` | `app/client/co.h:183` | untagged neutral name |
+| 1 | `Unknown_6FFF50` | `app/client/co.h:184` | untagged neutral name |
+| 1 | `Unknown_700400` | `app/client/co.h:185` | untagged neutral name |
+| 1 | `text` | `app/client/co.h:186` | passed on to 0x6FF7A0 |
+| 1 | `Unknown_6FFC80` | `app/client/co.h:186` | untagged neutral name |
+| 1 | `text` | `app/client/co.h:187` | neutral: parameter of Get_Display_Name |
+| 1 | `Unknown_6F5DC0` | `app/client/co.h:189` | untagged neutral name |
+| 1 | `packet` | `app/client/co.h:192` | the handler's packet |
+| 1 | `Unknown_6FEF70` | `app/client/co.h:192` | untagged neutral name |
+| 1 | `Unknown_6F3810` | `app/client/co.h:193` | untagged neutral name |
+| 1 | `Unknown_6F3ED0` | `app/client/co.h:194` | untagged neutral name |
 | 1 | `pos` | `app/client/co.h:195` | a Vector3 |
-| 1 | `Unknown_6F4F30` | `app/client/co.h:195` | untagged neutral name |
-| 1 | `Unknown_6F4290` | `app/client/co.h:196` | untagged neutral name |
-| 1 | `tm` | `app/client/co.h:197` | a Matrix3D |
-| 1 | `Unknown_6F3FA0` | `app/client/co.h:197` | untagged neutral name |
-| 1 | `Unknown_6FBEF0` | `app/client/co.h:198` | untagged neutral name |
-| 1 | `Unknown_6F3BF0` | `app/client/co.h:199` | untagged neutral name |
-| 1 | `Unknown_6F45E0` | `app/client/co.h:200` | untagged neutral name |
-| 1 | `Unknown_6F4590` | `app/client/co.h:201` | untagged neutral name |
-| 1 | `Unknown_6F58B0` | `app/client/co.h:202` | untagged neutral name |
-| 1 | `Unknown_6F5F60` | `app/client/co.h:205` | untagged neutral name |
-| 1 | `Unknown_7008B0` | `app/client/co.h:206` | untagged neutral name |
-| 1 | `Unknown_6F5850` | `app/client/co.h:207` | untagged neutral name |
-| 1 | `Unknown_6F5880` | `app/client/co.h:208` | untagged neutral name |
-| 1 | `Unknown_6F5A40` | `app/client/co.h:211` | untagged neutral name |
-| 1 | `Unknown_6F5A60` | `app/client/co.h:212` | untagged neutral name |
-| 1 | `Unknown_6F5AB0` | `app/client/co.h:214` | untagged neutral name |
-| 1 | `Unknown_6F5AD0` | `app/client/co.h:215` | untagged neutral name |
-| 1 | `Unknown_6F5AF0` | `app/client/co.h:216` | untagged neutral name |
-| 1 | `Unknown_6F5B10` | `app/client/co.h:217` | untagged neutral name |
-| 1 | `Unknown_6F5B30` | `app/client/co.h:218` | untagged neutral name |
-| 1 | `Unknown_6F5B50` | `app/client/co.h:219` | untagged neutral name |
-| 1 | `Unknown_6F5B90` | `app/client/co.h:221` | untagged neutral name |
-| 1 | `Unknown_6F5BB0` | `app/client/co.h:222` | untagged neutral name |
-| 1 | `Unknown_6F5BD0` | `app/client/co.h:223` | untagged neutral name |
-| 1 | `Unknown_6F5C20` | `app/client/co.h:225` | untagged neutral name |
-| 1 | `Unknown_6F5C50` | `app/client/co.h:226` | untagged neutral name |
-| 1 | `Unknown_6F5C80` | `app/client/co.h:227` | untagged neutral name |
-| 1 | `Unknown_6F5CA0` | `app/client/co.h:228` | untagged neutral name |
-| 1 | `Unknown_6F5CD0` | `app/client/co.h:229` | untagged neutral name |
-| 1 | `Unknown_6F5D00` | `app/client/co.h:230` | untagged neutral name |
-| 1 | `Unknown_6F5D30` | `app/client/co.h:231` | untagged neutral name |
-| 1 | `Unknown_6F5D50` | `app/client/co.h:232` | untagged neutral name |
-| 1 | `Unknown_6F5D70` | `app/client/co.h:233` | untagged neutral name |
-| 1 | `Unknown_6F5D90` | `app/client/co.h:234` | untagged neutral name |
-| 1 | `Unknown_6F5DE0` | `app/client/co.h:235` | untagged neutral name |
-| 1 | `Unknown_6F5E00` | `app/client/co.h:236` | untagged neutral name |
-| 1 | `Unknown_6F5E20` | `app/client/co.h:237` | untagged neutral name |
-| 1 | `value` | `app/client/co.h:238` | neutral |
-| 1 | `Unknown_6FC950` | `app/client/co.h:238` | untagged neutral name |
-| 1 | `Unknown_6FC970` | `app/client/co.h:239` | untagged neutral name |
-| 1 | `Unknown_6FED30` | `app/client/co.h:240` | untagged neutral name |
-| 1 | `Unknown_6FFFA0` | `app/client/co.h:241` | untagged neutral name |
-| 1 | `Unknown_700670` | `app/client/co.h:242` | untagged neutral name |
-| 1 | `Unknown_6F4550` | `app/client/co.h:243` | return type from xor eax, eax |
-| 1 | `Unknown_6F4570` | `app/client/co.h:244` | return type from or eax, -1 |
-| 1 | `Unknown_700800` | `app/client/co.h:245` | return type from xor eax, eax |
-| 1 | `position` | `app/client/co.h:246` | a Vector3 |
-| 1 | `Unknown_700820` | `app/client/co.h:246` | untagged neutral name |
-| 1 | `Unknown_700860` | `app/client/co.h:247` | untagged neutral name |
-| 1 | `Unknown_6FC9A0` | `app/client/co.h:249` | untagged neutral name |
-| 1 | `Unknown_6FCB20` | `app/client/co.h:250` | untagged neutral name |
-| 1 | `Unknown_6FD2C0` | `app/client/co.h:251` | untagged neutral name |
-| 1 | `Unknown_6FD310` | `app/client/co.h:252` | untagged neutral name |
-| 1 | `Unknown_6FDBD0` | `app/client/co.h:253` | untagged neutral name |
-| 1 | `model` | `app/client/co.h:254` | what 0x6FDBD0 passes |
-| 1 | `Unknown_6FD7A0` | `app/client/co.h:254` | untagged neutral name |
-| 1 | `Unknown_6FE1E0` | `app/client/co.h:255` | untagged neutral name |
-| 1 | `Unknown8CClass` | `app/client/co.h:256` | untagged neutral name |
-| 1 | `Unknown_6F5090` | `app/client/co.h:256` | untagged neutral name |
-| 1 | `Unknown_Damage_Reset` | `app/client/co.h:257` | untagged neutral name |
-| 1 | `Unknown_6FEAC0` | `app/client/co.h:258` | untagged neutral name |
-| 1 | `Unknown_7009A0` | `app/client/co.h:259` | untagged neutral name |
-| 1 | `Unknown_6FEEE0` | `app/client/co.h:261` | untagged neutral name |
-| 1 | `Unknown_6FCB70` | `app/client/co.h:263` | untagged neutral name |
-| 1 | `Unknown_Create_Aux_Root` | `app/client/co.h:264` | neutral (D10) |
-| 1 | `unknown` | `app/client/co.h:264` | neutral (D10) |
-| 1 | `Unknown_6F5140` | `app/client/co.h:265` | untagged neutral name |
-| 1 | `lego` | `app/client/co.h:266` | what eff_o.cpp's 0x6E8F80 passes |
-| 1 | `Unknown_6FED80` | `app/client/co.h:266` | untagged neutral name |
-| 1 | `Unknown80` | `app/client/co.h:270` | untagged neutral name |
-| 1 | `Unknown8C` | `app/client/co.h:272` | untagged neutral name |
-| 1 | `Unknown95` | `app/client/co.h:275` | untagged neutral name |
-| 1 | `UnknownB1` | `app/client/co.h:283` | untagged neutral name |
-| 1 | `UnknownB4` | `app/client/co.h:284` | untagged neutral name |
-| 1 | `UnknownB8` | `app/client/co.h:285` | untagged neutral name |
-| 1 | `UnknownFC` | `app/client/co.h:290` | untagged neutral name |
-| 1 | `Unknown100` | `app/client/co.h:291` | untagged neutral name |
-| 1 | `Unknown104` | `app/client/co.h:292` | untagged neutral name |
-| 1 | `Unknown118` | `app/client/co.h:293` | untagged neutral name |
-| 1 | `Unknown11C` | `app/client/co.h:294` | untagged neutral name |
-| 1 | `Unknown120` | `app/client/co.h:295` | untagged neutral name |
-| 1 | `Unknown124` | `app/client/co.h:296` | untagged neutral name |
-| 1 | `Unknown128` | `app/client/co.h:297` | untagged neutral name |
-| 1 | `Unknown129` | `app/client/co.h:298` | untagged neutral name |
-| 1 | `Unknown134` | `app/client/co.h:300` | untagged neutral name |
-| 1 | `Unknown144` | `app/client/co.h:301` | untagged neutral name |
-| 1 | `Unknown148` | `app/client/co.h:302` | untagged neutral name |
-| 1 | `Unknown14C` | `app/client/co.h:303` | untagged neutral name |
-| 1 | `Unknown150` | `app/client/co.h:304` | untagged neutral name |
-| 1 | `Unknown154` | `app/client/co.h:305` | untagged neutral name |
-| 1 | `Unknown158` | `app/client/co.h:306` | untagged neutral name |
-| 1 | `Unknown170` | `app/client/co.h:307` | untagged neutral name |
-| 1 | `Unknown184` | `app/client/co.h:310` | untagged neutral name |
-| 1 | `Unknown185` | `app/client/co.h:311` | untagged neutral name |
+| 1 | `Unknown_6F4E70` | `app/client/co.h:195` | untagged neutral name |
+| 1 | `pos` | `app/client/co.h:196` | a Vector3 |
+| 1 | `Unknown_6F4F30` | `app/client/co.h:196` | untagged neutral name |
+| 1 | `Unknown_6F4290` | `app/client/co.h:197` | untagged neutral name |
+| 1 | `tm` | `app/client/co.h:198` | a Matrix3D |
+| 1 | `Unknown_6F3FA0` | `app/client/co.h:198` | untagged neutral name |
+| 1 | `Unknown_6FBEF0` | `app/client/co.h:199` | untagged neutral name |
+| 1 | `Unknown_6F3BF0` | `app/client/co.h:200` | untagged neutral name |
+| 1 | `Unknown_6F45E0` | `app/client/co.h:201` | untagged neutral name |
+| 1 | `Unknown_6F4590` | `app/client/co.h:202` | untagged neutral name |
+| 1 | `Unknown_6F58B0` | `app/client/co.h:203` | untagged neutral name |
+| 1 | `Unknown_6F5F60` | `app/client/co.h:206` | untagged neutral name |
+| 1 | `Unknown_7008B0` | `app/client/co.h:207` | untagged neutral name |
+| 1 | `Unknown_6F5850` | `app/client/co.h:208` | untagged neutral name |
+| 1 | `Unknown_6F5880` | `app/client/co.h:209` | untagged neutral name |
+| 1 | `Unknown_6F5A40` | `app/client/co.h:212` | untagged neutral name |
+| 1 | `Unknown_6F5A60` | `app/client/co.h:213` | untagged neutral name |
+| 1 | `Unknown_6F5AB0` | `app/client/co.h:215` | untagged neutral name |
+| 1 | `Unknown_6F5AD0` | `app/client/co.h:216` | untagged neutral name |
+| 1 | `Unknown_6F5AF0` | `app/client/co.h:217` | untagged neutral name |
+| 1 | `Unknown_6F5B10` | `app/client/co.h:218` | untagged neutral name |
+| 1 | `Unknown_6F5B30` | `app/client/co.h:219` | untagged neutral name |
+| 1 | `Unknown_6F5B50` | `app/client/co.h:220` | untagged neutral name |
+| 1 | `Unknown_6F5B90` | `app/client/co.h:222` | untagged neutral name |
+| 1 | `Unknown_6F5BB0` | `app/client/co.h:223` | untagged neutral name |
+| 1 | `Unknown_6F5BD0` | `app/client/co.h:224` | untagged neutral name |
+| 1 | `Unknown_6F5C20` | `app/client/co.h:226` | untagged neutral name |
+| 1 | `Unknown_6F5C50` | `app/client/co.h:227` | untagged neutral name |
+| 1 | `Unknown_6F5C80` | `app/client/co.h:228` | untagged neutral name |
+| 1 | `Unknown_6F5CA0` | `app/client/co.h:229` | untagged neutral name |
+| 1 | `Unknown_6F5CD0` | `app/client/co.h:230` | untagged neutral name |
+| 1 | `Unknown_6F5D00` | `app/client/co.h:231` | untagged neutral name |
+| 1 | `Unknown_6F5D30` | `app/client/co.h:232` | untagged neutral name |
+| 1 | `Unknown_6F5D50` | `app/client/co.h:233` | untagged neutral name |
+| 1 | `Unknown_6F5D70` | `app/client/co.h:234` | untagged neutral name |
+| 1 | `Unknown_6F5D90` | `app/client/co.h:235` | untagged neutral name |
+| 1 | `Unknown_6F5DE0` | `app/client/co.h:236` | untagged neutral name |
+| 1 | `Unknown_6F5E00` | `app/client/co.h:237` | untagged neutral name |
+| 1 | `Unknown_6F5E20` | `app/client/co.h:238` | untagged neutral name |
+| 1 | `value` | `app/client/co.h:239` | neutral |
+| 1 | `Unknown_6FC950` | `app/client/co.h:239` | untagged neutral name |
+| 1 | `Unknown_6FC970` | `app/client/co.h:240` | untagged neutral name |
+| 1 | `Unknown_6FED30` | `app/client/co.h:241` | untagged neutral name |
+| 1 | `Unknown_6FFFA0` | `app/client/co.h:242` | untagged neutral name |
+| 1 | `Unknown_700670` | `app/client/co.h:243` | untagged neutral name |
+| 1 | `Unknown_6F4550` | `app/client/co.h:244` | return type from xor eax, eax |
+| 1 | `Unknown_6F4570` | `app/client/co.h:245` | return type from or eax, -1 |
+| 1 | `Unknown_700800` | `app/client/co.h:246` | return type from xor eax, eax |
+| 1 | `position` | `app/client/co.h:247` | a Vector3 |
+| 1 | `Unknown_700820` | `app/client/co.h:247` | untagged neutral name |
+| 1 | `Unknown_700860` | `app/client/co.h:248` | untagged neutral name |
+| 1 | `Unknown_6FC9A0` | `app/client/co.h:250` | untagged neutral name |
+| 1 | `Unknown_6FCB20` | `app/client/co.h:251` | untagged neutral name |
+| 1 | `Unknown_6FD2C0` | `app/client/co.h:252` | untagged neutral name |
+| 1 | `Unknown_6FD310` | `app/client/co.h:253` | untagged neutral name |
+| 1 | `Unknown_6FDBD0` | `app/client/co.h:254` | untagged neutral name |
+| 1 | `model` | `app/client/co.h:255` | what 0x6FDBD0 passes |
+| 1 | `Unknown_6FD7A0` | `app/client/co.h:255` | untagged neutral name |
+| 1 | `Unknown_6FE1E0` | `app/client/co.h:256` | untagged neutral name |
+| 1 | `Unknown8CClass` | `app/client/co.h:257` | untagged neutral name |
+| 1 | `Unknown_6F5090` | `app/client/co.h:257` | untagged neutral name |
+| 1 | `Unknown_Damage_Reset` | `app/client/co.h:258` | untagged neutral name |
+| 1 | `Unknown_6FEAC0` | `app/client/co.h:259` | untagged neutral name |
+| 1 | `Unknown_7009A0` | `app/client/co.h:260` | untagged neutral name |
+| 1 | `Unknown_6FEEE0` | `app/client/co.h:262` | untagged neutral name |
+| 1 | `Unknown_6FCB70` | `app/client/co.h:264` | untagged neutral name |
+| 1 | `Unknown_Create_Aux_Root` | `app/client/co.h:265` | neutral (D10) |
+| 1 | `unknown` | `app/client/co.h:265` | neutral (D10) |
+| 1 | `Unknown_6F5140` | `app/client/co.h:266` | untagged neutral name |
+| 1 | `lego` | `app/client/co.h:267` | what eff_o.cpp's 0x6E8F80 passes |
+| 1 | `Unknown_6FED80` | `app/client/co.h:267` | untagged neutral name |
+| 1 | `Unknown80` | `app/client/co.h:271` | untagged neutral name |
+| 1 | `Unknown8C` | `app/client/co.h:273` | untagged neutral name |
+| 1 | `Unknown95` | `app/client/co.h:276` | untagged neutral name |
+| 1 | `UnknownB1` | `app/client/co.h:284` | untagged neutral name |
+| 1 | `UnknownB4` | `app/client/co.h:285` | untagged neutral name |
+| 1 | `UnknownB8` | `app/client/co.h:286` | untagged neutral name |
+| 1 | `UnknownFC` | `app/client/co.h:291` | untagged neutral name |
+| 1 | `Unknown100` | `app/client/co.h:292` | untagged neutral name |
+| 1 | `Unknown104` | `app/client/co.h:293` | untagged neutral name |
+| 1 | `Unknown118` | `app/client/co.h:294` | untagged neutral name |
+| 1 | `Unknown11C` | `app/client/co.h:295` | untagged neutral name |
+| 1 | `Unknown120` | `app/client/co.h:296` | untagged neutral name |
+| 1 | `Unknown124` | `app/client/co.h:297` | untagged neutral name |
+| 1 | `Unknown128` | `app/client/co.h:298` | untagged neutral name |
+| 1 | `Unknown129` | `app/client/co.h:299` | untagged neutral name |
+| 1 | `Unknown134` | `app/client/co.h:301` | untagged neutral name |
+| 1 | `Unknown144` | `app/client/co.h:302` | untagged neutral name |
+| 1 | `Unknown148` | `app/client/co.h:303` | untagged neutral name |
+| 1 | `Unknown14C` | `app/client/co.h:304` | untagged neutral name |
+| 1 | `Unknown150` | `app/client/co.h:305` | untagged neutral name |
+| 1 | `Unknown154` | `app/client/co.h:306` | untagged neutral name |
+| 1 | `Unknown158` | `app/client/co.h:307` | untagged neutral name |
+| 1 | `Unknown170` | `app/client/co.h:308` | untagged neutral name |
+| 1 | `Unknown184` | `app/client/co.h:311` | untagged neutral name |
+| 1 | `Unknown185` | `app/client/co.h:312` | untagged neutral name |
 | 1 | `Unknown_18` | `app/client/co_data.cpp:60` | untagged neutral name |
 | 1 | `Unknown_18` | `app/client/co_data.h:42` | the client's slot |
 | 1 | `Unknown_70CC40` | `app/client/co_player_relationship.cpp:12` | cpacket.cpp's RELATIONSHIP 137 handler |
@@ -19375,6 +19375,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `co.cpp` | `app/client/co.cpp:836` | the class id the handlers test |
 | 2 | `Unknown_Get_Item` | `app/client/co.cpp:1730` | what it does; the client's name is unknown (D198) |
 | 2 | `co.cpp` | `app/client/co.cpp:1732` | builder: the FAIL_IF's name |
+| 2 | `sclient` | `app/client/co.cpp:1751` | builder: the client as its SpaceClientClass |
 | 2 | `co.h` | `app/client/co.h:23` | d24: header name assumed from the client's co.cpp |
 | 2 | `owner` | `app/client/co.h:115` | builder: parameter of UnknownB02C90Class |
 | 2 | `base_asset` | `app/client/co.h:117` | what CREATE passes |
@@ -19390,36 +19391,37 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `type` | `app/client/co.h:162` | what CREATE passes |
 | 2 | `id` | `app/client/co.h:162` | what CREATE passes |
 | 2 | `thrust` | `app/client/co.h:167` | what true adds |
-| 2 | `Get_Name` | `app/client/co.h:177` | Find_Object compares it with a name |
-| 2 | `text` | `app/client/co.h:178` | what it receives |
-| 2 | `text` | `app/client/co.h:180` | what it receives |
-| 2 | `Set_Decal_Name` | `app/client/co.h:189` | what it does |
-| 2 | `Get_Decal_Name` | `app/client/co.h:190` | Set_Decal_Name's pair |
-| 2 | `model` | `app/client/co.h:192` | what it is |
-| 2 | `hidden` | `app/client/co.h:199` | Set_Hidden's argument |
-| 2 | `Is_Component` | `app/client/co.h:213` | builder: cpacket.cpp's G_ASSERT text 'obj->Is_Component()' (0xB956F4) |
-| 2 | `color` | `app/client/co.h:242` | what it receives |
-| 2 | `visible` | `app/client/co.h:250` | what it toggles |
-| 2 | `on` | `app/client/co.h:259` | what it tests |
-| 2 | `force` | `app/client/co.h:259` | what it tests |
-| 2 | `model` | `app/client/co.h:262` | what CREATE passes |
-| 2 | `base_asset` | `app/client/co.h:262` | what CREATE passes |
-| 2 | `scale` | `app/client/co.h:262` | what CREATE passes |
-| 2 | `base_asset` | `app/client/co.h:265` | what CREATE passes |
-| 2 | `client` | `app/client/co.h:265` | what CREATE passes |
-| 2 | `scale` | `app/client/co.h:265` | what CREATE passes |
-| 2 | `hsv` | `app/client/co.h:265` | what CREATE passes |
-| 2 | `Node` | `app/client/co.h:268` | what it is |
-| 2 | `Client` | `app/client/co.h:269` | what it holds |
-| 2 | `AuxData` | `app/client/co.h:271` | builder: the FAIL_IF's name |
-| 2 | `GameID` | `app/client/co.h:273` | builder: Get_Game_ID's |
-| 2 | `Type` | `app/client/co.h:274` | what it holds |
-| 2 | `Radius` | `app/client/co.h:277` | what it holds |
-| 2 | `RadiusAdjust` | `app/client/co.h:278` | builder: the INI key |
-| 2 | `Colorization` | `app/client/co.h:286` | what it holds |
-| 2 | `DecalName` | `app/client/co.h:287` | what NAME_DECAL stores in it |
-| 2 | `Sphere` | `app/client/co.h:288` | what it holds |
-| 2 | `Relationship` | `app/client/co.h:299` | what it holds |
+| 2 | `Get_Client` | `app/client/co.h:177` | builder: what it returns, as PDAInterface's and the views' Get_Client() |
+| 2 | `Get_Name` | `app/client/co.h:178` | Find_Object compares it with a name |
+| 2 | `text` | `app/client/co.h:179` | what it receives |
+| 2 | `text` | `app/client/co.h:181` | what it receives |
+| 2 | `Set_Decal_Name` | `app/client/co.h:190` | what it does |
+| 2 | `Get_Decal_Name` | `app/client/co.h:191` | Set_Decal_Name's pair |
+| 2 | `model` | `app/client/co.h:193` | what it is |
+| 2 | `hidden` | `app/client/co.h:200` | Set_Hidden's argument |
+| 2 | `Is_Component` | `app/client/co.h:214` | builder: cpacket.cpp's G_ASSERT text 'obj->Is_Component()' (0xB956F4) |
+| 2 | `color` | `app/client/co.h:243` | what it receives |
+| 2 | `visible` | `app/client/co.h:251` | what it toggles |
+| 2 | `on` | `app/client/co.h:260` | what it tests |
+| 2 | `force` | `app/client/co.h:260` | what it tests |
+| 2 | `model` | `app/client/co.h:263` | what CREATE passes |
+| 2 | `base_asset` | `app/client/co.h:263` | what CREATE passes |
+| 2 | `scale` | `app/client/co.h:263` | what CREATE passes |
+| 2 | `base_asset` | `app/client/co.h:266` | what CREATE passes |
+| 2 | `client` | `app/client/co.h:266` | what CREATE passes |
+| 2 | `scale` | `app/client/co.h:266` | what CREATE passes |
+| 2 | `hsv` | `app/client/co.h:266` | what CREATE passes |
+| 2 | `Node` | `app/client/co.h:269` | what it is |
+| 2 | `Client` | `app/client/co.h:270` | what it holds |
+| 2 | `AuxData` | `app/client/co.h:272` | builder: the FAIL_IF's name |
+| 2 | `GameID` | `app/client/co.h:274` | builder: Get_Game_ID's |
+| 2 | `Type` | `app/client/co.h:275` | what it holds |
+| 2 | `Radius` | `app/client/co.h:278` | what it holds |
+| 2 | `RadiusAdjust` | `app/client/co.h:279` | builder: the INI key |
+| 2 | `Colorization` | `app/client/co.h:287` | what it holds |
+| 2 | `DecalName` | `app/client/co.h:288` | what NAME_DECAL stores in it |
+| 2 | `Sphere` | `app/client/co.h:289` | what it holds |
+| 2 | `Relationship` | `app/client/co.h:300` | what it holds |
 | 2 | `co_data.h` | `app/client/co_data.h:19` | d24: header name assumed from the client's co_data.cpp |
 | 2 | `Remove_All` | `app/client/co_data.h:44` | what it does |
 | 2 | `Get` | `app/client/co_data.h:59` | what it does |
@@ -20767,6 +20769,9 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `Sample2DNames` | `app/client/sclient.cpp:5116` | what it holds |
 | 2 | `Sample3DNames` | `app/client/sclient.cpp:5117` | what it holds |
 | 2 | `confirmedlist` | `app/client/sclient.cpp:5183` | builder: the G_ASSERT's |
+| 2 | `packet` | `app/client/sclient.cpp:5613` | builder: the packet it sends |
+| 2 | `packet` | `app/client/sclient.cpp:5617` | builder: the packet it sends |
+| 2 | `packet` | `app/client/sclient.cpp:5621` | builder: the packet it sends |
 | 2 | `sclient.h` | `app/client/sclient.h:21` | d24: header name assumed from the class |
 | 2 | `ID` | `app/client/sclient.h:75` | what Unknown_50 gets |
 | 2 | `EndTime` | `app/client/sclient.h:76` | what 0x807520 compares |
@@ -23247,7 +23252,8 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `Action` | `app/packets/pkstarbasetow.h:36` | gen: the client's Print text 'Action=' (callers pass 0..11) |
 | 2 | `StarbaseID` | `app/packets/pkstarbasetow.h:51` | gen: the client's Print text 'StarbaseID=' |
 | 2 | `Action` | `app/packets/pkstarbasetow.h:52` | gen: the client's Print text 'Action=' |
-| 2 | `StartAckPacketClass` | `app/packets/pkstart.h:36` | Net-7's opcode name START_ACK (the Net-7 opcode table; no structure check) |
+| 2 | `Get_Player_ID` | `app/packets/pkstart.h:31` | builder: what it returns, after the member |
+| 2 | `StartAckPacketClass` | `app/packets/pkstart.h:37` | Net-7's opcode name START_ACK (the Net-7 opcode table; no structure check) |
 | 2 | `TalkTreeResponseStruct` | `app/packets/pktalktreeaction.h:24` | Print's 'NumResponses' counts them |
 | 2 | `Text` | `app/packets/pktalktreeaction.h:29` | what it holds |
 | 2 | `Swap_Responses` | `app/packets/pktalktreeaction.h:46` | what it does |
@@ -24272,6 +24278,9 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `Save` | `app/shared/spline.h:182` | what they do (unknown_480b10.cpp 0x480B10 news one) |
 | 2 | `Evaluate` | `app/shared/spline.h:182` | what they do (unknown_480b10.cpp 0x480B10 news one) |
 | 2 | `Get_Value` | `app/shared/spline.h:182` | what they do (unknown_480b10.cpp 0x480B10 news one) |
+| 2 | `size` | `app/shared/split_string.cpp:42` | builder: the buffer's size, the text and its terminator |
+| 2 | `skip` | `app/shared/split_string.cpp:54` | builder: the characters of the line break to skip |
+| 2 | `line` | `app/shared/split_string.cpp:99` | builder: the line it adds |
 | 2 | `split_string.h` | `app/shared/split_string.h:18` | d24: header name assumed from the client's split_string.cpp |
 | 2 | `Count` | `app/shared/split_string.h:31` | what it returns |
 | 2 | `Get` | `app/shared/split_string.h:32` | what it returns |
@@ -24971,13 +24980,13 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 3 | `Is_Field_Changed` | `app/client/co.cpp:2325` | agree qwen+sonnet; was Unknown_Changed: neutral (D10) |
 | 3 | `Get_World_Transform` | `app/client/co.h:123` | agree qwen+sonnet; was Unknown_725AD0 |
 | 3 | `Get_Bone` | `app/client/co.h:124` | agree qwen+sonnet; was Unknown_725A90: what type 28 passes |
-| 3 | `Get_Display_Name` | `app/client/co.h:186` | agree qwen+sonnet; was Unknown_6FF7A0: neutral |
-| 3 | `Is_Stargate` | `app/client/co.h:220` | agree qwen+sonnet; was Unknown_6F5B70 |
-| 3 | `Get_Bounding_Sphere` | `app/client/co.h:260` | agree qwen+sonnet; was Unknown_6FEC40 |
-| 3 | `IsHidden` | `app/client/co.h:282` | agree qwen+sonnet; was UnknownB0 |
-| 3 | `WarpState` | `app/client/co.h:289` | agree qwen+sonnet; was UnknownF8 |
-| 3 | `MaskTimer` | `app/client/co.h:308` | agree qwen+sonnet; was Unknown174 |
-| 3 | `MaskedColor` | `app/client/co.h:309` | agree qwen+sonnet; was Unknown178 |
+| 3 | `Get_Display_Name` | `app/client/co.h:187` | agree qwen+sonnet; was Unknown_6FF7A0: neutral |
+| 3 | `Is_Stargate` | `app/client/co.h:221` | agree qwen+sonnet; was Unknown_6F5B70 |
+| 3 | `Get_Bounding_Sphere` | `app/client/co.h:261` | agree qwen+sonnet; was Unknown_6FEC40 |
+| 3 | `IsHidden` | `app/client/co.h:283` | agree qwen+sonnet; was UnknownB0 |
+| 3 | `WarpState` | `app/client/co.h:290` | agree qwen+sonnet; was UnknownF8 |
+| 3 | `MaskTimer` | `app/client/co.h:309` | agree qwen+sonnet; was Unknown174 |
+| 3 | `MaskedColor` | `app/client/co.h:310` | agree qwen+sonnet; was Unknown178 |
 | 3 | `ClientObjectDataClass` | `app/client/co_data.h:34` | agree qwen+sonnet: (2 d24) / by convention (D24) from the client's co_data.cpp |
 | 3 | `ClientObjectDataClass` | `app/client/co_data.h:37` | agree qwen+sonnet |
 | 3 | `ClientObjectDataAccessClass` | `app/client/co_data.h:52` | agree qwen+sonnet: neutral (D10), the per-type access |
@@ -29858,8 +29867,8 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 3 | `TowCost3` | `app/packets/pkstarbasetow.h:72` | agree qwen+sonnet: (2 gen) / the client's Print text 'TowCost3=' |
 | 3 | `StartPacketClass` | `app/packets/pkstart.h:22` | agree qwen+sonnet |
 | 3 | `StartPacketClass` | `app/packets/pkstart.h:25` | agree qwen+sonnet: the stores (no caller left) |
-| 3 | `PlayerID` | `app/packets/pkstart.h:32` | agree qwen+sonnet: (2 gen) / the client's Print text 'PlayerID=' |
-| 3 | `PlayerID` | `app/packets/pkstart.h:46` | agree qwen+sonnet: (2 gen) / the client's Print text 'PlayerID=' |
+| 3 | `PlayerID` | `app/packets/pkstart.h:33` | agree qwen+sonnet: (2 gen) / the client's Print text 'PlayerID=' |
+| 3 | `PlayerID` | `app/packets/pkstart.h:47` | agree qwen+sonnet: (2 gen) / the client's Print text 'PlayerID=' |
 | 3 | `TalkTreePacketClass` | `app/packets/pktalktreeaction.h:33` | agree qwen+sonnet: (2 gen) / the client's Print text 'TalkTreePacket' |
 | 3 | `TalkTreePacketClass` | `app/packets/pktalktreeaction.h:36` | agree qwen+sonnet |
 | 3 | `Add_Response` | `app/packets/pktalktreeaction.h:45` | agree qwen+sonnet: what it does |
@@ -31047,10 +31056,10 @@ The thunk order: retail's decorated name hashes into its slot of LINK's thunk ta
 | probable | `Is_Group_Leader` | `app/client/sclient.h:935` |
 | probable | `Is_Group_Leader` | `app/client/ui_group.h:118` |
 | probable | `Is_In_Group` | `app/client/sclient.h:934` |
-| probable | `Is_In_PVP` | `app/client/co.h:204` |
+| probable | `Is_In_PVP` | `app/client/co.h:205` |
 | probable | `Is_PVP_Attackable` | `app/client/sclient.h:936` |
-| probable | `Is_Ship` | `app/client/co.h:210` |
-| probable | `Is_Targetable` | `app/client/co.h:209` |
+| probable | `Is_Ship` | `app/client/co.h:211` |
+| probable | `Is_Targetable` | `app/client/co.h:210` |
 | probable | `Load_Default_Palette` | `app/client/deffont.h:29` |
 | probable | `On_Enter` | `app/shared/px_callback_accurate.h:62` |
 | probable | `On_Frame_Update` | `app/audio/soundlib.h:92` |
@@ -31122,7 +31131,7 @@ The thunk order: retail's decorated name hashes into its slot of LINK's thunk ta
 | probable | `Stop_Flashing` | `app/client/gadget.h:107` |
 | probable | `Stop_Music` | `app/client/charview.h:129` |
 | probable | `Stop_Speech` | `app/client/charview.h:145` |
-| probable | `Stop_Warp_Effects` | `app/client/co.h:248` |
+| probable | `Stop_Warp_Effects` | `app/client/co.h:249` |
 | probable | `Strip_Spaces` | `app/client/ui_registration.h:218` |
 | probable | `Turn_Left` | `app/client/avatar.h:126` |
 | probable | `Turn_Off_Fog` | `app/client/sclient.h:798` |
