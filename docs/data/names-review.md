@@ -7,7 +7,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 
 | Score | Meaning | Names | Of them in the old form |
 |---|---|---|---|
-| 5 | the client names it (a string, RTTI, an assert, `__FILE__`, the thunk order) | 1332 | 665 |
+| 5 | the client names it (a string, RTTI, an assert, `__FILE__`, the thunk order) | 1334 | 665 |
 | 4 | unused | 0 | 0 |
 | 3 | two models agree, and the name follows the conventions | 6350 | 0 |
 | 2 | one namer's description of what it is or does | 5278 | 3268 |
@@ -2811,7 +2811,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown_6D28C0` | `app/client/fontmanager.h:80` | neutral (D10) |
 | 1 | `Unknown_6D2AE0` | `app/client/fontmanager.h:84` | neutral (D10) |
 | 1 | `fontstring.h` | `app/client/fontstring.h:11` | neutral, what it declares (D10) |
-| 1 | `Unknown04` | `app/client/fontstring.h:65` | neutral (D10) |
+| 1 | `Unknown04` | `app/client/fontstring.h:66` | neutral (D10) |
 | 1 | `Unknown_6D5170` | `app/client/fontsys.cpp:33` | untagged neutral name |
 | 1 | `Unknown_6D6390` | `app/client/fontsys.cpp:34` | untagged neutral name |
 | 1 | `Unknown_6D5140` | `app/client/fontsys.cpp:58` | untagged neutral name |
@@ -19214,11 +19214,11 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `event` | `app/client/bridge_int.h:73` | builder: parameter of On_Gadget_Flash |
 | 2 | `Client` | `app/client/bridge_int.h:82` | builder: the FAIL_IF's 'Client == NULL' (l.404) |
 | 2 | `buff_database.h` | `app/client/buff_database.h:18` | d24: header name assumed from the client's buff_database.cpp |
-| 2 | `Type` | `app/client/buff_database.h:29` | the ini key |
-| 2 | `IsGoodBuff` | `app/client/buff_database.h:33` | the ini key |
-| 2 | `Set_Instance` | `app/client/buff_database.h:42` | describes what it does |
-| 2 | `Find` | `app/client/buff_database.h:43` | describes what it does |
-| 2 | `Instance` | `app/client/buff_database.h:45` | describes what it holds |
+| 2 | `Type` | `app/client/buff_database.h:30` | the ini key |
+| 2 | `IsGoodBuff` | `app/client/buff_database.h:34` | the ini key |
+| 2 | `Set_Instance` | `app/client/buff_database.h:43` | describes what it does |
+| 2 | `Find` | `app/client/buff_database.h:44` | describes what it does |
+| 2 | `Instance` | `app/client/buff_database.h:46` | describes what it holds |
 | 2 | `CamCtlGadgetClass` | `app/client/camctl.h:20` | d24: class-from-file (D24) for app\Client\camctl.cpp |
 | 2 | `outer` | `app/client/camctl.h:23` | builder: the asserts' |
 | 2 | `inner` | `app/client/camctl.h:23` | builder: the asserts' |
@@ -19750,26 +19750,26 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `Vol` | `app/client/fontstring.h:32` | the ini key |
 | 2 | `Dur` | `app/client/fontstring.h:33` | the ini key |
 | 2 | `Reset` | `app/client/fontstring.h:34` | what it does |
-| 2 | `Reset` | `app/client/fontstring.h:62` | what it does |
-| 2 | `StringID` | `app/client/fontstring.h:64` | the ini key |
-| 2 | `Text` | `app/client/fontstring.h:66` | what it holds |
-| 2 | `RenderObj` | `app/client/fontstring.h:67` | the ini key |
-| 2 | `Attach` | `app/client/fontstring.h:68` | the ini key |
-| 2 | `Justify` | `app/client/fontstring.h:72` | the ini key |
-| 2 | `BoxOffset` | `app/client/fontstring.h:75` | the ini key |
-| 2 | `Wait` | `app/client/fontstring.h:77` | the ini key |
-| 2 | `TimeSpacing` | `app/client/fontstring.h:78` | the ini key |
-| 2 | `TriggerTime` | `app/client/fontstring.h:79` | the ini key |
-| 2 | `Spacing` | `app/client/fontstring.h:80` | the ini key |
-| 2 | `WrapWidth` | `app/client/fontstring.h:81` | the ini key |
-| 2 | `Rotate90` | `app/client/fontstring.h:82` | the ini key |
-| 2 | `Underline` | `app/client/fontstring.h:83` | the ini key |
-| 2 | `EffectOn` | `app/client/fontstring.h:87` | the ini key |
-| 2 | `EffectConst` | `app/client/fontstring.h:88` | the ini key |
-| 2 | `EffectOff` | `app/client/fontstring.h:89` | the ini key |
-| 2 | `MouseOver` | `app/client/fontstring.h:90` | the ini key |
-| 2 | `MouseClick` | `app/client/fontstring.h:91` | the ini key |
-| 2 | `EffectTriggered` | `app/client/fontstring.h:92` | the ini key |
+| 2 | `Reset` | `app/client/fontstring.h:63` | what it does |
+| 2 | `StringID` | `app/client/fontstring.h:65` | the ini key |
+| 2 | `Text` | `app/client/fontstring.h:67` | what it holds |
+| 2 | `RenderObj` | `app/client/fontstring.h:68` | the ini key |
+| 2 | `Attach` | `app/client/fontstring.h:69` | the ini key |
+| 2 | `Justify` | `app/client/fontstring.h:73` | the ini key |
+| 2 | `BoxOffset` | `app/client/fontstring.h:76` | the ini key |
+| 2 | `Wait` | `app/client/fontstring.h:78` | the ini key |
+| 2 | `TimeSpacing` | `app/client/fontstring.h:79` | the ini key |
+| 2 | `TriggerTime` | `app/client/fontstring.h:80` | the ini key |
+| 2 | `Spacing` | `app/client/fontstring.h:81` | the ini key |
+| 2 | `WrapWidth` | `app/client/fontstring.h:82` | the ini key |
+| 2 | `Rotate90` | `app/client/fontstring.h:83` | the ini key |
+| 2 | `Underline` | `app/client/fontstring.h:84` | the ini key |
+| 2 | `EffectOn` | `app/client/fontstring.h:88` | the ini key |
+| 2 | `EffectConst` | `app/client/fontstring.h:89` | the ini key |
+| 2 | `EffectOff` | `app/client/fontstring.h:90` | the ini key |
+| 2 | `MouseOver` | `app/client/fontstring.h:91` | the ini key |
+| 2 | `MouseClick` | `app/client/fontstring.h:92` | the ini key |
+| 2 | `EffectTriggered` | `app/client/fontstring.h:93` | the ini key |
 | 2 | `Step_Colour` | `app/client/fontsys.cpp:404` | one colour channel a step of 1 toward the target; inline only (Update_Text 0x6D64C0's unrolled per-channel code) |
 | 2 | `Pass_Vertex_Color` | `app/client/fontsys.cpp:411` | inline only: Update_Text's pass colour, one Set_Vertex_Color per layer (the client inlines Switch_To_Multi_Vertex_Color at both sites 0x6D6D55 / 0x6D6E24 and calls Convert_Color_Clamp) |
 | 2 | `Is_Printed` | `app/client/fontsys.h:36` | what it tests |
@@ -24480,12 +24480,12 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 3 | `Looking` | `app/client/bridge_int.h:96` | agree qwen+sonnet: what it holds |
 | 3 | `Animation` | `app/client/bridge_int.h:98` | agree qwen+sonnet: what it holds |
 | 3 | `Sounds` | `app/client/bridge_int.h:99` | agree qwen+sonnet: what it is |
-| 3 | `Asset` | `app/client/buff_database.h:30` | agree qwen+sonnet: the ini key |
-| 3 | `ToolTip` | `app/client/buff_database.h:31` | agree qwen+sonnet: the ini key |
-| 3 | `AltToolTip` | `app/client/buff_database.h:32` | agree qwen+sonnet: the ini key |
-| 3 | `BuffDatabaseClass` | `app/client/buff_database.h:36` | agree qwen+sonnet: (2 d24) / by convention (D24) from the client's file buff_database.cpp ('Buff Database' in its messages) |
-| 3 | `BuffDatabaseClass` | `app/client/buff_database.h:39` | agree qwen+sonnet |
-| 3 | `BuffMap` | `app/client/buff_database.h:48` | agree qwen+sonnet; was Buffs: describes what it holds |
+| 3 | `Asset` | `app/client/buff_database.h:31` | agree qwen+sonnet: the ini key |
+| 3 | `ToolTip` | `app/client/buff_database.h:32` | agree qwen+sonnet: the ini key |
+| 3 | `AltToolTip` | `app/client/buff_database.h:33` | agree qwen+sonnet: the ini key |
+| 3 | `BuffDatabaseClass` | `app/client/buff_database.h:37` | agree qwen+sonnet: (2 d24) / by convention (D24) from the client's file buff_database.cpp ('Buff Database' in its messages) |
+| 3 | `BuffDatabaseClass` | `app/client/buff_database.h:40` | agree qwen+sonnet |
+| 3 | `BuffMap` | `app/client/buff_database.h:49` | agree qwen+sonnet; was Buffs: describes what it holds |
 | 3 | `Control` | `app/client/camctl.h:28` | agree qwen+sonnet: what it holds |
 | 3 | `OuterRect` | `app/client/camctl.h:30` | agree qwen+sonnet; was Outer: the asserts' outer |
 | 3 | `InnerRect` | `app/client/camctl.h:31` | agree qwen+sonnet; was Inner: the asserts' inner |
@@ -25120,15 +25120,15 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 3 | `DebugFont` | `app/client/fontmanager.h:87` | agree qwen+sonnet: what it holds |
 | 3 | `TheFontManager` | `app/client/fontmanager.h:90` | agree qwen+sonnet; was Unknown_BE67C4: neutral (D10) |
 | 3 | `Scale` | `app/client/fontstring.h:23` | agree qwen+sonnet: Scale%d is copied in |
-| 3 | `BlendType` | `app/client/fontstring.h:69` | agree qwen+sonnet: the ini keys |
-| 3 | `FontType` | `app/client/fontstring.h:70` | agree qwen+sonnet: the ini keys |
-| 3 | `Color` | `app/client/fontstring.h:71` | agree qwen+sonnet: the ini keys |
-| 3 | `Offset` | `app/client/fontstring.h:73` | agree qwen+sonnet: the ini key |
-| 3 | `Target` | `app/client/fontstring.h:74` | agree qwen+sonnet: the ini key |
-| 3 | `Width` | `app/client/fontstring.h:76` | agree qwen+sonnet: the ini key |
-| 3 | `SoundOn` | `app/client/fontstring.h:84` | agree qwen+sonnet: the ini keys |
-| 3 | `SoundOver` | `app/client/fontstring.h:85` | agree qwen+sonnet: the ini keys |
-| 3 | `SoundClick` | `app/client/fontstring.h:86` | agree qwen+sonnet: the ini keys |
+| 3 | `BlendType` | `app/client/fontstring.h:70` | agree qwen+sonnet: the ini keys |
+| 3 | `FontType` | `app/client/fontstring.h:71` | agree qwen+sonnet: the ini keys |
+| 3 | `Color` | `app/client/fontstring.h:72` | agree qwen+sonnet: the ini keys |
+| 3 | `Offset` | `app/client/fontstring.h:74` | agree qwen+sonnet: the ini key |
+| 3 | `Target` | `app/client/fontstring.h:75` | agree qwen+sonnet: the ini key |
+| 3 | `Width` | `app/client/fontstring.h:77` | agree qwen+sonnet: the ini key |
+| 3 | `SoundOn` | `app/client/fontstring.h:85` | agree qwen+sonnet: the ini keys |
+| 3 | `SoundOver` | `app/client/fontstring.h:86` | agree qwen+sonnet: the ini keys |
+| 3 | `SoundClick` | `app/client/fontstring.h:87` | agree qwen+sonnet: the ini keys |
 | 3 | `Scale` | `app/client/fontsys.cpp:64` | agree qwen+sonnet: neutral (D10): FontSys +0x2B4..+0x2CC (Width..Scale) as the sub-object 0x6D5170 initialises through its own pointer (edi = this + 0x2B4: the resolution call's four arguments and the three stores after it); provisional view until fontsys.h holds it |
 | 3 | `Apply_Shader` | `app/client/fontsys.cpp:413` | agree qwen+sonnet: inline only (Update_Text) |
 | 3 | `Append_Ellipsis` | `app/client/fontsys.cpp:415` | agree qwen+sonnet; was Append_Dots: inline only: Update_Text's "..." (the client calls the += copy's Get_Length and Store_Length, 0x6D676E / 0x6D679B); the dead read is the layer's budget (D272) |
@@ -30634,10 +30634,10 @@ The thunk order: retail's decorated name hashes into its slot of LINK's thunk ta
 | rtti | 2 |
 | string | 6 |
 | thunk | 25 |
-| thunk A | 263 |
+| thunk A | 262 |
 | thunk B | 2 |
-| thunk C | 9 |
-| thunk confirmed | 157 |
+| thunk C | 8 |
+| thunk confirmed | 161 |
 | thunk probable | 199 |
 
 | Thunk order | Name | Where |
@@ -30670,7 +30670,6 @@ The thunk order: retail's decorated name hashes into its slot of LINK's thunk ta
 | B | `AuxDataName` | `app/shared/auxdata/name.h:26` |
 | B | `PersonalityClass` | `app/client/personality.h:20` |
 | C | `AvatarFileClass` | `app/client/avatar_file.h:41` |
-| C | `BuffInfoClass` | `app/client/buff_database.h:24` |
 | C | `DeltaFaction` | `app/client/aux_roots_player.h:69` |
 | C | `GalaxyMapFocalPoint` | `app/client/galaxy_map_focal_point.h:26` |
 | C | `MouseTargeting` | `app/client/mouse_targeting.h:26` |

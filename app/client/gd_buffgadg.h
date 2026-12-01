@@ -25,7 +25,7 @@
 class ClientClass;
 class FontSys;
 class Vector2;
-struct BuffInfoClass;
+class BuffInfoClass;  // NAME 5 thunk confirmed: a class (stl30k)
 
 // One buff element's values (0x30 bytes; the ship's BuffArray.N.Elements.N)
 struct BuffElementStruct	// NAME 1: neutral (D10)

@@ -21,8 +21,9 @@
 #include <string>
 #include <hash_map.h>
 
-struct BuffInfoClass  // NAME 5: thunk order C, binary.md 5.11
+class BuffInfoClass  // NAME 5 thunk confirmed: a class, not a struct (stl30k), binary.md 5.11
 {
+public:
 	BuffInfoClass(const char *type, const char *asset, const char *tool_tip, const char *alt_tool_tip, bool is_good);	// 0x676CD0
 	~BuffInfoClass();																		// 0x676D40
 
