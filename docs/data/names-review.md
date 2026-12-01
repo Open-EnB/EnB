@@ -10,7 +10,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 5 | the client names it (a string, RTTI, an assert, `__FILE__`, the thunk order) | 1339 | 664 |
 | 4 | unused | 0 | 0 |
 | 3 | two models agree, and the name follows the conventions | 6357 | 0 |
-| 2 | one namer's description of what it is or does | 5401 | 3263 |
+| 2 | one namer's description of what it is or does | 5405 | 3263 |
 | 1 | does not describe: a placeholder, a filler name (untagged declarations score 1 too: declcensus.py) | 19071 | 5467 |
 
 ## For review (score 3 and below)
@@ -11127,8 +11127,8 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown_5BD500` | `app/client/ui_mfdm.cpp:344` | untagged neutral name |
 | 1 | `Unknown5C3030Class` | `app/client/ui_mfdm.cpp:357` | untagged neutral name |
 | 1 | `Unknown_6FCB20` | `app/client/ui_mfdm.cpp:391` | untagged neutral name |
-| 1 | `Unknown30` | `app/client/ui_mfdm.cpp:635` | untagged neutral name |
-| 1 | `Unknown_24` | `app/client/ui_mfdm.cpp:699` | untagged neutral name |
+| 1 | `Unknown30` | `app/client/ui_mfdm.cpp:638` | untagged neutral name |
+| 1 | `Unknown_24` | `app/client/ui_mfdm.cpp:702` | untagged neutral name |
 | 1 | `ui_mfdm.h` | `app/client/ui_mfdm.h:3` | provisional header name for ui_mfdm.cpp |
 | 1 | `UIMFDPIPItemClass` | `app/client/ui_mfdm.h:22` | neutral (D10) |
 | 1 | `Unknown_08` | `app/client/ui_mfdm.h:27` | untagged neutral name |
@@ -20109,6 +20109,9 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `BoundedUIBackGadget` | `app/client/gd_uiback.h:82` | answers the pointer only inside its back_tl / back_br rectangle (0x674DE0); base and pattern from the RTTI sibling MovableUIBackGadget (D210) |
 | 2 | `Is_Over` | `app/client/gd_uiback.h:87` | d24: override of the NAME 5 virtual |
 | 2 | `gd_uimesh.h` | `app/client/gd_uimesh.h:18` | d24: by convention from its class UIMeshGadgetClass (thunk order) and its place in retail's object order (between gd_uiback and gd_uisld) |
+| 2 | `Half_Track_Length` | `app/client/gd_uisld.cpp:354` | builder: what it returns |
+| 2 | `slider` | `app/client/gd_uisld.cpp:354` | builder: parameter of Half_Track_Length |
+| 2 | `half` | `app/client/gd_uisld.cpp:358` | builder: what it holds |
 | 2 | `GD_UISLD_H` | `app/client/gd_uisld.h:12` | d24: header name from gd_uisld.cpp's __FILE__ (D24) |
 | 2 | `Is_Over` | `app/client/gd_uisld.h:33` | d24: override of the NAME 5 virtual |
 | 2 | `Enable` | `app/client/gd_uisld.h:34` | d24: override of the NAME 5 virtual |
@@ -24324,6 +24327,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `unique_design_id_lookup.h` | `app/shared/unique_design_id_lookup.h:19` | d24: header name assumed from the client's unique_design_id_lookup.cpp |
 | 2 | `Add_Identifier` | `app/shared/unique_design_id_lookup.h:31` | describes what it does |
 | 2 | `Get_Identifier` | `app/shared/unique_design_id_lookup.h:34` | describes what it does |
+| 2 | `dist` | `app/shared/unknown_445740.cpp:253` | builder: what it holds |
 | 2 | `name` | `app/shared/unknown_45e3f0.cpp:25` | the base's / Get_Name's |
 | 2 | `proto` | `app/shared/unknown_45e3f0.cpp:25` | the base's / Get_Name's |
 | 2 | `Name` | `app/shared/unknown_45e3f0.cpp:30` | Get_Name's |

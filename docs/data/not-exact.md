@@ -7,7 +7,7 @@ comment. The function is the next signature after a comment at column 0, otherwi
 above the line (best effort: check the line). Regenerate with `python tools/re/notexact.py`;
 edit the comments in the code, not this file.
 
-314 entries in 176 files.
+312 entries in 175 files.
 
 | File:line | Function | Form | Comment |
 |---|---|---|---|
@@ -95,7 +95,6 @@ edit the comments in the code, not this file.
 | `app/client/gd_robj.cpp:280` | `RenderObjGadgetClass::Unknown_A0` | mention | NOT EXACT: the constructor 0x66BDF0 (the table store is scheduled after the flags byte in the client, before it here; the twin 0x66BEC0 is exact with the same source). |
 | `app/client/gd_text_editor.cpp:566` | `TextEditorGadget::Unknown_6732F0` | marker | NOT EXACT: order (one fcomp scheduled after the column's copy; length declared after line gave the client's ebx / ebp) @0x6732F0 |
 | `app/client/gd_text_editor.cpp:618` | `TextEditorGadget::Unknown_6735A0` | marker | NOT EXACT: registers (the client hoists the load of Client between the test and the branch; x and y in edx and ecx) @0x6735A0 |
-| `app/client/gd_uisld.cpp:354` | `UISliderGadget::Unknown_675F00` | marker | NOT EXACT: 0x675F00 order: the client loads Length * 0.5f before IsHorizontal |
 | `app/client/gutter_data.cpp:119` | `GutterDataClass::Update_Guild_Label` | marker | NOT EXACT: register (masked 5: the else branch's lea &text / &color in edx / eax, the client's ecx / edx); one colour per branch keeps the client's partial Set_Color merge, text.empty() its sete / and eax, 0xff @0x7B54E0 |
 | `app/client/gutter_data.cpp:401` | `GutterDataClass::Update_Labels` | marker | NOT EXACT: register (ours spills rdata and holds old_horizontal in ebp; the client the reverse: 11 rows); attempts.py show 0x7B63C0 @0x7B63C0 |
 | `app/client/html/htmlview.cpp:469` | `HTMLViewer::Parse` | marker | NOT EXACT: 0x7710D0, register allocation (<li> / <body> add clamps, the <img> link count, the end loops, the <table> inset: each client form alone rotates block / fontheight / tagend from ebp / ebx / edi); budget and frame as the client's |
@@ -305,7 +304,6 @@ edit the comments in the code, not this file.
 | `app/shared/unique_design_id_lookup.cpp:92` | `UniqueDesignIDLookupClass::Add_Identifier` | marker | NOT EXACT: inline budget (residue 42; the early return gives the client's frame 0xC0), the client calls the pair constructor 0x5024A0 out of line in Map[identifier] |
 | `app/shared/unique_design_id_lookup.cpp:123` | `UniqueDesignIDLookupClass::Add_Identifier` | mention | NOT EXACT: Add_Identifier 0x500760 (inline budget). |
 | `app/shared/unknown_445740.cpp:90` | `SteeringClass::Avoid_Obstacles` | marker | NOT EXACT: order-only (explain.py: identical once stack slots are masked): Normalize's and the scale's four fmuls take their two stack operands in the other order (fld Y; fmul oolen / k in the client), every spelling compiles alike (forms in attempts.csv) 0x446000 |
-| `app/shared/unknown_445740.cpp:240` | `SteeringClass::Alignment` | marker | NOT EXACT: order-only (explain.py): the same 127 instructions in another order (the offset's length sums) 0x446CB0 |
 | `app/shared/unknown_445740.cpp:315` | `SteeringClass::Seek` | marker | NOT EXACT: register (explain.py; 13 rows): ours keeps result.Z in edx for the second return, so its two return blocks stay apart where the client reloads it and shares one (forms in attempts.csv) 0x447480 |
 | `app/shared/unknown_445740.cpp:348` | `SteeringClass::Pursue` | marker | NOT EXACT: shape (explain.py): the client copies the result twice (a second local) and orders the length sums otherwise 0x4479F0 |
 | `app/shared/unknown_445740.cpp:357` | `SteeringClass::Arrive` | marker | NOT EXACT: shape (explain.py): as 0x4479F0 0x447B30 |
