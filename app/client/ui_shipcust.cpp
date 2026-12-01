@@ -1905,7 +1905,7 @@ ShipCustomizationMetal *ShipCustomizeInterface::Unknown_6271D0()
 }
 
 
-// NOT EXACT: functional (D64)
+// (the model read as 0x496C00's first argument, gadget->RObj: a robj local turns the part loop's scratch registers by one)
 // @0x627200
 void ShipCustomizeInterface::Randomize()
 {
@@ -1937,7 +1937,7 @@ void ShipCustomizeInterface::Randomize()
 				if (metal_or_paint == 0) {
 					uv.X = (float)TheRandom(0, 100) * 0.01f;
 					uv.Y = (float)TheRandom(0, 100) * 0.01f;
-					RenderObjClass *robj = ((RenderObjGadgetClass *)Unknown24C->Gadget->As_RObjGadget())->RObj; Unknown_496C00(robj, uv.X, 1.0f - uv.Y, &color);
+					RenderObjGadgetClass *gadget = (RenderObjGadgetClass *)Unknown24C->Gadget->As_RObjGadget(); Unknown_496C00(gadget->RObj, uv.X, 1.0f - uv.Y, &color);
 				}
 				for (int p = 0; p < 4; p++) {
 					SelectedPart = p;
@@ -1980,7 +1980,7 @@ void ShipCustomizeInterface::Randomize()
 			Vector2 *position = &Desc.Unknown3C;
 			position->X = (float)TheRandom(0, 100) * 0.01f; position->Y = (float)TheRandom(0, 100) * 0.01f;
 			Vector3 color;	// NAME 3 agree qwen+sonnet
-			RenderObjClass *robj = ((RenderObjGadgetClass *)Unknown24C->Gadget->As_RObjGadget())->RObj; Unknown_496C00(robj, Desc.Unknown3C.X, 1.0f - Desc.Unknown3C.Y, &color);
+			RenderObjGadgetClass *gadget = (RenderObjGadgetClass *)Unknown24C->Gadget->As_RObjGadget(); Unknown_496C00(gadget->RObj, Desc.Unknown3C.X, 1.0f - Desc.Unknown3C.Y, &color);
 			Set_Current_Color(color);
 			Unknown_6251F0(Desc.Unknown3C);
 			Unknown_625260();
