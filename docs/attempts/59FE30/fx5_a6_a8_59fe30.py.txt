@@ -1,0 +1,74 @@
+HYPOTHESIS = ("FX5 a6 (0x59FE30): a4 showed the gadget outranks event by about one use: a use that goes through an inlined "
+              "layer's own parameter copy (a file-static identity layer, FX2's 0x5EB2F0 lever) at each of the five sites, "
+              "every combination, on the plain send with the flags in an unsigned local; the single sites on two other bases.")
+FILE = 'app/client/ui_inv.cpp'
+SYMBOL = 'UIInvClass::Unknown_98'
+ADDRESS = 0x59FE30
+ANCH = '// NOT EXACT: 0.62: the client keeps the slot in edi'
+DOWN = '\tbool down = ((UIInvEventStruct *)event)->Flags >> 12 & 1;\n'
+SEND = 'unsigned game_id; int inventory; Client->Send_Packet(&UseInventoryPacketClass(game_id = Client->ShipID, inventory = InvType, slot));'
+U = (DOWN, '\tunsigned flags = ((UIInvEventStruct *)event)->Flags; bool down = flags >> 12 & 1;\n')
+P = (SEND, 'Client->Send_Packet(&UseInventoryPacketClass(Client->ShipID, InvType, slot));')
+H = (ANCH, 'static inline SlotDataGadget *Unknown_Same(SlotDataGadget *gadget) { return(gadget); } ' + ANCH)
+S = [('int slot = slot_gadget->Get_Slot();', 'int slot = Unknown_Same(slot_gadget)->Get_Slot();'),
+     ('return(SlotDataInterface::Unknown_98(slot_gadget, event, mask));', 'return(SlotDataInterface::Unknown_98(Unknown_Same(slot_gadget), event, mask));'),
+     ('\t\tUIInvGadgetClass *gadget = (UIInvGadgetClass *)slot_gadget;\n', '\t\tUIInvGadgetClass *gadget = (UIInvGadgetClass *)Unknown_Same(slot_gadget);\n'),
+     ('Handle_Drop(slot_gadget)', 'Handle_Drop(Unknown_Same(slot_gadget))'),
+     ('Unknown_5A05B0(slot_gadget, event, button);', 'Unknown_5A05B0(Unknown_Same(slot_gadget), event, button);')]
+FORMS = {}
+for m in range(1, 32):
+    name = 'i' + ''.join(str(k + 1) for k in range(5) if m >> k & 1)
+    FORMS[name + 'up'] = [H, U, P] + [S[k] for k in range(5) if m >> k & 1]
+for k in range(5):
+    FORMS['i%dp' % (k + 1)] = [H, P, S[k]]
+    FORMS['i%db' % (k + 1)] = [H, S[k]]
+HYPOTHESIS = ("FX5 a7 (0x59FE30): the gadget's rank against event follows the blocks its live range spans (a4: a use "
+              "dropped at the last call flips it, at Handle_Drop not): the tail's statement forms (an early return for the "
+              "button-up case, the branches swapped), the cast copy at function scope, the base call's result in a local; "
+              "each on the plain send with and without the flags local.")
+FILE = 'app/client/ui_inv.cpp'
+SYMBOL = 'UIInvClass::Unknown_98'
+ADDRESS = 0x59FE30
+DOWN = '\tbool down = ((UIInvEventStruct *)event)->Flags >> 12 & 1;\n'
+SEND = 'unsigned game_id; int inventory; Client->Send_Packet(&UseInventoryPacketClass(game_id = Client->ShipID, inventory = InvType, slot));'
+U = (DOWN, '\tunsigned flags = ((UIInvEventStruct *)event)->Flags; bool down = flags >> 12 & 1;\n')
+P = (SEND, 'Client->Send_Packet(&UseInventoryPacketClass(Client->ShipID, InvType, slot));')
+TAIL = ('\tif (down) {\n\t\tif (AllowDrag && !Is_Busy() && ((UIInvViewUnknown44Struct *)View->Unknown_44())->Unknown2C == SlotDrag && Handle_Drop(slot_gadget)) {\n'
+        '\t\t\tSlotDrag->Cancel();\n\t\t}\n\t} else {\n\t\tUnknown_5A05B0(slot_gadget, event, button);\n\t}\n')
+R1 = (TAIL, '\tif (!down) {\n\t\tUnknown_5A05B0(slot_gadget, event, button); return(false);\n'
+            '\t}\n\tif (AllowDrag && !Is_Busy() && ((UIInvViewUnknown44Struct *)View->Unknown_44())->Unknown2C == SlotDrag && Handle_Drop(slot_gadget)) {\n\t\tSlotDrag->Cancel();\n\t}\n\n')
+R2 = (TAIL, '\tif (!down) {\n\t\tUnknown_5A05B0(slot_gadget, event, button);\n'
+            '\t} else {\n\t\tif (AllowDrag && !Is_Busy() && ((UIInvViewUnknown44Struct *)View->Unknown_44())->Unknown2C == SlotDrag && Handle_Drop(slot_gadget)) {\n\t\t\tSlotDrag->Cancel();\n\t\t}\n\t}\n')
+R3 = (TAIL, '\tif (down) {\n\t\tif (AllowDrag && !Is_Busy() && ((UIInvViewUnknown44Struct *)View->Unknown_44())->Unknown2C == SlotDrag && Handle_Drop(slot_gadget)) {\n'
+            '\t\t\tSlotDrag->Cancel();\n\t\t}\n\t\treturn(false); }\n\tUnknown_5A05B0(slot_gadget, event, button);\n\n')
+R4 = [('\tint slot = slot_gadget->Get_Slot();\n', '\tUIInvGadgetClass *gadget = (UIInvGadgetClass *)slot_gadget; int slot = slot_gadget->Get_Slot();\n'),
+      ('\t\tUIInvGadgetClass *gadget = (UIInvGadgetClass *)slot_gadget;\n', '\n')]
+R8 = ('\t\t\t\treturn(SlotDataInterface::Unknown_98(slot_gadget, event, mask));\n', '\t\t\t\t{ bool handled = SlotDataInterface::Unknown_98(slot_gadget, event, mask); return(handled); }\n')
+FORMS = {}
+for name, e in (('r1', [R1]), ('r2', [R2]), ('r3', [R3]), ('r4', R4), ('r8', [R8]), ('r34', [R3] + R4), ('r14', [R1] + R4)):
+    FORMS[name + 'p'] = [P] + e
+    FORMS[name + 'up'] = [U, P] + e
+    FORMS[name + 'b'] = e
+HYPOTHESIS = ("FX5 a8 (0x59FE30): with the plain send and the flags in an unsigned local ours has event in ebp as the "
+              "client and the gadget in edi where the client has the slot: diagnostics that add one use of the slot "
+              "(a second compare in the tractor branch, at the top), and forms of the slot's definition and tests.")
+FILE = 'app/client/ui_inv.cpp'
+SYMBOL = 'UIInvClass::Unknown_98'
+ADDRESS = 0x59FE30
+DOWN = '\tbool down = ((UIInvEventStruct *)event)->Flags >> 12 & 1;\n'
+SEND = 'unsigned game_id; int inventory; Client->Send_Packet(&UseInventoryPacketClass(game_id = Client->ShipID, inventory = InvType, slot));'
+U = (DOWN, '\tunsigned flags = ((UIInvEventStruct *)event)->Flags; bool down = flags >> 12 & 1;\n')
+P = (SEND, 'Client->Send_Packet(&UseInventoryPacketClass(Client->ShipID, InvType, slot));')
+LT = '\t\tif (slot < 0) return(true);\n'
+SL = '\tint slot = slot_gadget->Get_Slot();\n'
+FORMS = {
+    'k1': [U, P, (LT, '\t\tif (slot < 0 || slot == 0x7FFF) return(true);\n')],
+    'k2': [U, P, (LT, '\t\tif (slot < 0 || slot == 0x7FFF || slot == 0x7FFE) return(true);\n')],
+    'k3': [U, P, (SL, '\tconst int slot = slot_gadget->Get_Slot();\n')],
+    'k4': [U, P, (DOWN.replace(DOWN, U[1]), '\tint slot; ' + U[1].lstrip('\t')), (SL, '\tslot = slot_gadget->Get_Slot();\n')],
+    'k5': [U, P, (U[1], '\tint slot = -1; ' + U[1].lstrip('\t')), (SL, '\tslot = slot_gadget->Get_Slot();\n')],
+    'k6': [U, P, (LT, '\t\tif (!(slot >= 0)) return(true);\n')],
+    'k7': [U, P, (SL, '\tint slot = slot_gadget->Get_Slot(); int index = slot;\n'), (LT, '\t\tif (index < 0) return(true);\n')],
+    'k8': [U, P, (SL, '\tint slot = slot_gadget->Get_Slot(); int index = slot;\n'), ('InvType, slot, -1, true, 0, -1);', 'InvType, index, -1, true, 0, -1);')],
+    'k9': [U, P, (SL, '\tunsigned slot = slot_gadget->Get_Slot();\n'), (LT, '\t\tif ((int)slot < 0) return(true);\n')],
+}
