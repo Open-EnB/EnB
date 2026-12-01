@@ -1,0 +1,58 @@
+"""FX2: client functions that reload esi from a stack slot right after an inline rep movs and never use ebx
+(the shape of MFDInterface::Update_Line 0x5BCE50), with whether a ledger file holds each exactly."""
+import bisect
+import glob
+import json
+import os
+import sys
+
+sys.path.insert(0, r'C:\EnBDevelopment\EnB\tools\re')
+from clientimage import ClientImage  # noqa: E402
+
+root = r'C:\EnBDevelopment\EnB\.work\wt\FX2'
+fns = json.load(open(os.path.join(root, 'docs/data/app-functions.json')))['functions']
+starts = sorted(int(x['address'], 16) for x in fns)
+exact = {}
+for p in glob.glob(os.path.join(root, 'docs/data/imports/app/*.json')):
+    d = json.load(open(p, encoding='utf-8'))
+    name = os.path.basename(p)[:-5]
+
+    def walk(o):
+        if isinstance(o, dict):
+            for k, v in o.items():
+                if k == 'in_tree' and isinstance(v, list):
+                    for a in v:
+                        if isinstance(a, str):
+                            exact[int(a, 16)] = name
+                        elif isinstance(a, dict) and 'address' in a:
+                            exact[int(a['address'], 16)] = name
+                else:
+                    walk(v)
+        elif isinstance(o, list):
+            for v in o:
+                walk(v)
+    walk(d)
+
+img = ClientImage()
+out = []
+for i, a in enumerate(starts[:-1]):
+    size = starts[i + 1] - a
+    if size < 200 or size > 6000:
+        continue
+    ins = [(x.address, x.mnemonic, x.op_str) for x in img.disasm(a, size)]
+    text = ' '.join(m + ' ' + o for _, m, o in ins)
+    if 'rep movs' not in text or 'ebx' in text or ' bl' in text:
+        continue
+    hits = 0
+    for k, (_, m, o) in enumerate(ins):
+        if m.startswith('rep movsb'):
+            for _, m2, o2 in ins[k + 1:k + 4]:
+                if m2 == 'mov' and o2.startswith('esi, dword ptr [esp + '):
+                    hits += 1
+                    break
+    if hits:
+        out.append((hits, a, size, exact.get(a, '-')))
+out.sort(reverse=True)
+print(len(out), 'functions;', sum(1 for o in out if o[3] != '-'), 'exact in the ledger')
+for hits, a, size, f in out[:40]:
+    print('0x%06X size %5d reloads %d  %s' % (a, size, hits, f))
