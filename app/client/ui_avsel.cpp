@@ -1292,7 +1292,7 @@ void AvatarSelectionInterface::Unknown_55FE50(bool enabled)
 **	through charview.h's setter, so ShipCustomizationDesc's implicit operator= is called out of line
 **	(0x55D8A0) as the client does (three dead reads hold the budget); 0x55F140 (the selected character's
 **	texts: race, profession, level, location, galaxy; FAIL_IFs 1047 / 1053 / 1059 / 1088; the
-**	galaxies' list copied) NOT EXACT (register, 0.78). The class is declared in ui_avsel.h (a
+**	galaxies' list copied) NOT EXACT (0x55F140, register, 0.78). The class is declared in ui_avsel.h (a
 **	provisional name: with it in this file the functions before line 769 do not fit above it), the
 **	other types only as far as these functions use them; the character view, its avatars and the env maps are
 **	charview.h's, avatar.h's and env_map_manager.h's (S1, run 2026-11-14).

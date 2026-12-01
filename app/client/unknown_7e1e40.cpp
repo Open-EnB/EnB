@@ -21,7 +21,7 @@ STDMETHODIMP_(ULONG) Sub14CUnknown18Class::Release()
 	return Unknown14;
 }
 
-// NOT EXACT: the client's has an EH frame (states 1, 0 around the _bstr_t members' destruction); /GX gives none here
+// NOT EXACT 0x7E1F10: the client's has an EH frame (states 1, 0 around the _bstr_t members' destruction); /GX gives none here
 // (/EHa gives it, and an EH frame in the constructor the client lacks)
 Sub14CUnknown18Class::~Sub14CUnknown18Class()
 {

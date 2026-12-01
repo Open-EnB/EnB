@@ -282,6 +282,6 @@ void WarpCameraControllerClass::Unknown_7987F0()
 ** The object 0x7979A0-0x798ACF: after camctrl_tractor.cpp's (its <string> initialiser 0x797970), ending with its own at
 ** 0x798AB0. No __FILE__ or assert: the name is PROVISIONAL (D137). In the slot +0x08 0x797B50 phase 1 has its own copy
 ** of phase 3's body (the client keeps one copy, after phase 2's: its jump table sends 1 and 3 to 0x797BDC / 0x797BEB). The module's
-** placement 0x7981B0 remains NOT EXACT; WWMath::Sin / Cos, matrix * vector and member reloads follow the client (P2).
+** placement 0x7981B0 remains NOT EXACT (0x7981B0); WWMath::Sin / Cos, matrix * vector and member reloads follow the client (P2).
 ** 0x798570 and 0x7987F0 exact: Vector3::Scale(Vector3(1,2,2)) / (1,1.25,1.25) gives the client's matrix product order.
 */

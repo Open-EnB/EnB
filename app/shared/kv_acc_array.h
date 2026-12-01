@@ -32,7 +32,7 @@ public:
 		Array(array), Capacity(capacity), Separator(separator), Text("")
 	{
 	}
-	virtual const char *Get() const;								// +0x04 0x4C32D0 (float)
+	virtual const char *Get() const;								// +0x04 NOT EXACT 0x4C32D0 (float; the header's __FILE__ string, notes below)
 	virtual void Set(const char *value);							// +0x08 0x4C34D0 (float)
 	virtual KVStringAccessorClass *Clone() const { return new KVArrayAccessorClass<T>(Array, Capacity, Separator); }	// +0x0C 0x4C37E0 (float)  // NAME 2 builder
 
@@ -51,7 +51,7 @@ template<class T> KVStringAccessorClass *Make_Array_Accessor(T *array, unsigned 
 
 
 
-// NOT EXACT: literal (the client compares the result of find with std::string::npos loaded from memory, ours folds it to -1; float: 0x4C34D0)
+// NOT EXACT 0x4C34D0: literal (the client compares the result of find with std::string::npos loaded from memory, ours folds it to -1; float: 0x4C34D0)
 template<class T> void KVArrayAccessorClass<T>::Set(const char *value)
 {
 	Text = value;

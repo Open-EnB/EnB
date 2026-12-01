@@ -484,7 +484,7 @@ bool SplineDatabaseClass::Get_Curve(const char *spline_name, Curve1DClass **curv
 	return true;
 }
 
-// NOT EXACT: inline-budget (the client calls HashListClass::Find out of line for _G only)
+// NOT EXACT 0x485440: inline-budget (the client calls HashListClass::Find out of line for _G only)
 bool SplineDatabaseClass::Get_Color_Curves(const char *base_name, Curve1DClass **r, Curve1DClass **g, Curve1DClass **b)
 {
 	char *name = new char[strlen(base_name) + 3];
@@ -890,7 +890,7 @@ bool SplineDatabaseClass::Create_Hermite_Color(const char *base_name, const char
 
 
 
-// NOT EXACT: inline-budget (the client calls HashListClass::Find and Add(node) out of line)
+// NOT EXACT 0x486200: inline-budget (the client calls HashListClass::Find and Add(node) out of line)
 bool SplineDatabaseClass::Create_Blend(const char *spline_name, const char *description, const char *alpha_clr, const char *beta_clr, Curve1DClass **curve)
 {
 	G_ASSERT(spline_name); G_ASSERT(alpha_clr); G_ASSERT(beta_clr);
@@ -1536,7 +1536,7 @@ bool SplineDatabaseClass::Create_Color(const char *name, const char *description
 	return true;
 }
 
-// NOT EXACT: inline-budget (HashListClass::Find out of line at some lookups)
+// NOT EXACT 0x487660: inline-budget (HashListClass::Find out of line at some lookups)
 bool SplineDatabaseClass::Resolve(void)
 {
 	HashNodeClass<SplineEntryClass *> *node = Entries.First_Valid();
@@ -1729,7 +1729,7 @@ bool SplineDatabaseClass::Save_Header(ChunkSaveClass &csave)
 	return false;
 }
 
-// NOT EXACT: shape / inline budget (the client inlines Save_Curve's switch)
+// NOT EXACT 0x487F00 (Save_Entry, which inlines it): shape / inline budget (the client inlines Save_Curve's switch)
 inline bool SplineDatabaseClass::Save_Entry_Data(ChunkSaveClass &csave, SplineEntryClass *entry, SplineEntryHeaderStruct &header)
 {
 	if (!csave.Write(&header, sizeof(header))) return false;
@@ -1913,7 +1913,7 @@ SplineFileHeaderStruct *SplineDatabaseClass::Load_Header(ChunkLoadClass &cload)
 	return &_Header;
 }
 
-// NOT EXACT: shape (the switch's layout; the TYPE_BLEND strings)
+// NOT EXACT 0x488870: shape (the switch's layout; the TYPE_BLEND strings)
 SplineEntryClass *SplineDatabaseClass::Load_Entry(ChunkLoadClass &cload)
 {
 	int i = 0;

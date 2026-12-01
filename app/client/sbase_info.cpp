@@ -5,7 +5,7 @@
 #include "..\shared\message.h"
 #include "..\packets\pkloungenpc.h"
 
-// @0x006974F0
+// @0x006974F0 NOT EXACT 0x6974F0 (D64): not byte-exact (attempts.py show 0x6974F0)
 StarbaseNPCClass::StarbaseNPCClass(int slot, int unknown04, int booth, int unknown1c, const AvatarDescriptionClass &desc, const char *name) :
 	Slot(slot),
 	Unknown04(unknown04),

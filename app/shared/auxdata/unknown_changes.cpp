@@ -37,7 +37,7 @@ class ScanVisitorClass : public DeltaVisitorClass  // NAME 3 agree qwen+sonnet; 
 {
 public:
 	ScanVisitorClass(ChangeEntryClass *entry) : Entry(entry) {}
-	virtual void Visit(DeltaContainer *delta);			// 0x4ABB80
+	virtual void Visit(DeltaContainer *delta);			// NOT EXACT 0x4ABB80 (D64): not byte-exact (attempts.py show 0x4ABB80)
 	virtual void Visit(DeltaClass *delta);						// 0x4ABCA0
 
 	ChangeEntryClass *Entry;			// +0x04 the visited field's  // NAME 2: describes what it does

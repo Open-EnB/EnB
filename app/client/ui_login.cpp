@@ -927,7 +927,7 @@ void LoginInterface::Unknown_5AEA60()
 **	the adjustor thunks this file emits. Its asserts sit on the client's lines 713 ('!textptr', 0x5AE320, which
 **	0x5AD610 and 0x5ADA50 inline), 787 / 826 ('AccountMenu') and 862 / 866 ('!event', '!gadget') (D25).
 **
-**	Every function of the window is here; the constructor is NOT EXACT (its note above it). 0x5ADA50 (slot +0x60's
+**	Every function of the window is here; the constructor is NOT EXACT (0x5ACB80, its note above it). 0x5ADA50 (slot +0x60's
 **	first call: the welcome speech and the step changes) reads the view's and the task's members through inline
 **	getters: they spend the inline budget, so the string's _Tidy and _Eos stay out of line as in the client.
 **	Slot +0x68 takes its block order from if /

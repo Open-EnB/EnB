@@ -426,7 +426,7 @@ bool LandClass::Save_Sea_Mask(const char *filename)
 	return true;
 }
 
-// NOT EXACT: register-only by eye, explain.py says field-offset (58 masked rows, 22 with the registers masked: in the second
+// NOT EXACT 0x46AA40: register-only by eye, explain.py says field-offset (58 masked rows, 22 with the registers masked: in the second
 // neighbour ecx / edx are swapped, in the third the client keeps cell.I in ebp across the push). A std::queue and the
 // patches indexed at each use give the client's frame 0x7C and inlining: the seed push_back 0x46BF70 out of line, the
 // queue's first iterator constructor called and the second inlined, _Freefront inlined (attempts.csv 0x46AA40)
@@ -515,7 +515,7 @@ bool LandClass::Cast_OBBox(OBBoxCollisionTestClass &boxtest)
 	return Field->Cast_OBBox(boxtest);
 }
 
-// NOT EXACT: shape (7 masked rows, B10 2026-11-28: the matrix from its 16 floats, max as size += corner, the distance written out under WWMath::Sqrt, the field scale read by value per expression (Get_Scale), the size scaled by it, the corner copied into min after the size; left: the client consumes inv_extent at the last cell product, ours pops it after the change test; attempts.csv 0x46B3C0)
+// NOT EXACT 0x46B3C0: shape (7 masked rows, B10 2026-11-28: the matrix from its 16 floats, max as size += corner, the distance written out under WWMath::Sqrt, the field scale read by value per expression (Get_Scale), the size scaled by it, the corner copied into min after the size; left: the client consumes inv_extent at the last cell product, ours pops it after the change test; attempts.csv 0x46B3C0)
 void LandClass::Update_Patches(CameraClass &camera, int lod)
 {
 	Vector3 campos = camera.Get_Position(); Vector3 pos = campos;

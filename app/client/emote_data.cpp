@@ -153,7 +153,7 @@ void EmoteDataClass::Unknown_7E6860()
 
 }
 
-// NOT EXACT: frame (3 masked rows: the client's frame has 4 more bytes of locals (case 2 packs 5 scalar slots) and x's Normalize consumes 1/len at its Z product; attempts.py show 0x7E70A0)
+// NOT EXACT 0x7E70A0: frame (3 masked rows: the client's frame has 4 more bytes of locals (case 2 packs 5 scalar slots) and x's Normalize consumes 1/len at its Z product; attempts.py show 0x7E70A0)
 Matrix3D EmoteDataClass::Get_Emote_Transform(float t)
 {
 	Matrix3D tm(true);

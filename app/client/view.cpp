@@ -26,7 +26,7 @@
 // (RefCountPtr<InterfaceClass> instantiated here, so that its friend Create_Peek is found)
 enum { VIEW_INTERFACE_PTR_SIZE = sizeof(RefCountPtr<InterfaceClass>) };	// NAME 1: neutral (D10)
 
-// 0x6B4480: the input dispatcher (0x18 bytes) to +0x04
+// 0x6B4480 NOT EXACT (D64): not byte-exact (attempts.py show 0x6B4480); the input dispatcher (0x18 bytes) to +0x04
 ViewClass::ViewClass()
 {
 	Unknown04 = new InputDispatcherClass;

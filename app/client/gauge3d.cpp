@@ -160,7 +160,7 @@ Gauge3DClass::Gauge3DClass(const Vector4 &color0, const Vector4 &color1, const V
 
 
 
-// NOT EXACT: 0.83, order-only: the client pushes both of G_ASSERT's strings before storing Size.Y; ours stores between them
+// NOT EXACT 0x6D9980: 0.83, order-only: the client pushes both of G_ASSERT's strings before storing Size.Y; ours stores between them
 Gauge3DClass::Gauge3DClass(const Gauge3DClass &src) :
 	DynamicMeshClass(src),
 	Rate(src.Rate),

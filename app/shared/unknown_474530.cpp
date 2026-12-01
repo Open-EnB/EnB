@@ -618,7 +618,7 @@ static unsigned short Land_Append_Decoration_Mesh(MeshClass *mesh, std::vector<D
 	return 0;
 }
 
-// NOT EXACT: 5 masked rows (attempts.csv 0x47A2F0): the client's RefCountPtr form (0x47A2F0 = VIDTEST 0x416170); the record
+// NOT EXACT 0x47A2F0: 5 masked rows (attempts.csv 0x47A2F0): the client's RefCountPtr form (0x47A2F0 = VIDTEST 0x416170); the record
 // loop on its own counter p gives the client's [ptr + IV] and all but 5 x87 rows (w * (-X) in the inlined Rotate_Vector); left:
 // frame slots: the client keeps the record counter in i's slot -0x20 and gi at -0x14 (ours gi -0x20, p apart, the check
 // loop's info / texture and the proto loop's tree / shadow: {info, tree} and {shadow, texture} swap -0x14 and -0x10).
@@ -910,7 +910,7 @@ void LandPatchClass::Init(int size, int x, int y, float detail_u, float detail_v
 	Build_Vertices(x, y, detail_u, detail_v);
 }
 
-// NOT EXACT: order-only (4 masked rows: the client sets xi = x after the inner loop's Size test, ours before;
+// NOT EXACT 0x474790: order-only (4 masked rows: the client sets xi = x after the inner loop's Size test, ours before;
 // i and xi stepped together in the for (i++, xi++: 7 -> 4 rows, SR6); attempts.csv 0x474790)
 void LandPatchClass::Build_Vertices(int x, int y, float detail_u, float detail_v)
 {

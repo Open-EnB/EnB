@@ -516,7 +516,7 @@ inline ManagedFontClass *FontManagerClass::Peek_Font(RenderObjClass *object)
 
 
 
-// NOT EXACT: order-only, 1 row: the inlined std::string(name) stores its terminator through [ebx+eax], ours [eax+ebx] (attempts.csv)
+// NOT EXACT 0x6D25D0: order-only, 1 row: the inlined std::string(name) stores its terminator through [ebx+eax], ours [eax+ebx] (attempts.csv)
 FontSys *FontManagerClass::Get_Style(const char *name, RenderObjClass *object)
 {
 	ManagedFontClass *font = Peek_Font(object);

@@ -193,7 +193,7 @@ void FrameInterfaceClass::Deactivate()
 
 static inline void Frame_Memory_Line(StringClass &text, int i, unsigned memory) { StringClass line; line.Format("%s : %2.2fMb\n", WWMemoryLogClass::Get_Category_Name(i), (float)memory / (1024.0f * 1024.0f)); text += line; } static inline void Frame_Display_Memory_Line(StringClass &text, int i, unsigned memory) { Frame_Memory_Line(text, i, memory); } static inline void Frame_FPS_Line(StringClass &text, StringClass &line, float rate) { line.Format("FPS = %4.0f\n", rate); text += line; } static inline void Frame_Video_Line(StringClass &text, StringClass &line) { line.Format("%d bytes free (AGP + Video)\n", DX8Wrapper::Get_Free_Texture_RAM()); text += line; text.Is_Empty(); }
 // slot +0x60's file-static layers above (the notes)
-// 0x53EB00
+// 0x53EB00 NOT EXACT (D64): not byte-exact (attempts.py show 0x53EB00)
 void FrameInterfaceClass::Unknown_60()
 {
 	unsigned frame_time = WW3D::Get_Frame_Time();

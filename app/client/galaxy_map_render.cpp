@@ -2016,7 +2016,7 @@ const RefCountPtr<GalaxyMapRenderSectorClass> &GalaxyMapRenderGateClass::Get_Nea
 **	its instances); the destructors call Release_Item, which reaches Remove_From_Scene through
 **	the table just stored; New_Item 0x7A9370 / 0x7A93F0 are static (called without a thunk);
 **	0x7ABA70, 0x7A83D0 and 0x7A89A0 write their results through references (ret without eax).
-**	What stays NOT EXACT is listed in docs/data/attempts.csv (inline budgets in the long members,
+**	What stays NOT EXACT (0x7A8B70 and others) is listed in docs/data/attempts.csv (inline budgets in the long members,
 **	0x7A8B70 above all, and three order-only residues).
 **	GalaxyMapRenderGateClass's constructor 0x7AC870 stays out of line in its one caller,
 **	Create_Item<GalaxyMapRenderGateClass> 0x7B0E10 (`new T(data)`, non-null branch), without a pragma
