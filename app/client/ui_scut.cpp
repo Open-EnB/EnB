@@ -482,33 +482,33 @@ void UIScutBarClass::Set_Help_Sections()
 }
 
 
-// NOT EXACT: register (the allocator byte through al, FirstId + lp in edi; the call structure is the client's)
+// 0x611300: the owner's key list through its inline accessor on the plain member (the client's ecx / edx), the name passed alike at every call
 void UIScutBarClass::Unknown_611300(ControlKeysManager *manager)
 {
 	char name[32];
 	int slot = Bar * NUM_SHORTCUT_BUTTONS + 1;
 	for (int lp = 0; lp < NUM_SHORTCUT_BUTTONS; lp++) {
 		sprintf(name, "Use Slot %d", lp + slot);
-		manager->Add_Keys_To_List(&Get_Owner()->KeyList, name, (void *)(FirstId + lp), 0);
-		manager->Add_Keys_To_List(&Get_Owner()->KeyList, name, (void *)(SecondId + lp), 0x1000);
-		manager->Add_Keys_To_List(&Get_Owner()->KeyList, std::string(name), (void *)(FirstId + lp), 0x400);
-		manager->Add_Keys_To_List(&Get_Owner()->KeyList, std::string(name), (void *)(SecondId + lp), 0x1400);
+		manager->Add_Keys_To_List(Owner->Get_Key_List(), name, (void *)(FirstId + lp), 0);
+		manager->Add_Keys_To_List(Owner->Get_Key_List(), name, (void *)(SecondId + lp), 0x1000);
+		manager->Add_Keys_To_List(Owner->Get_Key_List(), name, (void *)(FirstId + lp), 0x400);
+		manager->Add_Keys_To_List(Owner->Get_Key_List(), name, (void *)(SecondId + lp), 0x1400);
 	}
 }
 
 
-// NOT EXACT: register / stack slots of the name temporaries (the call structure is the client's)
+// 0x611710: as 0x611300
 void UIScutBarClass::Unknown_611710(ControlKeysManager *manager)
 {
 	char name[32];
 	int slot = Bar * NUM_SHORTCUT_BUTTONS + 1;
 	for (int lp = 0; lp < NUM_SHORTCUT_BUTTONS; lp++) {
 		sprintf(name, "Use Slot %d", lp + slot);
-		manager->Remove_Keys_From_List(&Get_Owner()->KeyList, name, 1);
-		manager->Remove_Keys_From_List(&Get_Owner()->KeyList, name, 0);
-		manager->Remove_Keys_From_List(&Get_Owner()->KeyList, std::string(name), 0x1000);
-		manager->Remove_Keys_From_List(&Get_Owner()->KeyList, std::string(name), 0x400);
-		manager->Remove_Keys_From_List(&Get_Owner()->KeyList, std::string(name), 0x1400);
+		manager->Remove_Keys_From_List(Owner->Get_Key_List(), name, 1);
+		manager->Remove_Keys_From_List(Owner->Get_Key_List(), name, 0);
+		manager->Remove_Keys_From_List(Owner->Get_Key_List(), name, 0x1000);
+		manager->Remove_Keys_From_List(Owner->Get_Key_List(), name, 0x400);
+		manager->Remove_Keys_From_List(Owner->Get_Key_List(), name, 0x1400);
 	}
 }
 
