@@ -479,7 +479,7 @@ bool AttributeSkillsInterface::Process_Input(int key)
 	return(SkillsInterfaceClass::Process_Input(key));
 }
 
-#pragma auto_inline(off)		// (the destructor calls it out of line: VC6 would inline it)
+
 // 0x54B050
 void AttributeSkillsInterface::Unknown_54B050()
 {
@@ -493,10 +493,10 @@ void AttributeSkillsInterface::Unknown_54B050()
 		Unknown64.Remove_Gadget(gadget);
 		GadgetClass::Destroy(gadget);
 	}
-	UnknownC4.clear();
+	UnknownC4.erase(UnknownC4.begin(), UnknownC4.end());
 	Unknown_BC();
 }
-#pragma auto_inline(on)
+
 
 
 static inline float Slider_Value(GadgetSlider *slider) { return(slider->Value); }	// NAME 1: neutral (D10): the value through x87, as the client passes it

@@ -638,7 +638,7 @@ RenderStateClass *RenderStateListClass::Create_Effect_Pass_State(const char *fil
 
 
 
-#pragma auto_inline(off)	// 0x45B990 out of line: the client calls it from 0x45C430
+
 // 0x45B990
 RenderStateClass *RenderStateListClass::Unknown_45B990(INIClass &ini, const char *section, int id)
 {
@@ -652,11 +652,11 @@ RenderStateClass *RenderStateListClass::Unknown_45B990(INIClass &ini, const char
 			state->Add_To_List(this);
 		}
 		return(state);
+	} else {
+		G_ASSERT(0);
+		return(NULL);
 	}
-	G_ASSERT(0);
-	return(NULL);
 }
-#pragma auto_inline(on)
 // 0x45BAB0
 RenderStateClass *RenderStateListClass::Unknown_45BAB0(int id, int link_id, unsigned int flags, const char *name, int next_id, float duration, const char *bone, int message)
 {

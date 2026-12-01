@@ -2355,7 +2355,7 @@ void ChatPanelInterface::Unknown_56BEF0()
 
 
 
-#pragma auto_inline(off)	// the client calls 0x56C0C0 out of line (slot +0x60, slot +0x68)
+
 // 0x56C0C0
 void ChatPanelInterface::Unknown_56C0C0()
 {
@@ -2372,11 +2372,11 @@ void ChatPanelInterface::Unknown_56C0C0()
 	if (option) {
 		option->Value = Unknown134;
 		OptionManagerClass::Instance->Save();
-		return;
+
+	} else {
+		G_ASSERT(false);
 	}
-	G_ASSERT(false);
 }
-#pragma auto_inline(on)
 
 
 // The old window goes through 0x56C6A0 (inlined: its Remove and operator=(NULL) 0x56CD50 out of line, &ChatInt in edi)
@@ -2500,8 +2500,8 @@ void ChatPanelInterface::Unknown_56C7E0()
 **
 ** Levers that made functions exact: inline accessors for the font owner (+0x84) and the gadget's +0x30 (0x563DC0,
 ** 0x56BAA0, 0x562F50), a local for View (0x562F50), the branch order that gives the client's EH states (0x563910,
-** 0x566AF0's tail test), the table walked by index (0x565120), #pragma auto_inline(off) on 0x5685C0 and 0x56C0C0
-** (the client calls them out of line everywhere), and case 5's test written on +0x10C itself (0x565F80).
+** 0x566AF0's tail test), the table walked by index (0x565120), 0x56C0C0's assert as the option test's else (with it
+** the client's out-of-line calls of 0x56C0C0 and 0x5685C0 everywhere; BD3), and case 5's test written on +0x10C itself (0x565F80).
 */
 
 // Interim placement (D137): the chat channels' names (.data 0xBA8C20-0xBA8C50, after chartemplate.cpp's data, in

@@ -883,7 +883,6 @@ void StarbaseViewClass::Unknown_69EB20(Matrix3D tm, int seconds, bool restart)
 	}
 }
 
-#pragma auto_inline(off)	// 0x69ED80 out of line: the client calls it from Render 0x69C5E0
 // 0x69ED80: the +0x6C camera between +0x84 and +0xB4 (0x77B7D0 eases the fraction); at the end it is +0xB4
 void StarbaseViewClass::Unknown_69ED80()
 {
@@ -898,9 +897,10 @@ void StarbaseViewClass::Unknown_69ED80()
 			Matrix3D tm = Lerp(Unknown84, UnknownB4, factor);
 			Unknown6C->Set_Transform(tm);
 		}
+	} else {
+		return;
 	}
 }
-#pragma auto_inline(on)
 // 0x69EF00: the +0x6C camera turned by the frame time (mode 0 / 1 about y, 2 / 3 its pitch +0x1BC up / down to
 // 0.25), kept as +0x84 (the time's product in the client's order: parenthesised)
 void StarbaseViewClass::Unknown_69EF00(int mode, float speed)
@@ -945,11 +945,11 @@ void StarbaseViewClass::Unknown_69F460(int arg)
 	Unknown54 = arg;
 	Unknown58 = Unknown50;
 }
-#pragma auto_inline(off)
+
 // 0x69F480: channel index stopped and released (never inlined: 0x69C0D0 and 0x69F540 call it)
 void StarbaseViewClass::Unknown_69F480(int index)
 {
-	if (Channels[index].Model && Channels[index].Anim) {
+	if (Channels[index].Model != NULL && Channels[index].Anim != NULL) {
 		Channels[index].Model->Set_Animation(Channels[index].Anim.Peek(), 0.0f, 0);
 	}
 	Channels[index].Model = NULL;
@@ -957,7 +957,7 @@ void StarbaseViewClass::Unknown_69F480(int index)
 	Channels[index].Mode = 0;
 	Channels[index].Frame = 0.0f;
 }
-#pragma auto_inline(on)
+
 // 0x69F540: channel index started (stopped first): name's animation on model, mode 1 when once else 2; backward
 // it starts at the last frame
 void StarbaseViewClass::Unknown_69F540(const RefCountPtr<RenderObjClass> &model, const char *name, int index, bool once, bool backward)
@@ -1556,10 +1556,10 @@ std::string StarbaseViewClass::Unknown_6A2120(int index)
 	RefCountPtr<RenderObjClass> obj = Create_Get(WW3DAssetManager::Get_Instance()->Create_Render_Obj(name.c_str()));
 	if (obj) {
 		return(name);
+	} else {
+		return(std::string(Unknown_B90F4C[index][column]));
 	}
-	return(std::string(Unknown_B90F4C[index][column])); name.size(); name.size();
 }
-
 // 0x6A23E0
 void StarbaseViewClass::Unknown_6A23E0(bool a, bool b, bool c, bool d, bool e)
 {
