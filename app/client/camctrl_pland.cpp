@@ -110,9 +110,9 @@ void PLandCameraControllerClass::Stop()
 		effect->Unknown_6E6E30();
 	}
 }
-
+static inline void Unknown_Set_Unknown14(WarpCameraModuleClass *module, bool value) { module->Unknown14 = value; } static inline void Unknown_Set_Target_ID(WarpCameraModuleClass *module, int id) { module->TargetID = id; }	// (0x794A90 stores the module's flag and target id through inline setters, stand-ins for the module's own: stored plainly the tail's scratch registers rotate, edx / eax / ecx / edx against the client's eax / edx / ecx / eax at 0x79508B)  // NAME 1 neutral [module, value, id 2 builder; Unknown_Set_Target_ID 2 builder]: stand-ins for inline setters of WarpCameraModuleClass, no client address
 // @0x794A90
-// NOT EXACT: register-only: one moved copy and five tail registers; every call, literal and member offset is the client's; functional
+// NOT EXACT: order-only: one moved copy (rotated.Z reaches tangent1 two rows late, 0x794E8E); every call, literal, register and member offset is the client's; functional
 void PLandCameraControllerClass::Unknown_794A90()
 {
 	ClientObjectClass *ship = Client->Get_Avatar();
@@ -159,8 +159,8 @@ void PLandCameraControllerClass::Unknown_794A90()
 	}
 
 	{ WarpCameraModuleClass *module = Unknown0C; module->Position.X = cam_pos.X; module->Position.Y = cam_pos.Y; module->Position.Z = cam_pos.Z; }
-	Unknown0C->Unknown14 = true;
-	Unknown0C->TargetID = Client->AvatarID;
+	Unknown_Set_Unknown14(Unknown0C, true);
+	Unknown_Set_Target_ID(Unknown0C, Client->AvatarID);
 	Unknown0C->Start();
 
 	SplinePositionalStateClass *state = new SplinePositionalStateClass(Client->CurrentTime, Client->CurrentTime + 4000, configured_up, up_dir, ship->PositionalState);
