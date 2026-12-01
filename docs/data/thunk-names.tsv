@@ -5759,7 +5759,7 @@ slot	target	name	original	bucket	on_order	how	grade
 0x40AD80	0x89CC50	?Encode@ModeChangePacketClass@@UAEPAVPacketClass@@XZ	?Build@ModeChangePacketClass@@UAEPAVRawPacketClass@@XZ	6722	on	prop; sigaudit Build -> Encode	confirmed
 0x40AD85	0x87A9B0	??_EChatBasicRequestPacketClass@@UAEPAXI@Z	??_GPacket_00A7Class@@UAEPAXI@Z	6722	on	t2-class Packet_00A7Class->ChatBasicRequestPacketClass chance 6.4e-10 S08	confirmed
 0x40AD8A	0x718D40	?Unknown_14@Unknown718510Class@@UAE?AVVector3@@H@Z		7231	off		
-0x40AD8F	0x6960A0	?Create_NEW@@YA?AV?$RefCountPtr@VUIPdaCargoClass@@@@PAVUIPdaCargoClass@@@Z		5232	off		
+0x40AD8F	0x6960A0	?Create_NEW@@YA?AV?$RefCountPtr@VPDACargoInterface@@@@PAVPDACargoInterface@@@Z	?Create_NEW@@YA?AV?$RefCountPtr@VUIPdaCargoClass@@@@PAVUIPdaCargoClass@@@Z	6722	on	t2-class UIPdaCargoClass->PDACargoInterface chance 1.3e-05 L00	confirmed
 0x40AD94	0x7AEC50	?begin@?$hashtable@U?$pair@$$CBHV?$RefCountPtr@VGalaxyMapRenderSystemClass@@@@@std@@HU?$hash@H@2@U?$select1st@U?$pair@$$CBHV?$RefCountPtr@VGalaxyMapRenderSystemClass@@@@@std@@@2@U?$equal_to@H@2@V?$allocator@V?$RefCountPtr@VGalaxyMapRenderSystemClass@@@@@2@@std@@QAE?AU?$__hashtable_iterator@U?$pair@$$CBHV?$RefCountPtr@VGalaxyMapRenderSystemClass@@@@@std@@HU?$hash@H@2@U?$select1st@U?$pair@$$CBHV?$RefCountPtr@VGalaxyMapRenderSystemClass@@@@@std@@@2@U?$equal_to@H@2@V?$allocator@V?$RefCountPtr@VGalaxyMapRenderSystemClass@@@@@2@@2@XZ		9932	off	stl30 respell	
 0x40AD99	0x776390	?Draw_Block@HTMLViewer@@QAE_NPAVHtmlBlockClass@@HHHH@Z	?Draw_Block@HtmlViewClass@@QAE_NPAVHtmlBlockClass@@HHHH@Z	11704	off	prop	
 0x40AD9E	0x80C5C0	?Unknown_80@ShipPIPClass@@UAEXXZ	?Unknown_80@ShipPipClass@@UAEXXZ	13121	off	prop	
@@ -9302,7 +9302,7 @@ slot	target	name	original	bucket	on_order	how	grade
 0x410EE2	0x47D3A0	??1?$RefCountPtr@VMaterialInfoClass@@@@QAE@XZ		9423	on		confirmed
 0x410EF1	0x455C80	?Remove_All@PxProcessList@@QAEXXZ	?Remove_All@PxProcessClass@@QAEXXZ	9426	on	cs2-own PxProcessClass->PxProcessList chance 6.2e-07	confirmed
 0x410EF6	0x5A7C60	?Get_Text@EphemeralStruct@@QBE?AV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@XZ		3739	off		
-0x410EFB	0x6960D0	??1?$RefCountPtr@VUIPdaCargoClass@@@@QAE@XZ		9276	off		
+0x410EFB	0x6960D0	??1?$RefCountPtr@VPDACargoInterface@@@@QAE@XZ	??1?$RefCountPtr@VUIPdaCargoClass@@@@QAE@XZ	9429	on	t2-class UIPdaCargoClass->PDACargoInterface chance 1.3e-05 L00	confirmed
 0x410F0F	0x429AF0	?Unknown_429AF0@LoginUnknown0CClass@@QAE_NPAUKernelEventClass@@PAVInputActionClass@@HPAX@Z		9088	off		
 0x410F14	0x4ABB40	?Scan@ChangeTableClass@@QAEXXZ		12299	off		
 0x410F19	0x4D9DE0	?make_pair@std@@YA?AU?$pair@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAVAttributeInfo@@@1@ABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@1@ABQAVAttributeInfo@@@Z		9433	on		confirmed

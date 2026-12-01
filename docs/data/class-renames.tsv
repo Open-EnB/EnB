@@ -151,7 +151,7 @@ Packet_0073Class	GlobalHelloPacketClass	9	8	1	0.00013	t2s	A	0	8	15	7.7e-22	keep
 Packet_0074Class	GlobalPlayerStatusPacketClass	9	8	1	0.00024	t2s	A	0	8	10	2.2e-21	keep
 Packet_0077Class	GlobalSetReferrerPacketClass	9	8	1	6.6e-05	t2fix	A	0	8	9	3e-22	keep
 Packet_0078Class	GlobalSetReferrerResponsePacketClass	8	7	1	0.0002	r1	A	0	7	291000	1.7e-14	keep
-Packet_00A7Class	ChatBasicRequestPacketClass	7	6	1	0.00013	t2fix	A	0	6	15	1.6e-16	keep
+Packet_00A7Class	ChatBasicRequestPacketClass	7	6	1	0.00013	t2fix	A	0	6	15	4.1e-17	keep
 Packet_00A8Class	ChatProxyLoginPacketClass	9	8	1	0.00013	r1	A	0	8	291000	6.1e-18	keep
 Packet_00A9Class	ChatProxyRequestPacketClass	10	8	1	0.0002	r1	A	0	8	291000	2.1e-16	keep
 Packet_00AAClass	ChatProxyResponsePacketClass	9	7	1	0.00037	r1	A	0	7	291000	3.6e-13	keep
@@ -263,6 +263,7 @@ UIMFDClass	MFDInterface	31	8	1	0.00027	t2fix	A	0	8	10	1.7e-16	keep
 UIManuClass	ManufacturingInterface	33	3	1	0.00031	contained0	A	0	3	308	0.0021	weak
 UIMissnClass	MissionInterface	17	9	1	0.00018	t2fix	A	0	8	15	3.4e-19	keep
 UIPTradeClass	PlayerTradeInterface	21	9	1	0.00024	t2fix	A	0	9	15	3.2e-20	keep
+UIPdaCargoClass	PDACargoInterface	2	2	1	0.00024	n3c2	C	0	2	169	1.3e-05	keep
 UIPingClass	PingInterface	12	7	1	0.00012	t2fix	A	0	7	13	2.4e-17	keep
 UIPlayerOptClass	PlayerOptionsInterface	29	12	1	0.00024	t2fix	A	0	12	10	2.6e-26	keep
 UIPopupBrowserClass	PopupBrowserInterface	10	7	1	0.00027	t2fix	A	0	7	15	6.1e-18	keep
