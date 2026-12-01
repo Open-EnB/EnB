@@ -7,7 +7,7 @@ comment. The function is the next signature after a comment at column 0, otherwi
 above the line (best effort: check the line). Regenerate with `python tools/re/notexact.py`;
 edit the comments in the code, not this file.
 
-316 entries in 178 files.
+315 entries in 177 files.
 
 | File:line | Function | Form | Comment |
 |---|---|---|---|
@@ -253,7 +253,6 @@ edit the comments in the code, not this file.
 | `app/packets/pkupdate.h:113` | `?` | mention | NOT EXACT) |
 | `app/shared/attrib_dir.cpp:196` | `AttributeDirectory::Attach_Mod` | marker | NOT EXACT: register-only (one fxch before the inlined Calculate's fadd); the info local makes the client's order (Get_Info before the mod's copy), AttributeInfo::Attach_Mod's dead read its insert call |
 | `app/shared/attrib_dir.cpp:690` | `AttributeInfo::Notify` | marker | NOT EXACT: order-only (explain.py): the same 205 instructions with the end iterator kept in a local (begin() inlined as the client's, frame 0x28); the client keeps value, the callback iterator's address and this in other stack slots and hoists two of Recalculate's stores |
-| `app/shared/auxdata/delta_time.cpp:94` | `DurationAccessorClass::Get` | marker | NOT EXACT: the zero time is a function-local static the client destroys at exit (atexit 0x4A8590: its DurationClass has a destructor ours lacks); the 64-bit arithmetic follows the client's order |
 | `app/shared/auxdata/encode.cpp:64` | `UpdateCollectorClass::Visit` | marker | NOT EXACT: frame, the client keeps the bool in the argument slot (frame 0xC, ours 0x10) |
 | `app/shared/auxdata/encode.cpp:128` | `UpdateCollectorClass::Visit` | marker | NOT EXACT: shape, the client places the sent test after the return (ours inline) |
 | `app/shared/auxdata/encode.cpp:729` | `DeltaListClass::Add` | marker | NOT EXACT: the client loads Count between the two loads of Tail (`*Tail` then `->Next`); tried: Count first, `++Count`, the new in the assignment. |

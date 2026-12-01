@@ -51,5 +51,6 @@ public:
 
 void Load_Actions(const char *filename);	// 0x6766E0: 'action.ini'  // NAME 3 agree qwen+sonnet [filename 2 builder]; was Unknown_6766E0
 void Unload_Actions();	// 0x676A00: Load_Actions undone  // NAME 3 agree qwen+sonnet; was Unknown_676A00
+int Get_Action_Count();	// 0x676A50: the entries' count (extern with no caller in the client: declared for other files)  // NAME 3 agree qwen+sonnet; was Unknown_676A50
 
 #endif

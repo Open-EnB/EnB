@@ -91,9 +91,9 @@ static KVAccessorClass<unsigned int> *Make_Accessor(DurationClass *duration)
 	return new DurationAccessorClass(duration);
 }
 
-// NOT EXACT: the zero time is a function-local static the client destroys at exit (atexit
-// 0x4A8590: its DurationClass has a destructor ours lacks); the 64-bit arithmetic follows the
-// client's order
+// 0x4A83B0: the units go through duration.h's conversions: time() as SecondsClass made
+// milliseconds (the multiply by 1000), the sum as MillisecondsClass made seconds (the divide);
+// the zero time is a function-local static (atexit 0x4A8590)
 const unsigned int &DurationAccessorClass::Get()
 {
 	static DurationClass zero(0);
@@ -101,9 +101,9 @@ const unsigned int &DurationAccessorClass::Get()
 		Result = 0;
 		return Result;
 	}
-	unsigned int ticks = Get_Milliseconds();
-	__int64 now = (__int64)time(NULL) * 1000;
-	DurationClass seconds((now + Duration->Time - ticks) / 1000);
+	unsigned __int64 ticks = Get_Milliseconds();	// NAME 2 builder: Get_Milliseconds' value
+	MillisecondsClass now = SecondsClass(time(NULL));	// NAME 2 builder: the wall-clock time
+	SecondsClass seconds(MillisecondsClass(now.Time + Duration->Time - ticks));	// NAME 2 builder: its unit
 	Result = seconds.Get();
 	return Result;
 }
