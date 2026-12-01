@@ -2573,6 +2573,13 @@ Edit scripts:
   lines: grep for them), every declaration on its changed lines untagged in `declcensus.py --changed` (a tagging pass,
   generator output included), and a rename reaching auxroots.py's output must keep the generator's committed tag form
   or test_auxroots_gen fails.
+* **A NOT EXACT marker the progress card can place** names its function's address right after the words
+  (`NOT EXACT 0x9182C0: ...`) or sits in a comment block with the function's `// 0xADDR` line; "NOT" and "EXACT"
+  split across two lines never match, and an address no start list knows is not placed. In an EA-derived file the
+  marker goes in the end-of-file `// EnB:` block.
+* **A split-suspect class row can rest on one wrong anchor** (a t1c-ptrref hit with a pointer where STL's
+  signature has `const T &`): re-hash with the real signature before treating it as two classes; a wrong anchor
+  is retracted in a scratch state and settled with `loop.py --state` (gapguess skips anchors).
 * **Run the doc generators only after a merge's conflicts are resolved and staged:** while the index still
   holds a file's three conflict stages, `names.py` and `notexact.py` read each of them (PR #403's merge of
   master: names-review.md tripled rows, 1,492 duplicate lines, not-exact.md 234 entries for 224) and the
