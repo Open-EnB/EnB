@@ -508,7 +508,7 @@ void UIManuClass::Unknown_60()
 		}
 		if (Unknown0BA4 == 2) {
 			DeltaTemplateClass<UnknownB01394Enum> *validity;	// the name's scope ends before 0x5B3640: the client's frame 0x3C (its inlined 0x5B3580 name shares this block slot)
-			{ AuxDataName name("Validity"); validity = Unknown_Find_Set_Field<DeltaTemplateClass<UnknownB01394Enum> >((DeltaContainer *)TargetAuxData, name); }
+			{ AuxDataName name("Validity"); validity = Unknown_Find_Set_Field<DeltaTemplateClass<UnknownB01394Enum> >((DeltaContainer *)TargetAuxData, name); }	// NAME 2 builder
 			if (Is_Validity_Attempt(validity->Value)) {
 				Unknown0BA4 = 0;
 				Unknown_5B1AF0(4, true, Unknown_B81880[1]);
@@ -674,7 +674,7 @@ void UIManuClass::Unknown_5B1C20(int level)
 			RowNameTexts[i]->Unknown4E4 = true;
 		}
 		AuxDataName name("KnownFormula");
-		UIManuListClass *list = Unknown_Find_Set_Field<UIManuListClass>((DeltaContainer *)TargetAuxData, name);
+		UIManuListClass *list = Unknown_Find_Set_Field<UIManuListClass>((DeltaContainer *)TargetAuxData, name);	// NAME 2 builder
 
 
 
@@ -1458,9 +1458,9 @@ void UIManuClass::Unknown_5B4B10()
 	}
 	Unknown_5B1AF0(1, true, cost.Amount_As_Text(false).c_str());
 
-	DeltaTemplateClass<float> *min; { AuxDataName name("MinimumQuality"); min = Unknown_Find_Set_Field<DeltaTemplateClass<float> >((DeltaContainer *)TargetAuxData, name); }
-	DeltaTemplateClass<float> *max; { AuxDataName name("MaximumQuality"); max = Unknown_Find_Set_Field<DeltaTemplateClass<float> >((DeltaContainer *)TargetAuxData, name); }
-	DeltaTemplateClass<float> *expected = Unknown_Find_Valid<DeltaTemplateClass<float> >(TargetAuxData, "ExpectedQuality"); ((DeltaContainer *)TargetAuxData)->Children.size(); ((DeltaContainer *)TargetAuxData)->Children.size(); ((DeltaContainer *)TargetAuxData)->Children.size(); ((DeltaContainer *)TargetAuxData)->Children.size();	// not the client's: four dead size reads (D272; five with this file's old find copy) after this site spend the budget backwards: this find goes out of line as the client's 0x546710 and the filter's inlines (exact at 5 with the block-scoped names; 4 res 34, 6 a cliff)
+	DeltaTemplateClass<float> *min; { AuxDataName name("MinimumQuality"); min = Unknown_Find_Set_Field<DeltaTemplateClass<float> >((DeltaContainer *)TargetAuxData, name); }	// NAME 2 builder [min, name]
+	DeltaTemplateClass<float> *max; { AuxDataName name("MaximumQuality"); max = Unknown_Find_Set_Field<DeltaTemplateClass<float> >((DeltaContainer *)TargetAuxData, name); }	// NAME 2 builder [max, name]
+	DeltaTemplateClass<float> *expected = Unknown_Find_Valid<DeltaTemplateClass<float> >(TargetAuxData, "ExpectedQuality"); ((DeltaContainer *)TargetAuxData)->Children.size(); ((DeltaContainer *)TargetAuxData)->Children.size(); ((DeltaContainer *)TargetAuxData)->Children.size(); ((DeltaContainer *)TargetAuxData)->Children.size();	// not the client's: four dead size reads (D272; five with this file's old find copy) after this site spend the budget backwards: this find goes out of line as the client's 0x546710 and the filter's inlines (exact at 5 with the block-scoped names; 4 res 34, 6 a cliff)  // NAME 2 builder
 
 
 
@@ -1500,7 +1500,7 @@ void UIManuClass::Unknown_5B4B10()
 	}
 	Unknown_5B1AF0(3, true, text);
 
-	UIManuTechLevelFilterClass *filter; { AuxDataName name("TechLevelFilterBitfield"); filter = Unknown_Find_Set_Field<UIManuTechLevelFilterClass>((DeltaContainer *)TargetAuxData, name); }	// a named, block-scoped name: the client re-addresses it (lea) after Get_Lookup, a temporary's ctor result would be kept in esi
+	UIManuTechLevelFilterClass *filter; { AuxDataName name("TechLevelFilterBitfield"); filter = Unknown_Find_Set_Field<UIManuTechLevelFilterClass>((DeltaContainer *)TargetAuxData, name); }	// a named, block-scoped name: the client re-addresses it (lea) after Get_Lookup, a temporary's ctor result would be kept in esi  // NAME 2 builder [filter, name]
 	if (filter) { unsigned int bits = filter->Value;
 		for (int i = 1; i < 10; i++) {
 			Set_Tech_Level_Filter(i, (bits & (1 << (i - 1))) != 0, 1);
@@ -1517,7 +1517,7 @@ static std::string Get_Manufacture_Target_Name(DeltaContainer *auxdata, ClientCl
 	FAIL_IF(!auxdata) return(unknown_item);
 	FAIL_IF(!client) return(unknown_item);
 	AuxDataName name("ManufactureTarget");
-	UIManuComponentsClass *target_item_auxdata_set = Unknown_Find_Set_Field<UIManuComponentsClass>(auxdata, name);
+	UIManuComponentsClass *target_item_auxdata_set = Unknown_Find_Set_Field<UIManuComponentsClass>(auxdata, name);	// NAME 2 builder
 	FAIL_IF(!target_item_auxdata_set) return(unknown_item);
 	target_item_auxdata_set->Children.begin();	// not the client's: a dead read (D130 / D272) spends the inline budget the client spent (the find out of line, 0x5B7050; begin() costs one expansion, Get_Size two: with Get_Size the '!item_template' copy's _Tidy stays a call)
 

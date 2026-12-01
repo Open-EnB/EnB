@@ -105,7 +105,7 @@ bool ClientItemPropertySpecialProfessionRequirementClass::Is_Usable()
 	DeltaContainer *aux_data = (DeltaContainer *)SpaceClient->AuxData;
 	FAIL_IF(!aux_data) return(false);
 	AuxDataName name("RPGInfo.Profession");
-	DeltaTemplateClass<ProfessionType> *profession_aux_data = Unknown_Find_Set_Field<DeltaTemplateClass<ProfessionType> >(aux_data, name);
+	DeltaTemplateClass<ProfessionType> *profession_aux_data = Unknown_Find_Set_Field<DeltaTemplateClass<ProfessionType> >(aux_data, name);	// NAME 2 builder
 	FAIL_IF(!profession_aux_data) return(false);
 	if (Professions & (1 << profession_aux_data->Value)) { return(false); } return(true);
 }

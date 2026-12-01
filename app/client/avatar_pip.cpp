@@ -213,7 +213,7 @@ bool AvatarPipClass::Update_Avatar(const char *name, unsigned id, AvatarClass *a
 			if (id) {
 				avatar_id = id;
 			} else {
-				DeltaTemplateClass<int> *npc_id = Unknown_Find_Set_Field<DeltaTemplateClass<int> >((DeltaContainer *)aux, "PIPAvatarID");
+				DeltaTemplateClass<int> *npc_id = Unknown_Find_Set_Field<DeltaTemplateClass<int> >((DeltaContainer *)aux, "PIPAvatarID");	// NAME 2 builder: the 'PIPAvatarID' field
 
 
 

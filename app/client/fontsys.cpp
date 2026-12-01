@@ -412,7 +412,7 @@ static inline void Pass_Vertex_Color(FontSys *f, float r, float g, float b, floa
 
 static inline void Apply_Shader(FontSys *f) { ShaderClass shader; f->Unknown_6D5F40(shader); f->Set_Shader(shader); }	// NAME 3 agree qwen+sonnet: inline only (Update_Text)
 
-
+static inline void Append_Ellipsis(StringClass &text, bool on) { if (on) { text += "..."; text.Peek_Buffer(); } }	// NAME 3 agree qwen+sonnet; was Append_Dots: inline only: Update_Text's "..." (the client calls the += copy's Get_Length and Store_Length, 0x6D676E / 0x6D679B); the dead read is the layer's budget (D272)
 
 /*
 **	0x6D64C0 FontSys::Update_Text (the client's profile label): with unknown set (Render) it runs the delay (0x6D60C0),
@@ -472,7 +472,7 @@ void FontSys::Update_Text(int unknown)
 			if (refresh) {
 				StringClass text = Info.Text;		// flat: the client inlines the copy's first Get_Length (0x6D6719) and calls operator=
 				// Unknown_6D8650() + WWMath::Max spend the budget that sends operator= out of line (0x6D6753)
-				if (Unknown406) { text += "..."; text.Peek_Buffer(); }
+				Append_Ellipsis(text, Unknown406);
 				char *buffer = text.Get_Buffer(text.Get_Length());
 				Font.Peek()->XSpacing = Font.Peek()->MinXSpacing;
 				Unknown4C4 = TextTexture.Unknown_6D8DC0(&Font, buffer, 0);

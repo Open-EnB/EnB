@@ -57,7 +57,7 @@ RefCountPtr<UIMFDExtendedContextClass> Unknown_5BF790(ClientObjectClass *self, C
 	DeltaPlayerClass *avatar_aux_data = player->AuxData;
 	FAIL_IF(0 == avatar_aux_data)
 		return(NULL);
-	{ AuxDataName name("RPGInfo.Skills"); DeltaItemArrayClass<DeltaSkill> *skills = Unknown_Find_Set_Field<DeltaItemArrayClass<DeltaSkill> >(avatar_aux_data, name);
+	{ AuxDataName name("RPGInfo.Skills"); DeltaItemArrayClass<DeltaSkill> *skills = Unknown_Find_Set_Field<DeltaItemArrayClass<DeltaSkill> >(avatar_aux_data, name);	// NAME 2 builder [name, skills]
 
 
 	FAIL_IF(0 == skills)

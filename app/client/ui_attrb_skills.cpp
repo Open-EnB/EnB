@@ -526,9 +526,9 @@ void AttributeSkillsInterface::Unknown_54B140()
 	}
 	if (slider) {
 			if (UnknownE4) {
-				UnknownD4->Set_Value(UnknownD8->Value, false);
+				UnknownD4->Set_Value(UnknownD8->Get_Value(), false);
 			} else {
-				UnknownD8->Set_Value(UnknownD4->Value, false);
+				UnknownD8->Set_Value(UnknownD4->Get_Value(), false);
 			}
 			MaximizeButton->Enable(false);
 			MinimizeButton->Enable(false);

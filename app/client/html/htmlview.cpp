@@ -1782,7 +1782,7 @@ void HTMLViewer::Draw_Line_16(int x1, int y1, int x2, int y2, int clipx, int cli
 }
 #pragma auto_inline(on)
 
-#pragma auto_inline(off)
+
 // A tag attribute's value from offset on: quoted ("...") or up to the next delimiter; the offset after it, or -1.
 static int Get_Value(int offset, Wstring &tag, Wstring &value)
 {
@@ -1796,10 +1796,10 @@ static int Get_Value(int offset, Wstring &tag, Wstring &value)
 			return -1;
 		value.set(end - cptr, cptr);
 		return end - tag.get() + 1;
+	} else {
+		return tag.getToken(offset, " =\t\r\n", value);
 	}
-	return tag.getToken(offset, " =\t\r\n", value);
 }
-#pragma auto_inline(on)
 
 
 /*
@@ -1841,8 +1841,8 @@ static int Get_Value(int offset, Wstring &tag, Wstring &value)
 **	  if / else chain of tag names (p, font, br, a, title, i, b / strong, center, table, tr, td, h1-h4, /hN,
 **	  body, hr, ul, li, img); <td> lays its cell out in a child block by recursing, and </td> returns the
 **	  characters used. Its assert (body background with no link of that name) on line 926. Get_Value
-**	  0x7784D0 exact: defined after Draw_Line_24 under auto_inline(off) (VC6 inlines it otherwise, also
-**	  when it is defined last). Not yet: the client keeps ArrayList<HtmlItemStruct *>::add 0x778CF0 (the
+**	  0x7784D0 exact: defined after Draw_Line_24, its token return the explicit else (VC6 inlines it
+**	  otherwise, also when it is defined last; BD3, was an auto_inline(off) bracket). Not yet: the client keeps ArrayList<HtmlItemStruct *>::add 0x778CF0 (the
 **	  table's item) and growVector copies (0x778EB0 int, 0x778F80 HtmlBlockClass *, 0x779050 HtmlImageClass *,
 **	  0x779120 HtmlItemStruct *, by their callers) out of line: an inline budget (explain.py).
 **	  PT2 (2026-11-19, the client's bytes): every loop is top-tested with one call (while (true) with the

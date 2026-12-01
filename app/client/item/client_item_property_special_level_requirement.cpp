@@ -96,13 +96,13 @@ bool ClientItemPropertySpecialLevelRequirementClass::Is_Usable()
 
 	if (Kind == KIND_TOTAL) {
 		AuxDataName name("RPGInfo");
-		DeltaRPGInfoClass *rpg_aux_data = Unknown_Find_Set_Field<DeltaRPGInfoClass>(aux_data, name);
+		DeltaRPGInfoClass *rpg_aux_data = Unknown_Find_Set_Field<DeltaRPGInfoClass>(aux_data, name);	// NAME 2 builder
 
 		FAIL_IF(!rpg_aux_data) return(false);
 	} else {
 		std::string field = std::string("RPGInfo.") + Kind_Name(Kind) + "Level";
 		AuxDataName name(field.c_str());
-		DeltaTemplateClass<int> *level_aux_data = Unknown_Find_Set_Field<DeltaTemplateClass<int> >(aux_data, name);
+		DeltaTemplateClass<int> *level_aux_data = Unknown_Find_Set_Field<DeltaTemplateClass<int> >(aux_data, name);	// NAME 2 builder
 
 
 

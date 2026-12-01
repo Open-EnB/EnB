@@ -61,7 +61,7 @@ int SkillDataClass::Get_Skill_Points()
 
 	FAIL_IF(!Peek_Aux_Data()) return(0);
 	AuxDataName name("RPGInfo.SkillPoints");
-	DeltaTemplateClass<int> *int_ptr = Unknown_Find_Set_Field<DeltaTemplateClass<int> >(Peek_Aux_Data(), name);
+	DeltaTemplateClass<int> *int_ptr = Unknown_Find_Set_Field<DeltaTemplateClass<int> >(Peek_Aux_Data(), name);	// NAME 1 neutral: restates the type
 	FAIL_IF(!int_ptr) return(0);
 	return(int_ptr->Value);
 }
@@ -70,7 +70,7 @@ int SkillDataClass::Get_Skill_Points()
 int SkillDataClass::Get_Skill_Powerup_Start()
 {
 	FAIL_IF(!Peek_Aux_Data()) return(0);
-	AuxDataName name("RPGInfo.SkillPowerupStart"); DeltaTemplateClass<DurationClass> *time_ptr = Unknown_Find_Set_Field<DeltaTemplateClass<DurationClass> >(Peek_Aux_Data(), name);
+	AuxDataName name("RPGInfo.SkillPowerupStart"); DeltaTemplateClass<DurationClass> *time_ptr = Unknown_Find_Set_Field<DeltaTemplateClass<DurationClass> >(Peek_Aux_Data(), name);	// NAME 2 builder [name, time_ptr]
 	FAIL_IF(!time_ptr) return(0);
 	return(time_ptr->Value.Get());
 }
@@ -78,7 +78,7 @@ int SkillDataClass::Get_Skill_Powerup_Start()
 int SkillDataClass::Get_Skill_Powerup_End()
 {
 	FAIL_IF(!Peek_Aux_Data()) return(0);
-	AuxDataName name("RPGInfo.SkillPowerupEnd"); DeltaTemplateClass<DurationClass> *time_ptr = Unknown_Find_Set_Field<DeltaTemplateClass<DurationClass> >(Peek_Aux_Data(), name);
+	AuxDataName name("RPGInfo.SkillPowerupEnd"); DeltaTemplateClass<DurationClass> *time_ptr = Unknown_Find_Set_Field<DeltaTemplateClass<DurationClass> >(Peek_Aux_Data(), name);	// NAME 2 builder [name, time_ptr]
 	FAIL_IF(!time_ptr) return(0);
 	return(time_ptr->Value.Get());
 }
@@ -88,7 +88,7 @@ int SkillDataClass::Get_Skill_Powerup_Ability_Number()
 {
 	FAIL_IF(!Peek_Aux_Data()) return(0);
 	AuxDataName name("RPGInfo.SkillPowerupAbilityNumber");
-	DeltaTemplateClass<int> *int_ptr = Unknown_Find_Set_Field<DeltaTemplateClass<int> >(Peek_Aux_Data(), name);
+	DeltaTemplateClass<int> *int_ptr = Unknown_Find_Set_Field<DeltaTemplateClass<int> >(Peek_Aux_Data(), name);	// NAME 1 neutral: restates the type
 	FAIL_IF(!int_ptr) return(0);
 	return(int_ptr->Value);
 }

@@ -82,7 +82,7 @@ const char *KVListClass::Get_Value_String(const char *key)
 		G_ASSERT(key);
 		return 0;
 	}
-	KVPairClass *pair = Find(key);
+	KVPairClass *pair = Find(key);	// NAME 2 builder
 	return pair != 0 ? Pair_Value_String(pair) : 0;
 }
 
