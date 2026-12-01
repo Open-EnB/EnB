@@ -33,10 +33,10 @@ class DeltaListNodeClass : public AutoPoolClass<DeltaListNodeClass, 256>  // NAM
 {
 public:
 	DeltaListNodeClass(DeltaClass *delta)
+		: Delta(delta), Next(0)
 	{
-		Next = 0;
-		Delta = delta;
 	}
+
 
 	DeltaClass *Delta;					// +0x00  // NAME 2: describes what it does
 	DeltaListNodeClass *Next;			// +0x04  // NAME 2: describes what it does
