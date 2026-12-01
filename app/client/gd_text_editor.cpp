@@ -433,7 +433,7 @@ bool TextEditorGadget::Cursor_Up(bool update)
 	return moved;
 }
 
-#pragma auto_inline(off)	// Cursor_Down 0x672E40 out of line: the client calls it from 0x672120 and Page_Down 0x672FF0
+
 // @0x672E40
 bool TextEditorGadget::Cursor_Down(bool update)
 {
@@ -441,7 +441,13 @@ bool TextEditorGadget::Cursor_Down(bool update)
 	if (CursorLine + 1 < LineCount) {
 		int rest = strlen(Split->Get(CursorLine)) - CursorColumn;
 		int next = strlen(Split->Get(CursorLine + 1));
-		Edit->Move_Cursor(CursorColumn >= next ? next + rest : CursorColumn + rest);
+		int move;
+		if (CursorColumn >= next) {
+			move = next + rest;
+		} else {
+			move = CursorColumn + rest;
+		}
+		Edit->Move_Cursor(move);
 		moved = true;
 	}
 	if (update) {
@@ -449,7 +455,7 @@ bool TextEditorGadget::Cursor_Down(bool update)
 	}
 	return moved;
 }
-#pragma auto_inline(on)
+
 
 // @0x672F00
 bool TextEditorGadget::Page_Up()
