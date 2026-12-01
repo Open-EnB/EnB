@@ -433,7 +433,7 @@ void AttributesPanelClass::Update_XP_Debt(bool all)
 **	entries 223-225: permstr.h's static, <string>'s initialiser 0x548190, the numbering 0x548210); permstr.h's static
 **	0x548260 opens the next object, so the skill panel below now lives in ui_attrb_skill_panel.cpp. Then the skill panel at ui_attrb_skills.cpp's
 **	+0xFC (SkillPanelClass): the constructor 0x5482B0, the deleting destructor 0x548410, the destructor 0x548440, slots
-**	+0x54 0x548610 and +0x68 0x548C50, 0x5494E0 exact (auto_inline(off) around it: 0x548D60 calls it out of line); 0x548D60
+**	+0x54 0x548610 and +0x68 0x548C50, 0x5494E0 exact (written as if / else, 0x548D60 calls it out of line); 0x548D60
 **	(the selected skill's texts, called by ui_attrb_skills.cpp) NOT EXACT: the title's colour stores (tried: Vector3
 **	assignment, Set, a FontSys pointer helper, a reference to +0x494, a local pointer, memcpy, a chained Set returning the
 **	struct; attempts.csv). Its flags are bit fields read through bool accessors (the client's word load, shr, test 1;

@@ -563,7 +563,7 @@ void UIInvClass::Unknown_5A00C0(int *count, std::string *name)
 
 
 
-#pragma auto_inline(off)
+
 // 0x5A02E0
 bool UIInvClass::Buy_Item(bool arg)
 {
@@ -575,11 +575,11 @@ bool UIInvClass::Buy_Item(bool arg)
 	if (arg) {
 		InvDataClass *inv = SlotData->Unknown_10();
 		ItemTemplateClass *item = inv->Unknown_688830()->Get_Item(slot, false);	// NAME 2 builder: the slot's item template
-		if (item) num = item->MaxStack;	// (0x5A02E0 is out of line through auto_inline(off) at its definition: the client calls it at all four sites, 0x5A0740 twice; the dead item->Name.size() of before 2026-11-19 did the same)
+		if (item) num = item->MaxStack;	// (0x5A02E0 is out of line, its result in a local: the client calls it at all four sites, 0x5A0740 twice; the dead item->Name.size() of before 2026-11-19 did the same)
 	}
-	return(InvTransaction->Unknown_690AA0(InvType, slot, num, true, 1, -1));
+	bool result = InvTransaction->Unknown_690AA0(InvType, slot, num, true, 1, -1);	// NAME 2 builder: the transaction started
+	return(result);
 }
-#pragma auto_inline(on)
 
 
 

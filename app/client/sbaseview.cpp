@@ -483,10 +483,11 @@ done:
 
 // 0x69D930: ViewRObjs[type] out of its scene (0 the view's +0x1C, 1 +0x70, 2 +0x78), then released (the client
 // calls it from 0x69D9D0 and 0x69DC60, never inlined: auto-inlining off for it)
-#pragma auto_inline(off)
+
 void StarbaseViewClass::Unknown_69D930(int type)
 {
 	if (ViewRObjs[type]) {
+		RenderObjClass *robj = ViewRObjs[type].Peek();	// NAME 2 builder: the model taken out of its scene
 		switch (type) {
 			case 0:
 				Unknown1C->Remove_Render_Object(ViewRObjs[0].Peek());
@@ -495,13 +496,12 @@ void StarbaseViewClass::Unknown_69D930(int type)
 				Unknown70->Remove_Render_Object(ViewRObjs[1].Peek());
 				break;
 			case 2:
-				Unknown78->Remove_Render_Object(ViewRObjs[2].Peek());
+				Unknown78->Remove_Render_Object(robj);
 				break;
 		}
 		ViewRObjs[type] = NULL;
 	}
 }
-#pragma auto_inline(on)
 
 
 
