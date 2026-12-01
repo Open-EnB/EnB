@@ -7,11 +7,11 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 
 | Score | Meaning | Names | Of them in the old form |
 |---|---|---|---|
-| 5 | the client names it (a string, RTTI, an assert, `__FILE__`, the thunk order) | 1333 | 664 |
+| 5 | the client names it (a string, RTTI, an assert, `__FILE__`, the thunk order) | 1334 | 664 |
 | 4 | unused | 0 | 0 |
-| 3 | two models agree, and the name follows the conventions | 6349 | 0 |
-| 2 | one namer's description of what it is or does | 5280 | 3268 |
-| 1 | does not describe: a placeholder, a filler name (untagged declarations score 1 too: declcensus.py) | 18974 | 5515 |
+| 3 | two models agree, and the name follows the conventions | 6350 | 0 |
+| 2 | one namer's description of what it is or does | 5288 | 3268 |
+| 1 | does not describe: a placeholder, a filler name (untagged declarations score 1 too: declcensus.py) | 18979 | 5515 |
 
 ## For review (score 3 and below)
 
@@ -2908,40 +2908,40 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown_6CCE60` | `app/client/fontsys.h:92` | neutral (D10) |
 | 1 | `Unknown_6CDAB0` | `app/client/fontsys.h:93` | neutral (D10) |
 | 1 | `Unknown_6D5B10` | `app/client/fontsys.h:95` | neutral (D10) |
-| 1 | `Unknown_6CE4E0` | `app/client/fontsys.h:96` | neutral (D10) |
-| 1 | `font_index` | `app/client/fontsys.h:96` | neutral (D10) |
-| 1 | `unknown` | `app/client/fontsys.h:97` | neutral: parameter of Set_Text |
-| 1 | `format` | `app/client/fontsys.h:97` | neutral: parameter of Set_Text |
-| 1 | `Unknown250` | `app/client/fontsys.h:104` | neutral (D10) |
-| 1 | `Unknown254` | `app/client/fontsys.h:105` | neutral (D10) |
-| 1 | `Unknown270` | `app/client/fontsys.h:107` | neutral (D10) |
-| 1 | `Unknown274` | `app/client/fontsys.h:108` | neutral (D10) |
-| 1 | `Unknown2F4` | `app/client/fontsys.h:119` | neutral (D10) |
-| 1 | `Unknown301` | `app/client/fontsys.h:121` | neutral (D10) |
-| 1 | `Unknown402` | `app/client/fontsys.h:124` | neutral (D10) |
-| 1 | `Unknown403` | `app/client/fontsys.h:125` | neutral (D10) |
-| 1 | `Unknown406` | `app/client/fontsys.h:128` | neutral (D10) |
-| 1 | `Unknown409` | `app/client/fontsys.h:131` | neutral (D10) |
-| 1 | `Unknown410` | `app/client/fontsys.h:133` | neutral (D10) |
-| 1 | `Unknown418` | `app/client/fontsys.h:135` | neutral (D10) |
-| 1 | `Unknown430` | `app/client/fontsys.h:138` | neutral (D10) |
-| 1 | `Unknown440` | `app/client/fontsys.h:139` | neutral (D10) |
-| 1 | `Unknown444` | `app/client/fontsys.h:140` | neutral (D10) |
-| 1 | `Unknown448` | `app/client/fontsys.h:141` | neutral (D10) |
-| 1 | `Unknown450` | `app/client/fontsys.h:143` | neutral (D10) |
-| 1 | `Unknown454` | `app/client/fontsys.h:144` | neutral (D10) |
-| 1 | `Unknown464` | `app/client/fontsys.h:148` | neutral (D10) |
-| 1 | `Unknown470` | `app/client/fontsys.h:149` | neutral (D10) |
-| 1 | `Unknown488` | `app/client/fontsys.h:151` | neutral (D10) |
-| 1 | `Unknown4C4` | `app/client/fontsys.h:155` | neutral (D10) |
-| 1 | `Unknown4C5` | `app/client/fontsys.h:156` | neutral (D10) |
-| 1 | `Unknown4C6` | `app/client/fontsys.h:157` | neutral (D10) |
-| 1 | `Unknown4C8` | `app/client/fontsys.h:158` | neutral (D10) |
-| 1 | `Unknown4DC` | `app/client/fontsys.h:160` | neutral (D10) |
-| 1 | `Unknown4E0` | `app/client/fontsys.h:161` | neutral (D10) |
-| 1 | `Unknown4E4` | `app/client/fontsys.h:162` | neutral (D10) |
-| 1 | `Unknown4E6` | `app/client/fontsys.h:164` | neutral (D10) |
-| 1 | `Unknown4E7` | `app/client/fontsys.h:165` | neutral (D10) |
+| 1 | `Unknown_6CE4E0` | `app/client/fontsys.h:97` | neutral (D10) |
+| 1 | `font_index` | `app/client/fontsys.h:97` | neutral (D10) |
+| 1 | `unknown` | `app/client/fontsys.h:98` | neutral: parameter of Set_Text |
+| 1 | `format` | `app/client/fontsys.h:98` | neutral: parameter of Set_Text |
+| 1 | `Unknown250` | `app/client/fontsys.h:105` | neutral (D10) |
+| 1 | `Unknown254` | `app/client/fontsys.h:106` | neutral (D10) |
+| 1 | `Unknown270` | `app/client/fontsys.h:108` | neutral (D10) |
+| 1 | `Unknown274` | `app/client/fontsys.h:109` | neutral (D10) |
+| 1 | `Unknown2F4` | `app/client/fontsys.h:120` | neutral (D10) |
+| 1 | `Unknown301` | `app/client/fontsys.h:122` | neutral (D10) |
+| 1 | `Unknown402` | `app/client/fontsys.h:125` | neutral (D10) |
+| 1 | `Unknown403` | `app/client/fontsys.h:126` | neutral (D10) |
+| 1 | `Unknown406` | `app/client/fontsys.h:129` | neutral (D10) |
+| 1 | `Unknown409` | `app/client/fontsys.h:132` | neutral (D10) |
+| 1 | `Unknown410` | `app/client/fontsys.h:134` | neutral (D10) |
+| 1 | `Unknown418` | `app/client/fontsys.h:136` | neutral (D10) |
+| 1 | `Unknown430` | `app/client/fontsys.h:139` | neutral (D10) |
+| 1 | `Unknown440` | `app/client/fontsys.h:140` | neutral (D10) |
+| 1 | `Unknown444` | `app/client/fontsys.h:141` | neutral (D10) |
+| 1 | `Unknown448` | `app/client/fontsys.h:142` | neutral (D10) |
+| 1 | `Unknown450` | `app/client/fontsys.h:144` | neutral (D10) |
+| 1 | `Unknown454` | `app/client/fontsys.h:145` | neutral (D10) |
+| 1 | `Unknown464` | `app/client/fontsys.h:149` | neutral (D10) |
+| 1 | `Unknown470` | `app/client/fontsys.h:150` | neutral (D10) |
+| 1 | `Unknown488` | `app/client/fontsys.h:152` | neutral (D10) |
+| 1 | `Unknown4C4` | `app/client/fontsys.h:156` | neutral (D10) |
+| 1 | `Unknown4C5` | `app/client/fontsys.h:157` | neutral (D10) |
+| 1 | `Unknown4C6` | `app/client/fontsys.h:158` | neutral (D10) |
+| 1 | `Unknown4C8` | `app/client/fontsys.h:159` | neutral (D10) |
+| 1 | `Unknown4DC` | `app/client/fontsys.h:161` | neutral (D10) |
+| 1 | `Unknown4E0` | `app/client/fontsys.h:162` | neutral (D10) |
+| 1 | `Unknown4E4` | `app/client/fontsys.h:163` | neutral (D10) |
+| 1 | `Unknown4E6` | `app/client/fontsys.h:165` | neutral (D10) |
+| 1 | `Unknown4E7` | `app/client/fontsys.h:166` | neutral (D10) |
 | 1 | `Unknown_685680` | `app/client/fontsys_cursor.cpp:19` | untagged neutral name |
 | 1 | `unknown` | `app/client/fontsys_cursor.cpp:19` | untagged neutral name |
 | 1 | `Unknown_685AB0` | `app/client/fontsys_cursor.cpp:50` | untagged neutral name |
@@ -4137,11 +4137,13 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `HtmlLoaderClass` | `app/client/html/image/image.h:30` | the object at the view's +4 (slots +4 / +8 called) |
 | 1 | `Unknown98` | `app/client/html/unknown_htmlblock.cpp:13` | untagged neutral name |
 | 1 | `Unknown99` | `app/client/html/unknown_htmlblock.cpp:42` | untagged neutral name |
+| 1 | `Unknown_76FCC0` | `app/client/html/unknown_htmlblock.cpp:206` | untagged neutral name |
 | 1 | `Unknown08` | `app/client/html/unknown_htmlblock.h:10` | untagged neutral name |
 | 1 | `Unknown14` | `app/client/html/unknown_htmlblock.h:17` | untagged neutral name |
-| 1 | `Unknown98` | `app/client/html/unknown_htmlblock.h:70` | untagged neutral name |
-| 1 | `Unknown99` | `app/client/html/unknown_htmlblock.h:71` | untagged neutral name |
-| 1 | `Unknown9C` | `app/client/html/unknown_htmlblock.h:72` | untagged neutral name |
+| 1 | `Unknown_76FCC0` | `app/client/html/unknown_htmlblock.h:49` | neutral: unknown (no caller, no vtable) |
+| 1 | `Unknown98` | `app/client/html/unknown_htmlblock.h:71` | untagged neutral name |
+| 1 | `Unknown99` | `app/client/html/unknown_htmlblock.h:72` | untagged neutral name |
+| 1 | `Unknown9C` | `app/client/html/unknown_htmlblock.h:73` | untagged neutral name |
 | 1 | `Unknown86CRecordClass` | `app/client/influence.cpp:18` | untagged neutral name |
 | 1 | `Unknown_04` | `app/client/influence.cpp:26` | untagged neutral name |
 | 1 | `UnknownObjectInfluenceClass` | `app/client/influence.cpp:31` | untagged neutral name |
@@ -6306,6 +6308,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `DecalLibraryClass` | `app/client/sclient.h:100` | neutral (D10): 0xB8 bytes, destructor 0x618A50; decal.cpp's 0x75BE00 loads the decal INIs into it |
 | 1 | `SClientUnknown12BCClass` | `app/client/sclient.h:102` | neutral (D10): what SpaceClientClass +0x12BC points to (a virtual destructor) |
 | 1 | `ViewUnknown34MessageStruct` | `app/client/sclient.h:154` | neutral (D10): a box queued while one is shown (0x10 bytes, 0x589140) |
+| 1 | `ViewUnknown34MessageStruct` | `app/client/sclient.h:156` | neutral: the class's constructor (its class name is neutral) |
 | 1 | `Type` | `app/client/sclient.h:158` | 0x588A70's argument |
 | 1 | `Text` | `app/client/sclient.h:159` | 0x588A70's argument |
 | 1 | `FollowMouse` | `app/client/sclient.h:160` | 0x588480 centres the box on the pointer |
@@ -8964,6 +8967,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown_56C7E0` | `app/client/ui_chat_panel.cpp:1150` | untagged neutral name |
 | 1 | `Unknown_695F40` | `app/client/ui_chat_panel.cpp:1158` | untagged neutral name |
 | 1 | `Unknown_5682C0` | `app/client/ui_chat_panel.cpp:1192` | untagged neutral name |
+| 1 | `Unknown_567520` | `app/client/ui_chat_panel.cpp:1210` | untagged neutral name |
 | 1 | `Unknown_56EED0` | `app/client/ui_chat_panel.cpp:1225` | untagged neutral name |
 | 1 | `Unknown_744E70` | `app/client/ui_chat_panel.cpp:1253` | untagged neutral name |
 | 1 | `Unknown_42EC60` | `app/client/ui_chat_panel.cpp:1258` | untagged neutral name |
@@ -9036,96 +9040,97 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown_566AF0` | `app/client/ui_chat_panel.h:73` | untagged neutral name |
 | 1 | `Unknown_567760` | `app/client/ui_chat_panel.h:74` | untagged neutral name |
 | 1 | `channel` | `app/client/ui_chat_panel.h:75` | neutral |
-| 1 | `arg` | `app/client/ui_chat_panel.h:76` | neutral |
-| 1 | `Unknown_567540` | `app/client/ui_chat_panel.h:76` | untagged neutral name |
-| 1 | `Unknown_567970` | `app/client/ui_chat_panel.h:77` | untagged neutral name |
-| 1 | `event` | `app/client/ui_chat_panel.h:78` | cpacket.cpp's |
-| 1 | `channel` | `app/client/ui_chat_panel.h:78` | cpacket.cpp's |
-| 1 | `name` | `app/client/ui_chat_panel.h:78` | cpacket.cpp's |
-| 1 | `flag` | `app/client/ui_chat_panel.h:78` | cpacket.cpp's |
-| 1 | `Unknown_5679A0` | `app/client/ui_chat_panel.h:78` | untagged neutral name |
-| 1 | `code` | `app/client/ui_chat_panel.h:79` | neutral: parameter of On_Chat_Error |
-| 1 | `name` | `app/client/ui_chat_panel.h:80` | neutral |
-| 1 | `Unknown_5680B0` | `app/client/ui_chat_panel.h:80` | untagged neutral name |
-| 1 | `Unknown_5682C0` | `app/client/ui_chat_panel.h:81` | untagged neutral name |
-| 1 | `Unknown_568440` | `app/client/ui_chat_panel.h:82` | untagged neutral name |
-| 1 | `Unknown_5685C0` | `app/client/ui_chat_panel.h:83` | untagged neutral name |
-| 1 | `Unknown_568690` | `app/client/ui_chat_panel.h:84` | untagged neutral name |
-| 1 | `Unknown_694AA0` | `app/client/ui_chat_panel.h:84` | untagged neutral name |
-| 1 | `list` | `app/client/ui_chat_panel.h:85` | neutral |
-| 1 | `Unknown_5688E0` | `app/client/ui_chat_panel.h:85` | untagged neutral name |
-| 1 | `Unknown_568910` | `app/client/ui_chat_panel.h:86` | untagged neutral name |
-| 1 | `Unknown_568950` | `app/client/ui_chat_panel.h:87` | untagged neutral name |
-| 1 | `index` | `app/client/ui_chat_panel.h:88` | neutral |
-| 1 | `Unknown_5689D0` | `app/client/ui_chat_panel.h:88` | untagged neutral name |
-| 1 | `id` | `app/client/ui_chat_panel.h:89` | neutral |
-| 1 | `Unknown_5698F0` | `app/client/ui_chat_panel.h:89` | untagged neutral name |
-| 1 | `Unknown_569A00` | `app/client/ui_chat_panel.h:90` | untagged neutral name |
-| 1 | `on` | `app/client/ui_chat_panel.h:92` | what Do_Frame passes |
-| 1 | `Unknown_56BA40` | `app/client/ui_chat_panel.h:92` | untagged neutral name |
-| 1 | `Unknown_56BA80` | `app/client/ui_chat_panel.h:93` | untagged neutral name |
-| 1 | `show` | `app/client/ui_chat_panel.h:94` | neutral: parameter of Show_Message_Button |
-| 1 | `text` | `app/client/ui_chat_panel.h:94` | neutral: parameter of Show_Message_Button |
-| 1 | `Unknown_56BEF0` | `app/client/ui_chat_panel.h:95` | untagged neutral name |
-| 1 | `Unknown_56C0C0` | `app/client/ui_chat_panel.h:96` | untagged neutral name |
-| 1 | `window` | `app/client/ui_chat_panel.h:97` | neutral: parameter of Set_Chat_Window |
-| 1 | `Unknown_56C6A0` | `app/client/ui_chat_panel.h:98` | untagged neutral name |
-| 1 | `Unknown_56C7E0` | `app/client/ui_chat_panel.h:99` | untagged neutral name |
-| 1 | `event` | `app/client/ui_chat_panel.h:100` | neutral |
-| 1 | `Unknown_56C730` | `app/client/ui_chat_panel.h:100` | untagged neutral name |
+| 1 | `Unknown_567520` | `app/client/ui_chat_panel.h:76` | neutral: what it was for is unknown |
+| 1 | `arg` | `app/client/ui_chat_panel.h:77` | neutral |
+| 1 | `Unknown_567540` | `app/client/ui_chat_panel.h:77` | untagged neutral name |
+| 1 | `Unknown_567970` | `app/client/ui_chat_panel.h:78` | untagged neutral name |
+| 1 | `event` | `app/client/ui_chat_panel.h:79` | cpacket.cpp's |
+| 1 | `channel` | `app/client/ui_chat_panel.h:79` | cpacket.cpp's |
+| 1 | `name` | `app/client/ui_chat_panel.h:79` | cpacket.cpp's |
+| 1 | `flag` | `app/client/ui_chat_panel.h:79` | cpacket.cpp's |
+| 1 | `Unknown_5679A0` | `app/client/ui_chat_panel.h:79` | untagged neutral name |
+| 1 | `code` | `app/client/ui_chat_panel.h:80` | neutral: parameter of On_Chat_Error |
+| 1 | `name` | `app/client/ui_chat_panel.h:81` | neutral |
+| 1 | `Unknown_5680B0` | `app/client/ui_chat_panel.h:81` | untagged neutral name |
+| 1 | `Unknown_5682C0` | `app/client/ui_chat_panel.h:82` | untagged neutral name |
+| 1 | `Unknown_568440` | `app/client/ui_chat_panel.h:83` | untagged neutral name |
+| 1 | `Unknown_5685C0` | `app/client/ui_chat_panel.h:84` | untagged neutral name |
+| 1 | `Unknown_568690` | `app/client/ui_chat_panel.h:85` | untagged neutral name |
+| 1 | `Unknown_694AA0` | `app/client/ui_chat_panel.h:85` | untagged neutral name |
+| 1 | `list` | `app/client/ui_chat_panel.h:86` | neutral |
+| 1 | `Unknown_5688E0` | `app/client/ui_chat_panel.h:86` | untagged neutral name |
+| 1 | `Unknown_568910` | `app/client/ui_chat_panel.h:87` | untagged neutral name |
+| 1 | `Unknown_568950` | `app/client/ui_chat_panel.h:88` | untagged neutral name |
+| 1 | `index` | `app/client/ui_chat_panel.h:89` | neutral |
+| 1 | `Unknown_5689D0` | `app/client/ui_chat_panel.h:89` | untagged neutral name |
+| 1 | `id` | `app/client/ui_chat_panel.h:90` | neutral |
+| 1 | `Unknown_5698F0` | `app/client/ui_chat_panel.h:90` | untagged neutral name |
+| 1 | `Unknown_569A00` | `app/client/ui_chat_panel.h:91` | untagged neutral name |
+| 1 | `on` | `app/client/ui_chat_panel.h:93` | what Do_Frame passes |
+| 1 | `Unknown_56BA40` | `app/client/ui_chat_panel.h:93` | untagged neutral name |
+| 1 | `Unknown_56BA80` | `app/client/ui_chat_panel.h:94` | untagged neutral name |
+| 1 | `show` | `app/client/ui_chat_panel.h:95` | neutral: parameter of Show_Message_Button |
+| 1 | `text` | `app/client/ui_chat_panel.h:95` | neutral: parameter of Show_Message_Button |
+| 1 | `Unknown_56BEF0` | `app/client/ui_chat_panel.h:96` | untagged neutral name |
+| 1 | `Unknown_56C0C0` | `app/client/ui_chat_panel.h:97` | untagged neutral name |
+| 1 | `window` | `app/client/ui_chat_panel.h:98` | neutral: parameter of Set_Chat_Window |
+| 1 | `Unknown_56C6A0` | `app/client/ui_chat_panel.h:99` | untagged neutral name |
+| 1 | `Unknown_56C7E0` | `app/client/ui_chat_panel.h:100` | untagged neutral name |
 | 1 | `event` | `app/client/ui_chat_panel.h:101` | neutral |
-| 1 | `sender` | `app/client/ui_chat_panel.h:101` | neutral |
-| 1 | `Unknown_56C7B0` | `app/client/ui_chat_panel.h:101` | untagged neutral name |
-| 1 | `UnknownA0` | `app/client/ui_chat_panel.h:103` | untagged neutral name |
-| 1 | `UnknownD8` | `app/client/ui_chat_panel.h:107` | untagged neutral name |
-| 1 | `UnknownDC` | `app/client/ui_chat_panel.h:108` | untagged neutral name |
-| 1 | `UnknownE0` | `app/client/ui_chat_panel.h:109` | untagged neutral name |
-| 1 | `UnknownE4` | `app/client/ui_chat_panel.h:110` | untagged neutral name |
-| 1 | `UnknownE8` | `app/client/ui_chat_panel.h:111` | untagged neutral name |
-| 1 | `UnknownEC` | `app/client/ui_chat_panel.h:112` | untagged neutral name |
-| 1 | `UnknownF0` | `app/client/ui_chat_panel.h:113` | untagged neutral name |
-| 1 | `UnknownF4` | `app/client/ui_chat_panel.h:114` | untagged neutral name |
-| 1 | `UnknownF8` | `app/client/ui_chat_panel.h:115` | untagged neutral name |
-| 1 | `Get_UnknownF8` | `app/client/ui_chat_panel.h:116` | neutral (D10): the member it returns |
-| 1 | `UnknownFC` | `app/client/ui_chat_panel.h:117` | untagged neutral name |
-| 1 | `Unknown100` | `app/client/ui_chat_panel.h:118` | untagged neutral name |
-| 1 | `Unknown108` | `app/client/ui_chat_panel.h:120` | untagged neutral name |
-| 1 | `Unknown10C` | `app/client/ui_chat_panel.h:121` | untagged neutral name |
-| 1 | `Unknown10D` | `app/client/ui_chat_panel.h:122` | untagged neutral name |
-| 1 | `Unknown114` | `app/client/ui_chat_panel.h:124` | untagged neutral name |
-| 1 | `Unknown118` | `app/client/ui_chat_panel.h:125` | untagged neutral name |
-| 1 | `Unknown11C` | `app/client/ui_chat_panel.h:126` | untagged neutral name |
-| 1 | `Unknown120` | `app/client/ui_chat_panel.h:127` | untagged neutral name |
-| 1 | `Unknown134` | `app/client/ui_chat_panel.h:129` | untagged neutral name |
-| 1 | `Unknown148` | `app/client/ui_chat_panel.h:134` | untagged neutral name |
-| 1 | `Unknown14C` | `app/client/ui_chat_panel.h:135` | untagged neutral name |
-| 1 | `Unknown150` | `app/client/ui_chat_panel.h:136` | untagged neutral name |
-| 1 | `Unknown154` | `app/client/ui_chat_panel.h:137` | untagged neutral name |
-| 1 | `Unknown158` | `app/client/ui_chat_panel.h:138` | untagged neutral name |
-| 1 | `Unknown1D8` | `app/client/ui_chat_panel.h:140` | untagged neutral name |
-| 1 | `Unknown1F0` | `app/client/ui_chat_panel.h:143` | untagged neutral name |
-| 1 | `Unknown1F4` | `app/client/ui_chat_panel.h:144` | untagged neutral name |
-| 1 | `Unknown204` | `app/client/ui_chat_panel.h:145` | untagged neutral name |
-| 1 | `Unknown224` | `app/client/ui_chat_panel.h:147` | untagged neutral name |
-| 1 | `Unknown226` | `app/client/ui_chat_panel.h:149` | untagged neutral name |
-| 1 | `Unknown248` | `app/client/ui_chat_panel.h:153` | untagged neutral name |
-| 1 | `Unknown260` | `app/client/ui_chat_panel.h:156` | untagged neutral name |
-| 1 | `Unknown265` | `app/client/ui_chat_panel.h:159` | untagged neutral name |
-| 1 | `Unknown266` | `app/client/ui_chat_panel.h:160` | untagged neutral name |
-| 1 | `Unknown267` | `app/client/ui_chat_panel.h:161` | untagged neutral name |
-| 1 | `Unknown_BA8C20` | `app/client/ui_chat_panel.h:164` | neutral (D10) |
-| 1 | `Unknown_BA8C24` | `app/client/ui_chat_panel.h:165` | neutral (D10) |
-| 1 | `Unknown_BA8C28` | `app/client/ui_chat_panel.h:166` | neutral (D10) |
-| 1 | `Unknown_BA8C2C` | `app/client/ui_chat_panel.h:167` | neutral (D10) |
-| 1 | `Unknown_BA8C30` | `app/client/ui_chat_panel.h:168` | neutral (D10) |
-| 1 | `Unknown_BA8C34` | `app/client/ui_chat_panel.h:169` | neutral (D10) |
-| 1 | `Unknown_BA8C38` | `app/client/ui_chat_panel.h:170` | neutral (D10) |
-| 1 | `Unknown_BA8C3C` | `app/client/ui_chat_panel.h:171` | neutral (D10) |
-| 1 | `Unknown_BA8C40` | `app/client/ui_chat_panel.h:172` | neutral (D10) |
-| 1 | `Unknown_BA8C44` | `app/client/ui_chat_panel.h:173` | neutral (D10) |
-| 1 | `Unknown_BA8C48` | `app/client/ui_chat_panel.h:174` | neutral (D10) |
-| 1 | `Unknown_BA8C4C` | `app/client/ui_chat_panel.h:175` | neutral (D10) |
-| 1 | `Unknown_BA8C50` | `app/client/ui_chat_panel.h:176` | neutral (D10) |
+| 1 | `Unknown_56C730` | `app/client/ui_chat_panel.h:101` | untagged neutral name |
+| 1 | `event` | `app/client/ui_chat_panel.h:102` | neutral |
+| 1 | `sender` | `app/client/ui_chat_panel.h:102` | neutral |
+| 1 | `Unknown_56C7B0` | `app/client/ui_chat_panel.h:102` | untagged neutral name |
+| 1 | `UnknownA0` | `app/client/ui_chat_panel.h:104` | untagged neutral name |
+| 1 | `UnknownD8` | `app/client/ui_chat_panel.h:108` | untagged neutral name |
+| 1 | `UnknownDC` | `app/client/ui_chat_panel.h:109` | untagged neutral name |
+| 1 | `UnknownE0` | `app/client/ui_chat_panel.h:110` | untagged neutral name |
+| 1 | `UnknownE4` | `app/client/ui_chat_panel.h:111` | untagged neutral name |
+| 1 | `UnknownE8` | `app/client/ui_chat_panel.h:112` | untagged neutral name |
+| 1 | `UnknownEC` | `app/client/ui_chat_panel.h:113` | untagged neutral name |
+| 1 | `UnknownF0` | `app/client/ui_chat_panel.h:114` | untagged neutral name |
+| 1 | `UnknownF4` | `app/client/ui_chat_panel.h:115` | untagged neutral name |
+| 1 | `UnknownF8` | `app/client/ui_chat_panel.h:116` | untagged neutral name |
+| 1 | `Get_UnknownF8` | `app/client/ui_chat_panel.h:117` | neutral (D10): the member it returns |
+| 1 | `UnknownFC` | `app/client/ui_chat_panel.h:118` | untagged neutral name |
+| 1 | `Unknown100` | `app/client/ui_chat_panel.h:119` | untagged neutral name |
+| 1 | `Unknown108` | `app/client/ui_chat_panel.h:121` | untagged neutral name |
+| 1 | `Unknown10C` | `app/client/ui_chat_panel.h:122` | untagged neutral name |
+| 1 | `Unknown10D` | `app/client/ui_chat_panel.h:123` | untagged neutral name |
+| 1 | `Unknown114` | `app/client/ui_chat_panel.h:125` | untagged neutral name |
+| 1 | `Unknown118` | `app/client/ui_chat_panel.h:126` | untagged neutral name |
+| 1 | `Unknown11C` | `app/client/ui_chat_panel.h:127` | untagged neutral name |
+| 1 | `Unknown120` | `app/client/ui_chat_panel.h:128` | untagged neutral name |
+| 1 | `Unknown134` | `app/client/ui_chat_panel.h:130` | untagged neutral name |
+| 1 | `Unknown148` | `app/client/ui_chat_panel.h:135` | untagged neutral name |
+| 1 | `Unknown14C` | `app/client/ui_chat_panel.h:136` | untagged neutral name |
+| 1 | `Unknown150` | `app/client/ui_chat_panel.h:137` | untagged neutral name |
+| 1 | `Unknown154` | `app/client/ui_chat_panel.h:138` | untagged neutral name |
+| 1 | `Unknown158` | `app/client/ui_chat_panel.h:139` | untagged neutral name |
+| 1 | `Unknown1D8` | `app/client/ui_chat_panel.h:141` | untagged neutral name |
+| 1 | `Unknown1F0` | `app/client/ui_chat_panel.h:144` | untagged neutral name |
+| 1 | `Unknown1F4` | `app/client/ui_chat_panel.h:145` | untagged neutral name |
+| 1 | `Unknown204` | `app/client/ui_chat_panel.h:146` | untagged neutral name |
+| 1 | `Unknown224` | `app/client/ui_chat_panel.h:148` | untagged neutral name |
+| 1 | `Unknown226` | `app/client/ui_chat_panel.h:150` | untagged neutral name |
+| 1 | `Unknown248` | `app/client/ui_chat_panel.h:154` | untagged neutral name |
+| 1 | `Unknown260` | `app/client/ui_chat_panel.h:157` | untagged neutral name |
+| 1 | `Unknown265` | `app/client/ui_chat_panel.h:160` | untagged neutral name |
+| 1 | `Unknown266` | `app/client/ui_chat_panel.h:161` | untagged neutral name |
+| 1 | `Unknown267` | `app/client/ui_chat_panel.h:162` | untagged neutral name |
+| 1 | `Unknown_BA8C20` | `app/client/ui_chat_panel.h:165` | neutral (D10) |
+| 1 | `Unknown_BA8C24` | `app/client/ui_chat_panel.h:166` | neutral (D10) |
+| 1 | `Unknown_BA8C28` | `app/client/ui_chat_panel.h:167` | neutral (D10) |
+| 1 | `Unknown_BA8C2C` | `app/client/ui_chat_panel.h:168` | neutral (D10) |
+| 1 | `Unknown_BA8C30` | `app/client/ui_chat_panel.h:169` | neutral (D10) |
+| 1 | `Unknown_BA8C34` | `app/client/ui_chat_panel.h:170` | neutral (D10) |
+| 1 | `Unknown_BA8C38` | `app/client/ui_chat_panel.h:171` | neutral (D10) |
+| 1 | `Unknown_BA8C3C` | `app/client/ui_chat_panel.h:172` | neutral (D10) |
+| 1 | `Unknown_BA8C40` | `app/client/ui_chat_panel.h:173` | neutral (D10) |
+| 1 | `Unknown_BA8C44` | `app/client/ui_chat_panel.h:174` | neutral (D10) |
+| 1 | `Unknown_BA8C48` | `app/client/ui_chat_panel.h:175` | neutral (D10) |
+| 1 | `Unknown_BA8C4C` | `app/client/ui_chat_panel.h:176` | neutral (D10) |
+| 1 | `Unknown_BA8C50` | `app/client/ui_chat_panel.h:177` | neutral (D10) |
 | 1 | `Unknown_BE67BC` | `app/client/ui_chat_panel_base.cpp:42` | untagged neutral name |
 | 1 | `Unknown_496AE0` | `app/client/ui_chat_panel_base.cpp:98` | untagged neutral name |
 | 1 | `Unknown64` | `app/client/ui_chat_panel_base.cpp:100` | untagged neutral name |
@@ -14871,8 +14876,8 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `unknown` | `app/client/unknown_6cce60.cpp:278` | untagged neutral name |
 | 1 | `Unknown470` | `app/client/unknown_6cce60.cpp:300` | untagged neutral name |
 | 1 | `Unknown444` | `app/client/unknown_6cce60.cpp:315` | untagged neutral name |
-| 1 | `Unknown_6CE4E0` | `app/client/unknown_6cce60.cpp:404` | untagged neutral name |
-| 1 | `Unknown_6CE7D0` | `app/client/unknown_6cce60.cpp:427` | untagged neutral name |
+| 1 | `Unknown_6CE4E0` | `app/client/unknown_6cce60.cpp:408` | untagged neutral name |
+| 1 | `Unknown_6CE7D0` | `app/client/unknown_6cce60.cpp:434` | untagged neutral name |
 | 1 | `Unknown6E1AB0Class` | `app/client/unknown_6e1ab0.cpp:8` | untagged neutral name |
 | 1 | `unknown_6e1ab0.h` | `app/client/unknown_6e1ab0.h:19` | neutral (D10): the object's file is not known |
 | 1 | `Unknown6E1AB0Class` | `app/client/unknown_6e1ab0.h:26` | neutral (D10) |
@@ -15366,27 +15371,27 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown_Log` | `app/client/unknown_log.cpp:16` | neutral (D10) |
 | 1 | `Unknown_7E5F70` | `app/client/unknown_log.h:6` | neutral (D10); resets enb_client.log |
 | 1 | `Unknown_Log` | `app/client/unknown_log.h:7` | 0x7E5F90, the 'HANDOFF:INF' / 'LOGIN:INF' log |
-| 1 | `ViewUnknown34MessageStruct` | `app/client/unknown_msgbox.cpp:35` | untagged neutral name |
-| 1 | `ViewUnknown34Class` | `app/client/unknown_msgbox.cpp:48` | untagged neutral name |
-| 1 | `Unknown_BE67BC` | `app/client/unknown_msgbox.cpp:72` | untagged neutral name |
-| 1 | `Unknown_497240` | `app/client/unknown_msgbox.cpp:75` | untagged neutral name |
-| 1 | `Unknown64` | `app/client/unknown_msgbox.cpp:81` | untagged neutral name |
-| 1 | `Unknown_6870E0` | `app/client/unknown_msgbox.cpp:81` | untagged neutral name |
-| 1 | `Unknown_588340` | `app/client/unknown_msgbox.cpp:89` | untagged neutral name |
-| 1 | `Unknown_587D50` | `app/client/unknown_msgbox.cpp:109` | untagged neutral name |
-| 1 | `Unknown51C800Class` | `app/client/unknown_msgbox.cpp:123` | untagged neutral name |
-| 1 | `Unknown_42A1A0` | `app/client/unknown_msgbox.cpp:147` | untagged neutral name |
-| 1 | `Unknown_42ECF0` | `app/client/unknown_msgbox.cpp:208` | untagged neutral name |
-| 1 | `Unknown4C` | `app/client/unknown_msgbox.cpp:218` | untagged neutral name |
-| 1 | `Unknown_7CA2D0` | `app/client/unknown_msgbox.cpp:234` | untagged neutral name |
-| 1 | `Unknown_7CB240` | `app/client/unknown_msgbox.cpp:234` | untagged neutral name |
-| 1 | `Unknown_588A70` | `app/client/unknown_msgbox.cpp:247` | untagged neutral name |
-| 1 | `Unknown_7CAD00` | `app/client/unknown_msgbox.cpp:269` | untagged neutral name |
-| 1 | `Unknown_7CA570` | `app/client/unknown_msgbox.cpp:271` | untagged neutral name |
-| 1 | `Unknown_589CA0` | `app/client/unknown_msgbox.cpp:333` | neutral (D10) (ui_ping.cpp's 0x5D85B0 calls it too) |
-| 1 | `Unknown_5890B0` | `app/client/unknown_msgbox.cpp:369` | untagged neutral name |
-| 1 | `Unknown_5896C0` | `app/client/unknown_msgbox.cpp:414` | untagged neutral name |
-| 1 | `Unknown_5898F0` | `app/client/unknown_msgbox.cpp:441` | untagged neutral name |
+| 1 | `ViewUnknown34MessageStruct::ViewUnknown34MessageStruct` | `app/client/unknown_msgbox.cpp:35` | neutral: the class's constructor (its class name is neutral) |
+| 1 | `ViewUnknown34Class` | `app/client/unknown_msgbox.cpp:53` | untagged neutral name |
+| 1 | `Unknown_BE67BC` | `app/client/unknown_msgbox.cpp:77` | untagged neutral name |
+| 1 | `Unknown_497240` | `app/client/unknown_msgbox.cpp:80` | untagged neutral name |
+| 1 | `Unknown64` | `app/client/unknown_msgbox.cpp:86` | untagged neutral name |
+| 1 | `Unknown_6870E0` | `app/client/unknown_msgbox.cpp:86` | untagged neutral name |
+| 1 | `Unknown_588340` | `app/client/unknown_msgbox.cpp:94` | untagged neutral name |
+| 1 | `Unknown_587D50` | `app/client/unknown_msgbox.cpp:114` | untagged neutral name |
+| 1 | `Unknown51C800Class` | `app/client/unknown_msgbox.cpp:128` | untagged neutral name |
+| 1 | `Unknown_42A1A0` | `app/client/unknown_msgbox.cpp:152` | untagged neutral name |
+| 1 | `Unknown_42ECF0` | `app/client/unknown_msgbox.cpp:213` | untagged neutral name |
+| 1 | `Unknown4C` | `app/client/unknown_msgbox.cpp:223` | untagged neutral name |
+| 1 | `Unknown_7CA2D0` | `app/client/unknown_msgbox.cpp:239` | untagged neutral name |
+| 1 | `Unknown_7CB240` | `app/client/unknown_msgbox.cpp:239` | untagged neutral name |
+| 1 | `Unknown_588A70` | `app/client/unknown_msgbox.cpp:252` | untagged neutral name |
+| 1 | `Unknown_7CAD00` | `app/client/unknown_msgbox.cpp:274` | untagged neutral name |
+| 1 | `Unknown_7CA570` | `app/client/unknown_msgbox.cpp:276` | untagged neutral name |
+| 1 | `Unknown_589CA0` | `app/client/unknown_msgbox.cpp:338` | neutral (D10) (ui_ping.cpp's 0x5D85B0 calls it too) |
+| 1 | `Unknown_5890B0` | `app/client/unknown_msgbox.cpp:374` | untagged neutral name |
+| 1 | `Unknown_5896C0` | `app/client/unknown_msgbox.cpp:419` | untagged neutral name |
+| 1 | `Unknown_5898F0` | `app/client/unknown_msgbox.cpp:446` | untagged neutral name |
 | 1 | `unknown_msgbox.h` | `app/client/unknown_msgbox.h:3` | named after unknown_msgbox.cpp, whose name is provisional |
 | 1 | `Unknown_589CA0` | `app/client/unknown_msgbox.h:11` | neutral (D10) |
 | 1 | `robj` | `app/client/unknown_msgbox.h:11` | neutral (D10) |
@@ -17470,7 +17475,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `UnknownPacketBaseClass` | `app/packets/pkwarpindex.h:23` | untagged neutral name |
 | 1 | `relationship.h` | `app/packets/relationship.h:13` | neutral, what it declares (D10) |
 | 1 | `Unknown1C` | `app/shared/attrib_dir_collective.cpp:33` | untagged neutral name |
-| 1 | `Unknown1C` | `app/shared/attrib_dir_collective.h:52` | neutral placeholder (D10) |
+| 1 | `Unknown1C` | `app/shared/attrib_dir_collective.h:53` | neutral placeholder (D10) |
 | 1 | `Unknown_Find_Field` | `app/shared/auxdata/auxdata.h:147` | neutral (D10) |
 | 1 | `UnknownRTTIClass` | `app/shared/auxdata/auxdata.h:154` | untagged neutral name |
 | 1 | `Unknown_Find_Set_Field` | `app/shared/auxdata/auxdata.h:160` | neutral (D10) |
@@ -17563,7 +17568,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown_08` | `app/shared/auxdata/encode.h:101` | untagged neutral name |
 | 1 | `Unknown_Set_Size` | `app/shared/auxdata/linearbu.cpp:279` | untagged neutral name |
 | 1 | `Unknown_Set_Size` | `app/shared/auxdata/linearbu.h:44` | untagged neutral name |
-| 1 | `Unknown04` | `app/shared/auxdata/linearbu.h:48` | untagged neutral name |
+| 1 | `Unknown04` | `app/shared/auxdata/linearbu.h:49` | untagged neutral name |
 | 1 | `Unknown10` | `app/shared/auxdata/lookup.cpp:28` | untagged neutral name |
 | 1 | `Unknown70` | `app/shared/auxdata/lookup.cpp:82` | untagged neutral name |
 | 1 | `Unknown10` | `app/shared/auxdata/lookup.h:45` | untagged neutral name |
@@ -18832,18 +18837,18 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `unknown_466920.h` | `app/shared/unknown_466920.h:14` | neutral (D10): the client's file is not known |
 | 1 | `Unknown_466920Class` | `app/shared/unknown_466920.h:20` | neutral (D10): its file is not known |
 | 1 | `Unknown_In_Scene` | `app/shared/unknown_466920.h:30` | what it returns |
-| 1 | `LandClass::Lightmap_Thread` | `app/shared/unknown_46c730.cpp:46` | unknown; deletes a global object (0xBDC0D8) and clears it; called by the land's dtor only |
-| 1 | `Unknown120` | `app/shared/unknown_46c730.cpp:169` | untagged neutral name |
-| 1 | `Unknown1F0` | `app/shared/unknown_46c730.cpp:236` | untagged neutral name |
-| 1 | `Unknown1F4` | `app/shared/unknown_46c730.cpp:237` | untagged neutral name |
-| 1 | `Unknown1F8` | `app/shared/unknown_46c730.cpp:238` | untagged neutral name |
-| 1 | `Unknown_46E120` | `app/shared/unknown_46c730.cpp:450` | untagged neutral name |
-| 1 | `LandNormalTable` | `app/shared/unknown_46c730.cpp:515` | unknown; the 256 unit normals Unknown_46F120 copies into Normals (0xAE8BBC .. 0xAE97BC, .rdata, 6-digit literals): |
-| 1 | `Unknown_46F120` | `app/shared/unknown_46c730.cpp:618` | untagged neutral name |
-| 1 | `Unknown_470F80` | `app/shared/unknown_46c730.cpp:813` | untagged neutral name |
-| 1 | `Unknown_473290` | `app/shared/unknown_46c730.cpp:1180` | untagged neutral name |
-| 1 | `Unknown_4733C0` | `app/shared/unknown_46c730.cpp:1209` | untagged neutral name |
-| 1 | `Unknown_473780` | `app/shared/unknown_46c730.cpp:1211` | untagged neutral name |
+| 1 | `LandClass::Lightmap_Thread` | `app/shared/unknown_46c730.cpp:51` | unknown; deletes a global object (0xBDC0D8) and clears it; called by the land's dtor only |
+| 1 | `Unknown120` | `app/shared/unknown_46c730.cpp:174` | untagged neutral name |
+| 1 | `Unknown1F0` | `app/shared/unknown_46c730.cpp:241` | untagged neutral name |
+| 1 | `Unknown1F4` | `app/shared/unknown_46c730.cpp:242` | untagged neutral name |
+| 1 | `Unknown1F8` | `app/shared/unknown_46c730.cpp:243` | untagged neutral name |
+| 1 | `Unknown_46E120` | `app/shared/unknown_46c730.cpp:452` | untagged neutral name |
+| 1 | `LandNormalTable` | `app/shared/unknown_46c730.cpp:517` | unknown; the 256 unit normals Unknown_46F120 copies into Normals (0xAE8BBC .. 0xAE97BC, .rdata, 6-digit literals): |
+| 1 | `Unknown_46F120` | `app/shared/unknown_46c730.cpp:620` | untagged neutral name |
+| 1 | `Unknown_470F80` | `app/shared/unknown_46c730.cpp:815` | untagged neutral name |
+| 1 | `Unknown_473290` | `app/shared/unknown_46c730.cpp:1182` | untagged neutral name |
+| 1 | `Unknown_4733C0` | `app/shared/unknown_46c730.cpp:1211` | untagged neutral name |
+| 1 | `Unknown_473780` | `app/shared/unknown_46c730.cpp:1213` | untagged neutral name |
 | 1 | `Unknown_477E20` | `app/shared/unknown_474530.cpp:46` | unknown; deletes a global object (0xBDC0D8) and clears it; called by the land's dtor only |
 | 1 | `Unknown_477E20` | `app/shared/unknown_474530.cpp:49` | unknown; draws triangles of the land under a projector (0x477E20, its vector by value) |
 | 1 | `Unknown11` | `app/shared/unknown_474530.cpp:82` | untagged neutral name |
@@ -19786,14 +19791,14 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `Change_Text` | `app/client/fontsys.h:74` | builder: the client's label |
 | 2 | `vertical` | `app/client/fontsys.h:84` | 1 / 2 and 3 / 4 |
 | 2 | `horizontal` | `app/client/fontsys.h:84` | 1 / 2 and 3 / 4 |
-| 2 | `Info` | `app/client/fontsys.h:99` | what it holds |
-| 2 | `Colors` | `app/client/fontsys.h:100` | what 0x6D5170 stores |
-| 2 | `Object` | `app/client/fontsys.h:102` | what the constructors pass |
-| 2 | `Font` | `app/client/fontsys.h:103` | builder: the assert's |
-| 2 | `Width` | `app/client/fontsys.h:109` | what it holds |
-| 2 | `Height` | `app/client/fontsys.h:110` | what it holds |
-| 2 | `Bits` | `app/client/fontsys.h:111` | what it holds |
-| 2 | `Windowed` | `app/client/fontsys.h:112` | what it holds |
+| 2 | `Info` | `app/client/fontsys.h:100` | what it holds |
+| 2 | `Colors` | `app/client/fontsys.h:101` | what 0x6D5170 stores |
+| 2 | `Object` | `app/client/fontsys.h:103` | what the constructors pass |
+| 2 | `Font` | `app/client/fontsys.h:104` | builder: the assert's |
+| 2 | `Width` | `app/client/fontsys.h:110` | what it holds |
+| 2 | `Height` | `app/client/fontsys.h:111` | what it holds |
+| 2 | `Bits` | `app/client/fontsys.h:112` | what it holds |
+| 2 | `Windowed` | `app/client/fontsys.h:113` | what it holds |
 | 2 | `fontsys_cursor.h` | `app/client/fontsys_cursor.h:18` | d24: the header of fontsys_cursor.cpp |
 | 2 | `line` | `app/client/fontsys_cursor.h:35` | the FAIL_IF's '!line' |
 | 2 | `formula_entry.h` | `app/client/formula_entry.h:5` | builder: named after its first class, the plan's canonical name |
@@ -20105,22 +20110,22 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `Get_Item` | `app/client/html/unknown_htmlblock.h:46` | Items[index] or NULL |
 | 2 | `Get_Align` | `app/client/html/unknown_htmlblock.h:47` | 'Align' style: 0 center, 1 right, -1 otherwise |
 | 2 | `Get_Font_Height` | `app/client/html/unknown_htmlblock.h:48` | 'Font.HSize' 1-4 -> 38/30/26/22, else ('Font.BaseSize' + 1) * 6, else 18 |
-| 2 | `Set_Style` | `app/client/html/unknown_htmlblock.h:51` | Styles.Set |
-| 2 | `Set_Attribute` | `app/client/html/unknown_htmlblock.h:52` | Attributes.Set |
-| 2 | `Push_Style` | `app/client/html/unknown_htmlblock.h:53` | Styles.Push |
-| 2 | `Push_Attribute` | `app/client/html/unknown_htmlblock.h:54` | Attributes.Push |
-| 2 | `Remove_Style` | `app/client/html/unknown_htmlblock.h:55` | Styles.Remove |
-| 2 | `Remove_Attribute` | `app/client/html/unknown_htmlblock.h:56` | Attributes.Remove |
-| 2 | `Pop_Style` | `app/client/html/unknown_htmlblock.h:57` | Styles.Pop |
-| 2 | `Pop_Attribute` | `app/client/html/unknown_htmlblock.h:58` | Attributes.Pop |
-| 2 | `Get_Style` | `app/client/html/unknown_htmlblock.h:59` | Styles.Get |
-| 2 | `Get_Attribute` | `app/client/html/unknown_htmlblock.h:60` | Attributes.Get |
-| 2 | `X` | `app/client/html/unknown_htmlblock.h:73` | Set_X |
-| 2 | `Y` | `app/client/html/unknown_htmlblock.h:74` | Set_Y |
-| 2 | `AbsX` | `app/client/html/unknown_htmlblock.h:75` | summed up the parents by Get_Abs_X |
-| 2 | `AbsY` | `app/client/html/unknown_htmlblock.h:76` | summed up the parents by Get_Abs_Y |
-| 2 | `ContentWidth` | `app/client/html/unknown_htmlblock.h:82` | Parse sets it to the rightmost item plus the horizontal padding |
-| 2 | `ContentHeight` | `app/client/html/unknown_htmlblock.h:83` | Parse sets it to the lowest item plus the vertical padding and 2; a table row takes its cells' largest |
+| 2 | `Set_Style` | `app/client/html/unknown_htmlblock.h:52` | Styles.Set |
+| 2 | `Set_Attribute` | `app/client/html/unknown_htmlblock.h:53` | Attributes.Set |
+| 2 | `Push_Style` | `app/client/html/unknown_htmlblock.h:54` | Styles.Push |
+| 2 | `Push_Attribute` | `app/client/html/unknown_htmlblock.h:55` | Attributes.Push |
+| 2 | `Remove_Style` | `app/client/html/unknown_htmlblock.h:56` | Styles.Remove |
+| 2 | `Remove_Attribute` | `app/client/html/unknown_htmlblock.h:57` | Attributes.Remove |
+| 2 | `Pop_Style` | `app/client/html/unknown_htmlblock.h:58` | Styles.Pop |
+| 2 | `Pop_Attribute` | `app/client/html/unknown_htmlblock.h:59` | Attributes.Pop |
+| 2 | `Get_Style` | `app/client/html/unknown_htmlblock.h:60` | Styles.Get |
+| 2 | `Get_Attribute` | `app/client/html/unknown_htmlblock.h:61` | Attributes.Get |
+| 2 | `X` | `app/client/html/unknown_htmlblock.h:74` | Set_X |
+| 2 | `Y` | `app/client/html/unknown_htmlblock.h:75` | Set_Y |
+| 2 | `AbsX` | `app/client/html/unknown_htmlblock.h:76` | summed up the parents by Get_Abs_X |
+| 2 | `AbsY` | `app/client/html/unknown_htmlblock.h:77` | summed up the parents by Get_Abs_Y |
+| 2 | `ContentWidth` | `app/client/html/unknown_htmlblock.h:83` | Parse sets it to the rightmost item plus the horizontal padding |
+| 2 | `ContentHeight` | `app/client/html/unknown_htmlblock.h:84` | Parse sets it to the lowest item plus the vertical padding and 2; a table row takes its cells' largest |
 | 2 | `influence.h` | `app/client/influence.h:19` | d24: header name assumed from the client's influence.cpp |
 | 2 | `RoomClass` | `app/client/influence.h:50` | influence.cpp's assert 'TempRoomPtrs[bidx]->BoundaryMesh == NULL' and 'Room%02d' |
 | 2 | `BoundaryMesh` | `app/client/influence.h:58` | builder: the assert's |
@@ -21224,9 +21229,9 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `Process_Input` | `app/client/ui_chat_panel.h:46` | d24: override of the NAME 5 virtual |
 | 2 | `manager` | `app/client/ui_chat_panel.h:48` | builder: parameter of Add_Keys |
 | 2 | `manager` | `app/client/ui_chat_panel.h:49` | builder: parameter of Remove_Control_Keys |
-| 2 | `chat_int` | `app/client/ui_chat_panel.h:100` | builder: the FAIL_IF's |
-| 2 | `ChatInt` | `app/client/ui_chat_panel.h:130` | builder: the assert's 'ChatInt.Peek()' |
-| 2 | `Is_Message_Button_Showing` | `app/client/ui_chat_panel.h:158` | builder: the FAIL_IF's |
+| 2 | `chat_int` | `app/client/ui_chat_panel.h:101` | builder: the FAIL_IF's |
+| 2 | `ChatInt` | `app/client/ui_chat_panel.h:131` | builder: the assert's 'ChatInt.Peek()' |
+| 2 | `Is_Message_Button_Showing` | `app/client/ui_chat_panel.h:159` | builder: the FAIL_IF's |
 | 2 | `bttn_name` | `app/client/ui_chat_panel_base.h:37` | builder: parameter of Add_Button |
 | 2 | `Add_Check_Button` | `app/client/ui_chat_panel_base.h:38` | what it does |
 | 2 | `bttn_name` | `app/client/ui_chat_panel_base.h:38` | builder: the FAIL_IF's |
@@ -22113,9 +22118,10 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `Is_Managed` | `app/common/connect.h:191` | what it does |
 | 2 | `Name` | `app/common/connect.h:198` | what it holds |
 | 2 | `Create_Connection_Manager` | `app/common/connect.h:207` | what it does |
-| 2 | `Packet_Stats` | `app/common/dbgconn.cpp:14` | what it holds |
 | 2 | `Record_Sent` | `app/common/dbgconn.cpp:210` | what it does |
 | 2 | `Record_Received` | `app/common/dbgconn.cpp:211` | what it does |
+| 2 | `i` | `app/common/dbgconn.cpp:344` | builder: the entry found |
+| 2 | `i` | `app/common/dbgconn.cpp:361` | builder: the entry found |
 | 2 | `dbgconn.h` | `app/common/dbgconn.h:19` | d24: a .h paired with the client's dbgconn.cpp (D24) |
 | 2 | `LogConnectionClass` | `app/common/dbgconn.h:45` | what it does |
 | 2 | `Describe` | `app/common/dbgconn.h:53` | what it does |
@@ -22130,6 +22136,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `Count` | `app/common/dbgconn.h:95` | what it does |
 | 2 | `In` | `app/common/dbgconn.h:97` | what it holds |
 | 2 | `Out` | `app/common/dbgconn.h:98` | what it holds |
+| 2 | `Packet_Stats` | `app/common/dbgconn.h:111` | what it holds |
 | 2 | `distance_calc.h` | `app/common/distance_calc.h:17` | after distance_calc_client.cpp (PROVISIONAL, D137) |
 | 2 | `EffectDescriptionClass` | `app/common/effect_description.h:30` | the client's file effect_description.cpp |
 | 2 | `Get_Name_Values` | `app/common/effect_description.h:37` | what it does |
@@ -23216,29 +23223,30 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `Make_Key` | `app/shared/attrib_dir.h:289` | what it does |
 | 2 | `attrib_dir_collective.h` | `app/shared/attrib_dir_collective.h:19` | d24: header name assumed from the client's attrib_dir_collective.cpp |
 | 2 | `AttribValueFunctionClass` | `app/shared/attrib_dir_collective.h:28` | what it is |
-| 2 | `Add` | `app/shared/attrib_dir_collective.h:31` | what it does |
-| 2 | `Remove` | `app/shared/attrib_dir_collective.h:32` | what it does |
-| 2 | `Replace` | `app/shared/attrib_dir_collective.h:33` | what it does |
-| 2 | `Calculate` | `app/shared/attrib_dir_collective.h:34` | what it does |
-| 2 | `Create` | `app/shared/attrib_dir_collective.h:48` | what it does |
-| 2 | `Create` | `app/shared/attrib_dir_collective.h:66` | what it does |
-| 2 | `Sorted` | `app/shared/attrib_dir_collective.h:69` | what it means |
-| 2 | `Create` | `app/shared/attrib_dir_collective.h:83` | what it does |
-| 2 | `Sorted` | `app/shared/attrib_dir_collective.h:86` | what it means |
-| 2 | `AttribFunctionModClass` | `app/shared/attrib_dir_collective.h:90` | what it is |
-| 2 | `Type` | `app/shared/attrib_dir_collective.h:100` | as AttribModValueClass |
-| 2 | `AttribDirCollective` | `app/shared/attrib_dir_collective.h:106` | d24: by convention (D24) from the client's attrib_dir_collective.cpp |
-| 2 | `DestinationStruct` | `app/shared/attrib_dir_collective.h:110` | what it holds |
-| 2 | `Name` | `app/shared/attrib_dir_collective.h:114` | what it holds |
-| 2 | `MemberCallbackClass` | `app/shared/attrib_dir_collective.h:119` | what it is |
-| 2 | `MemberStruct` | `app/shared/attrib_dir_collective.h:129` | what it holds |
-| 2 | `Values` | `app/shared/attrib_dir_collective.h:132` | what it holds |
-| 2 | `Add_Destination` | `app/shared/attrib_dir_collective.h:142` | what it does |
-| 2 | `Add_Member` | `app/shared/attrib_dir_collective.h:143` | what it does |
-| 2 | `Remove_Member` | `app/shared/attrib_dir_collective.h:144` | what it does |
-| 2 | `Link` | `app/shared/attrib_dir_collective.h:145` | what it does |
-| 2 | `Detach_Owned_Mods` | `app/shared/attrib_dir_collective.h:146` | what it does |
-| 2 | `Dir` | `app/shared/attrib_dir_collective.h:150` | what it holds |
+| 2 | `AttribValueFunctionClass` | `app/shared/attrib_dir_collective.h:31` | builder: the class's destructor (thunk 0x40F781's bucket 8447 rejects this class name: the client's differs) |
+| 2 | `Add` | `app/shared/attrib_dir_collective.h:32` | what it does |
+| 2 | `Remove` | `app/shared/attrib_dir_collective.h:33` | what it does |
+| 2 | `Replace` | `app/shared/attrib_dir_collective.h:34` | what it does |
+| 2 | `Calculate` | `app/shared/attrib_dir_collective.h:35` | what it does |
+| 2 | `Create` | `app/shared/attrib_dir_collective.h:49` | what it does |
+| 2 | `Create` | `app/shared/attrib_dir_collective.h:67` | what it does |
+| 2 | `Sorted` | `app/shared/attrib_dir_collective.h:70` | what it means |
+| 2 | `Create` | `app/shared/attrib_dir_collective.h:84` | what it does |
+| 2 | `Sorted` | `app/shared/attrib_dir_collective.h:87` | what it means |
+| 2 | `AttribFunctionModClass` | `app/shared/attrib_dir_collective.h:91` | what it is |
+| 2 | `Type` | `app/shared/attrib_dir_collective.h:101` | as AttribModValueClass |
+| 2 | `AttribDirCollective` | `app/shared/attrib_dir_collective.h:107` | d24: by convention (D24) from the client's attrib_dir_collective.cpp |
+| 2 | `DestinationStruct` | `app/shared/attrib_dir_collective.h:111` | what it holds |
+| 2 | `Name` | `app/shared/attrib_dir_collective.h:115` | what it holds |
+| 2 | `MemberCallbackClass` | `app/shared/attrib_dir_collective.h:120` | what it is |
+| 2 | `MemberStruct` | `app/shared/attrib_dir_collective.h:130` | what it holds |
+| 2 | `Values` | `app/shared/attrib_dir_collective.h:133` | what it holds |
+| 2 | `Add_Destination` | `app/shared/attrib_dir_collective.h:143` | what it does |
+| 2 | `Add_Member` | `app/shared/attrib_dir_collective.h:144` | what it does |
+| 2 | `Remove_Member` | `app/shared/attrib_dir_collective.h:145` | what it does |
+| 2 | `Link` | `app/shared/attrib_dir_collective.h:146` | what it does |
+| 2 | `Detach_Owned_Mods` | `app/shared/attrib_dir_collective.h:147` | what it does |
+| 2 | `Dir` | `app/shared/attrib_dir_collective.h:151` | what it holds |
 | 2 | `bitset.h` | `app/shared/auxdata/bitset.h:16` | d24: header name assumed from the client's bitset.cpp |
 | 2 | `Swap` | `app/shared/auxdata/bitset.h:26` | describes what it does |
 | 2 | `Is_Set` | `app/shared/auxdata/bitset.h:30` | describes what it does |
@@ -23267,6 +23275,9 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `DeltaTemplateClass` | `app/shared/auxdata/delta_template.h:27` | d24: by convention (D24) from the client's file delta_template.h |
 | 2 | `DurationAccessorClass` | `app/shared/auxdata/delta_time.cpp:70` | describes what it does |
 | 2 | `Make_Accessor` | `app/shared/auxdata/delta_time.cpp:82` | describes what it does |
+| 2 | `ticks` | `app/shared/auxdata/delta_time.cpp:104` | builder: Get_Milliseconds' value |
+| 2 | `now` | `app/shared/auxdata/delta_time.cpp:105` | builder: the wall-clock time |
+| 2 | `seconds` | `app/shared/auxdata/delta_time.cpp:106` | builder: its unit |
 | 2 | `Visit_Breadth_First` | `app/shared/auxdata/delta_visitor.cpp:9` | what it does |
 | 2 | `Queue` | `app/shared/auxdata/delta_visitor.cpp:11` | what it holds |
 | 2 | `TreeCodec` | `app/shared/auxdata/encode.cpp:468` | describes what it does |
@@ -23305,9 +23316,10 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `Seek` | `app/shared/auxdata/linearbu.h:38` | describes what it does |
 | 2 | `Skip` | `app/shared/auxdata/linearbu.h:39` | describes what it does |
 | 2 | `Grow` | `app/shared/auxdata/linearbu.h:40` | describes what it does |
-| 2 | `Size` | `app/shared/auxdata/linearbu.h:49` | builder: after the assert's parameter size (linearbu.cpp) |
-| 2 | `Pos` | `app/shared/auxdata/linearbu.h:52` | builder: after the assert's parameter pos (linearbu.cpp) |
-| 2 | `OwnsBuffer` | `app/shared/auxdata/linearbu.h:53` | describes what it does |
+| 2 | `Get_Free` | `app/shared/auxdata/linearbu.h:46` | builder: what it returns |
+| 2 | `Size` | `app/shared/auxdata/linearbu.h:50` | builder: after the assert's parameter size (linearbu.cpp) |
+| 2 | `Pos` | `app/shared/auxdata/linearbu.h:53` | builder: after the assert's parameter pos (linearbu.cpp) |
+| 2 | `OwnsBuffer` | `app/shared/auxdata/linearbu.h:54` | describes what it does |
 | 2 | `LookupBuilderClass` | `app/shared/auxdata/lookup.cpp:11` | describes what it does |
 | 2 | `Lookup` | `app/shared/auxdata/lookup.cpp:22` | describes what it does |
 | 2 | `Map` | `app/shared/auxdata/lookup.cpp:23` | describes what it does |
@@ -24110,9 +24122,10 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `name` | `app/shared/unknown_45e3f0.cpp:25` | the base's / Get_Name's |
 | 2 | `proto` | `app/shared/unknown_45e3f0.cpp:25` | the base's / Get_Name's |
 | 2 | `Name` | `app/shared/unknown_45e3f0.cpp:30` | Get_Name's |
-| 2 | `LandDirectionX` | `app/shared/unknown_46c730.cpp:384` | the eight compass directions' unit vectors x (1 - 1/sqrt 2) mixes, per direction (0xAE97BC, 0xAE97DC) |
-| 2 | `Pack_Slope8` | `app/shared/unknown_46c730.cpp:388` | a horizon slope as the high bits of its float, saturating, and back (0x46EE60 / 0x46EEB0: 8 bits; 0x46EEE0 / 0x46EF30: |
-| 2 | `LandHorizonTable` | `app/shared/unknown_46c730.cpp:426` | per direction and per horizon angle step (256), the sky area term and the sun term (0xBDC0E8) |
+| 2 | `LandHorizonTable` | `app/shared/unknown_46c730.cpp:45` | per direction and per horizon angle step (256), the sky area term and the sun term (0xBDC0E8); |
+| 2 | `LandHorizonTable` | `app/shared/unknown_46c730.cpp:48` | builder: what it holds |
+| 2 | `LandDirectionX` | `app/shared/unknown_46c730.cpp:389` | the eight compass directions' unit vectors x (1 - 1/sqrt 2) mixes, per direction (0xAE97BC, 0xAE97DC) |
+| 2 | `Pack_Slope8` | `app/shared/unknown_46c730.cpp:393` | a horizon slope as the high bits of its float, saturating, and back (0x46EE60 / 0x46EEB0: 8 bits; 0x46EEE0 / 0x46EF30: |
 | 2 | `unknown_474530.cpp` | `app/shared/unknown_474530.cpp:52` | a quad's four corners at a height into the sea's vertex list. A macro: Render 0x474B30 inlines all 36 Adds and |
 | 2 | `unknown_474530.cpp` | `app/shared/unknown_474530.cpp:318` | the .dcb's first word (0x4795D0, 0x479A50) |
 | 2 | `LandDecorationRecordStruct` | `app/shared/unknown_474530.cpp:321` | a decoration as the .dcb keeps it, 0x20 bytes (0x479A50): no height, the reader puts it on the ground |
@@ -24399,6 +24412,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 3 | `Group` | `app/client/acticon.h:49` | agree qwen+sonnet: the INI entry and the assert |
 | 3 | `Load_Actions` | `app/client/acticon.h:52` | agree qwen+sonnet; was Unknown_6766E0 |
 | 3 | `Unload_Actions` | `app/client/acticon.h:53` | agree qwen+sonnet; was Unknown_676A00 |
+| 3 | `Get_Action_Count` | `app/client/acticon.h:54` | agree qwen+sonnet; was Unknown_676A50 |
 | 3 | `t` | `app/client/avatar.cpp:70` | agree qwen+sonnet: neutral (D10) |
 | 3 | `Get_Chat_Stream` | `app/client/avatar.h:75` | agree qwen+sonnet; was Unknown_7817E0: neutral |
 | 3 | `HeadMorph` | `app/client/avatar.h:187` | agree qwen+sonnet; was Unknown0BC |
@@ -25146,36 +25160,36 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 3 | `Set_Height` | `app/client/fontsys.h:87` | agree qwen+sonnet; was Unknown_6D8940: neutral (D10) |
 | 3 | `Is_Mouse_Over` | `app/client/fontsys.h:90` | agree qwen+sonnet; was Unknown_6CD180: neutral (D10) |
 | 3 | `Update_Effect` | `app/client/fontsys.h:94` | agree qwen+sonnet; was Unknown_6CA0C0: neutral (D10) |
-| 3 | `Set_Text` | `app/client/fontsys.h:97` | agree qwen+sonnet; was Unknown_6CE420: neutral (D10) |
-| 3 | `Effects` | `app/client/fontsys.h:101` | agree qwen+sonnet: what 0x6D5170 stores |
-| 3 | `ShowDelay` | `app/client/fontsys.h:106` | agree qwen+sonnet; was Unknown26C: neutral (D10) |
-| 3 | `TextWidth` | `app/client/fontsys.h:113` | agree qwen+sonnet; was Unknown2C4: neutral (D10) |
-| 3 | `TextHeight` | `app/client/fontsys.h:114` | agree qwen+sonnet; was Unknown2C8: neutral (D10) |
-| 3 | `Scale` | `app/client/fontsys.h:115` | agree qwen+sonnet: what Find_Font writes |
-| 3 | `TextTexture` | `app/client/fontsys.h:116` | agree qwen+sonnet; was Unknown2D0: neutral (D10) |
-| 3 | `UnderlineTexture` | `app/client/fontsys.h:117` | agree qwen+sonnet; was Unknown2E0: neutral (D10) |
-| 3 | `SavedText` | `app/client/fontsys.h:118` | agree qwen+sonnet; was Unknown2F0: neutral (D10) |
-| 3 | `SoundEnabled` | `app/client/fontsys.h:120` | agree qwen+sonnet; was Unknown300: neutral (D10) |
-| 3 | `UseAbsolutePosition` | `app/client/fontsys.h:122` | agree qwen+sonnet; was Unknown302: neutral (D10) |
-| 3 | `LetterRevealed` | `app/client/fontsys.h:123` | agree qwen+sonnet; was Unknown303: neutral (D10) |
-| 3 | `IsComplete` | `app/client/fontsys.h:126` | agree qwen+sonnet; was Unknown404: neutral (D10) |
-| 3 | `RestoreText` | `app/client/fontsys.h:127` | agree qwen+sonnet; was Unknown405: neutral (D10) |
-| 3 | `Underline` | `app/client/fontsys.h:129` | agree qwen+sonnet: what 0x6D5170 copies |
-| 3 | `IsBlank` | `app/client/fontsys.h:130` | agree qwen+sonnet; was Unknown408: neutral (D10) |
-| 3 | `FontIndex` | `app/client/fontsys.h:132` | agree qwen+sonnet: what 0x6D5170 indexes with |
-| 3 | `RevealedCount` | `app/client/fontsys.h:134` | agree qwen+sonnet; was Unknown414: neutral (D10) |
-| 3 | `DropOffsetY` | `app/client/fontsys.h:136` | agree qwen+sonnet; was Unknown41C: neutral (D10) |
-| 3 | `TextRect` | `app/client/fontsys.h:137` | agree qwen+sonnet; was Unknown420: neutral (D10) |
-| 3 | `ColorIndex` | `app/client/fontsys.h:142` | agree qwen+sonnet; was Unknown44C: neutral (D10) |
-| 3 | `ScrollDistance` | `app/client/fontsys.h:145` | agree qwen+sonnet; was Unknown458: neutral (D10) |
-| 3 | `LineCount` | `app/client/fontsys.h:146` | agree qwen+sonnet: what 0x6CF930 stores |
-| 3 | `CurrentLine` | `app/client/fontsys.h:147` | agree qwen+sonnet; was LineNumber: what 0x6CF930 stores |
-| 3 | `Position` | `app/client/fontsys.h:150` | agree qwen+sonnet; was Unknown47C: neutral (D10) |
-| 3 | `CurrentColor` | `app/client/fontsys.h:152` | agree qwen+sonnet; was Unknown494: neutral (D10) |
-| 3 | `TargetColor` | `app/client/fontsys.h:153` | agree qwen+sonnet; was Unknown4A4: neutral (D10) |
-| 3 | `SecondColor` | `app/client/fontsys.h:154` | agree qwen+sonnet; was Unknown4B4: neutral (D10) |
-| 3 | `LastTranslation` | `app/client/fontsys.h:159` | agree qwen+sonnet; was Unknown4D0: neutral (D10) |
-| 3 | `TransformDirty` | `app/client/fontsys.h:163` | agree qwen+sonnet; was Unknown4E5: neutral (D10) |
+| 3 | `Set_Text` | `app/client/fontsys.h:98` | agree qwen+sonnet; was Unknown_6CE420: neutral (D10) |
+| 3 | `Effects` | `app/client/fontsys.h:102` | agree qwen+sonnet: what 0x6D5170 stores |
+| 3 | `ShowDelay` | `app/client/fontsys.h:107` | agree qwen+sonnet; was Unknown26C: neutral (D10) |
+| 3 | `TextWidth` | `app/client/fontsys.h:114` | agree qwen+sonnet; was Unknown2C4: neutral (D10) |
+| 3 | `TextHeight` | `app/client/fontsys.h:115` | agree qwen+sonnet; was Unknown2C8: neutral (D10) |
+| 3 | `Scale` | `app/client/fontsys.h:116` | agree qwen+sonnet: what Find_Font writes |
+| 3 | `TextTexture` | `app/client/fontsys.h:117` | agree qwen+sonnet; was Unknown2D0: neutral (D10) |
+| 3 | `UnderlineTexture` | `app/client/fontsys.h:118` | agree qwen+sonnet; was Unknown2E0: neutral (D10) |
+| 3 | `SavedText` | `app/client/fontsys.h:119` | agree qwen+sonnet; was Unknown2F0: neutral (D10) |
+| 3 | `SoundEnabled` | `app/client/fontsys.h:121` | agree qwen+sonnet; was Unknown300: neutral (D10) |
+| 3 | `UseAbsolutePosition` | `app/client/fontsys.h:123` | agree qwen+sonnet; was Unknown302: neutral (D10) |
+| 3 | `LetterRevealed` | `app/client/fontsys.h:124` | agree qwen+sonnet; was Unknown303: neutral (D10) |
+| 3 | `IsComplete` | `app/client/fontsys.h:127` | agree qwen+sonnet; was Unknown404: neutral (D10) |
+| 3 | `RestoreText` | `app/client/fontsys.h:128` | agree qwen+sonnet; was Unknown405: neutral (D10) |
+| 3 | `Underline` | `app/client/fontsys.h:130` | agree qwen+sonnet: what 0x6D5170 copies |
+| 3 | `IsBlank` | `app/client/fontsys.h:131` | agree qwen+sonnet; was Unknown408: neutral (D10) |
+| 3 | `FontIndex` | `app/client/fontsys.h:133` | agree qwen+sonnet: what 0x6D5170 indexes with |
+| 3 | `RevealedCount` | `app/client/fontsys.h:135` | agree qwen+sonnet; was Unknown414: neutral (D10) |
+| 3 | `DropOffsetY` | `app/client/fontsys.h:137` | agree qwen+sonnet; was Unknown41C: neutral (D10) |
+| 3 | `TextRect` | `app/client/fontsys.h:138` | agree qwen+sonnet; was Unknown420: neutral (D10) |
+| 3 | `ColorIndex` | `app/client/fontsys.h:143` | agree qwen+sonnet; was Unknown44C: neutral (D10) |
+| 3 | `ScrollDistance` | `app/client/fontsys.h:146` | agree qwen+sonnet; was Unknown458: neutral (D10) |
+| 3 | `LineCount` | `app/client/fontsys.h:147` | agree qwen+sonnet: what 0x6CF930 stores |
+| 3 | `CurrentLine` | `app/client/fontsys.h:148` | agree qwen+sonnet; was LineNumber: what 0x6CF930 stores |
+| 3 | `Position` | `app/client/fontsys.h:151` | agree qwen+sonnet; was Unknown47C: neutral (D10) |
+| 3 | `CurrentColor` | `app/client/fontsys.h:153` | agree qwen+sonnet; was Unknown494: neutral (D10) |
+| 3 | `TargetColor` | `app/client/fontsys.h:154` | agree qwen+sonnet; was Unknown4A4: neutral (D10) |
+| 3 | `SecondColor` | `app/client/fontsys.h:155` | agree qwen+sonnet; was Unknown4B4: neutral (D10) |
+| 3 | `LastTranslation` | `app/client/fontsys.h:160` | agree qwen+sonnet; was Unknown4D0: neutral (D10) |
+| 3 | `TransformDirty` | `app/client/fontsys.h:164` | agree qwen+sonnet; was Unknown4E5: neutral (D10) |
 | 3 | `iface` | `app/client/fontsys_cursor.h:31` | agree qwen+sonnet: what it stores; neutral |
 | 3 | `Set_Scene` | `app/client/fontsys_cursor.h:34` | agree qwen+sonnet; was Unknown_685A30: what 0x6AB0F0 passes |
 | 3 | `scene` | `app/client/fontsys_cursor.h:34` | agree: parameter of Set_Scene |
@@ -25614,20 +25628,20 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 3 | `Get_Cursor_Y` | `app/client/html/unknown_htmlblock.h:39` | agree qwen+sonnet: inline; their cost in Parse's inline budget (0x7710D0) gives the client's out-of-line copies |
 | 3 | `New_Line` | `app/client/html/unknown_htmlblock.h:40` | agree qwen+sonnet: inline; their cost in Parse's inline budget (0x7710D0) gives the client's out-of-line copies |
 | 3 | `Set_Line_Start_X` | `app/client/html/unknown_htmlblock.h:41` | agree qwen+sonnet: inline; their cost in Parse's inline budget (0x7710D0) gives the client's out-of-line copies |
-| 3 | `Get_Item_Attribute` | `app/client/html/unknown_htmlblock.h:49` | agree qwen+sonnet; was Find_Style: the item's value, else the block's (inline: Get_Font_Height pushes the key before choosing the stack) |
-| 3 | `HPadding` | `app/client/html/unknown_htmlblock.h:62` | agree qwen+sonnet: 'Horizontal_Padding' |
-| 3 | `VPadding` | `app/client/html/unknown_htmlblock.h:63` | agree qwen+sonnet: 'Vertical_Padding' |
-| 3 | `Owner` | `app/client/html/unknown_htmlblock.h:64` | agree qwen+sonnet: the constructor's first argument, not read here |
-| 3 | `Items` | `app/client/html/unknown_htmlblock.h:65` | agree qwen+sonnet: owned (the destructor deletes them) |
-| 3 | `Children` | `app/client/html/unknown_htmlblock.h:66` | agree qwen+sonnet: Add_Child; not deleted here |
-| 3 | `Parent` | `app/client/html/unknown_htmlblock.h:67` | agree qwen+sonnet: set by the parent's Add_Child |
-| 3 | `Attributes` | `app/client/html/unknown_htmlblock.h:68` | agree qwen+sonnet: the constructor's 4th argument copied in; holds the paddings |
-| 3 | `Styles` | `app/client/html/unknown_htmlblock.h:69` | agree qwen+sonnet: the 5th argument copied in; 'Align', 'Font.*' |
-| 3 | `Width` | `app/client/html/unknown_htmlblock.h:77` | agree qwen+sonnet: the constructor's 2nd argument; Advance_Y aligns within it |
-| 3 | `Height` | `app/client/html/unknown_htmlblock.h:78` | agree qwen+sonnet: the constructor's 3rd argument |
-| 3 | `CursorX` | `app/client/html/unknown_htmlblock.h:79` | agree qwen+sonnet: Advance_X; starts at the horizontal padding |
-| 3 | `CursorY` | `app/client/html/unknown_htmlblock.h:80` | agree qwen+sonnet: Advance_Y; starts at the vertical padding |
-| 3 | `LineStartX` | `app/client/html/unknown_htmlblock.h:81` | agree qwen+sonnet: starts at the horizontal padding; Parse resets CursorX to it at each line break and shifts it for aligned tables and cells |
+| 3 | `Get_Item_Attribute` | `app/client/html/unknown_htmlblock.h:50` | agree qwen+sonnet; was Find_Style: the item's value, else the block's (inline: Get_Font_Height pushes the key before choosing the stack) |
+| 3 | `HPadding` | `app/client/html/unknown_htmlblock.h:63` | agree qwen+sonnet: 'Horizontal_Padding' |
+| 3 | `VPadding` | `app/client/html/unknown_htmlblock.h:64` | agree qwen+sonnet: 'Vertical_Padding' |
+| 3 | `Owner` | `app/client/html/unknown_htmlblock.h:65` | agree qwen+sonnet: the constructor's first argument, not read here |
+| 3 | `Items` | `app/client/html/unknown_htmlblock.h:66` | agree qwen+sonnet: owned (the destructor deletes them) |
+| 3 | `Children` | `app/client/html/unknown_htmlblock.h:67` | agree qwen+sonnet: Add_Child; not deleted here |
+| 3 | `Parent` | `app/client/html/unknown_htmlblock.h:68` | agree qwen+sonnet: set by the parent's Add_Child |
+| 3 | `Attributes` | `app/client/html/unknown_htmlblock.h:69` | agree qwen+sonnet: the constructor's 4th argument copied in; holds the paddings |
+| 3 | `Styles` | `app/client/html/unknown_htmlblock.h:70` | agree qwen+sonnet: the 5th argument copied in; 'Align', 'Font.*' |
+| 3 | `Width` | `app/client/html/unknown_htmlblock.h:78` | agree qwen+sonnet: the constructor's 2nd argument; Advance_Y aligns within it |
+| 3 | `Height` | `app/client/html/unknown_htmlblock.h:79` | agree qwen+sonnet: the constructor's 3rd argument |
+| 3 | `CursorX` | `app/client/html/unknown_htmlblock.h:80` | agree qwen+sonnet: Advance_X; starts at the horizontal padding |
+| 3 | `CursorY` | `app/client/html/unknown_htmlblock.h:81` | agree qwen+sonnet: Advance_Y; starts at the vertical padding |
+| 3 | `LineStartX` | `app/client/html/unknown_htmlblock.h:82` | agree qwen+sonnet: starts at the horizontal padding; Parse resets CursorX to it at each line break and shifts it for aligned tables and cells |
 | 3 | `node` | `app/client/influence.h:35` | agree qwen+sonnet; was arg: the base's |
 | 3 | `game_id` | `app/client/influence.h:38` | agree qwen+sonnet: what CREATE passes |
 | 3 | `Set_Sphere` | `app/client/influence.h:39` | agree qwen+sonnet: what it does |
@@ -26909,29 +26923,29 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 3 | `Set_Channel` | `app/client/ui_chat_panel.h:59` | agree qwen+sonnet; was Unknown_5646A0: neutral |
 | 3 | `Cycle_Channel` | `app/client/ui_chat_panel.h:63` | agree qwen+sonnet; was Unknown_565390: neutral |
 | 3 | `Set_Window` | `app/client/ui_chat_panel.h:71` | agree qwen+sonnet; was Unknown_565F60: what +0xFC is |
-| 3 | `On_Chat_Error` | `app/client/ui_chat_panel.h:79` | agree qwen+sonnet; was Unknown_567DF0: cpacket.cpp's |
-| 3 | `Send_Chat_Requests` | `app/client/ui_chat_panel.h:91` | agree qwen+sonnet; was Unknown_56B700 |
-| 3 | `Set_Chat_Window` | `app/client/ui_chat_panel.h:97` | agree qwen+sonnet; was Unknown_56C180: neutral |
-| 3 | `Buttons` | `app/client/ui_chat_panel.h:104` | agree qwen+sonnet; was UnknownA4 |
-| 3 | `Combos` | `app/client/ui_chat_panel.h:105` | agree qwen+sonnet; was Combo: the assert's NUM_COMBO |
-| 3 | `ActiveCombo` | `app/client/ui_chat_panel.h:106` | agree qwen+sonnet; was UnknownD4 |
-| 3 | `OptionsWindow` | `app/client/ui_chat_panel.h:119` | agree qwen+sonnet; was Unknown104 |
-| 3 | `AvatarPip` | `app/client/ui_chat_panel.h:123` | agree qwen+sonnet; was Unknown110 |
-| 3 | `AvatarName` | `app/client/ui_chat_panel.h:128` | agree qwen+sonnet; was Unknown124 |
-| 3 | `ChatHistory` | `app/client/ui_chat_panel.h:131` | agree qwen+sonnet; was Unknown13C |
-| 3 | `ChatGadget` | `app/client/ui_chat_panel.h:132` | agree qwen+sonnet; was Unknown140 |
-| 3 | `DefaultChannel` | `app/client/ui_chat_panel.h:133` | agree qwen+sonnet; was Unknown144 |
-| 3 | `ReplyNames` | `app/client/ui_chat_panel.h:139` | agree qwen+sonnet; was Unknown188 |
-| 3 | `ReplyList` | `app/client/ui_chat_panel.h:141` | agree qwen+sonnet; was Unknown1E8 |
-| 3 | `ReplyListMode` | `app/client/ui_chat_panel.h:142` | agree qwen+sonnet; was Unknown1EC |
-| 3 | `PrivateChannelName` | `app/client/ui_chat_panel.h:146` | agree qwen+sonnet; was Unknown214 |
-| 3 | `RequestPending` | `app/client/ui_chat_panel.h:148` | agree qwen+sonnet; was Unknown225 |
-| 3 | `ChatRequestsSent` | `app/client/ui_chat_panel.h:150` | agree qwen+sonnet; was Unknown227 |
-| 3 | `ChannelList` | `app/client/ui_chat_panel.h:151` | agree qwen+sonnet; was Unknown228 |
-| 3 | `CurrentChannelName` | `app/client/ui_chat_panel.h:152` | agree qwen+sonnet; was Unknown238 |
-| 3 | `LagLight` | `app/client/ui_chat_panel.h:154` | agree qwen+sonnet; was Unknown258 |
-| 3 | `LagFlag` | `app/client/ui_chat_panel.h:155` | agree qwen+sonnet; was Unknown25C |
-| 3 | `MessageShown` | `app/client/ui_chat_panel.h:157` | agree qwen+sonnet; was MessageButtonShowing: its getter's |
+| 3 | `On_Chat_Error` | `app/client/ui_chat_panel.h:80` | agree qwen+sonnet; was Unknown_567DF0: cpacket.cpp's |
+| 3 | `Send_Chat_Requests` | `app/client/ui_chat_panel.h:92` | agree qwen+sonnet; was Unknown_56B700 |
+| 3 | `Set_Chat_Window` | `app/client/ui_chat_panel.h:98` | agree qwen+sonnet; was Unknown_56C180: neutral |
+| 3 | `Buttons` | `app/client/ui_chat_panel.h:105` | agree qwen+sonnet; was UnknownA4 |
+| 3 | `Combos` | `app/client/ui_chat_panel.h:106` | agree qwen+sonnet; was Combo: the assert's NUM_COMBO |
+| 3 | `ActiveCombo` | `app/client/ui_chat_panel.h:107` | agree qwen+sonnet; was UnknownD4 |
+| 3 | `OptionsWindow` | `app/client/ui_chat_panel.h:120` | agree qwen+sonnet; was Unknown104 |
+| 3 | `AvatarPip` | `app/client/ui_chat_panel.h:124` | agree qwen+sonnet; was Unknown110 |
+| 3 | `AvatarName` | `app/client/ui_chat_panel.h:129` | agree qwen+sonnet; was Unknown124 |
+| 3 | `ChatHistory` | `app/client/ui_chat_panel.h:132` | agree qwen+sonnet; was Unknown13C |
+| 3 | `ChatGadget` | `app/client/ui_chat_panel.h:133` | agree qwen+sonnet; was Unknown140 |
+| 3 | `DefaultChannel` | `app/client/ui_chat_panel.h:134` | agree qwen+sonnet; was Unknown144 |
+| 3 | `ReplyNames` | `app/client/ui_chat_panel.h:140` | agree qwen+sonnet; was Unknown188 |
+| 3 | `ReplyList` | `app/client/ui_chat_panel.h:142` | agree qwen+sonnet; was Unknown1E8 |
+| 3 | `ReplyListMode` | `app/client/ui_chat_panel.h:143` | agree qwen+sonnet; was Unknown1EC |
+| 3 | `PrivateChannelName` | `app/client/ui_chat_panel.h:147` | agree qwen+sonnet; was Unknown214 |
+| 3 | `RequestPending` | `app/client/ui_chat_panel.h:149` | agree qwen+sonnet; was Unknown225 |
+| 3 | `ChatRequestsSent` | `app/client/ui_chat_panel.h:151` | agree qwen+sonnet; was Unknown227 |
+| 3 | `ChannelList` | `app/client/ui_chat_panel.h:152` | agree qwen+sonnet; was Unknown228 |
+| 3 | `CurrentChannelName` | `app/client/ui_chat_panel.h:153` | agree qwen+sonnet; was Unknown238 |
+| 3 | `LagLight` | `app/client/ui_chat_panel.h:155` | agree qwen+sonnet; was Unknown258 |
+| 3 | `LagFlag` | `app/client/ui_chat_panel.h:156` | agree qwen+sonnet; was Unknown25C |
+| 3 | `MessageShown` | `app/client/ui_chat_panel.h:158` | agree qwen+sonnet; was MessageButtonShowing: its getter's |
 | 3 | `client` | `app/client/ui_chat_panel_base.h:27` | agree qwen+sonnet: what 0x561DD0 passes |
 | 3 | `Add_Button` | `app/client/ui_chat_panel_base.h:37` | agree qwen+sonnet: what it does / what 0x646360 passes / the FAIL_IF's |
 | 3 | `Add_Back_Gadget` | `app/client/ui_chat_panel_base.h:40` | agree qwen+sonnet: what it does / what it does with them |
@@ -29700,14 +29714,14 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 3 | `Find_Info` | `app/shared/attrib_dir.h:287` | agree qwen+sonnet: what it does |
 | 3 | `Find_Info` | `app/shared/attrib_dir.h:288` | agree qwen+sonnet: what it does |
 | 3 | `Attributes` | `app/shared/attrib_dir.h:291` | agree qwen+sonnet: what it holds |
-| 3 | `AverageValueFunctionClass` | `app/shared/attrib_dir_collective.h:38` | agree qwen+sonnet; was AttribAverageFunctionClass: what it computes |
-| 3 | `Dirty` | `app/shared/attrib_dir_collective.h:51` | agree qwen+sonnet; was Changed: set by every change |
-| 3 | `MinValueFunctionClass` | `app/shared/attrib_dir_collective.h:56` | agree qwen+sonnet; was AttribMinFunctionClass: what it computes |
-| 3 | `MaxValueFunctionClass` | `app/shared/attrib_dir_collective.h:73` | agree qwen+sonnet; was AttribMaxFunctionClass: what it computes |
-| 3 | `Owner` | `app/shared/attrib_dir_collective.h:101` | agree qwen+sonnet: as AttribModValueClass |
-| 3 | `Function` | `app/shared/attrib_dir_collective.h:115` | agree qwen+sonnet: what it holds |
-| 3 | `Member` | `app/shared/attrib_dir_collective.h:125` | agree qwen+sonnet: what it holds |
-| 3 | `Callback` | `app/shared/attrib_dir_collective.h:133` | agree qwen+sonnet: what it holds |
+| 3 | `AverageValueFunctionClass` | `app/shared/attrib_dir_collective.h:39` | agree qwen+sonnet; was AttribAverageFunctionClass: what it computes |
+| 3 | `Dirty` | `app/shared/attrib_dir_collective.h:52` | agree qwen+sonnet; was Changed: set by every change |
+| 3 | `MinValueFunctionClass` | `app/shared/attrib_dir_collective.h:57` | agree qwen+sonnet; was AttribMinFunctionClass: what it computes |
+| 3 | `MaxValueFunctionClass` | `app/shared/attrib_dir_collective.h:74` | agree qwen+sonnet; was AttribMaxFunctionClass: what it computes |
+| 3 | `Owner` | `app/shared/attrib_dir_collective.h:102` | agree qwen+sonnet: as AttribModValueClass |
+| 3 | `Function` | `app/shared/attrib_dir_collective.h:116` | agree qwen+sonnet: what it holds |
+| 3 | `Member` | `app/shared/attrib_dir_collective.h:126` | agree qwen+sonnet: what it holds |
+| 3 | `Callback` | `app/shared/attrib_dir_collective.h:134` | agree qwen+sonnet: what it holds |
 | 3 | `Clear` | `app/shared/auxdata/bitset.h:34` | agree qwen+sonnet: describes what it does |
 | 3 | `Is_Any_Set` | `app/shared/auxdata/bitset.h:36` | agree qwen+sonnet: describes what it does |
 | 3 | `Is_None_Set` | `app/shared/auxdata/bitset.h:37` | agree qwen+sonnet: Is_Any_Set's inverse |
@@ -29776,9 +29790,9 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 3 | `Set_Size` | `app/shared/auxdata/linearbu.h:42` | agree qwen+sonnet: describes what it does |
 | 3 | `Get_Capacity` | `app/shared/auxdata/linearbu.h:43` | agree qwen+sonnet: describes what it does |
 | 3 | `Reallocate` | `app/shared/auxdata/linearbu.h:45` | agree qwen+sonnet; was Set_Capacity: describes what it does |
-| 3 | `Buffer` | `app/shared/auxdata/linearbu.h:47` | agree qwen+sonnet: describes what it does |
-| 3 | `Capacity` | `app/shared/auxdata/linearbu.h:50` | agree qwen+sonnet: after the assert's parameter capacity (linearbu.cpp) |
-| 3 | `GrowBy` | `app/shared/auxdata/linearbu.h:51` | agree qwen+sonnet: describes what it does |
+| 3 | `Buffer` | `app/shared/auxdata/linearbu.h:48` | agree qwen+sonnet: describes what it does |
+| 3 | `Capacity` | `app/shared/auxdata/linearbu.h:51` | agree qwen+sonnet: after the assert's parameter capacity (linearbu.cpp) |
+| 3 | `GrowBy` | `app/shared/auxdata/linearbu.h:52` | agree qwen+sonnet: describes what it does |
 | 3 | `Is_Set` | `app/shared/auxdata/lookup.h:38` | agree qwen+sonnet; was Unknown_Test_70 |
 | 3 | `Is_Changed` | `app/shared/auxdata/lookup.h:39` | agree qwen+sonnet; was Unknown_Test_70_Above_1 |
 | 3 | `Is_Set` | `app/shared/auxdata/lookup.h:41` | agree qwen+sonnet; was Unknown_Test_70 |
@@ -30493,8 +30507,8 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 3 | `SectionName` | `app/shared/unique_design_id_lookup.h:41` | agree qwen+sonnet; was Section: describes what it holds |
 | 3 | `RenderStateLinkClass` | `app/shared/unknown_45a090.h:13` | agree qwen+sonnet; was Unknown45A090Class: neutral (D10) |
 | 3 | `SortLevel` | `app/shared/unknown_466920.h:32` | agree qwen+sonnet: Get_Sort_Level's |
-| 3 | `LandDirectionX` | `app/shared/unknown_46c730.cpp:385` | agree qwen+sonnet |
-| 3 | `Pack_Slope8` | `app/shared/unknown_46c730.cpp:390` | agree qwen+sonnet |
+| 3 | `LandDirectionX` | `app/shared/unknown_46c730.cpp:390` | agree qwen+sonnet |
+| 3 | `Pack_Slope8` | `app/shared/unknown_46c730.cpp:395` | agree qwen+sonnet |
 | 3 | `DecorationVertexStruct` | `app/shared/unknown_474530.cpp:482` | agree qwen+sonnet; was LandDecorationVertexStruct |
 | 3 | `Find_Decoration_Mesh` | `app/shared/unknown_474530.cpp:535` | agree qwen+sonnet; was Land_Find_Decoration_Mesh: after what it does |
 | 3 | `SplineLightClass` | `app/shared/unknown_480b10.h:27` | agree qwen+sonnet |
@@ -30639,6 +30653,7 @@ The thunk order: retail's decorated name hashes into its slot of LINK's thunk ta
 | thunk C | 9 |
 | thunk confirmed | 158 |
 | thunk probable | 199 |
+| thunk probable (slot 0x40EE67, bucket 8133, 5 candidates tried) | 1 |
 
 | Thunk order | Name | Where |
 |---|---|---|
@@ -30844,7 +30859,7 @@ The thunk order: retail's decorated name hashes into its slot of LINK's thunk ta
 | probable | `Set_Value` | `app/shared/kv_pair.h:35` |
 | probable | `Set_Value` | `app/shared/kv_pair.h:72` |
 | probable | `Set_Value` | `app/shared/kv_pair_string.h:35` |
-| probable | `Show_Message_Button` | `app/client/ui_chat_panel.h:94` |
+| probable | `Show_Message_Button` | `app/client/ui_chat_panel.h:95` |
 | probable | `Start_Flashing` | `app/client/gadget.h:106` |
 | probable | `Stop_Flashing` | `app/client/gadget.h:107` |
 | probable | `Stop_Music` | `app/client/charview.h:129` |
@@ -30877,3 +30892,4 @@ The thunk order: retail's decorated name hashes into its slot of LINK's thunk ta
 | probable | `Wrap_Text` | `app/client/textgadg.h:88` |
 | probable | `Zoom` | `app/client/galaxy_map_focal_point.h:37` |
 | probable | `module` | `app/client/camctrl_emote.h:19` |
+| probable (slot 0x40EE67, bucket 8133, 5 candidates tried) | `Switch_Font` | `app/client/fontsys.h:96` |
