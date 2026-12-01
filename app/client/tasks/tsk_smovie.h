@@ -27,7 +27,7 @@ class ScriptedMovieTaskClass : public KernelTaskClass		// NAME 3 agree qwen+sonn
 public:
 	ScriptedMovieTaskClass(const char *moviename, int script_number);	// 0x76C670 (the assert 'moviename')  // NAME 3 agree qwen+sonnet [script_number 2 builder]: the first script's number (WinMain: 1)
 	virtual ~ScriptedMovieTaskClass();					// 0x76C7D0 (scalar deleting 0x76C7A0)
-	virtual ScriptedMovieTaskClass *Unknown_18() { return this; }		// +0x18 0x76C760 (the base's returns 0)
+	virtual ScriptedMovieTaskClass *Unknown_18() { return this; }		// +0x18 0x76C760 (the base's returns 0)  // NAME 1 neutral: returns this (what the slot is for is not shown)
 	virtual bool Accept_Focus();						// +0x28 0x76CB80: the next script into the first client
 	virtual bool Yield_Focus();							// +0x2C 0x76CC20: once one client is left
 	virtual void Run();									// +0x30 0x76CD50

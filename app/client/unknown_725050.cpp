@@ -24,8 +24,8 @@ bool UnknownB02C90Class::Unknown_0C(UnknownB02C90Class *child, int slot, int chi
 			e->Child = child;
 			ce->Unknown3C = this;
 			child->Unknown08 = Unknown08;
-			RenderObjClass *model = Unknown04->RenderObject;
-			RenderObjClass *child_model = child->Unknown04->RenderObject;
+			RenderObjClass *model = Unknown04->RenderObject;	// NAME 2 builder
+			RenderObjClass *child_model = child->Unknown04->RenderObject;	// NAME 2 builder
 			if (model && child_model) {
 				BufferStruct::ElementStruct *b = Buffer.Get(slot);
 				model->Add_Sub_Object_To_Bone(child_model, (b == NULL) ? -1 : b->Bone);
@@ -63,8 +63,8 @@ bool UnknownB02C90Class::Unknown_10(UnknownB02C90Class *child, int slot, int chi
 		BufferStruct::ElementStruct *e = Buffer.Get(slot);
 		BufferStruct::ElementStruct *ce = child->Buffer.Get(child_slot);
 		if (e && ce && e->Child == child && ce->Unknown3C == this) {
-			RenderObjClass *model = Unknown04->RenderObject;
-			RenderObjClass *child_model = child->Unknown04->RenderObject;
+			RenderObjClass *model = Unknown04->RenderObject;	// NAME 2 builder
+			RenderObjClass *child_model = child->Unknown04->RenderObject;	// NAME 2 builder
 			if (model && child_model) {
 				model->Remove_Sub_Object(child_model);
 			}

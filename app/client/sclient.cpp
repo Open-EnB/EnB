@@ -1353,7 +1353,7 @@ void SpaceClientClass::Unknown_745AA0(float *turn, float *tilt, int *move_direct
 {
 	ClientObjectClass *avatar = Get_Avatar();
 	if (avatar && avatar->PositionalState->Get_Type() == 4) {
-		PlayerPositionalStateClass *state = (PlayerPositionalStateClass *)avatar->PositionalState; state->Unknown_717430(&ZBand, (DeltaContainer *)avatar->AuxData, CurrentTime, turn, tilt, move_direction, fixed_speed);
+		PlayerPositionalStateClass *state = (PlayerPositionalStateClass *)avatar->PositionalState; state->Unknown_717430(&ZBand, (DeltaContainer *)avatar->AuxData, CurrentTime, turn, tilt, move_direction, fixed_speed);	// NAME 2 builder [state]
 	}
 }
 
@@ -1362,7 +1362,7 @@ void SpaceClientClass::Unknown_745B20(bool level, bool auto_level)
 {
 	ClientObjectClass *avatar = Get_Avatar();
 	if (avatar && avatar->PositionalState->Get_Type() == 4) {
-		PlayerPositionalStateClass *state = (PlayerPositionalStateClass *)avatar->PositionalState; state->Unknown_7179A0(&ZBand, (DeltaContainer *)avatar->AuxData, CurrentTime, level, auto_level);
+		PlayerPositionalStateClass *state = (PlayerPositionalStateClass *)avatar->PositionalState; state->Unknown_7179A0(&ZBand, (DeltaContainer *)avatar->AuxData, CurrentTime, level, auto_level);	// NAME 2 builder [state]
 	}
 }
 

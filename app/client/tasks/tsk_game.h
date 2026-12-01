@@ -38,7 +38,7 @@ public:
 
 	ClientTaskClass(const std::string &username, const std::string &password);	// 0x765F80  // NAME 2 [username, password]: LoginTaskClass's 0x7697A0 / 0x7697E0 get them back
 	virtual ~ClientTaskClass();							// +0x04 0x766190 / 0x7661C0
-	virtual ClientTaskClass *Unknown_0C() { return this; }		// +0x0C 0x766150 (the base's returns 0)
+	virtual ClientTaskClass *Unknown_0C() { return this; }		// +0x0C 0x766150 (the base's returns 0)  // NAME 1 neutral: returns this (what the slot is for is not shown)
 	virtual bool Accept_Focus();						// +0x28 0x7665A0
 	virtual bool Yield_Focus();							// +0x2C 0x7665F0
 	virtual void Run();									// +0x30 0x766630 ('ClientTask::Run')

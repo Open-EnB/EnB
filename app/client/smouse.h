@@ -17,7 +17,7 @@ class SMouseDragClass;  // smouse.cpp's: what +0x2C holds (0x685190's class)
 class LoginUnknown18Class	// NAME 1: neutral (D10): what LoginTaskClass +0x18 points to (smouse.cpp's software mouse)
 {
 public:
-	LoginUnknown18Class(ClientClass *client);			// 0x514FE0 (0x30 bytes; SpaceClientClass::Init passes itself, LoginTaskClass 0)  // NAME 1 [client]: what SpaceClientClass::Init passes
+	LoginUnknown18Class(ClientClass *client);			// 0x514FE0 (0x30 bytes; SpaceClientClass::Init passes itself, LoginTaskClass 0)  // NAME 1 neutral [client 2]: what SpaceClientClass::Init passes
 	~LoginUnknown18Class();								// 0x515030
 	RenderObjClass *Create_Cursor_Model(int cursor);			// 0x515080: a Bitmap2DObjClass of the cursor's texture (0x515120 passes the cursor; ret 4, unread: +0x0C is)  // NAME 3 agree qwen+sonnet [cursor 3 agree]; was Unknown_515080: what 0x515120 passes
 	int Set_Cursor(int cursor);						// 0x515120 (the constructor passes 1): the cursor set, the old one returned  // NAME 3 agree qwen+sonnet [cursor 3 agree]; was Unknown_515120: an index into mousetbl.cpp's table 0xBE7C70
@@ -32,7 +32,7 @@ public:
 	float Get_X() { return(Unknown14); }				// (inline: gutter_radar.cpp's 0x7B6E40 reads it through the FPU)  // NAME 3 agree qwen+sonnet: what it does
 	float Get_Y() { return(Y); }				// (as Get_X)  // NAME 3 agree qwen+sonnet: what it does
 
-	ClientClass *Unknown00;								// +0x00 (the constructor's argument)
+	ClientClass *Unknown00;								// +0x00 (the constructor's argument)  // NAME 1 neutral: the constructor's client, unread
 	RenderObjClass *CursorModel;							// +0x04: the cursor's model	// NAME 3 agree qwen+sonnet; was Unknown04
 	SceneClass *Scene;								// +0x08: the scene it is in (the cursor model is Added to it)	// NAME 3 agree qwen+sonnet; was Unknown08
 	int CursorIndex;										// +0x0C: the cursor (-1: none)	// NAME 3 agree qwen+sonnet; was Unknown0C

@@ -59,7 +59,7 @@ public:
 	virtual void Unknown_AC(bool is_reply);				// +0xAC 0x570F50 (the text entry's 0x65E7C0; sclient.cpp's 0x744E70 passes true for a reply)  // NAME 3 agree qwen+sonnet [is_reply]; was reply: as chatgadg.h
 	virtual void Unknown_B0();							// +0xB0 0x570FF0 (the ring's newest line shown)
 	virtual void Set_Destination_Text(const char *text);			// +0xB4 0x571170 (FAIL_IF '!DestBttnText' l.425: 0x565C40's 'To %s:')  // NAME 5 thunk [text 3 agree]: neutral / thunk order probable, binary.md 5.11
-	virtual bool Unknown_B8(const char *command);					// +0xB8 0x5711C0 (0x5638E0 hands the chat text on: each window's Handle_Chat_Command)  // NAME 2 builder [command]: Handle_Chat_Command's
+	virtual bool Unknown_B8(const char *command);					// +0xB8 0x5711C0 (0x5638E0 hands the chat text on: each window's Handle_Chat_Command)  // NAME 1 neutral [command 2]: Handle_Chat_Command's
 	virtual void Scroll_Up(int lines, unsigned int index);	// +0xBC 0x571860 (scrolled by lines)	// NAME 5 thunk probable [lines 1, index 1]; was Unknown_BC
 	virtual void Scroll_Down(int lines, unsigned int index);	// +0xC0 0x5718B0 (scrolled back by lines)	// NAME 5 thunk probable [lines 1, index 1]; was Unknown_C0
 	virtual void Page_Up(int pages, unsigned int index);	// +0xC4 0x571900 (scrolled by pages: the window's +0x48 lines)	// NAME 5 thunk probable [pages 1, index 1]; was Create_Slots

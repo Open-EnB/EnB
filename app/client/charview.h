@@ -88,7 +88,7 @@ public:
 	virtual int Render(bool on);					// +0x0C 0x679930 (LoginTaskClass::Render passes true): the frame  // NAME 5: thunk order confirmed, binary.md 5.11
 	virtual void Shutdown();							// +0x10 0x679510 Shutdown (LoginTaskClass::Delete_Character_View)  // NAME 5: thunk order confirmed, binary.md 5.11
 	virtual void Unknown_18(bool on);					// +0x18 0x67A210 (the screen's +0x58 when on, +0x5C when not)  // NAME 1 [on]: what it selects
-	virtual CharacterViewClass *Unknown_28() { return(this); }		// +0x28 0x6787E0 (the screens' views give the character view)
+	virtual CharacterViewClass *Unknown_28() { return(this); }		// +0x28 0x6787E0 (the screens' views give the character view)  // NAME 1 neutral: returns this (what the slot is for is not shown)
 	virtual int Unknown_5C() { return(0); }				// +0x5C 0x678800
 
 	// the inline accessors ui_login.cpp reads the view through

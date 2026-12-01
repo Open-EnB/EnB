@@ -107,7 +107,7 @@ SceneClass *LoginUnknown18Class::Set_Scene(SceneClass *scene)
 		DragObject->Release();
 		DragObject = NULL;
 	}
-	SceneClass *old = Scene;
+	SceneClass *old = Scene;	// NAME 2 builder
 	if (CursorModel != NULL) {
 		CursorModel->Remove();
 	}

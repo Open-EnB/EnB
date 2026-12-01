@@ -232,7 +232,7 @@ class StarbaseInterface : public Unknown5BB320Class  // NAME 5: thunk order A, b
 {
 public:
 	StarbaseInterface(UIViewClass *view, LayerClass *layer, int index, const char *name);	// 0x6333E0 (0x224 bytes; the starbase view's 0x69D030: itself, its +0x80 layer, the index 0..3, 0x6A2120's name)  // NAME 1 [view, layer, index, name]: what 0x69D030 passes
-	void Unknown_639030(const char *text);	// 0x639030 (the starbase view's 0x69C8F0 passes its +0x190's 0x64CF90)  // NAME 1 [text]: the talk tree's NPC text (0x64CF90), the avatars' 0x784A50 get it
+	void Unknown_639030(const char *text);	// 0x639030 (the starbase view's 0x69C8F0 passes its +0x190's 0x64CF90)  // NAME 1 neutral [text 2]: the talk tree's NPC text (0x64CF90), the avatars' 0x784A50 get it
 	void Unknown_63CF30(int avatar_id, int new_room);	// 0x63CF30 (STARBASE_AVATAR_ROOM_UPDATE 160)  // NAME 1 [avatar_id, new_room]: the packet's fields
 	void Unknown_63E5C0(int avatar_id, float orient, Vector3 *position, int action);	// 0x63E5C0 (STARBASE_AVATAR_UPDATE 158)  // NAME 1 [avatar_id, orient, position, action]: the packet's fields
 	void Unknown_6435E0();	// 0x6435E0 (ui_avatar_cust.cpp 0x54EC30, once the new look is sent)
@@ -382,7 +382,7 @@ public:
 	virtual int Render(bool on);	// +0x0C 0x69C5E0 (not rebuilt: the render, WW3D::Begin_Render with on)  // NAME 5: thunk order confirmed, binary.md 5.11
 	virtual void Shutdown();	// +0x10 0x69C0D0 (not rebuilt)  // NAME 5: thunk order confirmed, binary.md 5.11
 	virtual void Process();	// +0x14 0x69C8F0 (not rebuilt: the frame, the base's 0x6B4860 first)  // NAME 5: thunk order confirmed, binary.md 5.11
-	virtual StarbaseViewClass *Unknown_30() { return(this); }	// +0x30 0x69B050 (out of line after the constructor)
+	virtual StarbaseViewClass *Unknown_30() { return(this); }	// +0x30 0x69B050 (out of line after the constructor)  // NAME 1 neutral: returns this (what the slot is for is not shown)
 	virtual SimpleSceneClass *Unknown_5C();	// +0x5C 0x69B070 (the view's own slot: the +0x70 scene)
 	virtual void Unknown_18(bool arg);	// +0x18 0x69C5A0 (its byte: set, +0x54 = 0 and +0x58 = +0x50; else 0x69D030(-1))  // NAME 1 [arg]: neutral
 	void Unknown_69D030(int index);	// 0x69D030: starbase interface index (0..3: +0x174 / +0x178 / +0x180 / +0x17C) made once and activated as Starbase; -1 none  // NAME 1 [index]: neutral

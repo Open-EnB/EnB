@@ -112,7 +112,7 @@ class ClientClass;
 class UnknownB02C90Class							// NAME 1: neutral (D10), named by its vtable
 {
 public:
-	UnknownB02C90Class(ClientObjectClass *owner);					// 0x725050  // NAME 1 [owner]: co.cpp passes the object itself
+	UnknownB02C90Class(ClientObjectClass *owner);					// 0x725050  // NAME 1 neutral [owner 2]: co.cpp passes the object itself
 	virtual ~UnknownB02C90Class();						// 0x7250F0 (scalar deleting 0x7250C0)
 	virtual void Unknown_04(int base_asset);			// +0x04 0x7251C0 the mount points of cbasset.ini's BASE-n section (CREATE 4 passes the packet's BaseAsset)  // NAME 2 [base_asset]: what CREATE passes
 	virtual void Unknown_08();							// +0x08 0x725120 detaches every child: Unknown_10 and the client's Remove_Object, then deletes it
@@ -125,8 +125,8 @@ public:
 	void Unknown_725BF0();								// 0x725BF0 the owner's radius (slot +0x34) from 0x725C60 unless it is of type 29, as 0x7257F0 does inline (no callers)
 	virtual void Unknown_18(UnknownB02C90Class *parent, int slot, int child_slot) {}	// +0x18 0x6F2C70 (empty; 0x7257F0 calls the child's)  // NAME 1 [parent, slot, child_slot]: what 0x7257F0 passes
 
-	ClientObjectClass *Unknown04;						// +0x04 the constructor's argument (co.cpp's 0x6F2820 passes the object; 0x7251C0 / 0x725610 read its RenderObject, Type, Set_Radius)
-	ClientObjectClass *Unknown08;						// +0x08 the constructor's argument (0x725610 gives a child its parent's, 0x7257F0 the child's own +0x04; 0x725AD0 calls its slot +0x28)
+	ClientObjectClass *Unknown04;						// +0x04 the constructor's argument (co.cpp's 0x6F2820 passes the object; 0x7251C0 / 0x725610 read its RenderObject, Type, Set_Radius)  // NAME 1 neutral: the owning object (shared header: a name is a proposal)
+	ClientObjectClass *Unknown08;						// +0x08 the constructor's argument (0x725610 gives a child its parent's, 0x7257F0 the child's own +0x04; 0x725AD0 calls its slot +0x28)  // NAME 1 neutral: the root of the attached tree (shared header: a name is a proposal)
 	// +0x0C .. +0x18: a buffer with its own inline destructor (clears the count, deletes the data): written as
 	// fields in the base's destructor, the client's vtable store moves first and 0x7250C0 calls 0x7250F0
 	struct BufferStruct {								// NAME 1: neutral (D10)
@@ -171,7 +171,7 @@ public:
 	virtual void Update_Radius();							// +0x38 0x6F39F0: the radius from cbasset.ini's BASE-n section (FAIL_IF l.331 / 336)  // NAME 5: thunk order probable, binary.md 5.11
 	virtual void Unknown_3C() {}						// +0x3C 0x6F2CE0 (empty)
 	virtual int Unknown_40() { return(0); }				// +0x40 0x6F2D00
-	virtual Unknown70E2E0Class *Unknown_44() { return(0); }	// +0x44 0x6F2D20
+	virtual Unknown70E2E0Class *Unknown_44() { return(0); }	// +0x44 0x6F2D20  // NAME 1 neutral: 0 here; the type-24 object 0x70E330 returns itself
 
 	unsigned Get_Game_ID() { return(GameID); }			// (the assert's name)
 	void Get_Name(std::string &name);					// 0x6FF4B0  // NAME 2: Find_Object compares it with a name

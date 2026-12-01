@@ -57,11 +57,11 @@ public:
 	KernelTaskClass();										// 0x443050
 	virtual void Describe(void *table);					// +0x00 0x4430E0 (the message server writes 'TaskType')  // NAME 3 agree qwen+sonnet: what the message server's does
 	virtual ~KernelTaskClass();								// +0x04 0x443070 / 0x4430A0
-	virtual LoginTaskClass *Unknown_08();				// +0x08 .. +0x24: all 0 (0x443FA0 ...); +0x08 LoginTaskClass's 0x767560 returns itself
-	virtual ClientTaskClass *Unknown_0C();				// +0x0C ClientTaskClass's 0x766150 returns itself
+	virtual LoginTaskClass *Unknown_08();				// +0x08 .. +0x24: all 0 (0x443FA0 ...); +0x08 LoginTaskClass's 0x767560 returns itself  // NAME 1 neutral: 0 here; LoginTaskClass returns itself
+	virtual ClientTaskClass *Unknown_0C();				// +0x0C ClientTaskClass's 0x766150 returns itself  // NAME 1 neutral: 0 here; ClientTaskClass returns itself
 	virtual int Unknown_10();
 	virtual int Unknown_14();
-	virtual ScriptedMovieTaskClass *Unknown_18();		// +0x18 ScriptedMovieTaskClass's 0x76C760 returns itself
+	virtual ScriptedMovieTaskClass *Unknown_18();		// +0x18 ScriptedMovieTaskClass's 0x76C760 returns itself  // NAME 1 neutral: 0 here; ScriptedMovieTaskClass returns itself
 	virtual int Unknown_1C();
 	virtual int Unknown_20();
 	virtual int Unknown_24();
