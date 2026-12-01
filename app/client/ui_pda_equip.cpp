@@ -1,6 +1,6 @@
 // Earth & Beyond client (reconstruction): app\client\ui_pda_equip.cpp, the PDA's equipment window (the client's __FILE__
 // 'e:\build\beta\G\app\Client\ui_pda_equip.cpp', 0x5D10C0-0x5D2FE1 by its asserts and its table 0xAF4C74). Notes at the end.
-#define __INTRFACE_MEMBERS	// intrface.h's members (+0x58's list, +0x64's gadgets)
+
 
 #include <stdio.h>
 #include <string>

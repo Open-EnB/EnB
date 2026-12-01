@@ -1,7 +1,7 @@
 // Earth & Beyond client (reconstruction): app\client\ui_ping.cpp (the client's __FILE__
 // 'e:\build\beta\G\app\Client\ui_ping.cpp', 0x5D7630-0x5D8C3F by its asserts, its 'fc_ping.ini' and its table 0xAF5768).
 // Notes at the end.
-#define __INTRFACE_MEMBERS	// intrface.h's members (the constructor 0x540D30, +0x58's list)
+
 #include <stdio.h>
 #include "ui_ping.h"
 #include "gadget.h"
@@ -172,7 +172,7 @@ bool PingInterface::Process_Input(int key)
 			}
 			Shown = true;
 			Window->Set_Center(Vector2(-320.0f, 180.0f));
-			Window->Add_To_Scene(Unknown44);
+			Window->Add_To_Scene(Scene);
 			Unknown_5D85B0();
 			break;
 	}

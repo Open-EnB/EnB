@@ -80,7 +80,7 @@ UIOptionControlKeysClass::~UIOptionControlKeysClass()
 void UIOptionControlKeysClass::Unknown_54()
 {
 	if (Load_Interface_Mesh("tsi31a", "tsi31a.ini")) {
-		((ControlKeyListClass *)&Unknown4C)->Add(KernelEventClass(0x1B), (void *)1);
+		KeyList.Add(KernelEventClass(0x1B), (void *)1);
 		std::string text;
 		for (int i = 0; i < CONTROL_KEYS_ROWS; i++) {
 			int id = i + 1;								// NAME 3 agree qwen+sonnet: neutral (D10)

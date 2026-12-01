@@ -1,7 +1,7 @@
 // Earth & Beyond client (reconstruction): app\client\ui_attrb_skills.cpp, the character info window's attributes tab (the
 // client's file per its asserts, 'e:\build\beta\G\app\Client\ui_attrb_skills.cpp'). Notes at the end of the file.
 #include "..\shared\auxdata\permstr.h"	// PermStringInit: the client's CRT stretch opens with it
-#define __INTRFACE_MEMBERS	// intrface.h's members: InterfaceClass's Unknown58 (intrlist.cpp's InterfaceUnknown58Class)
+
 #include "sclient.h"
 #include "rendobj.h"
 #include "..\..\wwlib\ref_ptr.h"
@@ -120,7 +120,7 @@ void AttributeSkillsInterface::Unknown_54()
 	InterfaceMesh = Create_NEW(WW3DAssetManager::Get_Instance()->Create_Render_Obj("TSI12B"));
 	FAIL_IF(!InterfaceMesh) return;
 
-	Unknown58.Add_Render_Object(InterfaceMesh.Peek(), Unknown44);	// (InterfaceClass +0x58)
+	Unknown58.Add_Render_Object(InterfaceMesh.Peek(), Scene);	// (InterfaceClass +0x58)
 	Unknown_BE67BC->Load("fa_att.ini");
 	TheFontManager->Add(InterfaceMesh.Peek());
 

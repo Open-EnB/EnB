@@ -1,5 +1,5 @@
 // Earth & Beyond client (reconstruction): app\client\ui_starbase_light.cpp, PROVISIONAL file name (D137). Notes at the end of the file.
-#define __INTRFACE_MEMBERS	// intrface.h's members (the constructor 0x540D30 with the client: the symbol chat menu's)
+
 // The starbase interface (constructor 0x6333E0, SB1), its helpers 0x638FF0-0x6437A0 as far as rebuilt (SB1, run 2026-11-09b), its lights helpers 0x640CC0-0x640F30 and the lights panel (0x646170-0x648238, ST1, at the end); the set-up 0x634140 (SU1) and the functions with asserts sit on the client's lines (862, 2004-4180).
 #include "eff_o.h"	// first: client.h then skips its partial EffectObjectClass
 #include "pdaint.h"	// first, before sclient.h: the PDA's character window (0x638390)
@@ -286,7 +286,7 @@ void StarbaseLightInterface::Unknown_54()
 		ColorPad->Gadget->Set_Sort_Order(-1);
 		Unknown64.Unknown_6870E0(ColorPad->Gadget, 0xD, View, true, false);
 		Add_Back_Gadget(1, Vector3(0.0f, 0.0f, 0.0f));
-		Unknown4C.Add(KernelEventClass(0x1B), (void *)1);
+		KeyList.Add(KernelEventClass(0x1B), (void *)1);
 	}
 }
 

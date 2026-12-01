@@ -1,5 +1,5 @@
 // Earth & Beyond client (reconstruction): frameint.cpp, the frame rate's interface (notes at the end)
-#define __INTRFACE_MEMBERS	// intrface.h's members (+0x4C's key list)
+
 #include "frameint.h"
 #include "sclient.h"
 #include "control_keys_manager.h"
@@ -24,7 +24,7 @@ FrameInterfaceClass::FrameInterfaceClass(UIViewClass *view, SimpleSceneClass *sc
 	MinFrameRate(99.4f),
 	MaxFrameRate(0.0f)
 {
-	Unknown4C.Add(KernelEventClass(0x54, 0x400), NULL);
+	KeyList.Add(KernelEventClass(0x54, 0x400), NULL);
 }
 
 // 0x53EA70

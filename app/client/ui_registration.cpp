@@ -1,4 +1,4 @@
-#define __INTRFACE_MEMBERS	// Earth & Beyond client (reconstruction): app\Client\ui_registration.cpp. Notes at the end of the file.
+// Earth & Beyond client (reconstruction): app\Client\ui_registration.cpp. Notes at the end of the file.
 #include "..\..\wwlib\registry.h"
 #include "..\..\wwlib\ini.h"
 #include "fontmanager.h"
@@ -356,8 +356,8 @@ RegistrationInterface::RegistrationInterface(UIViewClass *view, LayerClass *laye
 	UnknownBC->Unknown_67AB20(3, "comp00a");
 	UnknownBC->Unknown_67AB20(4, "FE_NAR_AGG");
 	UnknownBC->Create_Narrator();
-	Unknown4C.Add(KernelEventClass(0x1B), (void *)0x2D);
-	Unknown4C.Add(KernelEventClass(0x0D), (void *)6);
+	KeyList.Add(KernelEventClass(0x1B), (void *)0x2D);
+	KeyList.Add(KernelEventClass(0x0D), (void *)6);
 	Unknown_5F8FD0();
 	Unknown1AC->Initialize(&Sub14C, Unknown98, Unknown9C, UnknownA0, this);
 	Unknown1B8 = Create_Get(WW3DAssetManager::Get_Instance()->Get_Texture("RG_Radio_off.tga", (MipCountType)0, (WW3DFormat)0, true));
@@ -907,7 +907,7 @@ void RegistrationInterface::Unknown_5F2B20(int id, const char *name, const char 
 	UnknownE8.insert(std::map<int, RegistrationButtonStruct>::value_type(id, button));
 	Unknown64.Unknown_6870E0(gadget, id, View, true, false);
 	if (key != 0) {
-		Unknown4C.Add(KernelEventClass(key), (void *)id);
+		KeyList.Add(KernelEventClass(key), (void *)id);
 	}
 	robj->Release_Ref();
 }
@@ -4485,7 +4485,7 @@ void RegistrationInterface::Unknown_603B20()
 **	- All 19 callers of 0x5F86F0 call it out of line; ours inlines it into 0x600000 (auto-inline). #pragma
 **	  auto_inline(off) around its definition (on the blank lines 1903 / 1921, no line moves) raised 0x600000's
 **	  similarity 0.15 -> 0.18 but lowered 0x5FBD30's 0.38 -> 0.35 and 0x5F1A10's 0.13 -> 0.11: not kept.
-**	ui_registration.cpp sees intrface.h's real members (__INTRFACE_MEMBERS on line 1, as frameint.cpp and 29 other files):
+**	ui_registration.cpp sees intrface.h's real members (every file does since AP4B dropped the __INTRFACE_MEMBERS guard):
 **	the +0x4C key list is a ControlKeyListClass, and the declarations' keys put 0x5F3770 in its tie-break window
 **	(D1, key % 64; NX1 2026-11-30: exact with them, residue 14 without).
 */

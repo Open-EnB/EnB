@@ -2307,7 +2307,7 @@ void ChatPanelInterface::Add_Keys(ControlKeysManager *manager)
 {
 
 	FAIL_IF(!manager) return;
-	manager->Add_Keys_To_List((ControlKeyListClass *)Unknown4C, std::string("Help"), (void *)16, 0);
+	manager->Add_Keys_To_List(&KeyList, std::string("Help"), (void *)16, 0);
 }
 
 // 0x56BD80
@@ -2315,7 +2315,7 @@ void ChatPanelInterface::Remove_Control_Keys(ControlKeysManager *manager)
 {
 
 	FAIL_IF(!manager) return;
-	manager->Remove_Keys_From_List((ControlKeyListClass *)Unknown4C, std::string("Help"), 0);
+	manager->Remove_Keys_From_List(&KeyList, std::string("Help"), 0);
 }
 
 

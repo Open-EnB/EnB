@@ -58,7 +58,7 @@ void Unknown65A020Class::Unknown_54()
 			Unknown_5BB4F0(Unknown0AC[id]);
 		}
 	}
-	((ControlKeyListClass *)&Unknown4C)->Add(KernelEventClass(0x1B), (void *)1);
+	KeyList.Add(KernelEventClass(0x1B), (void *)1);
 	RefCountPtr<RenderObjClass> box = Create_Get(InterfaceMesh->Peek_Object()->Get_Sub_Object_By_Name("Box01"));
 	Unknown64.Unknown_6870E0(new UIBackGadget(box), 4, View, 1, 0);
 	Initialize();

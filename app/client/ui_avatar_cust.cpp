@@ -518,7 +518,7 @@ void StarbaseAvatarCreationInterface::Unknown_54()
 	Unknown64.Unknown_6870E0((GadgetClass *)ShipPip, 0x2C, View, 1, 0);
 	ShipPip->Unknown_7C(Avatar);
 	Unknown_54EEC0();
-	((ControlKeyListClass *)&Unknown4C)->Add(KernelEventClass(0x1B), (void *)0xE);
+	KeyList.Add(KernelEventClass(0x1B), (void *)0xE);
 	Unknown_54DA50();
 	Unknown_54D8A0();
 	Unknown_5513E0("fa_skin_color.tga");

@@ -1,6 +1,6 @@
 // Earth & Beyond client (reconstruction): app\client\ui_missn.cpp, the character info window's missions tab (the client's
 // file per its asserts, 'e:\build\beta\G\app\Client\ui_missn.cpp'). Notes at the end of the file.
-#define __INTRFACE_MEMBERS	// intrface.h's typed +0x4C / +0x58 (InterfaceUnknown58Class, intrlist.cpp's)
+
 #include "sclient.h"
 #include "rendobj.h"
 #include "texture.h"

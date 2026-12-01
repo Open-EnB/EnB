@@ -1,6 +1,6 @@
 // Earth & Beyond client (reconstruction): app\client\unknown_5bb250.cpp, the mesh windows' interface base (interim
 // placement, D137: the client's object has no __FILE__ string; file name provisional, NAME 1). Notes at the end of the file.
-#define __INTRFACE_MEMBERS	// intrface.h's members (the constructor 0x540D30)
+
 #include "sclient.h"
 #include "local_interface_sort.h"
 #include "unknown_5bb250.h"

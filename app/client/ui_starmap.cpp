@@ -1,5 +1,5 @@
 // Earth & Beyond client (reconstruction): app\client\ui_starmap.cpp, the PDA's star map window. Notes at the end of the file.
-#define __INTRFACE_MEMBERS
+
 #include "aux_group.h"	// the group constructors (0x7C9650 numbers them); <string.h> through aux_roots.h
 #include <string>
 #include "sclient.h"
@@ -299,20 +299,20 @@ void StarmapInterface::Add_Keys(ControlKeysManager *manager)
 
 
 	FAIL_IF(!manager) return;
-	manager->Add_Keys_To_List((ControlKeyListClass *)&Unknown4C, std::string("Zoom Map In"), (void *)0xB, 0);
-	manager->Add_Keys_To_List((ControlKeyListClass *)&Unknown4C, std::string("Zoom Map In"), (void *)0xD, 0x1000);
-	manager->Add_Keys_To_List((ControlKeyListClass *)&Unknown4C, std::string("Zoom Map Out"), (void *)0xC, 0);
-	manager->Add_Keys_To_List((ControlKeyListClass *)&Unknown4C, std::string("Zoom Map Out"), (void *)0xE, 0x1000);
+	manager->Add_Keys_To_List(&KeyList, std::string("Zoom Map In"), (void *)0xB, 0);
+	manager->Add_Keys_To_List(&KeyList, std::string("Zoom Map In"), (void *)0xD, 0x1000);
+	manager->Add_Keys_To_List(&KeyList, std::string("Zoom Map Out"), (void *)0xC, 0);
+	manager->Add_Keys_To_List(&KeyList, std::string("Zoom Map Out"), (void *)0xE, 0x1000);
 }
 
 // @0x7C7EA0
 void StarmapInterface::Remove_Control_Keys(ControlKeysManager *manager)
 {
 	FAIL_IF(!manager) return;
-	manager->Remove_Keys_From_List((ControlKeyListClass *)&Unknown4C, std::string("Zoom Map In"), 0);
-	manager->Remove_Keys_From_List((ControlKeyListClass *)&Unknown4C, std::string("Zoom Map In"), 0x1000);
-	manager->Remove_Keys_From_List((ControlKeyListClass *)&Unknown4C, std::string("Zoom Map Out"), 0);
-	manager->Remove_Keys_From_List((ControlKeyListClass *)&Unknown4C, std::string("Zoom Map Out"), 0x1000);
+	manager->Remove_Keys_From_List(&KeyList, std::string("Zoom Map In"), 0);
+	manager->Remove_Keys_From_List(&KeyList, std::string("Zoom Map In"), 0x1000);
+	manager->Remove_Keys_From_List(&KeyList, std::string("Zoom Map Out"), 0);
+	manager->Remove_Keys_From_List(&KeyList, std::string("Zoom Map Out"), 0x1000);
 }
 
 // @0x7C81F0

@@ -1,6 +1,6 @@
 // Earth & Beyond client (reconstruction): app\client\ui_attrb_skill_panel.cpp, PROVISIONAL file name (D137), the character
 // info window's skill panel (split from ui_attrb.cpp by the CRT table). Notes at the end of the file.
-#define __INTRFACE_MEMBERS	// intrface.h's members (the constructor 0x540D30)
+
 #include <stdio.h>
 #include <string.h>
 #include <string>

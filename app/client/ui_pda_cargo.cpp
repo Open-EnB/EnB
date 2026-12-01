@@ -1,6 +1,6 @@
 // Earth & Beyond client (reconstruction): app\client\ui_pda_cargo.cpp, the PDA's cargo window (the client's __FILE__
 // 'e:\build\beta\G\app\Client\ui_pda_cargo.cpp', 0x5CF9B0-0x5D1040 by its asserts and its table 0xAF4AD4). Notes at the end.
-#define __INTRFACE_MEMBERS	// intrface.h's members (+0x58's list, +0x64's gadgets)
+
 #include <stdio.h>
 #include <string>
 #include "pdaint.h"			// (before sclient.h: its PDAInterfaceClass)

@@ -2,7 +2,7 @@
 // asserts, 'e:\build\beta\G\app\Client\ui_slot_data.cpp' at 0xB8A4F4). Notes at the end of the file.
 #include "..\shared\auxdata\permstr.h"	// PermStringInit: the client's CRT stretch opens with it
 #include <stdio.h>
-#define __INTRFACE_MEMBERS
+
 #include "ui_slot_data.h"
 #include "sclient.h"
 #include "rendobj.h"
@@ -792,7 +792,7 @@ void SlotDataInterface::Unknown_C8()
 		if (index >= 0 && index < VisibleButtons) {
 			InterfaceSortScopeClass sort(this);
 			Matrix3D tm = Buttons[index]->Get_Transform();
-			SelectedHilight->Add(Unknown44);
+			SelectedHilight->Add(Scene);
 			SelectedHilight->Set_Sort_Level(Buttons[index]->RObj->Get_Sort_Level() - 3);
 			tm[2][3] = -1.0f;
 			SelectedHilight->Set_Transform(tm);

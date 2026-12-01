@@ -105,7 +105,7 @@ void UIOptionChannelClass::Unknown_54()
 			}
 		}
 		Add_Back_Gadget(0, Vector3(0.0f, 0.0f, 0.0f));
-		((ControlKeyListClass *)&Unknown4C)->Add(KernelEventClass(0x1B), (void *)1);
+		KeyList.Add(KernelEventClass(0x1B), (void *)1);
 	}
 }
 

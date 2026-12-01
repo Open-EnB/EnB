@@ -347,9 +347,9 @@ LoginInterface::LoginInterface(UIViewClass *view, LayerClass *layer) :
 	PasswordGadget->Set_Text("", 0);
 	PasswordGadget->Unknown_28(Layer);
 	Unknown64.Unknown_6870E0(PasswordGadget, 8, View, 1, 1);
-	((ControlKeyListClass *)Unknown4C)->Add(KernelEventClass(0x1B), (void *)5);
-	((ControlKeyListClass *)Unknown4C)->Add(KernelEventClass(0x0D), (void *)3);
-	((ControlKeyListClass *)Unknown4C)->Add(KernelEventClass(0x09), (void *)9);
+	KeyList.Add(KernelEventClass(0x1B), (void *)5);
+	KeyList.Add(KernelEventClass(0x0D), (void *)3);
+	KeyList.Add(KernelEventClass(0x09), (void *)9);
 	RefCountPtr<FontSys> banner = TheFontManager->Unknown_6D2700("Banner_fe01a", model);
 	RefCountPtr<FontSys> demo = TheFontManager->Unknown_6D2700("DemoBanner_fe01a", model);
 	if (Unknown_5FADE0()) {

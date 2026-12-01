@@ -1,5 +1,5 @@
 // Earth & Beyond client (reconstruction): app\Client\ui_chat_panel_base.cpp. Notes at the end of the file.
-#define __INTRFACE_MEMBERS
+
 #include <string.h>
 #include "ui_chat_panel.h"
 #include "client.h"

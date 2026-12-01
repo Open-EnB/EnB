@@ -30,7 +30,7 @@ PopupBrowserInterface::PopupBrowserInterface(SpaceClientClass *client, int brows
 	ChatPanelUIBase(client)
 {
 
-	((int *)Unknown70)[1] = 1;
+	SortMode = 1;
 	memset(&ExitButton, 0, sizeof(ExitButton));
 	if (url) {
 		Url.assign(url, std::char_traits<char>::length(url));

@@ -1,5 +1,5 @@
 // Earth & Beyond client (reconstruction): app\Client\ui_combobox.cpp. Notes at the end of the file.
-#define __INTRFACE_MEMBERS	// intrface.h: InterfaceClass(ClientClass *), the base of the second constructor
+
 #include <string.h>
 #include <string>
 #include <vector>

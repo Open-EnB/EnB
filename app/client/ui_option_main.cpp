@@ -49,7 +49,7 @@ void UIOptionMainClass::Unknown_54()
 			GadgetClass::Set_Tooltip(Buttons[i], "UI_OPTION_MAIN", Unknown_B834B0[i]);
 		}
 		Add_Back_Gadget(0, Vector3(0.0f, 0.0f, 0.0f));
-		((ControlKeyListClass *)&Unknown4C)->Add(KernelEventClass(0x1B), (void *)1);
+		KeyList.Add(KernelEventClass(0x1B), (void *)1);
 	}
 }
 

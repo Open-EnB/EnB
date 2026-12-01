@@ -587,7 +587,7 @@ ShipCustomizeInterface::ShipCustomizeInterface(UIViewClass *view, LayerClass *la
 	CharacterView->Unknown_67A8D0(true);
 	DecalLibrary = new DecalLibraryClass; Gadgets.size(); Gadgets.size(); Gadgets.size(); Gadgets.size(); Gadgets.size(); Gadgets.size();	// dead reads (6 with the environment maps read through Get_Unknown3A4() above, NX6; 7 with the member read directly) (D272): they spend VC6's inline budget so the decal library's inlined constructor calls SwatchArray's vector constructor 0x61FB60 out of line and, with the four after the tutorial block, the Desc copy calls ShipCustPartClass::operator= 0x619320 out of line, as the client's
 	DecalLibrary->Load("decal_textures.ini", "decal_swatches.ini", "secret_decal_textures.ini");
-	((ControlKeyListClass *)&Unknown4C)->Add(KernelEventClass(0x1B), (void *)0x1C);
+	KeyList.Add(KernelEventClass(0x1B), (void *)0x1C);
 	Unknown_621790(Get_Environment_Maps(CharacterView), Unknown264, DecalLibrary);
 	if (ShipPreview->Unknown054.Peek() == NULL) {
 		ShipPreview->Unknown_7C(HullModel);
@@ -1300,7 +1300,7 @@ void ShipCustomizeInterface::Unknown_624B50(int id, const char *name, const char
 	Gadgets.insert(std::map<int, ShipCustGadgetStruct>::value_type(id, entry));
 	Unknown64.Unknown_6870E0(button, id, View, 1, 0);
 	if (key != 0) {
-		((ControlKeyListClass *)&Unknown4C)->Add(KernelEventClass(key), (void *)id);
+		KeyList.Add(KernelEventClass(key), (void *)id);
 	}
 	sub->Release_Ref();
 }

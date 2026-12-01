@@ -121,8 +121,8 @@ ShardInterface::ShardInterface(UIViewClass *view, LayerClass *layer) :
 	NameGadget->Set_Text(Default_Name_Text, 0);
 	NameGadget->Unknown_28(layer);
 	Unknown64.Unknown_6870E0(NameGadget, 15, View, 1, 1);
-	((ControlKeyListClass *)&Unknown4C)->Add(KernelEventClass(0x1B), (void *)12);
-	((ControlKeyListClass *)&Unknown4C)->Add(KernelEventClass(0x0D), (void *)9);
+	KeyList.Add(KernelEventClass(0x1B), (void *)12);
+	KeyList.Add(KernelEventClass(0x0D), (void *)9);
 	Unknown_6176F0();
 	if (CharacterView->Unknown_67AD30(0, "FE02A.FE02A-1")) {
 		CharacterView->Unknown_67AE20(0);

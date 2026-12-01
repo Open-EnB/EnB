@@ -1,6 +1,6 @@
 // Earth & Beyond client (reconstruction): app\client\unknown_56e170.cpp, the chat panel's reply list (0x56E170-0x56F40F).
 // Notes at the end.
-#define __INTRFACE_MEMBERS	// intrface.h's members (the constructor 0x540D30 with the client)
+
 #include "unknown_56e170.h"
 #include "gadget.h"
 #include "gd_dynamicwindow.h"

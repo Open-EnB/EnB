@@ -1,5 +1,5 @@
 // Earth & Beyond client (reconstruction): app\Client\ui_chat_window_split.cpp (__FILE__ 0xB7D9B0). Notes at the end of the file.
-#define __INTRFACE_MEMBERS
+
 #include "ui_chat_window_split.h"
 #include "hanim.h"
 #include "assetmgr.h"

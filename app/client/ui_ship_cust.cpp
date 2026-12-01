@@ -204,7 +204,7 @@ void StarbaseShipCustomizeInterface::Unknown_54()
 	Unknown64.Unknown_6870E0(ShipPreview, 0x33, View, 1, 0);
 	DecalLibrary = new DecalLibraryClass;
 	DecalLibrary->Load("decal_textures.ini", "decal_swatches.ini", "secret_decal_textures.ini");
-	((ControlKeyListClass *)&Unknown4C)->Add(KernelEventClass(0x1B), (void *)0x1B);
+	KeyList.Add(KernelEventClass(0x1B), (void *)0x1B);
 	Initialize();
 	Unknown_7C((UIViewClass *)SBaseView, true);
 	Unknown_61BD80(Page);
@@ -785,7 +785,7 @@ void StarbaseShipCustomizeInterface::Unknown_61ADA0(int id, const char *name, co
 	Gadgets.insert(std::map<int, StarbaseShipCustGadgetStruct>::value_type(id, entry));
 	Unknown64.Unknown_6870E0(button, id, View, 1, 0);
 	if (key != 0) {
-		((ControlKeyListClass *)&Unknown4C)->Add(KernelEventClass(key), (void *)id);
+		KeyList.Add(KernelEventClass(key), (void *)id);
 	}
 	sub->Release_Ref();
 }

@@ -1,6 +1,6 @@
 // Earth & Beyond client (reconstruction): app\client\ui_symbolchat.cpp (the client's __FILE__
 // 'e:\build\beta\G\app\Client\ui_symbolchat.cpp', 0x64A330-0x64B6D7). Notes at the end.
-#define __INTRFACE_MEMBERS	// intrface.h's members (the constructor 0x540D30 with the client)
+
 #include <stdio.h>
 #include <string.h>
 #include "ui_symbolchat.h"

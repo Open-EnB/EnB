@@ -1,5 +1,5 @@
 // Earth & Beyond client (reconstruction): app\Client\local_interface_sort.cpp. Notes at the end of the file.
-#define __INTRFACE_MEMBERS
+
 #include "intrface.h"
 #include "local_interface_sort.h"
 #include "interface_static_sort_list.h"

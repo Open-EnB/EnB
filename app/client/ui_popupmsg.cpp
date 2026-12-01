@@ -116,7 +116,7 @@ Unknown5DB670InterfaceClass::Unknown5DB670InterfaceClass(UIViewClass *view, Laye
 			Unknown64.Unknown_6870E0(Buttons[i], i + 1, View, 1, 0);
 		}
 	}
-	((ControlKeyListClass *)Unknown4C)->Add(KernelEventClass(0x1B), (void *)7);
+	KeyList.Add(KernelEventClass(0x1B), (void *)7);
 }
 
 // 0x5DB9F0

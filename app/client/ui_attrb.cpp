@@ -1,6 +1,6 @@
 // Earth & Beyond client (reconstruction): app\Client\ui_attrb.cpp, the character info window's attributes and skill panels. Notes at the
 // end of the file.
-#define __INTRFACE_MEMBERS	// intrface.h's members (the constructor 0x540D30)
+
 #include <stdio.h>
 #include <string.h>
 #include <string>

@@ -1,7 +1,7 @@
 // Earth & Beyond client (reconstruction): app\client\pdaint.cpp, the PDA at the lower left of the space view (the
 // client's __FILE__ 'e:\build\beta\G\app\Client\pdaint.cpp', 0x693140-0x69602F by its asserts and its table 0xAFD148).
 // Notes at the end.
-#define __INTRFACE_MEMBERS	// intrface.h's members (the constructor 0x540D30, +0x4C's key list, +0x58's list)
+
 #include "pdaint.h"
 #include <string>
 #include "sclient.h"
@@ -456,14 +456,14 @@ void PDAInterface::Unknown_7C(UIViewClass *view, bool arg)
 void PDAInterface::Add_Keys(ControlKeysManager *manager)
 {
 	FAIL_IF(!manager) return;
-	manager->Add_Keys_To_List(&Unknown4C, std::string("Toggle Ping"), (void *)6, 0);
-	manager->Add_Keys_To_List(&Unknown4C, std::string("Equipment"), (void *)7, 0);
-	manager->Add_Keys_To_List(&Unknown4C, std::string("Cargo"), (void *)8, 0);
-	manager->Add_Keys_To_List(&Unknown4C, std::string("Vault"), (void *)9, 0);
-	manager->Add_Keys_To_List(&Unknown4C, std::string("Character"), (void *)10, 0);
-	manager->Add_Keys_To_List(&Unknown4C, std::string("Missions"), (void *)11, 0);
-	manager->Add_Keys_To_List(&Unknown4C, std::string("Nav Map"), (void *)12, 0);
-	manager->Add_Keys_To_List(&Unknown4C, std::string("Galaxy Map"), (void *)13, 0);
+	manager->Add_Keys_To_List(&KeyList, std::string("Toggle Ping"), (void *)6, 0);
+	manager->Add_Keys_To_List(&KeyList, std::string("Equipment"), (void *)7, 0);
+	manager->Add_Keys_To_List(&KeyList, std::string("Cargo"), (void *)8, 0);
+	manager->Add_Keys_To_List(&KeyList, std::string("Vault"), (void *)9, 0);
+	manager->Add_Keys_To_List(&KeyList, std::string("Character"), (void *)10, 0);
+	manager->Add_Keys_To_List(&KeyList, std::string("Missions"), (void *)11, 0);
+	manager->Add_Keys_To_List(&KeyList, std::string("Nav Map"), (void *)12, 0);
+	manager->Add_Keys_To_List(&KeyList, std::string("Galaxy Map"), (void *)13, 0);
 }
 
 // 0x695110
@@ -471,14 +471,14 @@ void PDAInterface::Remove_Control_Keys(ControlKeysManager *manager)
 {
 
 	FAIL_IF(!manager) return;
-	manager->Remove_Keys_From_List(&Unknown4C, std::string("Toggle Ping"), 0);
-	manager->Remove_Keys_From_List(&Unknown4C, std::string("Equipment"), 0);
-	manager->Remove_Keys_From_List(&Unknown4C, std::string("Cargo"), 0);
-	manager->Remove_Keys_From_List(&Unknown4C, std::string("Vault"), 0);
-	manager->Remove_Keys_From_List(&Unknown4C, std::string("Character"), 0);
-	manager->Remove_Keys_From_List(&Unknown4C, std::string("Missions"), 0);
-	manager->Remove_Keys_From_List(&Unknown4C, std::string("Nav Map"), 0);
-	manager->Remove_Keys_From_List(&Unknown4C, std::string("Galaxy Map"), 0);
+	manager->Remove_Keys_From_List(&KeyList, std::string("Toggle Ping"), 0);
+	manager->Remove_Keys_From_List(&KeyList, std::string("Equipment"), 0);
+	manager->Remove_Keys_From_List(&KeyList, std::string("Cargo"), 0);
+	manager->Remove_Keys_From_List(&KeyList, std::string("Vault"), 0);
+	manager->Remove_Keys_From_List(&KeyList, std::string("Character"), 0);
+	manager->Remove_Keys_From_List(&KeyList, std::string("Missions"), 0);
+	manager->Remove_Keys_From_List(&KeyList, std::string("Nav Map"), 0);
+	manager->Remove_Keys_From_List(&KeyList, std::string("Galaxy Map"), 0);
 }
 
 // 0x695630

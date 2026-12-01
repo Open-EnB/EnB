@@ -1,5 +1,5 @@
 #include "..\shared\auxdata\permstr.h"	// Earth & Beyond client (reconstruction): app\client\ui_starbase.cpp (the client's __FILE__ 'e:\build\beta\G\app\Client\ui_starbase.cpp', 0x632E50-0x648340 by its asserts, its string order and ui_slot_scut.cpp's end).
-#define __INTRFACE_MEMBERS	// intrface.h's members (the constructor 0x540D30 with the client: the symbol chat menu's)
+
 // The starbase interface (constructor 0x6333E0, SB1), its helpers 0x638FF0-0x6437A0 as far as rebuilt (SB1, run 2026-11-09b), its lights helpers 0x640CC0-0x640F30 (the symbol chat menu and the lights panel are objects of their own by the CRT table: unknown_644e50.cpp / ui_starbase_light.cpp, S2); the set-up 0x634140 (SU1) and the functions with asserts sit on the client's lines (862, 2004-4180).
 #include "eff_o.h"	// first: client.h then skips its partial EffectObjectClass
 #include "pdaint.h"	// first, before sclient.h: the PDA's character window (0x638390)
@@ -171,8 +171,8 @@ StarbaseInterface::StarbaseInterface(UIViewClass *view, LayerClass *layer, int i
 		Unknown13C[i] = 0;
 	}
 	UnknownB0 = (StarbaseViewClass *)View->Unknown_30();
-	Unknown4C.Add(KernelEventClass(2, 0), (void *)0x2B);
-	Unknown4C.Add(KernelEventClass(2, 0x1000), (void *)0x2C);
+	KeyList.Add(KernelEventClass(2, 0), (void *)0x2B);
+	KeyList.Add(KernelEventClass(2, 0x1000), (void *)0x2C);
 	RoomInfo = Get_Info()->Find_Room(Unknown_B8A870[Room]);
 	int column = Get_Info()->Style;
 	char model[32];
@@ -1304,22 +1304,22 @@ void StarbaseInterface::Unknown_63C590()
 void StarbaseInterface::Add_Keys(ControlKeysManager *manager)
 {
 	FAIL_IF(!manager) return;
-	manager->Add_Keys_To_List(&Unknown4C, "Move Forward Toggle", (void *)0x1D, 0);
-	manager->Add_Keys_To_List(&Unknown4C, "First Person", (void *)0x1B, 0);
-	manager->Add_Keys_To_List(&Unknown4C, "Avatar Run", (void *)0x1C, 0);
-	manager->Add_Keys_To_List(&Unknown4C, "Move Backward", (void *)0x1F, 0);
-	manager->Add_Keys_To_List(&Unknown4C, "Move Backward", (void *)0x20, 0x1000);
-	manager->Add_Keys_To_List(&Unknown4C, "Move Forward", (void *)0x21, 0);
-	manager->Add_Keys_To_List(&Unknown4C, "Move Forward", (void *)0x22, 0x1000);
-	manager->Add_Keys_To_List(&Unknown4C, "Tilt Down", (void *)0x27, 0);
-	manager->Add_Keys_To_List(&Unknown4C, "Tilt Down", (void *)0x28, 0x1000);
-	manager->Add_Keys_To_List(&Unknown4C, "Tilt Up", (void *)0x29, 0);
-	manager->Add_Keys_To_List(&Unknown4C, "Tilt Up", (void *)0x2A, 0x1000);
-	manager->Add_Keys_To_List(&Unknown4C, "Turn Left", (void *)0x23, 0);
-	manager->Add_Keys_To_List(&Unknown4C, "Turn Left", (void *)0x24, 0x1000);
-	manager->Add_Keys_To_List(&Unknown4C, "Turn Right", (void *)0x25, 0);
-	manager->Add_Keys_To_List(&Unknown4C, "Turn Right", (void *)0x26, 0x1000);
-	manager->Add_Keys_To_List(&Unknown4C, "Restore Camera", (void *)0x1E, 0);
+	manager->Add_Keys_To_List(&KeyList, "Move Forward Toggle", (void *)0x1D, 0);
+	manager->Add_Keys_To_List(&KeyList, "First Person", (void *)0x1B, 0);
+	manager->Add_Keys_To_List(&KeyList, "Avatar Run", (void *)0x1C, 0);
+	manager->Add_Keys_To_List(&KeyList, "Move Backward", (void *)0x1F, 0);
+	manager->Add_Keys_To_List(&KeyList, "Move Backward", (void *)0x20, 0x1000);
+	manager->Add_Keys_To_List(&KeyList, "Move Forward", (void *)0x21, 0);
+	manager->Add_Keys_To_List(&KeyList, "Move Forward", (void *)0x22, 0x1000);
+	manager->Add_Keys_To_List(&KeyList, "Tilt Down", (void *)0x27, 0);
+	manager->Add_Keys_To_List(&KeyList, "Tilt Down", (void *)0x28, 0x1000);
+	manager->Add_Keys_To_List(&KeyList, "Tilt Up", (void *)0x29, 0);
+	manager->Add_Keys_To_List(&KeyList, "Tilt Up", (void *)0x2A, 0x1000);
+	manager->Add_Keys_To_List(&KeyList, "Turn Left", (void *)0x23, 0);
+	manager->Add_Keys_To_List(&KeyList, "Turn Left", (void *)0x24, 0x1000);
+	manager->Add_Keys_To_List(&KeyList, "Turn Right", (void *)0x25, 0);
+	manager->Add_Keys_To_List(&KeyList, "Turn Right", (void *)0x26, 0x1000);
+	manager->Add_Keys_To_List(&KeyList, "Restore Camera", (void *)0x1E, 0);
 }
 
 
@@ -1328,22 +1328,22 @@ void StarbaseInterface::Add_Keys(ControlKeysManager *manager)
 void StarbaseInterface::Remove_Control_Keys(ControlKeysManager *manager)
 {
 	FAIL_IF(!manager) return;
-	manager->Remove_Keys_From_List(&Unknown4C, "Move Forward Toggle", 0);
-	manager->Remove_Keys_From_List(&Unknown4C, "First Person", 0);
-	manager->Remove_Keys_From_List(&Unknown4C, "Avatar Run", 0);
-	manager->Remove_Keys_From_List(&Unknown4C, "Move Backward", 0);
-	manager->Remove_Keys_From_List(&Unknown4C, "Move Backward", 0x1000);
-	manager->Remove_Keys_From_List(&Unknown4C, "Move Forward", 0);
-	manager->Remove_Keys_From_List(&Unknown4C, "Move Forward", 0x1000);
-	manager->Remove_Keys_From_List(&Unknown4C, "Tilt Down", 0);
-	manager->Remove_Keys_From_List(&Unknown4C, "Tilt Down", 0x1000);
-	manager->Remove_Keys_From_List(&Unknown4C, "Tilt Up", 0);
-	manager->Remove_Keys_From_List(&Unknown4C, "Tilt Up", 0x1000);
-	manager->Remove_Keys_From_List(&Unknown4C, "Turn Left", 0);
-	manager->Remove_Keys_From_List(&Unknown4C, "Turn Left", 0x1000);
-	manager->Remove_Keys_From_List(&Unknown4C, "Turn Right", 0);
-	manager->Remove_Keys_From_List(&Unknown4C, "Turn Right", 0x1000);
-	manager->Remove_Keys_From_List(&Unknown4C, "Restore Camera", 0);
+	manager->Remove_Keys_From_List(&KeyList, "Move Forward Toggle", 0);
+	manager->Remove_Keys_From_List(&KeyList, "First Person", 0);
+	manager->Remove_Keys_From_List(&KeyList, "Avatar Run", 0);
+	manager->Remove_Keys_From_List(&KeyList, "Move Backward", 0);
+	manager->Remove_Keys_From_List(&KeyList, "Move Backward", 0x1000);
+	manager->Remove_Keys_From_List(&KeyList, "Move Forward", 0);
+	manager->Remove_Keys_From_List(&KeyList, "Move Forward", 0x1000);
+	manager->Remove_Keys_From_List(&KeyList, "Tilt Down", 0);
+	manager->Remove_Keys_From_List(&KeyList, "Tilt Down", 0x1000);
+	manager->Remove_Keys_From_List(&KeyList, "Tilt Up", 0);
+	manager->Remove_Keys_From_List(&KeyList, "Tilt Up", 0x1000);
+	manager->Remove_Keys_From_List(&KeyList, "Turn Left", 0);
+	manager->Remove_Keys_From_List(&KeyList, "Turn Left", 0x1000);
+	manager->Remove_Keys_From_List(&KeyList, "Turn Right", 0);
+	manager->Remove_Keys_From_List(&KeyList, "Turn Right", 0x1000);
+	manager->Remove_Keys_From_List(&KeyList, "Restore Camera", 0);
 }
 
 

@@ -432,7 +432,7 @@ void UIManuClass::Unknown_54()
 		row.OffGadget->Set_Checked(false);
 	}
 
-	((ControlKeyListClass *)Unknown4C)->Add(KernelEventClass(0x1B), (void *)1);
+	KeyList.Add(KernelEventClass(0x1B), (void *)1);
 	ListSlider = new GadgetSlider(false, &Layer);
 	ListSlider->Attach(Create_Peek(InterfaceMesh->Peek_Object()), 0, 1);
 	Unknown64.Unknown_6870E0(ListSlider, 0x35, View, 1, 0);

@@ -136,7 +136,7 @@ void UIAnalyzeClass::Unknown_54()
 	}
 	GadgetClass::Set_Tooltip(Buttons[5], "UI_ANALYZE", "ICON_GO");
 	GadgetClass::Set_Tooltip(Buttons[6], "UI_ANALYZE", "ICON_INV");
-	((ControlKeyListClass *)Unknown4C)->Add(KernelEventClass(0x1B), (void *)1);
+	KeyList.Add(KernelEventClass(0x1B), (void *)1);
 	SpaceClientClass *sclient = Client->As_Space_Client();
 	Unknown0D4 = Create_Get(new UIInvRobjStripClass(sclient, InterfaceMesh->Peek_Object(), 6, "TSM02A.E%02d", 12));
 	Unknown0D4->Unknown_54();

@@ -231,8 +231,8 @@ ClassSelectInterface::ClassSelectInterface(UIViewClass *view, LayerClass *layer)
 	((GadgetSlider *)Slider)->Attach(Unknown_497300(model), 0, 0);
 	Unknown64.Unknown_6870E0(Slider, 0x1A, View, 1, 0);
 
-	((ControlKeyListClass *)Unknown4C)->Add(KernelEventClass(0x1B), (void *)0x10);
-	((ControlKeyListClass *)Unknown4C)->Add(KernelEventClass(0x0D), (void *)1);
+	KeyList.Add(KernelEventClass(0x1B), (void *)0x10);
+	KeyList.Add(KernelEventClass(0x0D), (void *)1);
 
 	Enable_Buttons(true);
 

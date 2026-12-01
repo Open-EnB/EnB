@@ -199,7 +199,7 @@ void TalkTreeInterface::Unknown_54()
 	GadgetClass::Set_Tooltip(Buttons[BTTN_EXIT], "UI_TALKTREE", "EXIT");
 	RefCountPtr<RenderObjClass> frame = Create_Peek(InterfaceMesh->Get_Sub_Object_By_Name("frame01"));	// 0x64C134: Create_Peek (0x497300 adds a reference)
 	Unknown64.Unknown_6870E0(new UIBackGadget(frame), 12, View, 1, 0);
-	((ControlKeyListClass *)&Unknown4C)->Add(KernelEventClass(0x1B), (void *)11);
+	KeyList.Add(KernelEventClass(0x1B), (void *)11);
 	RenderObjClass *npc_line = InterfaceMesh->Get_Sub_Object_By_Name("TALK00");
 	if (npc_line) {
 		float width = npc_line->Get_Bounding_Box().Extent.X * 2;

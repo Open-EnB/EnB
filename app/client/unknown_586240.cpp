@@ -78,7 +78,7 @@ void UISpaceLightsClass::Unknown_54()
 		Pull->Gadget->Set_Sort_Order(-1);
 		Unknown64.Unknown_6870E0(Pull->Gadget, 0xE, View, true, true);
 		Add_Back_Gadget(1, Vector3(0.0f, 0.0f, 0.0f));
-		((ControlKeyListClass *)&Unknown4C)->Add(KernelEventClass(0x1B), (void *)1);
+		KeyList.Add(KernelEventClass(0x1B), (void *)1);
 	}
 }
 

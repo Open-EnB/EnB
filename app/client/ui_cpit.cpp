@@ -621,48 +621,48 @@ void CockpitInterface::Add_Keys(ControlKeysManager *manager)
 
 
 	FAIL_IF(!manager) return;
-	manager->Add_Keys_To_List((ControlKeyListClass *)Unknown4C, "Stop", (void *)13, 0);
-	manager->Add_Keys_To_List((ControlKeyListClass *)Unknown4C, "Move Backward", (void *)9, 0);
-	manager->Add_Keys_To_List((ControlKeyListClass *)Unknown4C, "Move Backward", (void *)13, 0x1000);
-	manager->Add_Keys_To_List((ControlKeyListClass *)Unknown4C, "Move Forward", (void *)8, 0);
-	manager->Add_Keys_To_List((ControlKeyListClass *)Unknown4C, "Move Forward", (void *)13, 0x1000);
-	manager->Add_Keys_To_List((ControlKeyListClass *)Unknown4C, "Move Forward Toggle", (void *)10, 0);
-	manager->Add_Keys_To_List((ControlKeyListClass *)Unknown4C, "Move Forward Lock", (void *)11, 0);
-	manager->Add_Keys_To_List((ControlKeyListClass *)Unknown4C, "Move Backward Lock", (void *)12, 0);
-	manager->Add_Keys_To_List((ControlKeyListClass *)Unknown4C, "Tilt Down", (void *)20, 0);
-	manager->Add_Keys_To_List((ControlKeyListClass *)Unknown4C, "Tilt Down", (void *)21, 0x1000);
-	manager->Add_Keys_To_List((ControlKeyListClass *)Unknown4C, std::string("Tilt Up"), (void *)19, 0);
-	manager->Add_Keys_To_List((ControlKeyListClass *)Unknown4C, std::string("Tilt Up"), (void *)21, 0x1000);
-	manager->Add_Keys_To_List((ControlKeyListClass *)Unknown4C, std::string("Turn Left"), (void *)16, 0);
-	manager->Add_Keys_To_List((ControlKeyListClass *)Unknown4C, std::string("Turn Left"), (void *)18, 0x1000);
-	manager->Add_Keys_To_List((ControlKeyListClass *)Unknown4C, std::string("Turn Right"), (void *)17, 0);
-	manager->Add_Keys_To_List((ControlKeyListClass *)Unknown4C, std::string("Turn Right"), (void *)18, 0x1000);
-	manager->Add_Keys_To_List((ControlKeyListClass *)Unknown4C, std::string("Warp"), (void *)2, 0);
-	manager->Add_Keys_To_List((ControlKeyListClass *)Unknown4C, std::string("Warp"), (void *)3, 0x1000);
+	manager->Add_Keys_To_List(&KeyList + 0, "Stop", (void *)13, 0);
+	manager->Add_Keys_To_List(&KeyList + 0, "Move Backward", (void *)9, 0);
+	manager->Add_Keys_To_List(&KeyList + 0, "Move Backward", (void *)13, 0x1000);
+	manager->Add_Keys_To_List(&KeyList + 0, "Move Forward", (void *)8, 0);
+	manager->Add_Keys_To_List(&KeyList + 0, "Move Forward", (void *)13, 0x1000);
+	manager->Add_Keys_To_List(&KeyList + 0, "Move Forward Toggle", (void *)10, 0);
+	manager->Add_Keys_To_List(&KeyList + 0, "Move Forward Lock", (void *)11, 0);
+	manager->Add_Keys_To_List(&KeyList + 0, "Move Backward Lock", (void *)12, 0);
+	manager->Add_Keys_To_List(&KeyList + 0, "Tilt Down", (void *)20, 0);
+	manager->Add_Keys_To_List(&KeyList + 0, "Tilt Down", (void *)21, 0x1000);
+	manager->Add_Keys_To_List(&KeyList + 0, std::string("Tilt Up"), (void *)19, 0);
+	manager->Add_Keys_To_List(&KeyList + 0, std::string("Tilt Up"), (void *)21, 0x1000);
+	manager->Add_Keys_To_List(&KeyList + 0, std::string("Turn Left"), (void *)16, 0);
+	manager->Add_Keys_To_List(&KeyList + 0, std::string("Turn Left"), (void *)18, 0x1000);
+	manager->Add_Keys_To_List(&KeyList + 0, std::string("Turn Right"), (void *)17, 0);
+	manager->Add_Keys_To_List(&KeyList + 0, std::string("Turn Right"), (void *)18, 0x1000);
+	manager->Add_Keys_To_List(&KeyList + 0, std::string("Warp"), (void *)2, 0);
+	manager->Add_Keys_To_List(&KeyList + 0, std::string("Warp"), (void *)3, 0x1000);
 }
 // 0x57FCC0
 void CockpitInterface::Remove_Control_Keys(ControlKeysManager *manager)
 {
 
 	FAIL_IF(!manager) return;
-	manager->Remove_Keys_From_List((ControlKeyListClass *)Unknown4C, "Stop", 0);
-	manager->Remove_Keys_From_List((ControlKeyListClass *)Unknown4C, "Move Backward", 0);
-	manager->Remove_Keys_From_List((ControlKeyListClass *)Unknown4C, "Move Backward", 0x1000);
-	manager->Remove_Keys_From_List((ControlKeyListClass *)Unknown4C, "Move Forward", 0);
-	manager->Remove_Keys_From_List((ControlKeyListClass *)Unknown4C, "Move Forward", 0x1000);
-	manager->Remove_Keys_From_List((ControlKeyListClass *)Unknown4C, "Move Forward Toggle", 0);
-	manager->Remove_Keys_From_List((ControlKeyListClass *)Unknown4C, "Move Forward Lock", 0);
-	manager->Remove_Keys_From_List((ControlKeyListClass *)Unknown4C, "Move Backward Lock", 0);
-	manager->Remove_Keys_From_List((ControlKeyListClass *)Unknown4C, "Tilt Down", 0);
-	manager->Remove_Keys_From_List((ControlKeyListClass *)Unknown4C, std::string("Tilt Down"), 0x1000);
-	manager->Remove_Keys_From_List((ControlKeyListClass *)Unknown4C, std::string("Tilt Up"), 0);
-	manager->Remove_Keys_From_List((ControlKeyListClass *)Unknown4C, std::string("Tilt Up"), 0x1000);
-	manager->Remove_Keys_From_List((ControlKeyListClass *)Unknown4C, std::string("Turn Left"), 0);
-	manager->Remove_Keys_From_List((ControlKeyListClass *)Unknown4C, std::string("Turn Left"), 0x1000);
-	manager->Remove_Keys_From_List((ControlKeyListClass *)Unknown4C, std::string("Turn Right"), 0);
-	manager->Remove_Keys_From_List((ControlKeyListClass *)Unknown4C, std::string("Turn Right"), 0x1000);
-	manager->Remove_Keys_From_List((ControlKeyListClass *)Unknown4C, std::string("Warp"), 0);
-	manager->Remove_Keys_From_List((ControlKeyListClass *)Unknown4C, std::string("Warp"), 0x1000);
+	manager->Remove_Keys_From_List(&KeyList + 0, "Stop", 0);
+	manager->Remove_Keys_From_List(&KeyList + 0, "Move Backward", 0);
+	manager->Remove_Keys_From_List(&KeyList + 0, "Move Backward", 0x1000);
+	manager->Remove_Keys_From_List(&KeyList + 0, "Move Forward", 0);
+	manager->Remove_Keys_From_List(&KeyList + 0, "Move Forward", 0x1000);
+	manager->Remove_Keys_From_List(&KeyList + 0, "Move Forward Toggle", 0);
+	manager->Remove_Keys_From_List(&KeyList + 0, "Move Forward Lock", 0);
+	manager->Remove_Keys_From_List(&KeyList + 0, "Move Backward Lock", 0);
+	manager->Remove_Keys_From_List(&KeyList + 0, "Tilt Down", 0);
+	manager->Remove_Keys_From_List(&KeyList + 0, std::string("Tilt Down"), 0x1000);
+	manager->Remove_Keys_From_List(&KeyList + 0, std::string("Tilt Up"), 0);
+	manager->Remove_Keys_From_List(&KeyList + 0, std::string("Tilt Up"), 0x1000);
+	manager->Remove_Keys_From_List(&KeyList + 0, std::string("Turn Left"), 0);
+	manager->Remove_Keys_From_List(&KeyList + 0, std::string("Turn Left"), 0x1000);
+	manager->Remove_Keys_From_List(&KeyList + 0, std::string("Turn Right"), 0);
+	manager->Remove_Keys_From_List(&KeyList + 0, std::string("Turn Right"), 0x1000);
+	manager->Remove_Keys_From_List(&KeyList + 0, std::string("Warp"), 0);
+	manager->Remove_Keys_From_List(&KeyList + 0, std::string("Warp"), 0x1000);
 }
 
 
@@ -2123,7 +2123,8 @@ void UICpitHarvestWatchClass::Unknown_Watch_0C()
 **	neighbours' lines in the client's order:
 **	  exact: the constructor 0x57D830, destructor 0x57EB80, slots +0x58 / +0x5C / +0x60 / +0x7C, the control keys
 **	  0x57F240 / 0x57FCC0 (the first ten / nine keys' names converted implicitly, the rest as std::string temporaries: the client's
-**	  inline budget; 0x57F240 took nine before D165's cheaper FAIL_IF, FI1), the window close
+**	  inline budget; 0x57F240 took nine before D165's cheaper FAIL_IF, FI1; their key list goes as `&KeyList + 0`:
+**	  the guard's char-array stand-in decayed and cast spent one node more than a plain `&KeyList`, AP4B 2026-11-30), the window close
 **	  0x581CE0, 0x581E60 / 0x581F90 / 0x582070 / 0x5820C0 / 0x582190, the warp and turn buttons 0x583250 / 0x583510,
 **	  0x583DA0, 0x583F70, the font state 0x584110 / 0x5845A0, 0x584A20 / 0x584A60 and both watchers 0x584A80-0x584BE0;
 **	  0x57D6C0, the set-up 0x57DD20 and the steering keys 0x5806E0 (dead spenders after their sites, D272); still differing

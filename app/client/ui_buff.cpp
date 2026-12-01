@@ -45,7 +45,7 @@
 // 0x5608D0
 BuffInterface::BuffInterface(UIViewClass *view, const LayerClass &layer) : Unknown5BB320Class(new UIMeshClass("TSI02A", 1), view, layer), IsShown(0)
 {
-	((int *)Unknown70)[1] = 2;	// InterfaceClass's +0x74 (typed only for intrface.cpp)
+	SortMode = 2;
 	Unknown_BE67BC->Load("fc_buff.ini");
 	for (int i = 0; i < MAX_BUFFS; i++) BuffTable[i] = NULL;
 }

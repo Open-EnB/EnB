@@ -143,7 +143,7 @@ void UIJobsClass::Unknown_54()
 	Unknown_5BB4F0(ListSlider);
 	Unknown0B0 = Create_Get(new UIInvRobjStripClass(Client->As_Space_Client(), InterfaceMesh->Peek_Object(), 1, "JNEWS00.C00", 0x12));
 	Unknown0B0->Unknown_54();
-	((ControlKeyListClass *)&Unknown4C)->Add(KernelEventClass(0x1B), (void *)2);
+	KeyList.Add(KernelEventClass(0x1B), (void *)2);
 	RefCountPtr<RenderObjClass> tutorial = Create_Get(InterfaceMesh->Peek_Object()->Get_Sub_Object_By_Name("tutorial"));
 	if (tutorial) {
 		tutorial->Set_Hidden(true);

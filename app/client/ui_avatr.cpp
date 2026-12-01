@@ -573,8 +573,8 @@ AvatarCreationInterface::AvatarCreationInterface(UIViewClass *view, LayerClass *
 
 
 	Unknown_559900();
-	((ControlKeyListClass *)&Unknown4C)->Add(KernelEventClass(0x1B), (void *)0x3A);
-	((ControlKeyListClass *)&Unknown4C)->Add(KernelEventClass(0x0D), (void *)0xF);
+	KeyList.Add(KernelEventClass(0x1B), (void *)0x3A);
+	KeyList.Add(KernelEventClass(0x0D), (void *)0xF);
 	Unknown_556290();
 	Unknown_5560E0();
 	bool back = (Unknown090->Previous_Step == 6);

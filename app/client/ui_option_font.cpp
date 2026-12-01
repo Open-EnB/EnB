@@ -126,7 +126,7 @@ OptionFontInterface::~OptionFontInterface()
 void OptionFontInterface::Unknown_54()
 {
 	if (Load_Interface_Mesh("opt04a", "fc_option_font.ini")) {
-		KernelEventClass escape(0x1B);	((ControlKeyListClass *)&Unknown4C)->Add(escape, (void *)1);	// NAME 3 agree qwen+sonnet: neutral (D10)
+		KernelEventClass escape(0x1B);	KeyList.Add(escape, (void *)1);	// NAME 3 agree qwen+sonnet: neutral (D10)
 		FAIL_IF(FontNames.empty()) return;
 
 		RefCountPtr<FontSys> title = TheFontManager->Unknown_6D2700("title_opt_font", InterfaceMesh);	// NAME 3 agree qwen+sonnet: neutral (D10)

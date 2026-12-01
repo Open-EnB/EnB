@@ -281,15 +281,15 @@ void LineDisplayInterface::Deactivate()
 void LineDisplayInterface::Add_Keys(ControlKeysManager *manager)
 {
 	FAIL_IF(!manager) return;
-	manager->Add_Keys_To_List((ControlKeyListClass *)Unknown4C, std::string("Prev Ephemeral History"), (void *)1, 0);
-	manager->Add_Keys_To_List((ControlKeyListClass *)Unknown4C, std::string("Next Ephemeral History"), (void *)2, 0);
+	manager->Add_Keys_To_List(&KeyList, std::string("Prev Ephemeral History"), (void *)1, 0);
+	manager->Add_Keys_To_List(&KeyList, std::string("Next Ephemeral History"), (void *)2, 0);
 }
 
 void LineDisplayInterface::Remove_Control_Keys(ControlKeysManager *manager)
 {
 	FAIL_IF(!manager) return;
-	manager->Remove_Keys_From_List((ControlKeyListClass *)Unknown4C, std::string("Prev Ephemeral History"), 0);
-	manager->Remove_Keys_From_List((ControlKeyListClass *)Unknown4C, std::string("Next Ephemeral History"), 0);
+	manager->Remove_Keys_From_List(&KeyList, std::string("Prev Ephemeral History"), 0);
+	manager->Remove_Keys_From_List(&KeyList, std::string("Next Ephemeral History"), 0);
 }
 
 
@@ -317,7 +317,7 @@ static inline void Push_Line(std::vector<LineDisplayLineStruct *> &lines, LineDi
 void LineDisplayInterface::Unknown_60()
 {
 	Update_Mission_Messages();
-	if (!Unknown44) {
+	if (!Scene) {
 		return;
 	}
 	if (Current) {
@@ -413,7 +413,7 @@ void LineDisplayInterface::Unknown_60()
 		}
 	}
 	LocalInterfaceSort sort(Get_Static_Sort_List(), 1);
-	text->Add(Unknown44);
+	text->Add(Scene);
 }
 
 

@@ -1,5 +1,5 @@
 // Earth & Beyond client (reconstruction): app\Client\ui_dynamicwindow.cpp (__FILE__ 0xB7EF24). Notes at the end of the file.
-#define __INTRFACE_MEMBERS	// intrface.h's members (the constructor 0x540D30)
+
 #include "ui_dynamicwindow.h"
 #include "sclient.h"
 #include "dynamic_window_class.h"

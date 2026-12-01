@@ -1,5 +1,5 @@
 // Earth & Beyond client (reconstruction): app\client\intrlist.cpp (__FILE__ 0xB8FD5C). Notes at the end of the file.
-#define __INTRFACE_MEMBERS	// intrface.h's members typed
+
 #include "intrface.h"
 #include "sclient.h"
 #include "gadget.h"

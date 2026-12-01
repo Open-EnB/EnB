@@ -1,6 +1,6 @@
 // Earth & Beyond client (reconstruction): app\Client\ui_trade.cpp. Notes at the end of the file.
 
-#define __INTRFACE_MEMBERS	// intrface.h's typed +0x4C / +0x58 (InterfaceUnknown58Class, intrlist.cpp's)
+
 #include <stdio.h>
 #include <string.h>
 #include "ui_trade.h"
@@ -215,8 +215,8 @@ void TradeInterfaceClass::Unknown_54()
 		Slider->Unknown_66A300(5, 1);
 		Slider->Set_Sort_Order(id);
 		Unknown64.Unknown_6870E0(Slider, 25, View, 1, 1);
-		Unknown4C.Add(KernelEventClass(0x53, 0x400), (void *)14);
-		Unknown4C.Add(KernelEventClass(0x42, 0x400), (void *)12);
+		KeyList.Add(KernelEventClass(0x53, 0x400), (void *)14);
+		KeyList.Add(KernelEventClass(0x42, 0x400), (void *)12);
 		if (Unknown0D4[10]) GadgetClass::Set_Tooltip(Unknown0D4[10], "UI_TRADE", "COMPARE");
 		RefCountPtr<RenderObjClass> tutorial = Create_Get(InterfaceMesh->Get_Sub_Object_By_Name("tutorial"));
 		if (tutorial) {

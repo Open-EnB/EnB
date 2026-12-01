@@ -220,7 +220,7 @@ void ViewUnknown34Class::Activate()
 		Window->Add_To_Scene(Layer.Peek_Scene());
 		for (int i = 0; i < OptionCount; i++) {
 			if (Keys[i].Key) {
-				((ControlKeyListClass *)Unknown4C)->Add(Keys[i], (void *)(i + 1));
+				KeyList.Add(Keys[i], (void *)(i + 1));
 			}
 		}
 		if (HTML) {
@@ -240,7 +240,7 @@ void ViewUnknown34Class::Deactivate()
 		}
 		for (int i = 0; i < OptionCount; i++) {
 			if (Keys[i].Key) {
-				((ControlKeyListClass *)Unknown4C)->Remove(Keys[i]);
+				KeyList.Remove(Keys[i]);
 			}
 		}
 		Window->Remove_From_Scene();
