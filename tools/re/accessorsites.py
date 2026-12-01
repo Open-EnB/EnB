@@ -434,7 +434,7 @@ def definitions(s, fname):
     return out
 
 
-DECL = r'(?:\b(?:const|class|struct|unsigned|signed)\s+)*\b([A-Za-z_]\w*(?:\s*::\s*\w+)*(?:\s*<[^;(){}]*?>)?)\s*([\*&\s]*?)\s*\b{v}\s*(?=[=;,)\[:]|$)'
+DECL = r'(?:\b(?:const|class|struct|unsigned|signed)\s+)*\b([A-Za-z_]\w*(?:\s*::\s*\w+)*(?:\s*<[^;(){}]*?>)?)\s*([\*&\s]*?)\s*\b{v}\s*(?=[=;,)\[:(]|$)'
 
 
 def local_type(text, v, upto):
