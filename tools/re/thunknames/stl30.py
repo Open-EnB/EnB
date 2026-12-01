@@ -22,7 +22,8 @@ changed inside a decorated name renumbers its back-references):
 `respell` replaces the off-order hash-container names of a state by their 3.0 spelling (off names bound no
 window; propagate.py rewrites them too), so a class round scores a value type on every slot of its containers.
 Forms: D = std::_Bucket_allocator (D87's), F = ::FastSTLAllocator (Renegade's wwlib), SC / SS / GC / GS =
-placeholder QqBucketAlloc<kind> in std or the global namespace as a class or struct (for a name search).
+placeholder QqBucketAlloc<kind> in std or the global namespace as a class or struct, NC / NS nested in the
+hashtable (not a template) (for a name search).
 Scratch: .work/names/stl30/; on the VM: <vc6.WORK>\\stl30.
 """
 import argparse
@@ -43,7 +44,8 @@ import roots  # noqa: E402
 FAMILY = re.compile(r'hashtable@|_Hashtable_|__hashtable_|hash_map@|hash_set@')
 FORMS = {'D': '_Bucket_allocator<node*>', 'F': '::FastSTLAllocator<node*>',
          'SC': 'QqBucketAllocSC<node*>', 'SS': 'QqBucketAllocSS<node*>',
-         'GC': '::QqBucketAllocGC<node*>', 'GS': '::QqBucketAllocGS<node*>'}
+         'GC': '::QqBucketAllocGC<node*>', 'GS': '::QqBucketAllocGS<node*>',
+         'NC': 'QqBucketAllocNC', 'NS': 'QqBucketAllocNS'}   # N*: a class / struct nested in the hashtable
 # 3.3's spellings -> 3.0's (identifiers and members)
 TO30 = [('_Hashtable_const_iterator', '__hashtable_const_iterator'), ('_Hashtable_iterator', '__hashtable_iterator'),
         ('_Hashtable_node', '__hashtable_node'), ('_Select1st', 'select1st'), ('_Identity', 'identity')]
@@ -52,7 +54,10 @@ M30 = {'_M_new_node': 'new_node', '_M_delete_node': 'delete_node', '_M_initializ
        '_M_next_size': 'next_size', '_M_erase_bucket': 'erase_bucket'}
 # SGI 3.0's headers for VC6: (old, new, count) exact edits
 EDITS30 = {
-    'stl_hashtable.h': [('  vector<node*,Alloc> buckets;', '  vector<node*, BUCKET_ALLOC > buckets;', 1),
+    'stl_hashtable.h': [('  vector<node*,Alloc> buckets;',
+                         '  class QqBucketAllocNC : public allocator<node*> {};\n'
+                         '  struct QqBucketAllocNS : public allocator<node*> {};\n'
+                         '  vector<node*, BUCKET_ALLOC > buckets;', 1),
                         ('vector<node*, A> tmp', 'vector<node*, BUCKET_ALLOC > tmp', 1),
                         ('typename hashtable<', 'hashtable<', None)],
     'stl_hash_set.h': [('pair<typename ht::iterator, bool>', 'pair<ht::iterator, bool>', None)],
@@ -128,7 +133,7 @@ def edited(src_dir, name, edits):
     return text
 
 
-def translation_unit(dems, spell30):
+def translation_unit(dems, shim):
     """The explicit instantiations of every container the demangled names mention, with dummy types."""
     ids = set()     # (kind, the instantiation in 3.0's spelling): the state holds both spellings
     for d in dems:
@@ -149,7 +154,7 @@ def translation_unit(dems, spell30):
                 plain[name] = k
         if kind == 'hashtable':
             keys.add(targs(t, t.index('<'))[0][1])
-    out = [f'#include "shim{30 if spell30 else 33}.h"']
+    out = [f'#include "{shim}.h"']
     out += [f'{k} {n} {{ {FN} }};' for n, k in sorted(plain.items()) if n not in nested]
     out += [f'{plain.get(n, "class")} {n} {{ public: ' + ' '.join(f'{k} {i} {{ {FN} }};' for i, k in inner.items())
             + ' };' for n, inner in sorted(nested.items())]
@@ -161,7 +166,7 @@ def translation_unit(dems, spell30):
     order = {'hashtable': 0, '__hashtable_iterator': 1, '__hashtable_const_iterator': 1, 'hash_map': 2, 'hash_set': 2}
     uses = 0
     for kind, t in sorted(ids, key=lambda x: (order[x[0]], x[1])):
-        t2 = re.sub(r'\b(class|struct) ', '', t if spell30 else to33(t))   # VC6 reads `struct X<..>` as a specialisation
+        t2 = re.sub(r'\b(class|struct) ', '', t)   # VC6 reads `struct X<..>` as a specialisation
         out.append(f'template {"class" if order[kind] != 1 else "struct"} {t2};')
         if order[kind] == 2:          # the implicit destructor is emitted only by a use
             out.append(f'void use_{uses}() {{ {t2} x; }}')
@@ -232,8 +237,8 @@ def build(a):
     vm = VM()
     dem = vm.undname(sorted({r['name'] for r in rows}), 'state')
     print(f'state names: {len(rows)} ({len(off)} off the order), demangled {len(dem)}')
-    tu33, n = translation_unit(dem.values(), False)
-    tu30, _ = translation_unit(dem.values(), True)
+    tu33, n = translation_unit(dem.values(), 'shim33')   # libs/sgistl spells 3.0's identifiers too (ID30)
+    tu30, _ = translation_unit(dem.values(), 'shim30')
     files = {'tu33.cpp': tu33.encode(), 'tu30.cpp': tu30.encode(),
              'shim30.h': open(os.path.join(HERE, 'stl30', 'shim30.h'), 'rb').read(),
              'shim33.h': b'#include <list>\n#include <memory>\n#include "sgi33/hash_map.h"\n#include "sgi33/hash_set.h"\n'
@@ -260,7 +265,7 @@ def build(a):
         if not compiled[v]:
             raise SystemExit(f'tu{tag}: no symbols (see {vm.dir}\\tu{tag}.log)')
     back = sum(1 for m in off if m in compiled['33'])
-    print(f'control (libs/sgistl): {len(compiled["33"])} functions; {back} of {len(off)} off names given back')
+    print(f'control (libs/sgistl as it is): {len(compiled["33"])} functions; {back} of {len(off)} off names given back')
     cdem = vm.undname(sorted(set().union(*[compiled[f] for f in forms])), 'compiled')
     for f in forms:
         table = {bucket_mask(cdem[m]): m for m in compiled[f] if m in cdem}
