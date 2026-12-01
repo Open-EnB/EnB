@@ -9,9 +9,9 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 |---|---|---|---|
 | 5 | the client names it (a string, RTTI, an assert, `__FILE__`, the thunk order) | 1338 | 664 |
 | 4 | unused | 0 | 0 |
-| 3 | two models agree, and the name follows the conventions | 6360 | 0 |
-| 2 | one namer's description of what it is or does | 5386 | 3265 |
-| 1 | does not describe: a placeholder, a filler name (untagged declarations score 1 too: declcensus.py) | 19084 | 5475 |
+| 3 | two models agree, and the name follows the conventions | 6358 | 0 |
+| 2 | one namer's description of what it is or does | 5385 | 3264 |
+| 1 | does not describe: a placeholder, a filler name (untagged declarations score 1 too: declcensus.py) | 19074 | 5472 |
 
 ## For review (score 3 and below)
 
@@ -6417,18 +6417,6 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `amount` | `app/client/sclient.h:397` | neutral: parameter of Add_Effect |
 | 1 | `time` | `app/client/sclient.h:397` | neutral: parameter of Add_Effect |
 | 1 | `Unknown15` | `app/client/sclient.h:402` | untagged neutral name |
-| 1 | `view` | `app/client/sclient.h:411` | what the main view passes |
-| 1 | `client` | `app/client/sclient.h:411` | what the main view passes |
-| 1 | `Unknown_04` | `app/client/sclient.h:413` | untagged neutral name |
-| 1 | `Unknown_08` | `app/client/sclient.h:413` | untagged neutral name |
-| 1 | `Unknown_0C` | `app/client/sclient.h:413` | untagged neutral name |
-| 1 | `effect` | `app/client/sclient.h:414` | neutral |
-| 1 | `Unknown_10` | `app/client/sclient.h:414` | untagged neutral name |
-| 1 | `Unknown_14` | `app/client/sclient.h:415` | untagged neutral name |
-| 1 | `Unknown_24` | `app/client/sclient.h:416` | untagged neutral name |
-| 1 | `type` | `app/client/sclient.h:419` | neutral: parameter of Add_Effect |
-| 1 | `amount` | `app/client/sclient.h:419` | neutral: parameter of Add_Effect |
-| 1 | `time` | `app/client/sclient.h:419` | neutral: parameter of Add_Effect |
 | 1 | `Unknown5BB320Class` | `app/client/sclient.h:447` | untagged neutral name |
 | 1 | `client` | `app/client/sclient.h:450` | what both pass |
 | 1 | `on` | `app/client/sclient.h:452` | what the handler passes |
@@ -6548,6 +6536,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `ScriptedMovieInterfaceClass` | `app/client/sclient.h:712` | neutral (D10) |
 | 1 | `Unknown_00` | `app/client/sclient.h:715` | untagged neutral name |
 | 1 | `camera` | `app/client/sclient.h:716` | what 0x8023A0 passes |
+| 1 | `Unknown_04` | `app/client/sclient.h:716` | untagged neutral name |
 | 1 | `ScriptedMovieFadeClass` | `app/client/sclient.h:719` | neutral (D10) |
 | 1 | `time` | `app/client/sclient.h:723` | neutral |
 | 1 | `Unknown_80A5A0` | `app/client/sclient.h:723` | untagged neutral name |
@@ -6660,6 +6649,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown_765540` | `app/client/sclient.h:859` | untagged neutral name |
 | 1 | `Unknown_765BE0` | `app/client/sclient.h:859` | untagged neutral name |
 | 1 | `task` | `app/client/sclient.h:867` | ClientTaskClass::Init passes this |
+| 1 | `Unknown_08` | `app/client/sclient.h:871` | untagged neutral name |
 | 1 | `text` | `app/client/sclient.h:877` | the chat line |
 | 1 | `text` | `app/client/sclient.h:878` | the chat line |
 | 1 | `Unknown_747510` | `app/client/sclient.h:878` | untagged neutral name |
@@ -20533,9 +20523,10 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `Set_Defaults` | `app/client/option.h:100` | what it does |
 | 2 | `Load` | `app/client/option.h:101` | what it does |
 | 2 | `Save` | `app/client/option.h:102` | what it does |
-| 2 | `Find_Bool` | `app/client/option.h:104` | what it does |
-| 2 | `Instance` | `app/client/option.h:122` | what it holds |
-| 2 | `Ints` | `app/client/option.h:126` | what it holds |
+| 2 | `Get_Character_ID` | `app/client/option.h:103` | builder: what it returns |
+| 2 | `Find_Bool` | `app/client/option.h:105` | what it does |
+| 2 | `Instance` | `app/client/option.h:123` | what it holds |
+| 2 | `Ints` | `app/client/option.h:127` | what it holds |
 | 2 | `manager` | `app/client/pdaint.h:57` | builder: parameter of Add_Keys |
 | 2 | `manager` | `app/client/pdaint.h:58` | builder: parameter of Remove_Control_Keys |
 | 2 | `num_items` | `app/client/pdaint.h:69` | builder: the FAIL_IFs' |
@@ -20860,8 +20851,6 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `CameraEffectsClass` | `app/client/sclient.h:392` | d24: class-from-file (D24) for cameraeffects.cpp (0x6E32E0's; the member's name CameraEffects) |
 | 2 | `View` | `app/client/sclient.h:399` | what it holds |
 | 2 | `Client` | `app/client/sclient.h:400` | what it holds |
-| 2 | `CameraEffectsClass` | `app/client/sclient.h:408` | d24: class-from-file (D24) for cameraeffects.cpp (0x6E32E0's; the member's name CameraEffects) |
-| 2 | `Client` | `app/client/sclient.h:422` | what it holds |
 | 2 | `Process_Input` | `app/client/sclient.h:457` | d24: override of the NAME 5 virtual |
 | 2 | `PlayerPIP` | `app/client/sclient.h:471` | builder: the asserts' (line 145) |
 | 2 | `OtherPIP` | `app/client/sclient.h:472` | builder: the asserts' (line 146) |
@@ -26316,25 +26305,25 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 3 | `Object` | `app/client/object_watch.h:23` | agree qwen+sonnet: what it holds |
 | 3 | `Find_Option` | `app/client/option.cpp:15` | agree qwen+sonnet: what it does |
 | 3 | `Set_Instance` | `app/client/option.h:97` | agree qwen+sonnet: what it does |
-| 3 | `Find_Int` | `app/client/option.h:105` | agree qwen+sonnet: what it does |
-| 3 | `Find_Float` | `app/client/option.h:106` | agree qwen+sonnet: what it does |
-| 3 | `Find_Vector3` | `app/client/option.h:107` | agree qwen+sonnet: what it does |
-| 3 | `Find_String` | `app/client/option.h:108` | agree qwen+sonnet: what it does |
-| 3 | `Get_Bool` | `app/client/option.h:110` | agree qwen+sonnet: what it does |
-| 3 | `Get_Int` | `app/client/option.h:111` | agree qwen+sonnet: what it does |
-| 3 | `Get_Float` | `app/client/option.h:112` | agree qwen+sonnet: what it does |
-| 3 | `Get_Vector3` | `app/client/option.h:113` | agree qwen+sonnet: what it does |
-| 3 | `Get_String` | `app/client/option.h:114` | agree qwen+sonnet: what it does |
-| 3 | `Get_Default_Bool` | `app/client/option.h:116` | agree qwen+sonnet: what it does |
-| 3 | `Get_Default_Int` | `app/client/option.h:117` | agree qwen+sonnet: what it does |
-| 3 | `Get_Default_Float` | `app/client/option.h:118` | agree qwen+sonnet: what it does |
-| 3 | `Get_Default_Vector3` | `app/client/option.h:119` | agree qwen+sonnet: what it does |
-| 3 | `Get_Default_String` | `app/client/option.h:120` | agree qwen+sonnet: what it does |
-| 3 | `Bools` | `app/client/option.h:125` | agree qwen+sonnet: what it holds |
-| 3 | `Floats` | `app/client/option.h:127` | agree qwen+sonnet: what it holds |
-| 3 | `Vectors` | `app/client/option.h:128` | agree qwen+sonnet; was Vector3s: what it holds |
-| 3 | `Strings` | `app/client/option.h:129` | agree qwen+sonnet: what it holds |
-| 3 | `it` | `app/client/option.h:130` | agree qwen+sonnet: what it holds |
+| 3 | `Find_Int` | `app/client/option.h:106` | agree qwen+sonnet: what it does |
+| 3 | `Find_Float` | `app/client/option.h:107` | agree qwen+sonnet: what it does |
+| 3 | `Find_Vector3` | `app/client/option.h:108` | agree qwen+sonnet: what it does |
+| 3 | `Find_String` | `app/client/option.h:109` | agree qwen+sonnet: what it does |
+| 3 | `Get_Bool` | `app/client/option.h:111` | agree qwen+sonnet: what it does |
+| 3 | `Get_Int` | `app/client/option.h:112` | agree qwen+sonnet: what it does |
+| 3 | `Get_Float` | `app/client/option.h:113` | agree qwen+sonnet: what it does |
+| 3 | `Get_Vector3` | `app/client/option.h:114` | agree qwen+sonnet: what it does |
+| 3 | `Get_String` | `app/client/option.h:115` | agree qwen+sonnet: what it does |
+| 3 | `Get_Default_Bool` | `app/client/option.h:117` | agree qwen+sonnet: what it does |
+| 3 | `Get_Default_Int` | `app/client/option.h:118` | agree qwen+sonnet: what it does |
+| 3 | `Get_Default_Float` | `app/client/option.h:119` | agree qwen+sonnet: what it does |
+| 3 | `Get_Default_Vector3` | `app/client/option.h:120` | agree qwen+sonnet: what it does |
+| 3 | `Get_Default_String` | `app/client/option.h:121` | agree qwen+sonnet: what it does |
+| 3 | `Bools` | `app/client/option.h:126` | agree qwen+sonnet: what it holds |
+| 3 | `Floats` | `app/client/option.h:128` | agree qwen+sonnet: what it holds |
+| 3 | `Vectors` | `app/client/option.h:129` | agree qwen+sonnet; was Vector3s: what it holds |
+| 3 | `Strings` | `app/client/option.h:130` | agree qwen+sonnet: what it holds |
+| 3 | `CharacterID` | `app/client/option.h:131` | agree qwen+sonnet: what it holds |
 | 3 | `PDAButtonNames` | `app/client/pdaint.cpp:48` | agree qwen+sonnet: neutral (D10) |
 | 3 | `client` | `app/client/pdaint.cpp:72` | agree qwen+sonnet |
 | 3 | `client` | `app/client/pdaint.cpp:147` | agree qwen+sonnet |
@@ -26523,7 +26512,6 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 3 | `ViewPlaneMin` | `app/client/sclient.h:288` | agree qwen+sonnet; was Unknown38 |
 | 3 | `ViewPlaneMax` | `app/client/sclient.h:289` | agree qwen+sonnet; was Unknown40 |
 | 3 | `Add_Effect` | `app/client/sclient.h:397` | agree qwen+sonnet; was Unknown_6E32E0: what Shake_Camera passes |
-| 3 | `Add_Effect` | `app/client/sclient.h:419` | agree qwen+sonnet; was Unknown_6E32E0: what Shake_Camera passes |
 | 3 | `CreditsEntry` | `app/client/sclient.h:468` | agree qwen+sonnet; was Unknown0B4 |
 | 3 | `Buttons` | `app/client/sclient.h:470` | agree qwen+sonnet; was Unknown0BC |
 | 3 | `CloseTimer` | `app/client/sclient.h:474` | agree qwen+sonnet; was Unknown0D8 |
@@ -27164,7 +27152,6 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 3 | `force` | `app/client/ui_chat_window.h:71` | agree qwen+sonnet: neutral |
 | 3 | `force` | `app/client/ui_chat_window.h:72` | agree qwen+sonnet: neutral |
 | 3 | `Get_Line_Color` | `app/client/ui_chat_window.h:75` | agree qwen+sonnet; was Unknown_5719A0: neutral |
-| 3 | `Get_Line_Color` | `app/client/ui_chat_window.h:77` | agree qwen+sonnet; was Unknown_5719A0 |
 | 3 | `ChatHistory` | `app/client/ui_chat_window.h:81` | agree qwen+sonnet: the assert's '!ChatHistory' |
 | 3 | `EntryGadget` | `app/client/ui_chat_window.h:82` | agree qwen+sonnet; was UnknownA4 |
 | 3 | `ChatWindows` | `app/client/ui_chat_window.h:83` | agree qwen+sonnet: the assert's '!ChatWindows.empty()' |
