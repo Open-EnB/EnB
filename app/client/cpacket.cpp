@@ -125,13 +125,13 @@ static float Unknown_B9530C = 0.01f;	// 0xB9530C: no code reads it  // NAME 1: n
 
 #include "..\packets\pkstart.h"
 #include "..\packets\pkgadget.h"
-// NOT EXACT: register-only (the client loads PlayerID for START_ACK into eax before the temporary's lea and stores the EH state after the push; attempts.py show 0x733440)
+
 // 0x733440 (placed here, out of address order, so that no assert line moves)
 bool StartPacketClass::Process_Packet(void *instance)
 {
 	WWPROFILE("StartPacketClass::Process_Packet()");
 	SpaceClientClass *sclient = (SpaceClientClass *)instance;
-	sclient->PlayerID = PlayerID;
+	sclient->PlayerID = Get_Player_ID();
 	sclient->Unknown_745160();
 	sclient->LoadingView->Stop_Loading();
 	sclient->Send_Packet(&RequestTimePacketClass());

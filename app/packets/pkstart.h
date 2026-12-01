@@ -28,6 +28,7 @@ public:
 	virtual bool Process_Packet(void *client);	// +0x08 0x733440 (cpacket.cpp, register-only residue)
 	virtual int Get_Data_Size();	// +0x0C 0x8A67F0
 	virtual int Print(char *buffer, int len);	// +0x10 0x8A6810
+	int Get_Player_ID() { return(PlayerID); }	// (inline: Process_Packet 0x733440 reads the id through it, the client's eax before the START_ACK temporary)  // NAME 2 builder: what it returns, after the member
 
 	int PlayerID;	// +0x0C  // NAME 3 agree qwen+sonnet: (2 gen) / the client's Print text 'PlayerID='
 };

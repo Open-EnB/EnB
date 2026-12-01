@@ -1,0 +1,19 @@
+HYPOTHESIS = ('FX1 h1 (0x733440): the client loads PlayerID for START_ACK into eax before the temporary\'s lea while '
+              'this stays in edi; NX2B\'s file-static accessor layer gave the order but the value in edi (this dies '
+              'at the load). 0x6FCB70 tonight: a member accessor (Get_Client()) binds its result first into eax '
+              'with this still live: a member accessor StartPacketClass::Get_Player_ID() at the START_ACK read, at '
+              'both reads, and at the first only.')
+FILE = 'app/client/cpacket.cpp'
+SYMBOL = ''
+ADDRESS = 0x733440
+HDR = ('app/packets/pkstart.h', '	virtual int Print(char *buffer, int len);	// +0x10 0x8A6810',
+       '	virtual int Print(char *buffer, int len); int Get_Player_ID() { return(PlayerID); }	// +0x10 0x8A6810')
+SET = '\tsclient->PlayerID = PlayerID;\n'
+ACK = '\tsclient->Send_Packet(&StartAckPacketClass(PlayerID));\n'
+FORMS = {
+    'ack': [(ACK, ACK.replace('(PlayerID)', '(Get_Player_ID())'))],
+    'both': [(ACK, ACK.replace('(PlayerID)', '(Get_Player_ID())')), (SET, SET.replace('= PlayerID', '= Get_Player_ID()'))],
+    'set': [(SET, SET.replace('= PlayerID', '= Get_Player_ID()'))],
+    'ack_this': [(ACK, ACK.replace('(PlayerID)', '(this->Get_Player_ID())'))],
+    'named': [(ACK, '\tStartAckPacketClass ack(PlayerID); sclient->Send_Packet(&ack);\n')],
+}
