@@ -7,11 +7,11 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 
 | Score | Meaning | Names | Of them in the old form |
 |---|---|---|---|
-| 5 | the client names it (a string, RTTI, an assert, `__FILE__`, the thunk order) | 1339 | 664 |
+| 5 | the client names it (a string, RTTI, an assert, `__FILE__`, the thunk order) | 1341 | 664 |
 | 4 | unused | 0 | 0 |
-| 3 | two models agree, and the name follows the conventions | 6357 | 0 |
-| 2 | one namer's description of what it is or does | 5408 | 3265 |
-| 1 | does not describe: a placeholder, a filler name (untagged declarations score 1 too: declcensus.py) | 19071 | 5467 |
+| 3 | two models agree, and the name follows the conventions | 6356 | 0 |
+| 2 | one namer's description of what it is or does | 5414 | 3265 |
+| 1 | does not describe: a placeholder, a filler name (untagged declarations score 1 too: declcensus.py) | 19070 | 5466 |
 
 ## For review (score 3 and below)
 
@@ -8033,9 +8033,9 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown10C` | `app/client/ui_analyze.h:56` | untagged neutral name |
 | 1 | `Unknown114` | `app/client/ui_analyze.h:58` | untagged neutral name |
 | 1 | `Unknown118` | `app/client/ui_analyze.h:59` | untagged neutral name |
+| 1 | `Unknown70` | `app/client/ui_attrb.cpp:102` | untagged neutral name |
+| 1 | `Unknown_Find_Field` | `app/client/ui_attrb.cpp:103` | untagged neutral name |
 | 1 | `Unknown_Find_Valid` | `app/client/ui_attrb.cpp:105` | neutral (D10), as ui_avatar_cust.cpp's |
-| 1 | `Unknown_Find_Field` | `app/client/ui_attrb.cpp:105` | untagged neutral name |
-| 1 | `Unknown70` | `app/client/ui_attrb.cpp:105` | untagged neutral name |
 | 1 | `Unknown_Find_Changed` | `app/client/ui_attrb.cpp:106` | neutral (D10), as ui_avatar_cust.cpp's |
 | 1 | `Unknown_Find` | `app/client/ui_attrb.cpp:107` | neutral: neutral (D10) |
 | 1 | `Unknown_Find_ValidR` | `app/client/ui_attrb.cpp:108` | neutral (D10): the root by reference: the root by reference (0x547E40 reads it again after the AuxDataName) |
@@ -8056,7 +8056,6 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown_82F3C0` | `app/client/ui_attrb.cpp:249` | untagged neutral name |
 | 1 | `Unknown_82F350` | `app/client/ui_attrb.cpp:249` | untagged neutral name |
 | 1 | `Unknown_10` | `app/client/ui_attrb.cpp:311` | untagged neutral name |
-| 1 | `Unknown_Find_Valid_547FD0` | `app/client/ui_attrb.cpp:395` | neutral (D10): extra inline layer keeps 0x547FD0's valid null merge unthreaded |
 | 1 | `ui_attrb.h` | `app/client/ui_attrb.h:4` | provisional header name for ui_attrb.cpp |
 | 1 | `client` | `app/client/ui_attrb.h:22` | what 0x549AA0 passes |
 | 1 | `mesh` | `app/client/ui_attrb.h:22` | what 0x549AA0 passes |
@@ -21271,6 +21270,12 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `UI_CLOSED` | `app/client/ui_analyze.h:19` | builder: the assert's |
 | 2 | `Activate` | `app/client/ui_analyze.h:32` | d24: override of the NAME 5 virtual |
 | 2 | `Process_Input` | `app/client/ui_analyze.h:35` | d24: InterfaceClass's / override of the NAME 5 virtual |
+| 2 | `Unknown_If_Set` | `app/client/ui_attrb.cpp:102` | builder: t when it is set (+0x70), else NULL |
+| 2 | `t` | `app/client/ui_attrb.cpp:102` | builder: parameter of Unknown_If_Set |
+| 2 | `Unknown_Find_Set` | `app/client/ui_attrb.cpp:103` | builder: the set field named name; the check one inline level below the find keeps the null merge unthreaded (0x547C20, 0x547FD0) |
+| 2 | `root` | `app/client/ui_attrb.cpp:103` | builder: parameter of Unknown_Find_Set |
+| 2 | `name` | `app/client/ui_attrb.cpp:103` | builder: parameter of Unknown_Find_Set |
+| 2 | `aux_name` | `app/client/ui_attrb.cpp:103` | builder: parameter of Unknown_Find_Set |
 | 2 | `Activate` | `app/client/ui_attrb.h:26` | d24: override of the NAME 5 virtual |
 | 2 | `Process_Input` | `app/client/ui_attrb.h:30` | d24: override of the NAME 5 virtual |
 | 2 | `Process_Input` | `app/client/ui_attrb.h:64` | d24: override of the NAME 5 virtual |
@@ -25275,11 +25280,10 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 3 | `LeaderID` | `app/client/extrap.h:294` | agree qwen+sonnet: the packet's LeaderID |
 | 3 | `Get_Char_Width` | `app/client/font32bit.h:30` | agree qwen+sonnet: Char_Pixel_Width, scaled |
 | 3 | `Print_To_Surface` | `app/client/font32bit.h:35` | agree qwen+sonnet: copies each character's cells to dest |
-| 3 | `Load_Font_Image` | `app/client/font32bit.h:36` | agree qwen+sonnet; was Update_Resolution: ScreenWidth / ScreenHeight from WW3D |
 | 3 | `FontSurface` | `app/client/font32bit.h:43` | agree qwen+sonnet; was Surface: the font image |
 | 3 | `Scale` | `app/client/font32bit.h:48` | agree qwen+sonnet: Scale%d |
-| 3 | `ScreenWidth` | `app/client/font32bit.h:49` | agree qwen+sonnet: 640 until Update_Screen_Resolution |
-| 3 | `ScreenHeight` | `app/client/font32bit.h:50` | agree qwen+sonnet: 480 until Update_Screen_Resolution |
+| 3 | `ScreenWidth` | `app/client/font32bit.h:49` | agree qwen+sonnet: 640 until Update_Resolution |
+| 3 | `ScreenHeight` | `app/client/font32bit.h:50` | agree qwen+sonnet: 480 until Update_Resolution |
 | 3 | `YSpacing` | `app/client/font32bit.h:53` | agree qwen+sonnet: Set_YSpacing's |
 | 3 | `x6CDBC0` | `app/client/font32bit.h:54` | agree qwen+sonnet: Set_XSpacing's |
 | 3 | `MinXSpacing` | `app/client/font32bit.h:55` | agree qwen+sonnet; was MinSpacing: Spacing%d, Set_XSpacing's lower bound |
@@ -30870,8 +30874,8 @@ The thunk order: retail's decorated name hashes into its slot of LINK's thunk ta
 | thunk A | 262 |
 | thunk B | 2 |
 | thunk C | 9 |
-| thunk confirmed | 158 |
-| thunk probable | 199 |
+| thunk confirmed | 159 |
+| thunk probable | 200 |
 | thunk probable (slot 0x40EE67, bucket 8133, 5 candidates tried) | 1 |
 
 | Thunk order | Name | Where |
@@ -31023,6 +31027,7 @@ The thunk order: retail's decorated name hashes into its slot of LINK's thunk ta
 | probable | `Peek_Client` | `app/client/co_data.h:41` |
 | probable | `Peek_Inv_Data` | `app/shared/auxdata/delta.h:73` |
 | probable | `Peek_Inv_Data` | `app/shared/auxdata/delta.h:112` |
+| probable | `Peek_Render_Object` | `app/shared/unknown_45a090.h:22` |
 | probable | `Play_Body_Animation` | `app/client/avatar.h:152` |
 | probable | `Play_Footstep_Sound` | `app/client/avatar.h:93` |
 | probable | `Play_Music` | `app/client/charview.h:128` |
