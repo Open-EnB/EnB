@@ -10,7 +10,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 5 | the client names it (a string, RTTI, an assert, `__FILE__`, the thunk order) | 1339 | 664 |
 | 4 | unused | 0 | 0 |
 | 3 | two models agree, and the name follows the conventions | 6357 | 0 |
-| 2 | one namer's description of what it is or does | 5405 | 3263 |
+| 2 | one namer's description of what it is or does | 5408 | 3265 |
 | 1 | does not describe: a placeholder, a filler name (untagged declarations score 1 too: declcensus.py) | 19071 | 5467 |
 
 ## For review (score 3 and below)
@@ -11056,20 +11056,20 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown_5BCB30` | `app/client/ui_mfd.h:89` | untagged neutral name |
 | 1 | `Unknown_5BD500` | `app/client/ui_mfd.h:95` | untagged neutral name |
 | 1 | `Unknown_5BD520` | `app/client/ui_mfd.h:96` | untagged neutral name |
-| 1 | `Unknown9C` | `app/client/ui_mfd.h:113` | untagged neutral name |
-| 1 | `UnknownC8` | `app/client/ui_mfd.h:116` | untagged neutral name |
-| 1 | `UnknownDC` | `app/client/ui_mfd.h:118` | untagged neutral name |
-| 1 | `UnknownE4` | `app/client/ui_mfd.h:120` | untagged neutral name |
-| 1 | `Unknown_5BF4B0` | `app/client/ui_mfd.h:125` | untagged neutral name |
-| 1 | `Unknown_5BF4D0` | `app/client/ui_mfd.h:126` | untagged neutral name |
-| 1 | `Unknown5BE4F0Class` | `app/client/ui_mfd.h:130` | neutral (D10) |
-| 1 | `view` | `app/client/ui_mfd.h:133` | the base's |
-| 1 | `robj` | `app/client/ui_mfd.h:133` | the base's |
-| 1 | `layer` | `app/client/ui_mfd.h:133` | the base's |
-| 1 | `Unknown5BE980Class` | `app/client/ui_mfd.h:140` | neutral (D10) |
-| 1 | `view` | `app/client/ui_mfd.h:143` | the base's |
-| 1 | `robj` | `app/client/ui_mfd.h:143` | the base's |
-| 1 | `layer` | `app/client/ui_mfd.h:143` | the base's |
+| 1 | `Unknown9C` | `app/client/ui_mfd.h:114` | untagged neutral name |
+| 1 | `UnknownC8` | `app/client/ui_mfd.h:117` | untagged neutral name |
+| 1 | `UnknownDC` | `app/client/ui_mfd.h:119` | untagged neutral name |
+| 1 | `UnknownE4` | `app/client/ui_mfd.h:121` | untagged neutral name |
+| 1 | `Unknown_5BF4B0` | `app/client/ui_mfd.h:126` | untagged neutral name |
+| 1 | `Unknown_5BF4D0` | `app/client/ui_mfd.h:127` | untagged neutral name |
+| 1 | `Unknown5BE4F0Class` | `app/client/ui_mfd.h:131` | neutral (D10) |
+| 1 | `view` | `app/client/ui_mfd.h:134` | the base's |
+| 1 | `robj` | `app/client/ui_mfd.h:134` | the base's |
+| 1 | `layer` | `app/client/ui_mfd.h:134` | the base's |
+| 1 | `Unknown5BE980Class` | `app/client/ui_mfd.h:141` | neutral (D10) |
+| 1 | `view` | `app/client/ui_mfd.h:144` | the base's |
+| 1 | `robj` | `app/client/ui_mfd.h:144` | the base's |
+| 1 | `layer` | `app/client/ui_mfd.h:144` | the base's |
 | 1 | `Unknown_5BF4B0` | `app/client/ui_mfd_extended_context.cpp:11` | untagged neutral name |
 | 1 | `Unknown_5BF730` | `app/client/ui_mfd_extended_context.cpp:13` | untagged neutral name |
 | 1 | `Unknown_5BF4D0` | `app/client/ui_mfd_extended_context.cpp:17` | untagged neutral name |
@@ -21646,13 +21646,15 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `Set_SP_Cur` | `app/client/ui_mfd.h:104` | builder: the client's label |
 | 2 | `Set_SP_Percent` | `app/client/ui_mfd.h:105` | builder: the client's label |
 | 2 | `as_float` | `app/client/ui_mfd.h:105` | what it does |
-| 2 | `Set_SP_Max` | `app/client/ui_mfd.h:106` | builder: the client's label |
-| 2 | `Set_Level` | `app/client/ui_mfd.h:107` | builder: the client's label |
-| 2 | `Set_Prof` | `app/client/ui_mfd.h:108` | builder: the client's label |
-| 2 | `Set_Race` | `app/client/ui_mfd.h:109` | builder: the client's label |
-| 2 | `Set_Vel` | `app/client/ui_mfd.h:110` | builder: the client's label |
-| 2 | `Set_Rel_Vel` | `app/client/ui_mfd.h:111` | builder: the client's label |
-| 2 | `Gadgets` | `app/client/ui_mfd.h:122` | what it holds |
+| 2 | `Set_SP_Percent` | `app/client/ui_mfd.h:106` | builder: an overload of the label's (the integer percent) |
+| 2 | `value` | `app/client/ui_mfd.h:106` | the two-argument one's |
+| 2 | `Set_SP_Max` | `app/client/ui_mfd.h:107` | builder: the client's label |
+| 2 | `Set_Level` | `app/client/ui_mfd.h:108` | builder: the client's label |
+| 2 | `Set_Prof` | `app/client/ui_mfd.h:109` | builder: the client's label |
+| 2 | `Set_Race` | `app/client/ui_mfd.h:110` | builder: the client's label |
+| 2 | `Set_Vel` | `app/client/ui_mfd.h:111` | builder: the client's label |
+| 2 | `Set_Rel_Vel` | `app/client/ui_mfd.h:112` | builder: the client's label |
+| 2 | `Gadgets` | `app/client/ui_mfd.h:123` | what it holds |
 | 2 | `field` | `app/client/ui_mfd_extended_context.h:49` | what it holds |
 | 2 | `Update_Context` | `app/client/ui_mfd_extended_context.h:54` | what it does |
 | 2 | `CO` | `app/client/ui_mfd_extended_context.h:57` | what it holds |
@@ -22077,6 +22079,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `FilterName` | `app/client/ui_vault.h:38` | the option's |
 | 2 | `type` | `app/client/ui_verb.cpp:36` | Verb_Type's |
 | 2 | `Type` | `app/client/ui_verb.cpp:38` | what it holds |
+| 2 | `old` | `app/client/ui_verb.cpp:265` | what it holds (the target before this call) |
 | 2 | `ui_verb.h` | `app/client/ui_verb.h:7` | d24: the header of ui_verb.cpp (the client's __FILE__ 0xB8C43C) |
 | 2 | `Start_Flash` | `app/client/ui_verb.h:30` | what it does |
 | 2 | `Stop_Flash` | `app/client/ui_verb.h:31` | what it does |
@@ -27737,9 +27740,9 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 3 | `Float` | `app/client/ui_mfd.h:47` | agree qwen+sonnet: flag 8 |
 | 3 | `String` | `app/client/ui_mfd.h:48` | agree qwen+sonnet: flags 1, 2 |
 | 3 | `InfoLineStruct` | `app/client/ui_mfd.h:66` | agree qwen+sonnet: neutral (D10) |
-| 3 | `Items` | `app/client/ui_mfd.h:117` | agree qwen+sonnet: what it holds |
-| 3 | `CurrentItemIndex` | `app/client/ui_mfd.h:119` | agree qwen+sonnet; was Current: what it holds |
-| 3 | `InfoLines` | `app/client/ui_mfd.h:121` | agree qwen+sonnet; was Lines: 'MFD_INFO_VALUE_%02d' |
+| 3 | `Items` | `app/client/ui_mfd.h:118` | agree qwen+sonnet: what it holds |
+| 3 | `CurrentItemIndex` | `app/client/ui_mfd.h:120` | agree qwen+sonnet; was Current: what it holds |
+| 3 | `InfoLines` | `app/client/ui_mfd.h:122` | agree qwen+sonnet; was Lines: 'MFD_INFO_VALUE_%02d' |
 | 3 | `UIMFDExtendedContextWatchClass` | `app/client/ui_mfd_extended_context.h:34` | agree qwen+sonnet: neutral (D10) |
 | 3 | `Create` | `app/client/ui_mfd_extended_context_base.h:28` | agree qwen+sonnet: what it does / neutral (D10) |
 | 3 | `UIMFDExtendedContextHarvestableClass` | `app/client/ui_mfd_extended_context_harvestable.h:15` | agree qwen+sonnet: (2 d24) / D24 class-from-file for ui_mfd_extended_context_harvestable.cpp |

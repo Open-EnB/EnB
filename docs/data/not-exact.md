@@ -7,7 +7,7 @@ comment. The function is the next signature after a comment at column 0, otherwi
 above the line (best effort: check the line). Regenerate with `python tools/re/notexact.py`;
 edit the comments in the code, not this file.
 
-312 entries in 175 files.
+311 entries in 174 files.
 
 | File:line | Function | Form | Comment |
 |---|---|---|---|
@@ -221,7 +221,6 @@ edit the comments in the code, not this file.
 | `app/client/ui_trade.cpp:600` | `TradeInterfaceClass::Select_Category` | marker | NOT EXACT: 0x651F60's -1 call pushes a zeroed edx twice, ours shares the other call's push 0 (register residue) @0x651F60 |
 | `app/client/ui_trade.cpp:998` | `TradeInterfaceClass::Update_Sort_Button` | mention | NOT EXACT. Evidence: the asserts' names ('PDA', '!InterfaceMesh', 'StandardBttnTexture', 'SelectedBttnTexture'); the buttons' sub-objects from the table 0xB8BE98 ('category00'..'category05', 'buy', 'buy_stack', 'sell', 'sellall', 'compare', 'sort', 'exit'); +0x150 holds three InvDataClass (0x688410 with types 1-3), +0x160 is gd_inv_slider.cpp's slider. Forms: the box is reached through Get_View()-... |
 | `app/client/ui_treem.cpp:190` | `UITreeMClass::Process_Input` | marker | NOT EXACT (0.27, inline-budget): the client calls Next_Sibling (0x655DE0) out of line in the inlined Open / Close loops; ours inlines it |
-| `app/client/ui_verb.cpp:262` | `VerbInterface::Set_Client_Object` | marker | NOT EXACT: inline budget (the first Clear_Buttons copy calls size() as the client does, but its erase calls copy() out of line where the client inlines it); the second copy matches |
 | `app/client/unknown_62a7c0.cpp:43` | `ShieldGadgetClass::Set_Object` | marker | NOT EXACT (0.59, attempts.py 0x62AA20): the client holds the folded -0.29f in one float temporary (fld / fst) for the three offsets, ours stores it as immediates |
 | `app/client/unknown_62a7c0.cpp:100` | `ShieldGadgetClass::Set_Shield_Fill` | mention | NOT EXACT: 0x62AA20 (0x62ADE0 inlined with 0.0f; the client keeps the folded -0.29f in one float temporary, ours stores immediates; tried a local offset, a float-returning helper: both exact elsewhere, no change here). |
 | `app/client/unknown_6ca0c0.cpp:51` | `FontSys::Update_Effect` | marker | NOT EXACT: worked toward the client's bytes (FX1 / FX, runs 2026-11-20 and -21; FS 2026-11-22; B1 2026-11-27: the clamps and products read from the compares, notes at the end): case order, branch senses, inline layers, budget, Append_Dots (RANDLETTER / STAY), STAY's buffer local (pushed to 0x6D8DC0 and String_Pixel_Width, 0x6CC3B8 / 0x6CC3D3) |
