@@ -34,7 +34,7 @@ ContinuousLookupTableClass	ContinuousLookupTable	5	5	1	0.00033	t1c	A	0	5	4	2.3e-
 CordChannelClass	CordChannel	5	4	1	0.00033	t1c	A	0	4	4	7.2e-12	keep
 CordMessageClass	CordMessage	5	4	1	0.00033	t1c	A	0	3	4	1.5e-07	keep
 CordMgrTaskClass	CordMgrTask	9	7	1	0.00024	t1c	A	0	7	4	1.1e-18	keep
-DeltaClass	DeltaItem	19	19	1	0.00018	contained0	A	1	19	212	4.5e-63	keep
+DeltaClass	DeltaItem	36	19	1	0.00018	contained0	A	0	19	212	3.9e-53	keep
 DeltaCompoundClass	DeltaContainer	19	7	1	0.0002	r3	A	0	7	20	1.2e-15	keep
 DeltaFactionClass	DeltaFaction	2	2	1	0.00027	r3	C	0	2	20	5.4e-05	keep
 DeltaGroupMemberClass	DeltaGroupMember	4	4	1	0.00027	t1c	A	0	4	4	1.1e-11	keep
