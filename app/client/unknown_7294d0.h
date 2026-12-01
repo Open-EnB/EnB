@@ -14,8 +14,8 @@ class LegoIdentifierClass;
 // A base asset's model as 0x729770 returns it (8 bytes; constructors 0x729990 / 0x7299B0, destructor 0x729740)
 struct LegoModelInfoStruct					// NAME 3 agree qwen+sonnet; was Unknown729990Struct: neutral (D10)
 {
-	LegoModelInfoStruct(void) : AssetId(-1), Model(NULL) {}
-	LegoModelInfoStruct(int asset_id, const RefCountPtr<RenderObjClass> &model) : AssetId(asset_id), Model(model) {}	// NAME 1 [asset_id 2 builder, model 2 builder]: its members
+	LegoModelInfoStruct(void); // NAME 2 builder
+	LegoModelInfoStruct(int asset_id, const RefCountPtr<RenderObjClass> &model);	// NAME 2 builder [asset_id 2, model 2]
 
 	int AssetId;							// +0x00  // NAME 3 agree qwen+sonnet: what 0x7294D0 passes to Create as the asset id
 	RefCountPtr<RenderObjClass> Model;		// +0x04  // NAME 3 agree qwen+sonnet: what it holds

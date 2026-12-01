@@ -1,0 +1,24 @@
+{
+  "format": "claim-source-replay-v1",
+  "target": "0x6683D0",
+  "classification": "compiled source hypothesis",
+  "source_provenance": {
+    "run": "terra_assign_second",
+    "base_revision": "bdc1f1f1c8e34b0162c4dade3834900ce2b93a8a",
+    "inputs": [
+      {
+        "unit": "app/client/gd_buffgadg.h",
+        "base_sha256": "e074ac934fb7ffc29bf2dcabadac043cab9a39ca2aa9595255f9d3330e4aed82",
+        "input_sha256": "fc1b1ec6ff05c0620f567b7bbdeee76dead57fbd1a2f8b8b34f92091ec22998f",
+        "edits": [
+          {
+            "start": 1371,
+            "end": 1371,
+            "text": "\n\tBuffElementStruct(const BuffElementStruct &other) : SourceEntity(other.SourceEntity), SourceObject(other.SourceObject) { ExpirationTime = other.ExpirationTime; Magnitude = other.Magnitude; IsActive = other.IsActive; }\n\tBuffElementStruct &operator=(const BuffElementStruct &other) { SourceEntity = other.SourceEntity; SourceObject.assign(other.SourceObject); ExpirationTime.Time = other.ExpirationTime.Time; Magnitude = other.Magnitude; IsActive = other.IsActive; return *this; }\n"
+          }
+        ]
+      }
+    ],
+    "replay_verified": true
+  }
+}

@@ -1,0 +1,35 @@
+Final full-consumer verification for claim394.
+The two claimed constructors pass complete byte/reference/literal/EH audits:
+72999016B and7299B027B, no relocations/EH. The source is unchanged from the
+original combined candidate; no additional hypothesis or pad experiment.
+Fresh all1049source compilation shows three recorded pairs gained, zero raw
+losses: the two claimed constructors plus existing DeltaPrimaryCategoryClass's
+co.cpp copy at6FB1E0. This last function was already exact elsewhere; no new
+function or source outside the claim was rebuilt intentionally. co.cpp source
+is byte-identical to master. Its emitted optimizer context changed incidentally
+when the shared model header's constructor bodies moved to their owner CPP.
+
+The extra co pair is NOT a full byte-exact solve. Independent audit finds a
+known preexisting D283 header __FILE__ payload mismatch: compiled absolute
+e:\build\beta\G\app\client\..\shared\auxdata\delta_item_array.h
+versus retail ..\shared/auxdata/delta_item_array.h. Both baseline/final objects
+have the identical compiled literal. Entire header bytes, if(item==0)line59,
+and G_ASSERT(item)line60 are unchanged. No path/include/pragma fix was attempted.
+All657executable bytes after reference binding,43body references,2handler
+references,10cleanup states/10references and predecessor graph pass. Three
+global bindings are independently anchored in distinct already-exact functions;
+five complete vtables/94slots resolve through actual retail pointers/thunks
+to exact source functions. The receipt explicitly marks full_byte_exact=false
+and full_literal_payload_parity=false for this incidental function.
+
+Canonical total43170->43173,+3recordedpairs/0rawloss. All32291 original exact
+app graphs across746TUs survive. Header consumers owner,client_lego_root,co
+were freshly compiled and audited; every registered source was freshly built.
+Canonical generated co.json records the verifier's masked-match credit; this
+does not remove the stated full-payload limitation. Original claim394 staging
+proof/reports describe the earlier2fresh+758cached run and its+2 result; this
+full-consumer record supersedes that scope for final validation. Both claimed
+functions are fully solved. No unmatched claimed target or new lead remains.
+The final metadata/evidence commit receives its own committed preflight and
+fresh source-bound audits. Actual final receipts stay in.work/claim-394.
+Source-only receipts/scripts, each below64KB. No retail listings/binaries.

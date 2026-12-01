@@ -1,0 +1,28 @@
+{
+  "baseline_object_sha256": "d842459620b2bd2513ffa17337926b79209f2d8284a922645ca14e54ffec19c6",
+  "candidate_object_sha256": "977e991202ce8d8b44d51455fd91f88f910d37706b53c2133a07457b331cf8d5",
+  "baseline_header_sha256": "bb410eab8e3af2d0d5063ce165da184cb06e442e01b304115cd3f9e67ce2d2fa",
+  "candidate_header_sha256": "bb410eab8e3af2d0d5063ce165da184cb06e442e01b304115cd3f9e67ce2d2fa",
+  "baseline_literal": {
+    "offset": "0x239",
+    "symbol": "??_C@_0EA@HDMA@e?3?2build?2beta?2G?2app?2client?2?4?4?2sh@",
+    "literal": "e:\\build\\beta\\G\\app\\client\\..\\shared\\auxdata\\delta_item_array.h\u0000",
+    "kind": 6,
+    "addend": "00000000"
+  },
+  "candidate_literal": {
+    "offset": "0x239",
+    "symbol": "??_C@_0EA@HDMA@e?3?2build?2beta?2G?2app?2client?2?4?4?2sh@",
+    "literal": "e:\\build\\beta\\G\\app\\client\\..\\shared\\auxdata\\delta_item_array.h\u0000",
+    "kind": 6,
+    "addend": "00000000"
+  },
+  "guard": {
+    "if_line": 59,
+    "if_expression": "if (item == 0) {",
+    "assert_line": 60,
+    "assert_expression": "G_ASSERT(item);"
+  },
+  "header_byte_identical": true,
+  "literal_byte_identical": true
+}

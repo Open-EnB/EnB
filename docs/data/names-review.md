@@ -10,8 +10,8 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 5 | the client names it (a string, RTTI, an assert, `__FILE__`, the thunk order) | 1370 | 663 |
 | 4 | unused | 0 | 0 |
 | 3 | two models agree, and the name follows the conventions | 6353 | 0 |
-| 2 | one namer's description of what it is or does | 5513 | 3260 |
-| 1 | does not describe: a placeholder, a filler name (untagged declarations score 1 too: declcensus.py) | 18970 | 5387 |
+| 2 | one namer's description of what it is or does | 5536 | 3260 |
+| 1 | does not describe: a placeholder, a filler name (untagged declarations score 1 too: declcensus.py) | 18960 | 5379 |
 
 ## For review (score 3 and below)
 
@@ -3433,12 +3433,6 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown_666440` | `app/client/gd_buffgadg.cpp:262` | untagged neutral name |
 | 1 | `Unknown_6664E0` | `app/client/gd_buffgadg.cpp:281` | untagged neutral name |
 | 1 | `Unknown2C_06` | `app/client/gd_buffgadg.cpp:286` | untagged neutral name |
-| 1 | `BuffElementStruct` | `app/client/gd_buffgadg.h:31` | neutral (D10) |
-| 1 | `source_entity` | `app/client/gd_buffgadg.h:33` | the aux fields ui_buff.cpp's 0x5615C0 passes |
-| 1 | `source_object` | `app/client/gd_buffgadg.h:33` | the aux fields ui_buff.cpp's 0x5615C0 passes |
-| 1 | `magnitude` | `app/client/gd_buffgadg.h:33` | the aux fields ui_buff.cpp's 0x5615C0 passes |
-| 1 | `expiration_time` | `app/client/gd_buffgadg.h:33` | the aux fields ui_buff.cpp's 0x5615C0 passes |
-| 1 | `is_active` | `app/client/gd_buffgadg.h:33` | the aux fields ui_buff.cpp's 0x5615C0 passes |
 | 1 | `Set_Scrub_Type_Name` | `app/client/gd_buffgadg.h:46` | the member it sets |
 | 1 | `name` | `app/client/gd_buffgadg.h:46` | the member it sets |
 | 1 | `Set_Is_Permanent` | `app/client/gd_buffgadg.h:48` | the member it sets |
@@ -3731,11 +3725,9 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown_66FD80` | `app/client/gd_slider.cpp:199` | untagged neutral name |
 | 1 | `Unknown_B8D430` | `app/client/gd_slider.cpp:221` | neutral |
 | 1 | `Unknown_B8D434` | `app/client/gd_slider.cpp:222` | neutral |
-| 1 | `Unknown_B8D438` | `app/client/gd_slider.cpp:223` | neutral |
 | 1 | `Unknown_B8D43C` | `app/client/gd_slider.cpp:224` | neutral |
 | 1 | `Unknown_B8D444` | `app/client/gd_slider.cpp:225` | neutral |
 | 1 | `Unknown_B8D448` | `app/client/gd_slider.cpp:226` | neutral |
-| 1 | `Unknown_6705A0` | `app/client/gd_slider.cpp:229` | untagged neutral name |
 | 1 | `Unknown_8C` | `app/client/gd_slider.cpp:239` | untagged neutral name |
 | 1 | `Unknown_BE5EB0` | `app/client/gd_slider.cpp:277` | untagged neutral name |
 | 1 | `Unknown_BE5F24` | `app/client/gd_slider.cpp:319` | untagged neutral name |
@@ -3766,7 +3758,6 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `force` | `app/client/gd_slider.h:41` | neutral |
 | 1 | `Unknown_670230` | `app/client/gd_slider.h:41` | untagged neutral name |
 | 1 | `Unknown_670300` | `app/client/gd_slider.h:44` | untagged neutral name |
-| 1 | `Unknown_6705A0` | `app/client/gd_slider.h:45` | untagged neutral name |
 | 1 | `Unknown_670440` | `app/client/gd_slider.h:46` | untagged neutral name |
 | 1 | `UnknownA4` | `app/client/gd_slider.h:61` | untagged neutral name |
 | 1 | `UnknownAC` | `app/client/gd_slider.h:62` | untagged neutral name |
@@ -14838,7 +14829,6 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown_7294D0` | `app/client/unknown_7294d0.cpp:20` | untagged neutral name |
 | 1 | `Unknown_6F5140` | `app/client/unknown_7294d0.cpp:58` | untagged neutral name |
 | 1 | `unknown_7294d0.h` | `app/client/unknown_7294d0.h:4` | named after unknown_7294d0.cpp, whose name is provisional |
-| 1 | `LegoModelInfoStruct` | `app/client/unknown_7294d0.h:18` | its members |
 | 1 | `Unknown_7294D0` | `app/client/unknown_7294d0.h:24` | what 0x6FEF70 passes |
 | 1 | `id` | `app/client/unknown_7294d0.h:24` | what 0x6FEF70 passes |
 | 1 | `kind` | `app/client/unknown_7294d0.h:24` | what 0x6FEF70 passes |
@@ -19912,7 +19902,22 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `UpgradeRObj` | `app/client/gd_attrb_skills.h:58` | builder: its assert |
 | 2 | `AbilityIcons` | `app/client/gd_attrb_skills.h:61` | builder: its assert |
 | 2 | `AbilityIconBox` | `app/client/gd_attrb_skills.h:62` | builder: its assert |
+| 2 | `second_element` | `app/client/gd_buffgadg.cpp:111` | builder |
+| 2 | `first_element` | `app/client/gd_buffgadg.cpp:111` | builder: parameter of second_element |
+| 2 | `second_element` | `app/client/gd_buffgadg.cpp:111` | builder: parameter of second_element |
+| 2 | `entity_order` | `app/client/gd_buffgadg.cpp:122` | builder |
 | 2 | `now` | `app/client/gd_buffgadg.cpp:193` | builder |
+| 2 | `BuffElementStruct` | `app/client/gd_buffgadg.h:28` | builder: one element of a buff and its expiry |
+| 2 | `BuffElementStruct` | `app/client/gd_buffgadg.h:30` | builder: values from the auxiliary element |
+| 2 | `source_entity` | `app/client/gd_buffgadg.h:30` | builder: parameter of BuffElementStruct |
+| 2 | `source_object` | `app/client/gd_buffgadg.h:30` | builder: parameter of BuffElementStruct |
+| 2 | `magnitude` | `app/client/gd_buffgadg.h:30` | builder: parameter of BuffElementStruct |
+| 2 | `expiration_time` | `app/client/gd_buffgadg.h:30` | builder: parameter of BuffElementStruct |
+| 2 | `is_active` | `app/client/gd_buffgadg.h:30` | builder: parameter of BuffElementStruct |
+| 2 | `BuffElementStruct` | `app/client/gd_buffgadg.h:32` | builder |
+| 2 | `element` | `app/client/gd_buffgadg.h:32` | builder: parameter of BuffElementStruct |
+| 2 | `this` | `app/client/gd_buffgadg.h:33` | builder |
+| 2 | `element` | `app/client/gd_buffgadg.h:33` | builder: parameter of this |
 | 2 | `index` | `app/client/gd_buffgadg.h:53` | builder: the FAIL_IF's |
 | 2 | `buffinfo` | `app/client/gd_buffgadg.h:66` | builder: parameter of BuffGadgetClass |
 | 2 | `robj` | `app/client/gd_buffgadg.h:66` | builder: parameter of BuffGadgetClass |
@@ -19976,6 +19981,12 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `gd_ship_equip_pip.h` | `app/client/gd_ship_equip_pip.h:16` | d24: header name assumed from the client's gd_ship_equip_pip.cpp |
 | 2 | `Is_Over` | `app/client/gd_ship_equip_pip.h:29` | d24: override of the NAME 5 virtual |
 | 2 | `ShipPIP` | `app/client/gd_ship_equip_pip.h:34` | builder: the FAIL_IFs' |
+| 2 | `MinimumThumbLength` | `app/client/gd_slider.cpp:223` | builder; was Unknown_B8D438: minimum thumb length (16) |
+| 2 | `frame` | `app/client/gd_slider.cpp:231` | builder |
+| 2 | `least` | `app/client/gd_slider.cpp:580` | builder: minimum thumb length |
+| 2 | `least` | `app/client/gd_slider.cpp:598` | builder: minimum thumb length |
+| 2 | `MinimumThumbLength` | `app/client/gd_slider.cpp:926` | builder; was Unknown_B8D438: minimum thumb length |
+| 2 | `Get_Thumb_Frame` | `app/client/gd_slider.h:45` | builder; was Unknown_6705A0: thumb animation frame, clamped at zero |
 | 2 | `SliderObject` | `app/client/gd_slider.h:48` | FAIL_IF '!SliderObject' |
 | 2 | `MinArrow` | `app/client/gd_slider.h:49` | FAIL_IF '!MinArrow' |
 | 2 | `MaxArrow` | `app/client/gd_slider.h:50` | FAIL_IF '!MaxArrow' |
@@ -22144,6 +22155,8 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `child_model` | `app/client/unknown_725050.cpp:28` | builder |
 | 2 | `model` | `app/client/unknown_725050.cpp:66` | builder |
 | 2 | `child_model` | `app/client/unknown_725050.cpp:67` | builder |
+| 2 | `LegoModelInfoStruct` | `app/client/unknown_7294d0.h:17` | builder |
+| 2 | `LegoModelInfoStruct` | `app/client/unknown_7294d0.h:18` | builder |
 | 2 | `asset_id` | `app/client/unknown_7294d0.h:18` | builder: parameter of LegoModelInfoStruct |
 | 2 | `model` | `app/client/unknown_7294d0.h:18` | builder: parameter of LegoModelInfoStruct |
 | 2 | `node` | `app/client/unknown_73fa60.h:17` | builder: parameter of Unknown_73FDB0 |

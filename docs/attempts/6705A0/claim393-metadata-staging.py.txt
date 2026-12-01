@@ -1,0 +1,52 @@
+"""Generate pre-commit metadata with fresh target and unchanged baseline objects.
+
+The final committed preflight subsequently recompiles the complete app. This
+staging run is explicitly not represented as a fresh full-library compile.
+"""
+from pathlib import Path
+import fcntl,hashlib,json,os,shutil,sys
+R=Path('/home/dev/Projects/EnB');W=R/'.work/claim-393';H=R/'.git/local-vc6-preflight'
+sys.path.insert(0,str(H))
+import wine_verify
+def read(p):return json.loads(Path(p).read_text())
+def sha(p):return hashlib.sha256(Path(p).read_bytes()).hexdigest()
+target='app/client/gd_slider.cpp'
+with (H/'lock').open('w') as lock:
+ fcntl.flock(lock,fcntl.LOCK_EX)
+ baseline=read(W/'full-baseline-result.json');assert baseline['compiled']
+ baseout=Path(baseline['result_path']).parent;baseplan=read(baseout/'plan.json')
+ baseinputs={x['unit']:x for x in read(baseout/'compiler-inputs.json') if baseplan['units'][x['unit']]=='app'}
+ assert len(baseinputs)==760
+ tree=W/'metadata-tree';assert not tree.exists();shutil.copytree(W/'tree',tree)
+ shutil.copy2(R/target,tree/target)
+ shutil.copy2(R/'app/client/gd_slider.h',tree/'app/client/gd_slider.h')
+ output=W/'metadata-result';output.mkdir()
+ plan=dict(tree=str(tree),input_tree=str(W/'tree'),revision=(W/'revision.txt').read_text().strip(),
+           units={k:v for k,v in baseplan['units'].items() if v=='app'},libraries=['app'],output=str(output),key='claim393-precommit-metadata',
+           compiler=baseplan['compiler'],client=baseplan['client'],alias=baseplan['alias'])
+ def normalize(values,root):return [str(x).replace(str(root),'<ROOT>') for x in values]
+ class MetadataCompiler(wine_verify.WineCompiler):
+  def compile_sources(self,sources,includes=(),defines=None,flags=None,out='.',extra_sync=(),source_alias=None):
+   import vc6
+   defines=vc6.DEFAULT_DEFINES if defines is None else defines
+   flags=vc6.DEFAULT_FLAGS if flags is None else flags
+   out=Path(out).resolve();out.mkdir(parents=True,exist_ok=True);text=[];code=0
+   for source in sources:
+    source=Path(source).resolve();relative=str(source.relative_to(tree));old=baseinputs[relative]
+    assert flags==old['flags'] and list(defines)==old['defines']
+    assert normalize(includes,tree)==normalize(old['includes'],baseplan['tree'])
+    assert source_alias[1]==old['source_alias'][1]
+    if relative in {'app/client/gd_slider.cpp'}:
+     rc,stdout=super().compile_sources([source],includes,defines,flags,out,extra_sync,source_alias)
+     code=rc or code;text.append(stdout)
+    else:
+     assert sha(source)==old['source_sha256']
+     obj=out/(source.stem+'.obj');assert sha(old['object'])==old['object_sha256']
+     shutil.copy2(old['object'],obj)
+     self.inputs.append(dict(old,object=str(obj),source_sha256=sha(source),
+                             reused_baseline_object=old['object'],includes=list(map(str,includes)),
+                             source_alias=source_alias))
+   return code,'\n'.join(text)
+ result=wine_verify.run_verification(plan,compiler_factory=MetadataCompiler)
+ (W/'precommit-canonical-result.json').write_text(json.dumps(result,indent=2)+'\n')
+ print('Canonical metadata staging complete; one fresh source and 759 unchanged baseline objects; method emission and descriptive renames, final full build checks every consumer.',flush=True)

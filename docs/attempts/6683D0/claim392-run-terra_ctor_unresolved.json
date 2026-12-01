@@ -1,0 +1,24 @@
+{
+  "format": "claim-source-replay-v1",
+  "target": "0x6683D0",
+  "classification": "link-invalid diagnostic",
+  "source_provenance": {
+    "run": "terra_ctor_unresolved",
+    "base_revision": "bdc1f1f1c8e34b0162c4dade3834900ce2b93a8a",
+    "inputs": [
+      {
+        "unit": "app/client/gd_buffgadg.h",
+        "base_sha256": "e074ac934fb7ffc29bf2dcabadac043cab9a39ca2aa9595255f9d3330e4aed82",
+        "input_sha256": "0598c51f5001a26e7de293625efeaa2ac51da892552e5eff5a9b82869cb78e69",
+        "edits": [
+          {
+            "start": 1371,
+            "end": 1371,
+            "text": "\n\tBuffElementStruct(const BuffElementStruct &other);\n"
+          }
+        ]
+      }
+    ],
+    "replay_verified": true
+  }
+}

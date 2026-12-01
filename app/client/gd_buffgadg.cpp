@@ -98,7 +98,7 @@ const BuffElementStruct &BuffDataClass::Get_Element(unsigned int index) const
 	return Elements[index];
 }
 
-// 0x665940 (one dead read in the body: the copies' assign out of line as the client's; the expiry through DurationClass(__int64) for its store order)
+// 0x665940: copy both names and initialize the expiration from its signed millisecond count
 BuffElementStruct::BuffElementStruct(const std::string &source_entity, const std::string &source_object, int magnitude, const DurationClass &expiration_time, bool is_active) :
 	SourceEntity(source_entity), SourceObject(source_object), ExpirationTime(expiration_time.Time), Magnitude(magnitude), IsActive(is_active)
 {
@@ -108,25 +108,25 @@ BuffElementStruct::BuffElementStruct(const std::string &source_entity, const std
 // The elements' order (0x667950): the active first, then the larger magnitude, the later expiry, the names
 struct BuffElementSortClass	// NAME 3 agree qwen+sonnet: neutral (D10)
 {
-	bool operator()(const BuffElementStruct &a, const BuffElementStruct &b) const
+	bool operator()(const BuffElementStruct &first_element, const BuffElementStruct &second_element) const // NAME 2 builder [first_element 2, second_element 2]
 	{
-		if (a.IsActive != b.IsActive) {
-			return a.IsActive;
+		if (first_element.IsActive != second_element.IsActive) {
+			return first_element.IsActive;
 		}
-		if (a.Magnitude != b.Magnitude) {
-			return a.Magnitude > b.Magnitude;
+		if (first_element.Magnitude != second_element.Magnitude) {
+			return first_element.Magnitude > second_element.Magnitude;
 		}
-		if (a.ExpirationTime != b.ExpirationTime) {
-			return a.ExpirationTime.Time > b.ExpirationTime.Time;
+		if (first_element.ExpirationTime.Time != second_element.ExpirationTime.Time) {
+			return first_element.ExpirationTime.Time > second_element.ExpirationTime.Time;
 		}
-		int result = stricmp(a.SourceEntity.c_str(), b.SourceEntity.c_str());
-		if (result < 0) {
+		int entity_order = stricmp(first_element.SourceEntity.c_str(), second_element.SourceEntity.c_str()); // NAME 2 builder
+		if (entity_order < 0) {
 			return true;
 		}
-		if (result > 0) {
+		if (entity_order > 0) {
 			return false;
 		}
-		return stricmp(a.SourceObject.c_str(), b.SourceObject.c_str()) < 0;
+		return stricmp(first_element.SourceObject.c_str(), second_element.SourceObject.c_str()) < 0;
 	}
 };
 

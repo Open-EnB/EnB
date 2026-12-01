@@ -1,0 +1,65 @@
+Claim 394 incidental co.cpp constructor 0x6FB1E0, final object audit
+
+Verdict: the matcher credits a 657-byte incidental co.cpp pair, but it is not
+a fully audited exact solve: the observable assertion file-path literal still
+differs from retail. This is an unchanged baseline difference, independently
+confirmed below. Report the verifier's +3 file/address pairs, distinguish the
+two fully audited claimed constructors, and disclose this incidental limit.
+
+The complete 657-byte body has 485 fixed bytes and 43 four-byte references
+(26 absolute and 17 PC-relative). All fixed bytes, branches, returns, operand
+and receiver instructions agree; all 43 reference targets/addends and all
+literal payloads other than the one exact exception below check. Handler and
+FuncInfo fields, two handler references, all 10 predecessor states and 10
+cleanup funclets (10 references) check. Audit output explicitly records
+code_reference_eh_parity=true, full_literal_payload_parity=false and
+full_byte_exact=false. There is no assertion that the differing string is
+semantically equal.
+
+The one exception is body relocation +0x239 to the __FILE__ argument of
+G_Assert_Report. Compiled: e:\build\beta\G\app\client\..\shared\auxdata\delta_item_array.h
+Retail: ..\shared/auxdata/delta_item_array.h
+The audit requires these exact two strings at this exact relocation; it fails
+on any other unmatched payload. Baseline and final co.obj carry the identical
+compiled literal and symbol. Their header is byte-identical, with the
+if (item == 0) guard on physical line 59 and G_ASSERT(item) on line 60.
+The current co.cpp, aux_manu.h and delta_item_array.h are also unchanged from
+the immutable base. D283 in docs/progress.md makes client header path spelling
+a separately measured project-wide item, not a reason to change this header or
+its include spellings during this incidental audit.
+
+Independent data bindings (incidental/bindings.json and known.json):
+* DeltaContainer global 0xBE3A74 is independently referenced by exact
+  DeltaContainer constructor 0x6F85F0 at +0x3f.
+* DeltaTemplateClass<int> global 0xC416A8 is independently referenced by
+  exact constructor 0x700B80 at +0x20.
+* DeltaItemArrayClass<DeltaCategoryClass> global 0xC41620 is independently
+  referenced by exact initializer 0x707A20 at +0x6f.
+Each anchor's full fixed body is independently compared with retail before
+using its reference, and its target and addend agree with the incidental body.
+All five referenced vtable addresses are established by every COFF slot's
+actual retail function pointer, resolved through client incremental thunks
+and matched against exact named function addresses (weak externals follow
+their COFF fallback). DeltaContainer 0xAEABE4 has 19 slots;
+DeltaItemArrayClass<DeltaCategoryClass> 0xB014FC has 19;
+DeltaTemplateClass<int> 0xB00D34 has 18; DeltaCategoryClass 0xB014A0
+has 19; DeltaPrimaryCategoryClass 0xB01444 has 19. All 94 slots match,
+including the respective class-specific deleting destructors. This is not a
+name-to-address assumption or a lone vptr-store circular binding.
+
+Reproduce with the repository's native VC6 Python (all paths absolute below;
+the scripts write only the named scratch receipts):
+
+  PY=/home/dev/Toolchains/enb-vc6-sp4/venv/bin/python
+  ROOT=/home/dev/Projects/EnB
+  CAND=$ROOT/.git/local-vc6-preflight/cache/builds/f96f94aca7b4813d9b0f88aca196c0fb9aa86734ba9ae232788d286cae280df6
+  BASE=$ROOT/.git/local-vc6-preflight/cache/builds/9d2beee931ba655ba4dad4a975673ea9ec7ea25bbd645d91f0e05dc58b8d8dca
+  OUT=$ROOT/.work/claim-394/incidental
+  "$PY" "$OUT/bindings.py" "$CAND/native/verify-app/co.obj" --source "$ROOT/app/client/co.cpp" --matches "$CAND/app-matches.json" --out "$OUT/bindings.json" --map-out "$OUT/known.json"
+  "$PY" "$OUT/audit_exceptions.py" "$CAND/native/verify-app/co.obj" --source "$ROOT/app/client/co.cpp" --matches "$CAND/app-matches.json" --out "$OUT/full-audit.json" --known-map "$OUT/known.json" --prefix '??0DeltaPrimaryCategoryClass@@QAE@PBD@Z' --address 0x6FB1E0
+  "$PY" "$OUT/baseline_path.py" "$BASE/native/verify-app/co.obj" "$CAND/native/verify-app/co.obj" --baseline-header "$ROOT/.work/claim-394/tree/app/shared/auxdata/delta_item_array.h" --candidate-header "$ROOT/app/shared/auxdata/delta_item_array.h" --out "$OUT/baseline-path.json"
+
+The scripts accept explicit object and matches paths so root can rerun on its
+final committed build. The binding receipt hashes object/source/matches; the
+body receipt hashes object/source; baseline receipt hashes both objects and
+both headers. No compiler, source, index, or GitHub mutations were made.

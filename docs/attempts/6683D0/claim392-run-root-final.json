@@ -1,0 +1,96 @@
+{
+  "format": "claim-source-replay-v1",
+  "target": "0x6683D0",
+  "classification": "verification-control",
+  "source_provenance": {
+    "run": "root-final",
+    "base_revision": "bdc1f1f1c8e34b0162c4dade3834900ce2b93a8a",
+    "inputs": [
+      {
+        "unit": "app/client/gd_buffgadg.cpp",
+        "base_sha256": "5c413a62aef7f8bcf719339be375800d401c293726c55fb93bc4355d17484409",
+        "input_sha256": "90e9b8f4ff512cb62dcc743c51061844f80859905eb1715e481f2d46a04adffb",
+        "edits": [
+          {
+            "start": 1967,
+            "end": 2118,
+            "text": "// 0x665940: copy both names and initialize the expiration from its signed millisecond count\n"
+          },
+          {
+            "start": 2620,
+            "end": 2699,
+            "text": "\tbool operator()(const BuffElementStruct &first_element, const BuffElementStruct &second_element) const // NAME 2 builder [first_element 2, second_element 2]\n"
+          },
+          {
+            "start": 2702,
+            "end": 2758,
+            "text": "\t\tif (first_element.IsActive != second_element.IsActive) {\n\t\t\treturn first_element.IsActive;\n"
+          },
+          {
+            "start": 2762,
+            "end": 2835,
+            "text": "\t\tif (first_element.Magnitude != second_element.Magnitude) {\n\t\t\treturn first_element.Magnitude > second_element.Magnitude;\n"
+          },
+          {
+            "start": 2839,
+            "end": 2942,
+            "text": "\t\tif (first_element.ExpirationTime.Time != second_element.ExpirationTime.Time) {\n\t\t\treturn first_element.ExpirationTime.Time > second_element.ExpirationTime.Time;\n"
+          },
+          {
+            "start": 2946,
+            "end": 3038,
+            "text": "\t\tint entity_order = stricmp(first_element.SourceEntity.c_str(), second_element.SourceEntity.c_str()); // NAME 2 builder\n\t\tif (entity_order < 0) {\n"
+          },
+          {
+            "start": 3058,
+            "end": 3078,
+            "text": "\t\tif (entity_order > 0) {\n"
+          },
+          {
+            "start": 3099,
+            "end": 3169,
+            "text": "\t\treturn stricmp(first_element.SourceObject.c_str(), second_element.SourceObject.c_str()) < 0;\n"
+          }
+        ]
+      },
+      {
+        "unit": "app/client/gd_buffgadg.h",
+        "base_sha256": "e074ac934fb7ffc29bf2dcabadac043cab9a39ca2aa9595255f9d3330e4aed82",
+        "input_sha256": "ac9fb56b6fb3879581c5edf0bf286fde58c22bbf2785f3adee84006beb1ddeec",
+        "edits": [
+          {
+            "start": 655,
+            "end": 656,
+            "text": ""
+          },
+          {
+            "start": 698,
+            "end": 699,
+            "text": ""
+          },
+          {
+            "start": 743,
+            "end": 744,
+            "text": ""
+          },
+          {
+            "start": 1023,
+            "end": 1073,
+            "text": "struct BuffElementStruct\t// NAME 2 builder: one element of a buff and its expiry\n"
+          },
+          {
+            "start": 1075,
+            "end": 1371,
+            "text": "\tBuffElementStruct(const std::string &source_entity, const std::string &source_object, int magnitude, const DurationClass &expiration_time, bool is_active);\t// 0x665940  // NAME 2 builder [source_entity 2, source_object 2, magnitude 2, expiration_time 2, is_active 2]: values from the auxiliary element\n\n\tBuffElementStruct(const BuffElementStruct &element) : SourceEntity(element.SourceEntity), SourceObject(element.SourceObject) { ExpirationTime = element.ExpirationTime; Magnitude = element.Magnitude; IsActive = element.IsActive; } // NAME 2 builder [element 2]\n\tBuffElementStruct &operator=(const BuffElementStruct &element) { SourceEntity = element.SourceEntity; SourceObject = element.SourceObject; ExpirationTime = element.ExpirationTime; Magnitude = element.Magnitude; IsActive = element.IsActive; return *this; } // NAME 2 builder [element 2]\n"
+          },
+          {
+            "start": 1548,
+            "end": 1639,
+            "text": "\tMillisecondsClass ExpirationTime;\t\t\t\t\t\t// +0x20  // NAME 3 agree qwen+sonnet: the aux field's\n"
+          }
+        ]
+      }
+    ],
+    "replay_verified": true
+  }
+}

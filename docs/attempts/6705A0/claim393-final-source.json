@@ -1,0 +1,116 @@
+{
+  "format": "claim-source-replay-v1",
+  "target": "0x6705A0",
+  "source_provenance": {
+    "run": "root-final",
+    "base_revision": "4f9099d0ab916d0159c74ba83213ebeaf947b402",
+    "inputs": [
+      {
+        "unit": "app/client/gd_slider.cpp",
+        "base_sha256": "6d91f47eb316359317521b5c0d54bd78f0946e4c31fdd9310a12106c68db3397",
+        "input_sha256": "5e2efcf23b81d88f7b039a0d0d03b774ae0851e8e53b2e204aec8de0e162d5bb",
+        "edits": [
+          {
+            "start": 934,
+            "end": 952,
+            "text": "\tThumbLength(0.0f),\n"
+          },
+          {
+            "start": 5149,
+            "end": 5245,
+            "text": "extern const int MinimumThumbLength;\t// 0xB8D438  // NAME 2 builder; was Unknown_B8D438: minimum thumb length (16)\n"
+          },
+          {
+            "start": 5642,
+            "end": 5686,
+            "text": "float GadgetSlider::Get_Thumb_Frame()\n"
+          },
+          {
+            "start": 5688,
+            "end": 5731,
+            "text": "\tfloat frame = ThumbLength - MinimumThumbLength;  // NAME 2 builder\n"
+          },
+          {
+            "start": 5972,
+            "end": 6033,
+            "text": "\tif (UnknownBC < (float)(MinimumThumbLength - Unknown_B8D43C)) {\n"
+          },
+          {
+            "start": 7068,
+            "end": 7142,
+            "text": "\t\t\t} else if (UnknownEC < ThumbLength + UnknownDC && !Thumb->Is_Hidden()) {\n"
+          },
+          {
+            "start": 7375,
+            "end": 7449,
+            "text": "\t\t\t} else if (UnknownF0 > UnknownDC - ThumbLength && !Thumb->Is_Hidden()) {\n"
+          },
+          {
+            "start": 11607,
+            "end": 11639,
+            "text": "\t\t\t\t\t*frame = Get_Thumb_Frame();\n"
+          },
+          {
+            "start": 12204,
+            "end": 12275,
+            "text": "\t\t\tfloat least = MinimumThumbLength;  // NAME 2 builder: minimum thumb length\n\t\t\tThumbLength = MAX(UnknownBC, least);\n"
+          },
+          {
+            "start": 12349,
+            "end": 12380,
+            "text": "\t\t\tThumbLength = MinimumThumbLength;\n"
+          },
+          {
+            "start": 12654,
+            "end": 12687,
+            "text": "\t\t\tfloat least = MinimumThumbLength;  // NAME 2 builder: minimum thumb length\n"
+          },
+          {
+            "start": 12736,
+            "end": 12758,
+            "text": "\t\t\tThumbLength = thumb;\n"
+          },
+          {
+            "start": 12762,
+            "end": 12818,
+            "text": "\t\tUnknownD0 = WWMath::Max(0.0f, UnknownBC - ThumbLength);\n"
+          },
+          {
+            "start": 15662,
+            "end": 15724,
+            "text": "\tThumb->Set_Animation(ThumbAnim.Peek(), Get_Thumb_Frame(), 0);\n"
+          },
+          {
+            "start": 18248,
+            "end": 18474,
+            "text": "**\tinline 0x6705A0 as a ?:), 0x670440. 0x6705A0 is exact with an ordinary out-of-line definition;\n**\t0x6705E0 (`*this = 0`, no callers) is not written. The constants 0xB8D430-0xB8D448 are ints in .data that the\n"
+          },
+          {
+            "start": 18970,
+            "end": 19001,
+            "text": "const int MinimumThumbLength = 16;  // NAME 2 builder; was Unknown_B8D438: minimum thumb length\n"
+          }
+        ]
+      },
+      {
+        "unit": "app/client/gd_slider.h",
+        "base_sha256": "b1a88cfc043a38f4bd05befd488465ad22206ece25ecaba583de84e13e482d17",
+        "input_sha256": "6e48157415e92c5d0f509fcf430215f613ec844c228252e52c28d33922609891",
+        "edits": [
+          {
+            "start": 2296,
+            "end": 2393,
+            "text": "\tfloat Get_Thumb_Frame();\t\t\t\t\t\t\t\t// 0x6705A0  // NAME 2 builder; was Unknown_6705A0: thumb animation frame, clamped at zero\n"
+          },
+          {
+            "start": 3754,
+            "end": 3789,
+            "text": "\tfloat ThumbLength;\t\t\t\t\t\t\t\t\t// +0xCC  // NAME 2 builder; was UnknownCC: thumb length from page/total, bounded by the minimum\n"
+          }
+        ]
+      }
+    ],
+    "replay_verified": true
+  },
+  "classification": "final naming/integration control, not another functional hypothesis"
+}
