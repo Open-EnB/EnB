@@ -1,0 +1,27 @@
+{
+  "object_sha256": "8289dd30db2a30ed0b232293eb83f03b0c2929c8d5fa26f83e8137c42aca4395",
+  "source_sha256": "691c3a9f33e8b85b086c7dbbb9adc92541ba239547f0913d813b5460a0d6c980",
+  "functions": [
+    {
+      "symbol": "?_Ufill@?$vector@UScriptedMovieCameraStruct@@V?$allocator@UScriptedMovieCameraStruct@@@std@@@std@@IAEXPAUScriptedMovieCameraStruct@@IABU3@@Z",
+      "va": "0x80adb0",
+      "length": 41,
+      "relocations": [
+        {
+          "offset": "0x16",
+          "symbol": "?_Construct@std@@YAXPAUScriptedMovieCameraStruct@@ABU2@@Z",
+          "kind": 20,
+          "addend": "0x0",
+          "linked": "0x4130ed",
+          "resolved": "0x80b090"
+        }
+      ],
+      "handler": null,
+      "states": [],
+      "predecessors": []
+    }
+  ],
+  "semantic_graph_pass": true,
+  "full_literal_payload_parity": true,
+  "exceptions": []
+}
