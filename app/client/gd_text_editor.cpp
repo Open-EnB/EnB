@@ -563,7 +563,8 @@ bool TextEditorGadget::Unknown_6732A0()
 	return false;
 }
 
-// NOT EXACT: order (one fcomp scheduled after the column's copy; length declared after line gave the client's ebx / ebp)
+// 0x6732F0 reads the offset through this layer: the client schedules the column's copy after the fcomp
+static inline float Offset_From_First_Line(const TextEditorGadget *editor, float px) { return(px - editor->FirstLineWidth); }	// NAME 2 builder [editor 2 builder, px 2 builder]: what it returns
 // @0x6732F0
 void TextEditorGadget::Unknown_6732F0(float x, float y)
 {
@@ -597,7 +598,7 @@ void TextEditorGadget::Unknown_6732F0(float x, float y)
 		measure->Change_Text(buffer, 0);
 		measure->Unknown_6D5B10(width, height);
 		column = i;
-		if (px - FirstLineWidth <= width) {
+		if (width >= Offset_From_First_Line(this, px)) {
 			break;
 		}
 	}
@@ -615,17 +616,14 @@ void TextEditorGadget::Unknown_6732F0(float x, float y)
 }
 
 #pragma auto_inline(off)	// 0x6735A0 out of line: the client calls it from 0x672120
-// NOT EXACT: registers (the client hoists the load of Client between the test and the branch; x and y in edx and ecx)
+// NOT EXACT: registers (one Client load after the call as the client, 4 rows: ours holds it in esi before test al, the client in eax between test al and je)
 // @0x6735A0
 bool TextEditorGadget::Unknown_6735A0(float x, float y)
 {
 	if (Client) {
-		UIViewClass *view;
-		if (Client->Is_In_Space()) {
-			view = Client->StarbaseView;
-		} else {
-			view = Client->MainView;
-		}
+		bool in_space = Client->Is_In_Space();	// NAME 2 builder: what it holds
+		SpaceClientClass *client = Client;	// NAME 2 builder: what it holds
+		UIViewClass *view = in_space ? client->StarbaseView : client->MainView;	// NAME 2 builder: what it holds
 		if (view && view->Get_Unknown34() && view->Get_Unknown34()->Unknown_5898F0(x, y)) {
 			return true;
 		}
