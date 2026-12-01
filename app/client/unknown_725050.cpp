@@ -3,7 +3,7 @@
 #include "..\shared\auth_product.h"
 // 0x725050
 UnknownB02C90Class::UnknownB02C90Class(ClientObjectClass *owner) :
-	Unknown04(owner), Unknown08(owner), Unknown1C(true)
+	Owner(owner), Root(owner), Unknown1C(true)
 {
 }
 
@@ -23,22 +23,22 @@ bool UnknownB02C90Class::Unknown_0C(UnknownB02C90Class *child, int slot, int chi
 		if (e && ce) {
 			e->Child = child;
 			ce->Unknown3C = this;
-			child->Unknown08 = Unknown08;
-			RenderObjClass *model = Unknown04->RenderObject;	// NAME 2 builder
-			RenderObjClass *child_model = child->Unknown04->RenderObject;	// NAME 2 builder
+			child->Root = Root;
+			RenderObjClass *model = Owner->RenderObject;	// NAME 2 builder
+			RenderObjClass *child_model = child->Owner->RenderObject;	// NAME 2 builder
 			if (model && child_model) {
 				BufferStruct::ElementStruct *b = Buffer.Get(slot);
 				model->Add_Sub_Object_To_Bone(child_model, (b == NULL) ? -1 : b->Bone);
 			}
 			Matrix3D::Multiply(e->Transform, Unknown1C, &child->Unknown1C);
 			child->Unknown_14(this, slot, child_slot);
-			if (child->Unknown04->Type != 29) {
+			if (child->Owner->Type != 29) {
 				float radius = child->Unknown_725C60(Vector3(0, 0, 0), child->Buffer.Radius);
-				child->Unknown04->Set_Radius(radius);
+				child->Owner->Set_Radius(radius);
 			}
-			if (Unknown04->Type != 29) {
+			if (Owner->Type != 29) {
 				float radius = Unknown_725C60(Vector3(0, 0, 0), Buffer.Radius);
-				Unknown04->Set_Radius(radius);
+				Owner->Set_Radius(radius);
 			}
 			return(true);
 		}
@@ -63,23 +63,23 @@ bool UnknownB02C90Class::Unknown_10(UnknownB02C90Class *child, int slot, int chi
 		BufferStruct::ElementStruct *e = Buffer.Get(slot);
 		BufferStruct::ElementStruct *ce = child->Buffer.Get(child_slot);
 		if (e && ce && e->Child == child && ce->Unknown3C == this) {
-			RenderObjClass *model = Unknown04->RenderObject;	// NAME 2 builder
-			RenderObjClass *child_model = child->Unknown04->RenderObject;	// NAME 2 builder
+			RenderObjClass *model = Owner->RenderObject;	// NAME 2 builder
+			RenderObjClass *child_model = child->Owner->RenderObject;	// NAME 2 builder
 			if (model && child_model) {
 				model->Remove_Sub_Object(child_model);
 			}
 			e->Child = NULL;
 			ce->Unknown3C = NULL;
-			child->Unknown08 = child->Unknown04;
+			child->Root = child->Owner;
 			child->Unknown1C.Make_Identity();
 			child->Unknown_18(this, slot, child_slot);
-			if (child->Unknown04->Type != 29) {
+			if (child->Owner->Type != 29) {
 				float radius = child->Unknown_725C60(Vector3(0, 0, 0), child->Buffer.Radius);
-				child->Unknown04->Set_Radius(radius);
+				child->Owner->Set_Radius(radius);
 			}
-			if (Unknown04->Type != 29) {
+			if (Owner->Type != 29) {
 				float radius = Unknown_725C60(Vector3(0, 0, 0), Buffer.Radius);
-				Unknown04->Set_Radius(radius);
+				Owner->Set_Radius(radius);
 			}
 			return(true);
 		}
@@ -101,16 +101,16 @@ int UnknownB02C90Class::Get_Bone(int slot)
 Matrix3D UnknownB02C90Class::Get_World_Transform()
 {
 	Matrix3D result(true);
-	Matrix3D::Multiply(Unknown08->Unknown_28(true), Unknown1C, &result);
+	Matrix3D::Multiply(Root->Unknown_28(true), Unknown1C, &result);
 	return(result);
 }
 
 // 0x725BF0
 void UnknownB02C90Class::Unknown_725BF0()
 {
-	if (Unknown04->Type != 29) {
+	if (Owner->Type != 29) {
 		float radius = Unknown_725C60(Vector3(0, 0, 0), Buffer.Radius);
-		Unknown04->Set_Radius(radius);
+		Owner->Set_Radius(radius);
 	}
 }
 
@@ -119,7 +119,7 @@ float UnknownB02C90Class::Unknown_725C60(const Vector3 &center, float radius)
 {
 	for (int i = 0; i < Buffer.Count; i++) {
 		BufferStruct::ElementStruct *e = Buffer.Get(i);
-		if (e->Child && e->Child->Unknown04->Type == 29) {
+		if (e->Child && e->Child->Owner->Type == 29) {
 			Vector3 pos; e->Child->Unknown1C.Get_Translation(&pos);
 			Vector3 dir = pos + center;
 			dir.Normalize();
@@ -186,7 +186,7 @@ void UnknownB02C90Class::Unknown_08()
 		if (child) {
 			child->Unknown_08();
 			Unknown_10(child, i, 0);
-			Unknown04->Client->Remove_Object(child->Unknown04->Get_Game_ID());
+			Owner->Client->Remove_Object(child->Owner->Get_Game_ID());
 			delete child;
 		} else if (e->Unknown3C) {
 			e->Unknown3C->Unknown_10(this, -1, -1);
@@ -210,7 +210,7 @@ void UnknownB02C90Class::Unknown_04(int base_asset)
 	char *lasts = NULL;
 	Matrix3D transform(true);
 	if (base_asset != -1) {
-		Buffer.Radius = Unknown04->Get_Radius();
+		Buffer.Radius = Owner->Get_Radius();
 		char section[256];
 		char entry[256];
 		char value[256];

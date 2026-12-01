@@ -246,7 +246,7 @@ void SkillsInterfaceClass::On_Drop(SlotDataGadget *gadget)
 		}
 		SlotDrag->Cancel();
 		if (from_slot != -1) {
-			GadgetClass *target = GadgetClass::Unknown_65F5F0(Client->As_Space_Client()->Unknown1278, true, false);	// NAME 2 builder
+			GadgetClass *target = GadgetClass::Unknown_65F5F0(Client->As_Space_Client()->GadgetList, true, false);	// NAME 2 builder
 			if (target) {
 				UIScutProxyGadgetClass *button = (UIScutProxyGadgetClass *)target->As_UIScutProxyGadget();
 				if (button && ShortcutUI) {

@@ -980,7 +980,7 @@ public:
 	int Unknown126C;									// +0x126C (-1)
 	InputDispatcherClass *Unknown1270;					// +0x1270 Init: the input dispatcher (inpdsp.cpp)
 	LoginUnknown18Class *Mouse;					// +0x1274 Init: the software mouse (0x514FE0)
-	GadgetListManagerClass *Unknown1278;				// +0x1278 (0x742530: the current view's +0x2C; GadgetClass::Process_Input gets it)  // NAME 1 neutral: the current view's gadget list (shared header: a name is a proposal)
+	GadgetListManagerClass *GadgetList;					// +0x1278 (0x742530: the current view's +0x2C; GadgetClass::Process_Input gets it)  // NAME 2 builder: the current view's gadget list manager (gadget_list_manager.cpp's class); was Unknown1278
 	RefCountPtr<ChatPanelInterface> ChatPanel;			// +0x127C Init (the reference count at +0x3C)  // NAME 2 d24: its file's
 	LineDisplayInterface *LineDisplay;					// +0x1280 Init  // NAME 2 d24: its file's
 	PDAInterface *PDAWindow;					// +0x1284 Init  // NAME 2: what it is (the class took the name PDAInterface: thunk order)

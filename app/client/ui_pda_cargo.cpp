@@ -196,7 +196,7 @@ void UIPdaCargoClass::Activate()
 		Buttons5[4]->Enable(true);
 		Update_Credits(true);
 		Filter->Activate();
-		Client->As_Space_Client()->Unknown1278->Has_Gadgets(this);
+		Client->As_Space_Client()->GadgetList->Has_Gadgets(this);
 	}
 }
 

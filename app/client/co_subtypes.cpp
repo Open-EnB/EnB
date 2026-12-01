@@ -37,7 +37,7 @@ void Unknown70E5A0Class::Set_Target(int id)
 // 0x70E780
 void Unknown70E5A0Class::Unknown_14(UnknownB02C90Class *parent, int slot, int child_slot)
 {
-	ClientObjectClass *owner = parent->Unknown04;	// NAME 2 builder
+	ClientObjectClass *owner = parent->Owner;	// NAME 2 builder
 	ParentID = owner->GameID;
 	Bone = owner->Get_Bone(slot);
 	owner->RenderObject->Capture_Bone(Bone);

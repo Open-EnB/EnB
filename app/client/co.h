@@ -125,8 +125,8 @@ public:
 	void Unknown_725BF0();								// 0x725BF0 the owner's radius (slot +0x34) from 0x725C60 unless it is of type 29, as 0x7257F0 does inline (no callers)
 	virtual void Unknown_18(UnknownB02C90Class *parent, int slot, int child_slot) {}	// +0x18 0x6F2C70 (empty; 0x7257F0 calls the child's)  // NAME 1 [parent, slot, child_slot]: what 0x7257F0 passes
 
-	ClientObjectClass *Unknown04;						// +0x04 the constructor's argument (co.cpp's 0x6F2820 passes the object; 0x7251C0 / 0x725610 read its RenderObject, Type, Set_Radius)  // NAME 1 neutral: the owning object (shared header: a name is a proposal)
-	ClientObjectClass *Unknown08;						// +0x08 the constructor's argument (0x725610 gives a child its parent's, 0x7257F0 the child's own +0x04; 0x725AD0 calls its slot +0x28)  // NAME 1 neutral: the root of the attached tree (shared header: a name is a proposal)
+	ClientObjectClass *Owner;							// +0x04 the constructor's argument (co.cpp's 0x6F2820 passes the object; 0x7251C0 / 0x725610 read its RenderObject, Type, Set_Radius)  // NAME 2 builder: the object the constructor is given (co.cpp's 0x6F2820 passes itself); was Unknown04
+	ClientObjectClass *Root;							// +0x08 the constructor's argument (0x725610 gives a child its parent's, 0x7257F0 the child's own +0x04; 0x725AD0 calls its slot +0x28)  // NAME 2 builder: the root of the attached tree (0x725610 gives a child its parent's, 0x7257F0 a detached child its own Owner, 0x725AD0 takes its transform); was Unknown08
 	// +0x0C .. +0x18: a buffer with its own inline destructor (clears the count, deletes the data): written as
 	// fields in the base's destructor, the client's vtable store moves first and 0x7250C0 calls 0x7250F0
 	struct BufferStruct {								// NAME 1: neutral (D10)

@@ -246,7 +246,7 @@ void UIPdaEquipClass::Activate()
 				font->Change_Text(ship->Get_Decal_Name().c_str(), 0);
 			}
 		}
-		Client->As_Space_Client()->Unknown1278->Has_Gadgets(this);
+		Client->As_Space_Client()->GadgetList->Has_Gadgets(this);
 	}
 }
 

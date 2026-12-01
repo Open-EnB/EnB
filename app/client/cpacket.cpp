@@ -1847,7 +1847,7 @@ bool GadgetPacketClass::Process_Packet(void *instance)
 {
 	WWPROFILE("GadgetPacketClass::Process_Packet()");
 	SpaceClientClass *sclient = (SpaceClientClass *)((ClientClass *)instance)->As_Space_Client();
-	GadgetClass *gadget = sclient->Unknown1278->Find_Gadget_By_Name(Name);	// NAME 2 builder
+	GadgetClass *gadget = sclient->GadgetList->Find_Gadget_By_Name(Name);	// NAME 2 builder
 	FAIL_IF(!gadget) return(true);
 	RenderObjGadgetClass *iface = gadget->As_RObjGadget();
 	if ((Function & 1) && iface) iface->Unknown_8C(true);

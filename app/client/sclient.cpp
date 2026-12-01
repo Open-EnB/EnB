@@ -304,7 +304,7 @@ SpaceClientClass::SpaceClientClass(ClientTaskClass *task) :
 	Unknown126C(-1),
 	Unknown1270(NULL),
 	Mouse(NULL),
-	Unknown1278(0),
+	GadgetList(0),
 	LineDisplay(NULL),
 	PDAWindow(NULL),
 	Unknown1288(0),
@@ -635,7 +635,7 @@ UIViewClass *SpaceClientClass::Unknown_742530(UIViewClass *view)
 	UIViewClass *inner = NULL;
 	if (view) {
 		inner = view->Unknown_1C();
-		if (inner) Unknown1278 = inner->Unknown2C; else Unknown1278 = 0;
+		if (inner) GadgetList = inner->Unknown2C; else GadgetList = 0;
 		Mouse->Set_Scene(view->Unknown_3C());
 		CurrentView->Unknown_18(true);
 		if (CurrentView == MainView || CurrentView == StarbaseView) {
@@ -837,10 +837,10 @@ int SpaceClientClass::Do_Frame(bool focused)
 		if (!LoadingView || !LoadingView->IsLoading) {
 			KernelEventClass event;
 			Unknown_42EDB0();
-			if (Unknown1278) {
+			if (GadgetList) {
 				int i = 0;
 				do {
-					event = GadgetClass::Process_Input(Unknown1278);
+					event = GadgetClass::Process_Input(GadgetList);
 					if (!Unknown1270->Process_Event(&event) && (!CurrentView || !CurrentView->Get_Unknown04()->Process_Event(&event))) {
 						if (ScriptedMovieView) {
 							ScriptedMovieView->Unknown_802960(event);
@@ -1064,8 +1064,8 @@ void SpaceClientClass::Unknown_743380(KernelEventClass *event)
 void SpaceClientClass::Unknown_743440() {
 	if (LoadingView && LoadingView->IsLoading) return;
 	KernelEventClass event; Unknown_42EDB0();
-	if (Unknown1278) { int i = 0;
-		do { event = GadgetClass::Process_Input(Unknown1278);
+	if (GadgetList) { int i = 0;	// NAME 1 neutral: the loop's counter
+		do { event = GadgetClass::Process_Input(GadgetList);
 			if (!Unknown1270->Process_Event(&event) && (!CurrentView || !CurrentView->Get_Unknown04()->Process_Event(&event))) {
 				if (ScriptedMovieView) ScriptedMovieView->Unknown_802960(event); else Unknown_7436A0(event); }
 		} while ((Unknown_BE5F34 & 0x1100) && i++ < 20);
