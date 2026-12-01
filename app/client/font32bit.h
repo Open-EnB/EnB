@@ -33,7 +33,7 @@ class Font32Bit : public FontClass, public RefCountClass  // NAME 5: thunk order
 
 		SurfaceClass * Peek_Surface(void);														// 0x6BC930 (out of line, no caller in the client)  // NAME 2 [Peek_Surface]: Westwood's Peek_ style
 		void Print_To_Surface(char const * str, SurfaceClass * dest);				// 0x6BC950 (FontSys 0x6D8DC0)  // NAME 3 agree qwen+sonnet: copies each character's cells to dest
-		protected: void Update_Screen_Resolution(void);												// 0x6BCDE0, inlined into Load_Font_Image  // NAME 3 agree qwen+sonnet; was Update_Resolution: ScreenWidth / ScreenHeight from WW3D
+		void Update_Resolution(void);												// 0x6BCDE0, inlined into Load_Font_Image  // NAME 5 thunk confirmed: ?Update_Resolution@Font32Bit@@QAEXXZ on the order (public); was Update_Screen_Resolution (ScreenWidth / ScreenHeight from WW3D)
 
 	friend class FontSys; protected:	// (FontSys stores XSpacing itself: Change_Text 0x6CDBC0's written-out print sites)
 		private: void Minimize_Font_Image(SurfaceClass * surface); protected:								// 0x6BBE20, no caller (font3d.cpp's name, NAME 4)  // NAME 5: thunk order confirmed, binary.md 5.11
@@ -46,8 +46,8 @@ class Font32Bit : public FontClass, public RefCountClass  // NAME 5: thunk order
 		float UWidthTable[256];														// +0x810
 		float VHeight;																// +0xC10
 		float Scale;																// +0xC14  // NAME 3 agree qwen+sonnet: Scale%d
-		float ScreenWidth;															// +0xC18  // NAME 3 agree qwen+sonnet: 640 until Update_Screen_Resolution
-		float ScreenHeight;															// +0xC1C  // NAME 3 agree qwen+sonnet: 480 until Update_Screen_Resolution
+		float ScreenWidth;															// +0xC18  // NAME 3 agree qwen+sonnet: 640 until Update_Resolution
+		float ScreenHeight;															// +0xC1C  // NAME 3 agree qwen+sonnet: 480 until Update_Resolution
 		unsigned char CharWidthTable[256];											// +0xC20
 		unsigned char CharHeight;													// +0xD20
 		int YSpacing;																// +0xD24  // NAME 3 agree qwen+sonnet: Set_YSpacing's
