@@ -3603,7 +3603,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown78` | `app/client/gd_resize.h:39` | neutral (D10) |
 | 1 | `Unknown88` | `app/client/gd_resize.h:41` | neutral (D10) |
 | 1 | `Unknown34` | `app/client/gd_robj.cpp:20` | untagged neutral name |
-| 1 | `Unknown5C_03` | `app/client/gd_robj.cpp:26` | untagged neutral name |
+| 1 | `Unknown5C_03` | `app/client/gd_robj.cpp:25` | untagged neutral name |
 | 1 | `Unknown_66C360` | `app/client/gd_robj.cpp:61` | untagged neutral name |
 | 1 | `Unknown_78` | `app/client/gd_robj.cpp:64` | untagged neutral name |
 | 1 | `Unknown_8C` | `app/client/gd_robj.cpp:67` | untagged neutral name |

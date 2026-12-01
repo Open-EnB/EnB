@@ -7,7 +7,7 @@ comment. The function is the next signature after a comment at column 0, otherwi
 above the line (best effort: check the line). Regenerate with `python tools/re/notexact.py`;
 edit the comments in the code, not this file.
 
-229 entries in 129 files.
+227 entries in 128 files.
 
 | File:line | Function | Form | Comment |
 |---|---|---|---|
@@ -71,8 +71,6 @@ edit the comments in the code, not this file.
 | `app/client/galaxy_map_render.cpp:1699` | `GalaxyMapRenderGateClass::Unknown_7AD090` | marker | NOT EXACT: inline-budget (the client inlines name's ~RefCountPtr and so keeps the pointer in esi; ours calls it); the matrix (identity, Set_Translation, Rotate_Z(s, c)), the branch order and '!line' are the client's |
 | `app/client/galaxy_map_render.cpp:2019` | `GalaxyMapRenderGateClass::Get_Near_Sector` | mention | NOT EXACT is listed in docs/data/attempts.csv (inline budgets in the long members, 0x7A8B70 above all, and three order-only residues). GalaxyMapRenderGateClass's constructor 0x7AC870 stays out of line in its one caller, Create_Item<GalaxyMapRenderGateClass> 0x7B0E10 (`new T(data)`, non-null branch), without a pragma (BD5: identical object without it); Create_Item returns false after the creating b... |
 | `app/client/gauge3d.cpp:163` | `Gauge3DClass::Gauge3DClass` | marker | NOT EXACT: 0.83, order-only: the client pushes both of G_ASSERT's strings before storing Size.Y; ours stores between them |
-| `app/client/gd_robj.cpp:16` | `RenderObjGadgetClass::RenderObjGadgetClass` | marker | NOT EXACT: scheduling (similarity 0.93): the client stores the table after the flags byte; 0x66BEC0, the same source, is exact |
-| `app/client/gd_robj.cpp:280` | `RenderObjGadgetClass::Unknown_A0` | mention | NOT EXACT: the constructor 0x66BDF0 (the table store is scheduled after the flags byte in the client, before it here; the twin 0x66BEC0 is exact with the same source). |
 | `app/client/gutter_data.cpp:401` | `GutterDataClass::Update_Labels` | marker | NOT EXACT: register (ours spills rdata and holds old_horizontal in ebp; the client the reverse: 11 rows); attempts.py show 0x7B63C0 @0x7B63C0 |
 | `app/client/html/htmlview.cpp:469` | `HTMLViewer::Parse` | marker | NOT EXACT: 0x7710D0, register allocation (<li> / <body> add clamps, the <img> link count, the end loops, the <table> inset: each client form alone rotates block / fontheight / tagend from ebp / ebx / edi); budget and frame as the client's |
 | `app/client/html/htmlview.cpp:1331` | `HTMLViewer::Draw_Item` | marker | NOT EXACT: 0x7767A0, the text loop's setup loads are scheduled differently (the client holds item in esi before strlen) |
