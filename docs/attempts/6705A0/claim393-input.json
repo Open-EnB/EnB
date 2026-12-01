@@ -1,0 +1,24 @@
+{
+  "format": "claim-source-replay-v1",
+  "target": "0x6705A0",
+  "source_provenance": {
+    "run": "terra6705-h1",
+    "base_revision": "4f9099d0ab916d0159c74ba83213ebeaf947b402",
+    "inputs": [
+      {
+        "unit": "app/client/gd_slider.cpp",
+        "base_sha256": "6d91f47eb316359317521b5c0d54bd78f0946e4c31fdd9310a12106c68db3397",
+        "input_sha256": "a3ffc0382baf45e697eb517942b2b63c79c371a2ecebb24eb95137e7217fdb69",
+        "edits": [
+          {
+            "start": 5642,
+            "end": 5686,
+            "text": "float GadgetSlider::Unknown_6705A0()\n"
+          }
+        ]
+      }
+    ],
+    "replay_verified": true
+  },
+  "classification": "one compiled hypothesis: ordinary out-of-line definition"
+}

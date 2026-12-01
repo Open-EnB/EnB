@@ -1,0 +1,28 @@
+Claim 393, target 0x6705A0: GadgetSlider::Unknown_6705A0
+First-pass worker: gpt-6.1-terra high. Base: 4f9099d0ab916d0159c74ba83213ebeaf947b402.
+Scope: target only, source snapshot .work/claim-393/tree. No production edits, commits, GitHub writes or other target rebuilds. Compiler gate was released to root after final control.
+
+Outcome: remove explicit inline from the definition, retaining its position before both callers. VC6 /Ob2 emits the standalone helper and still inlines both existing callers. Final candidate: .work/claim-393/terra6705/app/client/gd_slider.cpp. Baseline: 47 exact pairs, target absent. Both runs: 48 exact pairs; gained (app/client/gd_slider.cpp, 0x6705A0), lost none. Existing exact Unknown_24 at 0x66F8E0 and Unknown_670300 are among the 47 preserved. Original assertion/log expressions and physical lines were protected by the runner's guard.
+
+Semantics and evidence: the helper subtracts the integer minimum thumb length at 0xB8D438 (16) from the float member at +0xCC. It returns the difference only when strictly greater than zero; otherwise it returns positive zero, including unordered/NaN and signed-zero cases. Retail's actual operations, branch and return match the whole compiled body, not merely masked bytes. The candidate preserves the original source expression; no invented helper, caller, dummy emission, pragma or padding was added.
+
+Hypotheses were recorded before compilation in .work/claim-393/terra6705-hypotheses.txt:
+H1: Remove explicit inline, retain the early definition, expect /Ob2 automatic inlining of callers and a standalone definition with unchanged clamp. One substantive source form.
+H2: Add the required NAME 2 builder tag to the existing local frame declaration; expect unchanged code. This is a formatting/name-tag control, not another substantive form.
+No earlier attempts were logged for 0x6705A0 by tools/re/attempts.py show. No failed source forms or untested generated proposals.
+
+Recorded run inputs and replayable patches:
+Baseline source SHA-256 6d91f47eb316359317521b5c0d54bd78f0946e4c31fdd9310a12106c68db3397.
+H1: .work/claim-393/runs/terra6705-h1/input.json; source SHA-256 a3ffc0382baf45e697eb517942b2b63c79c371a2ecebb24eb95137e7217fdb69; replay verified. Object SHA-256 4b1ab5366e75b797048a13896377b7edbae76b0038029d3c4f7df0a8b9d33733.
+H2: .work/claim-393/runs/terra6705-h2/input.json; source SHA-256 550193712000ccaed9bcdff17400f2397398ad28a6e31545f672788d3e805415; replay verified. Object SHA-256 6d0890ae6809e16f9820ddb00a59e7687fff1fefca2768a0ff7dc11140b897a2.
+Runner records include source copies, lossless edit offsets, compilation logs, matches and pair deltas. Canonical libdefs flags, defines and tree include ordering used by runner; original snapshot restored after each run.
+
+Output groups: one raw body/relocation graph group and one masked code group for H1 and H2, despite differing complete object hashes. The graph comparison .work/claim-393/terra6705-h1-h2.json checked all 48 H1 exact functions against H2 and found zero changes, including fixed body bytes, relocation targets/addends and EH graphs. The tag control is not a second compiled code form. Baseline has no standalone target body, so it is not part of the target code group.
+
+Final-target audit receipt .work/claim-393/terra6705-audit.json, bound to H2 source/object hashes: 34-byte complete body compared with relocations individually resolved; integer reference resolves to 0xB8D438 with zero addend, both zero literal references resolve to 0xAE7244 and compiled/retail payloads agree. No exception handler or cleanup states. No semantic graph or payload exceptions. The mapping for the global was explicitly supplied in .work/claim-393/terra6705-known.json; its address is supported by the existing extern declaration and observed retail reference. All instructions, control flow and relocations were audited, not just matcher masking.
+
+Prior-pair preservation .work/claim-393/terra6705-preservation.json compares baseline object SHA-256 0a2e4c7df6e113a33e928063f74a5ce334e2ae3f547cf3f088cd910c0c3d2a97 against H2: 47 exact functions checked, zero changed graphs. The comparison includes fixed body bytes, relocation identities and addends, literal payloads and EH handlers, FuncInfo, predecessor states and cleanup graphs; local EH placement is normalized. Full-library consumer verification and fresh final integration proof remain the coordinator's work.
+
+Naming: local frame is tagged NAME 2 builder in H2. Shared-header proposals to coordinator: Unknown_6705A0 -> Get_Thumb_Frame, UnknownCC -> ThumbLength; global Unknown_B8D438 -> MinimumThumbLength. These are descriptive, not client-proven names. tryname for Get_Thumb_Frame and Get_Animation_Frame reported the target not testable because no decorated name of ours was available to vary; no thunk hit is claimed. No declarations outside the overlay were renamed.
+
+No remaining target-specific leads are necessary: the source form passed the target and existing-pair graph checks. The coordinator should re-audit any final edited source/object and perform all-consumer and integrated checks before retention. No VM lease was used and no compiler process remains under this worker.
