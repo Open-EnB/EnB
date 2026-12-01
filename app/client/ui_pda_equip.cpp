@@ -146,7 +146,7 @@ void UIPdaEquipClass::Unknown_54()
 	Unknown64.Unknown_6870E0(Exit, 0x11, View, 1, 1);
 
 	Unknown_62F4D0(InterfaceMesh, 0xFFF);
-	Unknown58.Unknown_686DA0(*(RenderObjClass **)&InterfaceMesh, NULL);
+	Unknown58.Unknown_686DA0(InterfaceMesh, NULL);
 
 	TheFontManager->Add(InterfaceMesh);
 	StatsDisplay = new ShipStatsDisplayClass(Client->As_Space_Client(), InterfaceMesh);
@@ -246,7 +246,7 @@ void UIPdaEquipClass::Activate()
 				font->Change_Text(ship->Get_Decal_Name().c_str(), 0);
 			}
 		}
-		((GadgetListManagerClass *)Client->As_Space_Client()->Unknown1278)->Has_Gadgets(this);
+		Client->As_Space_Client()->Unknown1278->Has_Gadgets(this);
 	}
 }
 

@@ -8152,7 +8152,7 @@ SYMBOLS = [
     (0x0040EF8E, 'j__Add_Keys_ChatPanelInterface__UAEXPAVControlKeysManager___Z', 'thunk'),
     (0x0040EF93, 'j__Show_Avatar_Name_ChatPanelInterface__QAEX_N_Z', 'thunk'),
     (0x0040EF98, 'j__Compute_Rates_BandwidthAccountingClass__SAXI_Z', 'thunk'),
-    (0x0040EFA2, 'j__Unknown_686DA0_InterfaceUnknown58Class__QAEXAAPAVRenderObjClass__PAVSceneClass___Z', 'thunk'),
+    (0x0040EFA2, 'j__Unknown_686DA0_InterfaceUnknown58Class__QAEXABV__RefCountPtr_VRenderObjClass____PAVSceneClass___Z', 'thunk'),
     (0x0040EFAC, 'j___1__KVPointerAccessorClass_VAccelClass____UAE_XZ', 'thunk'),
     (0x0040EFB1, 'j__Record_Out_BandwidthAccountingClass__SAXIGHI_Z', 'thunk'),
     (0x0040EFB6, 'j___1___com_ptr_t_V___com_IIID_UIXMLDOMNodeList_MSXML___1__GUID_2933bf82_7b36_11d2_b20e_00c04f983e60__3U__s_GUID__A____QAE_XZ', 'thunk'),

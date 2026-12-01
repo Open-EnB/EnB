@@ -237,7 +237,7 @@ void StarmapInterface::Unknown_54()
 	G_ASSERT(SectorName);
 	G_ASSERT(StarbaseTitle);
 	G_ASSERT(StarbaseName);
-	Unknown58.Unknown_686DA0(*(RenderObjClass **)&InterfaceMesh, NULL);
+	Unknown58.Unknown_686DA0(InterfaceMesh, NULL);
 	ResizeUp = Create_Get(InterfaceMesh->Get_Sub_Object_By_Name("RESIZE_UP"));
 	ResizeDown = Create_Get(InterfaceMesh->Get_Sub_Object_By_Name("RESIZE_DOWN"));
 	for (int i = 0; i < 7; i++) {

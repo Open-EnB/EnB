@@ -847,7 +847,7 @@ bool UIScutBarClass::On_Key(int key)
 GadgetClass *Unknown_6123F0(UIViewClass *view)
 {
 	SpaceClientClass *client = ((Unknown65B810ViewClass *)view->Unknown_20())->Client;
-	GadgetClass *gadget = GadgetClass::Unknown_65F5F0((GadgetListManagerClass *)client->Unknown1278, true, true);
+	GadgetClass *gadget = GadgetClass::Unknown_65F5F0(client->Unknown1278, true, true);	// NAME 2 builder
 	if (gadget) {
 		return((GadgetClass *)gadget->As_RObjGadget());
 	}

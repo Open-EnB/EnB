@@ -1923,12 +1923,12 @@ void AvatarCreationInterface::Unknown_55BFB0()
 	char text[64];
 	_snprintf(text, 0x40, "%d lbs", lbs);
 	FontSys *weight = TheFontManager->Get_Style("weight_var_fe_avatar00", model.Peek());
-	if (strcmp(text, *(const char **)((char *)weight + 0xFC)) != 0) {
+	if (strcmp(text, weight->Info.Text) != 0) {
 		weight->Change_Text(text, 0);
 	}
 	_snprintf(text, 0x40, "%d ft, %d inch", inches / 12, inches % 12);
 	FontSys *height = TheFontManager->Get_Style("height_var_fe_avatar00", model.Peek());
-	if (strcmp(text, *(const char **)((char *)height + 0xFC)) != 0) {
+	if (strcmp(text, height->Info.Text) != 0) {
 		height->Change_Text(text, 0);
 	}
 }

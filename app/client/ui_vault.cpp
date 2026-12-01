@@ -177,7 +177,7 @@ void UIVaultClass::Activate()
 	if (!Active) {
 		UIInvClass::Activate();
 		Filter->Activate();
-		((GadgetListManagerClass *)Client->As_Space_Client()->Unknown1278)->Has_Gadgets(this);
+		Client->As_Space_Client()->Unknown1278->Has_Gadgets(this);
 	}
 }
 

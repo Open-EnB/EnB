@@ -829,7 +829,7 @@ bool UIInvClass::Handle_Drop(SlotDataGadget *slot_gadget)
 			}
 		}
 	} else {
-		GadgetClass *target = GadgetClass::Unknown_65F5F0((GadgetListManagerClass *)Client->As_Space_Client()->Unknown1278, true, false);
+		GadgetClass *target = GadgetClass::Unknown_65F5F0(Client->As_Space_Client()->Unknown1278, true, false);	// NAME 2 builder
 		UIScutProxyGadgetClass *button;
 		if (target && (button = (UIScutProxyGadgetClass *)target->As_UIScutProxyGadget()) != NULL) {
 			if (ShortcutUI) {
