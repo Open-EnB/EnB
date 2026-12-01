@@ -44,7 +44,7 @@ DynObj	DynamicObjectClass	47	10	1	0.00012	t2fix	A	0	10	8	3.1e-18	keep
 DynamicWindowElementClass	DynamicWindowElement	3	3	1	0.00033	t1c	A	0	3	4	2.1e-08	keep
 DynamicWindowHorizontalClass	HorizontalDynamicWindow	28	6	1	0.00024	n2c6	A	0	6	254	4.2e-09	keep
 DynamicWindowVerticalClass	VerticalDynamicWindow	30	7	1	0.00012	n2c5	A	0	7	329	1e-11	keep
-EffectObjectClass	EffectClass	24	7	1	0.00018	r3	A	0	7	26	3.9e-13	keep
+EffectObjectClass	EffectClass	24	7	1	0.00018	r3	A	0	7	26	2.6e-13	keep
 EquipUsePacketClass	UseInventoryPacketClass	9	8	1	0.00018	t2s	A	0	8	15	5e-22	keep
 ExprLexerImplClass	ExprLexerImpl	11	8	1	0.0002	r1	A	0	7	291000	1.5e-12	keep
 ExprLexerMatchClass	ExprLexerMatch	3	3	1	0.00033	t1c	A	0	2	4	2e-05	keep
@@ -69,7 +69,7 @@ GalaxyMapClientClass	GalaxyMapClient	14	9	1	0.0002	t1c	A	0	9	4	1.7e-22	keep
 GalaxyMapFocalPointClass	GalaxyMapFocalPoint	9	4	1	6.6e-05	t1c	A	0	4	4	3.3e-10	keep
 GalaxyMapLineRObjClass	GalaxyMapLineRObj	8	8	1	0.00024	t1c	A	0	8	4	3e-23	keep
 GalaxyMapPipClass	GalaxyMapPIPClass	18	5	1	0.00013	r3	A	0	5	20	3.4e-10	keep
-GalaxyMapRObjClass	GalaxyMapSystemRObj	15	10	1	0.00027	cs2fix	A	0	10	1860000	4.7e-19	keep
+GalaxyMapRObjClass	GalaxyMapSystemRObj	15	10	1	0.00027	cs2fix	A	0	10	1860000	3.1e-19	keep
 GlobalLockPacketClass	GlobalLockBasePacketClass	7	6	1	0.00024	local1	A	0	6	94	2.7e-15	keep
 GpsRequestPacketClass	GPSRequestPacketClass	9	7	1	0.00027	t2fix	A	0	7	13	5.6e-18	keep
 GpsResponsePacketClass	GPSResponsePacketClass	9	7	1	6.6e-05	t2fix	A	0	7	15	6.9e-19	keep
@@ -119,7 +119,7 @@ ManufactureTechLevelFilterPacketClass	ManufactureSetTechLevelFilterPacketClass	9
 MapPipClass	MapPIPClass	13	5	1	0.0002	r3	A	0	5	20	6.7e-11	keep
 MenuTaskClass	MainMenuTaskClass	10	8	1	0.00027	t2s	A	0	7	15	8.6e-18	keep
 MessageFilterClass	Subscription	6	3	1	6.6e-05	r1	A	0	3	291000	0.0014	weak
-MissionDismissalPacketClass	MissionDismissPacketClass	9	8	1	0.00024	t2fix	A	0	8	15	4.5e-22	keep
+MissionDismissalPacketClass	MissionDismissPacketClass	9	8	1	0.00024	t2fix	A	0	8	15	3e-22	keep
 MouseClass	MouseHandlerClass	3	3	1	0.00013	cs2fix	A	0	3	60	2.9e-08	keep
 MouseCursorStruct	MouseCursorEntry	3	3	1	0.00013	r3	A	0	3	20	4.4e-09	keep
 MouseTargetClass	MouseTargeting	4	2	1	0.00027	r3	C	0	2	20	8e-05	keep
@@ -130,7 +130,7 @@ NameClass	AuxDataName	11	5	0	0.00018	n2c2	B	0	5	172	9.4e-11	keep
 NavListBuilderClass	NavigationListBuilder	12	6	1	0.00024	t2fix	A	0	6	15	9.6e-14	keep
 OptionClass	OptionManagerClass	20	3	1	0.00027	t2fix	A	0	3	15	1e-05	keep
 OrbitalObject	OrbitalObjectClass	3	2	1	0.0002	cs2fix3	C	0	2	60	0.00018	weak
-PDAInterfaceClass	PDAInterface	23	10	1	0.00024	t1c	A	0	10	4	2.8e-23	keep
+PDAInterfaceClass	PDAInterface	23	10	1	0.00024	t1c	A	0	9	4	1.1e-20	keep
 Packet_003BClass	ServerReadyPacketClass	10	9	1	6.6e-05	t2s	A	0	8	15	2.1e-21	keep
 Packet_003DClass	ServerStopPacketClass	9	8	1	0.00027	t2fix	A	0	8	15	2.1e-22	keep
 Packet_0045Class	RequestVersionPacketClass	10	9	1	0.00024	t2s	A	0	9	12	1.3e-24	keep
@@ -267,7 +267,7 @@ UITalkTreeSpaceClass	SpaceTalkTreeInterface	11	9	1	0.00024	t2fix	A	0	8	15	1.2e-2
 UIVerbClass	VerbInterface	20	11	1	6.1e-05	t2fix	A	0	11	15	2.3e-27	keep
 UiTriggerPacketClass	UITriggerPacketClass	9	7	1	0.00027	t2fix	A	0	7	15	6.4e-18	keep
 Unknown458710Class	RenderStateBoneClass	11	5	1	0.00037	r3	A	0	5	35	1.7e-10	keep
-Unknown458C10Class	RenderStateEffectPassClass	12	3	1	0.00024	t1d	A	0	3	419	0.00038	weak
+Unknown458C10Class	RenderStateEffectPassClass	12	3	1	0.00024	t1d	A	0	3	419	0.00029	weak
 Unknown4596A0Class	RenderStateHAnimClass	15	5	1	0.0002	t2fix	A	0	5	15	8e-11	keep
 Unknown45E850Class	RenderStateRenderObjClass	16	9	1	0.0002	t2fix	A	0	9	15	2.6e-22	keep
 Unknown45F390Class	RenderStateSoundClass	15	8	1	0.00018	t2fix	A	0	8	15	3.8e-19	keep
