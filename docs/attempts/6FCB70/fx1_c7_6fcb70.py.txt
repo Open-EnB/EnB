@@ -1,0 +1,34 @@
+import importlib.util, os
+_s = importlib.util.spec_from_file_location('c4', os.path.join(os.path.dirname(os.path.abspath(__file__)), 'c4_6fcb70.py'))
+c4 = importlib.util.module_from_spec(_s); _s.loader.exec_module(c4)
+HYPOTHESIS = ('FX1 c7 (0x6FCB70), on c1: sites 4-6 load Client first (eax) and then the hsv address (ecx), and the '
+              'last call loads RenderObject into ecx and pushes it before mov ecx, esi: values bound before the '
+              "argument list, as an inline accessor's result is (c5's layer form gave exactly the client's site "
+              'rows). Six Get_Client() reads are also six top-level inline calls: the spend the four dead size() '
+              'reads of c2 stood for.')
+FILE = c4.FILE
+SYMBOL = ''
+ADDRESS = 0x6FCB70
+HDR = ('app/client/co.h', '\tunsigned Get_Game_ID() { return(GameID); }',
+       '\tunsigned Get_Game_ID() { return(GameID); } ClientClass *Get_Client() { return(Client); } RenderObjClass *Peek_Render_Obj() { return(RenderObject); }')
+
+
+def sites(arg):
+    out = []
+    for i, a in c4.SITES:
+        old = '\t\t\t{ float hsv[3] = { 0.0f, 0.0f, 0.0f }; Unknown158[%d] = Create_Get(Unknown_6F5140(%s, Client, 1.0f, hsv)); }\n' % (i, a)
+        out.append((old, old.replace(', Client,', ', %s,' % arg)))
+    return out
+
+
+END = ('\t\t\tif (Unknown170) Unknown_6F3810(RenderObject);\n', '\t\t\tif (Unknown170) Unknown_6F3810(Peek_Render_Obj());\n')
+OLDORG = c4.OLD
+FORMS = {
+    'gc': [HDR, c4.ORG] + sites('Get_Client()'),
+    'gc_end': [HDR, c4.ORG, END] + sites('Get_Client()'),
+    'end': [HDR, c4.ORG, END],
+    'gc_noorg': [HDR] + sites('Get_Client()'),
+}
+for n in (1, 2, 3, 4):
+    FORMS['gc_end_d%d' % n] = [HDR, (OLDORG, '\tif (Is_Ship()) {\n\n\n\t\t' + 'Colorization.size(); ' * n + 'if (!Is_Organic()) {\n'), END] + sites('Get_Client()')
+    FORMS['end_d%d' % n] = [HDR, (OLDORG, '\tif (Is_Ship()) {\n\n\n\t\t' + 'Colorization.size(); ' * n + 'if (!Is_Organic()) {\n'), END]

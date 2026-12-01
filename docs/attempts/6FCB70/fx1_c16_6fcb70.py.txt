@@ -1,0 +1,18 @@
+import importlib.util, os, itertools
+_s = importlib.util.spec_from_file_location('c10', os.path.join(os.path.dirname(os.path.abspath(__file__)), 'c10_6fcb70.py'))
+c10 = importlib.util.module_from_spec(_s); _s.loader.exec_module(c10)
+c7 = c10.c7
+c4 = c10.c4
+HYPOTHESIS = ('FX1 c16 (0x6FCB70): r11scan over c8 shows the root in ecx at the Find_Valid call (the client\'s) '
+              'whenever the 0x74D950 test reads an id through its accessor (sclient->Get_Avatar_ID(), Get_Game_ID()): '
+              'with Get_Client() at the sites that leaves the budget (site 4 CCI): the three accessor choices '
+              'crossed with the size() / Get_Game_ID() read mixes.')
+FILE = c4.FILE
+SYMBOL = ''
+ADDRESS = 0x6FCB70
+IDS = 'if (sclient && sclient->AvatarID == GameID) sclient->Unknown_74D950();'
+FORMS = {}
+for an, (a, g) in (('ag', ('Get_Avatar_ID()', 'Get_Game_ID()')), ('a', ('Get_Avatar_ID()', 'GameID')), ('g', ('AvatarID', 'Get_Game_ID()'))):
+    for ns in range(0, 10):
+        for ng in (0, 1, 2):
+            FORMS['%s_s%dg%d' % (an, ns, ng)] = c10.form(c10.K['s'] * ns + c10.K['g'] * ng) + [(IDS, 'if (sclient && sclient->%s == %s) sclient->Unknown_74D950();' % (a, g))]

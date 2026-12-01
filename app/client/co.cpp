@@ -1740,25 +1740,25 @@ template<class T> static inline DeltaTemplateClass<T> *Unknown_Get_Item(DeltaArr
 
 
 inline void ClientObjectClass::Unknown_Damage_Reset() { if ((Unknown_6F58B0() || Unknown_6F5880()) && RenderObject) { int levels[4]; levels[3] = levels[2] = levels[1] = levels[0] = 1; Set_Engine_Glow(RenderObject, 0); Unknown150 = Update_Damage_Particles(RenderObject, levels, 1, Client, GameID, Unknown150); UnknownFC = false; for (int j = 0; j < 4; j++) Unknown104[j] = 1; Unknown104[4] = 1; } }
-// NOT EXACT: inline budget (the client calls the IsOrganic find 0x705450, the fourth 0x6F5140 and the RefCountPtr assignments 0x4153B6 out of line, ours inlines them; the client holds the 1 in edi; attempts.py show 0x6FCB70)
+// Seven dead Colorization.size() and two dead Get_Game_ID() reads at the top spend the inline budget (D272): the client inlines 0x6F5140 and operator= at three sites, only the temporary's destructor at the fourth, nothing at the last two
 // 0x6FCB70 (Set_Model and SUBPARTS 0x6FEF70 call it last): the damage state reset, the sphere, the colorization,
 // then for an organic type 0 or 1 that isn't IsOrganic the six bone models (+0x158) from base assets 0x618 / 0x617 / 0x73F, hidden
 void ClientObjectClass::Unknown_6FCB70()
 {
-	Unknown_Damage_Reset();
+	Colorization.size(); Colorization.size(); Colorization.size(); Colorization.size(); Colorization.size(); Colorization.size(); Colorization.size(); Get_Game_ID(); Get_Game_ID(); Unknown_Damage_Reset();
 	Unknown_6FED30();
 	if (!Colorization.empty() && RenderObject) Apply_Ship_Colorization(RenderObject, Colorization);
-	SpaceClientClass *sclient = (SpaceClientClass *)Client->As_Space_Client(); if (sclient && sclient->AvatarID == GameID) sclient->Unknown_74D950();
+	SpaceClientClass *sclient = (SpaceClientClass *)Client->As_Space_Client(); if (sclient && sclient->Get_Avatar_ID() == GameID) sclient->Unknown_74D950();
 	if (Is_Ship()) {
-		AuxDataName name("IsOrganic");
-		DeltaTemplateClass<bool> *t = Unknown_Find_Valid<DeltaTemplateClass<bool> >((DeltaContainer *)AuxData, name);
-		if (!t || !t->Value) {
-			{ float hsv[3] = { 0.0f, 0.0f, 0.0f }; Unknown158[0] = Create_Get(Unknown_6F5140(0x618, Client, 1.0f, hsv)); }
-			{ float hsv[3] = { 0.0f, 0.0f, 0.0f }; Unknown158[2] = Create_Get(Unknown_6F5140(0x618, Client, 1.0f, hsv)); }
-			{ float hsv[3] = { 0.0f, 0.0f, 0.0f }; Unknown158[1] = Create_Get(Unknown_6F5140(0x617, Client, 1.0f, hsv)); }
-			{ float hsv[3] = { 0.0f, 0.0f, 0.0f }; Unknown158[3] = Create_Get(Unknown_6F5140(0x617, Client, 1.0f, hsv)); }
-			{ float hsv[3] = { 0.0f, 0.0f, 0.0f }; Unknown158[4] = Create_Get(Unknown_6F5140(0x73F, Client, 1.0f, hsv)); }
-			{ float hsv[3] = { 0.0f, 0.0f, 0.0f }; Unknown158[5] = Create_Get(Unknown_6F5140(0x73F, Client, 1.0f, hsv)); }
+
+
+		if (!Is_Organic()) {
+			{ float hsv[3] = { 0.0f, 0.0f, 0.0f }; Unknown158[0] = Create_Get(Unknown_6F5140(0x618, Get_Client(), 1.0f, hsv)); }
+			{ float hsv[3] = { 0.0f, 0.0f, 0.0f }; Unknown158[2] = Create_Get(Unknown_6F5140(0x618, Get_Client(), 1.0f, hsv)); }
+			{ float hsv[3] = { 0.0f, 0.0f, 0.0f }; Unknown158[1] = Create_Get(Unknown_6F5140(0x617, Get_Client(), 1.0f, hsv)); }
+			{ float hsv[3] = { 0.0f, 0.0f, 0.0f }; Unknown158[3] = Create_Get(Unknown_6F5140(0x617, Get_Client(), 1.0f, hsv)); }
+			{ float hsv[3] = { 0.0f, 0.0f, 0.0f }; Unknown158[4] = Create_Get(Unknown_6F5140(0x73F, Get_Client(), 1.0f, hsv)); }
+			{ float hsv[3] = { 0.0f, 0.0f, 0.0f }; Unknown158[5] = Create_Get(Unknown_6F5140(0x73F, Get_Client(), 1.0f, hsv)); }
 			Unknown170 = true;
 			for (int i = 0; i < 6; i++) {
 				if (Unknown158[i]) {

@@ -1955,6 +1955,9 @@
 "?_Init@locale@std@@CAPAV_Locimp@12@XZ": [
 "0xA1A57A"
 ],
+"?_Invalidate_Textures@WW3D@@SAXXZ": [
+"0x9179F0"
+],
 "?_Iscloc@locale@std@@QBE_NXZ": [
 "0xA1A439"
 ],
@@ -3493,6 +3496,9 @@
 ],
 "data:?Unknown_BE5EB0@@3UKernelEventClass@@A": [
 "0xBE5EB0"
+],
+"data:?Unknown_BE5F20@@3PAVSpaceClientClass@@A": [
+"0xBE5F20"
 ],
 "data:?Unknown_BE5F24@@3PAVGadgetClass@@A": [
 "0xBE5F24"

@@ -174,6 +174,7 @@ public:
 	virtual Unknown70E2E0Class *Unknown_44() { return(0); }	// +0x44 0x6F2D20  // NAME 1 neutral: 0 here; the type-24 object 0x70E330 returns itself
 
 	unsigned Get_Game_ID() { return(GameID); }			// (the assert's name)
+	ClientClass *Get_Client() { return(Client); }		// (inline: 0x6FCB70 reads the client first, eax, at the six model sites)  // NAME 2 builder: what it returns, as PDAInterface's and the views' Get_Client()
 	void Get_Name(std::string &name);					// 0x6FF4B0  // NAME 2: Find_Object compares it with a name
 	void Unknown_6FFFF0(std::string &text);				// 0x6FFFF0 (co.cpp; '[guild]', or '[guild rank]' when the client's own guild is the same)  // NAME 2 [text]: what it receives
 	void Unknown_6FF1D0();								// 0x6FF1D0 (co.cpp; the rs_track model's render state from the aux data's PercentFull)
