@@ -956,13 +956,13 @@ void StarbaseAvatarCreationInterface::Unknown_54EAD0(int dir)
 	Unknown_551BF0();
 }
 
-// NOT EXACT: register (0.77, 273 bytes against 0x112: the client loads Client's AvatarID through eax / ecx where VC6 here takes edx, and the packet's look into esi; attempts.py show 0x54EC30)
+static inline ClientClass *Unknown_Client(InterfaceClass *ui) { return(ui->Client); }	// (both avatar ids go through an inline accessor of Client, a stand-in for InterfaceClass's, and Get_Avatar_ID(): read plainly the ids take ecx / edx where the client reuses eax and ecx)
 // 0x54EC30
 void StarbaseAvatarCreationInterface::Unknown_54EC30()
 {
 	SpaceClientClass *client = Client->As_Space_Client();
-	client->Unknown_74C530(Client->AvatarID);
-	client->Unknown_74C3B0(Client->AvatarID, *Avatar->Get_Desc());
+	client->Unknown_74C530(Unknown_Client(this)->Get_Avatar_ID());
+	client->Unknown_74C3B0(Unknown_Client(this)->Get_Avatar_ID(), *Avatar->Get_Desc());
 	StarbaseInterface *starbase = (StarbaseInterface *)((StarbaseViewClass *)client->StarbaseView)->Get_Starbase().Peek();
 	if (starbase) {
 		starbase->Unknown_6435E0();
