@@ -7,11 +7,11 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 
 | Score | Meaning | Names | Of them in the old form |
 |---|---|---|---|
-| 5 | the client names it (a string, RTTI, an assert, `__FILE__`, the thunk order) | 1338 | 664 |
+| 5 | the client names it (a string, RTTI, an assert, `__FILE__`, the thunk order) | 1339 | 664 |
 | 4 | unused | 0 | 0 |
-| 3 | two models agree, and the name follows the conventions | 6358 | 0 |
-| 2 | one namer's description of what it is or does | 5385 | 3264 |
-| 1 | does not describe: a placeholder, a filler name (untagged declarations score 1 too: declcensus.py) | 19074 | 5472 |
+| 3 | two models agree, and the name follows the conventions | 6357 | 0 |
+| 2 | one namer's description of what it is or does | 5397 | 3264 |
+| 1 | does not describe: a placeholder, a filler name (untagged declarations score 1 too: declcensus.py) | 19072 | 5470 |
 
 ## For review (score 3 and below)
 
@@ -1916,12 +1916,6 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown_18` | `app/client/co_subtypes.h:77` | untagged neutral name |
 | 1 | `id` | `app/client/co_subtypes.h:79` | neutral: parameter of Set_Target |
 | 1 | `Unknown1D0` | `app/client/co_subtypes.h:86` | untagged neutral name |
-| 1 | `InterfaceKeyEntryStruct` | `app/client/control_key_list.cpp:10` | neutral (D10) |
-| 1 | `dispatcher` | `app/client/control_key_list.cpp:13` | neutral: parameter of Activate |
-| 1 | `handler` | `app/client/control_key_list.cpp:13` | neutral: parameter of Activate |
-| 1 | `iface` | `app/client/control_key_list.cpp:13` | neutral: parameter of Activate |
-| 1 | `Unknown_429AF0` | `app/client/control_key_list.cpp:26` | untagged neutral name |
-| 1 | `Unknown_429D90` | `app/client/control_key_list.cpp:32` | untagged neutral name |
 | 1 | `dispatcher` | `app/client/control_key_list.h:35` | neutral: parameter of Activate |
 | 1 | `handler` | `app/client/control_key_list.h:35` | neutral: parameter of Activate |
 | 1 | `iface` | `app/client/control_key_list.h:35` | neutral: parameter of Activate |
@@ -3914,11 +3908,11 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown_672A60` | `app/client/gd_text_editor.cpp:359` | untagged neutral name |
 | 1 | `Unknown_66FD80` | `app/client/gd_text_editor.cpp:372` | untagged neutral name |
 | 1 | `Unknown_685AB0` | `app/client/gd_text_editor.cpp:411` | untagged neutral name |
-| 1 | `Unknown_BE5F34` | `app/client/gd_text_editor.cpp:518` | untagged neutral name |
-| 1 | `Unknown_42EE00` | `app/client/gd_text_editor.cpp:522` | untagged neutral name |
-| 1 | `Unknown_6732A0` | `app/client/gd_text_editor.cpp:548` | untagged neutral name |
-| 1 | `Get_Unknown34` | `app/client/gd_text_editor.cpp:623` | untagged neutral name |
-| 1 | `Unknown_5898F0` | `app/client/gd_text_editor.cpp:623` | untagged neutral name |
+| 1 | `Unknown_BE5F34` | `app/client/gd_text_editor.cpp:524` | untagged neutral name |
+| 1 | `Unknown_42EE00` | `app/client/gd_text_editor.cpp:528` | untagged neutral name |
+| 1 | `Unknown_6732A0` | `app/client/gd_text_editor.cpp:554` | untagged neutral name |
+| 1 | `Get_Unknown34` | `app/client/gd_text_editor.cpp:629` | untagged neutral name |
+| 1 | `Unknown_5898F0` | `app/client/gd_text_editor.cpp:629` | untagged neutral name |
 | 1 | `iface` | `app/client/gd_text_editor.h:32` | what the windows pass |
 | 1 | `model` | `app/client/gd_text_editor.h:32` | what the windows pass |
 | 1 | `font` | `app/client/gd_text_editor.h:32` | what the windows pass |
@@ -4168,6 +4162,16 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `id` | `app/client/influence.h:66` | what CREATE passes |
 | 1 | `model` | `app/client/influence.h:66` | what CREATE passes |
 | 1 | `position` | `app/client/influence.h:68` | what it gets |
+| 1 | `Unknown_429AF0` | `app/client/interface_key_entry.cpp:17` | untagged neutral name |
+| 1 | `Unknown_429D90` | `app/client/interface_key_entry.cpp:23` | untagged neutral name |
+| 1 | `InterfaceKeyEntryStruct` | `app/client/interface_key_entry.h:24` | neutral (D10) |
+| 1 | `data` | `app/client/interface_key_entry.h:26` | neutral : the handler id Add passes: parameter of InterfaceKeyEntryStruct |
+| 1 | `dispatcher` | `app/client/interface_key_entry.h:27` | neutral: parameter of Activate |
+| 1 | `handler` | `app/client/interface_key_entry.h:27` | neutral: parameter of Activate |
+| 1 | `iface` | `app/client/interface_key_entry.h:27` | neutral: parameter of Activate |
+| 1 | `dispatcher` | `app/client/interface_key_entry.h:28` | neutral: parameter of Deactivate |
+| 1 | `iface` | `app/client/interface_key_entry.h:28` | neutral: parameter of Deactivate |
+| 1 | `Data` | `app/client/interface_key_entry.h:31` | neutral: the handler id, a void * cast |
 | 1 | `Unknown_BE67E0` | `app/client/interface_static_sort_list.cpp:11` | neutral |
 | 1 | `PIPUnknownClass` | `app/client/interface_static_sort_list.cpp:14` | neutral (D10) |
 | 1 | `Unknown_00` | `app/client/interface_static_sort_list.cpp:17` | untagged neutral name |
@@ -8202,9 +8206,6 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown70` | `app/client/ui_avatar_cust.cpp:264` | untagged neutral name |
 | 1 | `Unknown_Find_Changed` | `app/client/ui_avatar_cust.cpp:265` | neutral (D10) |
 | 1 | `UIAvatarCust_Set` | `app/client/ui_avatar_cust.cpp:376` | neutral (D10): the non-zero turns go through a float argument (the client stores them with fld / fstp, the zeros from edi); a plain assignment copies them through eax (0.44) |
-| 1 | `UIAvatarCust_Held` | `app/client/ui_avatar_cust.cpp:377` | neutral (D10) |
-| 1 | `Unknown_BE5F24` | `app/client/ui_avatar_cust.cpp:377` | untagged neutral name |
-| 1 | `Unknown_BE5F28` | `app/client/ui_avatar_cust.cpp:377` | untagged neutral name |
 | 1 | `UIAvatarCustTurn` | `app/client/ui_avatar_cust.cpp:379` | neutral (D10) |
 | 1 | `UIAvatarCustTilt` | `app/client/ui_avatar_cust.cpp:380` | neutral (D10) |
 | 1 | `UIAvatarCustRise` | `app/client/ui_avatar_cust.cpp:381` | neutral (D10) |
@@ -9523,7 +9524,6 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown174` | `app/client/ui_cpit.cpp:366` | untagged neutral name |
 | 1 | `Unknown_497300` | `app/client/ui_cpit.cpp:370` | untagged neutral name |
 | 1 | `Unknown_28` | `app/client/ui_cpit.cpp:371` | untagged neutral name |
-| 1 | `Unknown_Avatar_ID` | `app/client/ui_cpit.cpp:385` | neutral: neutral (D10) |
 | 1 | `Unknown_Player_ID` | `app/client/ui_cpit.cpp:386` | neutral: neutral (D10) |
 | 1 | `Unknown_BE5BD0` | `app/client/ui_cpit.cpp:395` | neutral (D10) |
 | 1 | `Unknown_582190` | `app/client/ui_cpit.cpp:446` | untagged neutral name |
@@ -10157,9 +10157,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown_81EA70` | `app/client/ui_guild_list.h:28` | untagged neutral name |
 | 1 | `on` | `app/client/ui_guild_list.h:31` | neutral |
 | 1 | `Unknown_81EC50` | `app/client/ui_guild_list.h:31` | untagged neutral name |
-| 1 | `Unknown_Find_Valid` | `app/client/ui_hdamg.cpp:95` | neutral (D10), as co.cpp's |
-| 1 | `Unknown_Find_Field` | `app/client/ui_hdamg.cpp:95` | untagged neutral name |
-| 1 | `Unknown70` | `app/client/ui_hdamg.cpp:95` | untagged neutral name |
+| 1 | `Unknown_Find_Set_Field` | `app/client/ui_hdamg.cpp:106` | untagged neutral name |
 | 1 | `Unknown_Avatar_ID` | `app/client/ui_hot_keys.cpp:24` | neutral (D10), as ui_cpit.cpp's |
 | 1 | `Unknown4C` | `app/client/ui_hot_keys.cpp:40` | untagged neutral name |
 | 1 | `ui_hot_keys.h` | `app/client/ui_hot_keys.h:4` | provisional header name for ui_hot_keys.cpp |
@@ -20087,6 +20085,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `gd_starmap.h` | `app/client/gd_starmap.h:17` | d24: header name assumed from the client's gd_starmap.cpp |
 | 2 | `GadgetStarmapClass` | `app/client/gd_starmap.h:24` | class-from-file (D24) for app\client\gd_starmap.cpp, as gd_pip_scene.cpp's GadgetPipSceneClass |
 | 2 | `StarmapPIP` | `app/client/gd_starmap.h:35` | builder: the asserts' |
+| 2 | `move` | `app/client/gd_text_editor.cpp:444` | builder: the cursor move |
 | 2 | `slider` | `app/client/gd_text_editor.h:32` | builder: the FAIL_IF's |
 | 2 | `Set_Render_Obj` | `app/client/gd_text_editor.h:40` | the base's |
 | 2 | `Set_Text` | `app/client/gd_text_editor.h:43` | what it does |
@@ -20227,6 +20226,10 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `RoomClass` | `app/client/influence.h:50` | influence.cpp's assert 'TempRoomPtrs[bidx]->BoundaryMesh == NULL' and 'Room%02d' |
 | 2 | `BoundaryMesh` | `app/client/influence.h:58` | builder: the assert's |
 | 2 | `TempRoomPtrs` | `app/client/influence.h:81` | builder: the asserts' |
+| 2 | `interface_key_entry.h` | `app/client/interface_key_entry.h:14` | d24: header name assumed from interface_key_entry.cpp (PROVISIONAL) |
+| 2 | `InterfaceKeyEntryStruct` | `app/client/interface_key_entry.h:26` | builder |
+| 2 | `event` | `app/client/interface_key_entry.h:26` | builder: parameter of InterfaceKeyEntryStruct |
+| 2 | `Event` | `app/client/interface_key_entry.h:30` | builder: the key event |
 | 2 | `interface_scene.h` | `app/client/interface_scene.h:18` | d24: header name assumed from the client's interface_scene.cpp |
 | 2 | `Render_With_PIP_Scenes` | `app/client/interface_scene.h:43` | after the assert's InsideRenderWithPIPScenes |
 | 2 | `InsideRenderWithPIPScenes` | `app/client/interface_scene.h:50` | the assert's |
@@ -21273,6 +21276,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `level` | `app/client/ui_attrb_skill_panel.cpp:161` | builder: what it holds |
 | 2 | `max` | `app/client/ui_attrb_skill_panel.cpp:162` | builder: what it holds |
 | 2 | `maxed` | `app/client/ui_attrb_skill_panel.cpp:163` | builder: what it holds |
+| 2 | `flag` | `app/client/ui_attrb_skills.cpp:578` | builder: what it holds (the gadget's +0x110) |
 | 2 | `Process_Input` | `app/client/ui_attrb_skills.h:26` | d24: InterfaceClass's / override of the NAME 5 virtual |
 | 2 | `InterfaceMesh` | `app/client/ui_attrb_skills.h:43` | builder: Init's FAIL_IF '!InterfaceMesh' (l.121) |
 | 2 | `Left_Held` | `app/client/ui_avatar_cust.cpp:1045` | +0x64, the left button held |
@@ -21469,6 +21473,8 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `format` | `app/client/ui_guild.h:75` | builder: parameter of Format_String |
 | 2 | `Activate` | `app/client/ui_guild_list.h:22` | d24: override of the NAME 5 virtual |
 | 2 | `Process_Input` | `app/client/ui_guild_list.h:25` | d24: override of the NAME 5 virtual |
+| 2 | `damage` | `app/client/ui_hdamg.cpp:106` | builder: the quadrants' damage |
+| 2 | `current` | `app/client/ui_hdamg.cpp:182` | builder: the offset now |
 | 2 | `ui_hdamg.h` | `app/client/ui_hdamg.h:15` | d24: the header of ui_hdamg.cpp |
 | 2 | `UIHullDamageQuadrantClass` | `app/client/ui_hdamg.h:25` | one of 'VisibleQuadrantDamagePercent''s four |
 | 2 | `all` | `app/client/ui_hdamg.h:30` | what it does |
@@ -21605,6 +21611,8 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `ui_mfd.cpp` | `app/client/ui_mfd.cpp:26` | what it holds |
 | 2 | `UIMFDLabels` | `app/client/ui_mfd.cpp:36` | what it holds |
 | 2 | `UIMFDButtonNames` | `app/client/ui_mfd.cpp:42` | what it holds |
+| 2 | `m` | `app/client/ui_mfd.cpp:708` | builder: what it holds |
+| 2 | `dir` | `app/client/ui_mfd.cpp:708` | builder: what it holds (as Set_Dir's heading) |
 | 2 | `object` | `app/client/ui_mfd.h:22` | what 0x5BC9E0 passes |
 | 2 | `Owner` | `app/client/ui_mfd.h:34` | what it holds |
 | 2 | `Self` | `app/client/ui_mfd.h:43` | what it holds |
@@ -23978,6 +23986,8 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `Generate_Static_Shadow_Projectors` | `app/shared/proj_man.h:159` | Renegade's |
 | 2 | `Get_Shadow_Light_Direction` | `app/shared/proj_man.h:161` | set_vector; the sun (mainview passes minus its direction) |
 | 2 | `Set_Shadow_Light_Direction` | `app/shared/proj_man.h:162` | as the getter |
+| 2 | `receiver` | `app/shared/projscen.cpp:307` | builder |
+| 2 | `receiver` | `app/shared/projscen.cpp:326` | builder |
 | 2 | `Apply_Projectors` | `app/shared/projscen.h:32` | what it calls |
 | 2 | `Create_Projector_Manager` | `app/shared/projscen.h:34` | what it does |
 | 2 | `Delete_Projector_Manager` | `app/shared/projscen.h:35` | what it does |
@@ -24949,8 +24959,6 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 3 | `ParentID` | `app/client/co_subtypes.h:82` | agree qwen+sonnet: what it holds |
 | 3 | `LastAimRotation` | `app/client/co_subtypes.h:83` | agree qwen+sonnet; was Unknown190 |
 | 3 | `TargetPosition` | `app/client/co_subtypes.h:85` | agree qwen+sonnet; was Unknown1C4 |
-| 3 | `Activate` | `app/client/control_key_list.cpp:13` | agree qwen+sonnet; was Unknown_721CC0: what 0x721F40 passes |
-| 3 | `Deactivate` | `app/client/control_key_list.cpp:14` | agree qwen+sonnet; was Unknown_721CF0 |
 | 3 | `ControlKeyListClass` | `app/client/control_key_list.h:28` | agree qwen+sonnet: neutral (D10): the screen's key list Add_Keys_To_List / Remove_Keys_From_List fill ('keylist') |
 | 3 | `ControlKeyListClass` | `app/client/control_key_list.h:31` | agree qwen+sonnet |
 | 3 | `Remove` | `app/client/control_key_list.h:34` | agree qwen+sonnet: describes what it does |
@@ -25858,6 +25866,8 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 3 | `BetweenFogNearRange` | `app/client/influence.h:79` | agree qwen+sonnet; was BetweenFogNear: its key's |
 | 3 | `BetweenFogFarRange` | `app/client/influence.h:80` | agree qwen+sonnet; was BetweenFogFar: its key's |
 | 3 | `RoomCount` | `app/client/influence.h:82` | agree qwen+sonnet: what it holds |
+| 3 | `Activate` | `app/client/interface_key_entry.h:27` | agree qwen+sonnet; was Unknown_721CC0: what 0x721F40 passes |
+| 3 | `Deactivate` | `app/client/interface_key_entry.h:28` | agree qwen+sonnet; was Unknown_721CF0 |
 | 3 | `InterfaceSceneClass` | `app/client/interface_scene.h:29` | agree qwen+sonnet: (2 d24) / class-from-file (D24) for app\client\interface_scene.cpp |
 | 3 | `InterfaceSceneClass` | `app/client/interface_scene.h:32` | agree qwen+sonnet |
 | 3 | `Add_PIP_Scene` | `app/client/interface_scene.h:41` | agree qwen+sonnet: the sort list's |
@@ -27239,7 +27249,6 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 3 | `RowFonts` | `app/client/ui_commands.h:51` | agree qwen+sonnet; was Texts: what they are |
 | 3 | `Commands` | `app/client/ui_commands.h:52` | agree qwen+sonnet: what it holds |
 | 3 | `avatar` | `app/client/ui_cpit.cpp:135` | agree qwen+sonnet |
-| 3 | `client` | `app/client/ui_cpit.cpp:385` | agree: parameter of Unknown_Avatar_ID |
 | 3 | `avatar` | `app/client/ui_cpit.cpp:445` | agree qwen+sonnet |
 | 3 | `avatar` | `app/client/ui_cpit.cpp:1059` | agree qwen+sonnet |
 | 3 | `avatar` | `app/client/ui_cpit.cpp:1251` | agree qwen+sonnet: neutral (D10) |
@@ -30843,7 +30852,7 @@ The thunk order: retail's decorated name hashes into its slot of LINK's thunk ta
 
 | Evidence | Names |
 |---|---|
-| assert | 10 |
+| assert | 11 |
 | kind not stated (old form) | 664 |
 | rtti | 2 |
 | string | 6 |
