@@ -183,8 +183,8 @@ SkillDataClass *SkillsInterfaceClass::Get_Skill_Data()
 
 
 
+static inline ClientClass *Unknown_Client(InterfaceClass *ui) { return(ui->Client); }	// (the send's two Client reads go through an inline accessor, a stand-in for InterfaceClass's: read plainly, ebp goes to skill_render and this is spilled)
 // 0x62D730
-// NOT EXACT: functional (D64), from the pseudocode
 void SkillsInterfaceClass::Use_Ability(SlotDataGadget *gadget)
 {
 	if (!gadget) return;
@@ -199,7 +199,7 @@ void SkillsInterfaceClass::Use_Ability(SlotDataGadget *gadget)
 		if (!abilities.Get_Can_Be_Used_While_Incapacitated(ability) && Client->As_Space_Client()->Unknown_750B60()) {
 			Client->As_Space_Client()->Unknown_74D990(0x11, "Cannot perform action while incapacitated.", 0);
 		} else {
-			Client->Send_Packet(&SkillAbilityPacketClass(Client->AvatarID, 0, ability));
+			Unknown_Client(this)->Send_Packet(&SkillAbilityPacketClass(Unknown_Client(this)->Get_Avatar_ID(), 0, ability));
 		}
 	}
 }
