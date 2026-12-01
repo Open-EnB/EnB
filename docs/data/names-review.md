@@ -10,8 +10,8 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 5 | the client names it (a string, RTTI, an assert, `__FILE__`, the thunk order) | 1332 | 665 |
 | 4 | unused | 0 | 0 |
 | 3 | two models agree, and the name follows the conventions | 6350 | 0 |
-| 2 | one namer's description of what it is or does | 5299 | 3268 |
-| 1 | does not describe: a placeholder, a filler name (untagged declarations score 1 too: declcensus.py) | 18966 | 5508 |
+| 2 | one namer's description of what it is or does | 5301 | 3268 |
+| 1 | does not describe: a placeholder, a filler name (untagged declarations score 1 too: declcensus.py) | 18965 | 5507 |
 
 ## For review (score 3 and below)
 
@@ -14940,7 +14940,6 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown_7294D0` | `app/client/unknown_7294d0.cpp:20` | untagged neutral name |
 | 1 | `Unknown_6F5140` | `app/client/unknown_7294d0.cpp:58` | untagged neutral name |
 | 1 | `unknown_7294d0.h` | `app/client/unknown_7294d0.h:4` | named after unknown_7294d0.cpp, whose name is provisional |
-| 1 | `LegoModelInfoStruct` | `app/client/unknown_7294d0.h:18` | its members |
 | 1 | `Unknown_7294D0` | `app/client/unknown_7294d0.h:24` | what 0x6FEF70 passes |
 | 1 | `id` | `app/client/unknown_7294d0.h:24` | what 0x6FEF70 passes |
 | 1 | `kind` | `app/client/unknown_7294d0.h:24` | what 0x6FEF70 passes |
@@ -22022,6 +22021,8 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `Turn` | `app/client/unknown_723210.cpp:25` | TurnPacketClass's sign |
 | 2 | `Tilt` | `app/client/unknown_723210.cpp:34` | TiltPacketClass's sign |
 | 2 | `client` | `app/client/unknown_723210.h:44` | what the actions get |
+| 2 | `LegoModelInfoStruct` | `app/client/unknown_7294d0.h:17` | builder |
+| 2 | `LegoModelInfoStruct` | `app/client/unknown_7294d0.h:18` | builder |
 | 2 | `asset_id` | `app/client/unknown_7294d0.h:18` | builder: parameter of LegoModelInfoStruct |
 | 2 | `model` | `app/client/unknown_7294d0.h:18` | builder: parameter of LegoModelInfoStruct |
 | 2 | `node` | `app/client/unknown_73fa60.h:17` | builder: parameter of Unknown_73FDB0 |

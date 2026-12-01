@@ -1,0 +1,36 @@
+Claim 394, value constructor 0x7299B0, individual first pass
+Base: bdc1f1f1c8e34b0162c4dade3834900ce2b93a8a; prior target history: no attempts.
+Inherited approved default1 overlay; no production or snapshot edits.
+
+Hypothesis value1: declare the existing value constructor in the shared header
+and define it out of line in its owner using its unchanged initializer list.
+This should emit the real constructor without inventing calls or changing its
+meaning. Parameter names match across declaration and definition; the changed
+declaration is tagged NAME 2 builder [asset_id 2, model 2]. Existing class and
+member score-3 names are preserved.
+
+Canonical owner runner value1 compiled one form. Inputs, exact source hashes,
+lossless edits and replay check: .work/claim-394/runs/value1/input.json.
+Overlay: .work/claim-394/value-overlay. Run result: 13 owner pairs versus 11
+baseline, gains 0x729990 and 0x7299B0, no losses, no lost symbol pairs.
+The default constructor gain belongs to the earlier default1 worker.
+
+Full 0x7299B0 target audit: .work/claim-394/runs/value1/value-audit.json.
+All 27 executable bytes match the retail body; no relocation, literal, call,
+or EH graph exists. The body stores the asset ID and copied pointer, increments
+the nonnull referent count, returns this and pops its arguments. No relocation
+mask hides differences. Object SHA-256 and source hash are in the audit.
+
+Complete owner baseline graph preservation: baseline-graph.json, 11 checked,
+zero changes. Intermediate default1 graph preservation: default-graph.json,
+12 checked, zero changes. Receipts are under .work/claim-394/runs/value1/;
+the script compares body bytes and relocation/addend/payload and EH graphs.
+Full affected-consumer builds and final source-hash-bound audits remain for
+coordinator integration; the owner-only result does not prove those consumers.
+
+Only one source form was compiled; no duplicate or invalid variants. The
+target is solved in this owner build, so no further hypothesis is needed.
+Naming: constructor declaration at score 2 and two parameter names at 2;
+no score-5 names or new placeholders. Shared-header names were not renamed.
+The coordinator must run the naming census and generated inventory on final
+integrated source. Compiler gate released immediately after the run.

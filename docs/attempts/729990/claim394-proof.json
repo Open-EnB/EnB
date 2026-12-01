@@ -1,0 +1,46 @@
+{
+  "base_revision": "bdc1f1f1c8e34b0162c4dade3834900ce2b93a8a",
+  "before_pairs": 43170,
+  "after_pairs": 43172,
+  "comparison": {
+    "gained": [
+      [
+        "app",
+        "unknown_7294d0",
+        "0x729990"
+      ],
+      [
+        "app",
+        "unknown_7294d0",
+        "0x7299B0"
+      ]
+    ],
+    "raw_lost": [],
+    "lost": [],
+    "corrected": [],
+    "pad_held": [],
+    "moves": [],
+    "outright": [],
+    "symbol_gained": [],
+    "symbol_lost": []
+  },
+  "baseline_result": "/home/dev/Projects/EnB/.git/local-vc6-preflight/cache/builds/9d2beee931ba655ba4dad4a975673ea9ec7ea25bbd645d91f0e05dc58b8d8dca/result.json",
+  "candidate_result": "/home/dev/Projects/EnB/.work/claim-394/metadata-result/result.json",
+  "source_sha256": {
+    "app/client/unknown_7294d0.cpp": "0daf2e936634d56ee07404dbff2602659bfb9b55ec1071182ef93baf99b8e857",
+    "app/client/unknown_7294d0.h": "938dad28b6960dbcd9046a873c9a5324277c1d276a765c1793a3ddc3dcfcf94c"
+  },
+  "metadata_artifacts": {
+    "tree": "/home/dev/Projects/EnB/.work/claim-394/metadata-tree",
+    "updated": [
+      {
+        "path": "docs/data/imports/app/unknown_7294d0.json",
+        "sha256": "4d5955ad99eb0a09064812658ed347e560ea26dab87cf5ad024335370d0a9f6a"
+      }
+    ],
+    "removed": [],
+    "document_regeneration": false,
+    "scope": "Canonical ledger.save_state and verify.save_called outputs; no working-tree updates."
+  },
+  "precommit_staging": "Two fresh direct-consumer TUs plus758unchanged source-hashed app objects; final committed preflight compiles all1049registered sources."
+}

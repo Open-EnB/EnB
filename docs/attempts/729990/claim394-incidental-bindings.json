@@ -1,0 +1,886 @@
+{
+  "object_sha256": "977e991202ce8d8b44d51455fd91f88f910d37706b53c2133a07457b331cf8d5",
+  "source_sha256": "8b422cd451935ba73eb15aea5daeb6ad1352f5ca6bcdabc4cb28eed84fcb0919",
+  "matches_sha256": "67804456910848c6350dd5aacdf6836a3fe5e8c80fc316fc68e8dbd720f20bd6",
+  "target": {
+    "object": "co.obj",
+    "symbol": "??0DeltaPrimaryCategoryClass@@QAE@PBD@Z",
+    "name": "DeltaPrimaryCategoryClass::DeltaPrimaryCategoryClass",
+    "length": 657,
+    "fixed": 485,
+    "addresses": [
+      "0x6FB1E0"
+    ],
+    "status": "exact"
+  },
+  "global_anchors": [
+    {
+      "address": "0x6f85f0",
+      "symbol": "??0DeltaContainer@@QAE@PBD@Z",
+      "length": 76,
+      "reference": {
+        "offset": 63,
+        "symbol": "?UnknownGlobal@DeltaContainer@@2HA",
+        "kind": 6,
+        "addend": 0,
+        "linked": 12466804,
+        "resolved": 12466804
+      },
+      "target_reference_offsets": [
+        "0x64",
+        "0xd5",
+        "0x166"
+      ]
+    },
+    {
+      "address": "0x700b80",
+      "symbol": "??0?$DeltaTemplateClass@H@@QAE@PBDABH@Z",
+      "length": 45,
+      "reference": {
+        "offset": 32,
+        "symbol": "?UnknownGlobal@?$DeltaTemplateClass@H@@2HA",
+        "kind": 6,
+        "addend": 0,
+        "linked": 12850856,
+        "resolved": 12850856
+      },
+      "target_reference_offsets": [
+        "0x1b8"
+      ]
+    },
+    {
+      "address": "0x707a20",
+      "symbol": "_$E297",
+      "length": 134,
+      "reference": {
+        "offset": 111,
+        "symbol": "?UnknownGlobal@?$DeltaItemArrayClass@VDeltaCategoryClass@@@@2HA",
+        "kind": 6,
+        "addend": 0,
+        "linked": 12850720,
+        "resolved": 12850720
+      },
+      "target_reference_offsets": [
+        "0xe4"
+      ]
+    }
+  ],
+  "vtable_payloads": [
+    {
+      "symbol": "??_7DeltaContainer@@6B@",
+      "address": "0xaeabe4",
+      "target_reference_offsets": [
+        "0x5e",
+        "0xcf",
+        "0x160"
+      ],
+      "slots": [
+        {
+          "slot": "0x0",
+          "symbol": "?Unknown_00@DeltaContainer@@UAEXPAVKVEncoderClass@@@Z",
+          "matched_symbol": "?Unknown_00@DeltaContainer@@UAEXPAVKVEncoderClass@@@Z",
+          "pointer": "0x402829",
+          "resolved": "0x4a55d0",
+          "weak_external": null
+        },
+        {
+          "slot": "0x4",
+          "symbol": "??_EDeltaContainer@@UAEPAXI@Z",
+          "matched_symbol": "??_GDeltaContainer@@UAEPAXI@Z",
+          "pointer": "0x417328",
+          "resolved": "0x4a3cd0",
+          "weak_external": {
+            "fallback": "??_GDeltaContainer@@UAEPAXI@Z",
+            "kind": 2
+          }
+        },
+        {
+          "slot": "0x8",
+          "symbol": "?Accept@DeltaContainer@@UAEXAAVDeltaVisitorClass@@@Z",
+          "matched_symbol": "?Accept@DeltaContainer@@UAEXAAVDeltaVisitorClass@@@Z",
+          "pointer": "0x40eb10",
+          "resolved": "0x4a5650",
+          "weak_external": null
+        },
+        {
+          "slot": "0xc",
+          "symbol": "?Unknown_0C@DeltaContainer@@UAE_NAAVLinearBuffer@@@Z",
+          "matched_symbol": "?Unknown_0C@DeltaContainer@@UAE_NAAVLinearBuffer@@@Z",
+          "pointer": "0x40d7d3",
+          "resolved": "0x4a5270",
+          "weak_external": null
+        },
+        {
+          "slot": "0x10",
+          "symbol": "?Peek_Inv_Data@DeltaContainer@@UAE_NAAVLinearBuffer@@ABVDurationClass@@@Z",
+          "matched_symbol": "?Peek_Inv_Data@DeltaContainer@@UAE_NAAVLinearBuffer@@ABVDurationClass@@@Z",
+          "pointer": "0x40ac77",
+          "resolved": "0x4a5300",
+          "weak_external": null
+        },
+        {
+          "slot": "0x14",
+          "symbol": "?Set_Parent@DeltaContainer@@UAEXPAVDeltaClass@@HAAH@Z",
+          "matched_symbol": "?Set_Parent@DeltaContainer@@UAEXPAVDeltaClass@@HAAH@Z",
+          "pointer": "0x413b88",
+          "resolved": "0x4a51a0",
+          "weak_external": null
+        },
+        {
+          "slot": "0x18",
+          "symbol": "?Unknown_18@DeltaContainer@@UAEXXZ",
+          "matched_symbol": "?Unknown_18@DeltaContainer@@UAEXXZ",
+          "pointer": "0x402185",
+          "resolved": "0x4a5410",
+          "weak_external": null
+        },
+        {
+          "slot": "0x1c",
+          "symbol": "?Unknown_1C@DeltaContainer@@UAEXXZ",
+          "matched_symbol": "?Unknown_1C@DeltaContainer@@UAEXXZ",
+          "pointer": "0x4100b4",
+          "resolved": "0x4a5490",
+          "weak_external": null
+        },
+        {
+          "slot": "0x20",
+          "symbol": "?Unknown_20@DeltaContainer@@UAEXXZ",
+          "matched_symbol": "?Unknown_20@DeltaContainer@@UAEXXZ",
+          "pointer": "0x4019dd",
+          "resolved": "0x4a53a0",
+          "weak_external": null
+        },
+        {
+          "slot": "0x24",
+          "symbol": "?As_Delta@DeltaClass@@UAEPAV1@XZ",
+          "matched_symbol": "?As_Delta@DeltaClass@@UAEPAV1@XZ",
+          "pointer": "0x402e4b",
+          "resolved": "0x4a3c50",
+          "weak_external": null
+        },
+        {
+          "slot": "0x28",
+          "symbol": "?As_Container@DeltaContainer@@UAEPAV1@XZ",
+          "matched_symbol": "?As_Container@DeltaContainer@@UAEPAV1@XZ",
+          "pointer": "0x417ee5",
+          "resolved": "0x4a3cb0",
+          "weak_external": null
+        },
+        {
+          "slot": "0x2c",
+          "symbol": "?Read@DeltaClass@@UAE_NAAVLinearBuffer@@ABVDurationClass@@@Z",
+          "matched_symbol": "?Read@DeltaClass@@UAE_NAAVLinearBuffer@@ABVDurationClass@@@Z",
+          "pointer": "0x4074f5",
+          "resolved": "0x4a3c70",
+          "weak_external": null
+        },
+        {
+          "slot": "0x30",
+          "symbol": "?Write@DeltaClass@@UAE_NAAVLinearBuffer@@@Z",
+          "matched_symbol": "?Write@DeltaClass@@UAE_NAAVLinearBuffer@@@Z",
+          "pointer": "0x418525",
+          "resolved": "0x4a3c90",
+          "weak_external": null
+        },
+        {
+          "slot": "0x34",
+          "symbol": "?Unknown_34@DeltaClass@@UAEXPAV1@@Z",
+          "matched_symbol": "?Unknown_34@DeltaClass@@UAEXPAV1@@Z",
+          "pointer": "0x418fd9",
+          "resolved": "0x4a4ef0",
+          "weak_external": null
+        },
+        {
+          "slot": "0x38",
+          "symbol": "?Unknown_38@DeltaClass@@UAEXPAV1@@Z",
+          "matched_symbol": "?Unknown_38@DeltaClass@@UAEXPAV1@@Z",
+          "pointer": "0x407937",
+          "resolved": "0x4a4fb0",
+          "weak_external": null
+        },
+        {
+          "slot": "0x3c",
+          "symbol": "?Unknown_3C@DeltaClass@@UAEXPAV1@@Z",
+          "matched_symbol": "?Unknown_3C@DeltaClass@@UAEXPAV1@@Z",
+          "pointer": "0x418acf",
+          "resolved": "0x4a4f20",
+          "weak_external": null
+        },
+        {
+          "slot": "0x40",
+          "symbol": "?Unknown_40@DeltaClass@@UAEXPAV1@@Z",
+          "matched_symbol": "?Unknown_40@DeltaClass@@UAEXPAV1@@Z",
+          "pointer": "0x4110d6",
+          "resolved": "0x4a4f50",
+          "weak_external": null
+        },
+        {
+          "slot": "0x44",
+          "symbol": "?Unknown_44@DeltaClass@@UAEXPAV1@@Z",
+          "matched_symbol": "?Unknown_44@DeltaClass@@UAEXPAV1@@Z",
+          "pointer": "0x40e45d",
+          "resolved": "0x4a4f80",
+          "weak_external": null
+        },
+        {
+          "slot": "0x48",
+          "symbol": "?Initialize@DeltaContainer@@UAEXXZ",
+          "matched_symbol": "?Initialize@DeltaContainer@@UAEXXZ",
+          "pointer": "0x4082d3",
+          "resolved": "0x4a5170",
+          "weak_external": null
+        }
+      ]
+    },
+    {
+      "symbol": "??_7?$DeltaItemArrayClass@VDeltaCategoryClass@@@@6B@",
+      "address": "0xb014fc",
+      "target_reference_offsets": [
+        "0xde"
+      ],
+      "slots": [
+        {
+          "slot": "0x0",
+          "symbol": "?Unknown_00@DeltaContainer@@UAEXPAVKVEncoderClass@@@Z",
+          "matched_symbol": "?Unknown_00@DeltaContainer@@UAEXPAVKVEncoderClass@@@Z",
+          "pointer": "0x402829",
+          "resolved": "0x4a55d0",
+          "weak_external": null
+        },
+        {
+          "slot": "0x4",
+          "symbol": "??_E?$DeltaItemArrayClass@VDeltaCategoryClass@@@@UAEPAXI@Z",
+          "matched_symbol": "??_G?$DeltaItemArrayClass@VDeltaCategoryClass@@@@UAEPAXI@Z",
+          "pointer": "0x40cc6b",
+          "resolved": "0x705a40",
+          "weak_external": {
+            "fallback": "??_G?$DeltaItemArrayClass@VDeltaCategoryClass@@@@UAEPAXI@Z",
+            "kind": 2
+          }
+        },
+        {
+          "slot": "0x8",
+          "symbol": "?Accept@DeltaContainer@@UAEXAAVDeltaVisitorClass@@@Z",
+          "matched_symbol": "?Accept@DeltaContainer@@UAEXAAVDeltaVisitorClass@@@Z",
+          "pointer": "0x40eb10",
+          "resolved": "0x4a5650",
+          "weak_external": null
+        },
+        {
+          "slot": "0xc",
+          "symbol": "?Unknown_0C@DeltaContainer@@UAE_NAAVLinearBuffer@@@Z",
+          "matched_symbol": "?Unknown_0C@DeltaContainer@@UAE_NAAVLinearBuffer@@@Z",
+          "pointer": "0x40d7d3",
+          "resolved": "0x4a5270",
+          "weak_external": null
+        },
+        {
+          "slot": "0x10",
+          "symbol": "?Peek_Inv_Data@DeltaContainer@@UAE_NAAVLinearBuffer@@ABVDurationClass@@@Z",
+          "matched_symbol": "?Peek_Inv_Data@DeltaContainer@@UAE_NAAVLinearBuffer@@ABVDurationClass@@@Z",
+          "pointer": "0x40ac77",
+          "resolved": "0x4a5300",
+          "weak_external": null
+        },
+        {
+          "slot": "0x14",
+          "symbol": "?Set_Parent@DeltaContainer@@UAEXPAVDeltaClass@@HAAH@Z",
+          "matched_symbol": "?Set_Parent@DeltaContainer@@UAEXPAVDeltaClass@@HAAH@Z",
+          "pointer": "0x413b88",
+          "resolved": "0x4a51a0",
+          "weak_external": null
+        },
+        {
+          "slot": "0x18",
+          "symbol": "?Unknown_18@DeltaContainer@@UAEXXZ",
+          "matched_symbol": "?Unknown_18@DeltaContainer@@UAEXXZ",
+          "pointer": "0x402185",
+          "resolved": "0x4a5410",
+          "weak_external": null
+        },
+        {
+          "slot": "0x1c",
+          "symbol": "?Unknown_1C@DeltaContainer@@UAEXXZ",
+          "matched_symbol": "?Unknown_1C@DeltaContainer@@UAEXXZ",
+          "pointer": "0x4100b4",
+          "resolved": "0x4a5490",
+          "weak_external": null
+        },
+        {
+          "slot": "0x20",
+          "symbol": "?Unknown_20@DeltaContainer@@UAEXXZ",
+          "matched_symbol": "?Unknown_20@DeltaContainer@@UAEXXZ",
+          "pointer": "0x4019dd",
+          "resolved": "0x4a53a0",
+          "weak_external": null
+        },
+        {
+          "slot": "0x24",
+          "symbol": "?As_Delta@DeltaClass@@UAEPAV1@XZ",
+          "matched_symbol": "?As_Delta@DeltaClass@@UAEPAV1@XZ",
+          "pointer": "0x402e4b",
+          "resolved": "0x4a3c50",
+          "weak_external": null
+        },
+        {
+          "slot": "0x28",
+          "symbol": "?As_Container@DeltaContainer@@UAEPAV1@XZ",
+          "matched_symbol": "?As_Container@DeltaContainer@@UAEPAV1@XZ",
+          "pointer": "0x417ee5",
+          "resolved": "0x4a3cb0",
+          "weak_external": null
+        },
+        {
+          "slot": "0x2c",
+          "symbol": "?Read@DeltaClass@@UAE_NAAVLinearBuffer@@ABVDurationClass@@@Z",
+          "matched_symbol": "?Read@DeltaClass@@UAE_NAAVLinearBuffer@@ABVDurationClass@@@Z",
+          "pointer": "0x4074f5",
+          "resolved": "0x4a3c70",
+          "weak_external": null
+        },
+        {
+          "slot": "0x30",
+          "symbol": "?Write@DeltaClass@@UAE_NAAVLinearBuffer@@@Z",
+          "matched_symbol": "?Write@DeltaClass@@UAE_NAAVLinearBuffer@@@Z",
+          "pointer": "0x418525",
+          "resolved": "0x4a3c90",
+          "weak_external": null
+        },
+        {
+          "slot": "0x34",
+          "symbol": "?Unknown_34@DeltaClass@@UAEXPAV1@@Z",
+          "matched_symbol": "?Unknown_34@DeltaClass@@UAEXPAV1@@Z",
+          "pointer": "0x418fd9",
+          "resolved": "0x4a4ef0",
+          "weak_external": null
+        },
+        {
+          "slot": "0x38",
+          "symbol": "?Unknown_38@DeltaClass@@UAEXPAV1@@Z",
+          "matched_symbol": "?Unknown_38@DeltaClass@@UAEXPAV1@@Z",
+          "pointer": "0x407937",
+          "resolved": "0x4a4fb0",
+          "weak_external": null
+        },
+        {
+          "slot": "0x3c",
+          "symbol": "?Unknown_3C@DeltaClass@@UAEXPAV1@@Z",
+          "matched_symbol": "?Unknown_3C@DeltaClass@@UAEXPAV1@@Z",
+          "pointer": "0x418acf",
+          "resolved": "0x4a4f20",
+          "weak_external": null
+        },
+        {
+          "slot": "0x40",
+          "symbol": "?Unknown_40@DeltaClass@@UAEXPAV1@@Z",
+          "matched_symbol": "?Unknown_40@DeltaClass@@UAEXPAV1@@Z",
+          "pointer": "0x4110d6",
+          "resolved": "0x4a4f50",
+          "weak_external": null
+        },
+        {
+          "slot": "0x44",
+          "symbol": "?Unknown_44@DeltaClass@@UAEXPAV1@@Z",
+          "matched_symbol": "?Unknown_44@DeltaClass@@UAEXPAV1@@Z",
+          "pointer": "0x40e45d",
+          "resolved": "0x4a4f80",
+          "weak_external": null
+        },
+        {
+          "slot": "0x48",
+          "symbol": "?Initialize@DeltaContainer@@UAEXXZ",
+          "matched_symbol": "?Initialize@DeltaContainer@@UAEXXZ",
+          "pointer": "0x4082d3",
+          "resolved": "0x4a5170",
+          "weak_external": null
+        }
+      ]
+    },
+    {
+      "symbol": "??_7?$DeltaTemplateClass@H@@6B@",
+      "address": "0xb00d34",
+      "target_reference_offsets": [
+        "0x1b2"
+      ],
+      "slots": [
+        {
+          "slot": "0x0",
+          "symbol": "?Unknown_00@?$DeltaTemplateClass@H@@UAEXPAVKVEncoderClass@@@Z",
+          "matched_symbol": "?Unknown_00@?$DeltaTemplateClass@H@@UAEXPAVKVEncoderClass@@@Z",
+          "pointer": "0x410b95",
+          "resolved": "0x701290",
+          "weak_external": null
+        },
+        {
+          "slot": "0x4",
+          "symbol": "??_E?$DeltaTemplateClass@H@@UAEPAXI@Z",
+          "matched_symbol": "??_G?$DeltaTemplateClass@H@@UAEPAXI@Z",
+          "pointer": "0x40dd46",
+          "resolved": "0x700c20",
+          "weak_external": {
+            "fallback": "??_G?$DeltaTemplateClass@H@@UAEPAXI@Z",
+            "kind": 2
+          }
+        },
+        {
+          "slot": "0x8",
+          "symbol": "?Accept@DeltaClass@@UAEXAAVDeltaVisitorClass@@@Z",
+          "matched_symbol": "?Accept@DeltaClass@@UAEXAAVDeltaVisitorClass@@@Z",
+          "pointer": "0x4092fa",
+          "resolved": "0x4a4fe0",
+          "weak_external": null
+        },
+        {
+          "slot": "0xc",
+          "symbol": "?Unknown_0C@DeltaClass@@UAE_NAAVLinearBuffer@@@Z",
+          "matched_symbol": "?Unknown_0C@DeltaClass@@UAE_NAAVLinearBuffer@@@Z",
+          "pointer": "0x410b7c",
+          "resolved": "0x4a4ec0",
+          "weak_external": null
+        },
+        {
+          "slot": "0x10",
+          "symbol": "?Peek_Inv_Data@DeltaClass@@UAE_NAAVLinearBuffer@@ABVDurationClass@@@Z",
+          "matched_symbol": "?Peek_Inv_Data@DeltaClass@@UAE_NAAVLinearBuffer@@ABVDurationClass@@@Z",
+          "pointer": "0x413d0e",
+          "resolved": "0x4a4e80",
+          "weak_external": null
+        },
+        {
+          "slot": "0x14",
+          "symbol": "?Set_Parent@DeltaClass@@UAEXPAV1@HAAH@Z",
+          "matched_symbol": "?Set_Parent@DeltaClass@@UAEXPAV1@HAAH@Z",
+          "pointer": "0x406a9b",
+          "resolved": "0x4a5000",
+          "weak_external": null
+        },
+        {
+          "slot": "0x18",
+          "symbol": "?Unknown_18@DeltaClass@@UAEXXZ",
+          "matched_symbol": "?Unknown_18@DeltaClass@@UAEXXZ",
+          "pointer": "0x416e7d",
+          "resolved": "0x4a4db0",
+          "weak_external": null
+        },
+        {
+          "slot": "0x1c",
+          "symbol": "?Unknown_1C@DeltaClass@@UAEXXZ",
+          "matched_symbol": "?Unknown_1C@DeltaClass@@UAEXXZ",
+          "pointer": "0x412620",
+          "resolved": "0x4a4dd0",
+          "weak_external": null
+        },
+        {
+          "slot": "0x20",
+          "symbol": "?Unknown_20@DeltaClass@@UAEXXZ",
+          "matched_symbol": "?Unknown_20@DeltaClass@@UAEXXZ",
+          "pointer": "0x40f42f",
+          "resolved": "0x4a4df0",
+          "weak_external": null
+        },
+        {
+          "slot": "0x24",
+          "symbol": "?As_Delta@DeltaClass@@UAEPAV1@XZ",
+          "matched_symbol": "?As_Delta@DeltaClass@@UAEPAV1@XZ",
+          "pointer": "0x402e4b",
+          "resolved": "0x4a3c50",
+          "weak_external": null
+        },
+        {
+          "slot": "0x28",
+          "symbol": "?As_Container@DeltaClass@@UAEPAVDeltaContainer@@XZ",
+          "matched_symbol": "?As_Container@DeltaClass@@UAEPAVDeltaContainer@@XZ",
+          "pointer": "0x409fe3",
+          "resolved": "0x4a4e30",
+          "weak_external": null
+        },
+        {
+          "slot": "0x2c",
+          "symbol": "?Read@?$DeltaTemplateClass@H@@UAE_NAAVLinearBuffer@@ABVDurationClass@@@Z",
+          "matched_symbol": "?Read@?$DeltaTemplateClass@H@@UAE_NAAVLinearBuffer@@ABVDurationClass@@@Z",
+          "pointer": "0x41387c",
+          "resolved": "0x7013f0",
+          "weak_external": null
+        },
+        {
+          "slot": "0x30",
+          "symbol": "?Write@?$DeltaTemplateClass@H@@UAE_NAAVLinearBuffer@@@Z",
+          "matched_symbol": "?Write@?$DeltaTemplateClass@H@@UAE_NAAVLinearBuffer@@@Z",
+          "pointer": "0x4034f4",
+          "resolved": "0x701460",
+          "weak_external": null
+        },
+        {
+          "slot": "0x34",
+          "symbol": "?Unknown_34@DeltaClass@@UAEXPAV1@@Z",
+          "matched_symbol": "?Unknown_34@DeltaClass@@UAEXPAV1@@Z",
+          "pointer": "0x418fd9",
+          "resolved": "0x4a4ef0",
+          "weak_external": null
+        },
+        {
+          "slot": "0x38",
+          "symbol": "?Unknown_38@DeltaClass@@UAEXPAV1@@Z",
+          "matched_symbol": "?Unknown_38@DeltaClass@@UAEXPAV1@@Z",
+          "pointer": "0x407937",
+          "resolved": "0x4a4fb0",
+          "weak_external": null
+        },
+        {
+          "slot": "0x3c",
+          "symbol": "?Unknown_3C@DeltaClass@@UAEXPAV1@@Z",
+          "matched_symbol": "?Unknown_3C@DeltaClass@@UAEXPAV1@@Z",
+          "pointer": "0x418acf",
+          "resolved": "0x4a4f20",
+          "weak_external": null
+        },
+        {
+          "slot": "0x40",
+          "symbol": "?Unknown_40@DeltaClass@@UAEXPAV1@@Z",
+          "matched_symbol": "?Unknown_40@DeltaClass@@UAEXPAV1@@Z",
+          "pointer": "0x4110d6",
+          "resolved": "0x4a4f50",
+          "weak_external": null
+        },
+        {
+          "slot": "0x44",
+          "symbol": "?Unknown_44@DeltaClass@@UAEXPAV1@@Z",
+          "matched_symbol": "?Unknown_44@DeltaClass@@UAEXPAV1@@Z",
+          "pointer": "0x40e45d",
+          "resolved": "0x4a4f80",
+          "weak_external": null
+        }
+      ]
+    },
+    {
+      "symbol": "??_7DeltaCategoryClass@@6B@",
+      "address": "0xb014a0",
+      "target_reference_offsets": [
+        "0x1e8"
+      ],
+      "slots": [
+        {
+          "slot": "0x0",
+          "symbol": "?Unknown_00@DeltaContainer@@UAEXPAVKVEncoderClass@@@Z",
+          "matched_symbol": "?Unknown_00@DeltaContainer@@UAEXPAVKVEncoderClass@@@Z",
+          "pointer": "0x402829",
+          "resolved": "0x4a55d0",
+          "weak_external": null
+        },
+        {
+          "slot": "0x4",
+          "symbol": "??_EDeltaCategoryClass@@UAEPAXI@Z",
+          "matched_symbol": "??_GDeltaCategoryClass@@UAEPAXI@Z",
+          "pointer": "0x414d53",
+          "resolved": "0x6fb530",
+          "weak_external": {
+            "fallback": "??_GDeltaCategoryClass@@UAEPAXI@Z",
+            "kind": 2
+          }
+        },
+        {
+          "slot": "0x8",
+          "symbol": "?Accept@DeltaContainer@@UAEXAAVDeltaVisitorClass@@@Z",
+          "matched_symbol": "?Accept@DeltaContainer@@UAEXAAVDeltaVisitorClass@@@Z",
+          "pointer": "0x40eb10",
+          "resolved": "0x4a5650",
+          "weak_external": null
+        },
+        {
+          "slot": "0xc",
+          "symbol": "?Unknown_0C@DeltaContainer@@UAE_NAAVLinearBuffer@@@Z",
+          "matched_symbol": "?Unknown_0C@DeltaContainer@@UAE_NAAVLinearBuffer@@@Z",
+          "pointer": "0x40d7d3",
+          "resolved": "0x4a5270",
+          "weak_external": null
+        },
+        {
+          "slot": "0x10",
+          "symbol": "?Peek_Inv_Data@DeltaContainer@@UAE_NAAVLinearBuffer@@ABVDurationClass@@@Z",
+          "matched_symbol": "?Peek_Inv_Data@DeltaContainer@@UAE_NAAVLinearBuffer@@ABVDurationClass@@@Z",
+          "pointer": "0x40ac77",
+          "resolved": "0x4a5300",
+          "weak_external": null
+        },
+        {
+          "slot": "0x14",
+          "symbol": "?Set_Parent@DeltaContainer@@UAEXPAVDeltaClass@@HAAH@Z",
+          "matched_symbol": "?Set_Parent@DeltaContainer@@UAEXPAVDeltaClass@@HAAH@Z",
+          "pointer": "0x413b88",
+          "resolved": "0x4a51a0",
+          "weak_external": null
+        },
+        {
+          "slot": "0x18",
+          "symbol": "?Unknown_18@DeltaContainer@@UAEXXZ",
+          "matched_symbol": "?Unknown_18@DeltaContainer@@UAEXXZ",
+          "pointer": "0x402185",
+          "resolved": "0x4a5410",
+          "weak_external": null
+        },
+        {
+          "slot": "0x1c",
+          "symbol": "?Unknown_1C@DeltaContainer@@UAEXXZ",
+          "matched_symbol": "?Unknown_1C@DeltaContainer@@UAEXXZ",
+          "pointer": "0x4100b4",
+          "resolved": "0x4a5490",
+          "weak_external": null
+        },
+        {
+          "slot": "0x20",
+          "symbol": "?Unknown_20@DeltaContainer@@UAEXXZ",
+          "matched_symbol": "?Unknown_20@DeltaContainer@@UAEXXZ",
+          "pointer": "0x4019dd",
+          "resolved": "0x4a53a0",
+          "weak_external": null
+        },
+        {
+          "slot": "0x24",
+          "symbol": "?As_Delta@DeltaClass@@UAEPAV1@XZ",
+          "matched_symbol": "?As_Delta@DeltaClass@@UAEPAV1@XZ",
+          "pointer": "0x402e4b",
+          "resolved": "0x4a3c50",
+          "weak_external": null
+        },
+        {
+          "slot": "0x28",
+          "symbol": "?As_Container@DeltaContainer@@UAEPAV1@XZ",
+          "matched_symbol": "?As_Container@DeltaContainer@@UAEPAV1@XZ",
+          "pointer": "0x417ee5",
+          "resolved": "0x4a3cb0",
+          "weak_external": null
+        },
+        {
+          "slot": "0x2c",
+          "symbol": "?Read@DeltaClass@@UAE_NAAVLinearBuffer@@ABVDurationClass@@@Z",
+          "matched_symbol": "?Read@DeltaClass@@UAE_NAAVLinearBuffer@@ABVDurationClass@@@Z",
+          "pointer": "0x4074f5",
+          "resolved": "0x4a3c70",
+          "weak_external": null
+        },
+        {
+          "slot": "0x30",
+          "symbol": "?Write@DeltaClass@@UAE_NAAVLinearBuffer@@@Z",
+          "matched_symbol": "?Write@DeltaClass@@UAE_NAAVLinearBuffer@@@Z",
+          "pointer": "0x418525",
+          "resolved": "0x4a3c90",
+          "weak_external": null
+        },
+        {
+          "slot": "0x34",
+          "symbol": "?Unknown_34@DeltaClass@@UAEXPAV1@@Z",
+          "matched_symbol": "?Unknown_34@DeltaClass@@UAEXPAV1@@Z",
+          "pointer": "0x418fd9",
+          "resolved": "0x4a4ef0",
+          "weak_external": null
+        },
+        {
+          "slot": "0x38",
+          "symbol": "?Unknown_38@DeltaClass@@UAEXPAV1@@Z",
+          "matched_symbol": "?Unknown_38@DeltaClass@@UAEXPAV1@@Z",
+          "pointer": "0x407937",
+          "resolved": "0x4a4fb0",
+          "weak_external": null
+        },
+        {
+          "slot": "0x3c",
+          "symbol": "?Unknown_3C@DeltaClass@@UAEXPAV1@@Z",
+          "matched_symbol": "?Unknown_3C@DeltaClass@@UAEXPAV1@@Z",
+          "pointer": "0x418acf",
+          "resolved": "0x4a4f20",
+          "weak_external": null
+        },
+        {
+          "slot": "0x40",
+          "symbol": "?Unknown_40@DeltaClass@@UAEXPAV1@@Z",
+          "matched_symbol": "?Unknown_40@DeltaClass@@UAEXPAV1@@Z",
+          "pointer": "0x4110d6",
+          "resolved": "0x4a4f50",
+          "weak_external": null
+        },
+        {
+          "slot": "0x44",
+          "symbol": "?Unknown_44@DeltaClass@@UAEXPAV1@@Z",
+          "matched_symbol": "?Unknown_44@DeltaClass@@UAEXPAV1@@Z",
+          "pointer": "0x40e45d",
+          "resolved": "0x4a4f80",
+          "weak_external": null
+        },
+        {
+          "slot": "0x48",
+          "symbol": "?Initialize@DeltaContainer@@UAEXXZ",
+          "matched_symbol": "?Initialize@DeltaContainer@@UAEXXZ",
+          "pointer": "0x4082d3",
+          "resolved": "0x4a5170",
+          "weak_external": null
+        }
+      ]
+    },
+    {
+      "symbol": "??_7DeltaPrimaryCategoryClass@@6B@",
+      "address": "0xb01444",
+      "target_reference_offsets": [
+        "0x25d"
+      ],
+      "slots": [
+        {
+          "slot": "0x0",
+          "symbol": "?Unknown_00@DeltaContainer@@UAEXPAVKVEncoderClass@@@Z",
+          "matched_symbol": "?Unknown_00@DeltaContainer@@UAEXPAVKVEncoderClass@@@Z",
+          "pointer": "0x402829",
+          "resolved": "0x4a55d0",
+          "weak_external": null
+        },
+        {
+          "slot": "0x4",
+          "symbol": "??_EDeltaPrimaryCategoryClass@@UAEPAXI@Z",
+          "matched_symbol": "??_GDeltaPrimaryCategoryClass@@UAEPAXI@Z",
+          "pointer": "0x407045",
+          "resolved": "0x6fb650",
+          "weak_external": {
+            "fallback": "??_GDeltaPrimaryCategoryClass@@UAEPAXI@Z",
+            "kind": 2
+          }
+        },
+        {
+          "slot": "0x8",
+          "symbol": "?Accept@DeltaContainer@@UAEXAAVDeltaVisitorClass@@@Z",
+          "matched_symbol": "?Accept@DeltaContainer@@UAEXAAVDeltaVisitorClass@@@Z",
+          "pointer": "0x40eb10",
+          "resolved": "0x4a5650",
+          "weak_external": null
+        },
+        {
+          "slot": "0xc",
+          "symbol": "?Unknown_0C@DeltaContainer@@UAE_NAAVLinearBuffer@@@Z",
+          "matched_symbol": "?Unknown_0C@DeltaContainer@@UAE_NAAVLinearBuffer@@@Z",
+          "pointer": "0x40d7d3",
+          "resolved": "0x4a5270",
+          "weak_external": null
+        },
+        {
+          "slot": "0x10",
+          "symbol": "?Peek_Inv_Data@DeltaContainer@@UAE_NAAVLinearBuffer@@ABVDurationClass@@@Z",
+          "matched_symbol": "?Peek_Inv_Data@DeltaContainer@@UAE_NAAVLinearBuffer@@ABVDurationClass@@@Z",
+          "pointer": "0x40ac77",
+          "resolved": "0x4a5300",
+          "weak_external": null
+        },
+        {
+          "slot": "0x14",
+          "symbol": "?Set_Parent@DeltaContainer@@UAEXPAVDeltaClass@@HAAH@Z",
+          "matched_symbol": "?Set_Parent@DeltaContainer@@UAEXPAVDeltaClass@@HAAH@Z",
+          "pointer": "0x413b88",
+          "resolved": "0x4a51a0",
+          "weak_external": null
+        },
+        {
+          "slot": "0x18",
+          "symbol": "?Unknown_18@DeltaContainer@@UAEXXZ",
+          "matched_symbol": "?Unknown_18@DeltaContainer@@UAEXXZ",
+          "pointer": "0x402185",
+          "resolved": "0x4a5410",
+          "weak_external": null
+        },
+        {
+          "slot": "0x1c",
+          "symbol": "?Unknown_1C@DeltaContainer@@UAEXXZ",
+          "matched_symbol": "?Unknown_1C@DeltaContainer@@UAEXXZ",
+          "pointer": "0x4100b4",
+          "resolved": "0x4a5490",
+          "weak_external": null
+        },
+        {
+          "slot": "0x20",
+          "symbol": "?Unknown_20@DeltaContainer@@UAEXXZ",
+          "matched_symbol": "?Unknown_20@DeltaContainer@@UAEXXZ",
+          "pointer": "0x4019dd",
+          "resolved": "0x4a53a0",
+          "weak_external": null
+        },
+        {
+          "slot": "0x24",
+          "symbol": "?As_Delta@DeltaClass@@UAEPAV1@XZ",
+          "matched_symbol": "?As_Delta@DeltaClass@@UAEPAV1@XZ",
+          "pointer": "0x402e4b",
+          "resolved": "0x4a3c50",
+          "weak_external": null
+        },
+        {
+          "slot": "0x28",
+          "symbol": "?As_Container@DeltaContainer@@UAEPAV1@XZ",
+          "matched_symbol": "?As_Container@DeltaContainer@@UAEPAV1@XZ",
+          "pointer": "0x417ee5",
+          "resolved": "0x4a3cb0",
+          "weak_external": null
+        },
+        {
+          "slot": "0x2c",
+          "symbol": "?Read@DeltaClass@@UAE_NAAVLinearBuffer@@ABVDurationClass@@@Z",
+          "matched_symbol": "?Read@DeltaClass@@UAE_NAAVLinearBuffer@@ABVDurationClass@@@Z",
+          "pointer": "0x4074f5",
+          "resolved": "0x4a3c70",
+          "weak_external": null
+        },
+        {
+          "slot": "0x30",
+          "symbol": "?Write@DeltaClass@@UAE_NAAVLinearBuffer@@@Z",
+          "matched_symbol": "?Write@DeltaClass@@UAE_NAAVLinearBuffer@@@Z",
+          "pointer": "0x418525",
+          "resolved": "0x4a3c90",
+          "weak_external": null
+        },
+        {
+          "slot": "0x34",
+          "symbol": "?Unknown_34@DeltaClass@@UAEXPAV1@@Z",
+          "matched_symbol": "?Unknown_34@DeltaClass@@UAEXPAV1@@Z",
+          "pointer": "0x418fd9",
+          "resolved": "0x4a4ef0",
+          "weak_external": null
+        },
+        {
+          "slot": "0x38",
+          "symbol": "?Unknown_38@DeltaClass@@UAEXPAV1@@Z",
+          "matched_symbol": "?Unknown_38@DeltaClass@@UAEXPAV1@@Z",
+          "pointer": "0x407937",
+          "resolved": "0x4a4fb0",
+          "weak_external": null
+        },
+        {
+          "slot": "0x3c",
+          "symbol": "?Unknown_3C@DeltaClass@@UAEXPAV1@@Z",
+          "matched_symbol": "?Unknown_3C@DeltaClass@@UAEXPAV1@@Z",
+          "pointer": "0x418acf",
+          "resolved": "0x4a4f20",
+          "weak_external": null
+        },
+        {
+          "slot": "0x40",
+          "symbol": "?Unknown_40@DeltaClass@@UAEXPAV1@@Z",
+          "matched_symbol": "?Unknown_40@DeltaClass@@UAEXPAV1@@Z",
+          "pointer": "0x4110d6",
+          "resolved": "0x4a4f50",
+          "weak_external": null
+        },
+        {
+          "slot": "0x44",
+          "symbol": "?Unknown_44@DeltaClass@@UAEXPAV1@@Z",
+          "matched_symbol": "?Unknown_44@DeltaClass@@UAEXPAV1@@Z",
+          "pointer": "0x40e45d",
+          "resolved": "0x4a4f80",
+          "weak_external": null
+        },
+        {
+          "slot": "0x48",
+          "symbol": "?Initialize@DeltaContainer@@UAEXXZ",
+          "matched_symbol": "?Initialize@DeltaContainer@@UAEXXZ",
+          "pointer": "0x4082d3",
+          "resolved": "0x4a5170",
+          "weak_external": null
+        }
+      ]
+    }
+  ],
+  "slots_checked": 94,
+  "basis": "Global reference fields independently established from distinct already-exact constructors and initializer; all table slots checked through actual retail pointers/thunks and exact symbol-address context. No data address was assigned solely from the target reference."
+}

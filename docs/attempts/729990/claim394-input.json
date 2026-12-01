@@ -1,0 +1,36 @@
+{
+  "format": "claim-source-replay-v1",
+  "target": "0x729990",
+  "classification": "one target-specific compiled hypothesis",
+  "source_provenance": {
+    "run": "default1",
+    "base_revision": "bdc1f1f1c8e34b0162c4dade3834900ce2b93a8a",
+    "inputs": [
+      {
+        "unit": "app/client/unknown_7294d0.cpp",
+        "base_sha256": "4ed112ee045b10c7db9e7c292a5595edc736212e204a9769f1be4305ea7841b6",
+        "input_sha256": "787eb9b88fa680b11305727b077fc6d17d419ac62182ce981a2069d44dd003de",
+        "edits": [
+          {
+            "start": 405,
+            "end": 406,
+            "text": "LegoModelInfoStruct::LegoModelInfoStruct(void) : AssetId(-1), Model(NULL) {}\n"
+          }
+        ]
+      },
+      {
+        "unit": "app/client/unknown_7294d0.h",
+        "base_sha256": "58b3362f5b0c8681c0138aabca00fa6f6922f4f73204d9c5818c4d2f01215b50",
+        "input_sha256": "14d999730513eec5111b0741ea6af31c3d45066a178037b8de8ebdc1b5ae595e",
+        "edits": [
+          {
+            "start": 805,
+            "end": 862,
+            "text": "\tLegoModelInfoStruct(void); // NAME 2 builder\n"
+          }
+        ]
+      }
+    ],
+    "replay_verified": true
+  }
+}
