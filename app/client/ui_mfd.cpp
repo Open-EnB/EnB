@@ -580,7 +580,7 @@ void MFDInterface::Update_Line(InfoLineStruct &line, bool force)
 	line.Font->Change_Text(str.c_str(), 0);
 }
 
-// NOT EXACT: 0x5BD540, inline budget: the client calls 0x5BDED0's two finds (case 10) where ours inlines 0x5BE330
+// NOT EXACT: 0x5BD540, inline budget: case 12 inlines Set_SP_Percent where the client calls 0x5BE120 (one dead read in Set_SP_Percent sends it out of line, leaving 2 order-only rows in the inlined Set_Turn_To, but 0x5BDED0 then calls it out of line too)
 void MFDInterface::Get_Value(int type, UIMFDValueStruct &value)
 {
 	value.Flags = 0;
@@ -701,11 +701,11 @@ void MFDInterface::Set_Dir(UIMFDValueStruct &value)
 	value.Flags |= 4;
 }
 
-// NOT EXACT: 0x5BDDF0, the first matrix is read through eax where the client reads its slot (frame)
+// NOT EXACT: 0x5BDDF0, frame 0x60 against the client's 0x30 (the heading written in place, as Get_Value's inlined case 6 needs; through Get_Heading the frame is the client's but a register differs and case 6 calls it out of line)
 void MFDInterface::Set_Same_Dir(UIMFDValueStruct &value)
 {
 	if (value.Target != value.Self) {
-		int dir = Get_Heading(value.Self->Unknown_28(true));
+		Matrix3D m = value.Self->Unknown_28(true); int dir = (int)(atan2(m[0][0], m[1][0]) * MFD_RAD_TO_DEG + 360.0) % 360;	// NAME 2 builder [m]: what it holds; NAME 2 builder [dir]: what it holds (as Set_Dir's heading)
 		Set_Dir(value);
 		value.Int = (value.Int - dir + 540) % 360 - 180;
 		value.Flags = (value.Flags & ~4) | 0x40;
