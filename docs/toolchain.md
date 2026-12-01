@@ -150,6 +150,24 @@ had a different start time, and one 10 h old, and kept one held by the live `cla
 `create 2` made `enb-vc6-02`/`03`, `reclaim --prune` destroyed `03` (keep 2) and `destroy
 enb-vc6-02` the other, VM, disk and config folder each gone, non-pool VMs untouched.
 
+### 1.4 A Mac host: Parallels Desktop (2026-11-30)
+
+`pool.py` and `vc6.py` drive Parallels with `prlctl` when not on Windows (32945ab6e: linked clones of
+`template_vm`, `.pvm` bundles in `pool_dir`; the repository mapped to `C:\EnBDevelopment\<its folder name>` in the VM).
+`vc6.py discover` reads the running VMs' addresses from `prlctl list -i` (empty while a VM resumes: run it once
+the VM answers). The VM's `cl.exe` is 12.00.8804, SP4's driver (§1.2): its objects stamp 8799 like the Windows VMs'.
+Besides `.work/vc6_config.json`, a Mac needs:
+
+| What | Why |
+|---|---|
+| `ENB_RETAIL_INSTALL` = a folder holding `release/client.exe` (a copy of retail) | `clientimage.py`'s default is the Windows install path |
+| `capstone` for the system `python3` (`python3 -m pip install --user capstone`) | `clientimage.function_starts` (verify's short-function matching) |
+| `ENB_DEV_ROOT` = the workstation's `EnBDevelopment` share (read only), when a tool reads the SDK or EA trees | `roots.py` (e.g. `stl30.py`'s SGI 3.0 headers) |
+
+Measured (2026-11-30, one VM `enb-vc6-01`, MacBook host): the full `verify.py` 379 s; its ledger equal to the
+Windows run's (0 gained, 0 lost, every shard byte-identical) once `libdefs.dest` split `LIB_TREE`'s Windows-style
+paths (before: wlib / wnet never synced, 47 app compile errors).
+
 ## 2. Third-party SDKs (D5)
 
 Cloned to `C:\EnBDevelopment\SDK` (outside the repository, like the EA clones). The sources below

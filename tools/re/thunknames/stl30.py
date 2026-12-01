@@ -40,7 +40,7 @@ sys.path.insert(0, os.path.join(HERE, '..', '..', 'vc6'))
 import paths  # noqa: E402  (also puts tools/re on sys.path)
 import roots  # noqa: E402
 
-FAMILY = re.compile(r'hashtable@|_Hashtable_|hash_map@|hash_set@')
+FAMILY = re.compile(r'hashtable@|_Hashtable_|__hashtable_|hash_map@|hash_set@')
 FORMS = {'D': '_Bucket_allocator<node*>', 'F': '::FastSTLAllocator<node*>',
          'SC': 'QqBucketAllocSC<node*>', 'SS': 'QqBucketAllocSS<node*>',
          'GC': '::QqBucketAllocGC<node*>', 'GS': '::QqBucketAllocGS<node*>'}
