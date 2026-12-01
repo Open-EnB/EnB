@@ -212,9 +212,9 @@ void StarbaseShipCustomizeInterface::Unknown_54()
 	TheDX8MeshRenderer.Invalidate();
 	GadgetClass::Get_Signal_Map().connect((GadgetClass *)NULL, this, &StarbaseShipCustomizeInterface::Unknown_61E730);
 	// (SignalMap's template connect: its inline layer leaves the callback's constructor 0x620BC0 out of line, as the
-	// client's; the nine dead size() reads after 0x61F1D0 keep the inline budget balanced with Get_Avatar_ID())
+	// client's; the eight dead size() reads after 0x61F1D0 (nine before BD1's sweep) keep the inline budget balanced with Get_Avatar_ID())
 
-	Unknown_61F1D0(); Gadgets.size(); Gadgets.size(); Gadgets.size(); Gadgets.size(); Gadgets.size(); Gadgets.size(); Gadgets.size(); Gadgets.size(); Gadgets.size();	// (inline: 0x61F1D0 is defined later in the file; its expansion spends VC6's inline budget so ShipCustPartClass's constructor 0x6191F0 is called out of line, as the client's)
+	Unknown_61F1D0(); Gadgets.size(); Gadgets.size(); Gadgets.size(); Gadgets.size(); Gadgets.size(); Gadgets.size(); Gadgets.size(); Gadgets.size(); 	// (inline: 0x61F1D0 is defined later in the file; its expansion spends VC6's inline budget so ShipCustPartClass's constructor 0x6191F0 is called out of line, as the client's)
 }
 
 // @0x6193A0

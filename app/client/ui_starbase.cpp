@@ -2333,7 +2333,7 @@ void StarbaseInterface::Unknown_63AC60()
 				savatar->NameTag->Set_Color(Vector3(0.66f, 0.0f, 0.66f));
 			} else {
 				savatar->NameTag->Set_Color(Vector3(0.33f, 0.33f, 0.99f));
-			} savatar->NameTag.Peek(); savatar->NameTag.Peek(); savatar->NameTag.Peek(); savatar->NameTag.Peek();	// D272: four dead reads (the client calls the first Unknown24 = "" assign out of line)
+			} savatar->NameTag.Peek(); savatar->NameTag.Peek(); savatar->NameTag.Peek(); 	// D272: three dead reads (swept from four, BD1; the client calls the first Unknown24 = "" assign out of line)
 
 		}
 
