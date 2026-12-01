@@ -26,6 +26,7 @@ class TextureClass;
 class Vector3;
 class SlotDataClass;
 class SkillRenderClass; class SlotDataInterface;
+void Unknown_6A93E0(const char *value, std::string &string);	const char *Unknown_6A9660(const char *serial_string, std::string &string);	// 0x6A93E0 / 0x6A9660 (skill_render.cpp's too; above the class: as the header's last declaration, right before duration.h's template, VC6 fails C1001 at duration.h(25) in inv_render.cpp)  // NAME 1 neutral [Unknown_6A93E0 1 neutral, Unknown_6A9660 1 neutral, value 1 neutral, string 1 neutral, serial_string 1 neutral, string 1 neutral]: 0x6A93E0 appends '<value/>' to string, 0x6A9660 reads one such field back; six descriptive names missed the thunk order (D10)
 
 class SlotDataRenderClass : public RefCountClass	// NAME 2 d24: class-from-file (D24) for app\Client\slot_data_render.cpp
 {
