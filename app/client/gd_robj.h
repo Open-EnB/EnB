@@ -43,7 +43,7 @@ public:
 	virtual void Unknown_78();											// +0x78 0x66C630 (the flash stopped, the model out of its scene)
 	virtual void Unknown_7C(int arg) {}									// +0x7C 0x51AD40 (ui_scut.cpp's 0x611BD0 passes the shortcut bar the gadget goes onto)  // NAME 1 [arg]: neutral
 	virtual void Unknown_80(int arg) {}									// +0x80 0x51AD60 (0x611BD0: the bar it comes off)  // NAME 1 [arg]: neutral
-	virtual void Unknown_84(int arg) {}									// +0x84 0x51AD80 (the shortcut bar's proxy button showing the gadget passes itself, every frame: 0x66CB50)  // NAME 1 [arg]: neutral
+	virtual void Unknown_84(GadgetClass *scut_gadg) {}						// +0x84 0x51AD80 (the shortcut bar's proxy button showing the gadget passes itself, every frame: 0x66CB50)  // NAME 1 neutral [scut_gadg 5 assert]: 0x671150's FAIL_IF '!scut_gadg' (was int arg)
 	virtual bool Is_On_Shortcut_Bar() { return(false); }						// +0x88 0x51ADA0	// NAME 5 thunk confirmed; was Unknown_88
 	virtual void Unknown_8C(bool hidden);									// +0x8C 0x66C3F0 (the model and the style hidden)  // NAME 3 agree qwen+sonnet [hidden]; was on: neutral
 	virtual void Set_Texture(class TextureClass *texture);									// +0x90 0x66C470 (ro_funcs.cpp's 0x495FD0 on the model, index 0)  // NAME 5 thunk [texture 3 agree]: ro_funcs.cpp's parameter (ui_chat_panel.cpp passes a texture) / thunk order confirmed, binary.md 5.11

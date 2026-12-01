@@ -30,7 +30,7 @@ class FontSysCursor;
 class Font32Bit;
 
 // The text gadgets' flags (the constructors' flags argument, UnknownTextGadgetClass +0x7C): constants in .rdata
-// 0xB08C90-0xB08CC4 (1, 2, 4 ... 0x1000, then 0x2C0), defined in gadget.cpp (interim, D137; textgadg.cpp loads them)
+// 0xB08C90-0xB08CC4 (1, 2, 4 ... 0x1000, then 0x2C0), defined in stredit.cpp (its .rdata place; textgadg.cpp loads them)
 extern const int Unknown_B08C90;			// 0xB08C90 (0x1)  // NAME 1: neutral (D10)
 extern const int Unknown_B08C94;			// 0xB08C94 (0x2)  // NAME 1: neutral (D10)
 extern const int Unknown_B08C98;			// 0xB08C98 (0x4: StringEditClass's digits)  // NAME 1: neutral (D10)

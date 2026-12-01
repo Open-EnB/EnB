@@ -1,5 +1,5 @@
 // Earth & Beyond client (reconstruction): app\client\intrface.cpp. Notes at the end of the file.
-#define __INTRFACE_MEMBERS	// intrface.h's members typed (the windows still cast the +0x4C array)
+
 #include "intrface.h"
 #include "sclient.h"
 #include "gadget.h"
@@ -64,9 +64,9 @@ SignalMap &InterfaceClass::Get_Signal_Map()	// 0x540A20: the interfaces' own sig
 
 
 
-InterfaceClass::InterfaceClass(UIViewClass *view, int unknown) :
+InterfaceClass::InterfaceClass(UIViewClass *view, SceneClass *scene) :
 	Client(NULL),
-	Unknown44(unknown),
+	Scene(scene),
 	View(view),
 	Unknown70(NULL),
 	SortMode(0),
@@ -74,8 +74,8 @@ InterfaceClass::InterfaceClass(UIViewClass *view, int unknown) :
 	Active(false),
 	PartialDeactivatedGadget(NULL)
 {
-	if (Unknown44) {
-		((RefCountClass *)Unknown44)->Add_Ref();
+	if (Scene) {
+		Scene->Add_Ref();
 	}
 	Unknown70 = new InterfaceKeyHandlerClass(this);
 	if (View) {
@@ -100,7 +100,7 @@ void InterfaceClass::Unknown_60()
 
 InterfaceClass::InterfaceClass(ClientClass *client) :
 	Client(client),
-	Unknown44(0),
+	Scene(0),
 	View(NULL),
 	Unknown70(NULL),
 	SortMode(0),
@@ -143,9 +143,9 @@ InterfaceClass::~InterfaceClass()
 		Deactivate();
 	}
 	Unknown70->Release_Ref();
-	if (Unknown44) {
-		((RefCountClass *)Unknown44)->Release_Ref();
-		Unknown44 = 0;
+	if (Scene) {
+		Scene->Release_Ref();
+		Scene = 0;
 	}
 	GadgetClass::Get_Signal_Map().Remove((void *)this, this, &InterfaceClass::On_Gadget_Group_To_Front, GadgetGroupToFrontEvent(NULL));
 }
@@ -175,7 +175,7 @@ InterfaceClass::~InterfaceClass()
 void InterfaceClass::Activate()
 {
 	G_ASSERT(!PartialDeactivatedGadget);
-	if (!Active && View && Unknown44) {
+	if (!Active && View && Scene) {
 		InterfaceSortScopeClass sort(this);
 		InterfaceSceneClass *scene = View ? (InterfaceSceneClass *)View->Unknown_50() : NULL;	// NAME 3 agree qwen+sonnet
 		InterfaceStaticSortListClass *issl = scene ? scene->SSL : NULL;
@@ -194,12 +194,12 @@ void InterfaceClass::Activate()
 		issl->Interface_To_Front(this);
 		Unknown58.Activate();
 		Unknown64.Activate(View->Get_Unknown04(), Unknown70, Unknown78);
-		ControlKeysManager *manager = ControlKeysManager::Get((SpaceClientClass *)(Client ? ((ClientClass *)Client)->As_Space_Client() : 0));
+		ControlKeysManager *manager = ControlKeysManager::Get((SpaceClientClass *)(Client ? Client->As_Space_Client() : 0));	// NAME 2 builder: holds ControlKeysManager::Get((SpaceClientClass *)(Client ? Client->As_Space_Client() : 0))
 		Add_Keys(manager);
 		if (manager) {
 			ControlKeysManager::Get_Signal_Map().Add(manager, this, &InterfaceClass::On_Keys_Saved);
 		}
-		Unknown4C.Activate(View->Get_Unknown04(), Unknown70, this);
+		KeyList.Activate(View->Get_Unknown04(), Unknown70, this);
 		Active = true;
 	}
 }
@@ -225,8 +225,8 @@ void InterfaceClass::Deactivate()
 {
 	G_ASSERT(!PartialDeactivatedGadget);
 	if (Active) {
-		ControlKeysManager *manager = ControlKeysManager::Get((SpaceClientClass *)(Client ? ((ClientClass *)Client)->As_Space_Client() : 0));
-		Unknown4C.Deactivate(View->Get_Unknown04(), this);
+		ControlKeysManager *manager = ControlKeysManager::Get((SpaceClientClass *)(Client ? Client->As_Space_Client() : 0));	// NAME 2 builder: holds ControlKeysManager::Get((SpaceClientClass *)(Client ? Client->As_Space_Client() : 0))
+		KeyList.Deactivate(View->Get_Unknown04(), this);
 		if (manager) {
 			ControlKeysManager::Get_Signal_Map().Remove(manager, this, &InterfaceClass::On_Keys_Saved, KeysSavedEvent());
 		}
@@ -295,7 +295,7 @@ void InterfaceClass::Unknown_7C(UIViewClass *view, bool arg)
 		if (!Client && View->Unknown_20()) {
 			Client = (ClientClass *)((Unknown65B810ViewClass *)View->Unknown_20())->Get_Client();
 		}
-		REF_PTR_SET(((RefCountClass *&)Unknown44), ((RefCountClass *)View->Unknown_50()));
+		REF_PTR_SET(Scene, ((SceneClass *)View->Unknown_50()));
 		Unknown64.Unknown_687360(View);
 		Unknown58.Unknown_686F10(View->Unknown_50());
 		View->Unknown_6B4940(this);
@@ -303,7 +303,7 @@ void InterfaceClass::Unknown_7C(UIViewClass *view, bool arg)
 			Activate();
 		}
 	} else {
-		REF_PTR_RELEASE(((RefCountClass *&)Unknown44));
+		REF_PTR_RELEASE(Scene);
 	}
 }
 
@@ -399,10 +399,10 @@ InterfaceStaticSortListClass *InterfaceClass::Get_Static_Sort_List()
 void InterfaceClass::On_Keys_Saved(KeysSavedEvent *event, ControlKeysManager *key_manager)
 {
 	FAIL_IF(!key_manager) return;
-	Unknown4C.Deactivate(View->Get_Unknown04(), this);
+	KeyList.Deactivate(View->Get_Unknown04(), this);
 	Remove_Control_Keys(key_manager);
 	Add_Keys(key_manager);
-	Unknown4C.Activate(View->Get_Unknown04(), Unknown70, this);
+	KeyList.Activate(View->Get_Unknown04(), Unknown70, this);
 }
 
 

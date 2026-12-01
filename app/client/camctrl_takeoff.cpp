@@ -18,9 +18,9 @@
 #include "enbscene.h"
 #include "..\main\unknown_4441e0.h"	// The_Camera_Random (0xBDB1C0)
 
+static inline void Unknown_Set_Unknown14(WarpCameraModuleClass *module, bool value) { module->Unknown14 = value; } static inline void Unknown_Set_Target_ID(WarpCameraModuleClass *module, int id) { module->TargetID = id; }	// (0x796920 stores the module's flag and target id through inline setters, stand-ins for the module's own: stored plainly the tail's scratch registers rotate against the client's at 0x79707A)  // NAME 1 neutral [Unknown_Set_Unknown14, Unknown_Set_Target_ID, module 2, value 2, module 2, id 2]: stand-ins for inline setters of WarpCameraModuleClass, no client address
 
-
-
+static const float Unknown_B050B0 = 5000.0f;	// 0xB050B0 (0x796920's sweep length and no-hit rise: its four reads are the client's only ones of this address, and the rise loads it before Unknown30.Z at 0x796F25, a memory operand, not a literal)  // NAME 1 neutral: after its address
 
 
 // @0x7961B0
@@ -112,7 +112,7 @@ void TakeoffCameraControllerClass::Start()
 		G_ASSERT(0);
 	}
 	MainViewClass *view = Client->MainView;
-	Client->Add_Effect(effect, (int)view->Unknown_64(), view->Unknown_7C());
+	Client->Add_Effect(effect, view->Unknown_64(), view->Unknown_7C());
 }
 
 // @0x796440
@@ -207,7 +207,7 @@ bool TakeoffCameraControllerClass::Unknown_14()
 	return(Client->CurrentTime - Unknown10 > 2000);
 }
 // @0x796920
-// NOT EXACT: shape: the retry counter's slot, loop entry and scheduling; every call, literal and member offset is the client's; functional
+// NOT EXACT: order-only: scheduling in the retry's body (a push and a load a few rows off at 0x796B58, 0x796CBF, 0x796DC4, 0x796E77); every call, literal, register and member offset is the client's; functional
 void TakeoffCameraControllerClass::Unknown_796920()
 {
 	ClientObjectClass *ship = Client->Get_Avatar();
@@ -223,9 +223,9 @@ void TakeoffCameraControllerClass::Unknown_796920()
 	Unknown30 = Vector3(Unknown24.X, Unknown24.Y, (The_Camera_Random.Get_Float() * 500.0f + 100.0f) + Unknown24.Z);
 	StartRotation = Build_Quaternion(ship->Unknown_28(true));
 
-	int i = 0; while (true) {
+	int i = 0; retry: do {	// NAME 2 builder: the count of casts tried
 		if (i >= 10) {
-			Unknown18 = Vector3(Unknown30.X, Unknown30.Y, Unknown30.Z + 5000.0f);
+			const Vector3 &top = Unknown30; Unknown18.Set(top.X, top.Y, Unknown_B050B0 + top.Z);	// NAME 2 builder [top]: the climb's top, read through its address as the client's edi
 			break;
 		}
 		++i; float pitch = The_Camera_Random.Get_Float() * 30.0f; pitch += 30.0f; pitch *= (WWMATH_PI / 180.0f);
@@ -235,7 +235,7 @@ void TakeoffCameraControllerClass::Unknown_796920()
 		float s_p = WWMath::Sin(pitch);
 		Matrix3D rotation(true); rotation.Rotate_Z(yaw);
 		Vector3 dir = rotation * Vector3(c_p, 0.0f, s_p);
-		Vector3 offset = dir * 5000.0f;
+		Vector3 offset = dir * Unknown_B050B0;	// NAME 2 builder: the sweep from the climb to the cast end
 		Unknown18 = Unknown30 + offset;
 
 		AABoxClass model_box; ship_ro->Get_Obj_Space_Bounding_Box(model_box); // NAME 2: 0x796b98
@@ -248,10 +248,10 @@ void TakeoffCameraControllerClass::Unknown_796920()
 		OBBoxClass::Transform(rotation, local_box, &end_box);
 		CastResultStruct result;
 		((ENBSceneClass *)Client->MainView->Unknown_64())->Cast_Box(start_box, end_box, dir * 1000000.0f, &result, ship_ro, false);
-		if (result.Fraction >= 1.0f) {
-			break;
+		if (result.Fraction < 1.0f) {
+			goto retry;
 		}
-	}
+	} while (false);
 
 	Matrix3D lookat;
 	lookat.Obj_Look_At(Unknown30, Unknown18, 0.0f);
@@ -265,8 +265,8 @@ void TakeoffCameraControllerClass::Unknown_796920()
 	float s = WWMath::Sin(angle);
 	float c = WWMath::Cos(angle); s = s * distance * 1.5f; c = c * distance * 1.5f;
 	Vector3 camera_position = lookat * Vector3(0.0f, c, s); { WarpCameraModuleClass *module = Unknown0C; module->Position.X = camera_position.X; module->Position.Y = camera_position.Y; module->Position.Z = camera_position.Z; }
-	Unknown0C->Unknown14 = true;
-	Unknown0C->TargetID = Client->AvatarID;
+	Unknown_Set_Unknown14(Unknown0C, true);
+	Unknown_Set_Target_ID(Unknown0C, Client->AvatarID);
 	Unknown0C->Start();
 
 	ship->PositionalState = new Unknown718D70Class(Client->CurrentTime, ship->Unknown_28(true), ship->PositionalState);
@@ -278,4 +278,9 @@ void TakeoffCameraControllerClass::Unknown_796920()
 ** The object 0x7961A0-0x79730F: after camctrl_stargate.cpp's <string> initialiser 0x796180, ending with its own at
 ** 0x797300. Its own __FILE__ 0xB9E4BC (e:\build\beta\G\app\Client\camctrl_takeoff.cpp, FAIL_IFs l.106 / 190, G_ASSERT
 ** l.112; 0x796440 l.124, 0x796920 l.214, 218): the start and the stop have land's shape (effect 0x170 for five seconds).
+** 0x796920 (FX4, 2026-12-01): the cast is retried by a goto on the blocked result (the client's back edge is the
+** tested branch, jne 0x796F1D to the reload of i at 0x796A2D); the 5000 of the sweep and of the no-hit rise is the
+** file's static const float Unknown_B050B0 (the client's only four reads of 0xB050B0, loaded before Unknown30.Z at
+** 0x796F25 as a memory operand); the module's flag and target id go through the file-static inline setters
+** Unknown_Set_Unknown14 / Unknown_Set_Target_ID (stand-ins for inline setters of the module's, no client address).
 */

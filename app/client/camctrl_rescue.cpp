@@ -88,8 +88,8 @@ void RescueCameraControllerClass::Place_Camera()
 	Unknown0C->Unknown08 = cam;
 	static float Unknown_B04F80 = -0.000005f;	// NAME 1: neutral (D10)
 	static float Unknown_B04F84 = 0.000005f;	// NAME 1: neutral (D10)
-	Unknown0C->Unknown38 = The_Camera_Random(0, 1) ? Unknown_B04F84 : Unknown_B04F80;
-	Unknown0C->Axis = The_Camera_Random(0, 2);
+	Unknown0C->Set_Unknown38(The_Camera_Random(0, 1) ? Unknown_B04F84 : Unknown_B04F80);
+	Unknown0C->Set_Axis(The_Camera_Random(0, 2));
 	Unknown0C->Start();
 }
 

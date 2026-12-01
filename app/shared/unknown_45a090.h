@@ -19,7 +19,7 @@ public:
 	virtual RenderStateClass *Unknown_04(RenderStateListClass *list);	// +0x04 0x45A130
 	virtual void Unknown_08(RsTrackClass *owner, int link_id);		// +0x08 0x45A1D0 (re-links to link_id)
 	virtual void Unknown_14(RsTrackClass *owner);					// +0x14 0x45A290
-	virtual RenderObjClass *Peek_Render_Object();					// +0x20 0x45A270 (the linked state's model)
+	virtual RenderObjClass *Peek_Render_Object() const;				// +0x20 0x45A270 (the linked state's model)  // NAME 5 thunk probable: RenderStateClass's +0x20 slot, overridden (client vtable 0xAE7ED4 +0x20 = 0x45A270)
 };
 
 #endif

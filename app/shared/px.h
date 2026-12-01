@@ -30,14 +30,14 @@ public:
 		HIGH = 1  // NAME 2 builder: as above
 	};
 
-	PxEnd(PxBox *box, int type);	// 0x44B760  // NAME 2 [box, type]: what it stores
+	PxEnd(PxBox *box, EndType type);	// 0x44B760  // NAME 2 builder [box 2, type 2]: what it stores (type was int)
 	~PxEnd();						// 0x44B7B0 (empty)
 
 	PxBox *Box;						// +0x00  // NAME 2 builder: the dump's "Box = %p"
 	PxEnd *Next[3];					// +0x04 per axis  // NAME 2: the following end in the axis's list
 	PxEnd *Prev[3];					// +0x10 per axis  // NAME 2: the preceding end
 	Vector3 Pos;					// +0x1C  // NAME 2 builder: the dump's "Pos = %f"
-	int Type;						// +0x28 LOW / HIGH  // NAME 2 builder: the dump's "Type = %s"
+	EndType Type;					// +0x28 LOW / HIGH  // NAME 2 builder: the dump's "Type = %s" (was int)
 };
 
 /*

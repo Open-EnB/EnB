@@ -1,7 +1,7 @@
 {
  "ambiguous": [],
  "copy": "reconstructed",
- "description": "BuffDefStruct / BuffDatabaseClass, client 0x676CD0-0x677660 with the table's instances to 0x678420: the reports on the client's lines 47 / 78 (D25); NOT EXACT: the destructor 0x677410",
+ "description": "BuffDefStruct / BuffDatabaseClass, client 0x676CD0-0x677660 with the table's instances to 0x678420: the reports on the client's lines 47 / 78 (D25)",
  "expected": {},
  "in_tree": [
   "0x42A6C0",

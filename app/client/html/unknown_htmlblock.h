@@ -46,6 +46,7 @@ public:
 	HtmlItemStruct *Get_Item(int index);  // 0x76FA30  // NAME 2: Items[index] or NULL
 	int Get_Align(void);  // 0x76FA60  // NAME 2: 'Align' style: 0 center, 1 right, -1 otherwise
 	int Get_Font_Height(HtmlItemStruct *item);  // 0x76FBD0  // NAME 2: 'Font.HSize' 1-4 -> 38/30/26/22, else ('Font.BaseSize' + 1) * 6, else 18
+	int Unknown_76FCC0(void);  // 0x76FCC0: returns 0 (no caller in the client)  // NAME 1 neutral: unknown (no caller, no vtable)
 	char *Get_Item_Attribute(HtmlItemStruct *item, char *key) { if (item != NULL) return item->Attributes.Get(key); return Styles.Get(key); }  // NAME 3 agree qwen+sonnet; was Find_Style: the item's value, else the block's (inline: Get_Font_Height pushes the key before choosing the stack)
 
 	void Set_Style(char *key, char *value);  // 0x76FCE0  // NAME 2: Styles.Set

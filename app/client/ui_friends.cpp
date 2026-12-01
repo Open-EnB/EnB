@@ -2,7 +2,7 @@
 // 'e:\build\beta\G\app\Client\ui_friends.cpp', 0x58F090-0x5928AF by its asserts and its string order).
 // Every function from 0x58F0F0 written (FR1, FR2: the constructor, the destructor, slots +0x54 / +0x68, 0x591C30); the near misses carry NOT EXACT.
 #include "..\shared\auxdata\permstr.h"	// PermStringInit: the client's CRT stretch opens with it
-#define __INTRFACE_MEMBERS	// intrface.h's members (0x591EE0 calls InterfaceClass's 0x541930)
+
 #include <string.h>
 #include <wchar.h>
 #include <string>
@@ -143,7 +143,7 @@ void UIFriendsClass::Unknown_54()
 	}
 }
 
-// The vector's clear() (one layer over erase) with ten dead Unknown0B0.Peek() reads (D272; 8-12 exact, swept): the erase 0x592640 out of line as the client; 0x591350 inline (the packet destroyed before 0x591030)
+// The vector's clear() (one layer over erase) with eight dead Unknown0B0.Peek() reads (D272; 8-12 exact, swept; the fewest kept, BD1): the erase 0x592640 out of line as the client; 0x591350 inline (the packet destroyed before 0x591030)
 // 0x58FBA0
 void UIFriendsClass::Activate()
 {
@@ -154,7 +154,7 @@ void UIFriendsClass::Activate()
 		for (it = PlayersInfo.begin(); it != PlayersInfo.end(); it++) {
 			delete *it;
 		}
-		PlayersInfo.clear(); Unknown0B0.Peek(); Unknown0B0.Peek(); Unknown0B0.Peek(); Unknown0B0.Peek(); Unknown0B0.Peek(); Unknown0B0.Peek(); Unknown0B0.Peek(); Unknown0B0.Peek(); Unknown0B0.Peek(); Unknown0B0.Peek();
+		PlayersInfo.clear(); Unknown0B0.Peek(); Unknown0B0.Peek(); Unknown0B0.Peek(); Unknown0B0.Peek(); Unknown0B0.Peek(); Unknown0B0.Peek(); Unknown0B0.Peek(); Unknown0B0.Peek();
 		Unknown_590810();
 		Top = -1;
 		Set_Slider_Range(0);
@@ -236,7 +236,7 @@ bool UIFriendsClass::Process_Input(int key)
 			CheckButtons[1]->Set_Checked(false);
 			if (RestrictedStatus) {
 				RestrictedStatus = false;
-				int id = ((ClientClass *)Client)->PlayerID; ((ClientClass *)Client)->Send_Packet(&ClientChatRequestPacketClass(0x1D, id));
+				int id = Client->PlayerID; Client->Send_Packet(&ClientChatRequestPacketClass(0x1D, id));	// NAME 2 builder: the client's PlayerID
 			}
 			return(true);
 		case 11:
@@ -245,7 +245,7 @@ bool UIFriendsClass::Process_Input(int key)
 			CheckButtons[1]->Set_Checked(true);
 			if (!RestrictedStatus) {
 				RestrictedStatus = true;
-				int id = ((ClientClass *)Client)->PlayerID; ((ClientClass *)Client)->Send_Packet(&ClientChatRequestPacketClass(0x1C, id));
+				int id = Client->PlayerID; Client->Send_Packet(&ClientChatRequestPacketClass(0x1C, id));	// NAME 2 builder: the client's PlayerID
 			}
 			return(true);
 		case 6:
@@ -447,10 +447,10 @@ void UIFriendsClass::Unknown_590E50()
 		if (state) {
 			int length;
 			if (state == 2 && (length = strlen(Unknown0B0->Unknown_64A240())) != 0) {
-				int id = ((ClientClass *)Client)->PlayerID;
+				int id = Client->PlayerID;	// NAME 2 builder: the client's PlayerID
 	ClientChatRequestPacketClass packet(8, id);
 				packet.Unknown14 = std::string(Unknown0B0->Unknown_64A240());
-				((ClientClass *)Client)->Send_Packet(&packet);
+				Client->Send_Packet(&packet);
 			}
 			Unknown0B0->Deactivate();
 		}
@@ -585,18 +585,18 @@ void UIFriendsClass::Remove_Selected_Friend()
 	int list_size = PlayersInfo.size();
 	FAIL_IF(Selection < 0 || Selection >= list_size) return;
 	FriendsInfoClass *info = PlayersInfo[Selection];
-	int id = ((ClientClass *)Client)->PlayerID;
+	int id = Client->PlayerID;	// NAME 2 builder: the client's PlayerID
 	ClientChatRequestPacketClass packet(9, id);
 	packet.Unknown14 = std::string(info->Name.c_str());
-	((ClientClass *)Client)->Send_Packet(&packet);
+	Client->Send_Packet(&packet);
 }
 
 // 0x591350
 void UIFriendsClass::Request_Friend_List()
 {
-	int id = ((ClientClass *)Client)->PlayerID;
+	int id = Client->PlayerID;	// NAME 2 builder: the client's PlayerID
 	ClientChatRequestPacketClass packet(0x18, id);
-	((ClientClass *)Client)->Send_Packet(&packet);
+	Client->Send_Packet(&packet);
 }
 
 
@@ -646,38 +646,38 @@ void UIFriendsClass::Add_Target_As_Friend()
 	SpaceClientClass *sclient = Client->As_Space_Client();
 	ClientObjectClass *target;
 	if (!sclient->Is_In_Space() && sclient && sclient->MainView && (target = sclient->MainView->Get_Target_Object()) != NULL && target->Unknown_6F5A40()) {
-		PlayersInfo.size(); PlayersInfo.size();		// dead reads: spend the inline budget so the name's _Tidy(false) stays out of line, as in the client
+		PlayersInfo.size();		// a dead read (D272): with the id read through Get_Unknown1138() below (NX6: the inline accessor stands for the second read) it spends the inline budget so the name's _Tidy(false) stays out of line, as in the client
 		std::string name;
 		target->Get_Name(name);
-		int id = ((ClientClass *)Client)->PlayerID;
+		int id = Client->Get_Unknown1138();	// NAME 2 builder: the player id the request packet carries
 		ClientChatRequestPacketClass packet(8, id);
 		packet.Unknown14 = std::string(name.c_str());
-		((ClientClass *)Client)->Send_Packet(&packet);
+		Client->Send_Packet(&packet);
 	}
 }
 
 #include "..\shared\auxdata\auxdata.h"
 #include "aux_group.h"				// (after auxdata.h: its Type_Name(int *) for kv_pair.h, C2665 without)
 
-// auxdata.h's find through one more inline level, as ui_group.cpp's; the dead size() reads here and in 0x591C30's loop spend the inline budget (D130, not the client's code) so the find 0x5927E0 and the name's _Eos stay out of line as in the client
-template<class C> inline C *Unknown_Friends_Find(DeltaContainer *root, const AuxDataName &name) { root->Children.size(); return(Unknown_Find_Field<C>(root, name)); }  // NAME 1: neutral (D10)
+// 0x591C30's lookup through auxdata.h's Unknown_Find_Set_Field and its id through client.h's Get_Unknown1138() (BD1: the client's inline cuts, the find 0x5927E0 out of line,
+// without the invented one-level find and its dead read); the member's name read through delta_string.h's inline Get() keeps the name's _Eos out of line as in the client (NX7: it stands for the dead PlayersInfo.size() the loop held it with, D272)
 
 // 0x591C30
 void UIFriendsClass::Unknown_591C30()
 {
 	DeltaContainer *aux = Client->As_Space_Client()->AuxData;
 	AuxDataName field("GroupInfo");
-	DeltaGroupInfoClass *group = Unknown_Friends_Find<DeltaGroupInfoClass>(aux, field);
-	if (group && group->Unknown70) {
+	DeltaGroupInfoClass *group = Unknown_Find_Set_Field<DeltaGroupInfoClass>(aux, field);	// NAME 2 builder: the player's GroupInfo aux field, when set
+	if (group) {
 		for (int i = 0; i < 5; i++) {
 			DeltaGroupMember *member = (DeltaGroupMember *)group->Members.Children[i];
-			std::string name(member->Name.String);
-			PlayersInfo.size();
+			std::string name(member->Name.Get());	// NAME 2 builder: the group member's name
+
 			if (name.length()) {
-				int id = ((ClientClass *)Client)->PlayerID;
+				int id = Client->Get_Unknown1138();	// NAME 2 builder: the player id the request packet carries
 				ClientChatRequestPacketClass packet(8, id);
 				packet.Unknown14 = std::string(name.c_str());
-				((ClientClass *)Client)->Send_Packet(&packet);
+				Client->Send_Packet(&packet);
 			}
 		}
 	}

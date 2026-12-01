@@ -88,7 +88,7 @@ public:
 	virtual int Render(bool on);					// +0x0C 0x679930 (LoginTaskClass::Render passes true): the frame  // NAME 5: thunk order confirmed, binary.md 5.11
 	virtual void Shutdown();							// +0x10 0x679510 Shutdown (LoginTaskClass::Delete_Character_View)  // NAME 5: thunk order confirmed, binary.md 5.11
 	virtual void Unknown_18(bool on);					// +0x18 0x67A210 (the screen's +0x58 when on, +0x5C when not)  // NAME 1 [on]: what it selects
-	virtual int Unknown_28() { return((int)this); }		// +0x28 0x6787E0 (the screens' views give the character view)
+	virtual CharacterViewClass *Unknown_28() { return(this); }		// +0x28 0x6787E0 (the screens' views give the character view)  // NAME 1 neutral: returns this (what the slot is for is not shown)
 	virtual int Unknown_5C() { return(0); }				// +0x5C 0x678800
 
 	// the inline accessors ui_login.cpp reads the view through
@@ -96,14 +96,14 @@ public:
 	AvatarClass *Get_Unknown198() { return(NarratorRObj); }	// NAME 1: neutral (D10)
 	int Get_Previous_Mode() { return(PreviousMode); }		// NAME 3 agree qwen+sonnet; was Get_Unknown1B0: neutral (D10)
 	RenderObjClass *Peek_Model() { return(ViewRObjs[0]); }	// NAME 1: neutral (D10), as ui_avatr.cpp's
-#ifdef __CHARVIEW_AVSEL_MEMBERS	// ui_avsel.cpp and ui_avatr.cpp only: other files' declaration counts move sclient.cpp's SEND_SYMBOL_PAD window (workflow.md 3.4), so they do not see these
+
 	AvatarClass *Peek_Unknown194() { return(AvatarRObj); }	// (ui_avatr.cpp reads +0x194 through it)  // NAME 1: neutral (D10)
 	void Set_Unknown1CD(bool on) { Unknown1CC[1] = on; }	// (ui_avatr.cpp's 0x554E80 sets +0x1CD through it: the client's eax)  // NAME 1 [Set_Unknown1CD, on]: neutral (D10)
 	LayerClass *Get_Layer() { return(Unknown070); }	// (ui_avsel.cpp's 0x55E370 reads +0x70 through it)  // NAME 3 agree qwen+sonnet; was Get_Unknown070: neutral (D10)
 	EnvMapManagerClass *Get_Unknown3A4() { return(EnvironmentMapManager); }	// (ui_avsel.cpp's 0x55E370 reads +0x3A4 through it)  // NAME 1: neutral (D10)
 	void Set_Avatar_Description(AvatarDescriptionClass desc);			// 0x5594B0 (+0x88 = desc, by value; out of line in ui_avatr.cpp, ui_avsel.cpp calls it)  // NAME 1 [desc]: neutral  // NAME 5: thunk order probable, binary.md 5.11
 	void Set_Ship_Desc(const ShipCustDescClass &desc) { ShipDesc = desc; }	// (ui_avsel.cpp's 0x55D060 copies +0x244 through it: the copy one inline level deep, 0x55D8A0 out of line)  // NAME 3 agree qwen+sonnet; was Set_Unknown244: what it stores
-#endif
+
 	void Unknown_67A250();								// 0x67A250 (every +0x1CC set: 0x67A9B0)
 	void Unknown_67A290(const Vector3 &position, const Vector3 &rotation, float fov);	// 0x67A290 (the camera's: +0x4C, +0x58, +0x64)  // NAME 1 [position, rotation, fov]: what it stores
 	void Unknown_67A300();								// 0x67A300 (LoginTaskClass::Run: the screen off and released)

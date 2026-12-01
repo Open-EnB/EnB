@@ -30,7 +30,7 @@ public:
 
 
 	SlotDataInterface(SpaceClientClass *client);					// 0x62DE80  // NAME 1 [client]: neutral
-	SlotDataInterface(UIViewClass *view, int unknown);	// 0x62DD20 (no caller found)  // NAME 1 [view, unknown]: InterfaceClass's
+	SlotDataInterface(UIViewClass *view, SceneClass *scene);	// 0x62DD20 (no caller found)  // NAME 1 neutral [view 1, scene 2]: InterfaceClass's (scene was int unknown)
 	virtual ~SlotDataInterface();						// 0x62E320
 	virtual void Unknown_54();							// 0x62DF90 (FAIL_IF '!SlotData' l.149, G_ASSERT 'SelectedHilight' l.160)
 	virtual void Activate();							// 0x62E7C0  // NAME 2 d24: override of the NAME 5 virtual

@@ -344,7 +344,7 @@ class ParticleEmitterPrototypeClass : public W3DMPO, public PrototypeClass
 		virtual const char *						Get_Name (void) const						{ return m_pDefinition->Get_Name(); }
 		virtual int											Get_Class_ID (void) const				{ return RenderObjClass::CLASSID_PARTICLEEMITTER; }
 		virtual RenderObjClass *				Create (void);
-		virtual void										DeleteSelf()										{ delete this; }
+
 		virtual ParticleEmitterDefClass *	Get_Definition (void) const		{ return m_pDefinition; }
 
 	protected:
@@ -387,3 +387,5 @@ extern ParticleEmitterLoaderClass	_ParticleEmitterLoader;
 // EnB: class ParticleEmitterDefClass (line 164 at the freeze): ParticleEmitterDefClass has an extra virtual after
 //       Set_Future_Start_Time (the client's vtable at 0xB10920, slot 19) setting the flag: named Set_Unknown_Flag. A
 //       bool argument stored as `? 1 : 0` into a uint8 reproduces the client's test/setne
+// EnB: class ParticleEmitterPrototypeClass (line 347 at the freeze): no DeleteSelf (Zero Hour's addition; Renegade's has none):
+//       the client's vtable 0xB10A60 has 5 slots (deleting destructor 0x9174F0, Get_Name 0x9174C0, Get_Class_ID 0x9174D0, Create 0x917440, Get_Definition 0x9174E0); the next slot, 0xB10A74, starts another table

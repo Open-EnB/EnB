@@ -1,7 +1,7 @@
 // Earth & Beyond client (reconstruction): app\Common\skill_level_availability.cpp (__FILE__ 0xBB0C44). Notes at the end of the file.
 #include <stdio.h>
 #include <string.h>
-#define __SKILL_LEVEL_AVAILABILITY_ALL
+
 #include "skill_level_availability.h"
 #include "..\shared\unknown_4a1590.h"
 #include "..\shared\g_assert.h"

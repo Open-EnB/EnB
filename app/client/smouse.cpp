@@ -37,9 +37,9 @@ static inline void Release_Model(RenderObjClass *&model)
 	model = NULL;
 }
 
-LoginUnknown18Class::LoginUnknown18Class(int unknown)
+LoginUnknown18Class::LoginUnknown18Class(ClientClass *client)
 {
-	Unknown00 = unknown;
+	Unknown00 = client;
 	CursorModel = NULL;
 	Scene = NULL;
 	CursorIndex = -1;
@@ -88,7 +88,7 @@ int LoginUnknown18Class::Set_Cursor(int cursor)
 			CursorModel->Set_Transform(tm);
 			CursorModel->Set_Position(Vector3(Unknown14 + HotSpotX, Y + Unknown20, 0.0f));
 			if (Scene != NULL) {
-				CursorModel->Add((SceneClass *)Scene);
+				CursorModel->Add(Scene);
 			}
 		}
 	}
@@ -101,19 +101,19 @@ int LoginUnknown18Class::Get_Cursor()
 	return(CursorIndex);
 }
 
-void *LoginUnknown18Class::Set_Scene(void *scene)
+SceneClass *LoginUnknown18Class::Set_Scene(SceneClass *scene)
 {
 	if (DragObject != NULL) {
 		DragObject->Release();
 		DragObject = NULL;
 	}
-	void *old = Scene;
+	SceneClass *old = Scene;	// NAME 2 builder
 	if (CursorModel != NULL) {
 		CursorModel->Remove();
 	}
 	Scene = scene;
 	if (CursorModel != NULL && scene != NULL) {
-		CursorModel->Add((SceneClass *)scene);
+		CursorModel->Add(scene);
 	}
 	return(old);
 }

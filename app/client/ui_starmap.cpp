@@ -1,5 +1,5 @@
 // Earth & Beyond client (reconstruction): app\client\ui_starmap.cpp, the PDA's star map window. Notes at the end of the file.
-#define __INTRFACE_MEMBERS
+
 #include "aux_group.h"	// the group constructors (0x7C9650 numbers them); <string.h> through aux_roots.h
 #include <string>
 #include "sclient.h"
@@ -31,7 +31,7 @@
 #include "..\shared\ro_funcs.h"
 
 
-template<class C> inline C *Unknown_Find_Valid(DeltaContainer *root, const AuxDataName &name) { C *t = Unknown_Find_Field<C>(root, name); return((t != NULL && t->Unknown70 != 0) ? t : NULL); }
+// (the set-field find by an AuxDataName: auxdata.h's Unknown_Find_Set_Field; BD3, was this file's copy Unknown_Find_Valid)
 
 
 
@@ -89,7 +89,7 @@ inline void StarmapInterface::Show_How_To(const RefCountPtr<DynamicWindowInterfa
 
 // @0x7C63D0
 StarmapInterface::StarmapInterface(SpaceClientClass *client) :
-	InterfaceClass((ClientClass *)client),
+	InterfaceClass(client),
 	CurrentFrame(0),
 	MaxFrame(0),
 	MinFrame(0),
@@ -237,7 +237,7 @@ void StarmapInterface::Unknown_54()
 	G_ASSERT(SectorName);
 	G_ASSERT(StarbaseTitle);
 	G_ASSERT(StarbaseName);
-	Unknown58.Unknown_686DA0(*(RenderObjClass **)&InterfaceMesh, NULL);
+	Unknown58.Unknown_686DA0(InterfaceMesh, NULL);
 	ResizeUp = Create_Get(InterfaceMesh->Get_Sub_Object_By_Name("RESIZE_UP"));
 	ResizeDown = Create_Get(InterfaceMesh->Get_Sub_Object_By_Name("RESIZE_DOWN"));
 	for (int i = 0; i < 7; i++) {
@@ -299,20 +299,20 @@ void StarmapInterface::Add_Keys(ControlKeysManager *manager)
 
 
 	FAIL_IF(!manager) return;
-	manager->Add_Keys_To_List((ControlKeyListClass *)&Unknown4C, std::string("Zoom Map In"), (void *)0xB, 0);
-	manager->Add_Keys_To_List((ControlKeyListClass *)&Unknown4C, std::string("Zoom Map In"), (void *)0xD, 0x1000);
-	manager->Add_Keys_To_List((ControlKeyListClass *)&Unknown4C, std::string("Zoom Map Out"), (void *)0xC, 0);
-	manager->Add_Keys_To_List((ControlKeyListClass *)&Unknown4C, std::string("Zoom Map Out"), (void *)0xE, 0x1000);
+	manager->Add_Keys_To_List(&KeyList, std::string("Zoom Map In"), (void *)0xB, 0);
+	manager->Add_Keys_To_List(&KeyList, std::string("Zoom Map In"), (void *)0xD, 0x1000);
+	manager->Add_Keys_To_List(&KeyList, std::string("Zoom Map Out"), (void *)0xC, 0);
+	manager->Add_Keys_To_List(&KeyList, std::string("Zoom Map Out"), (void *)0xE, 0x1000);
 }
 
 // @0x7C7EA0
 void StarmapInterface::Remove_Control_Keys(ControlKeysManager *manager)
 {
 	FAIL_IF(!manager) return;
-	manager->Remove_Keys_From_List((ControlKeyListClass *)&Unknown4C, std::string("Zoom Map In"), 0);
-	manager->Remove_Keys_From_List((ControlKeyListClass *)&Unknown4C, std::string("Zoom Map In"), 0x1000);
-	manager->Remove_Keys_From_List((ControlKeyListClass *)&Unknown4C, std::string("Zoom Map Out"), 0);
-	manager->Remove_Keys_From_List((ControlKeyListClass *)&Unknown4C, std::string("Zoom Map Out"), 0x1000);
+	manager->Remove_Keys_From_List(&KeyList, std::string("Zoom Map In"), 0);
+	manager->Remove_Keys_From_List(&KeyList, std::string("Zoom Map In"), 0x1000);
+	manager->Remove_Keys_From_List(&KeyList, std::string("Zoom Map Out"), 0);
+	manager->Remove_Keys_From_List(&KeyList, std::string("Zoom Map Out"), 0x1000);
 }
 
 // @0x7C81F0
@@ -361,7 +361,7 @@ bool StarmapInterface::Process_Input(int key)
 	case 1:
 		SoundLibrary::Play_2D_Sound("TextClick03.wav", 2);
 		{
-			SpaceClientClass *sclient = (SpaceClientClass *)((ClientClass *)Client)->As_Space_Client();
+			SpaceClientClass *sclient = Client->As_Space_Client();	// NAME 2 builder: the space client (As_Space_Client)
 			sclient->PDAWindow->Unknown_695A00(4, 1);
 		}
 		return(true);
@@ -370,9 +370,9 @@ bool StarmapInterface::Process_Input(int key)
 		StarmapHowToWindow->Deactivate();
 		GalaxyMapHowToWindow->Deactivate();
 		if (Maximized) {
-			((SpaceClientClass *)((ClientClass *)Client)->As_Space_Client())->Unknown_744560(0x16);
+			Client->As_Space_Client()->Unknown_744560(0x16);
 		} else {
-			((SpaceClientClass *)((ClientClass *)Client)->As_Space_Client())->Unknown_744560(0x15);
+			Client->As_Space_Client()->Unknown_744560(0x15);
 		}
 		Maximized = !Maximized;
 		ResizeUp->Set_Hidden(Maximized);
@@ -695,7 +695,7 @@ bool StarmapInterface::Unknown_7C8E50(bool force)
 	if (StarmapPip->Unknown_693040()) {
 
 		FAIL_IF(!Client) return(false);
-		SpaceClientClass *sclient = (SpaceClientClass *)((ClientClass *)Client)->As_Space_Client();
+		SpaceClientClass *sclient = Client->As_Space_Client();	// NAME 2 builder: the space client (As_Space_Client)
 
 		FAIL_IF(!sclient) return(false);
 		UIStarmapGalaxyMapClass *galaxy_map = (UIStarmapGalaxyMapClass *)sclient->GalaxyMap;
@@ -747,10 +747,10 @@ bool StarmapInterface::Unknown_7C91A0()
 			id = path->Get(-1);
 		}
 		if (id != DestinationID) {
-			ClientObjectClass *object = ((ClientClass *)Client)->Find_Object(id);
+			ClientObjectClass *object = Client->Find_Object(id);	// NAME 2 builder: holds Client->Find_Object(id)
 			if (object) {
 				AuxDataName field_name("Name");
-				DeltaString *name = Unknown_Find_Valid<DeltaString>((DeltaContainer *)object->AuxData, field_name);
+				DeltaString *name = Unknown_Find_Set_Field<DeltaString>((DeltaContainer *)object->AuxData, field_name);	// NAME 2 builder
 				std::string text("Dest: ");
 				text += name ? name->Get() : "?";
 				DestinationFont->Change_Text(text.c_str(), 0);

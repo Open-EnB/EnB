@@ -591,5 +591,5 @@ void DisplacementMapLandClass::Unknown_468D50(void)
 **	around eight points 0x468BE0 (six float extremes, the centre through float locals, fabs), the buffers' builder
 **	0x467A50 (16-bit index products, a D3DX vertex struct, each lock pointer in its own block), the box against the
 **	side planes 0x468760 (one test per axis, the far corner a D3DXVECTOR4, the sums as the client adds them). Functional,
-**	NOT EXACT (Matrox only, never run): the draw's helpers 0x468240, 0x468920, 0x468D50 (the draw 0x466F60 is exact).
+**	NOT EXACT (Matrox only, never run): the draw's helpers 0x468240, 0x468920 (0x468D50 and the draw 0x466F60 are exact).
 */

@@ -97,7 +97,7 @@ CameraManagerClass::~CameraManagerClass()
 // 0x7992F0
 void CameraManagerClass::Unknown_7992F0()
 {
-	if (Client->As_Space_Client() && ((SpaceClientClass *)Client->As_Space_Client())->Unknown_750B60()) {
+	if (Client->As_Space_Client() && Client->As_Space_Client()->Unknown_750B60()) {
 		return;
 	}
 	if (Client->LoadingView) {
@@ -113,7 +113,7 @@ void CameraManagerClass::Unknown_7992F0()
 // 0x7993E0
 void CameraManagerClass::Unknown_7993E0()
 {
-	if (Client->As_Space_Client() && ((SpaceClientClass *)Client->As_Space_Client())->Unknown_750B60()) {
+	if (Client->As_Space_Client() && Client->As_Space_Client()->Unknown_750B60()) {
 		return;
 	}
 	if (Client->LoadingView) {
@@ -186,7 +186,7 @@ void CameraManagerClass::Unknown_7998B0(int id)
 
 
 		FAIL_IF(!Client->MainView) {return;}
-		CameraClass *cam = (CameraClass *)Client->MainView->Unknown_7C();
+		CameraClass *cam = Client->MainView->Unknown_7C();	// NAME 2 builder
 		FAIL_IF(!cam) {return;}
 		Matrix3D tm = Build_Matrix3D(Orientation);
 		tm.Set_Translation(Position);
@@ -531,7 +531,7 @@ void CameraManagerClass::Unknown_799E40()
 
 
 
-	CameraClass *cam = (CameraClass *)Client->MainView->Unknown_7C();
+	CameraClass *cam = Client->MainView->Unknown_7C();	// NAME 2 builder
 	FAIL_IF(!cam) {return;}
 	cam->Set_Transform(tm);
 	cam->Set_View_Plane(FOV, -1.0f);
@@ -649,11 +649,11 @@ void CameraManagerClass::Set_Elevation_Offset(float offset) { ChaseModule->Set_E
 float CameraManagerClass::Get_Elevation_Offset() { return(ChaseModule->ElevationOffset); }				// 0x79B490
 void CameraManagerClass::Unknown_79B4B0(bool first_person) { ChaseModule->Unknown_79BEF0(first_person); }	// 0x79B4B0
 bool CameraManagerClass::Unknown_79B4D0() { return(ChaseModule->HideObject); }							// 0x79B4D0
-#pragma auto_inline(off)
+
 
 bool CameraManagerClass::Is_State_Allowed(int state)
 {
-	bool result;
+	bool result = false;	// NAME 2 builder
 	switch (state) {
 		case 2:
 			result = OptionManagerClass::Instance->Get_Bool("Camera_Warp");
@@ -678,7 +678,7 @@ bool CameraManagerClass::Is_State_Allowed(int state)
 	}
 	return(result);
 }
-#pragma auto_inline(on)
+
 // 0x79B600
 bool CameraManagerClass::Unknown_79B600()
 {
@@ -703,7 +703,7 @@ float CameraManagerClass::Unknown_79B6B0() { return(75.0f); }						// 0x79B6B0
 ** insert(it, n, x) 0x79B710. 0x79B9E0 onward is the next object. asserts.txt gives the constructor's assert string
 ** 0xB9E58C to camctrl_tractor.cpp (the preceding __FILE__): it is this file's (0x7990D4 pushes it with 0xB9E5C0).
 **
-** 0x7998B0 (lines 188 / 190) and 0x799E40 (lines 237 x 23, 489, 535: it inlines 0x799DA0) rebuilt NOT EXACT (CS1,
+** 0x7998B0 (lines 188 / 190) and 0x799E40 (lines 237 x 23, 489, 535: it inlines 0x799DA0) rebuilt, exact (CS1,
 ** 2026-11-07). 0x799E40's inlining: 0x79B330 inline for its first 17 requests and 0x799DA0 for 23 sites only with
 ** 0x79B330 written without a bit local (with it, the requests 15 and 16 lose theirs to the budget); the 'bit' local
 ** form is exact out of line too. 0x7998B0's shifted box needs Set_Translation (Matrix3D(-delta) copies through the FPU).

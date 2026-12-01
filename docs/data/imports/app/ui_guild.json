@@ -1,7 +1,7 @@
 {
  "ambiguous": [],
  "copy": "reconstructed",
- "description": "UIGuildClass, the guild window (no __FILE__; file name provisional, D137: the tooltip section 'UI_GUILD', the model 'tsi35a'; client 0x8192C0-0x81E02F after time_mgr.cpp's end 0x8192A7, data 0xBA7F10-0xBA81FF; ui_friends.cpp's twin): the printf helper 0x8192C0, the constructor 0x819420, the destructor 0x8196D0, slots +0x54-+0x7C, the list helpers and chat commands 0x81AAD0-0x81D500 (0x81D500 no caller), the string find_first_of instance 0x81D770 (0x81C930's); NOT EXACT 0x819FB0, 0x81A420, 0x81AEB0, 0x81C380 (TM1, B9-5, Q3)",
+ "description": "UIGuildClass, the guild window (no __FILE__; file name provisional, D137: the tooltip section 'UI_GUILD', the model 'tsi35a'; client 0x8192C0-0x81E02F after time_mgr.cpp's end 0x8192A7, data 0xBA7F10-0xBA81FF; ui_friends.cpp's twin): the printf helper 0x8192C0, the constructor 0x819420, the destructor 0x8196D0, slots +0x54-+0x7C, the list helpers and chat commands 0x81AAD0-0x81D500 (0x81D500 no caller), the string find_first_of instance 0x81D770 (0x81C930's); 0x819FB0, 0x81A420, 0x81AEB0, 0x81C380 exact (TM1, B9-5, Q3)",
  "expected": {},
  "in_tree": [
   "0x42A6C0",

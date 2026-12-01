@@ -123,7 +123,7 @@ UDPConnectionClass::UDPConnectionClass(unsigned int ip, unsigned short port, boo
 }
 
 
-// NOT EXACT: two register choices (con's Ip_ / Port_ reads, the openc tail); Encrypt stays unset
+static inline unsigned int Unknown_Ip(CordCon *con) { return(con->Ip_); } static inline unsigned short Unknown_Port(CordCon *con) { return(con->Port_); }	// (the accepted connection's address and port go through inline accessors, stand-ins for CordCon's: read plainly, their registers and the openc tail's differ; Encrypt stays unset)  // NAME 1 neutral [Unknown_Ip 1 neutral, con 2 builder, Unknown_Port 1 neutral, con 2 builder]: stand-ins for inline accessors of CordCon, no client address
 UDPConnectionClass::UDPConnectionClass(CordCon *con, CordMgr *mgr) :
 	Channels(Channel_Hash), InRate(2), OutRate(2),
 	LastOut(0), LastIn(0),
@@ -132,8 +132,8 @@ UDPConnectionClass::UDPConnectionClass(CordCon *con, CordMgr *mgr) :
 	Pending(0),
 	Default((unsigned int)-1),
 	Name(0),
-	Address(htonl(con->Ip_)),
-	Port(htons(con->Port_))
+	Address(htonl(Unknown_Ip(con))),
+	Port(htons(Unknown_Port(con)))
 {
 	ntohs(Port);	// a compiled-out message's argument: the client keeps the call
 	for (int i = 0; i < 16; i++) {
@@ -813,7 +813,7 @@ int Unknown_82E1D0()
 **	  UDPConnectionManager's and the listener's constructors; the destructor (Disconnect through
 **	  the base class), Get_Stats (its locals declared at the top: declared in the block they take
 **	  the dead parameters' slots) and Try_Connect (CordMgr::Connect returns the session id).
-**	  NOT EXACT: the constructor over a CordCon (registers). Send_Data is exact (UDP, 2026-11-02:
+**	  The constructor over a CordCon is exact with inline accessors (FX3). Send_Data is exact (UDP, 2026-11-02:
 **	  its last lookup through the one-layer Get_Channel_Pointer; CordCon::write's argument order, see below).
 **	* Send_Data (NW1, 2026-11-01): one UDPChannelClass for the channel (getValue fills it, add copies
 **	  it), `channel >= 0` tested first, key.Reliable read for the open mode (an if, not ?:) and the

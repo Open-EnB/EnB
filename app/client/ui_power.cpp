@@ -103,7 +103,7 @@ void UIPowerClass::Unknown_10()
 {
 	if (!Object) return;
 	DeltaContainer *aux = (DeltaContainer *)Object->AuxData;
-	DurationClass time((unsigned)Object->Client->CurrentTime);
+	DurationClass time(Object->Client->CurrentTime);  // NAME 2 builder
 	if (EnergyGauge->Exists) {
 		DeltaInterpolator *percent = Unknown_Power_Find<DeltaInterpolator>(aux, "EnergyPercent");
 		float value = percent ? percent->Get_Value(time) : 0.0f;	// NAME 3 agree qwen+sonnet

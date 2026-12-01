@@ -727,18 +727,62 @@ def vtable_check(obj, sym, raw, known, img):
     return True if seen else None
 
 
+class _KnownReads:
+    """A read-only view of break_tie's `known` that records what it read: {name: frozenset or None}."""
+    __slots__ = ('d', 'seen')
+
+    def __init__(self, d):
+        self.d, self.seen = d, {}
+
+    def _note(self, n):
+        if n not in self.seen:
+            v = self.d.get(n)
+            self.seen[n] = None if v is None else frozenset(v)
+
+    def get(self, n, default=None):
+        self._note(n)
+        return self.d.get(n, default)
+
+    def __contains__(self, n):
+        self._note(n)
+        return n in self.d
+
+    def __getitem__(self, n):
+        self._note(n)
+        return self.d[n]
+
+
+_bt_local = threading.local()   # .cache: break_tie's verdicts during one match_objects call (TL3)
+
+
 def break_tie(obj, sec, start, length, text, base, hits, img, known=None):
     """D80: of the candidate addresses `hits` that match one masked pattern, those the object's
     relocation targets do not contradict. Returns (survivors, confirmed) with `confirmed` the
     survivors that at least one target confirmed: a string literal whose text is the client's
-    string at the field, or a symbol symbols.json knows whose address is the field's target."""
+    string at the field, or a symbol symbols.json knows whose address is the field's target.
+    Inside match_objects each call's verdicts are cached with the `known` entries they read and reused while those
+    are all unchanged (TL3, 2026-11-30: the tie rounds asked the same ~8000 questions ~20 times)."""
+    known = symbol_addresses() if known is None else known
+    cache = getattr(_bt_local, 'cache', None)
+    if cache is None:
+        return _break_tie(obj, obj.reloc_targets(sec, start, length), text, base, hits, img, known)
+    key = (id(obj), sec, start, length, id(text), base, tuple(hits))
+    e = cache.get(key)
+    if e is not None and not any(known.get(n) != v for n, v in e[2].items()):
+        return list(e[0]), list(e[1])
+    view = _KnownReads(known)
+    survivors, confirmed = _break_tie(obj, obj.reloc_targets(sec, start, length), text, base, hits, img, view)
+    cache[key] = (tuple(survivors), tuple(confirmed), view.seen)
+    return survivors, confirmed
+
+
+def _break_tie(obj, fields, text, base, hits, img, known):
+    """break_tie's work: `fields` = obj.reloc_targets of the function."""
     def norm(b):
         # a __FILE__ keeps the file's name only (each E&B project has its own copy of a header's)
         if b'\\' in b or b'/' in b:
             return re.split(rb'[\\/]', b)[-1].lower()
         return b
-    known = symbol_addresses() if known is None else known
-    fields = obj.reloc_targets(sec, start, length)
     survivors, confirmed = [], []
     for h in hits:
         o = h - base
@@ -942,7 +986,168 @@ def run_self_names(img, objs, known, thunk):
     return {k: v for k, v in out.items() if len(v) == 1}
 
 
-def match_objects(img, paths, region=None, callers=False, extern_called=None, called_out=None):
+def search_function(img, obj, path, name, sec, s, e, text, start, known):
+    """match_objects' first phase for one function: (result dict, its hits, True if it goes to `pending`)."""
+    pat, fixed, length = obj.pattern(sec, s, e)
+    r = {'object': os.path.basename(path), 'symbol': name, 'name': demangle(name),
+         'length': length, 'fixed': fixed}
+    hits, pend = None, False
+    if fixed < MIN_FIXED:
+        r['status'] = 'short'
+        r['addresses'] = []
+    else:
+        hits = [start + m.start() for m in re.finditer(pat, text, re.S)]
+        anchored = [h for h in hits if not ANCHOR_HITS or function_start(img, h)]     # D189(2)
+        if len(anchored) < len(hits):
+            r['unanchored'] = len(hits) - len(anchored)
+        hits = anchored
+        if USE_VX_VTBL_CONTRA and hits:
+            kept = [h for h in hits if not vx_vtable_contradicted(obj, sec, s, length, text, start, h, img, known)]
+            if len(kept) < len(hits):
+                r['vx_rejected'] = [f'0x{a:06X}' for a in hits if a not in kept][:5]
+            hits = kept
+        r['addresses'] = [f'0x{a:06X}' for a in hits[:5]]
+        r['status'] = 'exact' if len(hits) == 1 else 'multiple' if hits else 'none'
+        if len(hits) == 1 and r.get('vx_rejected'):
+            # VX P1: a lone survivor of rejected copies is not exact by elimination: D80 must confirm it
+            # (wwlib's Surface::Surface: 0x4DCD10 stores AttribDirCollective's MemberCallbackClass table,
+            # and 0x6AC050's table 0xAFDB28, six slots, is not Surface's either)
+            r['status'] = 'multiple'
+            r['count'] = 1
+            r['identical'] = False     # one copy: not D54's ambiguous column
+            pend = True
+        if len(hits) > 1:
+            # every copy, and whether they are all the same function (D54)
+            r['count'] = len(hits)
+            strs = {k for k, n, typ, sym, add in obj.reloc_targets(sec, s, length)
+                    if sym is not None and obj.literal(sym) is not None} if USE_VX_SAME_TARGETS else None
+            r['identical'] = same_copies(text, start, hits, obj.relocated(sec, s, length), img, strs)
+            pend = True
+    return r, hits, pend
+
+
+def _search_text(img, region):
+    """(.text bytes, VA of its first byte): the region's part when `region` is given (match_objects')."""
+    start, end, raw = img.section('.text')
+    text = img.data[raw:raw + (end - start)]
+    if region:
+        lo, hi = max(region[0], start), min(region[1], end)
+        text, start = text[lo - start:hi - start], lo
+    return text, start
+
+
+def search_objects(img, paths, region, known):
+    """{path: [search_function's tuple per obj.functions()]} (a worker's share of the first phase)."""
+    text, start = _search_text(img, region)
+    out = {}
+    for path in paths:
+        obj = CoffObject(path)
+        out[path] = [search_function(img, obj, path, name, sec, s, e, text, start, known)
+                     for name, sec, s, e in obj.functions()]
+    return out
+
+
+MATCH_JOBS_MAX = 8      # verify's default match jobs: min(this, logical cores / 2) (TL3)
+_slots = None           # the worker processes this process may run at once (search_workers)
+_slots_lock = threading.Lock()
+
+
+def default_jobs():
+    """$ENB_MATCH_JOBS, else min(MATCH_JOBS_MAX, logical cores / 2): verify's --match-jobs default."""
+    env = os.environ.get('ENB_MATCH_JOBS')
+    if env:
+        return max(1, int(env))
+    return max(1, min(MATCH_JOBS_MAX, (os.cpu_count() or 2) // 2))
+
+
+def search_workers(img, paths, region, known, jobs):
+    """search_objects over PATHS in worker processes (`python objmatch.py --search-worker`, fed by pickle on stdin):
+    {path: ...} like search_objects, or {} when one worker would do (match_objects then searches in-process). The
+    workers of all threads of this process share `jobs` slots (verify's libraries match at once): a call takes at
+    least one, waiting for it, and up to one per OBJECTS_PER_WORKER objects of what is free."""
+    import pickle
+    import subprocess
+    global _slots
+    with _slots_lock:
+        if _slots is None:
+            _slots = threading.BoundedSemaphore(jobs)
+    want = min(jobs, max(1, len(paths) // OBJECTS_PER_WORKER))
+    if want < 2:
+        return {}
+    _slots.acquire()
+    got = 1
+    while got < want and _slots.acquire(blocking=False):
+        got += 1
+    try:
+        if got < 2:
+            return {}
+        chunks, load = [[] for _ in range(got)], [0] * got
+        for p in sorted(set(paths), key=lambda p: -os.path.getsize(p)):     # largest first onto the lightest
+            i = load.index(min(load))
+            chunks[i].append(p)
+            load[i] += os.path.getsize(p)
+        flags = {k: v for k, v in globals().items()
+                 if k.isupper() and not k.startswith('_') and isinstance(v, (bool, int, float, str, tuple))}
+        procs = []
+        for chunk in chunks:
+            p = subprocess.Popen([sys.executable, os.path.abspath(__file__), '--search-worker'],
+                                 stdin=subprocess.PIPE, stdout=subprocess.PIPE)
+            procs.append(p)
+        blob = {'data': img.data, 'region': region, 'known': known, 'flags': flags}
+        outs = [None] * len(procs)
+
+        def feed(i):
+            try:
+                pickle.dump(dict(blob, paths=chunks[i]), procs[i].stdin, protocol=pickle.HIGHEST_PROTOCOL)
+                procs[i].stdin.close()
+                outs[i] = procs[i].stdout.read()
+            finally:
+                procs[i].wait()
+        threads = [threading.Thread(target=feed, args=(i,)) for i in range(len(procs))]
+        for t in threads:
+            t.start()
+        for t in threads:
+            t.join()
+        found = {}
+        for p, o in zip(procs, outs):
+            if p.returncode or not o:
+                raise SystemExit(f'objmatch: a search worker failed (exit {p.returncode})')
+            found.update(pickle.loads(o))
+        return found
+    finally:
+        for _ in range(got):
+            _slots.release()
+
+
+OBJECTS_PER_WORKER = 25     # search_workers: fewer objects than this per worker are searched in-process
+
+
+def _search_worker():
+    """The worker of search_workers: reads {data, region, known, flags, paths} (pickle) on stdin, writes
+    search_objects' answer (pickle) on stdout. The client image comes from the parent, so both search the same bytes."""
+    import pickle
+    job = pickle.load(sys.stdin.buffer)
+    globals().update(job['flags'])
+    img = ClientImage.__new__(ClientImage)
+    img.from_bytes(job['data'])
+    out = search_objects(img, job['paths'], job['region'], job['known'])
+    sys.stdout.buffer.write(pickle.dumps(out, protocol=pickle.HIGHEST_PROTOCOL))
+    sys.stdout.buffer.flush()
+
+
+def match_objects(img, paths, region=None, callers=False, extern_called=None, called_out=None, jobs=1):
+    """_match_objects with break_tie's cache (TL3) for the call's duration. jobs > 1: the pattern search (each
+    function's hits, the first phase) runs in up to `jobs` worker processes (search_workers); the result is the same
+    as jobs=1's."""
+    prev = getattr(_bt_local, 'cache', None)
+    _bt_local.cache = {}
+    try:
+        return _match_objects(img, paths, region, callers, extern_called, called_out, jobs)
+    finally:
+        _bt_local.cache = prev
+
+
+def _match_objects(img, paths, region=None, callers=False, extern_called=None, called_out=None, jobs=1):
     """region=(lo, hi): search only [lo, hi) of .text (E&B's app region for app files: a pattern
     that also occurs in the libraries is still exact there). callers=True: D166's caller tie-break
     (caller_tiebreak) for identical copies the other rules leave tied; such a result is 'exact'
@@ -957,43 +1162,15 @@ def match_objects(img, paths, region=None, callers=False, extern_called=None, ca
     results, pending = [], []
     thunk = thunks_of(img)
     known = {k: {thunk.get(a, a) for a in v} for k, v in symbol_addresses().items()}
+    searched = search_workers(img, paths, region, known, jobs) if jobs > 1 and len(paths) > 1 else {}
     for path in paths:
         obj = CoffObject(path)
-        for name, sec, s, e in obj.functions():
-            pat, fixed, length = obj.pattern(sec, s, e)
-            r = {'object': os.path.basename(path), 'symbol': name, 'name': demangle(name),
-                 'length': length, 'fixed': fixed}
-            if fixed < MIN_FIXED:
-                r['status'] = 'short'
-                r['addresses'] = []
-            else:
-                hits = [start + m.start() for m in re.finditer(pat, text, re.S)]
-                anchored = [h for h in hits if not ANCHOR_HITS or function_start(img, h)]     # D189(2)
-                if len(anchored) < len(hits):
-                    r['unanchored'] = len(hits) - len(anchored)
-                hits = anchored
-                if USE_VX_VTBL_CONTRA and hits:
-                    kept = [h for h in hits if not vx_vtable_contradicted(obj, sec, s, length, text, start, h, img, known)]
-                    if len(kept) < len(hits):
-                        r['vx_rejected'] = [f'0x{a:06X}' for a in hits if a not in kept][:5]
-                    hits = kept
-                r['addresses'] = [f'0x{a:06X}' for a in hits[:5]]
-                r['status'] = 'exact' if len(hits) == 1 else 'multiple' if hits else 'none'
-                if len(hits) == 1 and r.get('vx_rejected'):
-                    # VX P1: a lone survivor of rejected copies is not exact by elimination: D80 must confirm it
-                    # (wwlib's Surface::Surface: 0x4DCD10 stores AttribDirCollective's MemberCallbackClass table,
-                    # and 0x6AC050's table 0xAFDB28, six slots, is not Surface's either)
-                    r['status'] = 'multiple'
-                    r['count'] = 1
-                    r['identical'] = False     # one copy: not D54's ambiguous column
-                    pending.append((r, obj, sec, s, length, hits))
-                if len(hits) > 1:
-                    # every copy, and whether they are all the same function (D54)
-                    r['count'] = len(hits)
-                    strs = {k for k, n, typ, sym, add in obj.reloc_targets(sec, s, length)
-                            if sym is not None and obj.literal(sym) is not None} if USE_VX_SAME_TARGETS else None
-                    r['identical'] = same_copies(text, start, hits, obj.relocated(sec, s, length), img, strs)
-                    pending.append((r, obj, sec, s, length, hits))
+        found = searched.get(path)
+        for i, (name, sec, s, e) in enumerate(obj.functions()):
+            r, hits, pend = found[i] if found else search_function(img, obj, path, name, sec, s, e, text, start, known)
+            length = r['length']
+            if pend:
+                pending.append((r, obj, sec, s, length, hits))
             results.append((r, obj, sec, s, length))
     if USE_OB_XCU_ONE_PER_ENTRY:
         xcu_one_per_entry(img, results, text, start)
@@ -1138,10 +1315,10 @@ def match_objects(img, paths, region=None, callers=False, extern_called=None, ca
                             # (chained, ui_shipcust's range ran down over ui_ship_cust's copies of their
                             # shared map type on 217fd903: 0x628E40 lost)
                             lo, hi = ranges[id(obj)][0], (whi if holders[a] == {id(obj)} else ranges[id(obj)][1])
-                            if (holders[a] == {id(obj)} or claimed[a] == {r['symbol']} and all(
+                            inside = lo - RANGE_GAP <= a <= hi + RANGE_GAP     # first: the all() is the cost (TL3)
+                            if (holders[a] == {id(obj)} or claimed[a] == {r['symbol']} and inside and all(
                                     range_distance(ranges[id(obj)], a) < range_distance(ranges[o], a)
-                                    for o in holders[a] if o != id(obj) and o in ranges)) and \
-                                    lo - RANGE_GAP <= a <= hi + RANGE_GAP:
+                                    for o in holders[a] if o != id(obj) and o in ranges)) and inside:
                                 wide[id(obj)] = (min(wlo, a), max(whi, a))
                                 grown = True
                 ranges = wide
@@ -3766,21 +3943,45 @@ def initialiser_targets(results, pending, ranges, text, base, known, thunk, loca
     its and its destructor's other code targets: the constructor it calls, the destructor the atexit
     function jumps to. A target that is a copy of another of the object's functions and not of the
     symbol's own pattern contradicts the hit (two statics' initialisers of the same shape, inpkeys')."""
-    owners = collections.defaultdict(set)
-    for name, addrs in known.items():
-        for a in addrs:
-            owners[a].add(name)
+    owned = set().union(*known.values())     # every address some known symbol has
     by_obj = collections.defaultdict(list)
     for item in results:
         if generated(item[0]['symbol']):
             by_obj[id(item[1])].append(item)
-    at = collections.defaultdict(lambda: collections.defaultdict(set))   # obj -> address -> its copies' symbols
-    for r, obj, sec, s, length in results:
-        if r['status'] == 'exact':
-            at[id(obj)][int(r['addresses'][0], 16)].add(r['symbol'])
-    for r, obj, sec, s, length, hits in pending:
-        for h in hits:
-            at[id(obj)][h].add(r['symbol'])
+    # obj -> address -> its copies' symbols: its exact functions' (`at`, built per object on first use: only objects
+    # with initialisers inside `ranges` read it) and its pending functions' with a hit there (looked up in each hit
+    # list, ascending as the search makes them: bisect; no map of every hit; TL3)
+    exact_of = collections.defaultdict(list)
+    for item in results:
+        if item[0]['status'] == 'exact':
+            exact_of[id(item[1])].append(item)
+    at = {}
+    cache = getattr(_bt_local, 'cache', None)
+    ckey = ('initialiser_pending', id(pending))     # pending is fixed after the first phase: once per match_objects
+    pending_of = cache.get(ckey) if cache is not None else None
+
+    def symbols_at(key, t):
+        nonlocal pending_of
+        if key not in at:
+            m = at[key] = collections.defaultdict(set)
+            for r, obj, sec, s, length in exact_of[key]:
+                m[int(r['addresses'][0], 16)].add(r['symbol'])
+        if pending_of is None:
+            pending_of = collections.defaultdict(list)
+            for r, obj, sec, s, length, hits in pending:
+                ordered = all(hits[i] < hits[i + 1] for i in range(len(hits) - 1))
+                pending_of[id(obj)].append((r['symbol'], hits, ordered))
+            if cache is not None:
+                cache[ckey] = pending_of
+        out = set(at[key].get(t, ()))
+        for sym, hits, ordered in pending_of[key]:
+            if ordered:
+                i = bisect.bisect_left(hits, t)
+                if i < len(hits) and hits[i] == t:
+                    out.add(sym)
+            elif t in hits:
+                out.add(sym)
+        return out
     out = collections.defaultdict(set)
     for key, items in by_obj.items():
         if key not in ranges:
@@ -3814,7 +4015,7 @@ def initialiser_targets(results, pending, ranges, text, base, known, thunk, loca
                     # still the initialiser's target: symbols.json may name it from an earlier run's
                     # match that this very rule made (a regeneration must not take the evidence away)
                     opens.append((name, t))
-                elif owners.get(t) or (at[key].get(t) and name not in at[key][t]):
+                elif t in owned or name not in symbols_at(key, t) and symbols_at(key, t):
                     return None
                 else:
                     opens.append((name, t))
@@ -4485,4 +4686,7 @@ def main():
 
 
 if __name__ == '__main__':
-    main()
+    if sys.argv[1:] == ['--search-worker']:
+        _search_worker()
+    else:
+        main()

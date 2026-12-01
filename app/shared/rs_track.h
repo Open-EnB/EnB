@@ -20,6 +20,7 @@ class RenderStateListClass;
 #include "rs.h"
 
 class INIClass;
+class Sound3DClass;
 class Unknown45C430Class;
 
 class RenderStateListClass	// NAME 2: the member RenderStateList of rs_track.cpp's assert
@@ -149,8 +150,8 @@ public:
 	virtual RenderStateClass *Unknown_04(RenderStateListClass *list);	// +0x04 0x458FA0
 	virtual void Unknown_14(RsTrackClass *owner);					// +0x14 0x459030
 	virtual void Unknown_18(RsTrackClass *owner);					// +0x18 0x459060
-	virtual void Unknown_28(int a, int b);							// +0x28 0x459080
-	virtual void Unknown_2C(int a, int b);							// +0x2C 0x4590F0
+	virtual void Unknown_28(RsTrackClass *owner, RenderInfoClass &rinfo);	// +0x28 0x459080  // NAME 1 neutral [owner 2, rinfo 2]: RenderStateClass's
+	virtual void Unknown_2C(RsTrackClass *owner, RenderInfoClass &rinfo);	// +0x2C 0x4590F0  // NAME 1 neutral [owner 2, rinfo 2]: RenderStateClass's
 	void Unknown_459120(TextureMapperClass *mapper);				// 0x459120  // NAME 3 agree qwen+sonnet [mapper]: what rs_list.cpp hands it
 	TextureMapperClass *Unknown_459170();							// 0x459170
 
@@ -274,9 +275,9 @@ public:
 	virtual void Unknown_1C4(int arg) {}							// +0x1C4 0x4633A0  // NAME 1 [arg]: neutral
 	virtual bool Update_Animation();										// +0x1C8 0x460E80 (On_Frame_Update: the animation step)  // NAME 3 agree qwen+sonnet; was Unknown_1C8: neutral (D10)
 	virtual void Set_Current_State(RenderStateClass *state, RenderObjClass *robj);	// +0x1CC 0x460940 (the state switch)  // NAME 3 agree qwen+sonnet [state 1 neutral, robj 1 neutral]; was Unknown_1CC: neutral
-	virtual bool Unknown_1D0(int arg, const char *bone_path, RenderObjClass *robj, int arg2);	// +0x1D0 0x4609C0 (adds robj on a bone path; ret 0x10)  // NAME 1 [arg .. arg2]: neutral
-	virtual void Unknown_1D4(int a, int b, int c);					// +0x1D4 0x462070  // NAME 1 [a, b, c]: neutral
-	virtual void Unknown_1D8(int a, int b);							// +0x1D8 0x460BA0  // NAME 1 [a, b]: neutral
+	virtual bool Unknown_1D0(RenderStateClass *state, const char *bone_path, RenderObjClass *robj, int arg2);	// +0x1D0 0x4609C0 (adds robj on a bone path; ret 0x10)  // NAME 1 neutral [state 2, bone_path 2, robj 2, arg2 1]: unknown_458710.cpp passes the bone state, this (state was int arg)
+	virtual void Unknown_1D4(RenderStateClass *state, int message, Sound3DClass *sound);	// +0x1D4 0x462070  // NAME 1 neutral [state 2, message 2, sound 2]: what rs_sound.cpp passes (this, Message, Sound; were int a, b, c)
+	virtual void Unknown_1D8(RenderStateClass *state, int message);		// +0x1D8 0x460BA0  // NAME 1 neutral [state 2, message 2]: what unknown_45d840.cpp passes (this, Message; were int a, b)
 
 	void Set_Render_Object(RenderObjClass *robj);						// 0x460260 (the shown model)  // NAME 3 agree qwen+sonnet [robj 1 neutral]; was Unknown_460260: neutral
 	RenderObjClass *Clone_Render_Object();								// 0x460410  // NAME 3 agree qwen+sonnet; was Unknown_460410: neutral (D10)

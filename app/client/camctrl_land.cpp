@@ -74,7 +74,7 @@ void LandCameraControllerClass::Start()
 		G_ASSERT(0);
 	}
 	MainViewClass *view = Client->MainView;
-	Client->Add_Effect(effect, (int)view->Unknown_64(), view->Unknown_7C());
+	Client->Add_Effect(effect, view->Unknown_64(), view->Unknown_7C());
 }
 
 // @0x793BC0
@@ -109,7 +109,7 @@ void LandCameraControllerClass::Stop()
 }
 
 // @0x793CE0
-// NOT EXACT: registers only (432/432 rows, the client's stack slots, residue 19; the target's id in an int local as 0x797770 fixes both early exits' vtable registers; D5 2026-11-24: every call, member offset and constant audited against the client's bytes)
+// The target's id in an int local as 0x797770 (both early exits' vtable registers); the module's rate and axis stored through its inline setters (the client's eax again at the Axis store 0x794060, ecx / eax at Start)
 void LandCameraControllerClass::Unknown_793CE0()
 {
 	int id = Client->LandTargetID; ClientObjectClass *target = Client->Find_Object(id);
@@ -136,8 +136,8 @@ void LandCameraControllerClass::Unknown_793CE0()
 	Vector3 to = target_pos + offset;
 	tm.Look_At(from, to, 0.0f);
 	{ CameraModule79C4A0Class *module = Unknown0C; module->Unknown08[0] = tm[0]; module->Unknown08[1] = tm[1]; module->Unknown08[2] = tm[2]; }
-	Unknown0C->Unknown38 = The_Camera_Random(0, 1) ? Unknown_B04D30 : -Unknown_B04D30;
-	Unknown0C->Axis = 2;
+	Unknown0C->Set_Unknown38(The_Camera_Random(0, 1) ? Unknown_B04D30 : -Unknown_B04D30);
+	Unknown0C->Set_Axis(2);
 	Unknown0C->Start();
 
 	Vector3 key0 = from + dir * 100.0f;
@@ -163,7 +163,7 @@ void LandCameraControllerClass::Unknown_793CE0()
 ** at 0x7944E0 (before the state-1 controller's 0x794510). Its own __FILE__ 0xB9E374
 ** (e:\build\beta\G\app\Client\camctrl_land.cpp, FAIL_IFs l.68 / 97 / 116 / 120, G_ASSERT l.74). The start takes
 ** its effect id through an inline that returns --LocalIDCounter (client.h's Next_Local_ID: the value stays in a
-** register; '--Client->LocalIDCounter' reads it back). 0x793CE0 is functional: the camera half a radius off the
+** register; '--Client->LocalIDCounter' reads it back). 0x793CE0: the camera half a radius off the
 ** target towards the ship, looking along (side + up); the ship's spline from there, out 100 then 1000 along the
 ** bent direction, over four seconds (SplinePositionalStateClass).
 */

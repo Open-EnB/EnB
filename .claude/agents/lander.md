@@ -18,12 +18,13 @@ step below does not behave as described (`grep -n` for the row; it is one long l
 1. `python tools/vc6/wt.py list` (to a log; read the rows of your names): commits ahead, dirty or clean, and
    a recorded parent. A dirty worktree or a stacked branch whose parent is neither landed nor earlier in your
    batch is a refusal you report at once, without trying.
-2. `python tools/vc6/standins.py check --repo .work/wt/NAME` for each (seconds). Exit 1 is a refusal: report
-   the symbol and the stand-in's file:line.
-2a. The naming check, for each (seconds): `B=$(git -C .work/wt/NAME merge-base HEAD run/<date>)`, then
-   `(cd .work/wt/NAME && python tools/re/declcensus.py --changed $B > ../../log/names-NAME.log 2>&1; echo $?)`.
-   Exit 1 is a refusal (the log's last line gives the count; quote its first three lines): the builder runs the
-   `naming` skill. Skip the check only for a branch the coordinator's brief says predates the naming pass.
+2. The preflight, for the whole batch in landing order (seconds; no lock, no VM):
+   `python tools/vc6/wt.py bring-over NAME [NAME ...] --target run/<date> --preflight-only
+   > .work/log/preflight-<first name>.log 2>&1; tail -15 .work/log/preflight-<first name>.log`. It runs the
+   stand-in check, the naming check (declcensus --changed), the conflict picks, the record-loss rule and the
+   dirty-tree checks. Each `REFUSED` line names who acts (builder or coordinator): report those lines at once and
+   land the rest only if the coordinator's batch says so. `--skip-naming NAME` only for a branch the coordinator's
+   brief says predates the naming pass.
 3. Land, always with the target named (without `--target` bring-over takes the main tree's run branch, and
    refuses on any other branch):
    `python tools/vc6/wt.py bring-over NAME [NAME ...] --target run/<date>

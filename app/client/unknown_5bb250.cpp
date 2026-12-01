@@ -1,13 +1,13 @@
 // Earth & Beyond client (reconstruction): app\client\unknown_5bb250.cpp, the mesh windows' interface base (interim
 // placement, D137: the client's object has no __FILE__ string; file name provisional, NAME 1). Notes at the end of the file.
-#define __INTRFACE_MEMBERS	// intrface.h's members (the constructor 0x540D30)
+
 #include "sclient.h"
 #include "local_interface_sort.h"
 #include "unknown_5bb250.h"
 
 // 0x5BB250
 Unknown5BB320Class::Unknown5BB320Class(UIMeshClass *mesh, UIViewClass *view, const LayerClass &layer) :
-	InterfaceClass(view, (int)layer.Peek_Scene()),
+	InterfaceClass(view, layer.Peek_Scene()),
 	InterfaceMesh(mesh),
 	Layer(layer)
 {
@@ -15,7 +15,7 @@ Unknown5BB320Class::Unknown5BB320Class(UIMeshClass *mesh, UIViewClass *view, con
 
 // 0x5BB320
 Unknown5BB320Class::Unknown5BB320Class(UIMeshClass *mesh, SpaceClientClass *client) :
-	InterfaceClass((ClientClass *)client),
+	InterfaceClass(client),
 	InterfaceMesh(mesh)
 {
 }
@@ -31,7 +31,7 @@ void Unknown5BB320Class::Unknown_7C(UIViewClass *view, bool arg)
 {
 	if (view) {
 		Layer.Set_Scene((SceneClass *)view->Unknown_50());
-		Layer.Set_Camera((CameraClass *)view->Unknown_54());
+		Layer.Set_Camera(view->Unknown_54());
 	} else {
 		Layer.Set_Scene(NULL);
 		Layer.Set_Camera(NULL);

@@ -92,7 +92,7 @@ static const char *Site_URLs[NUM_SITES] = {	// NAME 3 agree qwen+sonnet; was Unk
 
 // 0x5DB670
 Unknown5DB670InterfaceClass::Unknown5DB670InterfaceClass(UIViewClass *view, LayerClass *layer) :
-	InterfaceClass(view, (int)layer->Peek_Scene()),
+	InterfaceClass(view, layer->Peek_Scene()),
 	Layer(*layer),
 	Task(NULL),
 	CharacterView(NULL),
@@ -100,8 +100,8 @@ Unknown5DB670InterfaceClass::Unknown5DB670InterfaceClass(UIViewClass *view, Laye
 	Unknown0B4(-1.0f)
 {
 	InterfaceSortScopeClass scope(this);
-	CharacterView = (CharacterViewClass *)View->Unknown_28();
-	Task = (LoginTaskClass *)CharacterView->Unknown14->Unknown_08();
+	CharacterView = View->Unknown_28();
+	Task = CharacterView->Unknown14->Unknown_08();
 	CharacterView->Unknown_67A250();
 	Model = Create_Get(WW3DAssetManager::Get_Instance()->Create_Render_Obj("end_screen00"));
 	Model->Add(Layer.Peek_Scene());
@@ -116,7 +116,7 @@ Unknown5DB670InterfaceClass::Unknown5DB670InterfaceClass(UIViewClass *view, Laye
 			Unknown64.Unknown_6870E0(Buttons[i], i + 1, View, 1, 0);
 		}
 	}
-	((ControlKeyListClass *)Unknown4C)->Add(KernelEventClass(0x1B), (void *)7);
+	KeyList.Add(KernelEventClass(0x1B), (void *)7);
 }
 
 // 0x5DB9F0

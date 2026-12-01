@@ -117,10 +117,10 @@ int Sub14CImplClass::Get_Attribute_Int(const char *path, const char *name, int i
 	return atoi(Slot7(path, name, index, element).c_str());
 }
 
-bool Sub14CImplClass::Slot13(SubsRequestClass *request, int callback)
+bool Sub14CImplClass::Slot13(SubsRequestClass *request, RegistrationCallbackClass *callback)	// NAME 1 neutral [request 1, callback 2]: the header's
 {
 	Slot14();
-	Callback = (RegistrationCallbackClass *)callback;
+	Callback = callback;
 	Unknown18.Start_Request(1, request->Url.c_str(), request->Query.c_str(), request->Unknown04, this);
 	return true;
 }

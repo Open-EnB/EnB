@@ -116,13 +116,12 @@ void GutterDataClass::Update_Name_Label(ClientObjectClass *co)
 
 
 
-// NOT EXACT: register (masked 5: the else branch's lea &text / &color in edx / eax, the client's ecx / edx); one colour per branch keeps the client's partial Set_Color merge, text.empty() its sete / and eax, 0xff
+// 0x7B54E0: one colour and the hide per branch: VC6 merges the two Set_Hidden tails (cross-jump) as the client, keeping its registers; text.empty() gives its sete / and eax, 0xff
 // @0x7B54E0
 void GutterDataClass::Update_Guild_Label(ClientObjectClass *co)
 {
 
 	FAIL_IF(!co) return;
-
 	std::string text;
 	if (!GuildLabel) {
 		co->Unknown_6FFFF0(text);
@@ -131,6 +130,7 @@ void GutterDataClass::Update_Guild_Label(ClientObjectClass *co)
 		if (co->Unknown_700670(color)) {
 			GuildLabel->Set_Color(color);
 		}
+		GuildLabel->Set_Hidden(text.empty());
 	} else {
 		if (!co->Unknown_700400() && !Peek_Client()->Unknown_7283F0()) {
 			goto done;
@@ -141,8 +141,8 @@ void GutterDataClass::Update_Guild_Label(ClientObjectClass *co)
 		if (co->Unknown_700670(color)) {
 			GuildLabel->Set_Color(color);
 		}
+		GuildLabel->Set_Hidden(text.empty());
 	}
-	GuildLabel->Set_Hidden(text.empty());
 done:;
 }
 

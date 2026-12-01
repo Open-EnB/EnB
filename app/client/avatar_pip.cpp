@@ -19,7 +19,7 @@
 #include "wwmath.h"
 #include "aux_player.h"	// the player's constructors (0x7E49C0 / 0x7E4A30 number them)
 #include "..\shared\ro_funcs.h"
-template<class C> inline C *Unknown_Find_Valid(DeltaContainer *root, const AuxDataName &name) { C *t = Unknown_Find_Field<C>(root, name); if (t && t->Unknown70) return(t); return(NULL); }	// NAME 1: neutral (D10): as co.cpp's
+// (the set-field find by an AuxDataName: auxdata.h's Unknown_Find_Set_Field; BD3, was this file's copy Unknown_Find_Valid)
 #include "..\shared\auth_product.h"
 // 0x7E3A20's avatar set-up (as 0x7E43E0, through a named conversion; expanded only there)
 static inline void Unknown_Set_Avatar(AvatarPipClass *pip, const RefCountPtr<AvatarClass> &avatar)	// NAME 1 neutral [avatar 3 agree]: neutral (D10)
@@ -213,7 +213,7 @@ bool AvatarPipClass::Update_Avatar(const char *name, unsigned id, AvatarClass *a
 			if (id) {
 				avatar_id = id;
 			} else {
-				DeltaTemplateClass<int> *npc_id = Unknown_Find_Valid<DeltaTemplateClass<int> >((DeltaContainer *)aux, "PIPAvatarID");
+				DeltaTemplateClass<int> *npc_id = Unknown_Find_Set_Field<DeltaTemplateClass<int> >((DeltaContainer *)aux, "PIPAvatarID");	// NAME 2 builder: the 'PIPAvatarID' field
 
 
 
@@ -298,7 +298,7 @@ void AvatarPipClass::Set_Model(const RefCountPtr<RenderObjClass> &model) {
 		Carrier->Set_Transform(Matrix3D(true));
 		Carrier->Add(Scene.Peek()); int polys;
 		if (OptionManagerClass::Instance->Get_Bool("Graphics_Default")) {
-			polys = (int)((float)((SpaceClientClass *)Client->As_Space_Client())->PolyBudget * 0.1f);
+			polys = (int)((float)Client->As_Space_Client()->PolyBudget * 0.1f);
 		} else {
 			int space = (int)(8000.0f + (OptionManagerClass::Instance->Get_Float("Graphics_Space_Poly") * 0.01f) * (40000.0f - 8000.0f));
 			polys = (int)((float)space * 0.1f); }

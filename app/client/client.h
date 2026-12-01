@@ -34,8 +34,8 @@ class SubPartsPacket;
 class UnknownPacketBaseClass;
 class ConnectionClass;
 class SplineDatabaseClass;
-class ClientClass; class SpaceClientClass;
-class ItemInfoClass;
+class ClientClass; class SpaceClientClass; class MovieClientClass;
+class ItemInfoClass; class SimpleSceneClass;
 
 #include "co.h"
 
@@ -113,7 +113,7 @@ public:
 	virtual void Process_Messages() = 0;						// +0x10  // NAME 2 d24: override of the NAME 5 virtual
 	virtual int Do_Frame(bool focused) = 0;				// +0x14: ClientTaskClass::Sector, 0 .. 5  // NAME 2: what SpaceClientClass's does  // NAME 1 [focused]: Is_Focused()
 	virtual SpaceClientClass *As_Space_Client() { return(0); }			// +0x18 0x7268E0 (the windows' InterfaceClass::Client calls it for the space client)  // NAME 5: the client's FAIL_IF '!client->As_Space_Client()' (0xBA78A0; P-G2-1)
-	virtual int Unknown_1C() { return(0); }				// +0x1C 0x726900
+	virtual MovieClientClass *Unknown_1C() { return(0); }	// +0x1C 0x726900  // NAME 1 neutral: MovieClientClass's 0x7EC550 returns itself (was int)
 	virtual int Unknown_20() { return(0); }				// +0x20 0x726920
 	unsigned Get_Avatar_ID() { return(AvatarID); }	// (inlined: verbmanager.cpp 0x81F560 / 0x81F610 / 0x81F6A0's eax)  // NAME 3 agree qwen+sonnet: what it does
 	int Get_Unknown1138() { return(PlayerID); }		// (inlined: SpaceClientClass 0x74EDB0 loads it into eax after the name's c_str() in ecx)  // NAME 1: neutral (D10): the member it returns
@@ -126,7 +126,7 @@ public:
 	virtual void Set_Debug_Mode(bool on);				// +0x3C 0x728240 (SpaceClientClass's override logs 'Debug mode turned %s.')  // NAME 2: what it does
 	virtual void Add_Object(ClientObjectClass *object);	// +0x40 0x7274D0 (the assert names 'object')  // NAME 2: what it does
 	virtual ClientObjectClass *Remove_Object(unsigned id);	// +0x44 0x727600  // NAME 2: what it does
-	virtual void Add_Effect(EffectClass *effect, int a, int b);	// +0x48 0x727780  // NAME 2: what it does  // NAME 1 [a, b]: handed to the effect
+	virtual void Add_Effect(EffectClass *effect, SimpleSceneClass *scene, CameraClass *camera);	// +0x48 0x727780  // NAME 2 builder [effect 2, scene 2, camera 2]: what it does; the effect's scene / camera setters (0x6E74B0 stores +0x4C, 0x6E6ED0 +0x50) get them, the callers pass the views' scene / camera slots
 	virtual EffectClass *Remove_Effect(unsigned id);	// +0x4C 0x7278F0: every one with the id; returns the last	// NAME 5 thunk probable; was Remove_Effects
 	virtual EffectClass *Get_Effect(unsigned id);	// +0x50 0x727AD0  // NAME 2: what it does
 	virtual void Add_Unknown86C(Unknown86CRecordClass *record);	// +0x54 0x727B40

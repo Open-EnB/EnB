@@ -30,7 +30,7 @@ PopupBrowserInterface::PopupBrowserInterface(SpaceClientClass *client, int brows
 	ChatPanelUIBase(client)
 {
 
-	((int *)Unknown70)[1] = 1;
+	SortMode = 1;
 	memset(&ExitButton, 0, sizeof(ExitButton));
 	if (url) {
 		Url.assign(url, std::char_traits<char>::length(url));
@@ -51,7 +51,7 @@ PopupBrowserInterface::~PopupBrowserInterface()
 	if (Active) {
 		Unknown_7CA2D0()->Unknown_7CB240(BrowserID);
 		InterfaceClass::Deactivate();
-		((ClientClass *)Client)->As_Space_Client()->Mouse->Unknown_515400();
+		Client->As_Space_Client()->Mouse->Unknown_515400();
 	}
 }
 
@@ -97,7 +97,7 @@ void PopupBrowserInterface::Activate()
 {
 	if (!Active) {
 		ChatPanelUIBase::Activate();
-		((ClientClass *)Client)->As_Space_Client()->Mouse->Unknown_5153B0();
+		Client->As_Space_Client()->Mouse->Unknown_5153B0();
 	}
 }
 
@@ -107,14 +107,14 @@ void PopupBrowserInterface::Deactivate()
 	if (Active) {
 		Unknown_7CA2D0()->Unknown_7CB240(BrowserID);
 		InterfaceClass::Deactivate();
-		((ClientClass *)Client)->As_Space_Client()->Mouse->Unknown_515400();
+		Client->As_Space_Client()->Mouse->Unknown_515400();
 	}
 }
 
 // @0x5DB530
 bool PopupBrowserInterface::Process_Input(int id)
 {
-	((ClientClass *)Client)->As_Space_Client();
+	Client->As_Space_Client();
 	SoundLibrary::Play_2D_Sound("Roll_Select02b.wav", 2);
 	switch (id) {
 		case 1:

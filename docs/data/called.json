@@ -81,12 +81,6 @@
 "??0GridCullSystemClass@@QAE@XZ": [
 "0x8D6FA0"
 ],
-"??0GridWSClassicEnvironmentMapperClass@@QAE@MIIIW4AxisType@GridWSEnvMapperClass@@I@Z": [
-"0x939EE0"
-],
-"??0GridWSEnvironmentMapperClass@@QAE@MIIIW4AxisType@GridWSEnvMapperClass@@I@Z": [
-"0x93A890"
-],
 "??0HAnimComboClass@@QAE@H@Z": [
 "0x931660"
 ],
@@ -945,9 +939,6 @@
 "?Get_Free_Count@WWMemoryLogClass@@SAHXZ": [
 "0x9EDF10"
 ],
-"?Get_Free_Texture_RAM@DX8Wrapper@@SAIXZ": [
-"0x926E60"
-],
 "?Get_Horizontal_FOV@CameraClass@@QBEMXZ": [
 "0x945990"
 ],
@@ -965,9 +956,6 @@
 ],
 "?Get_List_Index@INIClass@@QAEHPBD0HQAPAD@Z": [
 "0x9CB2E0"
-],
-"?Get_Material@MeshMatDescClass@@QBEPAVVertexMaterialClass@@HH@Z": [
-"0x946F80"
 ],
 "?Get_Model@MeshClass@@QAEPAVMeshModelClass@@XZ": [
 "0x93EDB0"
@@ -1010,9 +998,6 @@
 ],
 "?Get_Shader@LineGroupClass@@QAE?AVShaderClass@@XZ": [
 "0x97BAC0"
-],
-"?Get_Shader@MeshMatDescClass@@QBE?AVShaderClass@@HH@Z": [
-"0x946FD0"
 ],
 "?Get_Shader@PointGroupClass@@QAE?AVShaderClass@@XZ": [
 "0x954890"
@@ -1384,6 +1369,9 @@
 ],
 "?Read@RawFileClass@@UAEHPAXH@Z": [
 "0x684420"
+],
+"?Read@UDP@@QAEJPAEKPAUsockaddr_in@@@Z": [
+"0x8BFE30"
 ],
 "?Read_PCX_File@@YAPAVSurface@@AAVFileClass@@PAVPaletteClass@@PAXJ@Z": [
 "0x9DE210"
@@ -1970,6 +1958,9 @@
 "?_Init@locale@std@@CAPAV_Locimp@12@XZ": [
 "0xA1A57A"
 ],
+"?_Invalidate_Textures@WW3D@@SAXXZ": [
+"0x9179F0"
+],
 "?_Iscloc@locale@std@@QBE_NXZ": [
 "0xA1A439"
 ],
@@ -2017,6 +2008,9 @@
 ],
 "?getInt@ConfigFile@@QBEDPBDAAJ0@Z": [
 "0x8B35B0"
+],
+"?getLocalAddr@UDP@@QAEDAAKAAG@Z": [
+"0x8BFCD0"
 ],
 "?getMsec@Xtime@@QBEJXZ": [
 "0x8BA830"
@@ -3020,6 +3014,9 @@
 "data:?OverbrightModifyOnLoad@WW3D@@0_NA": [
 "0xBFAE52"
 ],
+"data:?Packet_Stats@PacketStatsConnection@@2V?$hash_map@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@UPacketStatsStruct@@U?$hash@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@U?$equal_to@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@V?$allocator@UPacketStatsStruct@@@2@@std@@A": [
+"0xBE9008"
+],
 "data:?PacketsIn@BandwidthAccountingClass@@2IA": [
 "0xBF406C"
 ],
@@ -3230,9 +3227,6 @@
 "data:?UnknownGlobal@?$DeltaItemArrayClass@VDeltaItemClass@@@@2HA": [
 "0xC41624"
 ],
-"data:?UnknownGlobal@?$DeltaItemArrayClass@VDeltaKnownFormulaClass@@@@2HA": [
-"0xC41628"
-],
 "data:?UnknownGlobal@?$DeltaItemArrayClass@VDeltaMission@@@@2HA": [
 "0xC415FC"
 ],
@@ -3253,6 +3247,9 @@
 ],
 "data:?UnknownGlobal@?$DeltaItemArrayClass@VDeltaSubCategoryClass@@@@2HA": [
 "0xC4160C"
+],
+"data:?UnknownGlobal@?$DeltaItemArrayClass@VKnownFormulaData@@@@2HA": [
+"0xC41628"
 ],
 "data:?UnknownGlobal@?$DeltaTemplateClass@H@@2HA": [
 "0xC416A8"
@@ -3506,6 +3503,9 @@
 "data:?Unknown_BE5EB0@@3UKernelEventClass@@A": [
 "0xBE5EB0"
 ],
+"data:?Unknown_BE5F20@@3PAVSpaceClientClass@@A": [
+"0xBE5F20"
+],
 "data:?Unknown_BE5F24@@3PAVGadgetClass@@A": [
 "0xBE5F24"
 ],
@@ -3539,7 +3539,7 @@
 "data:?Unknown_BE8AC0@@3V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@A": [
 "0xBE8AC0"
 ],
-"data:?Unknown_BE8AD4@@3HA": [
+"data:?Unknown_BE8AD4@@3PAVRegistrationCallbackClass@@A": [
 "0xBE8AD4"
 ],
 "data:?Unknown_BE8AD8@@3PAVSub14CClass@@A": [
@@ -4170,6 +4170,9 @@
 "data:__real@4@3ffec000000000000000": [
 "0xAFF7EC"
 ],
+"data:__real@4@3ffec90fdb0000000000": [
+"0xB0503C"
+],
 "data:__real@4@3ffecccccd0000000000": [
 "0xAF8418"
 ],
@@ -4412,6 +4415,9 @@
 ],
 "data:__real@4@4015bebc200000000000": [
 "0xB028A0"
+],
+"data:__real@4@4016ffffff0000000000": [
+"0xAFEAD8"
 ],
 "data:__real@4@407effffff0000000000": [
 "0xB068F4"

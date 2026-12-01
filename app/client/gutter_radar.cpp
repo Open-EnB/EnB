@@ -105,7 +105,7 @@ void GutterRadarClass::Set_Targets(ClientObjectClass *first, ClientObjectClass *
 	MouseTarget = mouse_target;
 	if (MouseTarget) {
 		MouseTarget->Set(Client->Mouse->Get_X(), Client->Mouse->Get_Y(), 0.01875f, 0.025f,
-			LayerClass(Client->MainView->Unknown_64(), (CameraClass *)Client->MainView->Unknown_7C()));
+			LayerClass(Client->MainView->Unknown_64(), Client->MainView->Unknown_7C()));
 	}
 	Reticle08->Set_Client_Object(first);
 	SecondaryReticle->Set_Client_Object(second);
@@ -164,7 +164,7 @@ void GutterRadarClass::Clear_Mouse_Target()
 bool GutterRadarClass::Project(const Vector3 &pos, float radius)
 {
 	bool on_screen = false;
-	CameraClass *camera = (CameraClass *)Client->MainView->Unknown_7C();
+	CameraClass *camera = Client->MainView->Unknown_7C();	// NAME 2 builder
 	Vector2 view_min, view_max;
 	camera->Get_View_Plane(view_min, view_max);
 	double width = view_max.X - view_min.X;
@@ -236,7 +236,7 @@ static float Distance_To_Icon_Scale(float distance, float min_distance, float ma
 		return(min_scale);
 	} else return(1.0f - ((distance - min_distance) / (max_distance - min_distance)) * (1.0f - min_scale));
 }
-#pragma auto_inline(off)	// the client calls 0x7B75E0 out of line from 0x7B7040; defined after that caller, VC6 would inline it there
+// the client calls 0x7B75E0 out of line from 0x7B7040 (the scale in a local keeps it there; written as a return of the call, VC6 inlines it)
 // @0x7B75E0
 float GutterRadarClass::Get_Icon_Scale(const Vector3 &pos, float radius)
 {
@@ -244,16 +244,16 @@ float GutterRadarClass::Get_Icon_Scale(const Vector3 &pos, float radius)
 	float max_distance = OptionManagerClass::Instance->Get_Float("Gutter_Icon_Max_Distance");
 	float min_scale = OptionManagerClass::Instance->Get_Float("Gutter_Icon_Min_Scale");
 	if ((min_scale >= 0.0f) && (min_distance > 0.0f) && (max_distance > 0.0f) && (max_distance > min_distance)) {
-		CameraClass *camera = (CameraClass *)Client->MainView->Unknown_7C();
+		CameraClass *camera = Client->MainView->Unknown_7C();	// NAME 2 builder
 		if (camera) {
 			Vector3 camera_pos = camera->Get_Transform().Get_Translation();
 			float distance = Unknown_831E90(camera_pos, 1.0f, pos, radius);
-			return(Distance_To_Icon_Scale(distance, min_distance, max_distance, min_scale));
+			float scale = Distance_To_Icon_Scale(distance, min_distance, max_distance, min_scale);	// NAME 2 builder: the icon scale at that distance
+			return(scale);
 		}
 	}
 	return(1.0f);
 }
-#pragma auto_inline(on)
 
 /*
 **	Notes

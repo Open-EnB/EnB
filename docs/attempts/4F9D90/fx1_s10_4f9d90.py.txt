@@ -1,0 +1,57 @@
+import importlib.util
+import itertools
+import os
+
+_s = importlib.util.spec_from_file_location('s9', os.path.join(os.path.dirname(os.path.abspath(__file__)), 's9_4f9d90.py'))
+s9 = importlib.util.module_from_spec(_s)
+_s.loader.exec_module(s9)
+
+HYPOTHESIS = ('FX1 s10 (0x4F9D90), on s9 (skip declared after the cursor test: this in ebx and buf in esi as the '
+              'client\'s, 167 -> 108): the client zeroes skip between the cursor compare and its jne with the zero '
+              'the size() test then uses (0x4F9E5B..0x4F9E68): where and how skip is declared and zeroed (function '
+              'scope, assigned at the loop top or after the test, in the test), the named length, and the fill\'s '
+              'count form (lea ecx, [eax + 1]).')
+FILE = s9.FILE
+SYMBOL = ''
+ADDRESS = 0x4F9D90
+B = s9.build('o1', 'z0', 'o', 'k1', 'c0')
+CUR = ('\t\tif (in == cursor_pos) {\n\t\t\tCursorLine = Lines.size();\n\t\t\tCursorColumn = strlen(buf);\n\t\t}\n\t\tint skip = 0;\n')
+K1 = '\t\tif (skip--) {\n\t\t\tskip++; memset(out, \' \', skip);\n\t\t\tin += skip;\n\t\t}\n'
+FILLS = {
+    'f1': K1,
+    'f3': '\t\tif (skip--) {\n\t\t\tmemset(out, \' \', skip + 1);\n\t\t\tin += skip + 1;\n\t\t}\n',
+    'fn': '\t\tif (skip--) {\n\t\t\tint count = skip + 1; memset(out, \' \', count);\n\t\t\tin += count;\n\t\t}\n',
+    'fa': '\t\tif (skip--) {\n\t\t\tskip = skip + 1; memset(out, \' \', skip);\n\t\t\tin += skip;\n\t\t}\n',
+    'f0': '\t\tif (skip) {\n\t\t\tmemset(out, \' \', skip);\n\t\t\tin += skip;\n\t\t}\n',
+}
+SK = {
+    'a': CUR,
+    'fa': CUR.replace('\t\tint skip = 0;\n', '\t\tskip = 0;\n'),
+    'ft': '\t\tskip = 0;\n' + CUR.replace('\t\tint skip = 0;\n', ''),
+    'c': '\t\tint skip; if (in == cursor_pos) {\n\t\t\tCursorLine = Lines.size();\n\t\t\tCursorColumn = strlen(buf);\n\t\t}\n\t\tskip = 0;\n',
+    'r': CUR.replace('if (in == cursor_pos)', 'if (cursor_pos == in)'),
+    'e': '\t\tint skip; if ((skip = 0, in == cursor_pos)) {\n\t\t\tCursorLine = Lines.size();\n\t\t\tCursorColumn = strlen(buf);\n\t\t}\n\n',
+}
+
+
+def rep(s, old, new, count=1):
+    assert s.count(old) == count, (old, s.count(old))
+    return s.replace(old, new)
+
+
+def build(sk, fill, ln):
+    s = B
+    s = rep(s, CUR, SK[sk])
+    if sk in ('fa', 'ft'):
+        s = rep(s, '\n\twhile (*in) {\n', '\n\tint skip; while (*in) {\n')
+    s = rep(s, K1, FILLS[fill])
+    if ln == 'u':
+        s = rep(s, '\t\t\tif (strlen(buf) == 0) {\n', '\t\t\tunsigned int len = strlen(buf); if (len == 0) {\n')
+    elif ln == 'i':
+        s = rep(s, '\t\t\tif (strlen(buf) == 0) {\n', '\t\t\tint len = strlen(buf); if (len == 0) {\n')
+    return s
+
+
+FORMS = {}
+for sk, fill, ln in itertools.product(SK, FILLS, ('o', 'u', 'i')):
+    FORMS['%s_%s_%s' % (sk, fill, ln)] = [(s9.OLD, build(sk, fill, ln))]

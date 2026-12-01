@@ -1612,16 +1612,16 @@ std::string AvatarClass::Unknown_781D10(int anim)
 }
 
 // 0x781EA0
-// NOT EXACT: registers and two schedules (201/200 rows: the client compares Unknown210 in memory and loads PlayerNLP before the name; D5 2026-11-24: audited against the client's bytes)
+// (the delay through NLP_Of(this), and SpeechSound cleared inside its test: the client's first je lands on the Unknown210 compare, past the store)
 void AvatarClass::Unknown_781EA0()
 {
-	int delay = PlayerNLP->Personality->Get_Fidget_Delay();
+	int delay = NLP_Of(this)->Personality->Get_Fidget_Delay();	// NAME 2 builder
 	Unknown220 = true;
 	if (SpeechSound) {
 		SpeechSound->Stop(1);
-
+		SpeechSound = NULL;
 	}
-	SpeechSound = NULL;
+
 	char name[32];
 	if (Unknown210 != 0) {
 		_snprintf(name, 0x20, "sit_breathe");

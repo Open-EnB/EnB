@@ -198,19 +198,22 @@ void HeightMapClass::Get_Vertex(unsigned int i, unsigned int j, Vector3 *out)
 	out->Z = Get_Height(i, j);
 }
 
-// NOT EXACT: order-only (0x463F00, 12 masked rows: the client loads the last height after h00's store and pops edi first; case 2 stores Y first; attempts.csv)
+// 0x463F00 reads three corners through this layer and case 2's offsets through One_Minus: the client schedules the last height read and pop edi after h00's store, and keeps case 2 apart from case 3's equal tail
+static inline float Corner_Height(HeightMapClass *map, int i, int j) { return(map->Get_Height(i, j)); }	// NAME 2 builder [map 2 builder, i 2 builder, j 2 builder]: what it returns
+static inline float One_Minus(float fraction) { return(1.0f - fraction); }	// NAME 2 builder [fraction 2 builder]: what it returns (case 2's cell fractions)
 void HeightMapClass::Get_Downhill_Direction(Vector3 *direction, const Vector2 &pos)
 {
-	float fx = pos.X / XSpacing + HalfSize;
-	float fy = pos.Y / YSpacing + HalfSize;
+	float fx;	// NAME 2 builder: the grid x
+	float fy;	// NAME 2 builder: the grid y
+	World_To_Grid(pos, &fx, &fy);
 	int i = (int)floor(fx);
 	int j = (int)floor(fy);
 	float tx = fx - i;
 	float ty = fy - j;
 	float h01 = Get_Height(i, j + 1);
-	float h10 = Get_Height(i + 1, j);
-	float h00 = Get_Height(i, j);
-	float h11 = Get_Height(i + 1, j + 1);
+	float h10 = Corner_Height(this, i + 1, j);	// NAME 2 builder: the height at (i + 1, j)
+	float h00 = Corner_Height(this, i, j);	// NAME 2 builder: the height at (i, j)
+	float h11 = Corner_Height(this, i + 1, j + 1);	// NAME 2 builder: the height at (i + 1, j + 1)
 	float h;
 	if (tx < ty) {
 		h = (h11 - h01) * tx + (1.0f - ty) * (h00 - h01) + h01;
@@ -245,8 +248,8 @@ void HeightMapClass::Get_Downhill_Direction(Vector3 *direction, const Vector2 &p
 			d.Y = -ty;
 			break;
 		case 2:
-			d.Y = 1.0f - ty;
-			d.X = 1.0f - tx;
+			d.X = One_Minus(tx);
+			d.Y = One_Minus(ty);
 			break;
 		case 3:
 			d.X = -tx;

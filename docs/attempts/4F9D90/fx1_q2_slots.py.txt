@@ -1,0 +1,23 @@
+HYPOTHESIS = ('FX1 q2 (0x4F9D90, slot rule probe 2, no candidate form): q1 showed the pad temporary shares only with '
+              'the substr temporaries and never with the text copy or a line. Is that its place (function level, no '
+              'declaration-bearing block around it) or its kind (inline-constructed)? The pad in a block with a '
+              'declaration, as a call-returned temporary, and the text copy as one.')
+FILE = 'app/shared/split_string.cpp'
+SYMBOL = ''
+ADDRESS = 0x4F9D90
+PADIF = ('\tif (last <= CursorLine) {\n'
+         '\t\twhile (last++ < CursorLine) {\n'
+         '\t\t\tLines.push_back(std::string(""));\n'
+         '\t\t}\n'
+         '\t} else {\n')
+TXT = '\t\t\t\tLines.push_back(std::string(text));\n'
+FORMS = {
+    'u1': [(PADIF, '\tif (last <= CursorLine) { int n = 0;\n\t\twhile (last++ < CursorLine) {\n\t\t\tLines.push_back(std::string("")); n++;\n\t\t}\n\t} else {\n')],
+    'u1b': [(PADIF, '\tif (last <= CursorLine) {\n\t\twhile (last++ < CursorLine) { int n = 0;\n\t\t\tLines.push_back(std::string("")); n++;\n\t\t}\n\t} else {\n')],
+    'u1c': [(PADIF, '\tif (last <= CursorLine) {\n\t\tfor (int i = last; i++ < CursorLine; ) {\n\t\t\tLines.push_back(std::string(""));\n\t\t}\n\t} else {\n')],
+    'u3': [(PADIF, '\tif (last <= CursorLine) {\n\t\twhile (last++ < CursorLine) {\n\t\t\tLines.push_back(Lines[0].substr(0, 0));\n\t\t}\n\t} else {\n')],
+    'u4': [(TXT, '\t\t\t\tLines.push_back(Lines[0].substr(0, 0));\n')],
+    'u5': [(TXT, '\t\t\t\tLines.push_back(Lines[0].substr(0, 0));\n'), (PADIF, '\tif (last <= CursorLine) {\n\t\twhile (last++ < CursorLine) {\n\t\t\tLines.push_back(Lines[0].substr(0, 0));\n\t\t}\n\t} else {\n')],
+    'u6': [(PADIF, '\tif (last <= CursorLine) {\n\t\twhile (last++ < CursorLine) {\n\t\t\tLines.push_back(std::string(text));\n\t\t}\n\t} else {\n')],
+    'u7': [(TXT, '\t\t\t\tLines.push_back(std::string(""));\n')],
+}

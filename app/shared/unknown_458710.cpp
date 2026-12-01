@@ -84,7 +84,7 @@ void RenderStateBoneClass::Unknown_14(RsTrackClass *owner)
 	if (robj != NULL) {
 		robj->Set_Hidden(false);
 	}
-	owner->Unknown_1D0((int)this, BonePath, robj, Unknown48);	// the state as Unknown_1D0's first argument (declared int there)
+	owner->Unknown_1D0(this, BonePath, robj, Unknown48);
 }
 
 // 0x458B70: deactivation: hidden, off the bone path
@@ -106,7 +106,7 @@ void RenderStateBoneClass::Unknown_1C(RsTrackClass *owner)
 	if (robj != NULL) {
 		robj->Set_Hidden(false);
 	}
-	owner->Unknown_1D0((int)this, BonePath, robj, Unknown48);	// the state as Unknown_1D0's first argument (declared int there)
+	owner->Unknown_1D0(this, BonePath, robj, Unknown48);
 }
 /*
 **	Reconstruction notes

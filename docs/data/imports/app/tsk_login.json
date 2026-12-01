@@ -1,7 +1,7 @@
 {
  "ambiguous": [],
  "copy": "reconstructed",
- "description": "the login task, client 0x767240-0x76BC40 (kernel-map.md 6, step 9), partly: the slots, helpers and two packets' handlers; the asserts on the client's lines 263-1405 (D25); NOT EXACT: Run, Go_Next_Step, Go_Back_Step (register-only), the global connection 0x7698E0 (shape)",
+ "description": "the login task, client 0x767240-0x76BC40 (kernel-map.md 6, step 9), partly: the slots, helpers and two packets' handlers; the asserts on the client's lines 263-1405 (D25); NOT EXACT: Run, Go_Next_Step and Go_Back_Step (register-only)",
  "expected": {},
  "in_tree": [
   "0x42A6C0",

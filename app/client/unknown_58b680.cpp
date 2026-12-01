@@ -71,7 +71,7 @@ void UIMountHullClass::Unknown_58B850()
 // 0x58BA70
 void UIMountHullClass::Unknown_60()
 {
-	ClientObjectClass *ship = ((ClientClass *)Client)->Get_Ship();
+	ClientObjectClass *ship = Client->Get_Ship();	// NAME 2 builder: holds Client->Get_Ship()
 	if (ship) {
 		DeltaContainer *auxdata = (DeltaContainer *)ship->AuxData;
 		AuxDataName hull("Inventory.Hull");
@@ -93,7 +93,7 @@ void UIMountHullClass::Activate()
 {
 	InterfaceSortScopeClass scope(this);
 	UIMountClass::Activate();
-	ClientObjectClass *ship = ((ClientClass *)Client)->Get_Ship();
+	ClientObjectClass *ship = Client->Get_Ship();	// NAME 2 builder: holds Client->Get_Ship()
 	if (ship) {
 		RenderObjClass *robj = ship->RenderObject;
 		Proxy->Set_Proxied_Object(robj);
@@ -125,7 +125,7 @@ void UIMountHullClass::Toggle()
 				}
 				robj->Set_Transform(rot);
 				bool visible = false;
-				ClientObjectClass *ship = ((ClientClass *)Client)->Get_Ship();
+				ClientObjectClass *ship = Client->Get_Ship();	// NAME 2 builder: holds Client->Get_Ship()
 				if (ship) {
 					visible = ship->IsHidden;
 					ship->Unknown_6FCB20(false);

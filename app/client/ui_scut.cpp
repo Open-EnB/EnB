@@ -482,37 +482,35 @@ void UIScutBarClass::Set_Help_Sections()
 }
 
 
-// NOT EXACT: register (the allocator byte through al, FirstId + lp in edi; the call structure is the client's)
+// 0x611300: the owner's key list through its inline accessor on the plain member (the client's ecx / edx), the name passed alike at every call
 void UIScutBarClass::Unknown_611300(ControlKeysManager *manager)
 {
 	char name[32];
 	int slot = Bar * NUM_SHORTCUT_BUTTONS + 1;
 	for (int lp = 0; lp < NUM_SHORTCUT_BUTTONS; lp++) {
 		sprintf(name, "Use Slot %d", lp + slot);
-		manager->Add_Keys_To_List((ControlKeyListClass *)Get_Owner()->Unknown4C, name, (void *)(FirstId + lp), 0);
-		manager->Add_Keys_To_List((ControlKeyListClass *)Get_Owner()->Unknown4C, name, (void *)(SecondId + lp), 0x1000);
-		manager->Add_Keys_To_List((ControlKeyListClass *)Get_Owner()->Unknown4C, std::string(name), (void *)(FirstId + lp), 0x400);
-		manager->Add_Keys_To_List((ControlKeyListClass *)Get_Owner()->Unknown4C, std::string(name), (void *)(SecondId + lp), 0x1400);
+		manager->Add_Keys_To_List(Owner->Get_Key_List(), name, (void *)(FirstId + lp), 0);
+		manager->Add_Keys_To_List(Owner->Get_Key_List(), name, (void *)(SecondId + lp), 0x1000);
+		manager->Add_Keys_To_List(Owner->Get_Key_List(), name, (void *)(FirstId + lp), 0x400);
+		manager->Add_Keys_To_List(Owner->Get_Key_List(), name, (void *)(SecondId + lp), 0x1400);
 	}
 }
 
 
-// NOT EXACT: register / stack slots of the name temporaries (the call structure is the client's)
+// 0x611710: as 0x611300
 void UIScutBarClass::Unknown_611710(ControlKeysManager *manager)
 {
 	char name[32];
 	int slot = Bar * NUM_SHORTCUT_BUTTONS + 1;
 	for (int lp = 0; lp < NUM_SHORTCUT_BUTTONS; lp++) {
 		sprintf(name, "Use Slot %d", lp + slot);
-		manager->Remove_Keys_From_List((ControlKeyListClass *)Get_Owner()->Unknown4C, name, 1);
-		manager->Remove_Keys_From_List((ControlKeyListClass *)Get_Owner()->Unknown4C, name, 0);
-		manager->Remove_Keys_From_List((ControlKeyListClass *)Get_Owner()->Unknown4C, std::string(name), 0x1000);
-		manager->Remove_Keys_From_List((ControlKeyListClass *)Get_Owner()->Unknown4C, std::string(name), 0x400);
-		manager->Remove_Keys_From_List((ControlKeyListClass *)Get_Owner()->Unknown4C, std::string(name), 0x1400);
+		manager->Remove_Keys_From_List(Owner->Get_Key_List(), name, 1);
+		manager->Remove_Keys_From_List(Owner->Get_Key_List(), name, 0);
+		manager->Remove_Keys_From_List(Owner->Get_Key_List(), name, 0x1000);
+		manager->Remove_Keys_From_List(Owner->Get_Key_List(), name, 0x400);
+		manager->Remove_Keys_From_List(Owner->Get_Key_List(), name, 0x1400);
 	}
 }
-
-#pragma auto_inline(off)
 
 
 
@@ -553,7 +551,9 @@ bool UIScutBarClass::Unknown_611B10(int *group, int *bttn_idx)
 	*group = NUM_GROUPS;
 	for (int lp = 0; lp < NUM_GROUPS; lp++) {
 		int g = (Group + lp) % NUM_GROUPS;
-		if (Counts[g] != NUM_SHORTCUT_BUTTONS) {
+		if (Counts[g] == NUM_SHORTCUT_BUTTONS) {
+			continue;
+		} else {
 			for (int b = 0; b < NUM_SHORTCUT_BUTTONS; b++) {
 				if (Shortcuts[g][b] == NULL) {
 					*bttn_idx = b;
@@ -566,7 +566,7 @@ bool UIScutBarClass::Unknown_611B10(int *group, int *bttn_idx)
 	}
 	return(false);
 }
-#pragma auto_inline(on)
+
 
 
 
@@ -847,7 +847,7 @@ bool UIScutBarClass::On_Key(int key)
 GadgetClass *Unknown_6123F0(UIViewClass *view)
 {
 	SpaceClientClass *client = ((Unknown65B810ViewClass *)view->Unknown_20())->Client;
-	GadgetClass *gadget = GadgetClass::Unknown_65F5F0((GadgetListManagerClass *)client->Unknown1278, true, true);
+	GadgetClass *gadget = GadgetClass::Unknown_65F5F0(client->GadgetList, true, true);	// NAME 2 builder
 	if (gadget) {
 		return((GadgetClass *)gadget->As_RObjGadget());
 	}
@@ -998,7 +998,7 @@ void UIScutBankGadgetClass::Enable(bool visible)
 
 
 
-// NOT EXACT: the client pops sprintf's arguments before calling 0x65EFB0, ours merges the pops
+// 0x612820
 void UIScutBankGadgetClass::Set_Group(int num)
 {
 	FAIL_IF(num < 0) return;
@@ -1042,8 +1042,8 @@ void UIScutBankGadgetClass::Set_Group(int num)
 **	  pops); the key handler 0x6120E0 is exact with the transform copied by value. std::_Sort_0 0x6129C0 takes the client's
 **	  inline cut (the second _Insertion_sort with operator() out of line, _Unguarded_insert inlined) only with the
 **	  order's tests written as an else-if chain (the same code in operator() 0x613090, a smaller IL body).
-**	0x611B10 sits between #pragma auto_inline(off) / (on): the client calls it out of line from 0x610B00, 0x610C70 and
-**	0x611BD0. The bar's destructor removes it from the mesh's list through the base's inline slot +0x04 (0x53B310),
+**	0x611B10 skips a full group with an explicit continue / else: with it the client's out-of-line calls from
+**	0x610B00, 0x610C70 and 0x611BD0 (identical code; BD3, was an auto_inline(off) bracket). The bar's destructor removes it from the mesh's list through the base's inline slot +0x04 (0x53B310),
 **	which gives the client's schedule inside 0x610800. The sort's operator() returns int (mov eax, 1 in the client).
 **	The active shortcut's setter 0x6124F0 is too short to count (objdiff 0 rows: D99).
 */

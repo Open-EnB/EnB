@@ -9,13 +9,13 @@
 
 // 0x834D30
 ItemEffectClass::ItemEffectClass() :
-	Usage(0)
+	Usage(UNKNOWN_B01844_0)
 {
 	*(int *)&Flags = 0;
 }
 
 // 0x834D60
-ItemEffectClass::ItemEffectClass(const EffectDescriptionClass &description, int usage, ItemEffectFlagsStruct flags) :
+ItemEffectClass::ItemEffectClass(const EffectDescriptionClass &description, EffectGeneratorUsageBF usage, ItemEffectFlagsStruct flags) :	// NAME 2 builder [description 2, usage 2, flags 2]: the members they fill
 	EffectDescriptionClass(description),
 	Usage(usage),
 	Flags(flags)

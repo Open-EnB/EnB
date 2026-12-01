@@ -49,7 +49,7 @@ public:
 	virtual void Remove_Control_Keys(ControlKeysManager *manager);	// 0x56BD80 (FAIL_IF '!manager' l.2317)	// NAME 5 thunk confirmed [manager 2]; was Set_Control_Keys: override of the NAME 5 virtual
 
 	void Unknown_563760(int type, const std::string &text);	// 0x563760 (SpaceClientClass's 0x74D990): a chat line logged, kept and shown  // NAME 1 [type, text]: what 0x74D990 passes
-	bool Unknown_5638E0(int key);						// 0x5638E0: the chat window's slot +0xB8, false without one  // NAME 1 [key]: neutral
+	bool Unknown_5638E0(const char *command);						// 0x5638E0: the chat window's slot +0xB8, false without one  // NAME 1 neutral [command 2]: SpaceClientClass 0x745FF0 passes its chat text, 0x5711C0 hands it to Handle_Chat_Command
 	void Unknown_563910(unsigned id, bool flag);		// 0x563910 (CLIENT_CHAT_EVENT 165: the sender's game id, 0; the main view: the target, true)  // NAME 1 [id, flag]: what cpacket.cpp passes
 	void Unknown_563C50();								// 0x563C50: the pip's target checked
 	void Show_Avatar_Name(bool on);						// 0x563DC0 (G_ASSERT '!font' l.710)  // NAME 3 agree qwen+sonnet [on 1 neutral]; was Unknown_563DC0: neutral
@@ -73,6 +73,7 @@ public:
 	void Unknown_566AF0();								// 0x566AF0 (every frame): the window +0xFC asks for opened at +0xF8						// 0x565F30 (0x7436A0: Esc, 2)  // NAME 1 [arg]: what 0x7436A0 passes
 	void Unknown_567760();								// 0x567760: the reply list's pick
 	private: void Set_Default_Channel(int channel); public:					// 0x567930: the default channel, saved in 'Chat_Default_Channel'  // NAME 1 [channel]: neutral  // NAME 5: thunk order probable, binary.md 5.11
+	void Unknown_567520();								// 0x567520: empty, no caller in the client  // NAME 1 neutral: what it was for is unknown
 	bool Unknown_567540(int arg);						// 0x567540: the reply list over the +0x188 names ("Unable to reply")  // NAME 1 [arg]: neutral
 	bool Unknown_567970();								// 0x567970: +0x1E8 is active
 	void Unknown_5679A0(int event, const std::string &channel, const std::string &name, bool flag);	// 0x5679A0 (CLIENT_CHAT_EVENT 165, events 7, 8, 9, 23, 24)  // NAME 1 [event, channel, name, flag]: cpacket.cpp's
@@ -82,7 +83,7 @@ public:
 	std::string Unknown_568440();						// 0x568440: +0x204
 	void Unknown_5685C0();								// 0x5685C0: the +0xF8 window released
 	void Unknown_568690(); RefCountPtr<ChatPanelUIBase> Unknown_694AA0() { return(OptionsWindow); }	// 0x568690: the +0x104 window released; 0x694AA0 (inline, out of line in pdaint.cpp's object): +0x104
-	int Unknown_5688E0(void **list);				// 0x5688E0: the count of a NULL-terminated list  // NAME 1 [list]: neutral
+	int Unknown_5688E0(const char **list);				// 0x5688E0: the count of a NULL-terminated list  // NAME 1 neutral [list 1]: the callers pass the static string tables (was void **)
 	void Unknown_568910();								// 0x568910: the combo released
 	void Unknown_568950();								// 0x568950: the five combos rebuilt, the combo released
 	void Unknown_5689D0(int index);						// 0x5689D0  // NAME 1 [index]: neutral
@@ -109,7 +110,7 @@ public:
 	UIGuildClass *UnknownE0;									// +0xE0
 	UIRadioListClass *UnknownE4;									// +0xE4
 	UIRadioAdminClass *UnknownE8;									// +0xE8
-	void *UnknownEC;									// +0xEC
+	ChatPanelUIBase *UnknownEC;							// +0xEC  // NAME 1 neutral: the window last opened, UnknownF8.Peek() or OptionsWindow.Peek() (was void *)
 	RefCountPtr<InterfaceClass> UnknownF0;							// +0xF0
 	bool UnknownF4;										// +0xF4
 	RefCountPtr<ChatPanelUIBase> UnknownF8;		// +0xF8
@@ -128,8 +129,8 @@ public:
 	std::string AvatarName;								// +0x124	// NAME 3 agree qwen+sonnet; was Unknown124
 	int Unknown134;										// +0x134 (the chat window's kind, 'DefaultChatWindow')
 	RefCountPtr<ChatWindowInterface> ChatInt;				// +0x138  // NAME 2 builder: the assert's 'ChatInt.Peek()'
-	int ChatHistory;										// +0x13C	// NAME 3 agree qwen+sonnet; was Unknown13C
-	int ChatGadget;										// +0x140	// NAME 3 agree qwen+sonnet; was Unknown140
+	ChatHistoryClass *ChatHistory;							// +0x13C	// NAME 3 agree qwen+sonnet; was Unknown13C
+	ChatGadgetClass *ChatGadget;							// +0x140	// NAME 3 agree qwen+sonnet; was Unknown140
 	int DefaultChannel;										// +0x144 (the default channel)	// NAME 3 agree qwen+sonnet; was Unknown144
 	int Unknown148;										// +0x148
 	int Unknown14C;										// +0x14C (constructor: 6)

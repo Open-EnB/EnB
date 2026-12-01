@@ -483,11 +483,9 @@ def retail_names(text):
 
 
 _RETAIL = _CONFIDENCE = None
-# keep rows of class-renames.tsv the source has not applied yet (the class keeps its Delta<X>Class name in app/):
-# DeltaKnownFormulaClass -> KnownFormulaData came with tier1d.py (7bee6bb90) after the renames ran, and
-# formula_entry.h, aux_roots_manu.h and co.cpp still spell DeltaKnownFormulaClass. Drop a row here once
-# classrename.py has renamed it in the source.
-RENAME_NOT_APPLIED = {'DeltaKnownFormulaClass'}
+# keep rows of class-renames.tsv the source has not applied yet (the class keeps its Delta<X>Class name in app/).
+# Empty since run 2026-11-30 (AUD2): DeltaKnownFormulaClass -> KnownFormulaData (tier1d.py, 7bee6bb90) is applied.
+RENAME_NOT_APPLIED = set()
 # The renamed definitions' tag as the source holds it: classrename.py writes nametag.py's new form
 # `// NAME 5 thunk A: binary.md 5.11` (aa49bc30a), the source keeps the D56 form of the renames
 # (`// NAME 5: thunk order A, binary.md 5.11`, 75989fd71), and the tag moved behind `before the rename`
@@ -1172,7 +1170,7 @@ inline char *Unknown_Hex_String(char *buf, int size, const unsigned char *data, 
 # defined last, not the client's order); in co.cpp, the client's object (its constructors 0x6F6000-0x6FBEF0, the
 # template instances 0x7014B0..0x7045F0 and the numbering initialisers 0x7057D0 / 0x707A20 / 0x709B80 in its tail),
 # the client's address order holds them over a window several values wide (.work/pad/measure.tsv; COM's sweep).
-SYMBOL_PAD = 58
+SYMBOL_PAD = 27
 PAD = '''
 // VC6 symbol pad (not the client's code): the aux-data constructors (auxroots.py's region above) match only when the
 // count of the declarations this file sees falls in a window of a cycle of 64 (tools/re/auxroots.py SYMBOL_PAD)
@@ -1205,7 +1203,7 @@ REGION_END = '// (end of the region tools/re/auxroots.py generates)'
 # TC1's ui_stringentry.h (UIPTradeCreditsClass out of sclient.h): 0x758210 and 0x702240 both only at 33 and 55-57: 56.
 # P1 (run 2026-11-18b): aux_ship_player.h back to the item / ship inventory / Hull / player headers first (the
 # client's numbering, 0x755C60): only 4 keeps all six (0x758210 61-4 and 33-40, 0x702240 2-7 and 41-43).
-SEND_SYMBOL_PAD = 36
+SEND_SYMBOL_PAD = 14
 SEND_PAD = '''// VC6 symbol pad (not the client's code): sclient.cpp's copy of 0x758210 matches only when the count of
 // the declarations it sees falls in a window (tools/re/auxroots.py SEND_SYMBOL_PAD)
 enum AuxRootsSendSymbolPadType { %s };	// NAME 1: a build aid (SC1)

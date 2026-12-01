@@ -3,6 +3,7 @@
     python tools/vc6/wt.py new NAME [--base REV]
     python tools/vc6/wt.py list [--unlanded]
     python tools/vc6/wt.py bring-over NAME [--target BRANCH] [--lib X ...] [--pool K] [--dry] [--keep] [--no-link] [--no-sendpad]
+                                      [--preflight-only] [--skip-naming NAME]
     python tools/vc6/wt.py bring-over A B..C D [--batch-name N] [--target BRANCH] [--lib X ...] [--pool K] [--trailer T]
                                       [--dry] [--picks-only] [--resume] [--keep] [--no-link]
     python tools/vc6/wt.py rebase NAME [--onto BRANCH] [--continue] [--lib X ...] [--pool K] [--trailer T]
@@ -51,7 +52,9 @@ bring-over: puts wt/NAME's commits on TARGET only when the loss rule below holds
      tools/vc6/link_baseline.json (what their gen_stubs cannot write). Once per batch in the batch form.
      --no-link skips it with a warning (doc-only or tools-only landings). Minutes: the app build. The harness run
      (D182) stays separate;
-  5. landing: under the importer lock, the worktree that has TARGET checked out (the main tree for
+  5. landing: under the importer lock (the global one, plus the tree lock of a linked worktree holding TARGET:
+     the only step of a bring-over that waits for other verifies; steps 3-4 run in the scratch worktree on its own
+     lease, tree scope, vc6lock.py), the worktree that has TARGET checked out (the main tree for
      master) gets each changed path 3-way merged with its uncommitted copy (git merge-file; attempts.csv
      by row union; any other conflict, a ledger shard's included, refuses), then `update-ref refs/heads/TARGET NEW OLD` (compare-and-swap), then the merged files
      are written and their index entries reset to the new HEAD. TARGET moved past OLD meanwhile (pipeline-plan §4
@@ -69,6 +72,17 @@ bring-over: puts wt/NAME's commits on TARGET only when the loss rule below holds
 The loss rule (D202), single and batch, by pairs_cmp.py against TARGET: any address lost outright refuses and names
   the addresses. Losses that are all D66 moves or shared holders land, are printed, and the merge still needs the
   maintainer's `/accept-d66` (verify_pr.py).
+
+Preflight (both forms, before anything else; seconds, no importer lock, no VM; not on --resume): every refusal
+  decidable without compiling, one line per branch `preflight NAME: ok` or `preflight NAME: REFUSED, <builder |
+  coordinator> acts: ...`, and the whole bring-over refused when any branch is: a modified non-generated file in the
+  builder's worktree, a stacked branch before its parent, merge commits, the naming check (the lander's `declcensus.py
+  --changed <merge-base with TARGET>` with the branch's own copy at its tip; --skip-naming NAME for a waived branch),
+  the cherry-picks with the landing's conflict resolution in a scratch .work/wt/<first>.<pid>.pf at TARGET (in a batch,
+  in order: a branch that picks alone but not after the earlier ones is the coordinator's), the loss rule on the
+  committed ledger records against TARGET's accepted corrections, the stand-in check, a dirty TARGET (batch) and
+  TARGET's checked-out uncommitted copies that would not 3-way merge. --preflight-only stops there (from any worktree:
+  `wt.py bring-over NAME --target run/<date> --preflight-only`).
 
 Builder worktrees: a tracked file modified in .work/wt/NAME stops the landing unless it is generated (GENERATED);
   generated leftovers are named and left alone: the landing reads the branch, nothing is checked out or discarded.
@@ -131,6 +145,8 @@ F6's branch (4f2a8b1) and commit_mine.py's compare-and-swap; K5, 2026-10-27. The
 land_batch.sh, land_final.sh and land_fix.sh of 2026-11-06 (D202).
 """
 import argparse
+import contextlib
+import io
 import json
 import os
 import re
@@ -602,14 +618,15 @@ def libs_touched(old, new, extra):
 def run_logged(args, cwd, log, env=None):
     with open(log, 'w', newline='\n', encoding='utf-8', errors='replace') as f:
         r = subprocess.run(args, cwd=cwd, stdout=f, stderr=subprocess.STDOUT, env=env)
-    tail = open(log, encoding='utf-8', errors='replace').read().splitlines()[-3:]
+    with open(log, encoding='utf-8', errors='replace') as f:
+        tail = f.read().splitlines()[-3:]
     return r.returncode, tail
 
 
-def cherry_pick(bo, commits, log, took):
+def cherry_pick(bo, commits, log, took, regen_names=True):
     """Cherry-pick commits in the scratch worktree, conflicts resolved as in a batch (resolve_batch: generated files
     take the target's side and are added to TOOK, to be regenerated; attempts.csv by row union); None or the
-    refusal."""
+    refusal. regen_names False (the preflight): names.py is not rerun."""
     env = dict(os.environ, GIT_EDITOR='true')
     touched_names = False
     for c in commits:
@@ -638,7 +655,7 @@ def cherry_pick(bo, commits, log, took):
         if r.returncode:
             git('cherry-pick', '--abort', cwd=bo, check=False)
             return f'cherry-pick --continue of {subj}: {r.stderr.decode(errors="replace").strip()[-300:]}'
-    if touched_names and not took:          # with TOOK, regen_and_commit regenerates them after the verify
+    if touched_names and not took and regen_names:   # with TOOK, regen_and_commit regenerates them after the verify
         rc, tail = run_logged([sys.executable, 'tools/re/names.py'], bo, log.name + '.names')
         if rc:
             return f'names.py failed: {tail}'
@@ -659,6 +676,28 @@ def hold_lock(wait=900):
 
 def release_lock():
     lockq.release(LOCK)
+
+
+def hold_tree_locks(holders, wait=900):
+    """The tree locks (lockq.tree_lock) of the linked worktrees among HOLDERS, after the global lock: a verify or
+    report.py in such a worktree on its own leased VMs takes only its tree's lock (vc6lock's tree scope, TL2), and
+    the landing writes into that tree. The locks taken, to give back with release_tree_locks."""
+    taken = []
+    me = {'agent': 'wt.py bring-over', 'host': socket.gethostname(), 'pid': os.getpid(), 'cmd': ' '.join(sys.argv)}
+    for wt in holders:
+        if os.path.normcase(os.path.abspath(wt)) == os.path.normcase(os.path.abspath(ROOT)):
+            continue
+        lock = lockq.tree_lock(wt)
+        if not lockq.acquire(lock, me, wait, log=lambda s: print(f'wt: tree {os.path.basename(wt)}: {s}', flush=True)):
+            release_tree_locks(taken)
+            sys.exit(f'wt: the tree lock of {wt} is still held; nothing landed')
+        taken.append(lock)
+    return taken
+
+
+def release_tree_locks(locks):
+    for lock in locks:
+        lockq.release(lock)
 
 
 def merge_work(wt, path, old, new):
@@ -782,7 +821,9 @@ def land(target, old, new, wait=900, refuse_dirty=False):
     first. (why, landed tip): why None when it landed."""
     holder = target_holders(target)
     hold_lock(wait)
+    trees = []
     try:
+        trees = hold_tree_locks(holder, wait)
         base, tip = old, new
         for _ in range(5):              # a plain `git commit` on TARGET doesn't take the lock: re-check each time
             now = rev('refs/heads/' + target)
@@ -834,6 +875,7 @@ def land(target, old, new, wait=900, refuse_dirty=False):
                   f'{sum(1 for k in plan if k[0] == wt)} file(s) written, index entries of {len(paths)} reset')
         return None, new
     finally:
+        release_tree_locks(trees)
         release_lock()
 
 
@@ -843,9 +885,14 @@ def corrections_at(rev_):
     return json.loads(t)['corrections'] if t else []
 
 
+def losses(before, after, old):
+    """pairs_cmp's dict of two ledgers (ledger.load's dicts), with the corrections accepted at OLD (D202)."""
+    return pairs_cmp.compare(before or {}, after or {}, corrections_at(old))
+
+
 def judge_losses(before, after, target, old, what):
     """D202 on two ledgers (ledger.load's dicts): exits naming the addresses lost outright; else pairs_cmp's dict."""
-    r = pairs_cmp.compare(before or {}, after or {}, corrections_at(old))
+    r = losses(before, after, old)
     if r['lost_outright']:
         where = [x for x in r['lost'] if x[2] in set(r['lost_outright'])]
         sys.exit(f'wt: {what} loses {len(r["lost_outright"])} address(es) outright against {target}: '
@@ -1343,9 +1390,198 @@ def default_target(target):
              f'pass --target BRANCH (nothing done)')
 
 
+def single_commits(name, tip, old, target):
+    """The single form's selection: (base, commits oldest first, fast-forward?, note or None); exits on a merge
+    commit above the base. Only the branch's own commits (above the recorded base), as the batch form picks them."""
+    branch = 'wt/' + name
+    base = read_base(name)[0] or git('merge-base', old, tip).strip()
+    if git('rev-list', '--merges', f'{base}..{tip}').strip():
+        sys.exit(f'wt: {branch} has merge commits after its base; refused')
+    commits = git('rev-list', '--reverse', '--no-merges', '--right-only', '--cherry-pick',
+                  f'{old}...{tip}').split()
+    own, note = None, None
+    if ok('merge-base', '--is-ancestor', base, tip):
+        own = set(git('rev-list', f'{base}..{tip}').split())
+        commits = [c for c in commits if c in own]
+        if not ok('merge-base', '--is-ancestor', base, old):
+            note = f'note: {branch} is based on {base[:9]}, not on {target}: only its own commits are picked'
+    ff = ok('merge-base', '--is-ancestor', old, tip) and (own is None or ok('merge-base', '--is-ancestor', base, old))
+    return base, commits, ff, note
+
+
+def is_batch(a):
+    return len(a.names) > 1 or a.batch_name or a.resume or a.picks_only or '..' in a.names[0]
+
+
+def _caught(fn, *args):
+    """FN's sys.exit message (the 'wt: ' prefix dropped), or None when it returned; its prints swallowed."""
+    try:
+        with contextlib.redirect_stdout(io.StringIO()):
+            fn(*args)
+    except SystemExit as e:
+        msg = str(e.code if e.code is not None else '')
+        return msg[4:] if msg.startswith('wt: ') else msg
+    return None
+
+
+def preflight(a):
+    """Every refusal of the landing decidable without compiling, run before the importer lock or a VM lease
+    (TL1, run 2026-11-30). One line per branch naming who acts next; exits when any branch is refused.
+    Uses the landing's own checks: check_builders (a modified non-generated file in the builder's worktree),
+    order_stacked, the merge-commit refusal (batch_commits / single_commits), the naming check (the lander's
+    `declcensus.py --changed <merge-base>`, run with the branch's own copy at its tip; --skip-naming NAME for a
+    branch the coordinator waived), the cherry-picks with the landing's conflict resolution (cherry_pick /
+    resolve_batch) in a scratch worktree .work/wt/<first>.<pid>.pf at TARGET (never the main tree), the loss rule
+    on the branches' committed ledger records against TARGET's accepted corrections, the stand-in check
+    (standin_gate), a dirty TARGET (batch) and the 3-way merge of TARGET's checked-out uncommitted copies
+    (merge_work). A batch picks its branches in order on one scratch: a branch that picks alone but not after the
+    earlier ones is told apart from a conflict with TARGET. Not decidable here: the verify's pairs, the link check,
+    TARGET moving during the landing."""
+    batch = is_batch(a)
+    target = a.target
+    old = rev('refs/heads/' + target)
+    skip = set(getattr(a, 'skip_naming', None) or ())
+    rows = []                                   # (label, [(who, why)])
+    tgt = []                                    # target-level problems: the coordinator's
+    if batch:
+        d = dirty_target(target)
+        if d:
+            tgt.append(f'{target} is dirty ({d}): commit or drop that first')
+    specs = []
+    for s in a.names:
+        why = _caught(check_name, s.split('..')[-1].lstrip('.').removeprefix('wt/'))
+        try:
+            spec = batch_spec(s) if not why else None
+        except SystemExit as e:
+            why = str(e.code).removeprefix('wt: ')
+            spec = None
+        if why:
+            rows.append((s, [('coordinator', why)]))
+        else:
+            specs.append(spec)
+            rows.append((spec[0], []))
+    probs = {label: p for label, p in rows}
+    plain = [n for label, n, _, _ in specs if '..' not in label]
+    for label, n, tip, low in specs:
+        why = _caught(check_builders, [n])
+        if why:
+            probs[label].append(('builder', why))
+        if '..' not in label:
+            why = _caught(order_stacked, plain[:plain.index(n) + 1], target)
+            if why and f'wt/{n} is stacked' in why:
+                probs[label].append(('coordinator', why))
+    first = specs[0][1] if specs else 'none'
+    pf = wt_path(f'{first}.{os.getpid()}') + '.pf'
+    cands = {}
+    if specs:
+        git('worktree', 'add', '--detach', pf, old)
+    try:
+        # the naming check, each branch at its tip
+        for label, n, tip, low in specs:
+            if n in skip:
+                print(f'preflight {label}: naming check skipped (--skip-naming)')
+                continue
+            git('checkout', '-q', '--detach', tip, cwd=pf)
+            if not os.path.exists(os.path.join(pf, 'tools', 're', 'declcensus.py')):
+                continue
+            mb = git('merge-base', tip, old).strip()
+            logp = wt_path(n) + '.pf.names.log'
+            rc, tail = run_logged([sys.executable, 'tools/re/declcensus.py', '--changed', mb], pf, logp)
+            if rc:
+                probs[label].append(('builder', f'naming: {tail[-1] if tail else "declcensus failed"} (log {logp}): '
+                                                f'the naming skill, commit, rerun the preflight'))
+        # the picks, in order on one scratch at TARGET
+        git('checkout', '-q', '--force', '--detach', old, cwd=pf)
+        before = ledger.load(old, repo=ROOT)
+        lost_so_far = set()
+        with open(pf + '.log', 'w', newline='\n', encoding='utf-8') as log:
+            for label, n, tip, low in specs:
+                if any(w == 'builder' or 'stacked' in y for w, y in probs[label]):
+                    continue                    # refused already: the later branches are picked without it
+                head0 = rev('HEAD', cwd=pf)
+                try:
+                    if batch:
+                        commits, ff = batch_commits(pf, tip, low), False
+                    else:
+                        _, commits, ff, _ = single_commits(n, tip, old, target)
+                except SystemExit as e:
+                    probs[label].append(('builder', str(e.code).removeprefix('wt: ')
+                                         + f': `wt.py rebase {n} --onto {target}`'))
+                    continue
+                if not commits:
+                    cands[label] = 0
+                    continue
+                if ff:
+                    git('checkout', '-q', '--detach', tip, cwd=pf)
+                    why = None
+                else:
+                    why = cherry_pick(pf, commits, log, set(), regen_names=False)
+                if why:
+                    git('reset', '-q', '--hard', head0, cwd=pf)
+                    alone = None
+                    if head0 != old:            # after earlier branches of the batch: does it pick alone?
+                        git('checkout', '-q', '--force', '--detach', old, cwd=pf)
+                        alone = cherry_pick(pf, batch_commits(pf, tip, low), log, set(), regen_names=False)
+                        git('reset', '-q', '--hard', head0, cwd=pf)
+                    if head0 != old and not alone:
+                        probs[label].append(('coordinator', f'conflicts with an earlier branch of this batch '
+                                                            f'({why.split(" (")[0]}): land it after them, then its '
+                                                            f'builder runs `wt.py rebase {n} --onto {target}`'))
+                    else:
+                        probs[label].append(('builder', why.split(' (')[0] + f': `wt.py rebase {n} --onto {target}` '
+                                                                             f'in .work/wt/{n}, resolve, rerun'))
+                    continue
+                new = rev('HEAD', cwd=pf)
+                cands[label] = len(commits)
+                r = losses(before, ledger.load(new, repo=ROOT), old)
+                fresh = sorted(set(r['lost_outright']) - lost_so_far)
+                lost_so_far |= set(r['lost_outright'])
+                if fresh:
+                    probs[label].append(('coordinator', f'its committed ledger record loses {len(fresh)} address(es) '
+                                                        f'outright against {target}: {fresh[:10]}: an accepted-'
+                                                        f'corrections entry on {target} first (D240 / D246), or '
+                                                        f'back to the builder'))
+                why = _caught(standin_gate, head0, new, ledger.load(head0, repo=ROOT), ledger.load(new, repo=ROOT),
+                              target)
+                if why:
+                    probs[label].append(('builder', 'stand-ins: ' + why.replace('\n', ' | ')[:400]))
+        final = rev('HEAD', cwd=pf) if specs else old
+        if final != old:
+            paths = git('diff', '--name-only', '--no-renames', old, final).splitlines()
+            for wt in target_holders(target):
+                for p in paths:
+                    m = merge_work(wt, p, old, final)
+                    if isinstance(m, tuple):
+                        tgt.append(f'{os.path.relpath(os.path.join(wt, p), ROOT)}: {m[1]}')
+    finally:
+        if os.path.isdir(pf):
+            drop_worktree(pf)
+    bad = []                                    # the refusals go in the exit message, the passes to stdout
+    for label, p in rows:
+        p = probs[label]
+        if p:
+            who = 'builder' if any(w == 'builder' for w, _ in p) else 'coordinator'
+            bad.append(f'preflight {label}: REFUSED, {who} acts: ' + '; '.join(y for _, y in p))
+        else:
+            k = cands.get(label)
+            print(f'preflight {label}: ok' + ('' if k is None else f' ({k} commit(s) pick cleanly onto {target})'),
+                  flush=True)
+    nb = len(bad)
+    bad += [f'preflight {target}: REFUSED, coordinator acts: {t}' for t in tgt]
+    if bad:
+        sys.exit('\n'.join(bad) + f'\nwt: preflight refused {nb} of {len(rows)} branch(es)'
+                 + (' and the target' if tgt else '') + f'; nothing done: no lock taken, no VM leased, '
+                 f'{target} untouched')
+    print(f'preflight: {len(rows)} branch(es) pass onto {target} {old[:9]}', flush=True)
+
+
 def cmd_bring_over(a):
     a.target = default_target(a.target)
-    if len(a.names) > 1 or a.batch_name or a.resume or a.picks_only or '..' in a.names[0]:
+    if not getattr(a, 'resume', False):
+        preflight(a)
+    if getattr(a, 'preflight_only', False):
+        return
+    if is_batch(a):
         return cmd_batch(a)
     a.name = a.names[0]
     check_name(a.name)
@@ -1355,17 +1591,9 @@ def cmd_bring_over(a):
     tref = 'refs/heads/' + a.target
     old = rev(tref)
     order_stacked([a.name], a.target)
-    base = read_base(a.name)[0] or git('merge-base', old, tip).strip()
-    if git('rev-list', '--merges', f'{base}..{tip}').strip():
-        sys.exit(f'wt: {branch} has merge commits after its base; refused')
-    commits = git('rev-list', '--reverse', '--no-merges', '--right-only', '--cherry-pick',
-                  f'{old}...{tip}').split()
-    own = None
-    if ok('merge-base', '--is-ancestor', base, tip):     # only the branch's own commits, as the batch form picks them
-        own = set(git('rev-list', f'{base}..{tip}').split())
-        commits = [c for c in commits if c in own]
-        if not ok('merge-base', '--is-ancestor', base, old):
-            print(f'note: {branch} is based on {base[:9]}, not on {a.target}: only its own commits are picked')
+    base, commits, ff, note = single_commits(a.name, tip, old, a.target)
+    if note:
+        print(note)
     if not commits:
         sys.exit(f'wt: nothing to bring over: every commit of {branch} is on {a.target}')
     print(f'{branch}: {len(commits)} commit(s) to bring onto {a.target} {old[:9]} (base {base[:9]})')
@@ -1373,7 +1601,6 @@ def cmd_bring_over(a):
     logp = bo + '.log'
     if os.path.isdir(bo):
         drop_worktree(bo)
-    ff = ok('merge-base', '--is-ancestor', old, tip) and (own is None or ok('merge-base', '--is-ancestor', base, old))
     git('worktree', 'add', '--detach', bo, tip if ff else old)
     furnish(bo, libs=False, pseudo=False)
     why = None
@@ -1626,6 +1853,11 @@ def parser():
     p.add_argument('--no-replay', action='store_true', help='ignored: no replay since the freeze (D211)')
     p.add_argument('--dry', action='store_true', help='stop before landing')
     p.add_argument('--keep', action='store_true', help='keep the scratch worktree NAME.bo')
+    p.add_argument('--preflight-only', action='store_true',
+                   help='run only the preflight (naming, conflicts, merges, dirty trees, record losses, stand-ins: '
+                        'seconds, no lock, no VM) and stop')
+    p.add_argument('--skip-naming', action='append', default=[], metavar='NAME',
+                   help='no naming check for wt/NAME (a branch the coordinator waived; repeatable)')
     p.add_argument('--no-link', action='store_true',
                    help='skip the link check (item 6b; doc-only or tools-only landings), with a warning')
     p.add_argument('--sendpad', action=argparse.BooleanOptionalAction, default=False,

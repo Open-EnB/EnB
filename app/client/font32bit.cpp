@@ -329,7 +329,7 @@ void Font32Bit::Make_Proportional(SurfaceClass * surface)
 
 bool Font32Bit::Load_Font_Image(const char * filename)
 {
-	Update_Screen_Resolution();
+	Update_Resolution();
 
 	RefCountPtr<SurfaceClass> surface = Create_NEW(new SurfaceClass(filename));
 	G_ASSERT(surface);
@@ -423,10 +423,10 @@ bool Font32Bit::Load_Font_Image(const char * filename)
 
 
 
-
-
-
-
+SurfaceClass * Font32Bit::Peek_Surface(void)
+{
+	return(FontSurface.Peek());
+}
 
 /*
 **	Copies str's characters from the font image into dest at y 0, each followed by XSpacing columns of the
@@ -553,7 +553,7 @@ float Font32Bit::Get_Line_Height(float screen_height)
 
 
 
-void Font32Bit::Update_Screen_Resolution(void)
+void Font32Bit::Update_Resolution(void)
 {
 	int resw = 0;
 	int resh = 0;

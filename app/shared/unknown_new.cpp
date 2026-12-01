@@ -1,16 +1,16 @@
 // Earth & Beyond client (reconstruction): E&B's global operator new and delete. Notes at the end of the file.
 #include <stddef.h>
 
-// wwlib's FastAllocatorGeneral (FastAllocator.h), only the three members used here: the header
-// brings wwlib's vector.h, whose placement array new VC6 resolves to operator new[] once this
-// file declares one (C2660).
-class FastAllocatorGeneral
-{
-public:
-	static FastAllocatorGeneral *Get_Allocator();	// 0x9DAC10
-	void *Alloc(unsigned int n);						// 0x9DAE10
-	void Free(void *pAlloc);							// 0x9DAF60
-};
+// FastAllocator.h brings wwlib's vector.h, whose placement array new (new((void*)array) T[n]) VC6 looks up among
+// the operator new[]s once this file declares one: C++'s placement form, which VC6's <new.h> lacks, declared
+// first (inline, never emitted) keeps it compiling.
+inline void *operator new[](size_t, void *p) { return p; }	// NAME 2 builder [p 2]: the standard placement form
+#include "FastAllocator.h"	// FastAllocatorGeneral: Get_Allocator 0x9DAC10, Alloc 0x9DAE10, Free 0x9DAF60
+
+
+
+
+
 
 void *operator new(size_t size)
 {

@@ -1,6 +1,6 @@
 // Earth & Beyond client (reconstruction): app\client\ui_mount.cpp, the equipment mount points window
 // (the client's file per its asserts, 'e:\build\beta\G\app\Client\ui_mount.cpp' at 0xB82A4C). Notes at the end.
-#define __DELTA_ARRAY_MEMBERS	// delta_array.h's Get_Value
+
 #include <string.h>
 #include <math.h>
 #include "ui_mount.h"
@@ -265,7 +265,7 @@ void UIMountClass::Build_Mount_Points()
 {
 	if (Built) return;
 	Clear();
-	ClientObjectClass *cobj = ((ClientClass *)Client)->Get_Avatar();
+	ClientObjectClass *cobj = Client->Get_Avatar();	// NAME 2 builder: holds Client->Get_Avatar()
 
 
 	FAIL_IF(!cobj) return;

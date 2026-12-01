@@ -31,7 +31,7 @@ class SceneClass;
 #include "..\shared\ro_funcs.h"	// ro_funcs.cpp's
 
 
-void Unknown_6A93E0(const char *value, std::string &string);	const char *Unknown_6A9660(const char *serial_string, std::string &string);	// NAME 1: neutral (D10)
+
 
 // 0x6A7B60
 SlotDataRenderClass::SlotDataRenderClass() :

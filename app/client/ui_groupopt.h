@@ -24,7 +24,7 @@ public:
 	virtual void Unknown_60();							// +0x60 0x59B220 (every frame: GroupInfo's members, the avatar, the find button's text; FAIL_IF '!sclient')
 	virtual bool Process_Input(int key);					// +0x68 0x59B380 (1 exit, 2 look for a group, 3 the list, 4 leave, 5 disband, 7-10 the options)  // NAME 1 [key]: InterfaceClass's  // NAME 2 d24: override of the NAME 5 virtual
 	virtual void Unknown_7C(UIViewClass *view, bool arg);	// +0x7C 0x59B8D0 (the list window moved too)  // NAME 1 [view, arg]: InterfaceClass's
-	virtual int Unknown_90() { return((int)this); }	// +0x90 0x59AE90 (cpacket.cpp's FIND_MEMBER 83 reaches GroupFindWindow through it)
+	virtual UIGroupOptClass *Unknown_90() { return(this); }	// +0x90 0x59AE90 (cpacket.cpp's FIND_MEMBER 83 reaches GroupFindWindow through it)  // NAME 1 neutral: itself (was int)
 	void Unknown_59B910(bool on);						// 0x59B910: the buttons and checks' slot +0x40, then 0x59B990  // NAME 1 [on]: neutral
 	void Update_Button_States();								// 0x59B990: the buttons and checks as the player is in a group and leads it	// NAME 3 agree qwen+sonnet; was Unknown_59B990
 	bool Unknown_59BBC0();								// 0x59BBC0: the player is in a group (SpaceClientClass 0x74D570; FAIL_IF '!sclient')

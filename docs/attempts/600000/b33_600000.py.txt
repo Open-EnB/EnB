@@ -1,0 +1,17 @@
+import sys; sys.path.insert(0, r'C:\EnBDevelopment\EnB\.work\run-2026-11-30\nx6')
+from nxgen import form, lines_with
+HYPOTHESIS = ('NX6 batch 33 on 0x600000 (inline-budget, residue 167: FB10\'s back-out profile, the client inlines 0x5F89F0 at '
+              'sites 1-14 / 16 and calls it at 15 / 17-21): NX2B\'s lever, UnknownBC\'s Unknown34 / NarratorRObj read as the public '
+              'members instead of Get_Unknown34() / Get_Unknown198() by region (first third, middle, last, all)')
+FILE = 'app/client/ui_registration.cpp'
+SYMBOL = 'RegistrationInterface::On_Complete'
+ADDRESS = 0x600000
+SIG = 'void RegistrationInterface::On_Complete('
+A = ('UnknownBC->Get_Unknown34()', 'UnknownBC->Unknown34')
+N = ('UnknownBC->Get_Unknown198()', 'UnknownBC->NarratorRObj')
+LA = lines_with(FILE, SIG, A[0])
+LN = lines_with(FILE, SIG, N[0])
+def eds(lo, hi):
+    return [(l,) + A for l in LA if lo <= l < hi] + [(l,) + N for l in LN if lo <= l < hi]
+FORMS = {'r1': form(FILE, SIG, eds(0, 3850)), 'r2': form(FILE, SIG, eds(3850, 3960)), 'r3': form(FILE, SIG, eds(3960, 9999)),
+         'r12': form(FILE, SIG, eds(0, 3960)), 'all': form(FILE, SIG, eds(0, 9999))}

@@ -1,0 +1,35 @@
+HYPOTHESIS = ('FX2 j1 (0x5FA0B0): the first difference is the inlined vector operator=: the client calls _X.size() '
+              'first (mov ecx, esi; call at 0x5FA0F6; cmp edi, eax), ours size() first, and every later residue is a '
+              'scratch rotation (the EB compare, the +0x2CC copy). The neighbour 0x5FA5F0 has the same statement and '
+              'is exact, so the order follows the function\'s other locals: where the iterator and found are '
+              'declared, the statement\'s spelling, the clear() before it.')
+FILE = 'app/client/ui_registration.cpp'
+SYMBOL = ''
+ADDRESS = 0x5FA0B0
+A = '\tUnknown578 = Unknown1AC->Unknown_7D3570();\n'
+C = '\tUnknown598.clear();\n'
+S = '\tstd::sort(Unknown578.begin(), Unknown578.end());\n'
+IT = '\tstd::vector<RegistrationUnknown578Struct>::iterator it = Unknown578.begin();\n'
+F = '\tUnknown1CD = false;\n'
+HEAD = A + C + S + IT + F
+ITD = '\tstd::vector<RegistrationUnknown578Struct>::iterator it;'
+
+
+def head(s):
+    assert s.count('\n') == HEAD.count('\n'), s
+    return [(HEAD, s)]
+
+
+FORMS = {
+    'it_top': head(ITD + ' Unknown578 = Unknown1AC->Unknown_7D3570();\n' + C + S + '\tit = Unknown578.begin();\n' + F),
+    'it_after_clear': head(A + C + ITD + ' std::sort(Unknown578.begin(), Unknown578.end());\n' + '\tit = Unknown578.begin();\n' + F),
+    'clear_first': head(C + A + S + IT + F),
+    'flag_first': head(F + A + C + S + IT),
+    'flag_before_it': head(A + C + S + F + IT),
+    'opcall': head('\tUnknown578.operator=(Unknown1AC->Unknown_7D3570());\n' + C + S + IT + F),
+    'this': head('\tthis->Unknown578 = Unknown1AC->Unknown_7D3570();\n' + C + S + IT + F),
+    'pad1': head('\tint pad_1; Unknown578 = Unknown1AC->Unknown_7D3570();\n' + C + S + IT + F),
+    'pad3': head('\tint pad_1, pad_2, pad_3; Unknown578 = Unknown1AC->Unknown_7D3570();\n' + C + S + IT + F),
+    'sort_it': head(A + C + '\tstd::vector<RegistrationUnknown578Struct>::iterator it = Unknown578.begin(); std::sort(it, Unknown578.end());\n' + '\n' + F),
+    'erase_clear': head(A + '\tUnknown598.erase(Unknown598.begin(), Unknown598.end());\n' + S + IT + F),
+}

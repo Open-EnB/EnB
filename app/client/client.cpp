@@ -1,7 +1,6 @@
 // Earth & Beyond client (reconstruction)
 /*
-**	Original location: e:\build\beta\G\app\client\client.cpp (client 0x726100-0x728450)
-**	ClientClass (client.h). The asserts sit on the client's lines (D25). Notes at the end.
+**	Original location: e:\build\beta\G\app\client\client.cpp (client 0x726100-0x728450). ClientClass (client.h). The asserts sit on the client's lines (D25). Notes at the end.
 */
 #include <windows.h>
 #include <mmsystem.h>
@@ -12,6 +11,7 @@
 #include "..\shared\spln_db.h"
 #include "..\shared\g_assert.h"
 #include "wwaudio.h"
+#include "scene.h"
 #include <stdlib.h>
 #include "..\shared\px.h"
 #include "..\dbgmgr\dbgmgr.h"
@@ -237,12 +237,12 @@ ClientObjectClass *ClientClass::Remove_Object(unsigned id)
 }
 
 // 0x727780
-void ClientClass::Add_Effect(EffectClass *effect, int a, int b)
+void ClientClass::Add_Effect(EffectClass *effect, SimpleSceneClass *scene, CameraClass *camera)
 {
 	effect->Node.Set_Key(effect->ID);
 	EffectList.Add(&effect->Node);
-	effect->Unknown_6E74B0(a);
-	effect->Unknown_6E6ED0(b);
+	effect->Unknown_6E74B0(scene);
+	effect->Unknown_6E6ED0(camera);
 }
 
 // 0x7278F0

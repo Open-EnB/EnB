@@ -4,7 +4,7 @@
 // (no <iostream>: the client's money object has no ios_base::Init / _Winit initialisers, only <string>'s)
 #include <string>
 #include "g_assert.h"
-#define __MONEY_MEMBERS
+
 #include "money.h"
 #include "money_operators.h"
 #include "unknown_4a1590.h"
@@ -70,7 +70,7 @@ MoneyClass MoneyClass::Div(unsigned int divisor, MoneyClass *remainder) const	//
 // @0x4F03A0
 float MoneyClass::operator/(int count) const	// NAME 2: describes what it does
 {
-	return (float)Amount / *(int *)&MoneyClass((unsigned int)count);
+	return (float)Amount / (int)MoneyClass((unsigned int)count).Amount;
 }
 
 // 0x4F03D0

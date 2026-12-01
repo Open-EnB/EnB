@@ -1,0 +1,55 @@
+HYPOTHESIS = ("FX5 f1 (0x794A90): the client stores the rotated X into tangent1 right after its fstp (0x794E8E), ahead of "
+              "the Normalize loads; ours sinks the move four rows into them: a statement boundary between the copy and the "
+              "normalised copy that ours lacks: the rotation assigned to tangent1 directly, the normalised vector taken "
+              "from tangent1 or through Normalize(), the copy's place.")
+FILE = 'app/client/camctrl_pland.cpp'
+SYMBOL = ''
+ADDRESS = 0x794A90
+A = '\tVector3 rotated = Unknown_Rotate(ship_tm, tangent1); tangent1 = rotated; //'
+B = '\tVector3 normalized = rotated; normalized.Normalize(); //'
+C = '\ttangent0 = normalized * speed_fwd + Vector3(0.0f, 0.0f, -1.0f) * speed_down;\n'
+A1 = '\ttangent1 = Unknown_Rotate(ship_tm, tangent1); //'
+FORMS = {
+    'n1': [(A, A1), (B, '\tVector3 normalized = tangent1; normalized.Normalize(); //')],
+    'n2': [(A, A1), (B, '\tVector3 normalized = Normalize(tangent1); //')],
+    'n3': [(A, A1), (B, '\t//'), (C, '\ttangent0 = Normalize(tangent1) * speed_fwd + Vector3(0.0f, 0.0f, -1.0f) * speed_down;\n')],
+    'n4': [(A, A1), (B, '\ttangent0 = tangent1; tangent0.Normalize(); //'), (C, '\ttangent0 = tangent0 * speed_fwd + Vector3(0.0f, 0.0f, -1.0f) * speed_down;\n')],
+    'n5': [(A, '\tVector3 rotated = Unknown_Rotate(ship_tm, tangent1); //'), (B, '\tVector3 normalized = rotated; tangent1 = rotated; normalized.Normalize(); //')],
+    'n6': [(B, '\tVector3 normalized = tangent1; normalized.Normalize(); //')],
+    'n7': [(A, '\tVector3 rotated = Unknown_Rotate(ship_tm, tangent1); //'), (B, '\tVector3 normalized = rotated; normalized.Normalize(); tangent1 = rotated; //')],
+    'n8': [(A, '\t{ Vector3 rotated = Unknown_Rotate(ship_tm, tangent1); tangent1 = rotated; } //'), (B, '\tVector3 normalized = tangent1; normalized.Normalize(); //')],
+    'n9': [(A, A1), (B, '\tVector3 normalized(tangent1.X, tangent1.Y, tangent1.Z); normalized.Normalize(); //')],
+    'n10': [(B, '\tVector3 normalized = Normalize(rotated); //')],
+    'n11': [(A, '\tVector3 rotated = Unknown_Rotate(ship_tm, tangent1); tangent1.Set(rotated.X, rotated.Y, rotated.Z); //')],
+    'n12': [(A, '\tVector3 rotated = Unknown_Rotate(ship_tm, tangent1); tangent1.Set(rotated); //')],
+    'n13': [(A, '\tconst Vector3 rotated = Unknown_Rotate(ship_tm, tangent1); tangent1 = rotated; //')],
+    'n14': [(A, '\tVector3 rotated = Unknown_Rotate(ship_tm, tangent1); tangent1 = rotated; //'), (B, '\tVector3 normalized(rotated); normalized.Normalize(); //')],
+    'n15': [(A, '\tVector3 rotated(Unknown_Rotate(ship_tm, tangent1)); tangent1 = rotated; //')],
+    'n16': [(A, A1), (B, '\tVector3 normalized = tangent1; //'), (C, '\tnormalized.Normalize(); tangent0 = normalized * speed_fwd + Vector3(0.0f, 0.0f, -1.0f) * speed_down;\n')],
+}
+HYPOTHESIS = ("FX5 f2 (0x794A90): the rotated X's move into tangent1 is not sunk into the Normalize loads in the client "
+              "(0x794E8E): the copy written member by member (X last / X first), the normalised part in a block, the copy "
+              "after the normalised copy's declaration, a dead read between the two statements.")
+FILE = 'app/client/camctrl_pland.cpp'
+SYMBOL = ''
+ADDRESS = 0x794A90
+A = '\tVector3 rotated = Unknown_Rotate(ship_tm, tangent1); tangent1 = rotated; //'
+B = '\tVector3 normalized = rotated; normalized.Normalize(); //'
+C = '\ttangent0 = normalized * speed_fwd + Vector3(0.0f, 0.0f, -1.0f) * speed_down;\n'
+R = '\tVector3 rotated = Unknown_Rotate(ship_tm, tangent1); '
+FORMS = {
+    'q1': [(A, R + 'tangent1.Z = rotated.Z; tangent1.Y = rotated.Y; tangent1.X = rotated.X; //')],
+    'q2': [(A, R + 'tangent1.X = rotated.X; tangent1.Y = rotated.Y; tangent1.Z = rotated.Z; //')],
+    'q3': [(B, '\t{ Vector3 normalized = rotated; normalized.Normalize(); //'), (C, C.rstrip('\n') + ' }\n')],
+    'q4': [(A, R + 'tangent1 = rotated; (void)tangent1.Length2(); //')],
+    'q5': [(A, R + 'tangent1 = rotated; (void)tangent1.X; //')],
+    'q6': [(A, R + 'tangent1[2] = rotated[2]; tangent1[1] = rotated[1]; tangent1[0] = rotated[0]; //')],
+    'q7': [(A, R + 'tangent1 = Vector3(rotated.X, rotated.Y, rotated.Z); //')],
+    'q8': [(A, R + 'tangent1 = Vector3(rotated); //')],
+    'q9': [(A, R + '//'), (B, '\tVector3 normalized = tangent1 = rotated; normalized.Normalize(); //')],
+    'q10': [(A, R + 'Vector3 &raw = tangent1; raw = rotated; //')],
+    'q11': [(A, R + 'memcpy(&tangent1, &rotated, sizeof(tangent1)); //')],
+    'q12': [(A, R + '*(&tangent1) = rotated; //')],
+    'q13': [(A, '\tVector3 rotated; rotated = Unknown_Rotate(ship_tm, tangent1); tangent1 = rotated; //')],
+    'q14': [(A, '\ttangent1 = Unknown_Rotate(ship_tm, tangent1); Vector3 rotated = tangent1; //')],
+}

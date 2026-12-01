@@ -1,6 +1,6 @@
 // Earth & Beyond client (reconstruction): app\client\ui_pda_cargo.cpp, the PDA's cargo window (the client's __FILE__
 // 'e:\build\beta\G\app\Client\ui_pda_cargo.cpp', 0x5CF9B0-0x5D1040 by its asserts and its table 0xAF4AD4). Notes at the end.
-#define __INTRFACE_MEMBERS	// intrface.h's members (+0x58's list, +0x64's gadgets)
+
 #include <stdio.h>
 #include <string>
 #include "pdaint.h"			// (before sclient.h: its PDAInterfaceClass)
@@ -196,7 +196,7 @@ void UIPdaCargoClass::Activate()
 		Buttons5[4]->Enable(true);
 		Update_Credits(true);
 		Filter->Activate();
-		((GadgetListManagerClass *)Client->As_Space_Client()->Unknown1278)->Has_Gadgets(this);
+		Client->As_Space_Client()->GadgetList->Has_Gadgets(this);
 	}
 }
 
@@ -338,7 +338,7 @@ void UIPdaCargoClass::Unknown_5D0D20(bool reverse)
 			_snprintf(buffer, sizeof(buffer), "Sorting Cargo by %s", sort_name.c_str());
 		}
 		Client->As_Space_Client()->Unknown_74D990(0, buffer, 0);
-		((ClientClass *)Client)->Send_Packet(&InvSortPacketClass(((ClientClass *)Client)->Get_Avatar_ID(), (InventoryEnum)1, sort1, sort2, sort3, SortReverse));
+		Client->Send_Packet(&InvSortPacketClass(Client->Get_Avatar_ID(), (InventoryEnum)1, sort1, sort2, sort3, SortReverse));
 		if (reverse) {
 			BoolOptionStruct *option = options->Find_Bool("Inv_Sort_Cargo_Reverse");
 			if (option) {

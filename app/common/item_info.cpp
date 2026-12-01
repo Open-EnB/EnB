@@ -166,11 +166,11 @@ void ItemInfoClass::Merge(const ItemInfoClass &that)
 {
 	for (std::vector<ItemFieldStruct>::const_iterator field = that.Fields.begin(); field != that.Fields.end(); ++field) {
 		if (_ItemField.Is_String(field->ItemInfo)) {
-			Set_String((ItemInfoEnum)field->ItemInfo, field->String);
+			Set_String(field->ItemInfo, field->String);
 		} else if (_ItemField.Is_Float(field->ItemInfo)) {
-			Set_Float((ItemInfoEnum)field->ItemInfo, field->Float, false);
+			Set_Float(field->ItemInfo, field->Float, false);
 		} else if (_ItemField.Is_Int(field->ItemInfo)) {
-			Set_Int((ItemInfoEnum)field->ItemInfo, field->Int, false);
+			Set_Int(field->ItemInfo, field->Int, false);
 		} else {
 
 

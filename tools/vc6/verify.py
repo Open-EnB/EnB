@@ -6,6 +6,16 @@ the ledger (split from importer.py; same options as `importer.py verify`).
                      [--pool K [--holder-pid P]]  on K VMs leased from pool.py (agent importer-<pid>),
                                               released afterwards
                      [--lock-wait S] [--agent NAME]
+                     [--match-jobs N]         objmatch's pattern search in up to N worker processes, shared by the
+                                              libraries matching at once (default $ENB_MATCH_JOBS, else
+                                              min(8, logical cores / 2); 1: in-process; the pairs are the same)
+
+The importer lock (vc6lock.py): in a linked worktree on its own VMs (--pool, or an exported ENB_VC6_HOSTS) only the
+tree's lock, else the global one (main tree; vc6_hosts.json's VMs). app's compile is split over every leased VM free
+when it starts (--pool K: K chunks at once, the same objects); the others then share the VMs, and each library's
+match (host CPU) overlaps the next compile. A `timing:` line gives each library's compile and match seconds.
+The match: objmatch's first phase (each function's pattern search) runs in worker processes (--match-jobs), the tie
+rounds in this process (TL3, 2026-11-30).
 """
 import argparse
 import collections
@@ -14,6 +24,8 @@ import json
 import os
 import shutil
 import sys
+import threading
+import time
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.dirname(os.path.dirname(HERE))
@@ -23,12 +35,16 @@ sys.path.insert(1, os.path.join(REPO, 'tools', 're'))
 import vc6  # noqa: E402
 import vc6lock  # noqa: E402
 from clientimage import ClientImage  # noqa: E402
-from objmatch import match_objects  # noqa: E402
+from objmatch import default_jobs, match_objects  # noqa: E402
 from libdefs import APP_LIBS, dest, flags_for, flags_of, key_of, late_sync, lib_of, tree_includes  # noqa: E402
 from ledger import load_state, save_state  # noqa: E402
 from vc6lock import hold_lock, pool_lease, set_agent  # noqa: E402
 
 _img = None
+# credit's objmatch jobs: main() sets --match-jobs (default objmatch.default_jobs(): $ENB_MATCH_JOBS, else min(8,
+# cores / 2)); other importers of credit (residue.py, sendpad.py, trybatch.py ...) run their own matches at once, so
+# for them None means $ENB_MATCH_JOBS, else 1 (in-process)
+MATCH_JOBS = None
 # D246 (CR6): each library's call map (the relocated calls its exact functions make to symbols it does not define),
 # written by every verify; the next verify passes the other libraries' maps to objmatch (USE_EXTERN_CALLED)
 CALLED = os.path.join(REPO, 'docs', 'data', 'called.json')
@@ -75,18 +91,61 @@ def compile_and_match(paths, tag, ambiguous=None, tiebreak=None, shared=None, ex
     return found, text
 
 
-def compile_objects(paths, out, extra_flags=''):
+def split_paths(paths, n):
+    """PATHS in N chunks of about equal source size (largest first onto the lightest chunk), each in PATHS' order."""
+    sized = sorted(paths, key=lambda p: -(os.path.getsize(p) if os.path.exists(p) else 0))
+    chunks, load = [[] for _ in range(n)], [0] * n
+    for p in sized:
+        i = load.index(min(load))
+        chunks[i].append(p)
+        load[i] += os.path.getsize(p) if os.path.exists(p) else 0
+    order = {p: k for k, p in enumerate(paths)}
+    return [sorted(c, key=order.get) for c in chunks if c]
+
+
+def compile_objects(paths, out, extra_flags='', hosts=None):
     """compile_and_match's compile: (object paths, compiler output), the objects in the folder `out` (emptied
-    first). extra_flags: appended to every cl line (residue.py's /FI of a key-shift header)."""
+    first). extra_flags: appended to every cl line (residue.py's /FI of a key-shift header). hosts: an app library's
+    sources are split over these VMs (one chunk each, compiled at once, objects gathered into `out`: the same
+    objects as one VM gives; TL2, 2026-11-30), else the thread's VM (vc6.use_host)."""
     if os.path.isdir(out):
         shutil.rmtree(out)
     app = APP_LIBS.get(lib_of(paths[0])) if paths else None
     if app:
         root = dest(lib_of(paths[0]))
-        rc, text = vc6.compile_sources(paths, tree_includes(), defines=app['defines'], out=out,
-                                       flags=flags_for(paths) + extra_flags,
-                                       extra_sync=[d for d, _, _ in os.walk(root)] + late_sync(),
-                                       source_alias=(REPO, app['file_root']))
+        kw = dict(defines=app['defines'], flags=flags_for(paths) + extra_flags,
+                  extra_sync=[d for d, _, _ in os.walk(root)] + late_sync(), source_alias=(REPO, app['file_root']))
+        chunks = split_paths(paths, len(hosts)) if hosts and len(hosts) > 1 and len(paths) > 1 else [paths]
+        if len(chunks) == 1:
+            rc, text = vc6.compile_sources(paths, tree_includes(), out=out, **kw)
+        else:
+            results = [None] * len(chunks)
+
+            def part(i):
+                try:
+                    vc6.use_host(hosts[i])
+                    results[i] = vc6.compile_sources(chunks[i], tree_includes(), out=f'{out}.part{i}', **kw)
+                except BaseException as e:      # SystemExit included: re-raised below, in the caller's thread
+                    results[i] = e
+            for d in (f'{out}.part{i}' for i in range(len(chunks))):
+                if os.path.isdir(d):
+                    shutil.rmtree(d)
+            threads = [threading.Thread(target=part, args=(i,)) for i in range(len(chunks))]
+            for t in threads:
+                t.start()
+            for t in threads:
+                t.join()
+            for r in results:
+                if isinstance(r, BaseException):
+                    raise r
+            os.makedirs(out, exist_ok=True)
+            for i in range(len(chunks)):
+                d = f'{out}.part{i}'
+                for f in os.listdir(d) if os.path.isdir(d) else ():
+                    os.replace(os.path.join(d, f), os.path.join(out, f))
+                shutil.rmtree(d, ignore_errors=True)
+            rc = next((r[0] for r in results if r[0]), 0)
+            text = ''.join(r[1] for r in results)
     else:
         groups = collections.defaultdict(list)
         for p in paths:
@@ -106,7 +165,7 @@ def credit(objs, paths, ambiguous=None, tiebreak=None, shared=None, extern_calle
     found = collections.defaultdict(set)
     own = {}
     res = match_objects(image(), objs, app and app['region'], callers=True, extern_called=extern_called,
-                        called_out=own) if objs else []
+                        called_out=own, jobs=MATCH_JOBS or int(os.environ.get('ENB_MATCH_JOBS') or 1)) if objs else []
     if called_out is not None:
         defined = {r['symbol'] for r in res}
         called_out.update({k: [f'0x{a:06X}' for a in sorted(v)] for k, v in own.items() if k not in defined})
@@ -140,10 +199,28 @@ def verify(state, libs=None):
     prev = load_called()
     called = {lib: v for lib, v in prev.items() if lib in state}
 
+    times = {}
+    # app first takes every VM (its compile split over them, TL2); the other libraries wait for that, then share
+    # the VMs as before. Each library gives its VM(s) back as soon as its compile is done: the match (host CPU)
+    # overlaps the next compile.
+    app_has_vms = threading.Event()
+    if not any(l in APP_LIBS for l in libs):
+        app_has_vms.set()
+
     def one(lib):
-        host = free.get()
+        if lib not in APP_LIBS:
+            app_has_vms.wait()
+        mine = [free.get()]
+        if lib in APP_LIBS:
+            while True:
+                try:
+                    mine.append(free.get_nowait())
+                except queue.Empty:
+                    break
+            app_has_vms.set()
+        t0 = time.time()
         try:
-            vc6.use_host(host)
+            vc6.use_host(mine[0])
             s = state[lib]
             paths = [os.path.join(dest(lib), f['name']) for f in s['files'].values()]
             amb, tie, sha = {}, {}, {}
@@ -153,17 +230,26 @@ def verify(state, libs=None):
                     for k, v in m.items():
                         ext[k] |= {int(a, 16) for a in v}
             out = {}
-            found, text = compile_and_match(paths, f'verify-{lib}', amb, tie, sha, ext, out)
-            called[lib] = out
-            return lib, found, text, (amb, tie, sha)
+            hold_lock()     # compile_and_match's, already held by main()
+            objs, text = compile_objects(paths, os.path.join(vc6lock.WORK, f'verify-{lib}'),
+                                         hosts=mine if len(mine) > 1 else None)
         finally:
-            free.put(host)
+            for h in mine:
+                free.put(h)
+        t1 = time.time()
+        found = credit(objs, paths, amb, tie, sha, ext, out)
+        called[lib] = out
+        times[lib] = (t1 - t0, time.time() - t1, len(mine))
+        return lib, found, text, (amb, tie, sha)
 
     # biggest first, so the long WW3D2 compile overlaps with the rest
     order = sorted(libs, key=lambda l: -len(state[l]['files']))
-    with cf.ThreadPoolExecutor(max(1, len(vc6.hosts()))) as ex:
+    with cf.ThreadPoolExecutor(max(1, len(order))) as ex:
         results = {lib: (found, text, amb) for lib, found, text, amb in ex.map(one, order)}
     save_called(called)
+    print('timing: ' + ', '.join(f'{lib} compile {c:.0f} s on {k} VM(s) + match {m:.0f} s'
+                                 for lib, (c, m, k) in sorted(times.items(), key=lambda x: -sum(x[1][:2]))),
+          flush=True)
     for lib in libs:
         s = state[lib]
         found, text, (amb, tie, sha) = results[lib]
@@ -239,7 +325,12 @@ def main(argv=None):
     ap.add_argument('--agent', metavar='NAME',
                     help='agent name: lock owner, ENB_AGENT for children, scratch under .work/NAME/tmp '
                          '(default: the git worktree name, else USERNAME@host)')
+    ap.add_argument('--match-jobs', type=int, metavar='N',
+                    help="objmatch's search worker processes, shared by the libraries (default $ENB_MATCH_JOBS, else "
+                         'min(8, logical cores / 2); 1: in-process)')
     a = ap.parse_args(argv)
+    global MATCH_JOBS
+    MATCH_JOBS = max(1, a.match_jobs) if a.match_jobs else default_jobs()
     if a.agent:
         set_agent(a.agent)
     # one lease covers the whole run, released on success, failure and interrupt. Lease before taking the

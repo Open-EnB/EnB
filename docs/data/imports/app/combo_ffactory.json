@@ -1,7 +1,7 @@
 {
  "ambiguous": [],
  "copy": "reconstructed",
- "description": "ComboFileFactoryClass, client 0x4E4D10-0x4E5A00 with the table's and list's instances after it: the asserts on the client's lines 29 / 30 / 85 / 101 (D25); NOT EXACT: the destructor 0x4E5230, Get_File 0x4E57A0",
+ "description": "ComboFileFactoryClass, client 0x4E4D10-0x4E5A00 with the table's and list's instances after it: the asserts on the client's lines 29 / 30 / 85 / 101 (D25)",
  "expected": {},
  "in_tree": [
   "0x42A6C0",

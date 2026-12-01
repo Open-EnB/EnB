@@ -5,9 +5,9 @@
 #include "unknown_4dfbf0.h"
 #include "unknown_4e0700.h"
 
-
-
-
+AttribValueFunctionClass::~AttribValueFunctionClass()
+{
+}
 
 
 

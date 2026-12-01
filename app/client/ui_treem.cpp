@@ -54,7 +54,7 @@
 
 
 UITreeMClass::UITreeMClass(UIMeshClass &mesh, UIViewClass *view, LayerClass *layer, const char *format, bool owns_strings) :
-	InterfaceClass(view, (int)layer->Scene),
+	InterfaceClass(view, layer->Scene),
 	Lines(16),
 	Opened(NULL),
 	TopIndex(0),

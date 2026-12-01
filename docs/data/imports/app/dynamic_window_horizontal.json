@@ -1,7 +1,7 @@
 {
  "ambiguous": [],
  "copy": "reconstructed",
- "description": "DynamicWindowHorizontalClass (D24 class-from-file), a dynamic window's row (table 0xAED490, 0x64 bytes), client 0x5186F0-0x5194C5 and the vector's template instances to 0x519A20 (__FILE__ 0xB76AC4, FAIL_IF '!element' on the client's line 52, D25); NOT EXACT (D64): Set_Flags 0x518B80, Set_Alignment 0x518BE0, Update_Content_Size 0x519460 (DW1)",
+ "description": "DynamicWindowHorizontalClass (D24 class-from-file), a dynamic window's row (table 0xAED490, 0x64 bytes), client 0x5186F0-0x5194C5 and the vector's template instances to 0x519A20 (__FILE__ 0xB76AC4, FAIL_IF '!element' on the client's line 52, D25) (DW1)",
  "expected": {},
  "in_tree": [
   "0x42F250",

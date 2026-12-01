@@ -136,7 +136,7 @@ void UIAnalyzeClass::Unknown_54()
 	}
 	GadgetClass::Set_Tooltip(Buttons[5], "UI_ANALYZE", "ICON_GO");
 	GadgetClass::Set_Tooltip(Buttons[6], "UI_ANALYZE", "ICON_INV");
-	((ControlKeyListClass *)Unknown4C)->Add(KernelEventClass(0x1B), (void *)1);
+	KeyList.Add(KernelEventClass(0x1B), (void *)1);
 	SpaceClientClass *sclient = Client->As_Space_Client();
 	Unknown0D4 = Create_Get(new UIInvRobjStripClass(sclient, InterfaceMesh->Peek_Object(), 6, "TSM02A.E%02d", 12));
 	Unknown0D4->Unknown_54();
@@ -160,7 +160,7 @@ void UIAnalyzeClass::Unknown_54()
 	Initialize();
 }
 
-static inline int Analyze_Player_Id(SpaceClientClass *sclient) { return sclient->PlayerID; }  // NAME 2: the player id read as an inline accessor (as ui_manu.cpp's Manu_Player_Id)
+// (the player id through client.h's Get_Unknown1138(), the accessor 0x74EDB0 reads; BD3, was an inline helper of this file)
 
 // @0x544020
 void UIAnalyzeClass::Unknown_7C(UIViewClass *view, bool arg)
@@ -182,7 +182,7 @@ void UIAnalyzeClass::Activate()
 {
 	InterfaceSortScopeClass scope(this);
 	SpaceClientClass *sclient = Client->As_Space_Client();
-	((ClientClass *)Client)->Send_Packet(&ManufactureItemCatagoryPacketClass(Analyze_Player_Id(sclient), 2));
+	Client->Send_Packet(&ManufactureItemCatagoryPacketClass(sclient->Get_Unknown1138(), 2));
 	if (State == UI_CLOSED) {
 		State = UI_OPEN;
 		Unknown118 = sclient->PDAWindow->Open_Window(false);
@@ -210,10 +210,10 @@ void UIAnalyzeClass::Deactivate()
 {
 	if (State == UI_OPEN) {
 		State = UI_CLOSED;
-		((ClientClass *)Client)->Send_Packet(&ManufactureActionPacketClass(Analyze_Player_Id(Client->As_Space_Client()), 0));
+		Client->Send_Packet(&ManufactureActionPacketClass(Client->As_Space_Client()->Get_Unknown1138(), 0));
 		Unknown_546000();
 		SpaceClientClass *sclient = Client->As_Space_Client();
-		((ClientClass *)Client)->Send_Packet(&ManufactureItemCatagoryPacketClass(Analyze_Player_Id(sclient), 0));
+		Client->Send_Packet(&ManufactureItemCatagoryPacketClass(sclient->Get_Unknown1138(), 0));
 		Unknown0D0->Unknown_69DC60();
 		Unknown0D4->Deactivate();
 		ResultStrip->Deactivate();
@@ -332,7 +332,7 @@ void UIAnalyzeClass::Unknown_60()
 			}
 			DeltaTemplateClass<UnknownB01394Enum> *validity = Unknown_Find_Valid<DeltaTemplateClass<UnknownB01394Enum> >(Unknown10C, "Validity");
 			if (validity && validity->Value == 15) {
-				int player = ((SpaceClientClass *)Client)->PlayerID; ManufactureActionPacketClass packet(player, 1); ((ClientClass *)Client)->Send_Packet(&packet);
+				int player = ((SpaceClientClass *)Client)->PlayerID; ManufactureActionPacketClass packet(player, 1); Client->Send_Packet(&packet);	// NAME 2 builder [player, packet]: player holds ((SpaceClientClass *)Client)->PlayerID, packet built from (player, 1)
 			}
 		}
 	} else if (IsAnalyzing) {
@@ -636,7 +636,7 @@ void UIAnalyzeClass::Start_Analysis()
 			Unknown_544C50(9, true, Unknown_B796A8[14]);
 		}
 	}
-	((ClientClass *)Client)->Send_Packet(&ManufactureActionPacketClass(Analyze_Player_Id(Client->As_Space_Client()), 2));
+	Client->Send_Packet(&ManufactureActionPacketClass(Client->As_Space_Client()->Get_Unknown1138(), 2));
 	Unknown_546000();
 	Buttons[5]->Enable(false);
 	Unknown_544C50(1, true, "");
@@ -646,7 +646,7 @@ void UIAnalyzeClass::Start_Analysis()
 void UIAnalyzeClass::Unknown_545D30()
 {
 	int player = Client->As_Space_Client()->PlayerID;
-	((ClientClass *)Client)->Send_Packet(&ManufactureActionPacketClass(player, 0));
+	Client->Send_Packet(&ManufactureActionPacketClass(player, 0));
 	Buttons[2]->Unknown_8C(true);
 	Buttons[3]->Unknown_8C(true);
 	Buttons[4]->Unknown_8C(true);
@@ -759,7 +759,7 @@ void UIAnalyzeClass::Unknown_5461C0(int level, int a, int b, int c)
 // as ui_manu.cpp's), 0x545D30-0x5461C0, the constructor 0x5435D0 (with it the deleting destructor 0x543790)
 // and the text helper 0x544C50 on its line (483); the destructor 0x5437C0 on its G_ASSERT's line 116.
 // AN2 (2026-11-08): slots +0x54 0x5439F0 and +0x60 0x5443F0 (its default G_ASSERT on line 381) and the text and
-// validity functions 0x544D80-0x5458B0 written (functional, NOT EXACT); the functions now in the client's order.
+// validity functions 0x544D80-0x5458B0 written (exact); the functions now in the client's order.
 // The 'Validity' / 'Mode' fields are DeltaManufacturingLabClass's own types (aux_roots.h; per-class globals 0xC41640 /
 // 0xC41634, VM1: ui_manu.cpp shares the Cast 0x5468D0). 0x545D30 repeats 0x546000's six hides (the client inlines them there but calls 0x546000 out of line
 // from slot +0x5C; auto_inline(off) around 0x546000 gives both). UIAnalyzeClass is laid out from the constructor. The client calls the finds of

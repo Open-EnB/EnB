@@ -49,7 +49,7 @@ bool FoundersWindowClass::Process_Input(int key)
 	switch (key) {
 		case 1:
 			SoundLibrary::Play_2D_Sound("Roll_Select02b.wav", 2);
-			((ClientClass *)Client)->Send_Packet(&ClientChatPacketClass(((ClientClass *)Client)->Get_Avatar_ID(), "/founder enable", 3, NULL));
+			Client->Send_Packet(&ClientChatPacketClass(Client->Get_Avatar_ID(), "/founder enable", 3, NULL));
 			Deactivate();
 			break;
 		case 2:

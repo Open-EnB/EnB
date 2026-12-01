@@ -260,7 +260,7 @@ void Unknown6B2460Class::Reset_Selected_Mission()
 	if (index != -1) {
 		index += Top;
 		GMResetMissionRequestPacketClass packet(PlayerID, Items[index].c_str(), false);
-		((ClientClass *)Client)->Send_Packet(&packet);
+		Client->Send_Packet(&packet);
 		Items.erase(Items.begin() + index);
 		Unknown_6B38B0(0);
 	}
@@ -270,7 +270,7 @@ void Unknown6B2460Class::Reset_Selected_Mission()
 void Unknown6B2460Class::Reset_All_Missions()
 {
 	GMResetMissionRequestPacketClass packet(PlayerID, NULL, true);
-	((ClientClass *)Client)->Send_Packet(&packet);
+	Client->Send_Packet(&packet);
 	Deactivate();
 	Closed = 1;
 }

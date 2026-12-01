@@ -1,0 +1,129 @@
+HYPOTHESIS = ("FX5 a1 (0x59FE30): the client holds event in ebp and reads slot_gadget from its slot. Either event has more "
+              "weight in the client's source (a bit field, an accessor, a typed local) or the gadget less (no cast copy, a "
+              "local copy of the parameter); and the send's argument form under each.")
+FILE = 'app/client/ui_inv.cpp'
+SYMBOL = 'UIInvClass::Unknown_98'
+ADDRESS = 0x59FE30
+SIG = 'bool UIInvClass::Unknown_98(SlotDataGadget *slot_gadget, KernelEventClass *event, unsigned int mask)\n{\n\tbool down = '
+ANCH = '// NOT EXACT: 0.62: the client keeps the slot in edi'
+CAST = '\t\tUIInvGadgetClass *gadget = (UIInvGadgetClass *)slot_gadget;\n'
+DOWN = '\tbool down = ((UIInvEventStruct *)event)->Flags >> 12 & 1;\n'
+SEND = 'unsigned game_id; int inventory; Client->Send_Packet(&UseInventoryPacketClass(game_id = Client->ShipID, inventory = InvType, slot));'
+BF = 'struct UIInvEventBits { unsigned short Unknown00; unsigned short Unknown02 : 12; unsigned short Down : 1; }; '
+BFI = 'struct UIInvEventBitsI { unsigned short Unknown00; unsigned short Unknown02 : 12; unsigned short Down : 1; bool Is_Down() const { return(Down); } }; '
+ACC = 'static inline bool Unknown_Down(const KernelEventClass *event) { return(((const UIInvEventStruct *)event)->Flags >> 12 & 1); } '
+ACC2 = 'static inline unsigned short Unknown_Flags(const KernelEventClass *event) { return(((const UIInvEventStruct *)event)->Flags); } '
+VOL = (SIG, SIG.replace('SlotDataGadget *slot_gadget', 'SlotDataGadget *volatile slot_gadget'))
+FORMS = {
+    'nocopy': [(CAST, '#define gadget ((UIInvGadgetClass *)slot_gadget)\n')],
+    'bits': [(ANCH, BF + ANCH), (DOWN, '\tbool down = ((UIInvEventBits *)event)->Down;\n')],
+    'bitsacc': [(ANCH, BFI + ANCH), (DOWN, '\tbool down = ((UIInvEventBitsI *)event)->Is_Down();\n')],
+    'uflags': [(DOWN, '\tunsigned flags = ((UIInvEventStruct *)event)->Flags; bool down = flags >> 12 & 1;\n')],
+    'iflags': [(DOWN, '\tint flags = ((UIInvEventStruct *)event)->Flags; bool down = flags >> 12 & 1;\n')],
+    'input': [(DOWN, '\tUIInvEventStruct *input = (UIInvEventStruct *)event; bool down = input->Flags >> 12 & 1;\n')],
+    'acc': [(ANCH, ACC + ANCH), (DOWN, '\tbool down = Unknown_Down(event);\n')],
+    'acc2': [(ANCH, ACC2 + ANCH), (DOWN, '\tbool down = Unknown_Flags(event) >> 12 & 1;\n')],
+    'lcopy': [(DOWN, '\tSlotDataGadget *sg = slot_gadget; bool down = ((UIInvEventStruct *)event)->Flags >> 12 & 1;\n'),
+              ('int slot = slot_gadget->Get_Slot();', 'int slot = sg->Get_Slot();'),
+              ('return(SlotDataInterface::Unknown_98(slot_gadget, event, mask));', 'return(SlotDataInterface::Unknown_98(sg, event, mask));'),
+              (CAST, '\t\tUIInvGadgetClass *gadget = (UIInvGadgetClass *)sg;\n'),
+              ('Handle_Drop(slot_gadget)', 'Handle_Drop(sg)'), ('Unknown_5A05B0(slot_gadget, event, button);', 'Unknown_5A05B0(sg, event, button);')],
+    'bits_nocopy': [(ANCH, BF + ANCH), (DOWN, '\tbool down = ((UIInvEventBits *)event)->Down;\n'), (CAST, '#define gadget ((UIInvGadgetClass *)slot_gadget)\n')],
+    'plainsend': [(SEND, 'Client->Send_Packet(&UseInventoryPacketClass(Client->ShipID, InvType, slot));')],
+    'vol_bits': [VOL, (ANCH, BF + ANCH), (DOWN, '\tbool down = ((UIInvEventBits *)event)->Down;\n')],
+    'vol_bits_plain': [VOL, (ANCH, BF + ANCH), (DOWN, '\tbool down = ((UIInvEventBits *)event)->Down;\n'),
+                       (SEND, 'Client->Send_Packet(&UseInventoryPacketClass(Client->ShipID, InvType, slot));')],
+    'vol_u_plain': [VOL, (DOWN, '\tunsigned flags = ((UIInvEventStruct *)event)->Flags; bool down = flags >> 12 & 1;\n'),
+                    (SEND, 'Client->Send_Packet(&UseInventoryPacketClass(Client->ShipID, InvType, slot));')],
+    'vol_u_local': [VOL, (DOWN, '\tunsigned flags = ((UIInvEventStruct *)event)->Flags; bool down = flags >> 12 & 1;\n'),
+                    (SEND, 'UseInventoryPacketClass packet(Client->ShipID, InvType, slot); Client->Send_Packet(&packet);')],
+    'vol_u': [VOL, (DOWN, '\tunsigned flags = ((UIInvEventStruct *)event)->Flags; bool down = flags >> 12 & 1;\n')],
+}
+HYPOTHESIS = ("FX5 a2 (0x59FE30): the gadget / event register choice is a tie broken by the symbol key (key % 64): "
+              "1..63 extra keys (extern int declarations) before the function, on the base and on the plain-send form "
+              "with the flags in an unsigned local.")
+FILE = 'app/client/ui_inv.cpp'
+SYMBOL = 'UIInvClass::Unknown_98'
+ADDRESS = 0x59FE30
+ANCH = '// NOT EXACT: 0.62: the client keeps the slot in edi'
+DOWN = '\tbool down = ((UIInvEventStruct *)event)->Flags >> 12 & 1;\n'
+SEND = 'unsigned game_id; int inventory; Client->Send_Packet(&UseInventoryPacketClass(game_id = Client->ShipID, inventory = InvType, slot));'
+U = [(DOWN, '\tunsigned flags = ((UIInvEventStruct *)event)->Flags; bool down = flags >> 12 & 1;\n'),
+     (SEND, 'Client->Send_Packet(&UseInventoryPacketClass(Client->ShipID, InvType, slot));')]
+def keys(n):
+    return (ANCH, ' '.join('extern int Unknown_Key_%02d;' % i for i in range(n)) + ' ' + ANCH)
+FORMS = {}
+for n in range(1, 64):
+    FORMS['k%02d' % n] = [keys(n)]
+    FORMS['u%02d' % n] = U + [keys(n)]
+HYPOTHESIS = ("FX5 a3 (0x59FE30): const parameters (a const's home never changes, so its slot can be read at every use): "
+              "the gadget, all three; with the plain send and the flags in an unsigned local as under the volatile probe.")
+FILE = 'app/client/ui_inv.cpp'
+SYMBOL = 'UIInvClass::Unknown_98'
+ADDRESS = 0x59FE30
+SIG = 'bool UIInvClass::Unknown_98(SlotDataGadget *slot_gadget, KernelEventClass *event, unsigned int mask)\n{\n\tbool down = '
+DOWN = '\tbool down = ((UIInvEventStruct *)event)->Flags >> 12 & 1;\n'
+SEND = 'unsigned game_id; int inventory; Client->Send_Packet(&UseInventoryPacketClass(game_id = Client->ShipID, inventory = InvType, slot));'
+U = (DOWN, '\tunsigned flags = ((UIInvEventStruct *)event)->Flags; bool down = flags >> 12 & 1;\n')
+P = (SEND, 'Client->Send_Packet(&UseInventoryPacketClass(Client->ShipID, InvType, slot));')
+def sig(new):
+    return (SIG, SIG.replace('SlotDataGadget *slot_gadget, KernelEventClass *event, unsigned int mask', new))
+CG = sig('SlotDataGadget *const slot_gadget, KernelEventClass *event, unsigned int mask')
+CA = sig('SlotDataGadget *const slot_gadget, KernelEventClass *const event, const unsigned int mask')
+CM = sig('SlotDataGadget *const slot_gadget, KernelEventClass *event, const unsigned int mask')
+FORMS = {
+    'cg': [CG], 'ca': [CA], 'cm': [CM],
+    'cg_up': [CG, U, P], 'ca_up': [CA, U, P], 'cm_up': [CM, U, P],
+    'cg_p': [CG, P], 'ca_p': [CA, P],
+    'up': [U, P],
+}
+HYPOTHESIS = ("FX5 a4 (0x59FE30), diagnostics on the plain send with the flags in an unsigned local: which uses of the "
+              "gadget have to go before event takes ebp (each call's gadget argument replaced by NULL, alone and together).")
+FILE = 'app/client/ui_inv.cpp'
+SYMBOL = 'UIInvClass::Unknown_98'
+ADDRESS = 0x59FE30
+DOWN = '\tbool down = ((UIInvEventStruct *)event)->Flags >> 12 & 1;\n'
+SEND = 'unsigned game_id; int inventory; Client->Send_Packet(&UseInventoryPacketClass(game_id = Client->ShipID, inventory = InvType, slot));'
+U = (DOWN, '\tunsigned flags = ((UIInvEventStruct *)event)->Flags; bool down = flags >> 12 & 1;\n')
+P = (SEND, 'Client->Send_Packet(&UseInventoryPacketClass(Client->ShipID, InvType, slot));')
+D1 = ('Handle_Drop(slot_gadget)', 'Handle_Drop(NULL)')
+D2 = ('Unknown_5A05B0(slot_gadget, event, button);', 'Unknown_5A05B0(NULL, event, button);')
+D3 = ('return(SlotDataInterface::Unknown_98(slot_gadget, event, mask));', 'return(SlotDataInterface::Unknown_98(NULL, event, mask));')
+D4 = ('\t\tFAIL_IF(!gadget->As_SlotDataShortcutGadget()) return(false);\n', '\t\tFAIL_IF(!Is_Busy()) return(false);\n')
+FORMS = {
+    'd1': [U, P, D1], 'd2': [U, P, D2], 'd3': [U, P, D3], 'd4': [U, P, D4],
+    'd12': [U, P, D1, D2], 'd13': [U, P, D1, D3], 'd23': [U, P, D2, D3], 'd123': [U, P, D1, D2, D3],
+    'd1234': [U, P, D1, D2, D3, D4], 'd14': [U, P, D1, D4], 'd24': [U, P, D2, D4], 'd34': [U, P, D3, D4],
+}
+HYPOTHESIS = ("FX5 a5 (0x59FE30): the gadget parameter is an aggregate passed by value (a one-pointer struct: VC6 keeps "
+              "aggregates in memory and reads the slot at every use, with free scheduling, unlike volatile): probes that "
+              "read the parameter as a struct field through its address, a struct copy, a union.")
+FILE = 'app/client/ui_inv.cpp'
+SYMBOL = 'UIInvClass::Unknown_98'
+ADDRESS = 0x59FE30
+ANCH = '// NOT EXACT: 0.62: the client keeps the slot in edi'
+DOWN = '\tbool down = ((UIInvEventStruct *)event)->Flags >> 12 & 1;\n'
+SEND = 'unsigned game_id; int inventory; Client->Send_Packet(&UseInventoryPacketClass(game_id = Client->ShipID, inventory = InvType, slot));'
+U = (DOWN, '\tunsigned flags = ((UIInvEventStruct *)event)->Flags; bool down = flags >> 12 & 1;\n')
+P = (SEND, 'Client->Send_Packet(&UseInventoryPacketClass(Client->ShipID, InvType, slot));')
+ST = 'struct UIInvGadgetArg { SlotDataGadget *Ptr; }; '
+UN = 'union UIInvGadgetArg { SlotDataGadget *Ptr; int Value; }; '
+CL = 'class UIInvGadgetArg { public: SlotDataGadget *Ptr; SlotDataGadget *operator->() const { return(Ptr); } operator SlotDataGadget *() const { return(Ptr); } }; '
+def sites(expr):
+    return [('int slot = slot_gadget->Get_Slot();', 'int slot = %s->Get_Slot();' % expr),
+            ('return(SlotDataInterface::Unknown_98(slot_gadget, event, mask));', 'return(SlotDataInterface::Unknown_98(%s, event, mask));' % expr),
+            ('\t\tUIInvGadgetClass *gadget = (UIInvGadgetClass *)slot_gadget;\n', '\t\tUIInvGadgetClass *gadget = (UIInvGadgetClass *)%s;\n' % expr),
+            ('Handle_Drop(slot_gadget)', 'Handle_Drop(%s)' % expr),
+            ('Unknown_5A05B0(slot_gadget, event, button);', 'Unknown_5A05B0(%s, event, button);' % expr)]
+F = '(((UIInvGadgetArg *)&slot_gadget)->Ptr)'
+R = '(arg.Ptr)'
+RC = '((SlotDataGadget *)arg)'
+FORMS = {
+    'g1': [(ANCH, ST + ANCH)] + sites(F),
+    'g1_up': [(ANCH, ST + ANCH), U, P] + sites(F),
+    'g2_up': [(ANCH, UN + ANCH), U, P] + sites(F),
+    'g3_up': [(ANCH, ST + ANCH), U, P, (DOWN.replace(DOWN, U[1]), '\tUIInvGadgetArg &arg = *(UIInvGadgetArg *)&slot_gadget; ' + U[1].lstrip('\t'))] + sites(R),
+    'g4_up': [(ANCH, CL + ANCH), U, P, (U[1], '\tUIInvGadgetArg &arg = *(UIInvGadgetArg *)&slot_gadget; ' + U[1].lstrip('\t'))] + sites(RC),
+    'g5_up': [(ANCH, ST + ANCH), U, P, (U[1], '\tUIInvGadgetArg arg; arg.Ptr = slot_gadget; ' + U[1].lstrip('\t'))] + sites(R),
+    'g6_up': [(ANCH, ST + ANCH), U, P, (U[1], '\tUIInvGadgetArg arg = *(UIInvGadgetArg *)&slot_gadget; ' + U[1].lstrip('\t'))] + sites(R),
+}

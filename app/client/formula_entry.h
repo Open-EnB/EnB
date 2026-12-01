@@ -20,7 +20,7 @@ public:
 #include "aux_manu.h"				// (after auxdata.h, as ui_cpit.cpp): 'Validity' is DeltaManufacturingLabClass's DeltaTemplateClass<UnknownB01394Enum> (0xC41640)
 
 // 'KnownFormula'
-class UIManuListClass : public DeltaItemArrayClass<DeltaKnownFormulaClass>	// NAME 1: neutral (D10)
+class UIManuListClass : public DeltaItemArrayClass<KnownFormulaData>	// NAME 1: neutral (D10)
 {
 public:
 	// UnknownGlobal: the base's (0xC41628, numbered by 0x5B71A0, stored by 0x6FA6F0)

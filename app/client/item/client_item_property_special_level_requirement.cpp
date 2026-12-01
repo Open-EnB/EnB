@@ -4,7 +4,7 @@
 #include "..\aux_skill.h"
 #include "..\..\shared\auxdata\auxdata.h"
 #include "..\..\shared\auth_product.h"
-template<class C> inline C *Unknown_Find_Valid(DeltaContainer *root, const AuxDataName &name) { C *t = Unknown_Find_Field<C>(root, name); if (t && t->Unknown70) return(t); return(NULL); }	// NAME 1: neutral (D10): as co.cpp's
+// (the set-field find by an AuxDataName: auxdata.h's Unknown_Find_Set_Field; BD3, was this file's copy Unknown_Find_Valid)
 
 
 
@@ -96,13 +96,13 @@ bool ClientItemPropertySpecialLevelRequirementClass::Is_Usable()
 
 	if (Kind == KIND_TOTAL) {
 		AuxDataName name("RPGInfo");
-		DeltaRPGInfoClass *rpg_aux_data = Unknown_Find_Valid<DeltaRPGInfoClass>(aux_data, name);
+		DeltaRPGInfoClass *rpg_aux_data = Unknown_Find_Set_Field<DeltaRPGInfoClass>(aux_data, name);	// NAME 2 builder
 
 		FAIL_IF(!rpg_aux_data) return(false);
 	} else {
 		std::string field = std::string("RPGInfo.") + Kind_Name(Kind) + "Level";
 		AuxDataName name(field.c_str());
-		DeltaTemplateClass<int> *level_aux_data = Unknown_Find_Valid<DeltaTemplateClass<int> >(aux_data, name);
+		DeltaTemplateClass<int> *level_aux_data = Unknown_Find_Set_Field<DeltaTemplateClass<int> >(aux_data, name);	// NAME 2 builder
 
 
 
@@ -111,9 +111,9 @@ bool ClientItemPropertySpecialLevelRequirementClass::Is_Usable()
 
 
 		FAIL_IF(!level_aux_data) return(false);
-		if (level_aux_data->Value < Level) { aux_data->Children.size();
+		if (level_aux_data->Value < Level) {
 			return(false);
-		}
+		} else { return(true); }
 	}
 	return(true);
 }

@@ -11,7 +11,7 @@
 #include "..\shared\auxdata\delta_item_array.h"
 #include "ui_mfd_extended_context_harvestable.h"
 #include "..\shared\auth_product.h"
-template<class C> inline C *Unknown_Find_Valid(DeltaContainer *root, const AuxDataName &name) { C *t = Unknown_Find_Field<C>(root, name); if (t == NULL || t->Unknown70 == 0) return(NULL); return(t); }	// (cameraeffects.cpp's)  // NAME 1: neutral (D10)
+// (the set-field find by an AuxDataName: auxdata.h's Unknown_Find_Set_Field; BD3, was this file's copy Unknown_Find_Valid)
 #include "skillnam.h"
 
 static const char *HarvestableName = "HarvestableResources";	// 0xB82294  // NAME 2: what it holds
@@ -51,13 +51,13 @@ RefCountPtr<UIMFDExtendedContextClass> Unknown_5BF790(ClientObjectClass *self, C
 
 	FAIL_IF(-1 == prospect_skill_index)
 		return(NULL);
-	SpaceClientClass *player = (SpaceClientClass *)self->Client->As_Space_Client();
+	SpaceClientClass *player = self->Client->As_Space_Client();	// NAME 2 builder: holds self->Client->As_Space_Client()
 	FAIL_IF(0 == player)
 		return(NULL);
 	DeltaPlayerClass *avatar_aux_data = player->AuxData;
 	FAIL_IF(0 == avatar_aux_data)
 		return(NULL);
-	{ AuxDataName name("RPGInfo.Skills"); DeltaItemArrayClass<DeltaSkill> *skills = Unknown_Find_Valid<DeltaItemArrayClass<DeltaSkill> >(avatar_aux_data, name);
+	{ AuxDataName name("RPGInfo.Skills"); DeltaItemArrayClass<DeltaSkill> *skills = Unknown_Find_Set_Field<DeltaItemArrayClass<DeltaSkill> >(avatar_aux_data, name);	// NAME 2 builder [name, skills]
 
 
 	FAIL_IF(0 == skills)

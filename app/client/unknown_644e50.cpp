@@ -1,5 +1,5 @@
 // Earth & Beyond client (reconstruction): app\client\unknown_644e50.cpp, PROVISIONAL file name (D137). Notes at the end of the file.
-#define __INTRFACE_MEMBERS	// intrface.h's members (the constructor 0x540D30 with the client: the symbol chat menu's)
+
 // The starbase interface (constructor 0x6333E0, SB1), its helpers 0x638FF0-0x6437A0 as far as rebuilt (SB1, run 2026-11-09b), its lights helpers 0x640CC0-0x640F30 and the lights panel (0x646170-0x648238, ST1, at the end); the set-up 0x634140 (SU1) and the functions with asserts sit on the client's lines (862, 2004-4180).
 #include "eff_o.h"	// first: client.h then skips its partial EffectObjectClass
 #include "pdaint.h"	// first, before sclient.h: the PDA's character window (0x638390)
@@ -221,7 +221,7 @@ UIStarbaseUnknown1F8Class::~UIStarbaseUnknown1F8Class()
 void UIStarbaseUnknown1F8Class::Create_Options()
 {
 	InterfaceSortScopeClass scope(this);
-	SpaceClientClass *client = ((ClientClass *)Client)->As_Space_Client();	// NAME 2 builder
+	SpaceClientClass *client = Client->As_Space_Client();	// NAME 2 builder
 	for (int i = 1; i < 5; i++) {
 		char name[32];
 		bool usable = false;
@@ -290,7 +290,7 @@ void UIStarbaseUnknown1F8Class::Activate()
 		x = x * 640.0f - 320.0f;
 		y = 240.0f - y * 480.0f;
 		Window->Set_Center(Vector2(x, y));
-		Window->Add_To_Scene((SceneClass *)View->Unknown_50());
+		Window->Add_To_Scene(View->Unknown_50());
 		InterfaceClass::Activate();
 		SoundLibrary::Play_2D_Sound("fontclick.wav", 2);
 	}

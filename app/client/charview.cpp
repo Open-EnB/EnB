@@ -113,7 +113,7 @@ static inline EnvMapManagerClass *Unknown_Inline_Env_Maps(CharacterViewClass *vi
 #include "ui_combobox.h"	// (ui_registration.h's members use UIComboBoxClass)
 #include "textgadg.h"
 #include "gd_uimesh.h"
-#define __UI_REGISTRATION_MEMBERS	// ui_registration.h's classes (RegistrationInterface)
+
 #include "ui_registration.h"	// RegistrationInterface (0x5EF0B0): modes 9-12
 
 
@@ -295,8 +295,8 @@ void CharacterViewClass::Init_Interface()
 	}
 	CurrentInterface->Unknown_54();
 	Unknown_6B4940(CurrentInterface);
-	((LoginTaskClass *)Unknown14->Unknown_08())->Mouse->Unknown_515400();
-	LoginTaskClass *task = (LoginTaskClass *)Unknown14->Unknown_08(); task->Mouse->Set_Cursor(2);
+	(Unknown14->Unknown_08())->Mouse->Unknown_515400();
+	LoginTaskClass *task = Unknown14->Unknown_08(); task->Mouse->Set_Cursor(2);	// NAME 2 builder: the login task (KernelTaskClass slot +0x08)
 }
 
 // 0x679510: Shutdown, as calls to the file's own helpers (inlined; the client calls the deque's pop_front
@@ -874,7 +874,7 @@ bool CharacterViewClass::Unknown_67B2B0()
 		int button = Unknown34->Unknown_5890B0("YES_NO");
 		if (button == 1) {
 			Unknown34->Deactivate();
-			((LoginTaskClass *)Unknown14->Unknown_08())->Quit();
+			(Unknown14->Unknown_08())->Quit();
 		} else if (button > 1) {
 			Unknown34->Deactivate();
 			Unknown228 = false;

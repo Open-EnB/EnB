@@ -130,7 +130,7 @@ bool UIPetitionPlayerClass::Process_Input(int key)
 		default:
 			return(false);
 	}
-	Page = Create_Get(new UIPetitionPlayerEntryClass((SpaceClientClass *)((ClientClass *)Client)->As_Space_Client(), type));
+	Page = Create_Get(new UIPetitionPlayerEntryClass(Client->As_Space_Client(), type));
 	Page->Set_Parent(this);
 	Page->Unknown_54();
 	Page->Unknown_88(InterfaceMesh, "TRANS_BONE");

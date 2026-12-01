@@ -618,5 +618,16 @@ class Asserts(unittest.TestCase):
         self.assertIn('ASSERT-TEXT count < 0', T.fmt_form('f', dict(result(0, 0, 'K'), asserts=['count < 0'])))
 
 
+class KeySensitive(unittest.TestCase):
+    def test_pad_held_addresses_warned(self):
+        with tempfile.TemporaryDirectory() as d:
+            p = os.path.join(d, 'pad-held.json')
+            with open(p, 'w', encoding='utf-8') as f:
+                f.write('{"pairs": [{"lib": "app", "file": "sclient", "address": "0x74D990", "exact_shifts": [1, 2]}]}')
+            self.assertEqual(T.key_sensitive(0x74D990, p), 'pad-held in sclient, exact at 2 of 64 key shifts')
+            self.assertEqual(T.key_sensitive(0x401000, p), '')
+            self.assertEqual(T.key_sensitive(0x74D990, os.path.join(d, 'missing.json')), '')
+
+
 if __name__ == '__main__':
     unittest.main()

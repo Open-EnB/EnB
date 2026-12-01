@@ -123,10 +123,10 @@ int SlotDataGadget::Get_Slot()
 
 
 
-int SlotDataGadget::Unknown_670950()
+SlotDataClass *SlotDataGadget::Unknown_670950()	// NAME 1 neutral: the header's
 {
 	FAIL_IF(!SlotRender) return(0);
-	return((int)SlotRender->SlotData);
+	return(SlotRender->SlotData);
 }
 
 
@@ -345,9 +345,9 @@ void SlotDataShortcutGadget::Unknown_80(int arg)
 
 
 
-void SlotDataShortcutGadget::Unknown_84(int arg)
+void SlotDataShortcutGadget::Unknown_84(GadgetClass *scut_gadg)	// NAME 1 neutral [scut_gadg 5 assert]: the header's
 {
-	GadgetClass *scut_gadg = (GadgetClass *)arg;
+
 	FAIL_IF(!scut_gadg) return;
 	FAIL_IF(!SlotRender) return;
 	Unknown_A8(0);

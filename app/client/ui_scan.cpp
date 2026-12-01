@@ -497,7 +497,7 @@ void ScannerInterface::Unknown_60E540(ClientObjectClass *target, const std::stri
 	Unknown_60ED60(target, assessment, sound, level);
 }
 
-// NOT EXACT: order (WE9; similarity 0.85): the client builds the old target's Remove arguments before calling 0x4F7EF0, ours after
+
 // @0x60E580
 void ScannerInterface::Unknown_88(ClientObjectClass *object)
 {
@@ -541,7 +541,7 @@ UIScanThreatClass::~UIScanThreatClass()
 #include "co_player_relationship.h"
 template<class C> inline C *Unknown_Scan_Find_Field(char *const &root, const char *name) { AuxDataName n(name); DeltaContainer *r = (DeltaContainer *)root; C *t = Unknown_Find_Field<C>(r, n); if (t && t->Unknown70) return(t); return(NULL); } template<class C> inline C *Unknown_Scan_Find(char *const &root, const char *name) { return(Unknown_Scan_Find_Field<C>(root, name)); } template<class C> inline C *Unknown_Scan_Find_Field(DeltaContainer *const &root, const AuxDataName &n) { DeltaContainer *r = root; C *t = Unknown_Find_Field<C>(r, n); return(t); } template<class C> inline C *Unknown_Scan_Find(DeltaContainer *const &root, const AuxDataName &name) { C *t = Unknown_Scan_Find_Field<C>(root, name); if (!t || !t->Unknown70) return(NULL); return(t); } template<class C> inline C *Unknown_Scan_Changed_Field(DeltaContainer *const &root, const AuxDataName &n) { DeltaContainer *r = root; C *t = Unknown_Find_Field<C>(r, n); return(t); } template<class C> inline C *Unknown_Scan_Changed(DeltaContainer *const &root, const AuxDataName &name) { C *t = Unknown_Scan_Changed_Field<C>(root, name); if (!t || t->Unknown70 <= 1) return(NULL); return(t); }	// NAME 1: neutral (D10): two inline layers (ui_analyze.cpp's form) send the finds out of line as the client (0x60E6A0, the char * root: 0x610290 / 0x514BD0; 0x60F1A0: 0x610370); auxdata.h's Unknown_Find_Set_Field, and one changed since (+0x70 above 1): ui_faction.cpp's
 
-static inline DurationClass Scan_Clock(ClientClass *client) { return(DurationClass((unsigned int)client->CurrentTime)); }	// not the client's name: the client clock as a value-returning one-line layer (0x60E6A0 takes the argument slot's address, its return slot, before the +0x10BC load)  // NAME 1: neutral (D10)
+static inline DurationClass Scan_Clock(ClientClass *client) { return(DurationClass(client->CurrentTime)); }	// not the client's name: the client clock as a value-returning one-line layer (0x60E6A0 takes the argument slot's address, its return slot, before the +0x10BC load)  // NAME 1 neutral [client 2 builder]: a filler layer name (D10)
 template<class C> inline C *Unknown_Find_Changed_Field(DeltaContainer *root, const AuxDataName &name)	// NAME 1: neutral (D10)
 { C *t = Unknown_Find_Field<C>(root, name); return((t && t->Unknown70 > 1) ? t : NULL); }
 #include "..\..\ww3d2\assetmgr.h"
@@ -585,7 +585,7 @@ void ScannerInterface::Unknown_60E6A0(ClientObjectClass *object)
 		ClientObjectClass *target = Object;
 		if (!target || !target->AuxData) return;
 		InterruptInfo->ProgressDisplay->Unknown_59E600();
-		{ ClientClass *client = (ClientClass *)Client; InterruptInfo->ProgressDisplay->Set_Start_Time(Scan_Clock(client)); }
+		{ ClientClass *client = Client; InterruptInfo->ProgressDisplay->Set_Start_Time(Scan_Clock(client)); }	// NAME 2 builder: the client
 		DeltaTemplateClass<DurationClass> *time = Unknown_Scan_Find<DeltaTemplateClass<DurationClass> >(target->AuxData, "InterruptibleActivationTime");
 		if (time) {
 			InterruptInfo->ProgressDisplay->Set_Activation_Time(time->Get_Value());
@@ -769,7 +769,7 @@ void ScannerInterface::Unknown_60F1A0(bool arg)
 					InterruptInfo->InterruptState = 2;
 					InterruptInfo->InterruptFont->Change_Text("Interrupted!", 0);
 					InterruptInfo->Unknown18 = true;
-					InterruptInfo->Unknown20 = DurationClass((unsigned int)((ClientClass *)Get_Client())->CurrentTime);
+					InterruptInfo->Unknown20 = DurationClass((unsigned int)(Get_Client())->CurrentTime);
 				}
 				break;
 			case 3:
@@ -777,7 +777,7 @@ void ScannerInterface::Unknown_60F1A0(bool arg)
 					InterruptInfo->InterruptState = 3;
 					InterruptInfo->InterruptFont->Change_Text("Interruption Failed!", 0);
 					InterruptInfo->Unknown18 = true;
-					InterruptInfo->Unknown20 = DurationClass((unsigned int)((ClientClass *)Get_Client())->CurrentTime);
+					InterruptInfo->Unknown20 = DurationClass((unsigned int)(Get_Client())->CurrentTime);
 				}
 				break;
 			case 4:
@@ -785,7 +785,7 @@ void ScannerInterface::Unknown_60F1A0(bool arg)
 					InterruptInfo->InterruptState = 4;
 					InterruptInfo->InterruptFont->Change_Text("Skill Activated!", 0);
 					InterruptInfo->Unknown18 = true;
-					InterruptInfo->Unknown20 = DurationClass((unsigned int)((ClientClass *)Get_Client())->CurrentTime);
+					InterruptInfo->Unknown20 = DurationClass((unsigned int)(Get_Client())->CurrentTime);
 				}
 				break;
 			case 5:
@@ -793,7 +793,7 @@ void ScannerInterface::Unknown_60F1A0(bool arg)
 					InterruptInfo->InterruptState = 5;
 					InterruptInfo->InterruptFont->Change_Text("Skill Deactivated", 0);
 					InterruptInfo->Unknown18 = true;
-					InterruptInfo->Unknown20 = DurationClass((unsigned int)((ClientClass *)Get_Client())->CurrentTime);
+					InterruptInfo->Unknown20 = DurationClass((unsigned int)(Get_Client())->CurrentTime);
 				}
 				break;
 			default:
@@ -809,7 +809,7 @@ void ScannerInterface::Unknown_60F1A0(bool arg)
 	}
 
 	if (InterruptInfo->ProgressDisplay) {
-		if (InterruptInfo->Unknown18 && DurationClass((unsigned int)((ClientClass *)Get_Client())->CurrentTime) - InterruptInfo->Unknown20 >= UIScanInterruptDelay) {
+		if (InterruptInfo->Unknown18 && DurationClass((unsigned int)(Get_Client())->CurrentTime) - InterruptInfo->Unknown20 >= UIScanInterruptDelay) {
 			InterruptInfo->Unknown18 = false;
 			InterruptInfo->Unknown_Refresh();
 			expired = true;

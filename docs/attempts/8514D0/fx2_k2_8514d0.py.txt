@@ -1,0 +1,21 @@
+HYPOTHESIS = ('FX2 k2 (0x8514D0): k1\'s counter forms again with unique anchors: the client reads the counter and the '
+              'CRC through eax (0x851588), ours ecx / edx; the counter\'s type, no counter local, crc declared first, '
+              'one local for the session and the counter, the counter read after the CRC.')
+FILE = 'app/wwudp/cordcon.cpp'
+SYMBOL = ''
+ADDRESS = 0x8514D0
+SES = '\tif (ntohs(*(unsigned short *)(data + 1)) != (unsigned int)Session_) {\n\t\treturn false;\n\t}\n'
+CNT = '\tunsigned short counter = ntohs(*(unsigned short *)(data + 3));\n'
+CRC = '\tunsigned long crc = ntohl(*(unsigned long *)(data + 5));\n'
+TOP = SES + CNT + CRC
+SES2 = '\tunsigned short counter = ntohs(*(unsigned short *)(data + 1)); if (counter != (unsigned int)Session_) {\n\t\treturn false;\n\t}\n'
+FORMS = {
+    'cnt_uint': [(TOP, SES + CNT.replace('unsigned short counter', 'unsigned int counter') + CRC)],
+    'cnt_none': [(TOP, SES + CNT.replace('unsigned short counter = ', '') + CRC)],
+    'crc_first': [(TOP, SES + '\tunsigned long crc; unsigned short counter = ntohs(*(unsigned short *)(data + 3));\n' + '\tcrc = ntohl(*(unsigned long *)(data + 5));\n')],
+    'cnt_ses': [(TOP, SES2 + '\tcounter = ntohs(*(unsigned short *)(data + 3));\n' + CRC)],
+    'cnt_int': [(TOP, SES + CNT.replace('unsigned short counter', 'int counter') + CRC)],
+    'crc_int': [(TOP, SES + CNT + CRC.replace('unsigned long crc', 'unsigned int crc'))],
+    'cnt_after': [(TOP, SES + '\tunsigned long crc = ntohl(*(unsigned long *)(data + 5)); unsigned short counter = ntohs(*(unsigned short *)(data + 3));\n\n')],
+    'cnt_short': [(TOP, SES + CNT.replace('unsigned short counter', 'short counter') + CRC)],
+}

@@ -1,0 +1,32 @@
+import sys; sys.path.insert(0, r'C:\EnBDevelopment\EnB\.work\run-2026-11-30\nx6')
+from nxgen import form, read, lines_with
+HYPOTHESIS = ('NX6 batch 13 on 0x5FBD30 (masked 72: five map::insert the client calls and ours inlines: case 4\'s 2nd text, case '
+              '10\'s country, case 0xC\'s texts 5-7): NX2B\'s companion lever, a one-line inline layer over operator[] at those '
+              'sites only (FB10 put one at every site: 0xD\'s lookups went out of line), so their insert sits one depth deeper')
+FILE = 'app/client/ui_registration.cpp'
+SYMBOL = 'RegistrationInterface::Unknown_5FBD30'
+ADDRESS = 0x5FBD30
+SIG = 'void RegistrationInterface::Unknown_5FBD30('
+HELP_T = 'static inline RegistrationTextStruct &Reg_Text_Layer(std::map<int, RegistrationTextStruct> &m, int id) { return(m[id]); }'
+HELP_C = 'static inline RegistrationComboStruct &Reg_Combo_Layer(std::map<int, RegistrationComboStruct> &m, int id) { return(m[id]); }'
+MARK = '// @0x5FBD30\nvoid RegistrationInterface::Unknown_5FBD30()'
+def T(line, id_): return (line, 'UnknownF8[%s].Gadget' % id_, 'Reg_Text_Layer(UnknownF8, %s).Gadget' % id_)
+C4 = [T(3192, '0xB')]
+C10 = [(lines_with(FILE, SIG, 'Unknown108[0x19].Combo->Get_Selected_Text()')[0], 'Unknown108[0x19].Combo', 'Reg_Combo_Layer(Unknown108, 0x19).Combo')]
+CC = [T(3396, '0x1E'), T(3397, '0x1F'), T(3398, '0x20')]
+def mk(eds, helpers=(HELP_T, HELP_C)):
+    body = form(FILE, SIG, eds)
+    # helpers on the marker's line: no line shift
+    return [(MARK, ' '.join(helpers) + '\t' + MARK)]  , body
+FORMS = {}
+for nm, eds in (('c4', C4), ('c10', C10), ('c0c', CC), ('all5', C4 + C10 + CC), ('c4c0c', C4 + CC)):
+    hunk, body = mk(eds)
+    FORMS[nm] = [hunk[0]]  # placeholder replaced below
+    FORMS[nm] = (hunk, body)
+# trybatch: a form is a list of hunks or one whole definition; build hunk lists: helper hunk + definition hunk (old def -> new def)
+from nxgen import definition
+old_def, _ = definition(FILE, SIG)
+F2 = {}
+for nm, (hunk, body) in FORMS.items():
+    F2[nm] = hunk + [(old_def.split('\n', 1)[1], body.split('\n', 1)[1])]
+FORMS = F2

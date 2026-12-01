@@ -1,0 +1,188 @@
+HYPOTHESIS = ("FX5 b1 (0x850C70 CordCon::write): the client ranks i > n > len for the registers, ours n > len > i: the "
+              "client's order with i moved last, as a tie broken by the symbol key (key % 64) would give when the wrap "
+              "falls between n and i: 1..63 extra keys (extern int declarations) before the function.")
+FILE = 'app/wwudp/cordcon.cpp'
+SYMBOL = 'CordCon::write'
+ADDRESS = 0x850C70
+ANCH = '// 0x850C70: the message in 200-byte records, one sequence number each.'
+def keys(n):
+    return (ANCH, ' '.join('extern int Unknown_Key_%02d;' % i for i in range(n)) + ' ' + ANCH)
+FORMS = {}
+for n in range(1, 64):
+    FORMS['k%02d' % n] = [keys(n)]
+HYPOTHESIS = ("FX5 b2 (0x850C70 CordCon::write): the client sets its source cursor in the loop's preheader (after the "
+              "zero-trip jle, 0x850DC7) and keeps it in the dead channel slot while data's slot stays untouched: a "
+              "strength-reduced data + i * 200, not a named p (ours copies p onto data's slot before the jle); the extra "
+              "use of i is what ranks i over n and len for ebx.")
+FILE = 'app/wwudp/cordcon.cpp'
+SYMBOL = 'CordCon::write'
+ADDRESS = 0x850C70
+PDECL = '\tconst char *p = (const char *)data;\n'
+PINC = '\t\tp += CORD_FRAGMENT_SIZE;\n'
+CPY = '\t\tmemcpy(m.Data, p, part);\n'
+SEQ = '\t\tm.Seq = c->NextSeq++;\n'
+FL = '\t\tm.Flags = 0;\n\t\tif (n != 1) {\n\t\t\tm.Flags = 1;\n\t\t}\n'
+NOP = [(PDECL, '\n'), (PINC, '\n')]
+FORMS = {
+    'arg': NOP + [(CPY, '\t\tmemcpy(m.Data, (const char *)data + i * CORD_FRAGMENT_SIZE, part);\n')],
+    'argu': NOP + [(CPY, '\t\tmemcpy(m.Data, (const unsigned char *)data + i * CORD_FRAGMENT_SIZE, part);\n')],
+    'argidx': NOP + [(CPY, '\t\tmemcpy(m.Data, &((const char *)data)[i * CORD_FRAGMENT_SIZE], part);\n')],
+    'arg200i': NOP + [(CPY, '\t\tmemcpy(m.Data, (const char *)data + CORD_FRAGMENT_SIZE * i, part);\n')],
+    'ptop': NOP + [(SEQ, '\t\tconst char *p = (const char *)data + i * CORD_FRAGMENT_SIZE; m.Seq = c->NextSeq++;\n')],
+    'pmid': NOP + [(CPY, '\t\tconst char *p = (const char *)data + i * CORD_FRAGMENT_SIZE; memcpy(m.Data, p, part);\n')],
+    'pchar': [(PDECL, '\tconst char *bytes = (const char *)data;\n'), (PINC, '\n'), (CPY, '\t\tmemcpy(m.Data, bytes + i * CORD_FRAGMENT_SIZE, part);\n')],
+    'pchar_idx': [(PDECL, '\tconst char *bytes = (const char *)data;\n'), (PINC, '\n'), (CPY, '\t\tmemcpy(m.Data, &bytes[i * CORD_FRAGMENT_SIZE], part);\n')],
+    'arg_flq': NOP + [(CPY, '\t\tmemcpy(m.Data, (const char *)data + i * CORD_FRAGMENT_SIZE, part);\n'),
+                      (FL, '\t\tm.Flags = n != 1;\n\n\n\n')],
+    'arg_flor': NOP + [(CPY, '\t\tmemcpy(m.Data, (const char *)data + i * CORD_FRAGMENT_SIZE, part);\n'),
+                       (FL, '\t\tm.Flags = 0;\n\t\tif (n != 1) {\n\t\t\tm.Flags |= 1;\n\t\t}\n')],
+    'arg_void': NOP + [(CPY, '\t\tmemcpy(m.Data, (const void *)((const char *)data + i * CORD_FRAGMENT_SIZE), part);\n')],
+    'arg_int': NOP + [(CPY, '\t\tmemcpy(m.Data, (const void *)((int)data + i * CORD_FRAGMENT_SIZE), part);\n')],
+}
+HYPOTHESIS = ("FX5 b3 (0x850C70 CordCon::write), on b2's strength-reduced cursor: the client holds one length variable "
+              "in esi from the size test at the top through the loop and reads len only from its argument slot (the loop "
+              "top 0x850DD5, TotalLength 0x850E0F): the fragment length is a function-scope variable set from len at the "
+              "top, and len is no register candidate. A volatile len as the diagnostic.")
+FILE = 'app/wwudp/cordcon.cpp'
+SYMBOL = 'CordCon::write'
+ADDRESS = 0x850C70
+SIG = 'bool CordCon::write(int channel, unsigned int len, const void *data, int priority)\n{\n\tWWPROFILE'
+PDECL = '\tconst char *p = (const char *)data;\n'
+PINC = '\t\tp += CORD_FRAGMENT_SIZE;\n'
+CPY = '\t\tmemcpy(m.Data, p, part);\n'
+ARG = [(PDECL, '\n'), (PINC, '\n'), (CPY, '\t\tmemcpy(m.Data, (const char *)data + i * CORD_FRAGMENT_SIZE, part);\n')]
+CHK = '\tif (len > 0xC800) {\n'
+NDEF = '\tint n = (len + CORD_FRAGMENT_SIZE - 1) / CORD_FRAGMENT_SIZE;\n'
+PART = '\t\tunsigned int part = len;\n'
+COND = '\t\tif (n != 1 && (i != n - 1 || (part = len % CORD_FRAGMENT_SIZE) == 0)) {\n'
+TOP = (CHK, '\tunsigned int part = len; if (part > 0xC800) {\n')
+NP = (NDEF, '\tint n = (part + CORD_FRAGMENT_SIZE - 1) / CORD_FRAGMENT_SIZE;\n')
+LP = (PART, '\t\tpart = len;\n')
+CP = (COND, '\t\tif (n != 1 && (i != n - 1 || (part %= CORD_FRAGMENT_SIZE) == 0)) {\n')
+FORMS = {
+    's1': ARG + [TOP, NP, LP, CP],
+    's2': ARG + [TOP, NP, LP],
+    's3': ARG + [TOP, LP, CP],
+    's4': ARG + [(NDEF, '\tunsigned int part = len; int n = (part + CORD_FRAGMENT_SIZE - 1) / CORD_FRAGMENT_SIZE;\n'), LP, CP],
+    's5': ARG + [(NDEF, '\tunsigned int part; int n = (len + CORD_FRAGMENT_SIZE - 1) / CORD_FRAGMENT_SIZE;\n'), LP, CP],
+    's6': ARG + [CP],
+    'vol': ARG + [(SIG, SIG.replace('unsigned int len', 'volatile unsigned int len'))],
+    'vol_cp': ARG + [(SIG, SIG.replace('unsigned int len', 'volatile unsigned int len')), CP],
+    's1_noarg': [TOP, NP, LP, CP],
+    's7': ARG + [(CHK, '\tunsigned int size = len; if (size > 0xC800) {\n'), (NDEF, '\tint n = (size + CORD_FRAGMENT_SIZE - 1) / CORD_FRAGMENT_SIZE;\n')],
+    's8': ARG + [(CHK, '\tunsigned int size = len; if (size > 0xC800) {\n'), (NDEF, '\tint n = (size + CORD_FRAGMENT_SIZE - 1) / CORD_FRAGMENT_SIZE;\n'),
+                 (PART, '\t\tunsigned int part = size;\n'), (COND, '\t\tif (n != 1 && (i != n - 1 || (part = size % CORD_FRAGMENT_SIZE) == 0)) {\n')],
+}
+HYPOTHESIS = ("FX5 b4 (0x850C70 CordCon::write), on b2's strength-reduced cursor: a volatile len gives the client's "
+              "registers (i ebx, n edi), so len is the candidate to lower: const parameters (a const's home never changes), "
+              "and diagnostics on the use counts of this and len (one use of this dropped, one of len added).")
+FILE = 'app/wwudp/cordcon.cpp'
+SYMBOL = 'CordCon::write'
+ADDRESS = 0x850C70
+SIG = 'bool CordCon::write(int channel, unsigned int len, const void *data, int priority)\n{\n\tWWPROFILE'
+PDECL = '\tconst char *p = (const char *)data;\n'
+PINC = '\t\tp += CORD_FRAGMENT_SIZE;\n'
+CPY = '\t\tmemcpy(m.Data, p, part);\n'
+ARG = [(PDECL, '\n'), (PINC, '\n'), (CPY, '\t\tmemcpy(m.Data, (const char *)data + i * CORD_FRAGMENT_SIZE, part);\n')]
+def sig(new):
+    return (SIG, SIG.replace('int channel, unsigned int len, const void *data, int priority', new))
+FORMS = {
+    'clen': ARG + [sig('int channel, const unsigned int len, const void *data, int priority')],
+    'call': ARG + [sig('const int channel, const unsigned int len, const void *const data, const int priority')],
+    'cdata': ARG + [sig('int channel, unsigned int len, const void *const data, int priority')],
+    'clen_p': [sig('int channel, const unsigned int len, const void *data, int priority')],
+    't_state': ARG + [('\tif (State != 0) {\n', '\tif (0) {\n')],
+    't_qinc': ARG + [('\t\tp += CORD_FRAGMENT_SIZE;\n\t\tQueuedMessageCount++;\n', '\n\n')],
+    't_len_loop': ARG + [('\t\tm.TotalLength = len;\n', '\t\tm.TotalLength = len; m.Time = len;\n')],
+    't_len_top': ARG + [('\tif (len > 0xC800) {\n', '\tif (len > 0xC800 || len == 0x7FFF) {\n')],
+    'intlen': ARG + [sig('int channel, int len, const void *data, int priority')],
+}
+FORMS['t_qinc'] = [(PDECL, '\n'), (CPY, '\t\tmemcpy(m.Data, (const char *)data + i * CORD_FRAGMENT_SIZE, part);\n'), ('\t\tp += CORD_FRAGMENT_SIZE;\n\t\tQueuedMessageCount++;\n', '\n\n')]
+HYPOTHESIS = ("FX5 b5 (0x850C70 CordCon::write), on b2's strength-reduced cursor: the client's esi is one variable from "
+              "the size test to the fragment length, and the argument slot is read for the total: the parameter itself is "
+              "the fragment length (set back from a total copy at the loop top), the copy packed onto the argument slot.")
+FILE = 'app/wwudp/cordcon.cpp'
+SYMBOL = 'CordCon::write'
+ADDRESS = 0x850C70
+PDECL = '\tconst char *p = (const char *)data;\n'
+PINC = '\t\tp += CORD_FRAGMENT_SIZE;\n'
+CPY = '\t\tmemcpy(m.Data, p, part);\n'
+CHK = '\tif (len > 0xC800) {\n'
+NDEF = '\tint n = (len + CORD_FRAGMENT_SIZE - 1) / CORD_FRAGMENT_SIZE;\n'
+PART = '\t\tunsigned int part = len;\n'
+COND = '\t\tif (n != 1 && (i != n - 1 || (part = len % CORD_FRAGMENT_SIZE) == 0)) {\n'
+NEW = '\t\tm.Data = new unsigned char[part];\n\t\tm.Length = part;\n\t\tm.TotalLength = len;\n'
+BODY = [(PINC, '\n'), (CPY, '\t\tmemcpy(m.Data, (const char *)data + i * CORD_FRAGMENT_SIZE, len);\n'),
+        (PART, '\t\tlen = total;\n'), (COND, '\t\tif (n != 1 && (i != n - 1 || (len %= CORD_FRAGMENT_SIZE) == 0)) {\n'),
+        ('\t\t\tpart = CORD_FRAGMENT_SIZE;\n', '\t\t\tlen = CORD_FRAGMENT_SIZE;\n'),
+        (NEW, '\t\tm.Data = new unsigned char[len];\n\t\tm.Length = len;\n\t\tm.TotalLength = total;\n')]
+FORMS = {
+    'm1': BODY + [(PDECL, '\tunsigned int total = len;\n')],
+    'm2': BODY + [(PDECL, '\n'), (CHK, '\tunsigned int total = len; if (len > 0xC800) {\n')],
+    'm3': BODY + [(PDECL, '\n'), (NDEF, '\tunsigned int total = len; int n = (len + CORD_FRAGMENT_SIZE - 1) / CORD_FRAGMENT_SIZE;\n')],
+    'm4': BODY + [(PDECL, '\n'), (CHK, '\tunsigned int total = len; if (total > 0xC800) {\n'), (NDEF, '\tint n = (total + CORD_FRAGMENT_SIZE - 1) / CORD_FRAGMENT_SIZE;\n')],
+    'm5': BODY + [(PDECL, '\tconst unsigned int total = len;\n')],
+}
+HYPOTHESIS = ("FX5 b6 (0x850C70 CordCon::write), on b2's strength-reduced cursor (i gains a use): the forms E2 / FX2 found "
+              "inert on the old base, tried again: the flag store's forms, the record's assignment order, the loop's "
+              "counter and bound forms, the length test's place.")
+FILE = 'app/wwudp/cordcon.cpp'
+SYMBOL = 'CordCon::write'
+ADDRESS = 0x850C70
+PDECL = '\tconst char *p = (const char *)data;\n'
+PINC = '\t\tp += CORD_FRAGMENT_SIZE;\n'
+CPY = '\t\tmemcpy(m.Data, p, part);\n'
+ARG = [(PDECL, '\n'), (PINC, '\n'), (CPY, '\t\tmemcpy(m.Data, (const char *)data + i * CORD_FRAGMENT_SIZE, part);\n')]
+FL = '\t\tm.Flags = 0;\n\t\tif (n != 1) {\n\t\t\tm.Flags = 1;\n\t\t}\n'
+FOR = '\tfor (int i = 0; i < n; i++) {\n'
+NDEF = '\tint n = (len + CORD_FRAGMENT_SIZE - 1) / CORD_FRAGMENT_SIZE;\n'
+COND = '\t\tif (n != 1 && (i != n - 1 || (part = len % CORD_FRAGMENT_SIZE) == 0)) {\n'
+FORMS = {
+    'ifelse': ARG + [(FL, '\t\tif (n != 1) {\n\t\t\tm.Flags = 1;\n\t\t} else {\n\t\t\tm.Flags = 0; }\n')],
+    'ifelse2': ARG + [(FL, '\t\tif (n == 1) {\n\t\t\tm.Flags = 0;\n\t\t} else {\n\t\t\tm.Flags = 1; }\n')],
+    'gt1': ARG + [(FL, '\t\tm.Flags = 0;\n\t\tif (n > 1) {\n\t\t\tm.Flags = 1;\n\t\t}\n')],
+    'tern': ARG + [(FL, '\t\tm.Flags = (n != 1) ? 1 : 0;\n\n\n\n')],
+    'un': ARG + [(NDEF, '\tunsigned int n = (len + CORD_FRAGMENT_SIZE - 1) / CORD_FRAGMENT_SIZE;\n'), (FOR, '\tfor (int i = 0; i < (int)n; i++) {\n')],
+    'ncast': ARG + [(NDEF, '\tint n = (int)(len + CORD_FRAGMENT_SIZE - 1) / CORD_FRAGMENT_SIZE;\n')],
+    'ifirst': ARG + [(NDEF, '\tint i; int n = (len + CORD_FRAGMENT_SIZE - 1) / CORD_FRAGMENT_SIZE;\n'), (FOR, '\tfor (i = 0; i < n; i++) {\n')],
+    'preinc': ARG + [(FOR, '\tfor (int i = 0; i < n; ++i) {\n')],
+    'last': ARG + [(COND, '\t\tif (n != 1 && (i + 1 != n || (part = len % CORD_FRAGMENT_SIZE) == 0)) {\n')],
+    'lt': ARG + [(COND, '\t\tif (n != 1 && (i < n - 1 || (part = len % CORD_FRAGMENT_SIZE) == 0)) {\n')],
+    'mdecl': ARG + [('\tCordMessage m;\n\tint n = (len + CORD_FRAGMENT_SIZE - 1) / CORD_FRAGMENT_SIZE;\n', '\tint n = (len + CORD_FRAGMENT_SIZE - 1) / CORD_FRAGMENT_SIZE;\n\tCordMessage m;\n')],
+    'seq2': ARG + [('\t\tm.Seq = c->NextSeq++;\n', '\t\tm.Seq = c->NextSeq; c->NextSeq++;\n')],
+    'flags_last': ARG + [(FL, '\n\n\n\n'), ('\t\tm.SendCount = 0;\n', '\t\tm.SendCount = 0; m.Flags = 0; if (n != 1) { m.Flags = 1; }\n')],
+    'idx_local': ARG + [('\t\tm.FragmentIndex = i;\n', '\t\tint index = i; m.FragmentIndex = index;\n')],
+}
+HYPOTHESIS = ("FX5 b7 (0x850C70 CordCon::write), on the kept strength-reduced cursor: the client reads len from its "
+              "argument slot in the loop (0x850DD5, 0x850E0F) though it holds it in esi at the top, as a field of an "
+              "aggregate passed by value would be (len and data as one two-field struct): a struct view over the two "
+              "argument slots as the probe (no signature change), with the cursor from the view's data or the parameter.")
+FILE = 'app/wwudp/cordcon.cpp'
+SYMBOL = 'CordCon::write'
+ADDRESS = 0x850C70
+ANCH = '// 0x850C70: the message in 200-byte records, one sequence number each.'
+ST = 'struct CordWriteArg { unsigned int Length; const void *Data; }; '
+PROF = '\tWWPROFILE("CordCon::write");\n'
+CHK = '\tif (len > 0xC800) {\n'
+NDEF = '\tint n = (len + CORD_FRAGMENT_SIZE - 1) / CORD_FRAGMENT_SIZE;\n'
+PART = '\t\tunsigned int part = len;\n'
+COND = '\t\tif (n != 1 && (i != n - 1 || (part = len % CORD_FRAGMENT_SIZE) == 0)) {\n'
+TOT = '\t\tm.TotalLength = len;\n\t\tm.Priority = priority;\n'
+CPY = '\t\tmemcpy(m.Data, (const char *)data + i * CORD_FRAGMENT_SIZE, part);\n'
+VIEW = (PROF, '\tWWPROFILE("CordCon::write"); CordWriteArg &arg = *(CordWriteArg *)&len;\n')
+LEN = [(CHK, '\tif (arg.Length > 0xC800) {\n'), (NDEF, '\tint n = (arg.Length + CORD_FRAGMENT_SIZE - 1) / CORD_FRAGMENT_SIZE;\n'),
+       (PART, '\t\tunsigned int part = arg.Length;\n'), (COND, '\t\tif (n != 1 && (i != n - 1 || (part = arg.Length % CORD_FRAGMENT_SIZE) == 0)) {\n'),
+       (TOT, '\t\tm.TotalLength = arg.Length;\n\t\tm.Priority = priority;\n')]
+LENP = [(CHK, '\tif (arg.Length > 0xC800) {\n'), (NDEF, '\tint n = (arg.Length + CORD_FRAGMENT_SIZE - 1) / CORD_FRAGMENT_SIZE;\n'),
+        (PART, '\t\tunsigned int part = arg.Length;\n'), (COND, '\t\tif (n != 1 && (i != n - 1 || (part %= CORD_FRAGMENT_SIZE) == 0)) {\n'),
+        (TOT, '\t\tm.TotalLength = arg.Length;\n\t\tm.Priority = priority;\n')]
+DAT = (CPY, '\t\tmemcpy(m.Data, (const char *)arg.Data + i * CORD_FRAGMENT_SIZE, part);\n')
+FORMS = {
+    'v1': [(ANCH, ST + ANCH), VIEW, DAT] + LEN,
+    'v2': [(ANCH, ST + ANCH), VIEW] + LEN,
+    'v3': [(ANCH, ST + ANCH), VIEW, DAT] + LENP,
+    'v4': [(ANCH, ST + ANCH), VIEW] + LENP,
+    'v5': [(ANCH, ST + ANCH), VIEW, DAT],
+    'v6': [(ANCH, ST + ANCH), VIEW, DAT, (TOT, '\t\tm.TotalLength = arg.Length;\n\t\tm.Priority = priority;\n')],
+    'v7': [(ANCH, ST + ANCH), VIEW, DAT, (TOT, '\t\tm.TotalLength = arg.Length;\n\t\tm.Priority = priority;\n'), (PART, '\t\tunsigned int part = arg.Length;\n')],
+}

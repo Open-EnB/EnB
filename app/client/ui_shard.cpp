@@ -59,7 +59,7 @@ static inline CameraClass *Camera_Of(CharacterViewClass *view) { return(view->Un
 
 // @0x615A50
 ShardInterface::ShardInterface(UIViewClass *view, LayerClass *layer) :
-	InterfaceClass(view, (int)layer->Peek_Scene()),
+	InterfaceClass(view, layer->Peek_Scene()),
 	CharacterView(NULL),
 	LoginTask(NULL),
 	FirstRow(0),
@@ -83,8 +83,8 @@ ShardInterface::ShardInterface(UIViewClass *view, LayerClass *layer) :
 	}
 	Arrows[0] = NULL;
 	Arrows[1] = NULL;
-	CharacterView = (CharacterViewClass *)View->Unknown_28();
-	LoginTask = (LoginTaskClass *)CharacterView->Unknown14->Unknown_08();
+	CharacterView = View->Unknown_28();
+	LoginTask = CharacterView->Unknown14->Unknown_08();
 	InterfaceSortScopeClass sort(this);
 	CharacterView->Unknown_67A250();
 	CharacterView->Unknown_67AB20(0, "FE02A");
@@ -121,8 +121,8 @@ ShardInterface::ShardInterface(UIViewClass *view, LayerClass *layer) :
 	NameGadget->Set_Text(Default_Name_Text, 0);
 	NameGadget->Unknown_28(layer);
 	Unknown64.Unknown_6870E0(NameGadget, 15, View, 1, 1);
-	((ControlKeyListClass *)&Unknown4C)->Add(KernelEventClass(0x1B), (void *)12);
-	((ControlKeyListClass *)&Unknown4C)->Add(KernelEventClass(0x0D), (void *)9);
+	KeyList.Add(KernelEventClass(0x1B), (void *)12);
+	KeyList.Add(KernelEventClass(0x0D), (void *)9);
 	Unknown_6176F0();
 	if (CharacterView->Unknown_67AD30(0, "FE02A.FE02A-1")) {
 		CharacterView->Unknown_67AE20(0);

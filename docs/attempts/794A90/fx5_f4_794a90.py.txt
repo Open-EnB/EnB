@@ -1,0 +1,23 @@
+HYPOTHESIS = ("FX5 f4 (0x794A90): the X move has no FP rows to sink into in the client because integer moves followed it "
+              "before a later pass removed them: a dead copy after tangent1's (tangent0 set from the rotated vector and "
+              "overwritten below, an unused copy, the copy written twice).")
+FILE = 'app/client/camctrl_pland.cpp'
+SYMBOL = ''
+ADDRESS = 0x794A90
+A = '\tVector3 rotated = Unknown_Rotate(ship_tm, tangent1); tangent1 = rotated; //'
+B = '\tVector3 normalized = rotated; normalized.Normalize(); //'
+R = '\tVector3 rotated = Unknown_Rotate(ship_tm, tangent1); tangent1 = rotated; '
+FORMS = {
+    'z1': [(A, R + 'tangent0 = rotated; //')],
+    'z2': [(A, R + 'tangent0 = tangent1; //')],
+    'z3': [(A, R + 'Vector3 unused = rotated; //')],
+    'z4': [(B, '\tVector3 normalized = rotated; normalized = rotated; normalized.Normalize(); //')],
+    'z5': [(A, R + 'tangent1 = rotated; //')],
+    'z6': [(A, '\ttangent1 = Unknown_Rotate(ship_tm, tangent1); tangent0 = tangent1; //'), (B, '\tVector3 normalized = tangent0; normalized.Normalize(); //')],
+    'z7': [(A, '\ttangent1 = Unknown_Rotate(ship_tm, tangent1); tangent0 = tangent1; //'), (B, '\tVector3 normalized = tangent1; normalized.Normalize(); //')],
+    'z8': [(A, R + 'tangent0.X = rotated.X; //')],
+    'z9': [(A, R + 'tangent0.Set(rotated.X, rotated.Y, rotated.Z); //')],
+    'z10': [(A, R + 'tangent0 = tangent1; //'), (B, '\tVector3 normalized = tangent0; normalized.Normalize(); //')],
+    'z11': [(A, R + 'Vector3 unused(rotated.X, rotated.Y, rotated.Z); //')],
+    'z12': [(A, R + 'int unused = *(int *)&rotated.X; //')],
+}

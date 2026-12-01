@@ -1577,12 +1577,12 @@ const RefCountPtr<GalaxyMapRenderGateClass> &GalaxyMapRenderSectorClass::Find_Ga
 	static RefCountPtr<GalaxyMapRenderGateClass> none;
 	return(none);
 }
-#pragma auto_inline(off)
+
 GalaxyMapRenderGateClass::GalaxyMapRenderGateClass(const RefCountPtr<GalaxyMapGateClass> &data) :
 	Data(data), Intra(false), Flipped(false)
 {
 }
-#pragma auto_inline(on)
+
 void GalaxyMapRenderGateClass::Release_Item()
 {
 	Remove_From_Scene();
@@ -2018,9 +2018,9 @@ const RefCountPtr<GalaxyMapRenderSectorClass> &GalaxyMapRenderGateClass::Get_Nea
 **	0x7ABA70, 0x7A83D0 and 0x7A89A0 write their results through references (ret without eax).
 **	What stays NOT EXACT is listed in docs/data/attempts.csv (inline budgets in the long members,
 **	0x7A8B70 above all, and three order-only residues).
-**	GalaxyMapRenderGateClass's constructor 0x7AC870 sits under auto_inline(off): its one caller,
-**	Create_Item<GalaxyMapRenderGateClass> 0x7B0E10, calls it (`new T(data)`, non-null branch), where
-**	/Ob2 would inline it; Create_Item returns false after the creating branch (the client's epilogue
+**	GalaxyMapRenderGateClass's constructor 0x7AC870 stays out of line in its one caller,
+**	Create_Item<GalaxyMapRenderGateClass> 0x7B0E10 (`new T(data)`, non-null branch), without a pragma
+**	(BD5: identical object without it); Create_Item returns false after the creating branch (the client's epilogue
 **	for the found case comes last).
 **	0x7A8B70's loops: Create_Item for systems and sectors as for gates (inlined there, so Find_Item
 **	0x7B14A0 / 0x7B0D70, New_Item and operator[] stay calls, one level deeper), the found branch through

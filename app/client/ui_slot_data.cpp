@@ -2,7 +2,7 @@
 // asserts, 'e:\build\beta\G\app\Client\ui_slot_data.cpp' at 0xB8A4F4). Notes at the end of the file.
 #include "..\shared\auxdata\permstr.h"	// PermStringInit: the client's CRT stretch opens with it
 #include <stdio.h>
-#define __INTRFACE_MEMBERS
+
 #include "ui_slot_data.h"
 #include "sclient.h"
 #include "rendobj.h"
@@ -81,8 +81,8 @@ struct SlotDataRenderUnknown18Struct	// NAME 1: neutral (D10)
 };
 
 // 0x62DD20
-SlotDataInterface::SlotDataInterface(UIViewClass *view, int unknown) :
-	InterfaceClass(view, unknown),
+SlotDataInterface::SlotDataInterface(UIViewClass *view, SceneClass *scene) :	// NAME 1 neutral [view 1, scene 2]: the header's
+	InterfaceClass(view, scene),
 	ShortcutUI(NULL),
 	Buttons(0),
 	SlotData(NULL),
@@ -109,7 +109,7 @@ bool SlotDataInterface::Unknown_9C(int slot, bool arg)
 // 0x62DE80
 
 SlotDataInterface::SlotDataInterface(SpaceClientClass *client) :
-	InterfaceClass((ClientClass *)client),
+	InterfaceClass(client),
 	ShortcutUI(NULL),
 	Buttons(0),
 	SlotData(NULL),
@@ -792,7 +792,7 @@ void SlotDataInterface::Unknown_C8()
 		if (index >= 0 && index < VisibleButtons) {
 			InterfaceSortScopeClass sort(this);
 			Matrix3D tm = Buttons[index]->Get_Transform();
-			SelectedHilight->Add((SceneClass *)Unknown44);
+			SelectedHilight->Add(Scene);
 			SelectedHilight->Set_Sort_Level(Buttons[index]->RObj->Get_Sort_Level() - 3);
 			tm[2][3] = -1.0f;
 			SelectedHilight->Set_Transform(tm);

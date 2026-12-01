@@ -118,8 +118,8 @@ void DockCameraControllerClass::Stop()
 	Clear_Flag(1);
 }
 
+
 // @0x792750
-// NOT EXACT: registers only (566/566 rows, 4: the module +0x18 store's Client load in ecx where the client reuses eax; D5 2026-11-24: every call, member offset and constant audited against the client's bytes)
 void DockCameraControllerClass::Unknown_792750()
 {
 	int id = Client->DockTargetID;

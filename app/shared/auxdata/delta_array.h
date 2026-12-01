@@ -28,9 +28,9 @@ template<class T> class DeltaArrayClass : public DeltaContainer	// NAME 3 agree 
 public:
 	DeltaArrayClass(const char *name, int count, const T &value = T());
 	~DeltaArrayClass();
-#ifdef __DELTA_ARRAY_MEMBERS	// its users only: other files' declaration counts move aux_roots.cpp's and sclient.cpp's SYMBOL_PAD windows (workflow.md 3.3)
+
 	T &Get_Value(unsigned int index);	// (inline: inv_data_peek.cpp 0x68AB80)  // NAME 2: describes what it does
-#endif
+
 
 	static int UnknownGlobal;	// the per-class global at +0x04 (float: 0xC415DC)
 };
@@ -86,13 +86,13 @@ template<class T> DeltaArrayClass<T>::DeltaArrayClass(const char *name, int coun
 
 
 
-#ifdef __DELTA_ARRAY_MEMBERS
+
 template<class T> inline T &DeltaArrayClass<T>::Get_Value(unsigned int index)
 {
 	std::vector<DeltaClass *> &Items = Children;
 	G_ASSERT(index < Items.size());
 	return(((DeltaTemplateClass<T> *)Items[index])->Value);
 }
-#endif
+
 
 #endif //__DELTA_ARRAY_H

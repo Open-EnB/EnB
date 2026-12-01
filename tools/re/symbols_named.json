@@ -20695,5 +20695,323 @@
   "symbol": "??0PingInterface@@QAE@PAVClientClass@@@Z",
   "evidence": "InterfaceClass::Client is ClientClass (LineDisplayClientClass was ClientClass seen through its vtable: slot +0x18 As_Space_Client, +0x28 Get_Avatar, +0x112C AvatarID; I11 2026-11-30)",
   "replaces": "??0PingInterface@@QAE@PAVLineDisplayClientClass@@@Z"
+ },
+ {
+  "address": "0x44B640",
+  "symbol": "?Unknown_Dyn84@DynamicObjectClass@@UAEPAVMeshGeometryClass@@XZ",
+  "evidence": "--apply",
+  "replaces": "?Unknown_Dyn84@DynamicObjectClass@@UAEHXZ"
+ },
+ {
+  "address": "0x44B760",
+  "symbol": "??0PxEnd@@QAE@PAVPxBox@@W4EndType@0@@Z",
+  "evidence": "--apply",
+  "replaces": "??0PxEnd@@QAE@PAVPxBox@@H@Z"
+ },
+ {
+  "address": "0x458610",
+  "symbol": "?Unknown_28@RenderStateClass@@UAEXPAVRsTrackClass@@AAVRenderInfoClass@@@Z",
+  "evidence": "--apply",
+  "replaces": "?Unknown_28@RenderStateClass@@UAEXHH@Z"
+ },
+ {
+  "address": "0x458630",
+  "symbol": "?Unknown_2C@RenderStateClass@@UAEXPAVRsTrackClass@@AAVRenderInfoClass@@@Z",
+  "evidence": "--apply",
+  "replaces": "?Unknown_2C@RenderStateClass@@UAEXHH@Z"
+ },
+ {
+  "address": "0x459080",
+  "symbol": "?Unknown_28@RenderStateEffectPassClass@@UAEXPAVRsTrackClass@@AAVRenderInfoClass@@@Z",
+  "evidence": "--apply",
+  "replaces": "?Unknown_28@RenderStateEffectPassClass@@UAEXHH@Z"
+ },
+ {
+  "address": "0x4590F0",
+  "symbol": "?Unknown_2C@RenderStateEffectPassClass@@UAEXPAVRsTrackClass@@AAVRenderInfoClass@@@Z",
+  "evidence": "--apply",
+  "replaces": "?Unknown_2C@RenderStateEffectPassClass@@UAEXHH@Z"
+ },
+ {
+  "address": "0x4609C0",
+  "symbol": "?Unknown_1D0@RsTrackClass@@UAE_NPAVRenderStateClass@@PBDPAVRenderObjClass@@H@Z",
+  "evidence": "--apply",
+  "replaces": "?Unknown_1D0@RsTrackClass@@UAE_NHPBDPAVRenderObjClass@@H@Z"
+ },
+ {
+  "address": "0x460BA0",
+  "symbol": "?Unknown_1D8@RsTrackClass@@UAEXPAVRenderStateClass@@H@Z",
+  "evidence": "--apply",
+  "replaces": "?Unknown_1D8@RsTrackClass@@UAEXHH@Z"
+ },
+ {
+  "address": "0x462070",
+  "symbol": "?Unknown_1D4@RsTrackClass@@UAEXPAVRenderStateClass@@HPAVSound3DClass@@@Z",
+  "evidence": "--apply",
+  "replaces": "?Unknown_1D4@RsTrackClass@@UAEXHHH@Z"
+ },
+ {
+  "address": "0x515640",
+  "symbol": "??0HeightGaugeInterfaceClass@@QAE@PAVUIViewClass@@PAVSceneClass@@@Z",
+  "evidence": "--apply",
+  "replaces": "??0HeightGaugeInterfaceClass@@QAE@PAVUIViewClass@@H@Z"
+ },
+ {
+  "address": "0x5623B0",
+  "symbol": "?Unknown_90@ChatPanelUIBase@@UAEPAVUIGroupOptClass@@XZ",
+  "evidence": "--apply",
+  "replaces": "?Unknown_90@ChatPanelUIBase@@UAEHXZ"
+ },
+ {
+  "address": "0x5688E0",
+  "symbol": "?Unknown_5688E0@ChatPanelInterface@@QAEHPAPBD@Z",
+  "evidence": "--apply",
+  "replaces": "?Unknown_5688E0@ChatPanelInterface@@QAEHPAPAX@Z"
+ },
+ {
+  "address": "0x726900",
+  "symbol": "?Unknown_1C@ClientClass@@UAEPAVMovieClientClass@@XZ",
+  "evidence": "--apply",
+  "replaces": "?Unknown_1C@ClientClass@@UAEHXZ"
+ },
+ {
+  "address": "0x7E1290",
+  "symbol": "?Slot13@Sub14CImplClass@@UAE_NPAVSubsRequestClass@@PAVRegistrationCallbackClass@@@Z",
+  "evidence": "--apply",
+  "replaces": "?Slot13@Sub14CImplClass@@UAE_NPAVSubsRequestClass@@H@Z"
+ },
+ {
+  "address": "0x540A90",
+  "symbol": "??0InterfaceClass@@QAE@PAVUIViewClass@@PAVSceneClass@@@Z",
+  "evidence": "retyped by AP4 (run 2026-11-30, audit item #4): same address, the parameter / return types the callers show",
+  "replaces": "??0InterfaceClass@@QAE@PAVUIViewClass@@H@Z"
+ },
+ {
+  "address": "0x51AD80",
+  "symbol": "?Unknown_84@RenderObjGadgetClass@@UAEXPAVGadgetClass@@@Z",
+  "evidence": "retyped by AP4 (run 2026-11-30, audit item #4): same address, the parameter / return types the callers show",
+  "replaces": "?Unknown_84@RenderObjGadgetClass@@UAEXH@Z"
+ },
+ {
+  "address": "0x670950",
+  "symbol": "?Unknown_670950@SlotDataGadget@@QAEPAVSlotDataClass@@XZ",
+  "evidence": "retyped by AP4 (run 2026-11-30, audit item #4): same address, the parameter / return types the callers show",
+  "replaces": "?Unknown_670950@SlotDataGadget@@QAEHXZ"
+ },
+ {
+  "address": "0x671150",
+  "symbol": "?Unknown_84@SlotDataShortcutGadget@@UAEXPAVGadgetClass@@@Z",
+  "evidence": "retyped by AP4 (run 2026-11-30, audit item #4): same address, the parameter / return types the callers show",
+  "replaces": "?Unknown_84@SlotDataShortcutGadget@@UAEXH@Z"
+ },
+ {
+  "address": "0x6F2D20",
+  "symbol": "?Unknown_44@ClientObjectClass@@UAEPAVUnknown70E2E0Class@@XZ",
+  "evidence": "retyped by AP4B (run 2026-11-30, audit item #4 follow-up): same address, the parameter / return types the callers and overrides show",
+  "replaces": "?Unknown_44@ClientObjectClass@@UAEHXZ"
+ },
+ {
+  "address": "0x70E330",
+  "symbol": "?Unknown_44@Unknown70E2E0Class@@UAEPAV1@XZ",
+  "evidence": "retyped by AP4B (run 2026-11-30, audit item #4 follow-up): same address, the parameter / return types the callers and overrides show",
+  "replaces": "?Unknown_44@Unknown70E2E0Class@@UAEHXZ"
+ },
+ {
+  "address": "0x725050",
+  "symbol": "??0UnknownB02C90Class@@QAE@PAVClientObjectClass@@@Z",
+  "evidence": "retyped by AP4B (run 2026-11-30, audit item #4 follow-up): same address, the parameter / return types the callers and overrides show",
+  "replaces": "??0UnknownB02C90Class@@QAE@PAX@Z"
+ },
+ {
+  "address": "0x50B680",
+  "symbol": "?Unknown_28@ViewClass@@UAEPAVCharacterViewClass@@XZ",
+  "evidence": "retyped by AP4B (run 2026-11-30, audit item #4 follow-up): same address, the parameter / return types the callers and overrides show",
+  "replaces": "?Unknown_28@ViewClass@@UAEHXZ"
+ },
+ {
+  "address": "0x50B6C0",
+  "symbol": "?Unknown_30@ViewClass@@UAEPAVStarbaseViewClass@@XZ",
+  "evidence": "retyped by AP4B (run 2026-11-30, audit item #4 follow-up): same address, the parameter / return types the callers and overrides show",
+  "replaces": "?Unknown_30@ViewClass@@UAEHXZ"
+ },
+ {
+  "address": "0x50B6E0",
+  "symbol": "?Unknown_34@ViewClass@@UAEPAVMovie3DViewClass@@XZ",
+  "evidence": "retyped by AP4B (run 2026-11-30, audit item #4 follow-up): same address, the parameter / return types the callers and overrides show",
+  "replaces": "?Unknown_34@ViewClass@@UAEHXZ"
+ },
+ {
+  "address": "0x50B760",
+  "symbol": "?Unknown_4C@UIViewClass@@UAEPAVCameraClass@@XZ",
+  "evidence": "retyped by AP4B (run 2026-11-30, audit item #4 follow-up): same address, the parameter / return types the callers and overrides show",
+  "replaces": "?Unknown_4C@UIViewClass@@UAEHXZ"
+ },
+ {
+  "address": "0x50B780",
+  "symbol": "?Unknown_50@UIViewClass@@UAEPAVSimpleSceneClass@@XZ",
+  "evidence": "retyped by AP4B (run 2026-11-30, audit item #4 follow-up): same address, the parameter / return types the callers and overrides show",
+  "replaces": "?Unknown_50@UIViewClass@@UAEHXZ"
+ },
+ {
+  "address": "0x50B7A0",
+  "symbol": "?Unknown_54@UIViewClass@@UAEPAVCameraClass@@XZ",
+  "evidence": "retyped by AP4B (run 2026-11-30, audit item #4 follow-up): same address, the parameter / return types the callers and overrides show",
+  "replaces": "?Unknown_54@UIViewClass@@UAEHXZ"
+ },
+ {
+  "address": "0x50B7C0",
+  "symbol": "?Unknown_3C@UIViewClass@@UAEPAVSimpleSceneClass@@XZ",
+  "evidence": "retyped by AP4B (run 2026-11-30, audit item #4 follow-up): same address, the parameter / return types the callers and overrides show",
+  "replaces": "?Unknown_3C@UIViewClass@@UAEHXZ"
+ },
+ {
+  "address": "0x513600",
+  "symbol": "?Unknown_513600@MainViewClass@@QAEXPAVRenderObjClass@@@Z",
+  "evidence": "retyped by AP4B (run 2026-11-30, audit item #4 follow-up): same address, the parameter / return types the callers and overrides show",
+  "replaces": "?Unknown_513600@MainViewClass@@QAEXH@Z"
+ },
+ {
+  "address": "0x514D50",
+  "symbol": "?Unknown_44@UIViewClass@@UAEPAVLoginUnknown18Class@@XZ",
+  "evidence": "retyped by AP4B (run 2026-11-30, audit item #4 follow-up): same address, the parameter / return types the callers and overrides show",
+  "replaces": "?Unknown_44@UIViewClass@@UAEHXZ"
+ },
+ {
+  "address": "0x514FE0",
+  "symbol": "??0LoginUnknown18Class@@QAE@PAVClientClass@@@Z",
+  "evidence": "retyped by AP4B (run 2026-11-30, audit item #4 follow-up): same address, the parameter / return types the callers and overrides show",
+  "replaces": "??0LoginUnknown18Class@@QAE@H@Z"
+ },
+ {
+  "address": "0x515340",
+  "symbol": "?Set_Scene@LoginUnknown18Class@@QAEPAVSceneClass@@PAV2@@Z",
+  "evidence": "retyped by AP4B (run 2026-11-30, audit item #4 follow-up): same address, the parameter / return types the callers and overrides show",
+  "replaces": "?Set_Scene@LoginUnknown18Class@@QAEPAXPAX@Z"
+ },
+ {
+  "address": "0x65B8D0",
+  "symbol": "?Unknown_44@Unknown65B810ViewClass@@UAEPAVLoginUnknown18Class@@XZ",
+  "evidence": "retyped by AP4B (run 2026-11-30, audit item #4 follow-up): same address, the parameter / return types the callers and overrides show",
+  "replaces": "?Unknown_44@Unknown65B810ViewClass@@UAEHXZ"
+ },
+ {
+  "address": "0x6787E0",
+  "symbol": "?Unknown_28@CharacterViewClass@@UAEPAV1@XZ",
+  "evidence": "retyped by AP4B (run 2026-11-30, audit item #4 follow-up): same address, the parameter / return types the callers and overrides show",
+  "replaces": "?Unknown_28@CharacterViewClass@@UAEHXZ"
+ },
+ {
+  "address": "0x69B050",
+  "symbol": "?Unknown_30@StarbaseViewClass@@UAEPAV1@XZ",
+  "evidence": "retyped by AP4B (run 2026-11-30, audit item #4 follow-up): same address, the parameter / return types the callers and overrides show",
+  "replaces": "?Unknown_30@StarbaseViewClass@@UAEHXZ"
+ },
+ {
+  "address": "0x6B4580",
+  "symbol": "?Unknown_3C@ViewClass@@UAEPAVSimpleSceneClass@@XZ",
+  "evidence": "retyped by AP4B (run 2026-11-30, audit item #4 follow-up): same address, the parameter / return types the callers and overrides show",
+  "replaces": "?Unknown_3C@ViewClass@@UAEHXZ"
+ },
+ {
+  "address": "0x74BD90",
+  "symbol": "?Unknown_74BD90@SpaceClientClass@@QAEXPBD@Z",
+  "evidence": "retyped by AP4B (run 2026-11-30, audit item #4 follow-up): same address, the parameter / return types the callers and overrides show",
+  "replaces": "?Unknown_74BD90@SpaceClientClass@@QAEXH@Z"
+ },
+ {
+  "address": "0x8000C0",
+  "symbol": "??0ScriptedMovieViewClass@@QAE@PAVClientTaskClass@@PBDPAVSClientMovieCallbackClass@@@Z",
+  "evidence": "retyped by AP4B (run 2026-11-30, audit item #4 follow-up): same address, the parameter / return types the callers and overrides show",
+  "replaces": "??0ScriptedMovieViewClass@@QAE@PAVClientTaskClass@@HPAVSClientMovieCallbackClass@@@Z"
+ },
+ {
+  "address": "0x800840",
+  "symbol": "?Unknown_54@ScriptedMovieViewClass@@UAEPAVCameraClass@@XZ",
+  "evidence": "retyped by AP4B (run 2026-11-30, audit item #4 follow-up): same address, the parameter / return types the callers and overrides show",
+  "replaces": "?Unknown_54@ScriptedMovieViewClass@@UAEHXZ"
+ },
+ {
+  "address": "0x443FA0",
+  "symbol": "?Unknown_08@KernelTaskClass@@UAEPAVLoginTaskClass@@XZ",
+  "evidence": "retyped by AP4B (run 2026-11-30, audit item #4 follow-up): same address, the parameter / return types the callers and overrides show",
+  "replaces": "?Unknown_08@KernelTaskClass@@UAEHXZ"
+ },
+ {
+  "address": "0x443FC0",
+  "symbol": "?Unknown_0C@KernelTaskClass@@UAEPAVClientTaskClass@@XZ",
+  "evidence": "retyped by AP4B (run 2026-11-30, audit item #4 follow-up): same address, the parameter / return types the callers and overrides show",
+  "replaces": "?Unknown_0C@KernelTaskClass@@UAEHXZ"
+ },
+ {
+  "address": "0x444020",
+  "symbol": "?Unknown_18@KernelTaskClass@@UAEPAVScriptedMovieTaskClass@@XZ",
+  "evidence": "retyped by AP4B (run 2026-11-30, audit item #4 follow-up): same address, the parameter / return types the callers and overrides show",
+  "replaces": "?Unknown_18@KernelTaskClass@@UAEHXZ"
+ },
+ {
+  "address": "0x5638E0",
+  "symbol": "?Unknown_5638E0@ChatPanelInterface@@QAE_NPBD@Z",
+  "evidence": "retyped by AP4B (run 2026-11-30, audit item #4 follow-up): same address, the parameter / return types the callers and overrides show",
+  "replaces": "?Unknown_5638E0@ChatPanelInterface@@QAE_NH@Z"
+ },
+ {
+  "address": "0x5711C0",
+  "symbol": "?Unknown_B8@ChatWindowInterface@@UAE_NPBD@Z",
+  "evidence": "retyped by AP4B (run 2026-11-30, audit item #4 follow-up): same address, the parameter / return types the callers and overrides show",
+  "replaces": "?Unknown_B8@ChatWindowInterface@@UAE_NH@Z"
+ },
+ {
+  "address": "0x766150",
+  "symbol": "?Unknown_0C@ClientTaskClass@@UAEPAV1@XZ",
+  "evidence": "retyped by AP4B (run 2026-11-30, audit item #4 follow-up): same address, the parameter / return types the callers and overrides show",
+  "replaces": "?Unknown_0C@ClientTaskClass@@UAEHXZ"
+ },
+ {
+  "address": "0x767560",
+  "symbol": "?Unknown_08@LoginTaskClass@@UAEPAV1@XZ",
+  "evidence": "retyped by AP4B (run 2026-11-30, audit item #4 follow-up): same address, the parameter / return types the callers and overrides show",
+  "replaces": "?Unknown_08@LoginTaskClass@@UAEHXZ"
+ },
+ {
+  "address": "0x76C760",
+  "symbol": "?Unknown_18@ScriptedMovieTaskClass@@UAEPAV1@XZ",
+  "evidence": "retyped by AP4B (run 2026-11-30, audit item #4 follow-up): same address, the parameter / return types the callers and overrides show",
+  "replaces": "?Unknown_18@ScriptedMovieTaskClass@@UAEHXZ"
+ },
+ {
+  "address": "0x727780",
+  "symbol": "?Add_Effect@ClientClass@@UAEXPAVEffectClass@@PAVSimpleSceneClass@@PAVCameraClass@@@Z",
+  "evidence": "retyped by AP4C (run 2026-11-30, audit item #4 follow-up): same address; Add_Effect hands its two arguments to the effect's scene / camera setters (0x6E74B0 stores the SceneClass * at +0x4C, 0x6E6ED0 the CameraClass * at +0x50), its callers pass the views' scene / camera slots",
+  "replaces": "?Add_Effect@ClientClass@@UAEXPAVEffectClass@@HH@Z"
+ },
+ {
+  "address": "0x6E74B0",
+  "symbol": "?Unknown_6E74B0@EffectClass@@QAEXPAVSceneClass@@@Z",
+  "evidence": "retyped by AP4C (run 2026-11-30, audit item #4 follow-up): same address; Add_Effect hands its two arguments to the effect's scene / camera setters (0x6E74B0 stores the SceneClass * at +0x4C, 0x6E6ED0 the CameraClass * at +0x50), its callers pass the views' scene / camera slots",
+  "replaces": "?Unknown_6E74B0@EffectClass@@QAEXH@Z"
+ },
+ {
+  "address": "0x6E6ED0",
+  "symbol": "?Unknown_6E6ED0@EffectClass@@QAEXPAVCameraClass@@@Z",
+  "evidence": "retyped by AP4C (run 2026-11-30, audit item #4 follow-up): same address; Add_Effect hands its two arguments to the effect's scene / camera setters (0x6E74B0 stores the SceneClass * at +0x4C, 0x6E6ED0 the CameraClass * at +0x50), its callers pass the views' scene / camera slots",
+  "replaces": "?Unknown_6E6ED0@EffectClass@@QAEXH@Z"
+ },
+ {
+  "address": "0x50B740",
+  "symbol": "?Unknown_48@UIViewClass@@UAEPAVSimpleSceneClass@@XZ",
+  "evidence": "retyped by AP4C (run 2026-11-30, audit item #4 follow-up): same address; Add_Effect hands its two arguments to the effect's scene / camera setters (0x6E74B0 stores the SceneClass * at +0x4C, 0x6E6ED0 the CameraClass * at +0x50), its callers pass the views' scene / camera slots",
+  "replaces": "?Unknown_48@UIViewClass@@UAEHXZ"
+ },
+ {
+  "address": "0x50B8E0",
+  "symbol": "?Unknown_7C@MainViewClass@@UAEPAVCameraClass@@XZ",
+  "evidence": "retyped by AP4C (run 2026-11-30, audit item #4 follow-up): same address; Add_Effect hands its two arguments to the effect's scene / camera setters (0x6E74B0 stores the SceneClass * at +0x4C, 0x6E6ED0 the CameraClass * at +0x50), its callers pass the views' scene / camera slots",
+  "replaces": "?Unknown_7C@MainViewClass@@UAEHXZ"
+ },
+ {
+  "address": "0x686DA0",
+  "symbol": "?Unknown_686DA0@InterfaceUnknown58Class@@QAEXABV?$RefCountPtr@VRenderObjClass@@@@PAVSceneClass@@@Z",
+  "evidence": "retyped by AP4C (run 2026-11-30, audit item #4 follow-up): same address; 0x686DA0 reads the pointer through its first argument (mov eax, [edx]) and its callers ui_pda_equip / ui_starmap pass their RefCountPtr<RenderObjClass> InterfaceMesh",
+  "replaces": "?Unknown_686DA0@InterfaceUnknown58Class@@QAEXAAPAVRenderObjClass@@PAVSceneClass@@@Z"
  }
 ]

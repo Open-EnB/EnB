@@ -73,6 +73,7 @@ public:
 class ShortcutInterface : public Unknown5BB320Class  // NAME 5: thunk order A, binary.md 5.11
 {
 public:
+	ControlKeyListClass *Get_Key_List() { return(&KeyList); }	// (inline: the bars' 0x611300 / 0x611710 pass the key list through it, the owner in ecx / edx and its + 0x4C in the same register)  // NAME 2 builder: what it returns, after the member
 	ShortcutInterface(UIViewClass *view, LayerClass *layer);	// 0x610570 (0x57DD20 passes the view and the cockpit's layer)  // NAME 1 [view, layer]: what 0x57DD20 passes
 	virtual ~ShortcutInterface();								// 0x610800 (slot 0x610750)
 	virtual void Unknown_54();							// 0x610940

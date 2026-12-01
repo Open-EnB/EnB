@@ -1,7 +1,5 @@
 {
- "ambiguous": [
-  "0x432C00"
- ],
+ "ambiguous": [],
  "copy": "reconstructed",
  "description": "UIMFDClass (D24 class-from-file) and its two subclasses, client 0x5BB660-0x5BF4B0 (__FILE__ 0xB82160; the subclasses 0x5BE4F0-0x5BEE60 sit before COMDATs the asserted functions call) (MF1)",
  "expected": {},

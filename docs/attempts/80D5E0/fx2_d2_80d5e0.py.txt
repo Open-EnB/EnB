@@ -1,0 +1,45 @@
+HYPOTHESIS = ('FX2 d2 (0x80D5E0): the fifth site (two Set_Cursor calls on one local) already merges the inlined getter '
+              'into ecx as the client; the four single-call sites merge into eax (ours) / ecx (client): the object '
+              'is bound twice there. An inline member of the mouse class on the call path (a forwarder, a null-'
+              'checking one) at the four sites / at all five; smouse.h reached by a direct include (the overlay trap).')
+FILE = 'app/client/ship_pip.cpp'
+SYMBOL = '?Unknown_2C@ShipPIPClass@@UAE_NPAUKernelEventClass@@MMI@Z'
+ADDRESS = 0x80D5E0
+SH = 'app/client/smouse.h'
+INC = [(FILE, '#include <math.h>\n#include "ship_pip.h"\n', '#include <math.h>\n#include "smouse.h"\n#include "ship_pip.h"\n'),
+       (FILE, 'auth_product.h"\n\n', 'auth_product.h"\n')]
+SC = '\tint Set_Cursor(int cursor);'
+S2a = ('\t\t\t\tLoginUnknown18Class *mouse = Unknown_80E7D0();\n\t\t\t\tif (mouse) {\n\t\t\t\t\tmouse->Set_Cursor(2);\n\t\t\t\t}\n'
+       '\t\t\t}\n\t\t\tif (Unknown_BE5F24 == this) {\n')
+S2b = ('\t\t\t\tLoginUnknown18Class *mouse = Unknown_80E7D0();\n\t\t\t\tif (mouse) {\n\t\t\t\t\tmouse->Set_Cursor(2);\n\t\t\t\t}\n'
+       '\t\t\t\tUnknown0E8 = true;\n')
+S18a = ('\t\t\tUnknown0A0 = PointerY;\n\t\t\tLoginUnknown18Class *mouse = Unknown_80E7D0();\n\t\t\tif (mouse) {\n\t\t\t\tmouse->Set_Cursor(0x18);\n\t\t\t}\n')
+S18b = ('\t\t\tUnknown_90();\n\t\t\tLoginUnknown18Class *mouse = Unknown_80E7D0();\n\t\t\tif (mouse) {\n\t\t\t\tmouse->Set_Cursor(0x18);\n\t\t\t}\n\t\t\tUnknown_42ED80();\n')
+S5 = '\t\t\t\t\tmouse->Set_Cursor(0x17);\n\t\t\t\t}\n\t\t\t\telse if (distance < 0.0f) {\n\t\t\t\t\tmouse->Set_Cursor(0x16);\n'
+
+
+def sites(call2, call18):
+    return [(FILE, S2a, '\t\t\t\t' + call2 + '\n\n\n\n\t\t\t}\n\t\t\tif (Unknown_BE5F24 == this) {\n'),
+            (FILE, S2b, '\t\t\t\t' + call2 + '\n\n\n\n\t\t\t\tUnknown0E8 = true;\n'),
+            (FILE, S18a, '\t\t\tUnknown0A0 = PointerY;\n\t\t\t' + call18 + '\n\n\n\n'),
+            (FILE, S18b, '\t\t\tUnknown_90();\n\t\t\t' + call18 + '\n\n\n\n\t\t\tUnknown_42ED80();\n')]
+
+
+def inner(name):
+    return [(FILE, S2a, S2a.replace('mouse->Set_Cursor(', 'mouse->%s(' % name)), (FILE, S2b, S2b.replace('mouse->Set_Cursor(', 'mouse->%s(' % name)),
+            (FILE, S18a, S18a.replace('mouse->Set_Cursor(', 'mouse->%s(' % name)), (FILE, S18b, S18b.replace('mouse->Set_Cursor(', 'mouse->%s(' % name))]
+
+
+SAFE = [(SH, SC, '\tvoid Safe_Cursor(int cursor) { if (this) { Set_Cursor(cursor); } } int Set_Cursor(int cursor);')]
+FWD = [(SH, SC, '\tvoid Cursor(int cursor) { Set_Cursor(cursor); } int Set_Cursor(int cursor);')]
+FWDI = [(SH, SC, '\tint Cursor(int cursor) { return(Set_Cursor(cursor)); } int Set_Cursor(int cursor);')]
+FIVE = [(FILE, S5, S5.replace('mouse->Set_Cursor(', 'mouse->Cursor('))]
+FORMS = {
+    'inc_only': INC,
+    'safe': INC + SAFE + sites('Unknown_80E7D0()->Safe_Cursor(2);', 'Unknown_80E7D0()->Safe_Cursor(0x18);'),
+    'fwd4': INC + FWD + inner('Cursor'),
+    'fwd5': INC + FWD + inner('Cursor') + FIVE,
+    'fwdi4': INC + FWDI + inner('Cursor'),
+    'fwd_only5': INC + FWD + FIVE,
+    'safe_local': INC + SAFE + sites('LoginUnknown18Class *mouse = Unknown_80E7D0(); mouse->Safe_Cursor(2);', 'LoginUnknown18Class *mouse = Unknown_80E7D0(); mouse->Safe_Cursor(0x18);'),
+}

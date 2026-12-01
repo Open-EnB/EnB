@@ -82,7 +82,7 @@
 
 // 0x5DF970
 UIPTNewClass::UIPTNewClass(UIViewClass *view, LayerClass *layer) :
-	InterfaceClass(view, (int)layer->Peek_Scene()),
+	InterfaceClass(view, layer->Peek_Scene()),
 	Layer(*layer),
 	ScrollBar(NULL),
 	SelectedItem(-1),

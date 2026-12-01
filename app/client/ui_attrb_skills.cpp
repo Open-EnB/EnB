@@ -1,7 +1,7 @@
 // Earth & Beyond client (reconstruction): app\client\ui_attrb_skills.cpp, the character info window's attributes tab (the
 // client's file per its asserts, 'e:\build\beta\G\app\Client\ui_attrb_skills.cpp'). Notes at the end of the file.
 #include "..\shared\auxdata\permstr.h"	// PermStringInit: the client's CRT stretch opens with it
-#define __INTRFACE_MEMBERS	// intrface.h's members: InterfaceClass's Unknown58 (intrlist.cpp's InterfaceUnknown58Class)
+
 #include "sclient.h"
 #include "rendobj.h"
 #include "..\..\wwlib\ref_ptr.h"
@@ -120,7 +120,7 @@ void AttributeSkillsInterface::Unknown_54()
 	InterfaceMesh = Create_NEW(WW3DAssetManager::Get_Instance()->Create_Render_Obj("TSI12B"));
 	FAIL_IF(!InterfaceMesh) return;
 
-	Unknown58.Add_Render_Object(InterfaceMesh.Peek(), (SceneClass *)Unknown44);	// (InterfaceClass +0x58)
+	Unknown58.Add_Render_Object(InterfaceMesh.Peek(), Scene);	// (InterfaceClass +0x58)
 	Unknown_BE67BC->Load("fa_att.ini");
 	TheFontManager->Add(InterfaceMesh.Peek());
 
@@ -225,7 +225,7 @@ void AttributeSkillsInterface::Unknown_54ACE0()
 		SkillsInterfaceClass::Deactivate();
 	}
 	Unknown_54B050();
-	unsigned id = ((ClientClass *)Client)->AvatarID; AvatarClass *avatar = Client->As_Space_Client()->Unknown_74C840(id);
+	unsigned id = Client->AvatarID; AvatarClass *avatar = Client->As_Space_Client()->Unknown_74C840(id);	// NAME 2 builder [id, avatar]: id the client's AvatarID, avatar holds Client->As_Space_Client()->Unknown_74C840(id)
 	if (avatar) {
 		int index = Unknown_82F350(avatar->Desc.Race, avatar->Desc.Profession);
 		SkillDataClass *list = Get_Skill_Data();
@@ -417,7 +417,7 @@ void AttributeSkillsInterface::Unknown_54AB20()
 
 #include "local_interface_sort.h"
 // 0x54A200
-// NOT EXACT: shape (0x54B370's gadget as a reference to *it gives the client's edx count / ecx gadget, but keeps current - 4 where the client reads [eax - 4])
+// The inlined 0x54B370 takes the client's registers (count edx, gadget ecx, the flag in ebp) with its flag read into a local
 void AttributeSkillsInterface::Activate()
 {
 	if (!Active) {
@@ -479,7 +479,7 @@ bool AttributeSkillsInterface::Process_Input(int key)
 	return(SkillsInterfaceClass::Process_Input(key));
 }
 
-#pragma auto_inline(off)		// (the destructor calls it out of line: VC6 would inline it)
+
 // 0x54B050
 void AttributeSkillsInterface::Unknown_54B050()
 {
@@ -493,13 +493,13 @@ void AttributeSkillsInterface::Unknown_54B050()
 		Unknown64.Remove_Gadget(gadget);
 		GadgetClass::Destroy(gadget);
 	}
-	UnknownC4.clear();
+	UnknownC4.erase(UnknownC4.begin(), UnknownC4.end());
 	Unknown_BC();
 }
-#pragma auto_inline(on)
 
 
-static inline float Slider_Value(GadgetSlider *slider) { return(slider->Value); }	// NAME 1: neutral (D10): the value through x87, as the client passes it
+
+
 // 0x54B140
 void AttributeSkillsInterface::Unknown_54B140()
 {
@@ -526,9 +526,9 @@ void AttributeSkillsInterface::Unknown_54B140()
 	}
 	if (slider) {
 			if (UnknownE4) {
-				UnknownD4->Set_Value(Slider_Value(UnknownD8), false);
+				UnknownD4->Set_Value(UnknownD8->Get_Value(), false);
 			} else {
-				UnknownD8->Set_Value(Slider_Value(UnknownD4), false);
+				UnknownD8->Set_Value(UnknownD4->Get_Value(), false);
 			}
 			MaximizeButton->Enable(false);
 			MinimizeButton->Enable(false);
@@ -573,9 +573,9 @@ void AttributeSkillsInterface::Unknown_54B370()
 	UnknownF8 = 0;
 	int count = UnknownF0;
 	for (std::vector<AttributeSkillsGadget *>::reverse_iterator it = UnknownC4.rbegin(); it != UnknownC4.rend(); it++) {
-		AttributeSkillsGadget *&gadget = *it;
+		AttributeSkillsGadget *gadget = *it;	// NAME 5 assert: the FAIL_IF's '!gadget'
 		FAIL_IF(!gadget) return;
-		if (gadget->Unknown110) {
+		int flag = gadget->Unknown110; if (flag) {	// NAME 2 builder: what it holds (the gadget's +0x110)
 			count--;
 			UnknownF8++;
 		}
@@ -588,7 +588,7 @@ void AttributeSkillsInterface::Unknown_54B370()
 // 0x54B400
 void AttributeSkillsInterface::Unknown_54B400()
 {
-	unsigned id = ((ClientClass *)Client)->AvatarID; AvatarClass *avatar = Client->As_Space_Client()->Unknown_74C840(id);
+	unsigned id = Client->AvatarID; AvatarClass *avatar = Client->As_Space_Client()->Unknown_74C840(id);	// NAME 2 builder [id, avatar]: id the client's AvatarID, avatar holds Client->As_Space_Client()->Unknown_74C840(id)
 	if (avatar) {
 		int index = Unknown_82F350(avatar->Desc.Race, avatar->Desc.Profession);
 		((SkillPanelClass *)UnknownFC.Peek())->Unknown_548D60(Get_Skill_Data(), Get_Skill_Data()->Unknown_6A7A00(SelectedSkill), index);
@@ -610,11 +610,11 @@ void AttributeSkillsInterface::Unknown_60()
 {
 	SkillsInterfaceClass::Unknown_60();
 	Unknown_54B140();
-	int value = UnknownE4 ? UnknownD4->Value : UnknownD8->Value;
-	if (UnknownE8 != value) {
-		UnknownE8 = value;
-		Unknown_54A900();
-	}
+	Unknown_54ABE0();	// inlined: the same body as 0x54ABE0
+
+
+
+
 	Update_Skill_Points(false);
 	Unknown_54AB20();
 }
@@ -624,7 +624,7 @@ void AttributeSkillsInterface::Unknown_7C(UIViewClass *view, bool arg)
 {
 	if (view) {
 		Layer.Set_Scene((SceneClass *)view->Unknown_50());
-		Layer.Set_Camera((CameraClass *)view->Unknown_54());
+		Layer.Set_Camera(view->Unknown_54());
 	} else {
 		Layer.Set_Scene(NULL);
 		Layer.Set_Camera(NULL);

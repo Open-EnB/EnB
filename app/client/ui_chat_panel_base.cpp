@@ -1,5 +1,5 @@
 // Earth & Beyond client (reconstruction): app\Client\ui_chat_panel_base.cpp. Notes at the end of the file.
-#define __INTRFACE_MEMBERS
+
 #include <string.h>
 #include "ui_chat_panel.h"
 #include "client.h"
@@ -23,7 +23,7 @@
 
 // 0x56D280
 ChatPanelUIBase::ChatPanelUIBase(SpaceClientClass *client) :
-	InterfaceClass((ClientClass *)client),
+	InterfaceClass(client),
 	InterfaceMesh(NULL),
 	Closed(0),
 	MovableBackGadget(0)

@@ -94,7 +94,7 @@ void UIRadioJoinClass::Unknown_60()
 // 0x5EAF30
 bool UIRadioJoinClass::Process_Input(int button_id)
 {
-	SpaceClientClass *sclient = (SpaceClientClass *)((ClientClass *)Client)->As_Space_Client();	// NAME 1: neutral (D10)
+	SpaceClientClass *sclient = Client->As_Space_Client();	// NAME 1: neutral (D10)
 	ChatPanelInterface *chat = sclient->ChatPanel.Peek();	// NAME 3 agree qwen+sonnet: neutral (D10)
 	switch (button_id) {
 		case 1:
@@ -161,23 +161,23 @@ static inline const std::string &Channel_Text(const std::string &text) { return(
 // the final chat string: the char* temporary, passed through Channel_Text
 void UIRadioJoinClass::Unknown_5EB2F0()
 {
-	SpaceClientClass *sclient = (SpaceClientClass *)((ClientClass *)Client)->As_Space_Client();	// NAME 1: neutral (D10)
+	SpaceClientClass *sclient = Client->As_Space_Client();	// NAME 1: neutral (D10)
 	ChatPanelInterface *chat = sclient->ChatPanel.Peek();	// NAME 3 agree qwen+sonnet: neutral (D10)
 	if (Is_Request_Pending(chat)) {
-		((SpaceClientClass *)((ClientClass *)Client)->As_Space_Client())->Unknown_74D990(0x13, "Another request is pending. Cannot join a new channel. ", 0);
+		Client->As_Space_Client()->Unknown_74D990(0x13, "Another request is pending. Cannot join a new channel. ", 0);
 		return;
 	}
 	if (chat->Unknown_5682C0() != "") {
-		int id = ((ClientClass *)Client)->PlayerID;	// NAME 1: neutral (D10)
+		int id = Client->PlayerID;	// NAME 1: neutral (D10)
 		ClientChatRequestPacketClass packet(7, id);
 		packet.Unknown24 = chat->Unknown_5682C0();
-		((ClientClass *)Client)->Send_Packet(&packet);
+		Client->Send_Packet(&packet);
 	}
-	int id = ((ClientClass *)Client)->PlayerID;	// NAME 1: neutral (D10)
+	int id = Client->PlayerID;	// NAME 1: neutral (D10)
 	ClientChatRequestPacketClass packet(6, id);
 	packet.Unknown24 = std::string(Entry->Get_Text());
 	packet.Unknown34 = std::string("");
-	((ClientClass *)Client)->Send_Packet(&packet);
+	Client->Send_Packet(&packet);
 	chat->Unknown_5680B0(Channel_Text(std::string(Entry->Get_Text())));
 	chat->RequestPending = true;
 }

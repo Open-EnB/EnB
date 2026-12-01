@@ -485,7 +485,7 @@ bool UIInvClass::Unknown_98(SlotDataGadget *slot_gadget, KernelEventClass *event
 		UIInvGadgetClass *gadget = (UIInvGadgetClass *)slot_gadget;
 		FAIL_IF(!gadget->As_SlotDataShortcutGadget()) return(false);
 		if (down) {
-			unsigned game_id; int inventory; ((ClientClass *)Client)->Send_Packet(&UseInventoryPacketClass(game_id = ((ClientClass *)Client)->ShipID, inventory = InvType, slot));
+			unsigned game_id; int inventory; Client->Send_Packet(&UseInventoryPacketClass(game_id = Client->ShipID, inventory = InvType, slot));	// NAME 2 builder [game_id, inventory]: game_id the ship's game ID (Client->ShipID) the use packet carries, inventory the inventory type (InvType) the use packet carries
 		}
 		return(true);
 	}
@@ -563,7 +563,7 @@ void UIInvClass::Unknown_5A00C0(int *count, std::string *name)
 
 
 
-#pragma auto_inline(off)
+
 // 0x5A02E0
 bool UIInvClass::Buy_Item(bool arg)
 {
@@ -575,11 +575,11 @@ bool UIInvClass::Buy_Item(bool arg)
 	if (arg) {
 		InvDataClass *inv = SlotData->Unknown_10();
 		ItemTemplateClass *item = inv->Unknown_688830()->Get_Item(slot, false);	// NAME 2 builder: the slot's item template
-		if (item) num = item->MaxStack;	// (0x5A02E0 is out of line through auto_inline(off) at its definition: the client calls it at all four sites, 0x5A0740 twice; the dead item->Name.size() of before 2026-11-19 did the same)
+		if (item) num = item->MaxStack;	// (0x5A02E0 is out of line, its result in a local: the client calls it at all four sites, 0x5A0740 twice; the dead item->Name.size() of before 2026-11-19 did the same)
 	}
-	return(InvTransaction->Unknown_690AA0(InvType, slot, num, true, 1, -1));
+	bool result = InvTransaction->Unknown_690AA0(InvType, slot, num, true, 1, -1);	// NAME 2 builder: the transaction started
+	return(result);
 }
-#pragma auto_inline(on)
 
 
 
@@ -829,7 +829,7 @@ bool UIInvClass::Handle_Drop(SlotDataGadget *slot_gadget)
 			}
 		}
 	} else {
-		GadgetClass *target = GadgetClass::Unknown_65F5F0((GadgetListManagerClass *)Client->As_Space_Client()->Unknown1278, true, false);
+		GadgetClass *target = GadgetClass::Unknown_65F5F0(Client->As_Space_Client()->GadgetList, true, false);	// NAME 2 builder
 		UIScutProxyGadgetClass *button;
 		if (target && (button = (UIScutProxyGadgetClass *)target->As_UIScutProxyGadget()) != NULL) {
 			if (ShortcutUI) {
@@ -838,7 +838,7 @@ bool UIInvClass::Handle_Drop(SlotDataGadget *slot_gadget)
 			}
 		} else if (!gadget->As_SlotDataShortcutGadget() && target) {
 			SlotDataGadget *inv_gadget = (SlotDataGadget *)target->As_SlotDataGadget();
-			if (inv_gadget && inv_gadget->Unknown_670950() && ((SlotDataClass *)inv_gadget->Unknown_670950())->Unknown_10()) {
+			if (inv_gadget && inv_gadget->Unknown_670950() && inv_gadget->Unknown_670950()->Unknown_10()) {
 				if (!((UIInvSlotGadgetStruct *)inv_gadget)->Unknown68) return(handled);
 				Unknown_5A0D00(from_slot, inv_gadget);
 				return(!Is_Busy());
@@ -949,7 +949,7 @@ bool UIInvClass::Unknown_5A0D00(int slot, SlotDataGadget *inv_gadget)
 		num = inv->Unknown_688850()->Get_Stack_Count(slot);
 		if (num == 0) num = peek->Get_Stack_Count(slot);
 	}
-	InvDataClass *to = ((SlotDataClass *)inv_gadget->Unknown_670950())->Unknown_10();
+	InvDataClass *to = inv_gadget->Unknown_670950()->Unknown_10();	// NAME 2 builder: the inventory the item goes to
 
 
 

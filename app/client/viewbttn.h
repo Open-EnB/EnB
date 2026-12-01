@@ -27,7 +27,7 @@ class MainViewClass;
 class UnknownAFE0B8Class	// NAME 1: neutral (D10)
 {
 public:
-	UnknownAFE0B8Class() : Unknown04(-1), Unknown08(-1), CellWidth(0.03125f), CellHeight(0.03125f) {}
+	UnknownAFE0B8Class();								// (inline in viewbttn.cpp: its assert folds away and leaves the new's EH frame)  // NAME 1: neutral (D10): the class's
 	virtual bool Unknown_00(unsigned time, float x, float y);	// +0x00 0x6B5ED0 (G_ASSERTs 'x >= 0.0f && x <= 1.0f' l.389, 'y >= ...' l.390: the cell of x / +0x0C, y / +0x10)  // NAME 1 [time, x, y]: what the gadget passes (the client's +0x10BC)
 	virtual void Unknown_04();							// +0x04 0x6B5FB0 (no cell)
 

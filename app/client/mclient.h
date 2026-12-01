@@ -18,7 +18,7 @@ public:
 	virtual void Process_Packets();								// +0x0C 0x7EC970: empty
 	virtual void Process_Messages();									// +0x10 0x7EC990: the window messages (as SpaceClientClass's)  // NAME 2 d24: override of the NAME 5 virtual
 	virtual int Do_Frame(bool focused);							// +0x14 0x7ECAA0: the clock (paused, or 30 frames a second for -CREATEMOVIE), the view's frame  // NAME 3 agree qwen+sonnet [focused]: the task's Is_Focused()
-	virtual int Unknown_1C() { return((int)this); }				// +0x1C 0x7EC550
+	virtual MovieClientClass *Unknown_1C() { return(this); }		// +0x1C 0x7EC550  // NAME 1 neutral: itself (was int)
 	void Handle_Input(KernelEventClass event);					// 0x7ECA50: the view's input  // NAME 2: Pre_Run's events
 	void Load_Movie(const char *filename);						// 0x7ECC80: the scripted movie view of the script  // NAME 3 agree qwen+sonnet; was Load_Script: Accept_Focus's '%s%d.txt'
 	void Render();												// 0x7ECDC0: the view, then the listener on the camera  // NAME 2: called from Render

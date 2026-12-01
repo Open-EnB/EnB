@@ -1,7 +1,7 @@
 {
  "ambiguous": [],
  "copy": "reconstructed",
- "description": "the lookup tables, client 0x4EC1F0-0x4F0080 with the instances: the asserts on the client's lines 38-433 (D25); NOT EXACT: the continuous table's Create 0x4ED660, the sampled table's constructor 0x4EDBE0",
+ "description": "the lookup tables, client 0x4EC1F0-0x4F0080 with the instances: the asserts on the client's lines 38-433 (D25)",
  "expected": {},
  "in_tree": [
   "0x42A6C0",

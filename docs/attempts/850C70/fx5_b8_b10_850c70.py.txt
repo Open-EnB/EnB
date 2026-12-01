@@ -1,0 +1,83 @@
+HYPOTHESIS = ("FX5 b8 (0x850C70 CordCon::write), on the kept form: ours ranks len, n, i for edi / ebx (the declaration "
+              "order, as a tie in use counts would give), the client n, i and len last: diagnostics that drop one use of "
+              "len, and inline helpers whose own parameter copy takes a use (the size test, the fragment count, the "
+              "fragment length as a helper that changes its by-value length).")
+FILE = 'app/wwudp/cordcon.cpp'
+SYMBOL = 'CordCon::write'
+ADDRESS = 0x850C70
+ANCH = '// 0x850C70: the message in 200-byte records, one sequence number each.'
+CHK = '\tif (len > 0xC800) {\n'
+NDEF = '\tint n = (len + CORD_FRAGMENT_SIZE - 1) / CORD_FRAGMENT_SIZE;\n'
+PART = '\t\tunsigned int part = len;\n'
+COND = '\t\tif (n != 1 && (i != n - 1 || (part = len % CORD_FRAGMENT_SIZE) == 0)) {\n\t\t\tpart = CORD_FRAGMENT_SIZE;\n\t\t}\n'
+TOT = '\t\tm.TotalLength = len;\n\t\tm.Priority = priority;\n'
+H1 = 'static inline bool Unknown_Too_Long(unsigned int length) { return(length > 0xC800); } '
+H2 = 'static inline int Unknown_Fragments(unsigned int length) { return((length + CORD_FRAGMENT_SIZE - 1) / CORD_FRAGMENT_SIZE); } '
+H3 = 'static inline unsigned int Unknown_Fragment_Length(unsigned int length, int i, int n) { if (n != 1 && (i != n - 1 || (length %= CORD_FRAGMENT_SIZE) == 0)) { length = CORD_FRAGMENT_SIZE; } return(length); } '
+H4 = 'static inline unsigned int Unknown_Fragment_Length(unsigned int length, int i, int n) { unsigned int part = length; if (n != 1 && (i != n - 1 || (part = length % CORD_FRAGMENT_SIZE) == 0)) { part = CORD_FRAGMENT_SIZE; } return(part); } '
+USE3 = [(PART, '\t\tunsigned int part = Unknown_Fragment_Length(len, i, n);\n'), (COND, '\n\n\n')]
+FORMS = {
+    'x1': [(TOT, '\t\tm.TotalLength = 0;\n\t\tm.Priority = priority;\n')],
+    'x2': [(CHK, '\tif ((unsigned int)channel > 0xC800) {\n')],
+    'x4': [(PART, '\t\tunsigned int part = 123;\n')],
+    'x5': [(ANCH, H1 + ANCH), (CHK, '\tif (Unknown_Too_Long(len)) {\n')],
+    'x6': [(ANCH, H2 + ANCH), (NDEF, '\tint n = Unknown_Fragments(len);\n')],
+    'x7': [(ANCH, H1 + H2 + ANCH), (CHK, '\tif (Unknown_Too_Long(len)) {\n'), (NDEF, '\tint n = Unknown_Fragments(len);\n')],
+    'x8a': [(ANCH, H3 + ANCH)] + USE3,
+    'x8b': [(ANCH, H4 + ANCH)] + USE3,
+    'x9a': [(ANCH, H3 + H2 + ANCH), (NDEF, '\tint n = Unknown_Fragments(len);\n')] + USE3,
+    'x9b': [(ANCH, H3 + H1 + H2 + ANCH), (CHK, '\tif (Unknown_Too_Long(len)) {\n'), (NDEF, '\tint n = Unknown_Fragments(len);\n')] + USE3,
+    'x10': [(ANCH, H3 + ANCH), (PART, '\t\tunsigned int part = Unknown_Fragment_Length(len, i, n);\n'), (COND, '\n\n\n'),
+            ('\t\tm.Data = new unsigned char[part];\n\t\tm.Length = part;\n', '\t\tm.Data = new unsigned char[part];\n\t\tm.Length = part;\n')],
+}
+HYPOTHESIS = ("FX5 b9 (0x850C70 CordCon::write), on the kept form: b8's x1 (one use of len dropped) gives the client's "
+              "registers at the top and in the loop, so the ranking is a count: diagnostics that add one use of i or of n, "
+              "and natural forms that read i or n once more or len once less (the count test on i, the bound as a last "
+              "index, the remainder from the total length member).")
+FILE = 'app/wwudp/cordcon.cpp'
+SYMBOL = 'CordCon::write'
+ADDRESS = 0x850C70
+NDEF = '\tint n = (len + CORD_FRAGMENT_SIZE - 1) / CORD_FRAGMENT_SIZE;\n'
+PART = '\t\tunsigned int part = len;\n'
+COND = '\t\tif (n != 1 && (i != n - 1 || (part = len % CORD_FRAGMENT_SIZE) == 0)) {\n'
+TOT = '\t\tm.TotalLength = len;\n\t\tm.Priority = priority;\n'
+NEW = '\t\tm.Data = new unsigned char[part];\n\t\tm.Length = part;\n\t\tm.TotalLength = len;\n'
+FL = '\t\tm.Flags = 0;\n\t\tif (n != 1) {\n\t\t\tm.Flags = 1;\n\t\t}\n'
+FORMS = {
+    'y1': [(TOT, '\t\tm.TotalLength = len; m.Time = i;\n\t\tm.Priority = priority;\n')],
+    'y2': [(TOT, '\t\tm.TotalLength = len; m.Time = n;\n\t\tm.Priority = priority;\n')],
+    'y3': [(TOT, '\t\tm.TotalLength = len; m.Time = i + n;\n\t\tm.Priority = priority;\n')],
+    'tl_first': [(PART, '\t\tm.TotalLength = len; unsigned int part = m.TotalLength;\n'), (NEW, '\t\tm.Data = new unsigned char[part];\n\t\tm.Length = part;\n\n')],
+    'tl_rem': [(COND, '\t\tm.TotalLength = len; if (n != 1 && (i != n - 1 || (part = m.TotalLength % CORD_FRAGMENT_SIZE) == 0)) {\n'), (NEW, '\t\tm.Data = new unsigned char[part];\n\t\tm.Length = part;\n\n')],
+    'tl_before_new': [(NEW, '\t\tm.TotalLength = len; m.Data = new unsigned char[part];\n\t\tm.Length = part;\n\n')],
+    'tl_before_part': [(PART, '\t\tm.TotalLength = len; unsigned int part = len;\n'), (NEW, '\t\tm.Data = new unsigned char[part];\n\t\tm.Length = part;\n\n')],
+    'len_after_data': [(NEW, '\t\tm.TotalLength = len;\n\t\tm.Data = new unsigned char[part];\n\t\tm.Length = part;\n')],
+    'len_first3': [(NEW, '\t\tm.Length = part;\n\t\tm.TotalLength = len;\n\t\tm.Data = new unsigned char[part];\n')],
+    'data_len': [(NEW, '\t\tm.Data = new unsigned char[m.Length = part];\n\t\tm.TotalLength = len;\n\n')],
+    'fl_i': [(FL, '\t\tm.Flags = 0;\n\t\tif (n != 1) {\n\t\t\tm.Flags = 1;\n\t\t}\n'.replace('n != 1', '1 != n'))],
+}
+HYPOTHESIS = ("FX5 b10 (0x850C70 CordCon::write), on the kept form: the declaration places and statement forms E2 / FX2 "
+              "found inert one at a time, in every combination (levers are not additive): n before the record, i and part "
+              "at function scope, the remainder from part, the sequence number read then bumped, a while loop.")
+FILE = 'app/wwudp/cordcon.cpp'
+SYMBOL = 'CordCon::write'
+ADDRESS = 0x850C70
+MN = '\tCordMessage m;\n\tint n = (len + CORD_FRAGMENT_SIZE - 1) / CORD_FRAGMENT_SIZE;\n'
+CMT = "\t// the source cursor is data + i * CORD_FRAGMENT_SIZE"
+FOR = '\tfor (int i = 0; i < n; i++) {\n\t\tm.Seq = c->NextSeq++;\n\t\tunsigned int part = len;\n'
+COND = '\t\tif (n != 1 && (i != n - 1 || (part = len % CORD_FRAGMENT_SIZE) == 0)) {\n'
+TAIL = '\n\t\tQueuedMessageCount++;\n\t}\n'
+FORMS = {}
+for mask in range(1, 64):
+    b, c, d, e, f, j = [(mask >> k) & 1 for k in range(6)]
+    decl = ('\tint n = (len + CORD_FRAGMENT_SIZE - 1) / CORD_FRAGMENT_SIZE;\n\tCordMessage m;' if b else MN.rstrip('\n'))
+    pre = ''
+    if c or j: pre += ' int i;'
+    if d: pre += ' unsigned int part;'
+    head = ('i = 0; while (i < n) {' if j else ('for (i = 0; i < n; i++) {' if c else 'for (int i = 0; i < n; i++) {'))
+    seq = ('m.Seq = c->NextSeq; c->NextSeq++;' if f else 'm.Seq = c->NextSeq++;')
+    part = ('part = len;' if d else 'unsigned int part = len;')
+    edits = [(MN, decl + pre + '\n'), (FOR, '\t' + head + '\n\t\t' + seq + '\n\t\t' + part + '\n')]
+    if e: edits.append((COND, COND.replace('(part = len % CORD_FRAGMENT_SIZE)', '(part %= CORD_FRAGMENT_SIZE)')))
+    if j: edits.append((TAIL, '\n\t\tQueuedMessageCount++; i++;\n\t}\n'))
+    FORMS['c' + ''.join(n for n, v in zip('bcdefj', (b, c, d, e, f, j)) if v)] = edits

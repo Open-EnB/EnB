@@ -1,0 +1,18 @@
+FILE = 'app/client/frameint.cpp'
+SYMBOL = 'FrameInterfaceClass::Unknown_60'
+ADDRESS = 0x53EB00
+HYPOTHESIS = 'Bal. argument: the client calls Get_Free_Count first and subtracts in eax (sub eax, edi); forms that fix the operand order of the tie'
+OLD = 'WWMemoryLogClass::Get_Allocate_Count() - WWMemoryLogClass::Get_Free_Count(),'
+HELPER = 'static inline void Frame_Memory_Line('
+FORMS = {
+    'int_casts': [(OLD, '(int)WWMemoryLogClass::Get_Allocate_Count() - (int)WWMemoryLogClass::Get_Free_Count(),')],
+    'unsigned_casts': [(OLD, '(unsigned)WWMemoryLogClass::Get_Allocate_Count() - (unsigned)WWMemoryLogClass::Get_Free_Count(),')],
+    'neg_plus': [(OLD, '-WWMemoryLogClass::Get_Free_Count() + WWMemoryLogClass::Get_Allocate_Count(),')],
+    'helper': [(HELPER, 'static inline int Frame_Balance() { return WWMemoryLogClass::Get_Allocate_Count() - WWMemoryLogClass::Get_Free_Count(); } ' + HELPER),
+               (OLD, 'Frame_Balance(),')],
+    'helper_s1': [(HELPER, 'static inline int Frame_Balance() { return WWMemoryLogClass::Get_Allocate_Count() - WWMemoryLogClass::Get_Free_Count(); } ' + HELPER),
+               (OLD, 'Frame_Balance(),'), ('\n\n#include "frameint.h"', '\nenum { FIX1_P0 };\n#include "frameint.h"')],
+    'paren': [(OLD, '(WWMemoryLogClass::Get_Allocate_Count() - WWMemoryLogClass::Get_Free_Count()),')],
+    'int_left': [(OLD, '(int)WWMemoryLogClass::Get_Allocate_Count() - WWMemoryLogClass::Get_Free_Count(),')],
+    'int_right': [(OLD, 'WWMemoryLogClass::Get_Allocate_Count() - (int)WWMemoryLogClass::Get_Free_Count(),')],
+}

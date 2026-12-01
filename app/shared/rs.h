@@ -17,6 +17,7 @@
 
 class RenderObjClass;
 class RsTrackClass;
+class RenderInfoClass;
 class RenderStateListClass;
 
 
@@ -41,8 +42,8 @@ public:
 	virtual void Unknown_1C(RsTrackClass *owner);					// +0x1C 0x458330  // NAME 3 agree qwen+sonnet [owner]: neutral
 	virtual RenderObjClass *Peek_Render_Object() const { return(NULL); }	// +0x20 0x4585F0  // NAME 5: thunk order probable, binary.md 5.11
 	virtual void Set_User_Data(void *value, bool recursive);			// +0x24 0x4582C0 (rs_robj.cpp's 0x45EC90 passes them to Set_User_Data)	// NAME 5 thunk confirmed [value 1, recursive 1]; was Unknown_24
-	virtual void Unknown_28(int a, int b) {}						// +0x28 0x458610  // NAME 1 [a, b]: neutral
-	virtual void Unknown_2C(int a, int b) {}						// +0x2C 0x458630  // NAME 1 [a, b]: neutral
+	virtual void Unknown_28(RsTrackClass *owner, RenderInfoClass &rinfo) {}	// +0x28 0x458610  // NAME 1 neutral [owner 2, rinfo 2]: what rs_list.cpp's 0x45A8F0 passes (were int a, b)
+	virtual void Unknown_2C(RsTrackClass *owner, RenderInfoClass &rinfo) {}	// +0x2C 0x458630  // NAME 1 neutral [owner 2, rinfo 2]: what rs_list.cpp's 0x45A970 passes (were int a, b)
 	virtual void Unknown_30(RsTrackClass *owner, float seconds);	// +0x30 0x458350 (rs_robj.cpp's 0x45ECD0 adds seconds to its timer)  // NAME 3 agree qwen+sonnet [owner, seconds]: Unknown_45A870's
 	virtual void Unknown_34(float seconds) {}						// +0x34 0x458650 (0x4584B0 passes the time left over)  // NAME 3 agree qwen+sonnet [seconds]: neutral
 	virtual void Unknown_38(RsTrackClass *owner) {}				// +0x38 0x458670 (rs_hanim.cpp's 0x459FE0 hands its channel to owner)  // NAME 3 agree qwen+sonnet [owner]: neutral

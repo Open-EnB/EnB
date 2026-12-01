@@ -1,0 +1,31 @@
+HYPOTHESIS = ("FX5 f3 (0x794A90): the client's X move stops at a boundary before the Normalize loads (0x794E8E) with no "
+              "jump target in the final code: a block boundary of the source that leaves no branch: the copy in a do / "
+              "while (0), under a constant condition, in a one-pass loop, before a label; the rotation and copy, or the "
+              "normalised copy, inside an inline helper (an inlined body's end).")
+FILE = 'app/client/camctrl_pland.cpp'
+SYMBOL = ''
+ADDRESS = 0x794A90
+ANCH = '// @0x794A90'
+A = '\tVector3 rotated = Unknown_Rotate(ship_tm, tangent1); tangent1 = rotated; //'
+B = '\tVector3 normalized = rotated; normalized.Normalize(); //'
+R = '\tVector3 rotated = Unknown_Rotate(ship_tm, tangent1); '
+H1 = 'static inline void Unknown_Rotate_Into(const Matrix3D &tm, Vector3 &v) { v = Unknown_Rotate(tm, v); } '
+H2 = 'static inline void Unknown_Rotate_To(const Matrix3D &tm, const Vector3 &v, Vector3 *out) { *out = Unknown_Rotate(tm, v); } '
+H3 = 'static inline Vector3 Unknown_Normalized(const Vector3 &v) { Vector3 n = v; n.Normalize(); return(n); } '
+H4 = 'static inline const Vector3 &Unknown_Rotate_Ref(const Matrix3D &tm, Vector3 &v) { v = Unknown_Rotate(tm, v); return(v); } '
+FORMS = {
+    'w1': [(A, R + 'do { tangent1 = rotated; } while (0); //')],
+    'w2': [(A, R + 'if (1) { tangent1 = rotated; } //')],
+    'w4': [(A, R + 'tangent1 = rotated; if (0) { tangent1.X = 0.0f; } //')],
+    'w5': [(A, R + 'for (;;) { tangent1 = rotated; break; } //')],
+    'w6': [(A, R + 'switch (0) { default: tangent1 = rotated; } //')],
+    'w7': [(A, R + 'tangent1 = rotated; goto unknown_next; unknown_next: //')],
+    'w8': [(ANCH, H1 + ANCH), (A, '\tUnknown_Rotate_Into(ship_tm, tangent1); //'), (B, '\tVector3 normalized = tangent1; normalized.Normalize(); //')],
+    'w9': [(ANCH, H2 + ANCH), (A, '\tUnknown_Rotate_To(ship_tm, tangent1, &tangent1); //'), (B, '\tVector3 normalized = tangent1; normalized.Normalize(); //')],
+    'w10': [(ANCH, H4 + ANCH), (A, '\t//'), (B, '\tVector3 normalized = Unknown_Rotate_Ref(ship_tm, tangent1); normalized.Normalize(); //')],
+    'w11': [(ANCH, H3 + ANCH), (B, '\tVector3 normalized = Unknown_Normalized(rotated); //')],
+    'w12': [(ANCH, H3 + ANCH), (A, '\ttangent1 = Unknown_Rotate(ship_tm, tangent1); //'), (B, '\tVector3 normalized = Unknown_Normalized(tangent1); //')],
+    'w13': [(A, '\tdo { tangent1 = Unknown_Rotate(ship_tm, tangent1); } while (0); //'), (B, '\tVector3 normalized = tangent1; normalized.Normalize(); //')],
+    'w14': [(A, R + 'tangent1 = rotated; //'), (B, '\tVector3 normalized = rotated; do { normalized.Normalize(); } while (0); //')],
+    'w15': [(ANCH, H2 + ANCH), (A, '\tVector3 rotated; Unknown_Rotate_To(ship_tm, tangent1, &rotated); tangent1 = rotated; //')],
+}

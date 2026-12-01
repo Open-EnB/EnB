@@ -12,9 +12,9 @@ Unknown70E2E0Class::Unknown70E2E0Class(ClientClass *client, int type, unsigned i
 }
 
 // 0x70E330
-int Unknown70E2E0Class::Unknown_44()
+Unknown70E2E0Class *Unknown70E2E0Class::Unknown_44()
 {
-	return((int)this);
+	return(this);
 }
 
 // 0x70E380 (scalar deleting 0x70E350)

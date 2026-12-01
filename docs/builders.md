@@ -142,7 +142,9 @@ before placing (`docs/data/triage.md`).
 4. Calls you made (D246; one line each: what, and the client's evidence), then proposals for the coordinator
    (what reaches past your item; a recommendation each), then any input only the user can supply.
 5. New traps for workflow.md §3 (the coordinator files them).
-6. What's left and the best next lead. Confirm the tree is clean of your work and VMs released.
+6. What's left and the best next lead. Confirm the tree is clean of your work and VMs released, and give the
+   result of `python tools/vc6/wt.py bring-over <id> --target run/<date> --preflight-only` (seconds; it runs the
+   landing's naming, conflict, record-loss and stand-in checks without the lock).
 7. Model and approximate tokens used (the coordinator logs them, §4).
 8. The naming pass's lines (the `naming` skill's Report section).
 

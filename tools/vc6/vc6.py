@@ -14,6 +14,9 @@ Several identical VMs (clones) can be used at once: each is addressed by IP (clo
 computer name, so names are not reliable), has its own sync cache, and a thread chooses its VM
 with use_host(). Without a hosts file, ENB_VC6_HOST or the first discovered VM is used.
 
+A sync or compile holds its VM (vm_lock: an OS lock on %TEMP%\\enb_vc6_vmlocks\\<ip>.lock, freed when the
+process dies), so two processes never share a VM's sync.tar, alias junction and sync cache at once (TL2).
+
 Paths given to compile must be under C:\\EnBDevelopment. Configuration: docs/toolchain.md §1.1.
 
 Local mode (ENB_VC6_LOCAL=1): the tools run inside a build VM, on its own copy of the tree
@@ -125,6 +128,122 @@ def under_root(path):
     return full, rel
 
 
+VM_LOCK_WAIT = int(os.environ.get('ENB_VM_LOCK_WAIT', '3600'))  # seconds a compile waits for its VM
+
+
+def _vm_lock_dir():
+    return os.path.join(os.environ.get('TEMP', '.'), 'enb_vc6_vmlocks')
+
+
+class vm_lock:
+    """Hold the VM this thread works with for a sync or a compile (TL2, 2026-11-30): two processes on one VM
+    collide on its sync.tar, the e:\\build\\beta\\G alias junction (H7) and subst. A leased VM is one process's,
+    so this never waits then; it does when a run without a lease (vc6_hosts.json's VMs) meets a leased one, or a
+    lease is shared by hand. An OS byte-range lock on %TEMP%\\enb_vc6_vmlocks\\<ip>.lock (%TEMP% is the sync
+    cache's scope too): released by the OS when the process dies, so never stale. Re-entrant per thread and host;
+    a second thread of the same process on the same VM waits like another process. Local mode: no lock."""
+    _held = threading.local()
+    _mutexes = {}               # host -> threading.Lock: threads of one process (POSIX locks are per process)
+    _mutexes_guard = threading.Lock()
+    OFFSET = 1 << 20            # the locked byte, past the holder line others read
+
+    @classmethod
+    def _mutex(cls, host):
+        with cls._mutexes_guard:
+            return cls._mutexes.setdefault(host, threading.Lock())
+
+    def __init__(self, host=None):
+        self.host = host
+        self.f = None
+
+    def __enter__(self):
+        if LOCAL:
+            return self
+        self.host = self.host or current_host()
+        held = self._held.__dict__.setdefault('hosts', {})
+        if held.get(self.host):
+            held[self.host] += 1
+            return self
+        # Another thread of this process first: fcntl locks are per process on POSIX (a second thread would get
+        # the byte at once, and its close of the file would drop the holder's lock); msvcrt's are per handle.
+        t0 = time.time()
+        mutex = self._mutex(self.host)
+        if not mutex.acquire(blocking=False):
+            print(f'vc6: VM {self.host} in use by another thread of this process; waiting', flush=True)
+            if not mutex.acquire(timeout=VM_LOCK_WAIT):
+                raise SystemExit(f'vc6: VM {self.host} still in use by another thread after {VM_LOCK_WAIT} s')
+        d = _vm_lock_dir()
+        os.makedirs(d, exist_ok=True)
+        path = os.path.join(d, self.host.split('@')[-1] + '.lock')
+        f = open(path, 'a+b')
+        said = False
+        while not _try_lock(f, self.OFFSET):
+            if not said:
+                try:
+                    with open(path, 'rb') as r:
+                        who = r.read(300).decode('latin1', 'replace').strip()
+                except OSError:
+                    who = '?'
+                print(f'vc6: VM {self.host} in use by another process ({who}); waiting', flush=True)
+                said = True
+            if time.time() - t0 > VM_LOCK_WAIT:
+                f.close()
+                mutex.release()
+                raise SystemExit(f'vc6: VM {self.host} still in use after {VM_LOCK_WAIT} s ({path})')
+            time.sleep(0.5)
+        try:
+            f.seek(0)
+            f.truncate()
+            f.write(f'pid {os.getpid()} since {time.strftime("%H:%M:%S")}: {" ".join(sys.argv)[:200]}'.encode(
+                'latin1', 'replace'))
+            f.flush()
+        except OSError:
+            pass
+        self.f = f
+        held[self.host] = 1
+        return self
+
+    def __exit__(self, *exc):
+        if LOCAL:
+            return False
+        held = self._held.__dict__.setdefault('hosts', {})
+        held[self.host] -= 1
+        if held[self.host] == 0:
+            del held[self.host]
+            if self.f:
+                _unlock(self.f, self.OFFSET)
+                self.f.close()
+            self._mutex(self.host).release()
+        return False
+
+
+def _try_lock(f, offset):
+    try:
+        if os.name == 'nt':
+            import msvcrt
+            f.seek(offset)
+            msvcrt.locking(f.fileno(), msvcrt.LK_NBLCK, 1)
+        else:
+            import fcntl
+            fcntl.lockf(f, fcntl.LOCK_EX | fcntl.LOCK_NB, 1, offset)
+        return True
+    except OSError:
+        return False
+
+
+def _unlock(f, offset):
+    try:
+        if os.name == 'nt':
+            import msvcrt
+            f.seek(offset)
+            msvcrt.locking(f.fileno(), msvcrt.LK_UNLCK, 1)
+        else:
+            import fcntl
+            fcntl.lockf(f, fcntl.LOCK_UN, 1, offset)
+    except OSError:
+        pass
+
+
 def sync_cache_path():
     return os.path.join(os.environ.get('TEMP', '.'), 'enb_vc6_synccache_' + current_host().split('@')[-1] + '.json')
 
@@ -134,10 +253,15 @@ def sync(dirs):
 
     Only files changed since the last sync are sent (a local cache of size and mtime per file),
     and files deleted locally are deleted in the VM too. Delete the cache file to force a full
-    sync (for example after reverting the VM to a checkpoint).
+    sync (for example after reverting the VM to a checkpoint). Under the VM's lock (vm_lock).
     """
     if LOCAL:
         return 0
+    with vm_lock():
+        return _sync(dirs)
+
+
+def _sync(dirs):
     try:
         cache = json.load(open(sync_cache_path()))
     except (OSError, ValueError):
@@ -178,7 +302,10 @@ def sync(dirs):
     for i in range(0, len(removed), 40):
         files = ' '.join('"' + ROOT + BS + k.replace('/', BS) + '"' for k in removed[i:i + 40])
         ssh(f'cmd /c del /q {files} 2>nul', check=False)
-    json.dump(cache, open(sync_cache_path(), 'w', newline='\n'))
+    tmp = sync_cache_path() + f'.{os.getpid()}_{threading.get_ident()}.tmp'
+    with open(tmp, 'w', newline='\n') as f:
+        json.dump(cache, f)
+    os.replace(tmp, sync_cache_path())      # a reader never sees half a cache
     return count
 
 
@@ -209,6 +336,11 @@ def compile_sources(sources, includes=(), defines=None, flags=DEFAULT_FLAGS, out
     source_alias=(local_dir, alias): name the sources under local_dir to cl as alias\\... instead,
     so __FILE__ is the alias path (E&B's app: `e:\\build\\beta\\G` for the repository root, the
     client's __FILE__ strings). See _alias_setup."""
+    with vm_lock():
+        return _compile_sources(sources, includes, defines, flags, out, extra_sync, source_alias)
+
+
+def _compile_sources(sources, includes, defines, flags, out, extra_sync, source_alias):
     defines = DEFAULT_DEFINES if defines is None else defines
     srcs = [under_root(s) for s in sources]
     incs = [under_root(i) for i in includes]

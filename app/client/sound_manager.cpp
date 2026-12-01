@@ -20,7 +20,7 @@ SoundManagerQueueEntryStruct::~SoundManagerQueueEntryStruct()
 		Name = NULL;
 	}
 }
-#pragma inline_depth(0)
+#pragma inline_depth(0)	// the closure 0x75AB50 calls deque(const allocator &) 0x75B4B0 out of line (the notes at the end)
 // 0x75AB10
 SoundManagerClass::SoundManagerClass()
 {

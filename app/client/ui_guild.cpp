@@ -303,19 +303,19 @@ bool UIGuildClass::Process_Input(int key)
 			return(true);
 		case 11:
 			SoundLibrary::Play_2D_Sound("Roll_Select02b.wav", 2);
-			((ClientClass *)Client)->Send_Packet(&ClientChatPacketClass(((ClientClass *)Client)->Get_Avatar_ID(), "/gc leave", 3, NULL));
+			Client->Send_Packet(&ClientChatPacketClass(Client->Get_Avatar_ID(), "/gc leave", 3, NULL));
 			return(true);
 		case 6:
 			SoundLibrary::Play_2D_Sound("Roll_Select02b.wav", 2);
-			((ClientClass *)Client)->Send_Packet(&ClientChatPacketClass(((ClientClass *)Client)->Get_Avatar_ID(), "/gc disband", 3, NULL));
+			Client->Send_Packet(&ClientChatPacketClass(Client->Get_Avatar_ID(), "/gc disband", 3, NULL));
 			return(true);
 		case 9:
 			SoundLibrary::Play_2D_Sound("Roll_Select02b.wav", 2);
-			((ClientClass *)Client)->Send_Packet(&ClientChatPacketClass(((ClientClass *)Client)->Get_Avatar_ID(), "/gc publicstats on", 3, NULL));
+			Client->Send_Packet(&ClientChatPacketClass(Client->Get_Avatar_ID(), "/gc publicstats on", 3, NULL));
 			return(true);
 		case 10:
 			SoundLibrary::Play_2D_Sound("Roll_Select02b.wav", 2);
-			((ClientClass *)Client)->Send_Packet(&ClientChatPacketClass(((ClientClass *)Client)->Get_Avatar_ID(), "/gc publicstats off", 3, NULL));
+			Client->Send_Packet(&ClientChatPacketClass(Client->Get_Avatar_ID(), "/gc publicstats off", 3, NULL));
 			return(true);
 		case 15:
 		case 16:
@@ -492,16 +492,16 @@ void UIGuildClass::Unknown_81B610(int key)
 		std::string name = SortedMembers[Selection]->Name;
 		switch (key) {
 			case 3:
-				((ClientClass *)Client)->Send_Packet(&ClientChatPacketClass(((ClientClass *)Client)->Get_Avatar_ID(), (char *)Format_String("/gc remove %s", name.c_str()).c_str(), 3, NULL));
+				Client->Send_Packet(&ClientChatPacketClass(Client->Get_Avatar_ID(), (char *)Format_String("/gc remove %s", name.c_str()).c_str(), 3, NULL));
 				break;
 			case 4:
-				((ClientClass *)Client)->Send_Packet(&ClientChatPacketClass(((ClientClass *)Client)->Get_Avatar_ID(), (char *)Format_String("/gc promote %s", name.c_str()).c_str(), 3, NULL));
+				Client->Send_Packet(&ClientChatPacketClass(Client->Get_Avatar_ID(), (char *)Format_String("/gc promote %s", name.c_str()).c_str(), 3, NULL));
 				break;
 			case 5:
-				((ClientClass *)Client)->Send_Packet(&ClientChatPacketClass(((ClientClass *)Client)->Get_Avatar_ID(), (char *)Format_String("/gc demote %s", name.c_str()).c_str(), 3, NULL));
+				Client->Send_Packet(&ClientChatPacketClass(Client->Get_Avatar_ID(), (char *)Format_String("/gc demote %s", name.c_str()).c_str(), 3, NULL));
 				break;
 			case 12:
-				((ClientClass *)Client)->Send_Packet(&ClientChatPacketClass(((ClientClass *)Client)->Get_Avatar_ID(), (char *)Format_String("/gc contributions %s", name.c_str()).c_str(), 3, NULL));
+				Client->Send_Packet(&ClientChatPacketClass(Client->Get_Avatar_ID(), (char *)Format_String("/gc contributions %s", name.c_str()).c_str(), 3, NULL));
 				if (GuildListWindow->Is_Active()) {
 					GuildListWindow->Deactivate();
 				}
@@ -561,13 +561,13 @@ void UIGuildClass::Update_Buttons(bool on)
 // 0x81BF40
 void UIGuildClass::Request_Member_List()
 {
-	((ClientClass *)Client)->Send_Packet(&ClientChatPacketClass(((ClientClass *)Client)->Get_Avatar_ID(), "/gc list all", 3, NULL));
+	Client->Send_Packet(&ClientChatPacketClass(Client->Get_Avatar_ID(), "/gc list all", 3, NULL));
 }
 
 // 0x81BFD0
 void UIGuildClass::Request_Rank_Names()
 {
-	((ClientClass *)Client)->Send_Packet(&GuildRankNamesRequestClientPacket(((ClientClass *)Client)->Get_Avatar_ID()));
+	Client->Send_Packet(&GuildRankNamesRequestClientPacket(Client->Get_Avatar_ID()));
 }
 
 // 0x81C060
@@ -650,22 +650,22 @@ void UIGuildClass::Unknown_81CB90()
 		if (state == 2) {
 			switch (Unknown0C8) {
 				case 2:
-				((ClientClass *)Client)->Send_Packet(&ClientChatPacketClass(((ClientClass *)Client)->Get_Avatar_ID(), (char *)Format_String("/gc recruit %s", entry->Unknown_64A240()).c_str(), 3, NULL));
+				Client->Send_Packet(&ClientChatPacketClass(Client->Get_Avatar_ID(), (char *)Format_String("/gc recruit %s", entry->Unknown_64A240()).c_str(), 3, NULL));
 					break;
 				case 13:
-				((ClientClass *)Client)->Send_Packet(&ClientChatPacketClass(((ClientClass *)Client)->Get_Avatar_ID(), (char *)Format_String("/gc stats %s", entry->Unknown_64A240()).c_str(), 3, NULL));
+				Client->Send_Packet(&ClientChatPacketClass(Client->Get_Avatar_ID(), (char *)Format_String("/gc stats %s", entry->Unknown_64A240()).c_str(), 3, NULL));
 					if (GuildListWindow->Is_Active()) {
 						GuildListWindow->Deactivate();
 					}
 					break;
 				case 8:
-				((ClientClass *)Client)->Send_Packet(&ClientChatPacketClass(((ClientClass *)Client)->Get_Avatar_ID(), (char *)Format_String("/gc message %s", entry->Unknown_64A240()).c_str(), 3, NULL));
+				Client->Send_Packet(&ClientChatPacketClass(Client->Get_Avatar_ID(), (char *)Format_String("/gc message %s", entry->Unknown_64A240()).c_str(), 3, NULL));
 					break;
 				case 7:
-				((ClientClass *)Client)->Send_Packet(&ClientChatPacketClass(((ClientClass *)Client)->Get_Avatar_ID(), (char *)Format_String("/gc tag %s \"%s\"", SortedMembers[Selection]->Name.c_str(), entry->Unknown_64A240()).c_str(), 3, NULL));
+				Client->Send_Packet(&ClientChatPacketClass(Client->Get_Avatar_ID(), (char *)Format_String("/gc tag %s \"%s\"", SortedMembers[Selection]->Name.c_str(), entry->Unknown_64A240()).c_str(), 3, NULL));
 					break;
 				case 24:
-				((ClientClass *)Client)->Send_Packet(&ClientChatPacketClass(((ClientClass *)Client)->Get_Avatar_ID(), (char *)Format_String("/gc create %s", entry->Unknown_64A240()).c_str(), 3, NULL));
+				Client->Send_Packet(&ClientChatPacketClass(Client->Get_Avatar_ID(), (char *)Format_String("/gc create %s", entry->Unknown_64A240()).c_str(), 3, NULL));
 					break;
 			}
 		}
@@ -683,7 +683,7 @@ void UIGuildClass::Unknown_81CB90()
 void UIGuildClass::Request_All_Contributions()
 {
 	for (int i = 0; i < (int)SortedMembers.size(); i++) {
-		((ClientClass *)Client)->Send_Packet(&ClientChatPacketClass(((ClientClass *)Client)->Get_Avatar_ID(), (char *)Format_String("/gc contributions %s", SortedMembers[i]->Name.c_str()).c_str(), 3, NULL));
+		Client->Send_Packet(&ClientChatPacketClass(Client->Get_Avatar_ID(), (char *)Format_String("/gc contributions %s", SortedMembers[i]->Name.c_str()).c_str(), 3, NULL));
 	}
 }
 

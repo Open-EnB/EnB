@@ -74,7 +74,7 @@ enum ItemInfoEnum  // NAME 3 agree qwen+sonnet: the asserts' ITEM_INFO_NONE / NU
 // One field: which one, and its value by the field's type (_ItemField's table in item_info.cpp)
 struct ItemFieldStruct  // NAME 3 agree qwen+sonnet: the asserts' 'field->ItemInfo' and '_ItemField'
 {
-	int ItemInfo;																						// +0x00 (the client's 'field->ItemInfo')
+	ItemInfoEnum ItemInfo;																						// +0x00 (the client's 'field->ItemInfo')  // NAME 5 assert: the client's 'field->ItemInfo' (typed ItemInfoEnum, was int)
 	union {
 		int Int;																						// +0x04  // NAME 2: its type
 		float Float;																					// +0x04  // NAME 2: its type
