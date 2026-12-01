@@ -147,14 +147,14 @@ void UIRefineryClass::Unknown_7C(UIViewClass *view, bool arg)
 	ResultStrip->Unknown_7C(view, arg);
 }
 
-static inline int Refinery_Player_Id(SpaceClientClass *sclient) { return sclient->PlayerID; }  // NAME 2: the player id read as an inline accessor (as ui_manu.cpp's Manu_Player_Id)
+// (the player id through client.h's Get_Unknown1138(), the accessor 0x74EDB0 reads; BD1, was an inline helper of this file)
 
 // @0x5EC270
 void UIRefineryClass::Activate()
 {
 	Unknown_Find_Field<DeltaTemplateClass<int> >(NULL, *(AuxDataName *)this); Unknown_Find_Field<DeltaTemplateClass<int> >(NULL, *(AuxDataName *)this); Unknown_Find_Field<DeltaTemplateClass<int> >(NULL, *(AuxDataName *)this);	// not the client's (D130): dead finds spending the inline budget the client spent (it calls 0x5ED310 out of line here; 2 are not enough)
 	SpaceClientClass *sclient = Client->As_Space_Client();
-	((ClientClass *)Client)->Send_Packet(&ManufactureItemCatagoryPacketClass(Refinery_Player_Id(sclient), 4));
+	((ClientClass *)Client)->Send_Packet(&ManufactureItemCatagoryPacketClass(sclient->Get_Unknown1138(), 4));
 	if (State == UI_CLOSED) {
 		InterfaceSortScopeClass scope(this);
 		State = UI_OPEN;
@@ -190,8 +190,8 @@ void UIRefineryClass::Deactivate()
 	State = UI_CLOSED;
 	StarbaseView->Unknown_69DC60();
 	SpaceClientClass *sclient = Client->As_Space_Client();
-	((ClientClass *)Client)->Send_Packet(&ManufactureActionPacketClass(Refinery_Player_Id(sclient), 0));
-	((ClientClass *)Client)->Send_Packet(&ManufactureItemCatagoryPacketClass(Refinery_Player_Id(sclient), 0));
+	((ClientClass *)Client)->Send_Packet(&ManufactureActionPacketClass(sclient->Get_Unknown1138(), 0));
+	((ClientClass *)Client)->Send_Packet(&ManufactureItemCatagoryPacketClass(sclient->Get_Unknown1138(), 0));
 	Unknown0B4->Deactivate();
 	ResultStrip->Deactivate();
 	if (Unknown0AFC) {
@@ -541,7 +541,7 @@ void UIRefineryClass::Unknown_5ED470()
 void UIRefineryClass::Send_Item_ID(int item_id)
 {
 	if (item_id != -1) {
-		((ClientClass *)Client)->Send_Packet(&RefinerySetItemIDPacketClass(Refinery_Player_Id(Client->As_Space_Client()), item_id));
+		((ClientClass *)Client)->Send_Packet(&RefinerySetItemIDPacketClass(Client->As_Space_Client()->Get_Unknown1138(), item_id));
 		Unknown0AF0 = 1;
 		RequestedItemID = item_id;
 	}
@@ -552,7 +552,7 @@ void UIRefineryClass::Unknown_5ED5F0()
 {
 	int pick = SelectedRow;
 	if (pick >= 0) {
-		((ClientClass *)Client)->Send_Packet(&ManufactureActionPacketClass(Refinery_Player_Id(Client->As_Space_Client()), 2));
+		((ClientClass *)Client)->Send_Packet(&ManufactureActionPacketClass(Client->As_Space_Client()->Get_Unknown1138(), 2));
 		Unknown0AF0 = 3;
 		Unknown0BC[2]->Enable(false);
 		Unknown0BC[3]->Enable(false);
@@ -569,7 +569,7 @@ void UIRefineryClass::Refine_Stack()
 {
 	int pick = SelectedRow;
 	if (pick >= 0) {
-		((ClientClass *)Client)->Send_Packet(&ManufactureActionPacketClass(Refinery_Player_Id(Client->As_Space_Client()), 3));
+		((ClientClass *)Client)->Send_Packet(&ManufactureActionPacketClass(Client->As_Space_Client()->Get_Unknown1138(), 3));
 		Unknown0AF0 = 3;
 		Unknown0BC[2]->Enable(false);
 		Unknown0BC[3]->Enable(false);
