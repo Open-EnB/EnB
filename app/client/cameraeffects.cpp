@@ -1,5 +1,5 @@
 // Earth & Beyond client (reconstruction): app\Client\cameraeffects.cpp. Notes at the end of the file.
-#define __CAMERAEFFECTS_MEMBERS	// sclient.h's CameraEffectsClass as an SList (the other files see slots by number)
+
 #include "co.h"
 #include "sclient.h"
 #include "ww3d.h"

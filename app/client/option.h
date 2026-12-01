@@ -100,6 +100,7 @@ public:
 	void Set_Defaults(SpaceClientClass *client);						// 0x7F1AD0  // NAME 2: what it does
 	void Load(__int64 character_id, SpaceClientClass *client);		// 0x7F84F0 (ClientTaskClass's 0x766350)  // NAME 2: what it does
 	void Save();											// 0x7F8EF0  // NAME 2: what it does
+	int Get_Character_ID() const { return(CharacterID); }	// +0x78 read (inline: ui_log.cpp's log file names, 'player%d_log-%d.ini')  // NAME 2 builder: what it returns
 
 	BoolOptionStruct *Find_Bool(const char *name);			// 0x7F9520  // NAME 2: what it does
 	IntOptionStruct *Find_Int(const char *name);			// 0x7F9550  // NAME 3 agree qwen+sonnet: what it does
@@ -127,7 +128,7 @@ private:
 	std::hash_map<std::string, FloatOptionStruct *> Floats;			// +0x30  // NAME 3 agree qwen+sonnet: what it holds
 	std::hash_map<std::string, Vector3OptionStruct *> Vectors;		// +0x48  // NAME 3 agree qwen+sonnet; was Vector3s: what it holds
 	std::hash_map<std::string, StringOptionStruct *> Strings;		// +0x60  // NAME 3 agree qwen+sonnet: what it holds
-	public: int CharacterID;										// +0x78: the character's id modulo 1000000000 (the file name; ui_log.cpp's 0x5ABCC0 / 0x5AC0D0 read it inline)  // NAME 3 agree qwen+sonnet: what it holds
+	int CharacterID;										// +0x78: the character's id modulo 1000000000 (the file name; ui_log.cpp's 0x5ABCC0 / 0x5AC0D0 read it inline, through Get_Character_ID)  // NAME 3 agree qwen+sonnet: what it holds
 };
 
 #endif //__OPTION_H

@@ -1,5 +1,5 @@
 // Earth & Beyond client (reconstruction): app\client\ui_hdamg.cpp. Notes at the end of the file.
-#define __DELTA_ARRAY_MEMBERS	// delta_array.h's Get_Value
+
 #include "ui_hdamg.h"
 #include "co.h"
 #include "rendobj.h"

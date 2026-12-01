@@ -2,7 +2,7 @@
 #include <stdio.h>
 #include <string.h>
 #include "sclient.h"
-#define __CHARVIEW_AVSEL_MEMBERS	// charview.h's and avatar.h's accessors for this file (tsk_login.h includes charview.h)
+
 #include "tasks\tsk_login.h"
 #include "rendobj.h"
 #include "camera.h"

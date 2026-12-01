@@ -125,7 +125,7 @@ class AABoxClass;
 
 
 
-#define __CHARVIEW_AVSEL_MEMBERS	// charview.h's accessors for ui_avsel.cpp and this file (Peek_Unknown194, Set_Unknown1CD, Get_Unknown3A4, Set_Avatar_Description)
+
 #include "tasks\tsk_login.h"	// LoginTaskClass (the window's +0x90); it includes charview.h
 
 

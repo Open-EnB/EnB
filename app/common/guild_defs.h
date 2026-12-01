@@ -5,9 +5,9 @@
 **	whose __FILE__ is 0xBA9AB8; no assert names the header)
 **
 **	A guild member's rank and its text converters (guild_defs.cpp, 0x83D7D0-0x83D8B5). aux_roots.h
-**	includes this header for the Player root's GuildRank field; it sees only what it declared before
-**	(its declaration count moves the SYMBOL_PAD windows, workflow.md 3.4), the rest is behind
-**	__GUILD_DEFS_ALL.
+**	includes this header for the Player root's GuildRank field. Every file sees every declaration
+**	(the __GUILD_DEFS_ALL guard, a pad-window device, went in run 2026-11-30).
+**
 */
 
 #if defined(_MSC_VER)
@@ -23,11 +23,11 @@ const char *Type_Name(GuildRankType value);	// 0x83D8B0 ('GuildRankType')
 bool String_To_Value(const char *text, GuildRankType *value);	// 0x83D7D0
 char *Value_To_String(char *buf, int size, GuildRankType value);	// 0x83D860
 
-#ifdef __GUILD_DEFS_ALL	// guild_defs.cpp only (aux_roots.cpp's declaration count, above)
+
 
 // The ranks String_To_Value lets through: -1 (none, also what it stores for a number out of range) to 9.
 enum { GUILD_RANK_NONE = -1, NUM_GUILD_RANKS = 10 };	// NAME 3 agree qwen+sonnet [NUM_GUILD_RANKS, GUILD_RANK_NONE 1 neutral]: what they bound (no client string names them)
 
-#endif
+
 
 #endif

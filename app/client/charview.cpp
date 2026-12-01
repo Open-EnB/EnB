@@ -113,7 +113,7 @@ static inline EnvMapManagerClass *Unknown_Inline_Env_Maps(CharacterViewClass *vi
 #include "ui_combobox.h"	// (ui_registration.h's members use UIComboBoxClass)
 #include "textgadg.h"
 #include "gd_uimesh.h"
-#define __UI_REGISTRATION_MEMBERS	// ui_registration.h's classes (RegistrationInterface)
+
 #include "ui_registration.h"	// RegistrationInterface (0x5EF0B0): modes 9-12
 
 

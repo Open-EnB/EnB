@@ -33,7 +33,7 @@
 #include "fontsys_cursor.h"
 #include "local_interface_sort.h"
 #include "tutorial_manager.h"
-#define __UI_REGISTRATION_MEMBERS
+
 #include "ui_registration.h"
 #include "unknown_7cef30.h"
 inline SubsBundleStruct::~SubsBundleStruct() {}	// visible here (one line: the asserts' __LINE__): ~RegistrationUnknown568Struct 0x449CC0 inlines it and its unwind calls the COMDAT 0x60A3E0

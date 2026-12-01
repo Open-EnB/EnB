@@ -1,5 +1,5 @@
 // Earth & Beyond client (reconstruction): app\Client\ui_trade.cpp. Notes at the end of the file.
-#define __UI_TRADE_MEMBERS	// sclient.h's ViewUnknown34Class::Unknown_5896C0
+
 #define __INTRFACE_MEMBERS	// intrface.h's typed +0x4C / +0x58 (InterfaceUnknown58Class, intrlist.cpp's)
 #include <stdio.h>
 #include <string.h>

@@ -1,6 +1,6 @@
 // Earth & Beyond client (reconstruction): the views' message box, sclient.h's ViewUnknown34Class (client 0x587570-0x589D20).
 // File PROVISIONAL (D137): no string; after the gadget run 0x585780- and before ui_dynamicwindow.cpp (0x58A030). Notes at the end.
-#define __UI_TRADE_MEMBERS	// sclient.h's ViewUnknown34Class::Unknown_5896C0 (defined here)
+
 #include "sclient.h"
 #include "dynamic_window_class.h"
 // fontmanager.h (with fontdatabase.h; its 0xBE67B8 is tsk_game.h's since P-H12-3)

@@ -71,11 +71,11 @@ public:
 	void Unknown_571470(bool force);					// 0x571470: the entry's text into the line  // NAME 3 agree qwen+sonnet [force]: neutral
 	void Unknown_5715F0(bool on, bool force);			// 0x5715F0: the entry line shown or hidden  // NAME 3 agree qwen+sonnet [force, on 1 neutral]: neutral
 	ChatWindowClass *Unknown_571810(unsigned int index);	// 0x571810 (out of line, uncalled: the file's callers inline it)  // NAME 1 [index]: neutral
-#ifdef __UI_CHAT_WINDOW_MEMBERS	// ui_chat_window.cpp only: the other files see the old declaration, which keeps sclient.cpp's pad window (0x701D70 / 0x758210)
+
 	Vector3 &Get_Line_Color(Vector3 &color, const Unknown67D430EntryStruct &entry);	// 0x5719A0 (FAIL_IFs '!client', '!sclient' ll.612 / 615: the line type's colour, written into the caller's slot: (1, 1, 1) before the tests)  // NAME 3 agree qwen+sonnet [color 1 neutral, entry 1 neutral]; was Unknown_5719A0: neutral
-#else
-	Vector3 Get_Line_Color(const Unknown67D430EntryStruct &entry);	// (as the other files see it; not called outside ui_chat_window.cpp)	// NAME 3 agree qwen+sonnet; was Unknown_5719A0
-#endif
+
+
+
 	void Unknown_571A70(ChatViewportStruct *vp);		// 0x571A70 (FAIL_IF '!vp' l.625: the rectangle from the bones)  // NAME 2 builder [vp]: the FAIL_IF's
 
 	ChatHistoryClass *ChatHistory;					// +0xA0  // NAME 3 agree qwen+sonnet: the assert's '!ChatHistory'

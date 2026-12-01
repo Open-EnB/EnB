@@ -1,5 +1,5 @@
 // Earth & Beyond client (reconstruction): app\packets\pkclientchat.cpp. Notes at the end of the file.
-#define __CHATGADG_MEMBERS
+
 #include "pkclientchat.h"
 #include "..\shared\chat_edit_stream.h"
 #include <stdio.h>

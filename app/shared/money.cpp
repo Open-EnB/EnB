@@ -4,7 +4,7 @@
 // (no <iostream>: the client's money object has no ios_base::Init / _Winit initialisers, only <string>'s)
 #include <string>
 #include "g_assert.h"
-#define __MONEY_MEMBERS
+
 #include "money.h"
 #include "money_operators.h"
 #include "unknown_4a1590.h"

@@ -170,9 +170,9 @@ public:
 	void Update_Browser();								// 0x588870 (UIViewClass's +0x14 0x65B470: the HTML box's browser)	// NAME 3 agree qwen+sonnet; was Unknown_588870
 	void Unknown_588A70(const char *type, bool follow_mouse, const char *text, int width, bool hide_on_key, bool flush);	// 0x588A70 (102 callers; GROUP 30, DIALOG 98: "GROUP_INVITE", "OK", "YES_NO", "OK_CANCEL", "server_message")  // NAME 1 [type, follow_mouse, text, width, hide_on_key, flush]: what the function does with them
 	bool Is_HTML() { return stricmp(Type, "HTML") == 0; }	// (LoginTaskClass::Run: inline, the client computes the name in eax)  // NAME 1: what it tests
-#ifdef __UI_TRADE_MEMBERS	// ui_trade.cpp and unknown_msgbox.cpp only: a declaration sclient.cpp sees moves its pad window (0x74D990, workflow.md 3.4)
+
 	void Unknown_5896C0(const char *type);				// 0x5896C0 (ui_trade.cpp: the 'BUY_CONFIRMATION' box closed)  // NAME 1 [type]: 0x588A70's
-#endif
+
 	int Unknown_5890B0(const char *button);				// 0x5890B0 (SpaceClientClass::Do_Frame passes NULL after 'Lost connection to server.'; tsk_login.h: the button pressed)  // NAME 2 [button]: tsk_login.h's
 	// (+0x04..+0x50: gclass.h's GClass slots)
 	virtual void Activate();							// +0x58 0x588480 (shown, when it has options)  // NAME 2 d24: override of the NAME 5 virtual
@@ -384,7 +384,7 @@ public:
 	void Unknown_493D00(const Vector3 &dir);			// 0x493D00 (Update: minus the sun's direction)  // NAME 1 [dir]: what Update passes
 };
 
-#ifdef __CAMERAEFFECTS_MEMBERS	// cameraeffects.cpp only: the declarations other files see keep sclient.cpp's SEND_SYMBOL_PAD window (and 0x6A1180 / 0x5E9410) where they were (workflow.md 3.4); the same layout and table
+
 // what the main view's +0x48 points to (0x28 bytes, constructor 0x6E2BD0; slot +0x14 calls its +0x34): the camera
 // effects, an SList of them (its table 0xAFFDDC: SList's slots 0x6E4000-0x6E46C0, then +0x34; the implicit
 // destructor's deleting copy 0x6E2C10 calls SList's 0x6E2C40)
@@ -403,28 +403,28 @@ public:
 	Vector3 Unknown18;									// +0x18 (cameraeffects.cpp's effects add to it: 0x6E3710, 0x6E3B60)
 	bool Unknown24;										// +0x24 (the same set it when they add; the constructor 0x6E2BD0 clears it)
 };
-#else
-// what the main view's +0x48 points to (0x28 bytes, constructor 0x6E2BD0; slot +0x14 calls its +0x34)
-class CameraEffectsClass	// NAME 2 d24: class-from-file (D24) for cameraeffects.cpp (0x6E32E0's; the member's name CameraEffects)
-{
-public:
-	CameraEffectsClass(MainViewClass *view, SpaceClientClass *client);	// 0x6E2BD0  // NAME 1 [view, client]: what the main view passes
-	virtual ~CameraEffectsClass();					// +0x00 (deleting; the main view's Shutdown 0x50C2F0)
-	virtual void Unknown_04(); virtual void Unknown_08(); virtual void Unknown_0C();
-	virtual void Unknown_10(class CameraEffectClass *effect);	// +0x10 (each effect registers itself: cameraeffects.cpp's 0x6E37F0)  // NAME 1 [effect]: neutral
-	virtual void Unknown_14(); virtual void Unknown_18(); virtual void Unknown_1C();
-	virtual void Unknown_20(); virtual void Unknown_24(); virtual void Unknown_28(); virtual void Unknown_2C();
-	virtual void Unknown_30();
-	virtual void Unknown_34();							// +0x34 (the main view's slot +0x14)
-	void Add_Effect(int type, float amount, float time);	// 0x6E32E0 (the scripted movie's Shake_Camera passes 3)  // NAME 3 agree qwen+sonnet [type 1 neutral, amount 1 neutral, time 1 neutral]; was Unknown_6E32E0: what Shake_Camera passes
 
-	char Unknown04[0x10 - 0x04];
-	SpaceClientClass *Client;									// +0x10 (the constructor's client; 0x6E37F0 reads its ship's shield)  // NAME 2: what it holds
-	char Unknown14[0x18 - 0x14];
-	Vector3 Unknown18;									// +0x18 (cameraeffects.cpp's effects add to it: 0x6E3710, 0x6E3B60)
-	bool Unknown24;										// +0x24 (the same set it when they add; the constructor 0x6E2BD0 clears it)
-};
-#endif
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 // what the main view's +0x1D4 points to (0x50C690 makes it with a layer of the base's +0x1C scene and +0x20 camera):
 // ui_buff.cpp's buff display (ui_buff.h; 0xEC bytes, constructor 0x5608D0)

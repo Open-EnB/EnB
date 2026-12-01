@@ -2,7 +2,7 @@
 #include <stdio.h>
 #include <string.h>
 #include <string>
-#define __CHATGADG_MEMBERS	// pkclientchat.h's 0x878D90
+
 #include "chatgadg.h"
 #include "sclient.h"
 #include "client.h"

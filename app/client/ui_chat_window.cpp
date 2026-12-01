@@ -1,6 +1,6 @@
 // Earth & Beyond client (reconstruction): app\Client\ui_chat_window.cpp. Notes at the end of the file.
 #define __INTRFACE_MEMBERS
-#define __UI_CHAT_WINDOW_MEMBERS	// ui_chat_window.h's 0x5719A0 as this file defines it (the other files keep sclient.cpp's pad window)
+
 #include <stdio.h>
 #include "ui_chat_window.h"
 #include "client.h"

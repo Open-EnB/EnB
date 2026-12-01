@@ -284,7 +284,7 @@ static void Unknown_740050(const char *text, const char *delimiters, unsigned ma
 // The font database Init asks: sclient.h's SClientFontDatabaseClass (fontdatabase.cpp's at 0xBE67BC; the options
 // at 0xBE8B38 are option.h's OptionManagerClass::Instance)
 
-#define __CHATGADG_MEMBERS	// pkclientchat.h's 0x878D90: the tells' chat stream (0x749590, 0x749A70)
+
 
 
 
