@@ -1,0 +1,345 @@
+{
+  "base": "4a725254ded8fb59340603eb11c2bacb041059d8",
+  "source_sha256": {
+    "app/client/scriptedmovie.cpp": "103dc9005f1cc80a5d89a69c3fa59048c6d1be7a854af907a939714778823c52",
+    "app/client/sclient.h": "3c225a152e4895022e8be54c39279d939220edd3c5affad6187fc01d856cdd7e"
+  },
+  "recorded_master_pairs": 43218,
+  "rebuilt_before": 43225,
+  "rebuilt_after": 43225,
+  "comparison": {
+    "gained": [
+      [
+        "app",
+        "co",
+        "0x7014B0"
+      ],
+      [
+        "app",
+        "co",
+        "0x701D70"
+      ],
+      [
+        "app",
+        "co",
+        "0x702240"
+      ],
+      [
+        "app",
+        "co",
+        "0x7045F0"
+      ],
+      [
+        "app",
+        "fontdatabase",
+        "0x6C38F0"
+      ],
+      [
+        "app",
+        "sclient",
+        "0x701D70"
+      ],
+      [
+        "app",
+        "sclient",
+        "0x702240"
+      ],
+      [
+        "app",
+        "sclient",
+        "0x758210"
+      ],
+      [
+        "app",
+        "scriptedmovie",
+        "0x80AD60"
+      ],
+      [
+        "app",
+        "scriptedmovie",
+        "0x80ADB0"
+      ],
+      [
+        "app",
+        "ui_option_quit",
+        "0x5CE830"
+      ]
+    ],
+    "raw_lost": [
+      [
+        "app",
+        "co",
+        "0x6FB1E0"
+      ],
+      [
+        "app",
+        "nav_list_builder",
+        "0x7B7EF0"
+      ],
+      [
+        "app",
+        "scriptedmovie",
+        "0x899D40"
+      ],
+      [
+        "app",
+        "scriptedmovie",
+        "0x899DB0"
+      ]
+    ],
+    "lost": [
+      [
+        "app",
+        "scriptedmovie",
+        "0x899D40"
+      ],
+      [
+        "app",
+        "scriptedmovie",
+        "0x899DB0"
+      ]
+    ],
+    "corrected": [
+      [
+        {
+          "address": "0x7B7EF0",
+          "lib": "app",
+          "file": "nav_list_builder",
+          "moved_to": null,
+          "decision": "D203",
+          "note": "NavListBuilderClass::Unknown_7B7EF0; D203 (the user, on P-RS1-1): exact only with the exact text of the headers nav_list_builder.cpp includes; a near miss, not a pair to protect: other work editing those headers may drop it (attempts.csv row)."
+        },
+        [
+          "app",
+          "nav_list_builder",
+          "0x7B7EF0"
+        ]
+      ]
+    ],
+    "pad_held": [
+      [
+        "app",
+        "co",
+        "0x6FB1E0"
+      ]
+    ],
+    "moves": [
+      [
+        "app",
+        "scriptedmovie",
+        [
+          [
+            "app",
+            "pkloungenpc"
+          ]
+        ],
+        "0x899D40"
+      ],
+      [
+        "app",
+        "scriptedmovie",
+        [
+          [
+            "app",
+            "pkloungenpc"
+          ]
+        ],
+        "0x899DB0"
+      ]
+    ],
+    "outright": [],
+    "symbol_gained": [],
+    "symbol_lost": []
+  },
+  "rebuilt_comparison": {
+    "gained": [
+      [
+        "app",
+        "scriptedmovie",
+        "0x80AD60"
+      ],
+      [
+        "app",
+        "scriptedmovie",
+        "0x80ADB0"
+      ],
+      [
+        "app",
+        "shiputils",
+        "0x812390"
+      ],
+      [
+        "app",
+        "ui_registration",
+        "0x5F3770"
+      ]
+    ],
+    "raw_lost": [
+      [
+        "app",
+        "nav_list_builder",
+        "0x7B7EF0"
+      ],
+      [
+        "app",
+        "sbaseview",
+        "0x6A1180"
+      ],
+      [
+        "app",
+        "scriptedmovie",
+        "0x899D40"
+      ],
+      [
+        "app",
+        "scriptedmovie",
+        "0x899DB0"
+      ]
+    ],
+    "lost": [
+      [
+        "app",
+        "scriptedmovie",
+        "0x899D40"
+      ],
+      [
+        "app",
+        "scriptedmovie",
+        "0x899DB0"
+      ]
+    ],
+    "corrected": [
+      [
+        {
+          "address": "0x7B7EF0",
+          "lib": "app",
+          "file": "nav_list_builder",
+          "moved_to": null,
+          "decision": "D203",
+          "note": "NavListBuilderClass::Unknown_7B7EF0; D203 (the user, on P-RS1-1): exact only with the exact text of the headers nav_list_builder.cpp includes; a near miss, not a pair to protect: other work editing those headers may drop it (attempts.csv row)."
+        },
+        [
+          "app",
+          "nav_list_builder",
+          "0x7B7EF0"
+        ]
+      ],
+      [
+        {
+          "address": "0x6A1180",
+          "lib": "app",
+          "file": "sbaseview",
+          "moved_to": null,
+          "decision": "D203",
+          "note": "A near miss (D203): 0x6A1180 holds only while every file compiled before sbaseview.cpp in the one cl process keeps its header text: one added enum constant in a class charview.cpp includes flips its ecx / edx register tie (8 rows at 0x6A1379, frame_count / frame_allocs before the Format pushes). Lost by ui_shipcust.h's Unknown220[3] -> three members, the client's init-order stores at +0x220 / 0x224 / 0x228 that make 0x622180 ShipCustomizeInterface's ctor exact (run 2026-11-27 night, B6x). Regain: a Format form whose registers do not depend on the earlier files."
+        },
+        [
+          "app",
+          "sbaseview",
+          "0x6A1180"
+        ]
+      ]
+    ],
+    "pad_held": [],
+    "moves": [
+      [
+        "app",
+        "scriptedmovie",
+        [
+          [
+            "app",
+            "pkloungenpc"
+          ]
+        ],
+        "0x899D40"
+      ],
+      [
+        "app",
+        "scriptedmovie",
+        [
+          [
+            "app",
+            "pkloungenpc"
+          ]
+        ],
+        "0x899DB0"
+      ]
+    ],
+    "outright": [],
+    "symbol_gained": [],
+    "symbol_lost": []
+  },
+  "old_exact_app_graphs": 32346,
+  "unchanged_graphs": 32342,
+  "known_changes": [
+    {
+      "unit": "app/client/nav_list_builder.cpp",
+      "symbol": "?Build_Path@NavigationListBuilder@@QAE_NMPAVClientObjectClass@@0@Z",
+      "addresses": [
+        "0x7B7EF0"
+      ]
+    },
+    {
+      "unit": "app/client/sbaseview.cpp",
+      "symbol": "?Unknown_6A1180@StarbaseViewClass@@QAEXXZ",
+      "addresses": [
+        "0x6A1180"
+      ]
+    },
+    {
+      "unit": "app/client/scriptedmovie.cpp",
+      "symbol": "?_Ucopy@?$vector@UScriptedMovieCameraStruct@@V?$allocator@UScriptedMovieCameraStruct@@@std@@@std@@IAEPAUScriptedMovieCameraStruct@@PBU3@0PAU3@@Z",
+      "addresses": [
+        "0x899D40"
+      ]
+    },
+    {
+      "unit": "app/client/scriptedmovie.cpp",
+      "symbol": "?_Ufill@?$vector@UScriptedMovieCameraStruct@@V?$allocator@UScriptedMovieCameraStruct@@@std@@@std@@IAEXPAUScriptedMovieCameraStruct@@IABU3@@Z",
+      "addresses": [
+        "0x899DB0"
+      ]
+    }
+  ],
+  "metadata_artifacts": {
+    "tree": "/home/dev/Projects/EnB/.work/claim-407-after403/metadata-tree",
+    "updated": [
+      {
+        "path": "docs/data/called.json",
+        "sha256": "d068be4129abe066e5dce603df2084e5a758cc457a0d43fe2f4a98f3fe29af87"
+      },
+      {
+        "path": "docs/data/imports/app/co.json",
+        "sha256": "6e5eb262409fe755a36b4ab93c5173e6646670c46979540f0b4ea550f42b7a6c"
+      },
+      {
+        "path": "docs/data/imports/app/fontdatabase.json",
+        "sha256": "c62e6908ee0d1130c25058d9bd8666afff46478d6f47147cc422a147f0903be1"
+      },
+      {
+        "path": "docs/data/imports/app/nav_list_builder.json",
+        "sha256": "c7bd71fa82bece5c129d3996f4e03b21a3c1debcb23df0904c3d130c99202b27"
+      },
+      {
+        "path": "docs/data/imports/app/sclient.json",
+        "sha256": "c58b4a6434ba7348028bc63fdcb6833bcc662c52f433a3e1c94f9ea468f7834f"
+      },
+      {
+        "path": "docs/data/imports/app/scriptedmovie.json",
+        "sha256": "a8f98f98af03baaf249b9ffbd7058d0e4eb571b2ca9bb356e745782b84892f5d"
+      },
+      {
+        "path": "docs/data/imports/app/ui_option_quit.json",
+        "sha256": "482a00359a58d25474395417c6c971c6f705be0a4e44830bea6d1de88244b113"
+      }
+    ],
+    "removed": [],
+    "document_regeneration": false,
+    "scope": "Canonical ledger.save_state and verify.save_called outputs; no working-tree updates."
+  },
+  "before_result": "/home/dev/Projects/EnB/.git/local-vc6-preflight/cache/builds/152d83fa054ea5072168d5fff19018a0a27b440aaf11d588649920c0131df7df/result.json",
+  "after_result": "/home/dev/Projects/EnB/.work/claim-407-after403/metadata-result/result.json",
+  "app_sources": 761,
+  "primary_helpers_full_audit": true,
+  "policy": "Only2D66movesunaccepted; masteralreadyrecordsUI/Shipunderpadpolicy;9extra candidatecreditsalreadyinrebuiltbaseline(notoursourcework)."
+}
