@@ -2580,6 +2580,10 @@ Edit scripts:
 * **A split-suspect class row can rest on one wrong anchor** (a t1c-ptrref hit with a pointer where STL's
   signature has `const T &`): re-hash with the real signature before treating it as two classes; a wrong anchor
   is retracted in a scratch state and settled with `loop.py --state` (gapguess skips anchors).
+* **slotrename.py misses receivers typed by a template parameter** (`T *t`, a copy template's `to->`) and
+  `Children[i]->` (a `vector<DeltaItem *>` element) without listing them UNRESOLVED: only the compile shows them.
+  declcensus gives each bracket entry to one declaration: a one-line multi-function helper that repeats a
+  parameter name needs one entry per occurrence. tryvariants.py refuses app/client files: use tryv2.py.
 * **Run the doc generators only after a merge's conflicts are resolved and staged:** while the index still
   holds a file's three conflict stages, `names.py` and `notexact.py` read each of them (PR #403's merge of
   master: names-review.md tripled rows, 1,492 duplicate lines, not-exact.md 234 entries for 224) and the
