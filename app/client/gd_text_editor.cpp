@@ -441,7 +441,7 @@ bool TextEditorGadget::Cursor_Down(bool update)
 	if (CursorLine + 1 < LineCount) {
 		int rest = strlen(Split->Get(CursorLine)) - CursorColumn;
 		int next = strlen(Split->Get(CursorLine + 1));
-		int move;
+		int move;	// NAME 2 builder: the cursor move
 		if (CursorColumn >= next) {
 			move = next + rest;
 		} else {

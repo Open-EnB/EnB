@@ -103,7 +103,7 @@ void HullDamageDisplayClass::Update()
 	if (Object) {
 		DeltaContainer *aux = (DeltaContainer *)Object->AuxData;
 		AuxDataName name("VisibleQuadrantDamagePercent");
-		DeltaArrayClass<float> *damage = Unknown_Find_Set_Field<DeltaArrayClass<float> >(aux, name);
+		DeltaArrayClass<float> *damage = Unknown_Find_Set_Field<DeltaArrayClass<float> >(aux, name);	// NAME 2 builder: the quadrants' damage
 		if (damage) {
 			for (int i = 0; i < 4; i++) {
 				float value = WWMath::Clamp(damage->Get_Value(i), 0.0f, 1.0f);
@@ -179,7 +179,7 @@ void UIHullDamageQuadrantClass::Set(float damage, bool immediate)
 	Last = damage;
 	Offset.Update_Changed(WW3D::Get_Frame_Time());
 	Vector2 uv;
-	float current = Offset.Current;
+	float current = Offset.Current;	// NAME 2 builder: the offset now
 	uv.Set(current, 0.0f);
 	Mapper0->Set_Current_UV_Offset(uv);
 	Mapper1->Set_Current_UV_Offset(uv);

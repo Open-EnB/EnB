@@ -304,7 +304,7 @@ void ProjectionSceneClass::Add_Static_Receiver(RenderObjClass * obj)
 
 				G_ASSERT(cull);
 			}
-			ProjectorReceiverCullClass * receiver = (ProjectorReceiverCullClass *)cull; StaticCullingSystem->Add_Object(receiver);
+			ProjectorReceiverCullClass * receiver = (ProjectorReceiverCullClass *)cull; StaticCullingSystem->Add_Object(receiver);	// NAME 2 builder
 		}
 	}
 }
@@ -323,7 +323,7 @@ void ProjectionSceneClass::Add_Dynamic_Receiver(RenderObjClass * obj)
 
 				G_ASSERT(cull);
 			}
-			ProjectorReceiverCullClass * receiver = (ProjectorReceiverCullClass *)cull; DynamicCullingSystem->Add_Object(receiver);
+			ProjectorReceiverCullClass * receiver = (ProjectorReceiverCullClass *)cull; DynamicCullingSystem->Add_Object(receiver);	// NAME 2 builder
 		}
 	}
 }
