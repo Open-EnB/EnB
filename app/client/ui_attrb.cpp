@@ -100,7 +100,7 @@
 
 #include "..\common\chartemplate.h"
 template<class C> inline C *Unknown_If_Set(C *t) { if (t && t->Unknown70) return(t); return(NULL); }	// NAME 2 builder [t 2 builder]: t when it is set (+0x70), else NULL
-template<class C> inline C *Unknown_Find_Set(DeltaContainer *root, const char *name) { AuxDataName n(name); return(Unknown_If_Set<C>(Unknown_Find_Field<C>(root, n))); }	// NAME 2 builder [root 2 builder, name 2 builder]: the set field named name; the check one inline level below the find keeps the null merge unthreaded (0x547C20, 0x547FD0)
+template<class C> inline C *Unknown_Find_Set(DeltaContainer *root, const char *name) { AuxDataName aux_name(name); return(Unknown_If_Set<C>(Unknown_Find_Field<C>(root, aux_name))); }	// NAME 2 builder [root 2 builder, name 2 builder, aux_name 2 builder]: the set field named name; the check one inline level below the find keeps the null merge unthreaded (0x547C20, 0x547FD0)
 // auxdata.h's find, set (+0x70) or changed since (+0x70 above 1), else NULL
 template<class C> inline C *Unknown_Find_Valid(DeltaContainer *root, const char *name) { AuxDataName n(name); C *t = Unknown_Find_Field<C>(root, n); if (t && t->Unknown70) return(t); return(NULL); }	// NAME 1: neutral (D10), as ui_avatar_cust.cpp's
 template<class C> inline C *Unknown_Find_Changed(DeltaContainer *root, const char *name) { AuxDataName n(name); C *t = Unknown_Find_Field<C>(root, n); if (t && t->Unknown70 > 1) return(t); return(NULL); }	// NAME 1: neutral (D10), as ui_avatar_cust.cpp's
