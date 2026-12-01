@@ -400,7 +400,7 @@ class SoundLibBridgeClass : public SoundLibraryBridgeClass	// NAME 2: what it do
 public:
 	virtual void Play_3D_Audio(const char *name, const Matrix3D &tm) { SoundLibrary::Play_3D_Sound(name, tm, 2, 1.0F); }	// 0x440280
 	virtual void Play_2D_Audio(const char *name) { SoundLibrary::Play_2D_Sound(name, 2); }	// 0x4402B0
-	virtual void Stop_Playing_Audio(const char *name) {}	// not in the client's vtable (two slots)
+
 };
 static SoundLibBridgeClass TheSoundLibraryBridge;		// 0xBDAC40  // NAME 3 agree qwen+sonnet; was _Bridge: what it holds
 
@@ -881,8 +881,8 @@ int SoundLibrary::_DefaultMaxInstances = 4;	// NAME 3 agree qwen+sonnet
 **	the tree's protected members reachable; no code of their own). The volumes eased with
 **	WWMath::Min / Max into a third local; the dialog's release written out (no REF_PTR_RELEASE: the
 **	client tests nothing after the state check).
-**	SoundLibBridgeClass implements the tree's three-slot SoundLibraryBridgeClass; the client's vtable
-**	has two slots (no Stop_Playing_Audio): ww3d2's header is newer than E&B's.
+**	SoundLibBridgeClass implements SoundLibraryBridgeClass's two slots, as the client's vtable 0xAE74EC
+**	has them (ww3d2's header without Zero Hour's Stop_Playing_Audio, PAD2 2026-11-30).
 **	Callers: 0x526DE0 (Init, Shutdown), 0x435390 / 0x435610 / 0x435AE0 (Play_2D_Sound, Play_3D_Sound),
 **	0x64D770 / 0x67CBD0 (Play_Dialog), 0x744690 (Update), 0x766350 (Apply_Volumes, tsk_game.cpp's
 **	Unknown_43FD70), 0x7675D0 / 0x8008B0 (Flush_Playlist, tsk_login.cpp's Unknown_43FA80); no caller
