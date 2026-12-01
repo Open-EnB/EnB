@@ -473,7 +473,7 @@ static int UIAvatrEnvMaps[3] = { 100003, 100004, 100002 };	// 0xB7B128: the envi
 // 0x5543C0 / 0x554478; the +0x1BC pair's inline constructor holds the AvatarDescriptionClass this / EH state after +0x1C0 as the client
 // 0x553AF0
 AvatarCreationInterface::AvatarCreationInterface(UIViewClass *view, LayerClass *layer, bool keep) :
-	InterfaceClass(view, (int)layer->Peek_Scene()),
+	InterfaceClass(view, layer->Peek_Scene()),
 	Unknown084((UIMeshClass *)layer),
 	Unknown088(3),
 	Unknown08C(NULL),

@@ -78,7 +78,7 @@ class SceneClass;
 class InterfaceClass : public GClass, public RefCountClass  // NAME 3 agree qwen+sonnet: (2 d24) / by convention (D24) from the client's intrface.cpp (constructors 0x540A90 / 0x540D30, table 0xAEEF98)
 {
 public:
-	InterfaceClass(UIViewClass *view, int unknown);										// 0x540A90 (+0x48 the view, +0x44 the second, referenced)  // NAME 3 agree qwen+sonnet [view 2 builder, unknown 1 neutral]: the member's assert '!View' / neutral
+	InterfaceClass(UIViewClass *view, SceneClass *scene);										// 0x540A90 (+0x48 the view, +0x44 the scene, referenced)  // NAME 3 agree qwen+sonnet [view 2 builder, scene 2 builder]: the member's; scene was int unknown, 14 callers pass a layer's Peek_Scene() assert '!View' / neutral
 	virtual ~InterfaceClass();																// 0x540E90 (slot 0x540D00; G_ASSERT '!View')
 	static SignalMap &Get_Signal_Map();													// 0x540A20: the function-local static 0xBE5AF0 (the chat panel's, chat window's and font option's events)  // NAME 2: as GadgetClass's and ControlKeysManager's
 	virtual void Unknown_54() { Initialize(); }												// 0x515690 (the slot +0x10; inline: emitted next to smouse.cpp); Init calls it after construction
@@ -103,12 +103,12 @@ public:
 	void Bring_To_Front();																	// 0x541930 (FAIL_IF '!ssl': the static sort list's 0x6DB950)	// NAME 3 agree qwen+sonnet; was Unknown_541930
 #endif
 	UIViewClass *Get_View() { return(View); }												// (map_pip.cpp's 0x692E00: the register after the load matches only so)  // NAME 3 agree qwen+sonnet: what it returns
-	SceneClass *Peek_Scene() { return((SceneClass *)Unknown44); }							// (map_pip.cpp's 0x692E00; +0x44 is what the render objects are added to)  // NAME 2: what 0x692E00 does with it
+	SceneClass *Peek_Scene() { return(Unknown44); }							// (map_pip.cpp's 0x692E00; +0x44 is what the render objects are added to)  // NAME 2: what 0x692E00 does with it
 	bool Is_Active() { return(Active); }													// (ui_group.cpp's asserts 'Get_Interface()->Is_Active()')  // NAME 3 agree qwen+sonnet: the asserts'
 	bool Is_Partially_Deactivated() { return(PartialDeactivatedGadget != NULL); }			// (ui_group.cpp's G_ASSERT line 403)  // NAME 2 builder: the assert's
 
 	ClientClass *Client;															// +0x40 (ui_line_display.cpp's assert's name; the constructor: the view's slot +0x20's +0x4C)  // NAME 2 builder: the client the window works for
-	int Unknown44;																			// +0x44: nothing is shown while it is 0 (the view's scene, slot +0x50: referenced)
+	SceneClass *Unknown44;																			// +0x44: nothing is shown while it is 0 (the view's scene, slot +0x50: referenced)  // NAME 1 neutral: the scene the windows add their render objects to (typed by the constructor's callers)
 	UIViewClass *View;																		// +0x48 (the destructor's G_ASSERT '!View')  // NAME 2 builder: the assert's
 #ifdef __INTRFACE_MEMBERS
 	// (typed here only for intrface.cpp until the windows' casts of the array, (X *)Unknown4C, take its address)

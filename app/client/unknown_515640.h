@@ -17,7 +17,7 @@
 class HeightGaugeInterfaceClass : public InterfaceClass  // NAME 3 agree qwen+sonnet; was Unknown515640Class: neutral (D10)
 {
 public:
-	HeightGaugeInterfaceClass(UIViewClass *view, int layer);					// 0x515640  // NAME 3 agree qwen+sonnet [layer, view 1 neutral]; was unknown: InterfaceClass's
+	HeightGaugeInterfaceClass(UIViewClass *view, SceneClass *scene);			// 0x515640  // NAME 3 agree qwen+sonnet [scene 2 builder, view 1 neutral]; was unknown: InterfaceClass's (scene was int layer)
 	virtual ~HeightGaugeInterfaceClass();										// 0x5157A0 (scalar deleting 0x515770; thunks 0x515A40 / 0x515A50)
 	virtual void Activate();											// +0x58 0x515840: the gauge made, then InterfaceClass's  // NAME 2 d24: override of the NAME 5 virtual
 	virtual void Deactivate();											// +0x5C 0x515930: the gauge deleted, then InterfaceClass's	// NAME 5 thunk confirmed; was Unknown_5C: override of the slot the rows name (0x40182F, 0x403D5A, 0x40508D)

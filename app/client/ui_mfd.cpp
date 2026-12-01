@@ -44,7 +44,7 @@ static const char *UIMFDButtonNames[] = {	// NAME 2: what it holds
 };
 
 MFDInterface::MFDInterface(UIViewClass *view, RenderObjClass *robj, const LayerClass &layer, int flag) :
-	InterfaceClass(view, (int)layer.Scene),
+	InterfaceClass(view, layer.Scene),
 	Unknown9C(flag),
 	RObj(NULL),
 	Layer(layer),

@@ -284,7 +284,7 @@ static inline SubsInterfaceClass *Get_Unknown1AC()  // NAME 1 [Get_Unknown1AC]: 
 
 // @0x5EF0B0 (the mode switch as the client lays it out (cmp 3 / je to the end block); the flags +0xC4..+0xCA a member struct with its own constructor (the client loads +0xD0 / +0xD4 / +0xD8's values before the +0xBC store); two dead UnknownD8 reads, D272)
 RegistrationInterface::RegistrationInterface(UIViewClass *view, LayerClass *layer, int mode) :
-	InterfaceClass(view, (int)layer->Peek_Scene()),
+	InterfaceClass(view, layer->Peek_Scene()),
 	Unknown98(""),
 	Unknown9C(""),
 	UnknownA0(""),

@@ -51,7 +51,7 @@ ViewUnknown34MessageStruct::~ViewUnknown34MessageStruct()
 
 // 0x5875C0
 ViewUnknown34Class::ViewUnknown34Class(UIViewClass *view, const LayerClass &layer) :
-	InterfaceClass(view, (int)layer.Peek_Scene()),
+	InterfaceClass(view, layer.Peek_Scene()),
 	HasOptions(false),
 	FollowMouse(false),
 	HideOnKey(false),

@@ -288,7 +288,7 @@ static const char *Unknown_B8111C[] = { "BUTTON01_FE13A", "BUTTON02_FE13A", "BUT
 // NOT EXACT: scheduling (the client clears the buttons in the member stores' run, ours before it, and loads
 // the model's address before the font manager for Add) (0x5ACB80)
 LoginInterface::LoginInterface(UIViewClass *view, LayerClass *layer) :
-	InterfaceClass(view, (int)layer->Peek_Scene()),
+	InterfaceClass(view, layer->Peek_Scene()),
 	CharacterView(NULL),
 	Task(NULL),
 	AccountMenuStep(0),

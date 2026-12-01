@@ -413,7 +413,7 @@ void LineDisplayInterface::Unknown_60()
 		}
 	}
 	LocalInterfaceSort sort(Get_Static_Sort_List(), 1);
-	text->Add((SceneClass *)Unknown44);
+	text->Add(Unknown44);
 }
 
 

@@ -172,7 +172,7 @@ bool PingInterface::Process_Input(int key)
 			}
 			Shown = true;
 			Window->Set_Center(Vector2(-320.0f, 180.0f));
-			Window->Add_To_Scene((SceneClass *)Unknown44);
+			Window->Add_To_Scene(Unknown44);
 			Unknown_5D85B0();
 			break;
 	}

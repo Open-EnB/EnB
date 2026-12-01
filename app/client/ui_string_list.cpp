@@ -32,7 +32,7 @@
 
 
 UIStringListClass::UIStringListClass(UIMeshClass *mesh, UIViewClass *view, LayerClass *layer, const char *format, bool owns_strings, int unknown) :
-	InterfaceClass(view, (int)layer->Scene),
+	InterfaceClass(view, layer->Scene),
 	TopIndex(0),
 	Unknown0B8(0),
 	OwnsStrings(owns_strings),

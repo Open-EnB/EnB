@@ -9,7 +9,7 @@
 #include "..\shared\auth_product.h"
 // 0x53AA30
 BackInterfaceClass::BackInterfaceClass(UIViewClass *view, SimpleSceneClass *scene) :
-	InterfaceClass(view, (int)scene),
+	InterfaceClass(view, scene),
 	Backdrop(NULL),
 	Override(NULL)
 {

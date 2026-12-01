@@ -59,7 +59,7 @@ static inline CameraClass *Camera_Of(CharacterViewClass *view) { return(view->Un
 
 // @0x615A50
 ShardInterface::ShardInterface(UIViewClass *view, LayerClass *layer) :
-	InterfaceClass(view, (int)layer->Peek_Scene()),
+	InterfaceClass(view, layer->Peek_Scene()),
 	CharacterView(NULL),
 	LoginTask(NULL),
 	FirstRow(0),

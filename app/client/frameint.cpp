@@ -19,7 +19,7 @@
 
 // 0x53E970
 FrameInterfaceClass::FrameInterfaceClass(UIViewClass *view, SimpleSceneClass *scene) :
-	InterfaceClass(view, (int)scene),
+	InterfaceClass(view, (SceneClass *)scene),
 	FrameRate(0.0f),
 	MinFrameRate(99.4f),
 	MaxFrameRate(0.0f)

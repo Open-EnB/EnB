@@ -292,7 +292,7 @@ class LoginTaskClass;
 
 // 0x55C650
 AvatarSelectionInterface::AvatarSelectionInterface(UIViewClass *view, LayerClass &layer) :	// a reference: retail's ...@PAVUIViewClass@@AAVLayerClass@@@Z (thunk order, IM3 / N1)
-	InterfaceClass(view, (int)layer.Peek_Scene()),
+	InterfaceClass(view, layer.Peek_Scene()),
 	CharacterView(NULL), LoginTask(NULL), Unknown08C(0), SelectedSlot(-1),
 	Unknown094(false), Unknown095(false), Unknown096(false), Unknown097(false), Unknown098(false),
 	DeleteCountdown(0), Unknown0F0(0), Unknown0F4(-1),

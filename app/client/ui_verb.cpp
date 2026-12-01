@@ -89,7 +89,7 @@ struct UIVerbButtonMatchStruct	// NAME 3 agree qwen+sonnet: neutral (D10)
 
 
 VerbInterface::VerbInterface(UIViewClass *view, const LayerClass &layer, UIMeshClass *mesh, int arg) :
-	InterfaceClass(view, (int)layer.Scene),
+	InterfaceClass(view, layer.Scene),
 	Mesh(mesh),
 	UnknownA0(arg),
 	Layer(layer),

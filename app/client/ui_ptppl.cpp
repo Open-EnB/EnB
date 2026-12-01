@@ -61,7 +61,7 @@
 
 // 0x5E09D0
 UIPTPplClass::UIPTPplClass(UIViewClass *view, LayerClass *layer) :
-	InterfaceClass(view, (int)layer->Peek_Scene()),
+	InterfaceClass(view, layer->Peek_Scene()),
 	Layer(*layer),
 	ScrollBar(NULL),
 	Unknown0C8(NULL),

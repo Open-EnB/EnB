@@ -64,9 +64,9 @@ SignalMap &InterfaceClass::Get_Signal_Map()	// 0x540A20: the interfaces' own sig
 
 
 
-InterfaceClass::InterfaceClass(UIViewClass *view, int unknown) :
+InterfaceClass::InterfaceClass(UIViewClass *view, SceneClass *scene) :
 	Client(NULL),
-	Unknown44(unknown),
+	Unknown44(scene),
 	View(view),
 	Unknown70(NULL),
 	SortMode(0),
@@ -75,7 +75,7 @@ InterfaceClass::InterfaceClass(UIViewClass *view, int unknown) :
 	PartialDeactivatedGadget(NULL)
 {
 	if (Unknown44) {
-		((RefCountClass *)Unknown44)->Add_Ref();
+		Unknown44->Add_Ref();
 	}
 	Unknown70 = new InterfaceKeyHandlerClass(this);
 	if (View) {
@@ -144,7 +144,7 @@ InterfaceClass::~InterfaceClass()
 	}
 	Unknown70->Release_Ref();
 	if (Unknown44) {
-		((RefCountClass *)Unknown44)->Release_Ref();
+		Unknown44->Release_Ref();
 		Unknown44 = 0;
 	}
 	GadgetClass::Get_Signal_Map().Remove((void *)this, this, &InterfaceClass::On_Gadget_Group_To_Front, GadgetGroupToFrontEvent(NULL));
@@ -295,7 +295,7 @@ void InterfaceClass::Unknown_7C(UIViewClass *view, bool arg)
 		if (!Client && View->Unknown_20()) {
 			Client = (ClientClass *)((Unknown65B810ViewClass *)View->Unknown_20())->Get_Client();
 		}
-		REF_PTR_SET(((RefCountClass *&)Unknown44), ((RefCountClass *)View->Unknown_50()));
+		REF_PTR_SET(Unknown44, ((SceneClass *)View->Unknown_50()));
 		Unknown64.Unknown_687360(View);
 		Unknown58.Unknown_686F10(View->Unknown_50());
 		View->Unknown_6B4940(this);
@@ -303,7 +303,7 @@ void InterfaceClass::Unknown_7C(UIViewClass *view, bool arg)
 			Activate();
 		}
 	} else {
-		REF_PTR_RELEASE(((RefCountClass *&)Unknown44));
+		REF_PTR_RELEASE(Unknown44);
 	}
 }
 

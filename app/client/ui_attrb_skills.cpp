@@ -120,7 +120,7 @@ void AttributeSkillsInterface::Unknown_54()
 	InterfaceMesh = Create_NEW(WW3DAssetManager::Get_Instance()->Create_Render_Obj("TSI12B"));
 	FAIL_IF(!InterfaceMesh) return;
 
-	Unknown58.Add_Render_Object(InterfaceMesh.Peek(), (SceneClass *)Unknown44);	// (InterfaceClass +0x58)
+	Unknown58.Add_Render_Object(InterfaceMesh.Peek(), Unknown44);	// (InterfaceClass +0x58)
 	Unknown_BE67BC->Load("fa_att.ini");
 	TheFontManager->Add(InterfaceMesh.Peek());
 

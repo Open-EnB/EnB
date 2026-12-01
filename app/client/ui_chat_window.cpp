@@ -248,7 +248,7 @@ void ChatWindowInterface::Unknown_7C(UIViewClass *view, bool arg)
 {
 	InterfaceClass::Unknown_7C(view, arg);
 	for (std::vector<ChatWinStruct *>::iterator it = ChatWindows.begin(); it != ChatWindows.end(); it++) {
-		ChatWinStruct *chat_win = *it; const int &scene = Unknown44; chat_win->ChatWindow->Change_Scene(Create_Peek((SceneClass *)scene));	// NAME 1 [scene]: neutral (D10)
+		ChatWinStruct *chat_win = *it; SceneClass * const &scene = Unknown44; chat_win->ChatWindow->Change_Scene(Create_Peek(scene));	// NAME 1 neutral [chat_win, scene]: neutral (D10)
 	}
 }
 
@@ -380,7 +380,7 @@ void ChatWindowInterface::Unknown_AC(bool is_reply)
 {
 	InterfaceSortScopeClass scope(this);
 	EntryGadget->Unknown_65E7C0(is_reply);
-	const int &scene = Unknown44; if (!UnknownB8->Peek_Scene()) UnknownB8->Add((SceneClass *)scene);	// NAME 1 [scene]: neutral (D10)
+	SceneClass * const &scene = Unknown44; if (!UnknownB8->Peek_Scene()) UnknownB8->Add(scene);	// NAME 1 [scene]: neutral (D10)
 }
 
 
@@ -515,9 +515,9 @@ void ChatWindowInterface::Unknown_5715F0(bool on, bool force)
 		InterfaceSortScopeClass scope(this);
 		DestButton->Enable(true);
 		DestButton->Unknown_8C(false);
-		const int &scene = Unknown44; if (!UnknownB8->Peek_Scene()) UnknownB8->Add((SceneClass *)scene);	// NAME 1 [scene]: neutral (D10)
+		SceneClass * const &scene = Unknown44; if (!UnknownB8->Peek_Scene()) UnknownB8->Add(scene);	// NAME 1 [scene]: neutral (D10)
 		TextBox->Set_Hidden(false);
-		EntryCursor->Set_Scene(Create_Peek((SceneClass *)scene));
+		EntryCursor->Set_Scene(Create_Peek(scene));
 	} else {
 		DestButton->Enable(false);
 		DestButton->Unknown_8C(true);

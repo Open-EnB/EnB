@@ -1196,13 +1196,13 @@ void StarmapPIPClass::Set_Coords_Mode(int mode)
 	} else if (mode > 0 && mode <= 2) {
 		LocalInterfaceSort sort(Interface.Peek());
 		if (!XPos->Peek_Scene()) {
-			XPos->Add((SceneClass *)Interface->Unknown44);
+			XPos->Add(Interface->Unknown44);
 		}
 		if (!YPos->Peek_Scene()) {
-			YPos->Add((SceneClass *)Interface->Unknown44);
+			YPos->Add(Interface->Unknown44);
 		}
 		if (!ZPos->Peek_Scene()) {
-			ZPos->Add((SceneClass *)Interface->Unknown44);
+			ZPos->Add(Interface->Unknown44);
 		}
 	} else {
 		if (XPos->Peek_Scene()) {

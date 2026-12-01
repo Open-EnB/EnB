@@ -4,8 +4,8 @@
 #include "client.h"
 
 // @0x515640
-HeightGaugeInterfaceClass::HeightGaugeInterfaceClass(UIViewClass *view, int layer) :
-	InterfaceClass(view, layer),
+HeightGaugeInterfaceClass::HeightGaugeInterfaceClass(UIViewClass *view, SceneClass *scene) :
+	InterfaceClass(view, scene),
 	Gauge(NULL)
 {
 }

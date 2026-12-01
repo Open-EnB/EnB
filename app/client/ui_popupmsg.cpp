@@ -92,7 +92,7 @@ static const char *Site_URLs[NUM_SITES] = {	// NAME 3 agree qwen+sonnet; was Unk
 
 // 0x5DB670
 Unknown5DB670InterfaceClass::Unknown5DB670InterfaceClass(UIViewClass *view, LayerClass *layer) :
-	InterfaceClass(view, (int)layer->Peek_Scene()),
+	InterfaceClass(view, layer->Peek_Scene()),
 	Layer(*layer),
 	Task(NULL),
 	CharacterView(NULL),

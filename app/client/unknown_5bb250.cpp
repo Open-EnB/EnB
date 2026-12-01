@@ -7,7 +7,7 @@
 
 // 0x5BB250
 Unknown5BB320Class::Unknown5BB320Class(UIMeshClass *mesh, UIViewClass *view, const LayerClass &layer) :
-	InterfaceClass(view, (int)layer.Peek_Scene()),
+	InterfaceClass(view, layer.Peek_Scene()),
 	InterfaceMesh(mesh),
 	Layer(layer)
 {
