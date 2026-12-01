@@ -56,7 +56,7 @@ void ShieldGadgetClass::Unknown_00()
 	if (object != NULL) {
 		DeltaContainer *aux = (DeltaContainer *)object->AuxData;
 		if (aux != NULL) {
-			DurationClass now(object->Client->CurrentTime);
+			DurationClass now(object->Client->CurrentTime);  // NAME 2 builder
 			AuxDataName name("ShieldPercent");
 			DeltaInterpolator *percent = Unknown_Find_Valid<DeltaInterpolator>(aux, name);	// NAME 3 agree qwen+sonnet
 			if (percent) {

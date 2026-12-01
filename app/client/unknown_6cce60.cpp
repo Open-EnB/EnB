@@ -64,7 +64,7 @@ void FontSys::Unknown_6CCE60()
 			Add_Dots(text);
 		}
 		const char *buf = text.Get_Buffer(text.Get_Length());
-		Font32Bit *font = Font.Peek(); font->XSpacing = font->MinXSpacing;	// FontSys is Font32Bit's friend
+		Font32Bit *font = Font.Peek(); font->XSpacing = font->MinXSpacing;	// FontSys is Font32Bit's friend  // NAME 2 builder
 		Unknown4C4 = TextTexture.Unknown_6D8DC0(&Font, buf, 0);
 		TextRect[1] = TextWidth = Font->String_Pixel_Width(buf);
 		TextRect[3] = TextHeight = Font->Get_Height();

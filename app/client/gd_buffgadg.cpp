@@ -190,7 +190,7 @@ void BuffGadgetClass::On_Frame_Update()
 {
 	float frame_time = (float)WW3D::Get_Frame_Time();
 	frame_time *= 0.001f;
-	DurationClass now(Client->CurrentTime);
+	DurationClass now(Client->CurrentTime);  // NAME 2 builder
 	DurationClass left(0);
 	if (!Unknown_666470()) {
 		left = Info.RemovalTime - now;
