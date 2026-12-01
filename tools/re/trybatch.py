@@ -44,6 +44,9 @@ the tree file's own folder put on the include list so its relative #includes sti
 found when the draft includes them (quoted, from the draft's folder) or through <>: their overlay folders go first
 on the include list; a tree header's own quoted #include of its neighbour still finds the tree's copy (VC6 searches
 the including file's folder first). The tree, the importer lock and the ledger are never touched.
+Key count: the overlay compile numbers the unit with fewer c1xx keys than verify (not yet explained; likely the
+unit's own-folder headers reached by their tree path, not the alias) (sclient.cpp: 16-19 fewer per function, TL4 2026-11-30); a function whose verdict depends on
+key % 64 (docs/data/pad-held.json) gets a warning: confirm it with verify.compile_objects or tools/vc6/keyshift.py.
 VMs (D273: the host used fully): --vms K caps them (default: one per compile); they are leased from
 pool.py under $ENB_AGENT (else trybatch-<pid>) until pool.py refuses (its cap, its memory reserve): the first waits
 up to 15 minutes (one retry), the others are taken when free (asked 4 at once: a lease takes ~37 s; a round all
@@ -91,6 +94,7 @@ D271 progress test reads that figure before the score.
 import argparse
 import collections
 import difflib
+import json
 import os
 import re
 import runpy
@@ -517,6 +521,17 @@ def defining_units(spec, read):
     got, _ = candidates(names, spec['symbol'], spec['address'], texts, index) if index else ([], '')
     units = [by_stem[s] for n in got[:4] for s in index[n][1] if s in by_stem]
     return list(dict.fromkeys(units)), marked
+
+
+def key_sensitive(addr, path=None):
+    """'' or why ADDR's verdict depends on the c1xx key count: its docs/data/pad-held.json entries (D279, D294)."""
+    try:
+        with open(path or os.path.join(REPO, 'docs', 'data', 'pad-held.json'), encoding='utf-8') as f:
+            rows = [e for e in json.load(f)['pairs'] if int(e['address'], 16) == addr]
+    except (OSError, ValueError, KeyError):
+        return ''
+    return '; '.join(f'pad-held in {e["file"]}, exact at {len(e.get("exact_shifts", []))} of 64 key shifts'
+                     for e in rows)
 
 
 def compile_unit(spec, read):
@@ -1115,6 +1130,11 @@ def run_spec(a, spec, stem, variants):
     log(f'variants {variants}; file {file}; unit {unit}; flags {flags}; lib {libdefs.lib_of(os.path.join(REPO, unit))}')
     if moved:
         log(f'FILE moved: the function is defined in {moved}')
+    held = key_sensitive(spec['address'])
+    if held:
+        print(f'trybatch: warning: 0x{spec["address"]:06X} is key-sensitive ({held}); the base and the forms compile '
+              f'at fewer c1xx keys than verify (sclient.cpp: 16-19 fewer, TL4), so a verdict here may differ from verify\'s: confirm with '
+              f'verify.compile_objects (tools/vc6/keyshift.py)', flush=True)
     forms = collections.OrderedDict([('base', [])])
     for name, form in spec['forms'].items():
         if not a.only or name in a.only:

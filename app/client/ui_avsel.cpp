@@ -2,7 +2,7 @@
 #include <stdio.h>
 #include <string.h>
 #include "sclient.h"
-#define __CHARVIEW_AVSEL_MEMBERS	// charview.h's and avatar.h's accessors for this file (tsk_login.h includes charview.h)
+
 #include "tasks\tsk_login.h"
 #include "rendobj.h"
 #include "camera.h"
@@ -292,7 +292,7 @@ class LoginTaskClass;
 
 // 0x55C650
 AvatarSelectionInterface::AvatarSelectionInterface(UIViewClass *view, LayerClass &layer) :	// a reference: retail's ...@PAVUIViewClass@@AAVLayerClass@@@Z (thunk order, IM3 / N1)
-	InterfaceClass(view, (int)layer.Peek_Scene()),
+	InterfaceClass(view, layer.Peek_Scene()),
 	CharacterView(NULL), LoginTask(NULL), Unknown08C(0), SelectedSlot(-1),
 	Unknown094(false), Unknown095(false), Unknown096(false), Unknown097(false), Unknown098(false),
 	DeleteCountdown(0), Unknown0F0(0), Unknown0F4(-1),
@@ -311,8 +311,8 @@ AvatarSelectionInterface::AvatarSelectionInterface(UIViewClass *view, LayerClass
 		AvatarGadgets[i] = NULL;
 		SlotUsed[i] = false;
 	}
-	CharacterView = (CharacterViewClass *)View->Unknown_28();
-	LoginTask = (LoginTaskClass *)CharacterView->Unknown14->Unknown_08();
+	CharacterView = View->Unknown_28();
+	LoginTask = CharacterView->Unknown14->Unknown_08();
 	CharacterView->Unknown_67A250();
 	CharacterView->Unknown_67ACE0(0);
 	CharacterView->Unknown_67AB20(0, "FE12A");
@@ -334,8 +334,8 @@ AvatarSelectionInterface::AvatarSelectionInterface(UIViewClass *view, LayerClass
 		Unknown64.Unknown_6870E0(gadget, i + 1, View, 1, 1);
 		robj->Release_Ref();
 	}
-	((ControlKeyListClass *)Unknown4C)->Add(KernelEventClass(0x1B), (void *)10);
-	((ControlKeyListClass *)Unknown4C)->Add(KernelEventClass(0x0D), (void *)7);
+	KeyList.Add(KernelEventClass(0x1B), (void *)10);
+	KeyList.Add(KernelEventClass(0x0D), (void *)7);
 	if (LoginTask->ReferralAvailable) {
 		RenderObjClass *robj = model->Get_Sub_Object_By_Name("click_me");
 		Unknown_496AE0(robj, 0);
@@ -1175,8 +1175,8 @@ void AvatarSelectionInterface::Unknown_55F760()
 	ReferralEditBox->TextChanged = true;
 	ReferralEditBox->Unknown_74(true);
 	Unknown64.Unknown_6870E0(ReferralEditBox, 4, View, 1, 0);
-	((ControlKeyListClass *)Unknown4C)->Add(KernelEventClass(0x0D), (void *)2);
-	((ControlKeyListClass *)Unknown4C)->Add(KernelEventClass(0x1B), (void *)1);
+	KeyList.Add(KernelEventClass(0x0D), (void *)2);
+	KeyList.Add(KernelEventClass(0x1B), (void *)1);
 	InterfaceClass::Activate();
 	Activate();
 }
@@ -1215,10 +1215,10 @@ void AvatarSelectionInterface::Unknown_55FBB0()
 	G_ASSERT(BuddyReferralUI);
 	model->Remove_Sub_Object(BuddyReferralUI.Peek());
 	BuddyReferralUI = NULL;
-	((ControlKeyListClass *)Unknown4C)->Remove(KernelEventClass(0x0D));
-	((ControlKeyListClass *)Unknown4C)->Remove(KernelEventClass(0x1B));
-	((ControlKeyListClass *)Unknown4C)->Add(KernelEventClass(0x0D), (void *)7);
-	((ControlKeyListClass *)Unknown4C)->Add(KernelEventClass(0x1B), (void *)10);
+	KeyList.Remove(KernelEventClass(0x0D));
+	KeyList.Remove(KernelEventClass(0x1B));
+	KeyList.Add(KernelEventClass(0x0D), (void *)7);
+	KeyList.Add(KernelEventClass(0x1B), (void *)10);
 	InterfaceClass::Activate();
 	Activate();
 }

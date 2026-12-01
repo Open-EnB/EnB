@@ -12,17 +12,17 @@
 #define __SMOUSE_H
 
 
-class RenderObjClass;
+class RenderObjClass; class SceneClass; class ClientClass;
 class SMouseDragClass;  // smouse.cpp's: what +0x2C holds (0x685190's class)
 class LoginUnknown18Class	// NAME 1: neutral (D10): what LoginTaskClass +0x18 points to (smouse.cpp's software mouse)
 {
 public:
-	LoginUnknown18Class(int unknown);					// 0x514FE0 (0x30 bytes)
+	LoginUnknown18Class(ClientClass *client);			// 0x514FE0 (0x30 bytes; SpaceClientClass::Init passes itself, LoginTaskClass 0)  // NAME 1 neutral [client 2]: what SpaceClientClass::Init passes
 	~LoginUnknown18Class();								// 0x515030
 	RenderObjClass *Create_Cursor_Model(int cursor);			// 0x515080: a Bitmap2DObjClass of the cursor's texture (0x515120 passes the cursor; ret 4, unread: +0x0C is)  // NAME 3 agree qwen+sonnet [cursor 3 agree]; was Unknown_515080: what 0x515120 passes
 	int Set_Cursor(int cursor);						// 0x515120 (the constructor passes 1): the cursor set, the old one returned  // NAME 3 agree qwen+sonnet [cursor 3 agree]; was Unknown_515120: an index into mousetbl.cpp's table 0xBE7C70
 	int Get_Cursor();								// 0x515320: the cursor (+0x0C)	// NAME 3 agree qwen+sonnet; was Unknown_515320
-	void *Set_Scene(void *scene);					// 0x515340: the scene set, the old one returned  // NAME 3 agree qwen+sonnet [scene 3 agree]; was Unknown_515340: what the callers pass (the view's slot +0x3C)
+	SceneClass *Set_Scene(SceneClass *scene);					// 0x515340: the scene set, the old one returned  // NAME 3 agree qwen+sonnet [scene 3 agree]; was Unknown_515340: what the callers pass (the view's slot +0x3C)
 	void Unknown_5153B0();								// 0x5153B0: hidden
 	void Unknown_515400();								// 0x515400: shown again
 	void Update();								// 0x515440: every LoginTaskClass::Run	// NAME 3 agree qwen+sonnet; was Unknown_515440
@@ -32,9 +32,9 @@ public:
 	float Get_X() { return(Unknown14); }				// (inline: gutter_radar.cpp's 0x7B6E40 reads it through the FPU)  // NAME 3 agree qwen+sonnet: what it does
 	float Get_Y() { return(Y); }				// (as Get_X)  // NAME 3 agree qwen+sonnet: what it does
 
-	int Unknown00;										// +0x00 (the constructor's argument)
+	ClientClass *Unknown00;								// +0x00 (the constructor's argument)  // NAME 1 neutral: the constructor's client, unread
 	RenderObjClass *CursorModel;							// +0x04: the cursor's model	// NAME 3 agree qwen+sonnet; was Unknown04
-	void *Scene;									// +0x08: the scene it is in	// NAME 3 agree qwen+sonnet; was Unknown08
+	SceneClass *Scene;								// +0x08: the scene it is in (the cursor model is Added to it)	// NAME 3 agree qwen+sonnet; was Unknown08
 	int CursorIndex;										// +0x0C: the cursor (-1: none)	// NAME 3 agree qwen+sonnet; was Unknown0C
 	int Unknown10;										// +0x10 (-1)
 	float Unknown14;									// +0x14: the pointer's x (0..1)

@@ -1,0 +1,26 @@
+HYPOTHESIS = ('FX2 g1 (0x850C70): ours keeps a zero in edi through the loop body (xor edi, edi; push edi for setDay / '
+              'setMsec, Flags and SendCount stored from it, cmp [MessageCount], edi), the client has none (immediates, '
+              'test eax, eax) and so has ebx for i and edi for n: the client\'s body holds fewer uses of the constant. '
+              'E2: Flags = n != 1 drops two and gives the client\'s homes (but a setne). Which statement is not a '
+              'literal zero: Flags |= 1, the count test, the time calls, SendCount; diagnostics dropping one each.')
+FILE = 'app/wwudp/cordcon.cpp'
+SYMBOL = ''
+ADDRESS = 0x850C70
+FL = '\t\tm.Flags = 0;\n\t\tif (n != 1) {\n\t\t\tm.Flags = 1;\n\t\t}\n'
+MC = '\t\tif (c->MessageCount == 0) {\n\t\t\tm.Flags |= 2;\n\t\t}\n'
+ST = '\t\tm.SendTime.setDay(0);\n\t\tm.SendTime.setMsec(0);\n\t\tm.SendCount = 0;\n'
+TM = '\t\tc->LastWrite = (unsigned int)time(0);\n'
+FORMS = {
+    'or1': [(FL, '\t\tm.Flags = 0;\n\t\tif (n != 1) {\n\t\t\tm.Flags |= 1;\n\t\t}\n')],
+    'not_mc': [(MC, '\t\tif (!c->MessageCount) {\n\t\t\tm.Flags |= 2;\n\t\t}\n')],
+    'mc_lt1': [(MC, '\t\tif (c->MessageCount < 1) {\n\t\t\tm.Flags |= 2;\n\t\t}\n')],
+    'or1_not_mc': [(FL, '\t\tm.Flags = 0;\n\t\tif (n != 1) {\n\t\t\tm.Flags |= 1;\n\t\t}\n'), (MC, '\t\tif (!c->MessageCount) {\n\t\t\tm.Flags |= 2;\n\t\t}\n')],
+    'time_null': [(TM, '\t\tc->LastWrite = (unsigned int)time(NULL);\n')],
+    'flags_else': [(FL, '\t\tif (n != 1) {\n\t\t\tm.Flags = 1;\n\t\t} else {\n\t\t\tm.Flags = 0;\n\t\t}\n')],
+    'flags_n': [(FL, '\t\tm.Flags = 0;\n\t\tif (n > 1) {\n\t\t\tm.Flags = 1;\n\t\t}\n\n')],
+    'd_nosc': [(ST, '\t\tm.SendTime.setDay(0);\n\t\tm.SendTime.setMsec(0);\n\n')],
+    'd_noday': [(ST, '\t\tm.SendTime.setMsec(0);\n\t\tm.SendCount = 0;\n\n')],
+    'd_nomc': [(MC, '\n\n\n')],
+    'd_flags1': [(FL, '\t\tm.Flags = 1;\n\n\n\n')],
+    'sc_first': [(ST, '\t\tm.SendCount = 0;\n\t\tm.SendTime.setDay(0);\n\t\tm.SendTime.setMsec(0);\n')],
+}

@@ -64,7 +64,7 @@ void FontSys::Unknown_6CCE60()
 			Add_Dots(text);
 		}
 		const char *buf = text.Get_Buffer(text.Get_Length());
-		Font32Bit *font = Font.Peek(); *(int *)((char *)font + 0xD28) = *(int *)((char *)font + 0xD2C);	// Font->XSpacing = Font->MinXSpacing (protected in font32bit.h)
+		Font32Bit *font = Font.Peek(); font->XSpacing = font->MinXSpacing;	// FontSys is Font32Bit's friend  // NAME 2 builder
 		Unknown4C4 = TextTexture.Unknown_6D8DC0(&Font, buf, 0);
 		TextRect[1] = TextWidth = Font->String_Pixel_Width(buf);
 		TextRect[3] = TextHeight = Font->Get_Height();
@@ -253,11 +253,10 @@ void FontSys::Unknown_6CDAB0(EffectInfoStruct *effect)
 	}
 }
 
-// Font32Bit::XSpacing (+0xD28) back to MinXSpacing (+0xD2C): the client stores it directly (both protected in
-// font32bit.h; an inline of Font32Bit's or a friend in the original).
+// Font32Bit::XSpacing (+0xD28) back to MinXSpacing (+0xD2C): the client stores it directly
 static inline void Reset_XSpacing(Font32Bit *font)
 {
-	*(int *)((char *)font + 0xD28) = *(int *)((char *)font + 0xD2C);
+	font->XSpacing = font->MinXSpacing;
 }
 
 // The text printed into +0x2D0's texture again: the layer of Change_Text's effects site (the client reads Font through
@@ -399,6 +398,13 @@ void __cdecl FontSys::Set_Text(int unknown, const char *format, ...)
 	} else {
 		Change_Text(NULL, unknown);
 	}
+}
+
+// 0x6CE4B0: no caller in the client
+void FontSys::Switch_Font()
+{
+	FontIndex = 1 - FontIndex;
+	Unknown_6CE4E0(FontIndex);
 }
 
 void FontSys::Unknown_6CE4E0(int font_index)

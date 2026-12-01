@@ -15,7 +15,7 @@
 #include "..\shared\g_assert.h"
 #include "..\input\input.h"	// Unknown_42EC60
 inline bool Is_Cockpit_Moving(MainViewClass *view) { CockpitInterface *cpit = view->Cpit; if (cpit != NULL) return(cpit->Unknown144 != 0); return(false); }	// (inline: the bool the client tests with setne)  // NAME 3 agree qwen+sonnet; was Unknown_Cpit_Moving: neutral (D10)
-// NOT EXACT: the client keeps an EH state around the new UnknownAFE0B8Class (a byte state store before Get_Bool, attempts.csv); ours has none
+inline UnknownAFE0B8Class::UnknownAFE0B8Class() : Unknown04(-1), Unknown08(-1), CellWidth(0.03125f), CellHeight(0.03125f) { G_ASSERT(CellWidth > 0.0f); }	// NAME 1: neutral (D10): the class's
 ViewButtonClass::ViewButtonClass(int x, int y, int width, int height, MainViewClass *view) :
 	RectangleGadgetClass(x, y, width, height, 0xFF),
 	View(view),
@@ -401,7 +401,6 @@ void UnknownAFE0B8Class::Unknown_04()
 	Unknown04 = -1;
 	Unknown08 = -1;
 }
-// NOT EXACT: the client's EH frame around the new (attempts.csv); ours has none
 UnknownAFE0B8Class *Unknown_6B5FD0()
 {
 	return(new UnknownAFE0B8Class);
@@ -422,9 +421,15 @@ UnknownAFE0B8Class *Unknown_6B5FD0()
 **	cockpit test is an inline with two returns (the client's setne / test); the hover branch tests 'not the avatar'
 **	first; the cursor calls are one per branch (the client pushes each and shares the call); shift is an int
 **	(and eax, 0xFF). The new UnknownAFE0B8Class carries an EH state in the client (the constructor's byte state
-**	store, 0x6B5FD0's frame) that ours lacks: tried the constructor inline in the class, inline after its callers,
-**	out of line after them, assignments in its body, Vector2i / Vector2 members, a pure base with and without a
-**	constructor, a class operator new / delete and a template factory; none gives the frame.
+**	store at 0x6B5745, 0x6B5FD0's frame with no state store): VC6 decides the new's cleanup frame after inlining
+**	(a constructor without a body at the new gives none) and drops dead state stores later, so the inlined
+**	constructor still held a call when the frame was decided. An assert that folds once the constructor's
+**	constants are known gives exactly that (FX6, 2026-12-01: 0x6B56A0 and 0x6B5FD0 exact); the assert's text is
+**	a stand-in (PROVISIONAL: the client keeps no string of it; any assert on the constructor's own values
+**	gives the same code). The constructor is defined in this file, not in the class: the client has no
+**	viewbttn.h path string, as it has pk.h's (0xB91D8C) for pk.h's dead asserts. Tried before without the
+**	frame: the constructor inline in the class, inline or out of line after its callers, assignments in its
+**	body, Vector2i / Vector2 members, a pure base, a class operator new / delete, a template factory.
 **	The client's object ends at 0x6B602D with no guarded std::ctype<unsigned short>::id initialiser: the original
 **	file never saw <string>. Ours does (sclient.h through client.h, option.h, soundlib.h), and its initialiser
 **	makes view.cpp's tail (0x6B55D0, 0x6B5620) ambiguous in the verify.

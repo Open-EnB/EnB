@@ -105,7 +105,7 @@ static const char *WingStyleNames[3] = { "WING00_buy_ship01", "WING01_buy_ship01
 
 
 
-template<class C> inline C *UIShipCust_Find_Valid(DeltaContainer *root, const char *name) { AuxDataName n(name); C *t = Unknown_Find_Field<C>(root, n); if (t && t->Unknown70) return(t); return(NULL); }	// NAME 1: neutral (D10): as ui_avatar_cust.cpp's
+// (the set-field find: auxdata.h's Unknown_Find_Set_Field; BD1, was this file's UIShipCust_Find_Valid)
 template<class C> inline C *UIShipCust_Find_Changed(DeltaContainer *root, const char *name) { AuxDataName n(name); C *t = Unknown_Find_Field<C>(root, n); if (t && t->Unknown70 > 1) return(t); return(NULL); }	// NAME 1: neutral (D10): as ui_avatar_cust.cpp's
 // 0xBB9654 is WW3D::ThumbnailEnabled (ww3d.cpp, initial true): WW3D::Set_Thumbnail_Enabled (the constructor clears it, the destructor sets it)
 
@@ -122,7 +122,7 @@ typedef SignalBaseClass::MemberCallback<GadgetClass, StarbaseShipCustomizeInterf
 // @0x6181B0
 StarbaseShipCustomizeInterface::StarbaseShipCustomizeInterface(UIViewClass *view, LayerClass &layer) :	// a reference: retail's ...@PAVUIViewClass@@AAVLayerClass@@@Z (thunk order, IM3 / N1)
 	Unknown5BB320Class(new UIMeshClass("BUY_SHIP01", 1), view, layer),
-	SBaseView((StarbaseViewClass *)view->Unknown_30()),
+	SBaseView(view->Unknown_30()),
 	Unknown234(false),
 	Unknown235(false),
 	Unknown236(false),
@@ -204,7 +204,7 @@ void StarbaseShipCustomizeInterface::Unknown_54()
 	Unknown64.Unknown_6870E0(ShipPreview, 0x33, View, 1, 0);
 	DecalLibrary = new DecalLibraryClass;
 	DecalLibrary->Load("decal_textures.ini", "decal_swatches.ini", "secret_decal_textures.ini");
-	((ControlKeyListClass *)&Unknown4C)->Add(KernelEventClass(0x1B), (void *)0x1B);
+	KeyList.Add(KernelEventClass(0x1B), (void *)0x1B);
 	Initialize();
 	Unknown_7C((UIViewClass *)SBaseView, true);
 	Unknown_61BD80(Page);
@@ -212,9 +212,9 @@ void StarbaseShipCustomizeInterface::Unknown_54()
 	TheDX8MeshRenderer.Invalidate();
 	GadgetClass::Get_Signal_Map().connect((GadgetClass *)NULL, this, &StarbaseShipCustomizeInterface::Unknown_61E730);
 	// (SignalMap's template connect: its inline layer leaves the callback's constructor 0x620BC0 out of line, as the
-	// client's; the nine dead size() reads after 0x61F1D0 keep the inline budget balanced with Get_Avatar_ID())
+	// client's; the eight dead size() reads after 0x61F1D0 (nine before BD1's sweep) keep the inline budget balanced with Get_Avatar_ID())
 
-	Unknown_61F1D0(); Gadgets.size(); Gadgets.size(); Gadgets.size(); Gadgets.size(); Gadgets.size(); Gadgets.size(); Gadgets.size(); Gadgets.size(); Gadgets.size();	// (inline: 0x61F1D0 is defined later in the file; its expansion spends VC6's inline budget so ShipCustPartClass's constructor 0x6191F0 is called out of line, as the client's)
+	Unknown_61F1D0(); Gadgets.size(); Gadgets.size(); Gadgets.size(); Gadgets.size(); Gadgets.size(); Gadgets.size(); Gadgets.size(); Gadgets.size(); 	// (inline: 0x61F1D0 is defined later in the file; its expansion spends VC6's inline budget so ShipCustPartClass's constructor 0x6191F0 is called out of line, as the client's)
 }
 
 // @0x6193A0
@@ -785,7 +785,7 @@ void StarbaseShipCustomizeInterface::Unknown_61ADA0(int id, const char *name, co
 	Gadgets.insert(std::map<int, StarbaseShipCustGadgetStruct>::value_type(id, entry));
 	Unknown64.Unknown_6870E0(button, id, View, 1, 0);
 	if (key != 0) {
-		((ControlKeyListClass *)&Unknown4C)->Add(KernelEventClass(key), (void *)id);
+		KeyList.Add(KernelEventClass(key), (void *)id);
 	}
 	sub->Release_Ref();
 }
@@ -1486,7 +1486,7 @@ void StarbaseShipCustomizeInterface::Unknown_61DBF0()
 	} Gadgets.size();	// a dead read (D272; one is enough, 2026-11-19): as ui_shipcust.cpp's 0x6280E0, it spends VC6's inline budget, so the inlined 0x61BAC0 keeps its map lookups as the client's (without them 0.47)
 }
 
-// NOT EXACT: register (0.62: the client loads the avatar id into eax, VC6 here into edx; the rest is the same)
+
 
 
 
@@ -2046,12 +2046,12 @@ void StarbaseShipCustomizeInterface::Unknown_61E8E0(bool any)
 	DeltaContainer *aux = (DeltaContainer *)Client->As_Space_Client()->AuxData;
 	DeltaTemplateClass<MoneyClass> *money;
 	if (any) {
-		money = UIShipCust_Find_Valid<DeltaTemplateClass<MoneyClass> >(aux, "Money");
+		money = Unknown_Find_Set_Field<DeltaTemplateClass<MoneyClass> >(aux, "Money");
 	} else {
 		money = UIShipCust_Find_Changed<DeltaTemplateClass<MoneyClass> >(aux, "Money");
 	}
 	if (money) {
-		Unknown320 = money->Value; Gadgets.size(); Gadgets.size(); Gadgets.size();	// dead reads (D272): with the cost line's direct append they spend what the client spent (its inline _Eos in the credits line, the cost line's append inlined; 1-2 do not)
+		Unknown320 = money->Value; Gadgets.size(); Gadgets.size();	// dead reads (D272; two with auxdata.h's find above, three with the old copy): with the cost line's direct append they spend what the client spent (its inline _Eos in the credits line, the cost line's append inlined; 1-2 do not)
 		FontSys *text = NULL;
 		switch (Page) {
 			case 0: text = TheFontManager->Get_Style("credits_buy_ship01", InterfaceMesh->Peek_Object()); break;

@@ -1,0 +1,129 @@
+Claim #392, first pass, 2026-11-30; target 0x6683D0 only.
+Result: no eligible source change. Compiler gate released to coordinator.
+Production tree, index, commits, GitHub, source snapshot and compiler headers
+were not modified. All 28 source forms compiled; no invalid compilations,
+guard failures, repeated builds, or generated-but-untested forms. Every run
+has inputs, complete input hashes, replay edits and pair deltas under
+.work/claim-392/runs/terra_NAME/. Hypotheses were written before each batch in
+.work/claim-392/terra-hypotheses.txt. The diagnostic declaration-only copy
+constructor deliberately does not link and is ineligible; all other forms
+are ordinary copy/assignment/comparator source hypotheses, subject to the
+changed construction/exception timing noted below. No patches are proposed
+for production because all target-matching variants lose existing pairs.
+
+Baseline 622 executable bytes versus retail 631; 197 versus 203 instructions;
+49 masked / 23 register-masked / 50 raw diff rows. The material call difference
+is baseline basic_string copy construction versus retail copy construction of
+the full element at 0x667A60. The client then inlines both string assignments
+and the scalar stores for first swap assignment, and calls element assignment
+for the second. Both exact callers 0x667540 and 0x667B60, the 81 original owner
+pairs, pivot destruction and EH graph are preservation obligations.
+
+Key discovery: normal memberwise copy constructor initializing both strings
+but assigning DurationClass, Magnitude and IsActive in its body, paired with
+normal element assignment that assigns ExpirationTime.Time directly, emits a
+631-byte target: 0 masked/register/raw diff rows and a native target pair.
+Run terra_ctor_strings_scalars_assign_time is the least-loss representative:
+it preserves exact element copy constructor 0x667A60 and _Construct 0x667230,
+but LOSES four original pairs: fill 0x666F20, copy_backward 0x6670A0, element
+operator= 0x667300 and _Median 0x667F70. An independent audit of that exact
+object, with baseline exact helper mapping and separately independently bound
+npos data address, passes all 631 fixed bytes, 26 target relocation edges,
+handler, FuncInfo, predecessor states and 2 cleanup states. Receipts:
+terra-four-loss-audit.json and terra-four-loss-npos.json; root's bind_npos.py
+anchors and checks the full 0xffffffff payload at 0xAE70A8. This audit proves
+target body and reference identity conditional on its named callees; it does
+NOT prove the changed callees, and the pair losses disqualify the result.
+In the four-loss form DurationClass default construction precedes body
+assignment, while strings still copy-construct in member order. A future
+accepted change must check lifetimes and exception behavior, all consumers,
+and full graph against the final source and object.
+
+Outputs grouped by exact raw target bytes AND masked pattern; names prefixed
+terra_ and independently replayable from run input.json. The grouping hashes
+and per-form losses and residues are in terra-groups.json. Relocation symbol
+names/addends are separately hashed there: matching byte hashes alone do not
+prove reference/EH identity, since local EH names may vary with compilation.
+
+622 bytes, baseline raw a9acfede38d3e0a0 masked dd2cd8138158712c:
+  assign_inline, assign_time, cmp_duration, cmp_result, ctor_assign_inline,
+  ctor_inline, ctor_outline, ctor_scalar_active, ctor_scalar_both. Their
+  losses vary: assign_inline/cmp_duration/cmp_result none; ctor_inline,
+  ctor_outline/ctor_assign_inline lose 667F70; assign_time loses 666F20,
+  6670A0, 667300; the scalar forms lose those three and 667F70.
+631 bytes, raw 547a677ec6888f96 masked 7586cc10cc9bf3ba:
+  ctor_strings_scalars_assign_time, ctor_strings_scalars_time_assign_time,
+  assign_first, assign_second, assign_both: the same four losses above;
+  ctorbody_assign_time and ctor_scalar_duration additionally lose 667230 and
+  667A60. Changing either string assignment to assign(const string&) does not
+  regain the lost pairs. Full target audit above is for the first form.
+628 bytes, raw 1b643ebee6f9bb24 masked d6654723f053337f:
+  ctor_strings_scalars and ctor_strings_scalars_time lose only 667F70;
+  ctor_assign_body and ctor_body_time lose 667230, 667A60, 667F70;
+  ctor_unresolved loses 667230, 667540, 667A60, 667F70 and gains unrelated
+  705760; declaration-only diagnostic, cannot link. Its first assignment
+  inlines the two strings but calls DurationClass assignment, unlike client.
+  All emit 47 masked / 19 register / 81 raw rows, not a target match.
+588 bytes, raw a31e6a6a5f68544f masked 91fbbc18ed4611fd:
+  ctor_time (no losses) and ctor_time_assign_time (loses 666F20, 6670A0,
+  667300); 62 / 37 / 86 rows.
+Other singletons: cmp_active 652 bytes, 44 / 37 / 48 rows; cmp_reverse 623,
+77 / 51 / 78; cmp_exp_reverse 622, 59 / 32 / 60. Each loses 667950,
+667D20, 667F70. ctor_scalar_magnitude 622, 49 / 23 / 50 loses 666F20,
+6670A0, 667230, 667300, 667A60, 667F70. assign_duration_temp 668,
+60 / 22 / 91 loses 666F20, 6670A0, 667300, 667F70.
+
+All copy and assignment changes affect a shared header; even a zero-loss
+owner-TU experiment would require all-consumer canonical proof. The apparent
+gains in this report are diagnostics, not retained improvements. Altering STL,
+forcing inline attributes, fake operations, deliberate dead reads, self-copy
+shortcuts with observable string behavior, and specializations unsupported by
+client evidence were not pursued. Current exact 667300 and 667F70 are very
+sensitive to altered inline budgets: 667300 expands both strings differently,
+while the four-loss 667F70 has 22 calls versus retail 21, 891 versus 886
+bytes and 15/9/17 rows. Candidate for new work: identify genuine evidence for
+copy/assignment implementation or source/compiler visibility that retains
+the four helpers while maintaining this target, and inspect cross-TU exact
+helpers/siblings for a demonstrated source pattern. No further independent
+evidence-backed first-pass lever remains here; spelling sweeps are not useful.
+
+Batch progression (all runs prefixed terra_): batch 1 had ctor_inline,
+ctor_outline, ctor_assign_inline, assign_inline: all baseline target, one
+loss or none. Batch 2 had cmp_duration, cmp_reverse, cmp_active, cmp_result,
+cmp_exp_reverse, ctor_unresolved, ctor_assign_body: no target solve, the
+unresolved copy/assign-body forms expose target call behavior. Batch 3 had
+assign_time, ctor_time, ctor_body_time, ctorbody_assign_time: the last gives
+the first target match with six losses. Batch 4 had ctor_time_assign_time,
+ctor_strings_scalars, ctor_strings_scalars_time,
+ctor_strings_scalars_assign_time, ctor_strings_scalars_time_assign_time:
+the last two regain 667230 and 667A60, leaving four losses. Batch 5 had
+assign_first, assign_second, assign_both, assign_duration_temp,
+ctor_scalar_active, ctor_scalar_magnitude, ctor_scalar_both,
+ctor_scalar_duration: no further collateral recovery.
+
+Four-loss collateral analysis, best form: preservation.py compares all 81
+original exact functions, complete code, relocations/addends, constant
+payloads and EH graphs. Exactly these four change; receipt
+terra-four-loss-preservation.json, detailed graph summary in
+terra-four-loss-collateral-graphs.json and per-address explain/diff scratch.
+  666F20 std::fill: 289 -> 528 bytes, 105 -> 196 instructions,
+    masked/register/raw rows 141/129/141, relocations 10 -> 20, no EH.
+  6670A0 copy_backward: 315 -> 551 bytes, 115 -> 205 instructions,
+    rows 150/141/151, relocations 10 -> 20, no EH. explain calls the first
+    offset a field-offset symptom, but the full diff shows much more string
+    assignment inlining; it is not evidence of a changed object layout.
+  667300 operator=: 414 -> 559 bytes, 157 -> 215 instructions,
+    rows 125/180/126, relocations 18 -> 26, no EH; more string code inlines
+    including _Split (18 calls instead of 10), changing reference targets.
+  667F70 _Median: 886 -> 891 bytes, 261 -> 262 instructions,
+    rows 15/9/17, relocations 38 -> 39, EH 4 -> 5 states. Its return-copy
+    expansion calls DurationClass assignment where the client stores the two
+    words directly. Existing exact comparator and caller pairs still match.
+  EH comparison follows handler/FuncInfo/predecessor/cleanup structure; for
+  _Median it detects an actual differing graph, not just internal numbering.
+
+Naming: no production declarations changed. Shared-header suggestion to root:
+BuffElementStruct is described by the client sort symbols and observed fields;
+its existing score-1 tag could be reviewed for a score-2 descriptive tag under
+the repository naming process; preserve existing score-3 field names. Naming
+changes and final census belong to the coordinator. No commits or VM leases.

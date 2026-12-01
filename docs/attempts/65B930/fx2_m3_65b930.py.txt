@@ -1,0 +1,44 @@
+HYPOTHESIS = ('FX2 m3 (0x65B930): m2\'s TRect<float> leaves one moved row: the client stores Inside = false before the '
+              'inner rectangle\'s first copy (0x65BAAE), ours before the outer one\'s: the statement follows the inner '
+              'rectangle, not the outer one. --file-check for 0x65BC20.')
+FILE = 'app/client/camctl.cpp'
+SYMBOL = ''
+ADDRESS = 0x65B930
+H = 'app/client/camctl.h'
+_src = open(r'C:/EnBDevelopment/EnB/.work/wt/FX2/app/client/camctl.cpp', encoding='utf-8').read().split('\n')
+_hdr = open(r'C:/EnBDevelopment/EnB/.work/wt/FX2/app/client/camctl.h', encoding='utf-8').read().split('\n')
+_inner = [l for l in _src if l.startswith('\tInnerRect = RectClass(')][0]
+_outer = [l for l in _src if l.startswith('\tOuterRect = RectClass(')][0]
+
+
+def rename(l):
+    for a, b in (('.Left', '.X'), ('.Top', '.Y'), ('.Right', '.Width'), ('.Bottom', '.Height')):
+        l = l.replace('InnerRect' + a, 'InnerRect' + b).replace('OuterRect' + a, 'OuterRect' + b)
+    return l
+
+
+def hunks(order):
+    out = []
+    for l in _hdr:
+        if l.startswith('\tRectClass OuterRect;') or l.startswith('\tRectClass InnerRect;'):
+            out.append((H, l, l.replace('\tRectClass ', '\tTRect<float> ', 1)))
+    for l in _src:
+        if l.startswith('//') or l.startswith('**') or l in (_inner, _outer):
+            continue
+        n = rename(l)
+        if n != l:
+            out.append((FILE, l, n))
+    o = _outer.replace('= RectClass(', '= TRect<float>(')
+    i = _inner.replace('= RectClass(', '= TRect<float>(')
+    f = '\tInside = false;'
+    old = _outer + '\n' + f + '\n' + _inner + '\n'
+    new = '\n'.join({'oif': [o, i, f], 'foi': [f, o, i], 'ofi': [o, f, i]}[order]) + '\n'
+    out.append((FILE, old, new))
+    return out
+
+
+FORMS = {
+    'inside_last': hunks('oif'),
+    'inside_first': hunks('foi'),
+    'inside_mid': hunks('ofi'),
+}

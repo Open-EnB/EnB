@@ -1,0 +1,69 @@
+Claim 394 whole-group source and object review, 2026-11-30
+
+Scope: both constructors, related owner functions, and the shared header's
+consumers; read-only review of the combined value1 overlay against immutable
+base bdc1f1f1c8e34b0162c4dade3834900ce2b93a8a. No production, compiler,
+snapshot, staging, or index edits and no compilation in this review.
+
+Recommendation: the combined form is supported by the owner-object evidence;
+retain it subject to the coordinator's fresh final-source audits and all
+consumer/pair checks. No additional target hypothesis is warranted: both
+targets already match, with unchanged source-level initialization and no
+artificial emission anchors. This is not a fresh full-library proof.
+
+The combined source moves both original initializer lists from the header to
+ordinary definitions in unknown_7294d0.cpp. No layout, type, ownership,
+operation, or assertion line moves. Replay inputs and source hashes are in
+.work/claim-394/runs/value1/input.json; the overlay hashes agree. The combined
+compiled object SHA-256 is dd45e0f638eaf5ac0612d937a1804a4bf4290ffd2d1db1d693cd27d723409877.
+The 11 baseline exact owner file/address pairs become 13 with 0x729990 and
+0x7299B0 gained, no pair or symbol-pair losses, in value1/deltas.json.
+
+I reran audit.py against that explicit object for both targets, with the
+value1 source and matches, producing group/default-audit.json and
+group/value-audit.json. The unmasked entire bodies equal retail: default 16
+bytes, value 27 bytes. Each has zero relocations, literal payload references,
+calls, exception handlers, or cleanup states; no relocation mask hides an
+operand, call receiver, addend, or external reference. Direct inspection of
+the complete retail bodies confirms default stores -1 at this+0, zero at
+this+4, returns this; value copies the integer to this+0 and the pointer from
+the reference argument to this+4, tests that pointer, increments the nonnull
+referent's +4 reference count, returns this and ret 8. This agrees with the
+actual RefCountPtr copy constructor and NDEBUG Add_Ref implementation in
+wwlib/ref_ptr.h and wwlib/refcount.h. No function call or EH graph exists in
+either constructor.
+
+I reran preservation.py on the baseline and combined objects with the
+baseline exact matches; group/preservation.json reports 11 checked, zero
+changes, no data aliases. It compares full fixed bodies and references,
+addends and payloads, including handler/FuncInfo, predecessor and cleanup
+graphs where applicable, normalizing followed EH placement. It covers
+0x42B320, 0x42F250, 0x474080, 0x4740B0, 0x729480, 0x7294B0,
+0x7294D0 factory, 0x729740 destructor, 0x729770 lookup, 0x7299E0 and
+0x729A10. This is preservation relative to the fresh baseline object, not
+independent proof that every old baseline graph matched retail. The earlier
+worker also compared combined to default1: 12 checked, zero changes.
+
+Tracked-source search finds exactly three direct header-including TUs:
+unknown_7294d0.cpp, client_lego_root.cpp and co.cpp. No tracked header
+includes it and there are no other tracked LegoModelInfoStruct uses. The
+owner lookup constructs a default static and a local; the factory and
+client_lego_root.cpp consume the lookup result; co.cpp only calls the
+factory. Neither external TU explicitly invokes either constructor, but
+return/copy/lifetime code generation must be checked in fresh builds. /Ob2
+can inline the definitions when visible in the owner TU; external TUs no
+longer have these bodies visible and cannot be assumed to inline them. Root
+is building all consumers and owns the final broad pair/graph verification.
+
+Naming: shared struct and member score-3 names remain unchanged. Candidate
+changes the old value-constructor NAME 1 annotation to NAME 2 builder, keeps
+both parameters at score 2, and adds NAME 2 to the default constructor.
+Root reviewed and approved these descriptive constructor annotations; no
+new client naming evidence or blind second vote is claimed. The naming skill
+does not require a constructor to inherit its class's score. Final census,
+names inventory and proof against final integrated hashes remain with root.
+
+Prior individual reports: .work/claim-394/terra-default-report.txt and
+.work/claim-394/terra-value-report.txt. Each compiled one meaningful form;
+no historical attempts, untested lead, or semantically rejected form was
+reported. No new function was rebuilt or compilation attempted here.

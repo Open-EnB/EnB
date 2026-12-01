@@ -5,12 +5,13 @@
                  shards' descriptions), load_state / save_state, export / split
     verify.py    `python verify.py [--lib L] [--pool K] ...`: compile, byte-match, record
     report.py    `python report.py`: docs/imports.md
-    vc6lock.py   the importer lock, the agent and its scratch folder WORK, pool_lease
+    vc6lock.py   the importer lock (global or tree scope), the agent and its scratch folder WORK, pool_lease
 
 `import importer` keeps working: every attribute resolves to the module that now holds it (looked up
 at each access, so importer.WORK follows set_agent). `python importer.py verify|report ...` forwards
 to verify.py / report.py with a deprecation note on stderr. `python importer.py lock-status` (same as
-`python vc6lock.py status`): the importer lock's holder and its first-come queue (D238).
+`python vc6lock.py status`): the importer lock's holder and its first-come queue (D238), and the worktrees'
+tree-scoped locks that are held or queued for.
 """
 import os
 import sys
@@ -36,7 +37,7 @@ def __getattr__(name):
 
 def main():
     if sys.argv[1:] == ['lock-status']:  # D238: the importer lock's holder and queue
-        for line in vc6lock.lockq.status(vc6lock.LOCK):
+        for line in vc6lock.status_lines():
             print(line)
         return
     if len(sys.argv) < 2 or sys.argv[1] not in ('verify', 'report'):

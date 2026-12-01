@@ -180,7 +180,7 @@ void Unknown68C5A0Class::Unknown_04(ClientItemPropertySpecialClass *property)
 void InventoryRenderClass::Update_Render(bool force)
 {
 	FAIL_IF(!Peek_Inv_Data()->Get_Client()) return;
-	SpaceClientClass *space_client = (SpaceClientClass *)Peek_Inv_Data()->Get_Client()->As_Space_Client();	// NAME 3 agree qwen+sonnet: its slot
+	SpaceClientClass *space_client = Peek_Inv_Data()->Get_Client()->As_Space_Client();	// NAME 3 agree qwen+sonnet: its slot
 	int slot = Get_Slot();
 	int count = 0;	// NAME 1 [count, usable, item, level, data, other, item_level, now, inv_data, done]: neutral
 	bool usable = true;
@@ -209,7 +209,7 @@ void InventoryRenderClass::Update_Render(bool force)
 				}
 			}
 			int item_level = item->TechLevel;	// NAME 2 builder
-			DurationClass now((unsigned)space_client->CurrentTime);
+			DurationClass now(space_client->CurrentTime);  // NAME 2 builder
 			if (!force && NextRefreshTime.Time <= now.Time) {
 				goto done;
 			}
@@ -638,7 +638,7 @@ void Unknown68DC20Class::Update_Render(bool force)
 	Distance = -1.0f;
 	bool flag = false;
 	FAIL_IF(!Peek_Inv_Data()->Get_Client()) return;
-	SpaceClientClass *sclient = (SpaceClientClass *)Peek_Inv_Data()->Get_Client()->As_Space_Client();
+	SpaceClientClass *sclient = Peek_Inv_Data()->Get_Client()->As_Space_Client();	// NAME 2 builder: holds Peek_Inv_Data()->Get_Client()->As_Space_Client()
 	FAIL_IF(!sclient) return;
 	InventoryRenderClass::Update_Render(force);
 	int slot = Unknown20;
@@ -736,7 +736,7 @@ void Unknown68DC20Class::Update_Render(bool force)
 	mode = 0;
 have:
 	RangeGauge->Update(Distance, Unknown70, mode, flag);
-	DurationClass now((unsigned)sclient->CurrentTime);
+	DurationClass now(sclient->CurrentTime);  // NAME 2 builder
 	ReadyTime = data->Get_Ready_Time(slot);
 	bool update = force;	// NAME 1 [update, on]: neutral
 	bool done;

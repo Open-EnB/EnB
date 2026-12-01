@@ -1,7 +1,7 @@
 {
  "ambiguous": [],
  "copy": "reconstructed",
- "description": "Rect3DClass (rect3d.h), client 0x6E2290-0x6E2B40 (__FILE__ 0xB92CE8, G_ASSERT(0) on the client's lines 92 / 100, D25): a four-vertex DynamicMeshClass rectangle in one color; NOT EXACT (D64): the constructor 0x6E2290 (inline budget) (BTN)",
+ "description": "Rect3DClass (rect3d.h), client 0x6E2290-0x6E2B40 (__FILE__ 0xB92CE8, G_ASSERT(0) on the client's lines 92 / 100, D25): a four-vertex DynamicMeshClass rectangle in one color (BTN)",
  "expected": {},
  "in_tree": [
   "0x42F250",

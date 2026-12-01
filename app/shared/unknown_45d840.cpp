@@ -30,7 +30,7 @@ RenderStateMessageClass::~RenderStateMessageClass()
 // 0x45D9B0: activated, the state hands itself and its message to the owner
 void RenderStateMessageClass::Unknown_14(RsTrackClass *owner)
 {
-	owner->Unknown_1D8((int)this, Message);
+	owner->Unknown_1D8(this, Message);
 }
 
 /*

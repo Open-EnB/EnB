@@ -159,7 +159,7 @@ void AvatarDialogClass::Activate()
 		if (reply) {
 			reply->Set_Hidden(false);
 		}
-		SpaceClientClass *sclient = ((SpaceClientClass *)((ClientClass *)Client)->As_Space_Client());
+		SpaceClientClass *sclient = Client->As_Space_Client();	// NAME 2 builder: the space client (As_Space_Client)
 		Pip->Initialize(sclient, Create_Get(InterfaceMesh->Get_Sub_Object_By_Name("PICTURE")), false);
 		Pip->Update_Avatar(Text.c_str(), 0, AvatarRObj.Peek());
 		Unknown0E0 = false;
@@ -194,7 +194,7 @@ void AvatarDialogClass::Unknown_60()
 // 0x552CD0
 bool AvatarDialogClass::Process_Input(int key)
 {
-	SpaceClientClass *sclient = ((SpaceClientClass *)((ClientClass *)Client)->As_Space_Client());
+	SpaceClientClass *sclient = Client->As_Space_Client();	// NAME 2 builder: the space client (As_Space_Client)
 	switch (key) {
 		case 1:
 		case 4:
@@ -300,7 +300,7 @@ void AvatarDialogClass::Select_Answer(int answer)
 // 0x552FC0
 void AvatarDialogClass::Unknown_552FC0(AvatarDescriptionClass *desc)
 {
-	AvatarRObj = Create_NEW(new AvatarClass(desc, 1, 0, Unknown_Inline_Env_Maps((SpaceClientClass *)((ClientClass *)Client)->As_Space_Client())));
+	AvatarRObj = Create_NEW(new AvatarClass(desc, 1, 0, Unknown_Inline_Env_Maps(Client->As_Space_Client())));
 	FAIL_IF(!AvatarRObj) return;
 
 

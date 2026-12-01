@@ -14,7 +14,7 @@
 
 // 0x64F790
 UITestClass::UITestClass(UIViewClass *view, const LayerClass &layer) :
-	InterfaceClass(view, (int)layer.Scene),
+	InterfaceClass(view, layer.Scene),
 	Windows(5),
 	Files(3),
 	Layer(layer)

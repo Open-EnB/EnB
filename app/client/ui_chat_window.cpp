@@ -1,6 +1,6 @@
 // Earth & Beyond client (reconstruction): app\Client\ui_chat_window.cpp. Notes at the end of the file.
-#define __INTRFACE_MEMBERS
-#define __UI_CHAT_WINDOW_MEMBERS	// ui_chat_window.h's 0x5719A0 as this file defines it (the other files keep sclient.cpp's pad window)
+
+
 #include <stdio.h>
 #include "ui_chat_window.h"
 #include "client.h"
@@ -119,7 +119,7 @@ void ChatWindowInterface::Unknown_54()
 	FAIL_IF(!Interface_Mesh()) return;
 	UnknownB8 = Create_NEW(new FontSys("Chat_Line", 0, NULL));
 	UnknownB8->Set_Sort_Level(10);
-	EntryCursor = Unknown_685680(this, Create_Peek((RenderObjClass *)Unknown44));
+	EntryCursor = Unknown_685680(this, Create_Peek((RenderObjClass *)Scene));
 	EntryCursor->Set_Sort_Level(9);
 	Unknown64.Unknown_6870E0(EntryGadget, 7, View, true, true);
 	Initialize();
@@ -248,7 +248,7 @@ void ChatWindowInterface::Unknown_7C(UIViewClass *view, bool arg)
 {
 	InterfaceClass::Unknown_7C(view, arg);
 	for (std::vector<ChatWinStruct *>::iterator it = ChatWindows.begin(); it != ChatWindows.end(); it++) {
-		ChatWinStruct *chat_win = *it; const int &scene = Unknown44; chat_win->ChatWindow->Change_Scene(Create_Peek((SceneClass *)scene));	// NAME 1 [scene]: neutral (D10)
+		ChatWinStruct *chat_win = *it; SceneClass * const &scene = Scene; chat_win->ChatWindow->Change_Scene(Create_Peek(scene));	// NAME 1 neutral [chat_win, scene]: neutral (D10)
 	}
 }
 
@@ -329,11 +329,11 @@ void ChatWindowInterface::Add_Keys(ControlKeysManager *manager)
 {
 
 	FAIL_IF(!manager) return;
-	manager->Add_Keys_To_List((ControlKeyListClass *)&Unknown4C, std::string("Chat Page Up"), (void *)2, 0);
-	manager->Add_Keys_To_List((ControlKeyListClass *)&Unknown4C, std::string("Chat Page Down"), (void *)3, 0);
-	manager->Add_Keys_To_List((ControlKeyListClass *)&Unknown4C, std::string("Scroll Chat Up"), (void *)4, 0);
-	manager->Add_Keys_To_List((ControlKeyListClass *)&Unknown4C, std::string("Scroll Chat Down"), (void *)5, 0);
-	manager->Add_Keys_To_List((ControlKeyListClass *)&Unknown4C, std::string("Toggle Chat Window"), (void *)6, 0);
+	manager->Add_Keys_To_List(&KeyList, std::string("Chat Page Up"), (void *)2, 0);
+	manager->Add_Keys_To_List(&KeyList, std::string("Chat Page Down"), (void *)3, 0);
+	manager->Add_Keys_To_List(&KeyList, std::string("Scroll Chat Up"), (void *)4, 0);
+	manager->Add_Keys_To_List(&KeyList, std::string("Scroll Chat Down"), (void *)5, 0);
+	manager->Add_Keys_To_List(&KeyList, std::string("Toggle Chat Window"), (void *)6, 0);
 }
 
 // 0x5708F0
@@ -341,11 +341,11 @@ void ChatWindowInterface::Remove_Control_Keys(ControlKeysManager *manager)
 {
 
 	FAIL_IF(!manager) return;
-	manager->Remove_Keys_From_List((ControlKeyListClass *)&Unknown4C, std::string("Chat Page Up"), 0);
-	manager->Remove_Keys_From_List((ControlKeyListClass *)&Unknown4C, std::string("Chat Page Down"), 0);
-	manager->Remove_Keys_From_List((ControlKeyListClass *)&Unknown4C, std::string("Scroll Chat Up"), 0);
-	manager->Remove_Keys_From_List((ControlKeyListClass *)&Unknown4C, std::string("Scroll Chat Down"), 0);
-	manager->Remove_Keys_From_List((ControlKeyListClass *)&Unknown4C, std::string("Toggle Chat Window"), 0);
+	manager->Remove_Keys_From_List(&KeyList, std::string("Chat Page Up"), 0);
+	manager->Remove_Keys_From_List(&KeyList, std::string("Chat Page Down"), 0);
+	manager->Remove_Keys_From_List(&KeyList, std::string("Scroll Chat Up"), 0);
+	manager->Remove_Keys_From_List(&KeyList, std::string("Scroll Chat Down"), 0);
+	manager->Remove_Keys_From_List(&KeyList, std::string("Toggle Chat Window"), 0);
 }
 
 // 0x570CD0
@@ -380,7 +380,7 @@ void ChatWindowInterface::Unknown_AC(bool is_reply)
 {
 	InterfaceSortScopeClass scope(this);
 	EntryGadget->Unknown_65E7C0(is_reply);
-	const int &scene = Unknown44; if (!UnknownB8->Peek_Scene()) UnknownB8->Add((SceneClass *)scene);	// NAME 1 [scene]: neutral (D10)
+	SceneClass * const &scene = Scene; if (!UnknownB8->Peek_Scene()) UnknownB8->Add(scene);	// NAME 1 [scene]: neutral (D10)
 }
 
 
@@ -427,10 +427,10 @@ void ChatWindowInterface::Set_Destination_Text(const char *text)
 }
 
 // 0x5711C0
-bool ChatWindowInterface::Unknown_B8(int key)
+bool ChatWindowInterface::Unknown_B8(const char *command)
 {
 	for (std::vector<ChatWinStruct *>::iterator it = ChatWindows.begin(); it != ChatWindows.end(); it++) {
-		ChatWinStruct *chat_win = *it; chat_win->ChatWindow->Handle_Chat_Command((const char *)key);
+		ChatWinStruct *chat_win = *it; chat_win->ChatWindow->Handle_Chat_Command(command);	// NAME 2 builder [chat_win]
 	}
 	return(false);
 }
@@ -511,13 +511,13 @@ void ChatWindowInterface::Unknown_5715F0(bool on, bool force)
 {
 	if (on == DestButton->Is_Enabled() && !force) return;
 	if (on) {
-		if (!Unknown44) return;
+		if (!Scene) return;
 		InterfaceSortScopeClass scope(this);
 		DestButton->Enable(true);
 		DestButton->Unknown_8C(false);
-		const int &scene = Unknown44; if (!UnknownB8->Peek_Scene()) UnknownB8->Add((SceneClass *)scene);	// NAME 1 [scene]: neutral (D10)
+		SceneClass * const &scene = Scene; if (!UnknownB8->Peek_Scene()) UnknownB8->Add(scene);	// NAME 1 [scene]: neutral (D10)
 		TextBox->Set_Hidden(false);
-		EntryCursor->Set_Scene(Create_Peek((SceneClass *)scene));
+		EntryCursor->Set_Scene(Create_Peek(scene));
 	} else {
 		DestButton->Enable(false);
 		DestButton->Unknown_8C(true);

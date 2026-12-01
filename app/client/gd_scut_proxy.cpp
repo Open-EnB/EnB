@@ -57,7 +57,7 @@ void UIScutProxyGadgetClass::Set_Shortcut(GadgetClass *gadget)
 void UIScutProxyGadgetClass::Unknown_66CB50()
 {
 	if (Target) {
-		Target->Unknown_84((int)this);
+		Target->Unknown_84(this);
 	}
 }
 

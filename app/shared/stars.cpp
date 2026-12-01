@@ -285,7 +285,7 @@ float StarFieldClass::Get_Cost(void) const
 **	the points transformed into camera space and drawn with an identity transform; the budget
 **	counts polygons (two per star in quad mode).
 **
-**	NOT EXACT: Load only (the other functions are exact). Load (0.70): the asserts on the
+**	Exact: Load too (the ledger, 2026-11-30). Load (once 0.70): the asserts on the
 **	client's lines, the frames store as one ternary and powf (r stored before pow) match; left: the
 **	Hemisphere branch loads z (sample[1]) last where the client loads it first, the fifth
 **	Create_NEW temporary zeroed after its release, frame 0x4C vs 0x50; parked (attempts.csv). Init

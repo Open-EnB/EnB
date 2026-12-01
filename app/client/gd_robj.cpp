@@ -13,29 +13,29 @@
 
 
 
-// NOT EXACT: scheduling (similarity 0.93): the client stores the table after the flags byte; 0x66BEC0, the same source, is exact
+
 RenderObjGadgetClass::RenderObjGadgetClass(RenderObjClass *robj, const LayerClass &layer, unsigned int mask) :
 	GadgetClass(mask),
 	RObj(NULL),
 	Unknown34(NULL),
-	Layer(layer)
+	Layer(layer),
+	Highlighted(false),
+	InScene(false),
+	Hidden(false),
+	Unknown5C_03(true)
 {
-	Highlighted = false;
-	InScene = false;
-	Hidden = false;
-	Unknown5C_03 = true;
 	Set_Render_Obj(robj);
 }
 
 RenderObjGadgetClass::RenderObjGadgetClass(RenderObjClass *robj, unsigned int mask) :
 	GadgetClass(mask),
 	RObj(NULL),
-	Unknown34(NULL)
+	Unknown34(NULL),
+	Highlighted(false),
+	InScene(false),
+	Hidden(false),
+	Unknown5C_03(true)
 {
-	Highlighted = false;
-	InScene = false;
-	Hidden = false;
-	Unknown5C_03 = true;
 	Set_Render_Obj(robj);
 }
 
@@ -277,6 +277,7 @@ Vector3 RenderObjGadgetClass::Unknown_A0()
 **	gadget.h's. The highlight (0x66C2D0 / 0x66C360) takes slot +0x9C / +0xA0's colour into a local and passes it
 **	member by member to 0x66C220 (inlined), which is what the client's fld / fstp pushes show.
 **
-**	NOT EXACT: the constructor 0x66BDF0 (the table store is scheduled after the flags byte in the client, before
-**	it here; the twin 0x66BEC0 is exact with the same source).
+**	The constructors 0x66BDF0 / 0x66BEC0 name the four flags in their initialiser lists (FX6, 2026-12-01): VC6
+**	stores the table after the member initialisers and before the body, and the client stores the flags byte
+**	before the table (0x66BE45 / 0x66BE48); as body statements the table store came first in 0x66BDF0.
 */

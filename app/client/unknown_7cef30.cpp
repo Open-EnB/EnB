@@ -7,7 +7,7 @@
 std::string Unknown_BE8AC0;
 std::string Unknown_BE8AB0;
 std::string Unknown_BE8AA0;
-int Unknown_BE8AD4;
+RegistrationCallbackClass *Unknown_BE8AD4;	// NAME 1 neutral: the callback (0x7CEF30 stores its last argument)
 Sub14CClass *Unknown_BE8AD8;
 
 void SubsInterfaceClass::Initialize(Sub14CClass *a, const char *url, const char *page, const char *version, RegistrationCallbackClass *callback)
@@ -16,7 +16,7 @@ void SubsInterfaceClass::Initialize(Sub14CClass *a, const char *url, const char 
 	Unknown_BE8AB0 = page;
 	Unknown_BE8AA0 = version;
 	Unknown_BE8AD8 = a;
-	Unknown_BE8AD4 = (int)callback;
+	Unknown_BE8AD4 = callback;
 }
 
 void SubsInterfaceClass::Unknown_7CF190()
@@ -352,7 +352,7 @@ std::vector<RegistrationUnknown5A8Struct> SubsInterfaceClass::Unknown_7D4530()
 }
 
 
-bool SubsInterfaceClass::Unknown_7D47F0(const char *a, const char *b, const char *c, int callback)
+bool SubsInterfaceClass::Unknown_7D47F0(const char *a, const char *b, const char *c, RegistrationCallbackClass *callback)	// NAME 1 neutral [a 1, b 1, c 1, callback 2]
 {
 	if (Unknown_BE8AD8 == NULL) {
 		return false;
@@ -369,7 +369,7 @@ bool SubsInterfaceClass::Unknown_7D47F0(const char *a, const char *b, const char
 }
 
 // 0x7D4E30
-bool SubsInterfaceClass::Unknown_7D4E30(const char *a, const char *b, RegistrationUnknown3C4Struct *info, const char *c, bool d, int e, int f)
+bool SubsInterfaceClass::Unknown_7D4E30(const char *a, const char *b, RegistrationUnknown3C4Struct *info, const char *c, bool d, int e, RegistrationCallbackClass *callback)	// NAME 1 neutral [a 1, b 1, info 1, c 1, d 1, e 1, callback 2]
 {
 	if (Unknown_BE8AD8 == NULL) {
 		return false;
@@ -394,10 +394,10 @@ bool SubsInterfaceClass::Unknown_7D4E30(const char *a, const char *b, Registrati
 	request.Add_Param("member-source", e);
 	request.Add_Param("suggest-names", 1);
 	request.Add_Param("skin", "eb");
-	return Unknown_BE8AD8->Slot13(&request, f);
+	return Unknown_BE8AD8->Slot13(&request, callback);
 }
 
-bool SubsInterfaceClass::Unknown_7D5600(const char *a, const char *b, RegistrationUnknown3C4Struct *info, bool d, int e)
+bool SubsInterfaceClass::Unknown_7D5600(const char *a, const char *b, RegistrationUnknown3C4Struct *info, bool d, RegistrationCallbackClass *callback)	// NAME 1 neutral [a 1, b 1, info 1, d 1, callback 2]
 {
 	if (Unknown_BE8AD8 == NULL) {
 		return false;
@@ -417,10 +417,10 @@ bool SubsInterfaceClass::Unknown_7D5600(const char *a, const char *b, Registrati
 	request.Add_Param("ea-email-flag", info->EaEmailFlag);
 	request.Add_Param("third-party-share-flag", info->ThirdPartyShareFlag);
 	request.Add_Param("skin", "eb");
-	return Unknown_BE8AD8->Slot13(&request, e);
+	return Unknown_BE8AD8->Slot13(&request, callback);
 }
 
-bool SubsInterfaceClass::Unknown_7D5CE0(const char *a, const char *b, int callback)
+bool SubsInterfaceClass::Unknown_7D5CE0(const char *a, const char *b, RegistrationCallbackClass *callback)	// NAME 1 neutral [a 1, b 1, callback 2]
 {
 	if (Unknown_BE8AD8 == NULL) {
 		return false;
@@ -432,7 +432,7 @@ bool SubsInterfaceClass::Unknown_7D5CE0(const char *a, const char *b, int callba
 	return Unknown_BE8AD8->Slot13(&request, callback);
 }
 
-bool SubsInterfaceClass::Update_Billing_Info(const char *a, const char *b, RegistrationUnknown478Struct *info, bool d, int callback)
+bool SubsInterfaceClass::Update_Billing_Info(const char *a, const char *b, RegistrationUnknown478Struct *info, bool d, RegistrationCallbackClass *callback)	// NAME 3 agree qwen+sonnet [a 1, b 1, info 1, d 1, callback 2]: the header's
 {
 	if (Unknown_BE8AD8 == NULL) {
 		return false;
@@ -466,7 +466,7 @@ bool SubsInterfaceClass::Update_Billing_Info(const char *a, const char *b, Regis
 	return Unknown_BE8AD8->Slot13(&request, callback);
 }
 
-bool SubsInterfaceClass::Change_Password(const char *a, const char *b, const char *c, bool d, int callback)
+bool SubsInterfaceClass::Change_Password(const char *a, const char *b, const char *c, bool d, RegistrationCallbackClass *callback)	// NAME 3 agree qwen+sonnet [a 1, b 1, c 1, d 1, callback 2]: the header's
 {
 	if (Unknown_BE8AD8 == NULL) {
 		return false;
@@ -481,7 +481,7 @@ bool SubsInterfaceClass::Change_Password(const char *a, const char *b, const cha
 	return Unknown_BE8AD8->Slot13(&request, callback);
 }
 
-bool SubsInterfaceClass::Send_Password(const char *a, int callback)
+bool SubsInterfaceClass::Send_Password(const char *a, RegistrationCallbackClass *callback)	// NAME 3 agree qwen+sonnet [a 1, callback 2]: the header's
 {
 	if (Unknown_BE8AD8 == NULL) {
 		return false;
@@ -493,7 +493,7 @@ bool SubsInterfaceClass::Send_Password(const char *a, int callback)
 	return Unknown_BE8AD8->Slot13(&request, callback);
 }
 
-bool SubsInterfaceClass::Send_Screenname(const char *a, int callback)
+bool SubsInterfaceClass::Send_Screenname(const char *a, RegistrationCallbackClass *callback)	// NAME 3 agree qwen+sonnet [a 1, callback 2]: the header's
 {
 	if (Unknown_BE8AD8 == NULL) {
 		return false;
@@ -505,7 +505,7 @@ bool SubsInterfaceClass::Send_Screenname(const char *a, int callback)
 	return Unknown_BE8AD8->Slot13(&request, callback);
 }
 
-bool SubsInterfaceClass::Auth_AOL_Screen_Name(const char *a, const char *b, int callback)
+bool SubsInterfaceClass::Auth_AOL_Screen_Name(const char *a, const char *b, RegistrationCallbackClass *callback)	// NAME 3 agree qwen+sonnet [a 1, b 1, callback 2]: the header's
 {
 	if (Unknown_BE8AD8 == NULL) {
 		return false;
@@ -518,7 +518,7 @@ bool SubsInterfaceClass::Auth_AOL_Screen_Name(const char *a, const char *b, int 
 	return Unknown_BE8AD8->Slot13(&request, callback);
 }
 
-bool SubsInterfaceClass::Login(const char *a, const char *b, const char *c, int callback)
+bool SubsInterfaceClass::Login(const char *a, const char *b, const char *c, RegistrationCallbackClass *callback)	// NAME 3 agree qwen+sonnet [a 1, b 1, c 1, callback 2]: the header's
 {
 	if (Unknown_BE8AD8 == NULL) {
 		return false;
@@ -534,7 +534,7 @@ bool SubsInterfaceClass::Login(const char *a, const char *b, const char *c, int 
 	return Unknown_BE8AD8->Slot13(&request, callback);
 }
 
-bool SubsInterfaceClass::Is_Paying_Subscriber(const char *a, const char *b, const char *c, int callback)
+bool SubsInterfaceClass::Is_Paying_Subscriber(const char *a, const char *b, const char *c, RegistrationCallbackClass *callback)	// NAME 3 agree qwen+sonnet [a 1, b 1, c 1, callback 2]: the header's
 {
 	if (Unknown_BE8AD8 == NULL) {
 		return false;
@@ -548,7 +548,7 @@ bool SubsInterfaceClass::Is_Paying_Subscriber(const char *a, const char *b, cons
 	return Unknown_BE8AD8->Slot13(&request, callback);
 }
 
-bool SubsInterfaceClass::Get_Pricing_Selection(const char *a, int callback)
+bool SubsInterfaceClass::Get_Pricing_Selection(const char *a, RegistrationCallbackClass *callback)	// NAME 3 agree qwen+sonnet [a 1, callback 2]: the header's
 {
 	if (Unknown_BE8AD8 == NULL) {
 		return false;
@@ -560,7 +560,7 @@ bool SubsInterfaceClass::Get_Pricing_Selection(const char *a, int callback)
 	return Unknown_BE8AD8->Slot13(&request, callback);
 }
 
-bool SubsInterfaceClass::Get_Pricing_Selections_By_Bundle(const char *a, const char *b, const char *c, int callback)
+bool SubsInterfaceClass::Get_Pricing_Selections_By_Bundle(const char *a, const char *b, const char *c, RegistrationCallbackClass *callback)	// NAME 3 agree qwen+sonnet [a 1, b 1, c 1, callback 2]: the header's
 {
 	if (Unknown_BE8AD8 == NULL) {
 		return false;
@@ -574,7 +574,7 @@ bool SubsInterfaceClass::Get_Pricing_Selections_By_Bundle(const char *a, const c
 	return Unknown_BE8AD8->Slot13(&request, callback);
 }
 
-bool SubsInterfaceClass::Get_Pricing_Selections_By_Code(const char *a, const char *b, int callback)
+bool SubsInterfaceClass::Get_Pricing_Selections_By_Code(const char *a, const char *b, RegistrationCallbackClass *callback)	// NAME 3 agree qwen+sonnet [a 1, b 1, callback 2]: the header's
 {
 	if (Unknown_BE8AD8 == NULL) {
 		return false;
@@ -587,7 +587,7 @@ bool SubsInterfaceClass::Get_Pricing_Selections_By_Code(const char *a, const cha
 	return Unknown_BE8AD8->Slot13(&request, callback);
 }
 
-bool SubsInterfaceClass::Apply_Pricing_Selection(const char *a, const char *b, const char *c, int payment_type, const char *code, const char *gt_pricing, const char *gt_code, bool send_email, int f)
+bool SubsInterfaceClass::Apply_Pricing_Selection(const char *a, const char *b, const char *c, int payment_type, const char *code, const char *gt_pricing, const char *gt_code, bool send_email, RegistrationCallbackClass *callback)	// NAME 3 agree qwen+sonnet [a 1, b 1, c 1, payment_type 1, code 1, gt_pricing 1, gt_code 1, send_email 1, callback 2]: the header's
 {
 	if (Unknown_BE8AD8 == NULL) {
 		return false;
@@ -609,10 +609,10 @@ bool SubsInterfaceClass::Apply_Pricing_Selection(const char *a, const char *b, c
 	}
 	request.Add_Param("send-email", send_email);
 	request.Add_Param("skin", "eb");
-	return Unknown_BE8AD8->Slot13(&request, f);
+	return Unknown_BE8AD8->Slot13(&request, callback);
 }
 
-bool SubsInterfaceClass::Unknown_7D9E20(const char *a, int callback)
+bool SubsInterfaceClass::Unknown_7D9E20(const char *a, RegistrationCallbackClass *callback)	// NAME 1 neutral [a 1, callback 2]
 {
 	if (Unknown_BE8AD8 == NULL) {
 		return false;
@@ -624,7 +624,7 @@ bool SubsInterfaceClass::Unknown_7D9E20(const char *a, int callback)
 	return Unknown_BE8AD8->Slot13(&request, callback);
 }
 
-bool SubsInterfaceClass::Unknown_7DA2C0(const char *a, int callback)
+bool SubsInterfaceClass::Unknown_7DA2C0(const char *a, RegistrationCallbackClass *callback)	// NAME 1 neutral [a 1, callback 2]
 {
 	if (Unknown_BE8AD8 == NULL) {
 		return false;
@@ -636,7 +636,7 @@ bool SubsInterfaceClass::Unknown_7DA2C0(const char *a, int callback)
 	return Unknown_BE8AD8->Slot13(&request, callback);
 }
 
-bool SubsInterfaceClass::Unknown_7DA760(const char *a, const char *b, const char *c, const char *d, int callback)
+bool SubsInterfaceClass::Unknown_7DA760(const char *a, const char *b, const char *c, const char *d, RegistrationCallbackClass *callback)	// NAME 1 neutral [a 1, b 1, c 1, d 1, callback 2]
 {
 	if (Unknown_BE8AD8 == NULL) {
 		return false;
@@ -655,7 +655,7 @@ bool SubsInterfaceClass::Unknown_7DA760(const char *a, const char *b, const char
 	return Unknown_BE8AD8->Slot13(&request, callback);
 }
 
-bool SubsInterfaceClass::Suspend_Entitlement(const char *a, const char *b, const char *c, bool d, int callback)
+bool SubsInterfaceClass::Suspend_Entitlement(const char *a, const char *b, const char *c, bool d, RegistrationCallbackClass *callback)	// NAME 3 agree qwen+sonnet [a 1, b 1, c 1, d 1, callback 2]: the header's
 {
 	if (Unknown_BE8AD8 == NULL) {
 		return false;
@@ -670,7 +670,7 @@ bool SubsInterfaceClass::Suspend_Entitlement(const char *a, const char *b, const
 	return Unknown_BE8AD8->Slot13(&request, callback);
 }
 
-bool SubsInterfaceClass::Unknown_7DB2D0(const char *a, const char *b, const char *c, bool d, int callback)
+bool SubsInterfaceClass::Unknown_7DB2D0(const char *a, const char *b, const char *c, bool d, RegistrationCallbackClass *callback)	// NAME 1 neutral [a 1, b 1, c 1, d 1, callback 2]
 {
 	if (Unknown_BE8AD8 == NULL) {
 		return false;
@@ -685,7 +685,7 @@ bool SubsInterfaceClass::Unknown_7DB2D0(const char *a, const char *b, const char
 	return Unknown_BE8AD8->Slot13(&request, callback);
 }
 
-bool SubsInterfaceClass::Unknown_7DB850(const char *a, const char *b, const char *c, int callback)
+bool SubsInterfaceClass::Unknown_7DB850(const char *a, const char *b, const char *c, RegistrationCallbackClass *callback)	// NAME 1 neutral [a 1, b 1, c 1, callback 2]
 {
 	if (Unknown_BE8AD8 == NULL) {
 		return false;

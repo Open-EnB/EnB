@@ -1,6 +1,6 @@
 // Earth & Beyond client (reconstruction): app\client\ui_vault.cpp, the PDA's vault window (the client's __FILE__
 // 'e:\build\beta\G\app\Client\ui_vault.cpp', 0x656FF0-0x6580B0 by its asserts and its table 0xAF92F0). Notes at the end.
-#define __INTRFACE_MEMBERS	// intrface.h's members (+0x58's list, +0x64's gadgets)
+
 #include <stdio.h>
 #include <string>
 #include "ui_vault.h"
@@ -177,7 +177,7 @@ void UIVaultClass::Activate()
 	if (!Active) {
 		UIInvClass::Activate();
 		Filter->Activate();
-		((GadgetListManagerClass *)Client->As_Space_Client()->Unknown1278)->Has_Gadgets(this);
+		Client->As_Space_Client()->GadgetList->Has_Gadgets(this);
 	}
 }
 
@@ -277,7 +277,7 @@ void UIVaultClass::Change_Sort(bool reverse)
 			_snprintf(buffer, sizeof(buffer), "Sorting Vault by %s", sort_name.c_str());
 		}
 		Client->As_Space_Client()->Unknown_74D990(0, buffer, 0);
-		((ClientClass *)Client)->Send_Packet(&InvSortPacketClass(((ClientClass *)Client)->Get_Avatar_ID(), (InventoryEnum)3, sort1, sort2, sort3, SortReverse));
+		Client->Send_Packet(&InvSortPacketClass(Client->Get_Avatar_ID(), (InventoryEnum)3, sort1, sort2, sort3, SortReverse));
 		if (reverse) {
 			BoolOptionStruct *option = options->Find_Bool("Inv_Sort_Vault_Reverse");
 			if (option) {

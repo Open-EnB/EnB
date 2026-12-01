@@ -121,7 +121,7 @@ void UIRefineryClass::Unknown_54()
 	}
 	GadgetClass::Set_Tooltip(Unknown0BC[2], "UI_REFINE", "ICON_GO");
 	GadgetClass::Set_Tooltip(Unknown0BC[3], "UI_REFINE", "ICON_STACK");
-	((ControlKeyListClass *)&Unknown4C)->Add(KernelEventClass(0x1B), (void *)1);
+	KeyList.Add(KernelEventClass(0x1B), (void *)1);
 	Unknown0B0 = new GadgetSlider(false, &Layer);
 	Unknown0B0->Attach(Unknown_497300(InterfaceMesh->Peek_Object()), 0, 1);
 	Unknown64.Unknown_6870E0(Unknown0B0, 15, View, 1, 0);
@@ -147,14 +147,14 @@ void UIRefineryClass::Unknown_7C(UIViewClass *view, bool arg)
 	ResultStrip->Unknown_7C(view, arg);
 }
 
-static inline int Refinery_Player_Id(SpaceClientClass *sclient) { return sclient->PlayerID; }  // NAME 2: the player id read as an inline accessor (as ui_manu.cpp's Manu_Player_Id)
+// (the player id through client.h's Get_Unknown1138(), the accessor 0x74EDB0 reads; BD1, was an inline helper of this file)
 
 // @0x5EC270
 void UIRefineryClass::Activate()
 {
-	Unknown_Find_Field<DeltaTemplateClass<int> >(NULL, *(AuxDataName *)this); Unknown_Find_Field<DeltaTemplateClass<int> >(NULL, *(AuxDataName *)this); Unknown_Find_Field<DeltaTemplateClass<int> >(NULL, *(AuxDataName *)this);	// not the client's (D130): dead finds spending the inline budget the client spent (it calls 0x5ED310 out of line here; 2 are not enough)
+	Unknown_Find_Field<DeltaTemplateClass<int> >(NULL, *(AuxDataName *)this); Unknown_Find_Field<DeltaTemplateClass<int> >(NULL, *(AuxDataName *)this);	// not the client's (D130): dead finds spending the inline budget the client spent (it calls 0x5ED310 out of line here; 2 are enough with the row button's render object read through gd_robj.h's inline Peek_Render_Obj() below, NX7; 3 with it read directly)
 	SpaceClientClass *sclient = Client->As_Space_Client();
-	((ClientClass *)Client)->Send_Packet(&ManufactureItemCatagoryPacketClass(Refinery_Player_Id(sclient), 4));
+	Client->Send_Packet(&ManufactureItemCatagoryPacketClass(sclient->Get_Unknown1138(), 4));
 	if (State == UI_CLOSED) {
 		InterfaceSortScopeClass scope(this);
 		State = UI_OPEN;
@@ -165,7 +165,7 @@ void UIRefineryClass::Activate()
 		for (int i = 0; i < 10; i++) {
 			_snprintf(buffer, sizeof(buffer), "desc%02d_TSM03a", i);
 			Unknown0F4[i] = Create_Peek(TheFontManager->Get_Style(buffer, InterfaceMesh->Peek_Mesh_Object()));
-			Unknown0F4[i]->Set_Sort_Level(RowButtons[i]->RObj->Get_Sort_Level() - 1);
+			Unknown0F4[i]->Set_Sort_Level(RowButtons[i]->Peek_Render_Obj()->Get_Sort_Level() - 1);
 			Unknown0F4[i]->Change_Text("", 0);
 		}
 		StarbaseView->Unknown_69DC40();
@@ -190,8 +190,8 @@ void UIRefineryClass::Deactivate()
 	State = UI_CLOSED;
 	StarbaseView->Unknown_69DC60();
 	SpaceClientClass *sclient = Client->As_Space_Client();
-	((ClientClass *)Client)->Send_Packet(&ManufactureActionPacketClass(Refinery_Player_Id(sclient), 0));
-	((ClientClass *)Client)->Send_Packet(&ManufactureItemCatagoryPacketClass(Refinery_Player_Id(sclient), 0));
+	Client->Send_Packet(&ManufactureActionPacketClass(sclient->Get_Unknown1138(), 0));
+	Client->Send_Packet(&ManufactureItemCatagoryPacketClass(sclient->Get_Unknown1138(), 0));
 	Unknown0B4->Deactivate();
 	ResultStrip->Deactivate();
 	if (Unknown0AFC) {
@@ -230,7 +230,7 @@ void UIRefineryClass::Deactivate()
 
 // (ui_manu.cpp's aux data classes, as this file reads them: each per-class global is its aux data type's)
 
-template<class C> inline C *Unknown_Find_Valid(DeltaContainer *root, const AuxDataName &name) { C *t = Unknown_Find_Field<C>(root, name); if (t && t->Unknown70) return(t); return(NULL); }	// NAME 1: neutral (D10): as ui_manu.cpp's
+// (the set-field find: auxdata.h's Unknown_Find_Set_Field; BD1, was this file's copy Unknown_Find_Valid)
 template<class C> inline C *Unknown_Manu_Raw_Field(DeltaContainer *const &root, const char *name) { AuxDataName n(name); DeltaContainer *r = root; return(Unknown_Find_Field<C>(r, n)); } template<class C> inline C *Unknown_Manu_Raw(DeltaContainer *const &root, const char *name) { return(Unknown_Manu_Raw_Field<C>(root, name)); }	// NAME 1: neutral (D10): as ui_manu.cpp's
 template<class C> C *Unknown_Find_Changed(DeltaContainer *root, const AuxDataName &name) { C *t = Unknown_Find_Field<C>(root, name); if (t && t->Unknown70 > 1) return(t); return(NULL); }	// NAME 1: neutral (D10): 0x5EEBA0 (out of line after 0x5EDFD0)
 
@@ -285,7 +285,7 @@ slider:
 // @0x5EC990
 bool UIRefineryClass::Process_Input(int key)
 {
-	Unknown_Find_Field<DeltaTemplateClass<int> >(NULL, *(AuxDataName *)this); Unknown_Find_Field<DeltaTemplateClass<int> >(NULL, *(AuxDataName *)this); Unknown_Find_Field<DeltaTemplateClass<int> >(NULL, *(AuxDataName *)this); Unknown_Find_Field<DeltaTemplateClass<int> >(NULL, *(AuxDataName *)this);	// not the client's (D130): dead finds spending the inline budget the client spent (its inlined 0x5ECCE0 calls the Cast out of line; 3 are not enough)
+	Unknown_Find_Field<DeltaTemplateClass<int> >(NULL, *(AuxDataName *)this); Unknown_Find_Field<DeltaTemplateClass<int> >(NULL, *(AuxDataName *)this); Unknown_Find_Field<DeltaTemplateClass<int> >(NULL, *(AuxDataName *)this);	// not the client's (D130): dead finds spending the inline budget the client spent (its inlined 0x5ECCE0 calls the Cast out of line; with 0x5ED470's find through auxdata.h's Unknown_Find_Set_Field, 3 and no fewer, BD1)
 	if (Unknown0AF4 != 0.0f) {
 		return(true);
 	}
@@ -530,8 +530,8 @@ void UIRefineryClass::Unknown_5ED470()
 	int pick = SelectedRow;
 	if (pick >= 0) {
 		AuxDataName name("KnownFormula");
-		UIManuListClass *list = Unknown_Find_Field<UIManuListClass>(TargetAuxData, name);
-		if (list && list->Unknown70) {
+		UIManuListClass *list = Unknown_Find_Set_Field<UIManuListClass>(TargetAuxData, name);	// NAME 2 builder: the target's KnownFormula list, when set
+		if (list) {
 			Send_Item_ID(((FormulaEntryClass *)list->Children[pick])->Unknown1A8);
 		}
 	}
@@ -541,7 +541,7 @@ void UIRefineryClass::Unknown_5ED470()
 void UIRefineryClass::Send_Item_ID(int item_id)
 {
 	if (item_id != -1) {
-		((ClientClass *)Client)->Send_Packet(&RefinerySetItemIDPacketClass(Refinery_Player_Id(Client->As_Space_Client()), item_id));
+		Client->Send_Packet(&RefinerySetItemIDPacketClass(Client->As_Space_Client()->Get_Unknown1138(), item_id));
 		Unknown0AF0 = 1;
 		RequestedItemID = item_id;
 	}
@@ -552,7 +552,7 @@ void UIRefineryClass::Unknown_5ED5F0()
 {
 	int pick = SelectedRow;
 	if (pick >= 0) {
-		((ClientClass *)Client)->Send_Packet(&ManufactureActionPacketClass(Refinery_Player_Id(Client->As_Space_Client()), 2));
+		Client->Send_Packet(&ManufactureActionPacketClass(Client->As_Space_Client()->Get_Unknown1138(), 2));
 		Unknown0AF0 = 3;
 		Unknown0BC[2]->Enable(false);
 		Unknown0BC[3]->Enable(false);
@@ -569,7 +569,7 @@ void UIRefineryClass::Refine_Stack()
 {
 	int pick = SelectedRow;
 	if (pick >= 0) {
-		((ClientClass *)Client)->Send_Packet(&ManufactureActionPacketClass(Refinery_Player_Id(Client->As_Space_Client()), 3));
+		Client->Send_Packet(&ManufactureActionPacketClass(Client->As_Space_Client()->Get_Unknown1138(), 3));
 		Unknown0AF0 = 3;
 		Unknown0BC[2]->Enable(false);
 		Unknown0BC[3]->Enable(false);
@@ -691,7 +691,7 @@ static std::string Get_Target_Item_Name(DeltaContainer *auxdata, ClientClass *cl
 	FAIL_IF(!auxdata) return(unknown_item);
 	FAIL_IF(!client) return(unknown_item);
 	AuxDataName name("ManufactureTarget");
-	UIManuComponentsClass *target_item_auxdata_set = Unknown_Find_Valid<UIManuComponentsClass>(auxdata, name);
+	UIManuComponentsClass *target_item_auxdata_set = Unknown_Find_Set_Field<UIManuComponentsClass>(auxdata, name);	// NAME 2 builder: the target's ManufactureTarget component set, when set
 	FAIL_IF(!target_item_auxdata_set) return(unknown_item);
 	target_item_auxdata_set->Children.begin();	// not the client's: a dead read (D130 / D272) spends the inline budget the client spent (the find out of line, 0x5B7050; begin() costs one expansion, Get_Size two: with Get_Size the '!item_template' copy's _Tidy stays a call)
 
@@ -699,7 +699,7 @@ static std::string Get_Target_Item_Name(DeltaContainer *auxdata, ClientClass *cl
 	int item_template_id = ((DeltaItemClass *)target_item_auxdata_set->Children[0])->ItemTemplateID.Value;
 	FAIL_IF(item_template_id == -1) return(unknown_item);
 
-	ItemTemplateClass *item_template = Find_Item_Template(item_template_id, (ClientClass *)client);
+	ItemTemplateClass *item_template = Find_Item_Template(item_template_id, client);	// NAME 2 builder: holds Find_Item_Template(item_template_id, client)
 	FAIL_IF(!item_template) return(unknown_item);
 	return(item_template->Get_Name());
 }
@@ -730,7 +730,7 @@ static std::string Unknown_5EE7F0(int validity)	// NAME 1: neutral (D10)  // NAM
 		default:
 			return("Unexpected error.");
 	}
-	Unknown_Find_Field<DeltaTemplateClass<int> >(NULL, *(AuxDataName *)&validity);	// not the client's: a dead find (as ui_manu.cpp's 0x5B6060, D130) spends the inline budget the client spent
+	return("");	// (the final return after the switch, unreachable: it gives the client's inline cuts; BD1)
 }
 
 #include "..\shared\auxdata\permstr.h"	// (its PermStringInitClass static: 0xBE5D89, initialised by 0x5EB7C0)

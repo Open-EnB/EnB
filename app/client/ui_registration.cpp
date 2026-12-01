@@ -33,7 +33,7 @@
 #include "fontsys_cursor.h"
 #include "local_interface_sort.h"
 #include "tutorial_manager.h"
-#define __UI_REGISTRATION_MEMBERS
+
 #include "ui_registration.h"
 #include "unknown_7cef30.h"
 inline SubsBundleStruct::~SubsBundleStruct() {}	// visible here (one line: the asserts' __LINE__): ~RegistrationUnknown568Struct 0x449CC0 inlines it and its unwind calls the COMDAT 0x60A3E0
@@ -282,9 +282,9 @@ static inline SubsInterfaceClass *Get_Unknown1AC()  // NAME 1 [Get_Unknown1AC]: 
 
 
 
-// @0x5EF0B0 (the mode switch as the client lays it out (cmp 3 / je to the end block); the flags +0xC4..+0xCA a member struct with its own constructor (the client loads +0xD0 / +0xD4 / +0xD8's values before the +0xBC store); two dead UnknownD8 reads, D272)
+// @0x5EF0B0 (the mode switch as the client lays it out (cmp 3 / je to the end block); the flags +0xC4..+0xCA a member struct with its own constructor (the client loads +0xD0 / +0xD4 / +0xD8's values before the +0xBC store); a dead UnknownD8 read, D272, and the view read through intrface.h's inline Get_View(): NX7, it stands for the second dead read)
 RegistrationInterface::RegistrationInterface(UIViewClass *view, LayerClass *layer, int mode) :
-	InterfaceClass(view, (int)layer->Peek_Scene()),
+	InterfaceClass(view, layer->Peek_Scene()),
 	Unknown98(""),
 	Unknown9C(""),
 	UnknownA0(""),
@@ -336,7 +336,7 @@ RegistrationInterface::RegistrationInterface(UIViewClass *view, LayerClass *laye
 	// +0x560 / +0x564 are Unknown478.UnknownE8 / UnknownEC: its constructor zeroes them
 
 {
-	UnknownD8.size(); UnknownD8.size(); switch (mode) {  // D272: dead reads
+	UnknownD8.size(); switch (mode) {  // D272: a dead read (two with the view read directly below)
 		case 3: UnknownD4 = 0x17;
 		Unknown11D = true;
 		Unknown1C8 = false;
@@ -350,14 +350,14 @@ RegistrationInterface::RegistrationInterface(UIViewClass *view, LayerClass *laye
 		Unknown11C = false;
 		Unknown11D = false;
 	}
-	UnknownBC = (CharacterViewClass *)View->Unknown_28();
-	UnknownC0 = (LoginTaskClass *)UnknownBC->Unknown14->Unknown_08();
+	UnknownBC = Get_View()->Unknown_28();
+	UnknownC0 = UnknownBC->Unknown14->Unknown_08();
 	InterfaceSortScopeClass scope(this);
 	UnknownBC->Unknown_67AB20(3, "comp00a");
 	UnknownBC->Unknown_67AB20(4, "FE_NAR_AGG");
 	UnknownBC->Create_Narrator();
-	((ControlKeyListClass *)Unknown4C)->Add(KernelEventClass(0x1B), (void *)0x2D);
-	((ControlKeyListClass *)Unknown4C)->Add(KernelEventClass(0x0D), (void *)6);
+	KeyList.Add(KernelEventClass(0x1B), (void *)0x2D);
+	KeyList.Add(KernelEventClass(0x0D), (void *)6);
 	Unknown_5F8FD0();
 	Unknown1AC->Initialize(&Sub14C, Unknown98, Unknown9C, UnknownA0, this);
 	Unknown1B8 = Create_Get(WW3DAssetManager::Get_Instance()->Get_Texture("RG_Radio_off.tga", (MipCountType)0, (WW3DFormat)0, true));
@@ -542,13 +542,13 @@ bool RegistrationInterface::Process_Input(int key)
 			}
 			break;
 		case 0x2A:
-			Unknown388 = Unknown108[0x2A].Combo->Selected;
+			Unknown388 = Unknown108[0x2A].Combo->Get_Selected();
 			Unknown38C = Unknown598[Unknown388];
 			Unknown_5F84E0("WRAP_EXPLAIN_TEXT_RG_D1", PaymentTypeTexts[Unknown38C]);
 			break;
 		case 0x29:
 			{
-				Unknown384 = Unknown108[0x29].Combo->Selected;
+				Unknown384 = Unknown108[0x29].Combo->Get_Selected();
 				Unknown270 = Unknown578[Unknown384];
 				const char *text = Unknown578[Unknown384].Unknown34.c_str();
 				ManagedFontClass *font = TheFontManager->Find(DialogRenderObj.Peek());
@@ -572,7 +572,7 @@ bool RegistrationInterface::Process_Input(int key)
 			}
 			break;
 	}
-	UnknownF8.size(); UnknownF8.size(); UnknownF8.size(); UnknownF8.size();  // D272: four dead reads (the client's 0x2F / 0x30 sites cut as its own)
+	UnknownF8.size(); UnknownF8.size(); UnknownF8.size();  // D272: three dead reads (the client's 0x2F / 0x30 sites cut as its own; four with the combos' Selected read directly, NX6: Get_Selected() stands for one)
 	return false;
 }
 
@@ -907,7 +907,7 @@ void RegistrationInterface::Unknown_5F2B20(int id, const char *name, const char 
 	UnknownE8.insert(std::map<int, RegistrationButtonStruct>::value_type(id, button));
 	Unknown64.Unknown_6870E0(gadget, id, View, true, false);
 	if (key != 0) {
-		((ControlKeyListClass *)Unknown4C)->Add(KernelEventClass(key), (void *)id);
+		KeyList.Add(KernelEventClass(key), (void *)id);
 	}
 	robj->Release_Ref();
 }
@@ -2081,11 +2081,11 @@ static inline int Selected_Year(UIComboBoxClass *box) { return((box->Selected < 
 // @0x5F9460
 void RegistrationInterface::Unknown_5F9460()
 {
-	int month = Unknown108[0x14].Combo->Selected;
-	int day = Unknown108[0x15].Combo->Selected;
+	int month = Unknown108[0x14].Combo->Get_Selected();	// NAME 2 builder: the month combo's selected index (0-based, DaysInMonth's)
+	int day = Unknown108[0x15].Combo->Get_Selected();	// NAME 2 builder: the day combo's selected index
 	int days = DaysInMonth[month];
 	UIComboBoxClass *years = Unknown108[0x16].Combo;
-	int year = Selected_Year(years); years->Items.size();	// a dead read: the budget that leaves the first two operator[]'s pair ctor out of line
+	int year = Selected_Year(years);	// (NX6: with the month / day read through Get_Selected() the dead years->Items.size() read that left the first two operator[]'s pair ctor out of line is not needed)  // NAME 2 builder: the selected year (Selected_Year)
 	if (month == 1 && Unknown_5F8EA0(2, 29, year)) {
 		days = 29;
 	}
@@ -4485,4 +4485,7 @@ void RegistrationInterface::Unknown_603B20()
 **	- All 19 callers of 0x5F86F0 call it out of line; ours inlines it into 0x600000 (auto-inline). #pragma
 **	  auto_inline(off) around its definition (on the blank lines 1903 / 1921, no line moves) raised 0x600000's
 **	  similarity 0.15 -> 0.18 but lowered 0x5FBD30's 0.38 -> 0.35 and 0x5F1A10's 0.13 -> 0.11: not kept.
+**	ui_registration.cpp sees intrface.h's real members (every file does since AP4B dropped the __INTRFACE_MEMBERS guard):
+**	the +0x4C key list is a ControlKeyListClass, and the declarations' keys put 0x5F3770 in its tie-break window
+**	(D1, key % 64; NX1 2026-11-30: exact with them, residue 14 without).
 */

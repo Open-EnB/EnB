@@ -18,6 +18,7 @@
 
 #include <string>
 #include <vector>
+#include "unknown_835040.h"	// EffectGeneratorUsageBF (ItemEffectClass::Usage)
 
 class PacketClass;
 
@@ -67,7 +68,7 @@ class ItemEffectClass : public EffectDescriptionClass  // NAME 3 agree qwen+sonn
 {
 public:
 	ItemEffectClass();																					// 0x834D30
-	ItemEffectClass(const EffectDescriptionClass &description, int usage, ItemEffectFlagsStruct flags);	// 0x834D60 (no caller in the client)
+	ItemEffectClass(const EffectDescriptionClass &description, EffectGeneratorUsageBF usage, ItemEffectFlagsStruct flags);	// 0x834D60 (no caller in the client)
 	int Get_Size();																						// 0x834F20 (its bytes in a message)  // NAME 2: as the packets'
 	void Write(PacketClass *raw);																	// 0x834F40  // NAME 2: as the packets'
 	void Read(PacketClass *raw);																		// 0x834F80  // NAME 2: as the packets'
@@ -78,7 +79,7 @@ public:
 	bool Is_Unknown3() const { return(Flags.Unknown3); }			// NAME 1: neutral; an inline layer the client spends budget on (0x83DB40)
 	bool Is_Unknown4() const { return(Flags.Unknown4 != 0); }		// NAME 1: neutral; an inline layer the client spends budget on (0x83DB40)
 
-	int Usage;																							// +0x50 (an EffectGeneratorUsageBF: 0x83DB40 gives an activated effect the duration)  // NAME 3 agree qwen+sonnet: the client's enum
+	EffectGeneratorUsageBF Usage;																							// +0x50 (an EffectGeneratorUsageBF: 0x83DB40 gives an activated effect the duration)  // NAME 3 agree qwen+sonnet: the client's enum
 	ItemEffectFlagsStruct Flags;																		// +0x54  // NAME 3 agree qwen+sonnet: what it is
 };
 

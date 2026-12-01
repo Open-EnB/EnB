@@ -1,0 +1,128 @@
+Claim 392, whole-group cross-function analysis, 2026-11-30
+
+Scope and evidence: immutable base bdc1f1f1c8e34b0162c4dade3834900ce2b93a8a;
+target std::_Unguarded_partition 0x6683D0; all 81 existing owner (file,address)
+pairs and their full function graphs are preservation obligations. No production,
+index, source snapshot, compiler state or GitHub mutation by this analysis.
+First-pass complete replayable forms are in runs/terra_*/input.json and output
+groups in terra-groups.json; original attempts and related histories are
+history-6683D0.txt, ../claim-search-current/buff-sort-history.txt and
+../claim-search-current/buff-partition-related-history.txt. The old scout's
+source is diagnostic only. Current value constructor has an EMPTY body; do not
+reintroduce the historical dead SourceEntity.size() read.
+
+First-pass representative runs/terra_ctor_strings_scalars_assign_time has
+631-byte target, 0 masked/register/raw rows; its target reference, literal,
+26 body relocation and two EH cleanup state graph audit is in
+terra-four-loss-audit.json, npos binding in terra-four-loss-npos.json. It loses
+666F20, 6670A0, 667300, 667F70 despite its accurate target body. Those lost
+functions are emitted but changed, not absent: terra-four-loss-collateral-
+graphs.json records fill 289->528 bytes and 10->20 relocations, copy_backward
+315->551 and 10->20, assignment 414->559 and 18->26, and median 886->891 and
+38->39 with EH states 4->5. The diagnostic target's operator= relocation
+therefore points to changed code; baseline symbol mapping alone cannot prove an
+eligible result. See terra-loss-0x*-diff.txt and explain.json for actual diffs.
+
+Cross-function source evidence: app/shared/duration.h:38 has a user-written
+DurationTemplateClass assignment of Time, line 212 aliases its <1> instance
+MillisecondsClass and line 218 derives DurationClass; the latter has an implicit
+assignment layer. Existing explicit memberwise element assignment using
+DurationClass assignment retains the helpers but misses target; direct Time
+assignment matches the target but loses three assignment-dependent helpers.
+Testing the existing base assignment was a distinct way to change that layer.
+Definition visibility of the body-copy constructor and operator= was a second
+distinct test; the original out-of-line trial had used a different constructor.
+
+Another comparison: group/median-diff.txt versus group/median-direct-time-
+diff.txt. With ordinary Duration assignment in the copy ctor, median's return
+copy calls DurationClass assignment where retail stores the two Time words.
+The already tested direct-Time ctor avoids that call but still changes scalar
+store scheduling at retail 66819A-6681B5, so ordinary scalar statement-order
+variants were routed to the tester. No extra data members, dead operations,
+compiler controls, specializations or mutable operand overloads were proposed.
+The target graph calls the const-reference copy ctor 667A60 and const-reference
+assignment 667300 at nonconst swap lvalues, which argues against newly invented
+nonconst special members: normal overload resolution would select those instead.
+
+Regain tester interim: qualified existing MillisecondsClass::operator= in the
+element assignment (runs/regain_base_assign/input.json and corresponding
+inputs/app/client/gd_buffgadg.h) regains all three assignment-related owner pairs, while
+retaining the target and losing only median 667F70; tester reports full target
+reference/EH/npos audit and all 81 graph comparisons except median pass.
+Visibility forms retain four losses. Six direct-Time ctor body orders fail to
+regain median; five also lose exact 667230 and 667A60. The closest is
+runs/regain_order0/input.json: target byte exact, median 886 bytes with four
+masked/register/raw rows, only median pair lost; code equality does not prove
+its EH/reference graph. See regain/report.txt and regain/groups.json for all
+input paths, hashes, diagnostics and results. The qualified base
+spelling is semantically supported by the existing class definition, but no
+same pattern was found at member-object assignment sites in the repo; source
+certainty remains open even if all bytes can be made to match. Root considers
+this semantically legitimate use of the existing base operator; no proven
+original source spelling is claimed.
+
+Fresh hypothesis routed for root consideration: copy ctor initializes both
+strings and ExpirationTime(other.ExpirationTime.Time), then body-assigns
+Magnitude and IsActive, with qualified base element assignment. Current value
+ctor at gd_buffgadg.cpp:102 uses DurationClass(__int64) in its initializer and
+the choice has exact 665940/6656A0 evidence. Earlier all-initializer Time form
+emits 588-byte partition, while body-scalar mixed form with ordinary Duration
+copy emits 622; neither tested this exact mixed form. Fresh worker tested it:
+all 81 baseline owner pairs survived, but target was 588 bytes, 62 masked /
+37 register / 86 raw rows, the same raw and masked groups as terra_ctor_time
+with a different relocation hash. The row counts are inherited from the
+byte-identical earlier body, not freshly explained. No target gain, so this
+is not eligible. Replay: runs/mixed_ctor_time/input.json; full worker report:
+mixed/report.txt. Pair survival alone is not a full graph identity audit.
+
+Additional field-type analysis, not yet tested: the only current accesses to
+this element's ExpirationTime are initialization from expiration_time.Time in
+gd_buffgadg.cpp:103 and comparisons at :119-120. The value-constructor formal
+is const DurationClass& and ui_buff passes a DurationClass aux field; neither
+independently proves the stored member type. MillisecondsClass is an existing
+signed 64-bit Time base with matching layout and direct assignment. It lacks
+DurationClass::operator!=, but replacing the comparator guard by the underlying
+Time comparison was tested in runs/terra_cmp_duration and preserved all 81
+owner pairs as well as the baseline target raw group. This gives a coherent
+source-level retype hypothesis with no proven retail field type. At root's
+direction a fresh worker tested it. runs/field_body/input.json records source:
+MillisecondsClass field, direct Time comparator, element copy constructor
+initializing both strings then assigning duration/scalars in its body, and
+ordinary memberwise assignment. Owner matcher reports +0x6683D0 and no losses
+among the 81 baseline owner pairs; the implicit-copy field-retype form gave no
+target gain. Full target and existing-function graph audits pass as below;
+canonical all-consumer proof, source semantics and type-certainty review remain
+mandatory before retention. Do not claim independent retail field-type metadata.
+The worker's field-type/report.txt and groups.json record all four forms:
+field_implicit remains in the 622-byte baseline group, field_body_time loses
+median despite matching target, and field_init_time is the 588-byte group.
+
+Independent field_body review: the source uses the existing DurationTemplate-
+Class<1> typedef, whose Time is signed 64-bit milliseconds; DurationClass
+derives from that same base without extra members. The public constructor still
+takes const DurationClass&, and ui_buff.cpp:207 still supplies the aux Value of
+that type. Both strings copy/assign in the original order; subsequent default,
+Time and scalar operations do not throw, the direct Time inequality has the
+same meaning, and the source introduces no dummy operations. The two direct
+includes found in tracked source are app/client/gd_buffgadg.cpp and ui_buff.cpp;
+the only direct element-type uses are in those files and gd_buffgadg.h. This is
+scope evidence, not a substitute for full 1049-unit canonical proof.
+
+field-type/audit.json passes candidate's 631 fixed bytes, 26 relocations and
+addends, literals and two cleanup states, mapping the copy and assignment calls
+to exact 667A60/667300; field-type/npos.json anchors the full 0xffffffff dword
+to AE70A8 from the exact setter in both objects. field-type/preservation.json
+compares all 81 old owner graphs and reports no differences; it follows and
+normalizes EH handler/table placement, not semantic payload or other edges,
+and uses no data aliases. Its after object SHA agrees with target audit. These
+are owner-object diagnostics, not the final integrated object proof. The
+historical comment at gd_buffgadg.cpp:101 incorrectly claims the current value
+constructor body has a dead read and that its field initializer constructs a
+DurationClass; update it when integrating. New declarations need naming tags;
+recheck graphs, names, lines and full consumers after final source edits.
+
+For any apparent no-loss candidate: repeat binding and full target bytes,
+reference/addend/literal payload and EH checks using the candidate's exact
+helper identities; compare baseline graphs, then full canonical all-consumer
+verification before integrating a shared-header change. Naming changes and
+final census are coordinator work; no production declarations touched here.

@@ -1,7 +1,7 @@
 {
  "ambiguous": [],
  "copy": "reconstructed",
- "description": "textgadg.cpp (__FILE__ 0xB91874, asserts on the client's lines 194-564, D25), client 0x6AA000-0x6AB310: the text gadgets' constructors, destructors, focus 0x6AA720 / 0x6AACD0, text 0x6AA570-0x6AA6F0, the layer 0x6AB0F0; the keys 0x6AA200, the box 0x6AB080; NOT EXACT (D64): the frame 0x6AAD10 (GAD3)",
+ "description": "textgadg.cpp (__FILE__ 0xB91874, asserts on the client's lines 194-564, D25), client 0x6AA000-0x6AB310: the text gadgets' constructors, destructors, focus 0x6AA720 / 0x6AACD0, text 0x6AA570-0x6AA6F0, the layer 0x6AB0F0; the keys 0x6AA200, the box 0x6AB080 (GAD3)",
  "expected": {},
  "in_tree": [
   "0x42B320",

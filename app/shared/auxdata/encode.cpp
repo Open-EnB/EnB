@@ -726,8 +726,8 @@ DeltaListClass::~DeltaListClass()
 	}
 }
 
-// NOT EXACT: the client loads Count between the two loads of Tail (`*Tail` then `->Next`);
-// tried: Count first, `++Count`, the new in the assignment.
+// (the node constructor stores Delta before Next: with Next first the tail registers turn by one
+// and Count loads after the Tail store)
 void DeltaListClass::Add(DeltaClass * const &delta)
 {
 	DeltaListNodeClass *node = new DeltaListNodeClass(delta);

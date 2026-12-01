@@ -263,7 +263,7 @@ CockpitInterface::CockpitInterface(MainViewClass *view, const LayerClass &layer)
 
 
 // 0x57DD20: the cockpit's gutter opacity, gadgets, windows and lights
-// (the dead Unknown0B0.Peek() after the gutter loop spends the inline budget so the name's _Tidy(true) is called out of line, as the client's; D272)
+// (the view read through intrface.h's inline Get_View() after the gutter loop spends the inline budget so the name's _Tidy(true) is called out of line, as the client's; NX7: it stands for the dead Unknown0B0.Peek() that held it, D272)
 void CockpitInterface::Unknown_54()
 {
 	Unknown13C = OptionManagerClass::Instance->Get_Bool("Cpit_ThrottleClickLocks");
@@ -281,7 +281,7 @@ void CockpitInterface::Unknown_54()
 			}
 		}
 	}
-	UIViewClass *view = View->As_Main_View(); Unknown0B0.Peek();
+	UIViewClass *view = Get_View()->As_Main_View();	// NAME 2 builder: the cockpit's main view
 
 
 
@@ -297,7 +297,7 @@ void CockpitInterface::Unknown_54()
 	gadget->Set_Last_Sort_Group(true);
 	gadget->Unknown_65FFC0(-1, ViewButton);
 	Unknown64.Unknown_6870E0(gadget, 0x4D, View, 1, 0);
-	SpaceClientClass *sclient = (SpaceClientClass *)((ClientClass *)Client)->As_Space_Client();
+	SpaceClientClass *sclient = Client->As_Space_Client();	// NAME 2 builder: the space client (As_Space_Client)
 	HulkUI = new UICpitInvClass(this, sclient, 2);
 	HulkUI->Unknown_54();
 	HulkUI->Unknown_7C(View, 0);
@@ -382,8 +382,8 @@ void CockpitInterface::Unknown_54()
 
 
 // (inline: the client reads these before the other arguments of the packets' constructors)
-inline unsigned Unknown_Avatar_ID(ClientClass *client) { return(((ClientClass *)client)->AvatarID); }	// NAME 1 neutral [client 3 agree]: neutral (D10)
-inline int Unknown_Player_ID(ClientClass *client) { return(((ClientClass *)client)->PlayerID); }	// NAME 1 neutral [client 2 builder]: neutral (D10)
+
+inline int Unknown_Player_ID(ClientClass *client) { return(client->PlayerID); }	// NAME 1 neutral [client 2 builder]: neutral (D10)
 
 #include "sound_manager.h"	// SoundManagerClass, the global 0xBE82A4
 
@@ -442,7 +442,7 @@ void CockpitInterface::Activate()
 	if (IsActive == 0) {
 		InterfaceSortScopeClass sort(this);
 		IsActive = 1;
-		ClientObjectClass *avatar = ((ClientClass *)Client)->Get_Avatar();	// NAME 3 agree qwen+sonnet
+		ClientObjectClass *avatar = Client->Get_Avatar();	// NAME 3 agree qwen+sonnet
 		if (avatar) Unknown_582190(avatar, 0);
 		UnknownDC->Activate();
 		Scan->Activate();
@@ -621,48 +621,48 @@ void CockpitInterface::Add_Keys(ControlKeysManager *manager)
 
 
 	FAIL_IF(!manager) return;
-	manager->Add_Keys_To_List((ControlKeyListClass *)Unknown4C, "Stop", (void *)13, 0);
-	manager->Add_Keys_To_List((ControlKeyListClass *)Unknown4C, "Move Backward", (void *)9, 0);
-	manager->Add_Keys_To_List((ControlKeyListClass *)Unknown4C, "Move Backward", (void *)13, 0x1000);
-	manager->Add_Keys_To_List((ControlKeyListClass *)Unknown4C, "Move Forward", (void *)8, 0);
-	manager->Add_Keys_To_List((ControlKeyListClass *)Unknown4C, "Move Forward", (void *)13, 0x1000);
-	manager->Add_Keys_To_List((ControlKeyListClass *)Unknown4C, "Move Forward Toggle", (void *)10, 0);
-	manager->Add_Keys_To_List((ControlKeyListClass *)Unknown4C, "Move Forward Lock", (void *)11, 0);
-	manager->Add_Keys_To_List((ControlKeyListClass *)Unknown4C, "Move Backward Lock", (void *)12, 0);
-	manager->Add_Keys_To_List((ControlKeyListClass *)Unknown4C, "Tilt Down", (void *)20, 0);
-	manager->Add_Keys_To_List((ControlKeyListClass *)Unknown4C, "Tilt Down", (void *)21, 0x1000);
-	manager->Add_Keys_To_List((ControlKeyListClass *)Unknown4C, std::string("Tilt Up"), (void *)19, 0);
-	manager->Add_Keys_To_List((ControlKeyListClass *)Unknown4C, std::string("Tilt Up"), (void *)21, 0x1000);
-	manager->Add_Keys_To_List((ControlKeyListClass *)Unknown4C, std::string("Turn Left"), (void *)16, 0);
-	manager->Add_Keys_To_List((ControlKeyListClass *)Unknown4C, std::string("Turn Left"), (void *)18, 0x1000);
-	manager->Add_Keys_To_List((ControlKeyListClass *)Unknown4C, std::string("Turn Right"), (void *)17, 0);
-	manager->Add_Keys_To_List((ControlKeyListClass *)Unknown4C, std::string("Turn Right"), (void *)18, 0x1000);
-	manager->Add_Keys_To_List((ControlKeyListClass *)Unknown4C, std::string("Warp"), (void *)2, 0);
-	manager->Add_Keys_To_List((ControlKeyListClass *)Unknown4C, std::string("Warp"), (void *)3, 0x1000);
+	manager->Add_Keys_To_List(&KeyList + 0, "Stop", (void *)13, 0);
+	manager->Add_Keys_To_List(&KeyList + 0, "Move Backward", (void *)9, 0);
+	manager->Add_Keys_To_List(&KeyList + 0, "Move Backward", (void *)13, 0x1000);
+	manager->Add_Keys_To_List(&KeyList + 0, "Move Forward", (void *)8, 0);
+	manager->Add_Keys_To_List(&KeyList + 0, "Move Forward", (void *)13, 0x1000);
+	manager->Add_Keys_To_List(&KeyList + 0, "Move Forward Toggle", (void *)10, 0);
+	manager->Add_Keys_To_List(&KeyList + 0, "Move Forward Lock", (void *)11, 0);
+	manager->Add_Keys_To_List(&KeyList + 0, "Move Backward Lock", (void *)12, 0);
+	manager->Add_Keys_To_List(&KeyList + 0, "Tilt Down", (void *)20, 0);
+	manager->Add_Keys_To_List(&KeyList + 0, "Tilt Down", (void *)21, 0x1000);
+	manager->Add_Keys_To_List(&KeyList + 0, std::string("Tilt Up"), (void *)19, 0);
+	manager->Add_Keys_To_List(&KeyList + 0, std::string("Tilt Up"), (void *)21, 0x1000);
+	manager->Add_Keys_To_List(&KeyList + 0, std::string("Turn Left"), (void *)16, 0);
+	manager->Add_Keys_To_List(&KeyList + 0, std::string("Turn Left"), (void *)18, 0x1000);
+	manager->Add_Keys_To_List(&KeyList + 0, std::string("Turn Right"), (void *)17, 0);
+	manager->Add_Keys_To_List(&KeyList + 0, std::string("Turn Right"), (void *)18, 0x1000);
+	manager->Add_Keys_To_List(&KeyList + 0, std::string("Warp"), (void *)2, 0);
+	manager->Add_Keys_To_List(&KeyList + 0, std::string("Warp"), (void *)3, 0x1000);
 }
 // 0x57FCC0
 void CockpitInterface::Remove_Control_Keys(ControlKeysManager *manager)
 {
 
 	FAIL_IF(!manager) return;
-	manager->Remove_Keys_From_List((ControlKeyListClass *)Unknown4C, "Stop", 0);
-	manager->Remove_Keys_From_List((ControlKeyListClass *)Unknown4C, "Move Backward", 0);
-	manager->Remove_Keys_From_List((ControlKeyListClass *)Unknown4C, "Move Backward", 0x1000);
-	manager->Remove_Keys_From_List((ControlKeyListClass *)Unknown4C, "Move Forward", 0);
-	manager->Remove_Keys_From_List((ControlKeyListClass *)Unknown4C, "Move Forward", 0x1000);
-	manager->Remove_Keys_From_List((ControlKeyListClass *)Unknown4C, "Move Forward Toggle", 0);
-	manager->Remove_Keys_From_List((ControlKeyListClass *)Unknown4C, "Move Forward Lock", 0);
-	manager->Remove_Keys_From_List((ControlKeyListClass *)Unknown4C, "Move Backward Lock", 0);
-	manager->Remove_Keys_From_List((ControlKeyListClass *)Unknown4C, "Tilt Down", 0);
-	manager->Remove_Keys_From_List((ControlKeyListClass *)Unknown4C, std::string("Tilt Down"), 0x1000);
-	manager->Remove_Keys_From_List((ControlKeyListClass *)Unknown4C, std::string("Tilt Up"), 0);
-	manager->Remove_Keys_From_List((ControlKeyListClass *)Unknown4C, std::string("Tilt Up"), 0x1000);
-	manager->Remove_Keys_From_List((ControlKeyListClass *)Unknown4C, std::string("Turn Left"), 0);
-	manager->Remove_Keys_From_List((ControlKeyListClass *)Unknown4C, std::string("Turn Left"), 0x1000);
-	manager->Remove_Keys_From_List((ControlKeyListClass *)Unknown4C, std::string("Turn Right"), 0);
-	manager->Remove_Keys_From_List((ControlKeyListClass *)Unknown4C, std::string("Turn Right"), 0x1000);
-	manager->Remove_Keys_From_List((ControlKeyListClass *)Unknown4C, std::string("Warp"), 0);
-	manager->Remove_Keys_From_List((ControlKeyListClass *)Unknown4C, std::string("Warp"), 0x1000);
+	manager->Remove_Keys_From_List(&KeyList + 0, "Stop", 0);
+	manager->Remove_Keys_From_List(&KeyList + 0, "Move Backward", 0);
+	manager->Remove_Keys_From_List(&KeyList + 0, "Move Backward", 0x1000);
+	manager->Remove_Keys_From_List(&KeyList + 0, "Move Forward", 0);
+	manager->Remove_Keys_From_List(&KeyList + 0, "Move Forward", 0x1000);
+	manager->Remove_Keys_From_List(&KeyList + 0, "Move Forward Toggle", 0);
+	manager->Remove_Keys_From_List(&KeyList + 0, "Move Forward Lock", 0);
+	manager->Remove_Keys_From_List(&KeyList + 0, "Move Backward Lock", 0);
+	manager->Remove_Keys_From_List(&KeyList + 0, "Tilt Down", 0);
+	manager->Remove_Keys_From_List(&KeyList + 0, std::string("Tilt Down"), 0x1000);
+	manager->Remove_Keys_From_List(&KeyList + 0, std::string("Tilt Up"), 0);
+	manager->Remove_Keys_From_List(&KeyList + 0, std::string("Tilt Up"), 0x1000);
+	manager->Remove_Keys_From_List(&KeyList + 0, std::string("Turn Left"), 0);
+	manager->Remove_Keys_From_List(&KeyList + 0, std::string("Turn Left"), 0x1000);
+	manager->Remove_Keys_From_List(&KeyList + 0, std::string("Turn Right"), 0);
+	manager->Remove_Keys_From_List(&KeyList + 0, std::string("Turn Right"), 0x1000);
+	manager->Remove_Keys_From_List(&KeyList + 0, std::string("Warp"), 0);
+	manager->Remove_Keys_From_List(&KeyList + 0, std::string("Warp"), 0x1000);
 }
 
 
@@ -721,7 +721,7 @@ bool CockpitInterface::Process_Input(int key)
 		case 8:
 			if (lock_speed) break;
 			if (!Unknown_584000(true)) break;
-			((ClientClass *)Client)->Send_Packet(&MovementPacketClass(Unknown_Avatar_ID(Client), 0));
+			Client->Send_Packet(&MovementPacketClass(Client->Get_Avatar_ID(), 0));
 			sclient->Unknown_745E40(1, false);
 			Unknown144 = 1;
 			ThrottleButton->Unknown_674160(0);
@@ -732,7 +732,7 @@ bool CockpitInterface::Process_Input(int key)
 		case 9:
 			if (lock_speed) break;
 			if (!Unknown_584000(true)) break;
-			((ClientClass *)Client)->Send_Packet(&MovementPacketClass(Unknown_Avatar_ID(Client), 1));
+			Client->Send_Packet(&MovementPacketClass(Client->Get_Avatar_ID(), 1));
 			sclient->Unknown_745E40(-1, false);
 			Unknown144 = 2;
 			ThrottleButton->Unknown_674160(0);
@@ -742,7 +742,7 @@ bool CockpitInterface::Process_Input(int key)
 			break;
 		case 13:
 			if (lock_speed) break;
-			((ClientClass *)Client)->Send_Packet(&MovementPacketClass(Unknown_Avatar_ID(Client), 4));
+			Client->Send_Packet(&MovementPacketClass(Client->Get_Avatar_ID(), 4));
 			sclient->Unknown_745E40(0, false);
 			Unknown144 = 0;
 			ThrottleButton->Unknown_674160(0);
@@ -758,7 +758,7 @@ bool CockpitInterface::Process_Input(int key)
 				case 3:
 					if (key == 11) break;
 				case 4:
-					((ClientClass *)Client)->Send_Packet(&MovementPacketClass(Unknown_Avatar_ID(Client), 4));
+					Client->Send_Packet(&MovementPacketClass(Client->Get_Avatar_ID(), 4));
 					sclient->Unknown_745E40(0, false);
 					ThrottleButton->Unknown_674160(0);
 					ThrottleButton->Unknown_671740(false, 0);
@@ -767,7 +767,7 @@ bool CockpitInterface::Process_Input(int key)
 					Unknown144 = 0;
 					break;
 				default:
-					((ClientClass *)Client)->Send_Packet(&MovementPacketClass(Unknown_Avatar_ID(Client), 2));
+					Client->Send_Packet(&MovementPacketClass(Client->Get_Avatar_ID(), 2));
 					sclient->Unknown_745E40(1, false);
 					ThrottleButton->Unknown_674160(1);
 					ThrottleButton->Set_Alpha(2.0f);
@@ -788,7 +788,7 @@ bool CockpitInterface::Process_Input(int key)
 			if (!Unknown_584000(true)) break; Unknown16C.Peek(); Unknown16C.Peek(); Unknown16C.Peek(); Unknown16C.Peek(); Unknown16C.Peek(); Unknown16C.Peek(); Unknown16C.Peek();
 			switch (Unknown144) {
 				case 3:
-					((ClientClass *)Client)->Send_Packet(&MovementPacketClass(Unknown_Avatar_ID(Client), 4));
+					Client->Send_Packet(&MovementPacketClass(Client->Get_Avatar_ID(), 4));
 					sclient->Unknown_745E40(0, false);
 					ThrottleButton->Unknown_674160(0);
 					ThrottleButton->Unknown_671740(false, 0);
@@ -797,7 +797,7 @@ bool CockpitInterface::Process_Input(int key)
 					Unknown144 = 0;
 					break;
 				default:
-					((ClientClass *)Client)->Send_Packet(&MovementPacketClass(Unknown_Avatar_ID(Client), 3));
+					Client->Send_Packet(&MovementPacketClass(Client->Get_Avatar_ID(), 3));
 					sclient->Unknown_745E40(-1, false);
 					ReverseButton->Unknown_674160(1);
 					ReverseButton->Set_Alpha(2.0f);
@@ -816,16 +816,16 @@ bool CockpitInterface::Process_Input(int key)
 					break;
 			} break;
 		case 14:
-			if (!((ClientClass *)Client)->DebugMode) break;
+			if (!Client->DebugMode) break;
 			if (lock_speed) break;
-			((ClientClass *)Client)->Send_Packet(&MovementPacketClass(Unknown_Avatar_ID(Client), 5));
+			Client->Send_Packet(&MovementPacketClass(Client->Get_Avatar_ID(), 5));
 			sclient->Unknown_745E40(1, true);
 			Unknown144 = 5;
 			break;
 		case 15:
-			if (!((ClientClass *)Client)->DebugMode) break;
+			if (!Client->DebugMode) break;
 			if (lock_speed) break;
-			((ClientClass *)Client)->Send_Packet(&MovementPacketClass(Unknown_Avatar_ID(Client), 6));
+			Client->Send_Packet(&MovementPacketClass(Client->Get_Avatar_ID(), 6));
 			sclient->Unknown_745E40(-1, true);
 			Unknown144 = 6;
 			break;
@@ -833,7 +833,7 @@ bool CockpitInterface::Process_Input(int key)
 			if (lock_orient) break;
 			if (TurnState == -1) break;
 			TurnState = -1;
-			((ClientClass *)Client)->Send_Packet(&TurnPacketClass(Unknown_Avatar_ID(Client), -1.0f));
+			Client->Send_Packet(&TurnPacketClass(Client->Get_Avatar_ID(), -1.0f));
 			sclient->Unknown_745B90(-1.0f);
 			Unknown0C0->Unknown_671740(true, 1.0f);
 			Unknown0C4->Unknown_671740(false, 0);
@@ -842,7 +842,7 @@ bool CockpitInterface::Process_Input(int key)
 			if (lock_orient) break;
 			if (TurnState == 1) break;
 			TurnState = 1;
-			((ClientClass *)Client)->Send_Packet(&TurnPacketClass(Unknown_Avatar_ID(Client), 1.0f));
+			Client->Send_Packet(&TurnPacketClass(Client->Get_Avatar_ID(), 1.0f));
 			sclient->Unknown_745B90(1.0f);
 			Unknown0C4->Unknown_671740(true, 1.0f);
 			Unknown0C0->Unknown_671740(false, 0);
@@ -851,7 +851,7 @@ bool CockpitInterface::Process_Input(int key)
 			if (lock_orient) break;
 			if (TurnState == 0) break;
 			TurnState = 0;
-			((ClientClass *)Client)->Send_Packet(&TurnPacketClass(Unknown_Avatar_ID(Client), 0));
+			Client->Send_Packet(&TurnPacketClass(Client->Get_Avatar_ID(), 0));
 			sclient->Unknown_745B90(0);
 			Unknown0C0->Unknown_671740(false, 0);
 			Unknown0C4->Unknown_671740(false, 0);
@@ -860,21 +860,21 @@ bool CockpitInterface::Process_Input(int key)
 			if (lock_orient) break;
 			if (TiltState == 1) break;
 			TiltState = 1;
-			((ClientClass *)Client)->Send_Packet(&TiltPacketClass(Unknown_Avatar_ID(Client), 1.0f));
+			Client->Send_Packet(&TiltPacketClass(Client->Get_Avatar_ID(), 1.0f));
 			sclient->Unknown_745C70(1.0f);
 			break;
 		case 20:
 			if (lock_orient) break;
 			if (TiltState == -1) break;
 			TiltState = -1;
-			((ClientClass *)Client)->Send_Packet(&TiltPacketClass(Unknown_Avatar_ID(Client), -1.0f));
+			Client->Send_Packet(&TiltPacketClass(Client->Get_Avatar_ID(), -1.0f));
 			sclient->Unknown_745C70(-1.0f);
 			break;
 		case 21:
 			if (lock_orient) break;
 			if (TiltState == 0) break;
 			TiltState = 0;
-			((ClientClass *)Client)->Send_Packet(&TiltPacketClass(Unknown_Avatar_ID(Client), 0));
+			Client->Send_Packet(&TiltPacketClass(Client->Get_Avatar_ID(), 0));
 			sclient->Unknown_745C70(0);
 			break;
 		case 0x48:
@@ -1053,10 +1053,10 @@ void CockpitInterface::Unknown_60()
 	if (HulkWatch && HulkWatch != Scan->Object) Unknown_582070();
 	ClientObjectClass *current_harvestable = CurrentHarvestable;
 	if (current_harvestable && current_harvestable != Scan->Object) {
-		((ClientClass *)Client)->Send_Packet(&ActionPacketClass(Unknown_Avatar_ID(Client), 17, current_harvestable->Get_Game_ID(), 0));
+		Client->Send_Packet(&ActionPacketClass(Client->Get_Avatar_ID(), 17, current_harvestable->Get_Game_ID(), 0));
 		CurrentHarvestable = NULL;
 	}
-	ClientObjectClass *avatar = ((ClientClass *)Client)->Get_Avatar();	// NAME 3 agree qwen+sonnet
+	ClientObjectClass *avatar = Client->Get_Avatar();	// NAME 3 agree qwen+sonnet
 	if (avatar) {
 		Unknown_582190(avatar, 0);
 		Update_Avatar_State(avatar);
@@ -1066,19 +1066,19 @@ void CockpitInterface::Unknown_60()
 	Unknown_583510();
 	Unknown_583F70();
 	Unknown0D0->Unknown_10();
-	if (((SpaceClientClass *)((ClientClass *)Client)->As_Space_Client())->Unknown_750B60()) {
+	if (Client->As_Space_Client()->Unknown_750B60()) {
 		if (!Unknown13D) {
-			LoadingViewClass *loading = ((SpaceClientClass *)((ClientClass *)Client)->As_Space_Client())->LoadingView;
+			LoadingViewClass *loading = Client->As_Space_Client()->LoadingView;	// NAME 2 builder: the space client's LoadingView
 			if (loading && loading->IsLoading) loading->Stop_Loading();
-			((ClientClass *)Client)->Send_Packet(&MovementPacketClass(Unknown_Avatar_ID(Client), 4));
-			((SpaceClientClass *)((ClientClass *)Client)->As_Space_Client())->Unknown_745E40(0, false);
+			Client->Send_Packet(&MovementPacketClass(Client->Get_Avatar_ID(), 4));
+			Client->As_Space_Client()->Unknown_745E40(0, false);
 			Unknown144 = 0;
 			ThrottleButton->Unknown_671740(false, 0);
 			ReverseButton->Unknown_671740(false, 0);
-			((ClientClass *)Client)->Send_Packet(&TurnPacketClass(Unknown_Avatar_ID(Client), 0));
-			((SpaceClientClass *)((ClientClass *)Client)->As_Space_Client())->Unknown_745B90(0);
-			((ClientClass *)Client)->Send_Packet(&TiltPacketClass(Unknown_Avatar_ID(Client), 0));
-			((SpaceClientClass *)((ClientClass *)Client)->As_Space_Client())->Unknown_745C70(0);
+			Client->Send_Packet(&TurnPacketClass(Client->Get_Avatar_ID(), 0));
+			Client->As_Space_Client()->Unknown_745B90(0);
+			Client->Send_Packet(&TiltPacketClass(Client->Get_Avatar_ID(), 0));
+			Client->As_Space_Client()->Unknown_745C70(0);
 			avatar->Stop_Warp_Effects();
 			WarpButton->Set_State(5, 0);
 			WarpButton->Set_Alpha(2.0f);
@@ -1105,16 +1105,16 @@ void CockpitInterface::Unknown_60()
 			switch (choice) {
 				case 0:
 					Unknown13F = true;
-					((SpaceClientClass *)((ClientClass *)Client)->As_Space_Client())->Unknown13C1 = true;
-					((ClientClass *)Client)->Send_Packet(&Packet_008FClass(Unknown_Avatar_ID(Client)));
+					Client->As_Space_Client()->Unknown13C1 = true;
+					Client->Send_Packet(&Packet_008FClass(Client->Get_Avatar_ID()));
 					break;
 				case 1:
 					Unknown140 = !Unknown140;
-					((ClientClass *)Client)->Send_Packet(&IncapacitanceDistressBeaconPacket(Unknown_Avatar_ID(Client), Unknown140));
+					Client->Send_Packet(&IncapacitanceDistressBeaconPacket(Client->Get_Avatar_ID(), Unknown140));
 					if (Unknown140) {
-						((SpaceClientClass *)((ClientClass *)Client)->As_Space_Client())->Unknown_74D990(0, "Distress beacon activated.", 0);
+						Client->As_Space_Client()->Unknown_74D990(0, "Distress beacon activated.", 0);
 					} else {
-						((SpaceClientClass *)((ClientClass *)Client)->As_Space_Client())->Unknown_74D990(0, "Distress beacon deactivated.", 0);
+						Client->As_Space_Client()->Unknown_74D990(0, "Distress beacon deactivated.", 0);
 					}
 					break;
 			}
@@ -1167,7 +1167,7 @@ void CockpitInterface::Unknown_581CE0(InterfaceClass *ui)
 
 
 		FAIL_IF(!current_harvestable) return;
-		((ClientClass *)Client)->Send_Packet(&ActionPacketClass(Unknown_Avatar_ID(Client), 17, current_harvestable->Get_Game_ID(), 0));
+		Client->Send_Packet(&ActionPacketClass(Client->Get_Avatar_ID(), 17, current_harvestable->Get_Game_ID(), 0));
 		CurrentHarvestable = NULL;
 	} else {
 		//
@@ -1186,7 +1186,7 @@ void CockpitInterface::Unknown_581E60()
 
 
 	FAIL_IF(!current_target) return;
-	((ClientClass *)Client)->Send_Packet(&SkillStringRqPacketClass(((ClientClass *)Client)->PlayerID, 0));
+	Client->Send_Packet(&SkillStringRqPacketClass(Client->PlayerID, 0));
 }
 // 0x581F90
 void CockpitInterface::Unknown_581F90(ClientObjectClass *hulk)
@@ -1206,7 +1206,7 @@ void CockpitInterface::Unknown_581F90(ClientObjectClass *hulk)
 
 
 		if (HulkUI) HulkUI->Activate(); else G_ASSERT(HulkUI);
-		((SpaceClientClass *)((ClientClass *)Client)->As_Space_Client())->Unknown_744560(11);
+		Client->As_Space_Client()->Unknown_744560(11);
 	}
 }
 
@@ -1214,7 +1214,7 @@ void CockpitInterface::Unknown_581F90(ClientObjectClass *hulk)
 void CockpitInterface::Unknown_582070()
 {
 	if (HulkWatch) {
-		((SpaceClientClass *)((ClientClass *)Client)->As_Space_Client())->Unknown_744560(12);
+		Client->As_Space_Client()->Unknown_744560(12);
 		HulkUI->Deactivate();
 		HulkWatch = NULL;
 	}
@@ -1275,7 +1275,7 @@ template<class C> inline C *Unknown_Find_Changed(DeltaContainer *root, const cha
 }
 
 // 0x5821C0: the warp button's state from the avatar's aux data, the throttle lights and the speed display (slot +0x60)
-// (cases 3 / 1 pass "WarpTriggerTime" implicitly to Unknown_Cpit_Find_Set_Field's const AuxDataName & so VC6 allocates temporary slots -0xB8 / -0x84 with lea ecx; the dead Unknown16C.Peek() in Unknown_Cpit_Engine and dead Children.size() reads keep 0x546710 and every Cast but the last two out of line: D272)
+// (cases 3 / 1 pass "WarpTriggerTime" implicitly to Unknown_Cpit_Find_Set_Field's const AuxDataName & so VC6 allocates temporary slots -0xB8 / -0x84 with lea ecx; the dead Unknown16C.Peek() in Unknown_Cpit_Engine and dead Children.size() reads keep 0x546710 and every Cast but the last two out of line: D272; the main view read through intrface.h's inline Get_View() at the end stands for a sixth, NX7)
 void CockpitInterface::Update_Avatar_State(ClientObjectClass *avatar)
 {
 	DeltaContainer *aux = (DeltaContainer *)avatar->AuxData;
@@ -1308,7 +1308,7 @@ void CockpitInterface::Update_Avatar_State(ClientObjectClass *avatar)
 			}
 		}
 	}
-	CameraManagerClass *camera = ((SpaceClientClass *)((ClientClass *)Client)->As_Space_Client())->CameraManager;
+	CameraManagerClass *camera = Client->As_Space_Client()->CameraManager;	// NAME 2 builder: the space client's CameraManager
 	if (camera && camera->Unknown_79B600()) {
 		if (WarpButton->Is_Enabled()) {
 			WarpButton->Enable(0);
@@ -1324,11 +1324,11 @@ void CockpitInterface::Update_Avatar_State(ClientObjectClass *avatar)
 		} else if (Unknown13F) {
 			WarpButton->Enable(0);
 		}
-	} else if (((SpaceClientClass *)((ClientClass *)Client)->As_Space_Client())->ViewMode == 1) {
+	} else if (Client->As_Space_Client()->ViewMode == 1) {
 		GadgetClass::Set_Tooltip(WarpButton, "UI_CPIT", "ON_PLANET");
 		WarpButton->Enable(0);
 		Unknown_5845A0();
-	} else if (((SpaceClientClass *)((ClientClass *)Client)->As_Space_Client())->ViewMode == 5) {
+	} else if (Client->As_Space_Client()->ViewMode == 5) {
 		GadgetClass::Set_Tooltip(WarpButton, "UI_CPIT", "GAS_GIANT");
 		WarpButton->Enable(0);
 		Unknown_5845A0();
@@ -1393,7 +1393,7 @@ void CockpitInterface::Update_Avatar_State(ClientObjectClass *avatar)
 						DeltaTemplateClass<DurationClass> *time = Unknown_Cpit_Find_Set_Field<DeltaTemplateClass<DurationClass> >(aux, "WarpTriggerTime");
 						if (time) WarpButton->Set_State(4, time->Value.Get());
 						WarpButton->Set_Alpha(0);
-						SpaceClientClass *client = (SpaceClientClass *)((ClientClass *)Client)->As_Space_Client();
+						SpaceClientClass *client = Client->As_Space_Client();	// NAME 2 builder: the space client (As_Space_Client)
 						if (client && client->Bridge) client->Bridge->On_Warp_Wait();
 						Unknown174->Set_Hidden(true);
 						break;
@@ -1402,7 +1402,7 @@ void CockpitInterface::Update_Avatar_State(ClientObjectClass *avatar)
 					{
 						GadgetClass::Set_Tooltip(WarpButton, "UI_CPIT", "WARP_DONE");
 						DeltaTemplateClass<DurationClass> *time = Unknown_Cpit_Find_Set_Field<DeltaTemplateClass<DurationClass> >(aux, "WarpTriggerTime");
-						aux->Children.size(); aux->Children.size(); aux->Children.size(); if (time) WarpButton->Set_State(1, time->Value.Get());
+						aux->Children.size(); aux->Children.size(); if (time) WarpButton->Set_State(1, time->Value.Get());
 						WarpButton->Set_Alpha(0);
 						break;
 					}
@@ -1412,8 +1412,8 @@ void CockpitInterface::Update_Avatar_State(ClientObjectClass *avatar)
 						Unknown174->Set_Hidden(false);
 						WarpButton->Set_State(2, 0);
 						WarpButton->Set_Alpha(1.0f);
-						MainViewClass *view = (MainViewClass *)View->As_Main_View(); view->CameraEffects->Add_Effect(2, 1.0f, 0);
-						SpaceClientClass *client = (SpaceClientClass *)((ClientClass *)Client)->As_Space_Client();
+						MainViewClass *view = (MainViewClass *)Get_View()->As_Main_View(); view->CameraEffects->Add_Effect(2, 1.0f, 0);	// NAME 2 builder: the main view (its camera effects)
+						SpaceClientClass *client = Client->As_Space_Client();	// NAME 2 builder: the space client (As_Space_Client)
 						if (client && client->Bridge) client->Bridge->On_Warp_Done();
 						break;
 					}
@@ -1436,7 +1436,7 @@ void CockpitInterface::Update_Avatar_State(ClientObjectClass *avatar)
 		Unknown170->Set_Hidden(true);
 	}
 	if (camera && camera->Unknown_79B600()) {
-		((FontSys *)SpeedDisplay)->Change_Text("100", 0);
+		SpeedDisplay->Change_Text("100", 0);
 		Unknown130 = 100;
 	} else {
 		int shown = (int)speed;
@@ -1444,7 +1444,7 @@ void CockpitInterface::Update_Avatar_State(ClientObjectClass *avatar)
 			Unknown130 = shown;
 
 			sprintf(text, "%03d", shown);
-			((FontSys *)SpeedDisplay)->Change_Text(text, 0);
+			SpeedDisplay->Change_Text(text, 0);
 		}
 	}
 	if (Unknown144 == 1 || Unknown144 == 3) {
@@ -1452,7 +1452,7 @@ void CockpitInterface::Update_Avatar_State(ClientObjectClass *avatar)
 		if (!t) return;
 		if (t->Value * 0.99f < speed) {
 			if (ThrottleButton->Unknown80 == 0) ThrottleButton->Unknown_674120(1);
-			((FontSys *)SpeedDisplay)->Set_Has_Focus(1);
+			SpeedDisplay->Set_Has_Focus(1);
 			return;
 		}
 	} else if (Unknown144 == 2 || Unknown144 == 4) {
@@ -1460,11 +1460,11 @@ void CockpitInterface::Update_Avatar_State(ClientObjectClass *avatar)
 		if (!t) return;
 		if (t->Value * 0.99f > speed) {
 			if (ReverseButton->Unknown80 == 0) ReverseButton->Unknown_674120(1);
-			((FontSys *)SpeedDisplay)->Set_Has_Focus(1);
+			SpeedDisplay->Set_Has_Focus(1);
 			return;
 		}
 	}
-	((FontSys *)SpeedDisplay)->Set_Has_Focus(0);
+	SpeedDisplay->Set_Has_Focus(0);
 
 
 
@@ -1607,14 +1607,14 @@ void CockpitInterface::Unknown_583250()
 			SpaceClientClass *sclient = (SpaceClientClass *)Client;
 			if (Unknown13D) {
 				if (!Unknown13F && !IncapacitanceDialogPending) {
-					((ClientClass *)Client)->Send_Packet(&IncapacitanceDetailsRequestPacket(Unknown_Avatar_ID(Client)));
+					Client->Send_Packet(&IncapacitanceDetailsRequestPacket(Client->Get_Avatar_ID()));
 				}
 			} else if (sclient->ViewMode == 0) {
 				RadarSystemClass *radar = sclient->MainView->Radar;
 
 				FAIL_IF(!radar) return;
 				if (radar->Unknown_7BD980()) {
-					((ClientClass *)Client)->Send_Packet(&WarpPacketClass(Unknown_Player_ID(Client), radar->Get_Target_Path()));
+					Client->Send_Packet(&WarpPacketClass(Unknown_Player_ID(Client), radar->Get_Target_Path()));
 					sclient->Unknown_745C70(0);
 					sclient->Unknown_745B90(0);
 					sclient->Unknown_745E40(0, false);
@@ -1627,7 +1627,7 @@ void CockpitInterface::Unknown_583250()
 				}
 				ReverseButton->Unknown_671740(false, 0);
 			} else if (sclient->ViewMode == 1) {
-				((SpaceClientClass *)sclient->As_Space_Client())->CameraManager->Unknown_79B2B0(17);
+				sclient->As_Space_Client()->CameraManager->Unknown_79B2B0(17);
 			}
 		}
 	}
@@ -1706,20 +1706,20 @@ void CockpitInterface::Unknown_583510()
 	if (Unknown0C0->MiddleButtonHeld || Unknown0C4->MiddleButtonHeld) {
 		SoundLibrary::Play_2D_Sound("ButtonClick01.wav", 2);
 		TurnState = 0;
-		((ClientClass *)Client)->Send_Packet(&TurnPacketClass(Unknown_Avatar_ID(Client), 0.0f));
+		Client->Send_Packet(&TurnPacketClass(Client->Get_Avatar_ID(), 0.0f));
 		sclient->Unknown_745B90(0.0f);
 		Unknown0C0->Unknown_671740(false, 0.0f);
 		Unknown0C4->Unknown_671740(false, 0.0f);
 	} else if (Unknown0C0->Unknown64) {
 		SoundLibrary::Play_2D_Sound("ButtonClick01.wav", 2);
 		TurnState = -1;
-		((ClientClass *)Client)->Send_Packet(&TurnPacketClass(Unknown_Avatar_ID(Client), -1.0f));
+		Client->Send_Packet(&TurnPacketClass(Client->Get_Avatar_ID(), -1.0f));
 		sclient->Unknown_745B90(-1.0f);
 		Unknown0C0->Unknown_671740(true, 1.0f);
 	} else if (Unknown0C4->Unknown64) {
 		SoundLibrary::Play_2D_Sound("ButtonClick01.wav", 2);
 		TurnState = 1;
-		((ClientClass *)Client)->Send_Packet(&TurnPacketClass(Unknown_Avatar_ID(Client), 1.0f));
+		Client->Send_Packet(&TurnPacketClass(Client->Get_Avatar_ID(), 1.0f));
 		sclient->Unknown_745B90(1.0f);
 		Unknown0C4->Unknown_671740(true, 1.0f);
 	}
@@ -1753,7 +1753,7 @@ void CockpitInterface::Update_Throttle_Buttons()
 		|| (ThrottleButton->Unknown64 && (ThrottleButton->Unknown80 == 2 || ReverseButton->Unknown80 == 2))
 		|| (ReverseButton->Unknown64 && (ThrottleButton->Unknown80 == 2 || ReverseButton->Unknown80 == 2))) {
 		SoundLibrary::Play_2D_Sound("ButtonClick01.wav", 2);
-		((ClientClass *)Client)->Send_Packet(&MovementPacketClass(Unknown_Avatar_ID(Client), 4));
+		Client->Send_Packet(&MovementPacketClass(Client->Get_Avatar_ID(), 4));
 		sclient->Unknown_745E40(0, false);
 		Unknown144 = 0;
 		ThrottleButton->Unknown_671740(false, 0);
@@ -1763,14 +1763,14 @@ void CockpitInterface::Update_Throttle_Buttons()
 	} else if (ThrottleButton->Unknown64) {
 		SoundLibrary::Play_2D_Sound("ButtonClick01.wav", 2);
 		if (Unknown13C) {
-			((ClientClass *)Client)->Send_Packet(&MovementPacketClass(Unknown_Avatar_ID(Client), 2));
+			Client->Send_Packet(&MovementPacketClass(Client->Get_Avatar_ID(), 2));
 			sclient->Unknown_745E40(1, false);
 			Unknown144 = 3;
 			ThrottleButton->Unknown_671740(true, 2.0f);
 			ThrottleButton->Unknown_674160(1);
 			ReverseButton->Unknown_674160(0);
 		} else {
-			((ClientClass *)Client)->Send_Packet(&MovementPacketClass(Unknown_Avatar_ID(Client), 0));
+			Client->Send_Packet(&MovementPacketClass(Client->Get_Avatar_ID(), 0));
 			sclient->Unknown_745E40(1, false);
 			Unknown144 = 1;
 			ThrottleButton->Unknown_671740(true, 1.0f);
@@ -1778,14 +1778,14 @@ void CockpitInterface::Update_Throttle_Buttons()
 	} else if (ReverseButton->Unknown64) {
 		SoundLibrary::Play_2D_Sound("ButtonClick01.wav", 2);
 		if (Unknown13C) {
-			((ClientClass *)Client)->Send_Packet(&MovementPacketClass(Unknown_Avatar_ID(Client), 3));
+			Client->Send_Packet(&MovementPacketClass(Client->Get_Avatar_ID(), 3));
 			sclient->Unknown_745E40(-1, false);
 			Unknown144 = 4;
 			ReverseButton->Unknown_671740(true, 2.0f);
 			ReverseButton->Unknown_674160(1);
 			ThrottleButton->Unknown_674160(0);
 		} else {
-			((ClientClass *)Client)->Send_Packet(&MovementPacketClass(Unknown_Avatar_ID(Client), 1));
+			Client->Send_Packet(&MovementPacketClass(Client->Get_Avatar_ID(), 1));
 			sclient->Unknown_745E40(-1, false);
 			Unknown144 = 2;
 			ReverseButton->Unknown_671740(true, 1.0f);
@@ -1990,7 +1990,7 @@ void CockpitInterface::Unknown_584110()
 		warpfont->Set_Hidden(true);
 		distressfont->Set_Hidden(false);
 		spacefont->Set_Hidden(true);
-	} else if (((SpaceClientClass *)((ClientClass *)Client)->As_Space_Client())->ViewMode == 1) {
+	} else if (Client->As_Space_Client()->ViewMode == 1) {
 		warpfont->Set_Hidden(false);
 		distressfont->Set_Hidden(true);
 		spacefont->Set_Hidden(true);
@@ -2021,7 +2021,7 @@ void CockpitInterface::Unknown_5845A0()
 // two push_backs' insert inlined to insert(it, 1, x))
 void CockpitInterface::On_Incapacitance_Details(IncapacitanceDetailsPacket *packet)
 {
-	SpaceClientClass *sclient = (SpaceClientClass *)((ClientClass *)Client)->As_Space_Client();
+	SpaceClientClass *sclient = Client->As_Space_Client();	// NAME 2 builder: the space client (As_Space_Client)
 	if (sclient && sclient->Bridge) sclient->Bridge->Lose_Control();
 	std::vector<std::string> first;
 	std::vector<std::string> second;
@@ -2123,10 +2123,11 @@ void UICpitHarvestWatchClass::Unknown_Watch_0C()
 **	neighbours' lines in the client's order:
 **	  exact: the constructor 0x57D830, destructor 0x57EB80, slots +0x58 / +0x5C / +0x60 / +0x7C, the control keys
 **	  0x57F240 / 0x57FCC0 (the first ten / nine keys' names converted implicitly, the rest as std::string temporaries: the client's
-**	  inline budget; 0x57F240 took nine before D165's cheaper FAIL_IF, FI1), the window close
+**	  inline budget; 0x57F240 took nine before D165's cheaper FAIL_IF, FI1; their key list goes as `&KeyList + 0`:
+**	  the guard's char-array stand-in decayed and cast spent one node more than a plain `&KeyList`, AP4B 2026-11-30), the window close
 **	  0x581CE0, 0x581E60 / 0x581F90 / 0x582070 / 0x5820C0 / 0x582190, the warp and turn buttons 0x583250 / 0x583510,
 **	  0x583DA0, 0x583F70, the font state 0x584110 / 0x5845A0, 0x584A20 / 0x584A60 and both watchers 0x584A80-0x584BE0;
-**	  0x57D6C0, the set-up 0x57DD20 and the steering keys 0x5806E0 (dead spenders after their sites, D272); still differing
+**	  0x57D6C0, the set-up 0x57DD20 and the steering keys 0x5806E0 (dead spenders after their sites, D272; the set-up's is an inline Get_View() read since NX7); still differing
 **	  (the inline budget unless noted): the warp state 0x5821C0, the throttle buttons 0x583790, the damage texts 0x583DC0,
 **	  0x584000 (order) and the incapacitance details 0x584690.
 **	The packets' player ids go through two inline accessors (Unknown_Avatar_ID / Unknown_Player_ID): the client

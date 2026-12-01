@@ -49,7 +49,7 @@ void UIOptionMainClass::Unknown_54()
 			GadgetClass::Set_Tooltip(Buttons[i], "UI_OPTION_MAIN", Unknown_B834B0[i]);
 		}
 		Add_Back_Gadget(0, Vector3(0.0f, 0.0f, 0.0f));
-		((ControlKeyListClass *)&Unknown4C)->Add(KernelEventClass(0x1B), (void *)1);
+		KeyList.Add(KernelEventClass(0x1B), (void *)1);
 	}
 }
 
@@ -72,7 +72,7 @@ void UIOptionMainClass::Deactivate()
 // 0x5CE4A0
 bool UIOptionMainClass::Process_Input(int button_id)
 {
-	SpaceClientClass *space_client = (SpaceClientClass *)((ClientClass *)Client)->As_Space_Client();	// NAME 3 agree qwen+sonnet; was sclient: neutral (D10)
+	SpaceClientClass *space_client = Client->As_Space_Client();	// NAME 3 agree qwen+sonnet; was sclient: neutral (D10)
 	ChatPanelInterface *chat_panel = space_client->ChatPanel.Peek();	// NAME 3 agree qwen+sonnet; was chat: neutral (D10)
 	SoundLibrary::Play_2D_Sound("Roll_Select02b.wav", 2);
 	switch (button_id) {

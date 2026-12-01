@@ -1,6 +1,6 @@
 // Earth & Beyond client (reconstruction): app\Client\ui_trade.cpp. Notes at the end of the file.
-#define __UI_TRADE_MEMBERS	// sclient.h's ViewUnknown34Class::Unknown_5896C0
-#define __INTRFACE_MEMBERS	// intrface.h's typed +0x4C / +0x58 (InterfaceUnknown58Class, intrlist.cpp's)
+
+
 #include <stdio.h>
 #include <string.h>
 #include "ui_trade.h"
@@ -215,8 +215,8 @@ void TradeInterfaceClass::Unknown_54()
 		Slider->Unknown_66A300(5, 1);
 		Slider->Set_Sort_Order(id);
 		Unknown64.Unknown_6870E0(Slider, 25, View, 1, 1);
-		Unknown4C.Add(KernelEventClass(0x53, 0x400), (void *)14);
-		Unknown4C.Add(KernelEventClass(0x42, 0x400), (void *)12);
+		KeyList.Add(KernelEventClass(0x53, 0x400), (void *)14);
+		KeyList.Add(KernelEventClass(0x42, 0x400), (void *)12);
 		if (Unknown0D4[10]) GadgetClass::Set_Tooltip(Unknown0D4[10], "UI_TRADE", "COMPARE");
 		RefCountPtr<RenderObjClass> tutorial = Create_Get(InterfaceMesh->Get_Sub_Object_By_Name("tutorial"));
 		if (tutorial) {
@@ -597,7 +597,7 @@ bool TradeInterfaceClass::Update_Categories()
 
 
 
-// NOT EXACT: 0x651F60's -1 call pushes a zeroed edx twice, ours shares the other call's push 0 (register residue)
+// One Set_Filter call with the mask as a ternary: VC6 splits the call into both arms, the -1 arm's zero folded late into edx (pushed twice)
 // @0x651F60
 void TradeInterfaceClass::Select_Category(int index)
 {
@@ -610,11 +610,11 @@ void TradeInterfaceClass::Select_Category(int index)
 			if (index >= CategoryCount) index = CategoryCount - 1;
 			if (index < 0) index = 0;
 			SelectedCategory = index;
-			if (Unknown120[index] == -1) {
-				inv->Set_Filter(0, 0);
-			} else {
-				inv->Set_Filter(1 << Unknown120[index], 0);
-			}
+			inv->Set_Filter(Unknown120[index] == -1 ? 0 : 1 << Unknown120[index], 0);
+
+
+
+
 		}
 	} else {
 		SelectedCategory = -2;
@@ -995,7 +995,7 @@ void TradeInterfaceClass::Update_Sort_Button()
 ** destructor for the unwind), 0x652360, 0x652450, 0x652670, 0x652890-0x6531F0, 0x653450, 0x6538E0, 0x6539A0 (no
 ** caller: 0x651830 inlines it), 0x653A80; then the instances 0x653B10-0x654850 (Create_Peek / Create_Get, the vectors'
 ** and the hash_set's members, the thunks 0x654840 / 0x654850 for the second and third tables).
-** Init 0x650A40 (FAIL_IFs l.137-199) is written NOT EXACT.
+** Init 0x650A40 (FAIL_IFs l.137-199) is exact.
 ** Evidence: the asserts' names ('PDA', '!InterfaceMesh', 'StandardBttnTexture', 'SelectedBttnTexture'); the buttons'
 ** sub-objects from the table 0xB8BE98 ('category00'..'category05', 'buy', 'buy_stack', 'sell', 'sellall', 'compare',
 ** 'sort', 'exit'); +0x150 holds three InvDataClass (0x688410 with types 1-3), +0x160 is gd_inv_slider.cpp's slider.

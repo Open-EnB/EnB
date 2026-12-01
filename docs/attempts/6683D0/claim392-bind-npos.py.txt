@@ -1,0 +1,17 @@
+"""Anchor string::npos through an unchanged exact setter and its full payload."""
+from pathlib import Path
+import argparse,hashlib,json,os,struct,sys
+R=Path('/home/dev/Projects/EnB');sys.path.insert(0,str(R/'tools/re'))
+os.environ['ENB_RETAIL_INSTALL']='/home/dev/Games/earth-and-beyond/prefix/drive_c/Program Files (x86)/EA GAMES/Earth & Beyond'
+from objmatch import CoffObject
+from clientimage import ClientImage
+p=argparse.ArgumentParser();p.add_argument('baseline');p.add_argument('candidate');p.add_argument('--out',required=True);p.add_argument('--map-out',required=True);a=p.parse_args()
+img=ClientImage();name='?npos@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@2IB';proof=[]
+for path in [a.baseline,a.candidate]:
+    obj=CoffObject(path);sym=next(s for s in obj.symbols if s['name']==name and s['section']>0);sec=obj.sections[sym['section']-1];off=sec['raw']+sym['value'];value=obj.data[off:off+4]
+    assert value==bytes([255])*4==img.data[img.offset(0xAE70A8):img.offset(0xAE70A8)+4]
+    fun=next(f for f in obj.functions() if f[0].startswith('?Set_Scrub_Type_Name@BuffDataClass@@'));length=obj.pattern(fun[1],fun[2],fun[3])[2]
+    edges=[(off,width,kind,add) for off,width,kind,sym,add in obj.reloc_targets(fun[1],fun[2],length) if sym['name']==name]
+    assert len(edges)==1 and all(width==4 and kind==6 and add==bytes(4) and img.u32(0x6651C0+off)==0xAE70A8 for off,width,kind,add in edges)
+    proof.append(dict(object_sha256=hashlib.sha256(Path(path).read_bytes()).hexdigest(),anchor='BuffDataClass::Set_Scrub_Type_Name at0x6651C0',edge_offset=hex(edges[0][0]),symbol=name,unsigned_value=4294967295))
+mapped={name:['0xAE70A8']};Path(a.out).write_text(json.dumps(dict(proof=proof,known_map=mapped),indent=2)+'\n');Path(a.map_out).write_text(json.dumps(mapped,indent=2)+'\n');print('PASS full npos payload and distinct exact setter data edge')

@@ -397,7 +397,7 @@ void RsTrackClass::Set_Current_State(RenderStateClass *state, RenderObjClass *ro
 
 
 // 0x4609C0
-bool RsTrackClass::Unknown_1D0(int arg, const char *bone_path, RenderObjClass *obj, int arg2)
+bool RsTrackClass::Unknown_1D0(RenderStateClass *state, const char *bone_path, RenderObjClass *obj, int arg2)	// NAME 1 neutral [state 2, bone_path 2, obj 2, arg2 1]: the header's
 {
 	bool result = false;
 	if (obj != NULL && obj->Get_Container() == NULL) {
@@ -443,7 +443,7 @@ bool RsTrackClass::Unknown_1D0(int arg, const char *bone_path, RenderObjClass *o
 }
 
 // 0x460BA0
-void RsTrackClass::Unknown_1D8(int a, int b)
+void RsTrackClass::Unknown_1D8(RenderStateClass *state, int message)	// NAME 1 neutral [state 2, message 2]: the header's
 {
 }
 
@@ -1137,7 +1137,7 @@ int RsTrackClass::Remove_Sub_Objects_From_Bone(const char *bname)
 }
 
 // 0x462070
-void RsTrackClass::Unknown_1D4(int a, int b, int c)
+void RsTrackClass::Unknown_1D4(RenderStateClass *state, int message, Sound3DClass *sound)	// NAME 1 neutral [state 2, message 2, sound 2]: the header's
 {
 }
 

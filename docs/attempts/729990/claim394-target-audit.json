@@ -1,0 +1,18 @@
+{
+  "object_sha256": "f111ba8a1826a0ef69108140ef770e5991e7ff9f47acc5aac43015791d1d2373",
+  "source_sha256": "0daf2e936634d56ee07404dbff2602659bfb9b55ec1071182ef93baf99b8e857",
+  "functions": [
+    {
+      "symbol": "??0LegoModelInfoStruct@@QAE@XZ",
+      "va": "0x729990",
+      "length": 16,
+      "relocations": [],
+      "handler": null,
+      "states": [],
+      "predecessors": []
+    }
+  ],
+  "semantic_graph_pass": true,
+  "full_literal_payload_parity": true,
+  "exceptions": []
+}

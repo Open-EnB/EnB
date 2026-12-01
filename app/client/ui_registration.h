@@ -27,7 +27,7 @@ bool Unknown_5FAE70();
 
 #include <string>
 
-#ifdef __UI_REGISTRATION_MEMBERS
+
 // ui_registration.cpp's classes (provisional place, D137: only that file sees them)
 #include "unknown_7cef30.h"
 #include "ui_combobox.h"	// UIComboBoxClass (RegistrationComboStruct::Combo)
@@ -224,6 +224,6 @@ public:
 	bool Unknown_603A60(int month, int day, int year, int age);  // NAME 1 [month, day, year, age]: neutral
 	void Unknown_603B20();
 };
-#endif // __UI_REGISTRATION_MEMBERS
+
 
 #endif // UI_REGISTRATION_H

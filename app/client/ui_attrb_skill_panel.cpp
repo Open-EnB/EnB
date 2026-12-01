@@ -1,6 +1,6 @@
 // Earth & Beyond client (reconstruction): app\client\ui_attrb_skill_panel.cpp, PROVISIONAL file name (D137), the character
 // info window's skill panel (split from ui_attrb.cpp by the CRT table). Notes at the end of the file.
-#define __INTRFACE_MEMBERS	// intrface.h's members (the constructor 0x540D30)
+
 #include <stdio.h>
 #include <string.h>
 #include <string>
@@ -136,8 +136,8 @@ bool SkillPanelClass::Process_Input(int key)
 		case 2:
 			SoundLibrary::Play_2D_Sound("skill_train_1.wav", 2);
 			{
-				int id = ((ClientClass *)Client)->AvatarID;
-				((ClientClass *)Client)->Send_Packet(&SkillPacketClass(id, 1, UnknownAC));
+				int id = Client->AvatarID;	// NAME 2 builder: the client's AvatarID
+				Client->Send_Packet(&SkillPacketClass(id, 1, UnknownAC));
 			}
 			return(true);
 	}
@@ -234,7 +234,7 @@ void SkillPanelClass::Unknown_548D60(SkillDataClass *list, int skill, int index)
 	}
 }
 
-#pragma auto_inline(off)
+
 // @0x5494E0
 void SkillPanelClass::Set_Upgrade_Enabled(bool on)
 {
@@ -243,14 +243,14 @@ void SkillPanelClass::Set_Upgrade_Enabled(bool on)
 		UpgradeButton->Unknown_8C(false);
 		UnknownCC->Set_Hidden(false);
 		UnknownD4->Set_Hidden(true);
-		return;
-	}
+	} else {
 	UpgradeButton->Enable(false);
 	UpgradeButton->Unknown_8C(true);
 	UnknownCC->Set_Hidden(true);
 	UnknownD4->Set_Hidden(false);
+	}
 }
-#pragma auto_inline(on)
+
 
 /*
 **	This file is a reconstruction from the retail client.exe (SHA-256 249f8524...51c4).
@@ -263,6 +263,6 @@ void SkillPanelClass::Set_Upgrade_Enabled(bool on)
 **	0xBE5B2C) and <string>'s guarded initialiser 0x5495A0; ui_attrb_skills.cpp's static 0x5495F0 follows. The panel
 **	(SkillPanelClass, AT2's notes in ui_attrb.cpp): the constructor 0x5482B0, the deleting destructor 0x548410, the
 **	destructor 0x548440, slots +0x54 0x548610 and +0x68 0x548C50, pkskill.h's inline ~SkillPacketClass 0x548D40, 0x548D60,
-**	0x5494E0 (auto_inline(off): 0x548D60 calls it out of line) and the
+**	0x5494E0 (if / else: 0x548D60 calls it out of line, no pragma needed) and the
 **	adjustor thunks 0x5495D0 / 0x5495E0. The level names 0xB79F04 are this object's (0x548D60 alone reads them).
 */

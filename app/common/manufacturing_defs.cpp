@@ -1,7 +1,7 @@
 // Earth & Beyond client (reconstruction): app\common\manufacturing_defs.cpp
 // Client 0x845200-0x846253 and the guarded <string> static 0x846270: the whole object (the
 // manufacturing lab's value converters). Notes at the end of the file.
-#define __MANUFACTURING_DEFS_ALL
+
 #include "manufacturing_defs.h"
 #include <string.h>
 #include "..\shared\g_assert.h"

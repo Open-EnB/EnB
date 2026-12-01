@@ -1,7 +1,7 @@
 // Earth & Beyond client (reconstruction): app\Common\itemtype.cpp (__FILE__ 0xBAEB90). Notes at the end of the file.
 #include <string>
 #include <string.h>
-#define __ITEMTYPE_ALL
+
 #include "itemtype.h"
 #include "..\shared\g_assert.h"
 

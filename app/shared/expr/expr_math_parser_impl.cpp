@@ -78,31 +78,37 @@ ExprMathTreeNode *ExprMathParserImplClass::Parse(ExprLexer *lex)
 
 // @0x4D10E0
 // Parses one level; the level past the last group: a parenthesised expression or a primary.
-// NOT EXACT: the level > size guard keeps its own return NULL, and the token's destructor is inline / called on the other two exits
+// The token's NULL exits share one return written first (client: _Tidy called there, inline at ")" and Primary); the guard's return after the token block.
 ExprMathTreeNode *ExprMathParserImplClass::Parse_Level(ExprLexer *lex, int level)
 {
 	G_ASSERT(level <= (int)m_groups.size());
 	if (level > (int)m_groups.size()) {
-		return NULL;
+		goto null_out;
 	}
 	if (level == (int)m_groups.size()) {
 		ExprLexerToken token = Peek(lex);
-		if (token.Is_Valid()) {
-			if (token.Text == "(") {
-				lex->Next();
-				ExprMathTreeNode *tree = Parse_Level(lex, 0);
-				if (tree) {
-					token = Peek(lex);
-					if (token.Is_Valid() && token.Text == ")") {
-						lex->Next();
-						return tree;
-					}
-					delete tree;
-				}
-			} else {
-				return Parse_Primary(lex);
-			}
+		if (!token.Is_Valid()) {
+fail:
+			return NULL;
 		}
+		if (token.Text == "(") {
+			lex->Next();
+			ExprMathTreeNode *tree = Parse_Level(lex, 0);	// NAME 2 builder: the parenthesised subtree
+			if (!tree) {
+				goto fail;
+			}
+			token = Peek(lex);
+			if (token.Is_Valid() && token.Text == ")") {
+				lex->Next();
+				return tree;
+			}
+			delete tree;
+			goto fail;
+		}
+		return Parse_Primary(lex);
+	}
+	if (0) {
+null_out:
 		return NULL;
 	}
 	if (m_groups[level].Type == 0) {

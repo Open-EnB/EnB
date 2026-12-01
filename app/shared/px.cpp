@@ -9,7 +9,7 @@
 #include <algorithm>
 
 // 0x44B760
-PxEnd::PxEnd(PxBox *box, int type) :
+PxEnd::PxEnd(PxBox *box, EndType type) :	// NAME 2 builder [box 2, type 2]: the header's
 	Box(box),
 	Pos(0.0f, 0.0f, 0.0f),
 	Type(type)

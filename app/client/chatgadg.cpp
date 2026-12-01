@@ -2,7 +2,7 @@
 #include <stdio.h>
 #include <string.h>
 #include <string>
-#define __CHATGADG_MEMBERS	// pkclientchat.h's 0x878D90
+
 #include "chatgadg.h"
 #include "sclient.h"
 #include "client.h"
@@ -30,7 +30,7 @@ static std::string ModuleName("chatgadg");	// 0xBE5E78  // NAME 3 agree qwen+son
 // 0x65BFD0
 ChatGadgetClass::ChatGadgetClass(ClientClass *client) :
 	TextGadgetClass(0xFF, Unknown_B08CA8, NULL),
-	Client((ClientClass *)client),
+	Client(client),
 	HistoryNext(0),
 	HistoryIndex(0),
 	Unknown7C(false)
@@ -79,7 +79,7 @@ ChatGadgetClass::~ChatGadgetClass()
 // 0x65CA10
 bool ChatGadgetClass::Unknown_2C(KernelEventClass *event, float x, float y, unsigned int mask)
 {
-	SpaceClientClass *sclient = (SpaceClientClass *)Client->As_Space_Client();
+	SpaceClientClass *sclient = Client->As_Space_Client();	// NAME 2 builder: the space client (As_Space_Client)
 	if (sclient->LoadingView != NULL && sclient->LoadingView->IsLoading) {
 		return(true);
 	}
@@ -306,7 +306,7 @@ bool ChatGadgetClass::Unknown_2C(KernelEventClass *event, float x, float y, unsi
 // 0x65CCD0
 void ChatGadgetClass::Unknown_65CCD0()
 {
-	SpaceClientClass *sclient = (SpaceClientClass *)Client->As_Space_Client();
+	SpaceClientClass *sclient = Client->As_Space_Client();	// NAME 2 builder: the space client (As_Space_Client)
 	FAIL_IF(!sclient) return;
 	ChatPanelInterface *chatpanel = sclient->ChatPanel.Peek();
 	int channel = 0;
@@ -340,7 +340,7 @@ void ChatGadgetClass::Unknown_65CCD0()
 								Client->Send_Packet(&packet);
 							}
 							if (*text != '/') {
-								((SpaceClientClass *)Client->As_Space_Client())->Print(0x10, "To %s: %s", chatpanel->Unknown_565BA0(), text);
+								Client->As_Space_Client()->Print(0x10, "To %s: %s", chatpanel->Unknown_565BA0(), text);
 							}
 						}
 						break;
@@ -403,19 +403,19 @@ void ChatGadgetClass::Unknown_65CCD0()
 						}
 						break;
 					case 3:
-						if (((SpaceClientClass *)Client->As_Space_Client())->Is_In_Group()) {
+						if (Client->As_Space_Client()->Is_In_Group()) {
 							
 							Client->Send_Packet(&ClientChatPacketClass(Client->Get_Avatar_ID(), text, 1, NULL));
 						} else {
-							((SpaceClientClass *)Client->As_Space_Client())->Unknown_74D990(0x11, "Not in a group.", 0);
+							Client->As_Space_Client()->Unknown_74D990(0x11, "Not in a group.", 0);
 						}
 						break;
 					case 2:
-						if (((SpaceClientClass *)Client->As_Space_Client())->Unknown_728300()) {
+						if (Client->As_Space_Client()->Unknown_728300()) {
 							
 							Client->Send_Packet(&ClientChatPacketClass(Client->Get_Avatar_ID(), text, 2, NULL));
 						} else {
-							((SpaceClientClass *)Client->As_Space_Client())->Unknown_74D990(0x11, "Not in a guild.", 0);
+							Client->As_Space_Client()->Unknown_74D990(0x11, "Not in a guild.", 0);
 						}
 						break;
 				}
@@ -470,7 +470,7 @@ void ChatGadgetClass::Unknown_65CCD0()
 // 0x65DE90  // NOT EXACT: functional (D64)
 bool ChatGadgetClass::Unknown_65DE90(KernelEventClass *event)
 {
-	SpaceClientClass *sclient = (SpaceClientClass *)Client->As_Space_Client();
+	SpaceClientClass *sclient = Client->As_Space_Client();	// NAME 2 builder: the space client (As_Space_Client)
 	FAIL_IF(!sclient) return(false);
 	int key = ControlKeysManager::Get_Key_Id(sclient, ModuleName, *(ControlKeyValueStruct *)event);
 	if (key == -1) {
@@ -613,7 +613,7 @@ bool ChatGadgetClass::Unknown_65E250(int index)
 	FAIL_IF(index < 1) return(false);
 	FAIL_IF(index > NUM_QUICK_MESSAGES) return(false);
 
-	SpaceClientClass *sclient = (SpaceClientClass *)Client->As_Space_Client();
+	SpaceClientClass *sclient = Client->As_Space_Client();	// NAME 2 builder: the space client (As_Space_Client)
 	FAIL_IF(!sclient) return(false);
 	char message[0x100];
 	char text[0x100];
@@ -641,7 +641,7 @@ bool ChatGadgetClass::Unknown_65E3E0(int index)
 	FAIL_IF(index < 1) return(false);
 	FAIL_IF(index > NUM_QUICK_MESSAGES) return(false);
 
-	SpaceClientClass *sclient = (SpaceClientClass *)Client->As_Space_Client();
+	SpaceClientClass *sclient = Client->As_Space_Client();	// NAME 2 builder: the space client (As_Space_Client)
 	FAIL_IF(!sclient) return(false);
 	char text[0x100];
 	char section[0x18];
@@ -671,7 +671,7 @@ bool ChatGadgetClass::Insert_Position()
 // 0x65E5E0
 bool ChatGadgetClass::Insert_Target_Position()
 {
-	SpaceClientClass *sclient = (SpaceClientClass *)Client->As_Space_Client();
+	SpaceClientClass *sclient = Client->As_Space_Client();	// NAME 2 builder: the space client (As_Space_Client)
 	ClientObjectClass *target;
 	if (sclient != NULL && sclient->MainView != NULL && (target = sclient->MainView->Get_Target_Object()) != NULL) {
 		char text[0x100];
@@ -725,7 +725,7 @@ void ChatGadgetClass::Unknown_65E7C0(bool is_reply)
 // 0x65E840
 bool ChatGadgetClass::Reply_To_Target()
 {
-	SpaceClientClass *sclient = (SpaceClientClass *)Client->As_Space_Client();
+	SpaceClientClass *sclient = Client->As_Space_Client();	// NAME 2 builder: the space client (As_Space_Client)
 	FAIL_IF(!sclient) return(false);
 
 	ChatPanelInterface *chatpanel = sclient->ChatPanel.Peek();

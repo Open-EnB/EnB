@@ -33,7 +33,7 @@ UIPetitionPlayerEntryClass::~UIPetitionPlayerEntryClass()
 void UIPetitionPlayerEntryClass::Unknown_54()
 {
 	UIPetitionEntryClass::Unknown_54();
-	PlayerName = Create_NEW(new UIPetitionPlayerNameClass((SpaceClientClass *)((ClientClass *)Client)->As_Space_Client()));
+	PlayerName = Create_NEW(new UIPetitionPlayerNameClass(Client->As_Space_Client()));
 	PlayerName->Set_Parent(this);
 	PlayerName->Unknown_54();
 	PlayerName->NameEditor->Next = SubjectEditor;
@@ -206,7 +206,7 @@ bool UIPetitionPlayerEntryClass::Unknown_A0()
 	std::string subject;
 	std::string details;
 	Get_Text(subject, details);
-	int ship_id; ((ClientClass *)Get_Client())->Send_Packet(&PetitionPacketClass(ship_id = ((ClientClass *)Get_Client())->ShipID, Unknown0B8, subject.c_str(), details.c_str(), names.c_str())); // NAME 3 agree qwen+sonnet: neutral (D10)
+	int ship_id; (Get_Client())->Send_Packet(&PetitionPacketClass(ship_id = (Get_Client())->ShipID, Unknown0B8, subject.c_str(), details.c_str(), names.c_str())); // NAME 3 agree qwen+sonnet: neutral (D10)
 	return(true);
 }
 
@@ -312,7 +312,7 @@ bool UIPetitionPlayerNameClass::Process_Input(int key)
 		case 1:
 			{
 
-				SpaceClientClass *sclient = (SpaceClientClass *)((ClientClass *)Client)->As_Space_Client();	// NAME 2 builder: the FAIL_IF's
+				SpaceClientClass *sclient = Client->As_Space_Client();	// NAME 2 builder: the FAIL_IF's
 				FAIL_IF(!sclient) return(true);
 				ClientObjectClass *target = sclient->Get_Target();	// NAME 3 agree qwen+sonnet: neutral (D10)
 				if (target && target->Type == 1) {

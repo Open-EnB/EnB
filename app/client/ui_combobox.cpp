@@ -1,5 +1,5 @@
 // Earth & Beyond client (reconstruction): app\Client\ui_combobox.cpp. Notes at the end of the file.
-#define __INTRFACE_MEMBERS	// intrface.h: InterfaceClass(ClientClass *), the base of the second constructor
+
 #include <string.h>
 #include <string>
 #include <vector>
@@ -122,7 +122,7 @@ void UIComboBoxTextClass::Set_Hover_Only(bool on)
 // (the dead Label.c_str() after the style's assign spends the inline budget: the label's assign called, the style's stopping at _Grow, as the client's; D272)
 // 0x5786C0
 UIComboBoxClass::UIComboBoxClass(InterfaceClass *owner, LayerClass *layer, RenderObjClass *model, const char *name, int select_key, int toggle_key, int width, int max_rows, const char *style) :
-	InterfaceClass(owner->Get_View(), (int)layer->Peek_Scene()),
+	InterfaceClass(owner->Get_View(), layer->Peek_Scene()),
 	AttachBone(0),
 	Model(model),
 	Style(""),
@@ -153,7 +153,7 @@ UIComboBoxClass::UIComboBoxClass(InterfaceClass *owner, LayerClass *layer, Rende
 // Init gets the client, not the owner (0x578C6A pushes [esp+0x28], the second parameter; A4's args audit, 2026-11-26)
 // 0x5789E0
 UIComboBoxClass::UIComboBoxClass(InterfaceClass *owner, SpaceClientClass *client, RenderObjClass *model, const char *name, int select_key, int toggle_key, int width, int max_rows, const char *style) :
-	InterfaceClass((ClientClass *)client),
+	InterfaceClass(client),
 	AttachBone(0),
 	Model(model),
 	Style(""),

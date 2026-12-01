@@ -1,16 +1,16 @@
 // Earth & Beyond client (reconstruction): app\input\w32mouse.cpp. Notes at the end of the file.
+#define _WIN32_WINNT 0x0400	// winuser.h's WM_MOUSEWHEEL and WHEEL_DELTA (as wwlib's thread.cpp sets it)
 #include "w32mouse.h"
 #include "w32kbd.h"
 #include "..\shared\g_assert.h"
 #include "..\..\wwlib\wwstring.h"
 #include "..\..\wwmath\wwmath.h"
 
-#ifndef WM_MOUSEWHEEL
-#define WM_MOUSEWHEEL	0x020A	// VC6's winuser.h has it only for _WIN32_WINNT >= 0x0400
-#endif
-#ifndef WHEEL_DELTA
-#define WHEEL_DELTA		120
-#endif
+
+
+
+
+
 
 #include "..\dbgmgr\dbgmgr.h"
 

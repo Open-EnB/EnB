@@ -43,7 +43,12 @@ class SoundLibraryBridgeClass {
 	public:
 		virtual	void			Play_3D_Audio(const char * name, const Matrix3D & tm) = 0; 
 		virtual	void			Play_2D_Audio(const char * name) = 0; 
-		virtual	void			Stop_Playing_Audio(const char * name) = 0;
+
 };
 
 #endif //SOUNDLIBRARYBRIDGE_H
+
+// Earth & Beyond client (reconstruction): changes to Zero Hour's soundlibrarybridge.h (frozen 2026-11-07 from importer.py)
+// EnB: class SoundLibraryBridgeClass (line 46 at the freeze): no Stop_Playing_Audio (Zero Hour's): the
+//       client's implementation's vtable 0xAE74EC has two slots (Play_3D_Audio 0x440280, Play_2D_Audio
+//       0x4402B0, then 0), and AnimatedSoundMgrClass calls only those two

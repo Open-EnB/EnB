@@ -1,6 +1,6 @@
 // Earth & Beyond client (reconstruction): app\client\ui_missn.cpp, the character info window's missions tab (the client's
 // file per its asserts, 'e:\build\beta\G\app\Client\ui_missn.cpp'). Notes at the end of the file.
-#define __INTRFACE_MEMBERS	// intrface.h's typed +0x4C / +0x58 (InterfaceUnknown58Class, intrlist.cpp's)
+
 #include "sclient.h"
 #include "rendobj.h"
 #include "texture.h"
@@ -307,7 +307,7 @@ struct MissionStartTimeGreater	// NAME 2: describes what it does
 // 0x5C4FC0
 void MissionInterface::Unknown_5C4FC0(std::vector<DeltaMission *> &missions)
 {
-	missions.clear(); missions.size(); missions.size();	// (two dead reads: they spend the inline budget so copy / _Destroy stay out of line, as the client's)
+	missions.clear();
 
 	SpaceClientClass *sclient = Client->As_Space_Client();
 	FAIL_IF(!sclient) return;
@@ -493,7 +493,7 @@ void MissionInterface::Render_Time(unsigned int cur_mission_idx, bool arg) const
 			time = mission->ExpirationTime.Value.Get();
 		}
 	}
-	time -= ((ClientClass *)Client)->CurrentTime;
+	time -= Client->CurrentTime;
 	if (time > 0) {
 		int secs = time / 1000;
 		int minutes = secs / 60;
@@ -511,10 +511,10 @@ void MissionInterface::Render_Time(unsigned int cur_mission_idx, bool arg) const
 
 
 // 0x5C5DB0
-// Two devices without bytes, neither known to be the client's text (measured 2026-11-25, attempts.py show 0x5C5DB0): (1) the summary load is written at the end of both branches of the failure test: VC6 counts both as uses of the mission, then merges the equal tails into the one load the client has; with the reward local the client's code shows (Reward held in esi across the 'Reward: ' append) that one use keeps the mission in ebx and this in ebp (without it this takes ebx for the whole function); (2) the dead reads at the end bring the appends' inline / out-of-line mix to the client's: 9 append calls, the loop's inline
+// Two devices without bytes, neither known to be the client's text (measured 2026-11-25, attempts.py show 0x5C5DB0): (1) the summary load is written at the end of both branches of the failure test: VC6 counts both as uses of the mission, then merges the equal tails into the one load the client has; with the reward local the client's code shows (Reward held in esi across the 'Reward: ' append) that one use keeps the mission in ebx and this in ebp (without it this takes ebx for the whole function); (2) the dead reads at the end bring the appends' inline / out-of-line mix to the client's (14 with both Active tests read through Is_Active(), NX6: the talk tree's inline layer stands for two; 16 without): 9 append calls, the loop's inline
 void MissionInterface::Select_Mission(int new_mission)
 {
-	if (UnknownC4 && UnknownC4->Active) {
+	if (UnknownC4 && UnknownC4->Is_Active()) {
 		UnknownC4->Deactivate();
 	}
 	if (UnknownD8[4]->Is_Enabled()) {
@@ -607,7 +607,7 @@ void MissionInterface::Select_Mission(int new_mission)
 		if (font) {
 			font->Change_Text(label, 0);
 		}
-		if (!sclient->Unknown1298 || !sclient->Unknown1298->Active) {
+		if (!sclient->Unknown1298 || !sclient->Unknown1298->Is_Active()) {
 			if (UnknownD8[4]->Is_Enabled() != true) {
 				FontSys *font = TheFontManager->Get_Style("Forfeit_TSI22A", DescriptionPanel);
 				UnknownD8[4]->Enable(true);
@@ -625,7 +625,7 @@ void MissionInterface::Select_Mission(int new_mission)
 			}
 		}
 	}
-	text.size();	text.size();	text.size();	text.size();	text.size();	text.size();	text.size();	text.size();	text.size();	text.size();	text.size();	text.size();	text.size();	text.size();	text.size();	text.size();
+	text.size();	text.size();	text.size();	text.size();	text.size();	text.size();	text.size();	text.size();	text.size();	text.size();	text.size();	text.size();	text.size();	text.size();
 }
 
 
@@ -690,12 +690,12 @@ void MissionInterface::Unknown_5C66D0()
 	FAIL_IF(!Client) return;
 
 	DeltaMission *const &m = CurrentMissions[CurrentMission];
-	int playerid = ((ClientClass *)Client)->PlayerID;
+	int playerid = Client->PlayerID;	// NAME 2 builder: the client's PlayerID
 	if (UnknownC0) {
-		((ClientClass *)Client)->Send_Packet(&MissionForfeitPacketClass(playerid, m->ID.Value));
+		Client->Send_Packet(&MissionForfeitPacketClass(playerid, m->ID.Value));
 		SoundLibrary::Play_2D_Sound("Mission_Forfeited", 2);
 	} else {
-		((ClientClass *)Client)->Send_Packet(&MissionDismissPacketClass(playerid, m->ID.Value));
+		Client->Send_Packet(&MissionDismissPacketClass(playerid, m->ID.Value));
 	}
 	Select_Mission(-1);
 }

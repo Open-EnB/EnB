@@ -213,7 +213,7 @@ void RenderStateListClass::Unknown_45A8F0(RsTrackClass *owner, RenderInfoClass &
 {
 	for (RenderStateClass *state = ActiveStates.First_Valid(); state != NULL; state = state->Next_Valid()) {
 		G_ASSERT(state->Is_Enabled());
-		state->Unknown_28((int)owner, (int)&rinfo);
+		state->Unknown_28(owner, rinfo);
 	}
 }
 
@@ -224,7 +224,7 @@ void RenderStateListClass::Unknown_45A970(RsTrackClass *owner, RenderInfoClass &
 {
 	for (RenderStateClass *state = ActiveStates.First_Valid(); state != NULL; state = state->Next_Valid()) {
 		G_ASSERT(state->Is_Enabled());
-		state->Unknown_2C((int)owner, (int)&rinfo);
+		state->Unknown_2C(owner, rinfo);
 	}
 }
 
@@ -638,7 +638,7 @@ RenderStateClass *RenderStateListClass::Create_Effect_Pass_State(const char *fil
 
 
 
-#pragma auto_inline(off)
+
 // 0x45B990
 RenderStateClass *RenderStateListClass::Unknown_45B990(INIClass &ini, const char *section, int id)
 {
@@ -652,11 +652,11 @@ RenderStateClass *RenderStateListClass::Unknown_45B990(INIClass &ini, const char
 			state->Add_To_List(this);
 		}
 		return(state);
+	} else {
+		G_ASSERT(0);
+		return(NULL);
 	}
-	G_ASSERT(0);
-	return(NULL);
 }
-#pragma auto_inline(on)
 // 0x45BAB0
 RenderStateClass *RenderStateListClass::Unknown_45BAB0(int id, int link_id, unsigned int flags, const char *name, int next_id, float duration, const char *bone, int message)
 {
@@ -863,7 +863,7 @@ void RenderStateListClass::Unknown_04(float scale, float *hsv)
 ** effect pass maker reads CYCLE_TIME / START_V_COORD / END_V_COORD and drops them for the types other than
 ** Environment (2) and Screen (3), and releases its NULL mapper for Screen (the client reads address 4 there).
 **
-** NOT EXACT (functional, D64): 0x45AB20 (the float DURATION's store is scheduled before the next push in the
+** Exact since (once functional, D64): 0x45AB20 (the float DURATION's store was scheduled before the next push in the
 ** client), 0x45AD90 (register allocation: the client keeps 0 in ebp from the start, one more local),
 ** 0x45B550 (the SHADER switch: the client's jump table starts at 0 with case 0 on the default's code; ours
 ** subtracts 1).

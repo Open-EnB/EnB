@@ -31,7 +31,7 @@ struct UnknownDurationSum { UnknownDurationSum(__int64 v) : Value(v) {} UnknownD
 #include "distance_calc_client.h"	// 0x7E6060 / 0x7E6130
 
 #include "skillnam.h"	// SkillNamesDatabase
-void Unknown_6A93E0(const char *value, std::string &string);	const char *Unknown_6A9660(const char *state, std::string &string);	// NAME 3 agree qwen+sonnet [string, Unknown_6A93E0 1 neutral, Unknown_6A9660 1 neutral]: neutral (D10)
+
 #include "..\shared\ro_funcs.h"	// ro_funcs.cpp's
 
 // 0x6A5EA0

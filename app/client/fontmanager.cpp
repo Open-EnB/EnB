@@ -571,12 +571,12 @@ ManagedFontClass *FontManagerClass::Find(RenderObjClass *object)
 	if (it == Fonts.end()) return NULL;
 	return it->second;
 }
-
+#pragma auto_inline(on)
 ManagedFontClass *FontManagerClass::Unknown_6D2AE0(const RefCountPtr<RenderObjClass> &object)
 {
 	return Peek_Font(object.Peek());
 }
-#pragma auto_inline(on)
+
 /*
 **	Reconstruction notes
 **

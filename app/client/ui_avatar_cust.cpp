@@ -261,7 +261,7 @@ static const char *UIAvatarCustRaces[3] = { "T", "J", "P" };	// 0xB7A46C: the mo
 
 
 
-template<class C> inline C *Unknown_Find_Valid(DeltaContainer *root, const char *name) { AuxDataName n(name); C *t = Unknown_Find_Field<C>(root, n); if (t && t->Unknown70) return(t); return(NULL); }	// NAME 1: neutral (D10)
+// (the set-field find: auxdata.h's Unknown_Find_Set_Field through an AuxDataName temporary; BD3, was this file's char * copy Unknown_Find_Valid)
 template<class C> inline C *Unknown_Find_Changed(DeltaContainer *root, const char *name) { AuxDataName n(name); C *t = Unknown_Find_Field<C>(root, n); if (t && t->Unknown70 > 1) return(t); return(NULL); }	// NAME 1: neutral (D10)
 
 
@@ -374,7 +374,7 @@ template<class C> inline C *Unknown_Find_Changed(DeltaContainer *root, const cha
 
 
 inline void UIAvatarCust_Set(float &dst, float value) { dst = value; }	// NAME 1: neutral (D10): the non-zero turns go through a float argument (the client stores them with fld / fstp, the zeros from edi); a plain assignment copies them through eax (0.44)
-inline bool UIAvatarCust_Held(GadgetClass *gadget) { return(Unknown_BE5F24 == gadget || Unknown_BE5F28 == gadget); }	// NAME 1: neutral (D10)
+
 
 static const float UIAvatarCustTurn = 2.0f;				// 0xAEF670 (0x54E3C0: the model's turn, +0xB8)  // NAME 1: neutral (D10)
 static const float UIAvatarCustTilt = 0.75f;			// 0xAEF674 (+0xC0 / +0xC4)  // NAME 1: neutral (D10)
@@ -388,7 +388,7 @@ StarbaseAvatarCreationInterface::StarbaseAvatarCreationInterface(UIViewClass *vi
 	Unknown5BB320Class(new UIMeshClass("buy_avatar00", -1), view, layer),
 	Unknown0AC(&layer),
 	Unknown0B0(3),
-	StarbaseView((StarbaseViewClass *)view->Unknown_30()),
+	StarbaseView(view->Unknown_30()),
 	ShipPip(NULL),
 	Unknown2FC(NULL),
 	Unknown300(0.5f, 0.5f),
@@ -518,11 +518,11 @@ void StarbaseAvatarCreationInterface::Unknown_54()
 	Unknown64.Unknown_6870E0((GadgetClass *)ShipPip, 0x2C, View, 1, 0);
 	ShipPip->Unknown_7C(Avatar);
 	Unknown_54EEC0();
-	((ControlKeyListClass *)&Unknown4C)->Add(KernelEventClass(0x1B), (void *)0xE);
+	KeyList.Add(KernelEventClass(0x1B), (void *)0xE);
 	Unknown_54DA50();
 	Unknown_54D8A0();
 	Unknown_5513E0("fa_skin_color.tga");
-	Unknown_5513E0("fa_avatar_color.tga"); Avatar.Peek(); Avatar.Peek(); Avatar.Peek(); Avatar.Peek(); Avatar.Peek(); Avatar.Peek(); Avatar.Peek(); Avatar.Peek();
+	Unknown_5513E0("fa_avatar_color.tga"); Avatar.Peek(); Avatar.Peek(); Avatar.Peek(); Avatar.Peek();
 	Avatar->Unknown_780810(client->Peek_Environment_Map_Manager());
 	Avatar->Unknown232 = true;
 	ShipPip->Unknown_84(Avatar);
@@ -531,7 +531,7 @@ void StarbaseAvatarCreationInterface::Unknown_54()
 		ShipPip->Enable(true);
 	}
 	Initialize();
-	Unknown_7C(View, true);
+	Unknown_7C(Get_View(), true);
 	Unknown_54DFE0(2);
 	void (StarbaseAvatarCreationInterface::*function)(FlashingGadgetEvent *, GadgetClass *) = &StarbaseAvatarCreationInterface::Unknown_551320;
 	SignalMap *notifier = &GadgetClass::Get_Signal_Map();
@@ -830,39 +830,39 @@ void StarbaseAvatarCreationInterface::Unknown_54DFE0(int mode)
 // 0x54E3C0
 void StarbaseAvatarCreationInterface::Unknown_54E3C0()
 {
-	if (UIAvatarCust_Held(Unknown1CC[3])) {
+	if (Unknown1CC[3]->Is_Held()) {
 		UIAvatarCust_Set(ShipPip->TurnSpeedX, -UIAvatarCustTurn);
-	} else if (UIAvatarCust_Held(Unknown1CC[4])) {
+	} else if (Unknown1CC[4]->Is_Held()) {
 		UIAvatarCust_Set(ShipPip->TurnSpeedX, UIAvatarCustTurn);
 	} else {
 		ShipPip->TurnSpeedX = 0;
 		ShipPip->TurnSpeedY = 0;
 	}
-	if (UIAvatarCust_Held(Unknown1CC[11])) {
+	if (Unknown1CC[11]->Is_Held()) {
 		UIAvatarCust_Set(ShipPip->PanSpeedX, -UIAvatarCustTilt);
-	} else if (UIAvatarCust_Held(Unknown1CC[10])) {
+	} else if (Unknown1CC[10]->Is_Held()) {
 		UIAvatarCust_Set(ShipPip->PanSpeedX, UIAvatarCustTilt);
-	} else if (UIAvatarCust_Held(Unknown1CC[8])) {
+	} else if (Unknown1CC[8]->Is_Held()) {
 		UIAvatarCust_Set(ShipPip->PanSpeedY, -UIAvatarCustTilt);
-	} else if (UIAvatarCust_Held(Unknown1CC[9])) {
+	} else if (Unknown1CC[9]->Is_Held()) {
 		UIAvatarCust_Set(ShipPip->PanSpeedY, UIAvatarCustTilt);
 	} else {
 		ShipPip->PanSpeedX = 0;
 		ShipPip->PanSpeedY = 0;
 	}
-	if (UIAvatarCust_Held(Unknown1CC[5])) {
+	if (Unknown1CC[5]->Is_Held()) {
 		UIAvatarCust_Set(ShipPip->ZoomSpeed, -UIAvatarCustRise);
-	} else if (UIAvatarCust_Held(Unknown1CC[6])) {
+	} else if (Unknown1CC[6]->Is_Held()) {
 		UIAvatarCust_Set(ShipPip->ZoomSpeed, UIAvatarCustRise);
 	} else {
 		ShipPip->ZoomSpeed = 0;
 	}
 	if (Unknown0B0 == 1) {
-		if (UIAvatarCust_Held(Unknown204[13])) {
+		if (Unknown204[13]->Is_Held()) {
 			Unknown_550550(1);
 			return;
 		}
-		if (UIAvatarCust_Held(Unknown204[14])) {
+		if (Unknown204[14]->Is_Held()) {
 			Unknown_550550(2);
 		}
 	}
@@ -956,13 +956,13 @@ void StarbaseAvatarCreationInterface::Unknown_54EAD0(int dir)
 	Unknown_551BF0();
 }
 
-// NOT EXACT: register (0.77, 273 bytes against 0x112: the client loads Client's AvatarID through eax / ecx where VC6 here takes edx, and the packet's look into esi; attempts.py show 0x54EC30)
+static inline ClientClass *Unknown_Client(InterfaceClass *ui) { return(ui->Client); }	// (both avatar ids go through an inline accessor of Client, a stand-in for InterfaceClass's, and Get_Avatar_ID(): read plainly the ids take ecx / edx where the client reuses eax and ecx)  // NAME 1 neutral [ui 2 builder]: a stand-in for an inline accessor of InterfaceClass, no client address
 // 0x54EC30
 void StarbaseAvatarCreationInterface::Unknown_54EC30()
 {
 	SpaceClientClass *client = Client->As_Space_Client();
-	client->Unknown_74C530(Client->AvatarID);
-	client->Unknown_74C3B0(Client->AvatarID, *Avatar->Get_Desc());
+	client->Unknown_74C530(Unknown_Client(this)->Get_Avatar_ID());
+	client->Unknown_74C3B0(Unknown_Client(this)->Get_Avatar_ID(), *Avatar->Get_Desc());
 	StarbaseInterface *starbase = (StarbaseInterface *)((StarbaseViewClass *)client->StarbaseView)->Get_Starbase().Peek();
 	if (starbase) {
 		starbase->Unknown_6435E0();
@@ -2238,7 +2238,7 @@ void StarbaseAvatarCreationInterface::Unknown_551520(bool any)
 	DeltaContainer *aux = (DeltaContainer *)Client->As_Space_Client()->AuxData;
 	DeltaTemplateClass<MoneyClass> *money;
 	if (any) {
-		money = Unknown_Find_Valid<DeltaTemplateClass<MoneyClass> >(aux, "Money");
+		money = Unknown_Find_Set_Field<DeltaTemplateClass<MoneyClass> >(aux, "Money");
 	} else {
 		money = Unknown_Find_Changed<DeltaTemplateClass<MoneyClass> >(aux, "Money");
 	}
@@ -2342,7 +2342,7 @@ void StarbaseAvatarCreationInterface::Unknown_551C80()
 **
 **	The avatar customisation window, StarbaseAvatarCreationInterface (the client's RTTI: the type
 **	descriptor of its FlashingGadgetEvent callback, 0xB7AC88, sits in this file's literals): so far
-**	0x550670, 0x550970 and 0x550A10 (NOT EXACT; matrix3d.h's out-of-line Rotate_Y 0x551270 comes with
+**	0x550670, 0x550970 and 0x550A10 (exact; matrix3d.h's out-of-line Rotate_Y 0x551270 comes with
 **	it) (TG4, claim #63), and 0x5513E0-0x551C80 after the FAIL_IFs of 0x551320 (TK6, claim #87): the
 **	palette texture, the credits and cost texts, the confirmation box and its answers, the gadgets
 **	shown, the cost of the changes, the costs kept, the STARBASE_REQUEST. The file's evidence: they sit
@@ -2351,7 +2351,7 @@ void StarbaseAvatarCreationInterface::Unknown_551C80()
 **	0xB7ABC0 to 'NO_CHANGES' 0xB7AC70) lie in this file's block of literals, around its __FILE__
 **	(0xB7AB88), before the callback's type name and ui_avatar_dialog.cpp's first literal (0xB7AD0C).
 **	Before 0x550670 (TK15, claims #119 / #120): 0x54E610 (the gadgets hidden while the view's +0x34 is
-**	active), 0x54EC30 (NOT EXACT: the new look sent, RECUSTOMIZE_AVATAR_DONE; it brings StarbaseViewClass's
+**	active), 0x54EC30 (the new look sent, RECUSTOMIZE_AVATAR_DONE: exact, FX3; it brings StarbaseViewClass's
 **	Get_Starbase 0x54EDA0 and the packet's implicit destructor 0x54EDD0 out of line), 0x54F2B0 (+0x368..+0x378
 **	deleted), 0x550140 (the part buttons) and 0x550550 (the zoom); exact since (once register) 0x54E690 / 0x54E7F0 (the
 **	body and pants types), 0x54E950 (+0x368's value) and 0x54EAD0 (+0x36C's value); 0x54E3C0 (the model's
@@ -2369,7 +2369,7 @@ void StarbaseAvatarCreationInterface::Unknown_551C80()
 **	through SignalMap::Remove, its base SignalBaseClass::EventCallbackClass<FlashingGadgetEvent>'s constructor
 **	0x551EE0 out of line as the client's; 0x551EE0-0x551F70 exact with it). Exact since: 0x54DFE0 (the tab
 **	switch, once inline budget as ui_avatr.cpp's 0x556B20), 0x54F6F0 (the tattoo pull), 0x54FFC0 and 0x5502F0.
-**	Still NOT EXACT: 0x54F390 (the head pull dragged: one byte, the client re-tests +0x64). Init 0x54BD30
+**	Also exact: 0x54F390 (the head pull dragged; once one byte, the client re-tests +0x64). Init 0x54BD30
 **	(slot +0x54) exact (SA, 2026-11-20). The key handler 0x54CBC0 (slot +0x68) exact (once masked 31, SA 2026-11-20).
 **	+0xC0 is the old look (an AvatarDescriptionClass, 0x10C bytes, up to the gadgets at +0x1CC), the avatar's +0xF8
 **	the new one; the +0xB8 gadget is ship_pip.cpp's (ship_pip.h's ShipPIPClass).

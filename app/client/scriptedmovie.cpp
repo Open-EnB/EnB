@@ -126,7 +126,7 @@ static float Unknown_B07C5C = 0.95f;	// NAME 1: neutral (D10)
 static float Unknown_B07C60 = 1.0f;	// NAME 1: neutral (D10)
 
 #include "co.h"
-#include "..\..\ww3d2\render2d.h"
+#include "..\..\ww3d2\render2d.h"	// 0xC07550 is Render2DClass::ScreenResolution: the text's coordinate range
 #include "font3d.h"
 #include "..\audio\soundlib.h"
 #include "ini.h"
@@ -151,11 +151,11 @@ static float Unknown_B07C60 = 1.0f;	// NAME 1: neutral (D10)
 
 #include "ww3d.h"	// 0xBB9654 is WW3D::ThumbnailEnabled (ww3d.cpp, initial true): WW3D::Set_Thumbnail_Enabled (the constructor clears it, the destructor sets it)
 #include "textureloader.h"	// 0xC01290 is TextureLoader::_UnknownInvalidationTime: 300000 while the scripted movie view is up (the constructor), else 0 (the destructor)
-#include "render2d.h"	// 0xC07550 is Render2DClass::ScreenResolution: the text's coordinate range
+
 // (sclient.h names SpaceClientClass's +0x1338 as the asserts do: EnvironmentMapManager, the constructor's l.231)
 
 // 0x8000C0: the view: its scene, camera, environment maps and decals (SpaceClientClass's, or its own without one), the script
-ScriptedMovieViewClass::ScriptedMovieViewClass(ClientTaskClass *task, int arg, SClientMovieCallbackClass *callback) :
+ScriptedMovieViewClass::ScriptedMovieViewClass(ClientTaskClass *task, const char *filename, SClientMovieCallbackClass *callback) :
 	UIViewClass(task, 6),
 	ClientInterface((ScriptedMovieInterfaceClass *)callback),
 	ScriptedCamera(NULL),
@@ -214,7 +214,7 @@ ScriptedMovieViewClass::ScriptedMovieViewClass(ClientTaskClass *task, int arg, S
 	for (int i = 0; i < MAX_LIGHTS_PER_SCENE; i++) Lights[i] = NULL;
 	UIViewClass::Init();
 	Unknown_7FF230();
-	SpaceClientClass *sclient = (SpaceClientClass *)ClientInterface->Unknown_00()->As_Space_Client();
+	SpaceClientClass *sclient = ClientInterface->Unknown_00()->As_Space_Client();	// NAME 2 builder: holds ClientInterface->Unknown_00()->As_Space_Client()
 	if (sclient != NULL) {
 
 
@@ -239,7 +239,7 @@ ScriptedMovieViewClass::ScriptedMovieViewClass(ClientTaskClass *task, int arg, S
 	}
 	WW3D::Set_Thumbnail_Enabled(false);
 	TextureLoader::_UnknownInvalidationTime = 300000;
-	Unknown_8099B0((const char *)arg);
+	Unknown_8099B0(filename);
 	if (Unknown16C != 0) {
 		Unknown_7FFA30(0.0f, 0.0f, 0.0f, 0.0f);
 		Unknown_7FFBE0(1.0f, 0.0f);
@@ -349,7 +349,7 @@ ScriptedMovieViewClass::~ScriptedMovieViewClass()
 		G_ASSERT(BoneClientObjectList[i].RenderObject);
 		BoneClientObjectList[i].RenderObject->Release_Ref();
 	}
-	BoneClientObjectList.clear(); BoneClientObjectList.size(); BoneClientObjectList.size();	// dead reads (D130)
+	BoneClientObjectList.clear(); BoneClientObjectList.size();	// a dead read (D272; one is enough, two before)
 	for (std::vector<ScriptedMovieCameraStruct>::iterator itor4 = CameraList.begin(); itor4 != CameraList.end(); itor4++) {
 
 
@@ -428,7 +428,7 @@ void ScriptedMovieViewClass::Shutdown()
 		delete BackgroundDazzleLayer;
 		BackgroundDazzleLayer = NULL;
 	}
-	SpaceClientClass *sclient = (SpaceClientClass *)client->As_Space_Client();
+	SpaceClientClass *sclient = client->As_Space_Client();	// NAME 2 builder: the space client (As_Space_Client)
 	if (sclient) {
 		sclient->Unknown_745050();
 	} else {
@@ -450,7 +450,7 @@ void ScriptedMovieViewClass::Shutdown()
 
 
 #include "..\..\ww3d2\predlod.h"
-#include "..\..\ww3d2\render2d.h"
+
 #include "..\..\ww3d2\statistics.h"
 // 0xBFAE3C / 0xBFAE40 are WW3D::SyncTime / PreviousSyncTime (WW3D::Sync 0x918200 writes them): read inline through WW3D::Get_Frame_Time
 
@@ -709,7 +709,7 @@ void ScriptedMovieViewClass::Get_Orbital_Clip_Planes(float *znear, float *zfar)
 
 
 
-#include "..\audio\soundlib.h"
+
 // 0xBFAE3C / 0xBFAE40 are WW3D::SyncTime / PreviousSyncTime (WW3D::Sync 0x918200 writes them): read inline through WW3D::Get_Frame_Time
 //	(ww3d.h is included above)
 
@@ -1337,7 +1337,7 @@ int ScriptedMovieViewClass::Unknown_803180(RenderObjClass *robj, const char *bon
 
 
 
-// NOT EXACT: inline budget (0.63): the client inlines Shake_Camera and both Toggle_Engine_Trails too; ours calls them (0x7FFD30 is scriptedmovieline.cpp's, out of line as in the client)
+
 // 0x803310: one script line run: its command (the line's first field, any case) to the member that takes the rest
 bool ScriptedMovieViewClass::Unknown_803310(ScriptedMovieLineClass *line)
 {
@@ -1621,7 +1621,7 @@ public:
 	ScriptedMovieViewClass *View;							// +0x04  // NAME 2: what it holds
 };
 
-#include "ini.h"
+
 // 0x804CA0: the orbitals: their manager and scene, the asset's orbital%04d.ini, the background dazzle layer (CREATE_ORBITAL)
 bool ScriptedMovieViewClass::Create_Orbital(ScriptedMovieLineClass *params)
 {
@@ -1915,8 +1915,8 @@ bool ScriptedMovieViewClass::Attach_To_Bone(ScriptedMovieLineClass *params)
 	return(true);
 }
 // 0x8059A0: the light slot's light onto a bone of the host slot's mesh
-// NOT EXACT: after the loop the client knows parent is NULL (no second test before the G_ASSERT); forms: the
-// slot and the mesh tested together, the mesh tested after the assignment (this one)
+// (the found test is its own statement after the slot test: the exhausted loop then reaches the parent
+// assert's report with no second test, and the found exit skips it, as in the client)
 bool ScriptedMovieViewClass::Attach_Light_To_Bone(ScriptedMovieLineClass *params)
 {
 	const char *param = params->Unknown_7FFDC0();
@@ -1933,9 +1933,9 @@ bool ScriptedMovieViewClass::Attach_Light_To_Bone(ScriptedMovieLineClass *params
 	for (std::vector<ScriptedMovieObjectStruct>::iterator itor = Objects.begin(); itor != Objects.end(); itor++) {
 		if ((*itor).Slot == host_slot) {
 			parent = (*itor).Mesh;
-			if (parent) {
-				break;
-			}
+		}
+		if (parent != NULL) {
+			break;
 		}
 	}
 
@@ -2618,7 +2618,7 @@ bool ScriptedMovieViewClass::Create_Special_Effect_Between_Objects(ScriptedMovie
 				break;
 			}
 		}
-		client->Add_Effect(effect, (int)Unknown_5C(), (int)ScriptedCamera);
+		client->Add_Effect(effect, Unknown_5C(), ScriptedCamera);
 
 
 
@@ -2699,7 +2699,7 @@ bool ScriptedMovieViewClass::Create_Special_Effect_Between_Bones(ScriptedMovieLi
 
 
 		FAIL_IF((!sourceset || !targetset) && "User error: Create_Special_Effect_Between_Bones: Can't find source and/or target") {return(false);}
-		client->Add_Effect(effect, (int)Unknown_5C(), (int)ScriptedCamera);
+		client->Add_Effect(effect, Unknown_5C(), ScriptedCamera);
 		return(true);
 	}
 	return(false);
@@ -2771,7 +2771,7 @@ bool ScriptedMovieViewClass::Create_Special_Effect_Between_Object_And_Bone(Scrip
 
 
 		FAIL_IF((!sourceset || !targetset) && "User error: Create_Special_Effect_Between_Object_And_Bone: Can't find source and/or target") {return(false);}
-		client->Add_Effect(effect, (int)Unknown_5C(), (int)ScriptedCamera);
+		client->Add_Effect(effect, Unknown_5C(), ScriptedCamera);
 		return(true);
 	}
 	return(false);
@@ -2820,7 +2820,7 @@ bool ScriptedMovieViewClass::Create_Special_Effect_On_Bone(ScriptedMovieLineClas
 			G_ASSERT((*itor).Mesh);
 			int id = Unknown_802D80((*itor).Mesh->Peek_Object(), bone_name);
 			unary_effect->Set_Source_Object_ID(id);
-			client->Add_Effect(effect, (int)Unknown_5C(), (int)ScriptedCamera);
+			client->Add_Effect(effect, Unknown_5C(), ScriptedCamera);
 			return(true);
 		}
 	}
@@ -2872,7 +2872,7 @@ bool ScriptedMovieViewClass::Create_Special_Effect_On_Object(ScriptedMovieLineCl
 				(*itor).Unknown08 = Unknown_803180((*itor).Mesh->Peek_Object(), 0);
 			}
 			unary_effect->Set_Source_Object_ID((*itor).Unknown08);
-			client->Add_Effect(effect, (int)Unknown_5C(), (int)ScriptedCamera);
+			client->Add_Effect(effect, Unknown_5C(), ScriptedCamera);
 			return(true);
 		}
 	}

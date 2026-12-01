@@ -1,4 +1,5 @@
 // Earth & Beyond client (reconstruction): app\client\ui_mfdm.cpp (per the client's asserts), the display's items
+#include "..\shared\g_assert.h"	// first: FAIL_IF defined before ref_ptr.h is read (its operator==(DummyPtrType *, RefCountPtr) inlines in 0x5C3900)
 #include <stdio.h>
 #include <math.h>
 #include <string.h>
@@ -15,7 +16,6 @@
 #include "sphere.h"
 #include "aabox.h"
 #include "avatar_pip.h"
-#include "..\shared\g_assert.h"
 #include "..\shared\auxdata\auxdata.h"
 #include "ui_mfd.h"
 #include "ui_mfd_extended_context.h"
@@ -177,7 +177,7 @@ void UIMFDPIPItemClass::Unknown_08()
 	}
 	int poly;
 	if (OptionManagerClass::Instance->Get_Bool("Graphics_Default")) {
-		poly = (int)((float)((SpaceClientClass *)((ClientClass *)Owner->Client)->As_Space_Client())->PolyBudget * 0.1f);
+		poly = (int)((float)((Owner->Client)->As_Space_Client())->PolyBudget * 0.1f);
 	} else {
 		poly = (int)((float)(int)(8000.0f + (OptionManagerClass::Instance->Get_Float("Graphics_Space_Poly") * 0.01f) * (40000.0f - 8000.0f)) * 0.1f);
 	}
@@ -189,7 +189,7 @@ void UIMFDPIPItemClass::Unknown_08()
 	Camera->Set_Viewport(Vector2(p.X * (1.0f / 640.0f), p.Y * (1.0f / 480.0f)), Vector2((p.X + Size.X) * (1.0f / 640.0f), (p.Y + Size.Y) * (1.0f / 480.0f)));
 	float a = 0.5 / Size.Y * Size.X;
 	Camera->Set_View_Plane(Vector2(-a, -0.5f), Vector2(a, 0.5f));
-	MainViewClass *view = *(MainViewClass * volatile *)&((SpaceClientClass *)((ClientClass *)Owner->Client)->As_Space_Client())->MainView;	// provisional (workflow.md 3.1.2): pins pop ebx after test ecx, ecx as the client's 0x5C27C8
+	MainViewClass *view = *(MainViewClass * volatile *)&((Owner->Client)->As_Space_Client())->MainView;	// provisional (workflow.md 3.1.2): pins pop ebx after test ecx, ecx as the client's 0x5C27C8; NAME 2 builder: holds *(MainViewClass * volatile *)&((Owner->Client)->As_Space_Client())->MainView
 	OrbitalManager *orbitals = view->Orbitals;
 	if (orbitals != NULL) {
 		Vector4 color = orbitals->Get_Light_Color(0);
@@ -624,7 +624,10 @@ void UIMFDExtendedContextItemClass::Unknown_10()
 // 0x5C3900
 bool UIMFDExtendedContextItemClass::Unknown_14()
 {
-	return(Context != NULL);
+	if (NULL == Context) {	// ref_ptr.h's operator==: the client's sete; test al,al; sete
+		return(false);
+	}
+	return(true);
 }
 
 // 0x5C3920

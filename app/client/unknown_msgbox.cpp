@@ -1,6 +1,6 @@
 // Earth & Beyond client (reconstruction): the views' message box, sclient.h's ViewUnknown34Class (client 0x587570-0x589D20).
 // File PROVISIONAL (D137): no string; after the gadget run 0x585780- and before ui_dynamicwindow.cpp (0x58A030). Notes at the end.
-#define __UI_TRADE_MEMBERS	// sclient.h's ViewUnknown34Class::Unknown_5896C0 (defined here)
+
 #include "sclient.h"
 #include "dynamic_window_class.h"
 // fontmanager.h (with fontdatabase.h; its 0xBE67B8 is tsk_game.h's since P-H12-3)
@@ -31,6 +31,11 @@
 
 
 
+// 0x587540 (no caller: inlined in 0x589140; the object's first function)
+ViewUnknown34MessageStruct::ViewUnknown34MessageStruct() : Type(NULL), Text(NULL), FollowMouse(false), HideOnKey(false), Width(0)  // NAME 1 neutral: the class's constructor (its class name is neutral)
+{
+}
+
 // 0x587570
 ViewUnknown34MessageStruct::~ViewUnknown34MessageStruct()
 {
@@ -46,7 +51,7 @@ ViewUnknown34MessageStruct::~ViewUnknown34MessageStruct()
 
 // 0x5875C0
 ViewUnknown34Class::ViewUnknown34Class(UIViewClass *view, const LayerClass &layer) :
-	InterfaceClass(view, (int)layer.Peek_Scene()),
+	InterfaceClass(view, layer.Peek_Scene()),
 	HasOptions(false),
 	FollowMouse(false),
 	HideOnKey(false),
@@ -215,7 +220,7 @@ void ViewUnknown34Class::Activate()
 		Window->Add_To_Scene(Layer.Peek_Scene());
 		for (int i = 0; i < OptionCount; i++) {
 			if (Keys[i].Key) {
-				((ControlKeyListClass *)Unknown4C)->Add(Keys[i], (void *)(i + 1));
+				KeyList.Add(Keys[i], (void *)(i + 1));
 			}
 		}
 		if (HTML) {
@@ -235,7 +240,7 @@ void ViewUnknown34Class::Deactivate()
 		}
 		for (int i = 0; i < OptionCount; i++) {
 			if (Keys[i].Key) {
-				((ControlKeyListClass *)Unknown4C)->Remove(Keys[i]);
+				KeyList.Remove(Keys[i]);
 			}
 		}
 		Window->Remove_From_Scene();

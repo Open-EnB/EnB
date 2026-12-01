@@ -1,7 +1,7 @@
 // Earth & Beyond client (reconstruction): app\Common\guild_defs.cpp (__FILE__ 0xBA9AB8). Notes at the end of the file.
 #include <string>
 #include <stdio.h>
-#define __GUILD_DEFS_ALL
+
 #include "guild_defs.h"
 #include "..\shared\g_assert.h"
 

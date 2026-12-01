@@ -218,7 +218,7 @@ int Unknown_791310Class::Unknown_7917B0(const char *text, const char *original, 
 }
 
 // 0x791880
-// NOT EXACT: functional for POC (D64), shape (the client merges the 'g' case's tail with the second-letter vowel's; switch and if-chain forms tried)
+// (case u tests prev != 'g' first, the g shape in the else arm: VC6 then merges g, o and the second vowel's store into one tail as the client's 0x79192D, with 1 in edi; FX6 2026-12-01)
 int Unknown_791310Class::Convert_A(const char *text, char prev, int *shapes)
 {
 	int n = 1;
@@ -229,15 +229,17 @@ int Unknown_791310Class::Convert_A(const char *text, char prev, int *shapes)
 		n = 2;
 		switch (c) {
 			case 'u':
-				if (prev == 'g') {
-					shapes[1] = 1;
-				} else if (prev == 'l') {
-					shapes[0] = 0;
-				} else if (prev == 's') {
-					shapes[0] = 0;
-					shapes[1] = 4;
+				if (prev != 'g') {
+					if (prev == 'l') {
+						shapes[0] = 0;
+					} else if (prev == 's') {
+						shapes[0] = 0;
+						shapes[1] = 4;
+					} else {
+						shapes[0] = 0;
+					}
 				} else {
-					shapes[0] = 0;
+					shapes[1] = 1;
 				}
 				break;
 			case 'o':

@@ -199,8 +199,8 @@ void TextEditorGadget::Set_Render_Obj(RenderObjClass *robj)
 			first->Set_Offset(0, y * 480.0f);
 		}
 		Update_Lines(true);
-		// three dead reads (D272, not the client's): spend the inline budget that sends the first push_back's insert(P, X) out of line
-		first.Peek(); first.Peek(); first.Peek();
+		// two dead reads (D272, not the client's; a third was free, NX7): spend the inline budget that sends the first push_back's insert(P, X) out of line
+		first.Peek(); first.Peek();
 	}
 }
 // @0x6720A0
@@ -433,7 +433,7 @@ bool TextEditorGadget::Cursor_Up(bool update)
 	return moved;
 }
 
-#pragma auto_inline(off)
+
 // @0x672E40
 bool TextEditorGadget::Cursor_Down(bool update)
 {
@@ -441,7 +441,13 @@ bool TextEditorGadget::Cursor_Down(bool update)
 	if (CursorLine + 1 < LineCount) {
 		int rest = strlen(Split->Get(CursorLine)) - CursorColumn;
 		int next = strlen(Split->Get(CursorLine + 1));
-		Edit->Move_Cursor(CursorColumn >= next ? next + rest : CursorColumn + rest);
+		int move;	// NAME 2 builder: the cursor move
+		if (CursorColumn >= next) {
+			move = next + rest;
+		} else {
+			move = CursorColumn + rest;
+		}
+		Edit->Move_Cursor(move);
 		moved = true;
 	}
 	if (update) {
@@ -449,7 +455,7 @@ bool TextEditorGadget::Cursor_Down(bool update)
 	}
 	return moved;
 }
-#pragma auto_inline(on)
+
 
 // @0x672F00
 bool TextEditorGadget::Page_Up()
@@ -557,7 +563,8 @@ bool TextEditorGadget::Unknown_6732A0()
 	return false;
 }
 
-// NOT EXACT: order (one fcomp scheduled after the column's copy; length declared after line gave the client's ebx / ebp)
+// 0x6732F0 reads the offset through this layer: the client schedules the column's copy after the fcomp
+static inline float Offset_From_First_Line(const TextEditorGadget *editor, float px) { return(px - editor->FirstLineWidth); }	// NAME 2 builder [editor 2 builder, px 2 builder]: what it returns
 // @0x6732F0
 void TextEditorGadget::Unknown_6732F0(float x, float y)
 {
@@ -591,7 +598,7 @@ void TextEditorGadget::Unknown_6732F0(float x, float y)
 		measure->Change_Text(buffer, 0);
 		measure->Unknown_6D5B10(width, height);
 		column = i;
-		if (px - FirstLineWidth <= width) {
+		if (width >= Offset_From_First_Line(this, px)) {
 			break;
 		}
 	}
@@ -608,20 +615,22 @@ void TextEditorGadget::Unknown_6732F0(float x, float y)
 	Update_Lines(false);
 }
 
-#pragma auto_inline(off)
-// NOT EXACT: registers (the client hoists the load of Client between the test and the branch; x and y in edx and ecx)
+#pragma auto_inline(off)	// 0x6735A0 out of line: the client calls it from 0x672120
+// 0x6735A0: each arm tests its own view; VC6 merges the two equal tests into one and loads Client once before the branch
 // @0x6735A0
 bool TextEditorGadget::Unknown_6735A0(float x, float y)
 {
 	if (Client) {
-		UIViewClass *view;
 		if (Client->Is_In_Space()) {
-			view = Client->StarbaseView;
+			UIViewClass *view = Client->StarbaseView;	// NAME 2 builder: what it holds
+			if (view && view->Get_Unknown34() && view->Get_Unknown34()->Unknown_5898F0(x, y)) {
+				return true;
+			}
 		} else {
-			view = Client->MainView;
-		}
-		if (view && view->Get_Unknown34() && view->Get_Unknown34()->Unknown_5898F0(x, y)) {
-			return true;
+			UIViewClass *view = Client->MainView;	// NAME 2 builder: what it holds
+			if (view && view->Get_Unknown34() && view->Get_Unknown34()->Unknown_5898F0(x, y)) {
+				return true;
+			}
 		}
 	}
 	return false;

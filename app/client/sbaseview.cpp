@@ -287,9 +287,9 @@ int StarbaseViewClass::Render(bool on)
 }
 
 // the client reads these through inline functions: as plain member reads 0x69C8F0 loads them in another order
-inline unsigned Unknown_Avatar_ID(SpaceClientClass *client) { return(((ClientClass *)((ClientClass *)client)->As_Space_Client())->AvatarID); }	// NAME 1: neutral (D10), as ui_cpit.cpp's
+inline unsigned Unknown_Avatar_ID(SpaceClientClass *client) { return(((ClientClass *)client->As_Space_Client())->AvatarID); }	// NAME 1 neutral [client 2 builder]: (D10), as ui_cpit.cpp's
 inline int Unknown_1134(SpaceClientClass *client) { return(client->TradePartnerID); }	// NAME 1: neutral (D10)
-inline int Unknown_84(Unknown5BB320Class *starbase) { return((int)starbase->InterfaceMesh); }	// NAME 1: neutral (D10)
+inline UIMeshClass *Unknown_84(Unknown5BB320Class *starbase) { return(starbase->InterfaceMesh); }	// NAME 1 neutral [starbase 1]: the starbase's InterfaceMesh (was int)
 
 // 0x69C8F0: the base's frame, then the talk interface's choice, the pending view change, the sounds, the trade
 // and the group window
@@ -300,16 +300,16 @@ void StarbaseViewClass::Process()
 		if (Unknown190->Unknown_64CF90()) {
 			switch (Unknown50) {
 				case 0:
-					if (Unknown174) Unknown174->Unknown_639030((int)Unknown190->Unknown_64CF90());
+					if (Unknown174) Unknown174->Unknown_639030(Unknown190->Unknown_64CF90());
 					break;
 				case 1:
-					if (Unknown178) Unknown178->Unknown_639030((int)Unknown190->Unknown_64CF90());
+					if (Unknown178) Unknown178->Unknown_639030(Unknown190->Unknown_64CF90());
 					break;
 				case 3:
-					if (Unknown17C) Unknown17C->Unknown_639030((int)Unknown190->Unknown_64CF90());
+					if (Unknown17C) Unknown17C->Unknown_639030(Unknown190->Unknown_64CF90());
 					break;
 				case 2:
-					if (Unknown180) Unknown180->Unknown_639030((int)Unknown190->Unknown_64CF90());
+					if (Unknown180) Unknown180->Unknown_639030(Unknown190->Unknown_64CF90());
 					break;
 			}
 			Unknown190->Unknown_64CFF0();
@@ -326,15 +326,15 @@ void StarbaseViewClass::Process()
 	}
 	if (Unknown170) {
 		Unknown_69D030(-1);
-		((SpaceClientClass *)((ClientClass *)Client)->As_Space_Client())->Unknown_74BA30(1, 0, 0);
+		Client->As_Space_Client()->Unknown_74BA30(1, 0, 0);
 		Unknown170 = false;
 	}
 	Unknown_6A1B80();
 	if (Client && Starbase) {
-		StarbaseSound.Update(Client->CurrentTime, (UIMeshClass *)Unknown_84(Starbase.Peek()));
+		StarbaseSound.Update(Client->CurrentTime, Unknown_84(Starbase.Peek()));
 	}
 	if (Unknown64 && Unknown64->Is_Active() && PTrade && PTrade->Is_Active()) {
-		((ClientClass *)((ClientClass *)Client)->As_Space_Client())->Send_Packet(&ActionPacketClass(Unknown_Avatar_ID(Client), 22, Unknown_1134(Client), 0));
+		((ClientClass *)Client->As_Space_Client())->Send_Packet(&ActionPacketClass(Unknown_Avatar_ID(Client), 22, Unknown_1134(Client), 0));
 		PTrade->Deactivate();
 	}
 	if ((Unknown64 && Unknown64->Is_Active()) || (Unknown190 && (Unknown190->Is_Active() || Unknown190->Unknown_64EEA0())) || (PTrade && PTrade->Is_Active())) {
@@ -401,10 +401,10 @@ void StarbaseViewClass::Unknown_69CDE0()
 		Unknown198 = NULL;
 		AvatarUI = NULL;
 		ShipUI = NULL;
-		((SpaceClientClass *)((ClientClass *)Client)->As_Space_Client())->Set_Current_Talk_Tree(RefCountPtr<TalkTreeInterface>());
+		Client->As_Space_Client()->Set_Current_Talk_Tree(RefCountPtr<TalkTreeInterface>());
 		if (Starbase) {
 			Starbase->Unknown_8C();
-			SpaceClientClass *client = (SpaceClientClass *)((ClientClass *)Client)->As_Space_Client();
+			SpaceClientClass *client = Client->As_Space_Client();	// NAME 2 builder: the space client (As_Space_Client)
 			client->PDAWindow->Unknown_695FE0(true);
 		}
 	}
@@ -428,7 +428,7 @@ void StarbaseViewClass::Unknown_69D030(int index)
 				Unknown174 = Create_Get(new StarbaseInterface(this, Unknown80, 0, name.c_str()));
 				Unknown174->Unknown_54();
 				Unknown_6B4940(Unknown174.Peek());
-				((SpaceClientClass *)((ClientClass *)Client)->As_Space_Client())->Unknown_74CA70();
+				Client->As_Space_Client()->Unknown_74CA70();
 			}
 			Unknown174->Activate();
 			Starbase = Unknown174;
@@ -439,7 +439,7 @@ void StarbaseViewClass::Unknown_69D030(int index)
 				Unknown178 = Create_Get(new StarbaseInterface(this, Unknown80, 1, name.c_str()));
 				Unknown178->Unknown_54();
 				Unknown_6B4940(Unknown178.Peek());
-				((SpaceClientClass *)((ClientClass *)Client)->As_Space_Client())->Unknown_74CA70();
+				Client->As_Space_Client()->Unknown_74CA70();
 			}
 			Unknown178->Activate();
 			Starbase = Unknown178;
@@ -450,7 +450,7 @@ void StarbaseViewClass::Unknown_69D030(int index)
 				Unknown17C = Create_Get(new StarbaseInterface(this, Unknown80, 3, name.c_str()));
 				Unknown17C->Unknown_54();
 				Unknown_6B4940(Unknown17C.Peek());
-				((SpaceClientClass *)((ClientClass *)Client)->As_Space_Client())->Unknown_74CA70();
+				Client->As_Space_Client()->Unknown_74CA70();
 			}
 			Unknown17C->Activate();
 			Starbase = Unknown17C;
@@ -461,7 +461,7 @@ void StarbaseViewClass::Unknown_69D030(int index)
 				Unknown180 = Create_Get(new StarbaseInterface(this, Unknown80, 2, name.c_str()));
 				Unknown180->Unknown_54();
 				Unknown_6B4940(Unknown180.Peek());
-				((SpaceClientClass *)((ClientClass *)Client)->As_Space_Client())->Unknown_74CA70();
+				Client->As_Space_Client()->Unknown_74CA70();
 			}
 			Unknown180->Activate();
 			Starbase = Unknown180;
@@ -483,10 +483,11 @@ done:
 
 // 0x69D930: ViewRObjs[type] out of its scene (0 the view's +0x1C, 1 +0x70, 2 +0x78), then released (the client
 // calls it from 0x69D9D0 and 0x69DC60, never inlined: auto-inlining off for it)
-#pragma auto_inline(off)
+
 void StarbaseViewClass::Unknown_69D930(int type)
 {
 	if (ViewRObjs[type]) {
+		RenderObjClass *model = ViewRObjs[type].Peek();	// NAME 2 builder: the model taken out of its scene
 		switch (type) {
 			case 0:
 				Unknown1C->Remove_Render_Object(ViewRObjs[0].Peek());
@@ -495,13 +496,12 @@ void StarbaseViewClass::Unknown_69D930(int type)
 				Unknown70->Remove_Render_Object(ViewRObjs[1].Peek());
 				break;
 			case 2:
-				Unknown78->Remove_Render_Object(ViewRObjs[2].Peek());
+				Unknown78->Remove_Render_Object(model);
 				break;
 		}
 		ViewRObjs[type] = NULL;
 	}
 }
-#pragma auto_inline(on)
 
 
 
@@ -883,7 +883,6 @@ void StarbaseViewClass::Unknown_69EB20(Matrix3D tm, int seconds, bool restart)
 	}
 }
 
-#pragma auto_inline(off)
 // 0x69ED80: the +0x6C camera between +0x84 and +0xB4 (0x77B7D0 eases the fraction); at the end it is +0xB4
 void StarbaseViewClass::Unknown_69ED80()
 {
@@ -898,9 +897,10 @@ void StarbaseViewClass::Unknown_69ED80()
 			Matrix3D tm = Lerp(Unknown84, UnknownB4, factor);
 			Unknown6C->Set_Transform(tm);
 		}
+	} else {
+		return;
 	}
 }
-#pragma auto_inline(on)
 // 0x69EF00: the +0x6C camera turned by the frame time (mode 0 / 1 about y, 2 / 3 its pitch +0x1BC up / down to
 // 0.25), kept as +0x84 (the time's product in the client's order: parenthesised)
 void StarbaseViewClass::Unknown_69EF00(int mode, float speed)
@@ -945,11 +945,11 @@ void StarbaseViewClass::Unknown_69F460(int arg)
 	Unknown54 = arg;
 	Unknown58 = Unknown50;
 }
-#pragma auto_inline(off)
+
 // 0x69F480: channel index stopped and released (never inlined: 0x69C0D0 and 0x69F540 call it)
 void StarbaseViewClass::Unknown_69F480(int index)
 {
-	if (Channels[index].Model && Channels[index].Anim) {
+	if (Channels[index].Model != NULL && Channels[index].Anim != NULL) {
 		Channels[index].Model->Set_Animation(Channels[index].Anim.Peek(), 0.0f, 0);
 	}
 	Channels[index].Model = NULL;
@@ -957,7 +957,7 @@ void StarbaseViewClass::Unknown_69F480(int index)
 	Channels[index].Mode = 0;
 	Channels[index].Frame = 0.0f;
 }
-#pragma auto_inline(on)
+
 // 0x69F540: channel index started (stopped first): name's animation on model, mode 1 when once else 2; backward
 // it starts at the last frame
 void StarbaseViewClass::Unknown_69F540(const RefCountPtr<RenderObjClass> &model, const char *name, int index, bool once, bool backward)
@@ -1043,7 +1043,7 @@ void StarbaseViewClass::Unknown_69F8F0(int type, int arg)
 				Refinery->Unknown_54();
 				Unknown_6B4940(Refinery.Peek());
 				Refinery->Activate();
-				((SpaceClientClass *)((ClientClass *)Client)->As_Space_Client())->Unknown_74CA70();
+				Client->As_Space_Client()->Unknown_74CA70();
 			}
 			Unknown64 = Refinery;
 			Unknown5C = type;
@@ -1054,7 +1054,7 @@ void StarbaseViewClass::Unknown_69F8F0(int type, int arg)
 				Analyze->Unknown_54();
 				Unknown_6B4940(Analyze.Peek());
 				Analyze->Activate();
-				((SpaceClientClass *)((ClientClass *)Client)->As_Space_Client())->Unknown_74CA70();
+				Client->As_Space_Client()->Unknown_74CA70();
 			}
 			Unknown64 = Analyze;
 			Unknown5C = type;
@@ -1065,19 +1065,19 @@ void StarbaseViewClass::Unknown_69F8F0(int type, int arg)
 				Manufacturing->Unknown_54();
 				Unknown_6B4940(Manufacturing.Peek());
 				Manufacturing->Activate();
-				((SpaceClientClass *)((ClientClass *)Client)->As_Space_Client())->Unknown_74CA70();
+				Client->As_Space_Client()->Unknown_74CA70();
 			}
 			Unknown64 = Manufacturing;
 			Unknown5C = type;
 			break;
 		case 11:
 		{
-			SpaceClientClass *client = (SpaceClientClass *)((ClientClass *)Client)->As_Space_Client();
+			SpaceClientClass *client = Client->As_Space_Client();	// NAME 2 builder: the space client (As_Space_Client)
 			if (!Unknown190) {
 				Unknown190 = Create_Get(new TalkTreeInterface(client, 1));
 				Unknown190->Unknown_54();
 				Unknown190->Unknown_7C(this, false);
-				((SpaceClientClass *)((ClientClass *)Client)->As_Space_Client())->Unknown_74CA70();
+				Client->As_Space_Client()->Unknown_74CA70();
 			}
 			client->Set_Current_Talk_Tree(Unknown190);
 			Unknown64 = Unknown190;
@@ -1088,39 +1088,39 @@ void StarbaseViewClass::Unknown_69F8F0(int type, int arg)
 		}
 		case 8:
 			if (!Jobs) {
-				Jobs = Create_Get(new UIJobsClass((SpaceClientClass *)((ClientClass *)Client)->As_Space_Client()));
+				Jobs = Create_Get(new UIJobsClass(Client->As_Space_Client()));
 				Jobs->Unknown_54();
 				Jobs->Unknown_7C(this, true);
-				((SpaceClientClass *)((ClientClass *)Client)->As_Space_Client())->Unknown_74CA70();
+				Client->As_Space_Client()->Unknown_74CA70();
 			}
 			Unknown64 = Jobs;
 			Unknown5C = type;
 			break;
 		case 9:
 			{
-				SpaceClientClass *client = (SpaceClientClass *)((ClientClass *)Client)->As_Space_Client();
+				SpaceClientClass *client = Client->As_Space_Client();	// NAME 2 builder: the space client (As_Space_Client)
 				client->ChatPanel->Unknown_5685C0();
 			}
 			{
-				SpaceClientClass *client = (SpaceClientClass *)((ClientClass *)Client)->As_Space_Client();
+				SpaceClientClass *client = Client->As_Space_Client();	// NAME 2 builder: the space client (As_Space_Client)
 				client->ChatPanel->Unknown_568690();
 			}
 			if (!Unknown198) {
-				Unknown198 = Create_Get(new Unknown65A020Class((SpaceClientClass *)((ClientClass *)Client)->As_Space_Client()));
+				Unknown198 = Create_Get(new Unknown65A020Class(Client->As_Space_Client()));
 				Unknown198->Unknown_54();
 				Unknown198->Unknown_7C(this, true);
-				((SpaceClientClass *)((ClientClass *)Client)->As_Space_Client())->Unknown_74CA70();
+				Client->As_Space_Client()->Unknown_74CA70();
 			}
 			Unknown64 = Unknown198;
 			Unknown5C = type;
 			break;
 		case 14:
 			{
-				SpaceClientClass *client = (SpaceClientClass *)((ClientClass *)Client)->As_Space_Client();
+				SpaceClientClass *client = Client->As_Space_Client();	// NAME 2 builder: the space client (As_Space_Client)
 				client->ChatPanel->Unknown_5685C0();
 			}
 			{
-				SpaceClientClass *client = (SpaceClientClass *)((ClientClass *)Client)->As_Space_Client();
+				SpaceClientClass *client = Client->As_Space_Client();	// NAME 2 builder: the space client (As_Space_Client)
 				client->ChatPanel->Unknown_568690();
 			}
 			if (!AvatarUI) {
@@ -1128,22 +1128,22 @@ void StarbaseViewClass::Unknown_69F8F0(int type, int arg)
 				AvatarUI->Unknown_54();
 				Unknown_6B4940(AvatarUI.Peek());
 				AvatarUI->Unknown_7C(this, true);
-				((SpaceClientClass *)((ClientClass *)Client)->As_Space_Client())->Unknown_74CA70();
+				Client->As_Space_Client()->Unknown_74CA70();
 			}
 			Unknown64 = AvatarUI;
 			Unknown5C = type;
 			{
-				SpaceClientClass *client = (SpaceClientClass *)((ClientClass *)Client)->As_Space_Client();
+				SpaceClientClass *client = Client->As_Space_Client();	// NAME 2 builder: the space client (As_Space_Client)
 				client->PDAWindow->Unknown_695FE0(false);
 			}
 			break;
 		case 13:
 			{
-				SpaceClientClass *client = (SpaceClientClass *)((ClientClass *)Client)->As_Space_Client();
+				SpaceClientClass *client = Client->As_Space_Client();	// NAME 2 builder: the space client (As_Space_Client)
 				client->ChatPanel->Unknown_5685C0();
 			}
 			{
-				SpaceClientClass *client = (SpaceClientClass *)((ClientClass *)Client)->As_Space_Client();
+				SpaceClientClass *client = Client->As_Space_Client();	// NAME 2 builder: the space client (As_Space_Client)
 				client->ChatPanel->Unknown_568690();
 			}
 			if (!ShipUI) {
@@ -1151,12 +1151,12 @@ void StarbaseViewClass::Unknown_69F8F0(int type, int arg)
 				Unknown_6B4940(ShipUI.Peek());
 				ShipUI->Unknown_54();
 				ShipUI->Unknown_7C(this, true);
-				((SpaceClientClass *)((ClientClass *)Client)->As_Space_Client())->Unknown_74CA70();
+				Client->As_Space_Client()->Unknown_74CA70();
 			}
 			Unknown64 = ShipUI;
 			Unknown5C = type;
 			{
-				SpaceClientClass *client = (SpaceClientClass *)((ClientClass *)Client)->As_Space_Client();
+				SpaceClientClass *client = Client->As_Space_Client();	// NAME 2 builder: the space client (As_Space_Client)
 				client->PDAWindow->Unknown_695FE0(false);
 			}
 			break;
@@ -1343,7 +1343,7 @@ void StarbaseViewClass::Unknown_6A0EC0()
 		float x;
 		float y;
 		Unknown_42ECF0(&x, &y);
-		if (((SpaceClientClass *)((ClientClass *)Client)->As_Space_Client())->Mouse->Get_Cursor() == 5) {
+		if (Client->As_Space_Client()->Mouse->Get_Cursor() == 5) {
 			y = WWMath::Min(1.0f, y + 0.02f);
 		} else {
 			y = WWMath::Max(0.0f, y - 0.01f);
@@ -1391,7 +1391,7 @@ void StarbaseViewClass::Unknown_6A1180()
 {
 	float fps = 1.0f / ((float)WW3D::Get_Frame_Time() * 0.001f);
 	FrameRate = FrameRate * 0.9f + fps * 0.1f;
-	SpaceClientClass *client = (SpaceClientClass *)Client->As_Space_Client();
+	SpaceClientClass *client = Client->As_Space_Client();	// NAME 2 builder: the space client (As_Space_Client)
 	if (client) {
 		if (((SpaceClientClass *)Client)->Unknown14EC == 4) {
 			StringClass text;
@@ -1486,9 +1486,9 @@ void StarbaseViewClass::Unknown_6A1B80()
 	int button = Get_Unknown34()->Unknown_5890B0("GROUP_INVITE");
 	if (button) {
 		if (button == 1) {
-			((ClientClass *)Client)->Send_Packet(&ActionPacketClass(((ClientClass *)Client)->AvatarID, 11, ((ClientClass *)Client)->AvatarID, 0));
+			Client->Send_Packet(&ActionPacketClass(Client->AvatarID, 11, Client->AvatarID, 0));
 		} else if (button == 2) {
-			((ClientClass *)Client)->Send_Packet(&ActionPacketClass(((ClientClass *)Client)->AvatarID, 12, ((ClientClass *)Client)->AvatarID, 0));
+			Client->Send_Packet(&ActionPacketClass(Client->AvatarID, 12, Client->AvatarID, 0));
 		}
 		Unknown34->Deactivate();
 	}
@@ -1556,10 +1556,10 @@ std::string StarbaseViewClass::Unknown_6A2120(int index)
 	RefCountPtr<RenderObjClass> obj = Create_Get(WW3DAssetManager::Get_Instance()->Create_Render_Obj(name.c_str()));
 	if (obj) {
 		return(name);
+	} else {
+		return(std::string(Unknown_B90F4C[index][column]));
 	}
-	return(std::string(Unknown_B90F4C[index][column])); name.size(); name.size();
 }
-
 // 0x6A23E0
 void StarbaseViewClass::Unknown_6A23E0(bool a, bool b, bool c, bool d, bool e)
 {

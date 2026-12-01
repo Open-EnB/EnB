@@ -1,0 +1,10 @@
+HYPOTHESIS = ("FX5 c1 (0x5BCE50 MFDInterface::Update_Line): line in ebx (ours) against esi displaced (client) as a tie "
+              "broken by the symbol key (key % 64): 1..63 extra keys (extern int declarations) before the function "
+              "(FX2's unused locals sat inside the function, after the parameters' keys).")
+FILE = 'app/client/ui_mfd.cpp'
+SYMBOL = ''
+ADDRESS = 0x5BCE50
+ANCH = '// NOT EXACT: 0x5BCE50, register only: ours keeps line in ebx'
+FORMS = {}
+for n in range(1, 64):
+    FORMS['k%02d' % n] = [(ANCH, ' '.join('extern int Unknown_Key_%02d;' % i for i in range(n)) + ' ' + ANCH)]

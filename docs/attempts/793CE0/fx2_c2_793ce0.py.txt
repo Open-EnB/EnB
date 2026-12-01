@@ -1,0 +1,31 @@
+HYPOTHESIS = ('FX2 c2 (0x793CE0): c1\'s ax_38 is exact (the module\'s Axis and Unknown38 stored through inline member '
+              'setters). Which setter shape: one setter for rate and axis, the transform through a setter instead of '
+              'the module block. --file-check.')
+FILE = 'app/client/camctrl_land.cpp'
+SYMBOL = ''
+ADDRESS = 0x793CE0
+H = 'app/client/camctrl_land.h'
+AX = '\tint Axis;'
+U38 = '\tfloat Unknown38;'
+U08 = '\tMatrix3D Unknown08;'
+S_AX = (H, AX, '\tvoid Set_Axis(int axis) { Axis = axis; } int Axis;')
+S_38 = (H, U38, '\tvoid Set_Unknown38(float value) { Unknown38 = value; } float Unknown38;')
+S_SPIN = (H, AX, '\tvoid Set_Spin(float rate, int axis) { Unknown38 = rate; Axis = axis; } int Axis;')
+S_SPIN2 = (H, AX, '\tvoid Set_Spin(float rate, int axis) { Axis = axis; Unknown38 = rate; } int Axis;')
+S_TM = (H, U08, '\tvoid Set_Transform(const Matrix3D &tm) { Unknown08 = tm; } Matrix3D Unknown08;')
+L38 = '\tUnknown0C->Unknown38 = The_Camera_Random(0, 1) ? Unknown_B04D30 : -Unknown_B04D30;\n'
+LAX = '\tUnknown0C->Axis = 2;\n'
+LTM = '\t{ CameraModule79C4A0Class *module = Unknown0C; module->Unknown08[0] = tm[0]; module->Unknown08[1] = tm[1]; module->Unknown08[2] = tm[2]; }\n'
+U_AX = (FILE, LAX, '\tUnknown0C->Set_Axis(2);\n')
+U_38 = (FILE, L38, '\tUnknown0C->Set_Unknown38(The_Camera_Random(0, 1) ? Unknown_B04D30 : -Unknown_B04D30);\n')
+U_SPIN = [(FILE, L38, '\tUnknown0C->Set_Spin(The_Camera_Random(0, 1) ? Unknown_B04D30 : -Unknown_B04D30, 2);\n'), (FILE, LAX, '\n')]
+U_TM = (FILE, LTM, '\tUnknown0C->Set_Transform(tm);\n')
+FORMS = {
+    'ax_38': [S_AX, U_AX, S_38, U_38],
+    'spin': [S_SPIN] + U_SPIN,
+    'spin2': [S_SPIN2] + U_SPIN,
+    'ax_38_tm': [S_AX, U_AX, S_38, U_38, S_TM, U_TM],
+    'tm': [S_TM, U_TM],
+    'tm_plain': [(FILE, LTM, '\tUnknown0C->Unknown08 = tm;\n')],
+    'ax_38_tmplain': [S_AX, U_AX, S_38, U_38, (FILE, LTM, '\tUnknown0C->Unknown08 = tm;\n')],
+}

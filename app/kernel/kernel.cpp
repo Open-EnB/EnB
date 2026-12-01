@@ -86,12 +86,12 @@ KernelClass::~KernelClass()
 	Instance = NULL;
 }
 
-class ENBAssetManager		// NAME 5 [ENBAssetManager]: the client's strings; the object at *0xBDADC0 (its flag +0x4074)
-{
-public:
-	char Unknown0000[0x4074];
-	bool Unknown4074;
-};
+#include "..\shared\enbassetmgr.h"	// ENBAssetManager: its +0x4074 is the base's WW3D_Load_On_Demand (WW3DAssetManager's constructor 0x91C2C0 clears it)
+
+
+
+
+
 ENBAssetManager *AssetManager;	// NAME 2 builder [AssetManager]: 0xBDADC0 (.bss between display.cpp's 0xBDADB8 and main.cpp's 0xBDADC8), scriptedmovie.cpp's G_ASSERT 'AssetManager' (0x802D30)
 
 #include "assetmgr.h"	// WW3DAssetManager: 0xBFAEE0 is WW3DAssetManager::TheInstance (its constructor 0x91C2C0 stores it)
@@ -115,7 +115,7 @@ KernelClass *KernelClass::Get_Instance()
 bool KernelClass::Cycle_Focus()
 {
 	Next_Focus();
-	return AssetManager->Unknown4074 = true;
+	AssetManager->Set_WW3D_Load_On_Demand(true); return true;
 }
 
 // 0x4432A0: unless the focused task keeps the focus, every task shuts down (and is deleted when
@@ -532,11 +532,11 @@ void KernelClass::Pump_Messages()
 
 // ------------------------------------------------------------------------ KernelTaskClass's defaults
 
-int KernelTaskClass::Unknown_08() { return 0; }		// 0x443FA0
-int KernelTaskClass::Unknown_0C() { return 0; }		// 0x443FC0
+LoginTaskClass *KernelTaskClass::Unknown_08() { return 0; }		// 0x443FA0
+ClientTaskClass *KernelTaskClass::Unknown_0C() { return 0; }		// 0x443FC0
 int KernelTaskClass::Unknown_10() { return 0; }		// 0x443FE0
 int KernelTaskClass::Unknown_14() { return 0; }		// 0x444000
-int KernelTaskClass::Unknown_18() { return 0; }		// 0x444020
+ScriptedMovieTaskClass *KernelTaskClass::Unknown_18() { return 0; }		// 0x444020
 int KernelTaskClass::Unknown_1C() { return 0; }		// 0x444040
 int KernelTaskClass::Unknown_20() { return 0; }		// 0x444060
 int KernelTaskClass::Unknown_24() { return 0; }		// 0x444080

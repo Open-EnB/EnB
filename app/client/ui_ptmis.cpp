@@ -61,7 +61,7 @@
 
 // 0x5DE8A0
 UIPTMisClass::UIPTMisClass(UIViewClass *view, LayerClass *layer) :
-	InterfaceClass(view, (int)layer->Peek_Scene()),
+	InterfaceClass(view, layer->Peek_Scene()),
 	Layer(*layer),
 	ScrollBar(NULL),
 	SelectedMission(-1),

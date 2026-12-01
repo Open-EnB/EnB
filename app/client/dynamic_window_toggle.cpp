@@ -81,11 +81,11 @@ ToggleButtonDynamicWindow::ToggleButtonDynamicWindow(const std::vector< RefCount
 	GadgetId(-1)
 {
 	FAIL_IF(StateRenderObjects.empty()) return;
-	StateRenderObjects.size();
+	// (the gadget goes to Add_Gadget through the class's inline Get_Gadget() below: that inline spends the budget that keeps the elements' copy constructor 0x51E950 out of line, as the client's; NX7, it stands for a dead StateRenderObjects.size() here, D272)
 	Set_Render_Object(StateRenderObjects[0]);
 	GadgetId = collection->Get_Next_Gadget_Id();
 	Gadget = new DynamicElementGadgetClass(this);
-	Collection->Add_Gadget(Gadget, GadgetId, -2);
+	Collection->Add_Gadget(Get_Gadget(), GadgetId, -2);
 	Unknown_4F7EF0().connect(collection, this, &ToggleButtonDynamicWindow::On_Gadget_Event);
 }
 

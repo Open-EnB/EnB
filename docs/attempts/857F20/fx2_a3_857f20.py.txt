@@ -1,0 +1,36 @@
+HYPOTHESIS = ('FX2 a3 (0x857F20): on a2\'s tmp_local (an unsigned int local of the answered type: frame 0x6EC, 203 -> 78) '
+              'the client loads lip into edi before the first inet_ntoa (0x8580C4) and pushes edi for the second: '
+              'the local address is copied to a local before the two sprintf calls; and i = 0 is stored before total '
+              '(a2 i_before_total). Variants of the copy, of the answered local\'s type and of i.')
+FILE = 'app/wwudp/cordmgr.cpp'
+SYMBOL = ''
+ADDRESS = 0x857F20
+CALL = '\t\t\t\tSend_Go_Away(socket, ntohl(from.sin_addr.s_addr), ntohs(from.sin_port), type, session);\n'
+HEAD = ('\tint data_count = DataSockets_.length();\n'
+        '\tint total = ListenSockets_.length() + data_count;\n'
+        '\tfor (int i = 0; i < total; i++) {\n')
+HEAD_I = ('\tint data_count = DataSockets_.length(); int i = 0;\n'
+          '\tint total = ListenSockets_.length() + data_count;\n'
+          '\tfor (; i < total; i++) {\n')
+GLA = '\t\t\tsocket->getLocalAddr(lip, lport);\n'
+SP2 = '\t\t\tsprintf(local_text, "%s", inet_ntoa(*(in_addr *)&lip));\n'
+
+
+def ans(t, cast='(unsigned char)'):
+    return (CALL, '\t\t\t\t%s answered = %stype; Send_Go_Away(socket, ntohl(from.sin_addr.s_addr), ntohs(from.sin_port), answered, session);\n' % (t, cast))
+
+
+A = ans('unsigned int')
+I = (HEAD, HEAD_I)
+FORMS = {
+    'a_i': [A, I],
+    'a_i_ul': [A, I, (GLA, GLA.rstrip('\n') + ' unsigned long local_ip = lip;\n'), (SP2, SP2.replace('*(in_addr *)&lip', '*(in_addr *)&local_ip'))],
+    'a_i_ina': [A, I, (GLA, GLA.rstrip('\n') + ' in_addr local; local.s_addr = lip;\n'), (SP2, SP2.replace('*(in_addr *)&lip', 'local'))],
+    'a_i_ina2': [A, I, (GLA, GLA.rstrip('\n') + ' in_addr local = *(in_addr *)&lip;\n'), (SP2, SP2.replace('*(in_addr *)&lip', 'local'))],
+    'a_i_u32': [A, I, (GLA, GLA.rstrip('\n') + ' uint32 local_ip = lip;\n'), (SP2, SP2.replace('*(in_addr *)&lip', '*(in_addr *)&local_ip'))],
+    'a_ina': [A, (GLA, GLA.rstrip('\n') + ' in_addr local; local.s_addr = lip;\n'), (SP2, SP2.replace('*(in_addr *)&lip', 'local'))],
+    'int_i': [ans('int'), I],
+    'uc_i': [ans('unsigned char', ''), I],
+    'ul_i': [ans('unsigned long'), I],
+    'int_plain_i': [ans('int', ''), I],
+}

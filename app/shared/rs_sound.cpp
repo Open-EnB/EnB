@@ -48,7 +48,7 @@ void RenderStateSoundClass::Unknown_14(RsTrackClass *owner)
 {
 	Unknown_457E10();
 	Unknown_45FB40();
-	owner->Unknown_1D4((int)this, Message, (int)Sound);
+	owner->Unknown_1D4(this, Message, Sound);
 }
 
 void RenderStateSoundClass::Unknown_18(RsTrackClass *owner)

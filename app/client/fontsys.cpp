@@ -474,7 +474,7 @@ void FontSys::Update_Text(int unknown)
 				// Unknown_6D8650() + WWMath::Max spend the budget that sends operator= out of line (0x6D6753)
 				Append_Ellipsis(text, Unknown406);
 				char *buffer = text.Get_Buffer(text.Get_Length());
-				*(int *)((char *)Font.Peek() + 0xD28) = *(int *)((char *)Font.Peek() + 0xD2C);
+				Font.Peek()->XSpacing = Font.Peek()->MinXSpacing;
 				Unknown4C4 = TextTexture.Unknown_6D8DC0(&Font, buffer, 0);
 				TextWidth = Font->String_Pixel_Width(buffer);
 				TextHeight = Font->Get_Height();

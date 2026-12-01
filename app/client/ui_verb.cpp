@@ -89,7 +89,7 @@ struct UIVerbButtonMatchStruct	// NAME 3 agree qwen+sonnet: neutral (D10)
 
 
 VerbInterface::VerbInterface(UIViewClass *view, const LayerClass &layer, UIMeshClass *mesh, int arg) :
-	InterfaceClass(view, (int)layer.Scene),
+	InterfaceClass(view, layer.Scene),
 	Mesh(mesh),
 	UnknownA0(arg),
 	Layer(layer),
@@ -259,15 +259,15 @@ bool VerbInterface::Process_Input(int event)
 	return(false);
 }
 
-// NOT EXACT: inline budget (the first Clear_Buttons copy calls size() as the client does, but its erase calls copy() out of line where the client inlines it); the second copy matches
+// 0x658C90: the release branch reads the old target's GameID itself (no Get_Game_ID layer there): its Clear_Buttons copy then calls size() and inlines erase's copy() as the client does
 void VerbInterface::Set_Client_Object(ClientObjectClass *set_target)
 {
-	ClientObjectClass *old = Object; Buttons.size();	// (dead: VC6's inline budget)
+	ClientObjectClass *old = Object;	// NAME 2 [old]: what it holds (the target before this call)
 	if (set_target != old) {
 		if (old != NULL) {
 			Deactivate();
 			Clear_Buttons();
-			VerbMangerPtr->Unknown_81F6A0(old->Get_Game_ID(), this);
+			VerbMangerPtr->Unknown_81F6A0(old->GameID, this);
 		}
 		ObjectWatchClass::operator = (set_target);
 		if (set_target != NULL) {
@@ -509,6 +509,7 @@ void UIVerbButtonClass::Stop_Flash()
 **	non-inline definitions. Clear_Buttons sits at VC6's auto-inline limit: Buttons.clear() keeps it inlinable,
 **	erase(begin, end) or one more call stops it. char text[129] with a size of 128 gives the frame's 0x84.
 **	2026-11-28 (E5): Clear_Buttons tests Verb_Count (a one-line layer over size()): Set_Client_Object's first copy then
-**	calls size() out of line, as the client does (its COMDAT 0x659BF0 exact); one dead size() read or none is the only
-**	cliff (41 / 189 masked rows); its erase still calls copy() where the client inlines it.
+**	calls size() out of line, as the client does (its COMDAT 0x659BF0 exact). 2026-11-30 (NX2B): with the release
+**	branch's id read as old->GameID (one inline layer less after that copy) its erase inlines copy() as the client does,
+**	and the dead Buttons.size() read at the top is no longer needed: 0x658C90 exact.
 */

@@ -1,6 +1,6 @@
 // Earth & Beyond client (reconstruction): app\client\inv_data_peek.cpp, a view of an inventory list
 // (the client's file per its asserts, 'e:\build\beta\G\app\Client\inv_data_peek.cpp' at 0xB8FFCC). Notes at the end.
-#define __DELTA_ARRAY_MEMBERS	// delta_array.h's Get_Value
+
 #include "aux_item.h"	// the item family's constructors (0x68B280 numbers them); <string.h> through aux_roots.h
 #include "inv_data_peek.h"
 
@@ -298,7 +298,7 @@ InvSlotStruct *InvDataPeekClass::Get_Mount(int slot)
 	if ((unsigned int)slot < SlotCount) {
 		if (Mounts) {
 			InvSlotStruct *m = &Mounts->Get_Value(slot);
-			Status = 1 >= Mounts->Children[slot]->Unknown70;
+			Status = (Mounts->Children[slot]->Unknown70 > 1) ? 0 : 1;
 			return(m);
 		}
 		Status = 1;
@@ -331,7 +331,7 @@ int InvDataPeekClass::Get_Mount_I04(int slot)
 	return(-1);
 }
 
-#pragma auto_inline(off)
+
 
 
 
@@ -349,7 +349,7 @@ DeltaContainer *InvDataPeekClass::Get_Slot_Container(int slot)
 
 	FAIL_IF(!dcont) return(0);
 	if (dcont->Unknown70) {
-		Status = 1 >= dcont->Unknown70;
+		Status = (dcont->Unknown70 > 1) ? 0 : 1;
 	}
 	return(dcont);
 }
@@ -374,7 +374,7 @@ DeltaClass *InvDataPeekClass::Get_Field(int slot, int field)
 		return(0);
 	}
 	if (ditem->Unknown70) {
-		Status = 1 >= ditem->Unknown70;
+		Status = (ditem->Unknown70 > 1) ? 0 : 1;
 		return(ditem);
 	}
 	Status = 2;
@@ -427,4 +427,4 @@ void InvDataPeekClass::Update_Fields()
 **	four times (their FAIL_IF texts differ: Get_Builder_Name repeats Get_Instance_Info's), not a template.
 */
 
-#pragma auto_inline(on)	// (the end-of-file initialisers: the client merges the numbering into one function)
+

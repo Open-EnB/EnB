@@ -1,0 +1,44 @@
+HYPOTHESIS = ('FX2 e6 (0x611710): five plain Owner reads free five expansions\' worth of the pool (e4 / e5: no dead '
+              'Get_Owner() count lands on the client\'s 251 rows), five Get_Owner() reads put the owner in eax: the '
+              'client spends the same five expansions on the other side of the arrow: Owner->Peek_Key_List(), an '
+              'inline accessor of the interface for its key list on the plain member (the accessor\'s object bound '
+              'first, its + 0x4C in the same register as the client\'s add ecx, 0x4c).')
+FILE = 'app/client/ui_scut.cpp'
+SYMBOL = ''
+ADDRESS = 0x611710
+H = 'app/client/ui_scut.h'
+CT = '\tShortcutInterface(UIViewClass *view, LayerClass *layer);'
+ACC_P = (H, CT, '\tControlKeyListClass *Peek_Key_List() { return(&KeyList); } ShortcutInterface(UIViewClass *view, LayerClass *layer);')
+ACC_R = (H, CT, '\tControlKeyListClass &Get_Key_List() { return(KeyList); } ShortcutInterface(UIViewClass *view, LayerClass *layer);')
+MODS = ['1', '0', '0x1000', '0x400', '0x1400']
+OLD = ['\t\tmanager->Remove_Keys_From_List(&Get_Owner()->KeyList, name, 1);\n',
+       '\t\tmanager->Remove_Keys_From_List(&Get_Owner()->KeyList, name, 0);\n',
+       '\t\tmanager->Remove_Keys_From_List(&Get_Owner()->KeyList, std::string(name), 0x1000);\n',
+       '\t\tmanager->Remove_Keys_From_List(&Get_Owner()->KeyList, std::string(name), 0x400);\n',
+       '\t\tmanager->Remove_Keys_From_List(&Get_Owner()->KeyList, std::string(name), 0x1400);\n']
+
+
+def form(owners, name5=True):
+    out = []
+    for i in range(5):
+        name = 'name' if (name5 or i < 2) else 'std::string(name)'
+        out.append((FILE, OLD[i], '\t\tmanager->Remove_Keys_From_List(%s, %s, %s);\n' % (owners[i], name, MODS[i])))
+    return out
+
+
+P = 'Owner->Peek_Key_List()'
+R = '&Owner->Get_Key_List()'
+G = '&Get_Owner()->KeyList'
+M = '&Owner->KeyList'
+FORMS = {
+    'op5': [ACC_P] + form([P] * 5),
+    'or5': [ACC_R] + form([R] * 5),
+    'op5_expl': [ACC_P] + form([P] * 5, False),
+    'm1_op4': [ACC_P] + form([M] + [P] * 4),
+    'op1_g4': [ACC_P] + form([P] + [G] * 4),
+    'm1_g1_op3': [ACC_P] + form([M, G, P, P, P]),
+    'op2_g3': [ACC_P] + form([P, P, G, G, G]),
+    'op4_g1': [ACC_P] + form([P, P, P, P, G]),
+    'g4_op1': [ACC_P] + form([G, G, G, G, P]),
+    'm1_g4': form([M] + [G] * 4),
+}

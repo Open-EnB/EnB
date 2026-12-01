@@ -1,0 +1,1100 @@
+{
+  "runs": [
+    {
+      "run": "baseline",
+      "classification": "verification-control",
+      "source_hashes": {
+        "app/client/gd_buffgadg.cpp": "5c413a62aef7f8bcf719339be375800d401c293726c55fb93bc4355d17484409",
+        "app/client/gd_buffgadg.h": "e074ac934fb7ffc29bf2dcabadac043cab9a39ca2aa9595255f9d3330e4aed82"
+      },
+      "gained": [],
+      "lost": []
+    },
+    {
+      "run": "field_body",
+      "classification": "compiled source hypothesis",
+      "source_hashes": {
+        "app/client/gd_buffgadg.cpp": "1698a28b26d97144c8a88c28d5bda34f5d986ebae88b3c85026fbe93b515617a",
+        "app/client/gd_buffgadg.h": "6b2490142ea91e6229da7195fc4ae38b9a9d44dcb2a20d1f6cdc23a50f47d5d1"
+      },
+      "gained": [
+        [
+          "app/client/gd_buffgadg.cpp",
+          "0x6683D0"
+        ]
+      ],
+      "lost": []
+    },
+    {
+      "run": "field_body_time",
+      "classification": "compiled source hypothesis",
+      "source_hashes": {
+        "app/client/gd_buffgadg.cpp": "1698a28b26d97144c8a88c28d5bda34f5d986ebae88b3c85026fbe93b515617a",
+        "app/client/gd_buffgadg.h": "74675ded8c5bf39faebae92e87150ca5c75cc6da5e9f99c28c011e354d7964ff"
+      },
+      "gained": [
+        [
+          "app/client/gd_buffgadg.cpp",
+          "0x6683D0"
+        ]
+      ],
+      "lost": [
+        [
+          "app/client/gd_buffgadg.cpp",
+          "0x667F70"
+        ]
+      ]
+    },
+    {
+      "run": "field_implicit",
+      "classification": "compiled source hypothesis",
+      "source_hashes": {
+        "app/client/gd_buffgadg.cpp": "1698a28b26d97144c8a88c28d5bda34f5d986ebae88b3c85026fbe93b515617a",
+        "app/client/gd_buffgadg.h": "4224207a4088687e7d305ee95d36f27fc7f0309f2acf290b076de0b74971843f"
+      },
+      "gained": [],
+      "lost": []
+    },
+    {
+      "run": "field_init_time",
+      "classification": "compiled source hypothesis",
+      "source_hashes": {
+        "app/client/gd_buffgadg.cpp": "1698a28b26d97144c8a88c28d5bda34f5d986ebae88b3c85026fbe93b515617a",
+        "app/client/gd_buffgadg.h": "714f0753b64909273870e2de2ca65149bd8554b98ccd99cd2e1acd39376208fe"
+      },
+      "gained": [],
+      "lost": []
+    },
+    {
+      "run": "mixed_ctor_time",
+      "classification": "compiled source hypothesis",
+      "source_hashes": {
+        "app/client/gd_buffgadg.h": "6ea7c0ae5353463cfdc361ed263aaba987d78d843c87027c0a48039c446a0f16"
+      },
+      "gained": [],
+      "lost": []
+    },
+    {
+      "run": "regain_assign_cpp",
+      "classification": "compiled source hypothesis",
+      "source_hashes": {
+        "app/client/gd_buffgadg.cpp": "a37022881ae5b6b313a2a89bff6ff300f29159096f5a204f7834bad36422d773",
+        "app/client/gd_buffgadg.h": "36875234c8c1334241d814e9bd975d8ed7e87cb032f1f7fd4976a5392a35135c"
+      },
+      "gained": [
+        [
+          "app/client/gd_buffgadg.cpp",
+          "0x6683D0"
+        ]
+      ],
+      "lost": [
+        [
+          "app/client/gd_buffgadg.cpp",
+          "0x666F20"
+        ],
+        [
+          "app/client/gd_buffgadg.cpp",
+          "0x6670A0"
+        ],
+        [
+          "app/client/gd_buffgadg.cpp",
+          "0x667300"
+        ],
+        [
+          "app/client/gd_buffgadg.cpp",
+          "0x667F70"
+        ]
+      ]
+    },
+    {
+      "run": "regain_assign_header",
+      "classification": "compiled source hypothesis",
+      "source_hashes": {
+        "app/client/gd_buffgadg.h": "f5e464ac6d7f07704c0ba33429d3f22bd5d334a518d6d3e4c9fd5991922e9b2c"
+      },
+      "gained": [
+        [
+          "app/client/gd_buffgadg.cpp",
+          "0x6683D0"
+        ]
+      ],
+      "lost": [
+        [
+          "app/client/gd_buffgadg.cpp",
+          "0x666F20"
+        ],
+        [
+          "app/client/gd_buffgadg.cpp",
+          "0x6670A0"
+        ],
+        [
+          "app/client/gd_buffgadg.cpp",
+          "0x667300"
+        ],
+        [
+          "app/client/gd_buffgadg.cpp",
+          "0x667F70"
+        ]
+      ]
+    },
+    {
+      "run": "regain_base_assign",
+      "classification": "compiled source hypothesis",
+      "source_hashes": {
+        "app/client/gd_buffgadg.h": "9e3f34f5619444ec4fc24a60cdb28c566a999ec111ec1c3f05c9b0b8a3040c6d"
+      },
+      "gained": [
+        [
+          "app/client/gd_buffgadg.cpp",
+          "0x6683D0"
+        ]
+      ],
+      "lost": [
+        [
+          "app/client/gd_buffgadg.cpp",
+          "0x667F70"
+        ]
+      ]
+    },
+    {
+      "run": "regain_both_cpp",
+      "classification": "compiled source hypothesis",
+      "source_hashes": {
+        "app/client/gd_buffgadg.cpp": "b9432c8dbce4ea36190523ef367575d88cfc5f3daf46b2ddc60e59f3aac89ab8",
+        "app/client/gd_buffgadg.h": "70b989dec6de3ba679c0ebc78fa54addfb7cd5f5456c815ff0ac23a43cec0616"
+      },
+      "gained": [
+        [
+          "app/client/gd_buffgadg.cpp",
+          "0x6683D0"
+        ]
+      ],
+      "lost": [
+        [
+          "app/client/gd_buffgadg.cpp",
+          "0x666F20"
+        ],
+        [
+          "app/client/gd_buffgadg.cpp",
+          "0x6670A0"
+        ],
+        [
+          "app/client/gd_buffgadg.cpp",
+          "0x667300"
+        ],
+        [
+          "app/client/gd_buffgadg.cpp",
+          "0x667F70"
+        ]
+      ]
+    },
+    {
+      "run": "regain_both_header",
+      "classification": "compiled source hypothesis",
+      "source_hashes": {
+        "app/client/gd_buffgadg.h": "2c1208c1f1cfa0de64824a2ed166252855d01ce6ecacbb79377555f62bb9444b"
+      },
+      "gained": [
+        [
+          "app/client/gd_buffgadg.cpp",
+          "0x6683D0"
+        ]
+      ],
+      "lost": [
+        [
+          "app/client/gd_buffgadg.cpp",
+          "0x666F20"
+        ],
+        [
+          "app/client/gd_buffgadg.cpp",
+          "0x6670A0"
+        ],
+        [
+          "app/client/gd_buffgadg.cpp",
+          "0x667300"
+        ],
+        [
+          "app/client/gd_buffgadg.cpp",
+          "0x667F70"
+        ]
+      ]
+    },
+    {
+      "run": "regain_ctor_cpp",
+      "classification": "compiled source hypothesis",
+      "source_hashes": {
+        "app/client/gd_buffgadg.cpp": "34b58b651ac6f3b7528ec2eb232e6efa6bd37db3bd19083e104d6c4abadc2d43",
+        "app/client/gd_buffgadg.h": "735cb4420fb40c7546198f6a0059f46ce45b2e908d844679dcd86451dd7f018e"
+      },
+      "gained": [
+        [
+          "app/client/gd_buffgadg.cpp",
+          "0x6683D0"
+        ]
+      ],
+      "lost": [
+        [
+          "app/client/gd_buffgadg.cpp",
+          "0x666F20"
+        ],
+        [
+          "app/client/gd_buffgadg.cpp",
+          "0x6670A0"
+        ],
+        [
+          "app/client/gd_buffgadg.cpp",
+          "0x667300"
+        ],
+        [
+          "app/client/gd_buffgadg.cpp",
+          "0x667F70"
+        ]
+      ]
+    },
+    {
+      "run": "regain_ctor_header",
+      "classification": "compiled source hypothesis",
+      "source_hashes": {
+        "app/client/gd_buffgadg.h": "ee9604db93af5f9df318d830240a29a7ea27ddf0f72cd7c5031975143f10dc1f"
+      },
+      "gained": [
+        [
+          "app/client/gd_buffgadg.cpp",
+          "0x6683D0"
+        ]
+      ],
+      "lost": [
+        [
+          "app/client/gd_buffgadg.cpp",
+          "0x666F20"
+        ],
+        [
+          "app/client/gd_buffgadg.cpp",
+          "0x6670A0"
+        ],
+        [
+          "app/client/gd_buffgadg.cpp",
+          "0x667300"
+        ],
+        [
+          "app/client/gd_buffgadg.cpp",
+          "0x667F70"
+        ]
+      ]
+    },
+    {
+      "run": "regain_order0",
+      "classification": "compiled source hypothesis",
+      "source_hashes": {
+        "app/client/gd_buffgadg.h": "a2ed31ec7240cf807e8cd1d101d780592e97f7199ca96a17d99c1ed98cb6dfc8"
+      },
+      "gained": [
+        [
+          "app/client/gd_buffgadg.cpp",
+          "0x6683D0"
+        ]
+      ],
+      "lost": [
+        [
+          "app/client/gd_buffgadg.cpp",
+          "0x667F70"
+        ]
+      ]
+    },
+    {
+      "run": "regain_order1",
+      "classification": "compiled source hypothesis",
+      "source_hashes": {
+        "app/client/gd_buffgadg.h": "85b74ecd318fba8367d1a618f64b4e96c8064ef864464466ae7ccaee4f5eb157"
+      },
+      "gained": [
+        [
+          "app/client/gd_buffgadg.cpp",
+          "0x6683D0"
+        ]
+      ],
+      "lost": [
+        [
+          "app/client/gd_buffgadg.cpp",
+          "0x667230"
+        ],
+        [
+          "app/client/gd_buffgadg.cpp",
+          "0x667A60"
+        ],
+        [
+          "app/client/gd_buffgadg.cpp",
+          "0x667F70"
+        ]
+      ]
+    },
+    {
+      "run": "regain_order2",
+      "classification": "compiled source hypothesis",
+      "source_hashes": {
+        "app/client/gd_buffgadg.h": "91db09a1cdaeea9eab16f9bdb151ad602513d4a4c29dc0ba60fe3699af2a5edb"
+      },
+      "gained": [
+        [
+          "app/client/gd_buffgadg.cpp",
+          "0x6683D0"
+        ]
+      ],
+      "lost": [
+        [
+          "app/client/gd_buffgadg.cpp",
+          "0x667230"
+        ],
+        [
+          "app/client/gd_buffgadg.cpp",
+          "0x667A60"
+        ],
+        [
+          "app/client/gd_buffgadg.cpp",
+          "0x667F70"
+        ]
+      ]
+    },
+    {
+      "run": "regain_order3",
+      "classification": "compiled source hypothesis",
+      "source_hashes": {
+        "app/client/gd_buffgadg.h": "ef5bbe4559a2e33dff6b7339975279c53c227ae56dfccaf5153080dad12f64bd"
+      },
+      "gained": [
+        [
+          "app/client/gd_buffgadg.cpp",
+          "0x6683D0"
+        ]
+      ],
+      "lost": [
+        [
+          "app/client/gd_buffgadg.cpp",
+          "0x667230"
+        ],
+        [
+          "app/client/gd_buffgadg.cpp",
+          "0x667A60"
+        ],
+        [
+          "app/client/gd_buffgadg.cpp",
+          "0x667F70"
+        ]
+      ]
+    },
+    {
+      "run": "regain_order4",
+      "classification": "compiled source hypothesis",
+      "source_hashes": {
+        "app/client/gd_buffgadg.h": "cf86ba1a4e96a3cfd43ee3da5e01efa4967166a8bb75c9ec85f89b64659bbe4b"
+      },
+      "gained": [
+        [
+          "app/client/gd_buffgadg.cpp",
+          "0x6683D0"
+        ]
+      ],
+      "lost": [
+        [
+          "app/client/gd_buffgadg.cpp",
+          "0x667230"
+        ],
+        [
+          "app/client/gd_buffgadg.cpp",
+          "0x667A60"
+        ],
+        [
+          "app/client/gd_buffgadg.cpp",
+          "0x667F70"
+        ]
+      ]
+    },
+    {
+      "run": "regain_order5",
+      "classification": "compiled source hypothesis",
+      "source_hashes": {
+        "app/client/gd_buffgadg.h": "9b4db7e5d3b8e9de32a9a8105e68fbc3328b9cbf6393643deeba42573e4c15b2"
+      },
+      "gained": [
+        [
+          "app/client/gd_buffgadg.cpp",
+          "0x6683D0"
+        ]
+      ],
+      "lost": [
+        [
+          "app/client/gd_buffgadg.cpp",
+          "0x667230"
+        ],
+        [
+          "app/client/gd_buffgadg.cpp",
+          "0x667A60"
+        ],
+        [
+          "app/client/gd_buffgadg.cpp",
+          "0x667F70"
+        ]
+      ]
+    },
+    {
+      "run": "root-final",
+      "classification": "verification-control",
+      "source_hashes": {
+        "app/client/gd_buffgadg.cpp": "90e9b8f4ff512cb62dcc743c51061844f80859905eb1715e481f2d46a04adffb",
+        "app/client/gd_buffgadg.h": "ac9fb56b6fb3879581c5edf0bf286fde58c22bbf2785f3adee84006beb1ddeec"
+      },
+      "gained": [
+        [
+          "app/client/gd_buffgadg.cpp",
+          "0x6683D0"
+        ]
+      ],
+      "lost": []
+    },
+    {
+      "run": "terra_assign_both",
+      "classification": "compiled source hypothesis",
+      "source_hashes": {
+        "app/client/gd_buffgadg.h": "4b969a7b2fb23148742a14cae9946fda44212d3397b5d57d46567fd275a182cd"
+      },
+      "gained": [
+        [
+          "app/client/gd_buffgadg.cpp",
+          "0x6683D0"
+        ]
+      ],
+      "lost": [
+        [
+          "app/client/gd_buffgadg.cpp",
+          "0x666F20"
+        ],
+        [
+          "app/client/gd_buffgadg.cpp",
+          "0x6670A0"
+        ],
+        [
+          "app/client/gd_buffgadg.cpp",
+          "0x667300"
+        ],
+        [
+          "app/client/gd_buffgadg.cpp",
+          "0x667F70"
+        ]
+      ]
+    },
+    {
+      "run": "terra_assign_duration_temp",
+      "classification": "compiled source hypothesis",
+      "source_hashes": {
+        "app/client/gd_buffgadg.h": "15ffbb26d692cea5f6c1e15eb5f6a97aece48abc56a5f569ff8153de2f9175f6"
+      },
+      "gained": [],
+      "lost": [
+        [
+          "app/client/gd_buffgadg.cpp",
+          "0x666F20"
+        ],
+        [
+          "app/client/gd_buffgadg.cpp",
+          "0x6670A0"
+        ],
+        [
+          "app/client/gd_buffgadg.cpp",
+          "0x667300"
+        ],
+        [
+          "app/client/gd_buffgadg.cpp",
+          "0x667F70"
+        ]
+      ]
+    },
+    {
+      "run": "terra_assign_first",
+      "classification": "compiled source hypothesis",
+      "source_hashes": {
+        "app/client/gd_buffgadg.h": "a52538051e620c604c2822907967a92d9110d441c9aebf9cf63241d4b4fe56e2"
+      },
+      "gained": [
+        [
+          "app/client/gd_buffgadg.cpp",
+          "0x6683D0"
+        ]
+      ],
+      "lost": [
+        [
+          "app/client/gd_buffgadg.cpp",
+          "0x666F20"
+        ],
+        [
+          "app/client/gd_buffgadg.cpp",
+          "0x6670A0"
+        ],
+        [
+          "app/client/gd_buffgadg.cpp",
+          "0x667300"
+        ],
+        [
+          "app/client/gd_buffgadg.cpp",
+          "0x667F70"
+        ]
+      ]
+    },
+    {
+      "run": "terra_assign_inline",
+      "classification": "compiled source hypothesis",
+      "source_hashes": {
+        "app/client/gd_buffgadg.h": "72b05f88e91428822ca4a0e9c3da0b422b33e3dc2fe37ddcdaaf72eea53cba1e"
+      },
+      "gained": [],
+      "lost": []
+    },
+    {
+      "run": "terra_assign_second",
+      "classification": "compiled source hypothesis",
+      "source_hashes": {
+        "app/client/gd_buffgadg.h": "fc1b1ec6ff05c0620f567b7bbdeee76dead57fbd1a2f8b8b34f92091ec22998f"
+      },
+      "gained": [
+        [
+          "app/client/gd_buffgadg.cpp",
+          "0x6683D0"
+        ]
+      ],
+      "lost": [
+        [
+          "app/client/gd_buffgadg.cpp",
+          "0x666F20"
+        ],
+        [
+          "app/client/gd_buffgadg.cpp",
+          "0x6670A0"
+        ],
+        [
+          "app/client/gd_buffgadg.cpp",
+          "0x667300"
+        ],
+        [
+          "app/client/gd_buffgadg.cpp",
+          "0x667F70"
+        ]
+      ]
+    },
+    {
+      "run": "terra_assign_time",
+      "classification": "compiled source hypothesis",
+      "source_hashes": {
+        "app/client/gd_buffgadg.h": "22864a1e9b8d7b2689f576798a29cce699f9af9f80c42f0cc48177c237ea5160"
+      },
+      "gained": [],
+      "lost": [
+        [
+          "app/client/gd_buffgadg.cpp",
+          "0x666F20"
+        ],
+        [
+          "app/client/gd_buffgadg.cpp",
+          "0x6670A0"
+        ],
+        [
+          "app/client/gd_buffgadg.cpp",
+          "0x667300"
+        ]
+      ]
+    },
+    {
+      "run": "terra_cmp_active",
+      "classification": "compiled source hypothesis",
+      "source_hashes": {
+        "app/client/gd_buffgadg.cpp": "dd2a4cca80e5692c8f17d3deca4f2cc6f3f65d59b4c729b2cc34e5a82705fddc"
+      },
+      "gained": [],
+      "lost": [
+        [
+          "app/client/gd_buffgadg.cpp",
+          "0x667950"
+        ],
+        [
+          "app/client/gd_buffgadg.cpp",
+          "0x667D20"
+        ],
+        [
+          "app/client/gd_buffgadg.cpp",
+          "0x667F70"
+        ]
+      ]
+    },
+    {
+      "run": "terra_cmp_duration",
+      "classification": "compiled source hypothesis",
+      "source_hashes": {
+        "app/client/gd_buffgadg.cpp": "1698a28b26d97144c8a88c28d5bda34f5d986ebae88b3c85026fbe93b515617a"
+      },
+      "gained": [],
+      "lost": []
+    },
+    {
+      "run": "terra_cmp_exp_reverse",
+      "classification": "compiled source hypothesis",
+      "source_hashes": {
+        "app/client/gd_buffgadg.cpp": "bd77a7b206d5224d99b5c5c81d274e3149420d653a3e4ed1982c663cca4729f3"
+      },
+      "gained": [],
+      "lost": [
+        [
+          "app/client/gd_buffgadg.cpp",
+          "0x667950"
+        ],
+        [
+          "app/client/gd_buffgadg.cpp",
+          "0x667D20"
+        ],
+        [
+          "app/client/gd_buffgadg.cpp",
+          "0x667F70"
+        ]
+      ]
+    },
+    {
+      "run": "terra_cmp_result",
+      "classification": "compiled source hypothesis",
+      "source_hashes": {
+        "app/client/gd_buffgadg.cpp": "70671eba80661bb820bab10ed951020add3eb10e46f5999ea85ce066288734ba"
+      },
+      "gained": [],
+      "lost": []
+    },
+    {
+      "run": "terra_cmp_reverse",
+      "classification": "compiled source hypothesis",
+      "source_hashes": {
+        "app/client/gd_buffgadg.cpp": "15b2fe739222527bd1d48a88104554a615efcb855eadff1c19c3a25e8ee25c6d"
+      },
+      "gained": [],
+      "lost": [
+        [
+          "app/client/gd_buffgadg.cpp",
+          "0x667950"
+        ],
+        [
+          "app/client/gd_buffgadg.cpp",
+          "0x667D20"
+        ],
+        [
+          "app/client/gd_buffgadg.cpp",
+          "0x667F70"
+        ]
+      ]
+    },
+    {
+      "run": "terra_ctor_assign_body",
+      "classification": "compiled source hypothesis",
+      "source_hashes": {
+        "app/client/gd_buffgadg.h": "7691b9782846736e76cfd7e2f5171b748bd794de86a2389c6860a61cc5a2aa3e"
+      },
+      "gained": [],
+      "lost": [
+        [
+          "app/client/gd_buffgadg.cpp",
+          "0x667230"
+        ],
+        [
+          "app/client/gd_buffgadg.cpp",
+          "0x667A60"
+        ],
+        [
+          "app/client/gd_buffgadg.cpp",
+          "0x667F70"
+        ]
+      ]
+    },
+    {
+      "run": "terra_ctor_assign_inline",
+      "classification": "compiled source hypothesis",
+      "source_hashes": {
+        "app/client/gd_buffgadg.h": "b9de2390a733578ef0d94fa8cc8b1fcdf9c5027ae5fb1c2b4f0b7d97fd682deb"
+      },
+      "gained": [],
+      "lost": [
+        [
+          "app/client/gd_buffgadg.cpp",
+          "0x667F70"
+        ]
+      ]
+    },
+    {
+      "run": "terra_ctor_body_time",
+      "classification": "compiled source hypothesis",
+      "source_hashes": {
+        "app/client/gd_buffgadg.h": "3c52495b5215b492a300ad5a6b1ae775631b7d8913e510d3a576d0f2340ee916"
+      },
+      "gained": [],
+      "lost": [
+        [
+          "app/client/gd_buffgadg.cpp",
+          "0x667230"
+        ],
+        [
+          "app/client/gd_buffgadg.cpp",
+          "0x667A60"
+        ],
+        [
+          "app/client/gd_buffgadg.cpp",
+          "0x667F70"
+        ]
+      ]
+    },
+    {
+      "run": "terra_ctor_inline",
+      "classification": "compiled source hypothesis",
+      "source_hashes": {
+        "app/client/gd_buffgadg.h": "1bf7d14401a7cb83b3e365abc8545fee2ed6f81cb75085b0e56d62901ab2ba2c"
+      },
+      "gained": [],
+      "lost": [
+        [
+          "app/client/gd_buffgadg.cpp",
+          "0x667F70"
+        ]
+      ]
+    },
+    {
+      "run": "terra_ctor_outline",
+      "classification": "compiled source hypothesis",
+      "source_hashes": {
+        "app/client/gd_buffgadg.cpp": "d9dbd75e94b70dbc90e9a55086df2be05d92591ef3cb9b8b6d0f4cd5b54f67d2",
+        "app/client/gd_buffgadg.h": "0598c51f5001a26e7de293625efeaa2ac51da892552e5eff5a9b82869cb78e69"
+      },
+      "gained": [],
+      "lost": [
+        [
+          "app/client/gd_buffgadg.cpp",
+          "0x667F70"
+        ]
+      ]
+    },
+    {
+      "run": "terra_ctor_scalar_active",
+      "classification": "compiled source hypothesis",
+      "source_hashes": {
+        "app/client/gd_buffgadg.h": "46970e1568fdca07741d34acdade1b546a4ff3d28be53f5d05d63f1969077cb5"
+      },
+      "gained": [],
+      "lost": [
+        [
+          "app/client/gd_buffgadg.cpp",
+          "0x666F20"
+        ],
+        [
+          "app/client/gd_buffgadg.cpp",
+          "0x6670A0"
+        ],
+        [
+          "app/client/gd_buffgadg.cpp",
+          "0x667300"
+        ],
+        [
+          "app/client/gd_buffgadg.cpp",
+          "0x667F70"
+        ]
+      ]
+    },
+    {
+      "run": "terra_ctor_scalar_both",
+      "classification": "compiled source hypothesis",
+      "source_hashes": {
+        "app/client/gd_buffgadg.h": "a1514d417ae3be34702057717c85e55092d3feb374243bcaf168548cff5f0879"
+      },
+      "gained": [],
+      "lost": [
+        [
+          "app/client/gd_buffgadg.cpp",
+          "0x666F20"
+        ],
+        [
+          "app/client/gd_buffgadg.cpp",
+          "0x6670A0"
+        ],
+        [
+          "app/client/gd_buffgadg.cpp",
+          "0x667300"
+        ],
+        [
+          "app/client/gd_buffgadg.cpp",
+          "0x667F70"
+        ]
+      ]
+    },
+    {
+      "run": "terra_ctor_scalar_duration",
+      "classification": "compiled source hypothesis",
+      "source_hashes": {
+        "app/client/gd_buffgadg.h": "689ae3f4711ab49b5ee6bff3e4b2dc07bbd1ac5bc5bab396c7a0ba5df4cebe95"
+      },
+      "gained": [
+        [
+          "app/client/gd_buffgadg.cpp",
+          "0x6683D0"
+        ]
+      ],
+      "lost": [
+        [
+          "app/client/gd_buffgadg.cpp",
+          "0x666F20"
+        ],
+        [
+          "app/client/gd_buffgadg.cpp",
+          "0x6670A0"
+        ],
+        [
+          "app/client/gd_buffgadg.cpp",
+          "0x667230"
+        ],
+        [
+          "app/client/gd_buffgadg.cpp",
+          "0x667300"
+        ],
+        [
+          "app/client/gd_buffgadg.cpp",
+          "0x667A60"
+        ],
+        [
+          "app/client/gd_buffgadg.cpp",
+          "0x667F70"
+        ]
+      ]
+    },
+    {
+      "run": "terra_ctor_scalar_magnitude",
+      "classification": "compiled source hypothesis",
+      "source_hashes": {
+        "app/client/gd_buffgadg.h": "eb3d162649d399b257317f89d3d0608a51d1d5d98c144e345e324072dbd624ad"
+      },
+      "gained": [],
+      "lost": [
+        [
+          "app/client/gd_buffgadg.cpp",
+          "0x666F20"
+        ],
+        [
+          "app/client/gd_buffgadg.cpp",
+          "0x6670A0"
+        ],
+        [
+          "app/client/gd_buffgadg.cpp",
+          "0x667230"
+        ],
+        [
+          "app/client/gd_buffgadg.cpp",
+          "0x667300"
+        ],
+        [
+          "app/client/gd_buffgadg.cpp",
+          "0x667A60"
+        ],
+        [
+          "app/client/gd_buffgadg.cpp",
+          "0x667F70"
+        ]
+      ]
+    },
+    {
+      "run": "terra_ctor_strings_scalars",
+      "classification": "compiled source hypothesis",
+      "source_hashes": {
+        "app/client/gd_buffgadg.h": "125e7e7d82071b2cd54c184bb0162202b0e398a8b4dd39adc8fac008f477fc0b"
+      },
+      "gained": [],
+      "lost": [
+        [
+          "app/client/gd_buffgadg.cpp",
+          "0x667F70"
+        ]
+      ]
+    },
+    {
+      "run": "terra_ctor_strings_scalars_assign_time",
+      "classification": "compiled source hypothesis",
+      "source_hashes": {
+        "app/client/gd_buffgadg.h": "f99bb424d7893e5cf8da1be4b3eb1981d48f7a02cf6f7d13481687db32377ac9"
+      },
+      "gained": [
+        [
+          "app/client/gd_buffgadg.cpp",
+          "0x6683D0"
+        ]
+      ],
+      "lost": [
+        [
+          "app/client/gd_buffgadg.cpp",
+          "0x666F20"
+        ],
+        [
+          "app/client/gd_buffgadg.cpp",
+          "0x6670A0"
+        ],
+        [
+          "app/client/gd_buffgadg.cpp",
+          "0x667300"
+        ],
+        [
+          "app/client/gd_buffgadg.cpp",
+          "0x667F70"
+        ]
+      ]
+    },
+    {
+      "run": "terra_ctor_strings_scalars_time",
+      "classification": "compiled source hypothesis",
+      "source_hashes": {
+        "app/client/gd_buffgadg.h": "6b39beffb007a2d22bf8a27fafafc11c3659ca638e70510150d0605f41664390"
+      },
+      "gained": [],
+      "lost": [
+        [
+          "app/client/gd_buffgadg.cpp",
+          "0x667F70"
+        ]
+      ]
+    },
+    {
+      "run": "terra_ctor_strings_scalars_time_assign_time",
+      "classification": "compiled source hypothesis",
+      "source_hashes": {
+        "app/client/gd_buffgadg.h": "b47b2254e2082a2f50db1960be39bbd1ec68c88e67ba64895ebc68480dabb084"
+      },
+      "gained": [
+        [
+          "app/client/gd_buffgadg.cpp",
+          "0x6683D0"
+        ]
+      ],
+      "lost": [
+        [
+          "app/client/gd_buffgadg.cpp",
+          "0x666F20"
+        ],
+        [
+          "app/client/gd_buffgadg.cpp",
+          "0x6670A0"
+        ],
+        [
+          "app/client/gd_buffgadg.cpp",
+          "0x667300"
+        ],
+        [
+          "app/client/gd_buffgadg.cpp",
+          "0x667F70"
+        ]
+      ]
+    },
+    {
+      "run": "terra_ctor_time",
+      "classification": "compiled source hypothesis",
+      "source_hashes": {
+        "app/client/gd_buffgadg.h": "8a03ad4008d9d23472fe78cbe306a3fcd96f279ca622b48fc576d9f983b76bba"
+      },
+      "gained": [],
+      "lost": []
+    },
+    {
+      "run": "terra_ctor_time_assign_time",
+      "classification": "compiled source hypothesis",
+      "source_hashes": {
+        "app/client/gd_buffgadg.h": "64246a0956a37bc3866c8ff972dc6c05e5f7cbba249d0c654b0785b07d730085"
+      },
+      "gained": [],
+      "lost": [
+        [
+          "app/client/gd_buffgadg.cpp",
+          "0x666F20"
+        ],
+        [
+          "app/client/gd_buffgadg.cpp",
+          "0x6670A0"
+        ],
+        [
+          "app/client/gd_buffgadg.cpp",
+          "0x667300"
+        ]
+      ]
+    },
+    {
+      "run": "terra_ctor_unresolved",
+      "classification": "link-invalid diagnostic",
+      "source_hashes": {
+        "app/client/gd_buffgadg.h": "0598c51f5001a26e7de293625efeaa2ac51da892552e5eff5a9b82869cb78e69"
+      },
+      "gained": [
+        [
+          "app/client/gd_buffgadg.cpp",
+          "0x705760"
+        ]
+      ],
+      "lost": [
+        [
+          "app/client/gd_buffgadg.cpp",
+          "0x667230"
+        ],
+        [
+          "app/client/gd_buffgadg.cpp",
+          "0x667540"
+        ],
+        [
+          "app/client/gd_buffgadg.cpp",
+          "0x667A60"
+        ],
+        [
+          "app/client/gd_buffgadg.cpp",
+          "0x667F70"
+        ]
+      ]
+    },
+    {
+      "run": "terra_ctorbody_assign_time",
+      "classification": "compiled source hypothesis",
+      "source_hashes": {
+        "app/client/gd_buffgadg.h": "80fb9c138b775805712659b2d8aa410df3eb8108c1f6afa821abddaf414a558c"
+      },
+      "gained": [
+        [
+          "app/client/gd_buffgadg.cpp",
+          "0x6683D0"
+        ]
+      ],
+      "lost": [
+        [
+          "app/client/gd_buffgadg.cpp",
+          "0x666F20"
+        ],
+        [
+          "app/client/gd_buffgadg.cpp",
+          "0x6670A0"
+        ],
+        [
+          "app/client/gd_buffgadg.cpp",
+          "0x667230"
+        ],
+        [
+          "app/client/gd_buffgadg.cpp",
+          "0x667300"
+        ],
+        [
+          "app/client/gd_buffgadg.cpp",
+          "0x667A60"
+        ],
+        [
+          "app/client/gd_buffgadg.cpp",
+          "0x667F70"
+        ]
+      ]
+    }
+  ],
+  "functional_hypotheses": 46,
+  "verification_controls": 2,
+  "exact_duplicate_source_sets": [],
+  "compiler_invalid": 0,
+  "guard_failures": 0,
+  "link_invalid_diagnostics": [
+    "terra_ctor_unresolved"
+  ]
+}

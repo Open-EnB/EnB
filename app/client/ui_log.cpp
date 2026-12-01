@@ -32,10 +32,10 @@
 
 
 
-// OptionManagerClass's +0x78 (the character's id, private there): read here so option.h stays as sclient.cpp's pad window needs it
+// OptionManagerClass's +0x78 (the character's id) through its accessor
 static inline int Get_Character_ID()	// NAME 3 agree qwen+sonnet; was Unknown_Character_ID: neutral (D10)
 {
-	return(*(int *)((char *)OptionManagerClass::Instance + 0x78));
+	return(OptionManagerClass::Instance->Get_Character_ID());
 }
 
 // 0x8192C0: a printf into a std::string (ui_guild.cpp's)

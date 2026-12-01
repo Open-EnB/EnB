@@ -450,7 +450,7 @@ public:
 	virtual const char *			Get_Name(void) const;
 	virtual int						Get_Class_ID(void) const;
 	virtual RenderObjClass *	Create(void);
-	virtual void							DeleteSelf()										{ delete this; }
+
 
 	bool								Load (ChunkLoadClass &cload);
 	bool								Save (ChunkSaveClass &csave);
@@ -477,3 +477,7 @@ extern SphereLoaderClass			_SphereLoader;
 // EOF - sphereobj,h
 
 
+
+// Earth & Beyond client (reconstruction): changes to Zero Hour's sphereobj.h (frozen 2026-11-07 from importer.py)
+// EnB: class SpherePrototypeClass (line 453 at the freeze): no DeleteSelf (Zero Hour's addition; Renegade's has none):
+//       the client's vtable 0xB106C8 has 4 slots (deleting destructor 0x90D9F0, Get_Name 0x90E210, Get_Class_ID 0x90E220, Create 0x90E230); the next slot, 0x90E560 at 0xB106D8, is SphereLoaderClass's Chunk_Type (mov eax, 0x741)

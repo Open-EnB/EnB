@@ -269,7 +269,7 @@ void ProjectionSceneClass::Create_Dynamic_Culling_System(const Vector3 & min,con
 	}
 }
 
-#pragma auto_inline(off)
+
 // @0x4957A0
 void ProjectionSceneClass::Add_Static_Receiver(RenderObjClass * obj)
 {
@@ -304,7 +304,7 @@ void ProjectionSceneClass::Add_Static_Receiver(RenderObjClass * obj)
 
 				G_ASSERT(cull);
 			}
-			StaticCullingSystem->Add_Object((ProjectorReceiverCullClass *)cull);
+			ProjectorReceiverCullClass * receiver = (ProjectorReceiverCullClass *)cull; StaticCullingSystem->Add_Object(receiver);	// NAME 2 builder
 		}
 	}
 }
@@ -323,12 +323,12 @@ void ProjectionSceneClass::Add_Dynamic_Receiver(RenderObjClass * obj)
 
 				G_ASSERT(cull);
 			}
-			DynamicCullingSystem->Add_Object((ProjectorReceiverCullClass *)cull);
+			ProjectorReceiverCullClass * receiver = (ProjectorReceiverCullClass *)cull; DynamicCullingSystem->Add_Object(receiver);	// NAME 2 builder
 		}
 	}
 }
 
-#pragma auto_inline(on)
+
 
 // @0x495930
 void ProjectionSceneClass::Delete_Static_Culling_System(void)

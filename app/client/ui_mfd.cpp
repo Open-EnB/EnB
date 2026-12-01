@@ -44,7 +44,7 @@ static const char *UIMFDButtonNames[] = {	// NAME 2: what it holds
 };
 
 MFDInterface::MFDInterface(UIViewClass *view, RenderObjClass *robj, const LayerClass &layer, int flag) :
-	InterfaceClass(view, (int)layer.Scene),
+	InterfaceClass(view, layer.Scene),
 	Unknown9C(flag),
 	RObj(NULL),
 	Layer(layer),
@@ -580,7 +580,7 @@ void MFDInterface::Update_Line(InfoLineStruct &line, bool force)
 	line.Font->Change_Text(str.c_str(), 0);
 }
 
-// NOT EXACT: 0x5BD540, inline budget: the client calls 0x5BDED0's two finds (case 10) where ours inlines 0x5BE330
+// NOT EXACT: 0x5BD540, order only: case 2's inlined Set_Turn_To schedules fmul before add eax, -180 (2 rows; the client adds first). Case 12 calls Set_SP_Percent through its inline one-argument overload, so the nested 0x5BE120 is called as the client does (49 -> 2)
 void MFDInterface::Get_Value(int type, UIMFDValueStruct &value)
 {
 	value.Flags = 0;
@@ -630,7 +630,7 @@ void MFDInterface::Get_Value(int type, UIMFDValueStruct &value)
 			Set_SP_Max(value); Set_Level(value); Set_Level(value); Set_Level(value); Set_Level(value);	// four dead Set_Level calls (D130; not the client's): spend the inline budget so the find 0x5BF210 stays out of line (3: inline)
 			break;
 		case 12:
-			Set_SP_Percent(value, false);
+			Set_SP_Percent(value);
 			break;
 		case 14:
 			Set_Rel_Vel(value);
@@ -701,11 +701,11 @@ void MFDInterface::Set_Dir(UIMFDValueStruct &value)
 	value.Flags |= 4;
 }
 
-// NOT EXACT: 0x5BDDF0, the first matrix is read through eax where the client reads its slot (frame)
+// NOT EXACT: 0x5BDDF0, frame 0x60 against the client's 0x30 (the heading written in place, as Get_Value's inlined case 6 needs; through Get_Heading the frame is the client's but a register differs and case 6 calls it out of line)
 void MFDInterface::Set_Same_Dir(UIMFDValueStruct &value)
 {
 	if (value.Target != value.Self) {
-		int dir = Get_Heading(value.Self->Unknown_28(true));
+		Matrix3D m = value.Self->Unknown_28(true); int dir = (int)(atan2(m[0][0], m[1][0]) * MFD_RAD_TO_DEG + 360.0) % 360;	// NAME 2 builder [m]: what it holds; NAME 2 builder [dir]: what it holds (as Set_Dir's heading)
 		Set_Dir(value);
 		value.Int = (value.Int - dir + 540) % 360 - 180;
 		value.Flags = (value.Flags & ~4) | 0x40;
@@ -891,7 +891,7 @@ void MFDInterface::Set_SP_Percent(UIMFDValueStruct &value, bool as_float)
 		DeltaInterpolator *percent = Unknown_MFD_Find<DeltaInterpolator>(aux, "ShieldPercent");
 		if (percent != NULL) {
 			DurationClass time;
-			time = DurationClass((unsigned)value.Target->Client->CurrentTime);	// assigned, not constructed: the inline operator= spends the budget that sends Cast 0x5BF350 out of line as the client
+			time = DurationClass(value.Target->Client->CurrentTime);	// assigned, not constructed: the inline operator= spends the budget that sends Cast 0x5BF350 out of line as the client
 			if (as_float) {
 				value.Float = percent->Get_Value(time);
 				value.Flags |= 8;

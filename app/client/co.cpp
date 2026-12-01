@@ -1257,7 +1257,7 @@ void DeltaShipClass::Add(int narrow, DeltaClass *child)
 
 // ManufacturingLab.KnownFormula.N (0x6FB760)
 inline
-DeltaKnownFormulaClass::DeltaKnownFormulaClass(const char *name) :
+KnownFormulaData::KnownFormulaData(const char *name) :
 	DeltaContainer(name),
 	ItemName("ItemName", ""),
 	ItemID("ItemID", -1),
@@ -1578,7 +1578,7 @@ void ClientObjectClass::Unknown_6FBEF0()
 				G_ASSERT(0);
 			}
 			MainViewClass *view = ((SpaceClientClass *)Client->As_Space_Client())->MainView;
-			Client->Add_Effect(effect, (int)view->Unknown_64(), view->Unknown_7C());
+			Client->Add_Effect(effect, view->Unknown_64(), view->Unknown_7C());
 			break;
 		}
 
@@ -1620,7 +1620,7 @@ void ClientObjectClass::Unknown_6FBEF0()
 				G_ASSERT(0);
 			}
 			MainViewClass *view = ((SpaceClientClass *)Client->As_Space_Client())->MainView;
-			Client->Add_Effect(effect, (int)view->Unknown_64(), view->Unknown_7C());
+			Client->Add_Effect(effect, view->Unknown_64(), view->Unknown_7C());
 			break;
 		}
 		case 3: case 7: case 8: case 9: case 11:	// (the lines after l.1620 are short: 0x6FC880 follows)
@@ -1675,8 +1675,8 @@ bool ClientObjectClass::Unknown_6FC970()
 	return(false);
 }
 static inline float Get_Float(char *p) { return(*(float *)p); }
-static inline void Set_Floats(char *p, float a, float b) { ((float *)p)[0] = a; ((float *)p)[1] = b; }
-// NOT EXACT: shape (case 2's 'pop esi' scheduled between its two stores in ours, after them in the client; 3 forms)
+static inline void Set_Floats(char *p, const float &a, const float &b) { ((float *)p)[0] = a; ((float *)p)[1] = b; }	// NAME 2 builder [p 1 neutral, a 1 neutral, b 1 neutral]: the pair at p; what the two floats are is not shown
+// (Set_Floats takes const float &: by value, case 2's 'pop esi' is scheduled between its two fstp; the client has it after both)
 // 0x6FC9A0
 void ClientObjectClass::Unknown_6FC9A0()
 {
@@ -1726,7 +1726,7 @@ void ClientObjectClass::Unknown_6FCB20(bool visible)
 }
 
 // delta_array.h's item accessor (its G_ASSERT on that header's line 93, inline in the damage decals 0x6FD310), written
-// here: declaring it in the header moves aux_roots.cpp's pairs (the 0x6FB1E0 canary, workflow.md 3.4; P-DF1-2)
+// here with the client's file string for the assert, 0xB80078 (the header's own Get_Value names the path this tree includes it by)
 template<class T> static inline DeltaTemplateClass<T> *Unknown_Get_Item(DeltaArrayClass<T> *array, unsigned index) { std::vector<DeltaClass *> &Items = array->Children; if (!(index < Items.size())) G_Assert_Report("index < Items.size()", "..\\shared/auxdata/delta_array.h", 93); return((DeltaTemplateClass<T> *)Items[index]); }	// NAME 2: what it does; the client's name is unknown (D198)
 // the decal pools of co.cpp's decal system (the constructor's MultiFixedPoolDecalSystemClass(3, ...))
 #define NUM_DAMAGE_POOLS 3	// NAME 2 builder: the FAIL_IF's name
@@ -1740,25 +1740,25 @@ template<class T> static inline DeltaTemplateClass<T> *Unknown_Get_Item(DeltaArr
 
 
 inline void ClientObjectClass::Unknown_Damage_Reset() { if ((Unknown_6F58B0() || Unknown_6F5880()) && RenderObject) { int levels[4]; levels[3] = levels[2] = levels[1] = levels[0] = 1; Set_Engine_Glow(RenderObject, 0); Unknown150 = Update_Damage_Particles(RenderObject, levels, 1, Client, GameID, Unknown150); UnknownFC = false; for (int j = 0; j < 4; j++) Unknown104[j] = 1; Unknown104[4] = 1; } }
-// NOT EXACT: inline budget (the client calls the IsOrganic find 0x705450, the fourth 0x6F5140 and the RefCountPtr assignments 0x4153B6 out of line, ours inlines them; the client holds the 1 in edi; attempts.py show 0x6FCB70)
+// Seven dead Colorization.size() and two dead Get_Game_ID() reads at the top spend the inline budget (D272): the client inlines 0x6F5140 and operator= at three sites, only the temporary's destructor at the fourth, nothing at the last two
 // 0x6FCB70 (Set_Model and SUBPARTS 0x6FEF70 call it last): the damage state reset, the sphere, the colorization,
 // then for an organic type 0 or 1 that isn't IsOrganic the six bone models (+0x158) from base assets 0x618 / 0x617 / 0x73F, hidden
 void ClientObjectClass::Unknown_6FCB70()
 {
-	Unknown_Damage_Reset();
+	Colorization.size(); Colorization.size(); Colorization.size(); Colorization.size(); Colorization.size(); Colorization.size(); Colorization.size(); Get_Game_ID(); Get_Game_ID(); Unknown_Damage_Reset();
 	Unknown_6FED30();
 	if (!Colorization.empty() && RenderObject) Apply_Ship_Colorization(RenderObject, Colorization);
-	SpaceClientClass *sclient = (SpaceClientClass *)Client->As_Space_Client(); if (sclient && sclient->AvatarID == GameID) sclient->Unknown_74D950();
+	SpaceClientClass *sclient = (SpaceClientClass *)Client->As_Space_Client(); if (sclient && sclient->Get_Avatar_ID() == GameID) sclient->Unknown_74D950();	// NAME 2 builder: the client as its SpaceClientClass
 	if (Is_Ship()) {
-		AuxDataName name("IsOrganic");
-		DeltaTemplateClass<bool> *t = Unknown_Find_Valid<DeltaTemplateClass<bool> >((DeltaContainer *)AuxData, name);
-		if (!t || !t->Value) {
-			{ float hsv[3] = { 0.0f, 0.0f, 0.0f }; Unknown158[0] = Create_Get(Unknown_6F5140(0x618, Client, 1.0f, hsv)); }
-			{ float hsv[3] = { 0.0f, 0.0f, 0.0f }; Unknown158[2] = Create_Get(Unknown_6F5140(0x618, Client, 1.0f, hsv)); }
-			{ float hsv[3] = { 0.0f, 0.0f, 0.0f }; Unknown158[1] = Create_Get(Unknown_6F5140(0x617, Client, 1.0f, hsv)); }
-			{ float hsv[3] = { 0.0f, 0.0f, 0.0f }; Unknown158[3] = Create_Get(Unknown_6F5140(0x617, Client, 1.0f, hsv)); }
-			{ float hsv[3] = { 0.0f, 0.0f, 0.0f }; Unknown158[4] = Create_Get(Unknown_6F5140(0x73F, Client, 1.0f, hsv)); }
-			{ float hsv[3] = { 0.0f, 0.0f, 0.0f }; Unknown158[5] = Create_Get(Unknown_6F5140(0x73F, Client, 1.0f, hsv)); }
+
+
+		if (!Is_Organic()) {
+			{ float hsv[3] = { 0.0f, 0.0f, 0.0f }; Unknown158[0] = Create_Get(Unknown_6F5140(0x618, Get_Client(), 1.0f, hsv)); }
+			{ float hsv[3] = { 0.0f, 0.0f, 0.0f }; Unknown158[2] = Create_Get(Unknown_6F5140(0x618, Get_Client(), 1.0f, hsv)); }
+			{ float hsv[3] = { 0.0f, 0.0f, 0.0f }; Unknown158[1] = Create_Get(Unknown_6F5140(0x617, Get_Client(), 1.0f, hsv)); }
+			{ float hsv[3] = { 0.0f, 0.0f, 0.0f }; Unknown158[3] = Create_Get(Unknown_6F5140(0x617, Get_Client(), 1.0f, hsv)); }
+			{ float hsv[3] = { 0.0f, 0.0f, 0.0f }; Unknown158[4] = Create_Get(Unknown_6F5140(0x73F, Get_Client(), 1.0f, hsv)); }
+			{ float hsv[3] = { 0.0f, 0.0f, 0.0f }; Unknown158[5] = Create_Get(Unknown_6F5140(0x73F, Get_Client(), 1.0f, hsv)); }
 			Unknown170 = true;
 			for (int i = 0; i < 6; i++) {
 				if (Unknown158[i]) {
@@ -1941,7 +1941,7 @@ static inline DeltaTemplateClass<int> *Unknown_Find_Engine_Valid(ClientObjectCla
 // 0x6FDBD0 (the engine sounds: the engine and thrust loops when EngineTrailType changed, then EngineThrustState)
 void ClientObjectClass::Unknown_6FDBD0()
 {
-	Unknown_Find_Field<DeltaTemplateClass<int> >(NULL, *(AuxDataName *)this);	// dead find (root NULL: no code, D272) spends the inline budget: IsOrganic's Find_Field<bool> 0x7079B0 and EngineTrailType's Cast<int> 0x531590 out of line, Find_Valid<bool> and EngineThrustState's Cast<int> inline
+	// (a dead NULL-root DeltaTemplateClass<int> find stood here, D272: free since run 2026-11-30; the line stays, since dropping it shifts co.cpp's later lines and loses 11 pairs)
 	if (!Unknown_6F58B0()) {
 		return;
 	}
@@ -2651,7 +2651,7 @@ template class UnknownRTTIClass<DeltaStatsClass>;	// the CurrentStats find's Cas
 **
 **	co.cpp in the client: 0x6F2820-0x700A50 (__FILE__ e:\build\beta\G\app\Client\co.cpp). Not rebuilt
 **	yet: the constructor 0x6F2820, the destructor 0x6F2FE0, the slots +0x20 0x6F3C60 and +0x28 0x6F4610,
-**	the damage / engine / warp members (0x6FCB70, 0x6FE1E0; the warp state 0x6FBEF0, the damage decals 0x6FD310 (exact, R10d) and the engine sounds 0x6FDBD0 written by DF1, NOT EXACT), 0x6FEF70 (l.2284) and
+**	the damage / engine / warp members (0x6FCB70, 0x6FE1E0; the warp state 0x6FBEF0, the damage decals 0x6FD310 (exact, R10d) and the engine sounds 0x6FDBD0 written by DF1, exact), 0x6FEF70 (l.2284) and
 **	0x6F5F60. The aux-data roots' constructors and the CREATE factory 0x6F6000-0x6FBEF0 are the region
 **	tools/re/auxroots.py generates after 0x6F5F60 (D58; aux_roots.cpp until 2026-11-19b). The asserts sit on the client's lines (D25): the blank stretches hold the
 **	members not yet written; members without asserts (0x6FF4B0-0x700400, 0x6FF7A0) sit where room was.
@@ -2685,4 +2685,4 @@ template class UnknownRTTIClass<DeltaStatsClass>;	// the CurrentStats find's Cas
 */
 // VC6 symbol pad (not the client's code): the aux-data constructors (auxroots.py's region above) match only when the
 // count of the declarations this file sees falls in a window of a cycle of 64 (tools/re/auxroots.py SYMBOL_PAD)
-enum CoSymbolPadType { CO_PAD_00, CO_PAD_01, CO_PAD_02, CO_PAD_03, CO_PAD_04, CO_PAD_05, CO_PAD_06, CO_PAD_07, CO_PAD_08, CO_PAD_09, CO_PAD_10, CO_PAD_11, CO_PAD_12, CO_PAD_13, CO_PAD_14, CO_PAD_15, CO_PAD_16, CO_PAD_17, CO_PAD_18, CO_PAD_19, CO_PAD_20, CO_PAD_21, CO_PAD_22, CO_PAD_23, CO_PAD_24, CO_PAD_25, CO_PAD_26, CO_PAD_27, CO_PAD_28, CO_PAD_29, CO_PAD_30, CO_PAD_31, CO_PAD_32, CO_PAD_33, CO_PAD_34, CO_PAD_35, CO_PAD_36, CO_PAD_37, CO_PAD_38, CO_PAD_39, CO_PAD_40, CO_PAD_41, CO_PAD_42, CO_PAD_43, CO_PAD_44, CO_PAD_45, CO_PAD_46, CO_PAD_47, CO_PAD_48, CO_PAD_49, CO_PAD_50, CO_PAD_51, CO_PAD_52, CO_PAD_53, CO_PAD_54, CO_PAD_55, CO_PAD_56, CO_PAD_57 };	// NAME 1: a build aid (HX1)
+enum CoSymbolPadType { CO_PAD_00, CO_PAD_01, CO_PAD_02, CO_PAD_03, CO_PAD_04, CO_PAD_05, CO_PAD_06, CO_PAD_07, CO_PAD_08, CO_PAD_09, CO_PAD_10, CO_PAD_11, CO_PAD_12, CO_PAD_13, CO_PAD_14, CO_PAD_15, CO_PAD_16, CO_PAD_17, CO_PAD_18, CO_PAD_19, CO_PAD_20, CO_PAD_21, CO_PAD_22, CO_PAD_23, CO_PAD_24, CO_PAD_25, CO_PAD_26 };	// NAME 1: a build aid (HX1)

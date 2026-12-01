@@ -1,0 +1,280 @@
+[
+  {
+    "run": "baseline",
+    "functions": {
+      "target": {
+        "size": 622,
+        "raw_sha256": "a9acfede38d3e0a037f90e60466ae7ad0cd8e9ecc35e034958bf67272e4b741b",
+        "masked_sha256": "dd2cd8138158712c1f5a34b97e43a291344c7ff6264f2dd8f3e7fae31fcae452",
+        "relocations_sha256": "f5c235ded09438f904a190a06adf835d86db8240ccce2eee9a44c8e660db8636"
+      },
+      "median": {
+        "size": 886,
+        "raw_sha256": "dc22fbffd5014ecefac09240e1ef6b5f4b3a40d56621da4f52134cc714d6a00f",
+        "masked_sha256": "4c5ecd82985d1cc147566234b3ab08346d9d470be4937addfa711cef23f67c3e",
+        "relocations_sha256": "c97bc5e2664909931ff516315a218be31f9d7dfc432b3b9496e84a78851ed5de"
+      }
+    },
+    "input_hashes": {
+      "app/client/gd_buffgadg.cpp": "5c413a62aef7f8bcf719339be375800d401c293726c55fb93bc4355d17484409",
+      "app/client/gd_buffgadg.h": "e074ac934fb7ffc29bf2dcabadac043cab9a39ca2aa9595255f9d3330e4aed82"
+    },
+    "delta": {
+      "gained": [],
+      "lost": []
+    }
+  },
+  {
+    "run": "terra_ctor_strings_scalars_assign_time",
+    "functions": {
+      "target": {
+        "size": 631,
+        "raw_sha256": "547a677ec6888f96a59f10fbc4779bf65ec15e949915c5819dce8443771707be",
+        "masked_sha256": "7586cc10cc9bf3ba07b778591619d5a9158eed8b09ecac436d65098c92bfec42",
+        "relocations_sha256": "3aee88d8435efb59a76a49a9294fa818645db380e3d86b606640b39ca79ee827"
+      },
+      "median": {
+        "size": 891,
+        "raw_sha256": "4001e8e3414420f415dd9436fc5b76b9e2d71ef9c22432ca39df0b57588b4d94",
+        "masked_sha256": "35d27fdc42aaf0960705b8d6d273dd7c7c27e05970dfe1dc28b481446dee891a",
+        "relocations_sha256": "75abf7b13cba4c3cc5a7aff18183bb68bce4ee9d1d97c358fb11cbb2c40fdcc8"
+      }
+    },
+    "input_hashes": {
+      "app/client/gd_buffgadg.h": "f99bb424d7893e5cf8da1be4b3eb1981d48f7a02cf6f7d13481687db32377ac9"
+    },
+    "delta": {
+      "gained": [
+        [
+          "app/client/gd_buffgadg.cpp",
+          "0x6683D0"
+        ]
+      ],
+      "lost": [
+        [
+          "app/client/gd_buffgadg.cpp",
+          "0x666F20"
+        ],
+        [
+          "app/client/gd_buffgadg.cpp",
+          "0x6670A0"
+        ],
+        [
+          "app/client/gd_buffgadg.cpp",
+          "0x667300"
+        ],
+        [
+          "app/client/gd_buffgadg.cpp",
+          "0x667F70"
+        ]
+      ]
+    }
+  },
+  {
+    "run": "regain_base_assign",
+    "functions": {
+      "target": {
+        "size": 631,
+        "raw_sha256": "547a677ec6888f96a59f10fbc4779bf65ec15e949915c5819dce8443771707be",
+        "masked_sha256": "7586cc10cc9bf3ba07b778591619d5a9158eed8b09ecac436d65098c92bfec42",
+        "relocations_sha256": "b42331fbad4cbff416471943b07b3804974a782f99ed938c357f2004a3c4bbc5"
+      },
+      "median": {
+        "size": 891,
+        "raw_sha256": "4001e8e3414420f415dd9436fc5b76b9e2d71ef9c22432ca39df0b57588b4d94",
+        "masked_sha256": "35d27fdc42aaf0960705b8d6d273dd7c7c27e05970dfe1dc28b481446dee891a",
+        "relocations_sha256": "46966bb159484d61864323e6876e4145c01398f7d5339f25113bd83d4c416121"
+      }
+    },
+    "input_hashes": {
+      "app/client/gd_buffgadg.h": "9e3f34f5619444ec4fc24a60cdb28c566a999ec111ec1c3f05c9b0b8a3040c6d"
+    },
+    "delta": {
+      "gained": [
+        [
+          "app/client/gd_buffgadg.cpp",
+          "0x6683D0"
+        ]
+      ],
+      "lost": [
+        [
+          "app/client/gd_buffgadg.cpp",
+          "0x667F70"
+        ]
+      ]
+    }
+  },
+  {
+    "run": "regain_order0",
+    "functions": {
+      "target": {
+        "size": 631,
+        "raw_sha256": "547a677ec6888f96a59f10fbc4779bf65ec15e949915c5819dce8443771707be",
+        "masked_sha256": "7586cc10cc9bf3ba07b778591619d5a9158eed8b09ecac436d65098c92bfec42",
+        "relocations_sha256": "c8bcedd15595fb3709286f1bebd1a2f0f9ad657f78932f94c57375503685a0c2"
+      },
+      "median": {
+        "size": 886,
+        "raw_sha256": "6dc7191ab58a856bcd83111a1bdc43c2cc8789792534830158cc26db00fb6a99",
+        "masked_sha256": "a308e6f1e8a8bc26d8f61c3b55e47f15c22d709fcf88b9a69a25440cbfa59099",
+        "relocations_sha256": "f79b5d07ac98d936cfbc1644b1561b632bb8ca87cebc7e8e3ff20467054282f5"
+      }
+    },
+    "input_hashes": {
+      "app/client/gd_buffgadg.h": "a2ed31ec7240cf807e8cd1d101d780592e97f7199ca96a17d99c1ed98cb6dfc8"
+    },
+    "delta": {
+      "gained": [
+        [
+          "app/client/gd_buffgadg.cpp",
+          "0x6683D0"
+        ]
+      ],
+      "lost": [
+        [
+          "app/client/gd_buffgadg.cpp",
+          "0x667F70"
+        ]
+      ]
+    }
+  },
+  {
+    "run": "mixed_ctor_time",
+    "functions": {
+      "target": {
+        "size": 588,
+        "raw_sha256": "a31e6a6a5f68544f8ba4022d7be62d5fcb1c14fef4d3022f25af62d85a550baa",
+        "masked_sha256": "91fbbc18ed4611fdcbe83faecbcf4abf71e85832b46c25dc1eb19b19ba7ac084",
+        "relocations_sha256": "828950b0e148630103e612e5de48d04d45a30d50e62c41132a0e2fab9eac83d8"
+      },
+      "median": {
+        "size": 886,
+        "raw_sha256": "dc22fbffd5014ecefac09240e1ef6b5f4b3a40d56621da4f52134cc714d6a00f",
+        "masked_sha256": "4c5ecd82985d1cc147566234b3ab08346d9d470be4937addfa711cef23f67c3e",
+        "relocations_sha256": "ed178175229653412682faae531eef75f85484c23624999707d49ad5759c8444"
+      }
+    },
+    "input_hashes": {
+      "app/client/gd_buffgadg.h": "6ea7c0ae5353463cfdc361ed263aaba987d78d843c87027c0a48039c446a0f16"
+    },
+    "delta": {
+      "gained": [],
+      "lost": []
+    }
+  },
+  {
+    "run": "field_implicit",
+    "functions": {
+      "target": {
+        "size": 622,
+        "raw_sha256": "a9acfede38d3e0a037f90e60466ae7ad0cd8e9ecc35e034958bf67272e4b741b",
+        "masked_sha256": "dd2cd8138158712c1f5a34b97e43a291344c7ff6264f2dd8f3e7fae31fcae452",
+        "relocations_sha256": "fd1fa30f79a6deba0120d9074ccf58255f457ee845a74d99baf3539ab07ed7fd"
+      },
+      "median": {
+        "size": 886,
+        "raw_sha256": "dc22fbffd5014ecefac09240e1ef6b5f4b3a40d56621da4f52134cc714d6a00f",
+        "masked_sha256": "4c5ecd82985d1cc147566234b3ab08346d9d470be4937addfa711cef23f67c3e",
+        "relocations_sha256": "a07d7c47aaee235e0a50803a7689b0563ecdc89bd211ca89c39c25522dd53fc5"
+      }
+    },
+    "input_hashes": {
+      "app/client/gd_buffgadg.cpp": "1698a28b26d97144c8a88c28d5bda34f5d986ebae88b3c85026fbe93b515617a",
+      "app/client/gd_buffgadg.h": "4224207a4088687e7d305ee95d36f27fc7f0309f2acf290b076de0b74971843f"
+    },
+    "delta": {
+      "gained": [],
+      "lost": []
+    }
+  },
+  {
+    "run": "field_body",
+    "functions": {
+      "target": {
+        "size": 631,
+        "raw_sha256": "547a677ec6888f96a59f10fbc4779bf65ec15e949915c5819dce8443771707be",
+        "masked_sha256": "7586cc10cc9bf3ba07b778591619d5a9158eed8b09ecac436d65098c92bfec42",
+        "relocations_sha256": "5f389258e91228ca1d8664104766df43b91a9610ee61b4d89d3119e8bd5ba584"
+      },
+      "median": {
+        "size": 886,
+        "raw_sha256": "dc22fbffd5014ecefac09240e1ef6b5f4b3a40d56621da4f52134cc714d6a00f",
+        "masked_sha256": "4c5ecd82985d1cc147566234b3ab08346d9d470be4937addfa711cef23f67c3e",
+        "relocations_sha256": "32572d1381cf1ba9f4e8a2c6b43f8e0e12685870991c14cb8bd429729b76c53c"
+      }
+    },
+    "input_hashes": {
+      "app/client/gd_buffgadg.cpp": "1698a28b26d97144c8a88c28d5bda34f5d986ebae88b3c85026fbe93b515617a",
+      "app/client/gd_buffgadg.h": "6b2490142ea91e6229da7195fc4ae38b9a9d44dcb2a20d1f6cdc23a50f47d5d1"
+    },
+    "delta": {
+      "gained": [
+        [
+          "app/client/gd_buffgadg.cpp",
+          "0x6683D0"
+        ]
+      ],
+      "lost": []
+    }
+  },
+  {
+    "run": "field_body_time",
+    "functions": {
+      "target": {
+        "size": 631,
+        "raw_sha256": "547a677ec6888f96a59f10fbc4779bf65ec15e949915c5819dce8443771707be",
+        "masked_sha256": "7586cc10cc9bf3ba07b778591619d5a9158eed8b09ecac436d65098c92bfec42",
+        "relocations_sha256": "aab46ac1ae53f7f11308b7973a02465e4d845afec7e87ef7a024fc6bdcc7c2b7"
+      },
+      "median": {
+        "size": 886,
+        "raw_sha256": "6dc7191ab58a856bcd83111a1bdc43c2cc8789792534830158cc26db00fb6a99",
+        "masked_sha256": "a308e6f1e8a8bc26d8f61c3b55e47f15c22d709fcf88b9a69a25440cbfa59099",
+        "relocations_sha256": "3168e626b72af2dfb77c93b2265cb56c0a99ec6f211de48feb2aff945e83f7b1"
+      }
+    },
+    "input_hashes": {
+      "app/client/gd_buffgadg.cpp": "1698a28b26d97144c8a88c28d5bda34f5d986ebae88b3c85026fbe93b515617a",
+      "app/client/gd_buffgadg.h": "74675ded8c5bf39faebae92e87150ca5c75cc6da5e9f99c28c011e354d7964ff"
+    },
+    "delta": {
+      "gained": [
+        [
+          "app/client/gd_buffgadg.cpp",
+          "0x6683D0"
+        ]
+      ],
+      "lost": [
+        [
+          "app/client/gd_buffgadg.cpp",
+          "0x667F70"
+        ]
+      ]
+    }
+  },
+  {
+    "run": "field_init_time",
+    "functions": {
+      "target": {
+        "size": 588,
+        "raw_sha256": "a31e6a6a5f68544f8ba4022d7be62d5fcb1c14fef4d3022f25af62d85a550baa",
+        "masked_sha256": "91fbbc18ed4611fdcbe83faecbcf4abf71e85832b46c25dc1eb19b19ba7ac084",
+        "relocations_sha256": "ccb0906b7a6192af938bb36c645afb95c162edb72afa77255f6f253e8f7603ae"
+      },
+      "median": {
+        "size": 886,
+        "raw_sha256": "dc22fbffd5014ecefac09240e1ef6b5f4b3a40d56621da4f52134cc714d6a00f",
+        "masked_sha256": "4c5ecd82985d1cc147566234b3ab08346d9d470be4937addfa711cef23f67c3e",
+        "relocations_sha256": "b251b960750054d8d0a24a0f6b4096645a6863d1468496a6d8a62701bfb8d4fd"
+      }
+    },
+    "input_hashes": {
+      "app/client/gd_buffgadg.cpp": "1698a28b26d97144c8a88c28d5bda34f5d986ebae88b3c85026fbe93b515617a",
+      "app/client/gd_buffgadg.h": "714f0753b64909273870e2de2ca65149bd8554b98ccd99cd2e1acd39376208fe"
+    },
+    "delta": {
+      "gained": [],
+      "lost": []
+    }
+  }
+]

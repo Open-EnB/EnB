@@ -1,0 +1,24 @@
+{
+  "format": "claim-source-replay-v1",
+  "target": "0x6683D0",
+  "classification": "compiled source hypothesis",
+  "source_provenance": {
+    "run": "terra_ctor_inline",
+    "base_revision": "bdc1f1f1c8e34b0162c4dade3834900ce2b93a8a",
+    "inputs": [
+      {
+        "unit": "app/client/gd_buffgadg.h",
+        "base_sha256": "e074ac934fb7ffc29bf2dcabadac043cab9a39ca2aa9595255f9d3330e4aed82",
+        "input_sha256": "1bf7d14401a7cb83b3e365abc8545fee2ed6f81cb75085b0e56d62901ab2ba2c",
+        "edits": [
+          {
+            "start": 1371,
+            "end": 1371,
+            "text": "\n\tBuffElementStruct(const BuffElementStruct &other) : SourceEntity(other.SourceEntity), SourceObject(other.SourceObject), ExpirationTime(other.ExpirationTime), Magnitude(other.Magnitude), IsActive(other.IsActive) {}\n"
+          }
+        ]
+      }
+    ],
+    "replay_verified": true
+  }
+}

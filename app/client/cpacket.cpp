@@ -125,13 +125,13 @@ static float Unknown_B9530C = 0.01f;	// 0xB9530C: no code reads it  // NAME 1: n
 
 #include "..\packets\pkstart.h"
 #include "..\packets\pkgadget.h"
-// NOT EXACT: register-only (the client loads PlayerID for START_ACK into eax before the temporary's lea and stores the EH state after the push; attempts.py show 0x733440)
+
 // 0x733440 (placed here, out of address order, so that no assert line moves)
 bool StartPacketClass::Process_Packet(void *instance)
 {
 	WWPROFILE("StartPacketClass::Process_Packet()");
 	SpaceClientClass *sclient = (SpaceClientClass *)instance;
-	sclient->PlayerID = PlayerID;
+	sclient->PlayerID = Get_Player_ID();
 	sclient->Unknown_745160();
 	sclient->LoadingView->Stop_Loading();
 	sclient->Send_Packet(&RequestTimePacketClass());
@@ -622,7 +622,7 @@ bool ObjectEffectPacketClass::Process_Packet(void *instance)
 		G_ASSERT(0);
 	}
 	MainViewClass *view = sclient->MainView;
-	sclient->Add_Effect(effect, (int)view->Unknown_64(), view->Unknown_7C());
+	sclient->Add_Effect(effect, view->Unknown_64(), view->Unknown_7C());
 	return(true);
 }
 
@@ -650,7 +650,7 @@ bool PointEffectPacketClass::Process_Packet(void *instance)
 		G_ASSERT(0);
 	}
 	MainViewClass *view = sclient->MainView;
-	sclient->Add_Effect(effect, (int)view->Unknown_64(), view->Unknown_7C());
+	sclient->Add_Effect(effect, view->Unknown_64(), view->Unknown_7C());
 	return(true);
 }
 
@@ -688,7 +688,7 @@ bool ObjectToObjectEffectPacketClass::Process_Packet(void *instance)
 		G_ASSERT(0);
 	}
 	MainViewClass *view = sclient->MainView;
-	sclient->Add_Effect(effect, (int)view->Unknown_64(), view->Unknown_7C());
+	sclient->Add_Effect(effect, view->Unknown_64(), view->Unknown_7C());
 	return(true);
 }
 
@@ -737,7 +737,7 @@ bool ObjectToEffectEffectPacketClass::Process_Packet(void *instance)
 		G_ASSERT(0);
 	}
 	MainViewClass *view = sclient->MainView;
-	sclient->Add_Effect(effect, (int)view->Unknown_64(), view->Unknown_7C());
+	sclient->Add_Effect(effect, view->Unknown_64(), view->Unknown_7C());
 	return(true);
 }
 
@@ -777,7 +777,7 @@ bool ObjectToObjectDurationLinkedEffectPacketClass::Process_Packet(void *instanc
 		G_ASSERT(0);
 	}
 	MainViewClass *view = sclient->MainView;
-	sclient->Add_Effect(effect, (int)view->Unknown_64(), view->Unknown_7C());
+	sclient->Add_Effect(effect, view->Unknown_64(), view->Unknown_7C());
 	return(true);
 }
 
@@ -813,7 +813,7 @@ bool ObjectToPointEffectPacketClass::Process_Packet(void *instance)
 		G_ASSERT(0);
 	}
 	MainViewClass *view = sclient->MainView;
-	sclient->Add_Effect(effect, (int)view->Unknown_64(), view->Unknown_7C());
+	sclient->Add_Effect(effect, view->Unknown_64(), view->Unknown_7C());
 	return(true);
 }
 
@@ -867,8 +867,8 @@ bool RemovePacketClass::Process_Packet(void *instance)
 {
 	WWPROFILE("RemovePacketClass::Process_Packet()");
 	ClientClass *client = (ClientClass *)instance;
-	if (!((SpaceClientClass *)client->As_Space_Client())->Is_In_Space()) {
-		((SpaceClientClass *)client->As_Space_Client())->Unknown_74C530(GameID);
+	if (!client->As_Space_Client()->Is_In_Space()) {
+		client->As_Space_Client()->Unknown_74C530(GameID);
 	}
 	ClientObjectClass *object = client->Find_Object(GameID);
 	client->Remove_Object(GameID);
@@ -1847,7 +1847,7 @@ bool GadgetPacketClass::Process_Packet(void *instance)
 {
 	WWPROFILE("GadgetPacketClass::Process_Packet()");
 	SpaceClientClass *sclient = (SpaceClientClass *)((ClientClass *)instance)->As_Space_Client();
-	GadgetClass *gadget = ((GadgetListManagerClass *)sclient->Unknown1278)->Find_Gadget_By_Name(Name);
+	GadgetClass *gadget = sclient->GadgetList->Find_Gadget_By_Name(Name);	// NAME 2 builder
 	FAIL_IF(!gadget) return(true);
 	RenderObjGadgetClass *iface = gadget->As_RObjGadget();
 	if ((Function & 1) && iface) iface->Unknown_8C(true);
@@ -2004,7 +2004,7 @@ bool PlayerObjectRelationshipPacket::Process_Packet(void *instance)
 	WWPROFILE("PlayerObjectRelationshipPacket::Process_Packet(void * instance)");
 	ClientClass *client = (ClientClass *)instance;
 	FAIL_IF(!client) return(true);
-	SpaceClientClass *sclient = (SpaceClientClass *)client->As_Space_Client();
+	SpaceClientClass *sclient = client->As_Space_Client();	// NAME 2 builder: the space client (As_Space_Client)
 
 	FAIL_IF(!sclient) return(true);
 	Unknown_70CC40(sclient, this);
@@ -2018,7 +2018,7 @@ bool PlayerObjectReactionUpdatePacket::Process_Packet(void *instance)
 	WWPROFILE("PlayerObjectReactionUpdatePacket::Process_Packet(void * instance)");
 	ClientClass *client = (ClientClass *)instance;
 	FAIL_IF(!client) return(true);
-	SpaceClientClass *sclient = (SpaceClientClass *)client->As_Space_Client();
+	SpaceClientClass *sclient = client->As_Space_Client();	// NAME 2 builder: the space client (As_Space_Client)
 
 	FAIL_IF(!sclient) return(true);
 	Unknown_70CC90(sclient, this);
@@ -2032,7 +2032,7 @@ bool PlayerObjectIsAttackingUpdatePacket::Process_Packet(void *instance)
 	WWPROFILE("PlayerObjectIsAttackingUpdatePacket::Process_Packet(void * instance)");
 	ClientClass *client = (ClientClass *)instance;
 	FAIL_IF(!client) return(true);
-	SpaceClientClass *sclient = (SpaceClientClass *)client->As_Space_Client();
+	SpaceClientClass *sclient = client->As_Space_Client();	// NAME 2 builder: the space client (As_Space_Client)
 
 	FAIL_IF(!sclient) return(true);
 	Unknown_70CD50(sclient, this);
@@ -2046,7 +2046,7 @@ bool IncapacitanceDetailsPacket::Process_Packet(void *instance)
 	WWPROFILE("IncapacitanceDetailsPacket::Process_Packet(void * instance)");
 	ClientClass *client = (ClientClass *)instance;
 	FAIL_IF(!client) return(true);
-	SpaceClientClass *sclient = (SpaceClientClass *)client->As_Space_Client();
+	SpaceClientClass *sclient = client->As_Space_Client();	// NAME 2 builder: the space client (As_Space_Client)
 
 	FAIL_IF(!sclient) return(true);
 	sclient->CameraManager->Unknown_79B2B0(0x19);
@@ -2063,7 +2063,7 @@ bool IncapacitanceRescueConfirmationPacket::Process_Packet(void *instance)
 	WWPROFILE("IncapacitanceRescueConfirmationPacket::Process_Packet(void * instance)");
 	ClientClass *client = (ClientClass *)instance;
 	FAIL_IF(!client) return(true);
-	SpaceClientClass *sclient = (SpaceClientClass *)client->As_Space_Client();
+	SpaceClientClass *sclient = client->As_Space_Client();	// NAME 2 builder: the space client (As_Space_Client)
 
 	FAIL_IF(!sclient) return(true);
 	sclient->Print(5, "%s", Unknown0C.c_str());
@@ -2163,7 +2163,7 @@ bool TradePacketClass::Process_Packet(void *instance)
 {
 	WWPROFILE("TradePacketClass::Process_Packet(void * instance)");
 	ClientClass *client = (ClientClass *)instance;
-	SpaceClientClass *sclient = (SpaceClientClass *)client->As_Space_Client();
+	SpaceClientClass *sclient = client->As_Space_Client();	// NAME 2 builder: the space client (As_Space_Client)
 	StarbaseInterface *starbase = NULL;
 	PlayerTradeInterface *trade = NULL;
 	if (sclient->Is_In_Space() && sclient->StarbaseView) {
@@ -2817,7 +2817,7 @@ bool FindMemberPacketClass::Process_Packet(void *instance)
 	SpaceClientClass *sclient = (SpaceClientClass *)((ClientClass *)instance)->As_Space_Client();
 	ChatPanelInterface *panel = sclient->ChatPanel.Peek();
 	if (panel == NULL || panel->Get_UnknownF8() == NULL) return(true);
-	UIGroupOptClass *find = (UIGroupOptClass *)panel->Get_UnknownF8().Peek()->Unknown_90();
+	UIGroupOptClass *find = panel->Get_UnknownF8().Peek()->Unknown_90();	// NAME 2 builder: the group window found
 	if (!find) return(true);
 	if (find->GroupFindWindow && find->GroupFindWindow->Is_Active()) {
 		find->GroupFindWindow->Unknown_59A400(this);

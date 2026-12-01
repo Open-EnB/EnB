@@ -67,7 +67,7 @@ def main(argv=None):
     a = ap.parse_args(argv)
     if a.agent:
         vc6lock.set_agent(a.agent)
-    vc6lock.hold_lock(a.lock_wait)
+    vc6lock.hold_lock(a.lock_wait, vms=False)    # no VM: tree scope in a worktree (TL2)
     report(load_state())
 
 

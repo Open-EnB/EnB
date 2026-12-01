@@ -127,7 +127,7 @@ bool CockpitCameraGadgetClass::Unknown_2C(KernelEventClass *event, float x, floa
 	LastX = x;
 	LastY = y;
 	if (shift || ctrl) {
-		SpaceClientClass *sclient = (SpaceClientClass *)((ClientClass *)Client)->As_Space_Client();
+		SpaceClientClass *sclient = Client->As_Space_Client();	// NAME 2 builder: the space client (As_Space_Client)
 		sclient->Unknown12B0 = sclient->CurrentTime;
 
 	}
@@ -184,7 +184,7 @@ bool CockpitCameraGadgetClass::Unknown_2C(KernelEventClass *event, float x, floa
 			((SpaceClientClass *)Client)->CameraManager->Set_Distance(zoom);
 			((SpaceClientClass *)Client)->CameraManager->Unknown28 = true;
 			Unknown_42ED20(0.5f, 0.5f);
-			((SpaceClientClass *)((ClientClass *)Client)->As_Space_Client())->Mouse->Unknown_5153B0();
+			Client->As_Space_Client()->Mouse->Unknown_5153B0();
 			return(true);
 		} else {
 			if (ctrl) {
@@ -206,12 +206,12 @@ bool CockpitCameraGadgetClass::Unknown_2C(KernelEventClass *event, float x, floa
 		}
 	}
 	Unknown_42ED20(0.5f, 0.5f);
-	((SpaceClientClass *)((ClientClass *)Client)->As_Space_Client())->Mouse->Unknown_5153B0();
+	Client->As_Space_Client()->Mouse->Unknown_5153B0();
 	return(true);
 release:
 	CameraManagerClass *cam = ((SpaceClientClass *)Client)->CameraManager;
 	cam->Unknown28 = false;
-	((SpaceClientClass *)((ClientClass *)Client)->As_Space_Client())->Mouse->Unknown_515400();
+	Client->As_Space_Client()->Mouse->Unknown_515400();
 	Unknown44 = true;
 	CtrnValueHolderClass<unsigned int> holder(Unknown_BE5F34, 1);
 	Unknown_6C();
@@ -227,7 +227,7 @@ release:
 **	table 0xAECDE4 is the first in the link to need them), the deleting destructor 0x50AAE0 and the implicit
 **	destructor 0x50AB10 (a jmp to GadgetClass's 0x65EE60), then the hit test 0x50AB30 (slot +0x30) before the
 **	event slot 0x50ABC0 (+0x2C). The cockpit's set-up (ui_cpit.cpp 0x57DD20) is the one constructor caller.
-**	0x50ABC0 (functional, NOT EXACT): with the window focused (input.cpp 0x42EE90) and the task
+**	0x50ABC0 (exact): with the window focused (input.cpp 0x42EE90) and the task
 **	focused (SpaceClientClass 0x74B5E0), a pointer move (+0x48 / +0x4C its last x, y) turns the camera
 **	(camera_manager.cpp's 0x79B370-0x79B410, the pitch clamped to +-1.4835 = 85 degrees, scaled by the frame
 **	time and 0.1) or the bridge's view (bridge_int.cpp 0x53CA00 / 0x53C980) while Shift or Ctrl is down; the

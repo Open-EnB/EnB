@@ -56,8 +56,8 @@ public:
 	virtual void Unknown_20();							// +0x20 0x6E68E0 (empty; called when it ends)
 	virtual void Unknown_24(int arg) = 0;				// +0x24 (_purecall: the ends link a new effect to theirs; 0x6E6AD0 passes 1 for NextLink)  // NAME 1 [arg]: what it gets
 
-	void Unknown_6E74B0(int arg);						// 0x6E74B0 (Add_Effect's first: the scene at +0x4C; a running effect is ended, slot +0x20, and started again, slot +0x18, around the change)  // NAME 1 [arg]: what client.h declares
-	void Unknown_6E6ED0(int arg);						// 0x6E6ED0 (Add_Effect's second: the camera at +0x50)  // NAME 1 [arg]: what client.h declares
+	void Unknown_6E74B0(SceneClass *scene);				// 0x6E74B0 (Add_Effect's first: the scene at +0x4C; a running effect is ended, slot +0x20, and started again, slot +0x18, around the change)  // NAME 1 neutral [scene 2]: what it stores at +0x4C (Set_Scene proposed: a shared header)
+	void Unknown_6E6ED0(CameraClass *camera);				// 0x6E6ED0 (Add_Effect's second: the camera at +0x50)  // NAME 1 neutral [camera 2]: what it stores at +0x50 (Set_Camera proposed: a shared header)
 	void Unknown_6E6E30();								// 0x6E6E30 (cpacket.cpp's REMOVE_EFFECT 15)
 	bool Unknown_6E6AD0();								// 0x6E6AD0 (SpaceClientClass::Process_AI removes the effect when it is false)
 	void Unknown_6E6F90(unsigned duration)				// 0x6E6F90 (Duration from it, rounded up to CycleTime)  // NAME 1 [duration]: what it sets

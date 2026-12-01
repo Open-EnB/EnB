@@ -108,7 +108,7 @@ public:
 	virtual void Shutdown();							// +0x10 0x7EF7D0: the lights out of the scene, the scene and camera released
 	virtual void Process();							// +0x14 0x7EFAE0: a frame of every mesh, then the camera  // NAME 2 d24: override of the NAME 5 virtual
 	virtual void Unknown_18(bool arg);					// +0x18 0x7EFA40: shown (the client's camera is the movie's; the movie starts) or hidden  // NAME 1 [arg]: the base's
-	virtual int Unknown_34() { return((int)this); }		// +0x34 0x7EF170
+	virtual Movie3DViewClass *Unknown_34() { return(this); }		// +0x34 0x7EF170  // NAME 1 neutral: returns this (what the slot is for is not shown)
 	virtual SimpleSceneClass *Unknown_5C() { return(Scene); }	// +0x5C 0x7EF190
 	virtual void Unknown_00(ObserverSubjectClass *subject, void *event);	// ObserverClass +0x00 0x7EF850: a mesh's process moved, started or ended: its sound  // NAME 1 [subject, event]: the base's
 

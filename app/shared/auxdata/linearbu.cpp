@@ -330,14 +330,21 @@ int LinearBuffer::Reallocate(int capacity)
 	return capacity;
 }
 
+int LinearBuffer::Get_Free() const
+{
+	return Capacity - Size;
+}
+
 /*
 **	Reconstruction notes
 **
-**	client.exe 0x4AAB60-0x4AB536: LinearBuffer (D24), 21 functions, asserts on the client's
+**	client.exe 0x4AAB60-0x4AB588: LinearBuffer (D24), 22 functions, asserts on the client's
 **	lines 22-310 (D25). Seek (line 223) and Read (line 75) are inlined where the client inlines them,
 **	Grow (line 242) in Write, although each is defined after its callers. The forms the bytes
 **	decide: GrowBy is assigned in the constructors' bodies (stored after the members set to 0), the
 **	uncopied case first in the second constructor, Read_String's work inside `if (end <= Size)`,
 **	Write's `Size = (Size > end) ? Size : end` before `Pos = end`, `Pos > size` with Pos first in
-**	the comparisons, and Unknown_Set_Size returning its argument.
+**	the comparisons, and Unknown_Set_Size returning its argument. Get_Free 0x4AB580 (no caller in the
+**	client) is the object's last function: LinearBuffer's +0x0C less +0x08, and the next object opens
+**	with permstr.h's PermStringInit initialiser 0x4AB5A0.
 */

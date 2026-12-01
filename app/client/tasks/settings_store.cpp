@@ -425,9 +425,9 @@ BrowserInfoStruct SettingsStoreClass::Get_Browser(int id)
 	BrowserInfoStruct none(BROWSER_COUNT, "", "", 1, 0);
 	if (id < BROWSER_COUNT) {
 		return Unknown04[id];
+	} else {
+		return none;
 	}
-	return none;
-	none.Name.length();	// a dead read (D130; not the client's): spends VC6's inline budget (the last return's copy of Name is a call)
 }
 
 // @0x7CC630

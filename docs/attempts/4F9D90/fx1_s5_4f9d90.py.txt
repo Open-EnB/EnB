@@ -1,0 +1,44 @@
+import importlib.util, os, itertools
+_s = importlib.util.spec_from_file_location('s2', os.path.join(os.path.dirname(os.path.abspath(__file__)), 's2_4f9d90.py'))
+s2 = importlib.util.module_from_spec(_s); _s.loader.exec_module(s2)
+HYPOTHESIS = ('FX1 s5 (0x4F9D90): the cross product of the leads so far, scored by frame size, the string slot sets '
+              "and the registers (score5.py), not by the residue alone: the fill (skip++ / skip + 1 twice / a named "
+              'count), a block around the add-line code (four extents; e1 gave the client\'s two string slots), the '
+              'text copy named or temporary, the tail loops (while / for-init counters), the named length.')
+FILE = s2.FILE
+SYMBOL = ''
+ADDRESS = 0x4F9D90
+TXT = '\t\t\t\tLines.push_back(std::string(text));\n'
+TXTN = '\t\t\t\tstd::string line(text); Lines.push_back(line);\n'
+ADD = ('\t\tstd::string line(buf);\n'
+       '\t\tif (TrimLines) {\n'
+       '\t\t\tLines.push_back(line.substr(0, line.find_last_not_of(\' \') + 1));\n'
+       '\t\t} else {\n'
+       '\t\t\tLines.push_back(line);\n'
+       '\t\t}\n')
+ZERO = '\t\tline_width = 0.0f;\n'
+FILLS = {'k1': s2.K1, 'k3': s2.K3, 'kn': s2.KN}
+
+
+def block(b, fill):
+    """hunks for the fill and the add-line code under block extent b"""
+    if b == 'b0':
+        return [(s2.FILL, fill)]
+    if b == 'b1':
+        return [(s2.FILL, fill), (ADD, '\t\t{ ' + ADD[2:-1] + ' }\n')]
+    if b == 'b2':
+        return [(s2.FILL, '\t\t{ ' + fill[2:]), (ADD, ADD[:-1] + ' }\n')]
+    if b == 'b3':
+        return [(s2.FILL, fill), (ADD, '\t\t{ ' + ADD[2:]), (ZERO, ZERO[:-1] + ' }\n')]
+    if b == 'b4':
+        return [(s2.FILL, '\t\t{ ' + fill[2:]), (ZERO, ZERO[:-1] + ' }\n')]
+
+
+TAILS = {'w': [], 't': s2.TAIL, 'pi': [(s2.PAD, s2.PADI)], 'pj': [(s2.POP, s2.POPJ)]}
+FORMS = {}
+for b in ('b0', 'b1', 'b2', 'b3', 'b4'):
+    for k, fill in FILLS.items():
+        for x, xh in (('T', []), ('N', [(TXT, TXTN)])):
+            for t, th in TAILS.items():
+                for l, lh in (('u', [(s2.LEN0, s2.LENU)]), ('o', [])):
+                    FORMS['_'.join((b, k, x, t, l))] = block(b, fill) + [s2.STEP] + xh + th + lh

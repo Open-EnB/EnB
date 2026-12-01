@@ -19,6 +19,7 @@
 #include "px_callback.h"
 
 class PxWrapper;
+class MeshGeometryClass;
 
 // vtable 0xAE796C, 42 slots; 0x24 bytes. The slots defined here are the client's inline ones (after Update_Avoidance,
 // in vtable order). Slot names are neutral except +0x34 / +0x40, which share ClientObjectClass's names: one function
@@ -61,7 +62,7 @@ public:
 	virtual void Unknown_Dyn78(int a, int b, int c) {}	// +0x78 0x44B5C0 (ret 0xC)  // NAME 1 [a, b, c]: neutral
 	virtual AABoxClass Unknown_Dyn7C() { return(Unknown08); }	// +0x7C 0x44B5E0
 	virtual int Unknown_Dyn80() { return(0); }			// +0x80 0x44B620
-	virtual int Unknown_Dyn84() { return(0); }			// +0x84 0x44B640
+	virtual MeshGeometryClass *Unknown_Dyn84() { return(0); }	// +0x84 0x44B640  // NAME 1 neutral: px_collision.cpp's 0x4547F0 hands it to 0x454730 as a MeshGeometryClass * (was int)
 	virtual float Get_Mass() { return(0.0f); }		// +0x88 0x44B660	// NAME 3 agree qwen+sonnet; was Unknown_Dyn88
 	virtual float Unknown_Dyn8C() { return(0.0f); }		// +0x8C 0x44B680
 	virtual float Unknown_Dyn90(float value) { return(value); }	// +0x90 0x44B6A0  // NAME 3 agree qwen+sonnet [value]: what it returns

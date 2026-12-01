@@ -7,8 +7,8 @@
 #include <stdio.h>
 #include <iostream.h>
 
-extern "C" unsigned long __stdcall htonl(unsigned long);
-extern "C" unsigned long __stdcall ntohl(unsigned long);
+#include <winsock.h>	// htonl, ntohl (wsock32's, by ordinal)
+
 
 // app\shared\unknown_8b4560.cpp (0x8B44E0, the code just before this object)
 char *Unknown_8B44E0(__int64 value, char *buffer);

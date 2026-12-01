@@ -8,7 +8,7 @@
 **	orders ('no sort' .. 'value descending'), with their names and text converters (itemtype.cpp,
 **	0x843110-0x8436BF), and the mount types' masks by name (ui_mount.cpp's Build 0x5C77A0 names a mount).
 **	Only the mount type's name (Get_Mount_Type_Name) and the trade window's category names (Trade_Category_Names) have
-**	callers in the client; the rest is behind __ITEMTYPE_ALL.
+**	callers in the client (the __ITEMTYPE_ALL guard around the rest went in run 2026-11-30).
 */
 
 #if defined(_MSC_VER)
@@ -21,7 +21,7 @@
 const char *Get_Mount_Type_Name(int mount_type);	// 0x843440: a mount's type as text (the mask table's name; NULL when none)  // NAME 3 agree qwen+sonnet [mount_type 1 neutral]; was Unknown_843440: neutral (D10) / what it is given
 extern const char *Trade_Category_Names[];		// 0xBAE854: the trade window's category names ('Devices', ...; ui_trade.cpp)  // NAME 3 agree qwen+sonnet; was Unknown_BAE854: neutral (D10)
 
-#ifdef __ITEMTYPE_ALL	// itemtype.cpp only: the client calls nothing else
+
 
 // An item's type: the client's FAIL_IF texts 'item_type <= ITEMTYPE_NONE', 'item_type >= NUM_ITEMTYPE'.
 enum ItemTypeEnum { ITEMTYPE_NONE = -1, ITEMTYPE_MISSILE = 15, NUM_ITEMTYPE = 19 };	// NAME 2: the client's 'UnknownItemType'; ITEMTYPE_MISSILE: the name 'Missile' (index 15) that 'Launcher' maps to
@@ -39,6 +39,6 @@ char *Value_To_String(char *buf, int size, BasicItemTypeEnum a);				// 0x843500
 bool String_To_Value(const char *buf, ItemSortEnum *a);						// 0x843590
 char *Value_To_String(char *buf, int size, ItemSortEnum a);					// 0x843610 (copies the basic type's name: the client's)
 
-#endif
+
 
 #endif

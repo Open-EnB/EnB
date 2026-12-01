@@ -1,0 +1,27 @@
+import importlib.util, os, itertools
+_s = importlib.util.spec_from_file_location('c7', os.path.join(os.path.dirname(os.path.abspath(__file__)), 'c7_6fcb70.py'))
+c7 = importlib.util.module_from_spec(_s); _s.loader.exec_module(c7)
+c4 = c7.c4
+HYPOTHESIS = ('FX1 c10 (0x6FCB70), on c7 (Get_Client() sites): dead size() reads step ICI -> ICC -> CCC and miss the '
+              "client's CCI at site 4: other read kinds and mixes (empty(), Get_Game_ID(), Get_Client(), Is_Ship()) "
+              'as the probe, at the top of the function.')
+FILE = c4.FILE
+SYMBOL = ''
+ADDRESS = 0x6FCB70
+TOP = '{\n\tUnknown_Damage_Reset();\n\tUnknown_6FED30();\n\tif (!Colorization.empty()'
+K = {'e': 'Colorization.empty(); ', 'g': 'Get_Game_ID(); ', 'c': 'Get_Client(); ', 's': 'Colorization.size(); ', 'h': 'Is_Ship(); ', 'r': 'Peek_Render_Obj(); '}
+FORMS = {}
+
+
+def form(reads):
+    return [c7.HDR, c4.ORG, (TOP, '{\n\t' + reads + 'Unknown_Damage_Reset();\n\tUnknown_6FED30();\n\tif (!Colorization.empty()')] + c7.sites('Get_Client()')
+
+
+for k in 'egcr':
+    for n in range(1, 11):
+        FORMS['%s%d' % (k, n)] = form(K[k] * n)
+for n in (1, 2, 3):
+    FORMS['h%d' % n] = form(K['h'] * n)
+for ns in range(1, 6):
+    for ng in range(1, 5):
+        FORMS['s%dg%d' % (ns, ng)] = form(K['s'] * ns + K['g'] * ng)

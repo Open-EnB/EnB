@@ -262,14 +262,14 @@ LandPatchClass::LandPatchClass(LandClass *land) :
 {
 }
 
-// The client calls it out of line from the land's destructor (0x46A656); defined here it inlines there (the empty-loop
-// lever doesn't stop it): auto_inline(off) keeps it out of line
-#pragma auto_inline(off)
+// The client calls it out of line from the land's destructor (0x46A656), as ours does without a pragma
+// (BD1, 2026-11-30; it once took auto_inline(off))
+
 LandPatchClass::~LandPatchClass(void)
 {
 	REF_PTR_RELEASE(VertexBuffer);
 }
-#pragma auto_inline(on)
+
 
 LandPatchRecordClass::LandPatchRecordClass(void) :
 	TreeVertexCount(0),
@@ -281,9 +281,9 @@ LandPatchRecordClass::LandPatchRecordClass(void) :
 {
 }
 
-// The client releases the four pointers in the body, then again as members (0x4749D0); with an inline candidate here the
-// land's destructor gains three EH states (its delete [] through __ehvec_dtor): auto_inline(off) as the patch's
-#pragma auto_inline(off)
+// The client releases the four pointers in the body, then again as members (0x4749D0); the land's destructor keeps
+// the client's EH states without an auto_inline pragma here (BD1, 2026-11-30; nor does the patch's above)
+
 LandPatchRecordClass::~LandPatchRecordClass(void)
 {
 	TreeVertexBuffer = NULL;
@@ -291,7 +291,7 @@ LandPatchRecordClass::~LandPatchRecordClass(void)
 	ShadowVertexBuffer = NULL;
 	ShadowIndexBuffer = NULL;
 }
-#pragma auto_inline(on)
+
 
 void LandClass::Set_Strip_Buffer(int level)
 {

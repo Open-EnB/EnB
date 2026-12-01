@@ -1,0 +1,34 @@
+HYPOTHESIS = ('FX2 b2 (0x5BCE50): the client never uses ebx and gives line esi with a reload after every inline string '
+              'op: something else held ebx when line was allocated and left no code. this is live only up to '
+              'Get_Value (ecx passed through); a non-static inline member used in the tail (the label read through '
+              'a member accessor, or the Change_Text through a member) keeps this live across the calls: it takes '
+              'ebx, the dead copy is dropped, and line gets esi. Controls: the same layers file-static.')
+FILE = 'app/client/ui_mfd.cpp'
+SYMBOL = ''
+ADDRESS = 0x5BCE50
+H = 'app/client/ui_mfd.h'
+DECL = '\tvoid Update_Line(InfoLineStruct &line, bool force);'
+PREV = 'ClientObjectClass *MFDInterface::Unknown_5BD520() { return(Object); }\n'
+L1 = '\tif (strcmp(UIMFDLabels[line.Type], " ") != 0) {\n'
+L2 = '\t\tstr = UIMFDLabels[line.Type];\n'
+CT = '\tline.Font->Change_Text(str.c_str(), 0);\n'
+STR = '\tstd::string str("");\n'
+
+MEMBER = [(H, DECL, '\tconst char *Label(int type);' + DECL),
+          (FILE, PREV, PREV.rstrip('\n') + ' inline const char *MFDInterface::Label(int type) { return(UIMFDLabels[type]); }\n')]
+STATIC = [(FILE, PREV, PREV.rstrip('\n') + ' static inline const char *Label(int type) { return(UIMFDLabels[type]); }\n')]
+SHOW = [(H, DECL, '\tvoid Show(InfoLineStruct &line, const char *text) { line.Font->Change_Text(text, 0); }' + DECL)]
+LBL = [(H, DECL, '\tconst char *Label(InfoLineStruct &line);' + DECL),
+       (FILE, PREV, PREV.rstrip('\n') + ' inline const char *MFDInterface::Label(InfoLineStruct &line) { return(UIMFDLabels[line.Type]); }\n')]
+
+FORMS = {
+    'm_both': MEMBER + [(FILE, L1, L1.replace('UIMFDLabels[line.Type]', 'Label(line.Type)')), (FILE, L2, L2.replace('UIMFDLabels[line.Type]', 'Label(line.Type)'))],
+    'm_first': MEMBER + [(FILE, L1, L1.replace('UIMFDLabels[line.Type]', 'Label(line.Type)'))],
+    'm_second': MEMBER + [(FILE, L2, L2.replace('UIMFDLabels[line.Type]', 'Label(line.Type)'))],
+    'm_local': MEMBER + [(FILE, STR, STR.rstrip('\n') + ' const char *label = Label(line.Type);\n'), (FILE, L1, L1.replace('UIMFDLabels[line.Type]', 'label')), (FILE, L2, L2.replace('UIMFDLabels[line.Type]', 'label'))],
+    'ml_both': LBL + [(FILE, L1, L1.replace('UIMFDLabels[line.Type]', 'Label(line)')), (FILE, L2, L2.replace('UIMFDLabels[line.Type]', 'Label(line)'))],
+    'show': SHOW + [(FILE, CT, '\tShow(line, str.c_str());\n')],
+    'show_m_both': SHOW + MEMBER + [(FILE, CT, '\tShow(line, str.c_str());\n'), (FILE, L1, L1.replace('UIMFDLabels[line.Type]', 'Label(line.Type)')), (FILE, L2, L2.replace('UIMFDLabels[line.Type]', 'Label(line.Type)'))],
+    's_both': STATIC + [(FILE, L1, L1.replace('UIMFDLabels[line.Type]', 'Label(line.Type)')), (FILE, L2, L2.replace('UIMFDLabels[line.Type]', 'Label(line.Type)'))],
+    'this_tail': [(FILE, CT, CT.rstrip('\n') + ' MFDInterface *self = this; (void)self;\n')],
+}

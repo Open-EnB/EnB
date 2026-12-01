@@ -76,11 +76,11 @@ public:
 };
 
 // vtable 0xB015B4 (e.g. ManufacturingLab.KnownFormula.N)
-// NAME 2 net7: Net-7 AuxKnownFormula confirmed by structure (C# fields = ours (same names, same order); Net-7 Construct 3 children = ours); C# Formula
-class DeltaKnownFormulaClass : public DeltaContainer
+// NAME 5: thunk order A, binary.md 5.11; before the rename NAME 4: Net-7 AuxKnownFormula confirmed by structure (C# fields = ours (same names, same order); Net-7 Construct 3 children = ours); C# Formula
+class KnownFormulaData : public DeltaContainer
 {
 public:
-	DeltaKnownFormulaClass(const char *name);	// 0x6FB760
+	KnownFormulaData(const char *name);	// 0x6FB760
 
 	DeltaString ItemName;	// +0x9C
 	DeltaTemplateClass<int> ItemID;	// +0x124
@@ -105,8 +105,8 @@ public:
 	DeltaTemplateClass<MoneyClass> NegotiatedCost;	// +0x520
 	DeltaTemplateClass<MoneyClass> BaseCost;	// +0x5B0
 	DeltaItemArrayClass<DeltaPrimaryCategoryClass> PrimaryCategories;	// +0x640
-	DeltaItemArrayClass<DeltaKnownFormulaClass> KnownFormula;	// +0x6DC
-	DeltaItemArrayClass<DeltaKnownFormulaClass> PreviousAttempts;	// +0x778
+	DeltaItemArrayClass<KnownFormulaData> KnownFormula;	// +0x6DC
+	DeltaItemArrayClass<KnownFormulaData> PreviousAttempts;	// +0x778
 	DeltaTemplateClass<UnknownB0122CEnum> CurrentItemCategory;	// +0x814
 	DeltaTemplateClass<float> SuccessProbability;	// +0x89C
 	DeltaTemplateClass<float> CriticalSuccessProbability;	// +0x924

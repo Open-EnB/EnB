@@ -33,7 +33,7 @@
 
 
 
-template<class C> inline C *Unknown_Find_Valid(DeltaContainer *root, const AuxDataName &name) { C *t = Unknown_Find_Field<C>(root, name); if (t && t->Unknown70) return(t); return(NULL); }	// NAME 1: neutral (D10): as avatar_pip.cpp's
+// (the set-field find by an AuxDataName: auxdata.h's Unknown_Find_Set_Field; BD3, was this file's copy Unknown_Find_Valid)
 
 // @0x7BC770
 RadarSystemClass::RadarSystemClass(SpaceClientClass *client) :
@@ -100,7 +100,7 @@ void RadarSystemClass::Unknown_7BCA70(GutterRadarClass *gutter, StarmapPIPClass 
 
 
 	FAIL_IF(!avatar) return;
-	DeltaTemplateClass<int> *range = Unknown_Find_Valid<DeltaTemplateClass<int> >((DeltaContainer *)avatar->AuxData, "ScanRange");
+	DeltaTemplateClass<int> *range = Unknown_Find_Set_Field<DeltaTemplateClass<int> >((DeltaContainer *)avatar->AuxData, "ScanRange");	// NAME 2 builder: the 'ScanRange' field
 	if (range) {
 		ScanRange = (float)range->Value;
 	} else {

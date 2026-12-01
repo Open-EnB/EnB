@@ -74,7 +74,7 @@ LoginTaskClass::LoginTaskClass(int mode) :
 	EATicket[0] = 0;
 	Unknown_7228C0();
 	SoundLibrary::Flush_Playlist();
-	Mouse = new LoginUnknown18Class(0);
+	Mouse = new LoginUnknown18Class(NULL);
 	Mouse->Set_Cursor(1);
 	Create_Character_View();
 	InputDispatcher = new InputDispatcherClass;
@@ -152,7 +152,7 @@ bool LoginTaskClass::Accept_Focus()
 {
 	Unknown_Debug_Print("LoginTask: accepting focus.");
 	if (CharacterView) {
-		Mouse->Set_Scene((void *)CharacterView->Unknown_3C());
+		Mouse->Set_Scene((SceneClass *)CharacterView->Unknown_3C());
 	}
 	WW3D::Set_Thumbnail_Enabled(false);
 	Done = false;
@@ -282,7 +282,7 @@ void LoginTaskClass::Run()
 		CharacterView->Unknown_67A300();
 		if (Step < 16) {
 			CharacterView->Unknown_67A370(Step);
-			Mouse->Set_Scene((void *)CharacterView->Unknown_3C());
+			Mouse->Set_Scene((SceneClass *)CharacterView->Unknown_3C());
 		}
 		Unknown0014 = false;
 	}
@@ -946,7 +946,7 @@ void LoginTaskClass::Create_Character_View()
 		CharacterView = new CharacterViewClass(this, Step);
 		FAIL_IF(!CharacterView) return;
 		CharacterView->Unknown_67A370(Step);
-		Mouse->Set_Scene((void *)CharacterView->Unknown_3C());
+		Mouse->Set_Scene((SceneClass *)CharacterView->Unknown_3C());
 	}
 }
 

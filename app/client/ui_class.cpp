@@ -133,7 +133,7 @@ static ClassSelectTitleStruct ClassTitles[9] = {	// NAME 3 agree qwen+sonnet; wa
 static unsigned char Unknown_B7DC8C[9] = { 0, 0, 1, 0, 1, 0, 0, 1, 0 };	// the client's bytes: 0x577B80 hides Scout, Seeker, Privateer (0x82F3C0's order)
 static unsigned char Unknown_B7DC98[9] = { 0, 1, 0, 0, 1, 0, 0, 1, 0 };	// the client's bytes: 0x575660's arrows skip the same three (Unknown_B7DB60's order)
 
-#pragma auto_inline(off)
+#pragma auto_inline(off)	// 0x5746C0 out of line: the client calls it twice from Process_Input 0x575660
 // the backward step through a local (prev): `index--` reuses dec's flags (jns), the client tests (test / jge)
 // @0x5746C0
 static int Unknown_5746C0(int index, bool forward)
@@ -155,7 +155,7 @@ inline void ClassSelectInterface::Unknown_Dialog(const char *name) { CharacterVi
 // The four dialog calls go through the inline Unknown_Dialog (FB7: that layer sends _Grow out of line, _Tidy / _Copy / _Eos inline); the buttons through a GadgetClass *& slot reference (W3b: gives the first dialog string's _Eos the client's form)
 // @0x574710
 ClassSelectInterface::ClassSelectInterface(UIViewClass *view, LayerClass *layer) :
-	InterfaceClass(view, (int)layer->Peek_Scene()),
+	InterfaceClass(view, layer->Peek_Scene()),
 	CharacterView(NULL),
 	LoginTask(NULL),
 	CurrentClassIndex(0),
@@ -183,8 +183,8 @@ ClassSelectInterface::ClassSelectInterface(UIViewClass *view, LayerClass *layer)
 	for (i = 0; i < 7; i++) {
 		Models[i] = NULL;
 	}
-	CharacterView = (CharacterViewClass *)View->Unknown_28();
-	LoginTask = (LoginTaskClass *)CharacterView->Unknown14->Unknown_08();
+	CharacterView = View->Unknown_28();
+	LoginTask = CharacterView->Unknown14->Unknown_08();
 	CharacterView->Unknown_67A250();
 	CharacterView->Unknown_67ACE0(0);
 	CharacterView->Unknown_67ACE0(1);
@@ -231,8 +231,8 @@ ClassSelectInterface::ClassSelectInterface(UIViewClass *view, LayerClass *layer)
 	((GadgetSlider *)Slider)->Attach(Unknown_497300(model), 0, 0);
 	Unknown64.Unknown_6870E0(Slider, 0x1A, View, 1, 0);
 
-	((ControlKeyListClass *)Unknown4C)->Add(KernelEventClass(0x1B), (void *)0x10);
-	((ControlKeyListClass *)Unknown4C)->Add(KernelEventClass(0x0D), (void *)1);
+	KeyList.Add(KernelEventClass(0x1B), (void *)0x10);
+	KeyList.Add(KernelEventClass(0x0D), (void *)1);
 
 	Enable_Buttons(true);
 
@@ -1115,7 +1115,7 @@ void ClassSelectInterface::Unknown_576A80()
 
 // Unknown_60, every frame: the planet turned toward UnknownE8, the class's dialog when it arrives, the moons
 static inline RenderObjClass *Planet_Of(ClassSelectInterface *c) { return c->CharacterView->ViewRObjs[1]; }	// NAME 1: neutral (D10)
-static inline CharacterViewClass *View_Of(ClassSelectInterface *c) { return c->CharacterView; }	// NAME 1: neutral (D10)
+
 // @0x576AC0
 void ClassSelectInterface::Update_Planet_Rotation()
 {
@@ -1139,7 +1139,7 @@ void ClassSelectInterface::Update_Planet_Rotation()
 				CurrentPlanetAngle += 360.0f;
 			}
 			int idx = CurrentClassIndex; angle = CurrentPlanetAngle;
-			View_Of(this)->Unknown_67B390(Unknown_B7DB60[idx].Race, Unknown_B7DB60[idx].Profession);
+			CharacterView->Unknown_67B390(Unknown_B7DB60[idx].Race, Unknown_B7DB60[idx].Profession);
 			CharacterView->Stop_Speech();
 			switch (CurrentClassIndex) {
 				case 0:

@@ -25,7 +25,7 @@ public:
 	virtual int Slot9();	// 0x7E1940
 	virtual int Slot11();	// 0x7E1C60
 	virtual const char *Get_Status_Text(int arg);	// 0x7E1C80	// NAME 3 agree qwen+sonnet; was Slot12
-	virtual bool Slot13(SubsRequestClass *request, int callback);	// 0x7E1290
+	virtual bool Slot13(SubsRequestClass *request, RegistrationCallbackClass *callback);	// 0x7E1290  // NAME 1 neutral [request 1, callback 2]: stores it in Callback (was int)
 	virtual void Slot14();	// 0x7E1A20
 	virtual std::string Slot15();	// 0x7E1310
 	virtual std::string Get_Root_Element();	// 0x7E15B0	// NAME 3 agree qwen+sonnet; was Slot16

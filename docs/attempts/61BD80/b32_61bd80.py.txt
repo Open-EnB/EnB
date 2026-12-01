@@ -1,0 +1,18 @@
+import sys; sys.path.insert(0, r'C:\EnBDevelopment\EnB\.work\run-2026-11-30\nx6')
+from nxgen import form, lines_with
+HYPOTHESIS = ('NX6 batch 32 on 0x61BD80 (inline-budget, r46: case 0\'s second Gadgets[1] lookup inline in the client, ours calls '
+              'operator[]): NX2B\'s lever, case 1\'s three Peek_Render_Obj() accessors (after case 0\'s inlined 0x61BAC0 site) read '
+              'as the gadgets\' public RObj, freeing that site\'s nested budget; with case 1\'s dead reads swept')
+FILE = 'app/client/ui_ship_cust.cpp'
+SYMBOL = 'StarbaseShipCustomizeInterface::Unknown_61BD80'
+ADDRESS = 0x61BD80
+SIG = 'void StarbaseShipCustomizeInterface::Unknown_61BD80('
+OLD = '.Gadget)->Peek_Render_Obj();'
+NEW = '.Gadget)->RObj;'
+L = lines_with(FILE, SIG, OLD)
+LD = lines_with(FILE, SIG, 'Unknown_61BAC0((Gadgets.size(), Gadgets.size(), 4));')[0]
+def dev(k):
+    return (LD, 'Unknown_61BAC0((Gadgets.size(), Gadgets.size(), 4));', 'Unknown_61BAC0((' + 'Gadgets.size(), ' * k + '4));' if k else 'Unknown_61BAC0(4);')
+RD = [(l, OLD, NEW) for l in L]
+FORMS = {'rd3': form(FILE, SIG, RD), 'rd1': form(FILE, SIG, RD[:1]), 'rd3_c1': form(FILE, SIG, RD + [dev(1)]),
+         'rd3_c0': form(FILE, SIG, RD + [dev(0)]), 'rd3_c3': form(FILE, SIG, RD + [dev(3)]), 'rd3_c4': form(FILE, SIG, RD + [dev(4)])}

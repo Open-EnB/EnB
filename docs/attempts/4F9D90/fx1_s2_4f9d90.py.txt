@@ -1,0 +1,83 @@
+HYPOTHESIS = ('FX1 s2 (0x4F9D90), on s1 (if (skip--) with the count rebuilt: skip, out and in in memory as the '
+              "client's, 201 -> 167): (1) B33's tail (for-init counters) on it; (2) the client stores the first "
+              "strlen(buf) of the too-wide branch in a slot before its je (0x4F9EE3): a named length; (3) the fill "
+              "count as its own value (lea ecx, [eax + 1] at 0x4F9F6C, stored in the cursor argument's slot): a "
+              'named count or skip + 1 twice; (4) skip in the cursor argument itself.')
+FILE = 'app/shared/split_string.cpp'
+SYMBOL = ''
+ADDRESS = 0x4F9D90
+FILL = ('\t\tif (skip) {\n'
+        '\t\t\tmemset(out, \' \', skip);\n'
+        '\t\t\tin += skip;\n'
+        '\t\t}\n')
+STEP = ('\t\t\tfor (; out > buf; out--, in--) {\n', '\t\t\tfor (; out > buf; in--, out--) {\n')
+K1 = '\t\tif (skip--) {\n\t\t\tskip++; memset(out, \' \', skip);\n\t\t\tin += skip;\n\t\t}\n'
+K3 = '\t\tif (skip--) {\n\t\t\tmemset(out, \' \', skip + 1);\n\t\t\tin += skip + 1;\n\t\t}\n'
+KN = '\t\tif (skip--) {\n\t\t\tint count = skip + 1; memset(out, \' \', count);\n\t\t\tin += count;\n\t\t}\n'
+KU = '\t\tif (skip--) {\n\t\t\tunsigned int count = skip + 1; memset(out, \' \', count);\n\t\t\tin += count;\n\t\t}\n'
+KA = '\t\tif (skip--) {\n\t\t\tskip = skip + 1; memset(out, \' \', skip);\n\t\t\tin += skip;\n\t\t}\n'
+PAD = ('\t\twhile (last++ < CursorLine) {\n'
+       '\t\t\tLines.push_back(std::string(""));\n'
+       '\t\t}\n')
+POP = ('\t\twhile (last > CursorLine) {\n'
+       '\t\t\tif (Lines[last].length() != 0) {\n'
+       '\t\t\t\tbreak;\n'
+       '\t\t\t}\n'
+       '\t\t\tLines.pop_back();\n'
+       '\t\t\tlast--;\n'
+       '\t\t}\n')
+PADI = ('\t\tfor (int i = last; i++ < CursorLine; ) {\n'
+        '\t\t\tLines.push_back(std::string(""));\n'
+        '\t\t}\n')
+POPJ = ('\t\tfor (int j = last; j > CursorLine; j--) {\n'
+        '\t\t\tif (Lines[j].length() != 0) {\n'
+        '\t\t\t\tbreak;\n'
+        '\t\t\t}\n'
+        '\t\t\tLines.pop_back();\n'
+        '\n'
+        '\t\t}\n')
+POPF = ('\t\tfor (; last > CursorLine; last--) {\n'
+        '\t\t\tif (Lines[last].length() != 0) {\n'
+        '\t\t\t\tbreak;\n'
+        '\t\t\t}\n'
+        '\t\t\tLines.pop_back();\n'
+        '\n'
+        '\t\t}\n')
+TAIL = [(PAD, PADI), (POP, POPJ)]
+LEN0 = '\t\t\tif (strlen(buf) == 0) {\n'
+LENU = '\t\t\tunsigned int len = strlen(buf); if (len == 0) {\n'
+LENI = '\t\t\tint len = strlen(buf); if (len == 0) {\n'
+LENN = '\t\t\tint len = strlen(buf); if (!len) {\n'
+SKIPDECL = '\t\tint skip = 0;\n'
+CUR = [(SKIPDECL, '\t\tcursor = 0;\n'), ('\t\t\t\tskip = 2;\n\t\t\t} else if (in[0] == \'\n\') {\n\t\t\t\tskip = 1;\n',
+                                          '\t\t\t\tcursor = 2;\n\t\t\t} else if (in[0] == \'\n\') {\n\t\t\t\tcursor = 1;\n'),
+       ('\t\t\t} else if (in[0] == \'\r\' && in[1] == \'\n\') {\n\t\t\t\tskip = 2;\n',
+        '\t\t\t} else if (in[0] == \'\r\' && in[1] == \'\n\') {\n\t\t\t\tcursor = 2;\n')]
+
+
+def cur(fill):
+    return CUR + [(FILL, fill.replace('skip', 'cursor'))]
+
+
+FORMS = {
+    'k1t': [(FILL, K1), STEP] + TAIL,
+    'k1pi': [(FILL, K1), STEP, (PAD, PADI)],
+    'k1pj': [(FILL, K1), STEP, (POP, POPJ)],
+    'k1pf': [(FILL, K1), STEP, (PAD, PADI), (POP, POPF)],
+    'k3t': [(FILL, K3), STEP] + TAIL,
+    'knt': [(FILL, KN), STEP] + TAIL,
+    'kut': [(FILL, KU), STEP] + TAIL,
+    'kat': [(FILL, KA), STEP] + TAIL,
+    'k1t_lu': [(FILL, K1), STEP, (LEN0, LENU)] + TAIL,
+    'k1t_li': [(FILL, K1), STEP, (LEN0, LENI)] + TAIL,
+    'knt_li': [(FILL, KN), STEP, (LEN0, LENI)] + TAIL,
+    'k1_lu': [(FILL, K1), STEP, (LEN0, LENU)],
+    'k1_li': [(FILL, K1), STEP, (LEN0, LENI)],
+    'kn': [(FILL, KN), STEP],
+    'c1': cur(K1) + [STEP],
+    'c1t': cur(K1) + [STEP] + TAIL,
+    'cn': cur(KN) + [STEP],
+    'cnt': cur(KN) + [STEP] + TAIL,
+    'c1t_li': cur(K1) + [STEP, (LEN0, LENI)] + TAIL,
+    'cnt_li': cur(KN) + [STEP, (LEN0, LENI)] + TAIL,
+}

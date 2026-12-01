@@ -1,0 +1,33 @@
+HYPOTHESIS = ('FX1 c4 (0x6FCB70), on c1 (!Is_Organic()): the hue / saturation / value argument is a Vector3 at the '
+              "other callers (cpacket.cpp passes &HSV.X): six Vector3 hsv(0, 0, 0) locals, each an inline constructor "
+              'that spends the top-level budget before the next site (client: site 4 calls 0x6F5140 and operator=), '
+              'in place of the four dead size() reads of c2 / c3, and for the scratch registers of sites 4-6.')
+FILE = 'app/client/co.cpp'
+SYMBOL = ''
+ADDRESS = 0x6FCB70
+OLD = ('\tif (Is_Ship()) {\n'
+       '\t\tAuxDataName name("IsOrganic");\n'
+       '\t\tDeltaTemplateClass<bool> *t = Unknown_Find_Valid<DeltaTemplateClass<bool> >((DeltaContainer *)AuxData, name);\n'
+       '\t\tif (!t || !t->Value) {\n')
+ORG = (OLD, '\tif (Is_Ship()) {\n\n\n\t\tif (!Is_Organic()) {\n')
+SITES = [(0, '0x618'), (2, '0x618'), (1, '0x617'), (3, '0x617'), (4, '0x73F'), (5, '0x73F')]
+
+
+def site(i, a, decl, arg, braces=True):
+    old = '\t\t\t{ float hsv[3] = { 0.0f, 0.0f, 0.0f }; Unknown158[%d] = Create_Get(Unknown_6F5140(%s, Client, 1.0f, hsv)); }\n' % (i, a)
+    new = '\t\t\t%s%s Unknown158[%d] = Create_Get(Unknown_6F5140(%s, Client, 1.0f, %s));%s\n' % ('{ ' if braces else '', decl, i, a, arg, ' }' if braces else '')
+    return (old, new)
+
+
+def sites(decl, arg, braces=True, only=None):
+    return [site(i, a, decl, arg, braces) for k, (i, a) in enumerate(SITES) if only is None or k in only]
+
+
+FORMS = {
+    'v1': [ORG] + sites('Vector3 hsv(0.0f, 0.0f, 0.0f);', '&hsv.X'),
+    'v2': [ORG] + sites('Vector3 hsv(0.0f, 0.0f, 0.0f);', '(float *)&hsv'),
+    'v3': [ORG] + sites('Vector3 hsv; hsv.Set(0.0f, 0.0f, 0.0f);', '&hsv.X'),
+    'v4': [ORG] + sites('Vector3 hsv(0, 0, 0);', '&hsv.X'),
+    'v1_nb': [ORG] + sites('Vector3 hsv(0.0f, 0.0f, 0.0f);', '&hsv.X', only=(0, 1, 2, 3, 4)) + [site(5, '0x73F', 'Vector3 hsv(0.0f, 0.0f, 0.0f);', '&hsv.X', braces=False)],
+    'v1_noorg': sites('Vector3 hsv(0.0f, 0.0f, 0.0f);', '&hsv.X'),
+}

@@ -80,7 +80,7 @@ UIOptionControlKeysClass::~UIOptionControlKeysClass()
 void UIOptionControlKeysClass::Unknown_54()
 {
 	if (Load_Interface_Mesh("tsi31a", "tsi31a.ini")) {
-		((ControlKeyListClass *)&Unknown4C)->Add(KernelEventClass(0x1B), (void *)1);
+		KeyList.Add(KernelEventClass(0x1B), (void *)1);
 		std::string text;
 		for (int i = 0; i < CONTROL_KEYS_ROWS; i++) {
 			int id = i + 1;								// NAME 3 agree qwen+sonnet: neutral (D10)
@@ -164,7 +164,7 @@ void UIOptionControlKeysClass::Unknown_54()
 void UIOptionControlKeysClass::Activate()
 {
 	if (!Active) {
-		ControlKeysManager *key_manager = ControlKeysManager::Get((SpaceClientClass *)((ClientClass *)Client)->As_Space_Client());
+		ControlKeysManager *key_manager = ControlKeysManager::Get(Client->As_Space_Client());	// NAME 2 builder: holds ControlKeysManager::Get(Client->As_Space_Client())
 		FAIL_IF(!key_manager) return;
 		ChatPanelUIBase::Activate();
 	}
@@ -188,7 +188,7 @@ bool UIOptionControlKeysClass::Process_Input(int key)
 {
 	if (DialogBoxUI) return(true);
 
-	SpaceClientClass *sclient = (SpaceClientClass *)((ClientClass *)Client)->As_Space_Client();	// NAME 1: neutral (D10)
+	SpaceClientClass *sclient = Client->As_Space_Client();	// NAME 1: neutral (D10)
 	ChatPanelInterface *chat_panel = sclient->ChatPanel.Peek();	// NAME 3 agree qwen+sonnet; was chat: neutral (D10)
 	if (key == 14) return(true);
 
@@ -208,7 +208,7 @@ bool UIOptionControlKeysClass::Process_Input(int key)
 
 
 
-	ControlKeysManager *key_manager = ControlKeysManager::Get((SpaceClientClass *)((ClientClass *)Client)->As_Space_Client());
+	ControlKeysManager *key_manager = ControlKeysManager::Get(Client->As_Space_Client());	// NAME 2 builder: holds ControlKeysManager::Get(Client->As_Space_Client())
 	FAIL_IF(!key_manager) return(true);
 	if (key != 13) {
 		SoundLibrary::Play_2D_Sound("Roll_Select02b.wav", 2);
@@ -320,7 +320,7 @@ bool UIOptionControlKeysClass::Process_Input(int key)
 void UIOptionControlKeysClass::Unknown_60()
 {
 	if (EditKey && !DialogBoxUI && !KeyPress->Is_Enabled()) {
-		ControlKeysManager *key_manager = ControlKeysManager::Get((SpaceClientClass *)((ClientClass *)Client)->As_Space_Client());
+		ControlKeysManager *key_manager = ControlKeysManager::Get(Client->As_Space_Client());	// NAME 2 builder: holds ControlKeysManager::Get(Client->As_Space_Client())
 		FAIL_IF(!key_manager) return;
 		KernelEventClass &key_event = KeyPress->Event;		// NAME 3 agree qwen+sonnet; was event: neutral (D10)
 		bool allowed = true;							// NAME 3 agree qwen+sonnet: neutral (D10)
@@ -431,7 +431,7 @@ void UIOptionControlKeysClass::Unknown_60()
 		int button = DialogBoxUI->Unknown_5890B0(DialogBoxID);	// NAME 1: tsk_login.h's
 		if (button) {
 			if (button == 1 && EditKey) {
-				ControlKeysManager *key_manager = ControlKeysManager::Get((SpaceClientClass *)((ClientClass *)Client)->As_Space_Client());
+				ControlKeysManager *key_manager = ControlKeysManager::Get(Client->As_Space_Client());	// NAME 2 builder: holds ControlKeysManager::Get(Client->As_Space_Client())
 
 
 
@@ -465,7 +465,7 @@ void UIOptionControlKeysClass::Unknown_60()
 // 0x5CB8F0
 void UIOptionControlKeysClass::Set_Context(int context)
 {
-	ControlKeysManager *key_manager = ControlKeysManager::Get((SpaceClientClass *)((ClientClass *)Client)->As_Space_Client());
+	ControlKeysManager *key_manager = ControlKeysManager::Get(Client->As_Space_Client());	// NAME 2 builder: holds ControlKeysManager::Get(Client->As_Space_Client())
 	FAIL_IF(!key_manager) return;
 	Context = context;
 	key_manager->Find_Mappings(&CurrentKeys, context);
@@ -585,7 +585,7 @@ bool UIOptionControlKeysClass::Show_Dialog_Box(const char *dialog_name, const ch
 {
 	FAIL_IF(!dialog_name) return(false);
 
-	SpaceClientClass *sclient = Client ? (SpaceClientClass *)((ClientClass *)Client)->As_Space_Client() : NULL;
+	SpaceClientClass *sclient = Client ? Client->As_Space_Client() : NULL;	// NAME 2 builder: holds Client ? Client->As_Space_Client() : NULL
 	FAIL_IF(!sclient) return(false);
 	FAIL_IF(!sclient->CurrentView) return(false);
 

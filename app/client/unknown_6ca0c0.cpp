@@ -37,18 +37,11 @@ char Random_Letter()	// NAME 2: random ASCII alphanumeric for FONT_EFFECT_RANDLE
 	return c;
 }
 
-// The client writes the font's XSpacing (+0xD28) from MinXSpacing (+0xD2C) directly; font32bit.h has both protected
-// (an inline of the client's header, or public members: to settle). Reached through a derived class meanwhile.
-struct Font32SpacingAccess : public Font32Bit
-{
-	static void Reset_XSpacing(Font32Bit *font) { Font32SpacingAccess *f = (Font32SpacingAccess *)font; f->XSpacing = f->MinXSpacing; }
-};
-
 // The text as drawn after a change (the effects that rebuild the string: RANDLETTER, STAY, STRETCH share the tail).
 static void Rebuild_Texture(FontSys *style, char *buffer, bool reset_spacing)
 {
 	if (reset_spacing) {
-		Font32SpacingAccess::Reset_XSpacing(style->Font.Peek());
+		style->Font.Peek()->XSpacing = style->Font.Peek()->MinXSpacing;	// the client stores XSpacing (+0xD28) from MinXSpacing (+0xD2C) directly
 	}
 	style->Unknown4C4 = style->TextTexture.Unknown_6D8DC0(&style->Font, buffer, 0);
 }

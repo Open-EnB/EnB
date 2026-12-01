@@ -1,7 +1,7 @@
 {
  "ambiguous": [],
  "copy": "reconstructed",
- "description": "AttribDir / AttributeInfo, client 0x4D42C0-0x4D8690 with the list, vector and table instances and the mod iterators: the asserts on the client's lines 200-1066 (D25); NOT EXACT: 0x4D4490, 0x4D4810, 0x4D4BD0, 0x4D5000, 0x4D55D0, 0x4D6620, 0x4D6820, 0x4D71D0, 0x4D8240, 0x4D8690",
+ "description": "AttribDir / AttributeInfo, client 0x4D42C0-0x4D8690 with the list, vector and table instances and the mod iterators: the asserts on the client's lines 200-1066 (D25); NOT EXACT: 0x4D4810 and 0x4D71D0",
  "expected": {},
  "in_tree": [
   "0x42A6C0",

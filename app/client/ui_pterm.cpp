@@ -34,7 +34,7 @@ UIPTermClass::UIPTermClass(UIViewClass *view, LayerClass *layer) :
 		Unknown64.Unknown_6870E0(button, i, View, 1, 0);
 		Unknown_5BB4F0(button);
 	}
-	((ControlKeyListClass *)&Unknown4C)->Add(KernelEventClass(0x1B), (void *)4);
+	KeyList.Add(KernelEventClass(0x1B), (void *)4);
 	Unknown_BE67BC->Load("fa_pterm.ini");
 	Unknown_BE67BC->Load("fa_ptmis.ini");
 	Unknown_BE67BC->Load("fa_ptppl.ini");

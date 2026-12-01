@@ -1,0 +1,35 @@
+HYPOTHESIS = ('FX2 b4 (0x5BCE50), bisect: two exact functions have the client\'s shape (a pointer in esi restored from '
+              'its slot after an inline string op, ebx unused: ui_pda_cargo 0x5D0A50, ui_line_display 0x5A72B0), so '
+              'VC6 gives esi with displacement by itself; which part of Update_Line turns line to ebx: the tail '
+              'alone, with one numeric branch, with the string branch, without the strcpy branches, without the '
+              'string branch.')
+FILE = 'app/client/ui_mfd.cpp'
+SYMBOL = ''
+ADDRESS = 0x5BCE50
+SIG = 'void MFDInterface::Update_Line(InfoLineStruct &line, bool force)\n{\n'
+HEAD = '\tUIMFDValueStruct value;\n\tchar text[0x40];\n\tGet_Value(line.Type, value);\n\tunsigned int flags = value.Flags;\n'
+B4 = ('\tif (flags & 4) {\n\t\tif (!force && *(int *)line.Text == value.Int) {\n\t\t\treturn;\n\t\t}\n'
+      '\t\tsprintf(text, "%d", value.Int);\n\t\t*(int *)line.Text = value.Int;\n\t}')
+B8 = (' else if (flags & 8) {\n\t\tif (!force && *(float *)line.Text == value.Float) {\n\t\t\treturn;\n\t\t}\n'
+      '\t\tsprintf(text, "%3.0f", value.Float);\n\t\t*(float *)line.Text = value.Float;\n\t}')
+B40 = (' else if (flags & 0x40) {\n\t\tif (!force && *(int *)line.Text == value.Int) {\n\t\t\treturn;\n\t\t}\n'
+       '\t\tif (value.Int > 0) {\n\t\t\tsprintf(text, " %d >", value.Int);\n\t\t\t*(int *)line.Text = value.Int;\n\t\t} else {\n'
+       '\t\t\tstrcpy(text, "< 0 >");\n\t\t\t*(int *)line.Text = value.Int;\n\t\t}\n\t}')
+BS = (' else {\n\t\tint allocated = flags & 1;\n\t\tif (allocated == 0 && (flags & 2) == 0) {\n\t\t\treturn;\n\t\t}\n'
+      '\t\tif (!force && strcmp(line.Text, value.String) == 0) {\n\t\t\tif (allocated != 0) {\n\t\t\t\tdelete [] (char *)value.String;\n\t\t\t}\n\t\t\treturn;\n\t\t}\n'
+      '\t\tstrncpy(line.Text, value.String, 0x3F);\n\t\tstrncpy(text, value.String, 0x3F);\n\t\tline.Text[0x3F] = 0;\n\t\ttext[0x3F] = 0;\n'
+      '\t\tif (value.Flags & 1) {\n\t\t\tdelete [] (char *)value.String;\n\t\t\tvalue.String = NULL;\n\t\t}\n\t}')
+TAIL = ('\n\tstd::string str("");\n\tif (strcmp(UIMFDLabels[line.Type], " ") != 0) {\n\t\tstr = UIMFDLabels[line.Type];\n\t}\n'
+        '\tstr += text;\n\tline.Font->Change_Text(str.c_str(), 0);\n}\n')
+TAIL2 = ('\n\tstd::string str("");\n'
+         '\tstr += text;\n\tline.Font->Change_Text(str.c_str(), 0);\n}\n')
+FORMS = {
+    't_tail': SIG + HEAD + '\ttext[0] = (char)flags;' + TAIL,
+    't_b4': SIG + HEAD + B4 + TAIL,
+    't_b4_b8': SIG + HEAD + B4 + B8 + TAIL,
+    't_b4_str': SIG + HEAD + B4 + BS + TAIL,
+    't_b4_b40': SIG + HEAD + B4 + B40 + TAIL,
+    't_b4_b40_str': SIG + HEAD + B4 + B40 + BS + TAIL,
+    't_b4_tail2': SIG + HEAD + B4 + TAIL2,
+    't_b4_str_tail2': SIG + HEAD + B4 + BS + TAIL2,
+}

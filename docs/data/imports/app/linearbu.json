@@ -24,7 +24,8 @@
   "0x4AB3C0",
   "0x4AB410",
   "0x4AB430",
-  "0x4AB460"
+  "0x4AB460",
+  "0x4AB580"
  ],
  "merged": [],
  "name": "shared/auxdata/linearbu.cpp"

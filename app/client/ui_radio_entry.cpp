@@ -181,7 +181,7 @@ bool UIRadioEntryClass::Process_Input(int key)
 // 0x5E6A20
 void UIRadioEntryClass::Unknown_5E6A20(int key)
 {
-	SpaceClientClass *sclient = (SpaceClientClass *)((ClientClass *)Client)->As_Space_Client();	// NAME 3 agree qwen+sonnet: neutral (D10)
+	SpaceClientClass *sclient = Client->As_Space_Client();	// NAME 3 agree qwen+sonnet: neutral (D10)
 	ChatPanelInterface *chat = sclient->ChatPanel.Peek();	// NAME 3 agree qwen+sonnet: neutral (D10)
 	switch (State) {
 		case 0:
@@ -252,13 +252,13 @@ void UIRadioEntryClass::Unknown_5E6BA0()
 // 0x5E6EC0
 void UIRadioEntryClass::Unknown_5E6EC0()
 {
-	SpaceClientClass *sclient = (SpaceClientClass *)((ClientClass *)Client)->As_Space_Client();	// NAME 3 agree qwen+sonnet: neutral (D10)
+	SpaceClientClass *sclient = Client->As_Space_Client();	// NAME 3 agree qwen+sonnet: neutral (D10)
 	ChatPanelInterface *chat = sclient->ChatPanel.Peek();	// NAME 3 agree qwen+sonnet: neutral (D10)
-	int id = ((ClientClass *)Client)->PlayerID;	// NAME 3 agree qwen+sonnet: neutral (D10)
+	int id = Client->PlayerID;	// NAME 3 agree qwen+sonnet: neutral (D10)
 	ClientChatRequestPacketClass packet(6, id);
 	packet.Unknown24 = chat->Unknown_5682C0();
 	packet.Unknown34 = std::string(PasswordGadget->Get_Text());
-	((ClientClass *)Client)->Send_Packet(&packet);
+	Client->Send_Packet(&packet);
 }
 
 
@@ -299,14 +299,14 @@ void UIRadioEntryClass::Unknown_5E70A0()
 
 
 	FAIL_IF(!PasswordGadget || !ConfirmGadget) return;
-	SpaceClientClass *sclient = (SpaceClientClass *)((ClientClass *)Client)->As_Space_Client();	// NAME 3 agree qwen+sonnet: neutral (D10)
+	SpaceClientClass *sclient = Client->As_Space_Client();	// NAME 3 agree qwen+sonnet: neutral (D10)
 	ChatPanelInterface *chat = sclient->ChatPanel.Peek();	// NAME 3 agree qwen+sonnet: neutral (D10)
 	if (strcmp(PasswordGadget->Get_Text(), ConfirmGadget->Get_Text()) == 0 && PasswordGadget->Get_Text_Length() != 0) {
-		int id = ((ClientClass *)Client)->PlayerID;	// NAME 3 agree qwen+sonnet: neutral (D10)
+		int id = Client->PlayerID;	// NAME 3 agree qwen+sonnet: neutral (D10)
 		ClientChatRequestPacketClass packet(0x16, id);
 		packet.Unknown34 = std::string(PasswordGadget->Get_Text());
 		packet.Unknown24 = chat->Unknown_5682C0();
-		((ClientClass *)Client)->Send_Packet(&packet);
+		Client->Send_Packet(&packet);
 		Deactivate();
 		Closed = 1;
 		return;

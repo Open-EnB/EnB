@@ -42,6 +42,11 @@
 #include <stdio.h>
 #include <string.h>
 
+// NAME 2: per direction and per horizon angle step (256), the sky area term and the sun term (0xBDC0E8);
+// defined before the code: its initialiser 0x46C710 (Vector3's empty constructor, a bare ret; CRT table
+// entry 0xB6C1AC) opens the object, before 0x46C730
+Vector3 LandHorizonTable[8][256];  // NAME 2 builder: what it holds
+
 
 	// NAME 1: unknown; deletes a global object (0xBDC0D8) and clears it; called by the land's dtor only
 
@@ -422,9 +427,6 @@ float Unpack_Slope16(unsigned short code)
 	unsigned int bits = (code + 0x77000) << 11 | 0x7FF;
 	return *(float *)&bits;
 }
-
-// NAME 2: per direction and per horizon angle step (256), the sky area term and the sun term (0xBDC0E8)
-Vector3 LandHorizonTable[8][256];
 
 void LandClass::Init_Horizon_Tables(void)
 {

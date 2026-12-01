@@ -62,7 +62,7 @@ public:
 	virtual void Set_Slot(int slot);									// +0xAC 0x670890 (the render's +0x40, the tooltip)  // NAME 5 thunk [slot 3 agree]: as the render's / thunk order probable, binary.md 5.11
 
 	int Get_Slot();												// 0x670910 (the render's +0x20, or -1)	// NAME 3 agree qwen+sonnet; was Unknown_670910
-	int Unknown_670950();												// 0x670950 (the render's +0x08, or 0)
+	SlotDataClass *Unknown_670950();									// 0x670950 (the render's +0x08, or 0)  // NAME 1 neutral: returns SlotRender->SlotData (was int)
 	void Unknown_670C90(bool on);										// 0x670C90 (Unknown68)  // NAME 1 [on]: neutral
 
 	SlotDataIFaceClass *SlotIFace;										// +0x60  // NAME 2 builder: the asserts'
@@ -78,7 +78,7 @@ public:
 	virtual void On_Destroy();											// +0x04 0x671050 (off its shortcut bar)	// NAME 5 thunk confirmed; was Unknown_04: override of the slot the rows name (0x40173A)
 	virtual void Unknown_7C(int arg);									// +0x7C 0x671090 (ShortcutOwner set)  // NAME 1 [arg]: the base's
 	virtual void Unknown_80(int arg);									// +0x80 0x671110 (ShortcutOwner cleared)  // NAME 1 [arg]: the base's
-	virtual void Unknown_84(int arg);									// +0x84 0x671150 ('scut_gadg': its tooltip from the render)  // NAME 1 [arg]: the base's
+	virtual void Unknown_84(GadgetClass *scut_gadg);							// +0x84 0x671150 ('scut_gadg': its tooltip from the render)  // NAME 1 neutral [scut_gadg 5 assert]: its FAIL_IF '!scut_gadg' (was int arg)
 	virtual bool Is_On_Shortcut_Bar() { return(ShortcutOwner != NULL); }		// +0x88 0x670F20	// NAME 5 thunk confirmed; was Unknown_88
 	virtual SlotDataShortcutGadget *As_SlotDataShortcutGadget() { return(this); }			// +0xA4 0x670F00	// NAME 5 thunk confirmed; was Unknown_A4
 

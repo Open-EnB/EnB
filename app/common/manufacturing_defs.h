@@ -37,7 +37,7 @@ char *Value_To_String(char *buf, int size, UnknownB01394Enum value);			// 0x8460
 bool String_To_Value(const char *text, UnknownB013ECEnum *value);				// 0x8458C0
 char *Value_To_String(char *buf, int size, UnknownB013ECEnum value);			// 0x845910
 
-#ifdef __MANUFACTURING_DEFS_ALL	// manufacturing_defs.cpp only: aux_roots.cpp includes this header, and its declaration count moves the SYMBOL_PAD windows (workflow.md 3.4), so other files do not see these
+
 
 // The lab's modes (the client's FAIL_IF 'mode < MODE_NONE || mode > MODE_DISMANTLE'; names 'None',
 // 'Manufacture', 'Analyze', 'Dismantle', 'Refining').
@@ -76,6 +76,6 @@ bool Is_Validity_Failure(UnknownB01394Enum validity);							// 0x8461E0 (0..12) 
 
 bool Is_Validity_Success(UnknownB01394Enum validity);							// 0x846240 (16..17)  // NAME 2: what it does
 
-#endif
+
 bool Is_Validity_Attempt(UnknownB01394Enum validity);							// 0x846210 (14..17: an attempt's result; outside the guard: ui_manu.cpp and ui_refinery.cpp call it)  // NAME 2 builder [validity 2]: what it does
 #endif

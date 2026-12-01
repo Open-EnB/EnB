@@ -11,7 +11,7 @@
 #include <sys/stat.h>
 namespace std { template<> inline hashtable<pair<std::string const, PacketStatsStruct >, std::string, hash<std::string >, select1st<pair<std::string const, PacketStatsStruct > >, equal_to<std::string >, allocator<PacketStatsStruct > >::hashtable(size_type __n, const hasher &__hf, const key_equal &__eql) : _M_hash(__hf), _M_equals(__eql), _M_get_key(select1st<pair<std::string const, PacketStatsStruct > >()), _M_buckets(), _M_num_elements(0) { const size_type __n_buckets = next_size(__n); _M_buckets.reserve(__n_buckets); _M_buckets.insert(_M_buckets.end(), __n_buckets, (_Node *)0); _M_num_elements = 0; } }  // Not the client's source (its sgistl form is unknown: P-L21-1, attempts row 0x71DCE0): the hashtable constructor flat gives the client's out-of-line hash_map() 0x8257D0 (reserve's size() inlined: the B form)
 #include "network_ini.h"
-static PacketStatsMap Packet_Stats;	// 0xBE9008 (the statistics wrapper's)  // NAME 2: what it holds
+PacketStatsMap PacketStatsConnection::Packet_Stats;	// 0xBE9008 (a class static: its atexit stub 0x823E70 tests the guard 0xBE9020)
 static char Log_Directory[256];	// 0xBE9024  // NAME 3 agree qwen+sonnet: what it holds
 
 static FILE *Open_Log(const char *name)	// NAME 1: what it does (no client copy: inlined at its one call)
@@ -151,8 +151,8 @@ RateConnectionClass::RateConnectionClass(ConnectionClass *connection) :
 	Out.Current = 0;
 }
 
-// NOT EXACT: the client inlines ~ForwardingConnectionClass here (inline in its connect.h; ours is in
-// connect.cpp, see the notes).
+
+
 
 
 
@@ -341,12 +341,12 @@ void Record_Received(const char *name, int bytes)
 {
 	if (name != 0) {
 		std::string key(name);
-		PacketStatsMap::iterator i = Packet_Stats.find(key);
-		if (i == Packet_Stats.end()) {
+		PacketStatsMap::iterator i = PacketStatsConnection::Packet_Stats.find(key);  // NAME 2 builder: the entry found
+		if (i == PacketStatsConnection::Packet_Stats.end()) {
 			PacketStatsStruct stats;
 			stats.ReceivedBytes = bytes;
 			stats.ReceivedCount = 1;
-			Packet_Stats[key] = stats;
+			PacketStatsConnection::Packet_Stats[key] = stats;
 		} else {
 			(*i).second.ReceivedBytes += bytes;
 			(*i).second.ReceivedCount++;
@@ -358,12 +358,12 @@ void Record_Sent(const char *name, int bytes)
 {
 	if (name != 0) {
 		std::string key(name);
-		PacketStatsMap::iterator i = Packet_Stats.find(key);
-		if (i == Packet_Stats.end()) {
+		PacketStatsMap::iterator i = PacketStatsConnection::Packet_Stats.find(key);  // NAME 2 builder: the entry found
+		if (i == PacketStatsConnection::Packet_Stats.end()) {
 			PacketStatsStruct stats;
 			stats.SentBytes = bytes;
 			stats.SentCount = 1;
-			Packet_Stats[key] = stats;
+			PacketStatsConnection::Packet_Stats[key] = stats;
 		} else {
 			(*i).second.SentBytes += bytes;
 			(*i).second.SentCount++;

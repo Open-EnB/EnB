@@ -45,7 +45,7 @@
 // 0x5608D0
 BuffInterface::BuffInterface(UIViewClass *view, const LayerClass &layer) : Unknown5BB320Class(new UIMeshClass("TSI02A", 1), view, layer), IsShown(0)
 {
-	((int *)Unknown70)[1] = 2;	// InterfaceClass's +0x74 (typed only for intrface.cpp)
+	SortMode = 2;
 	Unknown_BE67BC->Load("fc_buff.ini");
 	for (int i = 0; i < MAX_BUFFS; i++) BuffTable[i] = NULL;
 }
@@ -95,7 +95,7 @@ void BuffInterface::Unknown_560BC0(const BuffDataClass &info, int slot)
 
 	BuffInfoClass *buffinfo = buff_gadget->BuffInfo;
 	FAIL_IF(!buffinfo) return;
-	if (buff_gadget->Update_Info(info, DurationClass((unsigned int)((ClientClass *)Client)->CurrentTime))) {
+	if (buff_gadget->Update_Info(info, DurationClass((unsigned int)Client->CurrentTime))) {
 		bool good = buffinfo->IsGoodBuff;
 		buff_gadget->Unknown_666440(good);
 		Play_Buff_Sound(good);
@@ -116,7 +116,7 @@ void BuffInterface::Add_Buff(const char *type, const BuffDataClass &info, int sl
 	FAIL_IF(!Client) return;
 
 	// a buff that has run out is not shown
-	DurationClass now((unsigned int)((ClientClass *)Client)->CurrentTime);
+	DurationClass now((unsigned int)Client->CurrentTime);	// NAME 2 builder: built from ((unsigned int)Client->CurrentTime)
 	bool permanent = info.IsPermanent;
 	if (!permanent && info.RemovalTime < now) {
 		return;
@@ -142,7 +142,7 @@ void BuffInterface::Add_Buff(const char *type, const BuffDataClass &info, int sl
 		char name[32];
 		sprintf(name, "buff%02d", slot);
 		InterfaceMesh->Peek_Object()->Add_Sub_Object_To_Bone(buff_obj, name);
-		BuffTable[slot] = new BuffGadgetClass((ClientClass *)Client, buffinfo, info, buff_obj, 0, Layer);
+		BuffTable[slot] = new BuffGadgetClass(Client, buffinfo, info, buff_obj, 0, Layer);
 		Unknown64.Unknown_6870E0(BuffTable[slot], slot, View, 1, 1);
 		Unknown_5BB4F0(BuffTable[slot]);
 		buff_obj->Release_Ref();
@@ -216,7 +216,7 @@ static void Unknown_5615C0(BuffDataClass &info, DeltaBuffClass *buff)	// NAME 1 
 static inline const char *Type_Of(BuffInfoClass *d) { return d->Type; } static inline void Add_New_Buff(BuffInterface *ui, DeltaBuffClass *buff, const char *type, int slot) { BuffDataClass info; Unknown_5615C0(info, buff); ui->Add_Buff(type, info, slot); }	// NAME 1: neutral (D10)
 void BuffInterface::Update_Buffs()
 {
-	ClientObjectClass *avatar = ((ClientClass *)Client)->Get_Avatar();
+	ClientObjectClass *avatar = Client->Get_Avatar();	// NAME 2 builder: holds Client->Get_Avatar()
 	if (avatar && avatar->AuxData) {
 		float x, y;
 		Unknown_42ECF0(&x, &y);
@@ -283,8 +283,8 @@ void BuffInterface::Play_Buff_Sound(bool good)
 **	Notes (BUFF, 2026-11-04)
 **
 **	The client's object 0x5608D0-0x561DC0 (ui_buff.obj: its __FILE__ 'e:\build\beta\G\app\Client\ui_buff.cpp' at 0xB7C18C),
-**	linked after ui_bio's 0x5608BF and before ui_chat_panel.cpp's constructor 0x561DD0. 0x561030 is NOT EXACT
-**	(inline budget); its static helper 0x5615C0 is exact (D9, 2026-11-28: see attempts.csv); the static is defined first (its asserts are on lines 197 / 205, and defined
+**	linked after ui_bio's 0x5608BF and before ui_chat_panel.cpp's constructor 0x561DD0. 0x561030 is exact
+**	(the ledger); its static helper 0x5615C0 is exact (D9, 2026-11-28: see attempts.csv); the static is defined first (its asserts are on lines 197 / 205, and defined
 **	after 0x561030 the BuffDataClass destructor 0x561A60 does not match). The COMDATs they bring: the destructors
 **	0x561A60 / 0x5619D0 and the vector's _Destroy 0x561BD0 match; auxdata.h's find 0x561C40 and ~vector 0x561B80 are
 **	inlined in ours. After the slots: the adjustor thunks 0x561D60 (-4) / 0x561D70 (-0x38) of the deleting

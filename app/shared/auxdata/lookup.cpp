@@ -113,7 +113,7 @@ bool LookupClass::Is_Set(const AuxDataName &name) const
 	if (i == Unknown10.end() || (*i).second == 0) {
 		return false;
 	}
-	return (*i).second->Unknown70 != 0;	// NOT EXACT: the client calls the map's find out of line (0x4ACBD0); VC6 here inlines it
+	return (*i).second->Unknown70 != 0;
 }
 bool LookupClass::Is_Changed(const AuxDataName &name) const
 {
@@ -122,7 +122,7 @@ bool LookupClass::Is_Changed(const AuxDataName &name) const
 	if (i == Unknown10.end() || (*i).second == 0) {
 		return false;
 	}
-	return (*i).second->Unknown70 > 1;	// NOT EXACT: as above (find 0x4ACBD0 out of line in the client)
+	return (*i).second->Unknown70 > 1;
 }
 
 

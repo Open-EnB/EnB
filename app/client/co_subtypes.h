@@ -55,7 +55,7 @@ public:
 	virtual ~Unknown70E2E0Class();						// +0x00 0x70E380 (scalar deleting 0x70E350; thunks 0x70E580, 0x70E590)
 	virtual void Unknown_20();							// +0x20 0x70E4E0 (the base's, then the height above the ground)
 	virtual void Unknown_3C();							// +0x3C 0x70E530 (empty)
-	virtual int Unknown_44();							// +0x44 0x70E330 (this)
+	virtual Unknown70E2E0Class *Unknown_44();			// +0x44 0x70E330 (this)  // NAME 1 neutral: returns this (what the slot is for is not shown)
 	virtual void Unknown_Dyn68(Vector3 position);			// +0x68 0x70E3F0 (the base's, then the height above the ground)  // NAME 3 agree qwen+sonnet [position]; was pos: as the base's
 	virtual void Unknown_Dyn6C(const Matrix3D &tm);		// +0x6C 0x70E460 (the base's, then the height above the ground)  // NAME 1 [tm]: as the base's
 	void Update_Height_Above_Ground(const Vector3 &position);			// 0x70E3B0 (no caller: the height above the ground at pos)  // NAME 3 agree qwen+sonnet [position 3 agree qwen+sonnet]; was Unknown_70E3B0: what it reads / was pos

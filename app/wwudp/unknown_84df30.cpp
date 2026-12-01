@@ -99,16 +99,16 @@ void CordChannel::Copy(const CordChannel &other)
 // 0x84E570: Reset only, as the client (the records' buffers are not freed: CordMessage's
 // destructor leaves them; Free 0x85BEC0 is called where a record is dropped). Out of line, as
 // ~CordCon 0x84F8C0 calls it.
-#pragma auto_inline(off)
+
 CordChannel::~CordChannel()
 {
 	Reset_Channel(this);
 }
-#pragma auto_inline(on)
+
 
 // 0x84E770: out of line in CordCon's constructor and openc, as the client calls it (CordChannel's
 // constructor and destructor inline Reset_Channel).
-#pragma auto_inline(off)
+
 void CordChannel::Reset()
 {
 	Mode = 0;
@@ -126,7 +126,7 @@ void CordChannel::Reset()
 	ToAck.clear();
 	ResendRequests.clear();
 }
-#pragma auto_inline(on)
+
 
 /*
 ** Notes.

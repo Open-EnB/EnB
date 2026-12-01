@@ -266,15 +266,15 @@ void UIManuClass::Activate()
 	}
 }
 
-static inline int Manu_Player_Id(SpaceClientClass *sclient) { return sclient->PlayerID; }  // NAME 2: the player id read as the client's inline accessor
+// (the player id through client.h's Get_Unknown1138(), the accessor 0x74EDB0 reads; BD3, was an inline helper of this file)
 void UIManuClass::Deactivate()
 {
 	State = UI_CLOSED;
 	StarbaseView->Unknown_69DC60();
 	Unknown0BAE = false;
 	SpaceClientClass *sclient = Client->As_Space_Client();
-	((ClientClass *)Client)->Send_Packet(&ManufactureActionPacketClass(Manu_Player_Id(sclient), 0));
-	((ClientClass *)Client)->Send_Packet(&ManufactureItemCatagoryPacketClass(Manu_Player_Id(sclient), 0));
+	((ClientClass *)Client)->Send_Packet(&ManufactureActionPacketClass(sclient->Get_Unknown1138(), 0));
+	((ClientClass *)Client)->Send_Packet(&ManufactureItemCatagoryPacketClass(sclient->Get_Unknown1138(), 0));
 	Unknown0B4->Deactivate();
 	ResultStrip->Deactivate();
 	OverStrip->Deactivate();
@@ -390,7 +390,7 @@ public:
 
 
 static const char *Unknown_B81880[] = { "Manufacturing Target", "Attempt Succeeded", "N/A", " " };	// NAME 1: neutral (D10)
-template<class C> inline C *Unknown_Find_Valid(DeltaContainer *root, const AuxDataName &name) { C *t = Unknown_Find_Field<C>(root, name); if (t && t->Unknown70) return(t); return(NULL); }	// NAME 1: neutral (D10): as co.cpp's
+// (the set-field find by an AuxDataName: auxdata.h's Unknown_Find_Set_Field; BD3, was this file's copy Unknown_Find_Valid)
 template<class C> inline C *Unknown_Find_Valid_Field(DeltaContainer *const &root, const char *name) { AuxDataName n(name); DeltaContainer *r = root; C *t = Unknown_Find_Field<C>(r, n); if (t && t->Unknown70) return(t); return(NULL); } template<class C> inline C *Unknown_Find_Valid(DeltaContainer *const &root, const char *name) { return(Unknown_Find_Valid_Field<C>(root, name)); }	// NAME 1: neutral (D10): as ui_analyze.cpp's (two inline layers: the client's finds 0x546780 / 0x5467F0 out of line in 0x5B4680)
 // 0x5AFFC0
 void UIManuClass::Unknown_54()
@@ -432,7 +432,7 @@ void UIManuClass::Unknown_54()
 		row.OffGadget->Set_Checked(false);
 	}
 
-	((ControlKeyListClass *)Unknown4C)->Add(KernelEventClass(0x1B), (void *)1);
+	KeyList.Add(KernelEventClass(0x1B), (void *)1);
 	ListSlider = new GadgetSlider(false, &Layer);
 	ListSlider->Attach(Create_Peek(InterfaceMesh->Peek_Object()), 0, 1);
 	Unknown64.Unknown_6870E0(ListSlider, 0x35, View, 1, 0);
@@ -508,7 +508,7 @@ void UIManuClass::Unknown_60()
 		}
 		if (Unknown0BA4 == 2) {
 			DeltaTemplateClass<UnknownB01394Enum> *validity;	// the name's scope ends before 0x5B3640: the client's frame 0x3C (its inlined 0x5B3580 name shares this block slot)
-			{ AuxDataName name("Validity"); validity = Unknown_Find_Valid<DeltaTemplateClass<UnknownB01394Enum> >((DeltaContainer *)TargetAuxData, name); }
+			{ AuxDataName name("Validity"); validity = Unknown_Find_Set_Field<DeltaTemplateClass<UnknownB01394Enum> >((DeltaContainer *)TargetAuxData, name); }	// NAME 2 builder
 			if (Is_Validity_Attempt(validity->Value)) {
 				Unknown0BA4 = 0;
 				Unknown_5B1AF0(4, true, Unknown_B81880[1]);
@@ -674,7 +674,7 @@ void UIManuClass::Unknown_5B1C20(int level)
 			RowNameTexts[i]->Unknown4E4 = true;
 		}
 		AuxDataName name("KnownFormula");
-		UIManuListClass *list = Unknown_Find_Valid<UIManuListClass>((DeltaContainer *)TargetAuxData, name);
+		UIManuListClass *list = Unknown_Find_Set_Field<UIManuListClass>((DeltaContainer *)TargetAuxData, name);	// NAME 2 builder
 
 
 
@@ -1280,7 +1280,7 @@ void UIManuClass::Unknown_5B4680()
 
 
 
-// NOT EXACT: register (as 0x5B2480) (0x5B4850)
+// 0x5B4850
 void UIManuClass::Unknown_5B4850()
 {
 	int player = Client->As_Space_Client()->PlayerID;
@@ -1448,7 +1448,7 @@ inline bool UIManuClass::Unknown_All_Levels_Checked()
 
 
 
-// 0x5B4B10 the names of the Min / Max / filter finds block-scoped locals (the client re-addresses them with lea after Get_Lookup; a temporary's ctor result would stay in esi); five dead size reads after the ExpectedQuality site (D272)
+// 0x5B4B10 the names of the Min / Max / filter finds block-scoped locals (the client re-addresses them with lea after Get_Lookup; a temporary's ctor result would stay in esi); four dead size reads after the ExpectedQuality site (D272)
 void UIManuClass::Unknown_5B4B10()
 {
 	MoneyClass cost;
@@ -1458,9 +1458,9 @@ void UIManuClass::Unknown_5B4B10()
 	}
 	Unknown_5B1AF0(1, true, cost.Amount_As_Text(false).c_str());
 
-	DeltaTemplateClass<float> *min; { AuxDataName name("MinimumQuality"); min = Unknown_Find_Valid<DeltaTemplateClass<float> >((DeltaContainer *)TargetAuxData, name); }
-	DeltaTemplateClass<float> *max; { AuxDataName name("MaximumQuality"); max = Unknown_Find_Valid<DeltaTemplateClass<float> >((DeltaContainer *)TargetAuxData, name); }
-	DeltaTemplateClass<float> *expected = Unknown_Find_Valid<DeltaTemplateClass<float> >(TargetAuxData, "ExpectedQuality"); ((DeltaContainer *)TargetAuxData)->Children.size(); ((DeltaContainer *)TargetAuxData)->Children.size(); ((DeltaContainer *)TargetAuxData)->Children.size(); ((DeltaContainer *)TargetAuxData)->Children.size(); ((DeltaContainer *)TargetAuxData)->Children.size();	// not the client's: five dead size reads (D272) after this site spend the budget backwards: this find goes out of line as the client's 0x546710 and the filter's inlines (exact at 5 with the block-scoped names; 4 res 34, 6 a cliff)
+	DeltaTemplateClass<float> *min; { AuxDataName name("MinimumQuality"); min = Unknown_Find_Set_Field<DeltaTemplateClass<float> >((DeltaContainer *)TargetAuxData, name); }	// NAME 2 builder [min, name]
+	DeltaTemplateClass<float> *max; { AuxDataName name("MaximumQuality"); max = Unknown_Find_Set_Field<DeltaTemplateClass<float> >((DeltaContainer *)TargetAuxData, name); }	// NAME 2 builder [max, name]
+	DeltaTemplateClass<float> *expected = Unknown_Find_Valid<DeltaTemplateClass<float> >(TargetAuxData, "ExpectedQuality"); ((DeltaContainer *)TargetAuxData)->Children.size(); ((DeltaContainer *)TargetAuxData)->Children.size(); ((DeltaContainer *)TargetAuxData)->Children.size(); ((DeltaContainer *)TargetAuxData)->Children.size();	// not the client's: four dead size reads (D272; five with this file's old find copy) after this site spend the budget backwards: this find goes out of line as the client's 0x546710 and the filter's inlines (exact at 5 with the block-scoped names; 4 res 34, 6 a cliff)  // NAME 2 builder
 
 
 
@@ -1500,7 +1500,7 @@ void UIManuClass::Unknown_5B4B10()
 	}
 	Unknown_5B1AF0(3, true, text);
 
-	UIManuTechLevelFilterClass *filter; { AuxDataName name("TechLevelFilterBitfield"); filter = Unknown_Find_Valid<UIManuTechLevelFilterClass>((DeltaContainer *)TargetAuxData, name); }	// a named, block-scoped name: the client re-addresses it (lea) after Get_Lookup, a temporary's ctor result would be kept in esi
+	UIManuTechLevelFilterClass *filter; { AuxDataName name("TechLevelFilterBitfield"); filter = Unknown_Find_Set_Field<UIManuTechLevelFilterClass>((DeltaContainer *)TargetAuxData, name); }	// a named, block-scoped name: the client re-addresses it (lea) after Get_Lookup, a temporary's ctor result would be kept in esi  // NAME 2 builder [filter, name]
 	if (filter) { unsigned int bits = filter->Value;
 		for (int i = 1; i < 10; i++) {
 			Set_Tech_Level_Filter(i, (bits & (1 << (i - 1))) != 0, 1);
@@ -1517,7 +1517,7 @@ static std::string Get_Manufacture_Target_Name(DeltaContainer *auxdata, ClientCl
 	FAIL_IF(!auxdata) return(unknown_item);
 	FAIL_IF(!client) return(unknown_item);
 	AuxDataName name("ManufactureTarget");
-	UIManuComponentsClass *target_item_auxdata_set = Unknown_Find_Valid<UIManuComponentsClass>(auxdata, name);
+	UIManuComponentsClass *target_item_auxdata_set = Unknown_Find_Set_Field<UIManuComponentsClass>(auxdata, name);	// NAME 2 builder
 	FAIL_IF(!target_item_auxdata_set) return(unknown_item);
 	target_item_auxdata_set->Children.begin();	// not the client's: a dead read (D130 / D272) spends the inline budget the client spent (the find out of line, 0x5B7050; begin() costs one expansion, Get_Size two: with Get_Size the '!item_template' copy's _Tidy stays a call)
 
@@ -1556,7 +1556,7 @@ static std::string Get_Validity_Message(int validity)	// NAME 3 agree qwen+sonne
 		default:
 			return("Unexpected error.");
 	}
-	Unknown_Find_Field<DeltaTemplateClass<int> >(NULL, *(AuxDataName *)&validity);	// not the client's: a dead find (root NULL, unreachable: no code) spends the inline budget the client spent (D130), so the first case calls _Eos out of line as the client's
+	return("");	// (unreachable; with it the first case calls _Eos out of line as the client's; BD3, as ui_refinery.cpp's 0x5EE7F0)
 }
 
 // @0x5B5320

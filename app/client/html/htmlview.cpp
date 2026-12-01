@@ -1586,7 +1586,7 @@ void HTMLViewer::Draw_Line(int x1, int y1, int x2, int y2, int clipx, int clipy,
 	}
 }
 
-#pragma auto_inline(off)
+
 static unsigned int Alpha32;  // NAME 3 agree qwen+sonnet: 0xC41550, the 32-bit blend's alpha & 0xFF (written, then read back by the products)
 static unsigned int InvAlpha32;  // NAME 3 agree qwen+sonnet: 0xC41554, 0xFF - Alpha32 (assigned first)
 
@@ -1679,7 +1679,7 @@ void HTMLViewer::Draw_Line_32(int x1, int y1, int x2, int y2, int clipx, int cli
 
 	Surf->Unlock();
 }
-#pragma auto_inline(on)
+
 
 #pragma auto_inline(off)
 void HTMLViewer::Draw_Line_24(int, int, int, int, int, int, int, int, int, int)
@@ -1687,7 +1687,7 @@ void HTMLViewer::Draw_Line_24(int, int, int, int, int, int, int, int, int, int)
 }
 #pragma auto_inline(on)
 
-#pragma auto_inline(off)
+
 static unsigned int Alpha16;  // NAME 3 agree qwen+sonnet: 0xC4153C, the 16-bit (555) blend's alpha & 0xFF
 static unsigned int InvAlpha16;  // NAME 3 agree qwen+sonnet: 0xC4154C, 0xFF - Alpha16 (assigned first)
 
@@ -1780,9 +1780,9 @@ void HTMLViewer::Draw_Line_16(int x1, int y1, int x2, int y2, int clipx, int cli
 
 	Surf->Unlock();
 }
-#pragma auto_inline(on)
 
-#pragma auto_inline(off)
+
+
 // A tag attribute's value from offset on: quoted ("...") or up to the next delimiter; the offset after it, or -1.
 static int Get_Value(int offset, Wstring &tag, Wstring &value)
 {
@@ -1796,10 +1796,10 @@ static int Get_Value(int offset, Wstring &tag, Wstring &value)
 			return -1;
 		value.set(end - cptr, cptr);
 		return end - tag.get() + 1;
+	} else {
+		return tag.getToken(offset, " =\t\r\n", value);
 	}
-	return tag.getToken(offset, " =\t\r\n", value);
 }
-#pragma auto_inline(on)
 
 
 /*
@@ -1835,14 +1835,14 @@ static int Get_Value(int offset, Wstring &tag, Wstring &value)
 **	  (unsigned short)c, which alone puts that term first (an unsigned short c instead adds and 0xffff).
 **	* HtmlBlockClass's inline getters (Get_X / Get_Y / Get_Width / Get_Height) are why the client reads a
 **	  field before an out-of-line call in one expression (Click, Draw_Block); the RECTs are filled bottom,
-**	  top, left, right. NOT EXACT: Render (the parent bounds' stores), Hit_Test (its loop top), Add_Text
-**	  (one frame slot more than the client's), Draw_Item (its Text loop setup; one exit gives the late pushes).
+**	  top, left, right. NOT EXACT: Hit_Test (its loop top), Draw_Item (its Text loop setup; one exit gives the
+**	  late pushes); Render and Add_Text exact.
 **	* HV3 (2026-11-01): the parser Parse 0x7710D0, NOT EXACT (functional, D64, from the pseudocode): an
 **	  if / else chain of tag names (p, font, br, a, title, i, b / strong, center, table, tr, td, h1-h4, /hN,
 **	  body, hr, ul, li, img); <td> lays its cell out in a child block by recursing, and </td> returns the
 **	  characters used. Its assert (body background with no link of that name) on line 926. Get_Value
-**	  0x7784D0 exact: defined after Draw_Line_24 under auto_inline(off) (VC6 inlines it otherwise, also
-**	  when it is defined last). Not yet: the client keeps ArrayList<HtmlItemStruct *>::add 0x778CF0 (the
+**	  0x7784D0 exact: defined after Draw_Line_24, its token return the explicit else (VC6 inlines it
+**	  otherwise, also when it is defined last; BD3, was an auto_inline(off) bracket). Not yet: the client keeps ArrayList<HtmlItemStruct *>::add 0x778CF0 (the
 **	  table's item) and growVector copies (0x778EB0 int, 0x778F80 HtmlBlockClass *, 0x779050 HtmlImageClass *,
 **	  0x779120 HtmlItemStruct *, by their callers) out of line: an inline budget (explain.py).
 **	  PT2 (2026-11-19, the client's bytes): every loop is top-tested with one call (while (true) with the

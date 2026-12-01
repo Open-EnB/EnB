@@ -25,6 +25,12 @@ TICKET_STALE = 120          # a ticket whose mtime is older than this is a waite
 PROGRESS = 60               # seconds between a waiter's progress lines (and on every change)
 
 
+def tree_lock(root):
+    """A linked worktree's own importer lock (TL2, 2026-11-30: vc6lock's tree scope): <root>/.work/treelock/importer.lock,
+    outside .work/locks, which wt.py junctions to the main tree's."""
+    return os.path.join(root, '.work', 'treelock', 'importer.lock')
+
+
 def queue_dir(lock):
     return lock + '.queue'
 

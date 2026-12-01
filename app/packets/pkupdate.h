@@ -48,7 +48,7 @@ public:
 	SimplePositionalUpdatePacketClass(int priority, int game_id, unsigned int time_stamp, const Vector3 &pos, const Quaternion &orient, const Vector3 &vel);	// 0x8ABF40 (its asserts' names)
 	SimplePositionalUpdatePacketClass(PacketClass *raw);	// 0x8AC1B0
 	virtual PacketClass *Encode();	// +0x04 0x8AC3E0  // NAME 5: thunk order confirmed, binary.md 5.11
-	virtual bool Process_Packet(void *client);	// +0x08 0x733DC0 (cpacket.cpp, NOT EXACT)
+	virtual bool Process_Packet(void *client);	// +0x08 0x733DC0 (cpacket.cpp)  // NAME 5 thunk confirmed [client 2]: the base slot +0x08 (tryname on order)
 	virtual int Get_Data_Size();	// +0x0C 0x8AC510
 	virtual int Print(char *buffer, int len);	// +0x10 0x8AC530
 	virtual int Get_Channel() { return(Channel); }	// +0x18 0x8ABE90
@@ -110,7 +110,7 @@ public:
 	AdvancedPositionalUpdatePacketClass();	// 0x8ACA10
 	AdvancedPositionalUpdatePacketClass(PacketClass *raw);	// 0x8ACAB0
 	virtual PacketClass *Encode();	// +0x04 0x8AD000  // NAME 5: thunk order confirmed, binary.md 5.11
-	virtual bool Process_Packet(void *client);	// +0x08 0x734130 (cpacket.cpp, NOT EXACT)
+	virtual bool Process_Packet(void *client);	// +0x08 0x734130 (cpacket.cpp)  // NAME 5 thunk confirmed [client 2]: the base slot +0x08 (tryname on order)
 	virtual int Get_Data_Size();	// +0x0C 0x8AD9A0
 	virtual int Print(char *buffer, int len);	// +0x10 0x8AD9F0
 	virtual int Get_Channel() { return(Channel); }	// +0x18 0x8AC960

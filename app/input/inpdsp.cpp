@@ -223,8 +223,8 @@ bool Unknown_42A410(INIClass &ini, const char *section, const char *entry, const
 **	separate failure tails in 0x429A20 / 0x429D90); the iterator declared before the loop and
 **	assigned from begin() (0x429800, 0x429E50: begin's result is materialised); in 0x429AF0 the
 **	push onto an existing stack through the one-line inline Set_Stack (the depth lever: the
-**	client then calls the node's construct 0x42B2C0 out of line there). 0x429F60 is NOT EXACT
-**	(register-only, parked after three forms of the search loop).
+**	client then calls the node's construct 0x42B2C0 out of line there). 0x429F60 is exact
+**	(the ledger; once register-only, parked after three forms of the search loop).
 **	After 0x429F60: the event key 0x42A170 (a member defined after its users: /Ob2 inlines it
 **	everywhere and still emits it), the ini reader 0x42A1A0 and writer 0x42A410 (the key names
 **	themselves are the next file's, 0x42B610 / 0x42B7E0). The writer tests the flags through

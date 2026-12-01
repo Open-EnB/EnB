@@ -63,17 +63,13 @@ unsigned int Get_Milliseconds() { return 0; }
 int Unknown_9179D0() { return 0; }
 bool Unknown_42EA80(KernelEventClass *) { return false; }
 void Unknown_42E8A0(KernelEventClass *) {}
-// A link-level stand-in, kernel.cpp's opaque view (its flag +0x4074): enbassetmgr.h's class lacks the field, and an instance of it
-// would pull ww3d2's WW3DAssetManager (assetmgr.obj, ww3d.obj) into the link
-class ENBAssetManager
-{
-public:
-	char Unknown0000[0x4074];
-	bool Unknown4074;
-};
-static ENBAssetManager BDADC0;
+// 0xBDADC0's object as raw storage (ENBAssetManager is 0x408C bytes): kernel.cpp only sets its +0x4074, the base's
+// WW3D_Load_On_Demand, through an inline accessor; an ENBAssetManager instance would pull ww3d2's WW3DAssetManager
+// (assetmgr.obj, ww3d.obj) into the link
+class ENBAssetManager;
+static int BDADC0[0x408C / 4];
 extern ENBAssetManager *AssetManager;	// 0xBDADC0: kernel.cpp's (compiled here), set at start-up
-static struct Replay_Asset_Manager { Replay_Asset_Manager() { AssetManager = &BDADC0; } } Replay_Asset_Manager_Set;
+static struct Replay_Asset_Manager { Replay_Asset_Manager() { AssetManager = (ENBAssetManager *)BDADC0; } } Replay_Asset_Manager_Set;
 #include "unknown_bfaee0.h"	// UnknownBFAEE0Class: kerneltest's stand-in for 0xBFAEE0 (the build stage copies it)
 static UnknownBFAEE0Class BFAEE0;
 UnknownBFAEE0Class *Unknown_BFAEE0 = &BFAEE0;

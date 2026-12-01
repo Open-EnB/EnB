@@ -94,7 +94,7 @@ public:
 	LoginTaskClass();									// 0x767240 (no caller: Step 14)
 	LoginTaskClass(int mode);							// 0x7675D0  // NAME 3 agree qwen+sonnet [mode]: MenuTask passes 1, or 9 (0x5FAE70 and not 0x5FAD50)
 	virtual ~LoginTaskClass();							// +0x04 0x7675A0 / 0x767A20
-	virtual int Unknown_08() { return (int)this; }		// +0x08 0x767560 (the base's returns 0)
+	virtual LoginTaskClass *Unknown_08() { return this; }		// +0x08 0x767560 (the base's returns 0)  // NAME 1 neutral: returns this (what the slot is for is not shown)
 	virtual bool Accept_Focus();						// +0x28 0x767CE0 ('LoginTask: accepting focus.')
 	virtual bool Yield_Focus();							// +0x2C 0x767D30 ('LoginTask: yielding focus.')
 	virtual void Run();									// +0x30 0x767F50 ('LoginTask::Run')

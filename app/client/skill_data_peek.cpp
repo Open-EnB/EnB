@@ -172,7 +172,7 @@ int SkillDataPeekClass::Get_Max_Skill_Levels(int skill)
 	return(Peek_Value(skill, 6, (int *)0));
 }
 
-#pragma auto_inline(off)
+
 // 0x6A5A50
 DeltaContainer *SkillDataPeekClass::Get_Skill(int skill)
 {
@@ -188,7 +188,7 @@ DeltaContainer *SkillDataPeekClass::Get_Skill(int skill)
 
 	FAIL_IF(!dcont) return(0);
 	if (dcont->Unknown70) {
-		Status = 1 >= dcont->Unknown70;
+		Status = (dcont->Unknown70 > 1) ? 0 : 1;
 	}
 	return(dcont);
 }
@@ -213,7 +213,7 @@ DeltaClass *SkillDataPeekClass::Get_Field(int skill, int field)
 		return(0);
 	}
 	if (dskill->Unknown70) {
-		Status = 1 >= dskill->Unknown70;
+		Status = (dskill->Unknown70 > 1) ? 0 : 1;
 		return(dskill);
 	}
 	Status = 2;
@@ -264,4 +264,4 @@ void SkillDataPeekClass::Update_Fields()
 **	closed by <string>'s initialiser 0x6A5E00. The thunk 0x6A52D0 before it is skill_data.cpp's.
 */
 
-#pragma auto_inline(on)	// (the end-of-file initialisers: the client merges the numbering into one function)
+

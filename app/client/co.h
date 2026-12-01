@@ -44,7 +44,7 @@ class AudibleSoundClass;
 
 // co.cpp's +0xB4 object is the client's lego root (client_lego_root.h; 0x731FA0 makes it)
 // The +0xB4 object's source (cdecl; co.cpp's constructor assigns its result)
-class ClientObjectClass;
+class ClientObjectClass; class Unknown70E2E0Class;	// co_subtypes.h's (slot +0x44 returns it)
 class UnknownRootClass;
 RefCountPtr<ClientLegoRootClass> Unknown_731FA0(ClientObjectClass *object);	// 0x731FA0  // NAME 1 [object]: neutral
 
@@ -108,11 +108,11 @@ class ClientClass;
 
 // The base of co.cpp's object (0x4C bytes, vtable 0xB02C90; co.cpp's constructor 0x6F2820 calls its constructor
 // with the object itself): the client's code for it sits before ClientClass's in client.cpp's region
-// (0x725050-0x7260FF): the slots +0x04 .. +0x10 0x7251C0 (NOT EXACT), 0x725120, 0x725610, 0x7257F0.
+// (0x725050-0x7260FF): the slots +0x04 .. +0x10 0x7251C0 (exact), 0x725120, 0x725610, 0x7257F0.
 class UnknownB02C90Class							// NAME 1: neutral (D10), named by its vtable
 {
 public:
-	UnknownB02C90Class(void *owner);					// 0x725050  // NAME 1 [owner]: co.cpp passes the object itself
+	UnknownB02C90Class(ClientObjectClass *owner);					// 0x725050  // NAME 1 neutral [owner 2]: co.cpp passes the object itself
 	virtual ~UnknownB02C90Class();						// 0x7250F0 (scalar deleting 0x7250C0)
 	virtual void Unknown_04(int base_asset);			// +0x04 0x7251C0 the mount points of cbasset.ini's BASE-n section (CREATE 4 passes the packet's BaseAsset)  // NAME 2 [base_asset]: what CREATE passes
 	virtual void Unknown_08();							// +0x08 0x725120 detaches every child: Unknown_10 and the client's Remove_Object, then deletes it
@@ -125,8 +125,8 @@ public:
 	void Unknown_725BF0();								// 0x725BF0 the owner's radius (slot +0x34) from 0x725C60 unless it is of type 29, as 0x7257F0 does inline (no callers)
 	virtual void Unknown_18(UnknownB02C90Class *parent, int slot, int child_slot) {}	// +0x18 0x6F2C70 (empty; 0x7257F0 calls the child's)  // NAME 1 [parent, slot, child_slot]: what 0x7257F0 passes
 
-	void *Unknown04;									// +0x04 the constructor's argument
-	void *Unknown08;									// +0x08 the constructor's argument
+	ClientObjectClass *Owner;							// +0x04 the constructor's argument (co.cpp's 0x6F2820 passes the object; 0x7251C0 / 0x725610 read its RenderObject, Type, Set_Radius)  // NAME 2 builder: the object the constructor is given (co.cpp's 0x6F2820 passes itself); was Unknown04
+	ClientObjectClass *Root;							// +0x08 the constructor's argument (0x725610 gives a child its parent's, 0x7257F0 the child's own +0x04; 0x725AD0 calls its slot +0x28)  // NAME 2 builder: the root of the attached tree (0x725610 gives a child its parent's, 0x7257F0 a detached child its own Owner, 0x725AD0 takes its transform); was Unknown08
 	// +0x0C .. +0x18: a buffer with its own inline destructor (clears the count, deletes the data): written as
 	// fields in the base's destructor, the client's vtable store moves first and 0x7250C0 calls 0x7250F0
 	struct BufferStruct {								// NAME 1: neutral (D10)
@@ -171,9 +171,10 @@ public:
 	virtual void Update_Radius();							// +0x38 0x6F39F0: the radius from cbasset.ini's BASE-n section (FAIL_IF l.331 / 336)  // NAME 5: thunk order probable, binary.md 5.11
 	virtual void Unknown_3C() {}						// +0x3C 0x6F2CE0 (empty)
 	virtual int Unknown_40() { return(0); }				// +0x40 0x6F2D00
-	virtual int Unknown_44() { return(0); }				// +0x44 0x6F2D20
+	virtual Unknown70E2E0Class *Unknown_44() { return(0); }	// +0x44 0x6F2D20  // NAME 1 neutral: 0 here; the type-24 object 0x70E330 returns itself
 
 	unsigned Get_Game_ID() { return(GameID); }			// (the assert's name)
+	ClientClass *Get_Client() { return(Client); }		// (inline: 0x6FCB70 reads the client first, eax, at the six model sites)  // NAME 2 builder: what it returns, as PDAInterface's and the views' Get_Client()
 	void Get_Name(std::string &name);					// 0x6FF4B0  // NAME 2: Find_Object compares it with a name
 	void Unknown_6FFFF0(std::string &text);				// 0x6FFFF0 (co.cpp; '[guild]', or '[guild rank]' when the client's own guild is the same)  // NAME 2 [text]: what it receives
 	void Unknown_6FF1D0();								// 0x6FF1D0 (co.cpp; the rs_track model's render state from the aux data's PercentFull)
@@ -249,7 +250,7 @@ public:
 	void Unknown_6FC9A0();								// 0x6FC9A0 the aux data's changed values into the model
 	void Unknown_6FCB20(bool visible);					// 0x6FCB20  // NAME 2 [visible]: what it toggles
 	void Unknown_6FD2C0();								// 0x6FD2C0 (FAIL_IF '!RenderObject', l.1779)
-	void Unknown_6FD310();								// 0x6FD310 the damage decals: the aux data's DamageSpot / DamageLine / DamageBlotch items that changed into the three decal pools (NOT EXACT)
+	void Unknown_6FD310();								// 0x6FD310 the damage decals: the aux data's DamageSpot / DamageLine / DamageBlotch items that changed into the three decal pools (exact)  // NAME 1 neutral: the damage decals' update (not testable by thunk order)
 	void Unknown_6FDBD0();								// 0x6FDBD0 the engine sounds: the engine and thrust loops from EngineTrailType, the thrust state from EngineThrustState
 	void Unknown_6FD7A0(RenderObjClass *model);			// 0x6FD7A0 (co.cpp, not rebuilt: the engine sounds call it for a type-1 object in view mode 1 when EngineTrailType changed)  // NAME 1 [model]: what 0x6FDBD0 passes
 	void Unknown_6FE1E0();								// 0x6FE1E0 the damage state: the damage sounds of a type-1 object, the shield or hull and the four quadrants' levels (+0x104) into the model

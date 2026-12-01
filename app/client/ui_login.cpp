@@ -288,7 +288,7 @@ static const char *Unknown_B8111C[] = { "BUTTON01_FE13A", "BUTTON02_FE13A", "BUT
 // NOT EXACT: scheduling (the client clears the buttons in the member stores' run, ours before it, and loads
 // the model's address before the font manager for Add) (0x5ACB80)
 LoginInterface::LoginInterface(UIViewClass *view, LayerClass *layer) :
-	InterfaceClass(view, (int)layer->Peek_Scene()),
+	InterfaceClass(view, layer->Peek_Scene()),
 	CharacterView(NULL),
 	Task(NULL),
 	AccountMenuStep(0),
@@ -316,8 +316,8 @@ LoginInterface::LoginInterface(UIViewClass *view, LayerClass *layer) :
 		AccountButtons[j] = NULL;
 	}
 	SettingsStoreClass *settings = Unknown_7CA2D0(); settings->Settings.clear();	// NAME 3 agree qwen+sonnet; was store: neutral (D10)
-	CharacterView = (LoginViewClass *)View->Unknown_28();
-	Task = (LoginTaskClass *)Get_Character_View()->Unknown14->Unknown_08();
+	CharacterView = View->Unknown_28();
+	Task = Get_Character_View()->Unknown14->Unknown_08();
 	Get_Task()->Close_Global_Connection();
 	Get_Task()->Unknown_64();
 	InterfaceSortScopeClass scope(this);
@@ -347,9 +347,9 @@ LoginInterface::LoginInterface(UIViewClass *view, LayerClass *layer) :
 	PasswordGadget->Set_Text("", 0);
 	PasswordGadget->Unknown_28(Layer);
 	Unknown64.Unknown_6870E0(PasswordGadget, 8, View, 1, 1);
-	((ControlKeyListClass *)Unknown4C)->Add(KernelEventClass(0x1B), (void *)5);
-	((ControlKeyListClass *)Unknown4C)->Add(KernelEventClass(0x0D), (void *)3);
-	((ControlKeyListClass *)Unknown4C)->Add(KernelEventClass(0x09), (void *)9);
+	KeyList.Add(KernelEventClass(0x1B), (void *)5);
+	KeyList.Add(KernelEventClass(0x0D), (void *)3);
+	KeyList.Add(KernelEventClass(0x09), (void *)9);
 	RefCountPtr<FontSys> banner = TheFontManager->Unknown_6D2700("Banner_fe01a", model);
 	RefCountPtr<FontSys> demo = TheFontManager->Unknown_6D2700("DemoBanner_fe01a", model);
 	if (Unknown_5FADE0()) {

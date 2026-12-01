@@ -148,7 +148,7 @@ public:
 	int IsActive;										// +0x148: 1 while active (slots +0x58 / +0x5C)	// NAME 3 agree qwen+sonnet; was Unknown148
 	int Unknown14C;										// +0x14C
 	bool WarpAvailable;									// +0x150	// NAME 3 agree qwen+sonnet; was Unknown150
-	void *SpeedDisplay;									// +0x154 ('SpeedDisplay': the font manager's 0x6D25D0)	// NAME 3 agree qwen+sonnet; was Unknown154
+	FontSys *SpeedDisplay;									// +0x154 ('SpeedDisplay': the font manager's 0x6D25D0)	// NAME 3 agree qwen+sonnet; was Unknown154
 	std::list<RenderObjClass *> DamageEffects;				// +0x158 (constructed with a count of 0)	// NAME 3 agree qwen+sonnet; was Unknown158
 	char Unknown164[0x16C - 0x164];						// +0x164
 	RefCountPtr<RenderObjClass> Unknown16C;				// +0x16C 'throttle_on'

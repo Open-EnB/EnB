@@ -125,7 +125,7 @@ class AABoxClass;
 
 
 
-#define __CHARVIEW_AVSEL_MEMBERS	// charview.h's accessors for ui_avsel.cpp and this file (Peek_Unknown194, Set_Unknown1CD, Get_Unknown3A4, Set_Avatar_Description)
+
 #include "tasks\tsk_login.h"	// LoginTaskClass (the window's +0x90); it includes charview.h
 
 
@@ -473,7 +473,7 @@ static int UIAvatrEnvMaps[3] = { 100003, 100004, 100002 };	// 0xB7B128: the envi
 // 0x5543C0 / 0x554478; the +0x1BC pair's inline constructor holds the AvatarDescriptionClass this / EH state after +0x1C0 as the client
 // 0x553AF0
 AvatarCreationInterface::AvatarCreationInterface(UIViewClass *view, LayerClass *layer, bool keep) :
-	InterfaceClass(view, (int)layer->Peek_Scene()),
+	InterfaceClass(view, layer->Peek_Scene()),
 	Unknown084((UIMeshClass *)layer),
 	Unknown088(3),
 	Unknown08C(NULL),
@@ -514,8 +514,8 @@ AvatarCreationInterface::AvatarCreationInterface(UIViewClass *view, LayerClass *
 		Unknown184[i] = Vector2(0.5f, 0.5f);
 
 	}
-	Unknown08C = (CharacterViewClass *)View->Unknown_28();
-	Unknown090 = (LoginTaskClass *)Unknown08C->Unknown14->Unknown_08();
+	Unknown08C = View->Unknown_28();
+	Unknown090 = Unknown08C->Unknown14->Unknown_08();
 	InterfaceSortScopeClass sort(this);
 	Unknown08C->Unknown_67A250();
 	Unknown08C->Unknown_67ACE0(0);
@@ -573,8 +573,8 @@ AvatarCreationInterface::AvatarCreationInterface(UIViewClass *view, LayerClass *
 
 
 	Unknown_559900();
-	((ControlKeyListClass *)&Unknown4C)->Add(KernelEventClass(0x1B), (void *)0x3A);
-	((ControlKeyListClass *)&Unknown4C)->Add(KernelEventClass(0x0D), (void *)0xF);
+	KeyList.Add(KernelEventClass(0x1B), (void *)0x3A);
+	KeyList.Add(KernelEventClass(0x0D), (void *)0xF);
 	Unknown_556290();
 	Unknown_5560E0();
 	bool back = (Unknown090->Previous_Step == 6);
@@ -677,9 +677,9 @@ void AvatarCreationInterface::Unknown_60()
 // each ending in its own sound + return (the client's two cross-jumped ButtonClick02 tails 0x555A1B / 0x555AAB,
 // taken by alternate cases); the choices, envmaps and the +0x1CD flag through the view's / chooser's inline
 // accessors (as 0x559010 / 0x5591E0: the six tutorial names' basic_string assign goes out of line as the client's);
-// 0x55A550's bool as false; two dead Peek_Model() reads after the case 0x22 palette site (D272) send the palette
-// helper's model ~RefCountPtr out of line at both palette cases as the client's 0x4740B0 (its palette's stays
-// inline). attempts.py show 0x554E80
+// 0x55A550's bool as false; the helper's model ~RefCountPtr is out of line at both palette cases as the client's
+// 0x4740B0 (its palette's stays inline; the two dead Peek_Model() reads once after case 0x22 are no longer
+// needed: BD1, 2026-11-30). attempts.py show 0x554E80
 // 0x554E80
 bool AvatarCreationInterface::Process_Input(int key)
 {
@@ -801,7 +801,7 @@ bool AvatarCreationInterface::Process_Input(int key)
 			Unknown_55B110(key);
 			SoundLibrary::Play_2D_Sound("ButtonClick02.wav", 2); return(true);
 		case 0x22:
-			Unknown_Set_Palette("fa_skin_color.tga"); Unknown08C->Peek_Model(); Unknown08C->Peek_Model();
+			Unknown_Set_Palette("fa_skin_color.tga");
 			Unknown_55B110(key);
 			SoundLibrary::Play_2D_Sound("ButtonClick02.wav", 2); return(true);
 		case 0x26:
@@ -1376,7 +1376,7 @@ void AvatarCreationInterface::Unknown_Set_Palette(const char *name)
 **
 **	So far (TK6, claim #88): 0x556290 (the body and head pulls made) and 0x556630 (a tab's gadgets and
 **	texts shown or hidden) exact, 0x556B20 (the
-**	tab chosen; NOT EXACT) and the palette helper 0x55C350 it inlines (exact; defined at the end here
+**	tab chosen; exact) and the palette helper 0x55C350 it inlines (exact; defined at the end here
 **	for now, it belongs after the FAIL_IFs of line 2207). The gadgets at +0x98 follow UIAvatrParts
 **	(0xB7AF84, 50 entries: 16 shared, 19 for the head tab, 15 for the body tab). The rest of the file
 **	is not rebuilt; the class is declared only as far as these use it.
@@ -1398,7 +1398,7 @@ void AvatarCreationInterface::Unknown_Set_Palette(const char *name)
 **	0x558170 (a random head type and scale; the type count read into a local first) exact.
 **	0x559F30 (the seven +0x2DC .. +0x2F4 objects deleted, destructor 0x585BF0) exact.
 **	0x55B110 (the button 0x20 .. 0x22 / 0x2A .. 0x2D into +0x1BC, +0x1C0 from the +0x194 object) exact.
-**	CS1 (2026-11-04): 0x55C280 (the flash callback, padded to its FAIL_IF lines) exact; 0x55B2D0 and 0x55BAC0 NOT EXACT (the POC's last avatar-screen gens).
+**	CS1 (2026-11-04): 0x55C280 (the flash callback, padded to its FAIL_IF lines) exact; 0x55B2D0 and 0x55BAC0 (the POC's last avatar-screen gens) exact since.
 */
 
 // Both types read up front, the step as --x < 0; the envmaps through the inline Get_Unknown3A4() (the client's eax / edx)
@@ -1923,12 +1923,12 @@ void AvatarCreationInterface::Unknown_55BFB0()
 	char text[64];
 	_snprintf(text, 0x40, "%d lbs", lbs);
 	FontSys *weight = TheFontManager->Get_Style("weight_var_fe_avatar00", model.Peek());
-	if (strcmp(text, *(const char **)((char *)weight + 0xFC)) != 0) {
+	if (strcmp(text, weight->Info.Text) != 0) {
 		weight->Change_Text(text, 0);
 	}
 	_snprintf(text, 0x40, "%d ft, %d inch", inches / 12, inches % 12);
 	FontSys *height = TheFontManager->Get_Style("height_var_fe_avatar00", model.Peek());
-	if (strcmp(text, *(const char **)((char *)height + 0xFC)) != 0) {
+	if (strcmp(text, height->Info.Text) != 0) {
 		height->Change_Text(text, 0);
 	}
 }

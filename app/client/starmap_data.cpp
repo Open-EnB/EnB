@@ -228,7 +228,7 @@ public:
 	virtual bool Cast_Ray(RayCollisionTestClass &raytest) { return(false); }	// +0xD0 0x7BF450 (not hit by the mouse)
 };
 
-// NOT EXACT: frame and registers (the client keeps 0 in ebx and is_ship on the stack, the old transform above the rotation)
+
 // @0x7BEF50
 void StarmapDataClass::Create_Mesh()
 {

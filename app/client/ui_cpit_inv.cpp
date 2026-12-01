@@ -74,12 +74,12 @@ void UICpitInvClass::Activate()
 
 
 	FAIL_IF(!View) return;
-	Mesh->Unknown_5B9290((SimpleSceneClass *)View->Unknown_50());
+	Mesh->Unknown_5B9290(View->Unknown_50());
 	if (!Unknown0E0) {
 		Unknown_585840();
 	}
 	Unknown0D8->Enable(true);
-	((GadgetListManagerClass *)Client->As_Space_Client()->Unknown1278)->Has_Gadgets(this);
+	Client->As_Space_Client()->GadgetList->Has_Gadgets(this);
 }
 
 // @0x585440

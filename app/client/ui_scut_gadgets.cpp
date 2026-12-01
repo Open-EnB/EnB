@@ -83,7 +83,7 @@ void ShortcutGadgetsInterface::Set_UI(const RefCountPtr<ShortcutInterface> &ui)
 	}
 	ShortcutUI = ui;
 	if (ShortcutUI) {
-		Init_Name((ClientClass *)ShortcutUI->Client);
+		Init_Name(ShortcutUI->Client);
 	}
 }
 
@@ -91,7 +91,7 @@ void ShortcutGadgetsInterface::Set_UI(const RefCountPtr<ShortcutInterface> &ui)
 void ShortcutGadgetsInterface::Clear_UI()
 {
 	if (ShortcutUI) {
-		Init_Name((ClientClass *)ShortcutUI->Client);
+		Init_Name(ShortcutUI->Client);
 		Delete_All();
 		ShortcutUI = NULL;
 	}

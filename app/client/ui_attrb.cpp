@@ -1,6 +1,6 @@
 // Earth & Beyond client (reconstruction): app\Client\ui_attrb.cpp, the character info window's attributes and skill panels. Notes at the
 // end of the file.
-#define __INTRFACE_MEMBERS	// intrface.h's members (the constructor 0x540D30)
+
 #include <stdio.h>
 #include <string.h>
 #include <string>
@@ -99,8 +99,8 @@
 
 
 #include "..\common\chartemplate.h"
-
-
+template<class C> inline C *Unknown_If_Set(C *t) { if (t && t->Unknown70) return(t); return(NULL); }	// NAME 2 builder [t 2 builder]: t when it is set (+0x70), else NULL
+template<class C> inline C *Unknown_Find_Set(DeltaContainer *root, const char *name) { AuxDataName aux_name(name); return(Unknown_If_Set<C>(Unknown_Find_Field<C>(root, aux_name))); }	// NAME 2 builder [root 2 builder, name 2 builder, aux_name 2 builder]: the set field named name; the check one inline level below the find keeps the null merge unthreaded (0x547C20, 0x547FD0)
 // auxdata.h's find, set (+0x70) or changed since (+0x70 above 1), else NULL
 template<class C> inline C *Unknown_Find_Valid(DeltaContainer *root, const char *name) { AuxDataName n(name); C *t = Unknown_Find_Field<C>(root, n); if (t && t->Unknown70) return(t); return(NULL); }	// NAME 1: neutral (D10), as ui_avatar_cust.cpp's
 template<class C> inline C *Unknown_Find_Changed(DeltaContainer *root, const char *name) { AuxDataName n(name); C *t = Unknown_Find_Field<C>(root, n); if (t && t->Unknown70 > 1) return(t); return(NULL); }	// NAME 1: neutral (D10), as ui_avatar_cust.cpp's
@@ -111,7 +111,7 @@ template<class C> inline C *Unknown_FindR(DeltaContainer *const &root, const cha
 
 // @0x546A80
 AttributesPanelClass::AttributesPanelClass(SpaceClientClass *client, RefCountPtr<RenderObjClass> &mesh) :
-	InterfaceClass((ClientClass *)client),
+	InterfaceClass(client),
 	TabMesh(mesh),
 	Experience(NULL),
 	AvatarPip(NULL),
@@ -194,7 +194,7 @@ void AttributesPanelClass::Deactivate()
 void AttributesPanelClass::Unknown_5473B0()
 {
 	if (!UnknownAC) {
-		AvatarPip->Update_Avatar(NULL, ((ClientClass *)Client)->AvatarID, NULL);
+		AvatarPip->Update_Avatar(NULL, Client->AvatarID, NULL);
 	}
 }
 
@@ -224,7 +224,7 @@ bool AttributesPanelClass::Process_Input(int key)
 void AttributesPanelClass::Unknown_547570()
 {
 	if (SkillNamesDatabase::Max_Skill()) {
-		AvatarClass *avatar = Client->As_Space_Client()->Unknown_74C840(((ClientClass *)Client)->Get_Avatar_ID());
+		AvatarClass *avatar = Client->As_Space_Client()->Unknown_74C840(Client->Get_Avatar_ID());	// NAME 2 builder: holds Client->As_Space_Client()->Unknown_74C840(Client->Get_Avatar_ID())
 
 
 
@@ -312,7 +312,7 @@ void AttributesPanelClass::Update_Levels(bool all)
 	}
 }
 
-// NOT EXACT: layout (similarity 0.61: the client keeps the valid branch's null merge, xor eax / test eax, where ours threads it; the logic is the client's; attempts.csv)
+
 // @0x547C20
 void AttributesPanelClass::Update_Credits(bool all)
 {
@@ -320,7 +320,7 @@ void AttributesPanelClass::Update_Credits(bool all)
 	MoneyClass money;
 	DeltaTemplateClass<MoneyClass> *field;
 	if (all) {
-		field = Unknown_Find_Valid<DeltaTemplateClass<MoneyClass> >(aux, "Money");
+		field = Unknown_Find_Set<DeltaTemplateClass<MoneyClass> >(aux, "Money");
 	} else {
 		field = Unknown_Find_Changed<DeltaTemplateClass<MoneyClass> >(aux, "Money");
 		if (!field) return;
@@ -391,15 +391,15 @@ void AttributesPanelClass::Update_Rank(bool all)
 		RankFont->Change_Text("", 0);
 	}
 }
+#pragma auto_inline(on)
 
-template<class C> static inline C *Unknown_Find_Valid_547FD0(DeltaContainer *r, const char *s) { return(Unknown_Find_Valid<C>(r, s)); }	// NAME 1: neutral (D10): extra inline layer keeps 0x547FD0's valid null merge unthreaded
 // @0x547FD0
 void AttributesPanelClass::Update_XP_Debt(bool all)
 {
 	DeltaContainer *aux = (DeltaContainer *)Client->As_Space_Client()->AuxData;
 	DeltaTemplateClass<int> *debt;
 	if (all) {
-		debt = Unknown_Find_Valid_547FD0<DeltaTemplateClass<int> >(aux, "XPDebt");
+		debt = Unknown_Find_Set<DeltaTemplateClass<int> >(aux, "XPDebt");
 	} else {
 		debt = Unknown_Find_Changed<DeltaTemplateClass<int> >(aux, "XPDebt");
 		if (!debt) return;
@@ -412,7 +412,7 @@ void AttributesPanelClass::Update_XP_Debt(bool all)
 	}
 	UnknownA4->Change_Text(text, 0); UnknownA4.Peek(); UnknownA4.Peek();	// D272: two dead reads push only the valid branch's Cast out of line
 }
-#pragma auto_inline(on)
+
 
 /*
 **	Notes (AT2, 2026-11-06)
@@ -428,13 +428,13 @@ void AttributesPanelClass::Update_XP_Debt(bool all)
 **	them. The forms that matter: the root by reference for 0x547E40 (it reads the avatar's +0x88 again after each
 **	AuxDataName), plain roots elsewhere; 0x547570 reads the id through ClientClass::Get_Avatar_ID(); 0x5477C0 takes the
 **	experience display's +0x04 into a local before the compare (the inline getter costs the third find's inlining);
-**	auto_inline(off) around 0x547E40 / 0x547FD0 keeps them out of 0x5472F0 / 0x5473F0 as the client has them. NOT EXACT
-**	0x547C20 (layout) and 0x547FD0 (inline budget): attempts.csv. PS (run 2026-11-18): the object ends at 0x54825F (CRT
+**	auto_inline(off) around 0x547E40 keeps it out of 0x5472F0 / 0x5473F0 as the client has it (0x547FD0 stays out of line without it). 0x547C20
+**	and 0x547FD0 find their valid field through Unknown_Find_Set (NX3, 2026-11-30). PS (run 2026-11-18): the object ends at 0x54825F (CRT
 **	entries 223-225: permstr.h's static, <string>'s initialiser 0x548190, the numbering 0x548210); permstr.h's static
 **	0x548260 opens the next object, so the skill panel below now lives in ui_attrb_skill_panel.cpp. Then the skill panel at ui_attrb_skills.cpp's
 **	+0xFC (SkillPanelClass): the constructor 0x5482B0, the deleting destructor 0x548410, the destructor 0x548440, slots
-**	+0x54 0x548610 and +0x68 0x548C50, 0x5494E0 exact (auto_inline(off) around it: 0x548D60 calls it out of line); 0x548D60
-**	(the selected skill's texts, called by ui_attrb_skills.cpp) NOT EXACT: the title's colour stores (tried: Vector3
+**	+0x54 0x548610 and +0x68 0x548C50, 0x5494E0 exact (written as if / else, 0x548D60 calls it out of line); 0x548D60
+**	(the selected skill's texts, called by ui_attrb_skills.cpp) exact (ui_attrb_skill_panel.cpp's ledger row; tried for the title's colour stores: Vector3
 **	assignment, Set, a FontSys pointer helper, a reference to +0x494, a local pointer, memcpy, a chained Set returning the
 **	struct; attempts.csv). Its flags are bit fields read through bool accessors (the client's word load, shr, test 1;
 **	plain shifts or bare bit fields give a byte test), the last call's argument an if / else of two calls. pkskill.h's inline ~SkillPacketClass 0x548D40 is emitted here between them. After the slots: the adjustor

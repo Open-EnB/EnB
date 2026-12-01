@@ -9,7 +9,7 @@
 #include "..\shared\auth_product.h"
 // 0x53D250
 DebrisInterfaceClass::DebrisInterfaceClass(UIViewClass *view, SimpleSceneClass *scene, INIClass &ini) :
-	InterfaceClass(view, (int)scene),
+	InterfaceClass(view, (SceneClass *)scene),
 	Mode(0)
 {
 	char section[256];

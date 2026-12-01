@@ -1178,7 +1178,7 @@ void StarmapPIPClass::Unknown_7C1C50(ClientObjectClass *target, ClientObjectClas
 }
 
 
-// NOT EXACT: written from the pseudocode (D64), functional
+// (the scene through InterfaceClass's inline Peek_Scene() at all three Adds: a plain Interface->Scene turns the later vtable loads' eax / edx)
 // @0x7C2060
 void StarmapPIPClass::Set_Coords_Mode(int mode)
 {
@@ -1196,13 +1196,13 @@ void StarmapPIPClass::Set_Coords_Mode(int mode)
 	} else if (mode > 0 && mode <= 2) {
 		LocalInterfaceSort sort(Interface.Peek());
 		if (!XPos->Peek_Scene()) {
-			XPos->Add((SceneClass *)Interface->Unknown44);
+			XPos->Add(Interface->Peek_Scene());
 		}
 		if (!YPos->Peek_Scene()) {
-			YPos->Add((SceneClass *)Interface->Unknown44);
+			YPos->Add(Interface->Peek_Scene());
 		}
 		if (!ZPos->Peek_Scene()) {
-			ZPos->Add((SceneClass *)Interface->Unknown44);
+			ZPos->Add(Interface->Peek_Scene());
 		}
 	} else {
 		if (XPos->Peek_Scene()) {
@@ -1375,9 +1375,9 @@ void StarmapPIPClass::Clear_Paths()
 **	Exact: 0x7BF870, 0x7BF8A0, 0x7BF8D0, 0x7BF900, 0x7BF930, 0x7BFF20, 0x7C01C0, 0x7C0240, 0x7C0330, 0x7C0620, 0x7C0910,
 **	0x7C0AF0, 0x7C0BC0, 0x7C0D40, 0x7C0D70, 0x7C0EA0, 0x7C0EE0, 0x7C0FA0, 0x7C1060, 0x7C10D0, 0x7C1120, 0x7C1200, 0x7C1280,
 **	0x7C1350, 0x7C1510, 0x7C1770, 0x7C1A90, 0x7C1B70, 0x7C1C30, 0x7C1C50, 0x7C2280, 0x7C2340, 0x7C25B0, 0x7C2D30, 0x7C3220, 0x7C3720,
-**	0x7C3830, 0x7C3A90. NOT EXACT (D64, functional; attempts.csv): 0x7C0260 (MapPIPClass's slot +0x20 takes an
+**	0x7C3830, 0x7C3A90. NOT EXACT (D64, functional; attempts.csv): 0x7C0260 now exact (MapPIPClass's slot +0x20 took an
 **	int, the client tests a byte), 0x7C0440 (the else block's store order), 0x7C0C80 now exact (its max is a
-**	double compare, O5), 0x7C2060 (registers, order); 0x7C2850 exact (Get_Group_Info, Is_Grouped's locals); 0x7C2760 exact (Find_Set_Field's instance spelled out with four dead reads). 0x7C1770 exact with t.Y * diff.Y written diff.Y * t.Y
+**	double compare, O5), 0x7C2060 now exact (the scene through InterfaceClass's Peek_Scene(), FX3); 0x7C2850 exact (Get_Group_Info, Is_Grouped's locals); 0x7C2760 exact (Find_Set_Field's instance spelled out with four dead reads). 0x7C1770 exact with t.Y * diff.Y written diff.Y * t.Y
 **	(the operand order picks the slots; +0x68..+0x70 is one Vector3, copied whole). Not rebuilt: 0x7C2DA0-0x7C30E0 (template instances; the POC and
 **	clienttest get them from generated stubs).
 */

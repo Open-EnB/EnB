@@ -7,6 +7,7 @@
 #include <vector>
 
 class SubsRequestClass;
+class RegistrationCallbackClass;
 
 class Sub14CClass {  // NAME 1 [Sub14CClass]: vtable 0xAF7130 (0x5F03B0, _purecall, the shared 0x5F0170 / 0x5F0280 / 0x5F02A0)
 public:
@@ -23,7 +24,7 @@ public:
 	virtual std::string Slot10() { return std::string(""); }  // NAME 1 [Slot10]: slot 0x28, 0x5F0170
 	virtual int Slot11() = 0;  // NAME 1 [Slot11]: slot 0x2C (0x5FB950 hands its result to slot 0x30)
 	virtual const char *Get_Status_Text(int arg) = 0;  // NAME 3 agree qwen+sonnet; was Slot12: slot 0x30
-	virtual bool Slot13(SubsRequestClass *request, int callback) = 0;  // NAME 1 [Slot13, request, callback]: slot 0x34, sends the request (the request functions' last call; 0x7E1290)
+	virtual bool Slot13(SubsRequestClass *request, RegistrationCallbackClass *callback) = 0;  // NAME 1 neutral [request 1, callback 2]: slot 0x34, sends the request (the request functions' last call; 0x7E1290)
 	virtual void Slot14() {}  // NAME 1 [Slot14]: slot 0x38, 0x5F0280
 	virtual std::string Slot15() { return std::string(""); }  // NAME 1 [Slot15]: slot 0x3C, 0x5F02A0
 	virtual std::string Get_Root_Element() = 0;  // NAME 3 agree qwen+sonnet; was Slot16: slot 0x40, the reply's root element (0x7D1AC0: "" when there is none; 0x7E15B0)
@@ -220,7 +221,7 @@ public:
 	RegistrationUnknown3C4Struct Unknown_7D21C0();	// 0x7D21C0 (the 'get-acctinfo' reply and its alt names; 0x600000; copy constructor 0x7D2690)
 	void Read_Billing_Info(RegistrationUnknown478Struct *info, const char *path, int index);	// 0x7CF880 (one 'billing-info')	// NAME 3 agree qwen+sonnet; was Unknown_7CF880
 	RegistrationUnknown478Struct Unknown_7D28B0();	// 0x7D28B0 (the 'get-billing-info' reply; 0x600000)
-	bool Update_Billing_Info(const char *a, const char *b, RegistrationUnknown478Struct *info, bool d, int callback);	// 0x7D6180 ('updateBillingInfo'; 0x600000)	// NAME 3 agree qwen+sonnet; was Unknown_7D6180
+	bool Update_Billing_Info(const char *a, const char *b, RegistrationUnknown478Struct *info, bool d, RegistrationCallbackClass *callback);	// 0x7D6180 ('updateBillingInfo'; 0x600000)	// NAME 3 agree qwen+sonnet [a 1, b 1, info 1, d 1, callback 2]; was Unknown_7D6180
 	void Read_Pricing_Selection(RegistrationUnknown578Struct *entry, const char *path, int index);	// 0x7CFEA0 (one 'pricing-selection')  // NAME 3 agree qwen+sonnet [entry 1 neutral, path 1 neutral, index 1 neutral]; was Unknown_7CFEA0: what they are
 	void Read_Bundle(SubsBundleStruct *bundle, const char *path, int index);	// 0x7D0350 (one 'bundle')	// NAME 3 agree qwen+sonnet; was Unknown_7D0350
 	void Read_Game_Feature(SubsGameFeatureStruct *feature, const char *path, int index);	// 0x7D0610 (one 'game-feature')	// NAME 3 agree qwen+sonnet; was Unknown_7D0610
@@ -235,26 +236,26 @@ public:
 	std::vector<SubsBundleStruct> Unknown_7D3960();	// 0x7D3960 (the 'bundle' lists; no callers)
 	std::vector<RegistrationUnknown568Struct> Unknown_7D3CC0();	// 0x7D3CC0 (the 'subscription-info' list; 0x600000)
 	std::vector<RegistrationUnknown5A8Struct> Unknown_7D4530();	// 0x7D4530 (the 'credit-card' types; 0x600000)
-	bool Unknown_7D47F0(const char *a, const char *b, const char *c, int callback);	// 0x7D47F0 ('getAcctInfo')
-	bool Unknown_7D5CE0(const char *a, const char *b, int callback);	// 0x7D5CE0 ('getBillingInfo')
-	bool Change_Password(const char *a, const char *b, const char *c, bool d, int callback);	// 0x7D6A60 ('changePassword')	// NAME 3 agree qwen+sonnet; was Unknown_7D6A60
-	bool Send_Password(const char *a, int callback);	// 0x7D6FE0 ('sendPassword')	// NAME 3 agree qwen+sonnet; was Unknown_7D6FE0
-	bool Send_Screenname(const char *a, int callback);	// 0x7D7480 ('sendScreenname')	// NAME 3 agree qwen+sonnet; was Unknown_7D7480
-	bool Auth_AOL_Screen_Name(const char *a, const char *b, int callback);	// 0x7D7920 ('authAOLScreenName')	// NAME 3 agree qwen+sonnet; was Unknown_7D7920
-	bool Login(const char *a, const char *b, const char *c, int callback);	// 0x7D7E10 ('login')	// NAME 3 agree qwen+sonnet; was Unknown_7D7E10
-	bool Is_Paying_Subscriber(const char *a, const char *b, const char *c, int callback);	// 0x7D8380 ('isPayingSubscriber')	// NAME 3 agree qwen+sonnet; was Unknown_7D8380
-	bool Get_Pricing_Selection(const char *a, int callback);	// 0x7D88C0 ('getPricingSelection')	// NAME 3 agree qwen+sonnet; was Unknown_7D88C0
-	bool Get_Pricing_Selections_By_Bundle(const char *a, const char *b, const char *c, int callback);	// 0x7D8D60 ('getPricingSelectionsByBundle')	// NAME 3 agree qwen+sonnet; was Unknown_7D8D60
-	bool Get_Pricing_Selections_By_Code(const char *a, const char *b, int callback);	// 0x7D92A0 ('getPricingSelectionsByCode')	// NAME 3 agree qwen+sonnet; was Unknown_7D92A0
-	bool Unknown_7D9E20(const char *a, int callback);	// 0x7D9E20 ('getActiveBundles')
-	bool Unknown_7DA2C0(const char *a, int callback);	// 0x7DA2C0 ('getAllBundlesByGame')
-	bool Unknown_7DA760(const char *a, const char *b, const char *c, const char *d, int callback);	// 0x7DA760 ('getSubscriptionInfo')
-	bool Suspend_Entitlement(const char *a, const char *b, const char *c, bool d, int callback);	// 0x7DAD50 ('suspendEntitlement')	// NAME 3 agree qwen+sonnet; was Unknown_7DAD50
-	bool Unknown_7DB2D0(const char *a, const char *b, const char *c, bool d, int callback);	// 0x7DB2D0 ('stopBilling')
-	bool Unknown_7DB850(const char *a, const char *b, const char *c, int callback);	// 0x7DB850 ('getCreditCardTypeList')  // NAME 1 [a, b, c, d, callback]: neutral (the keys they fill)
-	bool Unknown_7D4E30(const char *a, const char *b, RegistrationUnknown3C4Struct *info, const char *c, bool d, int e, int f);	// 0x7D4E30 ('addAcctInfo')  // NAME 1 [a, b, info, c, d, e, f]: neutral
-	bool Unknown_7D5600(const char *a, const char *b, RegistrationUnknown3C4Struct *info, bool d, int e);	// 0x7D5600  // NAME 1 [a, b, info, d, e]: neutral
-	bool Apply_Pricing_Selection(const char *a, const char *b, const char *c, int payment_type, const char *code, const char *gt_pricing, const char *gt_code, bool send_email, int f);	// 0x7D9790 ('payment_type' itoa, 'gt_pricing_selection_id', 'gt_validation_code', 'send_email')  // NAME 3 agree qwen+sonnet [a 1 neutral, b 1 neutral, c 1 neutral, payment_type 1 neutral, code 1 neutral, gt_pricing 1 neutral, gt_code 1 neutral, send_email 1 neutral, f 1 neutral]; was Unknown_7D9790: the request keys they fill
+	bool Unknown_7D47F0(const char *a, const char *b, const char *c, RegistrationCallbackClass *callback);	// 0x7D47F0 ('getAcctInfo')	// NAME 1 neutral [a 1, b 1, c 1, callback 2]
+	bool Unknown_7D5CE0(const char *a, const char *b, RegistrationCallbackClass *callback);	// 0x7D5CE0 ('getBillingInfo')	// NAME 1 neutral [a 1, b 1, callback 2]
+	bool Change_Password(const char *a, const char *b, const char *c, bool d, RegistrationCallbackClass *callback);	// 0x7D6A60 ('changePassword')	// NAME 3 agree qwen+sonnet [a 1, b 1, c 1, d 1, callback 2]; was Unknown_7D6A60
+	bool Send_Password(const char *a, RegistrationCallbackClass *callback);	// 0x7D6FE0 ('sendPassword')	// NAME 3 agree qwen+sonnet [a 1, callback 2]; was Unknown_7D6FE0
+	bool Send_Screenname(const char *a, RegistrationCallbackClass *callback);	// 0x7D7480 ('sendScreenname')	// NAME 3 agree qwen+sonnet [a 1, callback 2]; was Unknown_7D7480
+	bool Auth_AOL_Screen_Name(const char *a, const char *b, RegistrationCallbackClass *callback);	// 0x7D7920 ('authAOLScreenName')	// NAME 3 agree qwen+sonnet [a 1, b 1, callback 2]; was Unknown_7D7920
+	bool Login(const char *a, const char *b, const char *c, RegistrationCallbackClass *callback);	// 0x7D7E10 ('login')	// NAME 3 agree qwen+sonnet [a 1, b 1, c 1, callback 2]; was Unknown_7D7E10
+	bool Is_Paying_Subscriber(const char *a, const char *b, const char *c, RegistrationCallbackClass *callback);	// 0x7D8380 ('isPayingSubscriber')	// NAME 3 agree qwen+sonnet [a 1, b 1, c 1, callback 2]; was Unknown_7D8380
+	bool Get_Pricing_Selection(const char *a, RegistrationCallbackClass *callback);	// 0x7D88C0 ('getPricingSelection')	// NAME 3 agree qwen+sonnet [a 1, callback 2]; was Unknown_7D88C0
+	bool Get_Pricing_Selections_By_Bundle(const char *a, const char *b, const char *c, RegistrationCallbackClass *callback);	// 0x7D8D60 ('getPricingSelectionsByBundle')	// NAME 3 agree qwen+sonnet [a 1, b 1, c 1, callback 2]; was Unknown_7D8D60
+	bool Get_Pricing_Selections_By_Code(const char *a, const char *b, RegistrationCallbackClass *callback);	// 0x7D92A0 ('getPricingSelectionsByCode')	// NAME 3 agree qwen+sonnet [a 1, b 1, callback 2]; was Unknown_7D92A0
+	bool Unknown_7D9E20(const char *a, RegistrationCallbackClass *callback);	// 0x7D9E20 ('getActiveBundles')	// NAME 1 neutral [a 1, callback 2]
+	bool Unknown_7DA2C0(const char *a, RegistrationCallbackClass *callback);	// 0x7DA2C0 ('getAllBundlesByGame')	// NAME 1 neutral [a 1, callback 2]
+	bool Unknown_7DA760(const char *a, const char *b, const char *c, const char *d, RegistrationCallbackClass *callback);	// 0x7DA760 ('getSubscriptionInfo')	// NAME 1 neutral [a 1, b 1, c 1, d 1, callback 2]
+	bool Suspend_Entitlement(const char *a, const char *b, const char *c, bool d, RegistrationCallbackClass *callback);	// 0x7DAD50 ('suspendEntitlement')	// NAME 3 agree qwen+sonnet [a 1, b 1, c 1, d 1, callback 2]; was Unknown_7DAD50
+	bool Unknown_7DB2D0(const char *a, const char *b, const char *c, bool d, RegistrationCallbackClass *callback);	// 0x7DB2D0 ('stopBilling')	// NAME 1 neutral [a 1, b 1, c 1, d 1, callback 2]
+	bool Unknown_7DB850(const char *a, const char *b, const char *c, RegistrationCallbackClass *callback);	// 0x7DB850 ('getCreditCardTypeList')  // NAME 1 neutral [a 1, b 1, c 1, callback 2]: neutral (the keys they fill)
+	bool Unknown_7D4E30(const char *a, const char *b, RegistrationUnknown3C4Struct *info, const char *c, bool d, int e, RegistrationCallbackClass *callback);	// 0x7D4E30 ('addAcctInfo')  // NAME 1 neutral [a 1, b 1, info 1, c 1, d 1, e 1, callback 2]: neutral
+	bool Unknown_7D5600(const char *a, const char *b, RegistrationUnknown3C4Struct *info, bool d, RegistrationCallbackClass *callback);	// 0x7D5600  // NAME 1 neutral [a 1, b 1, info 1, d 1, callback 2]: neutral
+	bool Apply_Pricing_Selection(const char *a, const char *b, const char *c, int payment_type, const char *code, const char *gt_pricing, const char *gt_code, bool send_email, RegistrationCallbackClass *callback);	// 0x7D9790 ('payment_type' itoa, 'gt_pricing_selection_id', 'gt_validation_code', 'send_email')  // NAME 3 agree qwen+sonnet [a 1, b 1, c 1, payment_type 1, code 1, gt_pricing 1, gt_code 1, send_email 1, callback 2]; was Unknown_7D9790: the request keys they fill
 
 	char Unknown04;
 };
@@ -283,7 +284,7 @@ public:
 extern std::string Unknown_BE8AA0;	// NAME 1: neutral (D10): the version
 extern std::string Unknown_BE8AB0;	// NAME 1: neutral (D10): the page
 extern std::string Unknown_BE8AC0;	// NAME 1: neutral (D10): the url
-extern int Unknown_BE8AD4;			// NAME 1: neutral (D10): the callback (the request functions' last argument)
+extern RegistrationCallbackClass *Unknown_BE8AD4;	// NAME 1 neutral: the callback (0x7CEF30 stores its last argument; the request functions' last argument)
 extern Sub14CClass *Unknown_BE8AD8;	// NAME 1: neutral (D10): the reader (slot 0x0C reads the reply, slot 0x34 sends)
 
 #endif // UNKNOWN_7CEF30_H
