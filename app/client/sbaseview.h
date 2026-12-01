@@ -17,7 +17,7 @@
 #include "matrix3d.h"
 #include "..\shared\unknown_490900.h"
 #include <list>		// the starbase interface's lists
-#include <hash_map.h>	// SGI's _Bucket_allocator (the +0xD4 table's buckets)
+#include <hash_map.h>	// the +0xD4 table
 
 class JobListPacketClass;
 class JobDescriptionPacketClass;
@@ -69,123 +69,13 @@ public:
 
 
 
-// The starbase interface's +0xD4: an SGI hash table of plain nodes (0x18 bytes: the hasher, key test and key getter
-// bytes, the bucket vector, the count), its three-argument constructor 0x643C20 (100 buckets) and destructor 0x633AC0
-// called out of line. A stand-in of hash_map's shape (an inline (n) constructor over the table's three-argument one)
-// until its key and value types are known: as a real std::hash_map<unsigned, int *> ours inlines the table's
-// constructor into 0x6333E0 and calls _M_initialize_buckets out of line (its vector _Ucopy then duplicates 0x644430)
-struct UIStarbaseUnknownD4Hash {};	// NAME 1: neutral (D10): the hasher
-struct UIStarbaseUnknownD4Equal {};	// NAME 1: neutral (D10): the key test
-struct UIStarbaseUnknownD4GetKey {};	// NAME 1: neutral (D10): the key getter (0x643C20 copies a default one's byte)
+// The starbase interface's +0xD4: SGI's hash_map (libs/sgistl) from an avatar id to its starbase avatar. The
+// client's table functions are the SGI table's: the three-argument constructor 0x643C20 (byte for byte
+// buff_database.cpp's 0x6778A0: the next prime of the file's own prime list 0xAF82CC, the buckets' reserve
+// and insert), begin 0x643DF0, find 0x643E60, find_or_insert 0x644A20 (operator[]), resize 0x644C10, clear
+// 0x644AE0, the const iterator's conversion 0x6439B0; the hash is the key itself (div by the bucket count)
 class UIStarbaseUnknownCCClass;
-class UIStarbaseUnknownD4TableClass	// NAME 1: neutral (D10)
-{
-public:
-	typedef std::pair<const unsigned int, UIStarbaseUnknownCCClass *> ValueType;	// SGI's value_type (0x644A20 copies one into a node)  // NAME 1: SGI's
-	struct NodeStruct { NodeStruct *Next; unsigned int Key; UIStarbaseUnknownCCClass *Value; ValueType &Get_Value() { return(*(ValueType *)&Key); } };	// the SGI table's _Node (0x641FA0: the key at +0x04, hashed as itself; the entry at +0x08)  // NAME 1: neutral (D10)
-	struct iterator	// SGI's _Hashtable_iterator, as far as 0x641FA0 walks it  // NAME 1: neutral (D10)
-	{
-		NodeStruct *Cur;	// SGI's _M_cur  // NAME 1: neutral (D10)
-		UIStarbaseUnknownD4TableClass *Table;	// SGI's _M_ht  // NAME 1: neutral (D10)
-		iterator() {}
-		iterator(NodeStruct *n, UIStarbaseUnknownD4TableClass *tab) : Cur(n), Table(tab) {}	// SGI's (end() through it stores the null node as an immediate: 0x643DF0)  // NAME 1 [n, tab]: SGI's
-		bool operator!=(const iterator &it) const { return(Cur != it.Cur); }
-		iterator &operator++()
-		{
-			const NodeStruct *old = Cur;
-			Cur = Cur->Next;
-			if (!Cur) {
-				unsigned int bucket = Table->Bucket_Of(old->Key);
-				while (!Cur && ++bucket < Table->Buckets.size()) {
-					Cur = Table->Buckets[bucket];
-				}
-			}
-			return(*this);
-		}
-		iterator operator++(int) { iterator tmp = *this; ++*this; return(tmp); }
-	};
-	struct const_iterator	// SGI's _Hashtable_const_iterator, as far as 0x63DFE0 uses it  // NAME 1: neutral (D10)
-	{
-		const NodeStruct *Cur;	// SGI's _M_cur  // NAME 1: neutral (D10)
-		const UIStarbaseUnknownD4TableClass *Table;	// SGI's _M_ht  // NAME 1: neutral (D10)
-		const_iterator(const iterator &it);	// 0x6439B0 (out of line in ui_starbase.cpp: 0x63DFE0 converts find's and end()'s)  // NAME 1 [it]: SGI's
-		bool operator==(const const_iterator &it) const { return(Cur == it.Cur); }
-	};
-	iterator begin();	// 0x643DF0 (out of line)
-	ValueType &find_or_insert(const ValueType &obj);	// 0x644A20 (out of line: 0x63CA50's operator[])  // NAME 1 [obj]: SGI's
-	void resize(unsigned int hint);	// 0x644C10 (out of line)  // NAME 1 [hint]: SGI's
-	iterator find(const unsigned int &key);	// 0x643E60 (out of line: 0x6437A0 passes an int, through a temporary)  // NAME 1 [key]: SGI's
-	unsigned int erase(const unsigned int &key)	// SGI's (inline in 0x63D060)  // NAME 1 [key]: SGI's
-	{
-		const unsigned int n = Bucket_Of_Key(key);
-		NodeStruct *first = Buckets[n];
-		unsigned int erased = 0;
-		if (first) {
-			NodeStruct *cur = first;
-			NodeStruct *next = cur->Next;
-			while (next) {
-				if (next->Key == key) {
-					cur->Next = next->Next;
-					operator delete(next);
-					next = cur->Next;
-					++erased;
-					--NumElements;
-				} else {
-					cur = next;
-					next = cur->Next;
-				}
-			}
-			if (first->Key == key) {
-				Buckets[n] = first->Next;
-				operator delete(first);
-				++erased;
-				--NumElements;
-			}
-		}
-		return(erased);
-	}
-	iterator end() { return(iterator(0, this)); }
-	unsigned int Bucket_Of(unsigned int key) const { return(Bucket_Of_Key(key)); }	// SGI's _M_bkt_num (0x641FA0: the vector's size 0x644470 out of line, three layers down)  // NAME 1: neutral (D10)
-	unsigned int Bucket_Of_Key(unsigned int key) const { return(Bucket_Of_Key(key, Buckets.size())); }	// SGI's _M_bkt_num_key  // NAME 1: neutral (D10)
-	unsigned int Bucket_Of_Key(unsigned int key, unsigned int n) const { return(key % n); }	// SGI's _M_bkt_num_key (the hasher: the key itself)  // NAME 1: neutral (D10)
-	UIStarbaseUnknownD4TableClass(unsigned int n, const UIStarbaseUnknownD4Hash &hf, const UIStarbaseUnknownD4Equal &eql);	// 0x643C20  // NAME 1 [n, hf, eql]: the SGI table's
-	unsigned int Next_Size(unsigned int n) const { return(std::__stl_next_prime(n)); }	// SGI's _M_next_size  // NAME 1: neutral (D10)
-	void Initialize_Buckets(unsigned int n)	// SGI's _M_initialize_buckets (inline in 0x643C20)  // NAME 1: neutral (D10)
-	{
-		const unsigned int n_buckets = Next_Size(n);
-		Buckets.reserve(n_buckets);
-		Buckets.insert(Buckets.end(), n_buckets, (NodeStruct *)0);
-		NumElements = 0;
-	}
-	~UIStarbaseUnknownD4TableClass() { clear(); }	// as SGI's (the map's implicit destructor 0x633AC0 inlines it all; 0x633B50 calls clear 0x644AE0 and the vector's 0x643ED0)
-	void clear()	// 0x644AE0 (SGI's)
-	{
-		for (unsigned int i = 0; i < Buckets.size(); ++i) {
-			NodeStruct *cur = Buckets[i];
-			while (cur != 0) {
-				NodeStruct *next = cur->Next;
-				operator delete(cur);
-				cur = next;
-			}
-			Buckets[i] = 0;
-		}
-		NumElements = 0;
-	}
-	UIStarbaseUnknownD4Hash Hash; UIStarbaseUnknownD4Equal Equal; UIStarbaseUnknownD4GetKey GetKey;	// +0x00 / +0x01 / +0x02 (SGI's _M_hash, _M_equals, _M_get_key: 0x643C20 copies their bytes)  // NAME 1: SGI's
-	std::vector<NodeStruct *, std::_Bucket_allocator<NodeStruct *> > Buckets;	// +0x04 (SGI's _M_buckets, its byte allocator: 0x643C20)  // NAME 1: neutral (D10)
-	unsigned int NumElements;	// +0x14 (SGI's _M_num_elements)  // NAME 1: neutral (D10)
-};
-class UIStarbaseUnknownD4Class	// NAME 1: neutral (D10)
-{
-public:
-	explicit UIStarbaseUnknownD4Class(unsigned int n) : Table(n, UIStarbaseUnknownD4Hash(), UIStarbaseUnknownD4Equal()) {}	// NAME 1 [n]: the SGI map's
-	UIStarbaseUnknownD4TableClass Table;	// +0x00  // NAME 1: neutral (D10)
-	UIStarbaseUnknownD4TableClass::iterator begin() { return(Table.begin()); }	// hash_map's (0x641FA0)
-	UIStarbaseUnknownD4TableClass::iterator end() { return(Table.end()); }	// hash_map's
-	UIStarbaseUnknownD4TableClass::iterator find(const unsigned int &key) { return(Table.find(key)); }	// hash_map's (0x6437A0)  // NAME 1 [key]: SGI's
-	UIStarbaseUnknownCCClass *&operator[](const unsigned int &key) { return(Table.find_or_insert(UIStarbaseUnknownD4TableClass::ValueType(key, (UIStarbaseUnknownCCClass *)0)).second); }	// hash_map's (0x63CA50)  // NAME 1 [key]: SGI's
-	unsigned int erase(const unsigned int &key) { return(Table.erase(key)); }	// hash_map's (0x63D060)  // NAME 1 [key]: SGI's
-};
+typedef std::hash_map<unsigned int, UIStarbaseUnknownCCClass *> UIStarbaseUnknownD4Map;	// NAME 1 neutral: named by the +0xD4 member it types
 // What the starbase interface's +0xCC and +0x13C point to (ui_starbase.cpp's class with the destructor 0x632E50: RefCountPtrs at +0x04, +0x0C, ...)
 class UIStarbaseUnknownCCClass	// NAME 1: neutral (D10)
 {
@@ -251,7 +141,7 @@ public:
 	GadgetClass *UnknownB8;	// +0xB8 (0x63A100 tests its +0x2C bits 2 and 4)
 	RefCountPtr<RenderObjClass> ExtraBones;	// +0xBC (the constructor's '%sextra_%s' model, added to the mesh's model; 0x634140's wall terminals and ship_extents00)  // NAME 2 builder: 0x634140's G_ASSERT 'ExtraBones' (l.862)
 	struct UnknownC0Struct { UnknownC0Struct() : A(-1), B(-1), C(-1), D(0), E(0) {} int A, B, C; UIStarbaseUnknownCCClass *D; int E; } UnknownC0;	// +0xC0 (-1, -1, -1, 0, 0: as a struct with its own constructor its stores follow the table's arguments, as the client's; five ints in the list come before them)  // NAME 1: neutral (D10)
-	UIStarbaseUnknownD4Class UnknownD4;	// +0xD4 (100 buckets)
+	UIStarbaseUnknownD4Map UnknownD4;	// +0xD4 (100 buckets)  // NAME 1 neutral: the avatars by id; offset name kept (shared header)
 	std::list<UIStarbaseUnknownECStruct *> UnknownEC;	// +0xEC (destructor 0x6439E0: plain elements; 0x63CF30 adds { id, 0 }, 0x63E770 ages them, 0x63E8F0 finds an id)  // NAME 1: neutral (D10)
 	GadgetClass *UnknownF8[4];	// +0xF8 (0x641FA0: gadgets with a model at +0x30)
 	RefCountPtr<RenderObjClass> Unknown108[4];	// +0x108 (vector constructor 0x5464F0 / 0x4740B0)

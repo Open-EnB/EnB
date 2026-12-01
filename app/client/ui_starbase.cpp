@@ -1129,15 +1129,15 @@ void StarbaseInterface::Unknown_63C4B0(RenderObjClass *obj, const char *bone)
 	obj->Set_Transform(tm);
 }
 
-static inline unsigned int Unknown_Bucket_Count(UIStarbaseUnknownD4TableClass &t) { return(t.Buckets.size()); } static inline unsigned int Unknown_Bkt_Num(UIStarbaseUnknownD4TableClass &t, unsigned int key) { return(t.Bucket_Of_Key(key, Unknown_Bucket_Count(t))); } static inline UIStarbaseUnknownD4TableClass::iterator Unknown_Find(UIStarbaseUnknownD4TableClass &t, const unsigned int &key) { const unsigned int n = Unknown_Bkt_Num(t, key); UIStarbaseUnknownD4TableClass::NodeStruct *first; for (first = t.Buckets[n]; first && !(first->Key == key); first = first->Next) {} return(UIStarbaseUnknownD4TableClass::iterator(first, &t)); }	// (SGI's bucket_count(), _M_bkt_num_key and find (0x643E60) written inline: 0x63D280 inlines find with the buckets size() 0x644470 out of line, one layer deeper)  // NAME 1: neutral (D10)
+
 // 0x63D280
 UIStarbaseUnknownCCClass *StarbaseInterface::Unknown_63D280(unsigned int id)
 {
-	UIStarbaseUnknownD4TableClass::iterator found = Unknown_Find(UnknownD4.Table, id);
-	UnknownD4.end(); UnknownD4.end(); UnknownD4.end(); return(found.Cur ? found.Cur->Value : NULL);	// D272: 3 dead end() reads (the client's map accessor) send find's size() out of line
+	UIStarbaseUnknownD4Map::iterator found = UnknownD4.find(id);	// NAME 2 builder
+	return(found != UnknownD4.end() ? (*found).second : NULL);	// (find inlined, its buckets' size() 0x644470 called)
 }
 
-static inline UIStarbaseUnknownD4TableClass::iterator Unknown_Begin_Counted(UIStarbaseUnknownD4TableClass &t) { for (unsigned int n = 0; n < Unknown_Bucket_Count(t); ++n) { if (t.Buckets[n]) { return(UIStarbaseUnknownD4TableClass::iterator(t.Buckets[n], &t)); } } return(t.end()); }	// (0x643DF0 (begin()) written inline over the bucket count: 0x63AAF0 inlines begin with the buckets size() 0x644470 out of line)  // NAME 1: neutral (D10)
+
 // 0x63AAF0
 void StarbaseInterface::Unknown_63AAF0()
 {
@@ -1158,9 +1158,9 @@ void StarbaseInterface::Unknown_63AAF0()
 			}
 		}
 	}
-	UIStarbaseUnknownD4TableClass::iterator it;
-	for (it = Unknown_Begin_Counted(UnknownD4.Table); it != UnknownD4.end(); ++it) {
-		UIStarbaseUnknownCCClass *savatar = it.Cur->Value;
+	UIStarbaseUnknownD4Map::iterator it;	// NAME 2 builder
+	for (it = UnknownD4.begin(); it != UnknownD4.end(); ++it) {
+		UIStarbaseUnknownCCClass *savatar = (*it).second;	// NAME 2 builder
 		savatar->Avatar->Unknown_1C4();
 		Unknown_640F50(savatar->Avatar.Peek());
 	}
@@ -1277,10 +1277,10 @@ void StarbaseInterface::Unknown_63C590()
 
 				open = true;
 			} else {
-				UIStarbaseUnknownD4TableClass::iterator it;
+				UIStarbaseUnknownD4Map::iterator it;	// NAME 2 builder
 				for (it = UnknownD4.begin(); it != UnknownD4.end(); ++it) {
-					if (Unknown_63BA70(it.Cur->Value->Avatar.Peek(), ((RenderObjGadgetClass *)Unknown118[i])->Peek_Render_Obj(), 10.0f)) {
-						UnknownD4.Table.Buckets.size();	// D272: a dead read; the client calls the buckets' size() (0x644470) out of line in the inlined increment
+					if (Unknown_63BA70((*it).second->Avatar.Peek(), ((RenderObjGadgetClass *)Unknown118[i])->Peek_Render_Obj(), 10.0f)) {
+
 
 						open = true;
 						break;
@@ -1868,7 +1868,7 @@ void StarbaseInterface::Unknown_6390A0()
 
 
 
-static inline UIStarbaseUnknownD4TableClass::iterator Unknown_Begin(UIStarbaseUnknownD4TableClass &t) { for (unsigned int n = 0; n < t.Buckets.size(); ++n) { if (t.Buckets[n]) { return(UIStarbaseUnknownD4TableClass::iterator(t.Buckets[n], &t)); } } return(t.end()); } static inline bool Unknown_Is_Shown(GadgetClass *gadget) { return(gadget->Is_Mouse_Over() ? gadget->Unknown2C_04 : false); }	// (Unknown_Begin: 0x643DF0 (begin()) written inline for 0x639630's lit loop, which inlines it where the unlit loop calls it; Unknown_Is_Shown: inline in 0x63A100 and 0x639630, bit 2 tested, bit 4 returned as the value: and eax, 1; test al, al)  // NAME 1: neutral (D10)
+static inline bool Unknown_Is_Shown(GadgetClass *gadget) { return(gadget->Is_Mouse_Over() ? gadget->Unknown2C_04 : false); }	// (Unknown_Is_Shown: inline in 0x63A100 and 0x639630, bit 2 tested, bit 4 returned as the value: and eax, 1; test al, al)  // NAME 1 neutral [gadget 2]: (D10)
 // NOT EXACT: 0x639630, functional (register: the lit loop's last Unknown_40(false) through ebp where the client loads ecx; frame 0x28 as the client; O4, UB)
 // 0x639630 (0x638390's frame: the doors', exit's, terminals', NPCs' and avatars' gadgets lit and their tooltips and
 // cursors while the own avatar stands within reach of them; all unlit while it cannot act)
@@ -1898,9 +1898,9 @@ void StarbaseInterface::Unknown_639630()
 				Unknown13C[i]->Unknown14->Enable(false);
 			}
 		}
-		UIStarbaseUnknownD4TableClass::iterator it;
+		UIStarbaseUnknownD4Map::iterator it;	// NAME 2 builder
 		for (it = UnknownD4.begin(); it != UnknownD4.end(); ++it) {
-			UIStarbaseUnknownCCClass *savatar = it.Cur->Value;
+			UIStarbaseUnknownCCClass *savatar = (*it).second;	// NAME 2 builder
 			FAIL_IF(!savatar) continue;
 			if (savatar->Unknown14) {
 				savatar->Unknown14->Enable(false);
@@ -1970,12 +1970,12 @@ void StarbaseInterface::Unknown_639630()
 			}
 		}
 	}
-	UIStarbaseUnknownD4TableClass::iterator it;
+	UIStarbaseUnknownD4Map::iterator it;	// NAME 2 builder
 
 
 
-	for (it = Unknown_Begin(UnknownD4.Table); it != UnknownD4.end(); it++) {
-		UIStarbaseUnknownCCClass *savatar = it.Cur->Value;
+	for (it = UnknownD4.begin(); it != UnknownD4.end(); it++) {
+		UIStarbaseUnknownCCClass *savatar = (*it).second;	// NAME 2 builder
 		FAIL_IF(!savatar) continue;
 		if (savatar->Unknown14) {
 			if (Unknown_Is_Shown(savatar->Unknown14) && Unknown_63BA70(UnknownC0.D->Avatar.Peek(), savatar->Avatar.Peek(), 6.0f)) {
@@ -2316,9 +2316,9 @@ void StarbaseInterface::Unknown_63AC60()
 			Unknown_63F490(Unknown13C[i]);
 		}
 	}
-	UIStarbaseUnknownD4TableClass::iterator it;
+	UIStarbaseUnknownD4Map::iterator it;	// NAME 2 builder
 	for (it = UnknownD4.begin(); it != UnknownD4.end(); ++it) {
-		UIStarbaseUnknownCCClass *savatar = it.Cur->Value;
+		UIStarbaseUnknownCCClass *savatar = (*it).second;	// NAME 2 builder
 		FAIL_IF(!savatar) continue;
 		if (UnknownB0->Unknown_69CCD0()) {
 			if (savatar->NameTag->Unknown440 == 1) {
@@ -2707,9 +2707,9 @@ void StarbaseInterface::Unknown_63B630(int type, int index)
 // 0x63C890
 void StarbaseInterface::Unknown_63C890()
 {
-	UIStarbaseUnknownD4TableClass::iterator it;
+	UIStarbaseUnknownD4Map::iterator it;	// NAME 2 builder
 	for (it = UnknownD4.begin(); it != UnknownD4.end(); ++it) {
-		UIStarbaseUnknownCCClass *savatar = it.Cur->Value;
+		UIStarbaseUnknownCCClass *savatar = (*it).second;	// NAME 2 builder
 		FAIL_IF(!savatar) continue;
 
 		Message_Info("Sbase", "", __FILE__, __LINE__, "(%s) Clearing avatar %s from room %d", UnknownC0.D->Avatar->Desc.First_Name, savatar->Avatar->Desc.First_Name, Room);
@@ -2721,7 +2721,7 @@ void StarbaseInterface::Unknown_63C890()
 		}
 		delete savatar;
 	}
-	UnknownD4.Table.clear();
+	UnknownD4.clear();
 }
 
 
@@ -2830,10 +2830,10 @@ void StarbaseInterface::Unknown_63CA50(int id, const Matrix3D &transform, int fl
 void StarbaseInterface::Unknown_63D060(unsigned int id)
 {
 	Unknown5BB320Class::Deactivate();
-	UIStarbaseUnknownD4TableClass::iterator it;
+	UIStarbaseUnknownD4Map::iterator it;	// NAME 2 builder
 	it = UnknownD4.find(id);
-	if (it.Cur) {
-		UIStarbaseUnknownCCClass *savatar = it.Cur->Value;
+	if (it != UnknownD4.end()) {
+		UIStarbaseUnknownCCClass *savatar = (*it).second;	// NAME 2 builder
 		if (savatar) {
 			Message_Info("Sbase", "", __FILE__, __LINE__, "(%s) Removing avatar %s from room %d", UnknownC0.D->Avatar->Desc.First_Name, savatar->Avatar->Desc.First_Name, Room);
 			savatar->Avatar->Unknown_788EF0();
@@ -2959,7 +2959,7 @@ void StarbaseInterface::Unknown_63DCD0(int facility)
 }
 
 
-// NOT EXACT: 0x63DFE0, functional (frame: 0x50 against the client's 0x54, its three early-out blocks kept in place with their own epilogues where ours merges two at the end; O4; case 3 before case 4: the client's EH states number case 3's packet temporary 0; D4 2026-11-24: every differing region codegen)
+// NOT EXACT: 0x63DFE0, functional (frame: 0x50 against the client's 0x54, its three early-out blocks kept in place with their own epilogues where ours merges two at the end; O4; case 3 before case 4: the client's EH states number case 3's packet temporary 0; D4 2026-11-24: every differing region codegen; BD4: over SGI's hash_map ours inlines both const_iterator conversions the client calls (0x6439B0), find called as the client's)
 // 0x63DFE0 (0x638390's frame: the symbol chat menu's chosen option for the avatar UnknownC0.C: 2 a chat to it, 3 a trade
 // (ACTION 20), 4 ACTION 10)
 void StarbaseInterface::Unknown_63DFE0()
@@ -2969,9 +2969,9 @@ void StarbaseInterface::Unknown_63DFE0()
 			Unknown1F8->Deactivate();
 		}
 		SpaceClientClass *sclient = ((ClientClass *)Client)->As_Space_Client();	// NAME 2 builder
-		UIStarbaseUnknownD4TableClass::const_iterator it = UnknownD4.find(UnknownC0.C);
+		UIStarbaseUnknownD4Map::const_iterator it = UnknownD4.find(UnknownC0.C);	// NAME 2 builder
 		UIStarbaseUnknownCCClass *savatar;
-		if (it == UnknownD4.end() || (savatar = it.Cur->Value) == NULL) {
+		if (it == UnknownD4.end() || (savatar = (*it).second) == NULL) {
 			sclient->Unknown_74D990(0x13, "The player you are interacting with has left the area.", 0);
 			Unknown1F8->Deactivate();
 			return;
@@ -3538,11 +3538,11 @@ void StarbaseInterface::Unknown_63CF30(int avatar_id, int new_room)
 		}
 	}
 	UIStarbaseUnknownECStruct *entry = new UIStarbaseUnknownECStruct(avatar_id);
-	UnknownEC.push_back(entry);
+	UnknownEC.insert(UnknownEC.end(), entry);	// (inlined with its _Construct 0x644B50 called; push_back's extra layer calls insert out of line)
 	if (Room == 0 && new_room == -1) {
-		UIStarbaseUnknownD4TableClass::iterator found = UnknownD4.find(avatar_id);
-		if (found.Cur) {
-			UIStarbaseUnknownCCClass *savatar = found.Cur->Value;
+		UIStarbaseUnknownD4Map::const_iterator found = UnknownD4.find(avatar_id);	// NAME 2 builder
+		if (found != UnknownD4.end()) {
+			UIStarbaseUnknownCCClass *savatar = (*found).second;	// NAME 2 builder
 			if (savatar) {
 				savatar->Avatar->Unknown_788EF0();
 				savatar->Avatar->Unknown_7896B0(3);
@@ -3554,9 +3554,9 @@ void StarbaseInterface::Unknown_63CF30(int avatar_id, int new_room)
 // 0x63D1F0
 void StarbaseInterface::Unknown_63D1F0(int id, Matrix3D transform, int flags)
 {
-	UIStarbaseUnknownD4TableClass::iterator it = UnknownD4.find(id);
-	if (it.Cur) {
-		UIStarbaseUnknownCCClass *savatar = it.Cur->Value;
+	UIStarbaseUnknownD4Map::const_iterator it = UnknownD4.find(id);	// NAME 2 builder
+	if (it != UnknownD4.end()) {
+		UIStarbaseUnknownCCClass *savatar = (*it).second;	// NAME 2 builder
 		if (savatar) {
 			savatar->Avatar->Unknown_788730(transform, true);
 			savatar->Unknown18 = flags;
@@ -3579,11 +3579,11 @@ void StarbaseInterface::Unknown_63E5C0(int avatar_id, float orient, Vector3 *pos
 	}
 	SpaceClientClass *client = ((ClientClass *)Client)->As_Space_Client();	// NAME 2 builder
 	if (client && client->AvatarID != avatar_id) {
-		Matrix3D tm(true);
+		UIStarbaseUnknownD4Map::const_iterator found; Matrix3D tm(true);	// (declared before the matrix: Rotate_Z's x87 order as the client's; a key tie, exact at 48 of 64 key shifts, verify's among them)  // NAME 2 builder [found, tm]
 		tm.Rotate_Z(orient);
 		tm.Set_Translation(*position);
-		UIStarbaseUnknownD4TableClass::iterator found = UnknownD4.find(avatar_id);
-		UIStarbaseUnknownCCClass *savatar = found.Cur ? found.Cur->Value : NULL;
+		found = UnknownD4.find(avatar_id);
+		UIStarbaseUnknownCCClass *savatar = found != UnknownD4.end() ? (*found).second : NULL;	// NAME 2 builder
 		if (!savatar) {
 			if (client->Unknown_74C960(avatar_id)) {
 				Unknown_63CA50(avatar_id, tm, action);
@@ -3859,7 +3859,7 @@ void StarbaseInterface::Unknown_6417D0()
 
 
 
-// NOT EXACT: 0x63E770, functional (order: end() through the const_iterator conversion 0x6439B0 as the client's; order-only since end() builds through the iterator constructor (O7): the same 92 instructions in another order (the frame time's 64-bit stores); SB1, O4)
+// NOT EXACT: 0x63E770, functional (inline budget: over SGI's hash_map ours inlines find and both const_iterator conversions where the client calls find 0x643E60 and end()'s conversion 0x6439B0 (frame 0x14 against 0x24; BD4: iterator / const_iterator / last-first forms all give the same code); with the hand table order-only (SB1, O4))
 // 0x63E770
 void StarbaseInterface::Unknown_63E770()
 {
@@ -3868,9 +3868,9 @@ void StarbaseInterface::Unknown_63E770()
 	while (it != UnknownEC.end()) {
 		UIStarbaseUnknownECStruct *entry = *it;
 		entry->Time += time;
-		UIStarbaseUnknownD4TableClass::iterator found = UnknownD4.find(entry->ID); UIStarbaseUnknownD4TableClass::const_iterator last = UnknownD4.end();
-		if (found.Cur != last.Cur && found.Cur->Value) {
-			AvatarClass *avatar = found.Cur->Value->Avatar.Peek();
+		UIStarbaseUnknownD4Map::const_iterator found = UnknownD4.find(entry->ID);	// NAME 2 builder
+		if (found != UnknownD4.end() && (*found).second) {
+			AvatarClass *avatar = (*found).second->Avatar.Peek();	// NAME 2 builder
 			if (avatar->Unknown318.size() && entry->Time <= 10.0f) {
 				++it;
 				continue;
@@ -3989,9 +3989,9 @@ void StarbaseInterface::Unknown_641FA0()
 				UNKNOWN_DISTANCE(gadget)
 			}
 		}
-		UIStarbaseUnknownD4TableClass::iterator it;
+		UIStarbaseUnknownD4Map::iterator it;	// NAME 2 builder
 		for (it = UnknownD4.begin(); it != UnknownD4.end(); it++) {
-			UIStarbaseUnknownCCClass *savatar = it.Cur->Value;
+			UIStarbaseUnknownCCClass *savatar = (*it).second;	// NAME 2 builder
 			FAIL_IF(!savatar) continue;
 			GadgetClass *gadget = savatar->Unknown14;
 			UNKNOWN_DISTANCE_2(gadget)
@@ -4008,9 +4008,9 @@ void StarbaseInterface::Unknown_641FA0()
 // 0x6425D0
 void StarbaseInterface::Unknown_6425D0(const char *name, const Vector3 &color)
 {
-	UIStarbaseUnknownD4TableClass::iterator it;
-	for (it = UnknownD4.begin(); it.Cur; ++it) {
-		UIStarbaseUnknownCCClass *savatar = it.Cur->Value;
+	UIStarbaseUnknownD4Map::iterator it;	// NAME 2 builder
+	for (it = UnknownD4.begin(); it != UnknownD4.end(); ++it) {
+		UIStarbaseUnknownCCClass *savatar = (*it).second;	// NAME 2 builder
 		FAIL_IF(!savatar) continue;
 		if (stricmp(savatar->Avatar->Desc.First_Name, name) == 0) {
 			savatar->Unknown20 = 2.0f;
@@ -4180,104 +4180,12 @@ void StarbaseInterface::Unknown_6437A0(int unknown, AvatarDescriptionClass *desc
 	FAIL_IF(!sclient) return;
 	sclient->Unknown_74C530(unknown);
 	sclient->Unknown_74C3B0(unknown, *desc);
-	UIStarbaseUnknownD4TableClass::iterator it = UnknownD4.find(unknown);
+	UIStarbaseUnknownD4Map::const_iterator it = UnknownD4.find(unknown);	// NAME 2 builder
 	if (it != UnknownD4.end()) {
-		AvatarClass *avatar = it.Cur->Value->Avatar.Peek();
-		int flags = it.Cur->Value->Unknown18;
+		AvatarClass *avatar = (*it).second->Avatar.Peek();	// NAME 2 builder
+		int flags = (*it).second->Unknown18;	// NAME 2 builder
 		Matrix3D tm = avatar->Get_Transform();
 		Unknown_63D060(unknown);
 		Unknown_63CA50(unknown, tm, flags);
 	}
 }
-
-// Out of line as the client's (auto-inlined into the callers above otherwise, though defined after them)
-#pragma auto_inline(off)
-// 0x6439B0 (SGI's _Hashtable_const_iterator(const iterator &), out of line)
-UIStarbaseUnknownD4TableClass::const_iterator::const_iterator(const iterator &it) :
-	Cur(it.Cur),
-	Table(it.Table)
-{
-}
-
-// @0x00643C20
-// 0x643C20 (SGI's hashtable(n, hf, eql) with _M_initialize_buckets inline: the next prime of the table, the vector's
-// reserve and insert(end(), n, 0) 0x644740)
-UIStarbaseUnknownD4TableClass::UIStarbaseUnknownD4TableClass(unsigned int n, const UIStarbaseUnknownD4Hash &hf, const UIStarbaseUnknownD4Equal &eql) :
-	Hash(hf),
-	Equal(eql),
-	GetKey(UIStarbaseUnknownD4GetKey()),
-	Buckets(),
-	NumElements(0)
-{
-	Initialize_Buckets(n);
-}
-
-// 0x643DF0 (SGI's hashtable::begin, out of line)
-UIStarbaseUnknownD4TableClass::iterator UIStarbaseUnknownD4TableClass::begin()
-{
-	for (unsigned int n = 0; n < Buckets.size(); ++n) {
-		if (Buckets[n]) {
-			return(iterator(Buckets[n], this));
-		}
-	}
-	return(end());
-}
-
-// 0x643E60 (SGI's hashtable::find, out of line)
-UIStarbaseUnknownD4TableClass::iterator UIStarbaseUnknownD4TableClass::find(const unsigned int &key)
-{
-	unsigned int n = Bucket_Of_Key(key);
-	NodeStruct *first;
-	for (first = Buckets[n]; first && !(first->Key == key); first = first->Next) {
-	}
-	iterator it;
-	it.Cur = first;
-	it.Table = this;
-	return(it);
-}
-
-// 0x644A20 (SGI's hashtable::find_or_insert, out of line)
-UIStarbaseUnknownD4TableClass::ValueType &UIStarbaseUnknownD4TableClass::find_or_insert(const ValueType &obj)
-{
-	resize(NumElements + 1);
-	unsigned int n = Bucket_Of_Key(obj.first);
-	NodeStruct *first = Buckets[n];
-	for (NodeStruct *cur = first; cur; cur = cur->Next) {
-		if (cur->Key == obj.first) {
-			return(cur->Get_Value());
-		}
-	}
-	NodeStruct *tmp = (NodeStruct *)operator new(sizeof(NodeStruct));
-	tmp->Next = 0;
-	new ((void *)&tmp->Get_Value()) ValueType(obj);
-	tmp->Next = first;
-	Buckets[n] = tmp;
-	++NumElements;
-	return(tmp->Get_Value());
-}
-
-// 0x644C10 (SGI's hashtable::resize, out of line)
-void UIStarbaseUnknownD4TableClass::resize(unsigned int hint)
-{
-	const unsigned int old_n = Buckets.size();
-	if (hint > old_n) {
-		const unsigned int n = Next_Size(hint);
-		if (n > old_n) {
-			std::vector<NodeStruct *, std::_Bucket_allocator<NodeStruct *> > tmp(n, (NodeStruct *)0);
-			for (unsigned int bucket = 0; bucket < old_n; ++bucket) {
-				NodeStruct *first = Buckets[bucket];
-				while (first) {
-					unsigned int new_bucket = Bucket_Of_Key(first->Key, n);
-					Buckets[bucket] = first->Next;
-					first->Next = tmp[new_bucket];
-					tmp[new_bucket] = first;
-					first = Buckets[bucket];
-				}
-			}
-			Buckets.swap(tmp);
-		}
-	}
-}
-
-
-#pragma auto_inline(on)
