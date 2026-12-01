@@ -351,11 +351,11 @@ void UISliderGadget::Unknown_A4(int top)
 		Screen->Control_Bone(PullBoneIndex, tm, false);
 	}
 }
-// NOT EXACT: 0x675F00 order: the client loads Length * 0.5f before IsHorizontal
+static inline float Half_Track_Length(const UISliderGadget *slider) { return(slider->TrackLength * 0.5f); }	// 0x675F00 reads the half through this layer: the client loads it before the IsHorizontal test  // NAME 2 builder [slider 2 builder]: what it returns
 void UISliderGadget::Unknown_675F00(Vector2 point)
 {
 	Vector3 pos = RObj->Get_Position();
-	float half = TrackLength * 0.5f;
+	float half = Half_Track_Length(this);	// NAME 2 builder: what it holds
 	float start;
 	float value;
 	if (IsHorizontal) {
