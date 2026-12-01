@@ -79,7 +79,7 @@ ChatGadgetClass::~ChatGadgetClass()
 // 0x65CA10
 bool ChatGadgetClass::Unknown_2C(KernelEventClass *event, float x, float y, unsigned int mask)
 {
-	SpaceClientClass *sclient = Client->As_Space_Client();
+	SpaceClientClass *sclient = Client->As_Space_Client();	// NAME 2 builder: the space client (As_Space_Client)
 	if (sclient->LoadingView != NULL && sclient->LoadingView->IsLoading) {
 		return(true);
 	}
@@ -306,7 +306,7 @@ bool ChatGadgetClass::Unknown_2C(KernelEventClass *event, float x, float y, unsi
 // 0x65CCD0
 void ChatGadgetClass::Unknown_65CCD0()
 {
-	SpaceClientClass *sclient = Client->As_Space_Client();
+	SpaceClientClass *sclient = Client->As_Space_Client();	// NAME 2 builder: the space client (As_Space_Client)
 	FAIL_IF(!sclient) return;
 	ChatPanelInterface *chatpanel = sclient->ChatPanel.Peek();
 	int channel = 0;
@@ -470,7 +470,7 @@ void ChatGadgetClass::Unknown_65CCD0()
 // 0x65DE90  // NOT EXACT: functional (D64)
 bool ChatGadgetClass::Unknown_65DE90(KernelEventClass *event)
 {
-	SpaceClientClass *sclient = Client->As_Space_Client();
+	SpaceClientClass *sclient = Client->As_Space_Client();	// NAME 2 builder: the space client (As_Space_Client)
 	FAIL_IF(!sclient) return(false);
 	int key = ControlKeysManager::Get_Key_Id(sclient, ModuleName, *(ControlKeyValueStruct *)event);
 	if (key == -1) {
@@ -613,7 +613,7 @@ bool ChatGadgetClass::Unknown_65E250(int index)
 	FAIL_IF(index < 1) return(false);
 	FAIL_IF(index > NUM_QUICK_MESSAGES) return(false);
 
-	SpaceClientClass *sclient = Client->As_Space_Client();
+	SpaceClientClass *sclient = Client->As_Space_Client();	// NAME 2 builder: the space client (As_Space_Client)
 	FAIL_IF(!sclient) return(false);
 	char message[0x100];
 	char text[0x100];
@@ -641,7 +641,7 @@ bool ChatGadgetClass::Unknown_65E3E0(int index)
 	FAIL_IF(index < 1) return(false);
 	FAIL_IF(index > NUM_QUICK_MESSAGES) return(false);
 
-	SpaceClientClass *sclient = Client->As_Space_Client();
+	SpaceClientClass *sclient = Client->As_Space_Client();	// NAME 2 builder: the space client (As_Space_Client)
 	FAIL_IF(!sclient) return(false);
 	char text[0x100];
 	char section[0x18];
@@ -671,7 +671,7 @@ bool ChatGadgetClass::Insert_Position()
 // 0x65E5E0
 bool ChatGadgetClass::Insert_Target_Position()
 {
-	SpaceClientClass *sclient = Client->As_Space_Client();
+	SpaceClientClass *sclient = Client->As_Space_Client();	// NAME 2 builder: the space client (As_Space_Client)
 	ClientObjectClass *target;
 	if (sclient != NULL && sclient->MainView != NULL && (target = sclient->MainView->Get_Target_Object()) != NULL) {
 		char text[0x100];
@@ -725,7 +725,7 @@ void ChatGadgetClass::Unknown_65E7C0(bool is_reply)
 // 0x65E840
 bool ChatGadgetClass::Reply_To_Target()
 {
-	SpaceClientClass *sclient = Client->As_Space_Client();
+	SpaceClientClass *sclient = Client->As_Space_Client();	// NAME 2 builder: the space client (As_Space_Client)
 	FAIL_IF(!sclient) return(false);
 
 	ChatPanelInterface *chatpanel = sclient->ChatPanel.Peek();

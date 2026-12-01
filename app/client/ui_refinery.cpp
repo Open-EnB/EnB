@@ -699,7 +699,7 @@ static std::string Get_Target_Item_Name(DeltaContainer *auxdata, ClientClass *cl
 	int item_template_id = ((DeltaItemClass *)target_item_auxdata_set->Children[0])->ItemTemplateID.Value;
 	FAIL_IF(item_template_id == -1) return(unknown_item);
 
-	ItemTemplateClass *item_template = Find_Item_Template(item_template_id, client);
+	ItemTemplateClass *item_template = Find_Item_Template(item_template_id, client);	// NAME 2 builder: holds Find_Item_Template(item_template_id, client)
 	FAIL_IF(!item_template) return(unknown_item);
 	return(item_template->Get_Name());
 }

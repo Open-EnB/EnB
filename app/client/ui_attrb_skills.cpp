@@ -225,7 +225,7 @@ void AttributeSkillsInterface::Unknown_54ACE0()
 		SkillsInterfaceClass::Deactivate();
 	}
 	Unknown_54B050();
-	unsigned id = Client->AvatarID; AvatarClass *avatar = Client->As_Space_Client()->Unknown_74C840(id);
+	unsigned id = Client->AvatarID; AvatarClass *avatar = Client->As_Space_Client()->Unknown_74C840(id);	// NAME 2 builder [id, avatar]: id the client's AvatarID, avatar holds Client->As_Space_Client()->Unknown_74C840(id)
 	if (avatar) {
 		int index = Unknown_82F350(avatar->Desc.Race, avatar->Desc.Profession);
 		SkillDataClass *list = Get_Skill_Data();
@@ -588,7 +588,7 @@ void AttributeSkillsInterface::Unknown_54B370()
 // 0x54B400
 void AttributeSkillsInterface::Unknown_54B400()
 {
-	unsigned id = Client->AvatarID; AvatarClass *avatar = Client->As_Space_Client()->Unknown_74C840(id);
+	unsigned id = Client->AvatarID; AvatarClass *avatar = Client->As_Space_Client()->Unknown_74C840(id);	// NAME 2 builder [id, avatar]: id the client's AvatarID, avatar holds Client->As_Space_Client()->Unknown_74C840(id)
 	if (avatar) {
 		int index = Unknown_82F350(avatar->Desc.Race, avatar->Desc.Profession);
 		((SkillPanelClass *)UnknownFC.Peek())->Unknown_548D60(Get_Skill_Data(), Get_Skill_Data()->Unknown_6A7A00(SelectedSkill), index);

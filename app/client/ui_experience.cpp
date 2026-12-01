@@ -193,7 +193,7 @@ void ExperienceBarsClass::Unknown_10()
 
 	ClientClass *client = Object->Client;
 	FAIL_IF(!client) return;
-	SpaceClientClass *sclient = client->As_Space_Client();
+	SpaceClientClass *sclient = client->As_Space_Client();	// NAME 2 builder: the space client (As_Space_Client)
 	FAIL_IF(!sclient) return;
 	DeltaContainer *aux = (DeltaContainer *)sclient->AuxData;
 	char text[32];

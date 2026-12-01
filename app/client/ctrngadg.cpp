@@ -127,7 +127,7 @@ bool CockpitCameraGadgetClass::Unknown_2C(KernelEventClass *event, float x, floa
 	LastX = x;
 	LastY = y;
 	if (shift || ctrl) {
-		SpaceClientClass *sclient = Client->As_Space_Client();
+		SpaceClientClass *sclient = Client->As_Space_Client();	// NAME 2 builder: the space client (As_Space_Client)
 		sclient->Unknown12B0 = sclient->CurrentTime;
 
 	}

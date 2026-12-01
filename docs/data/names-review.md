@@ -10,8 +10,8 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 5 | the client names it (a string, RTTI, an assert, `__FILE__`, the thunk order) | 1370 | 663 |
 | 4 | unused | 0 | 0 |
 | 3 | two models agree, and the name follows the conventions | 6353 | 0 |
-| 2 | one namer's description of what it is or does | 5597 | 3259 |
-| 1 | does not describe: a placeholder, a filler name (untagged declarations score 1 too: declcensus.py) | 18944 | 5376 |
+| 2 | one namer's description of what it is or does | 5724 | 3259 |
+| 1 | does not describe: a placeholder, a filler name (untagged declarations score 1 too: declcensus.py) | 18944 | 5374 |
 
 ## For review (score 3 and below)
 
@@ -5528,7 +5528,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown24` | `app/client/sbaseview.cpp:269` | untagged neutral name |
 | 1 | `Unknown28` | `app/client/sbaseview.cpp:269` | untagged neutral name |
 | 1 | `Unknown_6A1180` | `app/client/sbaseview.cpp:284` | untagged neutral name |
-| 1 | `Unknown_Avatar_ID` | `app/client/sbaseview.cpp:290` | neutral (D10), as ui_cpit.cpp's |
+| 1 | `Unknown_Avatar_ID` | `app/client/sbaseview.cpp:290` | neutral: (D10), as ui_cpit.cpp's |
 | 1 | `Unknown_1134` | `app/client/sbaseview.cpp:291` | neutral (D10) |
 | 1 | `Unknown_84` | `app/client/sbaseview.cpp:292` | neutral: the starbase's InterfaceMesh (was int) |
 | 1 | `starbase` | `app/client/sbaseview.cpp:292` | neutral: parameter of Unknown_84 |
@@ -10081,7 +10081,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `on` | `app/client/ui_guild_list.h:31` | neutral |
 | 1 | `Unknown_81EC50` | `app/client/ui_guild_list.h:31` | untagged neutral name |
 | 1 | `Unknown_Find_Set_Field` | `app/client/ui_hdamg.cpp:106` | untagged neutral name |
-| 1 | `Unknown_Avatar_ID` | `app/client/ui_hot_keys.cpp:24` | neutral (D10), as ui_cpit.cpp's |
+| 1 | `Unknown_Avatar_ID` | `app/client/ui_hot_keys.cpp:24` | neutral: (D10), as ui_cpit.cpp's |
 | 1 | `ui_hot_keys.h` | `app/client/ui_hot_keys.h:4` | provisional header name for ui_hot_keys.cpp |
 | 1 | `Unknown59E2C0Class` | `app/client/ui_interrupt.cpp:21` | untagged neutral name |
 | 1 | `unknown` | `app/client/ui_interrupt.cpp:21` | untagged neutral name |
@@ -19178,6 +19178,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `Width` | `app/client/bar3d.h:54` | what it is |
 | 2 | `Rate` | `app/client/bar3d.h:57` | what it is |
 | 2 | `AnimName` | `app/client/bridge_int.cpp:37` | builder: the FAIL_IF's '!anim.AnimName' |
+| 2 | `env_maps` | `app/client/bridge_int.cpp:232` | builder: holds Peek_Client()->As_Space_Client()->EnvironmentMapManager |
 | 2 | `camera` | `app/client/bridge_int.h:39` | builder: the FAIL_IF's |
 | 2 | `Lose_Control` | `app/client/bridge_int.h:67` | the tag's |
 | 2 | `event` | `app/client/bridge_int.h:73` | builder: parameter of On_Gadget_Flash |
@@ -19222,7 +19223,10 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `Get_Accel_Value` | `app/client/cameraeffects.cpp:69` | builder; was Unknown_Accel_Value: the form 0x6E3710 / 0x6E3B60 inline (an int time, converted after the test; AccelClass::Get_Value takes a float) |
 | 2 | `accel` | `app/client/cameraeffects.cpp:69` | builder: parameter of Get_Accel_Value |
 | 2 | `time` | `app/client/cameraeffects.cpp:69` | builder: parameter of Get_Accel_Value |
+| 2 | `client` | `app/client/cameraeffects.cpp:95` | builder: the space client (As_Space_Client) |
 | 2 | `camera` | `app/client/cameraeffects.cpp:134` | builder: the view's camera (slot +0x54) |
+| 2 | `self` | `app/client/cameraeffects.cpp:258` | builder: the space client (As_Space_Client) |
+| 2 | `self` | `app/client/cameraeffects.cpp:294` | builder: the space client (As_Space_Client) |
 | 2 | `max_power` | `app/client/cameraeffects.cpp:303` | builder: the 'MaxShieldPower' field |
 | 2 | `percent` | `app/client/cameraeffects.cpp:305` | builder: the 'ShieldPercent' field |
 | 2 | `des_pos` | `app/client/cammod.h:26` | builder: parameter of Update_Camera |
@@ -19296,6 +19300,13 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `color` | `app/client/chat_window_history.h:67` | Unknown_08's |
 | 2 | `text` | `app/client/chat_window_history.h:67` | Unknown_08's |
 | 2 | `Set_Font` | `app/client/chat_window_history.h:71` | calls the splitter's Set_Font |
+| 2 | `sclient` | `app/client/chatgadg.cpp:82` | builder: the space client (As_Space_Client) |
+| 2 | `sclient` | `app/client/chatgadg.cpp:309` | builder: the space client (As_Space_Client) |
+| 2 | `sclient` | `app/client/chatgadg.cpp:473` | builder: the space client (As_Space_Client) |
+| 2 | `sclient` | `app/client/chatgadg.cpp:616` | builder: the space client (As_Space_Client) |
+| 2 | `sclient` | `app/client/chatgadg.cpp:644` | builder: the space client (As_Space_Client) |
+| 2 | `sclient` | `app/client/chatgadg.cpp:674` | builder: the space client (As_Space_Client) |
+| 2 | `sclient` | `app/client/chatgadg.cpp:728` | builder: the space client (As_Space_Client) |
 | 2 | `chatgadg.h` | `app/client/chatgadg.h:20` | d24: header name assumed from the client's ChatGadg.cpp |
 | 2 | `HistoryNext` | `app/client/chatgadg.h:48` | what it holds |
 | 2 | `client.h` | `app/client/client.h:20` | d24: header name assumed from the client's client.cpp |
@@ -19462,8 +19473,15 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `Reset_Keys` | `app/client/control_keys_manager.h:166` | describes what it does |
 | 2 | `cpacket.cpp` | `app/client/cpacket.cpp:75` | the class id the handlers test |
 | 2 | `gadget` | `app/client/cpacket.cpp:1850` | builder |
+| 2 | `sclient` | `app/client/cpacket.cpp:2007` | builder: the space client (As_Space_Client) |
+| 2 | `sclient` | `app/client/cpacket.cpp:2021` | builder: the space client (As_Space_Client) |
+| 2 | `sclient` | `app/client/cpacket.cpp:2035` | builder: the space client (As_Space_Client) |
+| 2 | `sclient` | `app/client/cpacket.cpp:2049` | builder: the space client (As_Space_Client) |
+| 2 | `sclient` | `app/client/cpacket.cpp:2066` | builder: the space client (As_Space_Client) |
+| 2 | `sclient` | `app/client/cpacket.cpp:2166` | builder: the space client (As_Space_Client) |
 | 2 | `find` | `app/client/cpacket.cpp:2820` | builder: the group window found |
 | 2 | `CockpitCameraGadgetClass::CockpitCameraGadgetClass` | `app/client/ctrngadg.cpp:57` | builder: the class's constructor (the header's tag) |
+| 2 | `sclient` | `app/client/ctrngadg.cpp:130` | builder: the space client (As_Space_Client) |
 | 2 | `ctrngadg.h` | `app/client/ctrngadg.h:18` | d24: header name assumed from the client's ctrngadg.cpp |
 | 2 | `CockpitCameraGadgetClass` | `app/client/ctrngadg.h:28` | builder: what the cockpit passes (0, 0, 640, 480) |
 | 2 | `Is_Over` | `app/client/ctrngadg.h:30` | d24: override of the NAME 5 virtual |
@@ -19844,6 +19862,8 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `t` | `app/client/galaxy_map_focal_point.h:38` | what Lerp takes |
 | 2 | `operator ==` | `app/client/galaxy_map_focal_point.h:40` | what it compares |
 | 2 | `that` | `app/client/galaxy_map_focal_point.h:40` | what it compares |
+| 2 | `aux` | `app/client/galaxy_map_pip.cpp:164` | builder: the space client's AuxData |
+| 2 | `aux` | `app/client/galaxy_map_pip.cpp:412` | builder: the space client's AuxData |
 | 2 | `galaxy_map_pip.h` | `app/client/galaxy_map_pip.h:16` | d24: header name assumed from the client's galaxy_map_pip.cpp |
 | 2 | `sphere` | `app/client/galaxy_map_pip.h:65` | Center, then Radius / tan(fov / 2) |
 | 2 | `Debug` | `app/client/galaxy_map_pip.h:67` | the command line's |
@@ -20154,6 +20174,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `AbsY` | `app/client/html/unknown_htmlblock.h:77` | summed up the parents by Get_Abs_Y |
 | 2 | `ContentWidth` | `app/client/html/unknown_htmlblock.h:83` | Parse sets it to the rightmost item plus the horizontal padding |
 | 2 | `ContentHeight` | `app/client/html/unknown_htmlblock.h:84` | Parse sets it to the lowest item plus the vertical padding and 2; a table row takes its cells' largest |
+| 2 | `view` | `app/client/influence.cpp:395` | builder: the space client's MainView |
 | 2 | `influence.h` | `app/client/influence.h:19` | d24: header name assumed from the client's influence.cpp |
 | 2 | `RoomClass` | `app/client/influence.h:50` | influence.cpp's assert 'TempRoomPtrs[bidx]->BoundaryMesh == NULL' and 'Room%02d' |
 | 2 | `BoundaryMesh` | `app/client/influence.h:58` | builder: the assert's |
@@ -20175,6 +20196,8 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `LastInterface` | `app/client/interface_static_sort_list.h:138` | the asserts' |
 | 2 | `PIPScenes` | `app/client/interface_static_sort_list.h:139` | the asserts' |
 | 2 | `PIPPolyBudget` | `app/client/interface_static_sort_list.h:140` | the asserts' |
+| 2 | `manager` | `app/client/intrface.cpp:197` | builder: holds ControlKeysManager::Get((SpaceClientClass *)(Client ? Client->As_Space_Client() : 0)) |
+| 2 | `manager` | `app/client/intrface.cpp:228` | builder: holds ControlKeysManager::Get((SpaceClientClass *)(Client ? Client->As_Space_Client() : 0)) |
 | 2 | `intrface.h` | `app/client/intrface.h:22` | d24: header name assumed from the client's intrface.cpp |
 | 2 | `view` | `app/client/intrface.h:77` | builder: parameter of InterfaceClass |
 | 2 | `scene` | `app/client/intrface.h:77` | builder: parameter of InterfaceClass |
@@ -20240,6 +20263,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `data` | `app/client/inv_render.cpp:264` | builder: what it holds |
 | 2 | `data` | `app/client/inv_render.cpp:395` | builder: what it holds |
 | 2 | `data` | `app/client/inv_render.cpp:448` | builder: what it holds |
+| 2 | `sclient` | `app/client/inv_render.cpp:641` | builder: holds Peek_Inv_Data()->Get_Client()->As_Space_Client() |
 | 2 | `data` | `app/client/inv_render.cpp:665` | builder: what it holds |
 | 2 | `type` | `app/client/inv_render.cpp:670` | builder: the item type |
 | 2 | `now` | `app/client/inv_render.cpp:739` | builder |
@@ -20357,6 +20381,9 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `uiview` | `app/client/local_interface_sort.h:36` | builder: parameter of front |
 | 2 | `ui` | `app/client/local_interface_sort.h:51` | LocalInterfaceSort's |
 | 2 | `ui` | `app/client/local_interface_sort.h:52` | LocalInterfaceSort's |
+| 2 | `sclient` | `app/client/mainview.cpp:552` | builder: the space client (As_Space_Client) |
+| 2 | `sclient` | `app/client/mainview.cpp:1611` | builder: the space client (As_Space_Client) |
+| 2 | `sclient` | `app/client/mainview.cpp:1979` | builder: the space client (As_Space_Client) |
 | 2 | `View` | `app/client/mainview_orbital_callback.h:21` | what it holds |
 | 2 | `map_pip.h` | `app/client/map_pip.h:15` | d24: header name assumed from the client's map_pip.cpp |
 | 2 | `iface` | `app/client/map_pip.h:49` | the FAIL_IFs' iface_ptr is its Peek |
@@ -20714,7 +20741,19 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `Find_NPC` | `app/client/sbase_info.h:106` | what it does |
 | 2 | `Type` | `app/client/sbase_info.h:108` | the assert's 'room_type' |
 | 2 | `NPCs` | `app/client/sbase_info.h:122` | the assert's 'npc' |
+| 2 | `client` | `app/client/sbaseview.cpp:290` | builder: parameter of Unknown_Avatar_ID |
+| 2 | `client` | `app/client/sbaseview.cpp:407` | builder: the space client (As_Space_Client) |
 | 2 | `model` | `app/client/sbaseview.cpp:490` | builder: the model taken out of its scene |
+| 2 | `client` | `app/client/sbaseview.cpp:1075` | builder: the space client (As_Space_Client) |
+| 2 | `client` | `app/client/sbaseview.cpp:1101` | builder: the space client (As_Space_Client) |
+| 2 | `client` | `app/client/sbaseview.cpp:1105` | builder: the space client (As_Space_Client) |
+| 2 | `client` | `app/client/sbaseview.cpp:1119` | builder: the space client (As_Space_Client) |
+| 2 | `client` | `app/client/sbaseview.cpp:1123` | builder: the space client (As_Space_Client) |
+| 2 | `client` | `app/client/sbaseview.cpp:1136` | builder: the space client (As_Space_Client) |
+| 2 | `client` | `app/client/sbaseview.cpp:1142` | builder: the space client (As_Space_Client) |
+| 2 | `client` | `app/client/sbaseview.cpp:1146` | builder: the space client (As_Space_Client) |
+| 2 | `client` | `app/client/sbaseview.cpp:1159` | builder: the space client (As_Space_Client) |
+| 2 | `client` | `app/client/sbaseview.cpp:1394` | builder: the space client (As_Space_Client) |
 | 2 | `Activate` | `app/client/sbaseview.h:55` | d24: override of the NAME 5 virtual |
 | 2 | `Process_Input` | `app/client/sbaseview.h:57` | d24: override of the NAME 5 virtual |
 | 2 | `AmbientAvatar` | `app/client/sbaseview.h:91` | builder: 0x633180's FAIL_IF '!Avatar && !AmbientAvatar' |
@@ -20976,6 +21015,8 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `Font` | `app/client/sclient.h:1041` | what it holds |
 | 2 | `Get_Client` | `app/client/sclient.h:1054` | what it returns |
 | 2 | `Client` | `app/client/sclient.h:1057` | what it holds |
+| 2 | `sclient` | `app/client/scriptedmovie.cpp:217` | builder: holds ClientInterface->Unknown_00()->As_Space_Client() |
+| 2 | `sclient` | `app/client/scriptedmovie.cpp:431` | builder: the space client (As_Space_Client) |
 | 2 | `View` | `app/client/scriptedmovie.cpp:1621` | what it holds |
 | 2 | `DAMAGE_PARTICLES_NO_CHANGE` | `app/client/scriptedmovie.cpp:3279` | builder: the FAIL_IF's text (0x808FD0); values from its tests |
 | 2 | `DAMAGE_PARTICLES_3` | `app/client/scriptedmovie.cpp:3279` | builder: the FAIL_IF's text (0x808FD0); values from its tests |
@@ -21008,6 +21049,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `_BloodDatabase` | `app/client/shiputils.cpp:783` | builder: the FAIL_IF '!_BloodDatabase.Find_Section(section)' |
 | 2 | `all` | `app/client/shiputils.cpp:786` | what it does with them (co.cpp's 0x6FE1E0 passes them) |
 | 2 | `all` | `app/client/shiputils.cpp:911` | what it does with them (0x8117D0 passes blood.ini's LoopingSound) |
+| 2 | `view` | `app/client/shiputils.cpp:924` | builder: the space client's MainView |
 | 2 | `reg_mat_defs` | `app/client/shiputils.cpp:935` | builder: the FAIL_IF |
 | 2 | `current_region` | `app/client/shiputils.cpp:935` | builder: the FAIL_IF |
 | 2 | `primary_mapper` | `app/client/shiputils.cpp:941` | the FAIL_IF's 'primary_material_present' |
@@ -21234,6 +21276,8 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `Completed` | `app/client/tutorial_manager.h:73` | describes what it holds |
 | 2 | `CurrentLine` | `app/client/tutorial_manager.h:75` | describes what it holds |
 | 2 | `LastFinished` | `app/client/tutorial_manager.h:76` | describes what it holds |
+| 2 | `player` | `app/client/ui_analyze.cpp:335` | builder: player holds ((SpaceClientClass *)Client)->PlayerID, packet built from (player, 1) |
+| 2 | `packet` | `app/client/ui_analyze.cpp:335` | builder: player holds ((SpaceClientClass *)Client)->PlayerID, packet built from (player, 1) |
 | 2 | `UI_CLOSED` | `app/client/ui_analyze.h:19` | builder: the assert's |
 | 2 | `Activate` | `app/client/ui_analyze.h:32` | d24: override of the NAME 5 virtual |
 | 2 | `Process_Input` | `app/client/ui_analyze.h:35` | d24: InterfaceClass's / override of the NAME 5 virtual |
@@ -21243,14 +21287,20 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `root` | `app/client/ui_attrb.cpp:103` | builder: parameter of Unknown_Find_Set |
 | 2 | `name` | `app/client/ui_attrb.cpp:103` | builder: parameter of Unknown_Find_Set |
 | 2 | `aux_name` | `app/client/ui_attrb.cpp:103` | builder: parameter of Unknown_Find_Set |
+| 2 | `avatar` | `app/client/ui_attrb.cpp:227` | builder: holds Client->As_Space_Client()->Unknown_74C840(Client->Get_Avatar_ID()) |
 | 2 | `Activate` | `app/client/ui_attrb.h:26` | d24: override of the NAME 5 virtual |
 | 2 | `Process_Input` | `app/client/ui_attrb.h:30` | d24: override of the NAME 5 virtual |
 | 2 | `Process_Input` | `app/client/ui_attrb.h:64` | d24: override of the NAME 5 virtual |
+| 2 | `id` | `app/client/ui_attrb_skill_panel.cpp:139` | builder: the client's AvatarID |
 | 2 | `info` | `app/client/ui_attrb_skill_panel.cpp:160` | builder: what it holds |
 | 2 | `level` | `app/client/ui_attrb_skill_panel.cpp:161` | builder: what it holds |
 | 2 | `max` | `app/client/ui_attrb_skill_panel.cpp:162` | builder: what it holds |
 | 2 | `maxed` | `app/client/ui_attrb_skill_panel.cpp:163` | builder: what it holds |
+| 2 | `id` | `app/client/ui_attrb_skills.cpp:228` | builder: id the client's AvatarID, avatar holds Client->As_Space_Client()->Unknown_74C840(id) |
+| 2 | `avatar` | `app/client/ui_attrb_skills.cpp:228` | builder: id the client's AvatarID, avatar holds Client->As_Space_Client()->Unknown_74C840(id) |
 | 2 | `flag` | `app/client/ui_attrb_skills.cpp:578` | builder: what it holds (the gadget's +0x110) |
+| 2 | `id` | `app/client/ui_attrb_skills.cpp:591` | builder: id the client's AvatarID, avatar holds Client->As_Space_Client()->Unknown_74C840(id) |
+| 2 | `avatar` | `app/client/ui_attrb_skills.cpp:591` | builder: id the client's AvatarID, avatar holds Client->As_Space_Client()->Unknown_74C840(id) |
 | 2 | `Process_Input` | `app/client/ui_attrb_skills.h:26` | d24: InterfaceClass's / override of the NAME 5 virtual |
 | 2 | `InterfaceMesh` | `app/client/ui_attrb_skills.h:43` | builder: Init's FAIL_IF '!InterfaceMesh' (l.121) |
 | 2 | `Left_Held` | `app/client/ui_avatar_cust.cpp:1045` | +0x64, the left button held |
@@ -21267,6 +21317,8 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `event` | `app/client/ui_avatar_cust.h:38` | the FAIL_IFs' |
 | 2 | `gadget` | `app/client/ui_avatar_cust.h:38` | the FAIL_IFs' |
 | 2 | `Process_Input` | `app/client/ui_avatar_cust.h:41` | d24: override of the NAME 5 virtual |
+| 2 | `sclient` | `app/client/ui_avatar_dialog.cpp:162` | builder: the space client (As_Space_Client) |
+| 2 | `sclient` | `app/client/ui_avatar_dialog.cpp:197` | builder: the space client (As_Space_Client) |
 | 2 | `NUM_ANSWERS` | `app/client/ui_avatar_dialog.h:32` | builder: the FAIL_IFs' |
 | 2 | `Activate` | `app/client/ui_avatar_dialog.h:38` | d24: override of the NAME 5 virtual |
 | 2 | `Process_Input` | `app/client/ui_avatar_dialog.h:41` | d24: InterfaceClass's / override of the NAME 5 virtual |
@@ -21295,16 +21347,24 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `Process_Input` | `app/client/ui_avsel.h:27` | d24: override of the NAME 5 virtual |
 | 2 | `BuddyReferralUI` | `app/client/ui_avsel.h:69` | builder: the assert's |
 | 2 | `Process_Input` | `app/client/ui_bio.h:23` | d24: InterfaceClass's / override of the NAME 5 virtual |
+| 2 | `now` | `app/client/ui_buff.cpp:119` | builder: built from ((unsigned int)Client->CurrentTime) |
 | 2 | `MAX_BUFF_ELEMENTS` | `app/client/ui_buff.cpp:187` | builder: the assert's (the ship's BuffArray.N.Elements count) |
+| 2 | `avatar` | `app/client/ui_buff.cpp:219` | builder: holds Client->Get_Avatar() |
 | 2 | `slot` | `app/client/ui_buff.h:25` | builder: the asserts' 'BuffTable[slot]' |
 | 2 | `slot` | `app/client/ui_buff.h:26` | builder: parameter of Add_Buff |
 | 2 | `slot` | `app/client/ui_buff.h:27` | builder: the asserts' |
 | 2 | `BuffTable` | `app/client/ui_buff.h:32` | builder: the asserts' 'BuffTable[slot]' |
 | 2 | `Name` | `app/client/ui_chat_panel.cpp:84` | what it holds |
 | 2 | `Number` | `app/client/ui_chat_panel.cpp:86` | what 0x565390 passes to atoi |
+| 2 | `id` | `app/client/ui_chat_panel.cpp:1429` | builder: id the client's AvatarID, avatar holds sclient->Unknown_74C840(id) |
+| 2 | `avatar` | `app/client/ui_chat_panel.cpp:1429` | builder: id the client's AvatarID, avatar holds sclient->Unknown_74C840(id) |
 | 2 | `count` | `app/client/ui_chat_panel.cpp:1513` | builder: the list's count |
 | 2 | `count` | `app/client/ui_chat_panel.cpp:1525` | builder: the list's count |
 | 2 | `count` | `app/client/ui_chat_panel.cpp:1537` | builder: the list's count |
+| 2 | `sclient` | `app/client/ui_chat_panel.cpp:1991` | builder: sclient the space client (As_Space_Client), id the client's AvatarID |
+| 2 | `id` | `app/client/ui_chat_panel.cpp:1991` | builder: sclient the space client (As_Space_Client), id the client's AvatarID |
+| 2 | `id` | `app/client/ui_chat_panel.cpp:2157` | builder: the client's AvatarID |
+| 2 | `packet` | `app/client/ui_chat_panel.cpp:2261` | builder: built from (6, Client->Get_Unknown1138()) |
 | 2 | `id` | `app/client/ui_chat_panel.cpp:2268` | builder: the player id the request carries |
 | 2 | `id` | `app/client/ui_chat_panel.cpp:2270` | builder: the player id the request carries |
 | 2 | `NUM_COMBO` | `app/client/ui_chat_panel.h:28` | builder: the assert's |
@@ -21378,8 +21438,14 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `Top` | `app/client/ui_commands.h:47` | what it holds |
 | 2 | `Rows` | `app/client/ui_commands.h:50` | what they are |
 | 2 | `view` | `app/client/ui_cpit.cpp:284` | builder: the cockpit's main view |
+| 2 | `sclient` | `app/client/ui_cpit.cpp:300` | builder: the space client (As_Space_Client) |
 | 2 | `client` | `app/client/ui_cpit.cpp:386` | builder: parameter of Unknown_Player_ID |
+| 2 | `loading` | `app/client/ui_cpit.cpp:1071` | builder: the space client's LoadingView |
+| 2 | `camera` | `app/client/ui_cpit.cpp:1311` | builder: the space client's CameraManager |
+| 2 | `client` | `app/client/ui_cpit.cpp:1396` | builder: the space client (As_Space_Client) |
 | 2 | `view` | `app/client/ui_cpit.cpp:1415` | builder: the main view (its camera effects) |
+| 2 | `client` | `app/client/ui_cpit.cpp:1416` | builder: the space client (As_Space_Client) |
+| 2 | `sclient` | `app/client/ui_cpit.cpp:2024` | builder: the space client (As_Space_Client) |
 | 2 | `owner` | `app/client/ui_cpit.h:28` | what it holds |
 | 2 | `Owner` | `app/client/ui_cpit.h:32` | what it holds |
 | 2 | `owner` | `app/client/ui_cpit.h:39` | what it holds |
@@ -21410,6 +21476,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `MainWindow` | `app/client/ui_dynamicwindow.h:52` | builder: the FAIL_IF's |
 | 2 | `UIExperienceBarClass` | `app/client/ui_experience.cpp:54` | its sub-objects are the mesh's '*_bar' |
 | 2 | `Set_Value_Clamped` | `app/client/ui_experience.cpp:61` | what it does |
+| 2 | `sclient` | `app/client/ui_experience.cpp:196` | builder: the space client (As_Space_Client) |
 | 2 | `ui_experience.h` | `app/client/ui_experience.h:5` | builder: provisional header name for ui_experience.cpp |
 | 2 | `affiliation` | `app/client/ui_faction.cpp:248` | what it holds |
 | 2 | `Process_Input` | `app/client/ui_faction.h:25` | d24: InterfaceClass's / override of the NAME 5 virtual |
@@ -21419,6 +21486,11 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `ui_faction_panel.h` | `app/client/ui_faction_panel.h:17` | d24: header name assumed from the client's ui_faction_panel.cpp |
 | 2 | `UIFactionPanelClass` | `app/client/ui_faction_panel.h:26` | class from file (D24), ui_faction_panel.cpp |
 | 2 | `Process_Input` | `app/client/ui_faction_panel.h:32` | d24: override of the NAME 5 virtual |
+| 2 | `id` | `app/client/ui_friends.cpp:239` | builder: the client's PlayerID |
+| 2 | `id` | `app/client/ui_friends.cpp:248` | builder: the client's PlayerID |
+| 2 | `id` | `app/client/ui_friends.cpp:450` | builder: the client's PlayerID |
+| 2 | `id` | `app/client/ui_friends.cpp:588` | builder: the client's PlayerID |
+| 2 | `id` | `app/client/ui_friends.cpp:597` | builder: the client's PlayerID |
 | 2 | `id` | `app/client/ui_friends.cpp:652` | builder: the player id the request packet carries |
 | 2 | `group` | `app/client/ui_friends.cpp:670` | builder: the player's GroupInfo aux field, when set |
 | 2 | `name` | `app/client/ui_friends.cpp:674` | builder: the group member's name |
@@ -21428,7 +21500,21 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `Activate` | `app/client/ui_friends.h:44` | d24: override of the NAME 5 virtual |
 | 2 | `Selection` | `app/client/ui_friends.h:66` | builder: the asserts' |
 | 2 | `PlayersInfo` | `app/client/ui_friends.h:71` | builder: the asserts' |
+| 2 | `aux` | `app/client/ui_group.cpp:230` | builder: holds ((Owner->Client)->As_Space_Client())->AuxData |
+| 2 | `sclient` | `app/client/ui_group.cpp:734` | builder: the space client (As_Space_Client) |
+| 2 | `c` | `app/client/ui_group.cpp:899` | builder: the client |
+| 2 | `avatar` | `app/client/ui_group.cpp:1106` | builder: holds Create_NEW((UIGroupAvatarClass *)Client->As_Space_Client()->Unknown_74C7B0(member->ID)) |
+| 2 | `sclient` | `app/client/ui_group.cpp:1261` | builder: the space client (As_Space_Client) |
 | 2 | `count` | `app/client/ui_group.cpp:1308` | builder: the member count after the update (old_count before it) |
+| 2 | `avatar` | `app/client/ui_group.cpp:1387` | builder: holds Client->Get_Avatar() |
+| 2 | `sclient` | `app/client/ui_group.cpp:1609` | builder: the space client (As_Space_Client) |
+| 2 | `sclient` | `app/client/ui_group.cpp:1627` | builder: the space client (As_Space_Client) |
+| 2 | `sclient` | `app/client/ui_group.cpp:1653` | builder: the space client (As_Space_Client) |
+| 2 | `sclient` | `app/client/ui_group.cpp:1666` | builder: the space client (As_Space_Client) |
+| 2 | `sclient` | `app/client/ui_group.cpp:1754` | builder: the space client (As_Space_Client) |
+| 2 | `aux` | `app/client/ui_group.cpp:1769` | builder: the space client's AuxData |
+| 2 | `aux` | `app/client/ui_group.cpp:1781` | builder: the space client's AuxData |
+| 2 | `sclient` | `app/client/ui_group.cpp:1872` | builder: the space client (As_Space_Client) |
 | 2 | `UIGroupMemberClass` | `app/client/ui_group.h:19` | what GroupInterface's Members holds |
 | 2 | `Get_Interface` | `app/client/ui_group.h:24` | builder: the asserts' |
 | 2 | `Name` | `app/client/ui_group.h:34` | the assert's name |
@@ -21469,6 +21555,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `Offset` | `app/client/ui_hdamg.h:36` | what it holds |
 | 2 | `Last` | `app/client/ui_hdamg.h:37` | what it holds |
 | 2 | `all` | `app/client/ui_hdamg.h:45` | what it does |
+| 2 | `client` | `app/client/ui_hot_keys.cpp:24` | builder: parameter of Unknown_Avatar_ID |
 | 2 | `Process_Input` | `app/client/ui_hot_keys.h:19` | d24: InterfaceClass's / override of the NAME 5 virtual |
 | 2 | `Millisecond` | `app/client/ui_interrupt.cpp:17` | builder: the assert's |
 | 2 | `now` | `app/client/ui_interrupt.cpp:119` | builder |
@@ -21478,6 +21565,8 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `As_SlotDataShortcutGadget` | `app/client/ui_inv.cpp:81` | builder: the FAIL_IF's |
 | 2 | `item` | `app/client/ui_inv.cpp:336` | builder: the slot's item template |
 | 2 | `bit` | `app/client/ui_inv.cpp:338` | builder: the item type's bit |
+| 2 | `game_id` | `app/client/ui_inv.cpp:488` | builder: game_id the ship's game ID (Client->ShipID) the use packet carries, inventory the inventory type (InvType) the use packet carries |
+| 2 | `inventory` | `app/client/ui_inv.cpp:488` | builder: game_id the ship's game ID (Client->ShipID) the use packet carries, inventory the inventory type (InvType) the use packet carries |
 | 2 | `item` | `app/client/ui_inv.cpp:548` | builder: the slot's item template |
 | 2 | `item` | `app/client/ui_inv.cpp:577` | builder: the slot's item template |
 | 2 | `result` | `app/client/ui_inv.cpp:580` | builder: the transaction started |
@@ -21655,6 +21744,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `owner` | `app/client/ui_mfd_extended_context_base.h:22` | what it holds |
 | 2 | `Owner` | `app/client/ui_mfd_extended_context_base.h:30` | what it holds |
 | 2 | `HarvestableName` | `app/client/ui_mfd_extended_context_harvestable.cpp:17` | what it holds |
+| 2 | `player` | `app/client/ui_mfd_extended_context_harvestable.cpp:54` | builder: holds self->Client->As_Space_Client() |
 | 2 | `name` | `app/client/ui_mfd_extended_context_harvestable.cpp:60` | builder |
 | 2 | `skills` | `app/client/ui_mfd_extended_context_harvestable.cpp:60` | builder |
 | 2 | `item` | `app/client/ui_mfd_extended_context_harvestable.cpp:206` | builder: the slot's item template |
@@ -21668,6 +21758,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `Line_Changed` | `app/client/ui_mfd_extended_context_strings.h:22` | what it returns |
 | 2 | `Create_Fonts` | `app/client/ui_mfd_extended_context_strings.h:25` | what it does |
 | 2 | `Set_Texts` | `app/client/ui_mfd_extended_context_strings.h:26` | what it does |
+| 2 | `view` | `app/client/ui_mfdm.cpp:192` | builder: holds *(MainViewClass * volatile *)&((Owner->Client)->As_Space_Client())->MainView |
 | 2 | `Get_RObj` | `app/client/ui_mfdm.h:32` | what it returns |
 | 2 | `Size` | `app/client/ui_mfdm.h:39` | what it holds |
 | 2 | `Context` | `app/client/ui_mfdm.h:86` | what it holds |
@@ -21677,6 +21768,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `Axis` | `app/client/ui_mfdm.h:108` | what it holds |
 | 2 | `Position` | `app/client/ui_mfdm.h:109` | what it holds |
 | 2 | `MissionStartTimeGreater` | `app/client/ui_missn.cpp:302` | describes what it does |
+| 2 | `playerid` | `app/client/ui_missn.cpp:693` | builder: the client's PlayerID |
 | 2 | `MISSIONS_PER_PAGE` | `app/client/ui_missn.h:24` | builder: the G_ASSERTs' (l.397, 473, 528); its value from 0x5C4C90's loop |
 | 2 | `NO_CURRENT_MISSION` | `app/client/ui_missn.h:25` | builder: the G_ASSERT's (l.688); its value from the constructor's +0xC8 |
 | 2 | `Process_Input` | `app/client/ui_missn.h:33` | d24: InterfaceClass's / override of the NAME 5 virtual |
@@ -21687,6 +21779,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `SelectedBttnTexture` | `app/client/ui_missn.h:46` | builder: the G_ASSERT's (l.151) |
 | 2 | `CurrentMission` | `app/client/ui_missn.h:51` | builder: the G_ASSERT's (l.688) |
 | 2 | `CurrentMissions` | `app/client/ui_missn.h:52` | builder: the G_ASSERT's (l.689) |
+| 2 | `cobj` | `app/client/ui_mount.cpp:268` | builder: holds Client->Get_Avatar() |
 | 2 | `Bttn` | `app/client/ui_mount.h:17` | its name |
 | 2 | `MntPoint` | `app/client/ui_mount.h:18` | the model's name |
 | 2 | `Name` | `app/client/ui_mount.h:20` | its string |
@@ -21711,7 +21804,13 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `Process_Input` | `app/client/ui_option_channel.h:21` | d24: InterfaceClass's / override of the NAME 5 virtual |
 | 2 | `Activate` | `app/client/ui_option_check.h:18` | d24: override of the NAME 5 virtual |
 | 2 | `Process_Input` | `app/client/ui_option_check.h:20` | d24: InterfaceClass's / override of the NAME 5 virtual |
+| 2 | `key_manager` | `app/client/ui_option_control_keys.cpp:167` | builder: holds ControlKeysManager::Get(Client->As_Space_Client()) |
+| 2 | `key_manager` | `app/client/ui_option_control_keys.cpp:211` | builder: holds ControlKeysManager::Get(Client->As_Space_Client()) |
+| 2 | `key_manager` | `app/client/ui_option_control_keys.cpp:323` | builder: holds ControlKeysManager::Get(Client->As_Space_Client()) |
 | 2 | `set` | `app/client/ui_option_control_keys.cpp:346` | builder: control_keys_manager.cpp's 'set' |
+| 2 | `key_manager` | `app/client/ui_option_control_keys.cpp:434` | builder: holds ControlKeysManager::Get(Client->As_Space_Client()) |
+| 2 | `key_manager` | `app/client/ui_option_control_keys.cpp:468` | builder: holds ControlKeysManager::Get(Client->As_Space_Client()) |
+| 2 | `sclient` | `app/client/ui_option_control_keys.cpp:588` | builder: holds Client ? Client->As_Space_Client() : NULL |
 | 2 | `Activate` | `app/client/ui_option_control_keys.h:27` | d24: override of the NAME 5 virtual |
 | 2 | `Process_Input` | `app/client/ui_option_control_keys.h:30` | d24: InterfaceClass's / override of the NAME 5 virtual |
 | 2 | `dialog_name` | `app/client/ui_option_control_keys.h:36` | builder: the FAIL_IF's |
@@ -21785,6 +21884,10 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `PingInterface::PingInterface` | `app/client/ui_ping.cpp:36` | builder: the class's constructor (the header's tag) |
 | 2 | `PingInterface` | `app/client/ui_ping.h:22` | builder: InterfaceClass's |
 | 2 | `Process_Input` | `app/client/ui_ping.h:28` | d24: InterfaceClass's / override of the NAME 5 virtual |
+| 2 | `id` | `app/client/ui_playeropt.cpp:277` | builder: the client's PlayerID |
+| 2 | `id` | `app/client/ui_playeropt.cpp:397` | builder: the client's PlayerID |
+| 2 | `id` | `app/client/ui_playeropt.cpp:406` | builder: the client's PlayerID |
+| 2 | `id` | `app/client/ui_playeropt.cpp:464` | builder: the client's PlayerID |
 | 2 | `Process_Input` | `app/client/ui_playeropt.h:29` | d24: InterfaceClass's / override of the NAME 5 virtual |
 | 2 | `Selection` | `app/client/ui_playeropt.h:52` | builder: the assert's |
 | 2 | `Process_Input` | `app/client/ui_popup_browser.h:21` | d24: override of the NAME 5 virtual |
@@ -21819,6 +21922,15 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `Activate` | `app/client/ui_ptppl.h:45` | d24: override of the NAME 5 virtual |
 | 2 | `Process_Input` | `app/client/ui_ptppl.h:48` | d24: override of the NAME 5 virtual |
 | 2 | `DescScreen` | `app/client/ui_ptppl.h:56` | builder: the G_ASSERT's |
+| 2 | `id` | `app/client/ui_ptrade.cpp:183` | builder: id the client's AvatarID, avatar holds Create_NEW(sclient->Unknown_74C7B0(id)) |
+| 2 | `avatar` | `app/client/ui_ptrade.cpp:183` | builder: id the client's AvatarID, avatar holds Create_NEW(sclient->Unknown_74C7B0(id)) |
+| 2 | `other` | `app/client/ui_ptrade.cpp:412` | builder: holds (DeltaContainer *)Client->Find_Object(Client->TradePartnerID)->AuxData |
+| 2 | `id` | `app/client/ui_ptrade.cpp:446` | builder: the client's TradePartnerID |
+| 2 | `offered` | `app/client/ui_ptrade.cpp:470` | builder: offered holds Unknown0E0.Amount, id the client's TradePartnerID, avatar holds sclient->AvatarID |
+| 2 | `id` | `app/client/ui_ptrade.cpp:470` | builder: offered holds Unknown0E0.Amount, id the client's TradePartnerID, avatar holds sclient->AvatarID |
+| 2 | `avatar` | `app/client/ui_ptrade.cpp:470` | builder: offered holds Unknown0E0.Amount, id the client's TradePartnerID, avatar holds sclient->AvatarID |
+| 2 | `id` | `app/client/ui_ptrade.cpp:491` | builder: id the client's TradePartnerID, avatar holds Create_NEW(sclient->Unknown_74C7B0(id)) |
+| 2 | `avatar` | `app/client/ui_ptrade.cpp:491` | builder: id the client's TradePartnerID, avatar holds Create_NEW(sclient->Unknown_74C7B0(id)) |
 | 2 | `Activate` | `app/client/ui_radio_admin.h:22` | d24: override of the NAME 5 virtual |
 | 2 | `Process_Input` | `app/client/ui_radio_admin.h:25` | d24: override of the NAME 5 virtual |
 | 2 | `ui_radio_entry.h` | `app/client/ui_radio_entry.h:4` | d24: header name assumed from the client's ui_radio_entry.cpp |
@@ -21836,6 +21948,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `auxdata` | `app/client/ui_refinery.cpp:688` | builder: parameter of Get_Target_Item_Name |
 | 2 | `client` | `app/client/ui_refinery.cpp:688` | builder: parameter of Get_Target_Item_Name |
 | 2 | `target_item_auxdata_set` | `app/client/ui_refinery.cpp:694` | builder: the target's ManufactureTarget component set, when set |
+| 2 | `item_template` | `app/client/ui_refinery.cpp:702` | builder: holds Find_Item_Template(item_template_id, client) |
 | 2 | `UIRefineryClass` | `app/client/ui_refinery.h:20` | d24: class-from-file (D24) for app\client\ui_refinery.cpp |
 | 2 | `Activate` | `app/client/ui_refinery.h:26` | d24: override of the NAME 5 virtual |
 | 2 | `Process_Input` | `app/client/ui_refinery.h:29` | d24: InterfaceClass's / override of the NAME 5 virtual |
@@ -21848,6 +21961,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `Process_Input` | `app/client/ui_registration.h:84` | d24: override of the NAME 5 virtual |
 | 2 | `UIScanButtonNames` | `app/client/ui_scan.cpp:34` | what it holds |
 | 2 | `client` | `app/client/ui_scan.cpp:544` | builder: parameter of Scan_Clock |
+| 2 | `client` | `app/client/ui_scan.cpp:588` | builder: the client |
 | 2 | `client` | `app/client/ui_scan.cpp:717` | builder |
 | 2 | `owner` | `app/client/ui_scan.h:27` | what it holds |
 | 2 | `Owner` | `app/client/ui_scan.h:36` | what it holds |
@@ -21997,11 +22111,13 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `Updated` | `app/client/ui_slot_scut.h:38` | what it holds |
 | 2 | `Slots` | `app/client/ui_slot_scut.h:39` | what it holds |
 | 2 | `client` | `app/client/ui_starbase.cpp:522` | builder |
+| 2 | `if` | `app/client/ui_starbase.cpp:853` | builder: holds Client->Get_Ship() |
 | 2 | `found` | `app/client/ui_starbase.cpp:1136` | builder |
 | 2 | `it` | `app/client/ui_starbase.cpp:1161` | builder |
 | 2 | `savatar` | `app/client/ui_starbase.cpp:1163` | builder |
 | 2 | `client` | `app/client/ui_starbase.cpp:1198` | builder |
 | 2 | `it` | `app/client/ui_starbase.cpp:1280` | builder |
+| 2 | `effect` | `app/client/ui_starbase.cpp:1357` | builder: holds Client->Get_Effect(Unknown220) |
 | 2 | `sclient` | `app/client/ui_starbase.cpp:1462` | builder |
 | 2 | `Unknown_Door_Leads_To` | `app/client/ui_starbase.cpp:1617` | builder: what it returns; the table's row (the room) and column (the door; 0x63FCB0 walks a room's four doors by Room * 4 + i) |
 | 2 | `room` | `app/client/ui_starbase.cpp:1617` | builder: what it returns; the table's row (the room) and column (the door; 0x63FCB0 walks a room's four doors by Room * 4 + i) |
@@ -22025,6 +22141,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `it` | `app/client/ui_starbase.cpp:2972` | builder |
 | 2 | `client` | `app/client/ui_starbase.cpp:3074` | builder |
 | 2 | `client` | `app/client/ui_starbase.cpp:3160` | builder |
+| 2 | `ship_object` | `app/client/ui_starbase.cpp:3484` | builder: holds Client->Get_Ship() |
 | 2 | `found` | `app/client/ui_starbase.cpp:3543` | builder |
 | 2 | `savatar` | `app/client/ui_starbase.cpp:3545` | builder |
 | 2 | `it` | `app/client/ui_starbase.cpp:3557` | builder |
@@ -22034,6 +22151,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `tm` | `app/client/ui_starbase.cpp:3582` | builder |
 | 2 | `savatar` | `app/client/ui_starbase.cpp:3586` | builder |
 | 2 | `client` | `app/client/ui_starbase.cpp:3620` | builder: parameter of Unknown_Env_Maps |
+| 2 | `effect` | `app/client/ui_starbase.cpp:3820` | builder: the EffectClass its initialiser returns |
 | 2 | `found` | `app/client/ui_starbase.cpp:3871` | builder |
 | 2 | `avatar` | `app/client/ui_starbase.cpp:3873` | builder |
 | 2 | `client` | `app/client/ui_starbase.cpp:3929` | builder |
@@ -22055,6 +22173,9 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `area` | `app/client/ui_starbase_light.cpp:577` | builder |
 | 2 | `area` | `app/client/ui_starbase_light.cpp:581` | builder |
 | 2 | `vp` | `app/client/ui_starmap.cpp:56` | map_pip.h's |
+| 2 | `sclient` | `app/client/ui_starmap.cpp:364` | builder: the space client (As_Space_Client) |
+| 2 | `sclient` | `app/client/ui_starmap.cpp:698` | builder: the space client (As_Space_Client) |
+| 2 | `object` | `app/client/ui_starmap.cpp:750` | builder: holds Client->Find_Object(id) |
 | 2 | `name` | `app/client/ui_starmap.cpp:753` | builder |
 | 2 | `ui_starmap.h` | `app/client/ui_starmap.h:15` | d24: header name assumed from the client's ui_starmap.cpp |
 | 2 | `key` | `app/client/ui_starmap.h:41` | InterfaceClass's |
@@ -22124,6 +22245,9 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `Update_Verb` | `app/client/ui_verb.h:57` | what it does |
 | 2 | `camera` | `app/client/uiview.cpp:233` | builder: the view's camera (slot +0x54) |
 | 2 | `uiview.h` | `app/client/uiview.h:15` | d24: the header of uiview.cpp (its __FILE__ 'e:\build\beta\G\app\Client\uiview.cpp') |
+| 2 | `avatar` | `app/client/unknown_515640.cpp:42` | builder: holds Client->Get_Avatar() |
+| 2 | `low` | `app/client/unknown_515640.cpp:44` | builder: holds Client->ZBand.X |
+| 2 | `high` | `app/client/unknown_515640.cpp:45` | builder: holds Client->ZBand.Y |
 | 2 | `scene` | `app/client/unknown_515640.h:20` | builder: parameter of HeightGaugeInterfaceClass |
 | 2 | `Activate` | `app/client/unknown_515640.h:22` | d24: override of the NAME 5 virtual |
 | 2 | `Activate` | `app/client/unknown_56e170.h:36` | d24: override of the NAME 5 virtual |
@@ -22134,6 +22258,9 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `Pull` | `app/client/unknown_585920.h:35` | what ui_avatr.cpp's 0x556290 puts there |
 | 2 | `Activate` | `app/client/unknown_586240.h:25` | d24: override of the NAME 5 virtual |
 | 2 | `Process_Input` | `app/client/unknown_586240.h:28` | d24: InterfaceClass's / override of the NAME 5 virtual |
+| 2 | `ship` | `app/client/unknown_58b680.cpp:74` | builder: holds Client->Get_Ship() |
+| 2 | `ship` | `app/client/unknown_58b680.cpp:96` | builder: holds Client->Get_Ship() |
+| 2 | `ship` | `app/client/unknown_58b680.cpp:128` | builder: holds Client->Get_Ship() |
 | 2 | `Activate` | `app/client/unknown_58b680.h:24` | d24: override of the NAME 5 virtual |
 | 2 | `Process_Input` | `app/client/unknown_59dea0.h:17` | d24: override of the NAME 5 virtual |
 | 2 | `Activate` | `app/client/unknown_5b7ab0.h:22` | d24: override of the NAME 5 virtual |

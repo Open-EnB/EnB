@@ -850,7 +850,7 @@ void StarbaseInterface::Unknown_54()
 			}
 		}
 
-		if (Room == 0) { ClientObjectClass *ship = Client->Get_Ship(); if (ship) {
+		if (Room == 0) { ClientObjectClass *ship = Client->Get_Ship(); if (ship) {	// NAME 2 builder: holds Client->Get_Ship()
 			Unknown184 = Create_Get(ship->Get_Render_Object());
 			Unknown_496AE0(Unknown184.Peek(), false);
 			Unknown_496DB0(Unknown184.Peek());
@@ -1354,7 +1354,7 @@ void StarbaseInterface::Deactivate()
 {
 	int i;
 	if (Unknown220) {
-		EffectClass *effect = Client->Get_Effect(Unknown220);
+		EffectClass *effect = Client->Get_Effect(Unknown220);	// NAME 2 builder: holds Client->Get_Effect(Unknown220)
 		if (effect) {
 			effect->Unknown_6E6E30();
 		}
@@ -3481,7 +3481,7 @@ void StarbaseInterface::Unknown_640360()
 			Unknown184->Remove();
 			Unknown184 = NULL;
 		}
-		ClientObjectClass *ship_object = Client->Get_Ship();
+		ClientObjectClass *ship_object = Client->Get_Ship();	// NAME 2 builder: holds Client->Get_Ship()
 		if (ship_object) {
 			Unknown184 = Create_Get(ship_object->Get_Render_Object());
 			Unknown_496DB0(Unknown184.Peek());
@@ -3817,7 +3817,7 @@ void StarbaseInterface::Unknown_6417D0()
 {
 	Unknown_6418F0();
 	Vector3 hsv_shift(0.0f, 0.0f, 0.0f);
-	EffectClass *effect = Unknown_6E9490(0x30E, Client->Next_Local_ID(), 0, Client->CurrentTime, Client, 1.0f, hsv_shift, 1.0f, -1, 0);
+	EffectClass *effect = Unknown_6E9490(0x30E, Client->Next_Local_ID(), 0, Client->CurrentTime, Client, 1.0f, hsv_shift, 1.0f, -1, 0);	// NAME 2 builder: the EffectClass its initialiser returns
 	FAIL_IF(!effect) return;
 	UnaryEffectClass *source = effect->As_Unary_Effect();
 	if (source) {

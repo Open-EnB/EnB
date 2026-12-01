@@ -297,7 +297,7 @@ void CockpitInterface::Unknown_54()
 	gadget->Set_Last_Sort_Group(true);
 	gadget->Unknown_65FFC0(-1, ViewButton);
 	Unknown64.Unknown_6870E0(gadget, 0x4D, View, 1, 0);
-	SpaceClientClass *sclient = Client->As_Space_Client();
+	SpaceClientClass *sclient = Client->As_Space_Client();	// NAME 2 builder: the space client (As_Space_Client)
 	HulkUI = new UICpitInvClass(this, sclient, 2);
 	HulkUI->Unknown_54();
 	HulkUI->Unknown_7C(View, 0);
@@ -1068,7 +1068,7 @@ void CockpitInterface::Unknown_60()
 	Unknown0D0->Unknown_10();
 	if (Client->As_Space_Client()->Unknown_750B60()) {
 		if (!Unknown13D) {
-			LoadingViewClass *loading = Client->As_Space_Client()->LoadingView;
+			LoadingViewClass *loading = Client->As_Space_Client()->LoadingView;	// NAME 2 builder: the space client's LoadingView
 			if (loading && loading->IsLoading) loading->Stop_Loading();
 			Client->Send_Packet(&MovementPacketClass(Client->Get_Avatar_ID(), 4));
 			Client->As_Space_Client()->Unknown_745E40(0, false);
@@ -1308,7 +1308,7 @@ void CockpitInterface::Update_Avatar_State(ClientObjectClass *avatar)
 			}
 		}
 	}
-	CameraManagerClass *camera = Client->As_Space_Client()->CameraManager;
+	CameraManagerClass *camera = Client->As_Space_Client()->CameraManager;	// NAME 2 builder: the space client's CameraManager
 	if (camera && camera->Unknown_79B600()) {
 		if (WarpButton->Is_Enabled()) {
 			WarpButton->Enable(0);
@@ -1393,7 +1393,7 @@ void CockpitInterface::Update_Avatar_State(ClientObjectClass *avatar)
 						DeltaTemplateClass<DurationClass> *time = Unknown_Cpit_Find_Set_Field<DeltaTemplateClass<DurationClass> >(aux, "WarpTriggerTime");
 						if (time) WarpButton->Set_State(4, time->Value.Get());
 						WarpButton->Set_Alpha(0);
-						SpaceClientClass *client = Client->As_Space_Client();
+						SpaceClientClass *client = Client->As_Space_Client();	// NAME 2 builder: the space client (As_Space_Client)
 						if (client && client->Bridge) client->Bridge->On_Warp_Wait();
 						Unknown174->Set_Hidden(true);
 						break;
@@ -1413,7 +1413,7 @@ void CockpitInterface::Update_Avatar_State(ClientObjectClass *avatar)
 						WarpButton->Set_State(2, 0);
 						WarpButton->Set_Alpha(1.0f);
 						MainViewClass *view = (MainViewClass *)Get_View()->As_Main_View(); view->CameraEffects->Add_Effect(2, 1.0f, 0);	// NAME 2 builder: the main view (its camera effects)
-						SpaceClientClass *client = Client->As_Space_Client();
+						SpaceClientClass *client = Client->As_Space_Client();	// NAME 2 builder: the space client (As_Space_Client)
 						if (client && client->Bridge) client->Bridge->On_Warp_Done();
 						break;
 					}
@@ -2021,7 +2021,7 @@ void CockpitInterface::Unknown_5845A0()
 // two push_backs' insert inlined to insert(it, 1, x))
 void CockpitInterface::On_Incapacitance_Details(IncapacitanceDetailsPacket *packet)
 {
-	SpaceClientClass *sclient = Client->As_Space_Client();
+	SpaceClientClass *sclient = Client->As_Space_Client();	// NAME 2 builder: the space client (As_Space_Client)
 	if (sclient && sclient->Bridge) sclient->Bridge->Lose_Control();
 	std::vector<std::string> first;
 	std::vector<std::string> second;

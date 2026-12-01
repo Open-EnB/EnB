@@ -161,7 +161,7 @@ void GalaxyMapPIPClass::Unknown_53F9E0()
 	} else {
 		Renderer->Unknown_7A7450();
 	}
-	DeltaPlayerClass *aux = Client->As_Space_Client()->AuxData;
+	DeltaPlayerClass *aux = Client->As_Space_Client()->AuxData;	// NAME 2 builder: the space client's AuxData
 	if (aux) {
 		DeltaTemplateClass<int> *sector = Unknown_Find_Field<DeltaTemplateClass<int> >(aux, "SectorNum");
 		if (sector && sector->Unknown70 > 1) {
@@ -409,7 +409,7 @@ void GalaxyMapPIPClass::Unknown_53FE30()
 void GalaxyMapPIPClass::Unknown_5404E0(bool arg)
 {
 	Renderer->Unknown_7A7070(false);
-	DeltaPlayerClass *aux = Client->As_Space_Client()->AuxData;
+	DeltaPlayerClass *aux = Client->As_Space_Client()->AuxData;	// NAME 2 builder: the space client's AuxData
 	if (aux) {
 		DeltaTemplateClass<int> *sector = Unknown_Find_Valid<DeltaTemplateClass<int> >(aux, "SectorNum");
 		if (sector) {

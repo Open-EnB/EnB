@@ -638,7 +638,7 @@ void Unknown68DC20Class::Update_Render(bool force)
 	Distance = -1.0f;
 	bool flag = false;
 	FAIL_IF(!Peek_Inv_Data()->Get_Client()) return;
-	SpaceClientClass *sclient = Peek_Inv_Data()->Get_Client()->As_Space_Client();
+	SpaceClientClass *sclient = Peek_Inv_Data()->Get_Client()->As_Space_Client();	// NAME 2 builder: holds Peek_Inv_Data()->Get_Client()->As_Space_Client()
 	FAIL_IF(!sclient) return;
 	InventoryRenderClass::Update_Render(force);
 	int slot = Unknown20;

@@ -332,7 +332,7 @@ void UIAnalyzeClass::Unknown_60()
 			}
 			DeltaTemplateClass<UnknownB01394Enum> *validity = Unknown_Find_Valid<DeltaTemplateClass<UnknownB01394Enum> >(Unknown10C, "Validity");
 			if (validity && validity->Value == 15) {
-				int player = ((SpaceClientClass *)Client)->PlayerID; ManufactureActionPacketClass packet(player, 1); Client->Send_Packet(&packet);
+				int player = ((SpaceClientClass *)Client)->PlayerID; ManufactureActionPacketClass packet(player, 1); Client->Send_Packet(&packet);	// NAME 2 builder [player, packet]: player holds ((SpaceClientClass *)Client)->PlayerID, packet built from (player, 1)
 			}
 		}
 	} else if (IsAnalyzing) {

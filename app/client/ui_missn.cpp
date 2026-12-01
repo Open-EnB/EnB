@@ -690,7 +690,7 @@ void MissionInterface::Unknown_5C66D0()
 	FAIL_IF(!Client) return;
 
 	DeltaMission *const &m = CurrentMissions[CurrentMission];
-	int playerid = Client->PlayerID;
+	int playerid = Client->PlayerID;	// NAME 2 builder: the client's PlayerID
 	if (UnknownC0) {
 		Client->Send_Packet(&MissionForfeitPacketClass(playerid, m->ID.Value));
 		SoundLibrary::Play_2D_Sound("Mission_Forfeited", 2);

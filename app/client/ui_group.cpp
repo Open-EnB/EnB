@@ -227,7 +227,7 @@ template<class C> inline C *Unknown_Group_Find(DeltaContainer *root, const AuxDa
 void UIGroupUnknownE8Class::Build_Formation_Model()
 {
 	Unknown_592BB0();
-	DeltaContainer *aux = ((Owner->Client)->As_Space_Client())->AuxData;
+	DeltaContainer *aux = ((Owner->Client)->As_Space_Client())->AuxData;	// NAME 2 builder: holds ((Owner->Client)->As_Space_Client())->AuxData
 
 	if (!aux) {
 		FormationModel = Create_NEW(WW3DAssetManager::Get_Instance()->Create_Render_Obj("tsi03a_form0"));
@@ -731,7 +731,7 @@ void GroupInterface::Unknown_60()
 // Exact (attempts.py 0x5946D0), no goto: each break case (11-15, 41-45, 29-33, 35-39) ends with its own sound + 'if (SymbolChatUI) ..' tail (VC6 merges the four into the one after 35-39, 0x594A72; 11-15's SymbolChatUI temporaries leave eax free for case 17-21), the modifier test wraps the body and the sound, case 47 breaks to the return(true) after the switch (0x5950AE, where every return(true) jump goes); case 23-27 plain (three Members[key - 23] reads); case 11-15 index local k (add edi,-0xb); case 47 single-use ClientClass *c; two dead Peek()s in 0x593180 (D272)
 bool GroupInterface::Process_Input(int key)
 {
-	SpaceClientClass *sclient = Client->As_Space_Client();
+	SpaceClientClass *sclient = Client->As_Space_Client();	// NAME 2 builder: the space client (As_Space_Client)
 	G_ASSERT(sclient);
 	bool modifier = (Unknown_BE5F34 & 0x50) != 0;
 
@@ -896,7 +896,7 @@ bool GroupInterface::Process_Input(int key)
 			if (!Unknown_597A60() && Unknown_5979A0()) {
 				Set_Formation_Buttons_Visible(false);
 
-				ClientClass *c = Client; Client->Send_Packet(&CTARequestPacketClass(c->Get_Avatar_ID(), 0, 7));
+				ClientClass *c = Client; Client->Send_Packet(&CTARequestPacketClass(c->Get_Avatar_ID(), 0, 7));	// NAME 2 builder: the client
 			} else if (Unknown_597A60()) {
 
 				Set_Formation_Buttons_Visible(false);
@@ -1103,7 +1103,7 @@ void GroupInterface::Unknown_595530()
 			char name[32];
 			_snprintf(name, sizeof(name), "NAME%02d_TSI03A", index);
 			FontSys *text = TheFontManager->Get_Style(name, InterfaceMesh->Peek_Mesh_Object());
-			RefCountPtr<UIGroupAvatarClass> avatar = Create_NEW((UIGroupAvatarClass *)Client->As_Space_Client()->Unknown_74C7B0(member->ID));
+			RefCountPtr<UIGroupAvatarClass> avatar = Create_NEW((UIGroupAvatarClass *)Client->As_Space_Client()->Unknown_74C7B0(member->ID));	// NAME 2 builder: holds Create_NEW((UIGroupAvatarClass *)Client->As_Space_Client()->Unknown_74C7B0(member->ID))
 			if (avatar) {
 				text->Change_Text(avatar->Name, 0);
 			} else {
@@ -1258,7 +1258,7 @@ void GroupInterface::Unknown_596770(bool arg)
 {
 	ClientClass *client = Client;	// NAME 3 agree qwen+sonnet
 	FAIL_IF(!client) return;
-	SpaceClientClass *sclient = client->As_Space_Client();
+	SpaceClientClass *sclient = client->As_Space_Client();	// NAME 2 builder: the space client (As_Space_Client)
 
 	FAIL_IF(!sclient) return;
 	DeltaContainer *aux = sclient->AuxData;
@@ -1384,7 +1384,7 @@ void GroupInterface::Process_Symbol_Chat()
 void GroupInterface::Unknown_596E20(const char *text, bool leader)
 {
 	if (!Unknown0F1) {
-		ClientObjectClass *avatar = Client->Get_Avatar();
+		ClientObjectClass *avatar = Client->Get_Avatar();	// NAME 2 builder: holds Client->Get_Avatar()
 		FAIL_IF(!avatar) return;
 		AuxDataName owner("Owner"); DeltaString *d_name = Unknown_Find_Field<DeltaString>((DeltaContainer *)avatar->AuxData, owner);
 		if (d_name && !d_name->Unknown70) d_name = NULL;
@@ -1606,7 +1606,7 @@ void GroupInterface::Emit_Group_Event(unsigned int id, bool value)
 // 0x5979A0
 bool GroupInterface::Unknown_5979A0()
 {
-	SpaceClientClass *sclient = Client->As_Space_Client();
+	SpaceClientClass *sclient = Client->As_Space_Client();	// NAME 2 builder: the space client (As_Space_Client)
 	DeltaContainer *aux = sclient->AuxData;
 	if (aux) {
 		DeltaGroupInfoClass *group = Unknown_Find_Field<DeltaGroupInfoClass>(aux, "GroupInfo");
@@ -1624,7 +1624,7 @@ bool GroupInterface::Unknown_5979A0()
 // 0x597A60
 bool GroupInterface::Unknown_597A60()
 {
-	SpaceClientClass *sclient = Client->As_Space_Client();
+	SpaceClientClass *sclient = Client->As_Space_Client();	// NAME 2 builder: the space client (As_Space_Client)
 	DeltaContainer *aux = sclient->AuxData;
 	if (aux) {
 		DeltaGroupInfoClass *group = Unknown_Find_Field<DeltaGroupInfoClass>(aux, "GroupInfo");
@@ -1650,7 +1650,7 @@ bool GroupInterface::Is_Group_Leader()
 {
 	ClientClass *client = Client;	// NAME 3 agree qwen+sonnet
 	FAIL_IF(!client) return(false);
-	SpaceClientClass *sclient = client->As_Space_Client();
+	SpaceClientClass *sclient = client->As_Space_Client();	// NAME 2 builder: the space client (As_Space_Client)
 
 	FAIL_IF(!sclient) return(false);
 	return(sclient->Is_Group_Leader());
@@ -1663,7 +1663,7 @@ void GroupInterface::Unknown_597B70(bool value)
 {
 	ClientClass *client = Client;	// NAME 3 agree qwen+sonnet
 	FAIL_IF(!client) return;
-	SpaceClientClass *sclient = client->As_Space_Client();
+	SpaceClientClass *sclient = client->As_Space_Client();	// NAME 2 builder: the space client (As_Space_Client)
 
 	FAIL_IF(!sclient) return;
 	sclient->Unknown13C0 = value;
@@ -1751,7 +1751,7 @@ void GroupInterface::Set_Formation_Buttons_Visible(bool value)
 {
 	ClientClass *client = Client;	// NAME 3 agree qwen+sonnet
 	FAIL_IF(!client) return;
-	SpaceClientClass *sclient = client->As_Space_Client();
+	SpaceClientClass *sclient = client->As_Space_Client();	// NAME 2 builder: the space client (As_Space_Client)
 
 	FAIL_IF(!sclient) return;
 	if (Unknown0F1) {
@@ -1766,7 +1766,7 @@ void GroupInterface::Set_Formation_Buttons_Visible(bool value)
 	if (sclient->Is_Group_Leader()) {
 		FormationButtons[3]->Enable(false);
 		FormationButtons[4]->Enable(false);
-		DeltaContainer *aux = Client->As_Space_Client()->AuxData;
+		DeltaContainer *aux = Client->As_Space_Client()->AuxData;	// NAME 2 builder: the space client's AuxData
 		if (aux) {
 			DeltaGroupInfoClass *group = Unknown_Group_FieldA<DeltaGroupInfoClass>(aux, "GroupInfo");
 			if (group && group->Formation.Value) return;
@@ -1778,7 +1778,7 @@ void GroupInterface::Set_Formation_Buttons_Visible(bool value)
 	FormationButtons[6]->Enable(false);
 	FormationButtons[8]->Enable(false);
 	FormationButtons[7]->Enable(false);
-	DeltaContainer *aux = Client->As_Space_Client()->AuxData;
+	DeltaContainer *aux = Client->As_Space_Client()->AuxData;	// NAME 2 builder: the space client's AuxData
 	DeltaGroupInfoClass *group;
 	if (!aux || !(group = Unknown_Group_FieldA<DeltaGroupInfoClass>(aux, "GroupInfo")) || !group->Formation.Value) {
 		FormationButtons[4]->Enable(false);
@@ -1869,7 +1869,7 @@ void GroupInterface::Update_Formation_Display()
 			InterfaceMesh->Peek_Object()->Add_Sub_Object_To_Bone(Unknown0E8->Get_Formation_Model().Peek(), "formation_bone");
 			FormationButtons[0]->Set_Render_Obj(Unknown0E8->Get_Formation_Model().Peek());
 		}
-		SpaceClientClass *sclient = Client->As_Space_Client();
+		SpaceClientClass *sclient = Client->As_Space_Client();	// NAME 2 builder: the space client (As_Space_Client)
 		DeltaContainer *aux = sclient->AuxData;
 		if (aux) {
 			DeltaGroupInfoClass *group = Unknown_Group_Find_Set<DeltaGroupInfoClass>(aux, "GroupInfo");

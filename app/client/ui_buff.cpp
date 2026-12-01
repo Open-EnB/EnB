@@ -116,7 +116,7 @@ void BuffInterface::Add_Buff(const char *type, const BuffDataClass &info, int sl
 	FAIL_IF(!Client) return;
 
 	// a buff that has run out is not shown
-	DurationClass now((unsigned int)Client->CurrentTime);
+	DurationClass now((unsigned int)Client->CurrentTime);	// NAME 2 builder: built from ((unsigned int)Client->CurrentTime)
 	bool permanent = info.IsPermanent;
 	if (!permanent && info.RemovalTime < now) {
 		return;
@@ -216,7 +216,7 @@ static void Unknown_5615C0(BuffDataClass &info, DeltaBuffClass *buff)	// NAME 1 
 static inline const char *Type_Of(BuffInfoClass *d) { return d->Type; } static inline void Add_New_Buff(BuffInterface *ui, DeltaBuffClass *buff, const char *type, int slot) { BuffDataClass info; Unknown_5615C0(info, buff); ui->Add_Buff(type, info, slot); }	// NAME 1: neutral (D10)
 void BuffInterface::Update_Buffs()
 {
-	ClientObjectClass *avatar = Client->Get_Avatar();
+	ClientObjectClass *avatar = Client->Get_Avatar();	// NAME 2 builder: holds Client->Get_Avatar()
 	if (avatar && avatar->AuxData) {
 		float x, y;
 		Unknown_42ECF0(&x, &y);

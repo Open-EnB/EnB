@@ -287,7 +287,7 @@ int StarbaseViewClass::Render(bool on)
 }
 
 // the client reads these through inline functions: as plain member reads 0x69C8F0 loads them in another order
-inline unsigned Unknown_Avatar_ID(SpaceClientClass *client) { return(((ClientClass *)client->As_Space_Client())->AvatarID); }	// NAME 1: neutral (D10), as ui_cpit.cpp's
+inline unsigned Unknown_Avatar_ID(SpaceClientClass *client) { return(((ClientClass *)client->As_Space_Client())->AvatarID); }	// NAME 1 neutral [client 2 builder]: (D10), as ui_cpit.cpp's
 inline int Unknown_1134(SpaceClientClass *client) { return(client->TradePartnerID); }	// NAME 1: neutral (D10)
 inline UIMeshClass *Unknown_84(Unknown5BB320Class *starbase) { return(starbase->InterfaceMesh); }	// NAME 1 neutral [starbase 1]: the starbase's InterfaceMesh (was int)
 
@@ -404,7 +404,7 @@ void StarbaseViewClass::Unknown_69CDE0()
 		Client->As_Space_Client()->Set_Current_Talk_Tree(RefCountPtr<TalkTreeInterface>());
 		if (Starbase) {
 			Starbase->Unknown_8C();
-			SpaceClientClass *client = Client->As_Space_Client();
+			SpaceClientClass *client = Client->As_Space_Client();	// NAME 2 builder: the space client (As_Space_Client)
 			client->PDAWindow->Unknown_695FE0(true);
 		}
 	}
@@ -1072,7 +1072,7 @@ void StarbaseViewClass::Unknown_69F8F0(int type, int arg)
 			break;
 		case 11:
 		{
-			SpaceClientClass *client = Client->As_Space_Client();
+			SpaceClientClass *client = Client->As_Space_Client();	// NAME 2 builder: the space client (As_Space_Client)
 			if (!Unknown190) {
 				Unknown190 = Create_Get(new TalkTreeInterface(client, 1));
 				Unknown190->Unknown_54();
@@ -1098,11 +1098,11 @@ void StarbaseViewClass::Unknown_69F8F0(int type, int arg)
 			break;
 		case 9:
 			{
-				SpaceClientClass *client = Client->As_Space_Client();
+				SpaceClientClass *client = Client->As_Space_Client();	// NAME 2 builder: the space client (As_Space_Client)
 				client->ChatPanel->Unknown_5685C0();
 			}
 			{
-				SpaceClientClass *client = Client->As_Space_Client();
+				SpaceClientClass *client = Client->As_Space_Client();	// NAME 2 builder: the space client (As_Space_Client)
 				client->ChatPanel->Unknown_568690();
 			}
 			if (!Unknown198) {
@@ -1116,11 +1116,11 @@ void StarbaseViewClass::Unknown_69F8F0(int type, int arg)
 			break;
 		case 14:
 			{
-				SpaceClientClass *client = Client->As_Space_Client();
+				SpaceClientClass *client = Client->As_Space_Client();	// NAME 2 builder: the space client (As_Space_Client)
 				client->ChatPanel->Unknown_5685C0();
 			}
 			{
-				SpaceClientClass *client = Client->As_Space_Client();
+				SpaceClientClass *client = Client->As_Space_Client();	// NAME 2 builder: the space client (As_Space_Client)
 				client->ChatPanel->Unknown_568690();
 			}
 			if (!AvatarUI) {
@@ -1133,17 +1133,17 @@ void StarbaseViewClass::Unknown_69F8F0(int type, int arg)
 			Unknown64 = AvatarUI;
 			Unknown5C = type;
 			{
-				SpaceClientClass *client = Client->As_Space_Client();
+				SpaceClientClass *client = Client->As_Space_Client();	// NAME 2 builder: the space client (As_Space_Client)
 				client->PDAWindow->Unknown_695FE0(false);
 			}
 			break;
 		case 13:
 			{
-				SpaceClientClass *client = Client->As_Space_Client();
+				SpaceClientClass *client = Client->As_Space_Client();	// NAME 2 builder: the space client (As_Space_Client)
 				client->ChatPanel->Unknown_5685C0();
 			}
 			{
-				SpaceClientClass *client = Client->As_Space_Client();
+				SpaceClientClass *client = Client->As_Space_Client();	// NAME 2 builder: the space client (As_Space_Client)
 				client->ChatPanel->Unknown_568690();
 			}
 			if (!ShipUI) {
@@ -1156,7 +1156,7 @@ void StarbaseViewClass::Unknown_69F8F0(int type, int arg)
 			Unknown64 = ShipUI;
 			Unknown5C = type;
 			{
-				SpaceClientClass *client = Client->As_Space_Client();
+				SpaceClientClass *client = Client->As_Space_Client();	// NAME 2 builder: the space client (As_Space_Client)
 				client->PDAWindow->Unknown_695FE0(false);
 			}
 			break;
@@ -1391,7 +1391,7 @@ void StarbaseViewClass::Unknown_6A1180()
 {
 	float fps = 1.0f / ((float)WW3D::Get_Frame_Time() * 0.001f);
 	FrameRate = FrameRate * 0.9f + fps * 0.1f;
-	SpaceClientClass *client = Client->As_Space_Client();
+	SpaceClientClass *client = Client->As_Space_Client();	// NAME 2 builder: the space client (As_Space_Client)
 	if (client) {
 		if (((SpaceClientClass *)Client)->Unknown14EC == 4) {
 			StringClass text;

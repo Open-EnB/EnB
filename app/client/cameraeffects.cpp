@@ -92,7 +92,7 @@ void CameraEffectsClass::Unknown_34()
 		View->Unknown_40();
 		Unknown14 = false;
 	}
-	SpaceClientClass *client = Client->As_Space_Client();
+	SpaceClientClass *client = Client->As_Space_Client();	// NAME 2 builder: the space client (As_Space_Client)
 	if (client && client->Get_Ship()) {
 		DeltaContainer *aux = (DeltaContainer *)client->Get_Ship()->AuxData;
 		if (aux) {
@@ -255,7 +255,7 @@ void CameraEffectsClass::Add_Effect(int type, float amount, float time)
 // 0x6E34F0: the camera effects of the client's current view (no caller in the client)
 CameraEffectsClass *Get_Camera_Effects(SpaceClientClass *client)	// NAME 3 agree qwen+sonnet; was Unknown_6E34F0: neutral (D10)
 {
-	SpaceClientClass *self = client->As_Space_Client();
+	SpaceClientClass *self = client->As_Space_Client();	// NAME 2 builder: the space client (As_Space_Client)
 	if (self && self->CurrentView) {
 		UIViewClass *view = self->CurrentView->Unknown_1C();
 		if (view) {
@@ -291,7 +291,7 @@ UnknownAFFE84Class::UnknownAFFE84Class(CameraEffectsClass *owner, float damage) 
 		return;
 	}
 	SpaceClientClass *client = Owner->Client;
-	SpaceClientClass *self = client->As_Space_Client();
+	SpaceClientClass *self = client->As_Space_Client();	// NAME 2 builder: the space client (As_Space_Client)
 	if (self == NULL) {
 		return;
 	}

@@ -265,7 +265,7 @@ void UIMountClass::Build_Mount_Points()
 {
 	if (Built) return;
 	Clear();
-	ClientObjectClass *cobj = Client->Get_Avatar();
+	ClientObjectClass *cobj = Client->Get_Avatar();	// NAME 2 builder: holds Client->Get_Avatar()
 
 
 	FAIL_IF(!cobj) return;

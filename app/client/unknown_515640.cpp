@@ -39,10 +39,10 @@ void HeightGaugeInterfaceClass::Deactivate()
 // @0x515980
 void HeightGaugeInterfaceClass::Unknown_60()
 {
-	ClientObjectClass *avatar = Client->Get_Avatar();
+	ClientObjectClass *avatar = Client->Get_Avatar();	// NAME 2 builder: holds Client->Get_Avatar()
 	if (Gauge != NULL && avatar != NULL) {
-		float low = Client->ZBand.X;
-		float high = Client->ZBand.Y;
+		float low = Client->ZBand.X;	// NAME 2 builder: holds Client->ZBand.X
+		float high = Client->ZBand.Y;	// NAME 2 builder: holds Client->ZBand.Y
 		float t = (avatar->Unknown_24().Z - low) / (high - low);
 		Gauge->Set_Level(1.0f - t, 0.0f);
 	}

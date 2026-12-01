@@ -180,7 +180,7 @@ void PlayerTradeInterface::Activate()
 		Unknown5BB320Class::Activate();
 		Unknown_5E3340();
 		RefCountPtr<FontSys> font = Create_Peek(TheFontManager->Get_Style("PLAYER_NAME_TRADE00", InterfaceMesh->Peek_Object()));
-		int id = Client->AvatarID; RefCountPtr<AvatarClass> avatar = Create_NEW(sclient->Unknown_74C7B0(id));
+		int id = Client->AvatarID; RefCountPtr<AvatarClass> avatar = Create_NEW(sclient->Unknown_74C7B0(id));	// NAME 2 builder [id, avatar]: id the client's AvatarID, avatar holds Create_NEW(sclient->Unknown_74C7B0(id))
 		if (avatar && font) {
 			std::string name;
 			avatar->Desc.Get_Full_Name(name);
@@ -409,7 +409,7 @@ void PlayerTradeInterface::Unknown_5E3340()
 	Unknown_5E3210("CRED1_TRADE00", true, Unknown0E0.Amount_As_Text(false).c_str());
 	if (Client->Find_Object(Client->TradePartnerID)) {
 		money = MoneyClass();
-		DeltaContainer *other = (DeltaContainer *)Client->Find_Object(Client->TradePartnerID)->AuxData;
+		DeltaContainer *other = (DeltaContainer *)Client->Find_Object(Client->TradePartnerID)->AuxData;	// NAME 2 builder: holds (DeltaContainer *)Client->Find_Object(Client->TradePartnerID)->AuxData
 		t = Find_Money_Field(other, "TradeMoney");
 		if (t) money = t->Value;
 		Unknown_5E3210("CRED2_TRADE00", true, money.Amount_As_Text(false).c_str());
@@ -443,7 +443,7 @@ void PlayerTradeInterface::Unknown_5E37F0()
 	ClientObjectClass *avatar = sclient->Get_Avatar();
 	if (avatar && avatar->AuxData) {
 		if (Is_Field_Changed(avatar, "Inventory.PlayerTrade") || Is_Field_Changed(avatar, "TradeMoney")) {
-			int id = Client->TradePartnerID; sclient->Send_Packet(&ActionPacketClass(sclient->AvatarID, 0x17, id, 0));
+			int id = Client->TradePartnerID; sclient->Send_Packet(&ActionPacketClass(sclient->AvatarID, 0x17, id, 0));	// NAME 2 builder: the client's TradePartnerID
 			Unknown_5E3340();
 		} else if (Client->Find_Object(Client->TradePartnerID) && Is_Money_Changed(Client->Find_Object(Client->TradePartnerID), "TradeMoney")) {
 			Unknown_5E3340();
@@ -467,7 +467,7 @@ void PlayerTradeInterface::Unknown_5E39F0()
 				if (money + Unknown0E0 >= MoneyClass(amount)) {
 					Unknown0E0.Amount = amount;
 					SpaceClientClass *sclient = Client->As_Space_Client();
-					__int64 offered = Unknown0E0.Amount; int id = Client->TradePartnerID; int avatar = sclient->AvatarID; sclient->Send_Packet(&ActionPacketClass(avatar, 0x18, id, (int)offered));
+					__int64 offered = Unknown0E0.Amount; int id = Client->TradePartnerID; int avatar = sclient->AvatarID; sclient->Send_Packet(&ActionPacketClass(avatar, 0x18, id, (int)offered));	// NAME 2 builder [offered, id, avatar]: offered holds Unknown0E0.Amount, id the client's TradePartnerID, avatar holds sclient->AvatarID
 					Unknown_5E3340();
 				} else {
 					std::string text("Insufficient credits.");
@@ -488,7 +488,7 @@ void PlayerTradeInterface::Unknown_5E3C90()
 	const char *text = font->Unknown_6D87D0();
 	if (text && *text && *text != ' ') return;
 	SpaceClientClass *sclient = Client->As_Space_Client();
-	int id = Client->TradePartnerID; RefCountPtr<AvatarClass> avatar = Create_NEW(sclient->Unknown_74C7B0(id));
+	int id = Client->TradePartnerID; RefCountPtr<AvatarClass> avatar = Create_NEW(sclient->Unknown_74C7B0(id));	// NAME 2 builder [id, avatar]: id the client's TradePartnerID, avatar holds Create_NEW(sclient->Unknown_74C7B0(id))
 	if (!avatar) return;
 	std::string name;
 	avatar->Desc.Get_Full_Name(name);

@@ -1426,7 +1426,7 @@ void ChatPanelInterface::Unknown_5689D0(int index)
 {
 	SpaceClientClass *sclient = Client->As_Space_Client();
 	if (!sclient) return;
-	int id = Client->AvatarID; AvatarClass *avatar = sclient->Unknown_74C840(id);
+	int id = Client->AvatarID; AvatarClass *avatar = sclient->Unknown_74C840(id);	// NAME 2 builder [id, avatar]: id the client's AvatarID, avatar holds sclient->Unknown_74C840(id)
 	int gender = 0;
 	if (avatar) gender = avatar->Get_Desc()->Gender;
 	InterfaceSortScopeClass sort(this);
@@ -1988,7 +1988,7 @@ void ChatPanelInterface::Unknown_5698F0(int id)
 void ChatPanelInterface::Unknown_569A00()
 {
 	if (!ActiveCombo) return;
-	SpaceClientClass *sclient = Client->As_Space_Client(); int id = Client->AvatarID;
+	SpaceClientClass *sclient = Client->As_Space_Client(); int id = Client->AvatarID;	// NAME 2 builder [sclient, id]: sclient the space client (As_Space_Client), id the client's AvatarID
 	AvatarClass *avatar = sclient->Unknown_74C840(id);
 	std::string text(ActiveCombo->Get_Selected_Text());
 	int gender = 0;
@@ -2154,7 +2154,7 @@ void ChatPanelInterface::Unknown_569A00()
 		for (i = 0; i < 33; i++) {
 			if (!strcmp(AvatarEmoteTable[i][gender], text.c_str()) && avatar) {
 				avatar->Unknown_781760(AvatarEmoteTable[i][2]);
-				int id = Client->AvatarID;
+				int id = Client->AvatarID;	// NAME 2 builder: the client's AvatarID
 				Client->Send_Packet(&ChatstreamPacketClass(id, avatar->Get_Chat_Stream(), 1, NULL));
 				return;
 			}
@@ -2258,7 +2258,7 @@ void ChatPanelInterface::Send_Chat_Requests()
 	if (options) {
 		for (int i = 0; i < 17; i++) { ChatChannelStruct *channel = &ChatChannelTable[i];
 			if (channel->Name && atoi(channel->Number) == 5 && options->Get_Bool(channel->OptionName)) {
-				ClientChatRequestPacketClass packet(6, Client->Get_Unknown1138());
+				ClientChatRequestPacketClass packet(6, Client->Get_Unknown1138());	// NAME 2 builder: built from (6, Client->Get_Unknown1138())
 				packet.Unknown24 = std::string(channel->Name);
 				packet.Unknown34 = std::string(" ");
 				Client->Send_Packet(&packet);

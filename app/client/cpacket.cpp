@@ -2004,7 +2004,7 @@ bool PlayerObjectRelationshipPacket::Process_Packet(void *instance)
 	WWPROFILE("PlayerObjectRelationshipPacket::Process_Packet(void * instance)");
 	ClientClass *client = (ClientClass *)instance;
 	FAIL_IF(!client) return(true);
-	SpaceClientClass *sclient = client->As_Space_Client();
+	SpaceClientClass *sclient = client->As_Space_Client();	// NAME 2 builder: the space client (As_Space_Client)
 
 	FAIL_IF(!sclient) return(true);
 	Unknown_70CC40(sclient, this);
@@ -2018,7 +2018,7 @@ bool PlayerObjectReactionUpdatePacket::Process_Packet(void *instance)
 	WWPROFILE("PlayerObjectReactionUpdatePacket::Process_Packet(void * instance)");
 	ClientClass *client = (ClientClass *)instance;
 	FAIL_IF(!client) return(true);
-	SpaceClientClass *sclient = client->As_Space_Client();
+	SpaceClientClass *sclient = client->As_Space_Client();	// NAME 2 builder: the space client (As_Space_Client)
 
 	FAIL_IF(!sclient) return(true);
 	Unknown_70CC90(sclient, this);
@@ -2032,7 +2032,7 @@ bool PlayerObjectIsAttackingUpdatePacket::Process_Packet(void *instance)
 	WWPROFILE("PlayerObjectIsAttackingUpdatePacket::Process_Packet(void * instance)");
 	ClientClass *client = (ClientClass *)instance;
 	FAIL_IF(!client) return(true);
-	SpaceClientClass *sclient = client->As_Space_Client();
+	SpaceClientClass *sclient = client->As_Space_Client();	// NAME 2 builder: the space client (As_Space_Client)
 
 	FAIL_IF(!sclient) return(true);
 	Unknown_70CD50(sclient, this);
@@ -2046,7 +2046,7 @@ bool IncapacitanceDetailsPacket::Process_Packet(void *instance)
 	WWPROFILE("IncapacitanceDetailsPacket::Process_Packet(void * instance)");
 	ClientClass *client = (ClientClass *)instance;
 	FAIL_IF(!client) return(true);
-	SpaceClientClass *sclient = client->As_Space_Client();
+	SpaceClientClass *sclient = client->As_Space_Client();	// NAME 2 builder: the space client (As_Space_Client)
 
 	FAIL_IF(!sclient) return(true);
 	sclient->CameraManager->Unknown_79B2B0(0x19);
@@ -2063,7 +2063,7 @@ bool IncapacitanceRescueConfirmationPacket::Process_Packet(void *instance)
 	WWPROFILE("IncapacitanceRescueConfirmationPacket::Process_Packet(void * instance)");
 	ClientClass *client = (ClientClass *)instance;
 	FAIL_IF(!client) return(true);
-	SpaceClientClass *sclient = client->As_Space_Client();
+	SpaceClientClass *sclient = client->As_Space_Client();	// NAME 2 builder: the space client (As_Space_Client)
 
 	FAIL_IF(!sclient) return(true);
 	sclient->Print(5, "%s", Unknown0C.c_str());
@@ -2163,7 +2163,7 @@ bool TradePacketClass::Process_Packet(void *instance)
 {
 	WWPROFILE("TradePacketClass::Process_Packet(void * instance)");
 	ClientClass *client = (ClientClass *)instance;
-	SpaceClientClass *sclient = client->As_Space_Client();
+	SpaceClientClass *sclient = client->As_Space_Client();	// NAME 2 builder: the space client (As_Space_Client)
 	StarbaseInterface *starbase = NULL;
 	PlayerTradeInterface *trade = NULL;
 	if (sclient->Is_In_Space() && sclient->StarbaseView) {

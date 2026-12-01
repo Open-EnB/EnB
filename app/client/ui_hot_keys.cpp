@@ -21,7 +21,7 @@
 
 
 
-inline unsigned Unknown_Avatar_ID(ClientClass *client) { return(client->AvatarID); }	// NAME 1: neutral (D10), as ui_cpit.cpp's
+inline unsigned Unknown_Avatar_ID(ClientClass *client) { return(client->AvatarID); }	// NAME 1 neutral [client 2 builder]: (D10), as ui_cpit.cpp's
 
 // @0x59C6F0
 HotKeysInterfaceClass::HotKeysInterfaceClass(SpaceClientClass *client) :
