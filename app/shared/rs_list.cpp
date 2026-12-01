@@ -213,7 +213,7 @@ void RenderStateListClass::Unknown_45A8F0(RsTrackClass *owner, RenderInfoClass &
 {
 	for (RenderStateClass *state = ActiveStates.First_Valid(); state != NULL; state = state->Next_Valid()) {
 		G_ASSERT(state->Is_Enabled());
-		state->Unknown_28((int)owner, (int)&rinfo);
+		state->Unknown_28(owner, rinfo);
 	}
 }
 
@@ -224,7 +224,7 @@ void RenderStateListClass::Unknown_45A970(RsTrackClass *owner, RenderInfoClass &
 {
 	for (RenderStateClass *state = ActiveStates.First_Valid(); state != NULL; state = state->Next_Valid()) {
 		G_ASSERT(state->Is_Enabled());
-		state->Unknown_2C((int)owner, (int)&rinfo);
+		state->Unknown_2C(owner, rinfo);
 	}
 }
 

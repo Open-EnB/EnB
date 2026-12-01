@@ -34,10 +34,10 @@ bool PxCollision::Unknown_453B10()
 	float dist = A->Unknown04 + B->Unknown04;
 	float len2 = delta.Length2();
 	if (len2 <= dist * dist) {
-	int aobj_coll_rep = A->Unknown_Dyn84();
-	int bobj_coll_rep = B->Unknown_Dyn84();
+	MeshGeometryClass *aobj_coll_rep = A->Unknown_Dyn84();	// NAME 5 assert: 0x454730's FAIL_IF '!(aobj_coll_rep || bobj_coll_rep)'
+	MeshGeometryClass *bobj_coll_rep = B->Unknown_Dyn84();	// NAME 5 assert: as above
 	if (aobj_coll_rep || bobj_coll_rep) {
-		return(Unknown_454730((MeshGeometryClass *)aobj_coll_rep, (MeshGeometryClass *)bobj_coll_rep));
+		return(Unknown_454730(aobj_coll_rep, bobj_coll_rep));
 	} } }
 	return(false);
 }

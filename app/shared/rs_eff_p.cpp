@@ -75,9 +75,9 @@ void RenderStateEffectPassClass::Unknown_18(RsTrackClass *owner)
 }
 
 // @0x459080
-void RenderStateEffectPassClass::Unknown_28(int a, int b)
+void RenderStateEffectPassClass::Unknown_28(RsTrackClass *owner, RenderInfoClass &rinfo)	// NAME 1 neutral [owner 2, rinfo 2]: the header's
 {
-	RenderInfoClass &rinfo = *(RenderInfoClass *)b;
+
 	rinfo.Push_Material_Pass(MaterialPass);
 	int two_sided = TwoSided ? 1 : 0;
 	int hidden = Hidden ? 6 : 0;
@@ -85,9 +85,9 @@ void RenderStateEffectPassClass::Unknown_28(int a, int b)
 }
 
 // @0x4590F0
-void RenderStateEffectPassClass::Unknown_2C(int a, int b)
+void RenderStateEffectPassClass::Unknown_2C(RsTrackClass *owner, RenderInfoClass &rinfo)	// NAME 1 neutral [owner 2, rinfo 2]: the header's
 {
-	RenderInfoClass &rinfo = *(RenderInfoClass *)b;
+
 	rinfo.Pop_Override_Flags();
 	rinfo.Pop_Material_Pass();
 }
