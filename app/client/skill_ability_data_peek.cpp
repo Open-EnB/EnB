@@ -145,7 +145,7 @@ bool SkillAbilityDataPeekClass::Get_Can_Be_Used_While_Incapacitated(int ability)
 
 
 
-#pragma auto_inline(off)	// out of line as the client: 0x813E80 from 0x813B30 / 0x813F40, 0x813F40 from its 7 getters, 0x814000 from 0x8139F0 / 0x813A40 / 0x813A60
+
 // 0x813E80
 DeltaContainer *SkillAbilityDataPeekClass::Get_Ability(int ability)
 {
@@ -161,7 +161,7 @@ DeltaContainer *SkillAbilityDataPeekClass::Get_Ability(int ability)
 
 	FAIL_IF(!dcont) return(0);
 	if (dcont->Unknown70) {
-		Status = 1 >= dcont->Unknown70;
+		Status = (dcont->Unknown70 > 1) ? 0 : 1;
 	}
 	return(dcont);
 }
@@ -186,7 +186,7 @@ DeltaClass *SkillAbilityDataPeekClass::Get_Field(int ability, int field)
 		return(0);
 	}
 	if (dskill->Unknown70) {
-		Status = 1 >= dskill->Unknown70;
+		Status = (dskill->Unknown70 > 1) ? 0 : 1;
 		return(dskill);
 	}
 	Status = 2;
@@ -240,4 +240,4 @@ void SkillAbilityDataPeekClass::Update_Fields()
 **	opens it. Its end: see importer.py's RECONSTRUCTED entry.
 */
 
-#pragma auto_inline(on)	// (the end-of-file initialisers: the client merges the numbering into one function)
+

@@ -298,7 +298,7 @@ InvSlotStruct *InvDataPeekClass::Get_Mount(int slot)
 	if ((unsigned int)slot < SlotCount) {
 		if (Mounts) {
 			InvSlotStruct *m = &Mounts->Get_Value(slot);
-			Status = 1 >= Mounts->Children[slot]->Unknown70;
+			Status = (Mounts->Children[slot]->Unknown70 > 1) ? 0 : 1;
 			return(m);
 		}
 		Status = 1;
@@ -331,7 +331,7 @@ int InvDataPeekClass::Get_Mount_I04(int slot)
 	return(-1);
 }
 
-#pragma auto_inline(off)	// out of line as the client: 0x68AF20 from 0x689C60 / 0x68AFF0, 0x68AFF0 from its 19 getters, 0x68B0C0 from 0x689A80 / 0x689AD0 / 0x689AF0
+
 
 
 
@@ -349,7 +349,7 @@ DeltaContainer *InvDataPeekClass::Get_Slot_Container(int slot)
 
 	FAIL_IF(!dcont) return(0);
 	if (dcont->Unknown70) {
-		Status = 1 >= dcont->Unknown70;
+		Status = (dcont->Unknown70 > 1) ? 0 : 1;
 	}
 	return(dcont);
 }
@@ -374,7 +374,7 @@ DeltaClass *InvDataPeekClass::Get_Field(int slot, int field)
 		return(0);
 	}
 	if (ditem->Unknown70) {
-		Status = 1 >= ditem->Unknown70;
+		Status = (ditem->Unknown70 > 1) ? 0 : 1;
 		return(ditem);
 	}
 	Status = 2;
@@ -427,4 +427,4 @@ void InvDataPeekClass::Update_Fields()
 **	four times (their FAIL_IF texts differ: Get_Builder_Name repeats Get_Instance_Info's), not a template.
 */
 
-#pragma auto_inline(on)	// (the end-of-file initialisers: the client merges the numbering into one function)
+

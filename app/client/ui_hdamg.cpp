@@ -139,7 +139,7 @@ UIHullDamageQuadrantClass::~UIHullDamageQuadrantClass()
 
 
 
-#pragma auto_inline(off)	// the client calls Find_Mapper and Set out of line (no client caller inlines them)
+
 // 0x59C430
 LinearOffsetTextureMapperClass *UIHullDamageQuadrantClass::Find_Mapper(RenderObjClass *model, const char *name)
 {
@@ -171,17 +171,19 @@ void UIHullDamageQuadrantClass::Set(float damage, bool immediate)
 	damage = damage * 0.4f - 0.55f;
 	if (immediate) {
 		Offset.Set_Value(damage, true);
-	} else if (Last != damage) {
-		Offset.Set_Target(damage, 0.0001f);
+	} else {
+		if (Last != damage) {
+			Offset.Set_Target(damage, 0.0001f);
+		}
 	}
 	Last = damage;
 	Offset.Update_Changed(WW3D::Get_Frame_Time());
 	Vector2 uv;
-	uv.Set(Offset.Current, 0.0f);
+	float current = Offset.Current;
+	uv.Set(current, 0.0f);
 	Mapper0->Set_Current_UV_Offset(uv);
 	Mapper1->Set_Current_UV_Offset(uv);
 }
-#pragma auto_inline(on)
 
 /*
 **	Reconstruction notes (ui_hdamg.cpp, client 0x59BF30-0x59C660; __FILE__ 0xB80034, Message_Stat 'HullDamage' on the
@@ -196,7 +198,8 @@ void UIHullDamageQuadrantClass::Set(float damage, bool immediate)
 **	  linear-offset mapper (MAPPER_ID_LINEAR_OFFSET, Mapper_ID 1) on stage 0 or 1 of each one's first vertex material,
 **	  stops its scroll (Set_UV_Offset_Delta(0, 0)), and Set slides both mappers' U offset to damage * 0.4 - 0.55 through
 **	  an AccelClass (target accel 0.0001, WW3D::Get_Frame_Time()).
-**	- Find_Mapper and Set are bracketed by auto_inline(off): the client calls them from every site (workflow.md 3.1.2);
+**	- The client calls Find_Mapper and Set from every site: Set's nested else-if and its current-offset local (its own
+**	  code unchanged) keep both out of line in their callers;
 **	  Init has no caller and is inlined into the constructor.
 **	- Update's 'VisibleQuadrantDamagePercent' lookup is co.cpp's Unknown_Find_Valid layer; 3 dead finds (root NULL: no code,
 **	  D130) after the find spend the nested inline budget so rtti.h's Cast goes out of line (0x59C670), matching Update
