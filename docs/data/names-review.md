@@ -10,8 +10,8 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 5 | the client names it (a string, RTTI, an assert, `__FILE__`, the thunk order) | 1370 | 663 |
 | 4 | unused | 0 | 0 |
 | 3 | two models agree, and the name follows the conventions | 6353 | 0 |
-| 2 | one namer's description of what it is or does | 5733 | 3259 |
-| 1 | does not describe: a placeholder, a filler name (untagged declarations score 1 too: declcensus.py) | 18945 | 5374 |
+| 2 | one namer's description of what it is or does | 5741 | 3259 |
+| 1 | does not describe: a placeholder, a filler name (untagged declarations score 1 too: declcensus.py) | 18953 | 5374 |
 
 ## For review (score 3 and below)
 
@@ -1574,6 +1574,9 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown_7C` | `app/client/co.cpp:1581` | untagged neutral name |
 | 1 | `Unknown_6E6E30` | `app/client/co.cpp:1609` | untagged neutral name |
 | 1 | `Unknown_6FC950` | `app/client/co.cpp:1664` | untagged neutral name |
+| 1 | `p` | `app/client/co.cpp:1678` | neutral: parameter of Set_Floats |
+| 1 | `a` | `app/client/co.cpp:1678` | neutral: parameter of Set_Floats |
+| 1 | `b` | `app/client/co.cpp:1678` | neutral: parameter of Set_Floats |
 | 1 | `Unknown_6FCB20` | `app/client/co.cpp:1717` | untagged neutral name |
 | 1 | `Unknown_Damage_Reset` | `app/client/co.cpp:1742` | untagged neutral name |
 | 1 | `Unknown_6FED30` | `app/client/co.cpp:1749` | untagged neutral name |
@@ -8237,6 +8240,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown18` | `app/client/ui_avatar_cust.cpp:936` | untagged neutral name |
 | 1 | `Unknown_77FC20` | `app/client/ui_avatar_cust.cpp:938` | untagged neutral name |
 | 1 | `Unknown_77FD30` | `app/client/ui_avatar_cust.cpp:953` | untagged neutral name |
+| 1 | `Unknown_Client` | `app/client/ui_avatar_cust.cpp:959` | neutral: a stand-in for an inline accessor of InterfaceClass, no client address |
 | 1 | `Unknown_54EC30` | `app/client/ui_avatar_cust.cpp:961` | untagged neutral name |
 | 1 | `Unknown_74C530` | `app/client/ui_avatar_cust.cpp:964` | untagged neutral name |
 | 1 | `Unknown_74C3B0` | `app/client/ui_avatar_cust.cpp:965` | untagged neutral name |
@@ -13334,6 +13338,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown_AC` | `app/client/ui_skills.cpp:164` | untagged neutral name |
 | 1 | `Unknown_6A7380` | `app/client/ui_skills.cpp:167` | untagged neutral name |
 | 1 | `Unknown_14` | `app/client/ui_skills.cpp:175` | untagged neutral name |
+| 1 | `Unknown_Client` | `app/client/ui_skills.cpp:186` | neutral: a stand-in for an inline accessor of InterfaceClass, no client address |
 | 1 | `Unknown_750B60` | `app/client/ui_skills.cpp:199` | untagged neutral name |
 | 1 | `Unknown_74D990` | `app/client/ui_skills.cpp:200` | untagged neutral name |
 | 1 | `Unknown_44` | `app/client/ui_skills.cpp:220` | untagged neutral name |
@@ -15941,6 +15946,9 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `TCPConnectionClass::Set_Name_Unknown` | `app/common/tcpconn.cpp:577` | what it does |
 | 1 | `Set_Name_Unknown` | `app/common/tcpconn.h:50` | what it does |
 | 1 | `TCPListenerClass` | `app/common/tcpconn.h:68` | after the file tcpconn.cpp |
+| 1 | `Unknown_Ip` | `app/common/udpconn.cpp:126` | neutral: stand-ins for inline accessors of CordCon, no client address |
+| 1 | `Unknown_Ip` | `app/common/udpconn.cpp:126` | neutral: parameter of Unknown_Ip |
+| 1 | `Unknown_Port` | `app/common/udpconn.cpp:126` | neutral: parameter of Unknown_Ip |
 | 1 | `Get_Unknown04` | `app/common/udpconn.cpp:377` | untagged neutral name |
 | 1 | `UnknownPacketBaseClass` | `app/common/udpconn.cpp:511` | untagged neutral name |
 | 1 | `Unknown_Create_Packet` | `app/common/udpconn.cpp:556` | untagged neutral name |
@@ -19132,6 +19140,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `DeltaShipInvClass` | `app/client/aux_roots_shipinv.h:18` | net7: Net-7 AuxShipInv confirmed by structure (C# fields = ours (same names, same order); Net-7 Construct 11 children = ours); C# ShipInventory |
 | 2 | `DeltaRPGInfoClass` | `app/client/aux_roots_skill.h:50` | net7: Net-7 AuxRPGInfo confirmed by structure (C# fields = ours (same names, same order); Net-7 Construct 16 children = ours); C# PilotRpgInfo |
 | 2 | `Type_Name` | `app/client/aux_roots_types.h:93` | builder: strconv_lib.h's type-name overload |
+| 2 | `delay` | `app/client/avatar.cpp:1618` | builder |
 | 2 | `forward` | `app/client/avatar.cpp:3553` | inferred name for the X-axis/direction dot product |
 | 2 | `PlayerNLP` | `app/client/avatar.h:195` | PlayerNLP != 0 assert |
 | 2 | `HeadSource` | `app/client/avatar.h:238` | '!HeadSource \|\| !BodyObj' assert |
@@ -19379,6 +19388,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `Old` | `app/client/client_object_events.h:19` | what it holds |
 | 2 | `New` | `app/client/client_object_events.h:20` | what it holds |
 | 2 | `co.cpp` | `app/client/co.cpp:836` | the class id the handlers test |
+| 2 | `Set_Floats` | `app/client/co.cpp:1678` | builder: the pair at p; what the two floats are is not shown |
 | 2 | `Unknown_Get_Item` | `app/client/co.cpp:1730` | what it does; the client's name is unknown (D198) |
 | 2 | `co.cpp` | `app/client/co.cpp:1732` | builder: the FAIL_IF's name |
 | 2 | `sclient` | `app/client/co.cpp:1751` | builder: the client as its SpaceClientClass |
@@ -21307,6 +21317,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `avatar` | `app/client/ui_attrb_skills.cpp:591` | builder: id the client's AvatarID, avatar holds Client->As_Space_Client()->Unknown_74C840(id) |
 | 2 | `Process_Input` | `app/client/ui_attrb_skills.h:26` | d24: InterfaceClass's / override of the NAME 5 virtual |
 | 2 | `InterfaceMesh` | `app/client/ui_attrb_skills.h:43` | builder: Init's FAIL_IF '!InterfaceMesh' (l.121) |
+| 2 | `ui` | `app/client/ui_avatar_cust.cpp:959` | builder: parameter of Unknown_Client |
 | 2 | `Left_Held` | `app/client/ui_avatar_cust.cpp:1045` | +0x64, the left button held |
 | 2 | `bone` | `app/client/ui_avatar_cust.cpp:1067` | builder: the pull's bone in the model |
 | 2 | `tm` | `app/client/ui_avatar_cust.cpp:1069` | builder: the pull's transform |
@@ -22054,6 +22065,8 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `event` | `app/client/ui_ship_cust.h:88` | builder: the FAIL_IFs' |
 | 2 | `gadget` | `app/client/ui_ship_cust.h:88` | builder: the FAIL_IFs' |
 | 2 | `ColorSliderTexture` | `app/client/ui_ship_cust.h:109` | builder: 0x61B760's G_ASSERT (l.1108) |
+| 2 | `gadget` | `app/client/ui_shipcust.cpp:1940` | builder |
+| 2 | `gadget` | `app/client/ui_shipcust.cpp:1983` | builder |
 | 2 | `environmentmapmanager` | `app/client/ui_shipcust.h:34` | builder: the assert's |
 | 2 | `decalmaterialmanager` | `app/client/ui_shipcust.h:35` | builder: the assert's |
 | 2 | `Process_Input` | `app/client/ui_shipcust.h:79` | d24: InterfaceClass's / override of the NAME 5 virtual |
@@ -22071,6 +22084,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `Activate` | `app/client/ui_skill_info.h:22` | d24: override of the NAME 5 virtual |
 | 2 | `Process_Input` | `app/client/ui_skill_info.h:25` | d24: InterfaceClass's / override of the NAME 5 virtual |
 | 2 | `Peek_Slot_Data` | `app/client/ui_skill_info.h:27` | d24: override of the NAME 5 virtual |
+| 2 | `ui` | `app/client/ui_skills.cpp:186` | builder: parameter of Unknown_Client |
 | 2 | `render` | `app/client/ui_skills.cpp:223` | builder |
 | 2 | `target` | `app/client/ui_skills.cpp:249` | builder |
 | 2 | `scene` | `app/client/ui_slot_data.cpp:84` | builder: parameter of SlotDataInterface::SlotDataInterface |
@@ -22756,6 +22770,8 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `Accept` | `app/common/tcpconn.h:78` | what it does |
 | 2 | `Pump_All` | `app/common/tcpconn.h:81` | what it does |
 | 2 | `KeyPair` | `app/common/tcpconn.h:86` | what it holds |
+| 2 | `con` | `app/common/udpconn.cpp:126` | builder: parameter of Unknown_Ip |
+| 2 | `con` | `app/common/udpconn.cpp:126` | builder: parameter of Unknown_Ip |
 | 2 | `udpconn.h` | `app/common/udpconn.h:19` | d24: header name assumed from the client's udpconn.cpp |
 | 2 | `Channel` | `app/common/udpconn.h:37` | what it holds |
 | 2 | `Channel` | `app/common/udpconn.h:46` | the CordCon channel openc gave |
