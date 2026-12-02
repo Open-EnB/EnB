@@ -4,7 +4,7 @@
 #include "..\shared\g_assert.h"
 #include "..\shared\message.h"
 #include "..\packets\pkloungenpc.h"
-namespace std { template<> inline hashtable<pair<unsigned int const, StarbaseRoomClass * >, unsigned int, hash<unsigned int >, select1st<pair<unsigned int const, StarbaseRoomClass * > >, equal_to<unsigned int >, allocator<StarbaseRoomClass *> >::hashtable(size_type __n, const hasher &__hf, const key_equal &__eql, const select1st<pair<unsigned int const, StarbaseRoomClass * > > &__ext, const allocator_type &__a) : _M_hash(__hf), _M_equals(__eql), _M_get_key(__ext), _M_buckets(), _M_num_elements(0) { const size_type __n_buckets = next_size(__n); _M_buckets.reserve(__n_buckets); _M_buckets.insert(_M_buckets.end(), __n_buckets, (_Node *)0); _M_num_elements = 0; } template<> inline hash_map<unsigned int, StarbaseRoomClass *, hash<unsigned int >, equal_to<unsigned int >, allocator<StarbaseRoomClass *> >::hash_map(size_type __n) : _M_ht(__n, hasher(), key_equal(), select1st<pair<unsigned int const, StarbaseRoomClass * > >()) {} }  // Not the client's source (its sgistl form is unknown: P-L21-1, attempts row 0x71DCE0): the flat constructor body on the extract-key overload, which only hash_map(n) calls, gives Rooms' out-of-line hash_map(n) 0x699150 the B form (reserve's size() inlined) while the 3-argument copy 0x699660 keeps the A form
+namespace std { template<> inline hashtable<pair<unsigned int const, StarbaseRoomClass * >, unsigned int, hash<unsigned int >, select1st<pair<unsigned int const, StarbaseRoomClass * > >, equal_to<unsigned int >, allocator<StarbaseRoomClass *> >::hashtable(size_type __n, const hasher &__hf, const key_equal &__eql, const select1st<pair<unsigned int const, StarbaseRoomClass * > > &__ext, const allocator_type &__a) : _M_hash(__hf), _M_equals(__eql), _M_get_key(__ext), _M_buckets(), _M_num_elements(0) { const size_type __n_buckets = next_size(__n); _M_buckets.reserve(__n_buckets); _M_buckets.insert(_M_buckets.end(), __n_buckets, (_Node *)0); _M_num_elements = 0; } }  // Not the client's source (its sgistl form is unknown: P-L21-1, attempts row 0x71DCE0): the flat constructor body on the extract-key overload, which only hash_map(n) calls, gives Rooms' out-of-line hash_map(n) 0x699150 the B form (reserve's size() inlined) while the 3-argument copy 0x699660 keeps the A form  // NAME 2 builder [__n 2, __ext 2, __a 2, __n_buckets 2]: sgistl's own names (stl_hashtable.h, stl_hash_map.h)
 // @0x006974F0 NOT EXACT 0x6974F0 (D64): not byte-exact (attempts.py show 0x6974F0)
 StarbaseNPCClass::StarbaseNPCClass(int slot, int unknown04, int booth, int unknown1c, const AvatarDescriptionClass &desc, const char *name) :
 	Slot(slot),
@@ -200,7 +200,7 @@ StarbaseNPCClass *StarbaseRoomClass::Find_NPC(unsigned int slot)
 	}
 	return(npc->second);
 }
-
+namespace std { template<> inline hash_map<unsigned int, StarbaseRoomClass *, hash<unsigned int >, equal_to<unsigned int >, allocator<StarbaseRoomClass *> >::hash_map(size_type __n) : _M_ht(__n, hasher(), key_equal(), select1st<pair<unsigned int const, StarbaseRoomClass * > >()) {} }  // NAME 2 builder [__n 2]: sgistl's own (stl_hash_map.h); calls the extract-key overload specialised flat after the includes
 // @0x006981C0
 StarbaseInfoClass::StarbaseInfoClass(int style) :
 	Rooms(0),
