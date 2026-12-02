@@ -892,7 +892,7 @@ void GalaxyMapRendererClass::Unknown_7A8B70()
 
 
 
-		if (!render->Unknown_7AB6D0(Systems, GalaxyMap->Unknown_7A5400(sectors.Current))) {
+		if (!render->Attach_To_System(Systems, GalaxyMap->Unknown_7A5400(sectors.Current))) {
 			Remove_Item(Sectors, RefCountPtr<GalaxyMapRenderItemClass>(render)); continue;
 		} if (render->Needs_Update()) {
 			UpdateList.insert(UpdateList.end(), render);
@@ -1368,7 +1368,7 @@ inline void GalaxyMapRenderSectorClass::Release_Item()
 }
 
 // 0x7AB6D0: the key through the sector's inline Get_System_ID and the early return give the client's find call and registers
-bool GalaxyMapRenderSectorClass::Unknown_7AB6D0(RenderSystemsType &systems, bool explored)
+bool GalaxyMapRenderSectorClass::Attach_To_System(RenderSystemsType &systems, bool explored)
 {
 	Explored = explored;
 	RefCountPtr<GalaxyMapRenderSystemClass> system; Vector3 color;
