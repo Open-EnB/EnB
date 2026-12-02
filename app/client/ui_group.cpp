@@ -1737,9 +1737,9 @@ void GroupInterface::Unknown_597D10()
 
 // 0x597E40's GroupInfo lookups: auxdata.h's find, NULL unless set (+0x70); the dead Children.size() reads (6 / 4 / 3, D272) spend the
 // inline budget so A's two sites call the find out of line (0x5927E0) and B / C's sites rtti.h's cast (0x598D80) as the client
-template<class C> inline C *Unknown_Group_FieldA(DeltaContainer *root, const AuxDataName &name) { root->Children.size(); root->Children.size(); root->Children.size(); root->Children.size(); root->Children.size(); root->Children.size(); C *t = Unknown_Find_Field<C>(root, name); return((t && t->ChangeState) ? t : NULL); }  // NAME 1 neutral [root 2, name 2, t 1]: neutral (D10)
-template<class C> inline C *Unknown_Group_FieldB(DeltaContainer *root, const AuxDataName &name) { root->Children.size(); root->Children.size(); root->Children.size(); root->Children.size(); C *t = Unknown_Find_Field<C>(root, name); return((t && t->ChangeState) ? t : NULL); }  // NAME 1 neutral [root 2, name 2, t 1]: neutral (D10)
-template<class C> inline C *Unknown_Group_FieldC(DeltaContainer *root, const AuxDataName &name) { root->Children.size(); root->Children.size(); root->Children.size(); C *t = Unknown_Find_Field<C>(root, name); return((t && t->ChangeState) ? t : NULL); }  // NAME 1 neutral [root 2, name 2, t 1]: neutral (D10)
+template<class C> inline C *Unknown_Group_FieldA(DeltaContainer *root, const AuxDataName &name) { root->Children.size(); root->Children.size(); root->Children.size(); root->Children.size(); root->Children.size(); root->Children.size(); C *t = Unknown_Find_Field<C>(root, name); return((t && t->Is_Valid()) ? t : NULL); }  // NAME 1 neutral [root 2, name 2, t 1]: neutral (D10)
+template<class C> inline C *Unknown_Group_FieldB(DeltaContainer *root, const AuxDataName &name) { root->Children.size(); root->Children.size(); root->Children.size(); root->Children.size(); C *t = Unknown_Find_Field<C>(root, name); return((t && t->Is_Valid()) ? t : NULL); }  // NAME 1 neutral [root 2, name 2, t 1]: neutral (D10)
+template<class C> inline C *Unknown_Group_FieldC(DeltaContainer *root, const AuxDataName &name) { root->Children.size(); root->Children.size(); root->Children.size(); C *t = Unknown_Find_Field<C>(root, name); return((t && t->Is_Valid()) ? t : NULL); }  // NAME 1 neutral [root 2, name 2, t 1]: neutral (D10)
 
 
 
@@ -1855,7 +1855,7 @@ void GroupInterface::Unknown_5982A0(int avatar_id)
 	}
 }
 
-template<class C> inline C *Unknown_Group_Find_Set(DeltaContainer *root, const AuxDataName &name) { root->Children.size(); C *t = Unknown_Find_Field<C>(root, name); return((t && t->ChangeState) ? t : NULL); }  // NAME 1 neutral [root 2, name 2, t 1]: neutral (D10): auxdata.h's find, NULL unless set (+0x70); the dead read spends the inline budget (0x598370; D130, not the client's code)
+template<class C> inline C *Unknown_Group_Find_Set(DeltaContainer *root, const AuxDataName &name) { root->Children.size(); C *t = Unknown_Find_Field<C>(root, name); return((t && t->Is_Valid()) ? t : NULL); }  // NAME 1 neutral [root 2, name 2, t 1]: neutral (D10): auxdata.h's find, NULL unless set (+0x70); the dead read spends the inline budget (0x598370; D130, not the client's code)
 
 // 0x598370
 // (its lookup through Unknown_Group_Find_Set: one dead size() read there keeps rtti.h's cast 0x598D80 out of line; 0 or 3+ reads 0.64-0.82)

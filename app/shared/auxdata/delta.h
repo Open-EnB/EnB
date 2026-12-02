@@ -99,6 +99,8 @@ protected:
 	virtual void On_Validate(DeltaItem *delta);									// +0x40 0x4A4F50 ChangeState = DELTA_CHANGED, a new value not yet taken up (Validate)  // NAME 5 thunk probable [delta 2]; was Unknown_40: protected (MAE)
 	virtual void On_Invalidate(DeltaItem *delta);									// +0x44 0x4A4F80 (Invalidate: ChangeState = DELTA_UNSET)  // NAME 5 thunk probable [delta 2]; was Unknown_44: protected (MAE)
 public:
+	bool Is_Valid() const { return ChangeState != DELTA_UNSET; }		// a value is set (not DELTA_UNSET); inline everywhere: the client has no out-of-line copy  // NAME 5 assert: the client's !AuxData->Is_Valid() (client_lego_root.cpp, 0xB95268)
+	bool Is_Changed() const { return ChangeState > DELTA_APPLIED; }	// a new value not yet taken up (above DELTA_APPLIED); inline everywhere, no thunk to test  // NAME 2 builder: as LookupClass::Is_Changed and the slot Clear_Changed (thunk probable on DeltaItem's +0x20); Is_Dirty untestable
 
 	int Unknown04;					// +0x04 the class's global (see above)
 	AuxDataName Name;					// +0x08 the constructor's name  // NAME 2: describes what it does

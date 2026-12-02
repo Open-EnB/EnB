@@ -106,7 +106,7 @@ static const char *WingStyleNames[3] = { "WING00_buy_ship01", "WING01_buy_ship01
 
 
 // (the set-field find: auxdata.h's Unknown_Find_Set_Field; BD1, was this file's UIShipCust_Find_Valid)
-template<class C> inline C *UIShipCust_Find_Changed(DeltaContainer *root, const char *name) { AuxDataName n(name); C *t = Unknown_Find_Field<C>(root, n); if (t && t->ChangeState > DELTA_APPLIED) return(t); return(NULL); }	// NAME 1 neutral [root 2, name 2, n 1, t 1]: neutral (D10): as ui_avatar_cust.cpp's
+template<class C> inline C *UIShipCust_Find_Changed(DeltaContainer *root, const char *name) { AuxDataName n(name); C *t = Unknown_Find_Field<C>(root, n); if (t && t->Is_Changed()) return(t); return(NULL); }	// NAME 1 neutral [root 2, name 2, n 1, t 1]: neutral (D10): as ui_avatar_cust.cpp's
 // 0xBB9654 is WW3D::ThumbnailEnabled (ww3d.cpp, initial true): WW3D::Set_Thumbnail_Enabled (the constructor clears it, the destructor sets it)
 
 // The pages' font styles and string files (0xB894A0)

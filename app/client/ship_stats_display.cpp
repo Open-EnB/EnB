@@ -20,7 +20,7 @@
 #include "..\shared\auth_product.h"
 // The field named string under root when it holds a value (its ChangeState set), else NULL (the name a local of its own:
 // the two finds of each pair share the caller's two name slots)
-template<class C> inline C *Unknown_Find_Valid(DeltaContainer *root, const char *string) { AuxDataName name(string); C *t = Unknown_Find_Field<C>(root, name); if (t && t->ChangeState) return(t); return(NULL); }	// NAME 1 neutral [Unknown_Find_Valid 1, string 1, name 2, t 1]: neutral (D10), as co.cpp's
+template<class C> inline C *Unknown_Find_Valid(DeltaContainer *root, const char *string) { AuxDataName name(string); C *t = Unknown_Find_Field<C>(root, name); if (t && t->Is_Valid()) return(t); return(NULL); }	// NAME 1 neutral [Unknown_Find_Valid 1, string 1, name 2, t 1]: neutral (D10), as co.cpp's
 
 // The fields on the display: each one's name (the font style on the mesh, after 'BaseStats.' / 'CurrentStats.' the
 // ship's field) and whether a higher value is the better one (0xBE65E0 / 0xBE661C; its constructor is the static
