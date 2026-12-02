@@ -1,0 +1,15 @@
+HYPOTHESIS = ("0x4F9D90: N17's lever (one dead accessor read right after an inlined site, on the same line, cuts that "
+              "site's nested expansion; 0x486200 exact with it tonight): at the pad site the client calls assign(const char *, n) "
+              "0x41750D inside the inlined std::string(\"\"), ours inlines it; one dead Lines.size() right after that site")
+FILE = 'app/shared/split_string.cpp'
+SYMBOL = 'SplitStringClass::Split'
+ADDRESS = 0x4F9D90
+R = " Lines.size();"
+OLD = "\t\twhile (last++ < CursorLine) {\n\t\t\tLines.push_back(std::string(\"\"));\n\t\t}\n\t} else {\n"
+def form(a=0, w=0, e=0):
+    return [(OLD, "\t\twhile (last++ < CursorLine) {\n\t\t\tLines.push_back(std::string(\"\"));" + R * a + "\n\t\t}" + R * w +
+             "\n\t} else {" + R * e + "\n")]
+FORMS = {
+    'a1': form(a=1), 'a2': form(a=2), 'a3': form(a=3), 'w1': form(w=1), 'w2': form(w=2), 'e1': form(e=1),
+    'a1w1': form(a=1, w=1),
+}

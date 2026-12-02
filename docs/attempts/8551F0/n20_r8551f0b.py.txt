@@ -1,0 +1,22 @@
+HYPOTHESIS = ("0x8551F0 batch 2: on batch 1's one dead Active_.size() after the ToAck removeHead site (49 -> 25, the client's "
+              "calls), 'any' as the client's bool (xor al, al / mov al, 1 / test al, al at 0x8552FD-0x8553A6)")
+FILE = 'app/wwudp/cordcon.cpp'
+SYMBOL = 'CordCon::buildHeader'
+ADDRESS = 0x8551F0
+R = " Active_.size();"
+T = "\t\tif (acks < 8 && Active_[i]->ToAck.removeHead(seq)) {\n\t\t\tPendingAcks--;\n"
+TE = "\t\t\tacks++;\n\t\t\tentries++;\n\t\t}\n\t\tunsigned int missing;\n"
+def tin(r, n=1):
+    return (T, T.replace("removeHead(seq)) {", "removeHead(seq)) {" + r * n))
+def taft(r, n=1):
+    return (TE, TE.replace("\t\t}\n\t\tunsigned", "\t\t}" + r * n + "\n\t\tunsigned"))
+A0 = "\t\t\tint any = 0;\n"
+B = (A0, "\t\t\tbool any = false;\n")
+FORMS = {
+    'tin1_bool': [tin(R), B],
+    'tin1_bool0': [tin(R), (A0, "\t\t\tbool any = 0;\n")],
+    'bool_only': [B],
+    'taft1_bool': [taft(R), B],
+    'tin2_bool': [tin(R, 2), B],
+    'tin1_boolt': [tin(R), B, ("\t\t\t\t\tany = true;\n", "\t\t\t\t\tany = 1;\n")],
+}

@@ -1,0 +1,27 @@
+HYPOTHESIS = ("0x8551F0: N17's lever (one dead accessor read right after an inlined site, on the same line, cuts that "
+              "site's nested expansion; 0x486200 exact with it tonight): the client calls ArrayList::get 0x401654 inside "
+              "the ToAck removeHead's inlined remove(node, 0), ours inlines it; one dead Active_.size() right after that site")
+FILE = 'app/wwudp/cordcon.cpp'
+SYMBOL = 'CordCon::buildHeader'
+ADDRESS = 0x8551F0
+R = " Active_.size();"
+L = " Active_[i]->ToAck.length();"
+T = "\t\tif (acks < 8 && Active_[i]->ToAck.removeHead(seq)) {\n\t\t\tPendingAcks--;\n"
+TE = "\t\t\tacks++;\n\t\t\tentries++;\n\t\t}\n\t\tunsigned int missing;\n"
+S = "\t\tif (resends < 0x20 && Active_[i]->ResendRequests.removeHead(missing)) {\n\t\t\tResendsPending_--;\n"
+def tin(r, n=1):
+    return (T, T.replace("removeHead(seq)) {", "removeHead(seq)) {" + r * n))
+def taft(r, n=1):
+    return (TE, TE.replace("\t\t}\n\t\tunsigned", "\t\t}" + r * n + "\n\t\tunsigned"))
+def sin(r, n=1):
+    return (S, S.replace("removeHead(missing)) {", "removeHead(missing)) {" + r * n))
+FORMS = {
+    'tin1': [tin(R)],
+    'taft1': [taft(R)],
+    'tin2': [tin(R, 2)],
+    'taft2': [taft(R, 2)],
+    'tinL1': [tin(L)],
+    'tin1sin1': [tin(R), sin(R)],
+    'sin1': [sin(R)],
+    'taft1sin1': [taft(R), sin(R)],
+}

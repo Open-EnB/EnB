@@ -2087,7 +2087,7 @@ void CordCon::Queue_Empty_Message()
 	QueuedMessageCount++;
 }
 
-// 0x8551F0 NOT EXACT (D64, functional, the file's notes): the datagram header and the ack list (at most 8 acks and 32 resend requests).
+// 0x8551F0 NOT EXACT (D64, functional, the file's notes): the datagram header and the ack list (at most 8 acks and 32 resend requests). Masked residue 25 (was 49), register-only: one dead Active_.size() after the ToAck removeHead site (D272) calls get 0x401654 in its inlined remove(node, 0) as the client; left: the ack loop's registers (the client holds the sequence in edi and tests 'any' in al)
 bool CordCon::buildHeader(unsigned char *out, int *len, unsigned short *counter)
 {
 	WWPROFILE("CordCon::buildHeader");
@@ -2143,7 +2143,7 @@ bool CordCon::buildHeader(unsigned char *out, int *len, unsigned short *counter)
 			last = entries;
 			i = 0;
 		}
-		if (acks < 8 && Active_[i]->ToAck.removeHead(seq)) {
+		if (acks < 8 && Active_[i]->ToAck.removeHead(seq)) { Active_.size();
 			PendingAcks--;
 			list[pos++] = 0;
 			pos += Cord_Put_Small(list + pos, (unsigned short)Active_[i]->Index);
