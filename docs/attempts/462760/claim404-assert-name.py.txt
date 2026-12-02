@@ -1,0 +1,17 @@
+"""Confirm the existing field's name from an exact retail assertion payload."""
+from pathlib import Path
+import json,os,struct,sys
+R=Path('/home/dev/Projects/EnB');W=R/'.work/claim-404';sys.path.insert(0,str(R/'tools/re'))
+os.environ['ENB_RETAIL_INSTALL']='/home/dev/Games/earth-and-beyond/prefix/drive_c/Program Files (x86)/EA GAMES/Earth & Beyond'
+from objmatch import CoffObject
+from clientimage import ClientImage
+obj=CoffObject(W/'runs/baseline/rs_track/rs_track.obj');img=ClientImage()
+fun=next(f for f in obj.functions() if f[0].startswith('?Unknown_462530@RsTrackClass@@'));length=obj.pattern(fun[1],fun[2],fun[3])[2];proof=[]
+for off,width,kind,sym,add in obj.reloc_targets(fun[1],fun[2],length):
+    value=obj.literal(sym)
+    if value and b'CullingObject' in value:
+        assert width==4 and kind==6 and add==bytes(4)
+        address=img.u32(0x462530+off);assert value==img.data[img.offset(address):img.offset(address)+len(value)]
+        proof.append(dict(anchor='RsTrackClass::Unknown_462530',address='0x462530',reference_offset=hex(off),literal_address=hex(address),assert_expression=value.decode().rstrip(chr(0))))
+assert len(proof)==1
+(W/'assert-name-proof.json').write_text(json.dumps(proof,indent=2)+'\n');print(proof)

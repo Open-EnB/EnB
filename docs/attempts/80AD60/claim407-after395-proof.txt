@@ -1,0 +1,217 @@
+{
+  "base_revision": "749edd8c780aebeca7cb351910c24b409f2908a4",
+  "compiled_baseline_revision": "749edd8c780aebeca7cb351910c24b409f2908a4",
+  "before_pairs": 43225,
+  "after_pairs": 43225,
+  "comparison": {
+    "gained": [
+      [
+        "app",
+        "scriptedmovie",
+        "0x80AD60"
+      ],
+      [
+        "app",
+        "scriptedmovie",
+        "0x80ADB0"
+      ],
+      [
+        "app",
+        "shiputils",
+        "0x812390"
+      ],
+      [
+        "app",
+        "ui_registration",
+        "0x5F3770"
+      ]
+    ],
+    "raw_lost": [
+      [
+        "app",
+        "nav_list_builder",
+        "0x7B7EF0"
+      ],
+      [
+        "app",
+        "sbaseview",
+        "0x6A1180"
+      ],
+      [
+        "app",
+        "scriptedmovie",
+        "0x899D40"
+      ],
+      [
+        "app",
+        "scriptedmovie",
+        "0x899DB0"
+      ]
+    ],
+    "lost": [
+      [
+        "app",
+        "scriptedmovie",
+        "0x899D40"
+      ],
+      [
+        "app",
+        "scriptedmovie",
+        "0x899DB0"
+      ]
+    ],
+    "corrected": [
+      [
+        {
+          "address": "0x7B7EF0",
+          "lib": "app",
+          "file": "nav_list_builder",
+          "moved_to": null,
+          "decision": "D203",
+          "note": "NavListBuilderClass::Unknown_7B7EF0; D203 (the user, on P-RS1-1): exact only with the exact text of the headers nav_list_builder.cpp includes; a near miss, not a pair to protect: other work editing those headers may drop it (attempts.csv row)."
+        },
+        [
+          "app",
+          "nav_list_builder",
+          "0x7B7EF0"
+        ]
+      ],
+      [
+        {
+          "address": "0x6A1180",
+          "lib": "app",
+          "file": "sbaseview",
+          "moved_to": null,
+          "decision": "D203",
+          "note": "A near miss (D203): 0x6A1180 holds only while every file compiled before sbaseview.cpp in the one cl process keeps its header text: one added enum constant in a class charview.cpp includes flips its ecx / edx register tie (8 rows at 0x6A1379, frame_count / frame_allocs before the Format pushes). Lost by ui_shipcust.h's Unknown220[3] -> three members, the client's init-order stores at +0x220 / 0x224 / 0x228 that make 0x622180 ShipCustomizeInterface's ctor exact (run 2026-11-27 night, B6x). Regain: a Format form whose registers do not depend on the earlier files."
+        },
+        [
+          "app",
+          "sbaseview",
+          "0x6A1180"
+        ]
+      ]
+    ],
+    "pad_held": [],
+    "moves": [
+      [
+        "app",
+        "scriptedmovie",
+        [
+          [
+            "app",
+            "pkloungenpc"
+          ]
+        ],
+        "0x899D40"
+      ],
+      [
+        "app",
+        "scriptedmovie",
+        [
+          [
+            "app",
+            "pkloungenpc"
+          ]
+        ],
+        "0x899DB0"
+      ]
+    ],
+    "outright": [],
+    "symbol_gained": [],
+    "symbol_lost": []
+  },
+  "source_sha256": {
+    "app/client/scriptedmovie.cpp": "103dc9005f1cc80a5d89a69c3fa59048c6d1be7a854af907a939714778823c52",
+    "app/client/sclient.h": "3c225a152e4895022e8be54c39279d939220edd3c5affad6187fc01d856cdd7e"
+  },
+  "baseline_result": "/home/dev/Projects/EnB/.git/local-vc6-preflight/cache/builds/03c9ef0c6b9aefc2eaddf06e06c3db6e1ba54f481f4d5f3cfb705b4c4f8ef3fa/result.json",
+  "candidate_result": "/home/dev/Projects/EnB/.work/claim-407-after395/metadata-result/result.json",
+  "freshly_compiled_app_sources": 761,
+  "unchanged_prior_graphs": 32342,
+  "changed_graphs": [
+    {
+      "unit": "app/client/nav_list_builder.cpp",
+      "symbol": "?Build_Path@NavigationListBuilder@@QAE_NMPAVClientObjectClass@@0@Z",
+      "addresses": [
+        "0x7B7EF0"
+      ]
+    },
+    {
+      "unit": "app/client/sbaseview.cpp",
+      "symbol": "?Unknown_6A1180@StarbaseViewClass@@QAEXXZ",
+      "addresses": [
+        "0x6A1180"
+      ]
+    },
+    {
+      "unit": "app/client/scriptedmovie.cpp",
+      "symbol": "?_Ucopy@?$vector@UScriptedMovieCameraStruct@@V?$allocator@UScriptedMovieCameraStruct@@@std@@@std@@IAEPAUScriptedMovieCameraStruct@@PBU3@0PAU3@@Z",
+      "addresses": [
+        "0x899D40"
+      ]
+    },
+    {
+      "unit": "app/client/scriptedmovie.cpp",
+      "symbol": "?_Ufill@?$vector@UScriptedMovieCameraStruct@@V?$allocator@UScriptedMovieCameraStruct@@@std@@@std@@IAEXPAUScriptedMovieCameraStruct@@IABU3@@Z",
+      "addresses": [
+        "0x899DB0"
+      ]
+    }
+  ],
+  "preaccepted_D203_changes": [
+    "0x6A1180",
+    "0x7B7EF0"
+  ],
+  "metadata_artifacts": {
+    "tree": "/home/dev/Projects/EnB/.work/claim-407-after395/metadata-tree",
+    "updated": [
+      {
+        "path": "docs/data/called.json",
+        "sha256": "d068be4129abe066e5dce603df2084e5a758cc457a0d43fe2f4a98f3fe29af87"
+      },
+      {
+        "path": "docs/data/imports/app/nav_list_builder.json",
+        "sha256": "c7bd71fa82bece5c129d3996f4e03b21a3c1debcb23df0904c3d130c99202b27"
+      },
+      {
+        "path": "docs/data/imports/app/sbaseview.json",
+        "sha256": "8c6966a624d60961a690786d8ba4cc85518988f046616f4d5b643bcf12e9c9ce"
+      },
+      {
+        "path": "docs/data/imports/app/scriptedmovie.json",
+        "sha256": "a8f98f98af03baaf249b9ffbd7058d0e4eb571b2ca9bb356e745782b84892f5d"
+      },
+      {
+        "path": "docs/data/imports/app/shiputils.json",
+        "sha256": "85fc9ba8d5e9f5eabd357d6db82d108adb84e74f5acbb3aa93df245c5656a255"
+      },
+      {
+        "path": "docs/data/imports/app/ui_registration.json",
+        "sha256": "14a666a1e86feaa4c2cce2e3ffde43c012b573750f23845af2d67ff73700542d"
+      }
+    ],
+    "removed": [],
+    "document_regeneration": false,
+    "scope": "Canonical ledger.save_state and verify.save_called outputs; no working-tree updates."
+  },
+  "byte_targets_proven": true,
+  "incidental_effects": [
+    {
+      "address": "0x812390",
+      "file": "app/client/shiputils.cpp",
+      "source_changed": false,
+      "full_literal_payload_parity": false,
+      "limits": "Twelve assertion filepath references differ only in app/client versus app/Client; remaining body,100refs and22EHstates checked; not full byte-exact proof."
+    },
+    {
+      "address": "0x5F3770",
+      "file": "app/client/ui_registration.cpp",
+      "source_changed": false,
+      "prior_claim": "PR395 merged",
+      "full_literal_payload_parity": false,
+      "limits": "Two assertion filepath references differ in capitalization;64relocation occurrences across27tuples unresolved; not a fully audited solve."
+    }
+  ],
+  "policy_verdict": "BLOCKED: two unaccepted D66 file/address losses; zero UNACCEPTED addresses lost outright after two existing D203 exceptions. PR395 merged; incidental credits are not claimed fully exact. Maintainer D66 acceptance required; prior PR395 merge-order condition resolved. Production ledger not modified by this proof."
+}

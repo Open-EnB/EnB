@@ -1,0 +1,58 @@
+{
+  "rows": [
+    {
+      "address": "0x80ad60",
+      "true_owner": "scriptedmovie",
+      "caller": "?Add_Camera@ScriptedMovieViewClass@@QAE_NPAVScriptedMovieLineClass@@@Z",
+      "caller_address": "0x805420",
+      "call_sites": [
+        "0x805645",
+        "0x8056a8",
+        "0x8056fb"
+      ],
+      "credited_before": false,
+      "credited_after": true
+    },
+    {
+      "address": "0x80adb0",
+      "true_owner": "scriptedmovie",
+      "caller": "?Add_Camera@ScriptedMovieViewClass@@QAE_NPAVScriptedMovieLineClass@@@Z",
+      "caller_address": "0x805420",
+      "call_sites": [
+        "0x805635",
+        "0x8056c7"
+      ],
+      "credited_before": false,
+      "credited_after": true
+    },
+    {
+      "address": "0x899d40",
+      "true_owner": "pkloungenpc",
+      "caller": "?Add_Facility@LoungeNPCPacketClass@@QAEXABULoungeNPCFacilityStruct@@@Z",
+      "caller_address": "0x898790",
+      "call_sites": [
+        "0x898839",
+        "0x8988b6",
+        "0x898921"
+      ],
+      "credited_before": true,
+      "credited_after": true
+    },
+    {
+      "address": "0x899db0",
+      "true_owner": "pkloungenpc",
+      "caller": "?Add_Facility@LoungeNPCPacketClass@@QAEXABULoungeNPCFacilityStruct@@@Z",
+      "caller_address": "0x898790",
+      "call_sites": [
+        "0x898829",
+        "0x8988d5"
+      ],
+      "credited_before": true,
+      "credited_after": true
+    }
+  ],
+  "baseline_result": "/home/dev/Projects/EnB/.work/claim-407-implementation/full-baseline-result.json",
+  "candidate_result": "/home/dev/Projects/EnB/.work/claim-407-implementation/precommit-canonical-result.json",
+  "policy": "Ownership evidence does not itself accept the two scriptedmovie file/address losses. Upstream maintainer acceptance still required if unlisted.",
+  "binary_sha256": "249f852496f341c00361be95b66e7c0becc2c39e7cba026f9227e38b602651c4"
+}

@@ -1,0 +1,23 @@
+{
+  "format": "claim-source-replay-v1",
+  "classification": "compiled hypothesis; matcher failed missing capstone",
+  "source_provenance": {
+    "run": "ucopy-assignment",
+    "base_revision": "0117df124ca2c3a31b0eb7dc11e377d5004c6b5b",
+    "inputs": [
+      {
+        "unit": "app/client/sclient.h",
+        "base_sha256": "c2431db52bebbdf47aea20e3ee0426323da24c257d254e9edefed093fe697bb0",
+        "input_sha256": "7fb8fb00741f90e40a21e322a58f443ebfca145d4c43676ecac79c51aacda518",
+        "edits": [
+          {
+            "start": 54203,
+            "end": 54599,
+            "text": "{\tScriptedMovieCameraStruct() : RenderObject(NULL), Bone(-1), HFov(0.0f), VFov(0.0f) {} ScriptedMovieCameraStruct(const ScriptedMovieCameraStruct &that) { *this = that; } ScriptedMovieCameraStruct &operator = (const ScriptedMovieCameraStruct &that) { RenderObject = that.RenderObject; Bone = that.Bone; HFov = that.HFov; VFov = that.VFov; return(*this); }\t// (Add_Camera 0x805420 stores all four before setting two); the assignment 0x80B100 (the destructor calls it out of line)\n"
+          }
+        ]
+      }
+    ],
+    "replay_verified": true
+  }
+}

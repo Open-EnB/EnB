@@ -1,0 +1,23 @@
+{
+  "checked": 32296,
+  "translation_units": 746,
+  "changes": [
+    {
+      "unit": "app/client/scriptedmovie.cpp",
+      "symbol": "?_Ucopy@?$vector@UScriptedMovieCameraStruct@@V?$allocator@UScriptedMovieCameraStruct@@@std@@@std@@IAEPAUScriptedMovieCameraStruct@@PBU3@0PAU3@@Z",
+      "addresses": [
+        "0x899D40"
+      ]
+    },
+    {
+      "unit": "app/client/scriptedmovie.cpp",
+      "symbol": "?_Ufill@?$vector@UScriptedMovieCameraStruct@@V?$allocator@UScriptedMovieCameraStruct@@@std@@@std@@IAEXPAUScriptedMovieCameraStruct@@IABU3@@Z",
+      "addresses": [
+        "0x899DB0"
+      ]
+    }
+  ],
+  "before_result": "/home/dev/Projects/EnB/.git/local-vc6-preflight/cache/builds/b0162e27a6bb665ae1efe6e1fa5ecfa1fc5ede9a5bfc1b395fe3b3a071ff8071/result.json",
+  "after_result": "/home/dev/Projects/EnB/.work/claim-407/metadata-result/result.json",
+  "scope": "All original app exact body/reference/addend/literal/EH graphs in full canonical library context; ordinary RsTrack culling cleanup and all app consumers."
+}

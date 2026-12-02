@@ -739,9 +739,6 @@ public:
 
 
 
-
-
-
 // one of the scripted movie's objects (0x0C bytes, in a vector at +0x58)
 struct ScriptedMovieObjectStruct	// NAME 1: neutral (D10)
 {	ScriptedMovieObjectStruct() : Mesh(NULL), Slot(-1), Unknown08(0) {}	// (Create_Object 0x804290 stores all three first)
@@ -750,8 +747,11 @@ struct ScriptedMovieObjectStruct	// NAME 1: neutral (D10)
 	int Unknown08;										// +0x08
 };
 struct ScriptedMovieBoneObjectStruct { RenderObjClass *RenderObject; int Bone; int ClientID; };	// 0x0C bytes at +0x100 (0x802D80; the destructor releases RenderObject); then one of the cameras (0x10 bytes, in a vector at +0x110)  // NAME 1: neutral (D10); NAME 2 builder [RenderObject, ClientID]: the asserts'; NAME 2 [Bone]: what it holds
-struct ScriptedMovieCameraStruct	// NAME 1: neutral (D10)
-{	ScriptedMovieCameraStruct() : RenderObject(NULL), Bone(-1), HFov(0.0f), VFov(0.0f) {} ScriptedMovieCameraStruct &operator = (const ScriptedMovieCameraStruct &that) { RenderObject = that.RenderObject; Bone = that.Bone; HFov = that.HFov; VFov = that.VFov; return(*this); }	// (Add_Camera 0x805420 stores all four before setting two); the assignment 0x80B100 (the destructor calls it out of line)
+struct ScriptedMovieCameraStruct  // NAME 2 builder: camera attachment and field of view for scripted movies
+{
+	ScriptedMovieCameraStruct() : RenderObject(NULL), Bone(-1), HFov(0.0f), VFov(0.0f) {}  // NAME 2 builder: default camera attachment
+	ScriptedMovieCameraStruct(const ScriptedMovieCameraStruct &source_camera) { *this = source_camera; }  // NAME 2 builder [source_camera 2]: copies camera fields without changing reference counts
+	ScriptedMovieCameraStruct &operator = (const ScriptedMovieCameraStruct &source_camera) { RenderObject = source_camera.RenderObject; Bone = source_camera.Bone; HFov = source_camera.HFov; VFov = source_camera.VFov; return(*this); }  // NAME 2 builder [source_camera 2]: @0x80B100; copies camera fields without changing reference counts
 	RenderObjClass *RenderObject;						// +0x00: the model whose bone carries the camera  // NAME 2 builder: the assert's 'CameraList[CurrentCameraIndex].RenderObject'
 	int Bone;											// +0x04  // NAME 2: Add_Sub_Object_To_Bone's argument
 	float HFov;											// +0x08 (0: the camera's own)  // NAME 2: Set_View_Plane's argument

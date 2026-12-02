@@ -1,0 +1,11 @@
+{
+  "before_sha256": "d505c3e778d2ed2ccbf49a622795db859bb48a64e7781861142552c872d62698",
+  "after_sha256": "acaec3f9e093166cdffffa842ee231aba4c547565127cbb6d982409770d572c6",
+  "checked": 176,
+  "changes": [
+    "?_Ucopy@?$vector@UScriptedMovieCameraStruct@@V?$allocator@UScriptedMovieCameraStruct@@@std@@@std@@IAEPAUScriptedMovieCameraStruct@@PBU3@0PAU3@@Z",
+    "?_Ufill@?$vector@UScriptedMovieCameraStruct@@V?$allocator@UScriptedMovieCameraStruct@@@std@@@std@@IAEXPAUScriptedMovieCameraStruct@@IABU3@@Z"
+  ],
+  "proven_data_aliases": {},
+  "normalization": "Followed EH handler/table placement and independently proven data aliases; body fixed bytes, all other relocations/addends/full string and floating payloads, handler, FuncInfo fixed fields, predecessor states and cleanup graphs compared"
+}

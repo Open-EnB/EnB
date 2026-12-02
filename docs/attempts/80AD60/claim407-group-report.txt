@@ -1,0 +1,90 @@
+Claim 407 whole-group review, 2026-12-01; read-only review, no compiler runs.
+Base 0117df124ca2c3a31b0eb7dc11e377d5004c6b5b. Scope: scriptedmovie.cpp
+camera-vector _Ucopy 0x80AD60 and _Ufill 0x80ADB0; shared sclient.h.
+
+Assessment: the one tested constructor form is a legitimate reconstruction
+hypothesis and matches both claimed bodies in its exploratory object. Its
+remaining obstacle is the file/address policy, not an unexplained body residue.
+It is not eligible for a zero-unaccepted-loss claim on the narrow results.
+The full-app proof may expose additional differences and is still pending.
+
+Source: adding ScriptedMovieCameraStruct(const ... &that) { *this = that; }
+uses the existing assignment, which copies the same pointer, integer and two
+float members as the implicit copy. It performs no extra reference operation;
+the view itself releases each CameraList RenderObject at teardown, so this
+does not mean the surrounding view has no reference ownership. The base
+already has a user-defined default constructor and assignment. The change
+does make copy construction nontrivial, so all consumers and template
+emissions require proof; memberwise equivalence alone cannot prove all codegen.
+Repository source precedents directly inspected: app/shared/unknown_login_data.cpp
+152-155, TicketClass copy constructor 0x8C1690 delegates to assignment;
+app/shared/proj_man.cpp 24, ShadowTexClass copy constructor 0x491730 does
+likewise after initializing fields. ShadowTex has refcounted ownership and
+different initialization; neither precedent proves the original spelling.
+
+Evidence: both direct target histories contain zero attempt rows; the complete
+parent/sibling history includes the now-exact Add_Camera 0x805420 and the old
+assignment's effect on distinct std::fill 0x80AFA0. The scout's original
+lower-confidence hypothesis was revised in .work/next-three-camera-lead.txt.
+The sole input form, hash 7fb8fb00741f90e40a21e322a58f443ebfca145d4c43676ecac79c51aacda518,
+has replayable edits in both run manifests. The first compile succeeded but
+system Python lacked capstone in matching; the native-venv repeat used the same
+input. It is a repeat, not two source forms. Four exploratory audits bind to
+object 91ccc26bcc56bc8776e4846fd41762761d17b88464ebcc9e0e10dc589db7c33b:
+56-byte _Ucopy and 41-byte _Ufill bodies, branch and return paths, and zero
+addend calls via 0x4130ED to camera _Construct 0x80B090; no EH states or literal
+payloads in the targets. Standalone _Construct (35 bytes) and assignment
+0x80B100 (31 bytes) also match retail. The object graph preservation receipt
+checks 175 prior exact scriptedmovie symbols, with exactly the two modified
+template symbols changed, and the other 173 including Add_Camera preserved.
+This preservation is against the baseline object, not a whole-app consumer
+verification or an independent proof that every old ledger binding was valid.
+
+The narrow matcher reports +scriptedmovie/0x80AD60 and /0x80ADB0, and
+-scriptedmovie/0x899D40 and /0x899DB0: 175 to 175, not a zero-loss result.
+The old addresses are named LoungeNPC vector helpers by symbols.json and
+thunk-names.tsv; recorded retail caller evidence points to LoungeNPCPacketClass
+Add_Facility 0x898790, and pkloungenpc.json already holds both addresses.
+match-audit.json labels scriptedmovie entries workaround-held, unconfirmed;
+this is corroborating context, not an automatic correction or ruling.
+The candidate changes the two camera mangled helper symbols that formerly
+bound to those addresses; simply restoring their former bodies would sacrifice
+the real claimed targets. I found no evidence of a separate legitimate helper
+or actual caller in scriptedmovie that would preserve the old bindings. Do not
+invent one, add a fake instantiation, or adjust type/flags just for credit.
+No further body-spelling test is justified by current evidence: a real new
+caller/type/source finding could motivate a regain test, as could an actual
+full-app discrepancy. This is not a claim that all C++ forms were tried.
+
+Policy: D66 lists non-loss categories but hosted tools/vc6/verify_pr.py
+first removes already accepted corrections and pad-held entries, then computes
+remaining file/address losses; if all remaining lost addresses have another
+verified holder, maintainer acceptance for that exact PR head is still needed.
+Without it, the hosted verdict is failure; an outright loss cannot be accepted
+through that move mechanism. No current accepted-corrections entry was found
+for these two scriptedmovie pairs, and changing it in the PR does not grant
+acceptance. State the evidence and propose the classification to the maintainer
+only after the canonical full-app verdict; do not self-grant an exception.
+
+Final overlay reviewed: .work/claim-407/final-overlay/app/client/sclient.h,
+sha256 8dc6cdbff98e14e19493951750619c938a1ce8cd881f4d928da997f81b923186
+at review time. It separates the existing default constructor, new copy
+constructor and existing assignment; it uses source_camera parameters and
+tagged declarations, and consumes three earlier blank lines to preserve the
+overall line count. Existing shared declarations are not renamed. Its assignment
+tag uses '; NAME', explicitly accepted by tools/re/nametag.py HEAD; still run
+the actual changed-line census and names checks. Suggested comment wording is
+'copies the camera fields without changing reference counts' to distinguish
+shallow copies from the enclosing view's reference ownership. The final
+overlay differs in hash from the exploratory object input. The audit script's
+--source hash is a caller-supplied path, so coordinator must establish that
+the exact final input was actually compiled and bind its manifest, source and
+object hashes, then rerun both target and preserved-helper audits on that object.
+
+Outstanding: full canonical app compare to the original recorded master and
+fresh baseline; all changed-header consumers' graph/reference/literal/EH
+preservation and compile errors; final target, caller and helper audits after
+formatting/naming; generated naming/census and required checks. Any nonaccepted
+loss remains a decision block even if every body audit succeeds. Coordinator
+owns integration, GitHub decisions, and the final proof. No production, index,
+compiler, game, or GitHub mutation made in this review.

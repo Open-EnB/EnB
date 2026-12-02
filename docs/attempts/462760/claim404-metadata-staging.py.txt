@@ -1,0 +1,18 @@
+"""Freshly compile all app sources before keeping a new ordinary nonvirtual cleanup."""
+from pathlib import Path
+import fcntl,json,shutil,sys
+R=Path('/home/dev/Projects/EnB');W=R/'.work/claim-404';H=R/'.git/local-vc6-preflight'
+sys.path.insert(0,str(H));import wine_verify
+def read(p):return json.loads(Path(p).read_text())
+with (H/'lock').open('w') as lock:
+    fcntl.flock(lock,fcntl.LOCK_EX)
+    baseline=read(W/'full-baseline-result.json');assert baseline['compiled']
+    baseplan=read(Path(baseline['result_path']).parent/'plan.json')
+    tree=W/'metadata-tree';assert not tree.exists();shutil.copytree(W/'tree',tree)
+    for unit in ['app/shared/rs_track.cpp','app/shared/rs_track.h']:shutil.copy2(R/unit,tree/unit)
+    output=W/'metadata-result';output.mkdir()
+    plan=dict(tree=str(tree),input_tree=str(W/'tree'),revision=(W/'revision.txt').read_text().strip(),units={k:v for k,v in baseplan['units'].items() if v=='app'},libraries=['app'],output=str(output),key='claim404-fresh-app-metadata',compiler=baseplan['compiler'],client=baseplan['client'],alias=baseplan['alias'])
+    assert len(plan['units'])==760
+    result=wine_verify.run_verification(plan)
+    (W/'precommit-canonical-result.json').write_text(json.dumps(result,indent=2)+'\n')
+    print('Canonical metadata complete: all760app sources freshly compiled.',flush=True)

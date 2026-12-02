@@ -1,0 +1,50 @@
+Claim404 RsTrackClass::Remove_Culling_Object,462760,38executablebytes.
+Base 0117df124ca2c3a31b0eb7dc11e377d5004c6b5b; source hashes {"app/shared/rs_track.cpp": "d458405cd3b4d106d70f4f4c21074d6a85bc789601c76fa0526d5cec86ccf90e", "app/shared/rs_track.h": "0ca5fa384594c402894ccc924b7821bc9373a21ad1dd849cb72075faf2b63d2d"}.
+Ordinary nonvirtual cleanup uses the existing CullingObject member atD0 and
+the exact projection-removal sibling/destructor source pattern. It checks
+nonnull, releases that object, clears the owner member and returns. Runtime
+receiver is the child at owner+D0, reference count at child+4, virtual slot0
+called only at zero. No fabricated operations, types, padding, volatility,
+pragmas, flags or artificial uses. No direct relocation/literal/EH applies.
+
+Fresh Terrahigh tested one compiled hypothesis. First proposed input failed
+the assertion-line guard before compilation and was corrected by consuming
+blank lines only after the last assertion. Guard-failed input is separately
+replayable, not a compilation form. Compiled second input gains only462760,
+preserves all191 narrow owner pairs and graphs. One raw/masked body group.
+Root's final control adds only an independently proven name tag. Fresh Terra
+xhigh group independently checked full body, receiver, dynamic dispatch and
+source/line counts. No claimed target remains; Sol/Astra not needed.
+
+Root complete38-byte audit passes without masks, references or EH exceptions.
+Dispatch script validates real creation/vtable/D0 assignment and object table
+relocations. AE871C slot0 resolves45CC10 Delete_This; that method forwards flag1
+to slot+4, which resolves the existing463410 deleting destructor. Operand-
+level checks and runtime whole-body comparison avoid embedded retail dumps.
+Dispatch limits: create/destructor fixed code and necessary anchor references
+are checked; their complete relocation/EH graphs are covered by preservation,
+not claimed from the dispatch script alone. All191original
+full-context owner and32296app graphs across746
+TUs are unchanged, including full string/float payloads and EH predecessors.
+
+Canonical 43175->43176, exactlyapp/rs_track462760
+gained, zero raw losses. All760app sources freshly compiled before commit,
+no baseline object reuse. Final committed preflight separately compiles1049
+registered sources and root repeats source-bound body/dispatch/preservation
+and all4input replays; actual committed receipts stay in.work/claim-404.
+Both pair comparisons use authoritative file/address sets and structured errors.
+
+Remove_Culling_Object is descriptive2, not an original-name claim: one fixed
+public signature oracle miss, builder tool lacks decorated name to vary.
+CullingObject existing field name is5assert: exact client expression from
+unchanged462530 data operandB715E8. No field rename/layout/vtable change.
+Only a normal nonvirtual declaration replaces a header blank. Stale EOF
+RenderObj copy boundary corrected462760->4627A0. All original guards and file
+line counts preserved; census0untagged/names0malformed. Historical limits on
+constructors45FDA0/45FFB0 and unrelated avatar783B50 were read/acknowledged as
+unchanged dependencies only, no retry. No maintainer decision changed.
+
+Every actual source input has base/result SHA256 and lossless reverse-offset
+replay edits. Source-only evidence/scripts, each below64KB; no binary, retail
+byte dump/listing, capture or game-install data. Models Terrahigh individual,
+fresh Terraxhigh review, Codex coordinator independent proof. @vessellaj accountable.

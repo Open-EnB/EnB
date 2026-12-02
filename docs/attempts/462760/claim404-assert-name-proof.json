@@ -1,0 +1,9 @@
+[
+  {
+    "anchor": "RsTrackClass::Unknown_462530",
+    "address": "0x462530",
+    "reference_offset": "0x4f",
+    "literal_address": "0xb715e8",
+    "assert_expression": "CullingObject != 0"
+  }
+]

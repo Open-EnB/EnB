@@ -1,0 +1,30 @@
+Current proof after395and403merged, master4a725254ded8fb59340603eb11c2bacb041059d8.
+Two claimedcamerahelpers remain strictfull56/41byte/reference/EH matches.
+Construct35B/assignment31B andrealLoungehelpers72/63B independently verified.
+Onlycamera record source changes. No newsource hypothesis, no SDK/flags/path
+ordecision changes. Two immutableinputs replay fromcurrentmaster withSHA256.
+
+Distinguish recorded master from fresh locally rebuilt baseline:
+Recordedmaster 43218 ->candidate 43225:
+11gainedfile/addresscredits,4rawdrops.9extra credits already exist in fresh
+localbaseline, not oursourcework. Dropco6FB1E0 isexistingpad-heldpolicy; drop
+Nav7B7EF0 existingD203. Only2unacceptedD66moves are oldcamera899D40/899DB0,
+bothaddressesretainedundertruepkloungenpc. No unacceptedaddresslostoutright.
+Rebuiltmaster 43225 ->candidate 43225:
++camera80AD60/80ADB0 andlocallyregainedpad-heldShip812390/UI5F3770;
+-cameraold899D40/899DB0,Nav7B7EF0,SBase6A1180(last2D203). UI/Shipalreadyrecorded
+onmaster403, so they are not newcontributions or claimedfullauditedsolves.
+Historicaldiagnosticlimits (filenamecase/UIunresolvedrefs)remaininpriorreports.
+32342otheroldexactappgraphsunchanged.4changedgraphs are2
+intendedcamerahelperbodies+2existingD203cases. All761appfresh,0errors.
+
+PR395merge/claimcoordination condition isresolved. D66acceptance stillpending
+forfinalhead; userauthorizedsourceproposalbeforeacceptance, notselfgrantingit.
+Noaccepted-correctionsedit. Canonicalcalledandledgerartifacts copiedverbatim;
+extra co/fontdatabase/sclient/ui_option_quitrecords are ordinaryverification
+bookkeeping already seen onrebuiltbaseline, notunrelatedsourceedits.
+OriginalTerrahighper-target/Terraxhighgroup sourceproofretained; laterrebase
+controls0forms, no additionalclaimedbodymismatch needingSol/Astra. Agentreadonly
+incidentaldiagnosticreportslimits; no newattemptrowsforunclaimedfunctions.
+FinalactualHEADall1050gate+rootauditsrecorded .work/claim-407-after403.
+Smallsource-onlyevidence, no binary/retaildump. @vessellaj accountable.

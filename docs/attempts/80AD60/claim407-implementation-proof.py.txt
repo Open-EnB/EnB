@@ -1,0 +1,54 @@
+"""Complete candidate proof; do not waive losses or write production metadata."""
+from pathlib import Path
+import hashlib, json, subprocess, sys
+R = Path('/home/dev/Projects/EnB'); W = R/'.work/claim-407-implementation'
+read = lambda p: json.loads(Path(p).read_text())
+sha = lambda p: hashlib.sha256(Path(p).read_bytes()).hexdigest()
+def run(*args, check=True):
+    return subprocess.run([sys.executable, *map(str,args)], cwd=R, check=check)
+before = read(W/'full-baseline-result.json'); after = read(W/'precommit-canonical-result.json')
+assert before['compiled'] and after['compiled']
+out = Path(after['result_path']).parent; bo = Path(before['result_path']).parent
+sys.path.insert(0,str(R/'.git/local-vc6-preflight')); import preflight
+comparison = preflight.compare(dict(pairs=before['verified_pairs']), dict(pairs=after['verified_pairs']), W/'tree')
+expected_gains = [('app','scriptedmovie','0x80AD60'), ('app','scriptedmovie','0x80ADB0'), ('app','ui_registration','0x5F3770')]
+expected_losses = [('app','scriptedmovie','0x899D40'), ('app','scriptedmovie','0x899DB0')]
+assert list(map(tuple,comparison['gained'])) == expected_gains, comparison
+assert list(map(tuple,comparison['raw_lost'])) == expected_losses, comparison
+assert list(map(tuple,comparison['lost'])) == expected_losses and not comparison['outright'], comparison
+assert not comparison['corrected'] and not comparison['pad_held']
+inputs = read(out/'compiler-inputs.json')
+assert len(inputs) == 760 and all(x['returncode'] == 0 and not x.get('reused_baseline_object') for x in inputs)
+unit = 'app/client/scriptedmovie.cpp'; header = 'app/client/sclient.h'
+assert sha(Path(after['artifact_tree'])/header) == sha(W/'final-overlay'/header)
+obj = after['objects'][unit]; matches = out/'app-matches.json'
+targets = [
+ ('ucopy','?_Ucopy@?$vector@UScriptedMovieCameraStruct@@', '0x80AD60'),
+ ('ufill','?_Ufill@?$vector@UScriptedMovieCameraStruct@@', '0x80ADB0'),
+ ('construct','?_Construct@std@@YAXPAUScriptedMovieCameraStruct@@', '0x80B090'),
+ ('assignment','??4ScriptedMovieCameraStruct@@', '0x80B100'),
+]
+for label, prefix, address in targets:
+    run(W/'audit.py', obj, '--source', Path(after['artifact_tree'])/unit, '--matches', matches, '--prefix', prefix, '--address', address, '--out', W/f'root-final-{label}-audit.json')
+for label, prefix, address in [
+ ('lounge-ucopy','?_Ucopy@?$vector@ULoungeNPCFacilityStruct@@','0x899D40'),
+ ('lounge-ufill','?_Ufill@?$vector@ULoungeNPCFacilityStruct@@','0x899DB0'),
+]:
+    owner_unit = 'app/packets/pkloungenpc.cpp'
+    run(W/'audit.py', after['objects'][owner_unit], '--source', Path(after['artifact_tree'])/owner_unit, '--matches', matches, '--prefix', prefix, '--address', address, '--out', W/f'root-final-{label}-audit.json')
+# The original two camera symbols are the intentional rebuilt functions.
+# Every other change is an error; do not claim their old graphs were preserved.
+run(W/'app_preservation.py', before['result_path'], after['result_path'], '--out', W/'root-final-app-preservation.json', check=False)
+graphs = read(W/'root-final-app-preservation.json')
+changes = graphs['changes']
+assert len(changes) == 2 and all(x['unit'] == unit for x in changes), changes
+assert sorted(x['addresses'][0] for x in changes) == ['0x899D40','0x899DB0'], changes
+assert all(x['symbol'].startswith(('?_Ucopy@?$vector@UScriptedMovieCameraStruct@@','?_Ufill@?$vector@UScriptedMovieCameraStruct@@')) for x in changes)
+run(W/'ownership_audit.py','--baseline',W/'full-baseline-result.json','--candidate',W/'precommit-canonical-result.json','--out',W/'ownership-proof.json')
+art = read(after['artifacts'])
+assert not art['removed']
+assert [x['path'] for x in art['updated']] == ['docs/data/imports/app/scriptedmovie.json','docs/data/imports/app/ui_registration.json'], art
+incidental = dict(address='0x5F3770',file='app/client/ui_registration.cpp',held_by='@dan51588 PR #395',source_changed=False,codegen_changed=True,full_retail_audit_performed=False,our_solve=False,action='Stopped at header consumer diagnosis; no reconstruction, source edits or attempt row for this held function.')
+receipt = dict(base_revision=(W/'revision.txt').read_text().strip(), compiled_baseline_revision=before['revision'], before_pairs=len(before['verified_pairs']), after_pairs=len(after['verified_pairs']), comparison=comparison, source_sha256={unit:sha(Path(after['artifact_tree'])/unit),header:sha(W/'final-overlay'/header)}, baseline_result=before['result_path'], candidate_result=after['result_path'], freshly_compiled_app_sources=len(inputs), unchanged_prior_graphs=graphs['checked']-len(changes), intentional_rebuilt_graphs=changes, metadata_artifacts=art, byte_targets_proven=True, incidental_other_claim_effect=incidental, policy_verdict='BLOCKED: two unaccepted D66 file/address losses; zero addresses lost outright. Also an incidental codegen/credit effect in another contributor held function. Maintainer acceptance/scope decision required. Production ledger not modified by this proof.')
+(W/'candidate-proof.json').write_text(json.dumps(receipt,indent=2)+'\n')
+print(json.dumps(receipt,indent=2))

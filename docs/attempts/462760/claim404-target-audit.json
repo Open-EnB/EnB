@@ -1,0 +1,18 @@
+{
+  "object_sha256": "683b138f3bfe4a218b2f5c643ef5a5406c38160e5bfb9db6feb904eafe6dc1f3",
+  "source_sha256": "d458405cd3b4d106d70f4f4c21074d6a85bc789601c76fa0526d5cec86ccf90e",
+  "functions": [
+    {
+      "symbol": "?Remove_Culling_Object@RsTrackClass@@QAEXXZ",
+      "va": "0x462760",
+      "length": 38,
+      "relocations": [],
+      "handler": null,
+      "states": [],
+      "predecessors": []
+    }
+  ],
+  "semantic_graph_pass": true,
+  "full_literal_payload_parity": true,
+  "exceptions": []
+}
