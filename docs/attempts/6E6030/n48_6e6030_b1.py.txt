@@ -1,0 +1,31 @@
+HYPOTHESIS = ('N48 b1 (0x6E6030): the client\'s 0x1c / 0x20 pair is one 8-byte local (lever 2026-11-27: two floats as one '
+              'Vector2 / float[2] for a never-written slot, 0x805420): ax / ay as a Vector2 or float[2], so the operator- '
+              'result packs into p as in the client.')
+FILE = 'app/client/eff_line.cpp'
+SYMBOL = 'LineEffectClass::Unknown_6E6030'
+ADDRESS = 0x6E6030
+OLD = '''			float ax = (float)fabs(p.X);
+			float ay = (float)fabs(p.Y);
+			if (ax < 1.0f && ay < 1.0f) {
+				if (ax < ay) {
+					p = p / ay - p;
+				} else {
+					p = p / ax - p;
+				}
+'''
+
+
+def body(decl, ax, ay):
+    return decl + ('\t\t\tif (%s < 1.0f && %s < 1.0f) {\n\t\t\t\tif (%s < %s) {\n\t\t\t\t\tp = p / %s - p;\n'
+                   '\t\t\t\t} else {\n\t\t\t\t\tp = p / %s - p;\n\t\t\t\t}\n') % (ax, ay, ax, ay, ay, ax)
+
+
+FORMS = {
+    'v2': [(OLD, body('\t\t\tVector2 a((float)fabs(p.X), (float)fabs(p.Y));\n', 'a.X', 'a.Y'))],
+    'v2s': [(OLD, body('\t\t\tVector2 a;\n\t\t\ta.X = (float)fabs(p.X);\n\t\t\ta.Y = (float)fabs(p.Y);\n', 'a.X', 'a.Y'))],
+    'arr': [(OLD, body('\t\t\tfloat a[2];\n\t\t\ta[0] = (float)fabs(p.X);\n\t\t\ta[1] = (float)fabs(p.Y);\n', 'a[0]', 'a[1]'))],
+    'arr2': [(OLD, body('\t\t\tfloat a[2] = { (float)fabs(p.X), (float)fabs(p.Y) };\n', 'a[0]', 'a[1]'))],
+    'v2yx': [(OLD, body('\t\t\tVector2 a;\n\t\t\ta.Y = (float)fabs(p.Y);\n\t\t\ta.X = (float)fabs(p.X);\n', 'a.X', 'a.Y'))],
+    'pair': [(OLD, body('\t\t\tfloat ax = (float)fabs(p.X);\n\t\t\tfloat ay = (float)fabs(p.Y);\n\t\t\tVector2 q;\n', 'ax', 'ay')
+              .replace('p = p / ay - p;', 'q = p / ay;\n\t\t\t\t\tp = q - p;').replace('p = p / ax - p;', 'q = p / ax;\n\t\t\t\t\tp = q - p;'))],
+}
