@@ -14,7 +14,8 @@
   "0x6B67A0",
   "0x6B6840",
   "0x6B6860",
-  "0x6B6880"
+  "0x6B6880",
+  "0x6B68C0"
  ],
  "merged": [],
  "name": "client/wnd_file.cpp"

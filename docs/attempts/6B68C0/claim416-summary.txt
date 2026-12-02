@@ -1,0 +1,18 @@
+Claim #416: omitted file-existence helper at 0x6B68C0.
+One semantically distinct source form, plus baseline and documentation controls.
+Fresh 761-app canonical verification gains 0x6B68C0 alone against rebuilt master,
+with zero raw losses and all 32,344 previous app graphs unchanged. The exact
+sibling at 0x6B6880 remains separately credited. Complete 37-byte executable
+body, branches/returns, all three references and zero addends, full rb literal,
+and absence of EH independently checked. No caller or linkage anchor added.
+Original function name/signature is not uniquely established. The source uses
+a descriptive NAME 2 builder function and parameter/local tags. Thunk naming
+tool has a slot but no decorated signature to vary; no score-5 claim is made.
+The HD_File_Exists/CD_File_Exists guesses miss under the inferred signature.
+Fresh Terra high first pass and fresh Terra xhigh group review both support
+the candidate; no claimed unmatched function remains, so no escalation needed.
+Only wnd_file.cpp changes C++ source. Other modified ledger/called records are
+canonical verifier output, including five credits and two preaccepted D203
+misses that also occur on unmodified locally rebuilt master. These baseline
+differences are not newly solved functions or source-caused losses of this PR.
+The final committed-HEAD preflight is recorded separately in the handoff.

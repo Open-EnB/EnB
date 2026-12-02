@@ -1,0 +1,1 @@
+attempts.py check on the whole diff falsely associates unchanged EOF context word Seek with parked SteeringClass::Seek 0x447480. No steering source changed or retry occurred. The exact added function extracted from production source passes the same attempt check; all 32344 old app graphs are unchanged. No --lever override used.

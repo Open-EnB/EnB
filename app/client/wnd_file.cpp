@@ -477,6 +477,17 @@ bool Full_Path_File_Exists(char const *file_name)
 	return false;
 }
 
+// 0x6B68C0
+bool File_Exists_6B68C0(char const *file_name) // NAME 2 builder [file_name 2]: existence check; original name unknown
+{
+	FILE *file = fopen(file_name, "rb"); // NAME 2 builder
+	if (file != NULL) {
+		fclose(file);
+		return true;
+	}
+	return false;
+}
+
 /*
 **	Reconstruction notes
 **
@@ -484,7 +495,7 @@ bool Full_Path_File_Exists(char const *file_name)
 **	CnC_Generals_Zero_Hour\GeneralsMD\Code\Tools\Autorun\Wnd_file.cpp), streams only: StandardFileClass
 **	0x6B61B0-0x6B686D (the constructor, destructor, Open, Close, Read, Write, Seek, Query_Size,
 **	Query_File_Stream_Pointer, Reset, in EA's order) and then Full_Path_File_Exists 0x6B6880, called by
-**	tutorial_manager.cpp ("tutorial.dat"). All byte-exact (appfile.py match, 11 of 11).
+**	tutorial_manager.cpp ("tutorial.dat"). These 11 preexisting functions are byte-exact.
 **	E&B's differs from EA's: no HD_Path / CD_Path (Open fopens the name itself, "rb" for MODE_READ_ONLY and
 **	"wb" otherwise, in two calls the compiler merges, and strcpy's the name), the asserts say true / false
 **	(not TRUE / FALSE) and file_name; Write lacks EA's early returns; Seek's 'success == false' is fseek's
@@ -492,7 +503,7 @@ bool Full_Path_File_Exists(char const *file_name)
 **	fopens "rb" directly (EA's goes through Open_File / Close_File and asserts file_name).
 **	The asserts sit on the client's lines (D25): the blank lines above them stand for EA's
 **	SUPPORT_HANDLES blocks and comments, which E&B's copy kept in some shorter form.
-**	0x6B68C0 has the same 0x25 bytes as Full_Path_File_Exists and no caller (EA's HD_File_Exists /
-**	CD_File_Exists sit there; unnamed, not rebuilt).
+**	File_Exists_6B68C0 (0x6B68C0) has the same 0x25 bytes as Full_Path_File_Exists; no caller is known.
+**	EA has HD_File_Exists / CD_File_Exists here; E&B's original name is not known.
 **	tutorial_manager.cpp still declares its own view of StandardFileClass (same manglings).
 */

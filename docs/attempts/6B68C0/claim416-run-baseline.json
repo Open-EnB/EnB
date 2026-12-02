@@ -1,0 +1,19 @@
+{
+  "run": "baseline",
+  "base_revision": "143cbeff916373ec3eff607e1a4f2470abaf5e08",
+  "inputs": [
+    {
+      "unit": "app/client/wnd_file.cpp",
+      "base_sha256": "169a81338d539d7a6944e7e21efb0c7032ae6fa162f07deb658d76a79bdfb947",
+      "input_sha256": "169a81338d539d7a6944e7e21efb0c7032ae6fa162f07deb658d76a79bdfb947",
+      "edits": []
+    },
+    {
+      "unit": "app/client/wnd_file.h",
+      "base_sha256": "f7c279442d0c16c1fb5183c14526f0d24b7123a7e4f5fdad62f9809ed151bb99",
+      "input_sha256": "f7c279442d0c16c1fb5183c14526f0d24b7123a7e4f5fdad62f9809ed151bb99",
+      "edits": []
+    }
+  ],
+  "replay_verified": true
+}
