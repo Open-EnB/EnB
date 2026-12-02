@@ -85,11 +85,11 @@ RefCountPtr<UIMFDExtendedContextClass> Unknown_5BF790(ClientObjectClass *self, C
 }
 
 static inline void Unknown_Clear(std::list<int> &v) { v.clear(); }
-static inline ClientClass *Unknown_Client(ClientObjectClass *co) { return(co->Client); }
+// (the constructor reads the object's client through the inline ClientObjectClass::Get_Client)
 // 0x5BFB00
 UIMFDExtendedContextHarvestableClass::UIMFDExtendedContextHarvestableClass(ClientObjectClass *co, MFDInterface *owner) :
 	UIMFDExtendedContextStringsClass(co, owner),
-	Peek(Unknown_Client(co), "HarvestableResources", false),
+	Peek(co->Get_Client(), "HarvestableResources", false),
 	UnknownB4(false)
 {
 	Peek.Attach((DeltaContainer *)co->AuxData);
