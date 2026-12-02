@@ -435,7 +435,7 @@ void DisplacementMapLandClass::Check_Hardware(void)
 	}
 }
 
-// NOT EXACT: inline budget (the client inlines the unary operator- at all four sites, ours sends its ctor 0x468730 out; attempts.py show 0x468240)
+// NOT EXACT 0x468240: inline budget (the client inlines the unary operator- at all four sites, ours sends its ctor 0x468730 out; attempts.py show 0x468240)
 void DisplacementMapLandClass::Unknown_468240(CameraClass &camera, const D3DXMATRIX &scale)
 {
 	D3DXMATRIX proj;

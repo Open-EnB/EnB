@@ -748,7 +748,7 @@ StringInfo *FontDatabaseClass::Find_String(const char *name)
 }
 
 
-// NOT EXACT: inline-budget, one row: at the inlined erase's second delete_node site the client calls the pair's ??_G(0) as at the first, ours inlines ~pair (push 1; call _Tidy); the deletion form is right (HT: dead reads after the erase collapse it)
+// NOT EXACT 0x6C3030: inline-budget, one row: at the inlined erase's second delete_node site the client calls the pair's ??_G(0) as at the first, ours inlines ~pair (push 1; call _Tidy); the deletion form is right (HT: dead reads after the erase collapse it)
 void FontDatabaseClass::Remove_String(const char *name)
 {
 	if (name != NULL) {
@@ -1345,7 +1345,7 @@ FontStringFilesClass::~FontStringFilesClass()
 **	recursively), 0x6BF910 (fontsys.ini: ALL_FONTS into AllFonts, the INIT-n sections into Infos, with
 **	FontInitStruct's inline constructor), Load_String_Template 0x6C0430 (a string template, its Template%d templates first, the String%d lines joined),
 **	the string files' loader 0x6C1500 and unloader 0x6C1AA0 (STR-n / WRAP-n sections), Remove_String
-**	0x6C3030 (NOT EXACT), Reload 0x6C1EC0 (the ini files again; the
+**	0x6C3030 (not exact), Reload 0x6C1EC0 (the ini files again; the
 **	constructor's inline Load is the same plus 0x6C2080: written as one member the constructor inlines, it moved
 **	Load_Init's registers), 0x6C2080 (the eight fonts for the resolution: Font32Bit through RefCountPtr's Create_NEW), Get_Blend_Type / Get_Direction / Get_Effect_Type 0x6C2340 / 0x6C2460 / 0x6C25A0 (the ini words to
 **	their values), Parse_Justify 0x6C2890 and Split_Four 0x6C2A10 (Split_Four exact), 0x6BFD00 (fontcode.ini / fontart.ini: the COLOR-n and EFFECT-n

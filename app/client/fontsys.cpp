@@ -423,7 +423,7 @@ static inline void Append_Ellipsis(StringClass &text, bool on) { if (on) { text 
 **	text rectangle +0x420 and the screen rectangle +0x430, and the underline quad from +0x2E0's "_" (Underline).
 **	Colours +0x494 / +0x4A4 / +0x4B4 are floats r, g, b, a (0x6D5170); fontmanager.h's FontStyleColorStruct says int.
 */
-// NOT EXACT: written from the client's code (0x6D64C0) for the POC; PT5->PT9->FC->B3->GN18: masked residue 1404 -> 145 (regs 81 -> 69, 1507/1507 rows, frame 0xB4 / 0xE4): Unknown_6D8650() inlined (r4 0/0, drops dead reads in text refresh and Pass_Vertex_Color), WWMath::Max for w / h (fimul + max at 0x6D72BD..0x6D7316), v_low swapped first, 2 dead reads after site 7; left: ebx zero-register contest vs WWProfile flag in bl, early returns' merge, frame 0xB4 / 0xE4
+// NOT EXACT 0x6D64C0: written from the client's code (0x6D64C0) for the POC; PT5->PT9->FC->B3->GN18: masked residue 1404 -> 145 (regs 81 -> 69, 1507/1507 rows, frame 0xB4 / 0xE4): Unknown_6D8650() inlined (r4 0/0, drops dead reads in text refresh and Pass_Vertex_Color), WWMath::Max for w / h (fimul + max at 0x6D72BD..0x6D7316), v_low swapped first, 2 dead reads after site 7; left: ebx zero-register contest vs WWProfile flag in bl, early returns' merge, frame 0xB4 / 0xE4
 void FontSys::Update_Text(int unknown)
 {
 	WWPROFILE("FontSys::Update_Text");

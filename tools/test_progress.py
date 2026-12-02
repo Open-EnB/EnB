@@ -129,6 +129,16 @@ class ProgressTests(unittest.TestCase):
         sets.proven = sets.exact | sets.padheld
         self.assertEqual(progress.locate_notexact(tab, sets), (set(), 1))
 
+    def test_anchor_fallback_skips_a_function_attempts_csv_calls_exact(self):
+        tab = progress.Tables.__new__(progress.Tables)
+        tab.app_funcs = {0x500000: {}, 0x500040: {}, 0x500080: {}, 0x5000C0: {}}
+        sets = progress.Sets.__new__(progress.Sets)
+        sets.proven, sets.attempt_exact = set(), {0x500040}
+        anchors = [(1, 0x500000), (50, 0x5000C0)]
+        self.assertEqual(progress.place_by_anchor(tab, sets, anchors, 10, set()), 0x500080)
+        sets.attempt_exact = set()
+        self.assertEqual(progress.place_by_anchor(tab, sets, anchors, 10, set()), 0x500040)
+
     def test_pad_held_counts_as_proven(self):
         self.assertEqual(progress.proven({'exact': 10, 'padheld': 3, 'notexact': 5}), 13)
         self.assertEqual(progress.proven({'bytes_exact': '10', 'bytes_notexact': '5'}), 10)     # a row before the column

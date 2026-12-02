@@ -132,7 +132,7 @@ UIManuClass::UIManuClass(StarbaseViewClass *view, const LayerClass &layer) :
 
 
 
-// NOT EXACT: register (the loop's two pointers in edi / ebp the other way round) (0x5AFCD0)
+// NOT EXACT 0x5AFCD0: register (the loop's two pointers in edi / ebp the other way round)
 UIManuClass::~UIManuClass()
 {
 	G_ASSERT(State == UI_CLOSED);

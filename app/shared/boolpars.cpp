@@ -485,7 +485,7 @@ BoolNodeClass *BoolParserClass::Parse_Function(const char **p)
 
 
 
-// NOT EXACT: shape, the loop's failure returns jump to the second 'return 0' tail in the client, the first in ours
+// NOT EXACT 0x49AE30: shape, the loop's failure returns jump to the second 'return 0' tail in the client, the first in ours
 int BoolParserClass::Parse_Param_List(const char **p, BoolValueStruct **&param_list)
 {
 	param_list = new BoolValueStruct *[4];
@@ -657,5 +657,5 @@ BoolEvaluatorClass *BoolParserClass::Find_Evaluator(char *name)
 **	their '_Rest' spelled out, as VC6 inlines it) and the Skip_White / Is_End helpers: with them the
 **	second Parse_And goes out of line as in the client (0x49A900) while the first Parse_And_Rest
 **	level stays inline (inline-budget devices, not the client's names; run 2026-11-28 night, W4a).
-**	NOT EXACT: Parse_Param_List 0x49AE30 (shape).
+**	not exact: Parse_Param_List 0x49AE30 (shape).
 */

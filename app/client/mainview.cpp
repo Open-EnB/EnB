@@ -896,7 +896,7 @@ Vector3 Unknown_50EE60(const Vector3 &source)
 // DurationClass::operator+ out of line (0x514B00, its only copy), as VC6 does at this depth (one layer inlines it)
 static inline DurationClass Get_Server_Time(SpaceClientClass *client) { return DurationClass((unsigned)client->CurrentTime) + client->ServerTimeOffset; }	// NAME 3 agree qwen+sonnet; was Unknown_Server_Time: neutral (D10)
 static inline DurationClass Unknown_Time(SpaceClientClass *client) { return Get_Server_Time(client); }	// NAME 1: neutral (D10)
-// NOT EXACT: 1.00 (masked 10 -> 4, raw 207 -> 9, frame 0xCC = client; 4 x87 rows left in r49 frame*offset Row 1; attempts.csv 0x50F1B0)
+// NOT EXACT 0x50F1B0: 1.00 (masked 10 -> 4, raw 207 -> 9, frame 0xCC = client; 4 x87 rows left in r49 frame*offset Row 1; attempts.csv 0x50F1B0)
 void MainViewClass::Update(CameraClass *camera, bool under)
 {
 	WWPROFILE("MainView::Update");

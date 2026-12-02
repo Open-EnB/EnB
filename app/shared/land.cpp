@@ -636,14 +636,14 @@ void LandClass::Set_Color(const Vector2 &pos, const Vector3 &color)
 **	lightmap textures, the patches, the horizon tables from a .pld beside the .pgm when it is newer
 **	than the .pgm, the colour map and the ini (Load_PLD 0x46EB60 / Save_PLD 0x46ECF0), the sea swatch).
 **	Compute_Horizons 0x46E670, Update_Patches, the tessellation and Render 0x474B30 are written too
-**	(some NOT EXACT, marked); VIDTEST draws its land with this class since 2026-10-28 (D101), and its
+**	(some not exact, marked); VIDTEST draws its land with this class since 2026-10-28 (D101), and its
 **	trees: Generate_Decorations 0x479D00 (VIDTEST 0x415C40) and Build_Decorations 0x47A2F0 (= VIDTEST 0x416170)
 **	fill the patch records that Render draws (both functional; drawcheck frame 900 the original's draws).
 **	The zone loader (mainview 0x5137F0) reads land_%04d.dcb with Load_Decorations 0x4795D0 and builds
 **	from it, or makes the decorations from decoration.ini without one; Save_Decorations 0x479A50 writes
 **	it and Load_Prototype_Names 0x478970 reads an ini section's names (nothing calls either; the reader inlines the second). The same
 **	as an ini ([Prototypes], [DECO%d] DecID, M, Scale): the reader 0x478B50 and the writer 0x4791D0
-**	(NOT EXACT, marked; nothing calls either).
+**	(not exact, marked; nothing calls either).
 **
 **	The client builds this code as three objects (their COMDATs close each: LandClass's inline virtuals and the
 **	deque's at 0x46BEC0-0x46C6E0 after Save_Sea_Mask, the RefCountPtr<RenderObjClass> vector's at 0x474000-0x4744C0

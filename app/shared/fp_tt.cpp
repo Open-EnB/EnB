@@ -526,7 +526,7 @@ void FpTTClass::Get_Angles(float &yaw, float &pitch)
 **	  and 2), the climb the same way against the clamped slope, and writes this frame's transform (Frame_Toggle) from
 **	  the other one.
 **	- 0x449EA0 (2778 bytes: the obstacle pass over the proximity list 0x4568E0, then 0x449540's steer, or its own around
-**	  or away from the nearest obstacle, then the proximity box toward the target) is written NOT EXACT.
+**	  or away from the nearest obstacle, then the proximity box toward the target) is written not exact.
 **	- 0x449CC0 (~RegistrationUnknown568Struct: ui_registration.cpp's COMDAT, credited there) and 0x44A980
 **	  (vector<SubsCouponStruct>::operator=) lie inside this object's span: COMDAT copies of a header this file
 **	  reached (or the linker's identical-code folding); no source form here produces them yet.

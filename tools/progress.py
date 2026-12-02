@@ -329,6 +329,16 @@ class Sets:
                 if m:
                     self.notexact.append((m.group(1), int(m.group(2)), m.group(3), line))
         self.stub_addrs = self._stubs()
+        # attempts.csv: an address whose newest row says `exact` is exact whatever the ledger shows (a D99 short the
+        # matcher cannot prove); the anchor fallback never places a NOT EXACT entry on it
+        self.attempt_exact = set()
+        newest = {}
+        t = src.read(DATA + '/attempts.csv')
+        if t:
+            for r in csv.DictReader(t.decode('utf-8', 'replace').splitlines()):
+                if (r.get('address') or '').startswith('0x'):
+                    newest[hexint(r['address'])] = r.get('status')
+            self.attempt_exact = {a for a, st in newest.items() if st == 'exact'}
         # docs/data/pad-held.json (D294): listed and not exact at this commit. A measured entry counts when it
         # has an exact shift; an entry of the older hand-kept list (D279, no exact_shifts) counts as listed.
         self.padheld = set()
@@ -486,12 +496,12 @@ def place_by_anchor(tab, sets, anchors, line, taken):
         for a in app[i:]:
             if hi is not None and a >= hi:
                 return None
-            if a not in sets.proven and a not in taken:
+            if a not in sets.proven and a not in taken and a not in getattr(sets, 'attempt_exact', ()):
                 return a
         return None
     j = bisect.bisect_left(app, hi)
     for a in reversed(app[:j]):
-        if a not in sets.proven and a not in taken:
+        if a not in sets.proven and a not in taken and a not in getattr(sets, 'attempt_exact', ()):
             return a
     return None
 

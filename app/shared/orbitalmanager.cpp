@@ -161,7 +161,7 @@ OrbitalObject *OrbitalObject::Create(INIClass &ini, const char *section, ClientC
 }
 
 
-// NOT EXACT: frame 0x90 equal, masked residue 10 rows: the client copies all of z out of rot (rot's slots then hold y), this form one of three
+// NOT EXACT 0x4F2CB0: frame 0x90 equal, masked residue 10 rows: the client copies all of z out of rot (rot's slots then hold y), this form one of three
 void OrbitalObject::Update(CameraClass *camera, float time)
 {
 	WWPROFILE("OrbitalObject::Update");
