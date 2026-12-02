@@ -1,0 +1,30 @@
+{
+  "base_revision": "9485706ff2797fe0783c43c184e51aa58418d5a3",
+  "compiled_revision": "9c1bfcef581e699f433af7d54928648fe4076f25",
+  "inputs": [
+    {
+      "unit": "app/client/interface_static_sort_list.h",
+      "base_sha256": "9b0288e8a919d6a80aaab9c6d1922f73615eca4481e41bcbd106377a3f00027d",
+      "input_sha256": "293198c0663172a65292d803a4d004de2efc37cca82650fc16a690104946cbcc",
+      "edits": [
+        {
+          "start": 2463,
+          "end": 2601,
+          "text": "\t// Implicit destructor: 0x6DAD40 (scalar deleting 0x6DAD10).\n"
+        }
+      ]
+    },
+    {
+      "unit": "app/client/interface_scene.cpp",
+      "base_sha256": "69cc84bbe3b9fc0d5a28a1babf9deb0038867da9a14efc6cad5e92efef6237e9",
+      "input_sha256": "69cc84bbe3b9fc0d5a28a1babf9deb0038867da9a14efc6cad5e92efef6237e9",
+      "edits": []
+    },
+    {
+      "unit": "app/client/interface_static_sort_list.cpp",
+      "base_sha256": "fb4a80060146c28fe140ef9514f1a051a5dd9baeaf83d026fd13a74ccdd148b0",
+      "input_sha256": "fb4a80060146c28fe140ef9514f1a051a5dd9baeaf83d026fd13a74ccdd148b0",
+      "edits": []
+    }
+  ]
+}
