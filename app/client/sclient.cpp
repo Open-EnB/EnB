@@ -1014,10 +1014,10 @@ void SpaceClientClass::Process_AI()
 	}
 
 	// the effects that are done: out of the list, then eff_o.cpp's 0x6E6A90
-	HashNodeClass<EffectClass *> *enode = EffectList.First_Valid(); HashNodeClass<EffectClass *> *next;
+	HashNodeClass<EffectClass *> *enode = EffectList.First_Valid(); HashNodeClass<EffectClass *> *next;	// NAME 2 builder [enode, next]
 	if (enode) {
 		while ((next = enode->Next()) != NULL) {
-			EffectClass *effect = enode->Get_Record();
+			EffectClass *effect = enode->Get_Record();	// NAME 2 builder
 			if (!effect->Unknown_6E6AD0()) {
 				EffectList.Remove(enode);
 				Unknown_6E6A90(effect);
