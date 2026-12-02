@@ -17,7 +17,7 @@ WarpCameraModuleClass::WarpCameraModuleClass(SpaceClientClass *client) :
 }
 
 // 0x79C970
-// NOT EXACT: shape (18 masked rows, was 184: the first product after each Inv_Sqrt comes out fld st(0); fmul mem where the client has fld mem; fmul st(1), and two stores schedule apart; attempts.csv)
+// NOT EXACT: shape (16 masked rows, was 184: the first product after each Inv_Sqrt comes out fld st(0); fmul mem where the client has fld mem; fmul st(1), and two stores schedule apart; attempts.csv)
 void WarpCameraModuleClass::Update_Camera(Vector3 *des_pos, Quaternion *des_quat)
 {
 	ClientObjectClass *obj = Client->Find_Object(TargetID);
@@ -32,7 +32,7 @@ void WarpCameraModuleClass::Update_Camera(Vector3 *des_pos, Quaternion *des_quat
 		} else {
 			Matrix3D tm = obj->Unknown_28(true);
 			tm.Set_Translation(Vector3(0.0f, 0.0f, 0.0f));
-			Vector3 x(tm[0][0], tm[1][0], tm[2][0]);
+			Vector3 x = tm.Get_X_Vector();	// NAME 2 builder: the object's X axis
 			x.Normalize();
 			up = Vector3::Cross_Product(dir, x);
 			if (up.Z < 0.0f) {

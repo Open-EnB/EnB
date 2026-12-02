@@ -1,0 +1,18 @@
+HYPOTHESIS = ('N23 batch 2 (0x79C970): workflow 3.1.2 "the count of definitions orders commutative x87 products": the '
+              'first product after each Inv_Sqrt is oolen*X (ours) vs X*oolen (client); sweep k dead-initialised ints '
+              '(diagnostic, D272) on the x_getx form to find the threshold')
+FILE = 'app/client/unknown_79c8e0.cpp'
+SYMBOL = ''
+ADDRESS = 0x79C970
+
+XOLD = '\t\t\tVector3 x(tm[0][0], tm[1][0], tm[2][0]);\n'
+XNEW = '\t\t\tVector3 x = tm.Get_X_Vector();\n'
+TOP = '\tClientObjectClass *obj = Client->Find_Object(TargetID);\n'
+
+FORMS = {}
+for k in range(1, 11):
+    dead = ''.join('\tint dead%d = %d;\n' % (i, i) for i in range(k))
+    FORMS['dk%02d' % k] = [(XOLD, XNEW), (TOP, dead + TOP)]
+for k in (1, 2, 3, 4):
+    dead = ''.join('\t\tint deadin%d = %d;\n' % (i, i) for i in range(k))
+    FORMS['din%02d' % k] = [(XOLD, XNEW), ('\t\tVector3 pos = Position;\n', dead + '\t\tVector3 pos = Position;\n')]

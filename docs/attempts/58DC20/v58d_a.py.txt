@@ -1,0 +1,29 @@
+HYPOTHESIS = ('N23 batch 1 (0x58DC20): tonight\'s levers on the register residue (reputation esi + slot in the client, '
+              'ebx in ours): (c)/(g) the find as one conditional expression, (a) member reads in place of the cached '
+              'this-relative locals, (f) count through the member, (d) one dead read after the inlined site')
+FILE = 'app/client/ui_faction.cpp'
+SYMBOL = ''
+ADDRESS = 0x58DC20
+
+FIND = ('\tDeltaReputationClass *reputation;\n\tif (arg) {\n'
+        '\t\treputation = Unknown_Find_Set_Field<DeltaReputationClass>((DeltaContainer *)aux_data, "Reputation");\n'
+        '\t} else {\n'
+        '\t\treputation = Unknown_Find_Changed_Field<DeltaReputationClass>((DeltaContainer *)aux_data, "Reputation");\n'
+        '\t}\n')
+TERN = ('\tDeltaReputationClass *reputation = arg ? '
+        'Unknown_Find_Set_Field<DeltaReputationClass>((DeltaContainer *)aux_data, "Reputation") : '
+        'Unknown_Find_Changed_Field<DeltaReputationClass>((DeltaContainer *)aux_data, "Reputation");\n\n\n\n\n')
+DEAD = '\treputation->Faction.Children.size(); reputation->Faction.Children.size();\t// dead reads'
+AFF = '\tconst char *affiliation = reputation->Affiliation.Get(); AffiliationFont->Change_Text(affiliation, 0);'
+CNT = '\tint count = reputation->Faction.Children.size();\n'
+
+FORMS = {
+    'tern': [(FIND, TERN)],
+    'tern_dead1': [(FIND, TERN), (DEAD, '\treputation->Faction.Children.size();\t// dead reads')],
+    'tern_dead3': [(FIND, TERN), (DEAD, DEAD.replace('size();\t', 'size(); reputation->Faction.Children.size();\t'))],
+    'dead1': [(DEAD, '\treputation->Faction.Children.size();\t// dead reads')],
+    'dead3': [(DEAD, DEAD.replace('size();\t', 'size(); reputation->Faction.Children.size();\t'))],
+    'aff_dead_after': [(AFF, AFF + ' reputation->Faction.Children.size();')],
+    'cnt_dead_after': [(CNT, CNT[:-1] + ' reputation->Faction.Children.size();\n')],
+    'faction_ref': [(CNT, '\tDeltaItemArrayClass<DeltaFaction> &faction = reputation->Faction; int count = faction.Children.size();\n')],
+}
