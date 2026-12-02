@@ -1,0 +1,126 @@
+#!/usr/bin/env python3
+"""Compare InterfaceRenderClass's complete vtable COMDATs in two COFF objects."""
+import argparse
+import hashlib
+import json
+import struct
+import sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[3]
+sys.path.insert(0, str(ROOT / 'tools/re'))
+from objmatch import CoffObject
+
+PREFIX = '??_7InterfaceRenderClass@@'
+TABLES = {
+    '??_7InterfaceRenderClass@@6BRefCountClass@@@',
+    '??_7InterfaceRenderClass@@6BDefaultStaticSortListClass@@@',
+}
+
+
+def sha(data):
+    return hashlib.sha256(data).hexdigest()
+
+
+def inspect(path):
+    obj = CoffObject(str(path))
+    tables = [s for s in obj.symbols if s['name'].startswith(PREFIX) and s['section'] > 0]
+    if len(tables) != len(TABLES) or {s['name'] for s in tables} != TABLES:
+        raise ValueError('expected exactly the two named InterfaceRenderClass vtables')
+    symbol_table_offset = struct.unpack_from('<I', obj.data, 8)[0]
+    by_index = {s['index']: s for s in obj.symbols}
+
+    def weak_alias(symbol):
+        pos = symbol_table_offset + 18 * symbol['index']
+        count = obj.data[pos + 17]
+        if count != 1:
+            raise ValueError('unexpected weak external auxiliary records: ' + symbol['name'])
+        alias_index, characteristics = struct.unpack_from('<II', obj.data, pos + 18)
+        alias = by_index.get(alias_index)
+        if alias is None or alias['class'] == 105:
+            raise ValueError('unsupported weak external alias chain: ' + symbol['name'])
+        return {'symbol': alias['name'], 'type': alias['type'],
+                'storage_class': alias['class'], 'section_kind':
+                'undefined' if alias['section'] == 0 else 'absolute' if alias['section'] < 0 else 'defined',
+                'characteristics': characteristics,
+                'reserved_sha256': sha(obj.data[pos + 26:pos + 36])}
+
+    answer = {}
+    for sym in sorted(tables, key=lambda s: s['name']):
+        sec = sym['section'] - 1
+        section = obj.sections[sec]
+        start = sym['value']
+        size = section['size']
+        if not 0 <= start < size or section['name'] != '.rdata' or section.get('select') != 2:
+            raise ValueError('unexpected vtable COMDAT layout: ' + sym['name'])
+        body = bytearray(obj.data[section['raw']:section['raw'] + size])
+        if len(body) != size:
+            raise ValueError('truncated section: ' + sym['name'])
+        # Compare the complete COMDAT, including any prefix such as an RTTI locator,
+        # relative to the vtable symbol rather than the section's absolute position.
+        section_symbols = []
+        for s in obj.symbols:
+            if s['section'] != sec + 1 or (s['name'] == section['name'] and s['class'] == 3):
+                continue
+            section_symbols.append({'symbol': s['name'], 'offset': s['value'] - start,
+                                    'type': s['type'], 'storage_class': s['class']})
+        section_symbols.sort(key=lambda x: (x['offset'], x['symbol'], x['type'], x['storage_class']))
+        relocations = []
+        covered = set()
+        for offset, width, kind, target, addend in obj.reloc_targets(sec, 0, size):
+            if target is None or width != 4 or kind != 6 or offset < 0 or offset + width > size:
+                raise ValueError('unsupported or malformed vtable relocation: ' + sym['name'])
+            if covered.intersection(range(offset, offset + width)):
+                raise ValueError('overlapping relocations: ' + sym['name'])
+            covered.update(range(offset, offset + width))
+            target_sec = target['section']
+            # Section-symbol addends encode placement. Fail closed rather than
+            # accidentally treating differing object-local offsets as equivalent.
+            if not target['name'] or (target['class'] == 3 and target['name'].startswith('.')):
+                raise ValueError('unsupported section-relative target: ' + sym['name'])
+            target_kind = 'undefined' if target_sec == 0 else 'absolute' if target_sec < 0 else 'defined'
+            entry = {'offset': offset - start, 'width': width, 'kind': kind,
+                     'target': target['name'], 'target_type': target['type'],
+                     'target_storage_class': target['class'], 'target_kind': target_kind,
+                     'addend': int.from_bytes(addend, 'little')}
+            if target['class'] == 105:
+                entry['weak_external'] = weak_alias(target)
+            if target_sec > 0:
+                target_section = obj.sections[target_sec - 1]
+                entry['target_section'] = target_section['name']
+            relocations.append(entry)
+            body[offset:offset + width] = b'\0' * width
+        relocations.sort(key=lambda x: x['offset'])
+        answer[sym['name']] = {
+            'section_name': section['name'], 'section_flags': section['flags'],
+            'comdat_selection': section.get('select'), 'size': size,
+            'vtable_offset': start, 'fixed_data_sha256': sha(body),
+            'section_symbols': section_symbols, 'relocations': relocations,
+        }
+    return answer
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('before_object', type=Path)
+    parser.add_argument('after_object', type=Path)
+    parser.add_argument('--out', required=True, type=Path)
+    args = parser.parse_args()
+    before = inspect(args.before_object)
+    after = inspect(args.after_object)
+    ok = before == after
+    receipt = {
+        'before_object_sha256': sha(args.before_object.read_bytes()),
+        'after_object_sha256': sha(args.after_object.read_bytes()),
+        'pass': ok,
+        'comparison': 'complete vtable COMDAT fixed data, section layout and symbols, relocation targets and addends',
+        'before': before,
+        'after': after,
+    }
+    args.out.write_text(json.dumps(receipt, indent=2) + '\n')
+    print('PASS' if ok else 'FAIL', 'InterfaceRenderClass vtable COMDAT comparison')
+    return 0 if ok else 1
+
+
+if __name__ == '__main__':
+    sys.exit(main())

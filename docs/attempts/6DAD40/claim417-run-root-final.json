@@ -1,0 +1,19 @@
+{
+  "run": "root-final",
+  "base_revision": "143cbeff916373ec3eff607e1a4f2470abaf5e08",
+  "inputs": [
+    {
+      "unit": "app/client/interface_static_sort_list.h",
+      "base_sha256": "8b3294e2fa8ca6c4b8927f3bacb4cc63f868c56491dda69f59c93f53526e8912",
+      "input_sha256": "293198c0663172a65292d803a4d004de2efc37cca82650fc16a690104946cbcc",
+      "edits": [
+        {
+          "start": 2463,
+          "end": 2543,
+          "text": "\t// Implicit destructor: 0x6DAD40 (scalar deleting 0x6DAD10).\n"
+        }
+      ]
+    }
+  ],
+  "replay_verified": true
+}

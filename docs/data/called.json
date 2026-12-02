@@ -339,6 +339,9 @@
 "??1DazzleLayerClass@@QAE@XZ": [
 "0x96EAF0"
 ],
+"??1DefaultStaticSortListClass@@UAE@XZ": [
+"0x97CFF0"
+],
 "??1DynamicIBAccessClass@@QAE@XZ": [
 "0x951620"
 ],
@@ -4401,6 +4404,9 @@
 ],
 "data:__real@4@4015bebc200000000000": [
 "0xB028A0"
+],
+"data:__real@4@4016ffffff0000000000": [
+"0xAFEAD8"
 ],
 "data:__real@4@407effffff0000000000": [
 "0xB068F4"
