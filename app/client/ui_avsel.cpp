@@ -800,7 +800,7 @@ void AvatarSelectionInterface::Unknown_55E370(bool active)
 				Unknown_55E2E0(i, descs[i].Get_Full_Name().c_str(), i == SelectedSlot);
 				SlotUsed[i] = true;
 				AvatarDescriptionClass *desc = new AvatarDescriptionClass(descs[i]);
-				Avatars[i] = new AvatarClass(desc, true, false, CharacterView->Get_Unknown3A4());
+				Avatars[i] = new AvatarClass(desc, true, false, CharacterView->Peek_Environment_Map_Manager());
 				if (Avatars[i]) {
 					char name[64];
 					sprintf(name, "DUDE%02d", i);
