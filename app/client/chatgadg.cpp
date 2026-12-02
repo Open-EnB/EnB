@@ -411,7 +411,7 @@ void ChatGadgetClass::Unknown_65CCD0()
 						}
 						break;
 					case 2:
-						if (Client->As_Space_Client()->Unknown_728300()) {
+						if (Client->As_Space_Client()->Is_Guilded()) {
 							
 							Client->Send_Packet(&ClientChatPacketClass(Client->Get_Avatar_ID(), text, 2, NULL));
 						} else {

@@ -405,35 +405,35 @@ void ClientClass::Set_Debug_Mode(bool on)
 	}
 }
 // 0x728300
-bool ClientClass::Unknown_728300()
+bool ClientClass::Is_Guilded()
 {
 	ClientObjectClass *ship = Get_Ship();
 	if (!ship) return(false);
-	return(ship->Unknown_6FFE90());
+	return(ship->Is_Guilded());
 }
 // 0x728330
-int ClientClass::Unknown_728330()
+const char *ClientClass::Get_Guild_Name()
 {
 	ClientObjectClass *ship = Get_Ship();
 
 	FAIL_IF(!ship) {return(0);}
-	return((int)ship->Unknown_6FFF00());
+	return(ship->Get_Guild_Name());
 }
 
 // 0x728370
-int ClientClass::Unknown_728370()
+GuildRankType ClientClass::Get_Guild_Rank()
 {
 	ClientObjectClass *ship = Get_Ship();
-	FAIL_IF(!ship) {return(-1);}
-	return(ship->Unknown_6FFF50());
+	FAIL_IF(!ship) {return((GuildRankType)GUILD_RANK_NONE);}
+	return(ship->Get_Guild_Rank());
 }
 // (the client jumps to co.cpp's 0x6FFFA0)
 // 0x7283B0
-int ClientClass::Unknown_7283B0()
+const char *ClientClass::Get_Guild_Rank_Name()
 {
 	ClientObjectClass *ship = Get_Ship();
 	FAIL_IF(!ship) {return(0);}
-	return((int)ship->Get_Guild_Rank_Name());
+	return(ship->Get_Guild_Rank_Name());
 }
 
 // 0x7283F0

@@ -701,7 +701,7 @@ static void Test_Lists(SpaceClientClass *client)
 	Check(client->Set_Ship_ID(1000) == 0 && client->Get_Ship() == objects[4], "Set_Ship_ID 1000: Get_Ship is object 1000");
 	Check(client->Set_Ship_ID(4) == 1000 && client->Get_Ship() == 0, "Set_Ship_ID 4 returns 1000; no object 4");
 	client->Set_Ship_ID(1000);
-	Check(client->Unknown_728370() == 0, "Unknown_728370 asks the ship's 0x6FFF50");
+	Check(client->Get_Guild_Rank() == 0, "Get_Guild_Rank asks the ship's 0x6FFF50");
 
 	EffectClass *e1 = New_Effect(40);
 	EffectClass *e2 = New_Effect(40);

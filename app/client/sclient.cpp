@@ -4665,7 +4665,7 @@ void SpaceClientClass::Unknown_74DFF0(int color, const char *text, int message_t
 		for (int *type = Unknown_B03208; type < Unknown_B03208 + sizeof(Unknown_B03208) / sizeof(Unknown_B03208[0]); type++) {
 			if (*type == message_type) {
 				UIGuildClass *panel = ChatPanel->UnknownE0;
-				if (panel && panel->Active && Unknown_728300()) panel->Request_Member_List();
+				if (panel && panel->Active && Is_Guilded()) panel->Request_Member_List();
 				break;
 			}
 		}
@@ -4723,7 +4723,7 @@ void SpaceClientClass::Unknown_750210()
 	Unknown_74FEC0();
 	if (ChatPanel) {
 		UIGuildClass *panel = ChatPanel->UnknownE0;
-		if (panel && panel->Active && Unknown_728300()) {
+		if (panel && panel->Active && Is_Guilded()) {
 			panel->Request_Member_List();
 		}
 	}
@@ -4912,7 +4912,7 @@ void SpaceClientClass::Unknown_74EDB0()
 	}
 	if (changed && ChatPanel) {
 		UIGuildClass *panel = ChatPanel->UnknownE0;
-		if (panel && panel->Active && Unknown_728300()) {
+		if (panel && panel->Active && Is_Guilded()) {
 			panel->Request_Member_List();
 		}
 	}
@@ -5428,7 +5428,7 @@ void SpaceClientClass::Unknown_7517E0(int a, int b, int c, int d)
 {
 	if (ChatPanel) {
 		UIGuildClass *panel = ChatPanel->UnknownE0;
-		if (panel && panel->Active && Unknown_728300()) {
+		if (panel && panel->Active && Is_Guilded()) {
 			panel->Set_Rank_Rights(a, b, c, d);
 		}
 	}
@@ -5439,7 +5439,7 @@ void SpaceClientClass::Unknown_751850(std::vector<GuildRankNameStruct> &ranks)
 {
 	if (ChatPanel) {
 		UIGuildClass *panel = ChatPanel->UnknownE0;
-		if (panel && panel->Active && Unknown_728300()) {
+		if (panel && panel->Active && Is_Guilded()) {
 			panel->Set_Rank_Names(ranks);
 		}
 	}

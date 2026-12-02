@@ -2618,7 +2618,7 @@ bool ClientChatEventPacketClass::Process_Packet(void *instance)
 			}
 		guild:
 			if (!stricmp(chan, "guild")) {
-				if (sclient->Unknown_728300() && sclient->ChatPanel && sclient->ChatPanel->UnknownE0 && sclient->ChatPanel->UnknownE0->Active) {
+				if (sclient->Is_Guilded() && sclient->ChatPanel && sclient->ChatPanel->UnknownE0 && sclient->ChatPanel->UnknownE0->Active) {
 					sclient->ChatPanel->UnknownE0->Request_Member_List();
 				}
 			}

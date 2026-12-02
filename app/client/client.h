@@ -143,10 +143,10 @@ public:
 	bool Send_Packet(UnknownPacketBaseClass *packet);				// 0x728150  // NAME 2: what it does
 	void Unknown_728180();								// 0x728180
 	void Debug_Dump_Texture_Data();						// 0x7281D0 (S: 'Debug_Dump_Texture_Data - not yet implemented')
-	bool Unknown_728300();								// 0x728300: Get_Ship()'s 0x6FFE90
-	int Unknown_728330();								// 0x728330: Get_Ship()'s 0x6FFF00 (FAIL_IF l.419)
-	int Unknown_728370();								// 0x728370: Get_Ship()'s 0x6FFF50 (FAIL_IF l.427)
-	int Unknown_7283B0();								// 0x7283B0: Get_Ship()'s aux data +0x39C4 (FAIL_IF l.435)
+	bool Is_Guilded();								// 0x728300: Get_Ship()'s 0x6FFE90  // NAME 5 thunk probable; was Unknown_728300
+	const char *Get_Guild_Name();						// 0x728330: Get_Ship()'s 0x6FFF00 (FAIL_IF l.419)  // NAME 5 thunk probable; was Unknown_728330
+	GuildRankType Get_Guild_Rank();						// 0x728370: Get_Ship()'s 0x6FFF50 (FAIL_IF l.427)  // NAME 5 thunk probable; was Unknown_728370
+	const char *Get_Guild_Rank_Name();						// 0x7283B0: Get_Ship()'s aux data +0x39C4, GuildRankName (FAIL_IF l.435)  // NAME 5 thunk probable; was Unknown_7283B0
 	bool Unknown_7283F0();								// 0x7283F0: Get_Ship()'s 0x700400 (FAIL_IF l.443)
 	bool Get_Objects_Changed();							// 0x728430: reads and clears ObjectsChanged  // NAME 2: what it does
 

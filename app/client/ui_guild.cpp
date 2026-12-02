@@ -207,7 +207,7 @@ void UIGuildClass::Activate()
 		if (Buttons[0]) {
 			((RenderObjGadgetClass *)Buttons[0])->Unknown_66C360();
 		}
-		if (!Client->As_Space_Client()->Unknown_728300()) {
+		if (!Client->As_Space_Client()->Is_Guilded()) {
 			LongEntry->Unknown_64A270("Create a new Guild");
 			LongEntry->Activate();
 			LongEntry->Unknown_64A2B0("");
@@ -239,14 +239,14 @@ void UIGuildClass::Unknown_60()
 	Unknown_81AB50();
 	Unknown_81B350();
 	Unknown_81CB90();
-	if (Client->As_Space_Client()->Unknown_728300() && GuildListWindow && GuildListWindow->Active) {
+	if (Client->As_Space_Client()->Is_Guilded() && GuildListWindow && GuildListWindow->Active) {
 		if (GuildListWindow->State == 1) {
 			GuildListWindow->Deactivate();
 		} else if (GuildListWindow->State == 2) {
 			GuildListWindow->Deactivate();
 		}
 	}
-	if (!InterfaceMesh->Is_Hidden() && !Client->As_Space_Client()->Unknown_728300()) {
+	if (!InterfaceMesh->Is_Hidden() && !Client->As_Space_Client()->Is_Guilded()) {
 		Deactivate();
 		Closed = 1;
 	}
@@ -529,7 +529,7 @@ void UIGuildClass::Update_Buttons(bool on)
 			Unknown11C[i]->Enable(on);
 		}
 	}
-	if (on && Client->As_Space_Client()->Unknown_728300()) {
+	if (on && Client->As_Space_Client()->Is_Guilded()) {
 		Buttons[12]->Enable(RankRights & 1);
 		Buttons[10]->Enable((RankRights >> 2) & 1);
 		Buttons[1]->Enable((RankRights >> 3) & 1);
@@ -549,7 +549,7 @@ void UIGuildClass::Update_Buttons(bool on)
 		return;
 	}
 	int rank = Get_Rank_Number(SortedMembers[Selection]->Location);
-	int own = Client->As_Space_Client()->Unknown_728370();
+	int own = Client->As_Space_Client()->Get_Guild_Rank();	// NAME 2 builder: the player's own guild rank
 	Buttons[3]->Enable(rank < PromoteLimit && rank < own);
 	Buttons[2]->Enable(rank <= RemoveLimit && rank <= own);
 	Buttons[4]->Enable(rank > DemoteLimit && rank < own);
@@ -700,7 +700,7 @@ void UIGuildClass::Parse_Member_Line(std::string line, std::string &name, std::s
 // 0x81D500 (no caller): the guild list window's slot +0x5C while it is active in state 1 or 2, as slot +0x60's
 void UIGuildClass::Unknown_81D500()
 {
-	if (Client->As_Space_Client()->Unknown_728300() && GuildListWindow && GuildListWindow->Active) {
+	if (Client->As_Space_Client()->Is_Guilded() && GuildListWindow && GuildListWindow->Active) {
 		if (GuildListWindow->State == 1) {
 			GuildListWindow->Deactivate();
 		} else if (GuildListWindow->State == 2) {

@@ -2425,7 +2425,7 @@ void ClientObjectClass::Get_Combat_Level(std::string &text)
 }
 
 // 0x6FFE90
-bool ClientObjectClass::Unknown_6FFE90()
+bool ClientObjectClass::Is_Guilded()
 {
 	if (!Is_Ship()) return(false);
 	DeltaShipClass *aux_data = (DeltaShipClass *)AuxData; FAIL_IF(!aux_data) return(false);	// NAME 5 assert: the FAIL_IF's '!aux_data'
@@ -2435,7 +2435,7 @@ bool ClientObjectClass::Unknown_6FFE90()
 
 
 // 0x6FFF00
-const char *ClientObjectClass::Unknown_6FFF00()
+const char *ClientObjectClass::Get_Guild_Name()
 {
 	if (!Is_Ship()) return(0);
 	DeltaShipClass *aux_data = (DeltaShipClass *)AuxData; FAIL_IF(!aux_data) return(0);	// NAME 5 assert: the FAIL_IF's '!aux_data'
@@ -2445,7 +2445,7 @@ const char *ClientObjectClass::Unknown_6FFF00()
 
 
 // 0x6FFF50
-GuildRankType ClientObjectClass::Unknown_6FFF50()
+GuildRankType ClientObjectClass::Get_Guild_Rank()
 {
 	if (!Is_Ship()) return((GuildRankType)GUILD_RANK_NONE);
 	DeltaShipClass *aux_data = (DeltaShipClass *)AuxData; FAIL_IF(!aux_data) return((GuildRankType)GUILD_RANK_NONE);	// NAME 5 assert: the FAIL_IF's '!aux_data'
@@ -2465,9 +2465,9 @@ const char *ClientObjectClass::Get_Guild_Rank_Name()
 // 0x6FFFF0
 void ClientObjectClass::Unknown_6FFFF0(std::string &text)
 {
-	if (Unknown_6FFE90()) {
-		const char *guild = Unknown_6FFF00();	// NAME 2 builder: the ship's guild name
-		const char *own = (const char *)Client->Unknown_728330();
+	if (Is_Guilded()) {
+		const char *guild = Get_Guild_Name();	// NAME 2 builder: the ship's guild name
+		const char *own = Client->Get_Guild_Name();	// NAME 2 builder: the player's own guild name
 		if (guild && own && strcmp(own, guild) == 0) {
 			text = "[";
 			text += guild;
@@ -2507,11 +2507,11 @@ bool ClientObjectClass::Unknown_7008B0()
 // 0x700670
 bool ClientObjectClass::Unknown_700670(Vector3 &color)
 {
-	if (!Unknown_6FFE90()) {
+	if (!Is_Guilded()) {
 		return(false);
 	}
-	const char *guild = Unknown_6FFF00();	// NAME 2 builder: the ship's guild name
-	const char *own_guild = (const char *)Client->Unknown_728330();
+	const char *guild = Get_Guild_Name();	// NAME 2 builder: the ship's guild name
+	const char *own_guild = Client->Get_Guild_Name();	// NAME 2 builder: the player's own guild name
 	bool same = guild && own_guild && strcmp(guild, own_guild) == 0;
 
 

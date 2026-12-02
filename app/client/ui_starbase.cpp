@@ -703,13 +703,13 @@ void StarbaseInterface::Unknown_54()
 		UnknownC0.D->NameTag->Set_Color(Vector3(0.33f, 0.33f, 0.99f));
 		// (Set_Color: +0x494's colour, then +0x4A4 copied from it)
 		UnknownB0->Unknown_6A1880(UnknownC0.D->Unknown10, 3);
-		if (Client->Unknown_728330()) {
+		if (Client->Get_Guild_Name()) {
 			Client->Get_Avatar()->Unknown_6FFFF0(UnknownC0.D->Unknown24);
 			Vector3 color;
 			Client->Get_Avatar()->Unknown_700670(color);
 			UnknownC0.D->Unknown10->Set_Color(color);
 			// (Set_Color: +0x494's colour, then +0x4A4 copied from it)
-			UnknownC0.D->Unknown34 = Client->Get_Avatar()->Unknown_6FFF50();
+			UnknownC0.D->Unknown34 = Client->Get_Avatar()->Get_Guild_Rank();
 		} else {
 			UnknownC0.D->Unknown24 = "";
 		}
@@ -2291,13 +2291,13 @@ void StarbaseInterface::Unknown_63AC60()
 			UnknownC0.D->Unknown10->Set_Hidden(false);
 		}
 		Unknown_63F490(UnknownC0.D);
-		if (Client->Get_Avatar()->Unknown_6FFF50() != UnknownC0.D->Unknown34) {
-			if (Client->Unknown_728300()) {
+		if (Client->Get_Avatar()->Get_Guild_Rank() != UnknownC0.D->Unknown34) {
+			if (Client->Is_Guilded()) {
 				Client->Get_Avatar()->Unknown_6FFFF0(UnknownC0.D->Unknown24);
 				Vector3 color;
 				Client->Get_Avatar()->Unknown_700670(color);
 				UnknownC0.D->Unknown10->Set_Color(color);
-				UnknownC0.D->Unknown34 = Client->Get_Avatar()->Unknown_6FFF50();
+				UnknownC0.D->Unknown34 = Client->Get_Avatar()->Get_Guild_Rank();
 			} else {
 				UnknownC0.D->Unknown24 = "";
 				UnknownC0.D->Unknown34 = -1;
@@ -2338,8 +2338,8 @@ void StarbaseInterface::Unknown_63AC60()
 		}
 
 		ClientObjectClass *object = Client->As_Space_Client()->Find_Object(savatar->Unknown00);	// NAME 1 neutral: restates the type
-		if (object && object->Unknown_6FFF50() != savatar->Unknown34) {
-			if (object->Unknown_6FFE90()) {
+		if (object && object->Get_Guild_Rank() != savatar->Unknown34) {
+			if (object->Is_Guilded()) {
 				object->Unknown_6FFFF0(savatar->Unknown24);
 				Vector3 color;
 				if (Unknown_641EB0(savatar)) {
@@ -2349,7 +2349,7 @@ void StarbaseInterface::Unknown_63AC60()
 				}
 				object->Unknown_700670(color);
 				savatar->Unknown10->Set_Color(color);
-				savatar->Unknown34 = object->Unknown_6FFF50();
+				savatar->Unknown34 = object->Get_Guild_Rank();
 			} else {
 				savatar->Unknown24 = "";
 				savatar->Unknown34 = -1;
@@ -2774,13 +2774,13 @@ void StarbaseInterface::Unknown_63CA50(int id, const Matrix3D &transform, int fl
 	savatar->Avatar->BodyObj->Set_LOD_Bias(1.0f);
 	UnknownB0->Unknown_6A1880(savatar->Unknown10, 3);
 	ClientObjectClass *object = sclient->Find_Object(savatar->Unknown00);
-	if (object && object->Unknown_6FFF00()) {
+	if (object && object->Get_Guild_Name()) {
 		object->Unknown_6FFFF0(savatar->Unknown24);
 		Vector3 color(0.33f, 0.33f, 0.99f);
 		object->Unknown_700670(color);
 		savatar->Unknown10->Set_Color(color);
 		// (Set_Color: +0x494's colour, then +0x4A4 copied from it)
-		savatar->Unknown34 = object->Unknown_6FFF50();
+		savatar->Unknown34 = object->Get_Guild_Rank();
 	} else {
 		savatar->Unknown24 = ""; savatar->Avatar->Unknown318.size(); savatar->Avatar->Unknown318.size();	// D272: two dead reads; the client calls the string's assign out of line here
 	}

@@ -66,7 +66,7 @@ RefCountPtr<ClientLegoRootClass> Unknown_731FA0(ClientObjectClass *object);	// 0
 
 
 
-#include "..\common\guild_defs.h"	// GuildRankType, Unknown_6FFF50's return
+#include "..\common\guild_defs.h"	// GuildRankType, Get_Guild_Rank's return
 #include "unknown_73fa60.h"	// Unknown8CClass, co.cpp's +0x8C object (the destructor deletes it through its slot +0x00); UnknownAF0DD0Class
 
 // co.cpp's +0x98 object, the object's positional state (postate.cpp's states derive from it): vtable
@@ -179,9 +179,9 @@ public:
 	void Unknown_6FFFF0(std::string &text);				// 0x6FFFF0 (co.cpp; '[guild]', or '[guild rank]' when the client's own guild is the same)  // NAME 2 [text]: what it receives
 	void Unknown_6FF1D0();								// 0x6FF1D0 (co.cpp; the rs_track model's render state from the aux data's PercentFull)
 	void Get_Combat_Level(std::string &text);				// 0x6FF330 (co.cpp; ' (%d)' with the aux data's CombatLevel)  // NAME 2 [text]: what it receives  // NAME 5: thunk order probable, binary.md 5.11
-	bool Unknown_6FFE90();								// 0x6FFE90 (co.cpp): the ship's aux GuildRank is not -1  // NAME 1 neutral: Is_Guilded hits the thunk order (ClientClass 0x728300 too); the rename waits for ui_starbase.cpp
-	const char *Unknown_6FFF00();						// 0x6FFF00 (co.cpp): the ship's aux GuildName  // NAME 1 neutral: Get_Guild_Name hits the thunk order; the rename waits for ui_starbase.cpp
-	GuildRankType Unknown_6FFF50();						// 0x6FFF50 (co.cpp): the ship's aux GuildRank, -1 without  // NAME 1 neutral: Get_Guild_Rank hits the thunk order; the rename waits for ui_starbase.cpp
+	bool Is_Guilded();								// 0x6FFE90 (co.cpp): the ship's aux GuildRank is not -1  // NAME 5 thunk probable (ClientClass 0x728300 hits too); was Unknown_6FFE90
+	const char *Get_Guild_Name();						// 0x6FFF00 (co.cpp): the ship's aux GuildName  // NAME 5 thunk probable; was Unknown_6FFF00
+	GuildRankType Get_Guild_Rank();						// 0x6FFF50 (co.cpp): the ship's aux GuildRank, -1 without  // NAME 5 thunk probable; was Unknown_6FFF50
 	bool Unknown_700400();								// 0x700400 (co.cpp)
 	bool Unknown_6FFC80(std::string &text);				// 0x6FFC80 (co.cpp; 0x6FF7A0 when Owner, Name, Rank or Title changed)  // NAME 1 [text]: passed on to 0x6FF7A0
 	void Get_Display_Name(std::string &text);				// 0x6FF7A0 (co.cpp, not rebuilt)  // NAME 3 agree qwen+sonnet [text 1 neutral]; was Unknown_6FF7A0: neutral

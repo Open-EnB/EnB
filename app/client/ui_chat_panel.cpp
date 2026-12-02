@@ -547,8 +547,8 @@ void ChatPanelInterface::Unknown_60()
 		Unknown265 = sclient->Is_In_Group();
 		changed = true;
 	}
-	if (Unknown266 != sclient->Unknown_728300()) {
-		Unknown266 = sclient->Unknown_728300();
+	if (Unknown266 != sclient->Is_Guilded()) {
+		Unknown266 = sclient->Is_Guilded();
 		changed = true;
 	}
 	if (changed) Unknown_5689D0(0);
@@ -870,7 +870,7 @@ bool ChatPanelInterface::Set_Channel(int channel)
 				ChatInt->Set_Destination_Text(ChatPrompts[Unknown148]);
 				break;
 			case 2:
-				if (!sclient->Unknown_728300()) {
+				if (!sclient->Is_Guilded()) {
 					sclient->Unknown_74D990(17, "Not in a guild.", 0);
 					Unknown148 = old;
 					return(false);
@@ -935,7 +935,7 @@ void ChatPanelInterface::Unknown_565120()
 	ChannelList.clear();
 	for (int i = 0; ChatChannelTable[i].Name; i++) {
 		if (OptionManagerClass::Instance->Get_Bool(ChatChannelTable[i].OptionName)) {
-			if (strcmp(ChatChannelTable[i].Name, "Guild") || sclient->Unknown_728300()) {
+			if (strcmp(ChatChannelTable[i].Name, "Guild") || sclient->Is_Guilded()) {
 				if (strcmp(ChatChannelTable[i].Name, "Group") || sclient->Is_In_Group()) {
 					ChannelList.push_back(std::string(ChatChannelTable[i].Name));
 				}
@@ -1454,7 +1454,7 @@ void ChatPanelInterface::Unknown_5689D0(int index)
 			for (int i = 0; i < 17; i++) { ChatChannelStruct *entry = &ChatChannelTable[i];
 				if (entry->Name) {
 					if (options->Get_Bool(entry->OptionName)
-						&& (strcmp(entry->Name, "Guild") || sclient->Unknown_728300())
+						&& (strcmp(entry->Name, "Guild") || sclient->Is_Guilded())
 						&& (strcmp(entry->Name, "Group") || sclient->Is_In_Group())) {
 						Combos[0]->Add_Item(entry->Name);
 						if (!chosen) {
