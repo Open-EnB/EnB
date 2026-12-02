@@ -26,7 +26,7 @@ TCPMgr::TCPMgr()
 	HandleSequence_=1;  // E&B (0x8BCA50): handle 0 is INVALID_HANDLE
 }
 
-TCPMgr::~TCPMgr() throw()  // E&B (0x8BCA90)
+TCPMgr::~TCPMgr()
 {
 }
 
@@ -576,10 +576,6 @@ void TCPMgr::pumpConnections(void)
 
 // Earth & Beyond client (reconstruction): changes to Renegade's tcpmgr.cpp (frozen 2026-11-07 from importer.py)
 // EnB: TCPMgr::TCPMgr (line 26 at the freeze): E&B TCPMgr::TCPMgr 0x8BCA50: mov [eax+0x24], 1
-// EnB: TCPMgr::~TCPMgr (line 29 at the freeze): wnet is built with /GX (TCPMgr::wait 0x8BDA80 has an EH frame for its
-//       Wtime locals), yet E&B's ~TCPMgr 0x8BCA90 has none: the three ArrayList members' destructors inlined without
-//       unwind states. VC6 /GX gives exactly that for a destructor declared throw() (without it: an EH frame with
-//       states 1, 0, -1). The form is the compiler's evidence, not a source line
 // EnB: TCPMgr::getListener (line 83 at the freeze): E&B getListener 0x8BCE70: cmp [eax+4], ebx; je; test ebx, ebx; jne
 // EnB: Line 202 at the freeze: E&B cancelConnect 0x8BD940: the handle at +0x10 of the 0x24-byte record, closesocket,
 //       remove inlined

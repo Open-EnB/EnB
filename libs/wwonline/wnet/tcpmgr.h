@@ -107,7 +107,7 @@ class TCPMgr {
   };
 
             TCPMgr();
-            ~TCPMgr() throw();  // E&B: no unwind states (0x8BCA90)
+            ~TCPMgr();
 
   bit8      addListener(uint32 ip, uint16 port, bit8 reuseAddr);
   bit8      removeListener(uint32 ip, uint16 port);
@@ -172,10 +172,6 @@ class TCPMgr {
 // EnB: enum STATUS (line 98 at the freeze): E&B's STATUS has a -16 (CONNRESET): getStatus 0x8BDD40 returns it for
 //       WSAECONNRESET (0x2746) and WSAENOTCONN (0x2749); TCPCon's read 0x8BC280, normalWrite 0x8BC170 and pumpReads
 //       0x8BC4F0 end quietly on it, isConnected 0x8BC8C0 treats it as closed
-// EnB: class TCPMgr (line 110 at the freeze): wnet is built with /GX (TCPMgr::wait 0x8BDA80 has an EH frame for its
-//       Wtime locals), yet E&B's ~TCPMgr 0x8BCA90 has none: the three ArrayList members' destructors inlined without
-//       unwind states. VC6 /GX gives exactly that for a destructor declared throw() (without it: an EH frame with
-//       states 1, 0, -1). The form is the compiler's evidence, not a source line
 // EnB: class TCPMgr (line 121 at the freeze): E&B's addition 0x8BD940 (after getIncomingConnection 0x8BD910): finds
 //       the pending connection whose handle (+0x10 of its 0x24-byte record) is the argument, closes its socket and
 //       removes it (ArrayList remove inlined); tcpconn.cpp's destructor 0x828EC0 and Disconnect 0x829960 call it with
