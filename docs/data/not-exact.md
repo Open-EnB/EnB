@@ -7,7 +7,7 @@ comment. The function is the next signature after a comment at column 0, otherwi
 above the line (best effort: check the line). Regenerate with `python tools/re/notexact.py`;
 edit the comments in the code, not this file.
 
-206 entries in 116 files.
+205 entries in 116 files.
 
 | File:line | Function | Form | Comment |
 |---|---|---|---|
@@ -146,7 +146,7 @@ edit the comments in the code, not this file.
 | `app/client/unknown_75b7b0.cpp:29` | `Update_Planet_Phase_From_Sun` | marker | NOT EXACT: functional (D64), 0.83: the x87 order of the cross product's length and the dot product (WE5) @0x75B8F0 |
 | `app/client/unknown_7979a0.cpp:178` | `WarpCameraControllerClass::Unknown_7981B0` | marker | NOT EXACT: 0x7981B0 (every instruction is the client's once stack offsets are masked, and every row of both matrix products sums (M2Z + M1Y) + M0X as the client; row 2 of frame * one loads M22 / M21 before one.Z / one.Y where the client loads the vector first, a commutative operand order only) 0x7981B0 |
 | `app/client/unknown_7979a0.cpp:285` | `WarpCameraControllerClass::Unknown_7987F0` | mention | NOT EXACT (0x7981B0); WWMath::Sin / Cos, matrix * vector and member reloads follow the client (P2). 0x798570 and 0x7987F0 exact: Vector3::Scale(Vector3(1,2,2)) / (1,1.25,1.25) gives the client's matrix product order. |
-| `app/client/unknown_79c8e0.cpp:20` | `WarpCameraModuleClass::Update_Camera` | marker | NOT EXACT: shape (18 masked rows, was 184: the first product after each Inv_Sqrt comes out fld st(0); fmul mem where the client has fld mem; fmul st(1), and two stores schedule apart; attempts.csv) |
+| `app/client/unknown_79c8e0.cpp:20` | `WarpCameraModuleClass::Update_Camera` | marker | NOT EXACT: shape (16 masked rows, was 184: the first product after each Inv_Sqrt comes out fld st(0); fmul mem where the client has fld mem; fmul st(1), and two stores schedule apart; attempts.csv) |
 | `app/client/unknown_phoneme.cpp:201` | `Unknown_791310Class::Unknown_7917B0` | marker | NOT EXACT: functional for POC (D64), register (First and Count loaded into the other registers; 6 index forms tried) |
 | `app/client/view.cpp:29` | `ViewClass::ViewClass` | mention | NOT EXACT (D64): not byte-exact (attempts.py show 0x6B4480); the input dispatcher (0x18 bytes) to +0x04 |
 | `app/common/target_generator_summary.cpp:92` | `String_To_Value` | marker | NOT EXACT: register (the client keeps value in ebx through the loop and ors it unfused; ours keeps the zero there) |
@@ -180,7 +180,6 @@ edit the comments in the code, not this file.
 | `app/shared/split_string.cpp:28` | `SplitStringClass::Split` | marker | NOT EXACT 0x4F9D90: inline-budget (residue 104, was 201): the head has the client's registers (buf esi, this ebx: skip declared after the cursor test) and frame 0x40 (the block round the add-line code); left: the client zeroes skip between the cursor compare and its jne, stores the too-wide branch's first strlen(buf) in a slot (a named length flips out back into a register here), builds the fill c... |
 | `app/shared/spln_db.cpp:95` | `SplineDatabaseClass::Save` | marker | NOT EXACT: inline-budget (Save_Chunks inlined as the client, but GenericList::First_Valid called out of line in its entries loop) @0x484D00 |
 | `app/shared/spln_db.cpp:487` | `SplineDatabaseClass::Get_Color_Curves` | marker | NOT EXACT 0x485440: inline-budget (the client calls HashListClass::Find out of line for _G only) |
-| `app/shared/spln_db.cpp:893` | `SplineDatabaseClass::Create_Blend` | marker | NOT EXACT 0x486200: inline-budget (the client calls HashListClass::Find and Add(node) out of line) |
 | `app/shared/spln_db.cpp:1539` | `SplineDatabaseClass::Resolve` | marker | NOT EXACT 0x487660: inline-budget (HashListClass::Find out of line at some lookups) |
 | `app/shared/spln_db.cpp:1732` | `SplineDatabaseClass::Save_Entry_Data` | marker | NOT EXACT 0x487F00 (Save_Entry, which inlines it): shape / inline budget (the client inlines Save_Curve's switch) |
 | `app/shared/spln_db.cpp:1916` | `SplineDatabaseClass::Load_Entry` | marker | NOT EXACT 0x488870: shape (the switch's layout; the TYPE_BLEND strings) |
