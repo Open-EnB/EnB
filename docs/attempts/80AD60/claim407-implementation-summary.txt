@@ -1,0 +1,41 @@
+Claim407 implementation follow-up; user authorized source-bearing proposal after reviewing D66.
+This supersedes the earlier evidence-only disposition, not its historical inputs.
+Source commit base 5b2b5103516b68fac2c68ec25b43b6a052c93b19, current master9aad76558.
+Master advanced only accepted-corrections entries; all source/config/matcher
+inputs are unchanged from the earlier compiled0117baseline. Fresh source
+controls are recorded here; final actualHEADpreflight rebuilds currentmaster.
+
+Apply the already tested ordinary camera copy constructor, preserving pointer,
+int and float field copies through existing assignment without new reference
+operations. Enclosing view reference cleanup remains unchanged. Descriptive
+names2builder; no new original-name claim or3vote. Source unchanged except
+sclient.h camera record and safe adjacent blank lines, all netcounts/guards
+preserved. Unlike original candidate, early header blank lines stay in place,
+so unrelated generated name-review churn is reduced. Fresh control emits the
+same complete175ownergraphs as the prior fully audited candidate.
+
+Both claimed helpers56/41B fullrawbranch/ref/addend/EH audits pass; Construct
+35B, assignment31B, realLoungeNPChelpers72/63B independently audited. All
+32294other previouslyexact app graphs unchanged.
+New source/header/object hashes and all760fresh canonical inputs bound inproof.
+Candidate 43175->43176, +2claimedcamera
+pairs +1incidentalheld5F3770pair, -2scriptedmovie899D40/899DB0pairs with true
+pkloungenpcholders retained;0outrightaddressloss. No manual ledger editing.
+Generatedsource/UIregistrationledgers copied from actual canonical artifacts.
+
+Implementation is kept for review with the user's express authorization;
+upstream D66 acceptance has NOT been granted. Strict preflight must still
+report the two unaccepted moves. PR395remainsheld/open, directly edits
+ui_registration.cpp, and sourcecamera change has incidental codegen effects
+in its5F3770. No source edits/reconstruction/retailaudit/attemptrows for that
+held method. Preferland395first, thenrebase/reverifythisPRbeforeacceptingD66
+foritsnewhead. A separatecommentdraftpreparedbutnotposted. NoGitHubwrites.
+
+FreshTerrahighindividuals andTerraxhighgroup reportsremainoriginalevidence;
+no remaining claimedbodymismatch callsforSol/Astra. This pass adds0newsource
+hypotheses, only freshbaseline/final-format controls. Original1form/target
+recordedpreviously; laterexactrows0formsavoid doublecount. Earlierblockedrows
+remainhistory. Names/census/docs/content/standins checked; actualcommitted
+fullpreflight and independent source-bound audits recorded in.work separately.
+No accepted-corrections changes, binary, retaildump or newdecision. @vessellaj
+accountable, Codexcoordinatorimplementation/proof.

@@ -1,0 +1,27 @@
+from pathlib import Path
+import hashlib,json,subprocess,sys
+R=Path.cwd();W=R/'.work/claim-407-after403'
+def read(p):return json.loads(Path(p).read_text())
+def sha(p):return hashlib.sha256(Path(p).read_bytes()).hexdigest()
+def run(*a):subprocess.run([sys.executable,*map(str,a)],check=True)
+sys.path.insert(0,str(R/'.git/local-vc6-preflight'));import preflight as p
+b=read(W/'full-baseline-result.json');a=read(W/'precommit-canonical-result.json');out=Path(a['result_path']).parent;before=p.ledger_pairs(W/'tree')
+c=p.compare(dict(pairs=sorted(before)),dict(pairs=a['verified_pairs']),W/'tree');rebuilt=p.compare(dict(pairs=b['verified_pairs']),dict(pairs=a['verified_pairs']),W/'tree')
+expected_lost=[['app','scriptedmovie','0x899D40'],['app','scriptedmovie','0x899DB0']]
+assert list(map(list,c['lost']))==expected_lost and not c['outright'],c
+assert len(c['gained'])==11 and len(c['raw_lost'])==4 and len(c['corrected'])==1 and len(c['pad_held'])==1,c
+assert c['corrected'][0][0]['decision']=='D203' and c['corrected'][0][1]==('app','nav_list_builder','0x7B7EF0')
+assert c['pad_held']==[('app','co','0x6FB1E0')]
+assert len(rebuilt['gained'])==4 and len(rebuilt['raw_lost'])==4 and list(map(list,rebuilt['lost']))==expected_lost,rebuilt
+inputs=read(out/'compiler-inputs.json');assert len(inputs)==761 and all(x['returncode']==0 for x in inputs)
+unit='app/client/scriptedmovie.cpp';header='app/client/sclient.h';obj=a['objects'][unit];matches=out/'app-matches.json';hashes={u:sha(R/u) for u in [unit,header]}
+assert all(sha(Path(a['artifact_tree'])/u)==digest for u,digest in hashes.items())
+for label,prefix,addr in [('ucopy','?_Ucopy@?$vector@UScriptedMovieCameraStruct@@','0x80AD60'),('ufill','?_Ufill@?$vector@UScriptedMovieCameraStruct@@','0x80ADB0'),('construct','?_Construct@std@@YAXPAUScriptedMovieCameraStruct@@','0x80B090'),('assignment','??4ScriptedMovieCameraStruct@@','0x80B100')]:
+ run(W/'audit.py',obj,'--source',R/unit,'--matches',matches,'--prefix',prefix,'--address',addr,'--out',W/f'{label}-audit.json')
+for label,prefix,addr in [('lounge-ucopy','?_Ucopy@?$vector@ULoungeNPCFacilityStruct@@','0x899D40'),('lounge-ufill','?_Ufill@?$vector@ULoungeNPCFacilityStruct@@','0x899DB0')]:
+ u='app/packets/pkloungenpc.cpp';run(W/'audit.py',a['objects'][u],'--source',R/u,'--matches',matches,'--prefix',prefix,'--address',addr,'--out',W/f'{label}-audit.json')
+g=read(W/'app-preservation.json');expected={('app/client/nav_list_builder.cpp','0x7B7EF0'),('app/client/sbaseview.cpp','0x6A1180'),(unit,'0x899D40'),(unit,'0x899DB0')};assert len(g['changes'])==4 and {(x['unit'],x['addresses'][0]) for x in g['changes']}==expected
+run(W/'ownership_audit.py','--baseline',W/'full-baseline-result.json','--candidate',W/'precommit-canonical-result.json','--out',W/'ownership-proof.json')
+art=read(a['artifacts']);assert not art['removed']
+receipt=dict(base=b['revision'],source_sha256=hashes,recorded_master_pairs=len(before),rebuilt_before=len(b['verified_pairs']),rebuilt_after=len(a['verified_pairs']),comparison=c,rebuilt_comparison=rebuilt,old_exact_app_graphs=g['checked'],unchanged_graphs=g['checked']-4,known_changes=g['changes'],metadata_artifacts=art,before_result=b['result_path'],after_result=a['result_path'],app_sources=761,primary_helpers_full_audit=True,policy='Only2D66movesunaccepted; masteralreadyrecordsUI/Shipunderpadpolicy;9extra candidatecreditsalreadyinrebuiltbaseline(notoursourcework).')
+(W/'proof.json').write_text(json.dumps(receipt,indent=2)+'\n');print(json.dumps(receipt,indent=2))

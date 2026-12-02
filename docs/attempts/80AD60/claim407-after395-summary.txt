@@ -1,0 +1,36 @@
+Reverification after PR395 merged at749edd8c780aebeca7cb351910c24b409f2908a4.
+Only camera record source change, no new hypotheses. Two fresh immutable source
+controls replay from current master, all source hashes bound to compiled tree.
+Both claimed bodies56/41B fully match, Construct35B/assignment31B unchanged;
+real LoungeNPC helpers72/63B fully audited and retained. Owner176 baseline
+functions: only2intended camera helpers changed, other174 graphs unchanged.
+All761app sources freshly compiled,0errors,no reusedbaselineobjects.
+
+Canonical delta4gained/4rawfilepairdrops. Gains: claimed80AD60/80ADB0 and
+incidentalshiputils812390/UI5F3770. Existing trusted corrections accept2drops
+(nav_list_builder7B7EF0,sbaseview6A1180,D203knownheader/allocatorfragility).
+Other2drops are D66scriptedmovie899D40/899DB0, bothaddressesremainpkloungenpc.
+No UNACCEPTED loss outright afterD203corrections; rawoutrightaddresses6A1180,
+7B7EF0areexplicitpreacceptedexceptions. Neitherdecisionfilewaschanged.
+All 32342other previouslyexactappgraphs remain unchanged;
+2intendedhelpergraphs and2preacceptedD203graphs differ. FullsourceCPP algorithms
+outsidecamerarecordwere notedited. Canonicalcalled/6artifacts copied actualoutput.
+
+Incidentalcredits are not claimed as fully audited solves:8123904283B has12
+assertionfilepathreferences app/client versusretail app/Client; restofbody,
+100refs,22EHstates checked. UI15108B has2samefilepathmismatches plus64unresolved
+relocationoccurrences across27tuples; handler15EHstates checked diagnostically.
+Sourceonlyincidentalreportanddiagnosticscriptpreserved, no rawretailreceipts.
+Do not label full payload parity or new reconstruction work. D283 path-spelling
+migration is separate, no string/SDK/flag edit was made. Bothfunctions sources
+areunchanged. PR395isMERGED, removespriorclaim/merge-ordercondition.
+
+D66acceptance stillpendingmaintainerreviewforfinalhead. Userapprovedsource
+proposalbeforeacceptance, notselfgrantingupstreamdecision. Originalevidence-only
+andimplemented reportsremainhistory; this summary supersedesoldcounts/blockers.
+No newsourceforms/attemptquotas spent, laterexactrows0forms verificationonly.
+No furtherclaimedbodymismatch needsSol/Astra. FreshTerrahighreadonlyincidental
+audit reportslimits. ExistingTerrahighperclaimtarget/Terraxhighgrouporiginal
+sourceevidence; Codexcurrentrebase/proof, @vessellaj accountable.
+FinalactualcommittedHEADpreflight+independentaudit recorded .work/claim-407-after395.
+Source-onlysmalltext evidence, no binary/capture/retaildump; noGitHubwrites.

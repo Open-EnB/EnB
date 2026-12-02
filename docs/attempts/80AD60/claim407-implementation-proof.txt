@@ -1,0 +1,130 @@
+{
+  "base_revision": "5b2b5103516b68fac2c68ec25b43b6a052c93b19",
+  "compiled_baseline_revision": "0117df124ca2c3a31b0eb7dc11e377d5004c6b5b",
+  "before_pairs": 43175,
+  "after_pairs": 43176,
+  "comparison": {
+    "gained": [
+      [
+        "app",
+        "scriptedmovie",
+        "0x80AD60"
+      ],
+      [
+        "app",
+        "scriptedmovie",
+        "0x80ADB0"
+      ],
+      [
+        "app",
+        "ui_registration",
+        "0x5F3770"
+      ]
+    ],
+    "raw_lost": [
+      [
+        "app",
+        "scriptedmovie",
+        "0x899D40"
+      ],
+      [
+        "app",
+        "scriptedmovie",
+        "0x899DB0"
+      ]
+    ],
+    "lost": [
+      [
+        "app",
+        "scriptedmovie",
+        "0x899D40"
+      ],
+      [
+        "app",
+        "scriptedmovie",
+        "0x899DB0"
+      ]
+    ],
+    "corrected": [],
+    "pad_held": [],
+    "moves": [
+      [
+        "app",
+        "scriptedmovie",
+        [
+          [
+            "app",
+            "pkloungenpc"
+          ]
+        ],
+        "0x899D40"
+      ],
+      [
+        "app",
+        "scriptedmovie",
+        [
+          [
+            "app",
+            "pkloungenpc"
+          ]
+        ],
+        "0x899DB0"
+      ]
+    ],
+    "outright": [],
+    "symbol_gained": [],
+    "symbol_lost": []
+  },
+  "source_sha256": {
+    "app/client/scriptedmovie.cpp": "691c3a9f33e8b85b086c7dbbb9adc92541ba239547f0913d813b5460a0d6c980",
+    "app/client/sclient.h": "dd7f5abafdf43ff89d21231f309ce54c9f1c4cefc826ca1af1678422ad5f6932"
+  },
+  "baseline_result": "/home/dev/Projects/EnB/.git/local-vc6-preflight/cache/builds/b0162e27a6bb665ae1efe6e1fa5ecfa1fc5ede9a5bfc1b395fe3b3a071ff8071/result.json",
+  "candidate_result": "/home/dev/Projects/EnB/.work/claim-407-implementation/metadata-result/result.json",
+  "freshly_compiled_app_sources": 760,
+  "unchanged_prior_graphs": 32294,
+  "intentional_rebuilt_graphs": [
+    {
+      "unit": "app/client/scriptedmovie.cpp",
+      "symbol": "?_Ucopy@?$vector@UScriptedMovieCameraStruct@@V?$allocator@UScriptedMovieCameraStruct@@@std@@@std@@IAEPAUScriptedMovieCameraStruct@@PBU3@0PAU3@@Z",
+      "addresses": [
+        "0x899D40"
+      ]
+    },
+    {
+      "unit": "app/client/scriptedmovie.cpp",
+      "symbol": "?_Ufill@?$vector@UScriptedMovieCameraStruct@@V?$allocator@UScriptedMovieCameraStruct@@@std@@@std@@IAEXPAUScriptedMovieCameraStruct@@IABU3@@Z",
+      "addresses": [
+        "0x899DB0"
+      ]
+    }
+  ],
+  "metadata_artifacts": {
+    "tree": "/home/dev/Projects/EnB/.work/claim-407-implementation/metadata-tree",
+    "updated": [
+      {
+        "path": "docs/data/imports/app/scriptedmovie.json",
+        "sha256": "bddfa7c67673ec0c2a4efcc019bd14b0dcfbaf3d4997c95a4c6abf3a5e439a94"
+      },
+      {
+        "path": "docs/data/imports/app/ui_registration.json",
+        "sha256": "538ead595f4eda7089dabb9eb0c6fcdf3190e8f24f1b662b75bdf82533610fb3"
+      }
+    ],
+    "removed": [],
+    "document_regeneration": false,
+    "scope": "Canonical ledger.save_state and verify.save_called outputs; no working-tree updates."
+  },
+  "byte_targets_proven": true,
+  "incidental_other_claim_effect": {
+    "address": "0x5F3770",
+    "file": "app/client/ui_registration.cpp",
+    "held_by": "@dan51588 PR #395",
+    "source_changed": false,
+    "codegen_changed": true,
+    "full_retail_audit_performed": false,
+    "our_solve": false,
+    "action": "Stopped at header consumer diagnosis; no reconstruction, source edits or attempt row for this held function."
+  },
+  "policy_verdict": "BLOCKED: two unaccepted D66 file/address losses; zero addresses lost outright. Also an incidental codegen/credit effect in another contributor held function. Maintainer acceptance/scope decision required. Production ledger not modified by this proof."
+}

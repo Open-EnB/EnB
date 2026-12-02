@@ -1,0 +1,69 @@
+{
+  "rows": [
+    {
+      "run": "baseline",
+      "symbol": "?_Ucopy@?$vector@UScriptedMovieCameraStruct@@V?$allocator@UScriptedMovieCameraStruct@@@std@@@std@@IAEPAUScriptedMovieCameraStruct@@PBU3@0PAU3@@Z",
+      "length": 72,
+      "raw_sha256": "02de48418d5d2691d6c4b277968c2fe1e4da2737db7b3744af82458f98acf633",
+      "masked_graph_sha256": "021882ce106fbad30a405dd606fae79cea96d429721d60b8de284305b9205065",
+      "relocations": 0
+    },
+    {
+      "run": "baseline",
+      "symbol": "?_Ufill@?$vector@UScriptedMovieCameraStruct@@V?$allocator@UScriptedMovieCameraStruct@@@std@@@std@@IAEXPAUScriptedMovieCameraStruct@@IABU3@@Z",
+      "length": 63,
+      "raw_sha256": "42cbd1a8c411c7fee55b6b0c729d7ee6b8dd7b125cf834e055718ff81c94937b",
+      "masked_graph_sha256": "919bb789bf038156e2a2fd969c13658986d9cd4e90a67f17e81ec74514ab734e",
+      "relocations": 0
+    },
+    {
+      "run": "ucopy-assignment",
+      "symbol": "?_Ucopy@?$vector@UScriptedMovieCameraStruct@@V?$allocator@UScriptedMovieCameraStruct@@@std@@@std@@IAEPAUScriptedMovieCameraStruct@@PBU3@0PAU3@@Z",
+      "length": 56,
+      "raw_sha256": "d25969fbe80870627b6d17bff113e9580101ae526fd8a0240eb33fe9110a2a76",
+      "masked_graph_sha256": "7ae2a7abb10cf7b7b12ebc9e49285ceb25f809a60bf3d5bdc060c5b9f5257eeb",
+      "relocations": 1
+    },
+    {
+      "run": "ucopy-assignment",
+      "symbol": "?_Ufill@?$vector@UScriptedMovieCameraStruct@@V?$allocator@UScriptedMovieCameraStruct@@@std@@@std@@IAEXPAUScriptedMovieCameraStruct@@IABU3@@Z",
+      "length": 41,
+      "raw_sha256": "d9570b155997600cf6d85db5a620c84c09f186c79e4142858c9d4bc7f4f4aa91",
+      "masked_graph_sha256": "5e7c999cd1b6999f2bbfc2141570ed0c23790e2486687b9a5ad2e7f49a47180b",
+      "relocations": 1
+    },
+    {
+      "run": "ucopy-assignment-native",
+      "symbol": "?_Ucopy@?$vector@UScriptedMovieCameraStruct@@V?$allocator@UScriptedMovieCameraStruct@@@std@@@std@@IAEPAUScriptedMovieCameraStruct@@PBU3@0PAU3@@Z",
+      "length": 56,
+      "raw_sha256": "d25969fbe80870627b6d17bff113e9580101ae526fd8a0240eb33fe9110a2a76",
+      "masked_graph_sha256": "7ae2a7abb10cf7b7b12ebc9e49285ceb25f809a60bf3d5bdc060c5b9f5257eeb",
+      "relocations": 1
+    },
+    {
+      "run": "ucopy-assignment-native",
+      "symbol": "?_Ufill@?$vector@UScriptedMovieCameraStruct@@V?$allocator@UScriptedMovieCameraStruct@@@std@@@std@@IAEXPAUScriptedMovieCameraStruct@@IABU3@@Z",
+      "length": 41,
+      "raw_sha256": "d9570b155997600cf6d85db5a620c84c09f186c79e4142858c9d4bc7f4f4aa91",
+      "masked_graph_sha256": "5e7c999cd1b6999f2bbfc2141570ed0c23790e2486687b9a5ad2e7f49a47180b",
+      "relocations": 1
+    },
+    {
+      "run": "root-final",
+      "symbol": "?_Ucopy@?$vector@UScriptedMovieCameraStruct@@V?$allocator@UScriptedMovieCameraStruct@@@std@@@std@@IAEPAUScriptedMovieCameraStruct@@PBU3@0PAU3@@Z",
+      "length": 56,
+      "raw_sha256": "d25969fbe80870627b6d17bff113e9580101ae526fd8a0240eb33fe9110a2a76",
+      "masked_graph_sha256": "7ae2a7abb10cf7b7b12ebc9e49285ceb25f809a60bf3d5bdc060c5b9f5257eeb",
+      "relocations": 1
+    },
+    {
+      "run": "root-final",
+      "symbol": "?_Ufill@?$vector@UScriptedMovieCameraStruct@@V?$allocator@UScriptedMovieCameraStruct@@@std@@@std@@IAEXPAUScriptedMovieCameraStruct@@IABU3@@Z",
+      "length": 41,
+      "raw_sha256": "d9570b155997600cf6d85db5a620c84c09f186c79e4142858c9d4bc7f4f4aa91",
+      "masked_graph_sha256": "5e7c999cd1b6999f2bbfc2141570ed0c23790e2486687b9a5ad2e7f49a47180b",
+      "relocations": 1
+    }
+  ],
+  "note": "One baseline group plus one new raw/masked-reference group per target. Initial successful compile/matcher failure and native repeat are the same source/output form; final formatting is a control."
+}

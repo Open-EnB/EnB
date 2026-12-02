@@ -10,8 +10,8 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 5 | the client names it (a string, RTTI, an assert, `__FILE__`, the thunk order) | 1375 | 663 |
 | 4 | unused | 0 | 0 |
 | 3 | two models agree, and the name follows the conventions | 6353 | 0 |
-| 2 | one namer's description of what it is or does | 5768 | 3259 |
-| 1 | does not describe: a placeholder, a filler name (untagged declarations score 1 too: declcensus.py) | 18962 | 5376 |
+| 2 | one namer's description of what it is or does | 5774 | 3259 |
+| 1 | does not describe: a placeholder, a filler name (untagged declarations score 1 too: declcensus.py) | 18961 | 5375 |
 
 ## For review (score 3 and below)
 
@@ -6488,10 +6488,9 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `from` | `app/client/sclient.h:724` | neutral |
 | 1 | `to` | `app/client/sclient.h:724` | neutral |
 | 1 | `Unknown_80A730` | `app/client/sclient.h:724` | untagged neutral name |
-| 1 | `ScriptedMovieObjectStruct` | `app/client/sclient.h:746` | neutral (D10) |
-| 1 | `Unknown08` | `app/client/sclient.h:747` | untagged neutral name |
-| 1 | `ScriptedMovieBoneObjectStruct` | `app/client/sclient.h:752` | neutral (D10) |
-| 1 | `ScriptedMovieCameraStruct` | `app/client/sclient.h:753` | neutral (D10) |
+| 1 | `ScriptedMovieObjectStruct` | `app/client/sclient.h:743` | neutral (D10) |
+| 1 | `Unknown08` | `app/client/sclient.h:744` | untagged neutral name |
+| 1 | `ScriptedMovieBoneObjectStruct` | `app/client/sclient.h:749` | neutral (D10) |
 | 1 | `Unknown_802930` | `app/client/sclient.h:765` | untagged neutral name |
 | 1 | `event` | `app/client/sclient.h:766` | what it gets |
 | 1 | `Unknown_802960` | `app/client/sclient.h:766` | untagged neutral name |
@@ -20950,11 +20949,17 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `Current` | `app/client/sclient.h:725` | what it holds |
 | 2 | `Target` | `app/client/sclient.h:726` | what it holds |
 | 2 | `Rate` | `app/client/sclient.h:727` | what it holds |
-| 2 | `Mesh` | `app/client/sclient.h:748` | builder: the asserts' '(*itor).Mesh' |
-| 2 | `Slot` | `app/client/sclient.h:749` | the user errors' 'Need slot number' |
-| 2 | `RenderObject` | `app/client/sclient.h:752` | builder: the asserts' |
-| 2 | `ClientID` | `app/client/sclient.h:752` | builder: the asserts' |
-| 2 | `Bone` | `app/client/sclient.h:752` | what it holds |
+| 2 | `Mesh` | `app/client/sclient.h:745` | builder: the asserts' '(*itor).Mesh' |
+| 2 | `Slot` | `app/client/sclient.h:746` | the user errors' 'Need slot number' |
+| 2 | `RenderObject` | `app/client/sclient.h:749` | builder: the asserts' |
+| 2 | `ClientID` | `app/client/sclient.h:749` | builder: the asserts' |
+| 2 | `Bone` | `app/client/sclient.h:749` | what it holds |
+| 2 | `ScriptedMovieCameraStruct` | `app/client/sclient.h:750` | builder: camera attachment and field of view for scripted movies |
+| 2 | `ScriptedMovieCameraStruct` | `app/client/sclient.h:752` | builder: default camera attachment |
+| 2 | `ScriptedMovieCameraStruct` | `app/client/sclient.h:753` | builder: copies camera fields without changing reference counts |
+| 2 | `source_camera` | `app/client/sclient.h:753` | builder: parameter of ScriptedMovieCameraStruct |
+| 2 | `this` | `app/client/sclient.h:754` | builder: @0x80B100; copies camera fields without changing reference counts |
+| 2 | `source_camera` | `app/client/sclient.h:754` | builder: parameter of this |
 | 2 | `RenderObject` | `app/client/sclient.h:755` | builder: the assert's 'CameraList[CurrentCameraIndex].RenderObject' |
 | 2 | `Bone` | `app/client/sclient.h:756` | Add_Sub_Object_To_Bone's argument |
 | 2 | `HFov` | `app/client/sclient.h:757` | Set_View_Plane's argument |
