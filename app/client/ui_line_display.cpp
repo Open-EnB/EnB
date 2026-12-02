@@ -19,36 +19,36 @@
 #include "..\audio\soundlib.h"		// SoundLibraryClass::Play_2D_Sound (0x5A8350's mission sounds)
 #include "ui_missn.h"				// Unknown_Strip_Tags (0x5C69D0)
 #include "control_keys_manager.h"	// ControlKeysManager: slots +0x70 / +0x74 call Add_Keys_To_List 0x71A960 / Remove_Keys_From_List 0x71AB40
+#include "ui_chat_panel.h"			// SpaceClientClass::ChatPanel (+0x127C), ChatPanelInterface::ChatInt (+0x138)
+#include "ui_chat_window.h"			// ChatWindowInterface::Viewport (+0xBC; its Rect.Bottom +0xC8 moves the Simple and MessageLine texts)
 
 
 
 
-class LineDisplayUnknown138Class  // NAME 1: neutral (D10)
-{
-public:
-	char Unknown000[0xC8];
-	float UnknownC8;										// +0xC8: slot +0x60 moves the Simple and MessageLine texts by it
-};
+// (the stand-ins LineDisplayUnknown138Class, LineDisplayUnknown127CClass and LineDisplaySClientClass went, 2026-12-02: the file reads
+// SpaceClientClass's members by name; blank lines keep the asserts' __LINE__ values)
 
-class LineDisplayUnknown127CClass  // NAME 1: neutral (D10)
-{
-public:
-	char Unknown000[0x138];
-	LineDisplayUnknown138Class *Unknown138;					// +0x138
-};
 
-class LineDisplaySClientClass  // NAME 1: neutral (D10): sclient.cpp's class, as far as this file reads it
-{
-public:
-	char Unknown0000[0x127C];
-	LineDisplayUnknown127CClass *Unknown127C;				// +0x127C
-	char Unknown1280[0x12C0 - 0x1280];
-	DeltaPlayerClass *AuxData;								// +0x12C0 (0x5A8350's FAIL_IF '!ad_player'; SpaceClientClass's AuxData)
-	char Unknown12C4[0x1354 - 0x12C4];
-	int Unknown1354;										// +0x1354
-	int Unknown1358;										// +0x1358
-	int Unknown135C;										// +0x135C
-};
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 
@@ -405,10 +405,10 @@ void LineDisplayInterface::Unknown_60()
 		text->Change_Text(Current->Text.c_str(), 1);
 	}
 	if (Style == "Simple" || Style == "MessageLine") {
-		LineDisplaySClientClass *sclient;
-		LineDisplayUnknown138Class *object;
-		if (Client && (sclient = (LineDisplaySClientClass *)Client->As_Space_Client()) != 0 && sclient->Unknown127C && (object = sclient->Unknown127C->Unknown138) != 0) {
-			Vector3 offset(0.0f, object->UnknownC8, 0.0f);
+		SpaceClientClass *sclient;	// NAME 2 builder: the client as its SpaceClientClass
+		ChatPanelInterface *panel; ChatWindowInterface *object;	// NAME 1 neutral: the chat panel's chat window (what the texts are moved by)
+		if (Client && (sclient = Client->As_Space_Client()) != 0 && (panel = sclient->ChatPanel.Peek()) != 0 && (object = panel->ChatInt.Peek()) != 0) {
+			Vector3 offset(0.0f, object->Viewport.Rect.Bottom, 0.0f);	// NAME 2 builder: what Set_Position takes
 			text->Set_Position(offset);
 		}
 	}
@@ -591,16 +591,16 @@ void LineDisplayInterface::Flush_Lines()
 void LineDisplayInterface::Unknown_7C(UIViewClass *view, bool unknown2)
 {
 	Clear();
-	LineDisplaySClientClass *sclient = Client ? (LineDisplaySClientClass *)Client->As_Space_Client() : 0;	// NAME 2 builder: the client as its SpaceClientClass
+	SpaceClientClass *sclient = Client ? Client->As_Space_Client() : 0;	// NAME 2 builder: the client as its SpaceClientClass
 	FAIL_IF(!sclient) {
 		view = 0;
 	}
 	Vector3 offset(0.0f, 0.0f, 0.0f);
 	if (view) {
-		if (view == (UIViewClass *)sclient->Unknown1354) {
+		if (view == (UIViewClass *)sclient->MainView) {
 			offset.Set(0.0f, -161.0f, 0.0f);
 			UnknownAD = false;
-		} else if (view == (UIViewClass *)sclient->Unknown135C) {
+		} else if (view == sclient->StarbaseView) {
 			offset.Set(0.0f, -161.0f, 0.0f);
 			UnknownAD = true;
 		} else {
@@ -654,7 +654,7 @@ void LineDisplayInterface::Skip()
 // 0x5A8350: the mission messages (the stage, completed, expired and failed lines and their sounds); the client's Add_Line_3 / Add_Line_7 wrappers and the stage item in a local
 void LineDisplayInterface::Update_Mission_Messages()
 {
-	LineDisplaySClientClass *sclient = (LineDisplaySClientClass *)Client->As_Space_Client();	// NAME 2 builder: the client as its SpaceClientClass
+	SpaceClientClass *sclient = Client->As_Space_Client();	// NAME 2 builder: the client as its SpaceClientClass
 	FAIL_IF(!sclient) return;
 
 	DeltaPlayerClass *ad_player = sclient->AuxData;
