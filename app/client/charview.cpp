@@ -38,12 +38,12 @@ inline void CharacterViewClass::Unknown_Inline_Platform()
 	ViewRObjs[4]->Control_Bone(bone, platform, false);
 }
 
-// The environment maps +0x3A4 read through an inline accessor: the avatars' constructor calls then load and push
-// it before 'this' is set, as the client does (CV2: a plain member read schedules both loads first, 0.79)
-static inline EnvMapManagerClass *Unknown_Inline_Env_Maps(CharacterViewClass *view)
-{
-	return view->EnvironmentMapManager;
-}
+// The environment maps +0x3A4 read through the inline Get_Unknown3A4: the avatars' constructor calls
+// then load and push it before 'this' is set, as the client does (CV2: a plain member read schedules both loads
+// first, 0.79)
+
+
+
 
 
 
@@ -533,17 +533,17 @@ void CharacterViewClass::Unknown_67A3F0()
 
 
 
-// 0x67A440 (the environment maps read through Unknown_Inline_Env_Maps: this in esi, the copy in edi, as the
+// 0x67A440 (the environment maps read through Get_Unknown3A4: this in esi, the copy in edi, as the
 // client has them; CV2)
 void CharacterViewClass::Unknown_67A440(AvatarDescriptionClass *desc, bool copy)
 {
 	if (AvatarRObj == NULL) {
 		if (copy) {
 			AvatarDescriptionClass *fresh = new AvatarDescriptionClass(desc->Race, desc->Profession, desc->Gender);
-			AvatarRObj = new AvatarClass(fresh, 1, 1, Unknown_Inline_Env_Maps(this));
+			AvatarRObj = new AvatarClass(fresh, 1, 1, Get_Unknown3A4());
 			delete fresh;
 		} else {
-			AvatarRObj = new AvatarClass(desc, 1, 1, Unknown_Inline_Env_Maps(this));
+			AvatarRObj = new AvatarClass(desc, 1, 1, Get_Unknown3A4());
 		}
 		G_ASSERT(AvatarRObj);
 		if (AvatarRObj) {
@@ -1252,8 +1252,8 @@ void CharacterViewClass::Unknown_67BF20()
 			female->Body_Weight[0] = 0.5f;
 			male->Body_Weight[2] = 0.25f;
 			female->Body_Weight[1] = 0.25f;
-			AvatarCache[i][j][0] = new AvatarClass(male, 1, 0, Unknown_Inline_Env_Maps(this));
-			AvatarCache[i][j][1] = new AvatarClass(female, 1, 0, Unknown_Inline_Env_Maps(this));
+			AvatarCache[i][j][0] = new AvatarClass(male, 1, 0, Get_Unknown3A4());
+			AvatarCache[i][j][1] = new AvatarClass(female, 1, 0, Get_Unknown3A4());
 			delete male;
 			delete female;
 		}
