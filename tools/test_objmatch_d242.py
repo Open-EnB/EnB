@@ -137,6 +137,10 @@ class XcuPosition(unittest.TestCase):
         sparse = objmatch.USE_CR4_XCU_SPARSE
         objmatch.USE_CR4_XCU_SPARSE = False
         self.addCleanup(setattr, objmatch, 'USE_CR4_XCU_SPARSE', sparse)
+        # nor N4's zero-stretch fallback (D300; it reads the image, None here): tested in tools/re/test_objmatch.py
+        stretch = objmatch.USE_N4_XCU_ZERO_STRETCH
+        objmatch.USE_N4_XCU_ZERO_STRETCH = False
+        self.addCleanup(setattr, objmatch, 'USE_N4_XCU_ZERO_STRETCH', stretch)
         # obj: _$E3 (initialiser: call _$E1; push _$E2; ret), F exact at 0x1100, _$E6 (initialiser), _$E1, _$E2
         init = b'\xe8\0\0\0\0\x68\0\0\0\0\xc3'
         self.obj = FakeObj({1: (init, True, [(1, 4, 0x14, '_$E1'), (6, 4, 0x06, '_$E2')]),
