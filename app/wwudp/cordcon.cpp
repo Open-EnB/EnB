@@ -267,20 +267,20 @@ int CordCon::Pending_Messages()
 	return total;
 }
 
-// 0x84FF70, NOT EXACT (0.48): the client opens odd channels, the server even ones: the unused one
-// written least recently, the search going on from where it stopped after two more are made. Not
-// reproduced: the client's dead test on the first index (`sete` / `test cl, 1`).
+// 0x84FF70, NOT EXACT (residue 45): the client opens odd channels, the server even ones: the unused one
+// written least recently, the search going on from where it stopped after two more are made. The start code and dead test are the client's
+// (two movs, sete / test cl, 1 threaded on IsServer_'s flags); left: the client loads the channel base after the loop guard, strides i*4.
 bool CordCon::openc(unsigned int *channel, int mode, int priority)
 {
 	WWPROFILE("CordCon::openc");
-	int start = IsServer_ ? 2 : 1;
+	int start = 1; if (IsServer_) start = 2; if (!IsServer_ && ((start == 0) & 1)) start++;
 	int found = -1;
 	for (;;) {
 		int i;
 		int size = Channels_.size();
-		for (i = start; i < size; i += 2) {
-			if (Channels_[i]->Mode == 0) {
-				if (found <= -1 || (int)Channels_[i]->LastWrite < (int)Channels_[found]->LastWrite) {
+		CordChannel **channels = Channels_.begin(); for (i = start; i < size; i += 2) {
+			if (channels[i]->Mode == 0) {
+				if (found <= -1 || (int)channels[i]->LastWrite < (int)channels[found]->LastWrite) {
 					found = i;
 				}
 			}
