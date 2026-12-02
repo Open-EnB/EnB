@@ -1,0 +1,36 @@
+HYPOTHESIS = "0x75B8F0 lever (d): the by-value Cross_Product (the client's dead X/Y cross temporary) pulls StringClass's ctor expansions inline; one dead accessor read on the name's line spends the budget so Get_String / operator= stay out of line"
+FILE = 'app/client/unknown_75b7b0.cpp'
+SYMBOL = 'Update_Planet_Phase_From_Sun'
+ADDRESS = 0x75B8F0
+
+CROSS_OLD = """			Vector3 cross;
+			Vector3::Cross_Product(dir, sun, &cross);
+"""
+CROSS_BV = """			Vector3 cross = Vector3::Cross_Product(dir, sun);
+
+"""
+CROSS_ASSIGN = """			Vector3 cross;
+			cross = Vector3::Cross_Product(dir, sun);
+"""
+NAME_OLD = """	if (obj) {
+		StringClass name(obj->Get_Name(), true);
+		strlwr(name.Peek_Buffer());
+		if (strncmp(name, "plt", 3) == 0) {
+			Vector3 dir = camera"""
+
+def name(after_ctor='', after_lwr=''):
+    return NAME_OLD.replace('StringClass name(obj->Get_Name(), true);', 'StringClass name(obj->Get_Name(), true);' + after_ctor).replace(
+        'strlwr(name.Peek_Buffer());', 'strlwr(name.Peek_Buffer());' + after_lwr)
+
+FORMS = {
+    'bv': [(CROSS_OLD, CROSS_BV)],
+    'bv_len': [(CROSS_OLD, CROSS_BV), (NAME_OLD, name(' name.Get_Length();'))],
+    'bv_peek': [(CROSS_OLD, CROSS_BV), (NAME_OLD, name(' name.Peek_Buffer();'))],
+    'bv_empty': [(CROSS_OLD, CROSS_BV), (NAME_OLD, name(' name.Is_Empty();'))],
+    'bv_cast': [(CROSS_OLD, CROSS_BV), (NAME_OLD, name(' (const char *)name;'))],
+    'bv_len_lwr': [(CROSS_OLD, CROSS_BV), (NAME_OLD, name('', ' name.Get_Length();'))],
+    'bv_peek_lwr': [(CROSS_OLD, CROSS_BV), (NAME_OLD, name('', ' name.Peek_Buffer();'))],
+    'as_len': [(CROSS_OLD, CROSS_ASSIGN), (NAME_OLD, name(' name.Get_Length();'))],
+    'as_peek': [(CROSS_OLD, CROSS_ASSIGN), (NAME_OLD, name(' name.Peek_Buffer();'))],
+    'bv_len2': [(CROSS_OLD, CROSS_BV), (NAME_OLD, name(' name.Get_Length(); name.Get_Length();'))],
+}

@@ -1,0 +1,102 @@
+HYPOTHESIS = "0x4479F0: the client's double copy of the result's Z (temp -> edx -> slot and -> ecx -> return) is a named copy chain; which local / temporary chain, and whether the return is the assignment expression"
+FILE = 'app/shared/unknown_445740.cpp'
+SYMBOL = ''
+ADDRESS = 0x4479F0
+
+OLD = """Vector3 SteeringClass::Pursue(const SteeringVehicleStruct &vehicle, const SteeringTargetStruct &target, PxWrapper *proxim)
+{
+	Vector3 result;
+	result = Pursue(vehicle, target);
+	return result;
+}"""
+
+def body(b):
+    return [(OLD, """Vector3 SteeringClass::Pursue(const SteeringVehicleStruct &vehicle, const SteeringTargetStruct &target, PxWrapper *proxim)
+{
+""" + b + """}""")]
+
+FORMS = {
+    'ret_assign': body("""	Vector3 result;
+	return result = Pursue(vehicle, target);
+
+"""),
+    'tmp_then_assign': body("""	Vector3 result;
+	Vector3 tmp = Pursue(vehicle, target); result = tmp;
+	return result;
+"""),
+    'assign_then_copy': body("""	Vector3 result;
+	result = Pursue(vehicle, target); Vector3 copy = result;
+	return copy;
+"""),
+    'ret_ctor_copy': body("""	Vector3 result = Pursue(vehicle, target);
+	return Vector3(result);
+
+"""),
+    'ret_ctor_of_call': body("""
+	return Vector3(Pursue(vehicle, target));
+
+"""),
+    'assign_seek_pred_local': body("""	Vector3 result;
+	Vector3 predicted = Predict(vehicle, target); result = Seek(vehicle, predicted);
+	return result;
+"""),
+    'assign_twice': body("""	Vector3 result;
+	result = Vector3(Pursue(vehicle, target));
+	return result;
+"""),
+    'copy_ctor_assign': body("""	Vector3 result(Pursue(vehicle, target));
+	result = result;
+	return result;
+"""),
+}
+HYPOTHESIS = "0x4479F0 round 2 on batch 1's best (return Vector3(result) / Vector3(call): Normalize's region exact, 9 left in the copy tail): one more copy layer gives the client's second Z copy (edx -> slot, ecx -> return)"
+FILE = 'app/shared/unknown_445740.cpp'
+SYMBOL = ''
+ADDRESS = 0x4479F0
+
+OLD = """Vector3 SteeringClass::Pursue(const SteeringVehicleStruct &vehicle, const SteeringTargetStruct &target, PxWrapper *proxim)
+{
+	Vector3 result;
+	result = Pursue(vehicle, target);
+	return result;
+}"""
+
+def body(b):
+    return [(OLD, """Vector3 SteeringClass::Pursue(const SteeringVehicleStruct &vehicle, const SteeringTargetStruct &target, PxWrapper *proxim)
+{
+""" + b + """}""")]
+
+FORMS = {
+    'init_copy_ret': body("""	Vector3 result = Pursue(vehicle, target);
+	Vector3 copy = result;
+	return copy;
+"""),
+    'ret_ctor_ctor': body("""	Vector3 result = Pursue(vehicle, target);
+	return Vector3(Vector3(result));
+
+"""),
+    'call_ctor_ctor': body("""
+	return Vector3(Vector3(Pursue(vehicle, target)));
+
+"""),
+    'init_assign_ret': body("""	Vector3 result = Pursue(vehicle, target);
+	Vector3 copy; copy = result;
+	return copy;
+"""),
+    'assign_ret_ctor': body("""	Vector3 result;
+	result = Pursue(vehicle, target);
+	return Vector3(result);
+"""),
+    'cref_ret_ctor': body("""	const Vector3 &result = Pursue(vehicle, target);
+	return Vector3(result);
+
+"""),
+    'ret_scalars': body("""	Vector3 result = Pursue(vehicle, target);
+	return Vector3(result.X, result.Y, result.Z);
+
+"""),
+    'seek_ctor': body("""	Vector3 result(Seek(vehicle, Predict(vehicle, target)));
+	return Vector3(result);
+
+"""),
+}

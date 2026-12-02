@@ -1,0 +1,79 @@
+HYPOTHESIS = "0x487F00: the client's header and name Write failures each have their own epilogue (direct returns in Save_Entry, like Begin_Chunk's), so only the later writes sit in the Save_Entry_Data inline layer"
+FILE = 'app/shared/spln_db.cpp'
+SYMBOL = 'SplineDatabaseClass::Save_Entry'
+ADDRESS = 0x487F00
+
+OLD = """inline bool SplineDatabaseClass::Save_Entry_Data(ChunkSaveClass &csave, SplineEntryClass *entry, SplineEntryHeaderStruct &header)
+{
+	if (!csave.Write(&header, sizeof(header))) return false;
+	if (!csave.Write(entry->Name, header.NameLength)) return false;
+	if (!Write_String(csave, entry->Description)) return false;
+	if (!Save_Curve(csave, entry)) return false;
+	return true;
+}
+"""
+CALL = """	if (!Save_Entry_Data(csave, entry, header)) {
+		return false;
+	}
+"""
+
+def layer(body):
+    return """inline bool SplineDatabaseClass::Save_Entry_Data(ChunkSaveClass &csave, SplineEntryClass *entry, SplineEntryHeaderStruct &header)
+{
+""" + body + """}
+"""
+
+DIRECT2 = """	if (!csave.Write(&header, sizeof(header))) return false;
+	if (!csave.Write(entry->Name, header.NameLength)) return false;
+"""
+DIRECT2B = """	if (!csave.Write(&header, sizeof(header))) {
+		return false;
+	}
+	if (!csave.Write(entry->Name, header.NameLength)) {
+		return false;
+	}
+"""
+
+FORMS = {
+    'f1_hdr_name_direct': [
+        (OLD, layer("""	if (!Write_String(csave, entry->Description)) return false;
+	if (!Save_Curve(csave, entry)) return false;
+	return true;
+""")),
+        (CALL, DIRECT2 + CALL)],
+    'f1b_direct_braces': [
+        (OLD, layer("""	if (!Write_String(csave, entry->Description)) return false;
+	if (!Save_Curve(csave, entry)) return false;
+	return true;
+""")),
+        (CALL, DIRECT2B + CALL)],
+    'f2_curve_only_layer': [
+        (OLD, layer("""	if (!Save_Curve(csave, entry)) return false;
+	return true;
+""")),
+        (CALL, DIRECT2 + """	if (!Write_String(csave, entry->Description)) return false;
+""" + CALL)],
+    'f3_layer_and': [
+        (OLD, layer("""	return Write_String(csave, entry->Description) && Save_Curve(csave, entry);
+""")),
+        (CALL, DIRECT2 + CALL)],
+    'f4_no_layer': [
+        (OLD, layer("""	return true;
+""")),
+        (CALL, DIRECT2 + """	if (!Write_String(csave, entry->Description)) return false;
+	if (!Save_Curve(csave, entry)) return false;
+""")],
+    'f5_hdr_direct_only': [
+        (OLD, layer("""	if (!csave.Write(entry->Name, header.NameLength)) return false;
+	if (!Write_String(csave, entry->Description)) return false;
+	if (!Save_Curve(csave, entry)) return false;
+	return true;
+""")),
+        (CALL, """	if (!csave.Write(&header, sizeof(header))) return false;
+""" + CALL)],
+    'f6_layer_ret_curve': [
+        (OLD, layer("""	if (!Write_String(csave, entry->Description)) return false;
+	return Save_Curve(csave, entry);
+""")),
+        (CALL, DIRECT2 + CALL)],
+}

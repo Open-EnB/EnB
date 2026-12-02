@@ -1,0 +1,29 @@
+HYPOTHESIS = "0x854C90 order: the zero-extension node's shape (int cast, comma / conditional return, OR 0, indexed read, short-then-int chain) decides whether VC6 loads value before the and 0xFFFF"
+FILE = 'app/wwudp/cordcon.cpp'
+SYMBOL = ''
+ADDRESS = 0x854C90
+
+OLD = """		unsigned short v = *(const unsigned short *)in; v = ntohs(v); *value = v;
+		return 2;"""
+
+def f(new):
+    return [(OLD, new)]
+
+FORMS = {
+    'int_cast': f("""		*value = (int)ntohs(*(const unsigned short *)in);
+		return 2;"""),
+    'comma_ret': f("""		return *value = ntohs(*(const unsigned short *)in), 2;
+"""),
+    'or_zero': f("""		*value = ntohs(*(const unsigned short *)in) | 0;
+		return 2;"""),
+    'index_read': f("""		value[0] = ntohs(((const unsigned short *)in)[0]);
+		return 2;"""),
+    'ushort_ref': f("""		const unsigned short &v = *(const unsigned short *)in; *value = ntohs(v);
+		return 2;"""),
+    'unsigned_long_cast': f("""		*value = (unsigned long)ntohs(*(const unsigned short *)in);
+		return 2;"""),
+    'plus_zero': f("""		*value = ntohs(*(const unsigned short *)in) + 0u;
+		return 2;"""),
+    'short_local_cast': f("""		short v = ntohs(*(const unsigned short *)in); *value = (unsigned short)v;
+		return 2;"""),
+}
