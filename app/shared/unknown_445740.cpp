@@ -354,12 +354,12 @@ Vector3 SteeringClass::Pursue(const SteeringVehicleStruct &vehicle, const Steeri
 	return result;
 }
 
-// NOT EXACT: shape (explain.py): as 0x4479F0
+// NOT EXACT: shape (explain.py): the client copies the inlined result once more (Y through a temporary, Z moved
+// as an int through its slot) and sums the length X2 + Z2 + Y2
 // 0x447B30
 Vector3 SteeringClass::Arrive(const SteeringVehicleStruct &vehicle, const Vector3 &target, PxWrapper *proxim, float distance)
 {
-	Vector3 result;
-	result = Arrive(vehicle, target, distance);
+	Vector3 result = Arrive(vehicle, target, distance);	// NAME 2 builder: what it holds
 	return result;
 }
 
