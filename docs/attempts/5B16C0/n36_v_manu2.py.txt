@@ -1,0 +1,9 @@
+HYPOTHESIS = ('N36 batch 2 (0x5B16C0): N29 / N32 lever: a file-end #pragma inline_depth(N), raised past the VC6 default 6: N = 7, 8, 10, 12, 16, 32, 255, alone (the dead finds of the inlined copy expanded to no code) (template expansions take the file-end depth: the finds / Casts in inlined layers called out of line)')
+FILE = 'app/client/ui_manu.cpp'
+SYMBOL = ''
+ADDRESS = 0x5B16C0
+
+END = "// The timestamp store uses the existing DurationClass assignment; the enclosing handler remains partial.\n"
+FORMS = {}
+for n in (7, 8, 10, 12, 16, 32, 255):
+    FORMS['end_d%d' % n] = [(END, END + '#pragma inline_depth(%d)\n' % n)]
