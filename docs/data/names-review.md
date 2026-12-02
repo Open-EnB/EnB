@@ -10,7 +10,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 5 | the client names it (a string, RTTI, an assert, `__FILE__`, the thunk order) | 1526 | 658 |
 | 4 | unused | 0 | 0 |
 | 3 | two models agree, and the name follows the conventions | 6353 | 0 |
-| 2 | one namer's description of what it is or does | 6343 | 3232 |
+| 2 | one namer's description of what it is or does | 6350 | 3232 |
 | 1 | does not describe: a placeholder, a filler name (untagged declarations score 1 too: declcensus.py) | 19017 | 5301 |
 
 ## For review (score 3 and below)
@@ -1517,7 +1517,6 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown_79B670` | `app/client/co.cpp:430` | untagged neutral name |
 | 1 | `Unknown_79B2B0` | `app/client/co.cpp:431` | untagged neutral name |
 | 1 | `Unknown_7E6860` | `app/client/co.cpp:435` | untagged neutral name |
-| 1 | `Unknown_1C` | `app/client/co.cpp:438` | untagged neutral name |
 | 1 | `Unknown_28` | `app/client/co.cpp:440` | untagged neutral name |
 | 1 | `Unknown_6FC9A0` | `app/client/co.cpp:446` | untagged neutral name |
 | 1 | `Unknown_6FD2C0` | `app/client/co.cpp:455` | untagged neutral name |
@@ -1531,20 +1530,21 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown_0C` | `app/client/co.cpp:741` | untagged neutral name |
 | 1 | `Unknown_6F4E70` | `app/client/co.cpp:767` | untagged neutral name |
 | 1 | `Unknown_6F4F30` | `app/client/co.cpp:776` | untagged neutral name |
-| 1 | `Unknown8CClass` | `app/client/co.cpp:788` | untagged neutral name |
-| 1 | `Unknown_6F5090` | `app/client/co.cpp:788` | untagged neutral name |
-| 1 | `Unknown_18` | `app/client/co.cpp:803` | untagged neutral name |
-| 1 | `Unknown_Find_Valid` | `app/client/co.cpp:834` | neutral: neutral (D10) |
-| 1 | `t` | `app/client/co.cpp:834` | neutral: parameter of Unknown_Find_Valid |
-| 1 | `Unknown_6F51D0` | `app/client/co.cpp:868` | untagged neutral name |
+| 1 | `ClientObjectClass::Unknown_2C` | `app/client/co.cpp:787` | neutral: virtual slot +0x2C, the state's Unknown_10 at the current time (a position?), use not shown |
+| 1 | `Unknown_10` | `app/client/co.cpp:789` | untagged neutral name |
+| 1 | `Unknown8CClass` | `app/client/co.cpp:793` | untagged neutral name |
+| 1 | `Unknown_6F5090` | `app/client/co.cpp:793` | untagged neutral name |
+| 1 | `Unknown_18` | `app/client/co.cpp:808` | untagged neutral name |
+| 1 | `Unknown_Find_Valid` | `app/client/co.cpp:839` | neutral: neutral (D10) |
+| 1 | `t` | `app/client/co.cpp:839` | neutral: parameter of Unknown_Find_Valid |
+| 1 | `Unknown_6F51D0` | `app/client/co.cpp:860` | untagged neutral name |
+| 1 | `ClientObjectClass::Unknown_1C` | `app/client/co.cpp:863` | neutral: virtual slot +0x1C, forwards to the aux data's slot +0x20, use not shown |
 | 1 | `Unknown_6F5140` | `app/client/co.cpp:871` | untagged neutral name |
 | 1 | `Unknown1320` | `app/client/co.cpp:875` | untagged neutral name |
 | 1 | `Unknown_Basset_INI` | `app/client/co.cpp:883` | what it holds |
 | 1 | `Unknown_764030` | `app/client/co.cpp:910` | untagged neutral name |
 | 1 | `Unknown_460880` | `app/client/co.cpp:917` | untagged neutral name |
 | 1 | `Unknown_78` | `app/client/co.cpp:926` | untagged neutral name |
-| 1 | `Unknown_2C` | `app/client/co.cpp:955` | untagged neutral name |
-| 1 | `Unknown_10` | `app/client/co.cpp:957` | untagged neutral name |
 | 1 | `Unknown_6F5850` | `app/client/co.cpp:1001` | untagged neutral name |
 | 1 | `Unknown_6F5880` | `app/client/co.cpp:1008` | untagged neutral name |
 | 1 | `Unknown_6F5A60` | `app/client/co.cpp:1055` | untagged neutral name |
@@ -17602,7 +17602,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown_00` | `app/shared/auxdata/delta_template.h:34` | untagged neutral name |
 | 1 | `UnknownGlobal` | `app/shared/auxdata/delta_time.cpp:15` | untagged neutral name |
 | 1 | `Unknown04` | `app/shared/auxdata/delta_time.cpp:21` | untagged neutral name |
-| 1 | `Unknown_00` | `app/shared/auxdata/delta_time.cpp:84` | untagged neutral name |
+| 1 | `Unknown_00` | `app/shared/auxdata/delta_time.cpp:109` | untagged neutral name |
 | 1 | `Unknown7C` | `app/shared/auxdata/encode.cpp:68` | untagged neutral name |
 | 1 | `Unknown_0C` | `app/shared/auxdata/encode.cpp:239` | untagged neutral name |
 | 1 | `Unknown_04` | `app/shared/auxdata/encode.cpp:540` | untagged neutral name |
@@ -19552,7 +19552,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `Object` | `app/client/client_object_events.h:18` | what it holds |
 | 2 | `Old` | `app/client/client_object_events.h:19` | what it holds |
 | 2 | `New` | `app/client/client_object_events.h:20` | what it holds |
-| 2 | `co.cpp` | `app/client/co.cpp:836` | the class id the handlers test |
+| 2 | `co.cpp` | `app/client/co.cpp:841` | the class id the handlers test |
 | 2 | `DeltaShipClass::Add` | `app/client/co.cpp:1246` | builder |
 | 2 | `narrow` | `app/client/co.cpp:1246` | builder: parameter of DeltaShipClass::Add |
 | 2 | `child` | `app/client/co.cpp:1246` | builder: parameter of DeltaShipClass::Add |
@@ -24153,10 +24153,17 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `DeltaTemplateClass` | `app/shared/auxdata/delta_template.h:27` | d24: by convention (D24) from the client's file delta_template.h |
 | 2 | `DeltaTemplateClass` | `app/shared/auxdata/delta_template.h:56` | builder |
 | 2 | `DurationAccessorClass` | `app/shared/auxdata/delta_time.cpp:70` | describes what it does |
-| 2 | `Make_Accessor` | `app/shared/auxdata/delta_time.cpp:82` | describes what it does |
-| 2 | `ticks` | `app/shared/auxdata/delta_time.cpp:104` | builder: Get_Milliseconds' value |
-| 2 | `now` | `app/shared/auxdata/delta_time.cpp:105` | builder: the wall-clock time |
-| 2 | `seconds` | `app/shared/auxdata/delta_time.cpp:106` | builder: its unit |
+| 2 | `Get` | `app/shared/auxdata/delta_time.cpp:79` | builder: KVAccessorClass's getter |
+| 2 | `zero` | `app/shared/auxdata/delta_time.cpp:81` | builder: the zero time compared against |
+| 2 | `ticks` | `app/shared/auxdata/delta_time.cpp:86` | builder: Get_Milliseconds' value |
+| 2 | `now` | `app/shared/auxdata/delta_time.cpp:87` | builder: the wall-clock time |
+| 2 | `seconds` | `app/shared/auxdata/delta_time.cpp:88` | builder: its unit |
+| 2 | `Set` | `app/shared/auxdata/delta_time.cpp:92` | builder: KVAccessorClass's setter |
+| 2 | `value` | `app/shared/auxdata/delta_time.cpp:92` | builder: parameter of Set |
+| 2 | `ticks` | `app/shared/auxdata/delta_time.cpp:94` | builder: Get_Milliseconds' value |
+| 2 | `now` | `app/shared/auxdata/delta_time.cpp:95` | builder: the wall-clock time |
+| 2 | `Clone` | `app/shared/auxdata/delta_time.cpp:98` | builder: KVAccessorClass's copy |
+| 2 | `Make_Accessor` | `app/shared/auxdata/delta_time.cpp:107` | describes what it does |
 | 2 | `Visit_Breadth_First` | `app/shared/auxdata/delta_visitor.cpp:9` | what it does |
 | 2 | `Queue` | `app/shared/auxdata/delta_visitor.cpp:11` | what it holds |
 | 2 | `child` | `app/shared/auxdata/delta_visitor.cpp:19` | builder |
@@ -30850,8 +30857,8 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 3 | `Value` | `app/shared/auxdata/delta_template.h:74` | agree qwen+sonnet: describes what it does |
 | 3 | `DeltaValueAccessorClass` | `app/shared/auxdata/delta_template.h:118` | agree qwen+sonnet; was DeltaTemplateAccessorClass: describes what it does |
 | 3 | `Owner` | `app/shared/auxdata/delta_template.h:126` | agree qwen+sonnet: describes what it does |
-| 3 | `Duration` | `app/shared/auxdata/delta_time.cpp:78` | agree qwen+sonnet: describes what it does |
-| 3 | `Result` | `app/shared/auxdata/delta_time.cpp:79` | agree qwen+sonnet; was Seconds: describes what it does |
+| 3 | `Duration` | `app/shared/auxdata/delta_time.cpp:103` | agree qwen+sonnet: describes what it does |
+| 3 | `Result` | `app/shared/auxdata/delta_time.cpp:104` | agree qwen+sonnet; was Seconds: describes what it does |
 | 3 | `DeltaQueueVisitorClass` | `app/shared/auxdata/delta_visitor.cpp:6` | agree qwen+sonnet: neutral, what it does (D10) |
 | 3 | `TreeCodecHolderClass::Holder` | `app/shared/auxdata/encode.cpp:469` | agree qwen+sonnet |
 | 3 | `Write` | `app/shared/auxdata/encode.h:63` | agree qwen+sonnet: describes what it does |
