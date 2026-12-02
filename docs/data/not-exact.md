@@ -7,7 +7,7 @@ comment. The function is the next signature after a comment at column 0, otherwi
 above the line (best effort: check the line). Regenerate with `python tools/re/notexact.py`;
 edit the comments in the code, not this file.
 
-205 entries in 116 files.
+204 entries in 115 files.
 
 | File:line | Function | Form | Comment |
 |---|---|---|---|
@@ -70,7 +70,6 @@ edit the comments in the code, not this file.
 | `app/client/inv_render.cpp:178` | `InventoryRenderClass::Update_Render` | marker | NOT EXACT: 0x68C6B0, masked residue 8 (was 27): Get_Roman_Numeral and 0x68EAE0 out of line as the client's through the two layers and one dead read (D272); left: the client releases inv_data through lea ecx,[eax+0x18] and loads level after the release 0x68C6B0 |
 | `app/client/inv_render.cpp:631` | `Unknown68DC20Class::Update_Render` | marker | NOT EXACT: 0x68E360, masked residue 15 rows: register only: ours evaluates the two sound ternaries into eax for one merged call, the client pushes the literals in each branch 0x68E360 |
 | `app/client/inv_render.cpp:1014` | `Unknown68DC20Class::Unknown_28` | marker | NOT EXACT: 0x68F510, 22 rows: the client multiplies by -3600000 and adds; it calls max_size and _Eos in the last append 0x68F510 |
-| `app/client/inv_trade_render.cpp:64` | `InvTradeRenderClass::Update_Render` | marker | NOT EXACT: 0x68FE10, 26 rows: register and block order (the item's name arm sits after the function's last jump in the client) 0x68FE10 |
 | `app/client/line2d.cpp:15` | `Line2DClass::Set` | marker | NOT EXACT: frame only (masked residue 0): the client has no 8-byte end object (end.Y in from's dead parameter slot: frame 0x58, ours 0x5c); scalar x1 / y1 give the frame but VC6 then sinks y1 into dy (7 rows) |
 | `app/client/linebox.cpp:83` | `LineBoxClass::Render` | marker | NOT EXACT: 0.93, scheduling: the client copies -extent.Z for the lower corners later, and loads NumLines before clearing the last loop's counter |
 | `app/client/mainview.cpp:157` | `MainViewClass::MainViewClass` | marker | NOT EXACT 0x50B360: scheduling only (the array-ctor pushes, the 0.5 / 1.0 constants, one register); attempts.csv 0x50B360 |
