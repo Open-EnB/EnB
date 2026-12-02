@@ -147,6 +147,9 @@ before placing (`docs/data/triage.md`).
    landing's naming, conflict, record-loss and stand-in checks without the lock).
 7. Model and approximate tokens used (the coordinator logs them, §4).
 8. The naming pass's lines (the `naming` skill's Report section).
+9. Budget devices (D302: no dead-code spender is ever added; existing ones are logged): each device kept in a function
+   you touched or removed, and any other device added (layer, pragma, kept direct read): function, file:line, kind, what it
+   holds; each kept or added one carries `// device (D302): ...` in the source.
 
 ## 4. Which model runs what (D72, revised by D263)
 

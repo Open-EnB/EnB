@@ -221,9 +221,10 @@ unless `--lever` cites a new row of the table in §3.1.2.
   IB2: inpkeys and the tooltip forms).
 * **Dead spenders (D130) and sweeps:** dead `size()` / `length()` / `c_str()` / accessor reads, `str == ""`, a
   dead find, an unused type test or a user `operator=` assignment spend budget without code. Per call or
-  per callee size: conflicting reports, unresolved. D272 (D130 rescinded): dead code is the client's source
-  when the client's own classes and helpers support it (their real accessors, helpers, members): no cap, no
-  "not the client's" mark; a spender no client form supports stays out. The effect is not monotonic in the
+  per callee size: conflicting reports, unresolved. **D302: never add, move or re-count one in new work** (D130 /
+  D272 reverted): a function exact only with dead code stays parked; mark each existing one you keep `// device
+  (D302): KIND, holds ADDR`, report it, and remove it where nothing is lost. Below, what dead code does is a
+  diagnostic: it says how much budget a missing real form (an accessor, a layer, a statement shape) spends. The effect is not monotonic in the
   count (4 reads 0.91, 5 0.30, 6 exact) and depends on the file's other inlines: sweep every count, don't
   bisect, re-sweep after each structural change. Counts above 6 are diagnostics only (a parked function).
 * **A dead read costs its expansion depth:** a vector's `begin()` is one level, `Get_Size()` (a layer over `size()`) two. Choose the
@@ -261,6 +262,9 @@ unless `--lever` cites a new row of the table in §3.1.2.
   from the tree and can say exact where the tree build is not, so the verify decides.
 
 #### 3.1.2 Look up by symptom
+
+**D302:** rows and bullets that fix a residue with dead reads, dead finds or dead Peeks describe what the budget does;
+they are not fixes for new work. Use them to size the missing real form; never land them.
 
 Find the row for what `explain.py` or the diff shows; the bullets after the table add detail per class.
 
