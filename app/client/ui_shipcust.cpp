@@ -2150,9 +2150,9 @@ void ShipCustomizeInterface::Unknown_628420()
 
 
 // @0x6288C0
-bool ShipCustomizeInterface::Unknown_78(void *packet)
+bool ShipCustomizeInterface::Unknown_78(GlobalErrorPacketClass *packet)
 {
-	if (((GlobalErrorPacketClass *)packet)->Unknown0C == 6 && ((GlobalErrorPacketClass *)packet)->Error == 0x11) {
+	if (packet->Unknown0C == 6 && packet->Error == 0x11) {
 		Unknown_Debug_Print("BAD SHIP NAME");
 	}
 	return(true);

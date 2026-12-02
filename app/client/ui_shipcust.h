@@ -77,7 +77,7 @@ public:
 	virtual ~ShipCustomizeInterface();				// 0x622B90 (0x622A30 the deleting one)
 	virtual void Unknown_60();						// +0x60 0x622FC0 (every frame)
 	virtual bool Process_Input(int key);				// +0x68 0x623080 (the events)  // NAME 2 d24 [key 3 agree]: InterfaceClass's / override of the NAME 5 virtual
-	virtual bool Unknown_78(void *packet);				// +0x78 0x6288C0 (the global error packet: 'BAD SHIP NAME')  // NAME 1 [packet 2]: a GlobalErrorPacketClass *, LoginTaskClass::Handle_Global_Error 0x76B000 passes it
+	virtual bool Unknown_78(GlobalErrorPacketClass *packet);				// +0x78 0x6288C0 (the global error packet: 'BAD SHIP NAME')  // NAME 1 [packet 2]: a GlobalErrorPacketClass *, LoginTaskClass::Handle_Global_Error 0x76B000 passes it
 
 	void Unknown_624270();							// 0x624270 (the frame: held buttons, a tab change, leaving; G_ASSERT l.1223)
 	void Unknown_6249D0(bool on);					// 0x6249D0 (the gadgets on or off, their texts dimmed)  // NAME 3 agree qwen+sonnet [on]: neutral
