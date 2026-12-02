@@ -229,7 +229,7 @@ void CameraManagerClass::Unknown_7998B0(int id)
 
 
 
-static inline int Camera_Target_ID(SpaceClientClass *client) { return(client->TractorTargetID); }	// NAME 3 agree qwen+sonnet: neutral (D10): one inline layer at 0x799E40's bit 15 lookup (its Get_Avatar / Unknown_24 vtable registers, workflow.md 3.1.2 off-by-one rotation)
+// (0x799E40's bit 15 lookup reads the tractor target through the inline SpaceClientClass::Get_Tractor_Target_ID: one inline layer, its Get_Avatar / Unknown_24 vtable registers, workflow.md 3.1.2 off-by-one rotation)
 
 // 0x799DA0
 bool CameraManagerClass::Unknown_799DA0(int *new_state, int state)
@@ -358,7 +358,7 @@ void CameraManagerClass::Unknown_799E40()
 		Unknown_799DA0(&new_state, 1);
 	} else if (Unknown_79B330(15)) {
 		if (!Client->Unknown_74D730()) {
-			ClientObjectClass *target = Client->Find_Object(Camera_Target_ID(Client));
+			ClientObjectClass *target = Client->Find_Object(Client->Get_Tractor_Target_ID());	// NAME 2 builder: the tractor target
 			ClientObjectClass *avatar = Client->Get_Avatar();
 			if (target && avatar) {
 				Vector3 target_pos = target->Unknown_24(); Vector3 diff = target_pos - avatar->Unknown_24();

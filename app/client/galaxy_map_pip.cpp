@@ -39,7 +39,7 @@ template<class C> static inline C *Unknown_Find_Inner(DeltaContainer *root, cons
 	if (!t) return(NULL); return(t);
 }
 
-static inline GalaxyMapClient *Get_Galaxy_Map(SpaceClientClass *client) { return(client->GalaxyMap); }	// NAME 3 agree qwen+sonnet [client 3 agree]; was Unknown_Map: neutral (D10)
+// (the constructor reads the galaxy map through the inline SpaceClientClass::Get_Galaxy_Map)
 template<class C> inline C *Unknown_Find_Valid(DeltaContainer *root, const AuxDataName &name) { C *t = Unknown_Find_Inner<C>(root, name); root->Children.size(); if (!t || !t->Is_Valid()) return(NULL); return(t); }	// NAME 1 neutral [t 1]: neutral (D10): avatar_pip.cpp's
 
 // @0x53F390
@@ -51,7 +51,7 @@ GalaxyMapPIPClass::GalaxyMapPIPClass(SpaceClientClass *client) :
 	EaseSpeed(-1.0f)
 {
 	Unknown_BE67BC->Load("fc_radar.ini");
-	Renderer = new GalaxyMapRendererClass(Get_Galaxy_Map(client));
+	Renderer = new GalaxyMapRendererClass(client->Get_Galaxy_Map());
 	ArgvClass args(false, false);
 	if (args.Find("-GALAXY_MAP_DEBUG")) {
 		Debug = true;

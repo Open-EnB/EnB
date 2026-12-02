@@ -990,7 +990,7 @@ public:
 	VerbManagerClass *VerbManager;						// +0x1294 Init  // NAME 2 d24: its file's
 	RefCountPtr<TalkTreeInterface> Unknown1298;		// +0x1298 Init: Unknown129C's object (the starbase view's 0x69F8F0: its +0x190)
 	RefCountPtr<SpaceTalkTreeInterface> Unknown129C;		// +0x129C Init
-	GalaxyMapClient *GalaxyMap;					// +0x12A0 Init  // NAME 2 d24: its file's
+	GalaxyMapClient *GalaxyMap;	GalaxyMapClient *Get_Galaxy_Map() { return(GalaxyMap); }	// +0x12A0 Init; the getter: galaxy_map_pip.cpp's 0x53F390 reads it through it  // NAME 2 builder [GalaxyMap 2 d24: its file's, Get_Galaxy_Map 2 builder: what it returns]
 	ClientObjectClass *Get_Target();	TargetSelectClass *Targeting;	// 0x744FE0: the main view's slot +0x5C (targeting.cpp)  // NAME 2: what it returns; +0x12A4 Init  // NAME 2: the asserts'
 	CameraManagerClass *CameraManager;					// +0x12A8 Init  // NAME 2 d24: its file's
 	int Unknown12AC;									// +0x12AC (the constructor leaves it)
@@ -1032,7 +1032,7 @@ public:
 	std::hash_map<unsigned, AvatarClass *> Unknown1394;	// +0x1394 keyed by game id (0x756820: the debug object's)
 	int DockTargetID;									// +0x13AC	// NAME 3 agree qwen+sonnet; was Unknown13AC
 	int Unknown13B0;									// +0x13B0
-	int TractorTargetID;									// +0x13B4	// NAME 3 agree qwen+sonnet; was Unknown13B4
+	int TractorTargetID;	int Get_Tractor_Target_ID() { return(TractorTargetID); }	// +0x13B4; the getter: one inline layer at camera_manager.cpp's 0x799E40 bit 15 lookup (its Get_Avatar / Unknown_24 vtable registers)	// NAME 3 agree qwen+sonnet [TractorTargetID 3 agree, Get_Tractor_Target_ID 2 builder]; was Unknown13B4
 	int LandTargetID;									// +0x13B8	// NAME 3 agree qwen+sonnet; was Unknown13B8
 	int Unknown13BC;									// +0x13BC
 	bool Unknown13C0;									// +0x13C0
