@@ -1,0 +1,41 @@
+{
+  "base_revision": "0117df124ca2c3a31b0eb7dc11e377d5004c6b5b",
+  "before_pairs": 43175,
+  "after_pairs": 43176,
+  "comparison": {
+    "gained": [
+      [
+        "app",
+        "rs_track",
+        "0x462760"
+      ]
+    ],
+    "raw_lost": [],
+    "lost": [],
+    "corrected": [],
+    "pad_held": [],
+    "moves": [],
+    "outright": [],
+    "symbol_gained": [],
+    "symbol_lost": []
+  },
+  "baseline_result": "/home/dev/Projects/EnB/.git/local-vc6-preflight/cache/builds/b0162e27a6bb665ae1efe6e1fa5ecfa1fc5ede9a5bfc1b395fe3b3a071ff8071/result.json",
+  "candidate_result": "/home/dev/Projects/EnB/.work/claim-404/metadata-result/result.json",
+  "source_sha256": {
+    "app/shared/rs_track.cpp": "d458405cd3b4d106d70f4f4c21074d6a85bc789601c76fa0526d5cec86ccf90e",
+    "app/shared/rs_track.h": "0ca5fa384594c402894ccc924b7821bc9373a21ad1dd849cb72075faf2b63d2d"
+  },
+  "metadata_artifacts": {
+    "tree": "/home/dev/Projects/EnB/.work/claim-404/metadata-tree",
+    "updated": [
+      {
+        "path": "docs/data/imports/app/rs_track.json",
+        "sha256": "ad0303c08a9d48c24fd28330957a72f0a8e40b2b1917317da5391e7fa1493d64"
+      }
+    ],
+    "removed": [],
+    "document_regeneration": false,
+    "scope": "Canonical ledger.save_state and verify.save_called outputs; no working-tree updates."
+  },
+  "precommit_staging": "All760app sources freshly compiled with canonical flags/includes/source alias; no baseline object reuse. Final committed preflight separately compiles1049registered sources."
+}

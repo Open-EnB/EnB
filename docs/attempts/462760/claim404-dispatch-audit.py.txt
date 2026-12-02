@@ -1,0 +1,213 @@
+"""Read-only dispatch proof for claim 404. Writes only the requested receipt.
+
+Requires the project's native matching venv and the checked retail client. This
+audits the dispatch chain and fixed construction bytes, not the complete create
+function's relocation or EH graph, or preservation of the other object pairs.
+"""
+import argparse
+import hashlib
+import json
+import os
+import struct
+import sys
+from pathlib import Path
+
+ROOT = Path('/home/dev/Projects/EnB')
+sys.path.insert(0, str(ROOT / 'tools/re'))
+os.environ.setdefault('ENB_RETAIL_INSTALL', '/home/dev/Games/earth-and-beyond/prefix/drive_c/Program Files (x86)/EA GAMES/Earth & Beyond')
+from clientimage import ClientImage
+from objmatch import CoffObject, object_unwind
+from capstone import Cs, CS_ARCH_X86, CS_MODE_32
+from capstone.x86 import X86_OP_REG, X86_OP_IMM, X86_OP_MEM, X86_REG_EAX, X86_REG_ECX, X86_REG_INVALID
+
+TARGET = '?Remove_Culling_Object@RsTrackClass@@QAEXXZ'
+CREATE = '?Create_Culling_Object@RsTrackClass@@QAEXXZ'
+VTABLE = '??_7Unknown462690Class@@6B@'
+DELETE = '?Delete_This@RefCountClass@@UAEXXZ'
+VECTOR_DTOR = '??_EUnknown462690Class@@UAEPAXI@Z'
+SCALAR_DTOR = '??_GUnknown462690Class@@UAEPAXI@Z'
+
+
+def sha(path):
+    return hashlib.sha256(Path(path).read_bytes()).hexdigest()
+
+
+def require(value, message):
+    if not value:
+        raise ValueError(message)
+
+
+def main():
+    p = argparse.ArgumentParser(description=__doc__)
+    p.add_argument('object')
+    p.add_argument('--matches', required=True)
+    p.add_argument('--source', required=True)
+    p.add_argument('--out', required=True)
+    args = p.parse_args()
+    obj = CoffObject(args.object)
+    img = ClientImage()
+    matches = json.loads(Path(args.matches).read_text())
+    funcs = {f[0]: f for f in obj.functions()}
+    md = Cs(CS_ARCH_X86, CS_MODE_32)
+    md.detail = True
+
+    def row(name, address):
+        rows = [r for r in matches if r.get('symbol') == name and r.get('object', '').lower() == Path(args.object).name.lower() and r.get('status') == 'exact' and hex(address).upper() in [x.upper() for x in r.get('addresses', [])]]
+        require(len(rows) == 1, 'missing or ambiguous exact match for ' + name)
+        return rows[0]
+
+    def raw(sec, offset, size):
+        start = obj.sections[sec]['raw'] + offset
+        return obj.data[start:start + size]
+
+    def retail(va, size):
+        start = img.offset(va)
+        require(start is not None, 'retail VA outside image')
+        return img.data[start:start + size]
+
+    def body(name, address, exact=False):
+        r = row(name, address)
+        require(name in funcs, 'missing object function ' + name)
+        _, sec, start, end = funcs[name]
+        length = obj.pattern(sec, start, end)[2]
+        require(length == r['length'], 'object length differs from match')
+        built = bytearray(raw(sec, start, length))
+        original = retail(address, length)
+        rels = obj.reloc_targets(sec, start, length)
+        if exact:
+            require(not rels, 'unexpected relocations in ' + name)
+        else:
+            for off, width, _, _, _ in rels:
+                built[off:off + width] = original[off:off + width]
+        require(bytes(built) == original, 'fixed bytes differ: ' + name)
+        return sec, start, length, rels
+
+    def instructions(address, length):
+        ins = list(md.disasm(retail(address, length), address))
+        require(sum(x.size for x in ins) == length, 'incomplete instruction decoding')
+        return ins
+
+    def reg(op, value):
+        return op.type == X86_OP_REG and op.reg == value
+
+    def imm(op, value):
+        return op.type == X86_OP_IMM and op.imm == value
+
+    def mem(op, base, displacement):
+        return (op.type == X86_OP_MEM and op.mem.base == base and
+                op.mem.index == X86_REG_INVALID and op.mem.disp == displacement)
+
+    def one(ins, predicate, description):
+        found = [x for x in ins if predicate(x)]
+        require(len(found) == 1, 'missing or ambiguous ' + description)
+        return found[0]
+
+    def mov(ins, destination, source):
+        return ins.mnemonic == 'mov' and len(ins.operands) == 2 and destination(ins.operands[0]) and source(ins.operands[1])
+
+    def r(value):
+        return lambda op: reg(op, value)
+
+    def m(base, displacement):
+        return lambda op: mem(op, base, displacement)
+
+    def value(number):
+        return lambda op: imm(op, number)
+
+    def relocation_at_immediate(relocations, function_va, ins, name, kind):
+        require(ins.imm_size == 4, 'expected 32-bit relocated immediate')
+        offset = ins.address - function_va + ins.imm_offset
+        rel = [x for x in relocations if x[0] == offset]
+        require(len(rel) == 1 and rel[0][1:3] == (4, kind) and rel[0][3]['name'] == name and rel[0][4] == bytes(4), 'relocation or addend mismatch: ' + name)
+        return rel[0]
+
+    target = body(TARGET, 0x462760, exact=True)
+    require(target[2] == 38 and object_unwind(obj, target[0], target[1], target[2]) is None, 'target size or EH differs')
+    ti = instructions(0x462760, target[2])
+    load = one(ti, lambda x: x.mnemonic == 'mov' and len(x.operands) == 2 and reg(x.operands[0], X86_REG_ECX) and x.operands[1].type == X86_OP_MEM and x.operands[1].mem.disp == 0xd0 and x.operands[1].mem.index == X86_REG_INVALID, 'owner field load')
+    owner = load.operands[1].mem.base
+    save_owner = one(ti, lambda x: mov(x, r(owner), r(X86_REG_ECX)), 'owner receiver save')
+    clear = one(ti, lambda x: mov(x, m(owner, 0xd0), value(0)), 'owner field clear')
+    ref_read = one(ti, lambda x: x.mnemonic == 'mov' and len(x.operands) == 2 and x.operands[0].type == X86_OP_REG and mem(x.operands[1], X86_REG_ECX, 4), 'reference count read')
+    counter = ref_read.operands[0].reg
+    decrement = one(ti, lambda x: x.mnemonic == 'dec' and len(x.operands) == 1 and reg(x.operands[0], counter), 'reference count decrement')
+    ref_write = one(ti, lambda x: mov(x, m(X86_REG_ECX, 4), r(counter)), 'reference count write')
+    table_read = one(ti, lambda x: x.mnemonic == 'mov' and len(x.operands) == 2 and x.operands[0].type == X86_OP_REG and mem(x.operands[1], X86_REG_ECX, 0), 'receiver vtable read')
+    table_reg = table_read.operands[0].reg
+    indirect = one(ti, lambda x: x.mnemonic == 'call' and len(x.operands) == 1 and mem(x.operands[0], table_reg, 0), 'slot 0 call')
+    require(sum(x.mnemonic == 'call' for x in ti) == 1, 'unexpected target call')
+    require(save_owner.address < load.address < ref_read.address < decrement.address < ref_write.address < table_read.address < indirect.address < clear.address, 'target data flow ordering differs')
+    null_test = one(ti, lambda x: x.mnemonic == 'test' and len(x.operands) == 2 and reg(x.operands[0], X86_REG_ECX) and reg(x.operands[1], X86_REG_ECX), 'receiver null test')
+    null_branch = one(ti, lambda x: x.mnemonic in ('je', 'jz') and x.address > null_test.address and len(x.operands) == 1 and x.operands[0].type == X86_OP_IMM, 'receiver null branch')
+    nonzero_branch = one(ti, lambda x: x.mnemonic in ('jne', 'jnz') and len(x.operands) == 1 and imm(x.operands[0], clear.address), 'nonzero reference branch')
+    returns = [x for x in ti if x.mnemonic == 'ret']
+    require(len(returns) == 1 and load.address < null_test.address < null_branch.address < ref_read.address and clear.address < null_branch.operands[0].imm <= returns[0].address and ref_write.address < nonzero_branch.address < table_read.address, 'target branch flow differs')
+    require(ti.index(null_branch) == ti.index(null_test) + 1 and ti.index(ref_write) == ti.index(decrement) + 1 and ti.index(nonzero_branch) == ti.index(ref_write) + 1, 'reference/null branch flags differ')
+    require(all(X86_REG_ECX not in x.regs_access()[1] for x in ti[ti.index(load) + 1:ti.index(indirect)]), 'target changes the virtual call receiver')
+
+    create = body(CREATE, 0x462690)
+    require(create[2] == 146, 'unexpected create length')
+    ci = instructions(0x462690, create[2])
+    install = one(ci, lambda x: x.mnemonic == 'mov' and len(x.operands) == 2 and x.operands[0].type == X86_OP_MEM and x.operands[0].mem.disp == 0 and x.operands[0].mem.index == X86_REG_INVALID and imm(x.operands[1], 0xae871c), 'vtable installation')
+    instance = install.operands[0].mem.base
+    rel = relocation_at_immediate(create[3], 0x462690, install, VTABLE, 6)
+    require(img.u32(0x462690 + rel[0]) == 0xae871c, 'create does not install expected retail vtable')
+    owner_store = one(ci, lambda x: x.mnemonic == 'mov' and len(x.operands) == 2 and x.operands[0].type == X86_OP_MEM and x.operands[0].mem.disp == 0xd0 and x.operands[0].mem.index == X86_REG_INVALID and reg(x.operands[1], instance), 'constructed object owner field store')
+    create_owner = owner_store.operands[0].mem.base
+    owner_save = one(ci, lambda x: mov(x, r(create_owner), r(X86_REG_ECX)), 'create owner receiver save')
+    allocation_result = one(ci, lambda x: mov(x, r(instance), r(X86_REG_EAX)), 'allocation result')
+    alloc_size = one(ci, lambda x: x.mnemonic == 'push' and len(x.operands) == 1 and imm(x.operands[0], 0x30), 'allocation size')
+    alloc_call = one(ci, lambda x: x.mnemonic == 'call' and len(x.operands) == 1 and x.operands[0].type == X86_OP_IMM and alloc_size.address < x.address < allocation_result.address, 'allocator call')
+    relocation_at_immediate(create[3], 0x462690, alloc_call, '??2@YAPAXI@Z', 20)
+    constructor = one(ci, lambda x: x.mnemonic == 'call' and len(x.operands) == 1 and imm(x.operands[0], 0x8c8d70), 'CullableClass constructor call')
+    relocation_at_immediate(create[3], 0x462690, constructor, '??0CullableClass@@QAE@XZ', 20)
+    ctor_receiver = one(ci, lambda x: mov(x, r(X86_REG_ECX), r(instance)) and allocation_result.address < x.address < constructor.address, 'constructor receiver')
+    require(owner_save.address < alloc_size.address < alloc_call.address < allocation_result.address < ctor_receiver.address < constructor.address < install.address < owner_store.address, 'construction data flow ordering differs')
+    v = rel[3]
+    require(v['section'] > 0, 'vtable symbol undefined')
+    vr = obj.reloc_targets(v['section'] - 1, v['value'], 8)
+    require([(r[0], r[1], r[2], r[3]['name'], r[4]) for r in vr] == [(0, 4, 6, DELETE, bytes(4)), (4, 4, 6, VECTOR_DTOR, bytes(4))], 'object vtable relocations differ')
+
+    # COFF weak external's auxiliary record supplies the actual vector->scalar
+    # deleting-destructor alias; do not infer it from the decorated names.
+    weak = vr[1][3]
+    require(weak['section'] == 0 and weak['class'] == 105, 'slot +4 is not a weak external')
+    symptr = struct.unpack_from('<I', obj.data, 8)[0]
+    aux = symptr + 18 * (weak['index'] + 1)
+    alias_index, characteristics = struct.unpack_from('<II', obj.data, aux)
+    alias = obj.symbol_at(alias_index)
+    require(characteristics == 2 and alias and alias['name'] == SCALAR_DTOR, 'weak external does not alias scalar destructor')
+
+    thunk = img.incremental_thunks()
+    slot0, slot4 = img.u32(0xae871c), img.u32(0xae8720)
+    require(slot0 in thunk and thunk[slot0] == 0x45cc10, 'retail slot 0 does not resolve to Delete_This')
+    require(slot4 in thunk and thunk[slot4] == 0x463410, 'retail slot +4 does not resolve to scalar destructor')
+    delete = body(DELETE, 0x45cc10, exact=True)
+    require(delete[2] == 12, 'unexpected Delete_This length')
+    di = instructions(0x45cc10, delete[2])
+    delete_table = one(di, lambda x: x.mnemonic == 'mov' and len(x.operands) == 2 and x.operands[0].type == X86_OP_REG and mem(x.operands[1], X86_REG_ECX, 0), 'Delete_This vtable read')
+    flag = one(di, lambda x: x.mnemonic == 'push' and len(x.operands) == 1 and imm(x.operands[0], 1), 'deletion flag')
+    delete_call = one(di, lambda x: x.mnemonic == 'call' and len(x.operands) == 1 and mem(x.operands[0], delete_table.operands[0].reg, 4), 'deleting destructor call')
+    require(sum(x.mnemonic == 'call' for x in di) == 1 and delete_table.address < flag.address < delete_call.address, 'Delete_This call or flag ordering differs')
+    require(not any(x.mnemonic == 'mov' and len(x.operands) == 2 and reg(x.operands[0], X86_REG_ECX) for x in di), 'Delete_This changes the receiver')
+    destructor = body(SCALAR_DTOR, 0x463410)
+    require(destructor[2] == 30, 'unexpected deleting destructor length')
+
+    receipt = {
+        'result': 'pass', 'script_sha256': sha(__file__), 'object_sha256': sha(args.object), 'source_sha256': sha(args.source),
+        'matches_sha256': sha(args.matches), 'retail_sha256': hashlib.sha256(img.data).hexdigest(),
+        'target': '0x462760', 'target_bytes_equal_unmasked': target[2], 'target_relocations': 0, 'target_eh': False,
+        'create': '0x462690', 'create_fixed_bytes_equal': True,
+        'create_vtable_relocation': VTABLE, 'retail_vtable': '0xAE871C',
+        'slot_0_symbol': DELETE, 'slot_0_thunk': hex(slot0), 'slot_0_target': hex(thunk[slot0]),
+        'slot_4_weak_symbol': VECTOR_DTOR, 'slot_4_weak_alias': alias['name'],
+        'slot_4_thunk': hex(slot4), 'slot_4_target': hex(thunk[slot4]),
+        'receiver_and_deletion_flag_verified': True,
+        'limits': 'Source hash identifies the supplied source but does not establish how the object was built. Create and scalar destructor fixed bytes are checked with relocation fields masked; their complete relocations, exception graph, other pairs, consumer builds and hosted verification require separate audits.'
+    }
+    Path(args.out).write_text(json.dumps(receipt, indent=2) + '\n')
+    print('PASS: target, creation anchor, object/retail vtable, receiver and deletion flag')
+
+
+if __name__ == '__main__':
+    main()

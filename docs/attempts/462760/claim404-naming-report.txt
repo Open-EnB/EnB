@@ -1,0 +1,9 @@
+New Remove_Culling_Object:2builder description, no client spelling claim.
+Public candidate thunk signature misses its fixed oracle window; standard
+builder tryname tool says not testable/no decorated name of ours to vary.
+Raised existing CullingObject field to5assert: client expression CullingObject
+!=0 at462530, actual payloadB715E8 independently checked against source.
+No field rename, no new parameters/locals, no placeholders in new function.
+Unrelated RsTrack members and existing projection methods/scores unchanged.
+Shared header declaration/tag coordinator-owned; no layout/vtable changes.
+Changed-line census0untagged, names0malformed; no census false positives.

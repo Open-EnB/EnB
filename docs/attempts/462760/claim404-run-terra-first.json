@@ -1,0 +1,46 @@
+{
+  "format": "claim-source-replay-v1",
+  "target": "0x462760",
+  "classification": "precompile guard failure, not compiled",
+  "source_provenance": {
+    "run": "terra-first",
+    "base_revision": "0117df124ca2c3a31b0eb7dc11e377d5004c6b5b",
+    "inputs": [
+      {
+        "unit": "app/shared/rs_track.cpp",
+        "base_sha256": "d3d9863459d6435ae6ee1f2643a2c7ae6b6dbc065f2139efa0c8774ef46e2a46",
+        "input_sha256": "f1c0cff8b0aaca579fa7410a23461800f24bc470f12851cd5a75265cbba3c380",
+        "edits": [
+          {
+            "start": 2833,
+            "end": 2843,
+            "text": ""
+          },
+          {
+            "start": 25065,
+            "end": 25065,
+            "text": "// 0x462760\nvoid RsTrackClass::Remove_Culling_Object()\n{\n\tif (CullingObject != NULL) {\n\t\tCullingObject->Release_Ref();\n\t\tCullingObject = NULL;\n\t}\n}\n\n\n"
+          },
+          {
+            "start": 25293,
+            "end": 25386,
+            "text": "**\tRenderObjClass copies 0x4627A0-0x463340, and the header's inline copies 0x4633A0-0x463490\n"
+          }
+        ]
+      },
+      {
+        "unit": "app/shared/rs_track.h",
+        "base_sha256": "a6b576007c603b6db265e4972b6a1740347c37ba8b588d8bc14b5c03c31b76eb",
+        "input_sha256": "12d050db9184474ca291b0f3efca1dc7351c92725844244725ebba91fa295c48",
+        "edits": [
+          {
+            "start": 24121,
+            "end": 24122,
+            "text": "\tvoid Remove_Culling_Object(); // 0x462760  // NAME 2 builder\n"
+          }
+        ]
+      }
+    ],
+    "replay_verified": true
+  }
+}

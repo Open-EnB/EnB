@@ -7,10 +7,10 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 
 | Score | Meaning | Names | Of them in the old form |
 |---|---|---|---|
-| 5 | the client names it (a string, RTTI, an assert, `__FILE__`, the thunk order) | 1375 | 663 |
+| 5 | the client names it (a string, RTTI, an assert, `__FILE__`, the thunk order) | 1376 | 663 |
 | 4 | unused | 0 | 0 |
 | 3 | two models agree, and the name follows the conventions | 6353 | 0 |
-| 2 | one namer's description of what it is or does | 5774 | 3259 |
+| 2 | one namer's description of what it is or does | 5775 | 3259 |
 | 1 | does not describe: a placeholder, a filler name (untagged declarations score 1 too: declcensus.py) | 18961 | 5375 |
 
 ## For review (score 3 and below)
@@ -18553,8 +18553,8 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `RsTrackClass::Unknown_1D4` | `app/shared/rs_track.cpp:1140` | neutral: the header's |
 | 1 | `Unknown_462530` | `app/shared/rs_track.cpp:1280` | untagged neutral name |
 | 1 | `Unknown45DC80Class` | `app/shared/rs_track.cpp:1287` | untagged neutral name |
-| 1 | `Unknown462690Class` | `app/shared/rs_track.cpp:1312` | neutral (D10) |
-| 1 | `owner` | `app/shared/rs_track.cpp:1315` | neutral |
+| 1 | `Unknown462690Class` | `app/shared/rs_track.cpp:1306` | neutral (D10) |
+| 1 | `owner` | `app/shared/rs_track.cpp:1309` | neutral |
 | 1 | `ini` | `app/shared/rs_track.h:29` | neutral |
 | 1 | `section` | `app/shared/rs_track.h:29` | neutral |
 | 1 | `factory` | `app/shared/rs_track.h:29` | neutral |
@@ -24451,6 +24451,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `message` | `app/shared/rs_track.h:280` | builder: parameter of Unknown_1D8 |
 | 2 | `def` | `app/shared/rs_track.h:296` | builder: parameter of Create_Projection_Source |
 | 2 | `manager` | `app/shared/rs_track.h:296` | builder: parameter of Create_Projection_Source |
+| 2 | `Remove_Culling_Object` | `app/shared/rs_track.h:301` | builder |
 | 2 | `Line` | `app/shared/segline_create.h:25` | builder: the FAIL_IF '!Line' |
 | 2 | `Random` | `app/shared/selector.cpp:9` | the generator every selector rolls (0xBE3538, its initialiser 0x49FA80) |
 | 2 | `selector.h` | `app/shared/selector.h:4` | builder: provisional header name for selector.cpp |
@@ -30841,8 +30842,8 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 3 | `sound` | `app/shared/rs_sound.h:27` | agree: parameter of Set_Sound_Name |
 | 3 | `SoundName` | `app/shared/rs_sound.h:31` | agree qwen+sonnet: rs.ini's SOUND |
 | 3 | `Sound` | `app/shared/rs_sound.h:32` | agree qwen+sonnet: Play_3D_Sound's |
-| 3 | `Owner` | `app/shared/rs_track.cpp:1317` | agree qwen+sonnet: neutral (D10) |
-| 3 | `Flags` | `app/shared/rs_track.cpp:1318` | agree qwen+sonnet; was Unknown2C: neutral (D10) |
+| 3 | `Owner` | `app/shared/rs_track.cpp:1310` | agree qwen+sonnet: neutral (D10) |
+| 3 | `Flags` | `app/shared/rs_track.cpp:1311` | agree qwen+sonnet; was Unknown2C: neutral (D10) |
 | 3 | `buffer` | `app/shared/rs_track.h:36` | agree qwen+sonnet: neutral |
 | 3 | `filename` | `app/shared/rs_track.h:37` | agree qwen+sonnet: neutral |
 | 3 | `buffer` | `app/shared/rs_track.h:38` | agree qwen+sonnet |
@@ -31114,7 +31115,7 @@ The thunk order: retail's decorated name hashes into its slot of LINK's thunk ta
 
 | Evidence | Names |
 |---|---|
-| assert | 12 |
+| assert | 13 |
 | kind not stated (old form) | 663 |
 | rtti | 2 |
 | string | 6 |
