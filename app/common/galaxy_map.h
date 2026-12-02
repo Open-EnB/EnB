@@ -218,7 +218,7 @@ public:
 	virtual void Write(LinearBuffer *buffer);								// +0x10 0x8388E0
 	virtual GalaxyMapSectorClass *As_Sector() { return(this); }				// +0x18 0x838440
 	virtual int Get_Hash_ID() { return(HashID); }								// +0x24 0x838460
-
+	int Get_System_ID() { return(Unknown10); }									// inline: 0x7AB6D0 finds the sector's system by it (the find's key copy is the client's only with the accessor)  // NAME 2 builder: the key into the render map's systems
 	void Set(int hash_id, int unknown10, const std::string &name, int unknown24, const Vector3 &unknown28, int unused);	// 0x8385F0 (no caller; ret 0x18: a sixth argument it never reads)  // NAME 1 [Set, hash_id, name]: as the system's
 	static RefCountPtr<GalaxyMapSectorClass> Create();						// 0x8383B0 (galaxy_map_client.cpp's 0x7A50A0)  // NAME 2: as the system's
 

@@ -1367,18 +1367,18 @@ inline void GalaxyMapRenderSectorClass::Release_Item()
 	Data = NULL;
 }
 
-// NOT EXACT: order-only (the frame is the client's with the colour at function scope; the key's copy and the iterator sit in each other's slots)
+// 0x7AB6D0: the key through the sector's inline Get_System_ID and the early return give the client's find call and registers
 bool GalaxyMapRenderSectorClass::Unknown_7AB6D0(RenderSystemsType &systems, bool explored)
 {
 	Explored = explored;
 	RefCountPtr<GalaxyMapRenderSystemClass> system; Vector3 color;
-	if (Find_Item(system, systems, Data->Unknown10)) {
-		System = system;
-		system->Sectors.push_back(Create_Peek(this));
-		Set_Color(Get_Color(color, false));
-		return(true);
+	if (!Find_Item(system, systems, Data->Get_System_ID())) {
+		return(false);
 	}
-	return(false);
+	System = system;
+	system->Sectors.push_back(Create_Peek(this));
+	Set_Color(Get_Color(color, false));
+	return(true);
 }
 
 
