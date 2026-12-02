@@ -10,8 +10,8 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 5 | the client names it (a string, RTTI, an assert, `__FILE__`, the thunk order) | 1534 | 658 |
 | 4 | unused | 0 | 0 |
 | 3 | two models agree, and the name follows the conventions | 6348 | 0 |
-| 2 | one namer's description of what it is or does | 6390 | 3229 |
-| 1 | does not describe: a placeholder, a filler name (untagged declarations score 1 too: declcensus.py) | 18848 | 5272 |
+| 2 | one namer's description of what it is or does | 6401 | 3229 |
+| 1 | does not describe: a placeholder, a filler name (untagged declarations score 1 too: declcensus.py) | 18856 | 5268 |
 
 ## For review (score 3 and below)
 
@@ -4928,8 +4928,8 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown168` | `app/client/mclient.cpp:206` | untagged neutral name |
 | 1 | `Unknown164` | `app/client/mclient.cpp:225` | untagged neutral name |
 | 1 | `Unknown_18` | `app/client/mclient.cpp:237` | untagged neutral name |
-| 1 | `Unknown_54` | `app/client/mclient.cpp:265` | untagged neutral name |
-| 1 | `Unknown_802930` | `app/client/mclient.cpp:285` | untagged neutral name |
+| 1 | `Unknown_54` | `app/client/mclient.cpp:262` | untagged neutral name |
+| 1 | `Unknown_802930` | `app/client/mclient.cpp:281` | untagged neutral name |
 | 1 | `mclient.h` | `app/client/mclient.h:3` | header name assumed from the file |
 | 1 | `task` | `app/client/mclient.h:13` | neutral: parameter of MovieClientClass |
 | 1 | `kernel` | `app/client/mclient.h:13` | neutral: parameter of MovieClientClass |
@@ -10757,15 +10757,21 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `loop` | `app/client/ui_mesh.h:40` | neutral |
 | 1 | `a..d` | `app/client/ui_mesh.h:40` | neutral |
 | 1 | `Unknown_5B8DF0` | `app/client/ui_mesh.h:40` | untagged neutral name |
-| 1 | `slot` | `app/client/ui_mesh.h:41` | neutral |
-| 1 | `id` | `app/client/ui_mesh.h:41` | neutral |
-| 1 | `loop` | `app/client/ui_mesh.h:41` | neutral |
-| 1 | `a..d` | `app/client/ui_mesh.h:41` | neutral |
-| 1 | `Unknown_5B8EE0` | `app/client/ui_mesh.h:41` | untagged neutral name |
+| 1 | `Unknown_5B8EE0` | `app/client/ui_mesh.h:41` | neutral: Queue_Morph_Animation's by-name twin (Queue_Animation proposed; a..d are UIAnimProcessClass's delete_self, reverse, start_frame, end_frame) |
+| 1 | `slot` | `app/client/ui_mesh.h:41` | neutral: parameter of Unknown_5B8EE0 |
+| 1 | `id` | `app/client/ui_mesh.h:41` | neutral: parameter of Unknown_5B8EE0 |
+| 1 | `loop` | `app/client/ui_mesh.h:41` | neutral: parameter of Unknown_5B8EE0 |
+| 1 | `a` | `app/client/ui_mesh.h:41` | neutral: parameter of Unknown_5B8EE0 |
+| 1 | `b` | `app/client/ui_mesh.h:41` | neutral: parameter of Unknown_5B8EE0 |
+| 1 | `c` | `app/client/ui_mesh.h:41` | neutral: parameter of Unknown_5B8EE0 |
+| 1 | `d` | `app/client/ui_mesh.h:41` | neutral: parameter of Unknown_5B8EE0 |
 | 1 | `slot` | `app/client/ui_mesh.h:42` | neutral: parameter of Queue_Morph_Animation |
 | 1 | `id` | `app/client/ui_mesh.h:42` | neutral: parameter of Queue_Morph_Animation |
 | 1 | `loop` | `app/client/ui_mesh.h:42` | neutral: parameter of Queue_Morph_Animation |
-| 1 | `a..d` | `app/client/ui_mesh.h:42` | neutral: parameter of Queue_Morph_Animation |
+| 1 | `a` | `app/client/ui_mesh.h:42` | neutral: parameter of Queue_Morph_Animation |
+| 1 | `b` | `app/client/ui_mesh.h:42` | neutral: parameter of Queue_Morph_Animation |
+| 1 | `c` | `app/client/ui_mesh.h:42` | neutral: parameter of Queue_Morph_Animation |
+| 1 | `d` | `app/client/ui_mesh.h:42` | neutral: parameter of Queue_Morph_Animation |
 | 1 | `object` | `app/client/ui_mesh.h:43` | neutral: parameter of Attach_Object |
 | 1 | `Unknown_5B9130` | `app/client/ui_mesh.h:44` | untagged neutral name |
 | 1 | `bone` | `app/client/ui_mesh.h:46` | neutral: parameter of Get_Bone_Transform |
@@ -20161,6 +20167,8 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `CodeSize` | `app/client/html/image/gifload.h:39` | Bennett's curr_size |
 | 2 | `BadCodes` | `app/client/html/image/gifload.h:44` | Bennett's bad_code_count |
 | 2 | `Line` | `app/client/html/image/gifload.h:49` | Bennett's buf (a width up to 0x800) |
+| 2 | `dest` | `app/client/html/image/image.cpp:33` | builder |
+| 2 | `clip` | `app/client/html/image/image.cpp:35` | builder |
 | 2 | `Set_Data` | `app/client/html/image/image.h:17` | the parser hands it the data of the link named like the image; here G_ASSERT(0) (line 23) |
 | 2 | `Draw` | `app/client/html/image/image.h:20` | Blit_From of Surf at x, y clipped to the rectangle |
 | 2 | `Surf` | `app/client/html/image/image.h:23` | the asserts' 'Surf' |
@@ -20450,6 +20458,8 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `vp` | `app/client/map_pip.h:52` | builder: parameter of Update_Viewport |
 | 2 | `ViewportGadget` | `app/client/map_pip.h:63` | builder: the FAIL_IF's |
 | 2 | `Client` | `app/client/mclient.cpp:34` | what it holds |
+| 2 | `draw_triangles` | `app/client/mclient.cpp:247` | builder; was on: what View->Render is told (false while Unknown1158 counts frames) |
+| 2 | `camera` | `app/client/mclient.cpp:262` | builder |
 | 2 | `Process_Messages` | `app/client/mclient.h:19` | d24: override of the NAME 5 virtual |
 | 2 | `Handle_Input` | `app/client/mclient.h:22` | Pre_Run's events |
 | 2 | `Render` | `app/client/mclient.h:24` | called from Render |
@@ -21772,6 +21782,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `Specials` | `app/client/ui_item_examination_specials.h:53` | builder |
 | 2 | `ui_item_examination_title.h` | `app/client/ui_item_examination_title.h:6` | d24: header name assumed from the client's ui_item_examination_title.cpp |
 | 2 | `UI_CLOSED` | `app/client/ui_jobs.cpp:47` | builder: the assert's |
+| 2 | `where` | `app/client/ui_jobs.cpp:815` | builder |
 | 2 | `Type` | `app/client/ui_jobs.h:41` | its style's name |
 | 2 | `Activate` | `app/client/ui_jobs.h:55` | d24: override of the NAME 5 virtual |
 | 2 | `Process_Input` | `app/client/ui_jobs.h:58` | d24: InterfaceClass's / override of the NAME 5 virtual |
@@ -21870,6 +21881,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `IDs` | `app/client/ui_manu_util.h:24` | what it holds |
 | 2 | `Peek_Object` | `app/client/ui_mesh.h:34` | builder: the assert's |
 | 2 | `anim_name` | `app/client/ui_mesh.h:40` | 0x5DCD20's FAIL_IF |
+| 2 | `anim_name` | `app/client/ui_mesh.h:41` | builder: parameter of Unknown_5B8EE0 |
 | 2 | `morph_anim` | `app/client/ui_mesh.h:42` | builder: parameter of Queue_Morph_Animation |
 | 2 | `bone_name` | `app/client/ui_mesh.h:43` | builder: parameter of Attach_Object |
 | 2 | `bone_name` | `app/client/ui_mesh.h:44` | the asserts' / FAIL_IF's |
