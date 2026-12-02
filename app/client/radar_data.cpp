@@ -85,7 +85,7 @@ RadarDataClass::~RadarDataClass()
 	Unknown_4F7EF0().Remove(ClientObject, this, &RadarDataClass::On_Group_Changed, ClientGroupEvent());
 }
 
-// NOT EXACT: block layout (case 1 owns a copy of the blink tail: generated between case 1 and case 0 it gives case 0's copies the client's registers and the client's layout, case 2, case 1, tail, case 0; the client has one tail, case 0's JumpStart cross-jumping into case 1's last store, where VC6 keeps our two copies apart)
+// NOT EXACT: block layout (case 1 owns a copy of the blink tail: generated between case 1 and case 0 it gives case 0's copies the client's registers and the client's layout, case 2, case 1, tail, case 0; the client has one tail, case 0's JumpStart cross-jumping into case 1's last store, where VC6 keeps our two copies apart; the post-switch copy as one conditional expression: 47 -> 44, N39)
 // @0x7BB570
 void RadarDataClass::Update_Color()
 {
@@ -124,8 +124,8 @@ void RadarDataClass::Update_Color()
 			}
 			break;
 	}
-	if ((int)(Get_Milliseconds() % 2000) > 1000) Color = color.Color1;
-	else Color = color.Color2;
+	Color = ((int)(Get_Milliseconds() % 2000) > 1000) ? color.Color1 : color.Color2;
+
 
 }
 
