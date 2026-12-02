@@ -10,7 +10,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 5 | the client names it (a string, RTTI, an assert, `__FILE__`, the thunk order) | 1526 | 658 |
 | 4 | unused | 0 | 0 |
 | 3 | two models agree, and the name follows the conventions | 6353 | 0 |
-| 2 | one namer's description of what it is or does | 6326 | 3232 |
+| 2 | one namer's description of what it is or does | 6335 | 3232 |
 | 1 | does not describe: a placeholder, a filler name (untagged declarations score 1 too: declcensus.py) | 19020 | 5301 |
 
 ## For review (score 3 and below)
@@ -24540,13 +24540,22 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `Get_INI` | `app/shared/ini_manager.h:38` | what it does |
 | 2 | `Split_Name` | `app/shared/ini_manager.h:39` | what it does |
 | 2 | `KVArrayAccessorClass` | `app/shared/kv_acc_array.h:28` | d24: by convention (D24) from kv_acc_array.h |
+| 2 | `KVArrayAccessorClass` | `app/shared/kv_acc_array.h:31` | builder: the array, its length, the text's separator |
+| 2 | `array` | `app/shared/kv_acc_array.h:31` | builder: parameter of KVArrayAccessorClass |
+| 2 | `capacity` | `app/shared/kv_acc_array.h:31` | builder: parameter of KVArrayAccessorClass |
+| 2 | `separator` | `app/shared/kv_acc_array.h:31` | builder: parameter of KVArrayAccessorClass |
 | 2 | `Get` | `app/shared/kv_acc_array.h:35` | builder: the array as text |
+| 2 | `Set` | `app/shared/kv_acc_array.h:36` | builder: the array from text (the base's slot) |
+| 2 | `value` | `app/shared/kv_acc_array.h:36` | builder: parameter of Set |
 | 2 | `Clone` | `app/shared/kv_acc_array.h:37` | builder |
 | 2 | `Text` | `app/shared/kv_acc_array.h:42` | what it holds |
 | 2 | `Make_Array_Accessor` | `app/shared/kv_acc_array.h:46` | builder: what it does |
 | 2 | `array` | `app/shared/kv_acc_array.h:46` | builder: parameter of Make_Array_Accessor |
 | 2 | `capacity` | `app/shared/kv_acc_array.h:46` | builder: parameter of Make_Array_Accessor |
 | 2 | `separator` | `app/shared/kv_acc_array.h:46` | builder: parameter of Make_Array_Accessor |
+| 2 | `KVArrayAccessorClass::Set` | `app/shared/kv_acc_array.h:55` | builder: as declared |
+| 2 | `value` | `app/shared/kv_acc_array.h:55` | builder: parameter of KVArrayAccessorClass::Set |
+| 2 | `item` | `app/shared/kv_acc_array.h:68` | builder: the converted token |
 | 2 | `KVBufferAccessorClass::Clone` | `app/shared/kv_acc_string.cpp:11` | builder |
 | 2 | `KVNewStringAccessorClass::Clone` | `app/shared/kv_acc_string.cpp:27` | builder |
 | 2 | `KVDupStringAccessorClass::Clone` | `app/shared/kv_acc_string.cpp:40` | builder |

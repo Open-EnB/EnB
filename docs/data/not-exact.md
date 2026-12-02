@@ -7,7 +7,7 @@ comment. The function is the next signature after a comment at column 0, otherwi
 above the line (best effort: check the line). Regenerate with `python tools/re/notexact.py`;
 edit the comments in the code, not this file.
 
-252 entries in 127 files.
+250 entries in 126 files.
 
 | File:line | Function | Form | Comment |
 |---|---|---|---|
@@ -207,8 +207,6 @@ edit the comments in the code, not this file.
 | `app/shared/ini_manager.cpp:49` | `INIManager::Get_INI` | marker | NOT EXACT: frame (14 masked rows), the new INIManager and Create_Peek temporaries share the client's slot, ours Create_Peek and Create_NEW; objmatch would also reject the atexit handler's name $E18 (symbols.json gives it to other objects). The static is a RefCountPtr<INIManager> (the client's two operator= copies, 0x4EAC00 here and 0x4EB4C0 in Set); the dead size() / max_size() reads keep the copy... |
 | `app/shared/ini_manager.cpp:90` | `INIManager::Split_Name` | marker | NOT EXACT 0x4EA9E0: the atexit destructor of Get_INI's function-static holder 0xC416D8 (compiler-generated `_$E`) |
 | `app/shared/ini_manager.cpp:91` | `INIManager::Split_Name` | marker | NOT EXACT 0x4EAB00: ~INIManagerHolder, out of line (its RefCountPtr member's release; called by 0x4EA9E0) |
-| `app/shared/kv_acc_array.h:35` | `convention` | mention | NOT EXACT 0x4C32D0 (float; the header's __FILE__ string, notes below) // NAME 2 builder: the array as text |
-| `app/shared/kv_acc_array.h:54` | `Set` | marker | NOT EXACT 0x4C34D0: literal (the client compares the result of find with std::string::npos loaded from memory, ours folds it to -1; float: 0x4C34D0) |
 | `app/shared/land.cpp:429` | `LandClass::Limit_Levels` | marker | NOT EXACT 0x46AA40: register-only by eye, explain.py says field-offset (58 masked rows, 22 with the registers masked: in the second neighbour ecx / edx are swapped, in the third the client keeps cell.I in ebp across the push). A std::queue and the patches indexed at each use give the client's frame 0x7C and inlining: the seed push_back 0x46BF70 out of line, the queue's first iterator constructor c... |
 | `app/shared/land.cpp:518` | `LandClass::Update_Patches` | marker | NOT EXACT 0x46B3C0: shape (7 masked rows, B10 2026-11-28: the matrix from its 16 floats, max as size += corner, the distance written out under WWMath::Sqrt, the field scale read by value per expression (Get_Scale), the size scaled by it, the corner copied into min after the size; left: the client consumes inv_extent at the last cell product, ours pops it after the change test; attempts.csv 0x46B3C... |
 | `app/shared/land.cpp:639` | `LandClass::Set_Color` | mention | NOT EXACT, marked); VIDTEST draws its land with this class since 2026-10-28 (D101), and its trees: Generate_Decorations 0x479D00 (VIDTEST 0x415C40) and Build_Decorations 0x47A2F0 (= VIDTEST 0x416170) fill the patch records that Render draws (both functional; drawcheck frame 900 the original's draws). The zone loader (mainview 0x5137F0) reads land_%04d.dcb with Load_Decorations 0x4795D0 and builds ... |
