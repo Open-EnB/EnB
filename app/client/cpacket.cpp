@@ -2773,8 +2773,8 @@ const std::string &ClientChatEventPacketClass::Get_Unknown64()
 }
 
 // The avatar description at +0xF8 of an avatar (MESSAGE_CHATSTREAM 95 reads its full name)
-static inline AvatarDescriptionClass &Unknown_Avatar_Desc(AvatarClass *avatar) { return(avatar->Desc); }	// NAME 1: neutral (D10): what it returns
-static inline int Chat_Avatar_ID(SpaceClientClass *sclient) { return(sclient->AvatarID); }
+// (0x736F10 MessageChatstreamPacketClass::Process_Packet reads the avatar's description through the inline AvatarClass::Get_Desc
+// and the player's avatar id through ClientClass::Get_Avatar_ID)
 // 0x736F10 (placed here, out of address order: it has no assert)
 bool MessageChatstreamPacketClass::Process_Packet(void *instance)
 {
@@ -2784,11 +2784,11 @@ bool MessageChatstreamPacketClass::Process_Packet(void *instance)
 	if (avatar) {
 		avatar->Unknown_784B80(ChatString, Chatsize, true);
 		if (Color == 3 || Color == 4) {
-			if (Chat_Avatar_ID(sclient) != ShipID && sclient->ChatPanel) {
+			if (sclient->Get_Avatar_ID() != ShipID && sclient->ChatPanel) {
 				sclient->ChatPanel->Unknown_563910(ShipID, false);
 			}
-			if (Chat_Avatar_ID(sclient) != ShipID && avatar->Get_Chat_Stream()->Has_Text()) {
-				AvatarDescriptionClass &desc = Unknown_Avatar_Desc(avatar); std::string name;
+			if (sclient->Get_Avatar_ID() != ShipID && avatar->Get_Chat_Stream()->Has_Text()) {
+				AvatarDescriptionClass &desc = *avatar->Get_Desc(); std::string name;	// NAME 2 builder [desc, name]: the avatar's description and its full name
 				desc.Get_Full_Name(name);
 				int len = Chatsize + name.size() + 16;
 				char *text = new char[len];

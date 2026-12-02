@@ -673,12 +673,12 @@ static const char *Unknown_B8ABBC[4][10] = {	// NAME 1: neutral (D10)
 	{ "tbar01_v", "jbar01_v", "pbar01_v", "nbar01_v", "nbar01_v", "nbar01_v", "nbar01_v", "nbar01_v", "nbar01_v", "nbar01_v" },
 	{ "tbar01", "jbar01", "pbar01", "nbar01", "nbar01", "nbar01", "nbar01", "nbar01", "nbar01", "nbar01" },
 };
-static inline LayerClass &Unknown_View_Layer(StarbaseViewClass *view) { return(*view->Unknown80); } void Unknown_496DB0(RenderObjClass *robj);	// 0x496DB0 (ro_funcs.cpp, cdecl), as avatar.cpp's; Unknown_View_Layer / SpaceClientClass::Peek_Environment_Map_Manager: the starbase view's +0x80 layer and the space client's map manager through inlines (0x634140's three NPC buttons and its NPC avatars take the client's registers so)  // NAME 1 neutral [Unknown_View_Layer, view 2, Unknown_496DB0, robj]: avatar.cpp's; the layer helper and ro_funcs.cpp's function not named here
+void Unknown_496DB0(RenderObjClass *robj);	// 0x496DB0 (ro_funcs.cpp, cdecl), as avatar.cpp's; StarbaseViewClass::Get_Unknown80 / SpaceClientClass::Peek_Environment_Map_Manager: the starbase view's +0x80 layer and the space client's map manager through inlines (0x634140's three NPC buttons and its NPC avatars take the client's registers so)  // NAME 1 neutral [Unknown_496DB0, robj]: avatar.cpp's; the layer helper and ro_funcs.cpp's function not named here
 inline UIStarbaseUnknownCCClass::UIStarbaseUnknownCCClass() : Unknown00(0), Avatar(NULL), AmbientAvatar(NULL), NameTag(NULL), Unknown10(NULL), Unknown14(0), Unknown18(0), Unknown1C(0), Unknown20(0), Unknown24(""), Unknown34(-1) {}
 // NOT EXACT: 0x634140, functional from the pseudocode (D64; SU1): the window's set-up (slot +0x54): the full-screen
 // gadget, the +0x1F8 interface, the player's avatar entry with its name and guild texts, the 14 NPC slots, the four
 // terminals, the four doors with their signs, the ship on the hangar's extents, the bar and table models and the
-// '%s_%dmd' animated models (PT3: client bytes read as source, masked residue 1444 -> 20, frame and slots exact; the three NPC buttons' layer and the NPC avatars' map manager through the inlines Unknown_View_Layer / Peek_Environment_Map_Manager give the client's registers there; the ambient avatar is assigned as the client does it, Unknown13C[i] read again after Create_NEW (0x634634; masked residue 22, two rows more than through a slot local read before the call); the dead Get_Info() reads (D272) send the first entry's string constructor out of line and keep the signs' _Eos out; left: register choices in the NPC loop, i in ebx and npc in edi in the client)
+// '%s_%dmd' animated models (PT3: client bytes read as source, masked residue 1444 -> 20, frame and slots exact; the three NPC buttons' layer and the NPC avatars' map manager through the inlines Get_Unknown80 / Peek_Environment_Map_Manager give the client's registers there; the ambient avatar is assigned as the client does it, Unknown13C[i] read again after Create_NEW (0x634634; masked residue 22, two rows more than through a slot local read before the call); the dead Get_Info() reads (D272) send the first entry's string constructor out of line and keep the signs' _Eos out; left: register choices in the NPC loop, i in ebx and npc in edi in the client)
 // 0x634140
 void StarbaseInterface::Unknown_54()
 {
@@ -727,7 +727,7 @@ void StarbaseInterface::Unknown_54()
 			if (npc->Unknown1C) {
 				Unknown13C[i] = new UIStarbaseUnknownCCClass;
 				Unknown13C[i]->AmbientAvatar = Create_NEW(Unknown_642740(npc));
-				Unknown13C[i]->Unknown14 = new ButtonGadgetClass(Unknown13C[i]->AmbientAvatar->BodyObj.Peek(), Unknown_View_Layer(UnknownB0), 5, 0);
+				Unknown13C[i]->Unknown14 = new ButtonGadgetClass(Unknown13C[i]->AmbientAvatar->BodyObj.Peek(), UnknownB0->Get_Unknown80(), 5, 0);
 				Unknown13C[i]->Unknown14->Unknown2C_0A = true;
 				Unknown13C[i]->Unknown14->Set_Last_Sort_Group(true);
 				Unknown64.Unknown_6870E0(Unknown13C[i]->Unknown14, i + 2, View, true, true);
@@ -742,7 +742,7 @@ void StarbaseInterface::Unknown_54()
 				robj = Create_NEW(WW3DAssetManager::Get_Instance()->Create_Render_Obj(Unknown_B8AA18[npc->Get_Booth_Index()]));
 				Unknown_496AE0(robj.Peek(), false);
 				InterfaceMesh->Peek_Object()->Add_Sub_Object_To_Bone(robj.Peek(), name);
-				Unknown13C[i]->Unknown14 = new ButtonGadgetClass(robj.Peek(), Unknown_View_Layer(UnknownB0), 5, 0);
+				Unknown13C[i]->Unknown14 = new ButtonGadgetClass(robj.Peek(), UnknownB0->Get_Unknown80(), 5, 0);
 				Unknown13C[i]->Unknown14->Unknown2C_0A = true;
 				Unknown64.Unknown_6870E0(Unknown13C[i]->Unknown14, i + 2, View, true, false);
 			} else {
@@ -752,7 +752,7 @@ void StarbaseInterface::Unknown_54()
 					Matrix3D tm = InterfaceMesh->Peek_Object()->Get_Bone_Transform(name); Unknown13C[i]->Avatar->Unknown330 = tm;
 					Unknown13C[i]->Avatar->Unknown_77E3D0(1);
 					Unknown13C[i]->Avatar->Unknown_785F20(true);
-					Unknown13C[i]->Unknown14 = new ButtonGadgetClass(Unknown13C[i]->Avatar->BodyObj.Peek(), Unknown_View_Layer(UnknownB0), 5, 0);
+					Unknown13C[i]->Unknown14 = new ButtonGadgetClass(Unknown13C[i]->Avatar->BodyObj.Peek(), UnknownB0->Get_Unknown80(), 5, 0);
 					Unknown13C[i]->Unknown14->Unknown2C_0A = true;
 					Unknown13C[i]->Unknown14->Set_Last_Sort_Group(true);
 					Unknown64.Unknown_6870E0(Unknown13C[i]->Unknown14, i + 2, View, true, true);
@@ -2757,7 +2757,7 @@ void StarbaseInterface::Unknown_63C890()
 
 
 
-static inline LayerClass &Unknown_Layer(StarbaseViewClass *view) { return(*view->Unknown80); }	// (the view's +0x80 layer: 0x63CA50 reads it through this for the button: read directly the view and the avatar swap ecx / edx)  // NAME 1: neutral (D10)
+// (the view's +0x80 layer: 0x63CA50 reads it through the inline StarbaseViewClass::Get_Unknown80 for the button: read directly the view and the avatar swap ecx / edx)
 // 0x63CA50 ('(%s) Adding avatar %s in room %d': a known avatar's entry made, its name tags and gadget, into +0xD4)
 void StarbaseInterface::Unknown_63CA50(int id, const Matrix3D &transform, int flags)
 {
@@ -2789,7 +2789,7 @@ void StarbaseInterface::Unknown_63CA50(int id, const Matrix3D &transform, int fl
 	UnknownB0->Unknown_6A1880(savatar->NameTag, 0);
 	savatar->Unknown_633180();
 	UnknownD4[id] = savatar;
-	savatar->Unknown14 = new ButtonGadgetClass(savatar->Avatar->BodyObj.Peek(), Unknown_Layer(UnknownB0), 5, 0);
+	savatar->Unknown14 = new ButtonGadgetClass(savatar->Avatar->BodyObj.Peek(), UnknownB0->Get_Unknown80(), 5, 0);
 	savatar->Unknown14->Unknown2C_0A = true;
 	savatar->Unknown14->Set_Last_Sort_Group(true);
 	Unknown64.Unknown_6870E0(savatar->Unknown14, id + 100, View, true, true);

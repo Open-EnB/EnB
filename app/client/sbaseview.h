@@ -339,6 +339,7 @@ public:
 	RefCountPtr<CameraClass> Unknown74;	// +0x74 (+0x78's camera: 0x69C5E0)
 	RefCountPtr<SimpleSceneClass> Unknown78;	// +0x78 (ViewRObjs[2]'s scene)
 	LayerClass *Unknown7C;	// +0x7C (0x69B5E0: a layer of the base's +0x1C scene and +0x20 camera; 0x69C0D0 deletes it)
+	LayerClass &Get_Unknown80() { return(*Unknown80); }	// (inline: ui_starbase.cpp's 0x634140 NPC buttons and 0x63CA50's button take the layer through it)  // NAME 1: neutral (D10), the member it returns
 	LayerClass *Unknown80;	// +0x80 (0x69B5E0: a layer of +0x70 and +0x6C; 0x69C0D0 deletes it)
 	Matrix3D Unknown84;	// +0x84 (identity from the constructor)
 	Matrix3D UnknownB4;	// +0xB4 (identity from the constructor)

@@ -3,7 +3,7 @@
 #include "..\sclient.h"
 #include "..\..\packets\pkitemstate.h"
 #include "..\..\shared\auth_product.h"
-static inline unsigned Get_Ship_ID(SpaceClientClass *client) { return(client->ShipID); }	// an inline layer the client spends (as a ClientClass member in client.h it cost sclient.cpp's 0x74D990 its registers)  // NAME 3 agree qwen+sonnet: as Get_Avatar_ID
+// (the ship id through the inline ClientClass::Get_Ship_ID: an inline layer the client spends)
 
 RefCountPtr<ClientItemPropertyOptionAutoFireClass> ClientItemPropertyOptionAutoFireClass::Create(SpaceClientClass *space_client, const RefCountPtr<InvDataClass> &data, int slot)
 {
@@ -30,7 +30,7 @@ bool ClientItemPropertyOptionAutoFireClass::Unknown_14()
 
 void ClientItemPropertyOptionAutoFireClass::Unknown_18(bool value)
 {
-	ItemStatePacketClass packet(Get_Ship_ID(SpaceClient), 2, Slot, 0x2000, value);
+	ItemStatePacketClass packet(SpaceClient->Get_Ship_ID(), 2, Slot, 0x2000, value);	// NAME 2 builder: the item state packet sent
 	SpaceClient->Send_Packet(&packet);
 }
 

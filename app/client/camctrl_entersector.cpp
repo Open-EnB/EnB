@@ -57,7 +57,7 @@ void EnterSectorCameraControllerClass::Stop()
 	Unknown0C->Stop();
 }
 
-static inline SpaceClientClass *Unknown_Client(CameraControllerClass *controller) { return(controller->Client); }	// (0x793740's transform and target id read Client through an inline accessor, a stand-in for the controller's: read plainly, the offset's Z product loads Offset_Scale.Z first)  // NAME 1 neutral [controller 2 builder]: a stand-in for an inline accessor of CameraControllerClass, no client address
+// (0x793740's transform and target id read Client through the inline CameraControllerClass::Get_Client: read plainly, the offset's Z product loads Offset_Scale.Z first)
 // @0x793740
 void EnterSectorCameraControllerClass::Unknown_793740()
 {
@@ -73,7 +73,7 @@ void EnterSectorCameraControllerClass::Unknown_793740()
 	FAIL_IF(!Client->Get_Avatar()) {
 		return;
 	}
-	Matrix3D tm = Unknown_Client(this)->Get_Avatar()->Unknown_28(true);	// NAME 2 builder: the avatar's transform
+	Matrix3D tm = Get_Client()->Get_Avatar()->Unknown_28(true);	// NAME 2 builder: the avatar's transform
 	float angle = (The_Camera_Random.Get_Float() - 0.5f) * Angle_Spread;
 	if (The_Camera_Random.Get_Float() > 0.5f) {
 		angle += WWMATH_PI;
@@ -85,7 +85,7 @@ void EnterSectorCameraControllerClass::Unknown_793740()
 	offset.Scale(Offset_Scale);
 	Unknown0C->Position = tm * offset;
 	Unknown0C->WorldUp = true;
-	Unknown0C->TargetID = Unknown_Client(this)->Get_Avatar_ID();
+	Unknown0C->TargetID = Get_Client()->Get_Avatar_ID();
 	Unknown0C->Start();
 }
 
@@ -97,7 +97,7 @@ void EnterSectorCameraControllerClass::Unknown_793740()
 ** <string>'s initialiser 0x7938F0. Its own __FILE__ 0xB9E330 (e:\build\beta\G\app\Client\camctrl_entersector.cpp,
 ** FAIL_IF l.73). 0xB04CBC is the angle's spread (0.3 pi). 0x793740 builds the offset (distance, c d, s d) and
 ** scales it by Offset_Scale (Vector3::Scale; the separate-component forms are further off). Its transform's avatar
-** and its target id read Client through the file-static inline Unknown_Client (a stand-in for an inline accessor of
-** the controller's, no client address; FX4, 2026-12-01) and the id through ClientClass::Get_Avatar_ID(): only the two
+** and its target id read Client through the inline CameraControllerClass::Get_Client (no client address; FX4's
+** file-static stand-in until 2026-12-02) and the id through ClientClass::Get_Avatar_ID(): only the two
 ** together give the client's bytes (each alone compiles as the plain reads do).
 */

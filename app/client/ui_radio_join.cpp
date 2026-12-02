@@ -18,7 +18,7 @@
 
 
 // The chat panel's request flag (+0x225), read through an inline as the client does (al loaded, then tested)
-static inline bool Is_Request_Pending(ChatPanelInterface *chat) { return(chat->RequestPending); }	// NAME 3 agree qwen+sonnet [chat 3 agree]: neutral (D10)
+// (the pending request is read through the inline ChatPanelInterface::Is_Request_Pending)
 
 // The buttons Unknown_54 makes: their models' names (0xB85AB0)
 static const char *Unknown_B85AB0[4] = { "EXIT", "TEXT_FIELD", "BUTTON01", "BUTTON03" };	// NAME 1: neutral (D10)
@@ -163,7 +163,7 @@ void UIRadioJoinClass::Unknown_5EB2F0()
 {
 	SpaceClientClass *sclient = Client->As_Space_Client();	// NAME 1: neutral (D10)
 	ChatPanelInterface *chat = sclient->ChatPanel.Peek();	// NAME 3 agree qwen+sonnet: neutral (D10)
-	if (Is_Request_Pending(chat)) {
+	if (chat->Is_Request_Pending()) {
 		Client->As_Space_Client()->Unknown_74D990(0x13, "Another request is pending. Cannot join a new channel. ", 0);
 		return;
 	}

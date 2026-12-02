@@ -99,6 +99,7 @@ public:
 	UIViewClass *Get_View() { return(View); }												// (map_pip.cpp's 0x692E00: the register after the load matches only so)  // NAME 3 agree qwen+sonnet: what it returns
 	SceneClass *Peek_Scene() { return(Scene); }							// (map_pip.cpp's 0x692E00; +0x44 is what the render objects are added to)  // NAME 2 builder: what 0x692E00 does with it
 	bool Is_Active() { return(Active); }													// (ui_group.cpp's asserts 'Get_Interface()->Is_Active()')  // NAME 3 agree qwen+sonnet: the asserts'
+	ClientClass *Get_Client() { return(Client); }	// (inline: ui_avatar_cust.cpp's 0x54EC30 and ui_skills.cpp's 0x62D730 read Client through it; the windows' FAIL_IFs '!Get_Client()')  // NAME 2 builder: the FAIL_IFs'
 	bool Is_Partially_Deactivated() { return(PartialDeactivatedGadget != NULL); }			// (ui_group.cpp's G_ASSERT line 403)  // NAME 2 builder: the assert's
 
 	ClientClass *Client;															// +0x40 (ui_line_display.cpp's assert's name; the constructor: the view's slot +0x20's +0x4C)  // NAME 2 builder: the client the window works for

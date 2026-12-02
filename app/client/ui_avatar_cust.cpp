@@ -956,13 +956,13 @@ void StarbaseAvatarCreationInterface::Unknown_54EAD0(int dir)
 	Unknown_551BF0();
 }
 
-static inline ClientClass *Unknown_Client(InterfaceClass *ui) { return(ui->Client); }	// (both avatar ids go through an inline accessor of Client, a stand-in for InterfaceClass's, and Get_Avatar_ID(): read plainly the ids take ecx / edx where the client reuses eax and ecx)  // NAME 1 neutral [ui 2 builder]: a stand-in for an inline accessor of InterfaceClass, no client address
+// (both avatar ids go through InterfaceClass::Get_Client and Get_Avatar_ID(): read plainly the ids take ecx / edx where the client reuses eax and ecx)
 // 0x54EC30
 void StarbaseAvatarCreationInterface::Unknown_54EC30()
 {
 	SpaceClientClass *client = Client->As_Space_Client();
-	client->Unknown_74C530(Unknown_Client(this)->Get_Avatar_ID());
-	client->Unknown_74C3B0(Unknown_Client(this)->Get_Avatar_ID(), *Avatar->Get_Desc());
+	client->Unknown_74C530(Get_Client()->Get_Avatar_ID());
+	client->Unknown_74C3B0(Get_Client()->Get_Avatar_ID(), *Avatar->Get_Desc());
 	StarbaseInterface *starbase = (StarbaseInterface *)client->StarbaseView->Get_Starbase().Peek();	// NAME 2 builder: what it holds
 	if (starbase) {
 		starbase->Unknown_6435E0();
