@@ -158,7 +158,7 @@ void ShipStatsDisplayClass::Unknown_6A34E0(bool on)
 	{
 		DeltaTemplateClass<float> *hull = Unknown_Find_Valid<DeltaTemplateClass<float> >(aux, "HullPoints");
 		DeltaTemplateClass<float> *max_hull = Unknown_Find_Valid<DeltaTemplateClass<float> >(aux, "MaxHullPoints");
-		if (hull && max_hull && (hull->ChangeState > DELTA_APPLIED || max_hull->ChangeState > DELTA_APPLIED || on) && Fonts[0]) {	// direct ChangeState test: the member form loses 0x6A34E0's out-of-line string _Grow 0x42A970 (inline budget)
+		if (hull && max_hull && (hull->Is_Changed() || max_hull->Is_Changed() || on) && Fonts[0]) {
 			int hp = (int)hull->Value;
 			int max_hp = (int)max_hull->Value;
 			Fonts[0]->Set_Text(0, "%d/%d", hp, max_hp);
@@ -187,7 +187,7 @@ void ShipStatsDisplayClass::Unknown_6A34E0(bool on)
 		name = "CurrentStats.";
 		name += field;
 		DeltaTemplateClass<int> *current = Unknown_Find_Valid<DeltaTemplateClass<int> >(aux, name.c_str());
-		if (!base || !current || (!on && base->ChangeState <= DELTA_APPLIED && current->ChangeState <= DELTA_APPLIED)) continue;	// direct ChangeState test: the member form loses 0x6A34E0's out-of-line string _Grow 0x42A970 (inline budget)
+		if (!base || !current) continue; if (!on && !base->Is_Changed() && !current->Is_Changed()) continue;
 		int base_value = base->Value;
 		int value = current->Value;
 		RefCountPtr<FontSys> &font = Fonts[lp];
