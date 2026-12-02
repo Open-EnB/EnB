@@ -152,7 +152,7 @@ Movie3DSoundClass::Movie3DSoundClass(INIClass &ini, const char *section)
 		if (!ini.Get_String(section, entry, "", entry, 255)) {
 			break;
 		}
-		char entry_section[248];
+		char entry_section[248];	// NAME 2 builder: the section name built as section "\\" entry; 248 bytes from the client frame (slots 0x4C / 0x144)
 		strcpy(entry_section, section);
 		strcat(entry_section, "\\");
 		strcat(entry_section, entry);
