@@ -285,8 +285,8 @@ static const char *AccountButtonNames[] = { "BUTTON01", "BUTTON02", "BUTTON03", 
 static const char *Unknown_B8111C[] = { "BUTTON01_FE13A", "BUTTON02_FE13A", "BUTTON03_FE13A", "BUTTON04_FE13A" };	// NAME 1: neutral (D10)
 
 
-// NOT EXACT: scheduling (the client clears the buttons in the member stores' run, ours before it, and loads
-// the model's address before the font manager for Add) (0x5ACB80)
+// NOT EXACT 0x5ACB80: scheduling (the client clears the buttons in the member stores' run, ours before it, and
+// loads the model's address before the font manager for Add)
 LoginInterface::LoginInterface(UIViewClass *view, LayerClass *layer) :
 	InterfaceClass(view, layer->Peek_Scene()),
 	CharacterView(NULL),

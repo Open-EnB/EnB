@@ -1206,7 +1206,7 @@ void ChatPanelInterface::Unknown_566AF0()
 	UnknownFC = 0;
 }
 
-// (push_back and the sclient local, as the client: insert's _Buynode out of line, the constructor's inline; the reply failure calls As_Space_Client before its arguments)
+// NOT EXACT 0x567540: frame (the two list-clear iterator temps at 0x30 / 0x10, the client's 0x10 / 0x30; attempts.py show 0x567540). (push_back and the sclient local, as the client: insert's _Buynode out of line, the constructor's inline; the reply failure calls As_Space_Client before its arguments)
 void ChatPanelInterface::Unknown_567520() {}	// 0x567520 (empty, no caller in the client); then 0x567540:
 bool ChatPanelInterface::Unknown_567540(int arg)
 {
