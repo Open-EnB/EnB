@@ -3858,8 +3858,8 @@ void StarbaseInterface::Unknown_6417D0()
 
 
 
-
-// NOT EXACT: 0x63E770, functional (inline budget: over SGI's hash_map ours inlines find and both const_iterator conversions where the client calls find 0x643E60 and end()'s conversion 0x6439B0 (frame 0x14 against 0x24; BD4: iterator / const_iterator / last-first forms all give the same code); with the hand table order-only (SB1, O4))
+static inline UIStarbaseUnknownD4Map::const_iterator Find_Entry(UIStarbaseUnknownD4Map &map, unsigned int id) { return map.find(id); }	// a layer (N2, run 2026-12-02): the find 0x643E60 and a const_iterator conversion 0x6439B0 out of line, as the client calls them in 0x63E770 (residue 20 -> 8, 0x6439B0 credited); a lever, not the client's source: there the conversion is end()'s, here find's (notes before 0x63E770)  // NAME 2 builder [map 2, id 2]
+// NOT EXACT: 0x63E770, functional (inline budget: the client calls find 0x643E60 and end()'s const_iterator conversion 0x6439B0 out of line, with find's const_iterator written in place; through Find_Entry ours calls find and the conversion of find's result out of line, end() inlined (frame 0x1C against 0x24, 8 masked rows); N2 2026-12-02: a const find (layer or const reference), an iterator-returning layer, the end() in its own layer or a test layer, 1-16 dead size() reads: all inline everything; BD4: iterator / const_iterator / last-first forms all give the same code; with the hand table order-only (SB1, O4))
 // 0x63E770
 void StarbaseInterface::Unknown_63E770()
 {
@@ -3868,7 +3868,7 @@ void StarbaseInterface::Unknown_63E770()
 	while (it != UnknownEC.end()) {
 		UIStarbaseUnknownECStruct *entry = *it;
 		entry->Time += time;
-		UIStarbaseUnknownD4Map::const_iterator found = UnknownD4.find(entry->ID);	// NAME 2 builder
+		UIStarbaseUnknownD4Map::const_iterator found = Find_Entry(UnknownD4, entry->ID);	// NAME 2 builder
 		if (found != UnknownD4.end() && (*found).second) {
 			AvatarClass *avatar = (*found).second->Avatar.Peek();	// NAME 2 builder
 			if (avatar->Unknown318.size() && entry->Time <= 10.0f) {
