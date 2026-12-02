@@ -9943,8 +9943,10 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown0A0` | `app/client/ui_groupopt.cpp:44` | untagged neutral name |
 | 1 | `Unknown_54` | `app/client/ui_groupopt.cpp:62` | untagged neutral name |
 | 1 | `Unknown_7C` | `app/client/ui_groupopt.cpp:66` | untagged neutral name |
+| 1 | `Unknown_GroupOpt_Find_Changed` | `app/client/ui_groupopt.cpp:182` | neutral: neutral (D10): auxdata.h's find, NULL unless changed (+0x70 > 1); as ui_group.cpp's Unknown_Group_Find_Set, the dead read spends the inline budget so rtti.h's Cast 0x598D80 goes out of line as the client (D130, not the client's code) |
+| 1 | `t` | `app/client/ui_groupopt.cpp:182` | neutral: parameter of Unknown_GroupOpt_Find_Changed |
+| 1 | `Unknown_Find_Field` | `app/client/ui_groupopt.cpp:182` | untagged neutral name |
 | 1 | `Unknown_60` | `app/client/ui_groupopt.cpp:184` | untagged neutral name |
-| 1 | `Unknown_Find_Field` | `app/client/ui_groupopt.cpp:188` | untagged neutral name |
 | 1 | `Unknown34` | `app/client/ui_groupopt.cpp:199` | untagged neutral name |
 | 1 | `game_id` | `app/client/ui_groupopt.cpp:208` | neutral (D10) |
 | 1 | `Unknown_59B910` | `app/client/ui_groupopt.cpp:284` | untagged neutral name |
@@ -21682,6 +21684,11 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `Activate` | `app/client/ui_groupfind.h:49` | d24: override of the NAME 5 virtual |
 | 2 | `Process_Input` | `app/client/ui_groupfind.h:52` | d24: InterfaceClass's / override of the NAME 5 virtual |
 | 2 | `PlayersInfo` | `app/client/ui_groupfind.h:69` | builder: the assert's |
+| 2 | `root` | `app/client/ui_groupopt.cpp:182` | builder: parameter of Unknown_GroupOpt_Find_Changed |
+| 2 | `name` | `app/client/ui_groupopt.cpp:182` | builder: parameter of Unknown_GroupOpt_Find_Changed |
+| 2 | `name` | `app/client/ui_groupopt.cpp:188` | builder: the aux-data name GroupInfo and its field |
+| 2 | `name` | `app/client/ui_groupopt.cpp:188` | builder: parameter of name |
+| 2 | `group` | `app/client/ui_groupopt.cpp:188` | builder: parameter of name |
 | 2 | `Activate` | `app/client/ui_groupopt.h:22` | d24: override of the NAME 5 virtual |
 | 2 | `Process_Input` | `app/client/ui_groupopt.h:25` | d24: override of the NAME 5 virtual |
 | 2 | `Name` | `app/client/ui_guild.cpp:33` | its style's |
