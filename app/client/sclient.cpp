@@ -4165,7 +4165,7 @@ static inline void Unknown_Music_Type(SpaceClientClass *client, int &type, int &
 }
 static inline AvatarDescriptionClass *Unknown_Avatar_Desc(SpaceClientClass *client)	// NAME 1: neutral (D10)
 {
-	unsigned id = client->Get_Avatar_ID(); std::hash_map<unsigned, AvatarClass *>::const_iterator it = client->Unknown1394.find(id); client->Unknown1394.size(); client->Unknown1394.size();
+	unsigned id = client->Get_Avatar_ID(); std::hash_map<unsigned, AvatarClass *>::const_iterator it = client->Unknown1394.find(id); client->Unknown1394.size(); client->Unknown1394.size();	// NAME 2 builder [id 2, it 2]
 	if (it == client->Unknown1394.end() || !(*it).second) return(NULL);
 	return(&(*it).second->Desc);
 }
@@ -4185,7 +4185,7 @@ void SpaceClientClass::Unknown_74BFB0()
 	{ AuxDataName name("RPGInfo.TradeLevel"); level += Unknown_Field_Value((DeltaContainer *)AuxData, name); }
 	{ AuxDataName name("RPGInfo.ExploreLevel"); level += Unknown_Field_Value((DeltaContainer *)AuxData, name); }
 	MusicManager->Update(type, level, race, theme_race);
-	DeltaTemplateClass<int> *music; { AuxDataName name("MusicID"); music = Unknown_Find_Changed<DeltaTemplateClass<int> >((DeltaContainer *)AuxData, name); }
+	DeltaTemplateClass<int> *music; { AuxDataName name("MusicID"); music = Unknown_Find_Changed<DeltaTemplateClass<int> >((DeltaContainer *)AuxData, name); }	// NAME 2 builder [music 2, name 2]
 	if (music) {
 		MusicManager->Play_Music(music->Value);
 	}

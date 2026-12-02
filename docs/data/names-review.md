@@ -7,11 +7,11 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 
 | Score | Meaning | Names | Of them in the old form |
 |---|---|---|---|
-| 5 | the client names it (a string, RTTI, an assert, `__FILE__`, the thunk order) | 1547 | 658 |
+| 5 | the client names it (a string, RTTI, an assert, `__FILE__`, the thunk order) | 1548 | 658 |
 | 4 | unused | 0 | 0 |
 | 3 | two models agree, and the name follows the conventions | 6337 | 0 |
-| 2 | one namer's description of what it is or does | 6509 | 3226 |
-| 1 | does not describe: a placeholder, a filler name (untagged declarations score 1 too: declcensus.py) | 18767 | 5251 |
+| 2 | one namer's description of what it is or does | 6533 | 3226 |
+| 1 | does not describe: a placeholder, a filler name (untagged declarations score 1 too: declcensus.py) | 18777 | 5248 |
 
 ## For review (score 3 and below)
 
@@ -6039,10 +6039,12 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown_Find_Valid` | `app/client/sclient.cpp:4149` | neutral: neutral (D10) |
 | 1 | `t` | `app/client/sclient.cpp:4149` | neutral: parameter of Unknown_Find_Valid |
 | 1 | `Unknown_Find_Field` | `app/client/sclient.cpp:4149` | untagged neutral name |
-| 1 | `Unknown_Field_Value` | `app/client/sclient.cpp:4152` | neutral (D10) |
-| 1 | `Unknown_Music_Type` | `app/client/sclient.cpp:4154` | neutral (D10) |
-| 1 | `Unknown_79B630` | `app/client/sclient.cpp:4158` | untagged neutral name |
-| 1 | `Unknown_79B650` | `app/client/sclient.cpp:4159` | untagged neutral name |
+| 1 | `Unknown_Find_Changed` | `app/client/sclient.cpp:4150` | neutral: neutral (D10): the changed field, else NULL (the set find's twin; 0x74BFB0's MusicID) |
+| 1 | `t` | `app/client/sclient.cpp:4150` | neutral: parameter of Unknown_Find_Changed |
+| 1 | `Unknown_Field_Value` | `app/client/sclient.cpp:4153` | neutral (D10) |
+| 1 | `Unknown_Music_Type` | `app/client/sclient.cpp:4155` | neutral (D10) |
+| 1 | `Unknown_79B630` | `app/client/sclient.cpp:4159` | untagged neutral name |
+| 1 | `Unknown_79B650` | `app/client/sclient.cpp:4160` | untagged neutral name |
 | 1 | `Unknown_Avatar_Desc` | `app/client/sclient.cpp:4166` | neutral (D10) |
 | 1 | `Unknown_74BFB0` | `app/client/sclient.cpp:4172` | untagged neutral name |
 | 1 | `Unknown_74C370` | `app/client/sclient.cpp:4251` | untagged neutral name |
@@ -7867,11 +7869,12 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown10C` | `app/client/ui_analyze.h:56` | untagged neutral name |
 | 1 | `Unknown114` | `app/client/ui_analyze.h:58` | untagged neutral name |
 | 1 | `Unknown118` | `app/client/ui_analyze.h:59` | untagged neutral name |
-| 1 | `Unknown_Find_Field` | `app/client/ui_attrb.cpp:103` | untagged neutral name |
+| 1 | `Unknown_Find_Field` | `app/client/ui_attrb.cpp:102` | untagged neutral name |
+| 1 | `Unknown_Find_Set_Layer` | `app/client/ui_attrb.cpp:103` | neutral: neutral (D10): one more inline layer over the set find (0x547FD0: its Cast goes out of line first, the changed find's stays inline as the client's) |
 | 1 | `Unknown_Find_Valid` | `app/client/ui_attrb.cpp:105` | neutral: neutral (D10), as ui_avatar_cust.cpp's; the member's test as one conditional (the if form with Is_Valid loses 0x5477C0) |
 | 1 | `n` | `app/client/ui_attrb.cpp:105` | neutral: parameter of Unknown_Find_Valid |
 | 1 | `t` | `app/client/ui_attrb.cpp:105` | neutral: parameter of Unknown_Find_Valid |
-| 1 | `Unknown_Find_Changed` | `app/client/ui_attrb.cpp:106` | neutral: neutral (D10), as ui_avatar_cust.cpp's; the direct read kept: Is_Changed here loses 0x547FD0 in every form tried (if, conditional, negated, __forceinline, one dead Peek less or more) |
+| 1 | `Unknown_Find_Changed` | `app/client/ui_attrb.cpp:106` | neutral: neutral (D10), as ui_avatar_cust.cpp's |
 | 1 | `n` | `app/client/ui_attrb.cpp:106` | neutral: parameter of Unknown_Find_Changed |
 | 1 | `t` | `app/client/ui_attrb.cpp:106` | neutral: parameter of Unknown_Find_Changed |
 | 1 | `Unknown_Find` | `app/client/ui_attrb.cpp:107` | neutral: neutral (D10) |
@@ -9562,8 +9565,11 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown_24` | `app/client/ui_experience.cpp:59` | untagged neutral name |
 | 1 | `Controller` | `app/client/ui_experience.cpp:64` | what it holds |
 | 1 | `Unknown_496AE0` | `app/client/ui_experience.cpp:86` | untagged neutral name |
-| 1 | `Unknown_Experience_Find` | `app/client/ui_experience.cpp:132` | neutral (D10); the one more inline layer sends Unknown_Find_Field 0x546710 out of line at 0x58CB50's first site, as the client |
-| 1 | `Unknown_Find_Set_Field` | `app/client/ui_experience.cpp:132` | untagged neutral name |
+| 1 | `Unknown_Experience_Lookup` | `app/client/ui_experience.cpp:131` | neutral: neutral (D10): one more inline layer over the find: below Unknown_Experience_Find it sits at depth 3 and goes out of line (0x546710) under the file end's inline_depth(2), as the client |
+| 1 | `Unknown_Find_Field` | `app/client/ui_experience.cpp:131` | untagged neutral name |
+| 1 | `Unknown_Experience_Find` | `app/client/ui_experience.cpp:132` | neutral: neutral (D10); the set test here, at depth 2 (inline under inline_depth(2) as the client's), the find out of line below it at 0x58CB50's first site |
+| 1 | `n` | `app/client/ui_experience.cpp:132` | neutral: parameter of Unknown_Experience_Find |
+| 1 | `t` | `app/client/ui_experience.cpp:132` | neutral: parameter of Unknown_Experience_Find |
 | 1 | `UnknownExperienceParentClass` | `app/client/ui_experience.cpp:138` | untagged neutral name |
 | 1 | `Unknown64` | `app/client/ui_experience.cpp:146` | untagged neutral name |
 | 1 | `Unknown_6870E0` | `app/client/ui_experience.cpp:146` | untagged neutral name |
@@ -9572,6 +9578,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown_08` | `app/client/ui_experience.cpp:183` | untagged neutral name |
 | 1 | `Unknown_10` | `app/client/ui_experience.cpp:190` | untagged neutral name |
 | 1 | `Set_Unknown14` | `app/client/ui_experience.cpp:205` | untagged neutral name |
+| 1 | `Unknown_Find_Set_Field` | `app/client/ui_experience.cpp:208` | untagged neutral name |
 | 1 | `UnknownExperienceParentClass` | `app/client/ui_experience.h:19` | neutral (D10) |
 | 1 | `mesh` | `app/client/ui_experience.h:23` | what its callers pass |
 | 1 | `parent` | `app/client/ui_experience.h:23` | what its callers pass |
@@ -10529,16 +10536,15 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown_5B3260` | `app/client/ui_manu.cpp:686` | untagged neutral name |
 | 1 | `Unknown_5B4850` | `app/client/ui_manu.cpp:689` | untagged neutral name |
 | 1 | `Unknown_Find_List` | `app/client/ui_manu.cpp:692` | untagged neutral name |
-| 1 | `Unknown_Find_Set_List` | `app/client/ui_manu.cpp:693` | neutral: neutral (D10): the set test as one conditional expression (0x5B3850's jumps go straight to the end) with the explicit compares (their cost sends the 'PreviousAttempts' Cast out of line as the client's 0x5B7260); the direct read kept: Is_Valid here loses 0x5B3850 (conditional with or without != NULL, if form, the root local dropped) |
+| 1 | `Unknown_Find_Set_List` | `app/client/ui_manu.cpp:693` | neutral: neutral (D10): the set test as one conditional expression (0x5B3850's jumps go straight to the end; the if form loses 0x5B3640, 0x5B1ED0, 0x5B3850); out of line as the client's 0x5B6DB0 |
 | 1 | `t` | `app/client/ui_manu.cpp:693` | neutral: parameter of Unknown_Find_Set_List |
-| 1 | `Unknown_Find_Valid_List` | `app/client/ui_manu.cpp:694` | untagged neutral name |
-| 1 | `Unknown_Previous_Attempts` | `app/client/ui_manu.cpp:695` | neutral (D10): the extra layer of the 'PreviousAttempts' list (0x5B3850 calls its Cast out of line, the 'KnownFormula' one inline) |
+| 1 | `UIManuClass::Unknown_Find_Valid_List` | `app/client/ui_manu.cpp:694` | neutral: neutral (D10) |
 | 1 | `Unknown_5B3850` | `app/client/ui_manu.cpp:709` | untagged neutral name |
 | 1 | `Unknown_5B2FE0` | `app/client/ui_manu.cpp:731` | untagged neutral name |
 | 1 | `Unknown_5B2A80` | `app/client/ui_manu.cpp:760` | untagged neutral name |
 | 1 | `Unknown_5B7570` | `app/client/ui_manu.cpp:777` | untagged neutral name |
-| 1 | `Unknown084` | `app/client/ui_manu.cpp:897` | untagged neutral name |
-| 1 | `Unknown1A8` | `app/client/ui_manu.cpp:897` | untagged neutral name |
+| 1 | `Unknown084` | `app/client/ui_manu.cpp:901` | untagged neutral name |
+| 1 | `Unknown1A8` | `app/client/ui_manu.cpp:905` | untagged neutral name |
 | 1 | `Unknown230` | `app/client/ui_manu.cpp:913` | untagged neutral name |
 | 1 | `Unknown_5B2F20` | `app/client/ui_manu.cpp:928` | untagged neutral name |
 | 1 | `Unknown120` | `app/client/ui_manu.cpp:967` | untagged neutral name |
@@ -11571,12 +11577,16 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `mesh` | `app/client/ui_power.cpp:22` | what 0x5DBFC0 passes |
 | 1 | `format` | `app/client/ui_power.cpp:22` | what 0x5DBFC0 passes |
 | 1 | `sound` | `app/client/ui_power.cpp:22` | what 0x5DBFC0 passes |
-| 1 | `Unknown_Power_Field` | `app/client/ui_power.cpp:30` | neutral: neutral (D10); the direct read kept: under the file end's inline_depth(2) Is_Valid sits at depth 3 below Unknown_Power_Find and goes out of line (loses 0x5DC4A0 in every form: if, conditional, r dropped, the forwarder merged) |
+| 1 | `Unknown_Power_Lookup` | `app/client/ui_power.cpp:29` | neutral: neutral (D10): AuxDataName and the root copy over the find (ui_mfd.cpp's form); below Unknown_Power_Find the find sits at depth 3 and goes out of line (0x5BF2B0) under the file end's inline_depth(2) |
+| 1 | `n` | `app/client/ui_power.cpp:29` | neutral: parameter of Unknown_Power_Lookup |
+| 1 | `r` | `app/client/ui_power.cpp:29` | neutral: parameter of Unknown_Power_Lookup |
+| 1 | `Unknown_Find_Field` | `app/client/ui_power.cpp:29` | untagged neutral name |
+| 1 | `Unknown_Power_Field` | `app/client/ui_power.cpp:30` | neutral: neutral (D10): the set field, the find inline (its Cast out of line) |
 | 1 | `n` | `app/client/ui_power.cpp:30` | neutral: parameter of Unknown_Power_Field |
 | 1 | `r` | `app/client/ui_power.cpp:30` | neutral: parameter of Unknown_Power_Field |
 | 1 | `t` | `app/client/ui_power.cpp:30` | neutral: parameter of Unknown_Power_Field |
-| 1 | `Unknown_Find_Field` | `app/client/ui_power.cpp:30` | untagged neutral name |
-| 1 | `Unknown_Power_Find` | `app/client/ui_power.cpp:31` | neutral (D10) |
+| 1 | `Unknown_Power_Find` | `app/client/ui_power.cpp:31` | neutral: neutral (D10): the set test here, at depth 2 (inline under inline_depth(2), as the client), over the lookup layer |
+| 1 | `t` | `app/client/ui_power.cpp:31` | neutral: parameter of Unknown_Power_Find |
 | 1 | `UnknownPowerParentClass` | `app/client/ui_power.cpp:35` | untagged neutral name |
 | 1 | `Unknown_28` | `app/client/ui_power.cpp:41` | untagged neutral name |
 | 1 | `Unknown64` | `app/client/ui_power.cpp:45` | untagged neutral name |
@@ -20860,7 +20870,15 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `LogoffCommands` | `app/client/sclient.cpp:2373` | what 0x74ABC0 sends for them |
 | 2 | `CampCommands` | `app/client/sclient.cpp:2374` | the command 0x74ABC0 refuses |
 | 2 | `Unknown_Player_Avatar` | `app/client/sclient.cpp:3201` | what it does (the callers pass Get_Avatar_ID()) |
-| 2 | `type` | `app/client/sclient.cpp:4161` | builder: what it holds |
+| 2 | `root` | `app/client/sclient.cpp:4150` | builder: parameter of Unknown_Find_Changed |
+| 2 | `name` | `app/client/sclient.cpp:4150` | builder: parameter of Unknown_Find_Changed |
+| 2 | `type` | `app/client/sclient.cpp:4162` | builder: what it holds |
+| 2 | `id` | `app/client/sclient.cpp:4168` | builder |
+| 2 | `id` | `app/client/sclient.cpp:4168` | builder: parameter of id |
+| 2 | `it` | `app/client/sclient.cpp:4168` | builder: parameter of id |
+| 2 | `music` | `app/client/sclient.cpp:4188` | builder |
+| 2 | `music` | `app/client/sclient.cpp:4188` | builder: parameter of music |
+| 2 | `name` | `app/client/sclient.cpp:4188` | builder: parameter of music |
 | 2 | `TestEffectStruct` | `app/client/sclient.cpp:4363` | testeffects.ini's record |
 | 2 | `ACTIONTYPE_MAX` | `app/client/sclient.cpp:4752` | builder: the assert's (Unknown120C's two queues) |
 | 2 | `confirmedlist` | `app/client/sclient.cpp:5035` | builder: the FAIL_IF's |
@@ -21386,12 +21404,14 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `UI_CLOSED` | `app/client/ui_analyze.h:19` | builder: the assert's |
 | 2 | `Activate` | `app/client/ui_analyze.h:32` | d24: override of the NAME 5 virtual |
 | 2 | `Process_Input` | `app/client/ui_analyze.h:35` | d24: InterfaceClass's / override of the NAME 5 virtual |
-| 2 | `Unknown_If_Set` | `app/client/ui_attrb.cpp:102` | builder: t when it is set (+0x70), else NULL |
-| 2 | `t` | `app/client/ui_attrb.cpp:102` | builder: parameter of Unknown_If_Set |
-| 2 | `Unknown_Find_Set` | `app/client/ui_attrb.cpp:103` | builder: the set field named name; the check one inline level below the find keeps the null merge unthreaded (0x547C20, 0x547FD0) |
-| 2 | `root` | `app/client/ui_attrb.cpp:103` | builder: parameter of Unknown_Find_Set |
-| 2 | `name` | `app/client/ui_attrb.cpp:103` | builder: parameter of Unknown_Find_Set |
-| 2 | `aux_name` | `app/client/ui_attrb.cpp:103` | builder: parameter of Unknown_Find_Set |
+| 2 | `Unknown_If_Set` | `app/client/ui_attrb.cpp:101` | builder: t when it is set (+0x70), else NULL |
+| 2 | `t` | `app/client/ui_attrb.cpp:101` | builder: parameter of Unknown_If_Set |
+| 2 | `Unknown_Find_Set` | `app/client/ui_attrb.cpp:102` | builder: the set field named name; the check one inline level below the find keeps the null merge unthreaded (0x547C20, 0x547FD0) |
+| 2 | `root` | `app/client/ui_attrb.cpp:102` | builder: parameter of Unknown_Find_Set |
+| 2 | `name` | `app/client/ui_attrb.cpp:102` | builder: parameter of Unknown_Find_Set |
+| 2 | `aux_name` | `app/client/ui_attrb.cpp:102` | builder: parameter of Unknown_Find_Set |
+| 2 | `root` | `app/client/ui_attrb.cpp:103` | builder: parameter of Unknown_Find_Set_Layer |
+| 2 | `name` | `app/client/ui_attrb.cpp:103` | builder: parameter of Unknown_Find_Set_Layer |
 | 2 | `root` | `app/client/ui_attrb.cpp:108` | builder: parameter of Unknown_Find_ValidR |
 | 2 | `name` | `app/client/ui_attrb.cpp:108` | builder: parameter of Unknown_Find_ValidR |
 | 2 | `root` | `app/client/ui_attrb.cpp:109` | builder: parameter of Unknown_Find_ChangedR |
@@ -21603,6 +21623,10 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `MainWindow` | `app/client/ui_dynamicwindow.h:52` | builder: the FAIL_IF's |
 | 2 | `UIExperienceBarClass` | `app/client/ui_experience.cpp:54` | its sub-objects are the mesh's '*_bar' |
 | 2 | `Set_Value_Clamped` | `app/client/ui_experience.cpp:61` | what it does |
+| 2 | `root` | `app/client/ui_experience.cpp:131` | builder: parameter of Unknown_Experience_Lookup |
+| 2 | `name` | `app/client/ui_experience.cpp:131` | builder: parameter of Unknown_Experience_Lookup |
+| 2 | `root` | `app/client/ui_experience.cpp:132` | builder: parameter of Unknown_Experience_Find |
+| 2 | `name` | `app/client/ui_experience.cpp:132` | builder: parameter of Unknown_Experience_Find |
 | 2 | `sclient` | `app/client/ui_experience.cpp:196` | builder: the space client (As_Space_Client) |
 | 2 | `ui_experience.h` | `app/client/ui_experience.h:5` | builder: provisional header name for ui_experience.cpp |
 | 2 | `t` | `app/client/ui_faction.cpp:227` | builder |
@@ -21844,6 +21868,10 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `list` | `app/client/ui_manu.cpp:677` | builder |
 | 2 | `root` | `app/client/ui_manu.cpp:693` | builder: parameter of Unknown_Find_Set_List |
 | 2 | `name` | `app/client/ui_manu.cpp:693` | builder: parameter of Unknown_Find_Set_List |
+| 2 | `field` | `app/client/ui_manu.cpp:694` | builder: parameter of UIManuClass::Unknown_Find_Valid_List |
+| 2 | `name` | `app/client/ui_manu.cpp:694` | builder: parameter of UIManuClass::Unknown_Find_Valid_List |
+| 2 | `name` | `app/client/ui_manu.cpp:701` | builder |
+| 2 | `name` | `app/client/ui_manu.cpp:701` | builder: parameter of name |
 | 2 | `valid` | `app/client/ui_manu.cpp:802` | builder |
 | 2 | `valid` | `app/client/ui_manu.cpp:802` | builder: parameter of valid |
 | 2 | `cost` | `app/client/ui_manu.cpp:1454` | builder |
@@ -21973,6 +22001,8 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `DirectionZ` | `app/client/ui_mfdm.h:107` | 'Z %c' |
 | 2 | `Axis` | `app/client/ui_mfdm.h:108` | what it holds |
 | 2 | `Position` | `app/client/ui_mfdm.h:109` | what it holds |
+| 2 | `root` | `app/client/ui_missn.cpp:182` | builder: parameter of Find_Field_Outlined |
+| 2 | `name` | `app/client/ui_missn.cpp:182` | builder: parameter of Find_Field_Outlined |
 | 2 | `MissionStartTimeGreater` | `app/client/ui_missn.cpp:302` | describes what it does |
 | 2 | `playerid` | `app/client/ui_missn.cpp:693` | builder: the client's PlayerID |
 | 2 | `MISSIONS_PER_PAGE` | `app/client/ui_missn.h:24` | builder: the G_ASSERTs' (l.397, 473, 528); its value from 0x5C4C90's loop |
@@ -22108,8 +22138,12 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `Process_Input` | `app/client/ui_popup_browser.h:21` | d24: override of the NAME 5 virtual |
 | 2 | `ui_popupmsg.cpp` | `app/client/ui_popupmsg.cpp:61` | builder: the G_ASSERT's |
 | 2 | `Process_Input` | `app/client/ui_popupmsg.h:35` | d24: override of the NAME 5 virtual |
+| 2 | `root` | `app/client/ui_power.cpp:29` | builder: parameter of Unknown_Power_Lookup |
+| 2 | `name` | `app/client/ui_power.cpp:29` | builder: parameter of Unknown_Power_Lookup |
 | 2 | `root` | `app/client/ui_power.cpp:30` | builder: parameter of Unknown_Power_Field |
 | 2 | `name` | `app/client/ui_power.cpp:30` | builder: parameter of Unknown_Power_Field |
+| 2 | `root` | `app/client/ui_power.cpp:31` | builder: parameter of Unknown_Power_Find |
+| 2 | `name` | `app/client/ui_power.cpp:31` | builder: parameter of Unknown_Power_Find |
 | 2 | `time` | `app/client/ui_power.cpp:106` | builder |
 | 2 | `uimesh` | `app/client/ui_proc.h:23` | builder: the FAIL_IFs' '!uimesh' (0x5DCD20 l.36) |
 | 2 | `uimesh` | `app/client/ui_proc.h:50` | builder: parameter of UIAnimProcessClass |
@@ -28557,7 +28591,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 3 | `Fonts` | `app/client/ui_mfdm.h:101` | agree qwen+sonnet; was Lines: what it holds |
 | 3 | `Pitch` | `app/client/ui_mfdm.h:102` | agree qwen+sonnet: its label 'Pitch: %d' |
 | 3 | `Heading` | `app/client/ui_mfdm.h:103` | agree qwen+sonnet: its label 'Heading: %d' |
-| 3 | `Find_Field_Outlined` | `app/client/ui_missn.cpp:182` | agree qwen+sonnet; was Unknown_Find_Field_Outlined: neutral (D10) |
+| 3 | `Find_Field_Outlined` | `app/client/ui_missn.cpp:182` | agree qwen+sonnet; was Unknown_Find_Field_Outlined: neutral (D10)	// D272: four dead size() reads (six before 0x5C4C90's test read the member) send the find out of line as the client's 0x5AA9D0 |
 | 3 | `missions` | `app/client/ui_missn.cpp:220` | agree qwen+sonnet |
 | 3 | `missions` | `app/client/ui_missn.cpp:338` | agree qwen+sonnet |
 | 3 | `client` | `app/client/ui_missn.h:27` | agree qwen+sonnet: as BioInterface's |
@@ -31639,7 +31673,7 @@ The thunk order: retail's decorated name hashes into its slot of LINK's thunk ta
 
 | Evidence | Names |
 |---|---|
-| assert | 27 |
+| assert | 28 |
 | kind not stated (old form) | 658 |
 | rtti | 2 |
 | string | 77 |
