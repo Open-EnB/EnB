@@ -1,0 +1,14 @@
+from pathlib import Path
+import hashlib,json,sys
+R=Path('/home/dev/Projects/EnB');W=R/'.work/claim-405';sys.path.insert(0,str(R/'tools/re'));from objmatch import CoffObject
+rows=[]
+for run in ['baseline','terra-default-2','value-form1','root-final','root-final2']:
+ obj=CoffObject(str(W/f'runs/{run}/gd_slider/gd_slider.obj'))
+ for name,sec,start,end in obj.functions():
+  if not name.startswith('??0GadgetSliderEvent@@'):continue
+  _,_,n=obj.pattern(sec,start,end);assert not obj.reloc_targets(sec,start,n)
+  raw=obj.data[obj.sections[sec]['raw']+start:obj.sections[sec]['raw']+start+n]
+  rows.append(dict(run=run,symbol=name,length=n,raw_sha256=hashlib.sha256(raw).hexdigest(),masked_sha256=hashlib.sha256(raw).hexdigest(),relocations=0))
+for name in {r['symbol'] for r in rows}:assert len({r['raw_sha256'] for r in rows if r['symbol']==name})==1
+(W/'codegroups.json').write_text(json.dumps(dict(rows=rows,raw_groups_per_symbol=1,masked_groups_per_symbol=1),indent=2)+'\n')
+print('PASS: one raw and masked executable group for each constructor')

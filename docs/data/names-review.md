@@ -7,9 +7,9 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 
 | Score | Meaning | Names | Of them in the old form |
 |---|---|---|---|
-| 5 | the client names it (a string, RTTI, an assert, `__FILE__`, the thunk order) | 1523 | 658 |
+| 5 | the client names it (a string, RTTI, an assert, `__FILE__`, the thunk order) | 1526 | 658 |
 | 4 | unused | 0 | 0 |
-| 3 | two models agree, and the name follows the conventions | 6352 | 0 |
+| 3 | two models agree, and the name follows the conventions | 6353 | 0 |
 | 2 | one namer's description of what it is or does | 6323 | 3232 |
 | 1 | does not describe: a placeholder, a filler name (untagged declarations score 1 too: declcensus.py) | 19020 | 5301 |
 
@@ -26563,8 +26563,9 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 3 | `GadgetShipEquipPipClass` | `app/client/gd_ship_equip_pip.h:23` | agree qwen+sonnet: class-from-file (D24) for app\Client\gd_ship_equip_pip.cpp, as gd_pip_scene.cpp's GadgetPipSceneClass |
 | 3 | `GadgetShipEquipPipClass` | `app/client/gd_ship_equip_pip.h:26` | agree qwen+sonnet: the base's |
 | 3 | `pip` | `app/client/gd_ship_equip_pip.h:26` | agree: parameter of GadgetShipEquipPipClass |
-| 3 | `value` | `app/client/gd_slider.cpp:212` | agree qwen+sonnet: neutral |
+| 3 | `value` | `app/client/gd_slider.cpp:212` | agree qwen+sonnet: parameter of GadgetSliderEvent |
 | 3 | `Value` | `app/client/gd_slider.cpp:214` | agree qwen+sonnet: neutral (D10) |
+| 3 | `value` | `app/client/gd_slider.cpp:609` | agree qwen+sonnet: parameter of GadgetSliderEvent::GadgetSliderEvent |
 | 3 | `Thumb` | `app/client/gd_slider.h:51` | agree qwen+sonnet: FAIL_IF '!Thumb' |
 | 3 | `WheelRegion` | `app/client/gd_slider.h:52` | agree qwen+sonnet: FAIL_IF '!WheelRegion' |
 | 3 | `ArrowSize` | `app/client/gd_slider.h:56` | agree qwen+sonnet; was Unknown80 |
@@ -31730,7 +31731,7 @@ The thunk order: retail's decorated name hashes into its slot of LINK's thunk ta
 | thunk B | 4 |
 | thunk C | 29 |
 | thunk confirmed | 201 |
-| thunk probable | 206 |
+| thunk probable | 209 |
 | thunk probable (slot 0x40EE67, bucket 8133, 5 candidates tried) | 1 |
 
 | Thunk order | Name | Where |
@@ -31854,6 +31855,9 @@ The thunk order: retail's decorated name hashes into its slot of LINK's thunk ta
 | probable | `Fill_Year_Combo` | `app/client/ui_registration.h:205` |
 | probable | `Flash_Max_Arrow` | `app/client/gd_slider.h:43` |
 | probable | `Flash_Min_Arrow` | `app/client/gd_slider.h:42` |
+| probable | `GadgetSliderEvent` | `app/client/gd_slider.cpp:211` |
+| probable | `GadgetSliderEvent` | `app/client/gd_slider.cpp:212` |
+| probable | `GadgetSliderEvent::GadgetSliderEvent` | `app/client/gd_slider.cpp:609` |
 | probable | `Get_Bone_Transform` | `app/client/ui_mesh.h:46` |
 | probable | `Get_Bone_Transform` | `app/client/ui_mesh.h:47` |
 | probable | `Get_Build_Date` | `app/main/unknown_445560.h:16` |

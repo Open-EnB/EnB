@@ -1,0 +1,18 @@
+"""Two preselected signatures, tested without variants or adaptive guesses."""
+from pathlib import Path
+import argparse,hashlib,json,os,sys
+R=Path('/home/dev/Projects/EnB');os.environ['ENB_RETAIL_INSTALL']='/home/dev/Games/earth-and-beyond/prefix/drive_c/Program Files (x86)/EA GAMES/Earth & Beyond'
+sys.path[:0]=[str(R/'tools/re/thunknames'),str(R/'tools/re')]
+from gapguess import State,bk,prob
+p=argparse.ArgumentParser();p.add_argument('--out',required=True);a=p.parse_args();st=State();rows=[]
+for va,name,length in [(0x6705E0,'??0GadgetSliderEvent@@QAE@XZ',9),(0x670600,'??0GadgetSliderEvent@@QAE@H@Z',11)]:
+ slots=[]
+ for i,(slot,target) in enumerate(st.table):
+  if target!=va:continue
+  w=st.window(i);assert w is not None
+  lo,hi,nlo,nhi=w;b=bk(name);assert nlo<=b<=nhi
+  slots.append(dict(slot=hex(slot),target=hex(target),window=list(w),bucket=b,near_random_probability=prob(nlo,nhi)))
+ assert len(slots)==1
+ rows.append(dict(address=hex(va),decorated_symbol=name,length=length,grade='probable',slots=slots))
+receipt=dict(evidence='Existing RTTI class, real event use and ABI plus these two fixed signatures; zero signature variants or sweeps. Hash hit alone is not uniqueness proof.',rows=rows,thunk_state_sha256=hashlib.sha256((R/'docs/data/thunk-names.tsv').read_bytes()).hexdigest())
+Path(a.out).write_text(json.dumps(receipt,indent=2)+'\n');print('PASS: two preselected constructor signature hits')

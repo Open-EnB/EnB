@@ -1,0 +1,28 @@
+{
+  "format": "claim-source-replay-v1",
+  "classification": "verification control",
+  "source_provenance": {
+    "run": "root-final2",
+    "base_revision": "0117df124ca2c3a31b0eb7dc11e377d5004c6b5b",
+    "inputs": [
+      {
+        "unit": "app/client/gd_slider.cpp",
+        "base_sha256": "da70284b78895637f55f49c7894e17662a984e55cc8af5aae105ae1d5a1a79a6",
+        "input_sha256": "d3bb84dd0606c444c58b4a61419a3f8324d4c7516f74b172080dd6f0c701934d",
+        "edits": [
+          {
+            "start": 4246,
+            "end": 4352,
+            "text": "public: GadgetSliderEvent();  // NAME 5 thunk probable\n\tGadgetSliderEvent(int value);  // NAME 5 thunk probable [value 3 agree qwen+sonnet]\n"
+          },
+          {
+            "start": 12610,
+            "end": 12624,
+            "text": "GadgetSliderEvent::GadgetSliderEvent(int value) : Value(value) {}  // @0x670600; NAME 5 thunk probable [value 3 agree qwen+sonnet]\nGadgetSliderEvent::GadgetSliderEvent() : Value(0) {}  // @0x6705E0; NAME 5 thunk probable; next: @0x66FC70\n"
+          }
+        ]
+      }
+    ],
+    "replay_verified": true
+  }
+}
