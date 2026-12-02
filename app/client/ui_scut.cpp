@@ -811,14 +811,14 @@ bool UIScutBarClass::On_Key(int key)
 				return(true);
 			}
 			KernelEventClass event;
-			mouse->Unknown28++;
+			mouse->NestingCount++;
 			ProxyButtons[index]->Set_Sticky(false);
 			Matrix3D pos = shortcut->Get_Transform();
 			shortcut->Unknown_2C(&event, pos.Get_X_Translation(), pos.Get_Y_Translation(), ((shortcut->Mask & 1) | 0x1000));
 			sclient->Unknown_743380(&event);
 			ProxyButtons[index]->Pressed = true;
 			ProxyButtons[index]->Restore_Sticky();
-			mouse->Unknown28--;
+			mouse->NestingCount--;
 		}
 		return(true);
 	}
@@ -826,7 +826,7 @@ bool UIScutBarClass::On_Key(int key)
 		int index = key - SecondId;
 		RenderObjGadgetClass *shortcut = ProxyButtons[index]->Target;
 		if (ProxyButtons[index]->Pressed) {
-			mouse->Unknown28++;
+			mouse->NestingCount++;
 			KernelEventClass event(0, 0x1000);
 			ProxyButtons[index]->Set_Sticky(true);
 			if (shortcut) {
@@ -836,7 +836,7 @@ bool UIScutBarClass::On_Key(int key)
 			sclient->Unknown_743380(&event);
 			ProxyButtons[index]->Pressed = false;
 			ProxyButtons[index]->Restore_Sticky();
-			mouse->Unknown28--;
+			mouse->NestingCount--;
 			return(true);
 		}
 	}

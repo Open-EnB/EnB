@@ -49,7 +49,7 @@ LoginUnknown18Class::LoginUnknown18Class(ClientClass *client)
 	HotSpotX = 0.0f;
 	Unknown20 = 0.0f;
 	Unknown24 = false;
-	Unknown28 = 0;
+	NestingCount = 0;
 	DragObject = NULL;
 }
 
