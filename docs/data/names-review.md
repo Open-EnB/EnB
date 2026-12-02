@@ -10,8 +10,8 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 5 | the client names it (a string, RTTI, an assert, `__FILE__`, the thunk order) | 1534 | 658 |
 | 4 | unused | 0 | 0 |
 | 3 | two models agree, and the name follows the conventions | 6348 | 0 |
-| 2 | one namer's description of what it is or does | 6368 | 3229 |
-| 1 | does not describe: a placeholder, a filler name (untagged declarations score 1 too: declcensus.py) | 18901 | 5281 |
+| 2 | one namer's description of what it is or does | 6390 | 3229 |
+| 1 | does not describe: a placeholder, a filler name (untagged declarations score 1 too: declcensus.py) | 18871 | 5278 |
 
 ## For review (score 3 and below)
 
@@ -4142,29 +4142,6 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `iface` | `app/client/interface_key_entry.h:28` | neutral: parameter of Deactivate |
 | 1 | `Data` | `app/client/interface_key_entry.h:31` | neutral: the handler id, a void * cast |
 | 1 | `Unknown_BE67E0` | `app/client/interface_static_sort_list.cpp:11` | neutral |
-| 1 | `PIPUnknownClass` | `app/client/interface_static_sort_list.cpp:14` | neutral (D10) |
-| 1 | `Unknown_00` | `app/client/interface_static_sort_list.cpp:17` | untagged neutral name |
-| 1 | `Unknown_04` | `app/client/interface_static_sort_list.cpp:17` | untagged neutral name |
-| 1 | `Unknown_08` | `app/client/interface_static_sort_list.cpp:17` | untagged neutral name |
-| 1 | `Unknown_0C` | `app/client/interface_static_sort_list.cpp:17` | untagged neutral name |
-| 1 | `Unknown_10` | `app/client/interface_static_sort_list.cpp:18` | untagged neutral name |
-| 1 | `Unknown_14` | `app/client/interface_static_sort_list.cpp:18` | untagged neutral name |
-| 1 | `Unknown_18` | `app/client/interface_static_sort_list.cpp:18` | untagged neutral name |
-| 1 | `Unknown_1C` | `app/client/interface_static_sort_list.cpp:18` | untagged neutral name |
-| 1 | `Unknown_20` | `app/client/interface_static_sort_list.cpp:19` | untagged neutral name |
-| 1 | `Unknown_24` | `app/client/interface_static_sort_list.cpp:19` | untagged neutral name |
-| 1 | `Unknown_28` | `app/client/interface_static_sort_list.cpp:19` | untagged neutral name |
-| 1 | `Unknown_2C` | `app/client/interface_static_sort_list.cpp:19` | untagged neutral name |
-| 1 | `Unknown_30` | `app/client/interface_static_sort_list.cpp:20` | untagged neutral name |
-| 1 | `Unknown_34` | `app/client/interface_static_sort_list.cpp:20` | untagged neutral name |
-| 1 | `Unknown_38` | `app/client/interface_static_sort_list.cpp:20` | untagged neutral name |
-| 1 | `Unknown_3C` | `app/client/interface_static_sort_list.cpp:20` | untagged neutral name |
-| 1 | `Unknown_40` | `app/client/interface_static_sort_list.cpp:21` | untagged neutral name |
-| 1 | `Unknown_44` | `app/client/interface_static_sort_list.cpp:21` | untagged neutral name |
-| 1 | `Unknown_48` | `app/client/interface_static_sort_list.cpp:21` | untagged neutral name |
-| 1 | `Unknown_4C` | `app/client/interface_static_sort_list.cpp:21` | untagged neutral name |
-| 1 | `unknown` | `app/client/interface_static_sort_list.cpp:22` | neutral |
-| 1 | `Unknown_50` | `app/client/interface_static_sort_list.cpp:22` | untagged neutral name |
 | 1 | `index` | `app/client/interface_static_sort_list.h:53` | neutral |
 | 1 | `Render` | `app/client/interface_static_sort_list.h:64` | neutral |
 | 1 | `owner` | `app/client/interface_static_sort_list.h:78` | neutral |
@@ -4214,8 +4191,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown_60` | `app/client/intrface.h:83` | untagged neutral name |
 | 1 | `Unknown_64` | `app/client/intrface.h:84` | untagged neutral name |
 | 1 | `Unknown_6C` | `app/client/intrface.h:86` | untagged neutral name |
-| 1 | `arg` | `app/client/intrface.h:89` | neutral |
-| 1 | `Unknown_78` | `app/client/intrface.h:89` | untagged neutral name |
+| 1 | `Unknown_78` | `app/client/intrface.h:89` | LoginTaskClass::Handle_Global_Error 0x76B000, the only caller, passes its packet |
 | 1 | `view` | `app/client/intrface.h:90` | what the callers pass |
 | 1 | `arg` | `app/client/intrface.h:90` | what the callers pass |
 | 1 | `Unknown_7C` | `app/client/intrface.h:90` | untagged neutral name |
@@ -7310,7 +7286,6 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown14` | `app/client/smouse.cpp:47` | untagged neutral name |
 | 1 | `Unknown20` | `app/client/smouse.cpp:50` | untagged neutral name |
 | 1 | `Unknown24` | `app/client/smouse.cpp:51` | untagged neutral name |
-| 1 | `Unknown28` | `app/client/smouse.cpp:52` | untagged neutral name |
 | 1 | `Unknown_BE7C70` | `app/client/smouse.cpp:71` | untagged neutral name |
 | 1 | `Unknown_5153B0` | `app/client/smouse.cpp:121` | untagged neutral name |
 | 1 | `Unknown_515400` | `app/client/smouse.cpp:131` | untagged neutral name |
@@ -7327,7 +7302,6 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown10` | `app/client/smouse.h:39` | untagged neutral name |
 | 1 | `Unknown20` | `app/client/smouse.h:43` | untagged neutral name |
 | 1 | `Unknown24` | `app/client/smouse.h:44` | untagged neutral name |
-| 1 | `Unknown28` | `app/client/smouse.h:45` | untagged neutral name |
 | 1 | `Unknown04` | `app/client/soptions.cpp:14` | untagged neutral name |
 | 1 | `Unknown05` | `app/client/soptions.cpp:14` | untagged neutral name |
 | 1 | `Unknown06` | `app/client/soptions.cpp:14` | untagged neutral name |
@@ -12722,11 +12696,6 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown_60F1A0` | `app/client/ui_scan.h:68` | untagged neutral name |
 | 1 | `Unknown198` | `app/client/ui_scan.h:77` | untagged neutral name |
 | 1 | `Unknown1A4` | `app/client/ui_scan.h:80` | untagged neutral name |
-| 1 | `UIScutMouseUnknown2CClass` | `app/client/ui_scut.cpp:93` | neutral (D10) |
-| 1 | `Unknown10` | `app/client/ui_scut.cpp:93` | untagged neutral name |
-| 1 | `UIScutMouseClass` | `app/client/ui_scut.cpp:95` | neutral: parameter of NestingCount |
-| 1 | `Unknown00` | `app/client/ui_scut.cpp:95` | neutral: parameter of NestingCount |
-| 1 | `Unknown2C` | `app/client/ui_scut.cpp:95` | neutral: parameter of NestingCount |
 | 1 | `bar` | `app/client/ui_scut.cpp:101` | what 0x610F80 passes |
 | 1 | `mesh` | `app/client/ui_scut.cpp:101` | what 0x610F80 passes |
 | 1 | `layer` | `app/client/ui_scut.cpp:101` | what 0x610F80 passes |
@@ -12755,6 +12724,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown_7C` | `app/client/ui_scut.cpp:612` | untagged neutral name |
 | 1 | `Unknown_20` | `app/client/ui_scut.cpp:798` | untagged neutral name |
 | 1 | `Unknown65B810ViewClass` | `app/client/ui_scut.cpp:799` | untagged neutral name |
+| 1 | `LoginUnknown18Class` | `app/client/ui_scut.cpp:803` | untagged neutral name |
 | 1 | `Unknown_44` | `app/client/ui_scut.cpp:803` | untagged neutral name |
 | 1 | `Unknown_750B60` | `app/client/ui_scut.cpp:809` | untagged neutral name |
 | 1 | `Unknown_74D990` | `app/client/ui_scut.cpp:810` | untagged neutral name |
@@ -13185,6 +13155,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown10` | `app/client/ui_shipcust.cpp:1875` | untagged neutral name |
 | 1 | `Unknown3C` | `app/client/ui_shipcust.cpp:1877` | untagged neutral name |
 | 1 | `Unknown_627160` | `app/client/ui_shipcust.cpp:1883` | untagged neutral name |
+| 1 | `Unknown0C` | `app/client/ui_shipcust.cpp:2155` | untagged neutral name |
 | 1 | `Unknown_Debug_Print` | `app/client/ui_shipcust.cpp:2156` | untagged neutral name |
 | 1 | `ui_shipcust.h` | `app/client/ui_shipcust.h:4` | provisional header name for ui_shipcust.cpp |
 | 1 | `UnknownTextGadgetClass` | `app/client/ui_shipcust.h:15` | untagged neutral name |
@@ -13211,8 +13182,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `unknown` | `app/client/ui_shipcust.h:76` | as charview.cpp's |
 | 1 | `unknown2` | `app/client/ui_shipcust.h:76` | as charview.cpp's |
 | 1 | `Unknown_60` | `app/client/ui_shipcust.h:78` | untagged neutral name |
-| 1 | `arg` | `app/client/ui_shipcust.h:80` | InterfaceClass's |
-| 1 | `Unknown_78` | `app/client/ui_shipcust.h:80` | untagged neutral name |
+| 1 | `Unknown_78` | `app/client/ui_shipcust.h:80` | a GlobalErrorPacketClass *, LoginTaskClass::Handle_Global_Error 0x76B000 passes it |
 | 1 | `Unknown_624270` | `app/client/ui_shipcust.h:82` | untagged neutral name |
 | 1 | `Unknown_6249D0` | `app/client/ui_shipcust.h:83` | untagged neutral name |
 | 1 | `style` | `app/client/ui_shipcust.h:84` | neutral: parameter of on |
@@ -17718,7 +17688,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown_44B070` | `app/shared/dynamic_obj.h:83` | untagged neutral name |
 | 1 | `low` | `app/shared/dynamic_obj.h:85` | PxWrapper 0x456900's FAIL_IFs |
 | 1 | `high` | `app/shared/dynamic_obj.h:85` | PxWrapper 0x456900's FAIL_IFs |
-| 1 | `Unknown04` | `app/shared/dynamic_obj.h:87` | untagged neutral name |
+| 1 | `Unknown04` | `app/shared/dynamic_obj.h:88` | untagged neutral name |
 | 1 | `Unknown_48E9D0` | `app/shared/enbassetmgr.cpp:29` | neutral (D10) |
 | 1 | `robj` | `app/shared/enbassetmgr.cpp:29` | neutral (D10) |
 | 1 | `robj` | `app/shared/enbassetmgr.cpp:30` | neutral: parameter of Remove_Plt_Meshes |
@@ -17914,7 +17884,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown_467E00` | `app/shared/landdmap.cpp:370` | untagged neutral name |
 | 1 | `Unknown_467E20` | `app/shared/landdmap.cpp:374` | untagged neutral name |
 | 1 | `Unknown_468760` | `app/shared/landdmap.cpp:462` | untagged neutral name |
-| 1 | `Set_Pair` | `app/shared/landdmap.cpp:491` | unknown; the client inlines it into 0x468920: a corner and the point one unit above it |
+| 1 | `Set_Pair` | `app/shared/landdmap.cpp:490` | unknown; the client inlines it into 0x468920: a corner and the point one unit above it |
 | 1 | `LandUnknown466BE0CellStruct` | `app/shared/landdmap.cpp:505` | untagged neutral name |
 | 1 | `Unknown_468BE0` | `app/shared/landdmap.cpp:529` | untagged neutral name |
 | 1 | `Unknown_466E70` | `app/shared/landdmap.h:14` | unknown; news the global object (0x90 bytes, 0xBDC0D8) Unknown_466F10 deletes; called by Load_Assets only |
@@ -20280,6 +20250,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `Render_With_PIP_Scenes` | `app/client/interface_scene.h:43` | after the assert's InsideRenderWithPIPScenes |
 | 2 | `InsideRenderWithPIPScenes` | `app/client/interface_scene.h:50` | the assert's |
 | 2 | `SSL` | `app/client/interface_scene.h:51` | the asserts' |
+| 2 | `proxy` | `app/client/interface_static_sort_list.cpp:663` | builder: Class_ID 0x10002 is ProxyRenderObjClass's |
 | 2 | `interface_static_sort_list.h` | `app/client/interface_static_sort_list.h:23` | d24: header name assumed from the client's interface_static_sort_list.cpp |
 | 2 | `InterfaceRenderClass` | `app/client/interface_static_sort_list.h:50` | the asserts' ui_render |
 | 2 | `ui` | `app/client/interface_static_sort_list.h:53` | the asserts' |
@@ -20298,6 +20269,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `Get_Signal_Map` | `app/client/intrface.h:79` | as GadgetClass's and ControlKeysManager's |
 | 2 | `Activate` | `app/client/intrface.h:81` | d24: override of the NAME 5 virtual |
 | 2 | `Process_Input` | `app/client/intrface.h:85` | d24: override of the NAME 5 virtual |
+| 2 | `packet` | `app/client/intrface.h:89` | builder: parameter of Unknown_78 |
 | 2 | `key_manager` | `app/client/intrface.h:96` | builder: parameter of On_Keys_Saved |
 | 2 | `Peek_Scene` | `app/client/intrface.h:100` | builder: what 0x692E00 does with it |
 | 2 | `Is_Partially_Deactivated` | `app/client/intrface.h:102` | builder: the assert's |
@@ -20827,6 +20799,13 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `color` | `app/client/rect3d.h:29` | what it does with them |
 | 2 | `rect` | `app/client/rect3d.h:29` | what it does with them |
 | 2 | `Class_ID` | `app/client/rect3d.h:35` | E&B's class id |
+| 2 | `std` | `app/client/sbase_info.cpp:7` | builder: sgistl's own names (stl_hashtable.h, stl_hash_map.h) |
+| 2 | `__n` | `app/client/sbase_info.cpp:7` | builder: parameter of std |
+| 2 | `__ext` | `app/client/sbase_info.cpp:7` | builder: parameter of std |
+| 2 | `__a` | `app/client/sbase_info.cpp:7` | builder: parameter of std |
+| 2 | `__n_buckets` | `app/client/sbase_info.cpp:7` | builder: parameter of std |
+| 2 | `std` | `app/client/sbase_info.cpp:203` | builder: sgistl's own (stl_hash_map.h); calls the extract-key overload specialised flat after the includes |
+| 2 | `__n` | `app/client/sbase_info.cpp:203` | builder: parameter of std |
 | 2 | `sbase_info.h` | `app/client/sbase_info.h:20` | d24: header name assumed from the client's sbase_info.cpp |
 | 2 | `ANALYZE` | `app/client/sbase_info.h:39` | the icon model's name |
 | 2 | `MANUFACTURE` | `app/client/sbase_info.h:40` | the icon model's name |
@@ -22257,7 +22236,9 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `num` | `app/client/ui_scut.cpp:104` | builder: parameter of Set_Group |
 | 2 | `GroupRObj` | `app/client/ui_scut.cpp:106` | builder: the FAIL_IF's |
 | 2 | `Bar` | `app/client/ui_scut.cpp:282` | builder: the assert's 'a.Bar' |
+| 2 | `mouse` | `app/client/ui_scut.cpp:803` | builder: the software mouse (the view's slot +0x44) |
 | 2 | `gadget` | `app/client/ui_scut.cpp:850` | builder |
+| 2 | `mouse` | `app/client/ui_scut.cpp:905` | builder: the software mouse (the view's slot +0x44) |
 | 2 | `NUM_GROUPS` | `app/client/ui_scut.h:19` | builder: the FAIL_IF's |
 | 2 | `FIRST_AVAIL` | `app/client/ui_scut.h:21` | builder: the assert's |
 | 2 | `CURRENT_GROUP` | `app/client/ui_scut.h:22` | builder: the assert's |
@@ -22338,6 +22319,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `environmentmapmanager` | `app/client/ui_shipcust.h:34` | builder: the assert's |
 | 2 | `decalmaterialmanager` | `app/client/ui_shipcust.h:35` | builder: the assert's |
 | 2 | `Process_Input` | `app/client/ui_shipcust.h:79` | d24: InterfaceClass's / override of the NAME 5 virtual |
+| 2 | `packet` | `app/client/ui_shipcust.h:80` | builder: parameter of Unknown_78 |
 | 2 | `ColorSliderTexture` | `app/client/ui_shipcust.h:128` | builder: the G_ASSERT's |
 | 2 | `UISInfoCornerClass` | `app/client/ui_sinfo.h:13` | the corner names 'tl' / 'tr' / 'br' / 'bl' it builds its strings from |
 | 2 | `corner` | `app/client/ui_sinfo.h:16` | the switch's 0..3, FontSys's model |
@@ -23919,6 +23901,9 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `Get_All_Mods` | `app/shared/attrib_dir.h:283` | what it returns |
 | 2 | `Get_Mods` | `app/shared/attrib_dir.h:284` | what it returns |
 | 2 | `Make_Key` | `app/shared/attrib_dir.h:289` | what it does |
+| 2 | `std` | `app/shared/attrib_dir_collective.cpp:7` | builder: VC6 <vector>'s own names |
+| 2 | `_N` | `app/shared/attrib_dir_collective.cpp:7` | builder: parameter of std |
+| 2 | `_S` | `app/shared/attrib_dir_collective.cpp:7` | builder: parameter of std |
 | 2 | `attrib_dir_collective.h` | `app/shared/attrib_dir_collective.h:19` | d24: header name assumed from the client's attrib_dir_collective.cpp |
 | 2 | `AttribValueFunctionClass` | `app/shared/attrib_dir_collective.h:28` | what it is |
 | 2 | `AttribValueFunctionClass` | `app/shared/attrib_dir_collective.h:31` | builder: the class's destructor (thunk 0x40F781's bucket 8447 rejects this class name: the client's differs) |
@@ -24070,10 +24055,15 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `Queue` | `app/shared/auxdata/delta_visitor.cpp:11` | what it holds |
 | 2 | `child` | `app/shared/auxdata/delta_visitor.cpp:19` | builder |
 | 2 | `child` | `app/shared/auxdata/delta_visitor.cpp:23` | builder |
-| 2 | `UpdateCollectorClass::Visit` | `app/shared/auxdata/encode.cpp:129` | builder |
-| 2 | `delta` | `app/shared/auxdata/encode.cpp:129` | builder: parameter of UpdateCollectorClass::Visit |
-| 2 | `last` | `app/shared/auxdata/encode.cpp:146` | builder |
-| 2 | `last` | `app/shared/auxdata/encode.cpp:146` | builder: parameter of last |
+| 2 | `changes` | `app/shared/auxdata/encode.cpp:82` | builder |
+| 2 | `changes` | `app/shared/auxdata/encode.cpp:82` | builder: parameter of changes |
+| 2 | `changed` | `app/shared/auxdata/encode.cpp:82` | builder: parameter of changes |
+| 2 | `UpdateCollectorClass::Visit` | `app/shared/auxdata/encode.cpp:128` | builder |
+| 2 | `delta` | `app/shared/auxdata/encode.cpp:128` | builder: parameter of UpdateCollectorClass::Visit |
+| 2 | `last` | `app/shared/auxdata/encode.cpp:145` | builder |
+| 2 | `last` | `app/shared/auxdata/encode.cpp:145` | builder: parameter of last |
+| 2 | `sent` | `app/shared/auxdata/encode.cpp:146` | builder |
+| 2 | `changed` | `app/shared/auxdata/encode.cpp:147` | builder |
 | 2 | `delta` | `app/shared/auxdata/encode.cpp:234` | builder |
 | 2 | `TreeCodecClass::Visit` | `app/shared/auxdata/encode.cpp:275` | builder |
 | 2 | `delta` | `app/shared/auxdata/encode.cpp:275` | builder: parameter of TreeCodecClass::Visit |
@@ -24372,7 +24362,8 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `HoursClass` | `app/shared/duration.h:215` | the unit (" hour") |
 | 2 | `DaysClass` | `app/shared/duration.h:216` | the unit (" day") |
 | 2 | `DurationClass` | `app/shared/duration.h:218` | d24: by convention (D24) from the client's file duration.h (D37) |
-| 2 | `AABoxClass` | `app/shared/dynamic_obj.h:88` | builder: 6 dwords returned by value; type a guess |
+| 2 | `Get_Proximity_Object` | `app/shared/dynamic_obj.h:86` | builder: what it returns |
+| 2 | `AABoxClass` | `app/shared/dynamic_obj.h:89` | builder: 6 dwords returned by value; type a guess |
 | 2 | `AssetManager` | `app/shared/enbassetmgr.h:48` | builder: 0xBDADC0, scriptedmovie.cpp's G_ASSERT 'AssetManager' (0x802D30) |
 | 2 | `event.h` | `app/shared/event.h:6` | d24: by convention from event.cpp (D24) |
 | 2 | `Event` | `app/shared/event.h:12` | what Subject::Send_Event hands each Listener (never dereferenced in event.cpp) |
@@ -24612,6 +24603,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `UpdateMin` | `app/shared/land.h:289` | the lightmap rectangle being updated and the time-sliced update's cursor (0x46D900 / 0x46DA70) |
 | 2 | `NormalTable` | `app/shared/land.h:301` | what Prepare_Lighting 0x46C730 makes of the lighting record |
 | 2 | `LandLightingStruct` | `app/shared/land_lighting.h:24` | VIDTEST's name for the 0x30-byte lighting record its Update_Lighting 0x4250B0 hands the land (esp+0x74) |
+| 2 | `y` | `app/shared/landdmap.cpp:493` | builder |
 | 2 | `Create_Displacement_Map` | `app/shared/landdmap.h:33` | CreateTexture into +0x30 (0x4676D0; inlined in the ctor) |
 | 2 | `Release_Displacement_Map` | `app/shared/landdmap.h:35` | (0x467750; inlined in the dtor) |
 | 2 | `Release_Height_Texture` | `app/shared/landdmap.h:36` | (0x467780; inlined in the dtor) |
@@ -27549,6 +27541,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 3 | `CursorIndex` | `app/client/smouse.h:38` | agree qwen+sonnet; was Unknown0C |
 | 3 | `Y` | `app/client/smouse.h:41` | agree qwen+sonnet; was Unknown18 |
 | 3 | `HotSpotX` | `app/client/smouse.h:42` | agree qwen+sonnet; was Unknown1C |
+| 3 | `NestingCount` | `app/client/smouse.h:45` | agree qwen+sonnet; was Unknown28: neutral (D10): +0x28 a nesting count (0x6120E0) |
 | 3 | `Set_Camera_Mode` | `app/client/soptions.h:44` | agree qwen+sonnet: what it does |
 | 3 | `Get_Current_Camera_Mode` | `app/client/soptions.h:45` | agree qwen+sonnet; was Current_Camera_Mode: what it returns |
 | 3 | `LandPolyBudget` | `app/client/soptions.h:56` | agree qwen+sonnet: the registry value's name |
@@ -29044,7 +29037,6 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 3 | `Get_Space_Client` | `app/client/ui_scan.h:73` | agree qwen+sonnet: what it returns |
 | 3 | `ConFont` | `app/client/ui_scan.h:81` | agree qwen+sonnet: what it holds |
 | 3 | `FactionFont` | `app/client/ui_scan.h:82` | agree qwen+sonnet: what it holds |
-| 3 | `NestingCount` | `app/client/ui_scut.cpp:95` | agree qwen+sonnet; was Unknown28: neutral (D10): +0x28 a nesting count (0x6120E0) |
 | 3 | `visible` | `app/client/ui_scut.cpp:103` | agree qwen+sonnet; was on: the base's |
 | 3 | `Set_Group` | `app/client/ui_scut.cpp:104` | agree qwen+sonnet; was Unknown_612820: the FAIL_IFs' |
 | 3 | `Group` | `app/client/ui_scut.cpp:107` | agree qwen+sonnet: what it holds |
