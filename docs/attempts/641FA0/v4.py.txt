@@ -1,0 +1,24 @@
+HYPOTHESIS = ('on v3\'s E_init (38, frame 0x28): the iterator initialised at its declaration / in the for-init, with '
+              'dead reads on the same lines (no line moves: FAIL_IF\'s __LINE__ 0xF9B)')
+FILE = 'app/client/ui_starbase.cpp'
+SYMBOL = ''
+ADDRESS = 0x641FA0
+
+ACT = '\t\tUnknown5BB320Class::Activate();\n\t}\n}\n'
+DECL = '\t\tUIStarbaseUnknownD4Map::iterator it;\t// NAME 2 builder\n\t\tfor (it = UnknownD4.begin(); it != UnknownD4.end(); it++) {\n'
+
+
+def reads(expr, n):
+    return ''.join(f' (void){expr};' for _ in range(n))
+
+
+INIT = (DECL, '\t\tUIStarbaseUnknownD4Map::iterator it = UnknownD4.begin();\t// NAME 2 builder\n'
+              '\t\tfor (; it != UnknownD4.end(); it++) {\n')
+FORIN = (DECL, '\t\t// NAME 2 builder: it\n'
+               '\t\tfor (UIStarbaseUnknownD4Map::iterator it = UnknownD4.begin(); it != UnknownD4.end(); it++) {\n')
+FORMS = {'init': [INIT], 'forin': [FORIN]}
+for kind, expr in (('size', 'UnknownD4.size()'), ('end', 'UnknownD4.end()')):
+    for n in (1, 2, 3, 4, 8):
+        e = (ACT, '\t\tUnknown5BB320Class::Activate();' + reads(expr, n) + '\n\t}\n}\n')
+        FORMS[f'init_{kind}{n}'] = [INIT, e]
+        FORMS[f'forin_{kind}{n}'] = [FORIN, e]
