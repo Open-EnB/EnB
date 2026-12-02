@@ -7,7 +7,7 @@ comment. The function is the next signature after a comment at column 0, otherwi
 above the line (best effort: check the line). Regenerate with `python tools/re/notexact.py`;
 edit the comments in the code, not this file.
 
-200 entries in 113 files.
+199 entries in 112 files.
 
 | File:line | Function | Form | Comment |
 |---|---|---|---|
@@ -62,7 +62,6 @@ edit the comments in the code, not this file.
 | `app/client/html/htmlview.cpp:1331` | `HTMLViewer::Draw_Item` | marker | NOT EXACT: 0x7767A0, the text loop's setup loads are scheduled differently (the client holds item in esi before strlen) |
 | `app/client/html/htmlview.cpp:1838` | `Get_Value` | mention | NOT EXACT: 0x7767A0 Draw_Item (its Text loop setup; one exit gives the late pushes); Hit_Test (its loop top) was too until it went exact; Render and Add_Text exact. |
 | `app/client/html/htmlview.cpp:1840` | `Get_Value` | mention | NOT EXACT (0x7710D0, functional, D64, from the pseudocode): an if / else chain of tag names (p, font, br, a, title, i, b / strong, center, table, tr, td, h1-h4, /hN, body, hr, ul, li, img); <td> lays its cell out in a child block by recursing, and </td> returns the characters used. Its assert (body background with no link of that name) on line 926. Get_Value 0x7784D0 exact: defined after Draw_Line... |
-| `app/client/html/image/gifload.cpp:334` | `HtmlGifImageClass::Decode` | marker | NOT EXACT: 0x76D990, functional (D64): Bennett's structure and the client's branch order (11-26 counter form, len = 0 at its declaration: B12); left: the client pushes ebx / ebp at entry where ours pushes them after the two early returns (a result local through one exit gives the pushes but merges the return-0 exit) |
 | `app/client/influence.cpp:125` | `NebulaInfluenceClass::NebulaInfluenceClass` | marker | NOT EXACT 0x7E87C0 (0.99, attempts.py 0x7E87C0): every slot matches (one i, one count, red / green / blue reused); left: the FogColorR pushes in sky_color (r61): VC6 schedules the last block in 80-instruction chunks and the client chunk starts 4 units earlier (4 unreferenced labels before sky_color make it exact: a diagnostic, not the source) |
 | `app/client/interface_static_sort_list.h:60` | `?` | marker | NOT EXACT 0x6DAD40 (D64; scalar deleting 0x6DAD10) // NAME 2 builder: the class's destructor |
 | `app/client/inv_render.cpp:178` | `InventoryRenderClass::Update_Render` | marker | NOT EXACT: 0x68C6B0, masked residue 8 (was 27): Get_Roman_Numeral and 0x68EAE0 out of line as the client's through the two layers and one dead read (D272); left: the client releases inv_data through lea ecx,[eax+0x18] and loads level after the release 0x68C6B0 |

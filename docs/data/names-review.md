@@ -10,8 +10,8 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 5 | the client names it (a string, RTTI, an assert, `__FILE__`, the thunk order) | 1547 | 658 |
 | 4 | unused | 0 | 0 |
 | 3 | two models agree, and the name follows the conventions | 6337 | 0 |
-| 2 | one namer's description of what it is or does | 6478 | 3226 |
-| 1 | does not describe: a placeholder, a filler name (untagged declarations score 1 too: declcensus.py) | 18763 | 5251 |
+| 2 | one namer's description of what it is or does | 6501 | 3226 |
+| 1 | does not describe: a placeholder, a filler name (untagged declarations score 1 too: declcensus.py) | 18767 | 5251 |
 
 ## For review (score 3 and below)
 
@@ -5029,6 +5029,10 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown_78EE00` | `app/client/nlp.cpp:392` | untagged neutral name |
 | 1 | `Unknown_78EEF0` | `app/client/nlp.cpp:428` | untagged neutral name |
 | 1 | `Unknown_78F050` | `app/client/nlp.cpp:461` | untagged neutral name |
+| 1 | `n` | `app/client/nlp.cpp:482` | neutral: filler, the command name length copied (cmdlen - 1, at most 0x3F) |
+| 1 | `n` | `app/client/nlp.cpp:523` | neutral: filler, the found phrase length |
+| 1 | `m` | `app/client/nlp.cpp:534` | neutral: filler, the length to the next word |
+| 1 | `n` | `app/client/nlp.cpp:552` | neutral: filler, the length to the next word |
 | 1 | `Unknown_78F640` | `app/client/nlp.cpp:705` | untagged neutral name |
 | 1 | `Unknown_78E2F0` | `app/client/nlp.h:21` | neutral (D10) |
 | 1 | `Unknown_NLPPhraseStruct` | `app/client/nlp.h:25` | neutral (D10) |
@@ -20453,6 +20457,29 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `List` | `app/client/nav_list_line_draw.h:43` | what it holds |
 | 2 | `CurLine` | `app/client/nav_list_line_draw.h:45` | builder: 0x7B9DC0's G_ASSERT 'lines_drawn < CurLine' |
 | 2 | `navigation_data.h` | `app/client/navigation_data.h:14` | d24: header name assumed from the client's navigation_data.cpp |
+| 2 | `count` | `app/client/nlp.cpp:471` | builder |
+| 2 | `end` | `app/client/nlp.cpp:472` | builder |
+| 2 | `start` | `app/client/nlp.cpp:473` | builder |
+| 2 | `p` | `app/client/nlp.cpp:474` | builder |
+| 2 | `c` | `app/client/nlp.cpp:477` | builder |
+| 2 | `space` | `app/client/nlp.cpp:480` | builder |
+| 2 | `cmdlen` | `app/client/nlp.cpp:481` | builder |
+| 2 | `name` | `app/client/nlp.cpp:486` | builder |
+| 2 | `gesture` | `app/client/nlp.cpp:492` | builder |
+| 2 | `number` | `app/client/nlp.cpp:493` | builder |
+| 2 | `for` | `app/client/nlp.cpp:496` | builder |
+| 2 | `animation` | `app/client/nlp.cpp:498` | builder |
+| 2 | `for` | `app/client/nlp.cpp:507` | builder |
+| 2 | `animation` | `app/client/nlp.cpp:509` | builder |
+| 2 | `phrase` | `app/client/nlp.cpp:521` | builder |
+| 2 | `context` | `app/client/nlp.cpp:524` | builder |
+| 2 | `tag` | `app/client/nlp.cpp:530` | builder |
+| 2 | `next` | `app/client/nlp.cpp:533` | builder |
+| 2 | `gesture` | `app/client/nlp.cpp:541` | builder |
+| 2 | `next` | `app/client/nlp.cpp:551` | builder |
+| 2 | `phrase` | `app/client/nlp.cpp:560` | builder |
+| 2 | `animation` | `app/client/nlp.cpp:565` | builder |
+| 2 | `animation` | `app/client/nlp.cpp:578` | builder |
 | 2 | `nlp.h` | `app/client/nlp.h:13` | d24: by convention from nlp.cpp |
 | 2 | `Context` | `app/client/nlp.h:29` | the INI keys |
 | 2 | `NLPLexiconClass` | `app/client/nlp.h:33` | the client's text 'NLPLexicon not initialized!' |
