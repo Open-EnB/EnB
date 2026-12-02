@@ -391,7 +391,7 @@ public:
 
 static const char *Unknown_B81880[] = { "Manufacturing Target", "Attempt Succeeded", "N/A", " " };	// NAME 1: neutral (D10)
 // (the set-field find by an AuxDataName: auxdata.h's Unknown_Find_Set_Field; BD3, was this file's copy Unknown_Find_Valid)
-template<class C> inline C *Unknown_Find_Valid_Field(DeltaContainer *const &root, const char *name) { AuxDataName n(name); DeltaContainer *r = root; C *t = Unknown_Find_Field<C>(r, n); if (t && t->ChangeState) return(t); return(NULL); } template<class C> inline C *Unknown_Find_Valid(DeltaContainer *const &root, const char *name) { return(Unknown_Find_Valid_Field<C>(root, name)); }	// NAME 1 neutral [n 1, r 1, t 1, Unknown_Find_Valid 1]: neutral (D10): as ui_analyze.cpp's (two inline layers: the client's finds 0x546780 / 0x5467F0 out of line in 0x5B4680)
+template<class C> inline C *Unknown_Find_Valid_Field(DeltaContainer *const &root, const char *name) { AuxDataName n(name); DeltaContainer *r = root; C *t = Unknown_Find_Field<C>(r, n); return((t && t->Is_Valid()) ? t : NULL); } template<class C> inline C *Unknown_Find_Valid(DeltaContainer *const &root, const char *name) { return(Unknown_Find_Valid_Field<C>(root, name)); }	// NAME 1 neutral [n 1, r 1, t 1, Unknown_Find_Valid 1]: neutral (D10): as ui_analyze.cpp's (two inline layers: the client's finds 0x546780 / 0x5467F0 out of line in 0x5B4680); Is_Valid as one conditional (the if form loses 0x5B4B10)
 // 0x5AFFC0
 void UIManuClass::Unknown_54()
 {
@@ -474,7 +474,7 @@ void UIManuClass::Unknown_54()
 	}
 	Initialize();
 }
-template<class C> C *Unknown_Find_Changed(DeltaContainer *root, const AuxDataName &name) { C *t = Unknown_Find_Field<C>(root, name); if (t && t->ChangeState > DELTA_APPLIED) return(t); return(NULL); }	// NAME 1 neutral [Unknown_Find_Changed 1, t 1]: neutral (D10); existing ui_refinery.cpp predicate
+template<class C> C *Unknown_Find_Changed(DeltaContainer *root, const AuxDataName &name) { C *t = Unknown_Find_Field<C>(root, name); if (t && t->Is_Changed()) return(t); return(NULL); }	// NAME 1 neutral [Unknown_Find_Changed 1, t 1]: neutral (D10); existing ui_refinery.cpp predicate
 // NOT EXACT: inline budget (0x5B3640's two dead finds are called out of line in its inlined copy here; without them only registers differ) (0x5B1230)
 void UIManuClass::Unknown_60()
 {
@@ -690,7 +690,7 @@ void UIManuClass::Unknown_5B1C20(int level)
 }
 
 inline UIManuListClass *UIManuClass::Unknown_Find_List(const char *field) { AuxDataName name(field); return(Unknown_Find_Field<UIManuListClass>((DeltaContainer *)TargetAuxData, name)); }
-template<class C> inline C *Unknown_Find_Set_List(DeltaContainer *root, const AuxDataName &name) { C *t = Unknown_Find_Field<C>(root, name); return((t != NULL && t->ChangeState != DELTA_UNSET) ? t : NULL); }	// NAME 1 neutral [root 2, name 2, t 1]: neutral (D10): the set test as one conditional expression (0x5B3850's jumps go straight to the end) with the explicit compares (their cost sends the 'PreviousAttempts' Cast out of line as the client's 0x5B7260)
+template<class C> inline C *Unknown_Find_Set_List(DeltaContainer *root, const AuxDataName &name) { C *t = Unknown_Find_Field<C>(root, name); return((t != NULL && t->ChangeState != DELTA_UNSET) ? t : NULL); }	// NAME 1 neutral [root 2, name 2, t 1]: neutral (D10): the set test as one conditional expression (0x5B3850's jumps go straight to the end) with the explicit compares (their cost sends the 'PreviousAttempts' Cast out of line as the client's 0x5B7260); the direct read kept: Is_Valid here loses 0x5B3850 (conditional with or without != NULL, if form, the root local dropped)
 inline UIManuListClass *UIManuClass::Unknown_Find_Valid_List(const char *field) { AuxDataName name(field); DeltaContainer *root = (DeltaContainer *)TargetAuxData; return(Unknown_Find_Set_List<UIManuListClass>(root, name)); }	// the root read into a local after the name (its cost sends both Casts out of line in 0x5B1ED0's inlined 0x5B3850 as the client's 0x5B7260; 0x5B3850 stays exact)
 static inline UIManuListClass *Unknown_Previous_Attempts(UIManuClass *manu) { return(manu->Unknown_Find_Valid_List("PreviousAttempts")); }	// NAME 1: neutral (D10): the extra layer of the 'PreviousAttempts' list (0x5B3850 calls its Cast out of line, the 'KnownFormula' one inline)
 inline UIManuListClass *UIManuClass::Get_Current_List()
