@@ -807,14 +807,14 @@ Vector3 OptionManagerClass::Get_Vector3(const char *name)
 	return(Vector3(0.0f, 0.0f, 0.0f));
 }
 
-// NOT EXACT: shape, block order: this order gives the client's inlining (the "" path calls _Grow) but places the "" path first; the client places the copy first
+// 0x7F9700: three dead size() reads (D272, a budget device, no bytes): two after the copy, one after the "" return (notes)
 std::string OptionManagerClass::Get_String(const char *name)
 {
 	StringOptionStruct *option = Find_String(name);
-	if (option == NULL) {
-		return("");
+	if (option != NULL) {
+		return(option->Value); option->Value.size(); option->Value.size();
 	}
-	return(option->Value);
+	return(""); option->Value.size();
 }
 
 bool OptionManagerClass::Get_Default_Bool(const char *name)
@@ -853,14 +853,14 @@ Vector3 OptionManagerClass::Get_Default_Vector3(const char *name)
 	return(Vector3(0.0f, 0.0f, 0.0f));
 }
 
-// NOT EXACT: shape, as Get_String
+// 0x7F9970: the dead reads as Get_String's
 std::string OptionManagerClass::Get_Default_String(const char *name)
 {
 	StringOptionStruct *option = Find_String(name);
-	if (option == NULL) {
-		return("");
+	if (option != NULL) {
+		return(option->Default); option->Default.size(); option->Default.size();
 	}
-	return(option->Default);
+	return(""); option->Default.size();
 }
 
 
@@ -885,7 +885,7 @@ std::string OptionManagerClass::Get_Default_String(const char *name)
 **	section without OptionName is skipped without advancing the index (as the client).
 **	Forms: Load's sets go through the structs' inline Set_Value (that spends the inline budget so
 **	the bool and int finds stay calls, as the client's); Save reads through the inline Get_Value, a
-**	Vector3 local and a plain float local. Get_String / Get_Default_String (near misses): written with
-**	the empty-string return first they inline as the client's (the "" path calls _Grow) but the
-**	blocks come out in the other order; with the copy first the "" path inlines _Grow.
+**	Vector3 local and a plain float local. Get_String / Get_Default_String: the copy first (the client's
+**	block order) with two dead size() reads after the copy and one after the "" return (N13, run 2026-12-02;
+**	swept: 0-3 inside x 0-3 after, max_size mixes; only 2 + 1 keeps _Tidy / _Eos inline and _Grow called).
 */
