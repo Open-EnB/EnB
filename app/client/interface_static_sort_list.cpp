@@ -660,7 +660,7 @@ void PIPSceneStruct::Render(const RefCountPtr<SceneClass> &scene, const RefCount
 	for (; !it->Is_Done(); it->Next()) {
 		RenderObjClass *robj = it->Current_Item();
 		if (robj->Class_ID() == 0x10002) {
-			ProxyRenderObjClass *proxy = (ProxyRenderObjClass *)robj;
+			ProxyRenderObjClass *proxy = (ProxyRenderObjClass *)robj;  // NAME 2 builder: Class_ID 0x10002 is ProxyRenderObjClass's
 			if (proxy->Proxied != NULL) {
 				proxy->Proxied->Set_Transform(proxy->SavedTransform);
 			}

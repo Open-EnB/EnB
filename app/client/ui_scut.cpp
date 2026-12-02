@@ -923,7 +923,7 @@ void UIScutBarClass::Set_Active_Shortcut(UIScutProxyGadgetClass *gadget)
 
 void UIScutBarClass::Unknown_00(ObserverSubjectClass *subject, void *event)
 {
-	if (subject == Mesh && ((UIProcessClass *)((int *)event)[0])->Id == (int)this && ((int *)event)[1] == 3) {
+	if (subject == Mesh && ((UIProcEventStruct *)event)->Proc->Id == (int)this && ((UIProcEventStruct *)event)->Event == 3) {
 		Mesh->Peek_Object()->Set_Sub_Object_Transforms_Dirty(true);
 		for (int lp = 0; lp < NUM_SHORTCUT_BUTTONS; lp++) {
 			ProxyButtons[lp]->Set_Target((RenderObjGadgetClass *)Shortcuts[Group][lp]);

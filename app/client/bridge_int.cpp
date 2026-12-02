@@ -91,10 +91,10 @@ BridgeInterface::~BridgeInterface()
 void BridgeInterface::Unknown_00(ObserverSubjectClass *subject, void *event)
 {
 	if (subject != Mesh) return;
-	if (((int *)event)[1] == 1) {
+	if (((UIProcEventStruct *)event)->Event == 1) {
 		InTransition = true;
 		Update_Camera_Bone();
-	} else if (((int *)event)[1] == 3) {
+	} else if (((UIProcEventStruct *)event)->Event == 3) {
 		InTransition = false;
 		ViewReached = View;
 		Update_Camera_Bone();
