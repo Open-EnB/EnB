@@ -108,7 +108,7 @@ static void Set_View_744B60(SpaceClientClass *client, bool on)
 	if (on) {
 		if (!Set_744B60) View_Before_744B60 = client->CurrentView;
 		Set_744B60 = true;
-		client->CurrentView = client->StarbaseView;
+		client->CurrentView = (UIViewClass *)client->StarbaseView;
 	} else if (Set_744B60) {
 		client->CurrentView = View_Before_744B60;
 		Set_744B60 = false;
@@ -1484,7 +1484,7 @@ static void Test_Starbase(SpaceClientClass *client)
 		Check(false, "the memory connection");
 		return;
 	}
-	UIViewClass *saved = client->StarbaseView;
+	StarbaseViewClass *saved = client->StarbaseView;
 	static double fake_view[0x200 / 8];
 	static double fake_starbase[0x100 / 8];
 	char *view = (char *)fake_view;
@@ -1498,7 +1498,7 @@ static void Test_Starbase(SpaceClientClass *client)
 	Memory->Incoming.push_back(Starbase_Avatar_Message(77, 1.5f, 10.0f, 20.0f, 30.0f, 2, 3));
 	client->Process_Packets();
 	Check(Starbase_Log == "", "STARBASE_AVATAR_UPDATE 158 without a starbase view: nothing called");
-	client->StarbaseView = (UIViewClass *)view;
+	client->StarbaseView = (StarbaseViewClass *)view;
 	Memory->Incoming.push_back(Starbase_Avatar_Message(77, 1.5f, 10.0f, 20.0f, 30.0f, 2, 3));
 	Memory->Incoming.push_back(Starbase_Avatar_Message(78, 0.5f, 1.0f, 2.0f, 3.0f, 1, 4));
 	client->Process_Packets();
@@ -1541,14 +1541,14 @@ static void Test_Recustomize(SpaceClientClass *client)
 		Check(false, "the memory connection");
 		return;
 	}
-	UIViewClass *saved = client->StarbaseView;
+	StarbaseViewClass *saved = client->StarbaseView;
 	static double fake_view[0x200 / 8];
 	static double fake_starbase[0x100 / 8];
 	static double fake_avatar_ui[0x3D0 / 8];
 	char *view = (char *)fake_view;
 	*(int *)((char *)fake_starbase + 0x3C) = 5;
 	*(double **)(view + 0x60) = fake_starbase;
-	client->StarbaseView = (UIViewClass *)view;
+	client->StarbaseView = (StarbaseViewClass *)view;
 	// 129 and 131 are called directly: their cost classes (shipcust / recustomization costs) are stand-ins here, so
 	// the packets can't go through Build and the factory; 133 goes through the connection
 	ShipCustomizationDesc desc;
@@ -1618,9 +1618,9 @@ static void Test_GM(SpaceClientClass *client)
 	}
 	GM_Table[0x54 / 4] = (void *)GM_54_Slot;
 	GM_Table[0x7C / 4] = (void *)GM_7C_Slot;
-	UIViewClass *saved = client->StarbaseView;
+	StarbaseViewClass *saved = client->StarbaseView;
 	static double fake_view[0x200 / 8];
-	client->StarbaseView = (UIViewClass *)fake_view;
+	client->StarbaseView = (StarbaseViewClass *)fake_view;
 	std::vector<std::string> strings;
 	strings.push_back("mission one");
 	strings.push_back("mission two");
@@ -1779,7 +1779,7 @@ static void Test_Chat(SpaceClientClass *client)
 	*(char **)((char *)fake_sbview + 0x1A4) = (char *)fake_trade;
 	char *main = (char *)client->MainView;
 	void *saved_trade = *(void **)(main + 0x1E4);
-	UIViewClass *saved_view = client->StarbaseView;
+	StarbaseViewClass *saved_view = client->StarbaseView;
 	*(void **)(main + 0x1E4) = 0;
 	Trade_Log = "";
 	Memory->Incoming.push_back(Trade_Message(44, 0));
@@ -1800,7 +1800,7 @@ static void Test_Chat(SpaceClientClass *client)
 	Check(Trade_Log == "+58 +5C 40(0) 40(0) 40(0) 40(0) [2 0 0] [2 1 0] [2 0 0] [2 0 1] [2 0 0] " && client->TradePartnerID == 0,
 		"TRADE 31 in space: types 0-6 to the main view's trade interface (slots +0x58 / +0x5C; 0x5E3130: +0xD8 = 2, the buttons off; 0x5E2F70 / 0x5E3050: +0xDD / +0xDE), 7 ignored, +0x1134 cleared");
 	Trade_Log = "";
-	client->StarbaseView = (UIViewClass *)fake_sbview;
+	client->StarbaseView = (StarbaseViewClass *)fake_sbview;
 	Set_View_744B60(client, true);
 	Memory->Incoming.push_back(Trade_Message(45, 0));
 	Memory->Incoming.push_back(Trade_Message(45, 2));

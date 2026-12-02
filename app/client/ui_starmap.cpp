@@ -48,22 +48,22 @@ static const char *Unknown_B9F8B8[] = { "EXIT", "SECTOR_BTTN", "RESIZE_BTTN", "Q
 
 
 
-// MapPIPClass as this file calls it: slot +0x04 takes a RefCountPtr, slots +0x1C-+0x24 a bool
-class UIStarmapPipViewClass  // NAME 1: neutral (D10)
-{
-public:
-	virtual ~UIStarmapPipViewClass();
-	virtual bool Unknown_04(const RefCountPtr<InterfaceClass> &iface, const RefCountPtr<RenderObjClass> &vp, int arg);	// +0x04 0x692B30  // NAME 2 [vp]: map_pip.h's
-	virtual void Unknown_08();
-	virtual void Unknown_0C();
-	virtual void Unknown_10();
-	virtual void Unknown_14();
-	virtual void Unknown_18();
-	virtual void Unknown_1C(bool arg);					// +0x1C  // NAME 1 [arg]: neutral
-	virtual void Unknown_20(bool arg);					// +0x20  // NAME 1 [arg]: neutral
-	virtual void Unknown_24(bool arg);					// +0x24  // NAME 1 [arg]: neutral
-	// (0x693040 is MapPIPClass::Unknown_693040, map_pip.cpp's)
-};
+// (the stand-in UIStarmapPipViewClass went, 2026-12-02: MapPIPClass's slots +0x1C-+0x24 take a bool)
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 #include "galaxy_map_client.h"	// galaxy_map_client.cpp's map (SpaceClientClass +0x12A0): RequestCount (+0x7C) and the three names (+0x9C..)
 // (the stand-in UIStarmapGalaxyMapClass went, 2026-12-02; blank lines keep the asserts' __LINE__ values)
@@ -319,8 +319,8 @@ void StarmapInterface::Remove_Control_Keys(ControlKeysManager *manager)
 void StarmapInterface::Activate()
 {
 	InterfaceSortScopeClass scope(this);
-	((UIStarmapPipViewClass *)StarmapPip)->Unknown_04(Create_Peek(this), Viewport, 10);
-	((UIStarmapPipViewClass *)GalaxyMapPip)->Unknown_04(Create_Peek(this), Viewport, 10);
+	StarmapPip->Unknown_04(Create_Peek(this), Viewport, 10);
+	GalaxyMapPip->Unknown_04(Create_Peek(this), Viewport, 10);
 	{
 		InterfaceSortScopeClass scope2(this);
 		float opacity = 1.0f;
@@ -400,15 +400,15 @@ bool StarmapInterface::Process_Input(int key)
 		return(true);
 	case 5:
 		SoundLibrary::Play_2D_Sound("TextClick03.wav", 2);
-		((UIStarmapPipViewClass *)CurrentPip)->Unknown_20(modified);
+		CurrentPip->Unknown_20(modified);
 		return(true);
 	case 6:
 		SoundLibrary::Play_2D_Sound("TextClick03.wav", 2);
-		((UIStarmapPipViewClass *)CurrentPip)->Unknown_1C(modified);
+		CurrentPip->Unknown_1C(modified);
 		return(true);
 	case 7:
 		SoundLibrary::Play_2D_Sound("TextClick03.wav", 2);
-		((UIStarmapPipViewClass *)CurrentPip)->Unknown_24(modified);
+		CurrentPip->Unknown_24(modified);
 		return(true);
 	case 9:
 		if (Unknown_BE5EB0.Key == 0x101) {

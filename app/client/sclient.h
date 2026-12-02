@@ -211,7 +211,7 @@ public:
 
 // view.cpp's view (0x14 bytes; constructor 0x6B4480, destructor 0x6B45D0): UIViewClass's base, as far as uiview.cpp
 // calls it
-class UIViewClass; class CharacterViewClass; class StarbaseViewClass; class Movie3DViewClass;	// what slots +0x28 / +0x30 / +0x34 return
+class UIViewClass; class CharacterViewClass; class StarbaseViewClass; class Movie3DViewClass; class Unknown65B810ViewClass;	// what slots +0x20 / +0x28 / +0x30 / +0x34 return
 class ViewClass			// NAME 2 d24: class-from-file (D24) for view.cpp
 {
 public:
@@ -224,7 +224,7 @@ public:
 	virtual void Process();							// +0x14 0x6B4860 (every interface object's +0x64, or +0x60 under a sort object when its +0x7C is set)  // NAME 5: thunk order confirmed, binary.md 5.11
 	virtual void Unknown_18(bool arg) {}					// +0x18 0x514CF0 (bool: the overrides 0x67A210 / 0x69C5A0 read a byte)  // NAME 1 [arg]: neutral
 	virtual UIViewClass *Unknown_1C() { return(NULL); }	// +0x1C 0x6B4560 (UIViewClass's 0x50B720 returns the view)
-	virtual UIViewClass *Unknown_20() { return(NULL); }	// +0x20 0x514D10 (Unknown65B810ViewClass's 0x50B7E0 returns the view)
+	virtual Unknown65B810ViewClass *Unknown_20() { return(NULL); }	// +0x20 0x514D10 (Unknown65B810ViewClass's 0x50B7E0 returns the view)  // NAME 1 neutral: the view as an Unknown65B810ViewClass, or 0 (a cast slot; its class unnamed)
 	virtual UIViewClass *As_Main_View() { return(NULL); }	// +0x24 0x514D30 (the main view's 0x50B800 returns the view)  // NAME 2 builder: ui_cpit.cpp's G_ASSERT 'View->As_Main_View()'
 	virtual CharacterViewClass *Unknown_28() { return(NULL); }	// +0x28 0x50B680 (charview.h's 0x6787E0 returns the character view)  // NAME 1 neutral: the character view or 0
 	virtual UIViewClass *Unknown_2C() { return(NULL); }	// +0x2C 0x50B6A0 (MenuViewClass's 0x514D90 returns the view)
@@ -299,7 +299,7 @@ class Unknown65B810ViewClass : public UIViewClass	// NAME 1: neutral (D10)
 public:
 	Unknown65B810ViewClass(ClientTaskClass *task, int arg);	// 0x65B810 (the base with 0; the task's Client (+0x78) to +0x4C; arg unused)  // NAME 1 [task, arg]: what the main view passes
 	virtual void Shutdown();							// +0x10 0x65B8B0 (+0x4C cleared, then the base's 0x65B4A0)
-	virtual UIViewClass *Unknown_20() { return(this); }	// +0x20 0x50B7E0
+	virtual Unknown65B810ViewClass *Unknown_20() { return(this); }	// +0x20 0x50B7E0  // NAME 1 neutral: the view as an Unknown65B810ViewClass, or 0 (a cast slot; its class unnamed)
 	virtual LoginUnknown18Class *Unknown_44();			// +0x44 0x65B8D0 (+0x4C's +0x1274, the software mouse; 0 without one)  // NAME 1 neutral: the client's software mouse
 
 	SpaceClientClass *Get_Client() { return(Client); }			// (inline: the main view's 0x514010 G_ASSERT 'Get_Client()->Get_Mode() == newmode')  // NAME 2 builder: the assert's
@@ -1014,7 +1014,7 @@ public:
 	UIViewClass *CurrentView;								// +0x1350 (0x7429B0's FAIL_IF '!CurrentView')
 	MainViewClass *MainView;							// +0x1354 Init  // NAME 2 d24: its file's
 	UIViewClass *Unknown1358;								// +0x1358 Init (0x514CC0, 0x50 bytes)
-	UIViewClass *StarbaseView;								// +0x135C	// NAME 3 agree qwen+sonnet; was Unknown135C
+	StarbaseViewClass *StarbaseView;						// +0x135C (0x744690 reads its camera +0x6C, 0x742530 its PTrade +0x1A4)	// NAME 3 agree qwen+sonnet; was Unknown135C
 	Movie3DViewClass *Movie3DView;						// +0x1360 view mode 3 (the client's G_ASSERT names, ll.4090 / 4104)
 	ScriptedMovieViewClass *ScriptedMovieView;			// +0x1364 view mode 6 (the client's G_ASSERT names, ll.4117 / 4127)
 	LoadingViewClass *LoadingView;						// +0x1368 Init  // NAME 2 d24: its file's

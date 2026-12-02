@@ -87,7 +87,7 @@ InterfaceClass::InterfaceClass(UIViewClass *view, SceneClass *scene) :
 		}
 	}
 	if (view && view->Unknown_20()) {
-		Client = (ClientClass *)((Unknown65B810ViewClass *)view->Unknown_20())->Get_Client();
+		Client = (ClientClass *)view->Unknown_20()->Get_Client();
 	} else {
 		Client = NULL;
 	}
@@ -293,7 +293,7 @@ void InterfaceClass::Unknown_7C(UIViewClass *view, bool arg)
 			ssl->Add_Interface(this);
 		}
 		if (!Client && View->Unknown_20()) {
-			Client = (ClientClass *)((Unknown65B810ViewClass *)View->Unknown_20())->Get_Client();
+			Client = (ClientClass *)View->Unknown_20()->Get_Client();
 		}
 		REF_PTR_SET(Scene, ((SceneClass *)View->Unknown_50()));
 		Unknown64.Unknown_687360(View);

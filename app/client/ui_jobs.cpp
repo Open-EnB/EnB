@@ -176,7 +176,7 @@ void UIJobsClass::Activate()
 		Unknown_5A32B0();
 		Unknown0B0->Unknown_7C(View, true);
 		if (sclient->StarbaseView) {
-			((StarbaseViewClass *)sclient->StarbaseView)->Unknown_69DC40();
+			sclient->StarbaseView->Unknown_69DC40();
 		}
 		Unknown5BB320Class::Activate();
 		Refresh_Rows();
@@ -194,7 +194,7 @@ void UIJobsClass::Deactivate()
 	if (State == UI_OPEN) {
 		State = UI_CLOSED;
 		if (sclient->StarbaseView) {
-			((StarbaseViewClass *)sclient->StarbaseView)->Unknown_69DC60();
+			sclient->StarbaseView->Unknown_69DC60();
 		}
 		sclient->Send_Packet(&StarbaseReqPacketClass(sclient->Get_Unknown1138(), 9, 0));
 		Unknown0B0->Deactivate();

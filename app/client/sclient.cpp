@@ -30,7 +30,7 @@
 #include "mousetbl.h"									// Unknown_7228C0 / Unknown_723150 (0x7228C0 / 0x723150): the cursor table's loader / unloader
 														// (as tsk_login.cpp)
 #include "acticon.h"							// Load_Actions 0x6766E0, Unload_Actions 0x676A00
-
+#include "sbaseview.h"	// StarbaseViewClass: SpaceClientClass::StarbaseView's type (the view tests before l.4147's include)
 #include "skillnam.h"							// SkillNamesDatabase: 0x817070, Unload 0x816E60
 
 #include "skill_ability_names.h"				// SkillAbilityNamesDatabase: 0x814620, Unload 0x814430
@@ -125,7 +125,7 @@ void Unknown_74CA90(const char *ini);					// 0x74CA90 (sclient.cpp's attributed 
 typedef char Unknown_RefCountPtr_Size[sizeof(RefCountPtr<RefCountClass>)];	// NAME 1: not the client's: instantiates RefCountPtr<RefCountClass>, so 0x744C10's Create_Peek(RefCountClass *) 0x514960 is visible (VC6 injects a template's friends only once it is instantiated)
 
 // the view at +0x135C, as far as 0x742530 reads it (its class unknown)
-class SClientUnknown135CViewClass : public UIViewClass { public: char Unknown4C[0x1A4 - 0x4C]; InterfaceClass *Unknown1A4; };	// NAME 1: neutral (D10)
+// (the stand-in SClientUnknown135CViewClass went, 2026-12-02: 0x742530 reads StarbaseViewClass::PTrade; a line keeps the asserts' __LINE__)	// NAME 1: neutral (D10)
 
 #include "ui_guild.h"	// UIGuildClass, the guild window (the chat panel's +0xE0): 0x750210's callers call 0x81BF40
 
@@ -645,7 +645,7 @@ UIViewClass *SpaceClientClass::Unknown_742530(UIViewClass *view)
 			if (StarbaseView) StarbaseView->Unknown34->Deactivate();
 			Unknown1388 = false; Unknown1298->Unknown_64EED0();
 			if (MainView && MainView->Unknown1E4 && MainView->Unknown1E4->Active) MainView->Unknown1E4->Deactivate();
-			if (StarbaseView && ((SClientUnknown135CViewClass *)StarbaseView)->Unknown1A4 && ((SClientUnknown135CViewClass *)StarbaseView)->Unknown1A4->Active) ((SClientUnknown135CViewClass *)StarbaseView)->Unknown1A4->Deactivate();
+			if (StarbaseView && StarbaseView->PTrade.Peek() && StarbaseView->PTrade.Peek()->Active) StarbaseView->PTrade.Peek()->Deactivate();
 			if (MainView && MainView->Cpit) MainView->Cpit->Unknown_584A20();
 		} else {
 			PDAWindow->Unknown_7C(NULL, 0); ChatPanel->Unknown_7C(NULL, 0);
@@ -889,7 +889,7 @@ int SpaceClientClass::Do_Frame(bool focused)
 
 	// the lost-connection box answered
 	if (Unknown1388) {
-		UIViewClass *view = (CurrentView && CurrentView == StarbaseView) ? StarbaseView : MainView;
+		UIViewClass *view = (CurrentView && CurrentView == StarbaseView) ? (UIViewClass *)StarbaseView : MainView;	// NAME 2 builder: what it holds
 		if (view->Get_Unknown34()->Unknown_5890B0(NULL) > 0) {
 			Unknown12D4 = 1;
 			MainView->Get_Unknown34()->Deactivate();
@@ -4158,7 +4158,7 @@ static inline void Unknown_Music_Type(SpaceClientClass *client, int &type, int &
 	} else if (client->CameraManager && client->CameraManager->Unknown_79B630()) { type = -1;
 	} else if (client->CameraManager && client->CameraManager->Unknown_79B650()) { type = 4;
 	} else if (client->CurrentView && client->CurrentView == client->StarbaseView) {
-		type = 3; StarbaseViewClass *view = (StarbaseViewClass *)client->StarbaseView;
+		type = 3; StarbaseViewClass *view = client->StarbaseView;	// NAME 2 builder: what it holds
 		if (view && view->Info) { theme_race = view->Info->Style; if (theme_race > 2) theme_race = 8; }
 	} else if (client->ViewMode == 1 || client->ViewMode == 5) { type = 2; }
 
@@ -5622,7 +5622,7 @@ bool SpaceClientClass::Handle_Command(const char *text)
 		return(true);
 	}
 	if (stricmp(text, "/starbase reset") == 0 && CurrentView && CurrentView == StarbaseView) {
-		StarbaseInterface *starbase = (StarbaseInterface *)((StarbaseViewClass *)StarbaseView)->Get_Starbase().Peek();
+		StarbaseInterface *starbase = (StarbaseInterface *)StarbaseView->Get_Starbase().Peek();	// NAME 2 builder: what it holds
 		starbase->Unknown_640150();
 		return(true);
 	}
@@ -5695,8 +5695,8 @@ bool SpaceClientClass::Handle_Command(const char *text)
 // its +0x174 object's +0x18C is set
 void SpaceClientClass::Unknown_74D950()
 {
-	if (CurrentView && CurrentView == StarbaseView && ((StarbaseViewClass *)StarbaseView)->Unknown174) {
-		((StarbaseViewClass *)StarbaseView)->Unknown174->Unknown18C = true;
+	if (CurrentView && CurrentView == StarbaseView && StarbaseView->Unknown174) {
+		StarbaseView->Unknown174->Unknown18C = true;
 	}
 }
 
@@ -5727,7 +5727,7 @@ void SpaceClientClass::Unknown_750F70(const char *name, int channel)
 	Vector3 color = Unknown13CC.Unknown_765DF0(channel);
 	if (CurrentView && CurrentView == StarbaseView) {
 		if (!StarbaseView) return;
-		StarbaseInterface *starbase = (StarbaseInterface *)((StarbaseViewClass *)StarbaseView)->Get_Starbase().Peek();
+		StarbaseInterface *starbase = (StarbaseInterface *)StarbaseView->Get_Starbase().Peek();	// NAME 2 builder: what it holds
 		if (!starbase) return;
 		starbase->Unknown_6425D0(sender.c_str(), color);
 		return;
@@ -5798,7 +5798,7 @@ void SpaceClientClass::Render()
 	RenderObjClass *camera;
 	if (CurrentView && CurrentView == StarbaseView) {
 		camera = (RenderObjClass *)Unknown12B8;
-		if (camera == NULL) camera = *(RenderObjClass **)((char *)StarbaseView + 0x6C);
+		if (camera == NULL) camera = StarbaseView->Unknown6C.Peek();
 	} else {
 		camera = (RenderObjClass *)Unknown12B8;
 		if (camera == NULL) camera = MainView->Unknown_7C();

@@ -9,7 +9,7 @@
 #include "..\..\wwmath\vector3.h"
 #include "..\shared\auth_product.h"
 #include "..\main\unknown_4441e0.h"
-
+#include "sbaseview.h"	// StarbaseViewClass: SpaceClientClass::StarbaseView's type (0x5A7A80: the view test)
 #include "fontdatabase.h"	// FontStringFilesClass at 0xBE67BC: the constructor / destructor load and unload fc_line_display.ini
 
 #include "fontmanager.h"	// FontSys, the text objects

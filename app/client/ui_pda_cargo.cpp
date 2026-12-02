@@ -26,7 +26,7 @@
 #include "..\shared\g_assert.h"
 #include "..\shared\auth_product.h"
 #include "..\shared\ro_funcs.h"	// Unknown_496AE0 (ro_funcs.cpp)
-
+#include "sbaseview.h"	// StarbaseViewClass: SpaceClientClass::StarbaseView's type (the starbase test)
 
 
 

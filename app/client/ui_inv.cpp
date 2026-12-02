@@ -13,8 +13,8 @@
 #include "..\audio\soundlib.h"
 #include "..\shared\g_assert.h"
 #include "..\shared\auth_product.h"
-
-
+#include "fontsys.h"	// FontSys, for sbaseview.h's RefCountPtr<FontSys>
+#include "sbaseview.h"	// StarbaseViewClass: SpaceClientClass::StarbaseView's type (the drag test)
 
 
 

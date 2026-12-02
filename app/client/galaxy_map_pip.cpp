@@ -59,7 +59,7 @@ GalaxyMapPIPClass::GalaxyMapPIPClass(SpaceClientClass *client) :
 }
 
 // @0x53F4F0
-void GalaxyMapPIPClass::Unknown_20(int arg)
+void GalaxyMapPIPClass::Unknown_20(bool modified)
 {
 	Unknown_5404E0(false);
 }
@@ -126,7 +126,7 @@ bool GalaxyMapPIPClass::Unknown_0C(bool on)
 }
 
 // @0x53F920
-void GalaxyMapPIPClass::Unknown_1C(int arg)
+void GalaxyMapPIPClass::Unknown_1C(bool modified)
 {
 	if (Grid->Peek_Scene()) {
 		Grid->Remove();
@@ -441,7 +441,7 @@ void GalaxyMapPIPClass::Unknown_5406A0(const SphereClass &sphere, float angle)
 }
 
 // @0x5408B0
-void GalaxyMapPIPClass::Unknown_24(int arg)
+void GalaxyMapPIPClass::Unknown_24(bool modified)
 {
 	GalaxyMapClient *map = Client->GalaxyMap;
 

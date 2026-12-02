@@ -105,16 +105,16 @@ GadgetClass *StarmapPIPClass::Unknown_18()
 }
 
 // @0x7C0240
-void StarmapPIPClass::Unknown_1C(int arg)
+void StarmapPIPClass::Unknown_1C(bool modified)
 {
 	Set_Coords_Mode(ShowCoords + 1);
 }
 
 // @0x7C0260
-void StarmapPIPClass::Unknown_20(int arg)
+void StarmapPIPClass::Unknown_20(bool modified)
 {
 	Unknown60 = Client->AvatarID;
-	if ((char)arg && Unknown50) {
+	if (modified && Unknown50) {
 		Set_Scale_Mult(0.5f);
 	}
 }
@@ -122,7 +122,7 @@ void StarmapPIPClass::Unknown_20(int arg)
 
 
 // @0x7C0330
-void StarmapPIPClass::Unknown_24(int arg)
+void StarmapPIPClass::Unknown_24(bool modified)
 {
 	if (!Unknown50) {
 		return;

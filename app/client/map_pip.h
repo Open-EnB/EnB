@@ -52,9 +52,9 @@ public:
 	virtual bool Update_Viewport(const RefCountPtr<RenderObjClass> &vp);	// +0x10 0x692EF0 (0x53F770 passes the vp)	// NAME 5 thunk confirmed [vp 2]; was Unknown_10
 	virtual void Unknown_14();							// +0x14 0x693000 (empty)
 	virtual GadgetClass *Unknown_18() = 0;				// +0x18 pure (0x53F6F0)
-	virtual void Unknown_1C(int arg);					// +0x1C 0x6929D0 (empty; 0x53F920)  // NAME 1 [arg]: neutral
-	virtual void Unknown_20(int arg);					// +0x20 0x6929F0 (empty; 0x53F4F0)  // NAME 1 [arg]: neutral
-	virtual void Unknown_24(int arg);					// +0x24 0x692A10 (empty; 0x5408B0)  // NAME 1 [arg]: neutral
+	virtual void Unknown_1C(bool modified);					// +0x1C 0x6929D0 (empty; 0x53F920)  // NAME 1 neutral [modified 2]: a different action per map (grid, coordinates mode); thunk misses; modified: ui_starmap.cpp's modifier keys held (Unknown_BE5F34 & 0x70)
+	virtual void Unknown_20(bool modified);					// +0x20 0x6929F0 (empty; 0x53F4F0)  // NAME 1 neutral [modified 2]: the starmap's re-centre, the galaxy map's reset; thunk misses; modified: ui_starmap.cpp's modifier keys held (Unknown_BE5F34 & 0x70)
+	virtual void Unknown_24(bool modified);					// +0x24 0x692A10 (empty; 0x5408B0)  // NAME 1 neutral [modified 2]: a different toggle per map (ShowAll, label mode); thunk misses; modified: ui_starmap.cpp's modifier keys held (Unknown_BE5F34 & 0x70)
 
 	bool Is_Visible();								// 0x693020 (ViewportGadget's +0x49)	// NAME 3 agree qwen+sonnet; was Unknown_693020
 	bool Unknown_693040();								// 0x693040 (+0x40; 0x7C8C20, 0x7C8DB0, 0x7C8E50, 0x7C91A0)
