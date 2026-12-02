@@ -13,10 +13,10 @@ enum { INV_NONE = 0, MAX_ITEMS = -1, USER_SELECT_NO = 1 };	// NAME 2 builder: th
 
 // The quantity gadget
 #include "gd_selct.h"
-// The view it works in, past UIViewClass's 0x4C bytes
-class Unknown690880ViewClass : public UIViewClass { public: Unknown690880ViewClass(); ClientClass *Client; };	// NAME 3 agree qwen+sonnet [Client, Unknown690880ViewClass 1 neutral]; was Unknown4C: neutral (D10)
-// What 0x6908E0 takes: its slot +0x20 gives the view
-class Unknown6908E0Class { public: virtual void Unknown_00(); virtual void Unknown_04(); virtual void Unknown_08(); virtual void Unknown_0C(); virtual void Unknown_10(); virtual void Unknown_14(); virtual void Unknown_18(); virtual void Unknown_1C(); virtual Unknown690880ViewClass *Unknown_20(); };	// NAME 1: neutral (D10)
+// The view it works in: sclient.h's Unknown65B810ViewClass (the client at +0x4C), from the view's slot +0x20
+// (a line in place of the removed stand-in Unknown690880ViewClass, 2026-12-02: the asserts below keep the client's __LINE__ values)
+// What 0x6908E0 takes: a view (ViewClass's slot +0x20 gives the Unknown65B810ViewClass, or 0)
+// (a line in place of the removed stand-in Unknown6908E0Class, 2026-12-02)
 
 // 0x690880
 InvTransactionClass::InvTransactionClass() :
@@ -39,16 +39,16 @@ void InvTransactionClass::Unknown_6908C0()
 }
 
 // 0x6908E0
-void InvTransactionClass::Unknown_6908E0(Unknown6908E0Class *arg)
+void InvTransactionClass::Unknown_6908E0(UIViewClass *view)
 {
-	if (arg == (Unknown6908E0Class *)View) return;
+	if (view == View) return;
 	Unknown_690FA0();
 	if (QuantityGadget) {
 		GadgetClass::Destroy(QuantityGadget);
 		QuantityGadget = 0;
 	}
 	DropQuery = 0;
-	View = arg ? arg->Unknown_20() : 0;
+	View = view ? (Unknown65B810ViewClass *)view->Unknown_20() : 0;
 	if (View) {
 		QuantityGadget = new SelectGadgetClass(View, 0);
 		QuantityGadget->Set_First_Sort_Group(true);

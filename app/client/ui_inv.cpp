@@ -63,23 +63,23 @@ struct UIInvEventStruct	// NAME 1: neutral (D10): the event 0x59FE30 and 0x5A05B
 	unsigned short Flags;								// +0x02 (0x100, 0x200, 0x1000)  // NAME 3 agree qwen+sonnet: what it holds
 };
 
-// A slot gadget's table as far as 0x59FE30 calls it (slot +0xA4)
-class UIInvGadgetClass	// NAME 1: neutral (D10)
-{
-public:
-	virtual void Unknown_00(); virtual void Unknown_04(); virtual void Unknown_08(); virtual void Unknown_0C();
-	virtual void Unknown_10(); virtual void Unknown_14(); virtual void Unknown_18(); virtual void Unknown_1C();
-	virtual void Unknown_20(); virtual void Unknown_24(); virtual void Unknown_28(); virtual void Unknown_2C();
-	virtual void Unknown_30(); virtual void Unknown_34(); virtual void Unknown_38(); virtual void Unknown_3C();
-	virtual void Unknown_40(); virtual void Unknown_44(); virtual void Unknown_48(); virtual void Unknown_4C();
-	virtual void Unknown_50(); virtual void Unknown_54(); virtual void Unknown_58(); virtual void Unknown_5C();
-	virtual void Unknown_60(); virtual void Unknown_64(); virtual void Unknown_68(); virtual void Unknown_6C();
-	virtual void Unknown_70(); virtual void Unknown_74(); virtual void Unknown_78(); virtual void Unknown_7C();
-	virtual void Unknown_80(); virtual void Unknown_84(); virtual void Unknown_88(); virtual void Unknown_8C();
-	virtual void Unknown_90(); virtual void Unknown_94(); virtual void Unknown_98(); virtual void Unknown_9C();
-	virtual void Unknown_A0();
-	virtual class SlotDataShortcutGadget *As_SlotDataShortcutGadget();	// +0xA4  // NAME 2 builder: the FAIL_IF's
-};
+// (the stand-in table 0x59FE30 and 0x5A05B0 called slot +0xA4 through went, 2026-12-02: slot_gadget is gd_slot_data.h's SlotDataGadget; blank lines keep the asserts' __LINE__ values)
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 struct UIInvViewUnknown44Struct	// NAME 1: neutral (D10): the view's slot +0x44, as this file reads it
 {
@@ -381,7 +381,7 @@ void UIInvClass::Unknown_7C(UIViewClass *view, bool arg)
 {
 	SlotDataInterface::Unknown_7C(view, arg);
 	FAIL_IF(!InvTransaction) return;
-	InvTransaction->Unknown_6908E0((Unknown6908E0Class *)view);
+	InvTransaction->Unknown_6908E0(view);
 }
 
 // 0x59FD70
@@ -482,7 +482,7 @@ bool UIInvClass::Unknown_98(SlotDataGadget *slot_gadget, KernelEventClass *event
 		}
 	}
 	if (mask & 0x1000) {
-		UIInvGadgetClass *gadget = (UIInvGadgetClass *)slot_gadget;
+		SlotDataGadget *gadget = slot_gadget;
 		FAIL_IF(!gadget->As_SlotDataShortcutGadget()) return(false);
 		if (down) {
 			unsigned game_id; int inventory; Client->Send_Packet(&UseInventoryPacketClass(game_id = Client->ShipID, inventory = InvType, slot));	// NAME 2 builder [game_id, inventory]: game_id the ship's game ID (Client->ShipID) the use packet carries, inventory the inventory type (InvType) the use packet carries
@@ -749,7 +749,7 @@ bool UIInvClass::Handle_Drop(SlotDataGadget *slot_gadget)
 
 
 	FAIL_IF(from_slot == InvDataClass::NO_SLOT) return(true);
-	UIInvGadgetClass *gadget = (UIInvGadgetClass *)slot_gadget;
+	SlotDataGadget *gadget = slot_gadget;
 	if (!SlotDrag->Drop()) {
 		if (gadget->As_SlotDataShortcutGadget()) {
 			if (sclient->Unknown_750B60()) {
