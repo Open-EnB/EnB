@@ -1,0 +1,43 @@
+{
+  "object_sha256": "87ae4dd7e5675f984461ae3665e9291604272535bfa9397cd64a840a7111be28",
+  "source_sha256": "1a854e3978be6a83ec4cd30b69864e64d5e1f22a8a5be2a29dd8bbb97b40b3fc",
+  "functions": [
+    {
+      "symbol": "?File_Exists_6B68C0@@YA_NPBD@Z",
+      "va": "0x6b68c0",
+      "length": 37,
+      "relocations": [
+        {
+          "offset": "0x5",
+          "symbol": "??_C@_02JKAF@rb?$AA@",
+          "kind": 6,
+          "addend": "0x0",
+          "linked": "0xb719f0",
+          "resolved": "0xb719f0"
+        },
+        {
+          "offset": "0xb",
+          "symbol": "_fopen",
+          "kind": 20,
+          "addend": "0x0",
+          "linked": "0xa27b12",
+          "resolved": "0xa27b12"
+        },
+        {
+          "offset": "0x18",
+          "symbol": "_fclose",
+          "kind": 20,
+          "addend": "0x0",
+          "linked": "0xa2794d",
+          "resolved": "0xa2794d"
+        }
+      ],
+      "handler": null,
+      "states": [],
+      "predecessors": []
+    }
+  ],
+  "semantic_graph_pass": true,
+  "full_literal_payload_parity": true,
+  "exceptions": []
+}

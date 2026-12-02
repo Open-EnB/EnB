@@ -10,7 +10,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 5 | the client names it (a string, RTTI, an assert, `__FILE__`, the thunk order) | 1526 | 658 |
 | 4 | unused | 0 | 0 |
 | 3 | two models agree, and the name follows the conventions | 6353 | 0 |
-| 2 | one namer's description of what it is or does | 6323 | 3232 |
+| 2 | one namer's description of what it is or does | 6326 | 3232 |
 | 1 | does not describe: a placeholder, a filler name (untagged declarations score 1 too: declcensus.py) | 19020 | 5301 |
 
 ## For review (score 3 and below)
@@ -22792,6 +22792,9 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `verbmanager.h` | `app/client/verbmanager.h:6` | d24: the header of verbmanager.cpp (the client's __FILE__ 0xBA8268) |
 | 2 | `viewbttn.h` | `app/client/viewbttn.h:18` | d24: header name assumed from the client's viewbttn.cpp |
 | 2 | `View` | `app/client/viewbttn.h:52` | what it holds |
+| 2 | `File_Exists_6B68C0` | `app/client/wnd_file.cpp:481` | builder: existence check; original name unknown |
+| 2 | `file_name` | `app/client/wnd_file.cpp:481` | builder: parameter of File_Exists_6B68C0 |
+| 2 | `file` | `app/client/wnd_file.cpp:483` | builder |
 | 2 | `wnd_file.h` | `app/client/wnd_file.h:17` | net7: EA's Wnd_File.h beside the client's wnd_file.cpp |
 | 2 | `average.h` | `app/common/average.h:22` | d24: after the client's average.h (D24) |
 | 2 | `Get_Average` | `app/common/average.h:106` | what it does |

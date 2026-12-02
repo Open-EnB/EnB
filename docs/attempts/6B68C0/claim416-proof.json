@@ -1,0 +1,35 @@
+{
+  "base": "143cbeff916373ec3eff607e1a4f2470abaf5e08",
+  "source_sha256": "1a854e3978be6a83ec4cd30b69864e64d5e1f22a8a5be2a29dd8bbb97b40b3fc",
+  "rebuilt_comparison": {
+    "gained": [
+      [
+        "app",
+        "wnd_file",
+        "0x6B68C0"
+      ]
+    ],
+    "raw_lost": [],
+    "lost": [],
+    "corrected": [],
+    "pad_held": [],
+    "moves": [],
+    "outright": [],
+    "symbol_gained": [],
+    "symbol_lost": []
+  },
+  "target_bytes": 37,
+  "original_app_graphs_preserved": 32344,
+  "canonical_metadata": [
+    "docs/data/called.json",
+    "docs/data/imports/app/fontdatabase.json",
+    "docs/data/imports/app/nav_list_builder.json",
+    "docs/data/imports/app/sbaseview.json",
+    "docs/data/imports/app/sclient.json",
+    "docs/data/imports/app/ui_option_quit.json",
+    "docs/data/imports/app/wnd_file.json"
+  ],
+  "source_forms": 1,
+  "controls": "baseline plus formatting/documentation controls; all compiled inputs recorded",
+  "limits": "Name/signature not uniquely established; two separate identical retail bodies; no caller or linkage device manufactured"
+}
