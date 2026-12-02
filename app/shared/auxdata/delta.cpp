@@ -32,7 +32,7 @@ void DeltaItem::Invalidate()  // NAME 5 thunk confirmed; was Unknown_1C
 
 void DeltaItem::Unknown_20()  // NAME 1 neutral: Clear_Changed hits this slot but misses DeltaContainer's
 {
-	if (ChangeState > DELTA_APPLIED) {
+	if (Is_Changed()) {
 		ChangeState = DELTA_APPLIED;
 	}
 }
@@ -186,7 +186,7 @@ bool DeltaContainer::Peek_Inv_Data(LinearBuffer &buf, const DurationClass &base)
 
 void DeltaContainer::Unknown_20()
 {
-	if (ChangeState > DELTA_APPLIED) {
+	if (Is_Changed()) {
 		int count = Children.size();
 		for (int i = 0; i < count; i++) {
 			Children[i]->Unknown_20();
@@ -198,7 +198,7 @@ void DeltaContainer::Unknown_20()
 
 void DeltaContainer::Validate()
 {
-	if (ChangeState == DELTA_UNSET) {
+	if (!Is_Valid()) {
 		int count = Children.size();
 		for (int i = 0; i < count; i++) {
 			Children[i]->Validate();
@@ -210,7 +210,7 @@ void DeltaContainer::Validate()
 
 void DeltaContainer::Invalidate()
 {
-	if (ChangeState != DELTA_UNSET) {
+	if (Is_Valid()) {
 		int count = Children.size();
 		for (int i = 0; i < count; i++) {
 			Children[i]->Invalidate();
