@@ -35,6 +35,7 @@ CK_CALLSEQ_VTBL (D246 / CK2V): sclient.obj's MemberCallback<CameraModuleClass, S
 placed in the client by its slots the run knows, gives its short Sender_Type 0x7593E0 and Type 0x759400 their slot
 addresses (`ck_callseq`).
 """
+import collections
 import os
 import sys
 import unittest
@@ -348,6 +349,48 @@ class XcuSubrun(unittest.TestCase):
             self.assertEqual(objmatch.xcu_subrun(self.RUN[1:], 4, fits), self.RUN[1:])
         finally:
             objmatch.USE_XCU_SUBRUN = True
+
+
+class N4XcuZeroStretch(unittest.TestCase):
+    """USE_N4_XCU_ZERO_STRETCH (N4, run 2026-12-02): the zero-bounded table stretch is the object's. Synthetic: the
+    client's stretches around main.obj (entries 17-20, 21-23, 24-27) and udpconn.obj ([0x82C600, 0x82EC80]); every
+    initialiser fullmatches everywhere, so only the count, the nearness, the claims and the holders decide."""
+    STRETCHES = [[0x4441E0, 0x444200, 0x444220, 0x444240], [0x4442C0, 0x445260, 0x445540],
+                 [0x445630, 0x445660, 0x445680, 0x4456A0], [0x82C600, 0x82EC80]]
+
+    def setUp(self):
+        self.saved = objmatch.xcu_zero_stretches, objmatch._fullmatch_at
+        objmatch.xcu_zero_stretches = lambda img: self.STRETCHES
+        objmatch._fullmatch_at = lambda obj, sec, s, length, text, base, a: True
+
+    def tearDown(self):
+        objmatch.xcu_zero_stretches, objmatch._fullmatch_at = self.saved
+
+    @staticmethod
+    def _defs(names):
+        return {n: ({'symbol': n, 'status': 'short', 'addresses': []}, None, 1, 0, 10) for n in names}
+
+    def test_credited(self):
+        inits = ['_$E17', '_$E23', '_$E308']
+        order = [((1, 0), None, None), ((2, 0), 0x445330, None), ((3, 0), 0x526DE0, None)]   # own: hooks, WinMain
+        claimed, holders = collections.defaultdict(set), collections.defaultdict(set)
+        got = objmatch.xcu_zero_stretch(None, inits, order, self._defs(inits), claimed, object(), b'', 0, holders)
+        self.assertEqual(got, {'_$E17': 0x4442C0, '_$E23': 0x445260, '_$E308': 0x445540})
+        claimed[0x445260].add('_$E99')      # another symbol holds an entry: refused
+        self.assertEqual(objmatch.xcu_zero_stretch(None, inits, order, self._defs(inits), claimed, object(), b'', 0,
+                                                   holders), {})
+
+    def test_other_object_refused(self):
+        # unknown_82ecb0.obj: two header initialisers, own code 0x82ECB0; udpconn.obj is exact at its own stretch
+        inits = ['_$E24', '_$E26']
+        order = [((1, 0), 0x82ECB0, None)]
+        claimed, holders = collections.defaultdict(set), collections.defaultdict(set)
+        obj = object()
+        self.assertEqual(objmatch.xcu_zero_stretch(None, inits, order, self._defs(inits), claimed, obj, b'', 0,
+                                                   holders), {'_$E24': 0x82C600, '_$E26': 0x82EC80})
+        holders[0x82EC80].add(id(object()))     # udpconn's guard exact there (same `_$E` names: claimed misses it)
+        self.assertEqual(objmatch.xcu_zero_stretch(None, inits, order, self._defs(inits), claimed, obj, b'', 0,
+                                                   holders), {})
 
 
 class ContribTies(unittest.TestCase):
