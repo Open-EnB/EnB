@@ -36,7 +36,7 @@
 #include "..\dbgmgr\dbgmgr.h"
 #include "..\shared\ro_funcs.h"
 #include "..\input\input.h"
-
+#include "..\packets\pkglobalerror.h"	// GlobalErrorPacketClass: what LoginTaskClass::Handle_Global_Error (0x76B000) passes Unknown_78
 
 
 #include "..\shared\auth_product.h"
@@ -2150,9 +2150,9 @@ void ShipCustomizeInterface::Unknown_628420()
 
 
 // @0x6288C0
-bool ShipCustomizeInterface::Unknown_78(void *arg)
+bool ShipCustomizeInterface::Unknown_78(void *packet)
 {
-	if (((int *)arg)[3] == 6 && ((int *)arg)[4] == 0x11) {
+	if (((GlobalErrorPacketClass *)packet)->Unknown0C == 6 && ((GlobalErrorPacketClass *)packet)->Error == 0x11) {
 		Unknown_Debug_Print("BAD SHIP NAME");
 	}
 	return(true);
