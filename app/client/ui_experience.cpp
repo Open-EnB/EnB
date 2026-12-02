@@ -128,8 +128,8 @@ void UIExperienceBarClass::Set_Value_Clamped(float value)
 
 
 
-
-template<class C> inline C *Unknown_Experience_Find(DeltaContainer *root, const char *name) { AuxDataName n(name); return(Unknown_Find_Set_Field<C>(root, n)); }	// NAME 1: neutral (D10); the one more inline layer sends Unknown_Find_Field 0x546710 out of line at 0x58CB50's first site, as the client
+template<class C> inline C *Unknown_Experience_Lookup(DeltaContainer *root, const AuxDataName &name) { return(Unknown_Find_Field<C>(root, name)); }	// NAME 1 neutral [root 2, name 2]: neutral (D10): one more inline layer over the find: below Unknown_Experience_Find it sits at depth 3 and goes out of line (0x546710) under the file end's inline_depth(2), as the client
+template<class C> inline C *Unknown_Experience_Find(DeltaContainer *root, const char *name) { AuxDataName n(name); C *t = Unknown_Experience_Lookup<C>(root, n); if (t && t->Is_Valid()) return(t); return(NULL); }	// NAME 1 neutral [root 2, name 2, n 1, t 1]: neutral (D10); the set test here, at depth 2 (inline under inline_depth(2) as the client's), the find out of line below it at 0x58CB50's first site
 
 
 

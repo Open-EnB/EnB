@@ -1448,19 +1448,19 @@ inline bool UIManuClass::Unknown_All_Levels_Checked()
 
 
 
-// 0x5B4B10 the names of the Min / Max / filter finds block-scoped locals (the client re-addresses them with lea after Get_Lookup; a temporary's ctor result would stay in esi); four dead size reads after the ExpectedQuality site (D272)
+// 0x5B4B10 the names of the Min / Max / filter finds block-scoped locals (the client re-addresses them with lea after Get_Lookup; a temporary's ctor result would stay in esi); two dead size reads after the ExpectedQuality site (D272)
 void UIManuClass::Unknown_5B4B10()
 {
 	MoneyType cost;	// NAME 2 builder
-	DeltaTemplateClass<MoneyType> *negotiated = Unknown_Manu_Raw<DeltaTemplateClass<MoneyType> >(TargetAuxData, "NegotiatedCost");	// NAME 2 builder
-	if (negotiated && negotiated->ChangeState) {	// direct ChangeState test: the member form loses 0x5B4B10 (inline budget)
+	DeltaTemplateClass<MoneyType> *negotiated = Unknown_Find_Valid<DeltaTemplateClass<MoneyType> >(TargetAuxData, "NegotiatedCost");	// NAME 2 builder
+	if (negotiated) {
 		cost = negotiated->Value;
 	}
 	Unknown_5B1AF0(1, true, cost.Amount_As_Text(false).c_str());
 
 	DeltaTemplateClass<float> *min; { AuxDataName name("MinimumQuality"); min = Unknown_Find_Set_Field<DeltaTemplateClass<float> >((DeltaContainer *)TargetAuxData, name); }	// NAME 2 builder [min, name]
 	DeltaTemplateClass<float> *max; { AuxDataName name("MaximumQuality"); max = Unknown_Find_Set_Field<DeltaTemplateClass<float> >((DeltaContainer *)TargetAuxData, name); }	// NAME 2 builder [max, name]
-	DeltaTemplateClass<float> *expected = Unknown_Find_Valid<DeltaTemplateClass<float> >(TargetAuxData, "ExpectedQuality"); ((DeltaContainer *)TargetAuxData)->Children.size(); ((DeltaContainer *)TargetAuxData)->Children.size(); ((DeltaContainer *)TargetAuxData)->Children.size(); ((DeltaContainer *)TargetAuxData)->Children.size();	// not the client's: four dead size reads (D272; five with this file's old find copy) after this site spend the budget backwards: this find goes out of line as the client's 0x546710 and the filter's inlines (exact at 5 with the block-scoped names; 4 res 34, 6 a cliff)  // NAME 2 builder
+	DeltaTemplateClass<float> *expected = Unknown_Find_Valid<DeltaTemplateClass<float> >(TargetAuxData, "ExpectedQuality"); ((DeltaContainer *)TargetAuxData)->Children.size(); ((DeltaContainer *)TargetAuxData)->Children.size();	// not the client's: two dead size reads (D272) after this site: this find goes out of line as the client's 0x546710 and the filter's Cast alone out of line (with NegotiatedCost through Unknown_Find_Valid and the set test in auxdata.h's flat form; 0-1 or 3-5 not exact, KD)  // NAME 2 builder
 
 
 
