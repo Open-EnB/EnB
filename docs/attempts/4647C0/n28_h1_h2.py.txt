@@ -1,0 +1,104 @@
+HYPOTHESIS = ('N28 h1: the accessor lever on Cast_Ray (frame 0xAC vs 0xB0, 66 masked: the client keeps tmax_y and the '
+              'Min on the x87): XSpacing / YSpacing / Wrapping / Size through Get_Spacing() / Get_YSpacing() / '
+              'Is_Wrapping() / Get_Size() per site at the setup, groups, and in the cell loop (groups)')
+FILE = 'app/shared/heightfield.cpp'
+SYMBOL = 'HeightMapClass::Cast_Ray'
+ADDRESS = 0x4647C0
+
+GX, GY = 'Get_Spacing()', 'Get_YSpacing()'
+S = {
+    'x0': 'float x0 = start.X / XSpacing + half;',
+    'y0': 'float y0 = start.Y / YSpacing + half;',
+    'x1': 'float x1 = end.X / XSpacing + half;',
+    'y1': 'float y1 = end.Y / YSpacing + half;',
+    'wr': 'if (!Wrapping) {',
+    'sz': 'float limit = (float)(Size - 1);',
+}
+R = {
+    'x0': S['x0'].replace('XSpacing', GX), 'y0': S['y0'].replace('YSpacing', GY),
+    'x1': S['x1'].replace('XSpacing', GX), 'y1': S['y1'].replace('YSpacing', GY),
+    'wr': 'if (!Is_Wrapping()) {', 'sz': 'float limit = (float)(Get_Size() - 1);',
+}
+CELL = ('\t\t\ttri.N = &normal;\n'
+        '\t\t\tverts[0].X = (float)(int)(i - HalfSize) * XSpacing;\n'
+        '\t\t\tverts[0].Y = (float)(int)(j - HalfSize) * YSpacing;\n'
+        '\t\t\tverts[0].Z = Get_Height(i, j);\n'
+        '\t\t\tverts[1].X = verts[0].X + XSpacing;\n'
+        '\t\t\tverts[1].Y = verts[0].Y;\n'
+        '\t\t\tverts[1].Z = Get_Height(i + 1, j);\n'
+        '\t\t\tverts[2].X = verts[0].X + XSpacing;\n'
+        '\t\t\tverts[2].Y = verts[0].Y + YSpacing;\n'
+        '\t\t\tverts[2].Z = Get_Height(i + 1, j + 1);\n'
+        '\t\t\tverts[3].X = verts[0].X;\n'
+        '\t\t\tverts[3].Y = verts[0].Y + YSpacing;\n')
+CELL_LINES = CELL.split('\n')
+
+
+def cell(lines):
+    out = []
+    for n, l in enumerate(CELL_LINES):
+        if n in lines:
+            l = l.replace('XSpacing', GX).replace('YSpacing', GY)
+        out.append(l)
+    return [(CELL, '\n'.join(out))]
+
+
+def setup(keys):
+    return [(S[k], R[k]) for k in keys]
+
+
+FORMS = {}
+for k in S:
+    FORMS[k] = setup([k])
+FORMS['x'] = setup(['x0', 'x1'])
+FORMS['y'] = setup(['y0', 'y1'])
+FORMS['xy'] = setup(['x0', 'y0', 'x1', 'y1'])
+FORMS['wr_sz'] = setup(['wr', 'sz'])
+FORMS['setup_all'] = setup(list(S))
+FORMS['c_v0'] = cell([1, 2])
+FORMS['c_v1v2'] = cell([4, 7, 8])
+FORMS['c_v3'] = cell([11])
+FORMS['c_all'] = cell([1, 2, 4, 7, 8, 11])
+FORMS['all'] = setup(list(S)) + cell([1, 2, 4, 7, 8, 11])
+HYPOTHESIS = ('N28 h2 (h1\'s cell forms re-anchored on the unique loop head): XSpacing / YSpacing through '
+              'Get_Spacing() / Get_YSpacing() in Cast_Ray\'s cell loop: the base vertex, the right / diagonal vertices, '
+              'the last vertex, all')
+FILE = 'app/shared/heightfield.cpp'
+SYMBOL = 'HeightMapClass::Cast_Ray'
+ADDRESS = 0x4647C0
+
+GX, GY = 'Get_Spacing()', 'Get_YSpacing()'
+CELL = ('\t\tfor (; count > 0; count--) {\n'
+        '\t\t\tVector3 verts[4];\n'
+        '\t\t\tVector3 normal;\n'
+        '\t\t\tTriClass tri;\n'
+        '\t\t\ttri.N = &normal;\n'
+        '\t\t\tverts[0].X = (float)(int)(i - HalfSize) * XSpacing;\n'
+        '\t\t\tverts[0].Y = (float)(int)(j - HalfSize) * YSpacing;\n'
+        '\t\t\tverts[0].Z = Get_Height(i, j);\n'
+        '\t\t\tverts[1].X = verts[0].X + XSpacing;\n'
+        '\t\t\tverts[1].Y = verts[0].Y;\n'
+        '\t\t\tverts[1].Z = Get_Height(i + 1, j);\n'
+        '\t\t\tverts[2].X = verts[0].X + XSpacing;\n'
+        '\t\t\tverts[2].Y = verts[0].Y + YSpacing;\n'
+        '\t\t\tverts[2].Z = Get_Height(i + 1, j + 1);\n'
+        '\t\t\tverts[3].X = verts[0].X;\n'
+        '\t\t\tverts[3].Y = verts[0].Y + YSpacing;\n')
+CELL_LINES = CELL.split('\n')
+V0, V1V2, V3 = [5, 6], [8, 11, 12], [15]
+
+
+def cell(lines):
+    out = []
+    for n, l in enumerate(CELL_LINES):
+        if n in lines:
+            l = l.replace('XSpacing', GX).replace('YSpacing', GY)
+        out.append(l)
+    return [(CELL, '\n'.join(out))]
+
+
+FORMS = {
+    'c_v0': cell(V0), 'c_v1v2': cell(V1V2), 'c_v3': cell(V3),
+    'c_v0x': cell([5]), 'c_v0y': cell([6]),
+    'c_noV0': cell(V1V2 + V3), 'c_all': cell(V0 + V1V2 + V3),
+}
