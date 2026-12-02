@@ -2458,8 +2458,8 @@ GuildRankType ClientObjectClass::Get_Guild_Rank()
 const char *ClientObjectClass::Get_Guild_Rank_Name()
 {
 	if (!Is_Ship()) return(0);
-	char *aux_data = AuxData; FAIL_IF(!aux_data) return(0);
-	return(*(char **)(aux_data + 0x39C4));	// DeltaShipClass::GuildRankName.String; read by offset: the member form costs 0x6FFFF0 its inline of the last += (lost in verify)
+	DeltaShipClass *aux_data = (DeltaShipClass *)AuxData; FAIL_IF(!aux_data) return(0);	// NAME 5 assert: the FAIL_IF's '!aux_data'
+	return(aux_data->GuildRankName.String);
 }
 
 // 0x6FFFF0
@@ -2473,7 +2473,7 @@ void ClientObjectClass::Unknown_6FFFF0(std::string &text)
 			text += guild;
 			text += " ";
 			text += Get_Guild_Rank_Name();
-			text += "]"; text.size();
+			text += "]";
 		} else {
 			text = "[";
 			text += guild;
