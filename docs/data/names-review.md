@@ -10,8 +10,8 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 5 | the client names it (a string, RTTI, an assert, `__FILE__`, the thunk order) | 1547 | 658 |
 | 4 | unused | 0 | 0 |
 | 3 | two models agree, and the name follows the conventions | 6337 | 0 |
-| 2 | one namer's description of what it is or does | 6455 | 3226 |
-| 1 | does not describe: a placeholder, a filler name (untagged declarations score 1 too: declcensus.py) | 18766 | 5254 |
+| 2 | one namer's description of what it is or does | 6458 | 3226 |
+| 1 | does not describe: a placeholder, a filler name (untagged declarations score 1 too: declcensus.py) | 18767 | 5254 |
 
 ## For review (score 3 and below)
 
@@ -9894,6 +9894,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown_59BBC0` | `app/client/ui_groupopt.cpp:305` | untagged neutral name |
 | 1 | `Unknown_59BC00` | `app/client/ui_groupopt.cpp:307` | untagged neutral name |
 | 1 | `Unknown_8C` | `app/client/ui_groupopt.cpp:318` | untagged neutral name |
+| 1 | `Unknown_Find_Set_Field` | `app/client/ui_groupopt.cpp:415` | untagged neutral name |
 | 1 | `ui_groupopt.h` | `app/client/ui_groupopt.h:4` | provisional header name for ui_groupopt.cpp |
 | 1 | `Unknown_54` | `app/client/ui_groupopt.h:21` | untagged neutral name |
 | 1 | `Unknown_60` | `app/client/ui_groupopt.h:24` | untagged neutral name |
@@ -21655,6 +21656,9 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `name` | `app/client/ui_groupopt.cpp:188` | builder: the aux-data name GroupInfo and its field |
 | 2 | `name` | `app/client/ui_groupopt.cpp:188` | builder: parameter of name |
 | 2 | `group` | `app/client/ui_groupopt.cpp:188` | builder: parameter of name |
+| 2 | `name` | `app/client/ui_groupopt.cpp:415` | builder: the aux-data name GroupInfo and its field, when set |
+| 2 | `name` | `app/client/ui_groupopt.cpp:415` | builder: parameter of name |
+| 2 | `group` | `app/client/ui_groupopt.cpp:415` | builder: parameter of name |
 | 2 | `Activate` | `app/client/ui_groupopt.h:22` | d24: override of the NAME 5 virtual |
 | 2 | `Process_Input` | `app/client/ui_groupopt.h:25` | d24: override of the NAME 5 virtual |
 | 2 | `Name` | `app/client/ui_guild.cpp:33` | its style's |
