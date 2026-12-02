@@ -156,7 +156,7 @@ template<class C> C *Unknown_Find_Field(DeltaContainer *root, const AuxDataName 
 	return(t);
 }
 
-// A field under root that is set (+0x70), else NULL.
+// A field under root that is set (+0x70), else NULL. Its direct ChangeState read stays: Is_Valid() here goes out of line in ui_experience 0x58CB50 (one layer deeper, under that file's inline_depth(2)), in any form tried.
 template<class C> inline C *Unknown_Find_Set_Field(DeltaContainer *root, const AuxDataName &name)	// NAME 1: neutral (D10)
 {
 	C *t = Unknown_Find_Field<C>(root, name);
