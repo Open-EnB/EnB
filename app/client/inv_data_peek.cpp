@@ -113,7 +113,7 @@ bool InvDataPeekClass::Changed()
 	if (!List) {
 		return(false);
 	}
-	return(List->ChangeState > DELTA_APPLIED);
+	return(List->Is_Changed());
 }
 
 // 0x689C60
@@ -123,7 +123,7 @@ bool InvDataPeekClass::Slot_Changed(int slot)
 	if (!d) {
 		return(false);
 	}
-	return(d->ChangeState > DELTA_APPLIED);
+	return(d->Is_Changed());
 }
 
 // 0x689CA0
@@ -298,7 +298,7 @@ InvSlotStruct *InvDataPeekClass::Get_Mount(int slot)
 	if ((unsigned int)slot < SlotCount) {
 		if (Mounts) {
 			InvSlotStruct *m = &Mounts->Get_Value(slot);
-			Status = (Mounts->Children[slot]->ChangeState > DELTA_APPLIED) ? 0 : 1;
+			Status = (Mounts->Children[slot]->Is_Changed()) ? 0 : 1;
 			return(m);
 		}
 		Status = 1;
@@ -348,8 +348,8 @@ DeltaContainer *InvDataPeekClass::Get_Slot_Container(int slot)
 	DeltaContainer *dcont = ditem->As_Container();
 
 	FAIL_IF(!dcont) return(0);
-	if (dcont->ChangeState) {
-		Status = (dcont->ChangeState > DELTA_APPLIED) ? 0 : 1;
+	if (dcont->Is_Valid()) {
+		Status = (dcont->Is_Changed()) ? 0 : 1;
 	}
 	return(dcont);
 }
@@ -373,8 +373,8 @@ DeltaItem *InvDataPeekClass::Get_Field(int slot, int field)  // NAME 2 builder [
 		Status = 2;
 		return(0);
 	}
-	if (ditem->ChangeState) {
-		Status = (ditem->ChangeState > DELTA_APPLIED) ? 0 : 1;
+	if (ditem->Is_Valid()) {
+		Status = (ditem->Is_Changed()) ? 0 : 1;
 		return(ditem);
 	}
 	Status = 2;
