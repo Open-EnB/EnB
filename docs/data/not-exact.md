@@ -7,7 +7,7 @@ comment. The function is the next signature after a comment at column 0, otherwi
 above the line (best effort: check the line). Regenerate with `python tools/re/notexact.py`;
 edit the comments in the code, not this file.
 
-209 entries in 118 files.
+206 entries in 116 files.
 
 | File:line | Function | Form | Comment |
 |---|---|---|---|
@@ -39,7 +39,6 @@ edit the comments in the code, not this file.
 | `app/client/eff_line.cpp:258` | `LineEffectClass::Unknown_6E6030` | marker | NOT EXACT: stack slots only (every instruction is the client's once stack offsets are masked; the ax < ay result temporary stores at 0x20 where the client coalesces it into p at 0x2c, 0x6E6406 / 0x6E6434); attempts.py show 0x6E6030 |
 | `app/client/eff_seek.cpp:110` | `SpiralSeekEffectClass::Unknown_1C` | marker | NOT EXACT: shape (the frame 0xB0, the sine's slot and the kept product radius * s are the client's; the client has point above rate above direction where this has rate, direction, point, and it stores point.X before rate.X from the FPU stack, 0x6F0E3D); attempts.py show 0x6F0D40 0x6F0D40 |
 | `app/client/emote_data.cpp:156` | `EmoteDataClass::Get_Emote_Transform` | marker | NOT EXACT 0x7E70A0: frame (3 masked rows: the client's frame has 4 more bytes of locals (case 2 packs 5 scalar slots) and x's Normalize consumes 1/len at its Z product; attempts.py show 0x7E70A0) |
-| `app/client/enbscene.cpp:170` | `ENBSceneClass::Apply_Projectors` | marker | NOT EXACT: field-offset (explain.py; 0.78): the client addresses the projector lists' heads from the manager (+0x60 / +0x64, +0x48 / +0x4C), ours from the list (add 0x5C, +4 / +8), and copies the camera's transform in another order |
 | `app/client/enbscene.cpp:201` | `ENBSceneClass::Cast_Box` | marker | NOT EXACT: field-offset (explain.py; 0.84): FP operand order only: the client evaluates the inlined Matrix3::Rotate_Vector rows (Compute_Point) and Matrix3D::Inverse_Transform_Vector in another order than the tree's wwmath forms |
 | `app/client/extrap.cpp:897` | `AdvancedMotionClass::Unknown_08` | marker | NOT EXACT: 0x710A20 order: the turn's spill to the stack (the client stores Unknown80 + Unknown50 once in a float slot and reloads it for Unknown4C) |
 | `app/client/extrap.cpp:1668` | `PlanetOrbitNodeClass::Unknown_1C` | marker | NOT EXACT: 0x713670 register (residue 6, rows 274/274; center / point declared before transform; Translate(Vector3(OrbitDist, 0, 0)) spends the budget so Rotate_Z(-angle) goes out of line (0x577940) as the client; left: x87 operand order in Rotate_Z) |
@@ -148,7 +147,6 @@ edit the comments in the code, not this file.
 | `app/client/unknown_7979a0.cpp:178` | `WarpCameraControllerClass::Unknown_7981B0` | marker | NOT EXACT: 0x7981B0 (every instruction is the client's once stack offsets are masked, and every row of both matrix products sums (M2Z + M1Y) + M0X as the client; row 2 of frame * one loads M22 / M21 before one.Z / one.Y where the client loads the vector first, a commutative operand order only) 0x7981B0 |
 | `app/client/unknown_7979a0.cpp:285` | `WarpCameraControllerClass::Unknown_7987F0` | mention | NOT EXACT (0x7981B0); WWMath::Sin / Cos, matrix * vector and member reloads follow the client (P2). 0x798570 and 0x7987F0 exact: Vector3::Scale(Vector3(1,2,2)) / (1,1.25,1.25) gives the client's matrix product order. |
 | `app/client/unknown_79c8e0.cpp:20` | `WarpCameraModuleClass::Update_Camera` | marker | NOT EXACT: shape (18 masked rows, was 184: the first product after each Inv_Sqrt comes out fld st(0); fmul mem where the client has fld mem; fmul st(1), and two stores schedule apart; attempts.csv) |
-| `app/client/unknown_7e1e40.cpp:24` | `Sub14CUnknown18Class::~Sub14CUnknown18Class` | marker | NOT EXACT 0x7E1F10: the client's has an EH frame (states 1, 0 around the _bstr_t members' destruction); /GX gives none here (/EHa gives it, and an EH frame in the constructor the client lacks) |
 | `app/client/unknown_phoneme.cpp:201` | `Unknown_791310Class::Unknown_7917B0` | marker | NOT EXACT: functional for POC (D64), register (First and Count loaded into the other registers; 6 index forms tried) |
 | `app/client/view.cpp:29` | `ViewClass::ViewClass` | mention | NOT EXACT (D64): not byte-exact (attempts.py show 0x6B4480); the input dispatcher (0x18 bytes) to +0x04 |
 | `app/common/target_generator_summary.cpp:92` | `String_To_Value` | marker | NOT EXACT: register (the client keeps value in ebx through the loop and ors it unfused; ours keeps the zero there) |
@@ -156,7 +154,6 @@ edit the comments in the code, not this file.
 | `app/shared/attrib_dir.cpp:196` | `AttributeDirectory::Attach_Mod` | marker | NOT EXACT 0x4D4810: register-only (one fxch before the inlined Calculate's fadd); the info local makes the client's order (Get_Info before the mod's copy), AttributeInfo::Attach_Mod's dead read its insert call |
 | `app/shared/attrib_dir.cpp:690` | `AttributeInfo::Notify` | marker | NOT EXACT 0x4D71D0: order-only (explain.py): the same 205 instructions with the end iterator kept in a local (begin() inlined as the client's, frame 0x28); the client keeps value, the callback iterator's address and this in other stack slots and hoists two of Recalculate's stores |
 | `app/shared/auxdata/encode.cpp:64` | `UpdateCollectorClass::Visit` | marker | NOT EXACT 0x4A8CA0: shape (frames equal since the flag reads Changes: the client keeps the bool in the dead argument slot) |
-| `app/shared/auxdata/unknown_changes.cpp:40` | `?` | marker | NOT EXACT 0x4ABB80 (D64): not byte-exact (attempts.py show 0x4ABB80) // NAME 2 builder [delta 2]: the visitor's slot for a container |
 | `app/shared/boolpars.cpp:488` | `BoolParserClass::Parse_Param_List` | marker | NOT EXACT 0x49AE30: shape, the loop's failure returns jump to the second 'return 0' tail in the client, the first in ours |
 | `app/shared/definition_manager.h:115` | `?` | marker | NOT EXACT 0x4EAFB0: shape (explain.py), two registers swapped in the inlined hashtable destructor and one EH state store more in ours (0x4EAFB0) |
 | `app/shared/dynamic_obj.cpp:9` | `DynamicObjectClass::DynamicObjectClass` | marker | NOT EXACT: shape (the client duplicates the epilogue into the allocation-failed path; attempts.py show 0x44AC70) |

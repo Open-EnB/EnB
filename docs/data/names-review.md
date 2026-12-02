@@ -10,8 +10,8 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 5 | the client names it (a string, RTTI, an assert, `__FILE__`, the thunk order) | 1534 | 658 |
 | 4 | unused | 0 | 0 |
 | 3 | two models agree, and the name follows the conventions | 6348 | 0 |
-| 2 | one namer's description of what it is or does | 6401 | 3229 |
-| 1 | does not describe: a placeholder, a filler name (untagged declarations score 1 too: declcensus.py) | 18856 | 5268 |
+| 2 | one namer's description of what it is or does | 6406 | 3229 |
+| 1 | does not describe: a placeholder, a filler name (untagged declarations score 1 too: declcensus.py) | 18857 | 5269 |
 
 ## For review (score 3 and below)
 
@@ -5381,6 +5381,9 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown14` | `app/client/radar_system_data_cache.cpp:173` | untagged neutral name |
 | 1 | `Unknown08` | `app/client/radar_system_data_cache.cpp:176` | untagged neutral name |
 | 1 | `Unknown_831F90` | `app/client/radar_system_data_cache.cpp:184` | untagged neutral name |
+| 1 | `registration_callback.h` | `app/client/registration_callback.h:5` | PROVISIONAL (D137) |
+| 1 | `RegistrationCallbackClass` | `app/client/registration_callback.h:10` | neutral (D10): the server's replies reach the screen through it |
+| 1 | `Unknown_5F00E0` | `app/client/registration_callback.h:15` | neutral: slot 2, empty here (0x5F00E0); the download's middle notice, what it reports not shown |
 | 1 | `unknown04` | `app/client/sbase_info.cpp:9` | untagged neutral name |
 | 1 | `unknown1c` | `app/client/sbase_info.cpp:9` | untagged neutral name |
 | 1 | `Unknown04` | `app/client/sbase_info.cpp:11` | untagged neutral name |
@@ -15022,143 +15025,141 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `request` | `app/client/unknown_7cef30.h:27` | neutral: parameter of Slot13 |
 | 1 | `Slot14` | `app/client/unknown_7cef30.h:28` | slot 0x38, 0x5F0280 |
 | 1 | `Slot15` | `app/client/unknown_7cef30.h:29` | slot 0x3C, 0x5F02A0 |
-| 1 | `RegistrationCallbackClass` | `app/client/unknown_7cef30.h:35` | neutral (D10): the server's replies reach the screen through it |
-| 1 | `Unknown_5F00E0` | `app/client/unknown_7cef30.h:40` | untagged neutral name |
-| 1 | `RegistrationErrorStruct` | `app/client/unknown_7cef30.h:45` | neutral (D10) |
-| 1 | `Unknown10` | `app/client/unknown_7cef30.h:47` | untagged neutral name |
-| 1 | `Unknown00` | `app/client/unknown_7cef30.h:48` | untagged neutral name |
-| 1 | `Unknown14` | `app/client/unknown_7cef30.h:50` | untagged neutral name |
-| 1 | `Unknown24` | `app/client/unknown_7cef30.h:51` | untagged neutral name |
-| 1 | `RegistrationUnknown578Struct` | `app/client/unknown_7cef30.h:55` | neutral (D10) |
-| 1 | `Unknown20` | `app/client/unknown_7cef30.h:57` | untagged neutral name |
-| 1 | `Unknown34` | `app/client/unknown_7cef30.h:57` | untagged neutral name |
-| 1 | `Unknown44` | `app/client/unknown_7cef30.h:57` | untagged neutral name |
-| 1 | `Unknown48` | `app/client/unknown_7cef30.h:57` | untagged neutral name |
-| 1 | `RegistrationUnknown3C4Struct` | `app/client/unknown_7cef30.h:73` | neutral (D10) |
-| 1 | `Unknown54` | `app/client/unknown_7cef30.h:75` | untagged neutral name |
-| 1 | `Unknown94` | `app/client/unknown_7cef30.h:88` | untagged neutral name |
-| 1 | `SubsBundleStruct` | `app/client/unknown_7cef30.h:93` | the reply's 'bundle' elements |
-| 1 | `SubsPricingOptionStruct` | `app/client/unknown_7cef30.h:105` | the reply's 'pricing-option' elements |
-| 1 | `SubsGameFeatureStruct` | `app/client/unknown_7cef30.h:124` | the reply's 'game-feature' elements |
-| 1 | `SubsCouponStruct` | `app/client/unknown_7cef30.h:137` | the reply's 'coupon' elements |
-| 1 | `RegistrationUnknown568Struct` | `app/client/unknown_7cef30.h:150` | neutral (D10) |
-| 1 | `RegistrationUnknown5A8Struct` | `app/client/unknown_7cef30.h:164` | neutral (D10) |
-| 1 | `Unknown04` | `app/client/unknown_7cef30.h:167` | untagged neutral name |
-| 1 | `SubsLoginStruct` | `app/client/unknown_7cef30.h:171` | the reply's 'login-reply' |
-| 1 | `RegistrationUnknown478Struct` | `app/client/unknown_7cef30.h:181` | neutral (D10) |
-| 1 | `UnknownA8` | `app/client/unknown_7cef30.h:195` | untagged neutral name |
-| 1 | `SubsPayingStruct` | `app/client/unknown_7cef30.h:204` | the reply's 'paying-subscriber' |
-| 1 | `Unknown_7CF190` | `app/client/unknown_7cef30.h:216` | untagged neutral name |
-| 1 | `a` | `app/client/unknown_7cef30.h:218` | neutral: parameter of Initialize |
-| 1 | `url` | `app/client/unknown_7cef30.h:218` | neutral: parameter of Initialize |
-| 1 | `page` | `app/client/unknown_7cef30.h:218` | neutral: parameter of Initialize |
-| 1 | `version` | `app/client/unknown_7cef30.h:218` | neutral: parameter of Initialize |
-| 1 | `callback` | `app/client/unknown_7cef30.h:218` | neutral: parameter of Initialize |
-| 1 | `Unknown_7D1AC0` | `app/client/unknown_7cef30.h:219` | untagged neutral name |
-| 1 | `Unknown_7D21C0` | `app/client/unknown_7cef30.h:221` | untagged neutral name |
-| 1 | `Unknown_7D28B0` | `app/client/unknown_7cef30.h:223` | untagged neutral name |
-| 1 | `a` | `app/client/unknown_7cef30.h:224` | neutral: parameter of Update_Billing_Info |
-| 1 | `b` | `app/client/unknown_7cef30.h:224` | neutral: parameter of Update_Billing_Info |
-| 1 | `info` | `app/client/unknown_7cef30.h:224` | neutral: parameter of Update_Billing_Info |
-| 1 | `d` | `app/client/unknown_7cef30.h:224` | neutral: parameter of Update_Billing_Info |
-| 1 | `entry` | `app/client/unknown_7cef30.h:225` | neutral: parameter of Read_Pricing_Selection |
-| 1 | `path` | `app/client/unknown_7cef30.h:225` | neutral: parameter of Read_Pricing_Selection |
-| 1 | `index` | `app/client/unknown_7cef30.h:225` | neutral: parameter of Read_Pricing_Selection |
-| 1 | `Unknown_7D33D0` | `app/client/unknown_7cef30.h:233` | untagged neutral name |
-| 1 | `bundle` | `app/client/unknown_7cef30.h:234` | neutral: parameter of Read_Subscription_Info |
-| 1 | `feature` | `app/client/unknown_7cef30.h:234` | neutral: parameter of Read_Subscription_Info |
-| 1 | `coupon` | `app/client/unknown_7cef30.h:234` | neutral: parameter of Read_Subscription_Info |
-| 1 | `option` | `app/client/unknown_7cef30.h:234` | neutral: parameter of Read_Subscription_Info |
-| 1 | `info` | `app/client/unknown_7cef30.h:234` | neutral: parameter of Read_Subscription_Info |
-| 1 | `Unknown_7D3570` | `app/client/unknown_7cef30.h:235` | untagged neutral name |
-| 1 | `Unknown_7D3960` | `app/client/unknown_7cef30.h:236` | untagged neutral name |
-| 1 | `Unknown_7D3CC0` | `app/client/unknown_7cef30.h:237` | untagged neutral name |
-| 1 | `Unknown_7D4530` | `app/client/unknown_7cef30.h:238` | untagged neutral name |
-| 1 | `Unknown_7D47F0` | `app/client/unknown_7cef30.h:239` | neutral |
-| 1 | `a` | `app/client/unknown_7cef30.h:239` | neutral: parameter of Unknown_7D47F0 |
-| 1 | `b` | `app/client/unknown_7cef30.h:239` | neutral: parameter of Unknown_7D47F0 |
-| 1 | `c` | `app/client/unknown_7cef30.h:239` | neutral: parameter of Unknown_7D47F0 |
-| 1 | `Unknown_7D5CE0` | `app/client/unknown_7cef30.h:240` | neutral |
-| 1 | `a` | `app/client/unknown_7cef30.h:240` | neutral: parameter of Unknown_7D5CE0 |
-| 1 | `b` | `app/client/unknown_7cef30.h:240` | neutral: parameter of Unknown_7D5CE0 |
-| 1 | `a` | `app/client/unknown_7cef30.h:241` | neutral: parameter of Change_Password |
-| 1 | `b` | `app/client/unknown_7cef30.h:241` | neutral: parameter of Change_Password |
-| 1 | `c` | `app/client/unknown_7cef30.h:241` | neutral: parameter of Change_Password |
-| 1 | `d` | `app/client/unknown_7cef30.h:241` | neutral: parameter of Change_Password |
-| 1 | `a` | `app/client/unknown_7cef30.h:242` | neutral: parameter of Send_Password |
-| 1 | `a` | `app/client/unknown_7cef30.h:243` | neutral: parameter of Send_Screenname |
-| 1 | `a` | `app/client/unknown_7cef30.h:244` | neutral: parameter of Auth_AOL_Screen_Name |
-| 1 | `b` | `app/client/unknown_7cef30.h:244` | neutral: parameter of Auth_AOL_Screen_Name |
-| 1 | `a` | `app/client/unknown_7cef30.h:245` | neutral: parameter of Login |
-| 1 | `b` | `app/client/unknown_7cef30.h:245` | neutral: parameter of Login |
-| 1 | `c` | `app/client/unknown_7cef30.h:245` | neutral: parameter of Login |
-| 1 | `a` | `app/client/unknown_7cef30.h:246` | neutral: parameter of Is_Paying_Subscriber |
-| 1 | `b` | `app/client/unknown_7cef30.h:246` | neutral: parameter of Is_Paying_Subscriber |
-| 1 | `c` | `app/client/unknown_7cef30.h:246` | neutral: parameter of Is_Paying_Subscriber |
-| 1 | `a` | `app/client/unknown_7cef30.h:247` | neutral: parameter of Get_Pricing_Selection |
-| 1 | `a` | `app/client/unknown_7cef30.h:248` | neutral: parameter of Get_Pricing_Selections_By_Bundle |
-| 1 | `b` | `app/client/unknown_7cef30.h:248` | neutral: parameter of Get_Pricing_Selections_By_Bundle |
-| 1 | `c` | `app/client/unknown_7cef30.h:248` | neutral: parameter of Get_Pricing_Selections_By_Bundle |
-| 1 | `a` | `app/client/unknown_7cef30.h:249` | neutral: parameter of Get_Pricing_Selections_By_Code |
-| 1 | `b` | `app/client/unknown_7cef30.h:249` | neutral: parameter of Get_Pricing_Selections_By_Code |
-| 1 | `Unknown_7D9E20` | `app/client/unknown_7cef30.h:250` | neutral |
-| 1 | `a` | `app/client/unknown_7cef30.h:250` | neutral: parameter of Unknown_7D9E20 |
-| 1 | `Unknown_7DA2C0` | `app/client/unknown_7cef30.h:251` | neutral |
-| 1 | `a` | `app/client/unknown_7cef30.h:251` | neutral: parameter of Unknown_7DA2C0 |
-| 1 | `Unknown_7DA760` | `app/client/unknown_7cef30.h:252` | neutral |
-| 1 | `a` | `app/client/unknown_7cef30.h:252` | neutral: parameter of Unknown_7DA760 |
-| 1 | `b` | `app/client/unknown_7cef30.h:252` | neutral: parameter of Unknown_7DA760 |
-| 1 | `c` | `app/client/unknown_7cef30.h:252` | neutral: parameter of Unknown_7DA760 |
-| 1 | `d` | `app/client/unknown_7cef30.h:252` | neutral: parameter of Unknown_7DA760 |
-| 1 | `a` | `app/client/unknown_7cef30.h:253` | neutral: parameter of Suspend_Entitlement |
-| 1 | `b` | `app/client/unknown_7cef30.h:253` | neutral: parameter of Suspend_Entitlement |
-| 1 | `c` | `app/client/unknown_7cef30.h:253` | neutral: parameter of Suspend_Entitlement |
-| 1 | `d` | `app/client/unknown_7cef30.h:253` | neutral: parameter of Suspend_Entitlement |
-| 1 | `Unknown_7DB2D0` | `app/client/unknown_7cef30.h:254` | neutral |
-| 1 | `a` | `app/client/unknown_7cef30.h:254` | neutral: parameter of Unknown_7DB2D0 |
-| 1 | `b` | `app/client/unknown_7cef30.h:254` | neutral: parameter of Unknown_7DB2D0 |
-| 1 | `c` | `app/client/unknown_7cef30.h:254` | neutral: parameter of Unknown_7DB2D0 |
-| 1 | `d` | `app/client/unknown_7cef30.h:254` | neutral: parameter of Unknown_7DB2D0 |
-| 1 | `Unknown_7DB850` | `app/client/unknown_7cef30.h:255` | neutral: neutral (the keys they fill) |
-| 1 | `a` | `app/client/unknown_7cef30.h:255` | neutral: parameter of Unknown_7DB850 |
-| 1 | `b` | `app/client/unknown_7cef30.h:255` | neutral: parameter of Unknown_7DB850 |
-| 1 | `c` | `app/client/unknown_7cef30.h:255` | neutral: parameter of Unknown_7DB850 |
-| 1 | `Unknown_7D4E30` | `app/client/unknown_7cef30.h:256` | neutral: neutral |
-| 1 | `a` | `app/client/unknown_7cef30.h:256` | neutral: parameter of Unknown_7D4E30 |
-| 1 | `b` | `app/client/unknown_7cef30.h:256` | neutral: parameter of Unknown_7D4E30 |
-| 1 | `info` | `app/client/unknown_7cef30.h:256` | neutral: parameter of Unknown_7D4E30 |
-| 1 | `c` | `app/client/unknown_7cef30.h:256` | neutral: parameter of Unknown_7D4E30 |
-| 1 | `d` | `app/client/unknown_7cef30.h:256` | neutral: parameter of Unknown_7D4E30 |
-| 1 | `e` | `app/client/unknown_7cef30.h:256` | neutral: parameter of Unknown_7D4E30 |
-| 1 | `Unknown_7D5600` | `app/client/unknown_7cef30.h:257` | neutral: neutral |
-| 1 | `a` | `app/client/unknown_7cef30.h:257` | neutral: parameter of Unknown_7D5600 |
-| 1 | `b` | `app/client/unknown_7cef30.h:257` | neutral: parameter of Unknown_7D5600 |
-| 1 | `info` | `app/client/unknown_7cef30.h:257` | neutral: parameter of Unknown_7D5600 |
-| 1 | `d` | `app/client/unknown_7cef30.h:257` | neutral: parameter of Unknown_7D5600 |
-| 1 | `a` | `app/client/unknown_7cef30.h:258` | neutral: parameter of Apply_Pricing_Selection |
-| 1 | `b` | `app/client/unknown_7cef30.h:258` | neutral: parameter of Apply_Pricing_Selection |
-| 1 | `c` | `app/client/unknown_7cef30.h:258` | neutral: parameter of Apply_Pricing_Selection |
-| 1 | `payment_type` | `app/client/unknown_7cef30.h:258` | neutral: parameter of Apply_Pricing_Selection |
-| 1 | `code` | `app/client/unknown_7cef30.h:258` | neutral: parameter of Apply_Pricing_Selection |
-| 1 | `gt_pricing` | `app/client/unknown_7cef30.h:258` | neutral: parameter of Apply_Pricing_Selection |
-| 1 | `gt_code` | `app/client/unknown_7cef30.h:258` | neutral: parameter of Apply_Pricing_Selection |
-| 1 | `send_email` | `app/client/unknown_7cef30.h:258` | neutral: parameter of Apply_Pricing_Selection |
-| 1 | `SubsRequestClass` | `app/client/unknown_7cef30.h:265` | the 'subs-interface' replies and 'methodCall' keys |
-| 1 | `url` | `app/client/unknown_7cef30.h:268` | 0x7CEF30's arguments |
-| 1 | `page` | `app/client/unknown_7cef30.h:268` | 0x7CEF30's arguments |
-| 1 | `version` | `app/client/unknown_7cef30.h:268` | 0x7CEF30's arguments |
-| 1 | `a` | `app/client/unknown_7cef30.h:268` | 0x7CEF30's arguments |
-| 1 | `b` | `app/client/unknown_7cef30.h:268` | 0x7CEF30's arguments |
-| 1 | `Add_Param` | `app/client/unknown_7cef30.h:272` | what it does |
-| 1 | `name` | `app/client/unknown_7cef30.h:272` | what it does |
-| 1 | `value` | `app/client/unknown_7cef30.h:272` | what it does |
-| 1 | `Unknown05` | `app/client/unknown_7cef30.h:278` | untagged neutral name |
-| 1 | `Url` | `app/client/unknown_7cef30.h:279` | what it holds |
-| 1 | `Unknown_BE8AA0` | `app/client/unknown_7cef30.h:284` | neutral (D10): the version |
-| 1 | `Unknown_BE8AB0` | `app/client/unknown_7cef30.h:285` | neutral (D10): the page |
-| 1 | `Unknown_BE8AC0` | `app/client/unknown_7cef30.h:286` | neutral (D10): the url |
-| 1 | `Unknown_BE8AD4` | `app/client/unknown_7cef30.h:287` | neutral: the callback (0x7CEF30 stores its last argument; the request functions' last argument) |
-| 1 | `Unknown_BE8AD8` | `app/client/unknown_7cef30.h:288` | neutral (D10): the reader (slot 0x0C reads the reply, slot 0x34 sends) |
+| 1 | `RegistrationErrorStruct` | `app/client/unknown_7cef30.h:36` | neutral (D10) |
+| 1 | `Unknown10` | `app/client/unknown_7cef30.h:38` | untagged neutral name |
+| 1 | `Unknown00` | `app/client/unknown_7cef30.h:39` | untagged neutral name |
+| 1 | `Unknown14` | `app/client/unknown_7cef30.h:41` | untagged neutral name |
+| 1 | `Unknown24` | `app/client/unknown_7cef30.h:42` | untagged neutral name |
+| 1 | `RegistrationUnknown578Struct` | `app/client/unknown_7cef30.h:46` | neutral (D10) |
+| 1 | `Unknown20` | `app/client/unknown_7cef30.h:48` | untagged neutral name |
+| 1 | `Unknown34` | `app/client/unknown_7cef30.h:48` | untagged neutral name |
+| 1 | `Unknown44` | `app/client/unknown_7cef30.h:48` | untagged neutral name |
+| 1 | `Unknown48` | `app/client/unknown_7cef30.h:48` | untagged neutral name |
+| 1 | `RegistrationUnknown3C4Struct` | `app/client/unknown_7cef30.h:64` | neutral (D10) |
+| 1 | `Unknown54` | `app/client/unknown_7cef30.h:66` | untagged neutral name |
+| 1 | `Unknown94` | `app/client/unknown_7cef30.h:79` | untagged neutral name |
+| 1 | `SubsBundleStruct` | `app/client/unknown_7cef30.h:84` | the reply's 'bundle' elements |
+| 1 | `SubsPricingOptionStruct` | `app/client/unknown_7cef30.h:96` | the reply's 'pricing-option' elements |
+| 1 | `SubsGameFeatureStruct` | `app/client/unknown_7cef30.h:115` | the reply's 'game-feature' elements |
+| 1 | `SubsCouponStruct` | `app/client/unknown_7cef30.h:128` | the reply's 'coupon' elements |
+| 1 | `RegistrationUnknown568Struct` | `app/client/unknown_7cef30.h:141` | neutral (D10) |
+| 1 | `RegistrationUnknown5A8Struct` | `app/client/unknown_7cef30.h:155` | neutral (D10) |
+| 1 | `Unknown04` | `app/client/unknown_7cef30.h:158` | untagged neutral name |
+| 1 | `SubsLoginStruct` | `app/client/unknown_7cef30.h:162` | the reply's 'login-reply' |
+| 1 | `RegistrationUnknown478Struct` | `app/client/unknown_7cef30.h:172` | neutral (D10) |
+| 1 | `UnknownA8` | `app/client/unknown_7cef30.h:186` | untagged neutral name |
+| 1 | `SubsPayingStruct` | `app/client/unknown_7cef30.h:195` | the reply's 'paying-subscriber' |
+| 1 | `Unknown_7CF190` | `app/client/unknown_7cef30.h:207` | untagged neutral name |
+| 1 | `a` | `app/client/unknown_7cef30.h:209` | neutral: parameter of Initialize |
+| 1 | `url` | `app/client/unknown_7cef30.h:209` | neutral: parameter of Initialize |
+| 1 | `page` | `app/client/unknown_7cef30.h:209` | neutral: parameter of Initialize |
+| 1 | `version` | `app/client/unknown_7cef30.h:209` | neutral: parameter of Initialize |
+| 1 | `callback` | `app/client/unknown_7cef30.h:209` | neutral: parameter of Initialize |
+| 1 | `Unknown_7D1AC0` | `app/client/unknown_7cef30.h:210` | untagged neutral name |
+| 1 | `Unknown_7D21C0` | `app/client/unknown_7cef30.h:212` | untagged neutral name |
+| 1 | `Unknown_7D28B0` | `app/client/unknown_7cef30.h:214` | untagged neutral name |
+| 1 | `a` | `app/client/unknown_7cef30.h:215` | neutral: parameter of Update_Billing_Info |
+| 1 | `b` | `app/client/unknown_7cef30.h:215` | neutral: parameter of Update_Billing_Info |
+| 1 | `info` | `app/client/unknown_7cef30.h:215` | neutral: parameter of Update_Billing_Info |
+| 1 | `d` | `app/client/unknown_7cef30.h:215` | neutral: parameter of Update_Billing_Info |
+| 1 | `entry` | `app/client/unknown_7cef30.h:216` | neutral: parameter of Read_Pricing_Selection |
+| 1 | `path` | `app/client/unknown_7cef30.h:216` | neutral: parameter of Read_Pricing_Selection |
+| 1 | `index` | `app/client/unknown_7cef30.h:216` | neutral: parameter of Read_Pricing_Selection |
+| 1 | `Unknown_7D33D0` | `app/client/unknown_7cef30.h:224` | untagged neutral name |
+| 1 | `bundle` | `app/client/unknown_7cef30.h:225` | neutral: parameter of Read_Subscription_Info |
+| 1 | `feature` | `app/client/unknown_7cef30.h:225` | neutral: parameter of Read_Subscription_Info |
+| 1 | `coupon` | `app/client/unknown_7cef30.h:225` | neutral: parameter of Read_Subscription_Info |
+| 1 | `option` | `app/client/unknown_7cef30.h:225` | neutral: parameter of Read_Subscription_Info |
+| 1 | `info` | `app/client/unknown_7cef30.h:225` | neutral: parameter of Read_Subscription_Info |
+| 1 | `Unknown_7D3570` | `app/client/unknown_7cef30.h:226` | untagged neutral name |
+| 1 | `Unknown_7D3960` | `app/client/unknown_7cef30.h:227` | untagged neutral name |
+| 1 | `Unknown_7D3CC0` | `app/client/unknown_7cef30.h:228` | untagged neutral name |
+| 1 | `Unknown_7D4530` | `app/client/unknown_7cef30.h:229` | untagged neutral name |
+| 1 | `Unknown_7D47F0` | `app/client/unknown_7cef30.h:230` | neutral |
+| 1 | `a` | `app/client/unknown_7cef30.h:230` | neutral: parameter of Unknown_7D47F0 |
+| 1 | `b` | `app/client/unknown_7cef30.h:230` | neutral: parameter of Unknown_7D47F0 |
+| 1 | `c` | `app/client/unknown_7cef30.h:230` | neutral: parameter of Unknown_7D47F0 |
+| 1 | `Unknown_7D5CE0` | `app/client/unknown_7cef30.h:231` | neutral |
+| 1 | `a` | `app/client/unknown_7cef30.h:231` | neutral: parameter of Unknown_7D5CE0 |
+| 1 | `b` | `app/client/unknown_7cef30.h:231` | neutral: parameter of Unknown_7D5CE0 |
+| 1 | `a` | `app/client/unknown_7cef30.h:232` | neutral: parameter of Change_Password |
+| 1 | `b` | `app/client/unknown_7cef30.h:232` | neutral: parameter of Change_Password |
+| 1 | `c` | `app/client/unknown_7cef30.h:232` | neutral: parameter of Change_Password |
+| 1 | `d` | `app/client/unknown_7cef30.h:232` | neutral: parameter of Change_Password |
+| 1 | `a` | `app/client/unknown_7cef30.h:233` | neutral: parameter of Send_Password |
+| 1 | `a` | `app/client/unknown_7cef30.h:234` | neutral: parameter of Send_Screenname |
+| 1 | `a` | `app/client/unknown_7cef30.h:235` | neutral: parameter of Auth_AOL_Screen_Name |
+| 1 | `b` | `app/client/unknown_7cef30.h:235` | neutral: parameter of Auth_AOL_Screen_Name |
+| 1 | `a` | `app/client/unknown_7cef30.h:236` | neutral: parameter of Login |
+| 1 | `b` | `app/client/unknown_7cef30.h:236` | neutral: parameter of Login |
+| 1 | `c` | `app/client/unknown_7cef30.h:236` | neutral: parameter of Login |
+| 1 | `a` | `app/client/unknown_7cef30.h:237` | neutral: parameter of Is_Paying_Subscriber |
+| 1 | `b` | `app/client/unknown_7cef30.h:237` | neutral: parameter of Is_Paying_Subscriber |
+| 1 | `c` | `app/client/unknown_7cef30.h:237` | neutral: parameter of Is_Paying_Subscriber |
+| 1 | `a` | `app/client/unknown_7cef30.h:238` | neutral: parameter of Get_Pricing_Selection |
+| 1 | `a` | `app/client/unknown_7cef30.h:239` | neutral: parameter of Get_Pricing_Selections_By_Bundle |
+| 1 | `b` | `app/client/unknown_7cef30.h:239` | neutral: parameter of Get_Pricing_Selections_By_Bundle |
+| 1 | `c` | `app/client/unknown_7cef30.h:239` | neutral: parameter of Get_Pricing_Selections_By_Bundle |
+| 1 | `a` | `app/client/unknown_7cef30.h:240` | neutral: parameter of Get_Pricing_Selections_By_Code |
+| 1 | `b` | `app/client/unknown_7cef30.h:240` | neutral: parameter of Get_Pricing_Selections_By_Code |
+| 1 | `Unknown_7D9E20` | `app/client/unknown_7cef30.h:241` | neutral |
+| 1 | `a` | `app/client/unknown_7cef30.h:241` | neutral: parameter of Unknown_7D9E20 |
+| 1 | `Unknown_7DA2C0` | `app/client/unknown_7cef30.h:242` | neutral |
+| 1 | `a` | `app/client/unknown_7cef30.h:242` | neutral: parameter of Unknown_7DA2C0 |
+| 1 | `Unknown_7DA760` | `app/client/unknown_7cef30.h:243` | neutral |
+| 1 | `a` | `app/client/unknown_7cef30.h:243` | neutral: parameter of Unknown_7DA760 |
+| 1 | `b` | `app/client/unknown_7cef30.h:243` | neutral: parameter of Unknown_7DA760 |
+| 1 | `c` | `app/client/unknown_7cef30.h:243` | neutral: parameter of Unknown_7DA760 |
+| 1 | `d` | `app/client/unknown_7cef30.h:243` | neutral: parameter of Unknown_7DA760 |
+| 1 | `a` | `app/client/unknown_7cef30.h:244` | neutral: parameter of Suspend_Entitlement |
+| 1 | `b` | `app/client/unknown_7cef30.h:244` | neutral: parameter of Suspend_Entitlement |
+| 1 | `c` | `app/client/unknown_7cef30.h:244` | neutral: parameter of Suspend_Entitlement |
+| 1 | `d` | `app/client/unknown_7cef30.h:244` | neutral: parameter of Suspend_Entitlement |
+| 1 | `Unknown_7DB2D0` | `app/client/unknown_7cef30.h:245` | neutral |
+| 1 | `a` | `app/client/unknown_7cef30.h:245` | neutral: parameter of Unknown_7DB2D0 |
+| 1 | `b` | `app/client/unknown_7cef30.h:245` | neutral: parameter of Unknown_7DB2D0 |
+| 1 | `c` | `app/client/unknown_7cef30.h:245` | neutral: parameter of Unknown_7DB2D0 |
+| 1 | `d` | `app/client/unknown_7cef30.h:245` | neutral: parameter of Unknown_7DB2D0 |
+| 1 | `Unknown_7DB850` | `app/client/unknown_7cef30.h:246` | neutral: neutral (the keys they fill) |
+| 1 | `a` | `app/client/unknown_7cef30.h:246` | neutral: parameter of Unknown_7DB850 |
+| 1 | `b` | `app/client/unknown_7cef30.h:246` | neutral: parameter of Unknown_7DB850 |
+| 1 | `c` | `app/client/unknown_7cef30.h:246` | neutral: parameter of Unknown_7DB850 |
+| 1 | `Unknown_7D4E30` | `app/client/unknown_7cef30.h:247` | neutral: neutral |
+| 1 | `a` | `app/client/unknown_7cef30.h:247` | neutral: parameter of Unknown_7D4E30 |
+| 1 | `b` | `app/client/unknown_7cef30.h:247` | neutral: parameter of Unknown_7D4E30 |
+| 1 | `info` | `app/client/unknown_7cef30.h:247` | neutral: parameter of Unknown_7D4E30 |
+| 1 | `c` | `app/client/unknown_7cef30.h:247` | neutral: parameter of Unknown_7D4E30 |
+| 1 | `d` | `app/client/unknown_7cef30.h:247` | neutral: parameter of Unknown_7D4E30 |
+| 1 | `e` | `app/client/unknown_7cef30.h:247` | neutral: parameter of Unknown_7D4E30 |
+| 1 | `Unknown_7D5600` | `app/client/unknown_7cef30.h:248` | neutral: neutral |
+| 1 | `a` | `app/client/unknown_7cef30.h:248` | neutral: parameter of Unknown_7D5600 |
+| 1 | `b` | `app/client/unknown_7cef30.h:248` | neutral: parameter of Unknown_7D5600 |
+| 1 | `info` | `app/client/unknown_7cef30.h:248` | neutral: parameter of Unknown_7D5600 |
+| 1 | `d` | `app/client/unknown_7cef30.h:248` | neutral: parameter of Unknown_7D5600 |
+| 1 | `a` | `app/client/unknown_7cef30.h:249` | neutral: parameter of Apply_Pricing_Selection |
+| 1 | `b` | `app/client/unknown_7cef30.h:249` | neutral: parameter of Apply_Pricing_Selection |
+| 1 | `c` | `app/client/unknown_7cef30.h:249` | neutral: parameter of Apply_Pricing_Selection |
+| 1 | `payment_type` | `app/client/unknown_7cef30.h:249` | neutral: parameter of Apply_Pricing_Selection |
+| 1 | `code` | `app/client/unknown_7cef30.h:249` | neutral: parameter of Apply_Pricing_Selection |
+| 1 | `gt_pricing` | `app/client/unknown_7cef30.h:249` | neutral: parameter of Apply_Pricing_Selection |
+| 1 | `gt_code` | `app/client/unknown_7cef30.h:249` | neutral: parameter of Apply_Pricing_Selection |
+| 1 | `send_email` | `app/client/unknown_7cef30.h:249` | neutral: parameter of Apply_Pricing_Selection |
+| 1 | `SubsRequestClass` | `app/client/unknown_7cef30.h:256` | the 'subs-interface' replies and 'methodCall' keys |
+| 1 | `url` | `app/client/unknown_7cef30.h:259` | 0x7CEF30's arguments |
+| 1 | `page` | `app/client/unknown_7cef30.h:259` | 0x7CEF30's arguments |
+| 1 | `version` | `app/client/unknown_7cef30.h:259` | 0x7CEF30's arguments |
+| 1 | `a` | `app/client/unknown_7cef30.h:259` | 0x7CEF30's arguments |
+| 1 | `b` | `app/client/unknown_7cef30.h:259` | 0x7CEF30's arguments |
+| 1 | `Add_Param` | `app/client/unknown_7cef30.h:263` | what it does |
+| 1 | `name` | `app/client/unknown_7cef30.h:263` | what it does |
+| 1 | `value` | `app/client/unknown_7cef30.h:263` | what it does |
+| 1 | `Unknown05` | `app/client/unknown_7cef30.h:269` | untagged neutral name |
+| 1 | `Url` | `app/client/unknown_7cef30.h:270` | what it holds |
+| 1 | `Unknown_BE8AA0` | `app/client/unknown_7cef30.h:275` | neutral (D10): the version |
+| 1 | `Unknown_BE8AB0` | `app/client/unknown_7cef30.h:276` | neutral (D10): the page |
+| 1 | `Unknown_BE8AC0` | `app/client/unknown_7cef30.h:277` | neutral (D10): the url |
+| 1 | `Unknown_BE8AD4` | `app/client/unknown_7cef30.h:278` | neutral: the callback (0x7CEF30 stores its last argument; the request functions' last argument) |
+| 1 | `Unknown_BE8AD8` | `app/client/unknown_7cef30.h:279` | neutral (D10): the reader (slot 0x0C reads the reply, slot 0x34 sends) |
 | 1 | `IUnknown` | `app/client/unknown_7dfed0.cpp:7` | untagged neutral name |
 | 1 | `Unknown18` | `app/client/unknown_7dfed0.cpp:7` | untagged neutral name |
 | 1 | `Unknown10` | `app/client/unknown_7dfed0.cpp:9` | untagged neutral name |
@@ -19629,6 +19630,8 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `Sound` | `app/client/emote_data.h:46` | what it holds |
 | 2 | `_Instances` | `app/client/enbdazzle.cpp:18` | builder: the FAIL_IF's |
 | 2 | `Compute_Dazzle_Visibility` | `app/client/enbdazzle.h:24` | builder: the base's |
+| 2 | `dynamic_it` | `app/client/enbscene.cpp:178` | builder |
+| 2 | `static_it` | `app/client/enbscene.cpp:185` | builder |
 | 2 | `env_map_manager.h` | `app/client/env_map_manager.h:17` | builder: beside the client's env_map_manager.cpp |
 | 2 | `Name` | `app/client/env_map_manager.h:37` | what it holds |
 | 2 | `Load` | `app/client/env_map_manager.h:45` | what it does |
@@ -20781,6 +20784,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `color` | `app/client/rect3d.h:29` | what it does with them |
 | 2 | `rect` | `app/client/rect3d.h:29` | what it does with them |
 | 2 | `Class_ID` | `app/client/rect3d.h:35` | E&B's class id |
+| 2 | `RegistrationCallbackClass` | `app/client/registration_callback.h:13` | builder: the class's destructor (0x5F00A0 / 0x5F0120) |
 | 2 | `std` | `app/client/sbase_info.cpp:7` | builder: sgistl's own names (stl_hashtable.h, stl_hash_map.h) |
 | 2 | `__n` | `app/client/sbase_info.cpp:7` | builder: parameter of std |
 | 2 | `__ext` | `app/client/sbase_info.cpp:7` | builder: parameter of std |
@@ -22629,27 +22633,27 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `callback` | `app/client/unknown_7cef30.cpp:673` | builder: parameter of SubsInterfaceClass::Unknown_7DB2D0 |
 | 2 | `callback` | `app/client/unknown_7cef30.cpp:688` | builder: parameter of SubsInterfaceClass::Unknown_7DB850 |
 | 2 | `callback` | `app/client/unknown_7cef30.h:27` | builder: parameter of Slot13 |
-| 2 | `callback` | `app/client/unknown_7cef30.h:224` | builder: parameter of Update_Billing_Info |
-| 2 | `callback` | `app/client/unknown_7cef30.h:239` | builder: parameter of Unknown_7D47F0 |
-| 2 | `callback` | `app/client/unknown_7cef30.h:240` | builder: parameter of Unknown_7D5CE0 |
-| 2 | `callback` | `app/client/unknown_7cef30.h:241` | builder: parameter of Change_Password |
-| 2 | `callback` | `app/client/unknown_7cef30.h:242` | builder: parameter of Send_Password |
-| 2 | `callback` | `app/client/unknown_7cef30.h:243` | builder: parameter of Send_Screenname |
-| 2 | `callback` | `app/client/unknown_7cef30.h:244` | builder: parameter of Auth_AOL_Screen_Name |
-| 2 | `callback` | `app/client/unknown_7cef30.h:245` | builder: parameter of Login |
-| 2 | `callback` | `app/client/unknown_7cef30.h:246` | builder: parameter of Is_Paying_Subscriber |
-| 2 | `callback` | `app/client/unknown_7cef30.h:247` | builder: parameter of Get_Pricing_Selection |
-| 2 | `callback` | `app/client/unknown_7cef30.h:248` | builder: parameter of Get_Pricing_Selections_By_Bundle |
-| 2 | `callback` | `app/client/unknown_7cef30.h:249` | builder: parameter of Get_Pricing_Selections_By_Code |
-| 2 | `callback` | `app/client/unknown_7cef30.h:250` | builder: parameter of Unknown_7D9E20 |
-| 2 | `callback` | `app/client/unknown_7cef30.h:251` | builder: parameter of Unknown_7DA2C0 |
-| 2 | `callback` | `app/client/unknown_7cef30.h:252` | builder: parameter of Unknown_7DA760 |
-| 2 | `callback` | `app/client/unknown_7cef30.h:253` | builder: parameter of Suspend_Entitlement |
-| 2 | `callback` | `app/client/unknown_7cef30.h:254` | builder: parameter of Unknown_7DB2D0 |
-| 2 | `callback` | `app/client/unknown_7cef30.h:255` | builder: parameter of Unknown_7DB850 |
-| 2 | `callback` | `app/client/unknown_7cef30.h:256` | builder: parameter of Unknown_7D4E30 |
-| 2 | `callback` | `app/client/unknown_7cef30.h:257` | builder: parameter of Unknown_7D5600 |
-| 2 | `callback` | `app/client/unknown_7cef30.h:258` | builder: parameter of Apply_Pricing_Selection |
+| 2 | `callback` | `app/client/unknown_7cef30.h:215` | builder: parameter of Update_Billing_Info |
+| 2 | `callback` | `app/client/unknown_7cef30.h:230` | builder: parameter of Unknown_7D47F0 |
+| 2 | `callback` | `app/client/unknown_7cef30.h:231` | builder: parameter of Unknown_7D5CE0 |
+| 2 | `callback` | `app/client/unknown_7cef30.h:232` | builder: parameter of Change_Password |
+| 2 | `callback` | `app/client/unknown_7cef30.h:233` | builder: parameter of Send_Password |
+| 2 | `callback` | `app/client/unknown_7cef30.h:234` | builder: parameter of Send_Screenname |
+| 2 | `callback` | `app/client/unknown_7cef30.h:235` | builder: parameter of Auth_AOL_Screen_Name |
+| 2 | `callback` | `app/client/unknown_7cef30.h:236` | builder: parameter of Login |
+| 2 | `callback` | `app/client/unknown_7cef30.h:237` | builder: parameter of Is_Paying_Subscriber |
+| 2 | `callback` | `app/client/unknown_7cef30.h:238` | builder: parameter of Get_Pricing_Selection |
+| 2 | `callback` | `app/client/unknown_7cef30.h:239` | builder: parameter of Get_Pricing_Selections_By_Bundle |
+| 2 | `callback` | `app/client/unknown_7cef30.h:240` | builder: parameter of Get_Pricing_Selections_By_Code |
+| 2 | `callback` | `app/client/unknown_7cef30.h:241` | builder: parameter of Unknown_7D9E20 |
+| 2 | `callback` | `app/client/unknown_7cef30.h:242` | builder: parameter of Unknown_7DA2C0 |
+| 2 | `callback` | `app/client/unknown_7cef30.h:243` | builder: parameter of Unknown_7DA760 |
+| 2 | `callback` | `app/client/unknown_7cef30.h:244` | builder: parameter of Suspend_Entitlement |
+| 2 | `callback` | `app/client/unknown_7cef30.h:245` | builder: parameter of Unknown_7DB2D0 |
+| 2 | `callback` | `app/client/unknown_7cef30.h:246` | builder: parameter of Unknown_7DB850 |
+| 2 | `callback` | `app/client/unknown_7cef30.h:247` | builder: parameter of Unknown_7D4E30 |
+| 2 | `callback` | `app/client/unknown_7cef30.h:248` | builder: parameter of Unknown_7D5600 |
+| 2 | `callback` | `app/client/unknown_7cef30.h:249` | builder: parameter of Apply_Pricing_Selection |
 | 2 | `callback` | `app/client/unknown_7dfed0.cpp:120` | builder: parameter of Sub14CImplClass::Slot13 |
 | 2 | `callback` | `app/client/unknown_7dfed0.h:28` | builder: parameter of Slot13 |
 | 2 | `Checked` | `app/client/unknown_7e7e00.h:33` | what 0x7E8030 sets |
@@ -24740,6 +24744,8 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `Are_Dynamic_Projectors_Enabled` | `app/shared/proj_man.h:141` | Renegade's |
 | 2 | `Remove_All_Texture_Projectors` | `app/shared/proj_man.h:152` | what it does |
 | 2 | `Contains` | `app/shared/proj_man.h:153` | Renegade's |
+| 2 | `Get_Static_Projector_Iterator` | `app/shared/proj_man.h:154` | builder: Renegade's PhysicsSceneClass iterators (pscene.cpp), inline: ENBSceneClass::Apply_Projectors 0x75F8B0 inlines them |
+| 2 | `Get_Dynamic_Projector_Iterator` | `app/shared/proj_man.h:157` | builder: Renegade's PhysicsSceneClass iterators, as the static one (pscene.cpp), inline: ENBSceneClass::Apply_Projectors 0x75F8B0 inlines them |
 | 2 | `Generate_Static_Shadow_Projectors` | `app/shared/proj_man.h:159` | Renegade's |
 | 2 | `Get_Shadow_Light_Direction` | `app/shared/proj_man.h:161` | set_vector; the sun (mainview passes minus its direction) |
 | 2 | `Set_Shadow_Light_Direction` | `app/shared/proj_man.h:162` | as the getter |
@@ -27269,6 +27275,8 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 3 | `InRangeCached` | `app/client/radar_system_data_cache.h:59` | agree qwen+sonnet; was IsInRangeValid: what it holds |
 | 3 | `Set_Color` | `app/client/rect3d.h:39` | agree qwen+sonnet: what it does |
 | 3 | `Set_Rect` | `app/client/rect3d.h:40` | agree qwen+sonnet: what it does |
+| 3 | `On_Complete` | `app/client/registration_callback.h:14` | agree qwen+sonnet; was Unknown_5F00C0 |
+| 3 | `On_Error` | `app/client/registration_callback.h:16` | agree qwen+sonnet; was Unknown_5F0100 |
 | 3 | `Convert_Room_Type` | `app/client/sbase_info.cpp:255` | agree qwen+sonnet: what it does |
 | 3 | `Convert_Facility_Type` | `app/client/sbase_info.cpp:268` | agree qwen+sonnet: what it does |
 | 3 | `Convert_Booth_Type` | `app/client/sbase_info.cpp:285` | agree qwen+sonnet; was Convert_Booth: what it does |
@@ -29659,54 +29667,52 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 3 | `Get_Attribute_Int` | `app/client/unknown_7cef30.h:22` | agree qwen+sonnet; was Slot8: slot 0x20, an attribute of path[index] as a number (0x7D4530's 'type'; 0x7E1200) |
 | 3 | `Get_Status_Text` | `app/client/unknown_7cef30.h:26` | agree qwen+sonnet; was Slot12: slot 0x30 |
 | 3 | `Get_Root_Element` | `app/client/unknown_7cef30.h:30` | agree qwen+sonnet; was Slot16: slot 0x40, the reply's root element (0x7D1AC0: "" when there is none; 0x7E15B0) |
-| 3 | `On_Complete` | `app/client/unknown_7cef30.h:39` | agree qwen+sonnet; was Unknown_5F00C0 |
-| 3 | `On_Error` | `app/client/unknown_7cef30.h:41` | agree qwen+sonnet; was Unknown_5F0100 |
-| 3 | `PaymentTypes` | `app/client/unknown_7cef30.h:65` | agree qwen+sonnet; was Unknown4C |
-| 3 | `UserStatus` | `app/client/unknown_7cef30.h:77` | agree qwen+sonnet; was Unknown50 |
-| 3 | `Gender` | `app/client/unknown_7cef30.h:79` | agree qwen+sonnet; was Unknown58 |
-| 3 | `Email` | `app/client/unknown_7cef30.h:80` | agree qwen+sonnet; was Unknown5C |
-| 3 | `ParentalEmail` | `app/client/unknown_7cef30.h:81` | agree qwen+sonnet; was Unknown6C |
-| 3 | `BirthDay` | `app/client/unknown_7cef30.h:82` | agree qwen+sonnet; was Unknown7C |
-| 3 | `BirthMonth` | `app/client/unknown_7cef30.h:83` | agree qwen+sonnet; was Unknown7D |
-| 3 | `BirthYear` | `app/client/unknown_7cef30.h:84` | agree qwen+sonnet; was Unknown7E |
-| 3 | `Country` | `app/client/unknown_7cef30.h:85` | agree qwen+sonnet; was Unknown80 |
-| 3 | `EaEmailFlag` | `app/client/unknown_7cef30.h:86` | agree qwen+sonnet; was Unknown90 |
-| 3 | `ThirdPartyShareFlag` | `app/client/unknown_7cef30.h:87` | agree qwen+sonnet; was Unknown91 |
-| 3 | `LongScreenname` | `app/client/unknown_7cef30.h:89` | agree qwen+sonnet; was UnknownA4 |
-| 3 | `Country` | `app/client/unknown_7cef30.h:191` | agree qwen+sonnet; was Unknown64 |
-| 3 | `PostalCode` | `app/client/unknown_7cef30.h:192` | agree qwen+sonnet; was Unknown74 |
-| 3 | `Phone` | `app/client/unknown_7cef30.h:193` | agree qwen+sonnet; was Unknown84 |
-| 3 | `Issuer` | `app/client/unknown_7cef30.h:196` | agree qwen+sonnet; was UnknownB8 |
-| 3 | `StartMonth` | `app/client/unknown_7cef30.h:197` | agree qwen+sonnet; was UnknownC8 |
-| 3 | `StartYear` | `app/client/unknown_7cef30.h:198` | agree qwen+sonnet; was UnknownD8 |
-| 3 | `ExpireMonth` | `app/client/unknown_7cef30.h:199` | agree qwen+sonnet; was UnknownE8 |
-| 3 | `ExpireYear` | `app/client/unknown_7cef30.h:200` | agree qwen+sonnet; was UnknownEC |
-| 3 | `SubsInterfaceClass` | `app/client/unknown_7cef30.h:212` | agree qwen+sonnet; was RegistrationUnknown1ACClass: neutral (D10) |
-| 3 | `Initialize` | `app/client/unknown_7cef30.h:218` | agree qwen+sonnet; was Unknown_7CEF30: the [Connection] keys |
-| 3 | `Read_Account_Info` | `app/client/unknown_7cef30.h:220` | agree qwen+sonnet; was Unknown_7CF3E0 |
-| 3 | `Read_Billing_Info` | `app/client/unknown_7cef30.h:222` | agree qwen+sonnet; was Unknown_7CF880 |
-| 3 | `Update_Billing_Info` | `app/client/unknown_7cef30.h:224` | agree qwen+sonnet; was Unknown_7D6180 |
-| 3 | `Read_Pricing_Selection` | `app/client/unknown_7cef30.h:225` | agree qwen+sonnet; was Unknown_7CFEA0: what they are |
-| 3 | `Read_Bundle` | `app/client/unknown_7cef30.h:226` | agree qwen+sonnet; was Unknown_7D0350 |
-| 3 | `Read_Game_Feature` | `app/client/unknown_7cef30.h:227` | agree qwen+sonnet; was Unknown_7D0610 |
-| 3 | `Read_Coupon` | `app/client/unknown_7cef30.h:228` | agree qwen+sonnet; was Unknown_7D0930 |
-| 3 | `Read_Pricing_Option` | `app/client/unknown_7cef30.h:229` | agree qwen+sonnet; was Unknown_7D0BE0 |
-| 3 | `Read_Credit_Card_Type` | `app/client/unknown_7cef30.h:230` | agree qwen+sonnet; was Unknown_7D18A0 |
-| 3 | `Read_Login_Reply` | `app/client/unknown_7cef30.h:231` | agree qwen+sonnet; was Unknown_7D1620 |
-| 3 | `Get_Login_Reply` | `app/client/unknown_7cef30.h:232` | agree qwen+sonnet; was Unknown_7D3000 |
-| 3 | `Read_Subscription_Info` | `app/client/unknown_7cef30.h:234` | agree qwen+sonnet; was Unknown_7D1060: what they are |
-| 3 | `Change_Password` | `app/client/unknown_7cef30.h:241` | agree qwen+sonnet; was Unknown_7D6A60 |
-| 3 | `Send_Password` | `app/client/unknown_7cef30.h:242` | agree qwen+sonnet; was Unknown_7D6FE0 |
-| 3 | `Send_Screenname` | `app/client/unknown_7cef30.h:243` | agree qwen+sonnet; was Unknown_7D7480 |
-| 3 | `Auth_AOL_Screen_Name` | `app/client/unknown_7cef30.h:244` | agree qwen+sonnet; was Unknown_7D7920 |
-| 3 | `Login` | `app/client/unknown_7cef30.h:245` | agree qwen+sonnet; was Unknown_7D7E10 |
-| 3 | `Is_Paying_Subscriber` | `app/client/unknown_7cef30.h:246` | agree qwen+sonnet; was Unknown_7D8380 |
-| 3 | `Get_Pricing_Selection` | `app/client/unknown_7cef30.h:247` | agree qwen+sonnet; was Unknown_7D88C0 |
-| 3 | `Get_Pricing_Selections_By_Bundle` | `app/client/unknown_7cef30.h:248` | agree qwen+sonnet; was Unknown_7D8D60 |
-| 3 | `Get_Pricing_Selections_By_Code` | `app/client/unknown_7cef30.h:249` | agree qwen+sonnet; was Unknown_7D92A0 |
-| 3 | `Suspend_Entitlement` | `app/client/unknown_7cef30.h:253` | agree qwen+sonnet; was Unknown_7DAD50 |
-| 3 | `Apply_Pricing_Selection` | `app/client/unknown_7cef30.h:258` | agree qwen+sonnet; was Unknown_7D9790: the request keys they fill |
-| 3 | `Query` | `app/client/unknown_7cef30.h:280` | agree qwen+sonnet: what it holds |
+| 3 | `PaymentTypes` | `app/client/unknown_7cef30.h:56` | agree qwen+sonnet; was Unknown4C |
+| 3 | `UserStatus` | `app/client/unknown_7cef30.h:68` | agree qwen+sonnet; was Unknown50 |
+| 3 | `Gender` | `app/client/unknown_7cef30.h:70` | agree qwen+sonnet; was Unknown58 |
+| 3 | `Email` | `app/client/unknown_7cef30.h:71` | agree qwen+sonnet; was Unknown5C |
+| 3 | `ParentalEmail` | `app/client/unknown_7cef30.h:72` | agree qwen+sonnet; was Unknown6C |
+| 3 | `BirthDay` | `app/client/unknown_7cef30.h:73` | agree qwen+sonnet; was Unknown7C |
+| 3 | `BirthMonth` | `app/client/unknown_7cef30.h:74` | agree qwen+sonnet; was Unknown7D |
+| 3 | `BirthYear` | `app/client/unknown_7cef30.h:75` | agree qwen+sonnet; was Unknown7E |
+| 3 | `Country` | `app/client/unknown_7cef30.h:76` | agree qwen+sonnet; was Unknown80 |
+| 3 | `EaEmailFlag` | `app/client/unknown_7cef30.h:77` | agree qwen+sonnet; was Unknown90 |
+| 3 | `ThirdPartyShareFlag` | `app/client/unknown_7cef30.h:78` | agree qwen+sonnet; was Unknown91 |
+| 3 | `LongScreenname` | `app/client/unknown_7cef30.h:80` | agree qwen+sonnet; was UnknownA4 |
+| 3 | `Country` | `app/client/unknown_7cef30.h:182` | agree qwen+sonnet; was Unknown64 |
+| 3 | `PostalCode` | `app/client/unknown_7cef30.h:183` | agree qwen+sonnet; was Unknown74 |
+| 3 | `Phone` | `app/client/unknown_7cef30.h:184` | agree qwen+sonnet; was Unknown84 |
+| 3 | `Issuer` | `app/client/unknown_7cef30.h:187` | agree qwen+sonnet; was UnknownB8 |
+| 3 | `StartMonth` | `app/client/unknown_7cef30.h:188` | agree qwen+sonnet; was UnknownC8 |
+| 3 | `StartYear` | `app/client/unknown_7cef30.h:189` | agree qwen+sonnet; was UnknownD8 |
+| 3 | `ExpireMonth` | `app/client/unknown_7cef30.h:190` | agree qwen+sonnet; was UnknownE8 |
+| 3 | `ExpireYear` | `app/client/unknown_7cef30.h:191` | agree qwen+sonnet; was UnknownEC |
+| 3 | `SubsInterfaceClass` | `app/client/unknown_7cef30.h:203` | agree qwen+sonnet; was RegistrationUnknown1ACClass: neutral (D10) |
+| 3 | `Initialize` | `app/client/unknown_7cef30.h:209` | agree qwen+sonnet; was Unknown_7CEF30: the [Connection] keys |
+| 3 | `Read_Account_Info` | `app/client/unknown_7cef30.h:211` | agree qwen+sonnet; was Unknown_7CF3E0 |
+| 3 | `Read_Billing_Info` | `app/client/unknown_7cef30.h:213` | agree qwen+sonnet; was Unknown_7CF880 |
+| 3 | `Update_Billing_Info` | `app/client/unknown_7cef30.h:215` | agree qwen+sonnet; was Unknown_7D6180 |
+| 3 | `Read_Pricing_Selection` | `app/client/unknown_7cef30.h:216` | agree qwen+sonnet; was Unknown_7CFEA0: what they are |
+| 3 | `Read_Bundle` | `app/client/unknown_7cef30.h:217` | agree qwen+sonnet; was Unknown_7D0350 |
+| 3 | `Read_Game_Feature` | `app/client/unknown_7cef30.h:218` | agree qwen+sonnet; was Unknown_7D0610 |
+| 3 | `Read_Coupon` | `app/client/unknown_7cef30.h:219` | agree qwen+sonnet; was Unknown_7D0930 |
+| 3 | `Read_Pricing_Option` | `app/client/unknown_7cef30.h:220` | agree qwen+sonnet; was Unknown_7D0BE0 |
+| 3 | `Read_Credit_Card_Type` | `app/client/unknown_7cef30.h:221` | agree qwen+sonnet; was Unknown_7D18A0 |
+| 3 | `Read_Login_Reply` | `app/client/unknown_7cef30.h:222` | agree qwen+sonnet; was Unknown_7D1620 |
+| 3 | `Get_Login_Reply` | `app/client/unknown_7cef30.h:223` | agree qwen+sonnet; was Unknown_7D3000 |
+| 3 | `Read_Subscription_Info` | `app/client/unknown_7cef30.h:225` | agree qwen+sonnet; was Unknown_7D1060: what they are |
+| 3 | `Change_Password` | `app/client/unknown_7cef30.h:232` | agree qwen+sonnet; was Unknown_7D6A60 |
+| 3 | `Send_Password` | `app/client/unknown_7cef30.h:233` | agree qwen+sonnet; was Unknown_7D6FE0 |
+| 3 | `Send_Screenname` | `app/client/unknown_7cef30.h:234` | agree qwen+sonnet; was Unknown_7D7480 |
+| 3 | `Auth_AOL_Screen_Name` | `app/client/unknown_7cef30.h:235` | agree qwen+sonnet; was Unknown_7D7920 |
+| 3 | `Login` | `app/client/unknown_7cef30.h:236` | agree qwen+sonnet; was Unknown_7D7E10 |
+| 3 | `Is_Paying_Subscriber` | `app/client/unknown_7cef30.h:237` | agree qwen+sonnet; was Unknown_7D8380 |
+| 3 | `Get_Pricing_Selection` | `app/client/unknown_7cef30.h:238` | agree qwen+sonnet; was Unknown_7D88C0 |
+| 3 | `Get_Pricing_Selections_By_Bundle` | `app/client/unknown_7cef30.h:239` | agree qwen+sonnet; was Unknown_7D8D60 |
+| 3 | `Get_Pricing_Selections_By_Code` | `app/client/unknown_7cef30.h:240` | agree qwen+sonnet; was Unknown_7D92A0 |
+| 3 | `Suspend_Entitlement` | `app/client/unknown_7cef30.h:244` | agree qwen+sonnet; was Unknown_7DAD50 |
+| 3 | `Apply_Pricing_Selection` | `app/client/unknown_7cef30.h:249` | agree qwen+sonnet; was Unknown_7D9790: the request keys they fill |
+| 3 | `Query` | `app/client/unknown_7cef30.h:271` | agree qwen+sonnet: what it holds |
 | 3 | `Get_Int` | `app/client/unknown_7dfed0.h:20` | agree qwen+sonnet; was Slot4 |
 | 3 | `Get_Float` | `app/client/unknown_7dfed0.h:21` | agree qwen+sonnet; was Slot5 |
 | 3 | `Get_Node_Count` | `app/client/unknown_7dfed0.h:22` | agree qwen+sonnet; was Slot6 |
