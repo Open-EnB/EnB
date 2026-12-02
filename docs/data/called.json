@@ -657,6 +657,12 @@
 "?Clear_Accounting_Callback@UDP@@SAXXZ": [
 "0x8C0600"
 ],
+"?Clear_Decal_Slot@MultiFixedPoolDecalSystemClass@@QAEXKK@Z": [
+"0x981D20"
+],
+"?Clear_Pool@MultiFixedPoolDecalSystemClass@@QAEXK@Z": [
+"0x981DA0"
+],
 "?Close@RawFileClass@@UAEXXZ": [
 "0x6843D0"
 ],
@@ -4395,9 +4401,6 @@
 ],
 "data:__real@4@4015bebc200000000000": [
 "0xB028A0"
-],
-"data:__real@4@4016ffffff0000000000": [
-"0xAFEAD8"
 ],
 "data:__real@4@407effffff0000000000": [
 "0xB068F4"
