@@ -1,0 +1,62 @@
+{
+  "rows": [
+    {
+      "run": "terra-default-2",
+      "symbol": "??0GadgetSliderEvent@@QAE@XZ",
+      "length": 9,
+      "raw_sha256": "cda72abcdbb1efdc80edc8549a889c40e93418986336d31914aa9a2d9e967cc7",
+      "masked_sha256": "cda72abcdbb1efdc80edc8549a889c40e93418986336d31914aa9a2d9e967cc7",
+      "relocations": 0
+    },
+    {
+      "run": "value-form1",
+      "symbol": "??0GadgetSliderEvent@@QAE@H@Z",
+      "length": 11,
+      "raw_sha256": "0d9d4797ad8c81da5b9f78b6e3eba5066720c9a41fbd098a5dac1e8581c3c29c",
+      "masked_sha256": "0d9d4797ad8c81da5b9f78b6e3eba5066720c9a41fbd098a5dac1e8581c3c29c",
+      "relocations": 0
+    },
+    {
+      "run": "value-form1",
+      "symbol": "??0GadgetSliderEvent@@QAE@XZ",
+      "length": 9,
+      "raw_sha256": "cda72abcdbb1efdc80edc8549a889c40e93418986336d31914aa9a2d9e967cc7",
+      "masked_sha256": "cda72abcdbb1efdc80edc8549a889c40e93418986336d31914aa9a2d9e967cc7",
+      "relocations": 0
+    },
+    {
+      "run": "root-final",
+      "symbol": "??0GadgetSliderEvent@@QAE@H@Z",
+      "length": 11,
+      "raw_sha256": "0d9d4797ad8c81da5b9f78b6e3eba5066720c9a41fbd098a5dac1e8581c3c29c",
+      "masked_sha256": "0d9d4797ad8c81da5b9f78b6e3eba5066720c9a41fbd098a5dac1e8581c3c29c",
+      "relocations": 0
+    },
+    {
+      "run": "root-final",
+      "symbol": "??0GadgetSliderEvent@@QAE@XZ",
+      "length": 9,
+      "raw_sha256": "cda72abcdbb1efdc80edc8549a889c40e93418986336d31914aa9a2d9e967cc7",
+      "masked_sha256": "cda72abcdbb1efdc80edc8549a889c40e93418986336d31914aa9a2d9e967cc7",
+      "relocations": 0
+    },
+    {
+      "run": "root-final2",
+      "symbol": "??0GadgetSliderEvent@@QAE@H@Z",
+      "length": 11,
+      "raw_sha256": "0d9d4797ad8c81da5b9f78b6e3eba5066720c9a41fbd098a5dac1e8581c3c29c",
+      "masked_sha256": "0d9d4797ad8c81da5b9f78b6e3eba5066720c9a41fbd098a5dac1e8581c3c29c",
+      "relocations": 0
+    },
+    {
+      "run": "root-final2",
+      "symbol": "??0GadgetSliderEvent@@QAE@XZ",
+      "length": 9,
+      "raw_sha256": "cda72abcdbb1efdc80edc8549a889c40e93418986336d31914aa9a2d9e967cc7",
+      "masked_sha256": "cda72abcdbb1efdc80edc8549a889c40e93418986336d31914aa9a2d9e967cc7",
+      "relocations": 0
+    }
+  ],
+  "raw_groups_per_symbol": 1,
+  "masked_groups_per_symbol": 1
+}

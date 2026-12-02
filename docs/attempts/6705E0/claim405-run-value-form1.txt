@@ -1,0 +1,28 @@
+{
+  "format": "claim-source-replay-v1",
+  "classification": "compiled source hypothesis",
+  "source_provenance": {
+    "run": "value-form1",
+    "base_revision": "0117df124ca2c3a31b0eb7dc11e377d5004c6b5b",
+    "inputs": [
+      {
+        "unit": "app/client/gd_slider.cpp",
+        "base_sha256": "da70284b78895637f55f49c7894e17662a984e55cc8af5aae105ae1d5a1a79a6",
+        "input_sha256": "d7912df77eaef5370ecafc6e143d2dd9d6c9111e77780b5111a98fc824d999b8",
+        "edits": [
+          {
+            "start": 4246,
+            "end": 4352,
+            "text": "public: GadgetSliderEvent();  // NAME 5 thunk probable\n\tGadgetSliderEvent(int value);  // NAME 5 thunk probable [value 3 agree qwen+sonnet]\n"
+          },
+          {
+            "start": 12610,
+            "end": 12624,
+            "text": "GadgetSliderEvent::GadgetSliderEvent(int value) : Value(value) {}\nGadgetSliderEvent::GadgetSliderEvent() : Value(0) {}  // before @0x66FC70\n"
+          }
+        ]
+      }
+    ],
+    "replay_verified": true
+  }
+}

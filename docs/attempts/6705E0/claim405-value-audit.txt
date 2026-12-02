@@ -1,0 +1,18 @@
+{
+  "object_sha256": "b4ddec49fcc02602430145f879beccd13c013f7cfa5b684c25b26aff4646328d",
+  "source_sha256": "d3bb84dd0606c444c58b4a61419a3f8324d4c7516f74b172080dd6f0c701934d",
+  "functions": [
+    {
+      "symbol": "??0GadgetSliderEvent@@QAE@H@Z",
+      "va": "0x670600",
+      "length": 11,
+      "relocations": [],
+      "handler": null,
+      "states": [],
+      "predecessors": []
+    }
+  ],
+  "semantic_graph_pass": true,
+  "full_literal_payload_parity": true,
+  "exceptions": []
+}
