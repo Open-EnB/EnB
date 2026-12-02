@@ -106,7 +106,7 @@ inline void UIMFDExtendedContextWatchClass::Unknown_10()
 
 inline void UIMFDExtendedContextWatchClass::Update_Context()
 {
-	if (Field->ChangeState != DELTA_UNSET) {
+	if (Field->Is_Valid()) {
 		if (ExtendedContext == NULL) {
 			MFDInterface *owner = Owner; ExtendedContext = Unknown_5BF790(Self, CO, owner);
 

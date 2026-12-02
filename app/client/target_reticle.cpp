@@ -270,7 +270,7 @@ void TargetReticleClass::Update(const Vector3 &pos, float size)
 
 
 			DeltaInterpolator *percent = Find_L1(aux, "ShieldPercent");
-			if (percent != NULL && percent->ChangeState != DELTA_UNSET) {
+			if (percent != NULL && percent->Is_Valid()) {
 				SpaceClientClass *c = Client; shield = percent->Get_Value(DurationClass(c->CurrentTime));  // NAME 1 neutral: a one-letter alias of Client
 			}
 		}

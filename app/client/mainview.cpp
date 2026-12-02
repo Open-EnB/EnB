@@ -1420,7 +1420,7 @@ void MainViewClass::Unknown_512400()
 	if (!target) return;
 	{AuxDataName set_name("TargetGameID");
 	DeltaTemplateClass<int> *set = Unknown_Find_Field_Layer<DeltaTemplateClass<int> >((DeltaContainer *)avatar->AuxData, set_name);
-	if (set && set->ChangeState > DELTA_APPLIED && Client) {
+	if (set && set->Is_Changed() && Client) {
 		TargetSelectClass *targeting = Client->Targeting;
 		if (targeting) {
 			targeting->Unknown10 = false;

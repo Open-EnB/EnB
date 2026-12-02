@@ -221,14 +221,14 @@ void BuffInterface::Update_Buffs()
 		float x, y;
 		Unknown_42ECF0(&x, &y);
 		DeltaBuffsClass *field = Find_Aux<DeltaBuffsClass>(avatar, "BuffArray");
-		DeltaBuffsClass *buffs = (field && field->ChangeState > DELTA_APPLIED) ? field : NULL;	// NAME 2 builder [buffs 2]
+		DeltaBuffsClass *buffs = (field && field->Is_Changed()) ? field : NULL;	// NAME 2 builder [buffs 2]
 
 
 		bool shown = false;
 		if (buffs) {
 			for (int slot = 0; slot < MAX_BUFFS; slot++) {
 				DeltaBuffClass *buff = (DeltaBuffClass *)buffs->Children[slot];
-				if (buff->ChangeState > DELTA_APPLIED) {
+				if (buff->Is_Changed()) {
 					const char *type = buff->BuffType.Get();
 					if (strcmp(type, "") == 0) {
 						Remove_Buff(slot);

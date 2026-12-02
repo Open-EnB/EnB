@@ -164,7 +164,7 @@ void GalaxyMapPIPClass::Unknown_53F9E0()
 	DeltaPlayerClass *aux = Client->As_Space_Client()->AuxData;	// NAME 2 builder: the space client's AuxData
 	if (aux) {
 		DeltaTemplateClass<int> *sector = Unknown_Find_Field<DeltaTemplateClass<int> >(aux, "SectorNum");
-		if (sector && sector->ChangeState > DELTA_APPLIED) {
+		if (sector && sector->Is_Changed()) {
 			Unknown_5404E0(false);
 		}
 	}

@@ -341,12 +341,12 @@ void UIAnalyzeClass::Unknown_60()
 
 
 		AuxDataName name("Validity"); DeltaTemplateClass<UnknownB01394Enum> *validity = Find_Root_Field<DeltaTemplateClass<UnknownB01394Enum> >(Unknown10C, name);
-		if (validity && validity->ChangeState && validity->Value != 13) {
+		if (validity && validity->Is_Valid() && validity->Value != 13) {
 			IsAnalyzing = false;
 			Unknown114 = Unknown_AEF0EC;
 			Unknown_545610();
 			AuxDataName mode_name("Mode"); DeltaTemplateClass<UnknownB013ECEnum> *mode = Find_Root_Field<DeltaTemplateClass<UnknownB013ECEnum> >(Unknown10C, mode_name);
-			if (mode && mode->ChangeState) {
+			if (mode && mode->Is_Valid()) {
 				bool analyze = mode->Value == 2;
 				const char *result = NULL;
 				const char *text;
@@ -391,9 +391,9 @@ void UIAnalyzeClass::Unknown_60()
 				}
 			}
 		}
-	} else if (Unknown10C->ChangeState > DELTA_APPLIED) { Unknown_545610(); }
+	} else if (Unknown10C->Is_Changed()) { Unknown_545610(); }
 	{ AuxDataName name("Validity"); DeltaTemplateClass<UnknownB01394Enum> *validity = Unknown_Find_Field<DeltaTemplateClass<UnknownB01394Enum> >(Unknown10C, name);
-	if (validity && validity->ChangeState > DELTA_APPLIED) {
+	if (validity && validity->Is_Changed()) {
 		Unknown_545610();
 		Show_Failure_Message();
 	} }
@@ -702,7 +702,7 @@ void UIAnalyzeClass::Show_Failure_Message()
 {
 	AuxDataName name("FailureMessage");
 	DeltaString *failure = Find_Root_Field<DeltaString>(Unknown10C, name);
-	if (failure && failure->ChangeState) {
+	if (failure && failure->Is_Valid()) {
 		if (strcmp(failure->Get(), "") != 0) {
 			Unknown_544C50(7, true, failure->Get());
 			Unknown114 = Unknown_AEF0EC;

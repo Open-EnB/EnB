@@ -218,7 +218,7 @@ void MissionInterface::Unknown_60()
 
 	AuxDataName name("Missions");
 	DeltaItemArrayClass<DeltaMission> *missions = Find_Field_Outlined<DeltaItemArrayClass<DeltaMission> >((DeltaContainer *)ad_player, name);	// NAME 3 agree qwen+sonnet
-	if (missions && missions->ChangeState > DELTA_APPLIED) {
+	if (missions && missions->Is_Changed()) {
 		Unknown_5C5330(false);
 	} else {
 		for (int i = 0; i < MISSIONS_PER_PAGE; i++) {
@@ -348,7 +348,7 @@ void MissionInterface::Unknown_5C5330(bool arg)
 		index++;
 		bool update = false;
 		if (mission == CurrentMissions[i]) {
-			if (arg || (CurrentMissions[i] && CurrentMissions[i]->ChangeState > DELTA_APPLIED)) update = true;
+			if (arg || (CurrentMissions[i] && CurrentMissions[i]->Is_Changed())) update = true;
 		} else {
 			CurrentMissions[i] = mission;
 			update = true;

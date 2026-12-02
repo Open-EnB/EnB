@@ -236,7 +236,7 @@ void UIGroupUnknownE8Class::Build_Formation_Model()
 		return;
 	}
 	DeltaGroupInfoClass *group = Unknown_Group_Find<DeltaGroupInfoClass>(aux, "GroupInfo");
-	if (group && group->ChangeState) { int formation = 0;	// NAME 2 builder [formation 2]
+	if (group && group->Is_Valid()) { int formation = 0;	// NAME 2 builder [formation 2]
 		if (group->Formation.Value) {
 			const char *name = group->FormationName.String;
 			if (!stricmp(name, "Slot Back")) {
@@ -1267,10 +1267,10 @@ void GroupInterface::Unknown_596770(bool arg)
 	DeltaGroupInfoClass *group;
 	if (arg) {
 		DeltaGroupInfoClass *t = Find_Aux<DeltaGroupInfoClass>(aux, "GroupInfo");
-		group = (t && t->ChangeState) ? t : NULL;
+		group = (t && t->Is_Valid()) ? t : NULL;
 	} else {
 		DeltaGroupInfoClass *t = Find_Aux<DeltaGroupInfoClass>(aux, "GroupInfo");
-		group = (t && t->ChangeState > DELTA_APPLIED) ? t : NULL;
+		group = (t && t->Is_Changed()) ? t : NULL;
 	}
 	if (group) {
 		int old_count = Members.size();
@@ -1387,7 +1387,7 @@ void GroupInterface::Unknown_596E20(const char *text, bool leader)
 		ClientObjectClass *avatar = Client->Get_Avatar();	// NAME 2 builder: holds Client->Get_Avatar()
 		FAIL_IF(!avatar) return;
 		AuxDataName owner("Owner"); DeltaString *d_name = Unknown_Find_Field<DeltaString>((DeltaContainer *)avatar->AuxData, owner);
-		if (d_name && !d_name->ChangeState) d_name = NULL;
+		if (d_name && !d_name->Is_Valid()) d_name = NULL;
 		FAIL_IF(!d_name) return;
 		const char *name = d_name->String;
 		const char *space = strchr(name, ' ');
@@ -1610,7 +1610,7 @@ bool GroupInterface::Unknown_5979A0()
 	DeltaContainer *aux = sclient->AuxData;
 	if (aux) {
 		DeltaGroupInfoClass *group = Unknown_Find_Field<DeltaGroupInfoClass>(aux, "GroupInfo");
-		if (group && group->ChangeState) {
+		if (group && group->Is_Valid()) {
 			if (stricmp(group->FormationName.String, "")) return(true); else return(false);
 		}
 	}
@@ -1628,7 +1628,7 @@ bool GroupInterface::Unknown_597A60()
 	DeltaContainer *aux = sclient->AuxData;
 	if (aux) {
 		DeltaGroupInfoClass *group = Unknown_Find_Field<DeltaGroupInfoClass>(aux, "GroupInfo");
-		if (group && group->ChangeState) {
+		if (group && group->Is_Valid()) {
 			if (group->Formation.Value) return(true); else return(false);
 		}
 	}

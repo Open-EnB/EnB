@@ -1255,7 +1255,7 @@ template<class C> inline C *Unknown_Find_Valid_Field(DeltaContainer *root, const
 {
 	AuxDataName n(name);
 	C *t = Unknown_Find_Field<C>(root, n);
-	return((t && t->ChangeState) ? t : NULL);
+	return((t && t->Is_Valid()) ? t : NULL);
 
 }
 template<class C> inline C *Unknown_Find_Valid(DeltaContainer *root, const char *name)	// NAME 1: neutral (D10), as ui_attrb.cpp's
@@ -1266,7 +1266,7 @@ template<class C> inline C *Unknown_Find_Changed_Field(DeltaContainer *root, con
 {
 	AuxDataName n(name);
 	C *t = Unknown_Find_Field<C>(root, n);
-	return((t && t->ChangeState > DELTA_APPLIED) ? t : NULL);
+	return((t && t->Is_Changed()) ? t : NULL);
 
 }
 template<class C> inline C *Unknown_Find_Changed(DeltaContainer *root, const char *name)	// NAME 1: neutral (D10), as ui_attrb.cpp's
