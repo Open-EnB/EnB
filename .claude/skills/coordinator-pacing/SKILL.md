@@ -149,6 +149,12 @@ on known-pattern files moved the meter about 1 point an hour with two to four ru
 - The D294 re-measure (`residue.py run --pool 7`) is a long job: start it detached (PowerShell Start-Process), never
   `run_in_background`, and stop idle VMs first. Started in the background with seven VMs and 5.6 GB free it was killed
   by the memory reaper and its `importer-<pid>` leases stayed (release them by hand once the pid is gone).
+  A detached `Start-Process` needs `-RedirectStandardInput` on an empty file (with stdout / stderr redirected): with
+  stdin left open, Windows OpenSSH never exits after the VM's command finishes and the job hangs with the pool idle
+  (the log stops; the VMs show no compile). Recognise it by an idle host and a log with no new line for 10+ minutes.
+- A pad sweep is good only for the co.cpp / sclient.cpp source it measured: a later landing that edits co.cpp can move
+  co's window (57..59 became 2..4 after one function's rework). Sweep after the last landing that touches either file,
+  or sweep again after it.
 - Then: `python tools/vc6/pool.py stop-idle --minutes 0`, `python tools/harness/clientrun.py clean --all` (client
   instances; a running client's is kept), `git status` clean except `.claude/settings.json`,
   HEAD's ledger parses, `python tools/vc6/wt.py list --unlanded` is empty, or each one is named in the log with
