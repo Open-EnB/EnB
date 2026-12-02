@@ -187,8 +187,6 @@ edit the comments in the code, not this file.
 | `app/shared/auxdata/delta_time.cpp:140` | `DurationAccessorClass::Clone` | marker | NOT EXACT 0x4A8590: the empty atexit destructor of DurationAccessorClass::Get's function-static zero (compiler-generated `_$E`) |
 | `app/shared/auxdata/encode.cpp:64` | `UpdateCollectorClass::Visit` | marker | NOT EXACT: frame, the client keeps the bool in the argument slot (frame 0xC, ours 0x10) |
 | `app/shared/auxdata/encode.cpp:128` | `UpdateCollectorClass::Visit` | marker | NOT EXACT: shape, the client places the sent test after the return (ours inline) |
-| `app/shared/auxdata/lookup.h:41` | `?` | marker | NOT EXACT 0x4ACA90 (lookup.cpp's notes), by name (no wildcards) // NAME 3 agree qwen+sonnet [name 2]; was Unknown_Test_70 |
-| `app/shared/auxdata/lookup.h:42` | `?` | marker | NOT EXACT 0x4ACB20 (lookup.cpp's notes), by name (no wildcards) // NAME 3 agree qwen+sonnet [name 2]; was Unknown_Test_70_Above_1 |
 | `app/shared/auxdata/unknown_changes.cpp:40` | `?` | marker | NOT EXACT 0x4ABB80 (D64): not byte-exact (attempts.py show 0x4ABB80) // NAME 2 builder [delta 2]: the visitor's slot for a container |
 | `app/shared/boolpars.cpp:488` | `BoolParserClass::Parse_Param_List` | marker | NOT EXACT: shape, the loop's failure returns jump to the second 'return 0' tail in the client, the first in ours |
 | `app/shared/boolpars.cpp:660` | `BoolParserClass::Find_Evaluator` | mention | NOT EXACT: Parse_Param_List 0x49AE30 (shape). |
