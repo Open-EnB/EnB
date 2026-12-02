@@ -7,14 +7,14 @@
 #include "avatar.h"
 #include "..\shared\g_assert.h"
 #include "..\input\input.h"
-#include "..\..\wwlib\ref_ptr.h"
+#include "fontsys.h"	// FontSys, for sbaseview.h's RefCountPtr<FontSys> members (ref_ptr.h comes with ship_pip.h)
 #include "..\..\ww3d2\rendobj.h"
 #include "..\..\ww3d2\scene.h"
 #include "..\..\ww3d2\camera.h"
 #include "..\..\ww3d2\light.h"
 #include "..\..\ww3d2\assetmgr.h"
 #include "..\..\ww3d2\ww3d.h"
-#include "matrix3d.h"
+#include "sbaseview.h"	// StarbaseViewClass (Unknown_80E7D0's slot +0x30); matrix3d.h comes with ship_pip.h
 #include "quat.h"
 #include "sphere.h"
 #include "wwmath.h"
@@ -688,7 +688,7 @@ LoginUnknown18Class *ShipPIPClass::Unknown_80E7D0()
 		return((PIPView->Unknown14->Unknown_08())->Mouse);
 	}
 	if (PIPView->Unknown_30()) {
-		return(*(LoginUnknown18Class **)(*(char **)((char *)PIPView->Unknown_30() + 0x4C) + 0x1274));	// the view's +0x4C (its client) +0x1274
+		return(PIPView->Unknown_30()->Get_Client()->Mouse);
 	}
 	return(NULL);
 }
