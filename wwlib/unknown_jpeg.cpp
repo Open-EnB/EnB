@@ -53,7 +53,9 @@ struct JPEGSOFHeader									// NAME 2: the SOF0 segment
 	unsigned short		Height;
 	unsigned short		Width;
 	unsigned char		Components;
-	JPEGSOFComponent	Component[3];
+	JPEGSOFComponent	Y;										// NAME 2: component 1, luminance
+	JPEGSOFComponent	Cb;									// NAME 2: component 2, blue chrominance
+	JPEGSOFComponent	Cr;									// NAME 2: component 3, red chrominance
 };
 
 struct JPEGSOSHeader									// NAME 2: a one-component SOS segment
@@ -220,48 +222,47 @@ JPEGWriterClass::~JPEGWriterClass(void)
 }
 
 
-// NOT EXACT 0x9E3870: inline budget (the client inlines Write_SOF here and calls the third SOS's Write_Marker out of line, ours the reverse; its frame is 0x14 bigger; attempts.py show 0x9E3870)
 bool JPEGWriterClass::Write(const char * filename, const unsigned char * pixels, int width, int height, int pitch)
 {
 	width = width / 8 * 8;
 	height = height / 8 * 8;
 
 	File = _TheWritingFileFactory->Get_File(filename);
-	if (File == NULL) {
-		return false;
+	if (File != NULL) {
+		File->Open(FileClass::WRITE);
+
+		Write_Marker(0xFFD8);
+		Write_Marker(0xFFE0);
+
+		JPEGAPP0Header app0;
+		strcpy(app0.Identifier, JPEGIdentifier);
+		app0.XDensity = JPEG_SWAP(96);
+		app0.YDensity = JPEG_SWAP(96);
+		app0.Length = JPEG_SWAP(15);
+		app0.Version = 0x0101;
+		app0.Units = 1;
+		app0.Thumbnail = 0;
+		File->Write(&app0, sizeof(app0));
+
+		Write_DQT();
+		Write_DHT_AC();
+		Write_DHT_DC();
+		Write_SOF(width, height);
+
+		Write_SOS(1, 0x00);
+		Encode_Component(0, pixels, width, height, pitch);
+		Write_SOS(2, 0x11);
+		Encode_Component(1, pixels, width, height, pitch);
+		Write_SOS(3, 0x11);
+		Encode_Component(2, pixels, width, height, pitch);
+
+		Write_Marker(0xFFD9);
+		File->Close();
+		_TheWritingFileFactory->Return_File(File);
+		File = NULL;
+		return true;
 	}
-	File->Open(FileClass::WRITE);
-
-	Write_Marker(0xFFD8);
-	Write_Marker(0xFFE0);
-
-	JPEGAPP0Header app0;
-	app0.Length = JPEG_SWAP(15);
-	strcpy(app0.Identifier, JPEGIdentifier);
-	app0.Version = 0x0101;
-	app0.Units = 1;
-	app0.XDensity = JPEG_SWAP(96);
-	app0.YDensity = JPEG_SWAP(96);
-	app0.Thumbnail = 0;
-	File->Write(&app0, sizeof(app0));
-
-	Write_DQT();
-	Write_DHT_AC();
-	Write_DHT_DC();
-	Write_SOF(width, height);
-
-	Write_SOS(1, 0x00);
-	Encode_Component(0, pixels, width, height, pitch);
-	Write_SOS(2, 0x11);
-	Encode_Component(1, pixels, width, height, pitch);
-	Write_SOS(3, 0x11);
-	Encode_Component(2, pixels, width, height, pitch);
-
-	Write_Marker(0xFFD9);
-	File->Close();
-	_TheWritingFileFactory->Return_File(File);
-	File = NULL;
-	return true;
+	return false;
 }
 
 
@@ -514,7 +515,7 @@ void JPEGWriterClass::Write_DHT_AC(void)
 
 void JPEGWriterClass::Write_Marker(unsigned short marker)
 {
-	unsigned short value = (marker >> 8) | (marker << 8);
+	unsigned short value = JPEG_SWAP(marker);
 	File->Write(&value, 2);
 }
 
@@ -528,15 +529,15 @@ void JPEGWriterClass::Write_SOF(int width, int height)
 	sof.Width = JPEG_SWAP(width);
 	sof.Height = JPEG_SWAP(height);
 	sof.Components = 3;
-	sof.Component[0].Id = 1;
-	sof.Component[0].Sampling = 0x11;
-	sof.Component[0].QuantTable = 0;
-	sof.Component[1].Id = 2;
-	sof.Component[1].Sampling = 0x11;
-	sof.Component[1].QuantTable = 1;
-	sof.Component[2].Id = 3;
-	sof.Component[2].Sampling = 0x11;
-	sof.Component[2].QuantTable = 1;
+	sof.Y.Id = 1;
+	sof.Y.Sampling = 0x11;
+	sof.Y.QuantTable = 0;
+	sof.Cb.Id = 2;
+	sof.Cb.Sampling = 0x11;
+	sof.Cb.QuantTable = 1;
+	sof.Cr.Id = 3;
+	sof.Cr.Sampling = 0x11;
+	sof.Cr.QuantTable = 1;
 	File->Write(&sof, sizeof(sof));
 }
 
