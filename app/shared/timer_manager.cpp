@@ -75,7 +75,7 @@ void TimerManager::Process()
 	}
 }
 
-// 0x4A0F90 (after the template and inline copies, before uvcontrl.cpp's object 0x4A0FB0)
+// NOT EXACT 0x4A0F90: unproven, a D99 short the matcher cannot prove (after the template and inline copies, before uvcontrl.cpp's object 0x4A0FB0)
 unsigned int Unknown_4A0F90()	// NAME 1: neutral (D10)
 {
 	return(++Unknown_BE39F4);
