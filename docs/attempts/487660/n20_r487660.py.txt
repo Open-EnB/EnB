@@ -1,0 +1,26 @@
+HYPOTHESIS = ("0x487660: N17's lever (one dead accessor read right after an inlined site, on the same line, cuts that "
+              "site's nested expansion): the client calls HashListClass::Find out of line at the alpha blend lookup and "
+              "inside the three inlined colour Finds; one dead KeyNames.Count() read right after each candidate site")
+FILE = 'app/shared/spln_db.cpp'
+SYMBOL = 'SplineDatabaseClass::Resolve'
+ADDRESS = 0x487660
+R = " KeyNames.Count();"
+A = "\t\t\tHashNodeClass<SplineEntryClass *> *found = Entries.Find(entry->AlphaKey);\n"
+B = "\t\t\tfound = Entries.Find(entry->BetaKey);\n"
+C1 = "\t\t\tSplineEntryClass *component = Find(name);\n"
+C2 = "\t\t\t*suffix = 'G';\n\t\t\tcomponent = Find(name);\n"
+C3 = "\t\t\t*suffix = 'B';\n\t\t\tcomponent = Find(name);\n"
+def at(old, n=1):
+    return (old, old[:-1] + R * n + "\n")
+FORMS = {
+    'alpha1': [at(A)],
+    'alpha2': [at(A, 2)],
+    'beta1': [at(B)],
+    'col1': [at(C1)],
+    'col2': [at(C2)],
+    'col3': [at(C3)],
+    'col123': [at(C1), at(C2), at(C3)],
+    'col3alpha': [at(C3), at(A)],
+    'col123alpha': [at(C1), at(C2), at(C3), at(A)],
+    'alphabeta': [at(A), at(B)],
+}

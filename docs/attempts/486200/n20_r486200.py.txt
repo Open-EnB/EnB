@@ -1,0 +1,25 @@
+HYPOTHESIS = ("0x486200: N17's lever (one dead accessor read right after an inlined site, on the same line, cuts that "
+              "site's nested expansion): the client calls HashListClass::Find inside both inlined Finds and Add(node) "
+              "inside the inlined Entries.Add; one dead KeyNames.Count() read right after each candidate site")
+FILE = 'app/shared/spln_db.cpp'
+SYMBOL = 'SplineDatabaseClass::Create_Blend'
+ADDRESS = 0x486200
+R = " KeyNames.Count();"
+A = "\tentry->Alpha = Find(alpha_clr);\n\tentry->Beta = Find(beta_clr);\n\tif (Entries.Add(entry, Get_Key(entry->Name)) == NULL) {\n"
+T = "\t\tdelete entry;\n\t\treturn false;\n\t}\n\tHasSplines = true;\n\t*curve = entry->Curve;\n\treturn true;\n}\n\n"
+def form(a=0, b=0, inside=0, after=0):
+    new = ("\tentry->Alpha = Find(alpha_clr);" + R * a + "\n\tentry->Beta = Find(beta_clr);" + R * b +
+           "\n\tif (Entries.Add(entry, Get_Key(entry->Name)) == NULL) {" + R * inside + "\n")
+    tail = T.replace("\tHasSplines", "\t" + R[1:] * after + " HasSplines") if after else T
+    return [(A + T, new + tail)]
+FORMS = {
+    'a1': form(a=1),
+    'b1': form(b=1),
+    'a1b1': form(a=1, b=1),
+    'in1': form(inside=1),
+    'aft1': form(after=1),
+    'b1aft1': form(b=1, after=1),
+    'a1b1aft1': form(a=1, b=1, after=1),
+    'b2': form(b=2),
+    'aft2': form(after=2),
+}

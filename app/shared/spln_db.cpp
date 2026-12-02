@@ -890,7 +890,7 @@ bool SplineDatabaseClass::Create_Hermite_Color(const char *base_name, const char
 
 
 
-// NOT EXACT 0x486200: inline-budget (the client calls HashListClass::Find and Add(node) out of line)
+// 0x486200: one dead KeyNames.Count() read right after the inlined Entries.Add site (D272) puts its nested Add(node) out of line, as the client calls it
 bool SplineDatabaseClass::Create_Blend(const char *spline_name, const char *description, const char *alpha_clr, const char *beta_clr, Curve1DClass **curve)
 {
 	G_ASSERT(spline_name); G_ASSERT(alpha_clr); G_ASSERT(beta_clr);
@@ -909,7 +909,7 @@ bool SplineDatabaseClass::Create_Blend(const char *spline_name, const char *desc
 	}
 	entry->Alpha = Find(alpha_clr);
 	entry->Beta = Find(beta_clr);
-	if (Entries.Add(entry, Get_Key(entry->Name)) == NULL) {
+	if (Entries.Add(entry, Get_Key(entry->Name)) == NULL) { KeyNames.Count();
 		delete entry;
 		return false;
 	}

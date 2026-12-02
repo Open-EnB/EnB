@@ -1,0 +1,19 @@
+HYPOTHESIS = ("0x485440: N17's lever (one dead accessor read right after an inlined site, on the same line, cuts that "
+              "site's nested expansion; 0x486200 exact with it tonight): the client calls HashListClass::Find inside the "
+              "inlined _G Find only; one dead KeyNames.Count() right after the _R / _G / _B Find sites")
+FILE = 'app/shared/spln_db.cpp'
+SYMBOL = 'SplineDatabaseClass::Get_Color_Curves'
+ADDRESS = 0x485440
+R = " KeyNames.Count();"
+OLD = ("\tSplineEntryClass *entry = Find(name);\n\tif (entry != NULL) {\n\t\t*r = entry->Curve;\n\t\t*suffix = 'G';\n"
+       "\t\tentry = Find(name);\n\t\tif (entry != NULL) {\n\t\t\t*g = entry->Curve;\n\t\t\t*suffix = 'B';\n"
+       "\t\t\tentry = Find(name);\n\t\t\tif (entry != NULL) {\n")
+def form(r=0, g=0, gin=0, b=0):
+    new = ("\tSplineEntryClass *entry = Find(name);" + R * r + "\n\tif (entry != NULL) {\n\t\t*r = entry->Curve;\n\t\t*suffix = 'G';\n"
+           "\t\tentry = Find(name);" + R * g + "\n\t\tif (entry != NULL) {" + R * gin + "\n\t\t\t*g = entry->Curve;\n\t\t\t*suffix = 'B';\n"
+           "\t\t\tentry = Find(name);" + R * b + "\n\t\t\tif (entry != NULL) {\n")
+    return [(OLD, new)]
+FORMS = {
+    'r1': form(r=1), 'g1': form(g=1), 'gin1': form(gin=1), 'b1': form(b=1),
+    'g1b1': form(g=1, b=1), 'r1g1': form(r=1, g=1), 'g2': form(g=2), 'gin2': form(gin=2),
+}

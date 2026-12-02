@@ -1,0 +1,20 @@
+HYPOTHESIS = ("0x5B3E00: N17's lever (one dead accessor read right after an inlined site, on the same line, cuts that "
+              "site's nested expansion; 0x486200 exact with it tonight): the client calls the vector size inside the "
+              "third pass's inlined Unknown_5B3D70; one dead size() read right after that site (in the if, after it)")
+FILE = 'app/client/ui_manu.cpp'
+SYMBOL = 'UIManuClass::Unknown_5B3E00'
+ADDRESS = 0x5B3E00
+OLD = ("\t\tif (!Unknown_5B3D70(tree, Unknown0B80[0], Unknown0B80[1], c)) {\n\t\t\tpick = c;\n\t\t\tfound++;\n\t\t}\n\t}\n"
+       "\tif (found != 1) {\n\t\treturn;\n\t}\n\tUnknown_5B2BD0(true);\n\tUnknown0B80[2] = pick;\n")
+P = " tree->Unknown084.size();"
+D = " tree->Unknown084[0]->Unknown1A8.size();"
+def form(R, inif=0, afterif=0, afterloop=0, infound=0):
+    new = ("\t\tif (!Unknown_5B3D70(tree, Unknown0B80[0], Unknown0B80[1], c)) {" + R * inif + "\n\t\t\tpick = c;\n\t\t\tfound++;\n\t\t}" +
+           R * afterif + "\n\t}" + R * afterloop + "\n\tif (found != 1) {" + R * infound + "\n\t\treturn;\n\t}\n\tUnknown_5B2BD0(true);\n\tUnknown0B80[2] = pick;\n")
+    return [(OLD, new)]
+FORMS = {
+    'p_inif1': form(P, inif=1), 'p_afterif1': form(P, afterif=1), 'p_afterloop1': form(P, afterloop=1),
+    'p_infound1': form(P, infound=1),
+    'd_inif1': form(D, inif=1), 'd_afterif1': form(D, afterif=1), 'd_afterloop1': form(D, afterloop=1),
+    'p_inif2': form(P, inif=2),
+}
