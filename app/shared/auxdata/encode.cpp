@@ -61,7 +61,7 @@ UpdateCollectorClass::~UpdateCollectorClass()
 
 
 
-// NOT EXACT: frame, the client keeps the bool in the argument slot (frame 0xC, ours 0x10)
+// NOT EXACT 0x4A8CA0: shape (frames equal since the flag reads Changes: the client keeps the bool in the dead argument slot)
 void UpdateCollectorClass::Visit(DeltaContainer *delta)
 {
 	unsigned int value = 0;
@@ -79,11 +79,11 @@ void UpdateCollectorClass::Visit(DeltaContainer *delta)
 		case 3:
 		case 4:
 		{
-			DeltaChangeTableClass *changes = Changes; bool changed = changes->Entries[id].Changed > 0;
+			DeltaChangeTableClass *changes = Changes; bool changed = Changes->Entries[id].Changed > 0;	// NAME 2 builder [changes 2, changed 2]
 			if (changes->Entries[id].Sent == changes->Entries[id].Size && !changed) {
 				return;
 			}
-			if (changes->Entries[id].Sent <= 0 && !changed) {
+			if (Changes->Entries[id].Sent <= 0 && !changed) {
 				Defaulted.Add(delta);
 				Changes->Mark_Sent(delta);
 				return;
@@ -124,8 +124,7 @@ void UpdateCollectorClass::Visit(DeltaContainer *delta)
 
 
 
-
-// NOT EXACT: shape, the client places the sent test after the return (ours inline)
+// 0x4A8E60
 void UpdateCollectorClass::Visit(DeltaItem *delta)  // NAME 2 builder [delta 2]
 {
 	unsigned int value = 0;
@@ -144,16 +143,17 @@ void UpdateCollectorClass::Visit(DeltaItem *delta)  // NAME 2 builder [delta 2]
 		{
 			DeltaChangeTableClass *changes = Changes;
 			unsigned int last = delta->ChangeState;	// NAME 2 builder [last 2]
-			bool sent = changes->Entries[id].Sent > 0;
-			bool changed = last != changes->Entries[id].Stamp;
-			if (!sent && !changed) {
-				Defaulted.Add(delta);
-			} else {
+			bool sent = Changes->Entries[id].Sent > 0;	// NAME 2 builder
+			bool changed = last != Changes->Entries[id].Stamp;	// NAME 2 builder
+			if (sent || changed) {
 				if (sent && (!changed || changes->Time - changes->Entries[id].First < value)) {
 					return;
 				}
 				Updated.Add(delta);
+				Changes->Mark_Sent(id, delta->ChangeState);
+				return;
 			}
+			Defaulted.Add(delta);
 			Changes->Mark_Sent(id, delta->ChangeState);
 			return;
 		}
