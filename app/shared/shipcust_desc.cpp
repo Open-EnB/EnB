@@ -25,7 +25,7 @@ static int Unknown_B75D4C[3][3] = { { 1, 0, 2 }, { 1, 0, 2 }, { 1, 0, 2 } };	// 
 
 // 0x4F61C0
 ShipCustSettingsClass::ShipCustSettingsClass(Vector3 color, Vector2 unknown10, bool matte, ShipCustomizationMetal metal) :
-	Color(color), Unknown10(unknown10.X), Unknown14(unknown10.Y), Is_Matte(matte), Metal(metal)
+	Color(color), Unknown10(unknown10), Is_Matte(matte), Metal(metal)
 {
 }
 

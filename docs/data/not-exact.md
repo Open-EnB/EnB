@@ -7,7 +7,7 @@ comment. The function is the next signature after a comment at column 0, otherwi
 above the line (best effort: check the line). Regenerate with `python tools/re/notexact.py`;
 edit the comments in the code, not this file.
 
-250 entries in 126 files.
+249 entries in 126 files.
 
 | File:line | Function | Form | Comment |
 |---|---|---|---|
@@ -153,7 +153,6 @@ edit the comments in the code, not this file.
 | `app/client/ui_registration.cpp:4492` | `RegistrationInterface::Unknown_603B20` | marker | NOT EXACT 0x5F0660: the atexit destructor of the function-static SubsInterfaceClass 0xBDA960 (compiler-generated `_$E`) |
 | `app/client/ui_ship_cust.cpp:1169` | `StarbaseShipCustomizeInterface::Unknown_61BD80` | marker | NOT EXACT: inline budget (0.97, residue 41: case 0's second lookup inline in the client (ours calls operator[]), case 1's first pair constructor out of line there; register ties) @0x61BD80 |
 | `app/client/ui_ship_cust.cpp:2143` | `StarbaseShipCustomizeInterface::Unknown_61F250` | marker | NOT EXACT: functional (D64) @0x61F250 |
-| `app/client/ui_ship_cust.cpp:2209` | `StarbaseShipCustomizeInterface::Unknown_61E880` | mention | NOT EXACT 0x619320: the part's (implicit) assignment (its loop pointer starts at +0x08, the client's at +0x18). The mesh wrappers 0x61E860 / 0x61E880 call InterfaceMesh's 0x5B8850 with (NULL, 0) and (name, 1); no callers. |
 | `app/client/ui_shipcust.cpp:232` | `Unknown620D20Class::Unknown_621390` | marker | NOT EXACT: functional (D64) @0x621390 |
 | `app/client/ui_starbase.cpp:678` | `StarbaseInterface::Unknown_54` | marker | NOT EXACT: 0x634140, functional from the pseudocode (D64; SU1): the window's set-up (slot +0x54): the full-screen gadget, the +0x1F8 interface, the player's avatar entry with its name and guild texts, the 14 NPC slots, the four terminals, the four doors with their signs, the ship on the hangar's extents, the bar and table models and the '%s_%dmd' animated models (PT3: client bytes read as source, ... |
 | `app/client/ui_starbase.cpp:1872` | `StarbaseInterface::Unknown_639630` | marker | NOT EXACT: 0x639630, functional (register: the lit loop's last Unknown_40(false) through ebp where the client loads ecx; frame 0x28 as the client; O4, UB) 0x639630 (0x638390's frame: the doors', exit's, terminals', NPCs' and avatars' gadgets lit and their tooltips and cursors while the own avatar stands within reach of them; all unlit while it cannot act) |

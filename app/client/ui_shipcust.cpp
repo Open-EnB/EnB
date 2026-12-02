@@ -1872,7 +1872,7 @@ void ShipCustomizeInterface::Set_Page(int page)
 float *ShipCustomizeInterface::Unknown_627110()
 {
 	if (Page == 1) {
-		return(&Desc.Parts[SelectedPart].Settings[SelectedSetting].Unknown10);
+		return(&Desc.Parts[SelectedPart].Settings[SelectedSetting].Unknown10.X);
 	}
 	return(&Desc.Unknown3C.X);
 }
