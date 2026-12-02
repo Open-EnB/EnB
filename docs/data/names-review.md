@@ -10,7 +10,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 5 | the client names it (a string, RTTI, an assert, `__FILE__`, the thunk order) | 1547 | 658 |
 | 4 | unused | 0 | 0 |
 | 3 | two models agree, and the name follows the conventions | 6337 | 0 |
-| 2 | one namer's description of what it is or does | 6473 | 3226 |
+| 2 | one namer's description of what it is or does | 6478 | 3226 |
 | 1 | does not describe: a placeholder, a filler name (untagged declarations score 1 too: declcensus.py) | 18763 | 5251 |
 
 ## For review (score 3 and below)
@@ -5945,8 +5945,8 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown_743290` | `app/client/sclient.cpp:932` | untagged neutral name |
 | 1 | `Unknown_799E40` | `app/client/sclient.cpp:1013` | untagged neutral name |
 | 1 | `Unknown_6E6AD0` | `app/client/sclient.cpp:1021` | untagged neutral name |
-| 1 | `Unknown_7456B0` | `app/client/sclient.cpp:1028` | untagged neutral name |
-| 1 | `Unknown86CRecordClass` | `app/client/sclient.cpp:1032` | untagged neutral name |
+| 1 | `Unknown_7456B0` | `app/client/sclient.cpp:1029` | untagged neutral name |
+| 1 | `Unknown86CRecordClass` | `app/client/sclient.cpp:1033` | untagged neutral name |
 | 1 | `Unknown_743440` | `app/client/sclient.cpp:1064` | untagged neutral name |
 | 1 | `if` | `app/client/sclient.cpp:1067` | neutral: the loop's counter |
 | 1 | `Unknown_Module` | `app/client/sclient.cpp:1078` | neutral (D10) |
@@ -20821,7 +20821,10 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `StarbaseSound` | `app/client/sbaseview.h:371` | what it holds |
 | 2 | `INIUsers` | `app/client/sclient.cpp:299` | what it counts |
 | 2 | `view` | `app/client/sclient.cpp:892` | builder: what it holds |
-| 2 | `position` | `app/client/sclient.cpp:1031` | builder: the main view camera's position |
+| 2 | `enode` | `app/client/sclient.cpp:1017` | builder |
+| 2 | `next` | `app/client/sclient.cpp:1017` | builder |
+| 2 | `effect` | `app/client/sclient.cpp:1020` | builder |
+| 2 | `position` | `app/client/sclient.cpp:1032` | builder: the main view camera's position |
 | 2 | `state` | `app/client/sclient.cpp:1356` | builder |
 | 2 | `state` | `app/client/sclient.cpp:1365` | builder |
 | 2 | `ChatCommandHelp` | `app/client/sclient.cpp:2365` | 0x745FF0's '/chat' help lines |
@@ -25170,6 +25173,8 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `PpsIn` | `app/wwudp/bandwidthaccounting.cpp:84` | 0xBF407C |
 | 2 | `Sizes` | `app/wwudp/bandwidthaccounting.cpp:90` | 0xBF4094 datagrams out by size: <= 50, < 100, < 250, < 576, larger |
 | 2 | `SortCountdown` | `app/wwudp/bandwidthaccounting.cpp:98` | 0xBB13EC |
+| 2 | `start` | `app/wwudp/cordcon.cpp:276` | builder: the first channel index searched (odd for the client, even for the server) |
+| 2 | `channels` | `app/wwudp/cordcon.cpp:281` | builder: the channel array |
 | 2 | `current` | `app/wwudp/cordcon.cpp:1435` | the copy of now the expiry loop compares |
 | 2 | `first` | `app/wwudp/cordcon.cpp:1854` | the share of first sends |
 | 2 | `Cord_Put_Small` | `app/wwudp/cordcon.cpp:1947` | what it does (the client has no name) |
