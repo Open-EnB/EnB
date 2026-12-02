@@ -9,9 +9,9 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 |---|---|---|---|
 | 5 | the client names it (a string, RTTI, an assert, `__FILE__`, the thunk order) | 1547 | 658 |
 | 4 | unused | 0 | 0 |
-| 3 | two models agree, and the name follows the conventions | 6344 | 0 |
-| 2 | one namer's description of what it is or does | 6453 | 3226 |
-| 1 | does not describe: a placeholder, a filler name (untagged declarations score 1 too: declcensus.py) | 18768 | 5254 |
+| 3 | two models agree, and the name follows the conventions | 6337 | 0 |
+| 2 | one namer's description of what it is or does | 6455 | 3226 |
+| 1 | does not describe: a placeholder, a filler name (untagged declarations score 1 too: declcensus.py) | 18766 | 5254 |
 
 ## For review (score 3 and below)
 
@@ -5295,14 +5295,12 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `List` | `app/client/pt_data.h:68` | what it holds |
 | 1 | `Count` | `app/client/pt_data.h:94` | what it returns |
 | 1 | `List` | `app/client/pt_data.h:96` | what it holds |
-| 1 | `Unknown_7BB960` | `app/client/radar_data.cpp:74` | untagged neutral name |
 | 1 | `Unknown_4F7EF0` | `app/client/radar_data.cpp:75` | untagged neutral name |
 | 1 | `Unknown_74D8B0` | `app/client/radar_data.cpp:94` | untagged neutral name |
 | 1 | `Unknown_7BB8C0` | `app/client/radar_data.cpp:133` | untagged neutral name |
 | 1 | `Unknown_70BAC0` | `app/client/radar_data.cpp:202` | untagged neutral name |
 | 1 | `Unknown_70B0A0` | `app/client/radar_data.cpp:210` | untagged neutral name |
 | 1 | `Unknown_7BB8C0` | `app/client/radar_data.h:34` | untagged neutral name |
-| 1 | `Unknown_7BB960` | `app/client/radar_data.h:36` | untagged neutral name |
 | 1 | `Unknown_18` | `app/client/radar_data.h:40` | untagged neutral name |
 | 1 | `Unknown79` | `app/client/radar_data.h:47` | untagged neutral name |
 | 1 | `Unknown_496AE0` | `app/client/radar_icon_data.cpp:114` | untagged neutral name |
@@ -19116,6 +19114,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `Start` | `app/client/camctrl_tractor.h:16` | d24: override of the NAME 5 virtual |
 | 2 | `Stop` | `app/client/camctrl_tractor.h:18` | d24: override of the NAME 5 virtual |
 | 2 | `cam` | `app/client/camera_manager.cpp:189` | builder |
+| 2 | `target` | `app/client/camera_manager.cpp:361` | builder: the tractor target |
 | 2 | `cam` | `app/client/camera_manager.cpp:534` | builder |
 | 2 | `result` | `app/client/camera_manager.cpp:656` | builder |
 | 2 | `camera_manager.h` | `app/client/camera_manager.h:4` | d24: header name from camera_manager.cpp (D24) |
@@ -20679,6 +20678,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `radar_data.h` | `app/client/radar_data.h:16` | d24: header name assumed from the client's radar_data.cpp |
 | 2 | `state` | `app/client/radar_data.h:34` | what 0x7BD6E0 / 0x7BD860 pass |
 | 2 | `Update_Group_Member` | `app/client/radar_data.h:35` | builder; was Unknown_7BB910: what it does (tryname miss: Update_Group_Member, Update_Group, Update_Group_Status) |
+| 2 | `Update_Gutter_Colors` | `app/client/radar_data.h:36` | builder; was Unknown_7BB960: reloads Colors from 0x70B0A0 (tryname miss: Update_Gutter_Colors, Update_Colors) |
 | 2 | `event` | `app/client/radar_data.h:37` | builder: parameter of On_Relationship_Changed |
 | 2 | `object` | `app/client/radar_data.h:37` | builder: parameter of On_Relationship_Changed |
 | 2 | `On_Group_Changed` | `app/client/radar_data.h:38` | builder; was Unknown_7BBC00: the ClientGroupEvent callback, as On_Relationship_Changed (tryname: no thunk slot) |
@@ -21027,7 +21027,9 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `PDAWindow` | `app/client/sclient.h:986` | what it is (the class took the name PDAInterface: thunk order) |
 | 2 | `HotKeys` | `app/client/sclient.h:989` | d24: its file's |
 | 2 | `VerbManager` | `app/client/sclient.h:990` | d24: its file's |
-| 2 | `GalaxyMap` | `app/client/sclient.h:993` | d24: its file's |
+| 2 | `GalaxyMap` | `app/client/sclient.h:993` | builder |
+| 2 | `GalaxyMap` | `app/client/sclient.h:993` | d24 : its file's: parameter of GalaxyMap |
+| 2 | `Get_Galaxy_Map` | `app/client/sclient.h:993` | builder : what it returns: parameter of GalaxyMap |
 | 2 | `Get_Target` | `app/client/sclient.h:994` | what it returns; +0x12A4 Init |
 | 2 | `Get_Target` | `app/client/sclient.h:994` | the asserts' |
 | 2 | `CameraManager` | `app/client/sclient.h:995` | d24: its file's |
@@ -21042,6 +21044,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `Get_Mode` | `app/client/sclient.h:1021` | builder: the assert's |
 | 2 | `ViewMode` | `app/client/sclient.h:1022` | what Do_Frame's asserts show |
 | 2 | `Task` | `app/client/sclient.h:1028` | what it holds |
+| 2 | `Get_Tractor_Target_ID` | `app/client/sclient.h:1035` | builder: parameter of TractorTargetID |
 | 2 | `Text` | `app/client/sclient.h:1040` | what it holds |
 | 2 | `Font` | `app/client/sclient.h:1041` | what it holds |
 | 2 | `Get_Client` | `app/client/sclient.h:1054` | what it returns |
@@ -21479,7 +21482,6 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `DestBttnText` | `app/client/ui_chat_window.h:89` | builder: the assert's '!DestBttnText' |
 | 2 | `Process_Input` | `app/client/ui_chat_window_split.h:37` | d24: override of the NAME 5 virtual |
 | 2 | `Process_Input` | `app/client/ui_cinfo.h:25` | d24: InterfaceClass's / override of the NAME 5 virtual |
-| 2 | `Get_Client` | `app/client/ui_cinfo.h:31` | builder: the FAIL_IF's |
 | 2 | `Process_Input` | `app/client/ui_class.h:30` | d24: InterfaceClass's / override of the NAME 5 virtual |
 | 2 | `ui_combobox.h` | `app/client/ui_combobox.h:5` | d24: header name by convention (D24) from the client's ui_combobox.cpp |
 | 2 | `Is_Over` | `app/client/ui_combobox.h:32` | d24: override of the NAME 5 virtual |
@@ -21569,7 +21571,6 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `t` | `app/client/ui_faction.cpp:227` | builder |
 | 2 | `affiliation` | `app/client/ui_faction.cpp:248` | what it holds |
 | 2 | `Process_Input` | `app/client/ui_faction.h:25` | d24: InterfaceClass's / override of the NAME 5 virtual |
-| 2 | `Get_Client` | `app/client/ui_faction.h:28` | builder: the FAIL_IF's |
 | 2 | `StandardBttnTexture` | `app/client/ui_faction.h:32` | builder: the G_ASSERT's (l.139) |
 | 2 | `SelectedBttnTexture` | `app/client/ui_faction.h:33` | builder: the G_ASSERT's (l.143) |
 | 2 | `ui_faction_panel.h` | `app/client/ui_faction_panel.h:17` | d24: header name assumed from the client's ui_faction_panel.cpp |
@@ -22013,7 +22014,6 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `field` | `app/client/ui_pda_cargo.cpp:299` | builder |
 | 2 | `Activate` | `app/client/ui_pda_cargo.h:28` | d24: override of the NAME 5 virtual |
 | 2 | `Process_Input` | `app/client/ui_pda_cargo.h:31` | d24: InterfaceClass's / override of the NAME 5 virtual |
-| 2 | `Get_Client` | `app/client/ui_pda_cargo.h:35` | builder: the FAIL_IF's |
 | 2 | `PDA` | `app/client/ui_pda_cargo.h:38` | what it is |
 | 2 | `InterfaceMesh` | `app/client/ui_pda_cargo.h:39` | builder: the FAIL_IF's |
 | 2 | `FilterName` | `app/client/ui_pda_cargo.h:45` | the option's |
@@ -25492,7 +25492,6 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 3 | `Place_Module` | `app/client/camctrl_tractor.h:21` | agree qwen+sonnet; was Unknown_797770 |
 | 3 | `TargetID` | `app/client/camctrl_tractor.h:26` | agree qwen+sonnet; was Unknown18 |
 | 3 | `Phase` | `app/client/camctrl_tractor.h:27` | agree qwen+sonnet; was Unknown1C |
-| 3 | `Camera_Target_ID` | `app/client/camera_manager.cpp:232` | agree qwen+sonnet: neutral (D10): one inline layer at 0x799E40's bit 15 lookup (its Get_Avatar / Unknown_24 vtable registers, workflow.md 3.1.2 off-by-one rotation) |
 | 3 | `new_state` | `app/client/camera_manager.cpp:256` | agree qwen+sonnet |
 | 3 | `CameraManagerClass` | `app/client/camera_manager.h:27` | agree qwen+sonnet: (2 d24) / class-from-file (D24) for camera_manager.cpp |
 | 3 | `CameraManagerClass` | `app/client/camera_manager.h:34` | agree qwen+sonnet |
@@ -26234,8 +26233,6 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 3 | `Distance` | `app/client/galaxy_map_focal_point.h:43` | agree qwen+sonnet: 0x7A5890 backs the camera off by it |
 | 3 | `MinDistance` | `app/client/galaxy_map_focal_point.h:44` | agree qwen+sonnet: 0x7A5E10's lower bound |
 | 3 | `MaxDistance` | `app/client/galaxy_map_focal_point.h:45` | agree qwen+sonnet: 0x7A5E10's upper bound |
-| 3 | `Get_Galaxy_Map` | `app/client/galaxy_map_pip.cpp:42` | agree qwen+sonnet; was Unknown_Map: neutral (D10) |
-| 3 | `client` | `app/client/galaxy_map_pip.cpp:42` | agree: parameter of Get_Galaxy_Map |
 | 3 | `client` | `app/client/galaxy_map_pip.h:47` | agree qwen+sonnet: neutral |
 | 3 | `Renderer` | `app/client/galaxy_map_pip.h:68` | agree qwen+sonnet; was Render: what it holds |
 | 3 | `EaseSpeed` | `app/client/galaxy_map_pip.h:73` | agree qwen+sonnet; was EaseRate: what it holds |
@@ -27095,7 +27092,6 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 3 | `on` | `app/client/pdaint.h:68` | agree qwen+sonnet: neutral |
 | 3 | `on` | `app/client/pdaint.h:71` | agree qwen+sonnet: neutral |
 | 3 | `Get_Character` | `app/client/pdaint.h:72` | agree qwen+sonnet: its member's |
-| 3 | `Get_Client` | `app/client/pdaint.h:73` | agree qwen+sonnet: the FAIL_IFs' |
 | 3 | `Buttons` | `app/client/pdaint.h:75` | agree qwen+sonnet: neutral |
 | 3 | `InterfaceMesh` | `app/client/pdaint.h:76` | agree qwen+sonnet: as ui_starmap.h's |
 | 3 | `Equipment` | `app/client/pdaint.h:77` | agree qwen+sonnet: its key's |
@@ -27318,6 +27314,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 3 | `StarbaseView` | `app/client/sclient.h:1017` | agree qwen+sonnet; was Unknown135C |
 | 3 | `DockTargetID` | `app/client/sclient.h:1033` | agree qwen+sonnet; was Unknown13AC |
 | 3 | `TractorTargetID` | `app/client/sclient.h:1035` | agree qwen+sonnet; was Unknown13B4 |
+| 3 | `TractorTargetID` | `app/client/sclient.h:1035` | agree: parameter of TractorTargetID |
 | 3 | `LandTargetID` | `app/client/sclient.h:1036` | agree qwen+sonnet; was Unknown13B8 |
 | 3 | `Set_Text` | `app/client/scriptedmovieline.h:14` | agree qwen+sonnet; was Unknown_7FFCB0: what the loader 0x8099B0 passes |
 | 3 | `Cursor` | `app/client/scriptedmovieline.h:19` | agree qwen+sonnet; was Unknown08 |
@@ -28512,7 +28509,6 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 3 | `key` | `app/client/ui_missn.h:33` | agree: parameter of Process_Input |
 | 3 | `missions` | `app/client/ui_missn.h:35` | agree qwen+sonnet: neutral |
 | 3 | `Select_Mission` | `app/client/ui_missn.h:39` | agree qwen+sonnet; was Unknown_5C5DB0: the FAIL_IFs' |
-| 3 | `Get_Client` | `app/client/ui_missn.h:40` | agree qwen+sonnet: the FAIL_IF's |
 | 3 | `Slider` | `app/client/ui_missn.h:47` | agree qwen+sonnet; was UnknownB8 |
 | 3 | `Button` | `app/client/ui_mount.h:16` | agree qwen+sonnet: the model's name |
 | 3 | `UIMountClass` | `app/client/ui_mount.h:30` | agree qwen+sonnet: (2 d24) / class-from-file (D24) for ui_mount.cpp |
@@ -28666,7 +28662,6 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 3 | `key` | `app/client/ui_pda_equip.h:50` | agree: parameter of Process_Input |
 | 3 | `Load_Mounts` | `app/client/ui_pda_equip.h:55` | agree qwen+sonnet; was Unknown_5D2C50 |
 | 3 | `Clear_Mounts` | `app/client/ui_pda_equip.h:56` | agree qwen+sonnet; was Unknown_5D2EB0 |
-| 3 | `Get_Client` | `app/client/ui_pda_equip.h:57` | agree qwen+sonnet: the FAIL_IF's |
 | 3 | `ShipPip` | `app/client/ui_pda_equip.h:60` | agree qwen+sonnet: what it shows |
 | 3 | `Mounts` | `app/client/ui_pda_equip.h:61` | agree qwen+sonnet: what it holds |
 | 3 | `SlotFrames` | `app/client/ui_pda_equip.h:62` | agree qwen+sonnet; was Frames: what they are |
@@ -28698,7 +28693,6 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 3 | `client` | `app/client/ui_petition_entry.h:26` | agree: parameter of UIPetitionEntryClass |
 | 3 | `Close_Dialog` | `app/client/ui_petition_entry.h:37` | agree qwen+sonnet: what it does |
 | 3 | `text` | `app/client/ui_petition_entry.h:41` | agree qwen+sonnet: what it does |
-| 3 | `Get_Client` | `app/client/ui_petition_entry.h:42` | agree qwen+sonnet: the FAIL_IFs' |
 | 3 | `Slider` | `app/client/ui_petition_entry.h:44` | agree qwen+sonnet: what it is |
 | 3 | `DetailsEditor` | `app/client/ui_petition_entry.h:46` | agree qwen+sonnet: its tooltip |
 | 3 | `button` | `app/client/ui_petition_player.cpp:36` | agree qwen+sonnet: neutral (D10) |
@@ -28991,7 +28985,6 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 3 | `InterruptFont` | `app/client/ui_scan.h:38` | agree qwen+sonnet; was Unknown14 |
 | 3 | `InterruptState` | `app/client/ui_scan.h:41` | agree qwen+sonnet; was Unknown28 |
 | 3 | `ProgressDisplay` | `app/client/ui_scan.h:42` | agree qwen+sonnet; was Unknown2C |
-| 3 | `Get_Client` | `app/client/ui_scan.h:71` | agree qwen+sonnet: the FAIL_IF's |
 | 3 | `Get_Targeting` | `app/client/ui_scan.h:72` | agree qwen+sonnet: what it returns |
 | 3 | `Get_Space_Client` | `app/client/ui_scan.h:73` | agree qwen+sonnet: what it returns |
 | 3 | `ConFont` | `app/client/ui_scan.h:81` | agree qwen+sonnet: what it holds |

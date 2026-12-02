@@ -71,7 +71,7 @@ RadarDataClass::RadarDataClass(ClientObjectClass *co) :
 
 
 	G_ASSERT(co);
-	Unknown_7BB960();
+	Update_Gutter_Colors();
 	Unknown_4F7EF0().Add(co, this, &RadarDataClass::On_Relationship_Changed, PlayerObjectRelationshipChangeEvent());
 	Unknown_4F7EF0().Add(co, this, &RadarDataClass::On_Group_Changed, ClientGroupEvent());
 	Update_Group_Member();
@@ -92,7 +92,7 @@ void RadarDataClass::Update_Color()
 	ClientObjectClass *co = Peek_Client_Object();
 	SpaceClientClass *client = Peek_Space_Client();
 	if (client && co && client->Unknown_74D8B0(co)) {
-		Unknown_7BB960();
+		Update_Gutter_Colors();
 	}
 
 	GutterColorStruct color;
@@ -203,7 +203,7 @@ void RadarDataClass::Update_Group_Member()
 }
 
 // @0x7BB960
-void RadarDataClass::Unknown_7BB960()
+void RadarDataClass::Update_Gutter_Colors()
 {
 	SpaceClientClass *client = Peek_Space_Client();
 	FAIL_IF(!client) return;
@@ -219,13 +219,13 @@ void RadarDataClass::On_Relationship_Changed(PlayerObjectRelationshipChangeEvent
 
 
 	FAIL_IF(object != Peek_Client_Object()) return;
-	Unknown_7BB960(); }
-// One dead Is_Group_Member() read after the Unknown_7BB960 site (D272): the last GutterColorStruct copy goes out of line (0x70AC60) as the client calls it
+	Update_Gutter_Colors(); }
+// One dead Is_Group_Member() read after the Update_Gutter_Colors site (D272): the last GutterColorStruct copy goes out of line (0x70AC60) as the client calls it
 // @0x7BBC00
 void RadarDataClass::On_Group_Changed(ClientGroupEvent *event, ClientObjectClass *object)
 {
 	FAIL_IF(object != Peek_Client_Object()) return;
-	Unknown_7BB960(); Is_Group_Member();
+	Update_Gutter_Colors(); Is_Group_Member();
 	Update_Group_Member();
 }
 
