@@ -273,12 +273,12 @@ int CordCon::Pending_Messages()
 bool CordCon::openc(unsigned int *channel, int mode, int priority)
 {
 	WWPROFILE("CordCon::openc");
-	int start = 1; if (IsServer_) start = 2; if (!IsServer_ && ((start == 0) & 1)) start++;
+	int start = 1; if (IsServer_) start = 2; if (!IsServer_ && ((start == 0) & 1)) start++;	// NAME 2 builder [start]: the first channel index searched (odd for the client, even for the server)
 	int found = -1;
 	for (;;) {
 		int i;
 		int size = Channels_.size();
-		CordChannel **channels = Channels_.begin(); for (i = start; i < size; i += 2) {
+		CordChannel **channels = Channels_.begin(); for (i = start; i < size; i += 2) {	// NAME 2 builder [channels]: the channel array
 			if (channels[i]->Mode == 0) {
 				if (found <= -1 || (int)channels[i]->LastWrite < (int)channels[found]->LastWrite) {
 					found = i;
