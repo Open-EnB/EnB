@@ -10,8 +10,8 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 5 | the client names it (a string, RTTI, an assert, `__FILE__`, the thunk order) | 1526 | 658 |
 | 4 | unused | 0 | 0 |
 | 3 | two models agree, and the name follows the conventions | 6353 | 0 |
-| 2 | one namer's description of what it is or does | 6335 | 3232 |
-| 1 | does not describe: a placeholder, a filler name (untagged declarations score 1 too: declcensus.py) | 19020 | 5301 |
+| 2 | one namer's description of what it is or does | 6343 | 3232 |
+| 1 | does not describe: a placeholder, a filler name (untagged declarations score 1 too: declcensus.py) | 19017 | 5301 |
 
 ## For review (score 3 and below)
 
@@ -17616,9 +17616,8 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown04` | `app/shared/auxdata/linearbu.h:49` | untagged neutral name |
 | 1 | `Unknown10` | `app/shared/auxdata/lookup.cpp:28` | untagged neutral name |
 | 1 | `i` | `app/shared/auxdata/lookup.cpp:105` | neutral |
-| 1 | `i` | `app/shared/auxdata/lookup.cpp:112` | neutral |
-| 1 | `i` | `app/shared/auxdata/lookup.cpp:121` | neutral |
-| 1 | `Unknown10` | `app/shared/auxdata/lookup.h:45` | neutral |
+| 1 | `i` | `app/shared/auxdata/lookup.h:41` | neutral: parameter of Find_Entry |
+| 1 | `Unknown10` | `app/shared/auxdata/lookup.h:46` | neutral |
 | 1 | `Unknown_Debug_Printf` | `app/shared/auxdata/permstr.cpp:171` | untagged neutral name |
 | 1 | `Unknown98` | `app/shared/auxdata/policy.cpp:187` | untagged neutral name |
 | 1 | `Unknown7C` | `app/shared/auxdata/policy.cpp:227` | untagged neutral name |
@@ -18748,14 +18747,12 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown_B75D4C` | `app/shared/shipcust_desc.cpp:18` | 0xB75D4C, the wing style per race and profession |
 | 1 | `unknown10` | `app/shared/shipcust_desc.cpp:27` | untagged neutral name |
 | 1 | `Unknown10` | `app/shared/shipcust_desc.cpp:28` | untagged neutral name |
-| 1 | `Unknown14` | `app/shared/shipcust_desc.cpp:28` | untagged neutral name |
 | 1 | `ShipCustomizationDesc::Unknown_00` | `app/shared/shipcust_desc.cpp:149` | neutral |
-| 1 | `Unknown10` | `app/shared/shipcust_desc.h:50` | untagged neutral name |
-| 1 | `Unknown14` | `app/shared/shipcust_desc.h:50` | untagged neutral name |
 | 1 | `unknown10` | `app/shared/shipcust_desc.h:51` | untagged neutral name |
 | 1 | `Unknown_00` | `app/shared/shipcust_desc.h:52` | untagged neutral name |
-| 1 | `Unknown_PacketDataClass` | `app/shared/shipcust_desc.h:75` | untagged neutral name |
-| 1 | `Unknown3C` | `app/shared/shipcust_desc.h:80` | untagged neutral name |
+| 1 | `Unknown10` | `app/shared/shipcust_desc.h:55` | neutral (D10) |
+| 1 | `Unknown_PacketDataClass` | `app/shared/shipcust_desc.h:74` | untagged neutral name |
+| 1 | `Unknown3C` | `app/shared/shipcust_desc.h:79` | untagged neutral name |
 | 1 | `SplineFloatArrayClass` | `app/shared/spline.h:26` | a float array of a set size (0x10 bytes: +0x00 the vtable, +0x04 the values, +0x08 their count, +0x0C the last index) |
 | 1 | `Evaluate` | `app/shared/spline.h:38` | what they do (spline.inl, assert line 33) |
 | 1 | `Get_Value` | `app/shared/spline.h:38` | what they do (spline.inl, assert line 33) |
@@ -22543,6 +22540,9 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `savatar` | `app/client/ui_starbase.cpp:3586` | builder |
 | 2 | `client` | `app/client/ui_starbase.cpp:3620` | builder: parameter of Unknown_Env_Maps |
 | 2 | `effect` | `app/client/ui_starbase.cpp:3820` | builder: the EffectClass its initialiser returns |
+| 2 | `Find_Entry` | `app/client/ui_starbase.cpp:3861` | builder |
+| 2 | `map` | `app/client/ui_starbase.cpp:3861` | builder: parameter of Find_Entry |
+| 2 | `id` | `app/client/ui_starbase.cpp:3861` | builder: parameter of Find_Entry |
 | 2 | `found` | `app/client/ui_starbase.cpp:3871` | builder |
 | 2 | `avatar` | `app/client/ui_starbase.cpp:3873` | builder |
 | 2 | `client` | `app/client/ui_starbase.cpp:3929` | builder |
@@ -24234,6 +24234,8 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `delta` | `app/shared/auxdata/lookup.cpp:32` | builder: parameter of LookupBuilderClass::Visit |
 | 2 | `index` | `app/shared/auxdata/lookup.cpp:65` | builder |
 | 2 | `name` | `app/shared/auxdata/lookup.cpp:102` | builder |
+| 2 | `d` | `app/shared/auxdata/lookup.cpp:112` | builder |
+| 2 | `d` | `app/shared/auxdata/lookup.cpp:121` | builder |
 | 2 | `lookup.h` | `app/shared/auxdata/lookup.h:20` | d24: header name assumed from the client's lookup.cpp |
 | 2 | `LookupClass` | `app/shared/auxdata/lookup.h:30` | d24: by convention (D24) from the client's file lookup.cpp |
 | 2 | `Get_Delta` | `app/shared/auxdata/lookup.h:37` | builder: describes what it does |
@@ -24242,9 +24244,11 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `index` | `app/shared/auxdata/lookup.h:39` | builder: parameter of Is_Changed |
 | 2 | `Find` | `app/shared/auxdata/lookup.h:40` | builder: describes what it does |
 | 2 | `name` | `app/shared/auxdata/lookup.h:40` | builder: parameter of Find |
-| 2 | `name` | `app/shared/auxdata/lookup.h:41` | builder: parameter of Is_Set |
-| 2 | `name` | `app/shared/auxdata/lookup.h:42` | builder: parameter of Is_Changed |
-| 2 | `Entries` | `app/shared/auxdata/lookup.h:44` | describes what it does |
+| 2 | `Find_Entry` | `app/shared/auxdata/lookup.h:41` | builder |
+| 2 | `key` | `app/shared/auxdata/lookup.h:41` | builder: parameter of Find_Entry |
+| 2 | `name` | `app/shared/auxdata/lookup.h:42` | builder: parameter of Is_Set |
+| 2 | `name` | `app/shared/auxdata/lookup.h:43` | builder: parameter of Is_Changed |
+| 2 | `Entries` | `app/shared/auxdata/lookup.h:45` | describes what it does |
 | 2 | `name.h` | `app/shared/auxdata/name.h:18` | d24: header name assumed from the client's name.cpp |
 | 2 | `Is_Parent_Of` | `app/shared/auxdata/name.h:34` | describes what it does (D38) |
 | 2 | `Is_Parent_Or_Same` | `app/shared/auxdata/name.h:35` | describes what it does (D38) |
@@ -25071,14 +25075,15 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `shipcust_desc.h` | `app/shared/shipcust_desc.h:20` | d24: header name assumed from the client's shipcust_desc.cpp |
 | 2 | `METAL_*` | `app/shared/shipcust_desc.h:31` | the converters' names |
 | 2 | `ShipCustSettingsClass` | `app/shared/shipcust_desc.h:47` | the parts' key 'Settings%d' |
-| 2 | `ShipCustPartClass` | `app/shared/shipcust_desc.h:64` | the description's key 'PartAttributes%d' |
-| 2 | `Write_Short` | `app/shared/shipcust_desc.h:90` | what it does |
-| 2 | `Read_Short` | `app/shared/shipcust_desc.h:91` | what it does |
-| 2 | `Get_Short_Size` | `app/shared/shipcust_desc.h:92` | what it does |
-| 2 | `that` | `app/shared/shipcust_desc.h:96` | builder |
-| 2 | `that` | `app/shared/shipcust_desc.h:96` | builder: parameter of that |
-| 2 | `Set_Race` | `app/shared/shipcust_desc.h:114` | what it does |
-| 2 | `Reset_Parts` | `app/shared/shipcust_desc.h:115` | what it does |
+| 2 | `ShipCustSettingsClass` | `app/shared/shipcust_desc.h:50` | builder: the class's default constructor |
+| 2 | `ShipCustPartClass` | `app/shared/shipcust_desc.h:63` | the description's key 'PartAttributes%d' |
+| 2 | `Write_Short` | `app/shared/shipcust_desc.h:89` | what it does |
+| 2 | `Read_Short` | `app/shared/shipcust_desc.h:90` | what it does |
+| 2 | `Get_Short_Size` | `app/shared/shipcust_desc.h:91` | what it does |
+| 2 | `that` | `app/shared/shipcust_desc.h:95` | builder |
+| 2 | `that` | `app/shared/shipcust_desc.h:95` | builder: parameter of that |
+| 2 | `Set_Race` | `app/shared/shipcust_desc.h:113` | what it does |
+| 2 | `Reset_Parts` | `app/shared/shipcust_desc.h:114` | what it does |
 | 2 | `spline.h` | `app/shared/spline.h:19` | the client's __FILE__ |
 | 2 | `ctors` | `app/shared/spline.h:30` | what they do; the ints are inline (unknown_480b10.cpp 0x480B10 news one: +0x04, +0x08 zeroed) |
 | 2 | `~` | `app/shared/spline.h:30` | what they do; the ints are inline (unknown_480b10.cpp 0x480B10 news one: +0x04, +0x08 zeroed) |
@@ -30886,8 +30891,8 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 3 | `GrowBy` | `app/shared/auxdata/linearbu.h:52` | agree qwen+sonnet: describes what it does |
 | 3 | `Is_Set` | `app/shared/auxdata/lookup.h:38` | agree qwen+sonnet; was Unknown_Test_70 |
 | 3 | `Is_Changed` | `app/shared/auxdata/lookup.h:39` | agree qwen+sonnet; was Unknown_Test_70_Above_1 |
-| 3 | `Is_Set` | `app/shared/auxdata/lookup.h:41` | agree qwen+sonnet; was Unknown_Test_70 |
-| 3 | `Is_Changed` | `app/shared/auxdata/lookup.h:42` | agree qwen+sonnet; was Unknown_Test_70_Above_1 |
+| 3 | `Is_Set` | `app/shared/auxdata/lookup.h:42` | agree qwen+sonnet; was Unknown_Test_70 |
+| 3 | `Is_Changed` | `app/shared/auxdata/lookup.h:43` | agree qwen+sonnet; was Unknown_Test_70_Above_1 |
 | 3 | `Parts` | `app/shared/auxdata/name.h:55` | agree qwen+sonnet: describes what it does |
 | 3 | `PermStringEntryClass` | `app/shared/auxdata/permstr.cpp:11` | agree qwen+sonnet: describes what it does |
 | 3 | `PermStringEntryClass` | `app/shared/auxdata/permstr.cpp:14` | agree qwen+sonnet |
@@ -31529,8 +31534,8 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 3 | `Create` | `app/shared/selector.h:27` | agree qwen+sonnet: what it does |
 | 3 | `ShipCustMetalNameStruct` | `app/shared/shipcust_desc.cpp:193` | agree qwen+sonnet: what it holds |
 | 3 | `ShipCustMetalNames` | `app/shared/shipcust_desc.cpp:199` | agree qwen+sonnet: what it holds |
-| 3 | `Set_Profession` | `app/shared/shipcust_desc.h:116` | agree qwen+sonnet: what it does |
-| 3 | `Ship_Name` | `app/shared/shipcust_desc.h:121` | agree qwen+sonnet: its key 'ShipName' |
+| 3 | `Set_Profession` | `app/shared/shipcust_desc.h:115` | agree qwen+sonnet: what it does |
+| 3 | `Ship_Name` | `app/shared/shipcust_desc.h:120` | agree qwen+sonnet: its key 'ShipName' |
 | 3 | `Resize` | `app/shared/spline.h:35` | agree qwen+sonnet |
 | 3 | `Data` | `app/shared/spline.h:54` | agree qwen+sonnet |
 | 3 | `SplineFloatArrayOffsetClass` | `app/shared/spline.h:61` | agree qwen+sonnet |
@@ -31775,8 +31780,8 @@ The thunk order: retail's decorated name hashes into its slot of LINK's thunk ta
 |  | `x6A89D0` | `app/client/slot_data_render.h:56` |
 | B | `AuxDataName` | `app/shared/auxdata/name.h:26` |
 | B | `PersonalityClass` | `app/client/personality.h:20` |
-| B | `ShipCustomizationDesc` | `app/shared/shipcust_desc.h:75` |
-| B | `ShipCustomizationDesc` | `app/shared/shipcust_desc.h:78` |
+| B | `ShipCustomizationDesc` | `app/shared/shipcust_desc.h:74` |
+| B | `ShipCustomizationDesc` | `app/shared/shipcust_desc.h:77` |
 | C | `AvatarFileClass` | `app/client/avatar_file.h:41` |
 | C | `DeltaFaction` | `app/client/aux_roots_player.h:69` |
 | C | `DeltaFaction` | `app/client/aux_roots_player.h:74` |
@@ -31882,7 +31887,7 @@ The thunk order: retail's decorated name hashes into its slot of LINK's thunk ta
 | probable | `Get_Encoded_Size` | `app/packets/packet_data.h:23` |
 | probable | `Get_Encoded_Size` | `app/packets/pkunknown_873a00.h:29` |
 | probable | `Get_Encoded_Size` | `app/shared/avatar_desc.h:39` |
-| probable | `Get_Encoded_Size` | `app/shared/shipcust_desc.h:89` |
+| probable | `Get_Encoded_Size` | `app/shared/shipcust_desc.h:88` |
 | probable | `Get_Encoded_Size` | `app/shared/unknown_login_data.h:43` |
 | probable | `Get_Encoded_Size` | `app/shared/unknown_login_data.h:72` |
 | probable | `Get_Flags` | `app/shared/rs_track.h:45` |
