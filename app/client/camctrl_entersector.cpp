@@ -84,7 +84,7 @@ void EnterSectorCameraControllerClass::Unknown_793740()
 	Vector3 offset(distance, c * distance, s * distance);
 	offset.Scale(Offset_Scale);
 	Unknown0C->Position = tm * offset;
-	Unknown0C->Unknown14 = true;
+	Unknown0C->WorldUp = true;
 	Unknown0C->TargetID = Unknown_Client(this)->Get_Avatar_ID();
 	Unknown0C->Start();
 }

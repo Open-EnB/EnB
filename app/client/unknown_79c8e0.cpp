@@ -11,7 +11,7 @@
 WarpCameraModuleClass::WarpCameraModuleClass(SpaceClientClass *client) :
 	CameraModuleClass(client),
 	Position(0.0f, 0.0f, 0.0f),
-	Unknown14(true),
+	WorldUp(true),
 	TargetID(0)
 {
 }
@@ -27,7 +27,7 @@ void WarpCameraModuleClass::Update_Camera(Vector3 *des_pos, Quaternion *des_quat
 		obj->Get_Bounding_Sphere(&sphere);
 		Vector3 dir = Normalize(sphere.Center - pos);
 		Vector3 up;
-		if (Unknown14) {
+		if (WorldUp) {
 			up.Set(0.0f, 0.0f, 1.0f);
 		} else {
 			Matrix3D tm = obj->Unknown_28(true);

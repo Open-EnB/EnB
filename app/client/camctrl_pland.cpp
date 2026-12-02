@@ -110,7 +110,7 @@ void PLandCameraControllerClass::Stop()
 		effect->Unknown_6E6E30();
 	}
 }
-static inline void Unknown_Set_Unknown14(WarpCameraModuleClass *module, bool value) { module->Unknown14 = value; } static inline void Unknown_Set_Target_ID(WarpCameraModuleClass *module, int id) { module->TargetID = id; }	// (0x794A90 stores the module's flag and target id through inline setters, stand-ins for the module's own: stored plainly the tail's scratch registers rotate, edx / eax / ecx / edx against the client's eax / edx / ecx / eax at 0x79508B)  // NAME 1 neutral [Unknown_Set_Unknown14, Unknown_Set_Target_ID, module 2, value 2, module 2, id 2]: stand-ins for inline setters of WarpCameraModuleClass, no client address
+// (0x794A90 stores the module's flag and target id through WarpCameraModuleClass's inline setters: stored plainly the tail's scratch registers rotate, edx / eax / ecx / edx against the client's eax / edx / ecx / eax at 0x79508B)
 // @0x794A90
 // NOT EXACT: order-only: one moved copy (rotated.Z reaches tangent1 two rows late, 0x794E8E); every call, literal, register and member offset is the client's; functional
 void PLandCameraControllerClass::Unknown_794A90()
@@ -159,8 +159,8 @@ void PLandCameraControllerClass::Unknown_794A90()
 	}
 
 	{ WarpCameraModuleClass *module = Unknown0C; module->Position.X = cam_pos.X; module->Position.Y = cam_pos.Y; module->Position.Z = cam_pos.Z; }
-	Unknown_Set_Unknown14(Unknown0C, true);
-	Unknown_Set_Target_ID(Unknown0C, Client->AvatarID);
+	Unknown0C->Set_World_Up(true);
+	Unknown0C->Set_Target_ID(Client->AvatarID);
 	Unknown0C->Start();
 
 	SplinePositionalStateClass *state = new SplinePositionalStateClass(Client->CurrentTime, Client->CurrentTime + 4000, configured_up, up_dir, ship->PositionalState);
@@ -177,6 +177,6 @@ void PLandCameraControllerClass::Unknown_794A90()
 ** The object 0x7946C0-0x79539F: after the state-1 controller's <string> initialiser 0x7946A0, ending with its own at 0x795380. Its own __FILE__
 ** 0xB9E3B8 (e:\build\beta\G\app\Client\camctrl_pland.cpp, FAIL_IFs l.71 / 100 / 119 / 122 / 125, G_ASSERT l.77): the
 ** same shape as camctrl_land.cpp with 0x79C8E0's module and request 14. 0x794A90 places the module, moves the ship along a spline;
-** its module's flag and target id go through the file-static inline setters Unknown_Set_Unknown14 /
-** Unknown_Set_Target_ID (stand-ins for inline setters of the module's, no client address; FX4, 2026-12-01).
+** its module's flag and target id go through the module's inline setters Set_World_Up /
+** Set_Target_ID (file-static stand-ins until AUd, FX4, 2026-12-01).
 */
