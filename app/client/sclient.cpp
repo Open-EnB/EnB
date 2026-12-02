@@ -997,7 +997,7 @@ void SpaceClientClass::Unknown_743290()
 
 
 
-// NOT EXACT: shape, 10 masked rows (the effect loop: ours reads the record before the next-node test and loops with a jmp, the client tests the next node again; the dead First_Valid spends the inline budget so that the third list's Remove 0x7572E0 is called out of line, as the client's; 30 forms)
+// NOT EXACT: shape, 7 masked rows (the effect loop as if (enode) while ((next = enode->Next()) != NULL) gives the client's registers (N39, 10 -> 7); left: the back edge, where the client tests the new enode and jumps to the next load and ours rotates the next load, and eax / edx swapped in the inlined 0x7456B0; the dead First_Valid spends the inline budget so that the third list's Remove 0x7572E0 is called out of line, as the client's)
 // 0x744260 (placed in the blank run after Do_Frame, before 0x744C10: no assert line moves; no asserts of its own)
 void SpaceClientClass::Process_AI()
 {
@@ -1014,15 +1014,16 @@ void SpaceClientClass::Process_AI()
 	}
 
 	// the effects that are done: out of the list, then eff_o.cpp's 0x6E6A90
-	HashNodeClass<EffectClass *> *enode = EffectList.First_Valid();
-	while (enode) {
-		EffectClass *effect = enode->Get_Record(); HashNodeClass<EffectClass *> *next = enode->Next(); if (!next) break;
-
-		if (!effect->Unknown_6E6AD0()) {
-			EffectList.Remove(enode);
-			Unknown_6E6A90(effect);
+	HashNodeClass<EffectClass *> *enode = EffectList.First_Valid(); HashNodeClass<EffectClass *> *next;
+	if (enode) {
+		while ((next = enode->Next()) != NULL) {
+			EffectClass *effect = enode->Get_Record();
+			if (!effect->Unknown_6E6AD0()) {
+				EffectList.Remove(enode);
+				Unknown_6E6A90(effect);
+			}
+			enode = next;
 		}
-		enode = next;
 	}
 
 	Unknown_7456B0();
@@ -1040,7 +1041,6 @@ void SpaceClientClass::Process_AI()
 		rnode = next;
 	}
 }
-
 
 
 
