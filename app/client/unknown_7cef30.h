@@ -3,7 +3,7 @@
 #ifndef UNKNOWN_7CEF30_H  // NAME 1 [unknown_7cef30.h]: PROVISIONAL (D137)
 #define UNKNOWN_7CEF30_H
 
-// (no <string>: the client's unknown_7e1e40 object, an includer, has no <string> initialiser; std::string from <vector>)
+// (no <string>: its objects take std::string from <vector>; the download object 0x7E1E40 includes only registration_callback.h)
 #include <vector>
 
 class SubsRequestClass;
@@ -30,16 +30,7 @@ public:
 	virtual std::string Get_Root_Element() = 0;  // NAME 3 agree qwen+sonnet; was Slot16: slot 0x40, the reply's root element (0x7D1AC0: "" when there is none; 0x7E15B0)
 };
 
-// The second base at +0x84 (table 0xAF7184 while constructing: destructor 0x5F00A0 / 0x5F0120, three empty slots
-// 0x5F00C0 / 0x5F00E0 / 0x5F0100; the interface's table 0xAF6FF4 overrides them with 0x600000 / 0x5FB950 / 0x5FB9F0)
-class RegistrationCallbackClass  // NAME 1 [RegistrationCallbackClass]: neutral (D10): the server's replies reach the screen through it
-{
-public:
-	virtual ~RegistrationCallbackClass() {}
-	virtual void On_Complete() {}	// NAME 3 agree qwen+sonnet; was Unknown_5F00C0
-	virtual void Unknown_5F00E0() {}
-	virtual void On_Error() {}	// NAME 3 agree qwen+sonnet; was Unknown_5F0100
-};
+#include "registration_callback.h"	// RegistrationCallbackClass (the download object 0x7E1E40 includes it alone)
 
 // What the reply reader 0x7D1AC0 returns (0x5FB9F0 assigns it member by member to +0x390)
 struct RegistrationErrorStruct  // NAME 1 [RegistrationErrorStruct]: neutral (D10)
