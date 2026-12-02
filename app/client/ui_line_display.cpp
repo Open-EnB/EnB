@@ -406,7 +406,7 @@ void LineDisplayInterface::Unknown_60()
 	}
 	if (Style == "Simple" || Style == "MessageLine") {
 		SpaceClientClass *sclient;	// NAME 2 builder: the client as its SpaceClientClass
-		ChatPanelInterface *panel; ChatWindowInterface *object;	// NAME 1 neutral: the chat panel's chat window (what the texts are moved by)
+		ChatPanelInterface *panel; ChatWindowInterface *object;	// NAME 2 builder [panel 2 builder, object 1 neutral]: the client's chat panel and its chat window (what the texts are moved by)
 		if (Client && (sclient = Client->As_Space_Client()) != 0 && (panel = sclient->ChatPanel.Peek()) != 0 && (object = panel->ChatInt.Peek()) != 0) {
 			Vector3 offset(0.0f, object->Viewport.Rect.Bottom, 0.0f);	// NAME 2 builder: what Set_Position takes
 			text->Set_Position(offset);
