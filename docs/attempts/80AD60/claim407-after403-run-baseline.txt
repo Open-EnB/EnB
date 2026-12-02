@@ -1,0 +1,22 @@
+{
+  "classification": "rebase verification control,zero new forms",
+  "source_provenance": {
+    "run": "baseline",
+    "base_revision": "4a725254ded8fb59340603eb11c2bacb041059d8",
+    "inputs": [
+      {
+        "unit": "app/client/scriptedmovie.cpp",
+        "base_sha256": "103dc9005f1cc80a5d89a69c3fa59048c6d1be7a854af907a939714778823c52",
+        "input_sha256": "103dc9005f1cc80a5d89a69c3fa59048c6d1be7a854af907a939714778823c52",
+        "edits": []
+      },
+      {
+        "unit": "app/client/sclient.h",
+        "base_sha256": "8a0882ec613e3f4bb759737c6420c197c58b8f5e1e0d3dfc0fc10ff548f2e0dd",
+        "input_sha256": "8a0882ec613e3f4bb759737c6420c197c58b8f5e1e0d3dfc0fc10ff548f2e0dd",
+        "edits": []
+      }
+    ],
+    "replay_verified": true
+  }
+}

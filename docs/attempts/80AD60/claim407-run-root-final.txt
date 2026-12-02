@@ -1,0 +1,28 @@
+{
+  "format": "claim-source-replay-v1",
+  "classification": "final naming/formatting control",
+  "source_provenance": {
+    "run": "root-final",
+    "base_revision": "0117df124ca2c3a31b0eb7dc11e377d5004c6b5b",
+    "inputs": [
+      {
+        "unit": "app/client/sclient.h",
+        "base_sha256": "c2431db52bebbdf47aea20e3ee0426323da24c257d254e9edefed093fe697bb0",
+        "input_sha256": "16a155053a40876d90a87ed475acf49967429560e70b75b6d80c6830ab95ec11",
+        "edits": [
+          {
+            "start": 2031,
+            "end": 2034,
+            "text": ""
+          },
+          {
+            "start": 54145,
+            "end": 54599,
+            "text": "struct ScriptedMovieCameraStruct  // NAME 2 builder: camera attachment and field of view for scripted movies\n{\n\tScriptedMovieCameraStruct() : RenderObject(NULL), Bone(-1), HFov(0.0f), VFov(0.0f) {}  // NAME 2 builder: default camera attachment\n\tScriptedMovieCameraStruct(const ScriptedMovieCameraStruct &source_camera) { *this = source_camera; }  // NAME 2 builder [source_camera 2]: copies camera fields without changing reference counts\n\tScriptedMovieCameraStruct &operator = (const ScriptedMovieCameraStruct &source_camera) { RenderObject = source_camera.RenderObject; Bone = source_camera.Bone; HFov = source_camera.HFov; VFov = source_camera.VFov; return(*this); }  // NAME 2 builder [source_camera 2]: @0x80B100; copies camera fields without changing reference counts\n"
+          }
+        ]
+      }
+    ],
+    "replay_verified": true
+  }
+}

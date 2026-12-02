@@ -1,0 +1,33 @@
+"""Compare all old app exact graphs after scripted camera vector copy helpers."""
+from pathlib import Path
+import argparse,collections,hashlib,importlib.util,json,sys
+R=Path('/home/dev/Projects/EnB');W=R/'.work/claim-407'
+sys.path.insert(0,str(R/'tools/re'))
+from objmatch import CoffObject
+s=importlib.util.spec_from_file_location('preservation',W/'preservation.py');m=importlib.util.module_from_spec(s);s.loader.exec_module(m)
+m.ALIASES={}
+p=argparse.ArgumentParser();p.add_argument('before');p.add_argument('after');p.add_argument('--out',required=True);a=p.parse_args()
+def read(p):return json.loads(Path(p).read_text())
+before=read(a.before);after=read(a.after);bo=Path(before['result_path']).parent
+rows=read(bo/'app-matches.json');byobject=collections.defaultdict(list)
+for r in rows:
+ if r['status']=='exact':byobject[r['object']].append(r)
+units={Path(k).stem+'.obj':k for k in before['objects'] if k.startswith('app/')}
+assert len(units)==len([u for u in before['objects'] if u.startswith('app/')])
+checked=0;changes=[];counts={};hashes={}
+for name,values in sorted(byobject.items()):
+ unit=units[name];old=CoffObject(before['objects'][unit]);new=CoffObject(after['objects'][unit])
+ fa={f[0]:f for f in old.functions()};fb={f[0]:f for f in new.functions()}
+ for row in values:
+  symbol=row['symbol'];checked+=1
+  if symbol not in fb or m.graph(old,fa[symbol],row['length'])!=m.graph(new,fb[symbol],row['length']):changes.append(dict(unit=unit,symbol=symbol,addresses=row['addresses']))
+ counts[unit]=len(values)
+ hashes[unit]=dict(before=hashlib.sha256(Path(before['objects'][unit]).read_bytes()).hexdigest(),after=hashlib.sha256(Path(after['objects'][unit]).read_bytes()).hexdigest())
+receipt=dict(checked=checked,translation_units=len(counts),changes=changes,counts=counts,
+ before_result=a.before,after_result=a.after,
+ scope='All original app exact body/reference/addend/literal/EH graphs in full canonical library context; ordinary RsTrack culling cleanup and all app consumers.')
+Path(a.out).write_text(json.dumps(receipt,indent=2)+'\n')
+# Full object hashes are separate scratch detail, not a large committed receipt.
+Path(a.out).with_suffix('.objects.json').write_text(json.dumps(hashes,indent=2)+'\n')
+print(json.dumps(dict(checked=checked,translation_units=len(counts),changes=changes)))
+assert not changes

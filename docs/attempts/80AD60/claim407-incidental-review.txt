@@ -1,0 +1,52 @@
+Claim 407 incidental ui_registration comparison, 2026-12-01.
+READ ONLY. No compiler, production changes, attempt records, reconstruction,
+or new retail audit. 0x5F3770 is held by @dan51588 in PR #395 (range
+0x5F3770-0x5F3771); it is not a claim-407 solve.
+
+Canonical full-app matcher results:
+  Base object symbol ?Unknown_5F3770@RegistrationInterface@@QAEXH@Z,
+  length 15108, fixed 11264, status none, no addresses.
+  Candidate same symbol, length and fixed count, status exact at 0x5F3770.
+  Candidate adds app/client/ui_registration.cpp / 0x5F3770 to its verified
+  pair set; the baseline verified set and master shard do not hold that pair.
+  This is an incidental matcher credit, not proof of semantic exactness.
+
+Baseline data is .work/claim-407/full-baseline-result.json; object:
+  .git/local-vc6-preflight/cache/builds/b0162e27a6bb665ae1efe6e1fa5ecfa1fc5ede9a5bfc1b395fe3b3a071ff8071/native/verify-app/ui_registration.obj
+  SHA256 4e5fa33590bdbc376152295264f7ce7c3cff55c5f3f081f63eb8cc7c2208d65c.
+Candidate data is .work/claim-407/precommit-canonical-result.json; object:
+  .work/claim-407/metadata-result/native/verify-app/ui_registration.obj
+  SHA256 96da8e4a0a2b0f9909004da0ba3faf43b82315c8970e40589f41b27655e23ff9.
+Both results identify base 0117df124ca2c3a31b0eb7dc11e377d5004c6b5b and
+report no compiler errors. Matcher rows are in app-matches.json beside each
+result_path. Exact is a masked matcher result, not a complete relocation/EH
+audit. The header change does not directly edit ui_registration source.
+
+Baseline versus candidate object-only graph comparison, using the graph
+normalization in .work/claim-407/preservation.py: same function length;
+64 differing non-relocation bytes in 12 groups; 961 body relocation records
+agree in offset, kind, target symbol and addend. Body differences include
+stack-slot selection and reordered refcount-assignment instructions. The EH
+handler, FuncInfo and predecessor states agree; 14 of 15 cleanup states agree;
+state 0 differs in code/stack usage (8 vs 11 bytes), with the same destructor
+target. This establishes changed compiled code, so the new credit is not
+merely a matcher-context change applied to an identical graph. It does not
+establish correctness of either object's full body, resolved relocation
+targets, literal data, or EH graph against retail. The held-claim boundary
+precludes my performing the new retail audit requested in the initial brief.
+
+The file directly includes sclient.h at ui_registration.cpp:5. Comparison
+of 2,158 C/C++ source/header files in the two artifact trees found only
+app/client/sclient.h changed; both builds parsed that header. The observed
+codegen difference is consistent with a shared-header consumer effect; the
+compiler-internal reason is not established by these artifacts.
+
+Historical context: .work/claim-407/history-incidental-5F3770.txt contains
+many older parked/partial rows and a later 2026-11-26 exact row reporting a
+prior verify gain after a large focused round. The tracked shard's description
+still says NOT EXACT, which is stale descriptive text; the current base
+matcher actually says none, and the candidate matcher actually says exact.
+The past exact row does not prove either present object matches retail. Do not
+retry, edit, alter the ledger by hand, or claim this incidental result for
+claim 407. Preserve the actual full-build delta and coordinate its handling
+with the user and claim holder through the authorized workflow.

@@ -1,0 +1,18 @@
+{
+  "object_sha256": "e1f60818b3f015fbd1436d1c9e5cdae8ff1a57bf806ca70cd9a99ee206a1c00a",
+  "source_sha256": "429fd69cdeba65013745ee4ace7ce3a55d1e0b6e57fca6bda050f07cc4e66fff",
+  "functions": [
+    {
+      "symbol": "?_Ucopy@?$vector@ULoungeNPCFacilityStruct@@V?$allocator@ULoungeNPCFacilityStruct@@@std@@@std@@IAEPAULoungeNPCFacilityStruct@@PBU3@0PAU3@@Z",
+      "va": "0x899d40",
+      "length": 72,
+      "relocations": [],
+      "handler": null,
+      "states": [],
+      "predecessors": []
+    }
+  ],
+  "semantic_graph_pass": true,
+  "full_literal_payload_parity": true,
+  "exceptions": []
+}

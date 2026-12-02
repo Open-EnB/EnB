@@ -1,0 +1,24 @@
+"""Hash actual compiled outputs; source hashes alone are not output groups."""
+from pathlib import Path
+import hashlib, json, sys
+R = Path('/home/dev/Projects/EnB'); W = R/'.work/claim-407'
+sys.path[:0] = [str(R/'tools/re'),str(W)]
+from objmatch import CoffObject
+from preservation import graph
+rows = []
+for run in ['baseline','ucopy-assignment','ucopy-assignment-native','root-final']:
+    obj = CoffObject(str(W/f'runs/{run}/scriptedmovie/scriptedmovie.obj'))
+    for fun in obj.functions():
+        name, sec, start, end = fun
+        if not name.startswith(('?_Ucopy@?$vector@UScriptedMovieCameraStruct@@','?_Ufill@?$vector@UScriptedMovieCameraStruct@@')): continue
+        _,_,n = obj.pattern(sec,start,end)
+        raw = obj.data[obj.sections[sec]['raw']+start:obj.sections[sec]['raw']+start+n]
+        sig = graph(obj,fun,n)
+        rows.append(dict(run=run,symbol=name,length=n,raw_sha256=hashlib.sha256(raw).hexdigest(),masked_graph_sha256=hashlib.sha256(json.dumps(sig,sort_keys=True).encode()).hexdigest(),relocations=len(obj.reloc_targets(sec,start,n))))
+for symbol in {r['symbol'] for r in rows}:
+    tested = [r for r in rows if r['symbol']==symbol and r['run']!='baseline']
+    assert len(tested)==3
+    assert len({r['raw_sha256'] for r in tested})==1
+    assert len({r['masked_graph_sha256'] for r in tested})==1
+(W/'codegroups.json').write_text(json.dumps(dict(rows=rows,note='One baseline group plus one new raw/masked-reference group per target. Initial successful compile/matcher failure and native repeat are the same source/output form; final formatting is a control.'),indent=2)+'\n')
+print('PASS: baseline plus one new raw/reference output group per camera helper')

@@ -1,0 +1,23 @@
+{
+  "format": "claim-source-replay-v1",
+  "classification": "verification control, no new source hypothesis",
+  "source_provenance": {
+    "run": "baseline",
+    "base_revision": "5b2b5103516b68fac2c68ec25b43b6a052c93b19",
+    "inputs": [
+      {
+        "unit": "app/client/scriptedmovie.cpp",
+        "base_sha256": "691c3a9f33e8b85b086c7dbbb9adc92541ba239547f0913d813b5460a0d6c980",
+        "input_sha256": "691c3a9f33e8b85b086c7dbbb9adc92541ba239547f0913d813b5460a0d6c980",
+        "edits": []
+      },
+      {
+        "unit": "app/client/sclient.h",
+        "base_sha256": "c2431db52bebbdf47aea20e3ee0426323da24c257d254e9edefed093fe697bb0",
+        "input_sha256": "c2431db52bebbdf47aea20e3ee0426323da24c257d254e9edefed093fe697bb0",
+        "edits": []
+      }
+    ],
+    "replay_verified": true
+  }
+}

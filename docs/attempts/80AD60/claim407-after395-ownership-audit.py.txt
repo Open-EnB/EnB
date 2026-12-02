@@ -1,0 +1,56 @@
+"""Check call ownership and surviving true owners without embedding retail dumps."""
+from pathlib import Path
+import argparse, hashlib, json, os, re, struct, sys
+R = Path('/home/dev/Projects/EnB')
+os.environ['ENB_RETAIL_INSTALL'] = '/home/dev/Games/earth-and-beyond/prefix/drive_c/Program Files (x86)/EA GAMES/Earth & Beyond'
+sys.path.insert(0, str(R/'tools/re'))
+from clientimage import ClientImage
+from objmatch import CoffObject
+import capstone
+p = argparse.ArgumentParser()
+p.add_argument('--baseline', required=True)
+p.add_argument('--candidate', required=True)
+p.add_argument('--out', required=True)
+a = p.parse_args()
+read = lambda f: json.loads(Path(f).read_text())
+before, after = read(a.baseline), read(a.candidate)
+bp, ap = set(map(tuple, before['verified_pairs'])), set(map(tuple, after['verified_pairs']))
+img = ClientImage(); thunks = img.incremental_thunks()
+start, end, raw = img.section('.text'); body = img.data[raw:raw+end-start]
+md = capstone.Cs(capstone.CS_ARCH_X86, capstone.CS_MODE_32)
+rows = []
+oldrows = read(Path(before['result_path']).parent/'app-matches.json')
+for address, owner, anchor_symbol, count in [
+    (0x80AD60, 'scriptedmovie', '?Add_Camera@ScriptedMovieViewClass@@', 3),
+    (0x80ADB0, 'scriptedmovie', '?Add_Camera@ScriptedMovieViewClass@@', 2),
+    (0x899D40, 'pkloungenpc', '?Add_Facility@LoungeNPCPacketClass@@', 3),
+    (0x899DB0, 'pkloungenpc', '?Add_Facility@LoungeNPCPacketClass@@', 2),
+]:
+    anchor = next(r for r in oldrows if r['object'] == owner+'.obj' and r['symbol'].startswith(anchor_symbol) and r['status'] == 'exact')
+    low = int(anchor['addresses'][0], 16); high = low + anchor['length']
+    anchor_offset = img.offset(low)
+    instructions = {ins.address: ins for ins in md.disasm(img.data[anchor_offset:anchor_offset+anchor['length']], low)}
+    targets = {address} | {t for t, dest in thunks.items() if dest == address}
+    hits = []
+    for match in re.finditer(rb'[\xe8\xe9]', body):
+        off = match.start()
+        if off + 5 > len(body): continue
+        dest = (start+off+5+struct.unpack_from('<i', body, off+1)[0]) & 0xffffffff
+        if dest not in targets or start+off in thunks: continue
+        ins = next(md.disasm(body[off:off+5], start+off))
+        assert ins.size == 5 and ins.mnemonic in ('call', 'jmp')
+        assert low <= ins.address < high, (hex(address), hex(ins.address), hex(low), hex(high))
+        assert ins.address in instructions and instructions[ins.address].mnemonic == ins.mnemonic
+        hits.append(hex(ins.address))
+    assert len(hits) == count, (hex(address), hits)
+    pair = ('app', owner, f'0x{address:06X}')
+    if owner == 'pkloungenpc':
+        assert pair in bp and pair in ap
+        old = next(r for r in oldrows if r['object'] == owner+'.obj' and r['status'] == 'exact' and r['addresses'][0] == pair[2])
+        assert 'LoungeNPCFacilityStruct' in old['symbol']
+    else:
+        assert pair not in bp and pair in ap
+    rows.append(dict(address=hex(address), true_owner=owner, caller=anchor['symbol'], caller_address=hex(low), call_sites=hits, credited_before=pair in bp, credited_after=pair in ap))
+receipt = dict(rows=rows, baseline_result=a.baseline, candidate_result=a.candidate, policy='Ownership evidence does not itself accept the two scriptedmovie file/address losses. Upstream maintainer acceptance still required if unlisted.', binary_sha256=hashlib.sha256(img.data).hexdigest())
+Path(a.out).write_text(json.dumps(receipt, indent=2)+'\n')
+print('PASS: four helper caller sets and surviving LoungeNPC holders')

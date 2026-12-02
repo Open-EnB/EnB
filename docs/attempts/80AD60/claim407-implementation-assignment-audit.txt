@@ -1,0 +1,18 @@
+{
+  "object_sha256": "8289dd30db2a30ed0b232293eb83f03b0c2929c8d5fa26f83e8137c42aca4395",
+  "source_sha256": "691c3a9f33e8b85b086c7dbbb9adc92541ba239547f0913d813b5460a0d6c980",
+  "functions": [
+    {
+      "symbol": "??4ScriptedMovieCameraStruct@@QAEAAU0@ABU0@@Z",
+      "va": "0x80b100",
+      "length": 31,
+      "relocations": [],
+      "handler": null,
+      "states": [],
+      "predecessors": []
+    }
+  ],
+  "semantic_graph_pass": true,
+  "full_literal_payload_parity": true,
+  "exceptions": []
+}
