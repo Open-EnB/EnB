@@ -4147,7 +4147,8 @@ ClientObjectClass *SpaceClientClass::Unknown_74BF80()
 #include "sbaseview.h"	// UIStarbaseClass, SBaseViewClass (0x74BFB0's Info, '/starbase reset', 0x74D950, the chat-event colour)
 #include "sbase_info.h"	// StarbaseInfoClass: the starbase view's Info (0x74BFB0)
 template<class C> inline C *Unknown_Find_Valid(DeltaContainer *root, const AuxDataName &name) { C *t = Unknown_Find_Field<C>(root, name); return((t != NULL && t->Is_Valid()) ? t : NULL); }	// (cameraeffects.cpp's, ui_mfd.cpp's)  // NAME 1 neutral [t 1]: neutral (D10)
-// 0x74BFB0's dead reads (D272): each AuxDataName a named block local (the client takes its address by lea), the type through an int & layer, the avatar id a named local in the desc layer; one dead size() after the desc layer and three in it after its find put the MusicID find's Cast 0x531590 and the conversions out of line as the client (exact at 3 and 4 in the layer; 2 after the layer and none in it: the Cast inlined); attempts.py show 0x74BFB0
+template<class C> inline C *Unknown_Find_Changed(DeltaContainer *root, const AuxDataName &name) { C *t = Unknown_Find_Field<C>(root, name); return((t != NULL && t->Is_Changed()) ? t : NULL); }	// NAME 1 neutral [root 2, name 2, t 1]: neutral (D10): the changed field, else NULL (the set find's twin; 0x74BFB0's MusicID)
+// 0x74BFB0's dead reads (D272): each AuxDataName a named block local (the client takes its address by lea), the type through an int & layer, the avatar id a named local in the desc layer; one dead size() after the desc layer and two in it after its find put the MusicID find's Cast 0x531590 and the conversions out of line as the client, with MusicID found and tested (Is_Changed) through Unknown_Find_Changed (KD: the test open after the find sent the level finds out of line; with the helper 1+2 or 2+1 reads exact, 1+1, 0+n not); attempts.py show 0x74BFB0
 // 0x74BFB0 (0x744690, after the listener: every frame): MusicManagerClass::Update's type, level, race and theme race, then the aux data's MusicID
 static inline int Unknown_Field_Value(DeltaContainer *root, const AuxDataName &name) { return(Unknown_Find_Valid<DeltaTemplateClass<int> >(root, name)->Value); }	// NAME 1: neutral (D10)
 // 0x74BFB0's layers (the client calls the conversions 0x755BD0, the first Find_Field and the Casts out of line)
@@ -4161,11 +4162,10 @@ static inline void Unknown_Music_Type(SpaceClientClass *client, int &type, int &
 		type = 3; StarbaseViewClass *view = client->StarbaseView;	// NAME 2 builder: what it holds
 		if (view && view->Info) { theme_race = view->Info->Style; if (theme_race > 2) theme_race = 8; }
 	} else if (client->ViewMode == 1 || client->ViewMode == 5) { type = 2; }
-
 }
 static inline AvatarDescriptionClass *Unknown_Avatar_Desc(SpaceClientClass *client)	// NAME 1: neutral (D10)
 {
-	unsigned id = client->Get_Avatar_ID(); std::hash_map<unsigned, AvatarClass *>::const_iterator it = client->Unknown1394.find(id); client->Unknown1394.size(); client->Unknown1394.size(); client->Unknown1394.size();
+	unsigned id = client->Get_Avatar_ID(); std::hash_map<unsigned, AvatarClass *>::const_iterator it = client->Unknown1394.find(id); client->Unknown1394.size(); client->Unknown1394.size();
 	if (it == client->Unknown1394.end() || !(*it).second) return(NULL);
 	return(&(*it).second->Desc);
 }
@@ -4185,8 +4185,8 @@ void SpaceClientClass::Unknown_74BFB0()
 	{ AuxDataName name("RPGInfo.TradeLevel"); level += Unknown_Field_Value((DeltaContainer *)AuxData, name); }
 	{ AuxDataName name("RPGInfo.ExploreLevel"); level += Unknown_Field_Value((DeltaContainer *)AuxData, name); }
 	MusicManager->Update(type, level, race, theme_race);
-	DeltaTemplateClass<int> *music; { AuxDataName name("MusicID"); music = Unknown_Find_Field<DeltaTemplateClass<int> >((DeltaContainer *)AuxData, name); }
-	if (music && music->ChangeState > DELTA_APPLIED) {	// direct ChangeState test: the member form loses 0x74BFB0 (inline budget)
+	DeltaTemplateClass<int> *music; { AuxDataName name("MusicID"); music = Unknown_Find_Changed<DeltaTemplateClass<int> >((DeltaContainer *)AuxData, name); }
+	if (music) {
 		MusicManager->Play_Music(music->Value);
 	}
 }
