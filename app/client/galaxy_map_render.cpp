@@ -820,7 +820,7 @@ bool GalaxyMapRendererClass::Get_Home_Bounds(SphereClass &sphere)
 	return(false);
 }
 
-// NOT EXACT: inline budget (masked residue 77 rows): the iterator loops are for loops (the system render released before Next), the sector remove branch continues (its render released inline), the insert converts render (0x7AF200 out of line), 7 dead sums at the end (D272) give the client's registers (0 in ebp, this in ebx); left: ours inlines the sector insert's ~RefCountPtr<GalaxyMapRenderItemClass> (0x7AE7E0) and the frame is 0x64 against 0x60; 8 sums give the client's calls and frame but this in edi (see attempts.csv)
+// NOT EXACT: masked residue 36 rows (frame 0x60 as the client): the iterator loops are for loops (the system render released before Next), the sector remove branch continues (its render released inline), the update test continues when the render needs none (N45: 77 -> 36), the insert converts render (0x7AF200 out of line), 7 dead sums at the end (D272) give the client's registers (0 in ebp, this in ebx); left: the remove branch's Remove_Item / release block (rows 33/19, 16/4) and registers (see attempts.csv)
 
 
 
@@ -894,9 +894,9 @@ void GalaxyMapRendererClass::Unknown_7A8B70()
 
 		if (!render->Attach_To_System(Systems, GalaxyMap->Unknown_7A5400(sectors.Current))) {
 			Remove_Item(Sectors, RefCountPtr<GalaxyMapRenderItemClass>(render)); continue;
-		} if (render->Needs_Update()) {
-			UpdateList.insert(UpdateList.end(), render);
-		}
+		} if (!render->Needs_Update()) {
+			continue;
+		} UpdateList.insert(UpdateList.end(), render);
 
 
 

@@ -1,0 +1,49 @@
+# N45 batch a for 0x5C0350: new idea (not in GN17 / B15 / P2): the five return("") sites as DISTINCT expression
+# trees over the one pooled "" literal (casts, +0, &""[0], comma), so the front end's identical-return merge (P2's
+# diagnostic: six different extern arrays unmerge, one symbol merges) sees different trees while /Gf still pools
+# the literal to 0xBDA908 at every site.
+FILE = 'app/client/ui_mfd_extended_context_harvestable.cpp'
+SYMBOL = 'UIMFDExtendedContextHarvestableClass::Get_Line_Text'
+ADDRESS = 0x5C0350
+
+BODY = '''	FAIL_IF(line_index >= CurrentIndexMap.size())
+		return(@1);
+	int slot = CurrentIndexMap[line_index];
+	if (slot == -1) {
+		return(@2);
+	}
+	int id = Peek.Get_Item_Template_ID(slot);
+	if (id == -2) {
+		return(@3);
+	}
+	if (id == -1) {
+		return(@4);
+	}
+	ItemTemplateClass *item = Peek.Get_Item(slot, true);	// NAME 2 builder: the slot's item template
+
+
+	FAIL_IF(0 == item)
+		return(@5);
+	int quantity = Peek.Get_Stack_Count(slot);
+	if (quantity == 0) {
+		return(@6);
+	}
+'''
+
+
+def form(*exprs):
+    b = BODY
+    for i, e in enumerate(exprs):
+        b = b.replace('@%d' % (i + 1), e)
+    return [(BODY.replace('@1', '""').replace('@2', '""').replace('@3', '""').replace('@4', '""').replace('@5', '""').replace('@6', '""'), b)]
+
+
+E = '""'
+FORMS = {
+    'casts': form(E, '(const char *)""', '(char *)""', '(const char *)(char *)""', '(const char * const)""', E),
+    'plus0': form(E, '"" + 0', '&""[0]', '&*""', '"" + 0 + 0', E),
+    'index': form('&""[0]', '&""[0]', '&""[0]', '&""[0]', '&""[0]', E),
+    'mixed_ctor': form(E, 'std::string("")', 'std::string((const char *)"")', 'std::string(&""[0])', 'std::string("" + 0)', E),
+    'concat': form(E, '"" ""', '"" "" ""', '""', '"" "" "" ""', E),
+    'ptrlocal': form(E, 'std::string("", std::string::allocator_type())', '(const char *)""', '&""[0]', '"" + 0', E),
+}

@@ -1,0 +1,17 @@
+# N45 batch b for 0x7A8B70: on need_c (res 77 -> 36, frame 0x60), re-sweep the dead end sums (D272) and the named
+# bool / iterator forms of earlier rounds, since the continue polarity changed the budget state.
+import runpy
+_a = runpy.run_path(r'C:/EnBDevelopment/EnB/.work/run-2026-12-02/N45/v7a8_a.py')
+FILE, SYMBOL, ADDRESS = _a['FILE'], _a['SYMBOL'], _a['ADDRESS']
+NEED, NEED_C = _a['NEED'], _a['NEED_C']
+S = ' (void)(HomeSectorID + 1);'
+END = '\tUnknown_7A9500();' + S * 7 + '\n}'
+
+FORMS = {}
+for n in range(0, 13):
+    if n != 7:
+        FORMS['s%d' % n] = [(NEED, NEED_C), (END, '\tUnknown_7A9500();' + S * n + '\n}')]
+NEED_B = ('\t\t} bool needs = render->Needs_Update(); if (!needs) {\n\t\t\tcontinue;\n\t\t} UpdateList.insert(UpdateList.end(), render);\n')
+FORMS['named'] = [(NEED, NEED_B)]
+NEED_E = ('\t\t} if (!render->Needs_Update()) {\n\t\t\tcontinue;\n\t\t} else UpdateList.insert(UpdateList.end(), render);\n')
+FORMS['else'] = [(NEED, NEED_E)]
