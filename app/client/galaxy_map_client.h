@@ -49,9 +49,9 @@ public:
 	float SectorPosScale;																// +0x8C (1.0f)  // NAME 2: the ini's
 	Vector2 GalaxyShift;																				// +0x90 (the constructor's inline Vector2(0, 0): float members leave its stores out of order)  // NAME 2: the ini's GalaxyShiftX / GalaxyShiftY
 	bool ShowAll;																		// +0x98  // NAME 3 agree qwen+sonnet: the option 'Galaxymap_Show_All'
-	std::string Unknown9C;																// +0x9C (0x7A4C50 reads it)
-	std::string UnknownAC;																// +0xAC (0x7A4C50 reads it)
-	std::string UnknownBC;																// +0xBC (0x7A4C50 reads it)
+	std::string SystemName;																// +0x9C (0x7A4C50 reads it; ui_starmap.cpp's system label)  // NAME 2 builder: what ui_starmap.cpp shows it as (its stand-in's name); was Unknown9C
+	std::string SectorName;																// +0xAC (0x7A4C50 reads it; ui_starmap.cpp's sector label)  // NAME 2 builder: what ui_starmap.cpp shows it as (its stand-in's name); was UnknownAC
+	std::string StarbaseName;																// +0xBC (0x7A4C50 reads it; ui_starmap.cpp's starbase label)  // NAME 2 builder: what ui_starmap.cpp shows it as (its stand-in's name); was UnknownBC
 };
 
 #endif

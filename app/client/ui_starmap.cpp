@@ -65,17 +65,17 @@ public:
 	// (0x693040 is MapPIPClass::Unknown_693040, map_pip.cpp's)
 };
 
-// galaxy_map_client.cpp's map (SpaceClientClass +0x12A0), as far as this file reads it
-class UIStarmapGalaxyMapClass  // NAME 1: neutral (D10)
-{
-public:
-	char Unknown00[0x7C];
-	int Unknown7C;										// +0x7C
-	char Unknown80[0x9C - 0x80];
-	std::string SystemName;								// +0x9C (the system's name)  // NAME 3 agree qwen+sonnet; was Unknown_9C: neutral (D10)
-	std::string SectorName;								// +0xAC (the sector's name)  // NAME 3 agree qwen+sonnet; was Unknown_AC: neutral (D10)
-	std::string StarbaseName;								// +0xBC (the starbase's name)  // NAME 3 agree qwen+sonnet; was Unknown_BC: neutral (D10)
-};
+#include "galaxy_map_client.h"	// galaxy_map_client.cpp's map (SpaceClientClass +0x12A0): RequestCount (+0x7C) and the three names (+0x9C..)
+// (the stand-in UIStarmapGalaxyMapClass went, 2026-12-02; blank lines keep the asserts' __LINE__ values)
+
+
+
+
+
+
+
+
+
 
 // (0x58B160 is ui_dynamicwindow.h's DynamicWindowInterfaceClass::Add_Text, cdecl)
 
@@ -698,11 +698,11 @@ bool StarmapInterface::Unknown_7C8E50(bool force)
 		SpaceClientClass *sclient = Client->As_Space_Client();	// NAME 2 builder: the space client (As_Space_Client)
 
 		FAIL_IF(!sclient) return(false);
-		UIStarmapGalaxyMapClass *galaxy_map = (UIStarmapGalaxyMapClass *)sclient->GalaxyMap;
+		GalaxyMapClient *galaxy_map = sclient->GalaxyMap;	// NAME 5 assert: the FAIL_IF '!galaxy_map'
 
 		FAIL_IF(!galaxy_map) return(false);
-		if (galaxy_map->Unknown7C != Unknown100) {
-			Unknown100 = galaxy_map->Unknown7C;
+		if (galaxy_map->RequestCount != Unknown100) {
+			Unknown100 = galaxy_map->RequestCount;
 			StarmapPip->Unknown_14();
 		} else if (!force) {
 			return(false);

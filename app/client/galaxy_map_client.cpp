@@ -87,13 +87,13 @@ void GalaxyMapClient::Unknown_7A4C50(SpaceClientClass *sclient, LinearBuffer &bu
 	int channel = 0;
 	buffer.Read(&channel, 4);
 	char *string = buffer.Read_String();
-	Unknown9C = string;
+	SystemName = string;
 	delete string;
 	string = buffer.Read_String();
-	UnknownAC = string;
+	SectorName = string;
 	delete string;
 	string = buffer.Read_String();
-	UnknownBC = string;
+	StarbaseName = string;
 	delete string;
 	Read(&buffer);
 
