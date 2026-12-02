@@ -1449,13 +1449,13 @@ template<class C> static inline C *Unknown_Find_Inner(DeltaContainer *root, cons
 	DeltaContainer *r = root; C *t = Unknown_Find_Field<C>(r, name); if (!t) return(NULL); return(t);
 }
 static inline bool Unknown_Read_Changed_2L(ClientObjectClass *o, const AuxDataName &name, int &out) {	// NAME 1: neutral (D10)
-	DeltaContainer *r = (DeltaContainer *)o->AuxData; DeltaTemplateClass<int> *t = Unknown_Find_Inner<DeltaTemplateClass<int> >(r, name); o->Get_Game_ID(); if (!t || !t->Is_Changed()) return(false); out = t->Value; return(true);	// dead Get_Game_ID() spends inline budget (D272)	// NAME 2 builder [r 1, t 1]
+	DeltaContainer *r = (DeltaContainer *)o->AuxData; DeltaTemplateClass<int> *t = Unknown_Find_Inner<DeltaTemplateClass<int> >(r, name); o->Get_Game_ID(); if (!t || t->ChangeState <= DELTA_APPLIED) return(false); out = t->Value; return(true);	// direct ChangeState test: the member form loses 0x6FBEF0 (inline budget)	// dead Get_Game_ID() spends inline budget (D272)	// NAME 2 builder [r 1, t 1]
 }
 static inline bool Unknown_Check_Global_2L(ClientObjectClass *o, const AuxDataName &name) {	// NAME 1: neutral (D10)
-	DeltaContainer *r = (DeltaContainer *)o->AuxData; DeltaTemplateClass<int> *t = Unknown_Find_Inner<DeltaTemplateClass<int> >(r, name); o->Get_Game_ID(); if (!t || !t->Is_Changed()) return(false); if (o->Unknown128) return(false); o->WarpState = t->Value; return(true);	// NAME 2 builder [r 1, t 1]
+	DeltaContainer *r = (DeltaContainer *)o->AuxData; DeltaTemplateClass<int> *t = Unknown_Find_Inner<DeltaTemplateClass<int> >(r, name); o->Get_Game_ID(); if (!t || t->ChangeState <= DELTA_APPLIED) return(false); if (o->Unknown128) return(false); o->WarpState = t->Value; return(true);	// direct ChangeState test: the member form loses 0x6FBEF0 (inline budget)	// NAME 2 builder [r 1, t 1]
 }
 template<class C> static inline C *Unknown_Find_Valid_2L(ClientObjectClass *o, const AuxDataName &name) {	// NAME 1: neutral (D10)
-	DeltaContainer *r = (DeltaContainer *)o->AuxData; C *t = Unknown_Find_Inner<C>(r, name); o->Get_Game_ID(); if (!t || !t->Is_Valid()) return(NULL); return(t);	// NAME 2 builder [r 1, t 1]
+	DeltaContainer *r = (DeltaContainer *)o->AuxData; C *t = Unknown_Find_Inner<C>(r, name); o->Get_Game_ID(); if (!t || !t->ChangeState) return(NULL); return(t);	// direct ChangeState test: the member form loses 0x6FBEF0 (inline budget)	// NAME 2 builder [r 1, t 1]
 }
 
 

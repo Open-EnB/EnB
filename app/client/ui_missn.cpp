@@ -218,7 +218,7 @@ void MissionInterface::Unknown_60()
 
 	AuxDataName name("Missions");
 	DeltaItemArrayClass<DeltaMission> *missions = Find_Field_Outlined<DeltaItemArrayClass<DeltaMission> >((DeltaContainer *)ad_player, name);	// NAME 3 agree qwen+sonnet
-	if (missions && missions->Is_Changed()) {
+	if (missions && missions->ChangeState > DELTA_APPLIED) {	// direct ChangeState test: the member form loses 0x5C4C90 (inline budget)
 		Unknown_5C5330(false);
 	} else {
 		for (int i = 0; i < MISSIONS_PER_PAGE; i++) {

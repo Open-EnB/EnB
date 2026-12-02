@@ -161,7 +161,7 @@ template<class C> inline C *Unknown_Find_Set_Field(DeltaContainer *root, const A
 {
 	C *t = Unknown_Find_Field<C>(root, name);
 	if (t) {
-		if (t->Is_Valid()) {
+		if (t->ChangeState) {	// direct ChangeState test: the member form loses 0x58CB50, 0x5B4B10 (inline budget)
 			return(t);
 		}
 	}

@@ -4186,7 +4186,7 @@ void SpaceClientClass::Unknown_74BFB0()
 	{ AuxDataName name("RPGInfo.ExploreLevel"); level += Unknown_Field_Value((DeltaContainer *)AuxData, name); }
 	MusicManager->Update(type, level, race, theme_race);
 	DeltaTemplateClass<int> *music; { AuxDataName name("MusicID"); music = Unknown_Find_Field<DeltaTemplateClass<int> >((DeltaContainer *)AuxData, name); }
-	if (music && music->Is_Changed()) {
+	if (music && music->ChangeState > DELTA_APPLIED) {	// direct ChangeState test: the member form loses 0x74BFB0 (inline budget)
 		MusicManager->Play_Music(music->Value);
 	}
 }

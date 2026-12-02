@@ -341,12 +341,12 @@ void UIAnalyzeClass::Unknown_60()
 
 
 		AuxDataName name("Validity"); DeltaTemplateClass<UnknownB01394Enum> *validity = Find_Root_Field<DeltaTemplateClass<UnknownB01394Enum> >(Unknown10C, name);
-		if (validity && validity->Is_Valid() && validity->Value != 13) {
+		if (validity && validity->ChangeState && validity->Value != 13) {	// direct ChangeState test: the member form loses 0x5443F0 (inline budget)
 			IsAnalyzing = false;
 			Unknown114 = Unknown_AEF0EC;
 			Unknown_545610();
 			AuxDataName mode_name("Mode"); DeltaTemplateClass<UnknownB013ECEnum> *mode = Find_Root_Field<DeltaTemplateClass<UnknownB013ECEnum> >(Unknown10C, mode_name);
-			if (mode && mode->Is_Valid()) {
+			if (mode && mode->ChangeState) {	// direct ChangeState test: the member form loses 0x5443F0 (inline budget)
 				bool analyze = mode->Value == 2;
 				const char *result = NULL;
 				const char *text;
@@ -391,9 +391,9 @@ void UIAnalyzeClass::Unknown_60()
 				}
 			}
 		}
-	} else if (Unknown10C->Is_Changed()) { Unknown_545610(); }
+	} else if (Unknown10C->ChangeState > DELTA_APPLIED) { Unknown_545610(); }	// direct ChangeState test: the member form loses 0x5443F0 (inline budget)
 	{ AuxDataName name("Validity"); DeltaTemplateClass<UnknownB01394Enum> *validity = Unknown_Find_Field<DeltaTemplateClass<UnknownB01394Enum> >(Unknown10C, name);
-	if (validity && validity->Is_Changed()) {
+	if (validity && validity->ChangeState > DELTA_APPLIED) {	// direct ChangeState test: the member form loses 0x5443F0 (inline budget)
 		Unknown_545610();
 		Show_Failure_Message();
 	} }
