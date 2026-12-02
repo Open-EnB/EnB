@@ -7,7 +7,7 @@ comment. The function is the next signature after a comment at column 0, otherwi
 above the line (best effort: check the line). Regenerate with `python tools/re/notexact.py`;
 edit the comments in the code, not this file.
 
-204 entries in 115 files.
+203 entries in 114 files.
 
 | File:line | Function | Form | Comment |
 |---|---|---|---|
@@ -107,7 +107,6 @@ edit the comments in the code, not this file.
 | `app/client/ui_combobox.cpp:322` | `UIComboBoxClass::Process_Input` | marker | NOT EXACT: register (9 rows: the client computes Select's index in edx and copies it to edi for Get_Item_Text; ours uses edi throughout); one dead Items.size() (D272) after the second Toggle_Drop_Down calls Scroll_To_Selected 0x57B2F0 and size() as the client 0x57A060 |
 | `app/client/ui_faction.cpp:230` | `FactionInterface::Unknown_58DC20` | marker | NOT EXACT: register (the client keeps the reputation in esi and its frame slot after the order's, +0x28; this keeps it in ebx, at +0x14; the rest is the client's, including the tail call made a jump) |
 | `app/client/ui_group.cpp:226` | `UIGroupUnknownE8Class::Build_Formation_Model` | marker | NOT EXACT: register / frame (residue 3: the client keeps one temporary's slot for all five Create_NEW results and compares group / ChangeState with the zero in ebx; ours gives the loop's its own slot and tests) |
-| `app/client/ui_groupopt.cpp:408` | `UIGroupOptClass::Update_From_Group_Info` | marker | NOT EXACT: inline budget (explain.py as 0x59B220: the client calls rtti.h's cast 0x598D80 out of line; a file-end inline_depth(1) matched it but broke the constructor and destructor; attempts.py show 0x59BC40) 0x59BC40 |
 | `app/client/ui_inv.cpp:469` | `UIInvClass::Unknown_98` | marker | NOT EXACT: 0.62: the client keeps the slot in edi and the button test in the event's argument slot, this the gadget in edi and a frame slot (register allocation; tried: no shadowed parameter, the event's bit as a bitfield) 0x59FE30 |
 | `app/client/ui_inv.cpp:938` | `UIInvClass::Unknown_5A0D00` | marker | NOT EXACT: 0.58: the client keeps the slot in ebx and spills the first list's peek, this the reverse (register allocation) 0x5A0D00 |
 | `app/client/ui_jobs.cpp:821` | `UIJobsClass::On_Job_Accept_Reply` | marker | NOT EXACT: inline budget (0x5A4430 inlined with Remove_Job inside it: the client expands its delete to 0x5A2250 + operator delete and inlines the list's erase, ours calls the scalar deleting destructor and erase; attempts.csv) (0x5A3FB0) @0x5A3FB0 |
