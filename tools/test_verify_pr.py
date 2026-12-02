@@ -48,6 +48,19 @@ class Pairs(unittest.TestCase):
         self.assertEqual(moves, [('app', 'a', [('app', 'b')], '0x10')])
         self.assertEqual(outright, ['0x20'])
 
+    def test_record_difference_leaves_pad_held_pairs_out(self):
+        # PR #409: a worktree verify and the main tree's record differed only in D279 pairs (residue)
+        held = {('app', 'co', 0x7014B0), ('app', 'sbaseview', 0x6A1180)}
+        verified = {('app', 'co.cpp', '0x10'), ('app', 'sbaseview.cpp', '0x6A1180'), ('app', 'x.cpp', '0x30')}
+        cand = {('app', 'co.cpp', '0x10'), ('app', 'co.cpp', '0x7014B0'), ('app', 'y.cpp', '0x40')}
+        verify_only, record_only, pad = verify_pr.record_difference(verified, cand, held)
+        self.assertEqual(verify_only, [('app', 'x.cpp', '0x30')])
+        self.assertEqual(record_only, [('app', 'y.cpp', '0x40')])
+        self.assertEqual(pad, [('app', 'co.cpp', '0x7014B0'), ('app', 'sbaseview.cpp', '0x6A1180')])
+        only_held = verify_pr.record_difference(verified - {('app', 'x.cpp', '0x30')},
+                                                cand - {('app', 'y.cpp', '0x40')}, held)
+        self.assertEqual(only_held[:2], ([], []))
+
     def test_accept_d66_names_the_head_and_needs_a_maintainer(self):
         m = lambda body, assoc='OWNER': {'body': body, 'author_association': assoc, 'user': {'login': 'x'}}  # noqa: E731
         self.assertIsNotNone(verify_pr.accepted_by([m('looked at it\n/accept-d66 abc1234')], 'abc1234ff'))

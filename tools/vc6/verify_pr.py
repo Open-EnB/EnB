@@ -171,6 +171,16 @@ def off_master(head, master, dirty):
     return None
 
 
+def record_difference(verified, cand, pad_held):
+    """(verify only, record only, pad-held): the pairs the verify gives that the PR's ledger lacks and the reverse,
+    each without the D279 pairs of PAD_HELD (a set of pairs_cmp.load_pad_held's triples), which go to the third
+    list. A pad-held pair's outcome depends on the compile's residue (and was seen to differ between a verify in
+    a worktree and one in the main tree at the same commit, PR #409): it is no loss, so no record difference."""
+    held_v, verify_only = pairs_cmp.split_pad_held(verified - cand, pad_held)
+    held_r, record_only = pairs_cmp.split_pad_held(cand - verified, pad_held)
+    return verify_only, record_only, sorted(held_v + held_r)
+
+
 def moves_and_outright(lost, verified):
     holders = {}
     for lib, f, a in verified:
@@ -420,14 +430,23 @@ def main():
                                   f'{len(outright)} lost outright): the maintainer decides (D66)'
                                   + ('' if outright else f'; a maintainer accepts the moves with '
                                                          f'`/accept-d66 {head[:7]}`'))
-        res['record_differs'] = bool(libs) and verified != cand
+        held_lists = pairs_cmp.load_pad_held() | pairs_cmp.load_pad_held(
+            os.path.join(vf, 'docs', 'data', 'pad-held.json'))      # master's and the PR's measurement
+        verify_only, record_only, held = record_difference(verified, cand, held_lists) if libs else ([], [], [])
+        res['record_differs'] = bool(verify_only or record_only)
+        res['record_pad_held'] = held
         if res['record_differs']:
             why = (f'the PR\'s ledger records other pairs than the verify gives (verify only '
-                   f'{len(verified - cand)}, record only {len(cand - verified)})')
+                   f'{len(verify_only)}, record only {len(record_only)})')
             if maint:
                 res['reasons'].append(why + ': commit the verified record')
             else:
-                res['notes'] = [why + '; the landing commit carries the verified record (no need to commit it)']
+                res.setdefault('notes', []).append(
+                    why + '; the landing commit carries the verified record (no need to commit it)')
+        if held:
+            res.setdefault('notes', []).append(
+                f'{len(held)} pad-held pair(s) differ between the PR\'s ledger and the verify; D279: residue, '
+                f'not counted')
         summary = (f'{len(gained):+d} pairs, {len(lost)} lost'
                    + (f' (D66 moves, accepted by {res["accepted"]["by"]})' if res.get('accepted') else '')
                    + (f', {len(corrected)} corrected (accepted: '
