@@ -66,7 +66,7 @@ RefCountPtr<ClientLegoRootClass> Unknown_731FA0(ClientObjectClass *object);	// 0
 
 
 
-
+#include "..\common\guild_defs.h"	// GuildRankType, Unknown_6FFF50's return
 #include "unknown_73fa60.h"	// Unknown8CClass, co.cpp's +0x8C object (the destructor deletes it through its slot +0x00); UnknownAF0DD0Class
 
 // co.cpp's +0x98 object, the object's positional state (postate.cpp's states derive from it): vtable
@@ -179,9 +179,9 @@ public:
 	void Unknown_6FFFF0(std::string &text);				// 0x6FFFF0 (co.cpp; '[guild]', or '[guild rank]' when the client's own guild is the same)  // NAME 2 [text]: what it receives
 	void Unknown_6FF1D0();								// 0x6FF1D0 (co.cpp; the rs_track model's render state from the aux data's PercentFull)
 	void Get_Combat_Level(std::string &text);				// 0x6FF330 (co.cpp; ' (%d)' with the aux data's CombatLevel)  // NAME 2 [text]: what it receives  // NAME 5: thunk order probable, binary.md 5.11
-	bool Unknown_6FFE90();								// 0x6FFE90 (co.cpp)
-	int Unknown_6FFF00();								// 0x6FFF00 (co.cpp)
-	int Unknown_6FFF50();								// 0x6FFF50 (co.cpp)
+	bool Unknown_6FFE90();								// 0x6FFE90 (co.cpp): the ship's aux GuildRank is not -1  // NAME 1 neutral: Is_Guilded hits the thunk order (ClientClass 0x728300 too); the rename waits for ui_starbase.cpp
+	const char *Unknown_6FFF00();						// 0x6FFF00 (co.cpp): the ship's aux GuildName  // NAME 1 neutral: Get_Guild_Name hits the thunk order; the rename waits for ui_starbase.cpp
+	GuildRankType Unknown_6FFF50();						// 0x6FFF50 (co.cpp): the ship's aux GuildRank, -1 without  // NAME 1 neutral: Get_Guild_Rank hits the thunk order; the rename waits for ui_starbase.cpp
 	bool Unknown_700400();								// 0x700400 (co.cpp)
 	bool Unknown_6FFC80(std::string &text);				// 0x6FFC80 (co.cpp; 0x6FF7A0 when Owner, Name, Rank or Title changed)  // NAME 1 [text]: passed on to 0x6FF7A0
 	void Get_Display_Name(std::string &text);				// 0x6FF7A0 (co.cpp, not rebuilt)  // NAME 3 agree qwen+sonnet [text 1 neutral]; was Unknown_6FF7A0: neutral
@@ -239,13 +239,13 @@ public:
 	void Unknown_6FC950(bool value);					// 0x6FC950  // NAME 1 [value]: neutral
 	bool Unknown_6FC970();								// 0x6FC970
 	void Unknown_6FED30();								// 0x6FED30 the bounding sphere from the model
-	int Unknown_6FFFA0();								// 0x6FFFA0 (client.cpp's 0x7283B0 jumps to it)
+	const char *Get_Guild_Rank_Name();					// 0x6FFFA0 (client.cpp's 0x7283B0 jumps to it): the ship's aux GuildRankName  // NAME 5 thunk probable; was Unknown_6FFFA0
 	bool Unknown_700670(Vector3 &color);				// 0x700670 (FAIL_IF '!aux_data' l.2519): the aux data's colour for the same guild as the player's ship or another  // NAME 2 [color]: what it receives
 	int Unknown_6F4550();								// 0x6F4550 returns 0 (unreferenced in the client)  // NAME 1: return type from xor eax, eax
 	int Unknown_6F4570();								// 0x6F4570 returns -1 (unreferenced in the client)  // NAME 1: return type from or eax, -1
 	int Unknown_700800();								// 0x700800 returns 0 (unreferenced in the client)  // NAME 1: return type from xor eax, eax
 	void Unknown_700820(const Vector3 &position);		// 0x700820  // NAME 1 [position]: a Vector3
-	bool Unknown_700860();								// 0x700860
+	bool Is_Rescue_Beacon_Active();						// 0x700860: the ship's aux IsRescueBeaconActive  // NAME 2 builder: the field it reads (thunk miss); was Unknown_700860
 	void Stop_Warp_Effects();								// 0x6FC880 stops the two sounds, removes the effect, sets the model's state 2 for a type-1 object	// NAME 5 thunk probable; was Unknown_6FC880
 	void Unknown_6FC9A0();								// 0x6FC9A0 the aux data's changed values into the model
 	void Unknown_6FCB20(bool visible);					// 0x6FCB20  // NAME 2 [visible]: what it toggles

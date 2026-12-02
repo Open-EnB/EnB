@@ -2428,51 +2428,51 @@ void ClientObjectClass::Get_Combat_Level(std::string &text)
 bool ClientObjectClass::Unknown_6FFE90()
 {
 	if (!Is_Ship()) return(false);
-	char *aux_data = AuxData; FAIL_IF(!aux_data) return(false);
-	return(*(int *)(aux_data + 0x393C) != -1);
+	DeltaShipClass *aux_data = (DeltaShipClass *)AuxData; FAIL_IF(!aux_data) return(false);	// NAME 5 assert: the FAIL_IF's '!aux_data'
+	return(aux_data->GuildRank.Value != GUILD_RANK_NONE);
 }
 
 
 
 // 0x6FFF00
-int ClientObjectClass::Unknown_6FFF00()
+const char *ClientObjectClass::Unknown_6FFF00()
 {
 	if (!Is_Ship()) return(0);
-	char *aux_data = AuxData; FAIL_IF(!aux_data) return(0);
-	return(*(int *)(aux_data + 0x38B4));
+	DeltaShipClass *aux_data = (DeltaShipClass *)AuxData; FAIL_IF(!aux_data) return(0);	// NAME 5 assert: the FAIL_IF's '!aux_data'
+	return(aux_data->GuildName.String);
 }
 
 
 
 // 0x6FFF50
-int ClientObjectClass::Unknown_6FFF50()
+GuildRankType ClientObjectClass::Unknown_6FFF50()
 {
-	if (!Is_Ship()) return(-1);
-	char *aux_data = AuxData; FAIL_IF(!aux_data) return(-1);
-	return(*(int *)(aux_data + 0x393C));
+	if (!Is_Ship()) return((GuildRankType)GUILD_RANK_NONE);
+	DeltaShipClass *aux_data = (DeltaShipClass *)AuxData; FAIL_IF(!aux_data) return((GuildRankType)GUILD_RANK_NONE);	// NAME 5 assert: the FAIL_IF's '!aux_data'
+	return(aux_data->GuildRank.Value);
 }
 
 
 
 // 0x6FFFA0
-int ClientObjectClass::Unknown_6FFFA0()
+const char *ClientObjectClass::Get_Guild_Rank_Name()
 {
 	if (!Is_Ship()) return(0);
 	char *aux_data = AuxData; FAIL_IF(!aux_data) return(0);
-	return(*(int *)(aux_data + 0x39C4));
+	return(*(char **)(aux_data + 0x39C4));	// DeltaShipClass::GuildRankName.String; read by offset: the member form costs 0x6FFFF0 its inline of the last += (lost in verify)
 }
 
 // 0x6FFFF0
 void ClientObjectClass::Unknown_6FFFF0(std::string &text)
 {
 	if (Unknown_6FFE90()) {
-		const char *guild = (const char *)Unknown_6FFF00();
+		const char *guild = Unknown_6FFF00();	// NAME 2 builder: the ship's guild name
 		const char *own = (const char *)Client->Unknown_728330();
 		if (guild && own && strcmp(own, guild) == 0) {
 			text = "[";
 			text += guild;
 			text += " ";
-			text += (const char *)Unknown_6FFFA0();
+			text += Get_Guild_Rank_Name();
 			text += "]"; text.size();
 		} else {
 			text = "[";
@@ -2510,17 +2510,17 @@ bool ClientObjectClass::Unknown_700670(Vector3 &color)
 	if (!Unknown_6FFE90()) {
 		return(false);
 	}
-	const char *guild = (const char *)Unknown_6FFF00();
+	const char *guild = Unknown_6FFF00();	// NAME 2 builder: the ship's guild name
 	const char *own_guild = (const char *)Client->Unknown_728330();
 	bool same = guild && own_guild && strcmp(guild, own_guild) == 0;
 
 
 
-	char *aux_data = AuxData; FAIL_IF(!aux_data) return(false);
+	DeltaShipClass *aux_data = (DeltaShipClass *)AuxData; FAIL_IF(!aux_data) return(false);	// NAME 5 assert: the FAIL_IF's '!aux_data'
 	if (same) {
-		color = *(Vector3 *)(aux_data + 0x3A4C);
+		color = aux_data->SameGuildTagColor.Value;
 	} else {
-		color = *(Vector3 *)(aux_data + 0x3ADC);
+		color = aux_data->OtherGuildTagColor.Value;
 	}
 	return(true);
 }
@@ -2584,11 +2584,11 @@ void ClientObjectClass::Unknown_700820(const Vector3 &position)
 
 
 // 0x700860
-bool ClientObjectClass::Unknown_700860()
+bool ClientObjectClass::Is_Rescue_Beacon_Active()
 {
 	if (!Is_Ship()) return(false);
-	char *aux_data = AuxData; FAIL_IF(!aux_data) return(false);
-	return(*(bool *)(aux_data + 0x11FC));
+	DeltaShipClass *aux_data = (DeltaShipClass *)AuxData; FAIL_IF(!aux_data) return(false);	// NAME 5 assert: the FAIL_IF's '!aux_data'
+	return(aux_data->IsRescueBeaconActive.Value);
 }
 
 // 0x7009A0

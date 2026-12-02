@@ -115,7 +115,7 @@ void RadarDataClass::Update_Color()
 			else Color = color.Color2;
 			return;
 		case 0:
-			if (Peek_Client_Object() && Peek_Client_Object()->Unknown_700860()) {
+			if (Peek_Client_Object() && Peek_Client_Object()->Is_Rescue_Beacon_Active()) {
 				GutterColorStruct c = Colors.JumpStart;
 				color = c;
 			} else {

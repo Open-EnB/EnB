@@ -417,7 +417,7 @@ int ClientClass::Unknown_728330()
 	ClientObjectClass *ship = Get_Ship();
 
 	FAIL_IF(!ship) {return(0);}
-	return(ship->Unknown_6FFF00());
+	return((int)ship->Unknown_6FFF00());
 }
 
 // 0x728370
@@ -433,7 +433,7 @@ int ClientClass::Unknown_7283B0()
 {
 	ClientObjectClass *ship = Get_Ship();
 	FAIL_IF(!ship) {return(0);}
-	return(ship->Unknown_6FFFA0());
+	return((int)ship->Get_Guild_Rank_Name());
 }
 
 // 0x7283F0

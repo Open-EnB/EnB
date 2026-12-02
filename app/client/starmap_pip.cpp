@@ -1324,7 +1324,7 @@ void StarmapPIPClass::Update_Labels(bool force)
 		bool avatar = Client->Get_Avatar_ID() == co->Get_Game_ID();
 		std::string name("");
 		co->Get_Display_Name(name);
-		if (player && co->Unknown_700860()) { flag = true; }
+		if (player && co->Is_Rescue_Beacon_Active()) { flag = true; }
 		if (!name.length()) { continue; }
 		if (LabelMode == 1 && !grouped && !avatar) { continue; }
 		if (LabelMode == 2 && !player) { continue; }
