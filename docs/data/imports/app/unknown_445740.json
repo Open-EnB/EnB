@@ -56,7 +56,9 @@
   "0x448AE0",
   "0x448B10",
   "0x448B60",
-  "0x448BB0"
+  "0x448BB0",
+  "0x448BE0",
+  "0x448C10"
  ],
  "merged": [],
  "name": "shared/unknown_445740.cpp",

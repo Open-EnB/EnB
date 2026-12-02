@@ -4229,6 +4229,10 @@ def xcu_position(img, results, ranges, text, base, claimed, thunk):
         by_obj[id(item[1])][item[0]['symbol']] = item
     out = []
     sparse_objs = set()     # CR4: id() of the objects xcu_sparse placed
+    holders = collections.defaultdict(set)     # N4: address -> id() of the objects exact there
+    for r, o, *_ in results:
+        if r['status'] == 'exact':
+            holders[int(r['addresses'][0], 16)].add(id(o))
     for key, defs in by_obj.items():
         if key not in ranges:
             continue
@@ -4261,14 +4265,19 @@ def xcu_position(img, results, ranges, text, base, claimed, thunk):
                     return False
             return True
         sub = xcu_subrun(run, len(inits), fits)
+        kind = 'table'
+        got = {}
         if sub is not None:
             got = {n: a for n, a in zip(inits, sub)}
         elif USE_CR4_XCU_SPARSE:
             got = xcu_sparse(inits, wins, run, index, defs, claimed, obj, text, base)
-            if not got:
-                continue
-            sparse_objs.add(key)
-        else:
+            if got:
+                sparse_objs.add(key)
+                kind = 'sparse'
+        if not got and USE_N4_XCU_ZERO_STRETCH:
+            got = xcu_zero_stretch(img, inits, orders[key], defs, claimed, obj, text, base, holders)
+            kind = 'stretch'
+        if not got:
             continue
         todo = list(got.items())
         while todo:         # what the initialisers' own bytes reach: the wrapper they call, the atexit stub they push
@@ -4291,7 +4300,8 @@ def xcu_position(img, results, ranges, text, base, claimed, thunk):
                 todo.append((sym['name'], v))
         for n, a in got.items():
             if defs[n][0]['status'] != 'exact':
-                out.append((defs[n], a, ('sparse' if sub is None else 'table') if n in inits else 'linked'))
+                out.append((defs[n], a, kind if n in inits else 'linked'))
+                holders[a].add(key)
     if sparse_objs:
         # CR4: a sparse object's pick that another object's credit of this round also takes is dropped
         holders = collections.defaultdict(set)
@@ -4368,6 +4378,60 @@ def xcu_sparse(inits, wins, run, index, defs, claimed, obj, text, base):
             any(index[b] <= index[a] for (_, a), (_, b) in zip(picks, picks[1:])):
         return {}
     return got
+
+
+# D246 proposal (N4, run 2026-12-02): when neither the sub-run nor the sparse picks place an object's initialisers, the
+# CRT table's zero slots do: they are object boundaries (unknown_4441e0.cpp's notes: 137 of 138 measured), so a stretch
+# between two zero slots holding exactly as many entries as the object lists, one of them within RANGE_GAP of one of the
+# object's exact own functions, each initialiser fullmatching at its entry in .CRT$XCU order and none held by another
+# symbol, is the object's when it is the only such stretch. main.obj's three (0x4442C0, 0x445260, 0x445540, entries
+# 21-23): its range ran to the update's guest WinMain 0x526DE0 (150 entries in the windows) and its first window began
+# 0x70 above 0x4442C0. Also unknown_445740.obj's [0x448BE0, 0x448BB0], the table's one run out of code order (its
+# PermStringInit after its own guard; fp_ita's D240 note's lead). No entry may be exact in another object: the `_$E`
+# names repeat across objects, so `claimed` alone let unknown_82ecb0.obj (whose client object has no initialisers)
+# take udpconn.obj's [0x82C600, 0x82EC80]. kind 'stretch'
+USE_N4_XCU_ZERO_STRETCH = True
+
+
+def xcu_zero_stretches(img):
+    """The CRT initialiser table's entries split at its zero slots: [[address, ...], ...] in table order."""
+    if 'stretches' not in _xcu:
+        out, cur = [], []
+        for va in range(XCU_TABLE[0], XCU_TABLE[1], 4):
+            o = img.offset(va)
+            v = struct.unpack_from('<I', img.data, o)[0] if o is not None else 0
+            if v:
+                cur.append(v)
+            elif cur:
+                out.append(cur)
+                cur = []
+        if cur:
+            out.append(cur)
+        _xcu['stretches'] = out
+    return _xcu['stretches']
+
+
+def xcu_zero_stretch(img, inits, order, defs, claimed, obj, text, base, holders):
+    """USE_N4_XCU_ZERO_STRETCH: {initialiser: table entry} from the one fitting zero-delimited stretch, else {}."""
+    own = [a for _, a, _ in order if a is not None]
+    if not own:
+        return {}
+    fits = []
+    for st in xcu_zero_stretches(img):
+        if len(st) != len(inits) or not any(abs(t - a) <= RANGE_GAP for t in st for a in own):
+            continue
+        ok = True
+        for n, a in zip(inits, st):
+            r, _, sec, s, length = defs[n]
+            if claimed[a] - {n} or holders[a] - {id(obj)} or (r['status'] == 'exact' and int(r['addresses'][0], 16) != a) \
+                    or r['status'] != 'exact' and not _fullmatch_at(obj, sec, s, length, text, base, a):
+                ok = False
+                break
+        if ok:
+            fits.append(st)
+    if len(fits) != 1:
+        return {}
+    return {n: a for n, a in zip(inits, fits[0]) if defs[n][0]['status'] != 'exact'}
 
 
 USE_ORDER_IN_RANGE = True

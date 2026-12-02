@@ -486,5 +486,7 @@ template<class T> void KVEncoderBaseClass::Add_Typed(int mask, const char *name,
 **	  0x448870, 0x448960 / 0x448A40, 0x448A70-0x448AE0.
 **	* SteeringTurnClass (0x447DD0, 0x447E20): the constructor stores the three angles and cos() of each (the
 **	  double result straight into the member); Turn's yaw and pitch come from acos of the clamped cosine.
+**	* The PermStringInit static's initialiser 0x448BE0 and its atexit destructor 0x448C10 lie after the guard in
+**	  .text but first in the CRT table ([0x448BE0, 0x448BB0] between zero slots): credited by that stretch
+**	  (objmatch USE_N4_XCU_ZERO_STRETCH, N4 run 2026-12-02).
 */
-// NOT EXACT 0x448C10: the atexit destructor of this file's PermStringInit static 0x448BE0 (compiler-generated `_$E`; D240 entry)
