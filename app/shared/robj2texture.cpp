@@ -51,7 +51,7 @@ RObj2Texture::~RObj2Texture()
 }
 
 // @0x497700
-// NOT EXACT (attempts.py 0x497700): order-only: the client's frame 0xA4 and instructions, its stack slots in another order (the blocks around the back-buffer copy and the lock loop give the size)
+// NOT EXACT (attempts.py 0x497700): slots only: the client's frame 0xA4 and instructions (masked 0: back assigned inside the copy block loads its surface after copy's), hidden / pitch, width and this / height in other stack slots (the blocks around the viewport, the back-buffer copy and the lock loop give the size)
 TextureClass *RObj2Texture::Render_TextureMap(RenderObjClass *robj, const SphereClass *sphere)
 {
 	WWPROFILE("RObj2Texture::Render_TextureMap");
@@ -99,20 +99,22 @@ TextureClass *RObj2Texture::Render_TextureMap(RenderObjClass *robj, const Sphere
 	scene->Add_Render_Object(Light);
 	scene->Set_Ambient_Light(Vector3(0.2f, 0.2f, 0.2f));
 
-	float fx, fy;
-	const ViewportClass &vp = Camera->Get_Viewport();
-	WW3D::Normalize_Coordinates(width, height, fx, fy);
-	Vector2 vmin = vp.Min;
-	Vector2 vmax = vp.Max;
-	vmin.X *= fx;
-	vmax.X *= fx;
-	vmin.Y *= fy;
-	vmax.Y *= fy;
-	Camera->Set_Viewport(vmin, vmax);
-	WW3D::Begin_Render(true, true, Vector3(0, 0, 0));
-	WW3D::Render(scene, Camera, false, false, Vector3(0, 0, 0));
-	WW3D::End_Render(false);
-	Camera->Set_Viewport(vp.Min, vp.Max);
+	{
+		float fx, fy;	// NAME 2 builder [fx 2, fy 2]
+		const ViewportClass &vp = Camera->Get_Viewport();	// NAME 2 builder
+		WW3D::Normalize_Coordinates(width, height, fx, fy);
+		Vector2 vmin = vp.Min;	// NAME 2 builder
+		Vector2 vmax = vp.Max;	// NAME 2 builder
+		vmin.X *= fx;
+		vmax.X *= fx;
+		vmin.Y *= fy;
+		vmax.Y *= fy;
+		Camera->Set_Viewport(vmin, vmax);
+		WW3D::Begin_Render(true, true, Vector3(0, 0, 0));
+		WW3D::Render(scene, Camera, false, false, Vector3(0, 0, 0));
+		WW3D::End_Render(false);
+		Camera->Set_Viewport(vp.Min, vp.Max);
+	}
 
 	REF_PTR_RELEASE(scene);
 	REF_PTR_RELEASE(proxy);
@@ -120,9 +122,10 @@ TextureClass *RObj2Texture::Render_TextureMap(RenderObjClass *robj, const Sphere
 	robj->Set_LOD_Level(lod);
 	robj->Set_Hidden(hidden);
 
-	SurfaceClass *back = DX8Wrapper::_Get_DX8_Back_Buffer(0);
+	SurfaceClass *back;	// NAME 2 builder
 	SurfaceClass *copy;
 	{
+		back = DX8Wrapper::_Get_DX8_Back_Buffer(0);
 		SurfaceClass::SurfaceDescription desc;
 		back->Get_Description(desc);
 		copy = new SurfaceClass(width, height, desc.Format);

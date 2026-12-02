@@ -10,7 +10,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 5 | the client names it (a string, RTTI, an assert, `__FILE__`, the thunk order) | 1547 | 658 |
 | 4 | unused | 0 | 0 |
 | 3 | two models agree, and the name follows the conventions | 6337 | 0 |
-| 2 | one namer's description of what it is or does | 6501 | 3226 |
+| 2 | one namer's description of what it is or does | 6508 | 3226 |
 | 1 | does not describe: a placeholder, a filler name (untagged declarations score 1 too: declcensus.py) | 18767 | 5251 |
 
 ## For review (score 3 and below)
@@ -24898,6 +24898,13 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `Add_Callback` | `app/shared/px_wrapper.h:53` | what it does |
 | 2 | `BuddyRewardStruct` | `app/shared/referral.h:11` | what SpaceClientClass 0x751460 sums from it |
 | 2 | `ro_funcs.h` | `app/shared/ro_funcs.h:4` | builder: named after ro_funcs.cpp, the file that defines these |
+| 2 | `fy` | `app/shared/robj2texture.cpp:103` | builder |
+| 2 | `fx` | `app/shared/robj2texture.cpp:103` | builder: parameter of fy |
+| 2 | `fy` | `app/shared/robj2texture.cpp:103` | builder: parameter of fy |
+| 2 | `vp` | `app/shared/robj2texture.cpp:104` | builder |
+| 2 | `vmin` | `app/shared/robj2texture.cpp:106` | builder |
+| 2 | `vmax` | `app/shared/robj2texture.cpp:107` | builder |
+| 2 | `back` | `app/shared/robj2texture.cpp:125` | builder |
 | 2 | `x_border` | `app/shared/robj2texture.h:17` | the left / right and top / bottom margins of the camera's viewport |
 | 2 | `y_border` | `app/shared/robj2texture.h:17` | the left / right and top / bottom margins of the camera's viewport |
 | 2 | `Size` | `app/shared/robj2texture.h:26` | what Render_TextureMap uses it for |
