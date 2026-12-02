@@ -1286,8 +1286,6 @@ void RsTrackClass::Unknown_462530(int a)
 	G_ASSERT(CullingObject != 0);
 	ProjectionTarget = new Unknown45DC80Class(this, CullingObject, a);
 }
-
-
 // 0x462610
 void RsTrackClass::Remove_Projection_Source()
 {
@@ -1296,8 +1294,6 @@ void RsTrackClass::Remove_Projection_Source()
 		UnknownC8 = NULL;
 	}
 }
-
-
 // 0x462650
 void RsTrackClass::Remove_Projection_Target()
 {
@@ -1306,19 +1302,14 @@ void RsTrackClass::Remove_Projection_Target()
 		ProjectionTarget = NULL;
 	}
 }
-
-
 // 0x462690's CullingObject (vtable 0xAE871C: RefCountClass's Delete_This, the deleting destructor 0x463410)
 class Unknown462690Class : public CullableClass	// NAME 1: neutral (D10)
 {
 public:
 	Unknown462690Class(RsTrackClass *owner) : Owner(owner), Flags(0) {}	// NAME 1 [owner]: neutral
-
 	RsTrackClass *Owner;			// +0x28  // NAME 3 agree qwen+sonnet: neutral (D10)
 	int Flags;					// +0x2C  // NAME 3 agree qwen+sonnet; was Unknown2C: neutral (D10)
 };
-
-
 // 0x462690
 void RsTrackClass::Create_Culling_Object()
 {
@@ -1328,13 +1319,22 @@ void RsTrackClass::Create_Culling_Object()
 	}
 }
 
+// 0x462760
+void RsTrackClass::Remove_Culling_Object()
+{
+	if (CullingObject != NULL) {
+		CullingObject->Release_Ref();
+		CullingObject = NULL;
+	}
+}
+
 
 /*
 **	Reconstruction notes
 **
 **	The client's window 0x45FDA0-0x463490: the functions above in address order (0x462610 / 0x462650
 **	have no callers; 0x462690's callers are projscen.cpp's 0x495070-0x495870), then WW3D2's inline
-**	RenderObjClass copies 0x462760-0x463340, and the header's inline copies 0x4633A0-0x463490
+**	RenderObjClass copies 0x4627A0-0x463340, and the header's inline copies 0x4633A0-0x463490
 **	(Unknown_1C4, Class_ID, the deleting destructors, Unknown462690Class's 0x463410 / 0x463440, and
 **	adjustor thunks).
 **	The asserts sit on the client's lines 191, 236, 290, 429, 876 (FAIL_IF), 1077, 1286 through the
