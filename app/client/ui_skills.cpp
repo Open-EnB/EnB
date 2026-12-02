@@ -37,11 +37,11 @@
 
 
 
-struct UISkillsViewUnknown44Struct	// NAME 1: neutral (D10): the view's slot +0x44, as this file reads it (as ui_inv.cpp's)
-{
-	char Unknown00[0x2C];
-	SlotDragClass *Unknown2C;						// +0x2C (the drag under way)
-};
+#include "smouse.h"	// LoginUnknown18Class: the view's slot +0x44 (the software mouse) and its DragObject (+0x2C, the drag under way)
+// (the stand-in UISkillsViewUnknown44Struct went, 2026-12-02; blank lines keep the asserts' __LINE__ values)
+
+
+
 
 
 
@@ -217,7 +217,7 @@ void SkillsInterfaceClass::Use_Ability(SlotDataGadget *gadget)
 // 0x62D960
 void SkillsInterfaceClass::Unknown_62D960(SlotDataGadget *gadget, KernelEventClass *event)
 {
-	if (((UISkillsViewUnknown44Struct *)View->Unknown_44())->Unknown2C == NULL) {
+	if (View->Unknown_44()->DragObject == NULL) {
 		int slot = gadget->Get_Slot();
 		SlotDrag->Unknown_685500(slot, 1, false);
 		SlotDataRenderClass *render = SlotDrag->SlotRender;	// NAME 2 builder
@@ -237,7 +237,7 @@ void SkillsInterfaceClass::Unknown_62D960(SlotDataGadget *gadget, KernelEventCla
 // 0x62DA30
 void SkillsInterfaceClass::On_Drop(SlotDataGadget *gadget)
 {
-	if (((UISkillsViewUnknown44Struct *)View->Unknown_44())->Unknown2C == SlotDrag) {
+	if (View->Unknown_44()->DragObject == SlotDrag) {
 		int from_slot = gadget->Get_Slot();
 		FAIL_IF(from_slot != SlotDrag->Get_Slot()) return;
 		if (!SlotDrag->Drop()) {

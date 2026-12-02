@@ -51,17 +51,17 @@
 
 
 
-struct UIInvSlotGadgetStruct	// NAME 1: neutral (D10): a slot gadget's +0x68, as 0x5A0740 reads it
-{
-	char Unknown00[0x68];
-	bool Unknown68;										// +0x68
-};
+#include "..\kernel\kernel.h"	// KernelEventClass: the events' Flags (+0x02: 0x100, 0x200, 0x1000) 0x59FE30 and 0x5A05B0 test
+#include "smouse.h"	// LoginUnknown18Class: the view's slot +0x44 (the software mouse) and its DragObject (+0x2C)
+// (the stand-ins UIInvSlotGadgetStruct (SlotDataGadget::ReportEvents, +0x68), UIInvEventStruct (KernelEventClass) and
+// UIInvViewUnknown44Struct (LoginUnknown18Class) went, 2026-12-02; blank lines keep the asserts' __LINE__ values)
 
-struct UIInvEventStruct	// NAME 1: neutral (D10): the event 0x59FE30 and 0x5A05B0 test, as far as they read it
-{
-	unsigned short Unknown00;
-	unsigned short Flags;								// +0x02 (0x100, 0x200, 0x1000)  // NAME 3 agree qwen+sonnet: what it holds
-};
+
+
+
+
+
+
 
 // (the stand-in table 0x59FE30 and 0x5A05B0 called slot +0xA4 through went, 2026-12-02: slot_gadget is gd_slot_data.h's SlotDataGadget; blank lines keep the asserts' __LINE__ values)
 
@@ -81,11 +81,11 @@ struct UIInvEventStruct	// NAME 1: neutral (D10): the event 0x59FE30 and 0x5A05B
 
 
 
-struct UIInvViewUnknown44Struct	// NAME 1: neutral (D10): the view's slot +0x44, as this file reads it
-{
-	char Unknown00[0x2C];
-	SlotDragClass *Unknown2C;				// +0x2C
-};
+
+
+
+
+
 
 #include "ui_mesh.h"	// the strips' models
 #include "rendobj.h"
@@ -470,7 +470,7 @@ InvDataClass *UIInvClass::Unknown_59FE10()
 // 0x59FE30
 bool UIInvClass::Unknown_98(SlotDataGadget *slot_gadget, KernelEventClass *event, unsigned int mask)
 {
-	bool down = ((UIInvEventStruct *)event)->Flags >> 12 & 1;
+	bool down = event->Flags >> 12 & 1;	// NAME 1 neutral: bit 12 of the event's Flags (kernel.h calls the bit Up)
 	bool button = (mask & 0xF0) != 0;
 	int slot = slot_gadget->Get_Slot();
 	if (down && button && SlotDrag->State != 2) {
@@ -482,7 +482,7 @@ bool UIInvClass::Unknown_98(SlotDataGadget *slot_gadget, KernelEventClass *event
 		}
 	}
 	if (mask & 0x1000) {
-		SlotDataGadget *gadget = slot_gadget;
+		SlotDataGadget *gadget = slot_gadget;	// NAME 5 assert: the FAIL_IF '!gadget->As_SlotDataShortcutGadget()'
 		FAIL_IF(!gadget->As_SlotDataShortcutGadget()) return(false);
 		if (down) {
 			unsigned game_id; int inventory; Client->Send_Packet(&UseInventoryPacketClass(game_id = Client->ShipID, inventory = InvType, slot));	// NAME 2 builder [game_id, inventory]: game_id the ship's game ID (Client->ShipID) the use packet carries, inventory the inventory type (InvType) the use packet carries
@@ -501,7 +501,7 @@ bool UIInvClass::Unknown_98(SlotDataGadget *slot_gadget, KernelEventClass *event
 		return(true);
 	}
 	if (down) {
-		if (AllowDrag && !Is_Busy() && ((UIInvViewUnknown44Struct *)View->Unknown_44())->Unknown2C == SlotDrag && Handle_Drop(slot_gadget)) {
+		if (AllowDrag && !Is_Busy() && View->Unknown_44()->DragObject == SlotDrag && Handle_Drop(slot_gadget)) {
 			SlotDrag->Cancel();
 		}
 	} else {
@@ -650,7 +650,7 @@ void UIInvClass::Unknown_5A0450(int type, int *num_items, int *num_slots)
 // 0x5A05B0
 void UIInvClass::Unknown_5A05B0(SlotDataGadget *gadget, KernelEventClass *event, bool arg)
 {
-	if (!Is_Busy() && ((UIInvViewUnknown44Struct *)View->Unknown_44())->Unknown2C == NULL) {
+	if (!Is_Busy() && View->Unknown_44()->DragObject == NULL) {
 		int slot = gadget->Get_Slot();
 		if (ClickSelects) {
 			InvDataClass *inv = SlotData->Unknown_10();
@@ -662,9 +662,9 @@ void UIInvClass::Unknown_5A05B0(SlotDataGadget *gadget, KernelEventClass *event,
 		}
 		if (AllowDrag) {
 			int mode = 2;
-			if (((UIInvEventStruct *)event)->Flags & 0x200) {
+			if (event->Flags & 0x200) {
 				mode = 1;
-			} else if (((UIInvEventStruct *)event)->Flags & 0x100) {
+			} else if (event->Flags & 0x100) {
 				mode = 3;
 			}
 			SlotDrag->Unknown_685500(slot, mode, arg);
@@ -675,7 +675,7 @@ void UIInvClass::Unknown_5A05B0(SlotDataGadget *gadget, KernelEventClass *event,
 // 0x5A06C0
 void UIInvClass::Unknown_5A06C0(SlotDataGadget *gadget)
 {
-	if (AllowDrag && !Is_Busy() && ((UIInvViewUnknown44Struct *)View->Unknown_44())->Unknown2C == SlotDrag && Handle_Drop(gadget)) {
+	if (AllowDrag && !Is_Busy() && View->Unknown_44()->DragObject == SlotDrag && Handle_Drop(gadget)) {
 		SlotDrag->Cancel();
 	}
 }
@@ -749,7 +749,7 @@ bool UIInvClass::Handle_Drop(SlotDataGadget *slot_gadget)
 
 
 	FAIL_IF(from_slot == InvDataClass::NO_SLOT) return(true);
-	SlotDataGadget *gadget = slot_gadget;
+	SlotDataGadget *gadget = slot_gadget;	// NAME 2 builder: as 0x59FE30's 'gadget' (its FAIL_IF)
 	if (!SlotDrag->Drop()) {
 		if (gadget->As_SlotDataShortcutGadget()) {
 			if (sclient->Unknown_750B60()) {
@@ -839,7 +839,7 @@ bool UIInvClass::Handle_Drop(SlotDataGadget *slot_gadget)
 		} else if (!gadget->As_SlotDataShortcutGadget() && target) {
 			SlotDataGadget *inv_gadget = (SlotDataGadget *)target->As_SlotDataGadget();
 			if (inv_gadget && inv_gadget->Unknown_670950() && inv_gadget->Unknown_670950()->Unknown_10()) {
-				if (!((UIInvSlotGadgetStruct *)inv_gadget)->Unknown68) return(handled);
+				if (!inv_gadget->ReportEvents) return(handled);
 				Unknown_5A0D00(from_slot, inv_gadget);
 				return(!Is_Busy());
 			}
