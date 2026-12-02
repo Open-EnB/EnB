@@ -7,7 +7,7 @@ comment. The function is the next signature after a comment at column 0, otherwi
 above the line (best effort: check the line). Regenerate with `python tools/re/notexact.py`;
 edit the comments in the code, not this file.
 
-203 entries in 114 files.
+202 entries in 113 files.
 
 | File:line | Function | Form | Comment |
 |---|---|---|---|
@@ -109,7 +109,6 @@ edit the comments in the code, not this file.
 | `app/client/ui_group.cpp:226` | `UIGroupUnknownE8Class::Build_Formation_Model` | marker | NOT EXACT: register / frame (residue 3: the client keeps one temporary's slot for all five Create_NEW results and compares group / ChangeState with the zero in ebx; ours gives the loop's its own slot and tests) |
 | `app/client/ui_inv.cpp:469` | `UIInvClass::Unknown_98` | marker | NOT EXACT: 0.62: the client keeps the slot in edi and the button test in the event's argument slot, this the gadget in edi and a frame slot (register allocation; tried: no shadowed parameter, the event's bit as a bitfield) 0x59FE30 |
 | `app/client/ui_inv.cpp:938` | `UIInvClass::Unknown_5A0D00` | marker | NOT EXACT: 0.58: the client keeps the slot in ebx and spills the first list's peek, this the reverse (register allocation) 0x5A0D00 |
-| `app/client/ui_jobs.cpp:821` | `UIJobsClass::On_Job_Accept_Reply` | marker | NOT EXACT: inline budget (0x5A4430 inlined with Remove_Job inside it: the client expands its delete to 0x5A2250 + operator delete and inlines the list's erase, ours calls the scalar deleting destructor and erase; attempts.csv) (0x5A3FB0) @0x5A3FB0 |
 | `app/client/ui_log.cpp:104` | `UILogClass::Unknown_54` | marker | NOT EXACT: register (the loop by id to < 6, the page entry through textgadg.h's setter and the first view through Get_View() as 0x5D4890; left: the entry Create_Get's vtable / return-slot registers, the flags' registers, the reload before Set_Tooltip; GV4) 0x5AB030 |
 | `app/client/ui_login.cpp:288` | `LoginInterface::LoginInterface` | marker | NOT EXACT 0x5ACB80: scheduling (the client clears the buttons in the member stores' run, ours before it, and loads the model's address before the font manager for Add) |
 | `app/client/ui_login.cpp:930` | `LoginInterface::Unknown_5AEA60` | mention | NOT EXACT (0x5ACB80, its note above it). 0x5ADA50 (slot +0x60's first call: the welcome speech and the step changes) reads the view's and the task's members through inline getters: they spend the inline budget, so the string's _Tidy and _Eos stay out of line as in the client. Slot +0x68 takes its block order from if / else plus break in the account cases (the shared box last); the account expiry b... |

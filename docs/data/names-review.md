@@ -10,7 +10,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 5 | the client names it (a string, RTTI, an assert, `__FILE__`, the thunk order) | 1547 | 658 |
 | 4 | unused | 0 | 0 |
 | 3 | two models agree, and the name follows the conventions | 6337 | 0 |
-| 2 | one namer's description of what it is or does | 6458 | 3226 |
+| 2 | one namer's description of what it is or does | 6462 | 3226 |
 | 1 | does not describe: a placeholder, a filler name (untagged declarations score 1 too: declcensus.py) | 18767 | 5254 |
 
 ## For review (score 3 and below)
@@ -21743,6 +21743,10 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `Specials` | `app/client/ui_item_examination_specials.h:53` | builder |
 | 2 | `ui_item_examination_title.h` | `app/client/ui_item_examination_title.h:6` | d24: header name assumed from the client's ui_item_examination_title.cpp |
 | 2 | `UI_CLOSED` | `app/client/ui_jobs.cpp:47` | builder: the assert's |
+| 2 | `Refresh_Job_List` | `app/client/ui_jobs.cpp:802` | builder: a layer over 0x5A3AF0 (budget device) |
+| 2 | `self` | `app/client/ui_jobs.cpp:802` | builder: parameter of Refresh_Job_List |
+| 2 | `Refresh_Job_List_After_Delete` | `app/client/ui_jobs.cpp:803` | builder: four dead size() reads cut 0x5A3AF0 out of line (lever (d)) |
+| 2 | `self` | `app/client/ui_jobs.cpp:803` | builder: parameter of Refresh_Job_List_After_Delete |
 | 2 | `where` | `app/client/ui_jobs.cpp:815` | builder |
 | 2 | `Type` | `app/client/ui_jobs.h:41` | its style's name |
 | 2 | `Activate` | `app/client/ui_jobs.h:55` | d24: override of the NAME 5 virtual |
