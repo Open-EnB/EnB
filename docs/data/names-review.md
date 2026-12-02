@@ -10,7 +10,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 5 | the client names it (a string, RTTI, an assert, `__FILE__`, the thunk order) | 1547 | 658 |
 | 4 | unused | 0 | 0 |
 | 3 | two models agree, and the name follows the conventions | 6337 | 0 |
-| 2 | one namer's description of what it is or does | 6508 | 3226 |
+| 2 | one namer's description of what it is or does | 6509 | 3226 |
 | 1 | does not describe: a placeholder, a filler name (untagged declarations score 1 too: declcensus.py) | 18767 | 5251 |
 
 ## For review (score 3 and below)
@@ -20427,6 +20427,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `Self` | `app/client/mouse_targeting.h:38` | 0x7B7880 records its priority apart |
 | 2 | `Mouse` | `app/client/mouse_targeting.h:41` | what it holds |
 | 2 | `TargetPriority` | `app/client/mouse_targeting.h:43` | what it holds |
+| 2 | `entry_section` | `app/client/mv3dsnd.cpp:155` | builder: the section name built as section "\\" entry; 248 bytes from the client frame (slots 0x4C / 0x144) |
 | 2 | `MeshSoundClass` | `app/client/mv3dview.h:30` | d24: class-from-file (D24) for meshsnd.cpp |
 | 2 | `mesh` | `app/client/mv3dview.h:35` | builder: parameter of Start |
 | 2 | `Loop` | `app/client/mv3dview.h:43` | the INI entry's |
