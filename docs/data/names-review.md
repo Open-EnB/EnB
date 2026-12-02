@@ -10,8 +10,8 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 5 | the client names it (a string, RTTI, an assert, `__FILE__`, the thunk order) | 1547 | 658 |
 | 4 | unused | 0 | 0 |
 | 3 | two models agree, and the name follows the conventions | 6337 | 0 |
-| 2 | one namer's description of what it is or does | 6468 | 3226 |
-| 1 | does not describe: a placeholder, a filler name (untagged declarations score 1 too: declcensus.py) | 18767 | 5253 |
+| 2 | one namer's description of what it is or does | 6472 | 3226 |
+| 1 | does not describe: a placeholder, a filler name (untagged declarations score 1 too: declcensus.py) | 18763 | 5251 |
 
 ## For review (score 3 and below)
 
@@ -3210,7 +3210,6 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown_7AAED0` | `app/client/galaxy_map_render.cpp:563` | untagged neutral name |
 | 1 | `Unknown_7A83D0` | `app/client/galaxy_map_render.cpp:720` | untagged neutral name |
 | 1 | `Unknown_496110` | `app/client/galaxy_map_render.cpp:803` | untagged neutral name |
-| 1 | `Unknown_7AB6D0` | `app/client/galaxy_map_render.cpp:895` | untagged neutral name |
 | 1 | `Unknown_7A5400` | `app/client/galaxy_map_render.cpp:895` | untagged neutral name |
 | 1 | `Unknown_7A9500` | `app/client/galaxy_map_render.cpp:913` | untagged neutral name |
 | 1 | `Unknown_7AAB60` | `app/client/galaxy_map_render.cpp:955` | untagged neutral name |
@@ -3223,11 +3222,11 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown24` | `app/client/galaxy_map_render.cpp:1317` | untagged neutral name |
 | 1 | `Unknown450` | `app/client/galaxy_map_render.cpp:1351` | untagged neutral name |
 | 1 | `Unknown_6D88F0` | `app/client/galaxy_map_render.cpp:1352` | untagged neutral name |
-| 1 | `Unknown10` | `app/client/galaxy_map_render.cpp:1375` | untagged neutral name |
 | 1 | `Unknown_7A54F0` | `app/client/galaxy_map_render.cpp:1410` | untagged neutral name |
 | 1 | `Unknown_7AD090` | `app/client/galaxy_map_render.cpp:1523` | untagged neutral name |
 | 1 | `Unknown_6CE7D0` | `app/client/galaxy_map_render.cpp:1565` | untagged neutral name |
 | 1 | `Unknown0C` | `app/client/galaxy_map_render.cpp:1600` | untagged neutral name |
+| 1 | `Unknown10` | `app/client/galaxy_map_render.cpp:1603` | untagged neutral name |
 | 1 | `Unknown_7B3F00` | `app/client/galaxy_map_render.cpp:1689` | untagged neutral name |
 | 1 | `Unknown_497300` | `app/client/galaxy_map_render.cpp:1689` | untagged neutral name |
 | 1 | `Unknown_7ADF80` | `app/client/galaxy_map_render.cpp:1930` | what it computes |
@@ -3246,9 +3245,6 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `on` | `app/client/galaxy_map_render.h:236` | neutral |
 | 1 | `Unknown_7AAED0` | `app/client/galaxy_map_render.h:236` | untagged neutral name |
 | 1 | `GalaxyMapRenderSectorClass` | `app/client/galaxy_map_render.h:246` | what it holds |
-| 1 | `systems` | `app/client/galaxy_map_render.h:258` | what it finds; 0x7A5400's |
-| 1 | `explored` | `app/client/galaxy_map_render.h:258` | what it finds; 0x7A5400's |
-| 1 | `Unknown_7AB6D0` | `app/client/galaxy_map_render.h:258` | untagged neutral name |
 | 1 | `map` | `app/client/galaxy_map_render.h:259` | neutral: parameter of Update_Position |
 | 1 | `offset` | `app/client/galaxy_map_render.h:259` | neutral: parameter of Update_Position |
 | 1 | `position` | `app/client/galaxy_map_render.h:259` | neutral: parameter of Update_Position |
@@ -15517,13 +15513,13 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `unknown3c` | `app/common/galaxy_map.h:200` | untagged neutral name |
 | 1 | `Name` | `app/common/galaxy_map.h:204` | a string on the wire (Read_String) |
 | 1 | `Unknown24` | `app/common/galaxy_map.h:216` | untagged neutral name |
+| 1 | `Unknown10` | `app/common/galaxy_map.h:221` | untagged neutral name |
 | 1 | `Set` | `app/common/galaxy_map.h:222` | as the system's |
 | 1 | `hash_id` | `app/common/galaxy_map.h:222` | as the system's |
 | 1 | `name` | `app/common/galaxy_map.h:222` | as the system's |
 | 1 | `unknown10` | `app/common/galaxy_map.h:222` | untagged neutral name |
 | 1 | `unknown24` | `app/common/galaxy_map.h:222` | untagged neutral name |
 | 1 | `unknown28` | `app/common/galaxy_map.h:222` | untagged neutral name |
-| 1 | `Unknown10` | `app/common/galaxy_map.h:226` | untagged neutral name |
 | 1 | `Name` | `app/common/galaxy_map.h:227` | a string on the wire, as the system's |
 | 1 | `Set` | `app/common/galaxy_map.h:243` | as the system's |
 | 1 | `unknown0c` | `app/common/galaxy_map.h:243` | untagged neutral name |
@@ -19859,6 +19855,9 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `map` | `app/client/galaxy_map_render.h:232` | builder: the FAIL_IF's |
 | 2 | `Data` | `app/client/galaxy_map_render.h:238` | what it holds |
 | 2 | `Sectors` | `app/client/galaxy_map_render.h:239` | what it holds |
+| 2 | `Attach_To_System` | `app/client/galaxy_map_render.h:258` | builder; was Unknown_7AB6D0: finds the sector's system, adds itself to its Sectors, sets its colour; explored is 0x7A5400's |
+| 2 | `systems` | `app/client/galaxy_map_render.h:258` | builder: parameter of Attach_To_System |
+| 2 | `explored` | `app/client/galaxy_map_render.h:258` | builder: parameter of Attach_To_System |
 | 2 | `Data` | `app/client/galaxy_map_render.h:267` | what it holds |
 | 2 | `Gates` | `app/client/galaxy_map_render.h:268` | what it holds |
 | 2 | `Name` | `app/client/galaxy_map_render.h:270` | the string template |
@@ -22784,6 +22783,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `Create` | `app/common/galaxy_map.h:201` | what it does |
 | 2 | `HashID` | `app/common/galaxy_map.h:203` | Get_Hash_ID's |
 | 2 | `GalaxyMapSectorClass` | `app/common/galaxy_map.h:212` | galaxy_map.cpp's 'Sectors.find(sector->Get_Hash_ID())' |
+| 2 | `Get_System_ID` | `app/common/galaxy_map.h:221` | builder: the key into the render map's systems |
 | 2 | `Create` | `app/common/galaxy_map.h:223` | as the system's |
 | 2 | `HashID` | `app/common/galaxy_map.h:225` | Get_Hash_ID's |
 | 2 | `GalaxyMapGateClass` | `app/common/galaxy_map.h:233` | galaxy_map.cpp's 'Gates.find(gate->Get_Hash_ID())' |

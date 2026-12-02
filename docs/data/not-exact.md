@@ -7,7 +7,7 @@ comment. The function is the next signature after a comment at column 0, otherwi
 above the line (best effort: check the line). Regenerate with `python tools/re/notexact.py`;
 edit the comments in the code, not this file.
 
-201 entries in 113 files.
+200 entries in 113 files.
 
 | File:line | Function | Form | Comment |
 |---|---|---|---|
@@ -54,7 +54,6 @@ edit the comments in the code, not this file.
 | `app/client/frameint.cpp:196` | `FrameInterfaceClass::Unknown_60` | mention | NOT EXACT (D64): not byte-exact (attempts.py show 0x53EB00) |
 | `app/client/gadget.cpp:438` | `GadgetClass::Process_Input` | marker | NOT EXACT 0x65F780: shape / order (masked residue 13 rows, 0x101/0x102 inline instead of after 0x42EC60 and the client's second cmp ax,bp in both Up tests; written from the client's 0x65F780 for the proof-of-concept client: the input's next event to the manager's gadgets: the held gadget first, then every gadget under the pointer) |
 | `app/client/galaxy_map_render.cpp:823` | `GalaxyMapRendererClass::Unknown_7A8B70` | marker | NOT EXACT: inline budget (masked residue 77 rows): the iterator loops are for loops (the system render released before Next), the sector remove branch continues (its render released inline), the insert converts render (0x7AF200 out of line), 7 dead sums at the end (D272) give the client's registers (0 in ebp, this in ebx); left: ours inlines the sector insert's ~RefCountPtr<GalaxyMapRenderItemClas... |
-| `app/client/galaxy_map_render.cpp:1370` | `GalaxyMapRenderSectorClass::Unknown_7AB6D0` | marker | NOT EXACT: order-only (the frame is the client's with the colour at function scope; the key's copy and the iterator sit in each other's slots) |
 | `app/client/galaxy_map_render.cpp:1699` | `GalaxyMapRenderGateClass::Unknown_7AD090` | marker | NOT EXACT: inline-budget (the client inlines name's ~RefCountPtr and so keeps the pointer in esi; ours calls it); the matrix (identity, Set_Translation, Rotate_Z(s, c)), the branch order and '!line' are the client's |
 | `app/client/galaxy_map_render.cpp:2019` | `GalaxyMapRenderGateClass::Get_Near_Sector` | mention | NOT EXACT (0x7A8B70 and others) is listed in docs/data/attempts.csv (inline budgets in the long members, 0x7A8B70 above all, and three order-only residues). GalaxyMapRenderGateClass's constructor 0x7AC870 stays out of line in its one caller, Create_Item<GalaxyMapRenderGateClass> 0x7B0E10 (`new T(data)`, non-null branch), without a pragma (BD5: identical object without it); Create_Item returns fals... |
 | `app/client/gauge3d.cpp:163` | `Gauge3DClass::Gauge3DClass` | marker | NOT EXACT 0x6D9980: 0.83, order-only: the client pushes both of G_ASSERT's strings before storing Size.Y; ours stores between them |
