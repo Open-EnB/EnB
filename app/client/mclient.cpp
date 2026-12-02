@@ -239,31 +239,27 @@ void MovieClientClass::Load_Movie(const char *filename)
 	WWAudioClass::Get_Instance()->Set_Sound_Effects_Volume(1.0f);
 }
 
-// NOT EXACT: functional (M1): register and stack allocation, the client holds this in esi and lays the matrix over the saved flags (two forms; attempts.py show 0x7ECDC0)
 // 0x7ECDC0
 void MovieClientClass::Render()
 {
 	ThreadClass::Switch_Thread();
 	if (View->Unknown172) {
+		bool draw_triangles = true;		// NAME 2 builder; was on: what View->Render is told (false while Unknown1158 counts frames)
 		bool triangles = DX8Wrapper::_Is_Triangle_Draw_Enabled();
 		bool sorted_triangles = SortingRendererClass::_Is_Triangle_Draw_Enabled();
-		bool on = true;
 		if (Unknown1158) {
 			DX8Wrapper::_Enable_Triangle_Draw(false);
 			SortingRendererClass::_Enable_Triangle_Draw(false);
-			on = false;
+			draw_triangles = false;
 		}
-		View->Render(on);
+		View->Render(draw_triangles);
 		if (Unknown1158) {
 			Unknown1158--;
 			DX8Wrapper::_Enable_Triangle_Draw(triangles);
 			SortingRendererClass::_Enable_Triangle_Draw(sorted_triangles);
 			TextureLoader::Flush_Pending_Load_Tasks();
 		}
-		RenderObjClass *camera = ListenerCamera;
-		if (camera == NULL) {
-			camera = View->Unknown_54();
-		}
+		RenderObjClass *camera = (ListenerCamera != NULL) ? ListenerCamera : View->Unknown_54();		// NAME 2 builder
 		if (camera != NULL) {
 			Matrix3D tm = camera->Get_Transform();
 			if (camera->Class_ID() == RenderObjClass::CLASSID_CAMERA) {

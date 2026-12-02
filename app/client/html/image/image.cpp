@@ -24,20 +24,20 @@ int HtmlImageClass::Set_Data(char *data, int length)
 	return(0);
 }
 
-// NOT EXACT: 0x76E610, functional (D64): the client builds dest at x, y and subtracts the clip origin in place after
-// the second Get_Width / Get_Height pair (frame order); no form tried matches (see attempts.csv)
+// 0x76E610
 bool HtmlImageClass::Draw(Surface *surface, int x, int y, int clipx, int clipy, int clipw, int cliph)
 {
 	if (Surf == NULL)
 		return(false);
 
-	Rect dest(x - clipx, y - clipy, Surf->Get_Width(), Surf->Get_Height());
+	Rect dest(x, y, Surf->Get_Width(), Surf->Get_Height());		// NAME 2 builder
 	Rect source(0, 0, Surf->Get_Width(), Surf->Get_Height());
+	Rect clip(clipx, clipy, clipw, cliph);		// NAME 2 builder
 	Rect sclip = source;
-	surface->Blit_From(Rect(clipx, clipy, clipw, cliph), dest, *Surf, sclip, source, false);
+	dest -= Point2D(clipx, clipy);
+	surface->Blit_From(clip, dest, *Surf, sclip, source, false);
 	return(true);
 }
-
 
 
 

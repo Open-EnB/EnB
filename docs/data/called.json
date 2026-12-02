@@ -825,6 +825,9 @@
 "?Flush_DX8_Resource_Manager@DX8Wrapper@@SAXI@Z": [
 "0x926E40"
 ],
+"?Flush_Pending_Load_Tasks@TextureLoader@@SAXXZ": [
+"0x9497B0"
+],
 "?Flush_Playlist@WWAudioClass@@QAEXXZ": [
 "0x9F0B80"
 ],
@@ -1838,6 +1841,9 @@
 ],
 "?String@CRC@@SAKPBDK@Z": [
 "0x9D4840"
+],
+"?Switch_Thread@ThreadClass@@SAXXZ": [
+"0x9DF050"
 ],
 "?Sync@WW3D@@SAXI@Z": [
 "0x918200"
@@ -3572,6 +3578,12 @@
 ],
 "data:?_DirtyList@GClass@@2V?$DynamicVectorClass@PAVGClass@@@@A": [
 "0xBE3A18"
+],
+"data:?_EnableTriangleDraw@DX8Wrapper@@1_NA": [
+"0xBB9C40"
+],
+"data:?_EnableTriangleDraw@SortingRendererClass@@0_NA": [
+"0xBBB5D0"
 ],
 "data:?_Facsav@?$_Tidyfac@V?$ctype@D@std@@@std@@0PAV?$ctype@D@2@A": [
 "0xBE5674"
