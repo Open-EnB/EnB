@@ -36,7 +36,7 @@ void SkillAbilityDataPeekClass::Attach(DeltaContainer *root)
 	if (root && Name.Get_String()[0]) {
 		const AuxDataName &name = Name;
 		LookupClass *lookup = root->Get_Lookup();
-		DeltaClass *d = lookup->Find(name);
+		DeltaItem *d = lookup->Find(name);  // NAME 1 neutral [d]
 		if (d) {
 			List = d->As_Container();
 			if (List) {
@@ -53,7 +53,7 @@ bool SkillAbilityDataPeekClass::Unknown_813B00()
 	if (!List) {
 		return(false);
 	}
-	return(List->Unknown70 > 1);
+	return(List->ChangeState > DELTA_APPLIED);
 }
 
 // 0x813B30
@@ -63,7 +63,7 @@ bool SkillAbilityDataPeekClass::Unknown_813B30(int ability)
 	if (!d) {
 		return(false);
 	}
-	return(d->Unknown70 > 1);
+	return(d->ChangeState > DELTA_APPLIED);
 }
 
 // 0x813B70
@@ -152,7 +152,7 @@ DeltaContainer *SkillAbilityDataPeekClass::Get_Ability(int ability)
 	Status = 2;
 	if (!List) return(0);
 	if ((unsigned int)ability >= Count) return(0);
-	DeltaClass *dskill = List->Children[ability];
+	DeltaItem *dskill = List->Children[ability];  // NAME 2 builder [dskill]
 
 
 
@@ -160,14 +160,14 @@ DeltaContainer *SkillAbilityDataPeekClass::Get_Ability(int ability)
 	DeltaContainer *dcont = dskill->As_Container();
 
 	FAIL_IF(!dcont) return(0);
-	if (dcont->Unknown70) {
-		Status = (dcont->Unknown70 > 1) ? 0 : 1;
+	if (dcont->ChangeState) {
+		Status = (dcont->ChangeState > DELTA_APPLIED) ? 0 : 1;
 	}
 	return(dcont);
 }
 
 // 0x813F40
-DeltaClass *SkillAbilityDataPeekClass::Get_Field(int ability, int field)
+DeltaItem *SkillAbilityDataPeekClass::Get_Field(int ability, int field)  // NAME 2 builder [ability, field]
 {
 	Status = 2;
 	int index = Fields[field];
@@ -178,15 +178,15 @@ DeltaClass *SkillAbilityDataPeekClass::Get_Field(int ability, int field)
 	if (!dcont) {
 		return(0);
 	}
-	DeltaClass *dskill = dcont->Children[index];
+	DeltaItem *dskill = dcont->Children[index];  // NAME 2 builder [dskill]
 
 
 	FAIL_IF(!dskill) {
 		Status = 2;
 		return(0);
 	}
-	if (dskill->Unknown70) {
-		Status = (dskill->Unknown70 > 1) ? 0 : 1;
+	if (dskill->ChangeState) {
+		Status = (dskill->ChangeState > DELTA_APPLIED) ? 0 : 1;
 		return(dskill);
 	}
 	Status = 2;
@@ -206,7 +206,7 @@ void SkillAbilityDataPeekClass::Update_Fields()
 {
 	for (int f = 0; f < 7; f++) Fields[f] = -1;
 	if (List) {
-		DeltaClass *dskill = List->Children[0];
+		DeltaItem *dskill = List->Children[0];  // NAME 2 builder [dskill]
 
 
 		FAIL_IF(!dskill) return;

@@ -388,7 +388,7 @@ bool HeightMapClass::Cast_AABox(AABoxCollisionTestClass &boxtest)
 	return hit;
 }
 
-// NOT EXACT: frame (0xAC, the client 0xB0: it keeps tmax_y and the Min on the x87 (ours in memory); 66 masked rows; attempts.csv 0x4647C0)
+// NOT EXACT 0x4647C0: frame (0xAC, the client 0xB0: it keeps tmax_y and the Min on the x87 (ours in memory); 66 masked rows; attempts.csv 0x4647C0)
 bool HeightMapClass::Cast_Ray(RayCollisionTestClass &raytest)
 {
 	bool hit = false;
@@ -535,7 +535,7 @@ bool HeightMapClass::Cast_Ray(RayCollisionTestClass &raytest)
 	}
 	return hit;
 }
-// NOT EXACT: frame (0x168, the client 0x164: a 4-byte local too many; 12 masked rows; attempts.csv 0x4654E0)
+// NOT EXACT 0x4654E0: frame (0x168, the client 0x164: a 4-byte local too many; 12 masked rows; attempts.csv 0x4654E0)
 bool HeightMapClass::Cast_OBBox(OBBoxCollisionTestClass &boxtest)
 {
 	bool hit = false;

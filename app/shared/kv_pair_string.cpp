@@ -14,7 +14,7 @@
 
 
 
-KVStringPairClass::KVStringPairClass(const char *key, StringValueClass *accessor, bool even, bool odd) :
+KVStringPairClass::KVStringPairClass(const char *key, KVStringAccessorClass *accessor, bool even, bool odd) :  // NAME 2 builder [key 2, accessor 2, even 2, odd 2]
 	KVPairClass(key, even, odd),
 	Accessor(accessor),
 	Unknown10(NULL)

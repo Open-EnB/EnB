@@ -221,7 +221,7 @@ PolicyRuleClass **CompiledPolicyClass::Compile_Rules(const std::vector<PolicyRul
 	}
 	LookupClass *lookup = c->Get_Lookup();
 	for (int id = count - 1; id >= 0; id--) {
-		DeltaClass *delta = lookup->Get_Delta(id);
+		DeltaItem *delta = lookup->Get_Delta(id);  // NAME 2 builder [delta]
 		result[id] = Merge_Rules(result[id], Find_Rule(rules, delta->FullName));
 		if (delta->Parent != 0) {
 			int parent = delta->Parent->Unknown7C;

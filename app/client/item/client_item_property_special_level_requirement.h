@@ -23,7 +23,7 @@
 
 class SpaceClientClass;
 
-class ClientItemPropertySpecialLevelRequirementClass : public ClientItemPropertySpecialClass  // NAME 3 agree qwen+sonnet: class-from-file (D24) for client_item_property_special_level_requirement.cpp (__FILE__ 0xB785C0); table 0xAEE1EC, 0x30 bytes
+class ClientItemPropertySpecialLevelRequirementClass : public ClientItemSpecialProperty  // NAME 3 agree qwen+sonnet: class-from-file (D24) for client_item_property_special_level_requirement.cpp (__FILE__ 0xB785C0); table 0xAEE1EC, 0x30 bytes
 {
 public:
 	enum {																					// NAME 1 [KIND_COMBAT, KIND_EXPLORE, KIND_TRADE, KIND_TOTAL]: the names Kind_Name gives them ('RPGInfo.CombatLevel' ...)

@@ -44,12 +44,12 @@ char *Value_To_String(char *buf, int size, const Vector3 &value);		// 0x4A3750  
 char *Value_To_String(char *buf, int size, const Matrix3D &value);		// 0x4A3850  // NAME 2 builder [buf 2, size 2, value 1]: as the pairs'
 bool String_To_Value(const char *text, Matrix3D *value);					// 0x4A3990  // NAME 2 builder [text 2, value 1]: as the pairs'
 
-// The money pair's are MoneyClass's own (money.cpp: 0x4F0AB0, 0x4F0BE0, 0x4F0640, called from the pair
+// The money pair's are MoneyType's own (money.cpp: 0x4F0AB0, 0x4F0BE0, 0x4F0640, called from the pair
 // 0x4A7600-0x4A7670 with the value pushed: 0x4F0BE0 takes the address of its stack argument as this)
-class MoneyClass;
-const char *Type_Name(MoneyClass);  // NAME 2: describes what it does
-char *Value_To_String(char *buf, int size, MoneyClass value);
-bool String_To_Value(const char *text, MoneyClass *value);
+class MoneyType;
+const char *Type_Name(MoneyType);  // NAME 2: describes what it does
+char *Value_To_String(char *buf, int size, MoneyType value);	// NAME 2 builder
+bool String_To_Value(const char *text, MoneyType *value);	// NAME 2 builder
 
 // The pairs' type names (KVPairTemplateClass<T>::Get_Type_Name: float 0x448580, unsigned int 0x4A8830)
 inline const char *Type_Name(int *) { return "int"; }

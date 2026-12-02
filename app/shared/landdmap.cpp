@@ -494,7 +494,7 @@ static inline void Set_Pair(Vector3 &lo, Vector3 &hi, const Vector3 &v)
 	lo = Vector3(v.X, v.Y, v.Z);
 	hi = Vector3(v.X, v.Y, v.Z + 1.0f);
 }
-// NOT EXACT: frame (0x8C, the client 0x90: the client keeps X on the FPU and Y in a spare slot for the upper point
+// NOT EXACT 0x468920: frame (0x8C, the client 0x90: the client keeps X on the FPU and Y in a spare slot for the upper point
 // instead of reloading them, and holds the cell counter in memory; masked residue 138 -> 45 rows, 20 with registers
 // masked). The corner indices are 16-bit products (imul bx, di); the position is copied as a POD (integer moves)
 // and the corner picked through an if-chain on k (an inlined accessor, the client's own shape)
@@ -591,5 +591,5 @@ void DisplacementMapLandClass::Unknown_468D50(void)
 **	around eight points 0x468BE0 (six float extremes, the centre through float locals, fabs), the buffers' builder
 **	0x467A50 (16-bit index products, a D3DX vertex struct, each lock pointer in its own block), the box against the
 **	side planes 0x468760 (one test per axis, the far corner a D3DXVECTOR4, the sums as the client adds them). Functional,
-**	NOT EXACT (Matrox only, never run): the draw's helpers 0x468240, 0x468920 (0x468D50 and the draw 0x466F60 are exact).
+**	NOT EXACT (0x468240, Matrox only, never run): the draw's helpers 0x468240, 0x468920 (0x468D50 and the draw 0x466F60 are exact).
 */

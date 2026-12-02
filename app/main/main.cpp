@@ -99,3 +99,8 @@ int On_Close(int unknown, int unknown2)	// NAME 3 agree qwen+sonnet; was Unknown
 **	first; the update re-placed this object's changed functions first fit, so retail's order here is not the
 **	full link's). main_client.cpp alone compiles to nothing (#ifdef MAIN_CPP).
 */
+// NOT EXACT 0x4442C0: <iostream>'s ios_base::Init initialiser compiled into this object (`_$E`; D240 entry)
+// NOT EXACT 0x444380: ios_base::Init's atexit destructor (`_$E`; D240 entry)
+// NOT EXACT 0x445260: <iostream>'s _Winit initialiser (`_$E`; D240 entry: ours emits it before WinMain's slot)
+// NOT EXACT 0x445300: _Winit's atexit destructor (`_$E`; D240 entry)
+// NOT EXACT 0x445540: <string>'s guarded static (std::ctype<unsigned short>::id, guard 0xC416FC) closing the object (D240 entry)

@@ -11,16 +11,16 @@
 class LookupBuilderClass : public DeltaVisitorClass  // NAME 2: describes what it does
 {
 public:
-	LookupBuilderClass(LookupClass *lookup, std::map<const char *, DeltaClass *> &map) :
+	LookupBuilderClass(LookupClass *lookup, std::map<const char *, DeltaItem *> &map) :  // NAME 2 builder [lookup 2, map 2]
 		Lookup(lookup),
 		Map(&map)
 	{
 	}
 	virtual void Visit(DeltaContainer *delta);		// 0x4AC560
-	virtual void Visit(DeltaClass *delta);					// 0x4AC3B0
+	virtual void Visit(DeltaItem *delta);					// 0x4AC3B0  // NAME 2 builder [delta 2]
 
 	LookupClass *Lookup;										// +0x04  // NAME 2: describes what it does
-	std::map<const char *, DeltaClass *> *Map;			// +0x08  // NAME 2 [Map]: describes what it does
+	std::map<const char *, DeltaItem *> *Map;			// +0x08  // NAME 2 [Map]: describes what it does
 };
 
 LookupClass::LookupClass(DeltaContainer *owner)
@@ -29,7 +29,7 @@ LookupClass::LookupClass(DeltaContainer *owner)
 	owner->Accept(builder);
 }
 
-void LookupBuilderClass::Visit(DeltaClass *delta)
+void LookupBuilderClass::Visit(DeltaItem *delta)  // NAME 2 builder [delta 2]
 {
 	Lookup->Entries.push_back(delta);
 	(*Map)[delta->FullName.Get_Rest().Get_String()] = delta;
@@ -62,7 +62,7 @@ void LookupBuilderClass::Visit(DeltaContainer *delta)
 
 
 
-DeltaClass *LookupClass::Get_Delta(int index) const
+DeltaItem *LookupClass::Get_Delta(int index) const  // NAME 2 builder [index]
 {
 	G_ASSERT(Is_Valid_Index(index));
 	if (!Is_Valid_Index(index)) {
@@ -79,7 +79,7 @@ bool LookupClass::Is_Set(int index) const
 	if (!Is_Valid_Index(index)) {
 		return false;
 	}
-	return Entries[index]->Unknown70 != 0;
+	return Entries[index]->ChangeState != DELTA_UNSET;
 }
 
 
@@ -91,7 +91,7 @@ bool LookupClass::Is_Changed(int index) const
 	if (!Is_Valid_Index(index)) {
 		return false;
 	}
-	return Entries[index]->Unknown70 > 1;
+	return Entries[index]->ChangeState > DELTA_APPLIED;
 }
 
 
@@ -99,30 +99,30 @@ bool LookupClass::Is_Changed(int index) const
 
 
 
-DeltaClass *LookupClass::Find(const AuxDataName &name)
+DeltaItem *LookupClass::Find(const AuxDataName &name)  // NAME 2 builder [name]
 {
 	G_ASSERT(!name.Is_Wildcard());
-	std::map<const char *, DeltaClass *>::iterator i = Unknown10.find(name.Get_String());
+	std::map<const char *, DeltaItem *>::iterator i = Unknown10.find(name.Get_String());  // NAME 1 neutral [i]
 	if (i == Unknown10.end()) return 0;
 	return (*i).second;
 }
 bool LookupClass::Is_Set(const AuxDataName &name) const
 {
 	G_ASSERT(!name.Is_Wildcard());
-	std::map<const char *, DeltaClass *>::const_iterator i = Unknown10.find(name.Get_String());
+	std::map<const char *, DeltaItem *>::const_iterator i = Unknown10.find(name.Get_String());  // NAME 1 neutral [i]
 	if (i == Unknown10.end() || (*i).second == 0) {
 		return false;
 	}
-	return (*i).second->Unknown70 != 0;
+	return (*i).second->ChangeState != DELTA_UNSET;
 }
 bool LookupClass::Is_Changed(const AuxDataName &name) const
 {
 	G_ASSERT(!name.Is_Wildcard());
-	std::map<const char *, DeltaClass *>::const_iterator i = Unknown10.find(name.Get_String());
+	std::map<const char *, DeltaItem *>::const_iterator i = Unknown10.find(name.Get_String());  // NAME 1 neutral [i]
 	if (i == Unknown10.end() || (*i).second == 0) {
 		return false;
 	}
-	return (*i).second->Unknown70 > 1;
+	return (*i).second->ChangeState > DELTA_APPLIED;
 }
 
 

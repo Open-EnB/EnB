@@ -2,7 +2,7 @@
 // The mission classes (MissionStage, Mission); aux_roots_player.h includes it back in its place.
 // Included back in its place (aux_roots.h; Hull's in aux_roots_send.h); the family headers (aux_<family>.h) include
 // it first, in the order the client's objects number the classes (auxroots.py SPLITS).
-// NOT EXACT (D42) where aux_roots.h is.
+// Generated functional (D42) as aux_roots.h is: a generated function not byte-exact is marked on its own address line.
 // NAME 1 [aux_roots_mission.h]: provisional file name (the client's headers are not named by any string)
 
 #if defined(_MSC_VER)
@@ -20,7 +20,7 @@ class DeltaMissionStage : public DeltaContainer
 {
 public:
 #if defined(AUX_ROOTS_ALL) || defined(AUX_CTORS_MISSION)
-	DeltaMissionStage(const char *name) :
+	DeltaMissionStage(const char *name) :	// NAME 5 thunk A [name 2]
 		DeltaContainer(name),
 		Text("Text", ""),
 		IsTimed("IsTimed")
@@ -29,10 +29,10 @@ public:
 		Add(&IsTimed);
 	}
 #else
-	DeltaMissionStage(const char *name);
+	DeltaMissionStage(const char *name);	// NAME 5 thunk A [name 2]
 #endif
 
-	DeltaString Text;	// +0x9C
+	DeltaString Text;	// +0x9C  // NAME 5 string: the aux tree's field name
 	DeltaTemplateClass<bool> IsTimed;	// +0x124
 };
 
@@ -41,14 +41,14 @@ public:
 class DeltaMission : public DeltaContainer
 {
 public:
-	DeltaMission(const char *name);	// 0x753DF0
+	DeltaMission(const char *name);	// 0x753DF0	// NAME 5 thunk A [name 2]
 
 	DeltaTemplateClass<int> ID;	// +0x9C
-	DeltaString Name;	// +0x124
-	DeltaString Summary;	// +0x1AC
-	DeltaString Reward;	// +0x234
-	DeltaString FailureConsequence;	// +0x2BC
-	DeltaString IssuingFaction;	// +0x344
+	DeltaString Name;	// +0x124  // NAME 5 string: the aux tree's field name
+	DeltaString Summary;	// +0x1AC  // NAME 5 string: the aux tree's field name
+	DeltaString Reward;	// +0x234  // NAME 5 string: the aux tree's field name
+	DeltaString FailureConsequence;	// +0x2BC  // NAME 5 string: the aux tree's field name
+	DeltaString IssuingFaction;	// +0x344  // NAME 5 string: the aux tree's field name
 	DeltaTemplateClass<bool> IsTimed;	// +0x3CC
 	DeltaTemplateClass<DurationClass> ExpirationTime;	// +0x458
 	DeltaTemplateClass<int> StartTime;	// +0x4E8
@@ -59,7 +59,7 @@ public:
 	DeltaTemplateClass<bool> IsFullyVisible;	// +0x790
 	DeltaTemplateClass<int> StageCount;	// +0x818
 	DeltaTemplateClass<int> Stage;	// +0x8A0
-	DeltaItemArrayClass<DeltaMissionStage> Stages;	// +0x928
+	DeltaItemArrayClass<DeltaMissionStage> Stages;	// +0x928  // NAME 5 string: the aux tree's field name
 	DeltaTemplateClass<DurationClass> StageExpirationTime;	// +0x9C8
 	DeltaTemplateClass<bool> HasGivenNewMissionMessage;	// +0xA58
 };

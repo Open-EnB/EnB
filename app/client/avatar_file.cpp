@@ -70,14 +70,14 @@ int __stdcall Unknown_78D450(const unsigned char *data, unsigned int size)
 }
 
 // 0x78D480
-void AvatarFileClass::Load_Avatar(int slot, LoginCharacterClass *character, AvatarDescriptionClass *avatar, ShipCustDescClass *ship, LoginNameDataClass *name)
+void AvatarFileClass::Load_Avatar(int slot, CharacterInfoClass *character, AvatarDescriptionClass *avatar, ShipCustomizationDesc *ship, LoginNameDataClass *name)	// NAME 2 builder [character 2, name 2]
 {
 	int size = avatar->Get_Short_Size() + ship->Get_Short_Size() + name->Get_Encoded_Size();
 	LinearBuffer buffer(size, 0x400);
 	StringClass path;
 	RawFileClass file;
 
-	*character = LoginCharacterClass();
+	*character = CharacterInfoClass();
 	if (Get_File_Name(slot, path)) {
 		file.Open(path, RawFileClass::READ);
 		if (file.Is_Open()) {
@@ -105,7 +105,7 @@ void AvatarFileClass::Load_Avatar(int slot, LoginCharacterClass *character, Avat
 
 
 // 0x78D8A0
-void AvatarFileClass::Save_Avatar(int slot, AvatarDescriptionClass *avatar, ShipCustDescClass *ship, LoginNameDataClass *name) {
+void AvatarFileClass::Save_Avatar(int slot, AvatarDescriptionClass *avatar, ShipCustomizationDesc *ship, LoginNameDataClass *name) {	// NAME 2 builder [avatar 2, ship 2, name 2]
 	StringClass path;
 	int size = avatar->Get_Short_Size() + ship->Get_Short_Size() + name->Get_Encoded_Size();
 	LinearBuffer buffer(size, 0x400);
@@ -132,7 +132,7 @@ void AvatarFileClass::Delete_Avatar(int slot)
 {
 	StringClass path;
 	RawFileClass file;
-	int size = AvatarDescriptionClass().Get_Short_Size() + ShipCustDescClass().Get_Short_Size() + LoginNameDataClass().Get_Encoded_Size();
+	int size = AvatarDescriptionClass().Get_Short_Size() + ShipCustomizationDesc().Get_Short_Size() + LoginNameDataClass().Get_Encoded_Size();	// NAME 2 builder
 
 	if (Get_File_Name(slot, path)) {
 		file.Open(path, RawFileClass::READ | RawFileClass::WRITE);

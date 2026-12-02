@@ -112,7 +112,7 @@ public:
 
 
 
-	// NOT EXACT: shape (explain.py), two registers swapped in the inlined hashtable destructor and one EH state store more in ours (0x4EAFB0)
+	// NOT EXACT 0x4EAFB0: shape (explain.py), two registers swapped in the inlined hashtable destructor and one EH state store more in ours (0x4EAFB0)
 	virtual ~DefinitionManagerClass()
 	{
 		Free_Unused();

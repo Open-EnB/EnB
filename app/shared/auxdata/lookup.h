@@ -23,7 +23,7 @@
 #include <vector>
 #include <map>
 
-class DeltaClass;
+class DeltaItem;
 class DeltaContainer;
 class AuxDataName;
 
@@ -34,15 +34,15 @@ public:
 
 	// The name is the asserts'; the signed/unsigned compare is the client's (jl, then jb).
 	bool Is_Valid_Index(int index) const { return index >= 0 && index < Entries.size(); }
-	DeltaClass *Get_Delta(int index) const;				// 0x4AC850  // NAME 2: describes what it does
-	bool Is_Set(int index) const;				// 0x4AC8D0, the field's Unknown70 != 0	// NAME 3 agree qwen+sonnet; was Unknown_Test_70
-	bool Is_Changed(int index) const;		// 0x4AC960, the field's Unknown70 > 1	// NAME 3 agree qwen+sonnet; was Unknown_Test_70_Above_1
-	DeltaClass *Find(const AuxDataName &name);				// 0x4AC9F0 (no wildcards)  // NAME 2: describes what it does
-	bool Is_Set(const AuxDataName &name) const;			// 0x4ACA90, by name (no wildcards)	// NAME 3 agree qwen+sonnet; was Unknown_Test_70
-	bool Is_Changed(const AuxDataName &name) const;	// 0x4ACB20, by name (no wildcards)	// NAME 3 agree qwen+sonnet; was Unknown_Test_70_Above_1
+	DeltaItem *Get_Delta(int index) const;				// 0x4AC850  // NAME 2 builder [index 2]: describes what it does
+	bool Is_Set(int index) const;				// 0x4AC8D0, the field's ChangeState != DELTA_UNSET (it holds a value)	// NAME 3 agree qwen+sonnet [index 2]; was Unknown_Test_70
+	bool Is_Changed(int index) const;		// 0x4AC960, the field's ChangeState > DELTA_APPLIED (a new value not yet taken up)	// NAME 3 agree qwen+sonnet [index 2]; was Unknown_Test_70_Above_1
+	DeltaItem *Find(const AuxDataName &name);				// 0x4AC9F0 (no wildcards)  // NAME 2 builder [name 2]: describes what it does
+	bool Is_Set(const AuxDataName &name) const;			// NOT EXACT 0x4ACA90 (lookup.cpp's notes), by name (no wildcards)	// NAME 3 agree qwen+sonnet [name 2]; was Unknown_Test_70
+	bool Is_Changed(const AuxDataName &name) const;	// NOT EXACT 0x4ACB20 (lookup.cpp's notes), by name (no wildcards)	// NAME 3 agree qwen+sonnet [name 2]; was Unknown_Test_70_Above_1
 
-	std::vector<DeltaClass *> Entries;					// +0x00 (the name is a guess)  // NAME 2 [Entries]: describes what it does
-	std::map<const char *, DeltaClass *> Unknown10;	// +0x10 the fields by their interned names
+	std::vector<DeltaItem *> Entries;					// +0x00 (the name is a guess)  // NAME 2 [Entries]: describes what it does
+	std::map<const char *, DeltaItem *> Unknown10;	// +0x10 the fields by their interned names  // NAME 1 neutral [Unknown10]
 																// (the key copied to a temporary: an rvalue pointer)
 };
 

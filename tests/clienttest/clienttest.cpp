@@ -330,7 +330,7 @@ static char Fake_Player_Var_Root[0x10];	// SpaceClientClass +0x12C4's entry 0 (I
 static void *Aux_Table[256];
 static void Aux_Age_Slot() { Trace("aux data +0x20 (the age step)"); }
 static void __stdcall Aux_Delete_Slot(unsigned) { Trace("aux data deleted (slot +0x04)"); }
-// slot +0x08, DeltaClass::Accept (the real LookupClass constructor, 0x4AC3B0's walk, calls it with the visitor, one argument popped): the fake has no fields to visit
+// slot +0x08, DeltaItem::Accept (the real LookupClass constructor, 0x4AC3B0's walk, calls it with the visitor, one argument popped): the fake has no fields to visit
 static void __stdcall Aux_Accept_Slot(void *) {}
 const char *Aux_Root_Name(const void *root)
 {
@@ -1551,7 +1551,7 @@ static void Test_Recustomize(SpaceClientClass *client)
 	client->StarbaseView = (UIViewClass *)view;
 	// 129 and 131 are called directly: their cost classes (shipcust / recustomization costs) are stand-ins here, so
 	// the packets can't go through Build and the factory; 133 goes through the connection
-	ShipCustDescClass desc;
+	ShipCustomizationDesc desc;
 	ShipRecustomizationCostClass ship_cost;
 	RecustomizationCostClass avatar_cost;
 	RecustomizeShipStartPacketClass ship_start(1, desc, ship_cost, 2, 3, 4, 5);

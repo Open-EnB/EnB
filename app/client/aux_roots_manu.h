@@ -2,7 +2,7 @@
 // The manufacturing classes (SubCategory, Category, PrimaryCategory, KnownFormula, the lab's root).
 // Included back in its place (aux_roots.h; Hull's in aux_roots_send.h); the family headers (aux_<family>.h) include
 // it first, in the order the client's objects number the classes (auxroots.py SPLITS).
-// NOT EXACT (D42) where aux_roots.h is.
+// Generated functional (D42) as aux_roots.h is: a generated function not byte-exact is marked on its own address line.
 // NAME 1 [aux_roots_manu.h]: provisional file name (the client's headers are not named by any string)
 
 #if defined(_MSC_VER)
@@ -34,7 +34,7 @@ public:
 	DeltaSubCategoryClass(const char *name);
 #endif
 
-	DeltaString Name;	// +0x9C
+	DeltaString Name;	// +0x9C  // NAME 5 string: the aux tree's field name
 	DeltaTemplateClass<UnknownB0122CEnum> ID;	// +0x124
 	DeltaTemplateClass<bool> Visible;	// +0x1AC
 };
@@ -59,7 +59,7 @@ public:
 	DeltaCategoryClass(const char *name);
 #endif
 
-	DeltaString Name;	// +0x9C
+	DeltaString Name;	// +0x9C  // NAME 5 string: the aux tree's field name
 	DeltaTemplateClass<int> ID;	// +0x124
 	DeltaItemArrayClass<DeltaSubCategoryClass> Subcategories;	// +0x1AC
 };
@@ -71,7 +71,7 @@ class DeltaPrimaryCategoryClass : public DeltaContainer
 public:
 	DeltaPrimaryCategoryClass(const char *name);	// 0x6FB1E0
 
-	DeltaString Name;	// +0x9C
+	DeltaString Name;	// +0x9C  // NAME 5 string: the aux tree's field name
 	DeltaItemArrayClass<DeltaCategoryClass> Categories;	// +0x124
 };
 
@@ -80,9 +80,9 @@ public:
 class KnownFormulaData : public DeltaContainer
 {
 public:
-	KnownFormulaData(const char *name);	// 0x6FB760
+	KnownFormulaData(const char *name);	// 0x6FB760	// NAME 5 thunk A [name 2]
 
-	DeltaString ItemName;	// +0x9C
+	DeltaString ItemName;	// +0x9C  // NAME 5 string: the aux tree's field name
 	DeltaTemplateClass<int> ItemID;	// +0x124
 	DeltaTemplateClass<int> TechLevel;	// +0x1AC
 };
@@ -94,19 +94,19 @@ class DeltaManufacturingLabClass : public UnknownRootClass
 public:
 	DeltaManufacturingLabClass(int unknown);
 
-	DeltaString Name;	// +0xA0
+	DeltaString Name;	// +0xA0  // NAME 5 string: the aux tree's field name
 	DeltaTemplateClass<UnknownB013ECEnum> Mode;	// +0x128
 	DeltaTemplateClass<UnknownB01394Enum> Validity;	// +0x1B0
-	DeltaString FailureMessage;	// +0x238
+	DeltaString FailureMessage;	// +0x238  // NAME 5 string: the aux tree's field name
 	DeltaTemplateClass<UnknownB0133CEnum> Difficulty;	// +0x2C0
 	DeltaItemArrayClass<DeltaItemClass> ManufactureTarget;	// +0x348
 	DeltaItemArrayClass<DeltaItemClass> ManufactureComponents;	// +0x3E4
 	DeltaItemArrayClass<DeltaItemClass> ManufactureOverride;	// +0x480
-	DeltaTemplateClass<MoneyClass> NegotiatedCost;	// +0x520
-	DeltaTemplateClass<MoneyClass> BaseCost;	// +0x5B0
+	DeltaTemplateClass<MoneyType> NegotiatedCost;	// +0x520  // NAME 5 string: the aux tree's field name
+	DeltaTemplateClass<MoneyType> BaseCost;	// +0x5B0  // NAME 5 string: the aux tree's field name
 	DeltaItemArrayClass<DeltaPrimaryCategoryClass> PrimaryCategories;	// +0x640
-	DeltaItemArrayClass<KnownFormulaData> KnownFormula;	// +0x6DC
-	DeltaItemArrayClass<KnownFormulaData> PreviousAttempts;	// +0x778
+	DeltaItemArrayClass<KnownFormulaData> KnownFormula;	// +0x6DC  // NAME 5 string: the aux tree's field name
+	DeltaItemArrayClass<KnownFormulaData> PreviousAttempts;	// +0x778  // NAME 5 string: the aux tree's field name
 	DeltaTemplateClass<UnknownB0122CEnum> CurrentItemCategory;	// +0x814
 	DeltaTemplateClass<float> SuccessProbability;	// +0x89C
 	DeltaTemplateClass<float> CriticalSuccessProbability;	// +0x924

@@ -24,7 +24,7 @@ class JobDescriptionPacketClass;
 class JobAcceptReplyPacketClass;
 class LoungeNPCPacketClass;
 class AvatarDescriptionClass;
-class ShipCustDescClass;
+class ShipCustomizationDesc;
 class ShipRecustomizationCostClass;
 class RecustomizationCostClass;
 class LayerClass;

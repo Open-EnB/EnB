@@ -15,7 +15,7 @@
 int DeltaTemplateClass<DurationClass>::UnknownGlobal = DeltaTypeCounter++;
 
 DeltaTemplateClass<DurationClass>::DeltaTemplateClass(const char *name, const DurationClass &value) :
-	DeltaClass(name),
+	DeltaItem(name),
 	Value(value)
 {
 	Unknown04 = UnknownGlobal;
@@ -83,7 +83,7 @@ static KVAccessorClass<unsigned int> *Make_Accessor(DurationClass *duration);  /
 
 void DeltaTemplateClass<DurationClass>::Unknown_00(KVEncoderClass *visitor)
 {
-	visitor->Add_Accessor(Unknown80, Name.Get_String(), Make_Accessor(&Value));
+	visitor->Add_Accessor(EncoderMask, Name.Get_String(), Make_Accessor(&Value));
 }
 
 static KVAccessorClass<unsigned int> *Make_Accessor(DurationClass *duration)
@@ -137,3 +137,4 @@ KVAccessorClass<unsigned int> *DurationAccessorClass::Clone() const
 **	0x4A8990, vtable 0xAEB26C). Not rebuilt yet: 0x4A8060 (vtable 0xAEB13C, statics with atexit,
 **	permstr.cpp 0x4AE1E0).
 */
+// NOT EXACT 0x4A8590: the empty atexit destructor of DurationAccessorClass::Get's function-static zero (compiler-generated `_$E`)

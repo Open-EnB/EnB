@@ -14,8 +14,8 @@ RecustomizeShipStartPacketClass::RecustomizeShipStartPacketClass(PacketClass *ra
 	raw->Get(Unknown1B0);
 }
 
-// ShipCustDescClass's assignment inlined, as 130's 0x8A0380
-RecustomizeShipStartPacketClass::RecustomizeShipStartPacketClass(int unknown1A0, const ShipCustDescClass &desc, const ShipRecustomizationCostClass &cost, int unknown1A4, int unknown1A8, int unknown1AC, int unknown1B0) :
+// ShipCustomizationDesc's assignment inlined, as 130's 0x8A0380
+RecustomizeShipStartPacketClass::RecustomizeShipStartPacketClass(int unknown1A0, const ShipCustomizationDesc &desc, const ShipRecustomizationCostClass &cost, int unknown1A4, int unknown1A8, int unknown1AC, int unknown1B0) :	// NAME 1 neutral [unknown1A0 1, desc 2, cost 2, unknown1A4 1, unknown1A8 1, unknown1AC 1, unknown1B0 1]
 	Unknown1A0(unknown1A0),
 	Unknown1A4(unknown1A4),
 	Unknown1A8(unknown1A8),
@@ -59,9 +59,9 @@ RecustomizeShipDonePacketClass::RecustomizeShipDonePacketClass(PacketClass *raw)
 	raw->Get(Unknown16C);
 }
 
-// ShipCustDescClass's assignment inlined (its out-of-line copy is 0x55D8A0); with it implicit the ship name
+// ShipCustomizationDesc's assignment inlined (its out-of-line copy is 0x55D8A0); with it implicit the ship name
 // union was copied with its first byte apart (shipcust_desc.h)
-RecustomizeShipDonePacketClass::RecustomizeShipDonePacketClass(int unknown16C, const ShipCustDescClass &desc) :
+RecustomizeShipDonePacketClass::RecustomizeShipDonePacketClass(int unknown16C, const ShipCustomizationDesc &desc) :	// NAME 1 neutral [unknown16C 1, desc 2]
 	Unknown16C(unknown16C)
 {
 	Desc = desc;
@@ -189,8 +189,8 @@ int RecustomizeAvatarUpdatePacketClass::Print(char *buffer, int)
 **	* Client 0x89FB50-0x8A14D0 (0x89FB20 is the previous object's guarded static, 0xC416FC; this one's is
 **	  0x8A14D0): RECUSTOMIZE_SHIP_START 129, RECUSTOMIZE_SHIP_DONE 130, RECUSTOMIZE_AVATAR_START 131,
 **	  RECUSTOMIZE_AVATAR_DONE 132 and RECUSTOMIZE_AVATAR_UPDATE 133 in that order. 129-133 written by hand
-**	  (builder P7, 2026-10-27): 129 over a ShipCustDescClass and the 12-int cost object, 130 over a
-**	  ShipCustDescClass, 131 over recustomization_cost.cpp's wire object, 132 / 133 over an
+**	  (builder P7, 2026-10-27): 129 over a ShipCustomizationDesc and the 12-int cost object, 130 over a
+**	  ShipCustomizationDesc, 131 over recustomization_cost.cpp's wire object, 132 / 133 over an
 **	  AvatarDescriptionClass.
 **	* The file name is provisional (no assert names it).
 */

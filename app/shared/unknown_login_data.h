@@ -4,7 +4,7 @@
 **	slot, the module the client links after WWOnline's wnet (0x8C06E0-0x8C1B40, between udp.cpp's
 **	UDP::Wait and WWMath::Init; docs/kernel-map-step9.md 5.1). Both are wire objects (Write /
 **	Read / Get_Size) and the slot is also a key/value object (the visitor names its members).
-**	TicketClass moved here from tsk_game.h, LoginCharacterClass from tsk_login.h (D90 9b).
+**	TicketClass moved here from tsk_game.h, CharacterInfoClass from tsk_login.h (D90 9b).
 */
 
 
@@ -62,11 +62,11 @@ public:
 // A character slot of the login's list (0x90 bytes, vtables 0xB0C560 / 0xB0C55C; LoginTaskClass's
 // destructor destroys five with 0x8C0750). Its assignment is the implicit one (0x7683F0, 0x768CB0).
 // The members' names are the visitor's keys (0x8C0AE0).
-class LoginCharacterClass : public Unknown_PacketDataClass, public DeltaInterfaceClass	// NAME 1: what it holds
+class CharacterInfoClass : public Unknown_PacketDataClass, public DeltaInterfaceClass  // NAME 5 thunk A: binary.md 5.11
 {
 public:
-	LoginCharacterClass();								// 0x8C06E0
-	~LoginCharacterClass();								// 0x8C0750 (stores the vtables: explicit)
+	CharacterInfoClass();								// 0x8C06E0	// NAME 5 thunk A
+	~CharacterInfoClass();								// 0x8C0750 (stores the vtables: explicit)	// NAME 5 thunk A
 	virtual bool Write(LinearBuffer *buffer);		// +0x00 0x8C0770 (vtable 0xB0C560)
 	virtual bool Read(LinearBuffer *buffer);		// +0x04 0x8C0940
 	virtual int Get_Encoded_Size();								// +0x08 0x8C0AC0	// NAME 5 thunk probable; was Get_Size: override of the slot the rows name (0x411CCA)

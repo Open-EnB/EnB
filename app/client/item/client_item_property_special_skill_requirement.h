@@ -23,7 +23,7 @@
 
 class SpaceClientClass;
 
-class ClientItemPropertySpecialSkillRequirementClass : public ClientItemPropertySpecialClass  // NAME 3 agree qwen+sonnet: class-from-file (D24) for client_item_property_special_skill_requirement.cpp (__FILE__ 0xB78430); table 0xAEE104, 0x3C bytes
+class ClientItemPropertySpecialSkillRequirementClass : public ClientItemSpecialProperty  // NAME 3 agree qwen+sonnet: class-from-file (D24) for client_item_property_special_skill_requirement.cpp (__FILE__ 0xB78430); table 0xAEE104, 0x3C bytes
 {
 public:
 	enum RequirementType {																	// NAME 1 [RequirementType, REQUIRED_TO_EQUIP, REQUIRED_TO_ACTIVATE]: the tooltips they select

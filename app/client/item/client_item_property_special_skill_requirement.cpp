@@ -53,7 +53,7 @@ RefCountPtr<ClientItemPropertySpecialSkillRequirementClass> ClientItemPropertySp
 }
 
 ClientItemPropertySpecialSkillRequirementClass::ClientItemPropertySpecialSkillRequirementClass(SpaceClientClass *space_client, int sort_order, const std::string &tooltip, const std::string &skill, int level) :
-	ClientItemPropertySpecialClass(sort_order, tooltip, 0, 1),
+	ClientItemSpecialProperty(sort_order, tooltip, 0, 1),
 	SpaceClient(space_client),
 	Skill(skill),
 	Level(level)

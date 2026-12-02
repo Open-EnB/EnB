@@ -3,62 +3,62 @@
 #include "lookup.h"
 #include "..\g_assert.h"
 int DeltaUnknownGlobal = DeltaTypeCounter++; int DeltaContainer::UnknownGlobal = DeltaTypeCounter++;
-DeltaClass::DeltaClass(const char *name) :
+DeltaItem::DeltaItem(const char *name) :  // NAME 2 builder [name 2]
 	Name(name),
 	FullName(name),
-	Unknown70(0),
+	ChangeState(DELTA_UNSET),
 	Parent(0),
 	Unknown78(0),
 	Unknown7C(0),
-	Unknown80(0x3FF)
+	EncoderMask(0x3FF)
 {
 	Unknown04 = DeltaUnknownGlobal;
 }
 
 
-void DeltaClass::Unknown_18()
+void DeltaItem::Validate()  // NAME 5 thunk confirmed; was Unknown_18
 {
-	Unknown70 = 2;
-	Unknown_40(this);
+	ChangeState = DELTA_CHANGED;
+	On_Validate(this);
 }
 
 
-void DeltaClass::Unknown_1C()
+void DeltaItem::Invalidate()  // NAME 5 thunk confirmed; was Unknown_1C
 {
-	Unknown70 = 0;
-	Unknown_44(this);
+	ChangeState = DELTA_UNSET;
+	On_Invalidate(this);
 }
 
 
-void DeltaClass::Unknown_20()
+void DeltaItem::Unknown_20()  // NAME 1 neutral: Clear_Changed hits this slot but misses DeltaContainer's
 {
-	if (Unknown70 > 1) {
-		Unknown70 = 1;
+	if (ChangeState > DELTA_APPLIED) {
+		ChangeState = DELTA_APPLIED;
 	}
 }
 
-void DeltaClass::Unknown_00(KVEncoderClass *)
+void DeltaItem::Unknown_00(KVEncoderClass *)  // NAME 1 neutral
 {
 }
 
-DeltaContainer *DeltaClass::As_Container()
+DeltaContainer *DeltaItem::As_Container()
 {
 	return 0;
 }
 
-bool DeltaClass::Peek_Inv_Data(LinearBuffer &buf, const DurationClass &base)
+bool DeltaItem::Peek_Inv_Data(LinearBuffer &buf, const DurationClass &base)  // NAME 2 builder [buf, base]
 {
 	if (!Read(buf, base)) {
 		return false;
 	}
-	Unknown_3C(this);
+	On_Read(this);
 	return true;
 }
 
 
-bool DeltaClass::Unknown_0C(LinearBuffer &buf)
+bool DeltaItem::Unknown_0C(LinearBuffer &buf)  // NAME 1 neutral [buf 2]
 {
-	Unknown_38(this);
+	On_Write(this);
 	if (Write(buf)) {
 		return true;
 	}
@@ -66,56 +66,56 @@ bool DeltaClass::Unknown_0C(LinearBuffer &buf)
 }
 
 
-void DeltaClass::Unknown_34(DeltaClass *delta)
+void DeltaItem::On_Change(DeltaItem *delta)  // NAME 5 thunk probable [delta 2]; was Unknown_34
 {
-	Unknown70++;
+	ChangeState++;
 	if (Parent) {
-		Parent->Unknown_34(delta);
+		Parent->On_Change(delta);
 	}
 }
 
 
-void DeltaClass::Unknown_3C(DeltaClass *delta)
+void DeltaItem::On_Read(DeltaItem *delta)  // NAME 2 builder [delta 2]; was Unknown_3C
 {
-	Unknown70 = 2;
+	ChangeState = DELTA_CHANGED;
 	if (Parent) {
-		Parent->Unknown_3C(delta);
+		Parent->On_Read(delta);
 	}
 }
 
 
-void DeltaClass::Unknown_40(DeltaClass *delta)
+void DeltaItem::On_Validate(DeltaItem *delta)  // NAME 5 thunk probable [delta 2]; was Unknown_40
 {
-	Unknown70 = 2;
+	ChangeState = DELTA_CHANGED;
 	if (Parent) {
-		Parent->Unknown_40(delta);
+		Parent->On_Validate(delta);
 	}
 }
 
 
-void DeltaClass::Unknown_44(DeltaClass *delta)
+void DeltaItem::On_Invalidate(DeltaItem *delta)  // NAME 5 thunk probable [delta 2]; was Unknown_44
 {
 	if (Parent) {
-		Parent->Unknown_44(delta);
+		Parent->On_Invalidate(delta);
 	}
 }
 
 
-void DeltaClass::Unknown_38(DeltaClass *delta)
+void DeltaItem::On_Write(DeltaItem *delta)  // NAME 2 builder [delta 2]; was Unknown_38
 {
 	if (Parent) {
-		Parent->Unknown_38(delta);
+		Parent->On_Write(delta);
 	}
 }
 
 
-void DeltaClass::Accept(DeltaVisitorClass &visitor)
+void DeltaItem::Accept(DeltaVisitorClass &visitor)  // NAME 2 builder [visitor]
 {
 	visitor.Visit(this);
 }
 
 
-void DeltaClass::Set_Parent(DeltaClass *parent, int slot, int &index)
+void DeltaItem::Set_Parent(DeltaItem *parent, int slot, int &index)  // NAME 2 builder [parent, slot, index]
 {
 	Parent = parent;
 	Unknown78 = slot;
@@ -142,10 +142,10 @@ void DeltaContainer::Initialize()
 }
 
 
-void DeltaContainer::Set_Parent(DeltaClass *parent, int slot, int &index)
+void DeltaContainer::Set_Parent(DeltaItem *parent, int slot, int &index)  // NAME 2 builder [parent 2, slot 2, index 2]
 {
 	int start = index;
-	DeltaClass::Set_Parent(parent, slot, index);
+	DeltaItem::Set_Parent(parent, slot, index);
 	int count = Children.size();
 	for (int i = 0; i < count; i++) {
 		Children[i]->Set_Parent(this, i, index);
@@ -156,7 +156,7 @@ void DeltaContainer::Set_Parent(DeltaClass *parent, int slot, int &index)
 
 bool DeltaContainer::Unknown_0C(LinearBuffer &buf)
 {
-	if (!DeltaClass::Unknown_0C(buf)) {
+	if (!DeltaItem::Unknown_0C(buf)) {
 		return false;
 	}
 	int count = Children.size();
@@ -171,7 +171,7 @@ bool DeltaContainer::Unknown_0C(LinearBuffer &buf)
 
 bool DeltaContainer::Peek_Inv_Data(LinearBuffer &buf, const DurationClass &base)
 {
-	if (!DeltaClass::Peek_Inv_Data(buf, base)) {
+	if (!DeltaItem::Peek_Inv_Data(buf, base)) {
 		return false;
 	}
 	int count = Children.size();
@@ -186,37 +186,37 @@ bool DeltaContainer::Peek_Inv_Data(LinearBuffer &buf, const DurationClass &base)
 
 void DeltaContainer::Unknown_20()
 {
-	if (Unknown70 > 1) {
+	if (ChangeState > DELTA_APPLIED) {
 		int count = Children.size();
 		for (int i = 0; i < count; i++) {
 			Children[i]->Unknown_20();
 		}
 	}
-	DeltaClass::Unknown_20();
+	DeltaItem::Unknown_20();
 }
 
 
-void DeltaContainer::Unknown_18()
+void DeltaContainer::Validate()
 {
-	if (Unknown70 == 0) {
+	if (ChangeState == DELTA_UNSET) {
 		int count = Children.size();
 		for (int i = 0; i < count; i++) {
-			Children[i]->Unknown_18();
+			Children[i]->Validate();
 		}
 	}
-	DeltaClass::Unknown_18();
+	DeltaItem::Validate();
 }
 
 
-void DeltaContainer::Unknown_1C()
+void DeltaContainer::Invalidate()
 {
-	if (Unknown70 != 0) {
+	if (ChangeState != DELTA_UNSET) {
 		int count = Children.size();
 		for (int i = 0; i < count; i++) {
-			Children[i]->Unknown_1C();
+			Children[i]->Invalidate();
 		}
 	}
-	DeltaClass::Unknown_1C();
+	DeltaItem::Invalidate();
 }
 
 
@@ -234,7 +234,7 @@ void DeltaContainer::Unknown_00(KVEncoderClass *visitor)
 {
 	int count = Children.size();
 	for (int i = 0; i < count; i++) {
-		visitor->Add_Child(Unknown80, Name.Get_String(), Children[i]);
+		visitor->Add_Child(EncoderMask, Name.Get_String(), Children[i]);
 	}
 }
 
@@ -245,7 +245,7 @@ void DeltaContainer::Accept(DeltaVisitorClass &visitor)
 }
 
 
-void DeltaContainer::Add(DeltaClass *child)
+void DeltaContainer::Add(DeltaItem *child)  // NAME 2 builder [child]
 {
 	int index = Children.size();
 	Children.push_back(child);
@@ -257,11 +257,11 @@ void DeltaContainer::Add(DeltaClass *child)
 **
 **	client.exe 0x4A4D40-0x4A6040 (the object between bitset.cpp and delta_interpolator.cpp; its
 **	only __FILE__ use is Get_Lookup's assert, on the client's line 227). The functions are in the
-**	client's order; ~DeltaClass (0x4A5150) is inline in delta.h, so VC6 emits it after
+**	client's order; ~DeltaItem (0x4A5150) is inline in delta.h, so VC6 emits it after
 **	~DeltaContainer, its first user, as the client has it. 0x4A5880-0x4A6040 are the std::vector
 **	and std::map instances these functions need (D11).
 **
-**	DeltaContainer::Unknown_20 (0x4A53A0) calls DeltaClass::Unknown_20 after the if, not inside
+**	DeltaContainer::Unknown_20 (0x4A53A0) calls DeltaItem::Unknown_20 after the if, not inside
 **	it: inside, VC6 saves esi/edi in the branch where the client saves them first.
 **
 **	DeltaContainer::Add (0x4A5670): the unused `index` is what makes it exact. Its inlined

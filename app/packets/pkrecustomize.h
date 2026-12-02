@@ -25,14 +25,14 @@ class RecustomizeShipStartPacketClass : public UnknownPacketBaseClass  // NAME 3
 {
 public:
 	RecustomizeShipStartPacketClass(PacketClass *raw);	// 0x89FB50	// NAME 3 agree qwen+sonnet
-	RecustomizeShipStartPacketClass(int unknown1A0, const ShipCustDescClass &desc, const ShipRecustomizationCostClass &cost, int unknown1A4, int unknown1A8, int unknown1AC, int unknown1B0);	// 0x89FD80
+	RecustomizeShipStartPacketClass(int unknown1A0, const ShipCustomizationDesc &desc, const ShipRecustomizationCostClass &cost, int unknown1A4, int unknown1A8, int unknown1AC, int unknown1B0);	// 0x89FD80	// NAME 1 neutral [unknown1A0 1, desc 2, cost 2, unknown1A4 1, unknown1A8 1, unknown1AC 1, unknown1B0 1]
 	// the destructor is the implicit one: +0x00 0x89FD30 / 0x89FD60
 	virtual PacketClass *Encode();	// +0x04 0x8A0040  // NAME 5: thunk order confirmed, binary.md 5.11
 	virtual bool Process_Packet(void *client);	// +0x08 0x73F4B0 (cpacket.cpp)
 	virtual int Get_Data_Size();	// +0x0C 0x8A0160
 	virtual int Print(char *buffer, int len);	// +0x10 0x8A01A0
 
-	ShipCustDescClass Desc;	// +0x0C  // NAME 2: what it holds
+	ShipCustomizationDesc Desc;	// +0x0C  // NAME 2: what it holds
 	ShipRecustomizationCostClass Cost;	// +0x16C  // NAME 2: what it holds (its class's file)
 	int Unknown1A0;	// +0x1A0  // NAME 1: neutral (D10)
 	int Unknown1A4;	// +0x1A4  // NAME 1: neutral (D10)
@@ -46,14 +46,14 @@ class RecustomizeShipDonePacketClass : public UnknownPacketBaseClass  // NAME 3 
 {
 public:
 	RecustomizeShipDonePacketClass(PacketClass *raw);	// 0x8A01D0	// NAME 3 agree qwen+sonnet
-	RecustomizeShipDonePacketClass(int unknown16C, const ShipCustDescClass &desc);	// 0x8A0380
+	RecustomizeShipDonePacketClass(int unknown16C, const ShipCustomizationDesc &desc);	// 0x8A0380	// NAME 1 neutral [unknown16C 1, desc 2]
 	// the destructor is the implicit one: +0x00 0x8A0350 / 0x61F720 (the linker folded its body with another; a declared one stores the class's own vtable first, the client's doesn't)
 	virtual PacketClass *Encode();	// +0x04 0x8A05F0  // NAME 5: thunk order confirmed, binary.md 5.11
 	virtual bool Process_Packet(void *client);	// +0x08 0x869630 (clientstub.cpp l.455)
 	virtual int Get_Data_Size();	// +0x0C 0x8A06C0
 	virtual int Print(char *buffer, int len);	// +0x10 0x8A06E0
 
-	ShipCustDescClass Desc;	// +0x0C  // NAME 2: what it holds
+	ShipCustomizationDesc Desc;	// +0x0C  // NAME 2: what it holds
 	int Unknown16C;	// +0x16C  // NAME 1: neutral (D10)
 };
 

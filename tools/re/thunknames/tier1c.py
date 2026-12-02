@@ -80,6 +80,11 @@ def extra(name):
     for a, b in (('_Construct', 'construct'), ('_Destroy', 'destroy')):
         if name.startswith(f'?{a}@std@@'):
             out.append(('stl', name.replace(f'?{a}@', f'?{b}@', 1)))
+    if thunkname.std_member(name):
+        # a std:: class's member has the library header's signature, not ours: only the class names inside its
+        # template arguments can differ (propagate.py's job). A ptrref edit of vector<T *>::insert's const T & made
+        # PBQ, a form no header spells (0x4ACC60, run 2026-12-01 DC).
+        return [(k, x) for k, x in v + out if k in ('gE', 'stl')]
     return v + out
 
 

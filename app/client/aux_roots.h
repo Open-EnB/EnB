@@ -7,7 +7,7 @@
 **
 **	// NAME 1 [aux_roots.h]: provisional file name (the client's code is in co.cpp and an unattributed object)
 **	The aux-data root classes (M1.3, D43): one class per compound vtable, fields in the client's
-**	order. NOT EXACT (D42): functional; see the generator's docstring for what differs.
+**	order. Functional (D42): see the generator's docstring for what differs; a function not byte-exact is marked on its own address line.
 */
 
 
@@ -363,8 +363,8 @@ class DeltaElementClass : public DeltaContainer
 public:
 	DeltaElementClass(const char *name);	// 0x707430
 
-	DeltaString SourceEntity;	// +0x9C
-	DeltaString SourceObject;	// +0x124
+	DeltaString SourceEntity;	// +0x9C  // NAME 5 string: the aux tree's field name
+	DeltaString SourceObject;	// +0x124  // NAME 5 string: the aux tree's field name
 	DeltaTemplateClass<int> Magnitude;	// +0x1AC
 	DeltaTemplateClass<bool> IsActive;	// +0x234
 	DeltaTemplateClass<DurationClass> ExpirationTime;	// +0x2C0
@@ -411,8 +411,8 @@ public:
 	DeltaBuffClass(const char *name);
 #endif
 
-	DeltaString BuffType;	// +0x9C
-	DeltaString ScrubTypeName;	// +0x124
+	DeltaString BuffType;	// +0x9C  // NAME 5 string: the aux tree's field name
+	DeltaString ScrubTypeName;	// +0x124  // NAME 5 string: the aux tree's field name
 	DeltaTemplateClass<bool> IsPermanent;	// +0x1AC
 	DeltaTemplateClass<DurationClass> BuffRemovalTime;	// +0x238
 	DeltaElementsClass Elements;	// +0x2C8
@@ -437,12 +437,12 @@ typedef DeltaDerivedItemArrayClass<DeltaBuffClass> DeltaBuffsClass;
 
 
 // vtable 0xB00AB0 (e.g. Ship.BaseStats)
-// NAME 2 net7: Net-7 AuxStats confirmed by structure (C# fields = ours (same names, same order); Net-7 Construct 15 children = ours); C# ShipStats
-class DeltaStatsClass : public DeltaContainer
+// NAME 5: thunk order A, binary.md 5.11; before the rename NAME 4: Net-7 AuxStats confirmed by structure (C# fields = ours (same names, same order); Net-7 Construct 15 children = ours); C# ShipStats
+class DeltaStatsContainer : public DeltaContainer
 {
 public:
 #if defined(AUX_ROOTS_ALL) || defined(AUX_CTORS_SHIP)
-	DeltaStatsClass(const char *name) :
+	DeltaStatsContainer(const char *name) :	// NAME 5 thunk A [name 2]
 		DeltaContainer(name),
 		Defense("Defense"),
 		MissileDefense("MissileDefense"),
@@ -477,7 +477,7 @@ public:
 		Add(&ResistPsionic);
 	}
 #else
-	DeltaStatsClass(const char *name);
+	DeltaStatsContainer(const char *name);	// NAME 5 thunk A [name 2]
 #endif
 
 	DeltaTemplateClass<int> Defense;	// +0x9C
@@ -503,16 +503,16 @@ class DeltaShipClass : public UnknownRootClass
 {
 public:
 	DeltaShipClass(int unknown);
-	void Add(DeltaClass *child) { DeltaContainer::Add(child); }
-	void Add(int narrow, DeltaClass *child);	// 0x6F8C70: narrow sets the mask to 0xCF
+	void Add(DeltaItem *child) { DeltaContainer::Add(child); }  // NAME 2 builder [child 2]
+	void Add(int narrow, DeltaItem *child);	// 0x6F8C70: narrow sets the mask to 0xCF  // NAME 2 builder [narrow 2, child 2]
 
-	DeltaString Name;	// +0xA0
-	DeltaString Owner;	// +0x128
-	DeltaString Title;	// +0x1B0
-	DeltaString Rank;	// +0x238
-	DeltaInterpolator EnergyPercent;	// +0x2C0
+	DeltaString Name;	// +0xA0  // NAME 5 string: the aux tree's field name
+	DeltaString Owner;	// +0x128  // NAME 5 string: the aux tree's field name
+	DeltaString Title;	// +0x1B0  // NAME 5 string: the aux tree's field name
+	DeltaString Rank;	// +0x238  // NAME 5 string: the aux tree's field name
+	DeltaInterpolator EnergyPercent;	// +0x2C0  // NAME 5 string: the aux tree's field name
 	DeltaTemplateClass<float> MaxEnergyPower;	// +0x510
-	DeltaInterpolator ShieldPercent;	// +0x598
+	DeltaInterpolator ShieldPercent;	// +0x598  // NAME 5 string: the aux tree's field name
 	DeltaTemplateClass<float> MaxShieldPower;	// +0x7E8
 	DeltaTemplateClass<float> HullPoints;	// +0x870
 	DeltaTemplateClass<float> MaxHullPoints;	// +0x8F8
@@ -534,8 +534,8 @@ public:
 	DeltaTemplateClass<bool> IsRescueBeaconActive;	// +0x1178
 	DeltaTemplateClass<int> CombatLevel;	// +0x1200
 	DeltaTemplateClass<int> TargetGameID;	// +0x1288
-	DeltaString TargetThreat;	// +0x1310
-	DeltaString TargetThreatSound;	// +0x1398
+	DeltaString TargetThreat;	// +0x1310  // NAME 5 string: the aux tree's field name
+	DeltaString TargetThreatSound;	// +0x1398  // NAME 5 string: the aux tree's field name
 	DeltaTemplateClass<int> TargetThreatLevel;	// +0x1420
 	DeltaTemplateClass<int> PrivateWarpState;	// +0x14A8
 	DeltaTemplateClass<int> GlobalWarpState;	// +0x1530
@@ -543,7 +543,7 @@ public:
 	DeltaTemplateClass<DurationClass> WarpTriggerTime;	// +0x1640
 	DeltaShakeClass Shake;	// +0x16D0
 	DeltaShipInvClass Inventory;	// +0x1990
-	DeltaTemplateClass<MoneyClass> TradeMoney;	// +0x2090
+	DeltaTemplateClass<MoneyType> TradeMoney;	// +0x2090  // NAME 5 string: the aux tree's field name
 	DeltaArrayClass<float> VisibleQuadrantDamagePercent;	// +0x2120
 	DeltaArrayClass<ProjectedDecalClass> DamageSpot;	// +0x21BC
 	DeltaArrayClass<ProjectedDecalClass> DamageLine;	// +0x2258
@@ -553,20 +553,20 @@ public:
 	int Unknown2398;	// +0x2398  // NAME 1: neutral (D10): a member, not a field of the tree
 	DeltaLegoClass Legos;	// +0x239C
 	DeltaBuffsClass BuffArray;	// +0x255C
-	DeltaStatsClass BaseStats;	// +0x25F8
-	DeltaStatsClass CurrentStats;	// +0x2E8C
+	DeltaStatsContainer BaseStats;	// +0x25F8  // NAME 5 string: the aux tree's field name
+	DeltaStatsContainer CurrentStats;	// +0x2E8C  // NAME 5 string: the aux tree's field name
 	DeltaTemplateClass<int> EngineThrustState;	// +0x3720
 	DeltaTemplateClass<int> EngineTrailType;	// +0x37A8
-	DeltaString GuildName;	// +0x3830
+	DeltaString GuildName;	// +0x3830  // NAME 5 string: the aux tree's field name
 	DeltaTemplateClass<GuildRankType> GuildRank;	// +0x38B8
-	DeltaString GuildRankName;	// +0x3940
+	DeltaString GuildRankName;	// +0x3940  // NAME 5 string: the aux tree's field name
 	DeltaTemplateClass<Vector3> SameGuildTagColor;	// +0x39C8
 	DeltaTemplateClass<Vector3> OtherGuildTagColor;	// +0x3A58
-	DeltaString InterruptibleAbilityName;	// +0x3AE8
+	DeltaString InterruptibleAbilityName;	// +0x3AE8  // NAME 5 string: the aux tree's field name
 	DeltaTemplateClass<InterruptStateType> InterruptState;	// +0x3B70
 	DeltaTemplateClass<DurationClass> InterruptibleActivationTime;	// +0x3BF8
 	DeltaTemplateClass<float> InterruptProgress;	// +0x3C88
-	DeltaString FactionIdentifier;	// +0x3D10
+	DeltaString FactionIdentifier;	// +0x3D10  // NAME 5 string: the aux tree's field name
 };
 
 // vtable 0xB01610, constructor 0x6FBDA0
@@ -576,7 +576,7 @@ class DeltaComponentClass : public UnknownRootClass
 public:
 	DeltaComponentClass(int unknown);
 
-	DeltaString Name;	// +0xA0
+	DeltaString Name;	// +0xA0  // NAME 5 string: the aux tree's field name
 };
 
 // vtable 0xB00FB0, constructor 0x6F9870
@@ -586,7 +586,7 @@ class DeltaLightClass : public UnknownRootClass
 public:
 	DeltaLightClass(int unknown);
 
-	DeltaString Name;	// +0xA0
+	DeltaString Name;	// +0xA0  // NAME 5 string: the aux tree's field name
 	DeltaTemplateClass<float> Intensity;	// +0x128
 	DeltaTemplateClass<Vector3> DiffuseRGB;	// +0x1B0
 	DeltaTemplateClass<Vector3> SpecularRGB;	// +0x240
@@ -615,7 +615,7 @@ public:
 	DeltaHarvestableClass(int unknown);
 	~DeltaHarvestableClass() {}	// 0x6FA5E0: user-declared (it stores the vtable first)
 
-	DeltaString Name;	// +0xA0
+	DeltaString Name;	// +0xA0  // NAME 5 string: the aux tree's field name
 	DeltaItemArrayClass<DeltaItemClass> HarvestableResources;	// +0x128
 	DeltaTemplateClass<float> PercentFull;	// +0x1C4
 	DeltaTemplateClass<int> TechLevel;	// +0x24C
@@ -966,16 +966,16 @@ public:
 		Add(&DamageBlotch);
 		Add(&Equipped);
 		Add(&Cargo);
-		Equipped.Unknown80 = 0xCF;
-		Cargo.Unknown80 = 0xCF;
+		Equipped.EncoderMask = 0xCF;
+		Cargo.EncoderMask = 0xCF;
 		DeltaContainer::Initialize();
 	}
 #else
 	DeltaHulkClass(int unknown);
 #endif
 
-	DeltaString Name;	// +0xA0
-	DeltaString Owner;	// +0x128
+	DeltaString Name;	// +0xA0  // NAME 5 string: the aux tree's field name
+	DeltaString Owner;	// +0x128  // NAME 5 string: the aux tree's field name
 	DeltaArrayClass<float> VisibleQuadrantDamagePercent;	// +0x1B0
 	DeltaArrayClass<ProjectedDecalClass> DamageSpot;	// +0x24C
 	DeltaArrayClass<ProjectedDecalClass> DamageLine;	// +0x2E8
@@ -1004,7 +1004,7 @@ public:
 	DeltaPlanetClass(int unknown);
 #endif
 
-	DeltaString Name;	// +0xA0
+	DeltaString Name;	// +0xA0  // NAME 5 string: the aux tree's field name
 };
 
 // vtable 0xB00838
@@ -1024,7 +1024,7 @@ public:
 	DeltaStarbaseClass(int unknown);
 #endif
 
-	DeltaString Name;	// +0xA0
+	DeltaString Name;	// +0xA0  // NAME 5 string: the aux tree's field name
 };
 
 // vtable 0xB007DC
@@ -1044,7 +1044,7 @@ public:
 	DeltaStargateClass(int unknown);
 #endif
 
-	DeltaString Name;	// +0xA0
+	DeltaString Name;	// +0xA0  // NAME 5 string: the aux tree's field name
 };
 
 // ------------------------------------------------------------------------- the factory
@@ -1093,7 +1093,7 @@ inline DeltaShipClass::DeltaShipClass(int unknown) :
 	WarpTriggerTime("WarpTriggerTime", 0),
 	Shake("Shake"),
 	Inventory("Inventory"),
-	TradeMoney("TradeMoney", MoneyClass(0)),
+	TradeMoney("TradeMoney", MoneyType(0)),
 	VisibleQuadrantDamagePercent("VisibleQuadrantDamagePercent", 4, 1.0f),
 	DamageSpot("DamageSpot", 15),
 	DamageLine("DamageLine", 10),
@@ -1247,8 +1247,8 @@ inline DeltaManufacturingLabClass::DeltaManufacturingLabClass(int unknown) :
 	ManufactureTarget("ManufactureTarget", 2),
 	ManufactureComponents("ManufactureComponents", 6),
 	ManufactureOverride("ManufactureOverride", 1),
-	NegotiatedCost("NegotiatedCost", MoneyClass(0)),
-	BaseCost("BaseCost", MoneyClass(0)),
+	NegotiatedCost("NegotiatedCost", MoneyType(0)),
+	BaseCost("BaseCost", MoneyType(0)),
 	PrimaryCategories("PrimaryCategories", 2),
 	KnownFormula("KnownFormula", 500),
 	PreviousAttempts("PreviousAttempts", 15),

@@ -6,7 +6,7 @@ RefCountPtr<ClientItemPropertySpecialFlagClass> ClientItemPropertySpecialFlagCla
 }
 
 ClientItemPropertySpecialFlagClass::ClientItemPropertySpecialFlagClass(int sort_order, const std::string &text, const std::string &tooltip, int unknown_1c, int unknown_20) :
-	ClientItemPropertySpecialClass(sort_order, tooltip, unknown_1c, unknown_20),
+	ClientItemSpecialProperty(sort_order, tooltip, unknown_1c, unknown_20),
 	Text(text)
 {
 }

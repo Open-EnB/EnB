@@ -27,7 +27,7 @@ public:
 };
 
 // (two inline layers, AuxDataName and the root copy in the inner one: ui_mfd.cpp's form, the find 0x5BF2B0 out of line)
-template<class C> inline C *Unknown_Power_Field(DeltaContainer *const &root, const char *name) { AuxDataName n(name); DeltaContainer *r = root; C *t = Unknown_Find_Field<C>(r, n); if (t && t->Unknown70) return(t); return(NULL); }	// NAME 1: neutral (D10)
+template<class C> inline C *Unknown_Power_Field(DeltaContainer *const &root, const char *name) { AuxDataName n(name); DeltaContainer *r = root; C *t = Unknown_Find_Field<C>(r, n); if (t && t->ChangeState) return(t); return(NULL); }	// NAME 1 neutral [root 2, name 2, n 1, r 1, t 1]: neutral (D10)
 template<class C> inline C *Unknown_Power_Find(DeltaContainer *const &root, const char *name) { return(Unknown_Power_Field<C>(root, name)); }	// NAME 1: neutral (D10)
 
 // @0x5DBFC0  (Parent through the plain base first; GenericNode() out of line by the inline_depth at the file's end)

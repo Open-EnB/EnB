@@ -2569,6 +2569,25 @@ Edit scripts:
   imported classes by their names (soundlib.cpp's `using AudibleSoundClass::m_Unknown7C`); renaming
   `m_UnknownXX` in app/ broke it (12 compile errors, soundlib's pairs lost). Check every renamed name against
   the libraries' headers, and run a full verify (D159).
+* **A class rename (classrename.py) leaves work after it:** old names in `#include` lines' comments (it skips those
+  lines: grep for them), every declaration on its changed lines untagged in `declcensus.py --changed` (a tagging pass,
+  generator output included), and a rename reaching auxroots.py's output must keep the generator's committed tag form
+  or test_auxroots_gen fails.
+* **A NOT EXACT marker the progress card can place** names its function's address right after the words
+  (`NOT EXACT 0x9182C0: ...`) or sits in a comment block with the function's `// 0xADDR` line; "NOT" and "EXACT"
+  split across two lines never match, and an address no start list knows is not placed. In an EA-derived file the
+  marker goes in the end-of-file `// EnB:` block.
+* **A split-suspect class row can rest on one wrong anchor** (a t1c-ptrref hit with a pointer where STL's
+  signature has `const T &`): re-hash with the real signature before treating it as two classes; a wrong anchor
+  is retracted in a scratch state and settled with `loop.py --state` (gapguess skips anchors).
+* **slotrename.py misses receivers typed by a template parameter** (`T *t`, a copy template's `to->`) and
+  `Children[i]->` (a `vector<DeltaItem *>` element) without listing them UNRESOLVED: only the compile shows them.
+  declcensus gives each bracket entry to one declaration: a one-line multi-function helper that repeats a
+  parameter name needs one entry per occurrence. tryvariants.py refuses app/client files: use tryv2.py.
+* **Run the doc generators only after a merge's conflicts are resolved and staged:** while the index still
+  holds a file's three conflict stages, `names.py` and `notexact.py` read each of them (PR #403's merge of
+  master: names-review.md tripled rows, 1,492 duplicate lines, not-exact.md 234 entries for 224) and the
+  checks job's freshness step fails. Resolve, `git add` the files by name, then regenerate.
 * **`wt.py bring-over` cherry-picks,** so `git merge-base --is-ancestor <builder commit>` stays false after a landing: compare the file's content instead. `commit_mine` edits names-review.md by row, so its "Score 5" totals line stays stale: restore the working copy after committing.
 * **A partly adopted stashed seed:** diff it hunk by hunk against the client, not file against file (camctrl_dock / camctrl_land / avatar seeds).
 * **A store whose files are hashed needs `* -text` in `.gitattributes`:** with `core.autocrlf=true` git rewrote the CRLF logs and every manifest hash failed on a fresh clone (the baselines store, 2026-11-24). `python -m unittest discover -s tools -p "test_*.py"` does not descend into `tools/harness` (no package): tests live in `tools/`. Git Bash rewrites `/SWITCH` arguments as paths (`MSYS_NO_PATHCONV=1`) and its heredocs eat `\r`, `\a`, `\\`: scripts go through a file.

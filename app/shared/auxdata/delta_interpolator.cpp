@@ -162,12 +162,12 @@ void DeltaInterpolator::Set_Change(float change, const DurationClass &time)
 	}
 }
 
-void DeltaInterpolator::Unknown_3C(DeltaClass *delta)
+void DeltaInterpolator::On_Read(DeltaItem *delta)  // NAME 2 builder [delta 2]; was Unknown_3C
 {
 	Unknown24C = false;
 	LastTime = UnknownTime;
 	CurrentValue = 0;
-	DeltaContainer::Unknown_3C(delta);
+	DeltaContainer::On_Read(delta);
 }
 
 // the time since the first call (0x4A3B40, timeGetTime through a pointer; not rebuilt yet)
@@ -190,9 +190,9 @@ void DeltaInterpolator::Unknown_00(KVEncoderClass *visitor)
 {
 	visitor->Push_Prefix(Name.Get_String());
 	visitor->Push_Flags();
-	visitor->Set_Flags(visitor->Get_Flags() & Unknown80);
-	((DeltaClass &)EndTime).Unknown_00(visitor);
-	((DeltaClass &)ChangePerTick).Unknown_00(visitor);
+	visitor->Set_Flags(visitor->Get_Flags() & EncoderMask);
+	((DeltaItem &)EndTime).Unknown_00(visitor);
+	((DeltaItem &)ChangePerTick).Unknown_00(visitor);
 	visitor->Add_Accessor(4, "CurrentValue", new CurrentValueAccessorClass(this));
 	visitor->Pop_Flags();
 	visitor->Pop_Prefix();
@@ -217,7 +217,7 @@ const float &CurrentValueAccessorClass::Get()
 **	names are its strings), the destructor 0x4A6330 (implicit), Get_Change 0x4A6360, Update 0x4A6380
 **	(Get's FAIL_IF from duration.h line 190), Set 0x4A6590 (asserts on the client's lines 111-113),
 **	Set 0x4A67A0, Set_Change 0x4A67D0 (line 159, and Get_Value's on delta_interpolator.h line 54),
-**	Unknown_3C 0x4A68E0. The forms the bytes decide: a user-defined operator= (duration.h's template's; Set
+**	On_Read 0x4A68E0. The forms the bytes decide: a user-defined operator= (duration.h's template's; Set
 **	stores both halves of EndTime before the vtable load; Update loads EndTime before the test of
 **	the change), `change >= 0.0f` tested first in Update.
 **	Unknown_00 0x4A6930: the encoder's prefix and flags pushed, EndTime and ChangePerTick through

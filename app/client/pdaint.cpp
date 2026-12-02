@@ -72,9 +72,9 @@ void PDAInterface::Unknown_54()
 	SpaceClientClass *client = Get_Client()->As_Space_Client();	// NAME 3 agree qwen+sonnet
 	Equipment = Create_NEW(new UIPdaEquipClass(client));
 	Equipment->Unknown_54();
-	Cargo = Create_NEW(new UIPdaCargoClass(client, this));
+	Cargo = Create_NEW(new PDACargoInterface(client, this));
 	Cargo->Unknown_54();
-	Vault = Create_NEW(new UIVaultClass(Get_Client()->As_Space_Client()));
+	Vault = Create_NEW(new VaultInterface(Get_Client()->As_Space_Client()));
 	Vault->Unknown_54();
 	Character = Create_NEW(new CharacterInfoInterface(client));
 	Character->Unknown_54();

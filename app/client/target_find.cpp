@@ -181,7 +181,7 @@ ClientObjectClass *TargetFindClass::Select_Group_Member(unsigned idx)
 	FAIL_IF(idx >= MAX_VISIBLE_GROUP_MEMBERS) return(NULL);
 	AuxDataName name("GroupInfo");
 	DeltaGroupInfoClass *group = (DeltaGroupInfoClass *)Unknown_Find_Field<DeltaContainer>(Client->AuxData, name);
-	if (group && group->Unknown70) {
+	if (group && group->ChangeState) {
 		int id = ((DeltaGroupMember *)group->Members.Children[idx])->GameID.Value;
 		if (id) {
 			return(Select(Client->Find_Object(id)));

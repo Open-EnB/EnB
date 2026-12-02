@@ -57,7 +57,7 @@ RefCountPtr<ClientItemPropertySpecialLevelRequirementClass> ClientItemPropertySp
 }
 
 ClientItemPropertySpecialLevelRequirementClass::ClientItemPropertySpecialLevelRequirementClass(SpaceClientClass *space_client, const std::string &tooltip, int kind, int level) :
-	ClientItemPropertySpecialClass(4, tooltip, 0, 1),
+	ClientItemSpecialProperty(4, tooltip, 0, 1),
 	SpaceClient(space_client),
 	Kind(kind),
 	Level(level)

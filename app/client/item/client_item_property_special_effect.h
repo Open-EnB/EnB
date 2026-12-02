@@ -22,7 +22,7 @@
 
 class ItemEffectClass;
 
-class ClientItemPropertySpecialEffectClass : public ClientItemPropertySpecialClass  // NAME 3 agree qwen+sonnet: class-from-file (D24) for client_item_property_special_effect.cpp, itself a NAME 2; table 0xAEDEDC, 0x34 bytes
+class ClientItemPropertySpecialEffectClass : public ClientItemSpecialProperty  // NAME 3 agree qwen+sonnet: class-from-file (D24) for client_item_property_special_effect.cpp, itself a NAME 2; table 0xAEDEDC, 0x34 bytes
 {
 public:
 	static RefCountPtr<ClientItemPropertySpecialEffectClass> Create(const ItemEffectClass &effect);	// 0x52B840  // NAME 3 agree qwen+sonnet [effect 1 neutral]: as the icon's / what the builder passes

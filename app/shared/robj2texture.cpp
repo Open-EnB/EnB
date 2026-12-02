@@ -210,6 +210,6 @@ TextureClass *Create_Projector_Render_Target(int width, int height)
 ** - Render_TextureMap: the camera backs off along its own Z axis (Translate_Z: the client adds a 0.0f kept in memory
 **   to the X and Y translation, the identity's 0 * radius, and the radius itself to Z; light_tm's Translate_X / _Y
 **   are the same family), and the viewport is scaled member by member (the client's multiply order: Min.X, Max.X,
-**   Min.Y, Max.Y). NOT EXACT: order-only, its stack slots in another order (the frame size comes from the blocks
+**   Min.Y, Max.Y). NOT EXACT 0x497700: order-only, its stack slots in another order (the frame size comes from the blocks
 **   around the back-buffer copy and the lock loop).
 */

@@ -10,7 +10,7 @@
 #include "kv_encoder_base.h"
 #include "accel.h"
 
-// The argument of DeltaClass's slot 0, an encoder (the leaves call KVEncoderBaseClass's members on
+// The argument of DeltaItem's slot 0, an encoder (the leaves call KVEncoderBaseClass's members on
 // it). DeltaContainer::Unknown_00 (0x4A55D0) calls its slot 1 once per child: a slot the
 // encoder base's vtable (0xAEB62C, the destructor only) doesn't have, so the encoders the fields
 // are given derive from it.

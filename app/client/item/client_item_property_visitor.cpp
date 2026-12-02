@@ -34,7 +34,7 @@ void ClientItemPropertyVisitorClass::Unknown_08(ClientItemPropertyAttributeClass
 	Unknown_20(property);
 }
 
-void ClientItemPropertyVisitorClass::Unknown_04(ClientItemPropertySpecialClass *property)
+void ClientItemPropertyVisitorClass::Unknown_04(ClientItemSpecialProperty *property)	// NAME 2 builder
 {
 	Unknown_20(property);
 }

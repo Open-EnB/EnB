@@ -320,6 +320,6 @@ void UnknownRippleClass::Unknown_Distort(Vector2 & uv, UnknownDistortionClass * 
 // EnB: written from the client (RECONSTRUCTED): E&B's screen-distortion module (D19; client 0x995D20-0x998200, between
 //       dx8texman.cpp and boxrobj.cpp), written from the client: the per-frame list, the distortion render object and
 //       the ripple function; names neutral (D10)
-// EnB: Unknown_Render_Distortion (0x9961E0, NOT EXACT, run 2026-11-19 BG3): corner1's translation first, the index
+// EnB: Unknown_Render_Distortion (NOT EXACT 0x9961E0, run 2026-11-19 BG3): corner1's translation first, the index
 //       loop's running row base stepped after j, uvs[i].Set, Matrix4(view) and the end's dead indices.Count() (D272)
 //       from the client's bytes; left: the frame (0x1f4 vs 0x208, see attempts.csv) and the loop's registers

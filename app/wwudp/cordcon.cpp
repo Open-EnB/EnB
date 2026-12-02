@@ -3,7 +3,7 @@
 **	This file is a reconstruction from the retail client.exe (SHA-256 249f8524...51c4).
 **	Original location: e:\build\beta\G\app\wwudp\cordcon.cpp (client 0x84F640-0x8568A0)
 **
-**	Functional (NOT EXACT, D42): the receive path (handlePacket, examinePacket, read) follows the
+**	Functional (NOT EXACT 0x851AE0, D42): the receive path (handlePacket, examinePacket, read) follows the
 **	client's code statement by statement; the send path (write, openc, buildHeader,
 **	buildMsgHeader, pump, pumpInternal with its resend timer and send window) too; getHighestPriorityMessage
 **	is byte-exact. Time is wlib's Xtime (libs\wwonline\wlib, D73), as in the client. The client's
@@ -514,7 +514,7 @@ bool CordCon::close(bool now)
 
 
 
-// 0x850C70: the message in 200-byte records, one sequence number each.
+// 0x850C70 NOT EXACT (D64, functional, the file's notes): the message in 200-byte records, one sequence number each.
 bool CordCon::write(int channel, unsigned int len, const void *data, int priority)
 {
 	WWPROFILE("CordCon::write");
@@ -968,7 +968,7 @@ bool CordCon::examinePacket(unsigned char *data, int datalen)
 
 
 static inline int Read_Byte(const unsigned char *in, unsigned char *value) { *value = *in; return 1; }	// NAME 3 agree qwen+sonnet; was Cord_Get_Byte: what it does, as Cord_Get_Small (inlined only: the client has no copy and no name)
-// 0x851AE0
+// 0x851AE0 NOT EXACT (D64, functional, the file's notes)
 bool CordCon::handlePacket(unsigned char *data, int datalen)
 {
 	WWPROFILE("CordCon::handlePacket");
@@ -2087,7 +2087,7 @@ void CordCon::Queue_Empty_Message()
 	QueuedMessageCount++;
 }
 
-// 0x8551F0: the datagram header and the ack list (at most 8 acks and 32 resend requests).
+// 0x8551F0 NOT EXACT (D64, functional, the file's notes): the datagram header and the ack list (at most 8 acks and 32 resend requests).
 bool CordCon::buildHeader(unsigned char *out, int *len, unsigned short *counter)
 {
 	WWPROFILE("CordCon::buildHeader");

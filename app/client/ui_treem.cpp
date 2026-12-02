@@ -187,7 +187,7 @@ void UITreeMClass::Unknown_60()
 }
 
 
-// NOT EXACT (0.27, inline-budget): the client calls Next_Sibling (0x655DE0) out of line in the inlined Open / Close loops; ours inlines it
+// NOT EXACT 0x655460 (0.27, inline-budget): the client calls Next_Sibling (0x655DE0) out of line in the inlined Open / Close loops; ours inlines it
 bool UITreeMClass::Process_Input(int key)
 {
 	switch (key) {

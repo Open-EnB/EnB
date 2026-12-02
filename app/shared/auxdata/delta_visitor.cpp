@@ -8,7 +8,7 @@ class DeltaQueueVisitorClass : public DeltaVisitorClass	// NAME 3 agree qwen+son
 public:
 	void Visit_Breadth_First(DeltaContainer *delta);	// 0x4B0680  // NAME 2: what it does
 
-	std::queue<DeltaClass *> Queue;							// +0x04  // NAME 2: what it holds
+	std::queue<DeltaItem *> Queue;							// +0x04  // NAME 2: what it holds
 };
 
 // @0x4B0680
@@ -16,11 +16,11 @@ void DeltaQueueVisitorClass::Visit_Breadth_First(DeltaContainer *delta)
 {
 	int count = delta->Children.size();
 	for (int i = 0; i < count; i++) {
-		DeltaClass *child = delta->Children[i];
+		DeltaItem *child = delta->Children[i];  // NAME 2 builder [child]
 		Queue.push(child);
 	}
 	while (!Queue.empty()) {
-		DeltaClass *child = Queue.front();
+		DeltaItem *child = Queue.front();  // NAME 2 builder [child]
 		Queue.pop();
 		child->Accept(*this);
 	}
@@ -38,5 +38,5 @@ void DeltaQueueVisitorClass::Visit_Breadth_First(DeltaContainer *delta)
 **	* DeltaVisitorClass::Visit_Children 0x4B0860 belongs here by its address; it stays in unknown_root.cpp for now:
 **	  moved here, unknown_root.obj lost its Create_NEW pair 0x4A46F0 (a 21-byte body with several client copies,
 **	  placed by the object's other pairs), an outright loss.
-**	* deque<DeltaClass *>::_Buyback 0x4B08D0, the queue's instance.
+**	* deque<DeltaItem *>::_Buyback 0x4B08D0, the queue's instance.
 */

@@ -159,15 +159,15 @@ void ClientLegoImplClass::Shutdown_Bone_Maps(void) { fprintf(Out, "free assets\n
 static LoginTaskClass *Login;
 bool LoginTaskClass::Accept_Focus() { fprintf(Out, "login accepts focus\n"); return true; }
 TicketClass::TicketClass(int) {}
-LoginCharacterClass::LoginCharacterClass() {}
-LoginCharacterClass::~LoginCharacterClass() {}
+CharacterInfoClass::CharacterInfoClass() {}
+CharacterInfoClass::~CharacterInfoClass() {}
 AvatarDescriptionClass::AvatarDescriptionClass() {}
 void ShipCustSettingsClass::Unknown_00(KVEncoderClass *) {}
 void ShipCustPartClass::Unknown_00(KVEncoderClass *) {}
-bool LoginCharacterClass::Write(LinearBuffer *) { return true; }
-bool LoginCharacterClass::Read(LinearBuffer *) { return true; }
-int LoginCharacterClass::Get_Encoded_Size() { return 0; }
-void LoginCharacterClass::Unknown_00(KVEncoderClass *) {}
+bool CharacterInfoClass::Write(LinearBuffer *) { return true; }
+bool CharacterInfoClass::Read(LinearBuffer *) { return true; }
+int CharacterInfoClass::Get_Encoded_Size() { return 0; }
+void CharacterInfoClass::Unknown_00(KVEncoderClass *) {}
 bool AvatarDescriptionClass::Write(LinearBuffer *) { return true; }
 bool AvatarDescriptionClass::Write_Short(LinearBuffer *) { return true; }
 bool AvatarDescriptionClass::Read_Short(LinearBuffer *) { return true; }
@@ -175,16 +175,16 @@ int AvatarDescriptionClass::Get_Short_Size() { return 0; }
 bool AvatarDescriptionClass::Read(LinearBuffer *) { return true; }
 int AvatarDescriptionClass::Get_Encoded_Size() { return 0; }
 void AvatarDescriptionClass::Unknown_00(KVEncoderClass *) {}
-bool ShipCustDescClass::Write(LinearBuffer *) { return true; }
-bool ShipCustDescClass::Read(LinearBuffer *) { return true; }
-int ShipCustDescClass::Get_Encoded_Size() { return 0; }
-bool ShipCustDescClass::Write_Short(LinearBuffer *) { return true; }
-bool ShipCustDescClass::Read_Short(LinearBuffer *) { return true; }
-int ShipCustDescClass::Get_Short_Size() { return 0; }
-void ShipCustDescClass::Unknown_00(KVEncoderClass *) {}
-void ShipCustDescClass::Set_Race(int) {}
-void ShipCustDescClass::Reset_Parts() {}
-void ShipCustDescClass::Set_Profession(int) {}
+bool ShipCustomizationDesc::Write(LinearBuffer *) { return true; }
+bool ShipCustomizationDesc::Read(LinearBuffer *) { return true; }
+int ShipCustomizationDesc::Get_Encoded_Size() { return 0; }
+bool ShipCustomizationDesc::Write_Short(LinearBuffer *) { return true; }
+bool ShipCustomizationDesc::Read_Short(LinearBuffer *) { return true; }
+int ShipCustomizationDesc::Get_Short_Size() { return 0; }
+void ShipCustomizationDesc::Unknown_00(KVEncoderClass *) {}
+void ShipCustomizationDesc::Set_Race(int) {}
+void ShipCustomizationDesc::Reset_Parts() {}
+void ShipCustomizationDesc::Set_Profession(int) {}
 bool LoginGalaxyClass::Write(LinearBuffer *) { return true; }
 bool LoginGalaxyClass::Read(LinearBuffer *) { return true; }
 int LoginGalaxyClass::Get_Encoded_Size() { return 0; }
@@ -204,7 +204,7 @@ bool LoginTaskClass::Yield_Focus() { return true; }
 void LoginTaskClass::Run() {}
 void LoginTaskClass::Pre_Run() {}
 void LoginTaskClass::Render() {}
-void LoginTaskClass::Unknown_48(AvatarDescriptionClass *, ShipCustDescClass *, int, bool) {}
+void LoginTaskClass::Unknown_48(AvatarDescriptionClass *, ShipCustomizationDesc *, int, bool) {}
 bool LoginTaskClass::Unknown_4C() { return false; }
 void LoginTaskClass::Unknown_50() {}
 void LoginTaskClass::Go_Next_Step() {}

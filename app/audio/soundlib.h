@@ -32,12 +32,12 @@ class AudibleSoundClass;
 class Sound3DClass;
 class WWAudioClass;
 
-class SoundDefClass  // NAME 2 builder: from the client's _NextDialogDef (0x68 bytes)
+class SoundDefinition  // NAME 5 thunk C: binary.md 5.11
 {
 public:
-	SoundDefClass(INIClass &ini, const char *section);					// 0x43D3E0
-	SoundDefClass(const char *filename);									// 0x43DF90: one file, weight 0
-	~SoundDefClass();															// 0x43E160
+	SoundDefinition(INIClass &ini, const char *section);					// 0x43D3E0  // NAME 5 thunk C [ini 2, section 2]: binary.md 5.11
+	SoundDefinition(const char *filename);									// 0x43DF90: one file, weight 0  // NAME 5 thunk C [filename 2]: binary.md 5.11
+	~SoundDefinition();															// 0x43E160  // NAME 5 thunk C: binary.md 5.11
 
 	const char *Pick_Filename();												// 0x43E230: by weight  // NAME 2: what it does
 	AudibleSoundClass *Create_Sound(int mode);							// 0x43E360: 1 plays it, 2 plays and releases it  // NAME 2: what it does
@@ -76,11 +76,11 @@ public:
 	static void Shutdown();														// 0x43E9E0  // NAME 3 agree qwen+sonnet: what it does
 	static void Free_Definitions();											// 0x43EA10  // NAME 2: what it does
 	static void Reload();														// 0x43EB90  // NAME 3 agree qwen+sonnet: what it does
-	static SoundDefClass *Find(const std::string &name);				// 0x43EBD0  // NAME 2: what it does
+	static SoundDefinition *Find(const std::string &name);				// 0x43EBD0  // NAME 2 builder [name 2]: what it does
 	static AudibleSoundClass *Play_2D_Sound(const char *name, int mode);	// 0x43ED30  // NAME 2: what it does
 	static Sound3DClass *Play_3D_Sound(const char *name, const Matrix3D &tm, int mode, float scale);	// 0x43EFE0  // NAME 3 agree qwen+sonnet: what it does
 	static AudibleSoundClass *Play_Dialog(const char *name, int mode);	// 0x43F2A0  // NAME 3 agree qwen+sonnet: what it does
-	static AudibleSoundClass *Play_Dialog(SoundDefClass *def, int mode, const char *name);	// 0x43F2D0  // NAME 3 agree qwen+sonnet: what it does
+	static AudibleSoundClass *Play_Dialog(SoundDefinition *def, int mode, const char *name);	// 0x43F2D0  // NAME 3 agree qwen+sonnet [def 2]: what it does
 	static void Update_Dialog();												// 0x43F720  // NAME 3 agree qwen+sonnet: what it does
 	static void Stop_Dialog();													// 0x43F920  // NAME 3 agree qwen+sonnet: what it does
 	static bool Is_Dialog_Playing();											// 0x43F9A0  // NAME 3 agree qwen+sonnet: what it does
@@ -100,10 +100,10 @@ public:
 	static float _DefaultDialogVolume;										// 0xB6F40C (0.8)  // NAME 3 agree qwen+sonnet: the ini key
 	static int _DefaultMaxInstances;											// 0xB6F410 (4)  // NAME 3 agree qwen+sonnet: the ini key
 
-	static std::hash_map<std::string, SoundDefClass *> _SoundDefs;	// 0xBDAC48  // NAME 2: what it holds
+	static std::hash_map<std::string, SoundDefinition *> _SoundDefs;	// 0xBDAC48  // NAME 2: what it holds
 	static WWAudioClass *AudioInstance;												// 0xBDAC68  // NAME 3 agree qwen+sonnet; was _Audio: what it holds
 	static AudibleSoundClass *_CurrentDialog;								// 0xBDAC6C  // NAME 2: what it holds
-	static SoundDefClass *_NextDialogDef;									// 0xBDAC70 (the client's assert)
+	static SoundDefinition *_NextDialogDef;									// 0xBDAC70 (the client's assert)  // NAME 2 builder
 	static char *_NextDialogName;												// 0xBDAC74 (the client's assert)
 	static bool _PlayUndefined;												// 0xBDAC78: names not in sounds.ini play as files (set by 0x8000C0 / 0x8008B0)  // NAME 2: what it does
 };

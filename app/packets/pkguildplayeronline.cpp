@@ -690,7 +690,7 @@ int GuildPlayerInfoDeletedPacket::Print(char *buffer, int len)
 	return(_snprintf(buffer, len, "GuildPlayerInfoDeleted { PlayerID=%s Slot=%d AccountName=%s AccountID=%s }", Unknown_8B44E0(PlayerID, player_id), Slot, AccountName, Unknown_8B44E0(AccountID, account_id)));
 }
 
-GuildDeductFeePacket::GuildDeductFeePacket(__int64 player_id, const MoneyClass &num_credits, const char *description) :
+GuildDeductFeePacket::GuildDeductFeePacket(__int64 player_id, const MoneyType &num_credits, const char *description) :	// NAME 2 builder [player_id 2, num_credits 2, description 2]
 	PlayerID(player_id),
 	NumCredits(num_credits),
 	Description(description)

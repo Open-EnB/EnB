@@ -2,7 +2,7 @@
 // The item classes (Item, Effect, EquipItem).
 // Included back in its place (aux_roots.h; Hull's in aux_roots_send.h); the family headers (aux_<family>.h) include
 // it first, in the order the client's objects number the classes (auxroots.py SPLITS).
-// NOT EXACT (D42) where aux_roots.h is.
+// Generated functional (D42) as aux_roots.h is: a generated function not byte-exact is marked on its own address line.
 // NAME 1 [aux_roots_item.h]: provisional file name (the client's headers are not named by any string)
 
 #if defined(_MSC_VER)
@@ -23,14 +23,14 @@ public:
 
 	DeltaTemplateClass<int> ItemTemplateID;	// +0x9C
 	DeltaTemplateClass<int> StackCount;	// +0x124
-	DeltaTemplateClass<MoneyClass> Price;	// +0x1B0
+	DeltaTemplateClass<MoneyType> Price;	// +0x1B0  // NAME 5 string: the aux tree's field name
 	DeltaTemplateClass<float> AveCost;	// +0x240
 	DeltaTemplateClass<float> Structure;	// +0x2C8
 	DeltaTemplateClass<float> Quality;	// +0x350
-	DeltaString InstanceInfo;	// +0x3D8
-	DeltaString InstanceActivatedEffectInfo;	// +0x460
-	DeltaString InstanceEquipEffectInfo;	// +0x4E8
-	DeltaString BuilderName;	// +0x570
+	DeltaString InstanceInfo;	// +0x3D8  // NAME 5 string: the aux tree's field name
+	DeltaString InstanceActivatedEffectInfo;	// +0x460  // NAME 5 string: the aux tree's field name
+	DeltaString InstanceEquipEffectInfo;	// +0x4E8  // NAME 5 string: the aux tree's field name
+	DeltaString BuilderName;	// +0x570  // NAME 5 string: the aux tree's field name
 };
 
 // vtable 0xB01790 (e.g. Ship.Inventory.Equipped.N.Effects)

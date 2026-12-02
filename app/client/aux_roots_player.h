@@ -2,7 +2,7 @@
 // The player's tree after the skill's: MissionStage, Mission, Faction, Reputation, the group's, Player.
 // Included back in its place (aux_roots.h; Hull's in aux_roots_send.h); the family headers (aux_<family>.h) include
 // it first, in the order the client's objects number the classes (auxroots.py SPLITS).
-// NOT EXACT (D42) where aux_roots.h is.
+// Generated functional (D42) as aux_roots.h is: a generated function not byte-exact is marked on its own address line.
 // NAME 1 [aux_roots_player.h]: provisional file name (the client's headers are not named by any string)
 
 #if defined(_MSC_VER)
@@ -71,7 +71,7 @@ class DeltaFaction : public DeltaContainer
 {
 public:
 #if defined(AUX_CTORS_FACTION)
-	DeltaFaction(const char *name) :
+	DeltaFaction(const char *name) :	// NAME 5 thunk C [name 2]
 		DeltaContainer(name),
 		Name("Name", ""),
 		Reaction("Reaction"),
@@ -82,10 +82,10 @@ public:
 		Add(&Order);
 	}
 #else
-	DeltaFaction(const char *name);
+	DeltaFaction(const char *name);	// NAME 5 thunk C [name 2]
 #endif
 
-	DeltaString Name;	// +0x9C
+	DeltaString Name;	// +0x9C  // NAME 5 string: the aux tree's field name
 	DeltaTemplateClass<float> Reaction;	// +0x124
 	DeltaTemplateClass<int> Order;	// +0x1AC
 };
@@ -108,8 +108,8 @@ public:
 	DeltaReputationClass(const char *name);
 #endif
 
-	DeltaItemArrayClass<DeltaFaction> Faction;	// +0x9C
-	DeltaString Affiliation;	// +0x138
+	DeltaItemArrayClass<DeltaFaction> Faction;	// +0x9C  // NAME 5 string: the aux tree's field name
+	DeltaString Affiliation;	// +0x138  // NAME 5 string: the aux tree's field name
 };
 
 #include "aux_roots_group.h"
@@ -152,21 +152,21 @@ class DeltaPlayerClass : public UnknownSendRootClass
 public:
 	DeltaPlayerClass();
 
-	DeltaTemplateClass<MoneyClass> Money;	// +0xB0
+	DeltaTemplateClass<MoneyType> Money;	// +0xB0  // NAME 5 string: the aux tree's field name
 	DeltaTemplateClass<int> XPDebt;	// +0x140
 	DeltaItemArrayClass<DeltaItemClass> SecureInventory;	// +0x1C8
 	DeltaItemArrayClass<DeltaItemClass> VendorInventory;	// +0x264
 	DeltaItemArrayClass<DeltaItemClass> RewardInventory;	// +0x300
 	DeltaItemArrayClass<DeltaItemClass> OverflowInventory;	// +0x39C
 	DeltaRPGInfoClass RPGInfo;	// +0x438
-	DeltaString CommunityEventFlags;	// +0xD90
+	DeltaString CommunityEventFlags;	// +0xD90  // NAME 5 string: the aux tree's field name
 	DeltaTemplateClass<int> MusicID;	// +0xE18
-	DeltaItemArrayClass<DeltaMission> Missions;	// +0xEA0
+	DeltaItemArrayClass<DeltaMission> Missions;	// +0xEA0  // NAME 5 string: the aux tree's field name
 	DeltaReputationClass Reputation;	// +0xF3C
 	DeltaTemplateClass<int> PIPAvatarID;	// +0x10FC
-	DeltaString RegistrationStarbase;	// +0x1184
-	DeltaString RegistrationStarbaseSector;	// +0x120C
-	DeltaString SectorName;	// +0x1294
+	DeltaString RegistrationStarbase;	// +0x1184  // NAME 5 string: the aux tree's field name
+	DeltaString RegistrationStarbaseSector;	// +0x120C  // NAME 5 string: the aux tree's field name
+	DeltaString SectorName;	// +0x1294  // NAME 5 string: the aux tree's field name
 	DeltaTemplateClass<int> SectorNum;	// +0x131C
 	DeltaTemplateClass<int> ClientSendUITriggers;	// +0x13A4
 	DeltaGroupInfoClass GroupInfo;	// +0x142C

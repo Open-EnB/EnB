@@ -886,7 +886,7 @@ void ClientItemPropertyBuilderClass::Build_Flag_Properties(UIItemExaminationProp
 **	reads Get_Effects() in the loop: the extra inline accessor layer is the budget that sends both strings' _Tidy
 **	out of line and puts delta above delta2 in the frame. 0x521C10 0.70 -> 0.85: Get_Int through a template_info
 **	reference (the client does not fold &Item->TemplateInfo), the maker properties through a named
-**	RefCountPtr<ClientItemPropertySpecialClass> (the client converts into a local at 0x20, overlaying the structure
+**	RefCountPtr<ClientItemSpecialProperty> (the client converts into a local at 0x20, overlaying the structure
 **	property: this one change put every string and RefCountPtr in the client's slots), the type branch's loads per branch.
 **	FU3, run 2026-11-19b: 0x522860 masked residue 235 -> 66. Its 32 property locals are one type, RefCountPtr<ClientItemPropertyClass>
 **	(the client's unwind table 0xAABB20-0xAAC133: 32 funclets jmp 0x529130, 32 jmp 0x529040; the Creates' results

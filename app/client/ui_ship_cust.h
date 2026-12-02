@@ -22,7 +22,7 @@ class TextureClass;
 class GadgetClass;
 class FlashingGadgetEvent;
 class DecalLibraryClass;
-class ShipCustDescClass;
+class ShipCustomizationDesc;
 class ShipRecustomizationCostClass;
 class Vector3;
 
@@ -84,7 +84,7 @@ public:
 	void Unknown_61F180();								// 0x61F180 (after the model changes)
 	void Unknown_61F690();								// 0x61F690 (RECUSTOMIZE_SHIP_DONE with the description)
 	void Unknown_61F1D0();								// 0x61F1D0 (STARBASE_REQUEST, action 11: as ui_avatar_cust.cpp's 0x551C80)
-	void Unknown_61F250(ShipCustDescClass *desc, ShipRecustomizationCostClass *cost, int a, int b, int c, int d);	// 0x61F250 (RECUSTOMIZE_SHIP_START 129: cpacket.cpp)  // NAME 1 [desc, cost, a, b, c, d]: the packet's fields
+	void Unknown_61F250(ShipCustomizationDesc *desc, ShipRecustomizationCostClass *cost, int a, int b, int c, int d);	// 0x61F250 (RECUSTOMIZE_SHIP_START 129: cpacket.cpp)  // NAME 1 neutral [desc 1, cost 1, a 1, b 1, c 1, d 1]: the packet's fields
 	void Unknown_61E730(FlashingGadgetEvent *event, GadgetClass *gadget);	// 0x61E730 (FAIL_IFs '!event' l.2017, '!gadget' l.2020)  // NAME 2 builder [event, gadget]: the FAIL_IFs'
 	void Unknown_61E860(); void Unknown_61E880(const char *name); // NAME 1: neutral mesh wrappers (D10); name follows the called API. 0x61E860 / 0x61E880
 	StarbaseViewClass *SBaseView;								// +0x230 (its Client's EnvironmentMapManager; not InterfaceClass's View, +0x48)  // NAME 3 agree qwen+sonnet: neutral (D10)
@@ -113,12 +113,12 @@ public:
 	int Unknown314;										// +0x314 the insignia list's first
 	int Unknown318;										// +0x318 the insignia
 	char Unknown31C[0x320 - 0x31C];						// +0x31C
-	MoneyClass Unknown320;								// +0x320 (the destructor's EH states 5 / 6: 0x4A7780)
-	MoneyClass Unknown328;								// +0x328
+	MoneyType Unknown320;								// +0x320 (the destructor's EH states 5 / 6: 0x4A7780)	// NAME 1 neutral
+	MoneyType Unknown328;								// +0x328	// NAME 1 neutral
 	DecalLibraryClass *DecalLibrary;				// +0x330 the decal library	// NAME 3 agree qwen+sonnet; was Unknown330
 	bool Unknown334;									// +0x334
 	ShipRecustomizationCostClass RecustomizationCost;			// +0x338 (constructor 0x8499C0; 0x61F250 copies the packet's costs into it)	// NAME 3 agree qwen+sonnet; was Unknown338
-	ShipCustDescClass OriginalDesc;						// +0x36C the ship before the changes (0x61F250; 0x61F180 prices the description against it)	// NAME 3 agree qwen+sonnet; was Unknown36C
+	ShipCustomizationDesc OriginalDesc;						// +0x36C the ship before the changes (0x61F250; 0x61F180 prices the description against it)	// NAME 3 agree qwen+sonnet; was Unknown36C
 };
 
 #endif // UI_SHIP_CUST_H

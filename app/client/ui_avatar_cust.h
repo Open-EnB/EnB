@@ -108,8 +108,8 @@ public:
 	UIAvatrUnknown2ECStruct *GoggleChooser;			// +0x374	// NAME 3 agree qwen+sonnet; was Unknown374
 	UIAvatrUnknown2ECStruct *EarChooser;			// +0x378	// NAME 3 agree qwen+sonnet; was Unknown378
 	char Unknown37C[0x380 - 0x37C];						// +0x37C
-	MoneyClass Credits;								// +0x380 (the credits: the AuxData's Money)	// NAME 3 agree qwen+sonnet; was Unknown380
-	MoneyClass Unknown388;								// +0x388 (the changes' cost)
+	MoneyType Credits;								// +0x380 (the credits: the AuxData's Money)	// NAME 3 agree qwen+sonnet; was Unknown380
+	MoneyType Unknown388;								// +0x388 (the changes' cost)	// NAME 1 neutral
 	RecustomizationCostClass Unknown390;				// +0x390 (the costs per slot: 0x551C40)
 	bool Unknown3CC;									// +0x3CC (set once the costs are in)
 };

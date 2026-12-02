@@ -67,11 +67,11 @@ static const float Unknown_AEF0EC = 2.0f;			// NAME 1: neutral (D10): what 0x546
 
 template<class C> static inline C *Find_Root_Field(DeltaContainer *root, AuxDataName &name) { if (!root) return(NULL); C *t = Unknown_Find_Field<C>(root, name); if (!t) return(NULL); return(t); }	// NAME 3 agree qwen+sonnet [root 1 neutral, name 1 neutral]; was Unknown_Find_Root_Field: neutral (D10): the find with its own root test (0x546090 calls the Cast out of line inside it, as the client) / neutral
 // The field if it is set, else NULL, through two inline layers: with them the client's finds 0x546780 / 0x5467F0 stay out of line in 0x545E40 (the root copied after the AuxDataName: the client's registers; IB1)
-template<class C> inline C *Unknown_Find_Valid_Field(DeltaContainer *const &root, const char *name) { AuxDataName n(name); DeltaContainer *r = root; C *t = Unknown_Find_Field<C>(r, n); if (t && t->Unknown70) return(t); return(NULL); }	// NAME 1: neutral (D10)  // NAME 1 [root, name, n, r, t]: neutral
+template<class C> inline C *Unknown_Find_Valid_Field(DeltaContainer *const &root, const char *name) { AuxDataName n(name); DeltaContainer *r = root; C *t = Unknown_Find_Field<C>(r, n); if (t && t->ChangeState) return(t); return(NULL); }	// NAME 1: neutral (D10)  // NAME 1 [root, name, n, r, t]: neutral
 template<class C> inline C *Unknown_Find_Valid(DeltaContainer *const &root, const char *name) { return(Unknown_Find_Valid_Field<C>(root, name)); }	// NAME 1: neutral (D10)  // NAME 1 [root, name]: neutral
 
 // 'Mode': DeltaManufacturingLabClass's DeltaTemplateClass<UnknownB013ECEnum> (aux_roots.h; its per-class global 0xC41634)
-template<class C> inline C *Unknown_Find_Changed_Field(DeltaContainer *const &root, const char *name) { AuxDataName n(name); DeltaContainer *r = root; C *t = Unknown_Find_Field<C>(r, n); if (t && t->Unknown70 > 1) return(t); return(NULL); } template<class C> inline C *Unknown_Find_Changed(DeltaContainer *const &root, const char *name) { return(Unknown_Find_Changed_Field<C>(root, name)); }	// NAME 1: neutral (D10): Unknown_Find_Valid's two layers with the changed test (> 1): the client's out-of-line finds in 0x545190  // NAME 1 [root, name, n, r, t]: neutral
+template<class C> inline C *Unknown_Find_Changed_Field(DeltaContainer *const &root, const char *name) { AuxDataName n(name); DeltaContainer *r = root; C *t = Unknown_Find_Field<C>(r, n); if (t && t->ChangeState > DELTA_APPLIED) return(t); return(NULL); } template<class C> inline C *Unknown_Find_Changed(DeltaContainer *const &root, const char *name) { return(Unknown_Find_Changed_Field<C>(root, name)); }	// NAME 1 neutral [Unknown_Find_Changed 1]: neutral (D10): Unknown_Find_Valid's two layers with the changed test (> 1): the client's out-of-line finds in 0x545190  // NAME 1 [root, name, n, r, t]: neutral
 
 
 
@@ -341,12 +341,12 @@ void UIAnalyzeClass::Unknown_60()
 
 
 		AuxDataName name("Validity"); DeltaTemplateClass<UnknownB01394Enum> *validity = Find_Root_Field<DeltaTemplateClass<UnknownB01394Enum> >(Unknown10C, name);
-		if (validity && validity->Unknown70 && validity->Value != 13) {
+		if (validity && validity->ChangeState && validity->Value != 13) {
 			IsAnalyzing = false;
 			Unknown114 = Unknown_AEF0EC;
 			Unknown_545610();
 			AuxDataName mode_name("Mode"); DeltaTemplateClass<UnknownB013ECEnum> *mode = Find_Root_Field<DeltaTemplateClass<UnknownB013ECEnum> >(Unknown10C, mode_name);
-			if (mode && mode->Unknown70) {
+			if (mode && mode->ChangeState) {
 				bool analyze = mode->Value == 2;
 				const char *result = NULL;
 				const char *text;
@@ -391,9 +391,9 @@ void UIAnalyzeClass::Unknown_60()
 				}
 			}
 		}
-	} else if (Unknown10C->Unknown70 > 1) { Unknown_545610(); }
+	} else if (Unknown10C->ChangeState > DELTA_APPLIED) { Unknown_545610(); }
 	{ AuxDataName name("Validity"); DeltaTemplateClass<UnknownB01394Enum> *validity = Unknown_Find_Field<DeltaTemplateClass<UnknownB01394Enum> >(Unknown10C, name);
-	if (validity && validity->Unknown70 > 1) {
+	if (validity && validity->ChangeState > DELTA_APPLIED) {
 		Unknown_545610();
 		Show_Failure_Message();
 	} }
@@ -489,8 +489,8 @@ void UIAnalyzeClass::Unknown_544C50(int index, bool show, const char *text)
 // @0x544D80
 void UIAnalyzeClass::Unknown_544D80()
 {
-	MoneyClass cost;
-	DeltaTemplateClass<MoneyClass> *negotiated = Unknown_Find_Set_Field<DeltaTemplateClass<MoneyClass> >(Unknown10C, "NegotiatedCost");
+	MoneyType cost;	// NAME 2 builder
+	DeltaTemplateClass<MoneyType> *negotiated = Unknown_Find_Set_Field<DeltaTemplateClass<MoneyType> >(Unknown10C, "NegotiatedCost");	// NAME 2 builder
 	if (negotiated) {
 		cost = negotiated->Value;
 	}
@@ -516,8 +516,8 @@ void UIAnalyzeClass::Unknown_544D80()
 // @0x545190
 void UIAnalyzeClass::Update_Changed_Texts()
 {
-	MoneyClass cost;
-	DeltaTemplateClass<MoneyClass> *negotiated = Unknown_Find_Changed<DeltaTemplateClass<MoneyClass> >(Unknown10C, "NegotiatedCost");
+	MoneyType cost;	// NAME 2 builder
+	DeltaTemplateClass<MoneyType> *negotiated = Unknown_Find_Changed<DeltaTemplateClass<MoneyType> >(Unknown10C, "NegotiatedCost");	// NAME 2 builder
 	if (negotiated) {
 		cost = negotiated->Value;
 		Unknown_544C50(3, true, cost.Amount_As_Text(false).c_str());
@@ -702,7 +702,7 @@ void UIAnalyzeClass::Show_Failure_Message()
 {
 	AuxDataName name("FailureMessage");
 	DeltaString *failure = Find_Root_Field<DeltaString>(Unknown10C, name);
-	if (failure && failure->Unknown70) {
+	if (failure && failure->ChangeState) {
 		if (strcmp(failure->Get(), "") != 0) {
 			Unknown_544C50(7, true, failure->Get());
 			Unknown114 = Unknown_AEF0EC;

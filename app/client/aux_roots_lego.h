@@ -2,7 +2,7 @@
 // The lego classes (Attachment, Lego).
 // Included back in its place (aux_roots.h; Hull's in aux_roots_send.h); the family headers (aux_<family>.h) include
 // it first, in the order the client's objects number the classes (auxroots.py SPLITS).
-// NOT EXACT (D42) where aux_roots.h is.
+// Generated functional (D42) as aux_roots.h is: a generated function not byte-exact is marked on its own address line.
 // NAME 1 [aux_roots_lego.h]: provisional file name (the client's headers are not named by any string)
 
 #if defined(_MSC_VER)
@@ -36,10 +36,10 @@ public:
 	DeltaAttachmentClass(const char *name);
 #endif
 
-	DeltaString BoneName;	// +0x9C
+	DeltaString BoneName;	// +0x9C  // NAME 5 string: the aux tree's field name
 	DeltaTemplateClass<int> Type;	// +0x124
 	DeltaTemplateClass<int> Assets;	// +0x1AC
-	DeltaString Data;	// +0x234
+	DeltaString Data;	// +0x234  // NAME 5 string: the aux tree's field name
 };
 
 // vtable 0xB00B68 (e.g. Ship.Legos)

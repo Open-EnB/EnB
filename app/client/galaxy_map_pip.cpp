@@ -40,7 +40,7 @@ template<class C> static inline C *Unknown_Find_Inner(DeltaContainer *root, cons
 }
 
 static inline GalaxyMapClient *Get_Galaxy_Map(SpaceClientClass *client) { return(client->GalaxyMap); }	// NAME 3 agree qwen+sonnet [client 3 agree]; was Unknown_Map: neutral (D10)
-template<class C> inline C *Unknown_Find_Valid(DeltaContainer *root, const AuxDataName &name) { C *t = Unknown_Find_Inner<C>(root, name); root->Children.size(); root->Children.size(); if (!t || !t->Unknown70) return(NULL); return(t); }	// NAME 1: neutral (D10): avatar_pip.cpp's
+template<class C> inline C *Unknown_Find_Valid(DeltaContainer *root, const AuxDataName &name) { C *t = Unknown_Find_Inner<C>(root, name); root->Children.size(); root->Children.size(); if (!t || !t->ChangeState) return(NULL); return(t); }	// NAME 1 neutral [t 1]: neutral (D10): avatar_pip.cpp's
 
 // @0x53F390
 GalaxyMapPIPClass::GalaxyMapPIPClass(SpaceClientClass *client) :
@@ -164,7 +164,7 @@ void GalaxyMapPIPClass::Unknown_53F9E0()
 	DeltaPlayerClass *aux = Client->As_Space_Client()->AuxData;	// NAME 2 builder: the space client's AuxData
 	if (aux) {
 		DeltaTemplateClass<int> *sector = Unknown_Find_Field<DeltaTemplateClass<int> >(aux, "SectorNum");
-		if (sector && sector->Unknown70 > 1) {
+		if (sector && sector->ChangeState > DELTA_APPLIED) {
 			Unknown_5404E0(false);
 		}
 	}

@@ -20,9 +20,9 @@
 #include "..\shared\unknown_packetdata.h"
 #include "wwstring.h"
 
-class LoginCharacterClass;
+class CharacterInfoClass;
 class AvatarDescriptionClass;
-class ShipCustDescClass;
+class ShipCustomizationDesc;
 
 // The serialisable name (vtable 0xB04160: Write 0x78E0E0 writes its 0x80 bytes; 0x84 bytes)
 class LoginNameDataClass : public Unknown_PacketDataClass	// NAME 1: neutral (D10)
@@ -42,8 +42,8 @@ class AvatarFileClass  // NAME 5: thunk order C, binary.md 5.11
 {
 public:
 	AvatarFileClass();							// 0x78CEE0: the folder, made if needed
-	void Load_Avatar(int slot, LoginCharacterClass *character, AvatarDescriptionClass *avatar, ShipCustDescClass *ship, LoginNameDataClass *name);	// 0x78D480: reads 'Avatar<slot>.dat'  // NAME 3 agree qwen+sonnet [avatar 1 neutral, ship 1 neutral]; was Unknown_78D480: their classes
-	void Save_Avatar(int slot, AvatarDescriptionClass *avatar, ShipCustDescClass *ship, LoginNameDataClass *name);	// 0x78D8A0 (no caller): writes 'Avatar<slot>.dat'	// NAME 3 agree qwen+sonnet; was Unknown_78D8A0
+	void Load_Avatar(int slot, CharacterInfoClass *character, AvatarDescriptionClass *avatar, ShipCustomizationDesc *ship, LoginNameDataClass *name);	// 0x78D480: reads 'Avatar<slot>.dat'  // NAME 3 agree qwen+sonnet [avatar 1 neutral, ship 1 neutral, slot 2, character 2, name 2]; was Unknown_78D480: their classes
+	void Save_Avatar(int slot, AvatarDescriptionClass *avatar, ShipCustomizationDesc *ship, LoginNameDataClass *name);	// 0x78D8A0 (no caller): writes 'Avatar<slot>.dat'	// NAME 3 agree qwen+sonnet [slot 2, avatar 2, ship 2, name 2]; was Unknown_78D8A0
 	void Delete_Avatar(int slot);						// 0x78DAF0 (Unknown_50 passes the selected slot): deletes the slot's file when it checks	// NAME 3 agree qwen+sonnet; was Unknown_78DAF0
 
 	bool Get_File_Name(int slot, StringClass &name);		// 0x78DE40 (no caller): 'Avatar<slot + 1>.dat' in the folder  // NAME 3 agree qwen+sonnet: what it does

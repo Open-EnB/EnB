@@ -30,8 +30,8 @@ public:
 	~SkillDataPeekClass();							// 0x6A5380 (0x6A4710's unwind states; it clears, the name stays)
 	void Attach(DeltaContainer *root);					// 0x6A53A0  // NAME 2: describes what it does
 
-	bool Unknown_6A5440();										// the list's Unknown70 > 1  // NAME 1: neutral (D10)
-	bool Unknown_6A5470(int skill);							// skill's Unknown70 > 1  // NAME 1: neutral (D10)
+	bool Unknown_6A5440();										// the list's ChangeState > 1  // NAME 1: neutral (D10)
+	bool Unknown_6A5470(int skill);							// skill's ChangeState > 1  // NAME 1 neutral [skill 2]: neutral (D10)
 
 	int Get_Level(int skill);									// 0x6A54B0  // NAME 3 agree qwen+sonnet: the client's field name (0xB913DC)
 	DurationClass Get_Recycle_Time(int skill);				// 0x6A5520  // NAME 3 agree qwen+sonnet: the client's field name (0xB913DC)
@@ -43,13 +43,13 @@ public:
 
 protected:
 	DeltaContainer *Get_Skill(int skill);				// 0x6A5A50  // NAME 2: describes what it does
-	DeltaClass *Get_Field(int skill, int field);			// 0x6A5B10  // NAME 3 agree qwen+sonnet: describes what it does
+	DeltaItem *Get_Field(int skill, int field);			// 0x6A5B10  // NAME 3 agree qwen+sonnet [skill 2, field 2]: describes what it does
 	void Update_Fields();										// 0x6A5BD0  // NAME 2: describes what it does
 
 	// VC6 can't take a member template's explicit argument: the unused pointer names T
 	template<class T> T Peek_Value(int skill, int field, T *)  // NAME 2: describes what it does
 	{
-		DeltaClass *d = Get_Field(skill, field);
+		DeltaItem *d = Get_Field(skill, field);  // NAME 1 neutral [d]
 		if (d) {
 			if (d->Unknown04 == DeltaTemplateClass<T>::UnknownGlobal) {
 				return(((DeltaTemplateClass<T> *)d)->Value);
@@ -146,7 +146,7 @@ protected:
 	DeltaContainer *List;	// +0x38 what Name finds under Attach's root  // NAME 2: describes what it does
 	unsigned int Count;			// +0x3C List's children  // NAME 2: describes what it does
 	int Fields[7];					// +0x40 each field's position in a skill, -1 if it has none  // NAME 2: describes what it does
-	int Status;						// +0x5C 2 after a failed read, else the field's Unknown70 < 2  // NAME 2: describes what it does
+	int Status;						// +0x5C 2 after a failed read, else the field's ChangeState < 2  // NAME 2: describes what it does
 };
 
 #endif //__SKILL_DATA_PEEK_H

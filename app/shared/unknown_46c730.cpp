@@ -166,7 +166,7 @@ void LandClass::Update_Lightmap_Threaded(const LandLightingStruct &lighting)
 	}
 }
 
-// NOT EXACT: shape (0x46D6B0: 64 masked rows, 29 with registers masked; the frame is the client's 0x20 once the four
+// NOT EXACT 0x46D6B0: shape (64 masked rows, 29 with registers masked; the frame is the client's 0x20 once the four
 // channels are separate pointers, the client's pointer-difference induction variables; the setup's load order and
 // which difference stays in a register are left; attempts.csv)
 void LandClass::Upload_Lightmap(Vector2i &min, Vector2i &max)
@@ -1075,7 +1075,7 @@ void LandClass::Unknown_470F80(unsigned char *a, unsigned char *b, unsigned char
 	}
 }
 
-// NOT EXACT: literal (13 masked rows: the direction loop's x87 stack, the client copies nz and ny where ours copies w.Y and exchanges w.X; attempts.csv 0x472F80)
+// NOT EXACT 0x472F80: literal (13 masked rows: the direction loop's x87 stack, the client copies nz and ny where ours copies w.Y and exchanges w.X; attempts.csv 0x472F80)
 void LandClass::Compute_Sky_Light(unsigned char *red, unsigned char *green, unsigned char *blue,
 	unsigned char *horizons, unsigned char normal, const Vector3 &color)
 {

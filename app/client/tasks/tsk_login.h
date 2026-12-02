@@ -19,10 +19,10 @@
 
 #include "..\..\kernel\kernel.h"
 #include "tsk_game.h"
-#include "..\..\shared\unknown_login_data.h"		// LoginCharacterClass, the data interfaces
+#include "..\..\shared\unknown_login_data.h"		// CharacterInfoClass, the data interfaces
 #include "..\..\common\unknown_galaxy.h"			// LoginGalaxyClass
 #include "..\..\shared\avatar_desc.h"				// AvatarDescClass
-#include "..\..\shared\shipcust_desc.h"				// ShipCustDescClass
+#include "..\..\shared\shipcust_desc.h"				// ShipCustomizationDesc
 #include "..\avatar_file.h"						// CharacterCreatorClass, LoginNameDataClass
 #include "..\..\packets\pkgloballogin.h"			// GlobalLoginPacketClass, LoginTicketInfoClass
 #include <string>
@@ -102,7 +102,7 @@ public:
 	virtual void Pre_Run();								// +0x38 0x767DA0
 	virtual void Render();								// +0x3C 0x767EE0
 	virtual bool Should_Delete() { return true; }	// +0x44 0x767580	// NAME 5 thunk confirmed; was Delete_On_Remove
-	virtual void Unknown_48(AvatarDescriptionClass *a, ShipCustDescClass *b, int galaxy, bool c);	// +0x48 0x7689E0 (the FAIL_IF 'Galaxies.empty()'): sends the character creation
+	virtual void Unknown_48(AvatarDescriptionClass *a, ShipCustomizationDesc *b, int galaxy, bool c);	// +0x48 0x7689E0 (the FAIL_IF 'Galaxies.empty()'): sends the character creation	// NAME 1 neutral [a 1, b 1, galaxy 2, c 1]
 	virtual bool Unknown_4C();							// +0x4C 0x768B00: the ticket step
 	virtual void Unknown_50();							// +0x50 0x7683F0
 	virtual void Go_Next_Step();						// +0x54 0x769500 (S)
@@ -116,7 +116,7 @@ public:
 
 	int Get_Selected() { return(Selected); }			// 0x55D860 (out of line in ui_avsel.cpp's window, called by its 0x55D060)  // NAME 3 agree qwen+sonnet: what it returns
 	AvatarDescriptionClass *Get_Avatar_Descs() { return(AvatarDescs); }	// 0x55D880 (likewise)  // NAME 3 agree qwen+sonnet: what it returns
-	bool Is_Registered_Character() { LoginCharacterClass *c = &Characters[Selected]; return c->ID != 0 && c->Galaxy_ID >= 0; }	// (through the slot's address: 0x769500 / 0x7683F0 re-read the ID as the client) (the assert '!Is_Registered_Character()')  // NAME 1 [Galaxy_ID]: 0x769400 looks it up in the galaxies
+	bool Is_Registered_Character() { CharacterInfoClass *c = &Characters[Selected]; return c->ID != 0 && c->Galaxy_ID >= 0; }	// (through the slot's address: 0x769500 / 0x7683F0 re-read the ID as the client) (the assert '!Is_Registered_Character()')  // NAME 2 builder [Galaxy_ID 1, c 1]: 0x769400 looks it up in the galaxies
 	void Unknown_7692A0();								// 0x7692A0 ('Avatar %d selected.  Ticket request sent.')
 	void Unknown_7693E0();								// 0x7693E0: Step 17
 	void Set_Username(const char *name);				// 0x7697A0 (ClientTaskClass hands it back)  // NAME 3 agree qwen+sonnet: what it does
@@ -130,7 +130,7 @@ public:
 	void Unknown_76A370();								// 0x76A370 (step 18: the fast start, Unknown108C's states 1-3: 'LoginTask: Request Character List.')
 	void Save_Login_Name();								// 0x76AD30: login.ini's LOGIN_DATA Name  // NAME 3 agree qwen+sonnet: what it does
 	void Load_Login();									// 0x76ADD0: login.ini, -LOGIN, -PASSWORD  // NAME 3 agree qwen+sonnet: what it does
-	void Unknown_768CB0(LoginCharacterClass *characters, AvatarDescriptionClass *unknown);	// 0x768CB0: the avatar list's five characters (0x90 bytes each) and five 0x10C entries
+	void Unknown_768CB0(CharacterInfoClass *characters, AvatarDescriptionClass *unknown);	// 0x768CB0: the avatar list's five characters (0x90 bytes each) and five 0x10C entries	// NAME 1 neutral [characters 2, unknown 1]
 	void Set_Galaxies(const std::list<LoginGalaxyClass> &galaxies);	// 0x769110 (inlined in the avatar list's handler)  // NAME 3 agree qwen+sonnet: what it does
 	void Handle_Global_Error(GlobalErrorPacketClass *packet);	// 0x76B000 (GlobalErrorPacketClass's handler)  // NAME 3 agree qwen+sonnet: what it does
 	void Handle_Global_Login(GlobalLoginPacketClass *packet);	// 0x76B170 (inlined in the packet's Process_Packet: 'GlobalLoginPacketClass recv')  // NAME 3 agree qwen+sonnet: what it does
@@ -151,9 +151,9 @@ public:
 	bool Connected;									// +0x30	// NAME 3 agree qwen+sonnet; was Unknown0030
 	int Unknown0034;									// +0x34
 	TicketClass Ticket;									// +0x38 NAME 1: handed to ClientTaskClass::Init (step 16)
-	LoginCharacterClass Characters[5];					// +0x80 NAME 1: the character list's slots (Selected indexes them)
+	CharacterInfoClass Characters[5];					// +0x80 NAME 1: the character list's slots (Selected indexes them)	// NAME 2 builder
 	AvatarDescriptionClass AvatarDescs[5];				// +0x350	// NAME 3 agree qwen+sonnet; was Unknown0350
-	ShipCustDescClass ShipDescs[5];				// +0x88C	// NAME 3 agree qwen+sonnet; was Unknown088C
+	ShipCustomizationDesc ShipDescs[5];				// +0x88C	// NAME 3 agree qwen+sonnet; was Unknown088C
 	std::list<LoginGalaxyClass> Galaxies;				// +0xF6C (the FAIL_IF 'Galaxies.empty()')	// NAME 3 agree qwen+sonnet
 	unsigned long Galaxy_Address;						// +0xF78 NAME 1: the selected character's galaxy's (0x769400)
 	char EATicket[0x101];								// +0xF7C (the assert 'sizeof(EATicket) > strlen(response.Get_Ticket()) + 1': 0x101)

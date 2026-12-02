@@ -2,7 +2,7 @@
 // The Hull root (built inline in SpaceClientClass 0x7518A0) and its value type.
 // Included back in its place (aux_roots.h; Hull's in aux_roots_send.h); the family headers (aux_<family>.h) include
 // it first, in the order the client's objects number the classes (auxroots.py SPLITS).
-// NOT EXACT (D42) where aux_roots.h is.
+// Generated functional (D42) as aux_roots.h is: a generated function not byte-exact is marked on its own address line.
 // NAME 1 [aux_roots_hull.h]: provisional file name (the client's headers are not named by any string)
 
 #if defined(_MSC_VER)
@@ -49,8 +49,8 @@ public:
 	DeltaHullClass(int unknown);
 #endif
 
-	DeltaString Name;	// +0xAC
-	DeltaString Owner;	// +0x134
+	DeltaString Name;	// +0xAC  // NAME 5 string: the aux tree's field name
+	DeltaString Owner;	// +0x134  // NAME 5 string: the aux tree's field name
 	DeltaShipInvClass Inventory;	// +0x1BC
 	DeltaTemplateClass<int> HullIndex;	// +0x8BC
 	DeltaTemplateClass<int> BaseAsset;	// +0x944

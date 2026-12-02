@@ -25,7 +25,7 @@
 class GlobalAvatarListPacketClass : public UnknownPacketBaseClass  // NAME 3 agree qwen+sonnet: Net-7's opcode name GLOBAL_AVATAR_LIST (the Net-7 opcode table), the client's Print text 'Avatar List'
 {
 public:
-	GlobalAvatarListPacketClass(LoginCharacterClass *characters, AvatarDescriptionClass *avatars, const std::list<LoginGalaxyClass> *galaxies);	// 0x8629A0  // NAME 1 [characters, avatars, galaxies]: what they hold
+	GlobalAvatarListPacketClass(CharacterInfoClass *characters, AvatarDescriptionClass *avatars, const std::list<LoginGalaxyClass> *galaxies);	// 0x8629A0  // NAME 2 builder [characters 1, avatars 1, galaxies 1]: what they hold
 	GlobalAvatarListPacketClass(PacketClass *raw);	// 0x862D90
 	virtual ~GlobalAvatarListPacketClass();	// +0x00 0x863050 / 0x862C60
 	virtual PacketClass *Encode();	// +0x04 0x863170  // NAME 5: thunk order confirmed, binary.md 5.11
@@ -33,7 +33,7 @@ public:
 	virtual int Get_Data_Size();	// +0x0C 0x8632A0
 	virtual int Print(char *buffer, int len);	// +0x10 0x863330
 
-	LoginCharacterClass *Characters;	// +0x0C (five, new[]'d when not given)  // NAME 3 agree qwen+sonnet: what it points to
+	CharacterInfoClass *Characters;	// +0x0C (five, new[]'d when not given)  // NAME 3 agree qwen+sonnet: what it points to
 	AvatarDescriptionClass *Avatars;	// +0x10 (five, new[]'d when not given)  // NAME 3 agree qwen+sonnet: what it points to
 	std::list<LoginGalaxyClass> Galaxies;	// +0x14  // NAME 3 agree qwen+sonnet: copied to the login task's
 };

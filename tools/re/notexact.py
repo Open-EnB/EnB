@@ -1,6 +1,7 @@
 """NOT EXACT tracker (decision D64).
 
-Scans the E&B code (tracked and untracked-not-ignored, as names.py does; names.py also runs this) (app/, stubs/, programs/, tests/; the files names.py scans) for
+Scans the E&B code (tracked and untracked-not-ignored, as names.py does; names.py also runs this) (app/, the files
+names.py scans, and libs/) for
 comments that say a function or file is not byte-exact: `// NOT EXACT: why`, also written as
 `functional (NOT EXACT: why)` or inside a block comment. Writes docs/data/not-exact.md: per
 marker the file and line, the function it belongs to (best effort), and the comment text.
@@ -21,6 +22,7 @@ import names
 
 ROOT = names.ROOT
 OUT = os.path.join(ROOT, 'docs', 'data', 'not-exact.md')
+DIRS = names.DIRS + ('libs/', 'binkmovie/', 'ww3d2/', 'wwaudio/', 'wwdebug/', 'wwlib/', 'wwmath/', 'wwsaveload/', 'wwshade/')      # the scored tree and the libraries (wlib / wnet functions are marked there too)
 
 MARK = re.compile(r'NOT EXACT\b')
 SIG = re.compile(r'^[A-Za-z_~][^;{}=]*\(')                # a function signature line, at column 0
@@ -95,7 +97,7 @@ def scan(path, tree=None):
 def generate(tree=None):
     """The not-exact.md text, entry count and file count for `tree` (default: this tree)."""
     rows = []
-    for path in names.tracked_files(tree):
+    for path in names.tracked_files(tree, DIRS):
         rows += scan(path, tree)
     rows.sort(key=lambda r: (r[0], r[1]))
     files = len({r[0] for r in rows})

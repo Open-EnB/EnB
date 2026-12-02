@@ -119,7 +119,7 @@ void FactionInterface::Unknown_54()
 	RefCountPtr<RenderObjClass> mesh = Create_Peek(InterfaceMesh->Peek_Mesh_Object());
 	FAIL_IF(!mesh) return;
 
-	FactionPanel = Create_NEW(new UIFactionPanelClass(Client->As_Space_Client()));
+	FactionPanel = Create_NEW(new FactionPanelInterface(Client->As_Space_Client()));
 	FactionPanel->Unknown_54();
 
 	TheFontManager->Add(InterfaceMesh->Peek_Mesh_Object());
@@ -224,7 +224,7 @@ bool FactionInterface::Process_Input(int key)
 
 
 template<class C> inline C *Unknown_Find_Changed_Field(DeltaContainer *root, const AuxDataName &name)	// NAME 1: neutral (D10)
-{ C *t = Unknown_Find_Field<C>(root, name); return((t && t->Unknown70 > 1) ? t : NULL); }
+{ C *t = Unknown_Find_Field<C>(root, name); return((t && t->ChangeState > DELTA_APPLIED) ? t : NULL); }	// NAME 2 builder [t 1]
 
 // 0x58DC20
 // NOT EXACT: register (the client keeps the reputation in esi and its frame slot after the order's, +0x28; this keeps it in ebx, at +0x14; the rest is the client's, including the tail call made a jump)

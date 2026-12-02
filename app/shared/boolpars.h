@@ -78,7 +78,7 @@ public:
 	virtual BoolFunctionNodeClass *As_Function() { return NULL; }						// 0x49B1F0  // NAME 2: describes what it does
 };
 
-class BoolOperatorClass  // NAME 2: describes what it is (vtable 0xAEA958)
+class BooleanOperatorClass  // NAME 5 thunk A: binary.md 5.11
 {
 public:
 	enum {																					// NAME 2: describes what they select
@@ -87,8 +87,8 @@ public:
 		OP_NOT
 	};
 
-	BoolOperatorClass(int op) : Op(op) {}
-	virtual ~BoolOperatorClass() {}														// 0x49B1C0 (deleting)
+	BooleanOperatorClass(int op) : Op(op) {}  // NAME 5 thunk A [op 2]: binary.md 5.11
+	virtual ~BooleanOperatorClass() {}														// 0x49B1C0 (deleting)  // NAME 5 thunk A: binary.md 5.11
 
 	bool Evaluate(BoolNodeClass *left, BoolNodeClass *right);						// 0x499E70  // NAME 2: describes what it does
 
@@ -113,7 +113,7 @@ public:
 	virtual BoolValueStruct Evaluate() { return BoolValueStruct(Operator.Evaluate(Left, Right)); }	// 0x49B230
 	virtual BoolLogicNodeClass *As_Logic() { return this; }								// 0x49B210
 
-	BoolOperatorClass Operator;														// +0x04  // NAME 2: describes what it holds
+	BooleanOperatorClass Operator;														// +0x04  // NAME 2: describes what it holds
 	BoolNodeClass *Left;																	// +0x0C  // NAME 2: describes what it holds
 	BoolNodeClass *Right;																	// +0x10  // NAME 3 agree qwen+sonnet: describes what it holds
 };

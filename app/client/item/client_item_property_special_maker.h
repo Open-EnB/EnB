@@ -21,7 +21,7 @@
 #include <string>
 #include <vector>
 
-class ClientItemPropertySpecialMakerClass : public ClientItemPropertySpecialClass  // NAME 3 agree qwen+sonnet: class-from-file (D24) for client_item_property_special_maker.cpp (__FILE__ 0xB77EA8); table 0xAEDF00, 0x34 bytes
+class ClientItemPropertySpecialMakerClass : public ClientItemSpecialProperty  // NAME 3 agree qwen+sonnet: class-from-file (D24) for client_item_property_special_maker.cpp (__FILE__ 0xB77EA8); table 0xAEDF00, 0x34 bytes
 {
 public:
 	enum MakerType {																		// NAME 1 [MakerType, MAKER_PLAYER, MAKER_CORPORATION]: the tooltips they select

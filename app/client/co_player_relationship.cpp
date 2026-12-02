@@ -198,7 +198,7 @@ bool Unknown_70B790(SpaceClientClass *client, ClientObjectClass *object, GutterC
 template<class C> inline C *Unknown_Relationship_Find_Set_Field(DeltaContainer *root, const AuxDataName &name)	// NAME 1: neutral (D10)
 {
 	root->Children.size(); root->Children.size(); root->Children.size(); root->Children.size(); C *t = Unknown_Find_Field<C>(root, name);
-	return((t && t->Unknown70) ? t : NULL);
+	return((t && t->ChangeState) ? t : NULL);
 }
 bool Unknown_70BAC0(SpaceClientClass *client, ClientObjectClass *object)	// NAME 1 [Unknown_70BAC0]: the object is a player in the client's group (GroupInfo.Members' game ids)
 {
@@ -348,7 +348,7 @@ void Unknown_70CD50(SpaceClientClass *sclient, PlayerObjectIsAttackingUpdatePack
 **	the static initialisers 0x709EA0 (permstr.h's PermStringInit at 0xBE7078, through auxdata.h's name.h)
 **	and 0x709EF0 (GutterColorMap, constructor 0x70CE50, destructor 0x709F40); gutter_color.ini's colour sets
 **	(0x70A010 / 0x70A2E0, the loader 0x70A7E0 sclient.cpp calls, the lookup 0x70ADF0); the dispatcher 0x70B0A0
-**	(radar_data.cpp's callers) over the checks Neutral 0x70B450 (NOT EXACT), Attacking 0x70B790, Group 0x70BC30
+**	(radar_data.cpp's callers) over the checks Neutral (NOT EXACT 0x70B450), Attacking 0x70B790, Group 0x70BC30
 **	(through 0x70BAC0, the GroupInfo aux-data test with asserts on lines 207 / 210 on SpaceClientClass's AuxData
 **	+0x12C0; rtti.h's DeltaContainer cast 0x598D80 out of line), PVPAttackable 0x70BF90 (through 0x70BF60),
 **	Player 0x70C2A0 and the reaction colours 0x70C5D0;
@@ -366,3 +366,7 @@ void Unknown_70CD50(SpaceClientClass *sclient, PlayerObjectIsAttackingUpdatePack
 **	2026-11-18): defined first it led the object order, so permstr.h's static 0x709EA0 (CRT entry 550) had no exact
 **	neighbour before the hash_map initialiser 0x709EF0, which it also fullmatches, and the CRT credit stayed open.
 */
+// NOT EXACT 0x70CBC0: the first of the four statics' empty atexit destructors (compiler-generated `_$E`, a lone ret)
+// NOT EXACT 0x70CBE0: the second statics' empty atexit destructor (compiler-generated `_$E`)
+// NOT EXACT 0x70CC00: the third statics' empty atexit destructor (compiler-generated `_$E`)
+// NOT EXACT 0x70CC20: the fourth statics' empty atexit destructor (compiler-generated `_$E`)

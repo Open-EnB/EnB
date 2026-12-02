@@ -20,12 +20,13 @@ are classes whose constructor takes the count and adds `new` elements named "%d"
 format 0xB71A6C, its assert 'item' in ..\\shared/auxdata/delta_array.h line 71).
 
 Leaf types by vtable: string DeltaString, float/int/bool/time/money DeltaTemplateClass<T>
-(T = float, int, bool, DurationClass, MoneyClass), 0xAEAE54 DeltaInterpolator; every other
+(T = float, int, bool, DurationClass, MoneyType), 0xAEAE54 DeltaInterpolator; every other
 leaf vtable gets a value type of its own (enum: `Unknown<VT>Enum`; 12-byte colour, 12/16/20-byte
 blobs: `Unknown<VT>Type`; the client's name where its KVPair's Get_Type_Name gives one, CLIENT_TYPES)
 with the conversions KVPairTemplateClass needs.
 
-The output is functional, NOT EXACT (D42): default values (the client's 'Default' strings,
+The output is functional (D42; a generated function the app ledger does not prove byte-exact is marked
+`NOT EXACT 0xADDR` on its address comment line, not_exact): default values (the client's 'Default' strings,
 the 20-byte blobs' {1.0f, 0, 0, -1, 0}) are not extracted (ARRAY_VALUES has the 1.0f arrays'),
 the factory's roots' constructors are inline in the header (the note at SEND_ROOTS), the nested classes'
 out-of-line constructors are generated out of line where the client has them (a compound whose
@@ -56,6 +57,25 @@ NAMES = os.path.join(HERE, 'auxroots_names.json')     # tools/re/auxnames.py
 # offset and the number of ints, each set to 0 in the init list. Found by `auxroots.py layout`
 # (the client's field offsets against the compiled ones) and checked in the client's stores.
 PADS = os.path.join(HERE, 'auxroots_pads.json')
+LEDGER = os.path.join(REPO, 'docs', 'data', 'imports', 'app')    # the app ledger's shards: in_tree = byte-exact
+PAD_HELD = os.path.join(REPO, 'docs', 'data', 'pad-held.json')
+_EXACT = None
+
+
+def not_exact(addr):
+    """' NOT EXACT 0xADDR (D42): ...' for a generated function's address comment when neither the app ledger
+    (in_tree) nor pad-held.json proves it, else ''. The address right after the words places it on the README's
+    progress card (tools/progress.py own_address) and in docs/data/not-exact.md; comment text only (no line added)."""
+    global _EXACT
+    if _EXACT is None:
+        _EXACT = set()
+        if os.path.isdir(LEDGER):
+            for fn in os.listdir(LEDGER):
+                if fn.endswith('.json'):
+                    _EXACT |= {int(a, 16) for a in json.load(open(os.path.join(LEDGER, fn))).get('in_tree', [])}
+        if os.path.exists(PAD_HELD):
+            _EXACT |= {int(p['address'], 16) for p in json.load(open(PAD_HELD)).get('pairs', [])}
+    return '' if addr in _EXACT else f' NOT EXACT 0x{addr:X} (D42): not byte-exact per the app ledger'
 
 # The factory's create types (0x6F6000's switch) and the roots it builds; Player is game id 0.
 ROOT_CTOR = {'Ship': 0x6F66E0, 'Component': 0x6FBDA0, 'Light': 0x6F9870, 'Decoration': 0x6F9C30,
@@ -114,7 +134,7 @@ LEAF = {
     0xB00D34: ('DeltaTemplateClass<int>', None),
     0xB00D8C: ('DeltaTemplateClass<bool>', None),
     0xAEB1EC: ('DeltaTemplateClass<DurationClass>', None),
-    0xAEAFB8: ('DeltaTemplateClass<MoneyClass>', None),
+    0xAEAFB8: ('DeltaTemplateClass<MoneyType>', None),
     # C5 (AR, run 2026-11-16): its slot +0x00 0x703D50 builds KVPairTemplateClass<Vector3> (0xAEB484) with the
     # accessor 0xB01B2C, whose Set 0x705FD0 compares with fld / fcomp: wwmath's Vector3 (aux_roots.h declares
     # strconv_lib.cpp's conversions 0x4A3750 / 0x4A3810 and Type_Name 'Vector3')
@@ -479,7 +499,31 @@ def retail_names(text):
         out = classrename.tag_definitions(out, {_RETAIL[k]: _CONFIDENCE[_RETAIL[k]] for k in counts},
                                           collections.Counter())
         out = _TAG_NEW.sub(_committed_tag, out)
-    return out
+    return _tag_renamed_lines(text, out)
+
+
+# A declaration line a class rename changed (this pass, or classrename.py in the generator's own tables: a
+# class-renames.tsv retail name on the line) carries a D292 tag (declcensus.py --changed, the bring-over preflight):
+# a renamed class's in-class constructor scores the class's thunk grade, a member the tree's field name (the
+# client's string; members that are not fields of the tree already carry their NAME 1 tag).
+_MEMBER = re.compile(r'^\t[^\t/]+ (\w+);\t// \+0x[0-9A-F]+$')
+_CTOR = re.compile(r'^\t(\w+)\(const char \*name\)( :|;.*)$')
+
+
+def _tag_renamed_lines(before, after):
+    old, new = before.split('\n'), after.split('\n')
+    if len(old) != len(new):
+        return after
+    retail = re.compile(r'\b(?:' + '|'.join(map(re.escape, _CONFIDENCE)) + r')\b')
+    for i, (a, b) in enumerate(zip(old, new)):
+        if (a == b and not retail.search(b)) or 'NAME' in b:
+            continue
+        m = _CTOR.match(b)
+        if m and m.group(1) in _CONFIDENCE:
+            new[i] = b + f'\t// NAME 5 thunk {_CONFIDENCE[m.group(1)]} [name 2]'
+        elif _MEMBER.match(b):
+            new[i] = b + "  // NAME 5 string: the aux tree's field name"
+    return '\n'.join(new)
 
 
 _RETAIL = _CONFIDENCE = None
@@ -620,7 +664,7 @@ class Gen:
         if f['type'] == 'bool':
             return 'true' if v else 'false'
         if f['type'] == 'money':
-            return f'MoneyClass({i})'
+            return f'MoneyType({i})'
         if f['type'] == 'enum' and cls != 'DeltaTemplateClass<unsigned int>':
             return f'({cls[len("DeltaTemplateClass<"):-1]}){i}'
         return str(i)
@@ -739,9 +783,9 @@ class Gen:
                 ctor_args += ', "' + f.get('default', '').replace('\\', '\\\\').replace('"', '\\"') + '"'
             elif 'value' in f and not (f['type'] == 'money' and f['value'] == 0):
                 ctor_args += ', ' + self.literal(f, cls)
-            elif cls == 'DeltaTemplateClass<MoneyClass>':
-                # a zeroed temporary (MoneyClass() leaves it as it is)
-                ctor_args += ', MoneyClass(0)'
+            elif cls == 'DeltaTemplateClass<MoneyType>':
+                # a zeroed temporary (MoneyType() leaves it as it is)
+                ctor_args += ', MoneyType(0)'
             elif cls == 'DeltaTemplateClass<DurationClass>':
                 # the client passes a zeroed time (two zero stores into the temporary, 0x707430)
                 ctor_args += ', 0'
@@ -767,7 +811,7 @@ class Gen:
                     body.append(f'\tAdd({ref});')
                     body.append(f'\t{ref[1:]}.Unknown80 = 0x{mask:X};')
                 else:
-                    body.append(f'\t{{ DeltaClass *field = {ref}; Add(field); field->Unknown80 = 0x{mask:X}; }}')
+                    body.append(f'\t{{ DeltaItem *field = {ref}; Add(field); field->Unknown80 = 0x{mask:X}; }}')
         body += late
         self.layout[vt] = (name, [(off, m) for off, _, m, _ in members])
         for off, count in self.pads.get(vt, []):
@@ -805,8 +849,8 @@ class Gen:
         if root and not inline:
             lines.append(f'\t{sig};')
             if ship:
-                lines.append('\tvoid Add(DeltaClass *child) { DeltaContainer::Add(child); }')
-                lines.append('\tvoid Add(int narrow, DeltaClass *child);\t// 0x6F8C70: narrow sets the mask to 0xCF')
+                lines.append('\tvoid Add(DeltaItem *child) { DeltaContainer::Add(child); }  // NAME 2 builder [child 2]')
+                lines.append('\tvoid Add(int narrow, DeltaItem *child);\t// 0x6F8C70: narrow sets the mask to 0xCF  // NAME 2 builder [narrow 2, child 2]')
         elif vt in self.ooline:
             # the client's out-of-line copy of an inline constructor: VC6 emits it right after its
             # first caller that didn't inline it (0x6FA150 after Harvestable 0x6F9ED0, 0x6FB1E0
@@ -815,7 +859,7 @@ class Gen:
             # Not Element's (OOLINE_PLAIN): its caller, the Buff array, is inlined into ours.
             lines.append(f'\t{sig};\t// 0x{self.ooline[vt]:X}')
             self.nested.append((self.ooline[vt], '\n'.join(
-                [f'// {path} (0x{self.ooline[vt]:X})'] +
+                [f'// {path} (0x{self.ooline[vt]:X})' + not_exact(self.ooline[vt])] +
                 (['inline'] if vt not in OOLINE_PLAIN else
                  ['#if !defined(AUX_ROOTS_ALL)', 'inline', '#endif'] if self.ooline[vt] in FAMILY_MOVED else []) +
                 [f'{name}::{sig} :', '\t' + ',\n\t'.join(init), '{'] + body + ['}'])))
@@ -968,7 +1012,7 @@ STUBS_HEAD = r'''// Earth & Beyond client (reconstruction): GENERATED by tools/r
 SEND_HEADER = r'''// Earth & Beyond client (reconstruction): GENERATED by tools/re/auxroots.py, do not edit.
 // The aux-data roots other files build inline (auxroots.py INLINE_SEND: Hull, SpaceClientClass 0x7518A0), the
 // value types only they use and the constructors their file compiles (SEND_HEADER_ROOTS: Player's tree,
-// interim D137). NOT EXACT (D42) where aux_roots.h is.
+// interim D137). Generated functional (D42) as aux_roots.h is: a generated function not byte-exact is marked on its own address line.
 // NAME 1 [aux_roots_send.h]: provisional file name (a build aid: kept out of aux_roots.cpp, workflow.md 3.3)
 
 #if defined(_MSC_VER)
@@ -991,8 +1035,8 @@ SEND_HEADER = r'''// Earth & Beyond client (reconstruction): GENERATED by tools/
 GROUP_HEADER = r'''// Earth & Beyond client (reconstruction): GENERATED by tools/re/auxroots.py, do not edit.
 // The group classes (Player.GroupInfo and its members), in a header of their own so that an object can parse them
 // before aux_roots.h's classes (aux_group.h, aux_group_ship.h): the Delta templates number in the order their
-// classes are first instantiated (auxroots.py GROUP_VTS). aux_roots.h includes it where they were. NOT EXACT (D42)
-// where aux_roots.h is.
+// classes are first instantiated (auxroots.py GROUP_VTS). aux_roots.h includes it where they were. Functional
+// (D42) as aux_roots.h is.
 // NAME 1 [aux_roots_group.h]: provisional file name (the client's headers are not named by any string)
 
 #if defined(_MSC_VER)
@@ -1020,7 +1064,7 @@ GROUP_HEADER = r'''// Earth & Beyond client (reconstruction): GENERATED by tools
 GROUP_CTORS_HEADER = r'''// Earth & Beyond client (reconstruction): GENERATED by tools/re/auxroots.py, do not edit.
 // The group's constructors (Player's tree: GroupInfo 0x7548D0, GroupMember 0x754DB0), behind the group family's
 // gate only: aux_roots_group.h includes them, or aux_roots_send.h in their place in Player's tree (auxroots.py
-// GROUP_VTS). NOT EXACT (D42) where aux_roots.h is.
+// GROUP_VTS). Generated functional (D42) as aux_roots.h is: a generated function not byte-exact is marked on its own address line.
 // NAME 1 [aux_group_ctors.h]: provisional file name (the client's headers are not named by any string)
 
 #if defined(_MSC_VER)
@@ -1039,7 +1083,7 @@ SPLIT_HEADER = r'''// Earth & Beyond client (reconstruction): GENERATED by tools
 // %(what)s
 // Included back in its place (aux_roots.h; Hull's in aux_roots_send.h); the family headers (aux_<family>.h) include
 // it first, in the order the client's objects number the classes (auxroots.py SPLITS).
-// NOT EXACT (D42) where aux_roots.h is.
+// Generated functional (D42) as aux_roots.h is: a generated function not byte-exact is marked on its own address line.
 // NAME 1 [%(name)s]: provisional file name (the client's headers are not named by any string)
 
 #if defined(_MSC_VER)
@@ -1097,7 +1141,7 @@ HEADER = r'''// Earth & Beyond client (reconstruction)
 **
 **	// NAME 1 [aux_roots.h]: provisional file name (the client's code is in co.cpp and an unattributed object)
 **	The aux-data root classes (M1.3, D43): one class per compound vtable, fields in the client's
-**	order. NOT EXACT (D42): functional; see the generator's docstring for what differs.
+**	order. Functional (D42): see the generator's docstring for what differs; a function not byte-exact is marked on its own address line.
 */
 
 
@@ -1170,7 +1214,7 @@ inline char *Unknown_Hex_String(char *buf, int size, const unsigned char *data, 
 # defined last, not the client's order); in co.cpp, the client's object (its constructors 0x6F6000-0x6FBEF0, the
 # template instances 0x7014B0..0x7045F0 and the numbering initialisers 0x7057D0 / 0x707A20 / 0x709B80 in its tail),
 # the client's address order holds them over a window several values wide (.work/pad/measure.tsv; COM's sweep).
-SYMBOL_PAD = 27
+SYMBOL_PAD = 41
 PAD = '''
 // VC6 symbol pad (not the client's code): the aux-data constructors (auxroots.py's region above) match only when the
 // count of the declarations this file sees falls in a window of a cycle of 64 (tools/re/auxroots.py SYMBOL_PAD)
@@ -1255,9 +1299,9 @@ def write_co(out_dir, body, pad):
         print(f'auxroots: {CO_CPP}: the generated region rewritten')
 
 SHIP_ADD = '''// Ship's narrow Add (0x6F8C70)
-void DeltaShipClass::Add(int narrow, DeltaClass *child)
+void DeltaShipClass::Add(int narrow, DeltaItem *child)  // NAME 2 builder [narrow 2, child 2]
 {
-	DeltaContainer::Add(child); child->DeltaClass::As_Delta();	// the dead read spends inline budget as the client's (D272): Ship inlines four narrow Adds (Name-Rank), calls the rest
+	DeltaContainer::Add(child); child->DeltaItem::As_Delta();	// the dead read spends inline budget as the client's (D272): Ship inlines four narrow Adds (Name-Rank), calls the rest
 	if (narrow == 1) {
 		child->Unknown80 = 0xCF;
 	}
@@ -1374,7 +1418,8 @@ def generate(doc, out_dir):
             send_types |= set(g.types) - before[1]
         if g.root_ctor is None:
             continue
-        text = (f'// {rname}' + (f' (0x{ROOT_CTOR[rname]:X})' if rname in ROOT_CTOR else ' (built in the factory 0x6F6000)')
+        text = (f'// {rname}' + (f' (0x{ROOT_CTOR[rname]:X})' + not_exact(ROOT_CTOR[rname]) if rname in ROOT_CTOR
+                                 else ' (built in the factory 0x6F6000)')
                 + '\n' + g.root_ctor)
         if rname in SEND_HEADER_ROOTS:
             send_defs.append((ROOT_CTOR[rname], text.replace(f'\n{g.classes[int(r["vt"], 16)]}::', f'\ninline\n{g.classes[int(r["vt"], 16)]}::', 1)))
@@ -1473,7 +1518,9 @@ def generate(doc, out_dir):
             header, note = FAMILY_MOVED[a]
             moved[header] = text
             g.nested[k] = (a, f'#include "{header}"\t{text.split(chr(10), 1)[0]}: {note}')
-    ctors += g.nested + [(0x6F8C70, SHIP_ADD), (0x6F6000, FACTORY.replace('%(cases)s', '\n'.join(cases)))]
+    ship_add = SHIP_ADD.replace('\n', not_exact(0x6F8C70) + '\n', 1)
+    factory = FACTORY.replace('\n', not_exact(0x6F6000) + '\n', 1)
+    ctors += g.nested + [(0x6F8C70, ship_add), (0x6F6000, factory.replace('%(cases)s', '\n'.join(cases)))]
     body = '\n\n'.join(text for _, text in sorted(ctors))
     pad = PAD % ', '.join(f'{PAD_NAME}{i:02d}' for i in range(SYMBOL_PAD)) if SYMBOL_PAD else ''
     os.makedirs(out_dir, exist_ok=True)

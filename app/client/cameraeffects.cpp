@@ -97,21 +97,21 @@ void CameraEffectsClass::Unknown_34()
 		DeltaContainer *aux = (DeltaContainer *)client->Get_Ship()->AuxData;
 		if (aux) {
 			DeltaTemplateClass<float> *field = Get_Shake_Field(aux, "Shake.ForceX");
-			if (field && field->Unknown70 > 1) {
+			if (field && field->ChangeState > DELTA_APPLIED) {
 				Vector3 force;
 				force.X = field->Value;
 				force.Y = 0.0f;
 				force.Z = 0.0f;
 				field = Get_Shake_Field(aux, "Shake.ForceY");
-				if (field && field->Unknown70) force.Y = field->Value;
+				if (field && field->ChangeState) force.Y = field->Value;
 				field = Get_Shake_Field(aux, "Shake.ForceZ");
-				if (field && field->Unknown70) force.Z = field->Value;
+				if (field && field->ChangeState) force.Z = field->Value;
 				if (force.Y + force.X + force.Z != 0.0) {
 					new UnknownAFFE64Class(this, force);
 				}
 			}
 			field = Get_Shake_Field(aux, "Shake.Damage");
-			if (field && field->Unknown70 > 1) {
+			if (field && field->ChangeState > DELTA_APPLIED) {
 				float damage = field->Value;
 				new UnknownAFFE84Class(this, damage);
 			}

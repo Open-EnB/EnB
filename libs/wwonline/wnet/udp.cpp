@@ -457,14 +457,14 @@ void UDP::Clear_Accounting_Callback(void)
 // EnB: Line 115 at the freeze: Close 0x8BFCA0 (no caller; inlined into the destructor and Bind); getLocalAddr 0x8BFCD0
 //       returns `mov al, 1` (TRUE: matchbot's OK is 0); SetBlocking 0x8BFD00 takes the socket as a second argument
 //       (`cmp eax, -1; jne; mov eax, [ecx]`)
-// EnB: UDP::Write (line 162 at the freeze): D64: Write 0x8BFD50 is functional, not byte-exact yet (NOT EXACT note)
-// EnB: UDP::Write (line 162 at the freeze): Write 0x8BFD50 is byte-exact now (its NOT EXACT note goes)
+// EnB: UDP::Write (line 162 at the freeze): D64: Write 0x8BFD50 is functional, not byte-exact yet (a not-exact note)
+// EnB: UDP::Write (line 162 at the freeze): Write 0x8BFD50 is byte-exact now (its not-exact note goes)
 // EnB: UDP::Write (line 176 at the freeze): Write 0x8BFD50: sendto again while GetStatus is INTR (`cmp eax, -0xA; jne;
 //       jmp` back to the sendto), then the accounting callback (out = 1, len, IP, port in host order) when sent
 // EnB: UDP::Write (line 179 at the freeze): Write 0x8BFD50: the sent case first (`cmp esi, -1; jne` to the accounting
 //       call after the loop's `jmp`), then retval = -1 and GetStatus (`cmp eax, -0xA; jne` out, `jmp` back to the
 //       sendto)
-// EnB: UDP::Read (line 193 at the freeze): Read 0x8BFE30 is byte-exact now (its NOT EXACT note goes)
+// EnB: UDP::Read (line 193 at the freeze): Read 0x8BFE30 is byte-exact now (its not-exact note goes)
 // EnB: UDP::Read (line 200 at the freeze): Read 0x8BFE30: clears from->sin_addr first; reads into a local sockaddr_in
 //       when from is NULL; the accounting callback (out = 0, the length, ntohl(addr), ntohs(port)) for a positive
 //       length; then GetStatus, and on an error with from: a CONNRESET (-16) keeps *from in the list (0x8C0060's

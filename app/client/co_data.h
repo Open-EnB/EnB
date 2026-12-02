@@ -52,11 +52,11 @@ template<class T>
 class ClientObjectDataAccessClass  // NAME 3 agree qwen+sonnet: neutral (D10), the per-type access
 {
 public:
-	// NOT EXACT: register-only (the type name in edi and the type's map in esi where the client's 0x79E300 has esi and
-	// edi; the calls and the frame are the client's). The dead Get_Game_ID read is not the client's (D130): with
-	// the one in the binder's Bind it gives the client's inlining (the type map's (n, hash, equal) constructor
-	// 0x79E6E0, the const_iterator conversions 0x7A0920 and the value map's constructor 0x7A2140 called)
-	static T *Get(ClientObjectClass *co, bool create)  // 0x79E300 (radar) ...  // NAME 2: what it does
+	// NOT EXACT 0x79E300: register-only (the type name in edi and the type's map in esi where the client's 0x79E300 has esi and
+	// edi; the calls and the frame are the client's; NOT EXACT 0x79E8B0 alike: the gutter's). The dead Get_Game_ID read is not the client's (D130): with
+	// the one in the binder's Bind it gives the client's inlining (NOT EXACT 0x79EC90 alike: the starmap's; the type map's (n, hash, equal) constructor
+	// 0x79E6E0, the const_iterator conversions 0x7A0920 and the value map's constructor 0x7A2140 called); NOT EXACT 0x79F070 alike: navigation's (Get_Navigation_Data 0x79DB20)
+	static T *Get(ClientObjectClass *co, bool create)  // 0x79E300 (radar) ...; NOT EXACT 0x79F450 alike: emote's (Get_Emote_Data 0x79DC90)  // NAME 2 builder [co 2 builder, create 2 builder]: what it does
 	{
 		DataBinderClass<ClientObjectClass *> &binder = DataBinderClass<ClientObjectClass *>::Instance();
 		if (binder.Has(co, DataBinderType<T>())) {

@@ -2,7 +2,7 @@
 // The skill classes (Skill, SkillAbility, RPGInfo).
 // Included back in its place (aux_roots.h; Hull's in aux_roots_send.h); the family headers (aux_<family>.h) include
 // it first, in the order the client's objects number the classes (auxroots.py SPLITS).
-// NOT EXACT (D42) where aux_roots.h is.
+// Generated functional (D42) as aux_roots.h is: a generated function not byte-exact is marked on its own address line.
 // NAME 1 [aux_roots_skill.h]: provisional file name (the client's headers are not named by any string)
 
 #if defined(_MSC_VER)
@@ -19,7 +19,7 @@
 class DeltaSkill : public DeltaContainer
 {
 public:
-	DeltaSkill(const char *name);	// 0x753520
+	DeltaSkill(const char *name);	// 0x753520	// NAME 5 thunk A [name 2]
 
 	DeltaTemplateClass<int> Level;	// +0x9C
 	DeltaTemplateClass<int> RecycleTime;	// +0x124
@@ -27,7 +27,7 @@ public:
 	DeltaTemplateClass<SkillLevelAvailabilityStruct> Availability;	// +0x240
 	DeltaTemplateClass<int> QuestOnlyLevels;	// +0x2D4
 	DeltaTemplateClass<int> MaxSkillLevels;	// +0x35C
-	DeltaString Affiliations;	// +0x3E4
+	DeltaString Affiliations;	// +0x3E4  // NAME 5 string: the aux tree's field name
 };
 
 // vtable 0xB036EC (e.g. Player.RPGInfo.SkillAbilities.N)
@@ -35,7 +35,7 @@ public:
 class DeltaSkillAbility : public DeltaContainer
 {
 public:
-	DeltaSkillAbility(const char *name);	// 0x7538B0
+	DeltaSkillAbility(const char *name);	// 0x7538B0	// NAME 5 thunk A [name 2]
 
 	DeltaTemplateClass<bool> HasAbility;	// +0x9C
 	DeltaTemplateClass<EffectGeneratorUsageBF> Usage;	// +0x124
@@ -55,8 +55,8 @@ public:
 
 	DeltaTemplateClass<RaceType> Race;	// +0x9C
 	DeltaTemplateClass<ProfessionType> Profession;	// +0x124
-	DeltaItemArrayClass<DeltaSkill> Skills;	// +0x1AC
-	DeltaItemArrayClass<DeltaSkillAbility> SkillAbilities;	// +0x248
+	DeltaItemArrayClass<DeltaSkill> Skills;	// +0x1AC  // NAME 5 string: the aux tree's field name
+	DeltaItemArrayClass<DeltaSkillAbility> SkillAbilities;	// +0x248  // NAME 5 string: the aux tree's field name
 	DeltaTemplateClass<int> SkillPoints;	// +0x2E4
 	DeltaTemplateClass<int> TotalSkillPoints;	// +0x36C
 	DeltaTemplateClass<float> CombatExp;	// +0x3F4

@@ -662,7 +662,7 @@ void LineDisplayInterface::Update_Mission_Messages()
 
 	AuxDataName name("Missions");
 	DeltaItemArrayClass<DeltaMission> *missions = Unknown_Find_Set_Field<DeltaItemArrayClass<DeltaMission> >((DeltaContainer *)ad_player, name);
-	if (missions && missions->Unknown70 > 1) {
+	if (missions && missions->ChangeState > DELTA_APPLIED) {
 		if (MissionsInitialized) {
 			for (int i = 0; i < 12; i++) {
 				DeltaMission *delta_item = (DeltaMission *)missions->Children[i];
@@ -677,7 +677,7 @@ void LineDisplayInterface::Update_Mission_Messages()
 					int stage = delta_item->Stage.Value;
 					int stage_idx = stage - 1;
 					const char *sound = 0;
-					if (delta_item->Stage.Unknown70 > 1) {
+					if (delta_item->Stage.ChangeState > DELTA_APPLIED) {
 						if (stage > 1) {
 							sprintf(buffer, "%d", stage_idx);
 							text = "Completed Stage ";
@@ -694,28 +694,28 @@ void LineDisplayInterface::Update_Mission_Messages()
 							}
 						}
 					}
-					if (delta_item->IsComplete.Unknown70 > 1 && delta_item->IsComplete.Value) {
+					if (delta_item->IsComplete.ChangeState > DELTA_APPLIED && delta_item->IsComplete.Value) {
 						text = mission_name;
 						text += " Completed!";
 						Add_Line_3(text.c_str(), 5000, "MessageLine");
 						if (!sound) {
 							sound = "Mission_Accomplished";
 						}
-					} else if (delta_item->IsExpired.Unknown70 > 1 && delta_item->IsExpired.Value) {
+					} else if (delta_item->IsExpired.ChangeState > DELTA_APPLIED && delta_item->IsExpired.Value) {
 						text = mission_name;
 						text += " Time Expired!"; text.size();	// (dead, D130: sends this append out of line, as the client's)
 						Add_Line_3(text.c_str(), 5000, "MessageLine");
 						if (!sound) {
 							sound = "Mission_Failed";
 						}
-					} else if (delta_item->IsFailed.Unknown70 > 1 && delta_item->IsFailed.Value) {
+					} else if (delta_item->IsFailed.ChangeState > DELTA_APPLIED && delta_item->IsFailed.Value) {
 						text = mission_name;
 						text += " Failed!"; text.size(); text.size();	// (dead, D130: the append's _Eos called, the assign's inlined, as the client's)
 						Add_Line_3(text.c_str(), 5000, "MessageLine");
 						if (!sound) {
 							sound = "Mission_Failed";
 						}
-					} else if (delta_item->Stage.Unknown70 > 1) {
+					} else if (delta_item->Stage.ChangeState > DELTA_APPLIED) {
 						if (delta_item->StageCount.Value) {
 							sprintf(buffer, "(%d/%d) ", stage, delta_item->StageCount.Value);
 						} else {

@@ -458,11 +458,11 @@ LY_OFF(SoundPacketClass, Queue, 0x18)	// header
 LY_SIZE(SoundCommandPacketClass, 0x14)	// opcode 107 (pksoundcommand.h)
 LY_OFF(SoundCommandPacketClass, Command, 0xC)	// client
 LY_OFF(SoundCommandPacketClass, Channel, 0x10)	// client
-LY_SIZE(Packet_006CClass, 0x28)	// opcode 108 (pknote.h)
-LY_OFF(Packet_006CClass, Unknown10, 0x10)	// client
-LY_OFF(Packet_006CClass, Unknown18, 0x18)	// client
-LY_OFF(Packet_006CClass, Unknown20, 0x20)	// client
-LY_OFF(Packet_006CClass, Unknown24, 0x24)	// client
+LY_SIZE(NotePacketClass, 0x28)	// opcode 108 (pknote.h)
+LY_OFF(NotePacketClass, Unknown10, 0x10)	// client
+LY_OFF(NotePacketClass, Unknown18, 0x18)	// client
+LY_OFF(NotePacketClass, Unknown20, 0x20)	// client
+LY_OFF(NotePacketClass, Unknown24, 0x24)	// client
 LY_SIZE(GlobalConnectPacketClass, 0x14)	// opcode 109 (pkglobalconnect.h)
 LY_SIZE(GlobalTicketRequestPacketClass, 0x10)	// opcode 110 (pkglobalticketrequest.h)
 LY_SIZE(GlobalTicketPacketClass, 0x58)	// opcode 111 (pkglobalticket.h)

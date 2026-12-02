@@ -262,7 +262,7 @@ static const char *UIAvatarCustRaces[3] = { "T", "J", "P" };	// 0xB7A46C: the mo
 
 
 // (the set-field find: auxdata.h's Unknown_Find_Set_Field through an AuxDataName temporary; BD3, was this file's char * copy Unknown_Find_Valid)
-template<class C> inline C *Unknown_Find_Changed(DeltaContainer *root, const char *name) { AuxDataName n(name); C *t = Unknown_Find_Field<C>(root, n); if (t && t->Unknown70 > 1) return(t); return(NULL); }	// NAME 1: neutral (D10)
+template<class C> inline C *Unknown_Find_Changed(DeltaContainer *root, const char *name) { AuxDataName n(name); C *t = Unknown_Find_Field<C>(root, n); if (t && t->ChangeState > DELTA_APPLIED) return(t); return(NULL); }	// NAME 1 neutral [n 1, t 1]: neutral (D10)
 
 
 
@@ -2236,11 +2236,11 @@ void StarbaseAvatarCreationInterface::Unknown_5513E0(const char *name)
 void StarbaseAvatarCreationInterface::Unknown_551520(bool any)
 {
 	DeltaContainer *aux = (DeltaContainer *)Client->As_Space_Client()->AuxData;
-	DeltaTemplateClass<MoneyClass> *money;
+	DeltaTemplateClass<MoneyType> *money;	// NAME 2 builder
 	if (any) {
-		money = Unknown_Find_Set_Field<DeltaTemplateClass<MoneyClass> >(aux, "Money");
+		money = Unknown_Find_Set_Field<DeltaTemplateClass<MoneyType> >(aux, "Money");
 	} else {
-		money = Unknown_Find_Changed<DeltaTemplateClass<MoneyClass> >(aux, "Money");
+		money = Unknown_Find_Changed<DeltaTemplateClass<MoneyType> >(aux, "Money");
 	}
 	if (money) {
 		Credits = money->Value;
@@ -2262,7 +2262,7 @@ void StarbaseAvatarCreationInterface::Unknown_551520(bool any)
 // 0x551900
 void StarbaseAvatarCreationInterface::Unknown_551900()
 {
-	if (Unknown388 == MoneyClass()) {
+	if (Unknown388 == MoneyType()) {
 		View->Get_Unknown34()->Unknown_588A70("NO_CHANGES", 0, NULL, 0x140, 0, 0);
 	} else if (Credits >= Unknown388) {
 		char text[128];

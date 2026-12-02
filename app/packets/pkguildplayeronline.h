@@ -329,7 +329,7 @@ public:
 class GuildDeductFeePacket : public UnknownPacketBaseClass  // NAME 5: thunk order A, binary.md 5.11
 {
 public:
-	GuildDeductFeePacket(__int64 player_id, const MoneyClass &num_credits, const char *description);	// 0x893CD0
+	GuildDeductFeePacket(__int64 player_id, const MoneyType &num_credits, const char *description);	// 0x893CD0	// NAME 2 builder [player_id 2, num_credits 2, description 2]
 	GuildDeductFeePacket(PacketClass *raw);	// 0x893E80
 	virtual ~GuildDeductFeePacket();	// +0x00 0x893FE0 / 0x893E50
 	virtual PacketClass *Encode();	// +0x04 0x894050  // NAME 5: thunk order confirmed, binary.md 5.11
@@ -338,7 +338,7 @@ public:
 	virtual int Print(char *buffer, int len);	// +0x10 0x894180
 
 	__int64 PlayerID;	// +0x10  // NAME 2 gen: the client's Print text 'PlayerID='
-	MoneyClass NumCredits;	// +0x18 (8 bytes, through MoneyPacketDataClass)  // NAME 2 gen: the client's Print text 'NumCredits='
+	MoneyType NumCredits;	// +0x18 (8 bytes, through MoneyPacketDataClass)  // NAME 2 gen: the client's Print text 'NumCredits='
 	std::string Description;	// +0x20 (a 2-byte length, then the bytes)  // NAME 3 agree qwen+sonnet: (2 gen) / the client's Print text 'Description='
 };
 

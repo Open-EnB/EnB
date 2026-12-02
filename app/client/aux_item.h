@@ -27,7 +27,7 @@ DeltaItemClass::DeltaItemClass(const char *name) :
 	DeltaContainer(name),
 	ItemTemplateID("ItemTemplateID", -1),
 	StackCount("StackCount"),
-	Price("Price", MoneyClass(-1)),
+	Price("Price", MoneyType(-1)),
 	AveCost("AveCost"),
 	Structure("Structure", -1.0f),
 	Quality("Quality", -1.0f),

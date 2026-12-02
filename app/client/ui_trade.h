@@ -66,7 +66,7 @@ public:
 	int SelectedCategory;										// +0x13C (the selected button: -2 none, -3 the buy-back)  // NAME 3 agree qwen+sonnet; was Unknown13C: neutral (D10)
 	int LastCargoSlot;										// +0x140 (the cargo window's slot last seen, -1)  // NAME 3 agree qwen+sonnet; was Unknown140: neutral (D10)
 	int Unknown144;										// +0x144
-	MoneyClass Money;									// +0x148 (the credits shown; 0xFFFFFFFF without the field)  // NAME 2: what it holds
+	MoneyType Money;									// +0x148 (the credits shown; 0xFFFFFFFF without the field)  // NAME 2: what it holds
 	std::vector<RefCountPtr<InvDataClass> > Unknown150;	// +0x150 (0x652670's three inventories)  // NAME 1: neutral (D10)
 	GadgetInvSlider *Slider;								// +0x160 (destroyed by the destructor)  // NAME 3 agree qwen+sonnet: as the other windows'
 	RefCountPtr<PDAInterface> PDA;					// +0x164 (0x653B90's, the client's +0x1284; G_ASSERT 'PDA' l.106)  // NAME 2 builder: the assert's

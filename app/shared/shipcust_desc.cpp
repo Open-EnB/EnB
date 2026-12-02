@@ -1,7 +1,7 @@
 // Earth & Beyond client (reconstruction)
 /*
 **	Original location: e:\build\beta\G\app\shared\shipcust_desc.cpp (client 0x4F6160-0x4F9740)
-**	ShipCustDescClass (shipcust_desc.h), partly rebuilt: the race and profession setters, the wire
+**	ShipCustomizationDesc (shipcust_desc.h), partly rebuilt: the race and profession setters, the wire
 **	and key/value slots of the description, its parts and their settings.
 */
 
@@ -30,13 +30,13 @@ ShipCustSettingsClass::ShipCustSettingsClass(Vector3 color, Vector2 unknown10, b
 }
 
 // 0x4F6210
-void ShipCustDescClass::Set_Race(int race)
+void ShipCustomizationDesc::Set_Race(int race)	// NAME 2 builder [race 2]
 {
 	Race = (RaceType)race;
 }
 
 // 0x4F6230
-void ShipCustDescClass::Reset_Parts()
+void ShipCustomizationDesc::Reset_Parts()
 {
 	for (int i = 0; i < 4; i++) {
 		Parts[i].Settings[0] = Unknown_BE56D8[Race][0];
@@ -45,7 +45,7 @@ void ShipCustDescClass::Reset_Parts()
 }
 
 // 0x4F62F0
-void ShipCustDescClass::Set_Profession(int profession)
+void ShipCustomizationDesc::Set_Profession(int profession)	// NAME 2 builder [profession 2]
 {
 	Hull_Style = Unknown_B75D28[Race][profession];
 	Wing_Style = Unknown_B75D4C[Race][profession];
@@ -53,7 +53,7 @@ void ShipCustDescClass::Set_Profession(int profession)
 }
 
 // 0x4F6330
-bool ShipCustDescClass::Write(LinearBuffer *buffer)
+bool ShipCustomizationDesc::Write(LinearBuffer *buffer)	// NAME 2 builder [buffer 2]
 {
 	buffer->Write(&Race, 4);
 	buffer->Write(&Profession, 4);
@@ -73,7 +73,7 @@ bool ShipCustDescClass::Write(LinearBuffer *buffer)
 }
 
 // 0x4F6420
-bool ShipCustDescClass::Read(LinearBuffer *buffer)
+bool ShipCustomizationDesc::Read(LinearBuffer *buffer)	// NAME 2 builder [buffer 2]
 {
 	buffer->Read(&Race, 4);
 	buffer->Read(&Profession, 4);
@@ -93,13 +93,13 @@ bool ShipCustDescClass::Read(LinearBuffer *buffer)
 }
 
 // 0x4F6510
-int ShipCustDescClass::Get_Encoded_Size()
+int ShipCustomizationDesc::Get_Encoded_Size()
 {
 	return(0xC2);
 }
 
 // 0x4F6530
-bool ShipCustDescClass::Write_Short(LinearBuffer *buffer)
+bool ShipCustomizationDesc::Write_Short(LinearBuffer *buffer)	// NAME 2 builder [buffer 2]
 {
 	buffer->Write(&Race, 4);
 	buffer->Write(&Profession, 4);
@@ -119,7 +119,7 @@ bool ShipCustDescClass::Write_Short(LinearBuffer *buffer)
 }
 
 // 0x4F6620
-bool ShipCustDescClass::Read_Short(LinearBuffer *buffer)
+bool ShipCustomizationDesc::Read_Short(LinearBuffer *buffer)	// NAME 2 builder [buffer 2]
 {
 	buffer->Read(&Race, 4);
 	buffer->Read(&Profession, 4);
@@ -140,13 +140,13 @@ bool ShipCustDescClass::Read_Short(LinearBuffer *buffer)
 }
 
 // 0x4F6730
-int ShipCustDescClass::Get_Short_Size()
+int ShipCustomizationDesc::Get_Short_Size()
 {
 	return(0xC1);
 }
 
 // 0x4F6750
-void ShipCustDescClass::Unknown_00(KVEncoderClass *object)
+void ShipCustomizationDesc::Unknown_00(KVEncoderClass *object)	// NAME 1 neutral [object 2]
 {
 	KVEncoderClass *visitor = object;
 	char name[64];

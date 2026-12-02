@@ -40,7 +40,7 @@ public:
 
 	int Get_Item_Template_ID(int slot);								// 0x689CA0 (-2: none)  // NAME 3 agree qwen+sonnet: the client's field name (0xB8FEB4)
 	int Get_Stack_Count(int slot);										// 0x689D20  // NAME 3 agree qwen+sonnet: the client's field name (0xB8FEB4)
-	MoneyClass Get_Price(int slot);										// 0x689DA0  // NAME 3 agree qwen+sonnet: the client's field name (0xB8FEB4)
+	MoneyType Get_Price(int slot);										// 0x689DA0  // NAME 3 agree qwen+sonnet [slot 2]: the client's field name (0xB8FEB4)
 	float Get_Average_Cost(int slot);											// 0x689F10  // NAME 3 agree qwen+sonnet; was Get_Ave_Cost: the client's field name (0xB8FEB4)
 	float Get_Structure(int slot);										// 0x689F90  // NAME 3 agree qwen+sonnet: the client's field name (0xB8FEB4)
 	float Get_Quality(int slot);											// 0x68A010  // NAME 3 agree qwen+sonnet: the client's field name (0xB8FEB4)
@@ -64,7 +64,7 @@ public:
 
 protected:
 	DeltaContainer *Get_Slot_Container(int slot);								// 0x68AF20  // NAME 3 agree qwen+sonnet; was Get_Slot: describes what it does
-	DeltaClass *Get_Field(int slot, int field);						// 0x68AFF0  // NAME 2: describes what it does
+	DeltaItem *Get_Field(int slot, int field);						// 0x68AFF0  // NAME 2 builder [slot 2, field 2]: describes what it does
 	void Update_Fields();													// 0x68B0C0  // NAME 2: describes what it does
 
 
@@ -187,7 +187,7 @@ protected:
 	// VC6 can't take a member template's explicit argument: the default names T
 	template<class T> T Get_Field_Value(int slot, int field, T def)  // NAME 3 agree qwen+sonnet; was Peek_Value: describes what it does
 	{
-		DeltaClass *d = Get_Field(slot, field);
+		DeltaItem *d = Get_Field(slot, field);  // NAME 1 neutral [d]
 		if (d) {
 			if (d->Unknown04 == DeltaTemplateClass<T>::UnknownGlobal) {
 				return(((DeltaTemplateClass<T> *)d)->Value);
@@ -197,10 +197,10 @@ protected:
 		Status = 2;
 		return(def);
 	}
-	// the money field's (DeltaTemplateClass<MoneyClass>: its value at +0x88), out of line
+	// the money field's (DeltaTemplateClass<MoneyType>: its value at +0x88), out of line
 	template<class T> T Peek_Object(int slot, int field, T def)  // NAME 2: describes what it does
 	{
-		DeltaClass *d = Get_Field(slot, field);
+		DeltaItem *d = Get_Field(slot, field);  // NAME 1 neutral [d]
 		if (d) {
 			if (d->Unknown04 == DeltaTemplateClass<T>::UnknownGlobal) {
 				return(((DeltaTemplateClass<T> *)d)->Value);
@@ -220,7 +220,7 @@ public:	// ui_mfd_extended_context_harvestable.cpp reads Count
 	DeltaArrayClass<InvSlotStruct> *Mounts;	// +0x40 'Inventory.Mounts'  // NAME 3 agree qwen+sonnet: the field's name
 	unsigned int SlotCount;									// +0x44 List's children  // NAME 3 agree qwen+sonnet; was Count: describes what it does
 	int FieldIndex[14];										// +0x48 each field's position in a slot, -1 if it has none  // NAME 3 agree qwen+sonnet; was Fields: describes what it does
-	int Status;												// +0x80 2 after a failed read, else the field's Unknown70 < 2  // NAME 2: describes what it does
+	int Status;												// +0x80 2 after a failed read, else the field's ChangeState < 2  // NAME 2: describes what it does
 };
 
 #endif //__INV_DATA_PEEK_H

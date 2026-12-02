@@ -19,7 +19,7 @@ class UIItemExaminationDescriptionClass;
 class ClientItemPropertyNameClass;
 class ClientItemPropertyIconClass;
 class ClientItemPropertyTypeClass;
-class ClientItemPropertySpecialClass;
+class ClientItemSpecialProperty;
 class ClientItemPropertyDescriptionClass;
 class ClientItemPropertyCategoryClass;
 class ClientItemPropertyVisitorClass;
@@ -40,7 +40,7 @@ class ClientItemPropertyVisitorClass  // NAME 1: neutral (D10)
 {
 public:
 	virtual void Unknown_00(ClientItemPropertyOptionClass *property);						// +0x00 (0x530490)  // NAME 1: neutral (D10); NAME 1 [property]: neutral
-	virtual void Unknown_04(ClientItemPropertySpecialClass *property);				// +0x04 (0x530470)  // NAME 1: neutral (D10)
+	virtual void Unknown_04(ClientItemSpecialProperty *property);				// +0x04 (0x530470)  // NAME 1 neutral [property 2]: neutral (D10)
 	virtual void Unknown_08(ClientItemPropertyAttributeClass *property);					// +0x08 (0x530450)  // NAME 1: neutral (D10)
 	virtual void Visit_Description(ClientItemPropertyDescriptionClass *property);				// +0x0C (0x530430)  // NAME 3 agree qwen+sonnet; was Unknown_0C: neutral (D10)
 	virtual void Unknown_10(ClientItemPropertyTypeClass *property);				// +0x10 (0x530410)  // NAME 1: neutral (D10)
@@ -66,7 +66,7 @@ public:
 	virtual void Clear();																	// 0x5378E0 (the title and description cleared)
 	virtual void Route(const RefCountPtr<const ClientItemPropertyClass> &property);				// 0x537910
 	virtual void Unknown_00(ClientItemPropertyOptionClass *property);						// 0x537A80 (the options panel)  // NAME 1: neutral (D10)
-	virtual void Unknown_04(ClientItemPropertySpecialClass *property);				// 0x537A60 (the specials panel)  // NAME 1: neutral (D10)
+	virtual void Unknown_04(ClientItemSpecialProperty *property);				// 0x537A60 (the specials panel)  // NAME 1 neutral [property 2]: neutral (D10)
 	virtual void Unknown_08(ClientItemPropertyAttributeClass *property);					// 0x537A40 (the attributes panel)  // NAME 1: neutral (D10)
 	virtual void Visit_Description(ClientItemPropertyDescriptionClass *property);				// 0x537A10 (the description)  // NAME 3 agree qwen+sonnet; was Unknown_0C: neutral (D10)
 	virtual void Unknown_10(ClientItemPropertyTypeClass *property);				// 0x5379F0 (the title's subtitles)  // NAME 1: neutral (D10)

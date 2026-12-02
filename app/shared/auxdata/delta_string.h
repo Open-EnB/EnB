@@ -5,7 +5,7 @@
 **	delta_string.cpp; no assert names it)
 **
 **	A leaf field holding a heap string (strdup/free). Not a DeltaTemplateClass: its vtable 0xAEB0E4
-**	overrides slots 0, 4, 0x2C and 0x30 of DeltaClass's with delta_string.cpp's code. The client
+**	overrides slots 0, 4, 0x2C and 0x30 of DeltaItem's with delta_string.cpp's code. The client
 **	doesn't name the classes (D24).
 */
 
@@ -23,7 +23,7 @@
 #include "..\kv_pair_string.h"
 
 // vtable 0xAEB0E4, size 0x88
-class DeltaString : public DeltaClass  // NAME 5: thunk order A, binary.md 5.11
+class DeltaString : public DeltaItem  // NAME 5: thunk order A, binary.md 5.11
 {
 public:
 	DeltaString(const char *name, const char *string = "");			// 0x4A78F0 (the default: DeltaItemArrayClass<DeltaString>, 0x701B60)

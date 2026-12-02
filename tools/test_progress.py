@@ -93,18 +93,22 @@ class ProgressTests(unittest.TestCase):
         self.assertEqual(progress.own_address('C::Get', row % ('C::Get', 'NOT EXACT (D64): 0x7CB8F0 x')), 0x7CB8F0)
         self.assertIsNone(progress.own_address('C::Get', row % ('C::Get', 'NOT EXACT: shape (calls 0x604280)')))
         self.assertIsNone(progress.own_address('Unknown_7CA2D0Class::Get', row % ('x', 'NOT EXACT: shape')))
+        # the row's own address outranks a guessed function's Unknown_ name (a note in a file's notes block)
+        self.assertEqual(progress.own_address('C::Unknown_5F3770', row % ('x', 'NOT EXACT 0x7767A0: shape')), 0x7767A0)
 
     def test_not_exact_entry_takes_the_source_address_comment(self):
         lines = ['}', '', '// @0x795C80', '// NOT EXACT: register-only (calls 0x604280)', 'void C::Place_Camera(bool phase)',
                  '{', '\t// NOT EXACT inside a body', '}', '',
                  '// NOT EXACT: functional', '// 0x6A4020', 'void G::Update()', '',
                  '// 0x6FEF70 is the caller', '// @0x6FF7A0', '// NOT EXACT: branch', 'void O::Get_Display_Name()', '',
-                 '// NOT EXACT: no address here', 'void H::Run()']
+                 '// NOT EXACT: no address here', 'void H::Run()', '',
+                 '// @0x006974F0', '// NOT EXACT: eight digits', 'void P::Run()']
         self.assertEqual(progress.source_address(lines, 4), 0x795C80)       # the marker's own comment block
         self.assertEqual(progress.source_address(lines, 10), 0x6A4020)      # a bare address line, below the marker
         self.assertEqual(progress.source_address(lines, 16), 0x6FF7A0)      # the @ form outranks a bare address
         self.assertIsNone(progress.source_address(lines, 7))                # a body's comment: no address in its block
         self.assertIsNone(progress.source_address(lines, 19))
+        self.assertEqual(progress.source_address(lines, 23), 0x6974F0)      # the 8-digit form
         self.assertIsNone(progress.source_address(lines, 5))                # not a comment line
         self.assertIsNone(progress.source_address(lines, 99))
 

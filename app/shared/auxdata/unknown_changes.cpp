@@ -6,13 +6,13 @@
 
 // ------------------------------------------------------------------------- the visitors
 
-// Mark_Sent(DeltaClass *)'s (vtable 0xAEB2F4): every field below as sent now
+// Mark_Sent(DeltaItem *)'s (vtable 0xAEB2F4): every field below as sent now
 class MarkSentVisitorClass : public DeltaVisitorClass  // NAME 3 agree qwen+sonnet; was ChangeSentVisitorClass: describes what it does
 {
 public:
 	MarkSentVisitorClass(DeltaChangeTableClass *table) : Table(table) {}
 	virtual void Visit(DeltaContainer *delta);			// 0x4AB7D0
-	virtual void Visit(DeltaClass *delta);						// 0x4AB780
+	virtual void Visit(DeltaItem *delta);						// 0x4AB780  // NAME 2 builder [delta 2]
 
 	DeltaChangeTableClass *Table;			// +0x04  // NAME 3 agree qwen+sonnet: describes what it does
 };
@@ -23,7 +23,7 @@ class ChangeBuildVisitorClass : public DeltaVisitorClass  // NAME 2: describes w
 public:
 	ChangeBuildVisitorClass(DeltaChangeTableClass *table) : Parent(0), Link(&Head), LeafCount(0), Head(0), Table(table) {}
 	virtual void Visit(DeltaContainer *delta);			// 0x4ABA70
-	virtual void Visit(DeltaClass *delta);						// 0x4ABA30
+	virtual void Visit(DeltaItem *delta);						// 0x4ABA30  // NAME 2 builder [delta 2]
 
 	ChangeEntryClass *Parent;			// +0x04  // NAME 3 agree qwen+sonnet: describes what it does
 	ChangeEntryClass **Link;			// +0x08 where the next entry is linked  // NAME 2: describes what it does
@@ -37,8 +37,8 @@ class ScanVisitorClass : public DeltaVisitorClass  // NAME 3 agree qwen+sonnet; 
 {
 public:
 	ScanVisitorClass(ChangeEntryClass *entry) : Entry(entry) {}
-	virtual void Visit(DeltaContainer *delta);			// 0x4ABB80
-	virtual void Visit(DeltaClass *delta);						// 0x4ABCA0
+	virtual void Visit(DeltaContainer *delta);			// NOT EXACT 0x4ABB80 (D64): not byte-exact (attempts.py show 0x4ABB80)  // NAME 2 builder [delta 2]: the visitor's slot for a container
+	virtual void Visit(DeltaItem *delta);						// 0x4ABCA0
 
 	ChangeEntryClass *Entry;			// +0x04 the visited field's  // NAME 2: describes what it does
 };
@@ -73,23 +73,23 @@ void DeltaChangeTableClass::Mark_Sent(int id, unsigned int stamp)
 	entry->Stamp = stamp;
 }
 
-void DeltaChangeTableClass::Mark_Sent(DeltaClass *delta)
+void DeltaChangeTableClass::Mark_Sent(DeltaItem *delta)  // NAME 2 builder [delta]
 {
 	Unsent_Parents(&Entries[delta->Unknown7C]);
 	MarkSentVisitorClass visitor(this);
 	delta->Accept(visitor);
 }
 
-void MarkSentVisitorClass::Visit(DeltaClass *delta)
+void MarkSentVisitorClass::Visit(DeltaItem *delta)  // NAME 2 builder [delta 2]
 {
-	Table->Set_Entry_Sent(delta->Unknown7C, delta->Unknown70);
+	Table->Set_Entry_Sent(delta->Unknown7C, delta->ChangeState);
 }
 
 void MarkSentVisitorClass::Visit(DeltaContainer *delta)
 {
 	DeltaChangeTableClass *table = Table;
 	ChangeEntryClass *entry = &table->Entries[delta->Unknown7C];
-	unsigned int stamp = delta->Unknown70;
+	unsigned int stamp = delta->ChangeState;	// NAME 2 builder [stamp 2]
 	entry->Changed = 0;
 	entry->Sent = entry->Size;
 	entry->First = table->Time;
@@ -138,7 +138,7 @@ DeltaChangeTableClass::DeltaChangeTableClass(DeltaContainer *root) : Root(0), Ti
 	Root = visitor.Head;
 }
 
-void ChangeBuildVisitorClass::Visit(DeltaClass *delta)
+void ChangeBuildVisitorClass::Visit(DeltaItem *delta)  // NAME 2 builder [delta 2]
 {
 	ChangeEntryClass *entry = &Table->Entries[delta->Unknown7C];
 	entry->Parent = Parent;
@@ -178,7 +178,7 @@ void DeltaChangeTableClass::Scan()
 void ScanVisitorClass::Visit(DeltaContainer *delta)
 {
 	ChangeEntryClass *entry = Entry;
-	if (entry->Stamp != delta->Unknown70) {
+	if (entry->Stamp != delta->ChangeState) {
 		Entry = entry->FirstChild;
 		int count = delta->Children.size();
 		for (int i = 0; i < count; i++) {
@@ -189,7 +189,7 @@ void ScanVisitorClass::Visit(DeltaContainer *delta)
 			Entry = Entry->Next;
 		}
 		Entry = entry;
-		entry->Stamp = delta->Unknown70;
+		entry->Stamp = delta->ChangeState;
 	}
 	ChangeEntryClass *current = Entry;
 	if (current->Dirty) {
@@ -214,9 +214,9 @@ void ScanVisitorClass::Visit(DeltaContainer *delta)
 	}
 }
 
-void ScanVisitorClass::Visit(DeltaClass *delta)
+void ScanVisitorClass::Visit(DeltaItem *delta)
 {
-	if (Entry->Stamp != delta->Unknown70) {
+	if (Entry->Stamp != delta->ChangeState) {
 		Entry->Changed = 1;
 	}
 }
@@ -266,8 +266,8 @@ void DeltaChangeTableClass::Include(ChangeEntryClass *entry)
 **	unknown_root.cpp; the user decides the name). The order of the functions is the client's. The
 **	entries are kept by field id in a vector (its insert 0x4ABE40 is the STL instance, its
 **	destructor's copy 0x4ABE00); the three visitors are local classes with the two Visit slots only.
-**	How a field counts as changed: Scan compares each field's Unknown70 with the entry's Stamp
-**	(DeltaClass::Unknown_34 counts it up on every change; a compound's moves with any field below,
+**	How a field counts as changed: Scan compares each field's ChangeState with the entry's Stamp
+**	(DeltaItem::On_Change counts it up on every change; a compound's moves with any field below,
 **	so Scan skips a compound whose Stamp is current), and sums Changed, First and Last up the
 **	compounds marked Dirty. Not rebuilt: 0x4AB580 (returns +0x0C less +0x08 of its object; no
 **	caller found) and the file's PermStringInit static 0x4AB5A0 (permstr.h's, compiled with

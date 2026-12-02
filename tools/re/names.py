@@ -47,9 +47,9 @@ KEYWORDS = {'const', 'virtual', 'static', 'inline', 'unsigned', 'signed', 'int',
             'public', 'private', 'protected', 'operator', 'template', 'typename', 'extern', 'explicit'}
 
 
-def tracked_files(tree=None):
-    """Tracked plus untracked-not-ignored source files under DIRS in `tree` (default: this tree)."""
-    out = subprocess.run(['git', 'ls-files', '-co', '--exclude-standard'] + list(DIRS), cwd=tree or ROOT,
+def tracked_files(tree=None, dirs=DIRS):
+    """Tracked plus untracked-not-ignored source files under `dirs` (default DIRS) in `tree` (default: this tree)."""
+    out = subprocess.run(['git', 'ls-files', '-co', '--exclude-standard'] + list(dirs), cwd=tree or ROOT,
                          capture_output=True, text=True, check=True).stdout
     # a tracked file deleted in the working tree (not yet committed) is left out
     return [p for p in out.splitlines() if p.lower().endswith(EXTS)

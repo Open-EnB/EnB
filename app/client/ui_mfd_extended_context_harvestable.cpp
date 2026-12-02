@@ -78,7 +78,7 @@ RefCountPtr<UIMFDExtendedContextClass> Unknown_5BF790(ClientObjectClass *self, C
 
 	FAIL_IF(0 == harvestable_aux_data)
 		return(NULL);
-	if (harvestable_aux_data->Unknown70 != 0) {
+	if (harvestable_aux_data->ChangeState != DELTA_UNSET) {
 		return(Create_NEW((UIMFDExtendedContextClass *)new UIMFDExtendedContextHarvestableClass(co, owner)));
 	}
 	return(UIMFDExtendedContextWatchClass::Create(harvestable_aux_data, self, co, owner));

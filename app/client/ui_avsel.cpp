@@ -777,7 +777,7 @@ void AvatarSelectionInterface::Unknown_55E2E0(int text, const char *string, bool
 // 0x55E370
 void AvatarSelectionInterface::Unknown_55E370(bool active)
 {
-	LoginCharacterClass *chars = LoginTask->Characters;
+	CharacterInfoClass *chars = LoginTask->Characters;	// NAME 2 builder
 	AvatarDescriptionClass *descs = LoginTask->AvatarDescs;
 	G_ASSERT(chars);
 	TheDX8MeshRenderer.Invalidate();
@@ -1039,7 +1039,7 @@ void AvatarSelectionInterface::Disable_Buttons()
 // 0x55F140
 void AvatarSelectionInterface::Unknown_55F140()
 {
-	LoginCharacterClass *chars = LoginTask->Characters;
+	CharacterInfoClass *chars = LoginTask->Characters;	// NAME 2 builder
 	if (SelectedSlot == -1 || !SlotUsed[SelectedSlot]) {
 		return;
 	}
@@ -1289,10 +1289,10 @@ void AvatarSelectionInterface::Unknown_55FE50(bool enabled)
 **	+0x70, the avatar's +0x2BC): read directly, the arguments land in other registers. 0x55D9C0 (every frame: the referral's
 **	result boxes, the emotes, the delete question's answer) exact; slot +0x68 0x55D060 (the buttons
 **	1-17 and the referral dialog's) exact: it assigns the selected character's ship descriptor
-**	through charview.h's setter, so ShipCustDescClass's implicit operator= is called out of line
+**	through charview.h's setter, so ShipCustomizationDesc's implicit operator= is called out of line
 **	(0x55D8A0) as the client does (three dead reads hold the budget); 0x55F140 (the selected character's
 **	texts: race, profession, level, location, galaxy; FAIL_IFs 1047 / 1053 / 1059 / 1088; the
-**	galaxies' list copied) NOT EXACT (register, 0.78). The class is declared in ui_avsel.h (a
+**	galaxies' list copied) NOT EXACT (0x55F140, register, 0.78). The class is declared in ui_avsel.h (a
 **	provisional name: with it in this file the functions before line 769 do not fit above it), the
 **	other types only as far as these functions use them; the character view, its avatars and the env maps are
 **	charview.h's, avatar.h's and env_map_manager.h's (S1, run 2026-11-14).

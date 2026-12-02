@@ -2760,13 +2760,13 @@ const std::string &ClientChatEventPacketClass::Get_Unknown14()
 	return(Unknown14);
 }
 
-// 0x73CC50
+// 0x73CC50 NOT EXACT (D64): not byte-exact (attempts.py show 0x73CC50)
 const std::string &ClientChatEventPacketClass::Get_Unknown54()
 {
 	return(Unknown54);
 }
 
-// 0x73CC70
+// 0x73CC70 NOT EXACT (D64): not byte-exact (attempts.py show 0x73CC70)
 const std::string &ClientChatEventPacketClass::Get_Unknown64()
 {
 	return(Unknown64);

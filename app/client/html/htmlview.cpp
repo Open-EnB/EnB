@@ -1483,7 +1483,7 @@ char *HTMLViewer::Click(int x, int y, int)
 	return NULL;
 }
 
-// NOT EXACT: 0x7772C0, the loop top reloads this before i (the client i first); Click's twin
+// 0x7772C0 (byte-exact per the app ledger; was not exact when the loop top reloaded this before i, the client i first); Click's twin
 char *HTMLViewer::Hit_Test(int x, int y, int *type, int *index)
 {
 	for (int i = Blocks.length() - 1; i >= 0; i--) {
@@ -1835,9 +1835,9 @@ static int Get_Value(int offset, Wstring &tag, Wstring &value)
 **	  (unsigned short)c, which alone puts that term first (an unsigned short c instead adds and 0xffff).
 **	* HtmlBlockClass's inline getters (Get_X / Get_Y / Get_Width / Get_Height) are why the client reads a
 **	  field before an out-of-line call in one expression (Click, Draw_Block); the RECTs are filled bottom,
-**	  top, left, right. NOT EXACT: Hit_Test (its loop top), Draw_Item (its Text loop setup; one exit gives the
-**	  late pushes); Render and Add_Text exact.
-**	* HV3 (2026-11-01): the parser Parse 0x7710D0, NOT EXACT (functional, D64, from the pseudocode): an
+**	  top, left, right. NOT EXACT: 0x7767A0 Draw_Item (its Text loop setup; one exit gives the
+**	  late pushes); Hit_Test (its loop top) was too until it went exact; Render and Add_Text exact.
+**	* HV3 (2026-11-01): the parser Parse 0x7710D0, NOT EXACT (0x7710D0, functional, D64, from the pseudocode): an
 **	  if / else chain of tag names (p, font, br, a, title, i, b / strong, center, table, tr, td, h1-h4, /hN,
 **	  body, hr, ul, li, img); <td> lays its cell out in a child block by recursing, and </td> returns the
 **	  characters used. Its assert (body background with no link of that name) on line 926. Get_Value

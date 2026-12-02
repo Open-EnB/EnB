@@ -148,7 +148,7 @@ template<class C> C *Unknown_Find_Field(DeltaContainer *root, const AuxDataName 
 {
 	if (!root) return(NULL);
 	LookupClass *lookup = root->Get_Lookup();
-	DeltaClass *d = lookup->Find(name);
+	DeltaItem *d = lookup->Find(name);  // NAME 1 neutral [d]
 	if (!d) return(NULL);
 	// early returns: the client's out-of-line copies 0x514B60 / 0x7079B0 (IB1)
 	C *t = UnknownRTTIClass<C>::Cast(d);
@@ -161,7 +161,7 @@ template<class C> inline C *Unknown_Find_Set_Field(DeltaContainer *root, const A
 {
 	C *t = Unknown_Find_Field<C>(root, name);
 	if (t) {
-		if (t->Unknown70) {
+		if (t->ChangeState) {
 			return(t);
 		}
 	}

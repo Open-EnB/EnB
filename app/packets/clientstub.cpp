@@ -247,7 +247,7 @@ bool GlobalPlayerStatusPacketClass::Process_Packet(void *)	// 0x868910
 bool GlobalTicketRequestPacketClass::Process_Packet(void *)	// 0x868940
 {	G_ASSERT(0); return(true); }
 
-bool Packet_006CClass::Process_Packet(void *)	// 0x868970
+bool NotePacketClass::Process_Packet(void *)	// 0x868970  // NAME 2 builder
 {	G_ASSERT(0); return(true); }
 
 bool RegistrationResultPacketClass::Process_Packet(void *)	// 0x8689A0

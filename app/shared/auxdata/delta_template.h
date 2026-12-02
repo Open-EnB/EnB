@@ -5,7 +5,7 @@
 **	string, from the float field's Read 0x4A6DF0, line 110)
 **
 **	A leaf field holding one value of type T (the float field's vtable 0xAEAEB0 overrides slots 0,
-**	1, 0x2C and 0x30 of DeltaClass's). Only what the delta files use so far: the constructor,
+**	1, 0x2C and 0x30 of DeltaItem's). Only what the delta files use so far: the constructor,
 **	Set_Value, and the generic Write and Read (the float field's 0x4A6E60 and 0x4A6DF0, asserts on
 **	the client's lines 91 and 110, D25). The client doesn't name the template (D24).
 */
@@ -24,27 +24,27 @@
 #include "linearbu.h"
 #include "..\g_assert.h"
 
-template<class T> class DeltaTemplateClass : public DeltaClass  // NAME 2 d24: by convention (D24) from the client's file delta_template.h
+template<class T> class DeltaTemplateClass : public DeltaItem  // NAME 2 d24: by convention (D24) from the client's file delta_template.h
 {
 public:
 	// in class, as the client's objects show: an object numbers the types whose constructors it compiles (the
 	// guard-less initialiser of the types reached while parsing, workflow.md 3.4); float's is inlined in 0x4A6110
-	DeltaTemplateClass(const char *name, const T &value = T()) : DeltaClass(name), Value(value) { Unknown04 = UnknownGlobal; }
+	DeltaTemplateClass(const char *name, const T &value = T()) : DeltaItem(name), Value(value) { Unknown04 = UnknownGlobal; }
 
 	virtual void Unknown_00(KVEncoderClass *visitor);					// +0x00 (float: 0x4A6C90)
 	virtual bool Read(LinearBuffer &buf, const DurationClass &base);	// +0x2C (float: 0x4A6DF0)
 	virtual bool Write(LinearBuffer &buf);				// +0x30 (float: 0x4A6E60)
 
-	// stores the value and reports the change through Unknown_34 (inlined in 0x4A6590)
+	// stores the value and reports the change through On_Change (inlined in 0x4A6590)
 	void Set_Value(const T &value)  // NAME 3 agree qwen+sonnet: describes what it does
 	{
 		if (Value != value) {
 			Value = value;
-			Unknown_34(this);
+			On_Change(this);
 		}
 	}
 
-	T Value;			// +0x84, or +0x88 for an 8-aligned T (MoneyClass)  // NAME 3 agree qwen+sonnet: describes what it does
+	T Value;			// +0x84, or +0x88 for an 8-aligned T (MoneyType)  // NAME 3 agree qwen+sonnet: describes what it does
 
 	static int UnknownGlobal;	// the per-class global at +0x04 (float: 0xC416F0, time: 0xBE3AA4)
 };
@@ -53,7 +53,7 @@ public:
 
 // The time field: a whole-class specialisation (the interpolator's constructor 0x4A6110 calls its constructor
 // 0x4A8150 out of line where it inlines the float fields'; delta_time.cpp's object holds its members and global)
-template<> class DeltaTemplateClass<DurationClass> : public DeltaClass
+template<> class DeltaTemplateClass<DurationClass> : public DeltaItem  // NAME 2 builder [DeltaTemplateClass]
 {
 public:
 	DeltaTemplateClass(const char *name, const DurationClass &value = DurationClass());	// 0x4A8150
@@ -66,7 +66,7 @@ public:
 	{
 		if (Value != value) {
 			Value = value;
-			Unknown_34(this);
+			On_Change(this);
 		}
 	}
 
@@ -128,7 +128,7 @@ public:
 
 template<class T> void DeltaTemplateClass<T>::Unknown_00(KVEncoderClass *visitor)
 {
-	visitor->Add_Accessor(Unknown80, Name.Get_String(), new DeltaValueAccessorClass<T>(this));
+	visitor->Add_Accessor(EncoderMask, Name.Get_String(), new DeltaValueAccessorClass<T>(this));
 }
 
 #endif //__DELTA_TEMPLATE_H

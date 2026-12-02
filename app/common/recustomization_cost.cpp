@@ -245,7 +245,7 @@ ShipRecustomizationCostClass::ShipRecustomizationCostClass(const ShipRecustomiza
 
 
 // 0x849A30
-int ShipRecustomizationCostClass::Unknown_849A30(int slot, ShipCustDescClass *oldship, ShipCustDescClass *newship)
+int ShipRecustomizationCostClass::Unknown_849A30(int slot, ShipCustomizationDesc *oldship, ShipCustomizationDesc *newship)	// NAME 1 neutral
 {
 	FAIL_IF(!oldship) return(0);
 	FAIL_IF(!newship) return(0);
@@ -254,7 +254,7 @@ int ShipRecustomizationCostClass::Unknown_849A30(int slot, ShipCustDescClass *ol
 }
 
 // 0x849AC0
-int ShipRecustomizationCostClass::Unknown_849AC0(ShipCustDescClass *oldship, ShipCustDescClass *newship)
+int ShipRecustomizationCostClass::Unknown_849AC0(ShipCustomizationDesc *oldship, ShipCustomizationDesc *newship)	// NAME 1 neutral
 {
 	FAIL_IF(!oldship) return(0);
 	FAIL_IF(!newship) return(0);
@@ -268,7 +268,7 @@ int ShipRecustomizationCostClass::Unknown_849AC0(ShipCustDescClass *oldship, Shi
 }
 
 // 0x849B90
-bool ShipRecustomizationCostClass::Is_Slot_Changed(int slot, ShipCustDescClass *oldship, ShipCustDescClass *newship)
+bool ShipRecustomizationCostClass::Is_Slot_Changed(int slot, ShipCustomizationDesc *oldship, ShipCustomizationDesc *newship)
 {
 	switch (slot) {
 		case 0:

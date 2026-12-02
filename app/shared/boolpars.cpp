@@ -227,7 +227,7 @@ bool BoolExpressionClass::Evaluate(void *context)
 }
 
 
-bool BoolOperatorClass::Evaluate(BoolNodeClass *left, BoolNodeClass *right)
+bool BooleanOperatorClass::Evaluate(BoolNodeClass *left, BoolNodeClass *right)  // NAME 2 builder [left 2, right 2]
 {
 	switch (Op) {
 		case OP_AND:
@@ -306,8 +306,8 @@ static char *Duplicate_String(const char *text)	// NAME 3 agree qwen+sonnet; was
 	}
 	return p;
 }
-inline BoolNodeClass *BoolParserClass::Parse_And_Unrolled(const char **p) { BoolNodeClass *left = Parse_Factor(p); if (left == NULL) { return NULL; } SKIP_WHITE(p); if (strncmp(*p, "&&", 2) != 0) { return left; } *p += 2; BoolNodeClass *right = Parse_Factor(p); if (right == NULL) { return NULL; } return Parse_And_Rest(p, Create_Logic_Node(BoolOperatorClass::OP_AND, left, right)); }
-inline BoolNodeClass *BoolParserClass::Parse_Or_Unrolled(const char **p) { BoolNodeClass *left = Parse_And_Unrolled(p); if (left == NULL) { return NULL; } SKIP_WHITE(p); if (strncmp(*p, "||", 2) != 0) { return left; } *p += 2; BoolNodeClass *right = Parse_And(p); if (right == NULL) { return NULL; } return Parse_Or_Rest(p, Create_Logic_Node(BoolOperatorClass::OP_OR, left, right)); }
+inline BoolNodeClass *BoolParserClass::Parse_And_Unrolled(const char **p) { BoolNodeClass *left = Parse_Factor(p); if (left == NULL) { return NULL; } SKIP_WHITE(p); if (strncmp(*p, "&&", 2) != 0) { return left; } *p += 2; BoolNodeClass *right = Parse_Factor(p); if (right == NULL) { return NULL; } return Parse_And_Rest(p, Create_Logic_Node(BooleanOperatorClass::OP_AND, left, right)); }  // NAME 2 builder [p 1, left 2, right 2]
+inline BoolNodeClass *BoolParserClass::Parse_Or_Unrolled(const char **p) { BoolNodeClass *left = Parse_And_Unrolled(p); if (left == NULL) { return NULL; } SKIP_WHITE(p); if (strncmp(*p, "||", 2) != 0) { return left; } *p += 2; BoolNodeClass *right = Parse_And(p); if (right == NULL) { return NULL; } return Parse_Or_Rest(p, Create_Logic_Node(BooleanOperatorClass::OP_OR, left, right)); }  // NAME 2 builder [p 1, left 2, right 2]
 // 0x49A430 (through Parse_Or_Unrolled: the client calls the second Parse_And 0x49A900 out of line; notes at the end)
 BoolExpressionClass *BoolParserClass::Parse(const char *text)
 {
@@ -355,7 +355,7 @@ BoolNodeClass *BoolParserClass::Parse_Or_Rest(const char **p, BoolNodeClass *lef
 	if (right == NULL) {
 		return NULL;
 	}
-	return Parse_Or_Rest(p, Create_Logic_Node(BoolOperatorClass::OP_OR, left, right));
+	return Parse_Or_Rest(p, Create_Logic_Node(BooleanOperatorClass::OP_OR, left, right));
 }
 
 
@@ -380,7 +380,7 @@ BoolNodeClass *BoolParserClass::Parse_And_Rest(const char **p, BoolNodeClass *le
 	if (right == NULL) {
 		return NULL;
 	}
-	return Parse_And_Rest(p, Create_Logic_Node(BoolOperatorClass::OP_AND, left, right));
+	return Parse_And_Rest(p, Create_Logic_Node(BooleanOperatorClass::OP_AND, left, right));
 }
 
 
@@ -390,7 +390,7 @@ BoolNodeClass *BoolParserClass::Parse_Factor(const char **p)
 	if (**p == '!') {
 		(*p)++;
 		BoolNodeClass *node = Parse_Factor(p);
-		return Create_Logic_Node(BoolOperatorClass::OP_NOT, node, NULL);
+		return Create_Logic_Node(BooleanOperatorClass::OP_NOT, node, NULL);
 	}
 	if (**p == '(') {
 		(*p)++;

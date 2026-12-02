@@ -72,10 +72,10 @@ public:
 
 // vtables 0xAF78A0 (wire: six slots) / 0xAF789C (key/value). Its constructor is inline: in both
 // LoginTaskClass constructors, in 0x76A370, and out of line at 0x7688F0 after its first caller 0x7683F0.
-class ShipCustDescClass : public Unknown_PacketDataClass, public DeltaInterfaceClass	// NAME 2 d24: by convention (D24) from the client's shipcust_desc.cpp
+class ShipCustomizationDesc : public Unknown_PacketDataClass, public DeltaInterfaceClass  // NAME 5 thunk B: binary.md 5.11
 {
 public:
-	ShipCustDescClass() :
+	ShipCustomizationDesc() :	// NAME 5 thunk B
 		Tech_Level(0), Hull_Style(0), Wing_Style(0), Ship_Name_Color(1.0F, 1.0F, 1.0F),
 		Unknown3C(0.5F, 0.5F), Selected_Decal(0x7FFFFFF)
 	{
@@ -93,7 +93,7 @@ public:
 	virtual void Unknown_00(KVEncoderClass *visitor);				// second table +0x00 0x4F6750 (thunk 0x40AEE8)
 	// operator= written out, memberwise as the implicit one (P-P7-1; out of line at 0x55D8A0, ui_avsel.cpp's window).
 	// The client copies the name with a byte loop; retain the established assignment form.
-	ShipCustDescClass &operator=(const ShipCustDescClass &that)
+	ShipCustomizationDesc &operator=(const ShipCustomizationDesc &that)	// NAME 2 builder [that 2]
 	{
 		Tech_Level = that.Tech_Level;
 		Hull_Style = that.Hull_Style;

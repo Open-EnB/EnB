@@ -468,14 +468,14 @@ void LoginTaskClass::Unknown_50()
 		unknown.Delete_Avatar(Selected);
 		Unknown001D = true;
 	}
-	Characters[Selected] = LoginCharacterClass();
+	Characters[Selected] = CharacterInfoClass();
 	AvatarDescs[Selected] = AvatarDescriptionClass();
-	ShipDescs[Get_Selected()] = ShipCustDescClass();
+	ShipDescs[Get_Selected()] = ShipCustomizationDesc();
 }
 
 
 // 0x7689E0
-void LoginTaskClass::Unknown_48(AvatarDescriptionClass *a, ShipCustDescClass *b, int galaxy, bool c)
+void LoginTaskClass::Unknown_48(AvatarDescriptionClass *a, ShipCustomizationDesc *b, int galaxy, bool c)	// NAME 1 neutral [a 1, b 1, galaxy 2, c 1]
 {
 	if (GlobalConnection) {
 		FAIL_IF(Galaxies.empty()) return;
@@ -519,7 +519,7 @@ bool LoginTaskClass::Unknown_4C()
 
 
 // 0x768CB0
-void LoginTaskClass::Unknown_768CB0(LoginCharacterClass *characters, AvatarDescriptionClass *unknown)
+void LoginTaskClass::Unknown_768CB0(CharacterInfoClass *characters, AvatarDescriptionClass *unknown)	// NAME 1 neutral [characters 2, unknown 1]
 {
 	for (int i = 0; i < 5; i++) {
 		if (characters[i].ID != 0) {
@@ -1028,7 +1028,7 @@ void LoginTaskClass::Unknown_76A370()
 					Unknown0020 = 0;
 					Error = 0;
 					AvatarDescriptionClass info;
-					ShipCustDescClass look;
+					ShipCustomizationDesc look;	// NAME 2 builder
 					std::string name("Fast");
 					name += Username;
 					for (std::string::iterator it = name.begin(); it != name.end(); it++) {

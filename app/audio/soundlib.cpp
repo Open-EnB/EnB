@@ -24,7 +24,7 @@
 static RawFileFactoryClass _RawFileFactory;	// 0xBDAC60, never referenced: its initialiser 0x43D320 (ctor 0x43D390, atexit 0x43D350 -> 0x43D370) is the first of the file's .CRT$XCU entries  // NAME 1: neutral
 // Not the client's source (its sgistl form is unknown: P-L21-1, attempts row 0x71DCE0): the hashtable constructor flat gives the client's out-of-line hash_map() 0x4402E0 (reserve's size() inlined: the B form)
 namespace std {
-template<> inline hashtable<pair<std::string const, SoundDefClass * >, std::string, hash<std::string >, select1st<pair<std::string const, SoundDefClass * > >, equal_to<std::string >, allocator<SoundDefClass * > >::hashtable(size_type __n, const hasher &__hf, const key_equal &__eql) : _M_hash(__hf), _M_equals(__eql), _M_get_key(select1st<pair<std::string const, SoundDefClass * > >()), _M_buckets(), _M_num_elements(0) { const size_type __n_buckets = next_size(__n); _M_buckets.reserve(__n_buckets); _M_buckets.insert(_M_buckets.end(), __n_buckets, (_Node *)0); _M_num_elements = 0; }
+template<> inline hashtable<pair<std::string const, SoundDefinition * >, std::string, hash<std::string >, select1st<pair<std::string const, SoundDefinition * > >, equal_to<std::string >, allocator<SoundDefinition * > >::hashtable(size_type __n, const hasher &__hf, const key_equal &__eql) : _M_hash(__hf), _M_equals(__eql), _M_get_key(select1st<pair<std::string const, SoundDefinition * > >()), _M_buckets(), _M_num_elements(0) { const size_type __n_buckets = next_size(__n); _M_buckets.reserve(__n_buckets); _M_buckets.insert(_M_buckets.end(), __n_buckets, (_Node *)0); _M_num_elements = 0; }  // NAME 2 builder [hashtable, __n, __hf, __eql, __n_buckets]: the SGI STL hashtable constructor's own names (libs/sgistl)
 }
 
 // The client stores members that the tree's wwaudio headers keep protected (E&B's m_Unknown7C,
@@ -155,7 +155,7 @@ public:
 
 
 // Budget devices (no bytes, D272; measured 2026-11-21): the two dead if (0) INI calls raise the budget so reserve inlines _Destroy and files_section's ~string as the client; the dead Files.size() after Name = name sends reserve's size() out of line (0x4406E0)
-SoundDefClass::SoundDefClass(INIClass &ini, const char *section) :
+SoundDefinition::SoundDefinition(INIClass &ini, const char *section) :  // NAME 5 thunk C [ini 2, section 2]: binary.md 5.11
 	TotalWeight(0),
 	LoopCount(1),
 	DropOffRadius(SoundLibrary::_DefaultDropOffRadius),
@@ -238,7 +238,7 @@ SoundDefClass::SoundDefClass(INIClass &ini, const char *section) :
 }
 
 
-SoundDefClass::SoundDefClass(const char *filename) :
+SoundDefinition::SoundDefinition(const char *filename) :  // NAME 5 thunk C [filename 2]: binary.md 5.11
 	TotalWeight(0),
 	LoopCount(1),
 	DropOffRadius(SoundLibrary::_DefaultDropOffRadius),
@@ -263,7 +263,7 @@ SoundDefClass::SoundDefClass(const char *filename) :
 }
 
 
-SoundDefClass::~SoundDefClass()
+SoundDefinition::~SoundDefinition()  // NAME 5 thunk C: binary.md 5.11
 {
 }
 
@@ -276,7 +276,7 @@ SoundDefClass::~SoundDefClass()
 
 
 
-const char *SoundDefClass::Pick_Filename()
+const char *SoundDefinition::Pick_Filename()
 {
 	if (TotalWeight != 0) {
 		int sum = 0;
@@ -299,7 +299,7 @@ const char *SoundDefClass::Pick_Filename()
 }
 
 
-AudibleSoundClass *SoundDefClass::Create_Sound(int mode)
+AudibleSoundClass *SoundDefinition::Create_Sound(int mode)  // NAME 2 builder [mode 2]
 {
 	if (SecsBetweenCalls != 0) {
 		unsigned int now = Get_Milliseconds();
@@ -342,7 +342,7 @@ AudibleSoundClass *SoundDefClass::Create_Sound(int mode)
 }
 
 
-Sound3DClass *SoundDefClass::Create_3D_Sound(const Matrix3D &tm, int mode, float scale)
+Sound3DClass *SoundDefinition::Create_3D_Sound(const Matrix3D &tm, int mode, float scale)  // NAME 2 builder [tm 2, mode 2, scale 2]
 {
 	if (SecsBetweenCalls != 0) {
 		unsigned int now = Get_Milliseconds();
@@ -393,7 +393,7 @@ Sound3DClass *SoundDefClass::Create_3D_Sound(const Matrix3D &tm, int mode, float
 	return sound;
 }
 
-std::hash_map<std::string, SoundDefClass *> SoundLibrary::_SoundDefs;
+std::hash_map<std::string, SoundDefinition *> SoundLibrary::_SoundDefs;
 
 class SoundLibBridgeClass : public SoundLibraryBridgeClass	// NAME 2: what it does (vtable 0xAE74EC)
 {
@@ -406,7 +406,7 @@ static SoundLibBridgeClass TheSoundLibraryBridge;		// 0xBDAC40  // NAME 3 agree 
 
 WWAudioClass *SoundLibrary::AudioInstance;
 AudibleSoundClass *SoundLibrary::_CurrentDialog;
-SoundDefClass *SoundLibrary::_NextDialogDef;
+SoundDefinition *SoundLibrary::_NextDialogDef;  // NAME 2 builder
 char *SoundLibrary::_NextDialogName;
 bool SoundLibrary::_PlayUndefined;
 
@@ -441,7 +441,7 @@ void SoundLibrary::Shutdown()
 
 void SoundLibrary::Free_Definitions()
 {
-	for (std::hash_map<std::string, SoundDefClass *>::iterator it = _SoundDefs.begin(); it != _SoundDefs.end(); ++it) {
+	for (std::hash_map<std::string, SoundDefinition *>::iterator it = _SoundDefs.begin(); it != _SoundDefs.end(); ++it) {  // NAME 2 builder
 		delete (*it).second;
 		(*it).second = NULL;
 	}
@@ -466,13 +466,13 @@ void SoundLibrary::Reload()
 }
 
 
-SoundDefClass *SoundLibrary::Find(const std::string &name)
+SoundDefinition *SoundLibrary::Find(const std::string &name)  // NAME 2 builder [name 2]
 {
 	char upper[64];
 	strncpy(upper, name.c_str(), sizeof(upper) - 1);
 	upper[sizeof(upper) - 1] = 0;
 	strupr(upper);
-	std::hash_map<std::string, SoundDefClass *>::iterator it = _SoundDefs.find(std::string(upper));
+	std::hash_map<std::string, SoundDefinition *>::iterator it = _SoundDefs.find(std::string(upper));  // NAME 2 builder
 	if (it == _SoundDefs.end()) return NULL;
 	return (*it).second;
 }
@@ -481,13 +481,13 @@ SoundDefClass *SoundLibrary::Find(const std::string &name)
 // The dialog test reads Type through the inline Get_Type: its budget leaves the name's assign out of line as the client's (HL2, 2026-10-29)
 AudibleSoundClass *SoundLibrary::Play_2D_Sound(const char *name, int mode)
 {
-	SoundDefClass *def = Find(std::string(name));
+	SoundDefinition *def = Find(std::string(name));  // NAME 2 builder
 	if (def != NULL && def->Get_Type() == AudibleSoundClass::TYPE_DIALOG) {
 		return Play_Dialog(def, mode, name);
 	}
 	if (def == NULL) {
 		if (_PlayUndefined) {
-			SoundDefClass temp(name);
+			SoundDefinition temp(name);  // NAME 1 neutral: placeholder or filler name, not examined in the class rename
 			return temp.Create_Sound(mode);
 		}
 		return NULL;
@@ -498,10 +498,10 @@ AudibleSoundClass *SoundLibrary::Play_2D_Sound(const char *name, int mode)
 
 Sound3DClass *SoundLibrary::Play_3D_Sound(const char *name, const Matrix3D &tm, int mode, float scale)
 {
-	SoundDefClass *def = Find(std::string(name));
+	SoundDefinition *def = Find(std::string(name));  // NAME 2 builder
 	if (def == NULL) {
 		if (_PlayUndefined) {
-			SoundDefClass temp(name);
+			SoundDefinition temp(name);  // NAME 1 neutral: placeholder or filler name, not examined in the class rename
 			return temp.Create_3D_Sound(tm, mode, scale);
 		}
 		return NULL;
@@ -516,7 +516,7 @@ AudibleSoundClass *SoundLibrary::Play_Dialog(const char *name, int mode)
 }
 
 
-AudibleSoundClass *SoundLibrary::Play_Dialog(SoundDefClass *def, int mode, const char *name)
+AudibleSoundClass *SoundLibrary::Play_Dialog(SoundDefinition *def, int mode, const char *name)  // NAME 2 builder [def 2, mode 2, name 2]
 {
 	AudibleSoundClass *sound = NULL;
 	if (name == NULL) return NULL;
@@ -557,7 +557,7 @@ AudibleSoundClass *SoundLibrary::Play_Dialog(SoundDefClass *def, int mode, const
 			if (def != NULL) {
 				sound = def->Create_Sound(1);
 			} else {
-				SoundDefClass temp(name);
+				SoundDefinition temp(name);  // NAME 1 neutral: placeholder or filler name, not examined in the class rename
 				temp.Set_Volume(_DefaultDialogVolume);
 				temp.Set_Type(AudibleSoundClass::TYPE_DIALOG);
 				sound = temp.Create_Sound(1);
@@ -566,7 +566,7 @@ AudibleSoundClass *SoundLibrary::Play_Dialog(SoundDefClass *def, int mode, const
 			if (def != NULL) {
 				sound = def->Create_Sound(1);
 			} else {
-				SoundDefClass temp(name);
+				SoundDefinition temp(name);  // NAME 1 neutral: placeholder or filler name, not examined in the class rename
 				temp.Set_Volume(_DefaultDialogVolume);
 				temp.Set_Type(AudibleSoundClass::TYPE_DIALOG);
 				sound = temp.Create_Sound(1);
@@ -680,7 +680,7 @@ void SoundLibrary::Update_Dialog()
 		}
 		_NextDialogDef = NULL;
 	} else if (_NextDialogName != NULL) {
-		SoundDefClass temp(_NextDialogName);
+		SoundDefinition temp(_NextDialogName);  // NAME 1 neutral: placeholder or filler name, not examined in the class rename
 		temp.Set_Volume(_DefaultDialogVolume);
 		temp.Set_Type(AudibleSoundClass::TYPE_DIALOG);
 		_CurrentDialog = temp.Create_Sound(1);
@@ -832,7 +832,7 @@ void SoundLibrary::Load(const char *filename)
 			_DefaultMaxInstances = ini->Get_Int("SOUND_DEFAULTS", "Default_MaxInstances", _DefaultMaxInstances);
 			_DefaultDialogVolume = ini->Get_Float("SOUND_DEFAULTS", "Default_Dialog_Volume", _DefaultDialogVolume);
 		} else if (strstr(section->Section, "\\Files") == NULL) {
-			SoundDefClass *def = new SoundDefClass(*ini, section->Section);
+			SoundDefinition *def = new SoundDefinition(*ini, section->Section);  // NAME 2 builder
 			if (Find(def->Name) != NULL) {
 				// a second definition of the same name
 				G_ASSERT(false);
@@ -857,7 +857,7 @@ int SoundLibrary::_DefaultMaxInstances = 4;	// NAME 3 agree qwen+sonnet
 **	Reconstruction notes
 **
 **	client.exe 0x43D3E0-0x440280 (then the bridge's two slots 0x440280 / 0x4402B0 and the templates'
-**	instances to 0x441A50; starbasesound.cpp follows at 0x441A90): SoundDefClass's constructors
+**	instances to 0x441A50; starbasesound.cpp follows at 0x441A90): SoundDefinition's constructors
 **	0x43D3E0 (one sounds.ini section: SoundFilename, else the weighted entries of "<name>\Files",
 **	"NULL" standing for silence; the reports on the client's lines 198 / 212, D25) and 0x43DF90 (one
 **	file), its destructor 0x43E160, Pick_Filename 0x43E230 (Pick_Random_Number over the weights,
