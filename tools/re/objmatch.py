@@ -296,6 +296,15 @@ USE_EDGE_ORDER = True
 # member's end and after it to the next start (`held_order`). Measured on the app: +6 (co_player_relationship
 # 0x70CBC0-0x70CC20, timer_manager 0x4A0F90, ui_registration 0x5F0660), nothing else changed.
 USE_HELD_ORDER = True
+# D246 (N14, run 2026-12-02; accepted by the coordinator): a tie whose candidates differ only in relocated fields that
+# point at functions this run already has exact (`reloc_target_ties`). After the late rounds (CR6's credits come after
+# D80's last round, so D80 never sees them): of a still-tied function's candidates, the one at which every field that
+# differs among the candidates resolves (thunks followed) to the one address its target symbol is exact at. Refused
+# when a differing field's target is not exactly one exact address, is not a function, or is a literal; when not
+# exactly one candidate agrees; when the address is held by another symbol or two symbols propose it.
+# unknown_474530.obj's ??_E vector<LandDecorationVertexStruct> / vector<unsigned short> 0x47CCE0 / 0x47CDA0: their
+# pushed element destructors ??1 are exact at 0x47D1B0 / 0x47D1F0.
+USE_RELOC_TARGET_TIE = True
 # D246 (EX, run 2026-11-17b): the same alignment at a gap's two edges when the gap also holds a not-exact own
 # function (which ends short_order's count test): from the exact P forward and from the exact Q backward, the
 # `short` / `multiple` own functions take the client's verified starts next to P's end (Q's start) one by one, each
@@ -1794,6 +1803,20 @@ def _match_objects(img, paths, region=None, callers=False, extern_called=None, c
             r.pop('count', None), r.pop('identical', None)
             claimed[a].add(r['symbol'])
             learn(r, obj, sec, s, length, a)
+    for _ in range(RELOC_TARGET_ROUNDS if USE_RELOC_TARGET_TIE else 0):
+        got = reloc_target_ties(results, pending, done, claimed, text, start, thunk)
+        if not got:
+            break
+        for item, a in got:
+            r, obj, sec, s, length = item[:5]
+            r['status'] = 'exact'
+            r['addresses'] = [f'0x{a:06X}']
+            r['tiebreak'] = True
+            r['reloc_target'] = True
+            r.pop('count', None), r.pop('identical', None)
+            claimed[a].add(r['symbol'])
+            learn(r, obj, sec, s, length, a)
+            done.add(id(r))
     if USE_VX_SLOT_CONTRA:
         bad = vx_slot_contradicted(img, results, known, thunk)
         for r, *_ in results:
@@ -4511,6 +4534,53 @@ def short_order(img, results, text, base, claimed, known):
         out += [(it, a) for it, a in held_order(img, results, text, base, claimed, known)
                 if a not in taken and it[0]['symbol'] not in taken]
     return out
+
+
+RELOC_TARGET_ROUNDS = 4
+
+
+def reloc_target_ties(results, pending, done, claimed, text, base, thunk):
+    """USE_RELOC_TARGET_TIE: [(pending item, address)] for tied functions whose candidates differ only in relocated
+    fields that reach functions this run has exact at one address each (see the flag). `thunk`: {thunk: target}."""
+    exact_at = collections.defaultdict(set)
+    for r, *_ in results:
+        if r['status'] == 'exact':
+            exact_at[r['symbol']].add(int(r['addresses'][0], 16))
+
+    def value(h, k, typ, addend):
+        o = h - base
+        if o < 0 or o + k + 4 > len(text):
+            return None
+        if typ == 0x06:
+            v = (struct.unpack('<I', text[o + k:o + k + 4])[0] - struct.unpack('<I', addend)[0]) & 0xFFFFFFFF
+        else:
+            v = (h + k + 4 + struct.unpack('<i', text[o + k:o + k + 4])[0]) & 0xFFFFFFFF
+        return thunk.get(v, v)
+
+    proposals = []
+    for item in pending:
+        r, obj, sec, s, length, hits = item
+        if id(r) in done or r['status'] != 'multiple' or len(hits) < 2:
+            continue
+        differing, ok = [], True
+        for k, n, typ, sym, addend in obj.reloc_targets(sec, s, length):
+            if n != 4 or typ not in (0x06, 0x14):
+                continue
+            vals = [value(h, k, typ, addend) for h in hits]
+            if len(set(vals)) == 1:
+                continue
+            if sym is None or sym['class'] != 2 or (sym['type'] >> 4) != 2 or obj.literal(sym) is not None \
+                    or generated(sym['name']) or len(exact_at.get(sym['name'], ())) != 1:
+                ok = False      # a differing field this rule cannot read: no evidence either way
+                break
+            differing.append((next(iter(exact_at[sym['name']])), vals))
+        if not ok or not differing:
+            continue
+        agree = [h for i, h in enumerate(hits) if all(vals[i] == want for want, vals in differing)]
+        if len(agree) == 1 and not claimed[agree[0]] - {r['symbol']}:
+            proposals.append((item, agree[0]))
+    by_addr = collections.Counter(a for _, a in proposals)
+    return [(item, a) for item, a in proposals if by_addr[a] == 1]
 
 
 def held_order(img, results, text, base, claimed, known):

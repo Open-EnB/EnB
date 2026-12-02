@@ -647,7 +647,7 @@ void LandClass::Set_Color(const Vector2 &pos, const Vector3 &color)
 **
 **	The client builds this code as three objects (their COMDATs close each: LandClass's inline virtuals and the
 **	deque's at 0x46BEC0-0x46C6E0 after Save_Sea_Mask, the RefCountPtr<RenderObjClass> vector's at 0x474000-0x4744C0
-**	before LandPatchClass 0x474530, the decorations' from NOT EXACT 0x47CCE0 (its vector deleting destructor, blocked: relocation); Load_Assets calls the patch's constructor and
+**	before LandPatchClass 0x474530, the decorations' from 0x47CCE0 (its vector deleting destructor, exact by its element destructor's relocation); Load_Assets calls the patch's constructor and
 **	Init out of line): this file is the first (0x468E90-0x46C730), unknown_46c730.cpp the lighting and horizons
 **	(0x46C730-0x4744C0), unknown_474530.cpp the patches, Render and the decorations (0x474530-0x47F520). The two
 **	file names are interim (D137).

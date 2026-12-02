@@ -442,6 +442,41 @@ class HeldOrder(unittest.TestCase):
         self.assertEqual(self._run(), [])
 
 
+class RelocTargetTie(unittest.TestCase):
+    """USE_RELOC_TARGET_TIE (N14, run 2026-12-02): a function tied at 0x1000 / 0x1010 whose copies differ only in a
+    pushed function address (`push imm32`: 0x3000, a thunk to 0x2000, and 0x2010); its target symbol T is exact at
+    0x2010, so 0x1010 is credited. Synthetic, as unknown_474530.obj's ??_E 0x47CCE0 / 0x47CDA0 and their element
+    destructors ??1 0x47D1B0 / 0x47D1F0."""
+    BASE = 0x1000
+
+    class _Obj:
+        def reloc_targets(self, sec, s, length):
+            return [(1, 4, 0x06, {'name': 'T', 'class': 2, 'type': 0x20, 'section': 1}, b'\0\0\0\0')]
+
+        def literal(self, sym):
+            return None
+
+    def _run(self, exact):
+        text = (b'\x68' + (0x3000).to_bytes(4, 'little') + b'\xC3' + b'\xCC' * 10 +
+                b'\x68' + (0x2010).to_bytes(4, 'little') + b'\xC3' + b'\xCC' * 10)
+        tied = {'symbol': 'F', 'status': 'multiple', 'addresses': ['0x1000', '0x1010']}
+        results = [(tied, self._Obj(), 1, 0, 6)] + [
+            ({'symbol': sym, 'status': 'exact', 'addresses': [f'0x{a:06X}']}, self._Obj(), 1, 0, 6) for sym, a in exact]
+        pending = [(tied, self._Obj(), 1, 0, 6, [0x1000, 0x1010])]
+        got = objmatch.reloc_target_ties(results, pending, set(), collections.defaultdict(set), text, self.BASE,
+                                         {0x3000: 0x2000})
+        return [(it[0]['symbol'], a) for it, a in got]
+
+    def test_credited(self):
+        self.assertEqual(self._run([('T', 0x2010)]), [('F', 0x1010)])
+        self.assertEqual(self._run([('T', 0x2000)]), [('F', 0x1000)])     # the thunk followed
+
+    def test_target_not_exact_refused(self):
+        self.assertEqual(self._run([]), [])
+        self.assertEqual(self._run([('U', 0x2010)]), [])                  # another symbol there is no evidence
+        self.assertEqual(self._run([('T', 0x2010), ('T', 0x2000)]), [])   # two exact copies: no one address
+
+
 class ContribTies(unittest.TestCase):
     def test_cases(self):
         # CR7's per-pool alignment reaches _Lower_bound's 0x44D6D0 from its caller too: off as well
