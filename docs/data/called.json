@@ -2556,6 +2556,9 @@
 "data:??_B?1???id@?$numpunct@D@std@@$D@@9@51": [
 "0xC416C7"
 ],
+"data:??_B?1??Get@DurationAccessorClass@@UAEABIXZ@51": [
+"0xC416DC"
+],
 "data:??_C@_00A@?$AA@": [
 "0xBDA908"
 ],
@@ -3866,6 +3869,9 @@
 ],
 "data:?wildcard@?1??Wildcard@AuxDataName@@SAABVPermString@@XZ@4V3@A": [
 "0xBE3B24"
+],
+"data:?zero@?1??Get@DurationAccessorClass@@UAEABIXZ@4VDurationClass@@A": [
+"0xC416E8"
 ],
 "data:_IID_IBindStatusCallback": [
 "0xB18F98"

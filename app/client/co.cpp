@@ -783,6 +783,11 @@ bool ClientObjectClass::Unknown_6F4F30(Vector3 &pos)
 	return(false);
 }
 
+// 0x6F5050 (defined where the client has it, as 0x6F5120 before 0x6F5140: 0x6F51D0 then its atexit stub 0x6F5830 end the run)
+Vector3 ClientObjectClass::Unknown_2C()	// NAME 1 neutral: virtual slot +0x2C, the state's Unknown_10 at the current time (a position?), use not shown
+{
+	return(PositionalState->Unknown_10(Client->CurrentTime));
+}
 
 // 0x6F5090 the +0x8C object, made on first use (0x73FDB0 asks for it)
 Unknown8CClass *ClientObjectClass::Unknown_6F5090()
@@ -848,24 +853,19 @@ template<class C> inline C *Unknown_Find_Valid(DeltaContainer *root, const AuxDa
 // rs_track.cpp's render object (ACTIVATE_RENDER_STATE 48 and INIT_RENDER_STATE 47 call the same two)
 #include "..\shared\rs_track.h"
 
-
-
-
-
-
-
 // the holder of a segmented line (segline_create.cpp: 0x4981E0 makes one, 0x4983A0 reads it from an INI section)
 #include "..\shared\segline_create.h"
 
-
-
-
-
-
-
-
 #include "..\shared\message.h"	// Message_Error 0x4BC260
 static RenderObjClass *Unknown_6F51D0(int base_asset, ClientClass *client, float scale, float *hsv);
+
+// 0x6F5120
+void ClientObjectClass::Unknown_1C()	// NAME 1 neutral: virtual slot +0x1C, forwards to the aux data's slot +0x20, use not shown
+{
+	if (AuxData) {
+		((DeltaItem *)AuxData)->Unknown_20();
+	}
+}
 
 // 0x6F5140
 RenderObjClass *ClientObjectClass::Unknown_6F5140(int base_asset, ClientClass *client, float scale, float *hsv)
@@ -951,19 +951,19 @@ static RenderObjClass *Unknown_6F51D0(int base_asset, ClientClass *client, float
 	return(NULL);
 }
 
-// 0x6F5050
-Vector3 ClientObjectClass::Unknown_2C()
-{
-	return(PositionalState->Unknown_10(Client->CurrentTime));
-}
 
-// 0x6F5120
-void ClientObjectClass::Unknown_1C()
-{
-	if (AuxData) {
-		((DeltaItem *)AuxData)->Unknown_20();
-	}
-}
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 
@@ -2686,4 +2686,3 @@ template class UnknownRTTIClass<DeltaStatsContainer>;	// the CurrentStats find's
 // VC6 symbol pad (not the client's code): the aux-data constructors (auxroots.py's region above) match only when the
 // count of the declarations this file sees falls in a window of a cycle of 64 (tools/re/auxroots.py SYMBOL_PAD)
 enum CoSymbolPadType { CO_PAD_00, CO_PAD_01, CO_PAD_02, CO_PAD_03, CO_PAD_04, CO_PAD_05, CO_PAD_06, CO_PAD_07, CO_PAD_08, CO_PAD_09, CO_PAD_10, CO_PAD_11, CO_PAD_12, CO_PAD_13, CO_PAD_14, CO_PAD_15, CO_PAD_16, CO_PAD_17, CO_PAD_18, CO_PAD_19, CO_PAD_20, CO_PAD_21, CO_PAD_22, CO_PAD_23, CO_PAD_24, CO_PAD_25, CO_PAD_26, CO_PAD_27, CO_PAD_28, CO_PAD_29, CO_PAD_30, CO_PAD_31, CO_PAD_32, CO_PAD_33, CO_PAD_34, CO_PAD_35, CO_PAD_36, CO_PAD_37, CO_PAD_38, CO_PAD_39, CO_PAD_40 };	// NAME 1: a build aid (HX1)
-// NOT EXACT 0x6F5830: the atexit destructor of Unknown_Basset_INI's function-static INIClass 0xBE6CE0 (compiler-generated `_$E`)
