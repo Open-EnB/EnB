@@ -287,5 +287,5 @@ void UIRadioMainClass::Leave_Channel()
 **	0x5E93F0 / 0x5E9400 (that window's file is unknown: ui_radio_entry.cpp's one assert is in the 'cht04' window);
 **	this window's adjustor thunks 0x5EAB20 / 0x5EAB30 close it and the 'cht03' window's constructor 0x5EAB40
 **	(ui_radio_join.cpp) follows. The pattern is ui_option_channel.cpp's (ChatPanelUIBase). ui_chat_panel.cpp's
-**	0x566AF0 makes it (states 0-3) as its stand-in Unknown5E9410Class.
+**	0x566AF0 makes it (states 0-3) through this header (UIRadioMainClass).
 */

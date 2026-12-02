@@ -372,8 +372,8 @@ void UIRadioAdminClass::Remove_Member(std::string name)
 **	Notes.
 **	Object 0x5E4160-0x5E628F: the constructor 0x5E4160 opens it, after ui_ptrade.cpp's adjustor thunks 0x5E4140 /
 **	0x5E4150; this window's adjustor thunks 0x5E6270 / 0x5E6280 close it and ui_radio_entry.cpp's constructor
-**	0x5E6290 follows. ui_chat_panel.cpp makes it as its stand-in Unknown5E4160Class (request 10, also kept at +0xE8);
-**	cpacket.cpp calls 0x5E5D70, 0x5E5EF0 and 0x5E6030 through its stand-in. Requests: 27 (0x1B) asks for the
+**	0x5E6290 follows. ui_chat_panel.cpp's 0x566AF0 makes it as UIRadioAdminClass (request 10, also kept at +0xE8);
+**	cpacket.cpp calls 0x5E5D70, 0x5E5EF0 and 0x5E6030 through this header. Requests: 27 (0x1B) asks for the
 **	channel's members; buttons 2-6 send 16, 17, 14, 20 and 18 with the channel (Unknown24) and the selected member
 **	(Unknown14).
 */

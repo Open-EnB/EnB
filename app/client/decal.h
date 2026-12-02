@@ -1,7 +1,7 @@
 // Earth & Beyond client (reconstruction): app\client\decal.h, the decal library of decal.cpp (the client's __FILE__
 // 'e:\build\beta\G\app\Client\decal.cpp'; this header's name is provisional, NAME 1). sclient.cpp and scriptedmovie.cpp
-// still declare the class locally (the same layout: their vectors are std::vector<int>; their calls of the inlines
-// below link to the out-of-line copies that ui_ship_cust.cpp, ui_shipcust.cpp and decal.cpp emit).
+// include it too (their local copies of the class went); their calls of the inlines below link to the out-of-line
+// copies that ui_ship_cust.cpp, ui_shipcust.cpp and decal.cpp emit.
 #ifndef DECAL_H  // NAME 1 [decal.h]: provisional header name for decal.cpp
 #define DECAL_H
 

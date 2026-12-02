@@ -187,5 +187,5 @@ void UIRadioJoinClass::Unknown_5EB2F0()
 **	Object 0x5EAB40-0x5EB7BF: the constructor 0x5EAB40 opens it, after ui_radio_main.cpp's adjustor thunks
 **	(0x5EAB20 / 0x5EAB30); this window's adjustor thunks 0x5EB7A0 / 0x5EB7B0 close it and ui_refinery.cpp's
 **	PermStringInit initialiser 0x5EB7C0 follows. ui_chat_panel.cpp's 0x566AF0 makes it (states 0, 1) as its
-**	stand-in Unknown5EAB40Class. Entry->Get_Text() returns a copy the client never deletes (twice in 0x5EB2F0).
+**	UIRadioJoinClass (this header). Entry->Get_Text() returns a copy the client never deletes (twice in 0x5EB2F0).
 */

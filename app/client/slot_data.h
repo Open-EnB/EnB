@@ -5,7 +5,7 @@
 **	client's RTTI (.?AVSlotDataClass@@, 0xB8A5C8). The client holds no string of this header.
 **
 **	What a slot's data derives from: constructor 0x6A7420, destructor 0x6A7530 (deleting 0x6A7500), table 0xAFD758 and, for its
-**	RefCountClass at +0x18, 0xAFD74C (inv_manu_render.cpp still declares its own stand-in).
+**	RefCountClass at +0x18, 0xAFD74C (inv_manu_render.cpp reads it through this header: its own stand-in went).
 */
 
 #if defined(_MSC_VER)

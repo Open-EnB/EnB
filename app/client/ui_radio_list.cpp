@@ -389,8 +389,8 @@ void UIRadioListClass::Unknown_5E9160(int state, std::string name)
 **	Notes.
 **	Object 0x5E7500-0x5E940F: the constructor 0x5E7500 opens it, after ui_radio_entry.cpp's adjustor thunks
 **	0x5E74E0 / 0x5E74F0; this window's adjustor thunks 0x5E93F0 / 0x5E9400 close it and ui_radio_main.cpp's
-**	constructor 0x5E9410 follows. ui_chat_panel.cpp makes it (+0xE4) as its stand-in; cpacket.cpp calls 0x5E8E30,
-**	0x5E8FF0 and 0x5E9160 through its stand-in UIChatPanelUnknownE4Class (the state is the first argument: the
+**	constructor 0x5E9410 follows. ui_chat_panel.cpp makes it (+0xE4) as UIRadioListClass; cpacket.cpp calls 0x5E8E30,
+**	0x5E8FF0 and 0x5E9160 through the panel's UnknownE4, a UIRadioListClass * (the state is the first argument: the
 **	client pushes it last). Requests: 6 joins the selected channel, 25 (0x19) asks for the public channels, 27 (0x1B)
 **	for the channel's members.
 */

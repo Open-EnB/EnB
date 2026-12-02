@@ -330,7 +330,7 @@ void UIRadioEntryClass::Unknown_5E70A0()
 **	Object 0x5E6290-0x5E74FF: the constructor 0x5E6290 opens it, after the 'cht05' window's adjustor thunks
 **	0x5E6270 / 0x5E6280; this window's adjustor thunks 0x5E74E0 / 0x5E74F0 close it and the 'cht02' window's
 **	constructor 0x5E7500 follows. 0x5E7480 is RefCountPtr<FontSys>'s copy constructor, emitted in this object.
-**	ui_chat_panel.cpp's 0x566AF0 makes it (states 0-2) as its stand-in Unknown5E6290Class. Get_Text returns a copy
+**	ui_chat_panel.cpp's 0x566AF0 makes it (states 0-2) through this header (UIRadioEntryClass). Get_Text returns a copy
 **	the client never deletes (three in 0x5E70A0, one in 0x5E6EC0). Requests: 6 joins the channel with the password
 **	(Unknown34), 22 (0x16) sets the new channel's password.
 */

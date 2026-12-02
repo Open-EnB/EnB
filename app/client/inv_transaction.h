@@ -24,7 +24,7 @@ class InvTransactionClass	// NAME 3 agree qwen+sonnet: (2 d24) / class-from-file
 public:
 	InvTransactionClass();														// 0x690880 (ui_inv.cpp's 0x59F470)	// NAME 3 agree qwen+sonnet
 	void Unknown_6908C0();														// 0x6908C0
-	void Unknown_6908E0(UIViewClass *view);								// 0x6908E0 (the view, the gadget, the query)  // NAME 2 builder [view]: what it takes (the view whose slot +0x20 gives View); was arg
+	void Unknown_6908E0(UIViewClass *view);								// 0x6908E0 (the view, the gadget, the query)  // NAME 1 neutral [view 2 builder]: Set_View / Attach_View miss the thunk order; view the view whose slot +0x20 gives View (was arg)
 	bool Unknown_690AA0(int from_inv, int from_slot, int num, bool all, int to_inv, int to_slot);	// 0x690AA0 (starts one)
 	void Unknown_690D20();														// 0x690D20 (the steps)
 	void Unknown_690FA0();														// 0x690FA0 (cancels it)

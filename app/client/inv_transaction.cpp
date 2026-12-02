@@ -39,7 +39,7 @@ void InvTransactionClass::Unknown_6908C0()
 }
 
 // 0x6908E0
-void InvTransactionClass::Unknown_6908E0(UIViewClass *view)
+void InvTransactionClass::Unknown_6908E0(UIViewClass *view)	// NAME 1 neutral [view 2 builder]: Set_View / Attach_View miss the thunk order
 {
 	if (view == View) return;
 	Unknown_690FA0();

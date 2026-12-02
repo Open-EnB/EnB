@@ -99,7 +99,7 @@ float SkillDataClass::Unknown_6A4C20()
 	FAIL_IF(!Get_Client()) return(0.0f);
 	unsigned int start = Get_Skill_Powerup_Start();
 	unsigned int end = Get_Skill_Powerup_End();
-	unsigned int now = Get_Client()->CurrentTime; Get_Client();	// dead Get_Client() (D130; not the client's): spends VC6's inline budget (the finds 0x610290 out of line)
+	unsigned int now = Get_Client()->CurrentTime; Get_Client();	// dead Get_Client() (D130; not the client's): spends VC6's inline budget (the finds 0x610290 out of line)  // NAME 2 builder: the client clock now
 	if (now >= end) return(0.0f);
 	if (now <= start) return(0.0f);
 	float elapsed = (float)(now - start) / (end - start);
