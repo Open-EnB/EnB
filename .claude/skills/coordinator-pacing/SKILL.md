@@ -146,6 +146,9 @@ on known-pattern files moved the meter about 1 point an hour with two to four ru
   that the window is closed, and keep it closed unless the user reopens it.
 - While the last builders run, draft the progress.md entry and the §4 refresh as scripts in `.work/coord/`
   (the Write tool, never a heredoc) with slots for the last results; run them after the final report.
+- The D294 re-measure (`residue.py run --pool 7`) is a long job: start it detached (PowerShell Start-Process), never
+  `run_in_background`, and stop idle VMs first. Started in the background with seven VMs and 5.6 GB free it was killed
+  by the memory reaper and its `importer-<pid>` leases stayed (release them by hand once the pid is gone).
 - Then: `python tools/vc6/pool.py stop-idle --minutes 0`, `python tools/harness/clientrun.py clean --all` (client
   instances; a running client's is kept), `git status` clean except `.claude/settings.json`,
   HEAD's ledger parses, `python tools/vc6/wt.py list --unlanded` is empty, or each one is named in the log with
