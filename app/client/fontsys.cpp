@@ -228,7 +228,7 @@ void FontSys::Unknown_6D5A80(float &width, float &height)
 }
 
 // 0x6D5B10: the text rectangle in 640 x 480 units (0x6D5A80 without Scale)
-void FontSys::Unknown_6D5B10(float &width, float &height)
+void FontSys::Unknown_6D5B10(float &width, float &height) const	// NAME 1 neutral [width 2 builder, height 2 builder]
 {
 	width = (640.0f / (float)Width) * (float)(TextRect[1] - TextRect[0]);
 	height = (480.0f / (float)Height) * (float)(TextRect[3] - TextRect[2]);
@@ -243,11 +243,13 @@ void FontSys::Get_Obj_Space_Bounding_Sphere(SphereClass &sphere) const
 	sphere.Radius = (box.Extent.X > box.Extent.Y) ? box.Extent.X : box.Extent.Y;
 }
 
-// NOT EXACT: written from the client's code (0x6D5C10) for the POC, not yet matched
+// 0x6D5C10: the half sizes from 0x6D5B10 (inlined); Extent through Vector3::Set (y's by-value copy is the client's fld / fstp)
 void FontSys::Get_Obj_Space_Bounding_Box(AABoxClass &box) const
 {
-	float x = (float)(TextRect[1] - TextRect[0]) * (640.0f / (float)Width) * 0.5f;
-	float y = (float)(TextRect[3] - TextRect[2]) * (480.0f / (float)Height) * 0.5f;
+	float x;	// NAME 2 builder: the half width
+	float y;	// NAME 2 builder: the half height
+	Unknown_6D5B10(x, y);
+	x *= 0.5f, y *= 0.5f;
 	if (Info.Justify[1] == 3) {
 		box.Center.X = x;
 	} else if (Info.Justify[1] == 4) {
@@ -263,9 +265,7 @@ void FontSys::Get_Obj_Space_Bounding_Box(AABoxClass &box) const
 		box.Center.Y = 0.0f;
 	}
 	box.Center.Z = 0.0f;
-	box.Extent.X = x;
-	box.Extent.Y = y;
-	box.Extent.Z = 0.0f;
+	box.Extent.Set(x, y, 0.0f);
 }
 
 // 0x6D5D40: the screen rectangle +0x430 from the attach bone's box (clamped to 640 x 480 about the centre)
