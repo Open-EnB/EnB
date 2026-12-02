@@ -1682,19 +1682,19 @@ void ClientObjectClass::Unknown_6FC9A0()
 {
 	DeltaLightClass *aux = (DeltaLightClass *)AuxData;	// NAME 2 builder: a light's aux root (CREATE type 8)
 	LightClass *light = (LightClass *)RenderObject;	// NAME 2 builder: its model, a ww3d2 light (+0x98 Intensity ... +0xC8 FarAttenStart)
-	if (aux->Intensity.ChangeState > DELTA_APPLIED) {
+	if (aux->Intensity.Is_Changed()) {
 		light->Set_Intensity(aux->Intensity.Value);
 	}
-	if (aux->DiffuseRGB.ChangeState > DELTA_APPLIED) {
+	if (aux->DiffuseRGB.Is_Changed()) {
 		light->Set_Diffuse(aux->DiffuseRGB.Value);
 	}
-	if (aux->SpecularRGB.ChangeState > DELTA_APPLIED) {
+	if (aux->SpecularRGB.Is_Changed()) {
 		light->Set_Specular(aux->SpecularRGB.Value);
 	}
-	if (aux->AmbientRGB.ChangeState > DELTA_APPLIED) {
+	if (aux->AmbientRGB.Is_Changed()) {
 		light->Set_Ambient(aux->AmbientRGB.Value);
 	}
-	if (aux->Attenuation.ChangeState > DELTA_APPLIED || aux->AttenuationFactors.ChangeState > DELTA_APPLIED) {
+	if (aux->Attenuation.Is_Changed() || aux->AttenuationFactors.Is_Changed()) {
 		switch (aux->Attenuation.Value) {
 			case 0:
 				light->Set_Far_Attenuation_Range(1000000.0f, 1000000.0f);
@@ -2322,7 +2322,7 @@ void ClientObjectClass::Unknown_6FEF70(SubPartsPacket *packet)
 
 static __forceinline DeltaString *Unknown_Valid_F(DeltaContainer *root, const AuxDataName &name) { DeltaString *t = Unknown_Find_Field<DeltaString>(root, name); if (t && t->Is_Valid()) return(t); return(NULL); }	// NAME 1 neutral [root 2, name 2, t 1]: neutral (D10)
 static inline DeltaString *Unknown_Name_Sel(ClientObjectClass *o) { DeltaString *t; switch (o->Type) { default: { AuxDataName n1("Name"); t = Unknown_Valid_F((DeltaContainer *)o->AuxData, n1); if (!t) { AuxDataName o1("Owner"); t = Unknown_Valid_F((DeltaContainer *)o->AuxData, o1); } } break; case 1: { AuxDataName o2("Owner"); t = Unknown_Valid_F((DeltaContainer *)o->AuxData, o2); if (!t) { AuxDataName n2("Name"); t = Unknown_Valid_F((DeltaContainer *)o->AuxData, n2); } } break; } return(t); }	// NAME 1: neutral (D10)
-inline unsigned Is_Field_Changed(DeltaItem *d) { return(d->ChangeState); }	// +0x70 ChangeState: DELTA_CHANGED (2) or above for a new value not yet taken up, DELTA_APPLIED (1) taken up, DELTA_UNSET (0) none  // NAME 3 agree qwen+sonnet [d 1]; was Unknown_Changed: neutral (D10)
+// (Unknown_Field_Changed's test is DeltaItem::Is_Changed (delta.h); this line held a free Is_Field_Changed(DeltaItem *) before the member)
 // 0x6FF4B0 the Name / Owner pick of 0x6FF7A0 (Unknown_Name_Sel: the client's four unshared AuxDataName slots, frame 0xD0, its Casts out of line in the default arm)  // NOT EXACT: inline-budget (the client also calls rtti.h's cast 0x5469C0 at the type-1 arm's two lookups and the assign's max_size / _Eos; ours inlines them; a dead read after the assign sends the assign's out but Name's whole Find_Field with them)
 void ClientObjectClass::Get_Name(std::string &name)
 {
@@ -2350,7 +2350,7 @@ template<class C> inline bool Unknown_Field_Changed(C *, ClientObjectClass *obje
 {
 	AuxDataName name(field);
 	C *t = Unknown_Find_Field<C>((DeltaContainer *)object->AuxData, name);
-	return(t && Is_Field_Changed(t) > 1);
+	return(t && t->Is_Changed());
 }
 
 // 0x6FFC80 (the two dead type tests spend the inline budget: rtti.h's cast then stays out of line for Owner only, as the client's)
