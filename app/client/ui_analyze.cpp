@@ -341,12 +341,12 @@ void UIAnalyzeClass::Unknown_60()
 
 
 		AuxDataName name("Validity"); DeltaTemplateClass<UnknownB01394Enum> *validity = Find_Root_Field<DeltaTemplateClass<UnknownB01394Enum> >(Unknown10C, name);
-		if (validity && validity->ChangeState && validity->Value != 13) {	// direct ChangeState test: the member form loses 0x5443F0 (inline budget)
+		if (validity && validity->Is_Valid() && validity->Value != 13) {
 			IsAnalyzing = false;
 			Unknown114 = Unknown_AEF0EC;
 			Unknown_545610();
 			AuxDataName mode_name("Mode"); DeltaTemplateClass<UnknownB013ECEnum> *mode = Find_Root_Field<DeltaTemplateClass<UnknownB013ECEnum> >(Unknown10C, mode_name);
-			if (mode && mode->ChangeState) {	// direct ChangeState test: the member form loses 0x5443F0 (inline budget)
+			if (mode && mode->Is_Valid()) {
 				bool analyze = mode->Value == 2;
 				const char *result = NULL;
 				const char *text;
@@ -381,7 +381,7 @@ void UIAnalyzeClass::Unknown_60()
 						G_ASSERT(0);
 						break;
 				}
-				if (result) { InterfaceMesh->Peek_Mesh_Object();
+				if (result) { InterfaceMesh->Peek_Mesh_Object();	// D272: one dead read of 0x544C50's accessor (0 loses 0x5443F0 with the member tests, KD)
 					Unknown_544C50(6, true, result);
 					Unknown_544C50(7, true, text);
 					if (analyze && success) {
@@ -391,13 +391,13 @@ void UIAnalyzeClass::Unknown_60()
 				}
 			}
 		}
-	} else if (Unknown10C->ChangeState > DELTA_APPLIED) { Unknown_545610(); }	// direct ChangeState test: the member form loses 0x5443F0 (inline budget)
+	} else if (Unknown10C->Is_Changed()) { Unknown_545610(); }
 	{ AuxDataName name("Validity"); DeltaTemplateClass<UnknownB01394Enum> *validity = Unknown_Find_Field<DeltaTemplateClass<UnknownB01394Enum> >(Unknown10C, name);
-	if (validity && validity->ChangeState > DELTA_APPLIED) {	// direct ChangeState test: the member form loses 0x5443F0 (inline budget)
+	if (validity && validity->Is_Changed()) {
 		Unknown_545610();
 		Show_Failure_Message();
 	} }
-	Unknown5BB320Class::Unknown_60(); InterfaceMesh->Peek_Mesh_Object(); InterfaceMesh->Peek_Mesh_Object();	// two dead reads of 0x544C50's accessor (D272): they take the inlined 0x544C50s' nested budget, so the FAIL_IF return paths join the out-of-line ~RefCountPtr 0x51C630 as the client's (1-8 swept: 2 best)
+	Unknown5BB320Class::Unknown_60();	// (the two dead Peek_Mesh_Object() reads that stood here went when the four ChangeState tests became Is_Valid / Is_Changed: the member calls spend that budget; 1-3 here lose 0x5443F0, KD)
 }
 
 // @0x544BB0
