@@ -812,7 +812,7 @@ inline void UIJobsClass::Remove_Job(int job_id)
 				SelectedJobId = 0;
 			}
 			delete job;
-			Unknown0EC.erase(it++);
+			{ std::list<UIJobsInfoStruct *>::iterator where = it; Unknown0EC.erase(where++); }	// NAME 2 builder
 			break;
 		}
 	}

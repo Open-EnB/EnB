@@ -1,0 +1,18 @@
+HYPOTHESIS = 'the client keeps the loop iterator in edi and copies it to a stack slot just before the out-of-line it++ (0x5A4A50): erase(x++) works on a by-value copy (a local or an inline helper parameter), not the loop variable'
+FILE = 'app/client/ui_jobs.cpp'
+SYMBOL = ''
+ADDRESS = 0x5A3FB0
+ER = '\t\t\tUnknown0EC.erase(it++);\n'
+L = 'std::list<UIJobsInfoStruct *>'
+ANCHOR = '// (inline in 0x5A3FB0 and 0x5A4430: no copy of its own in the client)\n'
+HELP = ('static inline void Erase_Job(' + L + ' &jobs, ' + L + '::iterator where) { jobs.erase(where++); }\n')
+HELPD = ('static inline void Erase_Job(' + L + ' &jobs, ' + L + '::iterator where) { delete *where; jobs.erase(where++); }\n')
+HELPR = ('static inline void Erase_Job(' + L + ' &jobs, const ' + L + '::iterator &where) { ' + L + '::iterator copy = where; jobs.erase(copy++); }\n')
+FORMS = {
+    'local_copy': [(ER, '\t\t\t{ ' + L + '::iterator where = it; Unknown0EC.erase(where++); }\n')],
+    'helper_byvalue': [(ER, '\t\t\tErase_Job(Unknown0EC, it);\n'), ('\n\n' + ANCHOR, '\n' + HELP + ANCHOR)],
+    'helper_cref_copy': [(ER, '\t\t\tErase_Job(Unknown0EC, it);\n'), ('\n\n' + ANCHOR, '\n' + HELPR + ANCHOR)],
+    'helper_delete_byvalue': [(ER, '\t\t\tErase_Job(Unknown0EC, it);\n'), ('\t\t\tdelete job;\n', '\n'), ('\n\n' + ANCHOR, '\n' + HELPD + ANCHOR)],
+    'temp_ctor_copy': [(ER, '\t\t\tUnknown0EC.erase(' + L + '::iterator(it)++);\n')],
+    'local_copy_break_outside': [(ER, '\t\t\t' + L + '::iterator where = it; Unknown0EC.erase(where++);\n')],
+}
