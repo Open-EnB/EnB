@@ -1,0 +1,20 @@
+HYPOTHESIS = 'lever (g): the declaration point of a named struct local moves allocation (N12): pos and tm declared at other points (function top, block top, split declaration / assignment), y kept off a home'
+FILE = 'app/client/fontsys.cpp'
+SYMBOL = ''
+ADDRESS = 0x6D8270
+
+TOP = 'void FontSys::Render(RenderInfoClass &rinfo)\n{\n\tUnknown4C4 = false;\n'
+POS = '\t\tVector3 pos = Get_Position();\n'
+TM = '\t\t\tMatrix3D tm = Transform;\n'
+IF = '\t\tif (PolyCount != 0 && Is_Not_Hidden_At_All() && Unknown270 >= ShowDelay) {\n'
+
+FORMS = {
+    'pos_top': [(TOP, TOP[:-1] + ' Vector3 pos;\n'), (POS, '\t\tpos = Get_Position();\n')],
+    'pos_split': [(POS, '\t\tVector3 pos; pos = Get_Position();\n')],
+    'pos_ctor': [(POS, '\t\tVector3 pos(Get_Position());\n')],
+    'tm_top': [(TOP, TOP[:-1] + ' Matrix3D tm;\n'), (TM, '\t\t\ttm = Transform;\n')],
+    'tm_blk': [(POS, POS[:-1] + ' Matrix3D tm;\n'), (TM, '\t\t\ttm = Transform;\n')],
+    'tm_ifhead': [(IF, IF[:-1] + ' Matrix3D tm;\n'), (TM, '\t\t\ttm = Transform;\n')],
+    'both_top': [(TOP, TOP[:-1] + ' Vector3 pos; Matrix3D tm;\n'), (POS, '\t\tpos = Get_Position();\n'), (TM, '\t\t\ttm = Transform;\n')],
+    'tm_first': [(IF, IF[:-1] + ' Matrix3D tm = Transform;\n'), (TM, '\n')],
+}
