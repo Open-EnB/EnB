@@ -1337,9 +1337,9 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown24` | `app/client/chatgadg.cpp:390` | untagged neutral name |
 | 1 | `Unknown_568440` | `app/client/chatgadg.cpp:396` | untagged neutral name |
 | 1 | `Unknown_564F50` | `app/client/chatgadg.cpp:485` | untagged neutral name |
-| 1 | `Unknown_567540` | `app/client/chatgadg.cpp:522` | untagged neutral name |
-| 1 | `Unknown_65E3E0` | `app/client/chatgadg.cpp:534` | untagged neutral name |
-| 1 | `Unknown_65E250` | `app/client/chatgadg.cpp:546` | untagged neutral name |
+| 1 | `Unknown_567540` | `app/client/chatgadg.cpp:526` | untagged neutral name |
+| 1 | `Unknown_65E3E0` | `app/client/chatgadg.cpp:538` | untagged neutral name |
+| 1 | `Unknown_65E250` | `app/client/chatgadg.cpp:551` | untagged neutral name |
 | 1 | `first` | `app/client/chatgadg.cpp:620` | neutral (D10) |
 | 1 | `Unknown_8B44E0` | `app/client/chatgadg.cpp:626` | untagged neutral name |
 | 1 | `Unknown_28` | `app/client/chatgadg.cpp:661` | untagged neutral name |
