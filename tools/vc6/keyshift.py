@@ -306,7 +306,7 @@ def compile_texts(rel, texts, work):
     vc6, libdefs, _ = _libs()
     src = os.path.join(work, 'src')
     shutil.rmtree(src, ignore_errors=True)
-    os.makedirs(src)
+    os.makedirs(src, exist_ok=True)     # a file still held open (antivirus) can leave the folder: every source below is rewritten
     paths = []
     for name, text in texts.items():
         p = os.path.join(src, name + '.cpp')
