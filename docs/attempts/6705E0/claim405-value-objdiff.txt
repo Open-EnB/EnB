@@ -1,0 +1,8 @@
+{
+  "symbol": "??0GadgetSliderEvent@@QAE@H@Z",
+  "address": "0x670600",
+  "executable_bytes": 11,
+  "objdiff_changed_groups": 0,
+  "similarity": 1.0,
+  "note": "objdiff.py CLI compares section padding plus an instruction at/after length; bounded existing APIs use executable span. Complete raw byte/ref/EH audit is separate."
+}

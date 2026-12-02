@@ -1,0 +1,37 @@
+Claim405: GadgetSliderEvent default6705E0,9B, and int670600,11B.
+Base 0117df124ca2c3a31b0eb7dc11e377d5004c6b5b; source hashes {"app/client/gd_slider.cpp": "d3bb84dd0606c444c58b4a61419a3f8324d4c7516f74b172080dd6f0c701934d"}.
+Existing class RTTI, genuine existing Set_Value event use, ABI and two fixed
+preselected decorated-signature thunk-order hits support probable identity.
+No variants or signature sweep; short bytes alone do not establish identity.
+Ordinary out-of-line default Value(0) and int Value(value) constructor bodies;
+existing inline int constructor becomes declaration, default overload added.
+No fake caller, padding, volatile, flags, SDK changes, dead work or new layout.
+Existing Value/value score3 agreement retained, constructors5thunk probable.
+One raw and masked executable group per symbol across all compiled inputs.
+Dependency-only parked66DFC0/6438E0 histories read and acknowledged, never retried.
+All original guard/log physical lines and file line count remain unchanged.
+
+Fresh Terrahigh per target, each one compiled source hypothesis. First default
+input failed the guard BEFORE compilation; corrected default and combined
+value form compiled. Baseline and two final comment/metadata controls separate.
+Every actual source input replayable using SHA256 and reversed offset edits.
+Fresh Terraxhigh whole-group review found no further meaningful lead; both
+complete emitted bodies match, so no unmatched target requires Sol/Astra.
+Root independently reran full unmasked body/ref/literal/EH audits and bounded objdiff
+0rows/similarity1.00 (CLI includes alignment and one following instruction;
+existing objdiff APIs bounded to the complete executable span instead) for both on final all-app objects. Both have zero refs/EH.
+All48 old owner graphs and 32296app graphs across
+746TUs preserved including payloads, addends and EH.
+
+D99 is exact attempts.csv bookkeeping, explicitly no matcher change. Both
+canonical statuses remain short without assigned addresses: ZERO pair gains,
+ZERO losses, no invented ledger credit. Genuine Set_Value use remains inlined.
+D66 neutral fidelity exception for client class reconstruction, analogous to
+docs/library-matching.md short accessor precedent. Canonical before/after
+43175->43175; fresh760app sources compiled,
+no baseline object reuse or metadata changes. Final actual committed preflight
+and independent audits recorded separately in .work/claim-405. Source-only
+reports/scripts/replays, each<64KB; no retail bytes/listings/binaries/captures.
+A 0gain PR requires maintainer review rather than automatic gain-based landing.
+Models gpt6.1Terrahigh individual, Terraxhigh group, Codex coordinator independent
+integration/proof. @vessellaj accountable. No decisions changed or new Dnumbers.

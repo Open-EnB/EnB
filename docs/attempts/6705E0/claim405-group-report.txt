@@ -1,0 +1,61 @@
+Claim 405 whole-group review (source-only)
+
+Scope: app/client/gd_slider.cpp, GadgetSliderEvent default constructor
+0x6705E0 and int constructor 0x670600. Baseline revision
+0117df124ca2c3a31b0eb7dc11e377d5004c6b5b. The saved claim grant identifies
+exactly these two addresses. No prior attempts were listed for either target.
+
+Reviewed .work/claim-405/history-default.txt, history-value.txt,
+terra-default-report.txt, terra-value-report.txt, both hypothesis files,
+the value-form1 combined overlay and its run input, result, target audits,
+preservation receipt and pair deltas. The combined candidate's source SHA256
+is d7912df77eaef5370ecafc6e143d2dd9d6c9111e77780b5111a98fc824d999b8;
+its audited object SHA256 is
+5a2c31877c928da7cc39c9581d0f3813e9f9c5bf5dccf48c22ce6bd9ea5398fd.
+These identify the reviewed exploratory artifact, not any subsequent final
+source or object. Final proof must be rerun against final source/object hashes.
+
+The candidate declares ordinary out-of-line overloads on the existing class,
+initializing its existing Value field to zero or the argument. The preexisting
+Set_Value (0x66FC70) genuinely constructs the event, and the compiled caller
+remains exact with the value construction inlined. Neither constructor needs a
+fabricated use. The first default candidate failed the assertion-line guard
+before compilation; one corrected default form and one combined value form
+were compiled. The individual reports and scratch scan report no direct calls
+to either constructor body or thunk.
+
+The target audit receipts report complete unmasked 9-byte and 11-byte body
+equality, respectively, with no relocations or EH. The combined run's matcher
+reports each symbol short with no address and no pair credit; pair and symbol
+deltas are zero gained and zero lost. The preservation receipt checks 48 old
+gd_slider exact body/reference/literal/EH graphs and reports no changes; it
+is a translation-unit receipt, not a full-app verification. The coordinator
+is responsible for final-object audits and full-app verification.
+
+Identity is supported jointly by existing RTTI, source location, the genuine
+event use and ABI, plus the independently preselected fixed decorated-signature
+thunk-order hits recorded in .work/next-three-slider-oracle.json and explained
+in .work/next-three-slider.txt. These are probable identity evidence; common
+short body bytes alone do not establish identity. Existing score-3 agreement
+for the parameter value and field Value should be retained, while constructor
+name evidence is marked thunk probable. No remaining distinct source-form lead
+is apparent because both complete bodies already match.
+
+Policy: docs/builders.md section 2 and docs/progress.md D99 (line 4421) specify
+an exact attempts.csv row for a byte-identical function too short for the
+matcher, with no matcher change. docs/workflow.md section 3.4 (line 1776)
+specifically describes thunk-named functions without callers as D99-row cases.
+Use tools/re/attempts.py record once per address with status exact, forms 1,
+and evidence describing the complete-body proof and short matcher status;
+leave blocker empty because short is not an accepted blocker. D99 rows are
+completion bookkeeping and do not create verified pairs. Record 2 exact
+functions, 0 newly credited pairs, 0 lost, subject to final verification.
+docs/progress.md D66 (line 4388) documents the neutral-fidelity exception;
+docs/library-matching.md line 504 is a close precedent for two D99 short
+functions retained with unchanged pairs. State the exception when committing.
+An auto-landing rule requiring pair gains does not apply to this 0-gain result.
+
+This review performed no compilation or production mutation and did not
+independently rescan the client or rerun the audit scripts. It assessed the
+existing receipts and scripts; names and identity remain evidence-based, not
+mathematical proof from the short bytes.

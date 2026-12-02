@@ -1,0 +1,34 @@
+{
+  "base_revision": "0117df124ca2c3a31b0eb7dc11e377d5004c6b5b",
+  "before_pairs": 43175,
+  "after_pairs": 43175,
+  "comparison": {
+    "gained": [],
+    "raw_lost": [],
+    "lost": [],
+    "corrected": [],
+    "pad_held": [],
+    "moves": [],
+    "outright": [],
+    "symbol_gained": [],
+    "symbol_lost": []
+  },
+  "baseline_result": "/home/dev/Projects/EnB/.git/local-vc6-preflight/cache/builds/b0162e27a6bb665ae1efe6e1fa5ecfa1fc5ede9a5bfc1b395fe3b3a071ff8071/result.json",
+  "candidate_result": "/home/dev/Projects/EnB/.work/claim-405/metadata-result/result.json",
+  "source_sha256": {
+    "app/client/gd_slider.cpp": "d3bb84dd0606c444c58b4a61419a3f8324d4c7516f74b172080dd6f0c701934d"
+  },
+  "metadata_artifacts": {
+    "tree": "/home/dev/Projects/EnB/.work/claim-405/metadata-tree",
+    "updated": [],
+    "removed": [],
+    "document_regeneration": false,
+    "scope": "Canonical ledger.save_state and verify.save_called outputs; no working-tree updates."
+  },
+  "exact_functions": [
+    "0x6705E0",
+    "0x670600"
+  ],
+  "policy": "D99 exact attempt rows, no matcher change; D66 zero-gain client class reconstruction. Canonical status short for both: zero pair gains honestly.",
+  "precommit_staging": "All760app sources freshly compiled with canonical flags/includes/source alias; no baseline object reuse. Final committed preflight separately compiles760app sources (source-only PR)."
+}
