@@ -1781,8 +1781,8 @@ void ClientObjectClass::Unknown_6FD2C0()
 	Unknown_6FDBD0();
 	Unknown_6FE1E0();
 }
-template<class C> static inline C *Unknown_Find_Changed(DeltaContainer *root, const AuxDataName &name) { C *t = Unknown_Find_Inner<C>(root, name); if (t) { if (t->Is_Changed()) { return(t); } } return(NULL); }	// NAME 1 neutral [t 1]: neutral (D10): a field under root that changed (+0x70 > 1), else NULL (as auxdata.h's Unknown_Find_Set_Field over the NULL-tail Unknown_Find_Inner: 0x6FD310's damage pools, the client's Cast-success test below each pool's loop)
-// 0x6FD310 (the damage decals: the DamageSpot / DamageLine / DamageBlotch items that changed, one decal pool each; the generator first: the client tests ProjDecalAssetID with jl to Clear_Decal_Slot; the array Cast 0x709A40 out of line at Spot / Line, inline at Blotch: the two dead finds after the Line pool)
+template<class C> static inline C *Unknown_Find_Changed(DeltaContainer *root, const AuxDataName &name) { C *t = Unknown_Find_Field<C>(root, name); if (t) { if (t->Is_Changed()) { return(t); } } return(NULL); }	// NAME 1 neutral [t 1]: neutral (D10): a field under root that changed (+0x70 > 1), else NULL (auxdata.h's find plus DeltaItem::Is_Changed: 0x6FD310's damage pools, the client's Cast-success test below each pool's loop)
+// 0x6FD310 (the damage decals: the DamageSpot / DamageLine / DamageBlotch items that changed, one decal pool each; the generator first: the client tests ProjDecalAssetID with jl to Clear_Decal_Slot; the array Cast 0x709A40 out of line at Spot / Line, inline at Blotch: the loops' Is_Changed calls spend the budget, no dead code)
 void ClientObjectClass::Unknown_6FD310()
 {
 	if (!Unknown_6F5850()) {
@@ -1818,7 +1818,7 @@ void ClientObjectClass::Unknown_6FD310()
 		} else {
 			memset(line_changed, 0, sizeof(line_changed));
 		}
-		Unknown_Find_Field<DeltaArrayClass<ProjectedDecalClass> >(NULL, name); Unknown_Find_Field<DeltaArrayClass<ProjectedDecalClass> >(NULL, name);	// two dead finds (root NULL: no code, D272) spend the inline budget: the Cast 0x709A40 out of line at Spot and Line as the client's
+
 	}
 	{
 		AuxDataName name("DamageBlotch");
