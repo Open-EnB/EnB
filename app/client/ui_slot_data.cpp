@@ -703,7 +703,7 @@ SlotDataGadget *SlotDataInterface::Unknown_AC(RenderObjClass *robj, const int *s
 
 	FAIL_IF(!slot_render) return(NULL);
 	int index = Buttons.size();
-	SlotDataGadget *bttn = new SlotDataGadget((SlotDataIFaceClass *)this, slot_render);
+	SlotDataGadget *bttn = new SlotDataGadget(this, slot_render);
 	slot_render->Release_Ref();
 
 

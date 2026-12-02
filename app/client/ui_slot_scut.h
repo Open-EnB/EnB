@@ -11,7 +11,7 @@
 #include "ui_scut_gadgets.h"
 
 class SlotDataInterface;
-class SlotDataIFaceClass;
+// (gd_slot_data.h's stand-in SlotDataIFaceClass went, 2026-12-02: its slots take SlotDataInterface)
 
 #include "slot_data.h"		// SlotDataClass (0x6A7420), SlotDataEventDataChange
 #include "slot_data_render.h"	// SlotDataRenderClass, Unknown_6A90A0 (0x6A90A0)

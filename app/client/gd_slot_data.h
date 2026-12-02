@@ -26,27 +26,27 @@ class SlotDataGadget;
 class SlotDataShortcutGadget;
 class UIScutBarClass;
 
-// What a slot reports to (ui_slot_data.cpp's screen, not in the tree yet): one slot used
-class SlotDataIFaceClass  // NAME 1: neutral (D10)
-{
-public:
-	virtual void Unknown_00(); virtual void Unknown_04(); virtual void Unknown_08(); virtual void Unknown_0C();
-	virtual void Unknown_10(); virtual void Unknown_14(); virtual void Unknown_18(); virtual void Unknown_1C();
-	virtual void Unknown_20(); virtual void Unknown_24(); virtual void Unknown_28(); virtual void Unknown_2C();
-	virtual void Unknown_30(); virtual void Unknown_34(); virtual void Unknown_38(); virtual void Unknown_3C();
-	virtual void Unknown_40(); virtual void Unknown_44(); virtual void Unknown_48(); virtual void Unknown_4C();
-	virtual void Unknown_50(); virtual void Unknown_54(); virtual void Unknown_58(); virtual void Unknown_5C();
-	virtual void Unknown_60(); virtual void Unknown_64(); virtual void Unknown_68(); virtual void Unknown_6C();
-	virtual void Unknown_70(); virtual void Unknown_74(); virtual void Unknown_78(); virtual void Unknown_7C();
-	virtual void Unknown_80(); virtual void Unknown_84(); virtual void Unknown_88(); virtual void Unknown_8C();
-	virtual void Unknown_90(); virtual void Unknown_94();
-	virtual void Unknown_98(SlotDataGadget *gadget, KernelEventClass *event, unsigned int mask);	// +0x98 (0x670B20)  // NAME 1 [gadget, event, mask]: what it passes
-};
+// What a slot reports to: ui_slot_data.h's SlotDataInterface (slot +0x98, 0x62E8B0; the stand-in SlotDataIFaceClass went, 2026-12-02)
+class SlotDataInterface;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 class SlotDataGadget : public UIMeshGadgetClass  // NAME 5: thunk order A, binary.md 5.11
 {
 public:
-	SlotDataGadget(SlotDataIFaceClass *slot_iface, SlotDataRenderClass *slot_render);	// 0x670650 (mask 0xE55)  // NAME 2 [slot_iface, slot_render]: the asserts' members; ui_slot_data.cpp's '!slot_render'
+	SlotDataGadget(SlotDataInterface *slot_iface, SlotDataRenderClass *slot_render);	// 0x670650 (mask 0xE55)  // NAME 2 [slot_iface, slot_render]: the asserts' members; ui_slot_data.cpp's '!slot_render'
 	protected: virtual ~SlotDataGadget(); public:										// +0x00 0x6707B0 (deleting 0x670780)  // NAME 5: thunk order confirmed, binary.md 5.11
 	virtual SlotDataGadget *As_SlotDataGadget() { return(this); }						// +0x10 0x670740 (itself)
 	virtual void Unknown_20(int arg);									// +0x20 0x670990 (the tooltip from the render)  // NAME 1 [arg]: the base's
@@ -65,7 +65,7 @@ public:
 	SlotDataClass *Unknown_670950();									// 0x670950 (the render's +0x08, or 0)  // NAME 1 neutral: returns SlotRender->SlotData (was int)
 	void Unknown_670C90(bool on);										// 0x670C90 (Unknown68)  // NAME 1 [on]: neutral
 
-	SlotDataIFaceClass *SlotIFace;										// +0x60  // NAME 2 builder: the asserts'
+	SlotDataInterface *SlotIFace;										// +0x60  // NAME 2 builder: the asserts'
 	SlotDataRenderClass *SlotRender;									// +0x64 (referenced)  // NAME 2 builder: the asserts'
 	bool ReportEvents;														// +0x68 (true; 0x670C90: the report to SlotIFace on or off)	// NAME 3 agree qwen+sonnet; was Unknown68
 };
@@ -73,7 +73,7 @@ public:
 class SlotDataShortcutGadget : public SlotDataGadget  // NAME 5: thunk order A, binary.md 5.11
 {
 public:
-	SlotDataShortcutGadget(SlotDataIFaceClass *slot_iface, SlotDataRenderClass *slot_render, LayerClass *layer);	// 0x670E30  // NAME 3 agree qwen+sonnet [layer]: what slot +0x28 takes
+	SlotDataShortcutGadget(SlotDataInterface *slot_iface, SlotDataRenderClass *slot_render, LayerClass *layer);	// 0x670E30  // NAME 3 agree qwen+sonnet [layer]: what slot +0x28 takes
 	protected: virtual ~SlotDataShortcutGadget() {} public:									// +0x00 0x670F70 (deleting 0x670F40)  // NAME 5: thunk order confirmed, binary.md 5.11
 	virtual void On_Destroy();											// +0x04 0x671050 (off its shortcut bar)	// NAME 5 thunk confirmed; was Unknown_04: override of the slot the rows name (0x40173A)
 	virtual void Unknown_7C(int arg);									// +0x7C 0x671090 (ShortcutOwner set)  // NAME 1 [arg]: the base's

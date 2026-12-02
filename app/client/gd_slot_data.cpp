@@ -4,6 +4,7 @@
 #include "..\shared\g_assert.h"
 #include "..\shared\auth_product.h"
 #include "gadget.h"
+#include "ui_slot_data.h"	// SlotIFace's class (its slot +0x98)
 
 
 
@@ -62,8 +63,7 @@
 
 
 
-
-SlotDataGadget::SlotDataGadget(SlotDataIFaceClass *slot_iface, SlotDataRenderClass *slot_render) :
+SlotDataGadget::SlotDataGadget(SlotDataInterface *slot_iface, SlotDataRenderClass *slot_render) :
 	UIMeshGadgetClass(slot_render->Mesh, 0xE55), SlotIFace(slot_iface), SlotRender(slot_render), ReportEvents(true)
 {
 	G_ASSERT(SlotIFace);
@@ -289,7 +289,7 @@ Vector3 SlotDataGadget::Unknown_A0()
 
 
 
-SlotDataShortcutGadget::SlotDataShortcutGadget(SlotDataIFaceClass *slot_iface, SlotDataRenderClass *slot_render, LayerClass *layer) :
+SlotDataShortcutGadget::SlotDataShortcutGadget(SlotDataInterface *slot_iface, SlotDataRenderClass *slot_render, LayerClass *layer) :
 	SlotDataGadget(slot_iface, slot_render),
 	ShortcutOwner(NULL)
 {
