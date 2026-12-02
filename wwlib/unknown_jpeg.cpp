@@ -266,12 +266,31 @@ bool JPEGWriterClass::Write(const char * filename, const unsigned char * pixels,
 }
 
 
-// NOT EXACT 0x9E3BD0: inline budget (the client calls Convert_Color and Get_DC_Code, ours inlines them; last_dc's slot differs; attempts.py show 0x9E3BD0)
+// The DC difference of one block: inlined into Encode_Component, where its nested Get_DC_Code stays a call (the
+// caller's inline budget), as in the client.
+inline void JPEGWriterClass::Write_DC(int component, const short * block, short & last_dc, JPEGBitBufferClass & bits)
+{
+	short diff = block[0] - last_dc;
+	unsigned char size = (unsigned char)(Bit_Count((short)abs(diff)) + 1);
+	unsigned char length = 0;
+	last_dc = 0;
+	Get_DC_Code(component, size, &length, (unsigned short *)&last_dc);
+	bits.Write_Bits(last_dc, length);
+	int value = diff;
+	if (diff < 0) {
+		value += (1 << size) - 1;
+	}
+	bits.Write_Bits(value, size);
+	last_dc = block[0];
+}
+
+
+// NOT EXACT 0x9E3BD0: register (the outer loop bound: the client counts blocks_y - 1 from a copy, lea eax, [esi-1], ours decrements esi; the row / column pointer slots swapped; attempts.py show 0x9E3BD0)
 void JPEGWriterClass::Encode_Component(int component, const unsigned char * pixels, int width, int height, int pitch)
 {
 	int blocks_x = width / 8 + 1;
 	int blocks_y = height / 8 + 1;
-	int last_dc = 0;
+	short last_dc = 0;
 	JPEGBitBufferClass bits;
 
 	for (int by = 0; by < blocks_y - 1; by++) {
@@ -292,18 +311,7 @@ void JPEGWriterClass::Encode_Component(int component, const unsigned char * pixe
 			Quantize(component, coefficients);
 			Zig_Zag(coefficients, zigzag);
 
-			short diff = zigzag[0] - last_dc;
-			unsigned char size = (unsigned char)(Bit_Count((short)abs(diff)) + 1);
-			unsigned char length = 0;
-			last_dc = 0;
-			Get_DC_Code(component, size, &length, (unsigned short *)&last_dc);
-			bits.Write_Bits(last_dc, length);
-			int value = diff;
-			if (diff < 0) {
-				value += (1 << size) - 1;
-			}
-			bits.Write_Bits(value, size);
-			last_dc = zigzag[0];
+			Write_DC(component, zigzag, last_dc, bits);
 
 			Encode_AC(component, zigzag, &bits);
 		}
