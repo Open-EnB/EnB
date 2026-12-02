@@ -1,0 +1,29 @@
+HYPOTHESIS = 'Get_Affiliations: N13 copy-first (N, M) dead reads: N after the copy return inside if (d), M after return(empty) (D272 budget devices)'
+FILE = 'app/client/skill_data_peek.cpp'
+SYMBOL = 'SkillDataPeekClass::Get_Affiliations'
+ADDRESS = 0x6A5730
+
+SIG = 'std::string SkillDataPeekClass::Get_Affiliations(int skill)\n'
+
+
+def body(inner, tail):
+	ret = 'if (d->Unknown04 == DeltaString::UnknownGlobal) return(std::string(((DeltaString *)d)->Get()));'
+	if inner:
+		ret = 'if (d->Unknown04 == DeltaString::UnknownGlobal) { return(std::string(((DeltaString *)d)->Get())); ' + ' '.join(inner) + ' }'
+	lines = ['\tDeltaItem *d = Get_Field(skill, 4);  // NAME 1 neutral [d]', '\tif (d) {', '\t\t' + ret,
+		'\t\tG_ASSERT(false);', '\t}', '\tStatus = 2;', '\tstatic std::string empty("");', '\treturn(empty);' + ''.join(' ' + x for x in tail)]
+	return SIG + '{\n' + ''.join(l + '\n' for l in lines) + '}\n'
+
+
+G = '((DeltaString *)d)->Get();'
+S = 'empty.size();'
+M = 'empty.max_size();'
+FORMS = {}
+for i in range(0, 5):
+	for t in range(0, 5):
+		if i == 0 and t == 0:
+			continue
+		FORMS['g%d_s%d' % (i, t)] = body([G] * i, [S] * t)
+for t in (1, 2, 3):
+	FORMS['g1_m%d' % t] = body([G], [M] * t)
+	FORMS['g2_m%d' % t] = body([G, G], [M] * t)

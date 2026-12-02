@@ -1,0 +1,27 @@
+HYPOTHESIS = 'Get_Affiliations batch 2: zero-cost dead reads (plain member / local reads, no accessor) on the copy site and after return(empty), before and after the site; batch 1 showed every accessor read (Get, size, max_size) spends past the budget (res 1 -> 41+)'
+FILE = 'app/client/skill_data_peek.cpp'
+SYMBOL = 'SkillDataPeekClass::Get_Affiliations'
+ADDRESS = 0x6A5730
+
+SIG = 'std::string SkillDataPeekClass::Get_Affiliations(int skill)\n'
+RET = 'return(std::string(((DeltaString *)d)->Get()));'
+
+
+def body(pre, inner, tail):
+	ret = 'if (d->Unknown04 == DeltaString::UnknownGlobal) ' + RET
+	if inner or pre:
+		ret = 'if (d->Unknown04 == DeltaString::UnknownGlobal) { ' + ''.join(x + ' ' for x in pre) + RET + ''.join(' ' + x for x in inner) + ' }'
+	lines = ['\tDeltaItem *d = Get_Field(skill, 4);  // NAME 1 neutral [d]', '\tif (d) {', '\t\t' + ret,
+		'\t\tG_ASSERT(false);', '\t}', '\tStatus = 2;', '\tstatic std::string empty("");', '\treturn(empty);' + ''.join(' ' + x for x in tail)]
+	return SIG + '{\n' + ''.join(l + '\n' for l in lines) + '}\n'
+
+
+KINDS = {'u4': 'd->Unknown04;', 'st': 'Status;', 'sk': 'skill;', 'str': '((DeltaString *)d)->String;'}
+FORMS = {}
+for k, x in KINDS.items():
+	for n in (1, 2, 4):
+		FORMS['in_%s%d' % (k, n)] = body([], [x] * n, [])
+		FORMS['pre_%s%d' % (k, n)] = body([x] * n, [], [])
+	FORMS['tail_%s1' % k] = body([], [], ['Status;' if k == 'u4' or k == 'str' else x])
+FORMS['pre_g1'] = body(['((DeltaString *)d)->Get();'], [], [])
+FORMS['pre_g1_in_g1'] = body(['((DeltaString *)d)->Get();'], ['((DeltaString *)d)->Get();'], [])
