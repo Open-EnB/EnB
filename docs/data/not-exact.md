@@ -7,7 +7,7 @@ comment. The function is the next signature after a comment at column 0, otherwi
 above the line (best effort: check the line). Regenerate with `python tools/re/notexact.py`;
 edit the comments in the code, not this file.
 
-202 entries in 113 files.
+201 entries in 113 files.
 
 | File:line | Function | Form | Comment |
 |---|---|---|---|
@@ -48,7 +48,6 @@ edit the comments in the code, not this file.
 | `app/client/fontmanager.cpp:519` | `FontManagerClass::Get_Style` | marker | NOT EXACT 0x6D25D0: order-only, 1 row: the inlined std::string(name) stores its terminator through [ebx+eax], ours [eax+ebx] (attempts.csv) |
 | `app/client/fontsys.cpp:66` | `FontSys::Unknown_6D5170` | marker | NOT EXACT: order (attempts.csv): the timer 4-loop's separate zero register (xor ecx) lands one store later than the client's (2 rows) |
 | `app/client/fontsys.cpp:182` | `FontSys::Set_Container` | marker | NOT EXACT: register (attempts.csv): the client keeps i in ebp and spills this across the loop (14 rows) |
-| `app/client/fontsys.cpp:246` | `FontSys::Get_Obj_Space_Bounding_Box` | marker | NOT EXACT: written from the client's code (0x6D5C10) for the POC, not yet matched |
 | `app/client/fontsys.cpp:360` | `FontSys::Unknown_6D60C0` | marker | NOT EXACT: inline-budget (attempts.csv): the client's first Play copy calls Get_Length / Store_Length out of line, its second operator= |
 | `app/client/fontsys.cpp:426` | `FontSys::Update_Text` | marker | NOT EXACT 0x6D64C0: written from the client's code (0x6D64C0) for the POC; PT5->PT9->FC->B3->GN18: masked residue 1404 -> 145 (regs 81 -> 69, 1507/1507 rows, frame 0xB4 / 0xE4): Unknown_6D8650() inlined (r4 0/0, drops dead reads in text refresh and Pass_Vertex_Color), WWMath::Max for w / h (fimul + max at 0x6D72BD..0x6D7316), v_low swapped first, 2 dead reads after site 7; left: ebx zero-register ... |
 | `app/client/fontsys.cpp:909` | `FontSys::Render` | marker | NOT EXACT: frame (attempts.csv): the client keeps y on the x87 stack (no home), its frame 0x84 against 0x88 |

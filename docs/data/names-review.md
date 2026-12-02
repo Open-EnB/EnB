@@ -10,8 +10,8 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 5 | the client names it (a string, RTTI, an assert, `__FILE__`, the thunk order) | 1547 | 658 |
 | 4 | unused | 0 | 0 |
 | 3 | two models agree, and the name follows the conventions | 6337 | 0 |
-| 2 | one namer's description of what it is or does | 6462 | 3226 |
-| 1 | does not describe: a placeholder, a filler name (untagged declarations score 1 too: declcensus.py) | 18767 | 5254 |
+| 2 | one namer's description of what it is or does | 6468 | 3226 |
+| 1 | does not describe: a placeholder, a filler name (untagged declarations score 1 too: declcensus.py) | 18767 | 5253 |
 
 ## For review (score 3 and below)
 
@@ -2823,7 +2823,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown4E4` | `app/client/fontsys.cpp:172` | untagged neutral name |
 | 1 | `Unknown4E6` | `app/client/fontsys.cpp:173` | untagged neutral name |
 | 1 | `Unknown_6D5A80` | `app/client/fontsys.cpp:222` | untagged neutral name |
-| 1 | `Unknown_6D5B10` | `app/client/fontsys.cpp:231` | untagged neutral name |
+| 1 | `FontSys::Unknown_6D5B10` | `app/client/fontsys.cpp:231` | neutral |
 | 1 | `Unknown_6D5EF0` | `app/client/fontsys.cpp:295` | untagged neutral name |
 | 1 | `Unknown4C4` | `app/client/fontsys.cpp:307` | untagged neutral name |
 | 1 | `Unknown_6D5F40` | `app/client/fontsys.cpp:321` | untagged neutral name |
@@ -2880,7 +2880,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown_6CD6F0` | `app/client/fontsys.h:91` | neutral (D10) |
 | 1 | `Unknown_6CCE60` | `app/client/fontsys.h:92` | neutral (D10) |
 | 1 | `Unknown_6CDAB0` | `app/client/fontsys.h:93` | neutral (D10) |
-| 1 | `Unknown_6D5B10` | `app/client/fontsys.h:95` | neutral (D10) |
+| 1 | `Unknown_6D5B10` | `app/client/fontsys.h:95` | neutral: neutral (D10) |
 | 1 | `Unknown_6CE4E0` | `app/client/fontsys.h:97` | neutral (D10) |
 | 1 | `font_index` | `app/client/fontsys.h:97` | neutral (D10) |
 | 1 | `unknown` | `app/client/fontsys.h:98` | neutral: parameter of Set_Text |
@@ -19748,6 +19748,10 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `MouseOver` | `app/client/fontstring.h:91` | the ini key |
 | 2 | `MouseClick` | `app/client/fontstring.h:92` | the ini key |
 | 2 | `EffectTriggered` | `app/client/fontstring.h:93` | the ini key |
+| 2 | `width` | `app/client/fontsys.cpp:231` | builder: parameter of FontSys::Unknown_6D5B10 |
+| 2 | `height` | `app/client/fontsys.cpp:231` | builder: parameter of FontSys::Unknown_6D5B10 |
+| 2 | `x` | `app/client/fontsys.cpp:249` | builder: the half width |
+| 2 | `y` | `app/client/fontsys.cpp:250` | builder: the half height |
 | 2 | `Step_Colour` | `app/client/fontsys.cpp:404` | one colour channel a step of 1 toward the target; inline only (Update_Text 0x6D64C0's unrolled per-channel code) |
 | 2 | `Pass_Vertex_Color` | `app/client/fontsys.cpp:411` | inline only: Update_Text's pass colour, one Set_Vertex_Color per layer (the client inlines Switch_To_Multi_Vertex_Color at both sites 0x6D6D55 / 0x6D6E24 and calls Convert_Color_Clamp) |
 | 2 | `Is_Printed` | `app/client/fontsys.h:36` | what it tests |
@@ -19766,6 +19770,8 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `Change_Text` | `app/client/fontsys.h:74` | builder: the client's label |
 | 2 | `vertical` | `app/client/fontsys.h:84` | 1 / 2 and 3 / 4 |
 | 2 | `horizontal` | `app/client/fontsys.h:84` | 1 / 2 and 3 / 4 |
+| 2 | `width` | `app/client/fontsys.h:95` | builder: parameter of Unknown_6D5B10 |
+| 2 | `height` | `app/client/fontsys.h:95` | builder: parameter of Unknown_6D5B10 |
 | 2 | `Info` | `app/client/fontsys.h:100` | what it holds |
 | 2 | `Colors` | `app/client/fontsys.h:101` | what 0x6D5170 stores |
 | 2 | `Object` | `app/client/fontsys.h:103` | what the constructors pass |
