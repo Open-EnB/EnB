@@ -521,7 +521,7 @@ AvatarCreationInterface::AvatarCreationInterface(UIViewClass *view, LayerClass *
 	Unknown08C->Unknown_67ACE0(0);
 	Unknown08C->Unknown_67AB20(0, "fe_avatar00");
 	RefCountPtr<RenderObjClass> model = Unknown_497300(Unknown08C->Peek_Model());
-	Unknown08C->Unknown068->Set_Clip_Planes(1.0f, 500.0f);
+	Unknown08C->SceneCamera->Set_Clip_Planes(1.0f, 500.0f);
 	if (Unknown08C->ViewRObjs[1] == NULL) {
 		Unknown08C->Unknown_67AB20(1, "FE01C");
 		Unknown08C->Unknown_67A290(Vector3(0.0f, 0.0f, 0.0f), Vector3(0.0f, -90.0f, -90.0f), 60.0f);

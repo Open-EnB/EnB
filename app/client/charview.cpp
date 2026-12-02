@@ -139,7 +139,7 @@ CharacterViewClass::CharacterViewClass(LoginTaskClass *task, int mode) :
 	// +0x4C: the camera's own constructor (0, 0, 0; 0, 0, 0; 45)
 
 
-	Unknown068(NULL),
+	SceneCamera(NULL),
 	Unknown06C(NULL),
 	Unknown070(NULL),
 	Unknown074(NULL),
@@ -207,11 +207,11 @@ void CharacterViewClass::Init()
 
 	Unknown06C = new SimpleSceneClass;
 	Unknown06C->Set_Ambient_Light(Vector3(0.0f, 0.0f, 0.0f));
-	Unknown068 = new CameraClass;
-	Unknown070 = new LayerClass(Unknown06C, Unknown068, false, false, Vector3(0.0f, 0.0f, 0.0f));
-	Unknown068->Set_Depth_Range(0.5f, 1.0f);
-	Unknown068->Set_View_Plane(DEG_TO_RADF(45.0f), -1.0f);
-	Unknown068->Set_Clip_Planes(1.0f, 1000.0f);
+	SceneCamera = new CameraClass;
+	Unknown070 = new LayerClass(Unknown06C, SceneCamera, false, false, Vector3(0.0f, 0.0f, 0.0f));
+	SceneCamera->Set_Depth_Range(0.5f, 1.0f);
+	SceneCamera->Set_View_Plane(DEG_TO_RADF(45.0f), -1.0f);
+	SceneCamera->Set_Clip_Planes(1.0f, 1000.0f);
 
 	Unknown074 = new LayerClass(Unknown1C, Unknown20.Peek(), false, false, Vector3(0.0f, 0.0f, 0.0f));
 	Unknown1C->Set_Ambient_Light(Vector3(1.0f, 1.0f, 1.0f));
@@ -321,7 +321,7 @@ void CharacterViewClass::Shutdown()
 	Unknown_67A300();
 	UIViewClass::Shutdown();
 	if (Unknown06C) { Unknown06C->Release_Ref(); Unknown06C = NULL; }
-	if (Unknown068) { Unknown068->Release_Ref(); Unknown068 = NULL; }
+	if (SceneCamera) { SceneCamera->Release_Ref(); SceneCamera = NULL; }
 	if (BackdropScene) { BackdropScene->Release_Ref(); BackdropScene = NULL; }
 	if (BackdropCamera) { BackdropCamera->Release_Ref(); BackdropCamera = NULL; }
 	if (Unknown084) { Unknown084->Release_Ref(); Unknown084 = NULL; }
@@ -365,7 +365,7 @@ int CharacterViewClass::Render(bool on)
 {
 	Unknown_67CBD0();
 
-	Matrix3D tm = Unknown068->Get_Transform();
+	Matrix3D tm = SceneCamera->Get_Transform();	// NAME 2 builder: the camera's transform
 	tm.Rotate_X(-WWMATH_PI / 2.0f);
 	tm.Rotate_Z(WWMATH_PI / 2.0f);
 	SoundLibrary::Set_Listener_Transform(tm);
@@ -429,20 +429,20 @@ int CharacterViewClass::Render(bool on)
 		camera.Translate_X(Camera.Position.X);
 		camera.Translate_Y(Camera.Position.Y);
 		camera.Translate_Z(Camera.Position.Z);
-		Unknown068->Set_Transform(camera);
+		SceneCamera->Set_Transform(camera);
 	}
 
 	WW3D::Begin_Render(on, true, Vector3(0.0f, 0.0f, 0.0f));
 	PredictiveLODOptimizerClass::Clear();
 	BackdropScene->Visibility_Check(BackdropCamera);
-	Unknown06C->Visibility_Check(Unknown068);
+	Unknown06C->Visibility_Check(SceneCamera);
 	Unknown084->Visibility_Check(Unknown080);
 	Unknown1C->Visibility_Check(Unknown20.Peek());
 	Unknown24->Visibility_Check(Unknown28);
 	DazzleRenderObjClass::Set_Current_Dazzle_Layer(Unknown230);
 	WW3D::Render(BackdropScene, BackdropCamera, false, false, Vector3(0.0f, 0.0f, 0.0f));
-	WW3D::Render(Unknown06C, Unknown068, false, false, Vector3(0.0f, 0.0f, 0.0f));
-	Unknown230->Render(Unknown068);
+	WW3D::Render(Unknown06C, SceneCamera, false, false, Vector3(0.0f, 0.0f, 0.0f));
+	Unknown230->Render(SceneCamera);
 	WW3D::Render(Unknown084, Unknown080, false, false, Vector3(0.0f, 0.0f, 0.0f));
 	((InterfaceSceneClass *)Unknown1C)->Render_With_PIP_Scenes(Unknown20);
 	WW3D::Render(Unknown24, Unknown28, false, false, Vector3(0.0f, 0.0f, 0.0f));
@@ -479,7 +479,7 @@ void CharacterViewClass::Unknown_67A290(const Vector3 &position, const Vector3 &
 	Camera.Position = position;
 	Camera.Rotation = rotation;
 	Camera.Fov = fov;
-	Unknown068->Set_View_Plane(DEG_TO_RAD(fov), -1.0f);
+	SceneCamera->Set_View_Plane(DEG_TO_RAD(fov), -1.0f);
 }
 
 // 0x67A300

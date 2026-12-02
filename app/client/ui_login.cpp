@@ -324,7 +324,7 @@ LoginInterface::LoginInterface(UIViewClass *view, LayerClass *layer) :
 	Get_Character_View()->Unknown_67A250();
 	Get_Character_View()->Unknown_67AB20(0, "FE01A");
 	RefCountPtr<RenderObjClass> model = Unknown_497300(CharacterView->Peek_Model());
-	Get_Character_View()->Unknown068->Set_Clip_Planes(1.0f, 1000.0f);
+	Get_Character_View()->SceneCamera->Set_Clip_Planes(1.0f, 1000.0f);
 	Get_Character_View()->Unknown_67AB20(3, "comp00a");
 	CharacterView->Unknown_67C440(0, 1);
 	CharacterView->Unknown_67AB20(4, "FE_NAR_AGG");

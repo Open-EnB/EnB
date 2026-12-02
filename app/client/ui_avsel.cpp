@@ -321,7 +321,7 @@ AvatarSelectionInterface::AvatarSelectionInterface(UIViewClass *view, LayerClass
 	CharacterView->Unknown_67AB20(2, "FE_ROOM");
 	CharacterView->Unknown_67B7A0(1);
 	CharacterView->Unknown_67A290(Vector3(0.0f, 0.0f, 0.0f), Vector3(0.0f, -90.0f, -90.0f), 45.0f);
-	CharacterView->Unknown068->Set_Clip_Planes(1.0f, 500.0f);
+	CharacterView->SceneCamera->Set_Clip_Planes(1.0f, 500.0f);
 	Unknown_BE67BC->Load("FA_FE12A.ini");
 	TheFontManager->Add(model);
 	for (i = 0; i < 8; i++) {

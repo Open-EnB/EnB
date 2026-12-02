@@ -53,9 +53,9 @@ static const char *Default_Name_Text = "Click to set Name";	// NAME 3 agree qwen
 static char Unknown_BDA908[1];						// 0xBDA908 (.bss: an empty row's text)  // NAME 1: neutral (D10)
 
 
-// The camera read through an inline accessor: the client loads it into eax and copies it to ecx (a member read
-// straight into ecx does not).
-static inline CameraClass *Camera_Of(CharacterViewClass *view) { return(view->Unknown068); }	// NAME 1: neutral (D10)
+// The camera read through the inline CharacterViewClass::Peek_Camera: the client loads it into eax and copies it to
+// ecx (a member read straight into ecx does not).
+
 
 // @0x615A50
 ShardInterface::ShardInterface(UIViewClass *view, LayerClass *layer) :
@@ -89,7 +89,7 @@ ShardInterface::ShardInterface(UIViewClass *view, LayerClass *layer) :
 	CharacterView->Unknown_67A250();
 	CharacterView->Unknown_67AB20(0, "FE02A");
 	RenderObjClass *model = CharacterView->ViewRObjs[0];
-	Camera_Of(CharacterView)->Set_Clip_Planes(1.0f, 1000.0f);
+	CharacterView->Peek_Camera()->Set_Clip_Planes(1.0f, 1000.0f);
 	int step = LoginTask->Previous_Step;
 	if (step == 2) {
 		CharacterView->Unknown_67AB20(3, "comp00a");
