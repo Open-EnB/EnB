@@ -1,0 +1,127 @@
+HYPOTHESIS = ('N28 f1: the accessor lever on 0x512BB0 (masked 0, raw 14 x87 / slot order): Client through '
+              'Get_Client() at the avatar / list / test sites, object->GameID through Get_Game_ID(), Client->AvatarID '
+              'through Get_Avatar_ID(), each and together')
+FILE = 'app/client/mainview.cpp'
+SYMBOL = 'MainViewClass::Unknown_60'
+ADDRESS = 0x512BB0
+
+AV = '\t\tClientObjectClass *avatar = Client->Get_Avatar();\n'
+LS = '\tHashNodeClass<ClientObjectClass *> *node = Client->ObjectList.First_Valid();\n'
+TS = '\t\t\tif (skip_avatar && object->GameID == Client->AvatarID) break;\n'
+
+
+def t(gid, cl, aid):
+    return '\t\t\tif (skip_avatar && %s == %s) break;\n' % (
+        'object->Get_Game_ID()' if gid else 'object->GameID',
+        ('Get_Client()' if cl else 'Client') + ('->Get_Avatar_ID()' if aid else '->AvatarID'))
+
+
+FORMS = {
+    'av': [(AV, AV.replace('Client->', 'Get_Client()->'))],
+    'ls': [(LS, LS.replace('Client->', 'Get_Client()->'))],
+    'gid': [(TS, t(1, 0, 0))],
+    'aid': [(TS, t(0, 0, 1))],
+    'tcl': [(TS, t(0, 1, 0))],
+    'gid_aid': [(TS, t(1, 0, 1))],
+    'test_all': [(TS, t(1, 1, 1))],
+    'cl_all': [(AV, AV.replace('Client->', 'Get_Client()->')), (LS, LS.replace('Client->', 'Get_Client()->')),
+               (TS, t(0, 1, 0))],
+    'all': [(AV, AV.replace('Client->', 'Get_Client()->')), (LS, LS.replace('Client->', 'Get_Client()->')),
+            (TS, t(1, 1, 1))],
+}
+HYPOTHESIS = ('N28 f2: on f1 test_all (raw 14 -> 8: the avatar test through Get_Game_ID / Get_Client / Get_Avatar_ID '
+              'fixed the far2 / ray x87 order), the 8 rows left are commutative fmul operand loads of the dot products '
+              '(0x512F43 three, 0x513084 one): Dot_Product argument order per site on the new base (old forms re-run), '
+              'and the test_all subsets')
+FILE = 'app/client/mainview.cpp'
+SYMBOL = 'MainViewClass::Unknown_60'
+ADDRESS = 0x512BB0
+
+TS = '\t\t\tif (skip_avatar && object->GameID == Client->AvatarID) break;\n'
+
+
+def t(gid, cl, aid):
+    return '\t\t\tif (skip_avatar && %s == %s) break;\n' % (
+        'object->Get_Game_ID()' if gid else 'object->GameID',
+        ('Get_Client()' if cl else 'Client') + ('->Get_Avatar_ID()' if aid else '->AvatarID'))
+
+
+ALL = (TS, t(1, 1, 1))
+D2 = '(cos = Vector3::Dot_Product(ray, dir)) >= 0.7071067811865'
+DD = '(cos = Vector3::Dot_Product(dir, ray)) >= 0.9961946980917'
+DO = 'cos_occluder_size < Vector3::Dot_Product(Info[index].Dir, Info[o].Dir)'
+D2s = D2.replace('(ray, dir)', '(dir, ray)')
+DDs = DD.replace('(dir, ray)', '(ray, dir)')
+DOs = DO.replace('(Info[index].Dir, Info[o].Dir)', '(Info[o].Dir, Info[index].Dir)')
+
+FORMS = {
+    'gid_cl': [(TS, t(1, 1, 0))],
+    'cl_aid': [(TS, t(0, 1, 1))],
+    'all_d2': [ALL, (D2, D2s)],
+    'all_dd': [ALL, (DD, DDs)],
+    'all_do': [ALL, (DO, DOs)],
+    'all_d2_dd': [ALL, (D2, D2s), (DD, DDs)],
+    'all_d2_do': [ALL, (D2, D2s), (DO, DOs)],
+    'all_dd_do': [ALL, (DD, DDs), (DO, DOs)],
+    'all_d2_dd_do': [ALL, (D2, D2s), (DD, DDs), (DO, DOs)],
+}
+HYPOTHESIS = ('N28 f3 (N22: an accessor cut can expose an order residue the old forms reach): on f1 test_all '
+              '(raw 14 -> 8; left: the dot products load ray first where the client loads dir, the generic case\'s '
+              'X term the other way) re-run N7 mv1\'s definition-order forms and NX5 v512bb0a\'s file-static layers')
+FILE = 'app/client/mainview.cpp'
+SYMBOL = 'MainViewClass::Unknown_60'
+ADDRESS = 0x512BB0
+
+TS = '\t\t\tif (skip_avatar && object->GameID == Client->AvatarID) break;\n'
+ALL = [(TS, '\t\t\tif (skip_avatar && object->Get_Game_ID() == Get_Client()->Get_Avatar_ID()) break;\n')]
+
+# N7 mv1
+OCC = '\t\t\t\tVector3 dir = object->Unknown_24() - eye;\n\t\t\t\tfloat dist2 = dir.X * dir.X + dir.Y * dir.Y + dir.Z * dir.Z;\n\t\t\t\toolen_o'
+GEN = '\t\t\t\tVector3 dir = object->Unknown_24() - eye;\n\t\t\t\tfloat dist2 = dir.X * dir.X + dir.Y * dir.Y + dir.Z * dir.Z;\n\t\t\t\toolen_g'
+DIRL = 'Vector3 dir = object->Unknown_24() - eye;'
+DA = 'Vector3 dir; dir = object->Unknown_24() - eye;'
+DAO = [(OCC, OCC.replace(DIRL, DA))]
+DAG = [(GEN, GEN.replace(DIRL, DA))]
+TM = '\tMatrix3D tm = Camera->Get_Transform();\n'
+VDECL = '\tVector3 v; v.X = '
+RAY = '\tVector3 ray;\n\tMatrix3D::Rotate_Vector'
+RAYN = '\t\n\tMatrix3D::Rotate_Vector'
+RAY_TOP = [(RAY, RAYN), (TM, '\tVector3 ray; Matrix3D tm = Camera->Get_Transform();\n')]
+RAY_BV = [(RAY, RAYN), (VDECL, '\tVector3 ray; Vector3 v; v.X = ')]
+V_TOP = [(VDECL, '\tv.X = '), (TM, '\tVector3 v; Matrix3D tm = Camera->Get_Transform();\n')]
+RAYA = [(RAY, '\tVector3 rv;\n\tMatrix3D::Rotate_Vector'), ('Matrix3D::Rotate_Vector(tm, v, &ray);\n\tray.Normalize();', 'Matrix3D::Rotate_Vector(tm, v, &rv);\n\tVector3 ray; ray = rv; ray.Normalize();')]
+
+FORMS = {
+    'dA_o': DAO, 'dA_g': DAG, 'dA_og': DAO + DAG,
+    'ray_top': RAY_TOP, 'ray_bv': RAY_BV, 'v_top': V_TOP,
+    'ray_assign': RAYA,
+}
+
+# NX5 v512bb0a
+NE = ('// NOT EXACT: x87 operand order, 0 masked rows, 14 raw (HS): ray.Normalize()\'s Y / Z loads and the dir / ray '
+      'dot products load ray first where the client loads dir; attempts.py show 0x512BB0\n')
+LN = 'static inline void Normalize_Vector(Vector3 &v) { v.Normalize(); } '
+LD = 'static inline float Dot(const Vector3 &a, const Vector3 &b) { return(Vector3::Dot_Product(a, b)); } '
+LS = 'static inline float Length_Squared(const Vector3 &v) { return(v.X * v.X + v.Y * v.Y + v.Z * v.Z); } '
+NORM = ('\tray.Normalize();\n', '\tNormalize_Vector(ray);\n')
+D1 = ('(cos = Vector3::Dot_Product(ray, dir)) >= 0.7071067811865', '(cos = Dot(ray, dir)) >= 0.7071067811865')
+D2 = ('(cos = Vector3::Dot_Product(dir, ray)) >= 0.9961946980917', '(cos = Dot(dir, ray)) >= 0.9961946980917')
+S1 = ('\t\t\t\tfloat dist2 = dir.X * dir.X + dir.Y * dir.Y + dir.Z * dir.Z;\n\t\t\t\toolen_o',
+      '\t\t\t\tfloat dist2 = Length_Squared(dir);\n\t\t\t\toolen_o')
+S2 = ('\t\t\t\tfloat dist2 = dir.X * dir.X + dir.Y * dir.Y + dir.Z * dir.Z;\n\t\t\t\toolen_g',
+      '\t\t\t\tfloat dist2 = Length_Squared(dir);\n\t\t\t\toolen_g')
+OPTS = [('n', LN, [NORM]), ('d1', LD, [D1]), ('d2', LD, [D2]), ('s', LS, [S1, S2])]
+for mask in (2, 4, 6, 8, 10, 12, 14, 1, 15):
+    name = []
+    layers = ''
+    hunks = []
+    for bit, (nm, l, hs) in enumerate(OPTS):
+        if mask & (1 << bit):
+            name.append(nm)
+            if l not in layers:
+                layers += l
+            hunks += hs
+    FORMS['L_' + '_'.join(name)] = [(NE, layers + '// ' + NE[3:])] + hunks
+
+for k in list(FORMS):
+    FORMS[k] = ALL + FORMS[k]

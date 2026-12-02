@@ -1,0 +1,17 @@
+HYPOTHESIS = ('N28 g1: the accessor lever on 0x592C50 (frame 0xC0 vs 0xBC, raw 24): the formation name through '
+              'DeltaString::Get() (accessorsites.py), as a local or inline in each stricmp, with 1-2 dead Get() reads '
+              'right after the first stricmp site')
+FILE = 'app/client/ui_group.cpp'
+SYMBOL = 'UIGroupUnknownE8Class::Build_Formation_Model'
+ADDRESS = 0x592C50
+
+N = '\t\t\tconst char *name = group->FormationName.String;\n'
+BLK = ('\t\t\tconst char *name = group->FormationName.String;\n'
+       '\t\t\tif (!stricmp(name, "Slot Back")) {\n')
+
+FORMS = {
+    'get': [(N, N.replace('.String', '.Get()'))],
+    'get_ref': [(N, '\t\t\tconst char *name = (&group->FormationName)->Get();\n')],
+    'get_dead1': [(BLK, BLK.replace('.String;', '.Get();').replace('{\n', '{ (void)group->FormationName.Get();\n'))],
+    'get_dead2': [(BLK, BLK.replace('.String;', '.Get();').replace('{\n', '{ (void)group->FormationName.Get(); (void)group->FormationName.Get();\n'))],
+}

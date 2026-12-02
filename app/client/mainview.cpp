@@ -1783,7 +1783,7 @@ void MainViewClass::Unknown_512B10(int x, int y, float *fx, float *fy)
 
 
 
-// NOT EXACT: x87 operand order, 0 masked rows, 14 raw (HS): ray.Normalize()'s Y / Z loads and the dir / ray dot products load ray first where the client loads dir; attempts.py show 0x512BB0
+// NOT EXACT: x87 operand order, 0 masked rows, 8 raw (the avatar test through the accessors fixed ray.Normalize()'s and far2's loads, N28): the dir / ray dot products load ray first where the client loads dir, the generic case's X term the other way; attempts.py show 0x512BB0
 // slot +0x60: the object under the screen point (x, y in 0..1): the avatar's model first unless skip_avatar, then the
 // objects within the camera's far distance and 5 degrees of the ray (the planets and stations, types 2 / 3 / 10,
 // within their apparent size), the one nearest the ray that no nearer occluder covers
@@ -1815,7 +1815,7 @@ ClientObjectClass *MainViewClass::Unknown_60(float x, float y, bool skip_avatar,
 		ClientObjectClass *object = node->Get_Record();
 		switch (object->Type) {
 		case 0:
-			if (skip_avatar && object->GameID == Client->AvatarID) break;
+			if (skip_avatar && object->Get_Game_ID() == Get_Client()->Get_Avatar_ID()) break;
 			goto gen;
 		case 2: case 3: case 10:
 			{

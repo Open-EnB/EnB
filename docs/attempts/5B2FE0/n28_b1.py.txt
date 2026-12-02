@@ -1,0 +1,23 @@
+HYPOTHESIS = ('N28 b1: the accessor lever on 0x5B2FE0: the player id through ClientClass::Get_Unknown1138() '
+              '(accessorsites.py), alone and with the earlier statement shapes (player local / inline in the call / '
+              'player before the id), plus one dead read right after the Send_Packet / As_Space_Client site')
+FILE = 'app/client/ui_manu.cpp'
+SYMBOL = 'UIManuClass::Unknown_5B2FE0'
+ADDRESS = 0x5B2FE0
+
+ID = '\t\t\tint id = ((UIManuNodeClass *)categories)->Unknown084[a]->Unknown1A8[b]->Unknown230[c]->Unknown1A8;\n'
+OLD = '\t\t\tint player = Client->As_Space_Client()->PlayerID; ((ClientClass *)Client)->Send_Packet(&ManufactureSetItemCategoryPacketClass(player, id));\n'
+ACC = 'Client->As_Space_Client()->Get_Unknown1138()'
+
+FORMS = {
+    'acc': [(OLD, OLD.replace('Client->As_Space_Client()->PlayerID', ACC))],
+    'acc_inline': [(OLD, '\t\t\t((ClientClass *)Client)->Send_Packet(&ManufactureSetItemCategoryPacketClass(%s, id));\n' % ACC)],
+    'acc_inline_nocast': [(OLD, '\t\t\tClient->Send_Packet(&ManufactureSetItemCategoryPacketClass(%s, id));\n' % ACC)],
+    'acc_before_id': [(ID + OLD, '\t\t\tint player = %s;\n' % ACC + ID +
+                       '\t\t\t((ClientClass *)Client)->Send_Packet(&ManufactureSetItemCategoryPacketClass(player, id));\n')],
+    'acc_sc_local': [(OLD, '\t\t\tSpaceClientClass *sc = Client->As_Space_Client(); ((ClientClass *)Client)->Send_Packet(&ManufactureSetItemCategoryPacketClass(sc->Get_Unknown1138(), id));\n')],
+    'acc_dead_after': [(OLD, OLD.replace('PlayerID;', 'Get_Unknown1138(); (void)Client->As_Space_Client;').replace('(void)Client->As_Space_Client;', ''))],
+    'acc_dead_after_send': [(OLD, OLD.replace('Client->As_Space_Client()->PlayerID', ACC).rstrip('\n') + ' (void)Client->Get_Unknown1138();\n')],
+    'dead_get_after_send': [(OLD, OLD.rstrip('\n') + ' (void)Client->Get_Unknown1138();\n')],
+}
+del FORMS['acc_dead_after']
