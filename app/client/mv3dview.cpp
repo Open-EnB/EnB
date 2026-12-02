@@ -515,7 +515,7 @@ bool Movie3DViewClass::Load_Movie()
 					bool cycle = INI.Get_Bool(SectionName, "Cycle", false);
 					bool del = INI.Get_Bool(SectionName, "Delete", false);
 					bool backward = INI.Get_Bool(SectionName, "Backward", false);
-					mesh->Unknown_5B8EE0(channel, id, anim_name, cycle, del, backward, 0, -1);
+					mesh->Queue_Animation(channel, id, anim_name, cycle, del, backward, 0, -1);
 				}
 			}
 			int i = channels.Count();

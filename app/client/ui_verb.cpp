@@ -406,7 +406,7 @@ void VerbInterface::Add_Verb_Button(VerbEnum verb)
 			vb->Unknown2C_06 = 0;
 			robj->Release_Ref();
 			sprintf(text, "%s.%s-%d", scan_obj->Get_Name(), scan_obj->Get_Name(), ButtonCount);
-			Mesh->Unknown_5B8EE0(ButtonCount, ButtonCount, text, 0, 0, 0, 0, -1);
+			Mesh->Queue_Animation(ButtonCount, ButtonCount, text, 0, 0, 0, 0, -1);
 			ButtonCount++;
 		}
 	}

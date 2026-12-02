@@ -416,7 +416,7 @@ bool BridgeInterface::Set_View(int view)
 		FAIL_IF(!anim.AnimName) return(false);
 		std::string name = std::string(BridgeName) + "." + BridgeName + anim.AnimName;
 		Mesh->Unknown70 |= 1;
-		Mesh->Unknown_5B8EE0(0, view, name.c_str(), false, 1, anim.Reverse, 0, -1);
+		Mesh->Queue_Animation(0, view, name.c_str(), false, 1, anim.Reverse, 0, -1);
 		name.size();	// (dead, D130: the client's register allocation keeps &anim in ebx)
 	} else {
 		View = view;

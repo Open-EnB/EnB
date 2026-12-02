@@ -260,7 +260,7 @@ unsigned TargetFindClass::Get_Flags(ClientObjectClass *co)
 			}
 		}
 		RadarDataClass *radar = Get_Radar_Data(co, true);
-		if (radar && radar->Unknown78) {
+		if (radar && radar->GroupMember) {
 			flags |= TARGET_FIND_GROUP;
 		}
 		if (Client->Is_PVP_Attackable(co)) {

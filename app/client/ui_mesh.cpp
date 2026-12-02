@@ -192,9 +192,9 @@ void UIMeshClass::Unknown_5B8DF0(int id, const char *anim_name, bool loop, bool 
 }
 
 // 0x5B8EE0: returns the process (the client keeps proc in eax to the ret; its callers drop it)
-UIProcessClass *UIMeshClass::Unknown_5B8EE0(int slot, int id, const char *anim_name, bool loop, bool a, bool b, int c, int d)
+UIProcessClass *UIMeshClass::Queue_Animation(int slot, int id, const char *anim_name, bool loop, bool delete_self, bool reverse, int start_frame, int end_frame)
 {
-	UIProcessClass *proc = new UIAnimProcessClass(this, anim_name, loop, a, b, c, d);
+	UIProcessClass *proc = new UIAnimProcessClass(this, anim_name, loop, delete_self, reverse, start_frame, end_frame);	// NAME 2 builder
 	proc->Slot = slot;
 	proc->Id = id;
 	ChannelQueues[slot]->Add_Tail(&proc->Node);

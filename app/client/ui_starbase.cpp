@@ -1518,7 +1518,7 @@ bool StarbaseInterface::Process_Input(int key)
 				} else {
 					_snprintf(anim, sizeof(anim), "%sa.%sa-out", Unknown_B8A978[column], Unknown_B8A978[column]);
 				}
-				InterfaceMesh->Unknown_5B8EE0(0, 0, anim, false, 0, 0, 0, -1);
+				InterfaceMesh->Queue_Animation(0, 0, anim, false, 0, 0, 0, -1);
 				SoundLibrary::Play_2D_Sound(Unknown_B8A8D8[column], 2);
 				UnknownC0.D->Avatar->Unknown_7896B0(3);
 				UnknownB0->Unknown_69CBE0();
@@ -3182,7 +3182,7 @@ void StarbaseInterface::Unknown_6415B0()
 		}
 		SoundLibrary::Play_2D_Sound(Unknown_B8A8B0[column], 2);
 	}
-	InterfaceMesh->Unknown_5B8EE0(0, 0, anim, false, 0, 0, 0, -1);
+	InterfaceMesh->Queue_Animation(0, 0, anim, false, 0, 0, 0, -1);
 	InterfaceMesh->Process();
 	Unknown1FD = false;
 	Unknown200 = true;

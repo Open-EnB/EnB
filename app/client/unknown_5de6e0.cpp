@@ -24,7 +24,7 @@ MeshAnimationClass::~MeshAnimationClass()
 void MeshAnimationClass::Start()
 {
 	Mesh->Unknown_5B9290((SimpleSceneClass *)Scene);
-	Mesh->Unknown_5B8EE0(0, 0, AnimName, false, false, false, 0, -1);
+	Mesh->Queue_Animation(0, 0, AnimName, false, false, false, 0, -1);
 }
 
 // 0x5DE830
