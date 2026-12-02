@@ -1567,10 +1567,15 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown_6FD310` | `app/client/co.cpp:1780` | untagged neutral name |
 | 1 | `Unknown_6FDBD0` | `app/client/co.cpp:1781` | untagged neutral name |
 | 1 | `Unknown_6FE1E0` | `app/client/co.cpp:1782` | untagged neutral name |
-| 1 | `Unknown_Find_Changed` | `app/client/co.cpp:1784` | neutral: neutral (D10): a field under root that changed (+0x70 > 1), else NULL (as auxdata.h's Unknown_Find_Set_Field over the NULL-tail Unknown_Find_Inner: 0x6FD310's damage pools, the client's Cast-success test below each pool's loop) |
-| 1 | `t` | `app/client/co.cpp:1784` | neutral: parameter of Unknown_Find_Changed |
+| 1 | `t` | `app/client/co.cpp:1784` | neutral: parameter of Find_Changed_Field |
+| 1 | `t` | `app/client/co.cpp:1803` | neutral: the changed array, if any |
+| 1 | `t` | `app/client/co.cpp:1803` | neutral: parameter of t |
 | 1 | `i` | `app/client/co.cpp:1807` | neutral: parameter of for |
+| 1 | `t` | `app/client/co.cpp:1814` | neutral: the changed array, if any |
+| 1 | `t` | `app/client/co.cpp:1814` | neutral: parameter of t |
 | 1 | `i` | `app/client/co.cpp:1817` | neutral: parameter of for |
+| 1 | `t` | `app/client/co.cpp:1825` | neutral: the changed array, if any |
+| 1 | `t` | `app/client/co.cpp:1825` | neutral: parameter of t |
 | 1 | `i` | `app/client/co.cpp:1829` | neutral: parameter of for |
 | 1 | `Unknown_7633E0` | `app/client/co.cpp:1859` | untagged neutral name |
 | 1 | `Unknown_6FD7A0` | `app/client/co.cpp:1891` | untagged neutral name |
@@ -19325,6 +19330,9 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `Items` | `app/client/co.cpp:1730` | builder: parameter of Unknown_Get_Item |
 | 2 | `co.cpp` | `app/client/co.cpp:1732` | builder: the FAIL_IF's name |
 | 2 | `sclient` | `app/client/co.cpp:1751` | builder: the client as its SpaceClientClass |
+| 2 | `Find_Changed_Field` | `app/client/co.cpp:1784` | builder; was Unknown_Find_Changed: a field under root that changed (+0x70 > 1), else NULL (auxdata.h's find plus DeltaItem::Is_Changed: 0x6FD310's damage pools, the client's Cast-success test below each pool's loop) |
+| 2 | `root` | `app/client/co.cpp:1784` | builder: parameter of Find_Changed_Field |
+| 2 | `name` | `app/client/co.cpp:1784` | builder: parameter of Find_Changed_Field |
 | 2 | `for` | `app/client/co.cpp:1807` | builder |
 | 2 | `for` | `app/client/co.cpp:1817` | builder |
 | 2 | `for` | `app/client/co.cpp:1829` | builder |

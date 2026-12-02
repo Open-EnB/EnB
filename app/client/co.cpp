@@ -1781,7 +1781,7 @@ void ClientObjectClass::Unknown_6FD2C0()
 	Unknown_6FDBD0();
 	Unknown_6FE1E0();
 }
-template<class C> static inline C *Unknown_Find_Changed(DeltaContainer *root, const AuxDataName &name) { C *t = Unknown_Find_Field<C>(root, name); if (t) { if (t->Is_Changed()) { return(t); } } return(NULL); }	// NAME 1 neutral [t 1]: neutral (D10): a field under root that changed (+0x70 > 1), else NULL (auxdata.h's find plus DeltaItem::Is_Changed: 0x6FD310's damage pools, the client's Cast-success test below each pool's loop)
+template<class C> static inline C *Find_Changed_Field(DeltaContainer *root, const AuxDataName &name) { C *t = Unknown_Find_Field<C>(root, name); if (t) { if (t->Is_Changed()) { return(t); } } return(NULL); }	// NAME 2 builder [root 2, name 2, t 1]; was Unknown_Find_Changed: a field under root that changed (+0x70 > 1), else NULL (auxdata.h's find plus DeltaItem::Is_Changed: 0x6FD310's damage pools, the client's Cast-success test below each pool's loop)
 // 0x6FD310 (the damage decals: the DamageSpot / DamageLine / DamageBlotch items that changed, one decal pool each; the generator first: the client tests ProjDecalAssetID with jl to Clear_Decal_Slot; the array Cast 0x709A40 out of line at Spot / Line, inline at Blotch: the loops' Is_Changed calls spend the budget, no dead code)
 void ClientObjectClass::Unknown_6FD310()
 {
@@ -1800,7 +1800,7 @@ void ClientObjectClass::Unknown_6FD310()
 	DeltaArrayClass<ProjectedDecalClass> *arrays[NUM_DAMAGE_POOLS];
 	{
 		AuxDataName name("DamageSpot");
-		DeltaArrayClass<ProjectedDecalClass> *t = Unknown_Find_Changed<DeltaArrayClass<ProjectedDecalClass> >((DeltaContainer *)AuxData, name);
+		DeltaArrayClass<ProjectedDecalClass> *t = Find_Changed_Field<DeltaArrayClass<ProjectedDecalClass> >((DeltaContainer *)AuxData, name);	// NAME 1 neutral [t 1]: the changed array, if any
 
 		arrays[0] = t;
 		if (t) {
@@ -1811,7 +1811,7 @@ void ClientObjectClass::Unknown_6FD310()
 	}
 	{
 		AuxDataName name("DamageLine");
-		DeltaArrayClass<ProjectedDecalClass> *t = Unknown_Find_Changed<DeltaArrayClass<ProjectedDecalClass> >((DeltaContainer *)AuxData, name);
+		DeltaArrayClass<ProjectedDecalClass> *t = Find_Changed_Field<DeltaArrayClass<ProjectedDecalClass> >((DeltaContainer *)AuxData, name);	// NAME 1 neutral [t 1]: the changed array, if any
 		arrays[1] = t;
 		if (t) {
 			for (int i = 0; i < 10; i++) line_changed[i] = t->Children[i]->Is_Changed();	// NAME 2 builder [i 1]
@@ -1822,7 +1822,7 @@ void ClientObjectClass::Unknown_6FD310()
 	}
 	{
 		AuxDataName name("DamageBlotch");
-		DeltaArrayClass<ProjectedDecalClass> *t = Unknown_Find_Changed<DeltaArrayClass<ProjectedDecalClass> >((DeltaContainer *)AuxData, name);
+		DeltaArrayClass<ProjectedDecalClass> *t = Find_Changed_Field<DeltaArrayClass<ProjectedDecalClass> >((DeltaContainer *)AuxData, name);	// NAME 1 neutral [t 1]: the changed array, if any
 
 		arrays[2] = t;
 		if (t) {
