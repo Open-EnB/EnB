@@ -366,7 +366,7 @@ void Unknown_70CD50(SpaceClientClass *sclient, PlayerObjectIsAttackingUpdatePack
 **	2026-11-18): defined first it led the object order, so permstr.h's static 0x709EA0 (CRT entry 550) had no exact
 **	neighbour before the hash_map initialiser 0x709EF0, which it also fullmatches, and the CRT credit stayed open.
 */
-// NOT EXACT 0x70CBC0: the first of the four statics' empty atexit destructors (compiler-generated `_$E`, a lone ret)
-// NOT EXACT 0x70CBE0: the second statics' empty atexit destructor (compiler-generated `_$E`)
-// NOT EXACT 0x70CC00: the third statics' empty atexit destructor (compiler-generated `_$E`)
-// NOT EXACT 0x70CC20: the fourth statics' empty atexit destructor (compiler-generated `_$E`)
+// 0x70CBC0: the first of the four statics' empty atexit destructors (compiler-generated `_$E`, a lone ret; exact, objmatch USE_HELD_ORDER)
+// 0x70CBE0: the second statics' empty atexit destructor (compiler-generated `_$E`; exact, objmatch USE_HELD_ORDER)
+// 0x70CC00: the third statics' empty atexit destructor (compiler-generated `_$E`; exact, objmatch USE_HELD_ORDER)
+// 0x70CC20: the fourth statics' empty atexit destructor (compiler-generated `_$E`; exact, objmatch USE_HELD_ORDER)

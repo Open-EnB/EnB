@@ -4489,4 +4489,4 @@ void RegistrationInterface::Unknown_603B20()
 **	the +0x4C key list is a ControlKeyListClass, and the declarations' keys put 0x5F3770 in its tie-break window
 **	(D1, key % 64; NX1 2026-11-30: exact with them, residue 14 without).
 */
-// NOT EXACT 0x5F0660: the atexit destructor of the function-static SubsInterfaceClass 0xBDA960 (compiler-generated `_$E`)
+// 0x5F0660: the atexit destructor of the function-static SubsInterfaceClass 0xBDA960 (compiler-generated `_$E`; exact, objmatch USE_HELD_ORDER)

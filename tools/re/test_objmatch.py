@@ -393,6 +393,55 @@ class N4XcuZeroStretch(unittest.TestCase):
                                                    holders), {})
 
 
+class HeldOrder(unittest.TestCase):
+    """USE_HELD_ORDER (N5's proposal, N11, run 2026-12-02): a gap between exact own P 0x1000 and Q 0x1040 holds a
+    template copy another object's exact function already holds (0x1010, 0x10 bytes) and one short own stub; the held
+    start is skipped and the stub takes the free one, 0x1020. Synthetic: every body fullmatches everywhere, D80's
+    checks keep every candidate, the text is padding, so only the starts, the claims and the counts decide."""
+    BASE = 0x1000
+
+    class _Obj:
+        def __init__(self, own):
+            self._own = own
+
+        def own(self, sec):
+            return self._own
+
+    def setUp(self):
+        self.saved = objmatch._verified_starts, objmatch._fullmatch_at, objmatch.break_tie, objmatch.USE_HELD_ORDER
+        self.starts = [0x1000, 0x1010, 0x1020, 0x1040]
+        objmatch._verified_starts = lambda img: self.starts
+        objmatch._fullmatch_at = lambda obj, sec, s, length, text, base, a: True
+        objmatch.break_tie = lambda obj, sec, s, length, text, base, hits, img, known=None: (list(hits), [])
+        objmatch.USE_HELD_ORDER = True
+
+    def tearDown(self):
+        (objmatch._verified_starts, objmatch._fullmatch_at, objmatch.break_tie,
+         objmatch.USE_HELD_ORDER) = self.saved
+
+    def _run(self):
+        own, other = self._Obj(True), self._Obj(False)
+        p = ({'symbol': 'P', 'status': 'exact', 'addresses': ['0x1000']}, own, 1, 0x00, 0x10)
+        stub = ({'symbol': 'stub', 'status': 'short', 'addresses': []}, own, 1, 0x10, 0x08)
+        q = ({'symbol': 'Q', 'status': 'exact', 'addresses': ['0x1040']}, own, 1, 0x20, 0x10)
+        held = ({'symbol': 'copy', 'status': 'exact', 'addresses': ['0x1010']}, other, 1, 0x00, 0x10)
+        claimed = collections.defaultdict(set)
+        for sym, a in (('P', 0x1000), ('copy', 0x1010), ('Q', 0x1040)):
+            claimed[a].add(sym)
+        text = b'\xCC' * 0x60
+        return [(it[0]['symbol'], a) for it, a in
+                objmatch.short_order(None, [p, stub, q, held], text, self.BASE, claimed, {})]
+
+    def test_credited(self):
+        self.assertEqual(self._run(), [('stub', 0x1020)])
+        objmatch.USE_HELD_ORDER = False     # short_order's count test fails (two starts, one member)
+        self.assertEqual(self._run(), [])
+
+    def test_counts_disagree_refused(self):
+        self.starts = [0x1000, 0x1010, 0x1020, 0x1030, 0x1040]     # two free starts for one member
+        self.assertEqual(self._run(), [])
+
+
 class ContribTies(unittest.TestCase):
     def test_cases(self):
         # CR7's per-pool alignment reaches _Lower_bound's 0x44D6D0 from its caller too: off as well
@@ -411,8 +460,9 @@ class GapEdge(unittest.TestCase):
     def test_cases(self):
         # CR1: the named targets place it too; 0x79B4D0 is credited by short_order (`order`) since camera_manager.obj's
         # neighbours are exact now: moved
+        # USE_HELD_ORDER (N11) aligns Get_Change 0x4A6360 past its held neighbours first: off too
         _check(self, GAP_EDGE, 'USE_EX_GAP_EDGE', 'gap_edge', APP_REGION, off_status='short',
-               also_off=('USE_CR1_NAMED_TARGETS',), moved=('0x79B4D0',))
+               also_off=('USE_CR1_NAMED_TARGETS', 'USE_HELD_ORDER'), moved=('0x79B4D0',))
 
 
 CR3_DBGCONN_HASH_MAP_DTOR = '??1?$hash_map@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@UPacketStatsStruct@@U?$hash@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@U?$equal_to@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@V?$allocator@UPacketStatsStruct@@@2@@std@@QAE@XZ'
@@ -464,7 +514,12 @@ class Cr1NamedTargets(unittest.TestCase):
     """D246 (CR1): selector.obj's short DependentSelectorClass constructor stores its vtable 0xAEA9C0, which the
     object's exact functions place; the one verified start storing it with the constructor's length is 0x49FC90."""
     def test_cases(self):
-        _check(self, CR1_NAMED_TARGETS, 'USE_CR1_NAMED_TARGETS', 'named_targets', APP_REGION, off_status='short')
+        # USE_HELD_ORDER (N11) credits the constructor 0x49FC90 (same address) before the named targets: off throughout
+        objmatch.USE_HELD_ORDER = False
+        try:
+            _check(self, CR1_NAMED_TARGETS, 'USE_CR1_NAMED_TARGETS', 'named_targets', APP_REGION, off_status='short')
+        finally:
+            objmatch.USE_HELD_ORDER = True
 
 
 class CkCallseqVtbl(unittest.TestCase):

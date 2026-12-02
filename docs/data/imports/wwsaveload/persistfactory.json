@@ -18,8 +18,5 @@
  "name": "persistfactory.cpp",
  "shared": [
   "0x42F250"
- ],
- "short_known": [
-  "0xA03C80"
  ]
 }

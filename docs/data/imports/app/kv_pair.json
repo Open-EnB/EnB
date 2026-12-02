@@ -11,8 +11,5 @@
   "0x4B7F50"
  ],
  "merged": [],
- "name": "shared/kv_pair.cpp",
- "short_known": [
-  "0x4B7F50"
- ]
+ "name": "shared/kv_pair.cpp"
 }

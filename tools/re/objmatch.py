@@ -287,6 +287,15 @@ USE_GAP_ORDER = True
 # (after its last) in object order take the client functions right below it (right after it), padding-only gaps
 # (`edge_order`); cross-object byte-identical copies (P-C4-1's range end)
 USE_EDGE_ORDER = True
+# Proposal (N5, run 2026-12-02; the coordinator's call, D246): short_order / edge_order through held starts. A gap
+# (or an object's tail) whose verified starts include ones exact COMDAT copies already hold (an implicit operator=,
+# a template instance, a scalar deleting destructor: not `own`, so not in the object order) failed the count, and
+# its short own functions (a function-static's atexit `_$E` stub, a 12-byte counter) stayed short. The held starts
+# are skipped: the free ones must be as many as the members (a tail: taken in order while each fits), each member
+# fullmatching at its free start with D80's checks, padding-only from P's / the held function's / the previous
+# member's end and after it to the next start (`held_order`). Measured on the app: +6 (co_player_relationship
+# 0x70CBC0-0x70CC20, timer_manager 0x4A0F90, ui_registration 0x5F0660), nothing else changed.
+USE_HELD_ORDER = True
 # D246 (EX, run 2026-11-17b): the same alignment at a gap's two edges when the gap also holds a not-exact own
 # function (which ends short_order's count test): from the exact P forward and from the exact Q backward, the
 # `short` / `multiple` own functions take the client's verified starts next to P's end (Q's start) one by one, each
@@ -4497,7 +4506,74 @@ def short_order(img, results, text, base, claimed, known):
                     break
             if ok:
                 out += list(zip(members, cands))
+    if USE_HELD_ORDER:
+        taken = {a for _, a in out} | {it[0]['symbol'] for it, _ in out}
+        out += [(it, a) for it, a in held_order(img, results, text, base, claimed, known)
+                if a not in taken and it[0]['symbol'] not in taken]
     return out
+
+
+def held_order(img, results, text, base, claimed, known):
+    """USE_HELD_ORDER: [(item, address)] for short / tied own functions in a gap between consecutive exact own
+    functions P, Q of one object (or after its last one) whose verified starts include held ones (claimed by an
+    exact function, its length known): those are skipped, the rest aligned one to one (see the flag)."""
+    starts = _verified_starts(img)
+    held = {}
+    for r, obj, sec, s, length in results:
+        if r['status'] == 'exact' and r['addresses']:
+            a = int(r['addresses'][0], 16)
+            held[a] = max(held.get(a, 0), length)
+    tail_q = 0xFFFFFFFF
+
+    def fits(item, a, nxt):
+        r, obj, sec, s, length = item
+        return length > 0 and not claimed[a] and _fullmatch_at(obj, sec, s, length, text, base, a) and \
+            _padding(text, base, a + length, nxt) and \
+            break_tie(obj, sec, s, length, text, base, [a], img, known)[0] == [a]
+
+    def walk(members, p, pend, q):
+        cands = starts[bisect.bisect_right(starts, p):bisect.bisect_left(starts, q)]
+        if not any(claimed[a] for a in cands):
+            return None             # short_order's / edge_order's own case
+        if q != tail_q and sum(1 for a in cands if not claimed[a]) != len(members):
+            return None
+        got, end, mi = [], pend, 0
+        for k, a in enumerate(cands):
+            nxt = cands[k + 1] if k + 1 < len(cands) else q
+            if claimed[a]:
+                if a not in held or not _padding(text, base, end, a):
+                    return got if q == tail_q else None
+                end = a + held[a]
+                continue
+            if mi >= len(members):
+                return got if q == tail_q else None
+            item = members[mi]
+            if not _padding(text, base, end, a) or not fits(item, a, nxt):
+                return got if q == tail_q else None
+            got.append((item, a))
+            end = a + item[4]
+            mi += 1
+        if q != tail_q and (mi != len(members) or not _padding(text, base, end, q)):
+            return None
+        return got
+
+    out = []
+    for key, order in _object_order(results).items():
+        exact = [i for i, (k, a, it) in enumerate(order) if a is not None]
+        if not exact or any(order[i][1] >= order[j][1] for i, j in zip(exact, exact[1:])):
+            continue
+        for i, j in list(zip(exact, exact[1:])) + [(exact[-1], len(order))]:
+            members = [it for _, _, it in order[i + 1:j]]
+            if not members or any(it[0]['status'] not in ('short', 'multiple') or it[4] <= 0 for it in members):
+                continue
+            q = order[j][1] if j < len(order) else tail_q
+            got = walk(members, order[i][1], order[i][1] + order[i][2][4], q)
+            if got:
+                out += got
+    by_addr = collections.defaultdict(set)
+    for (r, *_), a in out:
+        by_addr[a].add(r['symbol'])
+    return [(it, a) for it, a in out if len(by_addr[a]) == 1]
 
 
 def edge_order(img, results, text, base, claimed, known):
