@@ -151,10 +151,10 @@ public:
 	void							Remove_Projector(TexProjectClass * projector);			// 0x4929C0  // NAME 3 agree qwen+sonnet; was Remove_Texture_Projector: Renegade's
 	void							Remove_All_Texture_Projectors(void);			// 0x492AD0  // NAME 2: what it does
 	bool							Contains(TexProjectClass * projector);			// 0x492C00  // NAME 2: Renegade's
-
+	TexProjListIterator			Get_Static_Projector_Iterator(void) { return TexProjListIterator(&StaticProjectorList); }	// NAME 2 builder: Renegade's PhysicsSceneClass iterators (pscene.cpp), inline: ENBSceneClass::Apply_Projectors 0x75F8B0 inlines them
 	void							Apply_Projectors(CameraClass & camera,ProjectorReceiverListClass & dynamic_receivers,ProjectorReceiverListClass & static_receivers,
 									ReceiverAABTreeCullSystemClass * static_objs,ReceiverGridCullSystemClass * dynamic_objs);	// 0x492C70 (profile label pscene::Apply_Projectors)
-
+	TexProjListIterator			Get_Dynamic_Projector_Iterator(void) { return TexProjListIterator(&DynamicProjectorList); }	// NAME 2 builder: Renegade's PhysicsSceneClass iterators, as the static one (pscene.cpp), inline: ENBSceneClass::Apply_Projectors 0x75F8B0 inlines them
 	StaticShadowTexMgrClass *	Get_Static_Shadow_Tex_Mgr(void);				// 0x493260  // NAME 3 agree qwen+sonnet: StaticShadowTexMgr's getter
 	void							Generate_Static_Shadow_Projectors(RefMultiListClass<ProjectionSourceClass> & list);	// 0x493340  // NAME 2: Renegade's
 	void							Generate_Static_Shadow(ProjectionSourceClass * caster,const Vector3 & light_dir);	// 0x493620  // NAME 3 agree qwen+sonnet; was Setup_Static_Directional_Shadow: Renegade's
