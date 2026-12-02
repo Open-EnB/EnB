@@ -152,7 +152,7 @@ static const char *AvatarEmoteTable[][3] = { { "Agree", "Agree", "/agree" }, { "
 #include "ui_radio_entry.h"	// UIRadioEntryClass (0x5E6290, 0xC4 bytes: requests 6, 7, 9)
 #include "ui_radio_admin.h"	// UIRadioAdminClass (0x5E4160, 0x11C bytes: request 10, kept at +0xE8 too)
 
-// pdaint.cpp's PDA (SpaceClientClass +0x1284), as far as 0x565F80 calls it
+// pdaint.cpp's PDA (SpaceClientClass +0x1284, 0x565F80 calls it): pdaint.h, through sclient.h (the local stand-in went)
 
 
 // gadget.cpp's gadget and the panel's buttons (ChatPanelUIBase::Add_Button's, 0x56D510: gd_uimesh.h's
