@@ -220,12 +220,12 @@ void RadarDataClass::On_Relationship_Changed(PlayerObjectRelationshipChangeEvent
 
 	FAIL_IF(object != Peek_Client_Object()) return;
 	Unknown_7BB960(); }
-// NOT EXACT: inline budget (the client calls GutterColorStruct::operator= 0x70AC60 for the last of the four, ours inlines all four)
+// One dead Get_Unknown78() read after the Unknown_7BB960 site (D272): the last GutterColorStruct copy goes out of line (0x70AC60) as the client calls it
 // @0x7BBC00
 void RadarDataClass::Unknown_7BBC00(ClientGroupEvent *event, ClientObjectClass *object)
 {
 	FAIL_IF(object != Peek_Client_Object()) return;
-	Unknown_7BB960();
+	Unknown_7BB960(); Get_Unknown78();
 	Unknown_7BB910();
 }
 

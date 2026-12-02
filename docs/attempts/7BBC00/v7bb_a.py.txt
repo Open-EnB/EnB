@@ -1,0 +1,15 @@
+HYPOTHESIS = ("0x7BBC00: tonight's 0x655460 result (one dead accessor read placed right after an inlined site cut that site's "
+              "nested expansion to the client's call) placed per site: dead Get_Unknown78() reads before the Unknown_7BB960 "
+              "site (top-level spend, the last nested copy loses first) or between the two sites, swept by count")
+FILE = 'app/client/radar_data.cpp'
+SYMBOL = 'RadarDataClass::Unknown_7BBC00'
+ADDRESS = 0x7BBC00
+FAIL = "\tFAIL_IF(object != Peek_Client_Object()) return;\n\tUnknown_7BB960();\n\tUnknown_7BB910();\n}\n"
+def f(pre, mid):
+    return [(FAIL, "\tFAIL_IF(object != Peek_Client_Object()) return;" + " Get_Unknown78();" * pre +
+             "\n\tUnknown_7BB960();" + " Get_Unknown78();" * mid + "\n\tUnknown_7BB910();\n}\n")]
+FORMS = {}
+for n in (1, 2, 3, 4, 5, 6, 8, 10):
+    FORMS['pre%d' % n] = f(n, 0)
+for n in (1, 2, 3, 4, 5, 6, 8, 10):
+    FORMS['mid%d' % n] = f(0, n)

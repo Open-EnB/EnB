@@ -1,0 +1,16 @@
+HYPOTHESIS = ("0x472F80: tonight's lever (a), a value cached in a local read through the member itself at some uses: "
+              "the direction loop's products through n.X / n.Y / n.Z (the reference) while the sky sum keeps the locals, "
+              "or the reverse; changes which x87 copy VC6 makes (the client copies nz and ny, ours w.Y)")
+FILE = 'app/shared/unknown_46c730.cpp'
+SYMBOL = 'LandClass::Compute_Sky_Light'
+ADDRESS = 0x472F80
+C = "\t\tVector3 c(nz * w.Y, 0.0f, w.X * ny - w.Y * nx);\n"
+S = "\tfloat sky = sx * nx + (sy * ny + sz * nz);"
+FORMS = {
+    'loop_all_ref': [(C, "\t\tVector3 c(n.Z * w.Y, 0.0f, w.X * n.Y - w.Y * n.X);\n")],
+    'loop_z_ref': [(C, "\t\tVector3 c(n.Z * w.Y, 0.0f, w.X * ny - w.Y * nx);\n")],
+    'loop_xy_ref': [(C, "\t\tVector3 c(nz * w.Y, 0.0f, w.X * n.Y - w.Y * n.X);\n")],
+    'loop_y_ref': [(C, "\t\tVector3 c(nz * w.Y, 0.0f, w.X * n.Y - w.Y * nx);\n")],
+    'sky_ref': [(S, "\tfloat sky = sx * n.X + (sy * n.Y + sz * n.Z);")],
+    'both_ref': [(C, "\t\tVector3 c(n.Z * w.Y, 0.0f, w.X * n.Y - w.Y * n.X);\n"), (S, "\tfloat sky = sx * n.X + (sy * n.Y + sz * n.Z);")],
+}
