@@ -12286,13 +12286,13 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown_5FA900` | `app/client/ui_registration.cpp:2397` | untagged neutral name |
 | 1 | `Unknown_5FB330` | `app/client/ui_registration.cpp:2404` | untagged neutral name |
 | 1 | `Unknown_BE8AD4` | `app/client/ui_registration.cpp:2404` | untagged neutral name |
+| 1 | `Unknown_5FAFF0` | `app/client/ui_registration.cpp:2405` | untagged neutral name |
 | 1 | `Unknown_7D4E30` | `app/client/ui_registration.cpp:2414` | untagged neutral name |
 | 1 | `Unknown_7D5600` | `app/client/ui_registration.cpp:2426` | untagged neutral name |
 | 1 | `Unknown_5FAD50` | `app/client/ui_registration.cpp:2450` | untagged neutral name |
 | 1 | `Unknown_5FADE0` | `app/client/ui_registration.cpp:2457` | untagged neutral name |
 | 1 | `Unknown_5FAE70` | `app/client/ui_registration.cpp:2464` | untagged neutral name |
 | 1 | `Unknown_5FAF60` | `app/client/ui_registration.cpp:2495` | untagged neutral name |
-| 1 | `Unknown_5FAFF0` | `app/client/ui_registration.cpp:2508` | untagged neutral name |
 | 1 | `Unknown_5153B0` | `app/client/ui_registration.cpp:2525` | untagged neutral name |
 | 1 | `Unknown_5FB750` | `app/client/ui_registration.cpp:2866` | untagged neutral name |
 | 1 | `Unknown_5FB7A0` | `app/client/ui_registration.cpp:2881` | untagged neutral name |
