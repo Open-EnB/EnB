@@ -199,7 +199,7 @@ void UIGuildClass::Activate()
 			Delete_Member(*it);
 		}
 		SortedMembers.clear();
-		Unknown_81AE10(); SortedMembers.size(); SortedMembers.size(); SortedMembers.size(); SortedMembers.size(); SortedMembers.size(); SortedMembers.size();	// dead reads (D272)
+		Unknown_81AE10(); SortedMembers.size(); SortedMembers.size(); SortedMembers.size(); SortedMembers.size(); SortedMembers.size(); SortedMembers.size();	// device (D302): dead-read x6, holds 0x819FB0; dead reads (D272)
 		Selection = -1;
 		Top = -1;
 		Unknown_81AAD0(0);
@@ -325,7 +325,7 @@ bool UIGuildClass::Process_Input(int key)
 		case 20:
 		case 21:
 			SoundLibrary::Play_2D_Sound("fontclick.wav", 2);
-			Select_Row(key - 15); SortedMembers.size();	// dead read (D130)
+			Select_Row(key - 15); SortedMembers.size();	// device (D302): dead-read x1, holds 0x81A420; dead read (D130)
 			return(true);
 	}
 	return(false);
@@ -439,7 +439,7 @@ void UIGuildClass::Unknown_81AEB0()
 				}
 				i++;
 			} else {
-				SelectedName.max_size();	// dead read (D272): the clear's terminator store [ecx+eax] as the client
+				SelectedName.max_size();	// device (D302): dead-read x1, holds 0x81AEB0; dead read (D272): the clear's terminator store [ecx+eax] as the client
 				SelectedName = "";
 				Selection = -1;
 				break;

@@ -284,12 +284,12 @@ void TalkTreeInterface::Activate()
 	}
 }
 
-// 0x64C8D0; D272: the six dead NpcSoundFileName.max_size() reads are not the client's: a budget device (a pool by count, their place is free), with them the temporary string's _Tidy / _Eos and 0x64E640's erase are called and 0x64D100's erase is inlined one level, as the client does (five inline 0x64E640's erase, seven call both)
+// 0x64C8D0: Active through Is_Active() and the client through Get_Client() (the real inline accessors) spend the inline budget six dead NpcSoundFileName.max_size() reads spent before (D302): the temporary string's _Tidy / _Eos and 0x64E640's erase are called and 0x64D100's erase is inlined one level, as the client does
 void TalkTreeInterface::Deactivate()
 {
-	NpcSoundFileName.max_size(); NpcSoundFileName.max_size(); NpcSoundFileName.max_size(); NpcSoundFileName.max_size(); NpcSoundFileName.max_size(); NpcSoundFileName.max_size();	// six dead reads (D272)
+
 	if (ActiveUI) {
-		if (Active) {
+		if (Is_Active()) {
 
 
 
@@ -333,12 +333,12 @@ void TalkTreeInterface::Deactivate()
 		Unknown_64D230(2);
 		Unknown_64D230(4);
 		Set_NPC_Name(std::string(" "));
-		SpaceClientClass *sclient = Client->As_Space_Client();
+		SpaceClientClass *sclient = Get_Client()->As_Space_Client();	// NAME 2 builder
 		int id = sclient->PlayerID; sclient->Send_Packet(&SelectTalkTreePacketClass(id, TALK_TREE_QUIT));
 	}
 	Unknown_64E640();
 	Unknown_64D100();
-	if (Active) {
+	if (Is_Active()) {
 		Unknown5BB320Class::Deactivate();
 	}
 }
@@ -609,7 +609,7 @@ bool TalkTreeInterface::Process_Input(int event_id)
 	SelectedResponse = Responses[event_id].Unknown00;
 	Unknown_64D100();
 	PlayerReplyText += Responses[event_id].Text;
-	PlayerReplyText += " "; Responses.size();	// dead read (D130)
+	PlayerReplyText += " "; Responses.size();	// device (D302): dead-read x1, holds 0x64D400; dead read (D130)
 	SoundLibrary::Play_2D_Sound("fontclick.wav", 2);
 	Unknown150 = true;
 	return(true);
@@ -631,7 +631,7 @@ void TalkTreeInterface::Unknown_60()
 	if (!NpcSoundFileName.empty() && !NPCSpeechHandle) {
 		NPCSpeechHandle = Create_Get(SoundLibrary::Play_Dialog(NpcSoundFileName.c_str(), 1));
 		if (!NPCSpeechHandle) {
-			NpcSoundFileName.max_size(); NpcSoundFileName.max_size(); NpcSoundFileName.erase();	// two dead reads (D272)
+			NpcSoundFileName.max_size(); NpcSoundFileName.max_size(); NpcSoundFileName.erase();	// device (D302): dead-read x2, holds 0x64D770; two dead reads (D272)
 		}
 	}
 	Unknown_64E7A0();
