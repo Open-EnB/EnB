@@ -149,6 +149,18 @@ class Unwind(unittest.TestCase):
         self.assertEqual(unwind.compare(self.ours(), None), ['ours has 2 states, client no frame handler'])
         self.assertEqual(trybatch_flag(['states 5/6']), ' UNWIND 1 (states 5/6)')
 
+    def test_kinds_and_table(self):
+        d = ['not exact', 'states 7/6', 'state 1 funclet code differs at +2', 'state 4 funclet code differs at +2']
+        self.assertEqual(unwind.kinds(d), ['states', 'funclet code'])
+        self.assertEqual(unwind.kinds(['client has 2 states, ours no frame handler']), ['handler'])
+        self.assertEqual(unwind.kinds(['state 7 funclet calls 0x4A0810, ours x']), ['callee'])
+        rows = [('b/app/obj/x.obj', 's', 1, d), ('b/app/obj/y.obj', 't', 2, ['tries [] / [(0, 1, 2, 1)]'])]
+        self.assertEqual(unwind.tally(rows), {'states': 1, 'funclet code': 1, 'tries': 1})
+        table = unwind.by_lib(['b/app/obj/x.obj', 'b/wlib/obj/z.obj'], rows,
+                              {'b/app/obj/x.obj': 3, 'b/wlib/obj/z.obj': 4})
+        self.assertEqual(table[1].split()[:5], ['app', '3', '2', '1', '1'])
+        self.assertEqual(table[2].split()[:3], ['wlib', '4', '0'])
+
 
 def trybatch_flag(diffs):
     return unwind.summary_line(diffs)
