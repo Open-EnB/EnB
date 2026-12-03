@@ -74,6 +74,10 @@ Measures, per form (explain.py's masks; ours vs the client from ADDRESS to the n
             ends with behaudit's tables check (tables_rows / same_body, A7): `= copy` (each value reaching another
             offset finds the same code there: a reordered layout, codegen), `= BODY cases ...` (a value reaches
             another body: a behaviour bug), `= unknown` (a field it cannot resolve), `= same bodies`
+    UNWIND n (first)  the form's /GX unwind map (EH states, unwind.py) differs from the client's in n points, the first
+            shown: state count, a state's parent, a NULL action on one side, a funclet's code, the try blocks. Byte
+            matching never sees the map (FuncInfo in .xdata$x, funclets in .text$x), so an exact form can carry it:
+            CordCon::CordCon 0x84F640 was credited exact with 5 states for the client's 6 (U1, run 2026-12-03-day)
     ASSERT-TEXT  the form changes the text of a FAIL_IF / G_ASSERT / WWASSERT / ASSERT / assert condition (a renamed
             identifier inside one): the stringified text is the client's .rdata, which relocation masking hides
     FILE -L/+G  with --file-check: the form loses L / gains G exact functions of the whole object against the base's
@@ -109,6 +113,7 @@ REPO = os.path.dirname(os.path.dirname(HERE))
 sys.path.insert(0, HERE)
 sys.path.insert(0, os.path.join(REPO, 'tools', 'vc6'))
 import explain as X  # noqa: E402
+import unwind as U  # noqa: E402
 
 NL = chr(10)
 CRLF = chr(13) + chr(10)
@@ -704,6 +709,8 @@ def measure(obj_path, symbol, addr, known=None):
          'score': 1.0 if exact else score_of(result['residue'], len(L), len(R)),
          'tables': result.get('tables', []), 'branch': result.get('branch')}
     m['key'] = code_key(L) + tuple((t['kind'], t['ours'], t['diff']) for t in m['tables'])
+    m['unwind'] = result.get('unwind') or []
+    m['key'] += tuple(m['unwind'])
     if exact and any(t['diff'] for t in m['tables']):
         m['tables_verdict'] = tables_verdict(obj_path, symbol, addr)
     m['regions'] = region_rows(L, R, eL, eR, known)
@@ -916,6 +923,8 @@ def fmt_form(name, m, group=None):
         dl += f' FILE -{m["file"][0]}/+{m["file"][1]}'
     if m.get('asserts'):
         dl += ' ASSERT-TEXT ' + '; '.join(m['asserts'])[:40]
+    if m.get('unwind'):
+        dl += U.summary_line(m['unwind'])
     td = [t for t in m.get('tables', ()) if t['diff']]
     if td:
         dl += ' TABLES ' + ','.join(f'{t["kind"]} {t["diff"]}/{t["n"]}' for t in td)
