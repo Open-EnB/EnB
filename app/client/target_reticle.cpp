@@ -22,8 +22,8 @@
 #include "..\shared\ro_funcs.h"	// Unknown_496AE0
 #include "distance_calc_client.h"	// 0x7E6060 / 0x7E6130
 
-// (two inline layers, AuxDataName and the root copy in the inner one (ui_analyze.cpp's form): Update calls the find out of line, 0x5BF2B0, and inlines Get_Value, as the client)
-static inline DeltaInterpolator *Find_L2(DeltaContainer *const &root, const char *name) { AuxDataName n(name); DeltaContainer *r = root; DeltaInterpolator *t = Unknown_Find_Field<DeltaInterpolator>(r, n); return(t); } static inline DeltaInterpolator *Find_L1(DeltaContainer *const &root, const char *name) { return(Find_L2(root, name)); }	// NAME 1: neutral (D10)
+
+
 // The four corners' bones and sub-objects in hud01a, the client's 0xB9F818
 static const char *Corner_Names[TargetReticleClass::CORNER_COUNT] = { "UL", "UR", "BR", "BL" };	// NAME 3 agree qwen+sonnet: what it holds
 
@@ -269,8 +269,8 @@ void TargetReticleClass::Update(const Vector3 &pos, float size)
 		if (aux != NULL) {
 
 
-			DeltaInterpolator *percent = Find_L1(aux, "ShieldPercent");
-			if (percent != NULL && percent->Is_Valid()) {
+			DeltaInterpolator *percent = Unknown_Find_Set_Field_By_String<DeltaInterpolator>(aux, "ShieldPercent");	// NAME 2 builder: the set ShieldPercent field (auxdata.h's set find by string: the find out of line, 0x5BF2B0, as the client)
+			if (percent != NULL) {
 				SpaceClientClass *c = Client; shield = percent->Get_Value(DurationClass(c->CurrentTime));  // NAME 1 neutral: a one-letter alias of Client
 			}
 		}
