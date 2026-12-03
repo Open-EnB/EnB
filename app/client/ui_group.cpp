@@ -297,18 +297,18 @@ void UIGroupUnknownE8Class::Build_Formation_Model()
 void UIGroupUnknownE8Class::Highlight_Ship(int index)
 {
 	if (index >= 0 && index < 6 && ShipModels[index] != NULL) {
-		int old = Unknown2C;
-		RenderObjClass *robj;
-		if (old >= 0 && (robj = ShipModels[old].Peek()) != NULL) {
-			if (old == 0) {
-				Unknown_496110(robj, 1.0f, 0.6f, 0.0f);
+		if (Unknown2C >= 0 && ShipModels[Unknown2C] != NULL) {
+			if (Unknown2C == 0) {
+				Unknown_496110(ShipModels[Unknown2C].Peek(), 1.0f, 0.6f, 0.0f);
 			} else {
-				Unknown_496110(robj, 1.0f, 1.0f, 1.0f);
+				Unknown_496110(ShipModels[Unknown2C].Peek(), 1.0f, 1.0f, 1.0f);
 			}
 		}
 		Unknown2C = index;
-		Unknown30 = 2.0f; ShipModels[index].Peek(); ShipModels[index].Peek();
+		Unknown30 = 2.0f;
 	}
+
+
 }
 
 
@@ -728,7 +728,7 @@ void GroupInterface::Unknown_60()
 
 
 // 0x5946D0
-// Exact (attempts.py 0x5946D0), no goto: each break case (11-15, 41-45, 29-33, 35-39) ends with its own sound + 'if (SymbolChatUI) ..' tail (VC6 merges the four into the one after 35-39, 0x594A72; 11-15's SymbolChatUI temporaries leave eax free for case 17-21), the modifier test wraps the body and the sound, case 47 breaks to the return(true) after the switch (0x5950AE, where every return(true) jump goes); case 23-27 plain (three Members[key - 23] reads); case 11-15 index local k (add edi,-0xb); case 47 single-use ClientClass *c; two dead Peek()s in 0x593180 (D272)
+// Exact (attempts.py 0x5946D0), no goto: each break case (11-15, 41-45, 29-33, 35-39) ends with its own sound + 'if (SymbolChatUI) ..' tail (VC6 merges the four into the one after 35-39, 0x594A72; 11-15's SymbolChatUI temporaries leave eax free for case 17-21), the modifier test wraps the body and the sound, case 47 breaks to the return(true) after the switch (0x5950AE, where every return(true) jump goes); case 23-27 plain (three Members[key - 23] reads); case 11-15 index local k (add edi,-0xb); case 47 single-use ClientClass *c; 0x593180 kept out of line by its own statement shape (Unknown2C and ShipModels[Unknown2C] read at each use, no locals; D302 (d), its two dead Peek()s gone)
 bool GroupInterface::Process_Input(int key)
 {
 	SpaceClientClass *sclient = Client->As_Space_Client();	// NAME 2 builder: the space client (As_Space_Client)
@@ -1737,9 +1737,9 @@ void GroupInterface::Unknown_597D10()
 
 // 0x597E40's GroupInfo lookups: auxdata.h's find, NULL unless set (+0x70); the dead Children.size() reads (6 / 4 / 3, D272) spend the
 // inline budget so A's two sites call the find out of line (0x5927E0) and B / C's sites rtti.h's cast (0x598D80) as the client
-template<class C> inline C *Unknown_Group_FieldA(DeltaContainer *root, const AuxDataName &name) { root->Children.size(); root->Children.size(); root->Children.size(); root->Children.size(); root->Children.size(); root->Children.size(); C *t = Unknown_Find_Field<C>(root, name); return((t && t->Is_Valid()) ? t : NULL); }  // NAME 1 neutral [root 2, name 2, t 1]: neutral (D10)
-template<class C> inline C *Unknown_Group_FieldB(DeltaContainer *root, const AuxDataName &name) { root->Children.size(); root->Children.size(); root->Children.size(); root->Children.size(); C *t = Unknown_Find_Field<C>(root, name); return((t && t->Is_Valid()) ? t : NULL); }  // NAME 1 neutral [root 2, name 2, t 1]: neutral (D10)
-template<class C> inline C *Unknown_Group_FieldC(DeltaContainer *root, const AuxDataName &name) { root->Children.size(); root->Children.size(); root->Children.size(); C *t = Unknown_Find_Field<C>(root, name); return((t && t->Is_Valid()) ? t : NULL); }  // NAME 1 neutral [root 2, name 2, t 1]: neutral (D10)
+template<class C> inline C *Unknown_Group_FieldA(DeltaContainer *root, const AuxDataName &name) { root->Children.size(); root->Children.size(); root->Children.size(); root->Children.size(); root->Children.size(); root->Children.size(); C *t = Unknown_Find_Field<C>(root, name); return((t && t->Is_Valid()) ? t : NULL); }	// device (D302): inline-helper + dead-read x6, holds 0x597E40  // NAME 1 neutral [root 2, name 2, t 1]: neutral (D10)
+template<class C> inline C *Unknown_Group_FieldB(DeltaContainer *root, const AuxDataName &name) { root->Children.size(); root->Children.size(); root->Children.size(); root->Children.size(); C *t = Unknown_Find_Field<C>(root, name); return((t && t->Is_Valid()) ? t : NULL); }	// device (D302): inline-helper + dead-read x4, holds 0x597E40  // NAME 1 neutral [root 2, name 2, t 1]: neutral (D10)
+template<class C> inline C *Unknown_Group_FieldC(DeltaContainer *root, const AuxDataName &name) { root->Children.size(); root->Children.size(); root->Children.size(); C *t = Unknown_Find_Field<C>(root, name); return((t && t->Is_Valid()) ? t : NULL); }	// device (D302): inline-helper + dead-read x3, holds 0x597E40  // NAME 1 neutral [root 2, name 2, t 1]: neutral (D10)
 
 
 
@@ -1855,10 +1855,10 @@ void GroupInterface::Unknown_5982A0(int avatar_id)
 	}
 }
 
-template<class C> inline C *Unknown_Group_Find_Set(DeltaContainer *root, const AuxDataName &name) { root->Children.size(); C *t = Unknown_Find_Field<C>(root, name); return((t && t->Is_Valid()) ? t : NULL); }  // NAME 1 neutral [root 2, name 2, t 1]: neutral (D10): auxdata.h's find, NULL unless set (+0x70); the dead read spends the inline budget (0x598370; D130, not the client's code)
+
 
 // 0x598370
-// (its lookup through Unknown_Group_Find_Set: one dead size() read there keeps rtti.h's cast 0x598D80 out of line; 0 or 3+ reads 0.64-0.82)
+// (its lookup through auxdata.h's Unknown_Find_Set_Field: rtti.h's cast 0x598D80 out of line, as the client's; D302 (d): the wrapper with one dead size() read it had held nothing)
 void GroupInterface::Update_Formation_Display()
 {
 	if (!Unknown0F1) {
@@ -1872,7 +1872,7 @@ void GroupInterface::Update_Formation_Display()
 		SpaceClientClass *sclient = Client->As_Space_Client();	// NAME 2 builder: the space client (As_Space_Client)
 		DeltaContainer *aux = sclient->AuxData;
 		if (aux) {
-			DeltaGroupInfoClass *group = Unknown_Group_Find_Set<DeltaGroupInfoClass>(aux, "GroupInfo");
+			DeltaGroupInfoClass *group = Unknown_Find_Set_Field<DeltaGroupInfoClass>(aux, "GroupInfo");	// NAME 2 builder: the GroupInfo field (set)
 			if (group) {
 				for (unsigned int i = 0; i < Members.size(); i++) {
 					Members[i]->Unknown18 = ((DeltaGroupMember *)group->Members.Children[i])->Position.Value;
@@ -1928,7 +1928,7 @@ void GroupInterface::Remove_Control_Keys(ControlKeysManager *manager)
 **	  0x596770 (1260-1266; not exact), 0x596DB0, 0x596E20 (1388, 1391; not exact), 0x597000, 0x597080, 0x597200, 0x597310 (not exact),
 **	  0x5975D0, 0x597650 (not exact), the ClientGroupEvent emitters 0x597820 / 0x5978A0 / 0x597920 (1594),
 **	  the GroupInfo tests 0x5979A0 / 0x597A60, 0x597B00 (1652, 1655), 0x597B70 (1665, 1668),
-**	  0x597BF0, 0x597D10 (1714), 0x597E40 (1753, 1756; not exact, D130), 0x5981B0, 0x598200, 0x5982A0, 0x598370 (its find through a wrapper with one dead read), the control keys
+**	  0x597BF0, 0x597D10 (1714), 0x597E40 (1753, 1756; not exact, D130), 0x5981B0, 0x598200, 0x5982A0, 0x598370 (its find through auxdata.h's Unknown_Find_Set_Field), the control keys
 **	  0x5985A0 (1891) / 0x598720 (1902).
 **	All of the window's functions are written; 0x5927E0 is auxdata.h's find out of line (a COMDAT
 **	this file's 0x592C50, 0x596770 and 0x597E40 call, and the object before it, 0x591C30).
