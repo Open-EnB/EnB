@@ -363,7 +363,7 @@ SpaceClientClass::SpaceClientClass(ClientTaskClass *task) :
 	EnvironmentMapManager = new EnvMapManagerClass;
 	ProjDecalManager = new ProjDecalManagerClass;
 	WWAudioClass::Get_Instance()->m_Unknown19A5 = true;
-	Unknown119C.size();		// dead: keeps the string's _Tidy out of line, as the client has it (D40's lever)
+
 }
 
 
@@ -439,14 +439,14 @@ void SpaceClientClass::Init()
 	MainView->Init_Interface();
 	LoadingView = new LoadingViewClass(Task);
 	LoadingView->Init();
-	EnvironmentMapManager->Load("envmaps.ini");
+	Peek_Environment_Map_Manager()->Load("envmaps.ini");
 	Unknown1358 = new MenuViewClass(Task);
 	Unknown1358->Init();
 	Unknown1358->Init_Interface();
 	Unknown129C = Create_NEW(new SpaceTalkTreeInterface(this));
 	Unknown129C->Unknown_54();
 	Unknown129C->Unknown_7C(MainView, 0);
-	Set_Current_Talk_Tree(Unknown129C); Unknown129C.Peek(); Unknown129C.Peek(); Unknown129C.Peek(); Unknown129C.Peek(); Unknown129C.Peek(); Unknown129C.Peek(); Unknown129C.Peek(); Unknown129C.Peek(); Unknown129C.Peek();	// dead reads (D272): the site's nested budget, so the converting operator= 0x758970 stays out of line in 0x74C9D0's else branch as the client's call at 0x74165B
+	Set_Current_Talk_Tree(Unknown129C); Unknown129C.Peek(); Unknown129C.Peek(); Unknown129C.Peek(); Unknown129C.Peek();	// device (D302): dead-read x4, holds 0x741180 (the site's nested budget, so the converting operator= 0x758970 stays out of line in 0x74C9D0's else branch as the client's call at 0x74165B; the getters Peek_Environment_Map_Manager() and Get_Player_Chase_Camera_Module() above spend the rest, was nine reads)
 
 
 
@@ -459,7 +459,7 @@ void SpaceClientClass::Init()
 	camera->Release_Ref();
 
 	CameraManager = new CameraManagerClass(this);
-	CameraModuleClass::Get_Signal_Map().connect((CameraModuleClass *)CameraManager->ChaseModule, this, &SpaceClientClass::Unknown_744E50);	// the typed connect: the client takes the sender (ebx) and the member pointer (edi:ebp) before calling Get_Signal_Map
+	CameraModuleClass::Get_Signal_Map().connect((CameraModuleClass *)CameraManager->Get_Player_Chase_Camera_Module(), this, &SpaceClientClass::Unknown_744E50);	// the typed connect: the client takes the sender (ebx) and the member pointer (edi:ebp) before calling Get_Signal_Map
 
 
 	if (OptionManagerClass::Instance->Get_Bool("Bridge_Mode")) {
@@ -621,7 +621,7 @@ void SpaceClientClass::Shutdown()
 	Font = NULL;
 	delete Text;
 	Text = NULL;
-	PxProcessList::Pop(); (void)(Unknown1374 + 100); (void)(Unknown1374 + 101); (void)(Unknown1374 + 102); (void)(Unknown1374 + 103); (void)(Unknown1374 + 104); (void)(Unknown1374 + 105); (void)(Unknown1374 + 106); (void)(Unknown1374 + 107); (void)(Unknown1374 + 108); (void)(Unknown1374 + 109); (void)(Unknown1374 + 110); (void)(Unknown1374 + 111);	// dead sums (D272): grow the pool so the +0x133C loop inlines its element destructor
+	PxProcessList::Pop(); (void)(Unknown1374 + 100); (void)(Unknown1374 + 101); (void)(Unknown1374 + 102); (void)(Unknown1374 + 103); (void)(Unknown1374 + 104); (void)(Unknown1374 + 105); (void)(Unknown1374 + 106); (void)(Unknown1374 + 107); (void)(Unknown1374 + 108); (void)(Unknown1374 + 109); (void)(Unknown1374 + 110); (void)(Unknown1374 + 111);	// device (D302): dead-read x12, holds 0x741BB0 (dead sums: they grow the pool so the +0x133C loop inlines its element destructor; the getters Get_Galaxy_Map / Get_Player_Chase_Camera_Module change nothing, Peek_Environment_Map_Manager costs rows)
 }
 
 // 0x742530
@@ -740,7 +740,7 @@ void SpaceClientClass::Select_Self() {
 	Unknown_744C10(); }
 // The packet is a temporary (a named local cost 6 rows); the avatar id through Get_Avatar_ID() gives the client's eax for the button > 1 call's table
 // 0x7429B0 (Do_Frame, after the lost-connection check: the reset-ship question; out of line as the client has it)
-#pragma auto_inline(off)
+
 void SpaceClientClass::Unknown_7429B0()
 {
 	if (Unknown1378 == 1) {
@@ -767,7 +767,7 @@ void SpaceClientClass::Unknown_7429B0()
 		}
 	}
 }
-#pragma auto_inline(on)
+
 
 
 
@@ -1046,7 +1046,7 @@ void SpaceClientClass::Process_AI()
 
 
 
-#pragma auto_inline(off)	// the client calls 0x743380 from Do_Frame
+#pragma auto_inline(off)	// device (D302): auto-inline, holds 0x742B60 (the client calls 0x743380 from Do_Frame)
 // 0x743380 (Do_Frame without the +0x1278 gadget source: the input queue's event to the dispatchers, then the
 // scripted movie view or the key handler 0x7436A0)
 void SpaceClientClass::Unknown_743380(KernelEventClass *event)
@@ -1292,7 +1292,7 @@ bool SpaceClientClass::Unknown_7436A0(KernelEventClass event)
 
 
 #include "dx8renderer.h"
-// NOT EXACT: inline budget (masked residue 42, was 132): the third list through the Unknown_Delete_Records layer, the hash_map loop's postfix it++ (prefix ++ 0x757680 out of line) and a dead size() after clear() (D272: hashtable::clear 0x757700 out of line) give the client's calls; left: the objects' Next_Valid, inline in the client, is called here (the effects' 0x7559E0 is called on both sides); attempts.py show 0x745750
+// NOT EXACT: inline budget (masked residue 42, was 132): the third list through the Unknown_Delete_Records layer and the hash_map loop's postfix it++ (prefix ++ 0x757680 out of line) give the client's calls (hashtable::clear 0x757700 out of line as the client's, no dead read needed); left: the objects' Next_Valid, inline in the client, is called here (the effects' 0x7559E0 is called on both sides); attempts.py show 0x745750
 // 0x745750 (SERVER_HANDOFF 58: the sector's objects, effects and third-list records go, then the +0x1394 values)
 // 0x745750's third list (the client calls its Remove 0x7572E0 and GenericList::First_Valid 0x71BCC0 out of line there, as in Process_AI 0x744260: a layer)
 template<class T, class U, int N> inline void Unknown_Delete_Records(HashListClass<T, U, N> &list)	// NAME 1: neutral (D10)
@@ -1337,7 +1337,7 @@ void SpaceClientClass::Unknown_745750()
 		}
 	}
 	Unknown1394.clear();
-	Unknown1394.size();
+
 }
 
 
@@ -4258,16 +4258,16 @@ void SpaceClientClass::Unknown_74C370(RefCountClass *object)
 		object->Add_Ref();
 	}
 }
-// Exact with two dead reads after operator[] (D130, not the client's): they take its nested budget, so resize 0x759660, the node allocator 0x759030 and the second bucket count go out of line as the client's
-#pragma auto_inline(off)	// 0x74C3B0 (out of line in 0x7511A0, as the client has it)
+// The avatar's description through AvatarClass::Get_Desc() (avatar.h's getter) takes operator[]'s nested budget, so resize 0x759660, the node allocator 0x759030 and the second bucket count go out of line as the client's
+// 0x74C3B0 (out of line in 0x7511A0, as the client has it)
 void SpaceClientClass::Unknown_74C3B0(int game_id, AvatarDescriptionClass &desc)
 {
 	if (Unknown1394.find(game_id) != Unknown1394.end()) return;
 	AvatarClass *object = new AvatarClass(&desc, false, false, NULL);
-	Unknown1394[game_id] = object; Unknown1394.size();	// (dead, D130)
-	if (Get_Avatar_ID() == (unsigned)game_id) Bridge->Set_Avatar(&object->Desc);
+	Unknown1394[game_id] = object;
+	if (Get_Avatar_ID() == (unsigned)game_id) Bridge->Set_Avatar(object->Get_Desc());
 }
-#pragma auto_inline(on)
+
 // 0x74C530 (cpacket.cpp: REMOVE 7 passes the GameID; ui_starbase): the id's avatar object removed, released and
 // taken out of +0x1394
 void SpaceClientClass::Unknown_74C530(unsigned id)
@@ -4322,7 +4322,7 @@ AvatarClass *SpaceClientClass::Unknown_74C840(unsigned id)
 AvatarClass *SpaceClientClass::Unknown_74C8D0(const char *name) {
 	ClientObjectClass *object = Find_Object(name);
 	if (object) return(Unknown_74C840(object->GameID));
-	return(NULL); Unknown1394.size(); }	// (dead, D130)
+	return(NULL); Unknown1394.size(); }	// device (D302): dead-read, holds 0x74C8D0 (Get_Game_ID() and 0x74C840's maps through Peek_Environment_Map_Manager() do not stand for it)
 
 // 0x74C960
 int *SpaceClientClass::Unknown_74C960(unsigned id)
@@ -4496,7 +4496,7 @@ bool SpaceClientClass::Is_Group_Leader()
 	return(group && group->Is_Valid() && group->IsGroupLeader.Value);
 }
 
-// 0x744560: the client calls UnknownRTTIClass<DeltaTemplateClass<int> >::Cast out of line in auxdata.h's Unknown_Find_Field: twelve dead Get_Avatar_ID() reads at the end (D272; exact from 11 to 13)
+// 0x744560: the client calls UnknownRTTIClass<DeltaTemplateClass<int> >::Cast out of line in auxdata.h's Unknown_Find_Field, reached through its set find Unknown_Find_Set_Field (exact with two to four dead reads after it; twelve over the plain find)
 #include "..\packets\pkuitrigger.h"						// UiTriggerPacketClass (UI_TRIGGER 101): 0x744560 (defined here, after auxdata.h: Unknown_Find_Field)
 
 // 0x744560 (ui_cpit.cpp: 11 when the hulk is let in, 12 when it goes): a UI_TRIGGER packet with the avatar's id
@@ -4504,10 +4504,10 @@ bool SpaceClientClass::Is_Group_Leader()
 void SpaceClientClass::Unknown_744560(int arg)
 {
 	AuxDataName name("ClientSendUITriggers");
-	DeltaTemplateClass<int> *t = Unknown_Find_Field<DeltaTemplateClass<int> >((DeltaContainer *)AuxData, name);
-	if (t && t->Is_Valid() && t->Value > 0) {
+	DeltaTemplateClass<int> *t = Unknown_Find_Set_Field<DeltaTemplateClass<int> >((DeltaContainer *)AuxData, name);	// NAME 1 neutral: the ClientSendUITriggers field (a filler name)
+	if (t && t->Value > 0) {
 		Send_Packet(&UITriggerPacketClass(Get_Avatar_ID(), arg));
-	}	Get_Avatar_ID();Get_Avatar_ID();Get_Avatar_ID();Get_Avatar_ID();Get_Avatar_ID();Get_Avatar_ID();Get_Avatar_ID();Get_Avatar_ID();Get_Avatar_ID();Get_Avatar_ID();Get_Avatar_ID();Get_Avatar_ID();
+	}	Get_Avatar_ID();Get_Avatar_ID();	// device (D302): dead-read x2, holds 0x744560
 }
 
 
@@ -4623,14 +4623,14 @@ void SpaceClientClass::Unknown_74D990(int color, char *text, int a)
 // active, else 0x81C1F0); type 4 is dropped while the window is active, type 3 while it is not; a type of
 // 0xB03208's table asks for the members again ('/gc list all', 0x81BF40)
 static const int Unknown_B03208[] = { 69, 72, 76, 97, 119, 120 };	// NAME 1: neutral (D10): the guild messages that change the member list
-static inline void Unknown_Clear_Lines(std::vector<std::string> &lines) { lines.clear(); }	// NAME 1 [Unknown_Clear_Lines, lines]: neutral (D10): the client's erase call sits one inline layer down
+
 void SpaceClientClass::Unknown_74DFF0(int color, const char *text, int message_type, int arg)
 {
 	bool to_guild = false;
 	std::vector<std::string> lines;
-	Unknown_Clear_Lines(lines);
+	lines.clear();	// (the windows' Is_Active() tests below spend what an inline layer here did: the client's erase call out of line)
 	UIGuildClass *guild = NULL;
-	if (ChatPanel && (guild = ChatPanel->UnknownE0) != NULL && guild->Active) {
+	if (ChatPanel && (guild = ChatPanel->UnknownE0) != NULL && guild->Is_Active()) {
 		if (message_type == 3 || message_type == 2) to_guild = true;
 		if (message_type == 4) return;
 	} else if (message_type == 3) {
@@ -4658,7 +4658,7 @@ void SpaceClientClass::Unknown_74DFF0(int color, const char *text, int message_t
 		if (message_type == 3) {
 			guild->Unknown_81C380(lines);
 		} else if (message_type == 2) {
-			if (((InterfaceClass *)guild->GuildListWindow.Peek())->Active) guild->Add_List_Lines(lines);	// (ui_guild_list.h not included: it brings ui_chat_panel.h)
+			if (((InterfaceClass *)guild->GuildListWindow.Peek())->Is_Active()) guild->Add_List_Lines(lines);	// (ui_guild_list.h not included: it brings ui_chat_panel.h)
 			else guild->Set_List_Lines(lines);
 		}
 	} else if (ChatPanel) {
@@ -5175,7 +5175,7 @@ void SpaceClientClass::Unknown_750260(bool reset)
 
 
 
-// The chat panel in a named local tested before the queues are taken (the client's [esp+0x18]); the dead timedlist.size() after the erase sends erase out of line as the client's (D272), Get_Avatar_ID() gives the client's eax / slots
+// The chat panel in a named local tested before the queues are taken (the client's [esp+0x18]); Get_Avatar_ID() gives the client's eax / slots
 // 0x750800 (the chat panel's 0x563280, its message button): yes to the oldest type 1 offer, then the button goes
 void SpaceClientClass::Unknown_750800()
 {
@@ -5188,7 +5188,7 @@ void SpaceClientClass::Unknown_750800()
 			std::deque<int>::iterator it = std::find(timedlist.begin(), timedlist.end(), id);
 			if (it != timedlist.end()) {
 				timedlist.erase(it);
-			} (void)timedlist.size();
+			}
 			Send_Packet(&ConfirmedActionResponsePacket(Get_Avatar_ID(), id, true));
 		}
 		panel->Show_Message_Button(0, NULL);
@@ -5472,7 +5472,7 @@ void SpaceClientClass::Unknown_7518A0()
 		}
 	}
 }
-#pragma auto_inline(off)	// the client calls 0x7555B0 from Shutdown
+#pragma auto_inline(off)	// device (D302): auto-inline, holds 0x741BB0 (the client calls 0x7555B0 from Shutdown)
 // 0x7555B0 (Shutdown): deletes the roots 0x7518A0 made
 void SpaceClientClass::Unknown_7555B0()
 {
@@ -5893,7 +5893,7 @@ void SpaceClientClass::Unknown_74BA30(bool request, int starbase_id, int mode)
 
 // @0x744240 (ret 0x10: the event by value, nothing done; placed here, after the file's notes). Do_Frame calls it:
 // auto_inline(off), as the client keeps the call (defined in this file it is inlined away, Do_Frame loses its match)
-#pragma auto_inline(off)
+#pragma auto_inline(off)	// device (D302): auto-inline, holds 0x742B60
 void SpaceClientClass::Unknown_744240(KernelEventClass event)
 {
 }
