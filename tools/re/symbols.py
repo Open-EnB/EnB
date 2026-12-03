@@ -205,11 +205,13 @@ def main(argv=None):
         print(f'rejected 0x{addr:06X} {sym}: our vtable has {n} slots, the client\'s with it in slot 0 {got} (SY1)')
     rejected = {(addr, sym) for addr, sym, _, _ in rejected}
     at = {}
+    exact_at = set()   # every exact address, `_$E` initialisers too (put skips their names)
     for r in results:
         if r['status'] == 'exact':
             addr = int(r['addresses'][0], 16)
             if (addr, r['symbol']) in rejected:
                 continue
+            exact_at.add(addr)
             at.setdefault(addr, set()).add(r['symbol'])
             put(addr, r['symbol'], 'function', 'exact', r['length'])
             known.setdefault(r['symbol'], addr)
@@ -279,7 +281,9 @@ def main(argv=None):
     # 4. string-anchored
     try:
         for m in json.load(open(os.path.join(DATA, 'funcmatch.json'))):
-            if m['confidence'] in ('high', 'medium'):
+            if m['confidence'] in ('high', 'medium') and int(m['client'], 16) not in exact_at:
+                # an address the objects match exactly is theirs even when put() skips the name (`_$E`:
+                # 0xA049C0 is definitionmgr's initialiser, not DefinitionMgrClass::Name; D242)
                 put(int(m['client'], 16), m['function'], 'function', 'strings')
     except OSError:
         pass
@@ -291,7 +295,7 @@ def main(argv=None):
 
 def slot_count_rejects(img, thunks, results, tables):
     """SY1 (D173's lead): [(address, symbol, our slot counts, the client's)] of the exact `??_G` / `??_E` names
-    whose address is slot 0 of client vtables none of which has as many slots as one of the class's own `??_7`
+    whose address is slot 0 of client vtables all shorter than every `??_7` of the class
     (aux_roots' `??_G KVAccessorClass<UnknownB016DCType>` 0x723AB0: slot 0 of 0xB02C84, 2 slots, where our
     table has 4; its body is 0x4B2AA0). A name with no client vtable at its address, or no table of ours, stays."""
     from objmatch import _client_vtable_slots
@@ -310,7 +314,9 @@ def slot_count_rejects(img, thunks, results, tables):
             continue
         addr = int(r['addresses'][0], 16)
         got = {vt['len'][V] for V, off in vt['at'].get(addr, ()) if off == 0}
-        if got and not got & own[cls]:
+        # the client's length runs to the next stored table, so it can only overcount (an unstored table, data
+        # after it): a client table shorter than every table of ours is the one safe disagreement
+        if got and max(got) < min(own[cls]):
             out.append((addr, sym, sorted(own[cls]), sorted(got)))
     return out
 
