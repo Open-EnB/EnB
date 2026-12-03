@@ -1,8 +1,11 @@
 """budgetdev.py's scan on fixtures, no VM (python -m unittest tools/re/test_budgetdev.py, or run it)."""
+import json
 import os
+import subprocess
 import sys
 import tempfile
 import unittest
+import warnings
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
@@ -122,6 +125,215 @@ class ScanTest(unittest.TestCase):
         self.assertEqual(B.address_of(f, lines, {0x401000, 0x402000})[0], 0x402000)
         lines[0] = '// what it does (0x403000 calls it)'
         self.assertEqual(B.address_of(f, lines, {0x401000, 0x403000})[0], 0x401000)
+
+
+SRC2 = '\n'.join([
+    '#define READ_C(x) (x = c)',                                                     # 1
+    'static inline int Layer(int v) { return(v + 1); }',                              # 2
+    'static int Twice(int v) { return(Layer(v) * 2); }',                              # 3
+    'struct Local { static int Count() { return(1); } };',                            # 4
+    '// 0x401000',                                                                     # 5
+    'void A::f(int x)',                                                                # 6
+    '{',                                                                               # 7
+    '\tbool found = false;\t// device (D302): dead-store, holds 0x401100',             # 8
+    '\tint sum = 0; int value = x; unsigned int c;',                                  # 9
+    '\tstruct { int n; } s; s.n = 1;',                                                # 10
+    '\tDo(x, (List.size(), x));',                                                     # 11
+    '\tName.max_size(), sum += value++;',                                             # 12
+    '\tif (x) found = true;',                                                         # 13
+    '\tREAD_C(x); Use(sum); Call(x, List.size());',                                   # 14
+    '}',                                                                               # 15
+    '#pragma inline_depth(0)\t// 0x401200 out of line',                               # 16
+    '// 0x401100',                                                                     # 17
+    'int B::g()',                                                                      # 18
+    '{',                                                                               # 19
+    '\treturn(Twice(3));',                                                            # 20
+    '}',                                                                               # 21
+    '#pragma inline_depth()',                                                          # 22
+    '// 0x401300',                                                                     # 23
+    'void C::h()',                                                                     # 24
+    '{',                                                                               # 25
+    '\tGo();\t// device (D302): invented layer, holds 0x401300',                      # 26
+    '}',                                                                               # 27
+]) + '\n'
+KNOWN2 = {0x401000, 0x401100, 0x401200, 0x401300}
+
+
+def write(text, name='c.cpp'):
+    td = tempfile.mkdtemp(prefix='budgetdev_')
+    p = os.path.join(td, name)
+    with open(p, 'w', newline='\n') as f:
+        f.write(text)
+    return p
+
+
+def read_json(p):
+    with open(p, encoding='utf-8') as f:
+        return json.load(f)
+
+
+def write_json(p, d):
+    with open(p, 'w', encoding='utf-8') as f:
+        json.dump(d, f)
+
+
+class NewKindsTest(unittest.TestCase):
+    def setUp(self):
+        self.rows = B.scan_file(write(SRC2), 'app/c.cpp', KNOWN2, {0x401000, 0x401100}, {})
+
+    def kind(self, k):
+        return [r for r in self.rows if r['kind'] == k]
+
+    def test_comma_and_max_size_dead_reads(self):
+        dead = self.kind('dead-read')
+        self.assertEqual(len(dead), 1)
+        self.assertEqual(dead[0]['items'], ['List.size(),', 'Name.max_size(),'])      # not Call's argument
+        self.assertIn('comma accessor size', dead[0]['found'])
+        text, forms = B.forms_of_text(SRC2, self.rows)
+        new = forms[next(n for n in forms if 'deadread' in n)][1].splitlines()
+        self.assertEqual(new[10], '\tDo(x, (x));')
+        self.assertEqual(new[11], '\tsum += value++;')
+
+    def test_dead_store(self):
+        st = self.kind('dead-store')
+        self.assertEqual([r['items'][0] for r in st], ['found'])   # not value++ (read), c (a macro), s.n (a member)
+        self.assertEqual(st[0]['lines'], [8, 13])
+        self.assertEqual(len(st[0]['spans']), 2)                   # constants, whole statements: removable
+        new = B.without(SRC2, st[0]['spans']).splitlines()
+        self.assertEqual((new[7].strip(), new[12]), ('// device (D302): dead-store, holds 0x401100', '\tif (x) ;'))
+        self.assertEqual(st[0]['marked'], {'kind': 'dead-store', 'holds': ['0x401100'], 'lines': [8]})
+
+    def test_inline_depth_and_helpers(self):
+        idp = self.kind('inline-depth')
+        self.assertEqual([(r['address'], r['lines']) for r in idp], [('0x401100', [16, 22])])
+        self.assertEqual(idp[0]['held'], ['0x401100', '0x401200'])   # the wrapped function, the comment's address
+        hs = {r['function']: r for r in self.kind('inline-helper')}
+        self.assertEqual(sorted(hs), ['Layer', 'Twice'])              # not the local struct's static member
+        self.assertIn('static in a .cpp', hs['Twice']['found'])
+        self.assertEqual(hs['Layer']['held'], ['0x401100'])           # through Twice (no address)
+
+    def test_mark_without_a_device_is_a_row(self):
+        r = next(r for r in self.rows if r['found'] == 'comment: D302 mark')
+        self.assertEqual((r['kind'], r['address'], r['held']), ('inline-layer', '0x401300', ['0x401300']))
+        self.assertEqual(B.mark_kind('dead find'), 'dead-read')
+        self.assertEqual(B.mark_kind('auto_inline(off)'), 'auto-inline')
+        self.assertEqual(B.marks_of('x; // device (D302): dead-read, holds 0x63AC60 (two, swept from 0x111111)'),
+                         [('dead-read', ['0x63AC60'])])          # the run of addresses only, not the note's
+        self.assertEqual(B.marks_of('// device (D302): auto_inline(off), holds 0x5B2F20 and 0x5B3000; why'),
+                         [('auto_inline(off)', ['0x5B2F20', '0x5B3000'])])
+        # a mark's addresses name the functions held, never the definition the mark sits on
+        lines = ['inline int K::Kind() { return(1); }\t// device (D302): inline-helper, holds 0x401000']
+        self.assertIsNone(B.address_of({'header_line': 1, 'body_line': 1, 'name': 'K::Kind'}, lines, {0x401000})[0])
+
+    def test_layer_index_across_files(self):
+        hdr = 'class K { public: inline int Peek_Thing() { return(1); } };\n'
+        user = '// 0x402000\nint D::u()\n{\n\treturn(k.Peek_Thing());\n}\n'
+        sink, rows = {}, []
+        rows += B.scan_text(hdr, 'app/k.h', {0x402000}, set(), {}, sink=sink)
+        rows += B.scan_text(user, 'app/d.cpp', {0x402000}, set(), {}, sink=sink)
+        rows.append({'kind': 'inline-layer', 'file': 'app/k.h', 'function': 'K::Peek_Thing', 'address': None,
+                     'lines': [1], 'source': 'x', 'found': 'comment'})
+        B.index_layers(rows, sink)
+        self.assertEqual(rows[-1]['held'], ['0x402000'])
+        self.assertEqual(B.held_index(rows), {'0x402000': ['inline-layer app/k.h:1 K::Peek_Thing']})
+
+
+class RegisterTest(unittest.TestCase):
+    def setUp(self):
+        self.td = tempfile.mkdtemp(prefix='budgetdev_reg_')
+        self.saved = (B.WORK, B.OUT_JSON, B.OUT_MD, B.ROOT, dict(B._CTX))
+        B.WORK = os.path.join(self.td, 'work')
+        B.OUT_JSON = os.path.join(self.td, 'reg.json')
+        B.OUT_MD = os.path.join(self.td, 'reg.md')
+        B.ROOT = self.td
+        B._CTX.clear()
+        B._CTX.update({'known': {0x401000, 0x401100, 0x401200, 0x401300}, 'sizes': {}, 'led': {}, 'allexact': set()})
+        warnings.simplefilter('ignore', ResourceWarning)      # the tool's own one-shot json loads
+
+    def tearDown(self):
+        B.WORK, B.OUT_JSON, B.OUT_MD, B.ROOT, ctx = self.saved
+        B._CTX.clear()
+        B._CTX.update(ctx)
+
+    def test_bare_scan_keeps_the_register_measures(self):
+        os.makedirs(os.path.join(self.td, 'app'))
+        p = os.path.join(self.td, 'app', 'a.cpp')
+        with open(p, 'w', newline='\n') as f:
+            f.write(SRC)
+        rows = B.scan_file(p, 'app/a.cpp', B._CTX['known'], set(), {})
+        dead = dict(next(r for r in rows if r['kind'] == 'dead-read'))
+        dead['lines'] = [99]                                  # measured when the read sat elsewhere: the text matches
+        dead['measure'] = {'verdict': 'holds', 'lost': ['0x401000'], 'lost_ledger': ['0x401000']}
+        write_json(B.OUT_JSON, {'rows': [dead]})
+        os.makedirs(B.WORK)
+        write_json(os.path.join(B.WORK, 'scan.json'), {'rows': rows})
+        B.cmd_table(None)
+        got = read_json(B.OUT_JSON)
+        m = [r for r in got['rows'] if r.get('measure')]
+        self.assertEqual([(r['kind'], r['lines'][0], r['measure']['verdict']) for r in m], [('dead-read', 8, 'holds')])
+        self.assertIn('0x401300', got['held_index'])          # the auto_inline pair's caller and the helper's
+        # a device whose text changed loses its measurement
+        dead['source'] = 'List.size()'
+        write_json(B.OUT_JSON, {'rows': [dead]})
+        B.cmd_table(None)
+        self.assertFalse([r for r in read_json(B.OUT_JSON)['rows'] if r.get('measure')])
+
+    def test_refresh_relocates_stale_spans(self):
+        os.makedirs(os.path.join(self.td, 'app'))
+        p = os.path.join(self.td, 'app', 'a.cpp')
+        with open(p, 'w', newline='\n') as f:
+            f.write(SRC)
+        scan = {'rows': B.scan_file(p, 'app/a.cpp', B._CTX['known'], set(), {})}
+        with open(p, 'w', newline='\n') as f:                 # a source edit above the devices
+            f.write('// a new first line, longer than before\n' + SRC)
+        self.assertGreater(B.refresh(scan, ['app/a.cpp']), 0)
+        with open(p) as f:
+            text = f.read()
+        dead = next(r for r in scan['rows'] if r['kind'] == 'dead-read')
+        self.assertEqual([text[a:b] for a, b in dead['spans']][0], 'List.size();')
+        self.assertEqual(B.refresh(scan, ['app/a.cpp']), 0)    # nothing moved now
+
+
+class CheckTest(unittest.TestCase):
+    OLD = '// 0x401000\nvoid A::f()\n{\n\tList.size(); Go();\n}\n'
+
+    def items(self, text):
+        return B.scan_text(text, 'app/a.cpp', {0x401000}, set(), {})
+
+    def test_added_moved_recounted(self):
+        old = self.items(self.OLD)
+        self.assertEqual(B.added_devices(old, self.items(self.OLD.replace('Go();', 'Go();\n')), B.CHECK_FAIL), [])
+        self.assertEqual(B.added_devices(old, self.items(self.OLD.replace('\tList.size(); Go();', '\tGo();')),
+                                         B.CHECK_FAIL), [])                                   # removed: fine
+        self.assertEqual(B.added_devices(old, self.items(self.OLD.replace('Go();', 'Go(); List.size();')),
+                                         B.CHECK_FAIL)[0][:5], ('dead-read', 'app/a.cpp', '0x401000', 'List.size();', 1))
+        new = self.items(self.OLD.replace('Go();', 'Go(); bool b = false; b = true;\n#pragma auto_inline(off)'))
+        self.assertEqual(sorted(d[0] for d in B.added_devices(old, new, B.CHECK_FAIL)), ['auto-inline', 'dead-store'])
+
+    def test_check_on_a_git_repo(self):
+        td = tempfile.mkdtemp(prefix='budgetdev_git_')
+        run = lambda *a: subprocess.run(['git', '-C', td] + list(a), check=True, capture_output=True)  # noqa: E731
+        run('init', '-q')
+        run('config', 'user.email', 't@example.invalid')
+        run('config', 'user.name', 't')
+        os.makedirs(os.path.join(td, 'app'))
+        p = os.path.join(td, 'app', 'a.cpp')
+        with open(p, 'w', newline='\n') as f:
+            f.write(self.OLD)
+        run('add', 'app/a.cpp')
+        run('commit', '-qm', 'a')
+        saved = dict(B._CTX)
+        B._CTX.update({'known': {0x401000}, 'sizes': {}, 'led': {}, 'allexact': set()})
+        try:
+            with open(p, 'w', newline='\n') as f:
+                f.write(self.OLD.replace('Go();', 'Go(); Name.c_str();'))
+            self.assertEqual(B.main(['check', '--since', 'HEAD', '--repo', td]), 1)
+            with open(p, 'w', newline='\n') as f:
+                f.write(self.OLD.replace('List.size(); ', ''))
+            self.assertEqual(B.main(['check', '--since', 'HEAD', '--repo', td]), 0)
+        finally:
+            B._CTX.clear()
+            B._CTX.update(saved)
 
 
 if __name__ == '__main__':

@@ -298,7 +298,7 @@ def cmd_workaround(a):
 
 # ---------------------------------------------------------------- (2b) budget-held
 
-BUDGET_KINDS = ('dead-read', 'auto-inline')
+BUDGET_KINDS = ('dead-read', 'dead-store', 'auto-inline', 'inline-depth')     # budgetdev.py's measurable kinds
 
 
 def budget_rows(state, table):
