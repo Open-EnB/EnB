@@ -42,6 +42,18 @@ FIX = os.environ.get('BEHAUDIT_FIXTURES') or next(
 # renamed in a temporary copy (a COFF string table rewrite) instead of rebuilding the pre-fix objects.
 FIXTURE_RENAMES = {'UITalkTreeSpaceClass': 'SpaceTalkTreeInterface', 'UITalkTreeClass': 'TalkTreeInterface',
                    'SClient': 'SpaceClientClass',
+                   # the aux classes (R2, run 2026-12-03-day; AX's S3)
+                   'DeltaTemplateClass': 'DeltaTemplate', 'DeltaArrayClass': 'DeltaArray',
+                   'DeltaShipClass': 'ShipAuxDataClass', 'DeltaPlayerClass': 'PlayerAuxDataClass',
+                   'DeltaPlanetClass': 'PlanetAuxDataClass', 'DeltaHulkClass': 'HulkAuxDataClass',
+                   'DeltaLightClass': 'LightAuxDataClass', 'DeltaHarvestableClass': 'HarvestableAuxDataClass',
+                   'DeltaComponentClass': 'ComponentAuxDataClass', 'DeltaStargateClass': 'GateAuxDataClass',
+                   'DeltaDecorationClass': 'DecoAuxDataClass', 'DeltaHullClass': 'HullPreviewAuxDataClass',
+                   'DeltaManufacturingLabClass': 'ManufacturingLabAuxData', 'DeltaCategoryClass': 'ItemCategoryData',
+                   'DeltaSubCategoryClass': 'ItemSubcategoryData', 'DeltaItemClass': 'DeltaItemContainer',
+                   'DeltaEffectClass': 'DeltaItemEffectContainer', 'DeltaElementClass': 'DeltaBuffElementContainer',
+                   'DeltaShakeClass': 'DeltaShakeContainer', 'DeltaRPGInfoClass': 'DeltaRPGContainer',
+                   'DeltaGroupInfoClass': 'DeltaGroupContainer', 'DeltaReputationClass': 'DeltaReputationContainer',
                    # member renames since (an 'Old@Class' key: the old class name, the new qualified name)
                    'Unknown_58@UIPTMisClass': 'Activate@UIPTMisClass',          # 0x5DED10 (D292)
                    'Unknown_34@SClient': 'Handle_Command@SpaceClientClass'}     # 0x74ABC0 (R6 2026-11-28)

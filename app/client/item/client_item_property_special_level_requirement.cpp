@@ -96,13 +96,13 @@ bool ClientItemPropertySpecialLevelRequirementClass::Is_Usable()
 
 	if (Kind == KIND_TOTAL) {
 		AuxDataName name("RPGInfo");
-		DeltaRPGInfoClass *rpg_aux_data = Unknown_Find_Set_Field<DeltaRPGInfoClass>(aux_data, name);	// NAME 2 builder
+		DeltaRPGContainer *rpg_aux_data = Unknown_Find_Set_Field<DeltaRPGContainer>(aux_data, name);	// NAME 2 builder
 
 		FAIL_IF(!rpg_aux_data) return(false);
 	} else {
 		std::string field = std::string("RPGInfo.") + Kind_Name(Kind) + "Level";
 		AuxDataName name(field.c_str());
-		DeltaTemplateClass<int> *level_aux_data = Unknown_Find_Set_Field<DeltaTemplateClass<int> >(aux_data, name);	// NAME 2 builder
+		DeltaTemplate<int> *level_aux_data = Unknown_Find_Set_Field<DeltaTemplate<int> >(aux_data, name);	// NAME 2 builder
 
 
 
@@ -126,5 +126,5 @@ bool ClientItemPropertySpecialLevelRequirementClass::Is_Usable()
 **	destructors 0x530A80 / 0x530A50, the table's slots 0x530AA0 (Get_Lines) and 0x531080 (Is_Usable: FAIL_IFs at
 **	lines 95, 101 and 113; for the total level only RPGInfo is looked for), and what the compiler emits for them:
 **	Create_NEW<ClientItemPropertySpecialLevelRequirementClass> 0x531430, auxdata.h's Unknown_Find_Field 0x5314D0 and
-**	UnknownRTTIClass<DeltaTemplateClass<int> >::Cast 0x531590 out of line. NAME 1 [Kind_Name]: what it returns.
+**	UnknownRTTIClass<DeltaTemplate<int> >::Cast 0x531590 out of line. NAME 1 [Kind_Name]: what it returns.
 */

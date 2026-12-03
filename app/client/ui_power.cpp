@@ -109,7 +109,7 @@ void UIPowerClass::Unknown_10()
 		float value = percent ? percent->Get_Value(time) : 0.0f;	// NAME 3 agree qwen+sonnet
 		EnergyGauge->Set_Value(value);
 		if (EnergyGauge->Is_Unknown2C_08()) {
-			DeltaTemplateClass<float> *field = Unknown_Find_Set_Field_By_String<DeltaTemplateClass<float> >(aux, "MaxEnergyPower");	// NAME 2 builder
+			DeltaTemplate<float> *field = Unknown_Find_Set_Field_By_String<DeltaTemplate<float> >(aux, "MaxEnergyPower");	// NAME 2 builder
 			float max = field ? field->Value : 0.0;
 			float cur = max * value;
 			if (cur < 0.0f) {
@@ -125,7 +125,7 @@ void UIPowerClass::Unknown_10()
 		float value = percent ? percent->Get_Value(time) : 0.0f;	// NAME 3 agree qwen+sonnet
 		ShieldGauge->Set_Value(value);
 		if (ShieldGauge->Is_Unknown2C_08()) {
-			AuxDataName name("MaxShieldPower"); DeltaTemplateClass<float> *field = Unknown_Find_Set_Field<DeltaTemplateClass<float> >(aux, name);	// NAME 2 builder [name, field]
+			AuxDataName name("MaxShieldPower"); DeltaTemplate<float> *field = Unknown_Find_Set_Field<DeltaTemplate<float> >(aux, name);	// NAME 2 builder [name, field]
 			float max; if (field && (max = field->Value) > 0.0f) {
 
 				float cur = max * value;
@@ -141,8 +141,8 @@ void UIPowerClass::Unknown_10()
 		}
 	}
 	if (HullGauge->Exists) {
-		AuxDataName max_name("MaxHullPoints"); DeltaTemplateClass<float> *max_field = Unknown_Find_Set_Field<DeltaTemplateClass<float> >(aux, max_name);	// NAME 2 builder [max_name, max_field]
-		AuxDataName name("HullPoints"); DeltaTemplateClass<float> *field = Unknown_Find_Set_Field<DeltaTemplateClass<float> >(aux, name);	// NAME 2 builder [name, field]
+		AuxDataName max_name("MaxHullPoints"); DeltaTemplate<float> *max_field = Unknown_Find_Set_Field<DeltaTemplate<float> >(aux, max_name);	// NAME 2 builder [max_name, max_field]
+		AuxDataName name("HullPoints"); DeltaTemplate<float> *field = Unknown_Find_Set_Field<DeltaTemplate<float> >(aux, name);	// NAME 2 builder [name, field]
 		float max = max_field ? max_field->Value : 0.0f;
 		float cur = field ? field->Value : 0.0f;
 		if (max < 1.0f) {

@@ -21,20 +21,20 @@
 // The per-class global (0xBE3A94), the constructor (0x4A7080, delta_template.h's body) and the
 // destructor (0x4A7100): delta_money.h's specialisation declares every member out of line, so the
 // roots call the constructor and destructor as the client does (EH state before the destructor)
-int DeltaTemplateClass<MoneyType>::UnknownGlobal = DeltaTypeCounter++;	// NAME 1 neutral
+int DeltaTemplate<MoneyType>::UnknownGlobal = DeltaTypeCounter++;	// NAME 1 neutral
 
-DeltaTemplateClass<MoneyType>::DeltaTemplateClass(const char *name, const MoneyType &value) :	// NAME 2 builder [name 2, value 2]
+DeltaTemplate<MoneyType>::DeltaTemplate(const char *name, const MoneyType &value) :	// NAME 2 builder [name 2, value 2]
 	DeltaItem(name),
 	Value(value)
 {
 	Unknown04 = UnknownGlobal;
 }
 
-DeltaTemplateClass<MoneyType>::~DeltaTemplateClass() {}	// NAME 2 builder
-void DeltaTemplateClass<MoneyType>::Assign(const MoneyType &value) { Value = value; On_Change(this); }	// NAME 2 builder [value 2]
-void DeltaTemplateClass<MoneyType>::Set_Value(const MoneyType &value) { if (!(Value == value)) { Value = value; On_Change(this); } }	// NAME 2 builder [value 2]
-DeltaTemplateClass<MoneyType> &DeltaTemplateClass<MoneyType>::operator=(const DeltaTemplateClass &that) { Value = that.Value; On_Change(this); return *this; }	// NAME 2 builder [that 2]
-void DeltaTemplateClass<MoneyType>::Unknown_00(KVEncoderClass *visitor) { visitor->Add_Accessor(EncoderMask, Name.Get_String(), new DeltaValueAccessorClass<MoneyType>(this)); }	// NAME 1 neutral [visitor 2]
+DeltaTemplate<MoneyType>::~DeltaTemplate() {}	// NAME 2 builder
+void DeltaTemplate<MoneyType>::Assign(const MoneyType &value) { Value = value; On_Change(this); }	// NAME 2 builder [value 2]
+void DeltaTemplate<MoneyType>::Set_Value(const MoneyType &value) { if (!(Value == value)) { Value = value; On_Change(this); } }	// NAME 2 builder [value 2]
+DeltaTemplate<MoneyType> &DeltaTemplate<MoneyType>::operator=(const DeltaTemplate &that) { Value = that.Value; On_Change(this); return *this; }	// NAME 2 builder [that 2]
+void DeltaTemplate<MoneyType>::Unknown_00(KVEncoderClass *visitor) { visitor->Add_Accessor(EncoderMask, Name.Get_String(), new DeltaValueAccessorClass<MoneyType>(this)); }	// NAME 1 neutral [visitor 2]
 
 
 
@@ -62,7 +62,7 @@ void DeltaTemplateClass<MoneyType>::Unknown_00(KVEncoderClass *visitor) { visito
 
 
 
-bool DeltaTemplateClass<MoneyType>::Read(LinearBuffer &buf, const DurationClass &)	// NAME 2 builder [buf 2]
+bool DeltaTemplate<MoneyType>::Read(LinearBuffer &buf, const DurationClass &)	// NAME 2 builder [buf 2]
 {
 	__int64 value;
 	if (buf.Read(&value, sizeof(value)) != sizeof(value)) {
@@ -80,7 +80,7 @@ bool DeltaTemplateClass<MoneyType>::Read(LinearBuffer &buf, const DurationClass 
 
 
 
-bool DeltaTemplateClass<MoneyType>::Write(LinearBuffer &buf)	// NAME 2 builder [buf 2]
+bool DeltaTemplate<MoneyType>::Write(LinearBuffer &buf)	// NAME 2 builder [buf 2]
 {
 	if (buf.Write(&Value, sizeof(Value)) != sizeof(Value)) {
 		G_ASSERT(0);
@@ -97,7 +97,7 @@ bool DeltaTemplateClass<MoneyType>::Write(LinearBuffer &buf)	// NAME 2 builder [
 /*
 **	Reconstruction notes
 **
-**	client.exe: the money field's Read (0x4A7470) and Write (0x4A74F0), DeltaTemplateClass<MoneyType>
+**	client.exe: the money field's Read (0x4A7470) and Write (0x4A74F0), DeltaTemplate<MoneyType>
 **	specialisations (slots 0x2C and 0x30; the generic ones are delta_template.h's, e.g. the float
 **	field's 0x4A6DF0/0x4A6E60). The value is 8 bytes at +0x88. The asserts' expression is "0"
 **	(0xB6E944), on the client's lines 69 and 86. Not rebuilt yet: the neighbours (whose file

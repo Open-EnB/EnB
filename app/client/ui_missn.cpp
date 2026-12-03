@@ -213,7 +213,7 @@ void MissionInterface::Unknown_60()
 	SpaceClientClass *sclient = Client->As_Space_Client();
 	FAIL_IF(!sclient) return;
 
-	DeltaPlayerClass *ad_player = sclient->AuxData;
+	PlayerAuxDataClass *ad_player = sclient->AuxData;  // NAME 2 builder
 	FAIL_IF(!ad_player) return;
 
 	AuxDataName name("Missions");
@@ -312,7 +312,7 @@ void MissionInterface::Unknown_5C4FC0(std::vector<DeltaMission *> &missions)
 	SpaceClientClass *sclient = Client->As_Space_Client();
 	FAIL_IF(!sclient) return;
 
-	DeltaPlayerClass *ad_player = sclient->AuxData;
+	PlayerAuxDataClass *ad_player = sclient->AuxData;  // NAME 2 builder
 	FAIL_IF(!ad_player) return;
 
 	DeltaItemArrayClass<DeltaMission> *ad_missions = Unknown_Find_Set_Field<DeltaItemArrayClass<DeltaMission> >((DeltaContainer *)ad_player, "Missions");

@@ -54,7 +54,7 @@ RefCountPtr<UIMFDExtendedContextClass> Unknown_5BF790(ClientObjectClass *self, C
 	SpaceClientClass *player = self->Client->As_Space_Client();	// NAME 2 builder: holds self->Client->As_Space_Client()
 	FAIL_IF(0 == player)
 		return(NULL);
-	DeltaPlayerClass *avatar_aux_data = player->AuxData;
+	PlayerAuxDataClass *avatar_aux_data = player->AuxData;  // NAME 2 builder
 	FAIL_IF(0 == avatar_aux_data)
 		return(NULL);
 	{ AuxDataName name("RPGInfo.Skills"); DeltaItemArrayClass<DeltaSkill> *skills = Unknown_Find_Set_Field<DeltaItemArrayClass<DeltaSkill> >(avatar_aux_data, name);	// NAME 2 builder [name, skills]
@@ -71,8 +71,8 @@ RefCountPtr<UIMFDExtendedContextClass> Unknown_5BF790(ClientObjectClass *self, C
 
 	FAIL_IF(0 == co->AuxData)
 		return(NULL);
-	DeltaItemArrayClass<DeltaItemClass> *harvestable_aux_data;
-	{ AuxDataName name(HarvestableName); harvestable_aux_data = Unknown_Find_Field<DeltaItemArrayClass<DeltaItemClass> >((DeltaContainer *)co->AuxData, name); }
+	DeltaItemArrayClass<DeltaItemContainer> *harvestable_aux_data;  // NAME 2 builder
+	{ AuxDataName name(HarvestableName); harvestable_aux_data = Unknown_Find_Field<DeltaItemArrayClass<DeltaItemContainer> >((DeltaContainer *)co->AuxData, name); }  // NAME 2 builder
 
 
 

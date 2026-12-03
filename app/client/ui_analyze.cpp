@@ -63,14 +63,14 @@ static const float Unknown_AEF0EC = 2.0f;			// NAME 1: neutral (D10): what 0x546
 
 
 // The item's fields this file reads (as ui_manu.cpp's)
-// 'Validity': DeltaManufacturingLabClass's DeltaTemplateClass<UnknownB01394Enum> (aux_roots.h; its per-class global 0xC41640)
+// 'Validity': ManufacturingLabAuxData's DeltaTemplate<UnknownB01394Enum> (aux_roots.h; its per-class global 0xC41640)
 
 template<class C> static inline C *Find_Root_Field(DeltaContainer *root, AuxDataName &name) { if (!root) return(NULL); C *t = Unknown_Find_Field<C>(root, name); if (!t) return(NULL); return(t); }	// device (D302): inline-helper, holds 0x5443F0 0x546090 0x5469C0	// NAME 3 agree qwen+sonnet [root 1 neutral, name 1 neutral, t 1]; was Unknown_Find_Root_Field: neutral (D10): the find with its own root test (0x546090 calls the Cast out of line inside it, as the client) / neutral
 // The field if it is set, else NULL, through two inline layers: with them the client's finds 0x546780 / 0x5467F0 stay out of line in 0x545E40 (the root copied after the AuxDataName: the client's registers; IB1) // device (D302): inline-layer x2, holds 0x5458B0 0x545E40
 template<class C> inline C *Unknown_Find_Valid_Field(DeltaContainer *const &root, const char *name) { AuxDataName n(name); DeltaContainer *r = root; C *t = Unknown_Find_Field<C>(r, n); if (t && t->Is_Valid()) return(t); return(NULL); }	// NAME 1: neutral (D10)  // NAME 1 [root, name, n, r, t]: neutral
 template<class C> inline C *Unknown_Find_Valid(DeltaContainer *const &root, const char *name) { return(Unknown_Find_Valid_Field<C>(root, name)); }	// NAME 1: neutral (D10)  // NAME 1 [root, name]: neutral
 
-// 'Mode': DeltaManufacturingLabClass's DeltaTemplateClass<UnknownB013ECEnum> (aux_roots.h; its per-class global 0xC41634)
+// 'Mode': ManufacturingLabAuxData's DeltaTemplate<UnknownB013ECEnum> (aux_roots.h; its per-class global 0xC41634)
 template<class C> inline C *Unknown_Find_Changed_Field(DeltaContainer *const &root, const char *name) { AuxDataName n(name); DeltaContainer *r = root; C *t = Unknown_Find_Field<C>(r, n); if (t && t->Is_Changed()) return(t); return(NULL); } template<class C> inline C *Unknown_Find_Changed(DeltaContainer *const &root, const char *name) { return(Unknown_Find_Changed_Field<C>(root, name)); }	// device (D302): inline-helper x2, holds 0x545190	// NAME 1 neutral [Unknown_Find_Changed 1]: neutral (D10): Unknown_Find_Valid's two layers with the changed test (> 1): the client's out-of-line finds in 0x545190  // NAME 1 [root, name, n, r, t]: neutral
 
 
@@ -330,7 +330,7 @@ void UIAnalyzeClass::Unknown_60()
 					OverStrip->Set_Drag_Enabled(true);
 				}
 			}
-			DeltaTemplateClass<UnknownB01394Enum> *validity = Unknown_Find_Valid<DeltaTemplateClass<UnknownB01394Enum> >(Unknown10C, "Validity");
+			DeltaTemplate<UnknownB01394Enum> *validity = Unknown_Find_Valid<DeltaTemplate<UnknownB01394Enum> >(Unknown10C, "Validity");  // NAME 2 builder
 			if (validity != NULL && validity->Value == 15) {
 				int player = ((SpaceClientClass *)Client)->PlayerID; ManufactureActionPacketClass packet(player, 1); Client->Send_Packet(&packet);	// NAME 2 builder [player, packet]: player holds ((SpaceClientClass *)Client)->PlayerID, packet built from (player, 1)
 			}
@@ -340,12 +340,12 @@ void UIAnalyzeClass::Unknown_60()
 
 
 
-		AuxDataName name("Validity"); DeltaTemplateClass<UnknownB01394Enum> *validity = Find_Root_Field<DeltaTemplateClass<UnknownB01394Enum> >(Unknown10C, name);
+		AuxDataName name("Validity"); DeltaTemplate<UnknownB01394Enum> *validity = Find_Root_Field<DeltaTemplate<UnknownB01394Enum> >(Unknown10C, name);  // NAME 2 builder [name, validity]
 		if (validity != NULL && validity->Is_Valid() && validity->Value != 13) {
 			IsAnalyzing = false;
 			Unknown114 = Unknown_AEF0EC;
 			Unknown_545610();
-			AuxDataName mode_name("Mode"); DeltaTemplateClass<UnknownB013ECEnum> *mode = Find_Root_Field<DeltaTemplateClass<UnknownB013ECEnum> >(Unknown10C, mode_name);
+			AuxDataName mode_name("Mode"); DeltaTemplate<UnknownB013ECEnum> *mode = Find_Root_Field<DeltaTemplate<UnknownB013ECEnum> >(Unknown10C, mode_name);  // NAME 2 builder [mode_name, mode]
 			if (mode != NULL && mode->Is_Valid()) {
 				bool analyze = mode->Value == 2;
 				const char *result = NULL;
@@ -392,7 +392,7 @@ void UIAnalyzeClass::Unknown_60()
 			}
 		}
 	} else if (Unknown10C->Is_Changed()) { Unknown_545610(); }
-	{ AuxDataName name("Validity"); DeltaTemplateClass<UnknownB01394Enum> *validity = Unknown_Find_Field<DeltaTemplateClass<UnknownB01394Enum> >(Unknown10C, name);
+	{ AuxDataName name("Validity"); DeltaTemplate<UnknownB01394Enum> *validity = Unknown_Find_Field<DeltaTemplate<UnknownB01394Enum> >(Unknown10C, name);  // NAME 2 builder [name, validity]
 	if (validity != NULL && validity->Is_Changed()) {
 		Unknown_545610();
 		Show_Failure_Message();
@@ -490,21 +490,21 @@ void UIAnalyzeClass::Unknown_544C50(int index, bool show, const char *text)
 void UIAnalyzeClass::Unknown_544D80()
 {
 	MoneyType cost;	// NAME 2 builder
-	DeltaTemplateClass<MoneyType> *negotiated = Unknown_Find_Set_Field<DeltaTemplateClass<MoneyType> >(Unknown10C, "NegotiatedCost");	// NAME 2 builder
+	DeltaTemplate<MoneyType> *negotiated = Unknown_Find_Set_Field<DeltaTemplate<MoneyType> >(Unknown10C, "NegotiatedCost");	// NAME 2 builder
 	if (negotiated) {
 		cost = negotiated->Value;
 	}
 	Unknown_544C50(3, true, cost.Amount_As_Text(false).c_str());
 	char text[32];
 	float success = 0;
-	DeltaTemplateClass<float> *success_probability = Unknown_Find_Set_Field<DeltaTemplateClass<float> >(Unknown10C, "SuccessProbability");
+	DeltaTemplate<float> *success_probability = Unknown_Find_Set_Field<DeltaTemplate<float> >(Unknown10C, "SuccessProbability");  // NAME 2 builder
 	if (success_probability) {
 		success = success_probability->Value * 100.0f;
 	}
 	sprintf(text, "%1.0f%%", success);
 	Unknown_544C50(4, true, text);
 	float critical = 0;
-	DeltaTemplateClass<float> *critical_probability = Unknown_Find_Set_Field<DeltaTemplateClass<float> >(Unknown10C, "CriticalSuccessProbability");
+	DeltaTemplate<float> *critical_probability = Unknown_Find_Set_Field<DeltaTemplate<float> >(Unknown10C, "CriticalSuccessProbability");  // NAME 2 builder
 	if (critical_probability) {
 		critical = critical_probability->Value * 100.0f;
 	} InterfaceMesh->Peek_Mesh_Object(); InterfaceMesh->Peek_Mesh_Object();
@@ -517,23 +517,23 @@ void UIAnalyzeClass::Unknown_544D80()
 void UIAnalyzeClass::Update_Changed_Texts()
 {
 	MoneyType cost;	// NAME 2 builder
-	DeltaTemplateClass<MoneyType> *negotiated = Unknown_Find_Changed<DeltaTemplateClass<MoneyType> >(Unknown10C, "NegotiatedCost");	// NAME 2 builder
+	DeltaTemplate<MoneyType> *negotiated = Unknown_Find_Changed<DeltaTemplate<MoneyType> >(Unknown10C, "NegotiatedCost");	// NAME 2 builder
 	if (negotiated) {
 		cost = negotiated->Value;
 		Unknown_544C50(3, true, cost.Amount_As_Text(false).c_str());
 	}
 	char text[32];
-	DeltaTemplateClass<float> *success_probability = Unknown_Find_Changed<DeltaTemplateClass<float> >(Unknown10C, "SuccessProbability");
+	DeltaTemplate<float> *success_probability = Unknown_Find_Changed<DeltaTemplate<float> >(Unknown10C, "SuccessProbability");  // NAME 2 builder
 	if (success_probability) {
 		sprintf(text, "%1.0f%%", success_probability->Value * 100.0f);
 		Unknown_544C50(4, true, text);
 	}
-	DeltaTemplateClass<float> *critical_probability = Unknown_Find_Changed<DeltaTemplateClass<float> >(Unknown10C, "CriticalSuccessProbability");
+	DeltaTemplate<float> *critical_probability = Unknown_Find_Changed<DeltaTemplate<float> >(Unknown10C, "CriticalSuccessProbability");  // NAME 2 builder
 	if (critical_probability) {
 		sprintf(text, "%1.0f%%", critical_probability->Value * 100.0f);
 		Unknown_544C50(5, true, text);
 	}
-	DeltaTemplateClass<UnknownB01394Enum> *validity = Unknown_Find_Changed<DeltaTemplateClass<UnknownB01394Enum> >(Unknown10C, "Validity");
+	DeltaTemplate<UnknownB01394Enum> *validity = Unknown_Find_Changed<DeltaTemplate<UnknownB01394Enum> >(Unknown10C, "Validity");  // NAME 2 builder
 	if (validity) {
 		const char *message = NULL;
 		switch (validity->Value) {
@@ -578,7 +578,7 @@ void UIAnalyzeClass::Unknown_545610()
 	CategoryIcons[1]->Set_Hidden(true);
 	CategoryIcons[2]->Set_Hidden(true);
 	AuxDataName name("Validity");
-	DeltaTemplateClass<UnknownB01394Enum> *validity = Unknown_Find_Set_Field<DeltaTemplateClass<UnknownB01394Enum> >(Unknown10C, name);
+	DeltaTemplate<UnknownB01394Enum> *validity = Unknown_Find_Set_Field<DeltaTemplate<UnknownB01394Enum> >(Unknown10C, name);  // NAME 2 builder
 	if (!validity) {
 		Buttons[5]->Enable(false);
 		Unknown_544C50(1, true, "");
@@ -586,7 +586,7 @@ void UIAnalyzeClass::Unknown_545610()
 	}
 	const char *go = NULL;
 	AuxDataName mode_name("Mode");
-	DeltaTemplateClass<UnknownB013ECEnum> *mode = Unknown_Find_Set_Field<DeltaTemplateClass<UnknownB013ECEnum> >(Unknown10C, mode_name); InterfaceMesh->Peek_Mesh_Object(); InterfaceMesh->Peek_Mesh_Object(); InterfaceMesh->Peek_Mesh_Object(); InterfaceMesh->Peek_Mesh_Object(); InterfaceMesh->Peek_Mesh_Object();
+	DeltaTemplate<UnknownB013ECEnum> *mode = Unknown_Find_Set_Field<DeltaTemplate<UnknownB013ECEnum> >(Unknown10C, mode_name); InterfaceMesh->Peek_Mesh_Object(); InterfaceMesh->Peek_Mesh_Object(); InterfaceMesh->Peek_Mesh_Object(); InterfaceMesh->Peek_Mesh_Object(); InterfaceMesh->Peek_Mesh_Object();  // NAME 2 builder
 	bool analyze = (mode && mode->Value == 2);
 	if (analyze) {
 		Unknown_544C50(8, true, Unknown_B796A8[11]);
@@ -624,7 +624,7 @@ void UIAnalyzeClass::Start_Analysis()
 	if (OverStrip) {
 		OverStrip->Set_Drag_Enabled(false);
 	}
-	DeltaTemplateClass<UnknownB013ECEnum> *mode = Unknown_Find_Valid<DeltaTemplateClass<UnknownB013ECEnum> >(Unknown10C, "Mode");
+	DeltaTemplate<UnknownB013ECEnum> *mode = Unknown_Find_Valid<DeltaTemplate<UnknownB013ECEnum> >(Unknown10C, "Mode");  // NAME 2 builder
 	if (mode) {
 		if (mode->Value == 2) {
 			Unknown_544C50(6, true, Unknown_B796A8[0]);
@@ -659,16 +659,16 @@ void UIAnalyzeClass::Unknown_545D30()
 // @0x545E40
 void UIAnalyzeClass::Unknown_545E40()
 {
-	DeltaTemplateClass<UnknownB0122CEnum> *current = Unknown_Find_Valid<DeltaTemplateClass<UnknownB0122CEnum> >(Unknown10C, "CurrentItemCategory");
+	DeltaTemplate<UnknownB0122CEnum> *current = Unknown_Find_Valid<DeltaTemplate<UnknownB0122CEnum> >(Unknown10C, "CurrentItemCategory");  // NAME 2 builder
 	if (current) {
 		DeltaItemArrayClass<DeltaPrimaryCategoryClass> *categories = Unknown_Find_Valid<DeltaItemArrayClass<DeltaPrimaryCategoryClass> >(Unknown10C, "PrimaryCategories");
 		if (categories) {
 			for (unsigned int a = 0; a < categories->Children.size(); a++) {
 				DeltaPrimaryCategoryClass *primary = (DeltaPrimaryCategoryClass *)categories->Children[a];
 				for (unsigned int b = 0; b < primary->Categories.Children.size(); b++) {
-					DeltaCategoryClass *category = (DeltaCategoryClass *)primary->Categories.Children[b];
+					ItemCategoryData *category = (ItemCategoryData *)primary->Categories.Children[b];  // NAME 2 builder
 					for (unsigned int c = 0; c < category->Subcategories.Children.size(); c++) {
-						if (current->Value == ((DeltaSubCategoryClass *)category->Subcategories.Children[c])->ID.Value) {
+						if (current->Value == ((ItemSubcategoryData *)category->Subcategories.Children[c])->ID.Value) {
 							Unknown_5461C0(0, a, -1, -1);
 							Unknown_5461C0(1, a, b, -1);
 							Unknown_5461C0(2, a, b, c);
@@ -760,7 +760,7 @@ void UIAnalyzeClass::Unknown_5461C0(int level, int a, int b, int c)
 // and the text helper 0x544C50 on its line (483); the destructor 0x5437C0 on its G_ASSERT's line 116.
 // AN2 (2026-11-08): slots +0x54 0x5439F0 and +0x60 0x5443F0 (its default G_ASSERT on line 381) and the text and
 // validity functions 0x544D80-0x5458B0 written (exact); the functions now in the client's order.
-// The 'Validity' / 'Mode' fields are DeltaManufacturingLabClass's own types (aux_roots.h; per-class globals 0xC41640 /
+// The 'Validity' / 'Mode' fields are ManufacturingLabAuxData's own types (aux_roots.h; per-class globals 0xC41640 /
 // 0xC41634, VM1: ui_manu.cpp shares the Cast 0x5468D0). 0x545D30 repeats 0x546000's six hides (the client inlines them there but calls 0x546000 out of line
 // from slot +0x5C; auto_inline(off) around 0x546000 gives both). UIAnalyzeClass is laid out from the constructor. The client calls the finds of
 // 'CurrentItemCategory' / 'PrimaryCategories' out of line (0x546780 / 0x5467F0, Unknown_Find_Field over aux_roots.h's
@@ -770,5 +770,5 @@ void UIAnalyzeClass::Unknown_5461C0(int level, int a, int b, int c)
 // vector reads out of line too).
 // JD (2026-11-15): the destructor clears the three icon columns only when set (`if (Unknown0FC[i]) Unknown0FC[i] =
 // NULL;`: the client's je at +0x6B skips the store), the three strips unconditionally; 0x5437C0 exact.
-template DeltaTemplateClass<UnknownB013ECEnum> *Unknown_Find_Field<DeltaTemplateClass<UnknownB013ECEnum> >(DeltaContainer *root, const AuxDataName &name);	// D164: not the client's form; emits auxdata.h's 'Mode' find out of line (0x546630, which the client's 0x5458B0 calls)
-template class UnknownRTTIClass<DeltaTemplateClass<UnknownB013ECEnum> >;	// D164: not the client's form; emits rtti.h's 'Mode' Cast out of line (0x546920, which the client's 0x5443F0 / 0x545610 call)
+template DeltaTemplate<UnknownB013ECEnum> *Unknown_Find_Field<DeltaTemplate<UnknownB013ECEnum> >(DeltaContainer *root, const AuxDataName &name);	// D164: not the client's form; emits auxdata.h's 'Mode' find out of line (0x546630, which the client's 0x5458B0 calls)
+template class UnknownRTTIClass<DeltaTemplate<UnknownB013ECEnum> >;	// D164: not the client's form; emits rtti.h's 'Mode' Cast out of line (0x546920, which the client's 0x5443F0 / 0x545610 call)

@@ -25,28 +25,28 @@ public:
 	DeltaGroupMember(const char *name);	// 0x754DB0	// NAME 5 thunk A [name 2]
 
 	DeltaString Name;	// +0x9C  // NAME 5 string: the aux tree's field name
-	DeltaTemplateClass<int> GameID;	// +0x124
-	DeltaTemplateClass<FormationState> Formation;	// +0x1AC
-	DeltaTemplateClass<int> Position;	// +0x234
+	DeltaTemplate<int> GameID;	// +0x124  // NAME 5 string: the aux tree's field name
+	DeltaTemplate<FormationState> Formation;	// +0x1AC  // NAME 5 string: the aux tree's field name
+	DeltaTemplate<int> Position;	// +0x234  // NAME 5 string: the aux tree's field name
 };
 
 // vtable 0xB038B8 (e.g. Player.GroupInfo)
-// NAME 2 net7: Net-7 AuxGroupInfo confirmed by structure (C# fields = ours (same names, same order); Net-7 Construct 11 children = ours); C# PilotGroupInfo
-class DeltaGroupInfoClass : public DeltaContainer
+// NAME 5 thunk A: binary.md 5.11; before the rename NAME 2 net7: Net-7 AuxGroupInfo confirmed by structure (C# fields = ours (same names, same order); Net-7 Construct 11 children = ours); C# PilotGroupInfo
+class DeltaGroupContainer : public DeltaContainer
 {
 public:
-	DeltaGroupInfoClass(const char *name);	// 0x7548D0
+	DeltaGroupContainer(const char *name);	// 0x7548D0  // NAME 5 thunk A [name 2]
 
-	DeltaTemplateClass<bool> IsGroupLeader;	// +0x9C
-	DeltaTemplateClass<bool> LookingForGroup;	// +0x124
-	DeltaTemplateClass<bool> AllowGroupInvite;	// +0x1AC
-	DeltaTemplateClass<bool> ShowNonCombatActivities;	// +0x234
-	DeltaTemplateClass<bool> ForceAutoSplit;	// +0x2BC
-	DeltaTemplateClass<bool> RestrictedLootingRights;	// +0x344
-	DeltaTemplateClass<bool> AutoReleaseLootingRestrictions;	// +0x3CC
+	DeltaTemplate<bool> IsGroupLeader;	// +0x9C  // NAME 5 string: the aux tree's field name
+	DeltaTemplate<bool> LookingForGroup;	// +0x124  // NAME 5 string: the aux tree's field name
+	DeltaTemplate<bool> AllowGroupInvite;	// +0x1AC  // NAME 5 string: the aux tree's field name
+	DeltaTemplate<bool> ShowNonCombatActivities;	// +0x234  // NAME 5 string: the aux tree's field name
+	DeltaTemplate<bool> ForceAutoSplit;	// +0x2BC  // NAME 5 string: the aux tree's field name
+	DeltaTemplate<bool> RestrictedLootingRights;	// +0x344  // NAME 5 string: the aux tree's field name
+	DeltaTemplate<bool> AutoReleaseLootingRestrictions;	// +0x3CC  // NAME 5 string: the aux tree's field name
 	DeltaString FormationName;	// +0x454  // NAME 5 string: the aux tree's field name
-	DeltaTemplateClass<FormationState> Formation;	// +0x4DC
-	DeltaTemplateClass<int> Position;	// +0x564
+	DeltaTemplate<FormationState> Formation;	// +0x4DC  // NAME 5 string: the aux tree's field name
+	DeltaTemplate<int> Position;	// +0x564  // NAME 5 string: the aux tree's field name
 	DeltaItemArrayClass<DeltaGroupMember> Members;	// +0x5EC  // NAME 5 string: the aux tree's field name
 };
 

@@ -127,36 +127,36 @@ static AuxDataClass *Create(int type, const char **name)
 		case 0:
 		case 1:
 			*name = "Ship";
-			return new Tracked<DeltaShipClass>(0);
+			return new Tracked<ShipAuxDataClass>(0);
 		case 3:
 			*name = "Planet";
-			return new Tracked<DeltaPlanetClass>(0);
+			return new Tracked<PlanetAuxDataClass>(0);
 		case 4:
 			*name = "Component";
-			return new Tracked<DeltaComponentClass>(0);
+			return new Tracked<ComponentAuxDataClass>(0);
 		case 8:
 			*name = "Light";
-			return new Tracked<DeltaLightClass>(0);
+			return new Tracked<LightAuxDataClass>(0);
 		case 11:
 			*name = "Stargate";
-			return new Tracked<DeltaStargateClass>(0);
+			return new Tracked<GateAuxDataClass>(0);
 		case 12:
 			*name = "Starbase";
 			return new Tracked<DeltaStarbaseClass>(0);
 		case 25:
 			*name = "Hulk";
-			return new Tracked<DeltaHulkClass>(0);
+			return new Tracked<HulkAuxDataClass>(0);
 		case 34:
 		case 37:
 		case 41:
 			*name = "Decoration";
-			return new Tracked<DeltaDecorationClass>(0);
+			return new Tracked<DecoAuxDataClass>(0);
 		case 38:
 			*name = "Harvestable";
-			return new Tracked<DeltaHarvestableClass>(0);
+			return new Tracked<HarvestableAuxDataClass>(0);
 		case 39:
 			*name = "ManufacturingLab";
-			return new Tracked<DeltaManufacturingLabClass>(0);
+			return new Tracked<ManufacturingLabAuxData>(0);
 	}
 	*name = 0;
 	return 0;
@@ -384,7 +384,7 @@ int main(int argc, char **argv)
 		if (id == 0) {
 			AuxDataClass *&p = players[chan];
 			if (p == 0) {
-				p = new Tracked<DeltaPlayerClass>();
+				p = new Tracked<PlayerAuxDataClass>();
 			}
 			root = p;
 			name = "Player";

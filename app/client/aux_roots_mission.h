@@ -33,7 +33,7 @@ public:
 #endif
 
 	DeltaString Text;	// +0x9C  // NAME 5 string: the aux tree's field name
-	DeltaTemplateClass<bool> IsTimed;	// +0x124
+	DeltaTemplate<bool> IsTimed;	// +0x124  // NAME 5 string: the aux tree's field name
 };
 
 // vtable 0xB03748 (e.g. Player.Missions.N)
@@ -43,25 +43,25 @@ class DeltaMission : public DeltaContainer
 public:
 	DeltaMission(const char *name);	// 0x753DF0	// NAME 5 thunk A [name 2]
 
-	DeltaTemplateClass<int> ID;	// +0x9C
+	DeltaTemplate<int> ID;	// +0x9C  // NAME 5 string: the aux tree's field name
 	DeltaString Name;	// +0x124  // NAME 5 string: the aux tree's field name
 	DeltaString Summary;	// +0x1AC  // NAME 5 string: the aux tree's field name
 	DeltaString Reward;	// +0x234  // NAME 5 string: the aux tree's field name
 	DeltaString FailureConsequence;	// +0x2BC  // NAME 5 string: the aux tree's field name
 	DeltaString IssuingFaction;	// +0x344  // NAME 5 string: the aux tree's field name
-	DeltaTemplateClass<bool> IsTimed;	// +0x3CC
-	DeltaTemplateClass<DurationClass> ExpirationTime;	// +0x458
-	DeltaTemplateClass<int> StartTime;	// +0x4E8
-	DeltaTemplateClass<bool> IsForfeitable;	// +0x570
-	DeltaTemplateClass<bool> IsComplete;	// +0x5F8
-	DeltaTemplateClass<bool> IsFailed;	// +0x680
-	DeltaTemplateClass<bool> IsExpired;	// +0x708
-	DeltaTemplateClass<bool> IsFullyVisible;	// +0x790
-	DeltaTemplateClass<int> StageCount;	// +0x818
-	DeltaTemplateClass<int> Stage;	// +0x8A0
+	DeltaTemplate<bool> IsTimed;	// +0x3CC  // NAME 5 string: the aux tree's field name
+	DeltaTemplate<DurationClass> ExpirationTime;	// +0x458  // NAME 5 string: the aux tree's field name
+	DeltaTemplate<int> StartTime;	// +0x4E8  // NAME 5 string: the aux tree's field name
+	DeltaTemplate<bool> IsForfeitable;	// +0x570  // NAME 5 string: the aux tree's field name
+	DeltaTemplate<bool> IsComplete;	// +0x5F8  // NAME 5 string: the aux tree's field name
+	DeltaTemplate<bool> IsFailed;	// +0x680  // NAME 5 string: the aux tree's field name
+	DeltaTemplate<bool> IsExpired;	// +0x708  // NAME 5 string: the aux tree's field name
+	DeltaTemplate<bool> IsFullyVisible;	// +0x790  // NAME 5 string: the aux tree's field name
+	DeltaTemplate<int> StageCount;	// +0x818  // NAME 5 string: the aux tree's field name
+	DeltaTemplate<int> Stage;	// +0x8A0  // NAME 5 string: the aux tree's field name
 	DeltaItemArrayClass<DeltaMissionStage> Stages;	// +0x928  // NAME 5 string: the aux tree's field name
-	DeltaTemplateClass<DurationClass> StageExpirationTime;	// +0x9C8
-	DeltaTemplateClass<bool> HasGivenNewMissionMessage;	// +0xA58
+	DeltaTemplate<DurationClass> StageExpirationTime;	// +0x9C8  // NAME 5 string: the aux tree's field name
+	DeltaTemplate<bool> HasGivenNewMissionMessage;	// +0xA58  // NAME 5 string: the aux tree's field name
 };
 
 #endif //__AUX_ROOTS_MISSION_H

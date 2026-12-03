@@ -375,7 +375,7 @@ public:
 
 
 
-class UIManuCurrentCategoryClass : public DeltaTemplateClass<UnknownB0122CEnum>	// NAME 1: neutral (D10): 'CurrentItemCategory' (an item id)
+class UIManuCurrentCategoryClass : public DeltaTemplate<UnknownB0122CEnum>	// NAME 1: neutral (D10): 'CurrentItemCategory' (an item id)
 {
 public:
 	// UnknownGlobal: the base's (0xC41630, numbered by 0x5B6FD0, stored by 0x6FA6F0); Value: the base's (+0x84)
@@ -507,8 +507,8 @@ void UIManuClass::Unknown_60()
 			}
 		}
 		if (Unknown0BA4 == 2) {
-			DeltaTemplateClass<UnknownB01394Enum> *validity;	// the name's scope ends before 0x5B3640: the client's frame 0x3C (its inlined 0x5B3580 name shares this block slot)
-			{ AuxDataName name("Validity"); validity = Unknown_Find_Set_Field<DeltaTemplateClass<UnknownB01394Enum> >((DeltaContainer *)TargetAuxData, name); }	// NAME 2 builder
+			DeltaTemplate<UnknownB01394Enum> *validity;	// the name's scope ends before 0x5B3640: the client's frame 0x3C (its inlined 0x5B3580 name shares this block slot)  // NAME 2 builder
+			{ AuxDataName name("Validity"); validity = Unknown_Find_Set_Field<DeltaTemplate<UnknownB01394Enum> >((DeltaContainer *)TargetAuxData, name); }	// NAME 2 builder
 			if (Is_Validity_Attempt(validity->Value)) {
 				Unknown0BA4 = 0;
 				Unknown_5B1AF0(4, true, Unknown_B81880[1]);
@@ -798,7 +798,7 @@ void UIManuClass::Update_Buttons()
 	}
 	go = Create_Peek(TheFontManager->Get_Style(Unknown_B81868[0], InterfaceMesh->Peek_Mesh_Object()));
 
-	DeltaTemplateClass<UnknownB01394Enum> *validity = Unknown_Manu_Raw_Field<DeltaTemplateClass<UnknownB01394Enum> >(TargetAuxData, "Validity");	// NAME 2 builder: the 'Validity' field
+	DeltaTemplate<UnknownB01394Enum> *validity = Unknown_Manu_Raw_Field<DeltaTemplate<UnknownB01394Enum> >(TargetAuxData, "Validity");	// NAME 2 builder: the 'Validity' field
 	bool valid = (validity && validity->Is_Valid() && validity->Value == 13) ? true : false;	// NAME 2 builder [valid 2]
 	if (Unknown0BA4 == 0 && valid) {
 		Unknown0CC[6]->Enable(true);
@@ -1452,15 +1452,15 @@ inline bool UIManuClass::Unknown_All_Levels_Checked()
 void UIManuClass::Unknown_5B4B10()
 {
 	MoneyType cost;	// NAME 2 builder
-	DeltaTemplateClass<MoneyType> *negotiated = Unknown_Find_Valid<DeltaTemplateClass<MoneyType> >(TargetAuxData, "NegotiatedCost");	// NAME 2 builder
+	DeltaTemplate<MoneyType> *negotiated = Unknown_Find_Valid<DeltaTemplate<MoneyType> >(TargetAuxData, "NegotiatedCost");	// NAME 2 builder
 	if (negotiated) {
 		cost = negotiated->Value;
 	}
 	Unknown_5B1AF0(1, true, cost.Amount_As_Text(false).c_str());
 
-	DeltaTemplateClass<float> *min; { AuxDataName name("MinimumQuality"); min = Unknown_Find_Set_Field<DeltaTemplateClass<float> >((DeltaContainer *)TargetAuxData, name); }	// NAME 2 builder [min, name]
-	DeltaTemplateClass<float> *max; { AuxDataName name("MaximumQuality"); max = Unknown_Find_Set_Field<DeltaTemplateClass<float> >((DeltaContainer *)TargetAuxData, name); }	// NAME 2 builder [max, name]
-	DeltaTemplateClass<float> *expected = Unknown_Find_Valid<DeltaTemplateClass<float> >(TargetAuxData, "ExpectedQuality"); ((DeltaContainer *)TargetAuxData)->Children.size(); ((DeltaContainer *)TargetAuxData)->Children.size();	// device (D302): dead-read x2, holds 0x5B4B10 (!= NULL tests or a named-name Set_Field find do not replace them, D1): two dead size reads after this site: this find goes out of line as the client's 0x546710 and the filter's Cast alone out of line (with NegotiatedCost through Unknown_Find_Valid and the set test in auxdata.h's flat form; 0-1 or 3-5 not exact, KD)  // NAME 2 builder
+	DeltaTemplate<float> *min; { AuxDataName name("MinimumQuality"); min = Unknown_Find_Set_Field<DeltaTemplate<float> >((DeltaContainer *)TargetAuxData, name); }	// NAME 2 builder [min, name]
+	DeltaTemplate<float> *max; { AuxDataName name("MaximumQuality"); max = Unknown_Find_Set_Field<DeltaTemplate<float> >((DeltaContainer *)TargetAuxData, name); }	// NAME 2 builder [max, name]
+	DeltaTemplate<float> *expected = Unknown_Find_Valid<DeltaTemplate<float> >(TargetAuxData, "ExpectedQuality"); ((DeltaContainer *)TargetAuxData)->Children.size(); ((DeltaContainer *)TargetAuxData)->Children.size();	// device (D302): dead-read x2, holds 0x5B4B10 (!= NULL tests or a named-name Set_Field find do not replace them, D1): two dead size reads after this site: this find goes out of line as the client's 0x546710 and the filter's Cast alone out of line (with NegotiatedCost through Unknown_Find_Valid and the set test in auxdata.h's flat form; 0-1 or 3-5 not exact, KD)  // NAME 2 builder
 
 
 
@@ -1522,7 +1522,7 @@ static std::string Get_Manufacture_Target_Name(DeltaContainer *auxdata, ClientCl
 	target_item_auxdata_set->Children.begin();	// device (D302): dead-read x1, holds 0x5B5CD0 0x5B5320 (removing it loses both under verify, N1; front() / *begin() give removal's code, D10 on 0x5EE460); not the client's: a dead read (D130 / D272) spends the inline budget the client spent (the find out of line, 0x5B7050; begin() costs one expansion, Get_Size two: with Get_Size the '!item_template' copy's _Tidy stays a call)
 
 
-	int item_template_id = ((DeltaItemClass *)target_item_auxdata_set->Children[0])->ItemTemplateID.Value;
+	int item_template_id = ((DeltaItemContainer *)target_item_auxdata_set->Children[0])->ItemTemplateID.Value;  // NAME 2 builder
 	FAIL_IF(item_template_id == -1) return(unknown_item);
 
 	ItemTemplateClass *item_template = Find_Item_Template(item_template_id, (ClientClass *)client);
@@ -1561,7 +1561,7 @@ static std::string Get_Validity_Message(int validity)	// NAME 3 agree qwen+sonne
 
 // @0x5B5320
 void UIManuClass::Unknown_5B5320()
-{		DeltaTemplateClass<UnknownB01394Enum> *validity = Unknown_Manu_Raw_Field<DeltaTemplateClass<UnknownB01394Enum> >(TargetAuxData, "Validity");	// NAME 2 builder: the 'Validity' field
+{		DeltaTemplate<UnknownB01394Enum> *validity = Unknown_Manu_Raw_Field<DeltaTemplate<UnknownB01394Enum> >(TargetAuxData, "Validity");	// NAME 2 builder: the 'Validity' field
 	if (validity && validity->Is_Changed()) {
 		int value = validity->Value; std::string reason = Get_Validity_Message(value);
 		if (reason.length() && !Unknown0BB4) {
@@ -1571,19 +1571,19 @@ void UIManuClass::Unknown_5B5320()
 		}
 	}
 
-	MoneyType cost;		DeltaTemplateClass<MoneyType> *negotiated = Unknown_Manu_Raw_Field<DeltaTemplateClass<MoneyType> >(TargetAuxData, "NegotiatedCost");	// NAME 2 builder [negotiated 2]
+	MoneyType cost;		DeltaTemplate<MoneyType> *negotiated = Unknown_Manu_Raw_Field<DeltaTemplate<MoneyType> >(TargetAuxData, "NegotiatedCost");	// NAME 2 builder [negotiated 2]
 	if (negotiated && negotiated->Is_Changed()) {
 		cost = negotiated->Value;
 		Unknown_5B1AF0(1, true, cost.Amount_As_Text(false).c_str());
 	}
-		DeltaTemplateClass<float> *minimum_field = Unknown_Manu_Raw_Field<DeltaTemplateClass<float> >(TargetAuxData, "MinimumQuality");	// NAME 2 builder; was min_f
-	DeltaTemplateClass<float> *min = (minimum_field && minimum_field->Is_Changed()) ? minimum_field : NULL;	// NAME 2 builder [min 2]
+		DeltaTemplate<float> *minimum_field = Unknown_Manu_Raw_Field<DeltaTemplate<float> >(TargetAuxData, "MinimumQuality");	// NAME 2 builder; was min_f
+	DeltaTemplate<float> *min = (minimum_field && minimum_field->Is_Changed()) ? minimum_field : NULL;	// NAME 2 builder [min 2]
 
-		DeltaTemplateClass<float> *maximum_field = Unknown_Manu_Raw_Field<DeltaTemplateClass<float> >(TargetAuxData, "MaximumQuality");	// NAME 2 builder; was max_f
-	DeltaTemplateClass<float> *max = (maximum_field && maximum_field->Is_Changed()) ? maximum_field : NULL;	// NAME 2 builder [max 2]
+		DeltaTemplate<float> *maximum_field = Unknown_Manu_Raw_Field<DeltaTemplate<float> >(TargetAuxData, "MaximumQuality");	// NAME 2 builder; was max_f
+	DeltaTemplate<float> *max = (maximum_field && maximum_field->Is_Changed()) ? maximum_field : NULL;	// NAME 2 builder [max 2]
 
-		DeltaTemplateClass<float> *expected_field = Unknown_Manu_Raw_Field<DeltaTemplateClass<float> >(TargetAuxData, "ExpectedQuality");	// NAME 2 builder; was expected_f
-	DeltaTemplateClass<float> *expected = (expected_field && expected_field->Is_Changed()) ? expected_field : NULL;	// NAME 2 builder [expected 2]
+		DeltaTemplate<float> *expected_field = Unknown_Manu_Raw_Field<DeltaTemplate<float> >(TargetAuxData, "ExpectedQuality");	// NAME 2 builder; was expected_f
+	DeltaTemplate<float> *expected = (expected_field && expected_field->Is_Changed()) ? expected_field : NULL;	// NAME 2 builder [expected 2]
 
 
 

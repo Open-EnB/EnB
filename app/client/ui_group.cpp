@@ -235,7 +235,7 @@ void UIGroupUnknownE8Class::Build_Formation_Model()
 		FormationModel->Set_Hidden(1);
 		return;
 	}
-	DeltaGroupInfoClass *group = Unknown_Find_Set_Field<DeltaGroupInfoClass>(aux, "GroupInfo");	// NAME 2 builder: the set GroupInfo field (auxdata.h's set find: the find out of line, 0x5927E0, as the client)
+	DeltaGroupContainer *group = Unknown_Find_Set_Field<DeltaGroupContainer>(aux, "GroupInfo");	// NAME 2 builder: the set GroupInfo field (auxdata.h's set find: the find out of line, 0x5927E0, as the client)
 	if (group) { int formation = 0;	// NAME 2 builder [formation 2]
 		if (group->Formation.Value) {
 			const char *name = group->FormationName.String;
@@ -1251,7 +1251,7 @@ void GroupInterface::Unknown_5966A0()
 
 
 
-template<class C> inline C *Unknown_Find_Aux_Field(DeltaContainer *const &root, const char *name) { AuxDataName n(name); DeltaContainer *r = root; return(Unknown_Find_Field<C>(r, n)); } template<class C> inline C *Find_Aux(DeltaContainer *const &root, const char *name) { return(Unknown_Find_Aux_Field<C>(root, name)); } static inline DeltaGroupMember *Get_Group_Member(DeltaGroupInfoClass *g, int i) { return((DeltaGroupMember *)g->Members.Children[i]); }	// device (D302): inline-helper x2, holds 0x596770 0x598920 (Unknown_Find_Aux_Field, Find_Aux; Get_Group_Member is the client's shape at six sites)	// NAME 3 agree qwen+sonnet [root 2, name 2, n 1, r 1, Find_Aux 2, Get_Group_Member 2, g 1, i 1, root 2, name 2]; was Unknown_Find_Aux: neutral (D10): auxdata.h's find through two inline layers (ui_manu.cpp's form): out of line as the client in both branches; Get_Group_Member: the group's i-th member through one inline layer (0x596770's second loop: the client's inline cut, no dead read)
+template<class C> inline C *Unknown_Find_Aux_Field(DeltaContainer *const &root, const char *name) { AuxDataName n(name); DeltaContainer *r = root; return(Unknown_Find_Field<C>(r, n)); } template<class C> inline C *Find_Aux(DeltaContainer *const &root, const char *name) { return(Unknown_Find_Aux_Field<C>(root, name)); } static inline DeltaGroupMember *Get_Group_Member(DeltaGroupContainer *g, int i) { return((DeltaGroupMember *)g->Members.Children[i]); }	// device (D302): inline-helper x2, holds 0x596770 0x598920 (Unknown_Find_Aux_Field, Find_Aux; Get_Group_Member is the client's shape at six sites)	// NAME 3 agree qwen+sonnet [root 2, name 2, n 1, r 1, Find_Aux 2, Get_Group_Member 2, g 1, i 1, root 2, name 2]; was Unknown_Find_Aux: neutral (D10): auxdata.h's find through two inline layers (ui_manu.cpp's form): out of line as the client in both branches; Get_Group_Member: the group's i-th member through one inline layer (0x596770's second loop: the client's inline cut, no dead read)
 // 0x596770
 // exact (W9b): both loops read the group's i-th member through Get_Group_Member (the first loop's compare and the second loop's head are the client's) and the count as a const local (BD1; it replaced a discarded sum) gives the two std::string temporaries the client's inline cut (night 2026-11-28 lever: dead spenders + growers, 0x44C900); attempts.py show 0x596770
 void GroupInterface::Unknown_596770(bool arg)
@@ -1264,12 +1264,12 @@ void GroupInterface::Unknown_596770(bool arg)
 	DeltaContainer *aux = sclient->AuxData;
 
 	FAIL_IF(!aux) return;
-	DeltaGroupInfoClass *group;
+	DeltaGroupContainer *group;  // NAME 2 builder
 	if (arg) {
-		DeltaGroupInfoClass *t = Find_Aux<DeltaGroupInfoClass>(aux, "GroupInfo");
+		DeltaGroupContainer *t = Find_Aux<DeltaGroupContainer>(aux, "GroupInfo");  // NAME 1 neutral: the field the aux lookup found (named by its type)
 		group = (t && t->Is_Valid()) ? t : NULL;
 	} else {
-		DeltaGroupInfoClass *t = Find_Aux<DeltaGroupInfoClass>(aux, "GroupInfo");
+		DeltaGroupContainer *t = Find_Aux<DeltaGroupContainer>(aux, "GroupInfo");  // NAME 1 neutral: the field the aux lookup found (named by its type)
 		group = (t && t->Is_Changed()) ? t : NULL;
 	}
 	if (group) {
@@ -1609,7 +1609,7 @@ bool GroupInterface::Unknown_5979A0()
 	SpaceClientClass *sclient = Client->As_Space_Client();	// NAME 2 builder: the space client (As_Space_Client)
 	DeltaContainer *aux = sclient->AuxData;
 	if (aux) {
-		DeltaGroupInfoClass *group = Unknown_Find_Set_Field<DeltaGroupInfoClass>(aux, "GroupInfo");	// NAME 2 builder: the set GroupInfo field
+		DeltaGroupContainer *group = Unknown_Find_Set_Field<DeltaGroupContainer>(aux, "GroupInfo");	// NAME 2 builder: the set GroupInfo field
 		if (group) {
 			if (stricmp(group->FormationName.String, "")) return(true); else return(false);
 		}
@@ -1627,7 +1627,7 @@ bool GroupInterface::Unknown_597A60()
 	SpaceClientClass *sclient = Client->As_Space_Client();	// NAME 2 builder: the space client (As_Space_Client)
 	DeltaContainer *aux = sclient->AuxData;
 	if (aux) {
-		DeltaGroupInfoClass *group = Unknown_Find_Set_Field<DeltaGroupInfoClass>(aux, "GroupInfo");	// NAME 2 builder: the set GroupInfo field
+		DeltaGroupContainer *group = Unknown_Find_Set_Field<DeltaGroupContainer>(aux, "GroupInfo");	// NAME 2 builder: the set GroupInfo field
 		if (group) {
 			if (group->Formation.Value) return(true); else return(false);
 		}
@@ -1768,7 +1768,7 @@ void GroupInterface::Set_Formation_Buttons_Visible(bool value)
 		FormationButtons[4]->Enable(false);
 		DeltaContainer *aux = Client->As_Space_Client()->AuxData;	// NAME 2 builder: the space client's AuxData
 		if (aux) {
-			DeltaGroupInfoClass *group = Unknown_Group_FieldA<DeltaGroupInfoClass>(aux, "GroupInfo");
+			DeltaGroupContainer *group = Unknown_Group_FieldA<DeltaGroupContainer>(aux, "GroupInfo");  // NAME 2 builder
 			if (group && group->Formation.Value) return;
 		}
 		FormationButtons[5]->Enable(false);
@@ -1779,18 +1779,18 @@ void GroupInterface::Set_Formation_Buttons_Visible(bool value)
 	FormationButtons[8]->Enable(false);
 	FormationButtons[7]->Enable(false);
 	DeltaContainer *aux = Client->As_Space_Client()->AuxData;	// NAME 2 builder: the space client's AuxData
-	DeltaGroupInfoClass *group;
-	if (!aux || !(group = Unknown_Group_FieldA<DeltaGroupInfoClass>(aux, "GroupInfo")) || !group->Formation.Value) {
+	DeltaGroupContainer *group;  // NAME 2 builder
+	if (!aux || !(group = Unknown_Group_FieldA<DeltaGroupContainer>(aux, "GroupInfo")) || !group->Formation.Value) {
 		FormationButtons[4]->Enable(false);
 	}
 	aux = Client->As_Space_Client()->AuxData;
 	if (aux) {
-		DeltaGroupInfoClass *info = Unknown_Group_FieldB<DeltaGroupInfoClass>(aux, "GroupInfo");
+		DeltaGroupContainer *info = Unknown_Group_FieldB<DeltaGroupContainer>(aux, "GroupInfo");  // NAME 2 builder
 		if (info && info->Formation.Value) goto set;
 	}
 	aux = Client->As_Space_Client()->AuxData;
 	if (aux) {
-		DeltaGroupInfoClass *named = Unknown_Group_FieldC<DeltaGroupInfoClass>(aux, "GroupInfo");
+		DeltaGroupContainer *named = Unknown_Group_FieldC<DeltaGroupContainer>(aux, "GroupInfo");  // NAME 2 builder
 		if (named) {
 			const char *formation = named->FormationName.String;
 			if (stricmp(formation, "")) return;
@@ -1872,7 +1872,7 @@ void GroupInterface::Update_Formation_Display()
 		SpaceClientClass *sclient = Client->As_Space_Client();	// NAME 2 builder: the space client (As_Space_Client)
 		DeltaContainer *aux = sclient->AuxData;
 		if (aux) {
-			DeltaGroupInfoClass *group = Unknown_Find_Set_Field<DeltaGroupInfoClass>(aux, "GroupInfo");	// NAME 2 builder: the GroupInfo field (set)
+			DeltaGroupContainer *group = Unknown_Find_Set_Field<DeltaGroupContainer>(aux, "GroupInfo");	// NAME 2 builder: the GroupInfo field (set)
 			if (group) {
 				for (unsigned int i = 0; i < Members.size(); i++) {
 					Members[i]->Unknown18 = ((DeltaGroupMember *)group->Members.Children[i])->Position.Value;

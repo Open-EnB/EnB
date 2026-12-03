@@ -206,14 +206,14 @@ bool AvatarPipClass::Update_Avatar(const char *name, unsigned id, AvatarClass *a
 			Unknown_Set_Avatar(this, Create_Peek(avatar));
 		} else {
 			FAIL_IF(!Client) return(false);
-			DeltaPlayerClass *aux = Client->AuxData;
+			PlayerAuxDataClass *aux = Client->AuxData;  // NAME 2 builder
 
 			FAIL_IF(!aux) return(false);
 			unsigned avatar_id;
 			if (id) {
 				avatar_id = id;
 			} else {
-				DeltaTemplateClass<int> *npc_id = Unknown_Find_Set_Field<DeltaTemplateClass<int> >((DeltaContainer *)aux, "PIPAvatarID");	// NAME 2 builder: the 'PIPAvatarID' field
+				DeltaTemplate<int> *npc_id = Unknown_Find_Set_Field<DeltaTemplate<int> >((DeltaContainer *)aux, "PIPAvatarID");	// NAME 2 builder: the 'PIPAvatarID' field
 
 
 

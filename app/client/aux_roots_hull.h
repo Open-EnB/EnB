@@ -21,12 +21,12 @@ inline char *Value_To_String(char *buf, int, const HullPreviewStatusEnum &value)
 inline bool String_To_Value(const char *text, HullPreviewStatusEnum *value) { return sscanf(text, "%d", *value) != 0; }
 
 // vtable 0xB03304, built inline in 0x7518A0
-// NAME 2 d24: the client's root string "Hull", Westwood XxxClass (D24); structure = - (no match)
-class DeltaHullClass : public UnknownSendRootClass
+// NAME 5 thunk A: binary.md 5.11; before the rename NAME 2 d24: the client's root string "Hull", Westwood XxxClass (D24); structure = - (no match)
+class HullPreviewAuxDataClass : public UnknownSendRootClass
 {
 public:
 #if (defined(AUX_ROOTS_ALL) || defined(AUX_CTORS_HULL)) && !defined(AUX_CTORS_PLAYER)
-	DeltaHullClass(int unknown) :
+	HullPreviewAuxDataClass(int unknown) :
 		UnknownSendRootClass(unknown, "Hull"),
 		Name("Name", ""),
 		Owner("Owner", ""),
@@ -46,16 +46,16 @@ public:
 		Initialize();
 	}
 #else
-	DeltaHullClass(int unknown);
+	HullPreviewAuxDataClass(int unknown);
 #endif
 
 	DeltaString Name;	// +0xAC  // NAME 5 string: the aux tree's field name
 	DeltaString Owner;	// +0x134  // NAME 5 string: the aux tree's field name
 	DeltaShipInvClass Inventory;	// +0x1BC
-	DeltaTemplateClass<int> HullIndex;	// +0x8BC
-	DeltaTemplateClass<int> BaseAsset;	// +0x944
-	DeltaTemplateClass<int> ExchangeCost;	// +0x9CC
-	DeltaTemplateClass<HullPreviewStatusEnum> Status;	// +0xA54
+	DeltaTemplate<int> HullIndex;	// +0x8BC  // NAME 5 string: the aux tree's field name
+	DeltaTemplate<int> BaseAsset;	// +0x944  // NAME 5 string: the aux tree's field name
+	DeltaTemplate<int> ExchangeCost;	// +0x9CC  // NAME 5 string: the aux tree's field name
+	DeltaTemplate<HullPreviewStatusEnum> Status;	// +0xA54  // NAME 5 string: the aux tree's field name
 };
 
 #endif //__AUX_ROOTS_HULL_H

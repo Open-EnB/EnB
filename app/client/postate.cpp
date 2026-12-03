@@ -931,7 +931,7 @@ void PlayerPositionalStateClass::Unknown_717430(Vector2 *zband, DeltaContainer *
 	float *acceleration = 0;
 	if (turn) {
 		AuxDataName name("MaxTurnRate");
-		DeltaTemplateClass<float> *t = Unknown_Find_Set_Field<DeltaTemplateClass<float> >(aux_data, name);
+		DeltaTemplate<float> *t = Unknown_Find_Set_Field<DeltaTemplate<float> >(aux_data, name);  // NAME 1 neutral: the field the aux lookup found (named by its type)
 		if (t) {
 			turn_rate_value = -(t->Value * *turn); turn_rate_value *= 0.001f;
 			turn_rate = &turn_rate_value;
@@ -940,7 +940,7 @@ void PlayerPositionalStateClass::Unknown_717430(Vector2 *zband, DeltaContainer *
 	}
 	if (tilt) {
 		AuxDataName name("MaxTiltRate");
-		DeltaTemplateClass<float> *t = Unknown_Find_Set_Field<DeltaTemplateClass<float> >(aux_data, name);
+		DeltaTemplate<float> *t = Unknown_Find_Set_Field<DeltaTemplate<float> >(aux_data, name);  // NAME 1 neutral: the field the aux lookup found (named by its type)
 		if (t) {
 			tilt_rate_value = -(t->Value * *tilt); tilt_rate_value *= 0.001f;
 			tilt_rate = &tilt_rate_value;
@@ -954,7 +954,7 @@ void PlayerPositionalStateClass::Unknown_717430(Vector2 *zband, DeltaContainer *
 				speed_value = 10.0f; speed = &speed_value;
 			} else {
 				AuxDataName name("MaxSpeed");
-				DeltaTemplateClass<float> *t = Unknown_Find_Set_Field<DeltaTemplateClass<float> >(aux_data, name); aux_data->Children.size(); aux_data->Children.size(); aux_data->Children.size(); aux_data->Children.size(); aux_data->Children.size(); aux_data->Children.size();
+				DeltaTemplate<float> *t = Unknown_Find_Set_Field<DeltaTemplate<float> >(aux_data, name); aux_data->Children.size(); aux_data->Children.size(); aux_data->Children.size(); aux_data->Children.size(); aux_data->Children.size(); aux_data->Children.size();  // NAME 1 neutral: the field the aux lookup found (named by its type)
 				if (t) {
 					speed_value = t->Value * 0.001f; speed = &speed_value;
 				} else {
@@ -966,7 +966,7 @@ void PlayerPositionalStateClass::Unknown_717430(Vector2 *zband, DeltaContainer *
 				speed_value = -10.0f; speed = &speed_value;
 			} else {
 				AuxDataName name("MinSpeed");
-				DeltaTemplateClass<float> *t = Unknown_Find_Set_Field<DeltaTemplateClass<float> >(aux_data, name);
+				DeltaTemplate<float> *t = Unknown_Find_Set_Field<DeltaTemplate<float> >(aux_data, name);  // NAME 1 neutral: the field the aux lookup found (named by its type)
 				if (t) {
 					speed_value = t->Value * 0.001f; speed = &speed_value;
 				} else {
@@ -980,7 +980,7 @@ void PlayerPositionalStateClass::Unknown_717430(Vector2 *zband, DeltaContainer *
 		if (speed) {
 			
 			AuxDataName name("Acceleration");
-			DeltaTemplateClass<float> *t = Unknown_Find_Set_Field<DeltaTemplateClass<float> >(aux_data, name);
+			DeltaTemplate<float> *t = Unknown_Find_Set_Field<DeltaTemplate<float> >(aux_data, name);  // NAME 1 neutral: the field the aux lookup found (named by its type)
 			if (t) {
 				acceleration_value = t->Value * 0.000001f;
 				acceleration = &acceleration_value;
@@ -1006,7 +1006,7 @@ void PlayerPositionalStateClass::Unknown_717430(Vector2 *zband, DeltaContainer *
 		Extrap->Set_Motion(time, speed, acceleration, turn_rate, tilt_rate);
 	}
 	Unknown20 = true;
-	MovementID += count; return; Unknown_Find_Set_Field<DeltaTemplateClass<float> >(NULL, *(AuxDataName *)&acceleration);	// a dead find (unreachable: no code) takes acceleration's address, so VC6 keeps it in memory untracked: the join after the Acceleration find rereads it and tests (not threaded), and the six rate locals take the client's slots (ui_manu 0x5B6060's device; D272)
+	MovementID += count; return; Unknown_Find_Set_Field<DeltaTemplate<float> >(NULL, *(AuxDataName *)&acceleration);	// a dead find (unreachable: no code) takes acceleration's address, so VC6 keeps it in memory untracked: the join after the Acceleration find rereads it and tests (not threaded), and the six rate locals take the client's slots (ui_manu 0x5B6060's device; D272)
 }
 
 // 0x7179A0 (the five dead aux_data->Children.size() after the AutoLevel find spend the inline budget: its Cast 0x584FF0 called out of line, as the client's; D272)
@@ -1016,10 +1016,10 @@ void PlayerPositionalStateClass::Unknown_7179A0(Vector2 *zband, DeltaContainer *
 	float tilt_rate = 0.0f;
 	if (auto_level) {
 		AuxDataName name("AutoLevel");
-		DeltaTemplateClass<bool> *t = Unknown_Find_Set_Field<DeltaTemplateClass<bool> >(aux_data, name); aux_data->Children.size(); aux_data->Children.size(); aux_data->Children.size(); aux_data->Children.size(); aux_data->Children.size();
+		DeltaTemplate<bool> *t = Unknown_Find_Set_Field<DeltaTemplate<bool> >(aux_data, name); aux_data->Children.size(); aux_data->Children.size(); aux_data->Children.size(); aux_data->Children.size(); aux_data->Children.size();  // NAME 1 neutral: the field the aux lookup found (named by its type)
 		if (t && t->Value) {
 			AuxDataName rate_name("MaxTiltRate");
-			DeltaTemplateClass<float> *r = Unknown_Find_Set_Field<DeltaTemplateClass<float> >(aux_data, rate_name);
+			DeltaTemplate<float> *r = Unknown_Find_Set_Field<DeltaTemplate<float> >(aux_data, rate_name);  // NAME 1 neutral: the rate field the aux lookup found
 			if (r) {
 				tilt_rate = r->Value * 0.001f;
 			}

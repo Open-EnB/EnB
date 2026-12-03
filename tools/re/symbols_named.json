@@ -19,51 +19,51 @@
  },
  {
   "address": "0x702890",
-  "symbol": "??0?$DeltaTemplateClass@W4EffectGeneratorUsageBF@@@@QAE@PBDABW4EffectGeneratorUsageBF@@@Z",
+  "symbol": "??0?$DeltaTemplate@W4EffectGeneratorUsageBF@@@@QAE@PBDABW4EffectGeneratorUsageBF@@@Z",
   "evidence": "the generated value type renamed after its KVPair's Get_Type_Name string (tools/re/auxroots.py CLIENT_TYPES, AR2 2026-10-31)",
-  "replaces": "??0?$DeltaTemplateClass@W4UnknownB01844Enum@@@@QAE@PBDABW4UnknownB01844Enum@@@Z"
+  "replaces": "??0?$DeltaTemplate@W4UnknownB01844Enum@@@@QAE@PBDABW4UnknownB01844Enum@@@Z"
  },
  {
   "address": "0x7028D0",
-  "symbol": "??0?$DeltaTemplateClass@W4TargetGeneratorSummaryBF@@@@QAE@PBDABW4TargetGeneratorSummaryBF@@@Z",
+  "symbol": "??0?$DeltaTemplate@W4TargetGeneratorSummaryBF@@@@QAE@PBDABW4TargetGeneratorSummaryBF@@@Z",
   "evidence": "the generated value type renamed after its KVPair's Get_Type_Name string (tools/re/auxroots.py CLIENT_TYPES, AR2 2026-10-31)",
-  "replaces": "??0?$DeltaTemplateClass@W4UnknownB0189CEnum@@@@QAE@PBDABW4UnknownB0189CEnum@@@Z"
+  "replaces": "??0?$DeltaTemplate@W4UnknownB0189CEnum@@@@QAE@PBDABW4UnknownB0189CEnum@@@Z"
  },
  {
   "address": "0x702910",
-  "symbol": "??0?$DeltaTemplateClass@W4GameActionValidityBitFlag@@@@QAE@PBDABW4GameActionValidityBitFlag@@@Z",
+  "symbol": "??0?$DeltaTemplate@W4GameActionValidityBitFlag@@@@QAE@PBDABW4GameActionValidityBitFlag@@@Z",
   "evidence": "the generated value type renamed after its KVPair's Get_Type_Name string (tools/re/auxroots.py CLIENT_TYPES, AR2 2026-10-31)",
-  "replaces": "??0?$DeltaTemplateClass@W4UnknownB018F4Enum@@@@QAE@PBDABW4UnknownB018F4Enum@@@Z"
+  "replaces": "??0?$DeltaTemplate@W4UnknownB018F4Enum@@@@QAE@PBDABW4UnknownB018F4Enum@@@Z"
  },
  {
   "address": "0x703780",
-  "symbol": "??0?$DeltaArrayClass@UProjectedDecalClass@@@@QAE@PBDHABUProjectedDecalClass@@@Z",
+  "symbol": "??0?$DeltaArray@UProjectedDecalClass@@@@QAE@PBDHABUProjectedDecalClass@@@Z",
   "evidence": "the generated value type renamed after its KVPair's Get_Type_Name string (tools/re/auxroots.py CLIENT_TYPES, AR2 2026-10-31)",
-  "replaces": "??0?$DeltaArrayClass@UUnknownB01A40Type@@@@QAE@PBDHABUUnknownB01A40Type@@@Z"
+  "replaces": "??0?$DeltaArray@UUnknownB01A40Type@@@@QAE@PBDHABUUnknownB01A40Type@@@Z"
  },
  {
   "address": "0x7054C0",
-  "symbol": "?Unknown_00@?$DeltaTemplateClass@UProjectedDecalClass@@@@UAEXPAVKVEncoderClass@@@Z",
+  "symbol": "?Unknown_00@?$DeltaTemplate@UProjectedDecalClass@@@@UAEXPAVKVEncoderClass@@@Z",
   "evidence": "the generated value type renamed after its KVPair's Get_Type_Name string (tools/re/auxroots.py CLIENT_TYPES, AR2 2026-10-31)",
-  "replaces": "?Unknown_00@?$DeltaTemplateClass@UProjectedDecalClass@@@@UAEXPAVDeltaChildVisitorClass@@@Z"
+  "replaces": "?Unknown_00@?$DeltaTemplate@UProjectedDecalClass@@@@UAEXPAVDeltaChildVisitorClass@@@Z"
  },
  {
   "address": "0x705640",
-  "symbol": "?Read@?$DeltaTemplateClass@UProjectedDecalClass@@@@UAE_NAAVLinearBuffer@@ABVDurationClass@@@Z",
+  "symbol": "?Read@?$DeltaTemplate@UProjectedDecalClass@@@@UAE_NAAVLinearBuffer@@ABVDurationClass@@@Z",
   "evidence": "the generated value type renamed after its KVPair's Get_Type_Name string (tools/re/auxroots.py CLIENT_TYPES, AR2 2026-10-31)",
-  "replaces": "?Read@?$DeltaTemplateClass@UUnknownB01A40Type@@@@UAE_NAAVLinearBuffer@@ABVDurationClass@@@Z"
+  "replaces": "?Read@?$DeltaTemplate@UUnknownB01A40Type@@@@UAE_NAAVLinearBuffer@@ABVDurationClass@@@Z"
  },
  {
   "address": "0x705710",
-  "symbol": "?Write@?$DeltaTemplateClass@UProjectedDecalClass@@@@UAE_NAAVLinearBuffer@@@Z",
+  "symbol": "?Write@?$DeltaTemplate@UProjectedDecalClass@@@@UAE_NAAVLinearBuffer@@@Z",
   "evidence": "the generated value type renamed after its KVPair's Get_Type_Name string (tools/re/auxroots.py CLIENT_TYPES, AR2 2026-10-31)",
-  "replaces": "?Write@?$DeltaTemplateClass@UUnknownB01A40Type@@@@UAE_NAAVLinearBuffer@@@Z"
+  "replaces": "?Write@?$DeltaTemplate@UUnknownB01A40Type@@@@UAE_NAAVLinearBuffer@@@Z"
  },
  {
   "address": "0x705AD0",
-  "symbol": "??0?$DeltaTemplateClass@UProjectedDecalClass@@@@QAE@PBDABUProjectedDecalClass@@@Z",
+  "symbol": "??0?$DeltaTemplate@UProjectedDecalClass@@@@QAE@PBDABUProjectedDecalClass@@@Z",
   "evidence": "the generated value type renamed after its KVPair's Get_Type_Name string (tools/re/auxroots.py CLIENT_TYPES, AR2 2026-10-31)",
-  "replaces": "??0?$DeltaTemplateClass@UUnknownB01A40Type@@@@QAE@PBDABUUnknownB01A40Type@@@Z"
+  "replaces": "??0?$DeltaTemplate@UUnknownB01A40Type@@@@QAE@PBDABUUnknownB01A40Type@@@Z"
  },
  {
   "address": "0x7065D0",
@@ -73,9 +73,9 @@
  },
  {
   "address": "0x706610",
-  "symbol": "??_E?$DeltaTemplateClass@UProjectedDecalClass@@@@UAEPAXI@Z",
+  "symbol": "??_E?$DeltaTemplate@UProjectedDecalClass@@@@UAEPAXI@Z",
   "evidence": "the generated value type renamed after its KVPair's Get_Type_Name string (tools/re/auxroots.py CLIENT_TYPES, AR2 2026-10-31)",
-  "replaces": "??_E?$DeltaTemplateClass@UUnknownB01A40Type@@@@UAEPAXI@Z"
+  "replaces": "??_E?$DeltaTemplate@UUnknownB01A40Type@@@@UAEPAXI@Z"
  },
  {
   "address": "0x709580",
@@ -91,9 +91,9 @@
  },
  {
   "address": "0xB01A40",
-  "symbol": "??_7?$DeltaTemplateClass@UProjectedDecalClass@@@@6B@",
+  "symbol": "??_7?$DeltaTemplate@UProjectedDecalClass@@@@6B@",
   "evidence": "the generated value type renamed after its KVPair's Get_Type_Name string (tools/re/auxroots.py CLIENT_TYPES, AR2 2026-10-31)",
-  "replaces": "??_7?$DeltaTemplateClass@UUnknownB01A40Type@@@@6B@",
+  "replaces": "??_7?$DeltaTemplate@UUnknownB01A40Type@@@@6B@",
   "kind": "vtable"
  },
  {
@@ -694,33 +694,33 @@
  },
  {
   "address": "0x7537F0",
-  "symbol": "??1?$DeltaTemplateClass@USkillLevelAvailabilityStruct@@@@UAE@XZ",
+  "symbol": "??1?$DeltaTemplate@USkillLevelAvailabilityStruct@@@@UAE@XZ",
   "evidence": "the generated value type renamed after its KVPair's Get_Type_Name string 'SkillLevelAvailabilityStruct' (0x759CE0; tools/re/auxroots.py CLIENT_TYPES, AUXR 2026-11-04)",
-  "replaces": "??1?$DeltaTemplateClass@UUnknownB03694Type@@@@UAE@XZ"
+  "replaces": "??1?$DeltaTemplate@UUnknownB03694Type@@@@UAE@XZ"
  },
  {
   "address": "0x755DA0",
-  "symbol": "??_G?$DeltaTemplateClass@USkillLevelAvailabilityStruct@@@@UAEPAXI@Z",
+  "symbol": "??_G?$DeltaTemplate@USkillLevelAvailabilityStruct@@@@UAEPAXI@Z",
   "evidence": "the generated value type renamed after its KVPair's Get_Type_Name string 'SkillLevelAvailabilityStruct' (0x759CE0; tools/re/auxroots.py CLIENT_TYPES, AUXR 2026-11-04)",
-  "replaces": "??_G?$DeltaTemplateClass@UUnknownB03694Type@@@@UAEPAXI@Z"
+  "replaces": "??_G?$DeltaTemplate@UUnknownB03694Type@@@@UAEPAXI@Z"
  },
  {
   "address": "0x757990",
-  "symbol": "?Unknown_00@?$DeltaTemplateClass@USkillLevelAvailabilityStruct@@@@UAEXPAVKVEncoderClass@@@Z",
+  "symbol": "?Unknown_00@?$DeltaTemplate@USkillLevelAvailabilityStruct@@@@UAEXPAVKVEncoderClass@@@Z",
   "evidence": "the generated value type renamed after its KVPair's Get_Type_Name string 'SkillLevelAvailabilityStruct' (0x759CE0; tools/re/auxroots.py CLIENT_TYPES, AUXR 2026-11-04)",
-  "replaces": "?Unknown_00@?$DeltaTemplateClass@USkillLevelAvailabilityStruct@@@@UAEXPAVDeltaChildVisitorClass@@@Z"
+  "replaces": "?Unknown_00@?$DeltaTemplate@USkillLevelAvailabilityStruct@@@@UAEXPAVDeltaChildVisitorClass@@@Z"
  },
  {
   "address": "0x757B00",
-  "symbol": "?Read@?$DeltaTemplateClass@USkillLevelAvailabilityStruct@@@@UAE_NAAVLinearBuffer@@ABVDurationClass@@@Z",
+  "symbol": "?Read@?$DeltaTemplate@USkillLevelAvailabilityStruct@@@@UAE_NAAVLinearBuffer@@ABVDurationClass@@@Z",
   "evidence": "the generated value type renamed after its KVPair's Get_Type_Name string 'SkillLevelAvailabilityStruct' (0x759CE0; tools/re/auxroots.py CLIENT_TYPES, AUXR 2026-11-04)",
-  "replaces": "?Read@?$DeltaTemplateClass@UUnknownB03694Type@@@@UAE_NAAVLinearBuffer@@ABVDurationClass@@@Z"
+  "replaces": "?Read@?$DeltaTemplate@UUnknownB03694Type@@@@UAE_NAAVLinearBuffer@@ABVDurationClass@@@Z"
  },
  {
   "address": "0x757BA0",
-  "symbol": "?Write@?$DeltaTemplateClass@USkillLevelAvailabilityStruct@@@@UAE_NAAVLinearBuffer@@@Z",
+  "symbol": "?Write@?$DeltaTemplate@USkillLevelAvailabilityStruct@@@@UAE_NAAVLinearBuffer@@@Z",
   "evidence": "the generated value type renamed after its KVPair's Get_Type_Name string 'SkillLevelAvailabilityStruct' (0x759CE0; tools/re/auxroots.py CLIENT_TYPES, AUXR 2026-11-04)",
-  "replaces": "?Write@?$DeltaTemplateClass@UUnknownB03694Type@@@@UAE_NAAVLinearBuffer@@@Z"
+  "replaces": "?Write@?$DeltaTemplate@UUnknownB03694Type@@@@UAE_NAAVLinearBuffer@@@Z"
  },
  {
   "address": "0x759110",
@@ -808,10 +808,10 @@
  },
  {
   "address": "0xB03694",
-  "symbol": "??_7?$DeltaTemplateClass@USkillLevelAvailabilityStruct@@@@6B@",
+  "symbol": "??_7?$DeltaTemplate@USkillLevelAvailabilityStruct@@@@6B@",
   "evidence": "the generated value type renamed after its KVPair's Get_Type_Name string 'SkillLevelAvailabilityStruct' (0x759CE0; tools/re/auxroots.py CLIENT_TYPES, AUXR 2026-11-04)",
   "kind": "vtable",
-  "replaces": "??_7?$DeltaTemplateClass@UUnknownB03694Type@@@@6B@"
+  "replaces": "??_7?$DeltaTemplate@UUnknownB03694Type@@@@6B@"
  },
  {
   "address": "0xB03AB4",
@@ -925,15 +925,15 @@
  },
  {
   "address": "0x4A6C90",
-  "symbol": "?Unknown_00@?$DeltaTemplateClass@M@@UAEXPAVKVEncoderClass@@@Z",
+  "symbol": "?Unknown_00@?$DeltaTemplate@M@@UAEXPAVKVEncoderClass@@@Z",
   "evidence": "DeltaChildVisitorClass renamed KVEncoderClass (D206)",
-  "replaces": "?Unknown_00@?$DeltaTemplateClass@M@@UAEXPAVDeltaChildVisitorClass@@@Z"
+  "replaces": "?Unknown_00@?$DeltaTemplate@M@@UAEXPAVDeltaChildVisitorClass@@@Z"
  },
  {
   "address": "0x4A71E0",
-  "symbol": "?Unknown_00@?$DeltaTemplateClass@VMoneyType@@@@UAEXPAVKVEncoderClass@@@Z",
+  "symbol": "?Unknown_00@?$DeltaTemplate@VMoneyType@@@@UAEXPAVKVEncoderClass@@@Z",
   "evidence": "DeltaChildVisitorClass renamed KVEncoderClass (D206)",
-  "replaces": "?Unknown_00@?$DeltaTemplateClass@VMoneyType@@@@UAEXPAVDeltaChildVisitorClass@@@Z"
+  "replaces": "?Unknown_00@?$DeltaTemplate@VMoneyType@@@@UAEXPAVDeltaChildVisitorClass@@@Z"
  },
  {
   "address": "0x4A7E60",
@@ -943,9 +943,9 @@
  },
  {
   "address": "0x4A8330",
-  "symbol": "?Unknown_00@?$DeltaTemplateClass@VDurationClass@@@@UAEXPAVKVEncoderClass@@@Z",
+  "symbol": "?Unknown_00@?$DeltaTemplate@VDurationClass@@@@UAEXPAVKVEncoderClass@@@Z",
   "evidence": "DeltaChildVisitorClass renamed KVEncoderClass (D206)",
-  "replaces": "?Unknown_00@?$DeltaTemplateClass@VDurationClass@@@@UAEXPAVDeltaChildVisitorClass@@@Z"
+  "replaces": "?Unknown_00@?$DeltaTemplate@VDurationClass@@@@UAEXPAVDeltaChildVisitorClass@@@Z"
  },
  {
   "address": "0x4B1790",
@@ -1057,117 +1057,117 @@
  },
  {
   "address": "0x701290",
-  "symbol": "?Unknown_00@?$DeltaTemplateClass@H@@UAEXPAVKVEncoderClass@@@Z",
+  "symbol": "?Unknown_00@?$DeltaTemplate@H@@UAEXPAVKVEncoderClass@@@Z",
   "evidence": "DeltaChildVisitorClass renamed KVEncoderClass (D206)",
-  "replaces": "?Unknown_00@?$DeltaTemplateClass@H@@UAEXPAVDeltaChildVisitorClass@@@Z"
+  "replaces": "?Unknown_00@?$DeltaTemplate@H@@UAEXPAVDeltaChildVisitorClass@@@Z"
  },
  {
   "address": "0x702A10",
-  "symbol": "?Unknown_00@?$DeltaTemplateClass@W4EffectGeneratorUsageBF@@@@UAEXPAVKVEncoderClass@@@Z",
+  "symbol": "?Unknown_00@?$DeltaTemplate@W4EffectGeneratorUsageBF@@@@UAEXPAVKVEncoderClass@@@Z",
   "evidence": "DeltaChildVisitorClass renamed KVEncoderClass (D206)",
-  "replaces": "?Unknown_00@?$DeltaTemplateClass@W4EffectGeneratorUsageBF@@@@UAEXPAVDeltaChildVisitorClass@@@Z"
+  "replaces": "?Unknown_00@?$DeltaTemplate@W4EffectGeneratorUsageBF@@@@UAEXPAVDeltaChildVisitorClass@@@Z"
  },
  {
   "address": "0x702C30",
-  "symbol": "?Unknown_00@?$DeltaTemplateClass@W4TargetGeneratorSummaryBF@@@@UAEXPAVKVEncoderClass@@@Z",
+  "symbol": "?Unknown_00@?$DeltaTemplate@W4TargetGeneratorSummaryBF@@@@UAEXPAVKVEncoderClass@@@Z",
   "evidence": "DeltaChildVisitorClass renamed KVEncoderClass (D206)",
-  "replaces": "?Unknown_00@?$DeltaTemplateClass@W4TargetGeneratorSummaryBF@@@@UAEXPAVDeltaChildVisitorClass@@@Z"
+  "replaces": "?Unknown_00@?$DeltaTemplate@W4TargetGeneratorSummaryBF@@@@UAEXPAVDeltaChildVisitorClass@@@Z"
  },
  {
   "address": "0x702E50",
-  "symbol": "?Unknown_00@?$DeltaTemplateClass@W4GameActionValidityBitFlag@@@@UAEXPAVKVEncoderClass@@@Z",
+  "symbol": "?Unknown_00@?$DeltaTemplate@W4GameActionValidityBitFlag@@@@UAEXPAVKVEncoderClass@@@Z",
   "evidence": "DeltaChildVisitorClass renamed KVEncoderClass (D206)",
-  "replaces": "?Unknown_00@?$DeltaTemplateClass@W4GameActionValidityBitFlag@@@@UAEXPAVDeltaChildVisitorClass@@@Z"
+  "replaces": "?Unknown_00@?$DeltaTemplate@W4GameActionValidityBitFlag@@@@UAEXPAVDeltaChildVisitorClass@@@Z"
  },
  {
   "address": "0x703070",
-  "symbol": "?Unknown_00@?$DeltaTemplateClass@W4ItemStateEnum@@@@UAEXPAVKVEncoderClass@@@Z",
+  "symbol": "?Unknown_00@?$DeltaTemplate@W4ItemStateEnum@@@@UAEXPAVKVEncoderClass@@@Z",
   "evidence": "DeltaChildVisitorClass renamed KVEncoderClass (D206)",
-  "replaces": "?Unknown_00@?$DeltaTemplateClass@W4ItemStateEnum@@@@UAEXPAVDeltaChildVisitorClass@@@Z"
+  "replaces": "?Unknown_00@?$DeltaTemplate@W4ItemStateEnum@@@@UAEXPAVDeltaChildVisitorClass@@@Z"
  },
  {
   "address": "0x703330",
-  "symbol": "?Unknown_00@?$DeltaTemplateClass@_N@@UAEXPAVKVEncoderClass@@@Z",
+  "symbol": "?Unknown_00@?$DeltaTemplate@_N@@UAEXPAVKVEncoderClass@@@Z",
   "evidence": "DeltaChildVisitorClass renamed KVEncoderClass (D206)",
-  "replaces": "?Unknown_00@?$DeltaTemplateClass@_N@@UAEXPAVDeltaChildVisitorClass@@@Z"
+  "replaces": "?Unknown_00@?$DeltaTemplate@_N@@UAEXPAVDeltaChildVisitorClass@@@Z"
  },
  {
   "address": "0x703B30",
-  "symbol": "?Unknown_00@?$DeltaTemplateClass@W4GuildRankType@@@@UAEXPAVKVEncoderClass@@@Z",
+  "symbol": "?Unknown_00@?$DeltaTemplate@W4GuildRankType@@@@UAEXPAVKVEncoderClass@@@Z",
   "evidence": "DeltaChildVisitorClass renamed KVEncoderClass (D206)",
-  "replaces": "?Unknown_00@?$DeltaTemplateClass@W4GuildRankType@@@@UAEXPAVDeltaChildVisitorClass@@@Z"
+  "replaces": "?Unknown_00@?$DeltaTemplate@W4GuildRankType@@@@UAEXPAVDeltaChildVisitorClass@@@Z"
  },
  {
   "address": "0x703F90",
-  "symbol": "?Unknown_00@?$DeltaTemplateClass@W4InterruptStateType@@@@UAEXPAVKVEncoderClass@@@Z",
+  "symbol": "?Unknown_00@?$DeltaTemplate@W4InterruptStateType@@@@UAEXPAVKVEncoderClass@@@Z",
   "evidence": "DeltaChildVisitorClass renamed KVEncoderClass (D206)",
-  "replaces": "?Unknown_00@?$DeltaTemplateClass@W4InterruptStateType@@@@UAEXPAVDeltaChildVisitorClass@@@Z"
+  "replaces": "?Unknown_00@?$DeltaTemplate@W4InterruptStateType@@@@UAEXPAVDeltaChildVisitorClass@@@Z"
  },
  {
   "address": "0x7041B0",
-  "symbol": "?Unknown_00@?$DeltaTemplateClass@W4WW3DLightAttenuationType@@@@UAEXPAVKVEncoderClass@@@Z",
+  "symbol": "?Unknown_00@?$DeltaTemplate@W4WW3DLightAttenuationType@@@@UAEXPAVKVEncoderClass@@@Z",
   "evidence": "DeltaChildVisitorClass renamed KVEncoderClass (D206)",
-  "replaces": "?Unknown_00@?$DeltaTemplateClass@W4WW3DLightAttenuationType@@@@UAEXPAVDeltaChildVisitorClass@@@Z"
+  "replaces": "?Unknown_00@?$DeltaTemplate@W4WW3DLightAttenuationType@@@@UAEXPAVDeltaChildVisitorClass@@@Z"
  },
  {
   "address": "0x7043D0",
-  "symbol": "?Unknown_00@?$DeltaTemplateClass@W4UnknownB0122CEnum@@@@UAEXPAVKVEncoderClass@@@Z",
+  "symbol": "?Unknown_00@?$DeltaTemplate@W4UnknownB0122CEnum@@@@UAEXPAVKVEncoderClass@@@Z",
   "evidence": "DeltaChildVisitorClass renamed KVEncoderClass (D206)",
-  "replaces": "?Unknown_00@?$DeltaTemplateClass@W4UnknownB0122CEnum@@@@UAEXPAVDeltaChildVisitorClass@@@Z"
+  "replaces": "?Unknown_00@?$DeltaTemplate@W4UnknownB0122CEnum@@@@UAEXPAVDeltaChildVisitorClass@@@Z"
  },
  {
   "address": "0x704A90",
-  "symbol": "?Unknown_00@?$DeltaTemplateClass@W4UnknownB013ECEnum@@@@UAEXPAVKVEncoderClass@@@Z",
+  "symbol": "?Unknown_00@?$DeltaTemplate@W4UnknownB013ECEnum@@@@UAEXPAVKVEncoderClass@@@Z",
   "evidence": "DeltaChildVisitorClass renamed KVEncoderClass (D206)",
-  "replaces": "?Unknown_00@?$DeltaTemplateClass@W4UnknownB013ECEnum@@@@UAEXPAVDeltaChildVisitorClass@@@Z"
+  "replaces": "?Unknown_00@?$DeltaTemplate@W4UnknownB013ECEnum@@@@UAEXPAVDeltaChildVisitorClass@@@Z"
  },
  {
   "address": "0x704CB0",
-  "symbol": "?Unknown_00@?$DeltaTemplateClass@W4UnknownB01394Enum@@@@UAEXPAVKVEncoderClass@@@Z",
+  "symbol": "?Unknown_00@?$DeltaTemplate@W4UnknownB01394Enum@@@@UAEXPAVKVEncoderClass@@@Z",
   "evidence": "DeltaChildVisitorClass renamed KVEncoderClass (D206)",
-  "replaces": "?Unknown_00@?$DeltaTemplateClass@W4UnknownB01394Enum@@@@UAEXPAVDeltaChildVisitorClass@@@Z"
+  "replaces": "?Unknown_00@?$DeltaTemplate@W4UnknownB01394Enum@@@@UAEXPAVDeltaChildVisitorClass@@@Z"
  },
  {
   "address": "0x704ED0",
-  "symbol": "?Unknown_00@?$DeltaTemplateClass@W4UnknownB0133CEnum@@@@UAEXPAVKVEncoderClass@@@Z",
+  "symbol": "?Unknown_00@?$DeltaTemplate@W4UnknownB0133CEnum@@@@UAEXPAVKVEncoderClass@@@Z",
   "evidence": "DeltaChildVisitorClass renamed KVEncoderClass (D206)",
-  "replaces": "?Unknown_00@?$DeltaTemplateClass@W4UnknownB0133CEnum@@@@UAEXPAVDeltaChildVisitorClass@@@Z"
+  "replaces": "?Unknown_00@?$DeltaTemplate@W4UnknownB0133CEnum@@@@UAEXPAVDeltaChildVisitorClass@@@Z"
  },
  {
   "address": "0x705230",
-  "symbol": "?Unknown_00@?$DeltaTemplateClass@I@@UAEXPAVKVEncoderClass@@@Z",
+  "symbol": "?Unknown_00@?$DeltaTemplate@I@@UAEXPAVKVEncoderClass@@@Z",
   "evidence": "DeltaChildVisitorClass renamed KVEncoderClass (D206); the value type renamed with the client's shared KVAccessorClass tables: 0xAEC9C8 is stored by both ~KVPointerAccessorClass<ProfessionType> 0x4F76E0 and ~DeltaTemplateAccessorClass 0x7595F0, 0xAEC9DC by ~KVPointerAccessorClass<RaceType> 0x4F7730 and 0x7595D0, 0xAEB258's slot 0 is KVAccessorClass<unsigned int>'s ??_G 0x4A8600 and 0x706D80 stores it (KV, 2026-11-17)",
-  "replaces": "?Unknown_00@?$DeltaTemplateClass@W4UnknownB011D4Enum@@@@UAEXPAVKVEncoderClass@@@Z"
+  "replaces": "?Unknown_00@?$DeltaTemplate@W4UnknownB011D4Enum@@@@UAEXPAVKVEncoderClass@@@Z"
  },
  {
   "address": "0x706DF0",
-  "symbol": "?Unknown_00@?$DeltaTemplateClass@UInvSlotStruct@@@@UAEXPAVKVEncoderClass@@@Z",
+  "symbol": "?Unknown_00@?$DeltaTemplate@UInvSlotStruct@@@@UAEXPAVKVEncoderClass@@@Z",
   "evidence": "leaf vtable 0xB016DC's value type is InvSlotStruct: its slot +0x00 0x706DF0 builds KVPairTemplateClass<InvSlotStruct> (0xB01E28, Get_Type_Name 0x709C80 'InvSlotStruct') with the accessor 0xB01E4C, whose Set 0x7080C0 compares ints (C5, AR run 2026-11-16)",
-  "replaces": "?Unknown_00@?$DeltaTemplateClass@UUnknownB016DCType@@@@UAEXPAVKVEncoderClass@@@Z"
+  "replaces": "?Unknown_00@?$DeltaTemplate@UUnknownB016DCType@@@@UAEXPAVKVEncoderClass@@@Z"
  },
  {
   "address": "0x757770",
-  "symbol": "?Unknown_00@?$DeltaTemplateClass@W4HullPreviewStatusEnum@@@@UAEXPAVKVEncoderClass@@@Z",
+  "symbol": "?Unknown_00@?$DeltaTemplate@W4HullPreviewStatusEnum@@@@UAEXPAVKVEncoderClass@@@Z",
   "evidence": "DeltaChildVisitorClass renamed KVEncoderClass (D206)",
-  "replaces": "?Unknown_00@?$DeltaTemplateClass@W4HullPreviewStatusEnum@@@@UAEXPAVDeltaChildVisitorClass@@@Z"
+  "replaces": "?Unknown_00@?$DeltaTemplate@W4HullPreviewStatusEnum@@@@UAEXPAVDeltaChildVisitorClass@@@Z"
  },
  {
   "address": "0x757BF0",
-  "symbol": "?Unknown_00@?$DeltaTemplateClass@W4RaceType@@@@UAEXPAVKVEncoderClass@@@Z",
+  "symbol": "?Unknown_00@?$DeltaTemplate@W4RaceType@@@@UAEXPAVKVEncoderClass@@@Z",
   "evidence": "DeltaChildVisitorClass renamed KVEncoderClass (D206); the value type renamed with the client's shared KVAccessorClass tables: 0xAEC9C8 is stored by both ~KVPointerAccessorClass<ProfessionType> 0x4F76E0 and ~DeltaTemplateAccessorClass 0x7595F0, 0xAEC9DC by ~KVPointerAccessorClass<RaceType> 0x4F7730 and 0x7595D0, 0xAEB258's slot 0 is KVAccessorClass<unsigned int>'s ??_G 0x4A8600 and 0x706D80 stores it (KV, 2026-11-17)",
-  "replaces": "?Unknown_00@?$DeltaTemplateClass@W4UnknownB035E0Enum@@@@UAEXPAVKVEncoderClass@@@Z"
+  "replaces": "?Unknown_00@?$DeltaTemplate@W4UnknownB035E0Enum@@@@UAEXPAVKVEncoderClass@@@Z"
  },
  {
   "address": "0x757E10",
-  "symbol": "?Unknown_00@?$DeltaTemplateClass@W4ProfessionType@@@@UAEXPAVKVEncoderClass@@@Z",
+  "symbol": "?Unknown_00@?$DeltaTemplate@W4ProfessionType@@@@UAEXPAVKVEncoderClass@@@Z",
   "evidence": "DeltaChildVisitorClass renamed KVEncoderClass (D206); the value type renamed with the client's shared KVAccessorClass tables: 0xAEC9C8 is stored by both ~KVPointerAccessorClass<ProfessionType> 0x4F76E0 and ~DeltaTemplateAccessorClass 0x7595F0, 0xAEC9DC by ~KVPointerAccessorClass<RaceType> 0x4F7730 and 0x7595D0, 0xAEB258's slot 0 is KVAccessorClass<unsigned int>'s ??_G 0x4A8600 and 0x706D80 stores it (KV, 2026-11-17)",
-  "replaces": "?Unknown_00@?$DeltaTemplateClass@W4UnknownB03588Enum@@@@UAEXPAVKVEncoderClass@@@Z"
+  "replaces": "?Unknown_00@?$DeltaTemplate@W4UnknownB03588Enum@@@@UAEXPAVKVEncoderClass@@@Z"
  },
  {
   "address": "0x758610",
-  "symbol": "?Unknown_00@?$DeltaTemplateClass@W4FormationState@@@@UAEXPAVKVEncoderClass@@@Z",
+  "symbol": "?Unknown_00@?$DeltaTemplate@W4FormationState@@@@UAEXPAVKVEncoderClass@@@Z",
   "evidence": "DeltaChildVisitorClass renamed KVEncoderClass (D206); UnknownB03970Enum renamed FormationState (0xBA9734)",
-  "replaces": "?Unknown_00@?$DeltaTemplateClass@W4FormationState@@@@UAEXPAVDeltaChildVisitorClass@@@Z"
+  "replaces": "?Unknown_00@?$DeltaTemplate@W4FormationState@@@@UAEXPAVDeltaChildVisitorClass@@@Z"
  },
  {
   "address": "0x8C0AE0",
@@ -1184,27 +1184,27 @@
  },
  {
   "address": "0x703F40",
-  "symbol": "?Write@?$DeltaTemplateClass@VVector3@@@@UAE_NAAVLinearBuffer@@@Z",
+  "symbol": "?Write@?$DeltaTemplate@VVector3@@@@UAE_NAAVLinearBuffer@@@Z",
   "evidence": "leaf vtable 0xB00A00's value type is Vector3: its slot +0x00 0x703D50 builds KVPairTemplateClass<Vector3> (0xAEB484) with the accessor 0xB01B2C, whose Set 0x705FD0 compares with fld / fcomp (C5, AR run 2026-11-16)",
-  "replaces": "?Write@?$DeltaTemplateClass@UInvSlotStruct@@@@UAE_NAAVLinearBuffer@@@Z"
+  "replaces": "?Write@?$DeltaTemplate@UInvSlotStruct@@@@UAE_NAAVLinearBuffer@@@Z"
  },
  {
   "address": "0x706FF0",
-  "symbol": "?Write@?$DeltaTemplateClass@UInvSlotStruct@@@@UAE_NAAVLinearBuffer@@@Z",
+  "symbol": "?Write@?$DeltaTemplate@UInvSlotStruct@@@@UAE_NAAVLinearBuffer@@@Z",
   "evidence": "leaf vtable 0xB016DC's value type is InvSlotStruct: its slot +0x00 0x706DF0 builds KVPairTemplateClass<InvSlotStruct> (0xB01E28, Get_Type_Name 0x709C80 'InvSlotStruct') with the accessor 0xB01E4C, whose Set 0x7080C0 compares ints (C5, AR run 2026-11-16)",
-  "replaces": "?Write@?$DeltaTemplateClass@UUnknownB016DCType@@@@UAE_NAAVLinearBuffer@@@Z"
+  "replaces": "?Write@?$DeltaTemplate@UUnknownB016DCType@@@@UAE_NAAVLinearBuffer@@@Z"
  },
  {
   "address": "0x700CB0",
-  "symbol": "??_G?$DeltaTemplateClass@VVector3@@@@UAEPAXI@Z",
+  "symbol": "??_G?$DeltaTemplate@VVector3@@@@UAEPAXI@Z",
   "evidence": "leaf vtable 0xB00A00's value type is Vector3: its slot +0x00 0x703D50 builds KVPairTemplateClass<Vector3> (0xAEB484) with the accessor 0xB01B2C, whose Set 0x705FD0 compares with fld / fcomp (C5, AR run 2026-11-16)",
-  "replaces": "??_G?$DeltaTemplateClass@UInvSlotStruct@@@@UAEPAXI@Z"
+  "replaces": "??_G?$DeltaTemplate@UInvSlotStruct@@@@UAEPAXI@Z"
  },
  {
   "address": "0x706730",
-  "symbol": "??_G?$DeltaTemplateClass@UInvSlotStruct@@@@UAEPAXI@Z",
+  "symbol": "??_G?$DeltaTemplate@UInvSlotStruct@@@@UAEPAXI@Z",
   "evidence": "leaf vtable 0xB016DC's value type is InvSlotStruct: its slot +0x00 0x706DF0 builds KVPairTemplateClass<InvSlotStruct> (0xB01E28, Get_Type_Name 0x709C80 'InvSlotStruct') with the accessor 0xB01E4C, whose Set 0x7080C0 compares ints (C5, AR run 2026-11-16)",
-  "replaces": "??_G?$DeltaTemplateClass@UUnknownB016DCType@@@@UAEPAXI@Z"
+  "replaces": "??_G?$DeltaTemplate@UUnknownB016DCType@@@@UAEPAXI@Z"
  },
  {
   "address": "0x6F6000",
@@ -2798,15 +2798,15 @@
  },
  {
   "address": "0x6F8CF0",
-  "symbol": "??1?$DeltaTemplateClass@VVector3@@@@UAE@XZ",
+  "symbol": "??1?$DeltaTemplate@VVector3@@@@UAE@XZ",
   "evidence": "leaf vtable 0xB00A00's value type is Vector3: its slot +0x00 0x703D50 builds KVPairTemplateClass<Vector3> (0xAEB484) with the accessor 0xB01B2C, whose Set 0x705FD0 compares with fld / fcomp (C5, AR run 2026-11-16)",
-  "replaces": "??1?$DeltaTemplateClass@UInvSlotStruct@@@@UAE@XZ"
+  "replaces": "??1?$DeltaTemplate@UInvSlotStruct@@@@UAE@XZ"
  },
  {
   "address": "0x706AF0",
-  "symbol": "??1?$DeltaTemplateClass@UInvSlotStruct@@@@UAE@XZ",
+  "symbol": "??1?$DeltaTemplate@UInvSlotStruct@@@@UAE@XZ",
   "evidence": "leaf vtable 0xB016DC's value type is InvSlotStruct: its slot +0x00 0x706DF0 builds KVPairTemplateClass<InvSlotStruct> (0xB01E28, Get_Type_Name 0x709C80 'InvSlotStruct') with the accessor 0xB01E4C, whose Set 0x7080C0 compares ints (C5, AR run 2026-11-16)",
-  "replaces": "??1?$DeltaTemplateClass@UUnknownB016DCType@@@@UAE@XZ"
+  "replaces": "??1?$DeltaTemplate@UUnknownB016DCType@@@@UAE@XZ"
  },
  {
   "address": "0x8D4D40",
@@ -3045,9 +3045,9 @@
  },
  {
   "address": "0xB00A00",
-  "symbol": "??_7?$DeltaTemplateClass@VVector3@@@@6B@",
+  "symbol": "??_7?$DeltaTemplate@VVector3@@@@6B@",
   "evidence": "leaf vtable 0xB00A00's value type is Vector3: its slot +0x00 0x703D50 builds KVPairTemplateClass<Vector3> (0xAEB484) with the accessor 0xB01B2C, whose Set 0x705FD0 compares with fld / fcomp (C5, AR run 2026-11-16)",
-  "replaces": "??_7?$DeltaTemplateClass@UInvSlotStruct@@@@6B@",
+  "replaces": "??_7?$DeltaTemplate@UInvSlotStruct@@@@6B@",
   "kind": "vtable"
  },
  {
@@ -3133,17 +3133,17 @@
  },
  {
   "address": "0x5314D0",
-  "symbol": "?Unknown_Find_Field@@YAPAVDeltaRPGInfoClass@@PAVDeltaContainer@@ABVAuxDataName@@@Z",
+  "symbol": "?Unknown_Find_Field@@YAPAVDeltaRPGContainer@@PAVDeltaContainer@@ABVAuxDataName@@@Z",
   "evidence": "auxdata.h's find of a field tested against DeltaCompoundClass's type 0xBE3A74 (shared by its derived classes); its one caller, Is_Usable 0x531080 (0x5310F9), finds 'RPGInfo', a DeltaRPGInfoClass (aux_roots.h, Player.RPGInfo) (NM, run 2026-11-16)"
  },
  {
   "address": "0x5927E0",
-  "symbol": "?Unknown_Find_Field@@YAPAVDeltaGroupInfoClass@@PAVDeltaContainer@@ABVAuxDataName@@@Z",
+  "symbol": "?Unknown_Find_Field@@YAPAVDeltaGroupContainer@@PAVDeltaContainer@@ABVAuxDataName@@@Z",
   "evidence": "auxdata.h's find of a field tested against 0xBE3A74; every caller (0x591C30, 0x592C50 in ui_friends.cpp, 0x596770, 0x597E40 in ui_group.cpp) finds 'GroupInfo' (0xB7F434), a DeltaGroupInfoClass (NM, run 2026-11-16)"
  },
  {
   "address": "0x610370",
-  "symbol": "?Unknown_Find_Field@@YAPAVDeltaReputationClass@@PAVDeltaContainer@@ABVAuxDataName@@@Z",
+  "symbol": "?Unknown_Find_Field@@YAPAVDeltaReputationContainer@@PAVDeltaContainer@@ABVAuxDataName@@@Z",
   "evidence": "auxdata.h's find of a field tested against 0xBE3A74; its caller 0x60F1A0 (0x60F55B, 0x60F585) finds 'Reputation' (0xB7F178), a DeltaReputationClass (NM, run 2026-11-16)"
  },
  {
@@ -3159,15 +3159,15 @@
  },
  {
   "address": "0x701AC0",
-  "symbol": "??1?$DeltaArrayClass@UInvSlotStruct@@@@UAE@XZ",
+  "symbol": "??1?$DeltaArray@UInvSlotStruct@@@@UAE@XZ",
   "evidence": "leaf vtable 0xB016DC's value type is InvSlotStruct: its slot +0x00 0x706DF0 builds KVPairTemplateClass<InvSlotStruct> (0xB01E28, Get_Type_Name 0x709C80 'InvSlotStruct') with the accessor 0xB01E4C, whose Set 0x7080C0 compares ints (C5, AR run 2026-11-16)",
-  "replaces": "??1?$DeltaArrayClass@UUnknownB016DCType@@@@UAE@XZ"
+  "replaces": "??1?$DeltaArray@UUnknownB016DCType@@@@UAE@XZ"
  },
  {
   "address": "0x705890",
-  "symbol": "??_G?$DeltaArrayClass@UInvSlotStruct@@@@UAEPAXI@Z",
+  "symbol": "??_G?$DeltaArray@UInvSlotStruct@@@@UAEPAXI@Z",
   "evidence": "leaf vtable 0xB016DC's value type is InvSlotStruct: its slot +0x00 0x706DF0 builds KVPairTemplateClass<InvSlotStruct> (0xB01E28, Get_Type_Name 0x709C80 'InvSlotStruct') with the accessor 0xB01E4C, whose Set 0x7080C0 compares ints (C5, AR run 2026-11-16)",
-  "replaces": "??_G?$DeltaArrayClass@UUnknownB016DCType@@@@UAEPAXI@Z"
+  "replaces": "??_G?$DeltaArray@UUnknownB016DCType@@@@UAEPAXI@Z"
  },
  {
   "address": "0x705FB0",
@@ -3209,9 +3209,9 @@
  {
   "address": "0xB00E40",
   "kind": "vtable",
-  "symbol": "??_7?$DeltaArrayClass@UInvSlotStruct@@@@6B@",
+  "symbol": "??_7?$DeltaArray@UInvSlotStruct@@@@6B@",
   "evidence": "leaf vtable 0xB016DC's value type is InvSlotStruct: its slot +0x00 0x706DF0 builds KVPairTemplateClass<InvSlotStruct> (0xB01E28, Get_Type_Name 0x709C80 'InvSlotStruct') with the accessor 0xB01E4C, whose Set 0x7080C0 compares ints (C5, AR run 2026-11-16)",
-  "replaces": "??_7?$DeltaArrayClass@UUnknownB016DCType@@@@6B@"
+  "replaces": "??_7?$DeltaArray@UUnknownB016DCType@@@@6B@"
  },
  {
   "address": "0xB01B2C",
@@ -3222,19 +3222,19 @@
  },
  {
   "address": "0x703D50",
-  "symbol": "?Unknown_00@?$DeltaTemplateClass@VVector3@@@@UAEXPAVKVEncoderClass@@@Z",
+  "symbol": "?Unknown_00@?$DeltaTemplate@VVector3@@@@UAEXPAVKVEncoderClass@@@Z",
   "evidence": "the client's vtable 0xB00A00 holds it (+0x00 / +0x2C; 0xB016DC's are 0x706DF0 / 0x706F60): leaf vtable 0xB00A00's value type is Vector3: its slot +0x00 0x703D50 builds KVPairTemplateClass<Vector3> (0xAEB484) with the accessor 0xB01B2C, whose Set 0x705FD0 compares with fld / fcomp (C5, AR run 2026-11-16)"
  },
  {
   "address": "0x703EC0",
-  "symbol": "?Read@?$DeltaTemplateClass@VVector3@@@@UAE_NAAVLinearBuffer@@ABVDurationClass@@@Z",
+  "symbol": "?Read@?$DeltaTemplate@VVector3@@@@UAE_NAAVLinearBuffer@@ABVDurationClass@@@Z",
   "evidence": "the client's vtable 0xB00A00 holds it (+0x00 / +0x2C; 0xB016DC's are 0x706DF0 / 0x706F60): leaf vtable 0xB00A00's value type is Vector3: its slot +0x00 0x703D50 builds KVPairTemplateClass<Vector3> (0xAEB484) with the accessor 0xB01B2C, whose Set 0x705FD0 compares with fld / fcomp (C5, AR run 2026-11-16)"
  },
  {
   "address": "0x706F60",
-  "symbol": "?Read@?$DeltaTemplateClass@UInvSlotStruct@@@@UAE_NAAVLinearBuffer@@ABVDurationClass@@@Z",
+  "symbol": "?Read@?$DeltaTemplate@UInvSlotStruct@@@@UAE_NAAVLinearBuffer@@ABVDurationClass@@@Z",
   "evidence": "leaf vtable 0xB016DC's value type is InvSlotStruct: its slot +0x00 0x706DF0 builds KVPairTemplateClass<InvSlotStruct> (0xB01E28, Get_Type_Name 0x709C80 'InvSlotStruct') with the accessor 0xB01E4C, whose Set 0x7080C0 compares ints (C5, AR run 2026-11-16)",
-  "replaces": "?Read@?$DeltaTemplateClass@UUnknownB016DCType@@@@UAE_NAAVLinearBuffer@@ABVDurationClass@@@Z"
+  "replaces": "?Read@?$DeltaTemplate@UUnknownB016DCType@@@@UAE_NAAVLinearBuffer@@ABVDurationClass@@@Z"
  },
  {
   "address": "0x7099F0",
@@ -3243,7 +3243,7 @@
  },
  {
   "address": "0x709B30",
-  "symbol": "?Cast@?$UnknownRTTIClass@V?$DeltaTemplateClass@W4GuildRankType@@@@@@SAPAV?$DeltaTemplateClass@W4GuildRankType@@@@PAVDeltaItem@@@Z",
+  "symbol": "?Cast@?$UnknownRTTIClass@V?$DeltaTemplate@W4GuildRankType@@@@@@SAPAV?$DeltaTemplate@W4GuildRankType@@@@PAVDeltaItem@@@Z",
   "evidence": "rtti.h's Cast (assert line 0x20 in '..\\shared/auxdata/rtti.h'); its one caller 0x700496 (ClientObjectClass::Unknown_700400, exact) casts LookupClass::Find's result for 'GuildRank' (0xB93DA0), a DeltaTemplateClass<GuildRankType> (AR run 2026-11-16)"
  },
  {
@@ -3268,27 +3268,27 @@
  },
  {
   "address": "0x754F90",
-  "symbol": "??1?$DeltaTemplateClass@W4FormationState@@@@UAE@XZ",
+  "symbol": "??1?$DeltaTemplate@W4FormationState@@@@UAE@XZ",
   "evidence": "aux_roots.h's UnknownB03970Enum renamed FormationState (148276192: the KVPair's Get_Type_Name 0x759E80 returns 0x835CF0's 'FormationState', 0xBA9734); the client address keeps its earlier proof",
-  "replaces": "??1?$DeltaTemplateClass@W4UnknownB03970Enum@@@@UAE@XZ"
+  "replaces": "??1?$DeltaTemplate@W4UnknownB03970Enum@@@@UAE@XZ"
  },
  {
   "address": "0x755E30",
-  "symbol": "??_G?$DeltaTemplateClass@W4FormationState@@@@UAEPAXI@Z",
+  "symbol": "??_G?$DeltaTemplate@W4FormationState@@@@UAEPAXI@Z",
   "evidence": "aux_roots.h's UnknownB03970Enum renamed FormationState (148276192: the KVPair's Get_Type_Name 0x759E80 returns 0x835CF0's 'FormationState', 0xBA9734); the client address keeps its earlier proof",
-  "replaces": "??_G?$DeltaTemplateClass@W4UnknownB03970Enum@@@@UAEPAXI@Z"
+  "replaces": "??_G?$DeltaTemplate@W4UnknownB03970Enum@@@@UAEPAXI@Z"
  },
  {
   "address": "0x758770",
-  "symbol": "?Read@?$DeltaTemplateClass@W4FormationState@@@@UAE_NAAVLinearBuffer@@ABVDurationClass@@@Z",
+  "symbol": "?Read@?$DeltaTemplate@W4FormationState@@@@UAE_NAAVLinearBuffer@@ABVDurationClass@@@Z",
   "evidence": "aux_roots.h's UnknownB03970Enum renamed FormationState (148276192: the KVPair's Get_Type_Name 0x759E80 returns 0x835CF0's 'FormationState', 0xBA9734); the client address keeps its earlier proof",
-  "replaces": "?Read@?$DeltaTemplateClass@W4UnknownB03970Enum@@@@UAE_NAAVLinearBuffer@@ABVDurationClass@@@Z"
+  "replaces": "?Read@?$DeltaTemplate@W4UnknownB03970Enum@@@@UAE_NAAVLinearBuffer@@ABVDurationClass@@@Z"
  },
  {
   "address": "0x7587E0",
-  "symbol": "?Write@?$DeltaTemplateClass@W4FormationState@@@@UAE_NAAVLinearBuffer@@@Z",
+  "symbol": "?Write@?$DeltaTemplate@W4FormationState@@@@UAE_NAAVLinearBuffer@@@Z",
   "evidence": "aux_roots.h's UnknownB03970Enum renamed FormationState (148276192: the KVPair's Get_Type_Name 0x759E80 returns 0x835CF0's 'FormationState', 0xBA9734); the client address keeps its earlier proof",
-  "replaces": "?Write@?$DeltaTemplateClass@W4UnknownB03970Enum@@@@UAE_NAAVLinearBuffer@@@Z"
+  "replaces": "?Write@?$DeltaTemplate@W4UnknownB03970Enum@@@@UAE_NAAVLinearBuffer@@@Z"
  },
  {
   "address": "0x759340",
@@ -3376,10 +3376,10 @@
  },
  {
   "address": "0xB03970",
-  "symbol": "??_7?$DeltaTemplateClass@W4FormationState@@@@6B@",
+  "symbol": "??_7?$DeltaTemplate@W4FormationState@@@@6B@",
   "evidence": "aux_roots.h's UnknownB03970Enum renamed FormationState (148276192: the KVPair's Get_Type_Name 0x759E80 returns 0x835CF0's 'FormationState', 0xBA9734); the client address keeps its earlier proof",
   "kind": "vtable",
-  "replaces": "??_7?$DeltaTemplateClass@W4UnknownB03970Enum@@@@6B@"
+  "replaces": "??_7?$DeltaTemplate@W4UnknownB03970Enum@@@@6B@"
  },
  {
   "address": "0xB03B70",
@@ -5135,31 +5135,31 @@
  },
  {
   "address": "0x6FBA10",
-  "symbol": "??1?$DeltaTemplateClass@I@@UAE@XZ",
+  "symbol": "??1?$DeltaTemplate@I@@UAE@XZ",
   "evidence": "the value type renamed with the client's shared KVAccessorClass tables: 0xAEC9C8 is stored by both ~KVPointerAccessorClass<ProfessionType> 0x4F76E0 and ~DeltaTemplateAccessorClass 0x7595F0, 0xAEC9DC by ~KVPointerAccessorClass<RaceType> 0x4F7730 and 0x7595D0, 0xAEB258's slot 0 is KVAccessorClass<unsigned int>'s ??_G 0x4A8600 and 0x706D80 stores it (KV, 2026-11-17)",
   "kind": "function",
-  "replaces": "??1?$DeltaTemplateClass@W4UnknownB011D4Enum@@@@UAE@XZ"
+  "replaces": "??1?$DeltaTemplate@W4UnknownB011D4Enum@@@@UAE@XZ"
  },
  {
   "address": "0x700E00",
-  "symbol": "??_G?$DeltaTemplateClass@I@@UAEPAXI@Z",
+  "symbol": "??_G?$DeltaTemplate@I@@UAEPAXI@Z",
   "evidence": "the value type renamed with the client's shared KVAccessorClass tables: 0xAEC9C8 is stored by both ~KVPointerAccessorClass<ProfessionType> 0x4F76E0 and ~DeltaTemplateAccessorClass 0x7595F0, 0xAEC9DC by ~KVPointerAccessorClass<RaceType> 0x4F7730 and 0x7595D0, 0xAEB258's slot 0 is KVAccessorClass<unsigned int>'s ??_G 0x4A8600 and 0x706D80 stores it (KV, 2026-11-17)",
   "kind": "function",
-  "replaces": "??_G?$DeltaTemplateClass@W4UnknownB011D4Enum@@@@UAEPAXI@Z"
+  "replaces": "??_G?$DeltaTemplate@W4UnknownB011D4Enum@@@@UAEPAXI@Z"
  },
  {
   "address": "0x705390",
-  "symbol": "?Read@?$DeltaTemplateClass@I@@UAE_NAAVLinearBuffer@@ABVDurationClass@@@Z",
+  "symbol": "?Read@?$DeltaTemplate@I@@UAE_NAAVLinearBuffer@@ABVDurationClass@@@Z",
   "evidence": "the value type renamed with the client's shared KVAccessorClass tables: 0xAEC9C8 is stored by both ~KVPointerAccessorClass<ProfessionType> 0x4F76E0 and ~DeltaTemplateAccessorClass 0x7595F0, 0xAEC9DC by ~KVPointerAccessorClass<RaceType> 0x4F7730 and 0x7595D0, 0xAEB258's slot 0 is KVAccessorClass<unsigned int>'s ??_G 0x4A8600 and 0x706D80 stores it (KV, 2026-11-17)",
   "kind": "function",
-  "replaces": "?Read@?$DeltaTemplateClass@W4UnknownB011D4Enum@@@@UAE_NAAVLinearBuffer@@ABVDurationClass@@@Z"
+  "replaces": "?Read@?$DeltaTemplate@W4UnknownB011D4Enum@@@@UAE_NAAVLinearBuffer@@ABVDurationClass@@@Z"
  },
  {
   "address": "0x705400",
-  "symbol": "?Write@?$DeltaTemplateClass@I@@UAE_NAAVLinearBuffer@@@Z",
+  "symbol": "?Write@?$DeltaTemplate@I@@UAE_NAAVLinearBuffer@@@Z",
   "evidence": "the value type renamed with the client's shared KVAccessorClass tables: 0xAEC9C8 is stored by both ~KVPointerAccessorClass<ProfessionType> 0x4F76E0 and ~DeltaTemplateAccessorClass 0x7595F0, 0xAEC9DC by ~KVPointerAccessorClass<RaceType> 0x4F7730 and 0x7595D0, 0xAEB258's slot 0 is KVAccessorClass<unsigned int>'s ??_G 0x4A8600 and 0x706D80 stores it (KV, 2026-11-17)",
   "kind": "function",
-  "replaces": "?Write@?$DeltaTemplateClass@W4UnknownB011D4Enum@@@@UAE_NAAVLinearBuffer@@@Z"
+  "replaces": "?Write@?$DeltaTemplate@W4UnknownB011D4Enum@@@@UAE_NAAVLinearBuffer@@@Z"
  },
  {
   "address": "0x706450",
@@ -5198,59 +5198,59 @@
  },
  {
   "address": "0x753C20",
-  "symbol": "??1?$DeltaTemplateClass@W4RaceType@@@@UAE@XZ",
+  "symbol": "??1?$DeltaTemplate@W4RaceType@@@@UAE@XZ",
   "evidence": "the value type renamed with the client's shared KVAccessorClass tables: 0xAEC9C8 is stored by both ~KVPointerAccessorClass<ProfessionType> 0x4F76E0 and ~DeltaTemplateAccessorClass 0x7595F0, 0xAEC9DC by ~KVPointerAccessorClass<RaceType> 0x4F7730 and 0x7595D0, 0xAEB258's slot 0 is KVAccessorClass<unsigned int>'s ??_G 0x4A8600 and 0x706D80 stores it (KV, 2026-11-17)",
   "kind": "function",
-  "replaces": "??1?$DeltaTemplateClass@W4UnknownB035E0Enum@@@@UAE@XZ"
+  "replaces": "??1?$DeltaTemplate@W4UnknownB035E0Enum@@@@UAE@XZ"
  },
  {
   "address": "0x753C40",
-  "symbol": "??1?$DeltaTemplateClass@W4ProfessionType@@@@UAE@XZ",
+  "symbol": "??1?$DeltaTemplate@W4ProfessionType@@@@UAE@XZ",
   "evidence": "the value type renamed with the client's shared KVAccessorClass tables: 0xAEC9C8 is stored by both ~KVPointerAccessorClass<ProfessionType> 0x4F76E0 and ~DeltaTemplateAccessorClass 0x7595F0, 0xAEC9DC by ~KVPointerAccessorClass<RaceType> 0x4F7730 and 0x7595D0, 0xAEB258's slot 0 is KVAccessorClass<unsigned int>'s ??_G 0x4A8600 and 0x706D80 stores it (KV, 2026-11-17)",
   "kind": "function",
-  "replaces": "??1?$DeltaTemplateClass@W4UnknownB03588Enum@@@@UAE@XZ"
+  "replaces": "??1?$DeltaTemplate@W4UnknownB03588Enum@@@@UAE@XZ"
  },
  {
   "address": "0x755DD0",
-  "symbol": "??_G?$DeltaTemplateClass@W4RaceType@@@@UAEPAXI@Z",
+  "symbol": "??_G?$DeltaTemplate@W4RaceType@@@@UAEPAXI@Z",
   "evidence": "the value type renamed with the client's shared KVAccessorClass tables: 0xAEC9C8 is stored by both ~KVPointerAccessorClass<ProfessionType> 0x4F76E0 and ~DeltaTemplateAccessorClass 0x7595F0, 0xAEC9DC by ~KVPointerAccessorClass<RaceType> 0x4F7730 and 0x7595D0, 0xAEB258's slot 0 is KVAccessorClass<unsigned int>'s ??_G 0x4A8600 and 0x706D80 stores it (KV, 2026-11-17)",
   "kind": "function",
-  "replaces": "??_G?$DeltaTemplateClass@W4UnknownB035E0Enum@@@@UAEPAXI@Z"
+  "replaces": "??_G?$DeltaTemplate@W4UnknownB035E0Enum@@@@UAEPAXI@Z"
  },
  {
   "address": "0x755E00",
-  "symbol": "??_G?$DeltaTemplateClass@W4ProfessionType@@@@UAEPAXI@Z",
+  "symbol": "??_G?$DeltaTemplate@W4ProfessionType@@@@UAEPAXI@Z",
   "evidence": "the value type renamed with the client's shared KVAccessorClass tables: 0xAEC9C8 is stored by both ~KVPointerAccessorClass<ProfessionType> 0x4F76E0 and ~DeltaTemplateAccessorClass 0x7595F0, 0xAEC9DC by ~KVPointerAccessorClass<RaceType> 0x4F7730 and 0x7595D0, 0xAEB258's slot 0 is KVAccessorClass<unsigned int>'s ??_G 0x4A8600 and 0x706D80 stores it (KV, 2026-11-17)",
   "kind": "function",
-  "replaces": "??_G?$DeltaTemplateClass@W4UnknownB03588Enum@@@@UAEPAXI@Z"
+  "replaces": "??_G?$DeltaTemplate@W4UnknownB03588Enum@@@@UAEPAXI@Z"
  },
  {
   "address": "0x757D50",
-  "symbol": "?Read@?$DeltaTemplateClass@W4RaceType@@@@UAE_NAAVLinearBuffer@@ABVDurationClass@@@Z",
+  "symbol": "?Read@?$DeltaTemplate@W4RaceType@@@@UAE_NAAVLinearBuffer@@ABVDurationClass@@@Z",
   "evidence": "the value type renamed with the client's shared KVAccessorClass tables: 0xAEC9C8 is stored by both ~KVPointerAccessorClass<ProfessionType> 0x4F76E0 and ~DeltaTemplateAccessorClass 0x7595F0, 0xAEC9DC by ~KVPointerAccessorClass<RaceType> 0x4F7730 and 0x7595D0, 0xAEB258's slot 0 is KVAccessorClass<unsigned int>'s ??_G 0x4A8600 and 0x706D80 stores it (KV, 2026-11-17)",
   "kind": "function",
-  "replaces": "?Read@?$DeltaTemplateClass@W4UnknownB035E0Enum@@@@UAE_NAAVLinearBuffer@@ABVDurationClass@@@Z"
+  "replaces": "?Read@?$DeltaTemplate@W4UnknownB035E0Enum@@@@UAE_NAAVLinearBuffer@@ABVDurationClass@@@Z"
  },
  {
   "address": "0x757DC0",
-  "symbol": "?Write@?$DeltaTemplateClass@W4RaceType@@@@UAE_NAAVLinearBuffer@@@Z",
+  "symbol": "?Write@?$DeltaTemplate@W4RaceType@@@@UAE_NAAVLinearBuffer@@@Z",
   "evidence": "the value type renamed with the client's shared KVAccessorClass tables: 0xAEC9C8 is stored by both ~KVPointerAccessorClass<ProfessionType> 0x4F76E0 and ~DeltaTemplateAccessorClass 0x7595F0, 0xAEC9DC by ~KVPointerAccessorClass<RaceType> 0x4F7730 and 0x7595D0, 0xAEB258's slot 0 is KVAccessorClass<unsigned int>'s ??_G 0x4A8600 and 0x706D80 stores it (KV, 2026-11-17)",
   "kind": "function",
-  "replaces": "?Write@?$DeltaTemplateClass@W4UnknownB035E0Enum@@@@UAE_NAAVLinearBuffer@@@Z"
+  "replaces": "?Write@?$DeltaTemplate@W4UnknownB035E0Enum@@@@UAE_NAAVLinearBuffer@@@Z"
  },
  {
   "address": "0x757F70",
-  "symbol": "?Read@?$DeltaTemplateClass@W4ProfessionType@@@@UAE_NAAVLinearBuffer@@ABVDurationClass@@@Z",
+  "symbol": "?Read@?$DeltaTemplate@W4ProfessionType@@@@UAE_NAAVLinearBuffer@@ABVDurationClass@@@Z",
   "evidence": "the value type renamed with the client's shared KVAccessorClass tables: 0xAEC9C8 is stored by both ~KVPointerAccessorClass<ProfessionType> 0x4F76E0 and ~DeltaTemplateAccessorClass 0x7595F0, 0xAEC9DC by ~KVPointerAccessorClass<RaceType> 0x4F7730 and 0x7595D0, 0xAEB258's slot 0 is KVAccessorClass<unsigned int>'s ??_G 0x4A8600 and 0x706D80 stores it (KV, 2026-11-17)",
   "kind": "function",
-  "replaces": "?Read@?$DeltaTemplateClass@W4UnknownB03588Enum@@@@UAE_NAAVLinearBuffer@@ABVDurationClass@@@Z"
+  "replaces": "?Read@?$DeltaTemplate@W4UnknownB03588Enum@@@@UAE_NAAVLinearBuffer@@ABVDurationClass@@@Z"
  },
  {
   "address": "0x757FE0",
-  "symbol": "?Write@?$DeltaTemplateClass@W4ProfessionType@@@@UAE_NAAVLinearBuffer@@@Z",
+  "symbol": "?Write@?$DeltaTemplate@W4ProfessionType@@@@UAE_NAAVLinearBuffer@@@Z",
   "evidence": "the value type renamed with the client's shared KVAccessorClass tables: 0xAEC9C8 is stored by both ~KVPointerAccessorClass<ProfessionType> 0x4F76E0 and ~DeltaTemplateAccessorClass 0x7595F0, 0xAEC9DC by ~KVPointerAccessorClass<RaceType> 0x4F7730 and 0x7595D0, 0xAEB258's slot 0 is KVAccessorClass<unsigned int>'s ??_G 0x4A8600 and 0x706D80 stores it (KV, 2026-11-17)",
   "kind": "function",
-  "replaces": "?Write@?$DeltaTemplateClass@W4UnknownB03588Enum@@@@UAE_NAAVLinearBuffer@@@Z"
+  "replaces": "?Write@?$DeltaTemplate@W4UnknownB03588Enum@@@@UAE_NAAVLinearBuffer@@@Z"
  },
  {
   "address": "0x759200",
@@ -5324,10 +5324,10 @@
  },
  {
   "address": "0xB011D4",
-  "symbol": "??_7?$DeltaTemplateClass@I@@6B@",
+  "symbol": "??_7?$DeltaTemplate@I@@6B@",
   "evidence": "the value type renamed with the client's shared KVAccessorClass tables: 0xAEC9C8 is stored by both ~KVPointerAccessorClass<ProfessionType> 0x4F76E0 and ~DeltaTemplateAccessorClass 0x7595F0, 0xAEC9DC by ~KVPointerAccessorClass<RaceType> 0x4F7730 and 0x7595D0, 0xAEB258's slot 0 is KVAccessorClass<unsigned int>'s ??_G 0x4A8600 and 0x706D80 stores it (KV, 2026-11-17)",
   "kind": "vtable",
-  "replaces": "??_7?$DeltaTemplateClass@W4UnknownB011D4Enum@@@@6B@"
+  "replaces": "??_7?$DeltaTemplate@W4UnknownB011D4Enum@@@@6B@"
  },
  {
   "address": "0xB01CEC",
@@ -5338,17 +5338,17 @@
  },
  {
   "address": "0xB03588",
-  "symbol": "??_7?$DeltaTemplateClass@W4ProfessionType@@@@6B@",
+  "symbol": "??_7?$DeltaTemplate@W4ProfessionType@@@@6B@",
   "evidence": "the value type renamed with the client's shared KVAccessorClass tables: 0xAEC9C8 is stored by both ~KVPointerAccessorClass<ProfessionType> 0x4F76E0 and ~DeltaTemplateAccessorClass 0x7595F0, 0xAEC9DC by ~KVPointerAccessorClass<RaceType> 0x4F7730 and 0x7595D0, 0xAEB258's slot 0 is KVAccessorClass<unsigned int>'s ??_G 0x4A8600 and 0x706D80 stores it (KV, 2026-11-17)",
   "kind": "vtable",
-  "replaces": "??_7?$DeltaTemplateClass@W4UnknownB03588Enum@@@@6B@"
+  "replaces": "??_7?$DeltaTemplate@W4UnknownB03588Enum@@@@6B@"
  },
  {
   "address": "0xB035E0",
-  "symbol": "??_7?$DeltaTemplateClass@W4RaceType@@@@6B@",
+  "symbol": "??_7?$DeltaTemplate@W4RaceType@@@@6B@",
   "evidence": "the value type renamed with the client's shared KVAccessorClass tables: 0xAEC9C8 is stored by both ~KVPointerAccessorClass<ProfessionType> 0x4F76E0 and ~DeltaTemplateAccessorClass 0x7595F0, 0xAEC9DC by ~KVPointerAccessorClass<RaceType> 0x4F7730 and 0x7595D0, 0xAEB258's slot 0 is KVAccessorClass<unsigned int>'s ??_G 0x4A8600 and 0x706D80 stores it (KV, 2026-11-17)",
   "kind": "vtable",
-  "replaces": "??_7?$DeltaTemplateClass@W4UnknownB035E0Enum@@@@6B@"
+  "replaces": "??_7?$DeltaTemplate@W4UnknownB035E0Enum@@@@6B@"
  },
  {
   "address": "0xB03AEC",

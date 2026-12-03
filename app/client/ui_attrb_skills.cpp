@@ -183,11 +183,11 @@ void AttributeSkillsInterface::Unknown_54()
 void AttributeSkillsInterface::Update_Skill_Points(bool arg)
 {
 	DeltaContainer *aux_data = (DeltaContainer *)Client->As_Space_Client()->AuxData;
-	DeltaTemplateClass<int> *points;
+	DeltaTemplate<int> *points;  // NAME 2 builder
 	if (arg) {
-		points = Unknown_Find_Set_Field_By_String<DeltaTemplateClass<int> >(aux_data, "RPGInfo.SkillPoints");
+		points = Unknown_Find_Set_Field_By_String<DeltaTemplate<int> >(aux_data, "RPGInfo.SkillPoints");
 	} else {
-		points = Unknown_Find_Changed_Field_By_String<DeltaTemplateClass<int> >(aux_data, "RPGInfo.SkillPoints");
+		points = Unknown_Find_Changed_Field_By_String<DeltaTemplate<int> >(aux_data, "RPGInfo.SkillPoints");
 	}
 	if (points) {
 

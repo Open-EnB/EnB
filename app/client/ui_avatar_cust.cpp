@@ -1410,7 +1410,7 @@ void StarbaseAvatarCreationInterface::Unknown_550970(int value)
 // 0x550A10
 void StarbaseAvatarCreationInterface::Unknown_550A10()
 {
-	Unknown_Find_Field<DeltaTemplateClass<float> >(NULL, *(AuxDataName *)this); Unknown_Find_Field<DeltaTemplateClass<float> >(NULL, *(AuxDataName *)this);	// device (D302): dead-read x2 (finds), holds 0x550A10 (free under trybatch --file-check, lost under the full verify); dead finds (not the client's): they spend VC6's inline budget, so block 3's two Rotate_Y sites stay out of line as the client's (matrix3d.h's copy 0x551270). Exact with 1, 2 or 3 of them; six were needed while the models came as Unknown240[k]->RObj and the translation went through three operator [] stores (attempts.py show 0x550A10)
+	Unknown_Find_Field<DeltaTemplate<float> >(NULL, *(AuxDataName *)this); Unknown_Find_Field<DeltaTemplate<float> >(NULL, *(AuxDataName *)this);	// device (D302): dead-read x2 (finds), holds 0x550A10 (free under trybatch --file-check, lost under the full verify); dead finds (not the client's): they spend VC6's inline budget, so block 3's two Rotate_Y sites stay out of line as the client's (matrix3d.h's copy 0x551270). Exact with 1, 2 or 3 of them; six were needed while the models came as Unknown240[k]->RObj and the translation went through three operator [] stores (attempts.py show 0x550A10)
 	if (Unknown0B0 != 2) {
 		return;
 	}
@@ -2236,11 +2236,11 @@ void StarbaseAvatarCreationInterface::Unknown_5513E0(const char *name)
 void StarbaseAvatarCreationInterface::Unknown_551520(bool any)
 {
 	DeltaContainer *aux = (DeltaContainer *)Client->As_Space_Client()->AuxData;
-	DeltaTemplateClass<MoneyType> *money;	// NAME 2 builder
+	DeltaTemplate<MoneyType> *money;	// NAME 2 builder
 	if (any) {
-		money = Unknown_Find_Set_Field<DeltaTemplateClass<MoneyType> >(aux, "Money");
+		money = Unknown_Find_Set_Field<DeltaTemplate<MoneyType> >(aux, "Money");
 	} else {
-		money = Unknown_Find_Changed_Field_By_String<DeltaTemplateClass<MoneyType> >(aux, "Money");
+		money = Unknown_Find_Changed_Field_By_String<DeltaTemplate<MoneyType> >(aux, "Money");
 	}
 	if (money) {
 		Credits = money->Value;

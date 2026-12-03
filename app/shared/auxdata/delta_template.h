@@ -24,12 +24,12 @@
 #include "linearbu.h"
 #include "..\g_assert.h"
 
-template<class T> class DeltaTemplateClass : public DeltaItem  // NAME 2 d24: by convention (D24) from the client's file delta_template.h
+template<class T> class DeltaTemplate : public DeltaItem  // NAME 5 thunk A: binary.md 5.11
 {
 public:
 	// in class, as the client's objects show: an object numbers the types whose constructors it compiles (the
 	// guard-less initialiser of the types reached while parsing, workflow.md 3.4); float's is inlined in 0x4A6110
-	DeltaTemplateClass(const char *name, const T &value = T()) : DeltaItem(name), Value(value) { Unknown04 = UnknownGlobal; }
+	DeltaTemplate(const char *name, const T &value = T()) : DeltaItem(name), Value(value) { Unknown04 = UnknownGlobal; }
 
 	virtual void Unknown_00(KVEncoderClass *visitor);					// +0x00 (float: 0x4A6C90)
 	virtual bool Read(LinearBuffer &buf, const DurationClass &base);	// +0x2C (float: 0x4A6DF0)
@@ -53,10 +53,10 @@ public:
 
 // The time field: a whole-class specialisation (the interpolator's constructor 0x4A6110 calls its constructor
 // 0x4A8150 out of line where it inlines the float fields'; delta_time.cpp's object holds its members and global)
-template<> class DeltaTemplateClass<DurationClass> : public DeltaItem  // NAME 2 builder [DeltaTemplateClass]
+template<> class DeltaTemplate<DurationClass> : public DeltaItem  // NAME 5 thunk A: binary.md 5.11
 {
 public:
-	DeltaTemplateClass(const char *name, const DurationClass &value = DurationClass());	// 0x4A8150
+	DeltaTemplate(const char *name, const DurationClass &value = DurationClass());	// 0x4A8150
 
 	virtual void Unknown_00(KVEncoderClass *visitor);					// +0x00
 	virtual bool Read(LinearBuffer &buf, const DurationClass &base);	// +0x2C 0x4A81D0
@@ -78,14 +78,14 @@ public:
 
 // (the lines down to Write hold code of the client's header not rebuilt yet: its asserts are on
 // lines 91 and 110)
-inline const DurationClass &DeltaTemplateClass<DurationClass>::Get_Value() const { return Value; }
+inline const DurationClass &DeltaTemplate<DurationClass>::Get_Value() const { return Value; }  // NAME 3 agree qwen+sonnet: describes what it does
 
 
 
 
 
 
-template<class T> bool DeltaTemplateClass<T>::Write(LinearBuffer &buf)
+template<class T> bool DeltaTemplate<T>::Write(LinearBuffer &buf)  // NAME 2 builder: DeltaItem's Write (thunk order not testable)
 {
 	if (buf.Write(&Value, sizeof(Value)) != sizeof(Value)) {
 		G_ASSERT(0);
@@ -103,7 +103,7 @@ template<class T> bool DeltaTemplateClass<T>::Write(LinearBuffer &buf)
 
 
 
-template<class T> bool DeltaTemplateClass<T>::Read(LinearBuffer &buf, const DurationClass &)
+template<class T> bool DeltaTemplate<T>::Read(LinearBuffer &buf, const DurationClass &)  // NAME 2 builder: DeltaItem's Read (thunk order not testable)
 {
 	T value;
 	if (buf.Read(&value, sizeof(value)) != sizeof(value)) {
@@ -118,15 +118,15 @@ template<class T> bool DeltaTemplateClass<T>::Read(LinearBuffer &buf, const Dura
 template<class T> class DeltaValueAccessorClass : public KVAccessorClass<T>  // NAME 3 agree qwen+sonnet; was DeltaTemplateAccessorClass: describes what it does
 {
 public:
-	DeltaValueAccessorClass(DeltaTemplateClass<T> *owner) : Owner(owner) {}
+	DeltaValueAccessorClass(DeltaTemplate<T> *owner) : Owner(owner) {}  // NAME 2 builder [owner 2]
 	virtual const T &Get() { return Owner->Value; }								// float: 0x4A6EE0
 	virtual void Set(const T &value) { Owner->Set_Value(value); }			// float: 0x4A6F00
 	virtual KVAccessorClass<T> *Clone() const { return new DeltaValueAccessorClass<T>(Owner); }	// float: 0x4A6F40
 
-	DeltaTemplateClass<T> *Owner;		// +0x04  // NAME 3 agree qwen+sonnet: describes what it does
+	DeltaTemplate<T> *Owner;		// +0x04  // NAME 3 agree qwen+sonnet: describes what it does
 };
 
-template<class T> void DeltaTemplateClass<T>::Unknown_00(KVEncoderClass *visitor)
+template<class T> void DeltaTemplate<T>::Unknown_00(KVEncoderClass *visitor)  // NAME 1 neutral: the key / value encoder's visit, slot +0x00
 {
 	visitor->Add_Accessor(EncoderMask, Name.Get_String(), new DeltaValueAccessorClass<T>(this));
 }

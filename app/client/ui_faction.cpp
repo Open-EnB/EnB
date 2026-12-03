@@ -181,7 +181,7 @@ void FactionInterface::Unknown_60()
 	SpaceClientClass *sclient = Client->As_Space_Client();
 	FAIL_IF(!sclient) return;
 
-	DeltaPlayerClass *ad_player = sclient->AuxData;
+	PlayerAuxDataClass *ad_player = sclient->AuxData;  // NAME 2 builder
 	FAIL_IF(!ad_player) return;
 
 	Unknown_58DC20(false);
@@ -234,14 +234,14 @@ void FactionInterface::Unknown_58DC20(bool arg)
 	SpaceClientClass *sclient = Get_Client()->As_Space_Client();
 	FAIL_IF(!sclient) return;
 
-	DeltaPlayerClass *aux_data = sclient->AuxData;
+	PlayerAuxDataClass *aux_data = sclient->AuxData;  // NAME 2 builder
 	FAIL_IF(!aux_data) return;
 
-	DeltaReputationClass *reputation;
+	DeltaReputationContainer *reputation;  // NAME 2 builder
 	if (arg) {
-		reputation = Unknown_Find_Set_Field<DeltaReputationClass>((DeltaContainer *)aux_data, "Reputation");
+		reputation = Unknown_Find_Set_Field<DeltaReputationContainer>((DeltaContainer *)aux_data, "Reputation");
 	} else {
-		reputation = Unknown_Find_Changed_Field_By_Name<DeltaReputationClass>((DeltaContainer *)aux_data, "Reputation");
+		reputation = Unknown_Find_Changed_Field_By_Name<DeltaReputationContainer>((DeltaContainer *)aux_data, "Reputation");
 	}
 	if (!reputation) return;
 

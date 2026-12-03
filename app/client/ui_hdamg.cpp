@@ -103,7 +103,7 @@ void HullDamageDisplayClass::Update()
 	if (Object) {
 		DeltaContainer *aux = (DeltaContainer *)Object->AuxData;
 		AuxDataName name("VisibleQuadrantDamagePercent");
-		DeltaArrayClass<float> *damage = Unknown_Find_Set_Field<DeltaArrayClass<float> >(aux, name);	// NAME 2 builder: the quadrants' damage
+		DeltaArray<float> *damage = Unknown_Find_Set_Field<DeltaArray<float> >(aux, name);	// NAME 2 builder: the quadrants' damage
 		if (damage) {
 			for (int i = 0; i < 4; i++) {
 				float value = WWMath::Clamp(damage->Get_Value(i), 0.0f, 1.0f);
@@ -111,7 +111,7 @@ void HullDamageDisplayClass::Update()
 				Message_Stat("", "HullDamage", __FILE__, __LINE__, (frame & 1) ? 0 : 30, i, "%2.2f -- %2.2f", value, damage->Get_Value(i));
 			}
 		}
-	} return; Unknown_Find_Set_Field<DeltaArrayClass<float> >(NULL, *(AuxDataName *)this); Unknown_Find_Set_Field<DeltaArrayClass<float> >(NULL, *(AuxDataName *)this); Unknown_Find_Set_Field<DeltaArrayClass<float> >(NULL, *(AuxDataName *)this);	// device (D302): dead-read x3, holds 0x59C190 0x59C670
+	} return; Unknown_Find_Set_Field<DeltaArray<float> >(NULL, *(AuxDataName *)this); Unknown_Find_Set_Field<DeltaArray<float> >(NULL, *(AuxDataName *)this); Unknown_Find_Set_Field<DeltaArray<float> >(NULL, *(AuxDataName *)this);	// device (D302): dead-read x3, holds 0x59C190 0x59C670
 }
 
 // 0x59C3B0
@@ -190,7 +190,7 @@ void UIHullDamageQuadrantClass::Set(float damage, bool immediate)
 **	client's line 111 in 0x59C190, G_ASSERT 'false' on line 161 in 0x59C430).
 **
 **	- The object: the constructor 0x59BF30 opens it (0x59BF20 is int3 padding after the previous object), the out-of-line
-**	  UnknownRTTIClass<DeltaArrayClass<float> >::Cast 0x59C670 (rtti.h's COMDAT) and the guarded ctype initialiser
+**	  UnknownRTTIClass<DeltaArray<float> >::Cast 0x59C670 (rtti.h's COMDAT) and the guarded ctype initialiser
 **	  0x59C640 close it; 0x59C6F0 (an InterfaceClass constructor's caller, tables 0xAF20B8..0xAF20D0) is the next object.
 **	- No client function calls the constructor, the destructor, Set_Object or the table 0xAF2028 (one slot, 0x59C190):
 **	  the class is compiled but unused in the retail client. The names are from what the code does (NAME 2).
