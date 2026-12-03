@@ -1704,7 +1704,7 @@ RefCountPtr<GalaxyMapLineRObj> &GalaxyMapRenderLineClass::Get_Line()
 float GalaxyMapRenderGateClass::Unknown_7AD090(bool show_inter, bool show_intra, bool place)
 {
 	float angle = 0.0f;
-	Peek_RObj(); GalaxyMapLineRObj *line = (GalaxyMapLineRObj *)Line.Peek();
+	GalaxyMapLineRObj *line = (GalaxyMapLineRObj *)Line.Peek();
 	FAIL_IF(!line) { return(angle); }
 	if (Intra) { line->Hidden = (show_intra == false); } else { line->Hidden = (show_inter == false); }
 

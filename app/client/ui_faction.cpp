@@ -220,7 +220,7 @@ bool FactionInterface::Process_Input(int key)
 #include "..\shared\auxdata\auxdata.h"
 #include "aux_player.h"				// (after auxdata.h, as ui_buff.cpp)
 
-// A field under root that is set (+0x70), else NULL (auxdata.h's Unknown_Find_Set_Field); and one changed since (+0x70 above 1): as co_player_relationship.cpp's wrapper; 0x58DC20's dead size() reads at its end keep rtti.h's cast out of line (0x58EAE0), as the client's
+// A field under root that is set (+0x70), else NULL (auxdata.h's Unknown_Find_Set_Field); and one changed since (+0x70 above 1): as co_player_relationship.cpp's wrapper
 
 
 template<class C> inline C *Unknown_Find_Changed_Field(DeltaContainer *root, const AuxDataName &name)	// NAME 1: neutral (D10)
@@ -290,7 +290,7 @@ void FactionInterface::Unknown_58DC20(bool arg)
 	if ((int)Slider->Value != UnknownC0) {
 		Slider->Set_Value((float)UnknownC0, false);
 	}
-	reputation->Faction.Children.size(); reputation->Faction.Children.size();	// dead reads (no code): they spend the inline budget, as the client's
+
 }
 
 
