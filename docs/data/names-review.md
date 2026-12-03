@@ -10,8 +10,8 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 5 | the client names it (a string, RTTI, an assert, `__FILE__`, the thunk order) | 1576 | 661 |
 | 4 | unused | 0 | 0 |
 | 3 | two models agree, and the name follows the conventions | 6319 | 0 |
-| 2 | one namer's description of what it is or does | 6814 | 3220 |
-| 1 | does not describe: a placeholder, a filler name (untagged declarations score 1 too: declcensus.py) | 18737 | 5213 |
+| 2 | one namer's description of what it is or does | 6810 | 3220 |
+| 1 | does not describe: a placeholder, a filler name (untagged declarations score 1 too: declcensus.py) | 18736 | 5213 |
 
 ## For review (score 3 and below)
 
@@ -17315,9 +17315,8 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `UnknownGlobal` | `app/shared/auxdata/delta_item_array.h:31` | untagged neutral name |
 | 1 | `Unknown04` | `app/shared/auxdata/delta_item_array.h:52` | untagged neutral name |
 | 1 | `DeltaDerivedItemArrayClass` | `app/shared/auxdata/delta_item_array.h:72` | neutral (no client name) |
-| 1 | `v` | `app/shared/auxdata/delta_money.cpp:20` | neutral: parameter of Is_Changed |
-| 1 | `UnknownGlobal` | `app/shared/auxdata/delta_money.cpp:25` | neutral |
-| 1 | `Unknown04` | `app/shared/auxdata/delta_money.cpp:31` | untagged neutral name |
+| 1 | `UnknownGlobal` | `app/shared/auxdata/delta_money.cpp:24` | neutral |
+| 1 | `Unknown04` | `app/shared/auxdata/delta_money.cpp:30` | untagged neutral name |
 | 1 | `Unknown_00` | `app/shared/auxdata/delta_money.cpp:37` | neutral |
 | 1 | `delta_money.h` | `app/shared/auxdata/delta_money.h:5` | provisional file name (the specialisation's members are delta_money.cpp's) |
 | 1 | `Unknown_00` | `app/shared/auxdata/delta_money.h:30` | untagged neutral name |
@@ -24260,18 +24259,14 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `Get_Change` | `app/shared/auxdata/delta_interpolator.h:32` | describes what it does |
 | 2 | `Update` | `app/shared/auxdata/delta_interpolator.h:33` | describes what it does |
 | 2 | `Set` | `app/shared/auxdata/delta_interpolator.h:34` | describes what it does |
-| 2 | `Is_Changed` | `app/shared/auxdata/delta_money.cpp:20` | builder |
-| 2 | `Get_Value_String` | `app/shared/auxdata/delta_money.cpp:20` | builder: parameter of Is_Changed |
-| 2 | `buf` | `app/shared/auxdata/delta_money.cpp:20` | builder: parameter of Is_Changed |
-| 2 | `size` | `app/shared/auxdata/delta_money.cpp:20` | builder: parameter of Is_Changed |
-| 2 | `Set_Value` | `app/shared/auxdata/delta_money.cpp:21` | builder |
-| 2 | `value` | `app/shared/auxdata/delta_money.cpp:21` | builder: parameter of Set_Value |
-| 2 | `DeltaTemplateClass` | `app/shared/auxdata/delta_money.cpp:27` | builder |
-| 2 | `name` | `app/shared/auxdata/delta_money.cpp:27` | builder: parameter of DeltaTemplateClass |
-| 2 | `value` | `app/shared/auxdata/delta_money.cpp:27` | builder: parameter of DeltaTemplateClass |
-| 2 | `DeltaTemplateClass` | `app/shared/auxdata/delta_money.cpp:34` | builder |
-| 2 | `Assign` | `app/shared/auxdata/delta_money.cpp:35` | builder |
-| 2 | `value` | `app/shared/auxdata/delta_money.cpp:35` | builder: parameter of Assign |
+| 2 | `DeltaTemplateClass` | `app/shared/auxdata/delta_money.cpp:26` | builder |
+| 2 | `name` | `app/shared/auxdata/delta_money.cpp:26` | builder: parameter of DeltaTemplateClass |
+| 2 | `value` | `app/shared/auxdata/delta_money.cpp:26` | builder: parameter of DeltaTemplateClass |
+| 2 | `DeltaTemplateClass` | `app/shared/auxdata/delta_money.cpp:33` | builder |
+| 2 | `Assign` | `app/shared/auxdata/delta_money.cpp:34` | builder |
+| 2 | `value` | `app/shared/auxdata/delta_money.cpp:34` | builder: parameter of Assign |
+| 2 | `Set_Value` | `app/shared/auxdata/delta_money.cpp:35` | builder |
+| 2 | `value` | `app/shared/auxdata/delta_money.cpp:35` | builder: parameter of Set_Value |
 | 2 | `this` | `app/shared/auxdata/delta_money.cpp:36` | builder |
 | 2 | `that` | `app/shared/auxdata/delta_money.cpp:36` | builder: parameter of this |
 | 2 | `visitor` | `app/shared/auxdata/delta_money.cpp:37` | builder: parameter of Unknown_00 |
@@ -24793,9 +24788,11 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `Get_Value_String` | `app/shared/kv_pair.h:81` | builder: the slot's (D57) |
 | 2 | `buf` | `app/shared/kv_pair.h:81` | builder: parameter of Get_Value_String |
 | 2 | `size` | `app/shared/kv_pair.h:81` | builder: parameter of Get_Value_String |
-| 2 | `Is_Changed` | `app/shared/kv_pair.h:86` | builder: the slot's (D57) |
-| 2 | `Update_Saved` | `app/shared/kv_pair.h:90` | builder: the slot's (D57) |
-| 2 | `Value` | `app/shared/kv_pair.h:96` | describes what it does |
+| 2 | `current` | `app/shared/kv_pair.h:83` | builder |
+| 2 | `current` | `app/shared/kv_pair.h:83` | builder: parameter of current |
+| 2 | `Is_Changed` | `app/shared/kv_pair.h:87` | builder: the slot's (D57) |
+| 2 | `Update_Saved` | `app/shared/kv_pair.h:91` | builder: the slot's (D57) |
+| 2 | `Value` | `app/shared/kv_pair.h:97` | describes what it does |
 | 2 | `KVStringPairClass::KVStringPairClass` | `app/shared/kv_pair_string.cpp:17` | builder |
 | 2 | `key` | `app/shared/kv_pair_string.cpp:17` | builder: parameter of KVStringPairClass::KVStringPairClass |
 | 2 | `accessor` | `app/shared/kv_pair_string.cpp:17` | builder: parameter of KVStringPairClass::KVStringPairClass |
@@ -24944,17 +24941,15 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `Value_To_String` | `app/shared/money.cpp:238` | describes what it does |
 | 2 | `money.h` | `app/shared/money.h:17` | d24: header name assumed from the client's money.cpp |
 | 2 | `value` | `app/shared/money.h:30` | builder: parameter of MoneyType |
-| 2 | `Amount` | `app/shared/money.h:34` | builder |
-| 2 | `that` | `app/shared/money.h:34` | builder: parameter of Amount |
-| 2 | `Amount_As_Text` | `app/shared/money.h:36` | what it does (the length of the placeholder it replaces: the symbol pads) |
-| 2 | `price_per_unit` | `app/shared/money.h:40` | builder: parameter of Units_Affordable |
-| 2 | `Div` | `app/shared/money.h:41` | builder: describes what it does |
-| 2 | `divisor` | `app/shared/money.h:41` | builder: parameter of Div |
-| 2 | `remainder` | `app/shared/money.h:41` | builder: parameter of Div |
-| 2 | `count` | `app/shared/money.h:42` | describes what it does |
-| 2 | `money` | `app/shared/money.h:43` | builder: describes what it does |
-| 2 | `money` | `app/shared/money.h:43` | builder: parameter of money |
-| 2 | `As_Unsigned_Int` | `app/shared/money.h:45` | describes what it does |
+| 2 | `Amount_As_Text` | `app/shared/money.h:34` | what it does (the length of the placeholder it replaces: the symbol pads) |
+| 2 | `price_per_unit` | `app/shared/money.h:38` | builder: parameter of Units_Affordable |
+| 2 | `Div` | `app/shared/money.h:39` | builder: describes what it does |
+| 2 | `divisor` | `app/shared/money.h:39` | builder: parameter of Div |
+| 2 | `remainder` | `app/shared/money.h:39` | builder: parameter of Div |
+| 2 | `count` | `app/shared/money.h:40` | describes what it does |
+| 2 | `money` | `app/shared/money.h:41` | builder: describes what it does |
+| 2 | `money` | `app/shared/money.h:41` | builder: parameter of money |
+| 2 | `As_Unsigned_Int` | `app/shared/money.h:43` | describes what it does |
 | 2 | `x4F04C0` | `app/shared/money_operators.h:11` | builder |
 | 2 | `x4F0500` | `app/shared/money_operators.h:12` | builder |
 | 2 | `x4F0540` | `app/shared/money_operators.h:13` | builder |
@@ -31302,7 +31297,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 3 | `Get_Odd` | `app/shared/kv_pair.h:45` | agree qwen+sonnet; was Get_Unknown09: neutral (D10) |
 | 3 | `Clone` | `app/shared/kv_pair.h:73` | agree qwen+sonnet |
 | 3 | `Get_Type_Name` | `app/shared/kv_pair.h:77` | agree qwen+sonnet |
-| 3 | `Accessor` | `app/shared/kv_pair.h:95` | agree qwen+sonnet: after the assert's parameter accessor (kv_pair.cpp) |
+| 3 | `Accessor` | `app/shared/kv_pair.h:96` | agree qwen+sonnet: after the assert's parameter accessor (kv_pair.cpp) |
 | 3 | `Accessor` | `app/shared/kv_pair_string.h:39` | agree qwen+sonnet: after the assert's parameter accessor (kv_pair_string.cpp) |
 | 3 | `Add_Tick_Seconds` | `app/shared/kv_time_adds.cpp:14` | agree qwen+sonnet: what it does |
 | 3 | `Add_Tenths_Seconds` | `app/shared/kv_time_adds.cpp:20` | agree qwen+sonnet: what it does |
@@ -31422,9 +31417,9 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 3 | `MoneyType::Units_Affordable` | `app/shared/money.cpp:37` | agree qwen+sonnet; was Divide: describes what it does |
 | 3 | `MoneyType::Units_Affordable` | `app/shared/money.cpp:49` | agree qwen+sonnet; was Divide: describes what it does |
 | 3 | `MoneyType::Get_Int` | `app/shared/money.cpp:87` | agree qwen+sonnet; was As_Int: describes what it does |
-| 3 | `Units_Affordable` | `app/shared/money.h:39` | agree qwen+sonnet; was Divide: describes what it does |
-| 3 | `Units_Affordable` | `app/shared/money.h:40` | agree qwen+sonnet; was Divide: describes what it does |
-| 3 | `Get_Int` | `app/shared/money.h:44` | agree qwen+sonnet; was As_Int: describes what it does |
+| 3 | `Units_Affordable` | `app/shared/money.h:37` | agree qwen+sonnet; was Divide: describes what it does |
+| 3 | `Units_Affordable` | `app/shared/money.h:38` | agree qwen+sonnet; was Divide: describes what it does |
+| 3 | `Get_Int` | `app/shared/money.h:42` | agree qwen+sonnet; was As_Int: describes what it does |
 | 3 | `Frame_Toggle` | `app/shared/observer.cpp:126` | agree qwen+sonnet; was Unknown_BE350C: neutral (D10) |
 | 3 | `initial_size` | `app/shared/observer.h:24` | agree qwen+sonnet; was size: what the vector's constructor does with it |
 | 3 | `Attach` | `app/shared/observer.h:26` | agree qwen+sonnet: what they do / what it is |
@@ -32150,7 +32145,7 @@ The thunk order: retail's decorated name hashes into its slot of LINK's thunk ta
 | probable | `Set_Target_ID` | `app/client/cammod_chase.h:29` |
 | probable | `Set_Texture` | `app/client/ui_mesh.h:62` |
 | probable | `Set_Value` | `app/shared/kv_pair.h:35` |
-| probable | `Set_Value` | `app/shared/kv_pair.h:85` |
+| probable | `Set_Value` | `app/shared/kv_pair.h:86` |
 | probable | `Set_Value` | `app/shared/kv_pair_string.h:35` |
 | probable | `Show_Message_Button` | `app/client/ui_chat_panel.h:95` |
 | probable | `Start_Flashing` | `app/client/gadget.h:106` |
