@@ -231,7 +231,7 @@ void UIRefineryClass::Deactivate()
 // (ui_manu.cpp's aux data classes, as this file reads them: each per-class global is its aux data type's)
 
 // (the set-field find: auxdata.h's Unknown_Find_Set_Field; BD1, was this file's copy Unknown_Find_Valid)
-template<class C> inline C *Unknown_Manu_Raw_Field(DeltaContainer *const &root, const char *name) { AuxDataName n(name); DeltaContainer *r = root; return(Unknown_Find_Field<C>(r, n)); }	// device (D302): inline-helper, holds 0x5ECEF0 0x5B7130 0x5EDCC0 (Unknown_Find_Field over a temporary or a named AuxDataName, or auxdata.h's Unknown_Find_Set_Field, do not stand for it, D10)  // NAME 1 neutral [root 2, name 2, n 1, r 1]: as ui_manu.cpp's; root the aux data root, name the field's name; n / r the name's and the root's copies (the budget shape)
+template<class C> inline C *Unknown_Manu_Raw_Field(DeltaContainer *const &root, const char *name) { AuxDataName n(name); DeltaContainer *r = root; return(Unknown_Find_Field<C>(r, n)); }	// device (D302): inline-helper, holds 0x5ECEF0 0x5B7130 (Unknown_Find_Field over a temporary or a named AuxDataName, or auxdata.h's set finds by name or by string, do not stand for it, D10; 0x5EDCC0 takes auxdata.h's Unknown_Find_Set_Field_By_String, C28)  // NAME 1 neutral [root 2, name 2, n 1, r 1]: as ui_manu.cpp's; root the aux data root, name the field's name; n / r the name's and the root's copies (the budget shape)
 
 
 // @0x5EC6D0
@@ -618,8 +618,8 @@ void UIRefineryClass::Unknown_5EDA10(UIManuListClass *list)
 void UIRefineryClass::Unknown_5EDCC0()
 {
 	MoneyType credits;	// NAME 2 builder
-	DeltaTemplateClass<MoneyType> *money = Unknown_Manu_Raw_Field<DeltaTemplateClass<MoneyType> >((DeltaContainer *)Client->As_Space_Client()->AuxData, "Money");	// NAME 2 builder
-	if (money && money->Is_Valid()) {
+	DeltaTemplateClass<MoneyType> *money = Unknown_Find_Set_Field_By_String<DeltaTemplateClass<MoneyType> >((DeltaContainer *)Client->As_Space_Client()->AuxData, "Money");	// NAME 2 builder
+	if (money) {
 		credits = money->Value;
 	}
 	int index; Set_Text(index = 0, true, credits.Amount_As_Text(false).c_str()); // NAME 1 [index]: neutral (D10)

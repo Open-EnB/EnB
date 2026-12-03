@@ -467,7 +467,7 @@ void ClientObjectClass::Unknown_20()
 		}
 	}
 }
-template<class C> inline C *Find_Aux(C *, ClientObjectClass *object, const char *field) { AuxDataName name(field); return(Unknown_Find_Field<C>((DeltaContainer *)object->AuxData, name)); }  // NAME 3 agree qwen+sonnet; was Unknown_Find_Aux: neutral (D10); the field under the aux data, the name built first and the aux data read after it (0x6F4610, 0x6FDBD0: one AuxDataName slot, auxdata.h's find out of line)
+
 static inline bool Clamp_Changed(float &value, float min, float max)
 {
 	if (value < min) {
@@ -480,7 +480,7 @@ static inline bool Clamp_Changed(float &value, float min, float max)
 	}
 	return(false);
 }
-// NOT EXACT: register (eax / edx swapped for the vtable loads from the thrust sound on to the first Get_Type triple; the second triple matches, so the Z clamp's temp count is the suspect) and the client's 'test al, al' after 'or al, cl'; the find is out of line as the client's since Find_Aux (IB1); 'Type == 1' at done (cmp byte, not the switch 0x6F5A40) and 'x | y' (or al, cl) are the client's (B12)
+// NOT EXACT: shape (residue 1: the client's 'test al, al' after 'or al, cl' for 'x | y'); the EngineThrustState find is auxdata.h's set find by the literal (C28; was a local Find_Aux and the +0x70 test in place: the register swaps after the thrust sound went with it); 'Type == 1' at done (cmp byte, not the switch 0x6F5A40) and 'x | y' (or al, cl) are the client's (B12)
 // 0x6F4610
 Matrix3D ClientObjectClass::Unknown_28(bool thrust)
 {
@@ -491,8 +491,8 @@ Matrix3D ClientObjectClass::Unknown_28(bool thrust)
 		if (Unknown170) {
 			bool on = false;
 
-			DeltaTemplateClass<int> *t = Find_Aux((DeltaTemplateClass<int> *)NULL, this, "EngineThrustState");
-			if (t && t->Is_Valid()) {
+			DeltaTemplateClass<int> *t = Unknown_Find_Set_Field<DeltaTemplateClass<int> >((DeltaContainer *)AuxData, "EngineThrustState");	// NAME 1 neutral: the set field
+			if (t) {
 				bool full = (t->Value == 2);
 				on = (t->Value == 1 || Unknown_6FC970());
 				if (full) {
