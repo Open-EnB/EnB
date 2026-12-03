@@ -986,9 +986,9 @@ unknown_46c730, rs_list), ui_starbase, camctrl_tractor / entersector, cameraeffe
 
 9. **Tools** (audited 2026-12-02: done, superseded and stale bullets dropped; the old text with each bullet's evidence is
    [archive/progress-tools-item9-2026-12-02.md](archive/progress-tools-item9-2026-12-02.md)). Candidates for GitHub issues:
-   * **Crediting (pairs, imagediff):** a rule for identical vector COMDATs (selector 0x4A0B90, CR6's 96 app multiples left);
-     the crediting census's 134 left and 109 siblings; two addresses for one class name in two libraries (0x4EDAD0
-     LookupTableClass); 0x7BDF40's CRT entry 654; relocaudit's check inside verify, withdrawing false credits.
+   * **Crediting (pairs, imagediff):** be06dea65's USE_CB_SAME_NAME (+4) settled the identical vector COMDATs it could and
+     0x4EDAD0 was already exact; left: the crediting census's 134 / 109 siblings (no client evidence picks a copy yet);
+     0x7BDF40's CRT entry 654; relocaudit's check inside verify, withdrawing false credits.
    * **Data (imagediff):** the tables pass landed 6049dad5b (datacmp places by name and by section offset, 16 tables placed, mismatches 60 -> 17, verify 0 / 0); left: 300 unplaced symbols (mostly per-object `__real@` constants), the 17 mismatches (gd_slider B8D430-B8D448 and starmap_data B9F38C / B9F390 non-const in .data, header included; bandwidthaccounting's WINDOW / WINDOW_IP; gd_buffgadg's float variables 0xB8CEC4; ui_avatar_cust's 8-byte .data padding; settings_store's AUTH_PRODUCT; ui_shipcust's lone zero dword 0xB89C5C); imagediff counts no data byte until our section layout matches (.data at 0x7EB000 against 0xAE7000); the source_alias
      `__FILE__` case.
    * **Builder accuracy:** budgetdev's freeset measure checking not-exact callers' residue before a removal, and kinds
