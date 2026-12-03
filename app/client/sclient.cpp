@@ -4147,12 +4147,12 @@ ClientObjectClass *SpaceClientClass::Unknown_74BF80()
 #include "sbaseview.h"	// UIStarbaseClass, SBaseViewClass (0x74BFB0's Info, '/starbase reset', 0x74D950, the chat-event colour)
 #include "sbase_info.h"	// StarbaseInfoClass: the starbase view's Info (0x74BFB0)
 template<class C> inline C *Unknown_Find_Valid(DeltaContainer *root, const AuxDataName &name) { C *t = Unknown_Find_Field<C>(root, name); return((t != NULL && t->Is_Valid()) ? t : NULL); }	// (cameraeffects.cpp's, ui_mfd.cpp's)  // NAME 1 neutral [t 1]: neutral (D10)
-template<class C> inline C *Unknown_Find_Changed(DeltaContainer *root, const AuxDataName &name) { C *t = Unknown_Find_Field<C>(root, name); return((t != NULL && t->Is_Changed()) ? t : NULL); }	// NAME 1 neutral [root 2, name 2, t 1]: neutral (D10): the changed field, else NULL (the set find's twin; 0x74BFB0's MusicID)
+template<class C> inline C *Unknown_Find_Changed(DeltaContainer *root, const AuxDataName &name) { C *t = Unknown_Find_Field<C>(root, name); return((t != NULL && t->Is_Changed()) ? t : NULL); }	// NAME 1 neutral [root 2, name 2, t 1]: neutral (D10): the changed field, else NULL (the set find's twin; 0x74BFB0's MusicID)	// device (D302): invented layer, holds 0x74BFB0 (the changed test open at the call site: res 40-44; co.cpp's nested-if shape: identical, D2)
 // 0x74BFB0's dead reads (D272): each AuxDataName a named block local (the client takes its address by lea), the type through an int & layer, the avatar id a named local in the desc layer; one dead size() after the desc layer and two in it after its find put the MusicID find's Cast 0x531590 and the conversions out of line as the client, with MusicID found and tested (Is_Changed) through Unknown_Find_Changed (KD: the test open after the find sent the level finds out of line; with the helper 1+2 or 2+1 reads exact, 1+1, 0+n not); attempts.py show 0x74BFB0
 // 0x74BFB0 (0x744690, after the listener: every frame): MusicManagerClass::Update's type, level, race and theme race, then the aux data's MusicID
-static inline int Unknown_Field_Value(DeltaContainer *root, const AuxDataName &name) { return(Unknown_Find_Valid<DeltaTemplateClass<int> >(root, name)->Value); }	// NAME 1: neutral (D10)
+static inline int Unknown_Field_Value(DeltaContainer *root, const AuxDataName &name) { return(Unknown_Find_Valid<DeltaTemplateClass<int> >(root, name)->Value); }	// NAME 1 neutral [root 2, name 2]: neutral (D10)	// device (D302): invented layer, holds 0x74BFB0 (the valid / set find at the sites: res 33, 59 without the dead reads, D2)
 // 0x74BFB0's layers (the client calls the conversions 0x755BD0, the first Find_Field and the Casts out of line)
-static inline void Unknown_Music_Type(SpaceClientClass *client, int &type, int &theme_race)	// NAME 1: neutral (D10)
+static inline void Unknown_Music_Type(SpaceClientClass *client, int &type, int &theme_race)	// NAME 1 neutral [client 2, type 2, theme_race 2]: neutral (D10)	// device (D302): invented layer, holds 0x74BFB0 (the tests in the body: res 24, D2)
 {
 	type = 0;
 	if (client->ViewMode == 6) { type = -1;
@@ -4165,7 +4165,7 @@ static inline void Unknown_Music_Type(SpaceClientClass *client, int &type, int &
 }
 static inline AvatarDescriptionClass *Unknown_Avatar_Desc(SpaceClientClass *client)	// NAME 1: neutral (D10)
 {
-	unsigned id = client->Get_Avatar_ID(); std::hash_map<unsigned, AvatarClass *>::const_iterator it = client->Unknown1394.find(id); client->Unknown1394.size(); client->Unknown1394.size();	// NAME 2 builder [id 2, it 2]
+	unsigned id = client->Get_Avatar_ID(); std::hash_map<unsigned, AvatarClass *>::const_iterator it = client->Unknown1394.find(id); client->Unknown1394.size(); client->Unknown1394.size();	// device (D302): dead read x2, holds 0x74BFB0 (with the one after the call: every count but 1+2 res 19; six real shapes of the lookup res 19, D2)	// NAME 2 builder [id, it]
 	if (it == client->Unknown1394.end() || !(*it).second) return(NULL);
 	return(&(*it).second->Desc);
 }
@@ -4175,7 +4175,7 @@ void SpaceClientClass::Unknown_74BFB0()
 	int type; Unknown_Music_Type(this, type, theme_race);
 	if (Unknown_74D730()) type = 1;
 	AvatarDescriptionClass *desc = Unknown_Avatar_Desc(this);
-	Unknown1394.size();
+	Unknown1394.size();	// device (D302): dead read, holds 0x74BFB0
 
 	if (!desc) return;
 	int race = desc->Race;

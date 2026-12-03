@@ -26,9 +26,9 @@ public:
 	const char *SoundName;									// +0x88 ('PROPULSION', 'SHIELD')  // NAME 3 agree qwen+sonnet; was Sound: what the warning's name takes
 };
 
-template<class C> inline C *Unknown_Power_Lookup(DeltaContainer *const &root, const char *name) { AuxDataName n(name); DeltaContainer *r = root; return(Unknown_Find_Field<C>(r, n)); }	// NAME 1 neutral [root 2, name 2, n 1, r 1]: neutral (D10): AuxDataName and the root copy over the find (ui_mfd.cpp's form); below Unknown_Power_Find the find sits at depth 3 and goes out of line (0x5BF2B0) under the file end's inline_depth(2)
-template<class C> inline C *Unknown_Power_Field(DeltaContainer *const &root, const char *name) { AuxDataName n(name); DeltaContainer *r = root; C *t = Unknown_Find_Field<C>(r, n); if (t && t->Is_Valid()) return(t); return(NULL); }	// NAME 1 neutral [root 2, name 2, n 1, r 1, t 1]: neutral (D10): the set field, the find inline (its Cast out of line)
-template<class C> inline C *Unknown_Power_Find(DeltaContainer *const &root, const char *name) { C *t = Unknown_Power_Lookup<C>(root, name); if (t && t->Is_Valid()) return(t); return(NULL); }	// NAME 1 neutral [root 2, name 2, t 1]: neutral (D10): the set test here, at depth 2 (inline under inline_depth(2), as the client), over the lookup layer
+
+
+
 
 // @0x5DBFC0  (Parent through the plain base first; GenericNode() out of line by the inline_depth at the file's end)
 UIPowerClass::UIPowerClass(RenderObjClass *mesh, LayerClass *layer, InterfaceClass *parent, int arg) :
@@ -105,11 +105,11 @@ void UIPowerClass::Unknown_10()
 	DeltaContainer *aux = (DeltaContainer *)Object->AuxData;
 	DurationClass time(Object->Client->CurrentTime);  // NAME 2 builder
 	if (EnergyGauge->Exists) {
-		DeltaInterpolator *percent = Unknown_Power_Find<DeltaInterpolator>(aux, "EnergyPercent");
+		DeltaInterpolator *percent = Unknown_Find_Set_Field_By_String<DeltaInterpolator>(aux, "EnergyPercent");	// NAME 2 builder
 		float value = percent ? percent->Get_Value(time) : 0.0f;	// NAME 3 agree qwen+sonnet
 		EnergyGauge->Set_Value(value);
 		if (EnergyGauge->Is_Unknown2C_08()) {
-			DeltaTemplateClass<float> *field = Unknown_Power_Find<DeltaTemplateClass<float> >(aux, "MaxEnergyPower");
+			DeltaTemplateClass<float> *field = Unknown_Find_Set_Field_By_String<DeltaTemplateClass<float> >(aux, "MaxEnergyPower");	// NAME 2 builder
 			float max = field ? field->Value : 0.0;
 			float cur = max * value;
 			if (cur < 0.0f) {
@@ -121,11 +121,11 @@ void UIPowerClass::Unknown_10()
 		}
 	}
 	if (ShieldGauge->Exists) {
-		DeltaInterpolator *percent = Unknown_Power_Find<DeltaInterpolator>(aux, "ShieldPercent");
+		DeltaInterpolator *percent = Unknown_Find_Set_Field_By_String<DeltaInterpolator>(aux, "ShieldPercent");	// NAME 2 builder
 		float value = percent ? percent->Get_Value(time) : 0.0f;	// NAME 3 agree qwen+sonnet
 		ShieldGauge->Set_Value(value);
 		if (ShieldGauge->Is_Unknown2C_08()) {
-			DeltaTemplateClass<float> *field = Unknown_Power_Field<DeltaTemplateClass<float> >(aux, "MaxShieldPower");
+			AuxDataName name("MaxShieldPower"); DeltaTemplateClass<float> *field = Unknown_Find_Set_Field<DeltaTemplateClass<float> >(aux, name);	// NAME 2 builder [name, field]
 			float max; if (field && (max = field->Value) > 0.0f) {
 
 				float cur = max * value;
@@ -141,8 +141,8 @@ void UIPowerClass::Unknown_10()
 		}
 	}
 	if (HullGauge->Exists) {
-		DeltaTemplateClass<float> *max_field = Unknown_Power_Field<DeltaTemplateClass<float> >(aux, "MaxHullPoints");
-		DeltaTemplateClass<float> *field = Unknown_Power_Field<DeltaTemplateClass<float> >(aux, "HullPoints");
+		AuxDataName max_name("MaxHullPoints"); DeltaTemplateClass<float> *max_field = Unknown_Find_Set_Field<DeltaTemplateClass<float> >(aux, max_name);	// NAME 2 builder [max_name, max_field]
+		AuxDataName name("HullPoints"); DeltaTemplateClass<float> *field = Unknown_Find_Set_Field<DeltaTemplateClass<float> >(aux, name);	// NAME 2 builder [name, field]
 		float max = max_field ? max_field->Value : 0.0f;
 		float cur = field ? field->Value : 0.0f;
 		if (max < 1.0f) {
@@ -206,7 +206,7 @@ bool UIPowerGaugeClass::Set_Value(float value)
 **	UIProcessClass's 0x5DCCE0 follows. No __FILE__ of its own (only the headers' asserts: delta_interpolator.h l.54,
 **	auxdata.h l.155): the file name is NAME 1, from the tooltips' section UI_POWER and the link order. Its twin is
 **	ui_experience.cpp (the same watcher shape, the same three-bar constructor).
-**	0x5DC4A0 is exact: use the existing two-layer lookup for MaxEnergyPower and one-layer field
-**	lookups for later fields; capture the shield maximum once at its comparison, as retail does.
+**	0x5DC4A0 is exact: the percents and MaxEnergyPower through auxdata.h's set find by string (the find at depth
+**	3, out of line), the later fields by named names; the shield maximum captured once at its comparison, as retail.
 */
-#pragma inline_depth(2)	// templates take the file end's inline state: the watcher's DataNode<> calls GenericNode() 0x48A060 out of line in 0x5DBFC0, as the client; without it (or at 3 / 4) the file also loses 0x5DBFC0, 0x57DBA0, 0x5DC4A0 and a Cast copy (KD, measured): it holds four exact functions, the original form unknown
+#pragma inline_depth(2)	// templates take the file end's inline state: the watcher's DataNode<> calls GenericNode() 0x48A060 out of line in 0x5DBFC0, as the client; without it (or at 3 / 4) the file also loses 0x5DBFC0, 0x57DBA0, 0x5DC4A0 and a Cast copy (KD, measured): it holds four exact functions, the original form unknown	// device (D302): inline_depth pragma, holds 0x5DBFC0, 0x5DC4A0, 0x57DBA0, 0x48A060 (removed or 3: all four lost, D2)

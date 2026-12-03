@@ -128,8 +128,8 @@ void UIExperienceBarClass::Set_Value_Clamped(float value)
 
 
 
-template<class C> inline C *Unknown_Experience_Lookup(DeltaContainer *root, const AuxDataName &name) { return(Unknown_Find_Field<C>(root, name)); }	// NAME 1 neutral [root 2, name 2]: neutral (D10): one more inline layer over the find: below Unknown_Experience_Find it sits at depth 3 and goes out of line (0x546710) under the file end's inline_depth(2), as the client
-template<class C> inline C *Unknown_Experience_Find(DeltaContainer *root, const char *name) { AuxDataName n(name); C *t = Unknown_Experience_Lookup<C>(root, n); if (t && t->Is_Valid()) return(t); return(NULL); }	// NAME 1 neutral [root 2, name 2, n 1, t 1]: neutral (D10); the set test here, at depth 2 (inline under inline_depth(2) as the client's), the find out of line below it at 0x58CB50's first site
+
+
 
 
 
@@ -186,7 +186,7 @@ void ExperienceBarsClass::Unknown_08(ClientObjectClass *object)
 	ObjectWatchClass::Unknown_08(object);
 }
 
-// @0x58CB50  (CombatExp through Unknown_Experience_Find: Unknown_Find_Field out of line there under the file end's inline_depth; named names at the other two)
+// @0x58CB50  (CombatExp through auxdata.h's set find by string: Unknown_Find_Field out of line there under the file end's inline_depth; named names at the other two)
 void ExperienceBarsClass::Unknown_10()
 {
 	if (!Object) return;
@@ -198,7 +198,7 @@ void ExperienceBarsClass::Unknown_10()
 	DeltaContainer *aux = (DeltaContainer *)sclient->AuxData;
 	char text[32];
 	if (CombatBar->Exists) {
-		DeltaTemplateClass<float> *field = Unknown_Experience_Find<DeltaTemplateClass<float> >(aux, "RPGInfo.CombatExp");
+		DeltaTemplateClass<float> *field = Unknown_Find_Set_Field_By_String<DeltaTemplateClass<float> >(aux, "RPGInfo.CombatExp");	// NAME 2 builder
 		float value = field ? field->Value : 0.0f;
 		CombatBar->Set_Value(value);
 		_snprintf(text, sizeof(text), "Progress: %1.2f%%", value * 100.0f);
@@ -237,4 +237,4 @@ void ExperienceBarsClass::Remove_Bars()
 **	Every __FILE__ in 0x58BFE0-0x58CF60 is 'e:\build\beta\G\app\Client\ui_experience.cpp' (0xB7EFBC). The asserts:
 **	'!Gauge' l.47, '!name' l.79, '!robj' l.85, '!Exists' l.106 / l.118, '!client' l.195, '!sclient' l.197.
 */
-#pragma inline_depth(2)	// templates take the file end's inline state: the watcher's DataNode<> calls GenericNode() 0x48A060 out of line in 0x58C450, as the client
+#pragma inline_depth(2)	// templates take the file end's inline state: the watcher's DataNode<> calls GenericNode() 0x48A060 out of line in 0x58C450, as the client	// device (D302): inline_depth pragma, holds 0x58C450, 0x58CB50, 0x57DBA0, 0x48A060 (removed: all four lost, D2)
