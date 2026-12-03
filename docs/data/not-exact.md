@@ -7,7 +7,7 @@ comment. The function is the next signature after a comment at column 0, otherwi
 above the line (best effort: check the line). Regenerate with `python tools/re/notexact.py`;
 edit the comments in the code, not this file.
 
-195 entries in 109 files.
+194 entries in 109 files.
 
 | File:line | Function | Form | Comment |
 |---|---|---|---|
@@ -19,7 +19,6 @@ edit the comments in the code, not this file.
 | `app/client/cammod_chase.h:30` | `?` | marker | NOT EXACT 0x79BFC0 // NAME 1 neutral [des_quat 2, des_pos 2, obj 2]: the parameters after its FAIL_IFs; what the function is for is not settled |
 | `app/client/chat_window.cpp:299` | `ChatWindowClass::Resize_Fonts` | marker | NOT EXACT 0x67F7F0: registers only, res 46 (max_lines / old_size take ebp / ebx, the client ebx / ebp; so our loop keeps max_lines in ebp and makes index * 4 after the slot test, where the client divides by max_lines' slot, gives ebp to the font and tests [index4 + first]) |
 | `app/client/chatgadg.cpp:470` | `ChatGadgetClass::Unknown_65DE90` | marker | NOT EXACT: shape (residue 47, N31 2026-12-02): the client keeps the activation block in line in case 1 (je to the shared return); VC6 puts ours after the default's last goto |
-| `app/client/co.cpp:483` | `ClientObjectClass::Unknown_28` | marker | NOT EXACT: shape (residue 1: the client's 'test al, al' after 'or al, cl' for 'x \| y'); the EngineThrustState find is auxdata.h's set find by the literal (C28; was a local Find_Aux and the +0x70 test in place: the register swaps after the thrust sound went with it); 'Type == 1' at done (cmp byte, not the switch 0x6F5A40) and 'x \| y' (or al, cl) are the client's (B12) 0x6F4610 |
 | `app/client/co.cpp:2326` | `ClientObjectClass::Get_Name` | marker | NOT EXACT: inline-budget (the client also calls rtti.h's cast 0x5469C0 at the type-1 arm's two lookups and the assign's max_size / _Eos; ours inlines them; a dead read after the assign sends the assign's out but Name's whole Find_Field with them) |
 | `app/client/co.cpp:2609` | `ClientObjectClass::Get_Display_Name` | marker | NOT EXACT: branch (two jump targets: the first lookup's valid exit of each arm passes the join's test eax where the client jumps past it, 0x6FF7FC / 0x6FF868; all else identical, the frame slots included) |
 | `app/client/co_data.h:55` | `?` | marker | NOT EXACT 0x79E300: register-only (the type name in edi and the type's map in esi where the client's 0x79E300 has esi and |
