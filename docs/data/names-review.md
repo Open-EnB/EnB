@@ -7,11 +7,11 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 
 | Score | Meaning | Names | Of them in the old form |
 |---|---|---|---|
-| 5 | the client names it (a string, RTTI, an assert, `__FILE__`, the thunk order) | 1568 | 658 |
+| 5 | the client names it (a string, RTTI, an assert, `__FILE__`, the thunk order) | 1571 | 661 |
 | 4 | unused | 0 | 0 |
 | 3 | two models agree, and the name follows the conventions | 6328 | 0 |
-| 2 | one namer's description of what it is or does | 6634 | 3221 |
-| 1 | does not describe: a placeholder, a filler name (untagged declarations score 1 too: declcensus.py) | 18766 | 5235 |
+| 2 | one namer's description of what it is or does | 6643 | 3221 |
+| 1 | does not describe: a placeholder, a filler name (untagged declarations score 1 too: declcensus.py) | 18760 | 5232 |
 
 ## For review (score 3 and below)
 
@@ -123,8 +123,9 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `aux_roots_player.h` | `app/client/aux_roots_player.h:6` | provisional file name (the client's headers are not named by any string) |
 | 1 | `UnknownSendRootClass` | `app/client/aux_roots_player.h:150` | untagged neutral name |
 | 1 | `aux_roots_send.h` | `app/client/aux_roots_send.h:5` | provisional file name (a build aid: kept out of aux_roots.cpp, workflow.md 3.3) |
-| 1 | `UnknownSendRootClass` | `app/client/aux_roots_send.h:158` | untagged neutral name |
-| 1 | `AuxRootsSendSymbolPadType` | `app/client/aux_roots_send.h:202` | a build aid (SC1) |
+| 1 | `unknown` | `app/client/aux_roots_send.h:21` | neutral: parameter of DeltaHullClass::DeltaHullClass |
+| 1 | `UnknownSendRootClass` | `app/client/aux_roots_send.h:22` | untagged neutral name |
+| 1 | `AuxRootsSendSymbolPadType` | `app/client/aux_roots_send.h:239` | a build aid (SC1) |
 | 1 | `aux_roots_shipinv.h` | `app/client/aux_roots_shipinv.h:6` | provisional file name (the client's headers are not named by any string) |
 | 1 | `aux_roots_skill.h` | `app/client/aux_roots_skill.h:6` | provisional file name (the client's headers are not named by any string) |
 | 1 | `aux_roots_types.h` | `app/client/aux_roots_types.h:6` | provisional file name (the client's headers are not named by any string) |
@@ -8048,10 +8049,6 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `UnknownFC` | `app/client/ui_attrb_skills.h:56` | untagged neutral name |
 | 1 | `UIAvatarCustPartStruct` | `app/client/ui_avatar_cust.cpp:188` | neutral (D10) |
 | 1 | `Button` | `app/client/ui_avatar_cust.cpp:190` | neutral (also the metal models' bone: 0x550A10 hands it to Get_Bone_Index) |
-| 1 | `Unknown_Find_Changed` | `app/client/ui_avatar_cust.cpp:265` | neutral: neutral (D10) |
-| 1 | `n` | `app/client/ui_avatar_cust.cpp:265` | neutral: parameter of Unknown_Find_Changed |
-| 1 | `t` | `app/client/ui_avatar_cust.cpp:265` | neutral: parameter of Unknown_Find_Changed |
-| 1 | `Unknown_Find_Field` | `app/client/ui_avatar_cust.cpp:265` | untagged neutral name |
 | 1 | `UIAvatarCust_Set` | `app/client/ui_avatar_cust.cpp:376` | neutral (D10): the non-zero turns go through a float argument (the client stores them with fld / fstp, the zeros from edi); a plain assignment copies them through eax (0.44) |
 | 1 | `UIAvatarCustTurn` | `app/client/ui_avatar_cust.cpp:379` | neutral (D10) |
 | 1 | `UIAvatarCustTilt` | `app/client/ui_avatar_cust.cpp:380` | neutral (D10) |
@@ -8164,7 +8161,9 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown00` | `app/client/ui_avatar_cust.cpp:1229` | untagged neutral name |
 | 1 | `Unknown04` | `app/client/ui_avatar_cust.cpp:1230` | untagged neutral name |
 | 1 | `Unknown_780790` | `app/client/ui_avatar_cust.cpp:1400` | untagged neutral name |
+| 1 | `Unknown_Find_Field` | `app/client/ui_avatar_cust.cpp:1413` | untagged neutral name |
 | 1 | `Unknown_Find_Set_Field` | `app/client/ui_avatar_cust.cpp:2241` | untagged neutral name |
+| 1 | `Unknown_Find_Changed_Field_By_String` | `app/client/ui_avatar_cust.cpp:2243` | untagged neutral name |
 | 1 | `Unknown388` | `app/client/ui_avatar_cust.cpp:2257` | untagged neutral name |
 | 1 | `Get_Unknown34` | `app/client/ui_avatar_cust.cpp:2266` | untagged neutral name |
 | 1 | `Unknown_588A70` | `app/client/ui_avatar_cust.cpp:2266` | untagged neutral name |
@@ -9388,15 +9387,18 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown_Find_Valid` | `app/client/ui_cpit.cpp:1261` | neutral (D10), as ui_attrb.cpp's |
 | 1 | `Unknown_Find_Changed_Field` | `app/client/ui_cpit.cpp:1265` | neutral (D10) |
 | 1 | `Unknown_Find_Changed` | `app/client/ui_cpit.cpp:1272` | neutral (D10), as ui_attrb.cpp's |
+| 1 | `Unknown_Find_Changed_Field_By_Name` | `app/client/ui_cpit.cpp:1283` | untagged neutral name |
 | 1 | `Unknown_79B600` | `app/client/ui_cpit.cpp:1312` | untagged neutral name |
+| 1 | `t` | `app/client/ui_cpit.cpp:1451` | neutral: the MaxSpeed field, a filler |
+| 1 | `t` | `app/client/ui_cpit.cpp:1451` | neutral: parameter of t |
 | 1 | `Unknown80` | `app/client/ui_cpit.cpp:1454` | untagged neutral name |
 | 1 | `Unknown_674120` | `app/client/ui_cpit.cpp:1454` | untagged neutral name |
+| 1 | `t` | `app/client/ui_cpit.cpp:1459` | neutral: the MinSpeed field, a filler |
+| 1 | `t` | `app/client/ui_cpit.cpp:1459` | neutral: parameter of t |
 | 1 | `Unknown_7BD980` | `app/client/ui_cpit.cpp:1616` | untagged neutral name |
 | 1 | `Unknown_79B2B0` | `app/client/ui_cpit.cpp:1630` | untagged neutral name |
-| 1 | `Unknown_Find_Changed_Field` | `app/client/ui_cpit.cpp:1731` | neutral: neutral (D10); the root by reference: 0x583790 reads it after the AuxDataName |
-| 1 | `n` | `app/client/ui_cpit.cpp:1731` | neutral: parameter of Unknown_Find_Changed_Field |
-| 1 | `t` | `app/client/ui_cpit.cpp:1731` | neutral: parameter of Unknown_Find_Changed_Field |
-| 1 | `Unknown_Find_Changed` | `app/client/ui_cpit.cpp:1732` | neutral (D10) |
+| 1 | `t` | `app/client/ui_cpit.cpp:1743` | neutral: the IsAutoFollowing field, a filler |
+| 1 | `t` | `app/client/ui_cpit.cpp:1743` | neutral: parameter of t |
 | 1 | `Unknown_6740E0` | `app/client/ui_cpit.cpp:1793` | untagged neutral name |
 | 1 | `Unknown_583DA0` | `app/client/ui_cpit.cpp:1861` | untagged neutral name |
 | 1 | `Unknown_583DC0` | `app/client/ui_cpit.cpp:1867` | untagged neutral name |
@@ -9592,10 +9594,8 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown_58DC20` | `app/client/ui_faction.cpp:164` | untagged neutral name |
 | 1 | `Unknown_60` | `app/client/ui_faction.cpp:179` | untagged neutral name |
 | 1 | `Unknown_Select` | `app/client/ui_faction.cpp:197` | untagged neutral name |
-| 1 | `Unknown_Find_Changed_Field` | `app/client/ui_faction.cpp:226` | neutral (D10) |
-| 1 | `t` | `app/client/ui_faction.cpp:227` | neutral: parameter of t |
-| 1 | `Unknown_Find_Field` | `app/client/ui_faction.cpp:227` | untagged neutral name |
 | 1 | `Unknown_Find_Set_Field` | `app/client/ui_faction.cpp:242` | untagged neutral name |
+| 1 | `Unknown_Find_Changed_Field_By_Name` | `app/client/ui_faction.cpp:244` | untagged neutral name |
 | 1 | `Set_Unknown14` | `app/client/ui_faction.cpp:275` | untagged neutral name |
 | 1 | `Unknown_8C` | `app/client/ui_faction.cpp:379` | untagged neutral name |
 | 1 | `Unknown34` | `app/client/ui_faction.cpp:389` | untagged neutral name |
@@ -9877,10 +9877,8 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown0A0` | `app/client/ui_groupopt.cpp:44` | untagged neutral name |
 | 1 | `Unknown_54` | `app/client/ui_groupopt.cpp:62` | untagged neutral name |
 | 1 | `Unknown_7C` | `app/client/ui_groupopt.cpp:66` | untagged neutral name |
-| 1 | `Unknown_GroupOpt_Find_Changed` | `app/client/ui_groupopt.cpp:182` | neutral: neutral (D10): auxdata.h's find, NULL unless changed (+0x70 > 1); as ui_group.cpp's Unknown_Group_Find_Set, the dead read spends the inline budget so rtti.h's Cast 0x598D80 goes out of line as the client (D130, not the client's code) |
-| 1 | `t` | `app/client/ui_groupopt.cpp:182` | neutral: parameter of Unknown_GroupOpt_Find_Changed |
-| 1 | `Unknown_Find_Field` | `app/client/ui_groupopt.cpp:182` | untagged neutral name |
 | 1 | `Unknown_60` | `app/client/ui_groupopt.cpp:184` | untagged neutral name |
+| 1 | `Unknown_Find_Changed_Field_By_Name` | `app/client/ui_groupopt.cpp:188` | untagged neutral name |
 | 1 | `Unknown34` | `app/client/ui_groupopt.cpp:199` | untagged neutral name |
 | 1 | `game_id` | `app/client/ui_groupopt.cpp:208` | neutral (D10) |
 | 1 | `Unknown_59B910` | `app/client/ui_groupopt.cpp:284` | untagged neutral name |
@@ -10500,12 +10498,10 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown_495FD0` | `app/client/ui_manu.cpp:409` | untagged neutral name |
 | 1 | `Unknown2C_06` | `app/client/ui_manu.cpp:410` | untagged neutral name |
 | 1 | `Unknown_8C` | `app/client/ui_manu.cpp:426` | untagged neutral name |
-| 1 | `Unknown_Find_Changed` | `app/client/ui_manu.cpp:477` | neutral: neutral (D10); existing ui_refinery.cpp predicate |
-| 1 | `Unknown_Find_Changed` | `app/client/ui_manu.cpp:477` | neutral: parameter of Unknown_Find_Changed |
-| 1 | `t` | `app/client/ui_manu.cpp:477` | neutral: parameter of Unknown_Find_Changed |
 | 1 | `Unknown_60` | `app/client/ui_manu.cpp:479` | untagged neutral name |
 | 1 | `Unknown_5B5320` | `app/client/ui_manu.cpp:481` | untagged neutral name |
 | 1 | `Unknown_5B1AF0` | `app/client/ui_manu.cpp:488` | untagged neutral name |
+| 1 | `Unknown_Find_Changed_Field_By_Name` | `app/client/ui_manu.cpp:493` | untagged neutral name |
 | 1 | `Unknown_5B4680` | `app/client/ui_manu.cpp:498` | untagged neutral name |
 | 1 | `Unknown_5B8DF0` | `app/client/ui_manu.cpp:501` | untagged neutral name |
 | 1 | `UnknownB01394Enum` | `app/client/ui_manu.cpp:510` | untagged neutral name |
@@ -12015,8 +12011,6 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `n` | `app/client/ui_refinery.cpp:234` | neutral: parameter of Unknown_Manu_Raw_Field |
 | 1 | `r` | `app/client/ui_refinery.cpp:234` | neutral: parameter of Unknown_Manu_Raw_Field |
 | 1 | `Unknown_Find_Field` | `app/client/ui_refinery.cpp:234` | untagged neutral name |
-| 1 | `Unknown_Find_Changed` | `app/client/ui_refinery.cpp:235` | neutral: neutral (D10): 0x5EEBA0 (out of line after 0x5EDFD0) |
-| 1 | `t` | `app/client/ui_refinery.cpp:235` | neutral: parameter of Unknown_Find_Changed |
 | 1 | `Unknown_60` | `app/client/ui_refinery.cpp:238` | untagged neutral name |
 | 1 | `Unknown_5EDFD0` | `app/client/ui_refinery.cpp:241` | untagged neutral name |
 | 1 | `Unknown_5B8DF0` | `app/client/ui_refinery.cpp:257` | untagged neutral name |
@@ -12032,6 +12026,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown_5EDA10` | `app/client/ui_refinery.cpp:585` | untagged neutral name |
 | 1 | `Unknown120` | `app/client/ui_refinery.cpp:593` | untagged neutral name |
 | 1 | `index` | `app/client/ui_refinery.cpp:625` | neutral (D10) |
+| 1 | `Unknown_Find_Changed_Field_By_Name` | `app/client/ui_refinery.cpp:640` | untagged neutral name |
 | 1 | `Unknown_74D990` | `app/client/ui_refinery.cpp:649` | untagged neutral name |
 | 1 | `Unknown_5EE7F0` | `app/client/ui_refinery.cpp:708` | neutral (D10) |
 | 1 | `validity` | `app/client/ui_refinery.cpp:708` | the 'Validity' value |
@@ -12556,8 +12551,6 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `t` | `app/client/ui_scan.cpp:542` | neutral: parameter of Unknown_Scan_Find_Field |
 | 1 | `Unknown_Find_Field` | `app/client/ui_scan.cpp:542` | untagged neutral name |
 | 1 | `Scan_Clock` | `app/client/ui_scan.cpp:544` | neutral: a filler layer name (D10) |
-| 1 | `Unknown_Find_Changed_Field` | `app/client/ui_scan.cpp:545` | neutral (D10) |
-| 1 | `t` | `app/client/ui_scan.cpp:546` | neutral: parameter of t |
 | 1 | `Unknown_60E6A0` | `app/client/ui_scan.cpp:559` | untagged neutral name |
 | 1 | `Unknown18` | `app/client/ui_scan.cpp:573` | untagged neutral name |
 | 1 | `Unknown30` | `app/client/ui_scan.cpp:574` | untagged neutral name |
@@ -12570,6 +12563,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown20` | `app/client/ui_scan.cpp:772` | untagged neutral name |
 | 1 | `Unknown_Refresh` | `app/client/ui_scan.cpp:814` | untagged neutral name |
 | 1 | `Unknown40` | `app/client/ui_scan.cpp:819` | untagged neutral name |
+| 1 | `Unknown_Find_Changed_Field_By_Name` | `app/client/ui_scan.cpp:870` | untagged neutral name |
 | 1 | `Unknown38` | `app/client/ui_scan.cpp:1022` | untagged neutral name |
 | 1 | `Unknown_10` | `app/client/ui_scan.cpp:1024` | untagged neutral name |
 | 1 | `Unknown_59E970` | `app/client/ui_scan.cpp:1032` | untagged neutral name |
@@ -19010,6 +19004,15 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `name` | `app/client/aux_roots_player.h:85` | builder: parameter of DeltaFaction |
 | 2 | `DeltaReputationClass` | `app/client/aux_roots_player.h:94` | net7: Net-7 AuxReputation confirmed by structure (C# fields = ours (same names, same order); Net-7 Construct 2 children = ours); C# PilotReputation |
 | 2 | `DeltaPlayerClass` | `app/client/aux_roots_player.h:149` | d24: the client's root string "Player", Westwood XxxClass (D24); structure = Net-7 AuxPlayerIndex / C# PilotData (C# fields = ours (same names, same order); Net-7 Construct 18 children = ours) |
+| 2 | `DeltaHullClass::DeltaHullClass` | `app/client/aux_roots_send.h:21` | d24: the class's (its declaration's tag) |
+| 2 | `name` | `app/client/aux_roots_send.h:45` | builder: parameter of DeltaSkill::DeltaSkill |
+| 2 | `name` | `app/client/aux_roots_send.h:68` | builder: parameter of DeltaSkillAbility::DeltaSkillAbility |
+| 2 | `DeltaRPGInfoClass::DeltaRPGInfoClass` | `app/client/aux_roots_send.h:91` | net7: the class's (its declaration's tag) |
+| 2 | `name` | `app/client/aux_roots_send.h:91` | builder: parameter of DeltaRPGInfoClass::DeltaRPGInfoClass |
+| 2 | `name` | `app/client/aux_roots_send.h:132` | builder: parameter of DeltaMission::DeltaMission |
+| 2 | `DeltaReputationClass::DeltaReputationClass` | `app/client/aux_roots_send.h:179` | net7: the class's (its declaration's tag) |
+| 2 | `name` | `app/client/aux_roots_send.h:179` | builder: parameter of DeltaReputationClass::DeltaReputationClass |
+| 2 | `DeltaPlayerClass::DeltaPlayerClass` | `app/client/aux_roots_send.h:194` | d24: the class's (its declaration's tag) |
 | 2 | `DeltaShipInvClass` | `app/client/aux_roots_shipinv.h:18` | net7: Net-7 AuxShipInv confirmed by structure (C# fields = ours (same names, same order); Net-7 Construct 11 children = ours); C# ShipInventory |
 | 2 | `name` | `app/client/aux_roots_skill.h:22` | builder: parameter of DeltaSkill |
 | 2 | `name` | `app/client/aux_roots_skill.h:38` | builder: parameter of DeltaSkillAbility |
@@ -21632,6 +21635,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `name` | `app/client/ui_cpit.cpp:698` | builder: parameter of Unknown_Cpit_Find_Set_Field2 |
 | 2 | `loading` | `app/client/ui_cpit.cpp:1071` | builder: the space client's LoadingView |
 | 2 | `cpit` | `app/client/ui_cpit.cpp:1251` | builder: parameter of avatar |
+| 2 | `max_speed` | `app/client/ui_cpit.cpp:1283` | builder |
 | 2 | `camera` | `app/client/ui_cpit.cpp:1311` | builder: the space client's CameraManager |
 | 2 | `warp` | `app/client/ui_cpit.cpp:1365` | builder: the WarpAvailable field (set) |
 | 2 | `client` | `app/client/ui_cpit.cpp:1396` | builder: the space client (As_Space_Client) |
@@ -21671,7 +21675,6 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `sclient` | `app/client/ui_experience.cpp:196` | builder: the space client (As_Space_Client) |
 | 2 | `field` | `app/client/ui_experience.cpp:201` | builder |
 | 2 | `ui_experience.h` | `app/client/ui_experience.h:5` | builder: provisional header name for ui_experience.cpp |
-| 2 | `t` | `app/client/ui_faction.cpp:227` | builder |
 | 2 | `affiliation` | `app/client/ui_faction.cpp:248` | what it holds |
 | 2 | `Process_Input` | `app/client/ui_faction.h:25` | d24: InterfaceClass's / override of the NAME 5 virtual |
 | 2 | `StandardBttnTexture` | `app/client/ui_faction.h:32` | builder: the G_ASSERT's (l.139) |
@@ -21752,8 +21755,6 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `Activate` | `app/client/ui_groupfind.h:49` | d24: override of the NAME 5 virtual |
 | 2 | `Process_Input` | `app/client/ui_groupfind.h:52` | d24: InterfaceClass's / override of the NAME 5 virtual |
 | 2 | `PlayersInfo` | `app/client/ui_groupfind.h:69` | builder: the assert's |
-| 2 | `root` | `app/client/ui_groupopt.cpp:182` | builder: parameter of Unknown_GroupOpt_Find_Changed |
-| 2 | `name` | `app/client/ui_groupopt.cpp:182` | builder: parameter of Unknown_GroupOpt_Find_Changed |
 | 2 | `name` | `app/client/ui_groupopt.cpp:188` | builder: the aux-data name GroupInfo and its field |
 | 2 | `name` | `app/client/ui_groupopt.cpp:188` | builder: parameter of name |
 | 2 | `group` | `app/client/ui_groupopt.cpp:188` | builder: parameter of name |
@@ -21905,6 +21906,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `key` | `app/client/ui_login.h:26` | builder: parameter of Process_Input |
 | 2 | `AccountMenu` | `app/client/ui_login.h:41` | builder: the G_ASSERT's |
 | 2 | `tech_level` | `app/client/ui_manu.cpp:316` | builder: the FAIL_IF's |
+| 2 | `components` | `app/client/ui_manu.cpp:493` | builder |
 | 2 | `name` | `app/client/ui_manu.cpp:511` | builder |
 | 2 | `root` | `app/client/ui_manu.cpp:644` | builder: parameter of Unknown_Manu_Raw_Field |
 | 2 | `name` | `app/client/ui_manu.cpp:644` | builder: parameter of Unknown_Manu_Raw_Field |
@@ -22274,6 +22276,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `money` | `app/client/ui_refinery.cpp:621` | builder |
 | 2 | `cost` | `app/client/ui_refinery.cpp:626` | builder |
 | 2 | `negotiated` | `app/client/ui_refinery.cpp:627` | builder |
+| 2 | `validity` | `app/client/ui_refinery.cpp:640` | builder |
 | 2 | `client` | `app/client/ui_refinery.cpp:647` | builder |
 | 2 | `item` | `app/client/ui_refinery.cpp:647` | builder |
 | 2 | `credits` | `app/client/ui_refinery.cpp:654` | builder |
@@ -22281,6 +22284,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `money` | `app/client/ui_refinery.cpp:655` | builder: parameter of root |
 | 2 | `cost` | `app/client/ui_refinery.cpp:660` | builder |
 | 2 | `negotiated` | `app/client/ui_refinery.cpp:661` | builder |
+| 2 | `list` | `app/client/ui_refinery.cpp:666` | builder |
 | 2 | `auxdata` | `app/client/ui_refinery.cpp:688` | builder: parameter of Get_Target_Item_Name |
 | 2 | `client` | `app/client/ui_refinery.cpp:688` | builder: parameter of Get_Target_Item_Name |
 | 2 | `target_item_auxdata_set` | `app/client/ui_refinery.cpp:694` | builder: the target's ManufactureTarget component set, when set |
@@ -22314,7 +22318,6 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `name` | `app/client/ui_scan.cpp:542` | builder: parameter of Unknown_Scan_Find_Field |
 | 2 | `root` | `app/client/ui_scan.cpp:542` | builder: parameter of Unknown_Scan_Find_Field |
 | 2 | `client` | `app/client/ui_scan.cpp:544` | builder: parameter of Scan_Clock |
-| 2 | `t` | `app/client/ui_scan.cpp:546` | builder |
 | 2 | `client` | `app/client/ui_scan.cpp:588` | builder: the client |
 | 2 | `client` | `app/client/ui_scan.cpp:717` | builder |
 | 2 | `owner` | `app/client/ui_scan.h:27` | what it holds |
@@ -31755,7 +31758,7 @@ The thunk order: retail's decorated name hashes into its slot of LINK's thunk ta
 | Evidence | Names |
 |---|---|
 | assert | 28 |
-| kind not stated (old form) | 658 |
+| kind not stated (old form) | 661 |
 | rtti | 2 |
 | string | 98 |
 | thunk | 25 |
