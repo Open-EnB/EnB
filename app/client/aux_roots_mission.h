@@ -19,18 +19,7 @@
 class DeltaMissionStage : public DeltaContainer
 {
 public:
-#if defined(AUX_ROOTS_ALL) || defined(AUX_CTORS_MISSION)
-	DeltaMissionStage(const char *name) :	// NAME 5 thunk A [name 2]
-		DeltaContainer(name),
-		Text("Text", ""),
-		IsTimed("IsTimed")
-	{
-		Add(&Text);
-		Add(&IsTimed);
-	}
-#else
 	DeltaMissionStage(const char *name);	// NAME 5 thunk A [name 2]
-#endif
 
 	DeltaString Text;	// +0x9C  // NAME 5 string: the aux tree's field name
 	DeltaTemplate<bool> IsTimed;	// +0x124  // NAME 5 string: the aux tree's field name

@@ -44,63 +44,11 @@ HullPreviewAuxDataClass::HullPreviewAuxDataClass(int unknown) :	// NAME 2 d24 [u
 #endif
 
 #if defined(AUX_ROOTS_ALL) || defined(AUX_CTORS_MISSION)
-// Player.Missions.N (0x753DF0)
-inline
-DeltaMission::DeltaMission(const char *name) :	// NAME 5 [name 2]: the class's (its declaration's tag)
-	DeltaContainer(name),
-	ID("ID", -1),
-	Name("Name", ""),
-	Summary("Summary", ""),
-	Reward("Reward", ""),
-	FailureConsequence("FailureConsequence", ""),
-	IssuingFaction("IssuingFaction", ""),
-	IsTimed("IsTimed", true),
-	ExpirationTime("ExpirationTime", 0),
-	StartTime("StartTime"),
-	IsForfeitable("IsForfeitable", true),
-	IsComplete("IsComplete"),
-	IsFailed("IsFailed"),
-	IsExpired("IsExpired"),
-	IsFullyVisible("IsFullyVisible"),
-	StageCount("StageCount", 1),
-	Stage("Stage", 1),
-	Stages("Stages", 20),
-	StageExpirationTime("StageExpirationTime", 0),
-	HasGivenNewMissionMessage("HasGivenNewMissionMessage")
-{
-	Add(&ID);
-	Add(&Name);
-	Add(&Summary);
-	Add(&Reward);
-	Add(&FailureConsequence);
-	Add(&IssuingFaction);
-	Add(&IsTimed);
-	Add(&ExpirationTime);
-	Add(&StartTime);
-	Add(&IsForfeitable);
-	Add(&IsComplete);
-	Add(&IsFailed);
-	Add(&IsExpired);
-	Add(&IsFullyVisible);
-	Add(&StageCount);
-	Add(&Stage);
-	Add(&Stages);
-	Add(&StageExpirationTime);
-	Add(&HasGivenNewMissionMessage);
-}
+#include "aux_mission.h"
 #endif
 
-#if defined(AUX_CTORS_FACTION) && defined(AUX_CTORS_PLAYER)
-// DeltaReputationContainer's constructor, out of its class for the player's objects (auxroots.py SEND_OOC)
-inline
-DeltaReputationContainer::DeltaReputationContainer(const char *name) :	// NAME 2 net7 [name 2]: the class's (its declaration's tag)
-	DeltaContainer(name),
-	Faction("Faction", 32),
-	Affiliation("Affiliation", "")
-{
-	Add(&Faction);
-	Add(&Affiliation);
-}
+#if defined(AUX_CTORS_FACTION)
+#include "aux_faction.h"
 #endif
 
 #if defined(AUX_CTORS_GROUP)

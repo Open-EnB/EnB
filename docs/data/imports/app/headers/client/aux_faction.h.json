@@ -1,0 +1,4 @@
+{
+ "copy": "reconstructed",
+ "description": "S4's plain family header (see the file's head comment): the family's classes or their inline constructors, no AUX_CTORS gate for its includers (RECONSTRUCTED; PROVISIONAL file name and placement, D137)"
+}
