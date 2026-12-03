@@ -236,7 +236,7 @@ void MFDInterface::Unknown_54()
 MFDInterface::~MFDInterface()
 {
 	int count = Items.size();
-	for (int i = 0; i < count; i++) {
+	int i;	for (i = 0; i < count; i++) {	// NAME 2 builder: i: one counter for both loops (the client's unwind funclet reads its ObjectWatchClass temporary at [ebp-0x68], one slot nearer)
 		delete Items[i];
 		Items[i] = NULL;
 	}
@@ -244,8 +244,8 @@ MFDInterface::~MFDInterface()
 	if (UnknownC8 != NULL) {
 		delete UnknownC8;
 	}
-	for (int j = 0; j < 2; j++) {
-		InfoLines[j].Font->Release_Ref();
+	for (i = 0; i < 2; i++) {
+		InfoLines[i].Font->Release_Ref();
 	}
 	REF_PTR_RELEASE(RObj);
 	Unknown_BE67BC->Unload("fc_mfd.ini");

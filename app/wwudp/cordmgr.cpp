@@ -1278,13 +1278,18 @@ bool CordMgr::Process_CORD_Packet(unsigned char *data, int len, sockaddr_in *fro
 }
 
 // 0x85A3B0 / 0x85AB30: the client takes no SYN (the server's side of the handshake): a record known to be null,
-// its block compiled out and the delete left (the client's EH frame, state -1 only). The dead block (not evidence:
-// any body the optimiser drops) keeps Pump from inlining them, as the client's Pump calls both.
+// its block compiled out (the client's EH frame keeps the profile sample only). The dead block (its body not evidence:
+// any body the optimiser drops) keeps Pump from inlining them, as the client's Pump calls both. The unwind maps are
+// the evidence for the rest: the sample's funclet reads [ebp-0x42C] in SYN1 and [ebp-0x150] in SYN2, so 0x424 / 0x148
+// bytes of function-scope locals of the dropped block sit above it (reply stands in for them), and only SYN2 has the
+// NULL-action state 1 that the delete of the record gives (U2, run 2026-12-03-day).
 bool CordMgr::Process_SYN1_Packet(unsigned char *data, int len, sockaddr_in *from, UDP *socket, int unknown)
 {
 	WWPROFILE("CordMgr::Process_SYN1_Packet");
 	CordConnectingClass *c = NULL;
+	unsigned char reply[0x424];	// NAME 2 builder: reply: a stand-in for the dropped block's locals (the sample's funclet offset)
 	if (c != NULL) {
+		memcpy(reply, data, len);
 		c->Ip = ntohl(from->sin_addr.s_addr);
 		c->Port = ntohs(from->sin_port);
 		c->Session = ntohs(*(unsigned short *)(data + 2));
@@ -1294,7 +1299,6 @@ bool CordMgr::Process_SYN1_Packet(unsigned char *data, int len, sockaddr_in *fro
 		Pending_.addTail(c);
 		return true;
 	}
-	delete c;
 	return false;
 }
 
@@ -1302,7 +1306,9 @@ bool CordMgr::Process_SYN2_Packet(unsigned char *data, int len, sockaddr_in *fro
 {
 	WWPROFILE("CordMgr::Process_SYN2_Packet");
 	CordConnectingClass *c = NULL;
+	unsigned char reply[0x148];	// NAME 2 builder: reply: a stand-in for the dropped block's locals (the sample's funclet offset)
 	if (c != NULL) {
+		memcpy(reply, data, len);
 		c->Ip = ntohl(from->sin_addr.s_addr);
 		c->Port = ntohs(from->sin_port);
 		c->Session = ntohs(*(unsigned short *)(data + 2));

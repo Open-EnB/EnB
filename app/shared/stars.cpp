@@ -176,7 +176,7 @@ void StarFieldClass::Free_Layers(void)
 {
 	TotalPolys = 0;
 	for (std::vector<StarLayerClass *>::iterator i = Layers.begin(); i != Layers.end(); i++) {
-		delete *i;
+		StarLayerClass *layer = *i;	delete layer;	// NAME 2 builder: layer: a named local (the client's unwind funclet for PersistClass reads its temporary at [ebp-0x54], one slot further)
 	}
 	Layers.clear();
 }

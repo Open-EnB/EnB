@@ -477,16 +477,16 @@ void RsTrackClass::Validate_Transform(void) const
 RsTrackClass::~RsTrackClass()
 {
 	for (RenderStateClass *state = RenderStateList.Head; state != NULL; state = state->Next) {
-		if (state != RenderStateList.Current) {
+		RenderStateClass *current = RenderStateList.Current;	if (state != current) {	// NAME 2 builder: current: the list's current state (a named local: the client's unwind funclet for PersistClass reads its temporary at [ebp-0x30], three slots past ours without the three)
 			state->Unknown_18(this);
 		}
 	}
 	if (RenderStateList.Current != NULL) {
 		Set_Render_Object(NULL);
-		RenderStateList.Current->Unknown_18(this);
+		RenderStateClass *current = RenderStateList.Current;	current->Unknown_18(this);	// NAME 2 builder: current: the list's current state, a named local as the walk's
 	}
 	if (AnimCombo != NULL) {
-		delete AnimCombo;
+		HAnimComboClass *anim = AnimCombo;	delete anim;	// NAME 2 builder: anim: the combo deleted, a named local as the walk's current
 		AnimCombo = NULL;
 	}
 	if (UnknownC8 != NULL) {

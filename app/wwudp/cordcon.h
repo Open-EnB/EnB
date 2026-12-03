@@ -416,7 +416,7 @@ public:
 	Xtime RoundStart;					// NAME 2: +0x18
 	int Round;							// NAME 2: +0x20
 	int RoundTrip;						// NAME 2: +0x24 ms, 300 at first
-	ArrayList<int> Unknown28;		// +0x28 (a wlib ArrayList: cleared and freed by the destructor only)
+	ArrayList<unsigned int> Unknown28;		// +0x28 (a wlib ArrayList: cleared and freed by the destructor only; unsigned int: the client's funclets destroy it with ArrayList<unsigned int>'s 0x84EE60)  // NAME 1 neutral: only cleared and freed
 	int LastPeak;						// NAME 2: +0x34 the last round's BytesInFlight peak
 	int Peak;							// NAME 2: +0x38
 	Xtime RateWindowStart;					// NAME 3 agree qwen+sonnet; was SecondStart: +0x3C
