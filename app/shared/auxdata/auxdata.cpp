@@ -80,39 +80,8 @@ UnknownSendRootClass::UnknownSendRootClass(int unknown, const char *) : AuxDataC
 {
 }
 
-// The send root's policy (Unknown_48): a rule set enabled always, with one rule, "*" INCLUDE.
-// vtable 0xAEACA8: a rule set with a condition of its own
-class PolicyConditionalSetClass : public PolicyRuleSetClass  // NAME 2: describes what it does
-{
-public:
-	PolicyConditionalSetClass(const RefCountPtr<PolicyConditionClass> &condition) : Condition(condition) {}	// NAME 2 builder [condition 2]
-	virtual RefCountPtr<PolicyConditionClass> Get_Condition(int, int) { return Condition; }	// 0x4A4320  // NAME 2 builder: the base's slot name (policy.h)
-
-	RefCountPtr<PolicyConditionClass> Condition;		// +0x18  // NAME 3 agree qwen+sonnet: describes what it does
-};
-
-// vtable 0xAEACC0: a condition that is always true
-class AlwaysTrueConditionClass : public PolicyConditionClass  // NAME 3 agree qwen+sonnet; was PolicyAlwaysClass: describes what it does
-{
-public:
-	virtual void Attach(PolicyStateClass *, int) {}					// 0x4A42D0
-	virtual bool Evaluate(int, int) { return true; }					// 0x4A4400  // NAME 2 builder: the base's slot name (policy.h)
-};
-
-// The always-true condition, made through one inline layer: Unknown_48 calls PolicyConditionClass's // device (D302): inline-layer, holds 0x4A4520 0x4A4540 0x4A4570 0x4A40B0
-// constructor 0x4A4520 out of line (the budget drops that deepest expansion), as the client does
-inline PolicyConditionClass *Create_Always_True_Condition() { return new AlwaysTrueConditionClass; }  // device (D302): inline-helper, holds 0x4A4520 0x4A4540 0x4A4570 0x4A40B0	// NAME 3 agree qwen+sonnet; was New_Always: describes what it does
-
-// vtable 0xAEAC9C: every field INCLUDE, always
-class IncludeAllRuleSetClass : public PolicyConditionalSetClass  // NAME 3 agree qwen+sonnet; was PolicyIncludeAllClass: describes what it does
-{
-public:
-	IncludeAllRuleSetClass() : PolicyConditionalSetClass(Create_NEW(Create_Always_True_Condition()))
-	{
-		AuxDataName name("*");
-		Add_Rule(name, INCLUDE, -1);
-	}
-};
+// The send root's policy helper classes (PolicyConditionalSetClass, AlwaysTrueConditionClass,
+// IncludeAllRuleSetClass) are policy.h's: the order of their COMDATs after Initialize is that header's order.
 
 void UnknownSendRootClass::Initialize()
 {

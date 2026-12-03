@@ -43,6 +43,7 @@ enum
 class PolicyConditionClass : public RefCountClass  // NAME 2: describes what it does
 {
 public:
+	PolicyConditionClass();																// 0x4A4520 (inline, at the end of the header: emitted after the helper classes' destructors)  // NAME 2: the class's name
 	virtual bool Evaluate(int a, int b) = 0;										// +0x08  // NAME 2: describes what it does
 	virtual void Attach(PolicyStateClass *state, int index) = 0;				// +0x0C  // NAME 2: describes what it does
 };
@@ -61,6 +62,19 @@ public:
 	PolicyStateClass *Parent;			// +0x08 (the assert's name)
 	int Index;								// +0x0C  // NAME 3 agree qwen+sonnet: describes what it does
 	bool Value;								// +0x10  // NAME 2: describes what it does
+};
+
+// The helper classes of the send root's policy (auxdata.cpp's Initialize 0x4A40B0 makes them; in EA's 2002 build they
+// are COMDATs of sclient.obj, 0x6EA310-0x6EA550 there: header classes). Their definition order is auxdata.obj's
+// COMDAT order after Initialize: Attach 0x4A42D0 before ??_GPolicyRuleSetClass 0x4A42F0 (this class before the rule
+// set), Get_Condition and the conditional set's destructors, Evaluate 0x4A4400, the include-all set's and this
+// class's destructors, then PolicyConditionClass's constructor 0x4A4520 (the end of this header).
+// vtable 0xAEACC0: a condition that is always true
+class AlwaysTrueConditionClass : public PolicyConditionClass  // NAME 3 agree qwen+sonnet; was PolicyAlwaysClass: describes what it does
+{
+public:
+	virtual void Attach(PolicyStateClass *, int) {}					// 0x4A42D0  // NAME 2 builder: the base's slot name
+	virtual bool Evaluate(int, int);					// 0x4A4400  // NAME 2 builder: the base's slot name (policy.h)
 };
 
 // One rule (0x44 bytes, made by PolicyRuleSetClass::Add_Rule 0x4AE490): a field path pattern, the
@@ -155,5 +169,36 @@ public:
 	CompiledPolicyClass *PolicyHead;				// +0x10 the compiled policies, one per root (the assert's name)
 	CompiledPolicyClass *Compiled;				// +0x14 the bound root's (the assert's name)
 };
+
+// The send root's policy (Unknown_48): a rule set enabled always, with one rule, "*" INCLUDE.
+// vtable 0xAEACA8: a rule set with a condition of its own
+class PolicyConditionalSetClass : public PolicyRuleSetClass  // NAME 2: describes what it does
+{
+public:
+	PolicyConditionalSetClass(const RefCountPtr<PolicyConditionClass> &condition) : Condition(condition) {}	// NAME 2 builder [condition 2]
+	virtual RefCountPtr<PolicyConditionClass> Get_Condition(int, int) { return Condition; }	// 0x4A4320  // NAME 2 builder: the base's slot name (policy.h)
+
+	RefCountPtr<PolicyConditionClass> Condition;		// +0x18  // NAME 3 agree qwen+sonnet: describes what it does
+};
+
+// (out of class: the client emits it after the conditional set's functions, Attach before the rule set's)
+inline bool AlwaysTrueConditionClass::Evaluate(int, int) { return true; }
+
+// vtable 0xAEAC9C: every field INCLUDE, always
+class IncludeAllRuleSetClass : public PolicyConditionalSetClass  // NAME 3 agree qwen+sonnet; was PolicyIncludeAllClass: describes what it does
+{
+public:
+	// The always-true condition, made through one inline layer: Unknown_48 calls PolicyConditionClass's // device (D302): inline-layer, holds 0x4A4520 0x4A4540 0x4A4570 0x4A40B0
+	// constructor 0x4A4520 out of line (the budget drops that deepest expansion), as the client does
+	static PolicyConditionClass *Create_Always_True_Condition() { return new AlwaysTrueConditionClass; }  // device (D302): inline-helper, holds 0x4A4520 0x4A4540 0x4A4570 0x4A40B0	// NAME 3 agree qwen+sonnet; was New_Always: describes what it does
+	IncludeAllRuleSetClass() : PolicyConditionalSetClass(Create_NEW(Create_Always_True_Condition()))	// NAME 2 builder: the class's name
+	{
+		AuxDataName name("*");	// NAME 2 builder
+		Add_Rule(name, INCLUDE, -1);
+	}
+};
+
+// 0x4A4520 (auxdata.obj's copy, called out of line by Initialize 0x4A40B0)
+inline PolicyConditionClass::PolicyConditionClass() {}
 
 #endif //__POLICY_H
