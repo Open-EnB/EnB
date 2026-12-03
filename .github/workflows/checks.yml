@@ -53,6 +53,8 @@ jobs:
         run: |
           python -m compileall -q tools
           python -m unittest discover -s tools -p "test_*.py"
+          # tools/re has no __init__.py (a package named re would shadow the standard library): its own top level
+          python -m unittest discover -s tools/re -t tools/re -p "test_*.py"
       - name: Nothing that must stay out of the repository (binaries, captures, secrets, install paths)
         # a PR: only what it adds to its base (minutes -> seconds); anything else: all of history
         run: |

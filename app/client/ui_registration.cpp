@@ -79,7 +79,7 @@ struct RegistrationPageStruct  // NAME 1 [RegistrationPageStruct]: neutral (D10)
 	const char *Name;			// NAME 1 [Name]: 'RG_A1'
 	const char *Ini;			// NAME 1 [Ini]: 'rg_a1.ini'
 };
-static const RegistrationPageStruct RegistrationPages[] = {  // NAME 1 [RegistrationPages]: client .data 0xB85F08
+static RegistrationPageStruct RegistrationPages[] = {  // NAME 1 [RegistrationPages]: client .data 0xB85F08
 	{ "RG_A1", "rg_a1.ini" },
 	{ "RG_A2", "rg_a2.ini" },
 	{ "RG_A3", "rg_a3.ini" },

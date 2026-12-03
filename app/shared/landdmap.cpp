@@ -20,7 +20,7 @@ struct LandDMapConstantStruct
 };	// NAME 1: unknown
 
 // NAME 1: unknown; the displacement vertex shader (0xB71650)
-static const char Unknown_B71650[] =
+static char Unknown_B71650[] =
 	"\n"
 	"\n"
 	"\n"

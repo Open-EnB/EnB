@@ -12,7 +12,7 @@
 #include "..\main\unknown_4441e0.h"
 
 static Vector3 Offset_Scale(50.0f, 1.25f, 1.25f);	// NAME 3 agree qwen+sonnet; was Unknown_BE8688: neutral (D10): the offset's scale (initialiser 0x7934F0)
-static float Angle_Spread = 0.3f * WWMATH_PI;		// NAME 3 agree qwen+sonnet; was Unknown_B04CBC: neutral (D10): the angle's spread (54 degrees)
+static const float Angle_Spread = 0.3f * WWMATH_PI;		// NAME 3 agree qwen+sonnet; was Unknown_B04CBC: neutral (D10): the angle's spread (54 degrees)
 
 // @0x793520
 EnterSectorCameraControllerClass::EnterSectorCameraControllerClass(SpaceClientClass *client) :

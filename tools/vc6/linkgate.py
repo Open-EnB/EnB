@@ -1,4 +1,4 @@
-"""Link check (pipeline-plan §4 item 6b): build app.lib in a tree, link the client and the two test programs there,
+r"""Link check (pipeline-plan §4 item 6b): build app.lib in a tree, link the client and the test programs there,
 and refuse on a duplicate definition, on any unresolved symbol or stand-in object in the client, or on an unresolved
 symbol of a test program the baseline does not list.
 
@@ -13,8 +13,9 @@ from pool.py (vc6lock.pool_lease, released afterwards; default 1):
      no generated-stand-in pass; the client's runtime data folder is not touched);
   4. `clienttest.py build` (with its own gen_stubs pass);
   5. `udpreplay.py build` (app\wwudp and the connection sources compiled into the program, against the tree's
-     libraries; D244, P-H1-1: a landing that breaks udpreplay's link is refused like one that breaks the client's).
-Each step logs to LOG.<step>.log. Then judge() reads build/programs/{client,clienttest,udpreplay}/summary.json:
+     libraries; D244, P-H1-1: a landing that breaks udpreplay's link is refused like one that breaks the client's);
+  6. `build.py link --program vidtest`, `kerneltest.py build`, `movietest.py build` (the other test programs).
+Each step logs to LOG.<step>.log. Then judge() reads build/programs/<PROGRAMS>/summary.json:
 refused on
 a compile error, any LNK2005 / LNK1169 (a duplicate definition), or no exe; for the client (STRICT) on any unresolved
 symbol and on any stand-in object (summary.json's stub_objects / stub_objects_linked: stubs/ compiled into or
@@ -37,14 +38,15 @@ import sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 TREE = os.path.dirname(os.path.dirname(HERE))
 BASELINE = 'tools/vc6/link_baseline.json'
-PROGRAMS = ('client', 'clienttest', 'udpreplay')
+PROGRAMS = ('client', 'clienttest', 'udpreplay', 'vidtest', 'kerneltest', 'movietest')
 STRICT = ('client',)        # no baseline: zero unresolved symbols and no stand-in object
-TOUCH = ('app/', 'stubs/', 'programs/client/', 'tests/clienttest/', 'tests/udpreplay/')
+TOUCH = ('app/', 'stubs/', 'programs/client/', 'tests/clienttest/', 'tests/udpreplay/',
+         'programs/vidtest/', 'tests/kerneltest/', 'tests/movietest/')
 DUPLICATE = ('LNK2005', 'LNK1169')
 
 
 def touches(paths):
-    """Whether any of PATHS is one the link depends on (the app, the stubs, the three programs' sources)."""
+    """Whether any of PATHS is one the link depends on (the app, the stubs, the programs' sources)."""
     return any(p.replace('\\', '/').startswith(TOUCH) for p in paths)
 
 
@@ -132,11 +134,14 @@ def steps(tree, libs):
     return [('build', build),
             ('client', [py, 'tools/vc6/build.py', 'link', '--program', 'client', '--no-deploy']),
             ('clienttest', [py, 'tools/harness/clienttest.py', 'build']),
-            ('udpreplay', [py, 'tools/harness/udpreplay.py', 'build'])]
+            ('udpreplay', [py, 'tools/harness/udpreplay.py', 'build']),
+            ('vidtest', [py, 'tools/vc6/build.py', 'link', '--program', 'vidtest']),
+            ('kerneltest', [py, 'tools/harness/kerneltest.py', 'build']),
+            ('movietest', [py, 'tools/harness/movietest.py', 'build'])]
 
 
 def run(tree, libs=(), pool=1, log=None, runner=None):
-    """The build and the three links in TREE (on POOL leased VMs; 0: the hosts already set); {program: summary or
+    """The build and the links in TREE (on POOL leased VMs; 0: the hosts already set); {program: summary or
     None}. RUNNER(args, cwd, logfile) -> returncode (tests stub it)."""
     log = log or os.path.join(tree, '.work', 'linkgate')
     runner = runner or _run_logged

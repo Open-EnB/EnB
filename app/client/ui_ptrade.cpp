@@ -93,8 +93,8 @@ PlayerTradeInterface::~PlayerTradeInterface()
 
 #include "..\shared\ro_funcs.h"	// Unknown_496AE0 (ro_funcs.cpp)
 
-// The four buttons' sub-objects and their styles (0xB850B0 / 0xB850C4)
-static const char *Unknown_B850B0[] = { "exit", "cancel", "confirm", "money", NULL };	// NAME 1: neutral (D10)
+// The four buttons' sub-objects and their styles (0xB850AC / 0xB850C4; entry 0 "not used": the client's .data holds it before exit)
+static const char *Unknown_B850AC[] = { "not used", "exit", "cancel", "confirm", "money", NULL };	// NAME 1: neutral (D10); was Unknown_B850B0
 static const char *Unknown_B850C4[] = { NULL, "CANCEL_TRADE00", "CONFIRM_TRADE00", "MONEY_TRADE00", NULL };	// NAME 1: neutral (D10)
 
 // The credits button (0x64 bytes, table 0xAF6578, over 0x674260's gadget): pressed, it counts only while the credits entry is closed
@@ -115,7 +115,7 @@ public:
 void PlayerTradeInterface::Unknown_54()
 {
 	for (int id = 1; id < 5; id++) {
-		RefCountPtr<RenderObjClass> robj = Create_NEW(InterfaceMesh->Peek_Object()->Get_Sub_Object_By_Name(Unknown_B850B0[id - 1]));
+		RefCountPtr<RenderObjClass> robj = Create_NEW(InterfaceMesh->Peek_Object()->Get_Sub_Object_By_Name(Unknown_B850AC[id]));	// NAME 2 builder [robj 2]: the button's sub-object
 		Unknown_496AE0(robj.Peek(), 0);
 		Buttons[id - 1] = new ButtonGadgetClass(robj.Peek(), Layer, 0x55, 3);
 		Unknown64.Unknown_6870E0(Buttons[id - 1], id, View, 1, 0);

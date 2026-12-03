@@ -1,5 +1,7 @@
 {
- "ambiguous": [],
+ "ambiguous": [
+  "0x45CC30"
+ ],
  "best": "R",
  "copy": "R",
  "expected": {

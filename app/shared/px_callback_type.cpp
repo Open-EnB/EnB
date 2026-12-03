@@ -5,7 +5,7 @@
 
 #include "unknown_4a1590.h"
 
-static const char * const _EventStrings[] = {	// the client's name, the FAIL_IF l.102 (0xB70A80)
+static const char *_EventStrings[] = {	// the client's name, the FAIL_IF l.102 (0xB70A80)
 	"Enter",
 	"Exit",
 	"Update"

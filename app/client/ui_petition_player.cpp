@@ -10,7 +10,7 @@
 #include "..\shared\ro_funcs.h"	// Unknown_496110 (ro_funcs.cpp): a model's highlight
 
 // The buttons Unknown_54 makes (ids 1-6): their models' names, font styles and tooltips
-static const char *Unknown_B840FC[7] = { "exit2", "button_01", "button_02", "button_03", "button_04", "button_05", NULL };	// NAME 1: neutral (D10)
+static const char *Unknown_B840F8[8] = { NULL, "exit2", "button_01", "button_02", "button_03", "button_04", "button_05", NULL };	// NAME 1: neutral (D10); was Unknown_B840FC; entry 0 NULL: the client's .data holds a zero before exit2 (provisional: a lone zero static gives the same bytes)
 static const char *Unknown_B84118[7] = { NULL, "BAD_NAME_hsi04a", "CHAT_HARASS_hsi04a", "GAME_HARASS_hsi04a", "SPAM_hsi04a", "CHEATING_hsi04a", NULL };	// NAME 1: neutral (D10)
 static const char *Unknown_B84134[7] = { "EXIT", "NAME", "HARASS", "GAME", "SPAM", "CHEATING", NULL };	// NAME 1: neutral (D10)
 
@@ -33,7 +33,7 @@ void UIPetitionPlayerClass::Unknown_54()
 {
 	if (Load_Interface_Mesh("hsi04a", "fa_hsi04a.ini")) {
 		for (int i = 1; i < 7; i++) {
-			GadgetClass *button = Add_Button(i, Unknown_B840FC[i - 1], Unknown_B84118[i - 1]);	// NAME 3 agree qwen+sonnet: neutral (D10)
+			GadgetClass *button = Add_Button(i, Unknown_B840F8[i], Unknown_B84118[i - 1]);	// NAME 3 agree qwen+sonnet: neutral (D10)
 			Buttons[i] = button;
 			GadgetClass::Set_Tooltip(button, "UI_PETITION_PLAYER", Unknown_B84134[i - 1]);
 			((Unknown_66B770Class *)button)->Unknown60 = (((Unknown_66B770Class *)button)->Unknown60 & ~3) | 4;

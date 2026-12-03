@@ -6,9 +6,9 @@
 #include "..\audio\soundlib.h"
 #include "unknown_5dd960.h"
 #include "..\shared\auth_product.h"
-// 0xB84B94 (the three buttons, ids 6 to 8)
+// 0xB84B90 (the three buttons, ids 6 to 8; entry 0 "na" unused: the client's .data holds it before face_button)
 static const char *Unknown5DD960ButtonNames[] = {	// NAME 2: what it holds
-	"face_button", "target_button", "orient_button"
+	"na", "face_button", "target_button", "orient_button"
 };
 
 
@@ -18,7 +18,7 @@ Unknown5DD960Class::Unknown5DD960Class(UIViewClass *view, UIMeshClass *mesh, con
 	Unknown5BE4F0Class(view, mesh->Peek_Object(), layer)
 {
 	for (int i = 1; i < 4; i++) {
-		GadgetClass *&gadget = Buttons[i]; gadget = new ButtonGadgetClass(mesh, Unknown5DD960ButtonNames[i - 1], layer, 0x55, 3);
+		GadgetClass *&gadget = Buttons[i]; gadget = new ButtonGadgetClass(mesh, Unknown5DD960ButtonNames[i], layer, 0x55, 3);	// NAME 2 builder [gadget 2]: the button slot
 		Unknown64.Unknown_6870E0(gadget, i + 5, view, 1, 0);
 	}
 }

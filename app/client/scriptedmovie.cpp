@@ -114,16 +114,16 @@ bool Unknown_7FFEA0(ScriptedMovieLineClass *a, ScriptedMovieLineClass *b)	// NAM
 
 
 // the render passes' depth ranges and clip planes (0xB07C3C-0xB07C54)
-static float Unknown_B07C3C = 1.0f;	// NAME 1: neutral (D10)
-static float Unknown_B07C40 = 1.0f;	// NAME 1: neutral (D10)
-static float Unknown_B07C44 = 1.0f;	// NAME 1: neutral (D10)
-static float Unknown_B07C48 = 100000.0f;	// NAME 1: neutral (D10)
-static float Unknown_B07C4C = 20.0f;	// NAME 1: neutral (D10)
-static float Unknown_B07C50 = 150.0f;	// NAME 1: neutral (D10)
-static float Unknown_B07C54 = 50.0f;	// NAME 1: neutral (D10)
-static float Unknown_B07C58 = 1.0f;	// NAME 1: neutral (D10)
-static float Unknown_B07C5C = 0.95f;	// NAME 1: neutral (D10)
-static float Unknown_B07C60 = 1.0f;	// NAME 1: neutral (D10)
+static const float Unknown_B07C3C = 1.0f;	// NAME 1: neutral (D10)
+static const float Unknown_B07C40 = 1.0f;	// NAME 1: neutral (D10)
+static const float Unknown_B07C44 = 1.0f;	// NAME 1: neutral (D10)
+static const float Unknown_B07C48 = 100000.0f;	// NAME 1: neutral (D10)
+static const float Unknown_B07C4C = 20.0f;	// NAME 1: neutral (D10)
+static const float Unknown_B07C50 = 150.0f;	// NAME 1: neutral (D10)
+static const float Unknown_B07C54 = 50.0f;	// NAME 1: neutral (D10)
+static const float Unknown_B07C58 = 1.0f;	// NAME 1: neutral (D10)
+static const float Unknown_B07C5C = 0.95f;	// NAME 1: neutral (D10)
+static const float Unknown_B07C60 = 1.0f;	// NAME 1: neutral (D10)
 
 #include "co.h"
 #include "..\..\ww3d2\render2d.h"	// 0xC07550 is Render2DClass::ScreenResolution: the text's coordinate range

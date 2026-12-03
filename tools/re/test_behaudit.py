@@ -41,7 +41,10 @@ FIX = os.environ.get('BEHAUDIT_FIXTURES') or next(
 # SClient -> SpaceClientClass, ...), and pairing is by mangled name against symbols.json, so the fixtures' symbols are
 # renamed in a temporary copy (a COFF string table rewrite) instead of rebuilding the pre-fix objects.
 FIXTURE_RENAMES = {'UITalkTreeSpaceClass': 'SpaceTalkTreeInterface', 'UITalkTreeClass': 'TalkTreeInterface',
-                   'SClient': 'SpaceClientClass'}
+                   'SClient': 'SpaceClientClass',
+                   # member renames since (an 'Old@Class' key: the old class name, the new qualified name)
+                   'Unknown_58@UIPTMisClass': 'Activate@UIPTMisClass',          # 0x5DED10 (D292)
+                   'Unknown_34@SClient': 'Handle_Command@SpaceClientClass'}     # 0x74ABC0 (R6 2026-11-28)
 
 
 def rename_coff(data, renames):
@@ -308,7 +311,10 @@ class LedgerPlacement(unittest.TestCase):
         files = {'sclient': {'in_tree': ['0x%06X' % a for _, a in gone] + ['0x401000']}}
         placed = B.ledger_funcs(self.ctx, rest, files=files)
         got = {(f.name, f.addr) for f in placed}
-        self.assertTrue(got <= gone, got - gone)
+        # a linker fold the ledger lists (symbols.json names the other instance): 0x756070 is vector<unsigned>::size,
+        # the fixture's vector<DeltaClass *>::size the same body (run 2026-12-03)
+        folds = {('?size@?$vector@PAVDeltaClass@@V?$allocator@PAVDeltaClass@@@std@@@std@@QBEIXZ', 0x756070)}
+        self.assertTrue(got - folds <= gone, got - folds - gone)
         self.assertGreater(len(got), len(gone) // 3, (len(got), len(gone)))   # short or twin copies stay out
         self.assertTrue(all(f.exact and f.ledger for f in placed))
         f = next(f for f in placed if f.addr == 0x743290)

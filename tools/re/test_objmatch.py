@@ -217,6 +217,11 @@ BEYOND = [
 ]
 
 
+# credited with the same key by a later round (CR6's named callers set short_known 'cr6') without the switch: only
+# the exact address is pinned (run 2026-12-03)
+BEYOND_MOVED = ('0x7109B0',)
+
+
 class FuncletBeyond(unittest.TestCase):
     def test_beyond(self):
         img = objmatch.ClientImage(objmatch.DEFAULT_CLIENT)
@@ -231,6 +236,8 @@ class FuncletBeyond(unittest.TestCase):
                 self.assertEqual(res[sym]['status'], 'exact')
                 self.assertEqual(res[sym]['addresses'], [addr])
                 self.assertTrue(res[sym].get(key))
+                if addr in BEYOND_MOVED:
+                    continue
                 setattr(objmatch, switch, False)
                 try:
                     res = {r['symbol']: r for r in objmatch.match_objects(img, paths)}
@@ -440,6 +447,48 @@ class HeldOrder(unittest.TestCase):
     def test_counts_disagree_refused(self):
         self.starts = [0x1000, 0x1010, 0x1020, 0x1030, 0x1040]     # two free starts for one member
         self.assertEqual(self._run(), [])
+
+
+class SameNameComdat(unittest.TestCase):
+    """USE_CB_SAME_NAME (run 2026-12-03): COMDAT F is exact at 0x1010 from one object (its callers placed it) and tied
+    in another (skill_data's vector<unsigned long>::insert, selector's 0x4A0880); the tied copy takes 0x1010. Refused
+    when the name is exact at two addresses, and for own code; another symbol at the address does not refuse it."""
+    BASE = 0x1000
+
+    class _Obj:
+        def __init__(self, own):
+            self._own = own
+
+        def own(self, sec):
+            return self._own
+
+    def setUp(self):
+        self.saved = objmatch._fullmatch_at, objmatch.break_tie
+        objmatch._fullmatch_at = lambda obj, sec, s, length, text, base, a: True
+        objmatch.break_tie = lambda obj, sec, s, length, text, base, hits, img, known=None: (list(hits), [])
+
+    def tearDown(self):
+        objmatch._fullmatch_at, objmatch.break_tie = self.saved
+
+    def _run(self, placed=('0x1010',), other=(), own=False):
+        comdat = self._Obj(False)
+        items = [({'symbol': 'F', 'status': 'exact', 'addresses': [a]}, comdat, 1, 0, 0x10) for a in placed]
+        tied = ({'symbol': 'F', 'status': 'multiple', 'addresses': ['0x1000', '0x1010']}, self._Obj(own), 1, 0, 0x10)
+        claimed = collections.defaultdict(set)
+        for a in placed:
+            claimed[int(a, 16)].add('F')
+        for a in other:
+            claimed[a].add('G')
+        got = objmatch.same_name_comdats(None, items + [tied], set(), claimed, b'\xCC' * 0x40, self.BASE, {})
+        return [(it[0]['symbol'], a) for it, a in got]
+
+    def test_credited(self):
+        self.assertEqual(self._run(), [('F', 0x1010)])
+
+    def test_refused(self):
+        self.assertEqual(self._run(placed=('0x1010', '0x1020')), [])
+        self.assertEqual(self._run(other=(0x1010,)), [('F', 0x1010)])
+        self.assertEqual(self._run(own=True), [])
 
 
 class RelocTargetTie(unittest.TestCase):
@@ -918,7 +967,8 @@ class Cr7Callers(unittest.TestCase):
         _check(self, [('galaxy_map_render.obj', new % ('System', 'System'), '0x7B1A50'),
                       ('galaxy_map_render.obj', new % ('Sector', 'Sector'), '0x7B1C80'),
                       ('galaxy_map_render.obj', find, '0x7B1AB0')],
-               'USE_CR7_POOL_ALIGN', 'cr6_named', APP_REGION)
+               'USE_CR7_POOL_ALIGN', 'cr6_named', APP_REGION,
+               moved=('0x7B1A50', '0x7B1C80', '0x7B1AB0'))     # exact without the rule too (run 2026-12-03)
 
     def test_funclets(self):
         """USE_CR7_FUNCLETS: Unknown_7A8B70's EH prologue pushes its FuncInfo's stub; the object's unwind funclets
@@ -986,3 +1036,16 @@ class NbXcuStretch(unittest.TestCase):
 
 if __name__ == '__main__':
     unittest.main()
+
+
+# These cases read retail client.exe (clientimage.DEFAULT_CLIENT), which CI does not have (the game is bring-your-own).
+import clientimage  # noqa: E402
+_NEEDS_CLIENT = ('CallTies', 'CkCallseq', 'CkCallseqVtbl', 'ContribShorts', 'ContribTies', 'Cr1NamedTargets',
+                 'Cr6NamedCallers', 'Cr7Callers', 'EdgeOrder', 'FuncletBeyond', 'FuncletEvidence', 'FuncletTies', 'GapEdge',
+                 'GapOrder', 'NbXcuStretch', 'PushedEvidence', 'PushedTies', 'ShortOrder', 'Cr2DataAgree', 'Cr2ExternData',
+                 'Cr2Tiling', 'Cr2XcuStarts', 'Cr3GapHolder', 'Cr4XcuSparse', 'NamedAway', 'NamedAwayAlone', 'ObXcuOnePerEntry',
+                 'VxSameTargets', 'VxSlotContra', 'VxVtblContra')
+for _name in _NEEDS_CLIENT:
+    if _name in globals():
+        globals()[_name] = unittest.skipUnless(os.path.exists(clientimage.DEFAULT_CLIENT),
+                                               'retail client.exe not present')(globals()[_name])

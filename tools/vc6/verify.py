@@ -187,6 +187,65 @@ def credit(objs, paths, ambiguous=None, tiebreak=None, shared=None, extern_calle
     return found
 
 
+# verify runs each library's credit in a worker process of its own (credit_proc): objmatch's tie rounds are pure
+# Python, so in threads of one process the libraries' matches took turns on the GIL. $ENB_CREDIT_INPROC=1: in-process
+# as before (the pairs are the same).
+CREDIT_PROCS = os.environ.get('ENB_CREDIT_INPROC') != '1'
+_credit_slots = None
+_credit_slots_lock = threading.Lock()
+
+
+def credit_proc(objs, paths, ambiguous, tiebreak, shared, extern_called, called_out):
+    """credit() in a worker process (`python verify.py --credit-worker`, pickle on stdin and stdout), the same
+    answer. The workers share MATCH_JOBS slots: a library takes at least one (waiting for it) and up to one per
+    objmatch.OBJECTS_PER_WORKER objects of what is free, and passes that many to objmatch's search as its jobs."""
+    import pickle
+    import subprocess
+    import objmatch
+    global _credit_slots
+    jobs = MATCH_JOBS or default_jobs()
+    with _credit_slots_lock:
+        if _credit_slots is None:
+            _credit_slots = threading.BoundedSemaphore(jobs)
+    want = min(jobs, max(1, len(objs) // objmatch.OBJECTS_PER_WORKER))
+    _credit_slots.acquire()
+    got = 1
+    while got < want and _credit_slots.acquire(blocking=False):
+        got += 1
+    try:
+        p = subprocess.Popen([sys.executable, os.path.abspath(__file__), '--credit-worker'],
+                             stdin=subprocess.PIPE, stdout=subprocess.PIPE)
+        job = {'data': image().data, 'objs': objs, 'paths': paths, 'extern_called': extern_called, 'jobs': got}
+        out, _ = p.communicate(pickle.dumps(job, protocol=pickle.HIGHEST_PROTOCOL))
+        if p.returncode or not out:
+            raise SystemExit(f'verify: a credit worker failed (exit {p.returncode})')
+    finally:
+        for _ in range(got):
+            _credit_slots.release()
+    found, amb, tie, sha, own = pickle.loads(out)
+    for mine, theirs in ((ambiguous, amb), (tiebreak, tie), (shared, sha), (called_out, own)):
+        if mine is not None:
+            mine.update(theirs)
+    return found
+
+
+def _credit_worker():
+    """credit_proc's worker: reads {data, objs, paths, extern_called, jobs}, writes (found, ambiguous, tiebreak,
+    shared, called_out). The client image comes from the parent, so both match the same bytes."""
+    import pickle
+    global _img, MATCH_JOBS
+    job = pickle.load(sys.stdin.buffer)
+    _img = ClientImage.__new__(ClientImage)
+    _img.from_bytes(job['data'])
+    MATCH_JOBS = job['jobs']
+    amb, tie, sha, own = {}, {}, {}, {}
+    out, sys.stdout = sys.stdout, sys.stderr          # a stray print must not corrupt the answer
+    found = credit(job['objs'], job['paths'], amb, tie, sha, job['extern_called'], own)
+    sys.stdout = out
+    sys.stdout.buffer.write(pickle.dumps((dict(found), amb, tie, sha, own), protocol=pickle.HIGHEST_PROTOCOL))
+    sys.stdout.buffer.flush()
+
+
 def verify(state, libs=None):
     """Compile and byte-match the libraries; the libraries are spread over the build VMs."""
     import concurrent.futures as cf
@@ -237,7 +296,10 @@ def verify(state, libs=None):
             for h in mine:
                 free.put(h)
         t1 = time.time()
-        found = credit(objs, paths, amb, tie, sha, ext, out)
+        if CREDIT_PROCS:
+            found = credit_proc(objs, paths, amb, tie, sha, ext, out)
+        else:
+            found = credit(objs, paths, amb, tie, sha, ext, out)
         called[lib] = out
         times[lib] = (t1 - t0, time.time() - t1, len(mine))
         return lib, found, text, (amb, tie, sha)
@@ -344,4 +406,7 @@ def main(argv=None):
 
 
 if __name__ == '__main__':
-    main()
+    if sys.argv[1:] == ['--credit-worker']:
+        _credit_worker()
+    else:
+        main()

@@ -2370,7 +2370,7 @@ static const char *ChatCommandHelp[] = {	// NAME 2: 0x745FF0's '/chat' help line
 	"/chat channel CHANNEL ungag PERSON", "/chat channel CHANNEL owner PERSON", "/chat channel CHANNEL unowner PERSON", "/chat channel CHANNEL access TYPE",
 	"/chat channel CHANNEL password PASSWORD", "/chat channel CHANNEL members", NULL };
 struct LogoffCommandStruct { const char *Name; bool Quit; };	// NAME 2: what 0x74ABC0 does with an entry
-static const LogoffCommandStruct LogoffCommands[] = { { "/logoff", false }, { "/log", false }, { "/quit", true }, { "", false } };	// NAME 2: what 0x74ABC0 sends for them
+static LogoffCommandStruct LogoffCommands[] = { { "/logoff", false }, { "/log", false }, { "/quit", true }, { "", false } };	// NAME 2: what 0x74ABC0 sends for them
 static const char *CampCommands[] = { "/camp", NULL };	// NAME 2: the command 0x74ABC0 refuses
 
 
@@ -4622,7 +4622,7 @@ void SpaceClientClass::Unknown_74D990(int color, char *text, int a)
 // active, type 3's to the window's members (0x81C380) and type 2's to its list window (0x81C060 while that is
 // active, else 0x81C1F0); type 4 is dropped while the window is active, type 3 while it is not; a type of
 // 0xB03208's table asks for the members again ('/gc list all', 0x81BF40)
-static int Unknown_B03208[] = { 69, 72, 76, 97, 119, 120 };	// NAME 1: neutral (D10): the guild messages that change the member list
+static const int Unknown_B03208[] = { 69, 72, 76, 97, 119, 120 };	// NAME 1: neutral (D10): the guild messages that change the member list
 static inline void Unknown_Clear_Lines(std::vector<std::string> &lines) { lines.clear(); }	// NAME 1 [Unknown_Clear_Lines, lines]: neutral (D10): the client's erase call sits one inline layer down
 void SpaceClientClass::Unknown_74DFF0(int color, const char *text, int message_type, int arg)
 {
@@ -4662,7 +4662,7 @@ void SpaceClientClass::Unknown_74DFF0(int color, const char *text, int message_t
 			else guild->Set_List_Lines(lines);
 		}
 	} else if (ChatPanel) {
-		for (int *type = Unknown_B03208; type < Unknown_B03208 + sizeof(Unknown_B03208) / sizeof(Unknown_B03208[0]); type++) {
+		for (const int *type = Unknown_B03208; type < Unknown_B03208 + sizeof(Unknown_B03208) / sizeof(Unknown_B03208[0]); type++) {	// NAME 2 builder [type 2]: the guild message type tested
 			if (*type == message_type) {
 				UIGuildClass *panel = ChatPanel->UnknownE0;
 				if (panel && panel->Active && Is_Guilded()) panel->Request_Member_List();

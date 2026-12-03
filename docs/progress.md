@@ -986,24 +986,19 @@ unknown_46c730, rs_list), ui_starbase, camctrl_tractor / entersector, cameraeffe
 
 9. **Tools** (audited 2026-12-02: done, superseded and stale bullets dropped; the old text with each bullet's evidence is
    [archive/progress-tools-item9-2026-12-02.md](archive/progress-tools-item9-2026-12-02.md)). Candidates for GitHub issues:
-   * **Crediting (pairs, imagediff):** a rule for identical vector COMDATs (selector 0x4A0B90, CR6's 96 app multiples left);
-     the crediting census's 134 left and 109 siblings; two addresses for one class name in two libraries (0x4EDAD0
-     LookupTableClass); 0x7BDF40's CRT entry 654; relocaudit's check inside verify, withdrawing false credits.
-   * **One symbols.json regeneration** (`symbols.py --objs`, with SY1's `??_G` slot-count reject): clears the stale
-     ChatFontSys 0xAFBF28, Unknown_675120Class 0xAFB5F4, DefinitionMgrClass::Name 0xA049C0, the old D198 and
-     W4UnknownB03970Enum names (also out of ghidra_symbols.py, and ghidra_symbols.py into wt.py's GENERATED set).
-   * **Data (imagediff):** datacmp's 193 unplaced static tables; ui_manu's _Unknown_BE5C20 (BSS); the source_alias
+   * **Crediting (pairs, imagediff):** be06dea65's USE_CB_SAME_NAME (+4) settled the identical vector COMDATs it could and
+     0x4EDAD0 was already exact; left: the crediting census's 134 / 109 siblings (no client evidence picks a copy yet);
+     0x7BDF40's CRT entry 654; relocaudit's check inside verify, withdrawing false credits.
+   * **Data (imagediff):** the tables pass landed 6049dad5b (datacmp places by name and by section offset, 16 tables placed, mismatches 60 -> 17, verify 0 / 0); left: 300 unplaced symbols (mostly per-object `__real@` constants), the 17 mismatches (gd_slider B8D430-B8D448 and starmap_data B9F38C / B9F390 non-const in .data, header included; bandwidthaccounting's WINDOW / WINDOW_IP; gd_buffgadg's float variables 0xB8CEC4; ui_avatar_cust's 8-byte .data padding; settings_store's AUTH_PRODUCT; ui_shipcust's lone zero dword 0xB89C5C); imagediff counts no data byte until our section layout matches (.data at 0x7EB000 against 0xAE7000); the source_alias
      `__FILE__` case.
-   * **Builder accuracy:** `appfile.py match` compiling with verify's key count (and not mixing overloads); attempts.py check
-     matching by address; budgetdev's freeset measure checking not-exact callers' residue before a removal, and kinds
+   * **Builder accuracy:** budgetdev's freeset measure checking not-exact callers' residue before a removal, and kinds
      `volatile-read` (0x5C25C0, 0x6661F0) and `max_size`; trybatch's FAIL_IF rename flag and frame-slot check;
      clientimage's atexit through incremental thunks (422 phantom rows at 0x75DEE0); appfile's size of 0x76E9D0
      (includes a static initialiser); `// @0xADDR` markers on template functions; claims.py counting attempts' `exact`
      rows as done.
-   * **Speed and health:** pool.py lease waiting for host memory (the reaper killed residue.py on 2026-12-02) and its
-     ~37 s per VM; objmatch's credit in per-library processes; tools/re's 171 tests never discovered (no package
-     init); vc6.py:81's `hosts()[0]` IndexError; a bring-over verify reporting 0 client functions fails loudly;
-     linkgate adds vidtest, kerneltest, movietest; behaudit_known.tsv's three codegen `rel` rows (0x851AE0,
+   * **Speed and health:** pool.py lease's
+     ~37 s per VM; vc6.py:81's `hosts()[0]` IndexError; a bring-over verify reporting 0 client functions fails loudly;
+     behaudit_known.tsv's three codegen `rel` rows (0x851AE0,
      0x53EB00, 0x6A1180); names.py scans libs/wwonline; ledger.py describe for non-app libraries.
    * **Landing:** `wt.py bring-over` accepting named D119 ambiguous / D66 moves (P-LD3-2, P-CS1-2).
    * **Generators:** auxroots.py's BLOB_CONV[0xB01A40] -> ProjDecalAssetID and its ENUM_EXTERN GuildRankType (a

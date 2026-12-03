@@ -294,6 +294,24 @@ def touched_text(path):
     return open(full, encoding='latin-1').read()
 
 
+def same_file(row_file, path):
+    """A row's `file` names the checked path (either may be relative, `\\` or `/`, the row's may be a bare name)."""
+    if not row_file:
+        return False
+    f = row_file.replace('\\', '/').lower().strip('/')
+    p = os.path.abspath(path).replace('\\', '/').lower()
+    return p.endswith('/' + f) or p == f
+
+
+def touches(row, text, addrs, path):
+    """A row concerns the touched text: its address occurs in it, or (its own file only) its qualified name does.
+    Never by an unqualified name: other files' Unknown_68 rows were flagged against viewbttn (N1)."""
+    if row['address'] in addrs:
+        return True
+    sym = row['symbol'] or ''
+    return bool('::' in sym and same_file(row.get('file'), path) and re.search(re.escape(sym) + r'\b', text))
+
+
 def cmd_check(a):
     rows = load()
     newest = latest(rows)
@@ -303,9 +321,7 @@ def cmd_check(a):
         text = touched_text(p)
         addrs = {norm_addr(m) for m in ADDR_RE.findall(text) if 0x401000 <= int(m, 16) <= 0xBFFFFF}
         for r in newest.values():
-            short = r['symbol'].split('::')[-1] if r['symbol'] else ''
-            named = short and len(short) > 3 and re.search(r'\b' + re.escape(short) + r'\b', text)
-            if r['address'] not in addrs and not named:
+            if not touches(r, text, addrs, p):
                 continue
             why = limit_reached([x for x in rows if x['address'] == r['address']])
             if why and not a.lever:

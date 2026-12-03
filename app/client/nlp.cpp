@@ -14,7 +14,7 @@
 
 
 // 0xB9D668: the talk animations' levels (the first one above the value; 5 past the last)
-static const char Talk_Anim_Levels[5] = { 7, 15, 30, 45, 60 };	// NAME 3 agree qwen+sonnet; was Unknown_B9D668: neutral (D10)
+static char Talk_Anim_Levels[5] = { 7, 15, 30, 45, 60 };	// NAME 3 agree qwen+sonnet; was Unknown_B9D668: neutral (D10)
 #pragma auto_inline(off)
 // 0x78E190: the path of fname in dir, unless fname already holds dir
 void Unknown_78E190(char *path, const char *dir, const char *fname, const char *ext)	// NAME 1: neutral (D10)

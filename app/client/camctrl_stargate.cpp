@@ -9,7 +9,7 @@
 #include "..\shared\g_assert.h"
 #include "..\shared\auth_product.h"
 #include "..\main\unknown_4441e0.h"
-static float Unknown_B04FF8 = 4.0f;				// NAME 1: neutral (D10): 0x795C80's
+static const float Unknown_B04FF8 = 4.0f;				// NAME 1: neutral (D10): 0x795C80's
 
 // @0x795900
 StargateCameraControllerClass::StargateCameraControllerClass(SpaceClientClass *client) :
@@ -76,7 +76,7 @@ void StargateCameraControllerClass::Unknown_08(Vector3 *pos, Quaternion *rot, in
 				if (dist < (gate->Get_Radius() + distance) * 0.5f) {
 					close = true;
 				} }
-			static float Unknown_B05038 = 7000.0f;
+			static const float Unknown_B05038 = 7000.0f;	// NAME 1 neutral (D10): client .rdata 0xB05038
 			if ((float)(Client->CurrentTime - Unknown10) > Unknown_B05038 || close) {
 				Unknown14 = 1;
 				Unknown0C->Stop();

@@ -11,9 +11,9 @@
 #include "..\shared\auth_product.h"
 #include "..\main\unknown_4441e0.h"
 
-static float AngleSpread = 45.0f;			// NAME 3 agree qwen+sonnet; was Unknown_B05198: neutral (D10): the angle's spread (degrees)
-static float Unknown_B0519C = -3.0f;			// NAME 1: neutral (D10): the offset along the line, in 0x79B6B0's distances
-static float Unknown_B051A0 = 3.0f;			// NAME 1: neutral (D10): the offset across it
+static const float AngleSpread = 45.0f;			// NAME 3 agree qwen+sonnet; was Unknown_B05198: neutral (D10): the angle's spread (degrees)
+static const float Unknown_B0519C = -3.0f;			// NAME 1: neutral (D10): the offset along the line, in 0x79B6B0's distances
+static const float Unknown_B051A0 = 3.0f;			// NAME 1: neutral (D10): the offset across it
 
 // @0x797320
 TractorCameraControllerClass::TractorCameraControllerClass(SpaceClientClass *client) :

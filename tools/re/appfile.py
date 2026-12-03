@@ -369,10 +369,26 @@ def match(a):
         release_vm(names)
 
 
+def verify_way(a):
+    """True when the draft is a tree file of an app library compiled with the defaults: then it is compiled
+    exactly as verify compiles it (verify.compile_objects: its include list, defines, flags, synced folders and
+    __FILE__ alias), so the object has verify's symbol key count and pads and appfile reports what verify keeps."""
+    from libdefs import APP_LIBS, lib_of
+    rel = os.path.relpath(a.draft, ROOT) if os.path.splitdrive(a.draft)[0].lower() == os.path.splitdrive(ROOT)[0].lower() else '..'
+    return (not rel.startswith('..') and lib_of(a.draft) in APP_LIBS and (not a.I or a.I == ['auto'])
+            and not a.D and a.flags == APP_FLAGS and not getattr(a, 'own_way', False))
+
+
 def compile_draft(a, includes, sync, out):
     import vc6
     shutil.rmtree(out, ignore_errors=True)
     os.makedirs(out)
+    if verify_way(a):
+        import verify
+        before = os.path.getmtime(a.draft)
+        objs, log = verify.compile_objects([a.draft], out)
+        rc = 0 if objs else 1
+        return rc, log, [o for o in objs if o.lower().endswith('.obj')], before
     defines = list(vc6.DEFAULT_DEFINES) + ['ENABLE_WWPROFILE'] + a.D  # with NDEBUG (D61) and ENABLE_WWPROFILE (D74), as APP_LIBS
     before = os.path.getmtime(a.draft)
     rc, log = vc6.compile_sources([a.draft], includes, defines, a.flags, out, extra_sync=sync)
@@ -402,12 +418,66 @@ def crediting(r, addr):
     return 'short'
 
 
+def pick_marker(addrs, pat, length, img, hits=()):
+    """Take (remove and return) the marker address of `addrs` (one name's markers: overloads share it) that this
+    compiled function belongs to: the one its bytes match, else one its pattern was found at, else the first. So
+    overloads are never mixed up by their order in the object."""
+    if not addrs:
+        return None
+    for x in addrs:
+        o = img.offset(x)
+        if o is not None and re.fullmatch(pat, img.data[o:o + length], re.S):
+            break
+    else:
+        x = next((x for x in addrs if x in hits), addrs[0])
+    addrs.remove(x)
+    return x
+
+
+def object_exact(img, objs, rows=None):
+    """{address} at which a function of the objects is exact as verify sees it from them alone: an `exact` row's
+    address (tie rules included), and every address a `multiple` / `short` row's bytes match (verify may credit
+    one through evidence)."""
+    from objmatch import match_objects
+    rows = rows if rows is not None else match_objects(img, objs)
+    out = set()
+    for r in rows:
+        if r['status'] in ('exact', 'multiple'):
+            out.update(int(x, 16) for x in r['addresses'])
+    return out
+
+
+def ledger_set(draft):
+    """The ledger's in_tree addresses of a tree file (None when the ledger has no row for it)."""
+    import ledger
+    from libdefs import key_of, lib_of
+    f = ledger.load_state().get(lib_of(draft), {}).get('files', {}).get(key_of(draft))
+    return None if f is None else {int(x, 16) for x in f.get('in_tree', [])}
+
+
+def ledger_check(draft, objs, img):
+    """Compare the object's exact addresses with the ledger's: what verify keeps should be found here."""
+    have = ledger_set(draft)
+    if have is None:
+        print('ledger: no row for this file')
+        return
+    got = object_exact(img, objs)
+    lost, new = sorted(have - got), sorted(got - have)
+    print(f'ledger: {len(have)} pairs; this object finds {len(have) - len(lost)} of them'
+          + (f', LOST {len(lost)}: ' + ' '.join(f'0x{x:06X}' for x in lost) if lost else ', none lost')
+          + (f'; {len(new)} more (gains, or shared copies verify credits to another file): '
+             + ' '.join(f'0x{x:06X}' for x in new[:20]) if new else ''))
+
+
 def _match(a):
     import vc6
     from objmatch import CoffObject, match_objects
     import objdiff
     a.draft = os.path.abspath(a.draft)
-    if not a.I or a.I == ['auto']:
+    if verify_way(a):
+        includes, sync = [], []
+        print('compiled as verify compiles it (its includes, defines, flags and __FILE__ alias: its key count)')
+    elif not a.I or a.I == ['auto']:
         includes, sync, n = auto_includes(a.draft)
         print(f'-I auto: {n} headers from {len(includes)} directories: '
               + ' '.join(os.path.relpath(d, ROOT) if not os.path.relpath(d, ROOT).startswith('..') else d
@@ -456,13 +526,15 @@ def _match(a):
 
     for r in match_objects(img, objs):
         addrs = want.get(r['name'], [])
-        addr = addrs.pop(0) if addrs else None
         hits = [int(x, 16) for x in r['addresses']]
+        addr = None
+        if addrs:
+            sec, s, e = funcs[r['symbol']]
+            pat, _, length = obj.pattern(sec, s, e)
+            addr = pick_marker(addrs, pat, length, img, hits)
         if addr is None:
             emit(f"  {r['status']:8s} {r['name']:50s} len {r['length']:4d} (no marker) {' '.join(r['addresses'][:3])}")
             continue
-        sec, s, e = funcs[r['symbol']]
-        pat, _, length = obj.pattern(sec, s, e)
         o = img.offset(addr)
         if re.fullmatch(pat, img.data[o:o + length], re.S):
             exact += 1
@@ -492,6 +564,8 @@ def _match(a):
                     rt = f'{rgt[0]:06x} {rgt[2]}' if rgt else ''
                     emit(f"    {' ' if op == 'equal' else '*'} {lt:44.44s} | {rt}")
     missing = [f'{n}@0x{x:X}' for n, xs in want.items() for x in xs]
+    if verify_way(a):
+        ledger_check(a.draft, objs, img)
     if exact:
         print(f'crediting of the {exact} exact: ' + ', '.join(f'{credit[k]} {k}' for k in CREDIT_ORDER if credit[k]))
         if credit['tied'] or credit['short']:
@@ -520,6 +594,8 @@ def main():
                    help='report even when the object lacks a function the draft defines (else refused as stale)')
     m.add_argument('-D', action='append', default=[], help='extra define')
     m.add_argument('--flags', default=APP_FLAGS)
+    m.add_argument('--own-way', action='store_true',
+                   help="a tree draft: compile with appfile's -I auto list instead of verify's way (its key count differs)")
     m.add_argument('--diff', help='print the objdiff of this function (demangled or mangled name)')
     for p in (d, m):
         p.add_argument('--root', help=rootguard.HELP)

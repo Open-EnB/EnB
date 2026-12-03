@@ -30,9 +30,9 @@
 
 
 static DurationClass UIScanInterruptDelay(2000);	// 0xBE5E10 (its initialiser 0x60D7D0): how long the threat's interrupt message stays  // NAME 1: neutral (D10)
-// 0xB8892C (the two target buttons, ids 6 and 7)
+// 0xB88928 (the two target buttons, ids 6 and 7; entry 0 "na" unused: the client's .data holds it before PREV_TARGET)
 static const char *UIScanButtonNames[] = {	// NAME 2: what it holds
-	"PREV_TARGET", "NEXT_TARGET"
+	"na", "PREV_TARGET", "NEXT_TARGET"
 };
 
 // @0x60D800
@@ -177,14 +177,14 @@ void ScannerInterface::Unknown_54()
 
 	G_ASSERT(UIMesh);
 	for (int i = 1; i < 3; i++) {
-		RenderObjClass *robj = RObj->Get_Sub_Object_By_Name(UIScanButtonNames[i - 1]);
+		RenderObjClass *robj = RObj->Get_Sub_Object_By_Name(UIScanButtonNames[i]);	// NAME 2 builder [robj 2]: the button's sub-object
 
 
 
 
 		G_ASSERT(robj);
 		GadgetClass *gadget = Buttons[i] = new ButtonGadgetClass(robj, Layer, 0x55, 3);
-		GadgetClass::Set_Tooltip(gadget, "UI_SCAN", UIScanButtonNames[i - 1]);
+		GadgetClass::Set_Tooltip(gadget, "UI_SCAN", UIScanButtonNames[i]);
 		robj->Release_Ref();
 		Unknown64.Unknown_6870E0(gadget, i + 5, View, 1, 0);
 	}
@@ -479,9 +479,9 @@ void ScannerInterface::Unknown_60()
 		RadarSystemClass *radar = sclient->MainView->Radar;
 		if (radar != NULL) {	// (+0x48: radar_system.h's GutterCount)
 			if (Buttons[2]->Is_Unknown2C_08()) {
-				GadgetClass::Set_Tooltip(Buttons[2], "UI_SCAN", UIScanButtonNames[1], radar->GutterCount);
+				GadgetClass::Set_Tooltip(Buttons[2], "UI_SCAN", UIScanButtonNames[2], radar->GutterCount);
 			} else if (Buttons[1]->Is_Unknown2C_08()) {
-				GadgetClass::Set_Tooltip(Buttons[1], "UI_SCAN", UIScanButtonNames[0], radar->GutterCount);
+				GadgetClass::Set_Tooltip(Buttons[1], "UI_SCAN", UIScanButtonNames[1], radar->GutterCount);
 			}
 		}
 	}
