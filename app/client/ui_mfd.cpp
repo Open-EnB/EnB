@@ -21,7 +21,7 @@
 #include "ui_mfd.h"
 #include "ui_power.h"		// UIPowerClass (+0xC8)
 
-template<class C> inline C *Unknown_Find_Valid(DeltaContainer *root, const AuxDataName &name) { C *t = Unknown_Find_Field<C>(root, name); return((t != NULL && t->Is_Valid()) ? t : NULL); }	// (cameraeffects.cpp's)  // NAME 1 neutral [t 1]: neutral (D10)
+
 #include "distance_calc_client.h"	// 0x7E6060 / 0x7E6130
 #define MFD_RAD_TO_DEG 57.29577791868204	// 0xAF3630  // NAME 2: what it holds
 #include "targeting.h"	// SClient +0x12A4 (the FAIL_IF's '!targeting')
@@ -908,7 +908,7 @@ void MFDInterface::Set_SP_Max(UIMFDValueStruct &value)
 	DeltaContainer *aux = (DeltaContainer *)value.Target->AuxData;
 	if (aux != NULL) {
 		AuxDataName name("MaxShieldPower");
-		DeltaTemplate<float> *max = Unknown_Find_Valid<DeltaTemplate<float> >(aux, name); (void)name.Get_String(); (void)name.Get_String();	// device (D302): dead-read x2, holds 0x546970 0x5BDED0	// two dead reads (D272): the inline budget sends Cast<float> 0x403459 out of line in 0x5BDED0 as the client	// NAME 2 [max 2]: what they hold
+		DeltaTemplate<float> *max = Unknown_Find_Set_Field<DeltaTemplate<float> >(aux, name); (void)name.Get_String(); (void)name.Get_String();	// device (D302): dead-read x2, holds 0x546970 0x5BDED0	// two dead reads (D272): the inline budget sends Cast<float> 0x403459 out of line in 0x5BDED0 as the client	// NAME 2 [max 2]: what they hold
 		if (max != NULL) {
 			value.Int = (int)max->Value;
 			value.Flags |= 4;
