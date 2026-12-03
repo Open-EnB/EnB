@@ -10,8 +10,8 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 5 | the client names it (a string, RTTI, an assert, `__FILE__`, the thunk order) | 1815 | 661 |
 | 4 | unused | 0 | 0 |
 | 3 | two models agree, and the name follows the conventions | 6320 | 0 |
-| 2 | one namer's description of what it is or does | 6963 | 3221 |
-| 1 | does not describe: a placeholder, a filler name (untagged declarations score 1 too: declcensus.py) | 18754 | 5209 |
+| 2 | one namer's description of what it is or does | 6971 | 3221 |
+| 1 | does not describe: a placeholder, a filler name (untagged declarations score 1 too: declcensus.py) | 18751 | 5207 |
 
 ## For review (score 3 and below)
 
@@ -6950,11 +6950,11 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown06C` | `app/client/ship_pip.h:74` | untagged neutral name |
 | 1 | `Unknown09C` | `app/client/ship_pip.h:75` | untagged neutral name |
 | 1 | `Unknown0A0` | `app/client/ship_pip.h:76` | untagged neutral name |
-| 1 | `Unknown0D8` | `app/client/ship_pip.h:91` | untagged neutral name |
-| 1 | `Unknown0DC` | `app/client/ship_pip.h:92` | untagged neutral name |
-| 1 | `Unknown0E8` | `app/client/ship_pip.h:96` | untagged neutral name |
-| 1 | `Unknown0EC` | `app/client/ship_pip.h:97` | untagged neutral name |
-| 1 | `Unknown0F0` | `app/client/ship_pip.h:98` | untagged neutral name |
+| 1 | `Unknown0D8` | `app/client/ship_pip.h:97` | untagged neutral name |
+| 1 | `Unknown0DC` | `app/client/ship_pip.h:98` | untagged neutral name |
+| 1 | `Unknown0E8` | `app/client/ship_pip.h:102` | untagged neutral name |
+| 1 | `Unknown0EC` | `app/client/ship_pip.h:103` | untagged neutral name |
+| 1 | `Unknown0F0` | `app/client/ship_pip.h:104` | untagged neutral name |
 | 1 | `Get_String` | `app/client/ship_stats_display.cpp:79` | the FAIL_IF's i |
 | 1 | `i` | `app/client/ship_stats_display.cpp:79` | the FAIL_IF's i |
 | 1 | `Get_Higher_Is_Better` | `app/client/ship_stats_display.cpp:85` | what the update compares it with |
@@ -8057,7 +8057,6 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `UnknownFC` | `app/client/ui_attrb_skills.h:56` | untagged neutral name |
 | 1 | `UIAvatarCustPartStruct` | `app/client/ui_avatar_cust.cpp:188` | neutral (D10) |
 | 1 | `Button` | `app/client/ui_avatar_cust.cpp:190` | neutral (also the metal models' bone: 0x550A10 hands it to Get_Bone_Index) |
-| 1 | `UIAvatarCust_Set` | `app/client/ui_avatar_cust.cpp:376` | neutral (D10): the non-zero turns go through a float argument (the client stores them with fld / fstp, the zeros from edi); a plain assignment copies them through eax (0.44) |
 | 1 | `UIAvatarCustTurn` | `app/client/ui_avatar_cust.cpp:379` | neutral (D10) |
 | 1 | `UIAvatarCustTilt` | `app/client/ui_avatar_cust.cpp:380` | neutral (D10) |
 | 1 | `UIAvatarCustRise` | `app/client/ui_avatar_cust.cpp:381` | neutral (D10) |
@@ -8441,7 +8440,6 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown_780790` | `app/client/ui_avatr.cpp:1539` | untagged neutral name |
 | 1 | `Unknown1CC` | `app/client/ui_avatr.cpp:1564` | untagged neutral name |
 | 1 | `Get_Unknown20` | `app/client/ui_avatr.cpp:1656` | untagged neutral name |
-| 1 | `Set_Rate` | `app/client/ui_avatr.cpp:1696` | neutral (D10) |
 | 1 | `Unknown_BE5F24` | `app/client/ui_avatr.cpp:1701` | untagged neutral name |
 | 1 | `Unknown_BE5F28` | `app/client/ui_avatr.cpp:1701` | untagged neutral name |
 | 1 | `Unknown_55A060` | `app/client/ui_avatr.cpp:1741` | untagged neutral name |
@@ -13019,7 +13017,6 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown_AF794C` | `app/client/ui_shipcust.cpp:1141` | neutral (D10); three .rdata 1.0f 0xAF794C / 0xAF7950 / 0xAF7954 read only by 0x624270 (fld, fchs for the negatives): named statics, one per axis, as ui_ship_cust.cpp's 0x61A4D0 |
 | 1 | `Unknown_AF7950` | `app/client/ui_shipcust.cpp:1142` | neutral (D10) |
 | 1 | `Unknown_AF7954` | `app/client/ui_shipcust.cpp:1143` | neutral (D10) |
-| 1 | `Set_Float` | `app/client/ui_shipcust.cpp:1144` | neutral: Set_Float, neutral (D10); device (D302): inline-helper, holds 0x624270 |
 | 1 | `Copy_Desc` | `app/client/ui_shipcust.cpp:1146` | neutral: neutral (D10); Set_Decal is a layer of its own (0x624270 stores Selected_Decal before it loads CharacterView); device (D302): inline-helper, holds 0x624270 0x55D8A0 |
 | 1 | `Copy_Desc` | `app/client/ui_shipcust.cpp:1146` | neutral: parameter of Copy_Desc |
 | 1 | `Set_Decal` | `app/client/ui_shipcust.cpp:1146` | neutral: parameter of Copy_Desc |
@@ -13035,6 +13032,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown_624E20` | `app/client/ui_shipcust.cpp:1343` | untagged neutral name |
 | 1 | `Unknown65` | `app/client/ui_shipcust.cpp:1359` | untagged neutral name |
 | 1 | `Unknown_42ECF0` | `app/client/ui_shipcust.cpp:1366` | untagged neutral name |
+| 1 | `Unknown_627160` | `app/client/ui_shipcust.cpp:1390` | untagged neutral name |
 | 1 | `Unknown_496C00` | `app/client/ui_shipcust.cpp:1391` | untagged neutral name |
 | 1 | `Unknown_6251F0` | `app/client/ui_shipcust.cpp:1392` | untagged neutral name |
 | 1 | `Unknown_627110` | `app/client/ui_shipcust.cpp:1407` | untagged neutral name |
@@ -13052,7 +13050,6 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown78` | `app/client/ui_shipcust.cpp:1842` | untagged neutral name |
 | 1 | `Unknown10` | `app/client/ui_shipcust.cpp:1875` | untagged neutral name |
 | 1 | `Unknown3C` | `app/client/ui_shipcust.cpp:1877` | untagged neutral name |
-| 1 | `Unknown_627160` | `app/client/ui_shipcust.cpp:1883` | untagged neutral name |
 | 1 | `Unknown0C` | `app/client/ui_shipcust.cpp:2155` | untagged neutral name |
 | 1 | `Unknown_Debug_Print` | `app/client/ui_shipcust.cpp:2156` | untagged neutral name |
 | 1 | `ui_shipcust.h` | `app/client/ui_shipcust.h:4` | provisional header name for ui_shipcust.cpp |
@@ -21312,6 +21309,16 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `ship_pip.h` | `app/client/ship_pip.h:17` | d24: header name assumed from the client's ship_pip.cpp |
 | 2 | `PIPView` | `app/client/ship_pip.h:62` | builder: the FAIL_IF's |
 | 2 | `Get_Min_Distance` | `app/client/ship_pip.h:80` | builder: what it returns (the file-static helper's agreed name) |
+| 2 | `Set_Turn_Speed_X` | `app/client/ship_pip.h:89` | builder: the member it sets |
+| 2 | `speed` | `app/client/ship_pip.h:89` | builder: parameter of Set_Turn_Speed_X |
+| 2 | `Set_Turn_Speed_Y` | `app/client/ship_pip.h:90` | builder: the member it sets |
+| 2 | `speed` | `app/client/ship_pip.h:90` | builder: parameter of Set_Turn_Speed_Y |
+| 2 | `Set_Pan_Speed_X` | `app/client/ship_pip.h:91` | builder: the member it sets |
+| 2 | `speed` | `app/client/ship_pip.h:91` | builder: parameter of Set_Pan_Speed_X |
+| 2 | `Set_Pan_Speed_Y` | `app/client/ship_pip.h:92` | builder: the member it sets |
+| 2 | `speed` | `app/client/ship_pip.h:92` | builder: parameter of Set_Pan_Speed_Y |
+| 2 | `Set_Zoom_Speed` | `app/client/ship_pip.h:93` | builder: the member it sets |
+| 2 | `speed` | `app/client/ship_pip.h:93` | builder: parameter of Set_Zoom_Speed |
 | 2 | `hull` | `app/client/ship_stats_display.cpp:159` | builder |
 | 2 | `max_hull` | `app/client/ship_stats_display.cpp:160` | builder |
 | 2 | `base` | `app/client/ship_stats_display.cpp:186` | builder |
@@ -22655,8 +22662,6 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `event` | `app/client/ui_ship_cust.h:88` | builder: the FAIL_IFs' |
 | 2 | `gadget` | `app/client/ui_ship_cust.h:88` | builder: the FAIL_IFs' |
 | 2 | `ColorSliderTexture` | `app/client/ui_ship_cust.h:109` | builder: 0x61B760's G_ASSERT (l.1108) |
-| 2 | `dst` | `app/client/ui_shipcust.cpp:1144` | builder: parameter of Set_Float |
-| 2 | `value` | `app/client/ui_shipcust.cpp:1144` | builder: parameter of Set_Float |
 | 2 | `dst` | `app/client/ui_shipcust.cpp:1146` | builder: parameter of Copy_Desc |
 | 2 | `src` | `app/client/ui_shipcust.cpp:1146` | builder: parameter of Copy_Desc |
 | 2 | `index` | `app/client/ui_shipcust.cpp:1146` | builder: parameter of Copy_Desc |
@@ -27849,12 +27854,12 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 3 | `PanSpeedX` | `app/client/ship_pip.h:85` | agree qwen+sonnet; was Unknown0C0 |
 | 3 | `PanSpeedY` | `app/client/ship_pip.h:86` | agree qwen+sonnet; was Unknown0C4 |
 | 3 | `ZoomSpeed` | `app/client/ship_pip.h:87` | agree qwen+sonnet; was Unknown0C8 |
-| 3 | `PanX` | `app/client/ship_pip.h:88` | agree qwen+sonnet; was Unknown0CC |
-| 3 | `PanY` | `app/client/ship_pip.h:89` | agree qwen+sonnet; was Unknown0D0 |
-| 3 | `FloatParent` | `app/client/ship_pip.h:90` | agree qwen+sonnet: the assert's |
-| 3 | `Set_Near_View` | `app/client/ship_pip.h:93` | agree qwen+sonnet; was Set_Unknown0DC: neutral (D10): the member it sets; [on]: neutral |
-| 3 | `MomentumX` | `app/client/ship_pip.h:94` | agree qwen+sonnet; was Unknown0E0 |
-| 3 | `MomentumY` | `app/client/ship_pip.h:95` | agree qwen+sonnet; was Unknown0E4 |
+| 3 | `PanX` | `app/client/ship_pip.h:94` | agree qwen+sonnet; was Unknown0CC |
+| 3 | `PanY` | `app/client/ship_pip.h:95` | agree qwen+sonnet; was Unknown0D0 |
+| 3 | `FloatParent` | `app/client/ship_pip.h:96` | agree qwen+sonnet: the assert's |
+| 3 | `Set_Near_View` | `app/client/ship_pip.h:99` | agree qwen+sonnet; was Set_Unknown0DC: neutral (D10): the member it sets; [on]: neutral |
+| 3 | `MomentumX` | `app/client/ship_pip.h:100` | agree qwen+sonnet; was Unknown0E0 |
+| 3 | `MomentumY` | `app/client/ship_pip.h:101` | agree qwen+sonnet; was Unknown0E4 |
 | 3 | `HigherIsBetter` | `app/client/ship_stats_display.cpp:91` | agree qwen+sonnet: what it holds (false for 'Visibility' only) |
 | 3 | `ShipDisplayFields` | `app/client/ship_stats_display.cpp:94` | agree qwen+sonnet: neutral (D10) |
 | 3 | `ShipStatsDisplayClass` | `app/client/ship_stats_display.h:18` | agree qwen+sonnet: (2 d24) / class-from-file (D24) for app\Client\ship_stats_display.cpp |
@@ -29527,7 +29532,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 3 | `NarratorOutroRunning` | `app/client/ui_shard.h:56` | agree qwen+sonnet; was UnknownD3 |
 | 3 | `HullStyleNames` | `app/client/ui_ship_cust.cpp:95` | agree qwen+sonnet; was Unknown_B894C0: neutral (D10) |
 | 3 | `WingStyleNames` | `app/client/ui_ship_cust.cpp:96` | agree qwen+sonnet; was Unknown_B894CC: neutral (D10) |
-| 3 | `Set_Float` | `app/client/ui_ship_cust.cpp:625` | agree qwen+sonnet: neutral (D10); device (D302): inline-helper, holds 0x61A4D0 0x6209D0 |
+| 3 | `Set_Float` | `app/client/ui_ship_cust.cpp:625` | agree qwen+sonnet: neutral (D10) |
 | 3 | `uv` | `app/client/ui_ship_cust.cpp:861` | agree qwen+sonnet |
 | 3 | `id` | `app/client/ui_ship_cust.cpp:2024` | agree qwen+sonnet |
 | 3 | `id` | `app/client/ui_ship_cust.cpp:2037` | agree qwen+sonnet |
