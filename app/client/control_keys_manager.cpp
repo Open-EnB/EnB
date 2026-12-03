@@ -372,7 +372,7 @@ bool ControlKeysManager::_Does_Key_Exist(const std::string &key_name)
 
 
 
-// NOT EXACT 0x71B1F0: inline budget, 5 rows: the client calls the first First_Valid 0x71BCC0 (the section line's) out of line, ours inlines it; every other inline decision and the frame 0x3dc are the client's (attempts.csv)
+// 0x71B1F0: exact with the context if / else without braces, one loop variable (section stepped right after its name is read) and the two DefPtr stores through &*def_ptr (operator*, not get()): together they make the client's inline decisions (both First_Valid 0x71BCC0 out of line, the last resize called), no dead read
 void ControlKeysManager::Load_Key_Definitions()
 {
 	FAIL_IF(_NumKeyDefs) return;
@@ -387,13 +387,13 @@ void ControlKeysManager::Load_Key_Definitions()
 
 	INIClass ini("control_keys.ini");
 	List<INISection *> &list = ini.Get_Section_List();
-	INISection *next_section = list.First_Valid();	// NAME 2 builder
+	INISection *section = list.First_Valid();	// NAME 2 builder
 	int count = list.Get_Valid_Count();		// through the same reference: the client keeps the list in esi across both First_Valid calls  // NAME 2 builder
 	_DefaultPSW.resize(count);
 	_DefaultSIM.resize(count);
 
-	while (next_section) {
-		INISection *section = next_section;	// NAME 2 builder
+	while (section) {
+
 
 
 
@@ -402,7 +402,7 @@ void ControlKeysManager::Load_Key_Definitions()
 		FAIL_IF(_NumKeyDefs >= _DefaultSIM.size()) break;
 
 		const char *section_name = section->Section;
-		next_section = section->Next_Valid();
+		section = section->Next_Valid();
 
 
 
@@ -420,20 +420,20 @@ void ControlKeysManager::Load_Key_Definitions()
 		ini.Get_String(section_name, "Context", "", context_str, sizeof(context_str));
 		int context = 5;
 		std::hash_map<const char *, int, std::hash<const char *>, ContextEqualStruct>::iterator it = contexts.find(context_str);
-		if (it != contexts.end()) {
+		if (it != contexts.end())
 			context = it->second;
-		} else {
+		else
 
 
 			G_ASSERT(false && "Context is not valid");
-		}
+
 
 		char key_str[256];
 		ini.Get_String(section_name, "KEY", "", key_str, sizeof(key_str));
 		std::auto_ptr<ControlKeyDefStruct> def_ptr(new ControlKeyDefStruct(section_name, text_str, key_str, context, _NumKeyDefs));
 		_KeyDefinitions[def_ptr->Name] = def_ptr;
 		KeyMappingStruct &psw = _DefaultPSW[_NumKeyDefs]; KeyMappingStruct &sim = _DefaultSIM[_NumKeyDefs];	// NAME 2 builder [psw, sim]
-		sim.DefPtr = def_ptr.get(); psw.DefPtr = def_ptr.get();
+		sim.DefPtr = &*def_ptr; psw.DefPtr = &*def_ptr;
 		if (!key_str[0]) {
 			psw.Keys[0] = Unknown_42A1A0(ini, section_name, "PSW_1");
 			psw.Keys[1] = Unknown_42A1A0(ini, section_name, "PSW_2");
