@@ -1586,10 +1586,10 @@ Base copy: reconstructed. Headers: 695 from reconstructed.
 | client/item/client_item_property_type.cpp | reconstructed | 15 | 0 | - | - | - |  |
 | client/item/client_item_property_unknown_529810.cpp | reconstructed | 13 | 0 | - | - | - |  |
 | client/item/client_item_property_visitor.cpp | reconstructed | 11 | 0 | - | - | - |  |
-| client/client_lego_impl.cpp | reconstructed | 161 | 0 | - | - | - |  |
+| client/client_lego_impl.cpp | reconstructed | 162 | 0 | - | - | - |  |
 | client/client_lego_root.cpp | reconstructed | 36 | 0 | - | - | - |  |
 | packets/clientstub.cpp | reconstructed | 152 | 0 | - | - | - |  |
-| client/co.cpp | reconstructed | 642 | 0 | - | - | - |  |
+| client/co.cpp | reconstructed | 640 | 0 | - | - | - |  |
 | client/co_data.cpp | reconstructed | 9 | 0 | - | - | - |  |
 | client/co_player_relationship.cpp | reconstructed | 73 | 0 | - | - | - |  |
 | client/co_subtype_base.cpp | reconstructed | 61 | 0 | - | - | - |  |
