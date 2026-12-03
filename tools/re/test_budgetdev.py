@@ -61,6 +61,9 @@ class ScanTest(unittest.TestCase):
         self.assertEqual(B.dead_kind('(void)(Orphans.end() == Orphans.end())'), 'void cast')
         self.assertEqual(B.dead_kind('Get_Client()'), 'accessor Get_Client')
         self.assertIsNone(B.dead_kind('Get_Byte()'))                  # a stream read: not dead
+        self.assertEqual(B.dead_kind('db->Num_Records()'), 'accessor Num_Records')   # C24
+        self.assertEqual(B.dead_kind('robj->Num_Refs()'), 'accessor Num_Refs')
+        self.assertIsNone(B.dead_kind('n = db->Num_Records()'))
         for s in ('G_ASSERT(x != 0)', 'out << Name.c_str()', 'x = List.size()',
                   'return List.size()', 'Buttons[i]->Set(i == key)', 'Find_Samples(index, lower, upper)'):
             self.assertIsNone(B.dead_kind(s), s)
@@ -357,6 +360,9 @@ class AccuracyTest(unittest.TestCase):
         cut = B.without(src, dc[0]['spans'])
         self.assertEqual(cut.count('Set_Level(v);'), 1)
         self.assertEqual(cut.count('\n'), src.count('\n'))                       # lines kept
+        # calls that differ only in a literal are not repeats (0x622180's Queue_Speech "..302.." / "..303..", D25)
+        lit = '// 0x401000\nvoid A::f()\n{\n\tQ(std::string("a.mp3")); Q(std::string("b.mp3"));\n}\n'
+        self.assertEqual([r for r in self.scan(lit, {0x401000}) if r['kind'] == 'dead-call'], [])
         # found by its comment alone (no repetition, no word budget)
         only = '// 0x401000\nvoid A::f(V &v)\n{\n\tSet_Level(v);\t// a dead Set_Level call (not the client\'s)\n}\n'
         self.assertEqual([(r['kind'], r['found']) for r in self.scan(only, {0x401000})], [('dead-call', 'comment')])

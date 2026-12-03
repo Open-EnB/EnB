@@ -306,7 +306,7 @@ def header_slot(hdr_code, hdr_lines, name, known):
 # ---------------------------------------------------------------- devices
 
 ACC = (r'(?:size|max_size|length|c_str|data|empty|begin|end|rbegin|rend|front|back|capacity|Peek|Peek_\w+|Is_\w+|Get_\w+|'
-       r'Count|Length|Length2)')
+       r'Count|Length|Length2|Num_Records|Num_Refs)')   # Num_Records / Num_Refs: T3's repeats (C24)
 DEAD_ACCESS = re.compile(r'^(?:[A-Za-z_(*][\w\s.\->\[\]()*&:<>,]*?(?:\.|->))?' + ACC + r'\s*\(\s*\)$')
 DEAD_TRAITS = re.compile(r'^std\s*::\s*char_traits\s*<\s*\w+\s*>\s*::\s*length$')
 DEAD_FIND = re.compile(r'^Unknown_Find_\w+\s*(?:<.*>\s*)?\(.*\)$|^[\w.\->\[\]]+(?:\.|->)find\s*\(.*\)$')
@@ -659,7 +659,8 @@ def scan_text(text, rel, known, ledger_exact, sizes, others=None, sink=None, hea
         sts, reps = statements(code, f['open'] + 1, f['end']), []
         for (a0, a1, a), (b0, b1, b) in zip(sts, sts[1:]):
             na, nb = ' '.join(a.split()), ' '.join(b.split())
-            if na == nb and CALL_STMT.match(nb) and not STMT_KW.match(nb) and not dead_kind(nb) \
+            # the raw text too: code_of blanks literals, and Queue_Speech("..302..") / ("..303..") differ (0x622180, D25)
+            if na == nb and ' '.join(text[a0:a1].split()) == ' '.join(text[b0:b1].split()) and CALL_STMT.match(nb) and not STMT_KW.match(nb) and not dead_kind(nb) \
                     and not code[a1 + 1:b0].strip() and line_of(code, a0 + len(a) - len(a.lstrip())) == line_of(code, b0 + len(b) - len(b.lstrip())):
                 st = b0 + len(b) - len(b.lstrip())
                 reps.append((line_of(code, st), text[st:b1 + 1], st, b1 + 1))

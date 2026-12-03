@@ -880,11 +880,11 @@ RenderObjClass *ClientObjectClass::Unknown_6F5140(int base_asset, ClientClass *c
 	WW3DAssetManager::Get_Instance()->Set_Activate_Fog_On_Load(true);
 	return(robj);
 }
-static inline INIClass &Unknown_Basset_INI() { static INIClass ini; if (!ini.Is_Loaded()) { ini.Load("basset.ini"); } return(ini); }	// (the function's guarded static, as 0x6F51D0 reaches it)  // NAME 1 [Unknown_Basset_INI]: what it holds
+// (basset.ini: 0x6F51D0's guarded static, its guard 0xBE6D02 tested at 0x6F51DE)
 // 0x6F51D0
 static RenderObjClass *Unknown_6F51D0(int base_asset, ClientClass *client, float scale, float *hsv)
 {
-	INIClass &ini = Unknown_Basset_INI();
+	static INIClass ini; if (!ini.Is_Loaded()) { ini.Load("basset.ini"); }	// NAME 2 builder: basset.ini's sections
 	
 	
 	

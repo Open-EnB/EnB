@@ -695,7 +695,7 @@ void CockpitInterface::Remove_Control_Keys(ControlKeysManager *manager)
 
 
 
-template<class C> inline C *Unknown_Cpit_Find_Set_Field(DeltaContainer *root, const AuxDataName &name) { return(Unknown_Find_Set_Field<C>(root, name)); }	// NAME 1 neutral [root 2, name 2]: neutral (D10), auxdata.h's set find through one more layer (was a local copy of it, Unknown_Cpit_Find_Set_Field2, the same code); 0x584000: its expansions call the find (0x5806E0) or the set-field layer (0x5821C0) out of line
+template<class C> inline C *Unknown_Cpit_Find_Set_Field(DeltaContainer *root, const AuxDataName &name) { return(Unknown_Find_Set_Field<C>(root, name)); }	// device (D302): inline-helper, holds 0x5821C0 (without it res 9)  // NAME 1 neutral [root 2, name 2]: neutral (D10), auxdata.h's set find through one more layer (was a local copy of it, Unknown_Cpit_Find_Set_Field2, the same code); 0x584000: its expansions call the find (0x5806E0) or the set-field layer (0x5821C0) out of line
 
 // 0x5806E0: the steering keys (the client's key ids 2 .. 21; 0x48, 0x4B .. 0x4E taken, others not)
 // (the cases break to one return(true), the client's single 0x58123F; the inner switches list case 3 first, the client's EH state order; the seven dead Peeks after the case 12 engine test spend the inline budget so their 0x584000 copies call the find out of line, 0x546710, as the client's: D272)
@@ -1249,19 +1249,19 @@ void CockpitInterface::Unknown_582190(ClientObjectClass *object, int arg)
 
 // 0x5821C0's inline copy of 0x584000 with one dead Unknown16C.Peek() after the set-field find so 0x546710 stays out of line (+0x70 test inline) and 0x5806E0 keeps Unknown_584000
 inline bool Unknown_Cpit_Engine(CockpitInterface *cpit) { SpaceClientClass *sclient = (SpaceClientClass *)cpit->Client; ClientObjectClass *avatar = sclient->Get_Avatar(); if (!avatar) return(false); if (!avatar->AuxData) return(false); AuxDataName name("MaxSpeed"); DeltaTemplate<float> *t = Unknown_Cpit_Find_Set_Field<DeltaTemplate<float> >((DeltaContainer *)avatar->AuxData, name); cpit->Unknown16C.Peek(); bool ok = (t && t->Value != 0.0f); if (!ok) { sclient->Unknown_74D990(17, "Engine unavailable. Please wait.", 0); return(false); } return(true); }	// device (D302): inline-helper (a copy of 0x584000) + dead-read x1, holds 0x5821C0  // NAME 3 agree qwen+sonnet [cpit 2 builder, avatar, Unknown_Cpit_Engine 1 neutral, sclient 1 neutral, name 1 neutral, t 1 neutral, ok 1 neutral]: neutral (D10)
-// auxdata.h's find through two inline layers, the AuxDataName built in the inner one: set (+0x70), or changed since (+0x70
+// auxdata.h's find with the AuxDataName built here: set (+0x70), or changed since (+0x70
 // above 1), else NULL. 0x5821C0's copies call the Casts out of line as the client's (0x546970, 0x584FF0, 0x531590, 0x585040)
-template<class C> inline C *Unknown_Find_Valid_Field(DeltaContainer *root, const char *name)	// NAME 1: neutral (D10)
+template<class C> inline C *Unknown_Find_Valid(DeltaContainer *root, const char *name)	// device (D302): inline-layer, holds 0x5821C0  // NAME 1: neutral (D10), as ui_attrb.cpp's
 {
 	AuxDataName n(name);
 	C *t = Unknown_Find_Field<C>(root, n);
 	return((t && t->Is_Valid()) ? t : NULL);
+}
 
-}
-template<class C> inline C *Unknown_Find_Valid(DeltaContainer *root, const char *name)	// device (D302): inline-layer, holds 0x5821C0  // NAME 1: neutral (D10), as ui_attrb.cpp's
-{
-	return(Unknown_Find_Valid_Field<C>(root, name));
-}
+
+
+
+
 template<class C> inline C *Unknown_Find_Changed_Field(DeltaContainer *root, const char *name)	// NAME 1: neutral (D10)
 {
 	AuxDataName n(name);
