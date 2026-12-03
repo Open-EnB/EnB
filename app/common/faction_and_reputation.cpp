@@ -36,8 +36,8 @@
 
 #include "..\shared\unknown_4a1590.h"
 
-static const char * const MobReactionNames[MOB_REACTION_COUNT] = { "Attack", "Shun", "Friendly", "Adoration" };	// 0xBA9614  // NAME 1: what it holds
-static const char * const NPCReactionNames[NPC_REACTION_COUNT] = { "Rude", "Shun", "Friendly", "Adoration" };	// 0xBA9624  // NAME 1: what it holds
+static const char *MobReactionNames[MOB_REACTION_COUNT] = { "Attack", "Shun", "Friendly", "Adoration" };	// 0xBA9614  // NAME 1: what it holds
+static const char *NPCReactionNames[NPC_REACTION_COUNT] = { "Rude", "Shun", "Friendly", "Adoration" };	// 0xBA9624  // NAME 1: what it holds
 
 // @0x835860
 FactionReputationStruct::FactionReputationStruct(int reputation, bool can_be_lowest) :
@@ -197,7 +197,7 @@ struct FormationStateNameStruct  // NAME 1: what it holds
 	const char *Name;			// +0x04  // NAME 1: what it holds
 };
 
-static FormationStateNameStruct FormationStateNames[] = {	// 0xB08A88  // NAME 1: what it holds
+static const FormationStateNameStruct FormationStateNames[] = {	// 0xB08A88  // NAME 1: what it holds
 	{ FORMATION_STATE_NOT_FORMING, "NotForming" },
 	{ FORMATION_STATE_JOINING, "Joining" },
 	{ FORMATION_STATE_IN_FORMATION, "InFormation" },

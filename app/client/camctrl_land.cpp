@@ -12,7 +12,7 @@
 #include "..\shared\auth_product.h"
 #include "..\main\unknown_4441e0.h"
 
-static float Unknown_B04D30 = 0.00002f;			// NAME 1: neutral (D10): the module's +0x38, signed at random
+static const float Unknown_B04D30 = 0.00002f;			// NAME 1: neutral (D10): the module's +0x38, signed at random
 
 // @0x793920
 LandCameraControllerClass::LandCameraControllerClass(SpaceClientClass *client) :

@@ -11,7 +11,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 4 | unused | 0 | 0 |
 | 3 | two models agree, and the name follows the conventions | 6337 | 0 |
 | 2 | one namer's description of what it is or does | 6535 | 3226 |
-| 1 | does not describe: a placeholder, a filler name (untagged declarations score 1 too: declcensus.py) | 18782 | 5248 |
+| 1 | does not describe: a placeholder, a filler name (untagged declarations score 1 too: declcensus.py) | 18784 | 5250 |
 
 ## For review (score 3 and below)
 
@@ -5492,7 +5492,8 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown_6A1C90` | `app/client/sbaseview.cpp:1498` | untagged neutral name |
 | 1 | `Unknown_6A20C0` | `app/client/sbaseview.cpp:1519` | untagged neutral name |
 | 1 | `Unknown_6A2100` | `app/client/sbaseview.cpp:1527` | untagged neutral name |
-| 1 | `Unknown_B90F3C` | `app/client/sbaseview.cpp:1533` | neutral (D10) |
+| 1 | `Unknown_B90F30` | `app/client/sbaseview.cpp:1533` | neutral (D10); B90F30: three one-letter texts the client's .data holds between AUTH_PRODUCT (0xB90F2C) and 0xB90F3C, no reader found |
+| 1 | `Unknown_B90F3C` | `app/client/sbaseview.cpp:1533` | neutral (D10); B90F30: three one-letter texts the client's .data holds between AUTH_PRODUCT (0xB90F2C) and 0xB90F3C, no reader found |
 | 1 | `Unknown_B90F4C` | `app/client/sbaseview.cpp:1534` | neutral (D10) |
 | 1 | `Unknown0B` | `app/client/sbaseview.cpp:1551` | untagged neutral name |
 | 1 | `Unknown0A` | `app/client/sbaseview.cpp:1553` | untagged neutral name |
@@ -7486,27 +7487,28 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown10` | `app/client/targeting.h:35` | neutral (D10) |
 | 1 | `Unknown_BE8A08` | `app/client/tasks/settings_store.cpp:21` | neutral (D10) |
 | 1 | `Unknown_B072A0` | `app/client/tasks/settings_store.cpp:24` | neutral (D10) |
-| 1 | `Unknown_7C9CD0Class` | `app/client/tasks/settings_store.cpp:52` | untagged neutral name |
-| 1 | `IUnknown` | `app/client/tasks/settings_store.cpp:64` | untagged neutral name |
-| 1 | `unknown` | `app/client/tasks/settings_store.cpp:113` | untagged neutral name |
-| 1 | `Unknown24` | `app/client/tasks/settings_store.cpp:135` | untagged neutral name |
-| 1 | `Unknown34` | `app/client/tasks/settings_store.cpp:136` | untagged neutral name |
-| 1 | `Unknown3C` | `app/client/tasks/settings_store.cpp:138` | untagged neutral name |
-| 1 | `Unknown40` | `app/client/tasks/settings_store.cpp:139` | untagged neutral name |
-| 1 | `Unknown44` | `app/client/tasks/settings_store.cpp:140` | untagged neutral name |
-| 1 | `Unknown48` | `app/client/tasks/settings_store.cpp:141` | untagged neutral name |
-| 1 | `Unknown4C` | `app/client/tasks/settings_store.cpp:142` | untagged neutral name |
-| 1 | `Unknown_7CBC60` | `app/client/tasks/settings_store.cpp:144` | untagged neutral name |
-| 1 | `Unknown_7CA2D0` | `app/client/tasks/settings_store.cpp:158` | untagged neutral name |
-| 1 | `Unknown_7CA570` | `app/client/tasks/settings_store.cpp:170` | untagged neutral name |
-| 1 | `Unknown04` | `app/client/tasks/settings_store.cpp:173` | untagged neutral name |
-| 1 | `Unknown14` | `app/client/tasks/settings_store.cpp:196` | untagged neutral name |
-| 1 | `Unknown_7CAD00` | `app/client/tasks/settings_store.cpp:212` | untagged neutral name |
-| 1 | `Unknown_7CB240` | `app/client/tasks/settings_store.cpp:244` | untagged neutral name |
-| 1 | `Unknown_7CB2E0` | `app/client/tasks/settings_store.cpp:261` | untagged neutral name |
-| 1 | `Unknown_7CB3D0` | `app/client/tasks/settings_store.cpp:270` | untagged neutral name |
-| 1 | `Unknown50` | `app/client/tasks/settings_store.cpp:299` | untagged neutral name |
-| 1 | `Unknown_7CB6F0` | `app/client/tasks/settings_store.cpp:303` | untagged neutral name |
+| 1 | `Unknown_BA01B8` | `app/client/tasks/settings_store.cpp:26` | neutral (D10) |
+| 1 | `Unknown_7C9CD0Class` | `app/client/tasks/settings_store.cpp:54` | untagged neutral name |
+| 1 | `IUnknown` | `app/client/tasks/settings_store.cpp:66` | untagged neutral name |
+| 1 | `unknown` | `app/client/tasks/settings_store.cpp:115` | untagged neutral name |
+| 1 | `Unknown24` | `app/client/tasks/settings_store.cpp:137` | untagged neutral name |
+| 1 | `Unknown34` | `app/client/tasks/settings_store.cpp:138` | untagged neutral name |
+| 1 | `Unknown3C` | `app/client/tasks/settings_store.cpp:140` | untagged neutral name |
+| 1 | `Unknown40` | `app/client/tasks/settings_store.cpp:141` | untagged neutral name |
+| 1 | `Unknown44` | `app/client/tasks/settings_store.cpp:142` | untagged neutral name |
+| 1 | `Unknown48` | `app/client/tasks/settings_store.cpp:143` | untagged neutral name |
+| 1 | `Unknown4C` | `app/client/tasks/settings_store.cpp:144` | untagged neutral name |
+| 1 | `Unknown_7CBC60` | `app/client/tasks/settings_store.cpp:146` | untagged neutral name |
+| 1 | `Unknown_7CA2D0` | `app/client/tasks/settings_store.cpp:160` | untagged neutral name |
+| 1 | `Unknown_7CA570` | `app/client/tasks/settings_store.cpp:172` | untagged neutral name |
+| 1 | `Unknown04` | `app/client/tasks/settings_store.cpp:175` | untagged neutral name |
+| 1 | `Unknown14` | `app/client/tasks/settings_store.cpp:198` | untagged neutral name |
+| 1 | `Unknown_7CAD00` | `app/client/tasks/settings_store.cpp:214` | untagged neutral name |
+| 1 | `Unknown_7CB240` | `app/client/tasks/settings_store.cpp:246` | untagged neutral name |
+| 1 | `Unknown_7CB2E0` | `app/client/tasks/settings_store.cpp:263` | untagged neutral name |
+| 1 | `Unknown_7CB3D0` | `app/client/tasks/settings_store.cpp:272` | untagged neutral name |
+| 1 | `Unknown50` | `app/client/tasks/settings_store.cpp:301` | untagged neutral name |
+| 1 | `Unknown_7CB6F0` | `app/client/tasks/settings_store.cpp:305` | untagged neutral name |
 | 1 | `Unknown_7CA2D0` | `app/client/tasks/tsk_game.cpp:78` | untagged neutral name |
 | 1 | `Unknown_82E1D0` | `app/client/tasks/tsk_game.cpp:124` | untagged neutral name |
 | 1 | `Unknown_5FADE0` | `app/client/tasks/tsk_game.cpp:129` | untagged neutral name |
@@ -8267,7 +8269,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown388` | `app/client/ui_avatar_cust.h:112` | neutral |
 | 1 | `Unknown390` | `app/client/ui_avatar_cust.h:113` | untagged neutral name |
 | 1 | `Unknown3CC` | `app/client/ui_avatar_cust.h:114` | untagged neutral name |
-| 1 | `Unknown_B7AD2C` | `app/client/ui_avatar_dialog.cpp:30` | neutral (D10) |
+| 1 | `Unknown_B7AD28` | `app/client/ui_avatar_dialog.cpp:30` | neutral (D10); was Unknown_B7AD2C |
 | 1 | `Unknown_B7AD54` | `app/client/ui_avatar_dialog.cpp:31` | neutral (D10) |
 | 1 | `Unknown5BB320Class` | `app/client/ui_avatar_dialog.cpp:35` | untagged neutral name |
 | 1 | `Unknown0E0` | `app/client/ui_avatar_dialog.cpp:39` | untagged neutral name |
@@ -11306,7 +11308,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown140` | `app/client/ui_pda_equip.h:70` | neutral (D10) |
 | 1 | `Unknown144` | `app/client/ui_pda_equip.h:71` | neutral (D10) |
 | 1 | `Unknown148` | `app/client/ui_pda_equip.h:72` | neutral (D10) |
-| 1 | `Unknown_B83CD0` | `app/client/ui_petition.cpp:20` | neutral (D10) |
+| 1 | `Unknown_B83CCC` | `app/client/ui_petition.cpp:20` | neutral (D10); was Unknown_B83CD0; entry 0 NULL: the client's .data holds a zero before EXIT2 (provisional: a lone zero static gives the same bytes) |
 | 1 | `Unknown_B83CF0` | `app/client/ui_petition.cpp:21` | neutral (D10) |
 | 1 | `Unknown_54` | `app/client/ui_petition.cpp:39` | untagged neutral name |
 | 1 | `Unknown_66B770Class` | `app/client/ui_petition.cpp:46` | untagged neutral name |
@@ -11378,7 +11380,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `details` | `app/client/ui_petition_entry.h:40` | what it does |
 | 1 | `Has_Printable` | `app/client/ui_petition_entry.h:41` | neutral: parameter of text |
 | 1 | `count` | `app/client/ui_petition_entry.h:41` | neutral: parameter of text |
-| 1 | `Unknown_B840FC` | `app/client/ui_petition_player.cpp:13` | neutral (D10) |
+| 1 | `Unknown_B840F8` | `app/client/ui_petition_player.cpp:13` | neutral (D10); was Unknown_B840FC; entry 0 NULL: the client's .data holds a zero before exit2 (provisional: a lone zero static gives the same bytes) |
 | 1 | `Unknown_B84118` | `app/client/ui_petition_player.cpp:14` | neutral (D10) |
 | 1 | `Unknown_B84134` | `app/client/ui_petition_player.cpp:15` | neutral (D10) |
 | 1 | `Unknown_54` | `app/client/ui_petition_player.cpp:32` | untagged neutral name |
@@ -11744,7 +11746,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown_BE67BC` | `app/client/ui_ptrade.cpp:67` | untagged neutral name |
 | 1 | `Unknown0AC` | `app/client/ui_ptrade.cpp:83` | untagged neutral name |
 | 1 | `Unknown0B0` | `app/client/ui_ptrade.cpp:84` | untagged neutral name |
-| 1 | `Unknown_B850B0` | `app/client/ui_ptrade.cpp:97` | neutral (D10) |
+| 1 | `Unknown_B850AC` | `app/client/ui_ptrade.cpp:97` | neutral (D10); was Unknown_B850B0 |
 | 1 | `Unknown_B850C4` | `app/client/ui_ptrade.cpp:98` | neutral (D10) |
 | 1 | `model` | `app/client/ui_ptrade.cpp:104` | neutral: parameter of UIPTradeCreditsGadgetClass |
 | 1 | `credits` | `app/client/ui_ptrade.cpp:104` | neutral: parameter of UIPTradeCreditsGadgetClass |
@@ -27685,8 +27687,8 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 3 | `Select_Next_Target` | `app/client/targeting.h:29` | agree qwen+sonnet: what it does |
 | 3 | `Select_Prev_Target` | `app/client/targeting.h:30` | agree qwen+sonnet: what it does |
 | 3 | `Exit_Url_Buffer` | `app/client/tasks/settings_store.cpp:20` | agree qwen+sonnet; was Unknown_BE8900: neutral (D10) |
-| 3 | `Delegate_Query_Interface` | `app/client/tasks/settings_store.cpp:110` | agree qwen+sonnet; was Unknown_7CD6F0: neutral (D10) |
-| 3 | `Interface_Map` | `app/client/tasks/settings_store.cpp:121` | agree qwen+sonnet; was Unknown_B07380: neutral (D10) |
+| 3 | `Delegate_Query_Interface` | `app/client/tasks/settings_store.cpp:112` | agree qwen+sonnet; was Unknown_7CD6F0: neutral (D10) |
+| 3 | `Interface_Map` | `app/client/tasks/settings_store.cpp:123` | agree qwen+sonnet; was Unknown_B07380: neutral (D10) |
 | 3 | `MODE_LEAVING` | `app/client/tasks/tsk_game.h:36` | agree qwen+sonnet: Run waits for the UDP manager or 5 s, then a LoginTaskClass |
 | 3 | `Get_Run_Interval` | `app/client/tasks/tsk_game.h:45` | agree qwen+sonnet; was Get_Interval |
 | 3 | `Join` | `app/client/tasks/tsk_game.h:51` | agree qwen+sonnet: what it does |

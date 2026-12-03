@@ -17,10 +17,10 @@
 #include "..\shared\unknown_4a1590.h"
 #include "..\main\unknown_4441e0.h"
 
-static float Default_Speed = 0.4f;				// NAME 3 agree qwen+sonnet; was Unknown_B04AF0: neutral (D10): dock.ini's Speed default
-static float Default_Lead = 1000.0f;			// NAME 3 agree qwen+sonnet; was Unknown_B04AF4: neutral (D10): EnterLead / ExitLead default
-static float Default_Angle = 90.0f;			// NAME 3 agree qwen+sonnet; was Unknown_B04AF8: neutral (D10): Angle default (degrees)
-static float Default_Radius = 1.5f;				// NAME 3 agree qwen+sonnet; was Unknown_B04AFC: neutral (D10): Radius default
+static const float Default_Speed = 0.4f;				// NAME 3 agree qwen+sonnet; was Unknown_B04AF0: neutral (D10): dock.ini's Speed default
+static const float Default_Lead = 1000.0f;			// NAME 3 agree qwen+sonnet; was Unknown_B04AF4: neutral (D10): EnterLead / ExitLead default
+static const float Default_Angle = 90.0f;			// NAME 3 agree qwen+sonnet; was Unknown_B04AF8: neutral (D10): Angle default (degrees)
+static const float Default_Radius = 1.5f;				// NAME 3 agree qwen+sonnet; was Unknown_B04AFC: neutral (D10): Radius default
 // (0x792750 stores the module's +0x14 / +0x18 through WarpCameraModuleClass's inline setters: the client's eax / ecx / eax at the +0x18 store, D16)
 // The 3x3 part of tm applied to v (0x792750's form: inline, rows built right to left, no translation)
 inline Vector3 Unknown_Rotate(const Matrix3D &tm, const Vector3 &v)	// NAME 1: neutral (D10)

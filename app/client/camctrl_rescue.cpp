@@ -9,8 +9,8 @@
 #include "..\shared\auth_product.h"
 #include "..\main\unknown_4441e0.h"
 
-static float Unknown_B04F3C = 1.75f;			// NAME 1: neutral (D10): the side offset, in 0x79B6B0's distances
-static float Unknown_B04F40 = 0.5f;				// NAME 1: neutral (D10): the forward offset
+static const float Unknown_B04F3C = 1.75f;			// NAME 1: neutral (D10): the side offset, in 0x79B6B0's distances
+static const float Unknown_B04F40 = 0.5f;				// NAME 1: neutral (D10): the forward offset
 
 // @0x7953B0
 RescueCameraControllerClass::RescueCameraControllerClass(SpaceClientClass *client) :
@@ -86,8 +86,8 @@ void RescueCameraControllerClass::Place_Camera()
 	from = (x * Unknown_B04F40 + y * Unknown_B04F3C * (float)(The_Camera_Random(0, 1) ? -1 : 1)) * distance + pos;
 	cam.Look_At(from, pos, 0.0f);
 	Unknown0C->Unknown08 = cam;
-	static float Unknown_B04F80 = -0.000005f;	// NAME 1: neutral (D10)
-	static float Unknown_B04F84 = 0.000005f;	// NAME 1: neutral (D10)
+	static const float Unknown_B04F80 = -0.000005f;	// NAME 1: neutral (D10)
+	static const float Unknown_B04F84 = 0.000005f;	// NAME 1: neutral (D10)
 	Unknown0C->Set_Unknown38(The_Camera_Random(0, 1) ? Unknown_B04F84 : Unknown_B04F80);
 	Unknown0C->Set_Axis(The_Camera_Random(0, 2));
 	Unknown0C->Start();

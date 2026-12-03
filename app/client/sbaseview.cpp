@@ -1530,7 +1530,7 @@ void StarbaseViewClass::Unknown_6A2100()
 }
 
 // 0x6A2120's tables: the key 0x698730 looks up per index, the model names by index and +0x1B4's column
-static int Unknown_B90F3C[4] = {0, 1, 3, 2};	// NAME 1: neutral (D10)
+static const char *Unknown_B90F30[3] = { "t", "j", "p" }; static int Unknown_B90F3C[4] = {0, 1, 3, 2};	// NAME 1 [Unknown_B90F30, Unknown_B90F3C]: neutral (D10); B90F30: three one-letter texts the client's .data holds between AUTH_PRODUCT (0xB90F2C) and 0xB90F3C, no reader found
 static const char *Unknown_B90F4C[4][10] = {	// NAME 1: neutral (D10)
 	{"tsd01a", "jsd01a", "psd01a", "tsd07a", "tsd07a", "tsd07a", "tsd07a", "tsd07a", "tsd07a", "tsd07a"},
 	{"tbar01_h", "jbar01_h", "pbar01_h", "nbar01_h", "nbar01_h", "nbar01_h", "nbar01_h", "nbar01_h", "nbar01_h", "nbar01_h"},

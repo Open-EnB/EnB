@@ -449,9 +449,9 @@ ChatPanelInterface::~ChatPanelInterface()
 // 0x5629E0
 void ChatPanelInterface::Unknown_54()
 {
-	static const char *const buttons[6] = { "RESIZE_MAX00", "RESIZE_MIN00", "GIZMO_EXPAND", "B05", "AVATAR_THEM", "FRAME_DETAIL_MI" };	// 0xB7C284
-	static const char *const texts[6] = { NULL, NULL, NULL, "message_TSI05B", NULL, NULL };	// 0xB7C268
-	static const char *const tips[6] = { "RESIZE_MAX", "RESIZE_MIN", "GIZMO_EXPAND", NULL, "AVATAR_THEM", "AVATAR_THEM" };	// 0xB7C2A0
+	static const char *buttons[6] = { "RESIZE_MAX00", "RESIZE_MIN00", "GIZMO_EXPAND", "B05", "AVATAR_THEM", "FRAME_DETAIL_MI" };	// 0xB7C284
+	static const char *texts[6] = { NULL, NULL, NULL, "message_TSI05B", NULL, NULL };	// 0xB7C268
+	static const char *tips[6] = { "RESIZE_MAX", "RESIZE_MIN", "GIZMO_EXPAND", NULL, "AVATAR_THEM", "AVATAR_THEM" };	// 0xB7C2A0
 	if (!Load_Interface_Mesh("tsi05b", "fa_tsi05b.ini")) {
 		return;
 	}
