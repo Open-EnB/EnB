@@ -1106,9 +1106,9 @@ void AvatarDescriptionClass::Convert_Names()
 }
 
 // unknown_strconv.cpp's char conversions are strconv_lib.h's (0x4A32E0 / 0x4A3310); the pair's type name is this
-// object's (0x4C3F00), as Type_Name(int *) (the pair's 0x4C3D10) is strconv_lib.h's
+// object's (0x4C3F00), as Type_Name(int) (the pair's 0x4C3D10) is strconv_lib.h's
 
-inline const char *Type_Name(char *) { return "char"; }	// (the pair's 0x4C3F00)
+inline const char *Type_Name(char) { return "char"; }	// (the pair's 0x4C3F00)
 
 
 

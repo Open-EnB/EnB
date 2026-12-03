@@ -1229,7 +1229,7 @@ void SpaceClientClass::Process_AI()	// NAME 5 string: WWPROFILE "SClient::Proces
 
 #include "..\shared\auxdata\auxdata.h"			// Unknown_Find_Field: 0x74BFB0 (l.4183), 0x744560
 
-#include "aux_ship_player.h"			// (after auxdata.h: its Type_Name(int *) for kv_pair.h, C2665 without)
+#include "aux_ship_player.h"			// (after auxdata.h: its Type_Name(int) for kv_pair.h, C2665 without)
 
 #include "..\packets\pkuitrigger.h"						// UiTriggerPacketClass (UI_TRIGGER 101): 0x744560 (defined here, after auxdata.h: Unknown_Find_Field)
 // 0x744560: the client calls UnknownRTTIClass<DeltaTemplateClass<int> >::Cast out of line in auxdata.h's Unknown_Find_Field, reached through its set find Unknown_Find_Set_Field (exact with two to four dead reads after it; twelve over the plain find)

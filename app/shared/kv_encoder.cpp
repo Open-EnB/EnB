@@ -10,11 +10,11 @@
 
 
 
-inline const char *Type_Name(Vector3 *) { return "Vector3"; }
-inline const char *Type_Name(Matrix3D *) { return "Matrix3D"; }
+inline const char *Type_Name(const Vector3 &) { return "Vector3"; }
+inline const char *Type_Name(const Matrix3D &) { return "Matrix3D"; }
 
 // accel.cpp's conversions (accel.h)
-inline const char *Type_Name(AccelClass *) { return "AccelClass"; }
+inline const char *Type_Name(const AccelClass &) { return "AccelClass"; }
 
 // A pair's accessor over a member kept twice, one per frame (the frame toggle 0xBE350C)
 template<class T> class KVFrameAccessorClass : public KVAccessorClass<T>	// NAME 3 agree qwen+sonnet: what it does
