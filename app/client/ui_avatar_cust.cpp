@@ -475,7 +475,7 @@ void StarbaseAvatarCreationInterface::Unknown_54()
 	AvatarDescriptionClass *avatar = (AvatarDescriptionClass *)client->Unknown_74C960(client->Get_Avatar_ID());
 	Avatar = Create_NEW(new AvatarClass(avatar, 1, 1, client->Peek_Environment_Map_Manager()));
 	Avatar->Unknown_77E3D0(1);
-	Avatar->Unknown_Inline_231(false);
+	Avatar->Set_Head_Mode(false);
 	Avatar->Unknown232 = true;
 	Unknown0C0 = *avatar;
 	Unknown30C = Avatar->Desc.Tattoo_Offset;
@@ -787,7 +787,7 @@ void StarbaseAvatarCreationInterface::Unknown_54DC20(int mode, bool on)
 
 // The tab switch: the palette helper 0x5513E0 inlined twice, its two ~RefCountPtr out of line (0x4740B0) in both
 // copies; the pip's +0xDC through an inline setter and the avatar through one pointer per tab (the client's single
-// load of +0xBC), the head mode through Unknown_Inline_231(flag); one dead Peek() spends the rest of the client's inline budget (D130)
+// load of +0xBC), the head mode through Set_Head_Mode(flag); one dead Peek() spends the rest of the client's inline budget (D130)
 // 0x54DFE0
 void StarbaseAvatarCreationInterface::Unknown_54DFE0(int mode)
 {
@@ -809,7 +809,7 @@ void StarbaseAvatarCreationInterface::Unknown_54DFE0(int mode)
 			ShipPip->Set_Near_View(true);
 			ShipPip->Unknown_88();
 			ShipPip->Unknown_8C();
-			{ AvatarClass *avatar = Avatar.Peek(); avatar->Unknown_Inline_231(true);	// NAME 2 builder
+			{ AvatarClass *avatar = Avatar.Peek(); avatar->Set_Head_Mode(true);	// NAME 2 builder
 			}
 			break;
 		case 2:
@@ -821,7 +821,7 @@ void StarbaseAvatarCreationInterface::Unknown_54DFE0(int mode)
 			ShipPip->Set_Near_View(false);
 			ShipPip->Unknown_88();
 			ShipPip->Unknown_8C();
-			{ AvatarClass *avatar = Avatar.Peek(); avatar->Unknown_Inline_231(false);	// NAME 2 builder
+			{ AvatarClass *avatar = Avatar.Peek(); avatar->Set_Head_Mode(false);	// NAME 2 builder
 			} Avatar.Peek();	// device (D302): dead-read x1, holds 0x54DFE0; a dead Peek() (D130; not the client's): it spends VC6's inline budget, so the helper's second copy calls its ~RefCountPtr out of line (two before the head-mode setter took the flag)
 			break;
 	}

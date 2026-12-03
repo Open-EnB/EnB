@@ -212,7 +212,7 @@ void Unknown_780AF0();								// 0x780AF0 (the body morph: ARM / SHIRT / PANT me
 	bool Unknown230;									// +0x230 (0x77B870 sets it)
 	bool IsHeadMode;									// +0x231 (0x67A440 clears it)	// NAME 3 agree qwen+sonnet; was Unknown231
 	bool Unknown232;									// +0x232 (0x67A440 sets it)
-	void Unknown_Inline_231(bool on) { IsHeadMode = on; Unknown214 = true; }	// NAME 1 neutral [on 2]: IsHeadMode and +0x214 = true together, the flag given (the tab switches 0x556B20 / 0x54DFE0 and 0x54BD30 inline it)
+	void Set_Head_Mode(bool on) { IsHeadMode = on; Unknown214 = true; }	// NAME 2 builder [on 2]; was Unknown_Inline_231: inline (no thunk slot), sets IsHeadMode and +0x214 = true (the client pairs the two stores at seven sites: the tab switches 0x556B20 / 0x54DFE0 and 0x54BD30 inline it)
 	bool Unknown233;									// +0x233 (0x77B870 sets it)
 	float Unknown234;									// +0x234 (0x781410: K_HEAD's height above skel_reference)
 	int Unknown238;										// +0x238 (0x783620: footsteps played)

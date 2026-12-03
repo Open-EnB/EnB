@@ -548,7 +548,7 @@ void CharacterViewClass::Unknown_67A440(AvatarDescriptionClass *desc, bool copy)
 		G_ASSERT(AvatarRObj);
 		if (AvatarRObj) {
 			AvatarRObj->Unknown_77E3D0(1);
-			AvatarRObj->Unknown_Inline_231(false);
+			AvatarRObj->Set_Head_Mode(false);
 
 			AvatarRObj->Unknown232 = true;
 		}
@@ -1050,7 +1050,7 @@ void CharacterViewClass::Unknown_67B390(int race, int profession)
 				ViewRObjs[4]->Add_Sub_Object_To_Bone(PlatformAvatars[i], bones[i]);
 				PlatformAvatars[i]->Unknown_77E3D0(1);
 				PlatformAvatars[i]->Unknown_7896B0(4);
-				PlatformAvatars[i]->Unknown_Inline_231(false);
+				PlatformAvatars[i]->Set_Head_Mode(false);
 				PlatformAvatars[i]->Unknown232 = true;
 			}
 		}

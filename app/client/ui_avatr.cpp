@@ -1005,7 +1005,7 @@ void AvatarCreationInterface::Unknown_556B20(int tab)
 			Unknown094->Set_Near_View(false);
 			Unknown094->Unknown_88();
 			Unknown094->Unknown_8C();
-			{ AvatarClass *avatar = (AvatarClass *)Unknown094->Peek_Model(); avatar->Unknown_Inline_231(false);	// NAME 2 builder
+			{ AvatarClass *avatar = (AvatarClass *)Unknown094->Peek_Model(); avatar->Set_Head_Mode(false);	// NAME 2 builder
 			}
 			break;
 		case 1:
@@ -1020,7 +1020,7 @@ void AvatarCreationInterface::Unknown_556B20(int tab)
 			Unknown094->Set_Near_View(true);
 			Unknown094->Unknown_88();
 			Unknown094->Unknown_8C();
-			{ AvatarClass *avatar = (AvatarClass *)Unknown094->Peek_Model(); avatar->Unknown_Inline_231(true);	// NAME 2 builder
+			{ AvatarClass *avatar = (AvatarClass *)Unknown094->Peek_Model(); avatar->Set_Head_Mode(true);	// NAME 2 builder
 			}
 			break;
 		case 2:
@@ -1034,7 +1034,7 @@ void AvatarCreationInterface::Unknown_556B20(int tab)
 			Unknown094->Set_Near_View(false);
 			Unknown094->Unknown_88();
 			Unknown094->Unknown_8C();
-			{ AvatarClass *avatar = (AvatarClass *)Unknown094->Peek_Model(); avatar->Unknown_Inline_231(false);	// NAME 2 builder
+			{ AvatarClass *avatar = (AvatarClass *)Unknown094->Peek_Model(); avatar->Set_Head_Mode(false);	// NAME 2 builder
 			} frame.Peek();	// device (D302): dead-read x1, holds 0x556B20; a dead Peek() (D130; not the client's): it spends VC6's inline budget, so the palette helper's copies call their ~RefCountPtr out of line (six before the head-mode setter took the flag)
 			break;
 	}
