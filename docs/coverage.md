@@ -4,26 +4,26 @@ Functions named so far, by region and by the kind of evidence. "Exact" means pro
 
 | Region | Functions found | Named | Exact | vtable | strings | Named bytes (approx.) |
 |---|---|---|---|---|---|---|
-| app (E&B, 0x401000-0x8C1B50) | 18690 | 13206 | 12604 | 219 | 383 | 2088 KB |
-| libraries (0x8C1B50-end) | 7769 | 6644 | 6580 | 27 | 37 | 1300 KB |
+| app (E&B, 0x401000-0x8C1B50) | 19887 | 18565 | 18497 | 42 | 26 | 3301 KB |
+| libraries (0x8C1B50-end) | 8031 | 7327 | 7282 | 1 | 44 | 1337 KB |
 
-Functions first named through vtables in this run: 256.
+Functions first named through vtables in this run: 43.
 
 | Compiler / linker output in the library region | Starts | Bytes |
 |---|---|---|
-| /GX stubs 0xAA1C00-0xAE2830 (unwind funclets, frame-handler thunks) | 1624 | 259 KB |
+| /GX stubs 0xAA1C00-0xAE2830 (unwind funclets, frame-handler thunks) | 4275 | 259 KB |
 | int3 fill (0xA420AC-0xAA1C00, 0xAE2830-0xAE68DD) | 0 | 399 KB |
 
-The /GX stub area holds 4416 frame-handler thunks; the function that installs each (`push offset thunk`, or `mov eax` before `__EH_prolog`) owns its frame: 4154 thunks of 4144 application functions, 262 of 211 library functions, 0 with no installer found. Neither the stubs nor the fill are functions to name; they are not in the table above (docs/library-matching.md §3.7).
+The /GX stub area holds 4416 frame-handler thunks; the function that installs each (`push offset thunk`, or `mov eax` before `__EH_prolog`) owns its frame: 4154 thunks of 4154 application functions, 262 of 233 library functions, 0 with no installer found. Neither the stubs nor the fill are functions to name; they are not in the table above (docs/library-matching.md §3.7).
 
 | Runtime libraries (open entries of 0x8E3600-0x909300 and 0xA17E50-0xA420AC) | Open entries | Explained by the .lib | Bytes | Explained bytes |
 |---|---|---|---|---|
-| COMSUPP | 11 | 6 | 1290 | 609 |
-| LIBCMT | 154 | 121 | 11724 | 5958 |
-| LIBCPMT | 166 | 152 | 27645 | 19160 |
-| d3dx8 | 45 | 41 | 6090 | 4593 |
+| COMSUPP | 7 | 5 | 756 | 595 |
+| LIBCMT | 57 | 32 | 6287 | 1689 |
+| LIBCPMT | 66 | 66 | 7620 | 7620 |
+| d3dx8 | 4 | 3 | 143 | 41 |
 | none | 6 | 0 | 677 | 0 |
-| **all** | 382 | 320 | 47426 | 30320 |
+| **all** | 140 | 106 | 15483 | 9945 |
 
 "Explained by the .lib": the entry is tiled end to end by functions of the library objects (d3dx8, libcpmt, libcmt, comsupp; tools/re/rttile.py, docs/data/rtlib-tiling.json). They are Microsoft code, not the tree's: unproven by name only because the pieces are short, repeated or not at a verified start (docs/library-matching.md §3.7).
 

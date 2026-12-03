@@ -192,18 +192,6 @@ def main(argv=None):
     objs = [p for d in a.objs for p in sorted(glob.glob(os.path.join(d, '*.obj')))]
     known = {}
     results = match_objects(img, objs) if objs else []
-    at = {}
-    for r in results:
-        if r['status'] == 'exact':
-            addr = int(r['addresses'][0], 16)
-            at.setdefault(addr, set()).add(r['symbol'])
-            put(addr, r['symbol'], 'function', 'exact', r['length'])
-            known.setdefault(r['symbol'], addr)
-    for addr, e in syms.items():
-        known.setdefault(e['symbol'], addr)
-
-    # 2. vtables
-    rdata = img.section('.rdata')
     tables = {}
     for p in objs:
         try:
@@ -212,6 +200,26 @@ def main(argv=None):
                     tables[vt] = slots
         except Exception:
             continue
+    rejected = slot_count_rejects(img, thunks, results, tables)
+    for addr, sym, n, got in rejected:
+        print(f'rejected 0x{addr:06X} {sym}: our vtable has {n} slots, the client\'s with it in slot 0 {got} (SY1)')
+    rejected = {(addr, sym) for addr, sym, _, _ in rejected}
+    at = {}
+    exact_at = set()   # every exact address, `_$E` initialisers too (put skips their names)
+    for r in results:
+        if r['status'] == 'exact':
+            addr = int(r['addresses'][0], 16)
+            if (addr, r['symbol']) in rejected:
+                continue
+            exact_at.add(addr)
+            at.setdefault(addr, set()).add(r['symbol'])
+            put(addr, r['symbol'], 'function', 'exact', r['length'])
+            known.setdefault(r['symbol'], addr)
+    for addr, e in syms.items():
+        known.setdefault(e['symbol'], addr)
+
+    # 2. vtables
+    rdata = img.section('.rdata')
     vt_named = 0
     stores = vptr_stores(img, objs, results)
     for vt, slots in tables.items():
@@ -273,7 +281,9 @@ def main(argv=None):
     # 4. string-anchored
     try:
         for m in json.load(open(os.path.join(DATA, 'funcmatch.json'))):
-            if m['confidence'] in ('high', 'medium'):
+            if m['confidence'] in ('high', 'medium') and int(m['client'], 16) not in exact_at:
+                # an address the objects match exactly is theirs even when put() skips the name (`_$E`:
+                # 0xA049C0 is definitionmgr's initialiser, not DefinitionMgrClass::Name; D242)
                 put(int(m['client'], 16), m['function'], 'function', 'strings')
     except OSError:
         pass
@@ -281,6 +291,34 @@ def main(argv=None):
     # 5. thunks
     put_thunks()
     finish(a, img, starts, thunks, syms, vt_named)
+
+
+def slot_count_rejects(img, thunks, results, tables):
+    """SY1 (D173's lead): [(address, symbol, our slot counts, the client's)] of the exact `??_G` / `??_E` names
+    whose address is slot 0 of client vtables all shorter than every `??_7` of the class
+    (aux_roots' `??_G KVAccessorClass<UnknownB016DCType>` 0x723AB0: slot 0 of 0xB02C84, 2 slots, where our
+    table has 4; its body is 0x4B2AA0). A name with no client vtable at its address, or no table of ours, stays."""
+    from objmatch import _client_vtable_slots
+    vt = _client_vtable_slots(img, thunks)
+    own = {}
+    for t, slots in tables.items():
+        if '@@6B' in t:
+            own.setdefault(t[4:t.index('@@6B') + 2], set()).add(len(slots))
+    out = []
+    for r in results:
+        sym = r['symbol']
+        if r['status'] != 'exact' or not sym.startswith(('??_G', '??_E')):
+            continue
+        cls = next((c for c in own if sym[4:].startswith(c)), None)
+        if cls is None:
+            continue
+        addr = int(r['addresses'][0], 16)
+        got = {vt['len'][V] for V, off in vt['at'].get(addr, ()) if off == 0}
+        # the client's length runs to the next stored table, so it can only overcount (an unstored table, data
+        # after it): a client table shorter than every table of ours is the one safe disagreement
+        if got and max(got) < min(own[cls]):
+            out.append((addr, sym, sorted(own[cls]), sorted(got)))
+    return out
 
 
 def drop_nested(syms):
