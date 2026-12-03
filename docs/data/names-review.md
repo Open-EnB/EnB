@@ -10,8 +10,8 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 5 | the client names it (a string, RTTI, an assert, `__FILE__`, the thunk order) | 1554 | 658 |
 | 4 | unused | 0 | 0 |
 | 3 | two models agree, and the name follows the conventions | 6329 | 0 |
-| 2 | one namer's description of what it is or does | 6604 | 3223 |
-| 1 | does not describe: a placeholder, a filler name (untagged declarations score 1 too: declcensus.py) | 18765 | 5238 |
+| 2 | one namer's description of what it is or does | 6615 | 3223 |
+| 1 | does not describe: a placeholder, a filler name (untagged declarations score 1 too: declcensus.py) | 18762 | 5237 |
 
 ## For review (score 3 and below)
 
@@ -587,7 +587,6 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown22C` | `app/client/avatar.h:211` | untagged neutral name |
 | 1 | `Unknown230` | `app/client/avatar.h:212` | untagged neutral name |
 | 1 | `Unknown232` | `app/client/avatar.h:214` | untagged neutral name |
-| 1 | `Unknown_Inline_231` | `app/client/avatar.h:215` | neutral: IsHeadMode and +0x214 = true together, the flag given (the tab switches 0x556B20 / 0x54DFE0 and 0x54BD30 inline it) |
 | 1 | `Unknown233` | `app/client/avatar.h:216` | untagged neutral name |
 | 1 | `Unknown234` | `app/client/avatar.h:217` | untagged neutral name |
 | 1 | `Unknown238` | `app/client/avatar.h:218` | untagged neutral name |
@@ -1076,7 +1075,6 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown_67A370` | `app/client/charview.cpp:503` | untagged neutral name |
 | 1 | `Unknown_67A440` | `app/client/charview.cpp:538` | untagged neutral name |
 | 1 | `Unknown_77E3D0` | `app/client/charview.cpp:550` | untagged neutral name |
-| 1 | `Unknown_Inline_231` | `app/client/charview.cpp:551` | untagged neutral name |
 | 1 | `Unknown232` | `app/client/charview.cpp:553` | untagged neutral name |
 | 1 | `Unknown_784E00` | `app/client/charview.cpp:573` | untagged neutral name |
 | 1 | `Unknown_786370` | `app/client/charview.cpp:595` | untagged neutral name |
@@ -8087,7 +8085,6 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown_69DC40` | `app/client/ui_avatar_cust.cpp:472` | untagged neutral name |
 | 1 | `Unknown_74C960` | `app/client/ui_avatar_cust.cpp:475` | untagged neutral name |
 | 1 | `Unknown_77E3D0` | `app/client/ui_avatar_cust.cpp:477` | untagged neutral name |
-| 1 | `Unknown_Inline_231` | `app/client/ui_avatar_cust.cpp:478` | untagged neutral name |
 | 1 | `Unknown232` | `app/client/ui_avatar_cust.cpp:479` | untagged neutral name |
 | 1 | `Unknown0C0` | `app/client/ui_avatar_cust.cpp:480` | untagged neutral name |
 | 1 | `Unknown_496AE0` | `app/client/ui_avatar_cust.cpp:487` | untagged neutral name |
@@ -8406,7 +8403,6 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown2C_0A` | `app/client/ui_avatr.cpp:874` | untagged neutral name |
 | 1 | `Unknown_5859A0` | `app/client/ui_avatr.cpp:875` | untagged neutral name |
 | 1 | `Unknown_55AE50` | `app/client/ui_avatr.cpp:880` | untagged neutral name |
-| 1 | `Unknown_Inline_231` | `app/client/ui_avatr.cpp:1008` | untagged neutral name |
 | 1 | `Unknown_5571D0` | `app/client/ui_avatr.cpp:1044` | untagged neutral name |
 | 1 | `Unknown_558060` | `app/client/ui_avatr.cpp:1062` | untagged neutral name |
 | 1 | `Unknown_5860B0` | `app/client/ui_avatr.cpp:1067` | untagged neutral name |
@@ -10519,8 +10515,9 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown_5B1C20` | `app/client/ui_manu.cpp:561` | untagged neutral name |
 | 1 | `Unknown_5B1ED0` | `app/client/ui_manu.cpp:574` | untagged neutral name |
 | 1 | `Unknown_5B2060` | `app/client/ui_manu.cpp:582` | untagged neutral name |
-| 1 | `Unknown_Manu_Raw_Field` | `app/client/ui_manu.cpp:644` | neutral (D10): auxdata.h's find through two inline layers (ui_analyze.cpp's form): out of line as the client in 0x5B5320 (0x5465C0 / 0x5466A0 / 0x546710 / 0x5B7130 / 0x5B6DB0), 0x5B4B10 (0x5466A0) and 0x5B2480 (0x5465C0) |
-| 1 | `Unknown_Manu_Raw` | `app/client/ui_manu.cpp:644` | untagged neutral name |
+| 1 | `Unknown_Manu_Raw_Field` | `app/client/ui_manu.cpp:644` | neutral: auxdata.h's find through one inline layer (the second, Unknown_Manu_Raw, was invented: removed, identical code, as ui_refinery.cpp); root the aux data root, name the field's name, n / r their copies: out of line as the client in 0x5B5320 (0x5465C0 / 0x5466A0 / 0x546710 / 0x5B7130 / 0x5B6DB0), 0x5B4B10 (0x5466A0) and 0x5B2480 (0x5465C0) |
+| 1 | `n` | `app/client/ui_manu.cpp:644` | neutral: parameter of Unknown_Manu_Raw_Field |
+| 1 | `r` | `app/client/ui_manu.cpp:644` | neutral: parameter of Unknown_Manu_Raw_Field |
 | 1 | `Unknown4E4` | `app/client/ui_manu.cpp:674` | untagged neutral name |
 | 1 | `Unknown_5B3260` | `app/client/ui_manu.cpp:686` | untagged neutral name |
 | 1 | `Unknown_5B4850` | `app/client/ui_manu.cpp:689` | untagged neutral name |
@@ -19011,7 +19008,8 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `anim` | `app/client/avatar.cpp:1775` | builder: the animation number of the tag |
 | 2 | `forward` | `app/client/avatar.cpp:3553` | inferred name for the X-axis/direction dot product |
 | 2 | `PlayerNLP` | `app/client/avatar.h:195` | PlayerNLP != 0 assert |
-| 2 | `on` | `app/client/avatar.h:215` | builder: parameter of Unknown_Inline_231 |
+| 2 | `Set_Head_Mode` | `app/client/avatar.h:215` | builder; was Unknown_Inline_231: inline (no thunk slot), sets IsHeadMode and +0x214 = true (the client pairs the two stores at seven sites: the tab switches 0x556B20 / 0x54DFE0 and 0x54BD30 inline it) |
+| 2 | `on` | `app/client/avatar.h:215` | builder: parameter of Set_Head_Mode |
 | 2 | `HeadSource` | `app/client/avatar.h:238` | '!HeadSource \|\| !BodyObj' assert |
 | 2 | `HeadObj` | `app/client/avatar.h:240` | '!HeadObj' assert (0x786370 sets hidden) |
 | 2 | `BodyObj` | `app/client/avatar.h:244` | '!HeadSource \|\| !BodyObj' assert (0x786370 / 0x7863E0) |
@@ -21890,6 +21888,8 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `AccountMenu` | `app/client/ui_login.h:41` | builder: the G_ASSERT's |
 | 2 | `tech_level` | `app/client/ui_manu.cpp:316` | builder: the FAIL_IF's |
 | 2 | `name` | `app/client/ui_manu.cpp:511` | builder |
+| 2 | `root` | `app/client/ui_manu.cpp:644` | builder: parameter of Unknown_Manu_Raw_Field |
+| 2 | `name` | `app/client/ui_manu.cpp:644` | builder: parameter of Unknown_Manu_Raw_Field |
 | 2 | `list` | `app/client/ui_manu.cpp:677` | builder |
 | 2 | `root` | `app/client/ui_manu.cpp:693` | builder: parameter of Unknown_Find_Set_List |
 | 2 | `name` | `app/client/ui_manu.cpp:693` | builder: parameter of Unknown_Find_Set_List |
@@ -21897,8 +21897,11 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `name` | `app/client/ui_manu.cpp:694` | builder: parameter of UIManuClass::Unknown_Find_Valid_List |
 | 2 | `name` | `app/client/ui_manu.cpp:701` | builder |
 | 2 | `name` | `app/client/ui_manu.cpp:701` | builder: parameter of name |
+| 2 | `validity` | `app/client/ui_manu.cpp:801` | builder: the 'Validity' field |
 | 2 | `valid` | `app/client/ui_manu.cpp:802` | builder |
 | 2 | `valid` | `app/client/ui_manu.cpp:802` | builder: parameter of valid |
+| 2 | `categories` | `app/client/ui_manu.cpp:893` | builder: the 'PrimaryCategories' field |
+| 2 | `categories` | `app/client/ui_manu.cpp:1119` | builder: the 'PrimaryCategories' field |
 | 2 | `cost` | `app/client/ui_manu.cpp:1454` | builder |
 | 2 | `negotiated` | `app/client/ui_manu.cpp:1455` | builder |
 | 2 | `min` | `app/client/ui_manu.cpp:1461` | builder |
@@ -21911,16 +21914,21 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `auxdata` | `app/client/ui_manu.cpp:1514` | builder: parameter of Get_Manufacture_Target_Name |
 | 2 | `client` | `app/client/ui_manu.cpp:1514` | builder: parameter of Get_Manufacture_Target_Name |
 | 2 | `target_item_auxdata_set` | `app/client/ui_manu.cpp:1520` | builder |
+| 2 | `validity` | `app/client/ui_manu.cpp:1564` | builder: the 'Validity' field |
 | 2 | `client` | `app/client/ui_manu.cpp:1568` | builder |
 | 2 | `item` | `app/client/ui_manu.cpp:1568` | builder |
 | 2 | `cost` | `app/client/ui_manu.cpp:1574` | builder |
 | 2 | `negotiated` | `app/client/ui_manu.cpp:1574` | builder: parameter of cost |
+| 2 | `minimum_field` | `app/client/ui_manu.cpp:1579` | builder; was min_f |
 | 2 | `min` | `app/client/ui_manu.cpp:1580` | builder |
 | 2 | `min` | `app/client/ui_manu.cpp:1580` | builder: parameter of min |
+| 2 | `maximum_field` | `app/client/ui_manu.cpp:1582` | builder; was max_f |
 | 2 | `max` | `app/client/ui_manu.cpp:1583` | builder |
 | 2 | `max` | `app/client/ui_manu.cpp:1583` | builder: parameter of max |
+| 2 | `expected_field` | `app/client/ui_manu.cpp:1585` | builder; was expected_f |
 | 2 | `expected` | `app/client/ui_manu.cpp:1586` | builder |
 | 2 | `expected` | `app/client/ui_manu.cpp:1586` | builder: parameter of expected |
+| 2 | `filter` | `app/client/ui_manu.cpp:1651` | builder: the 'TechLevelFilterBitfield' field |
 | 2 | `USER_INPUT` | `app/client/ui_manu.h:64` | builder: the asserts' |
 | 2 | `UI_CLOSED` | `app/client/ui_manu.h:70` | builder: the assert's |
 | 2 | `UIManuClass` | `app/client/ui_manu.h:77` | d24: class-from-file (D24) for app\client\ui_manu.cpp |
