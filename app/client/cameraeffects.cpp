@@ -79,7 +79,7 @@ CameraEffectsClass::CameraEffectsClass(MainViewClass *view, SpaceClientClass *cl
 }
 
 // a shake field of the ship's aux data (0x6E2CC0's four finds, one AuxDataName slot)
-static inline DeltaTemplateClass<float> *Get_Shake_Field(DeltaContainer *aux, const char *field) { AuxDataName name(field); return(Unknown_Find_Field<DeltaTemplateClass<float> >(aux, name)); }	// NAME 3 agree qwen+sonnet; was Unknown_Shake_Field: neutral (D10)
+
 static inline void Unknown_Wrap(float &v) { while (v > 12.0f) v -= 12.0f; while (v < -12.0f) v += 12.0f; } void Unknown_491550(float *x, float *y);	// 0x491550 (unknown_490900.cpp: the point snapped to whole device pixels)  // NAME 1: neutral (D10); Unknown_Wrap NAME 1 [v]: neutral (D10), 0x6E2CC0's two loops per axis (inline there)
 
 // (0x6E2CC0's camera move: the transform copied, Adjust_Translation by +0x18 with its Z cleared: the client's x87 order, d.X kept past d.Y's copy and Zt stored last; the per-axis wrap is an inline layer, the budget that keeps the four finds out of line)
@@ -96,22 +96,22 @@ void CameraEffectsClass::Unknown_34()
 	if (client && client->Get_Ship()) {
 		DeltaContainer *aux = (DeltaContainer *)client->Get_Ship()->AuxData;
 		if (aux) {
-			DeltaTemplateClass<float> *field = Get_Shake_Field(aux, "Shake.ForceX");
-			if (field && field->Is_Changed()) {
+			DeltaTemplateClass<float> *field = Unknown_Find_Changed_Field_By_String<DeltaTemplateClass<float> >(aux, "Shake.ForceX");	// NAME 2 builder: the Shake.Force* / Shake.Damage field (auxdata.h's finds by string)
+			if (field) {
 				Vector3 force;
 				force.X = field->Value;
 				force.Y = 0.0f;
 				force.Z = 0.0f;
-				field = Get_Shake_Field(aux, "Shake.ForceY");
-				if (field && field->Is_Valid()) force.Y = field->Value;
-				field = Get_Shake_Field(aux, "Shake.ForceZ");
-				if (field && field->Is_Valid()) force.Z = field->Value;
+				field = Unknown_Find_Set_Field_By_String<DeltaTemplateClass<float> >(aux, "Shake.ForceY");
+				if (field) force.Y = field->Value;
+				field = Unknown_Find_Set_Field_By_String<DeltaTemplateClass<float> >(aux, "Shake.ForceZ");
+				if (field) force.Z = field->Value;
 				if (force.Y + force.X + force.Z != 0.0) {
 					new UnknownAFFE64Class(this, force);
 				}
 			}
-			field = Get_Shake_Field(aux, "Shake.Damage");
-			if (field && field->Is_Changed()) {
+			field = Unknown_Find_Changed_Field_By_String<DeltaTemplateClass<float> >(aux, "Shake.Damage");
+			if (field) {
 				float damage = field->Value;
 				new UnknownAFFE84Class(this, damage);
 			}

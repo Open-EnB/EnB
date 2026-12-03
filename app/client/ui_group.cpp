@@ -219,8 +219,8 @@ void UIGroupUnknownE8Class::Unknown_592BB0()
 	Unknown30 = 0;
 }
 
-// auxdata.h's find through one more inline level: the client calls it out of line here (0x5927E0)
-template<class C> inline C *Unknown_Group_Find(DeltaContainer *root, const AuxDataName &name) { return(Unknown_Find_Field<C>(root, name)); }  // NAME 1: neutral (D10)
+
+
 
 // 0x592C50
 // NOT EXACT: register / frame (residue 3: the client keeps one temporary's slot for all five Create_NEW results and compares group / ChangeState with the zero in ebx; ours gives the loop's its own slot and tests)
@@ -235,8 +235,8 @@ void UIGroupUnknownE8Class::Build_Formation_Model()
 		FormationModel->Set_Hidden(1);
 		return;
 	}
-	DeltaGroupInfoClass *group = Unknown_Group_Find<DeltaGroupInfoClass>(aux, "GroupInfo");
-	if (group && group->Is_Valid()) { int formation = 0;	// NAME 2 builder [formation 2]
+	DeltaGroupInfoClass *group = Unknown_Find_Set_Field<DeltaGroupInfoClass>(aux, "GroupInfo");	// NAME 2 builder: the set GroupInfo field (auxdata.h's set find: the find out of line, 0x5927E0, as the client)
+	if (group) { int formation = 0;	// NAME 2 builder [formation 2]
 		if (group->Formation.Value) {
 			const char *name = group->FormationName.String;
 			if (!stricmp(name, "Slot Back")) {
