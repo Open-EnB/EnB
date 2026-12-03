@@ -9,8 +9,8 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 |---|---|---|---|
 | 5 | the client names it (a string, RTTI, an assert, `__FILE__`, the thunk order) | 1810 | 661 |
 | 4 | unused | 0 | 0 |
-| 3 | two models agree, and the name follows the conventions | 6318 | 0 |
-| 2 | one namer's description of what it is or does | 6947 | 3221 |
+| 3 | two models agree, and the name follows the conventions | 6320 | 0 |
+| 2 | one namer's description of what it is or does | 6953 | 3221 |
 | 1 | does not describe: a placeholder, a filler name (untagged declarations score 1 too: declcensus.py) | 18761 | 5210 |
 
 ## For review (score 3 and below)
@@ -17341,7 +17341,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `DeltaDerivedItemArrayClass` | `app/shared/auxdata/delta_item_array.h:72` | neutral (no client name) |
 | 1 | `UnknownGlobal` | `app/shared/auxdata/delta_money.cpp:24` | neutral |
 | 1 | `Unknown04` | `app/shared/auxdata/delta_money.cpp:30` | untagged neutral name |
-| 1 | `Unknown_00` | `app/shared/auxdata/delta_money.cpp:37` | neutral |
+| 1 | `Unknown_00` | `app/shared/auxdata/delta_money.cpp:52` | neutral |
 | 1 | `delta_money.h` | `app/shared/auxdata/delta_money.h:5` | provisional file name (the specialisation's members are delta_money.cpp's) |
 | 1 | `Unknown_00` | `app/shared/auxdata/delta_money.h:30` | untagged neutral name |
 | 1 | `UnknownGlobal` | `app/shared/auxdata/delta_money.h:40` | untagged neutral name |
@@ -24417,7 +24417,13 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `value` | `app/shared/auxdata/delta_money.cpp:35` | builder: parameter of Set_Value |
 | 2 | `this` | `app/shared/auxdata/delta_money.cpp:36` | builder |
 | 2 | `that` | `app/shared/auxdata/delta_money.cpp:36` | builder: parameter of this |
-| 2 | `visitor` | `app/shared/auxdata/delta_money.cpp:37` | builder: parameter of Unknown_00 |
+| 2 | `DeltaValueAccessorClass` | `app/shared/auxdata/delta_money.cpp:44` | builder |
+| 2 | `owner` | `app/shared/auxdata/delta_money.cpp:44` | builder: parameter of DeltaValueAccessorClass |
+| 2 | `Get` | `app/shared/auxdata/delta_money.cpp:45` | builder: KVAccessorClass's slot, the owner's value |
+| 2 | `Set` | `app/shared/auxdata/delta_money.cpp:46` | builder: KVAccessorClass's slot |
+| 2 | `value` | `app/shared/auxdata/delta_money.cpp:46` | builder: parameter of Set |
+| 2 | `Clone` | `app/shared/auxdata/delta_money.cpp:47` | builder: KVAccessorClass's slot |
+| 2 | `visitor` | `app/shared/auxdata/delta_money.cpp:52` | builder: parameter of Unknown_00 |
 | 2 | `Read` | `app/shared/auxdata/delta_money.cpp:65` | builder |
 | 2 | `buf` | `app/shared/auxdata/delta_money.cpp:65` | builder: parameter of Read |
 | 2 | `Write` | `app/shared/auxdata/delta_money.cpp:83` | builder |
@@ -31162,6 +31168,8 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 3 | `CurrentValue` | `app/shared/auxdata/delta_interpolator.h:65` | agree qwen+sonnet; was LastValue: after the assert's LastTime |
 | 3 | `DeltaItemArrayClass` | `app/shared/auxdata/delta_item_array.h:25` | agree qwen+sonnet: (2 d24) / by convention (D24) from the client's file delta_item_array.h |
 | 3 | `DeltaItemArrayClass` | `app/shared/auxdata/delta_item_array.h:49` | agree qwen+sonnet |
+| 3 | `DeltaValueAccessorClass` | `app/shared/auxdata/delta_money.cpp:41` | agree qwen+sonnet; was DeltaTemplateAccessorClass: describes what it does |
+| 3 | `Owner` | `app/shared/auxdata/delta_money.cpp:49` | agree qwen+sonnet: describes what it does |
 | 3 | `Owner` | `app/shared/auxdata/delta_string.cpp:157` | agree qwen+sonnet: describes what it does |
 | 3 | `Set_Value` | `app/shared/auxdata/delta_template.h:39` | agree qwen+sonnet: describes what it does |
 | 3 | `Value` | `app/shared/auxdata/delta_template.h:47` | agree qwen+sonnet: describes what it does |
