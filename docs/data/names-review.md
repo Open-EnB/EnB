@@ -9,9 +9,9 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 |---|---|---|---|
 | 5 | the client names it (a string, RTTI, an assert, `__FILE__`, the thunk order) | 1548 | 658 |
 | 4 | unused | 0 | 0 |
-| 3 | two models agree, and the name follows the conventions | 6337 | 0 |
-| 2 | one namer's description of what it is or does | 6543 | 3226 |
-| 1 | does not describe: a placeholder, a filler name (untagged declarations score 1 too: declcensus.py) | 18786 | 5250 |
+| 3 | two models agree, and the name follows the conventions | 6336 | 0 |
+| 2 | one namer's description of what it is or does | 6552 | 3226 |
+| 1 | does not describe: a placeholder, a filler name (untagged declarations score 1 too: declcensus.py) | 18786 | 5247 |
 
 ## For review (score 3 and below)
 
@@ -12803,7 +12803,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `UnknownD4` | `app/client/ui_shard.h:57` | untagged neutral name |
 | 1 | `UnknownD5` | `app/client/ui_shard.h:58` | untagged neutral name |
 | 1 | `UnknownE8` | `app/client/ui_shard.h:60` | untagged neutral name |
-| 1 | `UIShipCust_Find_Changed` | `app/client/ui_ship_cust.cpp:109` | neutral: neutral (D10): as ui_avatar_cust.cpp's |
+| 1 | `UIShipCust_Find_Changed` | `app/client/ui_ship_cust.cpp:109` | neutral: neutral (D10): as ui_avatar_cust.cpp's; device (D302): inline-helper, holds 0x61E8E0 |
 | 1 | `n` | `app/client/ui_ship_cust.cpp:109` | neutral: parameter of UIShipCust_Find_Changed |
 | 1 | `t` | `app/client/ui_ship_cust.cpp:109` | neutral: parameter of UIShipCust_Find_Changed |
 | 1 | `Unknown_Find_Field` | `app/client/ui_ship_cust.cpp:109` | untagged neutral name |
@@ -12867,8 +12867,10 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown_AF77B4` | `app/client/ui_ship_cust.cpp:622` | neutral (D10); three .rdata 1.0f 0xAF77B4 / 0xAF77B8 / 0xAF77BC read only by 0x61A4D0 (fld, fchs for the negatives): named statics, one per axis |
 | 1 | `Unknown_AF77B8` | `app/client/ui_ship_cust.cpp:623` | neutral (D10) |
 | 1 | `Unknown_AF77BC` | `app/client/ui_ship_cust.cpp:624` | neutral (D10) |
-| 1 | `Is_Pressed` | `app/client/ui_ship_cust.cpp:626` | neutral (D10) |
-| 1 | `Is_Pressed_Id` | `app/client/ui_ship_cust.cpp:626` | neutral (D10) |
+| 1 | `Is_Pressed` | `app/client/ui_ship_cust.cpp:626` | neutral: neutral (D10); device (D302): inline-helper, holds 0x61A4D0 0x6209D0 |
+| 1 | `Is_Pressed` | `app/client/ui_ship_cust.cpp:626` | neutral: parameter of Is_Pressed |
+| 1 | `Is_Pressed_Id` | `app/client/ui_ship_cust.cpp:626` | neutral: parameter of Is_Pressed |
+| 1 | `g` | `app/client/ui_ship_cust.cpp:626` | neutral: parameter of Is_Pressed |
 | 1 | `Unknown_BE5F24` | `app/client/ui_ship_cust.cpp:626` | untagged neutral name |
 | 1 | `Unknown_BE5F28` | `app/client/ui_ship_cust.cpp:626` | untagged neutral name |
 | 1 | `Unknown_61BC50` | `app/client/ui_ship_cust.cpp:698` | untagged neutral name |
@@ -13054,10 +13056,8 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown_AF794C` | `app/client/ui_shipcust.cpp:1141` | neutral (D10); three .rdata 1.0f 0xAF794C / 0xAF7950 / 0xAF7954 read only by 0x624270 (fld, fchs for the negatives): named statics, one per axis, as ui_ship_cust.cpp's 0x61A4D0 |
 | 1 | `Unknown_AF7950` | `app/client/ui_shipcust.cpp:1142` | neutral (D10) |
 | 1 | `Unknown_AF7954` | `app/client/ui_shipcust.cpp:1143` | neutral (D10) |
-| 1 | `Set_Float` | `app/client/ui_shipcust.cpp:1144` | neutral (D10) |
-| 1 | `Unknown_BE5F24` | `app/client/ui_shipcust.cpp:1145` | untagged neutral name |
-| 1 | `Unknown_BE5F28` | `app/client/ui_shipcust.cpp:1145` | untagged neutral name |
-| 1 | `Copy_Desc` | `app/client/ui_shipcust.cpp:1146` | neutral: neutral (D10); Set_Decal is a layer of its own (0x624270 stores Selected_Decal before it loads CharacterView) |
+| 1 | `Set_Float` | `app/client/ui_shipcust.cpp:1144` | neutral: Set_Float, neutral (D10); device (D302): inline-helper, holds 0x624270 |
+| 1 | `Copy_Desc` | `app/client/ui_shipcust.cpp:1146` | neutral: neutral (D10); Set_Decal is a layer of its own (0x624270 stores Selected_Decal before it loads CharacterView); device (D302): inline-helper, holds 0x624270 0x55D8A0 |
 | 1 | `Copy_Desc` | `app/client/ui_shipcust.cpp:1146` | neutral: parameter of Copy_Desc |
 | 1 | `Set_Decal` | `app/client/ui_shipcust.cpp:1146` | neutral: parameter of Copy_Desc |
 | 1 | `d` | `app/client/ui_shipcust.cpp:1146` | neutral: parameter of Copy_Desc |
@@ -22352,15 +22352,24 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `SortedGalaxies` | `app/client/ui_shard.h:59` | builder: the FAIL_IF's |
 | 2 | `root` | `app/client/ui_ship_cust.cpp:109` | builder: parameter of UIShipCust_Find_Changed |
 | 2 | `name` | `app/client/ui_ship_cust.cpp:109` | builder: parameter of UIShipCust_Find_Changed |
+| 2 | `dst` | `app/client/ui_ship_cust.cpp:625` | builder: parameter of Set_Float |
+| 2 | `value` | `app/client/ui_ship_cust.cpp:625` | builder: parameter of Set_Float |
+| 2 | `gadget` | `app/client/ui_ship_cust.cpp:626` | builder: parameter of Is_Pressed |
+| 2 | `m` | `app/client/ui_ship_cust.cpp:626` | builder: parameter of Is_Pressed |
+| 2 | `k` | `app/client/ui_ship_cust.cpp:626` | builder: parameter of Is_Pressed |
+| 2 | `found` | `app/client/ui_ship_cust.cpp:1156` | builder: device (D302): dead-store, holds 0x61BAC0; set, never read (D130): as ui_shipcust.cpp's 0x6259C0, its weight keeps 0x61BAC0, which inlines this loop, calling _Inc out of line as the client does |
 | 2 | `money` | `app/client/ui_ship_cust.cpp:2047` | builder |
 | 2 | `StarbaseShipCustomizeInterface` | `app/client/ui_ship_cust.h:47` | builder: the client's RTTI (0xB89BB0, among this file's strings: SignalBaseClass::MemberCallback<GadgetClass,StarbaseShipCustomizeInterface,...>, the FlashingGadgetEvent handler's) |
 | 2 | `Process_Input` | `app/client/ui_ship_cust.h:54` | d24: InterfaceClass's / override of the NAME 5 virtual |
 | 2 | `event` | `app/client/ui_ship_cust.h:88` | builder: the FAIL_IFs' |
 | 2 | `gadget` | `app/client/ui_ship_cust.h:88` | builder: the FAIL_IFs' |
 | 2 | `ColorSliderTexture` | `app/client/ui_ship_cust.h:109` | builder: 0x61B760's G_ASSERT (l.1108) |
+| 2 | `dst` | `app/client/ui_shipcust.cpp:1144` | builder: parameter of Set_Float |
+| 2 | `value` | `app/client/ui_shipcust.cpp:1144` | builder: parameter of Set_Float |
 | 2 | `dst` | `app/client/ui_shipcust.cpp:1146` | builder: parameter of Copy_Desc |
 | 2 | `src` | `app/client/ui_shipcust.cpp:1146` | builder: parameter of Copy_Desc |
 | 2 | `index` | `app/client/ui_shipcust.cpp:1146` | builder: parameter of Copy_Desc |
+| 2 | `found` | `app/client/ui_shipcust.cpp:1655` | builder: device (D302): dead-store, holds 0x6257A0; set, never read (D130): its weight keeps 0x6257A0, which inlines this loop, calling _Inc out of line as the client does |
 | 2 | `gadget` | `app/client/ui_shipcust.cpp:1940` | builder |
 | 2 | `gadget` | `app/client/ui_shipcust.cpp:1983` | builder |
 | 2 | `environmentmapmanager` | `app/client/ui_shipcust.h:34` | builder: the assert's |
@@ -29151,7 +29160,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 3 | `NarratorOutroRunning` | `app/client/ui_shard.h:56` | agree qwen+sonnet; was UnknownD3 |
 | 3 | `HullStyleNames` | `app/client/ui_ship_cust.cpp:95` | agree qwen+sonnet; was Unknown_B894C0: neutral (D10) |
 | 3 | `WingStyleNames` | `app/client/ui_ship_cust.cpp:96` | agree qwen+sonnet; was Unknown_B894CC: neutral (D10) |
-| 3 | `Set_Float` | `app/client/ui_ship_cust.cpp:625` | agree qwen+sonnet: neutral (D10) |
+| 3 | `Set_Float` | `app/client/ui_ship_cust.cpp:625` | agree qwen+sonnet: neutral (D10); device (D302): inline-helper, holds 0x61A4D0 0x6209D0 |
 | 3 | `uv` | `app/client/ui_ship_cust.cpp:861` | agree qwen+sonnet |
 | 3 | `id` | `app/client/ui_ship_cust.cpp:2024` | agree qwen+sonnet |
 | 3 | `id` | `app/client/ui_ship_cust.cpp:2037` | agree qwen+sonnet |
@@ -29189,7 +29198,6 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 3 | `Page_Files` | `app/client/ui_shipcust.cpp:125` | agree qwen+sonnet; was Unknown_B89C60: neutral (D10) |
 | 3 | `Hull_Style_Names` | `app/client/ui_shipcust.cpp:126` | agree qwen+sonnet; was Unknown_B89C80: neutral (D10) |
 | 3 | `Wing_Style_Names` | `app/client/ui_shipcust.cpp:127` | agree qwen+sonnet; was Unknown_B89C8C: neutral (D10) |
-| 3 | `Is_Pressed` | `app/client/ui_shipcust.cpp:1145` | agree qwen+sonnet: neutral (D10) |
 | 3 | `uv` | `app/client/ui_shipcust.cpp:1388` | agree qwen+sonnet |
 | 3 | `color` | `app/client/ui_shipcust.cpp:1390` | agree qwen+sonnet |
 | 3 | `uv` | `app/client/ui_shipcust.cpp:1934` | agree qwen+sonnet |
