@@ -1,0 +1,61 @@
+ControlKeysManager::Load_Key_Definitions 0x71B1F0 (app/client/control_keys_manager.cpp), F7 (Fable high), 2026-12-03 day.
+13 trybatch batches, about 440 forms; variant files .work/run-2026-12-03-day/F7/v1.py .. v13.py (tb.sh N runs one and prints
+the inline-decision profile; apply.py VFILE FORM writes a form into the worktree).
+
+EXACT (res 0, raw 0; verify: +0x71B1F0, 0 lost), no dead read, no device:
+  INISection *section = list.First_Valid();          // one loop variable (was next_section + a section copy)
+  while (section) {
+      ...
+      const char *section_name = section->Section;
+      section = section->Next_Valid();
+      ...
+      if (it != contexts.end())                       // no braces on the if / else (was { } on both)
+          context = it->second;
+      else
+          G_ASSERT(false && "Context is not valid");
+      ...
+      _KeyDefinitions[def_ptr->Name] = def_ptr;
+      sim.DefPtr = &*def_ptr; psw.DefPtr = &*def_ptr;  // operator* (was def_ptr.get() twice)
+
+What the batches measured (inlineprof letters as in fable_2026-12-02.txt: M hash_map(), P pair ctor, F First_Valid,
+N Next_Valid, H ??_H, s size, i insert, e erase, R resize; a letter = called out of line; CLIENT MPPFFHssiseHssiseNssiseR):
+
+The decisions sit on one ladder of "units" spent by the function's inline expansions (anywhere before the final resizes):
+  2    MPFNHssiseHssiseNsiseHssise
+  2.5  MPFNHssiseHssiseNssisessise
+  3    MPFFHssiseHssiseNssiseR         (key through get()->Name; the map held as a member of the layer struct)
+  4    MPPFHssiseHssiseNssiseR         (the tree before this round, res 5)
+  5    MPPFHssiseHssiseNssiseHssise
+  6    MPPFNHssiseHssiseNsiseHssise    (also: tree + one dead size())
+  7    MPPFNHssiseHssiseNssisessise
+  8    MPPFFHssiseHssiseNssiseR        = the client (also: tree + two dead size(), F1's diagnostic)
+The tail pattern is periodic (F..R, F..Hssise, FN, FN, FF..R) and the P count rises once per period, which is why F1 saw
+"one dead read wrong, two right, three wrong". Unit costs measured: auto_ptr::get() 1, operator-> written def_ptr-> 2 at the
+key, operator* (&*def_ptr) 2, the one-variable loop +1 against the two-variable one, the context if / else without its two
+brace pairs +1 (one pair alone: nothing), a dead vector size() / empty() statement 2, an empty block {} -0.5 (two = one unit
+down; { break; } on the three break recoveries -1.5), empty statements nothing. The tree was at 4; the client is at 8;
+without &* the natural shapes reach 6 (get() get() + one variable + no braces), with one &* 7 (res 40), with two 8.
+
+Off the ladder (the head reaches FF but another site moves, res 30 and more): an inline accessor nested in a call's
+argument (ControlKeyDefStruct::Get_Name() for the key, a DefPtr setter, a KeyMappingStruct key accessor at one site:
+MPPFFHssiseHssiseNsiseR; two sites: MPPPFN...), the iterator declared apart from its find, a converting constructor plus
+the key struct's own operator= (MPPPFF..., and 8 to 14 of the file's exact functions lost), operator=(KernelEventClass)
+through a Set helper / the constructor / KernelEventClass accessors (code changes), explicit std::string(...) arguments in
+the new expression (the client's decisions, but 5 rows of scheduling at 0x71B698: `or [esp+18h], 4` split in three).
+No effect: the layer struct's shapes (class, typedef base, inline ctor / dtor, a function-local class), statement merges
+(one declaration for psw / sim or the three buffers, comma stores), for (; x; ) loop head, unsigned count, ++_NumKeyDefs,
+(*it).second, !(it == end), (*def_ptr).Name, &(*def_ptr), section_name[0], key_str[0] == 0.
+Not possible: the whole body in an inline layer (too large to inline: the wrapper calls it); without the layer struct
+(plain hash_map local) every decision but M is the client's (PPFFH..., res 48), so the layer is what the budget sees
+as extra; the layer itself is real: its destructor 0x71BCE0 is emitted among the non-template inlines (after
+GenericNode::Next_Valid 0x71BC90 and GenericList::First_Valid 0x71BCC0, before ??_FControlKeyStruct 0x71BD70), the
+constructor 0x71DCE0 among the templates (hash_map() itself).
+No orphan assert string in the object's literals (0xB94930-0xB94CC8 dumped: only 4-byte zero gaps), so no compiled-out
+FAIL_IF / G_ASSERT stands behind the two size() expansions (agrees with FM, C29).
+The file's other auto_ptr reads (get() in Add_Keys_To_List, Remove_Keys_From_List, Load_Keys, Reset_Keys) are exact
+written either way (get() or &*): they do not tell which the author used.
+
+First_Valid: the same form explains it. GenericList::First_Valid 0x71BCC0 is called at both sites (the section line and
+inside Get_Valid_Count) because the function is at unit 8 of the ladder; 0x71BCC0 and 0x71BC90 have no other cause
+(the client's other Get_Section_List().First_Valid() users inline it; the only other callers of 0x71BCC0 are
+ClientClass::~ClientClass, 0x745750, 0x74BFB0 and Movie3DSoundClass::~Movie3DSoundClass).
