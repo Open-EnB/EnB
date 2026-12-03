@@ -1,0 +1,136 @@
+{
+  "format": "claim428-source-replay-v1",
+  "base_revision": "50d8be68fc973b82d0f203d55c2e161ef3431c2c",
+  "coverage": "Actual source-only inputs and measurements. Diagnostics explicitly alter behavior or runtime calls and are never reconstruction candidates. No binary or retail listing included.",
+  "records": [
+    {
+      "name": "r71_native_traits_length_argument",
+      "classification": "changed-source-hypothesis",
+      "hypothesis": "Spell the actual native assign(ptr,length) input using the exact existing std::char_traits<char>::length operation from XSTRING assign(ptr), uniformly for13 selected literal copies. r16 instead called raw strlen directly; IOSFWD char_traits<char>::length is the real intervening inline function and still calls strlen/retains retail SCAS. This is an existing required argument operation, not a constant-length substitution or invented wrapper. The measured assign(ptr) index155 did not improve baseline153, so no reduced-index claim follows; test actual expansion/prefix and cleanup without assuming a budget counter. Initial channel and dynamic /rad assignment remain unchanged. Reject any surviving call/copy/slot/EH/runtime difference; no per-site or helper-depth sweep.",
+      "inputs": [
+        {
+          "path": "app/client/sclient.cpp",
+          "base_sha256": "c59b6ff420291229fc833cf0a170b44ff5a60de7c210bf29ff8222355c5da2b6",
+          "input_sha256": "b05859ff86d433f62f2389c88193589e2cef18837b6ec8efb2ca44ca7bb7437b",
+          "edits": [
+            {
+              "start": 74419,
+              "end": 74484,
+              "text": "\t\tif (options->Get_Bool(\"Channel_General\")) channel.assign(\"General\", std::char_traits<char>::length(\"General\"));\n",
+              "old": "\t\tif (options->Get_Bool(\"Channel_General\")) channel = \"General\";\n"
+            },
+            {
+              "start": 74584,
+              "end": 74641,
+              "text": "\t\tif (options->Get_Bool(\"Channel_OOC\")) channel.assign(\"OOC\", std::char_traits<char>::length(\"OOC\"));\n",
+              "old": "\t\tif (options->Get_Bool(\"Channel_OOC\")) channel = \"OOC\";\n"
+            },
+            {
+              "start": 74741,
+              "end": 74804,
+              "text": "\t\tif (options->Get_Bool(\"Channel_Market\")) channel.assign(\"Market\", std::char_traits<char>::length(\"Market\"));\n",
+              "old": "\t\tif (options->Get_Bool(\"Channel_Market\")) channel = \"Market\";\n"
+            },
+            {
+              "start": 74904,
+              "end": 74972,
+              "text": "\t\tif (options->Get_Bool(\"Channel_Newbie\")) channel.assign(\"New Players\", std::char_traits<char>::length(\"New Players\"));\n",
+              "old": "\t\tif (options->Get_Bool(\"Channel_Newbie\")) channel = \"New Players\";\n"
+            },
+            {
+              "start": 75072,
+              "end": 75137,
+              "text": "\t\tif (options->Get_Bool(\"Channel_Jenquai\")) channel.assign(\"Jenquai\", std::char_traits<char>::length(\"Jenquai\"));\n",
+              "old": "\t\tif (options->Get_Bool(\"Channel_Jenquai\")) channel = \"Jenquai\";\n"
+            },
+            {
+              "start": 75237,
+              "end": 75300,
+              "text": "\t\tif (options->Get_Bool(\"Channel_Terran\")) channel.assign(\"Terran\", std::char_traits<char>::length(\"Terran\"));\n",
+              "old": "\t\tif (options->Get_Bool(\"Channel_Terran\")) channel = \"Terran\";\n"
+            },
+            {
+              "start": 75400,
+              "end": 75463,
+              "text": "\t\tif (options->Get_Bool(\"Channel_Progen\")) channel.assign(\"Progen\", std::char_traits<char>::length(\"Progen\"));\n",
+              "old": "\t\tif (options->Get_Bool(\"Channel_Progen\")) channel = \"Progen\";\n"
+            },
+            {
+              "start": 75563,
+              "end": 75632,
+              "text": "\t\tif (options->Get_Bool(\"Channel_Explorers\")) channel.assign(\"Explorers\", std::char_traits<char>::length(\"Explorers\"));\n",
+              "old": "\t\tif (options->Get_Bool(\"Channel_Explorers\")) channel = \"Explorers\";\n"
+            },
+            {
+              "start": 75732,
+              "end": 75799,
+              "text": "\t\tif (options->Get_Bool(\"Channel_Traders\")) channel.assign(\"Tradesmen\", std::char_traits<char>::length(\"Tradesmen\"));\n",
+              "old": "\t\tif (options->Get_Bool(\"Channel_Traders\")) channel = \"Tradesmen\";\n"
+            },
+            {
+              "start": 75899,
+              "end": 75966,
+              "text": "\t\tif (options->Get_Bool(\"Channel_Warriors\")) channel.assign(\"Warriors\", std::char_traits<char>::length(\"Warriors\"));\n",
+              "old": "\t\tif (options->Get_Bool(\"Channel_Warriors\")) channel = \"Warriors\";\n"
+            },
+            {
+              "start": 76066,
+              "end": 76135,
+              "text": "\t\tif (options->Get_Bool(\"Channel_Sentinels\")) channel.assign(\"Sentinels\", std::char_traits<char>::length(\"Sentinels\"));\n",
+              "old": "\t\tif (options->Get_Bool(\"Channel_Sentinels\")) channel = \"Sentinels\";\n"
+            },
+            {
+              "start": 76235,
+              "end": 76304,
+              "text": "\t\tif (options->Get_Bool(\"Channel_Defenders\")) channel.assign(\"Defenders\", std::char_traits<char>::length(\"Defenders\"));\n",
+              "old": "\t\tif (options->Get_Bool(\"Channel_Defenders\")) channel = \"Defenders\";\n"
+            },
+            {
+              "start": 76404,
+              "end": 76473,
+              "text": "\t\tif (options->Get_Bool(\"Channel_Enforcers\")) channel.assign(\"Enforcers\", std::char_traits<char>::length(\"Enforcers\"));\n",
+              "old": "\t\tif (options->Get_Bool(\"Channel_Enforcers\")) channel = \"Enforcers\";\n"
+            }
+          ]
+        }
+      ],
+      "measurement": {
+        "symbol": "SpaceClientClass::Unknown_749ED0",
+        "mangled": "?Unknown_749ED0@SpaceClientClass@@QAE_NPBD@Z",
+        "address": "0x749ED0",
+        "ours": 736,
+        "client": 818,
+        "residue": 222,
+        "residue_regs": 130,
+        "residue_raw": 267,
+        "tables": [],
+        "branch": {
+          "bytes": [
+            2383,
+            2634
+          ],
+          "size": 2,
+          "target": 8
+        },
+        "class": "inline-budget",
+        "reason": "68 calls in ours, 71 in the client; called only in ours: ?assign@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAEAAV12@PBDI@Z; 2 callees only in the client: ?_Eos@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@AAEXI@Z",
+        "frame": [
+          "0x298",
+          false,
+          true
+        ],
+        "frame_client": [
+          "0x29c",
+          false,
+          true
+        ],
+        "masked_sha256": "457e8caf79e20243f22c58cf8158f6fb9be650d0cb0390d6bcbcc2bb375b0dcb",
+        "raw_normalized_sha256": "c4f70ac54682fc098ff1f4202f261a756c642bd18ba3dc973af47e8fe0df237e",
+        "code_sha256": "c1d0878df7d1a6fe911cfd6823dde05201bbb4fbd88a407baa4c698d62d0362b"
+      },
+      "pair_count": 614,
+      "pairs_gained": [],
+      "pairs_lost": []
+    }
+  ]
+}

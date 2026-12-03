@@ -1,0 +1,151 @@
+{
+  "format": "claim428-source-replay-v1",
+  "base_revision": "50d8be68fc973b82d0f203d55c2e161ef3431c2c",
+  "coverage": "Actual source-only inputs and measurements. Diagnostics explicitly alter behavior or runtime calls and are never reconstruction candidates. No binary or retail listing included.",
+  "records": [
+    {
+      "name": "r11_resolve_output_reference",
+      "classification": "changed-source-hypothesis",
+      "hypothesis": "Factor the entire actual channel-selection operation into a meaningful inline resolver with existing validity/monitoring results; compare real returned-string construction/RVO with caller-owned output-reference lifetime. Preserve options read and reporting order. Reject added copies/refcounts/EH or an outlined resolver; no forced inlining.",
+      "inputs": [
+        {
+          "path": "app/client/sclient.cpp",
+          "base_sha256": "c59b6ff420291229fc833cf0a170b44ff5a60de7c210bf29ff8222355c5da2b6",
+          "input_sha256": "ef8dca79a2c39131b6545676b94ec0a4b88f61303d07206507b7aea2955853e6",
+          "edits": [
+            {
+              "start": 73154,
+              "end": 73155,
+              "text": "static inline void Unknown_Resolve_Channel(OptionManagerClass *options, SpaceClientClass *client, const char *text, std::string &channel, bool &valid, bool &monitoring) { if (strncmp(text, \"/gen\", 4) == 0) { if (text[4] != '\\0' && text[4] != ' ') goto invalid; if (options->Get_Bool(\"Channel_General\")) channel = \"General\"; } else if (strncmp(text, \"/ooc\", 4) == 0) { if (text[4] != '\\0' && text[4] != ' ') goto invalid; if (options->Get_Bool(\"Channel_OOC\")) channel = \"OOC\"; } else if (strncmp(text, \"/mkt\", 4) == 0) { if (text[4] != '\\0' && text[4] != ' ') goto invalid; if (options->Get_Bool(\"Channel_Market\")) channel = \"Market\"; } else if (strncmp(text, \"/new\", 4) == 0) { if (text[4] != '\\0' && text[4] != ' ') goto invalid; if (options->Get_Bool(\"Channel_Newbie\")) channel = \"New Players\"; } else if (strncmp(text, \"/jen\", 4) == 0) { if (text[4] != '\\0' && text[4] != ' ') goto invalid; if (options->Get_Bool(\"Channel_Jenquai\")) channel = \"Jenquai\"; } else if (strncmp(text, \"/ter\", 4) == 0) { if (text[4] != '\\0' && text[4] != ' ') goto invalid; if (options->Get_Bool(\"Channel_Terran\")) channel = \"Terran\"; } else if (strncmp(text, \"/pro\", 4) == 0) { if (text[4] != '\\0' && text[4] != ' ') goto invalid; if (options->Get_Bool(\"Channel_Progen\")) channel = \"Progen\"; } else if (strncmp(text, \"/exp\", 4) == 0) { if (text[4] != '\\0' && text[4] != ' ') goto invalid; if (options->Get_Bool(\"Channel_Explorers\")) channel = \"Explorers\"; } else if (strncmp(text, \"/tra\", 4) == 0) { if (text[4] != '\\0' && text[4] != ' ') goto invalid; if (options->Get_Bool(\"Channel_Traders\")) channel = \"Tradesmen\"; } else if (strncmp(text, \"/war\", 4) == 0) { if (text[4] != '\\0' && text[4] != ' ') goto invalid; if (options->Get_Bool(\"Channel_Warriors\")) channel = \"Warriors\"; } else if (strncmp(text, \"/sen\", 4) == 0) { if (text[4] != '\\0' && text[4] != ' ') goto invalid; if (options->Get_Bool(\"Channel_Sentinels\")) channel = \"Sentinels\"; } else if (strncmp(text, \"/def\", 4) == 0) { if (text[4] != '\\0' && text[4] != ' ') goto invalid; if (options->Get_Bool(\"Channel_Defenders\")) channel = \"Defenders\"; } else if (strncmp(text, \"/enf\", 4) == 0) { if (text[4] != '\\0' && text[4] != ' ') goto invalid; if (options->Get_Bool(\"Channel_Enforcers\")) channel = \"Enforcers\"; } else { valid = false; } if (valid) { if (channel.length() == 0) { client->Unknown_74D990(0x11, \"Not monitoring that channel.\", 0); monitoring = false; } } else if (strncmp(text, \"/rad\", 4) == 0 && (text[4] == '\\0' || text[4] == ' ')) { channel = client->ChatPanel->Unknown_5682C0(); if (channel.length() == 0) { client->Unknown_74D990(0x11, \"Not monitoring a private channel.\", 0); monitoring = false; } valid = true; } return; invalid: valid = false; return; }\n",
+              "old": "\n"
+            },
+            {
+              "start": 74326,
+              "end": 76902,
+              "text": "\tUnknown_Resolve_Channel(options, this, text, channel, valid, monitoring);\n",
+              "old": "\tif (strncmp(text, \"/gen\", 4) == 0) {\n\t\tif (text[4] != '\\0' && text[4] != ' ') goto invalid;\n\t\tif (options->Get_Bool(\"Channel_General\")) channel = \"General\";\n\t} else if (strncmp(text, \"/ooc\", 4) == 0) {\n\t\tif (text[4] != '\\0' && text[4] != ' ') goto invalid;\n\t\tif (options->Get_Bool(\"Channel_OOC\")) channel = \"OOC\";\n\t} else if (strncmp(text, \"/mkt\", 4) == 0) {\n\t\tif (text[4] != '\\0' && text[4] != ' ') goto invalid;\n\t\tif (options->Get_Bool(\"Channel_Market\")) channel = \"Market\";\n\t} else if (strncmp(text, \"/new\", 4) == 0) {\n\t\tif (text[4] != '\\0' && text[4] != ' ') goto invalid;\n\t\tif (options->Get_Bool(\"Channel_Newbie\")) channel = \"New Players\";\n\t} else if (strncmp(text, \"/jen\", 4) == 0) {\n\t\tif (text[4] != '\\0' && text[4] != ' ') goto invalid;\n\t\tif (options->Get_Bool(\"Channel_Jenquai\")) channel = \"Jenquai\";\n\t} else if (strncmp(text, \"/ter\", 4) == 0) {\n\t\tif (text[4] != '\\0' && text[4] != ' ') goto invalid;\n\t\tif (options->Get_Bool(\"Channel_Terran\")) channel = \"Terran\";\n\t} else if (strncmp(text, \"/pro\", 4) == 0) {\n\t\tif (text[4] != '\\0' && text[4] != ' ') goto invalid;\n\t\tif (options->Get_Bool(\"Channel_Progen\")) channel = \"Progen\";\n\t} else if (strncmp(text, \"/exp\", 4) == 0) {\n\t\tif (text[4] != '\\0' && text[4] != ' ') goto invalid;\n\t\tif (options->Get_Bool(\"Channel_Explorers\")) channel = \"Explorers\";\n\t} else if (strncmp(text, \"/tra\", 4) == 0) {\n\t\tif (text[4] != '\\0' && text[4] != ' ') goto invalid;\n\t\tif (options->Get_Bool(\"Channel_Traders\")) channel = \"Tradesmen\";\n\t} else if (strncmp(text, \"/war\", 4) == 0) {\n\t\tif (text[4] != '\\0' && text[4] != ' ') goto invalid;\n\t\tif (options->Get_Bool(\"Channel_Warriors\")) channel = \"Warriors\";\n\t} else if (strncmp(text, \"/sen\", 4) == 0) {\n\t\tif (text[4] != '\\0' && text[4] != ' ') goto invalid;\n\t\tif (options->Get_Bool(\"Channel_Sentinels\")) channel = \"Sentinels\";\n\t} else if (strncmp(text, \"/def\", 4) == 0) {\n\t\tif (text[4] != '\\0' && text[4] != ' ') goto invalid;\n\t\tif (options->Get_Bool(\"Channel_Defenders\")) channel = \"Defenders\";\n\t} else if (strncmp(text, \"/enf\", 4) == 0) {\n\t\tif (text[4] != '\\0' && text[4] != ' ') goto invalid;\n\t\tif (options->Get_Bool(\"Channel_Enforcers\")) channel = \"Enforcers\";\n\t} else {\n\t\tvalid = false;\n\t}\n\tif (valid) {\n\t\tif (channel.length() == 0) {\n\t\t\tUnknown_74D990(0x11, \"Not monitoring that channel.\", 0);\n\t\t\tmonitoring = false;\n\t\t}\n\t} else if (strncmp(text, \"/rad\", 4) == 0 && (text[4] == '\\0' || text[4] == ' ')) {\n\t\tchannel = ChatPanel->Unknown_5682C0();\n\t\tif (channel.length() == 0) {\n\t\t\tUnknown_74D990(0x11, \"Not monitoring a private channel.\", 0);\n\t\t\tmonitoring = false;\n\t\t}\n\t\tvalid = true;\n\t}\n"
+            },
+            {
+              "start": 77511,
+              "end": 77511,
+              "text": "\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n",
+              "old": ""
+            }
+          ]
+        }
+      ],
+      "measurement": {
+        "symbol": "SpaceClientClass::Unknown_749ED0",
+        "mangled": "?Unknown_749ED0@SpaceClientClass@@QAE_NPBD@Z",
+        "address": "0x749ED0",
+        "ours": 228,
+        "client": 534,
+        "residue": 633,
+        "residue_regs": 619,
+        "residue_raw": 588,
+        "tables": [],
+        "branch": {
+          "bytes": [
+            792,
+            1660
+          ],
+          "size": 3,
+          "target": 3
+        },
+        "class": "inline-budget",
+        "reason": "25 calls in ours, 44 in the client; called only in ours: ??3@YAXPAX@Z, ??_G?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAEPAXI@Z, ?assign@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAEAAV12@ABV12@II@Z; 4 callees only in the client: ?_Eos@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@AAEXI@Z, ?_Grow@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@AAE_NI_N@Z, OptionManagerClass::Get_Bool",
+        "frame": [
+          "0x284",
+          false,
+          true
+        ],
+        "frame_client": [
+          "0x29c",
+          false,
+          true
+        ],
+        "masked_sha256": "9fb260b24dbc8aae5b95b2589a9162e1bf715242e2a3ea58896a8720bd54cf71",
+        "raw_normalized_sha256": "600f59eb9193f97bedd4be8c8d022c4bb390217dfec57c1557e105485a6366f2",
+        "code_sha256": "fda744c8b9f418580fa07d87f6935a9bde272a58183ee1e48864a122f0f00306"
+      },
+      "pair_count": 614,
+      "pairs_gained": [],
+      "pairs_lost": []
+    },
+    {
+      "name": "r11_resolve_return_value",
+      "classification": "changed-source-hypothesis",
+      "hypothesis": "Factor the entire actual channel-selection operation into a meaningful inline resolver with existing validity/monitoring results; compare real returned-string construction/RVO with caller-owned output-reference lifetime. Preserve options read and reporting order. Reject added copies/refcounts/EH or an outlined resolver; no forced inlining.",
+      "inputs": [
+        {
+          "path": "app/client/sclient.cpp",
+          "base_sha256": "c59b6ff420291229fc833cf0a170b44ff5a60de7c210bf29ff8222355c5da2b6",
+          "input_sha256": "b124a81449eb9af4f1730ed9fa2ae196e67706d6947248fc03d64f3ae37c67a6",
+          "edits": [
+            {
+              "start": 73154,
+              "end": 73155,
+              "text": "static inline std::string Unknown_Resolve_Channel(OptionManagerClass *options, SpaceClientClass *client, const char *text, bool &valid, bool &monitoring) { std::string channel = \"\"; if (strncmp(text, \"/gen\", 4) == 0) { if (text[4] != '\\0' && text[4] != ' ') goto invalid; if (options->Get_Bool(\"Channel_General\")) channel = \"General\"; } else if (strncmp(text, \"/ooc\", 4) == 0) { if (text[4] != '\\0' && text[4] != ' ') goto invalid; if (options->Get_Bool(\"Channel_OOC\")) channel = \"OOC\"; } else if (strncmp(text, \"/mkt\", 4) == 0) { if (text[4] != '\\0' && text[4] != ' ') goto invalid; if (options->Get_Bool(\"Channel_Market\")) channel = \"Market\"; } else if (strncmp(text, \"/new\", 4) == 0) { if (text[4] != '\\0' && text[4] != ' ') goto invalid; if (options->Get_Bool(\"Channel_Newbie\")) channel = \"New Players\"; } else if (strncmp(text, \"/jen\", 4) == 0) { if (text[4] != '\\0' && text[4] != ' ') goto invalid; if (options->Get_Bool(\"Channel_Jenquai\")) channel = \"Jenquai\"; } else if (strncmp(text, \"/ter\", 4) == 0) { if (text[4] != '\\0' && text[4] != ' ') goto invalid; if (options->Get_Bool(\"Channel_Terran\")) channel = \"Terran\"; } else if (strncmp(text, \"/pro\", 4) == 0) { if (text[4] != '\\0' && text[4] != ' ') goto invalid; if (options->Get_Bool(\"Channel_Progen\")) channel = \"Progen\"; } else if (strncmp(text, \"/exp\", 4) == 0) { if (text[4] != '\\0' && text[4] != ' ') goto invalid; if (options->Get_Bool(\"Channel_Explorers\")) channel = \"Explorers\"; } else if (strncmp(text, \"/tra\", 4) == 0) { if (text[4] != '\\0' && text[4] != ' ') goto invalid; if (options->Get_Bool(\"Channel_Traders\")) channel = \"Tradesmen\"; } else if (strncmp(text, \"/war\", 4) == 0) { if (text[4] != '\\0' && text[4] != ' ') goto invalid; if (options->Get_Bool(\"Channel_Warriors\")) channel = \"Warriors\"; } else if (strncmp(text, \"/sen\", 4) == 0) { if (text[4] != '\\0' && text[4] != ' ') goto invalid; if (options->Get_Bool(\"Channel_Sentinels\")) channel = \"Sentinels\"; } else if (strncmp(text, \"/def\", 4) == 0) { if (text[4] != '\\0' && text[4] != ' ') goto invalid; if (options->Get_Bool(\"Channel_Defenders\")) channel = \"Defenders\"; } else if (strncmp(text, \"/enf\", 4) == 0) { if (text[4] != '\\0' && text[4] != ' ') goto invalid; if (options->Get_Bool(\"Channel_Enforcers\")) channel = \"Enforcers\"; } else { valid = false; } if (valid) { if (channel.length() == 0) { client->Unknown_74D990(0x11, \"Not monitoring that channel.\", 0); monitoring = false; } } else if (strncmp(text, \"/rad\", 4) == 0 && (text[4] == '\\0' || text[4] == ' ')) { channel = client->ChatPanel->Unknown_5682C0(); if (channel.length() == 0) { client->Unknown_74D990(0x11, \"Not monitoring a private channel.\", 0); monitoring = false; } valid = true; } return(channel); invalid: valid = false; return(channel); }\n",
+              "old": "\n"
+            },
+            {
+              "start": 74254,
+              "end": 74281,
+              "text": "",
+              "old": "\tstd::string channel = \"\";\n"
+            },
+            {
+              "start": 74326,
+              "end": 76902,
+              "text": "\tstd::string channel = Unknown_Resolve_Channel(options, this, text, valid, monitoring);\n",
+              "old": "\tif (strncmp(text, \"/gen\", 4) == 0) {\n\t\tif (text[4] != '\\0' && text[4] != ' ') goto invalid;\n\t\tif (options->Get_Bool(\"Channel_General\")) channel = \"General\";\n\t} else if (strncmp(text, \"/ooc\", 4) == 0) {\n\t\tif (text[4] != '\\0' && text[4] != ' ') goto invalid;\n\t\tif (options->Get_Bool(\"Channel_OOC\")) channel = \"OOC\";\n\t} else if (strncmp(text, \"/mkt\", 4) == 0) {\n\t\tif (text[4] != '\\0' && text[4] != ' ') goto invalid;\n\t\tif (options->Get_Bool(\"Channel_Market\")) channel = \"Market\";\n\t} else if (strncmp(text, \"/new\", 4) == 0) {\n\t\tif (text[4] != '\\0' && text[4] != ' ') goto invalid;\n\t\tif (options->Get_Bool(\"Channel_Newbie\")) channel = \"New Players\";\n\t} else if (strncmp(text, \"/jen\", 4) == 0) {\n\t\tif (text[4] != '\\0' && text[4] != ' ') goto invalid;\n\t\tif (options->Get_Bool(\"Channel_Jenquai\")) channel = \"Jenquai\";\n\t} else if (strncmp(text, \"/ter\", 4) == 0) {\n\t\tif (text[4] != '\\0' && text[4] != ' ') goto invalid;\n\t\tif (options->Get_Bool(\"Channel_Terran\")) channel = \"Terran\";\n\t} else if (strncmp(text, \"/pro\", 4) == 0) {\n\t\tif (text[4] != '\\0' && text[4] != ' ') goto invalid;\n\t\tif (options->Get_Bool(\"Channel_Progen\")) channel = \"Progen\";\n\t} else if (strncmp(text, \"/exp\", 4) == 0) {\n\t\tif (text[4] != '\\0' && text[4] != ' ') goto invalid;\n\t\tif (options->Get_Bool(\"Channel_Explorers\")) channel = \"Explorers\";\n\t} else if (strncmp(text, \"/tra\", 4) == 0) {\n\t\tif (text[4] != '\\0' && text[4] != ' ') goto invalid;\n\t\tif (options->Get_Bool(\"Channel_Traders\")) channel = \"Tradesmen\";\n\t} else if (strncmp(text, \"/war\", 4) == 0) {\n\t\tif (text[4] != '\\0' && text[4] != ' ') goto invalid;\n\t\tif (options->Get_Bool(\"Channel_Warriors\")) channel = \"Warriors\";\n\t} else if (strncmp(text, \"/sen\", 4) == 0) {\n\t\tif (text[4] != '\\0' && text[4] != ' ') goto invalid;\n\t\tif (options->Get_Bool(\"Channel_Sentinels\")) channel = \"Sentinels\";\n\t} else if (strncmp(text, \"/def\", 4) == 0) {\n\t\tif (text[4] != '\\0' && text[4] != ' ') goto invalid;\n\t\tif (options->Get_Bool(\"Channel_Defenders\")) channel = \"Defenders\";\n\t} else if (strncmp(text, \"/enf\", 4) == 0) {\n\t\tif (text[4] != '\\0' && text[4] != ' ') goto invalid;\n\t\tif (options->Get_Bool(\"Channel_Enforcers\")) channel = \"Enforcers\";\n\t} else {\n\t\tvalid = false;\n\t}\n\tif (valid) {\n\t\tif (channel.length() == 0) {\n\t\t\tUnknown_74D990(0x11, \"Not monitoring that channel.\", 0);\n\t\t\tmonitoring = false;\n\t\t}\n\t} else if (strncmp(text, \"/rad\", 4) == 0 && (text[4] == '\\0' || text[4] == ' ')) {\n\t\tchannel = ChatPanel->Unknown_5682C0();\n\t\tif (channel.length() == 0) {\n\t\t\tUnknown_74D990(0x11, \"Not monitoring a private channel.\", 0);\n\t\t\tmonitoring = false;\n\t\t}\n\t\tvalid = true;\n\t}\n"
+            },
+            {
+              "start": 77511,
+              "end": 77511,
+              "text": "\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n",
+              "old": ""
+            }
+          ]
+        }
+      ],
+      "measurement": {
+        "symbol": "SpaceClientClass::Unknown_749ED0",
+        "mangled": "?Unknown_749ED0@SpaceClientClass@@QAE_NPBD@Z",
+        "address": "0x749ED0",
+        "ours": 224,
+        "client": 525,
+        "residue": 661,
+        "residue_regs": 581,
+        "residue_raw": 587,
+        "tables": [],
+        "branch": {
+          "bytes": [
+            769,
+            1632
+          ],
+          "size": 2,
+          "target": 1
+        },
+        "class": "inline-budget",
+        "reason": "23 calls in ours, 44 in the client; called only in ours: ??3@YAXPAX@Z, ??_G?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAEPAXI@Z, ?assign@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAEAAV12@ABV12@II@Z; 4 callees only in the client: ?_Eos@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@AAEXI@Z, ?_Grow@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@AAE_NI_N@Z, OptionManagerClass::Get_Bool",
+        "frame": [
+          "0x284",
+          false,
+          true
+        ],
+        "frame_client": [
+          "0x29c",
+          false,
+          true
+        ],
+        "masked_sha256": "3017ddb94ceef75063719b916b9c978ac112d1a7d65234cc09978d59f01444e8",
+        "raw_normalized_sha256": "2d5029dc787bfe4fc215f84417de7dc6da00c6da5de50706960e6f67a74edbb0",
+        "code_sha256": "7fe9fd2b562dd06f07e8ec3de97aa5e58e5c299fe6378944d48fb0da35cc7df9"
+      },
+      "pair_count": 614,
+      "pairs_gained": [],
+      "pairs_lost": []
+    }
+  ]
+}

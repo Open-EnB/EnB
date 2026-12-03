@@ -1,0 +1,181 @@
+{
+  "format": "claim428-source-replay-v1",
+  "base_revision": "50d8be68fc973b82d0f203d55c2e161ef3431c2c",
+  "coverage": "Actual source-only inputs and measurements. Diagnostics explicitly alter behavior or runtime calls and are never reconstruction candidates. No binary or retail listing included.",
+  "records": [
+    {
+      "name": "r18_public_do_monitor",
+      "classification": "changed-source-hypothesis",
+      "hypothesis": "Real public-selector unit in a one-pass lexical do: unmatched public input breaks to private fallback, recognized nonempty channel exits to send, channel/words/message stay at function scope. Distinct from earlier whole-body/send do and GN4 check-inside-enf layouts. Reduction proves CFG sensitivity, so compare existing monitoring versus direct report return ownership without changing evaluation/literal order.",
+      "inputs": [
+        {
+          "path": "app/client/sclient.cpp",
+          "base_sha256": "c59b6ff420291229fc833cf0a170b44ff5a60de7c210bf29ff8222355c5da2b6",
+          "input_sha256": "25bc3bb715dcfda8cd4585ab569d5d6e6a30e45c17355d1a855afda3f1196304",
+          "edits": [
+            {
+              "start": 74326,
+              "end": 74364,
+              "text": "\tdo { if (strncmp(text, \"/gen\", 4) == 0) {\n",
+              "old": "\tif (strncmp(text, \"/gen\", 4) == 0) {\n"
+            },
+            {
+              "start": 76483,
+              "end": 76500,
+              "text": "\t\tvalid = false; break;\n",
+              "old": "\t\tvalid = false;\n"
+            },
+            {
+              "start": 76503,
+              "end": 76719,
+              "text": "\tif (channel.length() == 0) { Unknown_74D990(0x11, \"Not monitoring that channel.\", 0); monitoring = false; break; } goto send;\n\t} while (false);\n\tif (!valid && strncmp(text, \"/rad\", 4) == 0 && (text[4] == '\\0' || text[4] == ' ')) {\n",
+              "old": "\tif (valid) {\n\t\tif (channel.length() == 0) {\n\t\t\tUnknown_74D990(0x11, \"Not monitoring that channel.\", 0);\n\t\t\tmonitoring = false;\n\t\t}\n\t} else if (strncmp(text, \"/rad\", 4) == 0 && (text[4] == '\\0' || text[4] == ' ')) {\n"
+            },
+            {
+              "start": 76978,
+              "end": 76997,
+              "text": "send: char buffer[512];\n",
+              "old": "\tchar buffer[512];\n"
+            },
+            {
+              "start": 77511,
+              "end": 77511,
+              "text": "\n\n\n",
+              "old": ""
+            }
+          ]
+        }
+      ],
+      "measurement": {
+        "symbol": "SpaceClientClass::Unknown_749ED0",
+        "mangled": "?Unknown_749ED0@SpaceClientClass@@QAE_NPBD@Z",
+        "address": "0x749ED0",
+        "ours": 824,
+        "client": 818,
+        "residue": 8,
+        "residue_regs": 8,
+        "residue_raw": 33,
+        "tables": [],
+        "branch": {
+          "bytes": [
+            2660,
+            2634
+          ],
+          "size": 0,
+          "target": 2
+        },
+        "class": "shape",
+        "reason": "the same callees, 72 calls in ours and 71 in the client: a merged or split tail (return forms, workflow.md 3.1)",
+        "frame": [
+          "0x29c",
+          false,
+          true
+        ],
+        "frame_client": [
+          "0x29c",
+          false,
+          true
+        ],
+        "masked_sha256": "a0d4fde3886edc693833d0ae256b938cd7036cadf34654327074b1aae5731ced",
+        "raw_normalized_sha256": "061550c7736509a71449a68a106ee8012e4c010e8cd33a484e92c0fbfd2a9021",
+        "code_sha256": "a087469676b37654cfbc6bd8389359ad1b3f0f807009209e1fed9de8aa080f62"
+      },
+      "pair_count": 614,
+      "pairs_gained": [],
+      "pairs_lost": []
+    },
+    {
+      "name": "r18_public_do_plain",
+      "classification": "changed-source-hypothesis",
+      "hypothesis": "Real public-selector unit in a one-pass lexical do: unmatched public input breaks to private fallback, recognized nonempty channel exits to send, channel/words/message stay at function scope. Distinct from earlier whole-body/send do and GN4 check-inside-enf layouts. Reduction proves CFG sensitivity, so compare existing monitoring versus direct report return ownership without changing evaluation/literal order.",
+      "inputs": [
+        {
+          "path": "app/client/sclient.cpp",
+          "base_sha256": "c59b6ff420291229fc833cf0a170b44ff5a60de7c210bf29ff8222355c5da2b6",
+          "input_sha256": "645d88973fe654eb98fd09dba651c49b5e8a68b0f748c27d95284f9afb0ec3f0",
+          "edits": [
+            {
+              "start": 74301,
+              "end": 74364,
+              "text": "\tdo { if (strncmp(text, \"/gen\", 4) == 0) {\n",
+              "old": "\tbool monitoring = true;\n\tif (strncmp(text, \"/gen\", 4) == 0) {\n"
+            },
+            {
+              "start": 76483,
+              "end": 76500,
+              "text": "\t\tvalid = false; break;\n",
+              "old": "\t\tvalid = false;\n"
+            },
+            {
+              "start": 76503,
+              "end": 76719,
+              "text": "\tif (channel.length() == 0) { Unknown_74D990(0x11, \"Not monitoring that channel.\", 0); return(true); } goto send;\n\t} while (false);\n\tif (!valid && strncmp(text, \"/rad\", 4) == 0 && (text[4] == '\\0' || text[4] == ' ')) {\n",
+              "old": "\tif (valid) {\n\t\tif (channel.length() == 0) {\n\t\t\tUnknown_74D990(0x11, \"Not monitoring that channel.\", 0);\n\t\t\tmonitoring = false;\n\t\t}\n\t} else if (strncmp(text, \"/rad\", 4) == 0 && (text[4] == '\\0' || text[4] == ' ')) {\n"
+            },
+            {
+              "start": 76856,
+              "end": 76879,
+              "text": "\t\t\treturn(true);\n",
+              "old": "\t\t\tmonitoring = false;\n"
+            },
+            {
+              "start": 76902,
+              "end": 76934,
+              "text": "",
+              "old": "\tif (!monitoring) return(true);\n"
+            },
+            {
+              "start": 76978,
+              "end": 76997,
+              "text": "send: char buffer[512];\n",
+              "old": "\tchar buffer[512];\n"
+            },
+            {
+              "start": 77511,
+              "end": 77511,
+              "text": "\n\n\n\n\n",
+              "old": ""
+            }
+          ]
+        }
+      ],
+      "measurement": {
+        "symbol": "SpaceClientClass::Unknown_749ED0",
+        "mangled": "?Unknown_749ED0@SpaceClientClass@@QAE_NPBD@Z",
+        "address": "0x749ED0",
+        "ours": 822,
+        "client": 818,
+        "residue": 37,
+        "residue_regs": 21,
+        "residue_raw": 37,
+        "tables": [],
+        "branch": {
+          "bytes": [
+            2642,
+            2634
+          ],
+          "size": 3,
+          "target": 1
+        },
+        "class": "shape",
+        "reason": "37 masked rows differ; no simpler class fits",
+        "frame": [
+          "0x29c",
+          false,
+          true
+        ],
+        "frame_client": [
+          "0x29c",
+          false,
+          true
+        ],
+        "masked_sha256": "4c23424254e99eccfae7ffe1ea95cbad100c67b7a034b96493661c387e130c20",
+        "raw_normalized_sha256": "a9c90396b34540e24cc7ff6dabf73f17736dc008be242368d4ce21d39dd416a7",
+        "code_sha256": "1246e334d7f2b9318a5bb8a5bfc24a6fdb04fbda33920136fe9e3057606cb103"
+      },
+      "pair_count": 614,
+      "pairs_gained": [],
+      "pairs_lost": []
+    }
+  ]
+}

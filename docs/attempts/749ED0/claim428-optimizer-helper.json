@@ -1,0 +1,15 @@
+{
+  "classification": "NON-CANDIDATE actual external helper definition",
+  "source": "#include \"e:\\build\\beta\\G\\app\\packets\\pkclientchat.h\"\nvoid Unknown_External_Chat_Message(ClientChatRequestPacketClass &packet, const std::string &message) { packet.Unknown34 = message; }\n",
+  "source_sha256": "f235f21a58dea1158f6a6a1e9303d2abf3497f8dc82450b03c058dd00ba8332e",
+  "receipt": {
+    "kind": "NON-CANDIDATE actual external helper definition",
+    "source": "/home/dev/Projects/EnB/.work/claim-428/diagnostics/helpers/channel_copy_probe.cpp",
+    "source_sha256": "f235f21a58dea1158f6a6a1e9303d2abf3497f8dc82450b03c058dd00ba8332e",
+    "response_sha256": "312919bfed6f6167dfbda5f5abf57f6e0087cfc6530298787c7f3e69fc6073b2",
+    "source_context_snapshot": "/home/dev/Projects/EnB/.work/claim-428/snapshot.json",
+    "compiler_exit": 0,
+    "canonical_flags_unchanged": true,
+    "only_source_path_changes": "separate diagnostic helper has no retail source-path identity claim"
+  }
+}

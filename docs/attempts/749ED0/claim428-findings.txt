@@ -1,0 +1,89 @@
+Claim 428 investigation, concluded 2026-12-03 at the contributor's request.
+Target: SpaceClientClass::Unknown_749ED0 (app/client/sclient.cpp).
+Base: 50d8be68fc973b82d0f203d55c2e161ef3431c2c.
+Agent: gpt-6-astra xhigh, with one fresh bounded max review.
+Accountable: @vessellaj. No C/C++ changes or exact-match gain proposed.
+
+Baseline: 822 versus 818 instructions, 2656 versus 2634 bytes,
+72 versus 71 calls, frame 0x29C; masked residue 4, raw residue 5.
+All 143 corresponding references/addends/literal payloads and the complete
+five-state EH/funclet structure agree. The additional executable cleanup call
+is explicitly excluded from corresponding-reference coverage. This is inexact.
+
+For readability: B is the public-channel-not-monitored report, A is the
+private-channel-not-monitored report, W is the word-count failure, and M is
+the empty-message failure. Retail shares B's report with A and W's channel
+cleanup with A. M and final cleanup are inline. Baseline shares B's report
+correctly but keeps W's channel cleanup separate.
+
+Measured compiler findings (ordinary stop/read observations, no state edits):
+* In the canonical full TU, C2's late common-tail routine compares all four
+  W/A cleanup IR nodes equal. The cost loop counts 11+2+7=20, then stops before
+  the call, while the acceptance gate requires greater than 20. There is no
+  saved branch credit on this path. Both relevant phase-zero passes reject.
+* The 11-cost provisional displacement depends on a sequential qualifying
+  definition index, not the final machine stack offset. Reduced diagnostics
+  can reach cost 22, but remove real public dispatch and outline the final
+  COW copy. They are not candidates and justify no padding/count devices.
+* Plain early returns yield 818 instructions but preserve B as the report
+  and cleanup owner; they fail native branch targets despite the right count.
+* In the retained plain-return control, B is not initially the first of the
+  B/A/W incoming branches. Measured phase-zero retargets prepend B, A, W,
+  producing W/A/B. A later whole-list label transfer reverses that run to
+  B/A/W. B becomes the first compatible candidate (not necessarily the actual
+  list head), and the A/B merge gives B credit 22. The observed transfer
+  helper takes successive source-list heads and prepends each at its new
+  destination. This supplies no simple source-label-order lever.
+* Early B/A/W shared-return source instead places cleanup after W. Captured
+  CFG reverse postorder independently replays all 250 blocks and 358 edges;
+  the shared cleanup follows all its predecessors. This explains the wrong
+  owner without guessing source label positions.
+* Traced full-TU, plain-return and shared-return compilations reproduce their ordinary
+  whole objects except COFF timestamps. Source, snapshot and alias restored.
+
+Bounded follow-up conclusions:
+* Ordinary recursive C++ inlining runs before definition numbering; no
+  applicable late ordinary-inliner route was found.
+* A decoded later tiny-terminal-block duplication pass rejects call-like
+  nodes and cannot duplicate this public dispatch body. No general loop-
+  unrolling eligibility or route was established.
+* All 39 native dispatch literals were recovered. Every byte of all raw
+  non-text sections was scanned for their pointers. No slash-prefix pointer
+  or dispatch-table witness was found. This does not exclude an optimized-
+  away source table and does not justify inventing one.
+* The max review clarified owner-selection direction but produced no new
+  source experiment. Predicted branch-to-next normalization for a proposed
+  W-only processing scope is static inference, not a compiled result.
+
+Reproducible source attempts:
+There are 34 initial changed-source forms and 129 continuation forms through
+r104: 163 compiled forms, separate from the 342 prior recorded forms. Total
+successful compiler invocations, including unchanged controls, deliberately
+non-candidate diagnostics and debugger-observed controls, is 223. Continuation
+forms have 60 body-code groups. JSON files store source-only lossless edits,
+base and input hashes, hypothesis, classification and measured results; they
+contain no native binaries, retail disassembly or compiler IR dumps.
+The baseline source SHA-256 is:
+c59b6ff420291229fc833cf0a170b44ff5a60de7c210bf29ff8222355c5da2b6.
+All generated input/reverse recipes are hash checked by the private summary.
+Runtime-control records are explicitly non-candidate diagnostics.
+Only r31 loses an old TU pair (0x701D70), and it was rejected. Retaining 614
+pair identities on other forms does not prove every old body graph unchanged.
+The unchanged repeat does have whole-object timestamp-only identity proof.
+No qualifying candidate exists, so no candidate full-app proof was performed.
+
+Complete upstream sclient TU context controls at fbae6a0b and 5b8e3ed5 emit
+the same target code, resolved calls, reference payloads and EH graph. Those
+controls are neither whole-app verification nor a rebase of the claim.
+
+No unmatched prerequisite has been demonstrated. The unresolved task is a
+legitimate source/compiler route to the native A-owned late W cleanup while
+preserving native dispatch, final copy expansion, layout and lifetime graph.
+No flags, SDK patches, dead work, artificial counts/types/locals, padding,
+volatile, assembly or helper-depth/operator-site grids are proposed.
+
+The contributor stopped this investigation after session 28 to preserve its
+findings in an evidence-only PR. No candidate or prerequisite is established.
+Reopen for a demonstrated operation/lifetime boundary affecting this merge,
+original-source evidence, or a dependency change that alters the measured
+baseline. This does not claim that all equivalent C++ programs were tried.

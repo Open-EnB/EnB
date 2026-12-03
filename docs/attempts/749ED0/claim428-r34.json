@@ -1,0 +1,100 @@
+{
+  "format": "claim428-source-replay-v1",
+  "base_revision": "50d8be68fc973b82d0f203d55c2e161ef3431c2c",
+  "coverage": "Actual source-only inputs and measurements. Diagnostics explicitly alter behavior or runtime calls and are never reconstruction candidates. No binary or retail listing included.",
+  "records": [
+    {
+      "name": "r34_channel_kind_switch",
+      "classification": "changed-source-hypothesis",
+      "hypothesis": "A two-state public/private selection switch owns the actual B/A validation/report branches, with ordinary direct returns and function-scope channel. This preserves all thirteen literal copies and operation/literal order, unlike the rejected13-entry command-index switch. The actual backend compares marker/predecessor streams, so case ownership is a concrete CFG distinction from the already-collapsed return/flag spellings. One natural classification structure; no label-order or type sweep. Reject any surviving dispatch operations or changed calls/EH.",
+      "inputs": [
+        {
+          "path": "app/client/sclient.cpp",
+          "base_sha256": "c59b6ff420291229fc833cf0a170b44ff5a60de7c210bf29ff8222355c5da2b6",
+          "input_sha256": "e3a993a8f88c2d13e85cb437369a1ee3d692f1501bffbcfd31ac2afcadad281e",
+          "edits": [
+            {
+              "start": 74301,
+              "end": 74326,
+              "text": "",
+              "old": "\tbool monitoring = true;\n"
+            },
+            {
+              "start": 76503,
+              "end": 76517,
+              "text": "\tswitch (valid) { case true:\n",
+              "old": "\tif (valid) {\n"
+            },
+            {
+              "start": 76608,
+              "end": 76631,
+              "text": "\t\t\treturn(true);\n",
+              "old": "\t\t\tmonitoring = false;\n"
+            },
+            {
+              "start": 76635,
+              "end": 76719,
+              "text": "\tbreak; case false: if (strncmp(text, \"/rad\", 4) == 0 && (text[4] == '\\0' || text[4] == ' ')) {\n",
+              "old": "\t} else if (strncmp(text, \"/rad\", 4) == 0 && (text[4] == '\\0' || text[4] == ' ')) {\n"
+            },
+            {
+              "start": 76856,
+              "end": 76879,
+              "text": "\t\t\treturn(true);\n",
+              "old": "\t\t\tmonitoring = false;\n"
+            },
+            {
+              "start": 76899,
+              "end": 76934,
+              "text": "\t} break; }\n",
+              "old": "\t}\n\tif (!monitoring) return(true);\n"
+            },
+            {
+              "start": 77511,
+              "end": 77511,
+              "text": "\n\n",
+              "old": ""
+            }
+          ]
+        }
+      ],
+      "measurement": {
+        "symbol": "SpaceClientClass::Unknown_749ED0",
+        "mangled": "?Unknown_749ED0@SpaceClientClass@@QAE_NPBD@Z",
+        "address": "0x749ED0",
+        "ours": 834,
+        "client": 818,
+        "residue": 185,
+        "residue_regs": 92,
+        "residue_raw": 228,
+        "tables": [],
+        "branch": {
+          "bytes": [
+            2702,
+            2634
+          ],
+          "size": 3,
+          "target": 2
+        },
+        "class": "shape",
+        "reason": "185 masked rows differ; no simpler class fits",
+        "frame": [
+          "0x29c",
+          false,
+          true
+        ],
+        "frame_client": [
+          "0x29c",
+          false,
+          true
+        ],
+        "masked_sha256": "adc9a610d5910372c1494f188ed23ec6710b11a45981890f1d1f9a2d38de5f18",
+        "raw_normalized_sha256": "493e7db9f64fb855e963b5629dd97471cd339621aecf856792828e63f4441184",
+        "code_sha256": "428b83aa93e5af2abf56fbcff517b9599ea8b3481d1d058466cac85906d81d58"
+      },
+      "pair_count": 614,
+      "pairs_gained": [],
+      "pairs_lost": []
+    }
+  ]
+}

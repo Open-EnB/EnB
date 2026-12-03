@@ -1,0 +1,64 @@
+{
+  "format": "claim428-source-replay-v1",
+  "base_revision": "50d8be68fc973b82d0f203d55c2e161ef3431c2c",
+  "coverage": "Actual source-only inputs and measurements. Diagnostics explicitly alter behavior or runtime calls and are never reconstruction candidates. No binary or retail listing included.",
+  "records": [
+    {
+      "name": "r104_named_packet_prvalue_initialization",
+      "classification": "changed-source-hypothesis",
+      "hypothesis": "One actual same-type named-object construction identity: copy-initialize the named packet from its own real prvalue with exactly the existing constructor arguments. Standard unnamed copy elision may keep the same named stack destination, unlike r47 temporary fluent receiver whose constructor-EAX identity retained alias work. r78 scoped packet and r88 actual id local are different lifetime/expression controls. No fake type, forced elision, helper/API, named NRVO or new required runtime operation. Original spelling evidence is weak; reject any surviving copy/refcount/destructor/constructor/state/alias/slot change, and do not compensate with further RVO spellings. Retained target inputs have no such initialization.",
+      "inputs": [
+        {
+          "path": "app/client/sclient.cpp",
+          "base_sha256": "c59b6ff420291229fc833cf0a170b44ff5a60de7c210bf29ff8222355c5da2b6",
+          "input_sha256": "cf0f6c7e36bb57c6f8d833f200af57be5f0d4ea8dc55a55900c545d510fc5475",
+          "edits": [
+            {
+              "start": 77355,
+              "end": 77415,
+              "text": "\tClientChatRequestPacketClass packet = ClientChatRequestPacketClass(0, Get_Unknown1138());\n",
+              "old": "\tClientChatRequestPacketClass packet(0, Get_Unknown1138());\n"
+            }
+          ]
+        }
+      ],
+      "measurement": {
+        "symbol": "SpaceClientClass::Unknown_749ED0",
+        "mangled": "?Unknown_749ED0@SpaceClientClass@@QAE_NPBD@Z",
+        "address": "0x749ED0",
+        "ours": 822,
+        "client": 818,
+        "residue": 4,
+        "residue_regs": 4,
+        "residue_raw": 5,
+        "tables": [],
+        "branch": {
+          "bytes": [
+            2656,
+            2634
+          ],
+          "size": 0,
+          "target": 1
+        },
+        "class": "shape",
+        "reason": "the same callees, 72 calls in ours and 71 in the client: a merged or split tail (return forms, workflow.md 3.1)",
+        "frame": [
+          "0x29c",
+          false,
+          true
+        ],
+        "frame_client": [
+          "0x29c",
+          false,
+          true
+        ],
+        "masked_sha256": "f3ea4319bfec391c69bacde3d3e2838c5cb34aa7006aa7eff3007c5fd1d56891",
+        "raw_normalized_sha256": "9f35e8d500461a3e99e086518acec656e815822bbb8d40b1b29d228178c24cb0",
+        "code_sha256": "97dd958bbe7715f9fa72193e405f9fdbbb2a6a13988456f3a40b964e0df4ba04"
+      },
+      "pair_count": 614,
+      "pairs_gained": [],
+      "pairs_lost": []
+    }
+  ]
+}

@@ -1,0 +1,136 @@
+{
+  "format": "claim428-source-replay-v1",
+  "base_revision": "50d8be68fc973b82d0f203d55c2e161ef3431c2c",
+  "coverage": "Actual source-only inputs and measurements. Diagnostics explicitly alter behavior or runtime calls and are never reconstruction candidates. No binary or retail listing included.",
+  "records": [
+    {
+      "name": "r70_used_public_suffix_character",
+      "classification": "changed-source-hypothesis",
+      "hypothesis": "Bind each of the13 actual public command suffix characters to one used char local within its existing recognized-command block, then perform the same ordered NUL/space comparisons. This preserves reads after successful strncmp and before Get_Bool, with no access on unmatched text and no new call/helper. The original repeated nonvolatile memory expression can already CSE; the question is whether the source-level used scalar changes earlier IR before definition numbering while preserving that exact machine prefix. Historical boundary helpers spent the inlining boundary; this distinct primitive input binding does not. Private /rad short-circuit expression remains intact to avoid a confounded guard restructure. No dummy read or per-command/type sweep; missing FB3 inputs remain a novelty limitation.",
+      "inputs": [
+        {
+          "path": "app/client/sclient.cpp",
+          "base_sha256": "c59b6ff420291229fc833cf0a170b44ff5a60de7c210bf29ff8222355c5da2b6",
+          "input_sha256": "bd1ee789d63c7560d56668c46c25819f6496dc982ec8ab6bc59848176673a871",
+          "edits": [
+            {
+              "start": 74364,
+              "end": 74419,
+              "text": "\t\tchar suffix = text[4]; if (suffix != '\\0' && suffix != ' ') goto invalid;\n",
+              "old": "\t\tif (text[4] != '\\0' && text[4] != ' ') goto invalid;\n"
+            },
+            {
+              "start": 74529,
+              "end": 74584,
+              "text": "\t\tchar suffix = text[4]; if (suffix != '\\0' && suffix != ' ') goto invalid;\n",
+              "old": "\t\tif (text[4] != '\\0' && text[4] != ' ') goto invalid;\n"
+            },
+            {
+              "start": 74686,
+              "end": 74741,
+              "text": "\t\tchar suffix = text[4]; if (suffix != '\\0' && suffix != ' ') goto invalid;\n",
+              "old": "\t\tif (text[4] != '\\0' && text[4] != ' ') goto invalid;\n"
+            },
+            {
+              "start": 74849,
+              "end": 74904,
+              "text": "\t\tchar suffix = text[4]; if (suffix != '\\0' && suffix != ' ') goto invalid;\n",
+              "old": "\t\tif (text[4] != '\\0' && text[4] != ' ') goto invalid;\n"
+            },
+            {
+              "start": 75017,
+              "end": 75072,
+              "text": "\t\tchar suffix = text[4]; if (suffix != '\\0' && suffix != ' ') goto invalid;\n",
+              "old": "\t\tif (text[4] != '\\0' && text[4] != ' ') goto invalid;\n"
+            },
+            {
+              "start": 75182,
+              "end": 75237,
+              "text": "\t\tchar suffix = text[4]; if (suffix != '\\0' && suffix != ' ') goto invalid;\n",
+              "old": "\t\tif (text[4] != '\\0' && text[4] != ' ') goto invalid;\n"
+            },
+            {
+              "start": 75345,
+              "end": 75400,
+              "text": "\t\tchar suffix = text[4]; if (suffix != '\\0' && suffix != ' ') goto invalid;\n",
+              "old": "\t\tif (text[4] != '\\0' && text[4] != ' ') goto invalid;\n"
+            },
+            {
+              "start": 75508,
+              "end": 75563,
+              "text": "\t\tchar suffix = text[4]; if (suffix != '\\0' && suffix != ' ') goto invalid;\n",
+              "old": "\t\tif (text[4] != '\\0' && text[4] != ' ') goto invalid;\n"
+            },
+            {
+              "start": 75677,
+              "end": 75732,
+              "text": "\t\tchar suffix = text[4]; if (suffix != '\\0' && suffix != ' ') goto invalid;\n",
+              "old": "\t\tif (text[4] != '\\0' && text[4] != ' ') goto invalid;\n"
+            },
+            {
+              "start": 75844,
+              "end": 75899,
+              "text": "\t\tchar suffix = text[4]; if (suffix != '\\0' && suffix != ' ') goto invalid;\n",
+              "old": "\t\tif (text[4] != '\\0' && text[4] != ' ') goto invalid;\n"
+            },
+            {
+              "start": 76011,
+              "end": 76066,
+              "text": "\t\tchar suffix = text[4]; if (suffix != '\\0' && suffix != ' ') goto invalid;\n",
+              "old": "\t\tif (text[4] != '\\0' && text[4] != ' ') goto invalid;\n"
+            },
+            {
+              "start": 76180,
+              "end": 76235,
+              "text": "\t\tchar suffix = text[4]; if (suffix != '\\0' && suffix != ' ') goto invalid;\n",
+              "old": "\t\tif (text[4] != '\\0' && text[4] != ' ') goto invalid;\n"
+            },
+            {
+              "start": 76349,
+              "end": 76404,
+              "text": "\t\tchar suffix = text[4]; if (suffix != '\\0' && suffix != ' ') goto invalid;\n",
+              "old": "\t\tif (text[4] != '\\0' && text[4] != ' ') goto invalid;\n"
+            }
+          ]
+        }
+      ],
+      "measurement": {
+        "symbol": "SpaceClientClass::Unknown_749ED0",
+        "mangled": "?Unknown_749ED0@SpaceClientClass@@QAE_NPBD@Z",
+        "address": "0x749ED0",
+        "ours": 822,
+        "client": 818,
+        "residue": 14,
+        "residue_regs": 10,
+        "residue_raw": 12,
+        "tables": [],
+        "branch": {
+          "bytes": [
+            2661,
+            2634
+          ],
+          "size": 0,
+          "target": 1
+        },
+        "class": "shape",
+        "reason": "14 masked rows differ; no simpler class fits",
+        "frame": [
+          "0x29c",
+          false,
+          true
+        ],
+        "frame_client": [
+          "0x29c",
+          false,
+          true
+        ],
+        "masked_sha256": "f9d0e71c3a91793b6f9ec8c558ddaadeb51e0d42122168ba06143843d5f35579",
+        "raw_normalized_sha256": "a160a6828ea7132e890674a526f0800a642b6cf1dba42ecf6c30a5974003a8c3",
+        "code_sha256": "f469b7d2d25ebc01c696acf540a876496add177a9f437119bc781161110e6f5a"
+      },
+      "pair_count": 614,
+      "pairs_gained": [],
+      "pairs_lost": []
+    }
+  ]
+}

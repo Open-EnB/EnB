@@ -1,0 +1,138 @@
+{
+  "format": "claim428-source-replay-v1",
+  "base_revision": "50d8be68fc973b82d0f203d55c2e161ef3431c2c",
+  "source": "app/client/sclient.cpp",
+  "base_source_sha256": "c59b6ff420291229fc833cf0a170b44ff5a60de7c210bf29ff8222355c5da2b6",
+  "coverage": "Actual compiled input patches and measured metadata only; no binaries or retail listings.",
+  "records": [
+    {
+      "name": "baseline",
+      "classification": "unchanged-control",
+      "hypothesis": "Unchanged canonical source control.",
+      "inputs": [],
+      "measurement": {
+        "symbol": "SpaceClientClass::Unknown_749ED0",
+        "mangled": "?Unknown_749ED0@SpaceClientClass@@QAE_NPBD@Z",
+        "address": "0x749ED0",
+        "ours": 822,
+        "client": 818,
+        "residue": 4,
+        "residue_regs": 4,
+        "residue_raw": 5,
+        "tables": [],
+        "branch": {
+          "bytes": [
+            2656,
+            2634
+          ],
+          "size": 0,
+          "target": 1
+        },
+        "class": "shape",
+        "reason": "the same callees, 72 calls in ours and 71 in the client: a merged or split tail (return forms, workflow.md 3.1)",
+        "frame": [
+          "0x29c",
+          false,
+          true
+        ],
+        "frame_client": [
+          "0x29c",
+          false,
+          true
+        ],
+        "masked_sha256": "f3ea4319bfec391c69bacde3d3e2838c5cb34aa7006aa7eff3007c5fd1d56891",
+        "raw_normalized_sha256": "9f35e8d500461a3e99e086518acec656e815822bbb8d40b1b29d228178c24cb0",
+        "code_sha256": "97dd958bbe7715f9fa72193e405f9fdbbb2a6a13988456f3a40b964e0df4ba04"
+      },
+      "pairs_gained": [],
+      "pairs_lost": [],
+      "pair_count": 614
+    },
+    {
+      "name": "final_control",
+      "classification": "unchanged-control",
+      "hypothesis": "Unchanged canonical source control.",
+      "inputs": [],
+      "measurement": {
+        "symbol": "SpaceClientClass::Unknown_749ED0",
+        "mangled": "?Unknown_749ED0@SpaceClientClass@@QAE_NPBD@Z",
+        "address": "0x749ED0",
+        "ours": 822,
+        "client": 818,
+        "residue": 4,
+        "residue_regs": 4,
+        "residue_raw": 5,
+        "tables": [],
+        "branch": {
+          "bytes": [
+            2656,
+            2634
+          ],
+          "size": 0,
+          "target": 1
+        },
+        "class": "shape",
+        "reason": "the same callees, 72 calls in ours and 71 in the client: a merged or split tail (return forms, workflow.md 3.1)",
+        "frame": [
+          "0x29c",
+          false,
+          true
+        ],
+        "frame_client": [
+          "0x29c",
+          false,
+          true
+        ],
+        "masked_sha256": "f3ea4319bfec391c69bacde3d3e2838c5cb34aa7006aa7eff3007c5fd1d56891",
+        "raw_normalized_sha256": "9f35e8d500461a3e99e086518acec656e815822bbb8d40b1b29d228178c24cb0",
+        "code_sha256": "97dd958bbe7715f9fa72193e405f9fdbbb2a6a13988456f3a40b964e0df4ba04"
+      },
+      "pairs_gained": [],
+      "pairs_lost": [],
+      "pair_count": 614
+    },
+    {
+      "name": "final_restored_control",
+      "classification": "unchanged-control",
+      "hypothesis": "Unchanged canonical source control.",
+      "inputs": [],
+      "measurement": {
+        "symbol": "SpaceClientClass::Unknown_749ED0",
+        "mangled": "?Unknown_749ED0@SpaceClientClass@@QAE_NPBD@Z",
+        "address": "0x749ED0",
+        "ours": 822,
+        "client": 818,
+        "residue": 4,
+        "residue_regs": 4,
+        "residue_raw": 5,
+        "tables": [],
+        "branch": {
+          "bytes": [
+            2656,
+            2634
+          ],
+          "size": 0,
+          "target": 1
+        },
+        "class": "shape",
+        "reason": "the same callees, 72 calls in ours and 71 in the client: a merged or split tail (return forms, workflow.md 3.1)",
+        "frame": [
+          "0x29c",
+          false,
+          true
+        ],
+        "frame_client": [
+          "0x29c",
+          false,
+          true
+        ],
+        "masked_sha256": "f3ea4319bfec391c69bacde3d3e2838c5cb34aa7006aa7eff3007c5fd1d56891",
+        "raw_normalized_sha256": "9f35e8d500461a3e99e086518acec656e815822bbb8d40b1b29d228178c24cb0",
+        "code_sha256": "97dd958bbe7715f9fa72193e405f9fdbbb2a6a13988456f3a40b964e0df4ba04"
+      },
+      "pairs_gained": [],
+      "pairs_lost": [],
+      "pair_count": 614
+    }
+  ]
+}

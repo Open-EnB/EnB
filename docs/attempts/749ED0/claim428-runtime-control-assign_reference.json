@@ -1,0 +1,860 @@
+{
+  "format": "claim428-runtime-control-source-replay-v1",
+  "classification": "NON-CANDIDATE compiler diagnostic control; no runtime captures or binaries included",
+  "base_revision": "50d8be68fc973b82d0f203d55c2e161ef3431c2c",
+  "source_recipe": {
+    "classification": "NON-CANDIDATE compiler-runtime reference control",
+    "hypothesis": "NON-CANDIDATE comparator control for r56 native assign(ptr) and r70 used suffix inputs, which share final14/12 body bytes but need not share earlier definition numbering. Retain the same proven whole-method omissions/external parser and original flags. Require full-TU r56 body/refs/payload/EH correspondence before ordinary read-only phase-zero capture. No source permutation or counter manipulation.",
+    "base_sha256": "c59b6ff420291229fc833cf0a170b44ff5a60de7c210bf29ff8222355c5da2b6",
+    "source_sha256": "9117825f84cf64c99114ff4d85f0def8379636e4fb040d3823f5cf30378a0115",
+    "removed": [
+      {
+        "name": "SpaceClientClass",
+        "start": 7586,
+        "end": 9002,
+        "line": 302,
+        "end_line": 367
+      },
+      {
+        "name": "~SpaceClientClass",
+        "start": 9017,
+        "end": 9565,
+        "line": 371,
+        "end_line": 389
+      },
+      {
+        "name": "Load_INIs",
+        "start": 9579,
+        "end": 10029,
+        "line": 392,
+        "end_line": 404
+      },
+      {
+        "name": "Init",
+        "start": 10469,
+        "end": 13719,
+        "line": 408,
+        "end_line": 497
+      },
+      {
+        "name": "Unload_INIs",
+        "start": 13733,
+        "end": 13976,
+        "line": 500,
+        "end_line": 510
+      },
+      {
+        "name": "Shutdown",
+        "start": 14153,
+        "end": 17227,
+        "line": 514,
+        "end_line": 625
+      },
+      {
+        "name": "Unknown_742530",
+        "start": 17241,
+        "end": 18712,
+        "line": 628,
+        "end_line": 661
+      },
+      {
+        "name": "Unknown_08",
+        "start": 18726,
+        "end": 18765,
+        "line": 664,
+        "end_line": 666
+      },
+      {
+        "name": "Process_Packets",
+        "start": 18779,
+        "end": 19151,
+        "line": 669,
+        "end_line": 683
+      },
+      {
+        "name": "Process_Messages",
+        "start": 19165,
+        "end": 19482,
+        "line": 686,
+        "end_line": 698
+      },
+      {
+        "name": "Set_Debug_Mode",
+        "start": 19496,
+        "end": 19638,
+        "line": 701,
+        "end_line": 705
+      },
+      {
+        "name": "Add_Object",
+        "start": 19652,
+        "end": 19781,
+        "line": 708,
+        "end_line": 712
+      },
+      {
+        "name": "Remove_Object",
+        "start": 19795,
+        "end": 19993,
+        "line": 715,
+        "end_line": 722
+      },
+      {
+        "name": "Set_Avatar_ID",
+        "start": 20007,
+        "end": 20105,
+        "line": 725,
+        "end_line": 728
+      },
+      {
+        "name": "Select_Self",
+        "start": 20665,
+        "end": 21169,
+        "line": 731,
+        "end_line": 740
+      },
+      {
+        "name": "Unknown_7429B0",
+        "start": 21461,
+        "end": 22016,
+        "line": 744,
+        "end_line": 769
+      },
+      {
+        "name": "Do_Frame",
+        "start": 22522,
+        "end": 25650,
+        "line": 793,
+        "end_line": 902
+      },
+      {
+        "name": "Unknown_743290",
+        "start": 25878,
+        "end": 26149,
+        "line": 932,
+        "end_line": 959
+      },
+      {
+        "name": "Process_AI",
+        "start": 26604,
+        "end": 27984,
+        "line": 1002,
+        "end_line": 1042
+      },
+      {
+        "name": "Unknown_743380",
+        "start": 28221,
+        "end": 28521,
+        "line": 1052,
+        "end_line": 1061
+      },
+      {
+        "name": "Unknown_743440",
+        "start": 28664,
+        "end": 29476,
+        "line": 1064,
+        "end_line": 1074
+      },
+      {
+        "name": "Unknown_7436A0",
+        "start": 30269,
+        "end": 33623,
+        "line": 1081,
+        "end_line": 1175
+      },
+      {
+        "name": "Unknown_745750",
+        "start": 34806,
+        "end": 35794,
+        "line": 1309,
+        "end_line": 1341
+      },
+      {
+        "name": "Unknown_745AA0",
+        "start": 36020,
+        "end": 36470,
+        "line": 1352,
+        "end_line": 1358
+      },
+      {
+        "name": "Unknown_745B20",
+        "start": 36484,
+        "end": 36876,
+        "line": 1361,
+        "end_line": 1367
+      },
+      {
+        "name": "Unknown_745B90",
+        "start": 36890,
+        "end": 37060,
+        "line": 1370,
+        "end_line": 1377
+      },
+      {
+        "name": "Unknown_745C70",
+        "start": 37074,
+        "end": 37244,
+        "line": 1380,
+        "end_line": 1387
+      },
+      {
+        "name": "Unknown_745D50",
+        "start": 37258,
+        "end": 37586,
+        "line": 1390,
+        "end_line": 1396
+      },
+      {
+        "name": "Unknown_745DD0",
+        "start": 37600,
+        "end": 37891,
+        "line": 1399,
+        "end_line": 1405
+      },
+      {
+        "name": "Unknown_745E40",
+        "start": 37905,
+        "end": 38043,
+        "line": 1408,
+        "end_line": 1411
+      },
+      {
+        "name": "Unknown_74B5E0",
+        "start": 38105,
+        "end": 38176,
+        "line": 1441,
+        "end_line": 1444
+      },
+      {
+        "name": "Unknown_74B600",
+        "start": 38228,
+        "end": 38382,
+        "line": 1447,
+        "end_line": 1455
+      },
+      {
+        "name": "Unknown_74B640",
+        "start": 38434,
+        "end": 38588,
+        "line": 1458,
+        "end_line": 1466
+      },
+      {
+        "name": "Unknown_74CA70",
+        "start": 38613,
+        "end": 38674,
+        "line": 1469,
+        "end_line": 1472
+      },
+      {
+        "name": "Unknown_74D730",
+        "start": 38781,
+        "end": 39019,
+        "line": 1475,
+        "end_line": 1481
+      },
+      {
+        "name": "Is_In_Space",
+        "start": 39674,
+        "end": 39800,
+        "line": 2054,
+        "end_line": 2057
+      },
+      {
+        "name": "Unknown_744C10",
+        "start": 40044,
+        "end": 40478,
+        "line": 2064,
+        "end_line": 2074
+      },
+      {
+        "name": "Unknown_744E50",
+        "start": 40572,
+        "end": 40687,
+        "line": 2085,
+        "end_line": 2088
+      },
+      {
+        "name": "Unknown_744E70",
+        "start": 40707,
+        "end": 41255,
+        "line": 2097,
+        "end_line": 2119
+      },
+      {
+        "name": "Unknown_745160",
+        "start": 41302,
+        "end": 41498,
+        "line": 2155,
+        "end_line": 2162
+      },
+      {
+        "name": "Unknown_745080",
+        "start": 41699,
+        "end": 41924,
+        "line": 2166,
+        "end_line": 2174
+      },
+      {
+        "name": "Get_Target",
+        "start": 41929,
+        "end": 42021,
+        "line": 2179,
+        "end_line": 2179
+      },
+      {
+        "name": "Unknown_745000",
+        "start": 42077,
+        "end": 42265,
+        "line": 2181,
+        "end_line": 2186
+      },
+      {
+        "name": "Unknown_745050",
+        "start": 42279,
+        "end": 42388,
+        "line": 2189,
+        "end_line": 2192
+      },
+      {
+        "name": "Unknown_7451D0",
+        "start": 42403,
+        "end": 42885,
+        "line": 2196,
+        "end_line": 2212
+      },
+      {
+        "name": "Unknown_7456B0",
+        "start": 42925,
+        "end": 43153,
+        "line": 2241,
+        "end_line": 2248
+      },
+      {
+        "name": "Unknown_745350",
+        "start": 43169,
+        "end": 43574,
+        "line": 2253,
+        "end_line": 2269
+      },
+      {
+        "name": "Unknown_745490",
+        "start": 43591,
+        "end": 44296,
+        "line": 2275,
+        "end_line": 2294
+      },
+      {
+        "name": "Unknown_745EC0",
+        "start": 44314,
+        "end": 44561,
+        "line": 2301,
+        "end_line": 2308
+      },
+      {
+        "name": "Unknown_745F30",
+        "start": 44595,
+        "end": 45096,
+        "line": 2331,
+        "end_line": 2360
+      },
+      {
+        "name": "Unknown_745FF0",
+        "start": 46732,
+        "end": 51404,
+        "line": 2379,
+        "end_line": 2545
+      },
+      {
+        "name": "Unknown_7472A0",
+        "start": 51759,
+        "end": 52909,
+        "line": 2686,
+        "end_line": 2726
+      },
+      {
+        "name": "Unknown_747510",
+        "start": 53106,
+        "end": 54651,
+        "line": 2751,
+        "end_line": 2796
+      },
+      {
+        "name": "Unknown_747AF0",
+        "start": 55417,
+        "end": 55645,
+        "line": 2821,
+        "end_line": 2830
+      },
+      {
+        "name": "Unknown_747C70",
+        "start": 55724,
+        "end": 56946,
+        "line": 2843,
+        "end_line": 2874
+      },
+      {
+        "name": "Unknown_747FA0",
+        "start": 57208,
+        "end": 66183,
+        "line": 2885,
+        "end_line": 3047
+      },
+      {
+        "name": "Unknown_749020",
+        "start": 66278,
+        "end": 69487,
+        "line": 3050,
+        "end_line": 3126
+      },
+      {
+        "name": "Unknown_749590",
+        "start": 70590,
+        "end": 71999,
+        "line": 3247,
+        "end_line": 3289
+      },
+      {
+        "name": "Unknown_749A70",
+        "start": 72119,
+        "end": 73153,
+        "line": 3298,
+        "end_line": 3329
+      },
+      {
+        "name": "Unknown_74BB50",
+        "start": 78160,
+        "end": 78620,
+        "line": 4059,
+        "end_line": 4081
+      },
+      {
+        "name": "Unknown_74BC20",
+        "start": 78637,
+        "end": 78860,
+        "line": 4087,
+        "end_line": 4096
+      },
+      {
+        "name": "Unknown_74BD10",
+        "start": 78874,
+        "end": 79042,
+        "line": 4099,
+        "end_line": 4109
+      },
+      {
+        "name": "Unknown_74BD90",
+        "start": 79056,
+        "end": 79300,
+        "line": 4112,
+        "end_line": 4121
+      },
+      {
+        "name": "Unknown_74BF00",
+        "start": 79314,
+        "end": 79505,
+        "line": 4124,
+        "end_line": 4132
+      },
+      {
+        "name": "Unknown_74BF80",
+        "start": 79521,
+        "end": 79652,
+        "line": 4137,
+        "end_line": 4143
+      },
+      {
+        "name": "Unknown_74BFB0",
+        "start": 82357,
+        "end": 83296,
+        "line": 4172,
+        "end_line": 4192
+      },
+      {
+        "name": "Unknown_74C370",
+        "start": 83366,
+        "end": 83545,
+        "line": 4251,
+        "end_line": 4260
+      },
+      {
+        "name": "Unknown_74C3B0",
+        "start": 83839,
+        "end": 84197,
+        "line": 4263,
+        "end_line": 4269
+      },
+      {
+        "name": "Unknown_74C530",
+        "start": 84359,
+        "end": 84649,
+        "line": 4273,
+        "end_line": 4282
+      },
+      {
+        "name": "Unknown_74C690",
+        "start": 84662,
+        "end": 84954,
+        "line": 4284,
+        "end_line": 4295
+      },
+      {
+        "name": "Unknown_74C7B0",
+        "start": 84967,
+        "end": 85295,
+        "line": 4297,
+        "end_line": 4306
+      },
+      {
+        "name": "Unknown_74C840",
+        "start": 85309,
+        "end": 85637,
+        "line": 4309,
+        "end_line": 4318
+      },
+      {
+        "name": "Unknown_74C8D0",
+        "start": 85907,
+        "end": 86110,
+        "line": 4322,
+        "end_line": 4325
+      },
+      {
+        "name": "Unknown_74C960",
+        "start": 86140,
+        "end": 86375,
+        "line": 4328,
+        "end_line": 4335
+      },
+      {
+        "name": "Set_Current_Talk_Tree",
+        "start": 86389,
+        "end": 86597,
+        "line": 4338,
+        "end_line": 4347
+      },
+      {
+        "name": "Is_In_Group",
+        "start": 91765,
+        "end": 92168,
+        "line": 4480,
+        "end_line": 4490
+      },
+      {
+        "name": "Is_Group_Leader",
+        "start": 92236,
+        "end": 92483,
+        "line": 4493,
+        "end_line": 4497
+      },
+      {
+        "name": "Unknown_744560",
+        "start": 93010,
+        "end": 93512,
+        "line": 4504,
+        "end_line": 4511
+      },
+      {
+        "name": "Is_PVP_Attackable",
+        "start": 93530,
+        "end": 93839,
+        "line": 4518,
+        "end_line": 4532
+      },
+      {
+        "name": "Is_In_PVP",
+        "start": 93860,
+        "end": 94036,
+        "line": 4542,
+        "end_line": 4547
+      },
+      {
+        "name": "Unknown_74D8B0",
+        "start": 94038,
+        "end": 94287,
+        "line": 4549,
+        "end_line": 4555
+      },
+      {
+        "name": "Unknown_74D990",
+        "start": 94528,
+        "end": 95951,
+        "line": 4584,
+        "end_line": 4618
+      },
+      {
+        "name": "Unknown_74DFF0",
+        "start": 96689,
+        "end": 98199,
+        "line": 4627,
+        "end_line": 4673
+      },
+      {
+        "name": "Unknown_750210",
+        "start": 98320,
+        "end": 98557,
+        "line": 4720,
+        "end_line": 4730
+      },
+      {
+        "name": "Unknown_74E580",
+        "start": 98766,
+        "end": 99131,
+        "line": 4738,
+        "end_line": 4750
+      },
+      {
+        "name": "Unknown_74E710",
+        "start": 99442,
+        "end": 100071,
+        "line": 4755,
+        "end_line": 4791
+      },
+      {
+        "name": "Unknown_74EB00",
+        "start": 100187,
+        "end": 100334,
+        "line": 4793,
+        "end_line": 4799
+      },
+      {
+        "name": "Unknown_74EDB0",
+        "start": 100423,
+        "end": 104339,
+        "line": 4802,
+        "end_line": 4919
+      },
+      {
+        "name": "Unknown_74F5C0",
+        "start": 104612,
+        "end": 105767,
+        "line": 4976,
+        "end_line": 5018
+      },
+      {
+        "name": "Unknown_74FA30",
+        "start": 105955,
+        "end": 106805,
+        "line": 5025,
+        "end_line": 5059
+      },
+      {
+        "name": "Unknown_74FEC0",
+        "start": 106951,
+        "end": 107723,
+        "line": 5068,
+        "end_line": 5087
+      },
+      {
+        "name": "Unknown_750260",
+        "start": 108206,
+        "end": 109773,
+        "line": 5118,
+        "end_line": 5162
+      },
+      {
+        "name": "Unknown_750800",
+        "start": 110137,
+        "end": 110889,
+        "line": 5180,
+        "end_line": 5196
+      },
+      {
+        "name": "Unknown_750A70",
+        "start": 110931,
+        "end": 111115,
+        "line": 5227,
+        "end_line": 5234
+      },
+      {
+        "name": "Unknown_750B30",
+        "start": 111143,
+        "end": 111271,
+        "line": 5251,
+        "end_line": 5256
+      },
+      {
+        "name": "Unknown_750B60",
+        "start": 111365,
+        "end": 111706,
+        "line": 5259,
+        "end_line": 5267
+      },
+      {
+        "name": "Unknown_750C20",
+        "start": 112090,
+        "end": 113813,
+        "line": 5282,
+        "end_line": 5322
+      },
+      {
+        "name": "Unknown_7511A0",
+        "start": 114223,
+        "end": 115001,
+        "line": 5330,
+        "end_line": 5355
+      },
+      {
+        "name": "Unknown_751460",
+        "start": 115176,
+        "end": 116268,
+        "line": 5359,
+        "end_line": 5382
+      },
+      {
+        "name": "Unknown_751660",
+        "start": 116436,
+        "end": 116911,
+        "line": 5402,
+        "end_line": 5422
+      },
+      {
+        "name": "Unknown_7517E0",
+        "start": 117047,
+        "end": 117278,
+        "line": 5427,
+        "end_line": 5435
+      },
+      {
+        "name": "Unknown_751850",
+        "start": 117379,
+        "end": 117617,
+        "line": 5438,
+        "end_line": 5446
+      },
+      {
+        "name": "Unknown_7518A0",
+        "start": 117738,
+        "end": 118245,
+        "line": 5457,
+        "end_line": 5474
+      },
+      {
+        "name": "Unknown_7555B0",
+        "start": 118370,
+        "end": 118556,
+        "line": 5477,
+        "end_line": 5485
+      },
+      {
+        "name": "Unknown_755600",
+        "start": 119008,
+        "end": 119287,
+        "line": 5499,
+        "end_line": 5507
+      },
+      {
+        "name": "Handle_Command",
+        "start": 119557,
+        "end": 124247,
+        "line": 5546,
+        "end_line": 5692
+      },
+      {
+        "name": "Unknown_74D950",
+        "start": 124405,
+        "end": 124623,
+        "line": 5696,
+        "end_line": 5701
+      },
+      {
+        "name": "Print",
+        "start": 124694,
+        "end": 124951,
+        "line": 5704,
+        "end_line": 5713
+      },
+      {
+        "name": "Unknown_750F70",
+        "start": 125481,
+        "end": 126105,
+        "line": 5718,
+        "end_line": 5740
+      },
+      {
+        "name": "Render",
+        "start": 126695,
+        "end": 128740,
+        "line": 5750,
+        "end_line": 5821
+      },
+      {
+        "name": "Unknown_74B680",
+        "start": 129124,
+        "end": 129627,
+        "line": 5827,
+        "end_line": 5845
+      },
+      {
+        "name": "Unknown_74BA30",
+        "start": 129862,
+        "end": 130308,
+        "line": 5849,
+        "end_line": 5866
+      },
+      {
+        "name": "Unknown_744240",
+        "start": 132658,
+        "end": 132723,
+        "line": 5897,
+        "end_line": 5899
+      }
+    ],
+    "target": {
+      "name": "Unknown_749ED0",
+      "start": 74135,
+      "end": 77512,
+      "line": 3338,
+      "end_line": 3422
+    },
+    "transformations": [
+      [
+        "static void Unknown_740050(",
+        "void Unknown_740050("
+      ],
+      [
+        "bool SpaceClientClass::Unknown_749ED0(const char *text)\n{\n\tOptionManagerClass *options = OptionManagerClass::Instance;\n\tstd::string channel = \"\";\n\tbool valid = true;\n\tbool monitoring = true;\n\tif (strncmp(text, \"/gen\", 4) == 0) {\n\t\tif (text[4] != '\\0' && text[4] != ' ') goto invalid;\n\t\tif (options->Get_Bool(\"Channel_General\")) channel = \"General\";\n\t} else if (strncmp(text, \"/ooc\", 4) == 0) {\n\t\tif (text[4] != '\\0' && text[4] != ' ') goto invalid;\n\t\tif (options->Get_Bool(\"Channel_OOC\")) channel = \"OOC\";\n\t} else if (strncmp(text, \"/mkt\", 4) == 0) {\n\t\tif (text[4] != '\\0' && text[4] != ' ') goto invalid;\n\t\tif (options->Get_Bool(\"Channel_Market\")) channel = \"Market\";\n\t} else if (strncmp(text, \"/new\", 4) == 0) {\n\t\tif (text[4] != '\\0' && text[4] != ' ') goto invalid;\n\t\tif (options->Get_Bool(\"Channel_Newbie\")) channel = \"New Players\";\n\t} else if (strncmp(text, \"/jen\", 4) == 0) {\n\t\tif (text[4] != '\\0' && text[4] != ' ') goto invalid;\n\t\tif (options->Get_Bool(\"Channel_Jenquai\")) channel = \"Jenquai\";\n\t} else if (strncmp(text, \"/ter\", 4) == 0) {\n\t\tif (text[4] != '\\0' && text[4] != ' ') goto invalid;\n\t\tif (options->Get_Bool(\"Channel_Terran\")) channel = \"Terran\";\n\t} else if (strncmp(text, \"/pro\", 4) == 0) {\n\t\tif (text[4] != '\\0' && text[4] != ' ') goto invalid;\n\t\tif (options->Get_Bool(\"Channel_Progen\")) channel = \"Progen\";\n\t} else if (strncmp(text, \"/exp\", 4) == 0) {\n\t\tif (text[4] != '\\0' && text[4] != ' ') goto invalid;\n\t\tif (options->Get_Bool(\"Channel_Explorers\")) channel = \"Explorers\";\n\t} else if (strncmp(text, \"/tra\", 4) == 0) {\n\t\tif (text[4] != '\\0' && text[4] != ' ') goto invalid;\n\t\tif (options->Get_Bool(\"Channel_Traders\")) channel = \"Tradesmen\";\n\t} else if (strncmp(text, \"/war\", 4) == 0) {\n\t\tif (text[4] != '\\0' && text[4] != ' ') goto invalid;\n\t\tif (options->Get_Bool(\"Channel_Warriors\")) channel = \"Warriors\";\n\t} else if (strncmp(text, \"/sen\", 4) == 0) {\n\t\tif (text[4] != '\\0' && text[4] != ' ') goto invalid;\n\t\tif (options->Get_Bool(\"Channel_Sentinels\")) channel = \"Sentinels\";\n\t} else if (strncmp(text, \"/def\", 4) == 0) {\n\t\tif (text[4] != '\\0' && text[4] != ' ') goto invalid;\n\t\tif (options->Get_Bool(\"Channel_Defenders\")) channel = \"Defenders\";\n\t} else if (strncmp(text, \"/enf\", 4) == 0) {\n\t\tif (text[4] != '\\0' && text[4] != ' ') goto invalid;\n\t\tif (options->Get_Bool(\"Channel_Enforcers\")) channel = \"Enforcers\";\n\t} else {\n\t\tvalid = false;\n\t}\n\tif (valid) {\n\t\tif (channel.length() == 0) {\n\t\t\tUnknown_74D990(0x11, \"Not monitoring that channel.\", 0);\n\t\t\tmonitoring = false;\n\t\t}\n\t} else if (strncmp(text, \"/rad\", 4) == 0 && (text[4] == '\\0' || text[4] == ' ')) {\n\t\tchannel = ChatPanel->Unknown_5682C0();\n\t\tif (channel.length() == 0) {\n\t\t\tUnknown_74D990(0x11, \"Not monitoring a private channel.\", 0);\n\t\t\tmonitoring = false;\n\t\t}\n\t\tvalid = true;\n\t}\n\tif (!monitoring) return(true);\n\tif (!valid) {\ninvalid:\n\t\treturn(false);\n\t}\n\tchar buffer[512];\n\tSafe_Strncpy(buffer, 512, text);\n\tstd::vector<std::string> words;\n\tUnknown_740050(buffer, \" \", 2, words);\n\tif (words.size() != 2) {\n\t\tUnknown_74D990(0x11, \"No message to send.\", 0);\n\t\treturn(true);\n\t}\n\tstd::string message = Unknown_73FEF0(words[1].c_str());\n\tif (message.length() == 0) {\n\t\tUnknown_74D990(0x11, \"No message to send.\", 0);\n\t\treturn(true);\n\t}\n\tClientChatRequestPacketClass packet(0, Get_Unknown1138());\n\tpacket.Unknown24 = channel;\n\tpacket.Unknown34 = message;\n\tSend_Packet(&packet);\n\treturn(true);\n}",
+        "bool SpaceClientClass::Unknown_749ED0(const char *text)\n{\n\tOptionManagerClass *options = OptionManagerClass::Instance;\n\tstd::string channel = \"\";\n\tbool valid = true;\n\tbool monitoring = true;\n\tif (strncmp(text, \"/gen\", 4) == 0) {\n\t\tif (text[4] != '\\0' && text[4] != ' ') goto invalid;\n\t\tif (options->Get_Bool(\"Channel_General\")) channel.assign(\"General\");\n\t} else if (strncmp(text, \"/ooc\", 4) == 0) {\n\t\tif (text[4] != '\\0' && text[4] != ' ') goto invalid;\n\t\tif (options->Get_Bool(\"Channel_OOC\")) channel.assign(\"OOC\");\n\t} else if (strncmp(text, \"/mkt\", 4) == 0) {\n\t\tif (text[4] != '\\0' && text[4] != ' ') goto invalid;\n\t\tif (options->Get_Bool(\"Channel_Market\")) channel.assign(\"Market\");\n\t} else if (strncmp(text, \"/new\", 4) == 0) {\n\t\tif (text[4] != '\\0' && text[4] != ' ') goto invalid;\n\t\tif (options->Get_Bool(\"Channel_Newbie\")) channel.assign(\"New Players\");\n\t} else if (strncmp(text, \"/jen\", 4) == 0) {\n\t\tif (text[4] != '\\0' && text[4] != ' ') goto invalid;\n\t\tif (options->Get_Bool(\"Channel_Jenquai\")) channel.assign(\"Jenquai\");\n\t} else if (strncmp(text, \"/ter\", 4) == 0) {\n\t\tif (text[4] != '\\0' && text[4] != ' ') goto invalid;\n\t\tif (options->Get_Bool(\"Channel_Terran\")) channel.assign(\"Terran\");\n\t} else if (strncmp(text, \"/pro\", 4) == 0) {\n\t\tif (text[4] != '\\0' && text[4] != ' ') goto invalid;\n\t\tif (options->Get_Bool(\"Channel_Progen\")) channel.assign(\"Progen\");\n\t} else if (strncmp(text, \"/exp\", 4) == 0) {\n\t\tif (text[4] != '\\0' && text[4] != ' ') goto invalid;\n\t\tif (options->Get_Bool(\"Channel_Explorers\")) channel.assign(\"Explorers\");\n\t} else if (strncmp(text, \"/tra\", 4) == 0) {\n\t\tif (text[4] != '\\0' && text[4] != ' ') goto invalid;\n\t\tif (options->Get_Bool(\"Channel_Traders\")) channel.assign(\"Tradesmen\");\n\t} else if (strncmp(text, \"/war\", 4) == 0) {\n\t\tif (text[4] != '\\0' && text[4] != ' ') goto invalid;\n\t\tif (options->Get_Bool(\"Channel_Warriors\")) channel.assign(\"Warriors\");\n\t} else if (strncmp(text, \"/sen\", 4) == 0) {\n\t\tif (text[4] != '\\0' && text[4] != ' ') goto invalid;\n\t\tif (options->Get_Bool(\"Channel_Sentinels\")) channel.assign(\"Sentinels\");\n\t} else if (strncmp(text, \"/def\", 4) == 0) {\n\t\tif (text[4] != '\\0' && text[4] != ' ') goto invalid;\n\t\tif (options->Get_Bool(\"Channel_Defenders\")) channel.assign(\"Defenders\");\n\t} else if (strncmp(text, \"/enf\", 4) == 0) {\n\t\tif (text[4] != '\\0' && text[4] != ' ') goto invalid;\n\t\tif (options->Get_Bool(\"Channel_Enforcers\")) channel.assign(\"Enforcers\");\n\t} else {\n\t\tvalid = false;\n\t}\n\tif (valid) {\n\t\tif (channel.length() == 0) {\n\t\t\tUnknown_74D990(0x11, \"Not monitoring that channel.\", 0);\n\t\t\tmonitoring = false;\n\t\t}\n\t} else if (strncmp(text, \"/rad\", 4) == 0 && (text[4] == '\\0' || text[4] == ' ')) {\n\t\tchannel = ChatPanel->Unknown_5682C0();\n\t\tif (channel.length() == 0) {\n\t\t\tUnknown_74D990(0x11, \"Not monitoring a private channel.\", 0);\n\t\t\tmonitoring = false;\n\t\t}\n\t\tvalid = true;\n\t}\n\tif (!monitoring) return(true);\n\tif (!valid) {\ninvalid:\n\t\treturn(false);\n\t}\n\tchar buffer[512];\n\tSafe_Strncpy(buffer, 512, text);\n\tstd::vector<std::string> words;\n\tUnknown_740050(buffer, \" \", 2, words);\n\tif (words.size() != 2) {\n\t\tUnknown_74D990(0x11, \"No message to send.\", 0);\n\t\treturn(true);\n\t}\n\tstd::string message = Unknown_73FEF0(words[1].c_str());\n\tif (message.length() == 0) {\n\t\tUnknown_74D990(0x11, \"No message to send.\", 0);\n\t\treturn(true);\n\t}\n\tClientChatRequestPacketClass packet(0, Get_Unknown1138());\n\tpacket.Unknown24 = channel;\n\tpacket.Unknown34 = message;\n\tSend_Packet(&packet);\n\treturn(true);\n}"
+      ]
+    ]
+  },
+  "recipe_semantics": "Starting from the exact git blob, replace each listed whole-method span in reverse order by spaces preserving newlines; then apply each exact one-occurrence string transformation in listed order. No held implementation is rewritten or rebuilt.",
+  "canonical_response": "/nologo /c /MT /W3 /O2 /Ob2 /GX\n/FAs\n/DWIN32\n/D_WINDOWS\n/DWIN32_LEAN_AND_MEAN\n/DWINVER=0x400\n/DNDEBUG\n/DENABLE_WWPROFILE\n/I\"Z:\\home\\dev\\Projects\\EnB\\.work\\claim-428\\tree\\wwdebug\"\n/I\"Z:\\home\\dev\\Projects\\EnB\\.work\\claim-428\\tree\\wwlib\"\n/I\"Z:\\home\\dev\\Projects\\EnB\\.work\\claim-428\\tree\\wwmath\"\n/I\"Z:\\home\\dev\\Projects\\EnB\\.work\\claim-428\\tree\\wwsaveload\"\n/I\"Z:\\home\\dev\\Projects\\EnB\\.work\\claim-428\\tree\\wwaudio\"\n/I\"Z:\\home\\dev\\Projects\\EnB\\.work\\claim-428\\tree\\ww3d2\"\n/I\"Z:\\home\\dev\\Projects\\EnB\\.work\\claim-428\\tree\\wwshade\"\n/I\"C:\\EnBDevelopment\\SDK\\directx8\\include\"\n/I\"C:\\EnBDevelopment\\SDK\\radtools\\include_enb\"\n/I\"Z:\\home\\dev\\Projects\\EnB\\.work\\claim-428\\tree\\libs\\wwonline\"\n/I\"Z:\\home\\dev\\Projects\\EnB\\.work\\claim-428\\tree\\libs\\sgistl\"\n/I\"Z:\\home\\dev\\Projects\\EnB\\.work\\claim-428\\tree\"\n\"e:\\build\\beta\\G\\app\\client\\sclient.cpp\"\n",
+  "measurement": {
+    "symbol": "SpaceClientClass::Unknown_749ED0",
+    "mangled": "?Unknown_749ED0@SpaceClientClass@@QAE_NPBD@Z",
+    "address": "0x749ED0",
+    "ours": 822,
+    "client": 818,
+    "residue": 14,
+    "residue_regs": 10,
+    "residue_raw": 12,
+    "tables": [],
+    "branch": {
+      "bytes": [
+        2661,
+        2634
+      ],
+      "size": 0,
+      "target": 1
+    },
+    "class": "shape",
+    "reason": "14 masked rows differ; no simpler class fits",
+    "frame": [
+      "0x29c",
+      false,
+      true
+    ],
+    "frame_client": [
+      "0x29c",
+      false,
+      true
+    ],
+    "masked_sha256": "f9d0e71c3a91793b6f9ec8c558ddaadeb51e0d42122168ba06143843d5f35579",
+    "raw_normalized_sha256": "a160a6828ea7132e890674a526f0800a642b6cf1dba42ecf6c30a5974003a8c3",
+    "code_sha256": "f469b7d2d25ebc01c696acf540a876496add177a9f437119bc781161110e6f5a"
+  },
+  "source_sha256": "9117825f84cf64c99114ff4d85f0def8379636e4fb040d3823f5cf30378a0115",
+  "object_sha256": "beaf3092fcbc07f238cfeb7a805a7afaae97177bfacaeae90f8282492cae8569",
+  "replay_verified": true
+}

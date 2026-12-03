@@ -1,0 +1,94 @@
+{
+  "format": "claim428-source-replay-v1",
+  "base_revision": "50d8be68fc973b82d0f203d55c2e161ef3431c2c",
+  "coverage": "Actual source-only inputs and measurements. Diagnostics explicitly alter behavior or runtime calls and are never reconstruction candidates. No binary or retail listing included.",
+  "records": [
+    {
+      "name": "r69_conditional_argument_shared_error",
+      "classification": "changed-source-hypothesis",
+      "hypothesis": "Two-entry actual error report with direct conditional message argument, using the existing valid value: B arrives with valid=true; A falls into the report while valid=false, before its success-only valid=true assignment. W reports its own message then joins the separate handled label; M/success remain direct. Unlike r64 there is no named notice assignment/phi; argument-expression lowering may expose per-path literal pushes. Every report input is defined by the real recognized-public condition, no new flag/object/read. The public notice literal first appears after /rad in source, contrary to historical first-use placement inference; this caveat is explicit and any qualifying byte graph requires coordinator review. Reject surviving selection tests/register pushes, owner/inlining/slot/EH changes. Earlier U2 ternary used a new rad flag on a different base; no universal novelty claim.",
+      "inputs": [
+        {
+          "path": "app/client/sclient.cpp",
+          "base_sha256": "c59b6ff420291229fc833cf0a170b44ff5a60de7c210bf29ff8222355c5da2b6",
+          "input_sha256": "c131a11be223ab029b0cb3c0873e9f29be69f85d643d00be3c62d4c5ad5879b3",
+          "edits": [
+            {
+              "start": 74301,
+              "end": 74326,
+              "text": "",
+              "old": "\tbool monitoring = true;\n"
+            },
+            {
+              "start": 76548,
+              "end": 76631,
+              "text": "\t\t\tgoto report_channel_error;\n",
+              "old": "\t\t\tUnknown_74D990(0x11, \"Not monitoring that channel.\", 0);\n\t\t\tmonitoring = false;\n"
+            },
+            {
+              "start": 76791,
+              "end": 76879,
+              "text": "\t\t\treport_channel_error: Unknown_74D990(0x11, valid ? \"Not monitoring that channel.\" : \"Not monitoring a private channel.\", 0);\n\t\t\thandled_channel_error: return(true);\n",
+              "old": "\t\t\tUnknown_74D990(0x11, \"Not monitoring a private channel.\", 0);\n\t\t\tmonitoring = false;\n"
+            },
+            {
+              "start": 76902,
+              "end": 76934,
+              "text": "",
+              "old": "\tif (!monitoring) return(true);\n"
+            },
+            {
+              "start": 77180,
+              "end": 77196,
+              "text": "\t\tgoto handled_channel_error;\n",
+              "old": "\t\treturn(true);\n"
+            },
+            {
+              "start": 77511,
+              "end": 77511,
+              "text": "\n\n\n",
+              "old": ""
+            }
+          ]
+        }
+      ],
+      "measurement": {
+        "symbol": "SpaceClientClass::Unknown_749ED0",
+        "mangled": "?Unknown_749ED0@SpaceClientClass@@QAE_NPBD@Z",
+        "address": "0x749ED0",
+        "ours": 823,
+        "client": 818,
+        "residue": 103,
+        "residue_regs": 103,
+        "residue_raw": 131,
+        "tables": [],
+        "branch": {
+          "bytes": [
+            2666,
+            2634
+          ],
+          "size": 3,
+          "target": 1
+        },
+        "class": "shape",
+        "reason": "the same callees, 72 calls in ours and 71 in the client: a merged or split tail (return forms, workflow.md 3.1)",
+        "frame": [
+          "0x29c",
+          false,
+          true
+        ],
+        "frame_client": [
+          "0x29c",
+          false,
+          true
+        ],
+        "masked_sha256": "f7c9d36be431e9323d17421f1848a57bb6e0eb98f9b9d2e301ce816e203b5d20",
+        "raw_normalized_sha256": "4016f6623068fd5ced579ae3896e716b45681863852a8a1af9de67f24af216c9",
+        "code_sha256": "acc3c9534a16cbe6f9f774d587738a25c7827d2ce75ac3c4e3f0c9bf0308b438"
+      },
+      "pair_count": 614,
+      "pairs_gained": [],
+      "pairs_lost": []
+    }
+  ]
+}

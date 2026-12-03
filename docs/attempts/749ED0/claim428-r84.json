@@ -1,0 +1,100 @@
+{
+  "format": "claim428-source-replay-v1",
+  "base_revision": "50d8be68fc973b82d0f203d55c2e161ef3431c2c",
+  "coverage": "Actual source-only inputs and measurements. Diagnostics explicitly alter behavior or runtime calls and are never reconstruction candidates. No binary or retail listing included.",
+  "records": [
+    {
+      "name": "r84_message_validation_return_unit",
+      "classification": "changed-source-hypothesis",
+      "hypothesis": "M-specific real empty-message length/report predicate on the plain credited CFG. Caller still owns the actual trim-result string and all lifetimes; helper performs exactly the existing one length read and conditional report, and its actual result controls handled return. Unlike r2 report-only wrappers and r76/77 returning the condition scalar, this is an inlined operation with distinct helper success/failure return blocks. FB3 measured M membership changing B/A/W ownership; observed F529 credit makes that specific boundary relevant. No new object/read/work/type/helper-depth sweep. Require no predicate normalization/storage, exact copy expansion/slots/five-state EH and correct A-owned backward join. Helper literal appears earlier in source; literal-first-use placement inference is explicitly not claimed unchanged.",
+      "inputs": [
+        {
+          "path": "app/client/sclient.cpp",
+          "base_sha256": "c59b6ff420291229fc833cf0a170b44ff5a60de7c210bf29ff8222355c5da2b6",
+          "input_sha256": "64df54d8ab6a4f00d1eb8c1ad244d0bfb79848aeb69b48725e85ca72bb45a025",
+          "edits": [
+            {
+              "start": 73154,
+              "end": 73155,
+              "text": "static inline bool Unknown_Report_Empty_Message(SpaceClientClass *client, const std::string &message) { if (message.length() == 0) { client->Unknown_74D990(0x11, \"No message to send.\", 0); return(true); } return(false); }\n",
+              "old": "\n"
+            },
+            {
+              "start": 74301,
+              "end": 74326,
+              "text": "",
+              "old": "\tbool monitoring = true;\n"
+            },
+            {
+              "start": 76608,
+              "end": 76631,
+              "text": "\t\t\treturn(true);\n",
+              "old": "\t\t\tmonitoring = false;\n"
+            },
+            {
+              "start": 76856,
+              "end": 76879,
+              "text": "\t\t\treturn(true);\n",
+              "old": "\t\t\tmonitoring = false;\n"
+            },
+            {
+              "start": 76902,
+              "end": 76934,
+              "text": "",
+              "old": "\tif (!monitoring) return(true);\n"
+            },
+            {
+              "start": 77256,
+              "end": 77355,
+              "text": "\tif (Unknown_Report_Empty_Message(this, message)) return(true);\n",
+              "old": "\tif (message.length() == 0) {\n\t\tUnknown_74D990(0x11, \"No message to send.\", 0);\n\t\treturn(true);\n\t}\n"
+            },
+            {
+              "start": 77511,
+              "end": 77511,
+              "text": "\n\n\n\n\n",
+              "old": ""
+            }
+          ]
+        }
+      ],
+      "measurement": {
+        "symbol": "SpaceClientClass::Unknown_749ED0",
+        "mangled": "?Unknown_749ED0@SpaceClientClass@@QAE_NPBD@Z",
+        "address": "0x749ED0",
+        "ours": 789,
+        "client": 818,
+        "residue": 109,
+        "residue_regs": 98,
+        "residue_raw": 139,
+        "tables": [],
+        "branch": {
+          "bytes": [
+            2511,
+            2634
+          ],
+          "size": 3,
+          "target": 1
+        },
+        "class": "shape",
+        "reason": "the same callees, 69 calls in ours and 71 in the client: a merged or split tail (return forms, workflow.md 3.1)",
+        "frame": [
+          "0x29c",
+          false,
+          true
+        ],
+        "frame_client": [
+          "0x29c",
+          false,
+          true
+        ],
+        "masked_sha256": "2e1f87b167c2a7b0d85dc024f22751cd12eff8be15dd410504371e1ded8bc764",
+        "raw_normalized_sha256": "a7df50bb0e70a242bdfca505d3ed937a0f11dbfd92039424bd48a42b8e6c7abf",
+        "code_sha256": "146a340c0a2cf94180572122c5583a20d96bb5a6766285af218747140ed453bd"
+      },
+      "pair_count": 614,
+      "pairs_gained": [],
+      "pairs_lost": []
+    }
+  ]
+}

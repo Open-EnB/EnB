@@ -1,0 +1,717 @@
+{
+  "format": "claim428-source-replay-v1",
+  "base_revision": "50d8be68fc973b82d0f203d55c2e161ef3431c2c",
+  "source": "app/client/sclient.cpp",
+  "base_source_sha256": "c59b6ff420291229fc833cf0a170b44ff5a60de7c210bf29ff8222355c5da2b6",
+  "coverage": "Actual compiled input patches and measured metadata only; no binaries or retail listings.",
+  "records": [
+    {
+      "name": "r2_monitor_comma_return",
+      "classification": "changed-form",
+      "hypothesis": "Return expression evaluates the actual report then true in one full expression; compare EH cleanup placement against separate report and return statements.",
+      "inputs": [
+        {
+          "path": "app/client/sclient.cpp",
+          "base_sha256": "c59b6ff420291229fc833cf0a170b44ff5a60de7c210bf29ff8222355c5da2b6",
+          "input_sha256": "5cc5e1dd0027a5504195278117a5c2a10b6770d10912ee49e67ca69bd15a5e27",
+          "edits": [
+            {
+              "start": 77130,
+              "end": 77196,
+              "text": "\t\treturn(Unknown_74D990(0x11, \"No message to send.\", 0), true);\n",
+              "old": "\t\tUnknown_74D990(0x11, \"No message to send.\", 0);\n\t\treturn(true);\n"
+            },
+            {
+              "start": 77286,
+              "end": 77352,
+              "text": "\t\treturn(Unknown_74D990(0x11, \"No message to send.\", 0), true);\n",
+              "old": "\t\tUnknown_74D990(0x11, \"No message to send.\", 0);\n\t\treturn(true);\n"
+            },
+            {
+              "start": 77511,
+              "end": 77511,
+              "text": "\n\n",
+              "old": ""
+            }
+          ]
+        }
+      ],
+      "measurement": {
+        "symbol": "SpaceClientClass::Unknown_749ED0",
+        "mangled": "?Unknown_749ED0@SpaceClientClass@@QAE_NPBD@Z",
+        "address": "0x749ED0",
+        "ours": 822,
+        "client": 818,
+        "residue": 4,
+        "residue_regs": 4,
+        "residue_raw": 5,
+        "tables": [],
+        "branch": {
+          "bytes": [
+            2656,
+            2634
+          ],
+          "size": 0,
+          "target": 1
+        },
+        "class": "shape",
+        "reason": "the same callees, 72 calls in ours and 71 in the client: a merged or split tail (return forms, workflow.md 3.1)",
+        "frame": [
+          "0x29c",
+          false,
+          true
+        ],
+        "frame_client": [
+          "0x29c",
+          false,
+          true
+        ],
+        "masked_sha256": "f3ea4319bfec391c69bacde3d3e2838c5cb34aa7006aa7eff3007c5fd1d56891",
+        "raw_normalized_sha256": "9f35e8d500461a3e99e086518acec656e815822bbb8d40b1b29d228178c24cb0",
+        "code_sha256": "97dd958bbe7715f9fa72193e405f9fdbbb2a6a13988456f3a40b964e0df4ba04"
+      },
+      "pairs_gained": [],
+      "pairs_lost": [],
+      "pair_count": 614
+    },
+    {
+      "name": "r2_monitor_report_returns",
+      "classification": "changed-form",
+      "hypothesis": "A reporting helper returns handled=true from the actual message operation; the exact sibling FX1 demonstrates inline reporting layers can alter destructor-tail ownership.",
+      "inputs": [
+        {
+          "path": "app/client/sclient.cpp",
+          "base_sha256": "c59b6ff420291229fc833cf0a170b44ff5a60de7c210bf29ff8222355c5da2b6",
+          "input_sha256": "e8ccc2624d1d22f3d9c56e47d75d8e66f7c96daf4cea50320cb8535dcb7fc214",
+          "edits": [
+            {
+              "start": 73154,
+              "end": 73155,
+              "text": "static inline bool Unknown_Channel_Report(SpaceClientClass *client, char *message) { client->Unknown_74D990(0x11, message, 0); return(true); }\n",
+              "old": "\n"
+            },
+            {
+              "start": 76548,
+              "end": 76631,
+              "text": "\t\t\tmonitoring = !Unknown_Channel_Report(this, \"Not monitoring that channel.\");\n",
+              "old": "\t\t\tUnknown_74D990(0x11, \"Not monitoring that channel.\", 0);\n\t\t\tmonitoring = false;\n"
+            },
+            {
+              "start": 76791,
+              "end": 76879,
+              "text": "\t\t\tmonitoring = !Unknown_Channel_Report(this, \"Not monitoring a private channel.\");\n",
+              "old": "\t\t\tUnknown_74D990(0x11, \"Not monitoring a private channel.\", 0);\n\t\t\tmonitoring = false;\n"
+            },
+            {
+              "start": 77130,
+              "end": 77196,
+              "text": "\t\treturn(Unknown_Channel_Report(this, \"No message to send.\"));\n",
+              "old": "\t\tUnknown_74D990(0x11, \"No message to send.\", 0);\n\t\treturn(true);\n"
+            },
+            {
+              "start": 77286,
+              "end": 77352,
+              "text": "\t\treturn(Unknown_Channel_Report(this, \"No message to send.\"));\n",
+              "old": "\t\tUnknown_74D990(0x11, \"No message to send.\", 0);\n\t\treturn(true);\n"
+            },
+            {
+              "start": 77511,
+              "end": 77511,
+              "text": "\n\n\n\n",
+              "old": ""
+            }
+          ]
+        }
+      ],
+      "measurement": {
+        "symbol": "SpaceClientClass::Unknown_749ED0",
+        "mangled": "?Unknown_749ED0@SpaceClientClass@@QAE_NPBD@Z",
+        "address": "0x749ED0",
+        "ours": 822,
+        "client": 818,
+        "residue": 4,
+        "residue_regs": 4,
+        "residue_raw": 5,
+        "tables": [],
+        "branch": {
+          "bytes": [
+            2656,
+            2634
+          ],
+          "size": 0,
+          "target": 1
+        },
+        "class": "shape",
+        "reason": "the same callees, 72 calls in ours and 71 in the client: a merged or split tail (return forms, workflow.md 3.1)",
+        "frame": [
+          "0x29c",
+          false,
+          true
+        ],
+        "frame_client": [
+          "0x29c",
+          false,
+          true
+        ],
+        "masked_sha256": "f3ea4319bfec391c69bacde3d3e2838c5cb34aa7006aa7eff3007c5fd1d56891",
+        "raw_normalized_sha256": "9f35e8d500461a3e99e086518acec656e815822bbb8d40b1b29d228178c24cb0",
+        "code_sha256": "97dd958bbe7715f9fa72193e405f9fdbbb2a6a13988456f3a40b964e0df4ba04"
+      },
+      "pairs_gained": [],
+      "pairs_lost": [],
+      "pair_count": 614
+    },
+    {
+      "name": "r2_monitor_send_do",
+      "classification": "changed-form",
+      "hypothesis": "Late parse/send scope has ordinary break exits and one return, preserving word/message/packet destructor order; asks whether tail-sharing can reach the earlier report return.",
+      "inputs": [
+        {
+          "path": "app/client/sclient.cpp",
+          "base_sha256": "c59b6ff420291229fc833cf0a170b44ff5a60de7c210bf29ff8222355c5da2b6",
+          "input_sha256": "555ab7de90ca9d609c1b07433b6f9bc9404ca512efde18496630484e466a3fa7",
+          "edits": [
+            {
+              "start": 76978,
+              "end": 76997,
+              "text": "\tdo { char buffer[512];\n",
+              "old": "\tchar buffer[512];\n"
+            },
+            {
+              "start": 77180,
+              "end": 77196,
+              "text": "\t\tbreak;\n",
+              "old": "\t\treturn(true);\n"
+            },
+            {
+              "start": 77336,
+              "end": 77352,
+              "text": "\t\tbreak;\n",
+              "old": "\t\treturn(true);\n"
+            },
+            {
+              "start": 77496,
+              "end": 77511,
+              "text": "\t} while (false); return(true);\n",
+              "old": "\treturn(true);\n"
+            }
+          ]
+        }
+      ],
+      "measurement": {
+        "symbol": "SpaceClientClass::Unknown_749ED0",
+        "mangled": "?Unknown_749ED0@SpaceClientClass@@QAE_NPBD@Z",
+        "address": "0x749ED0",
+        "ours": 794,
+        "client": 818,
+        "residue": 226,
+        "residue_regs": 140,
+        "residue_raw": 233,
+        "tables": [],
+        "branch": {
+          "bytes": [
+            2543,
+            2634
+          ],
+          "size": 4,
+          "target": 2
+        },
+        "class": "inline-budget",
+        "reason": "68 calls in ours, 71 in the client; 2 callees only in the client: ??_G?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAEPAXI@Z",
+        "frame": [
+          "0x28c",
+          false,
+          true
+        ],
+        "frame_client": [
+          "0x29c",
+          false,
+          true
+        ],
+        "masked_sha256": "7edbd0b8d7fda5a6172605d5de6d5208b62395bb92f84e8adc373037ec332d86",
+        "raw_normalized_sha256": "0940d377a94bba83c17761bbdbee029a03ca4dda0f84e6ac4359af0d48b9cd26",
+        "code_sha256": "3302cdaeda9fdd65b66bac26a23f9ba5b2055c2a8035176dd9feffd2ce15d0cd"
+      },
+      "pairs_gained": [],
+      "pairs_lost": [],
+      "pair_count": 614
+    },
+    {
+      "name": "r2_plain_comma_return",
+      "classification": "changed-form",
+      "hypothesis": "Return expression evaluates the actual report then true in one full expression; compare EH cleanup placement against separate report and return statements.",
+      "inputs": [
+        {
+          "path": "app/client/sclient.cpp",
+          "base_sha256": "c59b6ff420291229fc833cf0a170b44ff5a60de7c210bf29ff8222355c5da2b6",
+          "input_sha256": "a6dd2f37e2b219a334c497a8ffe6047cc81fed14fef8c2ad85c9049d1c6a52c2",
+          "edits": [
+            {
+              "start": 74301,
+              "end": 74326,
+              "text": "",
+              "old": "\tbool monitoring = true;\n"
+            },
+            {
+              "start": 76548,
+              "end": 76631,
+              "text": "\t\t\treturn(Unknown_74D990(0x11, \"Not monitoring that channel.\", 0), true);\n",
+              "old": "\t\t\tUnknown_74D990(0x11, \"Not monitoring that channel.\", 0);\n\t\t\tmonitoring = false;\n"
+            },
+            {
+              "start": 76791,
+              "end": 76879,
+              "text": "\t\t\treturn(Unknown_74D990(0x11, \"Not monitoring a private channel.\", 0), true);\n",
+              "old": "\t\t\tUnknown_74D990(0x11, \"Not monitoring a private channel.\", 0);\n\t\t\tmonitoring = false;\n"
+            },
+            {
+              "start": 76902,
+              "end": 76934,
+              "text": "",
+              "old": "\tif (!monitoring) return(true);\n"
+            },
+            {
+              "start": 77130,
+              "end": 77196,
+              "text": "\t\treturn(Unknown_74D990(0x11, \"No message to send.\", 0), true);\n",
+              "old": "\t\tUnknown_74D990(0x11, \"No message to send.\", 0);\n\t\treturn(true);\n"
+            },
+            {
+              "start": 77286,
+              "end": 77352,
+              "text": "\t\treturn(Unknown_74D990(0x11, \"No message to send.\", 0), true);\n",
+              "old": "\t\tUnknown_74D990(0x11, \"No message to send.\", 0);\n\t\treturn(true);\n"
+            },
+            {
+              "start": 77511,
+              "end": 77511,
+              "text": "\n\n\n\n\n\n",
+              "old": ""
+            }
+          ]
+        }
+      ],
+      "measurement": {
+        "symbol": "SpaceClientClass::Unknown_749ED0",
+        "mangled": "?Unknown_749ED0@SpaceClientClass@@QAE_NPBD@Z",
+        "address": "0x749ED0",
+        "ours": 818,
+        "client": 818,
+        "residue": 14,
+        "residue_regs": 14,
+        "residue_raw": 14,
+        "tables": [],
+        "branch": {
+          "bytes": [
+            2637,
+            2634
+          ],
+          "size": 3,
+          "target": 1
+        },
+        "class": "order-only",
+        "reason": "the same 818 instructions, registers included, in another order",
+        "frame": [
+          "0x29c",
+          false,
+          true
+        ],
+        "frame_client": [
+          "0x29c",
+          false,
+          true
+        ],
+        "masked_sha256": "f8bea2b0f4d9b8b4e78e1554c0ed9f258dfb9c8dca06875d65d15ff7a0c598a7",
+        "raw_normalized_sha256": "5972a2d0be6a9b76e546db528345e944c877d10d99d19b43968cd2f1beebfb26",
+        "code_sha256": "9790ef2a4b7c6a0b0a7ca0478049c3c7407787acfdb4fd10f906a50cc0f5541d"
+      },
+      "pairs_gained": [],
+      "pairs_lost": [],
+      "pair_count": 614
+    },
+    {
+      "name": "r2_plain_early_report",
+      "classification": "changed-form",
+      "hypothesis": "Localize reporting-helper return layering to early exits to identify which sites control cleanup sharing.",
+      "inputs": [
+        {
+          "path": "app/client/sclient.cpp",
+          "base_sha256": "c59b6ff420291229fc833cf0a170b44ff5a60de7c210bf29ff8222355c5da2b6",
+          "input_sha256": "3c0ea9e166c8fcc41ee723b03ebfe4c93cd3cbef2c8e896bf24b60a960ad7487",
+          "edits": [
+            {
+              "start": 73154,
+              "end": 73155,
+              "text": "static inline bool Unknown_Channel_Report(SpaceClientClass *client, char *message) { client->Unknown_74D990(0x11, message, 0); return(true); }\n",
+              "old": "\n"
+            },
+            {
+              "start": 74301,
+              "end": 74326,
+              "text": "",
+              "old": "\tbool monitoring = true;\n"
+            },
+            {
+              "start": 76548,
+              "end": 76631,
+              "text": "\t\t\treturn(Unknown_Channel_Report(this, \"Not monitoring that channel.\"));\n",
+              "old": "\t\t\tUnknown_74D990(0x11, \"Not monitoring that channel.\", 0);\n\t\t\tmonitoring = false;\n"
+            },
+            {
+              "start": 76791,
+              "end": 76879,
+              "text": "\t\t\treturn(Unknown_Channel_Report(this, \"Not monitoring a private channel.\"));\n",
+              "old": "\t\t\tUnknown_74D990(0x11, \"Not monitoring a private channel.\", 0);\n\t\t\tmonitoring = false;\n"
+            },
+            {
+              "start": 76902,
+              "end": 76934,
+              "text": "",
+              "old": "\tif (!monitoring) return(true);\n"
+            },
+            {
+              "start": 77511,
+              "end": 77511,
+              "text": "\n\n\n\n",
+              "old": ""
+            }
+          ]
+        }
+      ],
+      "measurement": {
+        "symbol": "SpaceClientClass::Unknown_749ED0",
+        "mangled": "?Unknown_749ED0@SpaceClientClass@@QAE_NPBD@Z",
+        "address": "0x749ED0",
+        "ours": 818,
+        "client": 818,
+        "residue": 14,
+        "residue_regs": 14,
+        "residue_raw": 14,
+        "tables": [],
+        "branch": {
+          "bytes": [
+            2637,
+            2634
+          ],
+          "size": 3,
+          "target": 1
+        },
+        "class": "order-only",
+        "reason": "the same 818 instructions, registers included, in another order",
+        "frame": [
+          "0x29c",
+          false,
+          true
+        ],
+        "frame_client": [
+          "0x29c",
+          false,
+          true
+        ],
+        "masked_sha256": "f8bea2b0f4d9b8b4e78e1554c0ed9f258dfb9c8dca06875d65d15ff7a0c598a7",
+        "raw_normalized_sha256": "5972a2d0be6a9b76e546db528345e944c877d10d99d19b43968cd2f1beebfb26",
+        "code_sha256": "9790ef2a4b7c6a0b0a7ca0478049c3c7407787acfdb4fd10f906a50cc0f5541d"
+      },
+      "pairs_gained": [],
+      "pairs_lost": [],
+      "pair_count": 614
+    },
+    {
+      "name": "r2_plain_late_report",
+      "classification": "changed-form",
+      "hypothesis": "Localize reporting-helper return layering to late exits to identify which sites control cleanup sharing.",
+      "inputs": [
+        {
+          "path": "app/client/sclient.cpp",
+          "base_sha256": "c59b6ff420291229fc833cf0a170b44ff5a60de7c210bf29ff8222355c5da2b6",
+          "input_sha256": "b63d2385150e96eadc4994f93a12dc08bff1b863e2b3eefff6789c7435a1b1ea",
+          "edits": [
+            {
+              "start": 73154,
+              "end": 73155,
+              "text": "static inline bool Unknown_Channel_Report(SpaceClientClass *client, char *message) { client->Unknown_74D990(0x11, message, 0); return(true); }\n",
+              "old": "\n"
+            },
+            {
+              "start": 74301,
+              "end": 74326,
+              "text": "",
+              "old": "\tbool monitoring = true;\n"
+            },
+            {
+              "start": 76608,
+              "end": 76631,
+              "text": "\t\t\treturn(true);\n",
+              "old": "\t\t\tmonitoring = false;\n"
+            },
+            {
+              "start": 76856,
+              "end": 76879,
+              "text": "\t\t\treturn(true);\n",
+              "old": "\t\t\tmonitoring = false;\n"
+            },
+            {
+              "start": 76902,
+              "end": 76934,
+              "text": "",
+              "old": "\tif (!monitoring) return(true);\n"
+            },
+            {
+              "start": 77130,
+              "end": 77196,
+              "text": "\t\treturn(Unknown_Channel_Report(this, \"No message to send.\"));\n",
+              "old": "\t\tUnknown_74D990(0x11, \"No message to send.\", 0);\n\t\treturn(true);\n"
+            },
+            {
+              "start": 77286,
+              "end": 77352,
+              "text": "\t\treturn(Unknown_Channel_Report(this, \"No message to send.\"));\n",
+              "old": "\t\tUnknown_74D990(0x11, \"No message to send.\", 0);\n\t\treturn(true);\n"
+            },
+            {
+              "start": 77511,
+              "end": 77511,
+              "text": "\n\n\n\n",
+              "old": ""
+            }
+          ]
+        }
+      ],
+      "measurement": {
+        "symbol": "SpaceClientClass::Unknown_749ED0",
+        "mangled": "?Unknown_749ED0@SpaceClientClass@@QAE_NPBD@Z",
+        "address": "0x749ED0",
+        "ours": 818,
+        "client": 818,
+        "residue": 14,
+        "residue_regs": 14,
+        "residue_raw": 14,
+        "tables": [],
+        "branch": {
+          "bytes": [
+            2637,
+            2634
+          ],
+          "size": 3,
+          "target": 1
+        },
+        "class": "order-only",
+        "reason": "the same 818 instructions, registers included, in another order",
+        "frame": [
+          "0x29c",
+          false,
+          true
+        ],
+        "frame_client": [
+          "0x29c",
+          false,
+          true
+        ],
+        "masked_sha256": "f8bea2b0f4d9b8b4e78e1554c0ed9f258dfb9c8dca06875d65d15ff7a0c598a7",
+        "raw_normalized_sha256": "5972a2d0be6a9b76e546db528345e944c877d10d99d19b43968cd2f1beebfb26",
+        "code_sha256": "9790ef2a4b7c6a0b0a7ca0478049c3c7407787acfdb4fd10f906a50cc0f5541d"
+      },
+      "pairs_gained": [],
+      "pairs_lost": [],
+      "pair_count": 614
+    },
+    {
+      "name": "r2_plain_report_returns",
+      "classification": "changed-form",
+      "hypothesis": "A reporting helper returns handled=true from the actual message operation; the exact sibling FX1 demonstrates inline reporting layers can alter destructor-tail ownership.",
+      "inputs": [
+        {
+          "path": "app/client/sclient.cpp",
+          "base_sha256": "c59b6ff420291229fc833cf0a170b44ff5a60de7c210bf29ff8222355c5da2b6",
+          "input_sha256": "4d12114cfae35dc719428f6a4f6c5b9bb66d7b06638c9955093a6c6db16e8d48",
+          "edits": [
+            {
+              "start": 73154,
+              "end": 73155,
+              "text": "static inline bool Unknown_Channel_Report(SpaceClientClass *client, char *message) { client->Unknown_74D990(0x11, message, 0); return(true); }\n",
+              "old": "\n"
+            },
+            {
+              "start": 74301,
+              "end": 74326,
+              "text": "",
+              "old": "\tbool monitoring = true;\n"
+            },
+            {
+              "start": 76548,
+              "end": 76631,
+              "text": "\t\t\treturn(Unknown_Channel_Report(this, \"Not monitoring that channel.\"));\n",
+              "old": "\t\t\tUnknown_74D990(0x11, \"Not monitoring that channel.\", 0);\n\t\t\tmonitoring = false;\n"
+            },
+            {
+              "start": 76791,
+              "end": 76879,
+              "text": "\t\t\treturn(Unknown_Channel_Report(this, \"Not monitoring a private channel.\"));\n",
+              "old": "\t\t\tUnknown_74D990(0x11, \"Not monitoring a private channel.\", 0);\n\t\t\tmonitoring = false;\n"
+            },
+            {
+              "start": 76902,
+              "end": 76934,
+              "text": "",
+              "old": "\tif (!monitoring) return(true);\n"
+            },
+            {
+              "start": 77130,
+              "end": 77196,
+              "text": "\t\treturn(Unknown_Channel_Report(this, \"No message to send.\"));\n",
+              "old": "\t\tUnknown_74D990(0x11, \"No message to send.\", 0);\n\t\treturn(true);\n"
+            },
+            {
+              "start": 77286,
+              "end": 77352,
+              "text": "\t\treturn(Unknown_Channel_Report(this, \"No message to send.\"));\n",
+              "old": "\t\tUnknown_74D990(0x11, \"No message to send.\", 0);\n\t\treturn(true);\n"
+            },
+            {
+              "start": 77511,
+              "end": 77511,
+              "text": "\n\n\n\n\n\n",
+              "old": ""
+            }
+          ]
+        }
+      ],
+      "measurement": {
+        "symbol": "SpaceClientClass::Unknown_749ED0",
+        "mangled": "?Unknown_749ED0@SpaceClientClass@@QAE_NPBD@Z",
+        "address": "0x749ED0",
+        "ours": 818,
+        "client": 818,
+        "residue": 14,
+        "residue_regs": 14,
+        "residue_raw": 14,
+        "tables": [],
+        "branch": {
+          "bytes": [
+            2637,
+            2634
+          ],
+          "size": 3,
+          "target": 1
+        },
+        "class": "order-only",
+        "reason": "the same 818 instructions, registers included, in another order",
+        "frame": [
+          "0x29c",
+          false,
+          true
+        ],
+        "frame_client": [
+          "0x29c",
+          false,
+          true
+        ],
+        "masked_sha256": "f8bea2b0f4d9b8b4e78e1554c0ed9f258dfb9c8dca06875d65d15ff7a0c598a7",
+        "raw_normalized_sha256": "5972a2d0be6a9b76e546db528345e944c877d10d99d19b43968cd2f1beebfb26",
+        "code_sha256": "9790ef2a4b7c6a0b0a7ca0478049c3c7407787acfdb4fd10f906a50cc0f5541d"
+      },
+      "pairs_gained": [],
+      "pairs_lost": [],
+      "pair_count": 614
+    },
+    {
+      "name": "r2_plain_send_do",
+      "classification": "changed-form",
+      "hypothesis": "Late parse/send scope has ordinary break exits and one return, preserving word/message/packet destructor order; asks whether tail-sharing can reach the earlier report return.",
+      "inputs": [
+        {
+          "path": "app/client/sclient.cpp",
+          "base_sha256": "c59b6ff420291229fc833cf0a170b44ff5a60de7c210bf29ff8222355c5da2b6",
+          "input_sha256": "1178724eeb6a937a526878622e84d8564cf14110ca144f21dab0f6c68329eb9f",
+          "edits": [
+            {
+              "start": 74301,
+              "end": 74326,
+              "text": "",
+              "old": "\tbool monitoring = true;\n"
+            },
+            {
+              "start": 76608,
+              "end": 76631,
+              "text": "\t\t\treturn(true);\n",
+              "old": "\t\t\tmonitoring = false;\n"
+            },
+            {
+              "start": 76856,
+              "end": 76879,
+              "text": "\t\t\treturn(true);\n",
+              "old": "\t\t\tmonitoring = false;\n"
+            },
+            {
+              "start": 76902,
+              "end": 76934,
+              "text": "",
+              "old": "\tif (!monitoring) return(true);\n"
+            },
+            {
+              "start": 76978,
+              "end": 76997,
+              "text": "\tdo { char buffer[512];\n",
+              "old": "\tchar buffer[512];\n"
+            },
+            {
+              "start": 77180,
+              "end": 77196,
+              "text": "\t\tbreak;\n",
+              "old": "\t\treturn(true);\n"
+            },
+            {
+              "start": 77336,
+              "end": 77352,
+              "text": "\t\tbreak;\n",
+              "old": "\t\treturn(true);\n"
+            },
+            {
+              "start": 77496,
+              "end": 77511,
+              "text": "\t} while (false); return(true);\n\n\n",
+              "old": "\treturn(true);\n"
+            }
+          ]
+        }
+      ],
+      "measurement": {
+        "symbol": "SpaceClientClass::Unknown_749ED0",
+        "mangled": "?Unknown_749ED0@SpaceClientClass@@QAE_NPBD@Z",
+        "address": "0x749ED0",
+        "ours": 794,
+        "client": 818,
+        "residue": 226,
+        "residue_regs": 140,
+        "residue_raw": 233,
+        "tables": [],
+        "branch": {
+          "bytes": [
+            2543,
+            2634
+          ],
+          "size": 4,
+          "target": 2
+        },
+        "class": "inline-budget",
+        "reason": "68 calls in ours, 71 in the client; 2 callees only in the client: ??_G?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAEPAXI@Z",
+        "frame": [
+          "0x28c",
+          false,
+          true
+        ],
+        "frame_client": [
+          "0x29c",
+          false,
+          true
+        ],
+        "masked_sha256": "7edbd0b8d7fda5a6172605d5de6d5208b62395bb92f84e8adc373037ec332d86",
+        "raw_normalized_sha256": "0940d377a94bba83c17761bbdbee029a03ca4dda0f84e6ac4359af0d48b9cd26",
+        "code_sha256": "3302cdaeda9fdd65b66bac26a23f9ba5b2055c2a8035176dd9feffd2ce15d0cd"
+      },
+      "pairs_gained": [],
+      "pairs_lost": [],
+      "pair_count": 614
+    }
+  ]
+}

@@ -1,0 +1,71 @@
+Claim 428, 2026-12-02, gpt-6-astra, xhigh, accountable @vessellaj.
+Target SpaceClientClass::Unknown_749ED0, 0x749ED0, app/client/sclient.cpp.
+Base 50d8be68fc973b82d0f203d55c2e161ef3431c2c; source SHA-256
+c59b6ff420291229fc833cf0a170b44ff5a60de7c210bf29ff8222355c5da2b6.
+
+No gain. No C/C++ change proposed. No unmatched prerequisite established.
+Fresh canonical VC6 SP4 baseline and unchanged repeat: 822/818 instructions,
+2656/2634 bytes, frame 0x29C both, masked 4/raw 5, 72/71 calls.
+The four extra instructions remain the private channel-string cleanup in the
+words-count failure exit. Retail instead jumps to the /rad cleanup at 0x74A5A4.
+The transient push explains the raw fifth stack-offset difference; the vector
+end pointer is still the same object field. Plain early returns reproduce the
+old 818-instruction, 14-row alternate: W joins the channel cleanup, but the
+shared reporting tail belongs to the first/join message instead of /rad.
+
+Read all 342 prior recorded forms' rows, both retained target stashes and the
+retained exact Handle_Command FX1 source batches. Most old individual source
+inputs (including FB3 v1-v10) are not present; only their actual retained notes
+and available forms were inspected, not reconstructed as historical inputs.
+New lever: the Nov30 exact sibling 0x74ABC0's named packet/accessor changes
+demonstrated that real source layers shift the first inline destructor and
+which return owns a shared tail. The target's current boundary already agrees
+with retail (M first inline; B/A/W outlined), so a literal recipe did not apply.
+
+34 changed-source compiled inputs: 33 new hypothesis forms and one historical
+plain-return control. Three unchanged controls are separate. 37 successful
+compilations total, 13 distinct raw body groups, 13 raw normalized groups,
+13 masked groups. One scratch recorder was interrupted before compilation
+because full-file character diffing was quadratic; line-based lossless edits
+replaced it. No compiler-invalid or semantically invalid compiled forms.
+
+r1 (8 inputs): plain control 14; W backward goto to existing monitoring return
+13 (delays the channel address calculation correctly but relocates shared
+cleanup ownership); both late errors to that return 90; message if/else or
+success-first scopes 143-159; actual packet string assign operations duplicate 4.
+r2 (8): reporting helper returning true at all/early/late sites, plus comma
+report-and-return expressions, duplicate 4 or 14. Actual do/break send scope
+forms both produce 226 and the wrong inline-cleanup boundary.
+r3 (8): actual string empty() accessors at M or all string tests duplicate
+4/14. Words failure/success if/else scopes produce 60-86 (790 instructions),
+changing cleanup/inlining rather than improving the residual merge.
+r4 (4): read-only trimmed message as const value or lifetime-extended const
+reference, on both baselines, duplicates 4/14.
+r5 (6): explicit actual constructor allocator inputs at words, channel, or
+both, on both baselines, duplicates 4/14. These use existing VECTOR/XSTRING
+default-parameter types, not custom allocators or dead max_size reads.
+
+All 37 runs preserve exactly the baseline's 614 translation-unit pairs;
+Handle_Command 0x74ABC0 and parser helpers 0x73FEF0/0x740050 remain exact.
+Independent near-match audit: 143 corresponding relocation fields resolve to
+the actual retail targets/addends/payloads; all five unwind states, predecessor
+links, handler, FuncInfo and complete cleanup funclets match. The extra _Tidy
+call is explicitly excluded from corresponding-reference coverage. This is
+not a full-body exactness claim. No filename-payload exception occurs here.
+No full-app candidate proof was run because no candidate qualified.
+The final restored 549086-byte object differs from the baseline only in COFF
+timestamp bytes 4 and 5; all code, symbols, references, payloads and EH graphs
+are identical. The explicit-object near-match audit passes on it again.
+
+Replay: claim428-controls.json and claim428-r1.json through claim428-r5.json
+contain actual input SHA-256 values, reversible edits, hypotheses, measurements,
+code groups and pair deltas. Every forward/reverse source roundtrip passed.
+The private full report/audit/runner remain under .work/claim-428/.
+
+Remaining blocker is the isolated compiler cleanup-tail ownership. Further
+equivalent return spelling and dead-budget sweeps have no evidence-backed
+direction. Reopen for a demonstrated equivalent compound-cleanup source form,
+new original-source/helper evidence, or a relevant upstream change that actually
+changes this baseline. Absence of a match is not evidence of an unmatched
+prerequisite. Production tree, immutable snapshot and canonical alias restored;
+no compiler jobs/VM leases, no commits or GitHub writes.

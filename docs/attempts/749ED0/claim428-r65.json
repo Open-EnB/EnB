@@ -1,0 +1,99 @@
+{
+  "format": "claim428-source-replay-v1",
+  "base_revision": "50d8be68fc973b82d0f203d55c2e161ef3431c2c",
+  "coverage": "Actual source-only inputs and measurements. Diagnostics explicitly alter behavior or runtime calls and are never reconstruction candidates. No binary or retail listing included.",
+  "records": [
+    {
+      "name": "r65_public_empty_literal_predicate",
+      "classification": "changed-source-hypothesis",
+      "hypothesis": "B-only real native basic_string equality to the empty literal on plain CFG; A remains the ordinary length guard. STRING operator== calls compare(const char*), which obtains length and computes a bounded lexicographic compare; this is a genuine predicate API/inline graph, not a dead operation or zero-range overload. No retained actual source has this expression. Test whether its zero-length constant folds to the retail guard while changing B report/cleanup merge history; reject surviving SCAS, compare/call, exception, slot, or ownership changes. Missing individual historical FB3 artifacts prevent a universal novelty claim.",
+      "inputs": [
+        {
+          "path": "app/client/sclient.cpp",
+          "base_sha256": "c59b6ff420291229fc833cf0a170b44ff5a60de7c210bf29ff8222355c5da2b6",
+          "input_sha256": "a6e480599871d2d8e3d2dd109ca36d663cc289dbe5a3682dcb3e9d0bbab0a5da",
+          "edits": [
+            {
+              "start": 74301,
+              "end": 74326,
+              "text": "",
+              "old": "\tbool monitoring = true;\n"
+            },
+            {
+              "start": 76517,
+              "end": 76548,
+              "text": "\t\tif (channel == \"\") {\n",
+              "old": "\t\tif (channel.length() == 0) {\n"
+            },
+            {
+              "start": 76608,
+              "end": 76631,
+              "text": "\t\t\treturn(true);\n",
+              "old": "\t\t\tmonitoring = false;\n"
+            },
+            {
+              "start": 76856,
+              "end": 76879,
+              "text": "\t\t\treturn(true);\n",
+              "old": "\t\t\tmonitoring = false;\n"
+            },
+            {
+              "start": 76902,
+              "end": 76934,
+              "text": "",
+              "old": "\tif (!monitoring) return(true);\n"
+            },
+            {
+              "start": 77511,
+              "end": 77511,
+              "text": "\n\n",
+              "old": ""
+            }
+          ]
+        }
+      ],
+      "measurement": {
+        "symbol": "SpaceClientClass::Unknown_749ED0",
+        "mangled": "?Unknown_749ED0@SpaceClientClass@@QAE_NPBD@Z",
+        "address": "0x749ED0",
+        "ours": 830,
+        "client": 818,
+        "residue": 28,
+        "residue_regs": 27,
+        "residue_raw": 28,
+        "tables": [],
+        "branch": {
+          "bytes": [
+            2668,
+            2634
+          ],
+          "size": 3,
+          "target": 1
+        },
+        "class": "inline-budget",
+        "reason": "72 calls in ours, 71 in the client; called only in ours: ?compare@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QBEHIIPBDI@Z",
+        "frame": [
+          "0x29c",
+          false,
+          true
+        ],
+        "frame_client": [
+          "0x29c",
+          false,
+          true
+        ],
+        "masked_sha256": "bfe37cd4c4fc499b0e6e647220a0ed794391e1ada6c7749fe3ecc7382c7f6bdb",
+        "raw_normalized_sha256": "0e9f1532ef32a3f1aede1a7206db929104c1b2bcf8e07745e83c4c7717ff6c3c",
+        "code_sha256": "63ca4873c9a3b5e6e1b2c766e023a97c52f14c871695726396f8b65a06c6db85"
+      },
+      "pair_count": 615,
+      "pairs_gained": [
+        [
+          "sclient.obj",
+          "0x42DB80"
+        ]
+      ],
+      "pairs_lost": []
+    }
+  ]
+}

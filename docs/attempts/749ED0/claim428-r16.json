@@ -1,0 +1,250 @@
+{
+  "format": "claim428-source-replay-v1",
+  "base_revision": "50d8be68fc973b82d0f203d55c2e161ef3431c2c",
+  "coverage": "Actual source-only inputs and measurements. Diagnostics explicitly alter behavior or runtime calls and are never reconstruction candidates. No binary or retail listing included.",
+  "records": [
+    {
+      "name": "r16_channel_full_copy",
+      "classification": "changed-source-hypothesis",
+      "hypothesis": "The branch-reduction diagnostic correlates correct joint cleanup sharing with the final packet message copy outlining. Spell the native full string-copy operation assign(rhs,0,npos), removing both operator= and assign(rhs) wrappers while preserving actual RC/copy semantics. Compare last-message site to first-channel site as a causal control; no dummy work or helper-depth sweep.",
+      "inputs": [
+        {
+          "path": "app/client/sclient.cpp",
+          "base_sha256": "c59b6ff420291229fc833cf0a170b44ff5a60de7c210bf29ff8222355c5da2b6",
+          "input_sha256": "1836158794d91633c70cde2b4b5cded2ff4d88e6b17034eae93e2f67bb84fec7",
+          "edits": [
+            {
+              "start": 77415,
+              "end": 77444,
+              "text": "\tpacket.Unknown24.assign(channel, 0, std::string::npos);\n",
+              "old": "\tpacket.Unknown24 = channel;\n"
+            }
+          ]
+        }
+      ],
+      "measurement": {
+        "symbol": "SpaceClientClass::Unknown_749ED0",
+        "mangled": "?Unknown_749ED0@SpaceClientClass@@QAE_NPBD@Z",
+        "address": "0x749ED0",
+        "ours": 822,
+        "client": 818,
+        "residue": 21,
+        "residue_regs": 20,
+        "residue_raw": 36,
+        "tables": [],
+        "branch": {
+          "bytes": [
+            2638,
+            2634
+          ],
+          "size": 0,
+          "target": 1
+        },
+        "class": "shape",
+        "reason": "the same callees, 72 calls in ours and 71 in the client: a merged or split tail (return forms, workflow.md 3.1)",
+        "frame": [
+          "0x29c",
+          false,
+          true
+        ],
+        "frame_client": [
+          "0x29c",
+          false,
+          true
+        ],
+        "masked_sha256": "c2143ca4e281d3e8db6c64e09bfd4886dd57a478d5d268659fdd16d817cd6436",
+        "raw_normalized_sha256": "25922362924cbbf95e073187e12c00e8ebae0e24d782907ffc4444ed0346cdd8",
+        "code_sha256": "a5c716d779dc7c868cc8f3bc1e22796db7edb03ebfaf0845e0de25dfdee45603"
+      },
+      "pair_count": 614,
+      "pairs_gained": [],
+      "pairs_lost": []
+    },
+    {
+      "name": "r16_literal_runtime_length",
+      "classification": "changed-source-hypothesis",
+      "hypothesis": "Native XSTRING assign(ptr) calls assign(ptr,char_traits::length(ptr)); IOSFWD char_traits<char>::length directly calls strlen. Spell the actual runtime length input uniformly for13 literals, preserving retail SCAS and _Grow(trim=true). This removes real inline wrappers without the invalid constant-size shortcut. Compare output before attributing any cleanup change to prefix frontend cost.",
+      "inputs": [
+        {
+          "path": "app/client/sclient.cpp",
+          "base_sha256": "c59b6ff420291229fc833cf0a170b44ff5a60de7c210bf29ff8222355c5da2b6",
+          "input_sha256": "aa9c2de1d4212fe5821b37b1321cdadfe776b103ed77fce1f18b564e814e6ed4",
+          "edits": [
+            {
+              "start": 74419,
+              "end": 74484,
+              "text": "\t\tif (options->Get_Bool(\"Channel_General\")) channel.assign(\"General\", strlen(\"General\"));\n",
+              "old": "\t\tif (options->Get_Bool(\"Channel_General\")) channel = \"General\";\n"
+            },
+            {
+              "start": 74584,
+              "end": 74641,
+              "text": "\t\tif (options->Get_Bool(\"Channel_OOC\")) channel.assign(\"OOC\", strlen(\"OOC\"));\n",
+              "old": "\t\tif (options->Get_Bool(\"Channel_OOC\")) channel = \"OOC\";\n"
+            },
+            {
+              "start": 74741,
+              "end": 74804,
+              "text": "\t\tif (options->Get_Bool(\"Channel_Market\")) channel.assign(\"Market\", strlen(\"Market\"));\n",
+              "old": "\t\tif (options->Get_Bool(\"Channel_Market\")) channel = \"Market\";\n"
+            },
+            {
+              "start": 74904,
+              "end": 74972,
+              "text": "\t\tif (options->Get_Bool(\"Channel_Newbie\")) channel.assign(\"New Players\", strlen(\"New Players\"));\n",
+              "old": "\t\tif (options->Get_Bool(\"Channel_Newbie\")) channel = \"New Players\";\n"
+            },
+            {
+              "start": 75072,
+              "end": 75137,
+              "text": "\t\tif (options->Get_Bool(\"Channel_Jenquai\")) channel.assign(\"Jenquai\", strlen(\"Jenquai\"));\n",
+              "old": "\t\tif (options->Get_Bool(\"Channel_Jenquai\")) channel = \"Jenquai\";\n"
+            },
+            {
+              "start": 75237,
+              "end": 75300,
+              "text": "\t\tif (options->Get_Bool(\"Channel_Terran\")) channel.assign(\"Terran\", strlen(\"Terran\"));\n",
+              "old": "\t\tif (options->Get_Bool(\"Channel_Terran\")) channel = \"Terran\";\n"
+            },
+            {
+              "start": 75400,
+              "end": 75463,
+              "text": "\t\tif (options->Get_Bool(\"Channel_Progen\")) channel.assign(\"Progen\", strlen(\"Progen\"));\n",
+              "old": "\t\tif (options->Get_Bool(\"Channel_Progen\")) channel = \"Progen\";\n"
+            },
+            {
+              "start": 75563,
+              "end": 75632,
+              "text": "\t\tif (options->Get_Bool(\"Channel_Explorers\")) channel.assign(\"Explorers\", strlen(\"Explorers\"));\n",
+              "old": "\t\tif (options->Get_Bool(\"Channel_Explorers\")) channel = \"Explorers\";\n"
+            },
+            {
+              "start": 75732,
+              "end": 75799,
+              "text": "\t\tif (options->Get_Bool(\"Channel_Traders\")) channel.assign(\"Tradesmen\", strlen(\"Tradesmen\"));\n",
+              "old": "\t\tif (options->Get_Bool(\"Channel_Traders\")) channel = \"Tradesmen\";\n"
+            },
+            {
+              "start": 75899,
+              "end": 75966,
+              "text": "\t\tif (options->Get_Bool(\"Channel_Warriors\")) channel.assign(\"Warriors\", strlen(\"Warriors\"));\n",
+              "old": "\t\tif (options->Get_Bool(\"Channel_Warriors\")) channel = \"Warriors\";\n"
+            },
+            {
+              "start": 76066,
+              "end": 76135,
+              "text": "\t\tif (options->Get_Bool(\"Channel_Sentinels\")) channel.assign(\"Sentinels\", strlen(\"Sentinels\"));\n",
+              "old": "\t\tif (options->Get_Bool(\"Channel_Sentinels\")) channel = \"Sentinels\";\n"
+            },
+            {
+              "start": 76235,
+              "end": 76304,
+              "text": "\t\tif (options->Get_Bool(\"Channel_Defenders\")) channel.assign(\"Defenders\", strlen(\"Defenders\"));\n",
+              "old": "\t\tif (options->Get_Bool(\"Channel_Defenders\")) channel = \"Defenders\";\n"
+            },
+            {
+              "start": 76404,
+              "end": 76473,
+              "text": "\t\tif (options->Get_Bool(\"Channel_Enforcers\")) channel.assign(\"Enforcers\", strlen(\"Enforcers\"));\n",
+              "old": "\t\tif (options->Get_Bool(\"Channel_Enforcers\")) channel = \"Enforcers\";\n"
+            }
+          ]
+        }
+      ],
+      "measurement": {
+        "symbol": "SpaceClientClass::Unknown_749ED0",
+        "mangled": "?Unknown_749ED0@SpaceClientClass@@QAE_NPBD@Z",
+        "address": "0x749ED0",
+        "ours": 760,
+        "client": 818,
+        "residue": 248,
+        "residue_regs": 464,
+        "residue_raw": 266,
+        "tables": [],
+        "branch": {
+          "bytes": [
+            2477,
+            2634
+          ],
+          "size": 2,
+          "target": 9
+        },
+        "class": "shape",
+        "reason": "the same callees, 69 calls in ours and 71 in the client: a merged or split tail (return forms, workflow.md 3.1)",
+        "frame": [
+          "0x29c",
+          false,
+          true
+        ],
+        "frame_client": [
+          "0x29c",
+          false,
+          true
+        ],
+        "masked_sha256": "88243a61a1793642afab553c605c4d5d13c839e0844f0a2fd545194cd9f272a0",
+        "raw_normalized_sha256": "c56537d07c7be516f6e2e0a36eb39987f2a68fc1fd6741494a7dc8f5d0fafe9b",
+        "code_sha256": "71908d32ffbe3d006885269924944929adeabcca093799c56cc9b5adc8e92fe9"
+      },
+      "pair_count": 614,
+      "pairs_gained": [],
+      "pairs_lost": []
+    },
+    {
+      "name": "r16_message_full_copy",
+      "classification": "changed-source-hypothesis",
+      "hypothesis": "The branch-reduction diagnostic correlates correct joint cleanup sharing with the final packet message copy outlining. Spell the native full string-copy operation assign(rhs,0,npos), removing both operator= and assign(rhs) wrappers while preserving actual RC/copy semantics. Compare last-message site to first-channel site as a causal control; no dummy work or helper-depth sweep.",
+      "inputs": [
+        {
+          "path": "app/client/sclient.cpp",
+          "base_sha256": "c59b6ff420291229fc833cf0a170b44ff5a60de7c210bf29ff8222355c5da2b6",
+          "input_sha256": "080c1dc630af750dcdf3187eb0979a6a5db43e56d252d1257846095bddc231b7",
+          "edits": [
+            {
+              "start": 77444,
+              "end": 77473,
+              "text": "\tpacket.Unknown34.assign(message, 0, std::string::npos);\n",
+              "old": "\tpacket.Unknown34 = message;\n"
+            }
+          ]
+        }
+      ],
+      "measurement": {
+        "symbol": "SpaceClientClass::Unknown_749ED0",
+        "mangled": "?Unknown_749ED0@SpaceClientClass@@QAE_NPBD@Z",
+        "address": "0x749ED0",
+        "ours": 822,
+        "client": 818,
+        "residue": 14,
+        "residue_regs": 10,
+        "residue_raw": 12,
+        "tables": [],
+        "branch": {
+          "bytes": [
+            2661,
+            2634
+          ],
+          "size": 0,
+          "target": 1
+        },
+        "class": "shape",
+        "reason": "14 masked rows differ; no simpler class fits",
+        "frame": [
+          "0x29c",
+          false,
+          true
+        ],
+        "frame_client": [
+          "0x29c",
+          false,
+          true
+        ],
+        "masked_sha256": "f9d0e71c3a91793b6f9ec8c558ddaadeb51e0d42122168ba06143843d5f35579",
+        "raw_normalized_sha256": "a160a6828ea7132e890674a526f0800a642b6cf1dba42ecf6c30a5974003a8c3",
+        "code_sha256": "f469b7d2d25ebc01c696acf540a876496add177a9f437119bc781161110e6f5a"
+      },
+      "pair_count": 614,
+      "pairs_gained": [],
+      "pairs_lost": []
+    }
+  ]
+}

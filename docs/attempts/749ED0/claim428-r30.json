@@ -1,0 +1,88 @@
+{
+  "format": "claim428-source-replay-v1",
+  "base_revision": "50d8be68fc973b82d0f203d55c2e161ef3431c2c",
+  "coverage": "Actual source-only inputs and measurements. Diagnostics explicitly alter behavior or runtime calls and are never reconstruction candidates. No binary or retail listing included.",
+  "records": [
+    {
+      "name": "r30_shared_notice_value",
+      "classification": "changed-source-hypothesis",
+      "hypothesis": "Replace the two report-plus-monitoring-flag paths with their actual selected notice pointer and one conditional report operation. Historical U2 had explicit goto-report labels and different slot/source base, not this ordinary null-sentinel data join. Backend sharing compares predecessor/marker streams; this changes ownership of the real report rather than return spelling, preserves report order/literal first use and all other operations. Reject added pointer tests/stores or altered report prefix; no unused state.",
+      "inputs": [
+        {
+          "path": "app/client/sclient.cpp",
+          "base_sha256": "c59b6ff420291229fc833cf0a170b44ff5a60de7c210bf29ff8222355c5da2b6",
+          "input_sha256": "80b91d0ddbe19fdfff65bab7c08253adb41a75fd7bb0eca3431a2205c0ed138f",
+          "edits": [
+            {
+              "start": 74301,
+              "end": 74326,
+              "text": "\tchar *notice = 0;\n",
+              "old": "\tbool monitoring = true;\n"
+            },
+            {
+              "start": 76548,
+              "end": 76631,
+              "text": "\t\t\tnotice = \"Not monitoring that channel.\";\n",
+              "old": "\t\t\tUnknown_74D990(0x11, \"Not monitoring that channel.\", 0);\n\t\t\tmonitoring = false;\n"
+            },
+            {
+              "start": 76791,
+              "end": 76879,
+              "text": "\t\t\tnotice = \"Not monitoring a private channel.\";\n",
+              "old": "\t\t\tUnknown_74D990(0x11, \"Not monitoring a private channel.\", 0);\n\t\t\tmonitoring = false;\n"
+            },
+            {
+              "start": 76902,
+              "end": 76934,
+              "text": "\tif (notice != 0) { Unknown_74D990(0x11, notice, 0); return(true); }\n",
+              "old": "\tif (!monitoring) return(true);\n"
+            },
+            {
+              "start": 77511,
+              "end": 77511,
+              "text": "\n\n",
+              "old": ""
+            }
+          ]
+        }
+      ],
+      "measurement": {
+        "symbol": "SpaceClientClass::Unknown_749ED0",
+        "mangled": "?Unknown_749ED0@SpaceClientClass@@QAE_NPBD@Z",
+        "address": "0x749ED0",
+        "ours": 824,
+        "client": 818,
+        "residue": 11,
+        "residue_regs": 11,
+        "residue_raw": 37,
+        "tables": [],
+        "branch": {
+          "bytes": [
+            2659,
+            2634
+          ],
+          "size": 0,
+          "target": 1
+        },
+        "class": "shape",
+        "reason": "the same callees, 72 calls in ours and 71 in the client: a merged or split tail (return forms, workflow.md 3.1)",
+        "frame": [
+          "0x29c",
+          false,
+          true
+        ],
+        "frame_client": [
+          "0x29c",
+          false,
+          true
+        ],
+        "masked_sha256": "0214c5eeab765f20870916237a95c420455c355e740db4b0da2cfbb24f397b52",
+        "raw_normalized_sha256": "c471ca7350e9a992a1abfd588f5508865772c1a36e224d4eef61929987d4d660",
+        "code_sha256": "4ac6da7c741ecf8a5bc85b386a3e69332a87330677d1517ffe12669b8eb67e7a"
+      },
+      "pair_count": 614,
+      "pairs_gained": [],
+      "pairs_lost": []
+    }
+  ]
+}

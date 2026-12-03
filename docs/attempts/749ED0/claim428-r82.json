@@ -1,0 +1,64 @@
+{
+  "format": "claim428-source-replay-v1",
+  "base_revision": "50d8be68fc973b82d0f203d55c2e161ef3431c2c",
+  "coverage": "Actual source-only inputs and measurements. Diagnostics explicitly alter behavior or runtime calls and are never reconstruction candidates. No binary or retail listing included.",
+  "records": [
+    {
+      "name": "r82_private_full_string_copy",
+      "classification": "changed-source-hypothesis",
+      "hypothesis": "Actual native full-copy overload at the /rad returned-string assignment: XSTRING operator=(string) -> assign(rhs) -> assign(rhs,0,npos), with the same required dynamic temporary and destruction point. Historical SCL explicitly measured the /rad assign layer controlling final-copy expansion, but retained forms cover one-argument assign and r16 full-copy only at packet fields; this exact three-argument private call is absent from retained sources (missing old individual artifacts limit novelty). This removes existing forwarding layers at the actual A owner while retaining the same copy callee and npos load; no invented helper/type/work or index tuning. Require original temporary lifetime, call/reference/slot/EH identity and joint owner; reject any changed final copy expansion.",
+      "inputs": [
+        {
+          "path": "app/client/sclient.cpp",
+          "base_sha256": "c59b6ff420291229fc833cf0a170b44ff5a60de7c210bf29ff8222355c5da2b6",
+          "input_sha256": "bd815b980b9325fd9494aba72659334e9b5e5a5736715121bc6ea4fb18f576c1",
+          "edits": [
+            {
+              "start": 76719,
+              "end": 76760,
+              "text": "\t\tchannel.assign(ChatPanel->Unknown_5682C0(), 0, std::string::npos);\n",
+              "old": "\t\tchannel = ChatPanel->Unknown_5682C0();\n"
+            }
+          ]
+        }
+      ],
+      "measurement": {
+        "symbol": "SpaceClientClass::Unknown_749ED0",
+        "mangled": "?Unknown_749ED0@SpaceClientClass@@QAE_NPBD@Z",
+        "address": "0x749ED0",
+        "ours": 839,
+        "client": 818,
+        "residue": 253,
+        "residue_regs": 156,
+        "residue_raw": 292,
+        "tables": [],
+        "branch": {
+          "bytes": [
+            2710,
+            2634
+          ],
+          "size": 2,
+          "target": 1
+        },
+        "class": "inline-budget",
+        "reason": "73 calls in ours, 71 in the client; called only in ours: ?erase@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAEAAV12@II@Z",
+        "frame": [
+          "0x29c",
+          false,
+          true
+        ],
+        "frame_client": [
+          "0x29c",
+          false,
+          true
+        ],
+        "masked_sha256": "64b81a6a6bc11ef1812a975e9a077db2df5e20029e0352f007762624a6ccbcc4",
+        "raw_normalized_sha256": "b23a4068ce43ff160c6d3a1aee1ac31d72f16530687352626aba4d5c540a45ee",
+        "code_sha256": "3a5962ff2075ba0e5e4813769abdb94a3815e6a3f0b2a3a135338800c421412c"
+      },
+      "pair_count": 614,
+      "pairs_gained": [],
+      "pairs_lost": []
+    }
+  ]
+}

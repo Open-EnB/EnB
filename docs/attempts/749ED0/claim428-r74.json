@@ -1,0 +1,148 @@
+{
+  "format": "claim428-source-replay-v1",
+  "base_revision": "50d8be68fc973b82d0f203d55c2e161ef3431c2c",
+  "coverage": "Actual source-only inputs and measurements. Diagnostics explicitly alter behavior or runtime calls and are never reconstruction candidates. No binary or retail listing included.",
+  "records": [
+    {
+      "name": "r74_public_command_recognizer",
+      "classification": "changed-source-hypothesis",
+      "hypothesis": "Complete real public token recognition boundary: one prefix comparison and its conditional suffix validation return no-match0, matched-invalid-1 or matched-valid1. Caller consumes that status to preserve chain selection and immediate invalid exit, while every original Get_Bool and constant string assignment stays in its original arm. This differs from historical suffix-only helpers and r12 selection helper that also owned option lookup/assignment. Private fallback remains unchanged; no read occurs before matching its prefix, no extra object/read/work, and no original API claim is made. Native inlining may eliminate the actual status branches; reject surviving status tests, helper calls, missing literal-specific operations, slots/copy/EH/owner differences. One status interface, no spelling/depth sweep.",
+      "inputs": [
+        {
+          "path": "app/client/sclient.cpp",
+          "base_sha256": "c59b6ff420291229fc833cf0a170b44ff5a60de7c210bf29ff8222355c5da2b6",
+          "input_sha256": "d05824728f90607be5c865685d772e8738ebc3df426fefa20ba5565ef11190eb",
+          "edits": [
+            {
+              "start": 73154,
+              "end": 73155,
+              "text": "static inline int Unknown_Recognize_Channel_Command(const char *text, const char *command) { if (strncmp(text, command, 4) != 0) return(0); if (text[4] != 0 && text[4] != ' ') return(-1); return(1); }\n",
+              "old": "\n"
+            },
+            {
+              "start": 74281,
+              "end": 74301,
+              "text": "\tint command_status; bool valid = true;\n",
+              "old": "\tbool valid = true;\n"
+            },
+            {
+              "start": 74326,
+              "end": 74419,
+              "text": "\tif ((command_status = Unknown_Recognize_Channel_Command(text, \"/gen\")) != 0) {\n\t\tif (command_status < 0) goto invalid;\n",
+              "old": "\tif (strncmp(text, \"/gen\", 4) == 0) {\n\t\tif (text[4] != '\\0' && text[4] != ' ') goto invalid;\n"
+            },
+            {
+              "start": 74484,
+              "end": 74584,
+              "text": "\t} else if ((command_status = Unknown_Recognize_Channel_Command(text, \"/ooc\")) != 0) {\n\t\tif (command_status < 0) goto invalid;\n",
+              "old": "\t} else if (strncmp(text, \"/ooc\", 4) == 0) {\n\t\tif (text[4] != '\\0' && text[4] != ' ') goto invalid;\n"
+            },
+            {
+              "start": 74641,
+              "end": 74741,
+              "text": "\t} else if ((command_status = Unknown_Recognize_Channel_Command(text, \"/mkt\")) != 0) {\n\t\tif (command_status < 0) goto invalid;\n",
+              "old": "\t} else if (strncmp(text, \"/mkt\", 4) == 0) {\n\t\tif (text[4] != '\\0' && text[4] != ' ') goto invalid;\n"
+            },
+            {
+              "start": 74804,
+              "end": 74904,
+              "text": "\t} else if ((command_status = Unknown_Recognize_Channel_Command(text, \"/new\")) != 0) {\n\t\tif (command_status < 0) goto invalid;\n",
+              "old": "\t} else if (strncmp(text, \"/new\", 4) == 0) {\n\t\tif (text[4] != '\\0' && text[4] != ' ') goto invalid;\n"
+            },
+            {
+              "start": 74972,
+              "end": 75072,
+              "text": "\t} else if ((command_status = Unknown_Recognize_Channel_Command(text, \"/jen\")) != 0) {\n\t\tif (command_status < 0) goto invalid;\n",
+              "old": "\t} else if (strncmp(text, \"/jen\", 4) == 0) {\n\t\tif (text[4] != '\\0' && text[4] != ' ') goto invalid;\n"
+            },
+            {
+              "start": 75137,
+              "end": 75237,
+              "text": "\t} else if ((command_status = Unknown_Recognize_Channel_Command(text, \"/ter\")) != 0) {\n\t\tif (command_status < 0) goto invalid;\n",
+              "old": "\t} else if (strncmp(text, \"/ter\", 4) == 0) {\n\t\tif (text[4] != '\\0' && text[4] != ' ') goto invalid;\n"
+            },
+            {
+              "start": 75300,
+              "end": 75400,
+              "text": "\t} else if ((command_status = Unknown_Recognize_Channel_Command(text, \"/pro\")) != 0) {\n\t\tif (command_status < 0) goto invalid;\n",
+              "old": "\t} else if (strncmp(text, \"/pro\", 4) == 0) {\n\t\tif (text[4] != '\\0' && text[4] != ' ') goto invalid;\n"
+            },
+            {
+              "start": 75463,
+              "end": 75563,
+              "text": "\t} else if ((command_status = Unknown_Recognize_Channel_Command(text, \"/exp\")) != 0) {\n\t\tif (command_status < 0) goto invalid;\n",
+              "old": "\t} else if (strncmp(text, \"/exp\", 4) == 0) {\n\t\tif (text[4] != '\\0' && text[4] != ' ') goto invalid;\n"
+            },
+            {
+              "start": 75632,
+              "end": 75732,
+              "text": "\t} else if ((command_status = Unknown_Recognize_Channel_Command(text, \"/tra\")) != 0) {\n\t\tif (command_status < 0) goto invalid;\n",
+              "old": "\t} else if (strncmp(text, \"/tra\", 4) == 0) {\n\t\tif (text[4] != '\\0' && text[4] != ' ') goto invalid;\n"
+            },
+            {
+              "start": 75799,
+              "end": 75899,
+              "text": "\t} else if ((command_status = Unknown_Recognize_Channel_Command(text, \"/war\")) != 0) {\n\t\tif (command_status < 0) goto invalid;\n",
+              "old": "\t} else if (strncmp(text, \"/war\", 4) == 0) {\n\t\tif (text[4] != '\\0' && text[4] != ' ') goto invalid;\n"
+            },
+            {
+              "start": 75966,
+              "end": 76066,
+              "text": "\t} else if ((command_status = Unknown_Recognize_Channel_Command(text, \"/sen\")) != 0) {\n\t\tif (command_status < 0) goto invalid;\n",
+              "old": "\t} else if (strncmp(text, \"/sen\", 4) == 0) {\n\t\tif (text[4] != '\\0' && text[4] != ' ') goto invalid;\n"
+            },
+            {
+              "start": 76135,
+              "end": 76235,
+              "text": "\t} else if ((command_status = Unknown_Recognize_Channel_Command(text, \"/def\")) != 0) {\n\t\tif (command_status < 0) goto invalid;\n",
+              "old": "\t} else if (strncmp(text, \"/def\", 4) == 0) {\n\t\tif (text[4] != '\\0' && text[4] != ' ') goto invalid;\n"
+            },
+            {
+              "start": 76304,
+              "end": 76404,
+              "text": "\t} else if ((command_status = Unknown_Recognize_Channel_Command(text, \"/enf\")) != 0) {\n\t\tif (command_status < 0) goto invalid;\n",
+              "old": "\t} else if (strncmp(text, \"/enf\", 4) == 0) {\n\t\tif (text[4] != '\\0' && text[4] != ' ') goto invalid;\n"
+            }
+          ]
+        }
+      ],
+      "measurement": {
+        "symbol": "SpaceClientClass::Unknown_749ED0",
+        "mangled": "?Unknown_749ED0@SpaceClientClass@@QAE_NPBD@Z",
+        "address": "0x749ED0",
+        "ours": 682,
+        "client": 818,
+        "residue": 755,
+        "residue_regs": 195,
+        "residue_raw": 785,
+        "tables": [],
+        "branch": {
+          "bytes": [
+            2243,
+            2634
+          ],
+          "size": 2,
+          "target": 3
+        },
+        "class": "inline-budget",
+        "reason": "69 calls in ours, 71 in the client; called only in ours: ?assign@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAEAAV12@PBDI@Z",
+        "frame": [
+          "0x298",
+          false,
+          true
+        ],
+        "frame_client": [
+          "0x29c",
+          false,
+          true
+        ],
+        "masked_sha256": "a61eea2b021f8ce3b7b36e2cb42517ae2c3ae761c94c809fc9c217473784e9da",
+        "raw_normalized_sha256": "508001e26a88b62309b85b368d804ed5dac190731f731002ffb2521a575fd682",
+        "code_sha256": "3b9934f45a21b1b79ee121c5e08930d3f5fc4a416686aac9e236f8c6b242d889"
+      },
+      "pair_count": 614,
+      "pairs_gained": [],
+      "pairs_lost": []
+    }
+  ]
+}

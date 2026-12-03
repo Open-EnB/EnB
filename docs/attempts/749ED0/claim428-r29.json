@@ -1,0 +1,76 @@
+{
+  "format": "claim428-source-replay-v1",
+  "base_revision": "50d8be68fc973b82d0f203d55c2e161ef3431c2c",
+  "coverage": "Actual source-only inputs and measurements. Diagnostics explicitly alter behavior or runtime calls and are never reconstruction candidates. No binary or retail listing included.",
+  "records": [
+    {
+      "name": "r29_packet_owned_send_unit",
+      "classification": "changed-source-hypothesis",
+      "hypothesis": "Real final send unit owns the existing named packet and performs its constructor, two payload copies and Send_Packet in existing order. The reduced actual-STL graph ties final copy expansion to cleanup sharing; inlined ownership gives a distinct lifetime boundary from prior lexical block and one-field setter. Reject outlining, additional work/EH or any changed references. No helper-depth sweep or empty layer.",
+      "inputs": [
+        {
+          "path": "app/client/sclient.cpp",
+          "base_sha256": "c59b6ff420291229fc833cf0a170b44ff5a60de7c210bf29ff8222355c5da2b6",
+          "input_sha256": "9809c3cd5362e377b84e83df1f89ba5fb8133fc897f73f32c394f7774446e513",
+          "edits": [
+            {
+              "start": 73154,
+              "end": 73155,
+              "text": "static inline void Unknown_Send_Channel_Message(SpaceClientClass *client, const std::string &channel, const std::string &message) { ClientChatRequestPacketClass packet(0, client->Get_Unknown1138()); packet.Unknown24 = channel; packet.Unknown34 = message; client->Send_Packet(&packet); }\n",
+              "old": "\n"
+            },
+            {
+              "start": 77355,
+              "end": 77496,
+              "text": "\tUnknown_Send_Channel_Message(this, channel, message);\n",
+              "old": "\tClientChatRequestPacketClass packet(0, Get_Unknown1138());\n\tpacket.Unknown24 = channel;\n\tpacket.Unknown34 = message;\n\tSend_Packet(&packet);\n"
+            },
+            {
+              "start": 77511,
+              "end": 77511,
+              "text": "\n\n\n",
+              "old": ""
+            }
+          ]
+        }
+      ],
+      "measurement": {
+        "symbol": "SpaceClientClass::Unknown_749ED0",
+        "mangled": "?Unknown_749ED0@SpaceClientClass@@QAE_NPBD@Z",
+        "address": "0x749ED0",
+        "ours": 776,
+        "client": 818,
+        "residue": 62,
+        "residue_regs": 52,
+        "residue_raw": 93,
+        "tables": [],
+        "branch": {
+          "bytes": [
+            2493,
+            2634
+          ],
+          "size": 1,
+          "target": 1
+        },
+        "class": "shape",
+        "reason": "the same callees, 70 calls in ours and 71 in the client: a merged or split tail (return forms, workflow.md 3.1)",
+        "frame": [
+          "0x29c",
+          false,
+          true
+        ],
+        "frame_client": [
+          "0x29c",
+          false,
+          true
+        ],
+        "masked_sha256": "e139ec3ea8d15719b5c22623e3c0768e8e376dc163e8c87a3f6ea057d792f02d",
+        "raw_normalized_sha256": "ee7ebf188e4f450e7dba2436941deb8606590b701b92814fb27a9c8805ec5894",
+        "code_sha256": "fc59b9721d3430da327fb2bd07210578c6d38b4729a756fb5f6ca395919c4028"
+      },
+      "pair_count": 614,
+      "pairs_gained": [],
+      "pairs_lost": []
+    }
+  ]
+}
