@@ -9,9 +9,9 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 |---|---|---|---|
 | 5 | the client names it (a string, RTTI, an assert, `__FILE__`, the thunk order) | 1572 | 661 |
 | 4 | unused | 0 | 0 |
-| 3 | two models agree, and the name follows the conventions | 6328 | 0 |
-| 2 | one namer's description of what it is or does | 6749 | 3221 |
-| 1 | does not describe: a placeholder, a filler name (untagged declarations score 1 too: declcensus.py) | 18757 | 5223 |
+| 3 | two models agree, and the name follows the conventions | 6325 | 0 |
+| 2 | one namer's description of what it is or does | 6765 | 3220 |
+| 1 | does not describe: a placeholder, a filler name (untagged declarations score 1 too: declcensus.py) | 18755 | 5223 |
 
 ## For review (score 3 and below)
 
@@ -11744,12 +11744,10 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown_7C` | `app/client/ui_ptrade.cpp:272` | untagged neutral name |
 | 1 | `Unknown_5E3130` | `app/client/ui_ptrade.cpp:292` | untagged neutral name |
 | 1 | `Unknown_5E3210` | `app/client/ui_ptrade.cpp:389` | untagged neutral name |
-| 1 | `Unknown_Find_Valid` | `app/client/ui_ptrade.cpp:398` | neutral: neutral (D10); Is_Valid as one conditional (the if form loses 0x5E3340) |
-| 1 | `n` | `app/client/ui_ptrade.cpp:398` | neutral: parameter of Unknown_Find_Valid |
-| 1 | `t` | `app/client/ui_ptrade.cpp:398` | neutral: parameter of Unknown_Find_Valid |
-| 1 | `Unknown_Find_Field` | `app/client/ui_ptrade.cpp:398` | untagged neutral name |
 | 1 | `t` | `app/client/ui_ptrade.cpp:406` | neutral |
+| 1 | `Unknown_Find_Set_Field_By_String` | `app/client/ui_ptrade.cpp:406` | untagged neutral name |
 | 1 | `t` | `app/client/ui_ptrade.cpp:437` | neutral: parameter of Is_Money_Changed |
+| 1 | `Unknown_Find_Field` | `app/client/ui_ptrade.cpp:437` | untagged neutral name |
 | 1 | `Unknown_64A220` | `app/client/ui_ptrade.cpp:459` | untagged neutral name |
 | 1 | `Unknown_64A240` | `app/client/ui_ptrade.cpp:462` | untagged neutral name |
 | 1 | `t` | `app/client/ui_ptrade.cpp:465` | neutral |
@@ -19802,9 +19800,14 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `x` | `app/client/fontsys.cpp:249` | builder: the half width |
 | 2 | `y` | `app/client/fontsys.cpp:250` | builder: the half height |
 | 2 | `Step_Colour` | `app/client/fontsys.cpp:404` | one colour channel a step of 1 toward the target; inline only (Update_Text 0x6D64C0's unrolled per-channel code) |
-| 2 | `Pass_Vertex_Color` | `app/client/fontsys.cpp:411` | inline only: Update_Text's pass colour, one Set_Vertex_Color per layer (the client inlines Switch_To_Multi_Vertex_Color at both sites 0x6D6D55 / 0x6D6E24 and calls Convert_Color_Clamp) |
-| 2 | `text` | `app/client/fontsys.cpp:415` | builder: parameter of Append_Ellipsis |
-| 2 | `on` | `app/client/fontsys.cpp:415` | builder: parameter of Append_Ellipsis |
+| 2 | `Pass_Vertex_Color` | `app/client/fontsys.cpp:411` | builder: inline only: Update_Text's pass colour, one Set_Vertex_Color per layer (the client inlines Switch_To_Multi_Vertex_Color at both sites 0x6D6D55 / 0x6D6E24 and calls Convert_Color_Clamp) |
+| 2 | `f` | `app/client/fontsys.cpp:411` | builder: parameter of Pass_Vertex_Color |
+| 2 | `r` | `app/client/fontsys.cpp:411` | builder: parameter of Pass_Vertex_Color |
+| 2 | `g` | `app/client/fontsys.cpp:411` | builder: parameter of Pass_Vertex_Color |
+| 2 | `b` | `app/client/fontsys.cpp:411` | builder: parameter of Pass_Vertex_Color |
+| 2 | `a` | `app/client/fontsys.cpp:411` | builder: parameter of Pass_Vertex_Color |
+| 2 | `shader` | `app/client/fontsys.cpp:429` | builder: the pass shader (Unknown_6D5F40 fills it, Set_Shader takes it); declared first, the client calls its Reset 0x46C620 out of line |
+| 2 | `shader` | `app/client/fontsys.cpp:429` | builder: parameter of shader |
 | 2 | `size2` | `app/client/fontsys.cpp:679` | builder: the underline cell's size |
 | 2 | `Is_Printed` | `app/client/fontsys.h:36` | what it tests |
 | 2 | `Size` | `app/client/fontsys.h:39` | what the constructor gives the texture |
@@ -19835,6 +19838,15 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `fontsys_cursor.h` | `app/client/fontsys_cursor.h:18` | d24: the header of fontsys_cursor.cpp |
 | 2 | `line` | `app/client/fontsys_cursor.h:35` | the FAIL_IF's '!line' |
 | 2 | `formula_entry.h` | `app/client/formula_entry.h:5` | builder: named after its first class, the plan's canonical name |
+| 2 | `Frame_Memory_Line` | `app/client/frameint.cpp:193` | builder: one memory category's line (name and megabytes) appended to the text |
+| 2 | `text` | `app/client/frameint.cpp:193` | builder: parameter of Frame_Memory_Line |
+| 2 | `i` | `app/client/frameint.cpp:193` | builder: parameter of Frame_Memory_Line |
+| 2 | `memory` | `app/client/frameint.cpp:193` | builder: parameter of Frame_Memory_Line |
+| 2 | `line` | `app/client/frameint.cpp:193` | builder: parameter of Frame_Memory_Line |
+| 2 | `Frame_Display_Memory_Line` | `app/client/frameint.cpp:194` | builder: the loop's call of the category line |
+| 2 | `text` | `app/client/frameint.cpp:194` | builder: parameter of Frame_Display_Memory_Line |
+| 2 | `i` | `app/client/frameint.cpp:194` | builder: parameter of Frame_Display_Memory_Line |
+| 2 | `memory` | `app/client/frameint.cpp:194` | builder: parameter of Frame_Display_Memory_Line |
 | 2 | `FrameInterfaceClass` | `app/client/frameint.h:17` | d24: class-from-file (D24) for frameint.cpp, as backint.cpp's BackInterfaceClass |
 | 2 | `Activate` | `app/client/frameint.h:23` | d24: override of the NAME 5 virtual |
 | 2 | `Process_Input` | `app/client/frameint.h:26` | d24: InterfaceClass's / override of the NAME 5 virtual |
@@ -22332,8 +22344,6 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `robj` | `app/client/ui_ptrade.cpp:118` | builder: parameter of robj |
 | 2 | `id` | `app/client/ui_ptrade.cpp:183` | builder: id the client's AvatarID, avatar holds Create_NEW(sclient->Unknown_74C7B0(id)) |
 | 2 | `avatar` | `app/client/ui_ptrade.cpp:183` | builder: id the client's AvatarID, avatar holds Create_NEW(sclient->Unknown_74C7B0(id)) |
-| 2 | `aux` | `app/client/ui_ptrade.cpp:399` | builder: parameter of Find_Money_Field |
-| 2 | `field` | `app/client/ui_ptrade.cpp:399` | builder: parameter of Find_Money_Field |
 | 2 | `money` | `app/client/ui_ptrade.cpp:404` | builder |
 | 2 | `other` | `app/client/ui_ptrade.cpp:412` | builder: holds (DeltaContainer *)Client->Find_Object(Client->TradePartnerID)->AuxData |
 | 2 | `aux` | `app/client/ui_ptrade.cpp:437` | builder: parameter of Is_Money_Changed |
@@ -24495,6 +24505,10 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `BooleanOperatorClass::Evaluate` | `app/shared/boolpars.cpp:230` | builder |
 | 2 | `left` | `app/shared/boolpars.cpp:230` | builder: parameter of BooleanOperatorClass::Evaluate |
 | 2 | `right` | `app/shared/boolpars.cpp:230` | builder: parameter of BooleanOperatorClass::Evaluate |
+| 2 | `Skip_White` | `app/shared/boolpars.cpp:292` | builder: skips blanks (SKIP_WHITE) |
+| 2 | `p` | `app/shared/boolpars.cpp:292` | builder: parameter of Skip_White |
+| 2 | `Is_End` | `app/shared/boolpars.cpp:293` | builder: the end of the text (a newline or the terminator) |
+| 2 | `p` | `app/shared/boolpars.cpp:293` | builder: parameter of Is_End |
 | 2 | `BoolParserClass::Parse_And_Unrolled` | `app/shared/boolpars.cpp:309` | builder |
 | 2 | `left` | `app/shared/boolpars.cpp:309` | builder: parameter of BoolParserClass::Parse_And_Unrolled |
 | 2 | `right` | `app/shared/boolpars.cpp:309` | builder: parameter of BoolParserClass::Parse_And_Unrolled |
@@ -26378,8 +26392,6 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 3 | `SoundOver` | `app/client/fontstring.h:86` | agree qwen+sonnet: the ini keys |
 | 3 | `SoundClick` | `app/client/fontstring.h:87` | agree qwen+sonnet: the ini keys |
 | 3 | `Scale` | `app/client/fontsys.cpp:64` | agree qwen+sonnet: neutral (D10): FontSys +0x2B4..+0x2CC (Width..Scale) as the sub-object 0x6D5170 initialises through its own pointer (edi = this + 0x2B4: the resolution call's four arguments and the three stores after it); provisional view until fontsys.h holds it |
-| 3 | `Apply_Shader` | `app/client/fontsys.cpp:413` | agree qwen+sonnet: inline only (Update_Text) |
-| 3 | `Append_Ellipsis` | `app/client/fontsys.cpp:415` | agree qwen+sonnet; was Append_Dots: inline only: Update_Text's "..." (the client calls the += copy's Get_Length and Store_Length, 0x6D676E / 0x6D679B) |
 | 3 | `Color` | `app/client/fontsys.h:27` | agree qwen+sonnet: what 0x6D1010 stores |
 | 3 | `Texture` | `app/client/fontsys.h:42` | agree qwen+sonnet: what it holds |
 | 3 | `Count` | `app/client/fontsys.h:44` | agree qwen+sonnet: what 0x6D8B90 / 0x6D8C50 do with it |
@@ -29130,7 +29142,6 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 3 | `UIPTradeCreditsGadgetClass` | `app/client/ui_ptrade.cpp:101` | agree qwen+sonnet: neutral (D10) |
 | 3 | `UIPTradeCreditsGadgetClass` | `app/client/ui_ptrade.cpp:104` | agree qwen+sonnet: what the set-up passes |
 | 3 | `Credits` | `app/client/ui_ptrade.cpp:107` | agree qwen+sonnet; was Unknown60 |
-| 3 | `Find_Money_Field` | `app/client/ui_ptrade.cpp:399` | agree qwen+sonnet; was Unknown_Find_Money: neutral (D10) |
 | 3 | `Is_Field_Changed` | `app/client/ui_ptrade.cpp:436` | agree qwen+sonnet; was Unknown_Changed: neutral (D10) |
 | 3 | `Is_Money_Changed` | `app/client/ui_ptrade.cpp:437` | agree qwen+sonnet; was Unknown_Changed_Money: neutral (D10) |
 | 3 | `name` | `app/client/ui_radio_admin.cpp:60` | agree qwen+sonnet: neutral (D10) |
