@@ -12,6 +12,8 @@ Device kinds (code: found from the code; comment: from a comment that names the 
                    dropped (any Unknown_Find_*), a bare member read (`p.X;`), every statement after a return up
                    to the block's end, a compare (code; D272, formerly D130); also the
                    left operands of a comma operator (`f(a, (x.size(), y))`, `x.size(), y = 1;`): found `comma ...`
+  dead-call        a call statement repeated identically right after itself on one line (`f(v); f(v);`: the copies
+                   after the first, measurable), or a comment naming dead calls ('four dead Set_Level calls')
   dead-store       a local of a scalar type that is set and never read (`bool found = false; ... found = true;`)
                    (code); measurable when every store is a whole statement storing a constant
   auto-inline      a function between `#pragma auto_inline(off)` and `(on)`: kept out of line in its same-file callers
@@ -58,7 +60,8 @@ Device kinds (code: found from the code; comment: from a comment that names the 
                                                          (helpers, copy operators) are printed as notes (D302)
 
 Every row records the `// device (D302): KIND, holds ADDR` comment on its lines (or in its function) as `marked`
-({kind, holds}); a mark no scanned device takes becomes a row of its own. `held` of a layer / helper / pragma row
+({kind, holds}); a mark takes the rows of its kind on its line (a layer mark the helpers), `KIND xN` the first N
+in source order, no count all of them; a mark no scanned device takes becomes a row of its own. `held` of a layer / helper / pragma row
 lists the client functions it holds (its callers, through helpers without an address; a header's helper across
 app/ when its name is defined once); the table indexes them by function held.
 
@@ -91,10 +94,11 @@ WORK = os.path.join(ROOT, '.work', 'budgetdev')
 OUT_MD = os.path.join(ROOT, 'docs', 'data', 'budget-devices.md')
 OUT_JSON = os.path.join(ROOT, 'docs', 'data', 'budget-devices.json')
 SHARDS = os.path.join(ROOT, 'docs', 'data', 'imports')
-KINDS = ('dead-read', 'dead-store', 'auto-inline', 'inline-depth', 'volatile-read', 'copy-operator', 'inline-helper',
-         'inline-layer', 'direct-read', 'statement-order', 'class-view', 'interim-forwarder', 'budget-other')
-MEASURABLE = ('dead-read', 'dead-store', 'auto-inline', 'inline-depth', 'volatile-read')
-CHECK_FAIL = ('dead-read', 'dead-store', 'auto-inline', 'inline-depth')    # D302: never added in new work
+KINDS = ('dead-read', 'dead-call', 'dead-store', 'auto-inline', 'inline-depth', 'volatile-read', 'copy-operator',
+         'inline-helper', 'inline-layer', 'direct-read', 'statement-order', 'class-view', 'interim-forwarder',
+         'budget-other')
+MEASURABLE = ('dead-read', 'dead-call', 'dead-store', 'auto-inline', 'inline-depth', 'volatile-read')
+CHECK_FAIL = ('dead-read', 'dead-call', 'dead-store', 'auto-inline', 'inline-depth')   # D302: never added in new work
 CHECK_NOTE = ('inline-helper', 'copy-operator', 'volatile-read')            # may be the client's source: printed
 HOLDER_KINDS = ('auto-inline', 'inline-depth', 'inline-helper', 'inline-layer')
 NL = '\n'
@@ -488,7 +492,7 @@ def dead_stores(code, lo, hi, macro_words=frozenset()):
 MARK = re.compile(r'\bdevice\s*\(\s*D302\s*\)\s*:\s*((?:[^,;()]|\(\w*\))+)(?:,\s*holds\s+((?:@?0x[0-9A-Fa-f]{6}\b[\s,/+]*'
                   r'(?:and\s+)?)+))?(?=[\s(;,]|$)', re.I)       # holds: the run of addresses after it
 MARK_KINDS = (('volatile', 'volatile-read'), ('never read', 'dead-store'), ('dead store', 'dead-store'), ('dead-store', 'dead-store'),
-              ('dead', 'dead-read'), ('auto_inline', 'auto-inline'), ('auto-inline', 'auto-inline'),
+              ('dead call', 'dead-call'), ('dead-call', 'dead-call'), ('dead', 'dead-read'), ('auto_inline', 'auto-inline'), ('auto-inline', 'auto-inline'),
               ('inline_depth', 'inline-depth'), ('inline-depth', 'inline-depth'), ('operator=', 'copy-operator'),
               ('copy', 'copy-operator'), ('direct', 'direct-read'), ('helper', 'inline-helper'),
               ('layer', 'inline-layer'), ('order', 'statement-order'), ('view', 'class-view'),
@@ -523,12 +527,18 @@ POLY = re.compile(r'poly\w*[ _]?budget|\bBudget \(\+', re.I)
 PRAGMA_AI = re.compile(r'^[ \t]*#[ \t]*pragma[ \t]+auto_inline[ \t]*\(\s*(on|off)\s*\)', re.M)
 PRAGMA_ID = re.compile(r'^[ \t]*#[ \t]*pragma[ \t]+inline_depth[ \t]*\(\s*(\d*)\s*\)[^\n]*', re.M)
 COPY_OP = re.compile(r'operator\s*=$')
+# a comment naming a dead call ('four dead Set_Level calls', ui_mfd.cpp 0x5BDED0; C22): found without the word budget
+DEAD_CALL_WORDS = re.compile(r'\bdead[\s-]+(?:[\w:]+\s+){0,2}calls?\b', re.I)
+# a call statement (no assignment): `f(a)`, `p->f(a)`, `A::f()`; repeated identically on one line it is a dead call
+CALL_STMT = re.compile(r'^[A-Za-z_][\w:]*(?:\s*(?:\.|->)\s*\w+)*\s*\(.*\)$', re.S)
 
 
 def comment_kind(c):
     lc = c.lower()
     if 'never read' in lc:
         return 'dead-store'
+    if DEAD_CALL_WORDS.search(c):
+        return 'dead-call'
     if re.search(r'\bdead\b', lc):
         return 'dead-read'
     if 'auto_inline' in lc:
@@ -642,6 +652,24 @@ def scan_text(text, rel, known, ledger_exact, sizes, others=None, sink=None, hea
                     r['hint'] = f'{pad} blank lines kept for __LINE__ inside the function'
             if not f['address']:
                 r['held'] = [f'0x{g["address"]:06X}' for g in callers(f['name'])]
+    # dead calls: a call statement repeated identically right after itself on one line (`f(v); f(v); f(v);`: every
+    # copy after the first), its result discarded and the copies doing nothing the client needs (ui_mfd.cpp's four
+    # Set_Level calls, C22); a commented case is found by its comment too (DEAD_CALL_WORDS)
+    for f in funcs:
+        sts, reps = statements(code, f['open'] + 1, f['end']), []
+        for (a0, a1, a), (b0, b1, b) in zip(sts, sts[1:]):
+            na, nb = ' '.join(a.split()), ' '.join(b.split())
+            if na == nb and CALL_STMT.match(nb) and not STMT_KW.match(nb) and not dead_kind(nb) \
+                    and not code[a1 + 1:b0].strip() and line_of(code, a0 + len(a) - len(a.lstrip())) == line_of(code, b0 + len(b) - len(b.lstrip())):
+                st = b0 + len(b) - len(b.lstrip())
+                reps.append((line_of(code, st), text[st:b1 + 1], st, b1 + 1))
+        if reps:
+            r = row('dead-call', f, sorted({d[0] for d in reps}), '; '.join(d[1].strip() for d in reps[:8]),
+                    f'code: repeated call x{len(reps)}')
+            r['spans'] = [[d[2], d[3]] for d in reps]
+            r['items'] = [' '.join(d[1].split()) for d in reps]
+            if not f['address']:
+                r['held'] = [f'0x{g["address"]:06X}' for g in callers(f['name'])]
     # locals set and never read
     macro_words = {w for m in PP.finditer(text) if re.match(r'\s*#\s*define\b', m.group(0))
                    for w in re.findall(r'[A-Za-z_]\w*', m.group(0))}
@@ -723,7 +751,7 @@ def scan_text(text, rel, known, ledger_exact, sizes, others=None, sink=None, hea
         if '//' not in l:
             continue
         c = l.split('//', 1)[1]
-        if not (BUDGET.search(c) or LAYER_WORDS.search(c)) or 'NOT EXACT' in c or MARK.search(c) \
+        if not (BUDGET.search(c) or LAYER_WORDS.search(c) or DEAD_CALL_WORDS.search(c)) or 'NOT EXACT' in c or MARK.search(c) \
                 or POLY.search(c) and not re.search(r'\binline\b', c, re.I):
             continue
         f = func_at(n) or func_below(n)
@@ -753,16 +781,24 @@ def scan_text(text, rel, known, ledger_exact, sizes, others=None, sink=None, hea
             mk = mark_kind(wkind)
             f = func_at(n) or func_below(n)
             fname = f['name'] if f else None
-            cands = [r for r in rows if r['file'] == rel and n in r['lines']]
-            cands = cands or [r for r in rows if fname is not None and r['function'] == fname and r['kind'] == mk]
-            cands = cands or [r for r in rows if fname is not None and r['function'] == fname]
-            if cands:
-                r = sorted(cands, key=lambda r: (r['kind'] != mk, abs(r['lines'][0] - n)))[0]
+            same = [r for r in rows if r['file'] == rel and n in r['lines']]
+            # the rows of the mark's kind on its line (a layer mark takes the helpers): `xN` covers the first N of
+            # them in source order, no count all of them (two helpers on one line, one mark; C22)
+            fam = [r for r in same if r['kind'] == mk or {r['kind'], mk} == {'inline-helper', 'inline-layer'}]
+            cnt = re.search(r'\bx\s*(\d+)\b', wkind)
+            if fam:
+                targets = fam[:int(cnt.group(1))] if cnt else fam
             else:
-                r = row(mk, f, [n], l.split('//', 1)[1].strip(), 'comment: D302 mark', held=list(holds))
-            mark = r.setdefault('marked', {'kind': wkind, 'holds': [], 'lines': []})
-            mark['holds'] = sorted(set(mark['holds']) | set(holds))
-            mark['lines'] = sorted(set(mark['lines']) | {n})
+                cands = same or [r for r in rows if fname is not None and r['function'] == fname and r['kind'] == mk]
+                cands = cands or [r for r in rows if fname is not None and r['function'] == fname]
+                if cands:
+                    targets = [sorted(cands, key=lambda r: (r['kind'] != mk, abs(r['lines'][0] - n)))[0]]
+                else:
+                    targets = [row(mk, f, [n], l.split('//', 1)[1].strip(), 'comment: D302 mark', held=list(holds))]
+            for r in targets:
+                mark = r.setdefault('marked', {'kind': wkind, 'holds': [], 'lines': []})
+                mark['holds'] = sorted(set(mark['holds']) | set(holds))
+                mark['lines'] = sorted(set(mark['lines']) | {n})
     return rows
 
 
@@ -1422,26 +1458,77 @@ def cmd_measure(a):
 
 # ---------------------------------------------------------------- client evidence and the table
 
-EVIDENCE = {   # (file, function): client evidence named by a call (coordinator's, D246) that the scan cannot see
-    ('app/shared/unknown_46c730.cpp', 'Land_Normalize'):
-        "the client's own slot and copy-in bytes (v = s before the length test) at every call site (C9, run 2026-11-19b)",
-    ('app/audio/unknown_431e30.cpp', 'Unknown431E30Class::Unknown431E30Class'):
+EVIDENCE = {   # (file, function): (evidence kind, client evidence) named by a call (coordinator's, D246) that the
+    # scan cannot see. Kinds: 'client bytes' (the dead code's own bytes), 'shape at N sites' (the helper's inlined code
+    # repeats at each call site of the client), 'out of line' (the client keeps the function's own body), 'accessor'
+    # (the name in the client's own assert strings), 'library layer' (an STL / shared-header layer, not this file's),
+    # 'local static' (a function-local static's guard inlined)
+    ('app/shared/unknown_46c730.cpp', 'Land_Normalize'): ('client bytes',
+        "the client's own slot and copy-in bytes (v = s before the length test) at every call site (C9, run 2026-11-19b)"),
+    ('app/audio/unknown_431e30.cpp', 'Unknown431E30Class::Unknown431E30Class'): ('client bytes',
         "the client's own inlined Is_Active() (the _Instance test and store at 0x431F61; the same inline in 0x432080 / "
-        "0x432610 / 0x4327D0 / 0x4328B0), its result unused (C16, run 2026-12-03-night)",
-    ('app/client/fontsys.cpp', 'FontSys::Reset_Effects'):
+        "0x432610 / 0x4327D0 / 0x4328B0), its result unused (C16, run 2026-12-03-night)"),
+    ('app/client/fontsys.cpp', 'FontSys::Reset_Effects'): ('client bytes',
         "the client's own call to Get_Position 0x941E60 at 0x6D5D72, its result unused; removing it loses 0x6D5D40 "
-        "(C26, D14, run 2026-12-03-night)",
-    ('app/client/unknown_6ca0c0.cpp', 'FontSys::Update_Effect'):
+        "(C26, D14, run 2026-12-03-night)"),
+    ('app/client/unknown_6ca0c0.cpp', 'FontSys::Update_Effect'): ('client bytes',
         "the client's own head.Get_Length() / tail.Get_Length() after RANDLETTER's Erase: a whole inlined Get_Length "
         "(empty test, [buffer - 4], strlen, the length stored) at 0x6CA50B-0x6CA52D and 0x6CA7D7-0x6CA7FD, its result "
-        "unused (C58, F4, run 2026-12-03-night)",
+        "unused (C58, F4, run 2026-12-03-night)"),
+    # D24's rows judged real code (C22, T3, run 2026-12-03-day), each checked with client.py
+    ('app/client/cameraeffects.cpp', 'Get_Accel_Value'): ('shape at 3 sites',
+        "inlined in 0x6E3710, 0x6E3B60 and 0x6E3D30 (three classes' Unknown_00, all exact)"),
+    ('app/client/fontsys.cpp', 'Step_Colour'): ('shape at 3 sites',
+        "0x6D64C0's three per-channel blocks at 0x6D6BC9 / 0x6D6C23 / 0x6D6C7D (compare, fsub / fadd 1.0 [0xAE7240], "
+        "clamp to the target, store +0x494 / +0x498 / +0x49C)"),
+    ('app/client/galaxy_map_robj.cpp', 'Swap_UV'): ('shape at 4 sites', "four inlined swaps in 0x7B3770 (exact)"),
+    ('app/client/shiputils.cpp', 'Clamp_01'): ('shape at 4 sites', "four inlined clamps in 0x80E8C0 (exact)"),
+    ('app/client/shiputils.cpp', 'Remove_Damage_Objects'): ('shape at 4 sites',
+        "inlined twice in 0x810CF0 and twice in 0x8117D0 (both exact)"),
+    ('app/client/ui_starbase.cpp', 'Unknown_Show_Ship'): ('shape at 3 sites',
+        "inlined in 0x6366A0, 0x6415B0 and 0x640360 (all exact)"),
+    ('app/client/ui_starbase.cpp', 'Unknown_Is_Shown'): ('shape at 6 sites',
+        "inlined in 0x63A100 (exact) and five times in 0x639630 (shr eax, 4; and eax, 1 at 0x63976E / 0x639861 / "
+        "0x6399B7 / 0x639B07 / 0x639C74)"),
+    ('app/client/ui_starbase.cpp', 'Unknown_Set_2F4'): ('shape at 2 sites', "inlined twice in 0x63F490 (exact)"),
+    ('app/client/ui_group.cpp', 'Get_Group_Member'): ('shape at 5 sites',
+        "inlined five times in 0x596770 (exact); its comment says no dead read (the client's inline cut)"),
+    ('app/client/ui_ping.cpp', 'UIPing_Peek_Model'): ('shape at 3 sites', "inlined three times in 0x5D85B0 (exact)"),
+    ('app/client/ui_trade.cpp', 'TradeInterfaceClass::Close_Box'): ('shape at 10 sites',
+        "inlined in 0x651470, eight times in 0x651830 and in 0x651DB0 (all exact)"),
+    ('app/client/ui_manu.cpp', 'Unknown_Find_Set_List'): ('out of line',
+        "the client's own copy 0x5B6DB0, called from 0x5B1230, 0x5B16C0 and 0x5B5320"),
+    ('app/client/galaxy_map_render.cpp', 'New_Item'): ('out of line',
+        "the overloads 0x7A9370 and 0x7A93F0 called from 0x7A8B70 (0x7A8E16 / 0x7A8F06); the gate's inlined in "
+        "Create_Item 0x7B0E10"),
+    ('app/shared/spln_db.cpp', 'SplineDatabaseClass::Save_Chunks'): ('out of line',
+        "the client's own Save_Chunks 0x487B20: the header, key names and entries chunks inline in it, Save_Curve "
+        "0x4881F0 called out of line"),
+    ('app/client/avatar.cpp', 'AvatarClass::Unknown_781C50'): ('out of line',
+        "the client's own body at 0x781C50 (no direct callers: its callers inline it, as the comment says)"),
+    ('app/client/sbaseview.cpp', 'StarbaseViewClass::Init'): ('accessor',
+        "Get_Client() in the client's own assert strings ('!Get_Client()', 'Get_Client()->Get_Mode')"),
+    ('app/client/mainview.cpp', 'MainViewClass::Init'): ('accessor',
+        "Get_Client() in the client's own assert strings ('!Get_Client()', 'Get_Client()->Get_Mode')"),
+    ('app/client/sclient.cpp', 'SpaceClientClass::Unknown_74DFF0'): ('accessor',
+        "Is_Active() in the client's own assert strings ('!Is_Active()', '!Get_Interface()->Is_Active()')"),
+    ('app/client/ui_ship_cust.cpp', 'StarbaseShipCustomizeInterface::Unknown_54'): ('library layer',
+        "SignalMap's template connect: the callback's constructor 0x620BC0 called out of line from 0x61905B"),
+    ('app/client/ui_starbase.cpp', 'StarbaseInterface::Unknown_63CF30'): ('library layer',
+        "the vector insert inlined with std::_Construct 0x644B50 called out of line (0x63CFB0)"),
+    ('app/client/ui_ptrade.cpp', 'PlayerTradeInterface::Unknown_5E3340'): ('library layer',
+        "auxdata.h's Unknown_Find_Set_Field_By_String over the find 0x5466A0 (13 client callers, out of line)"),
+    ('app/common/effect_description.cpp', 'Replace_Tag'): ('library layer',
+        "over std::string::replace 0x834650, called out of line from Replace_Value 0x8331E0 and Fill_Values 0x8335D0"),
+    ('app/client/ui_registration.cpp', 'Get_Unknown1AC'): ('local static',
+        "0xBDA960's guard (bit 0 of 0xBDA909), vtable store and atexit inlined in 0x5EF0B0 (0x5EF38E-0x5EF3B4)"),
 }
 
 
 def evidence_of(r):
     """Client evidence that supports keeping a device's form, from the row alone (empty: source unproven)."""
     if (r['file'], r['function']) in EVIDENCE:
-        return EVIDENCE[(r['file'], r['function'])]
+        return '%s: %s' % EVIDENCE[(r['file'], r['function'])]
     if r['kind'] == 'copy-operator' and r.get('exact') and r.get('address'):
         return f"the client's own out-of-line operator= at {r['address']} (exact)"
     return ''

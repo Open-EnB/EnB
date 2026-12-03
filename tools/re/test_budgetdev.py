@@ -329,6 +329,47 @@ class AccuracyTest(unittest.TestCase):
                     if r['kind'] == 'inline-helper')
         self.assertEqual(hs, [('Fov', None, ['0x401000']), ('Px', None, ['0x401000'])])
 
+    def test_mark_count_covers_n_rows_on_its_line(self):
+        body = '// 0x401000\nvoid S::Init()\n{\n\tA(this); B(0); C(1);\n}\n'
+        three = ('static inline int A(S *c) { return(1); } static inline int B(int v) { return(v); } '
+                 'static inline int C(int v) { return(v); }')
+        def marked(mark):
+            return [(r['function'], bool(r.get('marked'))) for r in self.scan(three + mark + '\n' + body, {0x401000})
+                    if r['kind'] == 'inline-helper']
+        # x2: the first two in source order; the third (the client's own shape) stays unmarked
+        self.assertEqual(marked('\t// device (D302): inline-helper x2, holds 0x401000'),
+                         [('A', True), ('B', True), ('C', False)])
+        # no count: every row of the mark's kind on the line; a layer mark takes the helpers
+        self.assertEqual(marked('\t// device (D302): inline-layer, holds 0x401000'),
+                         [('A', True), ('B', True), ('C', True)])
+        r = next(r for r in self.scan(three + '\t// device (D302): inline-helper x3, holds 0x401000\n' + body,
+                                      {0x401000}) if r['function'] == 'C')
+        self.assertEqual(r['marked'], {'kind': 'inline-helper x3', 'holds': ['0x401000'], 'lines': [1]})
+
+    def test_dead_call(self):
+        src = ('// 0x401000\nvoid A::f(V &v)\n{\n\tSet_Max(v); Set_Level(v); Set_Level(v); Set_Level(v);'
+               '\t// three dead Set_Level calls: spend the inline budget\n\tGo(v);\n\tGo(v);\n}\n')
+        rows = self.scan(src, {0x401000})
+        dc = [r for r in rows if r['kind'] == 'dead-call']
+        self.assertEqual([(r['address'], r['lines'], r['items']) for r in dc],
+                         [('0x401000', [4], ['Set_Level(v);', 'Set_Level(v);'])])   # not Go on two lines
+        self.assertIn('+ comment', dc[0]['found'])
+        cut = B.without(src, dc[0]['spans'])
+        self.assertEqual(cut.count('Set_Level(v);'), 1)
+        self.assertEqual(cut.count('\n'), src.count('\n'))                       # lines kept
+        # found by its comment alone (no repetition, no word budget)
+        only = '// 0x401000\nvoid A::f(V &v)\n{\n\tSet_Level(v);\t// a dead Set_Level call (not the client\'s)\n}\n'
+        self.assertEqual([(r['kind'], r['found']) for r in self.scan(only, {0x401000})], [('dead-call', 'comment')])
+        self.assertEqual(B.mark_kind('dead call x4'), 'dead-call')
+        self.assertIn('dead-call', B.CHECK_FAIL)
+        self.assertEqual([r['kind'] for r in self.scan('// 0x401000\nvoid A::f()\n{\n\tx.size(); x.size();\n}\n',
+                                                       {0x401000})], ['dead-read'])       # a dead read, not both
+
+    def test_evidence_rows_carry_their_kind(self):
+        r = {'kind': 'inline-helper', 'file': 'app/client/fontsys.cpp', 'function': 'Step_Colour'}
+        self.assertTrue(B.evidence_of(r).startswith('shape at 3 sites: '))
+        self.assertTrue(all(isinstance(v, tuple) and len(v) == 2 for v in B.EVIDENCE.values()))
+
     def test_helper_comment_naming_its_caller(self):
         src = ('static inline int Sub(const T *t) { return(t->S); }\t// inline accessor layer for 0x401000\n'
                '// 0x401000\nvoid A::f()\n{\n\tGo(Sub(Item));\n}\n')
