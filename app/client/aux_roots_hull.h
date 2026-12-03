@@ -16,7 +16,7 @@
 
 // NAME 5: the client's Get_Type_Name string 'HullPreviewStatusEnum' (KVPair vtable 0xB03A7C, 0x759B50 inline), leaf vtable 0xB03A24
 enum HullPreviewStatusEnum { UNKNOWN_B03A24_0 };	// vtable 0xB03A24, 4 bytes
-inline const char *Type_Name(HullPreviewStatusEnum) { return "HullPreviewStatusEnum"; }
+inline const char *Type_Name(HullPreviewStatusEnum) { return "HullPreviewStatusEnum"; }	// NAME 2 builder: the pairs' type-name overload (kv_pair.h's Get_Type_Name passes the value)
 inline char *Value_To_String(char *buf, int, const HullPreviewStatusEnum &value) { sprintf(buf, "%d", value); return buf; }
 inline bool String_To_Value(const char *text, HullPreviewStatusEnum *value) { return sscanf(text, "%d", *value) != 0; }
 

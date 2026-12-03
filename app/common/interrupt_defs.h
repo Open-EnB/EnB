@@ -19,7 +19,7 @@
 
 // NAME 5: the client's Get_Type_Name string 'InterruptStateType' (KVPair vtable 0xB01B40, 0x7083B0 inline), leaf vtable 0xB009A8
 enum InterruptStateType { UNKNOWN_B009A8_0 };	// vtable 0xB009A8, 4 bytes
-inline const char *Type_Name(InterruptStateType) { return "InterruptStateType"; }
+inline const char *Type_Name(InterruptStateType) { return "InterruptStateType"; }	// NAME 2 builder: the pairs' type-name overload (kv_pair.h's Get_Type_Name passes the value)
 bool String_To_Value(const char *text, InterruptStateType *value);	// 0x83DA80
 char *Value_To_String(char *buf, int size, InterruptStateType value);	// 0x83D9E0
 

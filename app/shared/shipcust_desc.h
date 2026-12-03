@@ -33,7 +33,7 @@ enum ShipCustomizationMetal { METAL_NONE = -1, METAL_CHROME, METAL_BRONZE, METAL
 class LinearBuffer;
 char *Value_To_String(char *buf, int size, const ShipCustomizationMetal &value);	// 0x4F6970 (line 384)
 bool String_To_Value(const char *text, ShipCustomizationMetal *value);			// 0x4F6A00 (line 401)
-inline const char *Type_Name(ShipCustomizationMetal) { return "ShipCustomizationMetal"; }	// 0x4F72B0
+inline const char *Type_Name(ShipCustomizationMetal) { return "ShipCustomizationMetal"; }	// 0x4F72B0  // NAME 2 builder: the pairs' type-name overload
 // the profession's and race's pairs name their type from the saved value (prof.cpp 0x848CA0, race.cpp 0x848FF0)
 
 
