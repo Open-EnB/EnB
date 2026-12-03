@@ -1,0 +1,123 @@
+HYPOTHESIS = 'C61 (F4 lever) on Update_Text: bool call results named before their tests (code-identical tests, budget spent)'
+FILE = 'app/client/fontsys.cpp'
+SYMBOL = 'FontSys::Update_Text'
+ADDRESS = 0x6D64C0
+
+A = ("\t\tif (Unknown_6D60C0()) {\n", "\t\tbool waiting = Unknown_6D60C0(); if (waiting) {\n")
+B = ("\t\t\tif (Is_Mouse_Over() && Unknown2F4[2] >= 0.5f) {\n", "\t\t\tbool over = Is_Mouse_Over(); if (over && Unknown2F4[2] >= 0.5f) {\n")
+C = ("\t\t\tif (Unknown_6CD6F0()) {\n", "\t\t\tbool active = Unknown_6CD6F0(); if (active) {\n")
+D = ("\t\t\tif (Unknown_6CD6F0()) {\n", "\t\t\tbool active = Unknown_6CD6F0();\n\t\t\tif (active) {\n")
+
+FORMS = {
+    'A': [A],
+    'B': [B],
+    'C': [C],
+    'AB': [A, B],
+    'AC': [A, C],
+    'BC': [B, C],
+    'ABC': [A, B, C],
+}
+HYPOTHESIS = 'C61 on Update_Text b2: real inline accessors before the refresh block spend the budget Apply_Shader / Append_Ellipsis held (Set_Translation, Vector3 operator[]), with the shader at its site'
+FILE = 'app/client/fontsys.cpp'
+SYMBOL = 'FontSys::Update_Text'
+ADDRESS = 0x6D64C0
+
+ST = ("\t\tTransform[0][3] = at.X;\n\t\tTransform[1][3] = at.Y;\n\t\tTransform[2][3] = at.Z;\n",
+      "\t\tTransform.Set_Translation(at);\n\n\n")
+STX = ("\t\tTransform[0][3] = at.X;\n\t\tTransform[1][3] = at.Y;\n\t\tTransform[2][3] = at.Z;\n",
+       "\t\tTransform.Set_X_Translation(at.X);\n\t\tTransform.Set_Y_Translation(at.Y);\n\t\tTransform.Set_Z_Translation(at.Z);\n")
+IDX = ("\t\tTransform[0][3] = at.X;\n\t\tTransform[1][3] = at.Y;\n\t\tTransform[2][3] = at.Z;\n",
+       "\t\tTransform[0][3] = at[0];\n\t\tTransform[1][3] = at[1];\n\t\tTransform[2][3] = at[2];\n")
+PIDX = ("\t\tpos_x = at.X;\n\t\tpos_y = at.Y;\n", "\t\tpos_x = at[0];\n\t\tpos_y = at[1];\n")
+SH = [("\tShaderClass shader; WWPROFILE(\"FontSys::Update_Text\");", "\tWWPROFILE(\"FontSys::Update_Text\");"),
+      ("\tUnknown_6D5F40(shader); Set_Shader(shader);\n", "\tShaderClass shader; Unknown_6D5F40(shader); Set_Shader(shader);\n")]
+A = ("\t\tif (Unknown_6D60C0()) {\n", "\t\tbool waiting = Unknown_6D60C0(); if (waiting) {\n")
+
+FORMS = {
+    'st': [ST],
+    'stx': [STX],
+    'idx': [IDX],
+    'idx_pidx': [IDX, PIDX],
+    'st_pidx': [ST, PIDX],
+    'st_sh': [ST] + SH,
+    'stx_sh': [STX] + SH,
+    'idx_pidx_sh': [IDX, PIDX] + SH,
+    'st_A': [ST, A],
+    'stx_pidx': [STX, PIDX],
+}
+import itertools
+HYPOTHESIS = 'C61 on Update_Text b3: count sweep of real spenders (named bool results A/B/C, Vector3 / Matrix3D accessors) with the shader at its site (client: ShaderClass ctor at 0x6D6B99)'
+FILE = 'app/client/fontsys.cpp'
+SYMBOL = 'FontSys::Update_Text'
+ADDRESS = 0x6D64C0
+
+T3 = "\t\tTransform[0][3] = at.X;\n\t\tTransform[1][3] = at.Y;\n\t\tTransform[2][3] = at.Z;\n"
+TRANS = {
+    '': None,
+    'st': (T3, "\t\tTransform.Set_Translation(at);\n\n\n"),
+    'stx': (T3, "\t\tTransform.Set_X_Translation(at.X);\n\t\tTransform.Set_Y_Translation(at.Y);\n\t\tTransform.Set_Z_Translation(at.Z);\n"),
+    'idx': (T3, "\t\tTransform[0][3] = at[0];\n\t\tTransform[1][3] = at[1];\n\t\tTransform[2][3] = at[2];\n"),
+}
+PIDX = ("\t\tpos_x = at.X;\n\t\tpos_y = at.Y;\n", "\t\tpos_x = at[0];\n\t\tpos_y = at[1];\n")
+SH = [("\tShaderClass shader; WWPROFILE(\"FontSys::Update_Text\");", "\tWWPROFILE(\"FontSys::Update_Text\");"),
+      ("\tUnknown_6D5F40(shader); Set_Shader(shader);\n", "\tShaderClass shader; Unknown_6D5F40(shader); Set_Shader(shader);\n")]
+A = ("\t\tif (Unknown_6D60C0()) {\n", "\t\tbool waiting = Unknown_6D60C0(); if (waiting) {\n")
+B = ("\t\t\tif (Is_Mouse_Over() && Unknown2F4[2] >= 0.5f) {\n", "\t\t\tbool over = Is_Mouse_Over(); if (over && Unknown2F4[2] >= 0.5f) {\n")
+C = ("\t\t\tif (Unknown_6CD6F0()) {\n", "\t\t\tbool active = Unknown_6CD6F0(); if (active) {\n")
+
+FORMS = {}
+for tname, t in TRANS.items():
+    for pidx in (0, 1):
+        for a, b, c in itertools.product((0, 1), repeat=3):
+            hunks = list(SH)
+            name = 'sh'
+            if t: hunks.append(t); name += '_' + tname
+            if pidx: hunks.append(PIDX); name += '_p'
+            if a: hunks.append(A); name += '_A'
+            if b: hunks.append(B); name += '_B'
+            if c: hunks.append(C); name += '_C'
+            FORMS[name] = hunks
+HYPOTHESIS = 'Update_Text b4 (diagnostic for a proposal, not landable under D302 as is): one "..." layer level (as 0x6CCE60 / 0x6CE4E0 / 0x6CA0C0 need) with the shader at its site'
+FILE = 'app/client/fontsys.cpp'
+SYMBOL = 'FontSys::Update_Text'
+ADDRESS = 0x6D64C0
+
+SH = [("\tShaderClass shader; WWPROFILE(\"FontSys::Update_Text\");", "\tWWPROFILE(\"FontSys::Update_Text\");"),
+      ("\tUnknown_6D5F40(shader); Set_Shader(shader);\n", "\tShaderClass shader; Unknown_6D5F40(shader); Set_Shader(shader);\n")]
+L1 = [("void FontSys::Update_Text(int unknown)\n", "static inline void Ellipsis_Out(StringClass &text) { text += \"...\"; }\nvoid FontSys::Update_Text(int unknown)\n"),
+      ("\t\t\t\tif (Unknown406) { text += \"...\"; }", "\t\t\t\tif (Unknown406) { Ellipsis_Out(text); }")]
+L2 = [("void FontSys::Update_Text(int unknown)\n", "static inline void Ellipsis_In(StringClass &text, bool on) { if (on) { text += \"...\"; } }\nvoid FontSys::Update_Text(int unknown)\n"),
+      ("\t\t\t\tif (Unknown406) { text += \"...\"; }", "\t\t\t\tEllipsis_In(text, Unknown406);")]
+L3 = [("void FontSys::Update_Text(int unknown)\n", "static inline void Ellipsis_Self(FontSys *f, StringClass &text) { if (f->Unknown406) { text += \"...\"; } }\nvoid FontSys::Update_Text(int unknown)\n"),
+      ("\t\t\t\tif (Unknown406) { text += \"...\"; }", "\t\t\t\tEllipsis_Self(this, text);")]
+
+FORMS = {
+    'L1': L1, 'L2': L2, 'L3': L3,
+    'sh_L1': SH + L1, 'sh_L2': SH + L2, 'sh_L3': SH + L3,
+}
+HYPOTHESIS = 'Update_Text b5 (diagnostic): the one-level ellipsis layer at the shader site plus the b3 spenders: does Reset 0x46C620 go out of line'
+import os
+_here = os.path.dirname(os.path.abspath(__file__)) if '__file__' in globals() else r'C:\EnBDevelopment\EnB\.work\run-2026-12-03-night\X2'
+_ns = {}
+exec(open(os.path.join(r'C:\EnBDevelopment\EnB\.work\run-2026-12-03-night\X2', 'f6d_b3.py')).read(), _ns)
+_ns4 = {}
+exec(open(os.path.join(r'C:\EnBDevelopment\EnB\.work\run-2026-12-03-night\X2', 'f6d_b4.py')).read(), _ns4)
+FILE = _ns['FILE']
+SYMBOL = _ns['SYMBOL']
+ADDRESS = _ns['ADDRESS']
+TRANS, PIDX, SH, A, B, C = _ns['TRANS'], _ns['PIDX'], _ns['SH'], _ns['A'], _ns['B'], _ns['C']
+L1 = _ns4['L1']
+
+FORMS = {}
+for tname, t in TRANS.items():
+    for pidx in (0, 1):
+        for n in range(0, 4):
+            hunks = list(SH) + list(L1)
+            name = 'shL1'
+            if t:
+                hunks.append(t); name += '_' + tname
+            if pidx:
+                hunks.append(PIDX); name += '_p'
+            for h, nm in list(zip((A, B, C), 'ABC'))[:n]:
+                hunks.append(h); name += '_' + nm
+            FORMS[name] = hunks
