@@ -1227,6 +1227,23 @@ void SpaceClientClass::Process_AI()	// NAME 5 string: WWPROFILE "SClient::Proces
 	}
 }
 
+#include "..\shared\auxdata\auxdata.h"			// Unknown_Find_Field: 0x74BFB0 (l.4183), 0x744560
+
+#include "aux_ship_player.h"			// (after auxdata.h: its Type_Name(int *) for kv_pair.h, C2665 without)
+
+#include "..\packets\pkuitrigger.h"						// UiTriggerPacketClass (UI_TRIGGER 101): 0x744560 (defined here, after auxdata.h: Unknown_Find_Field)
+// 0x744560: the client calls UnknownRTTIClass<DeltaTemplateClass<int> >::Cast out of line in auxdata.h's Unknown_Find_Field, reached through its set find Unknown_Find_Set_Field (exact with two to four dead reads after it; twelve over the plain find)
+// 0x744560 (ui_cpit.cpp: 11 when the hulk is let in, 12 when it goes): a UI_TRIGGER packet with the avatar's id
+// when the player's ClientSendUITriggers field is set and positive
+void SpaceClientClass::Unknown_744560(int arg)	// NAME 1 neutral: a placeholder kept (sclient.h's; moved to the client's order only)
+{
+	AuxDataName name("ClientSendUITriggers");	// NAME 2 builder: the aux-data field's name it finds
+	DeltaTemplateClass<int> *t = Unknown_Find_Set_Field<DeltaTemplateClass<int> >((DeltaContainer *)AuxData, name);	// NAME 1 neutral: the ClientSendUITriggers field (a filler name)
+	if (t && t->Value > 0) {
+		Send_Packet(&UITriggerPacketClass(Get_Avatar_ID(), arg));
+	}	Get_Avatar_ID();Get_Avatar_ID();	// device (D302): dead-read x2, holds 0x744560
+}
+
 // 0xBB9C40: DX8Wrapper::_EnableTriangleDraw (DX8Wrapper::Draw 0x9252A0 reads it): both off while 0x744690 renders the first frames
 // NOT EXACT: order only (B97, 15 rows with registers masked): the client's copy of the camera's transform interleaves its loads and stores, ours copies row by row (as 0x7ECDC0's)
 // 0x744690: ClientTaskClass::Render's frame: the loading view's while loading, else the current view's, then the listener
@@ -1474,23 +1491,6 @@ void SpaceClientClass::Render()
 
 
 #include "postate.h"
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 
 
 
@@ -4142,8 +4142,8 @@ ClientObjectClass *SpaceClientClass::Unknown_74BF80()	// NAME 1 neutral: a place
 	return(NULL);
 }
 
-#include "..\shared\auxdata\auxdata.h"			// Unknown_Find_Field: 0x74BFB0 (l.4183), 0x744560
-#include "aux_ship_player.h"			// (after auxdata.h: its Type_Name(int *) for kv_pair.h, C2665 without)
+
+
 #include "sbaseview.h"	// UIStarbaseClass, SBaseViewClass (0x74BFB0's Info, '/starbase reset', 0x74D950, the chat-event colour)
 #include "sbase_info.h"	// StarbaseInfoClass: the starbase view's Info (0x74BFB0)
 template<class C> inline C *Unknown_Find_Valid(DeltaContainer *root, const AuxDataName &name) { C *t = Unknown_Find_Field<C>(root, name); return((t != NULL && t->Is_Valid()) ? t : NULL); }	// (cameraeffects.cpp's, ui_mfd.cpp's)  // NAME 1 neutral [t 1]: neutral (D10)
@@ -4502,18 +4502,18 @@ bool SpaceClientClass::Unknown_74D730()	// NAME 1 neutral: a placeholder kept (s
 	return(false);
 }
 
-// 0x744560: the client calls UnknownRTTIClass<DeltaTemplateClass<int> >::Cast out of line in auxdata.h's Unknown_Find_Field, reached through its set find Unknown_Find_Set_Field (exact with two to four dead reads after it; twelve over the plain find)
-#include "..\packets\pkuitrigger.h"						// UiTriggerPacketClass (UI_TRIGGER 101): 0x744560 (defined here, after auxdata.h: Unknown_Find_Field)
-// 0x744560 (ui_cpit.cpp: 11 when the hulk is let in, 12 when it goes): a UI_TRIGGER packet with the avatar's id
-// when the player's ClientSendUITriggers field is set and positive
-void SpaceClientClass::Unknown_744560(int arg)
-{
-	AuxDataName name("ClientSendUITriggers");
-	DeltaTemplateClass<int> *t = Unknown_Find_Set_Field<DeltaTemplateClass<int> >((DeltaContainer *)AuxData, name);	// NAME 1 neutral: the ClientSendUITriggers field (a filler name)
-	if (t && t->Value > 0) {
-		Send_Packet(&UITriggerPacketClass(Get_Avatar_ID(), arg));
-	}	Get_Avatar_ID();Get_Avatar_ID();	// device (D302): dead-read x2, holds 0x744560
-}
+
+
+
+
+
+
+
+
+
+
+
+
 // 0x74D780
 bool SpaceClientClass::Is_PVP_Attackable(ClientObjectClass *co)
 {

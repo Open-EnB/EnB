@@ -10,7 +10,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 5 | the client names it (a string, RTTI, an assert, `__FILE__`, the thunk order) | 1572 | 661 |
 | 4 | unused | 0 | 0 |
 | 3 | two models agree, and the name follows the conventions | 6328 | 0 |
-| 2 | one namer's description of what it is or does | 6730 | 3221 |
+| 2 | one namer's description of what it is or does | 6731 | 3221 |
 | 1 | does not describe: a placeholder, a filler name (untagged declarations score 1 too: declcensus.py) | 18757 | 5223 |
 
 ## For review (score 3 and below)
@@ -5971,10 +5971,13 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown_799E40` | `app/client/sclient.cpp:1198` | untagged neutral name |
 | 1 | `Unknown_6E6AD0` | `app/client/sclient.cpp:1206` | untagged neutral name |
 | 1 | `Unknown86CRecordClass` | `app/client/sclient.cpp:1218` | untagged neutral name |
-| 1 | `Unknown_568690` | `app/client/sclient.cpp:1240` | untagged neutral name |
-| 1 | `Unknown_Resume_All` | `app/client/sclient.cpp:1278` | untagged neutral name |
-| 1 | `Unknown6C` | `app/client/sclient.cpp:1284` | untagged neutral name |
-| 1 | `Unknown_74BFB0` | `app/client/sclient.cpp:1298` | untagged neutral name |
+| 1 | `SpaceClientClass::Unknown_744560` | `app/client/sclient.cpp:1238` | neutral: a placeholder kept (sclient.h's; moved to the client's order only) |
+| 1 | `t` | `app/client/sclient.cpp:1241` | neutral: the ClientSendUITriggers field (a filler name) |
+| 1 | `Unknown_Find_Set_Field` | `app/client/sclient.cpp:1241` | untagged neutral name |
+| 1 | `Unknown_568690` | `app/client/sclient.cpp:1257` | untagged neutral name |
+| 1 | `Unknown_Resume_All` | `app/client/sclient.cpp:1295` | untagged neutral name |
+| 1 | `Unknown6C` | `app/client/sclient.cpp:1301` | untagged neutral name |
+| 1 | `Unknown_74BFB0` | `app/client/sclient.cpp:1315` | untagged neutral name |
 | 1 | `Unknown_Chase_Flag` | `app/client/sclient.cpp:2061` | neutral: (D10) |
 | 1 | `SpaceClientClass::Unknown_744C10` | `app/client/sclient.cpp:2064` | neutral: a placeholder kept (sclient.h's; moved to the client's order only) |
 | 1 | `Unknown_78` | `app/client/sclient.cpp:2071` | untagged neutral name |
@@ -6089,9 +6092,6 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Name` | `app/client/sclient.cpp:4368` | what 0x750C20 prints |
 | 1 | `Unknown_6EA550` | `app/client/sclient.cpp:4380` | untagged neutral name |
 | 1 | `SpaceClientClass::Unknown_74D730` | `app/client/sclient.cpp:4497` | neutral: a placeholder kept (sclient.h's; moved to the client's order only) |
-| 1 | `Unknown_744560` | `app/client/sclient.cpp:4509` | untagged neutral name |
-| 1 | `t` | `app/client/sclient.cpp:4512` | neutral: the ClientSendUITriggers field (a filler name) |
-| 1 | `Unknown_Find_Set_Field` | `app/client/sclient.cpp:4512` | untagged neutral name |
 | 1 | `Unknown_70BAC0` | `app/client/sclient.cpp:4528` | untagged neutral name |
 | 1 | `Unknown_74D8B0` | `app/client/sclient.cpp:4549` | untagged neutral name |
 | 1 | `Unknown_6F5F60` | `app/client/sclient.cpp:4554` | untagged neutral name |
@@ -20911,13 +20911,14 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `rnode` | `app/client/sclient.cpp:1218` | builder |
 | 2 | `next` | `app/client/sclient.cpp:1220` | builder |
 | 2 | `record` | `app/client/sclient.cpp:1221` | builder |
-| 2 | `panel` | `app/client/sclient.cpp:1237` | builder |
-| 2 | `dx8_draw` | `app/client/sclient.cpp:1260` | builder |
-| 2 | `sorting_draw` | `app/client/sclient.cpp:1261` | builder |
-| 2 | `on` | `app/client/sclient.cpp:1262` | builder |
-| 2 | `camera` | `app/client/sclient.cpp:1281` | builder |
-| 2 | `tm` | `app/client/sclient.cpp:1292` | builder |
-| 2 | `z` | `app/client/sclient.cpp:1300` | builder |
+| 2 | `name` | `app/client/sclient.cpp:1240` | builder: the aux-data field's name it finds |
+| 2 | `panel` | `app/client/sclient.cpp:1254` | builder |
+| 2 | `dx8_draw` | `app/client/sclient.cpp:1277` | builder |
+| 2 | `sorting_draw` | `app/client/sclient.cpp:1278` | builder |
+| 2 | `on` | `app/client/sclient.cpp:1279` | builder |
+| 2 | `camera` | `app/client/sclient.cpp:1298` | builder |
+| 2 | `tm` | `app/client/sclient.cpp:1309` | builder |
+| 2 | `z` | `app/client/sclient.cpp:1317` | builder |
 | 2 | `SpaceClientClass::Add_Object` | `app/client/sclient.cpp:2043` | builder: ClientClass's slot |
 | 2 | `object` | `app/client/sclient.cpp:2043` | builder: parameter of SpaceClientClass::Add_Object |
 | 2 | `SpaceClientClass::Remove_Object` | `app/client/sclient.cpp:2050` | builder: ClientClass's slot |
