@@ -444,7 +444,7 @@ ChatPanelInterface::~ChatPanelInterface()
 
 
 
-// The loop runs i = 1..6 over the tables at [i - 1] (the client's three induction variables); the two dead Unknown1F4.size() reads send string::assign 0x562D8E out of line (D272)
+// The loop runs i = 1..6 over the tables at [i - 1] (the client's three induction variables); the lag light reset through the client's 0x56BA40 (its body, inlined) and one dead Unknown1F4.size() read send string::assign 0x562D8E out of line (device D302)
 // @0x5629E0
 // 0x5629E0
 void ChatPanelInterface::Unknown_54()
@@ -461,11 +461,11 @@ void ChatPanelInterface::Unknown_54()
 	if (LagLight) {
 		InterfaceMesh->Add_Sub_Object_To_Bone(LagLight.Peek(), "frame_detail");
 	}
-	LagFlag = false;
-	Unknown260 = 0.0f;
-	if (LagLight) {
-		LagLight->Set_Hidden(1);
-	}
+	Unknown_56BA40(false);
+
+
+
+
 	for (int i = 1; i < 7; i++) {
 		Buttons[i] = Add_Button(i, buttons[i - 1], texts[i - 1]);
 		if (tips[i - 1]) {
@@ -496,7 +496,7 @@ void ChatPanelInterface::Unknown_54()
 	Unknown_5689D0(3);
 	Unknown_5689D0(4);
 	ActiveCombo = NULL;
-	Initialize(); Unknown1F4.size(); Unknown1F4.size();
+	Initialize(); Unknown1F4.size();	// device (D302): dead-read, holds 0x5629E0 (with 0x56BA40 inlined one read is left of two)
 }
 
 // 0x562F50
@@ -978,7 +978,7 @@ void ChatPanelInterface::Cycle_Channel(bool back)
 		}
 		i++;
 	}
-	ChannelList.size(); if (PrivateChannelName == CurrentChannelName) Unknown148 = 4;
+	if (PrivateChannelName == CurrentChannelName) Unknown148 = 4;
 found:
 	if (ChatInt) {
 		char buffer[64];
@@ -1232,7 +1232,7 @@ bool ChatPanelInterface::Unknown_567540(int arg)
 	return(false);
 }
 
-// (the eight dead Unknown1E8.Peek() after the +0x248 assignment spend the inline budget: string::assign(const char *, size_t) called out of line, as the client's; D272)
+// (the reply branch is a call to 0x565C40, inlined: its string::assign(const char *, size_t) one level deeper, called out of line as the client's)
 // 0x567760
 void ChatPanelInterface::Unknown_567760()
 {
@@ -1240,16 +1240,16 @@ void ChatPanelInterface::Unknown_567760()
 		int index = ((UIChatReplyListClass *)ReplyList.Peek())->Get_Selected_Index();
 		if (index != 0) {
 			if (index > 0) {
-				index--;
-				Unknown148 = 9;
-				Unknown150 = index;
-				Unknown248 = Unknown_565C00(); ReplyList.Peek(); ReplyList.Peek(); ReplyList.Peek(); ReplyList.Peek(); ReplyList.Peek(); ReplyList.Peek(); ReplyList.Peek(); ReplyList.Peek();
-				if (ChatInt) {
-					char buffer[64];
-					_snprintf(buffer, sizeof(buffer), "To %s:", Unknown_565C00());
-					ChatInt->Set_Destination_Text(buffer);
-					SoundLibrary::Play_2D_Sound("Roll_Select02b.wav", 2);
-				}
+				Unknown_565C40(index - 1);
+
+
+
+
+
+
+
+
+
 				Client->As_Space_Client()->Unknown_744E70(true);
 			}
 			ReplyList->Deactivate();
