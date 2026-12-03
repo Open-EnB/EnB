@@ -85,6 +85,12 @@ public:
 	float PanSpeedX;													// +0xC0 pan speed x (slot +0x78)	// NAME 3 agree qwen+sonnet; was Unknown0C0
 	float PanSpeedY;													// +0xC4 pan speed y (slot +0x78)	// NAME 3 agree qwen+sonnet; was Unknown0C4
 	float ZoomSpeed;													// +0xC8 zoom speed (slot +0x78)	// NAME 3 agree qwen+sonnet; was Unknown0C8
+	// (the held-button callers 0x556F80, 0x54E3C0, 0x624270 and 0x61A4D0 store each non-zero rate through a float argument, fld / fstp, and the zeros directly: one inline setter per rate; 0x61A4D0 keeps a file-local helper, a device)
+	void Set_Turn_Speed_X(float speed) { TurnSpeedX = speed; }			// NAME 2 builder [speed 2]: the member it sets
+	void Set_Turn_Speed_Y(float speed) { TurnSpeedY = speed; }			// NAME 2 builder [speed 2]: the member it sets
+	void Set_Pan_Speed_X(float speed) { PanSpeedX = speed; }			// NAME 2 builder [speed 2]: the member it sets
+	void Set_Pan_Speed_Y(float speed) { PanSpeedY = speed; }			// NAME 2 builder [speed 2]: the member it sets
+	void Set_Zoom_Speed(float speed) { ZoomSpeed = speed; }				// NAME 2 builder [speed 2]: the member it sets
 	float PanX;													// +0xCC the pan x (0x80E020)	// NAME 3 agree qwen+sonnet; was Unknown0CC
 	float PanY;													// +0xD0 the pan y (0x80E020)	// NAME 3 agree qwen+sonnet; was Unknown0D0
 	RefCountPtr<RenderObjClass> FloatParent;							// +0xD4 'BONE_HOV01A' (0x80C220's G_ASSERT; the model on its bone 'NewShipScale')  // NAME 3 agree qwen+sonnet: the assert's
