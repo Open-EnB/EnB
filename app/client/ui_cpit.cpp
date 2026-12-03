@@ -695,7 +695,7 @@ void CockpitInterface::Remove_Control_Keys(ControlKeysManager *manager)
 
 
 
-template<class C> inline C *Unknown_Cpit_Find_Set_Field2(DeltaContainer *root, const AuxDataName &name) { C *t = Unknown_Find_Field<C>(root, name); if (t && t->Is_Valid()) return(t); return(NULL); } template<class C> inline C *Unknown_Cpit_Find_Set_Field(DeltaContainer *root, const AuxDataName &name) { return(Unknown_Cpit_Find_Set_Field2<C>(root, name)); }	// NAME 1 neutral [root 2, name 2, t 1, Unknown_Cpit_Find_Set_Field 1, root 2, name 2]: neutral (D10), ui_cpit.cpp's if/return form through one more layer (auxdata.h's ternary Unknown_Find_Set_Field in 0x584000: 0x5806E0's copies inline the find); 0x584000: its expansions call the find (0x5806E0) or the set-field layer (0x5821C0) out of line
+template<class C> inline C *Unknown_Cpit_Find_Set_Field(DeltaContainer *root, const AuxDataName &name) { return(Unknown_Find_Set_Field<C>(root, name)); }	// NAME 1 neutral [root 2, name 2]: neutral (D10), auxdata.h's set find through one more layer (was a local copy of it, Unknown_Cpit_Find_Set_Field2, the same code); 0x584000: its expansions call the find (0x5806E0) or the set-field layer (0x5821C0) out of line
 
 // 0x5806E0: the steering keys (the client's key ids 2 .. 21; 0x48, 0x4B .. 0x4E taken, others not)
 // (the cases break to one return(true), the client's single 0x58123F; the inner switches list case 3 first, the client's EH state order; the seven dead Peeks after the case 12 engine test spend the inline budget so their 0x584000 copies call the find out of line, 0x546710, as the client's: D272)

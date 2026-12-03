@@ -3116,8 +3116,8 @@ bool StarbaseInterface::Unknown_641EB0(UIStarbaseUnknownCCClass *savatar)
 		DeltaContainer *aux_data = Client->As_Space_Client()->AuxData;	// NAME 1 neutral: restates the type
 		if (aux_data) {
 			AuxDataName name("GroupInfo");
-			DeltaGroupInfoClass *group = (DeltaGroupInfoClass *)Unknown_Find_Field<DeltaContainer>(aux_data, name);
-			if (group && group->Is_Valid()) {
+			DeltaGroupInfoClass *group = (DeltaGroupInfoClass *)Unknown_Find_Set_Field<DeltaContainer>(aux_data, name);	// NAME 2 builder: the set GroupInfo field
+			if (group) {
 				for (int i = 0; i < 5; i++) {
 					if (savatar->Unknown00 == ((DeltaGroupMember *)group->Members.Children[i])->GameID.Value) {
 						return(true);

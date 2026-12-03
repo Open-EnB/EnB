@@ -290,7 +290,7 @@ void PDACargoInterface::Unknown_5D0A20(bool on)	// NAME 1 neutral
 	ClickSelects = on;
 }
 
-template<class C> inline C *Cargo_Find_Valid(DeltaContainer *root, const char *str) { AuxDataName n(str); C *t = Unknown_Find_Field<C>(root, n); return (t && t->Is_Valid()) ? t : NULL; } template<class C> inline C *Cargo_Find_Valid_Outer(DeltaContainer *root, const char *str) { return Cargo_Find_Valid<C>(root, str); } template<class C> inline C *Cargo_Find_Changed(DeltaContainer *root, const char *str) { AuxDataName n(str); C *t = Unknown_Find_Field<C>(root, n); return (t && t->Is_Changed()) ? t : NULL; } // NAME 1 neutral [root 2, str 2, n 1, t 1, Cargo_Find_Valid_Outer 2, Cargo_Find_Changed 2, root 2, str 2, root 2, str 2, n 1, t 1]: neutral; two lookup layers as ui_attrb_skills.cpp 0x54A640
+
 // 0x5D0A50
 void PDACargoInterface::Update_Credits(bool all)
 {
@@ -298,9 +298,9 @@ void PDACargoInterface::Update_Credits(bool all)
 	MoneyType money;	// NAME 2 builder
 	DeltaTemplateClass<MoneyType> *field;	// NAME 2 builder
 	if (all) {
-		field = Cargo_Find_Valid_Outer<DeltaTemplateClass<MoneyType> >(aux, "Money");
+		field = Unknown_Find_Set_Field_By_String<DeltaTemplateClass<MoneyType> >(aux, "Money");
 	} else {
-		field = Cargo_Find_Changed<DeltaTemplateClass<MoneyType> >(aux, "Money");
+		field = Unknown_Find_Changed_Field_By_Name<DeltaTemplateClass<MoneyType> >(aux, "Money");
 	}
 	if (!all && !field) return;
 	if (field) money = field->Value;

@@ -34,8 +34,8 @@
 
 
 
-// The money field's lookup through two inline layers (as ui_ptrade.cpp's): the client calls the Cast out of line
-template<class C> inline C *Unknown_Find_Valid(DeltaContainer *root, const char *name) { AuxDataName n(name); C *t = Unknown_Find_Field<C>(root, n); if (t && t->Is_Valid()) return(t); return(NULL); }	// NAME 1 neutral [n 1, t 1]: neutral (D10)	// money.cpp's (out of line, ??9@YA_NABVMoneyClass@@0@Z)  // NAME 1 [a, b]: neutral
+
+
 
 
 
@@ -690,7 +690,7 @@ void TradeInterfaceClass::Update_Category_Buttons()
 void TradeInterfaceClass::Update_Credits(bool force)
 {
 	DeltaContainer *aux = (DeltaContainer *)Client->As_Space_Client()->AuxData;
-	DeltaTemplateClass<MoneyType> *t = Unknown_Find_Valid<DeltaTemplateClass<MoneyType> >(aux, "Money");	// NAME 1 neutral
+	DeltaTemplateClass<MoneyType> *t = Unknown_Find_Set_Field<DeltaTemplateClass<MoneyType> >(aux, "Money");	// NAME 1 neutral: auxdata.h's set find (the client calls the Cast out of line)
 	if (t) {
 		MoneyType money = t->Value;	// NAME 2 builder
 		if (operator!=(Money, money) || force) {
