@@ -188,7 +188,7 @@ record it (`attempts.py record ADDR ... --status parked --blocker register|order
 third attempt by anyone: VC6 collapses local rewrites into a few canonical outputs (Make_Screen_Shot 0x9182C0
 took ~110 forms to learn this; a two-value clamp swapped esi / edi / ebp under ~120 forms); the lever is
 function-wide or nowhere, and it waits for a lever proven on another function. An inline-budget, frame or
-shape residue gets one Fable round under D72 and D89 (builders.md §4): 8 forms from stated hypotheses, then
+shape residue climbs D72's ladder (builders.md §4: Opus medium -> Opus high -> Fable high), then
 a written explanation in attempts.csv and `LIMIT REACHED`; `attempts.py check` refuses a later retry
 unless `--lever` cites a new row of the table in §3.1.2.
 
@@ -2722,7 +2722,7 @@ are alphabetical; add a note under its file's heading (merge with what is there)
 
 #### co.cpp
 
-* 0x6FDBD0 is exact (2026-11-26): the client inlines `Find_Valid<bool>` at 0x6FDBD0, and 0x6FCB70 is the one client caller of the out-of-line copy 0x705450 (D240 entry; regain lead in progress.md §4).
+* 0x6FDBD0 is exact (2026-11-26): the client inlines `Find_Valid<bool>` at 0x6FDBD0, and 0x6FCB70 is the one client caller of the out-of-line copy 0x705450 (D240 entry; 0x705450 exact again by 2026-12-02).
 * **The aux constructors and the CREATE factory (0x6F6000-0x6FBEF0) sit in a generated region** between GENERATED marker lines near co.cpp's end: change auxroots.py, never the region. The enum `CoSymbolPadType` after it is the aux pad (3.4).
 
 * The inline budget cuts the bigger callee first and same-size callees in source order, so earlier finds go
