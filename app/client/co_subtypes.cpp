@@ -79,7 +79,7 @@ void Unknown70E5A0Class::Unknown_20()
 	bone = Matrix3D(base);
 	Vector3 local;
 	Matrix3D::Inverse_Transform_Vector(bone, target_pos, &local);
-	Vector3 dir; dir = Normalize(local);
+	Vector3 dir; dir = Normalize(local);	// NAME 2 builder: the unit direction to the target in the bone's frame
 	Vector3 y_axis(-dir.Y, dir.X, 0.0f);
 	Vector3 z_axis = Vector3::Cross_Product(dir, y_axis);
 	Matrix3D aim;

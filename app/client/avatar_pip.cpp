@@ -258,8 +258,8 @@ bool AvatarPipClass::Update_Avatar(const char *name, unsigned id, AvatarClass *a
 			cam.Translate_Z(radius * 1.8f);
 		}
 		Camera->Set_Transform(cam);
-		const Vector3 &pos = cam.Get_Translation();
-		Vector3 delta = pos - target; float dist = delta.Length();
+		const Vector3 &pos = cam.Get_Translation();	// NAME 2 builder: the camera's position
+		Vector3 delta = pos - target; float dist = delta.Length();	// NAME 2 builder [delta 2, dist 2]: from the target to the camera, its length
 		Camera->Set_Clip_Planes(0.1f, (float)(dist + dist));
 		Matrix3D lm(target);
 		lm.Translate(0.0f, dist * 1.5f, dist * 1.5f);

@@ -19,7 +19,7 @@
 struct LandClassAccessor : public LandClass {
 	HeightMapClass *Get_Field() const { return Field; }
 };
-inline Vector3 Unknown_Rotate(const Matrix3D &tm, const Vector3 &v) { return Vector3((float)(tm[0][0]*v.X + tm[0][1]*v.Y + tm[0][2]*v.Z), (float)(tm[1][0]*v.X + tm[1][1]*v.Y + tm[1][2]*v.Z), (float)(tm[2][0]*v.X + tm[2][1]*v.Y + tm[2][2]*v.Z)); } // NAME 1: 794D5E..E8A inline rotation, matching dock helper
+inline Vector3 Unknown_Rotate(const Matrix3D &tm, const Vector3 &v) { return Vector3((float)(tm[0][0]*v.X + tm[0][1]*v.Y + tm[0][2]*v.Z), (float)(tm[1][0]*v.X + tm[1][1]*v.Y + tm[1][2]*v.Z), (float)(tm[2][0]*v.X + tm[2][1]*v.Y + tm[2][2]*v.Z)); } // NAME 1 neutral [tm 2, v 2]: 794D5E..E8A inline rotation, matching dock helper
 #include "..\main\unknown_4441e0.h"
 static int Unknown_B9E3B0 = 0;					// NAME 1: neutral (D10): 0x794A90's section id
 

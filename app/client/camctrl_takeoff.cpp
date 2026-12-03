@@ -228,7 +228,7 @@ void TakeoffCameraControllerClass::Unknown_796920()
 			const Vector3 &top = Unknown30; Unknown18.Set(top.X, top.Y, Unknown_B050B0 + top.Z);	// NAME 2 builder [top]: the climb's top, read through its address as the client's edi
 			break;
 		}
-		++i; float pitch = (float)(The_Camera_Random.Get_Float() * 30.0f); pitch += 30.0f; pitch *= (WWMATH_PI / 180.0f);
+		++i; float pitch = (float)(The_Camera_Random.Get_Float() * 30.0f); pitch += 30.0f; pitch *= (WWMATH_PI / 180.0f);	// NAME 2 builder: the random pitch, degrees to radians
 		float yaw = (The_Camera_Random.Get_Float() * 315.0f + 45.0f) * (WWMATH_PI / 180.0f);
 		yaw += ship->Unknown_28(true).Get_Z_Rotation();
 		float c_p = WWMath::Cos(pitch);
