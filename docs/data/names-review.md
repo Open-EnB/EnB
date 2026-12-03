@@ -10,8 +10,8 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 5 | the client names it (a string, RTTI, an assert, `__FILE__`, the thunk order) | 1810 | 661 |
 | 4 | unused | 0 | 0 |
 | 3 | two models agree, and the name follows the conventions | 6318 | 0 |
-| 2 | one namer's description of what it is or does | 6944 | 3221 |
-| 1 | does not describe: a placeholder, a filler name (untagged declarations score 1 too: declcensus.py) | 18763 | 5212 |
+| 2 | one namer's description of what it is or does | 6947 | 3221 |
+| 1 | does not describe: a placeholder, a filler name (untagged declarations score 1 too: declcensus.py) | 18761 | 5210 |
 
 ## For review (score 3 and below)
 
@@ -1511,7 +1511,6 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `ClientObjectClass::Unknown_1C` | `app/client/co.cpp:863` | neutral: virtual slot +0x1C, forwards to the aux data's slot +0x20, use not shown |
 | 1 | `Unknown_6F5140` | `app/client/co.cpp:871` | untagged neutral name |
 | 1 | `Unknown1320` | `app/client/co.cpp:875` | untagged neutral name |
-| 1 | `Unknown_Basset_INI` | `app/client/co.cpp:883` | what it holds |
 | 1 | `Unknown_764030` | `app/client/co.cpp:910` | untagged neutral name |
 | 1 | `Unknown_460880` | `app/client/co.cpp:917` | untagged neutral name |
 | 1 | `Unknown_78` | `app/client/co.cpp:926` | untagged neutral name |
@@ -9400,9 +9399,8 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `name` | `app/client/ui_cpit.cpp:1251` | neutral: parameter of avatar |
 | 1 | `t` | `app/client/ui_cpit.cpp:1251` | neutral: parameter of avatar |
 | 1 | `ok` | `app/client/ui_cpit.cpp:1251` | neutral: parameter of avatar |
-| 1 | `Unknown_Find_Valid_Field` | `app/client/ui_cpit.cpp:1254` | neutral (D10) |
+| 1 | `Unknown_Find_Valid` | `app/client/ui_cpit.cpp:1254` | neutral (D10), as ui_attrb.cpp's |
 | 1 | `Unknown_Find_Field` | `app/client/ui_cpit.cpp:1257` | untagged neutral name |
-| 1 | `Unknown_Find_Valid` | `app/client/ui_cpit.cpp:1261` | neutral (D10), as ui_attrb.cpp's |
 | 1 | `Unknown_Find_Changed_Field` | `app/client/ui_cpit.cpp:1265` | neutral (D10) |
 | 1 | `Unknown_Find_Changed` | `app/client/ui_cpit.cpp:1272` | neutral (D10), as ui_attrb.cpp's |
 | 1 | `Unknown_Find_Changed_Field_By_Name` | `app/client/ui_cpit.cpp:1283` | untagged neutral name |
@@ -19350,6 +19348,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `New` | `app/client/client_object_events.h:20` | what it holds |
 | 2 | `changed` | `app/client/co.cpp:553` | builder: whether the X / Y clamp moved the position |
 | 2 | `co.cpp` | `app/client/co.cpp:841` | the class id the handlers test |
+| 2 | `ini` | `app/client/co.cpp:887` | builder: basset.ini's sections |
 | 2 | `type` | `app/client/co.cpp:1215` | builder: parameter of ClientObjectClass::Unknown_Create_Aux_Root |
 | 2 | `root` | `app/client/co.cpp:1448` | builder: parameter of Unknown_Find_Inner |
 | 2 | `name` | `app/client/co.cpp:1448` | builder: parameter of Unknown_Find_Inner |
@@ -23478,6 +23477,8 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `Data` | `app/input/inpdsp.h:43` | what it holds |
 | 2 | `Next` | `app/input/inpdsp.h:45` | what it holds |
 | 2 | `Stacks` | `app/input/inpdsp.h:63` | what it holds |
+| 2 | `hashtable` | `app/input/inpkeys.cpp:4` | builder: the SGI STL hashtable constructor's own names (libs/sgistl) |
+| 2 | `__n_buckets` | `app/input/inpkeys.cpp:4` | builder: the SGI STL hashtable constructor's own names (libs/sgistl) |
 | 2 | `KeyNamesReady` | `app/input/inpkeys.cpp:7` | what it holds |
 | 2 | `inpkeys.h` | `app/input/inpkeys.h:19` | provisional: the object has no __FILE__ (it sits between inpdsp.cpp and input.cpp) |
 | 2 | `Buffer` | `app/input/input.h:61` | what it holds |
