@@ -203,7 +203,7 @@ template<class C> inline C *Unknown_Relationship_Find_Set_Field(DeltaContainer *
 bool Unknown_70BAC0(SpaceClientClass *client, ClientObjectClass *object)	// NAME 1 [Unknown_70BAC0]: the object is a player in the client's group (GroupInfo.Members' game ids)
 {
 	if (object->Type == 1) {
-		DeltaContainer *aux_data = (DeltaContainer *)client->AuxData;
+		DeltaContainer *aux_data = (DeltaContainer *)client->AuxData;	// NAME 5 assert: 0x70BAC0's FAIL_IF '!aux_data'
 		FAIL_IF(!aux_data) return(false);
 		DeltaGroupContainer *group_data = (DeltaGroupContainer *)Unknown_Relationship_Find_Set_Field<DeltaContainer>(aux_data, "GroupInfo");  // NAME 2 builder
 
