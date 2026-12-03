@@ -7,8 +7,8 @@
 // (a line in place of the removed local declaration: the asserts below keep the client's __LINE__ values)
 // as co.cpp's
 // (the set-field find by an AuxDataName: auxdata.h's Unknown_Find_Set_Field; BD3, was this file's copy Unknown_Find_Valid)
-// (+0x10BC of the client: the time; sclient.h does not hold it, skill_render.cpp's stand-in does)
-struct UnknownClientTime { char Unknown00[0x10BC]; unsigned int Time; };	// NAME 2: describes what it does
+// (+0x10BC of the client: the time, ClientClass::CurrentTime in client.h; skill_render.cpp reads it the same way)
+// (a line in place of the removed local declaration UnknownClientTime, 2026-12-02: the asserts below keep the client's __LINE__ values)
 
 // 0x6A45D0
 SkillDataClass::SkillDataClass(SpaceClientClass *client) :
@@ -99,7 +99,7 @@ float SkillDataClass::Unknown_6A4C20()
 	FAIL_IF(!Get_Client()) return(0.0f);
 	unsigned int start = Get_Skill_Powerup_Start();
 	unsigned int end = Get_Skill_Powerup_End();
-	unsigned int now = ((UnknownClientTime *)Get_Client())->Time; Get_Client();	// dead Get_Client() (D130; not the client's): spends VC6's inline budget (the finds 0x610290 out of line)
+	unsigned int now = Get_Client()->CurrentTime; Get_Client();	// dead Get_Client() (D130; not the client's): spends VC6's inline budget (the finds 0x610290 out of line)  // NAME 2 builder: the client clock now
 	if (now >= end) return(0.0f);
 	if (now <= start) return(0.0f);
 	float elapsed = (float)(now - start) / (end - start);

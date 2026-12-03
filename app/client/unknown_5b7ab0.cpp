@@ -49,7 +49,7 @@ void MenuInterfaceClass::Activate()
 	InterfaceSortScopeClass sort(this);
 	Unknown5BB320Class::Activate();
 	InterfaceMesh->Unknown_5B8DF0(0, "mu01a.mu01-idl", true, 0, 0, 0, -1);
-	InterfaceMesh->Unknown_5B8EE0(0, 1, "mu01a.mu01-on", false, 1, 0, 0, -1);
+	InterfaceMesh->Queue_Animation(0, 1, "mu01a.mu01-on", false, 1, 0, 0, -1);
 }
 
 // 0x5B7FA0
@@ -63,24 +63,24 @@ bool MenuInterfaceClass::Process_Input(int key)
 {
 	switch (key) {
 		case 1:
-			InterfaceMesh->Unknown_5B8EE0(0, 2, "mu01a.mu01-o1", false, 1, 0, 0, -1);
+			InterfaceMesh->Queue_Animation(0, 2, "mu01a.mu01-o1", false, 1, 0, 0, -1);
 			break;
 		case 2:
-			InterfaceMesh->Unknown_5B8EE0(0, 2, "mu01a.mu01-o2", false, 1, 0, 0, -1);
+			InterfaceMesh->Queue_Animation(0, 2, "mu01a.mu01-o2", false, 1, 0, 0, -1);
 			break;
 		case 3:
-			InterfaceMesh->Unknown_5B8EE0(0, 2, "mu01a.mu01-o3", false, 1, 0, 0, -1);
+			InterfaceMesh->Queue_Animation(0, 2, "mu01a.mu01-o3", false, 1, 0, 0, -1);
 			break;
 		case 4:
-			InterfaceMesh->Unknown_5B8EE0(0, 2, "mu01a.mu01-o4", false, 1, 0, 0, -1);
+			InterfaceMesh->Queue_Animation(0, 2, "mu01a.mu01-o4", false, 1, 0, 0, -1);
 			break;
 		case 5:
-			InterfaceMesh->Unknown_5B8EE0(0, 2, "mu01a.mu01-o5", false, 1, 0, 0, -1);
+			InterfaceMesh->Queue_Animation(0, 2, "mu01a.mu01-o5", false, 1, 0, 0, -1);
 			break;
 		default:
 			return(false);
 	}
-	InterfaceMesh->Unknown_5B8EE0(0, 1, "mu01a.mu01-on", false, 1, 0, 0, -1);
+	InterfaceMesh->Queue_Animation(0, 1, "mu01a.mu01-on", false, 1, 0, 0, -1);
 	return(false);
 }
 

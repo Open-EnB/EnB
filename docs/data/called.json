@@ -108,6 +108,9 @@
 "??0INIClass@@QAE@XZ": [
 "0x9C7C60"
 ],
+"??0Init@ios_base@std@@QAE@XZ": [
+"0xA18314"
+],
 "??0LayerClass@@QAE@ABV0@@Z": [
 "0x967930"
 ],
@@ -297,6 +300,9 @@
 "??0_Lockit@std@@QAE@XZ": [
 "0xA19CDC"
 ],
+"??0_Winit@std@@QAE@XZ": [
+"0xA18FD6"
+],
 "??0exception@@QAE@ABQBD@Z": [
 "0xA28F2F"
 ],
@@ -359,6 +365,9 @@
 ],
 "??1INIClass@@UAE@XZ": [
 "0x9C7FC0"
+],
+"??1Init@ios_base@std@@QAE@XZ": [
+"0xA18493"
 ],
 "??1LayerClass@@UAE@XZ": [
 "0x967A50"
@@ -440,6 +449,9 @@
 ],
 "??1_Lockit@std@@QAE@XZ": [
 "0xA19D78"
+],
+"??1_Winit@std@@QAE@XZ": [
+"0xA19157"
 ],
 "??1exception@@UAE@XZ": [
 "0xA28FD5"
@@ -819,6 +831,9 @@
 "?Flush_DX8_Resource_Manager@DX8Wrapper@@SAXI@Z": [
 "0x926E40"
 ],
+"?Flush_Pending_Load_Tasks@TextureLoader@@SAXXZ": [
+"0x9497B0"
+],
 "?Flush_Playlist@WWAudioClass@@QAEXXZ": [
 "0x9F0B80"
 ],
@@ -885,12 +900,6 @@
 "?Get_Bounding_Sphere@MeshGeometryClass@@QAEXPAVSphereClass@@@Z": [
 "0x92A8E0"
 ],
-"?Get_Category_Count@WWMemoryLogClass@@SAHXZ": [
-"0x9ED6E0"
-],
-"?Get_Category_Name@WWMemoryLogClass@@SAPBDH@Z": [
-"0x9ED6F0"
-],
 "?Get_Clip_Planes@CameraClass@@QBEXAAM0@Z": [
 "0x945950"
 ],
@@ -899,9 +908,6 @@
 ],
 "?Get_Culling_System@CullableClass@@QBEPAVCullSystemClass@@XZ": [
 "0x8C8E60"
-],
-"?Get_Current_Allocated_Memory@WWMemoryLogClass@@SAHH@Z": [
-"0x9ED700"
 ],
 "?Get_DX8_Polygons@Debug_Statistics@@YAHXZ": [
 "0x993330"
@@ -1055,29 +1061,6 @@
 ],
 "?Get_Time_Since_Reset@WWProfileManager@@SAMXZ": [
 "0x9EAD70"
-],
-"?Get_Total_Allocated_Memory@IndexBufferClass@@SAIXZ": [
-"0x94F000",
-"0x950DF0"
-],
-"?Get_Total_Allocated_Memory@VertexBufferClass@@SAIXZ": [
-"0x94F000",
-"0x950DF0"
-],
-"?Get_Total_Allocated_Size@FastAllocatorGeneral@@QAEIXZ": [
-"0x9DAD20"
-],
-"?Get_Total_Allocation_Count@FastAllocatorGeneral@@QAEIXZ": [
-"0x9DAD60"
-],
-"?Get_Total_Buffer_Count@IndexBufferClass@@SAIXZ": [
-"0x94EFE0"
-],
-"?Get_Total_Buffer_Count@VertexBufferClass@@SAIXZ": [
-"0x950DD0"
-],
-"?Get_Total_Heap_Size@FastAllocatorGeneral@@QAEIXZ": [
-"0x9DACE0"
 ],
 "?Get_UV_Offset_Rate@SegmentedLineClass@@QAE?AVVector2@@XZ": [
 "0x969200"
@@ -1493,9 +1476,6 @@
 "?Reset_Colors@ParticleBufferClass@@QAEXAAU?$ParticlePropertyStruct@VVector3@@@@@Z": [
 "0x95EF40"
 ],
-"?Reset_Counters@WWMemoryLogClass@@SAXXZ": [
-"0x9EDEF0"
-],
 "?Reset_Current_Static_Sort_Lists_To_Default@WW3D@@SAXXZ": [
 "0x919080"
 ],
@@ -1868,6 +1848,9 @@
 "?String@CRC@@SAKPBDK@Z": [
 "0x9D4840"
 ],
+"?Switch_Thread@ThreadClass@@SAXXZ": [
+"0x9DF050"
+],
 "?Sync@WW3D@@SAXI@Z": [
 "0x918200"
 ],
@@ -1897,12 +1880,6 @@
 ],
 "?Uninitialised_Grow@StringClass@@AAEXH@Z": [
 "0x9CF3D0"
-],
-"?Unknown_Get_Textures_Applied_Last_Frame@TextureBaseClass@@SAIXZ": [
-"0x94B910"
-],
-"?Unknown_Reset_Statistics@FastAllocatorGeneral@@QAEXXZ": [
-"0x9DADA0"
 ],
 "?Unknown_Restore_Device@WW3D@@SA?AW4WW3DErrorType@@XZ": [
 "0x9179D0"
@@ -1948,18 +1925,6 @@
 ],
 "?_Create_DX8_Texture@DX8Wrapper@@SAPAUIDirect3DTexture8@@PAUIDirect3DSurface8@@W4MipCountType@@@Z": [
 "0x925CC0"
-],
-"?_Get_Total_Locked_Surface_Count@TextureBaseClass@@SAHXZ": [
-"0x94C980"
-],
-"?_Get_Total_Locked_Surface_Size@TextureBaseClass@@SAHXZ": [
-"0x94C280"
-],
-"?_Get_Total_Texture_Count@TextureBaseClass@@SAHXZ": [
-"0x94C7B0"
-],
-"?_Get_Total_Texture_Size@TextureBaseClass@@SAHXZ": [
-"0x94C390"
 ],
 "?_Getfacet@locale@std@@QBEPBVfacet@12@I_N@Z": [
 "0xA1A3E3"
@@ -2596,6 +2561,9 @@
 ],
 "data:??_B?1???id@?$numpunct@D@std@@$D@@9@51": [
 "0xC416C7"
+],
+"data:??_B?1??Get@DurationAccessorClass@@UAEABIXZ@51": [
+"0xC416DC"
 ],
 "data:??_C@_00A@?$AA@": [
 "0xBDA908"
@@ -3617,6 +3585,12 @@
 "data:?_DirtyList@GClass@@2V?$DynamicVectorClass@PAVGClass@@@@A": [
 "0xBE3A18"
 ],
+"data:?_EnableTriangleDraw@DX8Wrapper@@1_NA": [
+"0xBB9C40"
+],
+"data:?_EnableTriangleDraw@SortingRendererClass@@0_NA": [
+"0xBBB5D0"
+],
 "data:?_Facsav@?$_Tidyfac@V?$ctype@D@std@@@std@@0PAV?$ctype@D@2@A": [
 "0xBE5674"
 ],
@@ -3908,6 +3882,9 @@
 "data:?wildcard@?1??Wildcard@AuxDataName@@SAABVPermString@@XZ@4V3@A": [
 "0xBE3B24"
 ],
+"data:?zero@?1??Get@DurationAccessorClass@@UAEABIXZ@4VDurationClass@@A": [
+"0xC416E8"
+],
 "data:_IID_IBindStatusCallback": [
 "0xB18F98"
 ],
@@ -3960,9 +3937,6 @@
 ],
 "data:__real@4@3fe995217d0000000000": [
 "0xAED02C"
-],
-"data:__real@4@3feb8000000000000000": [
-"0xAEEDD0"
 ],
 "data:__real@4@3feb8637bd0000000000": [
 "0xAE7928",
@@ -7859,6 +7833,7 @@
 "0xBC77DC"
 ],
 "data:?_TheWritingFileFactory@@3PAVFileFactoryClass@@A": [
+"0xBC77DC",
 "0xBC77E4"
 ],
 "data:?is_init@?1??Get@SysTimeClass@@QAEKXZ@4_NA": [

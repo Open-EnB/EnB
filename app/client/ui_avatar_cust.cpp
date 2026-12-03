@@ -262,7 +262,7 @@ static const char *UIAvatarCustRaces[3] = { "T", "J", "P" };	// 0xB7A46C: the mo
 
 
 // (the set-field find: auxdata.h's Unknown_Find_Set_Field through an AuxDataName temporary; BD3, was this file's char * copy Unknown_Find_Valid)
-template<class C> inline C *Unknown_Find_Changed(DeltaContainer *root, const char *name) { AuxDataName n(name); C *t = Unknown_Find_Field<C>(root, n); if (t && t->ChangeState > DELTA_APPLIED) return(t); return(NULL); }	// NAME 1 neutral [n 1, t 1]: neutral (D10)
+template<class C> inline C *Unknown_Find_Changed(DeltaContainer *root, const char *name) { AuxDataName n(name); C *t = Unknown_Find_Field<C>(root, n); if (t && t->Is_Changed()) return(t); return(NULL); }	// NAME 1 neutral [n 1, t 1]: neutral (D10)
 
 
 
@@ -956,14 +956,14 @@ void StarbaseAvatarCreationInterface::Unknown_54EAD0(int dir)
 	Unknown_551BF0();
 }
 
-static inline ClientClass *Unknown_Client(InterfaceClass *ui) { return(ui->Client); }	// (both avatar ids go through an inline accessor of Client, a stand-in for InterfaceClass's, and Get_Avatar_ID(): read plainly the ids take ecx / edx where the client reuses eax and ecx)  // NAME 1 neutral [ui 2 builder]: a stand-in for an inline accessor of InterfaceClass, no client address
+// (both avatar ids go through InterfaceClass::Get_Client and Get_Avatar_ID(): read plainly the ids take ecx / edx where the client reuses eax and ecx)
 // 0x54EC30
 void StarbaseAvatarCreationInterface::Unknown_54EC30()
 {
 	SpaceClientClass *client = Client->As_Space_Client();
-	client->Unknown_74C530(Unknown_Client(this)->Get_Avatar_ID());
-	client->Unknown_74C3B0(Unknown_Client(this)->Get_Avatar_ID(), *Avatar->Get_Desc());
-	StarbaseInterface *starbase = (StarbaseInterface *)((StarbaseViewClass *)client->StarbaseView)->Get_Starbase().Peek();
+	client->Unknown_74C530(Get_Client()->Get_Avatar_ID());
+	client->Unknown_74C3B0(Get_Client()->Get_Avatar_ID(), *Avatar->Get_Desc());
+	StarbaseInterface *starbase = (StarbaseInterface *)client->StarbaseView->Get_Starbase().Peek();	// NAME 2 builder: what it holds
 	if (starbase) {
 		starbase->Unknown_6435E0();
 	}

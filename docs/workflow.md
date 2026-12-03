@@ -221,9 +221,10 @@ unless `--lever` cites a new row of the table in §3.1.2.
   IB2: inpkeys and the tooltip forms).
 * **Dead spenders (D130) and sweeps:** dead `size()` / `length()` / `c_str()` / accessor reads, `str == ""`, a
   dead find, an unused type test or a user `operator=` assignment spend budget without code. Per call or
-  per callee size: conflicting reports, unresolved. D272 (D130 rescinded): dead code is the client's source
-  when the client's own classes and helpers support it (their real accessors, helpers, members): no cap, no
-  "not the client's" mark; a spender no client form supports stays out. The effect is not monotonic in the
+  per callee size: conflicting reports, unresolved. **D302: never add, move or re-count one in new work** (D130 /
+  D272 reverted): a function exact only with dead code stays parked; mark each existing one you keep `// device
+  (D302): KIND, holds ADDR`, report it, and remove it where nothing is lost. Below, what dead code does is a
+  diagnostic: it says how much budget a missing real form (an accessor, a layer, a statement shape) spends. The effect is not monotonic in the
   count (4 reads 0.91, 5 0.30, 6 exact) and depends on the file's other inlines: sweep every count, don't
   bisect, re-sweep after each structural change. Counts above 6 are diagnostics only (a parked function).
 * **A dead read costs its expansion depth:** a vector's `begin()` is one level, `Get_Size()` (a layer over `size()`) two. Choose the
@@ -261,6 +262,9 @@ unless `--lever` cites a new row of the table in §3.1.2.
   from the tree and can say exact where the tree build is not, so the verify decides.
 
 #### 3.1.2 Look up by symptom
+
+**D302:** rows and bullets that fix a residue with dead reads, dead finds or dead Peeks describe what the budget does;
+they are not fixes for new work. Use them to size the missing real form; never land them.
 
 Find the row for what `explain.py` or the diff shows; the bullets after the table add detail per class.
 
@@ -819,6 +823,10 @@ Find the row for what `explain.py` or the diff shows; the bullets after the tabl
 * **A struct pair whose first half the client copies out of line at the early sites:** the pair constructor from named halves, the first half re-assigned per site (`push_back(ColorizationRegionStruct(first, second))`: 0x8020B0, as avatar 0x780810).
 * **An inlined constructor's parameter order moves its argument loads:** the NavLineClass ctor takes `sort` first (0x7B99C0).
 * **A later function's register or reload order can rotate with an earlier function's parameter, local or branch counts in the same TU (a TU-level tie-break):** re-measure the base after a same-file landing (the cordcon ack loop's back-edge reload order, 0x851AE0). An edit whose object is byte-identical for its own file can still flip a neighbour's tie-break under verify: probe a form through `compile_and_match` or verify, not through the file's objdiff alone.
+* **`std::string::npos` read from memory at inlined string calls:** the client loads it through a relocation; VC6 folds it to -1 only in string members first instantiated in the end-of-unit template pass (a caller that is a template or a class-template member). A plain class or function reads memory. Count the npos relocations in the verify object against the client's reads before a probe batch: equal counts mean the lever cannot apply.
+* **Accessor and dead-read levers, what they reach:** a member read through an existing inline accessor in every branch spends the budget; an accessor cut can expose an order residue or register rotations that an older form or a control-flow form (early-return polarity) then removes. `tools/re/accessorsites.py --function / --blocker` finds the sites; it works on inline-budget residues, not register-only ones. One dead accessor read on the same line right after an inlined site reaches only a nested expansion the client calls out of line (explain.py shape "N calls in ours, N+1 in the client" finds the case), never a top-level inline or a layer's direct callee: wrap that callee in a second layer and put the reads after the inner call.
+* **A register-only residue already at the inline budget** does not move with dead reads: compile one tail read first. Compare the call relocations in order with the client's call string to see which nested decision differs.
+* **Helper size limit and `#pragma inline_depth`:** a helper that indexes an array of structs is never inlined, named members are; a lone nested call left out of line means the caller's budget ran out on its last nested expansion. `inline_depth` is read at the end of the file for template expansions (a push / restore around one plain function does apply to that function), and the file must tolerate the depth: ui_manu needs 6 or more, co.cpp loses 0x6FF330 at 5.
 
 **Shape: returns, tails, loops, switches**
 
@@ -968,6 +976,7 @@ Find the row for what `explain.py` or the diff shows; the bullets after the tabl
 * **A down-counted loop where the client decrements the bound:** `for (rows--; rows > 0; rows--)` (0x671CB0). `setge al` with no `xor` is `if (...) return true; return false;` (0x52F010).
 * **`!bool(a && b)` negates a chain as a separate `operator==` does;** `!(bool)(...)` flipped other functions (0x708CF0; auxroots.py's HAND_TYPES carries the return form for 0xB01A40).
 * **A ternary argument against the client's `push K; je; push a; jmp; push b`:** the client wrote an if / else of two identical calls (exact 0x561B40, 0x5E2F70); a `?:` of the argument gives the other shape.
+* **Return forms:** the client keeping a value in eax to `ret` means the function returns it (`retfind.py` over a list finds the cases). A copy-first return with dead reads after each return site is a 2-D sweep (count at each site), the sites separate. `p = A; if (!p) p = f();` that costs a callee-saved register is a ternary or an if / else. `G_ASSERT(p);` as its own statement before `p ? a : b` puts the arm after the function's end. VC6 places a goto label's block after the last goto reaching it. Jump threading of a repeated test (the client keeps a test whose value VC6 knows on one edge) has no form that removes it.
 
 **Frame and stack slots**
 
@@ -1033,6 +1042,7 @@ Find the row for what `explain.py` or the diff shows; the bullets after the tabl
 * **One named local reassigned per use, against one temporary per use:** one `Vector3` corner per vertex gives the client's frame (0x510D40).
 * **Two side-by-side arrays as one local struct:** the section / entry buffers declared as one struct give the client's frame (0x65E250).
 * **A local in the slot of a dead argument:** declare it at its first assignment, block-scoped (`height` in 0x671CB0).
+* **Locals, flags and float setters:** read a flag through the member, not a cached local (register or frame allocation moves). The declaration point of a named struct local relative to an in-place operation moves allocation. A by-value float parameter of an inlined setter (`Vector3::Set`) gives `fld / fstp` copies where the client has a `mov`.
 
 **Constructors, destructors, vtables**
 
@@ -1101,6 +1111,7 @@ Find the row for what `explain.py` or the diff shows; the bullets after the tabl
 
 * **An EH frame with no state stores in a constructor is a body call that inlines to nothing on the fresh object (2026-11-26, 0x6BCFB0 exact):** `Clear()` in the ctor, on FuncInfo 0xB40210's one state unwinding `~VectorClass`.
 * **A codeless identity layer around a temporary passed to a call gives its constructor the "ctor, then `operator=`" expansion:** a file-static `Channel_Text` around the std::string temporary (0x5EB2F0).
+* **The EH state store around `delete p` missing in the client:** `<new>`'s `throw()` operator delete plus a `throw()` destructor makes the delete nothrow: check for an E&B-added `throw()` on the destructor (it costs the EH state); or the client's object never included `<new>`: a diagnostic `#define throw()` over the unit, or over `<new>` only, shows it.
 
 **Field offset, layout**
 
@@ -1137,6 +1148,7 @@ Find the row for what `explain.py` or the diff shows; the bullets after the tabl
   BS3, SD: `.work/BS3/strdiff.py`, `.work/SD/strscan.py`). Verify credits a function whose literal differs, so a
   string fix shows 0 / 0 pairs: read the text, not the count.
 * **`extern` globals that nothing defines link only while their object stays unreferenced** (UnknownBF9330 / UnknownBF92D0 in ui_mount): define the real global (here Matrix3D::Identity / RotateZ90) before the object gains a user.
+* **A list head's offsets folded by a function:** the iterator is returned by value from an inline getter (the Renegade pscene.cpp form), not read member by member.
 
 **Literal, floats**
 
@@ -1317,6 +1329,10 @@ Find the row for what `explain.py` or the diff shows; the bullets after the tabl
 * **A template's out-of-class (non-inline) member is compiled at the end of the TU, an in-class inline one where first referenced:** whether the body is compiled before a `new` that calls it decides whether that `new` gets an EH state. So whether a node class is a template, and the order of first references, both matter (a function with no state where the client has one, or the reverse).
 * **Offset-0 conversions emit no code but can reshape a large function (2026-11-19):** derived-to-base pointer conversions at offset 0 (implicit upcasts, conversions through `void *`, `this` adjustments) and int-to-unsigned argument conversions change a large function's register allocation and tail merging as a whole; a stand-in exact with an unrelated-class cast can lose exactness once the real hierarchy is declared. Bisect with renamed scratch copies of the base classes, not by editing their declarations. A stand-in's declared virtual destructor against an implicit one changes the EH states and registers of a caller that only news it.
 * **A `return` inside a loop (2026-11-19):** `if (!(a && b && c)) return;` puts the failure blocks after the next unconditional jump and adds a frame slot; the client's form was `bool same = (...); if (!same) return;` with `same` declared per iteration. Float locals declared once per loop iteration instead of per branch change the frame. The client's `fld [x]; fstp [x]` self-copies are `Matrix3D::Set(x, y, z, pos)` with `pos` = `Get_Translation()` of the same matrix; `Quaternion::Rotate_Vector(v, &out)` computes X, Y, Z in that order, the value form Z first.
+* **Loop exits and continues (2026-12-02):** an early `break` out of a loop the source wrote as `return(0)` merges the exits; VC6 then sinks the callee-saved pushes past the early returns (a "pushes after the early returns" shape residue: look for a break that should be a return). In a long loop function, `if (!x) continue;` before the work moves frame and budget state that dead-sum sweeps cannot reach: try it before them. A form that gives the client's back edge can exclude the one that gives its registers; each gets one.
+* **Flag and float shapes seen once (2026-12-02):** a dead `!X && ((v == 0) & 1)` test after `v = 1; if (X) v = 2;` gives the `jne` on the same flags plus `sete / test cl,1`; a ternary or an if/else start gives `setne / inc`. VC6 sinks a single-use float scalar into its later use even across an unused label or an empty `do {} while (0)`. Dead inline reads between an outer `if (n)` and a `while (n--)` loop do not stop it folding the loop's `!= 0` entry test.
+* **A goto into `if (0) { label: }`:** a `for (int i ...)` in the skipped part leaks its scope to the enclosing block (C2362): put the skipped loop in its own block.
+* **Swapping a hand-written STL stand-in for the real header's inline member moves functions nobody edited:** a hashtable `begin()` that was declared out of line and is now inline changes every user's inline budget (one function 38 -> 69 residue). After such a swap re-measure every function that uses the container; no local form sends `begin()` out of line again in a function that spends the budget elsewhere.
 
 * **Masked calls can make a wrong template-instance form look exact:** before keeping a template-argument change, check which instance the client calls (`client.py`): AvatarRObj as `RefCountPtr<CharacterViewAvatarClass>` made same-type `operator=` read `rhs.Referent` and ui_avatar_dialog 0x552FC0 exact, and the client's call to Create_NEW instance 0x53CF50 (not 0x47D2E0) is the evidence.
 
@@ -1762,7 +1778,7 @@ are in 3.0.
   entries (a retype or the rename of a short virtual does the same; `--apply-named` rewrites them as source `named`, dropping length and proof); out-of-line conversions
   need their client addresses named there before their callers match. A symbols_named.json
   rename alone can change pairs: rerun the verify before keeping such a gain. A source rename that leaves a symbols.json name stale drops that name silently out of the objects (a scan after each rename finds them; `symbols.py --apply-named` with `replaces` rows fixes them without a regeneration), and retyping a template argument means renaming that type's function names there too, not only its vtables: twin instances with identical bodies otherwise lose their name tie-break and drop out as lost outright. Check `lost outright` for short
-  pairs before keeping a change. Example: an inline `Get_Desc` lost a folded RefCountPtr `Peek` / `operator->`. A name alone does not credit a short (D188): name the vtable (kind `vtable`) to credit the slots' shorts. Renaming a short inline drops it from short_known (not in_tree) until symbols.json is regenerated.
+  pairs before keeping a change. Example: an inline `Get_Desc` lost a folded RefCountPtr `Peek` / `operator->`. A name alone does not credit a short (D188): name the vtable (kind `vtable`) to credit the slots' shorts. Renaming a short inline drops it from short_known (not in_tree) until symbols.json is regenerated. Retyping a 3-byte virtual's return drops its credit silently (the verify's "short at known addresses" falls): replace its rows in symbols_named.json and run `symbols.py --apply-named`.
 * **symbols_named.json mangled names must use VC6 back-references (`PAV1@`), else they silently match nothing
   (2026-11-16, F1):** read the name from the object (`objdiff.py OBJ --list`). Naming one of several same-byte template
   copies can push other files' tie-broken copies onto it: pairs_cmp after every naming.
@@ -2204,6 +2220,9 @@ are in 3.0.
 * **appfile match on a library file** uses the app's /GX unless you pass the library's own `--flags` (ww3d2's); explain.py needs a virtual's UAE decoration to find it. Parallel appfile runs need distinct `ENB_AGENT`, and `$(... &)` drops it.
 * **budgetdev.py: a device that is free for the exact functions can hold a NOT EXACT function's cut** (an optdlg device was dropped by an apply that measured exact pairs only): measure every function's residue in the file.
 * **Tool traps seen once:** `budgetdev.py scan` rewrites the generated budget-devices files (do not commit them mid-run); it counts any comment containing 'budget' or 'dead' as a device, measures stale after an edit (`freeset` keyed by the old lines), and in a worktree writes 0 measured: regenerate in the main tree at the handoff. `attempts.py record` rows written in the same minute collide (pass `--date`); `claims.py` says "all exact" for library rows the ledger lacks; declcensus reports a duplicate-parameter false positive and its `--changed` must run against the merge base; symbols.json's vtable-derived names cannot confirm a slot.
+* **trybatch, symbols and anchors:** a renamed symbol (template to plain class, changed return type) shows "COMPILE FAILED: no such symbol": measure with `trybatch.py regions OBJ <new mangled> ADDR`. An overloaded SYMBOL can resolve to another class's method: give UNIT = FILE. A header hunk does not reach a header included by a quoted same-dir or relative path: add a no-op hunk on the includer, or test as a file-static inline first. A single-line anchor that repeats fails "occurs N times": anchor on the whole definition. `SYMBOL=''` fails for a function the base does not emit. A relative variants path resolves against the worktree: pass an absolute path for a script kept in the main tree's `.work` (`attempts.py record --stash` resolves its path inside the worktree too). The overlay compile does not reproduce every function (a frame 0x30 against verify's 0x20): measure those through verify only. A variants file may `open(FILE)` the tree's source and use a whole function text as one anchor (regex-wide rename forms); written in Python, escape `'\\0'` (a single backslash writes a NUL byte, C2137). trybatch and verify compete for pool VMs.
+* **Tool traps, small:** `declcensus.py --changed run/<date>` counts other builders' landed lines once the run branch moved: pass the worktree's start commit. `notexact.py`'s MARK matches prose "NOT EXACT": write prose in lower case and put the address right after the marker. `attempts.py record --stash` copies under the base name and overwrites a same-named stash: use unique names; `attempts.py check ADDR` crashes (it reads a path). `keyshift.py` caches in `.work/keyshift/<stem>/shift.json` across edits: delete it before re-running. The main tree's `build/app/obj` can be days old: scan the newest `.bo` objects or the verify's temp folder. `run_branch.py claim` refuses library addresses ("0 functions, all exact": its index is app functions only). Before a rename, count uses with `grep -rnw -e A -e B app tests stubs | cut -d: -f1 | sort | uniq -c`.
+* **Header and member traps:** including `sbaseview.h` needs `fontsys.h` first (RefCountPtr<FontSys> members, C2027). A raw-pointer stand-in member turned into a RefCountPtr adds a `Peek()` per access and can spend the inline budget: use one Peek per object with locals. explain.py's "relocation ... a different declaration?" can be a stale symbols.json vtable name (source "vtable"): check rtti.txt and class-renames.tsv before proposing a rename.
 * **behaudit.py (tools/re, the standing literal / relocation / argument audit) and client.py: what they cannot see:** the R5 / R6 masking never aligned switch jump rows; pairing by demangled name mixes overloads (and `client.py dis` names a thunk by its demangled name, overloads alike); the data check compares only up to the next symbol, and datacmp compares function pointers raw. D185 variant stashes (`seeds`) go stale after renames: re-run the check before adopting one. A 2-byte change in a function's length moves the filler before its jump table.
 * **A stale marker plus its blank padding is credited to the next function** (galaxy_map_render's blanked markers): check the neighbour's pairs after blanking one.
 * **Thunk-order names (tools/re/thunknames, binary.md §5.11):** (a) find or rename a class inside a decorated name only

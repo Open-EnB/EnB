@@ -25,7 +25,7 @@
 
 
 
-static inline EnvMapManagerClass *Unknown_Inline_Env_Maps(SpaceClientClass *sclient) { return(sclient->EnvironmentMapManager); }	// NAME 1: neutral (D10)
+// (0x552FC0 reads the environment maps through SpaceClientClass::Peek_Environment_Map_Manager)
 // The buttons Unknown_54 makes (ids 1-9): their models' names and their font styles (0xB7AD2C / 0xB7AD54)
 static const char *Unknown_B7AD2C[10] = { "MORE", "SKILL", "TRADE", "EXIT", "ANSWER00", "ANSWER01", "ANSWER02", "ANSWER03", "ANSWER04", NULL };	// NAME 1: neutral (D10)
 static const char *Unknown_B7AD54[10] = { "More_TLI01A_AV", "Skill_TLI01A_AV", "Trade_TLI01A_AV", NULL, "WRAP_Answer00_TLI01A_AV", "WRAP_Answer01_TLI01A_AV", "WRAP_Answer02_TLI01A_AV", "WRAP_Answer03_TLI01A_AV", "WRAP_Answer04_TLI01A_AV", NULL };	// NAME 1: neutral (D10)
@@ -300,7 +300,7 @@ void AvatarDialogClass::Select_Answer(int answer)
 // 0x552FC0
 void AvatarDialogClass::Unknown_552FC0(AvatarDescriptionClass *desc)
 {
-	AvatarRObj = Create_NEW(new AvatarClass(desc, 1, 0, Unknown_Inline_Env_Maps(Client->As_Space_Client())));
+	AvatarRObj = Create_NEW(new AvatarClass(desc, 1, 0, Client->As_Space_Client()->Peek_Environment_Map_Manager()));
 	FAIL_IF(!AvatarRObj) return;
 
 

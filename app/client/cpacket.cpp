@@ -1596,7 +1596,7 @@ bool LoungeNPCPacketClass::Process_Packet(void *instance)
 	WWPROFILE("LoungeNPCPacketClass::Process_Packet(void * instance)");
 	SpaceClientClass *sclient = (SpaceClientClass *)((ClientClass *)instance)->As_Space_Client();
 	if (sclient->StarbaseView) {
-		((StarbaseViewClass *)sclient->StarbaseView)->Unknown_6A0FD0(this);
+		sclient->StarbaseView->Unknown_6A0FD0(this);
 	}
 	return(true);
 }
@@ -2076,7 +2076,7 @@ bool JobListPacketClass::Process_Packet(void *instance)
 	WWPROFILE("JobListPacketClass::Process_Packet()");
 	SpaceClientClass *sclient = (SpaceClientClass *)((ClientClass *)instance)->As_Space_Client();
 	if (sclient->StarbaseView) {
-		RefCountPtr<UIJobsClass> jobs = ((StarbaseViewClass *)sclient->StarbaseView)->Get_Jobs();
+		RefCountPtr<UIJobsClass> jobs = sclient->StarbaseView->Get_Jobs();	// NAME 2 builder: what it holds
 		if (jobs) {
 			jobs->Unknown_5A3BC0(this);
 		}
@@ -2090,7 +2090,7 @@ bool JobDescriptionPacketClass::Process_Packet(void *instance)
 	WWPROFILE("JobDescriptionPacketClass::Process_Packet()");
 	SpaceClientClass *sclient = (SpaceClientClass *)((ClientClass *)instance)->As_Space_Client();
 	if (sclient->StarbaseView) {
-		RefCountPtr<UIJobsClass> jobs = ((StarbaseViewClass *)sclient->StarbaseView)->Get_Jobs();
+		RefCountPtr<UIJobsClass> jobs = sclient->StarbaseView->Get_Jobs();	// NAME 2 builder: what it holds
 		if (jobs) {
 			jobs->On_Job_Description(this);
 		}
@@ -2104,7 +2104,7 @@ bool JobDeletePacketClass::Process_Packet(void *instance)
 	WWPROFILE("JobDeletePacketClass::Process_Packet()");
 	SpaceClientClass *sclient = (SpaceClientClass *)((ClientClass *)instance)->As_Space_Client();
 	if (sclient->StarbaseView) {
-		RefCountPtr<UIJobsClass> jobs = ((StarbaseViewClass *)sclient->StarbaseView)->Get_Jobs();
+		RefCountPtr<UIJobsClass> jobs = sclient->StarbaseView->Get_Jobs();	// NAME 2 builder: what it holds
 		if (jobs) {
 			jobs->On_Job_Delete(JobID);
 		}
@@ -2118,7 +2118,7 @@ bool JobAcceptReplyPacketClass::Process_Packet(void *instance)
 	WWPROFILE("JobAcceptReplyPacketClass::Process_Packet()");
 	SpaceClientClass *sclient = (SpaceClientClass *)((ClientClass *)instance)->As_Space_Client();
 	if (sclient->StarbaseView) {
-		RefCountPtr<UIJobsClass> jobs = ((StarbaseViewClass *)sclient->StarbaseView)->Get_Jobs();
+		RefCountPtr<UIJobsClass> jobs = sclient->StarbaseView->Get_Jobs();	// NAME 2 builder: what it holds
 		if (jobs) {
 			jobs->On_Job_Accept_Reply(this);
 		}
@@ -2167,8 +2167,8 @@ bool TradePacketClass::Process_Packet(void *instance)
 	StarbaseInterface *starbase = NULL;
 	PlayerTradeInterface *trade = NULL;
 	if (sclient->Is_In_Space() && sclient->StarbaseView) {
-		trade = ((StarbaseViewClass *)sclient->StarbaseView)->PTrade.Peek();
-		starbase = (StarbaseInterface *)((StarbaseViewClass *)sclient->StarbaseView)->Get_Starbase().Peek();
+		trade = sclient->StarbaseView->PTrade.Peek();
+		starbase = (StarbaseInterface *)sclient->StarbaseView->Get_Starbase().Peek();
 	} else if (!sclient->Is_In_Space() && sclient->MainView) {
 		trade = sclient->MainView->Unknown1E4;
 	}
@@ -2317,7 +2317,7 @@ bool StarbaseAvatarUpdatePacketClass::Process_Packet(void *instance)
 	WWPROFILE("StarbaseAvatarUpdatePacketClass::Process_Packet ()");
 	SpaceClientClass *sclient = (SpaceClientClass *)instance;
 	if (!sclient->StarbaseView) return(true);
-	StarbaseInterface *starbase = (StarbaseInterface *)((StarbaseViewClass *)sclient->StarbaseView)->Get_Starbase().Peek();
+	StarbaseInterface *starbase = (StarbaseInterface *)sclient->StarbaseView->Get_Starbase().Peek();	// NAME 2 builder: what it holds
 	int room;
 	if (!starbase || (room = starbase->Room) != Room || !starbase->Active) return(true);
 	starbase->Unknown_63E5C0(AvatarID, Orient, &Vector3(Unknown14, Unknown18, Unknown1C), ActionFlag);
@@ -2333,7 +2333,7 @@ bool StarbaseAvatarRoomUpdatePacketClass::Process_Packet(void *instance)
 	WWPROFILE("StarbaseAvatarRoomUpdatePacketClass::Process_Packet ()");
 	SpaceClientClass *sclient = (SpaceClientClass *)instance;
 	if (!sclient->StarbaseView) return(true);
-	StarbaseInterface *starbase = (StarbaseInterface *)((StarbaseViewClass *)sclient->StarbaseView)->Get_Starbase().Peek();
+	StarbaseInterface *starbase = (StarbaseInterface *)sclient->StarbaseView->Get_Starbase().Peek();	// NAME 2 builder: what it holds
 	if (!starbase || !starbase->Active) return(true);
 	starbase->Unknown_63CF30(AvatarID, NewRoom);
 	return(true);
@@ -2618,7 +2618,7 @@ bool ClientChatEventPacketClass::Process_Packet(void *instance)
 			}
 		guild:
 			if (!stricmp(chan, "guild")) {
-				if (sclient->Unknown_728300() && sclient->ChatPanel && sclient->ChatPanel->UnknownE0 && sclient->ChatPanel->UnknownE0->Active) {
+				if (sclient->Is_Guilded() && sclient->ChatPanel && sclient->ChatPanel->UnknownE0 && sclient->ChatPanel->UnknownE0->Active) {
 					sclient->ChatPanel->UnknownE0->Request_Member_List();
 				}
 			}
@@ -2760,21 +2760,21 @@ const std::string &ClientChatEventPacketClass::Get_Unknown14()
 	return(Unknown14);
 }
 
-// 0x73CC50 NOT EXACT (D64): not byte-exact (attempts.py show 0x73CC50)
+// 0x73CC50 (byte-identical, D99: too short for the matcher; proven once its caller 0x73B150 is exact)
 const std::string &ClientChatEventPacketClass::Get_Unknown54()
 {
 	return(Unknown54);
 }
 
-// 0x73CC70 NOT EXACT (D64): not byte-exact (attempts.py show 0x73CC70)
+// 0x73CC70 (byte-identical, D99: too short for the matcher; proven once its caller 0x73B150 is exact)
 const std::string &ClientChatEventPacketClass::Get_Unknown64()
 {
 	return(Unknown64);
 }
 
 // The avatar description at +0xF8 of an avatar (MESSAGE_CHATSTREAM 95 reads its full name)
-static inline AvatarDescriptionClass &Unknown_Avatar_Desc(AvatarClass *avatar) { return(avatar->Desc); }	// NAME 1: neutral (D10): what it returns
-static inline int Chat_Avatar_ID(SpaceClientClass *sclient) { return(sclient->AvatarID); }
+// (0x736F10 MessageChatstreamPacketClass::Process_Packet reads the avatar's description through the inline AvatarClass::Get_Desc
+// and the player's avatar id through ClientClass::Get_Avatar_ID)
 // 0x736F10 (placed here, out of address order: it has no assert)
 bool MessageChatstreamPacketClass::Process_Packet(void *instance)
 {
@@ -2784,11 +2784,11 @@ bool MessageChatstreamPacketClass::Process_Packet(void *instance)
 	if (avatar) {
 		avatar->Unknown_784B80(ChatString, Chatsize, true);
 		if (Color == 3 || Color == 4) {
-			if (Chat_Avatar_ID(sclient) != ShipID && sclient->ChatPanel) {
+			if (sclient->Get_Avatar_ID() != ShipID && sclient->ChatPanel) {
 				sclient->ChatPanel->Unknown_563910(ShipID, false);
 			}
-			if (Chat_Avatar_ID(sclient) != ShipID && avatar->Get_Chat_Stream()->Has_Text()) {
-				AvatarDescriptionClass &desc = Unknown_Avatar_Desc(avatar); std::string name;
+			if (sclient->Get_Avatar_ID() != ShipID && avatar->Get_Chat_Stream()->Has_Text()) {
+				AvatarDescriptionClass &desc = *avatar->Get_Desc(); std::string name;	// NAME 2 builder [desc, name]: the avatar's description and its full name
 				desc.Get_Full_Name(name);
 				int len = Chatsize + name.size() + 16;
 				char *text = new char[len];
@@ -3420,7 +3420,7 @@ bool RecustomizeShipStartPacketClass::Process_Packet(void *instance)
 	SpaceClientClass *sclient = (SpaceClientClass *)instance;
 
 	FAIL_IF(!sclient) return(true);
-	StarbaseShipCustomizeInterface *ship_ui = ((StarbaseViewClass *)sclient->StarbaseView)->ShipUI.Peek();
+	StarbaseShipCustomizeInterface *ship_ui = sclient->StarbaseView->ShipUI.Peek();	// NAME 2 builder: what it holds
 
 	FAIL_IF(!ship_ui) return(true);
 	ship_ui->Unknown_61F250(&Desc, &Cost, Unknown1A4, Unknown1A8, Unknown1AC, Unknown1B0);
@@ -3433,7 +3433,7 @@ bool RecustomizeAvatarStartPacketClass::Process_Packet(void *instance)
 	SpaceClientClass *sclient = (SpaceClientClass *)instance;
 
 	FAIL_IF(!sclient) return(true);
-	StarbaseAvatarCreationInterface *avatar_ui = ((StarbaseViewClass *)sclient->StarbaseView)->AvatarUI.Peek();
+	StarbaseAvatarCreationInterface *avatar_ui = sclient->StarbaseView->AvatarUI.Peek();	// NAME 2 builder: what it holds
 
 	FAIL_IF(!avatar_ui) return(true);
 	avatar_ui->Unknown_551C40(Cost);
@@ -3445,7 +3445,7 @@ bool RecustomizeAvatarUpdatePacketClass::Process_Packet(void *instance)
 {
 	SpaceClientClass *sclient = (SpaceClientClass *)instance;
 	FAIL_IF(!sclient) return(true);
-	StarbaseInterface *starbase = (StarbaseInterface *)((StarbaseViewClass *)sclient->StarbaseView)->Get_Starbase().Peek();
+	StarbaseInterface *starbase = (StarbaseInterface *)sclient->StarbaseView->Get_Starbase().Peek();	// NAME 2 builder: what it holds
 	starbase->Unknown_6437A0(Unknown118, &Desc);
 	return(true);
 }

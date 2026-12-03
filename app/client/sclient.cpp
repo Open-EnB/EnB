@@ -30,7 +30,7 @@
 #include "mousetbl.h"									// Unknown_7228C0 / Unknown_723150 (0x7228C0 / 0x723150): the cursor table's loader / unloader
 														// (as tsk_login.cpp)
 #include "acticon.h"							// Load_Actions 0x6766E0, Unload_Actions 0x676A00
-
+#include "sbaseview.h"	// StarbaseViewClass: SpaceClientClass::StarbaseView's type (the view tests before l.4147's include)
 #include "skillnam.h"							// SkillNamesDatabase: 0x817070, Unload 0x816E60
 
 #include "skill_ability_names.h"				// SkillAbilityNamesDatabase: 0x814620, Unload 0x814430
@@ -125,7 +125,7 @@ void Unknown_74CA90(const char *ini);					// 0x74CA90 (sclient.cpp's attributed 
 typedef char Unknown_RefCountPtr_Size[sizeof(RefCountPtr<RefCountClass>)];	// NAME 1: not the client's: instantiates RefCountPtr<RefCountClass>, so 0x744C10's Create_Peek(RefCountClass *) 0x514960 is visible (VC6 injects a template's friends only once it is instantiated)
 
 // the view at +0x135C, as far as 0x742530 reads it (its class unknown)
-class SClientUnknown135CViewClass : public UIViewClass { public: char Unknown4C[0x1A4 - 0x4C]; InterfaceClass *Unknown1A4; };	// NAME 1: neutral (D10)
+// (the stand-in SClientUnknown135CViewClass went, 2026-12-02: 0x742530 reads StarbaseViewClass::PTrade; a line keeps the asserts' __LINE__)	// NAME 1: neutral (D10)
 
 #include "ui_guild.h"	// UIGuildClass, the guild window (the chat panel's +0xE0): 0x750210's callers call 0x81BF40
 
@@ -645,7 +645,7 @@ UIViewClass *SpaceClientClass::Unknown_742530(UIViewClass *view)
 			if (StarbaseView) StarbaseView->Unknown34->Deactivate();
 			Unknown1388 = false; Unknown1298->Unknown_64EED0();
 			if (MainView && MainView->Unknown1E4 && MainView->Unknown1E4->Active) MainView->Unknown1E4->Deactivate();
-			if (StarbaseView && ((SClientUnknown135CViewClass *)StarbaseView)->Unknown1A4 && ((SClientUnknown135CViewClass *)StarbaseView)->Unknown1A4->Active) ((SClientUnknown135CViewClass *)StarbaseView)->Unknown1A4->Deactivate();
+			if (StarbaseView && StarbaseView->PTrade.Peek() && StarbaseView->PTrade.Peek()->Active) StarbaseView->PTrade.Peek()->Deactivate();
 			if (MainView && MainView->Cpit) MainView->Cpit->Unknown_584A20();
 		} else {
 			PDAWindow->Unknown_7C(NULL, 0); ChatPanel->Unknown_7C(NULL, 0);
@@ -889,7 +889,7 @@ int SpaceClientClass::Do_Frame(bool focused)
 
 	// the lost-connection box answered
 	if (Unknown1388) {
-		UIViewClass *view = (CurrentView && CurrentView == StarbaseView) ? StarbaseView : MainView;
+		UIViewClass *view = (CurrentView && CurrentView == StarbaseView) ? (UIViewClass *)StarbaseView : MainView;	// NAME 2 builder: what it holds
 		if (view->Get_Unknown34()->Unknown_5890B0(NULL) > 0) {
 			Unknown12D4 = 1;
 			MainView->Get_Unknown34()->Deactivate();
@@ -997,7 +997,7 @@ void SpaceClientClass::Unknown_743290()
 
 
 
-// NOT EXACT: shape, 10 masked rows (the effect loop: ours reads the record before the next-node test and loops with a jmp, the client tests the next node again; the dead First_Valid spends the inline budget so that the third list's Remove 0x7572E0 is called out of line, as the client's; 30 forms)
+// NOT EXACT: shape, 7 masked rows (the effect loop as if (enode) while ((next = enode->Next()) != NULL) gives the client's registers (N39, 10 -> 7); left: the back edge, where the client tests the new enode and jumps to the next load and ours rotates the next load, and eax / edx swapped in the inlined 0x7456B0; the dead First_Valid spends the inline budget so that the third list's Remove 0x7572E0 is called out of line, as the client's)
 // 0x744260 (placed in the blank run after Do_Frame, before 0x744C10: no assert line moves; no asserts of its own)
 void SpaceClientClass::Process_AI()
 {
@@ -1014,15 +1014,16 @@ void SpaceClientClass::Process_AI()
 	}
 
 	// the effects that are done: out of the list, then eff_o.cpp's 0x6E6A90
-	HashNodeClass<EffectClass *> *enode = EffectList.First_Valid();
-	while (enode) {
-		EffectClass *effect = enode->Get_Record(); HashNodeClass<EffectClass *> *next = enode->Next(); if (!next) break;
-
-		if (!effect->Unknown_6E6AD0()) {
-			EffectList.Remove(enode);
-			Unknown_6E6A90(effect);
+	HashNodeClass<EffectClass *> *enode = EffectList.First_Valid(); HashNodeClass<EffectClass *> *next;	// NAME 2 builder [enode, next]
+	if (enode) {
+		while ((next = enode->Next()) != NULL) {
+			EffectClass *effect = enode->Get_Record();	// NAME 2 builder
+			if (!effect->Unknown_6E6AD0()) {
+				EffectList.Remove(enode);
+				Unknown_6E6A90(effect);
+			}
+			enode = next;
 		}
-		enode = next;
 	}
 
 	Unknown_7456B0();
@@ -1040,7 +1041,6 @@ void SpaceClientClass::Process_AI()
 		rnode = next;
 	}
 }
-
 
 
 
@@ -4146,8 +4146,9 @@ ClientObjectClass *SpaceClientClass::Unknown_74BF80()
 #include "aux_ship_player.h"			// (after auxdata.h: its Type_Name(int *) for kv_pair.h, C2665 without)
 #include "sbaseview.h"	// UIStarbaseClass, SBaseViewClass (0x74BFB0's Info, '/starbase reset', 0x74D950, the chat-event colour)
 #include "sbase_info.h"	// StarbaseInfoClass: the starbase view's Info (0x74BFB0)
-template<class C> inline C *Unknown_Find_Valid(DeltaContainer *root, const AuxDataName &name) { C *t = Unknown_Find_Field<C>(root, name); return((t != NULL && t->ChangeState != DELTA_UNSET) ? t : NULL); }	// (cameraeffects.cpp's, ui_mfd.cpp's)  // NAME 1 neutral [t 1]: neutral (D10)
-// 0x74BFB0's dead reads (D272): each AuxDataName a named block local (the client takes its address by lea), the type through an int & layer, the avatar id a named local in the desc layer; one dead size() after the desc layer and three in it after its find put the MusicID find's Cast 0x531590 and the conversions out of line as the client (exact at 3 and 4 in the layer; 2 after the layer and none in it: the Cast inlined); attempts.py show 0x74BFB0
+template<class C> inline C *Unknown_Find_Valid(DeltaContainer *root, const AuxDataName &name) { C *t = Unknown_Find_Field<C>(root, name); return((t != NULL && t->Is_Valid()) ? t : NULL); }	// (cameraeffects.cpp's, ui_mfd.cpp's)  // NAME 1 neutral [t 1]: neutral (D10)
+template<class C> inline C *Unknown_Find_Changed(DeltaContainer *root, const AuxDataName &name) { C *t = Unknown_Find_Field<C>(root, name); return((t != NULL && t->Is_Changed()) ? t : NULL); }	// NAME 1 neutral [root 2, name 2, t 1]: neutral (D10): the changed field, else NULL (the set find's twin; 0x74BFB0's MusicID)
+// 0x74BFB0's dead reads (D272): each AuxDataName a named block local (the client takes its address by lea), the type through an int & layer, the avatar id a named local in the desc layer; one dead size() after the desc layer and two in it after its find put the MusicID find's Cast 0x531590 and the conversions out of line as the client, with MusicID found and tested (Is_Changed) through Unknown_Find_Changed (KD: the test open after the find sent the level finds out of line; with the helper 1+2 or 2+1 reads exact, 1+1, 0+n not); attempts.py show 0x74BFB0
 // 0x74BFB0 (0x744690, after the listener: every frame): MusicManagerClass::Update's type, level, race and theme race, then the aux data's MusicID
 static inline int Unknown_Field_Value(DeltaContainer *root, const AuxDataName &name) { return(Unknown_Find_Valid<DeltaTemplateClass<int> >(root, name)->Value); }	// NAME 1: neutral (D10)
 // 0x74BFB0's layers (the client calls the conversions 0x755BD0, the first Find_Field and the Casts out of line)
@@ -4158,14 +4159,13 @@ static inline void Unknown_Music_Type(SpaceClientClass *client, int &type, int &
 	} else if (client->CameraManager && client->CameraManager->Unknown_79B630()) { type = -1;
 	} else if (client->CameraManager && client->CameraManager->Unknown_79B650()) { type = 4;
 	} else if (client->CurrentView && client->CurrentView == client->StarbaseView) {
-		type = 3; StarbaseViewClass *view = (StarbaseViewClass *)client->StarbaseView;
+		type = 3; StarbaseViewClass *view = client->StarbaseView;	// NAME 2 builder: what it holds
 		if (view && view->Info) { theme_race = view->Info->Style; if (theme_race > 2) theme_race = 8; }
 	} else if (client->ViewMode == 1 || client->ViewMode == 5) { type = 2; }
-
 }
 static inline AvatarDescriptionClass *Unknown_Avatar_Desc(SpaceClientClass *client)	// NAME 1: neutral (D10)
 {
-	unsigned id = client->Get_Avatar_ID(); std::hash_map<unsigned, AvatarClass *>::const_iterator it = client->Unknown1394.find(id); client->Unknown1394.size(); client->Unknown1394.size(); client->Unknown1394.size();
+	unsigned id = client->Get_Avatar_ID(); std::hash_map<unsigned, AvatarClass *>::const_iterator it = client->Unknown1394.find(id); client->Unknown1394.size(); client->Unknown1394.size();	// NAME 2 builder [id 2, it 2]
 	if (it == client->Unknown1394.end() || !(*it).second) return(NULL);
 	return(&(*it).second->Desc);
 }
@@ -4185,8 +4185,8 @@ void SpaceClientClass::Unknown_74BFB0()
 	{ AuxDataName name("RPGInfo.TradeLevel"); level += Unknown_Field_Value((DeltaContainer *)AuxData, name); }
 	{ AuxDataName name("RPGInfo.ExploreLevel"); level += Unknown_Field_Value((DeltaContainer *)AuxData, name); }
 	MusicManager->Update(type, level, race, theme_race);
-	DeltaTemplateClass<int> *music; { AuxDataName name("MusicID"); music = Unknown_Find_Field<DeltaTemplateClass<int> >((DeltaContainer *)AuxData, name); }
-	if (music && music->ChangeState > DELTA_APPLIED) {
+	DeltaTemplateClass<int> *music; { AuxDataName name("MusicID"); music = Unknown_Find_Changed<DeltaTemplateClass<int> >((DeltaContainer *)AuxData, name); }	// NAME 2 builder [music 2, name 2]
+	if (music) {
 		MusicManager->Play_Music(music->Value);
 	}
 }
@@ -4480,7 +4480,7 @@ void Unknown_74CA90(const char *filename)
 bool SpaceClientClass::Is_In_Group()
 {
 	AuxDataName name("GroupInfo"); DeltaGroupInfoClass *group = (DeltaGroupInfoClass *)Unknown_Find_Field<DeltaContainer>(AuxData, name);
-	if (group && group->ChangeState) {
+	if (group && group->Is_Valid()) {
 		for (int i = 0; i < 5; i++) {
 			const char *name = ((DeltaGroupMember *)group->Members.Children[i])->Name.String;
 			if (name && strcmp(name, "") != 0) return(true);
@@ -4493,7 +4493,7 @@ bool SpaceClientClass::Is_In_Group()
 bool SpaceClientClass::Is_Group_Leader()
 {
 	AuxDataName name("GroupInfo"); DeltaGroupInfoClass *group = (DeltaGroupInfoClass *)Unknown_Find_Field<DeltaContainer>(AuxData, name);
-	return(group && group->ChangeState && group->IsGroupLeader.Value);
+	return(group && group->Is_Valid() && group->IsGroupLeader.Value);
 }
 
 // 0x744560: the client calls UnknownRTTIClass<DeltaTemplateClass<int> >::Cast out of line in auxdata.h's Unknown_Find_Field: twelve dead Get_Avatar_ID() reads at the end (D272; exact from 11 to 13)
@@ -4505,7 +4505,7 @@ void SpaceClientClass::Unknown_744560(int arg)
 {
 	AuxDataName name("ClientSendUITriggers");
 	DeltaTemplateClass<int> *t = Unknown_Find_Field<DeltaTemplateClass<int> >((DeltaContainer *)AuxData, name);
-	if (t && t->ChangeState && t->Value > 0) {
+	if (t && t->Is_Valid() && t->Value > 0) {
 		Send_Packet(&UITriggerPacketClass(Get_Avatar_ID(), arg));
 	}	Get_Avatar_ID();Get_Avatar_ID();Get_Avatar_ID();Get_Avatar_ID();Get_Avatar_ID();Get_Avatar_ID();Get_Avatar_ID();Get_Avatar_ID();Get_Avatar_ID();Get_Avatar_ID();Get_Avatar_ID();Get_Avatar_ID();
 }
@@ -4665,7 +4665,7 @@ void SpaceClientClass::Unknown_74DFF0(int color, const char *text, int message_t
 		for (int *type = Unknown_B03208; type < Unknown_B03208 + sizeof(Unknown_B03208) / sizeof(Unknown_B03208[0]); type++) {
 			if (*type == message_type) {
 				UIGuildClass *panel = ChatPanel->UnknownE0;
-				if (panel && panel->Active && Unknown_728300()) panel->Request_Member_List();
+				if (panel && panel->Active && Is_Guilded()) panel->Request_Member_List();
 				break;
 			}
 		}
@@ -4723,7 +4723,7 @@ void SpaceClientClass::Unknown_750210()
 	Unknown_74FEC0();
 	if (ChatPanel) {
 		UIGuildClass *panel = ChatPanel->UnknownE0;
-		if (panel && panel->Active && Unknown_728300()) {
+		if (panel && panel->Active && Is_Guilded()) {
 			panel->Request_Member_List();
 		}
 	}
@@ -4912,7 +4912,7 @@ void SpaceClientClass::Unknown_74EDB0()
 	}
 	if (changed && ChatPanel) {
 		UIGuildClass *panel = ChatPanel->UnknownE0;
-		if (panel && panel->Active && Unknown_728300()) {
+		if (panel && panel->Active && Is_Guilded()) {
 			panel->Request_Member_List();
 		}
 	}
@@ -5261,7 +5261,7 @@ bool SpaceClientClass::Unknown_750B60()
 	ClientObjectClass *avatar = Get_Avatar();
 	if (avatar && avatar->AuxData) {
 		AuxDataName name("IsIncapacitated"); DeltaTemplateClass<bool> *t = Unknown_Find_Field<DeltaTemplateClass<bool> >((DeltaContainer *)avatar->AuxData, name);
-		if (t && t->ChangeState) return(t->Value);
+		if (t && t->Is_Valid()) return(t->Value);
 	}
 	return(false);
 }
@@ -5428,7 +5428,7 @@ void SpaceClientClass::Unknown_7517E0(int a, int b, int c, int d)
 {
 	if (ChatPanel) {
 		UIGuildClass *panel = ChatPanel->UnknownE0;
-		if (panel && panel->Active && Unknown_728300()) {
+		if (panel && panel->Active && Is_Guilded()) {
 			panel->Set_Rank_Rights(a, b, c, d);
 		}
 	}
@@ -5439,7 +5439,7 @@ void SpaceClientClass::Unknown_751850(std::vector<GuildRankNameStruct> &ranks)
 {
 	if (ChatPanel) {
 		UIGuildClass *panel = ChatPanel->UnknownE0;
-		if (panel && panel->Active && Unknown_728300()) {
+		if (panel && panel->Active && Is_Guilded()) {
 			panel->Set_Rank_Names(ranks);
 		}
 	}
@@ -5622,7 +5622,7 @@ bool SpaceClientClass::Handle_Command(const char *text)
 		return(true);
 	}
 	if (stricmp(text, "/starbase reset") == 0 && CurrentView && CurrentView == StarbaseView) {
-		StarbaseInterface *starbase = (StarbaseInterface *)((StarbaseViewClass *)StarbaseView)->Get_Starbase().Peek();
+		StarbaseInterface *starbase = (StarbaseInterface *)StarbaseView->Get_Starbase().Peek();	// NAME 2 builder: what it holds
 		starbase->Unknown_640150();
 		return(true);
 	}
@@ -5695,8 +5695,8 @@ bool SpaceClientClass::Handle_Command(const char *text)
 // its +0x174 object's +0x18C is set
 void SpaceClientClass::Unknown_74D950()
 {
-	if (CurrentView && CurrentView == StarbaseView && ((StarbaseViewClass *)StarbaseView)->Unknown174) {
-		((StarbaseViewClass *)StarbaseView)->Unknown174->Unknown18C = true;
+	if (CurrentView && CurrentView == StarbaseView && StarbaseView->Unknown174) {
+		StarbaseView->Unknown174->Unknown18C = true;
 	}
 }
 
@@ -5727,7 +5727,7 @@ void SpaceClientClass::Unknown_750F70(const char *name, int channel)
 	Vector3 color = Unknown13CC.Unknown_765DF0(channel);
 	if (CurrentView && CurrentView == StarbaseView) {
 		if (!StarbaseView) return;
-		StarbaseInterface *starbase = (StarbaseInterface *)((StarbaseViewClass *)StarbaseView)->Get_Starbase().Peek();
+		StarbaseInterface *starbase = (StarbaseInterface *)StarbaseView->Get_Starbase().Peek();	// NAME 2 builder: what it holds
 		if (!starbase) return;
 		starbase->Unknown_6425D0(sender.c_str(), color);
 		return;
@@ -5798,7 +5798,7 @@ void SpaceClientClass::Render()
 	RenderObjClass *camera;
 	if (CurrentView && CurrentView == StarbaseView) {
 		camera = (RenderObjClass *)Unknown12B8;
-		if (camera == NULL) camera = *(RenderObjClass **)((char *)StarbaseView + 0x6C);
+		if (camera == NULL) camera = StarbaseView->Unknown6C.Peek();
 	} else {
 		camera = (RenderObjClass *)Unknown12B8;
 		if (camera == NULL) camera = MainView->Unknown_7C();

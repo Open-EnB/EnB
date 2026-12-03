@@ -146,9 +146,9 @@ void UICpitInvClass::Unknown_585840()
 	Mesh->Unknown_5B9830();
 	Unknown0E0 = !Unknown0E0;
 	if (Unknown0E0) {
-		Mesh->Unknown_5B8EE0(0, 0, "PSI09A.PSI09A-1", false, false, false, 0, -1);
+		Mesh->Queue_Animation(0, 0, "PSI09A.PSI09A-1", false, false, false, 0, -1);
 	} else {
-		Mesh->Unknown_5B8EE0(0, 1, "PSI09A.PSI09A-1", false, false, true, 0, -1);
+		Mesh->Queue_Animation(0, 1, "PSI09A.PSI09A-1", false, false, true, 0, -1);
 	}
 	Unknown0E1 = true;
 }

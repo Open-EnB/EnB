@@ -1,0 +1,48 @@
+HYPOTHESIS = ('N48 b1 (0x6F0D40): the client pushes &position and leas the return temporary before the inlined '
+              'Rotate_Vector products: facing is made inside the argument list (right-to-left: position pushed, then '
+              'the first argument evaluated), by an inline helper returning the rotated vector by value.')
+FILE = 'app/client/eff_seek.cpp'
+SYMBOL = 'SpiralSeekEffectClass::Unknown_1C'
+ADDRESS = 0x6F0D40
+HEADL = 'void SpiralSeekEffectClass::Unknown_1C()\n'
+HELP = ('static inline Vector3 Rotated(const Matrix3D &tm, const Vector3 &v) { Vector3 r; Matrix3D::Rotate_Vector(tm, v, &r); return(r); } '
+        + HEADL)
+HELP2 = ('static inline Vector3 Rotated(const Matrix3D &tm, const Vector3 &v) { return(Vector3(tm[0][0] * v.X + tm[0][1] * v.Y + tm[0][2] * v.Z, '
+         'tm[1][0] * v.X + tm[1][1] * v.Y + tm[1][2] * v.Z, tm[2][0] * v.X + tm[2][1] * v.Y + tm[2][2] * v.Z)); } ' + HEADL)
+TAIL = '''	Vector3 position = tm * point;	// NAME 3 agree qwen+sonnet
+	Vector3 facing;
+	Matrix3D::Rotate_Vector(tm, rate, &facing);
+	RObj->Set_Transform(Unknown_82ECB0(facing, position));
+'''
+FORMS = {
+    'a1': [(HEADL, HELP), (TAIL, '\tVector3 position = tm * point;\t// NAME 3 agree qwen+sonnet\n\n\n'
+                                 '\tRObj->Set_Transform(Unknown_82ECB0(Rotated(tm, rate), position));\n')],
+    'a2': [(HEADL, HELP), (TAIL, '\n\n\n\tRObj->Set_Transform(Unknown_82ECB0(Rotated(tm, rate), tm * point));\n')],
+    'a3': [(HEADL, HELP), (TAIL, '\tVector3 position = tm * point;\t// NAME 3 agree qwen+sonnet\n'
+                                 '\tVector3 facing = Rotated(tm, rate);\n\n\tRObj->Set_Transform(Unknown_82ECB0(facing, position));\n')],
+    'b1': [(HEADL, HELP2), (TAIL, '\tVector3 position = tm * point;\t// NAME 3 agree qwen+sonnet\n\n\n'
+                                  '\tRObj->Set_Transform(Unknown_82ECB0(Rotated(tm, rate), position));\n')],
+    'b2': [(HEADL, HELP2), (TAIL, '\n\n\n\tRObj->Set_Transform(Unknown_82ECB0(Rotated(tm, rate), tm * point));\n')],
+    'c1': [(TAIL, '\tVector3 facing;\n\tMatrix3D::Rotate_Vector(tm, rate, &facing);\n\n'
+                  '\tRObj->Set_Transform(Unknown_82ECB0(facing, tm * point));\n')],
+    'c2': [(TAIL, '\tVector3 position;\n\tVector3 facing;\n\tposition = tm * point;\n'
+                  '\tMatrix3D::Rotate_Vector(tm, rate, &facing);\n\tRObj->Set_Transform(Unknown_82ECB0(facing, position));\n')],
+}
+
+HYPOTHESIS = ('N48 b2 (0x6F0D40): b1 (facing as a by-value inline helper of the products inside the argument list: raw 95 -> 62, '
+              'masked 4, frame 0xa4) combined with W6e/R10a base_len and f_copy_float (r1 exact, raw 40) and with facing kept as a named local.')
+OLD2 = "\trate.X = direction.Length();\n\tpoint.X = rate.X * t;\n"
+L = "\tfloat length = direction.Length();\n"
+BL = L + "\tpoint.X = length * t;\n\trate.X = length;\n"
+FC = L + "\tpoint.X = length * t;\n\tfloat l = length;\n\trate.X = l;\n"
+B1T = '\tVector3 position = tm * point;\t// NAME 3 agree qwen+sonnet\n\n\n\tRObj->Set_Transform(Unknown_82ECB0(Rotated(tm, rate), position));\n'
+B3T = '\tVector3 position = tm * point;\t// NAME 3 agree qwen+sonnet\n\tVector3 facing = Rotated(tm, rate);\n\n\tRObj->Set_Transform(Unknown_82ECB0(facing, position));\n'
+FORMS = {
+    'b1': [(HEADL, HELP2), (TAIL, B1T)],
+    'b1bl': [(HEADL, HELP2), (TAIL, B1T), (OLD2, BL)],
+    'b1fc': [(HEADL, HELP2), (TAIL, B1T), (OLD2, FC)],
+    'b3': [(HEADL, HELP2), (TAIL, B3T)],
+    'b3bl': [(HEADL, HELP2), (TAIL, B3T), (OLD2, BL)],
+    'b3fc': [(HEADL, HELP2), (TAIL, B3T), (OLD2, FC)],
+    'b2fc': [(HEADL, HELP2), (TAIL, '\n\n\n\tRObj->Set_Transform(Unknown_82ECB0(Rotated(tm, rate), tm * point));\n'), (OLD2, FC)],
+}

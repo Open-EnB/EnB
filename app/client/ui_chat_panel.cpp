@@ -152,7 +152,7 @@ static const char *AvatarEmoteTable[][3] = { { "Agree", "Agree", "/agree" }, { "
 #include "ui_radio_entry.h"	// UIRadioEntryClass (0x5E6290, 0xC4 bytes: requests 6, 7, 9)
 #include "ui_radio_admin.h"	// UIRadioAdminClass (0x5E4160, 0x11C bytes: request 10, kept at +0xE8 too)
 
-// pdaint.cpp's PDA (SpaceClientClass +0x1284), as far as 0x565F80 calls it
+// pdaint.cpp's PDA (SpaceClientClass +0x1284, 0x565F80 calls it): pdaint.h, through sclient.h (the local stand-in went)
 
 
 // gadget.cpp's gadget and the panel's buttons (ChatPanelUIBase::Add_Button's, 0x56D510: gd_uimesh.h's
@@ -547,8 +547,8 @@ void ChatPanelInterface::Unknown_60()
 		Unknown265 = sclient->Is_In_Group();
 		changed = true;
 	}
-	if (Unknown266 != sclient->Unknown_728300()) {
-		Unknown266 = sclient->Unknown_728300();
+	if (Unknown266 != sclient->Is_Guilded()) {
+		Unknown266 = sclient->Is_Guilded();
 		changed = true;
 	}
 	if (changed) Unknown_5689D0(0);
@@ -870,7 +870,7 @@ bool ChatPanelInterface::Set_Channel(int channel)
 				ChatInt->Set_Destination_Text(ChatPrompts[Unknown148]);
 				break;
 			case 2:
-				if (!sclient->Unknown_728300()) {
+				if (!sclient->Is_Guilded()) {
 					sclient->Unknown_74D990(17, "Not in a guild.", 0);
 					Unknown148 = old;
 					return(false);
@@ -935,7 +935,7 @@ void ChatPanelInterface::Unknown_565120()
 	ChannelList.clear();
 	for (int i = 0; ChatChannelTable[i].Name; i++) {
 		if (OptionManagerClass::Instance->Get_Bool(ChatChannelTable[i].OptionName)) {
-			if (strcmp(ChatChannelTable[i].Name, "Guild") || sclient->Unknown_728300()) {
+			if (strcmp(ChatChannelTable[i].Name, "Guild") || sclient->Is_Guilded()) {
 				if (strcmp(ChatChannelTable[i].Name, "Group") || sclient->Is_In_Group()) {
 					ChannelList.push_back(std::string(ChatChannelTable[i].Name));
 				}
@@ -1206,7 +1206,7 @@ void ChatPanelInterface::Unknown_566AF0()
 	UnknownFC = 0;
 }
 
-// (push_back and the sclient local, as the client: insert's _Buynode out of line, the constructor's inline; the reply failure calls As_Space_Client before its arguments)
+// NOT EXACT 0x567540: frame (the two list-clear iterator temps at 0x30 / 0x10, the client's 0x10 / 0x30; attempts.py show 0x567540). (push_back and the sclient local, as the client: insert's _Buynode out of line, the constructor's inline; the reply failure calls As_Space_Client before its arguments)
 void ChatPanelInterface::Unknown_567520() {}	// 0x567520 (empty, no caller in the client); then 0x567540:
 bool ChatPanelInterface::Unknown_567540(int arg)
 {
@@ -1454,7 +1454,7 @@ void ChatPanelInterface::Unknown_5689D0(int index)
 			for (int i = 0; i < 17; i++) { ChatChannelStruct *entry = &ChatChannelTable[i];
 				if (entry->Name) {
 					if (options->Get_Bool(entry->OptionName)
-						&& (strcmp(entry->Name, "Guild") || sclient->Unknown_728300())
+						&& (strcmp(entry->Name, "Guild") || sclient->Is_Guilded())
 						&& (strcmp(entry->Name, "Group") || sclient->Is_In_Group())) {
 						Combos[0]->Add_Item(entry->Name);
 						if (!chosen) {

@@ -1,0 +1,35 @@
+# N45 batch a for 0x7A8B70: tonight's levers not in its attempts rows: (c) one conditional expression instead of an
+# if around a member call, and N34's early-return / continue polarity (0x7AB6D0, same file), on the tree's 7-sum base.
+FILE = 'app/client/galaxy_map_render.cpp'
+SYMBOL = 'GalaxyMapRendererClass::Unknown_7A8B70'
+ADDRESS = 0x7A8B70
+
+SYS = ('\t\tif (!Create_Item(render, Systems, systems.Current, Scene)) {\n\t\t\trender->Clear_Sectors();\n\t\t}\n')
+SYS_T = '\t\tCreate_Item(render, Systems, systems.Current, Scene) ? (void)0 : render->Clear_Sectors();\n\n\n'
+SEC = ('\t\tif (!Create_Item(render, Sectors, sectors.Current, Scene)) {\n\t\t\trender->Clear_Gates();\n\t\t}\n')
+SEC_T = '\t\tCreate_Item(render, Sectors, sectors.Current, Scene) ? (void)0 : render->Clear_Gates();\n\n\n'
+GATE = ('\t\tif (!render->Link_Sectors(Sectors)) {\n'
+        '\t\t\tRemove_Item(Gates, RefCountPtr<GalaxyMapRenderItemClass>(render));\n\t\t}\n')
+GATE_T = ('\t\trender->Link_Sectors(Sectors) ? (void)0 : Remove_Item(Gates, RefCountPtr<GalaxyMapRenderItemClass>(render));\n'
+          '\n\n')
+GATE_C = ('\t\tif (render->Link_Sectors(Sectors)) {\n\t\t\tcontinue;\n\t\t}\n'
+          '\t\tRemove_Item(Gates, RefCountPtr<GalaxyMapRenderItemClass>(render));\n')
+NEED = ('\t\t} if (render->Needs_Update()) {\n\t\t\tUpdateList.insert(UpdateList.end(), render);\n\t\t}\n')
+NEED_T = ('\t\t} render->Needs_Update() ? (void)UpdateList.insert(UpdateList.end(), render) : (void)0;\n\n\n')
+NEED_C = ('\t\t} if (!render->Needs_Update()) {\n\t\t\tcontinue;\n\t\t} UpdateList.insert(UpdateList.end(), render);\n')
+ATT = ('\t\tif (!render->Attach_To_System(Systems, GalaxyMap->Unknown_7A5400(sectors.Current))) {\n'
+       '\t\t\tRemove_Item(Sectors, RefCountPtr<GalaxyMapRenderItemClass>(render)); continue;\n')
+ATT_T = ('\t\tif (render->Attach_To_System(Systems, GalaxyMap->Unknown_7A5400(sectors.Current)) ? false : (Remove_Item(Sectors, RefCountPtr<GalaxyMapRenderItemClass>(render)), true)) {\n'
+         '\t\t\tcontinue;\n')
+
+FORMS = {
+    'sys_t': [(SYS, SYS_T)],
+    'sec_t': [(SEC, SEC_T)],
+    'gate_t': [(GATE, GATE_T)],
+    'gate_c': [(GATE, GATE_C)],
+    'need_t': [(NEED, NEED_T)],
+    'need_c': [(NEED, NEED_C)],
+    'att_t': [(ATT, ATT_T)],
+    'sys_sec_t': [(SYS, SYS_T), (SEC, SEC_T)],
+    'all_t': [(SYS, SYS_T), (SEC, SEC_T), (GATE, GATE_T)],
+}

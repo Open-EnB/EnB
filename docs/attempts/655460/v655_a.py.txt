@@ -1,0 +1,14 @@
+HYPOTHESIS = ("0x655460: dead reads after the Toggle(item) site (D272, never tried here: claim271 adopted no dead spender) take that site's "
+              "nested budget and push its deepest nested expansion (Next_Sibling inside the inlined Open / Close loops) out of line, "
+              "as the client calls 0x655DE0 twice")
+FILE = 'app/client/ui_treem.cpp'
+SYMBOL = 'UITreeMClass::Process_Input'
+ADDRESS = 0x655460
+OLD = "\t\t\t\t\tToggle(item);\n"
+FORMS = {}
+for n in range(1, 7):
+    FORMS['ic%d' % n] = [(OLD, "\t\t\t\t\tToggle(item);" + " Items.Count();" * n + "\n")]
+for n in (1, 2, 3):
+    FORMS['lc%d' % n] = [(OLD, "\t\t\t\t\tToggle(item);" + " Lines.Count();" * n + "\n")]
+for n in (1, 2):
+    FORMS['sh%d' % n] = [(OLD, "\t\t\t\t\tToggle(item);" + " Shown.Length();" * n + "\n")]

@@ -7,14 +7,14 @@
 #include "avatar.h"
 #include "..\shared\g_assert.h"
 #include "..\input\input.h"
-#include "..\..\wwlib\ref_ptr.h"
+#include "fontsys.h"	// FontSys, for sbaseview.h's RefCountPtr<FontSys> members (ref_ptr.h comes with ship_pip.h)
 #include "..\..\ww3d2\rendobj.h"
 #include "..\..\ww3d2\scene.h"
 #include "..\..\ww3d2\camera.h"
 #include "..\..\ww3d2\light.h"
 #include "..\..\ww3d2\assetmgr.h"
 #include "..\..\ww3d2\ww3d.h"
-#include "matrix3d.h"
+#include "sbaseview.h"	// StarbaseViewClass (Unknown_80E7D0's slot +0x30); matrix3d.h comes with ship_pip.h
 #include "quat.h"
 #include "sphere.h"
 #include "wwmath.h"
@@ -332,11 +332,11 @@ void ShipPIPClass::Unknown_7C(const RefCountPtr<RenderObjClass> &model)
 }
 
 // The zoom by distance within +0xB0..+0xAC as 0x80CA30 (twice) and 0x80CE10 inline it: a nested inline, which is why
-// their Matrix3D::Translate(0, 0, z) stays out of line (0x80CD90) where 0x80E190's Translate_Z does not  // NAME 1 [Get_Min_Distance, Unknown_Zoom, pip, distance]: neutral, PROVISIONAL (the form is the client's, the helpers' names and signatures a guess)
-static inline float Get_Min_Distance(ShipPIPClass *pip) { return(pip->MinDistance); } static inline void Unknown_Zoom(ShipPIPClass *pip, float distance)	// NAME 3 agree qwen+sonnet [distance 3 agree]; was Unknown_Min
+// their Matrix3D::Translate(0, 0, z) stays out of line (0x80CD90) where 0x80E190's Translate_Z does not  // NAME 1 [Unknown_Zoom, pip, distance]: neutral, PROVISIONAL (the form is the client's, the helpers' names and signatures a guess)
+static inline void Unknown_Zoom(ShipPIPClass *pip, float distance)	// NAME 3 agree qwen+sonnet [distance 3 agree]; was Unknown_Min
 {
 	if (distance != 0.0f) {
-		float clamped = WWMath::Clamp(distance + pip->Distance, Get_Min_Distance(pip), pip->MaxDistance);
+		float clamped = WWMath::Clamp(distance + pip->Distance, pip->Get_Min_Distance(), pip->MaxDistance);	// NAME 2 builder: the distance clamped to the range
 		pip->Unknown06C.Translate(0.0f, 0.0f, clamped - pip->Distance);
 		pip->Distance = clamped;
 	}
@@ -688,7 +688,7 @@ LoginUnknown18Class *ShipPIPClass::Unknown_80E7D0()
 		return((PIPView->Unknown14->Unknown_08())->Mouse);
 	}
 	if (PIPView->Unknown_30()) {
-		return(*(LoginUnknown18Class **)(*(char **)((char *)PIPView->Unknown_30() + 0x4C) + 0x1274));	// the view's +0x4C (its client) +0x1274
+		return(PIPView->Unknown_30()->Get_Client()->Mouse);
 	}
 	return(NULL);
 }

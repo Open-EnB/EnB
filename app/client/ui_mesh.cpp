@@ -191,24 +191,24 @@ void UIMeshClass::Unknown_5B8DF0(int id, const char *anim_name, bool loop, bool 
 	RunningProcesses.Add_Head(&proc->Node);
 }
 
-// NOT EXACT: 0x5B8EE0 (0.50): register choice (slot in edx, the node through lea ecx)
-void UIMeshClass::Unknown_5B8EE0(int slot, int id, const char *anim_name, bool loop, bool a, bool b, int c, int d)
+// 0x5B8EE0: returns the process (the client keeps proc in eax to the ret; its callers drop it)
+UIProcessClass *UIMeshClass::Queue_Animation(int slot, int id, const char *anim_name, bool loop, bool delete_self, bool reverse, int start_frame, int end_frame)
 {
-	UIProcessClass *proc = new UIAnimProcessClass(this, anim_name, loop, a, b, c, d);
+	UIProcessClass *proc = new UIAnimProcessClass(this, anim_name, loop, delete_self, reverse, start_frame, end_frame);	// NAME 2 builder
 	proc->Slot = slot;
 	proc->Id = id;
 	ChannelQueues[slot]->Add_Tail(&proc->Node);
+	return(proc);
 }
-
-// NOT EXACT: 0x5B8FF0 (0.50): as 0x5B8EE0
-void UIMeshClass::Queue_Morph_Animation(int slot, int id, const char *morph_anim, bool loop, bool a, bool b, int c, int d)
+// 0x5B8FF0: as 0x5B8EE0, returns the process
+UIProcessClass *UIMeshClass::Queue_Morph_Animation(int slot, int id, const char *morph_anim, bool loop, bool a, bool b, int c, int d)
 {
 	UIProcessClass *proc = new UIAnimProcessClass(this, (HAnimClass *)morph_anim, loop, a, b, c, d);
 	proc->Slot = slot;
 	proc->Id = id;
 	ChannelQueues[slot]->Add_Tail(&proc->Node);
+	return(proc);
 }
-
 void UIMeshClass::Attach_Object(const char *bone_name, RenderObjClass *object)
 {
 	InterfaceMesh->Add_Sub_Object_To_Bone(object, bone_name);

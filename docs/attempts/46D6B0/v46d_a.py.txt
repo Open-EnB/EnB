@@ -1,0 +1,27 @@
+HYPOTHESIS = ("0x46D6B0: tonight's lever (a) / (b): the values the form caches in locals (the buffer, the size) read "
+              "through the member / accessor itself at their uses, which changes VC6's setup load order and which pointer "
+              "difference keeps a register (the client loads &min, the buffer, then the size into ebx)")
+FILE = 'app/shared/unknown_46c730.cpp'
+SYMBOL = 'LandClass::Upload_Lightmap'
+ADDRESS = 0x46D6B0
+P = ("\t\tunsigned char *p1 = p0 + 1;\n"
+     "\t\tunsigned char *p2 = p0 + 2;\n"
+     "\t\tunsigned char *p3 = p0 + 3;\n")
+PM = ("\t\tunsigned char *p1 = (unsigned char *)LightmapPixels + 1;\n"
+      "\t\tunsigned char *p2 = (unsigned char *)LightmapPixels + 2;\n"
+      "\t\tunsigned char *p3 = (unsigned char *)LightmapPixels + 3;\n")
+W = "\t\tunsigned short *words = (unsigned short *)LightmapPixels;\n"
+WD = "\t\t\t\twords[n] = "
+WM = "\t\t\t\t((unsigned short *)LightmapPixels)[n] = "
+SZ = "\t\tint size = Field->Get_Size();\n"
+N = "\t\t\t\tint n = j * size + i;\n"
+NM = "\t\t\t\tint n = j * Field->Get_Size() + i;\n"
+FORMS = {
+    'p_member': [(P, PM)],
+    'words_member': [(W, "\n"), (WD, WM)],
+    'size_member': [(SZ, "\n"), (N, NM)],
+    'p_words_member': [(P, PM), (W, "\n"), (WD, WM)],
+    'all_member': [(P, PM), (W, "\n"), (WD, WM), (SZ, "\n"), (N, NM)],
+    'p0_member': [("\t\tunsigned char *p0 = (unsigned char *)LightmapPixels;\n", "\n"), (P, PM),
+                  ("(p0[n * 4] >> 4)", "(((unsigned char *)LightmapPixels)[n * 4] >> 4)")],
+}

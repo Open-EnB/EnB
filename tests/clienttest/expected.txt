@@ -28,7 +28,7 @@ mainview add 262
 check 262 added back, found: ok
 check Set_Ship_ID 1000: Get_Ship is object 1000: ok
 check Set_Ship_ID 4 returns 1000; no object 4: ok
-check Unknown_728370 asks the ship's 0x6FFF50: ok
+check Get_Guild_Rank asks the ship's 0x6FFF50: ok
 check Get_Effect 297: ok
 check Find_Effect 40 finds one of the two: ok
 check Remove_Effects 40 takes both, returns the last: ok

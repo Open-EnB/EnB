@@ -296,7 +296,7 @@ void ChatWindowClass::Clear_Fonts()
 	Fonts.erase(Fonts.begin(), Fonts.end());
 }
 
-// NOT EXACT: registers only (max_lines, old_size and the old font rotate; the client divides by the stack copy)
+// NOT EXACT 0x67F7F0: registers only (max_lines, old_size and the old font rotate; the client divides by the stack copy)
 bool ChatWindowClass::Resize_Fonts(unsigned int max_lines)
 {
 	max_lines += ExtraLines * 2;

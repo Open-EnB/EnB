@@ -1,0 +1,62 @@
+HYPOTHESIS = ('N28 a1: the accessor lever (N9/N18/N22) on Get_Normal: XSpacing / YSpacing read through '
+              'Get_Spacing() / Get_YSpacing() per site, per branch, at the top, everywhere; plus the spacing pair '
+              'through Get_Spacing_Vector() in each branch (the client spills an 8-byte spacing pair in both branches)')
+FILE = 'app/shared/heightfield.cpp'
+SYMBOL = 'HeightMapClass::Get_Normal'
+ADDRESS = 0x464290
+
+TOP = ('\tfloat fx = pos.X / XSpacing + HalfSize;\n\tfloat fy = pos.Y / YSpacing + HalfSize;\n'
+       '\tint i = (int)floor(fx);\n\tint j = (int)floor(fy);\n\tfloat h10 = Get_Height(i + 1, j);\n')
+B1 = ('\t\tb = Vector3(0.0f, YSpacing, h01 - h00);\n'
+      '\t\tVector3 s(XSpacing, YSpacing, h11 - h00);\n')
+B2 = ('\t\tVector3 a(XSpacing, 0.0f, h10 - h00);\n'
+      '\t\tVector3 b(XSpacing, YSpacing, h11 - h00);\n')
+
+
+def top(x, y):
+    return TOP.replace('/ XSpacing', '/ ' + x).replace('/ YSpacing', '/ ' + y)
+
+
+def b1(by, sx, sy):
+    return ('\t\tb = Vector3(0.0f, %s, h01 - h00);\n'
+            '\t\tVector3 s(%s, %s, h11 - h00);\n') % (by, sx, sy)
+
+
+def b2(ax, bx, by):
+    return ('\t\tVector3 a(%s, 0.0f, h10 - h00);\n'
+            '\t\tVector3 b(%s, %s, h11 - h00);\n') % (ax, bx, by)
+
+
+GX, GY, X, Y = 'Get_Spacing()', 'Get_YSpacing()', 'XSpacing', 'YSpacing'
+FORMS = {}
+# top: each of the two sites, both
+FORMS['top_x'] = [(TOP, top(GX, Y))]
+FORMS['top_y'] = [(TOP, top(X, GY))]
+FORMS['top_xy'] = [(TOP, top(GX, GY))]
+# branch 1: each site, all
+FORMS['b1_by'] = [(B1, b1(GY, X, Y))]
+FORMS['b1_sx'] = [(B1, b1(Y, GX, Y))]
+FORMS['b1_sy'] = [(B1, b1(Y, X, GY))]
+FORMS['b1_s'] = [(B1, b1(Y, GX, GY))]
+FORMS['b1_all'] = [(B1, b1(GY, GX, GY))]
+# branch 2
+FORMS['b2_ax'] = [(B2, b2(GX, X, Y))]
+FORMS['b2_bx'] = [(B2, b2(X, GX, Y))]
+FORMS['b2_by'] = [(B2, b2(X, X, GY))]
+FORMS['b2_b'] = [(B2, b2(X, GX, GY))]
+FORMS['b2_all'] = [(B2, b2(GX, GX, GY))]
+# both branches
+FORMS['br_all'] = [(B1, b1(GY, GX, GY)), (B2, b2(GX, GX, GY))]
+FORMS['all'] = [(TOP, top(GX, GY)), (B1, b1(GY, GX, GY)), (B2, b2(GX, GX, GY))]
+FORMS['br_s_b'] = [(B1, b1(Y, GX, GY)), (B2, b2(X, GX, GY))]
+# the spacing vector in each branch
+SV1 = ('\t\tb = Vector3(0.0f, YSpacing, h01 - h00);\n'
+       '\t\tVector3 sp = Get_Spacing_Vector();\n\t\tVector3 s(sp.X, sp.Y, h11 - h00);\n')
+SV2 = ('\t\tVector3 sp = Get_Spacing_Vector();\n\t\tVector3 a(sp.X, 0.0f, h10 - h00);\n'
+       '\t\tVector3 b(sp.X, sp.Y, h11 - h00);\n')
+SV2b = ('\t\tVector3 a(XSpacing, 0.0f, h10 - h00);\n'
+        '\t\tVector3 sp = Get_Spacing_Vector();\n\t\tVector3 b(sp.X, sp.Y, h11 - h00);\n')
+FORMS['sv_b1'] = [(B1, SV1)]
+FORMS['sv_b2'] = [(B2, SV2)]
+FORMS['sv_b2b'] = [(B2, SV2b)]
+FORMS['sv_both'] = [(B1, SV1), (B2, SV2b)]

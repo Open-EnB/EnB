@@ -331,8 +331,8 @@ int HtmlGifImageClass::Set_Data(char *data, int length)
 
 
 
-// NOT EXACT: 0x76D990, functional (D64): Bennett's structure and the client's branch order (11-26 counter form, len = 0 at its declaration: B12);
-// left: the client pushes ebx / ebp at entry where ours pushes them after the two early returns (a result local through one exit gives the pushes but merges the return-0 exit)
+// 0x76D990: Bennett's structure and the client's branch order (len = 0 at its declaration: B12; a bad code
+// returns 0 inside the loop as Bennett's 'if (c < 0) { free(buf); return(0); }': the entry pushes, N41)
 short HtmlGifImageClass::Decode(short linewidth)
 {
 	unsigned char *sp;
@@ -378,7 +378,7 @@ short HtmlGifImageClass::Decode(short linewidth)
 
 	while ((c = Get_Next_Code()) != ending) {
 		if (c < 0)
-			break;
+			return(0);
 
 		if (c == clear) {
 			CodeSize = (short)(size + 1);

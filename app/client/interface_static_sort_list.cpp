@@ -10,17 +10,17 @@
 
 static bool Unknown_BE67E0;  // 0xBE67E0 (.bss, never written: every render object to the front list)  // NAME 1: neutral
 
-// the render objects of class 0x10002 (their +0x8C, called at +0x50 with their +0x90 after a PIP scene's render)
-class PIPUnknownClass  // NAME 1: neutral (D10)
-{
-public:
-	virtual void Unknown_00(); virtual void Unknown_04(); virtual void Unknown_08(); virtual void Unknown_0C();
-	virtual void Unknown_10(); virtual void Unknown_14(); virtual void Unknown_18(); virtual void Unknown_1C();
-	virtual void Unknown_20(); virtual void Unknown_24(); virtual void Unknown_28(); virtual void Unknown_2C();
-	virtual void Unknown_30(); virtual void Unknown_34(); virtual void Unknown_38(); virtual void Unknown_3C();
-	virtual void Unknown_40(); virtual void Unknown_44(); virtual void Unknown_48(); virtual void Unknown_4C();
-	virtual void Unknown_50(void *unknown);  // NAME 1 [unknown]: neutral
-};
+#include "..\shared\ro_proxy.h"	// ProxyRenderObjClass (Class_ID 0x10002): PIPSceneStruct::Render restores its proxied object's transform
+// (the class's lines are kept blank: the asserts below sit on the client's lines)
+
+
+
+
+
+
+
+
+
 
 
 
@@ -660,9 +660,9 @@ void PIPSceneStruct::Render(const RefCountPtr<SceneClass> &scene, const RefCount
 	for (; !it->Is_Done(); it->Next()) {
 		RenderObjClass *robj = it->Current_Item();
 		if (robj->Class_ID() == 0x10002) {
-			PIPUnknownClass *unknown = *(PIPUnknownClass **)((char *)robj + 0x8C);
-			if (unknown != NULL) {
-				unknown->Unknown_50((char *)robj + 0x90);
+			ProxyRenderObjClass *proxy = (ProxyRenderObjClass *)robj;  // NAME 2 builder: Class_ID 0x10002 is ProxyRenderObjClass's
+			if (proxy->Proxied != NULL) {
+				proxy->Proxied->Set_Transform(proxy->SavedTransform);
 			}
 		}
 	}

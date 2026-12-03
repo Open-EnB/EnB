@@ -428,7 +428,7 @@ void GutterDataClass::Update_Labels()
 	} else {
 		NameLabel->Set_Color(color);
 	}
-	if (rdata_co->Unknown_700860()) {
+	if (rdata_co->Is_Rescue_Beacon_Active()) {
 		NameLabel->Unknown_6D8A80(true);
 	} else {
 		NameLabel->Unknown_6D8A80(false);

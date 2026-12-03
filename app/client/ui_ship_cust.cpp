@@ -106,7 +106,7 @@ static const char *WingStyleNames[3] = { "WING00_buy_ship01", "WING01_buy_ship01
 
 
 // (the set-field find: auxdata.h's Unknown_Find_Set_Field; BD1, was this file's UIShipCust_Find_Valid)
-template<class C> inline C *UIShipCust_Find_Changed(DeltaContainer *root, const char *name) { AuxDataName n(name); C *t = Unknown_Find_Field<C>(root, n); if (t && t->ChangeState > DELTA_APPLIED) return(t); return(NULL); }	// NAME 1 neutral [root 2, name 2, n 1, t 1]: neutral (D10): as ui_avatar_cust.cpp's
+template<class C> inline C *UIShipCust_Find_Changed(DeltaContainer *root, const char *name) { AuxDataName n(name); C *t = Unknown_Find_Field<C>(root, n); if (t && t->Is_Changed()) return(t); return(NULL); }	// NAME 1 neutral [root 2, name 2, n 1, t 1]: neutral (D10): as ui_avatar_cust.cpp's
 // 0xBB9654 is WW3D::ThumbnailEnabled (ww3d.cpp, initial true): WW3D::Set_Thumbnail_Enabled (the constructor clears it, the destructor sets it)
 
 // The pages' font styles and string files (0xB894A0)
@@ -1343,7 +1343,7 @@ void StarbaseShipCustomizeInterface::Unknown_61BD80(int page)
 float *StarbaseShipCustomizeInterface::Unknown_61D180()
 {
 	if (Page == 1) {
-		return(&Desc.Parts[Unknown30C].Settings[Unknown310].Unknown10);
+		return(&Desc.Parts[Unknown30C].Settings[Unknown310].Unknown10.X);
 	}
 	return(&Desc.Unknown3C.X);
 }
@@ -2206,5 +2206,5 @@ void StarbaseShipCustomizeInterface::Unknown_61E880(const char *name)
 // the client's two maps are separate instantiations (this file's _Nil / _Nilrefs 0xBE5E28 / 0xBE5E24 in 0x618570 and
 // 0x6209D0, ui_shipcust.cpp's 0xBE5E44 in 0x629B70).
 // The events slot +0x68 0x619470 is functional (its switch on the gadget ids 1-0x32 written with merged cases; jump table
-// 0x61A0D8 / 0x61A144). NOT EXACT 0x619320: the part's (implicit) assignment (its loop pointer starts at +0x08, the client's at +0x18).
+// 0x61A0D8 / 0x61A144). 0x619320, the part's implicit assignment, is exact with the settings' Vector2 at +0x10 (shipcust_desc.h).
 // The mesh wrappers 0x61E860 / 0x61E880 call InterfaceMesh's 0x5B8850 with (NULL, 0) and (name, 1); no callers.

@@ -187,7 +187,7 @@ void UITreeMClass::Unknown_60()
 }
 
 
-// NOT EXACT 0x655460 (0.27, inline-budget): the client calls Next_Sibling (0x655DE0) out of line in the inlined Open / Close loops; ours inlines it
+// 0x655460: one dead Items.Count() read after the Toggle site (D272) puts Next_Sibling (0x655DE0) out of line in the inlined Open / Close loops, as the client calls it
 bool UITreeMClass::Process_Input(int key)
 {
 	switch (key) {
@@ -216,7 +216,7 @@ bool UITreeMClass::Process_Input(int key)
 							return(true);
 						}
 					}
-					Toggle(item);
+					Toggle(item); Items.Count();
 					SoundLibrary::Play_2D_Sound("TextClick01.wav", 2);
 					return(true);
 				}

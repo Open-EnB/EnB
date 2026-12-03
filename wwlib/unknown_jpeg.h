@@ -55,6 +55,7 @@ public:
 	bool			Write(const char * filename, const unsigned char * pixels, int width, int height, int pitch);	// NAME 2: 0x9E3870
 
 	void			Encode_Component(int component, const unsigned char * pixels, int width, int height, int pitch);	// NAME 2: 0x9E3BD0
+	inline void	Write_DC(int component, const short * block, short & last_dc, JPEGBitBufferClass & bits);	// NAME 2 builder [component 2, block 2, last_dc 2, bits 2]: Encode_Component's DC code, always inlined (no out-of-line copy)
 	void			Convert_Color(const unsigned char * rgb, signed char * ycc);					// NAME 2: 0x9E3EC0
 	void			Forward_DCT(int component, const signed char * ycc, short * out);				// NAME 2: 0x9E3FB0
 	void			Quantize(int component, short * data);												// NAME 2: 0x9E4090

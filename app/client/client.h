@@ -116,6 +116,7 @@ public:
 	virtual MovieClientClass *Unknown_1C() { return(0); }	// +0x1C 0x726900  // NAME 1 neutral: MovieClientClass's 0x7EC550 returns itself (was int)
 	virtual int Unknown_20() { return(0); }				// +0x20 0x726920
 	unsigned Get_Avatar_ID() { return(AvatarID); }	// (inlined: verbmanager.cpp 0x81F560 / 0x81F610 / 0x81F6A0's eax)  // NAME 3 agree qwen+sonnet: what it does
+	unsigned Get_Ship_ID() { return(ShipID); }	// (inline: client_item_property_option_auto_fire.cpp's packet reads the ship id through it)  // NAME 2 builder: what it returns, as Get_Avatar_ID
 	int Get_Unknown1138() { return(PlayerID); }		// (inlined: SpaceClientClass 0x74EDB0 loads it into eax after the name's c_str() in ecx)  // NAME 1: neutral (D10): the member it returns
 	virtual unsigned Set_Avatar_ID(unsigned id);		// +0x24 0x728010: returns the previous id  // NAME 2: what it does (D131: sets AvatarID, D123; sends the DEBUG packet)
 	virtual ClientObjectClass *Get_Avatar() { return(Find_Object(AvatarID)); }	// +0x28 0x726940 (D123)  // NAME 2: what it does
@@ -143,10 +144,10 @@ public:
 	bool Send_Packet(UnknownPacketBaseClass *packet);				// 0x728150  // NAME 2: what it does
 	void Unknown_728180();								// 0x728180
 	void Debug_Dump_Texture_Data();						// 0x7281D0 (S: 'Debug_Dump_Texture_Data - not yet implemented')
-	bool Unknown_728300();								// 0x728300: Get_Ship()'s 0x6FFE90
-	int Unknown_728330();								// 0x728330: Get_Ship()'s 0x6FFF00 (FAIL_IF l.419)
-	int Unknown_728370();								// 0x728370: Get_Ship()'s 0x6FFF50 (FAIL_IF l.427)
-	int Unknown_7283B0();								// 0x7283B0: Get_Ship()'s aux data +0x39C4 (FAIL_IF l.435)
+	bool Is_Guilded();								// 0x728300: Get_Ship()'s 0x6FFE90  // NAME 5 thunk probable; was Unknown_728300
+	const char *Get_Guild_Name();						// 0x728330: Get_Ship()'s 0x6FFF00 (FAIL_IF l.419)  // NAME 5 thunk probable; was Unknown_728330
+	GuildRankType Get_Guild_Rank();						// 0x728370: Get_Ship()'s 0x6FFF50 (FAIL_IF l.427)  // NAME 5 thunk probable; was Unknown_728370
+	const char *Get_Guild_Rank_Name();						// 0x7283B0: Get_Ship()'s aux data +0x39C4, GuildRankName (FAIL_IF l.435)  // NAME 5 thunk probable; was Unknown_7283B0
 	bool Unknown_7283F0();								// 0x7283F0: Get_Ship()'s 0x700400 (FAIL_IF l.443)
 	bool Get_Objects_Changed();							// 0x728430: reads and clears ObjectsChanged  // NAME 2: what it does
 

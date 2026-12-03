@@ -89,10 +89,10 @@
 
 
 
-// What the software mouse holds at +0x2C (0x612430: its +0x10 is 2 when a shortcut is let go)
-class UIScutMouseUnknown2CClass { public: char Unknown00[0x10]; int Unknown10; };	// NAME 1: neutral (D10)
-// The software mouse (SpaceClientClass +0x1274; the view's slot +0x44), as far as the shortcut bars use it
-class UIScutMouseClass { public: char Unknown00[0x28]; int NestingCount; UIScutMouseUnknown2CClass *Unknown2C; };	// NAME 3 agree qwen+sonnet [NestingCount, UIScutMouseClass 1 neutral, Unknown00 1 neutral, Unknown2C 1 neutral]; was Unknown28: neutral (D10): +0x28 a nesting count (0x6120E0)
+#include "smouse.h"	// LoginUnknown18Class: the software mouse (SpaceClientClass +0x1274; the view's slot +0x44)
+#include "drag_mouse.h"	// SMouseDragClass: the mouse's DragObject (+0x2C; 0x612430 reads its State)
+
+
 
 // The bank toggle of a bar (0x70 bytes, table 0xAF7490; constructor 0x6125B0, destructor 0x612740): its group models
 class UIScutBankGadgetClass : public ButtonGadgetClass	// NAME 2: its 'bank_%d' model
@@ -800,7 +800,7 @@ bool UIScutBarClass::On_Key(int key)
 	if (view->Client == NULL) return(true);
 	SpaceClientClass *sclient = (SpaceClientClass *)((ClientClass *)view->Client)->As_Space_Client();
 	if (sclient == NULL) return(true);
-	UIScutMouseClass *mouse = (UIScutMouseClass *)Get_Owner()->View->Unknown_44();
+	LoginUnknown18Class *mouse = Get_Owner()->View->Unknown_44();  // NAME 2 builder: the software mouse (the view's slot +0x44)
 	G_ASSERT(mouse);
 	if (key >= FirstId && key < FirstId + NUM_SHORTCUT_BUTTONS) {
 		int index = key - FirstId;
@@ -902,12 +902,12 @@ void UIScutBarClass::Unknown_612430()
 	}
 	if (ActiveShortcut) {
 		G_ASSERT(ActiveShortcut->Owner == this);
-		UIScutMouseClass *mouse = (UIScutMouseClass *)Get_Owner()->View->Unknown_44();
+		LoginUnknown18Class *mouse = Get_Owner()->View->Unknown_44();  // NAME 2 builder: the software mouse (the view's slot +0x44)
 
 		G_ASSERT(mouse);
-		if (mouse->Unknown2C == NULL) {
+		if (mouse->DragObject == NULL) {
 			ActiveShortcut = NULL;
-		} else if (mouse->Unknown2C->Unknown10 == 2) {
+		} else if (mouse->DragObject->State == 2) {
 			Set_Shortcut(NULL, ActiveShortcut->ButtonIndex, CURRENT_GROUP, true);
 			ActiveShortcut = NULL;
 		}
@@ -923,7 +923,7 @@ void UIScutBarClass::Set_Active_Shortcut(UIScutProxyGadgetClass *gadget)
 
 void UIScutBarClass::Unknown_00(ObserverSubjectClass *subject, void *event)
 {
-	if (subject == Mesh && ((UIProcessClass *)((int *)event)[0])->Id == (int)this && ((int *)event)[1] == 3) {
+	if (subject == Mesh && ((UIProcEventStruct *)event)->Proc->Id == (int)this && ((UIProcEventStruct *)event)->Event == 3) {
 		Mesh->Peek_Object()->Set_Sub_Object_Transforms_Dirty(true);
 		for (int lp = 0; lp < NUM_SHORTCUT_BUTTONS; lp++) {
 			ProxyButtons[lp]->Set_Target((RenderObjGadgetClass *)Shortcuts[Group][lp]);

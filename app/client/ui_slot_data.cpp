@@ -73,12 +73,12 @@
 
 #include "..\shared\ro_funcs.h"	// Unknown_496AE0 (ro_funcs.cpp)
 
-// What a button's render's slot +0x18 answers, as 0x62F620 writes it
-struct SlotDataRenderUnknown18Struct	// NAME 1: neutral (D10)
-{
-	char Unknown00[0x44];
-	std::string Unknown44;								// +0x44  // NAME 1: neutral (D10)
-};
+#include "inv_render.h"	// InventoryRenderClass: what a button's render's slot +0x18 answers (itself), its Unknown44 (+0x44) as 0x62F620 writes it
+// (the stand-in SlotDataRenderUnknown18Struct went, 2026-12-02; blank lines keep the asserts' __LINE__ values)
+
+
+
+
 
 // 0x62DD20
 SlotDataInterface::SlotDataInterface(UIViewClass *view, SceneClass *scene) :	// NAME 1 neutral [view 1, scene 2]: the header's
@@ -703,7 +703,7 @@ SlotDataGadget *SlotDataInterface::Unknown_AC(RenderObjClass *robj, const int *s
 
 	FAIL_IF(!slot_render) return(NULL);
 	int index = Buttons.size();
-	SlotDataGadget *bttn = new SlotDataGadget((SlotDataIFaceClass *)this, slot_render);
+	SlotDataGadget *bttn = new SlotDataGadget(this, slot_render);	// NAME 5 assert: the FAIL_IF '!bttn'
 	slot_render->Release_Ref();
 
 
@@ -842,7 +842,7 @@ void SlotDataInterface::Unknown_62F620(const char *name)
 	for (int i = 0; i < count; i++) {
 		SlotDataGadget *gadget = Buttons[i];
 		if (gadget && gadget->SlotRender) {
-			SlotDataRenderUnknown18Struct *data = (SlotDataRenderUnknown18Struct *)gadget->SlotRender->Unknown_18();
+			InventoryRenderClass *data = (InventoryRenderClass *)gadget->SlotRender->Unknown_18();	// NAME 1 neutral: the render as its InventoryRenderClass (slot +0x18), or 0
 			if (data) {
 				data->Unknown44 = name;
 			}

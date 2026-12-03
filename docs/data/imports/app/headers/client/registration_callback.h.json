@@ -1,0 +1,4 @@
+{
+ "copy": "reconstructed",
+ "description": "RECONSTRUCTED: RegistrationCallbackClass, split from unknown_7cef30.h so the download object 0x7E1E40 includes it without <vector> (0x7E1F10's EH frame). File PROVISIONAL (D137)"
+}

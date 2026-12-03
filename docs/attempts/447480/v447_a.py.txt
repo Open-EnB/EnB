@@ -1,0 +1,40 @@
+HYPOTHESIS = ("0x447480: tonight's lever (c), one conditional expression in place of the if around the last test: "
+              "return (test) ? result : Seek(vehicle, target) gives one return copy that both tests reach, "
+              "as the client's shared return block at 0x447516 (it reloads result.Z, ours forwards edx into a second copy)")
+FILE = 'app/shared/unknown_445740.cpp'
+SYMBOL = ''
+ADDRESS = 0x447480
+OLD = ("\tresult = Avoid_Collisions(vehicle, proxim);\n"
+       "\tif (result.Length2() > 0.0001f) {\n"
+       "\t\treturn result;\n"
+       "\t}\n"
+       "\tresult = Seek(vehicle, target);\n"
+       "\treturn result;\n"
+       "}\n\n// 0x447690\n")
+TAIL = "}\n\n// 0x447690\n"
+def body(lines):
+    # keep the line count: pad with blank lines to the old 6 lines
+    lines = list(lines)
+    while len(lines) < 6:
+        lines.append("")
+    return "".join(l + "\n" for l in lines) + TAIL
+FORMS = {
+    'tern_ret': [(OLD, body(["\tresult = Avoid_Collisions(vehicle, proxim);",
+                             "\treturn (result.Length2() > 0.0001f) ? result : Seek(vehicle, target);"]))],
+    'tern_assign': [(OLD, body(["\tresult = Avoid_Collisions(vehicle, proxim);",
+                                "\tresult = (result.Length2() > 0.0001f) ? result : Seek(vehicle, target);",
+                                "\treturn result;"]))],
+    'tern_le': [(OLD, body(["\tresult = Avoid_Collisions(vehicle, proxim);",
+                            "\treturn (result.Length2() <= 0.0001f) ? Seek(vehicle, target) : result;"]))],
+    'tern_if_le': [(OLD, body(["\tresult = Avoid_Collisions(vehicle, proxim);",
+                               "\tif (result.Length2() <= 0.0001f) {",
+                               "\t\tresult = Seek(vehicle, target);",
+                               "\t}",
+                               "\treturn result;"]))],
+    'sep_local': [(OLD, body(["\tVector3 avoid;",
+                              "\tavoid = Avoid_Collisions(vehicle, proxim);",
+                              "\tif (avoid.Length2() > 0.0001f) {",
+                              "\t\treturn avoid;",
+                              "\t}",
+                              "\treturn Seek(vehicle, target);"]))],
+}

@@ -38,12 +38,12 @@ inline void CharacterViewClass::Unknown_Inline_Platform()
 	ViewRObjs[4]->Control_Bone(bone, platform, false);
 }
 
-// The environment maps +0x3A4 read through an inline accessor: the avatars' constructor calls then load and push
-// it before 'this' is set, as the client does (CV2: a plain member read schedules both loads first, 0.79)
-static inline EnvMapManagerClass *Unknown_Inline_Env_Maps(CharacterViewClass *view)
-{
-	return view->EnvironmentMapManager;
-}
+// The environment maps +0x3A4 read through the inline Peek_Environment_Map_Manager: the avatars' constructor calls
+// then load and push it before 'this' is set, as the client does (CV2: a plain member read schedules both loads
+// first, 0.79)
+
+
+
 
 
 
@@ -139,7 +139,7 @@ CharacterViewClass::CharacterViewClass(LoginTaskClass *task, int mode) :
 	// +0x4C: the camera's own constructor (0, 0, 0; 0, 0, 0; 45)
 
 
-	Unknown068(NULL),
+	SceneCamera(NULL),
 	Unknown06C(NULL),
 	Unknown070(NULL),
 	Unknown074(NULL),
@@ -207,11 +207,11 @@ void CharacterViewClass::Init()
 
 	Unknown06C = new SimpleSceneClass;
 	Unknown06C->Set_Ambient_Light(Vector3(0.0f, 0.0f, 0.0f));
-	Unknown068 = new CameraClass;
-	Unknown070 = new LayerClass(Unknown06C, Unknown068, false, false, Vector3(0.0f, 0.0f, 0.0f));
-	Unknown068->Set_Depth_Range(0.5f, 1.0f);
-	Unknown068->Set_View_Plane(DEG_TO_RADF(45.0f), -1.0f);
-	Unknown068->Set_Clip_Planes(1.0f, 1000.0f);
+	SceneCamera = new CameraClass;
+	Unknown070 = new LayerClass(Unknown06C, SceneCamera, false, false, Vector3(0.0f, 0.0f, 0.0f));
+	SceneCamera->Set_Depth_Range(0.5f, 1.0f);
+	SceneCamera->Set_View_Plane(DEG_TO_RADF(45.0f), -1.0f);
+	SceneCamera->Set_Clip_Planes(1.0f, 1000.0f);
 
 	Unknown074 = new LayerClass(Unknown1C, Unknown20.Peek(), false, false, Vector3(0.0f, 0.0f, 0.0f));
 	Unknown1C->Set_Ambient_Light(Vector3(1.0f, 1.0f, 1.0f));
@@ -321,7 +321,7 @@ void CharacterViewClass::Shutdown()
 	Unknown_67A300();
 	UIViewClass::Shutdown();
 	if (Unknown06C) { Unknown06C->Release_Ref(); Unknown06C = NULL; }
-	if (Unknown068) { Unknown068->Release_Ref(); Unknown068 = NULL; }
+	if (SceneCamera) { SceneCamera->Release_Ref(); SceneCamera = NULL; }
 	if (BackdropScene) { BackdropScene->Release_Ref(); BackdropScene = NULL; }
 	if (BackdropCamera) { BackdropCamera->Release_Ref(); BackdropCamera = NULL; }
 	if (Unknown084) { Unknown084->Release_Ref(); Unknown084 = NULL; }
@@ -365,7 +365,7 @@ int CharacterViewClass::Render(bool on)
 {
 	Unknown_67CBD0();
 
-	Matrix3D tm = Unknown068->Get_Transform();
+	Matrix3D tm = SceneCamera->Get_Transform();	// NAME 2 builder: the camera's transform
 	tm.Rotate_X(-WWMATH_PI / 2.0f);
 	tm.Rotate_Z(WWMATH_PI / 2.0f);
 	SoundLibrary::Set_Listener_Transform(tm);
@@ -429,20 +429,20 @@ int CharacterViewClass::Render(bool on)
 		camera.Translate_X(Camera.Position.X);
 		camera.Translate_Y(Camera.Position.Y);
 		camera.Translate_Z(Camera.Position.Z);
-		Unknown068->Set_Transform(camera);
+		SceneCamera->Set_Transform(camera);
 	}
 
 	WW3D::Begin_Render(on, true, Vector3(0.0f, 0.0f, 0.0f));
 	PredictiveLODOptimizerClass::Clear();
 	BackdropScene->Visibility_Check(BackdropCamera);
-	Unknown06C->Visibility_Check(Unknown068);
+	Unknown06C->Visibility_Check(SceneCamera);
 	Unknown084->Visibility_Check(Unknown080);
 	Unknown1C->Visibility_Check(Unknown20.Peek());
 	Unknown24->Visibility_Check(Unknown28);
 	DazzleRenderObjClass::Set_Current_Dazzle_Layer(Unknown230);
 	WW3D::Render(BackdropScene, BackdropCamera, false, false, Vector3(0.0f, 0.0f, 0.0f));
-	WW3D::Render(Unknown06C, Unknown068, false, false, Vector3(0.0f, 0.0f, 0.0f));
-	Unknown230->Render(Unknown068);
+	WW3D::Render(Unknown06C, SceneCamera, false, false, Vector3(0.0f, 0.0f, 0.0f));
+	Unknown230->Render(SceneCamera);
 	WW3D::Render(Unknown084, Unknown080, false, false, Vector3(0.0f, 0.0f, 0.0f));
 	((InterfaceSceneClass *)Unknown1C)->Render_With_PIP_Scenes(Unknown20);
 	WW3D::Render(Unknown24, Unknown28, false, false, Vector3(0.0f, 0.0f, 0.0f));
@@ -479,7 +479,7 @@ void CharacterViewClass::Unknown_67A290(const Vector3 &position, const Vector3 &
 	Camera.Position = position;
 	Camera.Rotation = rotation;
 	Camera.Fov = fov;
-	Unknown068->Set_View_Plane(DEG_TO_RAD(fov), -1.0f);
+	SceneCamera->Set_View_Plane(DEG_TO_RAD(fov), -1.0f);
 }
 
 // 0x67A300
@@ -533,17 +533,17 @@ void CharacterViewClass::Unknown_67A3F0()
 
 
 
-// 0x67A440 (the environment maps read through Unknown_Inline_Env_Maps: this in esi, the copy in edi, as the
+// 0x67A440 (the environment maps read through Peek_Environment_Map_Manager: this in esi, the copy in edi, as the
 // client has them; CV2)
 void CharacterViewClass::Unknown_67A440(AvatarDescriptionClass *desc, bool copy)
 {
 	if (AvatarRObj == NULL) {
 		if (copy) {
 			AvatarDescriptionClass *fresh = new AvatarDescriptionClass(desc->Race, desc->Profession, desc->Gender);
-			AvatarRObj = new AvatarClass(fresh, 1, 1, Unknown_Inline_Env_Maps(this));
+			AvatarRObj = new AvatarClass(fresh, 1, 1, Peek_Environment_Map_Manager());
 			delete fresh;
 		} else {
-			AvatarRObj = new AvatarClass(desc, 1, 1, Unknown_Inline_Env_Maps(this));
+			AvatarRObj = new AvatarClass(desc, 1, 1, Peek_Environment_Map_Manager());
 		}
 		G_ASSERT(AvatarRObj);
 		if (AvatarRObj) {
@@ -1252,8 +1252,8 @@ void CharacterViewClass::Unknown_67BF20()
 			female->Body_Weight[0] = 0.5f;
 			male->Body_Weight[2] = 0.25f;
 			female->Body_Weight[1] = 0.25f;
-			AvatarCache[i][j][0] = new AvatarClass(male, 1, 0, Unknown_Inline_Env_Maps(this));
-			AvatarCache[i][j][1] = new AvatarClass(female, 1, 0, Unknown_Inline_Env_Maps(this));
+			AvatarCache[i][j][0] = new AvatarClass(male, 1, 0, Peek_Environment_Map_Manager());
+			AvatarCache[i][j][1] = new AvatarClass(female, 1, 0, Peek_Environment_Map_Manager());
 			delete male;
 			delete female;
 		}

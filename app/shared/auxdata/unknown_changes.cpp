@@ -37,7 +37,7 @@ class ScanVisitorClass : public DeltaVisitorClass  // NAME 3 agree qwen+sonnet; 
 {
 public:
 	ScanVisitorClass(ChangeEntryClass *entry) : Entry(entry) {}
-	virtual void Visit(DeltaContainer *delta);			// NOT EXACT 0x4ABB80 (D64): not byte-exact (attempts.py show 0x4ABB80)  // NAME 2 builder [delta 2]: the visitor's slot for a container
+	virtual void Visit(DeltaContainer *delta);			// 0x4ABB80  // NAME 2 builder [delta 2]: the visitor's slot for a container
 	virtual void Visit(DeltaItem *delta);						// 0x4ABCA0
 
 	ChangeEntryClass *Entry;			// +0x04 the visited field's  // NAME 2: describes what it does
@@ -179,7 +179,7 @@ void ScanVisitorClass::Visit(DeltaContainer *delta)
 {
 	ChangeEntryClass *entry = Entry;
 	if (entry->Stamp != delta->ChangeState) {
-		Entry = entry->FirstChild;
+		Entry = Entry->FirstChild;
 		int count = delta->Children.size();
 		for (int i = 0; i < count; i++) {
 			if (Entry->Included) {
@@ -189,7 +189,7 @@ void ScanVisitorClass::Visit(DeltaContainer *delta)
 			Entry = Entry->Next;
 		}
 		Entry = entry;
-		entry->Stamp = delta->ChangeState;
+		Entry->Stamp = delta->ChangeState;
 	}
 	ChangeEntryClass *current = Entry;
 	if (current->Dirty) {

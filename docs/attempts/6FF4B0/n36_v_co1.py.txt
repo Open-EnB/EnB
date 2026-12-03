@@ -1,0 +1,30 @@
+HYPOTHESIS = ('N36 batch 1 (0x6FF4B0): N29 / N32 lever: a file-end #pragma inline_depth(N) (template expansions take '
+              'the file-end depth), alone at N = 2..6, and at N = 3..5 with one extra codeless template layer on the '
+              'type-1 arm\'s two lookups (Get_Name -> Sel -> Valid_F -> layer -> Find_Field -> Cast) so only those '
+              'Casts pass the depth, as the client calls them')
+FILE = 'app/client/co.cpp'
+SYMBOL = ''
+ADDRESS = 0x6FF4B0
+
+END = 'CO_PAD_40 };\t// NAME 1: a build aid (HX1)\n'
+VALID = ('static __forceinline DeltaString *Unknown_Valid_F(DeltaContainer *root, const AuxDataName &name) { DeltaString *t = '
+         'Unknown_Find_Field<DeltaString>(root, name); if (t && t->Is_Valid()) return(t); return(NULL); }')
+LAYER = (' template<class C> inline C *Unknown_Find_Field_L(DeltaContainer *root, const AuxDataName &name) { return(Unknown_Find_Field<C>(root, name)); }'
+         ' static __forceinline DeltaString *Unknown_Valid_L(DeltaContainer *root, const AuxDataName &name) { DeltaString *t = '
+         'Unknown_Find_Field_L<DeltaString>(root, name); if (t && t->Is_Valid()) return(t); return(NULL); }')
+C1A = 't = Unknown_Valid_F((DeltaContainer *)o->AuxData, o2);'
+C1B = 't = Unknown_Valid_F((DeltaContainer *)o->AuxData, n2);'
+
+
+def depth(n):
+    return (END, END + '#pragma inline_depth(%d)\n' % n)
+
+
+FORMS = {}
+for n in range(2, 7):
+    FORMS['end_d%d' % n] = [depth(n)]
+for n in (3, 4, 5):
+    FORMS['lay_d%d' % n] = [(VALID, VALID + LAYER), (C1A, C1A.replace('_F(', '_L(')),
+                            (C1B, C1B.replace('_F(', '_L(')), depth(n)]
+    FORMS['lay1_d%d' % n] = [(VALID, VALID + LAYER), (C1A, C1A.replace('_F(', '_L(')), depth(n)]
+FORMS['lay_only'] = [(VALID, VALID + LAYER), (C1A, C1A.replace('_F(', '_L(')), (C1B, C1B.replace('_F(', '_L('))]

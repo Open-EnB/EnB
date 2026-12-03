@@ -61,7 +61,7 @@ InvTradeRenderClass::~InvTradeRenderClass()
 
 
 
-// NOT EXACT: 0x68FE10, 26 rows: register and block order (the item's name arm sits after the function's last jump in the client)
+// (the counter through SlotDataClass::Get_Client(); the item's G_ASSERT before the name ternary: one test, the item arm out of line)
 // 0x68FE10
 void InvTradeRenderClass::Update_Render(bool force)
 {
@@ -89,7 +89,7 @@ void InvTradeRenderClass::Update_Render(bool force)
 		if (OwnedTextValue) {
 			int slots = 0;
 			int owned = 0;
-			PDAInterface *counter = Peek_Inv_Data()->Client->PDAWindow;	// NAME 1 [counter]: neutral
+			PDAInterface *counter = Peek_Inv_Data()->Get_Client()->PDAWindow;	// NAME 1 [counter]: neutral
 			counter->Unknown_695E10(data->Get_Item_Template_ID(slot), &owned, &slots);
 			if (slots > 1) {
 				OwnedTextValue->Set_Text(0, "Owned: %d in %d slots", owned, slots);
@@ -112,7 +112,7 @@ void InvTradeRenderClass::Update_Render(bool force)
 
 
 			ItemTemplateClass *item = data->Get_Item(slot, true);	// NAME 2 builder
-			name = !item ? (G_ASSERT(item), std::string("Item Unknown")) : item->Name;
+			G_ASSERT(item); name = item ? item->Name : std::string("Item Unknown");
 			DescriptionGroup->Unknown_6D0A70(DescriptionTextName.c_str(), name.c_str());
 			DescriptionGroup->Unknown_6D0A70(DescriptionBodyName.c_str(), " ");
 		}

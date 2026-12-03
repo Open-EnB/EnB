@@ -296,7 +296,7 @@ void StarbaseLightInterface::Activate()
 	if (!Active) {
 		ChatPanelUIBase::Activate();
 		UnknownE0 = 0;
-		Starbase = (StarbaseInterface *)((StarbaseViewClass *)Client->As_Space_Client()->StarbaseView)->Get_Starbase().Peek();
+		Starbase = (StarbaseInterface *)Client->As_Space_Client()->StarbaseView->Get_Starbase().Peek();
 		Starbase->Unknown_640D80(&UnknownE4, &UnknownE8, &RoomIndex);
 		Read_Lights();
 		Unknown_6474C0(0);

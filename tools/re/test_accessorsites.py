@@ -1,0 +1,83 @@
+"""accessorsites.py's function mode on a synthetic tree: python -m unittest tools.re.test_accessorsites (or run this file)."""
+import io
+import os
+import shutil
+import sys
+import tempfile
+import unittest
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import accessorsites as A  # noqa: E402
+
+HEADER = """class FooClass {
+public:
+\tint Get_Count(void) { return(Count); }
+\tvirtual int Get_Size(void) { return(Size); }
+\tint Count;
+\tint Size;
+};
+"""
+
+SOURCE = """#include "foo.h"
+
+// 0x401000 calls 0x402000 twice (a mention, no anchor)
+int Caller(FooClass *f)
+{
+\treturn(f->Count);
+}
+
+// 0x402000 (NOT EXACT: register)
+int Callee(FooClass *f, int n)
+{
+\tif (f->Count > n) {
+\t\treturn(f->Size);
+\t}
+\tf->Count = n;
+\treturn(0);
+}
+
+int Third(FooClass *f) { return(f->Count + 1); }\t// 0x403000
+"""
+
+
+class FunctionMode(unittest.TestCase):
+    def setUp(self):
+        self.root = tempfile.mkdtemp()
+        os.makedirs(os.path.join(self.root, 'app'))
+        io.open(os.path.join(self.root, 'app', 'foo.h'), 'w', newline='\n').write(HEADER)
+        io.open(os.path.join(self.root, 'app', 'foo.cpp'), 'w', newline='\n').write(SOURCE)
+        self.ix = A.build_index(self.root)
+
+    def tearDown(self):
+        shutil.rmtree(self.root, ignore_errors=True)
+
+    def sites(self, target):
+        found = A.locate(self.root, target)
+        self.assertEqual(len(found), 1)
+        path, name, d = found[0]
+        text = A.read(os.path.join(self.root, path))
+        s = A.strip(text)
+        return name, A.reads(self.ix, path, text, s, d[0], d[2], d[3], None)
+
+    def test_address_comment_led(self):
+        # the comment led by 0x402000 anchors Callee, not Caller's mention; the virtual accessor and the store are no site
+        name, sites = self.sites('0x402000')
+        self.assertEqual(name, 'Callee')
+        self.assertEqual([(x[3], [a[1] for a in x[5]]) for x in sites], [('Count', ['Get_Count'])])
+
+    def test_address_on_head_line(self):
+        name, sites = self.sites('403000')
+        self.assertEqual(name, 'Third')
+        self.assertEqual(len(sites), 1)
+
+    def test_name(self):
+        name, sites = self.sites('Caller')
+        self.assertEqual(name, 'Caller')
+        self.assertEqual([(x[2], x[3]) for x in sites], [('FooClass', 'Count')])
+
+    def test_missing(self):
+        self.assertEqual(A.locate(self.root, '0x404000'), [])
+
+
+if __name__ == '__main__':
+    unittest.main()

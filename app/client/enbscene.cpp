@@ -167,7 +167,7 @@ static void Set_Emitter_Color(RenderObjClass *obj, const Vector3 &color)
 }
 
 // @0x75F8B0
-// NOT EXACT: field-offset (explain.py; 0.78): the client addresses the projector lists' heads from the manager (+0x60 / +0x64, +0x48 / +0x4C), ours from the list (add 0x5C, +4 / +8), and copies the camera's transform in another order
+// the iterators from the manager's Get_*_Projector_Iterator (by value, Renegade's): its List never held, the heads read from the manager
 void ENBSceneClass::Apply_Projectors(CameraClass * camera)
 {
 	if (ProjectionManager != NULL) {
@@ -175,14 +175,14 @@ void ENBSceneClass::Apply_Projectors(CameraClass * camera)
 		if (Land != NULL) {
 			Land->Clear_Projectors();
 			Matrix3D tm = camera->Get_Transform();
-			TexProjListIterator dynamic_it(&ProjectionManager->DynamicProjectorList);
+			TexProjListIterator dynamic_it = ProjectionManager->Get_Dynamic_Projector_Iterator();	// NAME 2 builder
 			for (; !dynamic_it.Is_Done(); dynamic_it.Next()) {
 				TexProjectClass *projector = dynamic_it.Peek_Obj();
 				projector->Pre_Render_Update(tm);
 				RefCountPtr<TexProjectClass> ptr = Create_Peek(projector);
 				Land->Add_Projector(ptr);
 			}
-			TexProjListIterator static_it(&ProjectionManager->StaticProjectorList);
+			TexProjListIterator static_it = ProjectionManager->Get_Static_Projector_Iterator();	// NAME 2 builder
 			for (; !static_it.Is_Done(); static_it.Next()) {
 				TexProjectClass *projector = static_it.Peek_Obj();
 				projector->Pre_Render_Update(tm);

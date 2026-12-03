@@ -66,15 +66,15 @@ RadarDataClass::RadarDataClass(ClientObjectClass *co) :
 	ClientObjectDataClass(co),
 	State(0),
 	Color(0.0f, 0.5f, 1.0f),
-	Unknown78(false)
+	GroupMember(false)
 {
 
 
 	G_ASSERT(co);
-	Unknown_7BB960();
+	Update_Gutter_Colors();
 	Unknown_4F7EF0().Add(co, this, &RadarDataClass::On_Relationship_Changed, PlayerObjectRelationshipChangeEvent());
-	Unknown_4F7EF0().Add(co, this, &RadarDataClass::Unknown_7BBC00, ClientGroupEvent());
-	Unknown_7BB910();
+	Unknown_4F7EF0().Add(co, this, &RadarDataClass::On_Group_Changed, ClientGroupEvent());
+	Update_Group_Member();
 	Update_Color();
 }
 
@@ -82,17 +82,17 @@ RadarDataClass::RadarDataClass(ClientObjectClass *co) :
 RadarDataClass::~RadarDataClass()
 {
 	Unknown_4F7EF0().Remove(ClientObject, this, &RadarDataClass::On_Relationship_Changed, PlayerObjectRelationshipChangeEvent());
-	Unknown_4F7EF0().Remove(ClientObject, this, &RadarDataClass::Unknown_7BBC00, ClientGroupEvent());
+	Unknown_4F7EF0().Remove(ClientObject, this, &RadarDataClass::On_Group_Changed, ClientGroupEvent());
 }
 
-// NOT EXACT: block layout (case 1 owns a copy of the blink tail: generated between case 1 and case 0 it gives case 0's copies the client's registers and the client's layout, case 2, case 1, tail, case 0; the client has one tail, case 0's JumpStart cross-jumping into case 1's last store, where VC6 keeps our two copies apart)
+// NOT EXACT: block layout (case 1 owns a copy of the blink tail: generated between case 1 and case 0 it gives case 0's copies the client's registers and the client's layout, case 2, case 1, tail, case 0; the client has one tail, case 0's JumpStart cross-jumping into case 1's last store, where VC6 keeps our two copies apart; the post-switch copy as one conditional expression: 47 -> 44, N39)
 // @0x7BB570
 void RadarDataClass::Update_Color()
 {
 	ClientObjectClass *co = Peek_Client_Object();
 	SpaceClientClass *client = Peek_Space_Client();
 	if (client && co && client->Unknown_74D8B0(co)) {
-		Unknown_7BB960();
+		Update_Gutter_Colors();
 	}
 
 	GutterColorStruct color;
@@ -115,7 +115,7 @@ void RadarDataClass::Update_Color()
 			else Color = color.Color2;
 			return;
 		case 0:
-			if (Peek_Client_Object() && Peek_Client_Object()->Unknown_700860()) {
+			if (Peek_Client_Object() && Peek_Client_Object()->Is_Rescue_Beacon_Active()) {
 				GutterColorStruct c = Colors.JumpStart;
 				color = c;
 			} else {
@@ -124,8 +124,8 @@ void RadarDataClass::Update_Color()
 			}
 			break;
 	}
-	if ((int)(Get_Milliseconds() % 2000) > 1000) Color = color.Color1;
-	else Color = color.Color2;
+	Color = ((int)(Get_Milliseconds() % 2000) > 1000) ? color.Color1 : color.Color2;
+
 
 }
 
@@ -142,7 +142,7 @@ void RadarDataClass::Unknown_7BB8C0(int state)
 }
 
 // @0x7BB910
-void RadarDataClass::Unknown_7BB910()
+void RadarDataClass::Update_Group_Member()
 {
 	SpaceClientClass *client = Peek_Space_Client();
 
@@ -199,15 +199,15 @@ void RadarDataClass::Unknown_7BB910()
 
 
 	FAIL_IF(!client) return;
-	Unknown78 = Unknown_70BAC0(client, Peek_Client_Object());
+	GroupMember = Unknown_70BAC0(client, Peek_Client_Object());
 }
 
 // @0x7BB960
-void RadarDataClass::Unknown_7BB960()
+void RadarDataClass::Update_Gutter_Colors()
 {
 	SpaceClientClass *client = Peek_Space_Client();
 	FAIL_IF(!client) return;
-	Get_Unknown78(); Get_Unknown78(); Get_Unknown78(); Get_Unknown78(); Get_Unknown78(); Get_Unknown78(); Get_Unknown78(); Colors = Unknown_70B0A0(client, Peek_Client_Object());	// (no code: spends the budget that keeps 0x70AC60 out of line in 0x7BB1D0: 7 to 9 do)
+	Is_Group_Member(); Is_Group_Member(); Is_Group_Member(); Is_Group_Member(); Is_Group_Member(); Is_Group_Member(); Is_Group_Member(); Colors = Unknown_70B0A0(client, Peek_Client_Object());	// (no code: spends the budget that keeps 0x70AC60 out of line in 0x7BB1D0: 7 to 9 do)
 	Peek_Client()->ObjectsChanged = true;
 }
 
@@ -219,14 +219,14 @@ void RadarDataClass::On_Relationship_Changed(PlayerObjectRelationshipChangeEvent
 
 
 	FAIL_IF(object != Peek_Client_Object()) return;
-	Unknown_7BB960(); }
-// NOT EXACT: inline budget (the client calls GutterColorStruct::operator= 0x70AC60 for the last of the four, ours inlines all four)
+	Update_Gutter_Colors(); }
+// One dead Is_Group_Member() read after the Update_Gutter_Colors site (D272): the last GutterColorStruct copy goes out of line (0x70AC60) as the client calls it
 // @0x7BBC00
-void RadarDataClass::Unknown_7BBC00(ClientGroupEvent *event, ClientObjectClass *object)
+void RadarDataClass::On_Group_Changed(ClientGroupEvent *event, ClientObjectClass *object)
 {
 	FAIL_IF(object != Peek_Client_Object()) return;
-	Unknown_7BB960();
-	Unknown_7BB910();
+	Update_Gutter_Colors(); Is_Group_Member();
+	Update_Group_Member();
 }
 
 /*

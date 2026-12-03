@@ -614,7 +614,7 @@ void TextEditorGadget::Unknown_6732F0(float x, float y)
 	Edit->Set_Cursor_Position(length);
 	Update_Lines(false);
 }
-
+#include "sbaseview.h"	// StarbaseViewClass: SpaceClientClass::StarbaseView's type (0x6735A0)
 #pragma auto_inline(off)	// 0x6735A0 out of line: the client calls it from 0x672120
 // 0x6735A0: each arm tests its own view; VC6 merges the two equal tests into one and loads Client once before the branch
 // @0x6735A0
@@ -622,7 +622,7 @@ bool TextEditorGadget::Unknown_6735A0(float x, float y)
 {
 	if (Client) {
 		if (Client->Is_In_Space()) {
-			UIViewClass *view = Client->StarbaseView;	// NAME 2 builder: what it holds
+			StarbaseViewClass *view = Client->StarbaseView;	// NAME 2 builder: what it holds
 			if (view && view->Get_Unknown34() && view->Get_Unknown34()->Unknown_5898F0(x, y)) {
 				return true;
 			}

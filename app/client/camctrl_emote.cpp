@@ -71,7 +71,7 @@ void EmoteCameraControllerClass::Update_Camera_Position()
 		pos = ship_pos - dir * distance;
 	}
 	Unknown0C->Position = pos;
-	Unknown0C->Unknown14 = true;
+	Unknown0C->WorldUp = true;
 	Unknown0C->TargetID = Client->AvatarID;
 	Unknown0C->Start();
 }

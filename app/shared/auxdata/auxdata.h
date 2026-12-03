@@ -156,14 +156,12 @@ template<class C> C *Unknown_Find_Field(DeltaContainer *root, const AuxDataName 
 	return(t);
 }
 
-// A field under root that is set (+0x70), else NULL.
+// A field under root that is set (+0x70), else NULL. The flat if: the nested ifs with Is_Valid() send ui_manu 0x5B4B10's filter find out of line (KD); ui_experience.cpp keeps Is_Valid() at depth 2 under its inline_depth(2) with its own layer over the find.
 template<class C> inline C *Unknown_Find_Set_Field(DeltaContainer *root, const AuxDataName &name)	// NAME 1: neutral (D10)
 {
 	C *t = Unknown_Find_Field<C>(root, name);
-	if (t) {
-		if (t->ChangeState) {
-			return(t);
-		}
+	if (t && t->Is_Valid()) {
+		return(t);
 	}
 	return(NULL);
 }

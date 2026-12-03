@@ -72,9 +72,9 @@ public:
 	virtual bool Update_Viewport(const RefCountPtr<RenderObjClass> &vp);	// +0x10 0x7C0C80	// NAME 5 thunk confirmed [vp 2]; was Unknown_10
 	virtual void Unknown_14();							// +0x14 0x7C0D70
 	virtual GadgetClass *Unknown_18();					// +0x18 0x7C01C0 (news the 0x50-byte gadget 0x7B4700)
-	virtual void Unknown_1C(int arg);					// +0x1C 0x7C0240 (the next coordinates mode)  // NAME 1 [arg]: neutral
-	virtual void Unknown_20(int arg);					// +0x20 0x7C0260  // NAME 1 [arg]: neutral
-	virtual void Unknown_24(int arg);					// +0x24 0x7C0330 (the next label mode, and says so)  // NAME 1 [arg]: neutral
+	virtual void Unknown_1C(bool modified);					// +0x1C 0x7C0240 (the next coordinates mode)  // NAME 1 neutral [modified 2]: a different action per map (grid, coordinates mode); thunk misses; modified: ui_starmap.cpp's modifier keys held (Unknown_BE5F34 & 0x70)
+	virtual void Unknown_20(bool modified);					// +0x20 0x7C0260  // NAME 1 neutral [modified 2]: the starmap's re-centre, the galaxy map's reset; thunk misses; modified: ui_starmap.cpp's modifier keys held (Unknown_BE5F34 & 0x70)
+	virtual void Unknown_24(bool modified);					// +0x24 0x7C0330 (the next label mode, and says so)  // NAME 1 neutral [modified 2]: a different toggle per map (ShowAll, label mode); thunk misses; modified: ui_starmap.cpp's modifier keys held (Unknown_BE5F34 & 0x70)
 
 	void Unknown_7C0440(ClientObjectClass *hover, MouseTargeting *mouse_target);	// 0x7C0440 (FAIL_IF 'MouseTarget'; radar_system.cpp)  // NAME 2 [hover, mouse_target]: its G_ASSERT
 	void Update_Object(RadarSystemDataCacheClass *entry);	// 0x7C0620 (FAIL_IF '!sdata', '!co'; radar_system.cpp)  // NAME 3 agree qwen+sonnet [entry 2 builder]; was Unknown_7C0620: as the gutter's Update

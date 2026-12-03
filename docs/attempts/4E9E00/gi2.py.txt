@@ -1,0 +1,28 @@
+HYPOTHESIS = ('N18 batch 2 on 0x4E9E00: batch 1\'s in-class Instance() (the static in an inline holder accessor) credits the '
+              'atexit stub 0x4EA9E0 but sends the holder constructor out of line (one layer deeper): the dead size() / max_size() '
+              'counts re-swept under the new layer, and __forceinline on the holder constructor / Instance')
+FILE = 'app/shared/ini_manager.cpp'
+SYMBOL = 'INIManager::Get_INI'
+ADDRESS = 0x4E9E00
+
+CT = '\tINIManagerHolder() { Manager = Create_NEW(new INIManager); }\n'
+DT = '\t~INIManagerHolder() {}\n'
+ST = '\tstatic INIManagerHolder holder;\n'
+SET = ('\tini.Set(Create_Peek((DefinitionManagerClass<INIClass> *)holder.Manager.Peek()), name); name.size(); name.size(); '
+       'name.size(); name.size(); name.size(); name.size(); name.max_size(); name.max_size();\n')
+INST = '\t~INIManagerHolder() {} static INIManagerHolder &Instance() { static INIManagerHolder holder; return holder; }\n'
+FINST = '\t~INIManagerHolder() {} static __forceinline INIManagerHolder &Instance() { static INIManagerHolder holder; return holder; }\n'
+
+
+def setline(s, m):
+    return ('\tini.Set(Create_Peek((DefinitionManagerClass<INIClass> *)INIManagerHolder::Instance().Manager.Peek()), name); '
+            + 'name.size(); ' * s + 'name.max_size(); ' * m).rstrip() + '\n'
+
+
+FORMS = {}
+for s, m in [(0, 0), (1, 0), (2, 0), (3, 0), (4, 0), (6, 0), (6, 2), (8, 0), (8, 2), (10, 0), (0, 2)]:
+    FORMS['i_s%dm%d' % (s, m)] = [(DT, INST), (ST, '\t\n'), (SET, setline(s, m))]
+for s, m in [(0, 0), (6, 2)]:
+    FORMS['fc_s%dm%d' % (s, m)] = [(CT, '\t__forceinline INIManagerHolder() { Manager = Create_NEW(new INIManager); }\n'),
+                                   (DT, INST), (ST, '\t\n'), (SET, setline(s, m))]
+    FORMS['fi_s%dm%d' % (s, m)] = [(DT, FINST), (ST, '\t\n'), (SET, setline(s, m))]

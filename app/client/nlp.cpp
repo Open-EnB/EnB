@@ -457,17 +457,128 @@ int NLPClass::Unknown_78EEF0(const char *text, int len)
 
 // 0x78F050: the text into the stream's blocks: punctuation ends a phrase (1, its talk animation),
 // '/name' is a body animation (2) or a mood (0, *mood set), a lexicon phrase gets its context's gesture
-// NOT EXACT: functional for POC (D64), shape (a merged or split tail)
+// NOT EXACT: functional for POC (D64), shape (masked residue 60: the client lays the mood loop before the gesture arm; attempts.py show 0x78F050)
 void NLPClass::Unknown_78F050(const char *text, int len, NLPLexiconClass *lexicon, int *mood, ChatStreamClass *stream)
 {
 	if (text == NULL) {
 		Unknown_78E2F0("NLP error: null input!\n");
 		return;
 	}
-	if ((int)strlen(text) <= len) {
+	if (len >= (int)strlen(text)) {
 		len = strlen(text);
 	}
-	if (!Initialized || Lexicon == NULL) {
+	if (Initialized && Lexicon != NULL) {
+		int count = 0;	// NAME 2 builder
+		const char *end = text + len;	// NAME 2 builder
+		const char *start = text;	// NAME 2 builder
+		const char *p = text;	// NAME 2 builder
+		if (len > 0) {
+			do {
+				char c = *p;	// NAME 2 builder
+				if (c != '.' && c != '!' && c != '?' && c != ',') {
+					if (c == '/') {
+						const char *space = strchr(p, ' ');	// NAME 2 builder
+						int cmdlen = space ? (space - p) + 1 : strlen(p);	// NAME 2 builder
+						int n = cmdlen - 1;	// NAME 1 neutral: filler, the command name length copied (cmdlen - 1, at most 0x3F)
+						if (n >= 0x3F) {
+							n = 0x3F;
+						}
+						char name[64];	// NAME 2 builder
+						strncpy(name, p + 1, n);
+						name[n] = '\0';
+						if (name[n - 1] == ' ') {
+							name[n - 1] = '\0';
+						}
+						PersonalityClass::BAnimStruct *gesture = Personality->Find_BAnim(name);	// NAME 2 builder
+						int number;	// NAME 2 builder
+						if (gesture != NULL || (number = Personality->Get_Mood_Number(name)) >= 0) {
+							if (gesture != NULL) {
+								for (int i = 0; i < count; i++) {	// NAME 2 builder
+									if (start[i] != '\0' && start[i] != ' ') {
+										unsigned char animation = (unsigned char)Unknown_78EEF0(start, count); stream->Add_Block(1, animation, start, count);	// NAME 2 builder
+										break;
+									}
+								}
+								Unknown_78E2F0("NLP: Manual Gesture for action %s is ( %s ) \n", name, gesture->Tag);
+								Unknown_78E2F0("------------------------------------------------------\n");
+								stream->Add_Block(2, (unsigned char)gesture->AnimNumber, NULL, 0);
+								p += cmdlen; count = 0; start = p;
+							} else {
+								for (int i = 0; i < count; i++) {	// NAME 2 builder
+									if (start[i] != '\0' && start[i] != ' ') {
+										unsigned char animation = (unsigned char)Unknown_78EEF0(start, count); stream->Add_Block(1, animation, start, count);	// NAME 2 builder
+										break;
+									}
+								}
+								*mood = number;
+								Unknown_78E2F0("NLP: Changing Mood to ( %d ) \n", number);
+								Unknown_78E2F0("------------------------------------------------------\n");
+								stream->Add_Block(0, (unsigned char)*mood, NULL, 0);
+								p += cmdlen; count = 0; start = p;
+							}
+						} else { p += cmdlen; count += cmdlen; }
+					} else {
+						Unknown_NLPPhraseStruct *phrase = lexicon->Find_Phrase(p);	// NAME 2 builder
+						if (phrase != NULL) {
+							int n = strlen(phrase->Phrase);	// NAME 1 neutral: filler, the found phrase length
+							int context;	// NAME 2 builder
+							if (p == text) {
+								context = Unknown_78ED30(p + n, end) ? 0 : 3;
+							} else {
+								context = Unknown_78ED30(p + n, end) ? 1 : 2;
+							}
+							const char *tag = phrase->Context[context];	// NAME 2 builder
+							if (_stricmp(tag, "none") == 0 || Personality->Find_BAnim(tag) == NULL) {
+								Unknown_78E2F0("NLP: No Gesture for phrase in the context or Personality's body anim is missing.\n");
+								const char *next = Unknown_78ED30(p, end);	// NAME 2 builder
+								int m = next ? next - p : strlen(p);	// NAME 1 neutral: filler, the length to the next word
+								if (m != 0) {
+									count += m;
+									p += m;
+								}
+							} else {
+								p += n;
+								PersonalityClass::BAnimStruct *gesture = Personality->Find_BAnim(tag);	// NAME 2 builder
+								count += n;
+								if (count != 0) {
+									stream->Add_Block(1, (unsigned char)gesture->AnimNumber, start, count);
+								}
+								start = p;
+								count = 0;
+							}
+							Unknown_78E2F0("------------------------------------------------------\n");
+						} else {
+							const char *next = Unknown_78ED30(p, end);	// NAME 2 builder
+							int n = next ? next - p : strlen(p);	// NAME 1 neutral: filler, the length to the next word
+							if (n != 0) {
+								count += n;
+								p += n;
+							}
+						}
+					}
+				} else {
+					char *phrase = new char[count + 2];	// NAME 2 builder
+					strncpy(phrase, start, count);
+					phrase[count] = '\0';
+					strncat(phrase, p, 1);
+					if (count != 0) {
+						unsigned char animation = (unsigned char)Unknown_78EEF0(start, count);	// NAME 2 builder
+						count++;
+						stream->Add_Block(1, animation, phrase, count);
+					} else {
+						stream->Add_Block(1, 0, phrase, 1);
+					}
+					delete [] phrase;
+					p++;
+					count = 0;
+					start = p;
+				}
+			} while (p - text < len);
+			if (count != 0) {
+				unsigned char animation = (unsigned char)Unknown_78EEF0(start, count); stream->Add_Block(1, animation, start, count);	// NAME 2 builder
+			}
+		}
+	} else {
 		stream->Add_Block(1, 0, text, len);
 		if (!Initialized) {
 			Unknown_78E2F0("NLP error: not initialized!\n");
@@ -475,117 +586,6 @@ void NLPClass::Unknown_78F050(const char *text, int len, NLPLexiconClass *lexico
 		if (Lexicon == NULL) {
 			Unknown_78E2F0("NLP error: null lexicon!\n");
 		}
-		return;
-	}
-	int count = 0;
-	const char *end = text + len;
-	const char *start = text;
-	const char *p = text;
-	if (len <= 0) {
-		return;
-	}
-	do {
-		char c = *p;
-		if (c == '.' || c == '!' || c == '?' || c == ',') {
-			char *phrase = new char[count + 2];
-			strncpy(phrase, start, count);
-			phrase[count] = '\0';
-			strncat(phrase, p, 1);
-			if (count == 0) {
-				stream->Add_Block(1, 0, phrase, 1);
-			} else {
-				stream->Add_Block(1, (unsigned char)Unknown_78EEF0(start, count), phrase, count + 1);
-			}
-			delete [] phrase;
-			p++;
-			count = 0;
-			start = p;
-		} else if (c == '/') {
-			const char *space = strchr(p, ' ');
-			int cmdlen = space ? (space - p) + 1 : strlen(p);
-			int n = cmdlen - 1;
-			if (n >= 0x3F) {
-				n = 0x3F;
-			}
-			char name[64];
-			strncpy(name, p + 1, n);
-			name[n] = '\0';
-			if (name[n - 1] == ' ') {
-				name[n - 1] = '\0';
-			}
-			PersonalityClass::BAnimStruct *gesture = Personality->Find_BAnim(name);
-			if (gesture == NULL) {
-				int number = Personality->Get_Mood_Number(name);
-				if (number < 0) {
-					p += cmdlen;
-					count += cmdlen;
-					continue;
-				}
-				for (int i = 0; i < count; i++) {
-					if (start[i] != '\0' && start[i] != ' ') {
-						stream->Add_Block(1, (unsigned char)Unknown_78EEF0(start, count), start, count);
-						break;
-					}
-				}
-				*mood = number;
-				Unknown_78E2F0("NLP: Changing Mood to ( %d ) \n", number);
-				Unknown_78E2F0("------------------------------------------------------\n");
-				stream->Add_Block(0, (unsigned char)*mood, NULL, 0);
-			} else {
-				for (int i = 0; i < count; i++) {
-					if (start[i] != '\0' && start[i] != ' ') {
-						stream->Add_Block(1, (unsigned char)Unknown_78EEF0(start, count), start, count);
-						break;
-					}
-				}
-				Unknown_78E2F0("NLP: Manual Gesture for action %s is ( %s ) \n", name, gesture->Tag);
-				Unknown_78E2F0("------------------------------------------------------\n");
-				stream->Add_Block(2, (unsigned char)gesture->AnimNumber, NULL, 0);
-			}
-			p += cmdlen;
-			count = 0;
-			start = p;
-		} else {
-			Unknown_NLPPhraseStruct *phrase = lexicon->Find_Phrase(p);
-			if (phrase == NULL) {
-				const char *next = Unknown_78ED30(p, end);
-				int n = next ? next - p : strlen(p);
-				if (n != 0) {
-					count += n;
-					p += n;
-				}
-			} else {
-				int n = strlen(phrase->Phrase);
-				int context;
-				if (p == text) {
-					context = Unknown_78ED30(p + n, end) ? 0 : 3;
-				} else {
-					context = Unknown_78ED30(p + n, end) ? 1 : 2;
-				}
-				const char *tag = phrase->Context[context];
-				if (_stricmp(tag, "none") == 0 || Personality->Find_BAnim(tag) == NULL) {
-					Unknown_78E2F0("NLP: No Gesture for phrase in the context or Personality's body anim is missing.\n");
-					const char *next = Unknown_78ED30(p, end);
-					int m = next ? next - p : strlen(p);
-					if (m != 0) {
-						count += m;
-						p += m;
-					}
-				} else {
-					PersonalityClass::BAnimStruct *gesture = Personality->Find_BAnim(tag);
-					if (count + n != 0) {
-						stream->Add_Block(1, (unsigned char)gesture->AnimNumber, start, count + n);
-					}
-					count = 0;
-					p += n;
-					start = p;
-				}
-				Unknown_78E2F0("------------------------------------------------------\n");
-			}
-		}
-	} while (p - text < len);
-	if (count != 0) {
-		stream->Add_Block(1, (unsigned char)Unknown_78EEF0(start, count), start, count);
 	}
 }
 

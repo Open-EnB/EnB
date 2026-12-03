@@ -19,7 +19,7 @@
 #include "..\shared\auth_product.h"
 
 
-class UIGroupAvatarClass : public RefCountClass { public: char Unknown[0x1CC - sizeof(RefCountClass)]; char Name[1]; };	// NAME 1: neutral (D10): what SpaceClientClass 0x74C7B0 returns, as far as 0x595530 reads it (the name at +0x1CC)
+#include "avatar.h"	// AvatarClass: SpaceClientClass 0x74C7B0's avatar, whose Desc.First_Name (+0xF8 + 0xD4 = +0x1CC) 0x595530 shows
 // gadget.cpp's gadget and the buttons (gd_uimesh.h's ButtonGadgetClass: 0x675240 / 0x675310)
 #include "gadget.h"
 #include "gd_uimesh.h"
@@ -236,7 +236,7 @@ void UIGroupUnknownE8Class::Build_Formation_Model()
 		return;
 	}
 	DeltaGroupInfoClass *group = Unknown_Group_Find<DeltaGroupInfoClass>(aux, "GroupInfo");
-	if (group && group->ChangeState) { int formation = 0;	// NAME 2 builder [formation 2]
+	if (group && group->Is_Valid()) { int formation = 0;	// NAME 2 builder [formation 2]
 		if (group->Formation.Value) {
 			const char *name = group->FormationName.String;
 			if (!stricmp(name, "Slot Back")) {
@@ -1103,9 +1103,9 @@ void GroupInterface::Unknown_595530()
 			char name[32];
 			_snprintf(name, sizeof(name), "NAME%02d_TSI03A", index);
 			FontSys *text = TheFontManager->Get_Style(name, InterfaceMesh->Peek_Mesh_Object());
-			RefCountPtr<UIGroupAvatarClass> avatar = Create_NEW((UIGroupAvatarClass *)Client->As_Space_Client()->Unknown_74C7B0(member->ID));	// NAME 2 builder: holds Create_NEW((UIGroupAvatarClass *)Client->As_Space_Client()->Unknown_74C7B0(member->ID))
+			RefCountPtr<AvatarClass> avatar = Create_NEW(Client->As_Space_Client()->Unknown_74C7B0(member->ID));	// NAME 2 builder: the group member's avatar
 			if (avatar) {
-				text->Change_Text(avatar->Name, 0);
+				text->Change_Text(avatar->Desc.First_Name, 0);
 			} else {
 				text->Change_Text(member->Name.c_str(), 0);
 			}
@@ -1267,10 +1267,10 @@ void GroupInterface::Unknown_596770(bool arg)
 	DeltaGroupInfoClass *group;
 	if (arg) {
 		DeltaGroupInfoClass *t = Find_Aux<DeltaGroupInfoClass>(aux, "GroupInfo");
-		group = (t && t->ChangeState) ? t : NULL;
+		group = (t && t->Is_Valid()) ? t : NULL;
 	} else {
 		DeltaGroupInfoClass *t = Find_Aux<DeltaGroupInfoClass>(aux, "GroupInfo");
-		group = (t && t->ChangeState > DELTA_APPLIED) ? t : NULL;
+		group = (t && t->Is_Changed()) ? t : NULL;
 	}
 	if (group) {
 		int old_count = Members.size();
@@ -1387,7 +1387,7 @@ void GroupInterface::Unknown_596E20(const char *text, bool leader)
 		ClientObjectClass *avatar = Client->Get_Avatar();	// NAME 2 builder: holds Client->Get_Avatar()
 		FAIL_IF(!avatar) return;
 		AuxDataName owner("Owner"); DeltaString *d_name = Unknown_Find_Field<DeltaString>((DeltaContainer *)avatar->AuxData, owner);
-		if (d_name && !d_name->ChangeState) d_name = NULL;
+		if (d_name && !d_name->Is_Valid()) d_name = NULL;
 		FAIL_IF(!d_name) return;
 		const char *name = d_name->String;
 		const char *space = strchr(name, ' ');
@@ -1610,7 +1610,7 @@ bool GroupInterface::Unknown_5979A0()
 	DeltaContainer *aux = sclient->AuxData;
 	if (aux) {
 		DeltaGroupInfoClass *group = Unknown_Find_Field<DeltaGroupInfoClass>(aux, "GroupInfo");
-		if (group && group->ChangeState) {
+		if (group && group->Is_Valid()) {
 			if (stricmp(group->FormationName.String, "")) return(true); else return(false);
 		}
 	}
@@ -1628,7 +1628,7 @@ bool GroupInterface::Unknown_597A60()
 	DeltaContainer *aux = sclient->AuxData;
 	if (aux) {
 		DeltaGroupInfoClass *group = Unknown_Find_Field<DeltaGroupInfoClass>(aux, "GroupInfo");
-		if (group && group->ChangeState) {
+		if (group && group->Is_Valid()) {
 			if (group->Formation.Value) return(true); else return(false);
 		}
 	}
@@ -1737,9 +1737,9 @@ void GroupInterface::Unknown_597D10()
 
 // 0x597E40's GroupInfo lookups: auxdata.h's find, NULL unless set (+0x70); the dead Children.size() reads (6 / 4 / 3, D272) spend the
 // inline budget so A's two sites call the find out of line (0x5927E0) and B / C's sites rtti.h's cast (0x598D80) as the client
-template<class C> inline C *Unknown_Group_FieldA(DeltaContainer *root, const AuxDataName &name) { root->Children.size(); root->Children.size(); root->Children.size(); root->Children.size(); root->Children.size(); root->Children.size(); C *t = Unknown_Find_Field<C>(root, name); return((t && t->ChangeState) ? t : NULL); }  // NAME 1 neutral [root 2, name 2, t 1]: neutral (D10)
-template<class C> inline C *Unknown_Group_FieldB(DeltaContainer *root, const AuxDataName &name) { root->Children.size(); root->Children.size(); root->Children.size(); root->Children.size(); C *t = Unknown_Find_Field<C>(root, name); return((t && t->ChangeState) ? t : NULL); }  // NAME 1 neutral [root 2, name 2, t 1]: neutral (D10)
-template<class C> inline C *Unknown_Group_FieldC(DeltaContainer *root, const AuxDataName &name) { root->Children.size(); root->Children.size(); root->Children.size(); C *t = Unknown_Find_Field<C>(root, name); return((t && t->ChangeState) ? t : NULL); }  // NAME 1 neutral [root 2, name 2, t 1]: neutral (D10)
+template<class C> inline C *Unknown_Group_FieldA(DeltaContainer *root, const AuxDataName &name) { root->Children.size(); root->Children.size(); root->Children.size(); root->Children.size(); root->Children.size(); root->Children.size(); C *t = Unknown_Find_Field<C>(root, name); return((t && t->Is_Valid()) ? t : NULL); }  // NAME 1 neutral [root 2, name 2, t 1]: neutral (D10)
+template<class C> inline C *Unknown_Group_FieldB(DeltaContainer *root, const AuxDataName &name) { root->Children.size(); root->Children.size(); root->Children.size(); root->Children.size(); C *t = Unknown_Find_Field<C>(root, name); return((t && t->Is_Valid()) ? t : NULL); }  // NAME 1 neutral [root 2, name 2, t 1]: neutral (D10)
+template<class C> inline C *Unknown_Group_FieldC(DeltaContainer *root, const AuxDataName &name) { root->Children.size(); root->Children.size(); root->Children.size(); C *t = Unknown_Find_Field<C>(root, name); return((t && t->Is_Valid()) ? t : NULL); }  // NAME 1 neutral [root 2, name 2, t 1]: neutral (D10)
 
 
 
@@ -1855,7 +1855,7 @@ void GroupInterface::Unknown_5982A0(int avatar_id)
 	}
 }
 
-template<class C> inline C *Unknown_Group_Find_Set(DeltaContainer *root, const AuxDataName &name) { root->Children.size(); C *t = Unknown_Find_Field<C>(root, name); return((t && t->ChangeState) ? t : NULL); }  // NAME 1 neutral [root 2, name 2, t 1]: neutral (D10): auxdata.h's find, NULL unless set (+0x70); the dead read spends the inline budget (0x598370; D130, not the client's code)
+template<class C> inline C *Unknown_Group_Find_Set(DeltaContainer *root, const AuxDataName &name) { root->Children.size(); C *t = Unknown_Find_Field<C>(root, name); return((t && t->Is_Valid()) ? t : NULL); }  // NAME 1 neutral [root 2, name 2, t 1]: neutral (D10): auxdata.h's find, NULL unless set (+0x70); the dead read spends the inline budget (0x598370; D130, not the client's code)
 
 // 0x598370
 // (its lookup through Unknown_Group_Find_Set: one dead size() read there keeps rtti.h's cast 0x598D80 out of line; 0 or 3+ reads 0.64-0.82)

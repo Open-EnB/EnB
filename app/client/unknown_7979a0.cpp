@@ -210,7 +210,7 @@ void WarpCameraControllerClass::Unknown_7981B0()
 	} else {
 		((WarpCameraModuleClass *)Unknown0C)->Position = second;
 	}
-	((WarpCameraModuleClass *)Unknown0C)->Unknown14 = true;
+	((WarpCameraModuleClass *)Unknown0C)->WorldUp = true;
 	((WarpCameraModuleClass *)Unknown0C)->TargetID = Client->AvatarID;
 	Unknown0C->Start();
 }
@@ -239,7 +239,7 @@ void WarpCameraControllerClass::Unknown_798570()
 
 	Matrix3D frame = Unknown_82ECB0(tm.Get_X_Vector(), tm.Get_Translation());
 	((WarpCameraModuleClass *)Unknown0C)->Position = frame * offset;
-	((WarpCameraModuleClass *)Unknown0C)->Unknown14 = true;
+	((WarpCameraModuleClass *)Unknown0C)->WorldUp = true;
 	((WarpCameraModuleClass *)Unknown0C)->TargetID = Client->AvatarID;
 	Unknown0C->Start();
 }
@@ -270,7 +270,7 @@ void WarpCameraControllerClass::Unknown_7987F0()
 
 	Matrix3D frame = Unknown_82ECB0(dir, tm.Get_Translation());
 	((WarpCameraModuleClass *)Unknown0C)->Position = frame * offset;
-	((WarpCameraModuleClass *)Unknown0C)->Unknown14 = true;
+	((WarpCameraModuleClass *)Unknown0C)->WorldUp = true;
 	((WarpCameraModuleClass *)Unknown0C)->TargetID = Client->AvatarID;
 	Unknown0C->Start();
 

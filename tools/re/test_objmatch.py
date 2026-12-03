@@ -35,6 +35,7 @@ CK_CALLSEQ_VTBL (D246 / CK2V): sclient.obj's MemberCallback<CameraModuleClass, S
 placed in the client by its slots the run knows, gives its short Sender_Type 0x7593E0 and Type 0x759400 their slot
 addresses (`ck_callseq`).
 """
+import collections
 import os
 import sys
 import unittest
@@ -350,6 +351,132 @@ class XcuSubrun(unittest.TestCase):
             objmatch.USE_XCU_SUBRUN = True
 
 
+class N4XcuZeroStretch(unittest.TestCase):
+    """USE_N4_XCU_ZERO_STRETCH (N4, run 2026-12-02): the zero-bounded table stretch is the object's. Synthetic: the
+    client's stretches around main.obj (entries 17-20, 21-23, 24-27) and udpconn.obj ([0x82C600, 0x82EC80]); every
+    initialiser fullmatches everywhere, so only the count, the nearness, the claims and the holders decide."""
+    STRETCHES = [[0x4441E0, 0x444200, 0x444220, 0x444240], [0x4442C0, 0x445260, 0x445540],
+                 [0x445630, 0x445660, 0x445680, 0x4456A0], [0x82C600, 0x82EC80]]
+
+    def setUp(self):
+        self.saved = objmatch.xcu_zero_stretches, objmatch._fullmatch_at
+        objmatch.xcu_zero_stretches = lambda img: self.STRETCHES
+        objmatch._fullmatch_at = lambda obj, sec, s, length, text, base, a: True
+
+    def tearDown(self):
+        objmatch.xcu_zero_stretches, objmatch._fullmatch_at = self.saved
+
+    @staticmethod
+    def _defs(names):
+        return {n: ({'symbol': n, 'status': 'short', 'addresses': []}, None, 1, 0, 10) for n in names}
+
+    def test_credited(self):
+        inits = ['_$E17', '_$E23', '_$E308']
+        order = [((1, 0), None, None), ((2, 0), 0x445330, None), ((3, 0), 0x526DE0, None)]   # own: hooks, WinMain
+        claimed, holders = collections.defaultdict(set), collections.defaultdict(set)
+        got = objmatch.xcu_zero_stretch(None, inits, order, self._defs(inits), claimed, object(), b'', 0, holders)
+        self.assertEqual(got, {'_$E17': 0x4442C0, '_$E23': 0x445260, '_$E308': 0x445540})
+        claimed[0x445260].add('_$E99')      # another symbol holds an entry: refused
+        self.assertEqual(objmatch.xcu_zero_stretch(None, inits, order, self._defs(inits), claimed, object(), b'', 0,
+                                                   holders), {})
+
+    def test_other_object_refused(self):
+        # unknown_82ecb0.obj: two header initialisers, own code 0x82ECB0; udpconn.obj is exact at its own stretch
+        inits = ['_$E24', '_$E26']
+        order = [((1, 0), 0x82ECB0, None)]
+        claimed, holders = collections.defaultdict(set), collections.defaultdict(set)
+        obj = object()
+        self.assertEqual(objmatch.xcu_zero_stretch(None, inits, order, self._defs(inits), claimed, obj, b'', 0,
+                                                   holders), {'_$E24': 0x82C600, '_$E26': 0x82EC80})
+        holders[0x82EC80].add(id(object()))     # udpconn's guard exact there (same `_$E` names: claimed misses it)
+        self.assertEqual(objmatch.xcu_zero_stretch(None, inits, order, self._defs(inits), claimed, obj, b'', 0,
+                                                   holders), {})
+
+
+class HeldOrder(unittest.TestCase):
+    """USE_HELD_ORDER (N5's proposal, N11, run 2026-12-02): a gap between exact own P 0x1000 and Q 0x1040 holds a
+    template copy another object's exact function already holds (0x1010, 0x10 bytes) and one short own stub; the held
+    start is skipped and the stub takes the free one, 0x1020. Synthetic: every body fullmatches everywhere, D80's
+    checks keep every candidate, the text is padding, so only the starts, the claims and the counts decide."""
+    BASE = 0x1000
+
+    class _Obj:
+        def __init__(self, own):
+            self._own = own
+
+        def own(self, sec):
+            return self._own
+
+    def setUp(self):
+        self.saved = objmatch._verified_starts, objmatch._fullmatch_at, objmatch.break_tie, objmatch.USE_HELD_ORDER
+        self.starts = [0x1000, 0x1010, 0x1020, 0x1040]
+        objmatch._verified_starts = lambda img: self.starts
+        objmatch._fullmatch_at = lambda obj, sec, s, length, text, base, a: True
+        objmatch.break_tie = lambda obj, sec, s, length, text, base, hits, img, known=None: (list(hits), [])
+        objmatch.USE_HELD_ORDER = True
+
+    def tearDown(self):
+        (objmatch._verified_starts, objmatch._fullmatch_at, objmatch.break_tie,
+         objmatch.USE_HELD_ORDER) = self.saved
+
+    def _run(self):
+        own, other = self._Obj(True), self._Obj(False)
+        p = ({'symbol': 'P', 'status': 'exact', 'addresses': ['0x1000']}, own, 1, 0x00, 0x10)
+        stub = ({'symbol': 'stub', 'status': 'short', 'addresses': []}, own, 1, 0x10, 0x08)
+        q = ({'symbol': 'Q', 'status': 'exact', 'addresses': ['0x1040']}, own, 1, 0x20, 0x10)
+        held = ({'symbol': 'copy', 'status': 'exact', 'addresses': ['0x1010']}, other, 1, 0x00, 0x10)
+        claimed = collections.defaultdict(set)
+        for sym, a in (('P', 0x1000), ('copy', 0x1010), ('Q', 0x1040)):
+            claimed[a].add(sym)
+        text = b'\xCC' * 0x60
+        return [(it[0]['symbol'], a) for it, a in
+                objmatch.short_order(None, [p, stub, q, held], text, self.BASE, claimed, {})]
+
+    def test_credited(self):
+        self.assertEqual(self._run(), [('stub', 0x1020)])
+        objmatch.USE_HELD_ORDER = False     # short_order's count test fails (two starts, one member)
+        self.assertEqual(self._run(), [])
+
+    def test_counts_disagree_refused(self):
+        self.starts = [0x1000, 0x1010, 0x1020, 0x1030, 0x1040]     # two free starts for one member
+        self.assertEqual(self._run(), [])
+
+
+class RelocTargetTie(unittest.TestCase):
+    """USE_RELOC_TARGET_TIE (N14, run 2026-12-02): a function tied at 0x1000 / 0x1010 whose copies differ only in a
+    pushed function address (`push imm32`: 0x3000, a thunk to 0x2000, and 0x2010); its target symbol T is exact at
+    0x2010, so 0x1010 is credited. Synthetic, as unknown_474530.obj's ??_E 0x47CCE0 / 0x47CDA0 and their element
+    destructors ??1 0x47D1B0 / 0x47D1F0."""
+    BASE = 0x1000
+
+    class _Obj:
+        def reloc_targets(self, sec, s, length):
+            return [(1, 4, 0x06, {'name': 'T', 'class': 2, 'type': 0x20, 'section': 1}, b'\0\0\0\0')]
+
+        def literal(self, sym):
+            return None
+
+    def _run(self, exact):
+        text = (b'\x68' + (0x3000).to_bytes(4, 'little') + b'\xC3' + b'\xCC' * 10 +
+                b'\x68' + (0x2010).to_bytes(4, 'little') + b'\xC3' + b'\xCC' * 10)
+        tied = {'symbol': 'F', 'status': 'multiple', 'addresses': ['0x1000', '0x1010']}
+        results = [(tied, self._Obj(), 1, 0, 6)] + [
+            ({'symbol': sym, 'status': 'exact', 'addresses': [f'0x{a:06X}']}, self._Obj(), 1, 0, 6) for sym, a in exact]
+        pending = [(tied, self._Obj(), 1, 0, 6, [0x1000, 0x1010])]
+        got = objmatch.reloc_target_ties(results, pending, set(), collections.defaultdict(set), text, self.BASE,
+                                         {0x3000: 0x2000})
+        return [(it[0]['symbol'], a) for it, a in got]
+
+    def test_credited(self):
+        self.assertEqual(self._run([('T', 0x2010)]), [('F', 0x1010)])
+        self.assertEqual(self._run([('T', 0x2000)]), [('F', 0x1000)])     # the thunk followed
+
+    def test_target_not_exact_refused(self):
+        self.assertEqual(self._run([]), [])
+        self.assertEqual(self._run([('U', 0x2010)]), [])                  # another symbol there is no evidence
+        self.assertEqual(self._run([('T', 0x2010), ('T', 0x2000)]), [])   # two exact copies: no one address
+
+
 class ContribTies(unittest.TestCase):
     def test_cases(self):
         # CR7's per-pool alignment reaches _Lower_bound's 0x44D6D0 from its caller too: off as well
@@ -368,8 +495,9 @@ class GapEdge(unittest.TestCase):
     def test_cases(self):
         # CR1: the named targets place it too; 0x79B4D0 is credited by short_order (`order`) since camera_manager.obj's
         # neighbours are exact now: moved
+        # USE_HELD_ORDER (N11) aligns Get_Change 0x4A6360 past its held neighbours first: off too
         _check(self, GAP_EDGE, 'USE_EX_GAP_EDGE', 'gap_edge', APP_REGION, off_status='short',
-               also_off=('USE_CR1_NAMED_TARGETS',), moved=('0x79B4D0',))
+               also_off=('USE_CR1_NAMED_TARGETS', 'USE_HELD_ORDER'), moved=('0x79B4D0',))
 
 
 CR3_DBGCONN_HASH_MAP_DTOR = '??1?$hash_map@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@UPacketStatsStruct@@U?$hash@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@U?$equal_to@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@V?$allocator@UPacketStatsStruct@@@2@@std@@QAE@XZ'
@@ -421,7 +549,12 @@ class Cr1NamedTargets(unittest.TestCase):
     """D246 (CR1): selector.obj's short DependentSelectorClass constructor stores its vtable 0xAEA9C0, which the
     object's exact functions place; the one verified start storing it with the constructor's length is 0x49FC90."""
     def test_cases(self):
-        _check(self, CR1_NAMED_TARGETS, 'USE_CR1_NAMED_TARGETS', 'named_targets', APP_REGION, off_status='short')
+        # USE_HELD_ORDER (N11) credits the constructor 0x49FC90 (same address) before the named targets: off throughout
+        objmatch.USE_HELD_ORDER = False
+        try:
+            _check(self, CR1_NAMED_TARGETS, 'USE_CR1_NAMED_TARGETS', 'named_targets', APP_REGION, off_status='short')
+        finally:
+            objmatch.USE_HELD_ORDER = True
 
 
 class CkCallseqVtbl(unittest.TestCase):

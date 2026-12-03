@@ -1142,7 +1142,7 @@ void KVEncoderBaseClass::Add(int mask, const char *name, char *value)
 **	window's other functions 0x4C1020-0x4C45B0 (the INI sections' parser, '[%s]%s' / 'Name = %s%s').
 **	The typed adds 0x4C2EB0 / 0x4C2FE0 are KVEncoderBaseClass's, compiled here (kv_encoder_base.h
 **	declares them; 0x4F6750 calls the int one too); their pair and accessor template
-**	instances follow (0x4C3C50-0x4C4330). The array accessor's Get 0x4C32D0 / Set 0x4C34D0 differ by
-**	the assert's relative __FILE__ (D41) and, in Set, npos (attempts.csv).
+**	instances follow (0x4C3C50-0x4C4330). The array accessor's Get 0x4C32D0 / Set 0x4C34D0 are a plain
+**	float class's (kv_acc_array.h's notes: npos read from memory).
 **	Get_Facial_Feature's section is 'FacialFeature-%02d' (0x4C1AEC pushes 0xB742BC) (relocaudit.py, run 2026-11-21 PRESET).
 */

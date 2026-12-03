@@ -47,13 +47,12 @@ template<> inline const char *KVPairTemplateClass<RaceType>::Get_Type_Name() con
 class ShipCustSettingsClass : public DeltaInterfaceClass	// NAME 2: the parts' key 'Settings%d'
 {
 public:
-	ShipCustSettingsClass() : Color(1.0F, 1.0F, 1.0F), Unknown10(0.5F), Unknown14(0.5F), Is_Matte(false), Metal(METAL_NONE) {}	// 0x618500 (inline: the out-of-line copy is ui_ship_cust.cpp's, its constructor's ??_H target; 0x6191F0 inlines it)
+	ShipCustSettingsClass() : Color(1.0F, 1.0F, 1.0F), Unknown10(0.5F, 0.5F), Is_Matte(false), Metal(METAL_NONE) {}	// 0x618500 (inline: the out-of-line copy is ui_ship_cust.cpp's, its constructor's ??_H target; 0x6191F0 inlines it)  // NAME 2 builder: the class's default constructor
 	ShipCustSettingsClass(Vector3 color, Vector2 unknown10, bool matte, ShipCustomizationMetal metal);	// 0x4F61C0
 	virtual void Unknown_00(KVEncoderClass *visitor);				// 0x4F6900 (vtable 0xAEC91C)
 
 	Vector3 Color;										// +0x04 NAME 2: its key 'Color'
-	float Unknown10;									// +0x10 (copied, not a key)
-	float Unknown14;									// +0x14
+	Vector2 Unknown10;									// +0x10 (copied, not a key): a Vector2, as the constructor 0x4F61C0 takes it; its inline operator= gives the part's implicit assignment 0x619320 the client's loop base (+0x18), two floats do not (N2, run 2026-12-02)  // NAME 1 neutral (D10)
 	bool Is_Matte;										// +0x18 NAME 2: its key 'IsMatte'
 	ShipCustomizationMetal Metal;							// +0x1C NAME 2: its key 'Metal'
 };

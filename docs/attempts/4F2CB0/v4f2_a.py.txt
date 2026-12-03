@@ -1,0 +1,33 @@
+HYPOTHESIS = ('N23 batch 1: the client keeps z as a real copy (fld/fstp x3) because it is a temporary bound to a '
+              'const reference (an inline helper parameter, or a by-value argument / temporary at the call), not a '
+              'named local VC6 can copy-propagate')
+FILE = 'app/shared/orbitalmanager.cpp'
+SYMBOL = ''
+ADDRESS = 0x4F2CB0
+
+BLOCK = ('\tVector3 z;\n\trot.Get_X_Vector(&z);\n\tVector3 y;\n\tVector3::Cross_Product(z, x, &y);\n'
+         '\tMatrix3D tm;\n\ttm.Set(x, y, z, pos);\n\tObject->Set_Transform(tm);\n')
+FUNC = 'void OrbitalObject::Update(CameraClass *camera, float time)\n'
+HELPER_REF = ('static inline void Orbital_Basis(Matrix3D &tm, const Vector3 &x, const Vector3 &z, const Vector3 &pos)\n'
+              '{\n\tVector3 y;\n\tVector3::Cross_Product(z, x, &y);\n\ttm.Set(x, y, z, pos);\n}\n\n')
+HELPER_VAL = ('static inline void Orbital_Basis(Matrix3D &tm, const Vector3 &x, Vector3 z, const Vector3 &pos)\n'
+              '{\n\tVector3 y;\n\tVector3::Cross_Product(z, x, &y);\n\ttm.Set(x, y, z, pos);\n}\n\n')
+
+FORMS = {
+    'helper_ref': [(FUNC, HELPER_REF + FUNC),
+                   (BLOCK, '\tMatrix3D tm;\n\tOrbital_Basis(tm, x, rot.Get_X_Vector(), pos);\n\tObject->Set_Transform(tm);\n')],
+    'helper_val': [(FUNC, HELPER_VAL + FUNC),
+                   (BLOCK, '\tMatrix3D tm;\n\tOrbital_Basis(tm, x, rot.Get_X_Vector(), pos);\n\tObject->Set_Transform(tm);\n')],
+    'helper_val_named': [(FUNC, HELPER_VAL + FUNC),
+                   (BLOCK, '\tVector3 z;\n\trot.Get_X_Vector(&z);\n\tMatrix3D tm;\n\tOrbital_Basis(tm, x, z, pos);\n\tObject->Set_Transform(tm);\n')],
+    'ref_tmp': [(BLOCK, '\tconst Vector3 &z = rot.Get_X_Vector();\n\tVector3 y;\n\tVector3::Cross_Product(z, x, &y);\n'
+                        '\tMatrix3D tm;\n\ttm.Set(x, y, z, pos);\n\tObject->Set_Transform(tm);\n')],
+    'ctor_tmpy': [(BLOCK, '\tVector3 z = rot.Get_X_Vector();\n'
+                          '\tMatrix3D tm(x, Vector3::Cross_Product(z, x), z, pos);\n\tObject->Set_Transform(tm);\n')],
+    'set_tmpy': [(BLOCK, '\tVector3 z = rot.Get_X_Vector();\n'
+                         '\tMatrix3D tm;\n\ttm.Set(x, Vector3::Cross_Product(z, x), z, pos);\n\tObject->Set_Transform(tm);\n')],
+    'helper_ref_x': [(FUNC, ('static inline void Orbital_Basis(Matrix3D &tm, const Vector3 &dir, const Vector3 &z, const Vector3 &pos)\n'
+              '{\n\tVector3 x = -dir;\n\tVector3 y;\n\tVector3::Cross_Product(z, x, &y);\n\ttm.Set(x, y, z, pos);\n}\n\n') + FUNC),
+                   ('\tVector3 x = -dir;\n', ''),
+                   (BLOCK, '\tMatrix3D tm;\n\tOrbital_Basis(tm, dir, rot.Get_X_Vector(), pos);\n\tObject->Set_Transform(tm);\n')],
+}

@@ -1,0 +1,28 @@
+HYPOTHESIS = 'register-only swap of the loop pointer and the deleted pointer: a file-static inline layer whose own locals take the client registers (workflow 3.1.2 dead-read budget bullet: Split_Four, Make_Proportional); do-while loop forms'
+FILE = 'app/client/ui_manu.cpp'
+SYMBOL = ''
+ADDRESS = 0x5AFCD0
+
+SIG = 'UIManuClass::~UIManuClass()\n{\n'
+LOOP = '\tfor (int i = 0; i < 3; i++) {\n\t\tdelete CategoryColumns[i];\n\t\tColumnIcons[i] = NULL;\n\t}\n'
+
+H1 = 'static inline void Clear_Column(CategoryColumnClass *column, RefCountPtr<RenderObjClass> &icon) { delete column; icon = NULL; } '
+H2 = 'static inline void Clear_Column(CategoryColumnClass **column, RefCountPtr<RenderObjClass> *icon) { delete *column; *icon = NULL; } '
+H3 = 'static inline void Delete_Column(CategoryColumnClass *column) { delete column; } '
+H4 = 'static inline void Clear_Icon(RefCountPtr<RenderObjClass> &icon) { icon = NULL; } '
+
+
+def body(lines):
+    return '\tfor (int i = 0; i < 3; i++) {\n' + lines + '\t}\n'
+
+
+FORMS = {
+    'h1': [(SIG, H1 + SIG), (LOOP, body('\t\tClear_Column(CategoryColumns[i], ColumnIcons[i]);\n\n'))],
+    'h2': [(SIG, H2 + SIG), (LOOP, body('\t\tClear_Column(&CategoryColumns[i], &ColumnIcons[i]);\n\n'))],
+    'h2b': [(SIG, H2 + SIG), (LOOP, body('\t\tClear_Column(CategoryColumns + i, ColumnIcons + i);\n\n'))],
+    'h3': [(SIG, H3 + SIG), (LOOP, body('\t\tDelete_Column(CategoryColumns[i]);\n\t\tColumnIcons[i] = NULL;\n'))],
+    'h4': [(SIG, H4 + SIG), (LOOP, body('\t\tdelete CategoryColumns[i];\n\t\tClear_Icon(ColumnIcons[i]);\n'))],
+    'h34': [(SIG, H3 + H4 + SIG), (LOOP, body('\t\tDelete_Column(CategoryColumns[i]);\n\t\tClear_Icon(ColumnIcons[i]);\n'))],
+    'dowhile': [(LOOP, '\tint i = 0; do {\n\t\tdelete CategoryColumns[i];\n\t\tColumnIcons[i] = NULL;\n\t} while (++i < 3);\n')],
+    'while': [(LOOP, '\tint i = 0; while (i < 3) {\n\t\tdelete CategoryColumns[i];\n\t\tColumnIcons[i] = NULL; i++;\n\t}\n')],
+}

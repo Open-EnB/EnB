@@ -129,7 +129,7 @@ public:
 	// One member: its last values by attribute and its callback (0x1C bytes)
 	struct MemberStruct  // NAME 2: what it holds
 	{
-		MemberStruct();																			// NOT EXACT 0x4DD240 (D64): not byte-exact (attempts.py show 0x4DD240)  // NAME 2 builder: the struct's constructor
+		MemberStruct();																			// 0x4DD240 (reserve's size() inlined: the .cpp's reserve device)  // NAME 2 builder: the struct's constructor
 		std::hash_map<std::string, float> Values;											// +0x00  // NAME 2: what it holds
 		MemberCallbackClass *Callback;														// +0x18  // NAME 3 agree qwen+sonnet: what it holds
 	};

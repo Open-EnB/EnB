@@ -3,8 +3,8 @@
 #include "co.h"
 #include "aux_lego.h"
 #include "..\shared\auxdata\auxdata.h"
-// The assert text !AuxData->Is_Valid() calls DeltaItem::Is_Valid(), not declared in delta.h (a declaration there moves aux_roots.cpp's pad window: interim, D137)
-#define Is_Valid() ChangeState
+// The assert text !AuxData->Is_Valid() calls DeltaItem::Is_Valid(), delta.h's inline member (with Is_Changed)
+// (this line kept for the FAIL_IF line numbers below: it held a #define of Is_Valid() before the member)
 // Get_Size() is DeltaContainer's member (delta.h), as the FAIL_IF text 0xB95290 names it
 
 
@@ -58,7 +58,7 @@ ClientLegoRootClass::~ClientLegoRootClass(void)
 
 void ClientLegoRootClass::Unknown_1C(void)
 {
-	if (AuxData && AuxData->ChangeState > DELTA_APPLIED) {
+	if (AuxData && AuxData->Is_Changed()) {
 		On_Aux_Data_Changed();
 	}
 	ClientLegoImplClass::Unknown_1C();
@@ -78,13 +78,13 @@ void ClientLegoRootClass::On_Aux_Data_Changed(void)
 {
 	FAIL_IF(!AuxData) return;
 	FAIL_IF(!AuxData->Is_Valid()) return;
-	if (AuxData->Scale.ChangeState > DELTA_APPLIED) {
+	if (AuxData->Scale.Is_Changed()) {
 		Set_Scale(AuxData->Scale.Value);
 	}
-	if (AuxData->Attachments.ChangeState > DELTA_APPLIED) {
+	if (AuxData->Attachments.Is_Changed()) {
 		unsigned int count = AuxData->Attachments.Get_Size();
 		for (unsigned int i = 0; i < count; i++) {
-			if (AuxData->Attachments.Children[i]->ChangeState > DELTA_APPLIED) {
+			if (AuxData->Attachments.Children[i]->Is_Changed()) {
 				Update_Attachment(i);
 			}
 		}
@@ -128,7 +128,7 @@ void ClientLegoRootClass::Update_Attachment(unsigned int aux_data_index)
 
 
 
-	if (attachment->BoneName.ChangeState > DELTA_APPLIED) {
+	if (attachment->BoneName.Is_Changed()) {
 		LegoIdentifierClass old_id(id);
 		if (!old_id.Is_Empty()) {
 			Remove(old_id);
@@ -136,12 +136,12 @@ void ClientLegoRootClass::Update_Attachment(unsigned int aux_data_index)
 		LegoIdentifierClass new_id(std::string(attachment->BoneName.Get()));
 		id = new_id;
 		create = true;
-	} else if (attachment->Type.ChangeState > DELTA_APPLIED) {
+	} else if (attachment->Type.Is_Changed()) {
 		if (!id.Is_Empty()) {
 			Remove(id);
 		}
 		create = true;
-	} else if (attachment->Assets.ChangeState > DELTA_APPLIED) {
+	} else if (attachment->Assets.Is_Changed()) {
 		lego = Find(id);
 		if (lego) {
 			ClientClass *client = Object->Client;
@@ -156,7 +156,7 @@ void ClientLegoRootClass::Update_Attachment(unsigned int aux_data_index)
 			create = true;
 		}
 	}
-	if (attachment->Data.ChangeState > DELTA_APPLIED) {
+	if (attachment->Data.Is_Changed()) {
 		data_changed = true;
 	}
 	if (create) {

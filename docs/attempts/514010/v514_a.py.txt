@@ -1,0 +1,22 @@
+HYPOTHESIS = ("0x514010: tonight's lever (c), one conditional expression in place of an if around a member call (the Land test, "
+              "the paused +0x138 tests), changes VC6's block numbering so the second switch's case 0 / 5 follows the dispatch; "
+              "and the client's Land read as a member through the case's own if-less form")
+FILE = 'app/client/mainview.cpp'
+SYMBOL = 'MainViewClass::On_View_Mode_Changed'
+ADDRESS = 0x514010
+LAND = "\t\t\tif (Land) Scene->Add_Render_Object(Land);\n"
+ON1 = "\t\tif (on) Debris->Deactivate();\n"
+ON2 = "\t\tif (on) Debris->Activate();\n"
+EQ = "\tif (oldmode == newmode) return;\n"
+FORMS = {
+    'c_land': [(LAND, "\t\t\tLand ? Scene->Add_Render_Object(Land) : (void)0;\n")],
+    'c_land_ne': [(LAND, "\t\t\t(Land != NULL) ? Scene->Add_Render_Object(Land) : (void)0;\n")],
+    'c_on2': [(ON2, "\t\ton ? Debris->Activate() : (void)0;\n")],
+    'c_on12': [(ON1, "\t\ton ? Debris->Deactivate() : (void)0;\n"), (ON2, "\t\ton ? Debris->Activate() : (void)0;\n")],
+    'c_all': [(ON1, "\t\ton ? Debris->Deactivate() : (void)0;\n"), (ON2, "\t\ton ? Debris->Activate() : (void)0;\n"),
+              (LAND, "\t\t\tLand ? Scene->Add_Render_Object(Land) : (void)0;\n")],
+    'land_local': [(LAND, "\t\t\t{ RenderObjClass *land = Land; if (land) Scene->Add_Render_Object(land); }\n")],
+    'eq_goto': [(EQ, "\tif (oldmode == newmode) goto done;\n"),
+                ("\t\t\tif (Land) Scene->Add_Render_Object(Land);\n\t\t\tbreak;\n\t}\n}\n\n",
+                 "\t\t\tif (Land) Scene->Add_Render_Object(Land);\n\t\t\tbreak;\n\t}\ndone:;\n}\n")],
+}

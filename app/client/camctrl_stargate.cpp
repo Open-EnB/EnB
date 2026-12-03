@@ -99,7 +99,7 @@ void StargateCameraControllerClass::Stop()
 	Unknown0C->Stop();
 }
 
-static inline void Unknown_Set_Unknown14(WarpCameraModuleClass *module, bool value) { module->Unknown14 = value; } static inline void Unknown_Set_Target_ID(WarpCameraModuleClass *module, int id) { module->TargetID = id; }	// (0x795C80 stores the module's flag and target id through inline setters, stand-ins for the module's own: stored plainly the tail's scratch registers rotate, edx / eax / edx against the client's eax / edx / eax at 0x795F99)  // NAME 1 neutral [Unknown_Set_Unknown14, Unknown_Set_Target_ID, module 2, value 2, module 2, id 2]: stand-ins for inline setters of WarpCameraModuleClass, no client address
+// (0x795C80 stores the module's flag and target id through WarpCameraModuleClass's inline setters: stored plainly the tail's scratch registers rotate, edx / eax / edx against the client's eax / edx / eax at 0x795F99)
 // @0x795C80
 void StargateCameraControllerClass::Place_Camera(bool phase)
 {
@@ -143,8 +143,8 @@ void StargateCameraControllerClass::Place_Camera(bool phase)
 			pos = lookat * offset;
 		}
 		{ WarpCameraModuleClass *module = Unknown0C; module->Position.X = pos.X; module->Position.Y = pos.Y; module->Position.Z = pos.Z; }
-		Unknown_Set_Unknown14(Unknown0C, true);
-		Unknown_Set_Target_ID(Unknown0C, Client->AvatarID);
+		Unknown0C->Set_World_Up(true);
+		Unknown0C->Set_Target_ID(Client->AvatarID);
 		Unknown0C->Start();
 
 		ClientObjectClass *ship = Client->Get_Avatar();
@@ -197,6 +197,6 @@ void StargateCameraControllerClass::Place_Camera(bool phase)
 ** before the vtable, 0xB05038 (7000) and 0xB0503C (pi / 4) after it. 0x795C80 places the module for the phase:
 ** the offset is (distance, c distance, s distance) scaled by a constant vector (Vector3::Scale, as 0x793740: the client
 ** stores s distance in offset.Z, [ebp-0x14], at 0x795D7E / 0x795EEC), the gate's id is an int local as 0x795A30's, and the
-** module's flag and target id go through the file-static inline setters Unknown_Set_Unknown14 / Unknown_Set_Target_ID
-** (stand-ins for inline setters of the module's, no client address; FX4, 2026-12-01).
+** module's flag and target id go through the module's inline setters Set_World_Up / Set_Target_ID
+** (file-static stand-ins until AUd, FX4, 2026-12-01).
 */

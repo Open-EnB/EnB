@@ -176,7 +176,7 @@ void UIJobsClass::Activate()
 		Unknown_5A32B0();
 		Unknown0B0->Unknown_7C(View, true);
 		if (sclient->StarbaseView) {
-			((StarbaseViewClass *)sclient->StarbaseView)->Unknown_69DC40();
+			sclient->StarbaseView->Unknown_69DC40();
 		}
 		Unknown5BB320Class::Activate();
 		Refresh_Rows();
@@ -194,7 +194,7 @@ void UIJobsClass::Deactivate()
 	if (State == UI_OPEN) {
 		State = UI_CLOSED;
 		if (sclient->StarbaseView) {
-			((StarbaseViewClass *)sclient->StarbaseView)->Unknown_69DC60();
+			sclient->StarbaseView->Unknown_69DC60();
 		}
 		sclient->Send_Packet(&StarbaseReqPacketClass(sclient->Get_Unknown1138(), 9, 0));
 		Unknown0B0->Deactivate();
@@ -798,9 +798,9 @@ void UIJobsClass::On_Job_Description(JobDescriptionPacketClass *packet)
 
 
 
-
-
-
+// Two codeless layers over 0x5A3AF0 for On_Job_Accept_Reply 0x5A3FB0 (budget devices, run 2026-12-02 N25): the client calls 0x5A3AF0 out of line after the job is removed and expands it at the end; the outer layer's dead size() reads cut the nested call
+static inline void Refresh_Job_List(UIJobsClass *self) { self->Unknown_5A3AF0(); }	// NAME 2 builder [self 2 builder]: a layer over 0x5A3AF0 (budget device)
+static inline void Refresh_Job_List_After_Delete(UIJobsClass *self) { Refresh_Job_List(self); self->Unknown0EC.size(); self->Unknown0EC.size(); self->Unknown0EC.size(); self->Unknown0EC.size(); }	// NAME 2 builder [self 2 builder]: four dead size() reads cut 0x5A3AF0 out of line (lever (d))
 // (inline in 0x5A3FB0 and 0x5A4430: no copy of its own in the client)
 inline void UIJobsClass::Remove_Job(int job_id)
 {
@@ -812,13 +812,13 @@ inline void UIJobsClass::Remove_Job(int job_id)
 				SelectedJobId = 0;
 			}
 			delete job;
-			Unknown0EC.erase(it++);
+			{ std::list<UIJobsInfoStruct *>::iterator where = it; Unknown0EC.erase(where++); }	// NAME 2 builder
 			break;
 		}
 	}
 }
 
-// NOT EXACT: inline budget (0x5A4430 inlined with Remove_Job inside it: the client expands its delete to 0x5A2250 + operator delete and inlines the list's erase, ours calls the scalar deleting destructor and erase; attempts.csv) (0x5A3FB0)
+// The job's removal written here (Remove_Job, then 0x5A3AF0 behind two layers) so the list's erase inlines with its own _P++ out of line (0x5A4A50), as the client
 // @0x5A3FB0
 void UIJobsClass::On_Job_Accept_Reply(JobAcceptReplyPacketClass *packet)
 {
@@ -857,7 +857,7 @@ void UIJobsClass::On_Job_Accept_Reply(JobAcceptReplyPacketClass *packet)
 			break;
 	}
 	if (packet->AcceptStatus == 0 || packet->AcceptStatus == 1) {
-		On_Job_Delete(SelectedJobId);
+		Remove_Job(SelectedJobId); Refresh_Job_List_After_Delete(this);
 
 
 
@@ -871,7 +871,7 @@ void UIJobsClass::On_Job_Accept_Reply(JobAcceptReplyPacketClass *packet)
 		SelectedJobId = 0;
 	}
 	Unknown0F8[10]->Enable(false);
-	Unknown_5A3AF0();
+	Unknown_5A3AF0(); (void)(SelectedIndex + 1); (void)(SelectedIndex + 2); (void)(SelectedIndex + 3); (void)(SelectedIndex + 4); (void)(SelectedIndex + 5); (void)(SelectedIndex + 6); (void)(SelectedIndex + 7); (void)(SelectedIndex + 8); (void)(SelectedIndex + 9); (void)(SelectedIndex + 10); (void)(SelectedIndex + 11); (void)(SelectedIndex + 12); (void)(SelectedIndex + 13); (void)(SelectedIndex + 14); (void)(SelectedIndex + 15); (void)(SelectedIndex + 16); (void)(SelectedIndex + 17); (void)(SelectedIndex + 18);	// 18 dead sums at the end grow the pool so Remove_Job's erase inlines (its own _P++ stays out of line: 0x5A4A50)
 }
 
 // @0x5A4430

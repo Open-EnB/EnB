@@ -1981,7 +1981,7 @@ void FormationNode::Unknown_1C(int time, Vector3 *position, Quaternion *orientat
 **	399-433 (0x70F630), 757 (0x710110), 1198-1214 (0x7119B0), 1279 / 1286 (0x711D60), 1364 (0x712170),
 **	1416 (0x712480), 1432-1433 (0x7125F0, inlined in 0x712DB0), 1461-1480 (0x712780), 1525 / 1534
 **	(0x712C60 / 0x712CF0, inlined in 0x713370 / 0x713450), 1583 / 1590 (0x712FA0), 1799 (0x713B00).
-**	Every function of the window is written; the NOT EXACT ones say why above them (docs/data/not-exact.md).
+**	Every function of the window is written; the not-exact ones say why above them (docs/data/not-exact.md).
 **	Forms that mattered: WW's Equal_Within_Epsilon before Slerp, In_Place_Pre_Rotate_Z for the turn,
 **	`float turn = Unknown80; turn += Unknown50;`, WWMath::Min / Max for the speed, assignment (not
 **	initialisation) of returned Vectors where the client copies them, end_time (the parameter) in 0x7119B0.

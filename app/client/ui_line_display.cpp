@@ -9,7 +9,7 @@
 #include "..\..\wwmath\vector3.h"
 #include "..\shared\auth_product.h"
 #include "..\main\unknown_4441e0.h"
-
+#include "sbaseview.h"	// StarbaseViewClass: SpaceClientClass::StarbaseView's type (0x5A7A80: the view test)
 #include "fontdatabase.h"	// FontStringFilesClass at 0xBE67BC: the constructor / destructor load and unload fc_line_display.ini
 
 #include "fontmanager.h"	// FontSys, the text objects
@@ -19,36 +19,36 @@
 #include "..\audio\soundlib.h"		// SoundLibraryClass::Play_2D_Sound (0x5A8350's mission sounds)
 #include "ui_missn.h"				// Unknown_Strip_Tags (0x5C69D0)
 #include "control_keys_manager.h"	// ControlKeysManager: slots +0x70 / +0x74 call Add_Keys_To_List 0x71A960 / Remove_Keys_From_List 0x71AB40
+#include "ui_chat_panel.h"			// SpaceClientClass::ChatPanel (+0x127C), ChatPanelInterface::ChatInt (+0x138)
+#include "ui_chat_window.h"			// ChatWindowInterface::Viewport (+0xBC; its Rect.Bottom +0xC8 moves the Simple and MessageLine texts)
 
 
 
 
-class LineDisplayUnknown138Class  // NAME 1: neutral (D10)
-{
-public:
-	char Unknown000[0xC8];
-	float UnknownC8;										// +0xC8: slot +0x60 moves the Simple and MessageLine texts by it
-};
+// (the stand-ins LineDisplayUnknown138Class, LineDisplayUnknown127CClass and LineDisplaySClientClass went, 2026-12-02: the file reads
+// SpaceClientClass's members by name; blank lines keep the asserts' __LINE__ values)
 
-class LineDisplayUnknown127CClass  // NAME 1: neutral (D10)
-{
-public:
-	char Unknown000[0x138];
-	LineDisplayUnknown138Class *Unknown138;					// +0x138
-};
 
-class LineDisplaySClientClass  // NAME 1: neutral (D10): sclient.cpp's class, as far as this file reads it
-{
-public:
-	char Unknown0000[0x127C];
-	LineDisplayUnknown127CClass *Unknown127C;				// +0x127C
-	char Unknown1280[0x12C0 - 0x1280];
-	DeltaPlayerClass *AuxData;								// +0x12C0 (0x5A8350's FAIL_IF '!ad_player'; SpaceClientClass's AuxData)
-	char Unknown12C4[0x1354 - 0x12C4];
-	int Unknown1354;										// +0x1354
-	int Unknown1358;										// +0x1358
-	int Unknown135C;										// +0x135C
-};
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 
@@ -405,10 +405,10 @@ void LineDisplayInterface::Unknown_60()
 		text->Change_Text(Current->Text.c_str(), 1);
 	}
 	if (Style == "Simple" || Style == "MessageLine") {
-		LineDisplaySClientClass *sclient;
-		LineDisplayUnknown138Class *object;
-		if (Client && (sclient = (LineDisplaySClientClass *)Client->As_Space_Client()) != 0 && sclient->Unknown127C && (object = sclient->Unknown127C->Unknown138) != 0) {
-			Vector3 offset(0.0f, object->UnknownC8, 0.0f);
+		SpaceClientClass *sclient;	// NAME 2 builder: the client as its SpaceClientClass
+		ChatPanelInterface *panel; ChatWindowInterface *object;	// NAME 2 builder [panel 2 builder, object 1 neutral]: the client's chat panel and its chat window (what the texts are moved by)
+		if (Client && (sclient = Client->As_Space_Client()) != 0 && (panel = sclient->ChatPanel.Peek()) != 0 && (object = panel->ChatInt.Peek()) != 0) {
+			Vector3 offset(0.0f, object->Viewport.Rect.Bottom, 0.0f);	// NAME 2 builder: what Set_Position takes
 			text->Set_Position(offset);
 		}
 	}
@@ -591,16 +591,16 @@ void LineDisplayInterface::Flush_Lines()
 void LineDisplayInterface::Unknown_7C(UIViewClass *view, bool unknown2)
 {
 	Clear();
-	LineDisplaySClientClass *sclient = Client ? (LineDisplaySClientClass *)Client->As_Space_Client() : 0;	// NAME 2 builder: the client as its SpaceClientClass
+	SpaceClientClass *sclient = Client ? Client->As_Space_Client() : 0;	// NAME 2 builder: the client as its SpaceClientClass
 	FAIL_IF(!sclient) {
 		view = 0;
 	}
 	Vector3 offset(0.0f, 0.0f, 0.0f);
 	if (view) {
-		if (view == (UIViewClass *)sclient->Unknown1354) {
+		if (view == (UIViewClass *)sclient->MainView) {
 			offset.Set(0.0f, -161.0f, 0.0f);
 			UnknownAD = false;
-		} else if (view == (UIViewClass *)sclient->Unknown135C) {
+		} else if (view == sclient->StarbaseView) {
 			offset.Set(0.0f, -161.0f, 0.0f);
 			UnknownAD = true;
 		} else {
@@ -654,7 +654,7 @@ void LineDisplayInterface::Skip()
 // 0x5A8350: the mission messages (the stage, completed, expired and failed lines and their sounds); the client's Add_Line_3 / Add_Line_7 wrappers and the stage item in a local
 void LineDisplayInterface::Update_Mission_Messages()
 {
-	LineDisplaySClientClass *sclient = (LineDisplaySClientClass *)Client->As_Space_Client();	// NAME 2 builder: the client as its SpaceClientClass
+	SpaceClientClass *sclient = Client->As_Space_Client();	// NAME 2 builder: the client as its SpaceClientClass
 	FAIL_IF(!sclient) return;
 
 	DeltaPlayerClass *ad_player = sclient->AuxData;
@@ -662,7 +662,7 @@ void LineDisplayInterface::Update_Mission_Messages()
 
 	AuxDataName name("Missions");
 	DeltaItemArrayClass<DeltaMission> *missions = Unknown_Find_Set_Field<DeltaItemArrayClass<DeltaMission> >((DeltaContainer *)ad_player, name);
-	if (missions && missions->ChangeState > DELTA_APPLIED) {
+	if (missions && missions->Is_Changed()) {
 		if (MissionsInitialized) {
 			for (int i = 0; i < 12; i++) {
 				DeltaMission *delta_item = (DeltaMission *)missions->Children[i];
@@ -677,7 +677,7 @@ void LineDisplayInterface::Update_Mission_Messages()
 					int stage = delta_item->Stage.Value;
 					int stage_idx = stage - 1;
 					const char *sound = 0;
-					if (delta_item->Stage.ChangeState > DELTA_APPLIED) {
+					if (delta_item->Stage.Is_Changed()) {
 						if (stage > 1) {
 							sprintf(buffer, "%d", stage_idx);
 							text = "Completed Stage ";
@@ -694,28 +694,28 @@ void LineDisplayInterface::Update_Mission_Messages()
 							}
 						}
 					}
-					if (delta_item->IsComplete.ChangeState > DELTA_APPLIED && delta_item->IsComplete.Value) {
+					if (delta_item->IsComplete.Is_Changed() && delta_item->IsComplete.Value) {
 						text = mission_name;
 						text += " Completed!";
 						Add_Line_3(text.c_str(), 5000, "MessageLine");
 						if (!sound) {
 							sound = "Mission_Accomplished";
 						}
-					} else if (delta_item->IsExpired.ChangeState > DELTA_APPLIED && delta_item->IsExpired.Value) {
+					} else if (delta_item->IsExpired.Is_Changed() && delta_item->IsExpired.Value) {
 						text = mission_name;
 						text += " Time Expired!"; text.size();	// (dead, D130: sends this append out of line, as the client's)
 						Add_Line_3(text.c_str(), 5000, "MessageLine");
 						if (!sound) {
 							sound = "Mission_Failed";
 						}
-					} else if (delta_item->IsFailed.ChangeState > DELTA_APPLIED && delta_item->IsFailed.Value) {
+					} else if (delta_item->IsFailed.Is_Changed() && delta_item->IsFailed.Value) {
 						text = mission_name;
 						text += " Failed!"; text.size(); text.size();	// (dead, D130: the append's _Eos called, the assign's inlined, as the client's)
 						Add_Line_3(text.c_str(), 5000, "MessageLine");
 						if (!sound) {
 							sound = "Mission_Failed";
 						}
-					} else if (delta_item->Stage.ChangeState > DELTA_APPLIED) {
+					} else if (delta_item->Stage.Is_Changed()) {
 						if (delta_item->StageCount.Value) {
 							sprintf(buffer, "(%d/%d) ", stage, delta_item->StageCount.Value);
 						} else {

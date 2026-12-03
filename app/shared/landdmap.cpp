@@ -435,7 +435,7 @@ void DisplacementMapLandClass::Check_Hardware(void)
 	}
 }
 
-// NOT EXACT: inline budget (the client inlines the unary operator- at all four sites, ours sends its ctor 0x468730 out; attempts.py show 0x468240)
+// NOT EXACT 0x468240: inline budget (the client inlines the unary operator- at all four sites, ours sends its ctor 0x468730 out; attempts.py show 0x468240)
 void DisplacementMapLandClass::Unknown_468240(CameraClass &camera, const D3DXMATRIX &scale)
 {
 	D3DXMATRIX proj;
@@ -487,15 +487,15 @@ void DisplacementMapLandClass::Release_Cells(void)
 	delete [] Cells;
 	Cells = NULL;
 }
-
 // NAME 1: unknown; the client inlines it into 0x468920: a corner and the point one unit above it
 static inline void Set_Pair(Vector3 &lo, Vector3 &hi, const Vector3 &v)
 {
-	lo = Vector3(v.X, v.Y, v.Z);
-	hi = Vector3(v.X, v.Y, v.Z + 1.0f);
+	float y = v.Y;	// NAME 2 builder
+	lo = Vector3(v.X, y, v.Z);
+	hi = Vector3(v.X, y, v.Z + 1.0f);
 }
 // NOT EXACT 0x468920: frame (0x8C, the client 0x90: the client keeps X on the FPU and Y in a spare slot for the upper point
-// instead of reloading them, and holds the cell counter in memory; masked residue 138 -> 45 rows, 20 with registers
+// instead of reloading them, and holds the cell counter in memory; masked residue 138 -> 38 rows, 18 with registers
 // masked). The corner indices are 16-bit products (imul bx, di); the position is copied as a POD (integer moves)
 // and the corner picked through an if-chain on k (an inlined accessor, the client's own shape)
 void DisplacementMapLandClass::Build_Cells(void)

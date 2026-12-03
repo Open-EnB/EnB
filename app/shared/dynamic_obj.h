@@ -83,6 +83,7 @@ public:
 	void Unknown_44B070(bool value);					// 0x44B070 (PxWrapper 0x4567D0, +0x0E)  // NAME 3 agree qwen+sonnet [value]: as PxWrapper's
 	void Update_Proximity();							// 0x44B090 'DynamicObjectClass::Update_Proximity'
 	void Update_Avoidance(const Vector3 &low, const Vector3 &high);	// 0x44B150 'DynamicObjectClass::Update_Avoidance'  // NAME 1 [low, high]: PxWrapper 0x456900's FAIL_IFs
+	PxWrapper *Get_Proximity_Object() const { return(ProximityObject); }	// inline only (the copy constructor 0x44ADA0 reads src's through it: a direct read gives ecx where the client has edi)  // NAME 2 builder: what it returns
 
 	float Unknown04;									// +0x04 0 (type 24's slot +0x34 0x70DCF0 stores its radius here; Update_Proximity passes it as PxWrapper::Update's radius)
 	AABoxClass Unknown08;								// +0x08 (slot +0x7C returns it by value, the copy constructor copies it)  // NAME 2 builder [AABoxClass]: 6 dwords returned by value; type a guess

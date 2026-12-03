@@ -673,12 +673,12 @@ static const char *Unknown_B8ABBC[4][10] = {	// NAME 1: neutral (D10)
 	{ "tbar01_v", "jbar01_v", "pbar01_v", "nbar01_v", "nbar01_v", "nbar01_v", "nbar01_v", "nbar01_v", "nbar01_v", "nbar01_v" },
 	{ "tbar01", "jbar01", "pbar01", "nbar01", "nbar01", "nbar01", "nbar01", "nbar01", "nbar01", "nbar01" },
 };
-static inline EnvMapManagerClass *Unknown_Map_Manager(SpaceClientClass *client) { return(client->EnvironmentMapManager); } static inline LayerClass &Unknown_View_Layer(StarbaseViewClass *view) { return(*view->Unknown80); } void Unknown_496DB0(RenderObjClass *robj);	// 0x496DB0 (ro_funcs.cpp, cdecl), as avatar.cpp's; Unknown_View_Layer / Unknown_Map_Manager: the starbase view's +0x80 layer and the space client's map manager through inlines (0x634140's three NPC buttons and its NPC avatars take the client's registers so)  // NAME 1 [robj]: avatar.cpp's
+void Unknown_496DB0(RenderObjClass *robj);	// 0x496DB0 (ro_funcs.cpp, cdecl), as avatar.cpp's; StarbaseViewClass::Get_Unknown80 / SpaceClientClass::Peek_Environment_Map_Manager: the starbase view's +0x80 layer and the space client's map manager through inlines (0x634140's three NPC buttons and its NPC avatars take the client's registers so)  // NAME 1 neutral [Unknown_496DB0, robj]: avatar.cpp's; the layer helper and ro_funcs.cpp's function not named here
 inline UIStarbaseUnknownCCClass::UIStarbaseUnknownCCClass() : Unknown00(0), Avatar(NULL), AmbientAvatar(NULL), NameTag(NULL), Unknown10(NULL), Unknown14(0), Unknown18(0), Unknown1C(0), Unknown20(0), Unknown24(""), Unknown34(-1) {}
 // NOT EXACT: 0x634140, functional from the pseudocode (D64; SU1): the window's set-up (slot +0x54): the full-screen
 // gadget, the +0x1F8 interface, the player's avatar entry with its name and guild texts, the 14 NPC slots, the four
 // terminals, the four doors with their signs, the ship on the hangar's extents, the bar and table models and the
-// '%s_%dmd' animated models (PT3: client bytes read as source, masked residue 1444 -> 20, frame and slots exact; the three NPC buttons' layer and the NPC avatars' map manager through the inlines Unknown_View_Layer / Unknown_Map_Manager give the client's registers there; the ambient avatar is assigned as the client does it, Unknown13C[i] read again after Create_NEW (0x634634; masked residue 22, two rows more than through a slot local read before the call); the dead Get_Info() reads (D272) send the first entry's string constructor out of line and keep the signs' _Eos out; left: register choices in the NPC loop, i in ebx and npc in edi in the client)
+// '%s_%dmd' animated models (PT3: client bytes read as source, masked residue 1444 -> 20, frame and slots exact; the three NPC buttons' layer and the NPC avatars' map manager through the inlines Get_Unknown80 / Peek_Environment_Map_Manager give the client's registers there; the ambient avatar is assigned as the client does it, Unknown13C[i] read again after Create_NEW (0x634634; masked residue 22, two rows more than through a slot local read before the call); the dead Get_Info() reads (D272) send the first entry's string constructor out of line and keep the signs' _Eos out; left: register choices in the NPC loop, i in ebx and npc in edi in the client)
 // 0x634140
 void StarbaseInterface::Unknown_54()
 {
@@ -703,13 +703,13 @@ void StarbaseInterface::Unknown_54()
 		UnknownC0.D->NameTag->Set_Color(Vector3(0.33f, 0.33f, 0.99f));
 		// (Set_Color: +0x494's colour, then +0x4A4 copied from it)
 		UnknownB0->Unknown_6A1880(UnknownC0.D->Unknown10, 3);
-		if (Client->Unknown_728330()) {
+		if (Client->Get_Guild_Name()) {
 			Client->Get_Avatar()->Unknown_6FFFF0(UnknownC0.D->Unknown24);
 			Vector3 color;
 			Client->Get_Avatar()->Unknown_700670(color);
 			UnknownC0.D->Unknown10->Set_Color(color);
 			// (Set_Color: +0x494's colour, then +0x4A4 copied from it)
-			UnknownC0.D->Unknown34 = Client->Get_Avatar()->Unknown_6FFF50();
+			UnknownC0.D->Unknown34 = Client->Get_Avatar()->Get_Guild_Rank();
 		} else {
 			UnknownC0.D->Unknown24 = "";
 		}
@@ -727,7 +727,7 @@ void StarbaseInterface::Unknown_54()
 			if (npc->Unknown1C) {
 				Unknown13C[i] = new UIStarbaseUnknownCCClass;
 				Unknown13C[i]->AmbientAvatar = Create_NEW(Unknown_642740(npc));
-				Unknown13C[i]->Unknown14 = new ButtonGadgetClass(Unknown13C[i]->AmbientAvatar->BodyObj.Peek(), Unknown_View_Layer(UnknownB0), 5, 0);
+				Unknown13C[i]->Unknown14 = new ButtonGadgetClass(Unknown13C[i]->AmbientAvatar->BodyObj.Peek(), UnknownB0->Get_Unknown80(), 5, 0);
 				Unknown13C[i]->Unknown14->Unknown2C_0A = true;
 				Unknown13C[i]->Unknown14->Set_Last_Sort_Group(true);
 				Unknown64.Unknown_6870E0(Unknown13C[i]->Unknown14, i + 2, View, true, true);
@@ -742,17 +742,17 @@ void StarbaseInterface::Unknown_54()
 				robj = Create_NEW(WW3DAssetManager::Get_Instance()->Create_Render_Obj(Unknown_B8AA18[npc->Get_Booth_Index()]));
 				Unknown_496AE0(robj.Peek(), false);
 				InterfaceMesh->Peek_Object()->Add_Sub_Object_To_Bone(robj.Peek(), name);
-				Unknown13C[i]->Unknown14 = new ButtonGadgetClass(robj.Peek(), Unknown_View_Layer(UnknownB0), 5, 0);
+				Unknown13C[i]->Unknown14 = new ButtonGadgetClass(robj.Peek(), UnknownB0->Get_Unknown80(), 5, 0);
 				Unknown13C[i]->Unknown14->Unknown2C_0A = true;
 				Unknown64.Unknown_6870E0(Unknown13C[i]->Unknown14, i + 2, View, true, false);
 			} else {
 				AvatarDescriptionClass desc(npc->Desc);
-				Unknown13C[i]->Avatar = Create_NEW(new AvatarClass(&desc, true, false, Unknown_Map_Manager(Client->As_Space_Client())));
+				Unknown13C[i]->Avatar = Create_NEW(new AvatarClass(&desc, true, false, Client->As_Space_Client()->Peek_Environment_Map_Manager()));
 				if (Unknown13C[i]->Avatar) {
 					Matrix3D tm = InterfaceMesh->Peek_Object()->Get_Bone_Transform(name); Unknown13C[i]->Avatar->Unknown330 = tm;
 					Unknown13C[i]->Avatar->Unknown_77E3D0(1);
 					Unknown13C[i]->Avatar->Unknown_785F20(true);
-					Unknown13C[i]->Unknown14 = new ButtonGadgetClass(Unknown13C[i]->Avatar->BodyObj.Peek(), Unknown_View_Layer(UnknownB0), 5, 0);
+					Unknown13C[i]->Unknown14 = new ButtonGadgetClass(Unknown13C[i]->Avatar->BodyObj.Peek(), UnknownB0->Get_Unknown80(), 5, 0);
 					Unknown13C[i]->Unknown14->Unknown2C_0A = true;
 					Unknown13C[i]->Unknown14->Set_Last_Sort_Group(true);
 					Unknown64.Unknown_6870E0(Unknown13C[i]->Unknown14, i + 2, View, true, true);
@@ -1518,7 +1518,7 @@ bool StarbaseInterface::Process_Input(int key)
 				} else {
 					_snprintf(anim, sizeof(anim), "%sa.%sa-out", Unknown_B8A978[column], Unknown_B8A978[column]);
 				}
-				InterfaceMesh->Unknown_5B8EE0(0, 0, anim, false, 0, 0, 0, -1);
+				InterfaceMesh->Queue_Animation(0, 0, anim, false, 0, 0, 0, -1);
 				SoundLibrary::Play_2D_Sound(Unknown_B8A8D8[column], 2);
 				UnknownC0.D->Avatar->Unknown_7896B0(3);
 				UnknownB0->Unknown_69CBE0();
@@ -2291,13 +2291,13 @@ void StarbaseInterface::Unknown_63AC60()
 			UnknownC0.D->Unknown10->Set_Hidden(false);
 		}
 		Unknown_63F490(UnknownC0.D);
-		if (Client->Get_Avatar()->Unknown_6FFF50() != UnknownC0.D->Unknown34) {
-			if (Client->Unknown_728300()) {
+		if (Client->Get_Avatar()->Get_Guild_Rank() != UnknownC0.D->Unknown34) {
+			if (Client->Is_Guilded()) {
 				Client->Get_Avatar()->Unknown_6FFFF0(UnknownC0.D->Unknown24);
 				Vector3 color;
 				Client->Get_Avatar()->Unknown_700670(color);
 				UnknownC0.D->Unknown10->Set_Color(color);
-				UnknownC0.D->Unknown34 = Client->Get_Avatar()->Unknown_6FFF50();
+				UnknownC0.D->Unknown34 = Client->Get_Avatar()->Get_Guild_Rank();
 			} else {
 				UnknownC0.D->Unknown24 = "";
 				UnknownC0.D->Unknown34 = -1;
@@ -2338,8 +2338,8 @@ void StarbaseInterface::Unknown_63AC60()
 		}
 
 		ClientObjectClass *object = Client->As_Space_Client()->Find_Object(savatar->Unknown00);	// NAME 1 neutral: restates the type
-		if (object && object->Unknown_6FFF50() != savatar->Unknown34) {
-			if (object->Unknown_6FFE90()) {
+		if (object && object->Get_Guild_Rank() != savatar->Unknown34) {
+			if (object->Is_Guilded()) {
 				object->Unknown_6FFFF0(savatar->Unknown24);
 				Vector3 color;
 				if (Unknown_641EB0(savatar)) {
@@ -2349,7 +2349,7 @@ void StarbaseInterface::Unknown_63AC60()
 				}
 				object->Unknown_700670(color);
 				savatar->Unknown10->Set_Color(color);
-				savatar->Unknown34 = object->Unknown_6FFF50();
+				savatar->Unknown34 = object->Get_Guild_Rank();
 			} else {
 				savatar->Unknown24 = "";
 				savatar->Unknown34 = -1;
@@ -2757,7 +2757,7 @@ void StarbaseInterface::Unknown_63C890()
 
 
 
-static inline LayerClass &Unknown_Layer(StarbaseViewClass *view) { return(*view->Unknown80); }	// (the view's +0x80 layer: 0x63CA50 reads it through this for the button: read directly the view and the avatar swap ecx / edx)  // NAME 1: neutral (D10)
+// (the view's +0x80 layer: 0x63CA50 reads it through the inline StarbaseViewClass::Get_Unknown80 for the button: read directly the view and the avatar swap ecx / edx)
 // 0x63CA50 ('(%s) Adding avatar %s in room %d': a known avatar's entry made, its name tags and gadget, into +0xD4)
 void StarbaseInterface::Unknown_63CA50(int id, const Matrix3D &transform, int flags)
 {
@@ -2774,13 +2774,13 @@ void StarbaseInterface::Unknown_63CA50(int id, const Matrix3D &transform, int fl
 	savatar->Avatar->BodyObj->Set_LOD_Bias(1.0f);
 	UnknownB0->Unknown_6A1880(savatar->Unknown10, 3);
 	ClientObjectClass *object = sclient->Find_Object(savatar->Unknown00);
-	if (object && object->Unknown_6FFF00()) {
+	if (object && object->Get_Guild_Name()) {
 		object->Unknown_6FFFF0(savatar->Unknown24);
 		Vector3 color(0.33f, 0.33f, 0.99f);
 		object->Unknown_700670(color);
 		savatar->Unknown10->Set_Color(color);
 		// (Set_Color: +0x494's colour, then +0x4A4 copied from it)
-		savatar->Unknown34 = object->Unknown_6FFF50();
+		savatar->Unknown34 = object->Get_Guild_Rank();
 	} else {
 		savatar->Unknown24 = ""; savatar->Avatar->Unknown318.size(); savatar->Avatar->Unknown318.size();	// D272: two dead reads; the client calls the string's assign out of line here
 	}
@@ -2789,7 +2789,7 @@ void StarbaseInterface::Unknown_63CA50(int id, const Matrix3D &transform, int fl
 	UnknownB0->Unknown_6A1880(savatar->NameTag, 0);
 	savatar->Unknown_633180();
 	UnknownD4[id] = savatar;
-	savatar->Unknown14 = new ButtonGadgetClass(savatar->Avatar->BodyObj.Peek(), Unknown_Layer(UnknownB0), 5, 0);
+	savatar->Unknown14 = new ButtonGadgetClass(savatar->Avatar->BodyObj.Peek(), UnknownB0->Get_Unknown80(), 5, 0);
 	savatar->Unknown14->Unknown2C_0A = true;
 	savatar->Unknown14->Set_Last_Sort_Group(true);
 	Unknown64.Unknown_6870E0(savatar->Unknown14, id + 100, View, true, true);
@@ -3117,7 +3117,7 @@ bool StarbaseInterface::Unknown_641EB0(UIStarbaseUnknownCCClass *savatar)
 		if (aux_data) {
 			AuxDataName name("GroupInfo");
 			DeltaGroupInfoClass *group = (DeltaGroupInfoClass *)Unknown_Find_Field<DeltaContainer>(aux_data, name);
-			if (group && group->ChangeState) {
+			if (group && group->Is_Valid()) {
 				for (int i = 0; i < 5; i++) {
 					if (savatar->Unknown00 == ((DeltaGroupMember *)group->Members.Children[i])->GameID.Value) {
 						return(true);
@@ -3182,7 +3182,7 @@ void StarbaseInterface::Unknown_6415B0()
 		}
 		SoundLibrary::Play_2D_Sound(Unknown_B8A8B0[column], 2);
 	}
-	InterfaceMesh->Unknown_5B8EE0(0, 0, anim, false, 0, 0, 0, -1);
+	InterfaceMesh->Queue_Animation(0, 0, anim, false, 0, 0, 0, -1);
 	InterfaceMesh->Process();
 	Unknown1FD = false;
 	Unknown200 = true;
@@ -3617,7 +3617,7 @@ void StarbaseInterface::Unknown_63BB10(GadgetClass *gadget)
 
 
 
-static inline EnvMapManagerClass *Unknown_Env_Maps(ClientClass *client) { return(client->As_Space_Client()->EnvironmentMapManager); }	// (0x642740 reads the avatar's environment maps through this: read in place its arguments' registers and later temporaries are one step off the client's)  // NAME 1 neutral [client 2 builder]: neutral (D10)
+static inline EnvMapManagerClass *Unknown_Env_Maps(ClientClass *client) { return(client->As_Space_Client()->Peek_Environment_Map_Manager()); }	// (0x642740 reads the avatar's environment maps through this layer around As_Space_Client and SpaceClientClass::Peek_Environment_Map_Manager: read in place, the virtual call outside the layer, its arguments' registers and later temporaries are one step off the client's)  // NAME 1 neutral [client 2 builder]: neutral (D10)
 // (0x642740) a lounge NPC's wandering avatar from '<race>starbase_ambient.ini', its section the NPC's first name: the walk points
 // Location%02d (OffsetBoneName / DestBoneName bones of ExtraBones), the idle actions Action%02d with their Chance%02d, ExtraName%02d and ExtraAnim%02d
 // 0x642740
@@ -3646,7 +3646,7 @@ StarbaseAvatarClass *StarbaseInterface::Unknown_642740(StarbaseNPCClass *npc)
 	if (!str.Is_Empty()) {
 		dest_bone = str;
 	}
-	StarbaseAvatarClass *avatar = new StarbaseAvatarClass(npc->Unknown1C, &npc->Desc, Unknown_Env_Maps(Client));
+	StarbaseAvatarClass *avatar = new StarbaseAvatarClass(npc->Unknown1C, &npc->Desc, Unknown_Env_Maps(Client));	// NAME 2 builder
 	bool sequential = false; if (ini.Find_Entry(section, "Sequential")) sequential = ini.Get_Bool(section, "Sequential", false); avatar->Sequential = sequential;
 	int min_wait = ini.Get_Int(section, "MinWait", 5); int max_wait = ini.Get_Int(section, "MaxWait", 15); int relocate = ini.Get_Int(section, "RelocateChance", 33); int action = ini.Get_Int(section, "ActionChance", 67); avatar->Unknown_78B530(min_wait, max_wait, relocate, action);
 	Matrix3D tm(true);
@@ -3858,8 +3858,8 @@ void StarbaseInterface::Unknown_6417D0()
 
 
 
-
-// NOT EXACT: 0x63E770, functional (inline budget: over SGI's hash_map ours inlines find and both const_iterator conversions where the client calls find 0x643E60 and end()'s conversion 0x6439B0 (frame 0x14 against 0x24; BD4: iterator / const_iterator / last-first forms all give the same code); with the hand table order-only (SB1, O4))
+static inline UIStarbaseUnknownD4Map::const_iterator Find_Entry(UIStarbaseUnknownD4Map &map, unsigned int id) { return map.find(id); }	// a layer (N2, run 2026-12-02): the find 0x643E60 and a const_iterator conversion 0x6439B0 out of line, as the client calls them in 0x63E770 (residue 20 -> 8, 0x6439B0 credited); a lever, not the client's source: there the conversion is end()'s, here find's (notes before 0x63E770)  // NAME 2 builder [map 2, id 2]
+// NOT EXACT: 0x63E770, functional (inline budget: the client calls find 0x643E60 and end()'s const_iterator conversion 0x6439B0 out of line, with find's const_iterator written in place; through Find_Entry ours calls find and the conversion of find's result out of line, end() inlined (frame 0x1C against 0x24, 8 masked rows); N2 2026-12-02: a const find (layer or const reference), an iterator-returning layer, the end() in its own layer or a test layer, 1-16 dead size() reads: all inline everything; BD4: iterator / const_iterator / last-first forms all give the same code; with the hand table order-only (SB1, O4))
 // 0x63E770
 void StarbaseInterface::Unknown_63E770()
 {
@@ -3868,7 +3868,7 @@ void StarbaseInterface::Unknown_63E770()
 	while (it != UnknownEC.end()) {
 		UIStarbaseUnknownECStruct *entry = *it;
 		entry->Time += time;
-		UIStarbaseUnknownD4Map::const_iterator found = UnknownD4.find(entry->ID);	// NAME 2 builder
+		UIStarbaseUnknownD4Map::const_iterator found = Find_Entry(UnknownD4, entry->ID);	// NAME 2 builder
 		if (found != UnknownD4.end() && (*found).second) {
 			AvatarClass *avatar = (*found).second->Avatar.Peek();	// NAME 2 builder
 			if (avatar->Unknown318.size() && entry->Time <= 10.0f) {

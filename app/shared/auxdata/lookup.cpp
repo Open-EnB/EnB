@@ -79,7 +79,7 @@ bool LookupClass::Is_Set(int index) const
 	if (!Is_Valid_Index(index)) {
 		return false;
 	}
-	return Entries[index]->ChangeState != DELTA_UNSET;
+	return Entries[index]->Is_Valid();
 }
 
 
@@ -91,7 +91,7 @@ bool LookupClass::Is_Changed(int index) const
 	if (!Is_Valid_Index(index)) {
 		return false;
 	}
-	return Entries[index]->ChangeState > DELTA_APPLIED;
+	return Entries[index]->Is_Changed();
 }
 
 
@@ -109,20 +109,20 @@ DeltaItem *LookupClass::Find(const AuxDataName &name)  // NAME 2 builder [name]
 bool LookupClass::Is_Set(const AuxDataName &name) const
 {
 	G_ASSERT(!name.Is_Wildcard());
-	std::map<const char *, DeltaItem *>::const_iterator i = Unknown10.find(name.Get_String());  // NAME 1 neutral [i]
-	if (i == Unknown10.end() || (*i).second == 0) {
+	const DeltaItem *d = Find_Entry(name.Get_String()); Unknown10.size();	// a dead size() (D272, notes)  // NAME 2 builder [d]
+	if (d == 0) {
 		return false;
 	}
-	return (*i).second->ChangeState != DELTA_UNSET;
+	return d->Is_Valid();
 }
 bool LookupClass::Is_Changed(const AuxDataName &name) const
 {
 	G_ASSERT(!name.Is_Wildcard());
-	std::map<const char *, DeltaItem *>::const_iterator i = Unknown10.find(name.Get_String());  // NAME 1 neutral [i]
-	if (i == Unknown10.end() || (*i).second == 0) {
+	const DeltaItem *d = Find_Entry(name.Get_String()); Unknown10.size();	// a dead size() (D272, notes)  // NAME 2 builder [d]
+	if (d == 0) {
 		return false;
 	}
-	return (*i).second->ChangeState > DELTA_APPLIED;
+	return d->Is_Changed();
 }
 
 
@@ -137,8 +137,12 @@ bool LookupClass::Is_Changed(const AuxDataName &name) const
 **	`map[key] = delta` brings the map's _Insert 0x4ACF30 (exact) and vector insert 0x4ACC60,
 **	begin 0x4ACBB0, the pair constructor 0x4ACF00 and _Dec 0x4AD280 (copies elsewhere: not
 **	counted). Not rebuilt yet: 0x4AC720 (name.cpp/permstr.cpp callers). The name tests 0x4ACA90 and
-**	0x4ACB20 (lines 111 and 120) are functional: they call the map's find 0x4ACBD0 out of line, ours
-**	inline it (tried 2026-10-25: const or not, a local key, a wrapper, an inline helper, the find's
-**	address taken earlier in the file, four more inlined finds before them: all inline it). Find
+**	0x4ACB20 (lines 111 and 120) call the map's const find 0x4ACBD0 out of line (its lower bound
+**	inlined): exact (N2, run 2026-12-02) through the inline const member Find_Entry (lookup.h; one layer
+**	above the find, this kept in esi: a file-static helper over the map moved the map into esi) with one
+**	dead Unknown10.size() after each site (D272, a budget device, no bytes: without it the find inlines,
+**	with two or more in Is_Set alone the same code). Tried 2026-10-25 without the dead read: const or not,
+**	a local key, a wrapper, an inline helper, the find's address taken earlier, four more inlined finds
+**	before them: all inline it. Find
 **	0x4AC9F0 (line 104): the map is keyed by the interned name pointer (_Lbound 0x4AD240).
 */

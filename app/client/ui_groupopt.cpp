@@ -179,19 +179,19 @@ void UIGroupOptClass::Deactivate()
 
 
 
-// NOT EXACT: inline budget (explain.py: relocation first, the draft's auxdata.h path, then 12 calls vs 13: the client calls rtti.h's cast 0x598D80 out of line in the GroupInfo find, as ui_group.cpp's 0x598370; attempts.py show 0x59B220)
+template<class C> inline C *Unknown_GroupOpt_Find_Changed(DeltaContainer *root, const AuxDataName &name) { root->Children.size(); C *t = Unknown_Find_Field<C>(root, name); return((t && t->Is_Changed()) ? t : NULL); }  // NAME 1 neutral [root 2, name 2, t 1]: neutral (D10): auxdata.h's find, NULL unless changed (+0x70 > 1); as ui_group.cpp's Unknown_Group_Find_Set, the dead read spends the inline budget so rtti.h's Cast 0x598D80 goes out of line as the client (D130, not the client's code)
 // 0x59B220
 void UIGroupOptClass::Unknown_60()
 {
 	SpaceClientClass *sclient = Client->As_Space_Client();
 	FAIL_IF(!sclient) return;
-	AuxDataName name("GroupInfo"); DeltaGroupInfoClass *group = (DeltaGroupInfoClass *)Unknown_Find_Field<DeltaContainer>(sclient->AuxData, name);
-	if (group && group->ChangeState > DELTA_APPLIED) {
+	AuxDataName name("GroupInfo"); DeltaGroupInfoClass *group = (DeltaGroupInfoClass *)Unknown_GroupOpt_Find_Changed<DeltaContainer>(sclient->AuxData, name);	// NAME 2 builder [name 2, group 2]: the aux-data name GroupInfo and its field
+	if (group) {
 		Update_Button_States();
 		Update_From_Group_Info();
 	}
 	ClientObjectClass *avatar = sclient->Get_Avatar();
-	if (avatar && avatar->GameID != LastAvatarID) {
+	if (avatar && LastAvatarID != avatar->GameID) {
 		GroupFindWindow->Deactivate();
 		LastAvatarID = avatar->GameID;
 	}
@@ -405,15 +405,15 @@ bool UIGroupOptClass::Unknown_59BC00()
 }
 
 
-// NOT EXACT: inline budget (explain.py as 0x59B220: the client calls rtti.h's cast 0x598D80 out of line; a file-end inline_depth(1) matched it but broke the constructor and destructor; attempts.py show 0x59BC40)
+#pragma inline_depth(2)	// read at the file end, so for every function here: depth 2 keeps the ctor / dtor's RefCountPtr -> Release_Ref inline and puts rtti.h's Cast 0x598D80 (depth 3 through auxdata.h's set-field find) out of line in 0x59BC40 as the client (a code-generation lever, D130; inline_depth(1) lost the ctor / dtor)
 // 0x59BC40
 void UIGroupOptClass::Update_From_Group_Info()
 {
 	SpaceClientClass *sclient = Client->As_Space_Client();
 	FAIL_IF(!sclient) return;
 	FAIL_IF(!sclient->AuxData) return;
-	AuxDataName name("GroupInfo"); DeltaGroupInfoClass *group = (DeltaGroupInfoClass *)Unknown_Find_Field<DeltaContainer>(sclient->AuxData, name);
-	if (group && group->ChangeState) {
+	AuxDataName name("GroupInfo"); DeltaGroupInfoClass *group = (DeltaGroupInfoClass *)Unknown_Find_Set_Field<DeltaContainer>(sclient->AuxData, name);	// NAME 2 builder [name 2, group 2]: the aux-data name GroupInfo and its field, when set
+	if (group) {
 		Unknown0A0 = group->LookingForGroup.Value;
 		((RenderObjGadgetClass *)Buttons[1])->Unknown34->Change_Text(Looking_Button_Texts[Unknown0A0], 0);
 		CheckButtons[0]->Set_Checked(group->AllowGroupInvite.Value);

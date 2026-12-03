@@ -190,7 +190,7 @@ void TractorCameraControllerClass::Place_Module()
 	Matrix3D tm;
 	tm.Obj_Look_At(ship->Unknown_24(), target_pos, 0.0f);
 	Unknown0C->Position = tm * offset;
-	Unknown0C->Unknown14 = true;
+	Unknown0C->WorldUp = true;
 	Unknown0C->TargetID = Client->TractorTargetID;
 	Unknown0C->Start();
 }

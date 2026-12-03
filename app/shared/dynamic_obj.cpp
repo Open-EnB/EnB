@@ -15,13 +15,13 @@ DynamicObjectClass::DynamicObjectClass() :
 }
 
 // 0x44ADA0
-// NOT EXACT: register (the source's PxWrapper in edi, ours in ecx; attempts.py show 0x44ADA0)
+// (src's PxWrapper read through the inline accessor: the client loads it into edi after the new)
 DynamicObjectClass::DynamicObjectClass(const DynamicObjectClass &src) :
 	Unknown04(src.Unknown04),
 	Unknown08(src.Unknown08),
 	ProximityObject(NULL)
 {
-	ProximityObject = new PxWrapper(this, *src.ProximityObject);
+	ProximityObject = new PxWrapper(this, *src.Get_Proximity_Object());
 }
 
 

@@ -38,8 +38,9 @@ public:
 	bool Is_Set(int index) const;				// 0x4AC8D0, the field's ChangeState != DELTA_UNSET (it holds a value)	// NAME 3 agree qwen+sonnet [index 2]; was Unknown_Test_70
 	bool Is_Changed(int index) const;		// 0x4AC960, the field's ChangeState > DELTA_APPLIED (a new value not yet taken up)	// NAME 3 agree qwen+sonnet [index 2]; was Unknown_Test_70_Above_1
 	DeltaItem *Find(const AuxDataName &name);				// 0x4AC9F0 (no wildcards)  // NAME 2 builder [name 2]: describes what it does
-	bool Is_Set(const AuxDataName &name) const;			// NOT EXACT 0x4ACA90 (lookup.cpp's notes), by name (no wildcards)	// NAME 3 agree qwen+sonnet [name 2]; was Unknown_Test_70
-	bool Is_Changed(const AuxDataName &name) const;	// NOT EXACT 0x4ACB20 (lookup.cpp's notes), by name (no wildcards)	// NAME 3 agree qwen+sonnet [name 2]; was Unknown_Test_70_Above_1
+	const DeltaItem *Find_Entry(const char *key) const { std::map<const char *, DeltaItem *>::const_iterator i = Unknown10.find(key); if (i == Unknown10.end()) return 0; return (*i).second; }	// inline: the field named key or 0; its find is 0x4ACBD0, out of line below Is_Set / Is_Changed (lookup.cpp's notes)  // NAME 2 builder [key 2, i 1]
+	bool Is_Set(const AuxDataName &name) const;			// 0x4ACA90, by name (no wildcards)	// NAME 3 agree qwen+sonnet [name 2]; was Unknown_Test_70
+	bool Is_Changed(const AuxDataName &name) const;	// 0x4ACB20, by name (no wildcards)	// NAME 3 agree qwen+sonnet [name 2]; was Unknown_Test_70_Above_1
 
 	std::vector<DeltaItem *> Entries;					// +0x00 (the name is a guess)  // NAME 2 [Entries]: describes what it does
 	std::map<const char *, DeltaItem *> Unknown10;	// +0x10 the fields by their interned names  // NAME 1 neutral [Unknown10]

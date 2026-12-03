@@ -287,6 +287,24 @@ USE_GAP_ORDER = True
 # (after its last) in object order take the client functions right below it (right after it), padding-only gaps
 # (`edge_order`); cross-object byte-identical copies (P-C4-1's range end)
 USE_EDGE_ORDER = True
+# Proposal (N5, run 2026-12-02; the coordinator's call, D246): short_order / edge_order through held starts. A gap
+# (or an object's tail) whose verified starts include ones exact COMDAT copies already hold (an implicit operator=,
+# a template instance, a scalar deleting destructor: not `own`, so not in the object order) failed the count, and
+# its short own functions (a function-static's atexit `_$E` stub, a 12-byte counter) stayed short. The held starts
+# are skipped: the free ones must be as many as the members (a tail: taken in order while each fits), each member
+# fullmatching at its free start with D80's checks, padding-only from P's / the held function's / the previous
+# member's end and after it to the next start (`held_order`). Measured on the app: +6 (co_player_relationship
+# 0x70CBC0-0x70CC20, timer_manager 0x4A0F90, ui_registration 0x5F0660), nothing else changed.
+USE_HELD_ORDER = True
+# D246 (N14, run 2026-12-02; accepted by the coordinator): a tie whose candidates differ only in relocated fields that
+# point at functions this run already has exact (`reloc_target_ties`). After the late rounds (CR6's credits come after
+# D80's last round, so D80 never sees them): of a still-tied function's candidates, the one at which every field that
+# differs among the candidates resolves (thunks followed) to the one address its target symbol is exact at. Refused
+# when a differing field's target is not exactly one exact address, is not a function, or is a literal; when not
+# exactly one candidate agrees; when the address is held by another symbol or two symbols propose it.
+# unknown_474530.obj's ??_E vector<LandDecorationVertexStruct> / vector<unsigned short> 0x47CCE0 / 0x47CDA0: their
+# pushed element destructors ??1 are exact at 0x47D1B0 / 0x47D1F0.
+USE_RELOC_TARGET_TIE = True
 # D246 (EX, run 2026-11-17b): the same alignment at a gap's two edges when the gap also holds a not-exact own
 # function (which ends short_order's count test): from the exact P forward and from the exact Q backward, the
 # `short` / `multiple` own functions take the client's verified starts next to P's end (Q's start) one by one, each
@@ -1785,6 +1803,20 @@ def _match_objects(img, paths, region=None, callers=False, extern_called=None, c
             r.pop('count', None), r.pop('identical', None)
             claimed[a].add(r['symbol'])
             learn(r, obj, sec, s, length, a)
+    for _ in range(RELOC_TARGET_ROUNDS if USE_RELOC_TARGET_TIE else 0):
+        got = reloc_target_ties(results, pending, done, claimed, text, start, thunk)
+        if not got:
+            break
+        for item, a in got:
+            r, obj, sec, s, length = item[:5]
+            r['status'] = 'exact'
+            r['addresses'] = [f'0x{a:06X}']
+            r['tiebreak'] = True
+            r['reloc_target'] = True
+            r.pop('count', None), r.pop('identical', None)
+            claimed[a].add(r['symbol'])
+            learn(r, obj, sec, s, length, a)
+            done.add(id(r))
     if USE_VX_SLOT_CONTRA:
         bad = vx_slot_contradicted(img, results, known, thunk)
         for r, *_ in results:
@@ -4229,6 +4261,10 @@ def xcu_position(img, results, ranges, text, base, claimed, thunk):
         by_obj[id(item[1])][item[0]['symbol']] = item
     out = []
     sparse_objs = set()     # CR4: id() of the objects xcu_sparse placed
+    holders = collections.defaultdict(set)     # N4: address -> id() of the objects exact there
+    for r, o, *_ in results:
+        if r['status'] == 'exact':
+            holders[int(r['addresses'][0], 16)].add(id(o))
     for key, defs in by_obj.items():
         if key not in ranges:
             continue
@@ -4261,14 +4297,19 @@ def xcu_position(img, results, ranges, text, base, claimed, thunk):
                     return False
             return True
         sub = xcu_subrun(run, len(inits), fits)
+        kind = 'table'
+        got = {}
         if sub is not None:
             got = {n: a for n, a in zip(inits, sub)}
         elif USE_CR4_XCU_SPARSE:
             got = xcu_sparse(inits, wins, run, index, defs, claimed, obj, text, base)
-            if not got:
-                continue
-            sparse_objs.add(key)
-        else:
+            if got:
+                sparse_objs.add(key)
+                kind = 'sparse'
+        if not got and USE_N4_XCU_ZERO_STRETCH:
+            got = xcu_zero_stretch(img, inits, orders[key], defs, claimed, obj, text, base, holders)
+            kind = 'stretch'
+        if not got:
             continue
         todo = list(got.items())
         while todo:         # what the initialisers' own bytes reach: the wrapper they call, the atexit stub they push
@@ -4291,7 +4332,8 @@ def xcu_position(img, results, ranges, text, base, claimed, thunk):
                 todo.append((sym['name'], v))
         for n, a in got.items():
             if defs[n][0]['status'] != 'exact':
-                out.append((defs[n], a, ('sparse' if sub is None else 'table') if n in inits else 'linked'))
+                out.append((defs[n], a, kind if n in inits else 'linked'))
+                holders[a].add(key)
     if sparse_objs:
         # CR4: a sparse object's pick that another object's credit of this round also takes is dropped
         holders = collections.defaultdict(set)
@@ -4370,6 +4412,60 @@ def xcu_sparse(inits, wins, run, index, defs, claimed, obj, text, base):
     return got
 
 
+# D246 proposal (N4, run 2026-12-02): when neither the sub-run nor the sparse picks place an object's initialisers, the
+# CRT table's zero slots do: they are object boundaries (unknown_4441e0.cpp's notes: 137 of 138 measured), so a stretch
+# between two zero slots holding exactly as many entries as the object lists, one of them within RANGE_GAP of one of the
+# object's exact own functions, each initialiser fullmatching at its entry in .CRT$XCU order and none held by another
+# symbol, is the object's when it is the only such stretch. main.obj's three (0x4442C0, 0x445260, 0x445540, entries
+# 21-23): its range ran to the update's guest WinMain 0x526DE0 (150 entries in the windows) and its first window began
+# 0x70 above 0x4442C0. Also unknown_445740.obj's [0x448BE0, 0x448BB0], the table's one run out of code order (its
+# PermStringInit after its own guard; fp_ita's D240 note's lead). No entry may be exact in another object: the `_$E`
+# names repeat across objects, so `claimed` alone let unknown_82ecb0.obj (whose client object has no initialisers)
+# take udpconn.obj's [0x82C600, 0x82EC80]. kind 'stretch'
+USE_N4_XCU_ZERO_STRETCH = True
+
+
+def xcu_zero_stretches(img):
+    """The CRT initialiser table's entries split at its zero slots: [[address, ...], ...] in table order."""
+    if 'stretches' not in _xcu:
+        out, cur = [], []
+        for va in range(XCU_TABLE[0], XCU_TABLE[1], 4):
+            o = img.offset(va)
+            v = struct.unpack_from('<I', img.data, o)[0] if o is not None else 0
+            if v:
+                cur.append(v)
+            elif cur:
+                out.append(cur)
+                cur = []
+        if cur:
+            out.append(cur)
+        _xcu['stretches'] = out
+    return _xcu['stretches']
+
+
+def xcu_zero_stretch(img, inits, order, defs, claimed, obj, text, base, holders):
+    """USE_N4_XCU_ZERO_STRETCH: {initialiser: table entry} from the one fitting zero-delimited stretch, else {}."""
+    own = [a for _, a, _ in order if a is not None]
+    if not own:
+        return {}
+    fits = []
+    for st in xcu_zero_stretches(img):
+        if len(st) != len(inits) or not any(abs(t - a) <= RANGE_GAP for t in st for a in own):
+            continue
+        ok = True
+        for n, a in zip(inits, st):
+            r, _, sec, s, length = defs[n]
+            if claimed[a] - {n} or holders[a] - {id(obj)} or (r['status'] == 'exact' and int(r['addresses'][0], 16) != a) \
+                    or r['status'] != 'exact' and not _fullmatch_at(obj, sec, s, length, text, base, a):
+                ok = False
+                break
+        if ok:
+            fits.append(st)
+    if len(fits) != 1:
+        return {}
+    return {n: a for n, a in zip(inits, fits[0]) if defs[n][0]['status'] != 'exact'}
+
+
 USE_ORDER_IN_RANGE = True
 
 
@@ -4433,7 +4529,121 @@ def short_order(img, results, text, base, claimed, known):
                     break
             if ok:
                 out += list(zip(members, cands))
+    if USE_HELD_ORDER:
+        taken = {a for _, a in out} | {it[0]['symbol'] for it, _ in out}
+        out += [(it, a) for it, a in held_order(img, results, text, base, claimed, known)
+                if a not in taken and it[0]['symbol'] not in taken]
     return out
+
+
+RELOC_TARGET_ROUNDS = 4
+
+
+def reloc_target_ties(results, pending, done, claimed, text, base, thunk):
+    """USE_RELOC_TARGET_TIE: [(pending item, address)] for tied functions whose candidates differ only in relocated
+    fields that reach functions this run has exact at one address each (see the flag). `thunk`: {thunk: target}."""
+    exact_at = collections.defaultdict(set)
+    for r, *_ in results:
+        if r['status'] == 'exact':
+            exact_at[r['symbol']].add(int(r['addresses'][0], 16))
+
+    def value(h, k, typ, addend):
+        o = h - base
+        if o < 0 or o + k + 4 > len(text):
+            return None
+        if typ == 0x06:
+            v = (struct.unpack('<I', text[o + k:o + k + 4])[0] - struct.unpack('<I', addend)[0]) & 0xFFFFFFFF
+        else:
+            v = (h + k + 4 + struct.unpack('<i', text[o + k:o + k + 4])[0]) & 0xFFFFFFFF
+        return thunk.get(v, v)
+
+    proposals = []
+    for item in pending:
+        r, obj, sec, s, length, hits = item
+        if id(r) in done or r['status'] != 'multiple' or len(hits) < 2:
+            continue
+        differing, ok = [], True
+        for k, n, typ, sym, addend in obj.reloc_targets(sec, s, length):
+            if n != 4 or typ not in (0x06, 0x14):
+                continue
+            vals = [value(h, k, typ, addend) for h in hits]
+            if len(set(vals)) == 1:
+                continue
+            if sym is None or sym['class'] != 2 or (sym['type'] >> 4) != 2 or obj.literal(sym) is not None \
+                    or generated(sym['name']) or len(exact_at.get(sym['name'], ())) != 1:
+                ok = False      # a differing field this rule cannot read: no evidence either way
+                break
+            differing.append((next(iter(exact_at[sym['name']])), vals))
+        if not ok or not differing:
+            continue
+        agree = [h for i, h in enumerate(hits) if all(vals[i] == want for want, vals in differing)]
+        if len(agree) == 1 and not claimed[agree[0]] - {r['symbol']}:
+            proposals.append((item, agree[0]))
+    by_addr = collections.Counter(a for _, a in proposals)
+    return [(item, a) for item, a in proposals if by_addr[a] == 1]
+
+
+def held_order(img, results, text, base, claimed, known):
+    """USE_HELD_ORDER: [(item, address)] for short / tied own functions in a gap between consecutive exact own
+    functions P, Q of one object (or after its last one) whose verified starts include held ones (claimed by an
+    exact function, its length known): those are skipped, the rest aligned one to one (see the flag)."""
+    starts = _verified_starts(img)
+    held = {}
+    for r, obj, sec, s, length in results:
+        if r['status'] == 'exact' and r['addresses']:
+            a = int(r['addresses'][0], 16)
+            held[a] = max(held.get(a, 0), length)
+    tail_q = 0xFFFFFFFF
+
+    def fits(item, a, nxt):
+        r, obj, sec, s, length = item
+        return length > 0 and not claimed[a] and _fullmatch_at(obj, sec, s, length, text, base, a) and \
+            _padding(text, base, a + length, nxt) and \
+            break_tie(obj, sec, s, length, text, base, [a], img, known)[0] == [a]
+
+    def walk(members, p, pend, q):
+        cands = starts[bisect.bisect_right(starts, p):bisect.bisect_left(starts, q)]
+        if not any(claimed[a] for a in cands):
+            return None             # short_order's / edge_order's own case
+        if q != tail_q and sum(1 for a in cands if not claimed[a]) != len(members):
+            return None
+        got, end, mi = [], pend, 0
+        for k, a in enumerate(cands):
+            nxt = cands[k + 1] if k + 1 < len(cands) else q
+            if claimed[a]:
+                if a not in held or not _padding(text, base, end, a):
+                    return got if q == tail_q else None
+                end = a + held[a]
+                continue
+            if mi >= len(members):
+                return got if q == tail_q else None
+            item = members[mi]
+            if not _padding(text, base, end, a) or not fits(item, a, nxt):
+                return got if q == tail_q else None
+            got.append((item, a))
+            end = a + item[4]
+            mi += 1
+        if q != tail_q and (mi != len(members) or not _padding(text, base, end, q)):
+            return None
+        return got
+
+    out = []
+    for key, order in _object_order(results).items():
+        exact = [i for i, (k, a, it) in enumerate(order) if a is not None]
+        if not exact or any(order[i][1] >= order[j][1] for i, j in zip(exact, exact[1:])):
+            continue
+        for i, j in list(zip(exact, exact[1:])) + [(exact[-1], len(order))]:
+            members = [it for _, _, it in order[i + 1:j]]
+            if not members or any(it[0]['status'] not in ('short', 'multiple') or it[4] <= 0 for it in members):
+                continue
+            q = order[j][1] if j < len(order) else tail_q
+            got = walk(members, order[i][1], order[i][1] + order[i][2][4], q)
+            if got:
+                out += got
+    by_addr = collections.defaultdict(set)
+    for (r, *_), a in out:
+        by_addr[a].add(r['symbol'])
+    return [(it, a) for it, a in out if len(by_addr[a]) == 1]
 
 
 def edge_order(img, results, text, base, claimed, known):

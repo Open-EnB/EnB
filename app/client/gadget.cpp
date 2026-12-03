@@ -435,7 +435,7 @@ void GadgetClass::Enable(bool on)
 	}
 }
 
-// NOT EXACT: shape / order (masked residue 13 rows, 0x101/0x102 inline instead of after 0x42EC60 and the client's second cmp ax,bp in both Up tests; written from the client's 0x65F780 for the proof-of-concept client: the input's next event to the
+// NOT EXACT 0x65F780: shape / order (masked residue 13 rows, 0x101/0x102 inline instead of after 0x42EC60 and the client's second cmp ax,bp in both Up tests; written from the client's 0x65F780 for the proof-of-concept client: the input's next event to the
 // manager's gadgets: the held gadget first, then every gadget under the pointer)
 KernelEventClass GadgetClass::Process_Input(GadgetListManagerClass *manager)
 {

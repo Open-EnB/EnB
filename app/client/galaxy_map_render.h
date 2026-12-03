@@ -255,7 +255,7 @@ public:
 	virtual bool Add_To_Scene(const RefCountPtr<SceneClass> &scene);	// +0x1C 0x7ABB80 (FAIL_IF '!scene')
 	virtual SceneClass *Remove_From_Scene();				// +0x20 0x7ABC10
 
-	bool Unknown_7AB6D0(std::hash_map<int, RefCountPtr<GalaxyMapRenderSystemClass> > &systems, bool explored);	// 0x7AB6D0  // NAME 1 [systems, explored]: what it finds; 0x7A5400's
+	bool Attach_To_System(std::hash_map<int, RefCountPtr<GalaxyMapRenderSystemClass> > &systems, bool explored);	// 0x7AB6D0  // NAME 2 builder [systems 2, explored 2]; was Unknown_7AB6D0: finds the sector's system, adds itself to its Sectors, sets its colour; explored is 0x7A5400's
 	void Update_Position(GalaxyMapClient *map, const Vector3 &offset, Vector3 *position);	// 0x7AB8B0  // NAME 3 agree qwen+sonnet [map 1 neutral, offset 1 neutral, position 1 neutral]; was Unknown_7AB8B0: neutral
 	Vector3 &Get_Color(Vector3 &color, bool invert);	// 0x7ABA70 (FAIL_IF '!sys_data': the colour)  // NAME 3 agree qwen+sonnet [invert 3 agree]; was Unknown_7ABA70: 1 - colour
 	void Add_Gate(const RefCountPtr<GalaxyMapRenderGateClass> &gate);	// 0x7ABDD0  // NAME 3 agree qwen+sonnet [gate 1 neutral]; was Unknown_7ABDD0: what it stores

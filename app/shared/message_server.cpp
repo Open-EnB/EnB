@@ -4,7 +4,7 @@
 #include <time.h>
 #include "..\..\libs\wwonline\wnet\tcpmgr.h"
 #include "..\..\libs\wwonline\wnet\tcpcon.h"
-
+#include <string>
 // PLACEMENT: provisional (D137): see message.h; its own object because the reporters
 // (message.cpp) call 0x4BCD10 instead of inlining it
 
@@ -181,4 +181,9 @@ void MessageServerProtocolClass::Add_Message(int level, Wstring &sender, Wstring
 **	send every queued message's text to the clients whose filters take it, and empty the queue) and two
 **	unreferenced methods (0x4BD3F0 a client's filters against a message, 0x4BCD30 inlines it; 0x4BD470
 **	another way in for a message, under the lock), with the ArrayList instances they use (0x4BD3A0-0x4BDEF0).
+**
+**	<string>: its guard initialiser 0x4BDFB0 ends the object (the client's .CRT$XCU table gives it to this
+**	object, not message_filter's). It costs the destructor 0x4BCB50 no EH state now that ~TCPMgr is declared as
+**	in EA's tcpmgr.h (no throw()): with <new>'s throw() operator delete and a throw() ~TCPMgr the whole
+**	delete-expression is nothrow and VC6 drops the state 2 store around it (run 2026-12-02, N24).
 */

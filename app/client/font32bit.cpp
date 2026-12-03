@@ -116,7 +116,7 @@ static inline void Empty_Cell(int x0, int fixed, int spacing, int &left, int &ri
 	}
 }
 
-// NOT EXACT: (D64) register allocation: masked 75 -> 34 with the fallback behind Empty_Cell; left: the client keeps x0 and this in memory (its frame 0x3C, ours 0x38) and MinXSpacing in esi
+// NOT EXACT 0x6BC120: (D64) register allocation: masked 75 -> 34 with the fallback behind Empty_Cell; left: the client keeps x0 and this in memory (its frame 0x3C, ours 0x38) and MinXSpacing in esi
 void Font32Bit::Make_Proportional(SurfaceClass * surface)
 {
 	SurfaceClass::SurfaceDescription sd;

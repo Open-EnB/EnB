@@ -146,6 +146,7 @@ public:
 	std::string Unknown204;								// +0x204
 	std::string PrivateChannelName;								// +0x214	// NAME 3 agree qwen+sonnet; was Unknown214
 	bool Unknown224;									// +0x224
+	bool Is_Request_Pending() { return(RequestPending); }	// (inline: ui_radio_join.cpp's and ui_radio_main.cpp's tests)  // NAME 2 builder: what it returns (the file-static helpers' agreed name)
 	bool RequestPending;									// +0x225	// NAME 3 agree qwen+sonnet; was Unknown225
 	bool Unknown226;									// +0x226
 	bool ChatRequestsSent;									// +0x227	// NAME 3 agree qwen+sonnet; was Unknown227

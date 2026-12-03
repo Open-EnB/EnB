@@ -411,7 +411,7 @@ void ChatGadgetClass::Unknown_65CCD0()
 						}
 						break;
 					case 2:
-						if (Client->As_Space_Client()->Unknown_728300()) {
+						if (Client->As_Space_Client()->Is_Guilded()) {
 							
 							Client->Send_Packet(&ClientChatPacketClass(Client->Get_Avatar_ID(), text, 2, NULL));
 						} else {
@@ -467,7 +467,7 @@ void ChatGadgetClass::Unknown_65CCD0()
 
 
 
-// 0x65DE90  // NOT EXACT: functional (D64)
+// 0x65DE90  // NOT EXACT: shape (residue 47, N31 2026-12-02): the client keeps the activation block in line in case 1 (je to the shared return); VC6 puts ours after the default's last goto
 bool ChatGadgetClass::Unknown_65DE90(KernelEventClass *event)
 {
 	SpaceClientClass *sclient = Client->As_Space_Client();	// NAME 2 builder: the space client (As_Space_Client)
@@ -479,82 +479,82 @@ bool ChatGadgetClass::Unknown_65DE90(KernelEventClass *event)
 	ChatPanelInterface *chatpanel = sclient->ChatPanel.Peek();
 	switch (key) {
 		case 0:
-			if (Active) return(true);
+			if (Active) break;
 			Edit->Clear();
-			if (chatpanel == NULL) return(true);
-			if (!chatpanel->Unknown_564F50()) return(true);
-			break;
+			if (chatpanel == NULL) break;
+			if (!chatpanel->Unknown_564F50()) break;
+			goto activate;
 		case 1:
-			if (chatpanel == NULL) return(true);
-			if (!chatpanel->Set_Channel(4)) return(true);
+			if (chatpanel == NULL || !chatpanel->Set_Channel(4)) break;
+		activate:
+			if (!Active) {
+				SoundLibrary::Play_2D_Sound("message_1.wav", 2);
+				Unknown_74(true);
+			}
+			Dirty = true;
 			break;
 		case 2:
-			if (chatpanel == NULL) return(true);
-			if (!chatpanel->Set_Channel(3)) return(true);
-			break;
+			if (chatpanel == NULL) break;
+			if (!chatpanel->Set_Channel(3)) break;
+			goto activate;
 		case 3:
-			if (chatpanel == NULL) return(true);
-			if (!chatpanel->Set_Channel(2)) return(true);
-			break;
+			if (chatpanel == NULL) break;
+			if (!chatpanel->Set_Channel(2)) break;
+			goto activate;
 		case 4:
 			if (chatpanel != NULL) {
 				chatpanel->Set_Channel(1);
 			}
-			break;
+			goto activate;
 		case 6:
-			if (Active) return(true);
-			Edit->Insert("/");
-			TextChanged = true;
-			break;
+			if (Active) break;
+			Edit->Insert("/"); TextChanged = true;
+			goto activate;
 		case 7:
-			if (Reply_To_Target()) break;
+			if (Reply_To_Target()) goto activate;
 		case 5:
 			if (chatpanel != NULL) {
 				chatpanel->Set_Channel(0);
 			}
-			break;
+			goto activate;
 		case 8:
-			if (chatpanel == NULL) return(true);
-			if (!chatpanel->Set_Channel(9)) return(true);
-			break;
+			if (chatpanel == NULL) break;
+			if (!chatpanel->Set_Channel(9)) break;
+			goto activate;
 		case 9:
-			if (chatpanel == NULL) return(true);
+			if (chatpanel == NULL) break;
 			chatpanel->Unknown_567540(1);
-			return(true);
+			break;
 		case 10:
 			Insert_Target_Position();
 			if (!Active) Unknown_65CCD0();
-			return(true);
+			break;
 		case 11:
 			Insert_Position();
 			if (!Active) Unknown_65CCD0();
-			return(true);
+			break;
 		default:
-			if (key > 0x14 && key < 0x1E) {
-				if (!Unknown_65E3E0(key - 0x14)) return(true);
-				if (!Active) {
-					Unknown_65CCD0();
-					return(true);
+			if (key >= 0x15 && key <= 0x1D) {
+				if (Unknown_65E3E0(key - 0x14)) {
+					if (!Active) {
+						Unknown_65CCD0();
+						break;
+					}
+					Dirty = true;
 				}
-				Dirty = true;
-				return(true);
+				break;
 			}
 			if (key < 0x0C || key > 0x14) {
 				return(false);
 			}
 			if (Active) {
 				Unknown_65E250(key - 0x0B);
-				return(true);
+				break;
 			}
 			Unknown_65E3E0(key - 0x0B);
 			TextChanged = true;
-			break;
+			goto activate;
 	}
-	if (!Active) {
-		SoundLibrary::Play_2D_Sound("message_1.wav", 2);
-		Unknown_74(true);
-	}
-	Dirty = true;
 	return(true);
 }
 

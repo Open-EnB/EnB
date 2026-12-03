@@ -25,7 +25,7 @@ SplitStringClass::~SplitStringClass()
 }
 
 
-// NOT EXACT: inline-budget (residue 104, was 201): the head has the client's registers (buf esi, this ebx: skip declared after the cursor test) and frame 0x40 (the block round the add-line code); left: the client zeroes skip between the cursor compare and its jne, stores the too-wide branch's first strlen(buf) in a slot (a named length flips out back into a register here), builds the fill count with lea, keeps last in memory and at the pad site inlines the constructor's _Tidy and calls assign(const char *, n); attempts.py show 0x4F9D90
+// NOT EXACT 0x4F9D90: inline-budget (residue 104, was 201): the head has the client's registers (buf esi, this ebx: skip declared after the cursor test) and frame 0x40 (the block round the add-line code); left: the client zeroes skip between the cursor compare and its jne, stores the too-wide branch's first strlen(buf) in a slot (a named length flips out back into a register here), builds the fill count with lea, keeps last in memory and at the pad site inlines the constructor's _Tidy and calls assign(const char *, n); attempts.py show 0x4F9D90
 bool SplitStringClass::Split(const char *text, float width, int cursor)
 {
 	Lines.clear();

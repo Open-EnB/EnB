@@ -16,7 +16,9 @@ public:
 	virtual ~WarpCameraModuleClass() {}				// 0x79C950, deleting 0x79C920
 	virtual void Update_Camera(Vector3 *des_pos, Quaternion *des_quat);	// +0x08 0x79C970 (looks from Position at the object Unknown18's bounding-sphere centre)	// NAME 5 thunk probable; was Unknown_08: override of the slot the rows name (0x409264)
 	Vector3 Position;									// +0x08 (the controller's placements set it; the constructor 0)  // NAME 3 agree qwen+sonnet: what 0x798570 stores
-	bool Unknown14;										// +0x14 (the constructor true)
+	void Set_World_Up(bool on) { WorldUp = on; }		// (inline: the docking, planet-landing, stargate and take-off placements store +0x14 through it, D16)  // NAME 2 builder [on 2]: what it stores
+	void Set_Target_ID(int id) { TargetID = id; }		// (inline: the same placements store +0x18 through it, D16)  // NAME 2 builder [id 2]: what it stores
+	bool WorldUp;										// +0x14 (the constructor true): 0x79C970 takes world Z as up when set, else the side of the target's X axis facing up  // NAME 2 builder: what 0x79C970 does with it; was Unknown14
 	int TargetID;										// +0x18 (the placements: the avatar's id)	// NAME 3 agree qwen+sonnet; was Unknown18
 };
 

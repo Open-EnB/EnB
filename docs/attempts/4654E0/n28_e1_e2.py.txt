@@ -1,0 +1,74 @@
+HYPOTHESIS = ('N28 e1: the accessor lever on Cast_OBBox (frame 0x168 vs 0x164, a 4-byte local too many): '
+              'XSpacing / YSpacing through Get_Spacing() / Get_YSpacing() at the bounds (each line, X pair, Y pair, all) '
+              'and in the cell loop (each vertex, X, Y, all), and everywhere')
+FILE = 'app/shared/heightfield.cpp'
+SYMBOL = 'HeightMapClass::Cast_OBBox'
+ADDRESS = 0x4654E0
+
+GX, GY = 'Get_Spacing()', 'Get_YSpacing()'
+L = {
+    'i0': '\tint i0 = (int)(min.X / XSpacing + half - 1.0f);\n',
+    'i1': '\tint i1 = (int)(max.X / XSpacing + half + 1.0f);\n',
+    'j1': '\tint j1 = (int)(max.Y / YSpacing + half + 1.0f);\n',
+    'j0': '\tint j0 = (int)(min.Y / YSpacing + half - 1.0f);\n',
+    'v1x': '\t\t\tverts[1].X = verts[0].X + XSpacing;\n\t\t\tverts[1].Y',
+    'v2x': '\t\t\tverts[2].X = verts[0].X + XSpacing;\n',
+    'v2y': '\t\t\tverts[2].Y = verts[0].Y + YSpacing;\n',
+    'v3y': '\t\t\tverts[3].Y = verts[0].Y + YSpacing;\n',
+}
+
+
+def sub(keys):
+    out = []
+    for k in keys:
+        s = L[k]
+        out.append((s, s.replace('XSpacing', GX).replace('YSpacing', GY)))
+    return out
+
+
+FORMS = {}
+for k in L:
+    FORMS[k] = sub([k])
+FORMS['bx'] = sub(['i0', 'i1'])
+FORMS['by'] = sub(['j1', 'j0'])
+FORMS['bounds'] = sub(['i0', 'i1', 'j1', 'j0'])
+FORMS['cx'] = sub(['v1x', 'v2x'])
+FORMS['cy'] = sub(['v2y', 'v3y'])
+FORMS['cell'] = sub(['v1x', 'v2x', 'v2y', 'v3y'])
+FORMS['all'] = sub(list(L))
+HYPOTHESIS = ('N28 e2: e1 continued on the cell loop (anchors were not unique): XSpacing / YSpacing through '
+              'Get_Spacing() / Get_YSpacing() at each vertex site, the X pair, the Y pair, all four')
+FILE = 'app/shared/heightfield.cpp'
+SYMBOL = 'HeightMapClass::Cast_OBBox'
+ADDRESS = 0x4654E0
+
+GX, GY = 'Get_Spacing()', 'Get_YSpacing()'
+HEAD = ('\tint j0 = (int)(min.Y / YSpacing + half - 1.0f);\n\tfor (j = j0; j <= j1; j++) {\n'
+        '\t\tfor (i = i0; i <= i1; i++) {\n\t\t\tVector3 verts[4];\n\t\t\tVector3 normal;\n\t\t\tTriClass tri;\n'
+        '\t\t\ttri.N = &normal;\n\t\t\tGet_Vertex(i, j, &verts[0]);\n')
+LINES = [
+    ('v1x', '\t\t\tverts[1].X = verts[0].X + XSpacing;\n'),
+    (None, '\t\t\tverts[1].Y = verts[0].Y;\n\t\t\tverts[1].Z = Get_Height(i + 1, j);\n'),
+    ('v2x', '\t\t\tverts[2].X = verts[0].X + XSpacing;\n'),
+    ('v2y', '\t\t\tverts[2].Y = verts[0].Y + YSpacing;\n'),
+    (None, '\t\t\tverts[2].Z = Get_Height(i + 1, j + 1);\n\t\t\tverts[3].X = verts[0].X;\n'),
+    ('v3y', '\t\t\tverts[3].Y = verts[0].Y + YSpacing;\n'),
+]
+OLD = HEAD + ''.join(s for _, s in LINES)
+
+
+def form(keys):
+    out = HEAD
+    for k, s in LINES:
+        out += s.replace('XSpacing', GX).replace('YSpacing', GY) if k in keys else s
+    return [(OLD, out)]
+
+
+FORMS = {}
+for k in ('v1x', 'v2x', 'v2y', 'v3y'):
+    FORMS[k] = form([k])
+FORMS['cx'] = form(['v1x', 'v2x'])
+FORMS['cy'] = form(['v2y', 'v3y'])
+FORMS['cell'] = form(['v1x', 'v2x', 'v2y', 'v3y'])
+FORMS['v1x_v3y'] = form(['v1x', 'v3y'])
+FORMS['v2'] = form(['v2x', 'v2y'])

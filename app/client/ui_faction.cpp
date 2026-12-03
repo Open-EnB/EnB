@@ -224,7 +224,7 @@ bool FactionInterface::Process_Input(int key)
 
 
 template<class C> inline C *Unknown_Find_Changed_Field(DeltaContainer *root, const AuxDataName &name)	// NAME 1: neutral (D10)
-{ C *t = Unknown_Find_Field<C>(root, name); return((t && t->ChangeState > DELTA_APPLIED) ? t : NULL); }	// NAME 2 builder [t 1]
+{ C *t = Unknown_Find_Field<C>(root, name); return((t && t->Is_Changed()) ? t : NULL); }	// NAME 2 builder [t 1]
 
 // 0x58DC20
 // NOT EXACT: register (the client keeps the reputation in esi and its frame slot after the order's, +0x28; this keeps it in ebx, at +0x14; the rest is the client's, including the tail call made a jump)

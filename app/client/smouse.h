@@ -42,7 +42,7 @@ public:
 	float HotSpotX;									// +0x1C: the hot spot's x offset (-1/640 per pixel)	// NAME 3 agree qwen+sonnet; was Unknown1C
 	float Unknown20;									// +0x20: the hot spot's y offset (-1/480 per pixel)
 	bool Unknown24;										// +0x24: hidden
-	int Unknown28;										// +0x28
+	int NestingCount;									// +0x28 (ui_scut.cpp 0x6120E0 raises it around a shortcut's use)  // NAME 3 agree qwen+sonnet; was Unknown28: neutral (D10): +0x28 a nesting count (0x6120E0)
 	SMouseDragClass *DragObject;						// +0x2C  // NAME 2 builder: the FAIL_IFs'
 };
 

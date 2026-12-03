@@ -1,0 +1,56 @@
+HYPOTHESIS = ('N48 b1 (0x7917B0): the client keeps ebp = &Unknown_BE8570[letter].Count (lea ...0xbe8574) and re-reads '
+              '[ebp] at the back edge while the entry test uses the loaded Count: Count is held by reference / pointer '
+              '(a const int & or an entry pointer), not copied into an int local; plus continue polarity / loop exit forms.')
+FILE = 'app/client/unknown_phoneme.cpp'
+SYMBOL = 'Unknown_791310Class::Unknown_7917B0'
+ADDRESS = 0x7917B0
+OLD = '''		int count = Unknown_BE8570[letter].Count;
+		PhonemeGroupStruct *group = &PhonemeGroups[Unknown_BE8570[letter].First + count - 1];	// NAME 3 agree qwen+sonnet
+		for (int i = 0; i < Unknown_BE8570[letter].Count; i++, group--) {
+'''
+T = 'Unknown_BE8570[letter]'
+BODY = '''			int len = strlen(group->Text);
+			if (_strnicmp(text, group->Text, len) == 0) {
+				shapes[0] = group->Shapes[0];
+				shapes[1] = group->Shapes[1];
+				return(len);
+			}
+'''
+BODY_CONT = '''			int len = strlen(group->Text);
+			if (_strnicmp(text, group->Text, len) != 0) {
+				continue;
+			}
+			shapes[0] = group->Shapes[0];
+			shapes[1] = group->Shapes[1];
+			return(len);
+'''
+DECL = 'static struct { int First; int Count; } Unknown_BE8570[26];'
+DECL_N = 'static struct PhonemeIndexStruct { int First; int Count; } Unknown_BE8570[26];'
+
+
+def ref(first_expr, loop_cond):
+    return ('\t\tconst int &count = %s.Count;\n'
+            '\t\tPhonemeGroupStruct *group = &PhonemeGroups[%s - 1];\n'
+            '\t\tfor (int i = 0; %s; i++, group--) {\n') % (T, first_expr, loop_cond)
+
+
+FORMS = {
+    'r1': [(OLD, ref(T + '.First + count', 'i < count'))],
+    'r2': [(OLD, ref('count + ' + T + '.First', 'i < count'))],
+    'r3': [(OLD, ref(T + '.First + count', 'i < ' + T + '.Count'))],
+    'r4': [(OLD, '\t\tint &count = %s.Count;\n\t\tPhonemeGroupStruct *group = &PhonemeGroups[%s.First + count - 1];\n'
+                 '\t\tfor (int i = 0; i < count; i++, group--) {\n' % (T, T))],
+    'r5': [(OLD, '\t\tconst int *count = &%s.Count;\n\t\tPhonemeGroupStruct *group = &PhonemeGroups[%s.First + *count - 1];\n'
+                 '\t\tfor (int i = 0; i < *count; i++, group--) {\n' % (T, T))],
+    'r6': [(OLD, ref(T + '.First + count', 'i < count')), (BODY, BODY_CONT)],
+    'e1': [(DECL, DECL_N),
+           (OLD, '\t\tPhonemeIndexStruct *entry = &%s;\n\t\tPhonemeGroupStruct *group = &PhonemeGroups[entry->First + entry->Count - 1];\n'
+                 '\t\tfor (int i = 0; i < entry->Count; i++, group--) {\n' % T)],
+    'e2': [(DECL, DECL_N),
+           (OLD, '\t\tPhonemeIndexStruct &entry = %s;\n\t\tPhonemeGroupStruct *group = &PhonemeGroups[entry.First + entry.Count - 1];\n'
+                 '\t\tfor (int i = 0; i < entry.Count; i++, group--) {\n' % T)],
+    'e3': [(DECL, DECL_N),
+           (OLD, '\t\tPhonemeIndexStruct *entry = &%s;\n\t\tPhonemeGroupStruct *group = &PhonemeGroups[entry->Count + entry->First - 1];\n'
+                 '\t\tfor (int i = 0; i < entry->Count; i++, group--) {\n' % T)],
+    'c1': [(BODY, BODY_CONT)],
+}

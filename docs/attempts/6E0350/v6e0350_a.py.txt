@@ -1,0 +1,21 @@
+HYPOTHESIS = ('0x6E0350 N40 batch a (run 2026-12-02): the width local (never varied in the earlier rounds) changes the '
+              'scheduler DAG of the corner block and the last loop: no width local (dist * Width at each Reset), Width * dist, '
+              'width declared at the top and assigned late, width computed before the corners, width as a const local')
+FILE = 'app/client/linebox.cpp'
+SYMBOL = 'LineBoxClass::Render'
+ADDRESS = 0x6E0350
+W = '\tfloat width = dist * Width;\n'
+P0 = '\tVector3 p0 = Vector3(-extent.X, -extent.Y, extent.Z) + center;\n'
+TOP = '\tVector3 center;\n\tVector3 extent;\n'
+RESETS = ''.join('\tLines[%d]->Reset(%s, %s, width);\n' % r for r in [
+    (0, 'p0', 'p1'), (1, 'p1', 'p2'), (2, 'p2', 'p3'), (3, 'p3', 'p0'), (4, 'p4', 'p5'), (5, 'p5', 'p6'),
+    (6, 'p6', 'p7'), (7, 'p7', 'p4'), (8, 'p4', 'p0'), (9, 'p7', 'p3'), (10, 'p6', 'p2'), (11, 'p5', 'p1')])
+
+FORMS = {
+    'nowidth': [(W, ''), (RESETS, RESETS.replace('width);', 'dist * Width);'))],
+    'nowidth_wd': [(W, ''), (RESETS, RESETS.replace('width);', 'Width * dist);'))],
+    'wd': [(W, '\tfloat width = Width * dist;\n')],
+    'wdecl_top': [(TOP, TOP + '\tfloat width;\n'), (W, '\twidth = dist * Width;\n')],
+    'wearly': [(W, ''), (P0, W + '\n' + P0)],
+    'wconst': [(W, '\tconst float width = dist * Width;\n')],
+}

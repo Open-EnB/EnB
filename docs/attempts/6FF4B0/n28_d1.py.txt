@@ -1,0 +1,18 @@
+HYPOTHESIS = ('N28 d1: the accessor lever on 0x6FF4B0 Get_Name (inline-budget: the client calls the type-1 arm '
+              'Casts and the assign max_size / _Eos out of line): the name through DeltaString::Get() (accessorsites.py), '
+              'with 0-4 dead Get_Game_ID() / name.max_size() reads right after the assign site, and the flipped ternary')
+FILE = 'app/client/co.cpp'
+SYMBOL = 'ClientObjectClass::Get_Name'
+ADDRESS = 0x6FF4B0
+
+A = '\tname = t ? t->String : "Unknown";\n'
+G = '\tname = t ? t->Get() : "Unknown";'
+F = '\tname = !t ? "Unknown" : t->Get();'
+
+FORMS = {'get': [(A, G + '\n')], 'get_flip': [(A, F + '\n')]}
+for k in (1, 2, 3, 4):
+    FORMS['get_id%d' % k] = [(A, G + ' (void)Get_Game_ID();' * k + '\n')]
+    FORMS['get_ms%d' % k] = [(A, G + ' (void)name.max_size();' * k + '\n')]
+for k in (1, 2):
+    FORMS['get_sz%d' % k] = [(A, G + ' (void)name.size();' * k + '\n')]
+    FORMS['flip_id%d' % k] = [(A, F + ' (void)Get_Game_ID();' * k + '\n')]

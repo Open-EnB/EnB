@@ -71,9 +71,34 @@ class DurationAccessorClass : public KVAccessorClass<unsigned int>  // NAME 2: d
 {
 public:
 	DurationAccessorClass(DurationClass *duration) : Duration(duration), Result(0) {}
-	virtual const unsigned int &Get();													// 0x4A83B0
-	virtual void Set(const unsigned int &value);										// 0x4A84E0
-	virtual KVAccessorClass<unsigned int> *Clone() const;							// 0x4A8550
+	// 0x4A83B0: the units go through duration.h's conversions: time() as SecondsClass made
+	// milliseconds (the multiply by 1000), the sum as MillisecondsClass made seconds (the divide);
+	// the zero time is a function-local static (atexit 0x4A8590). The three bodies are in-class
+	// inlines: the client emits Get, Set, Clone, then the static's atexit stub 0x4A8590, then the
+	// ??_G / destructor trio 0x4A85B0-0x4A8600, the order VC6 gives only to inlines the vtable flushes
+	virtual const unsigned int &Get()	// NAME 2 builder: KVAccessorClass's getter
+	{
+		static DurationClass zero(0);	// NAME 2 builder: the zero time compared against
+		if (*Duration == zero) {
+			Result = 0;
+			return Result;
+		}
+		unsigned __int64 ticks = Get_Milliseconds();	// NAME 2 builder: Get_Milliseconds' value
+		MillisecondsClass now = SecondsClass(time(NULL));	// NAME 2 builder: the wall-clock time
+		SecondsClass seconds(MillisecondsClass(now.Time + Duration->Time - ticks));	// NAME 2 builder: its unit
+		Result = seconds.Get();
+		return Result;
+	}
+	virtual void Set(const unsigned int &value)	// 0x4A84E0  // NAME 2 builder [value 2]: KVAccessorClass's setter
+	{
+		unsigned __int64 ticks = Get_Milliseconds();	// NAME 2 builder: Get_Milliseconds' value
+		int now = time(NULL);	// NAME 2 builder: the wall-clock time
+		Duration->Time = ((__int64)value - now) * 1000 + ticks;
+	}
+	virtual KVAccessorClass<unsigned int> *Clone() const	// 0x4A8550  // NAME 2 builder: KVAccessorClass's copy
+	{
+		return new DurationAccessorClass(Duration);
+	}
 
 	DurationClass *Duration;			// +0x04  // NAME 3 agree qwen+sonnet: describes what it does
 	unsigned int Result;				// +0x08 Get's result  // NAME 3 agree qwen+sonnet; was Seconds: describes what it does
@@ -91,36 +116,6 @@ static KVAccessorClass<unsigned int> *Make_Accessor(DurationClass *duration)
 	return new DurationAccessorClass(duration);
 }
 
-// 0x4A83B0: the units go through duration.h's conversions: time() as SecondsClass made
-// milliseconds (the multiply by 1000), the sum as MillisecondsClass made seconds (the divide);
-// the zero time is a function-local static (atexit 0x4A8590)
-const unsigned int &DurationAccessorClass::Get()
-{
-	static DurationClass zero(0);
-	if (*Duration == zero) {
-		Result = 0;
-		return Result;
-	}
-	unsigned __int64 ticks = Get_Milliseconds();	// NAME 2 builder: Get_Milliseconds' value
-	MillisecondsClass now = SecondsClass(time(NULL));	// NAME 2 builder: the wall-clock time
-	SecondsClass seconds(MillisecondsClass(now.Time + Duration->Time - ticks));	// NAME 2 builder: its unit
-	Result = seconds.Get();
-	return Result;
-}
-
-
-
-void DurationAccessorClass::Set(const unsigned int &value)
-{
-	unsigned __int64 ticks = Get_Milliseconds();
-	int now = time(NULL);
-	Duration->Time = ((__int64)value - now) * 1000 + ticks;
-}
-
-KVAccessorClass<unsigned int> *DurationAccessorClass::Clone() const
-{
-	return new DurationAccessorClass(Duration);
-}
 
 
 /*
@@ -137,4 +132,3 @@ KVAccessorClass<unsigned int> *DurationAccessorClass::Clone() const
 **	0x4A8990, vtable 0xAEB26C). Not rebuilt yet: 0x4A8060 (vtable 0xAEB13C, statics with atexit,
 **	permstr.cpp 0x4AE1E0).
 */
-// NOT EXACT 0x4A8590: the empty atexit destructor of DurationAccessorClass::Get's function-static zero (compiler-generated `_$E`)

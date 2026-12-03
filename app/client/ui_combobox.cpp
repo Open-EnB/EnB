@@ -319,7 +319,7 @@ void UIComboBoxClass::Unknown_7C(UIViewClass *view, bool arg)
 	InterfaceClass::Unknown_7C(view, arg);
 }
 
-// NOT EXACT: inline-budget (the client calls Scroll_To_Selected 0x57B2F0 and the items' size(); ours expands them)
+// NOT EXACT: register (9 rows: the client computes Select's index in edx and copies it to edi for Get_Item_Text; ours uses edi throughout); one dead Items.size() (D272) after the second Toggle_Drop_Down calls Scroll_To_Selected 0x57B2F0 and size() as the client
 // 0x57A060
 bool UIComboBoxClass::Process_Input(int key)
 {
@@ -334,7 +334,7 @@ bool UIComboBoxClass::Process_Input(int key)
 		default:
 			if (key >= 3) {
 				Select(TopItem + key - 3);
-				Toggle_Drop_Down();
+				Toggle_Drop_Down(); Items.size();
 			}
 			break;
 	}

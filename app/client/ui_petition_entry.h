@@ -39,7 +39,7 @@ public:
 
 	void Get_Text(std::string &subject, std::string &details);	// 0x5D5200 (ui_petition_player_entry.cpp 0x5D6550, ui_petition_stuck.cpp 0x5D7420)  // NAME 1 [Get_Text, subject, details]: what it does
 	static bool Has_Printable(const char *text, unsigned int count);	// 0x5D5670 (more than count characters above ' '; ui_petition_player_entry.cpp calls it, 0x5D4FD0 inlines it)  // NAME 3 agree qwen+sonnet [text, Has_Printable 1 neutral, count 1 neutral]: what it does
-	ClientClass *Get_Client() { return(Client); }	// (inline: the pages' FAIL_IFs '!Get_Client()', 0x5D6550 / 0x5D7420, as CharacterInfoInterface's)  // NAME 3 agree qwen+sonnet: the FAIL_IFs'
+	// (Get_Client: InterfaceClass's inline; the pages' FAIL_IFs '!Get_Client()', 0x5D6550 / 0x5D7420, as CharacterInfoInterface's)
 
 	GadgetSlider *Slider;								// +0xA0 (the details' slider, id 7)  // NAME 3 agree qwen+sonnet: what it is
 	UnknownTextGadgetClass *SubjectEditor;						// +0xA4 'Entry_Field00' (id 8, 'SUBJECT_EDIT_hsi02a')  // NAME 2 builder: the FAIL_IF '!SubjectEditor'

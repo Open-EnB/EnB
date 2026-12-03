@@ -1,0 +1,22 @@
+HYPOTHESIS = ('N28 f4: on the committed accessor base (raw 8: dot-product operand loads), W6g\'s tie-break lever '
+              '(0x75FB00: the x87 order follows the count of class-type locals in the function): 1-6 unused Vector3 '
+              'locals on the tm line, and 1-3 inside the occluder / generic case blocks (same lines, no __LINE__ move)')
+FILE = 'app/client/mainview.cpp'
+SYMBOL = 'MainViewClass::Unknown_60'
+ADDRESS = 0x512BB0
+
+TM = '\tMatrix3D tm = Camera->Get_Transform();\n'
+OCC = '\t\t\t\tVector3 dir = object->Unknown_24() - eye;\n\t\t\t\tfloat dist2 = dir.X * dir.X + dir.Y * dir.Y + dir.Z * dir.Z;\n\t\t\t\toolen_o'
+GEN = '\t\t\t\tVector3 dir = object->Unknown_24() - eye;\n\t\t\t\tfloat dist2 = dir.X * dir.X + dir.Y * dir.Y + dir.Z * dir.Z;\n\t\t\t\toolen_g'
+
+
+def u(k):
+    return ''.join('Vector3 u%d; ' % n for n in range(k))
+
+
+FORMS = {}
+for k in range(1, 7):
+    FORMS['top%d' % k] = [(TM, '\t' + u(k) + TM[1:])]
+for k in (1, 2, 3):
+    FORMS['occ%d' % k] = [(OCC, '\t\t\t\t' + u(k) + OCC[4:])]
+    FORMS['gen%d' % k] = [(GEN, '\t\t\t\t' + u(k) + GEN[4:])]

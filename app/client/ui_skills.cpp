@@ -37,11 +37,11 @@
 
 
 
-struct UISkillsViewUnknown44Struct	// NAME 1: neutral (D10): the view's slot +0x44, as this file reads it (as ui_inv.cpp's)
-{
-	char Unknown00[0x2C];
-	SlotDragClass *Unknown2C;						// +0x2C (the drag under way)
-};
+#include "smouse.h"	// LoginUnknown18Class: the view's slot +0x44 (the software mouse) and its DragObject (+0x2C, the drag under way)
+// (the stand-in UISkillsViewUnknown44Struct went, 2026-12-02; blank lines keep the asserts' __LINE__ values)
+
+
+
 
 
 
@@ -183,7 +183,7 @@ SkillDataClass *SkillsInterfaceClass::Get_Skill_Data()
 
 
 
-static inline ClientClass *Unknown_Client(InterfaceClass *ui) { return(ui->Client); }	// (the send's two Client reads go through an inline accessor, a stand-in for InterfaceClass's: read plainly, ebp goes to skill_render and this is spilled)  // NAME 1 neutral [ui 2 builder]: a stand-in for an inline accessor of InterfaceClass, no client address
+// (the send's two Client reads go through the inline InterfaceClass::Get_Client: read plainly, ebp goes to skill_render and this is spilled)
 // 0x62D730
 void SkillsInterfaceClass::Use_Ability(SlotDataGadget *gadget)
 {
@@ -199,7 +199,7 @@ void SkillsInterfaceClass::Use_Ability(SlotDataGadget *gadget)
 		if (!abilities.Get_Can_Be_Used_While_Incapacitated(ability) && Client->As_Space_Client()->Unknown_750B60()) {
 			Client->As_Space_Client()->Unknown_74D990(0x11, "Cannot perform action while incapacitated.", 0);
 		} else {
-			Unknown_Client(this)->Send_Packet(&SkillAbilityPacketClass(Unknown_Client(this)->Get_Avatar_ID(), 0, ability));
+			Get_Client()->Send_Packet(&SkillAbilityPacketClass(Get_Client()->Get_Avatar_ID(), 0, ability));
 		}
 	}
 }
@@ -217,7 +217,7 @@ void SkillsInterfaceClass::Use_Ability(SlotDataGadget *gadget)
 // 0x62D960
 void SkillsInterfaceClass::Unknown_62D960(SlotDataGadget *gadget, KernelEventClass *event)
 {
-	if (((UISkillsViewUnknown44Struct *)View->Unknown_44())->Unknown2C == NULL) {
+	if (View->Unknown_44()->DragObject == NULL) {
 		int slot = gadget->Get_Slot();
 		SlotDrag->Unknown_685500(slot, 1, false);
 		SlotDataRenderClass *render = SlotDrag->SlotRender;	// NAME 2 builder
@@ -237,7 +237,7 @@ void SkillsInterfaceClass::Unknown_62D960(SlotDataGadget *gadget, KernelEventCla
 // 0x62DA30
 void SkillsInterfaceClass::On_Drop(SlotDataGadget *gadget)
 {
-	if (((UISkillsViewUnknown44Struct *)View->Unknown_44())->Unknown2C == SlotDrag) {
+	if (View->Unknown_44()->DragObject == SlotDrag) {
 		int from_slot = gadget->Get_Slot();
 		FAIL_IF(from_slot != SlotDrag->Get_Slot()) return;
 		if (!SlotDrag->Drop()) {

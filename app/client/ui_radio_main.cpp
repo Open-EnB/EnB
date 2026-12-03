@@ -15,7 +15,7 @@
 #include "fontmanager.h"
 
 // The chat panel's request flag (+0x225), read through an inline as the client does (al loaded, then tested)
-static inline bool Is_Request_Pending(ChatPanelInterface *chat) { return(chat->RequestPending); }	// NAME 1: neutral (D10)
+// (the pending request is read through the inline ChatPanelInterface::Is_Request_Pending)
 
 // The buttons Unknown_54 makes: their models' names (0xB85774)
 static const char *Unknown_B85774[4] = { "EXIT", "BUTTON01", "BUTTON02", "BUTTON03" };	// NAME 1: neutral (D10)
@@ -240,7 +240,7 @@ void UIRadioMainClass::Unknown_5EA370()
 {
 	SpaceClientClass *sclient = Client->As_Space_Client();	// NAME 1: neutral (D10)
 	ChatPanelInterface *chat = sclient->ChatPanel.Peek();	// NAME 1: neutral (D10)
-	if (Is_Request_Pending(chat)) {
+	if (chat->Is_Request_Pending()) {
 		Client->As_Space_Client()->Unknown_74D990(0x13, "Another request is pending. Cannot create a new channel.", 0);
 		return;
 	}
@@ -269,7 +269,7 @@ void UIRadioMainClass::Leave_Channel()
 {
 	SpaceClientClass *sclient = Client->As_Space_Client();	// NAME 1: neutral (D10)
 	ChatPanelInterface *chat = sclient->ChatPanel.Peek();	// NAME 1: neutral (D10)
-	if (Is_Request_Pending(chat)) {
+	if (chat->Is_Request_Pending()) {
 		Client->As_Space_Client()->Unknown_74D990(0x13, "Another request is pending. Cannot leave the channel.", 0);
 		return;
 	}
@@ -287,5 +287,5 @@ void UIRadioMainClass::Leave_Channel()
 **	0x5E93F0 / 0x5E9400 (that window's file is unknown: ui_radio_entry.cpp's one assert is in the 'cht04' window);
 **	this window's adjustor thunks 0x5EAB20 / 0x5EAB30 close it and the 'cht03' window's constructor 0x5EAB40
 **	(ui_radio_join.cpp) follows. The pattern is ui_option_channel.cpp's (ChatPanelUIBase). ui_chat_panel.cpp's
-**	0x566AF0 makes it (states 0-3) as its stand-in Unknown5E9410Class.
+**	0x566AF0 makes it (states 0-3) through this header (UIRadioMainClass).
 */

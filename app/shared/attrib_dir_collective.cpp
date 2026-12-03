@@ -4,7 +4,7 @@
 #include "attrib_dir_collective.h"
 #include "unknown_4dfbf0.h"
 #include "unknown_4e0700.h"
-
+namespace std { template<> inline void vector<__hashtable_node<pair<std::string const, float > > *, _Bucket_allocator<__hashtable_node<pair<std::string const, float > > * > >::reserve(size_type _N) { if (capacity() < _N) { iterator _S = allocator.allocate(_N, (void *)0); _Ucopy(_First, _Last, _S); _Destroy(_First, _Last); allocator.deallocate(_First, _End - _First); _End = _S + _N; _Last = _S + (_First == 0 ? 0 : _Last - _First); _First = _S; } } }  // Not the client's source (its sgistl form is unknown: P-L21-1, attempts row 0x71DCE0): VC6's reserve with size() written out, which MemberStruct's constructor 0x4DD240 inlines one level deeper (the B form; control_keys_manager.cpp's device)  // NAME 2 builder [_N 2, _S 2]: VC6 <vector>'s own names
 AttribValueFunctionClass::~AttribValueFunctionClass()
 {
 }

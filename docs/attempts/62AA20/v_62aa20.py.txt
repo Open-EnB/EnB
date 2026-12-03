@@ -1,0 +1,39 @@
+HYPOTHESIS = "0x62AA20: the client's fld [-0.29f literal]; fst slot; fstp y is a double -> float conversion node (CSE'd over the three Vector2 temporaries): the empty offset written as a double, the reset written out in Set_Object"
+FILE = 'app/client/unknown_62a7c0.cpp'
+SYMBOL = 'ShieldGadgetClass::Set_Object'
+ADDRESS = 0x62AA20
+
+OLD = """	if (object != Object) {
+		Object = object;
+		Unknown_62ADE0(0.0f);
+	}
+}"""
+
+def body(pre, y):
+    return [(OLD, """	if (object != Object) {
+		Object = object;
+		if (0.0f != Percent) {
+""" + pre + """			Shield[2]->Set_UV_Offset(Vector2(0.0f, %s));
+			Shield[1]->Set_UV_Offset(Vector2(0.0f, %s));
+			Shield[0]->Set_UV_Offset(Vector2(0.0f, %s));
+			Percent = 0.0f;
+		}
+	}
+}""" % (y, y, y))]
+
+FORMS = {
+    'dlit': body('', '-0.29'),
+    'dlit_cast': body('', '(float)-0.29'),
+    'dlocal_cast': body('\t\t\tdouble y = -0.29;\n', '(float)y'),
+    'dlocal': body('\t\t\tdouble y = -0.29;\n', 'y'),
+    'cdlocal': body('\t\t\tconst double y = -0.29;\n', 'y'),
+    'flocal_from_d': body('\t\t\tfloat y = -0.29;\n', 'y'),
+    'dexpr': body('', '-0.71 * 0.0 - 0.29'),
+    'dexpr_f': body('', '-0.71f * 0.0f - 0.29'),
+    'flocal_dexpr': body('\t\t\tfloat y = -0.71f * 0.0f - 0.29;\n', 'y'),
+    'call_double': [(OLD, """	if (object != Object) {
+		Object = object;
+		Unknown_62ADE0(0.0);
+	}
+}""")],
+}

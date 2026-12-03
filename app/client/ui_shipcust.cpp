@@ -36,7 +36,7 @@
 #include "..\dbgmgr\dbgmgr.h"
 #include "..\shared\ro_funcs.h"
 #include "..\input\input.h"
-
+#include "..\packets\pkglobalerror.h"	// GlobalErrorPacketClass: what LoginTaskClass::Handle_Global_Error (0x76B000) passes Unknown_78
 
 
 #include "..\shared\auth_product.h"
@@ -527,7 +527,7 @@ void Unknown620D20Class::Release_Models()
 	WeaponModel = NULL;
 }
 
-static EnvMapManagerClass *Get_Environment_Maps(CharacterViewClass *view) { return(view->EnvironmentMapManager); }	// NAME 3 agree qwen+sonnet; was Unknown_Env_Maps: neutral (D10); a file-static accessor layer (ui_avsel.cpp reads +0x3A4 through CharacterViewClass::Get_Unknown3A4)
+// (the view's environment maps +0x3A4 through the inline CharacterViewClass::Peek_Environment_Map_Manager, as ui_avsel.cpp reads them)
 // the three models' init-list stores, Selected_Decal through a ShipCustomizationDesc pointer (ui_ship_cust.cpp's form), the +0x3A4 accessor and View read directly at the calls: the client's registers
 // @0x622180
 ShipCustomizeInterface::ShipCustomizeInterface(UIViewClass *view, LayerClass *layer, int unknown, bool unknown2) :
@@ -574,7 +574,7 @@ ShipCustomizeInterface::ShipCustomizeInterface(UIViewClass *view, LayerClass *la
 			TutorialManagerClass::Get_Instance()->Set_Completed("ShipCreationGeometry"); Gadgets.max_size(); Gadgets.max_size(); Gadgets.max_size(); Gadgets.max_size();
 		}
 	}
-	CharacterView->Get_Unknown3A4()->Unknown_760770(100005, true);
+	CharacterView->Peek_Environment_Map_Manager()->Unknown_760770(100005, true);
 	Unknown264 = (d->Selected_Decal == 0x7FFFFFF) ? 0 : d->Selected_Decal + 1;
 	ShipPreview = new ShipPIPClass(0);
 	ShipPreview->Unknown_80C220((ViewClass *)CharacterView);
@@ -585,17 +585,17 @@ ShipCustomizeInterface::ShipCustomizeInterface(UIViewClass *view, LayerClass *la
 	ShipPreview->Unknown_80C540(Vector2(640.0f, 480.0f), Vector3(0.0f, 0.0f, 0.0f), 0x1C);
 	Unknown64.Unknown_6870E0(ShipPreview, 0x34, View, 1, 0);
 	CharacterView->Unknown_67A8D0(true);
-	DecalLibrary = new DecalLibraryClass; Gadgets.size(); Gadgets.size(); Gadgets.size(); Gadgets.size(); Gadgets.size(); Gadgets.size();	// dead reads (6 with the environment maps read through Get_Unknown3A4() above, NX6; 7 with the member read directly) (D272): they spend VC6's inline budget so the decal library's inlined constructor calls SwatchArray's vector constructor 0x61FB60 out of line and, with the four after the tutorial block, the Desc copy calls ShipCustPartClass::operator= 0x619320 out of line, as the client's
+	DecalLibrary = new DecalLibraryClass; Gadgets.size(); Gadgets.size(); Gadgets.size(); Gadgets.size(); Gadgets.size(); Gadgets.size();	// dead reads (6 with the environment maps read through Peek_Environment_Map_Manager() above, NX6; 7 with the member read directly) (D272): they spend VC6's inline budget so the decal library's inlined constructor calls SwatchArray's vector constructor 0x61FB60 out of line and, with the four after the tutorial block, the Desc copy calls ShipCustPartClass::operator= 0x619320 out of line, as the client's
 	DecalLibrary->Load("decal_textures.ini", "decal_swatches.ini", "secret_decal_textures.ini");
 	KeyList.Add(KernelEventClass(0x1B), (void *)0x1C);
-	Unknown_621790(Get_Environment_Maps(CharacterView), Unknown264, DecalLibrary);
+	Unknown_621790(CharacterView->Peek_Environment_Map_Manager(), Unknown264, DecalLibrary);
 	if (ShipPreview->Unknown054.Peek() == NULL) {
 		ShipPreview->Unknown_7C(HullModel);
 	} else {
 		ShipPreview->Unknown_84(HullModel);
 	}
 	Set_Page(Page);
-	Unknown_6211D0(Get_Environment_Maps(CharacterView));
+	Unknown_6211D0(CharacterView->Peek_Environment_Map_Manager());
 	Unknown_621390(Unknown264, DecalLibrary);
 	Update_Name_Color();
 	TheDX8MeshRenderer.Invalidate();
@@ -724,35 +724,35 @@ bool ShipCustomizeInterface::Process_Input(int key)
 			SoundLibrary::Play_2D_Sound("ButtonClick02.wav", 2);
 			if (++Desc.Hull_Style >= 3) { Desc.Hull_Style = 0; }
 			Unknown_6277A0();
-			Unknown_621790(CharacterView->Get_Unknown3A4(), Unknown264, DecalLibrary);
+			Unknown_621790(CharacterView->Peek_Environment_Map_Manager(), Unknown264, DecalLibrary);
 			if (ShipPreview->Unknown054.Peek() == NULL) { ShipPreview->Unknown_7C(HullModel); } else { ShipPreview->Unknown_84(HullModel); }
 			return(false);
 		case 7:
 			SoundLibrary::Play_2D_Sound("ButtonClick02.wav", 2);
 			if (--Desc.Hull_Style < 0) { Desc.Hull_Style = 2; }
 			Unknown_6277A0();
-			Unknown_621790(CharacterView->Get_Unknown3A4(), Unknown264, DecalLibrary);
+			Unknown_621790(CharacterView->Peek_Environment_Map_Manager(), Unknown264, DecalLibrary);
 			if (ShipPreview->Unknown054.Peek() == NULL) { ShipPreview->Unknown_7C(HullModel); } else { ShipPreview->Unknown_84(HullModel); }
 			return(false);
 		case 10:
 			SoundLibrary::Play_2D_Sound("ButtonClick02.wav", 2);
 			if (++Desc.Wing_Style >= 3) { Desc.Wing_Style = 0; }
 			Unknown_6277A0();
-			Unknown_621790(CharacterView->Get_Unknown3A4(), Unknown264, DecalLibrary);
+			Unknown_621790(CharacterView->Peek_Environment_Map_Manager(), Unknown264, DecalLibrary);
 			if (ShipPreview->Unknown054.Peek() == NULL) { ShipPreview->Unknown_7C(HullModel); } else { ShipPreview->Unknown_84(HullModel); }
 			return(false);
 		case 9:
 			SoundLibrary::Play_2D_Sound("ButtonClick02.wav", 2);
 			if (--Desc.Wing_Style < 0) { Desc.Wing_Style = 2; }
 			Unknown_6277A0();
-			Unknown_621790(CharacterView->Get_Unknown3A4(), Unknown264, DecalLibrary);
+			Unknown_621790(CharacterView->Peek_Environment_Map_Manager(), Unknown264, DecalLibrary);
 			if (ShipPreview->Unknown054.Peek() == NULL) { ShipPreview->Unknown_7C(HullModel); } else { ShipPreview->Unknown_84(HullModel); }
 			return(false);
 		case 0x11:
 			SoundLibrary::Play_2D_Sound("ButtonClick02.wav", 2);
 			*Unknown_6271A0() = false;
 			Unknown_6257A0(key);
-			Unknown_6211D0(CharacterView->Get_Unknown3A4());
+			Unknown_6211D0(CharacterView->Peek_Environment_Map_Manager());
 			Unknown_621390(Unknown264, DecalLibrary);
 			Unknown_6277A0();
 			return(false);
@@ -760,14 +760,14 @@ bool ShipCustomizeInterface::Process_Input(int key)
 			SoundLibrary::Play_2D_Sound("ButtonClick02.wav", 2);
 			*Unknown_6271A0() = true;
 			Unknown_6257A0(key);
-			Unknown_6211D0(CharacterView->Get_Unknown3A4());
+			Unknown_6211D0(CharacterView->Peek_Environment_Map_Manager());
 			Unknown_621390(Unknown264, DecalLibrary);
 			Unknown_6277A0();
 			return(false);
 		case 0x12: case 0x13: case 0x14:
 			SoundLibrary::Play_2D_Sound("ButtonClick02.wav", 2);
 			*Unknown_6271D0() = (ShipCustomizationMetal)(key - 0x12);
-			Unknown_6211D0(CharacterView->Get_Unknown3A4());
+			Unknown_6211D0(CharacterView->Peek_Environment_Map_Manager());
 			Unknown_6277A0();
 			return(false);
 		case 0x17:
@@ -1872,7 +1872,7 @@ void ShipCustomizeInterface::Set_Page(int page)
 float *ShipCustomizeInterface::Unknown_627110()
 {
 	if (Page == 1) {
-		return(&Desc.Parts[SelectedPart].Settings[SelectedSetting].Unknown10);
+		return(&Desc.Parts[SelectedPart].Settings[SelectedSetting].Unknown10.X);
 	}
 	return(&Desc.Unknown3C.X);
 }
@@ -2150,9 +2150,9 @@ void ShipCustomizeInterface::Unknown_628420()
 
 
 // @0x6288C0
-bool ShipCustomizeInterface::Unknown_78(void *arg)
+bool ShipCustomizeInterface::Unknown_78(GlobalErrorPacketClass *packet)
 {
-	if (((int *)arg)[3] == 6 && ((int *)arg)[4] == 0x11) {
+	if (packet->Unknown0C == 6 && packet->Error == 0x11) {
 		Unknown_Debug_Print("BAD SHIP NAME");
 	}
 	return(true);

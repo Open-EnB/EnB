@@ -34,7 +34,7 @@ class GadgetClass;  // gadget.cpp's
 class InputDispatcherClass;  // sclient.h's: the views' +0x04 (the input dispatcher)
 class InterfaceStaticSortListClass;  // interface_static_sort_list.cpp's: the views' scene's +0x9C ('ssl')
 class InterfaceClass;
-class SignalMap;
+class SignalMap; class GlobalErrorPacketClass;  // pkglobalerror.h's: slot +0x78's argument
 struct InterfaceGadgetEntryStruct;  // intrlist.cpp's list entry
 
 // What InterfaceClass holds at +0x64 (0x0C bytes, constructor 0x686FA0; intrlist.cpp's functions), as far as ui_group.cpp calls it
@@ -86,7 +86,7 @@ public:
 	virtual void Unknown_6C(INIClass &ini) {}												// 0x5156F0 (the views' 0x6B4900: SpaceClientClass 0x745080 saves settings.ini through it)  // NAME 3 agree qwen+sonnet [ini]: what 0x745080 passes
 	virtual void Add_Keys(ControlKeysManager *manager) {}							// 0x515710	// NAME 3 agree qwen+sonnet; was Unknown_70
 	virtual void Remove_Control_Keys(ControlKeysManager *manager) {}							// 0x515730	// NAME 5 thunk confirmed; was Set_Control_Keys: override of the slot the rows name (0x405862, 0x40816B, 0x40B0F5); override of the NAME 5 virtual
-	virtual bool Unknown_78(void *arg) { return(false); }									// 0x515750 ( tsk_login.h's screens: the global error packet)  // NAME 1 [arg]: neutral
+	virtual bool Unknown_78(GlobalErrorPacketClass *packet) { return(false); }									// 0x515750 ( tsk_login.h's screens: the global error packet)  // NAME 1 [packet 2]: LoginTaskClass::Handle_Global_Error 0x76B000, the only caller, passes its packet
 	virtual void Unknown_7C(UIViewClass *view, bool arg);									// 0x5412F0 (onto the view, off the old one; the views' slot +0x10 passes NULL, 0)  // NAME 1 [view, arg]: what the callers pass
 	virtual void Partial_Deactivate();																// 0x541550 (FAIL_IF 'PartialDeactivatedGadget', '!Active')	// NAME 3 agree qwen+sonnet; was Unknown_80
 	virtual void Unknown_84();																// 0x541690 (FAIL_IF '!PartialDeactivatedGadget', '!Active')
@@ -99,6 +99,7 @@ public:
 	UIViewClass *Get_View() { return(View); }												// (map_pip.cpp's 0x692E00: the register after the load matches only so)  // NAME 3 agree qwen+sonnet: what it returns
 	SceneClass *Peek_Scene() { return(Scene); }							// (map_pip.cpp's 0x692E00; +0x44 is what the render objects are added to)  // NAME 2 builder: what 0x692E00 does with it
 	bool Is_Active() { return(Active); }													// (ui_group.cpp's asserts 'Get_Interface()->Is_Active()')  // NAME 3 agree qwen+sonnet: the asserts'
+	ClientClass *Get_Client() { return(Client); }	// (inline: ui_avatar_cust.cpp's 0x54EC30 and ui_skills.cpp's 0x62D730 read Client through it; the windows' FAIL_IFs '!Get_Client()')  // NAME 2 builder: the FAIL_IFs'
 	bool Is_Partially_Deactivated() { return(PartialDeactivatedGadget != NULL); }			// (ui_group.cpp's G_ASSERT line 403)  // NAME 2 builder: the assert's
 
 	ClientClass *Client;															// +0x40 (ui_line_display.cpp's assert's name; the constructor: the view's slot +0x20's +0x4C)  // NAME 2 builder: the client the window works for

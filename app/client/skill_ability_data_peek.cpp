@@ -53,7 +53,7 @@ bool SkillAbilityDataPeekClass::Unknown_813B00()
 	if (!List) {
 		return(false);
 	}
-	return(List->ChangeState > DELTA_APPLIED);
+	return(List->Is_Changed());
 }
 
 // 0x813B30
@@ -63,7 +63,7 @@ bool SkillAbilityDataPeekClass::Unknown_813B30(int ability)
 	if (!d) {
 		return(false);
 	}
-	return(d->ChangeState > DELTA_APPLIED);
+	return(d->Is_Changed());
 }
 
 // 0x813B70
@@ -160,8 +160,8 @@ DeltaContainer *SkillAbilityDataPeekClass::Get_Ability(int ability)
 	DeltaContainer *dcont = dskill->As_Container();
 
 	FAIL_IF(!dcont) return(0);
-	if (dcont->ChangeState) {
-		Status = (dcont->ChangeState > DELTA_APPLIED) ? 0 : 1;
+	if (dcont->Is_Valid()) {
+		Status = (dcont->Is_Changed()) ? 0 : 1;
 	}
 	return(dcont);
 }
@@ -185,8 +185,8 @@ DeltaItem *SkillAbilityDataPeekClass::Get_Field(int ability, int field)  // NAME
 		Status = 2;
 		return(0);
 	}
-	if (dskill->ChangeState) {
-		Status = (dskill->ChangeState > DELTA_APPLIED) ? 0 : 1;
+	if (dskill->Is_Valid()) {
+		Status = (dskill->Is_Changed()) ? 0 : 1;
 		return(dskill);
 	}
 	Status = 2;

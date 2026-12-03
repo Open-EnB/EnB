@@ -96,11 +96,12 @@ public:
 	AvatarClass *Get_Unknown198() { return(NarratorRObj); }	// NAME 1: neutral (D10)
 	int Get_Previous_Mode() { return(PreviousMode); }		// NAME 3 agree qwen+sonnet; was Get_Unknown1B0: neutral (D10)
 	RenderObjClass *Peek_Model() { return(ViewRObjs[0]); }	// NAME 1: neutral (D10), as ui_avatr.cpp's
+	CameraClass *Peek_Camera() { return(SceneCamera); }	// (ui_class.cpp's 0x574710 and ui_shard.cpp's 0x615A50 read +0x68 through it: eax, then ecx)  // NAME 2 builder: what it returns, as Peek_Model
 
 	AvatarClass *Peek_Unknown194() { return(AvatarRObj); }	// (ui_avatr.cpp reads +0x194 through it)  // NAME 1: neutral (D10)
 	void Set_Unknown1CD(bool on) { Unknown1CC[1] = on; }	// (ui_avatr.cpp's 0x554E80 sets +0x1CD through it: the client's eax)  // NAME 1 [Set_Unknown1CD, on]: neutral (D10)
 	LayerClass *Get_Layer() { return(Unknown070); }	// (ui_avsel.cpp's 0x55E370 reads +0x70 through it)  // NAME 3 agree qwen+sonnet; was Get_Unknown070: neutral (D10)
-	EnvMapManagerClass *Get_Unknown3A4() { return(EnvironmentMapManager); }	// (ui_avsel.cpp's 0x55E370 reads +0x3A4 through it)  // NAME 1: neutral (D10)
+	EnvMapManagerClass *Peek_Environment_Map_Manager() { return(EnvironmentMapManager); }	// (ui_avsel.cpp's 0x55E370, charview.cpp's 0x67A440 and avatar cache read +0x3A4 through it)  // NAME 2 builder: what it returns, as SpaceClientClass's
 	void Set_Avatar_Description(AvatarDescriptionClass desc);			// 0x5594B0 (+0x88 = desc, by value; out of line in ui_avatr.cpp, ui_avsel.cpp calls it)  // NAME 1 [desc]: neutral  // NAME 5: thunk order probable, binary.md 5.11
 	void Set_Ship_Desc(const ShipCustomizationDesc &desc) { ShipDesc = desc; }	// (ui_avsel.cpp's 0x55D060 copies +0x244 through it: the copy one inline level deep, 0x55D8A0 out of line)  // NAME 3 agree qwen+sonnet [desc 2]; was Set_Unknown244: what it stores
 
@@ -158,7 +159,7 @@ public:
 	// 0x67CEF0: the deque's pop_front, out of line (Shutdown)
 
 	CharacterViewCameraStruct Camera;				// +0x4C the camera (0x67A290 sets it; the frame moves the model's CAMERA bone by it)	// NAME 3 agree qwen+sonnet; was Unknown04C
-	CameraClass *Unknown068;							// +0x68 the 3-D camera (ui_login.cpp's Peek_Camera)
+	CameraClass *SceneCamera;							// +0x68 the 3-D camera (Peek_Camera)	// NAME 2 builder: the camera of the 3-D scene +0x6C (Camera is +0x4C's placement); was Unknown068
 	SimpleSceneClass *Unknown06C;						// +0x6C the 3-D scene
 	LayerClass *Unknown070;								// +0x70 a layer of +0x6C / +0x68
 	LayerClass *Unknown074;								// +0x74 a layer of the base's +0x1C / +0x20: what the screens are made over

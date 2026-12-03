@@ -1,0 +1,33 @@
+HYPOTHESIS = ('0x7E70A0 N40 batch a (run 2026-12-02): on the stashed XZ form (masked 0, frame 0x64 vs 0x68): case 2 gives '
+              'its Cos result a fifth slot; const-qualified scalars (a symbol kind not tried), pos by a Vector3 temporary in '
+              'case 2 only, the radius product commuted in case 2 only')
+FILE = 'app/client/emote_data.cpp'
+SYMBOL = 'EmoteDataClass::Unknown_7E70A0'
+ADDRESS = 0x7E70A0
+D = '\tVector3 pos, x(0.0f, 0.0f, 0.0f), y, z;\n'
+XZ = '\tVector3 pos, x, y, z;\n\tx.X = 0.0f;\n\tx.Z = 0.0f;\n'
+T = '\t\t\t'
+R = T + 'float radius = Peek_Client_Object()->Get_Radius() * LoopRadiusScale;\n'
+S2 = T + 'float s = WWMath::Sin((0.25f - t) * 6.2831855f);\n'
+C2 = T + 'float c = WWMath::Cos((0.25f - t) * 6.2831855f);\n'
+P2 = T + 'pos.Set(c * radius, 0.0f, (s - 1.0f) * radius);\n'
+XS2 = T + 'float xs = WWMath::Sin(t * -6.2831855f);\n'
+S1 = T + 'float s = WWMath::Sin((t - 0.25f) * 6.2831855f);\n'
+C1 = T + 'float c = WWMath::Cos((t - 0.25f) * 6.2831855f);\n'
+XS1 = T + 'float xs = WWMath::Sin(t * 6.2831855f);\n'
+CASE2 = '\t\tcase 2:\n\t\t{\n' + R + S2 + C2
+
+
+def const(text):
+    return text.replace('float ', 'const float ')
+
+
+FORMS = {
+    'XZ': [(D, XZ)],
+    'const2': [(D, XZ), (CASE2, '\t\tcase 2:\n\t\t{\n' + const(R + S2 + C2)), (XS2, const(XS2))],
+    'const12': [(D, XZ), (CASE2, '\t\tcase 2:\n\t\t{\n' + const(R + S2 + C2)), (XS2, const(XS2)),
+                (S1, const(S1)), (C1, const(C1)), (XS1, const(XS1))],
+    'constc2': [(D, XZ), (C2, const(C2))],
+    'pv2': [(D, XZ), (P2, T + 'pos = Vector3(c * radius, 0.0f, (s - 1.0f) * radius);\n')],
+    'rcomm2': [(D, XZ), (CASE2, '\t\tcase 2:\n\t\t{\n' + T + 'float radius = LoopRadiusScale * Peek_Client_Object()->Get_Radius();\n' + S2 + C2)],
+}

@@ -48,34 +48,34 @@ static const char *Unknown_B9F8B8[] = { "EXIT", "SECTOR_BTTN", "RESIZE_BTTN", "Q
 
 
 
-// MapPIPClass as this file calls it: slot +0x04 takes a RefCountPtr, slots +0x1C-+0x24 a bool
-class UIStarmapPipViewClass  // NAME 1: neutral (D10)
-{
-public:
-	virtual ~UIStarmapPipViewClass();
-	virtual bool Unknown_04(const RefCountPtr<InterfaceClass> &iface, const RefCountPtr<RenderObjClass> &vp, int arg);	// +0x04 0x692B30  // NAME 2 [vp]: map_pip.h's
-	virtual void Unknown_08();
-	virtual void Unknown_0C();
-	virtual void Unknown_10();
-	virtual void Unknown_14();
-	virtual void Unknown_18();
-	virtual void Unknown_1C(bool arg);					// +0x1C  // NAME 1 [arg]: neutral
-	virtual void Unknown_20(bool arg);					// +0x20  // NAME 1 [arg]: neutral
-	virtual void Unknown_24(bool arg);					// +0x24  // NAME 1 [arg]: neutral
-	// (0x693040 is MapPIPClass::Unknown_693040, map_pip.cpp's)
-};
+// (the stand-in UIStarmapPipViewClass went, 2026-12-02: MapPIPClass's slots +0x1C-+0x24 take a bool)
 
-// galaxy_map_client.cpp's map (SpaceClientClass +0x12A0), as far as this file reads it
-class UIStarmapGalaxyMapClass  // NAME 1: neutral (D10)
-{
-public:
-	char Unknown00[0x7C];
-	int Unknown7C;										// +0x7C
-	char Unknown80[0x9C - 0x80];
-	std::string SystemName;								// +0x9C (the system's name)  // NAME 3 agree qwen+sonnet; was Unknown_9C: neutral (D10)
-	std::string SectorName;								// +0xAC (the sector's name)  // NAME 3 agree qwen+sonnet; was Unknown_AC: neutral (D10)
-	std::string StarbaseName;								// +0xBC (the starbase's name)  // NAME 3 agree qwen+sonnet; was Unknown_BC: neutral (D10)
-};
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+#include "galaxy_map_client.h"	// galaxy_map_client.cpp's map (SpaceClientClass +0x12A0): RequestCount (+0x7C) and the three names (+0x9C..)
+// (the stand-in UIStarmapGalaxyMapClass went, 2026-12-02; blank lines keep the asserts' __LINE__ values)
+
+
+
+
+
+
+
+
+
 
 // (0x58B160 is ui_dynamicwindow.h's DynamicWindowInterfaceClass::Add_Text, cdecl)
 
@@ -319,8 +319,8 @@ void StarmapInterface::Remove_Control_Keys(ControlKeysManager *manager)
 void StarmapInterface::Activate()
 {
 	InterfaceSortScopeClass scope(this);
-	((UIStarmapPipViewClass *)StarmapPip)->Unknown_04(Create_Peek(this), Viewport, 10);
-	((UIStarmapPipViewClass *)GalaxyMapPip)->Unknown_04(Create_Peek(this), Viewport, 10);
+	StarmapPip->Unknown_04(Create_Peek(this), Viewport, 10);
+	GalaxyMapPip->Unknown_04(Create_Peek(this), Viewport, 10);
 	{
 		InterfaceSortScopeClass scope2(this);
 		float opacity = 1.0f;
@@ -400,15 +400,15 @@ bool StarmapInterface::Process_Input(int key)
 		return(true);
 	case 5:
 		SoundLibrary::Play_2D_Sound("TextClick03.wav", 2);
-		((UIStarmapPipViewClass *)CurrentPip)->Unknown_20(modified);
+		CurrentPip->Unknown_20(modified);
 		return(true);
 	case 6:
 		SoundLibrary::Play_2D_Sound("TextClick03.wav", 2);
-		((UIStarmapPipViewClass *)CurrentPip)->Unknown_1C(modified);
+		CurrentPip->Unknown_1C(modified);
 		return(true);
 	case 7:
 		SoundLibrary::Play_2D_Sound("TextClick03.wav", 2);
-		((UIStarmapPipViewClass *)CurrentPip)->Unknown_24(modified);
+		CurrentPip->Unknown_24(modified);
 		return(true);
 	case 9:
 		if (Unknown_BE5EB0.Key == 0x101) {
@@ -698,11 +698,11 @@ bool StarmapInterface::Unknown_7C8E50(bool force)
 		SpaceClientClass *sclient = Client->As_Space_Client();	// NAME 2 builder: the space client (As_Space_Client)
 
 		FAIL_IF(!sclient) return(false);
-		UIStarmapGalaxyMapClass *galaxy_map = (UIStarmapGalaxyMapClass *)sclient->GalaxyMap;
+		GalaxyMapClient *galaxy_map = sclient->GalaxyMap;	// NAME 5 assert: the FAIL_IF '!galaxy_map'
 
 		FAIL_IF(!galaxy_map) return(false);
-		if (galaxy_map->Unknown7C != Unknown100) {
-			Unknown100 = galaxy_map->Unknown7C;
+		if (galaxy_map->RequestCount != Unknown100) {
+			Unknown100 = galaxy_map->RequestCount;
 			StarmapPip->Unknown_14();
 		} else if (!force) {
 			return(false);

@@ -179,7 +179,7 @@ void MissionInterface::Unknown_54()
 }
 
 // auxdata.h's find through a wrapper whose six dead size() reads (no code) spend the inline budget: 0x5C4C90 then calls the find out of line (0x5AA9D0), as the client does
-template<class C> inline C *Find_Field_Outlined(DeltaContainer *root, const AuxDataName &name) { root->Children.size(); root->Children.size(); root->Children.size(); root->Children.size(); root->Children.size(); root->Children.size(); return(Unknown_Find_Field<C>(root, name)); }	// NAME 3 agree qwen+sonnet; was Unknown_Find_Field_Outlined: neutral (D10)
+template<class C> inline C *Find_Field_Outlined(DeltaContainer *root, const AuxDataName &name) { root->Children.size(); root->Children.size(); root->Children.size(); root->Children.size(); return(Unknown_Find_Field<C>(root, name)); }	// NAME 3 agree qwen+sonnet [root 2, name 2]; was Unknown_Find_Field_Outlined: neutral (D10)	// D272: four dead size() reads (six before 0x5C4C90's test read the member) send the find out of line as the client's 0x5AA9D0
 
 
 
@@ -218,7 +218,7 @@ void MissionInterface::Unknown_60()
 
 	AuxDataName name("Missions");
 	DeltaItemArrayClass<DeltaMission> *missions = Find_Field_Outlined<DeltaItemArrayClass<DeltaMission> >((DeltaContainer *)ad_player, name);	// NAME 3 agree qwen+sonnet
-	if (missions && missions->ChangeState > DELTA_APPLIED) {
+	if (missions && missions->Is_Changed()) {
 		Unknown_5C5330(false);
 	} else {
 		for (int i = 0; i < MISSIONS_PER_PAGE; i++) {
@@ -348,7 +348,7 @@ void MissionInterface::Unknown_5C5330(bool arg)
 		index++;
 		bool update = false;
 		if (mission == CurrentMissions[i]) {
-			if (arg || (CurrentMissions[i] && CurrentMissions[i]->ChangeState > DELTA_APPLIED)) update = true;
+			if (arg || (CurrentMissions[i] && CurrentMissions[i]->Is_Changed())) update = true;
 		} else {
 			CurrentMissions[i] = mission;
 			update = true;

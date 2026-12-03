@@ -1,0 +1,72 @@
+HYPOTHESIS = "0x49AE30 tail merge: the NULL-check return differs from the others before cross-jumping (returns count declared on the new line, an inline helper's return, Skip_White inline at the sites, return false at the loop exits), so the loop's return 0s home at the ')' tail; line count kept"
+FILE = 'app/shared/boolpars.cpp'
+SYMBOL = ''
+ADDRESS = 0x49AE30
+
+HEAD_OLD = """	param_list = new BoolValueStruct *[4];
+	G_ASSERT((param_list != NULL));
+	if (param_list == NULL) {
+		return 0;
+	}
+	int count = 0;
+	SKIP_WHITE(p);
+"""
+
+S1 = """	SKIP_WHITE(p);
+	if (**p == ')') {"""
+S2 = """		SKIP_WHITE(p);
+		if (**p != ',') {"""
+L1 = """		if (count >= 4) {
+			return 0;
+		}"""
+L2 = """		if (param_list[count] == NULL) {
+			return 0;
+		}"""
+
+FORMS = {
+    # count declared on new's line, the NULL return returns count (line count kept)
+    'cnt_first_ret_cnt': [(HEAD_OLD, """	int count = 0; param_list = new BoolValueStruct *[4];
+	G_ASSERT((param_list != NULL));
+	if (param_list == NULL) {
+		return count;
+	}
+
+	SKIP_WHITE(p);
+""")],
+    'cnt_first_ret0': [(HEAD_OLD, """	int count = 0; param_list = new BoolValueStruct *[4];
+	G_ASSERT((param_list != NULL));
+	if (param_list == NULL) {
+		return 0;
+	}
+
+	SKIP_WHITE(p);
+""")],
+    'cnt_uninit_first': [(HEAD_OLD, """	int count; param_list = new BoolValueStruct *[4];
+	G_ASSERT((param_list != NULL));
+	if (param_list == NULL) {
+		return 0;
+	}
+	count = 0;
+	SKIP_WHITE(p);
+""")],
+    'skipw_fn_both': [(S1, """	Skip_White(p);
+	if (**p == ')') {"""), (S2, """		Skip_White(p);
+		if (**p != ',') {""")],
+    'skipw_fn_first': [(S1, """	Skip_White(p);
+	if (**p == ')') {""")],
+    'skipw_fn_second': [(S2, """		Skip_White(p);
+		if (**p != ',') {""")],
+    'loop_ret_false': [(L1, """		if (count >= 4) {
+			return false;
+		}"""), (L2, """		if (param_list[count] == NULL) {
+			return false;
+		}""")],
+    'null_not': [(HEAD_OLD, HEAD_OLD.replace('if (param_list == NULL) {', 'if (!param_list) {'))],
+    'close_ret_count_loop_cnt': [("""	if (**p == ')') {
+		return 0;
+	}""", """	if (**p == ')') {
+		return count;
+	}"""), (L1, """		if (count >= 4) {
+			return count - count;
+		}""")],
+}

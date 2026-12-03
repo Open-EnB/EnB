@@ -521,7 +521,7 @@ AvatarCreationInterface::AvatarCreationInterface(UIViewClass *view, LayerClass *
 	Unknown08C->Unknown_67ACE0(0);
 	Unknown08C->Unknown_67AB20(0, "fe_avatar00");
 	RefCountPtr<RenderObjClass> model = Unknown_497300(Unknown08C->Peek_Model());
-	Unknown08C->Unknown068->Set_Clip_Planes(1.0f, 500.0f);
+	Unknown08C->SceneCamera->Set_Clip_Planes(1.0f, 500.0f);
 	if (Unknown08C->ViewRObjs[1] == NULL) {
 		Unknown08C->Unknown_67AB20(1, "FE01C");
 		Unknown08C->Unknown_67A290(Vector3(0.0f, 0.0f, 0.0f), Vector3(0.0f, -90.0f, -90.0f), 60.0f);
@@ -596,8 +596,8 @@ AvatarCreationInterface::AvatarCreationInterface(UIViewClass *view, LayerClass *
 	}
 
 
-		Unknown08C->Get_Unknown3A4()->Unknown_760770(UIAvatrEnvMaps[desc->Desc.Race], 1);
-		Unknown08C->Peek_Unknown194()->Unknown_780810(Unknown08C->Get_Unknown3A4());
+		Unknown08C->Peek_Environment_Map_Manager()->Unknown_760770(UIAvatrEnvMaps[desc->Desc.Race], 1);
+		Unknown08C->Peek_Unknown194()->Unknown_780810(Unknown08C->Peek_Environment_Map_Manager());
 		Unknown08C->Peek_Unknown194()->Unknown232 = true;
 		Unknown094->Unknown_84(Create_Peek(Unknown08C->Peek_Unknown194()));
 	Unknown_556630(0, true);
@@ -766,10 +766,10 @@ bool AvatarCreationInterface::Process_Input(int key)
 			Unknown_5591E0(2);
 			SoundLibrary::Play_2D_Sound("ButtonClick02.wav", 2); return(true);
 		case 0x16:
-			Unknown2DC->Unknown_585CC0(); desc->Unknown_77F000(Unknown2DC->Get_Value()); desc->Unknown_780810(Unknown08C->Get_Unknown3A4());
+			Unknown2DC->Unknown_585CC0(); desc->Unknown_77F000(Unknown2DC->Get_Value()); desc->Unknown_780810(Unknown08C->Peek_Environment_Map_Manager());
 			Unknown094->Unknown_84(desc); SoundLibrary::Play_2D_Sound("ButtonClick02.wav", 2); return(true);
 		case 0x17:
-			Unknown2DC->Unknown_585C90(); desc->Unknown_77F000(Unknown2DC->Get_Value()); desc->Unknown_780810(Unknown08C->Get_Unknown3A4());
+			Unknown2DC->Unknown_585C90(); desc->Unknown_77F000(Unknown2DC->Get_Value()); desc->Unknown_780810(Unknown08C->Peek_Environment_Map_Manager());
 			Unknown094->Unknown_84(desc); SoundLibrary::Play_2D_Sound("ButtonClick02.wav", 2); return(true);
 		case 0x18:
 			Unknown2E8->Unknown_585CC0(); desc->Unknown_7857D0(Unknown2E8->Get_Value());
@@ -785,16 +785,16 @@ bool AvatarCreationInterface::Process_Input(int key)
 			Unknown094->Unknown_84(desc); SoundLibrary::Play_2D_Sound("ButtonClick02.wav", 2); return(true);
 		case 0x1C:
 			Unknown2F0->Unknown_585CC0(); desc->Unknown_77FCE0(Unknown2F0->Get_Value(), 1); TheDX8MeshRenderer.Invalidate();
-			desc->Unknown_780810(Unknown08C->Get_Unknown3A4()); Unknown094->Unknown_84(desc); SoundLibrary::Play_2D_Sound("ButtonClick02.wav", 2); return(true);
+			desc->Unknown_780810(Unknown08C->Peek_Environment_Map_Manager()); Unknown094->Unknown_84(desc); SoundLibrary::Play_2D_Sound("ButtonClick02.wav", 2); return(true);
 		case 0x1D:
 			Unknown2F0->Unknown_585C90(); desc->Unknown_77FCE0(Unknown2F0->Get_Value(), 1); TheDX8MeshRenderer.Invalidate();
-			desc->Unknown_780810(Unknown08C->Get_Unknown3A4()); Unknown094->Unknown_84(desc); SoundLibrary::Play_2D_Sound("ButtonClick02.wav", 2); return(true);
+			desc->Unknown_780810(Unknown08C->Peek_Environment_Map_Manager()); Unknown094->Unknown_84(desc); SoundLibrary::Play_2D_Sound("ButtonClick02.wav", 2); return(true);
 		case 0x1E:
 			Unknown2F4->Unknown_585CC0(); desc->Unknown_77FC90(Unknown2F4->Get_Value(), 1); TheDX8MeshRenderer.Invalidate();
-			desc->Unknown_780810(Unknown08C->Get_Unknown3A4()); Unknown094->Unknown_84(desc); SoundLibrary::Play_2D_Sound("ButtonClick02.wav", 2); return(true);
+			desc->Unknown_780810(Unknown08C->Peek_Environment_Map_Manager()); Unknown094->Unknown_84(desc); SoundLibrary::Play_2D_Sound("ButtonClick02.wav", 2); return(true);
 		case 0x1F:
 			Unknown2F4->Unknown_585C90(); desc->Unknown_77FC90(Unknown2F4->Get_Value(), 1); TheDX8MeshRenderer.Invalidate();
-			desc->Unknown_780810(Unknown08C->Get_Unknown3A4()); Unknown094->Unknown_84(desc); SoundLibrary::Play_2D_Sound("ButtonClick02.wav", 2); return(true);
+			desc->Unknown_780810(Unknown08C->Peek_Environment_Map_Manager()); Unknown094->Unknown_84(desc); SoundLibrary::Play_2D_Sound("ButtonClick02.wav", 2); return(true);
 		case 0x20:
 		case 0x21:
 			Unknown_Set_Palette("fa_avatar_color.tga");
@@ -1401,7 +1401,7 @@ void AvatarCreationInterface::Unknown_Set_Palette(const char *name)
 **	CS1 (2026-11-04): 0x55C280 (the flash callback, padded to its FAIL_IF lines) exact; 0x55B2D0 and 0x55BAC0 (the POC's last avatar-screen gens) exact since.
 */
 
-// Both types read up front, the step as --x < 0; the envmaps through the inline Get_Unknown3A4() (the client's eax / edx)
+// Both types read up front, the step as --x < 0; the envmaps through the inline Peek_Environment_Map_Manager() (the client's eax / edx)
 // 0x558D30
 void AvatarCreationInterface::Unknown_558D30(int dir)
 {
@@ -1416,7 +1416,7 @@ void AvatarCreationInterface::Unknown_558D30(int dir)
 		}
 	}
 	desc->Unknown_77E9D0(body, pants, true);
-	desc->Unknown_780810(Unknown08C->Get_Unknown3A4());
+	desc->Unknown_780810(Unknown08C->Peek_Environment_Map_Manager());
 	Unknown094->Unknown_84(desc);
 }
 
@@ -1435,7 +1435,7 @@ void AvatarCreationInterface::Unknown_558EA0(int dir)
 		}
 	}
 	desc->Unknown_77E9D0(body, pants, true);
-	desc->Unknown_780810(Unknown08C->Get_Unknown3A4());
+	desc->Unknown_780810(Unknown08C->Peek_Environment_Map_Manager());
 	Unknown094->Unknown_84(desc);
 }
 
@@ -1454,7 +1454,7 @@ void AvatarCreationInterface::Unknown_559010(int dir)
 		return;
 	}
 	Unknown08C->Peek_Unknown194()->Unknown_77FC20(Unknown2E0->Get_Value(), true);
-	desc->Unknown_780810(Unknown08C->Get_Unknown3A4());
+	desc->Unknown_780810(Unknown08C->Peek_Environment_Map_Manager());
 	Unknown094->Unknown_84(desc);
 }
 
@@ -1469,7 +1469,7 @@ void AvatarCreationInterface::Unknown_5591E0(int dir)
 	}
 	Unknown08C->Peek_Unknown194()->Unknown_77FD30(Unknown2E4->Get_Value(), true);
 	RefCountPtr<AvatarClass> desc = Create_Peek(Unknown08C->Peek_Unknown194());
-	desc->Unknown_780810(Unknown08C->Get_Unknown3A4());
+	desc->Unknown_780810(Unknown08C->Peek_Environment_Map_Manager());
 	Unknown094->Unknown_84(desc);
 }
 
@@ -1519,14 +1519,14 @@ void AvatarCreationInterface::Unknown_55A960()
 			case 5: avatar->Unknown_780680(3, color); Unknown_55B9A0(-1); break;
 			case 6: avatar->Unknown_780680(4, color); Unknown_55B9A0(-1); break;
 		}
-		avatar->Unknown_780810(Unknown08C->Get_Unknown3A4());
+		avatar->Unknown_780810(Unknown08C->Peek_Environment_Map_Manager());
 	} else {
 		Unknown180->Unknown08 = false;
 	}
 	((Unknown_671300Class *)Unknown180->Gadget)->Clear_Button_Flags();
 }
 
-// The body tab's metal (-1: none) into +0x1C0 and the chosen part; the envmaps through the inline Get_Unknown3A4()
+// The body tab's metal (-1: none) into +0x1C0 and the chosen part; the envmaps through the inline Peek_Environment_Map_Manager()
 // 0x55B9A0
 void AvatarCreationInterface::Unknown_55B9A0(int arg)
 {
@@ -1541,7 +1541,7 @@ void AvatarCreationInterface::Unknown_55B9A0(int arg)
 		case 5: desc->Unknown_780790(3, arg); break;
 		case 6: desc->Unknown_780790(4, arg); break;
 	}
-	desc->Unknown_780810(Unknown08C->Get_Unknown3A4());
+	desc->Unknown_780810(Unknown08C->Peek_Environment_Map_Manager());
 }
 // 0x5582A0 (the gender button: the offsets saved for the old
 // gender; the other gender's avatar kept at +0x1CC comes back (+0x2D8), or the first time a copy of this one
@@ -1590,7 +1590,7 @@ void AvatarCreationInterface::Unknown_5582A0()
 	Unknown2D8 = true;
 	Unknown_559350();
 	RefCountPtr<AvatarClass> avatar = Create_Peek(Unknown08C->Peek_Unknown194());
-	avatar->Unknown_780810(Unknown08C->Get_Unknown3A4());
+	avatar->Unknown_780810(Unknown08C->Peek_Environment_Map_Manager());
 	avatar->Unknown232 = true;
 	Unknown094->Unknown_84(avatar);
 	Unknown08C->Stop_Speech();
@@ -1685,7 +1685,7 @@ void AvatarCreationInterface::Unknown_557290()
 		Unknown_55A550(0, false, 0.0f, 0.0f);
 	}
 	Unknown_559350();
-	desc->Unknown_780810(Unknown08C->Get_Unknown3A4());
+	desc->Unknown_780810(Unknown08C->Peek_Environment_Map_Manager());
 	if (Unknown1BC.Part == 2) {
 		Unknown_Set_Palette("fa_skin_color.tga");
 	} else {

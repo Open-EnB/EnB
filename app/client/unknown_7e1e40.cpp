@@ -21,8 +21,8 @@ STDMETHODIMP_(ULONG) Sub14CUnknown18Class::Release()
 	return Unknown14;
 }
 
-// NOT EXACT 0x7E1F10: the client's has an EH frame (states 1, 0 around the _bstr_t members' destruction); /GX gives none here
-// (/EHa gives it, and an EH frame in the constructor the client lacks)
+// 0x7E1F10: the member-unwind EH frame (states 1, 0) comes from operator delete without <new>'s throw(): this
+// object does not include <vector> (registration_callback.h)
 Sub14CUnknown18Class::~Sub14CUnknown18Class()
 {
 }

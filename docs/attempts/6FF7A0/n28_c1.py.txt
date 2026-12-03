@@ -1,0 +1,30 @@
+HYPOTHESIS = ('N28 c1: the accessor lever on 0x6FF7A0 (masked 0, two jump targets): the name / title / rank '
+              'strings through DeltaString::Get() per site, in pairs, all; and a dead Get() read right after the '
+              'pick site (the one-dead-read-after-the-site lever)')
+FILE = 'app/client/co.cpp'
+SYMBOL = 'ClientObjectClass::Get_Display_Name'
+ADDRESS = 0x6FF7A0
+
+N = '\tconst char *name = t ? t->String : "Unknown";\n'
+TI = 'title = t ? t->String : "";'
+RA = 'rank = t ? t->String : "";'
+SEL = '\tDeltaString *t = Unknown_Name_Sel(this);\n\tconst char *name'
+
+nG = N.replace('t->String', 't->Get()')
+tG = TI.replace('t->String', 't->Get()')
+rG = RA.replace('t->String', 't->Get()')
+
+FORMS = {
+    'n': [(N, nG)],
+    't': [(TI, tG)],
+    'r': [(RA, rG)],
+    'nt': [(N, nG), (TI, tG)],
+    'nr': [(N, nG), (RA, rG)],
+    'tr': [(TI, tG), (RA, rG)],
+    'ntr': [(N, nG), (TI, tG), (RA, rG)],
+}
+for k in (1, 2, 3):
+    FORMS['dead%d_after_sel' % k] = [(SEL, '\tDeltaString *t = Unknown_Name_Sel(this);' + ' (void)t;' * 0 +
+                                      ' if (t) { }' * 0 + ''.join(' (void)Get_Game_ID();' for _ in range(k)) +
+                                      '\n\tconst char *name')]
+    FORMS['n_dead%d' % k] = [(N, nG.rstrip('\n') + ''.join(' (void)Get_Game_ID();' for _ in range(k)) + '\n')]

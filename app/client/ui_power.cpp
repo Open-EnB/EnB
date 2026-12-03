@@ -26,9 +26,9 @@ public:
 	const char *SoundName;									// +0x88 ('PROPULSION', 'SHIELD')  // NAME 3 agree qwen+sonnet; was Sound: what the warning's name takes
 };
 
-// (two inline layers, AuxDataName and the root copy in the inner one: ui_mfd.cpp's form, the find 0x5BF2B0 out of line)
-template<class C> inline C *Unknown_Power_Field(DeltaContainer *const &root, const char *name) { AuxDataName n(name); DeltaContainer *r = root; C *t = Unknown_Find_Field<C>(r, n); if (t && t->ChangeState) return(t); return(NULL); }	// NAME 1 neutral [root 2, name 2, n 1, r 1, t 1]: neutral (D10)
-template<class C> inline C *Unknown_Power_Find(DeltaContainer *const &root, const char *name) { return(Unknown_Power_Field<C>(root, name)); }	// NAME 1: neutral (D10)
+template<class C> inline C *Unknown_Power_Lookup(DeltaContainer *const &root, const char *name) { AuxDataName n(name); DeltaContainer *r = root; return(Unknown_Find_Field<C>(r, n)); }	// NAME 1 neutral [root 2, name 2, n 1, r 1]: neutral (D10): AuxDataName and the root copy over the find (ui_mfd.cpp's form); below Unknown_Power_Find the find sits at depth 3 and goes out of line (0x5BF2B0) under the file end's inline_depth(2)
+template<class C> inline C *Unknown_Power_Field(DeltaContainer *const &root, const char *name) { AuxDataName n(name); DeltaContainer *r = root; C *t = Unknown_Find_Field<C>(r, n); if (t && t->Is_Valid()) return(t); return(NULL); }	// NAME 1 neutral [root 2, name 2, n 1, r 1, t 1]: neutral (D10): the set field, the find inline (its Cast out of line)
+template<class C> inline C *Unknown_Power_Find(DeltaContainer *const &root, const char *name) { C *t = Unknown_Power_Lookup<C>(root, name); if (t && t->Is_Valid()) return(t); return(NULL); }	// NAME 1 neutral [root 2, name 2, t 1]: neutral (D10): the set test here, at depth 2 (inline under inline_depth(2), as the client), over the lookup layer
 
 // @0x5DBFC0  (Parent through the plain base first; GenericNode() out of line by the inline_depth at the file's end)
 UIPowerClass::UIPowerClass(RenderObjClass *mesh, LayerClass *layer, InterfaceClass *parent, int arg) :
@@ -209,4 +209,4 @@ bool UIPowerGaugeClass::Set_Value(float value)
 **	0x5DC4A0 is exact: use the existing two-layer lookup for MaxEnergyPower and one-layer field
 **	lookups for later fields; capture the shield maximum once at its comparison, as retail does.
 */
-#pragma inline_depth(2)	// templates take the file end's inline state: the watcher's DataNode<> calls GenericNode() 0x48A060 out of line in 0x5DBFC0, as the client
+#pragma inline_depth(2)	// templates take the file end's inline state: the watcher's DataNode<> calls GenericNode() 0x48A060 out of line in 0x5DBFC0, as the client; without it (or at 3 / 4) the file also loses 0x5DBFC0, 0x57DBA0, 0x5DC4A0 and a Cast copy (KD, measured): it holds four exact functions, the original form unknown

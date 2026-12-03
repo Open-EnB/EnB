@@ -39,8 +39,8 @@ template<class C> static inline C *Unknown_Find_Inner(DeltaContainer *root, cons
 	if (!t) return(NULL); return(t);
 }
 
-static inline GalaxyMapClient *Get_Galaxy_Map(SpaceClientClass *client) { return(client->GalaxyMap); }	// NAME 3 agree qwen+sonnet [client 3 agree]; was Unknown_Map: neutral (D10)
-template<class C> inline C *Unknown_Find_Valid(DeltaContainer *root, const AuxDataName &name) { C *t = Unknown_Find_Inner<C>(root, name); root->Children.size(); root->Children.size(); if (!t || !t->ChangeState) return(NULL); return(t); }	// NAME 1 neutral [t 1]: neutral (D10): avatar_pip.cpp's
+// (the constructor reads the galaxy map through the inline SpaceClientClass::Get_Galaxy_Map)
+template<class C> inline C *Unknown_Find_Valid(DeltaContainer *root, const AuxDataName &name) { C *t = Unknown_Find_Inner<C>(root, name); root->Children.size(); if (!t || !t->Is_Valid()) return(NULL); return(t); }	// NAME 1 neutral [t 1]: neutral (D10): avatar_pip.cpp's
 
 // @0x53F390
 GalaxyMapPIPClass::GalaxyMapPIPClass(SpaceClientClass *client) :
@@ -51,7 +51,7 @@ GalaxyMapPIPClass::GalaxyMapPIPClass(SpaceClientClass *client) :
 	EaseSpeed(-1.0f)
 {
 	Unknown_BE67BC->Load("fc_radar.ini");
-	Renderer = new GalaxyMapRendererClass(Get_Galaxy_Map(client));
+	Renderer = new GalaxyMapRendererClass(client->Get_Galaxy_Map());
 	ArgvClass args(false, false);
 	if (args.Find("-GALAXY_MAP_DEBUG")) {
 		Debug = true;
@@ -59,7 +59,7 @@ GalaxyMapPIPClass::GalaxyMapPIPClass(SpaceClientClass *client) :
 }
 
 // @0x53F4F0
-void GalaxyMapPIPClass::Unknown_20(int arg)
+void GalaxyMapPIPClass::Unknown_20(bool modified)
 {
 	Unknown_5404E0(false);
 }
@@ -126,7 +126,7 @@ bool GalaxyMapPIPClass::Unknown_0C(bool on)
 }
 
 // @0x53F920
-void GalaxyMapPIPClass::Unknown_1C(int arg)
+void GalaxyMapPIPClass::Unknown_1C(bool modified)
 {
 	if (Grid->Peek_Scene()) {
 		Grid->Remove();
@@ -164,7 +164,7 @@ void GalaxyMapPIPClass::Unknown_53F9E0()
 	DeltaPlayerClass *aux = Client->As_Space_Client()->AuxData;	// NAME 2 builder: the space client's AuxData
 	if (aux) {
 		DeltaTemplateClass<int> *sector = Unknown_Find_Field<DeltaTemplateClass<int> >(aux, "SectorNum");
-		if (sector && sector->ChangeState > DELTA_APPLIED) {
+		if (sector && sector->Is_Changed()) {
 			Unknown_5404E0(false);
 		}
 	}
@@ -441,7 +441,7 @@ void GalaxyMapPIPClass::Unknown_5406A0(const SphereClass &sphere, float angle)
 }
 
 // @0x5408B0
-void GalaxyMapPIPClass::Unknown_24(int arg)
+void GalaxyMapPIPClass::Unknown_24(bool modified)
 {
 	GalaxyMapClient *map = Client->GalaxyMap;
 

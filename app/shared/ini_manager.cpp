@@ -46,7 +46,7 @@ struct INIManagerHolder
 	RefCountPtr<INIManager> Manager;
 };
 
-// NOT EXACT: frame (14 masked rows), the new INIManager and Create_Peek temporaries share the client's slot, ours Create_Peek and Create_NEW; objmatch would also reject the atexit handler's name $E18 (symbols.json gives it to other objects). The static is a RefCountPtr<INIManager> (the client's two operator= copies, 0x4EAC00 here and 0x4EB4C0 in Set); the dead size() / max_size() reads keep the copy constructor's Set inline and both operator= calls out of line, as the client
+// NOT EXACT 0x4E9E00: frame (14 masked rows), the new INIManager and Create_Peek temporaries share the client's slot, ours Create_Peek and Create_NEW; objmatch would also reject the atexit handler's name $E18 (symbols.json gives it to other objects). The static is a RefCountPtr<INIManager> (the client's two operator= copies, 0x4EAC00 here and 0x4EB4C0 in Set); the dead size() / max_size() reads keep the copy constructor's Set inline and both operator= calls out of line, as the client
 DefinitionAutoPtr<INIClass> INIManager::Get_INI(const std::string &name)
 {
 	DefinitionAutoPtr<INIClass> ini;

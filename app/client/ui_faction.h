@@ -25,7 +25,7 @@ public:
 	virtual bool Process_Input(int key);					// 0x58DB30 (keys 1..6 a faction, 8 the slider, 9 taken)  // NAME 2 d24 [key 3 agree]: InterfaceClass's / override of the NAME 5 virtual
 	virtual void Unknown_7C(UIViewClass *view, bool arg);	// 0x58D3C0 (the panel's with false, then the base's)  // NAME 1 [view, arg]: InterfaceClass's
 	void Unknown_58DC20(bool arg);						// 0x58DC20 (FAIL_IFs '!Get_Client()' / '!sclient' / '!aux_data': the reputations)  // NAME 1 [arg]: neutral
-	ClientClass *Get_Client() { return(Client); }	// (inline: 0x58DC20's FAIL_IF '!Get_Client()', as CharacterInfoInterface's)  // NAME 2 builder: the FAIL_IF's
+	// (Get_Client: InterfaceClass's inline; 0x58DC20's FAIL_IF '!Get_Client()', as CharacterInfoInterface's)
 	void Unknown_Select(int index);						// (inline, defined in ui_faction.cpp: 0x58DB30's two forms)  // NAME 1: neutral (D10)  // NAME 1 [index]: neutral
 
 	RefCountPtr<FactionPanelInterface> FactionPanel;			// +0xAC (the panel, 0x58D400 makes it)	// NAME 3 agree qwen+sonnet; was UnknownAC

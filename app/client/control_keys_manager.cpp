@@ -372,7 +372,7 @@ bool ControlKeysManager::_Does_Key_Exist(const std::string &key_name)
 
 
 
-// NOT EXACT: inline budget, 25 rows: the client calls the first First_Valid 0x71BCC0 out of line and inlines the last KeyMappingStruct() temporary's array constructor, ours the reverse; frame 0x3e0 for 0x3dc (attempts.csv)
+// NOT EXACT 0x71B1F0: inline budget, 25 rows: the client calls the first First_Valid 0x71BCC0 out of line and inlines the last KeyMappingStruct() temporary's array constructor, ours the reverse; frame 0x3e0 for 0x3dc (attempts.csv)
 void ControlKeysManager::Load_Key_Definitions()
 {
 	FAIL_IF(_NumKeyDefs) return;

@@ -522,7 +522,7 @@ bool RadarSystemClass::Should_Show_On_Starmap(RadarSystemDataCacheClass &data_ca
 		int label = OptionManagerClass::Instance->Get_Int("Starmap_Label");
 		if (label != 0) {
 			if (label == 1) {
-				return(rdata->Unknown78);
+				return(rdata->GroupMember);
 			}
 			return(true);
 		}

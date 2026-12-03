@@ -150,7 +150,7 @@ static int Unknown_5746C0(int index, bool forward)
 	}
 }
 #pragma auto_inline(on)
-static inline CameraClass *Camera_Of(CharacterViewClass *v) { return v->Unknown068; }
+// The camera read through CharacterViewClass::Peek_Camera (an inline layer)
 inline void ClassSelectInterface::Unknown_Dialog(const char *name) { CharacterView->Queue_Speech(name); }
 // The four dialog calls go through the inline Unknown_Dialog (FB7: that layer sends _Grow out of line, _Tidy / _Copy / _Eos inline); the buttons through a GadgetClass *& slot reference (W3b: gives the first dialog string's _Eos the client's form)
 // @0x574710
@@ -190,7 +190,7 @@ ClassSelectInterface::ClassSelectInterface(UIViewClass *view, LayerClass *layer)
 	CharacterView->Unknown_67ACE0(1);
 	CharacterView->Unknown_67AB20(0, "fe_class00");
 	RenderObjClass *model = CharacterView->ViewRObjs[0];
-	Camera_Of(CharacterView)->Set_Clip_Planes(10.0f, 10000.0f);
+	CharacterView->Peek_Camera()->Set_Clip_Planes(10.0f, 10000.0f);
 	if (CharacterView->ViewRObjs[1] == NULL) {
 		CharacterView->Unknown_67AB20(1, "fe_class01");
 		CharacterView->Unknown_67A290(Vector3(0.0f, 0.0f, 0.0f), Vector3(0.0f, -90.0f, -90.0f), 90.0f);

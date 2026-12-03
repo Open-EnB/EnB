@@ -98,9 +98,8 @@ int On_Close(int unknown, int unknown2)	// NAME 3 agree qwen+sonnet; was Unknown
 **	it); retail's _Winit 0x445260 after the slot is not reproduced (ours emits both <iostream> initialisers
 **	first; the update re-placed this object's changed functions first fit, so retail's order here is not the
 **	full link's). main_client.cpp alone compiles to nothing (#ifdef MAIN_CPP).
+**	N4 (run 2026-12-02): the object's three initialisers (ios_base::Init 0x4442C0, _Winit 0x445260, <string>'s
+**	guard 0x445540) and the two atexit destructors they push (0x444380, 0x445300) are credited by the CRT table's
+**	zero-bounded stretch, entries 21-23 (objmatch USE_N4_XCU_ZERO_STRETCH): the windows of the table round could
+**	not place them, the range reaching the guest WinMain 0x526DE0. Their bytes were always identical.
 */
-// NOT EXACT 0x4442C0: <iostream>'s ios_base::Init initialiser compiled into this object (`_$E`; D240 entry)
-// NOT EXACT 0x444380: ios_base::Init's atexit destructor (`_$E`; D240 entry)
-// NOT EXACT 0x445260: <iostream>'s _Winit initialiser (`_$E`; D240 entry: ours emits it before WinMain's slot)
-// NOT EXACT 0x445300: _Winit's atexit destructor (`_$E`; D240 entry)
-// NOT EXACT 0x445540: <string>'s guarded static (std::ctype<unsigned short>::id, guard 0xC416FC) closing the object (D240 entry)

@@ -135,7 +135,7 @@ void VerbInterface::Unknown_60() {}
 
 bool VerbInterface::Process_Input(int event)
 {
-	SpaceClientClass *client = (SpaceClientClass *)((Unknown65B810ViewClass *)View->Unknown_20())->Get_Client()->As_Space_Client();
+	SpaceClientClass *client = (SpaceClientClass *)View->Unknown_20()->Get_Client()->As_Space_Client();	// NAME 2 builder: what it holds
 	MainViewClass *main_view = (MainViewClass *)View->As_Main_View();
 	UIVerbButtonClass *vb = Find_Button((VerbEnum)event);
 
@@ -406,7 +406,7 @@ void VerbInterface::Add_Verb_Button(VerbEnum verb)
 			vb->Unknown2C_06 = 0;
 			robj->Release_Ref();
 			sprintf(text, "%s.%s-%d", scan_obj->Get_Name(), scan_obj->Get_Name(), ButtonCount);
-			Mesh->Unknown_5B8EE0(ButtonCount, ButtonCount, text, 0, 0, 0, 0, -1);
+			Mesh->Queue_Animation(ButtonCount, ButtonCount, text, 0, 0, 0, 0, -1);
 			ButtonCount++;
 		}
 	}

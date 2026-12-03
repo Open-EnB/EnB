@@ -32,6 +32,19 @@ the function without the accessor.
 
 Trap (NX6): an accessor whose inline body changes the frame or a relocation is not a drop-in (StarbaseViewClass's
 Get_Client() for SBaseView->Client); trybatch decides.
+
+Function mode (N26, run 2026-12-02; N22's lever for NOT EXACT functions with a register residue: an accessor cut can
+also expose an order residue, so re-run the function's old best forms on the new base):
+
+    python tools/re/accessorsites.py --function 0x5A0D00[,UiInvClass::Foo,...] [--file PATH]
+    python tools/re/accessorsites.py --blocker register [--rows any|last|older] [--json OUT]
+
+  --function  addresses or names: an address is found by its `// 0xADDR` comment at file scope in the tree's .cpp
+              files (the first function definition after it), a name by its definition; --file limits the search
+  --blocker   every NOT EXACT function (progress.py's list) with an attempts.csv row whose blocker contains the word;
+              --rows: any row (default), only the latest row, or only older rows (the latest row's blocker lacks it)
+Both list every direct member read of the function that has an inline accessor (the line format above), whatever
+budget-devices.json says.
 """
 import argparse
 import collections
@@ -677,6 +690,201 @@ def reads(ix, path, ftext, s, sig_start, body_open, body_close, cls):
     return res
 
 
+CPP_DIRS = SRC_DIRS
+
+
+def cpp_files(root, only=None):
+    """The tree's .cpp files, then its headers (inline definitions), or only the one file."""
+    if only:
+        return [only.replace('\\', '/')]
+    out = []
+    for ext in ('*.cpp', '*.h'):
+        fs = []
+        for d in CPP_DIRS:
+            fs += glob.glob(os.path.join(root, d, '**', ext), recursive=True)
+        out += sorted(os.path.relpath(f, root).replace('\\', '/') for f in fs)
+    return out
+
+
+HEAD = re.compile(r'(~?[A-Za-z_][\w~]*(?:\s*::\s*~?[\w]+)*)\s*\(')
+def depth_at(s, pos):
+    return s.count('{', 0, pos) - s.count('}', 0, pos)
+
+
+LEAD = r'^\s*//\s*@?(?:\(?NOT EXACT\)?[:\s]*)?0x0*{hex}\b'
+
+
+def attempts_symbol(root, addr):
+    """The latest attempts.csv symbol of addr ('' when none)."""
+    import csv
+    p = os.path.join(root, 'docs', 'data', 'attempts.csv')
+    best = ('', '')
+    if os.path.exists(p):
+        with io.open(p, newline='', encoding='utf-8') as f:
+            for r in csv.DictReader(f):
+                if int(r['address'], 16) == addr and r['symbol'] and r['date'] >= best[0]:
+                    best = (r['date'], r['symbol'])
+    return best[1]
+
+
+def locate(root, target, only=None, cache=None):
+    """[(path, name, (sig start, body open, body close))] of the function named or addressed by target.
+
+    An address: a definition whose head line carries `// 0xADDR` first, else the first definition after a comment
+    line led by the address (`// 0xADDR ...`, `// NOT EXACT 0xADDR ...`); a comment that only mentions the address
+    (a caller, a neighbour) is no anchor. Neither found, or a name that is not attempts.csv's: its symbol's definition.
+    """
+    cache = {} if cache is None else cache
+
+    def load(p):
+        if p not in cache:
+            full = os.path.join(root, p)
+            if not os.path.exists(full):
+                cache[p] = None
+            else:
+                t = read(full)
+                cache[p] = (t, strip(t))
+        return cache[p]
+
+    def by_name(name):
+        out = []
+        for p in cpp_files(root, only):
+            ld = load(p)
+            if not ld:
+                continue
+            text, s = ld
+            if name.split('::')[-1] not in s:
+                continue
+            for d in definitions(s, name):
+                out.append((p, name, d))
+        return out
+
+    if not re.match(r'^(0x)?[0-9A-Fa-f]{5,8}$', target):
+        return by_name(target)
+    addr = int(target, 16)
+    hexs = '%X' % addr
+    lead = re.compile(LEAD.format(hex=hexs), re.I | re.M)
+    tail = re.compile(r'//[^\n]*\b0x0*' + hexs + r'\b', re.I)
+    cands = []
+    for p in cpp_files(root, only):
+        ld = load(p)
+        if not ld:
+            continue
+        text, s = ld
+        if hexs.lower() not in text.lower():
+            continue
+        for m in tail.finditer(text):
+            ls = text.rfind('\n', 0, m.start()) + 1
+            if depth_at(s, ls) > 1:
+                continue
+            code = s[ls:m.start()]
+            hm = None
+            for h in HEAD.finditer(code):
+                if re.sub(r'\s+', '', h.group(1)) not in KEYWORDS:
+                    hm = h
+                    break
+            if hm:
+                name = re.sub(r'\s+', '', hm.group(1))
+                defs = [d for d in definitions(s, name) if d[1] == ls + hm.end() - 1]
+                if defs:
+                    cands.append((0, p, name, defs[0]))
+                continue
+            if not lead.match(text, ls):
+                continue
+            pos = m.end()
+            for h in HEAD.finditer(s, pos):
+                if h.start() - pos > 3000:
+                    break
+                name = re.sub(r'\s+', '', h.group(1))
+                if name in KEYWORDS:
+                    continue
+                defs = [d for d in definitions(s, name) if d[1] == h.end() - 1]
+                if defs:
+                    cands.append((1, p, name, defs[0]))
+                    break
+    sym = attempts_symbol(root, addr)
+    if sym:
+        same = [c for c in cands if c[2].split('::')[-1] == sym.split('::')[-1]]
+        if same:
+            cands = same
+        else:
+            found = by_name(re.sub(r'<[^<>]*>', '', sym))
+            if not found and only:      # a template's member, defined in its class body
+                found = by_name(sym.split('::')[-1])
+            if len(found) == 1:
+                return found
+    cands.sort(key=lambda c: c[0])
+    return [cands[0][1:]] if cands else []
+
+
+def blocker_targets(root, word, rows='any'):
+    """[(address, file)] of the NOT EXACT functions whose attempts rows' blocker contains word (rows: any/last/older)."""
+    import csv
+    sys.path.insert(0, os.path.join(root, 'tools'))
+    import progress
+    src = progress.Src(None)
+    tab = progress.Tables(src)
+    sets = progress.Sets(src)
+    located, _ = progress.locate_notexact(tab, sets)
+    att = collections.defaultdict(list)
+    with io.open(os.path.join(root, 'docs', 'data', 'attempts.csv'), newline='', encoding='utf-8') as f:
+        for r in csv.DictReader(f):
+            att[int(r['address'], 16)].append(r)
+    word = word.lower()
+    out = []
+    for a in sorted(located):
+        rs = sorted(att.get(a, []), key=lambda r: r['date'])
+        if not rs:
+            continue
+        hit = [word in (r['blocker'] or '').lower() for r in rs]
+        if rows == 'last':
+            ok = hit[-1]
+        elif rows == 'older':
+            ok = any(hit[:-1]) and not hit[-1]
+        else:
+            ok = any(hit)
+        if ok:
+            f = (tab.app_funcs.get(a) or {}).get('file') or rs[-1].get('file') or ''
+            out.append(('0x%X' % a, f.replace('\\', '/')))
+    return out
+
+
+def function_mode(ix, root, targets, json_out=None):
+    """targets: [(target, file or None)]. Prints every accessor site of each function."""
+    cache = {}
+    res = []
+    nfun = 0
+    for tgt, only in targets:
+        found = locate(root, tgt, only, cache)
+        if not found and only:
+            found = locate(root, tgt, None, cache)
+        if not found:
+            print('== %s %s: not found' % (tgt, only or ''))
+            continue
+        for (path, name, d) in found:
+            nfun += 1
+            text, s = cache[path]
+            cls = '::'.join(name.split('::')[:-1]).split('::')[-1] if '::' in name else None
+            if cls and cls not in ix.classes:
+                r = ix.resolve_name(cls)
+                cls = r if r in ix.classes else None
+            sites = reads(ix, path, text, s, d[0], d[2], d[3], cls)
+            print('== %s %s:%d %s: %d sites' % (tgt, path, s.count('\n', 0, d[0]) + 1, name, len(sites)))
+            for (off, e, base, member, how, accs, objv) in sites:
+                ln = s.count('\n', 0, off) + 1
+                acc = ', '.join('%s::%s() uses %d' % (x[0], x[1], ix.calls[x[1]]) for x in accs)
+                print('   %5d  %-40s %s::%s -> %s  (%s%s)' % (ln, (e + '->' + member)[-40:], base or '?', member, acc, how,
+                                                           ', object' if objv else ''))
+                res.append({'target': tgt, 'file': path, 'function': name, 'line': ln, 'expression': e, 'class': base,
+                            'member': member, 'how': how, 'object': objv,
+                            'accessors': [{'class': c, 'name': n, 'returns': rt, 'file': f, 'line': l, 'uses': ix.calls[n]}
+                                          for (c, n, rt, f, l) in accs]})
+    if json_out:
+        json.dump(res, open(json_out, 'w'), indent=1)
+    print('%d functions located, %d accessor sites in %d functions' % (nfun, len(res), len(set((r['file'], r['function']) for r in res))))
+    return 0
+
+
 def row_status(r):
     st = r.get('status') or ''
     if st.startswith('budget-held'):
@@ -700,9 +908,17 @@ def main(argv=None):
     ap.add_argument('--json')
     ap.add_argument('--accessors', action='store_true')
     ap.add_argument('--keep-gone', action='store_true', help='also rows whose dead reads are no longer in the function')
+    ap.add_argument('--function', help='addresses or names (comma list): list the accessor sites of these functions')
+    ap.add_argument('--blocker', help='the NOT EXACT functions whose attempts rows name this blocker')
+    ap.add_argument('--rows', default='any', choices=['any', 'last', 'older'])
     a = ap.parse_args(argv)
     root = a.root
     ix = build_index(root)
+    if a.function or a.blocker:
+        targets = [(x.strip(), a.file) for x in (a.function or '').split(',') if x.strip()]
+        if a.blocker:
+            targets += [(ad, f or None) for (ad, f) in blocker_targets(root, a.blocker, a.rows)]
+        return function_mode(ix, root, targets, a.json)
     if a.accessors:
         n = 0
         for cn in sorted(ix.classes):

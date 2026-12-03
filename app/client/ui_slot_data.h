@@ -43,7 +43,7 @@ public:
 	virtual InterfaceClass *Unknown_8C() { return(this); }	// +0x8C 0x549760 (inline)
 	virtual InterfaceClass *Unknown_90() { return(NULL); }	// +0x90 0x549780 (inline: the inventory windows' answer, slot_data_render.cpp's factory)
 	virtual InterfaceClass *Unknown_94() { return(NULL); }	// +0x94 0x585160 (inline: the skill windows' answer, slot_data_render.cpp's factory)
-	virtual bool Unknown_98(SlotDataGadget *gadget, KernelEventClass *event, unsigned int mask);	// +0x98 0x62E8B0 (a right press: the slot's information)  // NAME 1 [gadget, event, mask]: gd_slot_data.h's SlotDataIFaceClass
+	virtual bool Unknown_98(SlotDataGadget *gadget, KernelEventClass *event, unsigned int mask);	// +0x98 0x62E8B0 (a right press: the slot's information)  // NAME 1 neutral [gadget 2 builder, event 2 builder, mask 1 neutral]: what SlotDataGadget's 0x670B20 passes
 	virtual bool Unknown_9C(int slot, bool arg);		// +0x9C 0x62DE30 (false)  // NAME 1 [slot, arg]: what ui_inv.cpp's 0x59FA80 does with them
 	virtual bool Unknown_A0(SlotDataGadget *gadget) { return(true); }	// +0xA0 0x585180 (inline)  // NAME 1 [gadget]: what 0x62E8B0 passes
 	virtual void Unknown_A4(std::string &name, int index, int arg) = 0;	// +0xA4 (ui_inv.cpp's 0x59FB20: the name and '_%d'; 0x62EB90 passes the slot and the button)  // NAME 1 [name, index, arg]: what 0x59FB20 does with them (arg unused)

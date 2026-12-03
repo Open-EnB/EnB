@@ -37,7 +37,7 @@ public:
 	private: void Render_Time(unsigned int cur_mission_idx, bool arg) const; public:	// 0x5C5AC0 (a row's time left, 'Time%02d_TSI22A'; FAIL_IF l.473 'cur_mission_idx >= MISSIONS_PER_PAGE')  // NAME 1 [arg]: neutral (cur_mission_idx: the FAIL_IF's)  // NAME 5: thunk order probable, binary.md 5.11
 	void Unknown_5C5330(bool arg);						// 0x5C5330 (the page shown again; no asserts of its own: l.397-450 are 0x5C5500's)  // NAME 1 [arg]: neutral
 	void Select_Mission(int new_mission);				// 0x5C5DB0 (FAIL_IFs l.528-538: the selected mission's details, the forfeit button)  // NAME 3 agree qwen+sonnet [new_mission 2 builder]; was Unknown_5C5DB0: the FAIL_IFs'
-	ClientClass *Get_Client() { return(Client); }	// (inline: 0x5C5DB0's FAIL_IF '!Get_Client()', as CharacterInfoInterface's)  // NAME 3 agree qwen+sonnet: the FAIL_IF's
+	// (Get_Client: InterfaceClass's inline; 0x5C5DB0's FAIL_IF '!Get_Client()', as CharacterInfoInterface's)
 	void Unknown_5C6610();								// 0x5C6610 (G_ASSERTs l.688-690)
 	void Unknown_5C66D0();								// 0x5C66D0
 	void Unknown_5C68C0(bool arg); bool Unknown_5C6960(); // NAME 1: neutral helpers (D10); arg neutral. 0x5C68C0 / 0x5C6960

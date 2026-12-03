@@ -105,16 +105,16 @@ GadgetClass *StarmapPIPClass::Unknown_18()
 }
 
 // @0x7C0240
-void StarmapPIPClass::Unknown_1C(int arg)
+void StarmapPIPClass::Unknown_1C(bool modified)
 {
 	Set_Coords_Mode(ShowCoords + 1);
 }
 
 // @0x7C0260
-void StarmapPIPClass::Unknown_20(int arg)
+void StarmapPIPClass::Unknown_20(bool modified)
 {
 	Unknown60 = Client->AvatarID;
-	if ((char)arg && Unknown50) {
+	if (modified && Unknown50) {
 		Set_Scale_Mult(0.5f);
 	}
 }
@@ -122,7 +122,7 @@ void StarmapPIPClass::Unknown_20(int arg)
 
 
 // @0x7C0330
-void StarmapPIPClass::Unknown_24(int arg)
+void StarmapPIPClass::Unknown_24(bool modified)
 {
 	if (!Unknown50) {
 		return;
@@ -1269,7 +1269,7 @@ void Unknown_7C3220Class::Set_Name(std::string name)
 #include "..\shared\auxdata\auxdata.h"
 #include "aux_group.h"					// DeltaGroupInfoClass (0x7C2850)
 // The set GroupInfo field: a layer of its own (with the AuxDataName and the find in Is_Grouped itself, Is_Grouped's id and member locals stop its expansion in 0x7C2850); Find_Set_Field's instance 0x7C30E0 spelled out here, its four dead reads (D272) send Cast out of line in 0x7C2760 only.
-template<> inline DeltaContainer *Unknown_Find_Set_Field<DeltaContainer>(DeltaContainer *root, const AuxDataName &name) { DeltaContainer *t = Unknown_Find_Field<DeltaContainer>(root, name); root->Children.size(); root->Children.size(); root->Children.size(); root->Children.size(); if (t) { if (t->ChangeState) { return(t); } } return(NULL); }	// NAME 2 builder [t 1]
+template<> inline DeltaContainer *Unknown_Find_Set_Field<DeltaContainer>(DeltaContainer *root, const AuxDataName &name) { DeltaContainer *t = Unknown_Find_Field<DeltaContainer>(root, name); root->Children.size(); root->Children.size(); root->Children.size(); root->Children.size(); if (t) { if (t->Is_Valid()) { return(t); } } return(NULL); }	// NAME 2 builder [t 1]
 static DeltaGroupInfoClass *Get_Group_Info(DeltaContainer *aux) { AuxDataName name("GroupInfo"); return((DeltaGroupInfoClass *)Unknown_Find_Set_Field<DeltaContainer>(aux, name)); }	// NAME 3 agree qwen+sonnet; was Find_Group: describes what it does
 // @0x7C2760
 bool StarmapPIPClass::Is_Grouped(ClientObjectClass *co)
@@ -1324,7 +1324,7 @@ void StarmapPIPClass::Update_Labels(bool force)
 		bool avatar = Client->Get_Avatar_ID() == co->Get_Game_ID();
 		std::string name("");
 		co->Get_Display_Name(name);
-		if (player && co->Unknown_700860()) { flag = true; }
+		if (player && co->Is_Rescue_Beacon_Active()) { flag = true; }
 		if (!name.length()) { continue; }
 		if (LabelMode == 1 && !grouped && !avatar) { continue; }
 		if (LabelMode == 2 && !player) { continue; }
@@ -1375,7 +1375,7 @@ void StarmapPIPClass::Clear_Paths()
 **	Exact: 0x7BF870, 0x7BF8A0, 0x7BF8D0, 0x7BF900, 0x7BF930, 0x7BFF20, 0x7C01C0, 0x7C0240, 0x7C0330, 0x7C0620, 0x7C0910,
 **	0x7C0AF0, 0x7C0BC0, 0x7C0D40, 0x7C0D70, 0x7C0EA0, 0x7C0EE0, 0x7C0FA0, 0x7C1060, 0x7C10D0, 0x7C1120, 0x7C1200, 0x7C1280,
 **	0x7C1350, 0x7C1510, 0x7C1770, 0x7C1A90, 0x7C1B70, 0x7C1C30, 0x7C1C50, 0x7C2280, 0x7C2340, 0x7C25B0, 0x7C2D30, 0x7C3220, 0x7C3720,
-**	0x7C3830, 0x7C3A90. NOT EXACT (D64, functional; attempts.csv): 0x7C0260 now exact (MapPIPClass's slot +0x20 took an
+**	0x7C3830, 0x7C3A90. Not exact (D64, functional; attempts.csv): 0x7C0260 now exact (MapPIPClass's slot +0x20 took an
 **	int, the client tests a byte), 0x7C0440 (the else block's store order), 0x7C0C80 now exact (its max is a
 **	double compare, O5), 0x7C2060 now exact (the scene through InterfaceClass's Peek_Scene(), FX3); 0x7C2850 exact (Get_Group_Info, Is_Grouped's locals); 0x7C2760 exact (Find_Set_Field's instance spelled out with four dead reads). 0x7C1770 exact with t.Y * diff.Y written diff.Y * t.Y
 **	(the operand order picks the slots; +0x68..+0x70 is one Vector3, copied whole). Not rebuilt: 0x7C2DA0-0x7C30E0 (template instances; the POC and

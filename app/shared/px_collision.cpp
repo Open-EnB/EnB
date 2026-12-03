@@ -335,7 +335,7 @@ PxObject::~PxObject()
 ** Unknown08 (negated when the mesh is B's). Its frame (0x588) needs the B-only case's locals at function scope.
 ** The ww3d2 inlines the client calls out of line follow it (CastResultStruct::Reset 0x4555B0, OBBoxClass's copy
 ** 0x4555F0, OBBoxClass::Transform 0x455680, update_bounding_box 0x455760, Vector3() 0x455590 for ??_H).
-** 0x453F10 (PX4, NOT EXACT; no caller) is the two boxes' separating-axis test on the six face axes: per axis the
+** 0x453F10 (PX4, not exact; no caller) is the two boxes' separating-axis test on the six face axes: per axis the
 ** overlap is the own extent minus the centres' distance plus the other box's projected half-edges; a negative one
 ** separates (false); the least one sets Unknown08 (pointing from A to B), Unknown14 (the other box's deepest
 ** corner), Unknown24 (the depth) and clears Unknown20. Not rebuilt: the std::string members 0x454590 / 0x4552B0.

@@ -1,0 +1,68 @@
+HYPOTHESIS = ('N48 b1 (0x769680): tonight\'s exit levers (2026-12-02 workflow 3.1.2: a break the source wrote as return '
+              'merges exits; early-return polarity): the cases end in return, the guard as early returns in either '
+              'polarity / nesting, so that 1 lives in ebx across the jump table as in the client.')
+FILE = 'app/client/tasks/tsk_login.cpp'
+SYMBOL = 'LoginTaskClass::Go_Back_Step'
+ADDRESS = 0x769680
+
+HEAD = '''	if (Step < 16 && Step != 10 && Step != 11 && Step != 9) {
+		Previous_Step = Step;
+		switch (Step) {
+			case 0:
+				LoginTaskClass::Set_Step(17, false);
+				break;
+'''
+BODY = '''			case 1:
+				LoginTaskClass::Set_Step(0, false);
+				break;
+
+			case 3:
+				LoginTaskClass::Set_Step(2, false);
+				break;
+
+			case 4:
+				LoginTaskClass::Set_Step(3, false);
+				break;
+
+			case 5:
+				LoginTaskClass::Set_Step(6, false);
+				break;
+
+			case 6:
+				LoginTaskClass::Set_Step(4, false);
+				break;
+
+			case 2:
+			case 7:
+			case 8:
+				Step = 1; Unknown0014 = true;
+				break;
+
+			default:
+				G_ASSERT(!"Unknown state in LoginTaskClass::Go_Back_Step");
+				Unknown0014 = true;
+				break;
+'''
+BODY_RET = BODY.replace('break;', 'return;')
+HEAD_RET = HEAD.replace('break;', 'return;')
+G1 = '\tif (Step < 16 && Step != 10 && Step != 11 && Step != 9) {\n'
+E1 = '\tif (Step >= 16 || Step == 10 || Step == 11 || Step == 9) return;\n\t{\n'
+E2 = '\tif (Step >= 16) return;\n\tif (Step == 10 || Step == 11 || Step == 9) return;\n\t{\n'
+E3 = '\tif (!(Step < 16 && Step != 10 && Step != 11 && Step != 9)) {\n\t\treturn;\n\t} else {\n'
+N1 = '\tif (Step < 16) if (Step != 10 && Step != 11 && Step != 9) {\n'
+TAILDEF = '''			default:
+				G_ASSERT(!"Unknown state in LoginTaskClass::Go_Back_Step");
+				Unknown0014 = true;
+				break;
+'''
+FORMS = {
+    'ret': [(HEAD, HEAD_RET), (BODY, BODY_RET)],
+    'e1': [(G1, E1)],
+    'e2': [(G1, E2)],
+    'e3': [(G1, E3)],
+    'n1': [(G1, N1)],
+    'e1ret': [(HEAD, HEAD_RET.replace(G1, E1)), (BODY, BODY_RET)],
+    'e2ret': [(HEAD, HEAD_RET.replace(G1, E2)), (BODY, BODY_RET)],
+    'defret': [(TAILDEF, TAILDEF.replace('break;', 'return;'))],
+    'e1def': [(G1, E1), (TAILDEF, TAILDEF.replace('break;', 'return;'))],
+}

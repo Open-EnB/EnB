@@ -1,0 +1,31 @@
+HYPOTHESIS = ('0x5FA0B0 N40 batch a (run 2026-12-02, lever: dead accessor reads spend / grow the per-function inline '
+              'budget (D272, workflow 3.1 dead reads; levers.md d)): the inlined vector operator= evaluates this->size() '
+              'before _X.size() (both out of line); the client the reverse. Dead begin() / empty() reads on the '
+              'assignment line, after the sort, or at the end; dead arithmetic statements')
+FILE = 'app/client/ui_registration.cpp'
+SYMBOL = 'RegistrationInterface::Unknown_5FA0B0'
+ADDRESS = 0x5FA0B0
+A = '\tUnknown578 = Unknown1AC->Unknown_7D3570();\n\tUnknown598.clear();\n'
+END = '\tif (Unknown598.size() != 0) {\n\t\tUnknown598.push_back(5);\n\t}\n}\n\n// @0x5FA5F0\n'
+
+
+def after(read, n):
+    return [(A, '\tUnknown578 = Unknown1AC->Unknown_7D3570();' + (' ' + read) * n + '\n\tUnknown598.clear();\n')]
+
+
+def at_end(read, n):
+    return [(END, END.replace('\t}\n}\n', '\t}\n\t' + ' '.join([read] * n) + '\n}\n', 1))]
+
+
+FORMS = {
+    'b1': after('Unknown578.begin();', 1),
+    'b2': after('Unknown578.begin();', 2),
+    'b4': after('Unknown578.begin();', 4),
+    'e1': after('Unknown578.end();', 1),
+    'sz1': after('Unknown578.size();', 1),
+    'emp1': after('Unknown578.empty();', 1),
+    'end_b1': at_end('Unknown578.begin();', 1),
+    'end_b3': at_end('Unknown578.begin();', 3),
+    'ar2': after('(void)(Unknown38C + 1);', 2),
+    'ar4': after('(void)(Unknown38C + 1);', 4),
+}

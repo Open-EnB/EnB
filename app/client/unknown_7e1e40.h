@@ -6,7 +6,7 @@
 
 #include <urlmon.h>
 #include <comdef.h>
-#include "unknown_7cef30.h"
+#include "registration_callback.h"
 
 // What the implementation holds at +0x18 (0x48 bytes; tables 0xB073C8 / 0xB073B0, 0x7E1E40 / 0x7E1F10): an
 // asynchronous URL moniker download, IBindStatusCallback's eleven slots and IHttpNegotiate's five (a POST of the query)

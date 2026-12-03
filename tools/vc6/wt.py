@@ -541,8 +541,11 @@ def cmd_list(a):
         if base == '-' and b:
             base = git('merge-base', 'master', b, check=False).stdout.decode().strip() or '-'
         ahead = git('rev-list', '--count', f'{base}..{head}').strip() if base != '-' else '?'
-        st = git('status', '--porcelain', '-uno', cwd=p, check=False)
-        n = len(st.stdout.splitlines()) if st.returncode == 0 else -1
+        try:                            # a worktree a landing is making or removing right now: no folder yet / any more
+            st = git('status', '--porcelain', '-uno', cwd=p, check=False)
+            n = len(st.stdout.splitlines()) if st.returncode == 0 else -1
+        except (NotADirectoryError, FileNotFoundError):
+            n = -1
         state = ('clean' if n == 0 else ('?' if n < 0 else f'dirty ({n})')) + stack
         rows.append((name, b or '(detached)', base[:9], ahead, state, os.path.relpath(p, ROOT)))
     w = [max(len(r[i]) for r in rows) for i in range(6)]

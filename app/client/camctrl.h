@@ -21,6 +21,7 @@ public:
 	virtual bool Unknown_14() { return(false); }		// +0x14 0x792410 (0x79B690 asks the current state's)
 	virtual void Clear_Flag(int bit) { Flags &= ~(1 << bit); }	// +0x18 0x792430  // NAME 3 agree qwen+sonnet: what it does
 
+	SpaceClientClass *Get_Client() { return(Client); }	// (inline: camctrl_entersector.cpp's 0x793740 reads the avatar's transform and the target id through it)  // NAME 2 builder: what it returns, as SClientMovieCallbackClass's
 	bool Get_Flag(int bit) volatile { return((Flags >> bit) & 1); }	// (0x797B50's shr / test al,1 tests; volatile: camctrl_dock.cpp reads Flags afresh at each test)  // NAME 3 agree qwen+sonnet: what it does
 
 	SpaceClientClass *Client;									// +0x04  // NAME 3 agree qwen+sonnet: what it holds (the manager's)

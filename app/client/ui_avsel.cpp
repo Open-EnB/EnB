@@ -321,7 +321,7 @@ AvatarSelectionInterface::AvatarSelectionInterface(UIViewClass *view, LayerClass
 	CharacterView->Unknown_67AB20(2, "FE_ROOM");
 	CharacterView->Unknown_67B7A0(1);
 	CharacterView->Unknown_67A290(Vector3(0.0f, 0.0f, 0.0f), Vector3(0.0f, -90.0f, -90.0f), 45.0f);
-	CharacterView->Unknown068->Set_Clip_Planes(1.0f, 500.0f);
+	CharacterView->SceneCamera->Set_Clip_Planes(1.0f, 500.0f);
 	Unknown_BE67BC->Load("FA_FE12A.ini");
 	TheFontManager->Add(model);
 	for (i = 0; i < 8; i++) {
@@ -718,8 +718,8 @@ void AvatarSelectionInterface::Unknown_55D9C0()
 	}
 }
 
-// NOT EXACT: register (0.78; the else branch's vtable load in eax, the client's in edx)
-// 0x55E070
+
+// 0x55E070 (exact with the models read through gd_robj.h's inline Peek_Render_Obj(): read directly, the else branch's vtable load went to eax)
 void AvatarSelectionInterface::Update_Highlight()
 {
 	bool highlighted = false;
@@ -736,12 +736,12 @@ void AvatarSelectionInterface::Update_Highlight()
 					GadgetClass *gadget = AvatarGadgets[j];
 					if (j == i) {
 						if (gadget) {
-							robj = gadget->As_RObjGadget()->RObj;
+							robj = gadget->As_RObjGadget()->Peek_Render_Obj();
 							Unknown_496490(robj, 0);
 							highlight = j;
 						}
 					} else if (gadget) {
-						robj = gadget->As_RObjGadget()->RObj;
+						robj = gadget->As_RObjGadget()->Peek_Render_Obj();
 						Unknown_496110(robj, 0.0f, 0.0f, 0.0f);
 					}
 				}
@@ -752,7 +752,7 @@ void AvatarSelectionInterface::Update_Highlight()
 		HighlightedSlot = -1;
 		for (int i = 0; i < 5; i++) {
 			if (AvatarGadgets[i]) {
-				robj = AvatarGadgets[i]->As_RObjGadget()->RObj;
+				robj = AvatarGadgets[i]->As_RObjGadget()->Peek_Render_Obj();
 				Unknown_496110(robj, 0.0f, 0.0f, 0.0f);
 			}
 		}
@@ -800,7 +800,7 @@ void AvatarSelectionInterface::Unknown_55E370(bool active)
 				Unknown_55E2E0(i, descs[i].Get_Full_Name().c_str(), i == SelectedSlot);
 				SlotUsed[i] = true;
 				AvatarDescriptionClass *desc = new AvatarDescriptionClass(descs[i]);
-				Avatars[i] = new AvatarClass(desc, true, false, CharacterView->Get_Unknown3A4());
+				Avatars[i] = new AvatarClass(desc, true, false, CharacterView->Peek_Environment_Map_Manager());
 				if (Avatars[i]) {
 					char name[64];
 					sprintf(name, "DUDE%02d", i);
@@ -1283,8 +1283,8 @@ void AvatarSelectionInterface::Unknown_55FE50(bool enabled)
 **	bitfield: the client shifts and tests), 0x55FDC0 and 0x55FE50 (the referral button; the hidden flag
 **	set to !on, then to true without the task's +0x1138) exact; 0x55E8E0 (the five names, 0x55E2E0
 **	inlined), 0x55ED20 / 0x55EF90 (the buttons lit / dimmed), 0x55F760 (the referral dialog opened:
-**	G_ASSERT line 1160; its edit box is textgadg.cpp's) and 0x55FBB0 (closed: line 1215) exact. NOT
-**	EXACT (register): 0x55E070 (the avatar under the pointer highlighted, 0.78). 0x55E370 (the
+**	G_ASSERT line 1160; its edit box is textgadg.cpp's) and 0x55FBB0 (closed: line 1215) exact.
+**	0x55E070 (the avatar under the pointer highlighted) exact through Peek_Render_Obj(). 0x55E370 (the
 **	slots' avatars made, G_ASSERT 'chars' line 782) exact through inline accessors (the view's +0x3A4 and
 **	+0x70, the avatar's +0x2BC): read directly, the arguments land in other registers. 0x55D9C0 (every frame: the referral's
 **	result boxes, the emotes, the delete question's answer) exact; slot +0x68 0x55D060 (the buttons

@@ -896,7 +896,7 @@ Vector3 Unknown_50EE60(const Vector3 &source)
 // DurationClass::operator+ out of line (0x514B00, its only copy), as VC6 does at this depth (one layer inlines it)
 static inline DurationClass Get_Server_Time(SpaceClientClass *client) { return DurationClass((unsigned)client->CurrentTime) + client->ServerTimeOffset; }	// NAME 3 agree qwen+sonnet; was Unknown_Server_Time: neutral (D10)
 static inline DurationClass Unknown_Time(SpaceClientClass *client) { return Get_Server_Time(client); }	// NAME 1: neutral (D10)
-// NOT EXACT: 1.00 (masked 10 -> 4, raw 207 -> 9, frame 0xCC = client; 4 x87 rows left in r49 frame*offset Row 1; attempts.csv 0x50F1B0)
+// NOT EXACT 0x50F1B0: 1.00 (masked 10 -> 4, raw 207 -> 9, frame 0xCC = client; 4 x87 rows left in r49 frame*offset Row 1; attempts.csv 0x50F1B0)
 void MainViewClass::Update(CameraClass *camera, bool under)
 {
 	WWPROFILE("MainView::Update");
@@ -1420,7 +1420,7 @@ void MainViewClass::Unknown_512400()
 	if (!target) return;
 	{AuxDataName set_name("TargetGameID");
 	DeltaTemplateClass<int> *set = Unknown_Find_Field_Layer<DeltaTemplateClass<int> >((DeltaContainer *)avatar->AuxData, set_name);
-	if (set && set->ChangeState > DELTA_APPLIED && Client) {
+	if (set && set->Is_Changed() && Client) {
 		TargetSelectClass *targeting = Client->Targeting;
 		if (targeting) {
 			targeting->Unknown10 = false;
@@ -1783,7 +1783,7 @@ void MainViewClass::Unknown_512B10(int x, int y, float *fx, float *fy)
 
 
 
-// NOT EXACT: x87 operand order, 0 masked rows, 14 raw (HS): ray.Normalize()'s Y / Z loads and the dir / ray dot products load ray first where the client loads dir; attempts.py show 0x512BB0
+// NOT EXACT: x87 operand order, 0 masked rows, 8 raw (the avatar test through the accessors fixed ray.Normalize()'s and far2's loads, N28): the dir / ray dot products load ray first where the client loads dir, the generic case's X term the other way; attempts.py show 0x512BB0
 // slot +0x60: the object under the screen point (x, y in 0..1): the avatar's model first unless skip_avatar, then the
 // objects within the camera's far distance and 5 degrees of the ray (the planets and stations, types 2 / 3 / 10,
 // within their apparent size), the one nearest the ray that no nearer occluder covers
@@ -1815,7 +1815,7 @@ ClientObjectClass *MainViewClass::Unknown_60(float x, float y, bool skip_avatar,
 		ClientObjectClass *object = node->Get_Record();
 		switch (object->Type) {
 		case 0:
-			if (skip_avatar && object->GameID == Client->AvatarID) break;
+			if (skip_avatar && object->Get_Game_ID() == Get_Client()->Get_Avatar_ID()) break;
 			goto gen;
 		case 2: case 3: case 10:
 			{

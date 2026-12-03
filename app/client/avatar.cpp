@@ -46,7 +46,7 @@ static const char *Unknown_B9CD44[2] = { "L", "R" };	// NAME 1 [Unknown_B9CD44]:
 
 // 0xBFAE52 is WW3D::OverbrightModifyOnLoad (MeshModelClass::post_process 0x9BCC40 reads it): the avatar's models
 // (body 0x77E9D0, head 0x77F000, weapon 0x77E0E0, accessory 0x77F960) load overbright (MODULATE2X), as FE_ROOM does
-static inline NLPClass *NLP_Of(AvatarClass *avatar) { return(avatar->PlayerNLP); } // NAME 1: neutral (D10)
+// (the player NLP +0xF4 is read through the inline AvatarClass::Get_NLP)
 #include "shiputils.h"
 
 
@@ -1612,10 +1612,10 @@ std::string AvatarClass::Unknown_781D10(int anim)
 }
 
 // 0x781EA0
-// (the delay through NLP_Of(this), and SpeechSound cleared inside its test: the client's first je lands on the Unknown210 compare, past the store)
+// (the delay through Get_NLP(), and SpeechSound cleared inside its test: the client's first je lands on the Unknown210 compare, past the store)
 void AvatarClass::Unknown_781EA0()
 {
-	int delay = NLP_Of(this)->Personality->Get_Fidget_Delay();	// NAME 2 builder
+	int delay = Get_NLP()->Personality->Get_Fidget_Delay();	// NAME 2 builder
 	Unknown220 = true;
 	if (SpeechSound) {
 		SpeechSound->Stop(1);
@@ -1676,7 +1676,7 @@ void AvatarClass::Unknown_782200()
 
 
 	if (Unknown248 > 0) {
-		name = Unknown_781D10(NLP_Of(this)->Unknown_78EE00(Unknown248, Unknown210 != 0));
+		name = Unknown_781D10(Get_NLP()->Unknown_78EE00(Unknown248, Unknown210 != 0));
 		Play_Body_Animation(name.c_str());
 		int frames;
 		if (Unknown0C0[1]) {
@@ -1692,7 +1692,7 @@ void AvatarClass::Unknown_782200()
 	if (entry != NULL) {
 		int anim;
 		if (Unknown210 != 0) {
-			int delay = NLP_Of(this)->Personality->Get_Speech_Delay();
+			int delay = Get_NLP()->Personality->Get_Speech_Delay();	// NAME 2 builder
 			int phonemes[256];
 			int count = ThePersonalityManager->PhonemeConverter.Get_Phonemes(entry->Text, phonemes, 0xFF);
 			anim = PlayerNLP->Unknown_78EE00(count * delay, true);
@@ -1741,11 +1741,11 @@ void AvatarClass::Unknown_7826A0()
 	}
 	char name[32];
 	if ((bool)(((unsigned int)Unknown2F8 >> 1) & 1)) {
-		_snprintf(name, 0x20, "%s.ABANIM%02d-%02d", Unknown_B9CD28[Desc.Gender], (int)Desc.Personality, NLP_Of(this)->Unknown_78F640("walk_backward"));
+		_snprintf(name, 0x20, "%s.ABANIM%02d-%02d", Unknown_B9CD28[Desc.Gender], (int)Desc.Personality, Get_NLP()->Unknown_78F640("walk_backward"));
 	} else if (Unknown2F4) {
-		_snprintf(name, 0x20, "%s.ABANIM%02d-%02d", Unknown_B9CD28[Desc.Gender], (int)Desc.Personality, NLP_Of(this)->Unknown_78F640("run_forward"));
+		_snprintf(name, 0x20, "%s.ABANIM%02d-%02d", Unknown_B9CD28[Desc.Gender], (int)Desc.Personality, Get_NLP()->Unknown_78F640("run_forward"));
 	} else {
-		_snprintf(name, 0x20, "%s.ABANIM%02d-%02d", Unknown_B9CD28[Desc.Gender], (int)Desc.Personality, NLP_Of(this)->Unknown_78F640("walk_forward"));
+		_snprintf(name, 0x20, "%s.ABANIM%02d-%02d", Unknown_B9CD28[Desc.Gender], (int)Desc.Personality, Get_NLP()->Unknown_78F640("walk_forward"));
 	}
 
 
@@ -1759,7 +1759,7 @@ void AvatarClass::Unknown_7826A0()
 }
 
 // 0x782850
-// NLP_Of: the client loads ecx before the argument
+// Get_NLP: the client loads ecx before the argument
 void AvatarClass::Unknown_782850()
 {
 	char tag[16];
@@ -1772,7 +1772,7 @@ void AvatarClass::Unknown_782850()
 		strcpy(tag, "stand_up");
 		Unknown210 = 0;
 	}
-	int anim = NLP_Of(this)->Unknown_78F640(tag);
+	int anim = Get_NLP()->Unknown_78F640(tag);	// NAME 2 builder: the animation number of the tag
 	_snprintf(name, 0x20, "%s.ABANIM%02d-%02d", Unknown_B9CD28[Desc.Gender], (int)Desc.Personality, anim);
 	Play_Body_Animation(name);
 	if (HeadMorph && (Unknown0C0[0] || Unknown0C0[1])) {
