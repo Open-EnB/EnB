@@ -115,7 +115,7 @@ public:
 void PlayerTradeInterface::Unknown_54()
 {
 	for (int id = 1; id < 5; id++) {
-		RefCountPtr<RenderObjClass> robj = Create_NEW(InterfaceMesh->Peek_Object()->Get_Sub_Object_By_Name(Unknown_B850AC[id]));
+		RefCountPtr<RenderObjClass> robj = Create_NEW(InterfaceMesh->Peek_Object()->Get_Sub_Object_By_Name(Unknown_B850AC[id]));	// NAME 2 builder [robj 2]: the button's sub-object
 		Unknown_496AE0(robj.Peek(), 0);
 		Buttons[id - 1] = new ButtonGadgetClass(robj.Peek(), Layer, 0x55, 3);
 		Unknown64.Unknown_6870E0(Buttons[id - 1], id, View, 1, 0);

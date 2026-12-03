@@ -10,7 +10,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 5 | the client names it (a string, RTTI, an assert, `__FILE__`, the thunk order) | 1548 | 658 |
 | 4 | unused | 0 | 0 |
 | 3 | two models agree, and the name follows the conventions | 6337 | 0 |
-| 2 | one namer's description of what it is or does | 6535 | 3226 |
+| 2 | one namer's description of what it is or does | 6543 | 3226 |
 | 1 | does not describe: a placeholder, a filler name (untagged declarations score 1 too: declcensus.py) | 18784 | 5250 |
 
 ## For review (score 3 and below)
@@ -848,7 +848,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown_79B6B0` | `app/client/camctrl_stargate.cpp:45` | untagged neutral name |
 | 1 | `Unknown13BC` | `app/client/camctrl_stargate.cpp:72` | untagged neutral name |
 | 1 | `Unknown_24` | `app/client/camctrl_stargate.cpp:75` | untagged neutral name |
-| 1 | `Unknown_B05038` | `app/client/camctrl_stargate.cpp:79` | untagged neutral name |
+| 1 | `Unknown_B05038` | `app/client/camctrl_stargate.cpp:79` | neutral (D10): client .rdata 0xB05038 |
 | 1 | `Unknown_79B2B0` | `app/client/camctrl_stargate.cpp:84` | untagged neutral name |
 | 1 | `Unknown_28` | `app/client/camctrl_stargate.cpp:115` | untagged neutral name |
 | 1 | `Unknown718160Class` | `app/client/camctrl_stargate.cpp:188` | untagged neutral name |
@@ -20889,6 +20889,8 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `music` | `app/client/sclient.cpp:4188` | builder: parameter of music |
 | 2 | `name` | `app/client/sclient.cpp:4188` | builder: parameter of music |
 | 2 | `TestEffectStruct` | `app/client/sclient.cpp:4363` | testeffects.ini's record |
+| 2 | `for` | `app/client/sclient.cpp:4665` | builder: the guild message type tested |
+| 2 | `type` | `app/client/sclient.cpp:4665` | builder: parameter of for |
 | 2 | `ACTIONTYPE_MAX` | `app/client/sclient.cpp:4752` | builder: the assert's (Unknown120C's two queues) |
 | 2 | `confirmedlist` | `app/client/sclient.cpp:5035` | builder: the FAIL_IF's |
 | 2 | `confirmedlist` | `app/client/sclient.cpp:5070` | builder: the FAIL_IFs' |
@@ -22182,6 +22184,8 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `Activate` | `app/client/ui_ptppl.h:45` | d24: override of the NAME 5 virtual |
 | 2 | `Process_Input` | `app/client/ui_ptppl.h:48` | d24: override of the NAME 5 virtual |
 | 2 | `DescScreen` | `app/client/ui_ptppl.h:56` | builder: the G_ASSERT's |
+| 2 | `robj` | `app/client/ui_ptrade.cpp:118` | builder: the button's sub-object |
+| 2 | `robj` | `app/client/ui_ptrade.cpp:118` | builder: parameter of robj |
 | 2 | `id` | `app/client/ui_ptrade.cpp:183` | builder: id the client's AvatarID, avatar holds Create_NEW(sclient->Unknown_74C7B0(id)) |
 | 2 | `avatar` | `app/client/ui_ptrade.cpp:183` | builder: id the client's AvatarID, avatar holds Create_NEW(sclient->Unknown_74C7B0(id)) |
 | 2 | `aux` | `app/client/ui_ptrade.cpp:399` | builder: parameter of Find_Money_Field |
@@ -22244,6 +22248,8 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `ui_registration.h` | `app/client/ui_registration.h:16` | d24: header name assumed from ui_registration.cpp |
 | 2 | `Process_Input` | `app/client/ui_registration.h:84` | d24: override of the NAME 5 virtual |
 | 2 | `UIScanButtonNames` | `app/client/ui_scan.cpp:34` | what it holds |
+| 2 | `robj` | `app/client/ui_scan.cpp:180` | builder: the button's sub-object |
+| 2 | `robj` | `app/client/ui_scan.cpp:180` | builder: parameter of robj |
 | 2 | `root` | `app/client/ui_scan.cpp:542` | builder: parameter of Unknown_Scan_Find_Field |
 | 2 | `name` | `app/client/ui_scan.cpp:542` | builder: parameter of Unknown_Scan_Find_Field |
 | 2 | `root` | `app/client/ui_scan.cpp:542` | builder: parameter of Unknown_Scan_Find_Field |
@@ -22592,6 +22598,8 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `InterfaceMesh` | `app/client/unknown_5bb250.h:36` | builder: the FAIL_IFs' '!InterfaceMesh' (ui_faction.cpp's 0x58D400 l.118; ui_attrb_skills.cpp's 0x549AA0 l.121 names its own +0xBC) |
 | 2 | `Layer` | `app/client/unknown_5bb250.h:37` | what it is |
 | 2 | `Unknown5DD960ButtonNames` | `app/client/unknown_5dd960.cpp:10` | what it holds |
+| 2 | `gadget` | `app/client/unknown_5dd960.cpp:21` | builder: the button slot |
+| 2 | `gadget` | `app/client/unknown_5dd960.cpp:21` | builder: parameter of gadget |
 | 2 | `Activate` | `app/client/unknown_5dd960.h:25` | d24: override of the NAME 5 virtual |
 | 2 | `key` | `app/client/unknown_5dd960.h:28` | InterfaceClass's |
 | 2 | `Process_Input` | `app/client/unknown_5dd960.h:28` | d24: override of the NAME 5 virtual |

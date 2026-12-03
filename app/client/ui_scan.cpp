@@ -177,7 +177,7 @@ void ScannerInterface::Unknown_54()
 
 	G_ASSERT(UIMesh);
 	for (int i = 1; i < 3; i++) {
-		RenderObjClass *robj = RObj->Get_Sub_Object_By_Name(UIScanButtonNames[i]);
+		RenderObjClass *robj = RObj->Get_Sub_Object_By_Name(UIScanButtonNames[i]);	// NAME 2 builder [robj 2]: the button's sub-object
 
 
 

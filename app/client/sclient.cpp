@@ -4662,7 +4662,7 @@ void SpaceClientClass::Unknown_74DFF0(int color, const char *text, int message_t
 			else guild->Set_List_Lines(lines);
 		}
 	} else if (ChatPanel) {
-		for (const int *type = Unknown_B03208; type < Unknown_B03208 + sizeof(Unknown_B03208) / sizeof(Unknown_B03208[0]); type++) {
+		for (const int *type = Unknown_B03208; type < Unknown_B03208 + sizeof(Unknown_B03208) / sizeof(Unknown_B03208[0]); type++) {	// NAME 2 builder [type 2]: the guild message type tested
 			if (*type == message_type) {
 				UIGuildClass *panel = ChatPanel->UnknownE0;
 				if (panel && panel->Active && Is_Guilded()) panel->Request_Member_List();

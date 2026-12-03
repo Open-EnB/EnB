@@ -76,7 +76,7 @@ void StargateCameraControllerClass::Unknown_08(Vector3 *pos, Quaternion *rot, in
 				if (dist < (gate->Get_Radius() + distance) * 0.5f) {
 					close = true;
 				} }
-			static const float Unknown_B05038 = 7000.0f;
+			static const float Unknown_B05038 = 7000.0f;	// NAME 1 neutral (D10): client .rdata 0xB05038
 			if ((float)(Client->CurrentTime - Unknown10) > Unknown_B05038 || close) {
 				Unknown14 = 1;
 				Unknown0C->Stop();

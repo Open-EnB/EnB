@@ -18,7 +18,7 @@ Unknown5DD960Class::Unknown5DD960Class(UIViewClass *view, UIMeshClass *mesh, con
 	Unknown5BE4F0Class(view, mesh->Peek_Object(), layer)
 {
 	for (int i = 1; i < 4; i++) {
-		GadgetClass *&gadget = Buttons[i]; gadget = new ButtonGadgetClass(mesh, Unknown5DD960ButtonNames[i], layer, 0x55, 3);
+		GadgetClass *&gadget = Buttons[i]; gadget = new ButtonGadgetClass(mesh, Unknown5DD960ButtonNames[i], layer, 0x55, 3);	// NAME 2 builder [gadget 2]: the button slot
 		Unknown64.Unknown_6870E0(gadget, i + 5, view, 1, 0);
 	}
 }
