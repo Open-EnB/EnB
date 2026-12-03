@@ -1,0 +1,83 @@
+{
+  "format": "claim428-source-replay-v1",
+  "base_revision": "50d8be68fc973b82d0f203d55c2e161ef3431c2c",
+  "coverage": "Actual source-only inputs and measurements. Diagnostics explicitly alter behavior or runtime calls and are never reconstruction candidates. No binary or retail listing included.",
+  "records": [
+    {
+      "name": "r47_packet_full_expression_owner",
+      "classification": "changed-source-hypothesis",
+      "hypothesis": "Weak-source ownership diagnostic after named-packet fluent control reproduced baseline exactly: construct the one actual packet temporary in the Send_Packet full expression, use real field-copy methods returning its own reference, then destroy that packet at full-expression end before the existing true return. No additional object, copy, NRVO, fake wrapper or omitted work. Fluent API has no independent project evidence; test is not a missing-prerequisite claim. Require complete code/reference/payload/EH proof before source-fidelity consideration.",
+      "inputs": [
+        {
+          "path": "app/client/sclient.cpp",
+          "base_sha256": "c59b6ff420291229fc833cf0a170b44ff5a60de7c210bf29ff8222355c5da2b6",
+          "input_sha256": "ea2de34a231a3c9b8db53a64b4deb41b9790a2d70fce9a3772c2ea88f598a1fd",
+          "edits": [
+            {
+              "start": 77355,
+              "end": 77496,
+              "text": "\tSend_Packet(&ClientChatRequestPacketClass(0, Get_Unknown1138()).Unknown_Set_Channel(channel).Unknown_Set_Message(message));\n",
+              "old": "\tClientChatRequestPacketClass packet(0, Get_Unknown1138());\n\tpacket.Unknown24 = channel;\n\tpacket.Unknown34 = message;\n\tSend_Packet(&packet);\n"
+            },
+            {
+              "start": 77511,
+              "end": 77511,
+              "text": "\n\n\n",
+              "old": ""
+            }
+          ]
+        },
+        {
+          "path": "app/packets/pkclientchat.h",
+          "base_sha256": "909db23499df22343b1ae59bfc5e25806c2e05951c81b9e018d2f988b369809f",
+          "input_sha256": "276de0e0ef38c6aea7f400984075c67d896a58f68e335636c7c2db5a4a9abacb",
+          "edits": [
+            {
+              "start": 3303,
+              "end": 3329,
+              "text": "\tClientChatRequestPacketClass &Unknown_Set_Channel(const std::string &channel) { Unknown24 = channel; return(*this); } // Diagnostic only: inferred fluent copy API, not an established original name.\n\tClientChatRequestPacketClass &Unknown_Set_Message(const std::string &message) { Unknown34 = message; return(*this); }\tint Unknown0C;\t// +0x0C\n",
+              "old": "\n\tint Unknown0C;\t// +0x0C\n"
+            }
+          ]
+        }
+      ],
+      "measurement": {
+        "symbol": "SpaceClientClass::Unknown_749ED0",
+        "mangled": "?Unknown_749ED0@SpaceClientClass@@QAE_NPBD@Z",
+        "address": "0x749ED0",
+        "ours": 831,
+        "client": 818,
+        "residue": 278,
+        "residue_regs": 46,
+        "residue_raw": 284,
+        "tables": [],
+        "branch": {
+          "bytes": [
+            2628,
+            2634
+          ],
+          "size": 5,
+          "target": 4
+        },
+        "class": "inline-budget",
+        "reason": "74 calls in ours, 71 in the client; called only in ours: ?erase@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAEAAV12@II@Z",
+        "frame": [
+          "0x29c",
+          false,
+          true
+        ],
+        "frame_client": [
+          "0x29c",
+          false,
+          true
+        ],
+        "masked_sha256": "04fff624daae0fdf266370609d412f1fc5828cdd140df56bf4b8413287679ac8",
+        "raw_normalized_sha256": "b8af0f437f5b0b235b532b6a18694c91169b57fbaa1d78f849573fc76ad323fc",
+        "code_sha256": "bba7bd87439b8e0fd553415876c31f4d6759f50ef338a8e70902ef12b162146d"
+      },
+      "pair_count": 614,
+      "pairs_gained": [],
+      "pairs_lost": []
+    }
+  ]
+}

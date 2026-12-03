@@ -1,0 +1,100 @@
+{
+  "format": "claim428-source-replay-v1",
+  "base_revision": "50d8be68fc973b82d0f203d55c2e161ef3431c2c",
+  "coverage": "Actual source-only inputs and measurements. Diagnostics explicitly alter behavior or runtime calls and are never reconstruction candidates. No binary or retail listing included.",
+  "records": [
+    {
+      "name": "r76_message_predicate_return_owner_actual",
+      "classification": "changed-source-hypothesis",
+      "hypothesis": "Owner-directed control on the credit-producing plain CFG: bind the actual M empty-message predicate in the C++ if condition and return that same used condition value after the existing report. Length evaluates once at the original point; the error branch guarantees the returned value true, with no alias escape or extra read. FB3 measured that the M return grouping changes B/A/W ownership, and runtime tracing now distinguishes prior sharing credit from frontend shared cleanup. This tests when a real predicate result becomes the handled return, unlike an already-constant valid flag. No additional operation/object/helper, no return-value/flag-type sweep. Reject surviving SETcc/test normalization, storage, calls, EH or wrong cleanup ownership; missing historical individual inputs limit novelty.",
+      "inputs": [
+        {
+          "path": "app/client/sclient.cpp",
+          "base_sha256": "c59b6ff420291229fc833cf0a170b44ff5a60de7c210bf29ff8222355c5da2b6",
+          "input_sha256": "e0c489f93c27ef9064114bd963b06e156a0d07636cbe95ebc76c7fd2598a8926",
+          "edits": [
+            {
+              "start": 74301,
+              "end": 74326,
+              "text": "",
+              "old": "\tbool monitoring = true;\n"
+            },
+            {
+              "start": 76608,
+              "end": 76631,
+              "text": "\t\t\treturn(true);\n",
+              "old": "\t\t\tmonitoring = false;\n"
+            },
+            {
+              "start": 76856,
+              "end": 76879,
+              "text": "\t\t\treturn(true);\n",
+              "old": "\t\t\tmonitoring = false;\n"
+            },
+            {
+              "start": 76902,
+              "end": 76934,
+              "text": "",
+              "old": "\tif (!monitoring) return(true);\n"
+            },
+            {
+              "start": 77256,
+              "end": 77286,
+              "text": "\tif (bool message_empty = message.length() == 0) {\n",
+              "old": "\tif (message.length() == 0) {\n"
+            },
+            {
+              "start": 77336,
+              "end": 77352,
+              "text": "\t\treturn(message_empty);\n",
+              "old": "\t\treturn(true);\n"
+            },
+            {
+              "start": 77511,
+              "end": 77511,
+              "text": "\n\n",
+              "old": ""
+            }
+          ]
+        }
+      ],
+      "measurement": {
+        "symbol": "SpaceClientClass::Unknown_749ED0",
+        "mangled": "?Unknown_749ED0@SpaceClientClass@@QAE_NPBD@Z",
+        "address": "0x749ED0",
+        "ours": 835,
+        "client": 818,
+        "residue": 22,
+        "residue_regs": 20,
+        "residue_raw": 58,
+        "tables": [],
+        "branch": {
+          "bytes": [
+            2694,
+            2634
+          ],
+          "size": 5,
+          "target": 2
+        },
+        "class": "shape",
+        "reason": "the same callees, 74 calls in ours and 71 in the client: a merged or split tail (return forms, workflow.md 3.1)",
+        "frame": [
+          "0x29c",
+          false,
+          true
+        ],
+        "frame_client": [
+          "0x29c",
+          false,
+          true
+        ],
+        "masked_sha256": "5db24cb1915a05efe43410862ef81ebe4f9301b1eaf9daf82b65fdd63920e917",
+        "raw_normalized_sha256": "d15b02505d26072778ddc1e312bd94e40fe162ff0b81c187fefb7adbcab10f07",
+        "code_sha256": "bf28ade396cd12db0a59062ef4d74736ec1a5f5f7eb938ebf6bbf277b9cb2c04"
+      },
+      "pair_count": 614,
+      "pairs_gained": [],
+      "pairs_lost": []
+    }
+  ]
+}

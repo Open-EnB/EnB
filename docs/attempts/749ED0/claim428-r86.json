@@ -1,0 +1,83 @@
+{
+  "format": "claim428-source-replay-v1",
+  "base_revision": "50d8be68fc973b82d0f203d55c2e161ef3431c2c",
+  "coverage": "Actual source-only inputs and measurements. Diagnostics explicitly alter behavior or runtime calls and are never reconstruction candidates. No binary or retail listing included.",
+  "records": [
+    {
+      "name": "r86_member_trim_send_owner",
+      "classification": "changed-source-hypothesis",
+      "hypothesis": "One coherent real member operation following exact747AF0 packet/send ownership: caller retains buffer, words, tokenization and W validation; ordinary void member owns trim-result message, M validation/report and named packet/copies/send. Implicit this avoids invented static client forwarding; handled=true remains with recognized caller. Distinct from r29 packet-only, r53 caller-owned parser outputs and r55/r85 whole postrecognition ownership. Definition follows target in existing blank lines, retaining W first use of shared error literal; header adds only nonvirtual declaration with no layout/state change. No forced inline, helper-depth/grid, fake type/object or extra work. Require full target copy/slot/callee/EH/owner fidelity and every old graph for any candidate; inferred method is a diagnostic, not a discovered prerequisite.",
+      "inputs": [
+        {
+          "path": "app/client/sclient.cpp",
+          "base_sha256": "c59b6ff420291229fc833cf0a170b44ff5a60de7c210bf29ff8222355c5da2b6",
+          "input_sha256": "2b7807c7f1d57dff952b3e18822b021e5d588039af5f391b18d8c5dc2bea7388",
+          "edits": [
+            {
+              "start": 77199,
+              "end": 77511,
+              "text": "\tUnknown_Send_Channel_Payload(channel, words[1].c_str()); return(true);\n\n\n\n\n\n\n\n\n\n",
+              "old": "\tstd::string message = Unknown_73FEF0(words[1].c_str());\n\tif (message.length() == 0) {\n\t\tUnknown_74D990(0x11, \"No message to send.\", 0);\n\t\treturn(true);\n\t}\n\tClientChatRequestPacketClass packet(0, Get_Unknown1138());\n\tpacket.Unknown24 = channel;\n\tpacket.Unknown34 = message;\n\tSend_Packet(&packet);\n\treturn(true);\n"
+            },
+            {
+              "start": 77513,
+              "end": 77514,
+              "text": "void SpaceClientClass::Unknown_Send_Channel_Payload(const std::string &channel, const char *text) { std::string message = Unknown_73FEF0(text); if (message.length() == 0) { Unknown_74D990(0x11, \"No message to send.\", 0); return; } ClientChatRequestPacketClass packet(0, Get_Unknown1138()); packet.Unknown24 = channel; packet.Unknown34 = message; Send_Packet(&packet); return; } // NAME 1: diagnostic real trim/report/packet/send ownership unit; no original API claim.\n",
+              "old": "\n"
+            }
+          ]
+        },
+        {
+          "path": "app/client/sclient.h",
+          "base_sha256": "204c5b89116b79407b9e4b4d8e1a14f831238b3950680316c6049fdc350baf8f",
+          "input_sha256": "350fb97ed1d8a2934e194fe3f815fa6a79491a5fac031abd78582c1eb9ba1b00",
+          "edits": [
+            {
+              "start": 75891,
+              "end": 75892,
+              "text": "\tvoid Unknown_Send_Channel_Payload(const std::string &channel, const char *text); // NAME 1: diagnostic real payload operation, inferred ownership.\n",
+              "old": "\n"
+            }
+          ]
+        }
+      ],
+      "measurement": {
+        "symbol": "SpaceClientClass::Unknown_749ED0",
+        "mangled": "?Unknown_749ED0@SpaceClientClass@@QAE_NPBD@Z",
+        "address": "0x749ED0",
+        "ours": 745,
+        "client": 818,
+        "residue": 418,
+        "residue_regs": 303,
+        "residue_raw": 452,
+        "tables": [],
+        "branch": {
+          "bytes": [
+            2391,
+            2634
+          ],
+          "size": 7,
+          "target": 4
+        },
+        "class": "inline-budget",
+        "reason": "66 calls in ours, 71 in the client; 2 callees only in the client: ??_G?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAEPAXI@Z",
+        "frame": [
+          "0x28c",
+          false,
+          true
+        ],
+        "frame_client": [
+          "0x29c",
+          false,
+          true
+        ],
+        "masked_sha256": "444c8e4aae4bbc32416653bffadf4cefcdbe42896adaa61deffff16c571db7eb",
+        "raw_normalized_sha256": "736b164edd8f23ef1e0441e1cc6c2ff1ca82b80ee7ef17b4d44fe30c33bb433f",
+        "code_sha256": "469df30192e0b8cad536902c2de553330fadc9f37df2834865758fdb3d62ed09"
+      },
+      "pair_count": 614,
+      "pairs_gained": [],
+      "pairs_lost": []
+    }
+  ]
+}

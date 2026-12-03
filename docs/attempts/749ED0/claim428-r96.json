@@ -1,0 +1,70 @@
+{
+  "format": "claim428-source-replay-v1",
+  "base_revision": "50d8be68fc973b82d0f203d55c2e161ef3431c2c",
+  "coverage": "Actual source-only inputs and measurements. Diagnostics explicitly alter behavior or runtime calls and are never reconstruction candidates. No binary or retail listing included.",
+  "records": [
+    {
+      "name": "r96_message_packet_lexical_owner",
+      "classification": "changed-source-hypothesis",
+      "hypothesis": "A real lexical message-processing owner after W validation: message and named packet end before the final constant handled return, while channel/words remain function-owned and M keeps its original early return. r78 only ended packet before return; r3 nested message/packet within W positive/else changed W return semantics, and r2 do changed W/M to breaks. This isolates actual message-cleanup ownership from success-edge layout, motivated by FB3 M membership and observed RPO/F529 distinctions. No new object/work/type/helper/flag, no scope-subset grid. Require all native copy boundaries, frame slots, five-state graph and A-owned W merge; no historical novelty claim beyond retained input comparison.",
+      "inputs": [
+        {
+          "path": "app/client/sclient.cpp",
+          "base_sha256": "c59b6ff420291229fc833cf0a170b44ff5a60de7c210bf29ff8222355c5da2b6",
+          "input_sha256": "13feae757ff83b0c11091d86f3674a8ac48b47a664eadd5021d7f7de4882d2b6",
+          "edits": [
+            {
+              "start": 77199,
+              "end": 77256,
+              "text": "\t{ std::string message = Unknown_73FEF0(words[1].c_str());\n",
+              "old": "\tstd::string message = Unknown_73FEF0(words[1].c_str());\n"
+            },
+            {
+              "start": 77473,
+              "end": 77496,
+              "text": "\tSend_Packet(&packet); }\n",
+              "old": "\tSend_Packet(&packet);\n"
+            }
+          ]
+        }
+      ],
+      "measurement": {
+        "symbol": "SpaceClientClass::Unknown_749ED0",
+        "mangled": "?Unknown_749ED0@SpaceClientClass@@QAE_NPBD@Z",
+        "address": "0x749ED0",
+        "ours": 812,
+        "client": 818,
+        "residue": 64,
+        "residue_regs": 26,
+        "residue_raw": 101,
+        "tables": [],
+        "branch": {
+          "bytes": [
+            2603,
+            2634
+          ],
+          "size": 1,
+          "target": 3
+        },
+        "class": "shape",
+        "reason": "the same callees, 72 calls in ours and 71 in the client: a merged or split tail (return forms, workflow.md 3.1)",
+        "frame": [
+          "0x28c",
+          false,
+          true
+        ],
+        "frame_client": [
+          "0x29c",
+          false,
+          true
+        ],
+        "masked_sha256": "bda3127718bc1303e44d9ae5f2fa585c429a44340d4d5b440486136f58cf4f32",
+        "raw_normalized_sha256": "850f6abf7d2eccb4a3110110b5aa6ccbe16597be9d697479724f26233375b9a0",
+        "code_sha256": "85613cadeceabb63e11ffc422c3857d8e54e099381f9187704ad67a5bbaf1fcf"
+      },
+      "pair_count": 614,
+      "pairs_gained": [],
+      "pairs_lost": []
+    }
+  ]
+}

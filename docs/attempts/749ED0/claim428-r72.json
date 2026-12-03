@@ -1,0 +1,76 @@
+{
+  "format": "claim428-source-replay-v1",
+  "base_revision": "50d8be68fc973b82d0f203d55c2e161ef3431c2c",
+  "coverage": "Actual source-only inputs and measurements. Diagnostics explicitly alter behavior or runtime calls and are never reconstruction candidates. No binary or retail listing included.",
+  "records": [
+    {
+      "name": "r72_nonowning_packet_payload_fill",
+      "classification": "changed-source-hypothesis",
+      "hypothesis": "One coherent nonowning payload-fill operation over both actual packet string fields, with named packet construction and Send_Packet retained in the caller. This differs from r17 single message setter, r46 two separate fluent methods, and r29 packet-owning constructor/copies/send unit. The live native symbol-use maps identify12 extra initial records in the baseline inline final-copy interval versus the outlined positive control, so test a real existing two-field operation boundary rather than fabricated helper depth. Helper only performs the two original assignments in order on real existing types; no object/copy/NRVO/flag/read is added and no original API claim is made. Require retail alias checks, copy expansion, calls, slots, ownership and EH; no helper-depth or per-site sweep.",
+      "inputs": [
+        {
+          "path": "app/client/sclient.cpp",
+          "base_sha256": "c59b6ff420291229fc833cf0a170b44ff5a60de7c210bf29ff8222355c5da2b6",
+          "input_sha256": "350df129b964baef1c0c98f1827c378a18458ba1a6d0c4cbb9811bd2ec29cef1",
+          "edits": [
+            {
+              "start": 73154,
+              "end": 73155,
+              "text": "static inline void Unknown_Fill_Chat_Payload(ClientChatRequestPacketClass &packet, const std::string &channel, const std::string &message) { packet.Unknown24 = channel; packet.Unknown34 = message; }\n",
+              "old": "\n"
+            },
+            {
+              "start": 77415,
+              "end": 77473,
+              "text": "\tUnknown_Fill_Chat_Payload(packet, channel, message);\n",
+              "old": "\tpacket.Unknown24 = channel;\n\tpacket.Unknown34 = message;\n"
+            },
+            {
+              "start": 77511,
+              "end": 77511,
+              "text": "\n",
+              "old": ""
+            }
+          ]
+        }
+      ],
+      "measurement": {
+        "symbol": "SpaceClientClass::Unknown_749ED0",
+        "mangled": "?Unknown_749ED0@SpaceClientClass@@QAE_NPBD@Z",
+        "address": "0x749ED0",
+        "ours": 822,
+        "client": 818,
+        "residue": 4,
+        "residue_regs": 4,
+        "residue_raw": 5,
+        "tables": [],
+        "branch": {
+          "bytes": [
+            2656,
+            2634
+          ],
+          "size": 0,
+          "target": 1
+        },
+        "class": "shape",
+        "reason": "the same callees, 72 calls in ours and 71 in the client: a merged or split tail (return forms, workflow.md 3.1)",
+        "frame": [
+          "0x29c",
+          false,
+          true
+        ],
+        "frame_client": [
+          "0x29c",
+          false,
+          true
+        ],
+        "masked_sha256": "f3ea4319bfec391c69bacde3d3e2838c5cb34aa7006aa7eff3007c5fd1d56891",
+        "raw_normalized_sha256": "9f35e8d500461a3e99e086518acec656e815822bbb8d40b1b29d228178c24cb0",
+        "code_sha256": "97dd958bbe7715f9fa72193e405f9fdbbb2a6a13988456f3a40b964e0df4ba04"
+      },
+      "pair_count": 614,
+      "pairs_gained": [],
+      "pairs_lost": []
+    }
+  ]
+}

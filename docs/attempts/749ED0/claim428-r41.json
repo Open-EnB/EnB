@@ -1,0 +1,64 @@
+{
+  "format": "claim428-source-replay-v1",
+  "base_revision": "50d8be68fc973b82d0f203d55c2e161ef3431c2c",
+  "coverage": "Actual source-only inputs and measurements. Diagnostics explicitly alter behavior or runtime calls and are never reconstruction candidates. No binary or retail listing included.",
+  "records": [
+    {
+      "name": "r41_private_result_named_scope",
+      "classification": "changed-source-hypothesis",
+      "hypothesis": "Follow r40 actual slot evidence with an owned named returned string in the identical narrow scope. The const-reference form moved the packet16bytes and changed use of the factory return register; workflow3.1.2 temporary-versus-named-local packing distinguishes these owners. Ordinary return-value copy elision constructs the existing returned object directly; this does not require named return optimization inside a new factory. Same destruction point before length/report, no added copy requested. One causal owner control, not a scope/qualifier sweep.",
+      "inputs": [
+        {
+          "path": "app/client/sclient.cpp",
+          "base_sha256": "c59b6ff420291229fc833cf0a170b44ff5a60de7c210bf29ff8222355c5da2b6",
+          "input_sha256": "8d320b35e1a0016d088431bb09e45128153662f1fbe20f702e165a4b9e76a4f7",
+          "edits": [
+            {
+              "start": 76719,
+              "end": 76760,
+              "text": "\t\t{ std::string private_channel = ChatPanel->Unknown_5682C0(); channel = private_channel; }\n",
+              "old": "\t\tchannel = ChatPanel->Unknown_5682C0();\n"
+            }
+          ]
+        }
+      ],
+      "measurement": {
+        "symbol": "SpaceClientClass::Unknown_749ED0",
+        "mangled": "?Unknown_749ED0@SpaceClientClass@@QAE_NPBD@Z",
+        "address": "0x749ED0",
+        "ours": 823,
+        "client": 818,
+        "residue": 14,
+        "residue_regs": 6,
+        "residue_raw": 25,
+        "tables": [],
+        "branch": {
+          "bytes": [
+            2656,
+            2634
+          ],
+          "size": 0,
+          "target": 1
+        },
+        "class": "shape",
+        "reason": "the same callees, 72 calls in ours and 71 in the client: a merged or split tail (return forms, workflow.md 3.1)",
+        "frame": [
+          "0x29c",
+          false,
+          true
+        ],
+        "frame_client": [
+          "0x29c",
+          false,
+          true
+        ],
+        "masked_sha256": "9f03326db01f933819ef93656fa9a784b72e6bbebd5474c1cc60edf7ef1b005b",
+        "raw_normalized_sha256": "4154b1defc034c2a9e5d8095899aedf9d7073e96d3da3dea332691e73190cf47",
+        "code_sha256": "d474237b526f77d574303c1292833ab9dd24d4314bf8476252739e1ddc09d12a"
+      },
+      "pair_count": 614,
+      "pairs_gained": [],
+      "pairs_lost": []
+    }
+  ]
+}

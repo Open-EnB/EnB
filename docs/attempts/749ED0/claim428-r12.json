@@ -1,0 +1,151 @@
+{
+  "format": "claim428-source-replay-v1",
+  "base_revision": "50d8be68fc973b82d0f203d55c2e161ef3431c2c",
+  "coverage": "Actual source-only inputs and measurements. Diagnostics explicitly alter behavior or runtime calls and are never reconstruction candidates. No binary or retail listing included.",
+  "records": [
+    {
+      "name": "r12_select_status",
+      "classification": "changed-source-hypothesis",
+      "hypothesis": "Meaningful per-command selection helper, preserving the thirteen constant-specific compare/option/assign operations and the matched-invalid distinction. Tests inlined operation/control ownership rather than scalar return spelling; actual status or existing validity output is consumed, no dead state.",
+      "inputs": [
+        {
+          "path": "app/client/sclient.cpp",
+          "base_sha256": "c59b6ff420291229fc833cf0a170b44ff5a60de7c210bf29ff8222355c5da2b6",
+          "input_sha256": "3411fe4632f8c0ed098f0786751815cfc3494d7a042ccb96f38ea8ab620d8b24",
+          "edits": [
+            {
+              "start": 73154,
+              "end": 73155,
+              "text": "static inline int Unknown_Select_Channel(OptionManagerClass *options, const char *text, const char *command, const char *option, const char *name, std::string &channel) { if (strncmp(text, command, 4) != 0) return(0); if (text[4] != 0 && text[4] != ' ') return(-1); if (options->Get_Bool(option)) channel = name; return(1); }\n",
+              "old": "\n"
+            },
+            {
+              "start": 74281,
+              "end": 74301,
+              "text": "\tint result; bool valid = true;\n",
+              "old": "\tbool valid = true;\n"
+            },
+            {
+              "start": 74326,
+              "end": 76473,
+              "text": "\tif ((result = Unknown_Select_Channel(options, text, \"/gen\", \"Channel_General\", \"General\", channel)) != 0) {\n\t\tif (result < 0) goto invalid;\n\t} else if ((result = Unknown_Select_Channel(options, text, \"/ooc\", \"Channel_OOC\", \"OOC\", channel)) != 0) {\n\t\tif (result < 0) goto invalid;\n\t} else if ((result = Unknown_Select_Channel(options, text, \"/mkt\", \"Channel_Market\", \"Market\", channel)) != 0) {\n\t\tif (result < 0) goto invalid;\n\t} else if ((result = Unknown_Select_Channel(options, text, \"/new\", \"Channel_Newbie\", \"New Players\", channel)) != 0) {\n\t\tif (result < 0) goto invalid;\n\t} else if ((result = Unknown_Select_Channel(options, text, \"/jen\", \"Channel_Jenquai\", \"Jenquai\", channel)) != 0) {\n\t\tif (result < 0) goto invalid;\n\t} else if ((result = Unknown_Select_Channel(options, text, \"/ter\", \"Channel_Terran\", \"Terran\", channel)) != 0) {\n\t\tif (result < 0) goto invalid;\n\t} else if ((result = Unknown_Select_Channel(options, text, \"/pro\", \"Channel_Progen\", \"Progen\", channel)) != 0) {\n\t\tif (result < 0) goto invalid;\n\t} else if ((result = Unknown_Select_Channel(options, text, \"/exp\", \"Channel_Explorers\", \"Explorers\", channel)) != 0) {\n\t\tif (result < 0) goto invalid;\n\t} else if ((result = Unknown_Select_Channel(options, text, \"/tra\", \"Channel_Traders\", \"Tradesmen\", channel)) != 0) {\n\t\tif (result < 0) goto invalid;\n\t} else if ((result = Unknown_Select_Channel(options, text, \"/war\", \"Channel_Warriors\", \"Warriors\", channel)) != 0) {\n\t\tif (result < 0) goto invalid;\n\t} else if ((result = Unknown_Select_Channel(options, text, \"/sen\", \"Channel_Sentinels\", \"Sentinels\", channel)) != 0) {\n\t\tif (result < 0) goto invalid;\n\t} else if ((result = Unknown_Select_Channel(options, text, \"/def\", \"Channel_Defenders\", \"Defenders\", channel)) != 0) {\n\t\tif (result < 0) goto invalid;\n\t} else if ((result = Unknown_Select_Channel(options, text, \"/enf\", \"Channel_Enforcers\", \"Enforcers\", channel)) != 0) {\n\t\tif (result < 0) goto invalid;\n",
+              "old": "\tif (strncmp(text, \"/gen\", 4) == 0) {\n\t\tif (text[4] != '\\0' && text[4] != ' ') goto invalid;\n\t\tif (options->Get_Bool(\"Channel_General\")) channel = \"General\";\n\t} else if (strncmp(text, \"/ooc\", 4) == 0) {\n\t\tif (text[4] != '\\0' && text[4] != ' ') goto invalid;\n\t\tif (options->Get_Bool(\"Channel_OOC\")) channel = \"OOC\";\n\t} else if (strncmp(text, \"/mkt\", 4) == 0) {\n\t\tif (text[4] != '\\0' && text[4] != ' ') goto invalid;\n\t\tif (options->Get_Bool(\"Channel_Market\")) channel = \"Market\";\n\t} else if (strncmp(text, \"/new\", 4) == 0) {\n\t\tif (text[4] != '\\0' && text[4] != ' ') goto invalid;\n\t\tif (options->Get_Bool(\"Channel_Newbie\")) channel = \"New Players\";\n\t} else if (strncmp(text, \"/jen\", 4) == 0) {\n\t\tif (text[4] != '\\0' && text[4] != ' ') goto invalid;\n\t\tif (options->Get_Bool(\"Channel_Jenquai\")) channel = \"Jenquai\";\n\t} else if (strncmp(text, \"/ter\", 4) == 0) {\n\t\tif (text[4] != '\\0' && text[4] != ' ') goto invalid;\n\t\tif (options->Get_Bool(\"Channel_Terran\")) channel = \"Terran\";\n\t} else if (strncmp(text, \"/pro\", 4) == 0) {\n\t\tif (text[4] != '\\0' && text[4] != ' ') goto invalid;\n\t\tif (options->Get_Bool(\"Channel_Progen\")) channel = \"Progen\";\n\t} else if (strncmp(text, \"/exp\", 4) == 0) {\n\t\tif (text[4] != '\\0' && text[4] != ' ') goto invalid;\n\t\tif (options->Get_Bool(\"Channel_Explorers\")) channel = \"Explorers\";\n\t} else if (strncmp(text, \"/tra\", 4) == 0) {\n\t\tif (text[4] != '\\0' && text[4] != ' ') goto invalid;\n\t\tif (options->Get_Bool(\"Channel_Traders\")) channel = \"Tradesmen\";\n\t} else if (strncmp(text, \"/war\", 4) == 0) {\n\t\tif (text[4] != '\\0' && text[4] != ' ') goto invalid;\n\t\tif (options->Get_Bool(\"Channel_Warriors\")) channel = \"Warriors\";\n\t} else if (strncmp(text, \"/sen\", 4) == 0) {\n\t\tif (text[4] != '\\0' && text[4] != ' ') goto invalid;\n\t\tif (options->Get_Bool(\"Channel_Sentinels\")) channel = \"Sentinels\";\n\t} else if (strncmp(text, \"/def\", 4) == 0) {\n\t\tif (text[4] != '\\0' && text[4] != ' ') goto invalid;\n\t\tif (options->Get_Bool(\"Channel_Defenders\")) channel = \"Defenders\";\n\t} else if (strncmp(text, \"/enf\", 4) == 0) {\n\t\tif (text[4] != '\\0' && text[4] != ' ') goto invalid;\n\t\tif (options->Get_Bool(\"Channel_Enforcers\")) channel = \"Enforcers\";\n"
+            },
+            {
+              "start": 77511,
+              "end": 77511,
+              "text": "\n\n\n\n\n\n\n\n\n\n\n\n\n",
+              "old": ""
+            }
+          ]
+        }
+      ],
+      "measurement": {
+        "symbol": "SpaceClientClass::Unknown_749ED0",
+        "mangled": "?Unknown_749ED0@SpaceClientClass@@QAE_NPBD@Z",
+        "address": "0x749ED0",
+        "ours": 611,
+        "client": 818,
+        "residue": 419,
+        "residue_regs": 360,
+        "residue_raw": 468,
+        "tables": [],
+        "branch": {
+          "bytes": [
+            1985,
+            2634
+          ],
+          "size": 4,
+          "target": 14
+        },
+        "class": "inline-budget",
+        "reason": "57 calls in ours, 71 in the client; called only in ours: ?assign@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAEAAV12@PBDI@Z; 3 callees only in the client: ?_Eos@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@AAEXI@Z, ?_Grow@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@AAE_NI_N@Z",
+        "frame": [
+          "0x294",
+          false,
+          true
+        ],
+        "frame_client": [
+          "0x29c",
+          false,
+          true
+        ],
+        "masked_sha256": "380dcadb4a5ffef43dd1699f6e8f8f3790f0845299dcdd815081ab030089f83d",
+        "raw_normalized_sha256": "13515eaa888c1a8d9e6567ae988a8bd41dda40ca106126cdfebee3b32684694a",
+        "code_sha256": "ad9aaab06b8ea1a7479e357d1022c7c7ee04d1215a27d3911d9849286dde4c01"
+      },
+      "pair_count": 614,
+      "pairs_gained": [],
+      "pairs_lost": []
+    },
+    {
+      "name": "r12_select_valid_out",
+      "classification": "changed-source-hypothesis",
+      "hypothesis": "Meaningful per-command selection helper, preserving the thirteen constant-specific compare/option/assign operations and the matched-invalid distinction. Tests inlined operation/control ownership rather than scalar return spelling; actual status or existing validity output is consumed, no dead state.",
+      "inputs": [
+        {
+          "path": "app/client/sclient.cpp",
+          "base_sha256": "c59b6ff420291229fc833cf0a170b44ff5a60de7c210bf29ff8222355c5da2b6",
+          "input_sha256": "1ae0af0958381b56fe99ae2449527607985f401f1184a440a35e5d6d354bf1cc",
+          "edits": [
+            {
+              "start": 73154,
+              "end": 73155,
+              "text": "static inline bool Unknown_Select_Channel(OptionManagerClass *options, const char *text, const char *command, const char *option, const char *name, std::string &channel, bool &valid) { if (strncmp(text, command, 4) != 0) return(false); if (text[4] != 0 && text[4] != ' ') { valid = false; return(true); } if (options->Get_Bool(option)) channel = name; return(true); }\n",
+              "old": "\n"
+            },
+            {
+              "start": 74326,
+              "end": 76473,
+              "text": "\tif (Unknown_Select_Channel(options, text, \"/gen\", \"Channel_General\", \"General\", channel, valid)) {\n\t\tif (!valid) goto invalid;\n\t} else if (Unknown_Select_Channel(options, text, \"/ooc\", \"Channel_OOC\", \"OOC\", channel, valid)) {\n\t\tif (!valid) goto invalid;\n\t} else if (Unknown_Select_Channel(options, text, \"/mkt\", \"Channel_Market\", \"Market\", channel, valid)) {\n\t\tif (!valid) goto invalid;\n\t} else if (Unknown_Select_Channel(options, text, \"/new\", \"Channel_Newbie\", \"New Players\", channel, valid)) {\n\t\tif (!valid) goto invalid;\n\t} else if (Unknown_Select_Channel(options, text, \"/jen\", \"Channel_Jenquai\", \"Jenquai\", channel, valid)) {\n\t\tif (!valid) goto invalid;\n\t} else if (Unknown_Select_Channel(options, text, \"/ter\", \"Channel_Terran\", \"Terran\", channel, valid)) {\n\t\tif (!valid) goto invalid;\n\t} else if (Unknown_Select_Channel(options, text, \"/pro\", \"Channel_Progen\", \"Progen\", channel, valid)) {\n\t\tif (!valid) goto invalid;\n\t} else if (Unknown_Select_Channel(options, text, \"/exp\", \"Channel_Explorers\", \"Explorers\", channel, valid)) {\n\t\tif (!valid) goto invalid;\n\t} else if (Unknown_Select_Channel(options, text, \"/tra\", \"Channel_Traders\", \"Tradesmen\", channel, valid)) {\n\t\tif (!valid) goto invalid;\n\t} else if (Unknown_Select_Channel(options, text, \"/war\", \"Channel_Warriors\", \"Warriors\", channel, valid)) {\n\t\tif (!valid) goto invalid;\n\t} else if (Unknown_Select_Channel(options, text, \"/sen\", \"Channel_Sentinels\", \"Sentinels\", channel, valid)) {\n\t\tif (!valid) goto invalid;\n\t} else if (Unknown_Select_Channel(options, text, \"/def\", \"Channel_Defenders\", \"Defenders\", channel, valid)) {\n\t\tif (!valid) goto invalid;\n\t} else if (Unknown_Select_Channel(options, text, \"/enf\", \"Channel_Enforcers\", \"Enforcers\", channel, valid)) {\n\t\tif (!valid) goto invalid;\n",
+              "old": "\tif (strncmp(text, \"/gen\", 4) == 0) {\n\t\tif (text[4] != '\\0' && text[4] != ' ') goto invalid;\n\t\tif (options->Get_Bool(\"Channel_General\")) channel = \"General\";\n\t} else if (strncmp(text, \"/ooc\", 4) == 0) {\n\t\tif (text[4] != '\\0' && text[4] != ' ') goto invalid;\n\t\tif (options->Get_Bool(\"Channel_OOC\")) channel = \"OOC\";\n\t} else if (strncmp(text, \"/mkt\", 4) == 0) {\n\t\tif (text[4] != '\\0' && text[4] != ' ') goto invalid;\n\t\tif (options->Get_Bool(\"Channel_Market\")) channel = \"Market\";\n\t} else if (strncmp(text, \"/new\", 4) == 0) {\n\t\tif (text[4] != '\\0' && text[4] != ' ') goto invalid;\n\t\tif (options->Get_Bool(\"Channel_Newbie\")) channel = \"New Players\";\n\t} else if (strncmp(text, \"/jen\", 4) == 0) {\n\t\tif (text[4] != '\\0' && text[4] != ' ') goto invalid;\n\t\tif (options->Get_Bool(\"Channel_Jenquai\")) channel = \"Jenquai\";\n\t} else if (strncmp(text, \"/ter\", 4) == 0) {\n\t\tif (text[4] != '\\0' && text[4] != ' ') goto invalid;\n\t\tif (options->Get_Bool(\"Channel_Terran\")) channel = \"Terran\";\n\t} else if (strncmp(text, \"/pro\", 4) == 0) {\n\t\tif (text[4] != '\\0' && text[4] != ' ') goto invalid;\n\t\tif (options->Get_Bool(\"Channel_Progen\")) channel = \"Progen\";\n\t} else if (strncmp(text, \"/exp\", 4) == 0) {\n\t\tif (text[4] != '\\0' && text[4] != ' ') goto invalid;\n\t\tif (options->Get_Bool(\"Channel_Explorers\")) channel = \"Explorers\";\n\t} else if (strncmp(text, \"/tra\", 4) == 0) {\n\t\tif (text[4] != '\\0' && text[4] != ' ') goto invalid;\n\t\tif (options->Get_Bool(\"Channel_Traders\")) channel = \"Tradesmen\";\n\t} else if (strncmp(text, \"/war\", 4) == 0) {\n\t\tif (text[4] != '\\0' && text[4] != ' ') goto invalid;\n\t\tif (options->Get_Bool(\"Channel_Warriors\")) channel = \"Warriors\";\n\t} else if (strncmp(text, \"/sen\", 4) == 0) {\n\t\tif (text[4] != '\\0' && text[4] != ' ') goto invalid;\n\t\tif (options->Get_Bool(\"Channel_Sentinels\")) channel = \"Sentinels\";\n\t} else if (strncmp(text, \"/def\", 4) == 0) {\n\t\tif (text[4] != '\\0' && text[4] != ' ') goto invalid;\n\t\tif (options->Get_Bool(\"Channel_Defenders\")) channel = \"Defenders\";\n\t} else if (strncmp(text, \"/enf\", 4) == 0) {\n\t\tif (text[4] != '\\0' && text[4] != ' ') goto invalid;\n\t\tif (options->Get_Bool(\"Channel_Enforcers\")) channel = \"Enforcers\";\n"
+            },
+            {
+              "start": 77511,
+              "end": 77511,
+              "text": "\n\n\n\n\n\n\n\n\n\n\n\n\n",
+              "old": ""
+            }
+          ]
+        }
+      ],
+      "measurement": {
+        "symbol": "SpaceClientClass::Unknown_749ED0",
+        "mangled": "?Unknown_749ED0@SpaceClientClass@@QAE_NPBD@Z",
+        "address": "0x749ED0",
+        "ours": 599,
+        "client": 818,
+        "residue": 419,
+        "residue_regs": 364,
+        "residue_raw": 466,
+        "tables": [],
+        "branch": {
+          "bytes": [
+            1968,
+            2634
+          ],
+          "size": 3,
+          "target": 15
+        },
+        "class": "inline-budget",
+        "reason": "57 calls in ours, 71 in the client; called only in ours: ?assign@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAEAAV12@PBDI@Z; 3 callees only in the client: ?_Eos@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@AAEXI@Z, ?_Grow@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@AAE_NI_N@Z",
+        "frame": [
+          "0x294",
+          false,
+          true
+        ],
+        "frame_client": [
+          "0x29c",
+          false,
+          true
+        ],
+        "masked_sha256": "a82fb49199be2b9f2df094d09fe6f488a0ee374770d6d957e8c8661c7beb8101",
+        "raw_normalized_sha256": "8d506b4e494365e95d4229f4e47bf4ff528aa2791d3d514c136466cbe559b961",
+        "code_sha256": "43c86af023b877b36c434729e1bd7eecb8bcf8f20b1d443011620e6c583b864d"
+      },
+      "pair_count": 614,
+      "pairs_gained": [],
+      "pairs_lost": []
+    }
+  ]
+}

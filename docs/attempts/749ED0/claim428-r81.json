@@ -1,0 +1,94 @@
+{
+  "format": "claim428-source-replay-v1",
+  "base_revision": "50d8be68fc973b82d0f203d55c2e161ef3431c2c",
+  "coverage": "Actual source-only inputs and measurements. Diagnostics explicitly alter behavior or runtime calls and are never reconstruction candidates. No binary or retail listing included.",
+  "records": [
+    {
+      "name": "r81_conditional_report_calls_shared_error",
+      "classification": "changed-source-hypothesis",
+      "hypothesis": "Directed followup to r64/r69 actual notice-phi/register-push rejection: dispatch the two real reporter CALLS with existing public-recognition valid, rather than select their pointer argument. B arrives valid=true, A arrives false, W reports separately then joins handled; every call retains its literal argument and no new flag/object/read/work is introduced. This is one meaningful two-entry error unit with shared handled exit, not a label-position sweep. r63 runtime shows shared cleanup initially at A then moved earlier than late sharing, so compare real block placement as well as argument lowering. Source first-use order places public notice after /rad, contrary to retail placement inference; disclose and require full body/reference/EH review before any candidate.",
+      "inputs": [
+        {
+          "path": "app/client/sclient.cpp",
+          "base_sha256": "c59b6ff420291229fc833cf0a170b44ff5a60de7c210bf29ff8222355c5da2b6",
+          "input_sha256": "0678c363f1fd51475a1b9437531e81a103f9021ca55c9fe5786c154fda5843a1",
+          "edits": [
+            {
+              "start": 74301,
+              "end": 74326,
+              "text": "",
+              "old": "\tbool monitoring = true;\n"
+            },
+            {
+              "start": 76548,
+              "end": 76631,
+              "text": "\t\t\tgoto report_channel_error;\n",
+              "old": "\t\t\tUnknown_74D990(0x11, \"Not monitoring that channel.\", 0);\n\t\t\tmonitoring = false;\n"
+            },
+            {
+              "start": 76791,
+              "end": 76879,
+              "text": "\t\t\treport_channel_error: if (valid) Unknown_74D990(0x11, \"Not monitoring that channel.\", 0); else Unknown_74D990(0x11, \"Not monitoring a private channel.\", 0);\n\t\t\thandled_channel_error: return(true);\n",
+              "old": "\t\t\tUnknown_74D990(0x11, \"Not monitoring a private channel.\", 0);\n\t\t\tmonitoring = false;\n"
+            },
+            {
+              "start": 76902,
+              "end": 76934,
+              "text": "",
+              "old": "\tif (!monitoring) return(true);\n"
+            },
+            {
+              "start": 77180,
+              "end": 77196,
+              "text": "\t\tgoto handled_channel_error;\n",
+              "old": "\t\treturn(true);\n"
+            },
+            {
+              "start": 77511,
+              "end": 77511,
+              "text": "\n\n\n",
+              "old": ""
+            }
+          ]
+        }
+      ],
+      "measurement": {
+        "symbol": "SpaceClientClass::Unknown_749ED0",
+        "mangled": "?Unknown_749ED0@SpaceClientClass@@QAE_NPBD@Z",
+        "address": "0x749ED0",
+        "ours": 821,
+        "client": 818,
+        "residue": 101,
+        "residue_regs": 101,
+        "residue_raw": 101,
+        "tables": [],
+        "branch": {
+          "bytes": [
+            2660,
+            2634
+          ],
+          "size": 3,
+          "target": 1
+        },
+        "class": "shape",
+        "reason": "the same callees, 72 calls in ours and 71 in the client: a merged or split tail (return forms, workflow.md 3.1)",
+        "frame": [
+          "0x29c",
+          false,
+          true
+        ],
+        "frame_client": [
+          "0x29c",
+          false,
+          true
+        ],
+        "masked_sha256": "c83e0338bc1d586739e173b5ed85deee79eede77430531d5dbdb436abdd3c9d5",
+        "raw_normalized_sha256": "aa2775631c5086d550a1e40d020fbd069b378a72c9ea0f45b401700302bb2eec",
+        "code_sha256": "6af03764e98f708aa386838d35f34f8f33b2027673cec63ceba4a775986bb286"
+      },
+      "pair_count": 614,
+      "pairs_gained": [],
+      "pairs_lost": []
+    }
+  ]
+}

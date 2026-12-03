@@ -1,0 +1,645 @@
+{
+  "format": "claim428-source-replay-v1",
+  "base_revision": "50d8be68fc973b82d0f203d55c2e161ef3431c2c",
+  "source": "app/client/sclient.cpp",
+  "base_source_sha256": "c59b6ff420291229fc833cf0a170b44ff5a60de7c210bf29ff8222355c5da2b6",
+  "coverage": "Actual compiled input patches and measured metadata only; no binaries or retail listings.",
+  "records": [
+    {
+      "name": "r3_monitor_all_empty",
+      "classification": "changed-form",
+      "hypothesis": "Use the actual empty() accessor for all empty-string tests; compare source-level inline depth while preserving every logical condition and access order.",
+      "inputs": [
+        {
+          "path": "app/client/sclient.cpp",
+          "base_sha256": "c59b6ff420291229fc833cf0a170b44ff5a60de7c210bf29ff8222355c5da2b6",
+          "input_sha256": "76b606c327f9ba4059bc00a469eecaa1e9f6cde27d4f908e9113b0e3c9b345c7",
+          "edits": [
+            {
+              "start": 76517,
+              "end": 76548,
+              "text": "\t\tif (channel.empty()) {\n",
+              "old": "\t\tif (channel.length() == 0) {\n"
+            },
+            {
+              "start": 76760,
+              "end": 76791,
+              "text": "\t\tif (channel.empty()) {\n",
+              "old": "\t\tif (channel.length() == 0) {\n"
+            },
+            {
+              "start": 77256,
+              "end": 77286,
+              "text": "\tif (message.empty()) {\n",
+              "old": "\tif (message.length() == 0) {\n"
+            }
+          ]
+        }
+      ],
+      "measurement": {
+        "symbol": "SpaceClientClass::Unknown_749ED0",
+        "mangled": "?Unknown_749ED0@SpaceClientClass@@QAE_NPBD@Z",
+        "address": "0x749ED0",
+        "ours": 822,
+        "client": 818,
+        "residue": 4,
+        "residue_regs": 4,
+        "residue_raw": 5,
+        "tables": [],
+        "branch": {
+          "bytes": [
+            2656,
+            2634
+          ],
+          "size": 0,
+          "target": 1
+        },
+        "class": "shape",
+        "reason": "the same callees, 72 calls in ours and 71 in the client: a merged or split tail (return forms, workflow.md 3.1)",
+        "frame": [
+          "0x29c",
+          false,
+          true
+        ],
+        "frame_client": [
+          "0x29c",
+          false,
+          true
+        ],
+        "masked_sha256": "f3ea4319bfec391c69bacde3d3e2838c5cb34aa7006aa7eff3007c5fd1d56891",
+        "raw_normalized_sha256": "9f35e8d500461a3e99e086518acec656e815822bbb8d40b1b29d228178c24cb0",
+        "code_sha256": "97dd958bbe7715f9fa72193e405f9fdbbb2a6a13988456f3a40b964e0df4ba04"
+      },
+      "pairs_gained": [],
+      "pairs_lost": [],
+      "pair_count": 614
+    },
+    {
+      "name": "r3_monitor_message_empty",
+      "classification": "changed-form",
+      "hypothesis": "Use std::string::empty at the first inline-destructor boundary; this is a real extra size() layer in VC6 XSTRING, the concrete kind of nested accessor change demonstrated by sibling FX1.",
+      "inputs": [
+        {
+          "path": "app/client/sclient.cpp",
+          "base_sha256": "c59b6ff420291229fc833cf0a170b44ff5a60de7c210bf29ff8222355c5da2b6",
+          "input_sha256": "692b540c273bfa23ce3cc1f26b4bea51e6cfe8f089c336930594c9968a33e53d",
+          "edits": [
+            {
+              "start": 77256,
+              "end": 77286,
+              "text": "\tif (message.empty()) {\n",
+              "old": "\tif (message.length() == 0) {\n"
+            }
+          ]
+        }
+      ],
+      "measurement": {
+        "symbol": "SpaceClientClass::Unknown_749ED0",
+        "mangled": "?Unknown_749ED0@SpaceClientClass@@QAE_NPBD@Z",
+        "address": "0x749ED0",
+        "ours": 822,
+        "client": 818,
+        "residue": 4,
+        "residue_regs": 4,
+        "residue_raw": 5,
+        "tables": [],
+        "branch": {
+          "bytes": [
+            2656,
+            2634
+          ],
+          "size": 0,
+          "target": 1
+        },
+        "class": "shape",
+        "reason": "the same callees, 72 calls in ours and 71 in the client: a merged or split tail (return forms, workflow.md 3.1)",
+        "frame": [
+          "0x29c",
+          false,
+          true
+        ],
+        "frame_client": [
+          "0x29c",
+          false,
+          true
+        ],
+        "masked_sha256": "f3ea4319bfec391c69bacde3d3e2838c5cb34aa7006aa7eff3007c5fd1d56891",
+        "raw_normalized_sha256": "9f35e8d500461a3e99e086518acec656e815822bbb8d40b1b29d228178c24cb0",
+        "code_sha256": "97dd958bbe7715f9fa72193e405f9fdbbb2a6a13988456f3a40b964e0df4ba04"
+      },
+      "pairs_gained": [],
+      "pairs_lost": [],
+      "pair_count": 614
+    },
+    {
+      "name": "r3_monitor_words_else",
+      "classification": "changed-form",
+      "hypothesis": "Words-count failure reports without an early return; success body in else ends at one outer return, keeping the vector lifetime at function scope and making cleanup a real common fallthrough.",
+      "inputs": [
+        {
+          "path": "app/client/sclient.cpp",
+          "base_sha256": "c59b6ff420291229fc833cf0a170b44ff5a60de7c210bf29ff8222355c5da2b6",
+          "input_sha256": "9236feda426b13196a7c75315c183774d532506d9eaa3c88ef149c8978e311ea",
+          "edits": [
+            {
+              "start": 77180,
+              "end": 77256,
+              "text": "\t} else { std::string message = Unknown_73FEF0(words[1].c_str());\n",
+              "old": "\t\treturn(true);\n\t}\n\tstd::string message = Unknown_73FEF0(words[1].c_str());\n"
+            },
+            {
+              "start": 77496,
+              "end": 77496,
+              "text": "\t}\n",
+              "old": ""
+            },
+            {
+              "start": 77511,
+              "end": 77511,
+              "text": "\n",
+              "old": ""
+            }
+          ]
+        }
+      ],
+      "measurement": {
+        "symbol": "SpaceClientClass::Unknown_749ED0",
+        "mangled": "?Unknown_749ED0@SpaceClientClass@@QAE_NPBD@Z",
+        "address": "0x749ED0",
+        "ours": 790,
+        "client": 818,
+        "residue": 60,
+        "residue_regs": 45,
+        "residue_raw": 79,
+        "tables": [],
+        "branch": {
+          "bytes": [
+            2528,
+            2634
+          ],
+          "size": 1,
+          "target": 3
+        },
+        "class": "inline-budget",
+        "reason": "68 calls in ours, 71 in the client; 2 callees only in the client: ??_G?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAEPAXI@Z",
+        "frame": [
+          "0x28c",
+          false,
+          true
+        ],
+        "frame_client": [
+          "0x29c",
+          false,
+          true
+        ],
+        "masked_sha256": "fa8a77c3fe8484a4650405dac6a054c8b74d48788f99f0d8e80a3517417892a5",
+        "raw_normalized_sha256": "3c41a7b5028168c39cbaeb9419850f1cdf8ac2b882b8144cb5c4b869a84132eb",
+        "code_sha256": "b2bee6d3cfe994a663c0c2945b137754439b9c2defc6b3a647c3cc7a3186be93"
+      },
+      "pairs_gained": [],
+      "pairs_lost": [],
+      "pair_count": 614
+    },
+    {
+      "name": "r3_monitor_words_positive",
+      "classification": "changed-form",
+      "hypothesis": "Success-first words-count branch retains function-scope words but makes failure use shared scope cleanup; compare the cleanup owner with the failure-first equivalent.",
+      "inputs": [
+        {
+          "path": "app/client/sclient.cpp",
+          "base_sha256": "c59b6ff420291229fc833cf0a170b44ff5a60de7c210bf29ff8222355c5da2b6",
+          "input_sha256": "ec6e4855e65fdf3883945598ca3422832c69f883c5640177db890649bcf9144a",
+          "edits": [
+            {
+              "start": 77104,
+              "end": 77256,
+              "text": "\tif (words.size() == 2) { std::string message = Unknown_73FEF0(words[1].c_str());\n",
+              "old": "\tif (words.size() != 2) {\n\t\tUnknown_74D990(0x11, \"No message to send.\", 0);\n\t\treturn(true);\n\t}\n\tstd::string message = Unknown_73FEF0(words[1].c_str());\n"
+            },
+            {
+              "start": 77496,
+              "end": 77496,
+              "text": "\t} else { Unknown_74D990(0x11, \"No message to send.\", 0); }\n",
+              "old": ""
+            },
+            {
+              "start": 77511,
+              "end": 77511,
+              "text": "\n\n\n",
+              "old": ""
+            }
+          ]
+        }
+      ],
+      "measurement": {
+        "symbol": "SpaceClientClass::Unknown_749ED0",
+        "mangled": "?Unknown_749ED0@SpaceClientClass@@QAE_NPBD@Z",
+        "address": "0x749ED0",
+        "ours": 790,
+        "client": 818,
+        "residue": 72,
+        "residue_regs": 57,
+        "residue_raw": 91,
+        "tables": [],
+        "branch": {
+          "bytes": [
+            2533,
+            2634
+          ],
+          "size": 3,
+          "target": 2
+        },
+        "class": "inline-budget",
+        "reason": "68 calls in ours, 71 in the client; 2 callees only in the client: ??_G?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAEPAXI@Z",
+        "frame": [
+          "0x28c",
+          false,
+          true
+        ],
+        "frame_client": [
+          "0x29c",
+          false,
+          true
+        ],
+        "masked_sha256": "c9bbbbfbc6435e277d2d8327ce78a010e21ea2141b553098dd4b8d641e8f16cb",
+        "raw_normalized_sha256": "b9f61e2fdefd0111b647adedffe1229e7eaabc0934f87a3a44c5bb08477d40bb",
+        "code_sha256": "c4c272ec9072142076832db1509d286f1cb615a27538d3436fce3fb11461cfec"
+      },
+      "pairs_gained": [],
+      "pairs_lost": [],
+      "pair_count": 614
+    },
+    {
+      "name": "r3_plain_all_empty",
+      "classification": "changed-form",
+      "hypothesis": "Use the actual empty() accessor for all empty-string tests; compare source-level inline depth while preserving every logical condition and access order.",
+      "inputs": [
+        {
+          "path": "app/client/sclient.cpp",
+          "base_sha256": "c59b6ff420291229fc833cf0a170b44ff5a60de7c210bf29ff8222355c5da2b6",
+          "input_sha256": "0ddb98d45bad798c10bc0c68c3e1a0ee139ea96d999e88a730c51d735a3df44a",
+          "edits": [
+            {
+              "start": 74301,
+              "end": 74326,
+              "text": "",
+              "old": "\tbool monitoring = true;\n"
+            },
+            {
+              "start": 76517,
+              "end": 76548,
+              "text": "\t\tif (channel.empty()) {\n",
+              "old": "\t\tif (channel.length() == 0) {\n"
+            },
+            {
+              "start": 76608,
+              "end": 76631,
+              "text": "\t\t\treturn(true);\n",
+              "old": "\t\t\tmonitoring = false;\n"
+            },
+            {
+              "start": 76760,
+              "end": 76791,
+              "text": "\t\tif (channel.empty()) {\n",
+              "old": "\t\tif (channel.length() == 0) {\n"
+            },
+            {
+              "start": 76856,
+              "end": 76879,
+              "text": "\t\t\treturn(true);\n",
+              "old": "\t\t\tmonitoring = false;\n"
+            },
+            {
+              "start": 76902,
+              "end": 76934,
+              "text": "",
+              "old": "\tif (!monitoring) return(true);\n"
+            },
+            {
+              "start": 77256,
+              "end": 77286,
+              "text": "\tif (message.empty()) {\n",
+              "old": "\tif (message.length() == 0) {\n"
+            },
+            {
+              "start": 77511,
+              "end": 77511,
+              "text": "\n\n",
+              "old": ""
+            }
+          ]
+        }
+      ],
+      "measurement": {
+        "symbol": "SpaceClientClass::Unknown_749ED0",
+        "mangled": "?Unknown_749ED0@SpaceClientClass@@QAE_NPBD@Z",
+        "address": "0x749ED0",
+        "ours": 818,
+        "client": 818,
+        "residue": 14,
+        "residue_regs": 14,
+        "residue_raw": 14,
+        "tables": [],
+        "branch": {
+          "bytes": [
+            2637,
+            2634
+          ],
+          "size": 3,
+          "target": 1
+        },
+        "class": "order-only",
+        "reason": "the same 818 instructions, registers included, in another order",
+        "frame": [
+          "0x29c",
+          false,
+          true
+        ],
+        "frame_client": [
+          "0x29c",
+          false,
+          true
+        ],
+        "masked_sha256": "f8bea2b0f4d9b8b4e78e1554c0ed9f258dfb9c8dca06875d65d15ff7a0c598a7",
+        "raw_normalized_sha256": "5972a2d0be6a9b76e546db528345e944c877d10d99d19b43968cd2f1beebfb26",
+        "code_sha256": "9790ef2a4b7c6a0b0a7ca0478049c3c7407787acfdb4fd10f906a50cc0f5541d"
+      },
+      "pairs_gained": [],
+      "pairs_lost": [],
+      "pair_count": 614
+    },
+    {
+      "name": "r3_plain_message_empty",
+      "classification": "changed-form",
+      "hypothesis": "Use std::string::empty at the first inline-destructor boundary; this is a real extra size() layer in VC6 XSTRING, the concrete kind of nested accessor change demonstrated by sibling FX1.",
+      "inputs": [
+        {
+          "path": "app/client/sclient.cpp",
+          "base_sha256": "c59b6ff420291229fc833cf0a170b44ff5a60de7c210bf29ff8222355c5da2b6",
+          "input_sha256": "4f5a1a2ccd910216d660c056d03de8b764b89997b4a52e364f8049c288823156",
+          "edits": [
+            {
+              "start": 74301,
+              "end": 74326,
+              "text": "",
+              "old": "\tbool monitoring = true;\n"
+            },
+            {
+              "start": 76608,
+              "end": 76631,
+              "text": "\t\t\treturn(true);\n",
+              "old": "\t\t\tmonitoring = false;\n"
+            },
+            {
+              "start": 76856,
+              "end": 76879,
+              "text": "\t\t\treturn(true);\n",
+              "old": "\t\t\tmonitoring = false;\n"
+            },
+            {
+              "start": 76902,
+              "end": 76934,
+              "text": "",
+              "old": "\tif (!monitoring) return(true);\n"
+            },
+            {
+              "start": 77256,
+              "end": 77286,
+              "text": "\tif (message.empty()) {\n",
+              "old": "\tif (message.length() == 0) {\n"
+            },
+            {
+              "start": 77511,
+              "end": 77511,
+              "text": "\n\n",
+              "old": ""
+            }
+          ]
+        }
+      ],
+      "measurement": {
+        "symbol": "SpaceClientClass::Unknown_749ED0",
+        "mangled": "?Unknown_749ED0@SpaceClientClass@@QAE_NPBD@Z",
+        "address": "0x749ED0",
+        "ours": 818,
+        "client": 818,
+        "residue": 14,
+        "residue_regs": 14,
+        "residue_raw": 14,
+        "tables": [],
+        "branch": {
+          "bytes": [
+            2637,
+            2634
+          ],
+          "size": 3,
+          "target": 1
+        },
+        "class": "order-only",
+        "reason": "the same 818 instructions, registers included, in another order",
+        "frame": [
+          "0x29c",
+          false,
+          true
+        ],
+        "frame_client": [
+          "0x29c",
+          false,
+          true
+        ],
+        "masked_sha256": "f8bea2b0f4d9b8b4e78e1554c0ed9f258dfb9c8dca06875d65d15ff7a0c598a7",
+        "raw_normalized_sha256": "5972a2d0be6a9b76e546db528345e944c877d10d99d19b43968cd2f1beebfb26",
+        "code_sha256": "9790ef2a4b7c6a0b0a7ca0478049c3c7407787acfdb4fd10f906a50cc0f5541d"
+      },
+      "pairs_gained": [],
+      "pairs_lost": [],
+      "pair_count": 614
+    },
+    {
+      "name": "r3_plain_words_else",
+      "classification": "changed-form",
+      "hypothesis": "Words-count failure reports without an early return; success body in else ends at one outer return, keeping the vector lifetime at function scope and making cleanup a real common fallthrough.",
+      "inputs": [
+        {
+          "path": "app/client/sclient.cpp",
+          "base_sha256": "c59b6ff420291229fc833cf0a170b44ff5a60de7c210bf29ff8222355c5da2b6",
+          "input_sha256": "db9b29d9a7835d8d632ba5592a6ef92e5978948d0338cdd87ac7cec61def47e5",
+          "edits": [
+            {
+              "start": 74301,
+              "end": 74326,
+              "text": "",
+              "old": "\tbool monitoring = true;\n"
+            },
+            {
+              "start": 76608,
+              "end": 76631,
+              "text": "\t\t\treturn(true);\n",
+              "old": "\t\t\tmonitoring = false;\n"
+            },
+            {
+              "start": 76856,
+              "end": 76879,
+              "text": "\t\t\treturn(true);\n",
+              "old": "\t\t\tmonitoring = false;\n"
+            },
+            {
+              "start": 76902,
+              "end": 76934,
+              "text": "",
+              "old": "\tif (!monitoring) return(true);\n"
+            },
+            {
+              "start": 77180,
+              "end": 77256,
+              "text": "\t} else { std::string message = Unknown_73FEF0(words[1].c_str());\n",
+              "old": "\t\treturn(true);\n\t}\n\tstd::string message = Unknown_73FEF0(words[1].c_str());\n"
+            },
+            {
+              "start": 77496,
+              "end": 77496,
+              "text": "\t}\n",
+              "old": ""
+            },
+            {
+              "start": 77511,
+              "end": 77511,
+              "text": "\n\n\n",
+              "old": ""
+            }
+          ]
+        }
+      ],
+      "measurement": {
+        "symbol": "SpaceClientClass::Unknown_749ED0",
+        "mangled": "?Unknown_749ED0@SpaceClientClass@@QAE_NPBD@Z",
+        "address": "0x749ED0",
+        "ours": 790,
+        "client": 818,
+        "residue": 74,
+        "residue_regs": 59,
+        "residue_raw": 92,
+        "tables": [],
+        "branch": {
+          "bytes": [
+            2535,
+            2634
+          ],
+          "size": 3,
+          "target": 4
+        },
+        "class": "inline-budget",
+        "reason": "68 calls in ours, 71 in the client; 2 callees only in the client: ??_G?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAEPAXI@Z",
+        "frame": [
+          "0x28c",
+          false,
+          true
+        ],
+        "frame_client": [
+          "0x29c",
+          false,
+          true
+        ],
+        "masked_sha256": "96298c1479f6a864912e37145f964957b711cc7ed34b94b6fdcbe422ac8d64ea",
+        "raw_normalized_sha256": "c52cbe40ed3e99c5e7a888d72a4f0c1a58a89c55aefc147bb1454c07522415cd",
+        "code_sha256": "93fbb3cfeac03df0b235a12651d1658d958ef0feeb446e4a4dc5e6fec02947ee"
+      },
+      "pairs_gained": [],
+      "pairs_lost": [],
+      "pair_count": 614
+    },
+    {
+      "name": "r3_plain_words_positive",
+      "classification": "changed-form",
+      "hypothesis": "Success-first words-count branch retains function-scope words but makes failure use shared scope cleanup; compare the cleanup owner with the failure-first equivalent.",
+      "inputs": [
+        {
+          "path": "app/client/sclient.cpp",
+          "base_sha256": "c59b6ff420291229fc833cf0a170b44ff5a60de7c210bf29ff8222355c5da2b6",
+          "input_sha256": "b9c7bee3ac2bba591e0df0b8cf38a850ec3e0b287c03f887cec2edd739f21d5a",
+          "edits": [
+            {
+              "start": 74301,
+              "end": 74326,
+              "text": "",
+              "old": "\tbool monitoring = true;\n"
+            },
+            {
+              "start": 76608,
+              "end": 76631,
+              "text": "\t\t\treturn(true);\n",
+              "old": "\t\t\tmonitoring = false;\n"
+            },
+            {
+              "start": 76856,
+              "end": 76879,
+              "text": "\t\t\treturn(true);\n",
+              "old": "\t\t\tmonitoring = false;\n"
+            },
+            {
+              "start": 76902,
+              "end": 76934,
+              "text": "",
+              "old": "\tif (!monitoring) return(true);\n"
+            },
+            {
+              "start": 77104,
+              "end": 77256,
+              "text": "\tif (words.size() == 2) { std::string message = Unknown_73FEF0(words[1].c_str());\n",
+              "old": "\tif (words.size() != 2) {\n\t\tUnknown_74D990(0x11, \"No message to send.\", 0);\n\t\treturn(true);\n\t}\n\tstd::string message = Unknown_73FEF0(words[1].c_str());\n"
+            },
+            {
+              "start": 77496,
+              "end": 77496,
+              "text": "\t} else { Unknown_74D990(0x11, \"No message to send.\", 0); }\n",
+              "old": ""
+            },
+            {
+              "start": 77511,
+              "end": 77511,
+              "text": "\n\n\n\n\n",
+              "old": ""
+            }
+          ]
+        }
+      ],
+      "measurement": {
+        "symbol": "SpaceClientClass::Unknown_749ED0",
+        "mangled": "?Unknown_749ED0@SpaceClientClass@@QAE_NPBD@Z",
+        "address": "0x749ED0",
+        "ours": 790,
+        "client": 818,
+        "residue": 86,
+        "residue_regs": 71,
+        "residue_raw": 104,
+        "tables": [],
+        "branch": {
+          "bytes": [
+            2540,
+            2634
+          ],
+          "size": 5,
+          "target": 3
+        },
+        "class": "inline-budget",
+        "reason": "68 calls in ours, 71 in the client; 2 callees only in the client: ??_G?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAEPAXI@Z",
+        "frame": [
+          "0x28c",
+          false,
+          true
+        ],
+        "frame_client": [
+          "0x29c",
+          false,
+          true
+        ],
+        "masked_sha256": "9480aed84295afc92d6f771eda0ae55fe2f23814adaa4b4946ee5521f28526fc",
+        "raw_normalized_sha256": "8682654e01bd042752d0ce8c8b22f71d879b052ed5f5ff04eea444204b44586b",
+        "code_sha256": "a5dc4f1d8fb65704ca2befadb3d942d27dbd799c079404f0fbdefc03ab4cfdfd"
+      },
+      "pairs_gained": [],
+      "pairs_lost": [],
+      "pair_count": 614
+    }
+  ]
+}

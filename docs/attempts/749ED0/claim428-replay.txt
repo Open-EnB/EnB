@@ -1,0 +1,43 @@
+Replaying the claim 428 source records
+====================================
+
+These records are source text and measured metadata, not native listings.
+They are not a request to retry every form. Read the findings and the chosen
+record's hypothesis/classification before rebuilding. Runtime controls and
+other deliberately altered diagnostics are not reconstruction candidates.
+
+For ordinary records-array files:
+1. Read the top-level base_revision and choose one entry in records by name.
+2. For every item in its inputs, read the exact git blob BASE:PATH as bytes
+   and check its SHA-256 against base_sha256.
+3. Decode with latin1 (a one-to-one byte mapping), and apply edits from last
+   to first. Each start/end pair is a half-open character range in the ORIGINAL
+   blob; require the original slice to equal old, then replace it with text.
+4. Encode with latin1 and require SHA-256 to equal input_sha256. A failed check
+   means stop; never reinterpret offsets against a different revision.
+5. Write only to a fresh isolated source snapshot under an authorized claim.
+   Preserve canonical source basename, include context, __LINE__ positions,
+   flags and toolchain. Do not overlay a live contributor's source or alias.
+   All input files of a record must be applied together.
+6. Compile the canonical TU and compare actual native body, targets/addends,
+   payloads, lifetime/EH graph and the set of old exact pairs. Matching an
+   instruction count or masked score alone does not establish a match.
+
+Do not execute Python taken from a different upstream archive simply to replay
+source. The retained records are inert; steps above need only JSON, hashing,
+exact git blobs and ordinary byte/string operations.
+
+Specialized files identify their own formats and recipe semantics:
+- context-omit_* describes whole-method omissions against the fixed base;
+- extracted-reference contains an extraction diagnostic with explicit edits;
+- runtime-control-* contains source_recipe and canonical_response;
+- optimizer-helper stores a separate source string and source_sha256.
+Their results are controls or diagnostics and must not be counted as gains.
+Do not apply the ordinary records-array algorithm to these other schemas.
+
+The record counts distinguish changed forms from unchanged controls and
+compiler/runtime diagnostics. The investigation's compiler/runtime evidence
+was gathered with ordinary stops and memory reads only. Compiler binaries,
+objects, raw IR, captured runtime dumps and retail listings are not included.
+The conclusions in claim428-findings.txt preserve the observation/inference
+boundary; the static W-only-scope prediction has no claimed compiled result.

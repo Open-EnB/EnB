@@ -1,0 +1,94 @@
+{
+  "format": "claim428-source-replay-v1",
+  "base_revision": "50d8be68fc973b82d0f203d55c2e161ef3431c2c",
+  "coverage": "Actual source-only inputs and measurements. Diagnostics explicitly alter behavior or runtime calls and are never reconstruction candidates. No binary or retail listing included.",
+  "records": [
+    {
+      "name": "r62_channel_outer_three_error_scope",
+      "classification": "changed-source-hypothesis",
+      "hypothesis": "Distinct real lifetime ownership: options and actual channel remain outside one processing do(false) scope. Exactly public B, private A and word-count W report then break to the outer handled return; M and successful send retain explicit returns inside, and invalid remains false. Thus only B/A/W share the same outer channel cleanup by construction; words/message/packet keep their actual used lifetimes. Unlike r7 channel was inside the outer scope; unlike r1 all_to_monitor M is not collapsed. No extra object, operation, type or definition-index manipulation. Require first-inline boundary, all slots/references/EH and physical owner placement.",
+      "inputs": [
+        {
+          "path": "app/client/sclient.cpp",
+          "base_sha256": "c59b6ff420291229fc833cf0a170b44ff5a60de7c210bf29ff8222355c5da2b6",
+          "input_sha256": "9624119931507a86627b8a0e14fe806a4d32cb7467024b321855ef877c6bac64",
+          "edits": [
+            {
+              "start": 74281,
+              "end": 74326,
+              "text": "\tdo { bool valid = true;\n",
+              "old": "\tbool valid = true;\n\tbool monitoring = true;\n"
+            },
+            {
+              "start": 76608,
+              "end": 76631,
+              "text": "\t\t\tbreak;\n",
+              "old": "\t\t\tmonitoring = false;\n"
+            },
+            {
+              "start": 76856,
+              "end": 76879,
+              "text": "\t\t\tbreak;\n",
+              "old": "\t\t\tmonitoring = false;\n"
+            },
+            {
+              "start": 76902,
+              "end": 76934,
+              "text": "",
+              "old": "\tif (!monitoring) return(true);\n"
+            },
+            {
+              "start": 77180,
+              "end": 77196,
+              "text": "\t\tbreak;\n",
+              "old": "\t\treturn(true);\n"
+            },
+            {
+              "start": 77511,
+              "end": 77511,
+              "text": "\t} while (false); return(true);\n\n",
+              "old": ""
+            }
+          ]
+        }
+      ],
+      "measurement": {
+        "symbol": "SpaceClientClass::Unknown_749ED0",
+        "mangled": "?Unknown_749ED0@SpaceClientClass@@QAE_NPBD@Z",
+        "address": "0x749ED0",
+        "ours": 753,
+        "client": 818,
+        "residue": 94,
+        "residue_regs": 84,
+        "residue_raw": 101,
+        "tables": [],
+        "branch": {
+          "bytes": [
+            2416,
+            2634
+          ],
+          "size": 5,
+          "target": 2
+        },
+        "class": "shape",
+        "reason": "the same callees, 68 calls in ours and 71 in the client: a merged or split tail (return forms, workflow.md 3.1)",
+        "frame": [
+          "0x29c",
+          false,
+          true
+        ],
+        "frame_client": [
+          "0x29c",
+          false,
+          true
+        ],
+        "masked_sha256": "1c8fe48ec25a26af437e30b2036052f696a8c63786bf0651f6a0bd6e2a9b0e3b",
+        "raw_normalized_sha256": "e44db38d458e03f78f1a11de8f8700747e443a1220093d0f6c025234b135c1e9",
+        "code_sha256": "5c627dab59379f7b47e9e6d41b26ced729fcca06b39bdd60851ecd7a0df60baa"
+      },
+      "pair_count": 614,
+      "pairs_gained": [],
+      "pairs_lost": []
+    }
+  ]
+}

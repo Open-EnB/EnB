@@ -1,0 +1,94 @@
+{
+  "format": "claim428-source-replay-v1",
+  "base_revision": "50d8be68fc973b82d0f203d55c2e161ef3431c2c",
+  "coverage": "Actual source-only inputs and measurements. Diagnostics explicitly alter behavior or runtime calls and are never reconstruction candidates. No binary or retail listing included.",
+  "records": [
+    {
+      "name": "r63_three_errors_to_private_return",
+      "classification": "changed-source-hypothesis",
+      "hypothesis": "Three-way frontend cleanup owner without r62's new processing scope: label A's existing immediate handled return after its actual report; B and W perform their own reports then jump to this same return, while M/success remain direct returns and invalid false. Channel and words retain original declaration scopes; the backward W jump must perform ordinary C++ words destruction. Unlike r35 B is also redirected, so A report falls through to the one shared error owner and B can share its report prefix. No new scope/object/flag, literal order unchanged, no label-position sweep. Require complete executable/reference/slot/EH proof.",
+      "inputs": [
+        {
+          "path": "app/client/sclient.cpp",
+          "base_sha256": "c59b6ff420291229fc833cf0a170b44ff5a60de7c210bf29ff8222355c5da2b6",
+          "input_sha256": "1bcffca7fd4aef4bba488eb854b431b90886a0154b108e31bfb457d368981996",
+          "edits": [
+            {
+              "start": 74301,
+              "end": 74326,
+              "text": "",
+              "old": "\tbool monitoring = true;\n"
+            },
+            {
+              "start": 76608,
+              "end": 76631,
+              "text": "\t\t\tgoto handled_channel_error;\n",
+              "old": "\t\t\tmonitoring = false;\n"
+            },
+            {
+              "start": 76856,
+              "end": 76879,
+              "text": "\t\t\thandled_channel_error: return(true);\n",
+              "old": "\t\t\tmonitoring = false;\n"
+            },
+            {
+              "start": 76902,
+              "end": 76934,
+              "text": "",
+              "old": "\tif (!monitoring) return(true);\n"
+            },
+            {
+              "start": 77180,
+              "end": 77196,
+              "text": "\t\tgoto handled_channel_error;\n",
+              "old": "\t\treturn(true);\n"
+            },
+            {
+              "start": 77511,
+              "end": 77511,
+              "text": "\n\n",
+              "old": ""
+            }
+          ]
+        }
+      ],
+      "measurement": {
+        "symbol": "SpaceClientClass::Unknown_749ED0",
+        "mangled": "?Unknown_749ED0@SpaceClientClass@@QAE_NPBD@Z",
+        "address": "0x749ED0",
+        "ours": 821,
+        "client": 818,
+        "residue": 13,
+        "residue_regs": 13,
+        "residue_raw": 13,
+        "tables": [],
+        "branch": {
+          "bytes": [
+            2648,
+            2634
+          ],
+          "size": 3,
+          "target": 1
+        },
+        "class": "shape",
+        "reason": "the same callees, 72 calls in ours and 71 in the client: a merged or split tail (return forms, workflow.md 3.1)",
+        "frame": [
+          "0x29c",
+          false,
+          true
+        ],
+        "frame_client": [
+          "0x29c",
+          false,
+          true
+        ],
+        "masked_sha256": "adbeeb409f5294d174cba3f612b594e47470d91580fc848b60459c5c512f1eb4",
+        "raw_normalized_sha256": "761941cd0a3a9dcce5cc153cc09c54ddcd16de017300ca3c7e1dbffd2ccabbf4",
+        "code_sha256": "414de5fe1236ff6ae9a49d737a71a31feba2516952bdcc815d66e3b66b6097df"
+      },
+      "pair_count": 614,
+      "pairs_gained": [],
+      "pairs_lost": []
+    }
+  ]
+}

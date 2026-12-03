@@ -1,0 +1,136 @@
+{
+  "format": "claim428-source-replay-v1",
+  "base_revision": "50d8be68fc973b82d0f203d55c2e161ef3431c2c",
+  "coverage": "Actual source-only inputs and measurements. Diagnostics explicitly alter behavior or runtime calls and are never reconstruction candidates. No binary or retail listing included.",
+  "records": [
+    {
+      "name": "r89_literal_formal_pointer_conversion",
+      "classification": "changed-source-hypothesis",
+      "hypothesis": "One uniform actual formal-input conversion control: native XSTRING operator=(const char*) receives each selected char-array literal through array-to-pointer/qualification conversion; make that real const char* input explicit with static_cast at all13 mutually exclusive literal assignments. Workflow3.1.2 documents zero-code semantic input conversions affecting VC6 IR. Live symbol maps identify two accepted records within each literal-copy interval, but DO NOT establish that either is a conversion record; no such causal claim is made. All types, literals, calls, evaluation order and work remain unchanged; initial constructor and dynamic /rad copy are different operations and untouched. No per-site/type/count cast sweep or new helper/device. Retained sources lack this exact form, while missing historical full inputs limit novelty. Require complete emitted prefix/copy/owner/EH fidelity, not an index change.",
+      "inputs": [
+        {
+          "path": "app/client/sclient.cpp",
+          "base_sha256": "c59b6ff420291229fc833cf0a170b44ff5a60de7c210bf29ff8222355c5da2b6",
+          "input_sha256": "49f456fa10a545b3951314a59593ce834ad4327d807f5802627035188b5b991c",
+          "edits": [
+            {
+              "start": 74419,
+              "end": 74484,
+              "text": "\t\tif (options->Get_Bool(\"Channel_General\")) channel = static_cast<const char *>(\"General\");\n",
+              "old": "\t\tif (options->Get_Bool(\"Channel_General\")) channel = \"General\";\n"
+            },
+            {
+              "start": 74584,
+              "end": 74641,
+              "text": "\t\tif (options->Get_Bool(\"Channel_OOC\")) channel = static_cast<const char *>(\"OOC\");\n",
+              "old": "\t\tif (options->Get_Bool(\"Channel_OOC\")) channel = \"OOC\";\n"
+            },
+            {
+              "start": 74741,
+              "end": 74804,
+              "text": "\t\tif (options->Get_Bool(\"Channel_Market\")) channel = static_cast<const char *>(\"Market\");\n",
+              "old": "\t\tif (options->Get_Bool(\"Channel_Market\")) channel = \"Market\";\n"
+            },
+            {
+              "start": 74904,
+              "end": 74972,
+              "text": "\t\tif (options->Get_Bool(\"Channel_Newbie\")) channel = static_cast<const char *>(\"New Players\");\n",
+              "old": "\t\tif (options->Get_Bool(\"Channel_Newbie\")) channel = \"New Players\";\n"
+            },
+            {
+              "start": 75072,
+              "end": 75137,
+              "text": "\t\tif (options->Get_Bool(\"Channel_Jenquai\")) channel = static_cast<const char *>(\"Jenquai\");\n",
+              "old": "\t\tif (options->Get_Bool(\"Channel_Jenquai\")) channel = \"Jenquai\";\n"
+            },
+            {
+              "start": 75237,
+              "end": 75300,
+              "text": "\t\tif (options->Get_Bool(\"Channel_Terran\")) channel = static_cast<const char *>(\"Terran\");\n",
+              "old": "\t\tif (options->Get_Bool(\"Channel_Terran\")) channel = \"Terran\";\n"
+            },
+            {
+              "start": 75400,
+              "end": 75463,
+              "text": "\t\tif (options->Get_Bool(\"Channel_Progen\")) channel = static_cast<const char *>(\"Progen\");\n",
+              "old": "\t\tif (options->Get_Bool(\"Channel_Progen\")) channel = \"Progen\";\n"
+            },
+            {
+              "start": 75563,
+              "end": 75632,
+              "text": "\t\tif (options->Get_Bool(\"Channel_Explorers\")) channel = static_cast<const char *>(\"Explorers\");\n",
+              "old": "\t\tif (options->Get_Bool(\"Channel_Explorers\")) channel = \"Explorers\";\n"
+            },
+            {
+              "start": 75732,
+              "end": 75799,
+              "text": "\t\tif (options->Get_Bool(\"Channel_Traders\")) channel = static_cast<const char *>(\"Tradesmen\");\n",
+              "old": "\t\tif (options->Get_Bool(\"Channel_Traders\")) channel = \"Tradesmen\";\n"
+            },
+            {
+              "start": 75899,
+              "end": 75966,
+              "text": "\t\tif (options->Get_Bool(\"Channel_Warriors\")) channel = static_cast<const char *>(\"Warriors\");\n",
+              "old": "\t\tif (options->Get_Bool(\"Channel_Warriors\")) channel = \"Warriors\";\n"
+            },
+            {
+              "start": 76066,
+              "end": 76135,
+              "text": "\t\tif (options->Get_Bool(\"Channel_Sentinels\")) channel = static_cast<const char *>(\"Sentinels\");\n",
+              "old": "\t\tif (options->Get_Bool(\"Channel_Sentinels\")) channel = \"Sentinels\";\n"
+            },
+            {
+              "start": 76235,
+              "end": 76304,
+              "text": "\t\tif (options->Get_Bool(\"Channel_Defenders\")) channel = static_cast<const char *>(\"Defenders\");\n",
+              "old": "\t\tif (options->Get_Bool(\"Channel_Defenders\")) channel = \"Defenders\";\n"
+            },
+            {
+              "start": 76404,
+              "end": 76473,
+              "text": "\t\tif (options->Get_Bool(\"Channel_Enforcers\")) channel = static_cast<const char *>(\"Enforcers\");\n",
+              "old": "\t\tif (options->Get_Bool(\"Channel_Enforcers\")) channel = \"Enforcers\";\n"
+            }
+          ]
+        }
+      ],
+      "measurement": {
+        "symbol": "SpaceClientClass::Unknown_749ED0",
+        "mangled": "?Unknown_749ED0@SpaceClientClass@@QAE_NPBD@Z",
+        "address": "0x749ED0",
+        "ours": 822,
+        "client": 818,
+        "residue": 4,
+        "residue_regs": 4,
+        "residue_raw": 5,
+        "tables": [],
+        "branch": {
+          "bytes": [
+            2656,
+            2634
+          ],
+          "size": 0,
+          "target": 1
+        },
+        "class": "shape",
+        "reason": "the same callees, 72 calls in ours and 71 in the client: a merged or split tail (return forms, workflow.md 3.1)",
+        "frame": [
+          "0x29c",
+          false,
+          true
+        ],
+        "frame_client": [
+          "0x29c",
+          false,
+          true
+        ],
+        "masked_sha256": "f3ea4319bfec391c69bacde3d3e2838c5cb34aa7006aa7eff3007c5fd1d56891",
+        "raw_normalized_sha256": "9f35e8d500461a3e99e086518acec656e815822bbb8d40b1b29d228178c24cb0",
+        "code_sha256": "97dd958bbe7715f9fa72193e405f9fdbbb2a6a13988456f3a40b964e0df4ba04"
+      },
+      "pair_count": 614,
+      "pairs_gained": [],
+      "pairs_lost": []
+    }
+  ]
+}

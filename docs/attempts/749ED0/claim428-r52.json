@@ -1,0 +1,82 @@
+{
+  "format": "claim428-source-replay-v1",
+  "base_revision": "50d8be68fc973b82d0f203d55c2e161ef3431c2c",
+  "coverage": "Actual source-only inputs and measurements. Diagnostics explicitly alter behavior or runtime calls and are never reconstruction candidates. No binary or retail listing included.",
+  "records": [
+    {
+      "name": "r52_word_failure_predicate",
+      "classification": "changed-source-hypothesis",
+      "hypothesis": "Real predicate/error operation at W, grounded in exact HtmlAttributeClass::Pop 0x779F90 and its Dictionary::getPointer internal-failure propagation into caller cleanup. The helper checks the existing words count, performs the existing error report, and returns validity; words and channel remain owned by caller. No object/operation added or removed, no helper depth sweep. Definition follows the target, preserving the observed message literal first-use order; native workflow confirms later same-TU bodies can inline. Hypothesized source unit, not a discovered API/prerequisite.",
+      "inputs": [
+        {
+          "path": "app/client/sclient.cpp",
+          "base_sha256": "c59b6ff420291229fc833cf0a170b44ff5a60de7c210bf29ff8222355c5da2b6",
+          "input_sha256": "d20d72be2a8a94103a8a2cf71f779e6599518bd05c0aed00f739dc774aeba93c",
+          "edits": [
+            {
+              "start": 73154,
+              "end": 73155,
+              "text": "static inline bool Unknown_Check_Channel_Words(SpaceClientClass *client, const std::vector<std::string> &words);\n",
+              "old": "\n"
+            },
+            {
+              "start": 77104,
+              "end": 77199,
+              "text": "\tif (!Unknown_Check_Channel_Words(this, words)) return(true);\n",
+              "old": "\tif (words.size() != 2) {\n\t\tUnknown_74D990(0x11, \"No message to send.\", 0);\n\t\treturn(true);\n\t}\n"
+            },
+            {
+              "start": 77511,
+              "end": 77511,
+              "text": "\n\n\n",
+              "old": ""
+            },
+            {
+              "start": 77513,
+              "end": 77514,
+              "text": "static inline bool Unknown_Check_Channel_Words(SpaceClientClass *client, const std::vector<std::string> &words) { if (words.size() == 2) return(true); client->Unknown_74D990(0x11, \"No message to send.\", 0); return(false); }\n",
+              "old": "\n"
+            }
+          ]
+        }
+      ],
+      "measurement": {
+        "symbol": "SpaceClientClass::Unknown_749ED0",
+        "mangled": "?Unknown_749ED0@SpaceClientClass@@QAE_NPBD@Z",
+        "address": "0x749ED0",
+        "ours": 822,
+        "client": 818,
+        "residue": 4,
+        "residue_regs": 4,
+        "residue_raw": 5,
+        "tables": [],
+        "branch": {
+          "bytes": [
+            2656,
+            2634
+          ],
+          "size": 0,
+          "target": 1
+        },
+        "class": "shape",
+        "reason": "the same callees, 72 calls in ours and 71 in the client: a merged or split tail (return forms, workflow.md 3.1)",
+        "frame": [
+          "0x29c",
+          false,
+          true
+        ],
+        "frame_client": [
+          "0x29c",
+          false,
+          true
+        ],
+        "masked_sha256": "f3ea4319bfec391c69bacde3d3e2838c5cb34aa7006aa7eff3007c5fd1d56891",
+        "raw_normalized_sha256": "9f35e8d500461a3e99e086518acec656e815822bbb8d40b1b29d228178c24cb0",
+        "code_sha256": "97dd958bbe7715f9fa72193e405f9fdbbb2a6a13988456f3a40b964e0df4ba04"
+      },
+      "pair_count": 614,
+      "pairs_gained": [],
+      "pairs_lost": []
+    }
+  ]
+}

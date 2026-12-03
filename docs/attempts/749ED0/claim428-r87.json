@@ -1,0 +1,83 @@
+{
+  "format": "claim428-source-replay-v1",
+  "base_revision": "50d8be68fc973b82d0f203d55c2e161ef3431c2c",
+  "coverage": "Actual source-only inputs and measurements. Diagnostics explicitly alter behavior or runtime calls and are never reconstruction candidates. No binary or retail listing included.",
+  "records": [
+    {
+      "name": "r87_member_packet_send_owner",
+      "classification": "changed-source-hypothesis",
+      "hypothesis": "Narrow real member packet/send owner motivated by exact747AF0 and the measured r29 static packet-only unit: caller keeps buffer/words/trim-result/message-empty return and29C lifetime topology; ordinary void member owns only named packet construction, two field copies and Send_Packet. r29 static client-forwarding changed final-copy expansion despite correct frame, while r86 moving message ownership shrank frame and is rejected. Implicit this is an actual receiver boundary without extra state, fake type, helper depth or forcing flag. Definition follows target and header adds only nonvirtual declaration. One concrete ownership contract, not a member/static grid; require all original copies/slots/calls/EH and correct late A/W sharing, and all old graphs if qualifying.",
+      "inputs": [
+        {
+          "path": "app/client/sclient.cpp",
+          "base_sha256": "c59b6ff420291229fc833cf0a170b44ff5a60de7c210bf29ff8222355c5da2b6",
+          "input_sha256": "1b8ca2e1bdfca6162a8484cf115a24b7ba6fc0ae3e09b97413c468fb646d9242",
+          "edits": [
+            {
+              "start": 77355,
+              "end": 77511,
+              "text": "\tUnknown_Send_Channel_Packet(channel, message); return(true);\n\n\n\n\n",
+              "old": "\tClientChatRequestPacketClass packet(0, Get_Unknown1138());\n\tpacket.Unknown24 = channel;\n\tpacket.Unknown34 = message;\n\tSend_Packet(&packet);\n\treturn(true);\n"
+            },
+            {
+              "start": 77513,
+              "end": 77514,
+              "text": "void SpaceClientClass::Unknown_Send_Channel_Packet(const std::string &channel, const std::string &message) { ClientChatRequestPacketClass packet(0, Get_Unknown1138()); packet.Unknown24 = channel; packet.Unknown34 = message; Send_Packet(&packet); } // NAME 1: diagnostic real packet/send ownership unit; no original API claim.\n",
+              "old": "\n"
+            }
+          ]
+        },
+        {
+          "path": "app/client/sclient.h",
+          "base_sha256": "204c5b89116b79407b9e4b4d8e1a14f831238b3950680316c6049fdc350baf8f",
+          "input_sha256": "276e0cb033502223509049b4cdc8d07f5ba215833b7446d4f046b53c78dc3d3b",
+          "edits": [
+            {
+              "start": 75891,
+              "end": 75892,
+              "text": "\tvoid Unknown_Send_Channel_Packet(const std::string &channel, const std::string &message); // NAME 1: diagnostic real packet operation, inferred ownership.\n",
+              "old": "\n"
+            }
+          ]
+        }
+      ],
+      "measurement": {
+        "symbol": "SpaceClientClass::Unknown_749ED0",
+        "mangled": "?Unknown_749ED0@SpaceClientClass@@QAE_NPBD@Z",
+        "address": "0x749ED0",
+        "ours": 776,
+        "client": 818,
+        "residue": 62,
+        "residue_regs": 52,
+        "residue_raw": 93,
+        "tables": [],
+        "branch": {
+          "bytes": [
+            2493,
+            2634
+          ],
+          "size": 1,
+          "target": 1
+        },
+        "class": "shape",
+        "reason": "the same callees, 70 calls in ours and 71 in the client: a merged or split tail (return forms, workflow.md 3.1)",
+        "frame": [
+          "0x29c",
+          false,
+          true
+        ],
+        "frame_client": [
+          "0x29c",
+          false,
+          true
+        ],
+        "masked_sha256": "e139ec3ea8d15719b5c22623e3c0768e8e376dc163e8c87a3f6ea057d792f02d",
+        "raw_normalized_sha256": "ee7ebf188e4f450e7dba2436941deb8606590b701b92814fb27a9c8805ec5894",
+        "code_sha256": "fc59b9721d3430da327fb2bd07210578c6d38b4729a756fb5f6ca395919c4028"
+      },
+      "pair_count": 614,
+      "pairs_gained": [],
+      "pairs_lost": []
+    }
+  ]
+}

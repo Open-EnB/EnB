@@ -1,0 +1,85 @@
+{
+  "format": "claim428-source-replay-v1",
+  "base_revision": "50d8be68fc973b82d0f203d55c2e161ef3431c2c",
+  "coverage": "Actual source-only inputs and measurements. Diagnostics explicitly alter behavior or runtime calls and are never reconstruction candidates. No binary or retail listing included.",
+  "records": [
+    {
+      "name": "r19_classify_validate_switch",
+      "classification": "changed-source-hypothesis",
+      "hypothesis": "Broader legitimate parser structure: classify one matched public command, perform its boundary validation once, then switch to the existing literal-specific option/copy operation. Same short-circuit and call order, no unused bindings or new data. Test whether threading recreates per-command validation and changes cleanup formation. Caveat: source first-use literal order differs from observed retail interleaving; do not hide that evidence, and require complete runtime/reference proof before any candidate decision.",
+      "inputs": [
+        {
+          "path": "app/client/sclient.cpp",
+          "base_sha256": "c59b6ff420291229fc833cf0a170b44ff5a60de7c210bf29ff8222355c5da2b6",
+          "input_sha256": "75f99280ab12308c19d273dea11823902cfa41472be6248edc000285fe872e8a",
+          "edits": [
+            {
+              "start": 74326,
+              "end": 74364,
+              "text": "\tint channel_index = -1;\n\tif (strncmp(text, \"/gen\", 4) == 0) channel_index = 0;\n\telse if (strncmp(text, \"/ooc\", 4) == 0) channel_index = 1;\n\telse if (strncmp(text, \"/mkt\", 4) == 0) channel_index = 2;\n\telse if (strncmp(text, \"/new\", 4) == 0) channel_index = 3;\n\telse if (strncmp(text, \"/jen\", 4) == 0) channel_index = 4;\n\telse if (strncmp(text, \"/ter\", 4) == 0) channel_index = 5;\n\telse if (strncmp(text, \"/pro\", 4) == 0) channel_index = 6;\n\telse if (strncmp(text, \"/exp\", 4) == 0) channel_index = 7;\n\telse if (strncmp(text, \"/tra\", 4) == 0) channel_index = 8;\n\telse if (strncmp(text, \"/war\", 4) == 0) channel_index = 9;\n\telse if (strncmp(text, \"/sen\", 4) == 0) channel_index = 10;\n\telse if (strncmp(text, \"/def\", 4) == 0) channel_index = 11;\n\telse if (strncmp(text, \"/enf\", 4) == 0) channel_index = 12;\n\tif (channel_index >= 0) {\n",
+              "old": "\tif (strncmp(text, \"/gen\", 4) == 0) {\n"
+            },
+            {
+              "start": 74419,
+              "end": 76503,
+              "text": "\t\tswitch (channel_index) {\n\t\tcase 0: if (options->Get_Bool(\"Channel_General\")) channel = \"General\"; break;\n\t\tcase 1: if (options->Get_Bool(\"Channel_OOC\")) channel = \"OOC\"; break;\n\t\tcase 2: if (options->Get_Bool(\"Channel_Market\")) channel = \"Market\"; break;\n\t\tcase 3: if (options->Get_Bool(\"Channel_Newbie\")) channel = \"New Players\"; break;\n\t\tcase 4: if (options->Get_Bool(\"Channel_Jenquai\")) channel = \"Jenquai\"; break;\n\t\tcase 5: if (options->Get_Bool(\"Channel_Terran\")) channel = \"Terran\"; break;\n\t\tcase 6: if (options->Get_Bool(\"Channel_Progen\")) channel = \"Progen\"; break;\n\t\tcase 7: if (options->Get_Bool(\"Channel_Explorers\")) channel = \"Explorers\"; break;\n\t\tcase 8: if (options->Get_Bool(\"Channel_Traders\")) channel = \"Tradesmen\"; break;\n\t\tcase 9: if (options->Get_Bool(\"Channel_Warriors\")) channel = \"Warriors\"; break;\n\t\tcase 10: if (options->Get_Bool(\"Channel_Sentinels\")) channel = \"Sentinels\"; break;\n\t\tcase 11: if (options->Get_Bool(\"Channel_Defenders\")) channel = \"Defenders\"; break;\n\t\tcase 12: if (options->Get_Bool(\"Channel_Enforcers\")) channel = \"Enforcers\"; break;\n\t\t}\n\t} else valid = false;\n",
+              "old": "\t\tif (options->Get_Bool(\"Channel_General\")) channel = \"General\";\n\t} else if (strncmp(text, \"/ooc\", 4) == 0) {\n\t\tif (text[4] != '\\0' && text[4] != ' ') goto invalid;\n\t\tif (options->Get_Bool(\"Channel_OOC\")) channel = \"OOC\";\n\t} else if (strncmp(text, \"/mkt\", 4) == 0) {\n\t\tif (text[4] != '\\0' && text[4] != ' ') goto invalid;\n\t\tif (options->Get_Bool(\"Channel_Market\")) channel = \"Market\";\n\t} else if (strncmp(text, \"/new\", 4) == 0) {\n\t\tif (text[4] != '\\0' && text[4] != ' ') goto invalid;\n\t\tif (options->Get_Bool(\"Channel_Newbie\")) channel = \"New Players\";\n\t} else if (strncmp(text, \"/jen\", 4) == 0) {\n\t\tif (text[4] != '\\0' && text[4] != ' ') goto invalid;\n\t\tif (options->Get_Bool(\"Channel_Jenquai\")) channel = \"Jenquai\";\n\t} else if (strncmp(text, \"/ter\", 4) == 0) {\n\t\tif (text[4] != '\\0' && text[4] != ' ') goto invalid;\n\t\tif (options->Get_Bool(\"Channel_Terran\")) channel = \"Terran\";\n\t} else if (strncmp(text, \"/pro\", 4) == 0) {\n\t\tif (text[4] != '\\0' && text[4] != ' ') goto invalid;\n\t\tif (options->Get_Bool(\"Channel_Progen\")) channel = \"Progen\";\n\t} else if (strncmp(text, \"/exp\", 4) == 0) {\n\t\tif (text[4] != '\\0' && text[4] != ' ') goto invalid;\n\t\tif (options->Get_Bool(\"Channel_Explorers\")) channel = \"Explorers\";\n\t} else if (strncmp(text, \"/tra\", 4) == 0) {\n\t\tif (text[4] != '\\0' && text[4] != ' ') goto invalid;\n\t\tif (options->Get_Bool(\"Channel_Traders\")) channel = \"Tradesmen\";\n\t} else if (strncmp(text, \"/war\", 4) == 0) {\n\t\tif (text[4] != '\\0' && text[4] != ' ') goto invalid;\n\t\tif (options->Get_Bool(\"Channel_Warriors\")) channel = \"Warriors\";\n\t} else if (strncmp(text, \"/sen\", 4) == 0) {\n\t\tif (text[4] != '\\0' && text[4] != ' ') goto invalid;\n\t\tif (options->Get_Bool(\"Channel_Sentinels\")) channel = \"Sentinels\";\n\t} else if (strncmp(text, \"/def\", 4) == 0) {\n\t\tif (text[4] != '\\0' && text[4] != ' ') goto invalid;\n\t\tif (options->Get_Bool(\"Channel_Defenders\")) channel = \"Defenders\";\n\t} else if (strncmp(text, \"/enf\", 4) == 0) {\n\t\tif (text[4] != '\\0' && text[4] != ' ') goto invalid;\n\t\tif (options->Get_Bool(\"Channel_Enforcers\")) channel = \"Enforcers\";\n\t} else {\n\t\tvalid = false;\n\t}\n"
+            },
+            {
+              "start": 77511,
+              "end": 77511,
+              "text": "\n\n\n\n\n\n\n\n\n\n",
+              "old": ""
+            }
+          ]
+        }
+      ],
+      "measurement": {
+        "symbol": "SpaceClientClass::Unknown_749ED0",
+        "mangled": "?Unknown_749ED0@SpaceClientClass@@QAE_NPBD@Z",
+        "address": "0x749ED0",
+        "ours": 746,
+        "client": 818,
+        "residue": 424,
+        "residue_regs": 344,
+        "residue_raw": 471,
+        "tables": [
+          {
+            "kind": "jump",
+            "ours": 13,
+            "client": 0,
+            "n": 13,
+            "diff": 13,
+            "at": null
+          }
+        ],
+        "branch": {
+          "bytes": [
+            2435,
+            2634
+          ],
+          "size": 2,
+          "target": 3
+        },
+        "class": "shape",
+        "reason": "the same callees, 70 calls in ours and 71 in the client: a merged or split tail (return forms, workflow.md 3.1)",
+        "frame": [
+          "0x298",
+          false,
+          true
+        ],
+        "frame_client": [
+          "0x29c",
+          false,
+          true
+        ],
+        "masked_sha256": "6f5422a48d2aeb551d7ae6e1ca763d91e042fb229814ae7bd7381898b456b04b",
+        "raw_normalized_sha256": "9f89ab1d1322273af512417c789cbe407337da5961c4ae7d4c63a3cbe06ded96",
+        "code_sha256": "4dd9fa81736e2de382c8f0de8bedcb9770b3e3c533cecbe5d9e8af5337ec7885"
+      },
+      "pair_count": 614,
+      "pairs_gained": [],
+      "pairs_lost": []
+    }
+  ]
+}

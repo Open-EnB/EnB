@@ -1,0 +1,82 @@
+{
+  "format": "claim428-source-replay-v1",
+  "base_revision": "50d8be68fc973b82d0f203d55c2e161ef3431c2c",
+  "coverage": "Actual source-only inputs and measurements. Diagnostics explicitly alter behavior or runtime calls and are never reconstruction candidates. No binary or retail listing included.",
+  "records": [
+    {
+      "name": "r54_private_channel_validity_unit",
+      "classification": "changed-source-hypothesis",
+      "hypothesis": "Complementary meaningful predicate/output operation from the exact Pop analogue: private-channel fetch, actual string copy, validation and failure report return monitoring status while caller owns channel. Unlike r13, public validation stays in the caller; unlike r48/r49, the returned temporary is destroyed before the length condition. Tests the A cleanup owner boundary, not helper depth. Literal source-first-use order of the private report changes because the helper definition follows the target; record this inference tension and require complete runtime/reference proof before any candidate decision.",
+      "inputs": [
+        {
+          "path": "app/client/sclient.cpp",
+          "base_sha256": "c59b6ff420291229fc833cf0a170b44ff5a60de7c210bf29ff8222355c5da2b6",
+          "input_sha256": "d7d103c38e2ccafdba3880d582337c544db302d6c4eda70355837b32a72c12fc",
+          "edits": [
+            {
+              "start": 73154,
+              "end": 73155,
+              "text": "static inline bool Unknown_Read_Private_Channel(SpaceClientClass *client, std::string &channel);\n",
+              "old": "\n"
+            },
+            {
+              "start": 76719,
+              "end": 76883,
+              "text": "\t\tmonitoring = Unknown_Read_Private_Channel(this, channel);\n",
+              "old": "\t\tchannel = ChatPanel->Unknown_5682C0();\n\t\tif (channel.length() == 0) {\n\t\t\tUnknown_74D990(0x11, \"Not monitoring a private channel.\", 0);\n\t\t\tmonitoring = false;\n\t\t}\n"
+            },
+            {
+              "start": 77511,
+              "end": 77511,
+              "text": "\n\n\n\n",
+              "old": ""
+            },
+            {
+              "start": 77513,
+              "end": 77514,
+              "text": "static inline bool Unknown_Read_Private_Channel(SpaceClientClass *client, std::string &channel) { channel = client->ChatPanel->Unknown_5682C0(); if (channel.length() != 0) return(true); client->Unknown_74D990(0x11, \"Not monitoring a private channel.\", 0); return(false); }\n",
+              "old": "\n"
+            }
+          ]
+        }
+      ],
+      "measurement": {
+        "symbol": "SpaceClientClass::Unknown_749ED0",
+        "mangled": "?Unknown_749ED0@SpaceClientClass@@QAE_NPBD@Z",
+        "address": "0x749ED0",
+        "ours": 776,
+        "client": 818,
+        "residue": 62,
+        "residue_regs": 52,
+        "residue_raw": 93,
+        "tables": [],
+        "branch": {
+          "bytes": [
+            2493,
+            2634
+          ],
+          "size": 1,
+          "target": 1
+        },
+        "class": "shape",
+        "reason": "the same callees, 70 calls in ours and 71 in the client: a merged or split tail (return forms, workflow.md 3.1)",
+        "frame": [
+          "0x29c",
+          false,
+          true
+        ],
+        "frame_client": [
+          "0x29c",
+          false,
+          true
+        ],
+        "masked_sha256": "e139ec3ea8d15719b5c22623e3c0768e8e376dc163e8c87a3f6ea057d792f02d",
+        "raw_normalized_sha256": "ee7ebf188e4f450e7dba2436941deb8606590b701b92814fb27a9c8805ec5894",
+        "code_sha256": "fc59b9721d3430da327fb2bd07210578c6d38b4729a756fb5f6ca395919c4028"
+      },
+      "pair_count": 614,
+      "pairs_gained": [],
+      "pairs_lost": []
+    }
+  ]
+}

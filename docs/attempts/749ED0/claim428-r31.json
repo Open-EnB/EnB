@@ -1,0 +1,69 @@
+{
+  "format": "claim428-source-replay-v1",
+  "base_revision": "50d8be68fc973b82d0f203d55c2e161ef3431c2c",
+  "coverage": "Actual source-only inputs and measurements. Diagnostics explicitly alter behavior or runtime calls and are never reconstruction candidates. No binary or retail listing included.",
+  "records": [
+    {
+      "name": "r31_checked_word_access",
+      "classification": "changed-source-hypothesis",
+      "hypothesis": "Use the real native vector::at input API after the dominating words.size()==2 test. VECTOR121-128 checks size()<=index and calls _Xran, then returns *(begin()+index); every reachable access here is in range, so semantics and read order agree. A legitimate checked access can expose a transient control edge/inline layer that later proof removes. Require absence of all residual bound checks/throw calls/EH changes; no hand-written redundant tests or suppressed assertions.",
+      "inputs": [
+        {
+          "path": "app/client/sclient.cpp",
+          "base_sha256": "c59b6ff420291229fc833cf0a170b44ff5a60de7c210bf29ff8222355c5da2b6",
+          "input_sha256": "b55068b3aea2137927be30a0bf51aaba70152b852807b46ff3f96a25781e4e41",
+          "edits": [
+            {
+              "start": 77199,
+              "end": 77256,
+              "text": "\tstd::string message = Unknown_73FEF0(words.at(1).c_str());\n",
+              "old": "\tstd::string message = Unknown_73FEF0(words[1].c_str());\n"
+            }
+          ]
+        }
+      ],
+      "measurement": {
+        "symbol": "SpaceClientClass::Unknown_749ED0",
+        "mangled": "?Unknown_749ED0@SpaceClientClass@@QAE_NPBD@Z",
+        "address": "0x749ED0",
+        "ours": 793,
+        "client": 818,
+        "residue": 102,
+        "residue_regs": 91,
+        "residue_raw": 125,
+        "tables": [],
+        "branch": {
+          "bytes": [
+            2526,
+            2634
+          ],
+          "size": 1,
+          "target": 1
+        },
+        "class": "literal",
+        "reason": "an immediate differs: ours `mov byte ptr [esp + 0x2b4], 4`, client `mov byte ptr [esp + 0x2b4], 3`",
+        "frame": [
+          "0x29c",
+          false,
+          true
+        ],
+        "frame_client": [
+          "0x29c",
+          false,
+          true
+        ],
+        "masked_sha256": "58bde54f4467188f9ab4545c066a5371318382ff4bf02e3a8759e73dc17c7366",
+        "raw_normalized_sha256": "388d8083ef9d043b66ab5beb3bb6c88425c27297f7ecf45292006344709c0a72",
+        "code_sha256": "bb2037a52530f321333de7e69d9d4289c4cb6a4e0342e564d5c0ae8ccf3dbd13"
+      },
+      "pair_count": 613,
+      "pairs_gained": [],
+      "pairs_lost": [
+        [
+          "sclient.obj",
+          "0x701D70"
+        ]
+      ]
+    }
+  ]
+}

@@ -1,0 +1,145 @@
+{
+  "format": "claim428-source-replay-v1",
+  "base_revision": "50d8be68fc973b82d0f203d55c2e161ef3431c2c",
+  "coverage": "Actual source-only inputs and measurements. Diagnostics explicitly alter behavior or runtime calls and are never reconstruction candidates. No binary or retail listing included.",
+  "records": [
+    {
+      "name": "r13_validation_flag_outputs",
+      "classification": "changed-source-hypothesis",
+      "hypothesis": "Narrow resolver to the actual public/private validation operation after thirteen literal selections. Whole resolver outlined, per-command resolver lost literal folding; this small real operation preserves those assignments and tests whether helper return ownership versus existing flag outputs produces retail shared cleanup without extra calls/copies.",
+      "inputs": [
+        {
+          "path": "app/client/sclient.cpp",
+          "base_sha256": "c59b6ff420291229fc833cf0a170b44ff5a60de7c210bf29ff8222355c5da2b6",
+          "input_sha256": "e5c13930259c760064f26d929f5cb1bc53e86228cdf2a1b19981b6b7670af05e",
+          "edits": [
+            {
+              "start": 73154,
+              "end": 73155,
+              "text": "static inline void Unknown_Validate_Channel(SpaceClientClass *client, const char *text, std::string &channel, bool &valid, bool &monitoring) { if (valid) { if (channel.length() == 0) { client->Unknown_74D990(0x11, \"Not monitoring that channel.\", 0); monitoring = false; } } else if (strncmp(text, \"/rad\", 4) == 0 && (text[4] == '\\0' || text[4] == ' ')) { channel = client->ChatPanel->Unknown_5682C0(); if (channel.length() == 0) { client->Unknown_74D990(0x11, \"Not monitoring a private channel.\", 0); monitoring = false; } valid = true; } }\n",
+              "old": "\n"
+            },
+            {
+              "start": 76503,
+              "end": 76902,
+              "text": "\tUnknown_Validate_Channel(this, text, channel, valid, monitoring);\n",
+              "old": "\tif (valid) {\n\t\tif (channel.length() == 0) {\n\t\t\tUnknown_74D990(0x11, \"Not monitoring that channel.\", 0);\n\t\t\tmonitoring = false;\n\t\t}\n\t} else if (strncmp(text, \"/rad\", 4) == 0 && (text[4] == '\\0' || text[4] == ' ')) {\n\t\tchannel = ChatPanel->Unknown_5682C0();\n\t\tif (channel.length() == 0) {\n\t\t\tUnknown_74D990(0x11, \"Not monitoring a private channel.\", 0);\n\t\t\tmonitoring = false;\n\t\t}\n\t\tvalid = true;\n\t}\n"
+            },
+            {
+              "start": 77511,
+              "end": 77511,
+              "text": "\n\n\n\n\n\n\n\n\n\n\n\n",
+              "old": ""
+            }
+          ]
+        }
+      ],
+      "measurement": {
+        "symbol": "SpaceClientClass::Unknown_749ED0",
+        "mangled": "?Unknown_749ED0@SpaceClientClass@@QAE_NPBD@Z",
+        "address": "0x749ED0",
+        "ours": 764,
+        "client": 818,
+        "residue": 212,
+        "residue_regs": 74,
+        "residue_raw": 228,
+        "tables": [],
+        "branch": {
+          "bytes": [
+            2467,
+            2634
+          ],
+          "size": 1,
+          "target": 1
+        },
+        "class": "shape",
+        "reason": "the same callees, 70 calls in ours and 71 in the client: a merged or split tail (return forms, workflow.md 3.1)",
+        "frame": [
+          "0x29c",
+          false,
+          true
+        ],
+        "frame_client": [
+          "0x29c",
+          false,
+          true
+        ],
+        "masked_sha256": "c98c2c7cdda3cca2653e98fe440a4b4d452f0640f2a2252f27d6beaeaebf3af9",
+        "raw_normalized_sha256": "62860002dd871e7f19ba9c088495e43b9a239089778cecb699f7912019bc92e2",
+        "code_sha256": "49342047756be43ef564df24201cad1270f9287921ddaf10581f27da596ae586"
+      },
+      "pair_count": 614,
+      "pairs_gained": [],
+      "pairs_lost": []
+    },
+    {
+      "name": "r13_validation_monitor_result",
+      "classification": "changed-source-hypothesis",
+      "hypothesis": "Narrow resolver to the actual public/private validation operation after thirteen literal selections. Whole resolver outlined, per-command resolver lost literal folding; this small real operation preserves those assignments and tests whether helper return ownership versus existing flag outputs produces retail shared cleanup without extra calls/copies.",
+      "inputs": [
+        {
+          "path": "app/client/sclient.cpp",
+          "base_sha256": "c59b6ff420291229fc833cf0a170b44ff5a60de7c210bf29ff8222355c5da2b6",
+          "input_sha256": "629da883448782453258bf4f127273777d85e43c927ecbb240230645f935d19b",
+          "edits": [
+            {
+              "start": 73154,
+              "end": 73155,
+              "text": "static inline bool Unknown_Validate_Channel(SpaceClientClass *client, const char *text, std::string &channel, bool &valid) { if (valid) { if (channel.length() == 0) { client->Unknown_74D990(0x11, \"Not monitoring that channel.\", 0); return(false); } } else if (strncmp(text, \"/rad\", 4) == 0 && (text[4] == '\\0' || text[4] == ' ')) { channel = client->ChatPanel->Unknown_5682C0(); if (channel.length() == 0) { client->Unknown_74D990(0x11, \"Not monitoring a private channel.\", 0); return(false); } valid = true; } return(true); }\n",
+              "old": "\n"
+            },
+            {
+              "start": 76503,
+              "end": 76902,
+              "text": "\tmonitoring = Unknown_Validate_Channel(this, text, channel, valid);\n",
+              "old": "\tif (valid) {\n\t\tif (channel.length() == 0) {\n\t\t\tUnknown_74D990(0x11, \"Not monitoring that channel.\", 0);\n\t\t\tmonitoring = false;\n\t\t}\n\t} else if (strncmp(text, \"/rad\", 4) == 0 && (text[4] == '\\0' || text[4] == ' ')) {\n\t\tchannel = ChatPanel->Unknown_5682C0();\n\t\tif (channel.length() == 0) {\n\t\t\tUnknown_74D990(0x11, \"Not monitoring a private channel.\", 0);\n\t\t\tmonitoring = false;\n\t\t}\n\t\tvalid = true;\n\t}\n"
+            },
+            {
+              "start": 77511,
+              "end": 77511,
+              "text": "\n\n\n\n\n\n\n\n\n\n\n\n",
+              "old": ""
+            }
+          ]
+        }
+      ],
+      "measurement": {
+        "symbol": "SpaceClientClass::Unknown_749ED0",
+        "mangled": "?Unknown_749ED0@SpaceClientClass@@QAE_NPBD@Z",
+        "address": "0x749ED0",
+        "ours": 764,
+        "client": 818,
+        "residue": 212,
+        "residue_regs": 74,
+        "residue_raw": 228,
+        "tables": [],
+        "branch": {
+          "bytes": [
+            2467,
+            2634
+          ],
+          "size": 1,
+          "target": 1
+        },
+        "class": "shape",
+        "reason": "the same callees, 70 calls in ours and 71 in the client: a merged or split tail (return forms, workflow.md 3.1)",
+        "frame": [
+          "0x29c",
+          false,
+          true
+        ],
+        "frame_client": [
+          "0x29c",
+          false,
+          true
+        ],
+        "masked_sha256": "c98c2c7cdda3cca2653e98fe440a4b4d452f0640f2a2252f27d6beaeaebf3af9",
+        "raw_normalized_sha256": "62860002dd871e7f19ba9c088495e43b9a239089778cecb699f7912019bc92e2",
+        "code_sha256": "49342047756be43ef564df24201cad1270f9287921ddaf10581f27da596ae586"
+      },
+      "pair_count": 614,
+      "pairs_gained": [],
+      "pairs_lost": []
+    }
+  ]
+}

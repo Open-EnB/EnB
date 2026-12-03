@@ -1,0 +1,603 @@
+{
+  "format": "claim428-source-replay-v1",
+  "base_revision": "50d8be68fc973b82d0f203d55c2e161ef3431c2c",
+  "source": "app/client/sclient.cpp",
+  "base_source_sha256": "c59b6ff420291229fc833cf0a170b44ff5a60de7c210bf29ff8222355c5da2b6",
+  "coverage": "Actual compiled input patches and measured metadata only; no binaries or retail listings.",
+  "records": [
+    {
+      "name": "r1_all_to_monitor",
+      "classification": "changed-form",
+      "hypothesis": "Both late error exits route through the original monitoring return; tests whether M first-inline boundary blocks W merge.",
+      "inputs": [
+        {
+          "path": "app/client/sclient.cpp",
+          "base_sha256": "c59b6ff420291229fc833cf0a170b44ff5a60de7c210bf29ff8222355c5da2b6",
+          "input_sha256": "3ade270d824df2aaf4cb0e0d7050c7764ef3d2d2eee714fe974cf641bd31943a",
+          "edits": [
+            {
+              "start": 76902,
+              "end": 76934,
+              "text": "\tif (!monitoring) { done: return(true); }\n",
+              "old": "\tif (!monitoring) return(true);\n"
+            },
+            {
+              "start": 77180,
+              "end": 77196,
+              "text": "\t\tgoto done;\n",
+              "old": "\t\treturn(true);\n"
+            },
+            {
+              "start": 77336,
+              "end": 77352,
+              "text": "\t\tgoto done;\n",
+              "old": "\t\treturn(true);\n"
+            }
+          ]
+        }
+      ],
+      "measurement": {
+        "symbol": "SpaceClientClass::Unknown_749ED0",
+        "mangled": "?Unknown_749ED0@SpaceClientClass@@QAE_NPBD@Z",
+        "address": "0x749ED0",
+        "ours": 807,
+        "client": 818,
+        "residue": 90,
+        "residue_regs": 39,
+        "residue_raw": 105,
+        "tables": [],
+        "branch": {
+          "bytes": [
+            2600,
+            2634
+          ],
+          "size": 4,
+          "target": 5
+        },
+        "class": "inline-budget",
+        "reason": "70 calls in ours, 71 in the client; 2 callees only in the client: ??_G?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAEPAXI@Z",
+        "frame": [
+          "0x29c",
+          false,
+          true
+        ],
+        "frame_client": [
+          "0x29c",
+          false,
+          true
+        ],
+        "masked_sha256": "9034bb956e35c199c34a25774be52a74347f1c698cafeb90b87fcf4be40d1661",
+        "raw_normalized_sha256": "53b389fd4f790e307665bb41b255af37d9910f2e7c5e83c7b49d9cf01746b9c3",
+        "code_sha256": "b508ee9f80f5dbe59519dfa9dec828a063d6b2941f6184175e9d653e9756be62"
+      },
+      "pairs_gained": [],
+      "pairs_lost": [],
+      "pair_count": 614
+    },
+    {
+      "name": "r1_monitor_message_else",
+      "classification": "changed-form",
+      "hypothesis": "Message-empty reporting and send use ordinary if/else with one return, preserving destruction order while changing cleanup ownership and expansion sites.",
+      "inputs": [
+        {
+          "path": "app/client/sclient.cpp",
+          "base_sha256": "c59b6ff420291229fc833cf0a170b44ff5a60de7c210bf29ff8222355c5da2b6",
+          "input_sha256": "7e4ca36beba88346a16912149415c9b7663c93de2cdcb98eb2f94081a6b09190",
+          "edits": [
+            {
+              "start": 77336,
+              "end": 77415,
+              "text": "\t} else { ClientChatRequestPacketClass packet(0, Get_Unknown1138());\n",
+              "old": "\t\treturn(true);\n\t}\n\tClientChatRequestPacketClass packet(0, Get_Unknown1138());\n"
+            },
+            {
+              "start": 77473,
+              "end": 77496,
+              "text": "\tSend_Packet(&packet); }\n",
+              "old": "\tSend_Packet(&packet);\n"
+            },
+            {
+              "start": 77511,
+              "end": 77511,
+              "text": "\n\n",
+              "old": ""
+            }
+          ]
+        }
+      ],
+      "measurement": {
+        "symbol": "SpaceClientClass::Unknown_749ED0",
+        "mangled": "?Unknown_749ED0@SpaceClientClass@@QAE_NPBD@Z",
+        "address": "0x749ED0",
+        "ours": 830,
+        "client": 818,
+        "residue": 143,
+        "residue_regs": 142,
+        "residue_raw": 134,
+        "tables": [],
+        "branch": {
+          "bytes": [
+            2658,
+            2634
+          ],
+          "size": 0,
+          "target": 1
+        },
+        "class": "inline-budget",
+        "reason": "70 calls in ours, 71 in the client; 2 callees only in the client: ??_G?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAEPAXI@Z",
+        "frame": [
+          "0x29c",
+          false,
+          true
+        ],
+        "frame_client": [
+          "0x29c",
+          false,
+          true
+        ],
+        "masked_sha256": "02139cff506b782fa46fd136e97fda3e3a99b2774d45e784ace302b105468d7b",
+        "raw_normalized_sha256": "c421102903019c65b823a93d0a5ca8bae5e52967c1237bdf5b68208b86f0df46",
+        "code_sha256": "8be01724d6d689e2bb722842c9d73d3cf6ed0816f1acd45d5092a81fb3bdd9da"
+      },
+      "pairs_gained": [],
+      "pairs_lost": [],
+      "pair_count": 614
+    },
+    {
+      "name": "r1_monitor_message_positive",
+      "classification": "changed-form",
+      "hypothesis": "Success-first message branch with shared return: compare first inline destructor and branch merging, analogous to exact sibling return boundary.",
+      "inputs": [
+        {
+          "path": "app/client/sclient.cpp",
+          "base_sha256": "c59b6ff420291229fc833cf0a170b44ff5a60de7c210bf29ff8222355c5da2b6",
+          "input_sha256": "09b295634f49b88b1078d36804d6501a3bf3a07e197d338e04e8fcc6399c1f9d",
+          "edits": [
+            {
+              "start": 77256,
+              "end": 77355,
+              "text": "\tif (message.length() != 0) {\n",
+              "old": "\tif (message.length() == 0) {\n\t\tUnknown_74D990(0x11, \"No message to send.\", 0);\n\t\treturn(true);\n\t}\n"
+            },
+            {
+              "start": 77496,
+              "end": 77496,
+              "text": "\t} else { Unknown_74D990(0x11, \"No message to send.\", 0); }\n",
+              "old": ""
+            },
+            {
+              "start": 77511,
+              "end": 77511,
+              "text": "\n\n",
+              "old": ""
+            }
+          ]
+        }
+      ],
+      "measurement": {
+        "symbol": "SpaceClientClass::Unknown_749ED0",
+        "mangled": "?Unknown_749ED0@SpaceClientClass@@QAE_NPBD@Z",
+        "address": "0x749ED0",
+        "ours": 830,
+        "client": 818,
+        "residue": 145,
+        "residue_regs": 144,
+        "residue_raw": 136,
+        "tables": [],
+        "branch": {
+          "bytes": [
+            2658,
+            2634
+          ],
+          "size": 0,
+          "target": 1
+        },
+        "class": "inline-budget",
+        "reason": "70 calls in ours, 71 in the client; 2 callees only in the client: ??_G?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAEPAXI@Z",
+        "frame": [
+          "0x29c",
+          false,
+          true
+        ],
+        "frame_client": [
+          "0x29c",
+          false,
+          true
+        ],
+        "masked_sha256": "d7774651fe300e582a8056d1854ff16322d86ed1f9bfaff849dcf23fab27d736",
+        "raw_normalized_sha256": "b55c3c222c7425bf7d8ba86c375dbd79abbf56ebfa4ab267a2352ea811161a92",
+        "code_sha256": "40a91e2e3a32c7be90e333ce75582bdb327343b8d383b52fa2471a5cdfe57c60"
+      },
+      "pairs_gained": [],
+      "pairs_lost": [],
+      "pair_count": 614
+    },
+    {
+      "name": "r1_packet_assign",
+      "classification": "changed-form",
+      "hypothesis": "Use actual std::string assign operations in packet payload copies, removing operator= layers without changing runtime behavior; tests nested inline budget near final cleanup.",
+      "inputs": [
+        {
+          "path": "app/client/sclient.cpp",
+          "base_sha256": "c59b6ff420291229fc833cf0a170b44ff5a60de7c210bf29ff8222355c5da2b6",
+          "input_sha256": "dd65c439017e275e012566acd44e9ae29f2a371bffa8c629bfbd1bdf81eb483a",
+          "edits": [
+            {
+              "start": 77415,
+              "end": 77473,
+              "text": "\tpacket.Unknown24.assign(channel);\n\tpacket.Unknown34.assign(message);\n",
+              "old": "\tpacket.Unknown24 = channel;\n\tpacket.Unknown34 = message;\n"
+            }
+          ]
+        }
+      ],
+      "measurement": {
+        "symbol": "SpaceClientClass::Unknown_749ED0",
+        "mangled": "?Unknown_749ED0@SpaceClientClass@@QAE_NPBD@Z",
+        "address": "0x749ED0",
+        "ours": 822,
+        "client": 818,
+        "residue": 4,
+        "residue_regs": 4,
+        "residue_raw": 5,
+        "tables": [],
+        "branch": {
+          "bytes": [
+            2656,
+            2634
+          ],
+          "size": 0,
+          "target": 1
+        },
+        "class": "shape",
+        "reason": "the same callees, 72 calls in ours and 71 in the client: a merged or split tail (return forms, workflow.md 3.1)",
+        "frame": [
+          "0x29c",
+          false,
+          true
+        ],
+        "frame_client": [
+          "0x29c",
+          false,
+          true
+        ],
+        "masked_sha256": "f3ea4319bfec391c69bacde3d3e2838c5cb34aa7006aa7eff3007c5fd1d56891",
+        "raw_normalized_sha256": "9f35e8d500461a3e99e086518acec656e815822bbb8d40b1b29d228178c24cb0",
+        "code_sha256": "97dd958bbe7715f9fa72193e405f9fdbbb2a6a13988456f3a40b964e0df4ba04"
+      },
+      "pairs_gained": [],
+      "pairs_lost": [],
+      "pair_count": 614
+    },
+    {
+      "name": "r1_plain_control",
+      "classification": "changed-form",
+      "hypothesis": "Replay documented plain returns on current master; establishes sibling-era alternate tail ownership baseline.",
+      "inputs": [
+        {
+          "path": "app/client/sclient.cpp",
+          "base_sha256": "c59b6ff420291229fc833cf0a170b44ff5a60de7c210bf29ff8222355c5da2b6",
+          "input_sha256": "fb81d667b9e49cf766258ac59cd77458af2fe27d509312f32ace94c91ad67f47",
+          "edits": [
+            {
+              "start": 74301,
+              "end": 74326,
+              "text": "",
+              "old": "\tbool monitoring = true;\n"
+            },
+            {
+              "start": 76608,
+              "end": 76631,
+              "text": "\t\t\treturn(true);\n",
+              "old": "\t\t\tmonitoring = false;\n"
+            },
+            {
+              "start": 76856,
+              "end": 76879,
+              "text": "\t\t\treturn(true);\n",
+              "old": "\t\t\tmonitoring = false;\n"
+            },
+            {
+              "start": 76902,
+              "end": 76934,
+              "text": "",
+              "old": "\tif (!monitoring) return(true);\n"
+            },
+            {
+              "start": 77511,
+              "end": 77511,
+              "text": "\n\n",
+              "old": ""
+            }
+          ]
+        }
+      ],
+      "measurement": {
+        "symbol": "SpaceClientClass::Unknown_749ED0",
+        "mangled": "?Unknown_749ED0@SpaceClientClass@@QAE_NPBD@Z",
+        "address": "0x749ED0",
+        "ours": 818,
+        "client": 818,
+        "residue": 14,
+        "residue_regs": 14,
+        "residue_raw": 14,
+        "tables": [],
+        "branch": {
+          "bytes": [
+            2637,
+            2634
+          ],
+          "size": 3,
+          "target": 1
+        },
+        "class": "order-only",
+        "reason": "the same 818 instructions, registers included, in another order",
+        "frame": [
+          "0x29c",
+          false,
+          true
+        ],
+        "frame_client": [
+          "0x29c",
+          false,
+          true
+        ],
+        "masked_sha256": "f8bea2b0f4d9b8b4e78e1554c0ed9f258dfb9c8dca06875d65d15ff7a0c598a7",
+        "raw_normalized_sha256": "5972a2d0be6a9b76e546db528345e944c877d10d99d19b43968cd2f1beebfb26",
+        "code_sha256": "9790ef2a4b7c6a0b0a7ca0478049c3c7407787acfdb4fd10f906a50cc0f5541d"
+      },
+      "pairs_gained": [],
+      "pairs_lost": [],
+      "pair_count": 614
+    },
+    {
+      "name": "r1_plain_message_else",
+      "classification": "changed-form",
+      "hypothesis": "Message-empty reporting and send use ordinary if/else with one return, preserving destruction order while changing cleanup ownership and expansion sites.",
+      "inputs": [
+        {
+          "path": "app/client/sclient.cpp",
+          "base_sha256": "c59b6ff420291229fc833cf0a170b44ff5a60de7c210bf29ff8222355c5da2b6",
+          "input_sha256": "2b1a1938e7e4282ab9c52c5684708f900e9d29fda9774843d7dcd32791333bac",
+          "edits": [
+            {
+              "start": 74301,
+              "end": 74326,
+              "text": "",
+              "old": "\tbool monitoring = true;\n"
+            },
+            {
+              "start": 76608,
+              "end": 76631,
+              "text": "\t\t\treturn(true);\n",
+              "old": "\t\t\tmonitoring = false;\n"
+            },
+            {
+              "start": 76856,
+              "end": 76879,
+              "text": "\t\t\treturn(true);\n",
+              "old": "\t\t\tmonitoring = false;\n"
+            },
+            {
+              "start": 76902,
+              "end": 76934,
+              "text": "",
+              "old": "\tif (!monitoring) return(true);\n"
+            },
+            {
+              "start": 77336,
+              "end": 77415,
+              "text": "\t} else { ClientChatRequestPacketClass packet(0, Get_Unknown1138());\n",
+              "old": "\t\treturn(true);\n\t}\n\tClientChatRequestPacketClass packet(0, Get_Unknown1138());\n"
+            },
+            {
+              "start": 77473,
+              "end": 77496,
+              "text": "\tSend_Packet(&packet); }\n",
+              "old": "\tSend_Packet(&packet);\n"
+            },
+            {
+              "start": 77511,
+              "end": 77511,
+              "text": "\n\n\n\n",
+              "old": ""
+            }
+          ]
+        }
+      ],
+      "measurement": {
+        "symbol": "SpaceClientClass::Unknown_749ED0",
+        "mangled": "?Unknown_749ED0@SpaceClientClass@@QAE_NPBD@Z",
+        "address": "0x749ED0",
+        "ours": 830,
+        "client": 818,
+        "residue": 157,
+        "residue_regs": 156,
+        "residue_raw": 148,
+        "tables": [],
+        "branch": {
+          "bytes": [
+            2661,
+            2634
+          ],
+          "size": 3,
+          "target": 2
+        },
+        "class": "inline-budget",
+        "reason": "70 calls in ours, 71 in the client; 2 callees only in the client: ??_G?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAEPAXI@Z",
+        "frame": [
+          "0x29c",
+          false,
+          true
+        ],
+        "frame_client": [
+          "0x29c",
+          false,
+          true
+        ],
+        "masked_sha256": "4dc34ebdd4f13773616587b05f2e90bd2afb9593ff7c600cc32a5925574760c8",
+        "raw_normalized_sha256": "b06a7971aca6e6101182e618dbbc54430ed61e3438c990c85afdd93c3635423c",
+        "code_sha256": "6b36c29a4021cf240e013e119f6b62914f5cb239004afa34838916c7d83f13a2"
+      },
+      "pairs_gained": [],
+      "pairs_lost": [],
+      "pair_count": 614
+    },
+    {
+      "name": "r1_plain_message_positive",
+      "classification": "changed-form",
+      "hypothesis": "Success-first message branch with shared return: compare first inline destructor and branch merging, analogous to exact sibling return boundary.",
+      "inputs": [
+        {
+          "path": "app/client/sclient.cpp",
+          "base_sha256": "c59b6ff420291229fc833cf0a170b44ff5a60de7c210bf29ff8222355c5da2b6",
+          "input_sha256": "fd9203e19fa445555611b3cbf2283c69208f3481cff7598a873baa83ce657c2b",
+          "edits": [
+            {
+              "start": 74301,
+              "end": 74326,
+              "text": "",
+              "old": "\tbool monitoring = true;\n"
+            },
+            {
+              "start": 76608,
+              "end": 76631,
+              "text": "\t\t\treturn(true);\n",
+              "old": "\t\t\tmonitoring = false;\n"
+            },
+            {
+              "start": 76856,
+              "end": 76879,
+              "text": "\t\t\treturn(true);\n",
+              "old": "\t\t\tmonitoring = false;\n"
+            },
+            {
+              "start": 76902,
+              "end": 76934,
+              "text": "",
+              "old": "\tif (!monitoring) return(true);\n"
+            },
+            {
+              "start": 77256,
+              "end": 77355,
+              "text": "\tif (message.length() != 0) {\n",
+              "old": "\tif (message.length() == 0) {\n\t\tUnknown_74D990(0x11, \"No message to send.\", 0);\n\t\treturn(true);\n\t}\n"
+            },
+            {
+              "start": 77496,
+              "end": 77496,
+              "text": "\t} else { Unknown_74D990(0x11, \"No message to send.\", 0); }\n",
+              "old": ""
+            },
+            {
+              "start": 77511,
+              "end": 77511,
+              "text": "\n\n\n\n",
+              "old": ""
+            }
+          ]
+        }
+      ],
+      "measurement": {
+        "symbol": "SpaceClientClass::Unknown_749ED0",
+        "mangled": "?Unknown_749ED0@SpaceClientClass@@QAE_NPBD@Z",
+        "address": "0x749ED0",
+        "ours": 830,
+        "client": 818,
+        "residue": 159,
+        "residue_regs": 158,
+        "residue_raw": 150,
+        "tables": [],
+        "branch": {
+          "bytes": [
+            2661,
+            2634
+          ],
+          "size": 3,
+          "target": 2
+        },
+        "class": "inline-budget",
+        "reason": "70 calls in ours, 71 in the client; 2 callees only in the client: ??_G?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAEPAXI@Z",
+        "frame": [
+          "0x29c",
+          false,
+          true
+        ],
+        "frame_client": [
+          "0x29c",
+          false,
+          true
+        ],
+        "masked_sha256": "684268858806e160c4d6cdea486289201be64637febc5067e84c40b2fb868ca8",
+        "raw_normalized_sha256": "cbb6f62eb5c27d127f7ab5c2cdcce795ba7cc8e7f29453ef6948308ba59bd26f",
+        "code_sha256": "e8f45004e8e928d2a5924389ee517fbb13bed8f118027c558549748da3f4d78d"
+      },
+      "pairs_gained": [],
+      "pairs_lost": [],
+      "pair_count": 614
+    },
+    {
+      "name": "r1_words_to_monitor",
+      "classification": "changed-form",
+      "hypothesis": "Explicit backward exit destroys words before entering existing shared channel cleanup; tests shared return as the new exact sibling shows tail fallthrough matters.",
+      "inputs": [
+        {
+          "path": "app/client/sclient.cpp",
+          "base_sha256": "c59b6ff420291229fc833cf0a170b44ff5a60de7c210bf29ff8222355c5da2b6",
+          "input_sha256": "40d243c563f86931be1553f0fcaaf14d89d485e6019072f7607367c35afd40f1",
+          "edits": [
+            {
+              "start": 76902,
+              "end": 76934,
+              "text": "\tif (!monitoring) { done: return(true); }\n",
+              "old": "\tif (!monitoring) return(true);\n"
+            },
+            {
+              "start": 77180,
+              "end": 77196,
+              "text": "\t\tgoto done;\n",
+              "old": "\t\treturn(true);\n"
+            }
+          ]
+        }
+      ],
+      "measurement": {
+        "symbol": "SpaceClientClass::Unknown_749ED0",
+        "mangled": "?Unknown_749ED0@SpaceClientClass@@QAE_NPBD@Z",
+        "address": "0x749ED0",
+        "ours": 821,
+        "client": 818,
+        "residue": 13,
+        "residue_regs": 13,
+        "residue_raw": 13,
+        "tables": [],
+        "branch": {
+          "bytes": [
+            2648,
+            2634
+          ],
+          "size": 3,
+          "target": 1
+        },
+        "class": "shape",
+        "reason": "the same callees, 72 calls in ours and 71 in the client: a merged or split tail (return forms, workflow.md 3.1)",
+        "frame": [
+          "0x29c",
+          false,
+          true
+        ],
+        "frame_client": [
+          "0x29c",
+          false,
+          true
+        ],
+        "masked_sha256": "adbeeb409f5294d174cba3f612b594e47470d91580fc848b60459c5c512f1eb4",
+        "raw_normalized_sha256": "761941cd0a3a9dcce5cc153cc09c54ddcd16de017300ca3c7e1dbffd2ccabbf4",
+        "code_sha256": "414de5fe1236ff6ae9a49d737a71a31feba2516952bdcc815d66e3b66b6097df"
+      },
+      "pairs_gained": [],
+      "pairs_lost": [],
+      "pair_count": 614
+    }
+  ]
+}

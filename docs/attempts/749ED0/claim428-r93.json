@@ -1,0 +1,99 @@
+{
+  "format": "claim428-source-replay-v1",
+  "base_revision": "50d8be68fc973b82d0f203d55c2e161ef3431c2c",
+  "coverage": "Actual source-only inputs and measurements. Diagnostics explicitly alter behavior or runtime calls and are never reconstruction candidates. No binary or retail listing included.",
+  "records": [
+    {
+      "name": "r93_public_empty_string_value",
+      "classification": "changed-source-hypothesis",
+      "hypothesis": "Native string-value equality at public validation on the credit-producing plain CFG, leaving private validation unchanged. SDK STRING operator==(string,string) calls compare(string), which supplies the RHS stored size rather than char_traits::length used by prior r65 const-char equality. Actual default empty string uses _Tidy and has known zero length; test whether native optimization removes its real operand lifetime and zero-byte compare. This is a used value/overload, not dummy padding; reject any surviving constructor/destructor/compare, changed EH or operation order. No predicate/site/count sweep. Retained inputs contain no such target comparison; missing historical FB3 source artifacts limit novelty claims.",
+      "inputs": [
+        {
+          "path": "app/client/sclient.cpp",
+          "base_sha256": "c59b6ff420291229fc833cf0a170b44ff5a60de7c210bf29ff8222355c5da2b6",
+          "input_sha256": "4b1e6044a9b147d4972bc6775266b7155a43fcf15af85f66957415200ca8a434",
+          "edits": [
+            {
+              "start": 74301,
+              "end": 74326,
+              "text": "",
+              "old": "\tbool monitoring = true;\n"
+            },
+            {
+              "start": 76517,
+              "end": 76548,
+              "text": "\t\tif (channel == std::string()) {\n",
+              "old": "\t\tif (channel.length() == 0) {\n"
+            },
+            {
+              "start": 76608,
+              "end": 76631,
+              "text": "\t\t\treturn(true);\n",
+              "old": "\t\t\tmonitoring = false;\n"
+            },
+            {
+              "start": 76856,
+              "end": 76879,
+              "text": "\t\t\treturn(true);\n",
+              "old": "\t\t\tmonitoring = false;\n"
+            },
+            {
+              "start": 76902,
+              "end": 76934,
+              "text": "",
+              "old": "\tif (!monitoring) return(true);\n"
+            },
+            {
+              "start": 77511,
+              "end": 77511,
+              "text": "\n\n",
+              "old": ""
+            }
+          ]
+        }
+      ],
+      "measurement": {
+        "symbol": "SpaceClientClass::Unknown_749ED0",
+        "mangled": "?Unknown_749ED0@SpaceClientClass@@QAE_NPBD@Z",
+        "address": "0x749ED0",
+        "ours": 841,
+        "client": 818,
+        "residue": 42,
+        "residue_regs": 42,
+        "residue_raw": 56,
+        "tables": [],
+        "branch": {
+          "bytes": [
+            2716,
+            2634
+          ],
+          "size": 4,
+          "target": 1
+        },
+        "class": "literal",
+        "reason": "an immediate differs: ours `mov byte ptr [esp + 0x2b4], 2`, client `mov byte ptr [esp + 0x2b4], 1`",
+        "frame": [
+          "0x29c",
+          false,
+          true
+        ],
+        "frame_client": [
+          "0x29c",
+          false,
+          true
+        ],
+        "masked_sha256": "17981beaf2b129cf48cd67d4c8b9f8d1a568831ef84990c093460854f02a0722",
+        "raw_normalized_sha256": "2aec995f4b908c52bc58bc7357e84b4faf1c39ea18d003479931d5fddbf8bf1f",
+        "code_sha256": "3e664ea415110b5ef1cf5f1be13bdc1f0ddb06811f8d667e93f8acf089ac3e47"
+      },
+      "pair_count": 615,
+      "pairs_gained": [
+        [
+          "sclient.obj",
+          "0x42DB80"
+        ]
+      ],
+      "pairs_lost": []
+    }
+  ]
+}

@@ -1,0 +1,77 @@
+{
+  "format": "claim428-source-replay-v1",
+  "base_revision": "50d8be68fc973b82d0f203d55c2e161ef3431c2c",
+  "coverage": "Actual source-only inputs and measurements. Diagnostics explicitly alter behavior or runtime calls and are never reconstruction candidates. No binary or retail listing included.",
+  "records": [
+    {
+      "name": "r14_char_return_abi_control",
+      "classification": "changed-source-hypothesis",
+      "hypothesis": "Diagnostic ABI/type-assumption control: retail only defines AL and the sole caller tests AL; no original decorated signature survives. Compare native char return against conventional inferred bool for existing 0/1 paths. This does not establish char as the correct original type and cannot be kept merely to force output.",
+      "inputs": [
+        {
+          "path": "app/client/sclient.cpp",
+          "base_sha256": "c59b6ff420291229fc833cf0a170b44ff5a60de7c210bf29ff8222355c5da2b6",
+          "input_sha256": "f57749230085af2ed87dddbea294f0f605eb91e7cec1fc0d23c1bde830ae1059",
+          "edits": [
+            {
+              "start": 74135,
+              "end": 74191,
+              "text": "char SpaceClientClass::Unknown_749ED0(const char *text)\n",
+              "old": "bool SpaceClientClass::Unknown_749ED0(const char *text)\n"
+            }
+          ]
+        },
+        {
+          "path": "app/client/sclient.h",
+          "base_sha256": "204c5b89116b79407b9e4b4d8e1a14f831238b3950680316c6049fdc350baf8f",
+          "input_sha256": "aa828beaf2951352cb0923efb339a82b4cb59d8dc8d56b5fc951ecd9bd28c32b",
+          "edits": [
+            {
+              "start": 75081,
+              "end": 75180,
+              "text": "\tchar Unknown_749ED0(const char *text);\t\t\t\t// 0x749ED0 (0x74ABC0)  // NAME 1 [text]: the chat line\n",
+              "old": "\tbool Unknown_749ED0(const char *text);\t\t\t\t// 0x749ED0 (0x74ABC0)  // NAME 1 [text]: the chat line\n"
+            }
+          ]
+        }
+      ],
+      "measurement": {
+        "symbol": "SpaceClientClass::Unknown_749ED0",
+        "mangled": "?Unknown_749ED0@SpaceClientClass@@QAEDPBD@Z",
+        "address": "0x749ED0",
+        "ours": 822,
+        "client": 818,
+        "residue": 4,
+        "residue_regs": 4,
+        "residue_raw": 5,
+        "tables": [],
+        "branch": {
+          "bytes": [
+            2656,
+            2634
+          ],
+          "size": 0,
+          "target": 1
+        },
+        "class": "shape",
+        "reason": "the same callees, 72 calls in ours and 71 in the client: a merged or split tail (return forms, workflow.md 3.1)",
+        "frame": [
+          "0x29c",
+          false,
+          true
+        ],
+        "frame_client": [
+          "0x29c",
+          false,
+          true
+        ],
+        "masked_sha256": "f3ea4319bfec391c69bacde3d3e2838c5cb34aa7006aa7eff3007c5fd1d56891",
+        "raw_normalized_sha256": "9f35e8d500461a3e99e086518acec656e815822bbb8d40b1b29d228178c24cb0",
+        "code_sha256": "97dd958bbe7715f9fa72193e405f9fdbbb2a6a13988456f3a40b964e0df4ba04"
+      },
+      "pair_count": 614,
+      "pairs_gained": [],
+      "pairs_lost": []
+    }
+  ]
+}

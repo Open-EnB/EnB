@@ -1,0 +1,711 @@
+{
+  "format": "claim428-source-replay-v1",
+  "base_revision": "50d8be68fc973b82d0f203d55c2e161ef3431c2c",
+  "coverage": "Actual source-only inputs and measurements. Diagnostics explicitly alter behavior or runtime calls and are never reconstruction candidates. No binary or retail listing included.",
+  "records": [
+    {
+      "name": "boundary_external_message_copy",
+      "classification": "NON-CANDIDATE optimizer diagnostic",
+      "hypothesis": "Keep all13 selectors and real message copy semantics but move the copy behind a normally declared external function with a separately compiled retained definition. No noinline/pragma flags. The new runtime callee makes this diagnostic-only. Verify whether the earlier channel copy changes inlining before claiming isolation.",
+      "inputs": [
+        {
+          "path": "app/client/sclient.cpp",
+          "base_sha256": "c59b6ff420291229fc833cf0a170b44ff5a60de7c210bf29ff8222355c5da2b6",
+          "input_sha256": "7f06061c9f14db8a556350cf3c842fcd05089468270889eb1965a1e9ac2298bd",
+          "edits": [
+            {
+              "start": 73154,
+              "end": 73155,
+              "text": "void Unknown_External_Chat_Message(ClientChatRequestPacketClass &packet, const std::string &message);\n",
+              "old": "\n"
+            },
+            {
+              "start": 77444,
+              "end": 77473,
+              "text": "\tUnknown_External_Chat_Message(packet, message);\n",
+              "old": "\tpacket.Unknown34 = message;\n"
+            }
+          ]
+        }
+      ],
+      "measurement": {
+        "symbol": "SpaceClientClass::Unknown_749ED0",
+        "mangled": "?Unknown_749ED0@SpaceClientClass@@QAE_NPBD@Z",
+        "address": "0x749ED0",
+        "ours": 821,
+        "client": 818,
+        "residue": 19,
+        "residue_regs": 19,
+        "residue_raw": 35,
+        "tables": [],
+        "branch": {
+          "bytes": [
+            2631,
+            2634
+          ],
+          "size": 0,
+          "target": 1
+        },
+        "class": "shape",
+        "reason": "the same callees, 72 calls in ours and 71 in the client: a merged or split tail (return forms, workflow.md 3.1)",
+        "frame": [
+          "0x29c",
+          false,
+          true
+        ],
+        "frame_client": [
+          "0x29c",
+          false,
+          true
+        ],
+        "masked_sha256": "a12688ac10bd8636d377eb6d79bb94cc9b111231cc1a26ea7642ef364a7223e6",
+        "raw_normalized_sha256": "e22f8c316027a356ec14f1041f8935433e3e952f91b6342d3e421b19c3215c78",
+        "code_sha256": "46bcc3c24f6db3bb1dff53465abc5dc7610da076beda7309855190eb569a6f13"
+      },
+      "pair_count": 614,
+      "pairs_gained": [],
+      "pairs_lost": []
+    },
+    {
+      "name": "reduce_monitor_remove1",
+      "classification": "NON-CANDIDATE optimizer diagnostic",
+      "hypothesis": "Remove 1 actual command branches to test whether the B/A/W cleanup ownership can be reproduced with a smaller real string/vector body. Behavior deliberately differs; record inlining changes separately from merge changes.",
+      "inputs": [
+        {
+          "path": "app/client/sclient.cpp",
+          "base_sha256": "c59b6ff420291229fc833cf0a170b44ff5a60de7c210bf29ff8222355c5da2b6",
+          "input_sha256": "4b09d1717681df82d339fbecb03511660215345a5b6e7cc090c2e3bef382f442",
+          "edits": [
+            {
+              "start": 74326,
+              "end": 74529,
+              "text": "\tif (strncmp(text, \"/ooc\", 4) == 0) {\n",
+              "old": "\tif (strncmp(text, \"/gen\", 4) == 0) {\n\t\tif (text[4] != '\\0' && text[4] != ' ') goto invalid;\n\t\tif (options->Get_Bool(\"Channel_General\")) channel = \"General\";\n\t} else if (strncmp(text, \"/ooc\", 4) == 0) {\n"
+            },
+            {
+              "start": 77511,
+              "end": 77511,
+              "text": "\n\n\n",
+              "old": ""
+            }
+          ]
+        }
+      ],
+      "measurement": {
+        "symbol": "SpaceClientClass::Unknown_749ED0",
+        "mangled": "?Unknown_749ED0@SpaceClientClass@@QAE_NPBD@Z",
+        "address": "0x749ED0",
+        "ours": 789,
+        "client": 818,
+        "residue": 53,
+        "residue_regs": 37,
+        "residue_raw": 54,
+        "tables": [],
+        "branch": {
+          "bytes": [
+            2552,
+            2634
+          ],
+          "size": 0,
+          "target": 2
+        },
+        "class": "shape",
+        "reason": "the same callees, 69 calls in ours and 71 in the client: a merged or split tail (return forms, workflow.md 3.1)",
+        "frame": [
+          "0x29c",
+          false,
+          true
+        ],
+        "frame_client": [
+          "0x29c",
+          false,
+          true
+        ],
+        "masked_sha256": "a16955740f4390c1665f20a6fdfabfc9036a65ee21045f126d4fba36c184ec76",
+        "raw_normalized_sha256": "f4c7ecad06198e92822a11e19185c65647c8c66a0a721c367ed310f7dd72f7b2",
+        "code_sha256": "018695459aa7bf621c3a1b639151efee11b23d80472b65e634a140689c24926f"
+      },
+      "pair_count": 614,
+      "pairs_gained": [],
+      "pairs_lost": []
+    },
+    {
+      "name": "reduce_monitor_remove2",
+      "classification": "NON-CANDIDATE optimizer diagnostic",
+      "hypothesis": "Resolve the observed transition between12-branch private W cleanup and10-branch shared W cleanup. Track first-inline destructor boundary and prefix/middle/final copy expansion changes; no semantic match claim.",
+      "inputs": [
+        {
+          "path": "app/client/sclient.cpp",
+          "base_sha256": "c59b6ff420291229fc833cf0a170b44ff5a60de7c210bf29ff8222355c5da2b6",
+          "input_sha256": "ed70bfb85568d32800fabae4f697f46555faa0cda3214b5eab8f598273586b62",
+          "edits": [
+            {
+              "start": 74326,
+              "end": 74686,
+              "text": "\tif (strncmp(text, \"/mkt\", 4) == 0) {\n",
+              "old": "\tif (strncmp(text, \"/gen\", 4) == 0) {\n\t\tif (text[4] != '\\0' && text[4] != ' ') goto invalid;\n\t\tif (options->Get_Bool(\"Channel_General\")) channel = \"General\";\n\t} else if (strncmp(text, \"/ooc\", 4) == 0) {\n\t\tif (text[4] != '\\0' && text[4] != ' ') goto invalid;\n\t\tif (options->Get_Bool(\"Channel_OOC\")) channel = \"OOC\";\n\t} else if (strncmp(text, \"/mkt\", 4) == 0) {\n"
+            },
+            {
+              "start": 77511,
+              "end": 77511,
+              "text": "\n\n\n\n\n\n",
+              "old": ""
+            }
+          ]
+        }
+      ],
+      "measurement": {
+        "symbol": "SpaceClientClass::Unknown_749ED0",
+        "mangled": "?Unknown_749ED0@SpaceClientClass@@QAE_NPBD@Z",
+        "address": "0x749ED0",
+        "ours": 701,
+        "client": 818,
+        "residue": 129,
+        "residue_regs": 119,
+        "residue_raw": 161,
+        "tables": [],
+        "branch": {
+          "bytes": [
+            2250,
+            2634
+          ],
+          "size": 1,
+          "target": 0
+        },
+        "class": "shape",
+        "reason": "the same callees, 63 calls in ours and 71 in the client: a merged or split tail (return forms, workflow.md 3.1)",
+        "frame": [
+          "0x29c",
+          false,
+          true
+        ],
+        "frame_client": [
+          "0x29c",
+          false,
+          true
+        ],
+        "masked_sha256": "b5054e36b14d42094204d7f2633e0256976afce3c82a68dad14cbe01a2ab78b8",
+        "raw_normalized_sha256": "acd5fdf427339f738657326785702c0d4e21bc1f460e6eb6281b46ef50ed4e97",
+        "code_sha256": "c9641bc9e20e0f3278f130b743662ae2bfe12bb6f2e9d1eb4bbc3b897fdf3ff0"
+      },
+      "pair_count": 611,
+      "pairs_gained": [],
+      "pairs_lost": [
+        [
+          "sclient.obj",
+          "0x701D70"
+        ],
+        [
+          "sclient.obj",
+          "0x702240"
+        ],
+        [
+          "sclient.obj",
+          "0x758210"
+        ]
+      ]
+    },
+    {
+      "name": "reduce_monitor_remove3",
+      "classification": "NON-CANDIDATE optimizer diagnostic",
+      "hypothesis": "Locate the cleanup sharing transition observed between removing1 and6 command branches; compare actual destructor expansions as well as B/A/W physical shared call sites. Behavior deliberately differs.",
+      "inputs": [
+        {
+          "path": "app/client/sclient.cpp",
+          "base_sha256": "c59b6ff420291229fc833cf0a170b44ff5a60de7c210bf29ff8222355c5da2b6",
+          "input_sha256": "1710675c67f84bab7ef63c09f602f4070407538fd809555637f6cbf9835b3019",
+          "edits": [
+            {
+              "start": 74326,
+              "end": 74849,
+              "text": "\tif (strncmp(text, \"/new\", 4) == 0) {\n",
+              "old": "\tif (strncmp(text, \"/gen\", 4) == 0) {\n\t\tif (text[4] != '\\0' && text[4] != ' ') goto invalid;\n\t\tif (options->Get_Bool(\"Channel_General\")) channel = \"General\";\n\t} else if (strncmp(text, \"/ooc\", 4) == 0) {\n\t\tif (text[4] != '\\0' && text[4] != ' ') goto invalid;\n\t\tif (options->Get_Bool(\"Channel_OOC\")) channel = \"OOC\";\n\t} else if (strncmp(text, \"/mkt\", 4) == 0) {\n\t\tif (text[4] != '\\0' && text[4] != ' ') goto invalid;\n\t\tif (options->Get_Bool(\"Channel_Market\")) channel = \"Market\";\n\t} else if (strncmp(text, \"/new\", 4) == 0) {\n"
+            },
+            {
+              "start": 77511,
+              "end": 77511,
+              "text": "\n\n\n\n\n\n\n\n\n",
+              "old": ""
+            }
+          ]
+        }
+      ],
+      "measurement": {
+        "symbol": "SpaceClientClass::Unknown_749ED0",
+        "mangled": "?Unknown_749ED0@SpaceClientClass@@QAE_NPBD@Z",
+        "address": "0x749ED0",
+        "ours": 668,
+        "client": 818,
+        "residue": 176,
+        "residue_regs": 152,
+        "residue_raw": 207,
+        "tables": [],
+        "branch": {
+          "bytes": [
+            2146,
+            2634
+          ],
+          "size": 1,
+          "target": 2
+        },
+        "class": "shape",
+        "reason": "the same callees, 60 calls in ours and 71 in the client: a merged or split tail (return forms, workflow.md 3.1)",
+        "frame": [
+          "0x29c",
+          false,
+          true
+        ],
+        "frame_client": [
+          "0x29c",
+          false,
+          true
+        ],
+        "masked_sha256": "76c8417d5c707b8295d74348340e68fc7801b00d797d302de52e3b7f265e7463",
+        "raw_normalized_sha256": "ecdd5f973cc67a38b9e049268032a7265150806b26604bd63c4524ce9166fd31",
+        "code_sha256": "15fd76023bdd82d44db568a4c8d8670138bbb5348f727ac00eb7c70e0d3556ff"
+      },
+      "pair_count": 611,
+      "pairs_gained": [],
+      "pairs_lost": [
+        [
+          "sclient.obj",
+          "0x701D70"
+        ],
+        [
+          "sclient.obj",
+          "0x702240"
+        ],
+        [
+          "sclient.obj",
+          "0x758210"
+        ]
+      ]
+    },
+    {
+      "name": "reduce_monitor_remove6",
+      "classification": "NON-CANDIDATE optimizer diagnostic",
+      "hypothesis": "Remove 6 actual command branches to test whether the B/A/W cleanup ownership can be reproduced with a smaller real string/vector body. Behavior deliberately differs; record inlining changes separately from merge changes.",
+      "inputs": [
+        {
+          "path": "app/client/sclient.cpp",
+          "base_sha256": "c59b6ff420291229fc833cf0a170b44ff5a60de7c210bf29ff8222355c5da2b6",
+          "input_sha256": "012d947d733152c6d444eeb0f4067e631ee661f4a76c72a2c30cbae5bc99fa7a",
+          "edits": [
+            {
+              "start": 74326,
+              "end": 75345,
+              "text": "\tif (strncmp(text, \"/pro\", 4) == 0) {\n",
+              "old": "\tif (strncmp(text, \"/gen\", 4) == 0) {\n\t\tif (text[4] != '\\0' && text[4] != ' ') goto invalid;\n\t\tif (options->Get_Bool(\"Channel_General\")) channel = \"General\";\n\t} else if (strncmp(text, \"/ooc\", 4) == 0) {\n\t\tif (text[4] != '\\0' && text[4] != ' ') goto invalid;\n\t\tif (options->Get_Bool(\"Channel_OOC\")) channel = \"OOC\";\n\t} else if (strncmp(text, \"/mkt\", 4) == 0) {\n\t\tif (text[4] != '\\0' && text[4] != ' ') goto invalid;\n\t\tif (options->Get_Bool(\"Channel_Market\")) channel = \"Market\";\n\t} else if (strncmp(text, \"/new\", 4) == 0) {\n\t\tif (text[4] != '\\0' && text[4] != ' ') goto invalid;\n\t\tif (options->Get_Bool(\"Channel_Newbie\")) channel = \"New Players\";\n\t} else if (strncmp(text, \"/jen\", 4) == 0) {\n\t\tif (text[4] != '\\0' && text[4] != ' ') goto invalid;\n\t\tif (options->Get_Bool(\"Channel_Jenquai\")) channel = \"Jenquai\";\n\t} else if (strncmp(text, \"/ter\", 4) == 0) {\n\t\tif (text[4] != '\\0' && text[4] != ' ') goto invalid;\n\t\tif (options->Get_Bool(\"Channel_Terran\")) channel = \"Terran\";\n\t} else if (strncmp(text, \"/pro\", 4) == 0) {\n"
+            },
+            {
+              "start": 77511,
+              "end": 77511,
+              "text": "\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n",
+              "old": ""
+            }
+          ]
+        }
+      ],
+      "measurement": {
+        "symbol": "SpaceClientClass::Unknown_749ED0",
+        "mangled": "?Unknown_749ED0@SpaceClientClass@@QAE_NPBD@Z",
+        "address": "0x749ED0",
+        "ours": 519,
+        "client": 818,
+        "residue": 446,
+        "residue_regs": 336,
+        "residue_raw": 476,
+        "tables": [],
+        "branch": {
+          "bytes": [
+            1687,
+            2634
+          ],
+          "size": 2,
+          "target": 4
+        },
+        "class": "inline-budget",
+        "reason": "49 calls in ours, 71 in the client; called only in ours: ?assign@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAEAAV12@PBDI@Z",
+        "frame": [
+          "0x298",
+          false,
+          true
+        ],
+        "frame_client": [
+          "0x29c",
+          false,
+          true
+        ],
+        "masked_sha256": "e7f03e9d8f463555f2bea04ab3f5112a1f50e1d3e053a304906de4fb7bdcb554",
+        "raw_normalized_sha256": "9725f298e568d4f71e9ebb9d80e8a975ccc3ce95a9b50366c32cb089f4ad809f",
+        "code_sha256": "e7aab5dd913b214b21616d861892f7a588b7f59e51896d8cad9f283c668efa05"
+      },
+      "pair_count": 614,
+      "pairs_gained": [],
+      "pairs_lost": []
+    },
+    {
+      "name": "reduce_omit_both_packet_copies",
+      "classification": "NON-CANDIDATE optimizer diagnostic",
+      "hypothesis": "Removing only the final message copy caused the channel copy to inline instead, leaving815 rows and W private. Remove both payload copies while retaining packet lifetime, all13 selectors, and all4 error exits, to distinguish final CFG size from prefix branch count. Deliberately wrong packet contents, never a candidate.",
+      "inputs": [
+        {
+          "path": "app/client/sclient.cpp",
+          "base_sha256": "c59b6ff420291229fc833cf0a170b44ff5a60de7c210bf29ff8222355c5da2b6",
+          "input_sha256": "ba9e0aef4782b6b02a35ee278fd849ab7ca75792e602fca326f28308a3dba1f4",
+          "edits": [
+            {
+              "start": 77415,
+              "end": 77473,
+              "text": "",
+              "old": "\tpacket.Unknown24 = channel;\n\tpacket.Unknown34 = message;\n"
+            },
+            {
+              "start": 77511,
+              "end": 77511,
+              "text": "\n\n",
+              "old": ""
+            }
+          ]
+        }
+      ],
+      "measurement": {
+        "symbol": "SpaceClientClass::Unknown_749ED0",
+        "mangled": "?Unknown_749ED0@SpaceClientClass@@QAE_NPBD@Z",
+        "address": "0x749ED0",
+        "ours": 768,
+        "client": 818,
+        "residue": 76,
+        "residue_regs": 72,
+        "residue_raw": 105,
+        "tables": [],
+        "branch": {
+          "bytes": [
+            2459,
+            2634
+          ],
+          "size": 1,
+          "target": 1
+        },
+        "class": "inline-budget",
+        "reason": "67 calls in ours, 71 in the client; 2 callees only in the client: ??_G?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAEPAXI@Z",
+        "frame": [
+          "0x29c",
+          false,
+          true
+        ],
+        "frame_client": [
+          "0x29c",
+          false,
+          true
+        ],
+        "masked_sha256": "56b9a89582f8d17e8b8d578edf98e93604f5d1f5076456b04bea477cf8f1e90c",
+        "raw_normalized_sha256": "d190cbf3c1119545c92291799c977cd1bf60966d8a49ee954031cf37ddafb1dc",
+        "code_sha256": "2b26656fbf6563af47598df4c8f5b2f90ad75dd159bed33ff47d58c727d7f644"
+      },
+      "pair_count": 614,
+      "pairs_gained": [],
+      "pairs_lost": []
+    },
+    {
+      "name": "reduce_omit_packet_message_copy",
+      "classification": "NON-CANDIDATE optimizer diagnostic",
+      "hypothesis": "Isolate remaining large final copy graph from the prefix branch-count reduction: deliberately omit packet message copy while preserving all13 selectors and all4 error exits. NON-CANDIDATE, changes packet contents; ask whether node volume versus source error CFG alone controls W sharing.",
+      "inputs": [
+        {
+          "path": "app/client/sclient.cpp",
+          "base_sha256": "c59b6ff420291229fc833cf0a170b44ff5a60de7c210bf29ff8222355c5da2b6",
+          "input_sha256": "1d24a478c928a1b2a65580c0cb30d92b4e74ab0a5404a1da06a4136111e47ec0",
+          "edits": [
+            {
+              "start": 77444,
+              "end": 77473,
+              "text": "",
+              "old": "\tpacket.Unknown34 = message;\n"
+            },
+            {
+              "start": 77511,
+              "end": 77511,
+              "text": "\n",
+              "old": ""
+            }
+          ]
+        }
+      ],
+      "measurement": {
+        "symbol": "SpaceClientClass::Unknown_749ED0",
+        "mangled": "?Unknown_749ED0@SpaceClientClass@@QAE_NPBD@Z",
+        "address": "0x749ED0",
+        "ours": 815,
+        "client": 818,
+        "residue": 13,
+        "residue_regs": 13,
+        "residue_raw": 25,
+        "tables": [],
+        "branch": {
+          "bytes": [
+            2624,
+            2634
+          ],
+          "size": 1,
+          "target": 1
+        },
+        "class": "shape",
+        "reason": "13 masked rows differ; no simpler class fits",
+        "frame": [
+          "0x29c",
+          false,
+          true
+        ],
+        "frame_client": [
+          "0x29c",
+          false,
+          true
+        ],
+        "masked_sha256": "9c9b4e7476b53087afcbed44a0f3a1db5be0a1b42896ae211fbc91bf84b5e8df",
+        "raw_normalized_sha256": "3216c3cebadb08bb98e6f697c89b6ca12fb5ce583b65b555fd7a2c79507e527a",
+        "code_sha256": "b2b1832c1d96b13bc5bb1dc31ac06f26f8ef0a9989165e9e5488ba3db27bf4a6"
+      },
+      "pair_count": 614,
+      "pairs_gained": [],
+      "pairs_lost": []
+    },
+    {
+      "name": "reduce_plain_remove1",
+      "classification": "NON-CANDIDATE optimizer diagnostic",
+      "hypothesis": "Remove 1 actual command branches to test whether the B/A/W cleanup ownership can be reproduced with a smaller real string/vector body. Behavior deliberately differs; record inlining changes separately from merge changes.",
+      "inputs": [
+        {
+          "path": "app/client/sclient.cpp",
+          "base_sha256": "c59b6ff420291229fc833cf0a170b44ff5a60de7c210bf29ff8222355c5da2b6",
+          "input_sha256": "f19ec76ccccd5fdd75c77f2a8544a529520fba06c6944341c7f93a5b066f6222",
+          "edits": [
+            {
+              "start": 74301,
+              "end": 74529,
+              "text": "\tif (strncmp(text, \"/ooc\", 4) == 0) {\n",
+              "old": "\tbool monitoring = true;\n\tif (strncmp(text, \"/gen\", 4) == 0) {\n\t\tif (text[4] != '\\0' && text[4] != ' ') goto invalid;\n\t\tif (options->Get_Bool(\"Channel_General\")) channel = \"General\";\n\t} else if (strncmp(text, \"/ooc\", 4) == 0) {\n"
+            },
+            {
+              "start": 76608,
+              "end": 76631,
+              "text": "\t\t\treturn(true);\n",
+              "old": "\t\t\tmonitoring = false;\n"
+            },
+            {
+              "start": 76856,
+              "end": 76879,
+              "text": "\t\t\treturn(true);\n",
+              "old": "\t\t\tmonitoring = false;\n"
+            },
+            {
+              "start": 76902,
+              "end": 76934,
+              "text": "",
+              "old": "\tif (!monitoring) return(true);\n"
+            },
+            {
+              "start": 77511,
+              "end": 77511,
+              "text": "\n\n\n\n\n",
+              "old": ""
+            }
+          ]
+        }
+      ],
+      "measurement": {
+        "symbol": "SpaceClientClass::Unknown_749ED0",
+        "mangled": "?Unknown_749ED0@SpaceClientClass@@QAE_NPBD@Z",
+        "address": "0x749ED0",
+        "ours": 756,
+        "client": 818,
+        "residue": 158,
+        "residue_regs": 131,
+        "residue_raw": 187,
+        "tables": [],
+        "branch": {
+          "bytes": [
+            2407,
+            2634
+          ],
+          "size": 3,
+          "target": 2
+        },
+        "class": "shape",
+        "reason": "the same callees, 66 calls in ours and 71 in the client: a merged or split tail (return forms, workflow.md 3.1)",
+        "frame": [
+          "0x29c",
+          false,
+          true
+        ],
+        "frame_client": [
+          "0x29c",
+          false,
+          true
+        ],
+        "masked_sha256": "c0b925b24169f29e6e678b251a1640c816328781fef3f66d80d955b107bb516d",
+        "raw_normalized_sha256": "6a1fe993561d0f1150e08a803e6a7c89ea57014a68c69ebc838e1bb1781f07a2",
+        "code_sha256": "67f38d3dd3cbc4062d8e7d0cfe662d1a3aae871073f8431f13a1f1264f585613"
+      },
+      "pair_count": 611,
+      "pairs_gained": [],
+      "pairs_lost": [
+        [
+          "sclient.obj",
+          "0x701D70"
+        ],
+        [
+          "sclient.obj",
+          "0x702240"
+        ],
+        [
+          "sclient.obj",
+          "0x758210"
+        ]
+      ]
+    },
+    {
+      "name": "reduce_plain_remove6",
+      "classification": "NON-CANDIDATE optimizer diagnostic",
+      "hypothesis": "Remove 6 actual command branches to test whether the B/A/W cleanup ownership can be reproduced with a smaller real string/vector body. Behavior deliberately differs; record inlining changes separately from merge changes.",
+      "inputs": [
+        {
+          "path": "app/client/sclient.cpp",
+          "base_sha256": "c59b6ff420291229fc833cf0a170b44ff5a60de7c210bf29ff8222355c5da2b6",
+          "input_sha256": "21110de9aeb1094ee0f7347769ccade169cad7f23d920f008f5c181df6337871",
+          "edits": [
+            {
+              "start": 74301,
+              "end": 75345,
+              "text": "\tif (strncmp(text, \"/pro\", 4) == 0) {\n",
+              "old": "\tbool monitoring = true;\n\tif (strncmp(text, \"/gen\", 4) == 0) {\n\t\tif (text[4] != '\\0' && text[4] != ' ') goto invalid;\n\t\tif (options->Get_Bool(\"Channel_General\")) channel = \"General\";\n\t} else if (strncmp(text, \"/ooc\", 4) == 0) {\n\t\tif (text[4] != '\\0' && text[4] != ' ') goto invalid;\n\t\tif (options->Get_Bool(\"Channel_OOC\")) channel = \"OOC\";\n\t} else if (strncmp(text, \"/mkt\", 4) == 0) {\n\t\tif (text[4] != '\\0' && text[4] != ' ') goto invalid;\n\t\tif (options->Get_Bool(\"Channel_Market\")) channel = \"Market\";\n\t} else if (strncmp(text, \"/new\", 4) == 0) {\n\t\tif (text[4] != '\\0' && text[4] != ' ') goto invalid;\n\t\tif (options->Get_Bool(\"Channel_Newbie\")) channel = \"New Players\";\n\t} else if (strncmp(text, \"/jen\", 4) == 0) {\n\t\tif (text[4] != '\\0' && text[4] != ' ') goto invalid;\n\t\tif (options->Get_Bool(\"Channel_Jenquai\")) channel = \"Jenquai\";\n\t} else if (strncmp(text, \"/ter\", 4) == 0) {\n\t\tif (text[4] != '\\0' && text[4] != ' ') goto invalid;\n\t\tif (options->Get_Bool(\"Channel_Terran\")) channel = \"Terran\";\n\t} else if (strncmp(text, \"/pro\", 4) == 0) {\n"
+            },
+            {
+              "start": 76608,
+              "end": 76631,
+              "text": "\t\t\treturn(true);\n",
+              "old": "\t\t\tmonitoring = false;\n"
+            },
+            {
+              "start": 76856,
+              "end": 76879,
+              "text": "\t\t\treturn(true);\n",
+              "old": "\t\t\tmonitoring = false;\n"
+            },
+            {
+              "start": 76902,
+              "end": 76934,
+              "text": "",
+              "old": "\tif (!monitoring) return(true);\n"
+            },
+            {
+              "start": 77511,
+              "end": 77511,
+              "text": "\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n",
+              "old": ""
+            }
+          ]
+        }
+      ],
+      "measurement": {
+        "symbol": "SpaceClientClass::Unknown_749ED0",
+        "mangled": "?Unknown_749ED0@SpaceClientClass@@QAE_NPBD@Z",
+        "address": "0x749ED0",
+        "ours": 526,
+        "client": 818,
+        "residue": 378,
+        "residue_regs": 342,
+        "residue_raw": 445,
+        "tables": [],
+        "branch": {
+          "bytes": [
+            1702,
+            2634
+          ],
+          "size": 5,
+          "target": 4
+        },
+        "class": "literal",
+        "reason": "an immediate differs: ours `push 0`, client `push 1`",
+        "frame": [
+          "0x298",
+          false,
+          true
+        ],
+        "frame_client": [
+          "0x29c",
+          false,
+          true
+        ],
+        "masked_sha256": "fbd3f1151ce0b976c2e04785a3ebd805b3c05a6eb30cfeed77713d2902c39507",
+        "raw_normalized_sha256": "cafbf6a9b126d9539b57123fb8be4a8d612ccfb05da55c1f25a8ab47581c4b75",
+        "code_sha256": "3616f244000f484284fd60e30335ede6e65f72f4c0098c66f25551c36c193486"
+      },
+      "pair_count": 614,
+      "pairs_gained": [],
+      "pairs_lost": []
+    },
+    {
+      "name": "workplacement_words_clear_W",
+      "classification": "NON-CANDIDATE optimizer diagnostic",
+      "hypothesis": "Move actual element destruction into ordinary body via native vector.clear, leaving deallocation to destructor. Research-only because erase stores _Last before deallocation, may add a second empty loop/EH changes; compare exact emitted operations before contemplating any reconstruction use.",
+      "inputs": [
+        {
+          "path": "app/client/sclient.cpp",
+          "base_sha256": "c59b6ff420291229fc833cf0a170b44ff5a60de7c210bf29ff8222355c5da2b6",
+          "input_sha256": "f9e8044beef9035364e294ac253c83376b7e4f1ce63f81948078bef22369fc02",
+          "edits": [
+            {
+              "start": 77180,
+              "end": 77196,
+              "text": "\t\twords.clear(); return(true);\n",
+              "old": "\t\treturn(true);\n"
+            }
+          ]
+        }
+      ],
+      "measurement": {
+        "symbol": "SpaceClientClass::Unknown_749ED0",
+        "mangled": "?Unknown_749ED0@SpaceClientClass@@QAE_NPBD@Z",
+        "address": "0x749ED0",
+        "ours": 799,
+        "client": 818,
+        "residue": 105,
+        "residue_regs": 97,
+        "residue_raw": 138,
+        "tables": [],
+        "branch": {
+          "bytes": [
+            2545,
+            2634
+          ],
+          "size": 1,
+          "target": 2
+        },
+        "class": "inline-budget",
+        "reason": "called only in ours: ?_Destroy@?$vector@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V?$allocator@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@@std@@IAEXPAV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@2@0@Z",
+        "frame": [
+          "0x29c",
+          false,
+          true
+        ],
+        "frame_client": [
+          "0x29c",
+          false,
+          true
+        ],
+        "masked_sha256": "a6658a9ea50d7f4b94d40f0d05e7b136fce13cd5d8a4c8dc728defc70c863fc2",
+        "raw_normalized_sha256": "adeb474a8fae4a8b7267945beacbd9abf2d249b74631fd84df10f180ed6593ef",
+        "code_sha256": "c89d173490c9ac270c50b4de25c287dcb57fb8b732ed46e300f4374c35c65ee2"
+      },
+      "pair_count": 615,
+      "pairs_gained": [
+        [
+          "sclient.obj",
+          "0x432C30"
+        ]
+      ],
+      "pairs_lost": []
+    }
+  ]
+}

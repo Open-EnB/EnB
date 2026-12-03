@@ -1,0 +1,142 @@
+{
+  "format": "claim428-source-replay-v1",
+  "base_revision": "50d8be68fc973b82d0f203d55c2e161ef3431c2c",
+  "coverage": "Actual source-only inputs and measurements. Diagnostics explicitly alter behavior or runtime calls and are never reconstruction candidates. No binary or retail listing included.",
+  "records": [
+    {
+      "name": "r36_command_literal_extents",
+      "classification": "changed-source-hypothesis",
+      "hypothesis": "Apply the documented actual int-to-size_t input-conversion distinction uniformly at the fourteen real strncmp command comparisons. Each literal extent minus its terminator is exactly4; unlike runtime strlen this introduces no possible extra scan. Earlier conversion controls covered parser max2 and Safe_Strncpy buffer extent, not the repeated selector call input. One uniform natural bounded-comparison form, no per-site or cast Cartesian sweep; require identical complete runtime prefix.",
+      "inputs": [
+        {
+          "path": "app/client/sclient.cpp",
+          "base_sha256": "c59b6ff420291229fc833cf0a170b44ff5a60de7c210bf29ff8222355c5da2b6",
+          "input_sha256": "acfb31bea6538a7514363cb725c00c769ea0d05aa1239a0728dd8b83ff6376da",
+          "edits": [
+            {
+              "start": 74326,
+              "end": 74364,
+              "text": "\tif (strncmp(text, \"/gen\", sizeof(\"/gen\") - 1) == 0) {\n",
+              "old": "\tif (strncmp(text, \"/gen\", 4) == 0) {\n"
+            },
+            {
+              "start": 74484,
+              "end": 74529,
+              "text": "\t} else if (strncmp(text, \"/ooc\", sizeof(\"/ooc\") - 1) == 0) {\n",
+              "old": "\t} else if (strncmp(text, \"/ooc\", 4) == 0) {\n"
+            },
+            {
+              "start": 74641,
+              "end": 74686,
+              "text": "\t} else if (strncmp(text, \"/mkt\", sizeof(\"/mkt\") - 1) == 0) {\n",
+              "old": "\t} else if (strncmp(text, \"/mkt\", 4) == 0) {\n"
+            },
+            {
+              "start": 74804,
+              "end": 74849,
+              "text": "\t} else if (strncmp(text, \"/new\", sizeof(\"/new\") - 1) == 0) {\n",
+              "old": "\t} else if (strncmp(text, \"/new\", 4) == 0) {\n"
+            },
+            {
+              "start": 74972,
+              "end": 75017,
+              "text": "\t} else if (strncmp(text, \"/jen\", sizeof(\"/jen\") - 1) == 0) {\n",
+              "old": "\t} else if (strncmp(text, \"/jen\", 4) == 0) {\n"
+            },
+            {
+              "start": 75137,
+              "end": 75182,
+              "text": "\t} else if (strncmp(text, \"/ter\", sizeof(\"/ter\") - 1) == 0) {\n",
+              "old": "\t} else if (strncmp(text, \"/ter\", 4) == 0) {\n"
+            },
+            {
+              "start": 75300,
+              "end": 75345,
+              "text": "\t} else if (strncmp(text, \"/pro\", sizeof(\"/pro\") - 1) == 0) {\n",
+              "old": "\t} else if (strncmp(text, \"/pro\", 4) == 0) {\n"
+            },
+            {
+              "start": 75463,
+              "end": 75508,
+              "text": "\t} else if (strncmp(text, \"/exp\", sizeof(\"/exp\") - 1) == 0) {\n",
+              "old": "\t} else if (strncmp(text, \"/exp\", 4) == 0) {\n"
+            },
+            {
+              "start": 75632,
+              "end": 75677,
+              "text": "\t} else if (strncmp(text, \"/tra\", sizeof(\"/tra\") - 1) == 0) {\n",
+              "old": "\t} else if (strncmp(text, \"/tra\", 4) == 0) {\n"
+            },
+            {
+              "start": 75799,
+              "end": 75844,
+              "text": "\t} else if (strncmp(text, \"/war\", sizeof(\"/war\") - 1) == 0) {\n",
+              "old": "\t} else if (strncmp(text, \"/war\", 4) == 0) {\n"
+            },
+            {
+              "start": 75966,
+              "end": 76011,
+              "text": "\t} else if (strncmp(text, \"/sen\", sizeof(\"/sen\") - 1) == 0) {\n",
+              "old": "\t} else if (strncmp(text, \"/sen\", 4) == 0) {\n"
+            },
+            {
+              "start": 76135,
+              "end": 76180,
+              "text": "\t} else if (strncmp(text, \"/def\", sizeof(\"/def\") - 1) == 0) {\n",
+              "old": "\t} else if (strncmp(text, \"/def\", 4) == 0) {\n"
+            },
+            {
+              "start": 76304,
+              "end": 76349,
+              "text": "\t} else if (strncmp(text, \"/enf\", sizeof(\"/enf\") - 1) == 0) {\n",
+              "old": "\t} else if (strncmp(text, \"/enf\", 4) == 0) {\n"
+            },
+            {
+              "start": 76635,
+              "end": 76719,
+              "text": "\t} else if (strncmp(text, \"/rad\", sizeof(\"/rad\") - 1) == 0 && (text[4] == '\\0' || text[4] == ' ')) {\n",
+              "old": "\t} else if (strncmp(text, \"/rad\", 4) == 0 && (text[4] == '\\0' || text[4] == ' ')) {\n"
+            }
+          ]
+        }
+      ],
+      "measurement": {
+        "symbol": "SpaceClientClass::Unknown_749ED0",
+        "mangled": "?Unknown_749ED0@SpaceClientClass@@QAE_NPBD@Z",
+        "address": "0x749ED0",
+        "ours": 822,
+        "client": 818,
+        "residue": 4,
+        "residue_regs": 4,
+        "residue_raw": 5,
+        "tables": [],
+        "branch": {
+          "bytes": [
+            2656,
+            2634
+          ],
+          "size": 0,
+          "target": 1
+        },
+        "class": "shape",
+        "reason": "the same callees, 72 calls in ours and 71 in the client: a merged or split tail (return forms, workflow.md 3.1)",
+        "frame": [
+          "0x29c",
+          false,
+          true
+        ],
+        "frame_client": [
+          "0x29c",
+          false,
+          true
+        ],
+        "masked_sha256": "f3ea4319bfec391c69bacde3d3e2838c5cb34aa7006aa7eff3007c5fd1d56891",
+        "raw_normalized_sha256": "9f35e8d500461a3e99e086518acec656e815822bbb8d40b1b29d228178c24cb0",
+        "code_sha256": "97dd958bbe7715f9fa72193e405f9fdbbb2a6a13988456f3a40b964e0df4ba04"
+      },
+      "pair_count": 614,
+      "pairs_gained": [],
+      "pairs_lost": []
+    }
+  ]
+}
