@@ -4476,8 +4476,8 @@ void Unknown_74CA90(const char *filename)
 // 0x74D570 (the player is in a group: one of GroupInfo.Members' first five has a name)
 bool SpaceClientClass::Is_In_Group()
 {
-	AuxDataName name("GroupInfo"); DeltaGroupInfoClass *group = (DeltaGroupInfoClass *)Unknown_Find_Field<DeltaContainer>(AuxData, name);
-	if (group && group->Is_Valid()) {
+	AuxDataName name("GroupInfo"); DeltaGroupInfoClass *group = (DeltaGroupInfoClass *)Unknown_Find_Set_Field<DeltaContainer>(AuxData, name);	// NAME 2 builder [name, group]: the GroupInfo field's name and the set field
+	if (group) {
 		for (int i = 0; i < 5; i++) {
 			const char *name = ((DeltaGroupMember *)group->Members.Children[i])->Name.String;
 			if (name && strcmp(name, "") != 0) return(true);
@@ -4489,8 +4489,8 @@ bool SpaceClientClass::Is_In_Group()
 // 0x74D690 (the player leads its group: GroupInfo.IsGroupLeader)
 bool SpaceClientClass::Is_Group_Leader()
 {
-	AuxDataName name("GroupInfo"); DeltaGroupInfoClass *group = (DeltaGroupInfoClass *)Unknown_Find_Field<DeltaContainer>(AuxData, name);
-	return(group && group->Is_Valid() && group->IsGroupLeader.Value);
+	AuxDataName name("GroupInfo"); DeltaGroupInfoClass *group = (DeltaGroupInfoClass *)Unknown_Find_Set_Field<DeltaContainer>(AuxData, name);	// NAME 2 builder [name, group]: the GroupInfo field's name and the set field
+	return(group && group->IsGroupLeader.Value);
 }
 
 // 0x74D730 (camera_manager.cpp 0x799E40: some object is attacking, from RELATIONSHIP 137's IsAttacking)
@@ -5233,8 +5233,8 @@ bool SpaceClientClass::Unknown_750B60()
 {
 	ClientObjectClass *avatar = Get_Avatar();
 	if (avatar && avatar->AuxData) {
-		AuxDataName name("IsIncapacitated"); DeltaTemplateClass<bool> *t = Unknown_Find_Field<DeltaTemplateClass<bool> >((DeltaContainer *)avatar->AuxData, name);
-		if (t && t->Is_Valid()) return(t->Value);
+		AuxDataName name("IsIncapacitated"); DeltaTemplateClass<bool> *t = Unknown_Find_Set_Field<DeltaTemplateClass<bool> >((DeltaContainer *)avatar->AuxData, name);	// NAME 2 builder [name, t]: the IsIncapacitated field's name and the set field
+		if (t) return(t->Value);
 	}
 	return(false);
 }

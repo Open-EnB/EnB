@@ -1183,8 +1183,8 @@ bool ClientObjectClass::Is_Organic()
 bool ClientObjectClass::Is_In_PVP()
 {
 	AuxDataName name("IsInPVP");
-	DeltaTemplateClass<bool> *t = Unknown_Find_Field<DeltaTemplateClass<bool> >((DeltaContainer *)AuxData, name);
-	if (t && t->Is_Valid()) return(t->Value);
+	DeltaTemplateClass<bool> *t = Unknown_Find_Set_Field<DeltaTemplateClass<bool> >((DeltaContainer *)AuxData, name);	// NAME 1 neutral [t 1]: the found field
+	if (t) return(t->Value);
 	return(false);
 }
 
@@ -2320,8 +2320,8 @@ void ClientObjectClass::Unknown_6FEF70(SubPartsPacket *packet)
 
 
 
-static __forceinline DeltaString *Unknown_Valid_F(DeltaContainer *root, const AuxDataName &name) { DeltaString *t = Unknown_Find_Field<DeltaString>(root, name); if (t && t->Is_Valid()) return(t); return(NULL); }	// NAME 1 neutral [root 2, name 2, t 1]: neutral (D10)
-static inline DeltaString *Unknown_Name_Sel(ClientObjectClass *o) { DeltaString *t; switch (o->Type) { default: { AuxDataName n1("Name"); t = Unknown_Valid_F((DeltaContainer *)o->AuxData, n1); if (!t) { AuxDataName o1("Owner"); t = Unknown_Valid_F((DeltaContainer *)o->AuxData, o1); } } break; case 1: { AuxDataName o2("Owner"); t = Unknown_Valid_F((DeltaContainer *)o->AuxData, o2); if (!t) { AuxDataName n2("Name"); t = Unknown_Valid_F((DeltaContainer *)o->AuxData, n2); } } break; } return(t); }	// NAME 1: neutral (D10)
+// (the set finds: auxdata.h's Unknown_Find_Set_Field, out of line as the client's 0x705450; was this file's __forceinline Unknown_Valid_F, the same code)
+static inline DeltaString *Unknown_Name_Sel(ClientObjectClass *o) { DeltaString *t; switch (o->Type) { default: { AuxDataName n1("Name"); t = Unknown_Find_Set_Field<DeltaString>((DeltaContainer *)o->AuxData, n1); if (!t) { AuxDataName o1("Owner"); t = Unknown_Find_Set_Field<DeltaString>((DeltaContainer *)o->AuxData, o1); } } break; case 1: { AuxDataName o2("Owner"); t = Unknown_Find_Set_Field<DeltaString>((DeltaContainer *)o->AuxData, o2); if (!t) { AuxDataName n2("Name"); t = Unknown_Find_Set_Field<DeltaString>((DeltaContainer *)o->AuxData, n2); } } break; } return(t); }	// NAME 1 neutral [o 1, t 1, n1 1, o1 1, o2 1, n2 1]: neutral (D10): the Name / Owner pick, o the object, t the set field, n / o the two names per arm
 // (Unknown_Field_Changed's test is DeltaItem::Is_Changed (delta.h); this line held a free Is_Field_Changed(DeltaItem *) before the member)
 // 0x6FF4B0 the Name / Owner pick of 0x6FF7A0 (Unknown_Name_Sel: the client's four unshared AuxDataName slots, frame 0xD0, its Casts out of line in the default arm)  // NOT EXACT: inline-budget (the client also calls rtti.h's cast 0x5469C0 at the type-1 arm's two lookups and the assign's max_size / _Eos; ours inlines them; a dead read after the assign sends the assign's out but Name's whole Find_Field with them)
 void ClientObjectClass::Get_Name(std::string &name)
@@ -2417,8 +2417,8 @@ void ClientObjectClass::Get_Combat_Level(std::string &text)
 {
 	int level = 0;
 	AuxDataName name("CombatLevel");
-	DeltaTemplateClass<int> *t = Unknown_Find_Field<DeltaTemplateClass<int> >((DeltaContainer *)AuxData, name);
-	if (t && t->Is_Valid()) level = t->Value;
+	DeltaTemplateClass<int> *t = Unknown_Find_Set_Field<DeltaTemplateClass<int> >((DeltaContainer *)AuxData, name);	// NAME 1 neutral [t 1]: the found field
+	if (t) level = t->Value;
 	char buf[64];
 	_snprintf(buf, sizeof(buf), " (%d)", level);
 	text = buf;

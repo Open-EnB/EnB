@@ -1386,8 +1386,8 @@ void GroupInterface::Unknown_596E20(const char *text, bool leader)
 	if (!Unknown0F1) {
 		ClientObjectClass *avatar = Client->Get_Avatar();	// NAME 2 builder: holds Client->Get_Avatar()
 		FAIL_IF(!avatar) return;
-		AuxDataName owner("Owner"); DeltaString *d_name = Unknown_Find_Field<DeltaString>((DeltaContainer *)avatar->AuxData, owner);
-		if (d_name && !d_name->Is_Valid()) d_name = NULL;
+		AuxDataName owner("Owner");	// NAME 2 builder: the Owner field's name
+		DeltaString *d_name = Unknown_Find_Set_Field<DeltaString>((DeltaContainer *)avatar->AuxData, owner);	// NAME 2 builder: the set Owner field
 		FAIL_IF(!d_name) return;
 		const char *name = d_name->String;
 		const char *space = strchr(name, ' ');
@@ -1609,8 +1609,8 @@ bool GroupInterface::Unknown_5979A0()
 	SpaceClientClass *sclient = Client->As_Space_Client();	// NAME 2 builder: the space client (As_Space_Client)
 	DeltaContainer *aux = sclient->AuxData;
 	if (aux) {
-		DeltaGroupInfoClass *group = Unknown_Find_Field<DeltaGroupInfoClass>(aux, "GroupInfo");
-		if (group && group->Is_Valid()) {
+		DeltaGroupInfoClass *group = Unknown_Find_Set_Field<DeltaGroupInfoClass>(aux, "GroupInfo");	// NAME 2 builder: the set GroupInfo field
+		if (group) {
 			if (stricmp(group->FormationName.String, "")) return(true); else return(false);
 		}
 	}
@@ -1627,8 +1627,8 @@ bool GroupInterface::Unknown_597A60()
 	SpaceClientClass *sclient = Client->As_Space_Client();	// NAME 2 builder: the space client (As_Space_Client)
 	DeltaContainer *aux = sclient->AuxData;
 	if (aux) {
-		DeltaGroupInfoClass *group = Unknown_Find_Field<DeltaGroupInfoClass>(aux, "GroupInfo");
-		if (group && group->Is_Valid()) {
+		DeltaGroupInfoClass *group = Unknown_Find_Set_Field<DeltaGroupInfoClass>(aux, "GroupInfo");	// NAME 2 builder: the set GroupInfo field
+		if (group) {
 			if (group->Formation.Value) return(true); else return(false);
 		}
 	}
