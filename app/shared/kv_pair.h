@@ -80,7 +80,8 @@ public:
 	}
 	virtual char *Get_Value_String(char *buf, int size) const	// NAME 2 builder [buf 2, size 2]: the slot's (D57)
 	{
-		return Value_To_String(buf, size, Accessor->Get());
+		const T &current = Accessor->Get();	// the money pair 0x4A7630 loads the value before buf / size  // NAME 2 builder [current 2]
+		return Value_To_String(buf, size, current);
 	}
 	virtual bool Set_Value(const char *text);	// NAME 5 thunk probable; was Set_Value_String: override of the slot the rows name (0x405FB0)
 	virtual bool Is_Changed() const	// NAME 2 builder: the slot's (D57)

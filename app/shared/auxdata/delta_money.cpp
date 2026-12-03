@@ -10,15 +10,14 @@
 // money.cpp's free comparisons: money_operators.h (not money.h: a declaration there moves co.cpp's aux pad)
 
 #include "..\strconv_lib.h"
-#include "..\money_operators.h"	// == 0x4F0600, != 0x4F0640 (MoneyType's member != stands in elsewhere)
+#include "..\money_operators.h"	// == 0x4F0600, != 0x4F0640 (the money pair's generic Is_Changed calls this !=)
 
 
-// The pair's type name passes the value (0x4A7600, as the guild rank's 0x708240) and its change test
-// calls money.cpp's != (0x4A7670); Set_Value tests money.cpp's == (0x4A7150, inlined in the accessor's
-// Set 0x4A7360). Specialisations: the generic ones use MoneyType's inline member !=
+// The pair's generic bodies: its type name passes the value (0x4A7600, as the guild rank's 0x708240) and
+// its change test calls money.cpp's != (0x4A7670, MoneyType has no member !=); Set_Value tests money.cpp's ==
+// (0x4A7150, inlined in the accessor's Set 0x4A7360)
 
-template<> inline bool KVPairTemplateClass<MoneyType>::Is_Changed() const { return ::operator!=(Value, Accessor->Get()); } template<> char *KVPairTemplateClass<MoneyType>::Get_Value_String(char *buf, int size) const { const MoneyType &v = Accessor->Get(); return Value_To_String(buf, size, v); }	// NAME 2 builder [Get_Value_String 2, v 1, buf 2, size 2]
-void DeltaTemplateClass<MoneyType>::Set_Value(const MoneyType &value) { if (!(Value == value)) { Value = value; On_Change(this); } }	// NAME 2 builder [value 2]
+
 // The per-class global (0xBE3A94), the constructor (0x4A7080, delta_template.h's body) and the
 // destructor (0x4A7100): delta_money.h's specialisation declares every member out of line, so the
 // roots call the constructor and destructor as the client does (EH state before the destructor)
@@ -33,6 +32,7 @@ DeltaTemplateClass<MoneyType>::DeltaTemplateClass(const char *name, const MoneyT
 
 DeltaTemplateClass<MoneyType>::~DeltaTemplateClass() {}	// NAME 2 builder
 void DeltaTemplateClass<MoneyType>::Assign(const MoneyType &value) { Value = value; On_Change(this); }	// NAME 2 builder [value 2]
+void DeltaTemplateClass<MoneyType>::Set_Value(const MoneyType &value) { if (!(Value == value)) { Value = value; On_Change(this); } }	// NAME 2 builder [value 2]
 DeltaTemplateClass<MoneyType> &DeltaTemplateClass<MoneyType>::operator=(const DeltaTemplateClass &that) { Value = that.Value; On_Change(this); return *this; }	// NAME 2 builder [that 2]
 void DeltaTemplateClass<MoneyType>::Unknown_00(KVEncoderClass *visitor) { visitor->Add_Accessor(EncoderMask, Name.Get_String(), new DeltaValueAccessorClass<MoneyType>(this)); }	// NAME 1 neutral [visitor 2]
 
@@ -103,13 +103,13 @@ bool DeltaTemplateClass<MoneyType>::Write(LinearBuffer &buf)	// NAME 2 builder [
 **	(0xB6E944), on the client's lines 69 and 86. Not rebuilt yet: the neighbours (whose file
 **	isn't certain; 0x4A7340-0x4A7440: an 8-byte accessor object, vtable 0xAEB034, and its abstract base 0xAEB048;
 **	0x4A7540-0x4A7700: vtable 0xAEB010, a kv_pair.cpp class 0x4B7EB0).
-**	The pair's Get_Type_Name 0x4A7600 and Is_Changed 0x4A7670, Set_Value 0x4A7150 (an explicit
-**	instantiation emits it; inlined in the accessor's Set 0x4A7360) call money.cpp's by-value Type_Name
-**	and free == / != (0x4F0AB0, 0x4F0600, 0x4F0640). They belong in money.h / strconv_lib.h and the
-**	generic templates, but any declaration added there (or a member in delta_template.h) moves six of
-**	aux_roots.cpp's budget-bound functions (0x7014B0 0x701D70 0x7045F0 0x7048A0 0x705860 0x705A10):
-**	declared here, with specialisations, until that balance is understood (TK5). Assign 0x4A7120 and
-**	operator= 0x4A71A0 (no caller) are the specialisation's out-of-line members (D3, 2026-11-22).
-**	Get_Value_String 0x4A7630: the client loads both of the value's halves before buf / size, as a
-**	reference local bound to Accessor->Get() compiles (the generic body loads them between the pushes).
+**	The pair's Get_Type_Name 0x4A7600 and Is_Changed 0x4A7670, Set_Value 0x4A7150 (inlined in the
+**	accessor's Set 0x4A7360) call money.cpp's by-value Type_Name and free == / != (0x4F0AB0, 0x4F0600,
+**	0x4F0640). The pair's five bodies are kv_pair.h's generic ones (P4, 2026-12-03): MoneyType has no
+**	member != (0x4F0640's four callers: this pair, the trade window, the inventory render twice), so
+**	the generic Is_Changed finds money.cpp's; the specialisations that stood here emitted before Clone,
+**	out of the client's order. Set_Value follows Assign as 0x4A7150 follows 0x4A7120. Assign 0x4A7120
+**	and operator= 0x4A71A0 (no caller) are the specialisation's out-of-line members (D3, 2026-11-22).
+**	Get_Value_String 0x4A7630: the client loads both of the value's halves before buf / size, as
+**	kv_pair.h's reference local bound to Accessor->Get() compiles.
 */
