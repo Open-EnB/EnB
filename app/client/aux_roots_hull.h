@@ -12,6 +12,7 @@
 #ifndef __AUX_ROOTS_HULL_H
 #define __AUX_ROOTS_HULL_H
 
+#include "..\shared\auxdata\auxdata.h"	// a root: AuxDataClass
 #include "aux_shipinv.h"	// the root holds a ship inventory
 
 // NAME 5: the client's Get_Type_Name string 'HullPreviewStatusEnum' (KVPair vtable 0xB03A7C, 0x759B50 inline), leaf vtable 0xB03A24

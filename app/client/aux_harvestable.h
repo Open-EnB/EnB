@@ -14,6 +14,7 @@
 #define __AUX_HARVESTABLE_H
 
 #include "..\shared\auxdata\delta_numbering.h"
+#include "..\shared\auxdata\auxdata.h"	// a root: AuxDataClass
 #include "aux_roots_item.h"
 
 // vtable 0xB010C0, constructor 0x6F9ED0
