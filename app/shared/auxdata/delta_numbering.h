@@ -1,7 +1,7 @@
 // Earth & Beyond client (reconstruction)
 /*
 **	The Delta templates' per-class globals, numbered at start-up from DeltaTypeCounter (0xBE3B44):
-**	DeltaTemplateClass<T>, DeltaArrayClass<T>, DeltaItemArrayClass<T> (float: 0xC416F0, float array: 0xC415DC,
+**	DeltaTemplate<T>, DeltaArray<T>, DeltaItemArrayClass<T> (float: 0xC416F0, float array: 0xC415DC,
 **	the item array: 0xC41624). Only the objects that include this header define (and number) them, as the
 **	client's do: mainview, ui_mount, cameraeffects ... look fields up through UnknownRTTIClass<T>::Cast, which
 **	reads the global, yet their CRT entries number nothing (their guarded <string> initialisers 0x514F60,
@@ -22,8 +22,8 @@
 #include "delta_array.h"
 #include "delta_item_array.h"
 
-template<class T> int DeltaTemplateClass<T>::UnknownGlobal = DeltaTypeCounter++;
-template<class T> int DeltaArrayClass<T>::UnknownGlobal = DeltaTypeCounter++;
+template<class T> int DeltaTemplate<T>::UnknownGlobal = DeltaTypeCounter++;  // NAME 1 neutral: the class's type number from DeltaTypeCounter
+template<class T> int DeltaArray<T>::UnknownGlobal = DeltaTypeCounter++;  // NAME 1 neutral: the class's type number from DeltaTypeCounter
 template<class T> int DeltaItemArrayClass<T>::UnknownGlobal = DeltaTypeCounter++;
 template<class T> int DeltaDerivedItemArrayClass<T>::UnknownGlobal = DeltaTypeCounter++;
 

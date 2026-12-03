@@ -23,7 +23,7 @@
 
 // Ship.Inventory.Cargo.N (0x6FA150)
 inline
-DeltaItemClass::DeltaItemClass(const char *name) :
+DeltaItemContainer::DeltaItemContainer(const char *name) :  // NAME 5 thunk A [name 2]
 	DeltaContainer(name),
 	ItemTemplateID("ItemTemplateID", -1),
 	StackCount("StackCount"),

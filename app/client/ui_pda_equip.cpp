@@ -358,12 +358,12 @@ void UIPdaEquipClass::Unknown_B0()
 	DeltaContainer *aux = (DeltaContainer *)ship->AuxData;
 	if (!aux) return;
 	AuxDataName weapons_name("Inventory.FutureWeapons");
-	DeltaTemplateClass<int> *future_weapons = Unknown_Find_Set_Field<DeltaTemplateClass<int> >(aux, weapons_name);	// NAME 2 builder
+	DeltaTemplate<int> *future_weapons = Unknown_Find_Set_Field<DeltaTemplate<int> >(aux, weapons_name);	// NAME 2 builder
 
 	FAIL_IF(!future_weapons) return;
 	int future_weapon_count = future_weapons->Value;
 	AuxDataName devices_name("Inventory.FutureDevices");
-	DeltaTemplateClass<int> *future_devices = Unknown_Find_Set_Field<DeltaTemplateClass<int> >(aux, devices_name);	// NAME 2 builder
+	DeltaTemplate<int> *future_devices = Unknown_Find_Set_Field<DeltaTemplate<int> >(aux, devices_name);	// NAME 2 builder
 	FAIL_IF(!future_devices) return;
 	int future_device_count = future_devices->Value;
 
@@ -454,7 +454,7 @@ void UIPdaEquipClass::Load_Mounts()
 	DeltaContainer *aux = (DeltaContainer *)ship->AuxData;
 	if (!aux) return;
 	AuxDataName mounts_name("Inventory.Mounts");
-	DeltaArrayClass<InvSlotStruct> *mounts = Unknown_Find_Set_Field<DeltaArrayClass<InvSlotStruct> >(aux, mounts_name);	// NAME 2 builder
+	DeltaArray<InvSlotStruct> *mounts = Unknown_Find_Set_Field<DeltaArray<InvSlotStruct> >(aux, mounts_name);	// NAME 2 builder
 	if (!mounts) return;
 	int count = mounts->Children.size();
 	for (int i = 0; i < count; i++) {

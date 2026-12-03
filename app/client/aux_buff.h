@@ -25,7 +25,7 @@
 #if !defined(AUX_ROOTS_ALL)
 inline
 #endif
-DeltaElementClass::DeltaElementClass(const char *name) :
+DeltaBuffElementContainer::DeltaBuffElementContainer(const char *name) :  // NAME 5 thunk A [name 2]
 	DeltaContainer(name),
 	SourceEntity("SourceEntity", ""),
 	SourceObject("SourceObject", ""),

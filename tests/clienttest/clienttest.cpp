@@ -323,7 +323,7 @@ static FakeModelStruct Fake_Model;
 static FakeModelStruct Track_Model;
 
 static char Fake_Aux[0x4000];		// the aux data co.cpp's accessors read (zeros but the table, below): every object's root
-static char Fake_Player_Root[0x10];	// SpaceClientClass +0x12C0 (Init's DeltaPlayerClass: AUX_DATA 27 with game id 0)
+static char Fake_Player_Root[0x10];	// SpaceClientClass +0x12C0 (Init's PlayerAuxDataClass: AUX_DATA 27 with game id 0)
 static char Fake_Player_Var_Root[0x10];	// SpaceClientClass +0x12C4's entry 0 (Init's player-variable root: PLAYER_VAR_AUX_DATA 28)
 // the fake aux data's table: slot +0x20 (8, no argument) is the age step, +0x04 (1) the deleting destructor
 // (~ClientObjectClass deletes its root: one argument, popped; the root is shared, so nothing is freed)
@@ -2171,7 +2171,7 @@ int main(int argc, char **argv)
 	static char fake_mouse[0x40];
 	client->Mouse = (LoginUnknown18Class *)fake_mouse;
 	*(void **)&main_view.Unknown04[0x34 - 0x04] = Switch_Main_34;
-	client->AuxData = (DeltaPlayerClass *)Fake_Player_Root;	// Init's roots (sclient.cpp 0x7518A0, not run)
+	client->AuxData = (PlayerAuxDataClass *)Fake_Player_Root;	// Init's roots (sclient.cpp 0x7518A0, not run)
 	client->PlayerVarAuxData[0] = (SClientUnknown12C4Class *)Fake_Player_Var_Root;
 	Check(client->As_Space_Client() == client, "SClient's slot +0x18 returns the client");
 	// the asset manager (after the SpaceClientClass, whose constructor runs as before without one)

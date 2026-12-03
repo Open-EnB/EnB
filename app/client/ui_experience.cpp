@@ -198,21 +198,21 @@ void ExperienceBarsClass::Unknown_10()
 	DeltaContainer *aux = (DeltaContainer *)sclient->AuxData;
 	char text[32];
 	if (CombatBar->Exists) {
-		DeltaTemplateClass<float> *field = Unknown_Find_Set_Field_By_String<DeltaTemplateClass<float> >(aux, "RPGInfo.CombatExp");	// NAME 2 builder
+		DeltaTemplate<float> *field = Unknown_Find_Set_Field_By_String<DeltaTemplate<float> >(aux, "RPGInfo.CombatExp");	// NAME 2 builder
 		float value = field ? field->Value : 0.0f;
 		CombatBar->Set_Value(value);
 		_snprintf(text, sizeof(text), "Progress: %1.2f%%", value * 100.0f);
 		CombatBar->Set_Unknown14(text);
 	}
 	if (TradeBar->Exists) {
-		AuxDataName name("RPGInfo.TradeExp"); DeltaTemplateClass<float> *field = Unknown_Find_Set_Field<DeltaTemplateClass<float> >(aux, name);
+		AuxDataName name("RPGInfo.TradeExp"); DeltaTemplate<float> *field = Unknown_Find_Set_Field<DeltaTemplate<float> >(aux, name);  // NAME 2 builder [name, field]
 		float value = field ? field->Value : 0.0f;
 		TradeBar->Set_Value(value);
 		_snprintf(text, sizeof(text), "Progress: %1.2f%%", value * 100.0f);
 		TradeBar->Set_Unknown14(text);
 	}
 	if (ExploreBar->Exists) {
-		AuxDataName name("RPGInfo.ExploreExp"); DeltaTemplateClass<float> *field = Unknown_Find_Set_Field<DeltaTemplateClass<float> >(aux, name);
+		AuxDataName name("RPGInfo.ExploreExp"); DeltaTemplate<float> *field = Unknown_Find_Set_Field<DeltaTemplate<float> >(aux, name);  // NAME 2 builder [name, field]
 		float value = field ? field->Value : 0.0f;
 		ExploreBar->Set_Value(value);
 		_snprintf(text, sizeof(text), "Progress: %1.2f%%", value * 100.0f);

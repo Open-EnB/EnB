@@ -95,7 +95,7 @@ class HotKeysInterfaceClass;			// NAME 2 d24: class-from-file (D24) for ui_hot_k
 class SpaceTalkTreeInterface;		// NAME 2 d24: class-from-file (D24) for ui_talkt_space.cpp (constructor 0x64F310, 0x184 bytes)
 class GalaxyMapClient;		// NAME 2 d24: class-from-file (D24) for galaxy_map_client.cpp (constructor 0x7A4830, 0xCC bytes)
 class TargetSelectClass;			// NAME 2: the asserts' 'targeting' (mainview.cpp, ui_mfd.cpp, ui_group.cpp); constructor 0x7C6120, 0x14 bytes
-class DeltaPlayerClass;
+class PlayerAuxDataClass;
 class SClientUnknown12C4Class;	// NAME 1: neutral (D10): the elements of SpaceClientClass +0x12C4
 class DecalLibraryClass;	// NAME 1: neutral (D10): 0xB8 bytes, destructor 0x618A50; decal.cpp's 0x75BE00 loads the decal INIs into it
 class EnvMapManagerClass;	// NAME 2 d24: by convention (D24) from the client's env_map_manager.cpp: 0x24 bytes, an INIClass at +0x14; env_map_manager.cpp's 0x760360 loads 'envmaps.ini' into it
@@ -998,8 +998,8 @@ public:
 	// +0x12B4: Unknown12B0's high half
 	RefCountClass *Unknown12B8;							// +0x12B8 (0x74C370: released, set, referenced)
 	SClientUnknown12BCClass *Unknown12BC;				// +0x12BC (Shutdown deletes it)
-	DeltaPlayerClass *AuxData;							// +0x12C0 (0x7518A0's G_ASSERT '!AuxData' before its new; AUX_DATA 27 decodes into it)  // NAME 2 builder: the assert's name
-	VectorClass<SClientUnknown12C4Class *> PlayerVarAuxData;	// +0x12C4 vtable 0xB032BC, one entry (NULL; 0x7518A0 sets it to a new DeltaHullClass)  // NAME 2 builder: 0x7518A0's assert '!PlayerVarAuxData[lp]'
+	PlayerAuxDataClass *AuxData;							// +0x12C0 (0x7518A0's G_ASSERT '!AuxData' before its new; AUX_DATA 27 decodes into it)  // NAME 2 builder: the assert's name
+	VectorClass<SClientUnknown12C4Class *> PlayerVarAuxData;	// +0x12C4 vtable 0xB032BC, one entry (NULL; 0x7518A0 sets it to a new HullPreviewAuxDataClass)  // NAME 2 builder: 0x7518A0's assert '!PlayerVarAuxData[lp]'
 	int Unknown12D4;									// +0x12D4
 	TicketClass Ticket;									// +0x12D8 NAME 1: ClientTaskClass::Init copies the ticket here
 	bool Unknown1320;									// +0x1320 (true)

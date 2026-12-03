@@ -253,7 +253,7 @@ void AttributesPanelClass::Unknown_547570()
 }
 
 // @0x547730
-int AttributesPanelClass::Set_Level_Text(DeltaTemplateClass<int> *field, const char *style)
+int AttributesPanelClass::Set_Level_Text(DeltaTemplate<int> *field, const char *style)
 {
 	int value = field ? field->Value : -1;
 	char text[256];
@@ -268,39 +268,39 @@ void AttributesPanelClass::Update_Levels(bool all)
 {
 	DeltaContainer *aux = (DeltaContainer *)Client->As_Space_Client()->AuxData;
 	bool changed = false;
-	DeltaTemplateClass<int> *field;
+	DeltaTemplate<int> *field;  // NAME 2 builder
 	if (all) {
-		field = Unknown_Find_Valid<DeltaTemplateClass<int> >(aux, "RPGInfo.CombatLevel");
+		field = Unknown_Find_Valid<DeltaTemplate<int> >(aux, "RPGInfo.CombatLevel");
 	} else {
-		field = Unknown_Find_Changed<DeltaTemplateClass<int> >(aux, "RPGInfo.CombatLevel");
+		field = Unknown_Find_Changed<DeltaTemplate<int> >(aux, "RPGInfo.CombatLevel");
 	}
 	if (field || all) {
 		Set_Level_Text(field, "Combat_val");
 		changed = true;
 	}
 	if (all) {
-		field = Unknown_Find_Valid<DeltaTemplateClass<int> >(aux, "RPGInfo.TradeLevel");
+		field = Unknown_Find_Valid<DeltaTemplate<int> >(aux, "RPGInfo.TradeLevel");
 	} else {
-		field = Unknown_Find_Changed<DeltaTemplateClass<int> >(aux, "RPGInfo.TradeLevel");
+		field = Unknown_Find_Changed<DeltaTemplate<int> >(aux, "RPGInfo.TradeLevel");
 	}
 	if (field || all) {
 		Set_Level_Text(field, "Trade_val");
 		changed = true;
 	}
 	if (all) {
-		field = Unknown_Find_Valid<DeltaTemplateClass<int> >(aux, "RPGInfo.ExploreLevel");
+		field = Unknown_Find_Valid<DeltaTemplate<int> >(aux, "RPGInfo.ExploreLevel");
 	} else {
-		field = Unknown_Find_Changed<DeltaTemplateClass<int> >(aux, "RPGInfo.ExploreLevel");
+		field = Unknown_Find_Changed<DeltaTemplate<int> >(aux, "RPGInfo.ExploreLevel");
 	}
 	if (field || all) {
 		Set_Level_Text(field, "Exploration_val");
 		changed = true;
 	}
 	if (changed || all) {
-		int level = Unknown_Find_Valid<DeltaTemplateClass<int> >(aux, "RPGInfo.CombatLevel")->Value;
-		level += Unknown_Find_Valid<DeltaTemplateClass<int> >(aux, "RPGInfo.TradeLevel")->Value;
+		int level = Unknown_Find_Valid<DeltaTemplate<int> >(aux, "RPGInfo.CombatLevel")->Value;  // NAME 2 builder
+		level += Unknown_Find_Valid<DeltaTemplate<int> >(aux, "RPGInfo.TradeLevel")->Value;
 		char text[32];
-		_snprintf(text, sizeof(text), "Level: %d", Unknown_Find_Valid<DeltaTemplateClass<int> >(aux, "RPGInfo.ExploreLevel")->Value + level);
+		_snprintf(text, sizeof(text), "Level: %d", Unknown_Find_Valid<DeltaTemplate<int> >(aux, "RPGInfo.ExploreLevel")->Value + level);
 		LevelFont->Change_Text(text, 0);
 	}
 	if (Experience) {
@@ -318,11 +318,11 @@ void AttributesPanelClass::Update_Credits(bool all)
 {
 	DeltaContainer *aux = (DeltaContainer *)Client->As_Space_Client()->AuxData;
 	MoneyType money;	// NAME 2 builder
-	DeltaTemplateClass<MoneyType> *field;	// NAME 2 builder
+	DeltaTemplate<MoneyType> *field;	// NAME 2 builder
 	if (all) {
-		field = Unknown_Find_Set<DeltaTemplateClass<MoneyType> >(aux, "Money");
+		field = Unknown_Find_Set<DeltaTemplate<MoneyType> >(aux, "Money");
 	} else {
-		field = Unknown_Find_Changed<DeltaTemplateClass<MoneyType> >(aux, "Money");
+		field = Unknown_Find_Changed<DeltaTemplate<MoneyType> >(aux, "Money");
 		if (!field) return;
 	}
 	if (field) {
@@ -397,11 +397,11 @@ void AttributesPanelClass::Update_Rank(bool all)
 void AttributesPanelClass::Update_XP_Debt(bool all)
 {
 	DeltaContainer *aux = (DeltaContainer *)Get_Client()->As_Space_Client()->AuxData;	// NAME 2 builder: the space client's aux data root
-	DeltaTemplateClass<int> *debt;
+	DeltaTemplate<int> *debt;  // NAME 2 builder
 	if (all) {
-		debt = Unknown_Find_Set_Layer<DeltaTemplateClass<int> >(aux, "XPDebt");
+		debt = Unknown_Find_Set_Layer<DeltaTemplate<int> >(aux, "XPDebt");
 	} else {
-		debt = Unknown_Find_Changed<DeltaTemplateClass<int> >(aux, "XPDebt");
+		debt = Unknown_Find_Changed<DeltaTemplate<int> >(aux, "XPDebt");
 		if (!debt) return;
 	}
 	char text[64];

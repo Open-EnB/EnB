@@ -96,21 +96,21 @@ void CameraEffectsClass::Unknown_34()
 	if (client && client->Get_Ship()) {
 		DeltaContainer *aux = (DeltaContainer *)client->Get_Ship()->AuxData;
 		if (aux) {
-			DeltaTemplateClass<float> *field = Unknown_Find_Changed_Field_By_String<DeltaTemplateClass<float> >(aux, "Shake.ForceX");	// NAME 2 builder: the Shake.Force* / Shake.Damage field (auxdata.h's finds by string)
+			DeltaTemplate<float> *field = Unknown_Find_Changed_Field_By_String<DeltaTemplate<float> >(aux, "Shake.ForceX");	// NAME 2 builder: the Shake.Force* / Shake.Damage field (auxdata.h's finds by string)
 			if (field) {
 				Vector3 force;
 				force.X = field->Value;
 				force.Y = 0.0f;
 				force.Z = 0.0f;
-				field = Unknown_Find_Set_Field_By_String<DeltaTemplateClass<float> >(aux, "Shake.ForceY");
+				field = Unknown_Find_Set_Field_By_String<DeltaTemplate<float> >(aux, "Shake.ForceY");
 				if (field) force.Y = field->Value;
-				field = Unknown_Find_Set_Field_By_String<DeltaTemplateClass<float> >(aux, "Shake.ForceZ");
+				field = Unknown_Find_Set_Field_By_String<DeltaTemplate<float> >(aux, "Shake.ForceZ");
 				if (field) force.Z = field->Value;
 				if (force.Y + force.X + force.Z != 0.0) {
 					new UnknownAFFE64Class(this, force);
 				}
 			}
-			field = Unknown_Find_Changed_Field_By_String<DeltaTemplateClass<float> >(aux, "Shake.Damage");
+			field = Unknown_Find_Changed_Field_By_String<DeltaTemplate<float> >(aux, "Shake.Damage");
 			if (field) {
 				float damage = field->Value;
 				new UnknownAFFE84Class(this, damage);
@@ -285,7 +285,7 @@ UnknownAFFE64Class::UnknownAFFE64Class(CameraEffectsClass *owner, const Vector3 
 // 0x6E37F0
 UnknownAFFE84Class::UnknownAFFE84Class(CameraEffectsClass *owner, float damage) : CameraEffectClass(owner)
 {
-	Unknown_Find_Field<DeltaTemplateClass<float> >(NULL, *(AuxDataName *)this); Unknown_Find_Field<DeltaTemplateClass<float> >(NULL, *(AuxDataName *)this);	// dead finds (D130; not the client's): they spend VC6's inline budget, so the two finds' casts stay out of line as the client's (with one, 0x6E37F0 is not exact)
+	Unknown_Find_Field<DeltaTemplate<float> >(NULL, *(AuxDataName *)this); Unknown_Find_Field<DeltaTemplate<float> >(NULL, *(AuxDataName *)this);	// dead finds (D130; not the client's): they spend VC6's inline budget, so the two finds' casts stay out of line as the client's (with one, 0x6E37F0 is not exact)
 	if (damage <= 0.0f) {
 		Unknown0C.Set_Value(0.0f, true);
 		return;
@@ -300,7 +300,7 @@ UnknownAFFE84Class::UnknownAFFE84Class(CameraEffectsClass *owner, float damage) 
 		return;
 	}
 	AuxDataName max_name("MaxShieldPower");
-	DeltaTemplateClass<float> *max_power = Unknown_Find_Set_Field<DeltaTemplateClass<float> >(aux, max_name);	// NAME 2 builder: the 'MaxShieldPower' field
+	DeltaTemplate<float> *max_power = Unknown_Find_Set_Field<DeltaTemplate<float> >(aux, max_name);	// NAME 2 builder: the 'MaxShieldPower' field
 	AuxDataName percent_name("ShieldPercent");
 	DeltaInterpolator *percent = Unknown_Find_Set_Field<DeltaInterpolator>(aux, percent_name);	// NAME 2 builder: the 'ShieldPercent' field
 	float power;

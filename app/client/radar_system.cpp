@@ -100,7 +100,7 @@ void RadarSystemClass::Unknown_7BCA70(GutterRadarClass *gutter, StarmapPIPClass 
 
 
 	FAIL_IF(!avatar) return;
-	DeltaTemplateClass<int> *range = Unknown_Find_Set_Field<DeltaTemplateClass<int> >((DeltaContainer *)avatar->AuxData, "ScanRange");	// NAME 2 builder: the 'ScanRange' field
+	DeltaTemplate<int> *range = Unknown_Find_Set_Field<DeltaTemplate<int> >((DeltaContainer *)avatar->AuxData, "ScanRange");	// NAME 2 builder: the 'ScanRange' field
 	if (range) {
 		ScanRange = (float)range->Value;
 	} else {

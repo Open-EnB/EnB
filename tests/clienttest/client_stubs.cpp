@@ -161,7 +161,7 @@ void Unknown_Debug_Printf(const char *, ...) {}	// 0x509DC0 (app\dbgmgr\dbgmgr.c
 // the bool field's type global (client 0xC416AC; app.lib has it in aux_roots.obj, which the harness
 // doesn't link)
 #include "..\..\..\app\client\aux_roots.h"
-template<> int DeltaTemplateClass<bool>::UnknownGlobal = 0;
+template<> int DeltaTemplate<bool>::UnknownGlobal = 0;
 // (co.cpp's constructor asks the factory 0x6F6000 for its aux root: clienttest.cpp's stand-in hands out the harness's)
 
 // ------------------------------------------------------------------------- extrap.cpp's state nodes (postate.cpp's)

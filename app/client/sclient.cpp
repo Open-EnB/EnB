@@ -1232,13 +1232,13 @@ void SpaceClientClass::Process_AI()	// NAME 5 string: WWPROFILE "SClient::Proces
 #include "aux_ship_player.h"			// (after auxdata.h: its Type_Name(int) for kv_pair.h, C2665 without)
 
 #include "..\packets\pkuitrigger.h"						// UiTriggerPacketClass (UI_TRIGGER 101): 0x744560 (defined here, after auxdata.h: Unknown_Find_Field)
-// 0x744560: the client calls UnknownRTTIClass<DeltaTemplateClass<int> >::Cast out of line in auxdata.h's Unknown_Find_Field, reached through its set find Unknown_Find_Set_Field (exact with two to four dead reads after it; twelve over the plain find)
+// 0x744560: the client calls UnknownRTTIClass<DeltaTemplate<int> >::Cast out of line in auxdata.h's Unknown_Find_Field, reached through its set find Unknown_Find_Set_Field (exact with two to four dead reads after it; twelve over the plain find)
 // 0x744560 (ui_cpit.cpp: 11 when the hulk is let in, 12 when it goes): a UI_TRIGGER packet with the avatar's id
 // when the player's ClientSendUITriggers field is set and positive
 void SpaceClientClass::Unknown_744560(int arg)	// NAME 1 neutral: a placeholder kept (sclient.h's; moved to the client's order only)
 {
 	AuxDataName name("ClientSendUITriggers");	// NAME 2 builder: the aux-data field's name it finds
-	DeltaTemplateClass<int> *t = Unknown_Find_Set_Field<DeltaTemplateClass<int> >((DeltaContainer *)AuxData, name);	// NAME 1 neutral: the ClientSendUITriggers field (a filler name)
+	DeltaTemplate<int> *t = Unknown_Find_Set_Field<DeltaTemplate<int> >((DeltaContainer *)AuxData, name);	// NAME 1 neutral: the ClientSendUITriggers field (a filler name)
 	if (t && t->Value > 0) {
 		Send_Packet(&UITriggerPacketClass(Get_Avatar_ID(), arg));
 	}	Get_Avatar_ID();Get_Avatar_ID();	// device (D302): dead-read x2, holds 0x744560
@@ -4150,7 +4150,7 @@ template<class C> inline C *Unknown_Find_Valid(DeltaContainer *root, const AuxDa
 // (the changed find: auxdata.h's Unknown_Find_Changed_Field_By_Name; was this file's Unknown_Find_Changed, the same code)
 // 0x74BFB0's dead reads (D272): each AuxDataName a named block local (the client takes its address by lea), the type through an int & layer, the avatar id a named local in the desc layer; one dead size() after the desc layer and two in it after its find put the MusicID find's Cast 0x531590 and the conversions out of line as the client, with MusicID found and tested (Is_Changed) through Unknown_Find_Changed (KD: the test open after the find sent the level finds out of line; with the helper 1+2 or 2+1 reads exact, 1+1, 0+n not); attempts.py show 0x74BFB0
 // 0x74BFB0 (0x744690, after the listener: every frame): MusicManagerClass::Update's type, level, race and theme race, then the aux data's MusicID
-static inline int Unknown_Field_Value(DeltaContainer *root, const AuxDataName &name) { return(Unknown_Find_Valid<DeltaTemplateClass<int> >(root, name)->Value); }	// NAME 1 neutral [root 2, name 2]: neutral (D10)	// device (D302): invented layer, holds 0x74BFB0 (the valid / set find at the sites: res 33, 59 without the dead reads, D2)
+static inline int Unknown_Field_Value(DeltaContainer *root, const AuxDataName &name) { return(Unknown_Find_Valid<DeltaTemplate<int> >(root, name)->Value); }	// NAME 1 neutral [root 2, name 2]: neutral (D10)	// device (D302): invented layer, holds 0x74BFB0 (the valid / set find at the sites: res 33, 59 without the dead reads, D2)
 // 0x74BFB0's layers (the client calls the conversions 0x755BD0, the first Find_Field and the Casts out of line)
 static inline void Unknown_Music_Type(SpaceClientClass *client, int &type, int &theme_race)	// NAME 1 neutral [client 2, type 2, theme_race 2]: neutral (D10)	// device (D302): invented layer, holds 0x74BFB0 (the tests in the body: res 24, D2)
 {
@@ -4185,7 +4185,7 @@ void SpaceClientClass::Unknown_74BFB0()
 	{ AuxDataName name("RPGInfo.TradeLevel"); level += Unknown_Field_Value((DeltaContainer *)AuxData, name); }
 	{ AuxDataName name("RPGInfo.ExploreLevel"); level += Unknown_Field_Value((DeltaContainer *)AuxData, name); }
 	MusicManager->Update(type, level, race, theme_race);
-	DeltaTemplateClass<int> *music; { AuxDataName name("MusicID"); music = Unknown_Find_Changed_Field_By_Name<DeltaTemplateClass<int> >((DeltaContainer *)AuxData, name); }	// NAME 2 builder [music 2, name 2]
+	DeltaTemplate<int> *music; { AuxDataName name("MusicID"); music = Unknown_Find_Changed_Field_By_Name<DeltaTemplate<int> >((DeltaContainer *)AuxData, name); }	// NAME 2 builder [music 2, name 2]
 	if (music) {
 		MusicManager->Play_Music(music->Value);
 	}
@@ -4472,11 +4472,11 @@ void Unknown_74CA90(const char *filename)
 		Unknown_BE7D80.push_back(record);
 	}
 }
-#include "aux_roots_send.h"			// DeltaHullClass (0x7518A0)
+#include "aux_roots_send.h"			// HullPreviewAuxDataClass (0x7518A0)
 // 0x74D570 (the player is in a group: one of GroupInfo.Members' first five has a name)
 bool SpaceClientClass::Is_In_Group()
 {
-	AuxDataName name("GroupInfo"); DeltaGroupInfoClass *group = (DeltaGroupInfoClass *)Unknown_Find_Set_Field<DeltaContainer>(AuxData, name);	// NAME 2 builder [name, group]: the GroupInfo field's name and the set field
+	AuxDataName name("GroupInfo"); DeltaGroupContainer *group = (DeltaGroupContainer *)Unknown_Find_Set_Field<DeltaContainer>(AuxData, name);	// NAME 2 builder [name, group]: the GroupInfo field's name and the set field
 	if (group) {
 		for (int i = 0; i < 5; i++) {
 			const char *name = ((DeltaGroupMember *)group->Members.Children[i])->Name.String;
@@ -4489,7 +4489,7 @@ bool SpaceClientClass::Is_In_Group()
 // 0x74D690 (the player leads its group: GroupInfo.IsGroupLeader)
 bool SpaceClientClass::Is_Group_Leader()
 {
-	AuxDataName name("GroupInfo"); DeltaGroupInfoClass *group = (DeltaGroupInfoClass *)Unknown_Find_Set_Field<DeltaContainer>(AuxData, name);	// NAME 2 builder [name, group]: the GroupInfo field's name and the set field
+	AuxDataName name("GroupInfo"); DeltaGroupContainer *group = (DeltaGroupContainer *)Unknown_Find_Set_Field<DeltaContainer>(AuxData, name);	// NAME 2 builder [name, group]: the GroupInfo field's name and the set field
 	return(group && group->IsGroupLeader.Value);
 }
 
@@ -5233,7 +5233,7 @@ bool SpaceClientClass::Unknown_750B60()
 {
 	ClientObjectClass *avatar = Get_Avatar();
 	if (avatar && avatar->AuxData) {
-		AuxDataName name("IsIncapacitated"); DeltaTemplateClass<bool> *t = Unknown_Find_Set_Field<DeltaTemplateClass<bool> >((DeltaContainer *)avatar->AuxData, name);	// NAME 2 builder [name, t]: the IsIncapacitated field's name and the set field
+		AuxDataName name("IsIncapacitated"); DeltaTemplate<bool> *t = Unknown_Find_Set_Field<DeltaTemplate<bool> >((DeltaContainer *)avatar->AuxData, name);	// NAME 2 builder [name, t]: the IsIncapacitated field's name and the set field
 		if (t) return(t->Value);
 	}
 	return(false);
@@ -5457,14 +5457,14 @@ void SpaceClientClass::Unknown_751850(std::vector<GuildRankNameStruct> &ranks)
 void SpaceClientClass::Unknown_7518A0()
 {
 	G_ASSERT(!AuxData);
-	AuxData = new DeltaPlayerClass;
+	AuxData = new PlayerAuxDataClass;
 	for (int lp = 0; lp < 1; lp++) {
 		switch (lp) {
 			case 0:
 				// the element type is cpacket.cpp's stand-in for the root (SClientUnknown12C4Class, an
 				// UnknownSendRootClass); the client's is the Hull root (aux_roots.h)
 				G_ASSERT(!PlayerVarAuxData[lp]);
-				PlayerVarAuxData[lp] = (SClientUnknown12C4Class *)new DeltaHullClass(AvatarID);
+				PlayerVarAuxData[lp] = (SClientUnknown12C4Class *)new HullPreviewAuxDataClass(AvatarID);
 				break;
 			default:
 				G_ASSERT(false);
@@ -5479,7 +5479,7 @@ void SpaceClientClass::Unknown_7555B0()
 	delete AuxData;
 	AuxData = NULL;
 	if (PlayerVarAuxData[0]) {
-		delete (DeltaHullClass *)PlayerVarAuxData[0];
+		delete (HullPreviewAuxDataClass *)PlayerVarAuxData[0];
 		PlayerVarAuxData[0] = NULL;
 	}
 }
@@ -5498,11 +5498,11 @@ template<class T> inline void Unknown_Copy_Root(T *to, T *from)	// NAME 1: neutr
 // 0x755600 (0x745750: SERVER_HANDOFF 58): the roots back to their defaults: a new root's encoding decoded into each
 void SpaceClientClass::Unknown_755600()
 {
-	DeltaPlayerClass *player = new DeltaPlayerClass;
+	PlayerAuxDataClass *player = new PlayerAuxDataClass;  // NAME 2 builder
 	Unknown_Copy_Root(AuxData, player);
 	delete player;
-	DeltaHullClass *hull = new DeltaHullClass(AvatarID);
-	Unknown_Copy_Root((DeltaHullClass *)PlayerVarAuxData[0], hull);
+	HullPreviewAuxDataClass *hull = new HullPreviewAuxDataClass(AvatarID);  // NAME 2 builder
+	Unknown_Copy_Root((HullPreviewAuxDataClass *)PlayerVarAuxData[0], hull);
 	delete hull;
 }
 

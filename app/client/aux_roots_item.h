@@ -15,18 +15,18 @@
 #include "aux_roots_types.h"
 
 // vtable 0xB0111C (e.g. Ship.Inventory.Cargo.N)
-// NAME 2 net7: Net-7 AuxItem confirmed by structure (C# fields = ours (same names, same order); Net-7 Construct 10 children = ours); C# Item
-class DeltaItemClass : public DeltaContainer
+// NAME 5 thunk A: binary.md 5.11; before the rename NAME 2 net7: Net-7 AuxItem confirmed by structure (C# fields = ours (same names, same order); Net-7 Construct 10 children = ours); C# Item
+class DeltaItemContainer : public DeltaContainer
 {
 public:
-	DeltaItemClass(const char *name);	// 0x6FA150
+	DeltaItemContainer(const char *name);	// 0x6FA150  // NAME 5 thunk A [name 2]
 
-	DeltaTemplateClass<int> ItemTemplateID;	// +0x9C
-	DeltaTemplateClass<int> StackCount;	// +0x124
-	DeltaTemplateClass<MoneyType> Price;	// +0x1B0  // NAME 5 string: the aux tree's field name
-	DeltaTemplateClass<float> AveCost;	// +0x240
-	DeltaTemplateClass<float> Structure;	// +0x2C8
-	DeltaTemplateClass<float> Quality;	// +0x350
+	DeltaTemplate<int> ItemTemplateID;	// +0x9C  // NAME 5 string: the aux tree's field name
+	DeltaTemplate<int> StackCount;	// +0x124  // NAME 5 string: the aux tree's field name
+	DeltaTemplate<MoneyType> Price;	// +0x1B0  // NAME 5 string: the aux tree's field name
+	DeltaTemplate<float> AveCost;	// +0x240  // NAME 5 string: the aux tree's field name
+	DeltaTemplate<float> Structure;	// +0x2C8  // NAME 5 string: the aux tree's field name
+	DeltaTemplate<float> Quality;	// +0x350  // NAME 5 string: the aux tree's field name
 	DeltaString InstanceInfo;	// +0x3D8  // NAME 5 string: the aux tree's field name
 	DeltaString InstanceActivatedEffectInfo;	// +0x460  // NAME 5 string: the aux tree's field name
 	DeltaString InstanceEquipEffectInfo;	// +0x4E8  // NAME 5 string: the aux tree's field name
@@ -34,12 +34,12 @@ public:
 };
 
 // vtable 0xB01790 (e.g. Ship.Inventory.Equipped.N.Effects)
-// NAME 2 net7: Net-7 AuxEffect confirmed by structure (C# fields = ours (same names, same order); Net-7 Construct 4 children = ours); C# ItemEffects
-class DeltaEffectClass : public DeltaContainer
+// NAME 5 thunk A: binary.md 5.11; before the rename NAME 2 net7: Net-7 AuxEffect confirmed by structure (C# fields = ours (same names, same order); Net-7 Construct 4 children = ours); C# ItemEffects
+class DeltaItemEffectContainer : public DeltaContainer
 {
 public:
 #if defined(AUX_ROOTS_ALL) || defined(AUX_CTORS_ITEM)
-	DeltaEffectClass(const char *name) :
+	DeltaItemEffectContainer(const char *name) :  // NAME 5 thunk A [name 2]
 		DeltaContainer(name),
 		Range("Range"),
 		Usage("Usage"),
@@ -52,23 +52,23 @@ public:
 		Add(&Validity);
 	}
 #else
-	DeltaEffectClass(const char *name);
+	DeltaItemEffectContainer(const char *name);  // NAME 5 thunk A [name 2]
 #endif
 
-	DeltaTemplateClass<float> Range;	// +0x9C
-	DeltaTemplateClass<EffectGeneratorUsageBF> Usage;	// +0x124
-	DeltaTemplateClass<TargetGeneratorSummaryBF> Targets;	// +0x1AC
-	DeltaTemplateClass<GameActionValidityBitFlag> Validity;	// +0x234
+	DeltaTemplate<float> Range;	// +0x9C  // NAME 5 string: the aux tree's field name
+	DeltaTemplate<EffectGeneratorUsageBF> Usage;	// +0x124  // NAME 5 string: the aux tree's field name
+	DeltaTemplate<TargetGeneratorSummaryBF> Targets;	// +0x1AC  // NAME 5 string: the aux tree's field name
+	DeltaTemplate<GameActionValidityBitFlag> Validity;	// +0x234  // NAME 5 string: the aux tree's field name
 };
 
 // vtable 0xB01734 (e.g. Ship.Inventory.Equipped.N)
 // NAME 2 net7: Net-7 AuxEquipItem confirmed by structure (C# fields differ (4 vs 14); Net-7 Construct 14 children = ours); C# EquippedItem
-class DeltaEquipItemClass : public DeltaItemClass
+class DeltaEquipItemClass : public DeltaItemContainer
 {
 public:
 #if defined(AUX_ROOTS_ALL) || defined(AUX_CTORS_ITEM)
 	DeltaEquipItemClass(const char *name) :
-		DeltaItemClass(name),
+		DeltaItemContainer(name),
 		ReadyTime("ReadyTime", 0),
 		TargetRange("TargetRange"),
 		ItemState("ItemState"),
@@ -83,10 +83,10 @@ public:
 	DeltaEquipItemClass(const char *name);
 #endif
 
-	DeltaTemplateClass<DurationClass> ReadyTime;	// +0x5F8
-	DeltaTemplateClass<float> TargetRange;	// +0x688
-	DeltaTemplateClass<ItemStateEnum> ItemState;	// +0x710
-	DeltaEffectClass Effects;	// +0x798
+	DeltaTemplate<DurationClass> ReadyTime;	// +0x5F8  // NAME 5 string: the aux tree's field name
+	DeltaTemplate<float> TargetRange;	// +0x688  // NAME 5 string: the aux tree's field name
+	DeltaTemplate<ItemStateEnum> ItemState;	// +0x710  // NAME 5 string: the aux tree's field name
+	DeltaItemEffectContainer Effects;	// +0x798  // NAME 5 string: the aux tree's field name
 };
 
 #endif //__AUX_ROOTS_ITEM_H

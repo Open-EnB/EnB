@@ -99,7 +99,7 @@ void InvDataPeekClass::Attach(DeltaContainer *root)
 		}
 		if (HasMounts) {
 			AuxDataName mounts_name("Inventory.Mounts");  // NAME 3 agree qwen+sonnet: neutral (D10)
-			Mounts = Unknown_Find_Set_Field<DeltaArrayClass<InvSlotStruct> >(root,
+			Mounts = Unknown_Find_Set_Field<DeltaArray<InvSlotStruct> >(root,
 				mounts_name);
 			G_ASSERT(Mounts);
 		}
@@ -180,7 +180,7 @@ std::string InvDataPeekClass::Get_Equip_Effect_Info(int slot)
 // 0x68A630
 float InvDataPeekClass::Get_Effect_Range(int slot)
 {
-	DeltaEffectClass *di = (DeltaEffectClass *)Get_Field(slot, 13);
+	DeltaItemEffectContainer *di = (DeltaItemEffectContainer *)Get_Field(slot, 13);  // NAME 1 neutral: the field the aux lookup found (named by its type)
 	FAIL_IF(!di) return(0);
 	return(di->Range.Value);
 }
@@ -188,7 +188,7 @@ float InvDataPeekClass::Get_Effect_Range(int slot)
 // 0x68A680
 EffectGeneratorUsageBF InvDataPeekClass::Get_Effect_Usage(int slot)
 {
-	DeltaEffectClass *di = (DeltaEffectClass *)Get_Field(slot, 13);
+	DeltaItemEffectContainer *di = (DeltaItemEffectContainer *)Get_Field(slot, 13);  // NAME 1 neutral: the field the aux lookup found (named by its type)
 	if (!di) return((EffectGeneratorUsageBF)0);
 	return(di->Usage.Value);
 }
@@ -196,7 +196,7 @@ EffectGeneratorUsageBF InvDataPeekClass::Get_Effect_Usage(int slot)
 // 0x68A6B0
 TargetGeneratorSummaryBF InvDataPeekClass::Get_Effect_Targets(int slot)
 {
-	DeltaEffectClass *di = (DeltaEffectClass *)Get_Field(slot, 13);
+	DeltaItemEffectContainer *di = (DeltaItemEffectContainer *)Get_Field(slot, 13);  // NAME 1 neutral: the field the aux lookup found (named by its type)
 	if (!di) return((TargetGeneratorSummaryBF)0);
 	return(di->Targets.Value);
 }
@@ -204,7 +204,7 @@ TargetGeneratorSummaryBF InvDataPeekClass::Get_Effect_Targets(int slot)
 // 0x68A6E0
 GameActionValidityBitFlag InvDataPeekClass::Get_Effect_Validity(int slot)
 {
-	DeltaEffectClass *di = (DeltaEffectClass *)Get_Field(slot, 13);
+	DeltaItemEffectContainer *di = (DeltaItemEffectContainer *)Get_Field(slot, 13);  // NAME 1 neutral: the field the aux lookup found (named by its type)
 	if (!di) return((GameActionValidityBitFlag)256);
 	return(di->Validity.Value);
 }
@@ -242,8 +242,8 @@ DurationClass InvDataPeekClass::Get_Ready_Time(int slot)
 {
 	DeltaItem *d = Get_Field(slot, 5);  // NAME 1 neutral [d]
 	if (d) {
-		if (d->Unknown04 == DeltaTemplateClass<DurationClass>::UnknownGlobal)
-			return(((DeltaTemplateClass<DurationClass> *)d)->Value);
+		if (d->Unknown04 == DeltaTemplate<DurationClass>::UnknownGlobal)
+			return(((DeltaTemplate<DurationClass> *)d)->Value);
 		G_ASSERT(false);
 	}
 	Status = 2;
@@ -422,7 +422,7 @@ void InvDataPeekClass::Update_Fields()
 /*
 **	Notes.
 **	Object 0x689A20-0x68B35F: opened by permstr.h's _PermStringInit (0x689A20), closed by <string>'s initialiser after
-**	Update_Fields. The fourteen field getters read the slot's DeltaItemClass / DeltaEquipItemClass (aux_roots.h) by
+**	Update_Fields. The fourteen field getters read the slot's DeltaItemContainer / DeltaEquipItemClass (aux_roots.h) by
 **	the field's position, found once per Attach by name (Update_Fields); the four string getters are one pattern written
 **	four times (their FAIL_IF texts differ: Get_Builder_Name repeats Get_Instance_Info's), not a template.
 */

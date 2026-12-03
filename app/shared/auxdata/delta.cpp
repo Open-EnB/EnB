@@ -274,7 +274,7 @@ void DeltaContainer::Add(DeltaItem *child)  // NAME 2 builder [child]
 **	(DeltaContainer::UnknownGlobal 0xBE3A74), `mov eax,[0xBE3B44]; mov [g],eax; inc eax; mov [0xBE3B44],eax`,
 **	after the header's _PermStringInit pair and before the constructor 0x4A4D40. delta_money.cpp (0x4A7050),
 **	delta_string.cpp (0x4A78C0) and delta_time.cpp (0x4A8120) number theirs the same way. The template
-**	classes' globals (DeltaTemplateClass<T>, DeltaArrayClass<T>, DeltaItemArrayClass<T>) are numbered the same
+**	classes' globals (DeltaTemplate<T>, DeltaArray<T>, DeltaItemArrayClass<T>) are numbered the same
 **	way in the client, one initialiser per object at its end (0x529580 numbers six), but here every
 **	aux_roots.h includer would number all thirty of them: they stay zero-initialised until the headers are
 **	split as the client's objects see them (XI, 2026-11-17).

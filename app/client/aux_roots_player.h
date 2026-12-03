@@ -86,17 +86,17 @@ public:
 #endif
 
 	DeltaString Name;	// +0x9C  // NAME 5 string: the aux tree's field name
-	DeltaTemplateClass<float> Reaction;	// +0x124
-	DeltaTemplateClass<int> Order;	// +0x1AC
+	DeltaTemplate<float> Reaction;	// +0x124  // NAME 5 string: the aux tree's field name
+	DeltaTemplate<int> Order;	// +0x1AC  // NAME 5 string: the aux tree's field name
 };
 
 // vtable 0xB033BC (e.g. Player.Reputation)
-// NAME 2 net7: Net-7 AuxReputation confirmed by structure (C# fields = ours (same names, same order); Net-7 Construct 2 children = ours); C# PilotReputation
-class DeltaReputationClass : public DeltaContainer
+// NAME 5 thunk A: binary.md 5.11; before the rename NAME 2 net7: Net-7 AuxReputation confirmed by structure (C# fields = ours (same names, same order); Net-7 Construct 2 children = ours); C# PilotReputation
+class DeltaReputationContainer : public DeltaContainer
 {
 public:
 #if defined(AUX_CTORS_FACTION) && !defined(AUX_CTORS_PLAYER)
-	DeltaReputationClass(const char *name) :
+	DeltaReputationContainer(const char *name) :
 		DeltaContainer(name),
 		Faction("Faction", 32),
 		Affiliation("Affiliation", "")
@@ -105,7 +105,7 @@ public:
 		Add(&Affiliation);
 	}
 #else
-	DeltaReputationClass(const char *name);
+	DeltaReputationContainer(const char *name);
 #endif
 
 	DeltaItemArrayClass<DeltaFaction> Faction;	// +0x9C  // NAME 5 string: the aux tree's field name
@@ -146,30 +146,30 @@ public:
 
 
 // vtable 0xB03360, constructor 0x752510
-// NAME 2 d24: the client's root string "Player", Westwood XxxClass (D24); structure = Net-7 AuxPlayerIndex / C# PilotData (C# fields = ours (same names, same order); Net-7 Construct 18 children = ours)
-class DeltaPlayerClass : public UnknownSendRootClass
+// NAME 5 thunk A: binary.md 5.11; before the rename NAME 2 d24: the client's root string "Player", Westwood XxxClass (D24); structure = Net-7 AuxPlayerIndex / C# PilotData (C# fields = ours (same names, same order); Net-7 Construct 18 children = ours)
+class PlayerAuxDataClass : public UnknownSendRootClass
 {
 public:
-	DeltaPlayerClass();
+	PlayerAuxDataClass();
 
-	DeltaTemplateClass<MoneyType> Money;	// +0xB0  // NAME 5 string: the aux tree's field name
-	DeltaTemplateClass<int> XPDebt;	// +0x140
-	DeltaItemArrayClass<DeltaItemClass> SecureInventory;	// +0x1C8
-	DeltaItemArrayClass<DeltaItemClass> VendorInventory;	// +0x264
-	DeltaItemArrayClass<DeltaItemClass> RewardInventory;	// +0x300
-	DeltaItemArrayClass<DeltaItemClass> OverflowInventory;	// +0x39C
-	DeltaRPGInfoClass RPGInfo;	// +0x438
+	DeltaTemplate<MoneyType> Money;	// +0xB0  // NAME 5 string: the aux tree's field name
+	DeltaTemplate<int> XPDebt;	// +0x140  // NAME 5 string: the aux tree's field name
+	DeltaItemArrayClass<DeltaItemContainer> SecureInventory;	// +0x1C8  // NAME 5 string: the aux tree's field name
+	DeltaItemArrayClass<DeltaItemContainer> VendorInventory;	// +0x264  // NAME 5 string: the aux tree's field name
+	DeltaItemArrayClass<DeltaItemContainer> RewardInventory;	// +0x300  // NAME 5 string: the aux tree's field name
+	DeltaItemArrayClass<DeltaItemContainer> OverflowInventory;	// +0x39C  // NAME 5 string: the aux tree's field name
+	DeltaRPGContainer RPGInfo;	// +0x438  // NAME 5 string: the aux tree's field name
 	DeltaString CommunityEventFlags;	// +0xD90  // NAME 5 string: the aux tree's field name
-	DeltaTemplateClass<int> MusicID;	// +0xE18
+	DeltaTemplate<int> MusicID;	// +0xE18  // NAME 5 string: the aux tree's field name
 	DeltaItemArrayClass<DeltaMission> Missions;	// +0xEA0  // NAME 5 string: the aux tree's field name
-	DeltaReputationClass Reputation;	// +0xF3C
-	DeltaTemplateClass<int> PIPAvatarID;	// +0x10FC
+	DeltaReputationContainer Reputation;	// +0xF3C  // NAME 5 string: the aux tree's field name
+	DeltaTemplate<int> PIPAvatarID;	// +0x10FC  // NAME 5 string: the aux tree's field name
 	DeltaString RegistrationStarbase;	// +0x1184  // NAME 5 string: the aux tree's field name
 	DeltaString RegistrationStarbaseSector;	// +0x120C  // NAME 5 string: the aux tree's field name
 	DeltaString SectorName;	// +0x1294  // NAME 5 string: the aux tree's field name
-	DeltaTemplateClass<int> SectorNum;	// +0x131C
-	DeltaTemplateClass<int> ClientSendUITriggers;	// +0x13A4
-	DeltaGroupInfoClass GroupInfo;	// +0x142C
+	DeltaTemplate<int> SectorNum;	// +0x131C  // NAME 5 string: the aux tree's field name
+	DeltaTemplate<int> ClientSendUITriggers;	// +0x13A4  // NAME 5 string: the aux tree's field name
+	DeltaGroupContainer GroupInfo;	// +0x142C  // NAME 5 string: the aux tree's field name
 };
 
 #endif //__AUX_ROOTS_PLAYER_H

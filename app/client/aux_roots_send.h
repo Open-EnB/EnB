@@ -16,9 +16,9 @@
 #include "aux_roots_hull.h"
 
 #if (defined(AUX_ROOTS_ALL) || defined(AUX_CTORS_HULL)) && defined(AUX_CTORS_PLAYER)
-// DeltaHullClass's constructor, out of its class for the player's objects (auxroots.py SEND_OOC)
+// HullPreviewAuxDataClass's constructor, out of its class for the player's objects (auxroots.py SEND_OOC)
 inline
-DeltaHullClass::DeltaHullClass(int unknown) :	// NAME 2 d24 [unknown 1]: the class's (its declaration's tag)
+HullPreviewAuxDataClass::HullPreviewAuxDataClass(int unknown) :	// NAME 2 d24 [unknown 1]: the class's (its declaration's tag)
 	UnknownSendRootClass(unknown, "Hull"),
 	Name("Name", ""),
 	Owner("Owner", ""),
@@ -88,7 +88,7 @@ DeltaSkillAbility::DeltaSkillAbility(const char *name) :	// NAME 5 [name 2]: the
 #if defined(AUX_ROOTS_ALL) || defined(AUX_CTORS_SKILL)
 // Player.RPGInfo (0x752E60)
 inline
-DeltaRPGInfoClass::DeltaRPGInfoClass(const char *name) :	// NAME 2 net7 [name 2]: the class's (its declaration's tag)
+DeltaRPGContainer::DeltaRPGContainer(const char *name) :	// NAME 2 net7 [name 2]: the class's (its declaration's tag)
 	DeltaContainer(name),
 	Race("Race"),
 	Profession("Profession"),
@@ -174,9 +174,9 @@ DeltaMission::DeltaMission(const char *name) :	// NAME 5 [name 2]: the class's (
 #endif
 
 #if defined(AUX_CTORS_FACTION) && defined(AUX_CTORS_PLAYER)
-// DeltaReputationClass's constructor, out of its class for the player's objects (auxroots.py SEND_OOC)
+// DeltaReputationContainer's constructor, out of its class for the player's objects (auxroots.py SEND_OOC)
 inline
-DeltaReputationClass::DeltaReputationClass(const char *name) :	// NAME 2 net7 [name 2]: the class's (its declaration's tag)
+DeltaReputationContainer::DeltaReputationContainer(const char *name) :	// NAME 2 net7 [name 2]: the class's (its declaration's tag)
 	DeltaContainer(name),
 	Faction("Faction", 32),
 	Affiliation("Affiliation", "")
@@ -191,7 +191,7 @@ DeltaReputationClass::DeltaReputationClass(const char *name) :	// NAME 2 net7 [n
 #if defined(AUX_ROOTS_ALL) || defined(AUX_CTORS_PLAYER)
 // Player (0x752510)
 inline
-DeltaPlayerClass::DeltaPlayerClass() :	// NAME 2 d24: the class's (its declaration's tag)
+PlayerAuxDataClass::PlayerAuxDataClass() :	// NAME 2 d24: the class's (its declaration's tag)
 	UnknownSendRootClass(0, "Player"),
 	Money("Money", MoneyType(0)),
 	XPDebt("XPDebt"),

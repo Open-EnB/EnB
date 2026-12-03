@@ -167,7 +167,7 @@ bool RadarSystemDataCacheClass::Is_In_Range()
 	FAIL_IF(!Player) return(false);
 	float range;
 	if ((ClientObject->Type == 37) && ClientObject->AuxData) {
-		range = ((DeltaDecorationClass *)ClientObject->AuxData)->RadarRange.Value;
+		range = ((DecoAuxDataClass *)ClientObject->AuxData)->RadarRange.Value;
 	} else {
 		NavigationDataClass *nav = Get_Navigation_Data();
 		if (!nav || nav->Unknown14) {

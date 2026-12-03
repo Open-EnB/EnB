@@ -37,8 +37,8 @@ public:
 #endif
 
 	DeltaString BoneName;	// +0x9C  // NAME 5 string: the aux tree's field name
-	DeltaTemplateClass<int> Type;	// +0x124
-	DeltaTemplateClass<int> Assets;	// +0x1AC
+	DeltaTemplate<int> Type;	// +0x124  // NAME 5 string: the aux tree's field name
+	DeltaTemplate<int> Assets;	// +0x1AC  // NAME 5 string: the aux tree's field name
 	DeltaString Data;	// +0x234  // NAME 5 string: the aux tree's field name
 };
 
@@ -49,7 +49,7 @@ class DeltaLegoClass : public DeltaContainer
 public:
 	DeltaLegoClass(const char *name);
 
-	DeltaTemplateClass<float> Scale;	// +0x9C
+	DeltaTemplate<float> Scale;	// +0x9C  // NAME 5 string: the aux tree's field name
 	DeltaItemArrayClass<DeltaAttachmentClass> Attachments;	// +0x124
 };
 

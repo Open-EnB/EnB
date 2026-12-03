@@ -156,8 +156,8 @@ void ShipStatsDisplayClass::Unknown_6A34E0(bool on)
 	if (UnknownC8) on = true;
 	DeltaContainer *aux = (DeltaContainer *)ship->AuxData;
 	{
-		DeltaTemplateClass<float> *hull = Unknown_Find_Set_Field_By_String<DeltaTemplateClass<float> >(aux, "HullPoints");	// NAME 2 builder
-		DeltaTemplateClass<float> *max_hull = Unknown_Find_Set_Field_By_String<DeltaTemplateClass<float> >(aux, "MaxHullPoints");	// NAME 2 builder
+		DeltaTemplate<float> *hull = Unknown_Find_Set_Field_By_String<DeltaTemplate<float> >(aux, "HullPoints");	// NAME 2 builder
+		DeltaTemplate<float> *max_hull = Unknown_Find_Set_Field_By_String<DeltaTemplate<float> >(aux, "MaxHullPoints");	// NAME 2 builder
 		if (hull && max_hull && (hull->Is_Changed() || max_hull->Is_Changed() || on) && Fonts[0]) {
 			int hp = (int)hull->Value;
 			int max_hp = (int)max_hull->Value;
@@ -183,10 +183,10 @@ void ShipStatsDisplayClass::Unknown_6A34E0(bool on)
 		if (!field || !*field) continue;
 		name = "BaseStats.";
 		name += field;
-		DeltaTemplateClass<int> *base = Unknown_Find_Set_Field_By_String<DeltaTemplateClass<int> >(aux, name.c_str());	// NAME 2 builder
+		DeltaTemplate<int> *base = Unknown_Find_Set_Field_By_String<DeltaTemplate<int> >(aux, name.c_str());	// NAME 2 builder
 		name = "CurrentStats.";
 		name += field;
-		DeltaTemplateClass<int> *current = Unknown_Find_Set_Field_By_String<DeltaTemplateClass<int> >(aux, name.c_str());	// NAME 2 builder
+		DeltaTemplate<int> *current = Unknown_Find_Set_Field_By_String<DeltaTemplate<int> >(aux, name.c_str());	// NAME 2 builder
 		if (!base || !current || (!on && !base->Is_Changed() && !current->Is_Changed())) continue;
 		int base_value = base->Value;
 		int value = current->Value;

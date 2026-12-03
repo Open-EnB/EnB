@@ -125,8 +125,8 @@ DurationClass SkillDataPeekClass::Get_Last_Activation(int skill)
 {
 	DeltaItem *d = Get_Field(skill, 2);  // NAME 1 neutral [d]
 	if (d) {
-		if (d->Unknown04 == DeltaTemplateClass<DurationClass>::UnknownGlobal)
-			return(((DeltaTemplateClass<DurationClass> *)d)->Value);
+		if (d->Unknown04 == DeltaTemplate<DurationClass>::UnknownGlobal)
+			return(((DeltaTemplate<DurationClass> *)d)->Value);
 		G_ASSERT(false);
 	}
 	Status = 2;
@@ -139,8 +139,8 @@ SkillLevelAvailabilityStruct &SkillDataPeekClass::Get_Availability(int skill)
 	static UnknownEmptyAvailability empty;
 	DeltaItem *d = Get_Field(skill, 3);  // NAME 1 neutral [d]
 	if (d) {
-		if (d->Unknown04 == DeltaTemplateClass<SkillLevelAvailabilityStruct>::UnknownGlobal)
-			return(((DeltaTemplateClass<SkillLevelAvailabilityStruct> *)d)->Value);
+		if (d->Unknown04 == DeltaTemplate<SkillLevelAvailabilityStruct>::UnknownGlobal)
+			return(((DeltaTemplate<SkillLevelAvailabilityStruct> *)d)->Value);
 		G_ASSERT(false);
 	}
 	Status = 2;

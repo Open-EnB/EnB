@@ -4,7 +4,7 @@
 **	Original location: unknown; delta_money.cpp's (e:\build\beta\G\app\shared\auxdata\) is assumed.
 **	// NAME 1 [delta_money.h]: provisional file name (the specialisation's members are delta_money.cpp's)
 **
-**	The money field: delta_template.h's DeltaTemplateClass, specialised for MoneyType. Every member
+**	The money field: delta_template.h's DeltaTemplate, specialised for MoneyType. Every member
 **	is delta_money.cpp's, out of line: the roots call the constructor (0x4A7080) and the destructor
 **	(0x4A7100) and their EH states count the destructor as one that can throw (Player's destructor
 **	0x7551D0 stores state 0 before its call; the Item / EquipItem destructors 0x6FA4C0 / 0x702750 call
@@ -21,11 +21,11 @@
 #include "delta_template.h"
 #include "..\money.h"
 
-template<> class DeltaTemplateClass<MoneyType> : public DeltaItem	// NAME 2 builder
+template<> class DeltaTemplate<MoneyType> : public DeltaItem  // NAME 5 thunk A: binary.md 5.11
 {
 public:
-	DeltaTemplateClass(const char *name, const MoneyType &value = MoneyType());	// 0x4A7080	// NAME 2 builder [name 2, value 2]
-	virtual ~DeltaTemplateClass();											// 0x4A7100
+	DeltaTemplate(const char *name, const MoneyType &value = MoneyType());	// 0x4A7080	// NAME 2 builder [name 2, value 2]
+	virtual ~DeltaTemplate();											// 0x4A7100  // NAME 5 thunk A
 
 	virtual void Unknown_00(KVEncoderClass *visitor);					// +0x00
 	virtual bool Read(LinearBuffer &buf, const DurationClass &base);	// +0x2C 0x4A7470
@@ -33,7 +33,7 @@ public:
 
 	void Assign(const MoneyType &value);	// 0x4A7120 (no caller; DeltaString::Assign's form)  // NAME 2 builder [value 2]: describes what it does
 	void Set_Value(const MoneyType &value);	// 0x4A7150  // NAME 2 builder [value 2]: describes what it does
-	DeltaTemplateClass &operator=(const DeltaTemplateClass &that);	// 0x4A71A0 (no caller)
+	DeltaTemplate &operator=(const DeltaTemplate &that);	// 0x4A71A0 (no caller)  // NAME 2 builder [that 2]
 
 	MoneyType Value;	// +0x88 (8-aligned)  // NAME 2: describes what it does
 

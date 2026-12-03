@@ -51,8 +51,8 @@ protected:
 	{
 		DeltaItem *d = Get_Field(skill, field);  // NAME 1 neutral [d]
 		if (d) {
-			if (d->Unknown04 == DeltaTemplateClass<T>::UnknownGlobal) {
-				return(((DeltaTemplateClass<T> *)d)->Value);
+			if (d->Unknown04 == DeltaTemplate<T>::UnknownGlobal) {
+				return(((DeltaTemplate<T> *)d)->Value);
 			}
 
 

@@ -33,7 +33,7 @@ DeltaGroupMember::DeltaGroupMember(const char *name) :
 #if defined(AUX_CTORS_GROUP)
 // Player.GroupInfo (0x7548D0)
 inline
-DeltaGroupInfoClass::DeltaGroupInfoClass(const char *name) :
+DeltaGroupContainer::DeltaGroupContainer(const char *name) :  // NAME 5 thunk A [name 2]
 	DeltaContainer(name),
 	IsGroupLeader("IsGroupLeader"),
 	LookingForGroup("LookingForGroup", true),

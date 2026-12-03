@@ -1105,7 +1105,7 @@ void MainViewClass::Update(CameraClass *camera, bool under)
 
 #include "..\shared\auxdata\auxdata.h"
 #include "..\shared\auxdata\delta_string.h"
-#include "aux_buff.h"			// (Type_Name(int) for DeltaTemplateClass<int>; the buff family: the guard 0x514C40 numbers the Elements array, 0x514C90 its base, as ui_buff.cpp's)
+#include "aux_buff.h"			// (Type_Name(int) for DeltaTemplate<int>; the buff family: the guard 0x514C40 numbers the Elements array, 0x514C90 its base, as ui_buff.cpp's)
 #include "ui_chat_panel.h"	// ChatPanelInterface (SClient +0x127C): the main view's 0x512400 calls 0x563910, reads +0x118
 
 
@@ -1416,10 +1416,10 @@ void MainViewClass::Unknown_512400()
 	ClientObjectClass *avatar = client->Get_Avatar();
 	if (!avatar || !avatar->AuxData) return;
 	AuxDataName target_name("TargetGameID");
-	DeltaTemplateClass<int> *target = Unknown_Find_Set_Field<DeltaTemplateClass<int> >((DeltaContainer *)avatar->AuxData, target_name);
+	DeltaTemplate<int> *target = Unknown_Find_Set_Field<DeltaTemplate<int> >((DeltaContainer *)avatar->AuxData, target_name);  // NAME 2 builder
 	if (!target) return;
 	{AuxDataName set_name("TargetGameID");
-	DeltaTemplateClass<int> *set = Unknown_Find_Field_Layer<DeltaTemplateClass<int> >((DeltaContainer *)avatar->AuxData, set_name);
+	DeltaTemplate<int> *set = Unknown_Find_Field_Layer<DeltaTemplate<int> >((DeltaContainer *)avatar->AuxData, set_name);  // NAME 2 builder
 	if (set && set->Is_Changed() && Client) {
 		TargetSelectClass *targeting = Client->Targeting;
 		if (targeting) {
@@ -1433,8 +1433,8 @@ void MainViewClass::Unknown_512400()
 	threat_data_assessment = Unknown_Find_Set_Field<DeltaString>((DeltaContainer *)avatar->AuxData, threat_name);}
 	DeltaString *threat_data_sound; {AuxDataName sound_name("TargetThreatSound");
 	threat_data_sound = Unknown_Find_Set_Field<DeltaString>((DeltaContainer *)avatar->AuxData, sound_name);}
-	DeltaTemplateClass<int> *threat_mob_level; {AuxDataName level_name("TargetThreatLevel");
-	threat_mob_level = Unknown_Find_Set_Field<DeltaTemplateClass<int> >((DeltaContainer *)avatar->AuxData, level_name);}
+	DeltaTemplate<int> *threat_mob_level; {AuxDataName level_name("TargetThreatLevel");  // NAME 2 builder [threat_mob_level, level_name]
+	threat_mob_level = Unknown_Find_Set_Field<DeltaTemplate<int> >((DeltaContainer *)avatar->AuxData, level_name);}
 
 
 

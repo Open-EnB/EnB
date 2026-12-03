@@ -20,7 +20,7 @@
 #define SKILL_LEVEL_AVAILABILITY_H
 
 // 16 bytes, no vtable: 0x6A5640's static default is four zero stores and 0x757B00 zeroes 0x10 bytes; 0xB03694 is the
-// vtable of DeltaTemplateClass<SkillLevelAvailabilityStruct>, the delta that holds it (DeltaSkill 0x753520 stores it).
+// vtable of DeltaTemplate<SkillLevelAvailabilityStruct>, the delta that holds it (DeltaSkill 0x753520 stores it).
 // NAME 5: the client's Get_Type_Name string 'SkillLevelAvailabilityStruct' (KVPair vtable 0xB03AB4, 0x759CE0 inline)
 struct SkillLevelAvailabilityStruct
 {

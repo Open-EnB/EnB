@@ -3764,7 +3764,7 @@ def funclet_reach(funclet_called):
     USE_FUNCLET_NAMED): a matching funclet's wildcarded target is the client's function,
     whatever our object's symbol there is, so a reach the client names otherwise is our source's type,
     not evidence that the symbol is there. Only to choose among several reaches: a single reach stays, since
-    a linker-folded COMDAT is named with one of its symbols only (aux_roots' ~DeltaTemplateClass copies at
+    a linker-folded COMDAT is named with one of its symbols only (aux_roots' ~DeltaTemplate copies at
     InvSlotStruct's)."""
     global _funclet_owners
     if not USE_FUNCLET_NAMED:

@@ -908,7 +908,7 @@ void MFDInterface::Set_SP_Max(UIMFDValueStruct &value)
 	DeltaContainer *aux = (DeltaContainer *)value.Target->AuxData;
 	if (aux != NULL) {
 		AuxDataName name("MaxShieldPower");
-		DeltaTemplateClass<float> *max = Unknown_Find_Valid<DeltaTemplateClass<float> >(aux, name); (void)name.Get_String(); (void)name.Get_String();	// device (D302): dead-read x2, holds 0x546970 0x5BDED0	// two dead reads (D272): the inline budget sends Cast<float> 0x403459 out of line in 0x5BDED0 as the client	// NAME 2 [max 2]: what they hold
+		DeltaTemplate<float> *max = Unknown_Find_Valid<DeltaTemplate<float> >(aux, name); (void)name.Get_String(); (void)name.Get_String();	// device (D302): dead-read x2, holds 0x546970 0x5BDED0	// two dead reads (D272): the inline budget sends Cast<float> 0x403459 out of line in 0x5BDED0 as the client	// NAME 2 [max 2]: what they hold
 		if (max != NULL) {
 			value.Int = (int)max->Value;
 			value.Flags |= 4;

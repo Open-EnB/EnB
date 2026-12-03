@@ -142,7 +142,7 @@ public:
 
 
 
-// The field named name under root, as a C (a delta class: DeltaTemplateClass<T>, DeltaString);
+// The field named name under root, as a C (a delta class: DeltaTemplate<T>, DeltaString);
 // NULL when there is no root, no such field, or (asserting) a field of another type (rtti.h's test).
 template<class C> C *Unknown_Find_Field(DeltaContainer *root, const AuxDataName &name)  // NAME 1: neutral (D10)
 {

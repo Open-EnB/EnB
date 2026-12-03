@@ -15,15 +15,15 @@
 #include "aux_roots_types.h"
 
 // vtable 0xB01064, constructor 0x6F9C30
-// NAME 2 d24: the client's root string "Decoration", Westwood XxxClass (D24); structure = C# DecorationObject (C# fields = ours (same names, same order))
-class DeltaDecorationClass : public AuxDataClass
+// NAME 5 thunk A: binary.md 5.11; before the rename NAME 2 d24: the client's root string "Decoration", Westwood XxxClass (D24); structure = C# DecorationObject (C# fields = ours (same names, same order))
+class DecoAuxDataClass : public AuxDataClass
 {
 public:
-	DeltaDecorationClass(int unknown);
+	DecoAuxDataClass(int unknown);  // NAME 5 thunk A [unknown 2]
 
 	DeltaString Name;	// +0xA0  // NAME 5 string: the aux tree's field name
-	DeltaTemplateClass<bool> AppearsInRadar;	// +0x128
-	DeltaTemplateClass<float> RadarRange;	// +0x1B0
+	DeltaTemplate<bool> AppearsInRadar;	// +0x128  // NAME 5 string: the aux tree's field name
+	DeltaTemplate<float> RadarRange;	// +0x1B0  // NAME 5 string: the aux tree's field name
 };
 
 #endif //__AUX_ROOTS_DECORATION_H

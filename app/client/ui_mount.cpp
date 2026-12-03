@@ -276,8 +276,8 @@ void UIMountClass::Build_Mount_Points()
 	{ AuxDataName model_field("Inventory.EquipMountModel"); model_name = Unknown_Find_Set_Field<DeltaString>(auxdata, model_field); }
 	if (!model_name) return;
 	const char *model_file = model_name->Get();
-	DeltaArrayClass<InvSlotStruct> *mounts;
-	{ AuxDataName mounts_field("Inventory.Mounts"); mounts = Unknown_Find_Set_Field<DeltaArrayClass<InvSlotStruct> >(auxdata, mounts_field); }
+	DeltaArray<InvSlotStruct> *mounts;  // NAME 2 builder
+	{ AuxDataName mounts_field("Inventory.Mounts"); mounts = Unknown_Find_Set_Field<DeltaArray<InvSlotStruct> >(auxdata, mounts_field); }  // NAME 2 builder
 	if (!mounts) return;
 	DeltaItemArrayClass<DeltaString> *bone_names;
 	{ AuxDataName bones_field("Inventory.MountBoneNames"); bone_names = Unknown_Find_Set_Field<DeltaItemArrayClass<DeltaString> >(auxdata, bones_field); }

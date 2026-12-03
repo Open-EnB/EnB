@@ -4,7 +4,7 @@
 **	Original location: e:\build\beta\G\app\shared\auxdata\delta_string.h (name assumed from
 **	delta_string.cpp; no assert names it)
 **
-**	A leaf field holding a heap string (strdup/free). Not a DeltaTemplateClass: its vtable 0xAEB0E4
+**	A leaf field holding a heap string (strdup/free). Not a DeltaTemplate: its vtable 0xAEB0E4
 **	overrides slots 0, 4, 0x2C and 0x30 of DeltaItem's with delta_string.cpp's code. The client
 **	doesn't name the classes (D24).
 */

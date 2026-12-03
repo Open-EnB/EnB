@@ -10,11 +10,11 @@
 // (the client's file has no assert before line 31)
 
 // The per-class global (0xBE3AA4) and the constructor (0x4A8150): members of delta_template.h's whole-class
-// specialisation DeltaTemplateClass<DurationClass> (out of line here: the interpolator's constructor 0x4A6110
+// specialisation DeltaTemplate<DurationClass> (out of line here: the interpolator's constructor 0x4A6110
 // calls it)
-int DeltaTemplateClass<DurationClass>::UnknownGlobal = DeltaTypeCounter++;
+int DeltaTemplate<DurationClass>::UnknownGlobal = DeltaTypeCounter++;  // NAME 1 neutral: the class's type number from DeltaTypeCounter
 
-DeltaTemplateClass<DurationClass>::DeltaTemplateClass(const char *name, const DurationClass &value) :
+DeltaTemplate<DurationClass>::DeltaTemplate(const char *name, const DurationClass &value) :  // NAME 5 thunk A [name 2, value 2]
 	DeltaItem(name),
 	Value(value)
 {
@@ -22,7 +22,7 @@ DeltaTemplateClass<DurationClass>::DeltaTemplateClass(const char *name, const Du
 }
 
 
-bool DeltaTemplateClass<DurationClass>::Read(LinearBuffer &buf, const DurationClass &base)
+bool DeltaTemplate<DurationClass>::Read(LinearBuffer &buf, const DurationClass &base)  // NAME 2 builder [base 2]: DeltaItem's Read
 {
 	int value;
 	if (buf.Read(&value, sizeof(value)) != sizeof(value)) {
@@ -50,7 +50,7 @@ bool DeltaTemplateClass<DurationClass>::Read(LinearBuffer &buf, const DurationCl
 
 
 
-bool DeltaTemplateClass<DurationClass>::Write(LinearBuffer &buf)
+bool DeltaTemplate<DurationClass>::Write(LinearBuffer &buf)  // NAME 2 builder: DeltaItem's Write
 {
 	int value = Value.Get();
 	if (buf.Write(&value, sizeof(value)) != sizeof(value)) {
@@ -106,7 +106,7 @@ public:
 
 static KVAccessorClass<unsigned int> *Make_Accessor(DurationClass *duration);  // NAME 2: describes what it does
 
-void DeltaTemplateClass<DurationClass>::Unknown_00(KVEncoderClass *visitor)
+void DeltaTemplate<DurationClass>::Unknown_00(KVEncoderClass *visitor)  // NAME 1 neutral: the key / value encoder's visit, slot +0x00
 {
 	visitor->Add_Accessor(EncoderMask, Name.Get_String(), Make_Accessor(&Value));
 }
@@ -121,7 +121,7 @@ static KVAccessorClass<unsigned int> *Make_Accessor(DurationClass *duration)
 /*
 **	Reconstruction notes
 **
-**	client.exe: the time field's Read (0x4A81D0) and Write (0x4A8270), DeltaTemplateClass<DurationClass>
+**	client.exe: the time field's Read (0x4A81D0) and Write (0x4A8270), DeltaTemplate<DurationClass>
 **	specialisations (slots 0x2C and 0x30). The value is 8 bytes at +0x88 but goes on the wire as 4:
 **	Read stores 0 for 0, otherwise the value less the base Read is given; Write clamps with
 **	DurationClass::Get (duration.h line 190). The asserts' expression is "0" (0xB6E944), on the

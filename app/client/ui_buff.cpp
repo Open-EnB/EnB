@@ -196,7 +196,7 @@ static void Unknown_5615C0(BuffDataClass &info, DeltaBuffClass *buff)	// NAME 1 
 	unsigned int buff_element_count = buff->Elements.Children.size();
 	G_ASSERT(buff_element_count == MAX_BUFF_ELEMENTS);
 	for (unsigned int i = 0; i < buff_element_count; i++) {
-		DeltaElementClass *element = (DeltaElementClass *)buff->Elements.Children[i];
+		DeltaBuffElementContainer *element = (DeltaBuffElementContainer *)buff->Elements.Children[i];  // NAME 2 builder
 		std::string source_entity(element->SourceEntity.Get());
 		std::string source_object(element->SourceObject.Get());
 		int magnitude = element->Magnitude.Value;

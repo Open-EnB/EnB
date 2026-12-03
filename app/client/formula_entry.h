@@ -17,7 +17,7 @@ public:
 	int Unknown1A8;										// +0x1A8: the item id (ui_manu.cpp's 0x5B39B0, ui_refinery.cpp's 0x5ED530)	// NAME 1 neutral
 };
 
-#include "aux_manu.h"				// (after auxdata.h, as ui_cpit.cpp): 'Validity' is DeltaManufacturingLabClass's DeltaTemplateClass<UnknownB01394Enum> (0xC41640)
+#include "aux_manu.h"				// (after auxdata.h, as ui_cpit.cpp): 'Validity' is ManufacturingLabAuxData's DeltaTemplate<UnknownB01394Enum> (0xC41640)
 
 // 'KnownFormula'
 class UIManuListClass : public DeltaItemArrayClass<KnownFormulaData>	// NAME 1: neutral (D10)
@@ -27,14 +27,14 @@ public:
 };
 
 // 'ManufactureComponents', 'ManufactureTarget' (its global is the item arrays', 0xC41624)
-class UIManuComponentsClass : public DeltaItemArrayClass<DeltaItemClass>	// NAME 1: neutral (D10)
+class UIManuComponentsClass : public DeltaItemArrayClass<DeltaItemContainer>	// NAME 1: neutral (D10)
 {
 public:
 	// UnknownGlobal: the base's (0xC41624)
 };
 
 // 'TechLevelFilterBitfield' (bit n - 1 set: tech level n shown); ui_refinery.cpp reads 'AdditionalIterations' through it
-class UIManuTechLevelFilterClass : public DeltaTemplateClass<unsigned int>	// NAME 1: neutral (D10)
+class UIManuTechLevelFilterClass : public DeltaTemplate<unsigned int>	// NAME 1: neutral (D10)
 {
 public:
 	// UnknownGlobal: the base's (0xC4163C, numbered by 0x5B6FD0, stored by 0x6FA6F0); Value: the base's (+0x84)

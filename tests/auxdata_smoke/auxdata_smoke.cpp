@@ -16,7 +16,7 @@ struct Tree
 {
 	DeltaContainer *Root;
 	DeltaContainer *Sub;
-	DeltaTemplateClass<float> *Leaf[5];
+	DeltaTemplate<float> *Leaf[5];
 };
 
 static void Make(Tree &t, float base)
@@ -26,7 +26,7 @@ static void Make(Tree &t, float base)
 	char name[8];
 	for (int i = 0; i < 5; i++) {
 		sprintf(name, "f%d", i);
-		t.Leaf[i] = new DeltaTemplateClass<float>(strdup(name), base + i);
+		t.Leaf[i] = new DeltaTemplate<float>(strdup(name), base + i);
 	}
 	t.Root->Add(t.Leaf[0]);
 	t.Root->Add(t.Sub);

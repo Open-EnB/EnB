@@ -2044,11 +2044,11 @@ void StarbaseShipCustomizeInterface::Unknown_61E8B0() {
 void StarbaseShipCustomizeInterface::Unknown_61E8E0(bool any)
 {
 	DeltaContainer *aux = (DeltaContainer *)Client->As_Space_Client()->AuxData;
-	DeltaTemplateClass<MoneyType> *money;	// NAME 2 builder
+	DeltaTemplate<MoneyType> *money;	// NAME 2 builder
 	if (any) {
-		money = Unknown_Find_Set_Field<DeltaTemplateClass<MoneyType> >(aux, "Money");
+		money = Unknown_Find_Set_Field<DeltaTemplate<MoneyType> >(aux, "Money");
 	} else {
-		money = Unknown_Find_Changed_Field_By_Name<DeltaTemplateClass<MoneyType> >(aux, "Money");
+		money = Unknown_Find_Changed_Field_By_Name<DeltaTemplate<MoneyType> >(aux, "Money");
 	}
 	if (money) {
 		Unknown320 = money->Value;

@@ -205,7 +205,7 @@ bool Unknown_70BAC0(SpaceClientClass *client, ClientObjectClass *object)	// NAME
 	if (object->Type == 1) {
 		DeltaContainer *aux_data = client->AuxData;
 		FAIL_IF(!aux_data) return(false);
-		DeltaGroupInfoClass *group_data = (DeltaGroupInfoClass *)Unknown_Relationship_Find_Set_Field<DeltaContainer>(aux_data, "GroupInfo");
+		DeltaGroupContainer *group_data = (DeltaGroupContainer *)Unknown_Relationship_Find_Set_Field<DeltaContainer>(aux_data, "GroupInfo");  // NAME 2 builder
 
 		FAIL_IF(!group_data) return(false);
 		int count = group_data->Members.Children.size();

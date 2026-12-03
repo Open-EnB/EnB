@@ -58,9 +58,9 @@ public:
 		return Update(time);
 	}
 
-	DeltaTemplateClass<DurationClass> EndTime;		// +0xA0
-	DeltaTemplateClass<float> ChangePerTick;		// +0x130
-	DeltaTemplateClass<float> StartValue;			// +0x1B8 (the value at LastTime when Set)
+	DeltaTemplate<DurationClass> EndTime;		// +0xA0  // NAME 5 string: the aux tree's field name
+	DeltaTemplate<float> ChangePerTick;		// +0x130  // NAME 5 string: the aux tree's field name
+	DeltaTemplate<float> StartValue;			// +0x1B8 (the value at LastTime when Set)  // NAME 5 string: the aux tree's field name
 	DurationClass LastTime;								// +0x240
 	float CurrentValue;										// +0x248  // NAME 3 agree qwen+sonnet; was LastValue: after the assert's LastTime
 	bool Unknown24C;									// +0x24C set when the value can't change (no change, or EndTime reached)

@@ -185,7 +185,7 @@ void UIGroupOptClass::Unknown_60()
 {
 	SpaceClientClass *sclient = Client->As_Space_Client();
 	FAIL_IF(!sclient) return;
-	AuxDataName name("GroupInfo"); DeltaGroupInfoClass *group = (DeltaGroupInfoClass *)Unknown_Find_Changed_Field_By_Name<DeltaContainer>(sclient->AuxData, name);	// NAME 2 builder [name 2, group 2]: the aux-data name GroupInfo and its field
+	AuxDataName name("GroupInfo"); DeltaGroupContainer *group = (DeltaGroupContainer *)Unknown_Find_Changed_Field_By_Name<DeltaContainer>(sclient->AuxData, name);	// NAME 2 builder [name 2, group 2]: the aux-data name GroupInfo and its field
 	if (group) {
 		Update_Button_States();
 		Update_From_Group_Info();
@@ -412,7 +412,7 @@ void UIGroupOptClass::Update_From_Group_Info()
 	SpaceClientClass *sclient = Client->As_Space_Client();
 	FAIL_IF(!sclient) return;
 	FAIL_IF(!sclient->AuxData) return;
-	AuxDataName name("GroupInfo"); DeltaGroupInfoClass *group = (DeltaGroupInfoClass *)Unknown_Find_Set_Field<DeltaContainer>(sclient->AuxData, name);	// NAME 2 builder [name 2, group 2]: the aux-data name GroupInfo and its field, when set
+	AuxDataName name("GroupInfo"); DeltaGroupContainer *group = (DeltaGroupContainer *)Unknown_Find_Set_Field<DeltaContainer>(sclient->AuxData, name);	// NAME 2 builder [name 2, group 2]: the aux-data name GroupInfo and its field, when set
 	if (group) {
 		Unknown0A0 = group->LookingForGroup.Value;
 		((RenderObjGadgetClass *)Buttons[1])->Unknown34->Change_Text(Looking_Button_Texts[Unknown0A0], 0);

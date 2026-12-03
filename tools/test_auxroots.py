@@ -50,7 +50,7 @@ class MembersTest(unittest.TestCase):
         for cls, m, off in rows:
             self.assertGreater(off, last.get(cls, -1), f'{cls}.{m}')
             last[cls] = off
-        self.assertIn('DeltaHullClass', last)
+        self.assertIn('HullPreviewAuxDataClass', last)
 
 
 class PadTest(unittest.TestCase):

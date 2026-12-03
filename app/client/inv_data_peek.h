@@ -5,7 +5,7 @@
 **	on line 195 in Peek_Value, inlined in 0x689CA0, 0x689D20, 0x689F10, 0x689F90, 0x68A010, 0x68A7C0, 0x68A840, 0x68AAA0
 **	and 0x68AC50; G_ASSERT 'find' on line 209 in Peek_Object, out of line at 0x689E20)
 **
-**	A read-only view of an inventory list in the aux tree (a DeltaItemClass / DeltaEquipItemClass per slot): slot N's
+**	A read-only view of an inventory list in the aux tree (a DeltaItemContainer / DeltaEquipItemClass per slot): slot N's
 **	fourteen fields by the client's field names (table 0xB8FEB4), and with the mounts flag the parallel Inventory.Mounts.
 */
 
@@ -189,21 +189,21 @@ protected:
 	{
 		DeltaItem *d = Get_Field(slot, field);  // NAME 1 neutral [d]
 		if (d) {
-			if (d->Unknown04 == DeltaTemplateClass<T>::UnknownGlobal) {
-				return(((DeltaTemplateClass<T> *)d)->Value);
+			if (d->Unknown04 == DeltaTemplate<T>::UnknownGlobal) {
+				return(((DeltaTemplate<T> *)d)->Value);
 			}
 			G_ASSERT(false);
 		}
 		Status = 2;
 		return(def);
 	}
-	// the money field's (DeltaTemplateClass<MoneyType>: its value at +0x88), out of line
+	// the money field's (DeltaTemplate<MoneyType>: its value at +0x88), out of line
 	template<class T> T Peek_Object(int slot, int field, T def)  // NAME 2: describes what it does
 	{
 		DeltaItem *d = Get_Field(slot, field);  // NAME 1 neutral [d]
 		if (d) {
-			if (d->Unknown04 == DeltaTemplateClass<T>::UnknownGlobal) {
-				return(((DeltaTemplateClass<T> *)d)->Value);
+			if (d->Unknown04 == DeltaTemplate<T>::UnknownGlobal) {
+				return(((DeltaTemplate<T> *)d)->Value);
 			}
 			const bool find = false;  // NAME 1: neutral (D10): the assert's text
 			G_ASSERT(find);
@@ -217,7 +217,7 @@ public:	// ui_mfd_extended_context_harvestable.cpp reads Count
 	AuxDataName Name;										// +0x04 the list's name  // NAME 2: describes what it does
 	DeltaContainer *List;							// +0x38 what Name finds under Attach's root  // NAME 2: describes what it does
 	bool HasMounts;										// +0x3C Attach looks up Inventory.Mounts  // NAME 3 agree qwen+sonnet: describes what it does
-	DeltaArrayClass<InvSlotStruct> *Mounts;	// +0x40 'Inventory.Mounts'  // NAME 3 agree qwen+sonnet: the field's name
+	DeltaArray<InvSlotStruct> *Mounts;	// +0x40 'Inventory.Mounts'  // NAME 3 agree qwen+sonnet: the field's name
 	unsigned int SlotCount;									// +0x44 List's children  // NAME 3 agree qwen+sonnet; was Count: describes what it does
 	int FieldIndex[14];										// +0x48 each field's position in a slot, -1 if it has none  // NAME 3 agree qwen+sonnet; was Fields: describes what it does
 	int Status;												// +0x80 2 after a failed read, else the field's ChangeState < 2  // NAME 2: describes what it does
