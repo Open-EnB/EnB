@@ -200,7 +200,7 @@ void TextEditorGadget::Set_Render_Obj(RenderObjClass *robj)
 		}
 		Update_Lines(true);
 		// two dead reads (D272, not the client's; a third was free, NX7): spend the inline budget that sends the first push_back's insert(P, X) out of line
-		first.Peek(); first.Peek();
+		first.Peek(); first.Peek();	// device (D302): dead-read x2, holds 0x671CB0 0x6736A0 0x6738A0 0x673970 0x673D30 0x673D80 0x673DC0 0x673E10 (Peek_Render_Obj() for RObj does not stand for them, D10)
 	}
 }
 // @0x6720A0
@@ -277,7 +277,7 @@ bool TextEditorGadget::Unknown_2C(KernelEventClass *event, float x, float y, uns
 		GadgetClass::Unknown_2C(event, x, y, mask);
 		SoundLibrary::Play_2D_Sound("fontclick.wav", 2);
 		Unknown_6732F0(x, y);
-		Lines.size();		// dead read: spends the inline budget so 0x672A60 stays out of line, as in the client
+		Lines.size();		// device (D302): dead-read x1, holds 0x672120 (Take_Focus's inlined 0x672A60 out of line as in the client; Has_Focus() for the focus tests or Set_First_Text(false) in Take_Focus do not stand for it, D10)
 		Take_Focus();
 		return true;
 	}
@@ -615,7 +615,7 @@ void TextEditorGadget::Unknown_6732F0(float x, float y)
 	Update_Lines(false);
 }
 #include "sbaseview.h"	// StarbaseViewClass: SpaceClientClass::StarbaseView's type (0x6735A0)
-#pragma auto_inline(off)	// 0x6735A0 out of line: the client calls it from 0x672120
+#pragma auto_inline(off)	// device (D302): auto-inline, holds 0x672120 (0x6735A0 out of line: the client calls it from 0x672120)
 // 0x6735A0: each arm tests its own view; VC6 merges the two equal tests into one and loads Client once before the branch
 // @0x6735A0
 bool TextEditorGadget::Unknown_6735A0(float x, float y)

@@ -38,11 +38,11 @@ FriendsInfoClass::FriendsInfoClass(std::string name, std::string location)
 	Location = location;
 }
 
-// One player deleted (inline)
-static inline void Delete_Player(FriendsInfoClass *info)	// NAME 3 agree qwen+sonnet [info 1 neutral]; was Unknown_Delete_Player: neutral
-{
-	delete info;
-}
+
+
+
+
+
 
 // The check box (unknown_7e7e00.h: 0x68 bytes, table 0xB075E4)
 #include "unknown_7e7e00.h"
@@ -89,7 +89,7 @@ UIFriendsClass::~UIFriendsClass()
 {
 	Unknown0B0->Deactivate();
 	Unknown0B0 = NULL;
-	Deactivate(); Unknown0B0.Peek(); Unknown0B0.Peek();
+	Deactivate(); Unknown0B0.Peek(); Unknown0B0.Peek();	// device (D302): dead-read x2, holds 0x58F450 0x58FBA0 (Deactivate's test through intrface.h's Is_Active() or Unknown0B0.Clear() do not stand for them, D10)
 	if (Slider) {
 		Slider->Attach(RefCountPtr<RenderObjClass>(), 0, 0);
 	}
@@ -154,7 +154,7 @@ void UIFriendsClass::Activate()
 		for (it = PlayersInfo.begin(); it != PlayersInfo.end(); it++) {
 			delete *it;
 		}
-		PlayersInfo.clear(); Unknown0B0.Peek(); Unknown0B0.Peek(); Unknown0B0.Peek(); Unknown0B0.Peek(); Unknown0B0.Peek(); Unknown0B0.Peek(); Unknown0B0.Peek(); Unknown0B0.Peek();
+		PlayersInfo.clear(); Unknown0B0.Peek(); Unknown0B0.Peek(); Unknown0B0.Peek(); Unknown0B0.Peek(); Unknown0B0.Peek(); Unknown0B0.Peek(); Unknown0B0.Peek(); Unknown0B0.Peek();	// device (D302): dead-read x8, holds 0x58FBA0 (the client's Clear_Players_Info 0x5906C0 in place of the loop and clear() does not stand for them, D10)
 		Unknown_590810();
 		Top = -1;
 		Set_Slider_Range(0);
@@ -340,7 +340,7 @@ void UIFriendsClass::Clear_Players_Info()
 {
 	std::vector<FriendsInfoClass *>::iterator it;
 	for (it = PlayersInfo.begin(); it != PlayersInfo.end(); it++) {
-		Delete_Player(*it);
+		delete *it;
 	}
 	PlayersInfo.erase(PlayersInfo.begin(), PlayersInfo.end());
 }
@@ -350,7 +350,7 @@ void UIFriendsClass::Unknown_590810()
 {
 	std::list<FriendsInfoClass *>::iterator it;
 	for (it = Unknown0C4.begin(); it != Unknown0C4.end(); ++it) {
-		Delete_Player(*it);
+		delete *it;
 	}
 	Unknown0C4.clear();
 }
@@ -646,13 +646,13 @@ void UIFriendsClass::Add_Target_As_Friend()
 	SpaceClientClass *sclient = Client->As_Space_Client();
 	ClientObjectClass *target;
 	if (!sclient->Is_In_Space() && sclient && sclient->MainView && (target = sclient->MainView->Get_Target_Object()) != NULL && target->Unknown_6F5A40()) {
-		PlayersInfo.size();		// a dead read (D272): with the id read through Get_Unknown1138() below (NX6: the inline accessor stands for the second read) it spends the inline budget so the name's _Tidy(false) stays out of line, as in the client
+		// (the packet sent through InterfaceClass's inline Get_Client(): with the id read through Get_Unknown1138() it keeps the name's _Tidy(false) out of line, as in the client; D10, in place of a dead PlayersInfo.size())
 		std::string name;
 		target->Get_Name(name);
 		int id = Client->Get_Unknown1138();	// NAME 2 builder: the player id the request packet carries
 		ClientChatRequestPacketClass packet(8, id);
 		packet.Unknown14 = std::string(name.c_str());
-		Client->Send_Packet(&packet);
+		Get_Client()->Send_Packet(&packet);
 	}
 }
 
