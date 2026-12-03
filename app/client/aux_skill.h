@@ -1,12 +1,12 @@
 // Earth & Beyond client (reconstruction)
 /*
-**	The skill constructors: Skill, SkillAbility, RPGInfo (skill_data, ui_attrb_skills: 0x6A5210, 0x54B680).
-**	The aux-data constructors are gated by family in aux_roots.h / aux_roots_send.h: an object compiles
-**	(and numbers at start-up, the Delta templates' per-class globals: workflow.md 3.4) exactly the
-**	families whose constructors it sees, as the client's objects do (their initialisers from 0xBE3B44).
-**	Include this header first, before anything that includes aux_roots.h (the macros must come first).
+**	The skill family: Skill, SkillAbility, RPGInfo (aux_roots_skill.h's classes) and their inline constructors
+**	(Player.RPGInfo.Skills.N 0x753520, its abilities, Player.RPGInfo), a plain header: an object that includes it
+**	numbers the skill family's types at start-up in the order the classes are first instantiated, T<float> last
+**	(skill_data 0x6A5210, ui_attrb_skills 0x54B680: the Delta templates' per-class globals, workflow.md 3.4), and no
+**	other family's. The player's tree includes it at the skill constructors' place (aux_roots_send.h).
 **
-**	// NAME 1 [aux_skill.h]: provisional file name (the client's headers are not named by any string)
+**	// NAME 1 [aux_skill.h]: provisional file name and placement, D137 (the client's headers are not named by any string)
 */
 
 #if defined(_MSC_VER)
@@ -17,8 +17,87 @@
 #define __AUX_SKILL_H
 
 #include "..\shared\auxdata\delta_numbering.h"
-#define AUX_CTORS_SKILL
-#include "aux_roots_skill.h"	// the skill classes first, T<float> last (skill_data 0x6A5210)
-#include "aux_roots_send.h"
+#include "aux_roots_skill.h"
+
+// Player.RPGInfo.Skills.N (0x753520)
+inline
+DeltaSkill::DeltaSkill(const char *name) :	// NAME 5 [name 2]: the class's (its declaration's tag)
+	DeltaContainer(name),
+	Level("Level"),
+	RecycleTime("RecycleTime"),
+	LastActivation("LastActivation", 0),
+	Availability("Availability"),
+	QuestOnlyLevels("QuestOnlyLevels"),
+	MaxSkillLevels("MaxSkillLevels"),
+	Affiliations("Affiliations", "")
+{
+	Add(&Level);
+	Add(&RecycleTime);
+	Add(&LastActivation);
+	Add(&Availability);
+	Add(&QuestOnlyLevels);
+	Add(&MaxSkillLevels);
+	Add(&Affiliations);
+}
+
+// Player.RPGInfo.SkillAbilities.N (0x7538B0)
+inline
+DeltaSkillAbility::DeltaSkillAbility(const char *name) :	// NAME 5 [name 2]: the class's (its declaration's tag)
+	DeltaContainer(name),
+	HasAbility("HasAbility"),
+	Usage("Usage"),
+	Targets("Targets"),
+	Range("Range"),
+	Radius("Radius"),
+	Validity("Validity"),
+	CanBeUsedWhileIncapacitated("CanBeUsedWhileIncapacitated")
+{
+	Add(&HasAbility);
+	Add(&Usage);
+	Add(&Targets);
+	Add(&Range);
+	Add(&Radius);
+	Add(&Validity);
+	Add(&CanBeUsedWhileIncapacitated);
+}
+
+// Player.RPGInfo (0x752E60)
+inline
+DeltaRPGContainer::DeltaRPGContainer(const char *name) :	// NAME 2 net7 [name 2]: the class's (its declaration's tag)
+	DeltaContainer(name),
+	Race("Race"),
+	Profession("Profession"),
+	Skills("Skills", 64),
+	SkillAbilities("SkillAbilities", 170),
+	SkillPoints("SkillPoints"),
+	TotalSkillPoints("TotalSkillPoints"),
+	CombatExp("CombatExp"),
+	CombatLevel("CombatLevel"),
+	TradeExp("TradeExp"),
+	TradeLevel("TradeLevel"),
+	ExploreExp("ExploreExp"),
+	ExploreLevel("ExploreLevel"),
+	HullUpgradeLevel("HullUpgradeLevel"),
+	SkillPowerupStart("SkillPowerupStart", 0),
+	SkillPowerupEnd("SkillPowerupEnd", 0),
+	SkillPowerupAbilityNumber("SkillPowerupAbilityNumber")
+{
+	Add(&Race);
+	Add(&Profession);
+	Add(&Skills);
+	Add(&SkillAbilities);
+	Add(&SkillPoints);
+	Add(&TotalSkillPoints);
+	Add(&CombatExp);
+	Add(&CombatLevel);
+	Add(&TradeExp);
+	Add(&TradeLevel);
+	Add(&ExploreExp);
+	Add(&ExploreLevel);
+	Add(&HullUpgradeLevel);
+	Add(&SkillPowerupStart);
+	Add(&SkillPowerupEnd);
+	Add(&SkillPowerupAbilityNumber);
+}
 
 #endif //__AUX_SKILL_H

@@ -1,14 +1,13 @@
 // Earth & Beyond client (reconstruction)
 /*
-**	The decoration constructor: Decoration (0x6F9C30), for the radar's objects. The aux-data constructors are
-**	gated by family in aux_roots.h: an object compiles (and numbers at start-up, the Delta templates' per-class
-**	globals: workflow.md 3.4) exactly the families whose constructors it sees. The constructor's two template
-**	fields, AppearsInRadar and RadarRange, number T<bool> then T<float> while the object is parsed: the client's
-**	radar_system_data_cache and gutter_data objects number just these two, in this order, before <string>'s
-**	guard (CRT entries 656 / 639: 0x7BE5A0, 0x7B6B70), and radar_system_data_cache reads RadarRange's value.
-**	Include this header first, before anything that includes aux_roots.h (the macros must come first).
+**	The decoration root: its class and inline constructor (Decoration 0x6F9C30), a plain header. An object that
+**	includes it numbers the root's two template types while it is parsed, T<bool> (AppearsInRadar) then T<float>
+**	(RadarRange), and nothing else: the client's radar_system_data_cache and gutter_data objects number just these
+**	two, in this order, before <string>'s guard (CRT entries 656 / 639: 0x7BE5A0, 0x7B6B70), and
+**	radar_system_data_cache reads RadarRange's value. co.cpp's factory builds the root (aux_roots.h includes the
+**	header at the constructor's place in co's COMDAT order, after Light's).
 **
-**	// NAME 1 [aux_decoration.h]: provisional file name (the client's headers are not named by any string)
+**	// NAME 1 [aux_decoration.h]: provisional file name and placement, D137 (the client's headers are not named by any string)
 */
 
 #if defined(_MSC_VER)
@@ -19,8 +18,31 @@
 #define __AUX_DECORATION_H
 
 #include "..\shared\auxdata\delta_numbering.h"
-#define AUX_CTORS_DECORATION
-#include "aux_roots_decoration.h"	// the class first: its members instantiate T<bool> before T<float> (delta_interpolator.h)
-#include "aux_roots.h"
+#include "aux_roots_types.h"
+
+// vtable 0xB01064, constructor 0x6F9C30
+// NAME 5 thunk A: binary.md 5.11; before the rename NAME 2 d24: the client's root string "Decoration", Westwood XxxClass (D24); structure = C# DecorationObject (C# fields = ours (same names, same order))
+class DecoAuxDataClass : public AuxDataClass
+{
+public:
+	DecoAuxDataClass(int unknown);  // NAME 5 thunk A [unknown 2]
+
+	DeltaString Name;	// +0xA0  // NAME 5 string: the aux tree's field name
+	DeltaTemplate<bool> AppearsInRadar;	// +0x128  // NAME 5 string: the aux tree's field name
+	DeltaTemplate<float> RadarRange;	// +0x1B0  // NAME 5 string: the aux tree's field name
+};
+
+// Decoration (0x6F9C30)
+inline DecoAuxDataClass::DecoAuxDataClass(int unknown) :  // NAME 5 thunk A [unknown 2]
+	AuxDataClass(unknown, "Decoration"),
+	Name("Name", ""),
+	AppearsInRadar("AppearsInRadar"),
+	RadarRange("RadarRange")
+{
+	Add(&Name);
+	Add(&AppearsInRadar);
+	Add(&RadarRange);
+	DeltaContainer::Initialize();
+}
 
 #endif //__AUX_DECORATION_H
