@@ -22,7 +22,6 @@
 #define AUX_CTORS_SHIPINV
 #define AUX_CTORS_LEGO
 #define AUX_CTORS_BUFF
-#define AUX_CTORS_ITEM
 #define AUX_CTORS_SKILL
 #define AUX_CTORS_MISSION
 #define AUX_CTORS_FACTION
@@ -33,6 +32,7 @@
 #include "aux_roots_shipinv.h"
 #include "aux_roots_hull.h"
 #include "aux_roots_player.h"
+#include "aux_roots.h"
 #include "aux_item.h"
 #include "aux_buff.h"
 #include "aux_roots_send.h"

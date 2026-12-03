@@ -1,12 +1,12 @@
 // Earth & Beyond client (reconstruction)
 /*
-**	The item family's constructors: Item, Effect, EquipItem (item_info, inv_data_peek: 0x529580, 0x68B280).
-**	The aux-data constructors are gated by family in aux_roots.h / aux_roots_send.h: an object compiles
-**	(and numbers at start-up, the Delta templates' per-class globals: workflow.md 3.4) exactly the
-**	families whose constructors it sees, as the client's objects do (their initialisers from 0xBE3B44).
-**	Include this header first, before anything that includes aux_roots.h (the macros must come first).
+**	The item family: Item, Effect, EquipItem (aux_roots_item.h's classes) and their inline constructors (Item
+**	0x6FA150), a plain header: an object that includes it numbers the item family's types at start-up in the order
+**	the classes are first instantiated, T<int> before T<float> (item_info 0x529580, inv_data_peek 0x68B280, inv_render
+**	0x68FAA0: the Delta templates' per-class globals, workflow.md 3.4), and no other family's. The roots that hold
+**	items include it at the item constructor's place in their objects' COMDAT order.
 **
-**	// NAME 1 [aux_item.h]: provisional file name (the client's headers are not named by any string)
+**	// NAME 1 [aux_item.h]: provisional file name and placement, D137 (the client's headers are not named by any string)
 */
 
 #if defined(_MSC_VER)
@@ -17,9 +17,7 @@
 #define __AUX_ITEM_H
 
 #include "..\shared\auxdata\delta_numbering.h"
-#define AUX_CTORS_ITEM
-#include "aux_roots_item.h"	// the item classes first: T<int> before T<float> (inv_render 0x68FAA0)
-#include "aux_roots.h"
+#include "aux_roots_item.h"	// the item classes: T<int> before T<float> (inv_render 0x68FAA0)
 
 // Ship.Inventory.Cargo.N (0x6FA150)
 inline
@@ -46,6 +44,34 @@ DeltaItemContainer::DeltaItemContainer(const char *name) :  // NAME 5 thunk A [n
 	Add(&InstanceActivatedEffectInfo);
 	Add(&InstanceEquipEffectInfo);
 	Add(&BuilderName);
+}
+
+// Ship.Inventory.Equipped.N.Effects
+inline DeltaItemEffectContainer::DeltaItemEffectContainer(const char *name) :  // NAME 5 thunk A [name 2]
+	DeltaContainer(name),
+	Range("Range"),
+	Usage("Usage"),
+	Targets("Targets"),
+	Validity("Validity", (GameActionValidityBitFlag)256)
+{
+	Add(&Range);
+	Add(&Usage);
+	Add(&Targets);
+	Add(&Validity);
+}
+
+// Ship.Inventory.Equipped.N
+inline DeltaEquipItemClass::DeltaEquipItemClass(const char *name) :
+	DeltaItemContainer(name),
+	ReadyTime("ReadyTime", 0),
+	TargetRange("TargetRange"),
+	ItemState("ItemState"),
+	Effects("Effects")
+{
+	Add(&ReadyTime);
+	Add(&TargetRange);
+	Add(&ItemState);
+	Add(&Effects);
 }
 
 #endif //__AUX_ITEM_H

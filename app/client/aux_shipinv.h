@@ -18,6 +18,8 @@
 
 #include "..\shared\auxdata\delta_numbering.h"
 #define AUX_CTORS_SHIPINV
+#include "aux_roots_item.h"
+#include "aux_roots.h"
 #include "aux_item.h"
 
 #endif //__AUX_SHIPINV_H

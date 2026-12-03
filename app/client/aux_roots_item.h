@@ -38,22 +38,7 @@ public:
 class DeltaItemEffectContainer : public DeltaContainer
 {
 public:
-#if defined(AUX_ROOTS_ALL) || defined(AUX_CTORS_ITEM)
-	DeltaItemEffectContainer(const char *name) :  // NAME 5 thunk A [name 2]
-		DeltaContainer(name),
-		Range("Range"),
-		Usage("Usage"),
-		Targets("Targets"),
-		Validity("Validity", (GameActionValidityBitFlag)256)
-	{
-		Add(&Range);
-		Add(&Usage);
-		Add(&Targets);
-		Add(&Validity);
-	}
-#else
 	DeltaItemEffectContainer(const char *name);  // NAME 5 thunk A [name 2]
-#endif
 
 	DeltaTemplate<float> Range;	// +0x9C  // NAME 5 string: the aux tree's field name
 	DeltaTemplate<EffectGeneratorUsageBF> Usage;	// +0x124  // NAME 5 string: the aux tree's field name
@@ -66,22 +51,7 @@ public:
 class DeltaEquipItemClass : public DeltaItemContainer
 {
 public:
-#if defined(AUX_ROOTS_ALL) || defined(AUX_CTORS_ITEM)
-	DeltaEquipItemClass(const char *name) :
-		DeltaItemContainer(name),
-		ReadyTime("ReadyTime", 0),
-		TargetRange("TargetRange"),
-		ItemState("ItemState"),
-		Effects("Effects")
-	{
-		Add(&ReadyTime);
-		Add(&TargetRange);
-		Add(&ItemState);
-		Add(&Effects);
-	}
-#else
 	DeltaEquipItemClass(const char *name);
-#endif
 
 	DeltaTemplate<DurationClass> ReadyTime;	// +0x5F8  // NAME 5 string: the aux tree's field name
 	DeltaTemplate<float> TargetRange;	// +0x688  // NAME 5 string: the aux tree's field name
