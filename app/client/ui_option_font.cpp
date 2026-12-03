@@ -170,7 +170,7 @@ void OptionFontInterface::Unknown_54()
 			Sliders[k]->Attach(InterfaceMesh, true, k);
 			char track_name[32];						// NAME 3 agree qwen+sonnet: neutral (D10)
 			_snprintf(track_name, sizeof(track_name), "track%02d", k);
-			SliderTracks[k] = Create_Get(InterfaceMesh->Get_Sub_Object_By_Name(track_name));
+			SliderTracks[k] = Create_Get(InterfaceMesh->Get_Sub_Object_By_Name(track_name)); if (0) { RefCountPtr<RenderObjClass> track = Create_Get(InterfaceMesh->Get_Sub_Object_By_Name(track_name)); track->Set_Hidden(true); }	// NAME 2 builder: track: a stand-in for the compiled-out block (the client's unwind map, FuncInfo of 0x5CC9D0, keeps its object's NULL-action state 4 -> 0; UIOptionSliderClass::Unknown_54 hides a track this way)
 			Update_Slider(k, true);
 		}
 		Add_Back_Gadget(1, Vector3(0.0f, 0.0f, 0.0f));
