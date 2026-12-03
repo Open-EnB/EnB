@@ -1,0 +1,38 @@
+HYPOTHESIS = 'P3 u1: Update_Text with the shared Append_Ellipsis landed: the shader at its site (client ShaderClass() at 0x6D6B99), measure where Reset 0x46C620 inlines and the residue regions'
+FILE = 'app/client/fontsys.cpp'
+SYMBOL = 'FontSys::Update_Text'
+ADDRESS = 0x6D64C0
+
+SH = [("\tShaderClass shader; WWPROFILE(\"FontSys::Update_Text\");", "\tWWPROFILE(\"FontSys::Update_Text\");"),
+      ("\tUnknown_6D5F40(shader); Set_Shader(shader);\n", "\tShaderClass shader; Unknown_6D5F40(shader); Set_Shader(shader);\n")]
+
+FORMS = {
+    'sh': SH,
+}
+HYPOTHESIS = 'P3 u2: the shader at its site with the refresh block font accesses written through the real accessors in other spellings (operator-> vs Peek(), a Font32Bit local): zero-code inline calls that move the budget so Reset 0x46C620 stays out of line at 0x6D6B99'
+FILE = 'app/client/fontsys.cpp'
+SYMBOL = 'FontSys::Update_Text'
+ADDRESS = 0x6D64C0
+
+SH = [("\tShaderClass shader; WWPROFILE(\"FontSys::Update_Text\");", "\tWWPROFILE(\"FontSys::Update_Text\");"),
+      ("\tUnknown_6D5F40(shader); Set_Shader(shader);\n", "\tShaderClass shader; Unknown_6D5F40(shader); Set_Shader(shader);\n")]
+XS_OLD = "\t\t\t\tFont.Peek()->XSpacing = Font.Peek()->MinXSpacing;\n"
+XA = (XS_OLD, "\t\t\t\tFont->XSpacing = Font->MinXSpacing;\n")
+XB = (XS_OLD, "\t\t\t\tFont32Bit *font = Font.Peek(); font->XSpacing = font->MinXSpacing;\n")
+XC = (XS_OLD, "\t\t\t\tFont32Bit *font = Font.Peek(); font->XSpacing = font->MinXSpacing;\n")
+WB = ("\t\t\t\tTextWidth = Font->String_Pixel_Width(buffer);\n\t\t\t\tTextHeight = Font->Get_Height();\n",
+      "\t\t\t\tTextWidth = font->String_Pixel_Width(buffer);\n\t\t\t\tTextHeight = font->Get_Height();\n")
+WP = ("\t\t\t\tTextWidth = Font->String_Pixel_Width(buffer);\n\t\t\t\tTextHeight = Font->Get_Height();\n",
+      "\t\t\t\tTextWidth = Font.Peek()->String_Pixel_Width(buffer);\n\t\t\t\tTextHeight = Font.Peek()->Get_Height();\n")
+CB = ("\t\t\t\tchar *buffer = text.Get_Buffer(text.Get_Length());\n", "\t\t\t\tconst char *buffer = text.Get_Buffer(text.Get_Length());\n")
+
+FORMS = {
+    'sh': SH,
+    'sh_XA': SH + [XA],
+    'sh_XB': SH + [XB],
+    'sh_XBWB': SH + [XC, WB],
+    'sh_WP': SH + [WP],
+    'sh_XA_WP': SH + [XA, WP],
+    'XA': [XA],
+    'XB': [XB],
+}

@@ -1,0 +1,29 @@
+HYPOTHESIS = 'P3 b1: FastAllocatorGeneral sums 0x53F200 / 0x53F250 as inline definitions (a header inline, as sbaseview 0x6A1180 inlines them) visible before slot +0x60: COMDATs the budget leaves out of line, as in the client'
+FILE = 'app/client/frameint.cpp'
+SYMBOL = 'FrameInterfaceClass::Unknown_60'
+ADDRESS = 0x53EB00
+
+SUMS_INL = ("inline unsigned FastAllocatorGeneral::Get_Fast_Allocated_Size() { int size=0; for (int i=0;i<MAX_ALLOC_SIZE/ALLOC_STEP;++i) { FastCriticalSectionClass::LockClass lock(CriticalSections[i]); size+=allocators[i].Get_Allocated_Size(); } return size; }"
+            " inline unsigned FastAllocatorGeneral::Get_Fast_Allocation_Count() { int count=0; for (int i=0;i<MAX_ALLOC_SIZE/ALLOC_STEP;++i) { FastCriticalSectionClass::LockClass lock(CriticalSections[i]); count+=allocators[i].Get_Allocation_Count(); } return count; }")
+SUMS_PLAIN = SUMS_INL.replace("inline unsigned", "unsigned")
+
+def before(defs):
+    return ("\tInterfaceClass::Deactivate();\n}\n\n", "\tInterfaceClass::Deactivate();\n}\n" + defs + "\n")
+
+AFTER_OLD = ("// 0x53F200\nunsigned FastAllocatorGeneral::Get_Fast_Allocated_Size()\n{\n"
+             "\tint size=0; for (int i=0;i<MAX_ALLOC_SIZE/ALLOC_STEP;++i) { FastCriticalSectionClass::LockClass lock(CriticalSections[i]); size+=allocators[i].Get_Allocated_Size(); } return size;\n}\n\n"
+             "// 0x53F250\nunsigned FastAllocatorGeneral::Get_Fast_Allocation_Count()\n"
+             "{\tint count=0; for (int i=0;i<MAX_ALLOC_SIZE/ALLOC_STEP;++i) { FastCriticalSectionClass::LockClass lock(CriticalSections[i]); count+=allocators[i].Get_Allocation_Count(); } return count; }\n")
+DROP_AFTER = (AFTER_OLD, "\n" * AFTER_OLD.count("\n"))
+INL_AFTER = (AFTER_OLD, AFTER_OLD.replace("\nunsigned FastAllocatorGeneral", "\ninline unsigned FastAllocatorGeneral"))
+
+# the category loop's layers written out (devices) in one line
+LAYER_CALL = ("Frame_Display_Memory_Line(text, i, memory);", "StringClass line; line.Format(\"%s : %2.2fMb\\n\", WWMemoryLogClass::Get_Category_Name(i), (float)memory / (1024.0f * 1024.0f)); text += line;")
+
+FORMS = {
+    'inl_before': [before(SUMS_INL), DROP_AFTER],
+    'plain_before': [before(SUMS_PLAIN), DROP_AFTER],
+    'inl_after': [INL_AFTER],
+    'inl_before_flat': [before(SUMS_INL), DROP_AFTER, LAYER_CALL],
+    'inl_after_flat': [INL_AFTER, LAYER_CALL],
+}
