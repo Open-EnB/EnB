@@ -886,7 +886,7 @@ void UIManuClass::Clear_List()
 	Update_Scroll_Position();
 }
 
-// The find out of line as the client (0x5467F0) through two inline layers; the B98 test a switch (sub / dec); the dead size reads (D272) send 0x5B2950 and the inlined checks' sizes out of line (five: one at case 0's end, four at case 1's; with Is_Valid / Is_Changed in the test none after Clear_List, KD: no other count or place of the 20 swept is exact)
+// The find out of line as the client (0x5467F0) through two inline layers; the B98 test a switch (sub / dec); the dead size reads (D302 devices) send 0x5B2950 and the inlined checks' sizes out of line (five: one at case 0's end, four at case 1's; with Is_Valid / Is_Changed in the test none after Clear_List, KD: no other count or place of the 20 swept is exact)
 void UIManuClass::Unknown_5B2BD0(bool force)
 {
 	if (!Unknown0BAD && CurrentLevel != 3) {
@@ -902,13 +902,13 @@ void UIManuClass::Unknown_5B2BD0(bool force)
 					for (i = 0; i < count; i++) {
 						Unknown98C[i] = Is_Category_Empty(tree, i);
 					}
-					tree->Unknown084[0]->Unknown1A8.size(); break;
+					tree->Unknown084[0]->Unknown1A8.size(); break;	// device (D302): dead-read, holds 0x5B2BD0 (with case 1's four)
 				case 1: { int a = Unknown0B80[0];
 					count = tree->Unknown084[a]->Unknown1A8.size();
 					for (i = 0; i < count; i++) {
 						Unknown98C[i] = Is_Subcategory_Empty(tree, a, i);
 					}
-					tree->Unknown084[0]->Unknown1A8.size(); tree->Unknown084[0]->Unknown1A8.size(); tree->Unknown084[0]->Unknown1A8.size(); tree->Unknown084[0]->Unknown1A8.size(); break; }
+					tree->Unknown084[0]->Unknown1A8.size(); tree->Unknown084[0]->Unknown1A8.size(); tree->Unknown084[0]->Unknown1A8.size(); tree->Unknown084[0]->Unknown1A8.size(); break; }	// device (D302): dead-read x4, holds 0x5B2BD0 (with case 0's one; != NULL / == false test shapes in it and its inlined checks change nothing, D1)
 				case 2: { int a = Unknown0B80[0]; int b = Unknown0B80[1];
 					count = tree->Unknown084[a]->Unknown1A8[b]->Unknown230.size();
 					for (i = 0; i < count; i++) {
@@ -923,19 +923,19 @@ void UIManuClass::Unknown_5B2BD0(bool force)
 		}
 	}
 }
-#pragma auto_inline(off)
-// 0x5B2F20
+
+// 0x5B2F20: the changed test nested under the list test (the flat && form, or != NULL, is inlined into 0x5B5320, whose only call the client makes out of line; D1)
 void UIManuClass::Unknown_5B2F20()
 {
 	if (!Unknown0BAD && CurrentLevel == 3) {
 		AuxDataName name("KnownFormula");
 		UIManuListClass *list = Unknown_Find_Field<UIManuListClass>((DeltaContainer *)TargetAuxData, name);
-		if (list && list->Is_Changed()) {
+		if (list) { if (list->Is_Changed()) {
 			Unknown_5B3260(list);
-		}
+		} }
 	}
 }
-#pragma auto_inline(on)
+
 // NOT EXACT: order (the find and its out-of-line Cast 0x5B72B0 as the client's through the set test; the client loads Client and its vtable while it walks to the item id) (0x5B2FE0)
 void UIManuClass::Unknown_5B2FE0()
 {
@@ -1002,7 +1002,7 @@ void UIManuClass::Update_Previous_Attempts(bool force)
 	}
 }
 
-// 0x5B3640 both finds are 0x5B3580(true) inlined (the first's Unknown0BAD test folds after the store); one dead find at the end (root NULL: no code, D272; two before 0x5B3580 read Is_Changed, KD: 0 or 2 not exact) sends both Casts out of line as the client's 0x5B7260
+// 0x5B3640 both finds are 0x5B3580(true) inlined (the first's Unknown0BAD test folds after the store); one dead find at the end (root NULL: no code, a D302 device; two before 0x5B3580 read Is_Changed, KD: 0 or 2 not exact) sends both Casts out of line as the client's 0x5B7260
 void UIManuClass::Show_Previous_Attempts(bool all)
 {
 	if (!Unknown0BAD) {
@@ -1023,7 +1023,7 @@ void UIManuClass::Show_Previous_Attempts(bool all)
 	}
 	Update_Previous_Attempts(true);
 	Update_Buttons();
-	Unknown_5B4850(); Unknown_Find_Field<UIManuListClass>(NULL, *(AuxDataName *)this);
+	Unknown_5B4850(); Unknown_Find_Field<UIManuListClass>(NULL, *(AuxDataName *)this);	// device (D302): dead find, holds 0x5B3640 (nested / != NULL tests in the inlined 0x5B3580 do not replace it, D1)
 }
 
 // 0x5B3850
@@ -1448,7 +1448,7 @@ inline bool UIManuClass::Unknown_All_Levels_Checked()
 
 
 
-// 0x5B4B10 the names of the Min / Max / filter finds block-scoped locals (the client re-addresses them with lea after Get_Lookup; a temporary's ctor result would stay in esi); two dead size reads after the ExpectedQuality site (D272)
+// 0x5B4B10 the names of the Min / Max / filter finds block-scoped locals (the client re-addresses them with lea after Get_Lookup; a temporary's ctor result would stay in esi); two dead size reads after the ExpectedQuality site (D302 device)
 void UIManuClass::Unknown_5B4B10()
 {
 	MoneyType cost;	// NAME 2 builder
@@ -1460,7 +1460,7 @@ void UIManuClass::Unknown_5B4B10()
 
 	DeltaTemplateClass<float> *min; { AuxDataName name("MinimumQuality"); min = Unknown_Find_Set_Field<DeltaTemplateClass<float> >((DeltaContainer *)TargetAuxData, name); }	// NAME 2 builder [min, name]
 	DeltaTemplateClass<float> *max; { AuxDataName name("MaximumQuality"); max = Unknown_Find_Set_Field<DeltaTemplateClass<float> >((DeltaContainer *)TargetAuxData, name); }	// NAME 2 builder [max, name]
-	DeltaTemplateClass<float> *expected = Unknown_Find_Valid<DeltaTemplateClass<float> >(TargetAuxData, "ExpectedQuality"); ((DeltaContainer *)TargetAuxData)->Children.size(); ((DeltaContainer *)TargetAuxData)->Children.size();	// not the client's: two dead size reads (D272) after this site: this find goes out of line as the client's 0x546710 and the filter's Cast alone out of line (with NegotiatedCost through Unknown_Find_Valid and the set test in auxdata.h's flat form; 0-1 or 3-5 not exact, KD)  // NAME 2 builder
+	DeltaTemplateClass<float> *expected = Unknown_Find_Valid<DeltaTemplateClass<float> >(TargetAuxData, "ExpectedQuality"); ((DeltaContainer *)TargetAuxData)->Children.size(); ((DeltaContainer *)TargetAuxData)->Children.size();	// device (D302): dead-read x2, holds 0x5B4B10 (!= NULL tests or a named-name Set_Field find do not replace them, D1): two dead size reads after this site: this find goes out of line as the client's 0x546710 and the filter's Cast alone out of line (with NegotiatedCost through Unknown_Find_Valid and the set test in auxdata.h's flat form; 0-1 or 3-5 not exact, KD)  // NAME 2 builder
 
 
 

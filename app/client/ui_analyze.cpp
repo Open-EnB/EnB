@@ -311,7 +311,7 @@ void UIAnalyzeClass::Deactivate()
 
 
 
-// 0x5443F0: a named packet with its id read first (the client's lea [esp+S] argument; 0x545D30's local). The Unknown110 branch before the refresh and the cases 17..14 in the client's order (its blocks, its jump table); 'Validity' / 'Mode' through Find_Root_Field with named AuxDataName locals (the Casts 0x5468D0 / 0x546920 out of line), the last find's name in its own block; one dead read of 0x544C50's accessor before the result texts, two at the end (D272) (0x5443F0)
+// 0x5443F0: a named packet with its id read first (the client's lea [esp+S] argument; 0x545D30's local). The Unknown110 branch before the refresh and the cases 17..14 in the client's order (its blocks, its jump table); 'Validity' / 'Mode' through Find_Root_Field with named AuxDataName locals (the Casts 0x5468D0 / 0x546920 out of line), the last find's name in its own block; every pointer test written != NULL (the result block's 0x544C50 copies as the client's with no dead read: any one test back to the bare form loses 0x5443F0, D1) (0x5443F0)
 // @0x5443F0
 void UIAnalyzeClass::Unknown_60()
 {
@@ -323,15 +323,15 @@ void UIAnalyzeClass::Unknown_60()
 			Unknown_544C50(6, true, Unknown_B7967C[10]);
 			Unknown_544C50(7, true, Unknown_B7967C[10]);
 			if (!IsAnalyzing) {
-				if (ResultStrip) {
+				if (ResultStrip != NULL) {
 					ResultStrip->Set_Drag_Enabled(true);
 				}
-				if (OverStrip) {
+				if (OverStrip != NULL) {
 					OverStrip->Set_Drag_Enabled(true);
 				}
 			}
 			DeltaTemplateClass<UnknownB01394Enum> *validity = Unknown_Find_Valid<DeltaTemplateClass<UnknownB01394Enum> >(Unknown10C, "Validity");
-			if (validity && validity->Value == 15) {
+			if (validity != NULL && validity->Value == 15) {
 				int player = ((SpaceClientClass *)Client)->PlayerID; ManufactureActionPacketClass packet(player, 1); Client->Send_Packet(&packet);	// NAME 2 builder [player, packet]: player holds ((SpaceClientClass *)Client)->PlayerID, packet built from (player, 1)
 			}
 		}
@@ -341,12 +341,12 @@ void UIAnalyzeClass::Unknown_60()
 
 
 		AuxDataName name("Validity"); DeltaTemplateClass<UnknownB01394Enum> *validity = Find_Root_Field<DeltaTemplateClass<UnknownB01394Enum> >(Unknown10C, name);
-		if (validity && validity->Is_Valid() && validity->Value != 13) {
+		if (validity != NULL && validity->Is_Valid() && validity->Value != 13) {
 			IsAnalyzing = false;
 			Unknown114 = Unknown_AEF0EC;
 			Unknown_545610();
 			AuxDataName mode_name("Mode"); DeltaTemplateClass<UnknownB013ECEnum> *mode = Find_Root_Field<DeltaTemplateClass<UnknownB013ECEnum> >(Unknown10C, mode_name);
-			if (mode && mode->Is_Valid()) {
+			if (mode != NULL && mode->Is_Valid()) {
 				bool analyze = mode->Value == 2;
 				const char *result = NULL;
 				const char *text;
@@ -381,7 +381,7 @@ void UIAnalyzeClass::Unknown_60()
 						G_ASSERT(0);
 						break;
 				}
-				if (result) { InterfaceMesh->Peek_Mesh_Object();	// D272: one dead read of 0x544C50's accessor (0 loses 0x5443F0 with the member tests, KD)
+				if (result != NULL) {
 					Unknown_544C50(6, true, result);
 					Unknown_544C50(7, true, text);
 					if (analyze && success) {
@@ -393,7 +393,7 @@ void UIAnalyzeClass::Unknown_60()
 		}
 	} else if (Unknown10C->Is_Changed()) { Unknown_545610(); }
 	{ AuxDataName name("Validity"); DeltaTemplateClass<UnknownB01394Enum> *validity = Unknown_Find_Field<DeltaTemplateClass<UnknownB01394Enum> >(Unknown10C, name);
-	if (validity && validity->Is_Changed()) {
+	if (validity != NULL && validity->Is_Changed()) {
 		Unknown_545610();
 		Show_Failure_Message();
 	} }

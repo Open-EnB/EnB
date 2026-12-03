@@ -178,8 +178,8 @@ void MissionInterface::Unknown_54()
 	Initialize();
 }
 
-// auxdata.h's find through a wrapper whose six dead size() reads (no code) spend the inline budget: 0x5C4C90 then calls the find out of line (0x5AA9D0), as the client does
-template<class C> inline C *Find_Field_Outlined(DeltaContainer *root, const AuxDataName &name) { root->Children.size(); root->Children.size(); root->Children.size(); root->Children.size(); return(Unknown_Find_Field<C>(root, name)); }	// NAME 3 agree qwen+sonnet [root 2, name 2]; was Unknown_Find_Field_Outlined: neutral (D10)	// D272: four dead size() reads (six before 0x5C4C90's test read the member) send the find out of line as the client's 0x5AA9D0
+// auxdata.h's find through a wrapper whose three dead size() reads (no code) spend the inline budget: 0x5C4C90 then calls the find out of line (0x5AA9D0), as the client does
+template<class C> inline C *Find_Field_Outlined(DeltaContainer *root, const AuxDataName &name) { root->Children.size(); root->Children.size(); root->Children.size(); return(Unknown_Find_Field<C>(root, name)); }	// NAME 3 agree qwen+sonnet [root 2, name 2]; was Unknown_Find_Field_Outlined: neutral (D10)	// device (D302): dead-read x3, holds 0x5C4C90 0x5AA9D0 (with Is_Active() at the talk-tree test; 0-2 lose both, D1)
 
 
 
@@ -227,7 +227,7 @@ void MissionInterface::Unknown_60()
 	}
 
 	bool on = false;
-	if (!sclient->Unknown1298 || !sclient->Unknown1298->Active || !UnknownC0) {
+	if (!sclient->Unknown1298 || !sclient->Unknown1298->Is_Active() || !UnknownC0) {
 		if (CurrentMission != NO_CURRENT_MISSION) {
 			DeltaMission *mission = CurrentMissions[CurrentMission];
 			if (mission && (mission->IsComplete.Value || mission->IsFailed.Value || mission->IsExpired.Value || mission->IsForfeitable.Value)) {
