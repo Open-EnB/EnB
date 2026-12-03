@@ -226,16 +226,16 @@ bool GutterRadarClass::Project(const Vector3 &pos, float radius)
 	return(on_screen);
 }
 
-// The returns of an inlined layer keep their own return blocks: the client's first return(1.0f) is not
-// cross-jumped to the final one (0x7B76CE), as it is when the three returns are written in Get_Icon_Scale.
-static float Distance_To_Icon_Scale(float distance, float min_distance, float max_distance, float min_scale)	// NAME 1: what it computes (inlined into 0x7B75E0 only)
-{
-	if (distance < min_distance) {
-		return(1.0f);
-	} else if (distance > max_distance) {
-		return(min_scale);
-	} else return(1.0f - ((distance - min_distance) / (max_distance - min_distance)) * (1.0f - min_scale));
-}
+// The scale as a local set in three branches (D302 (d): no helper layer, code identical): the client's first
+// return(1.0f) is not cross-jumped to the final one (0x7B76CE), as it is when three returns are written here.
+
+
+
+
+
+
+
+
 // the client calls 0x7B75E0 out of line from 0x7B7040 (the scale in a local keeps it there; written as a return of the call, VC6 inlines it)
 // @0x7B75E0
 float GutterRadarClass::Get_Icon_Scale(const Vector3 &pos, float radius)
@@ -248,7 +248,7 @@ float GutterRadarClass::Get_Icon_Scale(const Vector3 &pos, float radius)
 		if (camera) {
 			Vector3 camera_pos = camera->Get_Transform().Get_Translation();
 			float distance = Unknown_831E90(camera_pos, 1.0f, pos, radius);
-			float scale = Distance_To_Icon_Scale(distance, min_distance, max_distance, min_scale);	// NAME 2 builder: the icon scale at that distance
+			float scale; if (distance < min_distance) { scale = 1.0f; } else if (distance > max_distance) { scale = min_scale; } else scale = 1.0f - ((distance - min_distance) / (max_distance - min_distance)) * (1.0f - min_scale);	// NAME 2 builder: the icon scale at that distance
 			return(scale);
 		}
 	}

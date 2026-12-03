@@ -1614,7 +1614,7 @@ bool StarbaseInterface::Process_Input(int key)
 	return(false);
 }
 
-static inline int Unknown_Door_Leads_To(int room, int door) { return(Unknown_B8AB3C[room * 4 + door]); }	// the room a door of a room leads to (0x6366A0's door search: through this layer the allocator gives room edi and the door id edx, as the client)  // NAME 2 builder [Unknown_Door_Leads_To, room, door]: what it returns; the table's row (the room) and column (the door; 0x63FCB0 walks a room's four doors by Room * 4 + i)
+static inline int Unknown_Door_Leads_To(int room, int door) { return(Unknown_B8AB3C[room * 4 + door]); }	// device (D302): inline-helper, holds 0x6366A0	// the room a door of a room leads to (0x6366A0's door search: through this layer the allocator gives room edi and the door id edx, as the client)  // NAME 2 builder [Unknown_Door_Leads_To, room, door]: what it returns; the table's row (the room) and column (the door; 0x63FCB0 walks a room's four doors by Room * 4 + i)
 static inline void Unknown_Show_Ship(StarbaseInterface *ui, RenderObjClass *ship) { Matrix3D tm = ui->InterfaceMesh->Peek_Object()->Get_Bone_Transform("ship"); ((SceneClass *)ui->UnknownB0->Unknown70.Peek())->Add_Render_Object(ship); ui->UnknownB0->Unknown70.Peek()->Add_Light_Environment(ship); ship->Set_Transform(tm); }	// the 'ship' block of 0x6366A0, 0x640360 and 0x6415B0 (its Matrix3D local one level deep: the client's ??_H, Row[3]'s Vector4() 0x468E70 cut out of line, in 0x6366A0 / 0x640360)  // NAME 1: neutral (D10)
 // 0x6366A0 forms: the ship block through Unknown_Show_Ship gives the client's ??_H; the +0x138 store through a pointer local holds the UnknownB0 load after it; the door table read through Unknown_Door_Leads_To with Room in place gives the room load in the else and the client's edi / edx (NX8B); Get_Info() for the column, the map manager through a local, Unknown138 as one dword and the third-person test as one condition give the client's loads, its zero register ebp and its single toggle (O4, SB2)
 // 0x6366A0 (slot +0x58, the interface opened: the room's model in the view, the camera at the door the avatar came
@@ -3617,7 +3617,7 @@ void StarbaseInterface::Unknown_63BB10(GadgetClass *gadget)
 
 
 
-static inline EnvMapManagerClass *Unknown_Env_Maps(ClientClass *client) { return(client->As_Space_Client()->Peek_Environment_Map_Manager()); }	// (0x642740 reads the avatar's environment maps through this layer around As_Space_Client and SpaceClientClass::Peek_Environment_Map_Manager: read in place, the virtual call outside the layer, its arguments' registers and later temporaries are one step off the client's)  // NAME 1 neutral [client 2 builder]: neutral (D10)
+static inline EnvMapManagerClass *Unknown_Env_Maps(ClientClass *client) { return(client->As_Space_Client()->Peek_Environment_Map_Manager()); }	// device (D302): inline-helper, holds 0x642740	// (0x642740 reads the avatar's environment maps through this layer around As_Space_Client and SpaceClientClass::Peek_Environment_Map_Manager: read in place, the virtual call outside the layer, its arguments' registers and later temporaries are one step off the client's)  // NAME 1 neutral [client 2 builder]: neutral (D10)
 // (0x642740) a lounge NPC's wandering avatar from '<race>starbase_ambient.ini', its section the NPC's first name: the walk points
 // Location%02d (OffsetBoneName / DestBoneName bones of ExtraBones), the idle actions Action%02d with their Chance%02d, ExtraName%02d and ExtraAnim%02d
 // 0x642740

@@ -189,7 +189,7 @@ void UIMFDPIPItemClass::Unknown_08()
 	Camera->Set_Viewport(Vector2(p.X * (1.0f / 640.0f), p.Y * (1.0f / 480.0f)), Vector2((p.X + Size.X) * (1.0f / 640.0f), (p.Y + Size.Y) * (1.0f / 480.0f)));
 	float a = 0.5 / Size.Y * Size.X;
 	Camera->Set_View_Plane(Vector2(-a, -0.5f), Vector2(a, 0.5f));
-	MainViewClass *view = *(MainViewClass * volatile *)&((Owner->Client)->As_Space_Client())->MainView;	// provisional (workflow.md 3.1.2): pins pop ebx after test ecx, ecx as the client's 0x5C27C8; NAME 2 builder: holds *(MainViewClass * volatile *)&((Owner->Client)->As_Space_Client())->MainView
+	MainViewClass *view = *(MainViewClass * volatile *)&((Owner->Client)->As_Space_Client())->MainView;	// device (D302): volatile-read, holds 0x5C25C0 (provisional, workflow.md 3.1.2: pins pop ebx after test ecx, ecx as the client's 0x5C27C8)	// NAME 2 builder: holds *(MainViewClass * volatile *)&((Owner->Client)->As_Space_Client())->MainView
 	OrbitalManager *orbitals = view->Orbitals;
 	if (orbitals != NULL) {
 		Vector4 color = orbitals->Get_Light_Color(0);

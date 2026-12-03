@@ -63,7 +63,7 @@ inline void Unknown_Empty(std::string &text) { text.erase(); }	// NAME 1 neutral
 
 
 
-inline bool Is_Hovered_Front(GadgetClass *gadget) { return((bool)(gadget->Is_Mouse_Over() ? gadget->Unknown2C_03 : 0)); }	// (inline: 0x64E7A0's bit test, one word load)  // NAME 3 agree qwen+sonnet; was Is_Unknown2C_02_03: neutral (D10)
+inline bool Is_Hovered_Front(GadgetClass *gadget) { return((bool)(gadget->Is_Mouse_Over() ? gadget->Unknown2C_03 : 0)); }	// device (D302): inline-helper, holds 0x64E7A0	// (inline: 0x64E7A0's bit test, one word load)  // NAME 3 agree qwen+sonnet [gadget 2]; was Is_Unknown2C_02_03: neutral (D10)
 
 // NOT EXACT: 0x64B6E0 (the constructor: the +0x174 stores scheduled after the fill's setup)
 TalkTreeInterface::TalkTreeInterface(SpaceClientClass *client, int mode) :
@@ -354,7 +354,7 @@ void TalkTreeInterface::Unknown_7C(UIViewClass *view, bool arg)
 	}
 }
 
-static inline void Clear_Responses(std::vector<TalkTreeResponseStruct> &v) { v.erase(v.begin(), v.end()); }	// NAME 3 agree qwen+sonnet: neutral (D10): the layer that gives 0x64CC90 the client's out-of-line operator= 0x64F0B0 and _Destroy 0x64F070
+static inline void Clear_Responses(std::vector<TalkTreeResponseStruct> &v) { v.erase(v.begin(), v.end()); }	// device (D302): inline-helper, holds 0x64F070	// NAME 3 agree qwen+sonnet [v 1]: neutral (D10): the layer that gives 0x64CC90 the client's out-of-line operator= 0x64F0B0 and _Destroy 0x64F070
 // NOT EXACT: 0x64CC90 (Unknown_90: inline-budget: the client calls the NpcSoundFileName erase's _Split and _Eos and inlines the assign's _Eos, ours the reverse; frame 8 vs the client's 4)
 void TalkTreeInterface::Process_Packet(TalkTreePacketClass *packet)
 {

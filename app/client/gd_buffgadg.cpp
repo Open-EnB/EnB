@@ -232,7 +232,7 @@ bool BuffGadgetClass::Update_Info(const BuffDataClass &info, const DurationClass
 	unsigned int old_count = Info.Elements.size();
 	unsigned int count = info.Elements.size();
 	bool grew = count > old_count;
-	bool later = info.RemovalTime.Time > now.Time && !(*(volatile bool *)&was_permanent) && info.RemovalTime.Time > Info.RemovalTime.Time;	// provisional (workflow.md 3.1.2): pins now -> edx, info low -> ecx at 0x66625E
+	bool later = info.RemovalTime.Time > now.Time && !(*(volatile bool *)&was_permanent) && info.RemovalTime.Time > Info.RemovalTime.Time;	// device (D302): volatile-read, holds 0x6661F0 (provisional, workflow.md 3.1.2: pins now -> edx, info low -> ecx at 0x66625E)	// NAME 2 [later 2]: what they hold
 	Info = info;
 	Unknown_666570();
 	if (!IsHovered) {

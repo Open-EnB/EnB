@@ -31,7 +31,7 @@ void Unknown_812390(RenderObjClass *robj, std::vector<ColorizationRegionStruct> 
 // The decals by slot (0x18 bytes each, 16 slots: DecalStruct's layout, the slot in +0x00, 0x7FFFFFF in +0x04 for none)
 #define MAX_NUM_DECAL_SLOTS 16	// NAME 2 builder: the FAIL_IF's 'slot_id >= MAX_NUM_DECAL_SLOTS'
 
-static void Unknown_Assign(Unknown619280Class &d, const Unknown619280Class &s) { d = s; }	// (inline: 0x80EAF0 calls operator= 0x75DA20 out of line one layer down)  // NAME 1: neutral (D10)
+static void Unknown_Assign(Unknown619280Class &d, const Unknown619280Class &s) { d = s; }	// device (D302): inline-helper, holds 0x80EAF0 0x75DA20 0x812390	// (inline: 0x80EAF0 calls operator= 0x75DA20 out of line one layer down)  // NAME 1 [d 1, s 1]: neutral (D10)
 // A mesh named '[prefix.]decalNN' gets slot NN's material (an empty slot's from the library, else the slot's decal
 // tinted by its colour): the mesh made unique, its passes, two texture stages, shader and vertex material replaced and
 // its material info rebuilt; anything else recurses over its sub-objects

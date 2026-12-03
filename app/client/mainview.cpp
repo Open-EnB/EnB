@@ -892,10 +892,10 @@ Vector3 Unknown_50EE60(const Vector3 &source)
 
 
 
-// The clock the sky runs on (SpaceClientClass +0x10BC plus the server offset +0x10C0), two inline layers deep: the client calls
+// The clock the sky runs on (SpaceClientClass +0x10BC plus the server offset +0x10C0), two inline layers deep: the client calls // device (D302): inline-layer x2, holds 0x514B00
 // DurationClass::operator+ out of line (0x514B00, its only copy), as VC6 does at this depth (one layer inlines it)
-static inline DurationClass Get_Server_Time(SpaceClientClass *client) { return DurationClass((unsigned)client->CurrentTime) + client->ServerTimeOffset; }	// NAME 3 agree qwen+sonnet; was Unknown_Server_Time: neutral (D10)
-static inline DurationClass Unknown_Time(SpaceClientClass *client) { return Get_Server_Time(client); }	// NAME 1: neutral (D10)
+static inline DurationClass Get_Server_Time(SpaceClientClass *client) { return DurationClass((unsigned)client->CurrentTime) + client->ServerTimeOffset; }	// device (D302): inline-helper, holds 0x514B00	// NAME 3 agree qwen+sonnet [client 2]; was Unknown_Server_Time: neutral (D10)
+static inline DurationClass Unknown_Time(SpaceClientClass *client) { return Get_Server_Time(client); }	// device (D302): inline-helper, holds 0x514B00	// NAME 1 [client 2]: neutral (D10)
 // NOT EXACT 0x50F1B0: 1.00 (masked 10 -> 4, raw 207 -> 9, frame 0xCC = client; 4 x87 rows left in r49 frame*offset Row 1; attempts.csv 0x50F1B0)
 void MainViewClass::Update(CameraClass *camera, bool under)
 {
@@ -1387,7 +1387,7 @@ void MainViewClass::Render_Sea_Tint(Vector3 &arg)
 
 
 
-template<class C> inline C *Unknown_Find_Field_Layer(DeltaContainer *root, const AuxDataName &name) { return(Unknown_Find_Field<C>(root, name)); }  // NAME 1: neutral (D10): 0x512400's set lookup layer (the client calls Unknown_Find_Field out of line there, the other four through Unknown_Find_Set_Field)
+template<class C> inline C *Unknown_Find_Field_Layer(DeltaContainer *root, const AuxDataName &name) { return(Unknown_Find_Field<C>(root, name)); }  // device (D302): inline-helper, holds 0x512400	// NAME 1 [root 2, name 2]: neutral (D10): 0x512400's set lookup layer (the client calls Unknown_Find_Field out of line there, the other four through Unknown_Find_Set_Field)
 
 
 

@@ -42,7 +42,7 @@ int Unknown_42E3B0(int unknown1, int unknown2)
 	}
 }
 
-static inline KeyQueueClass *New_Key_Queue_Raw()	// NAME 1 [New_Key_Queue_Raw]: no code of its own (D185 variant: two inline layers keep the element constructor 0x42ED50 out of line)
+static inline KeyQueueClass *New_Key_Queue_Raw()	// device (D302): inline-helper, holds 0x42ED50 0x42E4A0	// NAME 1 [New_Key_Queue_Raw]: no code of its own (D185 variant: two inline layers keep the element constructor 0x42ED50 out of line)
 {
 	return new KeyQueueClass;
 }

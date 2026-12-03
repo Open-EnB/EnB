@@ -139,8 +139,8 @@ void Unknown68C5A0Class::Clear()
 {
 	Usable = true;
 }
-static inline void Set_Cannot_Use_Indicator(InventoryRenderClass *render, bool usable) { render->Unknown_68EAE0(!usable, render->CannotUseIndicator); }	// 0x68C6B0's inline layer (D246: the client calls 0x68EAE0 there, inlines it in 0x68E360)  // NAME 3 agree qwen+sonnet; was Unknown_Cannot_Use: neutral (D10)
-static inline void Unknown_Refresh(InventoryRenderClass *render, int level, int count, bool usable, ItemTemplateClass *item) { render->Set_Level(level); render->Set_Count(count); Set_Cannot_Use_Indicator(render, usable); render->Unknown_68EB10(item); }	// 0x68C6B0's inline layer  // NAME 1 neutral [render 2, level 2, count 2, usable 2, item 3 agree]: neutral (D10)
+static inline void Set_Cannot_Use_Indicator(InventoryRenderClass *render, bool usable) { render->Unknown_68EAE0(!usable, render->CannotUseIndicator); }	// device (D302): inline-helper, holds near miss 0x68C6B0 (res 8)	// 0x68C6B0's inline layer (D246: the client calls 0x68EAE0 there, inlines it in 0x68E360)  // NAME 3 agree qwen+sonnet [render 2, usable 2]; was Unknown_Cannot_Use: neutral (D10)
+static inline void Unknown_Refresh(InventoryRenderClass *render, int level, int count, bool usable, ItemTemplateClass *item) { render->Set_Level(level); render->Set_Count(count); Set_Cannot_Use_Indicator(render, usable); render->Unknown_68EB10(item); }	// device (D302): inline-helper, holds near miss 0x68C6B0 (res 8)	// 0x68C6B0's inline layer  // NAME 1 neutral [render 2, level 2, count 2, usable 2, item 3 agree]: neutral (D10)
 
 
 
@@ -254,7 +254,7 @@ TextureClass *InventoryRenderClass::Unknown_34()
 
 
 
-static inline bool Unknown_Has_Value(float value) { return(value != -1.0f); }	// 0x68CCC0's inline for its two structure tests (D272: no bytes of its own; with both tests through it VC6 computes _N + _Len and stores _Eos at [ebx+eax] in the nine inlined appends as the client, with one or none it keeps the source order)  // NAME 1: neutral (D10)
+static inline bool Unknown_Has_Value(float value) { return(value != -1.0f); }	// device (D302): inline-helper, holds 0x68CCC0	// 0x68CCC0's inline for its two structure tests (D272: no bytes of its own; with both tests through it VC6 computes _N + _Len and stores _Eos at [ebx+eax] in the nine inlined appends as the client, with one or none it keeps the source order)  // NAME 1 [value 2]: neutral (D10)
 // (0x68CCC0: exact with Unknown_Has_Value; the cases in the client's order 0, -1, 4, 0x40, 0x80: its tables 0x68D3B0 / 0x68D398; the Quality line tests structure as the client does)
 // 0x68CCC0
 const char *InventoryRenderClass::Unknown_28(std::string *string)

@@ -391,7 +391,7 @@ public:
 
 static const char *Unknown_B81880[] = { "Manufacturing Target", "Attempt Succeeded", "N/A", " " };	// NAME 1: neutral (D10)
 // (the set-field find by an AuxDataName: auxdata.h's Unknown_Find_Set_Field; BD3, was this file's copy Unknown_Find_Valid)
-template<class C> inline C *Unknown_Find_Valid_Field(DeltaContainer *const &root, const char *name) { AuxDataName n(name); DeltaContainer *r = root; C *t = Unknown_Find_Field<C>(r, n); return((t && t->Is_Valid()) ? t : NULL); } template<class C> inline C *Unknown_Find_Valid(DeltaContainer *const &root, const char *name) { return(Unknown_Find_Valid_Field<C>(root, name)); }	// NAME 1 neutral [n 1, r 1, t 1, Unknown_Find_Valid 1]: neutral (D10): as ui_analyze.cpp's (two inline layers: the client's finds 0x546780 / 0x5467F0 out of line in 0x5B4680); Is_Valid as one conditional (the if form loses 0x5B4B10)
+template<class C> inline C *Unknown_Find_Valid_Field(DeltaContainer *const &root, const char *name) { AuxDataName n(name); DeltaContainer *r = root; C *t = Unknown_Find_Field<C>(r, n); return((t && t->Is_Valid()) ? t : NULL); } template<class C> inline C *Unknown_Find_Valid(DeltaContainer *const &root, const char *name) { return(Unknown_Find_Valid_Field<C>(root, name)); }	// device (D302): inline-helper x2, holds 0x5B4680 0x5B4B10	// NAME 1 neutral [n 1, r 1, t 1, Unknown_Find_Valid 1]: neutral (D10): as ui_analyze.cpp's (two inline layers: the client's finds 0x546780 / 0x5467F0 out of line in 0x5B4680); Is_Valid as one conditional (the if form loses 0x5B4B10)
 // 0x5AFFC0
 void UIManuClass::Unknown_54()
 {
@@ -641,7 +641,7 @@ bool UIManuClass::Process_Input(int key)
 
 
 
-template<class C> inline C *Unknown_Manu_Raw_Field(DeltaContainer *const &root, const char *name) { AuxDataName n(name); DeltaContainer *r = root; return(Unknown_Find_Field<C>(r, n)); }	// NAME 1 neutral [root 2, name 2, n 1, r 1]: auxdata.h's find through one inline layer (the second, Unknown_Manu_Raw, was invented: removed, identical code, as ui_refinery.cpp); root the aux data root, name the field's name, n / r their copies: out of line as the client in 0x5B5320 (0x5465C0 / 0x5466A0 / 0x546710 / 0x5B7130 / 0x5B6DB0), 0x5B4B10 (0x5466A0) and 0x5B2480 (0x5465C0)
+template<class C> inline C *Unknown_Manu_Raw_Field(DeltaContainer *const &root, const char *name) { AuxDataName n(name); DeltaContainer *r = root; return(Unknown_Find_Field<C>(r, n)); }	// device (D302): inline-helper, holds 0x5B2480 0x5B2BD0 0x5B5320 0x4A58C0	// NAME 1 neutral [root 2, name 2, n 1, r 1]: auxdata.h's find through one inline layer (the second, Unknown_Manu_Raw, was invented: removed, identical code, as ui_refinery.cpp); root the aux data root, name the field's name, n / r their copies: out of line as the client in 0x5B5320 (0x5465C0 / 0x5466A0 / 0x546710 / 0x5B7130 / 0x5B6DB0), 0x5B4B10 (0x5466A0) and 0x5B2480 (0x5465C0)
 
 
 // 0x5B1AF0
@@ -782,7 +782,7 @@ void UIManuClass::Unknown_5B2230()
 	}
 }
 
-// The 'Validity' find out of line as the client (0x5465C0) through two inline layers; both branches end in Unknown0CC[1]'s slot +0x40 (0x5B271A)
+// The 'Validity' find out of line as the client (0x5465C0) through two inline layers; both branches end in Unknown0CC[1]'s slot +0x40 (0x5B271A) // device (D302): inline-layer x2, holds 0x5B2480
 void UIManuClass::Update_Buttons()
 {
 	RefCountPtr<FontSys> go;
@@ -1249,7 +1249,7 @@ void UIManuClass::Update_Category_Icon(int level)
 	}
 }
 
-// The finds through Unknown_Find_Valid (two inline layers, above): out of line as the client's (0x5B4680)
+// The finds through Unknown_Find_Valid (two inline layers, above): out of line as the client's (0x5B4680) // device (D302): inline-layer x2, holds 0x5B4680
 void UIManuClass::Unknown_5B4680()
 {
 	UIManuCurrentCategoryClass *current = Unknown_Find_Valid<UIManuCurrentCategoryClass>(TargetAuxData, "CurrentItemCategory");
