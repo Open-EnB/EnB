@@ -480,7 +480,7 @@ static inline bool Clamp_Changed(float &value, float min, float max)
 	}
 	return(false);
 }
-// NOT EXACT: shape (residue 1: the client's 'test al, al' after 'or al, cl' for 'x | y'); the EngineThrustState find is auxdata.h's set find by the literal (C28; was a local Find_Aux and the +0x70 test in place: the register swaps after the thrust sound went with it); 'Type == 1' at done (cmp byte, not the switch 0x6F5A40) and 'x | y' (or al, cl) are the client's (B12)
+// the XY clamp's result is a 'changed' flag set in the type test (else false) and tested after the join: the client's 'test al, al' after 'or al, cl' (X3; a test of 'x | y' in place loses the test); the EngineThrustState find is auxdata.h's set find by the literal (C28); 'Type == 1' at done (cmp byte, not the switch 0x6F5A40) and 'x | y' (or al, cl) are the client's (B12)
 // 0x6F4610
 Matrix3D ClientObjectClass::Unknown_28(bool thrust)
 {
@@ -550,13 +550,13 @@ done:
 				tm.Set_Translation(pos);
 			}
 		}
+		bool changed;	// NAME 2 builder: whether the X / Y clamp moved the position
 		if (PositionalState->Get_Type() != 12 && PositionalState->Get_Type() != 13 && PositionalState->Get_Type() != PositionalStateClass::CLIENT_SIDE_PROCEDURAL) {
 			bool x = Clamp_Changed(pos.X, Client->MinBounds.X, Client->MaxBounds.X);
 			bool y = Clamp_Changed(pos.Y, Client->MinBounds.Y, Client->MaxBounds.Y);
-			if (x | y) {
-				tm.Set_Translation(pos);
-			}
-		}
+			changed = x | y;
+		} else changed = false;
+		if (changed) { tm.Set_Translation(pos); }
 	}
 	return(tm);
 }
