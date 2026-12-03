@@ -21,7 +21,7 @@
 #include "..\shared\auxdata\auxdata.h"
 // (the FAIL_IFs' InterfaceMesh is the interface base's +0x84, Unknown5BB320Class::InterfaceMesh: sclient.h)
 
-#include "aux_roots.h"				// DeltaMissionClass (after auxdata.h, as ui_buff.cpp)
+#include "aux_roots_types.h"				// DeltaMissionClass (after auxdata.h, as ui_buff.cpp)
 
 
 
