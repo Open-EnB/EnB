@@ -1242,34 +1242,34 @@ UnknownRootClass *ClientObjectClass::Unknown_Create_Aux_Root(int type, int unkno
 	return 0;
 }
 
-// Ship's narrow Add (0x6F8C70)
-void DeltaShipClass::Add(int narrow, DeltaItem *child)  // NAME 2 builder [narrow 2, child 2]
-{
-	DeltaContainer::Add(child); child->DeltaItem::As_Delta();	// the dead read spends inline budget as the client's (D272): Ship inlines four narrow Adds (Name-Rank), calls the rest
-	if (narrow == 1) {
-		child->EncoderMask = 0xCF;
-	}
-}
-
 #include "aux_item.h"	// Ship.Inventory.Cargo.N (0x6FA150): the item family's constructor
-
-#include "aux_manu.h"	// ManufacturingLab.PrimaryCategories.N (0x6FB1E0): the manufacturing family's
-
-// ManufacturingLab.KnownFormula.N (0x6FB760)
-inline
-KnownFormulaData::KnownFormulaData(const char *name) :
-	DeltaContainer(name),
-	ItemName("ItemName", ""),
-	ItemID("ItemID", -1),
-	TechLevel("TechLevel")
-{
-	Add(&ItemName);
-	Add(&ItemID);
-	Add(&TechLevel);
-}
 
 #include "aux_buff.h"	// Ship.BuffArray.N.Elements.N (0x707430): the buff family's constructor
 // (end of the region tools/re/auxroots.py generates)
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 

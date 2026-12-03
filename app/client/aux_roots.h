@@ -157,23 +157,7 @@
 class DeltaShakeClass : public DeltaContainer
 {
 public:
-#if defined(AUX_ROOTS_ALL) || defined(AUX_CTORS_SHIP) || defined(AUX_CTORS_SHAKE)
-	DeltaShakeClass(const char *name) :
-		DeltaContainer(name),
-		Unknown9C(0),
-		ForceX("ForceX"),
-		ForceY("ForceY"),
-		ForceZ("ForceZ"),
-		Damage("Damage")
-	{
-		Add(&ForceX);
-		Add(&ForceY);
-		Add(&ForceZ);
-		Add(&Damage);
-	}
-#else
 	DeltaShakeClass(const char *name);
-#endif
 
 	int Unknown9C;	// +0x9C  // NAME 1: neutral (D10): a member, not a field of the tree
 	DeltaTemplateClass<float> ForceX;	// +0xA0
@@ -277,35 +261,6 @@ public:
 
 
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 #include "aux_roots_shipinv.h"
 
 
@@ -345,16 +300,123 @@ public:
 
 
 
+// vtable 0xB00AB0 (e.g. Ship.BaseStats)
+// NAME 5: thunk order A, binary.md 5.11; before the rename NAME 4: Net-7 AuxStats confirmed by structure (C# fields = ours (same names, same order); Net-7 Construct 15 children = ours); C# ShipStats
+class DeltaStatsContainer : public DeltaContainer
+{
+public:
+	DeltaStatsContainer(const char *name);	// NAME 5 thunk A [name 2]
 
+	DeltaTemplateClass<int> Defense;	// +0x9C  // NAME 5 string: the aux tree's field name
+	DeltaTemplateClass<int> MissileDefense;	// +0x124  // NAME 5 string: the aux tree's field name
+	DeltaTemplateClass<int> Speed;	// +0x1AC  // NAME 5 string: the aux tree's field name
+	DeltaTemplateClass<int> WarpSpeed;	// +0x234  // NAME 5 string: the aux tree's field name
+	DeltaTemplateClass<int> WarpPowerLevel;	// +0x2BC  // NAME 5 string: the aux tree's field name
+	DeltaTemplateClass<int> TurnRate;	// +0x344  // NAME 5 string: the aux tree's field name
+	DeltaTemplateClass<int> ScanRange;	// +0x3CC  // NAME 5 string: the aux tree's field name
+	DeltaTemplateClass<int> Visibility;	// +0x454  // NAME 5 string: the aux tree's field name
+	DeltaTemplateClass<int> ResistImpact;	// +0x4DC  // NAME 5 string: the aux tree's field name
+	DeltaTemplateClass<int> ResistExplosive;	// +0x564  // NAME 5 string: the aux tree's field name
+	DeltaTemplateClass<int> ResistPlasma;	// +0x5EC  // NAME 5 string: the aux tree's field name
+	DeltaTemplateClass<int> ResistEnergy;	// +0x674  // NAME 5 string: the aux tree's field name
+	DeltaTemplateClass<int> ResistEMP;	// +0x6FC  // NAME 5 string: the aux tree's field name
+	DeltaTemplateClass<int> ResistChemical;	// +0x784  // NAME 5 string: the aux tree's field name
+	DeltaTemplateClass<int> ResistPsionic;	// +0x80C  // NAME 5 string: the aux tree's field name
+};
 
+// Ship's member compounds' constructors, out of their classes in the client's order of their ??_G / ~ (auxroots.py MEMBER_OOC)
+#if defined(AUX_ROOTS_ALL) || defined(AUX_CTORS_SHIP)
+inline DeltaStatsContainer::DeltaStatsContainer(const char *name) :
+	DeltaContainer(name),
+	Defense("Defense"),
+	MissileDefense("MissileDefense"),
+	Speed("Speed"),
+	WarpSpeed("WarpSpeed"),
+	WarpPowerLevel("WarpPowerLevel"),
+	TurnRate("TurnRate"),
+	ScanRange("ScanRange"),
+	Visibility("Visibility"),
+	ResistImpact("ResistImpact"),
+	ResistExplosive("ResistExplosive"),
+	ResistPlasma("ResistPlasma"),
+	ResistEnergy("ResistEnergy"),
+	ResistEMP("ResistEMP"),
+	ResistChemical("ResistChemical"),
+	ResistPsionic("ResistPsionic")
+{
+	Add(&Defense);
+	Add(&MissileDefense);
+	Add(&Speed);
+	Add(&WarpSpeed);
+	Add(&WarpPowerLevel);
+	Add(&TurnRate);
+	Add(&ScanRange);
+	Add(&Visibility);
+	Add(&ResistImpact);
+	Add(&ResistExplosive);
+	Add(&ResistPlasma);
+	Add(&ResistEnergy);
+	Add(&ResistEMP);
+	Add(&ResistChemical);
+	Add(&ResistPsionic);
+}
+#endif
 
+#if defined(AUX_ROOTS_ALL) || defined(AUX_CTORS_LEGO)
+inline DeltaLegoClass::DeltaLegoClass(const char *name) :	// NAME 2 net7 [name 2]: the class's (Net-7's structure name); the field's name, the base's argument
+	DeltaContainer(name),
+	Scale("Scale", 1.0f),
+	Attachments("Attachments", 18)
+{
+	Add(&Scale);
+	Add(&Attachments);
+}
+#endif
 
+#if defined(AUX_ROOTS_ALL) || defined(AUX_CTORS_SHIPINV)
+inline DeltaShipInvClass::DeltaShipInvClass(const char *name) :	// NAME 2 net7 [name 2]: the class's (Net-7's structure name); the field's name, the base's argument
+	DeltaContainer(name),
+	CargoSpace("CargoSpace"),
+	EquipMountModel("EquipMountModel", ""),
+	Mounts("Mounts", 20),
+	MountBoneNames("MountBoneNames", 20),
+	FutureWeapons("FutureWeapons"),
+	FutureDevices("FutureDevices"),
+	Cargo("Cargo", 40),
+	Equipped("Equipped", 20),
+	Ammo("Ammo", 20),
+	Hull("Hull", 1),
+	PlayerTrade("PlayerTrade", 6)
+{
+	Add(&CargoSpace);
+	Add(&EquipMountModel);
+	Add(&Mounts);
+	Add(&MountBoneNames);
+	Add(&FutureWeapons);
+	Add(&FutureDevices);
+	Add(&Cargo);
+	Add(&Equipped);
+	Add(&Ammo);
+	Add(&Hull);
+	Add(&PlayerTrade);
+}
+#endif
 
-
-
-
-
-
+#if defined(AUX_ROOTS_ALL) || defined(AUX_CTORS_SHIP) || defined(AUX_CTORS_SHAKE)
+inline DeltaShakeClass::DeltaShakeClass(const char *name) :	// NAME 2 net7 [name 2]: the class's (Net-7's structure name); the field's name, the base's argument
+	DeltaContainer(name),
+	Unknown9C(0),
+	ForceX("ForceX"),
+	ForceY("ForceY"),
+	ForceZ("ForceZ"),
+	Damage("Damage")
+{
+	Add(&ForceX);
+	Add(&ForceY);
+	Add(&ForceZ);
+	Add(&Damage);
+}
+#endif
 
 // vtable 0xB01F74 (e.g. Ship.BuffArray.N.Elements.N)
 // NAME 2 net7: Net-7 AuxElement confirmed by structure (Net-7 Construct 5 = ours; the element of AuxElements (Net-7 sizes that 4, the client 5); C# fields = ours (same names, same order)); C# BuffElement
@@ -436,67 +498,6 @@ typedef DeltaDerivedItemArrayClass<DeltaBuffClass> DeltaBuffsClass;
 
 
 
-// vtable 0xB00AB0 (e.g. Ship.BaseStats)
-// NAME 5: thunk order A, binary.md 5.11; before the rename NAME 4: Net-7 AuxStats confirmed by structure (C# fields = ours (same names, same order); Net-7 Construct 15 children = ours); C# ShipStats
-class DeltaStatsContainer : public DeltaContainer
-{
-public:
-#if defined(AUX_ROOTS_ALL) || defined(AUX_CTORS_SHIP)
-	DeltaStatsContainer(const char *name) :	// NAME 5 thunk A [name 2]
-		DeltaContainer(name),
-		Defense("Defense"),
-		MissileDefense("MissileDefense"),
-		Speed("Speed"),
-		WarpSpeed("WarpSpeed"),
-		WarpPowerLevel("WarpPowerLevel"),
-		TurnRate("TurnRate"),
-		ScanRange("ScanRange"),
-		Visibility("Visibility"),
-		ResistImpact("ResistImpact"),
-		ResistExplosive("ResistExplosive"),
-		ResistPlasma("ResistPlasma"),
-		ResistEnergy("ResistEnergy"),
-		ResistEMP("ResistEMP"),
-		ResistChemical("ResistChemical"),
-		ResistPsionic("ResistPsionic")
-	{
-		Add(&Defense);
-		Add(&MissileDefense);
-		Add(&Speed);
-		Add(&WarpSpeed);
-		Add(&WarpPowerLevel);
-		Add(&TurnRate);
-		Add(&ScanRange);
-		Add(&Visibility);
-		Add(&ResistImpact);
-		Add(&ResistExplosive);
-		Add(&ResistPlasma);
-		Add(&ResistEnergy);
-		Add(&ResistEMP);
-		Add(&ResistChemical);
-		Add(&ResistPsionic);
-	}
-#else
-	DeltaStatsContainer(const char *name);	// NAME 5 thunk A [name 2]
-#endif
-
-	DeltaTemplateClass<int> Defense;	// +0x9C
-	DeltaTemplateClass<int> MissileDefense;	// +0x124
-	DeltaTemplateClass<int> Speed;	// +0x1AC
-	DeltaTemplateClass<int> WarpSpeed;	// +0x234
-	DeltaTemplateClass<int> WarpPowerLevel;	// +0x2BC
-	DeltaTemplateClass<int> TurnRate;	// +0x344
-	DeltaTemplateClass<int> ScanRange;	// +0x3CC
-	DeltaTemplateClass<int> Visibility;	// +0x454
-	DeltaTemplateClass<int> ResistImpact;	// +0x4DC
-	DeltaTemplateClass<int> ResistExplosive;	// +0x564
-	DeltaTemplateClass<int> ResistPlasma;	// +0x5EC
-	DeltaTemplateClass<int> ResistEnergy;	// +0x674
-	DeltaTemplateClass<int> ResistEMP;	// +0x6FC
-	DeltaTemplateClass<int> ResistChemical;	// +0x784
-	DeltaTemplateClass<int> ResistPsionic;	// +0x80C
-};
-
 // vtable 0xB0094C, constructor 0x6F66E0
 // NAME 2 d24: the client's root string "Ship", Westwood XxxClass (D24); structure = Net-7 AuxShipIndex / C# ShipObject (C# fields = ours (same names, same order); Net-7 Construct 58 children = ours)
 class DeltaShipClass : public UnknownRootClass
@@ -504,7 +505,17 @@ class DeltaShipClass : public UnknownRootClass
 public:
 	DeltaShipClass(int unknown);
 	void Add(DeltaItem *child) { DeltaContainer::Add(child); }  // NAME 2 builder [child 2]
+#if defined(AUX_ROOTS_ALL) || defined(AUX_CTORS_SHIP)
+	void Add(int narrow, DeltaItem *child)	// 0x6F8C70: narrow sets the mask to 0xCF  // NAME 2 builder [narrow 2, child 2]
+	{
+		DeltaContainer::Add(child); child->DeltaItem::As_Delta();	// device (D302): dead-read x1, holds 0x6F66E0 (Ship inlines four narrow Adds, Name-Rank, and calls the rest, D272)
+		if (narrow == 1) {
+			child->EncoderMask = 0xCF;
+		}
+	}
+#else
 	void Add(int narrow, DeltaItem *child);	// 0x6F8C70: narrow sets the mask to 0xCF  // NAME 2 builder [narrow 2, child 2]
+#endif
 
 	DeltaString Name;	// +0xA0  // NAME 5 string: the aux tree's field name
 	DeltaString Owner;	// +0x128  // NAME 5 string: the aux tree's field name
@@ -1232,6 +1243,23 @@ inline DeltaHarvestableClass::DeltaHarvestableClass(int unknown) :
 	Add(&PercentFull);
 	Add(&TechLevel);
 	DeltaContainer::Initialize();
+}
+#endif
+
+#if defined(AUX_ROOTS_ALL)
+#include "aux_manu.h"	// ManufacturingLab.PrimaryCategories.N (0x6FB1E0): the manufacturing family's
+
+// ManufacturingLab.KnownFormula.N (0x6FB760)
+inline
+KnownFormulaData::KnownFormulaData(const char *name) :
+	DeltaContainer(name),
+	ItemName("ItemName", ""),
+	ItemID("ItemID", -1),
+	TechLevel("TechLevel")
+{
+	Add(&ItemName);
+	Add(&ItemID);
+	Add(&TechLevel);
 }
 #endif
 

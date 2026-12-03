@@ -47,18 +47,7 @@ public:
 class DeltaLegoClass : public DeltaContainer
 {
 public:
-#if defined(AUX_ROOTS_ALL) || defined(AUX_CTORS_LEGO)
-	DeltaLegoClass(const char *name) :
-		DeltaContainer(name),
-		Scale("Scale", 1.0f),
-		Attachments("Attachments", 18)
-	{
-		Add(&Scale);
-		Add(&Attachments);
-	}
-#else
 	DeltaLegoClass(const char *name);
-#endif
 
 	DeltaTemplateClass<float> Scale;	// +0x9C
 	DeltaItemArrayClass<DeltaAttachmentClass> Attachments;	// +0x124

@@ -137,6 +137,23 @@ INLINE_ROOT_VT = {'Planet': 0xB00894, 'Stargate': 0xB007DC, 'Starbase': 0xB00838
 # then emits all of these in the client's order; co 0x6FD310 exact at the pad of the day).
 INCLASS_ROOT_DTOR = {'Hulk': (0xB008F0, 0x6F9550), 'Planet': (0xB00894, 0x6F94A0),
                      'Starbase': (0xB00838, 0x6F93F0), 'Stargate': (0xB007DC, 0x6F9E20)}
+# VC6 defines a class's implicit ??_G / ~ where its vtable is first needed (its constructor's definition) and a template
+# member where it is first instantiated, and emits the pending inline copies in that definition order (PH3, run
+# 2026-12-03-night; the note at SEND_HEADER_ROOTS). The client's co emits in Ship's group T<int>'s ~ 0x6F8660, then
+# the ??_G / ~ of Stats 0x6F8680, Lego 0x6F8740, ShipInv 0x6F8850, Shake 0x6F8BE0 (Ship's members in reverse order;
+# their in-class constructors give the classes' order Shake, Lego, ShipInv, Stats), then T<bool>'s ~ 0x6F8C50, Ship's
+# narrow Add 0x6F8C70 and Ship's ??_G 0x6F8CA0. So the four constructors are out of their classes, defined in that
+# order (MEMBER_OOC), after Stats's class and before the Element / Buff classes (MEMBER_OOC_AT: Buff's in-class
+# constructor instantiates T<bool>'s destructor; Stats's class holds T<int> members only, numbered before), and the
+# narrow Add is defined in Ship's class (SHIP_ADD).
+MEMBER_OOC = [('Stats', 0x6F8680), ('Lego', 0x6F8740), ('ShipInv', 0x6F8850), ('Shake', 0x6F8BE0)]
+MEMBER_OOC_MOVED = 0xB00AB0     # Stats's class
+MEMBER_OOC_AT = 0xB01F74        # before Element's class
+# Nested constructors defined right before their root's constructor (PH3): the client's co emits ManufacturingLab
+# 0x6FA6F0, T<B0122C>'s ~ 0x6FB1C0, PrimaryCategories.N 0x6FB1E0, Category's and PrimaryCategory's ??_G / ~,
+# KnownFormula.N 0x6FB760 with its ??_G / ~, then the lab's ??_G 0x6FB980 (defined at the lab's constructor): ours,
+# defined in co.cpp after the factory, followed Component's group.
+NESTED_BEFORE_ROOT = {0x6FB1E0: 'ManufacturingLab', 0x6FB760: 'ManufacturingLab'}
 
 LEAF = {
     0xAEB0E4: ('DeltaString', None),
@@ -861,7 +878,7 @@ class Gen:
             lines.append(f'\t{sig};')
             if ship:
                 lines.append('\tvoid Add(DeltaItem *child) { DeltaContainer::Add(child); }  // NAME 2 builder [child 2]')
-                lines.append('\tvoid Add(int narrow, DeltaItem *child);\t// 0x6F8C70: narrow sets the mask to 0xCF  // NAME 2 builder [narrow 2, child 2]')
+                lines += SHIP_ADD.replace('%(not_exact)s', not_exact(0x6F8C70)).split('\n')
         elif vt in self.ooline:
             # the client's out-of-line copy of an inline constructor: VC6 emits it right after its
             # first caller that didn't inline it (0x6FA150 after Harvestable 0x6F9ED0, 0x6FB1E0
@@ -1225,6 +1242,10 @@ inline char *Unknown_Hex_String(char *buf, int size, const unsigned char *data, 
 # defined last, not the client's order); in co.cpp, the client's object (its constructors 0x6F6000-0x6FBEF0, the
 # template instances 0x7014B0..0x7045F0 and the numbering initialisers 0x7057D0 / 0x707A20 / 0x709B80 in its tail),
 # the client's address order holds them over a window several values wide (.work/pad/measure.tsv; COM's sweep).
+# PH3 (run 2026-12-03-night): with MEMBER_OOC's out-of-class constructors (+8 keys), Ship's narrow Add in its class
+# (-3) and NESTED_BEFORE_ROOT (0) co.obj emits its 0x6F6000-0x6FBEF0 functions in the client's order but Harvestable's
+# ??_G / ~, and the pad-less unit holds all six watched pairs at key shifts 62, 63 and 0 (keyshift.py, PH's ks.py
+# driver): the pad no longer stands for missing keys (its value is the handoff sweep's, D279).
 SYMBOL_PAD = 58
 PAD = '''
 // VC6 symbol pad (not the client's code): the aux-data constructors (auxroots.py's region above) match only when the
@@ -1309,14 +1330,18 @@ def write_co(out_dir, body, pad):
             f.write(new)
         print(f'auxroots: {CO_CPP}: the generated region rewritten')
 
-SHIP_ADD = '''// Ship's narrow Add (0x6F8C70)
-void DeltaShipClass::Add(int narrow, DeltaItem *child)  // NAME 2 builder [narrow 2, child 2]
-{
-	DeltaContainer::Add(child); child->DeltaItem::As_Delta();	// the dead read spends inline budget as the client's (D272): Ship inlines four narrow Adds (Name-Rank), calls the rest
-	if (narrow == 1) {
-		child->EncoderMask = 0xCF;
+# Ship's narrow Add, defined in its class (MEMBER_OOC's note: the client emits it between T<bool>'s ~ and Ship's ??_G)
+SHIP_ADD = '''#if defined(AUX_ROOTS_ALL) || defined(AUX_CTORS_SHIP)
+	void Add(int narrow, DeltaItem *child)	// 0x6F8C70%(not_exact)s: narrow sets the mask to 0xCF  // NAME 2 builder [narrow 2, child 2]
+	{
+		DeltaContainer::Add(child); child->DeltaItem::As_Delta();	// device (D302): dead-read x1, holds 0x6F66E0 (Ship inlines four narrow Adds, Name-Rank, and calls the rest, D272)
+		if (narrow == 1) {
+			child->EncoderMask = 0xCF;
+		}
 	}
-}'''
+#else
+	void Add(int narrow, DeltaItem *child);	// 0x6F8C70: narrow sets the mask to 0xCF  // NAME 2 builder [narrow 2, child 2]
+#endif'''
 
 FACTORY = '''// the CREATE factory (0x6F6000)
 UnknownRootClass *ClientObjectClass::Unknown_Create_Aux_Root(int type, int unknown)
@@ -1397,6 +1422,53 @@ def family_body(out_dir, header, body):
         with open(path, 'w', encoding='latin-1', newline='\n') as f:
             f.write(new)
         print(f'auxroots: {header}: {first} rewritten')
+
+
+def member_ctors_out_of_class(h):
+    """(h with MEMBER_OOC's gated in-class constructors (family_gate's form) replaced by their prototypes, the
+    out-of-class definitions under the same gate, in MEMBER_OOC's order)."""
+    defs = []
+    for name, _ in MEMBER_OOC:
+        cls = f'Delta{name}Class'
+        m = re.search(r'(#if [^\n]*\n)(\t' + cls + r'\(const char \*name\) :\n.*?\n\t\}\n)#else\n(\t' + cls +
+                      r'\(const char \*name\);)\n#endif\n', h, re.S)
+        assert m, f'auxroots: {cls} has no gated in-class constructor'
+        body = m.group(2).rstrip('\n').split('\n')
+        first = 'inline ' + cls + '::' + body[0][1:]
+        if name != 'Stats':     # (Stats's carries the thunk order's tag from its class: retail_names)
+            first += "\t// NAME 2 net7 [name 2]: the class's (Net-7's structure name); the field's name, the base's argument"
+        out = [first] + [x[1:] for x in body[1:]]
+        defs.append(m.group(1) + '\n'.join(out) + '\n#endif\n')
+        h = h[:m.start()] + m.group(3) + '\n' + h[m.end():]
+    return h, defs
+
+
+def place_member_ctors(h, defs):
+    """h with Stats's class (MEMBER_OOC_MOVED) and the member constructors' definitions before MEMBER_OOC_AT's class."""
+    i = h.index(f'// vtable 0x{MEMBER_OOC_MOVED:X}')
+    j = h.index('\n};\n', i) + 4
+    while h[j] == '\n':
+        j += 1
+    # the moved lines' fields tagged (declcensus), as place_inclass_roots tags its moved classes
+    block = '\n'.join(x + "  // NAME 5 string: the aux tree's field name"
+                      if 'NAME' not in x and re.match(r'\t[\w<>, ]+ \w+;\t// \+0x[0-9A-F]+$', x) else x
+                      for x in h[i:j].split('\n'))
+    h = h[:i] + h[j:]
+    k = h.index(f'// vtable 0x{MEMBER_OOC_AT:X}')
+    note = ("// Ship's member compounds' constructors, out of their classes in the client's order of their ??_G / ~ "
+            "(auxroots.py MEMBER_OOC)\n")
+    return h[:k] + block + note + '\n'.join(defs) + '\n' + h[k:]
+
+
+def place_nested_before_root(h, nested):
+    """h with the nested constructors' texts (NESTED_BEFORE_ROOT, address order) before their root's constructor,
+    behind AUX_ROOTS_ALL (the family headers keep the other objects' copies)."""
+    for root in sorted(set(NESTED_BEFORE_ROOT.values())):
+        texts = [text for a, text in sorted(nested) if NESTED_BEFORE_ROOT[a] == root]
+        m = re.search(r'^#if [^\n]*\n// ' + root + r' \(0x', h, re.M)
+        assert m, f'auxroots: no constructor block for {root}'
+        h = h[:m.start()] + '#if defined(AUX_ROOTS_ALL)\n' + '\n\n'.join(texts) + '\n#endif\n\n' + h[m.start():]
+    return h
 
 
 def place_inclass_roots(h):
@@ -1507,6 +1579,7 @@ def generate(doc, out_dir):
         '%(inline_roots)s', ''.join(text + '\n\n' for _, text in sorted(inline_roots)))
     send = family_gate(send)
     h = family_gate(h)
+    h, member_defs = member_ctors_out_of_class(h)
     # the group's own headers (GROUP_VTS): the classes, FormationState and the constructors out of the two
     group_classes = '\n\n'.join(g.decl[vt] for vt in GROUP_VTS)
     assert h.count(group_classes) == 1, 'the group classes are not adjacent in aux_roots.h'
@@ -1564,6 +1637,7 @@ def generate(doc, out_dir):
         assert h.count(a) == 1 and h.count(b) == 1
         h = h.replace(a, '\0').replace(b, a).replace('\0', b)
     h = place_inclass_roots(h)
+    h = place_member_ctors(h, member_defs)
     hull_types = g.type_decls(only=send_types)
     hull_classes = '\n\n'.join(g.decl[vt] for vt in g.order if vt in send_vts)
     hull_block = family_gate(hull_types + '\n\n' + hull_classes)
@@ -1580,9 +1654,10 @@ def generate(doc, out_dir):
             header, note = FAMILY_MOVED[a]
             moved[header] = text
             g.nested[k] = (a, f'#include "{header}"\t{text.split(chr(10), 1)[0]}: {note}')
-    ship_add = SHIP_ADD.replace('\n', not_exact(0x6F8C70) + '\n', 1)
+    h = place_nested_before_root(h, [(a, text) for a, text in g.nested if a in NESTED_BEFORE_ROOT])
+    g.nested = [(a, text) for a, text in g.nested if a not in NESTED_BEFORE_ROOT]
     factory = FACTORY.replace('\n', not_exact(0x6F6000) + '\n', 1)
-    ctors += g.nested + [(0x6F8C70, ship_add), (0x6F6000, factory.replace('%(cases)s', '\n'.join(cases)))]
+    ctors += g.nested + [(0x6F6000, factory.replace('%(cases)s', '\n'.join(cases)))]
     body = '\n\n'.join(text for _, text in sorted(ctors))
     pad = PAD % ', '.join(f'{PAD_NAME}{i:02d}' for i in range(SYMBOL_PAD)) if SYMBOL_PAD else ''
     os.makedirs(out_dir, exist_ok=True)

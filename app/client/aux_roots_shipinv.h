@@ -19,36 +19,7 @@
 class DeltaShipInvClass : public DeltaContainer
 {
 public:
-#if defined(AUX_ROOTS_ALL) || defined(AUX_CTORS_SHIPINV)
-	DeltaShipInvClass(const char *name) :
-		DeltaContainer(name),
-		CargoSpace("CargoSpace"),
-		EquipMountModel("EquipMountModel", ""),
-		Mounts("Mounts", 20),
-		MountBoneNames("MountBoneNames", 20),
-		FutureWeapons("FutureWeapons"),
-		FutureDevices("FutureDevices"),
-		Cargo("Cargo", 40),
-		Equipped("Equipped", 20),
-		Ammo("Ammo", 20),
-		Hull("Hull", 1),
-		PlayerTrade("PlayerTrade", 6)
-	{
-		Add(&CargoSpace);
-		Add(&EquipMountModel);
-		Add(&Mounts);
-		Add(&MountBoneNames);
-		Add(&FutureWeapons);
-		Add(&FutureDevices);
-		Add(&Cargo);
-		Add(&Equipped);
-		Add(&Ammo);
-		Add(&Hull);
-		Add(&PlayerTrade);
-	}
-#else
 	DeltaShipInvClass(const char *name);
-#endif
 
 	DeltaTemplateClass<int> CargoSpace;	// +0x9C
 	DeltaString EquipMountModel;	// +0x124  // NAME 5 string: the aux tree's field name
