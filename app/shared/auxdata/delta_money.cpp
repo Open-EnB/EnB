@@ -34,22 +34,22 @@ DeltaTemplate<MoneyType>::~DeltaTemplate() {}	// NAME 2 builder
 void DeltaTemplate<MoneyType>::Assign(const MoneyType &value) { Value = value; On_Change(this); }	// NAME 2 builder [value 2]
 void DeltaTemplate<MoneyType>::Set_Value(const MoneyType &value) { if (!(Value == value)) { Value = value; On_Change(this); } }	// NAME 2 builder [value 2]
 DeltaTemplate<MoneyType> &DeltaTemplate<MoneyType>::operator=(const DeltaTemplate &that) { Value = that.Value; On_Change(this); return *this; }	// NAME 2 builder [that 2]
+
+// The money accessor (vtable 0xAEB034): a whole-class specialisation, its bodies in the class. The client emits
+// its members 0x4A7340-0x4A7440 right after Unknown_00 and before Read / Write, as a class that is no template
+// instance does (delta_template.h's generic accessor would be emitted at the end of the object, after Read / Write)
+template<> class DeltaValueAccessorClass<MoneyType> : public KVAccessorClass<MoneyType>  // NAME 3 agree qwen+sonnet; was DeltaTemplateAccessorClass: describes what it does
+{
+public:
+	DeltaValueAccessorClass(DeltaTemplate<MoneyType> *owner) : Owner(owner) {}  // NAME 2 builder [owner 2]
+	virtual const MoneyType &Get() { return Owner->Value; }						// 0x4A7340  // NAME 2 builder: KVAccessorClass's slot, the owner's value
+	virtual void Set(const MoneyType &value) { Owner->Set_Value(value); }	// 0x4A7360  // NAME 2 builder [value 2]: KVAccessorClass's slot
+	virtual KVAccessorClass<MoneyType> *Clone() const { return new DeltaValueAccessorClass<MoneyType>(Owner); }	// 0x4A73B0  // NAME 2 builder: KVAccessorClass's slot
+
+	DeltaTemplate<MoneyType> *Owner;		// +0x04  // NAME 3 agree qwen+sonnet: describes what it does
+};
+
 void DeltaTemplate<MoneyType>::Unknown_00(KVEncoderClass *visitor) { visitor->Add_Accessor(EncoderMask, Name.Get_String(), new DeltaValueAccessorClass<MoneyType>(this)); }	// NAME 1 neutral [visitor 2]
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 
 
 
@@ -100,9 +100,14 @@ bool DeltaTemplate<MoneyType>::Write(LinearBuffer &buf)	// NAME 2 builder [buf 2
 **	client.exe: the money field's Read (0x4A7470) and Write (0x4A74F0), DeltaTemplate<MoneyType>
 **	specialisations (slots 0x2C and 0x30; the generic ones are delta_template.h's, e.g. the float
 **	field's 0x4A6DF0/0x4A6E60). The value is 8 bytes at +0x88. The asserts' expression is "0"
-**	(0xB6E944), on the client's lines 69 and 86. Not rebuilt yet: the neighbours (whose file
-**	isn't certain; 0x4A7340-0x4A7440: an 8-byte accessor object, vtable 0xAEB034, and its abstract base 0xAEB048;
-**	0x4A7540-0x4A7700: vtable 0xAEB010, a kv_pair.cpp class 0x4B7EB0).
+**	(0xB6E944), on the client's lines 69 and 86. The accessor 0x4A7340-0x4A7440 (vtable 0xAEB034,
+**	its abstract base 0xAEB048) is a whole-class specialisation of DeltaValueAccessorClass in this file
+**	(D27, 2026-12-03): the client emits its members after Unknown_00 and before Read / Write, as an
+**	in-class body of a class that is no template instance is emitted (after the function that first
+**	uses its vtable); the generic accessor, a template instance, is emitted at the end of the object,
+**	after Read / Write. The generic DeltaTemplate<T> with member specialisations and an explicit
+**	instantiation (D26's proposal) emits Read / Write before Assign (trybatch v1-v5, D27).
+**	0x4A7540-0x4A7700: vtable 0xAEB010, a kv_pair.cpp class 0x4B7EB0.
 **	The pair's Get_Type_Name 0x4A7600 and Is_Changed 0x4A7670, Set_Value 0x4A7150 (inlined in the
 **	accessor's Set 0x4A7360) call money.cpp's by-value Type_Name and free == / != (0x4F0AB0, 0x4F0600,
 **	0x4F0640). The pair's five bodies are kv_pair.h's generic ones (P4, 2026-12-03): MoneyType has no
