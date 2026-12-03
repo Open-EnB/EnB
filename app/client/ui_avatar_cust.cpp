@@ -373,7 +373,7 @@ static const char *UIAvatarCustRaces[3] = { "T", "J", "P" };	// 0xB7A46C: the mo
 
 
 
-inline void UIAvatarCust_Set(float &dst, float value) { dst = value; }	// NAME 1: neutral (D10): the non-zero turns go through a float argument (the client stores them with fld / fstp, the zeros from edi); a plain assignment copies them through eax (0.44)
+
 
 
 static const float UIAvatarCustTurn = 2.0f;				// 0xAEF670 (0x54E3C0: the model's turn, +0xB8)  // NAME 1: neutral (D10)
@@ -831,29 +831,29 @@ void StarbaseAvatarCreationInterface::Unknown_54DFE0(int mode)
 void StarbaseAvatarCreationInterface::Unknown_54E3C0()
 {
 	if (Unknown1CC[3]->Is_Held()) {
-		UIAvatarCust_Set(ShipPip->TurnSpeedX, -UIAvatarCustTurn);
+		ShipPip->Set_Turn_Speed_X(-UIAvatarCustTurn);
 	} else if (Unknown1CC[4]->Is_Held()) {
-		UIAvatarCust_Set(ShipPip->TurnSpeedX, UIAvatarCustTurn);
+		ShipPip->Set_Turn_Speed_X(UIAvatarCustTurn);
 	} else {
 		ShipPip->TurnSpeedX = 0;
 		ShipPip->TurnSpeedY = 0;
 	}
 	if (Unknown1CC[11]->Is_Held()) {
-		UIAvatarCust_Set(ShipPip->PanSpeedX, -UIAvatarCustTilt);
+		ShipPip->Set_Pan_Speed_X(-UIAvatarCustTilt);
 	} else if (Unknown1CC[10]->Is_Held()) {
-		UIAvatarCust_Set(ShipPip->PanSpeedX, UIAvatarCustTilt);
+		ShipPip->Set_Pan_Speed_X(UIAvatarCustTilt);
 	} else if (Unknown1CC[8]->Is_Held()) {
-		UIAvatarCust_Set(ShipPip->PanSpeedY, -UIAvatarCustTilt);
+		ShipPip->Set_Pan_Speed_Y(-UIAvatarCustTilt);
 	} else if (Unknown1CC[9]->Is_Held()) {
-		UIAvatarCust_Set(ShipPip->PanSpeedY, UIAvatarCustTilt);
+		ShipPip->Set_Pan_Speed_Y(UIAvatarCustTilt);
 	} else {
 		ShipPip->PanSpeedX = 0;
 		ShipPip->PanSpeedY = 0;
 	}
 	if (Unknown1CC[5]->Is_Held()) {
-		UIAvatarCust_Set(ShipPip->ZoomSpeed, -UIAvatarCustRise);
+		ShipPip->Set_Zoom_Speed(-UIAvatarCustRise);
 	} else if (Unknown1CC[6]->Is_Held()) {
-		UIAvatarCust_Set(ShipPip->ZoomSpeed, UIAvatarCustRise);
+		ShipPip->Set_Zoom_Speed(UIAvatarCustRise);
 	} else {
 		ShipPip->ZoomSpeed = 0;
 	}

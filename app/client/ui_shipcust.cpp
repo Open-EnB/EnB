@@ -1141,7 +1141,7 @@ bool ShipCustomizeInterface::Process_Input(int key)
 static const float Unknown_AF794C = 1.0f;	// NAME 1 [Unknown_AF794C]: neutral (D10); three .rdata 1.0f 0xAF794C / 0xAF7950 / 0xAF7954 read only by 0x624270 (fld, fchs for the negatives): named statics, one per axis, as ui_ship_cust.cpp's 0x61A4D0
 static const float Unknown_AF7950 = 1.0f;	// NAME 1 [Unknown_AF7950]: neutral (D10)
 static const float Unknown_AF7954 = 1.0f;	// NAME 1 [Unknown_AF7954]: neutral (D10)
-static void Set_Float(float &dst, float value) { dst = value; }	// NAME 1 neutral [dst 2, value 2]: Set_Float, neutral (D10); device (D302): inline-helper, holds 0x624270
+
 
 static void Copy_Desc(ShipCustomizationDesc &dst, const ShipCustomizationDesc &src) { dst = src; } static void Set_Decal(ShipCustomizationDesc &d, int index) { d.Selected_Decal = (index == 0) ? 0x7FFFFFF : index - 1; }	// NAME 1 neutral [Copy_Desc 1, Set_Decal 1, dst 2, src 2, d 1, index 2]: neutral (D10); Set_Decal is a layer of its own (0x624270 stores Selected_Decal before it loads CharacterView); device (D302): inline-helper, holds 0x624270 0x55D8A0
 
@@ -1151,19 +1151,19 @@ void ShipCustomizeInterface::Unknown_624270()
 	GadgetClass *gadget;
 	gadget = Gadgets[0x0F].Gadget;
 	if (gadget->Is_Held()) {
-		Set_Float(ShipPreview->TurnSpeedX, Unknown_AF794C);
+		ShipPreview->Set_Turn_Speed_X(Unknown_AF794C);
 	} else {
 		gadget = Gadgets[0x0E].Gadget;
 		if (gadget->Is_Held()) {
-			Set_Float(ShipPreview->TurnSpeedX, -Unknown_AF794C);
+			ShipPreview->Set_Turn_Speed_X(-Unknown_AF794C);
 		} else {
 			gadget = Gadgets[0x0C].Gadget;
 			if (gadget->Is_Held()) {
-				Set_Float(ShipPreview->TurnSpeedY, Unknown_AF794C);
+				ShipPreview->Set_Turn_Speed_Y(Unknown_AF794C);
 			} else {
 				gadget = Gadgets[0x0D].Gadget;
 				if (gadget->Is_Held()) {
-					Set_Float(ShipPreview->TurnSpeedY, -Unknown_AF794C);
+					ShipPreview->Set_Turn_Speed_Y(-Unknown_AF794C);
 				} else {
 					ShipPreview->TurnSpeedX = 0.0f;
 					ShipPreview->TurnSpeedY = 0.0f;
@@ -1173,19 +1173,19 @@ void ShipCustomizeInterface::Unknown_624270()
 	}
 	gadget = Gadgets[0x2C].Gadget;
 	if (gadget->Is_Held()) {
-		Set_Float(ShipPreview->PanSpeedX, -Unknown_AF7950);
+		ShipPreview->Set_Pan_Speed_X(-Unknown_AF7950);
 	} else {
 		gadget = Gadgets[0x2B].Gadget;
 		if (gadget->Is_Held()) {
-			Set_Float(ShipPreview->PanSpeedX, Unknown_AF7950);
+			ShipPreview->Set_Pan_Speed_X(Unknown_AF7950);
 		} else {
 			gadget = Gadgets[0x2D].Gadget;
 			if (gadget->Is_Held()) {
-				Set_Float(ShipPreview->PanSpeedY, -Unknown_AF7950);
+				ShipPreview->Set_Pan_Speed_Y(-Unknown_AF7950);
 			} else {
 				gadget = Gadgets[0x2E].Gadget;
 				if (gadget->Is_Held()) {
-					Set_Float(ShipPreview->PanSpeedY, Unknown_AF7950);
+					ShipPreview->Set_Pan_Speed_Y(Unknown_AF7950);
 				} else {
 					ShipPreview->PanSpeedX = 0.0f;
 					ShipPreview->PanSpeedY = 0.0f;
@@ -1195,11 +1195,11 @@ void ShipCustomizeInterface::Unknown_624270()
 	}
 	gadget = Gadgets[0x2F].Gadget;
 	if (gadget->Is_Held()) {
-		Set_Float(ShipPreview->ZoomSpeed, -Unknown_AF7954);
+		ShipPreview->Set_Zoom_Speed(-Unknown_AF7954);
 	} else {
 		gadget = Gadgets[0x30].Gadget;
 		if (gadget->Is_Held()) {
-			Set_Float(ShipPreview->ZoomSpeed, Unknown_AF7954);
+			ShipPreview->Set_Zoom_Speed(Unknown_AF7954);
 		} else {
 			ShipPreview->ZoomSpeed = 0.0f;
 		}
@@ -1387,7 +1387,7 @@ void ShipCustomizeInterface::Update_Color_Pull()
 		model->Control_Bone(bone, tm, false);
 		Vector2 uv((x - (box.Center.X - box.Extent.X)) / (box.Extent.X + box.Extent.X),	// NAME 3 agree qwen+sonnet
 			(y - (box.Center.Y - box.Extent.Y)) / (box.Extent.Y + box.Extent.Y));
-		Vector3 *color = (Page == 1) ? &Desc.Parts[SelectedPart].Settings[SelectedSetting].Color : &Desc.Ship_Name_Color;	// NAME 3 agree qwen+sonnet
+		Vector3 *color = Unknown_627160();	// NAME 3 agree qwen+sonnet
 		RenderObjGadgetClass *gadget = (RenderObjGadgetClass *)Unknown24C->Gadget->As_RObjGadget(); Unknown_496C00(gadget->RObj, uv.X, 1.0f - uv.Y, color);
 		Unknown_6251F0(uv);
 		if (Page == 1) {

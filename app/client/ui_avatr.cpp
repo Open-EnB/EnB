@@ -1693,35 +1693,35 @@ void AvatarCreationInterface::Unknown_557290()
 	}
 }
 
-static inline void Set_Rate(float &rate, float value) { rate = value; }	// the client stores each rate through the FPU, as an inline float setter does (probably ShipPIPClass's own: interim here)  // NAME 1: neutral (D10)
+
 // The bottom buttons held (gadget.cpp's 0xBE5F24 / 0xBE5F28) into the pip's turn / pan / zoom rates; the rates are .rdata constants (0xAEF964-0xAEF96C)
 // 0x556F80
 void AvatarCreationInterface::Unknown_556F80()
 { static const float turn = 2.0f; static const float pan = 0.75f; static const float zoom = 1.0f;
 	if (Unknown_BE5F24 == Unknown098[5] ? true : Unknown_BE5F28 == Unknown098[5]) {
-		Set_Rate(Unknown094->TurnSpeedX, -turn);
+		Unknown094->Set_Turn_Speed_X(-turn);
 	} else if (Unknown_BE5F24 == Unknown098[6] ? true : Unknown_BE5F28 == Unknown098[6]) {
-		Set_Rate(Unknown094->TurnSpeedX, turn);
+		Unknown094->Set_Turn_Speed_X(turn);
 	} else {
 		Unknown094->TurnSpeedX = 0.0f;
 		Unknown094->TurnSpeedY = 0.0f;
 	}
 	if (Unknown_BE5F24 == Unknown098[13] ? true : Unknown_BE5F28 == Unknown098[13]) {
-		Set_Rate(Unknown094->PanSpeedX, -pan);
+		Unknown094->Set_Pan_Speed_X(-pan);
 	} else if (Unknown_BE5F24 == Unknown098[12] ? true : Unknown_BE5F28 == Unknown098[12]) {
-		Set_Rate(Unknown094->PanSpeedX, pan);
+		Unknown094->Set_Pan_Speed_X(pan);
 	} else if (Unknown_BE5F24 == Unknown098[10] ? true : Unknown_BE5F28 == Unknown098[10]) {
-		Set_Rate(Unknown094->PanSpeedY, -pan);
+		Unknown094->Set_Pan_Speed_Y(-pan);
 	} else if (Unknown_BE5F24 == Unknown098[11] ? true : Unknown_BE5F28 == Unknown098[11]) {
-		Set_Rate(Unknown094->PanSpeedY, pan);
+		Unknown094->Set_Pan_Speed_Y(pan);
 	} else {
 		Unknown094->PanSpeedX = 0.0f;
 		Unknown094->PanSpeedY = 0.0f;
 	}
 	if (Unknown_BE5F24 == Unknown098[7] ? true : Unknown_BE5F28 == Unknown098[7]) {
-		Set_Rate(Unknown094->ZoomSpeed, -zoom);
+		Unknown094->Set_Zoom_Speed(-zoom);
 	} else if (Unknown_BE5F24 == Unknown098[8] ? true : Unknown_BE5F28 == Unknown098[8]) {
-		Set_Rate(Unknown094->ZoomSpeed, zoom);
+		Unknown094->Set_Zoom_Speed(zoom);
 	} else {
 		Unknown094->ZoomSpeed = 0.0f;
 	}
