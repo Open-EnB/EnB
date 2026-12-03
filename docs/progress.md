@@ -666,7 +666,7 @@ unknown_46c730, rs_list), ui_starbase, camctrl_tractor / entersector, cameraeffe
    * Types: P-SM1-2 (OrbitalManager's ctor takes a shared callback base and ClientClass). strconv: D57's range and
      milestones.md still give the root object 0x4A3990 (it starts at 0x4A3B40).
    * Data and records: the .bss int Unknown_BE71D4 (in postate.cpp; set at cpacket.cpp:1354 and sclient.cpp:2720, antprox W33) moves to its owner, CLIENT_SET_TIME 0x737960's
-     file or sclient 0x7472A0's, when 0x737960 is rebuilt; P-MV2-3 (anything
+     file or sclient 0x7472A0's (0x737960 is rebuilt: the move is open); P-MV2-3 (anything
      added to duration.h re-sweeps auxpad.py).
    
    * SClient's aux code (SCI): Player's aux tree compiles in sclient.cpp (D137 interim, SC1; auxroots.py
