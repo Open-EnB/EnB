@@ -61,7 +61,7 @@ inline DeltaItemEffectContainer::DeltaItemEffectContainer(const char *name) :  /
 }
 
 // Ship.Inventory.Equipped.N
-inline DeltaEquipItemClass::DeltaEquipItemClass(const char *name) :
+inline DeltaEquipItemClass::DeltaEquipItemClass(const char *name) :	// NAME 2 net7 [name 2]: the class's (Net-7's structure name); the field's name, the base's argument
 	DeltaItemContainer(name),
 	ReadyTime("ReadyTime", 0),
 	TargetRange("TargetRange"),

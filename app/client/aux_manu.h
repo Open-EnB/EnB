@@ -67,7 +67,7 @@ public:
 class DeltaPrimaryCategoryClass : public DeltaContainer
 {
 public:
-	DeltaPrimaryCategoryClass(const char *name);	// 0x6FB1E0
+	DeltaPrimaryCategoryClass(const char *name);	// 0x6FB1E0	// NAME 2 net7 [name 2]: the class's (Net-7's structure name); the field's name, the base's argument
 
 	DeltaString Name;	// +0x9C  // NAME 5 string: the aux tree's field name
 	DeltaItemArrayClass<ItemCategoryData> Categories;	// +0x124  // NAME 5 string: the aux tree's field name
@@ -102,7 +102,7 @@ public:
 	DeltaItemArrayClass<DeltaItemContainer> ManufactureOverride;	// +0x480  // NAME 5 string: the aux tree's field name
 	DeltaTemplate<MoneyType> NegotiatedCost;	// +0x520  // NAME 5 string: the aux tree's field name
 	DeltaTemplate<MoneyType> BaseCost;	// +0x5B0  // NAME 5 string: the aux tree's field name
-	DeltaItemArrayClass<DeltaPrimaryCategoryClass> PrimaryCategories;	// +0x640
+	DeltaItemArrayClass<DeltaPrimaryCategoryClass> PrimaryCategories;	// +0x640  // NAME 5 string: the aux tree's field name
 	DeltaItemArrayClass<KnownFormulaData> KnownFormula;	// +0x6DC  // NAME 5 string: the aux tree's field name
 	DeltaItemArrayClass<KnownFormulaData> PreviousAttempts;	// +0x778  // NAME 5 string: the aux tree's field name
 	DeltaTemplate<UnknownB0122CEnum> CurrentItemCategory;	// +0x814  // NAME 5 string: the aux tree's field name

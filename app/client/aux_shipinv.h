@@ -31,7 +31,7 @@ public:
 	DeltaTemplate<int> FutureWeapons;	// +0x2E4  // NAME 5 string: the aux tree's field name
 	DeltaTemplate<int> FutureDevices;	// +0x36C  // NAME 5 string: the aux tree's field name
 	DeltaItemArrayClass<DeltaItemContainer> Cargo;	// +0x3F4  // NAME 5 string: the aux tree's field name
-	DeltaItemArrayClass<DeltaEquipItemClass> Equipped;	// +0x490
+	DeltaItemArrayClass<DeltaEquipItemClass> Equipped;	// +0x490  // NAME 5 string: the aux tree's field name
 	DeltaItemArrayClass<DeltaItemContainer> Ammo;	// +0x52C  // NAME 5 string: the aux tree's field name
 	DeltaItemArrayClass<DeltaItemContainer> Hull;	// +0x5C8  // NAME 5 string: the aux tree's field name
 	DeltaItemArrayClass<DeltaItemContainer> PlayerTrade;	// +0x664  // NAME 5 string: the aux tree's field name

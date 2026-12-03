@@ -39,7 +39,7 @@ typedef DeltaDerivedItemArrayClass<DeltaBuffElementContainer> DeltaElementsClass
 class DeltaBuffClass : public DeltaContainer
 {
 public:
-	DeltaBuffClass(const char *name) :
+	DeltaBuffClass(const char *name) :	// NAME 2 net7 [name 2]: the class's (Net-7's structure name); the field's name, the base's argument
 		DeltaContainer(name),
 		BuffType("BuffType", ""),
 		ScrubTypeName("ScrubTypeName", ""),
@@ -58,7 +58,7 @@ public:
 	DeltaString ScrubTypeName;	// +0x124  // NAME 5 string: the aux tree's field name
 	DeltaTemplate<bool> IsPermanent;	// +0x1AC  // NAME 5 string: the aux tree's field name
 	DeltaTemplate<DurationClass> BuffRemovalTime;	// +0x238  // NAME 5 string: the aux tree's field name
-	DeltaElementsClass Elements;	// +0x2C8
+	DeltaElementsClass Elements;	// +0x2C8  // NAME 5 string: the aux tree's field name
 };
 
 // vtable 0xB00B0C: DeltaDerivedItemArrayClass<DeltaBuffClass> on DeltaItemArrayClass<DeltaBuffClass> (vtable 0xB01A98, constructor 0x707040) with a vtable and per-class global of its own (e.g. Ship.BuffArray): the client builds the base, then stores the two
