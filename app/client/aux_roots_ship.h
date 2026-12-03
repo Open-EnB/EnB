@@ -157,7 +157,7 @@ public:
 	DeltaTemplate<int> WarpAvailable;	// +0x15B8  // NAME 5 string: the aux tree's field name
 	DeltaTemplate<DurationClass> WarpTriggerTime;	// +0x1640  // NAME 5 string: the aux tree's field name
 	DeltaShakeContainer Shake;	// +0x16D0  // NAME 5 string: the aux tree's field name
-	DeltaShipInvClass Inventory;	// +0x1990
+	DeltaShipInvClass Inventory;	// +0x1990  // NAME 5 string: the aux tree's field name
 	DeltaTemplate<MoneyType> TradeMoney;	// +0x2090  // NAME 5 string: the aux tree's field name
 	DeltaArray<float> VisibleQuadrantDamagePercent;	// +0x2120  // NAME 5 string: the aux tree's field name
 	DeltaArray<ProjectedDecalClass> DamageSpot;	// +0x21BC  // NAME 5 string: the aux tree's field name
@@ -166,8 +166,8 @@ public:
 	int Unknown2390;	// +0x2390  // NAME 1: neutral (D10): a member, not a field of the tree
 	int Unknown2394;	// +0x2394  // NAME 1: neutral (D10): a member, not a field of the tree
 	int Unknown2398;	// +0x2398  // NAME 1: neutral (D10): a member, not a field of the tree
-	DeltaLegoClass Legos;	// +0x239C
-	DeltaBuffsClass BuffArray;	// +0x255C
+	DeltaLegoClass Legos;	// +0x239C  // NAME 5 string: the aux tree's field name
+	DeltaBuffsClass BuffArray;	// +0x255C  // NAME 5 string: the aux tree's field name
 	DeltaStatsContainer BaseStats;	// +0x25F8  // NAME 5 string: the aux tree's field name
 	DeltaStatsContainer CurrentStats;	// +0x2E8C  // NAME 5 string: the aux tree's field name
 	DeltaTemplate<int> EngineThrustState;	// +0x3720  // NAME 5 string: the aux tree's field name
