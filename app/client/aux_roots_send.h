@@ -186,7 +186,9 @@ DeltaReputationContainer::DeltaReputationContainer(const char *name) :	// NAME 2
 }
 #endif
 
-#include "aux_group_ctors.h"
+#if defined(AUX_CTORS_GROUP)
+#include "aux_group.h"
+#endif
 
 #if defined(AUX_ROOTS_ALL) || defined(AUX_CTORS_PLAYER)
 // Player (0x752510)

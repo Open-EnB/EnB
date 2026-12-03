@@ -1,0 +1,4 @@
+{
+ "copy": "reconstructed",
+ "description": "The group family as a plain header: GroupMember, GroupInfo and their inline constructors (0x754DB0, 0x7548D0); an object that includes it numbers the group's Delta types and no other family's (RECONSTRUCTED; PROVISIONAL file name and placement, D137)"
+}

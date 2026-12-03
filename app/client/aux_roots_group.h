@@ -1,8 +1,7 @@
-// Earth & Beyond client (reconstruction). Hand-maintained; tools/re/auxroots.py wrote it until 2026-12-03 (its history holds the tables named below).
-// The group classes (Player.GroupInfo and its members), in a header of their own so that an object can parse them
-// before aux_roots.h's classes (aux_group.h, aux_group_ship.h): the Delta templates number in the order their
-// classes are first instantiated (auxroots.py GROUP_VTS). aux_roots.h includes it where they were. Functional
-// (D42) as aux_roots.h is.
+// Earth & Beyond client (reconstruction)
+// The group classes (Player.GroupInfo and its members): the declarations alone, for the player root's class
+// (aux_roots_player.h). Their constructors are aux_group.h's, the header an object that builds or numbers a
+// group includes. Functional (D42).
 // NAME 1 [aux_roots_group.h]: provisional file name (the client's headers are not named by any string)
 
 #if defined(_MSC_VER)
@@ -49,10 +48,5 @@ public:
 	DeltaTemplate<int> Position;	// +0x564  // NAME 5 string: the aux tree's field name
 	DeltaItemArrayClass<DeltaGroupMember> Members;	// +0x5EC  // NAME 5 string: the aux tree's field name
 };
-
-// the constructors here, unless the object compiles the player's tree (aux_roots_send.h includes them in its order)
-#if !defined(AUX_CTORS_PLAYER)
-#include "aux_group_ctors.h"
-#endif
 
 #endif //__AUX_ROOTS_GROUP_H

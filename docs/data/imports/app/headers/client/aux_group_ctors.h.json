@@ -1,4 +1,0 @@
-{
- "copy": "reconstructed",
- "description": "The group's constructors (GroupInfo 0x7548D0, GroupMember 0x754DB0) behind the group family's gate, included by aux_roots_group.h or in Player's tree by aux_roots_send.h; hand-maintained since 2026-12-03 (tools/re/auxroots.py wrote it until then, M1.3, D43; PROVISIONAL file name)"
-}

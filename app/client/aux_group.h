@@ -1,15 +1,14 @@
 // Earth & Beyond client (reconstruction)
 /*
-**	The group constructors: GroupMember, GroupInfo (ui_group, gd_starmap, target_find: 0x598D00, 0x7B4E60, 0x7C4DB0).
-**	The aux-data constructors are gated by family in aux_roots.h / aux_roots_send.h: an object compiles
-**	(and numbers at start-up, the Delta templates' per-class globals: workflow.md 3.4) exactly the
-**	families whose constructors it sees, as the client's objects do (their initialisers from 0xBE3B44).
-**	Include this header first, before anything that includes aux_roots.h (the macros must come first).
-**	The group classes parse first (aux_roots_group.h, before aux_roots.h's): the objects number T<int>,
-**	T<FormationState>, T<bool> in that order, as the client's do (co_player_relationship 0x70D830, ui_starbase 0x644BE0,
-**	starmap_pip 0x7C3150: the Delta templates number in the order their classes are first instantiated).
+**	The group family: GroupMember, GroupInfo and their constructors (0x754DB0, 0x7548D0), a plain header as the
+**	client's objects show theirs was: an object that includes it numbers the group's types at start-up, in the order
+**	the classes are first instantiated here, T<int>, T<FormationState>, T<bool>, I<GroupMember> (ui_group 0x598D00,
+**	gd_starmap 0x7B4E60, target_find 0x7C4DB0, co_player_relationship 0x70D830, ui_starbase 0x644BE0, starmap_pip
+**	0x7C3150: the Delta templates' per-class globals, workflow.md 3.4), and nothing else: it holds no other family.
+**	An object that numbers other families too includes this header where the client's numbering puts the group's
+**	(radar_system: first; the player's tree: before the Player root's constructor, aux_roots_send.h).
 **
-**	// NAME 1 [aux_group.h]: provisional file name (the client's headers are not named by any string)
+**	// NAME 1 [aux_group.h]: provisional file name and placement, D137 (the client's headers are not named by any string)
 */
 
 #if defined(_MSC_VER)
@@ -20,8 +19,50 @@
 #define __AUX_GROUP_H
 
 #include "..\shared\auxdata\delta_numbering.h"
-#define AUX_CTORS_GROUP
 #include "aux_roots_group.h"
-#include "aux_roots_send.h"
+
+// Player.GroupInfo.Members.N (0x754DB0)
+inline
+DeltaGroupMember::DeltaGroupMember(const char *name) :
+	DeltaContainer(name),
+	Name("Name", ""),
+	GameID("GameID"),
+	Formation("Formation"),
+	Position("Position", -1)
+{
+	Add(&Name);
+	Add(&GameID);
+	Add(&Formation);
+	Add(&Position);
+}
+
+// Player.GroupInfo (0x7548D0)
+inline
+DeltaGroupContainer::DeltaGroupContainer(const char *name) :  // NAME 5 thunk A [name 2]
+	DeltaContainer(name),
+	IsGroupLeader("IsGroupLeader"),
+	LookingForGroup("LookingForGroup", true),
+	AllowGroupInvite("AllowGroupInvite", true),
+	ShowNonCombatActivities("ShowNonCombatActivities", true),
+	ForceAutoSplit("ForceAutoSplit", true),
+	RestrictedLootingRights("RestrictedLootingRights", true),
+	AutoReleaseLootingRestrictions("AutoReleaseLootingRestrictions", true),
+	FormationName("FormationName", ""),
+	Formation("Formation"),
+	Position("Position", -1),
+	Members("Members", 5)
+{
+	Add(&IsGroupLeader);
+	Add(&LookingForGroup);
+	Add(&AllowGroupInvite);
+	Add(&ShowNonCombatActivities);
+	Add(&ForceAutoSplit);
+	Add(&RestrictedLootingRights);
+	Add(&AutoReleaseLootingRestrictions);
+	Add(&FormationName);
+	Add(&Formation);
+	Add(&Position);
+	Add(&Members);
+}
 
 #endif //__AUX_GROUP_H
