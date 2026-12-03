@@ -1338,16 +1338,16 @@ bool SplinePacketClass::Process_Packet(void *instance)
 }
 
 
-// NOT EXACT: shape (residue 52 with the copies in the client's load order +0x10, +0x18, +0xC, +0x14; the __int64 sums and differences in other registers and order; frame and size as the client's; attempts.py show 0x737960)
+// NOT EXACT: register (residue 28: the copies declared client_sent, server_received, client_received, server_sent give the client's load order +0x10, +0x18, +0xC, +0x14, its spills and its unwind map; left: the client keeps client_total's low half in ebx and rtt's in edi, ours the other way round; attempts.py show 0x737960)
 // 0x737960 (placed after SPLINE 0x737C10 so that no assert line moves)
 #include "postate.h"	// State_Blend_Time (postate.cpp)
 bool SetClientTimePacketClass::Process_Packet(void *instance)
 {
 	WWPROFILE("SetClientTimePacketClass::Process_Packet()");
 	SpaceClientClass *sclient = (SpaceClientClass *)instance;
+	__int64 client_sent = ClientSent;  // NAME 2: the packet's ClientSent (+0xC) widened
 	__int64 server_received = ServerReceived;
 	__int64 client_received = ClientReceived;
-	__int64 client_sent = ClientSent;
 	__int64 server_sent = ServerSent;
 	__int64 client_total = client_received + client_sent; __int64 server_total = server_sent + server_received;
 	__int64 client_time = client_received - client_sent; __int64 server_time = server_sent - server_received; DurationClass rtt(client_time - server_time); __int64 correction = (server_total - client_total) / 2;

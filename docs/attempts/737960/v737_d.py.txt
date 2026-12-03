@@ -1,0 +1,38 @@
+HYPOTHESIS = ('S2 d (0x737960): batch c showed the statement order of the four 64-bit statements moves the frame and the '
+              'sample slot (st_sd_ct_cd 44, frame 0x114; st_ct_cd_sd 55 with the client sample slot): grid of the six best '
+              'statement orders x the 24 declaration orders of the four time loads.')
+import itertools
+FILE = 'app/client/cpacket.cpp'
+SYMBOL = 'SetClientTimePacketClass::Process_Packet'
+ADDRESS = 0x737960
+
+LOADS_OLD = ('\t__int64 server_received = ServerReceived;\n'
+             '\t__int64 client_received = ClientReceived;\n'
+             '\t__int64 client_sent = ClientSent;\n'
+             '\t__int64 server_sent = ServerSent;\n')
+LD = {'sr': '\t__int64 server_received = ServerReceived;\n',
+      'cr': '\t__int64 client_received = ClientReceived;\n',
+      'cs': '\t__int64 client_sent = ClientSent;\n',
+      'ss': '\t__int64 server_sent = ServerSent;\n'}
+OLD = ('\t__int64 client_total = client_received + client_sent; __int64 server_total = server_sent + server_received;\n'
+       '\t__int64 client_time = client_received - client_sent; __int64 server_time = server_sent - server_received; '
+       'DurationClass rtt(client_time - server_time); __int64 correction = (server_total - client_total) / 2;\n')
+ST = {'ct': '__int64 client_total = client_received + client_sent;',
+      'st': '__int64 server_total = server_sent + server_received;',
+      'cd': '__int64 client_time = client_received - client_sent;',
+      'sd': '__int64 server_time = server_sent - server_received;'}
+ORDERS = ['ct_st_cd_sd', 'st_sd_ct_cd', 'st_ct_cd_sd', 'ct_st_sd_cd', 'st_ct_sd_cd', 'sd_ct_st_cd']
+FORMS = {}
+for o in ORDERS:
+    p = o.split('_')
+    new = '\t' + ' '.join(ST[k] for k in p[:2]) + '\n\t' + ' '.join(ST[k] for k in p[2:]) + \
+          ' DurationClass rtt(client_time - server_time); __int64 correction = (server_total - client_total) / 2;\n'
+    for q in itertools.permutations(['sr', 'cr', 'cs', 'ss']):
+        if o == 'ct_st_cd_sd' and q == ('sr', 'cr', 'cs', 'ss'):
+            continue
+        hunks = []
+        if q != ('sr', 'cr', 'cs', 'ss'):
+            hunks.append((LOADS_OLD, ''.join(LD[k] for k in q)))
+        if o != 'ct_st_cd_sd':
+            hunks.append((OLD, new))
+        FORMS[o + '__' + '_'.join(q)] = hunks

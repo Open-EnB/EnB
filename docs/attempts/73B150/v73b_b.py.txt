@@ -1,0 +1,63 @@
+import re
+HYPOTHESIS = ('S2 b (0x73B150): batch a\'s d8 / dc locals after the channel copy give the client\'s whole unwind map (all 14 '
+              'states\' funclet slots, frame 0x558): on that layout, the existing dead reads removed (D302) and P2 / F7\'s '
+              'one-line brace-less if / else (less budget) at the d8 / dc and e8 / e4 sites, lines kept.')
+FILE = 'app/client/cpacket.cpp'
+SYMBOL = 'ClientChatEventPacketClass::Process_Packet'
+ADDRESS = 0x73B150
+
+RESIZE = '\tif (pos != std::string::npos) channel.resize(pos);\n'
+DECL = 'PlayerOptionsInterface *d8 = panel->UnknownD8; UIFriendsClass *dc = panel->UnknownDC;'
+AC = [(RESIZE, RESIZE[:-1] + ' ' + DECL + '\n')]
+R2 = ' Unknown54.size(); Unknown54.size();'
+
+
+def sites(one):
+    out = []
+    for obj, mem, call in (('d8', 'UnknownD8', 'Unknown_5DA780(Get_Unknown54())'), ('d8', 'UnknownD8', 'Remove_Player(Get_Unknown54())'),
+                           ('dc', 'UnknownDC', 'Add_Friend(Get_Unknown54(), Get_Unknown64())'),
+                           ('dc', 'UnknownDC', 'Remove_Friend(Get_Unknown54());' + R2[:-1])):
+        call_old = call if call.endswith(';') or call.endswith(')') and False else call
+        old = 'if (panel->%s) {\n\t\t\t\tpanel->%s->%s' % (mem, mem, call)
+        if one:
+            # the closing brace line becomes blank: line count kept
+            new = 'if (%s) %s->%s' % (obj, obj, call)
+            out.append((old + (';' if not call.endswith(';') else '') + '\n\t\t\t}\n',
+                        new + (';' if not call.endswith(';') else '') + '\n\n\n'))
+        else:
+            out.append((old, 'if (%s) {\n\t\t\t\t%s->%s' % (obj, obj, call)))
+    return out
+
+
+def e84(one):
+    if not one:
+        return []
+    out = []
+    for a, b in (('e8->Add_Member(Get_Unknown14());', 'e4->Unknown_5E8FF0(1, Get_Unknown14());'),
+                 ('e8->Remove_Member(Get_Unknown14());', 'e4->Unknown_5E9160(1, Get_Unknown14());')):
+        old = '\t\t\tif (e8) {\n\t\t\t\t%s\n\t\t\t} else if (e4) {\n\t\t\t\t%s\n\t\t\t}\n' % (a, b)
+        new = '\t\t\tif (e8) %s else if (e4) %s\n\n\n\n\n' % (a, b)
+        out.append((old, new))
+    return out
+
+
+GS = 'Group_Status(sclient, message + 4, end, index);' + ' Unknown54.size();' * 16
+RM = {'': [],
+      'rm22': [('Remove_Friend(Get_Unknown54());' + R2, 'Remove_Friend(Get_Unknown54());')],
+      'rm9': [('Unknown10 != 0);' + R2, 'Unknown10 != 0);')],
+      'rmgs': [(GS, 'Group_Status(sclient, message + 4, end, index);')]}
+RM['rm22_9'] = RM['rm22'] + RM['rm9']
+RM['rmall'] = RM['rm22_9'] + RM['rmgs']
+
+FORMS = {}
+for rk, rv in RM.items():
+    for one_d, one_e in ((False, False), (True, False), (False, True), (True, True)):
+        name = 'ac' + ('_' + rk if rk else '') + ('_1d' if one_d else '') + ('_1e' if one_e else '')
+        if name == 'ac':
+            pass
+        hunks = AC + sites(one_d) + e84(one_e)
+        # the case 22 removal must apply after the site rewrite: apply to the new text
+        fixed = []
+        for o, n in rv:
+            fixed.append((o.replace('Remove_Friend(Get_Unknown54());', ''), n.replace('Remove_Friend(Get_Unknown54());', '')) if False else (o, n))
+        FORMS[name] = hunks + fixed
