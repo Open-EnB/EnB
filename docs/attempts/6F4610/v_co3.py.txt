@@ -1,0 +1,23 @@
+HYPOTHESIS = '0x6F4610 after C28 lit (res 1): the client tests al after or al, cl: the x | y bool test forms'
+FILE = 'app/client/co.cpp'
+SYMBOL = 'ClientObjectClass::Unknown_28'
+ADDRESS = 0x6F4610
+OLD = 'DeltaTemplateClass<int> *t = Find_Aux((DeltaTemplateClass<int> *)NULL, this, "EngineThrustState");\n\t\t\tif (t && t->Is_Valid()) {'
+LIT = (OLD, 'DeltaTemplateClass<int> *t = Unknown_Find_Set_Field<DeltaTemplateClass<int> >((DeltaContainer *)AuxData, "EngineThrustState");\n\t\t\tif (t) {')
+T = '\t\t\tif (x | y) {\n'
+
+
+def f(new):
+    return [LIT, (T, new)]
+
+
+FORMS = {
+    'lit': [LIT],
+    'named': f('\t\t\tbool changed = x | y;\n\t\t\tif (changed) {\n'),
+    'ne0': f('\t\t\tif ((x | y) != 0) {\n'),
+    'oreq': f('\t\t\tx |= y;\n\t\t\tif (x) {\n'),
+    'ortrue': f('\t\t\tif ((x | y) == true) {\n'),
+    'boolcast': f('\t\t\tif ((bool)(x | y)) {\n'),
+    'intvar': f('\t\t\tint changed = x | y;\n\t\t\tif (changed) {\n'),
+    'logor': f('\t\t\tif (x || y) {\n'),
+}
