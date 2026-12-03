@@ -10,7 +10,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 5 | the client names it (a string, RTTI, an assert, `__FILE__`, the thunk order) | 1572 | 661 |
 | 4 | unused | 0 | 0 |
 | 3 | two models agree, and the name follows the conventions | 6325 | 0 |
-| 2 | one namer's description of what it is or does | 6775 | 3220 |
+| 2 | one namer's description of what it is or does | 6777 | 3220 |
 | 1 | does not describe: a placeholder, a filler name (untagged declarations score 1 too: declcensus.py) | 18755 | 5222 |
 
 ## For review (score 3 and below)
@@ -3225,7 +3225,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown_7AAED0` | `app/client/galaxy_map_render.cpp:563` | untagged neutral name |
 | 1 | `Unknown_7A83D0` | `app/client/galaxy_map_render.cpp:720` | untagged neutral name |
 | 1 | `Unknown_496110` | `app/client/galaxy_map_render.cpp:803` | untagged neutral name |
-| 1 | `Unknown_7A5400` | `app/client/galaxy_map_render.cpp:895` | untagged neutral name |
+| 1 | `Unknown_7A5400` | `app/client/galaxy_map_render.cpp:894` | untagged neutral name |
 | 1 | `Unknown_7A9500` | `app/client/galaxy_map_render.cpp:913` | untagged neutral name |
 | 1 | `Unknown_7AAB60` | `app/client/galaxy_map_render.cpp:955` | untagged neutral name |
 | 1 | `Unknown_7A97A0` | `app/client/galaxy_map_render.cpp:956` | untagged neutral name |
@@ -19921,6 +19921,8 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `Ease` | `app/client/galaxy_map_pip.h:72` | what it holds |
 | 2 | `GalaxyBackground` | `app/client/galaxy_map_pip.h:74` | builder: the FAIL_IF's |
 | 2 | `Grid` | `app/client/galaxy_map_pip.h:75` | builder: the FAIL_IF's |
+| 2 | `attached` | `app/client/galaxy_map_render.cpp:894` | builder |
+| 2 | `item` | `app/client/galaxy_map_render.cpp:909` | builder |
 | 2 | `line` | `app/client/galaxy_map_render.cpp:1707` | builder: the gate's line render object |
 | 2 | `dummy` | `app/client/galaxy_map_render.cpp:1843` | builder: *side's stand-in when the caller passes none |
 | 2 | `ab` | `app/client/galaxy_map_render.cpp:1845` | builder |
