@@ -1,0 +1,4 @@
+{
+ "copy": "reconstructed",
+ "description": "The skill family as a plain header: aux_roots_skill.h's classes (Skill, SkillAbility, RPGInfo) and their inline constructors (Player.RPGInfo.Skills.N 0x753520 ...); an object that includes it numbers the skill family's Delta types and no other family's (RECONSTRUCTED; PROVISIONAL file name and placement, D137)"
+}

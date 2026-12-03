@@ -606,7 +606,7 @@ public:
 	DeltaTemplate<Vector3> AttenuationFactors;	// +0x3E8  // NAME 5 string: the aux tree's field name
 };
 
-#include "aux_roots_decoration.h"
+
 
 
 
@@ -1194,19 +1194,8 @@ inline LightAuxDataClass::LightAuxDataClass(int unknown) :  // NAME 5 thunk A [u
 }
 #endif
 
-#if defined(AUX_ROOTS_ALL) || defined(AUX_CTORS_DECORATION)
-// Decoration (0x6F9C30)
-inline DecoAuxDataClass::DecoAuxDataClass(int unknown) :  // NAME 5 thunk A [unknown 2]
-	AuxDataClass(unknown, "Decoration"),
-	Name("Name", ""),
-	AppearsInRadar("AppearsInRadar"),
-	RadarRange("RadarRange")
-{
-	Add(&Name);
-	Add(&AppearsInRadar);
-	Add(&RadarRange);
-	DeltaContainer::Initialize();
-}
+#if defined(AUX_ROOTS_ALL)
+#include "aux_decoration.h"	// Decoration (0x6F9C30): the class and its constructor
 #endif
 
 // vtable 0xB007DC
