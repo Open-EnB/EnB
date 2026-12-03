@@ -1275,7 +1275,7 @@ static DeltaGroupContainer *Get_Group_Info(DeltaContainer *aux) { AuxDataName na
 bool StarmapPIPClass::Is_Grouped(ClientObjectClass *co)
 {
 	if (co->Unknown_6F5A40()) {
-		DeltaContainer *aux = (DeltaContainer *)((SpaceClientClass *)Client->As_Space_Client())->AuxData;
+		DeltaContainer *aux = (DeltaContainer *)((SpaceClientClass *)Client->As_Space_Client())->AuxData;	// NAME 2 builder: the space client's AuxData, the player root
 		if (aux) {
 			DeltaGroupContainer *group = Get_Group_Info(aux);  // NAME 2 builder
 			if (group) {

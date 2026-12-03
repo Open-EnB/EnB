@@ -1261,7 +1261,7 @@ void GroupInterface::Unknown_596770(bool arg)
 	SpaceClientClass *sclient = client->As_Space_Client();	// NAME 2 builder: the space client (As_Space_Client)
 
 	FAIL_IF(!sclient) return;
-	DeltaContainer *aux = (DeltaContainer *)sclient->AuxData;
+	DeltaContainer *aux = (DeltaContainer *)sclient->AuxData;	// NAME 2 builder: the space client's AuxData, the player root
 
 	FAIL_IF(!aux) return;
 	DeltaGroupContainer *group;  // NAME 2 builder
@@ -1607,7 +1607,7 @@ void GroupInterface::Emit_Group_Event(unsigned int id, bool value)
 bool GroupInterface::Unknown_5979A0()
 {
 	SpaceClientClass *sclient = Client->As_Space_Client();	// NAME 2 builder: the space client (As_Space_Client)
-	DeltaContainer *aux = (DeltaContainer *)sclient->AuxData;
+	DeltaContainer *aux = (DeltaContainer *)sclient->AuxData;	// NAME 2 builder: the space client's AuxData, the player root
 	if (aux) {
 		DeltaGroupContainer *group = Unknown_Find_Set_Field<DeltaGroupContainer>(aux, "GroupInfo");	// NAME 2 builder: the set GroupInfo field
 		if (group) {
@@ -1625,7 +1625,7 @@ bool GroupInterface::Unknown_5979A0()
 bool GroupInterface::Unknown_597A60()
 {
 	SpaceClientClass *sclient = Client->As_Space_Client();	// NAME 2 builder: the space client (As_Space_Client)
-	DeltaContainer *aux = (DeltaContainer *)sclient->AuxData;
+	DeltaContainer *aux = (DeltaContainer *)sclient->AuxData;	// NAME 2 builder: the space client's AuxData, the player root
 	if (aux) {
 		DeltaGroupContainer *group = Unknown_Find_Set_Field<DeltaGroupContainer>(aux, "GroupInfo");	// NAME 2 builder: the set GroupInfo field
 		if (group) {
@@ -1870,7 +1870,7 @@ void GroupInterface::Update_Formation_Display()
 			FormationButtons[0]->Set_Render_Obj(Unknown0E8->Get_Formation_Model().Peek());
 		}
 		SpaceClientClass *sclient = Client->As_Space_Client();	// NAME 2 builder: the space client (As_Space_Client)
-		DeltaContainer *aux = (DeltaContainer *)sclient->AuxData;
+		DeltaContainer *aux = (DeltaContainer *)sclient->AuxData;	// NAME 2 builder: the space client's AuxData, the player root
 		if (aux) {
 			DeltaGroupContainer *group = Unknown_Find_Set_Field<DeltaGroupContainer>(aux, "GroupInfo");	// NAME 2 builder: the GroupInfo field (set)
 			if (group) {
