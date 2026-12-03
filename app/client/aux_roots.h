@@ -363,14 +363,7 @@ inline DeltaStatsContainer::DeltaStatsContainer(const char *name) :
 #endif
 
 #if defined(AUX_ROOTS_ALL) || defined(AUX_CTORS_LEGO)
-inline DeltaLegoClass::DeltaLegoClass(const char *name) :	// NAME 2 net7 [name 2]: the class's (Net-7's structure name); the field's name, the base's argument
-	DeltaContainer(name),
-	Scale("Scale", 1.0f),
-	Attachments("Attachments", 18)
-{
-	Add(&Scale);
-	Add(&Attachments);
-}
+#include "aux_lego.h"	// Ship.Legos: the lego family's constructor
 #endif
 
 #if defined(AUX_ROOTS_ALL) || defined(AUX_CTORS_SHIPINV)
