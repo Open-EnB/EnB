@@ -913,7 +913,7 @@ def cmd_check(a):
     out, _ = git(repo, 'diff', '--name-only', '--diff-filter=AMR', *rng, '--', 'app')
     files = [f for f in out.split() if f.lower().endswith(('.cpp', '.h', '.inl'))]
     known, sizes, _, _, _ = context(classes=False)
-    fails, notes = [], []
+    fails, notes, evident = [], [], []
     for rel in files:
         old, rc = git(repo, 'show', f'{a.since}:{rel}', ok=(0, 128))
         old = old if rc == 0 else ''
@@ -925,7 +925,8 @@ def cmd_check(a):
         old, new = old.replace('\r\n', '\n'), new.replace('\r\n', '\n')
         o = scan_text(old, rel, known, set(), sizes) if old else []
         n = scan_text(new, rel, known, set(), sizes)
-        fails += added_devices(o, n, CHECK_FAIL)
+        for d in added_devices(o, n, CHECK_FAIL):   # a device in a function of the EVIDENCE table (a coordinator's call) is the client's own code: a note
+            (evident if d[5] and all(evidence_of(r) for r in d[5]) else fails).append(d)
         notes += added_devices(o, n, CHECK_NOTE)
 
     def line(d):
@@ -933,6 +934,8 @@ def cmd_check(a):
         ln = sorted({x for r in rows for x in r['lines']})[:6]
         return f'{kind} {rel}:{",".join(map(str, ln))} {holder}: {item[:110]}' + (f' (x{cnt})' if cnt > 1 else '')
 
+    for d in evident:
+        print('client evidence (EVIDENCE table, not a device): ' + line(d))
     for d in notes:
         print('note (may be the client\'s source; D302 if it holds a budget): ' + line(d))
     for d in fails:
@@ -1326,6 +1329,10 @@ EVIDENCE = {   # (file, function): client evidence named by a call (coordinator'
     ('app/client/fontsys.cpp', 'FontSys::Reset_Effects'):
         "the client's own call to Get_Position 0x941E60 at 0x6D5D72, its result unused; removing it loses 0x6D5D40 "
         "(C26, D14, run 2026-12-03-night)",
+    ('app/client/unknown_6ca0c0.cpp', 'FontSys::Update_Effect'):
+        "the client's own head.Get_Length() / tail.Get_Length() after RANDLETTER's Erase: a whole inlined Get_Length "
+        "(empty test, [buffer - 4], strlen, the length stored) at 0x6CA50B-0x6CA52D and 0x6CA7D7-0x6CA7FD, its result "
+        "unused (C58, F4, run 2026-12-03-night)",
 }
 
 

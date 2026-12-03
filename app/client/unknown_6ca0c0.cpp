@@ -163,7 +163,7 @@ void FontSys::Update_Effect(EffectInfoStruct *effect)
 			// left to right: the first letters, then random ones
 			StringClass head(source); int count = length - shown;
 			head.Erase(shown, count);
-
+			head.Get_Length();	// the client's own statement, its result unused: a whole Get_Length (empty test, [buffer - 4], strlen, the length stored) at 0x6CA50B-0x6CA52D before the copy's length read
 			text = head;
 			for (int i = count; i > 0; i--) {
 				text += Random_Letter();
@@ -175,7 +175,7 @@ void FontSys::Update_Effect(EffectInfoStruct *effect)
 				text += Random_Letter();
 			}
 			tail.Erase(0, count);
-
+			tail.Get_Length();	// the client's own statement, as head's (0x6CA7D7-0x6CA7FD)
 			text += tail;
 		} else {
 			// in random order: LetterRevealed[i] marks letter i revealed, RevealedCount counts them
@@ -705,6 +705,7 @@ void FontSys::Update_Effect(EffectInfoStruct *effect)
 **	fontmanager.h types as floats what this function reads and writes so: CurrentColor.Unknown0C (alpha), TargetColor.Color
 **	(0..1), ScrollDistance (SCROLL's distance), Unknown488 (SHAKE's offset). 0x6CE4E0 (the font switch) is in unknown_6cce60.cpp.
 **
+**	F4 (run 2026-12-03-night): RANDLETTER's two Get_Length statements after Erase are back (365 -> 264): the client's bytes hold them (above), they are not devices.
 **	D302 (D14, run 2026-12-03-night, rule C5): the dead Get_Length / Peek_Buffer reads and the invented file-local layers
 **	Set_Complete (the +0x404 stores), Add_Dots and Copy_Text are gone: they held no pair, only residue (29 -> 365; the
 **	earlier form is stashed in docs/attempts/6CA0C0/). The notes below describe that earlier form.
