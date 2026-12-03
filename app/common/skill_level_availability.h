@@ -50,7 +50,7 @@ struct SkillLevelAvailabilityStruct
 	bool Is_Affiliation_Only() const { return(AffiliationOnly); }			// NAME 3 agree qwen+sonnet; was Is_Bit07: a bool accessor (the client's word load, shr, test 1)
 };
 inline bool operator!=(const SkillLevelAvailabilityStruct &a, const SkillLevelAvailabilityStruct &b) { return a.I00 != b.I00 || a.I04 != b.I04 || a.I08 != b.I08 || a.I0C != b.I0C; }
-inline const char *Type_Name(const SkillLevelAvailabilityStruct &) { return "SkillLevelAvailabilityStruct"; }
+inline const char *Type_Name(const SkillLevelAvailabilityStruct &) { return "SkillLevelAvailabilityStruct"; }	// NAME 2 builder: the pairs' type-name overload (kv_pair.h's Get_Type_Name passes the value)
 bool String_To_Value(const char *text, SkillLevelAvailabilityStruct *value);	// 0x84A600
 char *Value_To_String(char *buf, int size, const SkillLevelAvailabilityStruct &value);	// 0x84A560
 

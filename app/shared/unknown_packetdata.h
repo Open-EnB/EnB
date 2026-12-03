@@ -27,8 +27,8 @@ char *Value_To_String(char *buf, int size, long value);					// 0x4A34D0 (the "lo
 bool String_To_Value(const char *text, long *value);					// 0x4A3500
 char *Value_To_String(char *buf, int size, __int64 value);				// 0x4A3A80 (the "quad" pairs)
 bool String_To_Value(const char *text, __int64 *value);					// 0x4A3AB0
-inline const char *Type_Name(long) { return "long"; }					// 0x8C1190
-inline const char *Type_Name(__int64) { return "quad"; }				// 0x8C0F70
+inline const char *Type_Name(long) { return "long"; }					// 0x8C1190  // NAME 2 builder: the pairs' type-name overload
+inline const char *Type_Name(__int64) { return "quad"; }				// 0x8C0F70  // NAME 2 builder: the pairs' type-name overload
 
 #endif
 

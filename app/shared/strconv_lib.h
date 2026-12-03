@@ -52,9 +52,9 @@ char *Value_To_String(char *buf, int size, MoneyType value);	// NAME 2 builder
 bool String_To_Value(const char *text, MoneyType *value);	// NAME 2 builder
 
 // The pairs' type names (KVPairTemplateClass<T>::Get_Type_Name: float 0x448580, unsigned int 0x4A8830)
-inline const char *Type_Name(int) { return "int"; }
-inline const char *Type_Name(bool) { return "bool"; }
-inline const char *Type_Name(float) { return "float"; }
-inline const char *Type_Name(unsigned int) { return "unsigned int"; }
+inline const char *Type_Name(int) { return "int"; }	// NAME 2 builder: the pairs' type-name overload (kv_pair.h's Get_Type_Name passes the value)
+inline const char *Type_Name(bool) { return "bool"; }	// NAME 2 builder: the pairs' type-name overload (kv_pair.h's Get_Type_Name passes the value)
+inline const char *Type_Name(float) { return "float"; }	// NAME 2 builder: the pairs' type-name overload (kv_pair.h's Get_Type_Name passes the value)
+inline const char *Type_Name(unsigned int) { return "unsigned int"; }	// NAME 2 builder: the pairs' type-name overload (kv_pair.h's Get_Type_Name passes the value)
 
 #endif //__STRCONV_LIB_H
