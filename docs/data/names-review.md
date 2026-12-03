@@ -7,10 +7,10 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 
 | Score | Meaning | Names | Of them in the old form |
 |---|---|---|---|
-| 5 | the client names it (a string, RTTI, an assert, `__FILE__`, the thunk order) | 1554 | 658 |
+| 5 | the client names it (a string, RTTI, an assert, `__FILE__`, the thunk order) | 1568 | 658 |
 | 4 | unused | 0 | 0 |
 | 3 | two models agree, and the name follows the conventions | 6328 | 0 |
-| 2 | one namer's description of what it is or does | 6623 | 3221 |
+| 2 | one namer's description of what it is or does | 6628 | 3221 |
 | 1 | does not describe: a placeholder, a filler name (untagged declarations score 1 too: declcensus.py) | 18762 | 5237 |
 
 ## For review (score 3 and below)
@@ -83,25 +83,25 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `aux_mission.h` | `app/client/aux_mission.h:11` | provisional file name (the client's headers are not named by any string) |
 | 1 | `aux_player.h` | `app/client/aux_player.h:9` | provisional file name (the client's headers are not named by any string) |
 | 1 | `aux_roots.h` | `app/client/aux_roots.h:8` | provisional file name (the client's code is in co.cpp and an unattributed object) |
-| 1 | `Unknown9C` | `app/client/aux_roots.h:178` | neutral (D10): a member, not a field of the tree |
-| 1 | `UnknownRootClass` | `app/client/aux_roots.h:502` | untagged neutral name |
-| 1 | `Unknown2390` | `app/client/aux_roots.h:551` | neutral (D10): a member, not a field of the tree |
-| 1 | `Unknown2394` | `app/client/aux_roots.h:552` | neutral (D10): a member, not a field of the tree |
-| 1 | `Unknown2398` | `app/client/aux_roots.h:553` | neutral (D10): a member, not a field of the tree |
-| 1 | `unknown` | `app/client/aux_roots.h:1080` | neutral: parameter of DeltaStarbaseClass |
-| 1 | `unknown` | `app/client/aux_roots.h:1088` | neutral: parameter of DeltaStarbaseClass |
-| 1 | `unknown` | `app/client/aux_roots.h:1100` | neutral: parameter of DeltaPlanetClass |
-| 1 | `unknown` | `app/client/aux_roots.h:1108` | neutral: parameter of DeltaPlanetClass |
-| 1 | `unknown` | `app/client/aux_roots.h:1120` | neutral: parameter of DeltaHulkClass |
-| 1 | `unknown` | `app/client/aux_roots.h:1147` | neutral: parameter of DeltaHulkClass |
-| 1 | `Unknown420` | `app/client/aux_roots.h:1156` | neutral (D10): a member, not a field of the tree |
-| 1 | `Unknown424` | `app/client/aux_roots.h:1157` | neutral (D10): a member, not a field of the tree |
-| 1 | `Unknown428` | `app/client/aux_roots.h:1158` | neutral (D10): a member, not a field of the tree |
-| 1 | `unknown` | `app/client/aux_roots.h:1207` | neutral: parameter of DeltaStargateClass |
-| 1 | `unknown` | `app/client/aux_roots.h:1215` | neutral: parameter of DeltaStargateClass |
-| 1 | `UnknownB013ECEnum` | `app/client/aux_roots.h:1243` | untagged neutral name |
-| 1 | `UnknownB0133CEnum` | `app/client/aux_roots.h:1246` | untagged neutral name |
-| 1 | `UnknownB0122CEnum` | `app/client/aux_roots.h:1255` | untagged neutral name |
+| 1 | `Unknown9C` | `app/client/aux_roots.h:162` | neutral (D10): a member, not a field of the tree |
+| 1 | `UnknownRootClass` | `app/client/aux_roots.h:503` | untagged neutral name |
+| 1 | `Unknown2390` | `app/client/aux_roots.h:562` | neutral (D10): a member, not a field of the tree |
+| 1 | `Unknown2394` | `app/client/aux_roots.h:563` | neutral (D10): a member, not a field of the tree |
+| 1 | `Unknown2398` | `app/client/aux_roots.h:564` | neutral (D10): a member, not a field of the tree |
+| 1 | `unknown` | `app/client/aux_roots.h:1091` | neutral: parameter of DeltaStarbaseClass |
+| 1 | `unknown` | `app/client/aux_roots.h:1099` | neutral: parameter of DeltaStarbaseClass |
+| 1 | `unknown` | `app/client/aux_roots.h:1111` | neutral: parameter of DeltaPlanetClass |
+| 1 | `unknown` | `app/client/aux_roots.h:1119` | neutral: parameter of DeltaPlanetClass |
+| 1 | `unknown` | `app/client/aux_roots.h:1131` | neutral: parameter of DeltaHulkClass |
+| 1 | `unknown` | `app/client/aux_roots.h:1158` | neutral: parameter of DeltaHulkClass |
+| 1 | `Unknown420` | `app/client/aux_roots.h:1167` | neutral (D10): a member, not a field of the tree |
+| 1 | `Unknown424` | `app/client/aux_roots.h:1168` | neutral (D10): a member, not a field of the tree |
+| 1 | `Unknown428` | `app/client/aux_roots.h:1169` | neutral (D10): a member, not a field of the tree |
+| 1 | `unknown` | `app/client/aux_roots.h:1218` | neutral: parameter of DeltaStargateClass |
+| 1 | `unknown` | `app/client/aux_roots.h:1226` | neutral: parameter of DeltaStargateClass |
+| 1 | `UnknownB013ECEnum` | `app/client/aux_roots.h:1271` | untagged neutral name |
+| 1 | `UnknownB0133CEnum` | `app/client/aux_roots.h:1274` | untagged neutral name |
+| 1 | `UnknownB0122CEnum` | `app/client/aux_roots.h:1283` | untagged neutral name |
 | 1 | `aux_roots_all.h` | `app/client/aux_roots_all.h:9` | provisional file name (the client's headers are not named by any string) |
 | 1 | `aux_roots_decoration.h` | `app/client/aux_roots_decoration.h:6` | provisional file name (the client's headers are not named by any string) |
 | 1 | `UnknownRootClass` | `app/client/aux_roots_decoration.h:19` | untagged neutral name |
@@ -18950,33 +18950,41 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `ActionClass` | `app/client/acticon.h:43` | action.ini's 'Action%04d' sections |
 | 2 | `filename` | `app/client/acticon.h:52` | builder: parameter of Load_Actions |
 | 2 | `DeltaShakeClass` | `app/client/aux_roots.h:156` | net7: Net-7 AuxShake confirmed by structure (C# fields = ours (same names, same order); Net-7 Construct 4 children = ours); C# ShipShake |
-| 2 | `DeltaElementClass` | `app/client/aux_roots.h:360` | net7: Net-7 AuxElement confirmed by structure (Net-7 Construct 5 = ours; the element of AuxElements (Net-7 sizes that 4, the client 5); C# fields = ours (same names, same order)); C# BuffElement |
-| 2 | `DeltaElementsClass` | `app/client/aux_roots.h:374` | net7: Net-7 AuxElements at the same place in the tree, its child count differs (Net-7 Construct 4 children != ours 5) |
-| 2 | `DeltaBuffClass` | `app/client/aux_roots.h:391` | net7: Net-7 AuxBuff confirmed by structure (C# fields = ours (same names, same order); Net-7 Construct 5 children = ours); C# Buff |
-| 2 | `DeltaBuffsClass` | `app/client/aux_roots.h:422` | net7: Net-7 AuxBuffs at the same place in the tree, its child count differs (Net-7 Construct 16 children != ours 15) |
-| 2 | `name` | `app/client/aux_roots.h:445` | builder: parameter of DeltaStatsContainer |
-| 2 | `name` | `app/client/aux_roots.h:480` | builder: parameter of DeltaStatsContainer |
-| 2 | `DeltaShipClass` | `app/client/aux_roots.h:501` | d24: the client's root string "Ship", Westwood XxxClass (D24); structure = Net-7 AuxShipIndex / C# ShipObject (C# fields = ours (same names, same order); Net-7 Construct 58 children = ours) |
-| 2 | `Add` | `app/client/aux_roots.h:506` | builder |
-| 2 | `child` | `app/client/aux_roots.h:506` | builder: parameter of Add |
+| 2 | `name` | `app/client/aux_roots.h:308` | builder: parameter of DeltaStatsContainer |
+| 2 | `DeltaLegoClass::DeltaLegoClass` | `app/client/aux_roots.h:366` | net7: the class's (Net-7's structure name); the field's name, the base's argument |
+| 2 | `name` | `app/client/aux_roots.h:366` | builder: parameter of DeltaLegoClass::DeltaLegoClass |
+| 2 | `DeltaShipInvClass::DeltaShipInvClass` | `app/client/aux_roots.h:377` | net7: the class's (Net-7's structure name); the field's name, the base's argument |
+| 2 | `name` | `app/client/aux_roots.h:377` | builder: parameter of DeltaShipInvClass::DeltaShipInvClass |
+| 2 | `DeltaShakeClass::DeltaShakeClass` | `app/client/aux_roots.h:406` | net7: the class's (Net-7's structure name); the field's name, the base's argument |
+| 2 | `name` | `app/client/aux_roots.h:406` | builder: parameter of DeltaShakeClass::DeltaShakeClass |
+| 2 | `DeltaElementClass` | `app/client/aux_roots.h:422` | net7: Net-7 AuxElement confirmed by structure (Net-7 Construct 5 = ours; the element of AuxElements (Net-7 sizes that 4, the client 5); C# fields = ours (same names, same order)); C# BuffElement |
+| 2 | `DeltaElementsClass` | `app/client/aux_roots.h:436` | net7: Net-7 AuxElements at the same place in the tree, its child count differs (Net-7 Construct 4 children != ours 5) |
+| 2 | `DeltaBuffClass` | `app/client/aux_roots.h:453` | net7: Net-7 AuxBuff confirmed by structure (C# fields = ours (same names, same order); Net-7 Construct 5 children = ours); C# Buff |
+| 2 | `DeltaBuffsClass` | `app/client/aux_roots.h:484` | net7: Net-7 AuxBuffs at the same place in the tree, its child count differs (Net-7 Construct 16 children != ours 15) |
+| 2 | `DeltaShipClass` | `app/client/aux_roots.h:502` | d24: the client's root string "Ship", Westwood XxxClass (D24); structure = Net-7 AuxShipIndex / C# ShipObject (C# fields = ours (same names, same order); Net-7 Construct 58 children = ours) |
 | 2 | `Add` | `app/client/aux_roots.h:507` | builder |
-| 2 | `narrow` | `app/client/aux_roots.h:507` | builder: parameter of Add |
 | 2 | `child` | `app/client/aux_roots.h:507` | builder: parameter of Add |
-| 2 | `DeltaComponentClass` | `app/client/aux_roots.h:573` | d24: the client's root string "Component", Westwood XxxClass (D24); structure = C# ComponentObject (C# fields = ours (same names, same order)) |
-| 2 | `DeltaLightClass` | `app/client/aux_roots.h:583` | d24: the client's root string "Light", Westwood XxxClass (D24); structure = C# LightObject (C# fields = ours (same names, same order)) |
-| 2 | `DeltaHarvestableClass` | `app/client/aux_roots.h:611` | d24: the client's root string "Harvestable", Westwood XxxClass (D24); structure = Net-7 AuxHarvestable / C# HarvestableObject (C# fields = ours (same names, same order); Net-7 Construct 4 children = ours) |
-| 2 | `DeltaStarbaseClass` | `app/client/aux_roots.h:1075` | d24: the client's root string "Starbase", Westwood XxxClass (D24); structure = C# StarbaseObject (C# fields = ours (same names, same order)) |
-| 2 | `DeltaStarbaseClass` | `app/client/aux_roots.h:1080` | d24: the class's (the client's root string); the base's argument |
-| 2 | `DeltaStarbaseClass` | `app/client/aux_roots.h:1088` | d24: the class's (the client's root string); the base's argument |
-| 2 | `DeltaPlanetClass` | `app/client/aux_roots.h:1095` | d24: the client's root string "Planet", Westwood XxxClass (D24); structure = C# PlanetObject (C# fields = ours (same names, same order)) |
-| 2 | `DeltaPlanetClass` | `app/client/aux_roots.h:1100` | d24: the class's (the client's root string); the base's argument |
-| 2 | `DeltaPlanetClass` | `app/client/aux_roots.h:1108` | d24: the class's (the client's root string); the base's argument |
-| 2 | `DeltaHulkClass` | `app/client/aux_roots.h:1115` | d24: the client's root string "Hulk", Westwood XxxClass (D24); structure = Net-7 AuxHulkIndex / C# HulkObject (C# fields = ours (same names, same order); Net-7 Construct 8 children = ours) |
-| 2 | `DeltaHulkClass` | `app/client/aux_roots.h:1120` | d24: the class's (the client's root string); the base's argument |
-| 2 | `DeltaHulkClass` | `app/client/aux_roots.h:1147` | d24: the class's (the client's root string); the base's argument |
-| 2 | `DeltaStargateClass` | `app/client/aux_roots.h:1202` | d24: the client's root string "Stargate", Westwood XxxClass (D24); structure = C# StargateObject (C# fields = ours (same names, same order)) |
-| 2 | `DeltaStargateClass` | `app/client/aux_roots.h:1207` | d24: the class's (the client's root string); the base's argument |
-| 2 | `DeltaStargateClass` | `app/client/aux_roots.h:1215` | d24: the class's (the client's root string); the base's argument |
+| 2 | `Add` | `app/client/aux_roots.h:509` | builder |
+| 2 | `narrow` | `app/client/aux_roots.h:509` | builder: parameter of Add |
+| 2 | `child` | `app/client/aux_roots.h:509` | builder: parameter of Add |
+| 2 | `Add` | `app/client/aux_roots.h:517` | builder |
+| 2 | `narrow` | `app/client/aux_roots.h:517` | builder: parameter of Add |
+| 2 | `child` | `app/client/aux_roots.h:517` | builder: parameter of Add |
+| 2 | `DeltaComponentClass` | `app/client/aux_roots.h:584` | d24: the client's root string "Component", Westwood XxxClass (D24); structure = C# ComponentObject (C# fields = ours (same names, same order)) |
+| 2 | `DeltaLightClass` | `app/client/aux_roots.h:594` | d24: the client's root string "Light", Westwood XxxClass (D24); structure = C# LightObject (C# fields = ours (same names, same order)) |
+| 2 | `DeltaHarvestableClass` | `app/client/aux_roots.h:622` | d24: the client's root string "Harvestable", Westwood XxxClass (D24); structure = Net-7 AuxHarvestable / C# HarvestableObject (C# fields = ours (same names, same order); Net-7 Construct 4 children = ours) |
+| 2 | `DeltaStarbaseClass` | `app/client/aux_roots.h:1086` | d24: the client's root string "Starbase", Westwood XxxClass (D24); structure = C# StarbaseObject (C# fields = ours (same names, same order)) |
+| 2 | `DeltaStarbaseClass` | `app/client/aux_roots.h:1091` | d24: the class's (the client's root string); the base's argument |
+| 2 | `DeltaStarbaseClass` | `app/client/aux_roots.h:1099` | d24: the class's (the client's root string); the base's argument |
+| 2 | `DeltaPlanetClass` | `app/client/aux_roots.h:1106` | d24: the client's root string "Planet", Westwood XxxClass (D24); structure = C# PlanetObject (C# fields = ours (same names, same order)) |
+| 2 | `DeltaPlanetClass` | `app/client/aux_roots.h:1111` | d24: the class's (the client's root string); the base's argument |
+| 2 | `DeltaPlanetClass` | `app/client/aux_roots.h:1119` | d24: the class's (the client's root string); the base's argument |
+| 2 | `DeltaHulkClass` | `app/client/aux_roots.h:1126` | d24: the client's root string "Hulk", Westwood XxxClass (D24); structure = Net-7 AuxHulkIndex / C# HulkObject (C# fields = ours (same names, same order); Net-7 Construct 8 children = ours) |
+| 2 | `DeltaHulkClass` | `app/client/aux_roots.h:1131` | d24: the class's (the client's root string); the base's argument |
+| 2 | `DeltaHulkClass` | `app/client/aux_roots.h:1158` | d24: the class's (the client's root string); the base's argument |
+| 2 | `DeltaStargateClass` | `app/client/aux_roots.h:1213` | d24: the client's root string "Stargate", Westwood XxxClass (D24); structure = C# StargateObject (C# fields = ours (same names, same order)) |
+| 2 | `DeltaStargateClass` | `app/client/aux_roots.h:1218` | d24: the class's (the client's root string); the base's argument |
+| 2 | `DeltaStargateClass` | `app/client/aux_roots.h:1226` | d24: the class's (the client's root string); the base's argument |
 | 2 | `DeltaDecorationClass` | `app/client/aux_roots_decoration.h:18` | d24: the client's root string "Decoration", Westwood XxxClass (D24); structure = C# DecorationObject (C# fields = ours (same names, same order)) |
 | 2 | `name` | `app/client/aux_roots_group.h:25` | builder: parameter of DeltaGroupMember |
 | 2 | `DeltaGroupInfoClass` | `app/client/aux_roots_group.h:34` | net7: Net-7 AuxGroupInfo confirmed by structure (C# fields = ours (same names, same order); Net-7 Construct 11 children = ours); C# PilotGroupInfo |
@@ -19304,9 +19312,6 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `Old` | `app/client/client_object_events.h:19` | what it holds |
 | 2 | `New` | `app/client/client_object_events.h:20` | what it holds |
 | 2 | `co.cpp` | `app/client/co.cpp:841` | the class id the handlers test |
-| 2 | `DeltaShipClass::Add` | `app/client/co.cpp:1246` | builder |
-| 2 | `narrow` | `app/client/co.cpp:1246` | builder: parameter of DeltaShipClass::Add |
-| 2 | `child` | `app/client/co.cpp:1246` | builder: parameter of DeltaShipClass::Add |
 | 2 | `r` | `app/client/co.cpp:1452` | builder |
 | 2 | `r` | `app/client/co.cpp:1455` | builder |
 | 2 | `r` | `app/client/co.cpp:1458` | builder |
@@ -31742,9 +31747,9 @@ The thunk order: retail's decorated name hashes into its slot of LINK's thunk ta
 | assert | 28 |
 | kind not stated (old form) | 658 |
 | rtti | 2 |
-| string | 83 |
+| string | 98 |
 | thunk | 25 |
-| thunk A | 306 |
+| thunk A | 305 |
 | thunk B | 4 |
 | thunk C | 29 |
 | thunk confirmed | 201 |
