@@ -145,10 +145,10 @@ def rename_text(text, mapping, counts=None):
 
 def tag_definitions(text, new_names, tagged):
     """Put TAG on the definition line of each class in new_names, a dict class -> confidence (`class X` /
-    `struct X` not ending in `;`)."""
+    `struct X` not ending in `;`, `template<...> class X` and `template<> class X<...>` too; C32b)."""
     lines = text.split('\n')
     for i, ln in enumerate(lines):
-        m = re.match(r'\s*(?:class|struct)\s+(?:[A-Z_]+\s+)?([A-Za-z_][A-Za-z0-9_]*)\b(?!\s*;)', ln)
+        m = re.match(r'\s*(?:template\s*<.*?>\s*)?(?:class|struct)\s+(?:[A-Z_]+\s+)?([A-Za-z_][A-Za-z0-9_]*)\b(?!\s*;)', ln)
         if not m or m.group(1) not in new_names:
             continue
         body = ln.rstrip('\r')
@@ -269,6 +269,11 @@ def selftest():
     t2 = tag_definitions('// NAME 3: root "Ship"; structure = X\nclass Bar\n{', {'Bar': 'C'}, tagged)
     assert t2 == TAG % 'C' + '; before the rename NAME 3: root "Ship"; structure = X\nclass Bar\n{', t2
     assert got.count('\n') == src.count('\n')
+    tg = collections.Counter()                         # template definitions (C32b); declarations stay untagged
+    t3 = tag_definitions('template<class T, class U = A<T> > class Bar : public B<T>\n{\ntemplate<> class Bar<int>\n{\n'
+                         'template<class T> class Bar;\ntemplate<> class Bar<char>;\n', {'Bar': 'B'}, tg)
+    assert t3.split('\n')[0].endswith(TAG % 'B') and t3.split('\n')[2] == 'template<> class Bar<int>  ' + TAG % 'B', t3
+    assert tg['Bar'] == 2 and TAG % 'B' not in t3.split('\n', 4)[4], t3
     assert macro_uses('DECL(Foo, 1); f(Foo);', {'DECL'}, {'Foo'}) == [('DECL', 'Foo')]
     print('classrename self-test passed')
 

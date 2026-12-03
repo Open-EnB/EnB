@@ -159,11 +159,38 @@ def first_paren(header):
     return -1
 
 
+def class_name(header):
+    """The name a `class / struct / union` header defines (`template<..> class __declspec(x) N<..> : B` -> N)."""
+    h = re.sub(r'^(?:template\s*<[^{};]*>\s*)?(?:typedef\s+)?(?:class|struct|union)\b', '', header)
+    h = re.sub(r'__declspec\s*\([^)]*\)', '', h)
+    h = re.split(r'<|(?<!:):(?!:)|\{', h, 1)[0]
+    ids = re.findall(r'[A-Za-z_]\w*', h)
+    return ids[-1] if ids else None
+
+
+def base_type(t):
+    """`ns::S<T>` -> `S`: a type's own name, no scope or template arguments."""
+    t = re.sub(r'<.*>', '', t or '').strip()
+    return t.rsplit('::', 1)[-1].strip()
+
+
+def is_copy_operator(f):
+    """f is `T::operator=(const T &)` with T its own class (a converting `operator=(const U &)` is no copy; C36).
+    A class it cannot tell (no qualifier, no enclosing class) counts as one."""
+    if not COPY_OP.search(f['name']):
+        return False
+    m = re.search(r'operator\s*=\s*\(\s*const\s+([\w:<>, ]+?)\s*&', f['header'])
+    if not m:
+        return False
+    own = f['name'].rsplit('::', 1)[0] if '::' in f['name'] else f.get('cls')
+    return not own or base_type(own) == base_type(m.group(1))
+
+
 def functions(text, code=None):
     """[{name, start, open, end, header_line, end_line, scope}] of the function bodies in text (members defined in a
     class body included), by brace tracking on the code (comments, strings, preprocessor lines blanked)."""
     code = code if code is not None else code_of(text)
-    out, stack, last = [], [], 0
+    out, stack, last, cls_names = [], [], 0, {}
     for i, c in enumerate(code):
         if c == ';':
             if not stack or stack[-1][0] in ('scope', 'top'):
@@ -177,8 +204,10 @@ def functions(text, code=None):
             k = first_paren(header)
             if SCOPE_KW.search(header) and (k < 0 or re.match(r'^(?:template\s*<[^{};]*>\s*)?(?:class|struct|union|'
                                                               r'enum|namespace)\b[^(]*$', header[:k] if k >= 0 else header)):
-                stack.append(('scope', i, 'class' if re.match(r'^(?:template\s*<[^{};]*>\s*)?(?:typedef\s+)?(?:class|struct|union)\b',
-                                                              header) else None))
+                is_class = re.match(r'^(?:template\s*<[^{};]*>\s*)?(?:typedef\s+)?(?:class|struct|union)\b', header)
+                stack.append(('scope', i, 'class' if is_class else None))
+                if is_class:
+                    cls_names[i] = class_name(header)
             elif re.match(r'^extern\s*"', header) and k < 0:
                 stack.append(('scope', i, None))
             elif k > 0 and '=' not in re.sub(r'operator\s*\S+', '', header[:k]):
@@ -190,7 +219,9 @@ def functions(text, code=None):
                 hs = last + (len(code[last:i]) - len(code[last:i].lstrip()))
                 stack.append(('func', i, {'name': name, 'start': hs, 'open': i, 'header': ' '.join(header.split())[:200],
                                           'scope': [s[2] for s in stack if s[0] == 'scope' and s[2] and s[2] != 'class'],
-                                          'in_class': any(s[0] == 'scope' and s[2] == 'class' for s in stack)}))
+                                          'in_class': any(s[0] == 'scope' and s[2] == 'class' for s in stack),
+                                          'cls': next((cls_names.get(s[1]) for s in reversed(stack)
+                                                       if s[0] == 'scope' and s[2] == 'class'), None)}))
             else:
                 stack.append(('init', i, None))
             last = i + 1
@@ -507,8 +538,12 @@ def mark_kind(k):
     return next((v for w, v in MARK_KINDS if w in k), 'budget-other')
 
 
-def marks_of(line, known=None):
-    """[(kind as written, [addresses])] of the D302 marks in a source line's comment."""
+def marks_of(line, known=None, where=None):
+    """[(kind as written, [addresses])] of the D302 marks in a source line's comment. A `device (D302)` before the
+    line's `//` (in code, a string or a /* */ comment) is not read: warned on stderr, where naming the place (C34)."""
+    if MARK.search(line.split('//', 1)[0]):
+        print(f'budgetdev: warning: {where or "a line"}: `device (D302)` outside a // comment is not read as a mark: '
+              f'{line.strip()[:120]}', file=sys.stderr)
     if '//' not in line:
         return []
     c = line.split('//', 1)[1]
@@ -736,7 +771,7 @@ def scan_text(text, rel, known, ledger_exact, sizes, others=None, sink=None, hea
             r['items'] = ['pragma']
     # user-written copy operators, inline / static helpers without an address
     for f in funcs:
-        if COPY_OP.search(f['name']) and re.search(r'\(\s*const\s+[\w:<>, ]+&', f['header']):
+        if is_copy_operator(f):
             row('copy-operator', f, [f['header_line']], f['header'], 'code: user-written operator=')
         elif rel.endswith('.cpp') and not f['address'] and not f['scope'] and not f.get('in_class'):
             spec = re.search(r'\b(inline|__inline|__forceinline|static)\b', f['header'].split('(')[0])
@@ -778,7 +813,7 @@ def scan_text(text, rel, known, ledger_exact, sizes, others=None, sink=None, hea
                 row(kind, func_at(n), [n], detail, 'code: matchaudit ' + kind)
     # the D302 marks: `// device (D302): KIND, holds ADDR` on a device's line (or in its function)
     for n, l in enumerate(lines, 1):
-        for wkind, holds in marks_of(l, known):
+        for wkind, holds in marks_of(l, known, f'{rel}:{n}'):
             mk = mark_kind(wkind)
             f = func_at(n) or func_below(n)
             fname = f['name'] if f else None
@@ -1040,6 +1075,33 @@ def added_devices(old_rows, new_rows, kinds):
     return out
 
 
+def class_renames(repo, rev=None):
+    """{our name: retail name} of docs/data/class-renames.tsv's keep rows, read at rev (else the repo's working
+    tree; C32a): a renamed class is the same device on both sides of a check."""
+    import csv
+    rel = 'docs/data/class-renames.tsv'
+    if rev:
+        text, rc = git(repo, 'show', f'{rev}:{rel}', ok=(0, 128))
+        if rc:
+            return {}
+    else:
+        p = os.path.join(repo, rel)
+        if not os.path.exists(p):
+            return {}
+        with open(p, encoding='utf-8') as fh:
+            text = fh.read()
+    rows = csv.DictReader(io.StringIO(text), delimiter='\t')
+    return {r['ours']: r['retail'] for r in rows
+            if r.get('verdict') == 'keep' and r.get('ours') and r.get('retail') and r['ours'] != r['retail']}
+
+
+def rename_ids(text, mapping):
+    """text with each whole identifier in mapping replaced (no line added or removed)."""
+    if not mapping:
+        return text
+    return re.sub(r'\b[A-Za-z_]\w*\b', lambda m: mapping.get(m.group(0), m.group(0)), text)
+
+
 def cmd_check(a):
     """Exit 1 when app/ gained a dead-code device (CHECK_FAIL kinds) between --since and --to (default: the
     repo's working tree); CHECK_NOTE kinds are printed as notes. Each changed file is scanned at both revisions."""
@@ -1049,6 +1111,7 @@ def cmd_check(a):
     files = [f for f in out.split() if f.lower().endswith(('.cpp', '.h', '.inl'))]
     known, sizes, _, _, _ = context(classes=False)
     fails, notes, evident = [], [], []
+    renames = class_renames(repo, a.to)
     for rel in files:
         old, rc = git(repo, 'show', f'{a.since}:{rel}', ok=(0, 128))
         old = old if rc == 0 else ''
@@ -1057,7 +1120,8 @@ def cmd_check(a):
         else:
             with open(os.path.join(repo, rel), encoding='latin-1', newline='') as fh:
                 new = fh.read()
-        old, new = old.replace('\r\n', '\n'), new.replace('\r\n', '\n')
+        # both sides in retail's class names: a rename between them changes no device's text (C32a)
+        old, new = rename_ids(old.replace('\r\n', '\n'), renames), rename_ids(new.replace('\r\n', '\n'), renames)
         o = scan_text(old, rel, known, set(), sizes) if old else []
         n = scan_text(new, rel, known, set(), sizes)
         for d in added_devices(o, n, CHECK_FAIL):   # a device in a function of the EVIDENCE table (a coordinator's call) is the client's own code: a note
