@@ -398,7 +398,7 @@ public:
 		BuffType("BuffType", ""),
 		ScrubTypeName("ScrubTypeName", ""),
 		IsPermanent("IsPermanent"),
-		BuffRemovalTime("BuffRemovalTime", 0),
+		BuffRemovalTime("BuffRemovalTime", DurationClass(0)),
 		Elements("Elements", 5)
 	{
 		Add(&BuffType);
