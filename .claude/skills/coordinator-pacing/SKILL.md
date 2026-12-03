@@ -152,6 +152,8 @@ on known-pattern files moved the meter about 1 point an hour with two to four ru
   A detached `Start-Process` needs `-RedirectStandardInput` on an empty file (with stdout / stderr redirected): with
   stdin left open, Windows OpenSSH never exits after the VM's command finishes and the job hangs with the pool idle
   (the log stops; the VMs show no compile). Recognise it by an idle host and a log with no new line for 10+ minutes.
+  It stops itself when HEAD moves ("the tree moved off the measured commit"): commit nothing and land nothing until it
+  ends (about 32 minutes on seven VMs), then `residue.py write` and commit pad-held.json.
 - A pad sweep is good only for the co.cpp / sclient.cpp source it measured: a later landing that edits co.cpp can move
   co's window (57..59 became 2..4 after one function's rework). Sweep after the last landing that touches either file,
   or sweep again after it.
