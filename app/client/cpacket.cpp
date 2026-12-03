@@ -2485,7 +2485,7 @@ bool NoteListPacketClass::Process_Packet(void *instance)
 
 static inline void Group_Status(SpaceClientClass *sclient, const char *first, const char *last, int index) { std::string name(first, last); if (sclient->MainView->Group) { sclient->MainView->Group->Unknown_597080(last + 1, name.c_str(), index); } }
 
-// NOT EXACT: inline-budget (masked residue 289; the cases in the client's jump-table target order; the group status block in an inline helper (the client calls the range constructor 0x73F680 out of line at the top level: a missing source layer, workflow 3.1.1) and 16 dead Unknown54.size() reads after its call take its nested budget (D272); case 7 jumps into case 8's guild block as the client does (goto); d8 / dc as locals after the channel copy give the client's whole unwind map (all 14 states' funclet slots, frame 0x558; S2, C52), FB5's four dead reads after cases 22 and 9 removed with them (C5); left: the tail merges (case 3's Group / Guild snprintf, cases 19-22 / 27), case 4; attempts.py show 0x73B150)
+// NOT EXACT: inline-budget (masked residue 287; the cases in the client's jump-table target order; the group status block in an inline helper (the client calls the range constructor 0x73F680 out of line at the top level: a missing source layer, workflow 3.1.1) and 16 dead Unknown54.size() reads after its call take its nested budget (D272); case 7 jumps into case 8's guild block as the client does (goto); d8 / dc as locals after the channel copy (on the from line: 287) give the client's whole unwind map (all 14 states' funclet slots, frame 0x558; S2, C52), FB5's four dead reads after cases 22 and 9 removed with them (C5); left: the tail merges (case 3's Group / Guild snprintf, cases 19-22 / 27), case 4; attempts.py show 0x73B150)
 // 0x73B150
 bool ClientChatEventPacketClass::Process_Packet(void *instance)
 {
@@ -2514,8 +2514,8 @@ bool ClientChatEventPacketClass::Process_Packet(void *instance)
 	UIRadioAdminClass *e8 = panel->UnknownE8;
 	std::string channel(Unknown44);
 	unsigned pos = channel.find('`');
-	if (pos != std::string::npos) channel.resize(pos); PlayerOptionsInterface *d8 = panel->UnknownD8; UIFriendsClass *dc = panel->UnknownDC;  // NAME 2 builder [d8, dc]: the panel members they copy (+0xD8, +0xDC)
-	const char *from = Unknown24.c_str();
+	if (pos != std::string::npos) channel.resize(pos);
+	const char *from = Unknown24.c_str(); PlayerOptionsInterface *d8 = panel->UnknownD8; UIFriendsClass *dc = panel->UnknownDC;  // NAME 2 builder [from, d8, dc]: the sender (Unknown24) and the panel members they copy (+0xD8, +0xDC)
 	const char *name = Unknown14.c_str();
 	const char *target = Unknown34.c_str();
 	const char *chan = channel.c_str();
