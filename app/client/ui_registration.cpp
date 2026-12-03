@@ -2969,7 +2969,7 @@ void RegistrationInterface::On_Error()
 
 // NOT EXACT: inline-budget (functional; group loops through 0x5F33E0, pushes through 0x5F87D0, back-outs through 0x5F8560, server boxes through 0x5FB890,
 // email checks through 0x5F8F60, case 6 switch(Unknown26C), cases 0x11 / 0x14 / 0x12 written out; combo boxes' Selected through UIComboBoxClass::Get_Selected
-// (0x5FFFE0, out of line at cases 0xB / 0xE; the three month reads go through it), the days / years through Selected_Number (the client's combo cuts in case 0xC); left (C5, D302: case 0xC's four dead reads removed, 72 with them): five map::insert the client calls (case 4's 2nd text, case 10's country, case 0xC's texts 5-7); case 8 ends in return as its siblings: the back-out block in line at 0x5FC0D6 as the client's (F6); masked residue 189)
+// (0x5FFFE0, out of line at cases 0xB / 0xE; the three month reads go through it), the days / years through Selected_Number (the client's combo cuts in case 0xC); the wait texts of cases 7 / 8 / 1 / 4 through 0x5FAFF0 as cases 0x11 / 0x14, where the client calls it: its only out-of-line callers 0x5FEDE4 / 0x5FEF2B sit after the point the inliner stops (P1); left: two map::insert the client calls (case 4's 2nd text 0x5FC9CD, case 0xC's text 5 0x5FD982) and the stop point, five string stores of case 0xD early (0x5FEA70); case 8 ends in return as its siblings: the back-out block in line at 0x5FC0D6 as the client's (F6); masked residue 318, 189 with the three calls written out and eight insert sites off)
 // @0x5FBD30
 void RegistrationInterface::Unknown_5FBD30()
 {
@@ -3043,9 +3043,9 @@ void RegistrationInterface::Unknown_5FBD30()
 				break;
 			}
 			StatusIndex = 0xD;
-			Unknown_5F8DB0(false);
-			Unknown_5F3770(0x16);
-			Unknown_5FAE90(this, "Requesting Member Names...");
+			Unknown_5FAFF0("Requesting Member Names...");
+
+
 			Unknown_5FAE90(this, NULL);
 			if (Unknown1AC->Send_Screenname(Unknown258.c_str(), Unknown_BE8AD4)) {
 				return;
@@ -3075,9 +3075,9 @@ void RegistrationInterface::Unknown_5FBD30()
 				return;
 			}
 			StatusIndex = 0xE;
-			Unknown_5F8DB0(false);
-			Unknown_5F3770(0x16);
-			Unknown_5FAE90(this, "Requesting Member Password...");
+			Unknown_5FAFF0("Requesting Member Password...");
+
+
 			Unknown_5FAE90(this, NULL);
 			if (Unknown1AC->Send_Password(Unknown248.c_str(), Unknown_BE8AD4)) {
 				return;
@@ -3119,9 +3119,9 @@ void RegistrationInterface::Unknown_5FBD30()
 			Unknown1D5 = false;
 			Unknown1CC = false;
 			StatusIndex = 1;
-			Unknown_5F8DB0(false);
-			Unknown_5F3770(0x16);
-			Unknown_5FAE90(this, "Validating login information...");
+			Unknown_5FAFF0("Validating login information...");
+
+
 			Unknown_5FAE90(this, NULL);
 			if (Unknown1AC->Unknown_7D47F0(Unknown1D8.c_str(), Unknown1E8.c_str(), NULL, Unknown_BE8AD4)) {
 				return;
@@ -3201,9 +3201,9 @@ void RegistrationInterface::Unknown_5FBD30()
 			StatusIndex = 0xC;
 			if (Unknown1AC->Auth_AOL_Screen_Name(Unknown1D8.c_str(), Unknown208.c_str(), Unknown_BE8AD4)) {
 				Unknown_5F87D0();
-				Unknown_5F8DB0(false);
-				Unknown_5F3770(0x16);
-				Unknown_5FAE90(this, "Validating AOL Login Information...");
+				Unknown_5FAFF0("Validating AOL Login Information...");
+
+
 				return;
 			}
 			Unknown_5FB890();

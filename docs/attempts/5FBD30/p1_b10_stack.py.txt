@@ -1,0 +1,49 @@
+HYPOTHESIS = 'P1 b10 (on the 0x5FAFF0 form): the states UnknownD8 (only push_back / back / pop_back / size anywhere) is a std::stack<long, std::vector<long> >: one more inline level at every push / top / pop / size, same code'
+FILE = 'app/client/ui_registration.cpp'
+SYMBOL = 'RegistrationInterface::Unknown_5FBD30'
+ADDRESS = 0x5FBD30
+
+H = 'app/client/ui_registration.h'
+
+STACK = [
+    (H, '\tstd::vector<long> UnknownD8;', '\tstd::stack<long, std::vector<long> > UnknownD8;'),
+    (H, '#include <string>\n', '#include <string>\n#include <stack>\n'),
+    (FILE, '\tUnknownD8.push_back(UnknownD4);\n\tUnknown_5F3770(UnknownD4);', '\tUnknownD8.push(UnknownD4);\n\tUnknown_5F3770(UnknownD4);'),
+    (FILE, 'void RegistrationInterface::Unknown_5F87D0()\n{\n\tUnknownD8.push_back(UnknownD4);', 'void RegistrationInterface::Unknown_5F87D0()\n{\n\tUnknownD8.push(UnknownD4);'),
+]
+POP = ('\t\tUnknownD8.pop_back();\n', '\t\tUnknownD8.pop();\n')
+TOP = ('\t\treturn(UnknownD8.back());\n', '\t\treturn(UnknownD8.top());\n')
+B1 = 'Unknown_5F3510(7, Unknown1D0); UnknownD8.begin(); UnknownD8.begin(); UnknownD8.begin(); UnknownD8.begin();'
+B2 = 'TheDX8MeshRenderer.Invalidate(); return; UnknownD8.begin(); UnknownD8.begin(); UnknownD8.begin(); UnknownD8.begin();'
+
+
+def reads(to):
+    return [(FILE, B1, B1.replace('UnknownD8.begin();', to)), (FILE, B2, B2.replace('UnknownD8.begin();', to))]
+
+
+S89 = '\tif (UnknownD8.size()) {'
+S8A = '\tif (UnknownD8.size() != 0) {'
+
+
+def form(rd, s89=None, s8a=None):
+    h = list(STACK) + [(FILE,) + POP, (FILE,) + TOP] + reads(rd)
+    if s89:
+        h.append((FILE, S89, s89))
+    if s8a:
+        h.append((FILE, S8A, s8a))
+    return h
+
+
+E89 = '\tif (!UnknownD8.empty()) {'
+FORMS = {
+    'st_size': form('UnknownD8.size();'),
+    'st_b598': form('Unknown598.begin();'),
+    'st_none': form(''),
+    'st_e8a': form('Unknown598.begin();', None, E89),
+    'st_e89': form('Unknown598.begin();', E89, None),
+    'st_e89_8a': form('Unknown598.begin();', E89, E89),
+    'st_n89': form('Unknown598.begin();', '\tif (UnknownD8.size() != 0) {', None),
+    'st_s8a': form('Unknown598.begin();', None, '\tif (UnknownD8.size()) {'),
+    'st_n89_e8a': form('Unknown598.begin();', '\tif (UnknownD8.size() != 0) {', E89),
+    'st_e89_s8a': form('Unknown598.begin();', E89, '\tif (UnknownD8.size()) {'),
+}

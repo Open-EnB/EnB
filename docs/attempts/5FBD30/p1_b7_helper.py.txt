@@ -1,0 +1,93 @@
+HYPOTHESIS = 'P1 b7: the status-text sequence 5F8DB0(false); 5F3770(0x16); 5FAE90(this, text) of cases 7, 8, 1, 4 is the inlined 0x5FAFF0 (its body; its two out-of-line callers are the capped tail cases 0x11 / 0x14 of this function)'
+FILE = 'app/client/ui_registration.cpp'
+SYMBOL = 'RegistrationInterface::Unknown_5FBD30'
+ADDRESS = 0x5FBD30
+
+import io
+_lines = io.open(FILE, encoding='latin-1', newline='').read().split('\n')
+_text = '\n'.join(_lines)
+LO = [i for i, l in enumerate(_lines) if l.startswith('void RegistrationInterface::Unknown_5FBD30()')][0] + 1
+HI = [i for i, l in enumerate(_lines) if i > LO and l == '}'][0] + 1
+
+
+def W(fn, lo=LO, hi=HI):
+    """one hunk: the whole function with fn(line number, line) applied to lines lo..hi (1-based); same line count."""
+    old = '\n'.join(_lines[LO - 1:HI])
+    new = []
+    for n in range(LO, HI + 1):
+        l = _lines[n - 1]
+        if lo <= n <= hi:
+            r = fn(n, l)
+            l = l if r is None else r
+        assert '\n' not in l
+        new.append(l)
+    new = '\n'.join(new)
+    assert new != old
+    assert _text.count(old) == 1
+    return [(old, new)]
+
+
+def find(text, start=LO):
+    for n in range(start, HI + 1):
+        if _lines[n - 1] == '		' + text:
+            return n
+    raise KeyError(text)
+
+
+C0 = find('case 0:')
+C6 = find('case 6:')
+C7 = find('case 7:')
+C3 = find('case 3:')
+C4 = find('case 4:')
+C5 = find('case 5:')
+C10 = find('case 10:')
+CF = find('case 0xF:')
+CC = find('case 0xC:')
+CD = find('case 0xD:')
+C11 = find('case 0x11:')
+C8 = find('case 8:')
+C1 = find('case 1:')
+C2 = find('case 2:')
+C14 = find('case 0x14:')
+C12 = find('case 0x12:')
+C10x = find('case 0x10:')
+C13 = find('case 0x13:')
+TOP = find('char *password;') if False else [n for n in range(LO, HI) if _lines[n - 1] == '	char *password;'][0]
+
+
+
+
+
+def helper(lo, hi):
+    """Unknown_5F8DB0(false); Unknown_5F3770(0x16); Unknown_5FAE90(this, "text");  ->  Unknown_5FAFF0("text"); on the first line, the other two blank."""
+    hits = [n for n in range(lo, hi) if 'Unknown_5F8DB0(false);' in _lines[n - 1] and 'Unknown_5F3770(0x16);' in _lines[n] and 'Unknown_5FAE90(this, "' in _lines[n + 1]]
+    assert len(hits) == 1, (lo, hi, hits)
+    k = hits[0]
+    def fn(n, l):
+        if n == k:
+            t = _lines[k + 1].strip()
+            return l.replace('Unknown_5F8DB0(false);', t.replace('Unknown_5FAE90(this, ', 'Unknown_5FAFF0('))
+        if n in (k + 1, k + 2):
+            return ''
+    return fn
+
+
+def many(fns):
+    def fn(n, l):
+        for f in fns:
+            r = f(n, l)
+            if r is not None:
+                return r
+    return W(fn)
+
+
+H7 = helper(C7, C8)
+H8 = helper(C8, C1)
+H1 = helper(C1, C3)
+H4 = helper(C4, C5)
+FORMS = {
+    'h7': many([H7]), 'h8': many([H8]), 'h1': many([H1]), 'h4': many([H4]),
+    'h78': many([H7, H8]), 'h781': many([H7, H8, H1]), 'h7814': many([H7, H8, H1, H4]),
+    'h14': many([H1, H4]), 'h814': many([H8, H1, H4]), 'h74': many([H7, H4]), 'h84': many([H8, H4]), 'h71': many([H7, H1]), 'h81': many([H8, H1]),
+    'h714': many([H7, H1, H4]), 'h784': many([H7, H8, H4]),
+}

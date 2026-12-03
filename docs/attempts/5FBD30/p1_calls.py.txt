@@ -1,0 +1,64 @@
+"""calls.py BATCHDIR FORM... : the full call-target sequence of 0x5FBD30 in each form's object against the client's (layout
+order), as a diff: each differing run with the client address where it starts. Run from the worktree."""
+import sys, os, difflib, re
+
+SYM, ADDR = 'RegistrationInterface::Unknown_5FBD30', 0x5FBD30
+
+
+def short(k, names):
+    if isinstance(k, int):
+        n = names.get(k)
+        if n is None:
+            return '%X' % k
+        k = n
+    s = str(k)
+    m = re.match(r'\?+([A-Za-z0-9_]+)@(?:\?\$)?([A-Za-z0-9_]+)', s)
+    if m:
+        a, b = m.group(1), m.group(2)
+        t = ''
+        if 'RegistrationText' in s: t = 'T'
+        elif 'RegistrationCombo' in s: t = 'C'
+        elif 'RegistrationButton' in s: t = 'B'
+        return '%s.%s%s' % (b[:10], a[:10], t)
+    return s[:28]
+
+
+def seq(obj):
+    sys.path.insert(0, os.path.abspath('tools/re'))
+    import trybatch as TB
+    import explain as X
+    known = X.symbol_addresses()
+    inv = {}
+    for name, a in known.items():
+        for x in (a if isinstance(a, (set, list, tuple)) else [a]):
+            inv.setdefault(x, name)
+    mangled, _ = TB.resolve_symbol(obj, SYM, ADDR, ())
+    m = TB.measure(obj, mangled, ADDR, known)
+    L, R, eL, eR = m['_rows']
+
+    def calls(rows):
+        out = []
+        for ins, _ in rows:
+            if ins.mn == 'call':
+                out.append((short(TB.call_key(ins, known), inv), ins.addr))
+        return out
+    return calls(L), calls(R), m['res']
+
+
+def main():
+    batch = sys.argv[1]
+    for form in sys.argv[2:]:
+        obj = os.path.join(batch, form, 'obj', 'ui_registration.obj')
+        ours, client, res = seq(obj)
+        a = [x[0] for x in ours]
+        b = [x[0] for x in client]
+        print('== %s res %d: calls ours %d client %d' % (form, res, len(a), len(b)))
+        for t, a1, a2, b1, b2 in difflib.SequenceMatcher(None, a, b, autojunk=False).get_opcodes():
+            if t == 'equal':
+                continue
+            at = client[b1][1] if b1 < len(client) else 0
+            print('  @%X ours[%s] client[%s]' % (at, ' '.join(a[a1:a2]), ' '.join(b[b1:b2])))
+
+
+if __name__ == '__main__':
+    main()
