@@ -627,7 +627,7 @@ void MFDInterface::Get_Value(int type, UIMFDValueStruct &value)
 			Set_SP_Cur(value);
 			break;
 		case 11:
-			Set_SP_Max(value); Set_Level(value); Set_Level(value); Set_Level(value); Set_Level(value);	// four dead Set_Level calls (D130; not the client's): spend the inline budget so the find 0x5BF210 stays out of line (3: inline)
+			Set_SP_Max(value); Set_Level(value); Set_Level(value); Set_Level(value); Set_Level(value);	// device (D302): dead-call, holds 0x5BF210; four dead Set_Level calls (D130; not the client's): spend the inline budget so the find 0x5BF210 stays out of line (3: inline)
 			break;
 		case 12:
 			Set_SP_Percent(value);

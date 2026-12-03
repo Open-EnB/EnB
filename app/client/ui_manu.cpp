@@ -691,7 +691,7 @@ void UIManuClass::Unknown_5B1C20(int level)
 
 inline UIManuListClass *UIManuClass::Unknown_Find_List(const char *field) { AuxDataName name(field); return(Unknown_Find_Field<UIManuListClass>((DeltaContainer *)TargetAuxData, name)); }
 template<class C> inline C *Unknown_Find_Set_List(DeltaContainer *root, const AuxDataName &name) { C *t = Unknown_Find_Field<C>(root, name); return((t && t->Is_Valid()) ? t : NULL); }	// NAME 1 neutral [root 2, name 2, t 1]: neutral (D10): the set test as one conditional expression (0x5B3850's jumps go straight to the end; the if form loses 0x5B3640, 0x5B1ED0, 0x5B3850); out of line as the client's 0x5B6DB0
-inline UIManuListClass *UIManuClass::Unknown_Find_Valid_List(const char *field) { AuxDataName name(field); return(Unknown_Find_Set_List<UIManuListClass>((DeltaContainer *)TargetAuxData, name)); }	// the 'PreviousAttempts' list: one layer deeper than Get_Current_List's 'KnownFormula' find, so 0x5B3850 calls only its Cast out of line (0x5B7260), as the client	// NAME 1 neutral [field 2, name 2]: neutral (D10)
+inline UIManuListClass *UIManuClass::Unknown_Find_Valid_List(const char *field) { AuxDataName name(field); return(Unknown_Find_Set_List<UIManuListClass>((DeltaContainer *)TargetAuxData, name)); }	// the 'PreviousAttempts' list: one layer deeper than Get_Current_List's 'KnownFormula' find, so 0x5B3850 calls only its Cast out of line (0x5B7260), as the client	device (D302): inline-helper, holds 0x5B1ED0  // NAME 1 neutral [field 2, name 2]: neutral (D10)
 
 inline UIManuListClass *UIManuClass::Get_Current_List()
 {

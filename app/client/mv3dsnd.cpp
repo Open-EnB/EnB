@@ -201,7 +201,7 @@ Movie3DSoundClass::Movie3DSoundClass(INIClass &ini, const char *section)
 			sound->PitchSpeed = pitch_speed;
 			sound->PitchChange = pitch_change;
 			sound->PlaybackRate = playback_rate;
-			sound->Mono = mono; Num_Records(); Num_Records(); Num_Records(); Num_Records(); Num_Records(); Num_Records(); Num_Records(); Num_Records(); Num_Records(); Num_Records(); Num_Records(); Num_Records();
+			sound->Mono = mono; Num_Records(); Num_Records(); Num_Records(); Num_Records(); Num_Records(); Num_Records(); Num_Records(); Num_Records(); Num_Records(); Num_Records(); Num_Records(); Num_Records();	// device (D302): dead-read x12, holds 0x7EED40 0x726850 0x7EEBD0 (without them 0x7EDCB0's residue 16 -> 244)
 		}
 		}
 	}

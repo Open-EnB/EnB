@@ -22,7 +22,7 @@ private:
 	bool Add_Unit(const MillisecondsClass &portion, int count, const std::string &name, bool plural);  // NAME 2: what it does
 	std::string Unit_String(int count, const std::string &name, bool plural);  // NAME 2: what it does
 
-	// Format's state reset: an inline layer of its own (0x4FE890 stores Started as an immediate and calls
+	// device (D302): inline-layer, holds 0x4FE890 0x4FF940; Format's state reset: an inline layer of its own (0x4FE890 stores Started as an immediate and calls
 	// all four unit conversions out of line only with it)
 	void Start(const MillisecondsClass &time) { Result = ""; RemainingTime = time; Started = false; }  // NAME 2: what it does
 
