@@ -185,8 +185,8 @@ static unsigned char Padding[72] = { 0x80 };
 
 #define ROTL(n, x)	(((x) << (n)) | ((x) >> (32 - (n))))
 
-// NOT EXACT: the client's 912 bytes against 911, the same instructions but for the registers (explain.py:
-// shape, 29 rows once registers are masked): the digest pointer in ebx, the round counter in ebp
+// NOT EXACT: residue 7 of 283 rows, all in the round loop's preheader: the client reads e into ecx and a into
+// eax before it stores either, and stores a before t and the w pointer; every other row, register and slot is its
 // @0x8B4A90
 bool Cord_SHA(const void *data, int len, unsigned int *digest)
 {
@@ -197,6 +197,7 @@ bool Cord_SHA(const void *data, int len, unsigned int *digest)
 	unsigned nblocks;
 	unsigned i;
 	unsigned t;
+	unsigned long *wp;
 
 	memset(block[0], 0, sizeof(block[0]));
 	memset(block[1], 0, sizeof(block[1]));
@@ -223,13 +224,13 @@ bool Cord_SHA(const void *data, int len, unsigned int *digest)
 	}
 
 	block[1][15] = htonl(len * 8);
-	nblocks = total / 64;
 
 	digest[0] = 0x67452301;
 	digest[1] = 0xEFCDAB89;
 	digest[2] = 0x98BADCFE;
 	digest[3] = 0x10325476;
 	digest[4] = 0xC3D2E1F0;
+	nblocks = total / 64;
 
 	for (i = 0; i < nblocks; i++) {
 		const unsigned long *src = (const unsigned long *)((const char *)data + i * 64);
@@ -246,19 +247,23 @@ bool Cord_SHA(const void *data, int len, unsigned int *digest)
 			w[t] = ROTL(1, x);
 		}
 
+		t = 0;
+		wp = w;
+		unsigned long e = digest[4];
 		unsigned long a = digest[0];
 		unsigned long b = digest[1];
 		unsigned long c = digest[2];
 		unsigned long d = digest[3];
-		unsigned long e = digest[4];
 
-		for (t = 0; t < 80; t++) {
+		for (; t < 80; t++, wp++) {
 			unsigned long hi = a << 5;
 			unsigned long lo = a >> 27;
 			unsigned long f, k;
 			if (t < 20) {
 				f = (b & c) | (~b & d);
-			} else if (t >= 40 && t < 60) {
+			} else if (t < 40) {
+				f = b ^ c ^ d;
+			} else if (t < 60) {
 				f = (b & c) | ((b | c) & d);
 			} else {
 				f = b ^ c ^ d;
@@ -272,7 +277,7 @@ bool Cord_SHA(const void *data, int len, unsigned int *digest)
 			} else {
 				k = 0xCA62C1D6;
 			}
-			unsigned long temp = (lo | hi) + k + f + e + w[t];
+			unsigned long temp = (lo | hi) + k + f + e + *wp;
 			e = d;
 			d = c;
 			c = ROTL(30, b);
@@ -312,6 +317,11 @@ ostream &operator << (ostream &os, __int64 value)
 ** - Cord_SHA: the block logic, ported line for line to Python, equals hashlib's SHA-1 for lengths 0-299. The rotate by 5 is two separate words because the client
 **   computes a << 5 and a >> 27 before f and k and ors them after (one temporary on the stack, 0x1E4 bytes);
 **   f and k as statements give the client's order of the sum (k, f, e, w[t]).
+** - f has FIPS 180-1's four ranges (t < 20, < 40, < 60, else): VC6 merges the two parity arms into the client's
+**   jb / jae pair, and the two extra reads of b, c, d outweigh t, which gives the client's registers (digest ebx,
+**   b / c / d edx / esi / edi, t in ebp with a slot). The block count is made after the digest's start values (the
+**   client stores it after them). w is walked by a pointer set before the five words are read: only then is
+**   its word the sum's last operand (with w[t], or the pointer set after the reads, VC6 adds it first).
 ** - The code just before (0x8B44C0-0x8B4560: app\shared\unknown_8b4560.cpp's _atoi64 / _i64toa wrappers
 **   and 64-bit byte swaps) is likely the same object: 0x8B4F10 calls 0x8B44E0.
 */
