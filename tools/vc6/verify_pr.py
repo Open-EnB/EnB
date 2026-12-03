@@ -356,6 +356,20 @@ def main():
                 gh('api', '-X', 'POST', f'repos/{r}/statuses/{pr["head"]}', '-f', 'state=pending',
                    '-f', f'context={CONTEXT}', '-f', f'description={NO_MERGE_DESC}')
             sys.exit(NO_MERGE)
+        # a test merge on an older master can stay that way for hours (PR #426, 2026-12-02: verified on every
+        # pass, its base never master's, so it never landed): a clean merge of our own on master replaces it
+        if wt.rev(merge + '^1') != master:
+            own, generated, beyond = own_merge(master, head, a.pr)
+            if own is None or generated:
+                print(f'GitHub\'s test merge of #{a.pr} is on an older master and ours conflicts: pending')
+                if not a.no_post:
+                    gh('api', '-X', 'POST', f'repos/{r}/statuses/{pr["head"]}', '-f', 'state=pending',
+                       '-f', f'context={CONTEXT}', '-f', f'description={NO_MERGE_DESC}')
+                sys.exit(NO_MERGE)
+            print(f'GitHub\'s test merge is on master {wt.rev(merge + "^1")[:9]}; verifying our clean merge '
+                  f'{own[:9]} on master {master[:9]}')
+            merge = own
+            wt.git('update-ref', f'{pre}/merge', merge)     # kept from gc: verify_watch.py lands from it
     old = wt.rev(merge + '^1')
     res.update(merge=merge, base=old)
     if old != wt.rev('refs/remotes/origin/master'):
