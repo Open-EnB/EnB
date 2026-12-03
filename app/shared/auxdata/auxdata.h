@@ -73,8 +73,8 @@ public:
 // 0x6EA0F0), the destructor (0x6EA580) and the policy helper classes' virtuals (0x6EA310-0x6EA550) are COMDATs of
 // sclient.obj there, the constructor is inlined in the Player root's (0x6E980D) and Encode_Changes has no copy; retail
 // has the four out of line in auxdata.obj (0x4A3FF0, 0x4A40B0, 0x4A4590, 0x4A4660; 26 lines of bodies in auxdata.cpp).
-// What the blank lines below held is not known: nothing with an assert; a candidate is auxdata.cpp's three policy helper
-// classes, which 2002's inline Initialize needed in a header (this one or policy.h). PLACEMENT of those: provisional (D137).
+// What the blank lines below held is not known: nothing with an assert, and not the three policy helper classes that
+// 2002's inline Initialize needed in a header (auxdata.obj's COMDAT order puts them in policy.h, see there).
 
 
 
