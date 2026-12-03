@@ -278,6 +278,27 @@ class RegisterTest(unittest.TestCase):
         B.cmd_table(None)
         self.assertFalse([r for r in read_json(B.OUT_JSON)['rows'] if r.get('measure')])
 
+    def test_not_needed_in_a_not_exact_host_shows_its_residue(self):
+        rows = [{'kind': 'dead-read', 'file': 'app/a.cpp', 'function': 'A::f', 'address': '0x401000', 'lines': [8],
+                 'source': 'List.size();', 'found': 'code: accessor size x1', 'exact': False, 'size': 0,
+                 'spans': [[1, 2]]},
+                {'kind': 'dead-read', 'file': 'app/a.cpp', 'function': 'B::g', 'address': '0x401300', 'lines': [28],
+                 'source': 'Go();', 'found': 'code: accessor x1', 'exact': True, 'size': 0, 'spans': [[3, 4]]}]
+        os.makedirs(B.WORK)
+        write_json(os.path.join(B.WORK, 'scan.json'), {'rows': rows})
+        write_json(os.path.join(B.WORK, 'measure-x.json'), {B.row_key(r): {'verdict': 'free'} for r in rows})
+        B._CTX['allexact'] = {0x401300}
+        B.cmd_table(None)
+        st = {r['address']: r['status'] for r in read_json(B.OUT_JSON)['rows']}
+        self.assertEqual(st['0x401300'], 'both exact (device not needed)')
+        self.assertIn('residue unmeasured for 0x401000', st['0x401000'])
+        write_json(os.path.join(B.WORK, 'nearmiss.json'), {'app/a.cpp|1': {'file': 'app/a.cpp', 'rows': [
+            B.row_key(rows[0])], 'near': {'0x401000': 'residue 4 -> 19'}, 'identical': False}})
+        B.cmd_table(None)
+        got = next(r for r in read_json(B.OUT_JSON)['rows'] if r['address'] == '0x401000')
+        self.assertIn('worsens near miss 0x401000', got['status'])
+        self.assertEqual(got['nearmiss'], {'0x401000': 'residue 4 -> 19'})
+
     def test_refresh_relocates_stale_spans(self):
         os.makedirs(os.path.join(self.td, 'app'))
         p = os.path.join(self.td, 'app', 'a.cpp')
@@ -292,6 +313,101 @@ class RegisterTest(unittest.TestCase):
         dead = next(r for r in scan['rows'] if r['kind'] == 'dead-read')
         self.assertEqual([text[a:b] for a, b in dead['spans']][0], 'List.size();')
         self.assertEqual(B.refresh(scan, ['app/a.cpp']), 0)    # nothing moved now
+
+
+class AccuracyTest(unittest.TestCase):
+    """The 2026-12-03 night's misses and false positives (C13, C39, D9, D14, D18) and the volatile-read kind."""
+
+    def scan(self, text, known, rel='app/c.cpp', header=None, exact=frozenset()):
+        return B.scan_text(text, rel, known, set(exact), {}, header=header)
+
+    def test_two_helpers_on_one_line_keep_no_address(self):
+        src = ('static inline int *Px(S *c) { return(c->P); } static inline void Fov(C *m, float f) { m->F = f; }'
+               '\t// device (D302): inline-helper x2, holds 0x401000 (S::Init 0x401000: Load / FOV through them)\n'
+               '// 0x401000\nvoid S::Init()\n{\n\tPx(this); Fov(0, 1);\n}\n')
+        hs = sorted((r['function'], r['address'], r['held']) for r in self.scan(src, {0x401000})
+                    if r['kind'] == 'inline-helper')
+        self.assertEqual(hs, [('Fov', None, ['0x401000']), ('Px', None, ['0x401000'])])
+
+    def test_helper_comment_naming_its_caller(self):
+        src = ('static inline int Sub(const T *t) { return(t->S); }\t// inline accessor layer for 0x401000\n'
+               '// 0x401000\nvoid A::f()\n{\n\tGo(Sub(Item));\n}\n')
+        rows = self.scan(src, {0x401000})
+        h = [r for r in rows if r['kind'] == 'inline-helper']
+        self.assertEqual([(r['function'], r['address'], r['held']) for r in h], [('Sub', None, ['0x401000'])])
+        self.assertIn('comment', h[0]['found'])                 # the layer comment (no 'budget') explains it (D9)
+        # a lone static with its own address on its line keeps it
+        own = 'static int Calc(int v) { return(v + 1); }\t// 0x401100\n'
+        self.assertEqual(self.scan(own, {0x401100}), [])
+
+    def test_layer_comment_without_budget(self):
+        src = '// 0x401000\nvoid A::f()\n{\n\tGo();\t// through two inline layers: the find stays out of line\n}\n'
+        rows = self.scan(src, {0x401000})
+        self.assertEqual([(r['kind'], r['address'], r['found']) for r in rows], [('inline-layer', '0x401000', 'comment')])
+        self.assertEqual(self.scan(src.replace('inline layers', 'layers'), {0x401000}), [])
+
+    def test_polygon_budget_is_not_a_device(self):
+        src = ('class S {\n\tint PolyBudget;\t// +0x78 (the options\' PolyBudget; Render_Space_Mode\'s budget)\n'
+               '\tbool Stars();\t// 0x401000: the star field (its polygon budget, 1000)\n};\n'
+               '// NAME 2: the polygon budget at +0xA0\n')
+        self.assertEqual(self.scan(src, {0x401000}, rel='app/s.h'), [])
+        self.assertEqual(len(self.scan('// the inline budget, not the PolyBudget\nint x;\n', set(), rel='app/s.h')), 1)
+
+    def test_bare_member_read(self):
+        src = '// 0x401000\nfloat A::d(const V &p)\n{\n\tfloat dummy; p.X; p.X; q->Y;\n\treturn(p.X);\n}\n'
+        dead = [r for r in self.scan(src, {0x401000}) if r['kind'] == 'dead-read']
+        self.assertEqual(dead[0]['items'], ['p.X;', 'p.X;', 'q->Y;'])
+        self.assertIn('member read', dead[0]['found'])
+        for s in ('x', 'p.X = 1', 'p.Go()', 'a.b.c', 'v[i].X', '(*p).X'):
+            self.assertEqual(B.dead_kind(s) == 'member read', s not in ('x', 'p.X = 1', 'p.Go()'), s)
+
+    def test_every_statement_after_return(self):
+        src = ('// 0x401000\nvoid A::f()\n{\n\tif (a) {\n\t\tGo();\n\t} return; '
+               'Unknown_Find_Set_Field<D<float> >(NULL, n); Unknown_Find_Set_Field<D<float> >(NULL, n); Use(x);\n}\n')
+        rows = self.scan(src, {0x401000})
+        dead = [r for r in rows if r['kind'] == 'dead-read'][0]
+        self.assertEqual(len(dead['spans']), 3)
+        _, forms = B.forms_of_text(src, rows)
+        self.assertEqual(list(forms.values())[0][1].splitlines()[5], '\t} return;')     # the whole line cut (D14)
+        self.assertEqual(B.dead_kind('Unknown_Find_Changed_Field_By_Name<int>(root, "x")'), 'find')
+
+    def test_override_slot_in_the_header(self):
+        hdr = ('class M { public: virtual void Release_Item() { Go(); }\t// +0x08 0x401100\n};\n'
+               'class S : public M {\npublic:\n\tvirtual void Release_Item();\t\t// +0x08 0x401200\n};\n')
+        src = 'inline void S::Release_Item()\n{\n\tM::Release_Item();\n}\n'
+        known = {0x401100, 0x401200}
+        self.assertEqual([r['kind'] for r in self.scan(src, known)], ['inline-helper'])     # without the header
+        self.assertEqual(self.scan(src, known, header=hdr), [])                         # the slot names it (D18)
+        p = write(src, 'g.cpp')
+        with open(os.path.splitext(p)[0] + '.h', 'w', newline='\n') as f:
+            f.write(hdr)
+        self.assertEqual(B.scan_file(p, 'app/g.cpp', known, set(), {}), [])
+
+    def test_volatile_read(self):
+        src = ('// 0x401000\nvoid A::f()\n{\n\tbool b = x > now && !(*(volatile bool *)&was);\n'
+               '\tV *v = *(V * volatile *)&(o->View);\tif (*(volatile unsigned *)&Mode == 0) Go();\n'
+               '\tbool Get() volatile;\n}\n')
+        rows = [r for r in self.scan(src, {0x401000}) if r['kind'] == 'volatile-read']
+        self.assertEqual(len(rows), 1)
+        self.assertEqual(rows[0]['items'], ['*(volatile bool *)&was', '*(V * volatile *)&(o->View',
+                                            '*(volatile unsigned *)&Mode'])
+        new = B.without(src, rows[0]['spans']).splitlines()
+        self.assertEqual(new[3], '\tbool b = x > now && !(was);')
+        self.assertEqual(new[4], '\tV *v = (o->View);\tif (Mode == 0) Go();')
+        self.assertIn('volatile-read', B.CHECK_NOTE)
+        self.assertEqual(B.mark_kind('volatile read'), 'volatile-read')
+
+    def test_not_needed_in_a_near_miss_reports_its_residue(self):
+        r = {'kind': 'dead-read', 'address': '0x401000', 'held': []}
+        self.assertEqual(B.near_hosts(r, {0x401100}), ['0x401000'])
+        self.assertEqual(B.near_hosts(r, {0x401000}), [])
+        s, got = B.near_status(r, ['0x401000'], {'0x401000': 'residue 6 -> 40'})
+        self.assertIn('worsens near miss 0x401000', s)
+        s, _ = B.near_status(r, ['0x401000'], {'0x401000': 'residue 60 -> 80'})
+        self.assertNotIn('worsens', s)
+        s, got = B.near_status(r, ['0x401000'], {})
+        self.assertIn('residue unmeasured for 0x401000', s)
+        self.assertEqual(got, {'0x401000': 'unmeasured'})
 
 
 class CheckTest(unittest.TestCase):
