@@ -1,0 +1,94 @@
+{
+  "format": "claim428-source-replay-v1",
+  "base_revision": "50d8be68fc973b82d0f203d55c2e161ef3431c2c",
+  "coverage": "Actual source-only inputs and measurements. Diagnostics explicitly alter behavior or runtime calls and are never reconstruction candidates. No binary or retail listing included.",
+  "records": [
+    {
+      "name": "r35_words_to_private_return",
+      "classification": "changed-source-hypothesis",
+      "hypothesis": "Create the explicit W cleanup predecessor at the actual private-channel report block return, while B remains an ordinary report-and-return and A falls directly from its reporter into the labeled return. Prior retained r1 labels targeted the post-A monitoring/common return and moved ownership to W; this label belongs to A itself. Native backend sharing walks marker/predecessor streams, motivating this specific owner distinction. All object declarations/lifetimes and literal order stay fixed. Individual historical FB3 inputs are absent, so historical novelty beyond their documented common-return forms cannot be guaranteed; no label-order sweep.",
+      "inputs": [
+        {
+          "path": "app/client/sclient.cpp",
+          "base_sha256": "c59b6ff420291229fc833cf0a170b44ff5a60de7c210bf29ff8222355c5da2b6",
+          "input_sha256": "ccf710e97a2f6e2ec8318343dba54e0bc63d9d512a6cfc6afe249171ed274376",
+          "edits": [
+            {
+              "start": 74301,
+              "end": 74326,
+              "text": "",
+              "old": "\tbool monitoring = true;\n"
+            },
+            {
+              "start": 76608,
+              "end": 76631,
+              "text": "\t\t\treturn(true);\n",
+              "old": "\t\t\tmonitoring = false;\n"
+            },
+            {
+              "start": 76856,
+              "end": 76879,
+              "text": "\t\t\tchannel_empty: return(true);\n",
+              "old": "\t\t\tmonitoring = false;\n"
+            },
+            {
+              "start": 76902,
+              "end": 76934,
+              "text": "",
+              "old": "\tif (!monitoring) return(true);\n"
+            },
+            {
+              "start": 77180,
+              "end": 77196,
+              "text": "\t\tgoto channel_empty;\n",
+              "old": "\t\treturn(true);\n"
+            },
+            {
+              "start": 77511,
+              "end": 77511,
+              "text": "\n\n",
+              "old": ""
+            }
+          ]
+        }
+      ],
+      "measurement": {
+        "symbol": "SpaceClientClass::Unknown_749ED0",
+        "mangled": "?Unknown_749ED0@SpaceClientClass@@QAE_NPBD@Z",
+        "address": "0x749ED0",
+        "ours": 825,
+        "client": 818,
+        "residue": 17,
+        "residue_regs": 17,
+        "residue_raw": 17,
+        "tables": [],
+        "branch": {
+          "bytes": [
+            2670,
+            2634
+          ],
+          "size": 3,
+          "target": 2
+        },
+        "class": "shape",
+        "reason": "the same callees, 73 calls in ours and 71 in the client: a merged or split tail (return forms, workflow.md 3.1)",
+        "frame": [
+          "0x29c",
+          false,
+          true
+        ],
+        "frame_client": [
+          "0x29c",
+          false,
+          true
+        ],
+        "masked_sha256": "3c1b9201dad49f61a2263755dfc6b155d8bd92af9e3412c405cd7f9112f74706",
+        "raw_normalized_sha256": "4e9a33ef161d7389fa2dcae6e34354d3551ec3bbcf890d7c3087136f8cf94dff",
+        "code_sha256": "6ff88c3150ab6c82712dfdf22868befc8d0b946cfefac71fc0099ccb106628f3"
+      },
+      "pair_count": 614,
+      "pairs_gained": [],
+      "pairs_lost": []
+    }
+  ]
+}

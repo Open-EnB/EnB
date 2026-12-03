@@ -1,0 +1,76 @@
+{
+  "format": "claim428-source-replay-v1",
+  "base_revision": "50d8be68fc973b82d0f203d55c2e161ef3431c2c",
+  "coverage": "Actual source-only inputs and measurements. Diagnostics explicitly alter behavior or runtime calls and are never reconstruction candidates. No binary or retail listing included.",
+  "records": [
+    {
+      "name": "r20_race_selection_unit",
+      "classification": "changed-source-hypothesis",
+      "hypothesis": "One actual semantic group: Jenquai/Terran/Progen race-channel selection with its real fixed literals and option/copy operations. Unlike the whole resolver (outlined) and generic per-command helper (pointer-valued strings), this smaller unit retains constant-specific source operations. No arbitrary helper-size/depth sweep. Literal source-first-use order changes remain an explicit inference caveat; runtime bytes and every payload must independently match.",
+      "inputs": [
+        {
+          "path": "app/client/sclient.cpp",
+          "base_sha256": "c59b6ff420291229fc833cf0a170b44ff5a60de7c210bf29ff8222355c5da2b6",
+          "input_sha256": "9a4bfa9102c36572ec903bc5d57496eeae345c18bbc7bc03b46ff97754f23501",
+          "edits": [
+            {
+              "start": 73154,
+              "end": 73155,
+              "text": "static inline bool Unknown_Select_Race_Channel(OptionManagerClass *options, const char *text, std::string &channel, bool &valid) { if (strncmp(text, \"/jen\", 4) == 0) { if (text[4] != '\\0' && text[4] != ' ') { valid = false; return(true); } if (options->Get_Bool(\"Channel_Jenquai\")) channel = \"Jenquai\"; return(true); } else if (strncmp(text, \"/ter\", 4) == 0) { if (text[4] != '\\0' && text[4] != ' ') { valid = false; return(true); } if (options->Get_Bool(\"Channel_Terran\")) channel = \"Terran\"; return(true); } else if (strncmp(text, \"/pro\", 4) == 0) { if (text[4] != '\\0' && text[4] != ' ') { valid = false; return(true); } if (options->Get_Bool(\"Channel_Progen\")) channel = \"Progen\"; return(true); } return(false); }\n",
+              "old": "\n"
+            },
+            {
+              "start": 74972,
+              "end": 75463,
+              "text": "\t} else if (Unknown_Select_Race_Channel(options, text, channel, valid)) { if (!valid) goto invalid;\n",
+              "old": "\t} else if (strncmp(text, \"/jen\", 4) == 0) {\n\t\tif (text[4] != '\\0' && text[4] != ' ') goto invalid;\n\t\tif (options->Get_Bool(\"Channel_Jenquai\")) channel = \"Jenquai\";\n\t} else if (strncmp(text, \"/ter\", 4) == 0) {\n\t\tif (text[4] != '\\0' && text[4] != ' ') goto invalid;\n\t\tif (options->Get_Bool(\"Channel_Terran\")) channel = \"Terran\";\n\t} else if (strncmp(text, \"/pro\", 4) == 0) {\n\t\tif (text[4] != '\\0' && text[4] != ' ') goto invalid;\n\t\tif (options->Get_Bool(\"Channel_Progen\")) channel = \"Progen\";\n"
+            },
+            {
+              "start": 77511,
+              "end": 77511,
+              "text": "\n\n\n\n\n\n\n\n",
+              "old": ""
+            }
+          ]
+        }
+      ],
+      "measurement": {
+        "symbol": "SpaceClientClass::Unknown_749ED0",
+        "mangled": "?Unknown_749ED0@SpaceClientClass@@QAE_NPBD@Z",
+        "address": "0x749ED0",
+        "ours": 744,
+        "client": 818,
+        "residue": 554,
+        "residue_regs": 152,
+        "residue_raw": 569,
+        "tables": [],
+        "branch": {
+          "bytes": [
+            2412,
+            2634
+          ],
+          "size": 1,
+          "target": 3
+        },
+        "class": "inline-budget",
+        "reason": "70 calls in ours, 71 in the client; called only in ours: ?assign@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAEAAV12@PBDI@Z",
+        "frame": [
+          "0x29c",
+          false,
+          true
+        ],
+        "frame_client": [
+          "0x29c",
+          false,
+          true
+        ],
+        "masked_sha256": "29ef2443e4476aa009cd03cb480064a571b5ae3348883c83e483de2bd641fa61",
+        "raw_normalized_sha256": "6105e3c60d05a7994c11fd81f506621567ff73c4df1c6b98170c68a176801456",
+        "code_sha256": "24046f15b608d2171404e7727e120fcc64161d5011164d2a07e47b25f6416d24"
+      },
+      "pair_count": 614,
+      "pairs_gained": [],
+      "pairs_lost": []
+    }
+  ]
+}

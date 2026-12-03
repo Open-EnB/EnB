@@ -1,0 +1,70 @@
+{
+  "format": "claim428-source-replay-v1",
+  "base_revision": "50d8be68fc973b82d0f203d55c2e161ef3431c2c",
+  "coverage": "Actual source-only inputs and measurements. Diagnostics explicitly alter behavior or runtime calls and are never reconstruction candidates. No binary or retail listing included.",
+  "records": [
+    {
+      "name": "r37_words_to_private_state",
+      "classification": "changed-source-hypothesis",
+      "hypothesis": "Exact Set_Data0x76D4A0 evidence (docs/attempts/76D4A0/claim314-investigation.txt98-100): a label on the existing error-state assignment retains the real operation owner where an epilogue label did not. Apply that specific distinction to baseline A monitoring=false, with W backward exit and unchanged B flag/common return/valid assignment. Distinct from r1 label on common return and r35 immediate-return label in plain CFG. No new state/work or bare label padding; require normal vector destruction and the same five-state lifetime graph.",
+      "inputs": [
+        {
+          "path": "app/client/sclient.cpp",
+          "base_sha256": "c59b6ff420291229fc833cf0a170b44ff5a60de7c210bf29ff8222355c5da2b6",
+          "input_sha256": "c90c8686469c5ba256d97db559e0ce10772ecc66f5bcabd027f096ae7fae69c5",
+          "edits": [
+            {
+              "start": 76856,
+              "end": 76879,
+              "text": "\t\t\tchannel_unmonitored: monitoring = false;\n",
+              "old": "\t\t\tmonitoring = false;\n"
+            },
+            {
+              "start": 77180,
+              "end": 77196,
+              "text": "\t\tgoto channel_unmonitored;\n",
+              "old": "\t\treturn(true);\n"
+            }
+          ]
+        }
+      ],
+      "measurement": {
+        "symbol": "SpaceClientClass::Unknown_749ED0",
+        "mangled": "?Unknown_749ED0@SpaceClientClass@@QAE_NPBD@Z",
+        "address": "0x749ED0",
+        "ours": 838,
+        "client": 818,
+        "residue": 156,
+        "residue_regs": 63,
+        "residue_raw": 224,
+        "tables": [],
+        "branch": {
+          "bytes": [
+            2735,
+            2634
+          ],
+          "size": 4,
+          "target": 0
+        },
+        "class": "shape",
+        "reason": "the same callees, 72 calls in ours and 71 in the client: a merged or split tail (return forms, workflow.md 3.1)",
+        "frame": [
+          "0x29c",
+          false,
+          true
+        ],
+        "frame_client": [
+          "0x29c",
+          false,
+          true
+        ],
+        "masked_sha256": "1c1b6b9b745d9b2117574b425b709c37a926c6415638a0e9e9a0ca5fc135ac9b",
+        "raw_normalized_sha256": "6a91ac8f5ae3dfa02f8b6297853a0c243be70d006377df3610b6d9eea47c6cf4",
+        "code_sha256": "4fbc08330e4ff775c483cabe48e6e606cdd0c71f1b40f31f5680dc06e6878e57"
+      },
+      "pair_count": 614,
+      "pairs_gained": [],
+      "pairs_lost": []
+    }
+  ]
+}

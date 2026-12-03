@@ -1,0 +1,94 @@
+{
+  "format": "claim428-source-replay-v1",
+  "base_revision": "50d8be68fc973b82d0f203d55c2e161ef3431c2c",
+  "coverage": "Actual source-only inputs and measurements. Diagnostics explicitly alter behavior or runtime calls and are never reconstruction candidates. No binary or retail listing included.",
+  "records": [
+    {
+      "name": "r64_assigned_notice_shared_error",
+      "classification": "changed-source-hypothesis",
+      "hypothesis": "Actual two-entry B/A error reporter followed by a distinct shared handled return: notice is declared before every goto and assigned its real literal on every report path; B jumps to report, A falls into report, W reports itself then jumps after that report to handled. M/success remain direct returns, invalid unchanged. This combines real report and cleanup ownership without r30's nullable-notice test or new object/type/helper. Original literal first-use order is preserved. Reject surviving pointer MOV/push-register operations, moved cleanup owner, inlining/slots/EH differences. One structured error block, no label-placement or counter sweep.",
+      "inputs": [
+        {
+          "path": "app/client/sclient.cpp",
+          "base_sha256": "c59b6ff420291229fc833cf0a170b44ff5a60de7c210bf29ff8222355c5da2b6",
+          "input_sha256": "5e0d50ea30d8d9da41b82b89c179c7943153a10831285f45fd56e9a729bb7f9f",
+          "edits": [
+            {
+              "start": 74281,
+              "end": 74326,
+              "text": "\tchar *notice; bool valid = true;\n",
+              "old": "\tbool valid = true;\n\tbool monitoring = true;\n"
+            },
+            {
+              "start": 76548,
+              "end": 76631,
+              "text": "\t\t\tnotice = \"Not monitoring that channel.\";\n\t\t\tgoto report_channel_error;\n",
+              "old": "\t\t\tUnknown_74D990(0x11, \"Not monitoring that channel.\", 0);\n\t\t\tmonitoring = false;\n"
+            },
+            {
+              "start": 76791,
+              "end": 76879,
+              "text": "\t\t\tnotice = \"Not monitoring a private channel.\"; report_channel_error: Unknown_74D990(0x11, notice, 0);\n\t\t\thandled_channel_error: return(true);\n",
+              "old": "\t\t\tUnknown_74D990(0x11, \"Not monitoring a private channel.\", 0);\n\t\t\tmonitoring = false;\n"
+            },
+            {
+              "start": 76902,
+              "end": 76934,
+              "text": "",
+              "old": "\tif (!monitoring) return(true);\n"
+            },
+            {
+              "start": 77180,
+              "end": 77196,
+              "text": "\t\tgoto handled_channel_error;\n",
+              "old": "\t\treturn(true);\n"
+            },
+            {
+              "start": 77511,
+              "end": 77511,
+              "text": "\n\n",
+              "old": ""
+            }
+          ]
+        }
+      ],
+      "measurement": {
+        "symbol": "SpaceClientClass::Unknown_749ED0",
+        "mangled": "?Unknown_749ED0@SpaceClientClass@@QAE_NPBD@Z",
+        "address": "0x749ED0",
+        "ours": 823,
+        "client": 818,
+        "residue": 18,
+        "residue_regs": 18,
+        "residue_raw": 42,
+        "tables": [],
+        "branch": {
+          "bytes": [
+            2650,
+            2634
+          ],
+          "size": 3,
+          "target": 1
+        },
+        "class": "shape",
+        "reason": "the same callees, 72 calls in ours and 71 in the client: a merged or split tail (return forms, workflow.md 3.1)",
+        "frame": [
+          "0x29c",
+          false,
+          true
+        ],
+        "frame_client": [
+          "0x29c",
+          false,
+          true
+        ],
+        "masked_sha256": "de59fe1b7ff8aae66c88165b4e1aa7b6a9e8a21ce8cdc5ac27e069dbf196aeb2",
+        "raw_normalized_sha256": "b1a978693ed955687cec9c47a2c910bf5e3f0f22b91d54cd1f87b405a6ec7875",
+        "code_sha256": "d81c290a8eff21831235921205d27fc1c10347529b0efb29b7669146d456aeed"
+      },
+      "pair_count": 614,
+      "pairs_gained": [],
+      "pairs_lost": []
+    }
+  ]
+}

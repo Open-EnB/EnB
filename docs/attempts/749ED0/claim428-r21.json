@@ -1,0 +1,121 @@
+{
+  "format": "claim428-source-replay-v1",
+  "base_revision": "50d8be68fc973b82d0f203d55c2e161ef3431c2c",
+  "coverage": "Actual source-only inputs and measurements. Diagnostics explicitly alter behavior or runtime calls and are never reconstruction candidates. No binary or retail listing included.",
+  "records": [
+    {
+      "name": "r21_buffer_actual_extent",
+      "classification": "changed-source-hypothesis",
+      "hypothesis": "Use the actual char[512] extent at the established out-of-line Safe_Strncpy int size formal. This is its natural unsigned-size-to-int source conversion, preserving all evaluation order, calls and words construction timing. Do not combine copy/tokenize or reuse the return pointer, which would change retail operations.",
+      "inputs": [
+        {
+          "path": "app/client/sclient.cpp",
+          "base_sha256": "c59b6ff420291229fc833cf0a170b44ff5a60de7c210bf29ff8222355c5da2b6",
+          "input_sha256": "d1d0c2f26a0a9d7276c309462cef042dc7a8622faa65a8998107d53f7034694c",
+          "edits": [
+            {
+              "start": 76997,
+              "end": 77031,
+              "text": "\tSafe_Strncpy(buffer, sizeof(buffer), text);\n",
+              "old": "\tSafe_Strncpy(buffer, 512, text);\n"
+            }
+          ]
+        }
+      ],
+      "measurement": {
+        "symbol": "SpaceClientClass::Unknown_749ED0",
+        "mangled": "?Unknown_749ED0@SpaceClientClass@@QAE_NPBD@Z",
+        "address": "0x749ED0",
+        "ours": 822,
+        "client": 818,
+        "residue": 4,
+        "residue_regs": 4,
+        "residue_raw": 5,
+        "tables": [],
+        "branch": {
+          "bytes": [
+            2656,
+            2634
+          ],
+          "size": 0,
+          "target": 1
+        },
+        "class": "shape",
+        "reason": "the same callees, 72 calls in ours and 71 in the client: a merged or split tail (return forms, workflow.md 3.1)",
+        "frame": [
+          "0x29c",
+          false,
+          true
+        ],
+        "frame_client": [
+          "0x29c",
+          false,
+          true
+        ],
+        "masked_sha256": "f3ea4319bfec391c69bacde3d3e2838c5cb34aa7006aa7eff3007c5fd1d56891",
+        "raw_normalized_sha256": "9f35e8d500461a3e99e086518acec656e815822bbb8d40b1b29d228178c24cb0",
+        "code_sha256": "97dd958bbe7715f9fa72193e405f9fdbbb2a6a13988456f3a40b964e0df4ba04"
+      },
+      "pair_count": 614,
+      "pairs_gained": [],
+      "pairs_lost": []
+    },
+    {
+      "name": "r21_nested_getter_base_conversion",
+      "classification": "changed-source-hypothesis",
+      "hypothesis": "Documented real zero-offset this conversion at the nested packet-constructor accessor input: SpaceClientClass actually derives from ClientClass and Get_Unknown1138 is inherited int. The prior actual accessor change moved this target inline boundary. Distinct from r6 packet argument conversion at Send_Packet; no new type/callee/operation.",
+      "inputs": [
+        {
+          "path": "app/client/sclient.cpp",
+          "base_sha256": "c59b6ff420291229fc833cf0a170b44ff5a60de7c210bf29ff8222355c5da2b6",
+          "input_sha256": "c3120f665a01af3c7edd4b215d5585119c88aa6d093047cf4e26262d93ca3c1f",
+          "edits": [
+            {
+              "start": 77355,
+              "end": 77415,
+              "text": "\tClientChatRequestPacketClass packet(0, static_cast<ClientClass *>(this)->Get_Unknown1138());\n",
+              "old": "\tClientChatRequestPacketClass packet(0, Get_Unknown1138());\n"
+            }
+          ]
+        }
+      ],
+      "measurement": {
+        "symbol": "SpaceClientClass::Unknown_749ED0",
+        "mangled": "?Unknown_749ED0@SpaceClientClass@@QAE_NPBD@Z",
+        "address": "0x749ED0",
+        "ours": 822,
+        "client": 818,
+        "residue": 4,
+        "residue_regs": 4,
+        "residue_raw": 5,
+        "tables": [],
+        "branch": {
+          "bytes": [
+            2656,
+            2634
+          ],
+          "size": 0,
+          "target": 1
+        },
+        "class": "shape",
+        "reason": "the same callees, 72 calls in ours and 71 in the client: a merged or split tail (return forms, workflow.md 3.1)",
+        "frame": [
+          "0x29c",
+          false,
+          true
+        ],
+        "frame_client": [
+          "0x29c",
+          false,
+          true
+        ],
+        "masked_sha256": "f3ea4319bfec391c69bacde3d3e2838c5cb34aa7006aa7eff3007c5fd1d56891",
+        "raw_normalized_sha256": "9f35e8d500461a3e99e086518acec656e815822bbb8d40b1b29d228178c24cb0",
+        "code_sha256": "97dd958bbe7715f9fa72193e405f9fdbbb2a6a13988456f3a40b964e0df4ba04"
+      },
+      "pair_count": 614,
+      "pairs_gained": [],
+      "pairs_lost": []
+    }
+  ]
+}

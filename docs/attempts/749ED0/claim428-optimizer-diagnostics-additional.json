@@ -1,0 +1,64 @@
+{
+  "format": "claim428-source-replay-v1",
+  "base_revision": "50d8be68fc973b82d0f203d55c2e161ef3431c2c",
+  "coverage": "Actual source-only inputs and measurements. Diagnostics explicitly alter behavior or runtime calls and are never reconstruction candidates. No binary or retail listing included.",
+  "records": [
+    {
+      "name": "workplacement_words_erase_W",
+      "classification": "NON-CANDIDATE optimizer diagnostic",
+      "hypothesis": "The native clear wrapper outlined _Destroy and retained an extra Last store and destructor loop. Use its actual underlying erase(begin,end) operation directly (documented VECTOR layer distinction) to determine whether inline knowledge removes those operations. Remains diagnostic unless complete body/lifetime evidence establishes no added work; no flags, explicit destructors or manual lifetime reconstruction.",
+      "inputs": [
+        {
+          "path": "app/client/sclient.cpp",
+          "base_sha256": "c59b6ff420291229fc833cf0a170b44ff5a60de7c210bf29ff8222355c5da2b6",
+          "input_sha256": "05663e904ae9e1fc3226f3aa6584a84081fe3bf41848d916a9bca190b3283e7d",
+          "edits": [
+            {
+              "start": 77180,
+              "end": 77196,
+              "text": "\t\twords.erase(words.begin(), words.end()); return(true);\n",
+              "old": "\t\treturn(true);\n"
+            }
+          ]
+        }
+      ],
+      "measurement": {
+        "symbol": "SpaceClientClass::Unknown_749ED0",
+        "mangled": "?Unknown_749ED0@SpaceClientClass@@QAE_NPBD@Z",
+        "address": "0x749ED0",
+        "ours": 836,
+        "client": 818,
+        "residue": 23,
+        "residue_regs": 18,
+        "residue_raw": 24,
+        "tables": [],
+        "branch": {
+          "bytes": [
+            2695,
+            2634
+          ],
+          "size": 1,
+          "target": 1
+        },
+        "class": "shape",
+        "reason": "the same callees, 73 calls in ours and 71 in the client: a merged or split tail (return forms, workflow.md 3.1)",
+        "frame": [
+          "0x29c",
+          false,
+          true
+        ],
+        "frame_client": [
+          "0x29c",
+          false,
+          true
+        ],
+        "masked_sha256": "6b4bf5ab01429fcfcfb57a3e19e2930f80de24dae0567e55892e106b3b55ca64",
+        "raw_normalized_sha256": "e1280037d51ccb8a1a5a8a605921919418d478cb4b766126948935276a84abec",
+        "code_sha256": "81c0a0b089cf914f570c9cf96991e0cd937159084c0cf626bfaf75617ba57461"
+      },
+      "pair_count": 614,
+      "pairs_gained": [],
+      "pairs_lost": []
+    }
+  ]
+}

@@ -1,0 +1,70 @@
+{
+  "format": "claim428-source-replay-v1",
+  "base_revision": "50d8be68fc973b82d0f203d55c2e161ef3431c2c",
+  "coverage": "Actual source-only inputs and measurements. Diagnostics explicitly alter behavior or runtime calls and are never reconstruction candidates. No binary or retail listing included.",
+  "records": [
+    {
+      "name": "r100_word_trim_value_forwarding",
+      "classification": "changed-source-hypothesis",
+      "hypothesis": "One meaningful word-trim value boundary: a const-string input unit performs the existing c_str access and exact73FEF0 trim call, returning its actual std::string result by value. Caller retains original message/words/packet ownership and all control flow; this differs from r44 character-pointer local, r73 const result type, r86 message-owning member and large r11 resolver. Native unnamed return-value forwarding may reuse actual result storage; no named NRVO is assumed. The project currently declares only char-pointer String_Trim overloads, so original API provenance is weak and no missing prerequisite is asserted. Reject any extra copy/refcount/constructor/cleanup/call/EH/slot change. No empty helper, artificial object/type, forced inlining or helper-depth/type/site sweep.",
+      "inputs": [
+        {
+          "path": "app/client/sclient.cpp",
+          "base_sha256": "c59b6ff420291229fc833cf0a170b44ff5a60de7c210bf29ff8222355c5da2b6",
+          "input_sha256": "3e20fb56556c0c4773e17d0d05a2afb22edad72e3a5a0d19fbe4bf65081258f4",
+          "edits": [
+            {
+              "start": 73154,
+              "end": 73155,
+              "text": "static inline std::string Unknown_Trim_Channel_Word(const std::string &word) { return(Unknown_73FEF0(word.c_str())); }\n",
+              "old": "\n"
+            },
+            {
+              "start": 77199,
+              "end": 77256,
+              "text": "\tstd::string message = Unknown_Trim_Channel_Word(words[1]);\n",
+              "old": "\tstd::string message = Unknown_73FEF0(words[1].c_str());\n"
+            }
+          ]
+        }
+      ],
+      "measurement": {
+        "symbol": "SpaceClientClass::Unknown_749ED0",
+        "mangled": "?Unknown_749ED0@SpaceClientClass@@QAE_NPBD@Z",
+        "address": "0x749ED0",
+        "ours": 819,
+        "client": 818,
+        "residue": 8,
+        "residue_regs": 8,
+        "residue_raw": 9,
+        "tables": [],
+        "branch": {
+          "bytes": [
+            2647,
+            2634
+          ],
+          "size": 0,
+          "target": 1
+        },
+        "class": "shape",
+        "reason": "the same callees, 72 calls in ours and 71 in the client: a merged or split tail (return forms, workflow.md 3.1)",
+        "frame": [
+          "0x29c",
+          false,
+          true
+        ],
+        "frame_client": [
+          "0x29c",
+          false,
+          true
+        ],
+        "masked_sha256": "9f2a5108d724f5c732e17f42d903abf9e3e535a76aba111701cd27a6a041f168",
+        "raw_normalized_sha256": "a9e56c7c58905246a5da3eb3d8ba679d9087787872ef1428cd5f30a81feb1c61",
+        "code_sha256": "7ddfafb6b5118c56c941033e2c6e6a01788a80aa3734a3971b588bba3831a594"
+      },
+      "pair_count": 614,
+      "pairs_gained": [],
+      "pairs_lost": []
+    }
+  ]
+}

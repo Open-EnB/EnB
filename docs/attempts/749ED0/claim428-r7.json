@@ -1,0 +1,463 @@
+{
+  "format": "claim428-source-replay-v1",
+  "base_revision": "50d8be68fc973b82d0f203d55c2e161ef3431c2c",
+  "coverage": "Actual source-only inputs and measurements. Diagnostics explicitly alter behavior or runtime calls and are never reconstruction candidates. No binary or retail listing included.",
+  "records": [
+    {
+      "name": "r7_monitor_vector_value",
+      "classification": "changed-source-hypothesis",
+      "hypothesis": "Actual vector value initialization from its own empty temporary: determine whether VC6 elides the copy and whether construction identity changes cleanup scheduling. Reject any additional allocation/free calls or altered exception graph; no custom types/flags.",
+      "inputs": [
+        {
+          "path": "app/client/sclient.cpp",
+          "base_sha256": "c59b6ff420291229fc833cf0a170b44ff5a60de7c210bf29ff8222355c5da2b6",
+          "input_sha256": "7570336f569a5dec0b84515980b95d08b04cf929386d2696ed3fbcba03ce2801",
+          "edits": [
+            {
+              "start": 77031,
+              "end": 77064,
+              "text": "\tstd::vector<std::string> words = std::vector<std::string>();\n",
+              "old": "\tstd::vector<std::string> words;\n"
+            }
+          ]
+        }
+      ],
+      "measurement": {
+        "symbol": "SpaceClientClass::Unknown_749ED0",
+        "mangled": "?Unknown_749ED0@SpaceClientClass@@QAE_NPBD@Z",
+        "address": "0x749ED0",
+        "ours": 822,
+        "client": 818,
+        "residue": 4,
+        "residue_regs": 4,
+        "residue_raw": 5,
+        "tables": [],
+        "branch": {
+          "bytes": [
+            2656,
+            2634
+          ],
+          "size": 0,
+          "target": 1
+        },
+        "class": "shape",
+        "reason": "the same callees, 72 calls in ours and 71 in the client: a merged or split tail (return forms, workflow.md 3.1)",
+        "frame": [
+          "0x29c",
+          false,
+          true
+        ],
+        "frame_client": [
+          "0x29c",
+          false,
+          true
+        ],
+        "masked_sha256": "f3ea4319bfec391c69bacde3d3e2838c5cb34aa7006aa7eff3007c5fd1d56891",
+        "raw_normalized_sha256": "9f35e8d500461a3e99e086518acec656e815822bbb8d40b1b29d228178c24cb0",
+        "code_sha256": "97dd958bbe7715f9fa72193e405f9fdbbb2a6a13988456f3a40b964e0df4ba04"
+      },
+      "pair_count": 614,
+      "pairs_gained": [],
+      "pairs_lost": []
+    },
+    {
+      "name": "r7_outer_block_W",
+      "classification": "changed-source-hypothesis",
+      "hypothesis": "Compound cleanup CFG: group B/A and W by exiting one outer lexical scope, while all objects retain the same declaration scope as each other. Distinct from earlier inner send scope (which saves16framebytes) and backward goto (which moved cleanup to W). Tests phase/ownership with real scope exits.",
+      "inputs": [
+        {
+          "path": "app/client/sclient.cpp",
+          "base_sha256": "c59b6ff420291229fc833cf0a170b44ff5a60de7c210bf29ff8222355c5da2b6",
+          "input_sha256": "550bffbe5ab90f5989b0ed16a6cae76b707ef817db1be39cd21a2e2fcf8ed468",
+          "edits": [
+            {
+              "start": 74191,
+              "end": 74193,
+              "text": "{ {\n",
+              "old": "{\n"
+            },
+            {
+              "start": 76902,
+              "end": 76934,
+              "text": "\tif (!monitoring) goto handled;\n",
+              "old": "\tif (!monitoring) return(true);\n"
+            },
+            {
+              "start": 77180,
+              "end": 77196,
+              "text": "\t\tgoto handled;\n",
+              "old": "\t\treturn(true);\n"
+            },
+            {
+              "start": 77511,
+              "end": 77513,
+              "text": "} handled: return(true); }\n",
+              "old": "}\n"
+            }
+          ]
+        }
+      ],
+      "measurement": {
+        "symbol": "SpaceClientClass::Unknown_749ED0",
+        "mangled": "?Unknown_749ED0@SpaceClientClass@@QAE_NPBD@Z",
+        "address": "0x749ED0",
+        "ours": 821,
+        "client": 818,
+        "residue": 13,
+        "residue_regs": 13,
+        "residue_raw": 13,
+        "tables": [],
+        "branch": {
+          "bytes": [
+            2648,
+            2634
+          ],
+          "size": 3,
+          "target": 1
+        },
+        "class": "shape",
+        "reason": "the same callees, 72 calls in ours and 71 in the client: a merged or split tail (return forms, workflow.md 3.1)",
+        "frame": [
+          "0x29c",
+          false,
+          true
+        ],
+        "frame_client": [
+          "0x29c",
+          false,
+          true
+        ],
+        "masked_sha256": "adbeeb409f5294d174cba3f612b594e47470d91580fc848b60459c5c512f1eb4",
+        "raw_normalized_sha256": "761941cd0a3a9dcce5cc153cc09c54ddcd16de017300ca3c7e1dbffd2ccabbf4",
+        "code_sha256": "414de5fe1236ff6ae9a49d737a71a31feba2516952bdcc815d66e3b66b6097df"
+      },
+      "pair_count": 614,
+      "pairs_gained": [],
+      "pairs_lost": []
+    },
+    {
+      "name": "r7_outer_block_WM",
+      "classification": "changed-source-hypothesis",
+      "hypothesis": "Compound cleanup CFG: group B/A and WM by exiting one outer lexical scope, while all objects retain the same declaration scope as each other. Distinct from earlier inner send scope (which saves16framebytes) and backward goto (which moved cleanup to W). Tests phase/ownership with real scope exits.",
+      "inputs": [
+        {
+          "path": "app/client/sclient.cpp",
+          "base_sha256": "c59b6ff420291229fc833cf0a170b44ff5a60de7c210bf29ff8222355c5da2b6",
+          "input_sha256": "d15e0c983ac014a70c9bcbae1a5e677bb1051695c9964468950bb683a95c265a",
+          "edits": [
+            {
+              "start": 74191,
+              "end": 74193,
+              "text": "{ {\n",
+              "old": "{\n"
+            },
+            {
+              "start": 76902,
+              "end": 76934,
+              "text": "\tif (!monitoring) goto handled;\n",
+              "old": "\tif (!monitoring) return(true);\n"
+            },
+            {
+              "start": 77180,
+              "end": 77196,
+              "text": "\t\tgoto handled;\n",
+              "old": "\t\treturn(true);\n"
+            },
+            {
+              "start": 77336,
+              "end": 77352,
+              "text": "\t\tgoto handled;\n",
+              "old": "\t\treturn(true);\n"
+            },
+            {
+              "start": 77511,
+              "end": 77513,
+              "text": "} handled: return(true); }\n",
+              "old": "}\n"
+            }
+          ]
+        }
+      ],
+      "measurement": {
+        "symbol": "SpaceClientClass::Unknown_749ED0",
+        "mangled": "?Unknown_749ED0@SpaceClientClass@@QAE_NPBD@Z",
+        "address": "0x749ED0",
+        "ours": 821,
+        "client": 818,
+        "residue": 13,
+        "residue_regs": 13,
+        "residue_raw": 13,
+        "tables": [],
+        "branch": {
+          "bytes": [
+            2648,
+            2634
+          ],
+          "size": 3,
+          "target": 1
+        },
+        "class": "shape",
+        "reason": "the same callees, 72 calls in ours and 71 in the client: a merged or split tail (return forms, workflow.md 3.1)",
+        "frame": [
+          "0x29c",
+          false,
+          true
+        ],
+        "frame_client": [
+          "0x29c",
+          false,
+          true
+        ],
+        "masked_sha256": "adbeeb409f5294d174cba3f612b594e47470d91580fc848b60459c5c512f1eb4",
+        "raw_normalized_sha256": "761941cd0a3a9dcce5cc153cc09c54ddcd16de017300ca3c7e1dbffd2ccabbf4",
+        "code_sha256": "414de5fe1236ff6ae9a49d737a71a31feba2516952bdcc815d66e3b66b6097df"
+      },
+      "pair_count": 614,
+      "pairs_gained": [],
+      "pairs_lost": []
+    },
+    {
+      "name": "r7_outer_do_W",
+      "classification": "changed-source-hypothesis",
+      "hypothesis": "Compound cleanup CFG: group B/A and W by exiting one outer lexical scope, while all objects retain the same declaration scope as each other. Distinct from earlier inner send scope (which saves16framebytes) and backward goto (which moved cleanup to W). Tests phase/ownership with real scope exits.",
+      "inputs": [
+        {
+          "path": "app/client/sclient.cpp",
+          "base_sha256": "c59b6ff420291229fc833cf0a170b44ff5a60de7c210bf29ff8222355c5da2b6",
+          "input_sha256": "1d68ed7518bc729375fc8aee7fc2f76e746365e21cae4e17ee63c82d27591fc6",
+          "edits": [
+            {
+              "start": 74191,
+              "end": 74193,
+              "text": "{ do {\n",
+              "old": "{\n"
+            },
+            {
+              "start": 76902,
+              "end": 76934,
+              "text": "\tif (!monitoring) break;\n",
+              "old": "\tif (!monitoring) return(true);\n"
+            },
+            {
+              "start": 77180,
+              "end": 77196,
+              "text": "\t\tbreak;\n",
+              "old": "\t\treturn(true);\n"
+            },
+            {
+              "start": 77511,
+              "end": 77513,
+              "text": "} while (false); return(true); }\n",
+              "old": "}\n"
+            }
+          ]
+        }
+      ],
+      "measurement": {
+        "symbol": "SpaceClientClass::Unknown_749ED0",
+        "mangled": "?Unknown_749ED0@SpaceClientClass@@QAE_NPBD@Z",
+        "address": "0x749ED0",
+        "ours": 821,
+        "client": 818,
+        "residue": 13,
+        "residue_regs": 13,
+        "residue_raw": 13,
+        "tables": [],
+        "branch": {
+          "bytes": [
+            2648,
+            2634
+          ],
+          "size": 3,
+          "target": 1
+        },
+        "class": "shape",
+        "reason": "the same callees, 72 calls in ours and 71 in the client: a merged or split tail (return forms, workflow.md 3.1)",
+        "frame": [
+          "0x29c",
+          false,
+          true
+        ],
+        "frame_client": [
+          "0x29c",
+          false,
+          true
+        ],
+        "masked_sha256": "adbeeb409f5294d174cba3f612b594e47470d91580fc848b60459c5c512f1eb4",
+        "raw_normalized_sha256": "761941cd0a3a9dcce5cc153cc09c54ddcd16de017300ca3c7e1dbffd2ccabbf4",
+        "code_sha256": "414de5fe1236ff6ae9a49d737a71a31feba2516952bdcc815d66e3b66b6097df"
+      },
+      "pair_count": 614,
+      "pairs_gained": [],
+      "pairs_lost": []
+    },
+    {
+      "name": "r7_outer_do_WM",
+      "classification": "changed-source-hypothesis",
+      "hypothesis": "Compound cleanup CFG: group B/A and WM by exiting one outer lexical scope, while all objects retain the same declaration scope as each other. Distinct from earlier inner send scope (which saves16framebytes) and backward goto (which moved cleanup to W). Tests phase/ownership with real scope exits.",
+      "inputs": [
+        {
+          "path": "app/client/sclient.cpp",
+          "base_sha256": "c59b6ff420291229fc833cf0a170b44ff5a60de7c210bf29ff8222355c5da2b6",
+          "input_sha256": "4781fdcf0c78487f11fa0d68732e20dd4892a6f667f3f4427d2040ab85318766",
+          "edits": [
+            {
+              "start": 74191,
+              "end": 74193,
+              "text": "{ do {\n",
+              "old": "{\n"
+            },
+            {
+              "start": 76902,
+              "end": 76934,
+              "text": "\tif (!monitoring) break;\n",
+              "old": "\tif (!monitoring) return(true);\n"
+            },
+            {
+              "start": 77180,
+              "end": 77196,
+              "text": "\t\tbreak;\n",
+              "old": "\t\treturn(true);\n"
+            },
+            {
+              "start": 77336,
+              "end": 77352,
+              "text": "\t\tbreak;\n",
+              "old": "\t\treturn(true);\n"
+            },
+            {
+              "start": 77511,
+              "end": 77513,
+              "text": "} while (false); return(true); }\n",
+              "old": "}\n"
+            }
+          ]
+        }
+      ],
+      "measurement": {
+        "symbol": "SpaceClientClass::Unknown_749ED0",
+        "mangled": "?Unknown_749ED0@SpaceClientClass@@QAE_NPBD@Z",
+        "address": "0x749ED0",
+        "ours": 821,
+        "client": 818,
+        "residue": 13,
+        "residue_regs": 13,
+        "residue_raw": 13,
+        "tables": [],
+        "branch": {
+          "bytes": [
+            2648,
+            2634
+          ],
+          "size": 3,
+          "target": 1
+        },
+        "class": "shape",
+        "reason": "the same callees, 72 calls in ours and 71 in the client: a merged or split tail (return forms, workflow.md 3.1)",
+        "frame": [
+          "0x29c",
+          false,
+          true
+        ],
+        "frame_client": [
+          "0x29c",
+          false,
+          true
+        ],
+        "masked_sha256": "adbeeb409f5294d174cba3f612b594e47470d91580fc848b60459c5c512f1eb4",
+        "raw_normalized_sha256": "761941cd0a3a9dcce5cc153cc09c54ddcd16de017300ca3c7e1dbffd2ccabbf4",
+        "code_sha256": "414de5fe1236ff6ae9a49d737a71a31feba2516952bdcc815d66e3b66b6097df"
+      },
+      "pair_count": 614,
+      "pairs_gained": [],
+      "pairs_lost": []
+    },
+    {
+      "name": "r7_plain_vector_value",
+      "classification": "changed-source-hypothesis",
+      "hypothesis": "Actual vector value initialization from its own empty temporary: determine whether VC6 elides the copy and whether construction identity changes cleanup scheduling. Reject any additional allocation/free calls or altered exception graph; no custom types/flags.",
+      "inputs": [
+        {
+          "path": "app/client/sclient.cpp",
+          "base_sha256": "c59b6ff420291229fc833cf0a170b44ff5a60de7c210bf29ff8222355c5da2b6",
+          "input_sha256": "26a5659821ca52956608a449df0bb9902dbf92d3a18a02959daf1e26da93d975",
+          "edits": [
+            {
+              "start": 74301,
+              "end": 74326,
+              "text": "",
+              "old": "\tbool monitoring = true;\n"
+            },
+            {
+              "start": 76608,
+              "end": 76631,
+              "text": "\t\t\treturn(true);\n",
+              "old": "\t\t\tmonitoring = false;\n"
+            },
+            {
+              "start": 76856,
+              "end": 76879,
+              "text": "\t\t\treturn(true);\n",
+              "old": "\t\t\tmonitoring = false;\n"
+            },
+            {
+              "start": 76902,
+              "end": 76934,
+              "text": "",
+              "old": "\tif (!monitoring) return(true);\n"
+            },
+            {
+              "start": 77031,
+              "end": 77064,
+              "text": "\tstd::vector<std::string> words = std::vector<std::string>();\n",
+              "old": "\tstd::vector<std::string> words;\n"
+            },
+            {
+              "start": 77511,
+              "end": 77511,
+              "text": "\n\n",
+              "old": ""
+            }
+          ]
+        }
+      ],
+      "measurement": {
+        "symbol": "SpaceClientClass::Unknown_749ED0",
+        "mangled": "?Unknown_749ED0@SpaceClientClass@@QAE_NPBD@Z",
+        "address": "0x749ED0",
+        "ours": 818,
+        "client": 818,
+        "residue": 14,
+        "residue_regs": 14,
+        "residue_raw": 14,
+        "tables": [],
+        "branch": {
+          "bytes": [
+            2637,
+            2634
+          ],
+          "size": 3,
+          "target": 1
+        },
+        "class": "order-only",
+        "reason": "the same 818 instructions, registers included, in another order",
+        "frame": [
+          "0x29c",
+          false,
+          true
+        ],
+        "frame_client": [
+          "0x29c",
+          false,
+          true
+        ],
+        "masked_sha256": "f8bea2b0f4d9b8b4e78e1554c0ed9f258dfb9c8dca06875d65d15ff7a0c598a7",
+        "raw_normalized_sha256": "5972a2d0be6a9b76e546db528345e944c877d10d99d19b43968cd2f1beebfb26",
+        "code_sha256": "9790ef2a4b7c6a0b0a7ca0478049c3c7407787acfdb4fd10f906a50cc0f5541d"
+      },
+      "pair_count": 614,
+      "pairs_gained": [],
+      "pairs_lost": []
+    }
+  ]
+}

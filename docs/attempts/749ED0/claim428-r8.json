@@ -1,0 +1,583 @@
+{
+  "format": "claim428-source-replay-v1",
+  "base_revision": "50d8be68fc973b82d0f203d55c2e161ef3431c2c",
+  "coverage": "Actual source-only inputs and measurements. Diagnostics explicitly alter behavior or runtime calls and are never reconstruction candidates. No binary or retail listing included.",
+  "records": [
+    {
+      "name": "r8_monitor_const_vector",
+      "classification": "changed-source-hypothesis",
+      "hypothesis": "Actual trimmed-message input identity: select vector const operator[] or bind a used const string reference before c_str, preserving parser mutability and all lifetimes. Distinct from r4 qualifying the returned message object.",
+      "inputs": [
+        {
+          "path": "app/client/sclient.cpp",
+          "base_sha256": "c59b6ff420291229fc833cf0a170b44ff5a60de7c210bf29ff8222355c5da2b6",
+          "input_sha256": "8fa99bfd658479f49dd806276275517ca503a405b9c629df874777c30e78d73a",
+          "edits": [
+            {
+              "start": 77199,
+              "end": 77256,
+              "text": "\tstd::string message = Unknown_73FEF0(static_cast<const std::vector<std::string> &>(words)[1].c_str());\n",
+              "old": "\tstd::string message = Unknown_73FEF0(words[1].c_str());\n"
+            }
+          ]
+        }
+      ],
+      "measurement": {
+        "symbol": "SpaceClientClass::Unknown_749ED0",
+        "mangled": "?Unknown_749ED0@SpaceClientClass@@QAE_NPBD@Z",
+        "address": "0x749ED0",
+        "ours": 822,
+        "client": 818,
+        "residue": 4,
+        "residue_regs": 4,
+        "residue_raw": 5,
+        "tables": [],
+        "branch": {
+          "bytes": [
+            2656,
+            2634
+          ],
+          "size": 0,
+          "target": 1
+        },
+        "class": "shape",
+        "reason": "the same callees, 72 calls in ours and 71 in the client: a merged or split tail (return forms, workflow.md 3.1)",
+        "frame": [
+          "0x29c",
+          false,
+          true
+        ],
+        "frame_client": [
+          "0x29c",
+          false,
+          true
+        ],
+        "masked_sha256": "f3ea4319bfec391c69bacde3d3e2838c5cb34aa7006aa7eff3007c5fd1d56891",
+        "raw_normalized_sha256": "9f35e8d500461a3e99e086518acec656e815822bbb8d40b1b29d228178c24cb0",
+        "code_sha256": "97dd958bbe7715f9fa72193e405f9fdbbb2a6a13988456f3a40b964e0df4ba04"
+      },
+      "pair_count": 614,
+      "pairs_gained": [],
+      "pairs_lost": []
+    },
+    {
+      "name": "r8_monitor_word_count_int",
+      "classification": "changed-source-hypothesis",
+      "hypothesis": "Use the actual signed element-count comparison common in callers; all realizable 32-bit vector<string> counts fit int. Tests the documented integer conversion identity at the failure branch, not an unused conversion.",
+      "inputs": [
+        {
+          "path": "app/client/sclient.cpp",
+          "base_sha256": "c59b6ff420291229fc833cf0a170b44ff5a60de7c210bf29ff8222355c5da2b6",
+          "input_sha256": "fa80adb29b3206a49b3c5d9d37c9a55bf85e580bc786ad03aa4f1dae19c55a98",
+          "edits": [
+            {
+              "start": 77104,
+              "end": 77130,
+              "text": "\tif ((int)words.size() != 2) {\n",
+              "old": "\tif (words.size() != 2) {\n"
+            }
+          ]
+        }
+      ],
+      "measurement": {
+        "symbol": "SpaceClientClass::Unknown_749ED0",
+        "mangled": "?Unknown_749ED0@SpaceClientClass@@QAE_NPBD@Z",
+        "address": "0x749ED0",
+        "ours": 822,
+        "client": 818,
+        "residue": 4,
+        "residue_regs": 4,
+        "residue_raw": 5,
+        "tables": [],
+        "branch": {
+          "bytes": [
+            2656,
+            2634
+          ],
+          "size": 0,
+          "target": 1
+        },
+        "class": "shape",
+        "reason": "the same callees, 72 calls in ours and 71 in the client: a merged or split tail (return forms, workflow.md 3.1)",
+        "frame": [
+          "0x29c",
+          false,
+          true
+        ],
+        "frame_client": [
+          "0x29c",
+          false,
+          true
+        ],
+        "masked_sha256": "f3ea4319bfec391c69bacde3d3e2838c5cb34aa7006aa7eff3007c5fd1d56891",
+        "raw_normalized_sha256": "9f35e8d500461a3e99e086518acec656e815822bbb8d40b1b29d228178c24cb0",
+        "code_sha256": "97dd958bbe7715f9fa72193e405f9fdbbb2a6a13988456f3a40b964e0df4ba04"
+      },
+      "pair_count": 614,
+      "pairs_gained": [],
+      "pairs_lost": []
+    },
+    {
+      "name": "r8_monitor_word_count_local",
+      "classification": "changed-source-hypothesis",
+      "hypothesis": "Read the actual used word count into its declared size_type before the branch; compare pre-branch value lifetime/cleanup predecessor identity without a dead read.",
+      "inputs": [
+        {
+          "path": "app/client/sclient.cpp",
+          "base_sha256": "c59b6ff420291229fc833cf0a170b44ff5a60de7c210bf29ff8222355c5da2b6",
+          "input_sha256": "c9bcc68cc45cad9840d8a9a95d8e7d63185fbe882938ec960fbc8c74a536ca72",
+          "edits": [
+            {
+              "start": 77104,
+              "end": 77130,
+              "text": "\tstd::vector<std::string>::size_type word_count = words.size(); if (word_count != 2) {\n",
+              "old": "\tif (words.size() != 2) {\n"
+            }
+          ]
+        }
+      ],
+      "measurement": {
+        "symbol": "SpaceClientClass::Unknown_749ED0",
+        "mangled": "?Unknown_749ED0@SpaceClientClass@@QAE_NPBD@Z",
+        "address": "0x749ED0",
+        "ours": 827,
+        "client": 818,
+        "residue": 160,
+        "residue_regs": 62,
+        "residue_raw": 204,
+        "tables": [],
+        "branch": {
+          "bytes": [
+            2690,
+            2634
+          ],
+          "size": 1,
+          "target": 2
+        },
+        "class": "shape",
+        "reason": "the same callees, 72 calls in ours and 71 in the client: a merged or split tail (return forms, workflow.md 3.1)",
+        "frame": [
+          "0x29c",
+          false,
+          true
+        ],
+        "frame_client": [
+          "0x29c",
+          false,
+          true
+        ],
+        "masked_sha256": "3f630de99c40ccfa6bebe0ca0279f18e25b54de061fded4c292634c3ddf96451",
+        "raw_normalized_sha256": "a0f62182231853df7482318a54eb3199288be4c00bb1fbed9a1d070a1dfe04c3",
+        "code_sha256": "d42baab4b054abc9dbf3b7c53675069eaa37b43c24b1d17345b3954ec8a10843"
+      },
+      "pair_count": 614,
+      "pairs_gained": [],
+      "pairs_lost": []
+    },
+    {
+      "name": "r8_monitor_word_reference",
+      "classification": "changed-source-hypothesis",
+      "hypothesis": "Actual trimmed-message input identity: select vector const operator[] or bind a used const string reference before c_str, preserving parser mutability and all lifetimes. Distinct from r4 qualifying the returned message object.",
+      "inputs": [
+        {
+          "path": "app/client/sclient.cpp",
+          "base_sha256": "c59b6ff420291229fc833cf0a170b44ff5a60de7c210bf29ff8222355c5da2b6",
+          "input_sha256": "2cbb16071dd34ec5e93fd47d1da5113687928d95cdbfacdeb96f62eed33f470f",
+          "edits": [
+            {
+              "start": 77199,
+              "end": 77256,
+              "text": "\tconst std::string &word = words[1]; std::string message = Unknown_73FEF0(word.c_str());\n",
+              "old": "\tstd::string message = Unknown_73FEF0(words[1].c_str());\n"
+            }
+          ]
+        }
+      ],
+      "measurement": {
+        "symbol": "SpaceClientClass::Unknown_749ED0",
+        "mangled": "?Unknown_749ED0@SpaceClientClass@@QAE_NPBD@Z",
+        "address": "0x749ED0",
+        "ours": 822,
+        "client": 818,
+        "residue": 4,
+        "residue_regs": 4,
+        "residue_raw": 5,
+        "tables": [],
+        "branch": {
+          "bytes": [
+            2656,
+            2634
+          ],
+          "size": 0,
+          "target": 1
+        },
+        "class": "shape",
+        "reason": "the same callees, 72 calls in ours and 71 in the client: a merged or split tail (return forms, workflow.md 3.1)",
+        "frame": [
+          "0x29c",
+          false,
+          true
+        ],
+        "frame_client": [
+          "0x29c",
+          false,
+          true
+        ],
+        "masked_sha256": "f3ea4319bfec391c69bacde3d3e2838c5cb34aa7006aa7eff3007c5fd1d56891",
+        "raw_normalized_sha256": "9f35e8d500461a3e99e086518acec656e815822bbb8d40b1b29d228178c24cb0",
+        "code_sha256": "97dd958bbe7715f9fa72193e405f9fdbbb2a6a13988456f3a40b964e0df4ba04"
+      },
+      "pair_count": 614,
+      "pairs_gained": [],
+      "pairs_lost": []
+    },
+    {
+      "name": "r8_outer_bool_report",
+      "classification": "changed-source-hypothesis",
+      "hypothesis": "Measured outer exit CFG has correct W vector scheduling but duplicate B/A reports because receiver loads precede argument pushes. Apply exact-sibling FX1 reporting-layer mechanism to this different graph, not the earlier baseline/plain helper duplicates.",
+      "inputs": [
+        {
+          "path": "app/client/sclient.cpp",
+          "base_sha256": "c59b6ff420291229fc833cf0a170b44ff5a60de7c210bf29ff8222355c5da2b6",
+          "input_sha256": "76517614cf89cd71032a8ed43eb63ff6e2bcd1ba577066a986e74396a88e5d78",
+          "edits": [
+            {
+              "start": 73154,
+              "end": 73155,
+              "text": "static inline bool Unknown_Channel_Report(SpaceClientClass *client, char *message) { client->Unknown_74D990(0x11, message, 0); return(true); }\n",
+              "old": "\n"
+            },
+            {
+              "start": 74191,
+              "end": 74193,
+              "text": "{ {\n",
+              "old": "{\n"
+            },
+            {
+              "start": 76548,
+              "end": 76631,
+              "text": "\t\t\tmonitoring = !Unknown_Channel_Report(this, \"Not monitoring that channel.\");\n",
+              "old": "\t\t\tUnknown_74D990(0x11, \"Not monitoring that channel.\", 0);\n\t\t\tmonitoring = false;\n"
+            },
+            {
+              "start": 76791,
+              "end": 76879,
+              "text": "\t\t\tmonitoring = !Unknown_Channel_Report(this, \"Not monitoring a private channel.\");\n",
+              "old": "\t\t\tUnknown_74D990(0x11, \"Not monitoring a private channel.\", 0);\n\t\t\tmonitoring = false;\n"
+            },
+            {
+              "start": 76902,
+              "end": 76934,
+              "text": "\tif (!monitoring) goto handled;\n",
+              "old": "\tif (!monitoring) return(true);\n"
+            },
+            {
+              "start": 77180,
+              "end": 77196,
+              "text": "\t\tgoto handled;\n",
+              "old": "\t\treturn(true);\n"
+            },
+            {
+              "start": 77511,
+              "end": 77511,
+              "text": "} handled: return(true); \n\n",
+              "old": ""
+            }
+          ]
+        }
+      ],
+      "measurement": {
+        "symbol": "SpaceClientClass::Unknown_749ED0",
+        "mangled": "?Unknown_749ED0@SpaceClientClass@@QAE_NPBD@Z",
+        "address": "0x749ED0",
+        "ours": 821,
+        "client": 818,
+        "residue": 13,
+        "residue_regs": 13,
+        "residue_raw": 13,
+        "tables": [],
+        "branch": {
+          "bytes": [
+            2648,
+            2634
+          ],
+          "size": 3,
+          "target": 1
+        },
+        "class": "shape",
+        "reason": "the same callees, 72 calls in ours and 71 in the client: a merged or split tail (return forms, workflow.md 3.1)",
+        "frame": [
+          "0x29c",
+          false,
+          true
+        ],
+        "frame_client": [
+          "0x29c",
+          false,
+          true
+        ],
+        "masked_sha256": "adbeeb409f5294d174cba3f612b594e47470d91580fc848b60459c5c512f1eb4",
+        "raw_normalized_sha256": "761941cd0a3a9dcce5cc153cc09c54ddcd16de017300ca3c7e1dbffd2ccabbf4",
+        "code_sha256": "414de5fe1236ff6ae9a49d737a71a31feba2516952bdcc815d66e3b66b6097df"
+      },
+      "pair_count": 614,
+      "pairs_gained": [],
+      "pairs_lost": []
+    },
+    {
+      "name": "r8_outer_const_vector",
+      "classification": "changed-source-hypothesis",
+      "hypothesis": "Actual trimmed-message input identity: select vector const operator[] or bind a used const string reference before c_str, preserving parser mutability and all lifetimes. Distinct from r4 qualifying the returned message object.",
+      "inputs": [
+        {
+          "path": "app/client/sclient.cpp",
+          "base_sha256": "c59b6ff420291229fc833cf0a170b44ff5a60de7c210bf29ff8222355c5da2b6",
+          "input_sha256": "29dc9409d80c670849fe831c85b5e228feff843ec0ce4927ffd99bc622e8c760",
+          "edits": [
+            {
+              "start": 74191,
+              "end": 74193,
+              "text": "{ {\n",
+              "old": "{\n"
+            },
+            {
+              "start": 76902,
+              "end": 76934,
+              "text": "\tif (!monitoring) goto handled;\n",
+              "old": "\tif (!monitoring) return(true);\n"
+            },
+            {
+              "start": 77180,
+              "end": 77196,
+              "text": "\t\tgoto handled;\n",
+              "old": "\t\treturn(true);\n"
+            },
+            {
+              "start": 77199,
+              "end": 77256,
+              "text": "\tstd::string message = Unknown_73FEF0(static_cast<const std::vector<std::string> &>(words)[1].c_str());\n",
+              "old": "\tstd::string message = Unknown_73FEF0(words[1].c_str());\n"
+            },
+            {
+              "start": 77511,
+              "end": 77513,
+              "text": "} handled: return(true); }\n",
+              "old": "}\n"
+            }
+          ]
+        }
+      ],
+      "measurement": {
+        "symbol": "SpaceClientClass::Unknown_749ED0",
+        "mangled": "?Unknown_749ED0@SpaceClientClass@@QAE_NPBD@Z",
+        "address": "0x749ED0",
+        "ours": 821,
+        "client": 818,
+        "residue": 13,
+        "residue_regs": 13,
+        "residue_raw": 13,
+        "tables": [],
+        "branch": {
+          "bytes": [
+            2648,
+            2634
+          ],
+          "size": 3,
+          "target": 1
+        },
+        "class": "shape",
+        "reason": "the same callees, 72 calls in ours and 71 in the client: a merged or split tail (return forms, workflow.md 3.1)",
+        "frame": [
+          "0x29c",
+          false,
+          true
+        ],
+        "frame_client": [
+          "0x29c",
+          false,
+          true
+        ],
+        "masked_sha256": "adbeeb409f5294d174cba3f612b594e47470d91580fc848b60459c5c512f1eb4",
+        "raw_normalized_sha256": "761941cd0a3a9dcce5cc153cc09c54ddcd16de017300ca3c7e1dbffd2ccabbf4",
+        "code_sha256": "414de5fe1236ff6ae9a49d737a71a31feba2516952bdcc815d66e3b66b6097df"
+      },
+      "pair_count": 614,
+      "pairs_gained": [],
+      "pairs_lost": []
+    },
+    {
+      "name": "r8_outer_void_report",
+      "classification": "changed-source-hypothesis",
+      "hypothesis": "Measured outer exit CFG has correct W vector scheduling but duplicate B/A reports because receiver loads precede argument pushes. Apply exact-sibling FX1 reporting-layer mechanism to this different graph, not the earlier baseline/plain helper duplicates.",
+      "inputs": [
+        {
+          "path": "app/client/sclient.cpp",
+          "base_sha256": "c59b6ff420291229fc833cf0a170b44ff5a60de7c210bf29ff8222355c5da2b6",
+          "input_sha256": "e5d4cbc1f1131de797d3f5bfb43e1210cfe02297e77302385e46357ed8398ffb",
+          "edits": [
+            {
+              "start": 73154,
+              "end": 73155,
+              "text": "static inline void Unknown_Channel_Report(SpaceClientClass *client, char *message) { client->Unknown_74D990(0x11, message, 0); }\n",
+              "old": "\n"
+            },
+            {
+              "start": 74191,
+              "end": 74193,
+              "text": "{ {\n",
+              "old": "{\n"
+            },
+            {
+              "start": 76548,
+              "end": 76608,
+              "text": "\t\t\tUnknown_Channel_Report(this, \"Not monitoring that channel.\");\n",
+              "old": "\t\t\tUnknown_74D990(0x11, \"Not monitoring that channel.\", 0);\n"
+            },
+            {
+              "start": 76791,
+              "end": 76856,
+              "text": "\t\t\tUnknown_Channel_Report(this, \"Not monitoring a private channel.\");\n",
+              "old": "\t\t\tUnknown_74D990(0x11, \"Not monitoring a private channel.\", 0);\n"
+            },
+            {
+              "start": 76902,
+              "end": 76934,
+              "text": "\tif (!monitoring) goto handled;\n",
+              "old": "\tif (!monitoring) return(true);\n"
+            },
+            {
+              "start": 77180,
+              "end": 77196,
+              "text": "\t\tgoto handled;\n",
+              "old": "\t\treturn(true);\n"
+            },
+            {
+              "start": 77511,
+              "end": 77513,
+              "text": "} handled: return(true); }\n",
+              "old": "}\n"
+            }
+          ]
+        }
+      ],
+      "measurement": {
+        "symbol": "SpaceClientClass::Unknown_749ED0",
+        "mangled": "?Unknown_749ED0@SpaceClientClass@@QAE_NPBD@Z",
+        "address": "0x749ED0",
+        "ours": 821,
+        "client": 818,
+        "residue": 13,
+        "residue_regs": 13,
+        "residue_raw": 13,
+        "tables": [],
+        "branch": {
+          "bytes": [
+            2648,
+            2634
+          ],
+          "size": 3,
+          "target": 1
+        },
+        "class": "shape",
+        "reason": "the same callees, 72 calls in ours and 71 in the client: a merged or split tail (return forms, workflow.md 3.1)",
+        "frame": [
+          "0x29c",
+          false,
+          true
+        ],
+        "frame_client": [
+          "0x29c",
+          false,
+          true
+        ],
+        "masked_sha256": "adbeeb409f5294d174cba3f612b594e47470d91580fc848b60459c5c512f1eb4",
+        "raw_normalized_sha256": "761941cd0a3a9dcce5cc153cc09c54ddcd16de017300ca3c7e1dbffd2ccabbf4",
+        "code_sha256": "414de5fe1236ff6ae9a49d737a71a31feba2516952bdcc815d66e3b66b6097df"
+      },
+      "pair_count": 614,
+      "pairs_gained": [],
+      "pairs_lost": []
+    },
+    {
+      "name": "r8_outer_word_reference",
+      "classification": "changed-source-hypothesis",
+      "hypothesis": "Actual trimmed-message input identity: select vector const operator[] or bind a used const string reference before c_str, preserving parser mutability and all lifetimes. Distinct from r4 qualifying the returned message object.",
+      "inputs": [
+        {
+          "path": "app/client/sclient.cpp",
+          "base_sha256": "c59b6ff420291229fc833cf0a170b44ff5a60de7c210bf29ff8222355c5da2b6",
+          "input_sha256": "c0b50aa326df2528d86870d30c6ca16f3e7dc261866751c12f1c9341f1008320",
+          "edits": [
+            {
+              "start": 74191,
+              "end": 74193,
+              "text": "{ {\n",
+              "old": "{\n"
+            },
+            {
+              "start": 76902,
+              "end": 76934,
+              "text": "\tif (!monitoring) goto handled;\n",
+              "old": "\tif (!monitoring) return(true);\n"
+            },
+            {
+              "start": 77180,
+              "end": 77196,
+              "text": "\t\tgoto handled;\n",
+              "old": "\t\treturn(true);\n"
+            },
+            {
+              "start": 77199,
+              "end": 77256,
+              "text": "\tconst std::string &word = words[1]; std::string message = Unknown_73FEF0(word.c_str());\n",
+              "old": "\tstd::string message = Unknown_73FEF0(words[1].c_str());\n"
+            },
+            {
+              "start": 77511,
+              "end": 77513,
+              "text": "} handled: return(true); }\n",
+              "old": "}\n"
+            }
+          ]
+        }
+      ],
+      "measurement": {
+        "symbol": "SpaceClientClass::Unknown_749ED0",
+        "mangled": "?Unknown_749ED0@SpaceClientClass@@QAE_NPBD@Z",
+        "address": "0x749ED0",
+        "ours": 821,
+        "client": 818,
+        "residue": 13,
+        "residue_regs": 13,
+        "residue_raw": 13,
+        "tables": [],
+        "branch": {
+          "bytes": [
+            2648,
+            2634
+          ],
+          "size": 3,
+          "target": 1
+        },
+        "class": "shape",
+        "reason": "the same callees, 72 calls in ours and 71 in the client: a merged or split tail (return forms, workflow.md 3.1)",
+        "frame": [
+          "0x29c",
+          false,
+          true
+        ],
+        "frame_client": [
+          "0x29c",
+          false,
+          true
+        ],
+        "masked_sha256": "adbeeb409f5294d174cba3f612b594e47470d91580fc848b60459c5c512f1eb4",
+        "raw_normalized_sha256": "761941cd0a3a9dcce5cc153cc09c54ddcd16de017300ca3c7e1dbffd2ccabbf4",
+        "code_sha256": "414de5fe1236ff6ae9a49d737a71a31feba2516952bdcc815d66e3b66b6097df"
+      },
+      "pair_count": 614,
+      "pairs_gained": [],
+      "pairs_lost": []
+    }
+  ]
+}

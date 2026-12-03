@@ -1,0 +1,607 @@
+{
+  "format": "claim428-source-replay-v1",
+  "base_revision": "50d8be68fc973b82d0f203d55c2e161ef3431c2c",
+  "coverage": "Actual source-only inputs and measurements. Diagnostics explicitly alter behavior or runtime calls and are never reconstruction candidates. No binary or retail listing included.",
+  "records": [
+    {
+      "name": "r10_monitor_invalid_assign",
+      "classification": "changed-source-hypothesis",
+      "hypothesis": "Direct-invalid-return control outlines initial string assign and inlines W vector elements. Reduce actual literal assignment layer uniformly across13 branches; follow the new source CFG budget interaction, not isolated assignment spelling.",
+      "inputs": [
+        {
+          "path": "app/client/sclient.cpp",
+          "base_sha256": "c59b6ff420291229fc833cf0a170b44ff5a60de7c210bf29ff8222355c5da2b6",
+          "input_sha256": "77bf411657f0475449bce37f317726b3a49cc538a80d6061991a1a081c243976",
+          "edits": [
+            {
+              "start": 74364,
+              "end": 74484,
+              "text": "\t\tif (text[4] != '\\0' && text[4] != ' ') return(false);\n\t\tif (options->Get_Bool(\"Channel_General\")) channel.assign(\"General\");\n",
+              "old": "\t\tif (text[4] != '\\0' && text[4] != ' ') goto invalid;\n\t\tif (options->Get_Bool(\"Channel_General\")) channel = \"General\";\n"
+            },
+            {
+              "start": 74529,
+              "end": 74641,
+              "text": "\t\tif (text[4] != '\\0' && text[4] != ' ') return(false);\n\t\tif (options->Get_Bool(\"Channel_OOC\")) channel.assign(\"OOC\");\n",
+              "old": "\t\tif (text[4] != '\\0' && text[4] != ' ') goto invalid;\n\t\tif (options->Get_Bool(\"Channel_OOC\")) channel = \"OOC\";\n"
+            },
+            {
+              "start": 74686,
+              "end": 74804,
+              "text": "\t\tif (text[4] != '\\0' && text[4] != ' ') return(false);\n\t\tif (options->Get_Bool(\"Channel_Market\")) channel.assign(\"Market\");\n",
+              "old": "\t\tif (text[4] != '\\0' && text[4] != ' ') goto invalid;\n\t\tif (options->Get_Bool(\"Channel_Market\")) channel = \"Market\";\n"
+            },
+            {
+              "start": 74849,
+              "end": 74972,
+              "text": "\t\tif (text[4] != '\\0' && text[4] != ' ') return(false);\n\t\tif (options->Get_Bool(\"Channel_Newbie\")) channel.assign(\"New Players\");\n",
+              "old": "\t\tif (text[4] != '\\0' && text[4] != ' ') goto invalid;\n\t\tif (options->Get_Bool(\"Channel_Newbie\")) channel = \"New Players\";\n"
+            },
+            {
+              "start": 75017,
+              "end": 75137,
+              "text": "\t\tif (text[4] != '\\0' && text[4] != ' ') return(false);\n\t\tif (options->Get_Bool(\"Channel_Jenquai\")) channel.assign(\"Jenquai\");\n",
+              "old": "\t\tif (text[4] != '\\0' && text[4] != ' ') goto invalid;\n\t\tif (options->Get_Bool(\"Channel_Jenquai\")) channel = \"Jenquai\";\n"
+            },
+            {
+              "start": 75182,
+              "end": 75300,
+              "text": "\t\tif (text[4] != '\\0' && text[4] != ' ') return(false);\n\t\tif (options->Get_Bool(\"Channel_Terran\")) channel.assign(\"Terran\");\n",
+              "old": "\t\tif (text[4] != '\\0' && text[4] != ' ') goto invalid;\n\t\tif (options->Get_Bool(\"Channel_Terran\")) channel = \"Terran\";\n"
+            },
+            {
+              "start": 75345,
+              "end": 75463,
+              "text": "\t\tif (text[4] != '\\0' && text[4] != ' ') return(false);\n\t\tif (options->Get_Bool(\"Channel_Progen\")) channel.assign(\"Progen\");\n",
+              "old": "\t\tif (text[4] != '\\0' && text[4] != ' ') goto invalid;\n\t\tif (options->Get_Bool(\"Channel_Progen\")) channel = \"Progen\";\n"
+            },
+            {
+              "start": 75508,
+              "end": 75632,
+              "text": "\t\tif (text[4] != '\\0' && text[4] != ' ') return(false);\n\t\tif (options->Get_Bool(\"Channel_Explorers\")) channel.assign(\"Explorers\");\n",
+              "old": "\t\tif (text[4] != '\\0' && text[4] != ' ') goto invalid;\n\t\tif (options->Get_Bool(\"Channel_Explorers\")) channel = \"Explorers\";\n"
+            },
+            {
+              "start": 75677,
+              "end": 75799,
+              "text": "\t\tif (text[4] != '\\0' && text[4] != ' ') return(false);\n\t\tif (options->Get_Bool(\"Channel_Traders\")) channel.assign(\"Tradesmen\");\n",
+              "old": "\t\tif (text[4] != '\\0' && text[4] != ' ') goto invalid;\n\t\tif (options->Get_Bool(\"Channel_Traders\")) channel = \"Tradesmen\";\n"
+            },
+            {
+              "start": 75844,
+              "end": 75966,
+              "text": "\t\tif (text[4] != '\\0' && text[4] != ' ') return(false);\n\t\tif (options->Get_Bool(\"Channel_Warriors\")) channel.assign(\"Warriors\");\n",
+              "old": "\t\tif (text[4] != '\\0' && text[4] != ' ') goto invalid;\n\t\tif (options->Get_Bool(\"Channel_Warriors\")) channel = \"Warriors\";\n"
+            },
+            {
+              "start": 76011,
+              "end": 76135,
+              "text": "\t\tif (text[4] != '\\0' && text[4] != ' ') return(false);\n\t\tif (options->Get_Bool(\"Channel_Sentinels\")) channel.assign(\"Sentinels\");\n",
+              "old": "\t\tif (text[4] != '\\0' && text[4] != ' ') goto invalid;\n\t\tif (options->Get_Bool(\"Channel_Sentinels\")) channel = \"Sentinels\";\n"
+            },
+            {
+              "start": 76180,
+              "end": 76304,
+              "text": "\t\tif (text[4] != '\\0' && text[4] != ' ') return(false);\n\t\tif (options->Get_Bool(\"Channel_Defenders\")) channel.assign(\"Defenders\");\n",
+              "old": "\t\tif (text[4] != '\\0' && text[4] != ' ') goto invalid;\n\t\tif (options->Get_Bool(\"Channel_Defenders\")) channel = \"Defenders\";\n"
+            },
+            {
+              "start": 76349,
+              "end": 76473,
+              "text": "\t\tif (text[4] != '\\0' && text[4] != ' ') return(false);\n\t\tif (options->Get_Bool(\"Channel_Enforcers\")) channel.assign(\"Enforcers\");\n",
+              "old": "\t\tif (text[4] != '\\0' && text[4] != ' ') goto invalid;\n\t\tif (options->Get_Bool(\"Channel_Enforcers\")) channel = \"Enforcers\";\n"
+            }
+          ]
+        }
+      ],
+      "measurement": {
+        "symbol": "SpaceClientClass::Unknown_749ED0",
+        "mangled": "?Unknown_749ED0@SpaceClientClass@@QAE_NPBD@Z",
+        "address": "0x749ED0",
+        "ours": 813,
+        "client": 818,
+        "residue": 104,
+        "residue_regs": 81,
+        "residue_raw": 142,
+        "tables": [],
+        "branch": {
+          "bytes": [
+            2660,
+            2634
+          ],
+          "size": 4,
+          "target": 2
+        },
+        "class": "inline-budget",
+        "reason": "69 calls in ours, 71 in the client; called only in ours: ?assign@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAEAAV12@PBDI@Z; 2 callees only in the client: ??_G?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAEPAXI@Z",
+        "frame": [
+          "0x29c",
+          false,
+          true
+        ],
+        "frame_client": [
+          "0x29c",
+          false,
+          true
+        ],
+        "masked_sha256": "5e288146c4822c1259d93e5523960c976b646f44fa4a35eeab2f31f94261da1a",
+        "raw_normalized_sha256": "c4944604f4827a2a1cdf0ec4e24948449066561259b6b2e2a3bc0521dc60548e",
+        "code_sha256": "60b783a3612c3a6f7cff531c7efc6839b3c1375720315980b950403484cca2d7"
+      },
+      "pair_count": 614,
+      "pairs_gained": [],
+      "pairs_lost": []
+    },
+    {
+      "name": "r10_monitor_invalid_boundary",
+      "classification": "changed-source-hypothesis",
+      "hypothesis": "Use one real shared command-boundary predicate for all14 tests in the natural per-branch invalid-return CFG. Source expression layer preserves every character check and comparison order while testing nested inliner cost on this distinct cleanup graph.",
+      "inputs": [
+        {
+          "path": "app/client/sclient.cpp",
+          "base_sha256": "c59b6ff420291229fc833cf0a170b44ff5a60de7c210bf29ff8222355c5da2b6",
+          "input_sha256": "484b18f268d8a7a758cc8bbc3d003e5150d3b2007cd2bd3db54c7e630a42c902",
+          "edits": [
+            {
+              "start": 73154,
+              "end": 73155,
+              "text": "static inline bool Unknown_Channel_Boundary(char ch) { return(ch == 0 || ch == ' '); }\n",
+              "old": "\n"
+            },
+            {
+              "start": 74364,
+              "end": 74419,
+              "text": "\t\tif (!Unknown_Channel_Boundary(text[4])) return(false);\n",
+              "old": "\t\tif (text[4] != '\\0' && text[4] != ' ') goto invalid;\n"
+            },
+            {
+              "start": 74529,
+              "end": 74584,
+              "text": "\t\tif (!Unknown_Channel_Boundary(text[4])) return(false);\n",
+              "old": "\t\tif (text[4] != '\\0' && text[4] != ' ') goto invalid;\n"
+            },
+            {
+              "start": 74686,
+              "end": 74741,
+              "text": "\t\tif (!Unknown_Channel_Boundary(text[4])) return(false);\n",
+              "old": "\t\tif (text[4] != '\\0' && text[4] != ' ') goto invalid;\n"
+            },
+            {
+              "start": 74849,
+              "end": 74904,
+              "text": "\t\tif (!Unknown_Channel_Boundary(text[4])) return(false);\n",
+              "old": "\t\tif (text[4] != '\\0' && text[4] != ' ') goto invalid;\n"
+            },
+            {
+              "start": 75017,
+              "end": 75072,
+              "text": "\t\tif (!Unknown_Channel_Boundary(text[4])) return(false);\n",
+              "old": "\t\tif (text[4] != '\\0' && text[4] != ' ') goto invalid;\n"
+            },
+            {
+              "start": 75182,
+              "end": 75237,
+              "text": "\t\tif (!Unknown_Channel_Boundary(text[4])) return(false);\n",
+              "old": "\t\tif (text[4] != '\\0' && text[4] != ' ') goto invalid;\n"
+            },
+            {
+              "start": 75345,
+              "end": 75400,
+              "text": "\t\tif (!Unknown_Channel_Boundary(text[4])) return(false);\n",
+              "old": "\t\tif (text[4] != '\\0' && text[4] != ' ') goto invalid;\n"
+            },
+            {
+              "start": 75508,
+              "end": 75563,
+              "text": "\t\tif (!Unknown_Channel_Boundary(text[4])) return(false);\n",
+              "old": "\t\tif (text[4] != '\\0' && text[4] != ' ') goto invalid;\n"
+            },
+            {
+              "start": 75677,
+              "end": 75732,
+              "text": "\t\tif (!Unknown_Channel_Boundary(text[4])) return(false);\n",
+              "old": "\t\tif (text[4] != '\\0' && text[4] != ' ') goto invalid;\n"
+            },
+            {
+              "start": 75844,
+              "end": 75899,
+              "text": "\t\tif (!Unknown_Channel_Boundary(text[4])) return(false);\n",
+              "old": "\t\tif (text[4] != '\\0' && text[4] != ' ') goto invalid;\n"
+            },
+            {
+              "start": 76011,
+              "end": 76066,
+              "text": "\t\tif (!Unknown_Channel_Boundary(text[4])) return(false);\n",
+              "old": "\t\tif (text[4] != '\\0' && text[4] != ' ') goto invalid;\n"
+            },
+            {
+              "start": 76180,
+              "end": 76235,
+              "text": "\t\tif (!Unknown_Channel_Boundary(text[4])) return(false);\n",
+              "old": "\t\tif (text[4] != '\\0' && text[4] != ' ') goto invalid;\n"
+            },
+            {
+              "start": 76349,
+              "end": 76404,
+              "text": "\t\tif (!Unknown_Channel_Boundary(text[4])) return(false);\n",
+              "old": "\t\tif (text[4] != '\\0' && text[4] != ' ') goto invalid;\n"
+            },
+            {
+              "start": 76635,
+              "end": 76719,
+              "text": "\t} else if (strncmp(text, \"/rad\", 4) == 0 && Unknown_Channel_Boundary(text[4])) {\n",
+              "old": "\t} else if (strncmp(text, \"/rad\", 4) == 0 && (text[4] == '\\0' || text[4] == ' ')) {\n"
+            }
+          ]
+        }
+      ],
+      "measurement": {
+        "symbol": "SpaceClientClass::Unknown_749ED0",
+        "mangled": "?Unknown_749ED0@SpaceClientClass@@QAE_NPBD@Z",
+        "address": "0x749ED0",
+        "ours": 814,
+        "client": 818,
+        "residue": 499,
+        "residue_regs": 478,
+        "residue_raw": 539,
+        "tables": [],
+        "branch": {
+          "bytes": [
+            2667,
+            2634
+          ],
+          "size": 4,
+          "target": 12
+        },
+        "class": "inline-budget",
+        "reason": "72 calls in ours, 71 in the client; called only in ours: ?assign@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAEAAV12@PBDI@Z; 2 callees only in the client: ??_G?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAEPAXI@Z",
+        "frame": [
+          "0x29c",
+          false,
+          true
+        ],
+        "frame_client": [
+          "0x29c",
+          false,
+          true
+        ],
+        "masked_sha256": "6b96accacb85ecb3276c8472cbf97d462f94e2da52e57a9f9f94bd0cd769bfda",
+        "raw_normalized_sha256": "15558c38de794b79a9481bb119e365a3025d05f58f66d78b1b9ae4a5e58c3e22",
+        "code_sha256": "1f75d5c8b568895b8e540f35cf33af1d3a0f909248dbd7fd6a6e37e9b02cf211"
+      },
+      "pair_count": 614,
+      "pairs_gained": [],
+      "pairs_lost": []
+    },
+    {
+      "name": "r10_plain_invalid_assign",
+      "classification": "changed-source-hypothesis",
+      "hypothesis": "Direct-invalid-return control outlines initial string assign and inlines W vector elements. Reduce actual literal assignment layer uniformly across13 branches; follow the new source CFG budget interaction, not isolated assignment spelling.",
+      "inputs": [
+        {
+          "path": "app/client/sclient.cpp",
+          "base_sha256": "c59b6ff420291229fc833cf0a170b44ff5a60de7c210bf29ff8222355c5da2b6",
+          "input_sha256": "e8c2d253153aa22678e1c1aed2e4a41421da0450966cfc96f8e147d8f6ef2565",
+          "edits": [
+            {
+              "start": 74301,
+              "end": 74326,
+              "text": "",
+              "old": "\tbool monitoring = true;\n"
+            },
+            {
+              "start": 74364,
+              "end": 74484,
+              "text": "\t\tif (text[4] != '\\0' && text[4] != ' ') return(false);\n\t\tif (options->Get_Bool(\"Channel_General\")) channel.assign(\"General\");\n",
+              "old": "\t\tif (text[4] != '\\0' && text[4] != ' ') goto invalid;\n\t\tif (options->Get_Bool(\"Channel_General\")) channel = \"General\";\n"
+            },
+            {
+              "start": 74529,
+              "end": 74641,
+              "text": "\t\tif (text[4] != '\\0' && text[4] != ' ') return(false);\n\t\tif (options->Get_Bool(\"Channel_OOC\")) channel.assign(\"OOC\");\n",
+              "old": "\t\tif (text[4] != '\\0' && text[4] != ' ') goto invalid;\n\t\tif (options->Get_Bool(\"Channel_OOC\")) channel = \"OOC\";\n"
+            },
+            {
+              "start": 74686,
+              "end": 74804,
+              "text": "\t\tif (text[4] != '\\0' && text[4] != ' ') return(false);\n\t\tif (options->Get_Bool(\"Channel_Market\")) channel.assign(\"Market\");\n",
+              "old": "\t\tif (text[4] != '\\0' && text[4] != ' ') goto invalid;\n\t\tif (options->Get_Bool(\"Channel_Market\")) channel = \"Market\";\n"
+            },
+            {
+              "start": 74849,
+              "end": 74972,
+              "text": "\t\tif (text[4] != '\\0' && text[4] != ' ') return(false);\n\t\tif (options->Get_Bool(\"Channel_Newbie\")) channel.assign(\"New Players\");\n",
+              "old": "\t\tif (text[4] != '\\0' && text[4] != ' ') goto invalid;\n\t\tif (options->Get_Bool(\"Channel_Newbie\")) channel = \"New Players\";\n"
+            },
+            {
+              "start": 75017,
+              "end": 75137,
+              "text": "\t\tif (text[4] != '\\0' && text[4] != ' ') return(false);\n\t\tif (options->Get_Bool(\"Channel_Jenquai\")) channel.assign(\"Jenquai\");\n",
+              "old": "\t\tif (text[4] != '\\0' && text[4] != ' ') goto invalid;\n\t\tif (options->Get_Bool(\"Channel_Jenquai\")) channel = \"Jenquai\";\n"
+            },
+            {
+              "start": 75182,
+              "end": 75300,
+              "text": "\t\tif (text[4] != '\\0' && text[4] != ' ') return(false);\n\t\tif (options->Get_Bool(\"Channel_Terran\")) channel.assign(\"Terran\");\n",
+              "old": "\t\tif (text[4] != '\\0' && text[4] != ' ') goto invalid;\n\t\tif (options->Get_Bool(\"Channel_Terran\")) channel = \"Terran\";\n"
+            },
+            {
+              "start": 75345,
+              "end": 75463,
+              "text": "\t\tif (text[4] != '\\0' && text[4] != ' ') return(false);\n\t\tif (options->Get_Bool(\"Channel_Progen\")) channel.assign(\"Progen\");\n",
+              "old": "\t\tif (text[4] != '\\0' && text[4] != ' ') goto invalid;\n\t\tif (options->Get_Bool(\"Channel_Progen\")) channel = \"Progen\";\n"
+            },
+            {
+              "start": 75508,
+              "end": 75632,
+              "text": "\t\tif (text[4] != '\\0' && text[4] != ' ') return(false);\n\t\tif (options->Get_Bool(\"Channel_Explorers\")) channel.assign(\"Explorers\");\n",
+              "old": "\t\tif (text[4] != '\\0' && text[4] != ' ') goto invalid;\n\t\tif (options->Get_Bool(\"Channel_Explorers\")) channel = \"Explorers\";\n"
+            },
+            {
+              "start": 75677,
+              "end": 75799,
+              "text": "\t\tif (text[4] != '\\0' && text[4] != ' ') return(false);\n\t\tif (options->Get_Bool(\"Channel_Traders\")) channel.assign(\"Tradesmen\");\n",
+              "old": "\t\tif (text[4] != '\\0' && text[4] != ' ') goto invalid;\n\t\tif (options->Get_Bool(\"Channel_Traders\")) channel = \"Tradesmen\";\n"
+            },
+            {
+              "start": 75844,
+              "end": 75966,
+              "text": "\t\tif (text[4] != '\\0' && text[4] != ' ') return(false);\n\t\tif (options->Get_Bool(\"Channel_Warriors\")) channel.assign(\"Warriors\");\n",
+              "old": "\t\tif (text[4] != '\\0' && text[4] != ' ') goto invalid;\n\t\tif (options->Get_Bool(\"Channel_Warriors\")) channel = \"Warriors\";\n"
+            },
+            {
+              "start": 76011,
+              "end": 76135,
+              "text": "\t\tif (text[4] != '\\0' && text[4] != ' ') return(false);\n\t\tif (options->Get_Bool(\"Channel_Sentinels\")) channel.assign(\"Sentinels\");\n",
+              "old": "\t\tif (text[4] != '\\0' && text[4] != ' ') goto invalid;\n\t\tif (options->Get_Bool(\"Channel_Sentinels\")) channel = \"Sentinels\";\n"
+            },
+            {
+              "start": 76180,
+              "end": 76304,
+              "text": "\t\tif (text[4] != '\\0' && text[4] != ' ') return(false);\n\t\tif (options->Get_Bool(\"Channel_Defenders\")) channel.assign(\"Defenders\");\n",
+              "old": "\t\tif (text[4] != '\\0' && text[4] != ' ') goto invalid;\n\t\tif (options->Get_Bool(\"Channel_Defenders\")) channel = \"Defenders\";\n"
+            },
+            {
+              "start": 76349,
+              "end": 76473,
+              "text": "\t\tif (text[4] != '\\0' && text[4] != ' ') return(false);\n\t\tif (options->Get_Bool(\"Channel_Enforcers\")) channel.assign(\"Enforcers\");\n",
+              "old": "\t\tif (text[4] != '\\0' && text[4] != ' ') goto invalid;\n\t\tif (options->Get_Bool(\"Channel_Enforcers\")) channel = \"Enforcers\";\n"
+            },
+            {
+              "start": 76608,
+              "end": 76631,
+              "text": "\t\t\treturn(true);\n",
+              "old": "\t\t\tmonitoring = false;\n"
+            },
+            {
+              "start": 76856,
+              "end": 76879,
+              "text": "\t\t\treturn(true);\n",
+              "old": "\t\t\tmonitoring = false;\n"
+            },
+            {
+              "start": 76902,
+              "end": 76934,
+              "text": "",
+              "old": "\tif (!monitoring) return(true);\n"
+            },
+            {
+              "start": 77511,
+              "end": 77511,
+              "text": "\n\n",
+              "old": ""
+            }
+          ]
+        }
+      ],
+      "measurement": {
+        "symbol": "SpaceClientClass::Unknown_749ED0",
+        "mangled": "?Unknown_749ED0@SpaceClientClass@@QAE_NPBD@Z",
+        "address": "0x749ED0",
+        "ours": 825,
+        "client": 818,
+        "residue": 133,
+        "residue_regs": 126,
+        "residue_raw": 167,
+        "tables": [],
+        "branch": {
+          "bytes": [
+            2679,
+            2634
+          ],
+          "size": 4,
+          "target": 3
+        },
+        "class": "inline-budget",
+        "reason": "69 calls in ours, 71 in the client; called only in ours: ?assign@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAEAAV12@PBDI@Z; 2 callees only in the client: ??_G?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAEPAXI@Z",
+        "frame": [
+          "0x29c",
+          false,
+          true
+        ],
+        "frame_client": [
+          "0x29c",
+          false,
+          true
+        ],
+        "masked_sha256": "98b569e1bc3f7de861f672caf752c56940e26fe1a5d52be4b8d5e2cdfb53d445",
+        "raw_normalized_sha256": "6e627a627f79881f57c895570b811a5c9be6997304e55f9e16d8044724596ef9",
+        "code_sha256": "d04b217878196d30f654c4877f81a0ce0f2d63eaec88ae49f729e8f587d6cd41"
+      },
+      "pair_count": 614,
+      "pairs_gained": [],
+      "pairs_lost": []
+    },
+    {
+      "name": "r10_plain_invalid_boundary",
+      "classification": "changed-source-hypothesis",
+      "hypothesis": "Use one real shared command-boundary predicate for all14 tests in the natural per-branch invalid-return CFG. Source expression layer preserves every character check and comparison order while testing nested inliner cost on this distinct cleanup graph.",
+      "inputs": [
+        {
+          "path": "app/client/sclient.cpp",
+          "base_sha256": "c59b6ff420291229fc833cf0a170b44ff5a60de7c210bf29ff8222355c5da2b6",
+          "input_sha256": "3d780b50ccfff35b1d2a54b9672b0c66e67c0a709c9a9ffb35cf264b24cd1f89",
+          "edits": [
+            {
+              "start": 73154,
+              "end": 73155,
+              "text": "static inline bool Unknown_Channel_Boundary(char ch) { return(ch == 0 || ch == ' '); }\n",
+              "old": "\n"
+            },
+            {
+              "start": 74301,
+              "end": 74326,
+              "text": "",
+              "old": "\tbool monitoring = true;\n"
+            },
+            {
+              "start": 74364,
+              "end": 74419,
+              "text": "\t\tif (!Unknown_Channel_Boundary(text[4])) return(false);\n",
+              "old": "\t\tif (text[4] != '\\0' && text[4] != ' ') goto invalid;\n"
+            },
+            {
+              "start": 74529,
+              "end": 74584,
+              "text": "\t\tif (!Unknown_Channel_Boundary(text[4])) return(false);\n",
+              "old": "\t\tif (text[4] != '\\0' && text[4] != ' ') goto invalid;\n"
+            },
+            {
+              "start": 74686,
+              "end": 74741,
+              "text": "\t\tif (!Unknown_Channel_Boundary(text[4])) return(false);\n",
+              "old": "\t\tif (text[4] != '\\0' && text[4] != ' ') goto invalid;\n"
+            },
+            {
+              "start": 74849,
+              "end": 74904,
+              "text": "\t\tif (!Unknown_Channel_Boundary(text[4])) return(false);\n",
+              "old": "\t\tif (text[4] != '\\0' && text[4] != ' ') goto invalid;\n"
+            },
+            {
+              "start": 75017,
+              "end": 75072,
+              "text": "\t\tif (!Unknown_Channel_Boundary(text[4])) return(false);\n",
+              "old": "\t\tif (text[4] != '\\0' && text[4] != ' ') goto invalid;\n"
+            },
+            {
+              "start": 75182,
+              "end": 75237,
+              "text": "\t\tif (!Unknown_Channel_Boundary(text[4])) return(false);\n",
+              "old": "\t\tif (text[4] != '\\0' && text[4] != ' ') goto invalid;\n"
+            },
+            {
+              "start": 75345,
+              "end": 75400,
+              "text": "\t\tif (!Unknown_Channel_Boundary(text[4])) return(false);\n",
+              "old": "\t\tif (text[4] != '\\0' && text[4] != ' ') goto invalid;\n"
+            },
+            {
+              "start": 75508,
+              "end": 75563,
+              "text": "\t\tif (!Unknown_Channel_Boundary(text[4])) return(false);\n",
+              "old": "\t\tif (text[4] != '\\0' && text[4] != ' ') goto invalid;\n"
+            },
+            {
+              "start": 75677,
+              "end": 75732,
+              "text": "\t\tif (!Unknown_Channel_Boundary(text[4])) return(false);\n",
+              "old": "\t\tif (text[4] != '\\0' && text[4] != ' ') goto invalid;\n"
+            },
+            {
+              "start": 75844,
+              "end": 75899,
+              "text": "\t\tif (!Unknown_Channel_Boundary(text[4])) return(false);\n",
+              "old": "\t\tif (text[4] != '\\0' && text[4] != ' ') goto invalid;\n"
+            },
+            {
+              "start": 76011,
+              "end": 76066,
+              "text": "\t\tif (!Unknown_Channel_Boundary(text[4])) return(false);\n",
+              "old": "\t\tif (text[4] != '\\0' && text[4] != ' ') goto invalid;\n"
+            },
+            {
+              "start": 76180,
+              "end": 76235,
+              "text": "\t\tif (!Unknown_Channel_Boundary(text[4])) return(false);\n",
+              "old": "\t\tif (text[4] != '\\0' && text[4] != ' ') goto invalid;\n"
+            },
+            {
+              "start": 76349,
+              "end": 76404,
+              "text": "\t\tif (!Unknown_Channel_Boundary(text[4])) return(false);\n",
+              "old": "\t\tif (text[4] != '\\0' && text[4] != ' ') goto invalid;\n"
+            },
+            {
+              "start": 76608,
+              "end": 76631,
+              "text": "\t\t\treturn(true);\n",
+              "old": "\t\t\tmonitoring = false;\n"
+            },
+            {
+              "start": 76635,
+              "end": 76719,
+              "text": "\t} else if (strncmp(text, \"/rad\", 4) == 0 && Unknown_Channel_Boundary(text[4])) {\n",
+              "old": "\t} else if (strncmp(text, \"/rad\", 4) == 0 && (text[4] == '\\0' || text[4] == ' ')) {\n"
+            },
+            {
+              "start": 76856,
+              "end": 76879,
+              "text": "\t\t\treturn(true);\n",
+              "old": "\t\t\tmonitoring = false;\n"
+            },
+            {
+              "start": 76902,
+              "end": 76934,
+              "text": "",
+              "old": "\tif (!monitoring) return(true);\n"
+            },
+            {
+              "start": 77511,
+              "end": 77511,
+              "text": "\n\n",
+              "old": ""
+            }
+          ]
+        }
+      ],
+      "measurement": {
+        "symbol": "SpaceClientClass::Unknown_749ED0",
+        "mangled": "?Unknown_749ED0@SpaceClientClass@@QAE_NPBD@Z",
+        "address": "0x749ED0",
+        "ours": 809,
+        "client": 818,
+        "residue": 497,
+        "residue_regs": 487,
+        "residue_raw": 566,
+        "tables": [],
+        "branch": {
+          "bytes": [
+            2653,
+            2634
+          ],
+          "size": 4,
+          "target": 13
+        },
+        "class": "inline-budget",
+        "reason": "72 calls in ours, 71 in the client; called only in ours: ?assign@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAEAAV12@PBDI@Z; 2 callees only in the client: ??_G?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAEPAXI@Z",
+        "frame": [
+          "0x29c",
+          false,
+          true
+        ],
+        "frame_client": [
+          "0x29c",
+          false,
+          true
+        ],
+        "masked_sha256": "3fcc8e92f965d63d38ac23cf1d2fa29510d2c7797b07dd99a1837679490b2ee8",
+        "raw_normalized_sha256": "51b523b24eafa06c425547b56a600dad05dfc2472e311fdd6b021ef15fdc8baa",
+        "code_sha256": "83d81cb74399fe0a5c134c99fec7d39b2c4de09d93d9539947b96db6bb06b3a4"
+      },
+      "pair_count": 614,
+      "pairs_gained": [],
+      "pairs_lost": []
+    }
+  ]
+}

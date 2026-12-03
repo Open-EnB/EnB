@@ -1,0 +1,94 @@
+{
+  "format": "claim428-source-replay-v1",
+  "base_revision": "50d8be68fc973b82d0f203d55c2e161ef3431c2c",
+  "coverage": "Actual source-only inputs and measurements. Diagnostics explicitly alter behavior or runtime calls and are never reconstruction candidates. No binary or retail listing included.",
+  "records": [
+    {
+      "name": "r60_public_length_switch",
+      "classification": "changed-source-hypothesis",
+      "hypothesis": "Owner-directed actual zero-length dispatch using repository exact610A40 single-case default-first switch precedent in workflow3.1.2. On the known plain CFG, change only B's existing read/zero test into switch(length) with default break and case0 real report/return; A remains direct. No new state variable, table, operation, literal order change, or dummy case. Actual trace shows report-tail merge credit is required, so compare owner/order rather than score alone. Distinct from prior13-way selector and boolean-validity switches; no case/label sweep.",
+      "inputs": [
+        {
+          "path": "app/client/sclient.cpp",
+          "base_sha256": "c59b6ff420291229fc833cf0a170b44ff5a60de7c210bf29ff8222355c5da2b6",
+          "input_sha256": "57a72fe9fb8808cfe34dd2a5ac18ff2e4fb6ce0cda71af5a26b031044b0dd008",
+          "edits": [
+            {
+              "start": 74301,
+              "end": 74326,
+              "text": "",
+              "old": "\tbool monitoring = true;\n"
+            },
+            {
+              "start": 76517,
+              "end": 76548,
+              "text": "\t\tswitch (channel.length()) { default: break; case 0:\n",
+              "old": "\t\tif (channel.length() == 0) {\n"
+            },
+            {
+              "start": 76608,
+              "end": 76631,
+              "text": "\t\t\treturn(true);\n",
+              "old": "\t\t\tmonitoring = false;\n"
+            },
+            {
+              "start": 76856,
+              "end": 76879,
+              "text": "\t\t\treturn(true);\n",
+              "old": "\t\t\tmonitoring = false;\n"
+            },
+            {
+              "start": 76902,
+              "end": 76934,
+              "text": "",
+              "old": "\tif (!monitoring) return(true);\n"
+            },
+            {
+              "start": 77511,
+              "end": 77511,
+              "text": "\n\n",
+              "old": ""
+            }
+          ]
+        }
+      ],
+      "measurement": {
+        "symbol": "SpaceClientClass::Unknown_749ED0",
+        "mangled": "?Unknown_749ED0@SpaceClientClass@@QAE_NPBD@Z",
+        "address": "0x749ED0",
+        "ours": 818,
+        "client": 818,
+        "residue": 14,
+        "residue_regs": 14,
+        "residue_raw": 14,
+        "tables": [],
+        "branch": {
+          "bytes": [
+            2637,
+            2634
+          ],
+          "size": 3,
+          "target": 1
+        },
+        "class": "order-only",
+        "reason": "the same 818 instructions, registers included, in another order",
+        "frame": [
+          "0x29c",
+          false,
+          true
+        ],
+        "frame_client": [
+          "0x29c",
+          false,
+          true
+        ],
+        "masked_sha256": "f8bea2b0f4d9b8b4e78e1554c0ed9f258dfb9c8dca06875d65d15ff7a0c598a7",
+        "raw_normalized_sha256": "5972a2d0be6a9b76e546db528345e944c877d10d99d19b43968cd2f1beebfb26",
+        "code_sha256": "9790ef2a4b7c6a0b0a7ca0478049c3c7407787acfdb4fd10f906a50cc0f5541d"
+      },
+      "pair_count": 614,
+      "pairs_gained": [],
+      "pairs_lost": []
+    }
+  ]
+}

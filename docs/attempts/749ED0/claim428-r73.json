@@ -1,0 +1,64 @@
+{
+  "format": "claim428-source-replay-v1",
+  "base_revision": "50d8be68fc973b82d0f203d55c2e161ef3431c2c",
+  "coverage": "Actual source-only inputs and measurements. Diagnostics explicitly alter behavior or runtime calls and are never reconstruction candidates. No binary or retail listing included.",
+  "records": [
+    {
+      "name": "r73_const_trim_value_result",
+      "classification": "changed-source-hypothesis",
+      "hypothesis": "Weak signature-identity diagnostic on the existing exact static trim helper: const std::string value return versus inferred nonconst value return, with actual helper body and every caller unchanged. symbols.json marks its source as named; native hidden-result ABI alone does not establish top-level cv. The byte-identical shared String_Trim and all current header conventions use nonconst value returns, which is explicit counterevidence; no original const API or missing prerequisite is claimed. This changes the actual returned temporary type at message initialization rather than r4 const qualification of the owned local or an added reference. Require no extra helper copy/refcount/destructor/EH and actual renamed-callee graph proof for any favorable result. No held caller source is edited or pursued and no qualifier/type sweep follows.",
+      "inputs": [
+        {
+          "path": "app/client/sclient.cpp",
+          "base_sha256": "c59b6ff420291229fc833cf0a170b44ff5a60de7c210bf29ff8222355c5da2b6",
+          "input_sha256": "477e04256103440098e34bd85c68de5bf161abd0928118a6af606be917f422be",
+          "edits": [
+            {
+              "start": 5643,
+              "end": 5697,
+              "text": "static const std::string Unknown_73FEF0(const char *text) {\n",
+              "old": "static std::string Unknown_73FEF0(const char *text) {\n"
+            }
+          ]
+        }
+      ],
+      "measurement": {
+        "symbol": "SpaceClientClass::Unknown_749ED0",
+        "mangled": "?Unknown_749ED0@SpaceClientClass@@QAE_NPBD@Z",
+        "address": "0x749ED0",
+        "ours": 822,
+        "client": 818,
+        "residue": 4,
+        "residue_regs": 4,
+        "residue_raw": 5,
+        "tables": [],
+        "branch": {
+          "bytes": [
+            2656,
+            2634
+          ],
+          "size": 0,
+          "target": 1
+        },
+        "class": "shape",
+        "reason": "the same callees, 72 calls in ours and 71 in the client: a merged or split tail (return forms, workflow.md 3.1)",
+        "frame": [
+          "0x29c",
+          false,
+          true
+        ],
+        "frame_client": [
+          "0x29c",
+          false,
+          true
+        ],
+        "masked_sha256": "f3ea4319bfec391c69bacde3d3e2838c5cb34aa7006aa7eff3007c5fd1d56891",
+        "raw_normalized_sha256": "9f35e8d500461a3e99e086518acec656e815822bbb8d40b1b29d228178c24cb0",
+        "code_sha256": "97dd958bbe7715f9fa72193e405f9fdbbb2a6a13988456f3a40b964e0df4ba04"
+      },
+      "pair_count": 614,
+      "pairs_gained": [],
+      "pairs_lost": []
+    }
+  ]
+}

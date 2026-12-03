@@ -1,0 +1,70 @@
+{
+  "format": "claim428-source-replay-v1",
+  "base_revision": "50d8be68fc973b82d0f203d55c2e161ef3431c2c",
+  "coverage": "Actual source-only inputs and measurements. Diagnostics explicitly alter behavior or runtime calls and are never reconstruction candidates. No binary or retail listing included.",
+  "records": [
+    {
+      "name": "r49_private_condition_local_receiver",
+      "classification": "changed-source-hypothesis",
+      "hypothesis": "Causal control for r48: preserve the same actual condition full-expression temporary lifetime, but name the existing channel receiver through comma sequencing instead of using out-of-line assign returned EAX. r48 loads [eax+8], saves the boolean across temporary destruction and leaves W private. Isolate returned-reference identity from lifetime ordering; no added work/object/helper. Reject if the pure length evaluation remains before temporary cleanup or any other retail operation differs.",
+      "inputs": [
+        {
+          "path": "app/client/sclient.cpp",
+          "base_sha256": "c59b6ff420291229fc833cf0a170b44ff5a60de7c210bf29ff8222355c5da2b6",
+          "input_sha256": "49dd8931c17ae707093e60a148dd6fa5bf021325f0fd52d91555a6ac8b9d0d58",
+          "edits": [
+            {
+              "start": 76719,
+              "end": 76791,
+              "text": "\t\tif ((channel = ChatPanel->Unknown_5682C0(), channel.length()) == 0) {\n",
+              "old": "\t\tchannel = ChatPanel->Unknown_5682C0();\n\t\tif (channel.length() == 0) {\n"
+            },
+            {
+              "start": 77511,
+              "end": 77511,
+              "text": "\n",
+              "old": ""
+            }
+          ]
+        }
+      ],
+      "measurement": {
+        "symbol": "SpaceClientClass::Unknown_749ED0",
+        "mangled": "?Unknown_749ED0@SpaceClientClass@@QAE_NPBD@Z",
+        "address": "0x749ED0",
+        "ours": 824,
+        "client": 818,
+        "residue": 10,
+        "residue_regs": 9,
+        "residue_raw": 11,
+        "tables": [],
+        "branch": {
+          "bytes": [
+            2661,
+            2634
+          ],
+          "size": 0,
+          "target": 1
+        },
+        "class": "shape",
+        "reason": "the same callees, 72 calls in ours and 71 in the client: a merged or split tail (return forms, workflow.md 3.1)",
+        "frame": [
+          "0x29c",
+          false,
+          true
+        ],
+        "frame_client": [
+          "0x29c",
+          false,
+          true
+        ],
+        "masked_sha256": "299eb5b823f5b0547099e25f1afad937d0abda1f54d8913c4d08214c1975423c",
+        "raw_normalized_sha256": "56b7ef352472752c95e463fd3d813cc8a76d7c7686875a778c0d9e057d0e07d9",
+        "code_sha256": "c4be76287700f593cbd9c82a4d782b0dd16c41116d25352ebef373205a2e57cd"
+      },
+      "pair_count": 614,
+      "pairs_gained": [],
+      "pairs_lost": []
+    }
+  ]
+}

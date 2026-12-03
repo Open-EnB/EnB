@@ -1,0 +1,94 @@
+{
+  "format": "claim428-source-replay-v1",
+  "base_revision": "50d8be68fc973b82d0f203d55c2e161ef3431c2c",
+  "coverage": "Actual source-only inputs and measurements. Diagnostics explicitly alter behavior or runtime calls and are never reconstruction candidates. No binary or retail listing included.",
+  "records": [
+    {
+      "name": "r38_empty_channel_report_unit",
+      "classification": "changed-source-hypothesis",
+      "hypothesis": "Factor the complete actual empty-channel check/report operation into one small inline unit with a used handled result and the existing channel const reference. Earlier report-only helper collapsed, while the much broader public/private resolver outlined payload work. This intermediate real operation adds conditional-return ownership at each inlined call while preserving literal first use, length checks and reports. It targets the observed frontend cleanup-owner distinction; no helper-depth/parameter sweep, extra state, copy or dummy work.",
+      "inputs": [
+        {
+          "path": "app/client/sclient.cpp",
+          "base_sha256": "c59b6ff420291229fc833cf0a170b44ff5a60de7c210bf29ff8222355c5da2b6",
+          "input_sha256": "944bb7095dd78e217feba50c9eebb4790385c07b48d0d908ae883294be485887",
+          "edits": [
+            {
+              "start": 73154,
+              "end": 73155,
+              "text": "static inline bool Unknown_Report_Empty_Channel(SpaceClientClass *client, const std::string &channel, char *notice) { if (channel.length() == 0) { client->Unknown_74D990(0x11, notice, 0); return(true); } return(false); }\n",
+              "old": "\n"
+            },
+            {
+              "start": 74301,
+              "end": 74326,
+              "text": "",
+              "old": "\tbool monitoring = true;\n"
+            },
+            {
+              "start": 76517,
+              "end": 76635,
+              "text": "\t\tif (Unknown_Report_Empty_Channel(this, channel, \"Not monitoring that channel.\")) return(true);\n",
+              "old": "\t\tif (channel.length() == 0) {\n\t\t\tUnknown_74D990(0x11, \"Not monitoring that channel.\", 0);\n\t\t\tmonitoring = false;\n\t\t}\n"
+            },
+            {
+              "start": 76760,
+              "end": 76883,
+              "text": "\t\tif (Unknown_Report_Empty_Channel(this, channel, \"Not monitoring a private channel.\")) return(true);\n",
+              "old": "\t\tif (channel.length() == 0) {\n\t\t\tUnknown_74D990(0x11, \"Not monitoring a private channel.\", 0);\n\t\t\tmonitoring = false;\n\t\t}\n"
+            },
+            {
+              "start": 76902,
+              "end": 76934,
+              "text": "",
+              "old": "\tif (!monitoring) return(true);\n"
+            },
+            {
+              "start": 77511,
+              "end": 77511,
+              "text": "\n\n\n\n\n\n\n\n",
+              "old": ""
+            }
+          ]
+        }
+      ],
+      "measurement": {
+        "symbol": "SpaceClientClass::Unknown_749ED0",
+        "mangled": "?Unknown_749ED0@SpaceClientClass@@QAE_NPBD@Z",
+        "address": "0x749ED0",
+        "ours": 772,
+        "client": 818,
+        "residue": 72,
+        "residue_regs": 62,
+        "residue_raw": 103,
+        "tables": [],
+        "branch": {
+          "bytes": [
+            2478,
+            2634
+          ],
+          "size": 3,
+          "target": 1
+        },
+        "class": "shape",
+        "reason": "the same callees, 69 calls in ours and 71 in the client: a merged or split tail (return forms, workflow.md 3.1)",
+        "frame": [
+          "0x29c",
+          false,
+          true
+        ],
+        "frame_client": [
+          "0x29c",
+          false,
+          true
+        ],
+        "masked_sha256": "b80490c6f91341485e7b13460a726aa48932b655ffbefd735e7c7c86bd78c46e",
+        "raw_normalized_sha256": "4b65776d94b62ad041c3be277f3b2ba36a1647d72091d09203d778860c6ce5ea",
+        "code_sha256": "f2de341ee081ac3f7948f272cf48b807291248765578bf5f2e44d1663f8ccd3a"
+      },
+      "pair_count": 614,
+      "pairs_gained": [],
+      "pairs_lost": []
+    }
+  ]
+}

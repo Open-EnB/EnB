@@ -1,0 +1,55 @@
+{
+  "format": "claim428-source-context-replay-v1",
+  "classification": "NON-CANDIDATE whole-TU population diagnostic",
+  "base_revision": "50d8be68fc973b82d0f203d55c2e161ef3431c2c",
+  "path": "app/client/sclient.cpp",
+  "base_sha256": "c59b6ff420291229fc833cf0a170b44ff5a60de7c210bf29ff8222355c5da2b6",
+  "input_sha256": "6f1e844d91c4dd7628f60f4a24b98c1250bf8e2ee36e280eed6a76ceaf4996e4",
+  "operation_definition": "For each listed original source span, replace every non-newline character with one space; preserve newline characters. Spans do not overlap and lengths do not change. Reverse by restoring each span from the stated git base blob after checking its SHA256. No held method is reimplemented.",
+  "name": "omit_only_tell",
+  "hypothesis": "Remove complete unrelated class-method definitions to isolate source-population influence on target IR. Preserve all headers, globals, helper definitions, pragmas and physical lines, and preserve the entire claimed target. Removed functions are absent, not rebuilt implementations. This deliberately incomplete TU is never a reconstruction candidate.",
+  "operations": [
+    {
+      "operation": "blank_span_preserving_physical_lines_and_length",
+      "start": 70590,
+      "end": 71999,
+      "old_span_sha256": "0122dfe867df4222ae562b69e789d9434a9792ad73c98fc9abc66a3b13c8f1ec",
+      "method": "Unknown_749590"
+    }
+  ],
+  "forward_and_reverse_replay_verified": true,
+  "measurement": {
+    "symbol": "SpaceClientClass::Unknown_749ED0",
+    "mangled": "?Unknown_749ED0@SpaceClientClass@@QAE_NPBD@Z",
+    "address": "0x749ED0",
+    "ours": 850,
+    "client": 818,
+    "residue": 183,
+    "residue_regs": 135,
+    "residue_raw": 244,
+    "tables": [],
+    "branch": {
+      "bytes": [
+        2751,
+        2634
+      ],
+      "size": 1,
+      "target": 3
+    },
+    "class": "literal",
+    "reason": "an immediate differs: ours `mov byte ptr [esp + 0x2c0], 8`, client `mov byte ptr [esp + 0x2c0], 4`",
+    "frame": [
+      "0x29c",
+      false,
+      true
+    ],
+    "frame_client": [
+      "0x29c",
+      false,
+      true
+    ],
+    "masked_sha256": "1d8695e5b25e448318970006b622801b77eb7370a4681acf24893f16a45959f2",
+    "raw_normalized_sha256": "9fbc4d7956d39a23436af7ed85bbdcddd5fe3a6099a6d0e0ee7268490995f0d7",
+    "code_sha256": "fa38526e9367044f5fce1379a3fd8eee8ec59821c0f0388986984eb40654fbe5"
+  }
+}

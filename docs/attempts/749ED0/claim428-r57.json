@@ -1,0 +1,148 @@
+{
+  "format": "claim428-source-replay-v1",
+  "base_revision": "50d8be68fc973b82d0f203d55c2e161ef3431c2c",
+  "coverage": "Actual source-only inputs and measurements. Diagnostics explicitly alter behavior or runtime calls and are never reconstruction candidates. No binary or retail listing included.",
+  "records": [
+    {
+      "name": "r57_assign_message_setter",
+      "classification": "changed-source-hypothesis",
+      "hypothesis": "Controlled interaction from actual r56 output and compiler trace: native literal assign(ptr) removes real wrappers but wrongly inlines final _Eos, while its cleanup remains private. Combine that known reduction with the r17 real message-field copy unit at the exact changed nested-operation boundary. This helper does only the existing required copy, introduces no object/state/callback, and has no claimed original API provenance. Require restored final-copy calls and all body/slot/reference/EH evidence before any candidate; no helper-depth or per-site sweep and no synthetic cost credit.",
+      "inputs": [
+        {
+          "path": "app/client/sclient.cpp",
+          "base_sha256": "c59b6ff420291229fc833cf0a170b44ff5a60de7c210bf29ff8222355c5da2b6",
+          "input_sha256": "3ea8a82d1076b84e079892d4439899a64d6fb36765b4116ec8d539c57292d106",
+          "edits": [
+            {
+              "start": 73154,
+              "end": 73155,
+              "text": "static inline void Unknown_Set_Chat_Message(ClientChatRequestPacketClass &packet, const std::string &message) { packet.Unknown34 = message; }\n",
+              "old": "\n"
+            },
+            {
+              "start": 74419,
+              "end": 74484,
+              "text": "\t\tif (options->Get_Bool(\"Channel_General\")) channel.assign(\"General\");\n",
+              "old": "\t\tif (options->Get_Bool(\"Channel_General\")) channel = \"General\";\n"
+            },
+            {
+              "start": 74584,
+              "end": 74641,
+              "text": "\t\tif (options->Get_Bool(\"Channel_OOC\")) channel.assign(\"OOC\");\n",
+              "old": "\t\tif (options->Get_Bool(\"Channel_OOC\")) channel = \"OOC\";\n"
+            },
+            {
+              "start": 74741,
+              "end": 74804,
+              "text": "\t\tif (options->Get_Bool(\"Channel_Market\")) channel.assign(\"Market\");\n",
+              "old": "\t\tif (options->Get_Bool(\"Channel_Market\")) channel = \"Market\";\n"
+            },
+            {
+              "start": 74904,
+              "end": 74972,
+              "text": "\t\tif (options->Get_Bool(\"Channel_Newbie\")) channel.assign(\"New Players\");\n",
+              "old": "\t\tif (options->Get_Bool(\"Channel_Newbie\")) channel = \"New Players\";\n"
+            },
+            {
+              "start": 75072,
+              "end": 75137,
+              "text": "\t\tif (options->Get_Bool(\"Channel_Jenquai\")) channel.assign(\"Jenquai\");\n",
+              "old": "\t\tif (options->Get_Bool(\"Channel_Jenquai\")) channel = \"Jenquai\";\n"
+            },
+            {
+              "start": 75237,
+              "end": 75300,
+              "text": "\t\tif (options->Get_Bool(\"Channel_Terran\")) channel.assign(\"Terran\");\n",
+              "old": "\t\tif (options->Get_Bool(\"Channel_Terran\")) channel = \"Terran\";\n"
+            },
+            {
+              "start": 75400,
+              "end": 75463,
+              "text": "\t\tif (options->Get_Bool(\"Channel_Progen\")) channel.assign(\"Progen\");\n",
+              "old": "\t\tif (options->Get_Bool(\"Channel_Progen\")) channel = \"Progen\";\n"
+            },
+            {
+              "start": 75563,
+              "end": 75632,
+              "text": "\t\tif (options->Get_Bool(\"Channel_Explorers\")) channel.assign(\"Explorers\");\n",
+              "old": "\t\tif (options->Get_Bool(\"Channel_Explorers\")) channel = \"Explorers\";\n"
+            },
+            {
+              "start": 75732,
+              "end": 75799,
+              "text": "\t\tif (options->Get_Bool(\"Channel_Traders\")) channel.assign(\"Tradesmen\");\n",
+              "old": "\t\tif (options->Get_Bool(\"Channel_Traders\")) channel = \"Tradesmen\";\n"
+            },
+            {
+              "start": 75899,
+              "end": 75966,
+              "text": "\t\tif (options->Get_Bool(\"Channel_Warriors\")) channel.assign(\"Warriors\");\n",
+              "old": "\t\tif (options->Get_Bool(\"Channel_Warriors\")) channel = \"Warriors\";\n"
+            },
+            {
+              "start": 76066,
+              "end": 76135,
+              "text": "\t\tif (options->Get_Bool(\"Channel_Sentinels\")) channel.assign(\"Sentinels\");\n",
+              "old": "\t\tif (options->Get_Bool(\"Channel_Sentinels\")) channel = \"Sentinels\";\n"
+            },
+            {
+              "start": 76235,
+              "end": 76304,
+              "text": "\t\tif (options->Get_Bool(\"Channel_Defenders\")) channel.assign(\"Defenders\");\n",
+              "old": "\t\tif (options->Get_Bool(\"Channel_Defenders\")) channel = \"Defenders\";\n"
+            },
+            {
+              "start": 76404,
+              "end": 76473,
+              "text": "\t\tif (options->Get_Bool(\"Channel_Enforcers\")) channel.assign(\"Enforcers\");\n",
+              "old": "\t\tif (options->Get_Bool(\"Channel_Enforcers\")) channel = \"Enforcers\";\n"
+            },
+            {
+              "start": 77444,
+              "end": 77473,
+              "text": "\tUnknown_Set_Chat_Message(packet, message);\n",
+              "old": "\tpacket.Unknown34 = message;\n"
+            }
+          ]
+        }
+      ],
+      "measurement": {
+        "symbol": "SpaceClientClass::Unknown_749ED0",
+        "mangled": "?Unknown_749ED0@SpaceClientClass@@QAE_NPBD@Z",
+        "address": "0x749ED0",
+        "ours": 822,
+        "client": 818,
+        "residue": 14,
+        "residue_regs": 10,
+        "residue_raw": 12,
+        "tables": [],
+        "branch": {
+          "bytes": [
+            2661,
+            2634
+          ],
+          "size": 0,
+          "target": 1
+        },
+        "class": "shape",
+        "reason": "14 masked rows differ; no simpler class fits",
+        "frame": [
+          "0x29c",
+          false,
+          true
+        ],
+        "frame_client": [
+          "0x29c",
+          false,
+          true
+        ],
+        "masked_sha256": "f9d0e71c3a91793b6f9ec8c558ddaadeb51e0d42122168ba06143843d5f35579",
+        "raw_normalized_sha256": "a160a6828ea7132e890674a526f0800a642b6cf1dba42ecf6c30a5974003a8c3",
+        "code_sha256": "f469b7d2d25ebc01c696acf540a876496add177a9f437119bc781161110e6f5a"
+      },
+      "pair_count": 614,
+      "pairs_gained": [],
+      "pairs_lost": []
+    }
+  ]
+}

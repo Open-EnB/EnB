@@ -1,0 +1,70 @@
+{
+  "format": "claim428-source-replay-v1",
+  "base_revision": "50d8be68fc973b82d0f203d55c2e161ef3431c2c",
+  "coverage": "Actual source-only inputs and measurements. Diagnostics explicitly alter behavior or runtime calls and are never reconstruction candidates. No binary or retail listing included.",
+  "records": [
+    {
+      "name": "r55_message_send_owner",
+      "classification": "changed-source-hypothesis",
+      "hypothesis": "Actual runtime observation proves W/A cleanup nodes equal but incoming-branch profitability rejects at total20 before costing the call. Test one meaningful whole tokenize/validate/trim/packet/send unit owning its actual buffer/words/message/packet while the caller owns channel and consumes its handled result. This can form the outer exit before late merging. No new objects, copies, NRVO, forced inline or invented type; reject any outlined helper, altered expansion, references, slots or EH. Distinct from r53 caller-owned words and r29 packet-only helper.",
+      "inputs": [
+        {
+          "path": "app/client/sclient.cpp",
+          "base_sha256": "c59b6ff420291229fc833cf0a170b44ff5a60de7c210bf29ff8222355c5da2b6",
+          "input_sha256": "e810d1e999b975306a468ffa136708c8c16e53dd4369adeb3878b3b63dc4b647",
+          "edits": [
+            {
+              "start": 73154,
+              "end": 73155,
+              "text": "static inline bool Unknown_Send_Channel_Message(SpaceClientClass *client, const char *text, const std::string &channel) { char buffer[512]; Safe_Strncpy(buffer, 512, text); std::vector<std::string> words; Unknown_740050(buffer, \" \", 2, words); if (words.size() != 2) { client->Unknown_74D990(0x11, \"No message to send.\", 0); return(true); } std::string message = Unknown_73FEF0(words[1].c_str()); if (message.length() == 0) { client->Unknown_74D990(0x11, \"No message to send.\", 0); return(true); } ClientChatRequestPacketClass packet(0, client->Get_Unknown1138()); packet.Unknown24 = channel; packet.Unknown34 = message; client->Send_Packet(&packet); return(true); }\n",
+              "old": "\n"
+            },
+            {
+              "start": 76978,
+              "end": 77511,
+              "text": "\treturn(Unknown_Send_Channel_Message(this, text, channel));\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n",
+              "old": "\tchar buffer[512];\n\tSafe_Strncpy(buffer, 512, text);\n\tstd::vector<std::string> words;\n\tUnknown_740050(buffer, \" \", 2, words);\n\tif (words.size() != 2) {\n\t\tUnknown_74D990(0x11, \"No message to send.\", 0);\n\t\treturn(true);\n\t}\n\tstd::string message = Unknown_73FEF0(words[1].c_str());\n\tif (message.length() == 0) {\n\t\tUnknown_74D990(0x11, \"No message to send.\", 0);\n\t\treturn(true);\n\t}\n\tClientChatRequestPacketClass packet(0, Get_Unknown1138());\n\tpacket.Unknown24 = channel;\n\tpacket.Unknown34 = message;\n\tSend_Packet(&packet);\n\treturn(true);\n"
+            }
+          ]
+        }
+      ],
+      "measurement": {
+        "symbol": "SpaceClientClass::Unknown_749ED0",
+        "mangled": "?Unknown_749ED0@SpaceClientClass@@QAE_NPBD@Z",
+        "address": "0x749ED0",
+        "ours": 676,
+        "client": 818,
+        "residue": 422,
+        "residue_regs": 644,
+        "residue_raw": 448,
+        "tables": [],
+        "branch": {
+          "bytes": [
+            2181,
+            2634
+          ],
+          "size": 5,
+          "target": 8
+        },
+        "class": "inline-budget",
+        "reason": "61 calls in ours, 71 in the client; called only in ours: ??1?$vector@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V?$allocator@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@@std@@QAE@XZ; 3 callees only in the client: ??_G?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAEPAXI@Z, ?_Eos@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@AAEXI@Z",
+        "frame": [
+          "0x28c",
+          false,
+          true
+        ],
+        "frame_client": [
+          "0x29c",
+          false,
+          true
+        ],
+        "masked_sha256": "a2340d4ca12e92061180203844296b6244e35ea1998d4ceb1550abc6bce5c142",
+        "raw_normalized_sha256": "cc450e49540bf7013c8a8ee6c2b0e409f16fde0d593b3c998d7d8aca63c43062",
+        "code_sha256": "2e27d3ff759d773d10636e2714f5bb4e8f29fc68f7609bda3c190113ba7608cd"
+      },
+      "pair_count": 614,
+      "pairs_gained": [],
+      "pairs_lost": []
+    }
+  ]
+}

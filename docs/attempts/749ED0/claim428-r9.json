@@ -1,0 +1,295 @@
+{
+  "format": "claim428-source-replay-v1",
+  "base_revision": "50d8be68fc973b82d0f203d55c2e161ef3431c2c",
+  "coverage": "Actual source-only inputs and measurements. Diagnostics explicitly alter behavior or runtime calls and are never reconstruction candidates. No binary or retail listing included.",
+  "records": [
+    {
+      "name": "r9_monitor_direct_invalid",
+      "classification": "changed-source-hypothesis",
+      "hypothesis": "Reassess original reconstruction choice: direct per-branch invalid returns are natural parser source. Historical FB3 reports correct B-to-A ownership but W first-inline boundary wrong. Fresh control on current master to inspect coupled cleanup/inliner graph before choosing any further layer changes.",
+      "inputs": [
+        {
+          "path": "app/client/sclient.cpp",
+          "base_sha256": "c59b6ff420291229fc833cf0a170b44ff5a60de7c210bf29ff8222355c5da2b6",
+          "input_sha256": "4c1ac69fe9e5365ef7abbb7476117175ad2ca9bce7b35803ce95763c99c89585",
+          "edits": [
+            {
+              "start": 74364,
+              "end": 74419,
+              "text": "\t\tif (text[4] != '\\0' && text[4] != ' ') return(false);\n",
+              "old": "\t\tif (text[4] != '\\0' && text[4] != ' ') goto invalid;\n"
+            },
+            {
+              "start": 74529,
+              "end": 74584,
+              "text": "\t\tif (text[4] != '\\0' && text[4] != ' ') return(false);\n",
+              "old": "\t\tif (text[4] != '\\0' && text[4] != ' ') goto invalid;\n"
+            },
+            {
+              "start": 74686,
+              "end": 74741,
+              "text": "\t\tif (text[4] != '\\0' && text[4] != ' ') return(false);\n",
+              "old": "\t\tif (text[4] != '\\0' && text[4] != ' ') goto invalid;\n"
+            },
+            {
+              "start": 74849,
+              "end": 74904,
+              "text": "\t\tif (text[4] != '\\0' && text[4] != ' ') return(false);\n",
+              "old": "\t\tif (text[4] != '\\0' && text[4] != ' ') goto invalid;\n"
+            },
+            {
+              "start": 75017,
+              "end": 75072,
+              "text": "\t\tif (text[4] != '\\0' && text[4] != ' ') return(false);\n",
+              "old": "\t\tif (text[4] != '\\0' && text[4] != ' ') goto invalid;\n"
+            },
+            {
+              "start": 75182,
+              "end": 75237,
+              "text": "\t\tif (text[4] != '\\0' && text[4] != ' ') return(false);\n",
+              "old": "\t\tif (text[4] != '\\0' && text[4] != ' ') goto invalid;\n"
+            },
+            {
+              "start": 75345,
+              "end": 75400,
+              "text": "\t\tif (text[4] != '\\0' && text[4] != ' ') return(false);\n",
+              "old": "\t\tif (text[4] != '\\0' && text[4] != ' ') goto invalid;\n"
+            },
+            {
+              "start": 75508,
+              "end": 75563,
+              "text": "\t\tif (text[4] != '\\0' && text[4] != ' ') return(false);\n",
+              "old": "\t\tif (text[4] != '\\0' && text[4] != ' ') goto invalid;\n"
+            },
+            {
+              "start": 75677,
+              "end": 75732,
+              "text": "\t\tif (text[4] != '\\0' && text[4] != ' ') return(false);\n",
+              "old": "\t\tif (text[4] != '\\0' && text[4] != ' ') goto invalid;\n"
+            },
+            {
+              "start": 75844,
+              "end": 75899,
+              "text": "\t\tif (text[4] != '\\0' && text[4] != ' ') return(false);\n",
+              "old": "\t\tif (text[4] != '\\0' && text[4] != ' ') goto invalid;\n"
+            },
+            {
+              "start": 76011,
+              "end": 76066,
+              "text": "\t\tif (text[4] != '\\0' && text[4] != ' ') return(false);\n",
+              "old": "\t\tif (text[4] != '\\0' && text[4] != ' ') goto invalid;\n"
+            },
+            {
+              "start": 76180,
+              "end": 76235,
+              "text": "\t\tif (text[4] != '\\0' && text[4] != ' ') return(false);\n",
+              "old": "\t\tif (text[4] != '\\0' && text[4] != ' ') goto invalid;\n"
+            },
+            {
+              "start": 76349,
+              "end": 76404,
+              "text": "\t\tif (text[4] != '\\0' && text[4] != ' ') return(false);\n",
+              "old": "\t\tif (text[4] != '\\0' && text[4] != ' ') goto invalid;\n"
+            }
+          ]
+        }
+      ],
+      "measurement": {
+        "symbol": "SpaceClientClass::Unknown_749ED0",
+        "mangled": "?Unknown_749ED0@SpaceClientClass@@QAE_NPBD@Z",
+        "address": "0x749ED0",
+        "ours": 808,
+        "client": 818,
+        "residue": 96,
+        "residue_regs": 90,
+        "residue_raw": 134,
+        "tables": [],
+        "branch": {
+          "bytes": [
+            2646,
+            2634
+          ],
+          "size": 4,
+          "target": 3
+        },
+        "class": "inline-budget",
+        "reason": "69 calls in ours, 71 in the client; called only in ours: ?assign@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAEAAV12@PBDI@Z; 2 callees only in the client: ??_G?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAEPAXI@Z",
+        "frame": [
+          "0x29c",
+          false,
+          true
+        ],
+        "frame_client": [
+          "0x29c",
+          false,
+          true
+        ],
+        "masked_sha256": "85e4b2a9db2a7d431ab367c57f6ca3c0811d0f1f072dd09c439d851f5d52657c",
+        "raw_normalized_sha256": "048938b2a0e2865f97b5eeb45fbbcfa6095fdb0e3b5b3a22ece14ecca9914cf4",
+        "code_sha256": "d02f479494b98a51e73b9359586c772c85abe9cb0a5955e6c6c22239434fc268"
+      },
+      "pair_count": 614,
+      "pairs_gained": [],
+      "pairs_lost": []
+    },
+    {
+      "name": "r9_plain_direct_invalid",
+      "classification": "changed-source-hypothesis",
+      "hypothesis": "Reassess original reconstruction choice: direct per-branch invalid returns are natural parser source. Historical FB3 reports correct B-to-A ownership but W first-inline boundary wrong. Fresh control on current master to inspect coupled cleanup/inliner graph before choosing any further layer changes.",
+      "inputs": [
+        {
+          "path": "app/client/sclient.cpp",
+          "base_sha256": "c59b6ff420291229fc833cf0a170b44ff5a60de7c210bf29ff8222355c5da2b6",
+          "input_sha256": "9be92b1c048f4d07e364759bfc431818c46ea2bc6afb81697598a3a3bcc464cc",
+          "edits": [
+            {
+              "start": 74301,
+              "end": 74326,
+              "text": "",
+              "old": "\tbool monitoring = true;\n"
+            },
+            {
+              "start": 74364,
+              "end": 74419,
+              "text": "\t\tif (text[4] != '\\0' && text[4] != ' ') return(false);\n",
+              "old": "\t\tif (text[4] != '\\0' && text[4] != ' ') goto invalid;\n"
+            },
+            {
+              "start": 74529,
+              "end": 74584,
+              "text": "\t\tif (text[4] != '\\0' && text[4] != ' ') return(false);\n",
+              "old": "\t\tif (text[4] != '\\0' && text[4] != ' ') goto invalid;\n"
+            },
+            {
+              "start": 74686,
+              "end": 74741,
+              "text": "\t\tif (text[4] != '\\0' && text[4] != ' ') return(false);\n",
+              "old": "\t\tif (text[4] != '\\0' && text[4] != ' ') goto invalid;\n"
+            },
+            {
+              "start": 74849,
+              "end": 74904,
+              "text": "\t\tif (text[4] != '\\0' && text[4] != ' ') return(false);\n",
+              "old": "\t\tif (text[4] != '\\0' && text[4] != ' ') goto invalid;\n"
+            },
+            {
+              "start": 75017,
+              "end": 75072,
+              "text": "\t\tif (text[4] != '\\0' && text[4] != ' ') return(false);\n",
+              "old": "\t\tif (text[4] != '\\0' && text[4] != ' ') goto invalid;\n"
+            },
+            {
+              "start": 75182,
+              "end": 75237,
+              "text": "\t\tif (text[4] != '\\0' && text[4] != ' ') return(false);\n",
+              "old": "\t\tif (text[4] != '\\0' && text[4] != ' ') goto invalid;\n"
+            },
+            {
+              "start": 75345,
+              "end": 75400,
+              "text": "\t\tif (text[4] != '\\0' && text[4] != ' ') return(false);\n",
+              "old": "\t\tif (text[4] != '\\0' && text[4] != ' ') goto invalid;\n"
+            },
+            {
+              "start": 75508,
+              "end": 75563,
+              "text": "\t\tif (text[4] != '\\0' && text[4] != ' ') return(false);\n",
+              "old": "\t\tif (text[4] != '\\0' && text[4] != ' ') goto invalid;\n"
+            },
+            {
+              "start": 75677,
+              "end": 75732,
+              "text": "\t\tif (text[4] != '\\0' && text[4] != ' ') return(false);\n",
+              "old": "\t\tif (text[4] != '\\0' && text[4] != ' ') goto invalid;\n"
+            },
+            {
+              "start": 75844,
+              "end": 75899,
+              "text": "\t\tif (text[4] != '\\0' && text[4] != ' ') return(false);\n",
+              "old": "\t\tif (text[4] != '\\0' && text[4] != ' ') goto invalid;\n"
+            },
+            {
+              "start": 76011,
+              "end": 76066,
+              "text": "\t\tif (text[4] != '\\0' && text[4] != ' ') return(false);\n",
+              "old": "\t\tif (text[4] != '\\0' && text[4] != ' ') goto invalid;\n"
+            },
+            {
+              "start": 76180,
+              "end": 76235,
+              "text": "\t\tif (text[4] != '\\0' && text[4] != ' ') return(false);\n",
+              "old": "\t\tif (text[4] != '\\0' && text[4] != ' ') goto invalid;\n"
+            },
+            {
+              "start": 76349,
+              "end": 76404,
+              "text": "\t\tif (text[4] != '\\0' && text[4] != ' ') return(false);\n",
+              "old": "\t\tif (text[4] != '\\0' && text[4] != ' ') goto invalid;\n"
+            },
+            {
+              "start": 76608,
+              "end": 76631,
+              "text": "\t\t\treturn(true);\n",
+              "old": "\t\t\tmonitoring = false;\n"
+            },
+            {
+              "start": 76856,
+              "end": 76879,
+              "text": "\t\t\treturn(true);\n",
+              "old": "\t\t\tmonitoring = false;\n"
+            },
+            {
+              "start": 76902,
+              "end": 76934,
+              "text": "",
+              "old": "\tif (!monitoring) return(true);\n"
+            },
+            {
+              "start": 77511,
+              "end": 77511,
+              "text": "\n\n",
+              "old": ""
+            }
+          ]
+        }
+      ],
+      "measurement": {
+        "symbol": "SpaceClientClass::Unknown_749ED0",
+        "mangled": "?Unknown_749ED0@SpaceClientClass@@QAE_NPBD@Z",
+        "address": "0x749ED0",
+        "ours": 798,
+        "client": 818,
+        "residue": 212,
+        "residue_regs": 190,
+        "residue_raw": 250,
+        "tables": [],
+        "branch": {
+          "bytes": [
+            2619,
+            2634
+          ],
+          "size": 4,
+          "target": 16
+        },
+        "class": "inline-budget",
+        "reason": "69 calls in ours, 71 in the client; called only in ours: ?assign@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAEAAV12@PBDI@Z; 2 callees only in the client: ??_G?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAEPAXI@Z",
+        "frame": [
+          "0x29c",
+          false,
+          true
+        ],
+        "frame_client": [
+          "0x29c",
+          false,
+          true
+        ],
+        "masked_sha256": "3a783eab672e147d86cfb04c0a3b9218a577aa7ebfd9ceef05c9a2eb23500123",
+        "raw_normalized_sha256": "bb3018c0add48ddbfb67fc20e153cab64e242c50046a201c48ac429091ca116a",
+        "code_sha256": "d48a50cd44320ac5190eff3cbdb29d33fc6234e479790f9ddc149012c9d08ddc"
+      },
+      "pair_count": 614,
+      "pairs_gained": [],
+      "pairs_lost": []
+    }
+  ]
+}

@@ -1,0 +1,133 @@
+{
+  "format": "claim428-source-replay-v1",
+  "base_revision": "50d8be68fc973b82d0f203d55c2e161ef3431c2c",
+  "coverage": "Actual source-only inputs and measurements. Diagnostics explicitly alter behavior or runtime calls and are never reconstruction candidates. No binary or retail listing included.",
+  "records": [
+    {
+      "name": "r23_message_conditional_initialize",
+      "classification": "changed-source-hypothesis",
+      "hypothesis": "Same real message owner lifetime experiment with conditional value initialization, using the actual word-count result for both initialization and error check. Ordinary copy elision may preserve the retail trim return directly in message while an empty W-path owner vanishes. All original report/trim evaluation ordering remains; reject extra copies, cleanup operations or EH states.",
+      "inputs": [
+        {
+          "path": "app/client/sclient.cpp",
+          "base_sha256": "c59b6ff420291229fc833cf0a170b44ff5a60de7c210bf29ff8222355c5da2b6",
+          "input_sha256": "fa6d357be854272cd9da88ee77be58bc40382615bbaab2514c7586c5029a8680",
+          "edits": [
+            {
+              "start": 77104,
+              "end": 77130,
+              "text": "\tbool have_message = words.size() == 2; std::string message = have_message ? Unknown_73FEF0(words[1].c_str()) : std::string();\n\tif (!have_message) {\n",
+              "old": "\tif (words.size() != 2) {\n"
+            },
+            {
+              "start": 77199,
+              "end": 77256,
+              "text": "",
+              "old": "\tstd::string message = Unknown_73FEF0(words[1].c_str());\n"
+            }
+          ]
+        }
+      ],
+      "measurement": {
+        "symbol": "SpaceClientClass::Unknown_749ED0",
+        "mangled": "?Unknown_749ED0@SpaceClientClass@@QAE_NPBD@Z",
+        "address": "0x749ED0",
+        "ours": 848,
+        "client": 818,
+        "residue": 365,
+        "residue_regs": 192,
+        "residue_raw": 431,
+        "tables": [],
+        "branch": {
+          "bytes": [
+            2774,
+            2634
+          ],
+          "size": 3,
+          "target": 2
+        },
+        "class": "shape",
+        "reason": "the same callees, 75 calls in ours and 71 in the client: a merged or split tail (return forms, workflow.md 3.1)",
+        "frame": [
+          "0x2b0",
+          false,
+          true
+        ],
+        "frame_client": [
+          "0x29c",
+          false,
+          true
+        ],
+        "masked_sha256": "b391cf073d1eab20430c19e7ddd98c983ac0d1bb4ebee6019c6eb14b401720da",
+        "raw_normalized_sha256": "115060c7445bbaad6e563c4e2085a5ba6a06661f57767238122cd1b054008064",
+        "code_sha256": "6ce5849d24f86cd1de34b6e38a4270f35614a01b7662b7082909f9ed79349221"
+      },
+      "pair_count": 614,
+      "pairs_gained": [],
+      "pairs_lost": []
+    },
+    {
+      "name": "r23_message_early_default_assign",
+      "classification": "changed-source-hypothesis",
+      "hypothesis": "Real existing message owner declared before the word-count exit, default initialized empty and assigned on success. Native empty default string ctor/dtor has no allocation or external side effect; its extra cleanup IR can disappear. Tests a genuine lifetime boundary suggested by backend marker-sensitive sharing. Reject any residual copy/refcount/constructor/EH operation; no dummy object or manual destructor.",
+      "inputs": [
+        {
+          "path": "app/client/sclient.cpp",
+          "base_sha256": "c59b6ff420291229fc833cf0a170b44ff5a60de7c210bf29ff8222355c5da2b6",
+          "input_sha256": "db954fbd59586a379de220fa96e7489a4dbc4ce54d85beca4162efaa738af2a5",
+          "edits": [
+            {
+              "start": 77104,
+              "end": 77130,
+              "text": "\tstd::string message; if (words.size() != 2) {\n",
+              "old": "\tif (words.size() != 2) {\n"
+            },
+            {
+              "start": 77199,
+              "end": 77256,
+              "text": "\tmessage = Unknown_73FEF0(words[1].c_str());\n",
+              "old": "\tstd::string message = Unknown_73FEF0(words[1].c_str());\n"
+            }
+          ]
+        }
+      ],
+      "measurement": {
+        "symbol": "SpaceClientClass::Unknown_749ED0",
+        "mangled": "?Unknown_749ED0@SpaceClientClass@@QAE_NPBD@Z",
+        "address": "0x749ED0",
+        "ours": 826,
+        "client": 818,
+        "residue": 175,
+        "residue_regs": 127,
+        "residue_raw": 262,
+        "tables": [],
+        "branch": {
+          "bytes": [
+            2637,
+            2634
+          ],
+          "size": 1,
+          "target": 1
+        },
+        "class": "shape",
+        "reason": "the same callees, 74 calls in ours and 71 in the client: a merged or split tail (return forms, workflow.md 3.1)",
+        "frame": [
+          "0x29c",
+          false,
+          true
+        ],
+        "frame_client": [
+          "0x29c",
+          false,
+          true
+        ],
+        "masked_sha256": "536063ddc029b67fe6ea49f0c7583b6bbdb40e06259eb2210c5898676786b561",
+        "raw_normalized_sha256": "386937a127d3a1e30339b3f7776f9113cd9f1fd5b43253e3f54d08547ffd2eba",
+        "code_sha256": "82acd9553d70bedc5ebc8e50953f69ee45a700a1368b087e4b6005765fe69154"
+      },
+      "pair_count": 614,
+      "pairs_gained": [],
+      "pairs_lost": []
+    }
+  ]
+}

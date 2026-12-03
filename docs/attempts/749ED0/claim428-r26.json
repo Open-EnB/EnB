@@ -1,0 +1,77 @@
+{
+  "format": "claim428-source-replay-v1",
+  "base_revision": "50d8be68fc973b82d0f203d55c2e161ef3431c2c",
+  "coverage": "Actual source-only inputs and measurements. Diagnostics explicitly alter behavior or runtime calls and are never reconstruction candidates. No binary or retail listing included.",
+  "records": [
+    {
+      "name": "r26_report_text_const",
+      "classification": "changed-source-hypothesis",
+      "hypothesis": "Coherent inferred reporter parameter qualification: exact Unknown_74D990 only reads text and calls const-char* Add_Line_3 / string append; real callers currently cast away const for this mutable declaration. Use const char* in its actual header and definition, leaving all caller sources unchanged. Tests real literal-pointer conversion identity at B/A/W/M shared reporting tails; no original signature certainty is claimed. Any target gain requires exact reporter graph and all consumer graph preservation.",
+      "inputs": [
+        {
+          "path": "app/client/sclient.cpp",
+          "base_sha256": "c59b6ff420291229fc833cf0a170b44ff5a60de7c210bf29ff8222355c5da2b6",
+          "input_sha256": "fbafb3b0125ea91adfed0d7902fd8edc023c0bd8eb1298d4391cfcfe759bab1a",
+          "edits": [
+            {
+              "start": 94528,
+              "end": 94596,
+              "text": "void SpaceClientClass::Unknown_74D990(int color, const char *text, int a)\n",
+              "old": "void SpaceClientClass::Unknown_74D990(int color, char *text, int a)\n"
+            }
+          ]
+        },
+        {
+          "path": "app/client/sclient.h",
+          "base_sha256": "204c5b89116b79407b9e4b4d8e1a14f831238b3950680316c6049fdc350baf8f",
+          "input_sha256": "b58f6a490011129672ce630b033108e68123c7e0529197561d210a9effb0b5f0",
+          "edits": [
+            {
+              "start": 84802,
+              "end": 84966,
+              "text": "\tvoid Unknown_74D990(int color, const char *text, int a);\t// 0x74D990 (cpacket.cpp: MESSAGE_STRING 29 passes 0 last)  // NAME 1 [color, text, a]: what the handler passes\n",
+              "old": "\tvoid Unknown_74D990(int color, char *text, int a);\t// 0x74D990 (cpacket.cpp: MESSAGE_STRING 29 passes 0 last)  // NAME 1 [color, text, a]: what the handler passes\n"
+            }
+          ]
+        }
+      ],
+      "measurement": {
+        "symbol": "SpaceClientClass::Unknown_749ED0",
+        "mangled": "?Unknown_749ED0@SpaceClientClass@@QAE_NPBD@Z",
+        "address": "0x749ED0",
+        "ours": 822,
+        "client": 818,
+        "residue": 4,
+        "residue_regs": 4,
+        "residue_raw": 5,
+        "tables": [],
+        "branch": {
+          "bytes": [
+            2656,
+            2634
+          ],
+          "size": 0,
+          "target": 1
+        },
+        "class": "shape",
+        "reason": "the same callees, 72 calls in ours and 71 in the client: a merged or split tail (return forms, workflow.md 3.1)",
+        "frame": [
+          "0x29c",
+          false,
+          true
+        ],
+        "frame_client": [
+          "0x29c",
+          false,
+          true
+        ],
+        "masked_sha256": "f3ea4319bfec391c69bacde3d3e2838c5cb34aa7006aa7eff3007c5fd1d56891",
+        "raw_normalized_sha256": "9f35e8d500461a3e99e086518acec656e815822bbb8d40b1b29d228178c24cb0",
+        "code_sha256": "97dd958bbe7715f9fa72193e405f9fdbbb2a6a13988456f3a40b964e0df4ba04"
+      },
+      "pair_count": 614,
+      "pairs_gained": [],
+      "pairs_lost": []
+    }
+  ]
+}
