@@ -10,7 +10,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 5 | the client names it (a string, RTTI, an assert, `__FILE__`, the thunk order) | 1572 | 661 |
 | 4 | unused | 0 | 0 |
 | 3 | two models agree, and the name follows the conventions | 6328 | 0 |
-| 2 | one namer's description of what it is or does | 6731 | 3221 |
+| 2 | one namer's description of what it is or does | 6749 | 3221 |
 | 1 | does not describe: a placeholder, a filler name (untagged declarations score 1 too: declcensus.py) | 18757 | 5223 |
 
 ## For review (score 3 and below)
@@ -19157,6 +19157,8 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `des_pos` | `app/client/cammod_chase.h:30` | builder: parameter of Unknown_79BFC0 |
 | 2 | `obj` | `app/client/cammod_chase.h:30` | builder: parameter of Unknown_79BFC0 |
 | 2 | `Tilt` | `app/client/cammod_chase.h:34` | sclient.cpp's |
+| 2 | `hashtable` | `app/client/cfaction_database.cpp:7` | builder: the SGI STL hashtable constructor's own names (libs/sgistl) |
+| 2 | `__n_buckets` | `app/client/cfaction_database.cpp:7` | builder: the SGI STL hashtable constructor's own names (libs/sgistl) |
 | 2 | `Empty` | `app/client/cfaction_database.cpp:42` | what Get_Name and Get_Description return for an unknown faction |
 | 2 | `cfaction_database.h` | `app/client/cfaction_database.h:18` | d24: header name assumed from the client's cfaction_database.cpp |
 | 2 | `Init` | `app/client/cfaction_database.h:27` | describes what it does |
@@ -19285,6 +19287,9 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `Px` | `app/client/client.h:155` | builder: px.cpp's |
 | 2 | `PxProcess` | `app/client/client.h:156` | builder: px_process.cpp's |
 | 2 | `ObjectsChanged` | `app/client/client.h:197` | what it holds |
+| 2 | `hashtable` | `app/client/client_lego_impl.cpp:6` | builder: the SGI STL hashtable constructor's own names (libs/sgistl) |
+| 2 | `hashtable` | `app/client/client_lego_impl.cpp:874` | builder: the SGI STL hashtable constructor's own names (libs/sgistl) |
+| 2 | `__n_buckets` | `app/client/client_lego_impl.cpp:874` | builder: the SGI STL hashtable constructor's own names (libs/sgistl) |
 | 2 | `client_lego_impl.h` | `app/client/client_lego_impl.h:21` | d24: header name assumed from the client's client_lego_impl.cpp |
 | 2 | `Radius` | `app/client/client_lego_impl.h:57` | what it holds |
 | 2 | `Get_Identifier` | `app/client/client_lego_impl.h:65` | what it returns |
@@ -19412,6 +19417,8 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `Remove_Starmap_Data` | `app/client/co_data.h:100` | what it does |
 | 2 | `Remove_Navigation_Data` | `app/client/co_data.h:102` | what it does |
 | 2 | `Remove_Emote_Data` | `app/client/co_data.h:104` | what it does |
+| 2 | `hashtable` | `app/client/co_player_relationship.cpp:25` | builder: the SGI STL hashtable constructor's own names (libs/sgistl) |
+| 2 | `__n_buckets` | `app/client/co_player_relationship.cpp:25` | builder: the SGI STL hashtable constructor's own names (libs/sgistl) |
 | 2 | `neutral` | `app/client/co_player_relationship.cpp:156` | what it holds |
 | 2 | `kos` | `app/client/co_player_relationship.cpp:286` | what it holds |
 | 2 | `shun` | `app/client/co_player_relationship.cpp:287` | what it holds |
@@ -19430,6 +19437,10 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `Add` | `app/client/control_key_list.h:33` | describes what it does |
 | 2 | `ContextEqualStruct` | `app/client/control_keys_manager.cpp:15` | describes what it does (the SGI documentation's eqstr; strcmp inlined in 0x71ECD0) |
 | 2 | `ContextMapStruct` | `app/client/control_keys_manager.cpp:18` | what it holds; an inline layer over the hash_map (implicit constructor): Load_Key_Definitions calls hash_map() 0x71DCE0 out of line only through one |
+| 2 | `reserve` | `app/client/control_keys_manager.cpp:19` | builder: the SGI STL hashtable constructor's own names (libs/sgistl) |
+| 2 | `_S` | `app/client/control_keys_manager.cpp:19` | builder: the SGI STL hashtable constructor's own names (libs/sgistl) |
+| 2 | `hashtable` | `app/client/control_keys_manager.cpp:19` | builder: the SGI STL hashtable constructor's own names (libs/sgistl) |
+| 2 | `__n_buckets` | `app/client/control_keys_manager.cpp:19` | builder: the SGI STL hashtable constructor's own names (libs/sgistl) |
 | 2 | `_Empty` | `app/client/control_keys_manager.cpp:20` | 0xBE7B80, what the accessors return without a definition |
 | 2 | `next_section` | `app/client/control_keys_manager.cpp:390` | builder |
 | 2 | `count` | `app/client/control_keys_manager.cpp:391` | builder |
@@ -21297,6 +21308,8 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `List` | `app/client/skill_ability_data_peek.h:142` | describes what it does |
 | 2 | `Count` | `app/client/skill_ability_data_peek.h:143` | describes what it does |
 | 2 | `Fields` | `app/client/skill_ability_data_peek.h:144` | describes what it does |
+| 2 | `hashtable` | `app/client/skill_ability_names.cpp:15` | builder: the SGI STL hashtable constructor's own names (libs/sgistl) |
+| 2 | `__n_buckets` | `app/client/skill_ability_names.cpp:15` | builder: the SGI STL hashtable constructor's own names (libs/sgistl) |
 | 2 | `SkillAbilityNamesDatabase::_AllAbilities` | `app/client/skill_ability_names.cpp:23` | builder: its asserts |
 | 2 | `SkillAbilityNamesDatabase::_SkillAbilities` | `app/client/skill_ability_names.cpp:24` | builder: its asserts |
 | 2 | `SkillAbilityNamesDatabase::_AbilityIndex` | `app/client/skill_ability_names.cpp:25` | describes what it does |
@@ -22815,6 +22828,11 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `Start` | `app/client/unknown_7979a0.h:31` | d24: override of the NAME 5 virtual |
 | 2 | `Stop` | `app/client/unknown_7979a0.h:33` | d24: override of the NAME 5 virtual |
 | 2 | `x` | `app/client/unknown_79c8e0.cpp:35` | builder: the object's X axis |
+| 2 | `hashtable` | `app/client/unknown_79d250.cpp:14` | builder: the SGI STL hashtable constructor's own names (libs/sgistl) |
+| 2 | `hashtable` | `app/client/unknown_79d250.cpp:17` | builder: the SGI STL hashtable constructor's own names (libs/sgistl) |
+| 2 | `hashtable` | `app/client/unknown_79d250.cpp:20` | builder: the SGI STL hashtable constructor's own names (libs/sgistl) |
+| 2 | `hashtable` | `app/client/unknown_79d250.cpp:23` | builder: the SGI STL hashtable constructor's own names (libs/sgistl) |
+| 2 | `hashtable` | `app/client/unknown_79d250.cpp:26` | builder: the SGI STL hashtable constructor's own names (libs/sgistl) |
 | 2 | `callback` | `app/client/unknown_7cef30.cpp:355` | builder: parameter of SubsInterfaceClass::Unknown_7D47F0 |
 | 2 | `callback` | `app/client/unknown_7cef30.cpp:372` | builder: parameter of SubsInterfaceClass::Unknown_7D4E30 |
 | 2 | `callback` | `app/client/unknown_7cef30.cpp:400` | builder: parameter of SubsInterfaceClass::Unknown_7D5600 |
