@@ -7,11 +7,11 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 
 | Score | Meaning | Names | Of them in the old form |
 |---|---|---|---|
-| 5 | the client names it (a string, RTTI, an assert, `__FILE__`, the thunk order) | 1814 | 661 |
+| 5 | the client names it (a string, RTTI, an assert, `__FILE__`, the thunk order) | 1815 | 661 |
 | 4 | unused | 0 | 0 |
 | 3 | two models agree, and the name follows the conventions | 6320 | 0 |
-| 2 | one namer's description of what it is or does | 6957 | 3221 |
-| 1 | does not describe: a placeholder, a filler name (untagged declarations score 1 too: declcensus.py) | 18755 | 5210 |
+| 2 | one namer's description of what it is or does | 6963 | 3221 |
+| 1 | does not describe: a placeholder, a filler name (untagged declarations score 1 too: declcensus.py) | 18754 | 5209 |
 
 ## For review (score 3 and below)
 
@@ -74,7 +74,6 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `aux_faction.h` | `app/client/aux_faction.h:11` | provisional file name and placement, D137 (the client's headers are not named by any string) |
 | 1 | `aux_formation.h` | `app/client/aux_formation.h:4` | provisional file name (the client's headers are not named by any string) |
 | 1 | `aux_group.h` | `app/client/aux_group.h:11` | provisional file name and placement, D137 (the client's headers are not named by any string) |
-| 1 | `aux_group_player.h` | `app/client/aux_group_player.h:9` | provisional file name and placement, D137 (the client's headers are not named by any string) |
 | 1 | `aux_group_ship.h` | `app/client/aux_group_ship.h:7` | provisional file name and placement, D137 (the client's headers are not named by any string) |
 | 1 | `aux_harvestable.h` | `app/client/aux_harvestable.h:6` | provisional file name and placement, D137 (the client's headers are not named by any string) |
 | 1 | `aux_harvestable_player.h` | `app/client/aux_harvestable_player.h:8` | provisional file name and placement, D137 (the client's headers are not named by any string) |
@@ -21496,6 +21495,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `t` | `app/client/starmap_pip.cpp:1272` | builder |
 | 2 | `aux` | `app/client/starmap_pip.cpp:1273` | builder: parameter of Get_Group_Info |
 | 2 | `name` | `app/client/starmap_pip.cpp:1273` | builder: parameter of Get_Group_Info |
+| 2 | `aux` | `app/client/starmap_pip.cpp:1278` | builder: the space client's AuxData, the player root |
 | 2 | `group` | `app/client/starmap_pip.cpp:1280` | builder |
 | 2 | `starmap_pip.h` | `app/client/starmap_pip.h:16` | d24: header name assumed from the client's starmap_pip.cpp |
 | 2 | `co` | `app/client/starmap_pip.h:56` | builder: parameter of Set_Object |
@@ -21900,6 +21900,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `id` | `app/client/ui_friends.cpp:588` | builder: the client's PlayerID |
 | 2 | `id` | `app/client/ui_friends.cpp:597` | builder: the client's PlayerID |
 | 2 | `id` | `app/client/ui_friends.cpp:652` | builder: the player id the request packet carries |
+| 2 | `aux` | `app/client/ui_friends.cpp:668` | builder: the space client's AuxData, the player root |
 | 2 | `group` | `app/client/ui_friends.cpp:670` | builder: the player's GroupInfo aux field, when set |
 | 2 | `name` | `app/client/ui_friends.cpp:674` | builder: the group member's name |
 | 2 | `id` | `app/client/ui_friends.cpp:677` | builder: the player id the request packet carries |
@@ -21930,6 +21931,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `root` | `app/client/ui_group.cpp:1254` | builder: parameter of Unknown_Find_Aux_Field |
 | 2 | `name` | `app/client/ui_group.cpp:1254` | builder: parameter of Unknown_Find_Aux_Field |
 | 2 | `sclient` | `app/client/ui_group.cpp:1261` | builder: the space client (As_Space_Client) |
+| 2 | `aux` | `app/client/ui_group.cpp:1264` | builder: the space client's AuxData, the player root |
 | 2 | `group` | `app/client/ui_group.cpp:1267` | builder |
 | 2 | `it` | `app/client/ui_group.cpp:1277` | builder |
 | 2 | `count` | `app/client/ui_group.cpp:1308` | builder: the member count after the update (old_count before it) |
@@ -21941,8 +21943,10 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `for` | `app/client/ui_group.cpp:1437` | builder |
 | 2 | `member` | `app/client/ui_group.cpp:1438` | builder |
 | 2 | `sclient` | `app/client/ui_group.cpp:1609` | builder: the space client (As_Space_Client) |
+| 2 | `aux` | `app/client/ui_group.cpp:1610` | builder: the space client's AuxData, the player root |
 | 2 | `group` | `app/client/ui_group.cpp:1612` | builder: the set GroupInfo field |
 | 2 | `sclient` | `app/client/ui_group.cpp:1627` | builder: the space client (As_Space_Client) |
+| 2 | `aux` | `app/client/ui_group.cpp:1628` | builder: the space client's AuxData, the player root |
 | 2 | `group` | `app/client/ui_group.cpp:1630` | builder: the set GroupInfo field |
 | 2 | `sclient` | `app/client/ui_group.cpp:1653` | builder: the space client (As_Space_Client) |
 | 2 | `sclient` | `app/client/ui_group.cpp:1666` | builder: the space client (As_Space_Client) |
@@ -21961,6 +21965,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `named` | `app/client/ui_group.cpp:1793` | builder |
 | 2 | `member` | `app/client/ui_group.cpp:1847` | builder |
 | 2 | `sclient` | `app/client/ui_group.cpp:1872` | builder: the space client (As_Space_Client) |
+| 2 | `aux` | `app/client/ui_group.cpp:1873` | builder: the space client's AuxData, the player root |
 | 2 | `group` | `app/client/ui_group.cpp:1875` | builder: the GroupInfo field (set) |
 | 2 | `Get_Interface` | `app/client/ui_group.h:24` | builder: the asserts' |
 | 2 | `Name` | `app/client/ui_group.h:34` | the assert's name |
@@ -32058,7 +32063,7 @@ The thunk order: retail's decorated name hashes into its slot of LINK's thunk ta
 
 | Evidence | Names |
 |---|---|
-| assert | 28 |
+| assert | 29 |
 | kind not stated (old form) | 661 |
 | rtti | 2 |
 | string | 284 |
