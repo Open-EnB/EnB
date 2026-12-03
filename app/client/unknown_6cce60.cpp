@@ -29,11 +29,11 @@
 
 // (two lines in place of the removed local declarations: the assert below keeps the client's __LINE__)
 
-static inline void Add_Dots(StringClass &text) { text += "..."; }	// NAME 3 agree qwen+sonnet: what it does; the one-line layer spends the budget so the client's += calls Get_Length and Store_Length out of line (0x6CCFDC / 0x6CD009)
+// (the "..." through fontsys.h's FontSys::Append_Ellipsis, the layer the five client sites share: += with Get_Length / Store_Length out of line, 0x6CCFDC / 0x6CD009)
 // 0x6CCE60: Update_Text's countdowns after the effects (+0x254 .. +0x268, one per frame): at zero each puts back what
 // its effect changed (+0x488 the offset, +0x27C, +0x4A4 the colour from Colors[+0x44C], +0x284, +0x288, and +0x29C
 // with the text rebuilt from Info.Text, "..." added while +0x406 says the line is clipped).
-// Exact: Font.Peek() read once, the buffer in a local for both calls, the "..." through Add_Dots (Q2 2026-11-22: the one-line layer replaces F3's two dead reads, 10 -> 0)
+// Exact: Font.Peek() read once, the buffer in a local for both calls, the "..." through Append_Ellipsis (C63, run 2026-12-03-night: the shared layer in place of the file-local Add_Dots)
 void FontSys::Unknown_6CCE60()
 {
 	if (Unknown254[0] > 0 && --Unknown254[0] == 0) {
@@ -60,9 +60,9 @@ void FontSys::Unknown_6CCE60()
 	if (Unknown254[5] > 0 && --Unknown254[5] == 0) {
 		Unknown274[10] = 0;
 		StringClass text = Info.Text;
-		if (Unknown406) {
-			Add_Dots(text);
-		}
+		Append_Ellipsis(text);
+
+
 		const char *buf = text.Get_Buffer(text.Get_Length());
 		Font32Bit *font = Font.Peek(); font->XSpacing = font->MinXSpacing;	// FontSys is Font32Bit's friend  // NAME 2 builder
 		Unknown4C4 = TextTexture.Unknown_6D8DC0(&Font, buf, 0);
@@ -373,14 +373,14 @@ void FontSys::Change_Text(const char *text, int unknown)
 
 // 0x6CE4E0: the font set to Info.FontType[font_index] (clamped to 0..1) and the text printed again with it (with
 // "..." while +0x406 says the line is clipped); the effects SWITCH / REVERT (0x6CA0C0) call it.
-// The "..." through an inline layer with the +0x406 test inside: one level deeper, VC6's budget calls operator+=
+// The "..." through fontsys.h's Append_Ellipsis (the +0x406 test inside, one level deeper): VC6's budget calls operator+=
 // out of line as the client does (dead spenders at the top level never do: they drop the copy's operator= instead)
-static inline void Clip_Text(FontSys *f, StringClass &text)	// NAME 3 agree qwen+sonnet: what it does
-{
-	if (f->Unknown406) {
-		text += "...";
-	}
-}
+// (the file-local Clip_Text layer is gone, C63: the shared Append_Ellipsis holds the same level)
+
+
+
+
+
 
 #include <stdio.h>
 #include <stdarg.h>
@@ -417,7 +417,7 @@ void FontSys::Unknown_6CE4E0(int font_index)
 		FontIndex = 1;
 	}
 	StringClass text(Info.Text);
-	Clip_Text(this, text);
+	Append_Ellipsis(text);
 	char *buffer = text.Get_Buffer(SavedText.Get_Length());
 	FontStruct *font = fontDatabase->Find_Font(Info.FontType[FontIndex], Scale);
 	Font = font->font32Ptr;

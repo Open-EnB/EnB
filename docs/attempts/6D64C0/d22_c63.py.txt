@@ -1,0 +1,11 @@
+HYPOTHESIS = 'C63 b1: one shared "..." helper (fontsys.h) at Update_Text\'s refresh: member with the +0x406 test inside (M), free without test (F), free with a bool (B)'
+FILE = 'app/client/fontsys.cpp'
+SYMBOL = 'FontSys::Update_Text'
+ADDRESS = 0x6D64C0
+
+OLD = "\t\t\t\tif (Unknown406) { text += \"...\"; }"
+FORMS = {
+    'M': [(OLD, "\t\t\t\tAppend_Ellipsis(text);")],
+    'F': [(OLD, "\t\t\t\tif (Unknown406) { Ellipsis_Add(text); }")],
+    'B': [(OLD, "\t\t\t\tEllipsis_If(text, Unknown406);")],
+}

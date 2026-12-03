@@ -45,10 +45,10 @@ static void Rebuild_Texture(FontSys *style, char *buffer, bool reset_spacing)
 	}
 	style->Unknown4C4 = style->TextTexture.Unknown_6D8DC0(&style->Font, buffer, 0);
 }
-static inline void Append_Dots(StringClass &text, bool on) { if (on) { text += "..."; } }	// NAME 2 builder [text 2, on 2]: Update_Text's "..." layer (fontsys.cpp): the client calls the += copy's Get_Length out of line here too (0x6CAC4E, as 0x6D676E)
+// RANDLETTER's and REVERT's "..." through fontsys.h's Append_Ellipsis (the client calls the += copy's Get_Length out of line, 0x6CAC4E, as 0x6D676E); STRETCH's is written out: the client inlines it whole there
 
 
-// NOT EXACT 0x6CA0C0: worked toward the client's bytes (FX1 / FX, runs 2026-11-20 and -21; FS 2026-11-22; B1 2026-11-27: the clamps and products read from the compares, notes at the end): case order, branch senses, Append_Dots (RANDLETTER / STAY), STAY's buffer local (pushed to 0x6D8DC0 and String_Pixel_Width, 0x6CC3B8 / 0x6CC3D3)
+// NOT EXACT 0x6CA0C0: worked toward the client's bytes (FX1 / FX, runs 2026-11-20 and -21; FS 2026-11-22; B1 2026-11-27: the clamps and products read from the compares, notes at the end): case order, branch senses, the "..." layer (RANDLETTER / STAY; fontsys.h's Append_Ellipsis since C63), STAY's buffer local (pushed to 0x6D8DC0 and String_Pixel_Width, 0x6CC3B8 / 0x6CC3D3)
 void FontSys::Update_Effect(EffectInfoStruct *effect)
 {
 	FontSys *style = this;
@@ -220,7 +220,7 @@ void FontSys::Update_Effect(EffectInfoStruct *effect)
 			}
 		}
 
-		Append_Dots(text, style->Unknown406);
+		style->Append_Ellipsis(text);
 
 		char *buffer = text.Get_Buffer(text.Get_Length()); Rebuild_Texture(style, buffer, true);
 		style->Unknown4C5 = false;
@@ -649,7 +649,7 @@ void FontSys::Update_Effect(EffectInfoStruct *effect)
 					// the text saved in Unknown2F0 back
 					style->Info.Text = style->SavedText;
 					StringClass text(style->Info.Text);	// NAME 2 builder
-					Append_Dots(text, style->Unknown406);
+					style->Append_Ellipsis(text);
 
 
 					char *buffer = text.Get_Buffer(text.Get_Length()); Rebuild_Texture(style, buffer, true);

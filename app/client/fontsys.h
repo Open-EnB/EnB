@@ -65,6 +65,7 @@ public:
 
 	void Unknown_6D5170(RenderObjClass *object);										// 0x6D5170: the set-up both constructors end with  // NAME 1 [Unknown_6D5170, object]: neutral (D10)
 	void Unknown_6D6390();													// 0x6D6390  // NAME 1 [Unknown_6D6390]: neutral (D10)
+	void Append_Ellipsis(StringClass &text) { if (Unknown406) { text += "..."; } }	// the client's shared "..." layer (+0x406 tested, then the += one inline level deep: the copy's Get_Length / Store_Length called out of line, or operator+= itself; the "..." string read at): 0x6CCE60 (0x6CCFE4), 0x6CE4E0 (0x6CE59F), 0x6CA0C0 (RANDLETTER 0x6CAC56, REVERT 0x6CC323), Update_Text 0x6D64C0 (0x6D6776)  // NAME 2 builder [text 2]: what it does
 	void Update_Text(int unknown);										// 0x6D64C0: the client's profile label 'FontSys::Update_Text'; int: it reads the argument as a dword and compares it with 1 (0x6D6500)  // NAME 2 builder: the client's label; NAME 1 [unknown]: neutral (D10)
 	void Set_Color(const Vector3 &color) { CurrentColor.Color = color; TargetColor = CurrentColor; }	// inlined in 0x6D10B0  // NAME 3 agree qwen+sonnet: describes what it does
 	void Set_Alpha(float value) { Unknown2F4[2] = value; Unknown4C5 = false; }	// inline (ui_login.cpp, ui_avsel.cpp: a button's text 1.0, or 0.33 when off)  // NAME 3 agree qwen+sonnet; was Unknown_Set_2FC: neutral (D10), as ui_manu.cpp's

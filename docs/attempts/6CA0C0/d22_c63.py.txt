@@ -1,0 +1,20 @@
+HYPOTHESIS = 'C63 b1: one shared "..." helper (fontsys.h) in place of Append_Dots at 0x6CA0C0 (RANDLETTER, REVERT; S: also STRETCH): member with the +0x406 test inside (M), free without test (F), free with a bool (B)'
+FILE = 'app/client/unknown_6ca0c0.cpp'
+SYMBOL = 'FontSys::Update_Effect'
+ADDRESS = 0x6CA0C0
+
+O1 = "\n\t\tAppend_Dots(text, style->Unknown406);\n\n\t\tchar"
+O2 = "\t\t\t\t\tAppend_Dots(text, style->Unknown406);\n"
+O3 = "\t\tif (style->Unknown406) {\n\t\t\ttext += \"...\";\n\t\t}\n"
+
+M = [(O1, "\n\t\tstyle->Append_Ellipsis(text);\n\n\t\tchar"), (O2, "\t\t\t\t\tstyle->Append_Ellipsis(text);\n")]
+F = [(O1, "\n\t\tif (style->Unknown406) { Ellipsis_Add(text); }\n\n\t\tchar"), (O2, "\t\t\t\t\tif (style->Unknown406) { Ellipsis_Add(text); }\n")]
+B = [(O1, "\n\t\tEllipsis_If(text, style->Unknown406);\n\n\t\tchar"), (O2, "\t\t\t\t\tEllipsis_If(text, style->Unknown406);\n")]
+FORMS = {
+    'M': M,
+    'F': F,
+    'B': B,
+    'MS': M + [(O3, "\t\tstyle->Append_Ellipsis(text);\n\n\n")],
+    'FS': F + [(O3, "\t\tif (style->Unknown406) {\n\t\t\tEllipsis_Add(text);\n\t\t}\n")],
+    'BS': B + [(O3, "\t\tEllipsis_If(text, style->Unknown406);\n\n\n")],
+}
