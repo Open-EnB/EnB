@@ -7,11 +7,11 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 
 | Score | Meaning | Names | Of them in the old form |
 |---|---|---|---|
-| 5 | the client names it (a string, RTTI, an assert, `__FILE__`, the thunk order) | 1548 | 658 |
+| 5 | the client names it (a string, RTTI, an assert, `__FILE__`, the thunk order) | 1554 | 658 |
 | 4 | unused | 0 | 0 |
-| 3 | two models agree, and the name follows the conventions | 6330 | 0 |
-| 2 | one namer's description of what it is or does | 6585 | 3223 |
-| 1 | does not describe: a placeholder, a filler name (untagged declarations score 1 too: declcensus.py) | 18758 | 5239 |
+| 3 | two models agree, and the name follows the conventions | 6329 | 0 |
+| 2 | one namer's description of what it is or does | 6599 | 3223 |
+| 1 | does not describe: a placeholder, a filler name (untagged declarations score 1 too: declcensus.py) | 18765 | 5238 |
 
 ## For review (score 3 and below)
 
@@ -85,13 +85,20 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `aux_roots.h` | `app/client/aux_roots.h:8` | provisional file name (the client's code is in co.cpp and an unattributed object) |
 | 1 | `Unknown9C` | `app/client/aux_roots.h:178` | neutral (D10): a member, not a field of the tree |
 | 1 | `UnknownRootClass` | `app/client/aux_roots.h:502` | untagged neutral name |
-| 1 | `unknown` | `app/client/aux_roots.h:505` | untagged neutral name |
 | 1 | `Unknown2390` | `app/client/aux_roots.h:551` | neutral (D10): a member, not a field of the tree |
 | 1 | `Unknown2394` | `app/client/aux_roots.h:552` | neutral (D10): a member, not a field of the tree |
 | 1 | `Unknown2398` | `app/client/aux_roots.h:553` | neutral (D10): a member, not a field of the tree |
-| 1 | `Unknown420` | `app/client/aux_roots.h:983` | neutral (D10): a member, not a field of the tree |
-| 1 | `Unknown424` | `app/client/aux_roots.h:984` | neutral (D10): a member, not a field of the tree |
-| 1 | `Unknown428` | `app/client/aux_roots.h:985` | neutral (D10): a member, not a field of the tree |
+| 1 | `unknown` | `app/client/aux_roots.h:1080` | neutral: parameter of DeltaStarbaseClass |
+| 1 | `unknown` | `app/client/aux_roots.h:1088` | neutral: parameter of DeltaStarbaseClass |
+| 1 | `unknown` | `app/client/aux_roots.h:1100` | neutral: parameter of DeltaPlanetClass |
+| 1 | `unknown` | `app/client/aux_roots.h:1108` | neutral: parameter of DeltaPlanetClass |
+| 1 | `unknown` | `app/client/aux_roots.h:1120` | neutral: parameter of DeltaHulkClass |
+| 1 | `unknown` | `app/client/aux_roots.h:1147` | neutral: parameter of DeltaHulkClass |
+| 1 | `Unknown420` | `app/client/aux_roots.h:1156` | neutral (D10): a member, not a field of the tree |
+| 1 | `Unknown424` | `app/client/aux_roots.h:1157` | neutral (D10): a member, not a field of the tree |
+| 1 | `Unknown428` | `app/client/aux_roots.h:1158` | neutral (D10): a member, not a field of the tree |
+| 1 | `unknown` | `app/client/aux_roots.h:1207` | neutral: parameter of DeltaStargateClass |
+| 1 | `unknown` | `app/client/aux_roots.h:1215` | neutral: parameter of DeltaStargateClass |
 | 1 | `UnknownB013ECEnum` | `app/client/aux_roots.h:1243` | untagged neutral name |
 | 1 | `UnknownB0133CEnum` | `app/client/aux_roots.h:1246` | untagged neutral name |
 | 1 | `UnknownB0122CEnum` | `app/client/aux_roots.h:1255` | untagged neutral name |
@@ -9622,7 +9629,6 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `faction` | `app/client/ui_faction_panel.h:34` | what it does |
 | 1 | `UnknownAC` | `app/client/ui_faction_panel.h:36` | neutral (D10) |
 | 1 | `UnknownBC` | `app/client/ui_faction_panel.h:37` | neutral (D10) |
-| 1 | `info` | `app/client/ui_friends.cpp:42` | neutral: parameter of Delete_Player |
 | 1 | `Unknown_B7F268` | `app/client/ui_friends.cpp:60` | neutral (D10) |
 | 1 | `Unknown0AE` | `app/client/ui_friends.cpp:70` | untagged neutral name |
 | 1 | `Unknown0C4` | `app/client/ui_friends.cpp:72` | untagged neutral name |
@@ -11999,7 +12005,6 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown_5BB4F0` | `app/client/ui_refinery.cpp:112` | untagged neutral name |
 | 1 | `Unknown_497300` | `app/client/ui_refinery.cpp:126` | untagged neutral name |
 | 1 | `Unknown_7C` | `app/client/ui_refinery.cpp:131` | untagged neutral name |
-| 1 | `Unknown_Find_Field` | `app/client/ui_refinery.cpp:155` | untagged neutral name |
 | 1 | `Get_Unknown1138` | `app/client/ui_refinery.cpp:157` | untagged neutral name |
 | 1 | `Unknown_69DC40` | `app/client/ui_refinery.cpp:171` | untagged neutral name |
 | 1 | `Unknown_5EDCC0` | `app/client/ui_refinery.cpp:175` | untagged neutral name |
@@ -12008,8 +12013,10 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown_744560` | `app/client/ui_refinery.cpp:183` | untagged neutral name |
 | 1 | `Unknown_69DC60` | `app/client/ui_refinery.cpp:191` | untagged neutral name |
 | 1 | `Unknown_695A00` | `app/client/ui_refinery.cpp:198` | untagged neutral name |
-| 1 | `Unknown_Manu_Raw_Field` | `app/client/ui_refinery.cpp:234` | neutral (D10): as ui_manu.cpp's |
-| 1 | `Unknown_Manu_Raw` | `app/client/ui_refinery.cpp:234` | untagged neutral name |
+| 1 | `Unknown_Manu_Raw_Field` | `app/client/ui_refinery.cpp:234` | neutral: as ui_manu.cpp's; root the aux data root, name the field's name; n / r the name's and the root's copies (the budget shape) |
+| 1 | `n` | `app/client/ui_refinery.cpp:234` | neutral: parameter of Unknown_Manu_Raw_Field |
+| 1 | `r` | `app/client/ui_refinery.cpp:234` | neutral: parameter of Unknown_Manu_Raw_Field |
+| 1 | `Unknown_Find_Field` | `app/client/ui_refinery.cpp:234` | untagged neutral name |
 | 1 | `Unknown_Find_Changed` | `app/client/ui_refinery.cpp:235` | neutral: neutral (D10): 0x5EEBA0 (out of line after 0x5EDFD0) |
 | 1 | `t` | `app/client/ui_refinery.cpp:235` | neutral: parameter of Unknown_Find_Changed |
 | 1 | `Unknown_60` | `app/client/ui_refinery.cpp:238` | untagged neutral name |
@@ -18961,10 +18968,18 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `DeltaComponentClass` | `app/client/aux_roots.h:573` | d24: the client's root string "Component", Westwood XxxClass (D24); structure = C# ComponentObject (C# fields = ours (same names, same order)) |
 | 2 | `DeltaLightClass` | `app/client/aux_roots.h:583` | d24: the client's root string "Light", Westwood XxxClass (D24); structure = C# LightObject (C# fields = ours (same names, same order)) |
 | 2 | `DeltaHarvestableClass` | `app/client/aux_roots.h:611` | d24: the client's root string "Harvestable", Westwood XxxClass (D24); structure = Net-7 AuxHarvestable / C# HarvestableObject (C# fields = ours (same names, same order); Net-7 Construct 4 children = ours) |
-| 2 | `DeltaHulkClass` | `app/client/aux_roots.h:942` | d24: the client's root string "Hulk", Westwood XxxClass (D24); structure = Net-7 AuxHulkIndex / C# HulkObject (C# fields = ours (same names, same order); Net-7 Construct 8 children = ours) |
-| 2 | `DeltaPlanetClass` | `app/client/aux_roots.h:991` | d24: the client's root string "Planet", Westwood XxxClass (D24); structure = C# PlanetObject (C# fields = ours (same names, same order)) |
-| 2 | `DeltaStarbaseClass` | `app/client/aux_roots.h:1011` | d24: the client's root string "Starbase", Westwood XxxClass (D24); structure = C# StarbaseObject (C# fields = ours (same names, same order)) |
-| 2 | `DeltaStargateClass` | `app/client/aux_roots.h:1031` | d24: the client's root string "Stargate", Westwood XxxClass (D24); structure = C# StargateObject (C# fields = ours (same names, same order)) |
+| 2 | `DeltaStarbaseClass` | `app/client/aux_roots.h:1075` | d24: the client's root string "Starbase", Westwood XxxClass (D24); structure = C# StarbaseObject (C# fields = ours (same names, same order)) |
+| 2 | `DeltaStarbaseClass` | `app/client/aux_roots.h:1080` | d24: the class's (the client's root string); the base's argument |
+| 2 | `DeltaStarbaseClass` | `app/client/aux_roots.h:1088` | d24: the class's (the client's root string); the base's argument |
+| 2 | `DeltaPlanetClass` | `app/client/aux_roots.h:1095` | d24: the client's root string "Planet", Westwood XxxClass (D24); structure = C# PlanetObject (C# fields = ours (same names, same order)) |
+| 2 | `DeltaPlanetClass` | `app/client/aux_roots.h:1100` | d24: the class's (the client's root string); the base's argument |
+| 2 | `DeltaPlanetClass` | `app/client/aux_roots.h:1108` | d24: the class's (the client's root string); the base's argument |
+| 2 | `DeltaHulkClass` | `app/client/aux_roots.h:1115` | d24: the client's root string "Hulk", Westwood XxxClass (D24); structure = Net-7 AuxHulkIndex / C# HulkObject (C# fields = ours (same names, same order); Net-7 Construct 8 children = ours) |
+| 2 | `DeltaHulkClass` | `app/client/aux_roots.h:1120` | d24: the class's (the client's root string); the base's argument |
+| 2 | `DeltaHulkClass` | `app/client/aux_roots.h:1147` | d24: the class's (the client's root string); the base's argument |
+| 2 | `DeltaStargateClass` | `app/client/aux_roots.h:1202` | d24: the client's root string "Stargate", Westwood XxxClass (D24); structure = C# StargateObject (C# fields = ours (same names, same order)) |
+| 2 | `DeltaStargateClass` | `app/client/aux_roots.h:1207` | d24: the class's (the client's root string); the base's argument |
+| 2 | `DeltaStargateClass` | `app/client/aux_roots.h:1215` | d24: the class's (the client's root string); the base's argument |
 | 2 | `DeltaDecorationClass` | `app/client/aux_roots_decoration.h:18` | d24: the client's root string "Decoration", Westwood XxxClass (D24); structure = C# DecorationObject (C# fields = ours (same names, same order)) |
 | 2 | `name` | `app/client/aux_roots_group.h:25` | builder: parameter of DeltaGroupMember |
 | 2 | `DeltaGroupInfoClass` | `app/client/aux_roots_group.h:34` | net7: Net-7 AuxGroupInfo confirmed by structure (C# fields = ours (same names, same order); Net-7 Construct 11 children = ours); C# PilotGroupInfo |
@@ -19708,6 +19723,8 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `Initial` | `app/client/fontdatabase.h:203` | the ini key |
 | 2 | `Speed` | `app/client/fontdatabase.h:205` | the ini key |
 | 2 | `Time` | `app/client/fontdatabase.h:206` | the ini key |
+| 2 | `FontManagerClass::Peek_Font` | `app/client/fontmanager.cpp:489` | builder: Find's body inline; object the render object the fonts are keyed by |
+| 2 | `object` | `app/client/fontmanager.cpp:489` | builder: parameter of FontManagerClass::Peek_Font |
 | 2 | `fontmanager.h` | `app/client/fontmanager.h:17` | d24: header name assumed from the client's fontmanager.cpp |
 | 2 | `ManagedFontClass` | `app/client/fontmanager.h:34` | what the manager holds per id (0x24 bytes; its +4 is the id) |
 | 2 | `object` | `app/client/fontmanager.h:38` | the render object Create_Wrapped_Styles gets |
@@ -22209,11 +22226,15 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `Process_Input` | `app/client/ui_radio_list.h:25` | d24: override of the NAME 5 virtual |
 | 2 | `Activate` | `app/client/ui_radio_main.h:18` | d24: override of the NAME 5 virtual |
 | 2 | `Process_Input` | `app/client/ui_radio_main.h:20` | d24: override of the NAME 5 virtual |
+| 2 | `root` | `app/client/ui_refinery.cpp:234` | builder: parameter of Unknown_Manu_Raw_Field |
+| 2 | `name` | `app/client/ui_refinery.cpp:234` | builder: parameter of Unknown_Manu_Raw_Field |
 | 2 | `found` | `app/client/ui_refinery.cpp:264` | builder |
 | 2 | `found` | `app/client/ui_refinery.cpp:264` | builder: parameter of found |
 | 2 | `validity` | `app/client/ui_refinery.cpp:264` | builder: parameter of found |
+| 2 | `validity_field` | `app/client/ui_refinery.cpp:441` | builder; was v |
 | 2 | `validity` | `app/client/ui_refinery.cpp:442` | builder |
 | 2 | `validity` | `app/client/ui_refinery.cpp:442` | builder: parameter of validity |
+| 2 | `iterations_field` | `app/client/ui_refinery.cpp:443` | builder; was n |
 | 2 | `iterations` | `app/client/ui_refinery.cpp:444` | builder |
 | 2 | `iterations` | `app/client/ui_refinery.cpp:444` | builder: parameter of iterations |
 | 2 | `list` | `app/client/ui_refinery.cpp:533` | builder: the target's KnownFormula list, when set |
@@ -28182,7 +28203,6 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 3 | `FactionButtons` | `app/client/ui_faction.h:38` | agree qwen+sonnet; was UnknownC8 |
 | 3 | `client` | `app/client/ui_faction_panel.h:29` | agree qwen+sonnet: as BioInterface's |
 | 3 | `ExitButton` | `app/client/ui_faction_panel.h:38` | agree qwen+sonnet: its model 'EXIT01' |
-| 3 | `Delete_Player` | `app/client/ui_friends.cpp:42` | agree qwen+sonnet; was Unknown_Delete_Player: neutral |
 | 3 | `Location` | `app/client/ui_friends.h:27` | agree qwen+sonnet: its style's |
 | 3 | `UIFriendsClass` | `app/client/ui_friends.h:32` | agree qwen+sonnet: (2 d24) / class-from-file (D24) for app\client\ui_friends.cpp |
 | 3 | `UIFriendsClass` | `app/client/ui_friends.h:35` | agree qwen+sonnet: ChatPanelUIBase's |
@@ -31702,7 +31722,7 @@ The thunk order: retail's decorated name hashes into its slot of LINK's thunk ta
 | assert | 28 |
 | kind not stated (old form) | 658 |
 | rtti | 2 |
-| string | 77 |
+| string | 83 |
 | thunk | 25 |
 | thunk A | 306 |
 | thunk B | 4 |
