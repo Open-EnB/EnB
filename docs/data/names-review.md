@@ -10,8 +10,8 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 5 | the client names it (a string, RTTI, an assert, `__FILE__`, the thunk order) | 1548 | 658 |
 | 4 | unused | 0 | 0 |
 | 3 | two models agree, and the name follows the conventions | 6330 | 0 |
-| 2 | one namer's description of what it is or does | 6572 | 3223 |
-| 1 | does not describe: a placeholder, a filler name (untagged declarations score 1 too: declcensus.py) | 18766 | 5244 |
+| 2 | one namer's description of what it is or does | 6585 | 3223 |
+| 1 | does not describe: a placeholder, a filler name (untagged declarations score 1 too: declcensus.py) | 18758 | 5239 |
 
 ## For review (score 3 and below)
 
@@ -580,7 +580,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown22C` | `app/client/avatar.h:211` | untagged neutral name |
 | 1 | `Unknown230` | `app/client/avatar.h:212` | untagged neutral name |
 | 1 | `Unknown232` | `app/client/avatar.h:214` | untagged neutral name |
-| 1 | `Unknown_Inline_231` | `app/client/avatar.h:215` | neutral (D10) |
+| 1 | `Unknown_Inline_231` | `app/client/avatar.h:215` | neutral: IsHeadMode and +0x214 = true together, the flag given (the tab switches 0x556B20 / 0x54DFE0 and 0x54BD30 inline it) |
 | 1 | `Unknown233` | `app/client/avatar.h:216` | untagged neutral name |
 | 1 | `Unknown234` | `app/client/avatar.h:217` | untagged neutral name |
 | 1 | `Unknown238` | `app/client/avatar.h:218` | untagged neutral name |
@@ -5929,7 +5929,6 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown_588A70` | `app/client/sclient.cpp:801` | untagged neutral name |
 | 1 | `Unknown_74D990` | `app/client/sclient.cpp:806` | untagged neutral name |
 | 1 | `Unknown_56BA80` | `app/client/sclient.cpp:814` | untagged neutral name |
-| 1 | `Unknown_56BA40` | `app/client/sclient.cpp:815` | untagged neutral name |
 | 1 | `Unknown_20` | `app/client/sclient.cpp:821` | untagged neutral name |
 | 1 | `Unknown1128` | `app/client/sclient.cpp:830` | untagged neutral name |
 | 1 | `Unknown_42EDB0` | `app/client/sclient.cpp:839` | untagged neutral name |
@@ -8134,7 +8133,6 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown_54FFC0` | `app/client/ui_avatar_cust.cpp:709` | untagged neutral name |
 | 1 | `Unknown_497300` | `app/client/ui_avatar_cust.cpp:729` | untagged neutral name |
 | 1 | `Unknown_54F6F0` | `app/client/ui_avatar_cust.cpp:805` | untagged neutral name |
-| 1 | `Unknown214` | `app/client/ui_avatar_cust.cpp:813` | untagged neutral name |
 | 1 | `Unknown_54E3C0` | `app/client/ui_avatar_cust.cpp:831` | untagged neutral name |
 | 1 | `Unknown_550550` | `app/client/ui_avatar_cust.cpp:862` | untagged neutral name |
 | 1 | `Unknown34` | `app/client/ui_avatar_cust.cpp:875` | untagged neutral name |
@@ -8401,7 +8399,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown2C_0A` | `app/client/ui_avatr.cpp:874` | untagged neutral name |
 | 1 | `Unknown_5859A0` | `app/client/ui_avatr.cpp:875` | untagged neutral name |
 | 1 | `Unknown_55AE50` | `app/client/ui_avatr.cpp:880` | untagged neutral name |
-| 1 | `Unknown214` | `app/client/ui_avatr.cpp:1009` | untagged neutral name |
+| 1 | `Unknown_Inline_231` | `app/client/ui_avatr.cpp:1008` | untagged neutral name |
 | 1 | `Unknown_5571D0` | `app/client/ui_avatr.cpp:1044` | untagged neutral name |
 | 1 | `Unknown_558060` | `app/client/ui_avatr.cpp:1062` | untagged neutral name |
 | 1 | `Unknown_5860B0` | `app/client/ui_avatr.cpp:1067` | untagged neutral name |
@@ -8418,8 +8416,8 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `UIAvatrRaces` | `app/client/ui_avatr.cpp:1160` | neutral (D10) |
 | 1 | `UIAvatrUnknown2ECStruct` | `app/client/ui_avatr.cpp:1174` | untagged neutral name |
 | 1 | `Unknown_585D10` | `app/client/ui_avatr.cpp:1176` | untagged neutral name |
-| 1 | `Unknown_55BAC0_Model` | `app/client/ui_avatr.cpp:1305` | neutral (D10). 0x55BAC0's inline layer over 0x497300; the two dead Num_Refs() reads are a budget device (D272, provisional: not known to be the client's): with them the third temporary's and the model's ~RefCountPtr stay out of line as the client's (0x40E2D2), with one or none the third temporary's is inline (attempts.py show 0x55BAC0) |
-| 1 | `Unknown_Palette_Model` | `app/client/ui_avatr.cpp:1349` | neutral (D10). Set_Palette's inline layer over 0x497300, no dead reads: with it 0x557290's four inlined palettes call the palette's and the model's ~RefCountPtr 0x4740B0 out of line as the client (B36); likely a header inline over 0x497300 (0x55BAC0's layer above is the same with two budget reads, which the palette sites do not take) |
+| 1 | `Unknown_55BAC0_Model` | `app/client/ui_avatr.cpp:1305` | neutral: (D10). device (D302): dead-read x2 (inline layer), holds 0x55BAC0; 0x55BAC0's inline layer over 0x497300; the two dead Num_Refs() reads are a budget device (D272, provisional: not known to be the client's): with them the third temporary's and the model's ~RefCountPtr stay out of line as the client's (0x40E2D2), with one or none the third temporary's is inline (attempts.py show 0x55BAC0) |
+| 1 | `Unknown_Palette_Model` | `app/client/ui_avatr.cpp:1349` | neutral: (D10). device (D302): inline-layer, holds 0x554E80 0x557290; Set_Palette's inline layer over 0x497300, no dead reads: with it 0x557290's four inlined palettes call the palette's and the model's ~RefCountPtr 0x4740B0 out of line as the client (B36); likely a header inline over 0x497300 (0x55BAC0's layer above is the same with two budget reads, which the palette sites do not take) |
 | 1 | `Unknown_77E9D0` | `app/client/ui_avatr.cpp:1418` | untagged neutral name |
 | 1 | `Unknown18` | `app/client/ui_avatr.cpp:1452` | untagged neutral name |
 | 1 | `Unknown_77FC20` | `app/client/ui_avatr.cpp:1456` | untagged neutral name |
@@ -8744,7 +8742,6 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown_56C6A0` | `app/client/ui_chat_panel.cpp:281` | untagged neutral name |
 | 1 | `Unknown114` | `app/client/ui_chat_panel.cpp:286` | untagged neutral name |
 | 1 | `Unknown_54` | `app/client/ui_chat_panel.cpp:450` | untagged neutral name |
-| 1 | `Unknown_56BA40` | `app/client/ui_chat_panel.cpp:464` | untagged neutral name |
 | 1 | `Unknown34` | `app/client/ui_chat_panel.cpp:474` | untagged neutral name |
 | 1 | `Unknown_65FFC0` | `app/client/ui_chat_panel.cpp:479` | untagged neutral name |
 | 1 | `Unknown_56C0C0` | `app/client/ui_chat_panel.cpp:490` | untagged neutral name |
@@ -8790,7 +8787,6 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown_5658B0` | `app/client/ui_chat_panel.cpp:1014` | untagged neutral name |
 | 1 | `Unknown_565BA0` | `app/client/ui_chat_panel.cpp:1032` | untagged neutral name |
 | 1 | `Unknown_565C00` | `app/client/ui_chat_panel.cpp:1045` | untagged neutral name |
-| 1 | `Unknown_565C40` | `app/client/ui_chat_panel.cpp:1052` | untagged neutral name |
 | 1 | `Unknown_565D80` | `app/client/ui_chat_panel.cpp:1066` | untagged neutral name |
 | 1 | `Unknown_567540` | `app/client/ui_chat_panel.cpp:1081` | untagged neutral name |
 | 1 | `Unknown_565F30` | `app/client/ui_chat_panel.cpp:1087` | untagged neutral name |
@@ -8855,8 +8851,6 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown_565BA0` | `app/client/ui_chat_panel.h:64` | untagged neutral name |
 | 1 | `Unknown_565BC0` | `app/client/ui_chat_panel.h:65` | untagged neutral name |
 | 1 | `Unknown_565C00` | `app/client/ui_chat_panel.h:66` | untagged neutral name |
-| 1 | `index` | `app/client/ui_chat_panel.h:67` | neutral |
-| 1 | `Unknown_565C40` | `app/client/ui_chat_panel.h:67` | untagged neutral name |
 | 1 | `name` | `app/client/ui_chat_panel.h:68` | cpacket.cpp's |
 | 1 | `Unknown_565D80` | `app/client/ui_chat_panel.h:68` | untagged neutral name |
 | 1 | `name` | `app/client/ui_chat_panel.h:69` | neutral |
@@ -8894,8 +8888,6 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `id` | `app/client/ui_chat_panel.h:90` | neutral |
 | 1 | `Unknown_5698F0` | `app/client/ui_chat_panel.h:90` | untagged neutral name |
 | 1 | `Unknown_569A00` | `app/client/ui_chat_panel.h:91` | untagged neutral name |
-| 1 | `on` | `app/client/ui_chat_panel.h:93` | what Do_Frame passes |
-| 1 | `Unknown_56BA40` | `app/client/ui_chat_panel.h:93` | untagged neutral name |
 | 1 | `Unknown_56BA80` | `app/client/ui_chat_panel.h:94` | untagged neutral name |
 | 1 | `show` | `app/client/ui_chat_panel.h:95` | neutral: parameter of Show_Message_Button |
 | 1 | `text` | `app/client/ui_chat_panel.h:95` | neutral: parameter of Show_Message_Button |
@@ -19004,6 +18996,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `anim` | `app/client/avatar.cpp:1775` | builder: the animation number of the tag |
 | 2 | `forward` | `app/client/avatar.cpp:3553` | inferred name for the X-axis/direction dot product |
 | 2 | `PlayerNLP` | `app/client/avatar.h:195` | PlayerNLP != 0 assert |
+| 2 | `on` | `app/client/avatar.h:215` | builder: parameter of Unknown_Inline_231 |
 | 2 | `HeadSource` | `app/client/avatar.h:238` | '!HeadSource \|\| !BodyObj' assert |
 | 2 | `HeadObj` | `app/client/avatar.h:240` | '!HeadObj' assert (0x786370 sets hidden) |
 | 2 | `BodyObj` | `app/client/avatar.h:244` | '!HeadSource \|\| !BodyObj' assert (0x786370 / 0x7863E0) |
@@ -21440,6 +21433,8 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `avatar` | `app/client/ui_attrb_skills.cpp:591` | builder: id the client's AvatarID, avatar holds Client->As_Space_Client()->Unknown_74C840(id) |
 | 2 | `Process_Input` | `app/client/ui_attrb_skills.h:26` | d24: InterfaceClass's / override of the NAME 5 virtual |
 | 2 | `InterfaceMesh` | `app/client/ui_attrb_skills.h:43` | builder: Init's FAIL_IF '!InterfaceMesh' (l.121) |
+| 2 | `avatar` | `app/client/ui_avatar_cust.cpp:812` | builder |
+| 2 | `avatar` | `app/client/ui_avatar_cust.cpp:824` | builder |
 | 2 | `starbase` | `app/client/ui_avatar_cust.cpp:966` | builder: what it holds |
 | 2 | `Left_Held` | `app/client/ui_avatar_cust.cpp:1045` | +0x64, the left button held |
 | 2 | `bone` | `app/client/ui_avatar_cust.cpp:1067` | builder: the pull's bone in the model |
@@ -21467,6 +21462,11 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `Split` | `app/client/ui_avatar_dialog.h:56` | what it does |
 | 2 | `Text` | `app/client/ui_avatar_dialog.h:57` | what it holds |
 | 2 | `Talk` | `app/client/ui_avatar_dialog.h:60` | their style names |
+| 2 | `avatar` | `app/client/ui_avatr.cpp:1008` | builder |
+| 2 | `avatar` | `app/client/ui_avatr.cpp:1023` | builder |
+| 2 | `avatar` | `app/client/ui_avatr.cpp:1037` | builder |
+| 2 | `robj` | `app/client/ui_avatr.cpp:1305` | builder: parameter of Unknown_55BAC0_Model |
+| 2 | `robj` | `app/client/ui_avatr.cpp:1349` | builder: parameter of Unknown_Palette_Model |
 | 2 | `model` | `app/client/ui_avatr.cpp:1497` | builder |
 | 2 | `model` | `app/client/ui_avatr.cpp:1813` | builder |
 | 2 | `bone` | `app/client/ui_avatr.cpp:1813` | builder |
@@ -21516,6 +21516,10 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `manager` | `app/client/ui_chat_panel.h:48` | builder: parameter of Add_Keys |
 | 2 | `manager` | `app/client/ui_chat_panel.h:49` | builder: parameter of Remove_Control_Keys |
 | 2 | `command` | `app/client/ui_chat_panel.h:52` | builder: parameter of Unknown_5638E0 |
+| 2 | `Set_Reply_Target` | `app/client/ui_chat_panel.h:67` | builder: names the +0x188 entry 'index' the reply target ('To %s:'); was Unknown_565C40 |
+| 2 | `index` | `app/client/ui_chat_panel.h:67` | builder: parameter of Set_Reply_Target |
+| 2 | `Set_Lag_Flag` | `app/client/ui_chat_panel.h:93` | builder: the lag flag Do_Frame passes when it changes; was Unknown_56BA40 |
+| 2 | `on` | `app/client/ui_chat_panel.h:93` | builder: parameter of Set_Lag_Flag |
 | 2 | `chat_int` | `app/client/ui_chat_panel.h:101` | builder: the FAIL_IF's |
 | 2 | `ChatInt` | `app/client/ui_chat_panel.h:131` | builder: the assert's 'ChatInt.Peek()' |
 | 2 | `Is_Request_Pending` | `app/client/ui_chat_panel.h:149` | builder: what it returns (the file-static helpers' agreed name) |
@@ -22526,6 +22530,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `Activate` | `app/client/ui_symbolchat.h:36` | d24: override of the NAME 5 virtual |
 | 2 | `Process_Input` | `app/client/ui_symbolchat.h:39` | d24: override of the NAME 5 virtual |
 | 2 | `Quit_Talk_Tree` | `app/client/ui_talkt.cpp:61` | builder: the FAIL_IF's |
+| 2 | `sclient` | `app/client/ui_talkt.cpp:336` | builder |
 | 2 | `mode` | `app/client/ui_talkt.h:19` | builder: parameter of client |
 | 2 | `Activate` | `app/client/ui_talkt.h:22` | d24: override of the NAME 5 virtual |
 | 2 | `event_id` | `app/client/ui_talkt.h:26` | builder: the FAIL_IFs' |
