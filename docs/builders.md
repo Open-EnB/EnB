@@ -151,19 +151,19 @@ before placing (`docs/data/triage.md`).
    you touched or removed, and any other device added (layer, pragma, kept direct read): function, file:line, kind, what it
    holds; each kept or added one carries `// device (D302): ...` in the source.
 
-## 4. Which model runs what (D72, revised by D263)
+## 4. Which model runs what (D72, consolidated 2026-12-02)
 
 | Role | Model | Why |
 |---|---|---|
 | Coordinator | Opus | the user's choice (D96, after D93's evaluation) |
 | Builders: verify loops, byte matching, RE, programs | **Opus** (default) | their tokens are mostly tool output; a stronger model doesn't cut the iteration count |
-| A stuck function (any residue class: D271 lifts D89's register / order bar), largest first: round one at medium effort, round two at high, each under D89's per-round limit as D273 / D274 count it (8 hypothesis batches a round as a checkpoint: go on while recent batches cut the residue or an evidence-backed lead remains, stop after three batches in a row that cut nothing; each hypothesis written first; a batch may compile any number of variants locally through a batch tool that returns a filtered summary); a round that raises the best score does not count; two rounds without progress park it with its attempts row | Opus (D263, D271; the effort level set on the Agent call) | Fable builders gave about a third of Opus's pairs a point (week of 2026-11-10); the user's effort ladder replaces a repeat of the same builder |
+| A stuck function (any residue class: D271 lifts D89's register / order bar), largest first: round one at medium effort, round two at high, each under D89's per-round limit as D273 / D274 count it (8 hypothesis batches a round as a checkpoint: go on while recent batches cut the residue or an evidence-backed lead remains, stop after three batches in a row that cut nothing; each hypothesis written first; a batch may compile any number of variants locally through a batch tool that returns a filtered summary); a round that raises the best score does not count; a step without progress moves it to the next: **Opus medium -> Opus high -> Fable high**, then it is parked with its attempts row until a new lever | Opus medium, Opus high, then Fable high (D72; the effort level set on the Agent call) | the user's effort ladder replaces a repeat of the same builder; Fable, about a third of Opus's pairs a point (week of 2026-11-10), only as the last step |
 | Read-only audits, cross-referencing, doc moves, log digging, generator reruns: anything a tool checks afterwards (verify, names.py, a diff); Explore agents | Sonnet | cheap, and the check catches mistakes |
 | Landing finished branches for the coordinator (`.claude/agents/lander.md`: `wt.py bring-over`, one line back per branch) | Sonnet (D223) | the tools decide; it never edits source, and the logs stay out of the coordinator's context |
 | The harness check (D182) and a client run or replay for the coordinator (`.claude/agents/checker.md`: one line back per program) | Sonnet (D226) | the programs decide; it never edits source, and the logs and the frame stay out of the coordinator's context |
 | Filing builders' traps and leftovers into workflow.md §3 and progress.md §4, and returning their calls and proposals to the coordinator (`.claude/agents/doc-filer.md`) | Sonnet (D226, D246) | it quotes the reports and docs_check checks it; the log entry, the decisions and §3 stay the coordinator's |
 | Grep-level searches, log triage | Haiku | never edits tree code |
-| Known-pattern new-file rows, files' untried functions, bounded POC and triage items (30-60 min each), when the user's agy window has room (down to its floor) | Gemini 4 Hydrogen (high) through agy (D187, D263; `tools/agy/README.md`) | the user's Google subscription, outside the Claude windows (about 255 pairs in one session at no Claude cost); the coordinator verifies each landing and runs the POC itself |
+| Known-pattern new-file rows, files' untried functions, bounded triage items (30-60 min each; not a step of the stuck-function ladder), when the user's agy window has room (down to its floor) | Gemini 4 Hydrogen (high) through agy (D187, D263; `tools/agy/README.md`) | the user's Google subscription, outside the Claude windows (about 255 pairs in one session at no Claude cost); the coordinator verifies each landing and runs the client checks itself |
 
 **Order of worth** (pairs per meter point, the week of 2026-11-10:
 [archive/week-2026-11-10-record.md](archive/week-2026-11-10-record.md)): crediting ~430, known-pattern new files

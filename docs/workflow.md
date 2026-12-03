@@ -188,7 +188,7 @@ record it (`attempts.py record ADDR ... --status parked --blocker register|order
 third attempt by anyone: VC6 collapses local rewrites into a few canonical outputs (Make_Screen_Shot 0x9182C0
 took ~110 forms to learn this; a two-value clamp swapped esi / edi / ebp under ~120 forms); the lever is
 function-wide or nowhere, and it waits for a lever proven on another function. An inline-budget, frame or
-shape residue gets one Fable round under D72 and D89 (builders.md §4): 8 forms from stated hypotheses, then
+shape residue climbs D72's ladder (builders.md §4: Opus medium -> Opus high -> Fable high), then
 a written explanation in attempts.csv and `LIMIT REACHED`; `attempts.py check` refuses a later retry
 unless `--lever` cites a new row of the table in §3.1.2.
 
