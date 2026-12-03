@@ -65,3 +65,12 @@ A landable form's string must keep M, P, F, N and R: without them the COMDAT pai
 Batch 16 (real vector accessors: the DefPtr stores through _DefaultSIM[n] / _DefaultPSW[n] directly, chained or not, the
 references after them or inside the key block, no references at all): none exact; the head reaches MPPFF with one
 direct store or the chained direct form, but the code changes (128 rows and more).
+
+Batch 17 (diagnostic): the two dead reads as _DefaultPSW.size(); _DefaultSIM.size(); are exact too, after the two
+first resizes or at the loop's end (after _NumKeyDefs++); at the function's end (before or after Load_Keys) they are
+not (the last resize goes inline: MPPFFHssiseHssiseNssiseHssise). So the two expansions sit before the final resizes.
+Batch 18 (diagnostic): the two size FAIL_IF conditions written twice (hand-expanded: cond && cond && report,
+cond ? report : cond, nested if, cond && (cond ? report : 0)) change the code (93 rows and more); with the second
+evaluation after the report call (cond && (report, cond)) the decision string is the client's exactly but the
+re-test costs 61 rows. Not confirmed as the source of the two expansions, not excluded in another shape.
+Batches 15, 17 and 18 are 34 more forms (about 455 in all).
