@@ -18,12 +18,12 @@
 
 #include "..\shared\auxdata\delta_numbering.h"
 #define AUX_CTORS_SKILL
-#define AUX_CTORS_ITEM
 #define AUX_CTORS_MISSION
 #define AUX_CTORS_FACTION
 #define AUX_CTORS_GROUP
 #define AUX_CTORS_PLAYER
 #include "aux_roots_player.h"	// the skill classes, the item's, then the mission's, faction's, group's and player's (ui_faction)
+#include "aux_item.h"
 #include "aux_roots_send.h"
 
 #endif //__AUX_PLAYER_H

@@ -1,0 +1,4 @@
+{
+ "copy": "reconstructed",
+ "description": "The item family as a plain header: aux_roots_item.h's classes (Item, Effect, EquipItem) and their inline constructors (Item 0x6FA150); an object that includes it numbers the item family's Delta types and no other family's (RECONSTRUCTED; PROVISIONAL file name and placement, D137)"
+}

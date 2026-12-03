@@ -77,7 +77,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `aux_group_player.h` | `app/client/aux_group_player.h:9` | provisional file name and placement, D137 (the client's headers are not named by any string) |
 | 1 | `aux_group_ship.h` | `app/client/aux_group_ship.h:11` | provisional file name (the client's headers are not named by any string) |
 | 1 | `aux_harvestable.h` | `app/client/aux_harvestable.h:9` | provisional file name (the client's headers are not named by any string) |
-| 1 | `aux_item.h` | `app/client/aux_item.h:9` | provisional file name (the client's headers are not named by any string) |
+| 1 | `aux_item.h` | `app/client/aux_item.h:9` | provisional file name and placement, D137 (the client's headers are not named by any string) |
 | 1 | `aux_lego.h` | `app/client/aux_lego.h:9` | provisional file name (the client's headers are not named by any string) |
 | 1 | `aux_manu.h` | `app/client/aux_manu.h:9` | provisional file name (the client's headers are not named by any string) |
 | 1 | `aux_mission.h` | `app/client/aux_mission.h:11` | provisional file name (the client's headers are not named by any string) |
@@ -18950,7 +18950,8 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `filename` | `app/client/acticon.h:52` | builder: parameter of Load_Actions |
 | 2 | `name` | `app/client/aux_buff.h:28` | builder: parameter of DeltaBuffElementContainer::DeltaBuffElementContainer |
 | 2 | `name` | `app/client/aux_group.h:41` | builder: parameter of DeltaGroupContainer::DeltaGroupContainer |
-| 2 | `name` | `app/client/aux_item.h:26` | builder: parameter of DeltaItemContainer::DeltaItemContainer |
+| 2 | `name` | `app/client/aux_item.h:24` | builder: parameter of DeltaItemContainer::DeltaItemContainer |
+| 2 | `name` | `app/client/aux_item.h:50` | builder: parameter of DeltaItemEffectContainer::DeltaItemEffectContainer |
 | 2 | `name` | `app/client/aux_roots.h:308` | builder: parameter of DeltaStatsContainer |
 | 2 | `DeltaLegoClass::DeltaLegoClass` | `app/client/aux_roots.h:366` | net7: the class's (Net-7's structure name); the field's name, the base's argument |
 | 2 | `name` | `app/client/aux_roots.h:366` | builder: parameter of DeltaLegoClass::DeltaLegoClass |
@@ -18994,9 +18995,8 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `name` | `app/client/aux_roots_group.h:37` | builder: parameter of DeltaGroupContainer |
 | 2 | `Type_Name` | `app/client/aux_roots_hull.h:19` | builder: the pairs' type-name overload (kv_pair.h's Get_Type_Name passes the value) |
 | 2 | `name` | `app/client/aux_roots_item.h:22` | builder: parameter of DeltaItemContainer |
-| 2 | `name` | `app/client/aux_roots_item.h:42` | builder: parameter of DeltaItemEffectContainer |
-| 2 | `name` | `app/client/aux_roots_item.h:55` | builder: parameter of DeltaItemEffectContainer |
-| 2 | `DeltaEquipItemClass` | `app/client/aux_roots_item.h:65` | net7: Net-7 AuxEquipItem confirmed by structure (C# fields differ (4 vs 14); Net-7 Construct 14 children = ours); C# EquippedItem |
+| 2 | `name` | `app/client/aux_roots_item.h:41` | builder: parameter of DeltaItemEffectContainer |
+| 2 | `DeltaEquipItemClass` | `app/client/aux_roots_item.h:50` | net7: Net-7 AuxEquipItem confirmed by structure (C# fields differ (4 vs 14); Net-7 Construct 14 children = ours); C# EquippedItem |
 | 2 | `DeltaAttachmentClass` | `app/client/aux_roots_lego.h:18` | net7: Net-7 AuxAttachment confirmed by structure (C# fields = ours (same names, same order); Net-7 Construct 4 children = ours); C# LegoAttachment |
 | 2 | `DeltaLegoClass` | `app/client/aux_roots_lego.h:46` | net7: Net-7 AuxLego confirmed by structure (C# fields = ours (same names, same order); Net-7 Construct 2 children = ours); C# ShipLegos |
 | 2 | `name` | `app/client/aux_roots_manu.h:23` | builder: parameter of ItemSubcategoryData |
