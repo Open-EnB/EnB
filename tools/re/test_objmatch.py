@@ -1036,3 +1036,16 @@ class NbXcuStretch(unittest.TestCase):
 
 if __name__ == '__main__':
     unittest.main()
+
+
+# These cases read retail client.exe (clientimage.DEFAULT_CLIENT), which CI does not have (the game is bring-your-own).
+import clientimage  # noqa: E402
+_NEEDS_CLIENT = ('CallTies', 'CkCallseq', 'CkCallseqVtbl', 'ContribShorts', 'ContribTies', 'Cr1NamedTargets',
+                 'Cr6NamedCallers', 'Cr7Callers', 'EdgeOrder', 'FuncletBeyond', 'FuncletEvidence', 'FuncletTies', 'GapEdge',
+                 'GapOrder', 'NbXcuStretch', 'PushedEvidence', 'PushedTies', 'ShortOrder', 'Cr2DataAgree', 'Cr2ExternData',
+                 'Cr2Tiling', 'Cr2XcuStarts', 'Cr3GapHolder', 'Cr4XcuSparse', 'NamedAway', 'NamedAwayAlone', 'ObXcuOnePerEntry',
+                 'VxSameTargets', 'VxSlotContra', 'VxVtblContra')
+for _name in _NEEDS_CLIENT:
+    if _name in globals():
+        globals()[_name] = unittest.skipUnless(os.path.exists(clientimage.DEFAULT_CLIENT),
+                                               'retail client.exe not present')(globals()[_name])
