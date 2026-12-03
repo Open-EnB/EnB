@@ -50,10 +50,14 @@ class DataRefs(unittest.TestCase):
 class Named(unittest.TestCase):
     def test_reverse_rows_are_thunk_rows(self):
         rows = json.load(open(symbols.NAMED, encoding='utf-8'))
-        rev = [r for r in rows if r.get('kind') == 'thunk']
+        thunks = [r for r in rows if r.get('kind') == 'thunk']
+        for r in thunks:        # every thunk row renames a thunk (SA2a added the off-order slots, 2026-11-27)
+            self.assertTrue(r['symbol'].startswith('j_') and r['replaces'].startswith('j_'), r)
+        # the rule's reversals: a vtable-style ??_E name the window shows is the scalar ??_G
+        rev = [r for r in thunks if r['replaces'].startswith('j_??_E')]
         self.assertEqual(len(rev), 6)
         for r in rev:
-            self.assertTrue(r['symbol'].startswith('j_??_G') and r['replaces'].startswith('j_??_E'), r)
+            self.assertTrue(r['symbol'].startswith('j_??_G'), r)
 
 
 if __name__ == '__main__':

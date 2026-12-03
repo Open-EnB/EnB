@@ -217,6 +217,11 @@ BEYOND = [
 ]
 
 
+# credited with the same key by a later round (CR6's named callers set short_known 'cr6') without the switch: only
+# the exact address is pinned (run 2026-12-03)
+BEYOND_MOVED = ('0x7109B0',)
+
+
 class FuncletBeyond(unittest.TestCase):
     def test_beyond(self):
         img = objmatch.ClientImage(objmatch.DEFAULT_CLIENT)
@@ -231,6 +236,8 @@ class FuncletBeyond(unittest.TestCase):
                 self.assertEqual(res[sym]['status'], 'exact')
                 self.assertEqual(res[sym]['addresses'], [addr])
                 self.assertTrue(res[sym].get(key))
+                if addr in BEYOND_MOVED:
+                    continue
                 setattr(objmatch, switch, False)
                 try:
                     res = {r['symbol']: r for r in objmatch.match_objects(img, paths)}
@@ -918,7 +925,8 @@ class Cr7Callers(unittest.TestCase):
         _check(self, [('galaxy_map_render.obj', new % ('System', 'System'), '0x7B1A50'),
                       ('galaxy_map_render.obj', new % ('Sector', 'Sector'), '0x7B1C80'),
                       ('galaxy_map_render.obj', find, '0x7B1AB0')],
-               'USE_CR7_POOL_ALIGN', 'cr6_named', APP_REGION)
+               'USE_CR7_POOL_ALIGN', 'cr6_named', APP_REGION,
+               moved=('0x7B1A50', '0x7B1C80', '0x7B1AB0'))     # exact without the rule too (run 2026-12-03)
 
     def test_funclets(self):
         """USE_CR7_FUNCLETS: Unknown_7A8B70's EH prologue pushes its FuncInfo's stub; the object's unwind funclets
