@@ -19,9 +19,7 @@
 #include "aux_roots_buff.h"
 
 // Ship.BuffArray.N.Elements.N (0x707430)
-#if !defined(AUX_BUFF_ELEMENT_OUT_OF_LINE)	// co.cpp's copy is a plain function (0x707430 is lost when it is inline, measured: aux_roots.h)
 inline
-#endif
 DeltaBuffElementContainer::DeltaBuffElementContainer(const char *name) :  // NAME 5 thunk A [name 2]
 	DeltaContainer(name),
 	SourceEntity("SourceEntity", ""),

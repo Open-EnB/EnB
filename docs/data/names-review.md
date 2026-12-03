@@ -88,14 +88,14 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `aux_mission.h` | `app/client/aux_mission.h:10` | provisional file name and placement, D137 (the client's headers are not named by any string) |
 | 1 | `aux_player.h` | `app/client/aux_player.h:9` | provisional file name and placement, D137 (the client's headers are not named by any string) |
 | 1 | `UnknownSendRootClass` | `app/client/aux_player.h:30` | untagged neutral name |
-| 1 | `aux_roots.h` | `app/client/aux_roots.h:10` | provisional file name and placement, D137 (the client's headers are not named by any string) |
-| 1 | `unknown` | `app/client/aux_roots.h:29` | neutral: parameter of DeltaStarbaseClass |
-| 1 | `unknown` | `app/client/aux_roots.h:45` | neutral: parameter of PlanetAuxDataClass |
-| 1 | `unknown` | `app/client/aux_roots.h:61` | neutral: parameter of HulkAuxDataClass |
-| 1 | `Unknown420` | `app/client/aux_roots.h:94` | neutral (D10): a member, not a field of the tree |
-| 1 | `Unknown424` | `app/client/aux_roots.h:95` | neutral (D10): a member, not a field of the tree |
-| 1 | `Unknown428` | `app/client/aux_roots.h:96` | neutral (D10): a member, not a field of the tree |
-| 1 | `unknown` | `app/client/aux_roots.h:145` | neutral: parameter of GateAuxDataClass |
+| 1 | `aux_roots.h` | `app/client/aux_roots.h:8` | provisional file name and placement, D137 (the client's headers are not named by any string) |
+| 1 | `unknown` | `app/client/aux_roots.h:26` | neutral: parameter of DeltaStarbaseClass |
+| 1 | `unknown` | `app/client/aux_roots.h:42` | neutral: parameter of PlanetAuxDataClass |
+| 1 | `unknown` | `app/client/aux_roots.h:58` | neutral: parameter of HulkAuxDataClass |
+| 1 | `Unknown420` | `app/client/aux_roots.h:91` | neutral (D10): a member, not a field of the tree |
+| 1 | `Unknown424` | `app/client/aux_roots.h:92` | neutral (D10): a member, not a field of the tree |
+| 1 | `Unknown428` | `app/client/aux_roots.h:93` | neutral (D10): a member, not a field of the tree |
+| 1 | `unknown` | `app/client/aux_roots.h:142` | neutral: parameter of GateAuxDataClass |
 | 1 | `aux_roots_buff.h` | `app/client/aux_roots_buff.h:7` | provisional file name and placement, D137 (the client's headers are not named by any string) |
 | 1 | `aux_roots_faction.h` | `app/client/aux_roots_faction.h:4` | provisional file name, D137 (the client's headers are not named by any string) |
 | 1 | `aux_roots_group.h` | `app/client/aux_roots_group.h:5` | provisional file name (the client's headers are not named by any string) |
@@ -18942,7 +18942,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `Bar` | `app/client/acticon.h:33` | ui_cpit.cpp's 'WARP_BAR' |
 | 2 | `ActionClass` | `app/client/acticon.h:43` | action.ini's 'Action%04d' sections |
 | 2 | `filename` | `app/client/acticon.h:52` | builder: parameter of Load_Actions |
-| 2 | `name` | `app/client/aux_buff.h:25` | builder: parameter of DeltaBuffElementContainer::DeltaBuffElementContainer |
+| 2 | `name` | `app/client/aux_buff.h:23` | builder: parameter of DeltaBuffElementContainer::DeltaBuffElementContainer |
 | 2 | `unknown` | `app/client/aux_decoration.h:29` | builder: parameter of DecoAuxDataClass |
 | 2 | `unknown` | `app/client/aux_decoration.h:37` | builder: parameter of DecoAuxDataClass::DecoAuxDataClass |
 | 2 | `name` | `app/client/aux_faction.h:25` | builder: parameter of DeltaFaction::DeltaFaction |
@@ -18968,15 +18968,15 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `name` | `app/client/aux_mission.h:24` | builder: parameter of DeltaMissionStage::DeltaMissionStage |
 | 2 | `name` | `app/client/aux_mission.h:35` | builder: parameter of DeltaMission::DeltaMission |
 | 2 | `PlayerAuxDataClass::PlayerAuxDataClass` | `app/client/aux_player.h:29` | d24: the class's (its declaration's tag) |
-| 2 | `DeltaStarbaseClass` | `app/client/aux_roots.h:25` | d24: the client's root string "Starbase", Westwood XxxClass (D24); structure = C# StarbaseObject (C# fields = ours (same names, same order)) |
-| 2 | `DeltaStarbaseClass` | `app/client/aux_roots.h:29` | d24: the class's (the client's root string); the base's argument |
-| 2 | `PlanetAuxDataClass` | `app/client/aux_roots.h:45` | d24: the class's (the client's root string); the base's argument |
-| 2 | `HulkAuxDataClass` | `app/client/aux_roots.h:61` | d24: the class's (the client's root string); the base's argument |
-| 2 | `unknown` | `app/client/aux_roots.h:106` | builder: parameter of LightAuxDataClass |
-| 2 | `unknown` | `app/client/aux_roots.h:118` | builder: parameter of LightAuxDataClass::LightAuxDataClass |
-| 2 | `GateAuxDataClass` | `app/client/aux_roots.h:145` | d24: the class's (the client's root string); the base's argument |
-| 2 | `unknown` | `app/client/aux_roots.h:164` | builder: parameter of ComponentAuxDataClass |
-| 2 | `unknown` | `app/client/aux_roots.h:170` | builder: parameter of ComponentAuxDataClass::ComponentAuxDataClass |
+| 2 | `DeltaStarbaseClass` | `app/client/aux_roots.h:22` | d24: the client's root string "Starbase", Westwood XxxClass (D24); structure = C# StarbaseObject (C# fields = ours (same names, same order)) |
+| 2 | `DeltaStarbaseClass` | `app/client/aux_roots.h:26` | d24: the class's (the client's root string); the base's argument |
+| 2 | `PlanetAuxDataClass` | `app/client/aux_roots.h:42` | d24: the class's (the client's root string); the base's argument |
+| 2 | `HulkAuxDataClass` | `app/client/aux_roots.h:58` | d24: the class's (the client's root string); the base's argument |
+| 2 | `unknown` | `app/client/aux_roots.h:103` | builder: parameter of LightAuxDataClass |
+| 2 | `unknown` | `app/client/aux_roots.h:115` | builder: parameter of LightAuxDataClass::LightAuxDataClass |
+| 2 | `GateAuxDataClass` | `app/client/aux_roots.h:142` | d24: the class's (the client's root string); the base's argument |
+| 2 | `unknown` | `app/client/aux_roots.h:161` | builder: parameter of ComponentAuxDataClass |
+| 2 | `unknown` | `app/client/aux_roots.h:167` | builder: parameter of ComponentAuxDataClass::ComponentAuxDataClass |
 | 2 | `name` | `app/client/aux_roots_buff.h:24` | builder: parameter of DeltaBuffElementContainer |
 | 2 | `DeltaElementsClass` | `app/client/aux_roots_buff.h:34` | net7: Net-7 AuxElements at the same place in the tree, its child count differs (Net-7 Construct 4 children != ours 5) |
 | 2 | `DeltaBuffClass` | `app/client/aux_roots_buff.h:38` | net7: Net-7 AuxBuff confirmed by structure (C# fields = ours (same names, same order); Net-7 Construct 5 children = ours); C# Buff |

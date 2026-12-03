@@ -4,8 +4,6 @@
 **	co.obj, 0x6F6000-0x6FBEF0): the Ship root's header, then Starbase, Planet, Hulk (constructors in their classes),
 **	Light, the Decoration root's header, Stargate, the Harvestable root's, the ManufacturingLab's, Component, in
 **	co.obj's COMDAT order. Functional (D42).
-**	AUX_BUFF_ELEMENT_OUT_OF_LINE: co.obj's copy of the buff element's constructor 0x707430 is a plain function
-**	(the one form difference left between objects; not the client's evidence of a macro).
 **
 **	// NAME 1 [aux_roots.h]: provisional file name and placement, D137 (the client's headers are not named by any string)
 */
@@ -18,7 +16,6 @@
 #define __AUX_ROOTS_H
 
 #include "..\shared\auxdata\delta_numbering.h"
-#define AUX_BUFF_ELEMENT_OUT_OF_LINE
 #include "aux_roots_ship.h"
 
 // vtable 0xB00838
