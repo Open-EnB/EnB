@@ -7,11 +7,11 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 
 | Score | Meaning | Names | Of them in the old form |
 |---|---|---|---|
-| 5 | the client names it (a string, RTTI, an assert, `__FILE__`, the thunk order) | 1571 | 661 |
+| 5 | the client names it (a string, RTTI, an assert, `__FILE__`, the thunk order) | 1572 | 661 |
 | 4 | unused | 0 | 0 |
 | 3 | two models agree, and the name follows the conventions | 6328 | 0 |
-| 2 | one namer's description of what it is or does | 6655 | 3221 |
-| 1 | does not describe: a placeholder, a filler name (untagged declarations score 1 too: declcensus.py) | 18758 | 5227 |
+| 2 | one namer's description of what it is or does | 6730 | 3221 |
+| 1 | does not describe: a placeholder, a filler name (untagged declarations score 1 too: declcensus.py) | 18757 | 5223 |
 
 ## For review (score 3 and below)
 
@@ -5855,9 +5855,8 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `StarbaseViewClass::PTrade` | `app/client/sclient.cpp:128` | neutral (D10) |
 | 1 | `SClientCallbackBaseClass` | `app/client/sclient.cpp:262` | neutral (D10) |
 | 1 | `SClientCallbackClass` | `app/client/sclient.cpp:263` | neutral (D10) |
-| 1 | `Unknown_73FEF0` | `app/client/sclient.cpp:267` | untagged neutral name |
-| 1 | `Unknown_740050` | `app/client/sclient.cpp:273` | neutral (D10) |
-| 1 | `words` | `app/client/sclient.cpp:273` | neutral (D10) |
+| 1 | `Unknown_73FEF0` | `app/client/sclient.cpp:267` | neutral: a placeholder kept (the text trimmed of white space; moved only) |
+| 1 | `Unknown_740050` | `app/client/sclient.cpp:273` | neutral: a placeholder kept (D10) |
 | 1 | `Unknown_BE81B0` | `app/client/sclient.cpp:298` | neutral (D10) |
 | 1 | `TestEffectStruct` | `app/client/sclient.cpp:300` | neutral (D10) |
 | 1 | `Unknown_BE7D80` | `app/client/sclient.cpp:300` | untagged neutral name |
@@ -5907,10 +5906,8 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown_54` | `app/client/sclient.cpp:428` | untagged neutral name |
 | 1 | `Unknown129C` | `app/client/sclient.cpp:446` | untagged neutral name |
 | 1 | `Unknown_7C` | `app/client/sclient.cpp:448` | untagged neutral name |
-| 1 | `Unknown_744E50` | `app/client/sclient.cpp:462` | untagged neutral name |
 | 1 | `Unknown_75A5D0` | `app/client/sclient.cpp:468` | untagged neutral name |
 | 1 | `Unknown_79B4B0` | `app/client/sclient.cpp:477` | untagged neutral name |
-| 1 | `Unknown_744C10` | `app/client/sclient.cpp:479` | untagged neutral name |
 | 1 | `Unknown_7518A0` | `app/client/sclient.cpp:482` | untagged neutral name |
 | 1 | `Unknown_514220` | `app/client/sclient.cpp:486` | untagged neutral name |
 | 1 | `Unknown_5141A0` | `app/client/sclient.cpp:488` | untagged neutral name |
@@ -5945,7 +5942,6 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Get_Unknown04` | `app/client/sclient.cpp:844` | untagged neutral name |
 | 1 | `Unknown_802960` | `app/client/sclient.cpp:846` | untagged neutral name |
 | 1 | `Unknown_7436A0` | `app/client/sclient.cpp:847` | untagged neutral name |
-| 1 | `Unknown_744240` | `app/client/sclient.cpp:848` | untagged neutral name |
 | 1 | `Unknown_BE5F34` | `app/client/sclient.cpp:851` | untagged neutral name |
 | 1 | `Unknown_42EA80` | `app/client/sclient.cpp:853` | untagged neutral name |
 | 1 | `Unknown_42E8A0` | `app/client/sclient.cpp:854` | untagged neutral name |
@@ -5955,14 +5951,8 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown_74EDB0` | `app/client/sclient.cpp:877` | untagged neutral name |
 | 1 | `Unknown_751660` | `app/client/sclient.cpp:878` | untagged neutral name |
 | 1 | `Unknown_74F5C0` | `app/client/sclient.cpp:879` | untagged neutral name |
-| 1 | `Unknown_74BD10` | `app/client/sclient.cpp:884` | untagged neutral name |
 | 1 | `Unknown_802930` | `app/client/sclient.cpp:886` | untagged neutral name |
-| 1 | `Unknown_74BF00` | `app/client/sclient.cpp:887` | untagged neutral name |
 | 1 | `Unknown_743290` | `app/client/sclient.cpp:932` | untagged neutral name |
-| 1 | `Unknown_799E40` | `app/client/sclient.cpp:1013` | untagged neutral name |
-| 1 | `Unknown_6E6AD0` | `app/client/sclient.cpp:1021` | untagged neutral name |
-| 1 | `Unknown_7456B0` | `app/client/sclient.cpp:1029` | untagged neutral name |
-| 1 | `Unknown86CRecordClass` | `app/client/sclient.cpp:1033` | untagged neutral name |
 | 1 | `Unknown_743440` | `app/client/sclient.cpp:1064` | untagged neutral name |
 | 1 | `if` | `app/client/sclient.cpp:1067` | neutral: the loop's counter |
 | 1 | `Unknown_Module` | `app/client/sclient.cpp:1078` | neutral (D10) |
@@ -5977,48 +5967,53 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown28` | `app/client/sclient.cpp:1153` | untagged neutral name |
 | 1 | `Unknown_75A570` | `app/client/sclient.cpp:1162` | untagged neutral name |
 | 1 | `Unknown_75A5A0` | `app/client/sclient.cpp:1163` | untagged neutral name |
-| 1 | `Unknown_Delete_Records` | `app/client/sclient.cpp:1298` | neutral (D10) |
-| 1 | `Unknown_745750` | `app/client/sclient.cpp:1309` | untagged neutral name |
-| 1 | `Unknown_79B2B0` | `app/client/sclient.cpp:1313` | untagged neutral name |
-| 1 | `Unknown_755600` | `app/client/sclient.cpp:1330` | untagged neutral name |
-| 1 | `Unknown_745AA0` | `app/client/sclient.cpp:1352` | untagged neutral name |
-| 1 | `Unknown_717430` | `app/client/sclient.cpp:1356` | untagged neutral name |
-| 1 | `Unknown_745B20` | `app/client/sclient.cpp:1361` | untagged neutral name |
-| 1 | `Unknown_7179A0` | `app/client/sclient.cpp:1365` | untagged neutral name |
-| 1 | `Unknown_745B90` | `app/client/sclient.cpp:1370` | untagged neutral name |
-| 1 | `Unknown_745C70` | `app/client/sclient.cpp:1380` | untagged neutral name |
-| 1 | `Unknown_745D50` | `app/client/sclient.cpp:1390` | untagged neutral name |
-| 1 | `Unknown_745DD0` | `app/client/sclient.cpp:1399` | untagged neutral name |
-| 1 | `Unknown_745E40` | `app/client/sclient.cpp:1408` | untagged neutral name |
-| 1 | `Unknown_74B5E0` | `app/client/sclient.cpp:1441` | untagged neutral name |
-| 1 | `Unknown_74B600` | `app/client/sclient.cpp:1447` | untagged neutral name |
-| 1 | `Unknown_74B640` | `app/client/sclient.cpp:1458` | untagged neutral name |
-| 1 | `Unknown_5141E0` | `app/client/sclient.cpp:1464` | untagged neutral name |
-| 1 | `Unknown_74CA70` | `app/client/sclient.cpp:1469` | untagged neutral name |
-| 1 | `Unknown_74D730` | `app/client/sclient.cpp:1475` | untagged neutral name |
-| 1 | `Unknown_Chase_Flag` | `app/client/sclient.cpp:2061` | neutral (D10) |
+| 1 | `SpaceClientClass::Unknown_744240` | `app/client/sclient.cpp:1180` | neutral: a placeholder kept (sclient.h's; moved to the client's order only) |
+| 1 | `Unknown_799E40` | `app/client/sclient.cpp:1198` | untagged neutral name |
+| 1 | `Unknown_6E6AD0` | `app/client/sclient.cpp:1206` | untagged neutral name |
+| 1 | `Unknown86CRecordClass` | `app/client/sclient.cpp:1218` | untagged neutral name |
+| 1 | `Unknown_568690` | `app/client/sclient.cpp:1240` | untagged neutral name |
+| 1 | `Unknown_Resume_All` | `app/client/sclient.cpp:1278` | untagged neutral name |
+| 1 | `Unknown6C` | `app/client/sclient.cpp:1284` | untagged neutral name |
+| 1 | `Unknown_74BFB0` | `app/client/sclient.cpp:1298` | untagged neutral name |
+| 1 | `Unknown_Chase_Flag` | `app/client/sclient.cpp:2061` | neutral: (D10) |
+| 1 | `SpaceClientClass::Unknown_744C10` | `app/client/sclient.cpp:2064` | neutral: a placeholder kept (sclient.h's; moved to the client's order only) |
 | 1 | `Unknown_78` | `app/client/sclient.cpp:2071` | untagged neutral name |
-| 1 | `Unknown_744E70` | `app/client/sclient.cpp:2097` | untagged neutral name |
+| 1 | `SpaceClientClass::Unknown_744E50` | `app/client/sclient.cpp:2088` | neutral: a placeholder kept (sclient.h's; moved to the client's order only) |
+| 1 | `SpaceClientClass::Unknown_744E70` | `app/client/sclient.cpp:2097` | neutral: a placeholder kept (sclient.h's; moved to the client's order only) |
 | 1 | `Unknown_AC` | `app/client/sclient.cpp:2113` | untagged neutral name |
-| 1 | `Unknown_745160` | `app/client/sclient.cpp:2155` | untagged neutral name |
+| 1 | `SpaceClientClass::Unknown_745000` | `app/client/sclient.cpp:2129` | neutral: a placeholder kept (sclient.h's; moved to the client's order only) |
+| 1 | `Unknown_513540` | `app/client/sclient.cpp:2132` | untagged neutral name |
+| 1 | `Unknown_760770` | `app/client/sclient.cpp:2133` | untagged neutral name |
+| 1 | `SpaceClientClass::Unknown_745050` | `app/client/sclient.cpp:2137` | neutral: a placeholder kept (sclient.h's; moved to the client's order only) |
+| 1 | `SpaceClientClass::Unknown_745080` | `app/client/sclient.cpp:2144` | neutral: a placeholder kept (sclient.h's; moved to the client's order only) |
+| 1 | `Unknown_6B4900` | `app/client/sclient.cpp:2149` | untagged neutral name |
+| 1 | `SpaceClientClass::Unknown_745160` | `app/client/sclient.cpp:2155` | neutral: a placeholder kept (sclient.h's; moved to the client's order only) |
 | 1 | `Unknown_584A60` | `app/client/sclient.cpp:2161` | untagged neutral name |
-| 1 | `Unknown_745080` | `app/client/sclient.cpp:2166` | untagged neutral name |
-| 1 | `Unknown_6B4900` | `app/client/sclient.cpp:2171` | untagged neutral name |
-| 1 | `Unknown_745000` | `app/client/sclient.cpp:2181` | untagged neutral name |
-| 1 | `Unknown_513540` | `app/client/sclient.cpp:2184` | untagged neutral name |
-| 1 | `Unknown_760770` | `app/client/sclient.cpp:2185` | untagged neutral name |
-| 1 | `Unknown_745050` | `app/client/sclient.cpp:2189` | untagged neutral name |
 | 1 | `Unknown1340` | `app/client/sclient.cpp:2206` | untagged neutral name |
-| 1 | `Unknown_513CD0` | `app/client/sclient.cpp:2243` | untagged neutral name |
-| 1 | `Unknown_513600` | `app/client/sclient.cpp:2245` | untagged neutral name |
-| 1 | `Unknown_64` | `app/client/sclient.cpp:2247` | untagged neutral name |
-| 1 | `Unknown_745EC0` | `app/client/sclient.cpp:2301` | untagged neutral name |
-| 1 | `Unknown_513F60` | `app/client/sclient.cpp:2306` | untagged neutral name |
-| 1 | `Unknown_745F30` | `app/client/sclient.cpp:2331` | untagged neutral name |
-| 1 | `Unknown_745FF0` | `app/client/sclient.cpp:2379` | untagged neutral name |
-| 1 | `Unknown_5638E0` | `app/client/sclient.cpp:2381` | untagged neutral name |
-| 1 | `Unknown14` | `app/client/sclient.cpp:2526` | untagged neutral name |
-| 1 | `Unknown24` | `app/client/sclient.cpp:2529` | untagged neutral name |
+| 1 | `SpaceClientClass::Unknown_7456B0` | `app/client/sclient.cpp:2297` | neutral: a placeholder kept (sclient.h's; moved to the client's order only) |
+| 1 | `Unknown_513CD0` | `app/client/sclient.cpp:2299` | untagged neutral name |
+| 1 | `Unknown_513600` | `app/client/sclient.cpp:2301` | untagged neutral name |
+| 1 | `Unknown_64` | `app/client/sclient.cpp:2303` | untagged neutral name |
+| 1 | `Unknown_Delete_Records` | `app/client/sclient.cpp:2315` | neutral: (D10) |
+| 1 | `SpaceClientClass::Unknown_745750` | `app/client/sclient.cpp:2327` | neutral: a placeholder kept (sclient.h's; moved to the client's order only) |
+| 1 | `Unknown_79B2B0` | `app/client/sclient.cpp:2331` | untagged neutral name |
+| 1 | `Unknown_755600` | `app/client/sclient.cpp:2348` | untagged neutral name |
+| 1 | `SpaceClientClass::Unknown_745AA0` | `app/client/sclient.cpp:2364` | neutral: a placeholder kept (sclient.h's; moved to the client's order only) |
+| 1 | `Unknown_717430` | `app/client/sclient.cpp:2368` | untagged neutral name |
+| 1 | `SpaceClientClass::Unknown_745B20` | `app/client/sclient.cpp:2373` | neutral: a placeholder kept (sclient.h's; moved to the client's order only) |
+| 1 | `Unknown_7179A0` | `app/client/sclient.cpp:2377` | untagged neutral name |
+| 1 | `SpaceClientClass::Unknown_745B90` | `app/client/sclient.cpp:2382` | neutral: a placeholder kept (sclient.h's; moved to the client's order only) |
+| 1 | `SpaceClientClass::Unknown_745C70` | `app/client/sclient.cpp:2392` | neutral: a placeholder kept (sclient.h's; moved to the client's order only) |
+| 1 | `SpaceClientClass::Unknown_745D50` | `app/client/sclient.cpp:2402` | neutral: a placeholder kept (sclient.h's; moved to the client's order only) |
+| 1 | `SpaceClientClass::Unknown_745DD0` | `app/client/sclient.cpp:2411` | neutral: a placeholder kept (sclient.h's; moved to the client's order only) |
+| 1 | `SpaceClientClass::Unknown_745E40` | `app/client/sclient.cpp:2420` | neutral: a placeholder kept (sclient.h's; moved to the client's order only) |
+| 1 | `SpaceClientClass::Unknown_745EC0` | `app/client/sclient.cpp:2430` | neutral: a placeholder kept (sclient.h's; moved to the client's order only) |
+| 1 | `Unknown_513F60` | `app/client/sclient.cpp:2435` | untagged neutral name |
+| 1 | `Unknown_745F30` | `app/client/sclient.cpp:2460` | untagged neutral name |
+| 1 | `Unknown_745FF0` | `app/client/sclient.cpp:2508` | untagged neutral name |
+| 1 | `Unknown_5638E0` | `app/client/sclient.cpp:2510` | untagged neutral name |
+| 1 | `Unknown14` | `app/client/sclient.cpp:2655` | untagged neutral name |
+| 1 | `Unknown24` | `app/client/sclient.cpp:2658` | untagged neutral name |
 | 1 | `Unknown_7472A0` | `app/client/sclient.cpp:2686` | untagged neutral name |
 | 1 | `Unknown_30` | `app/client/sclient.cpp:2692` | untagged neutral name |
 | 1 | `Unknown_747510` | `app/client/sclient.cpp:2751` | untagged neutral name |
@@ -6043,10 +6038,23 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown_749ED0` | `app/client/sclient.cpp:3338` | untagged neutral name |
 | 1 | `Unknown_5682C0` | `app/client/sclient.cpp:3392` | untagged neutral name |
 | 1 | `Get_Unknown1138` | `app/client/sclient.cpp:3417` | untagged neutral name |
-| 1 | `Unknown_74BB50` | `app/client/sclient.cpp:4059` | untagged neutral name |
-| 1 | `Unknown_74BC20` | `app/client/sclient.cpp:4087` | untagged neutral name |
+| 1 | `Unknown_BE5F20` | `app/client/sclient.cpp:3428` | neutral (D10) |
+| 1 | `Unknown05` | `app/client/sclient.cpp:3469` | untagged neutral name |
+| 1 | `Unknown_640150` | `app/client/sclient.cpp:3511` | untagged neutral name |
+| 1 | `SpaceClientClass::Unknown_74B5E0` | `app/client/sclient.cpp:3580` | neutral: a placeholder kept (sclient.h's; moved to the client's order only) |
+| 1 | `SpaceClientClass::Unknown_74B600` | `app/client/sclient.cpp:3586` | neutral: a placeholder kept (sclient.h's; moved to the client's order only) |
+| 1 | `SpaceClientClass::Unknown_74B640` | `app/client/sclient.cpp:3597` | neutral: a placeholder kept (sclient.h's; moved to the client's order only) |
+| 1 | `Unknown_5141E0` | `app/client/sclient.cpp:3603` | untagged neutral name |
+| 1 | `SpaceClientClass::Unknown_74B680` | `app/client/sclient.cpp:3612` | neutral: a placeholder kept (sclient.h's; moved to the client's order only) |
+| 1 | `Unknown_750A70` | `app/client/sclient.cpp:3624` | untagged neutral name |
+| 1 | `SpaceClientClass::Unknown_74BA30` | `app/client/sclient.cpp:3634` | neutral: a placeholder kept (sclient.h's; moved to the client's order only) |
+| 1 | `Unknown_692160` | `app/client/sclient.cpp:3639` | untagged neutral name |
+| 1 | `SpaceClientClass::Unknown_74BB50` | `app/client/sclient.cpp:4059` | neutral: a placeholder kept (sclient.h's; moved to the client's order only) |
+| 1 | `SpaceClientClass::Unknown_74BC20` | `app/client/sclient.cpp:4087` | neutral: a placeholder kept (sclient.h's; moved to the client's order only) |
+| 1 | `SpaceClientClass::Unknown_74BD10` | `app/client/sclient.cpp:4099` | neutral: a placeholder kept (sclient.h's; moved to the client's order only) |
 | 1 | `Unknown_74BD90` | `app/client/sclient.cpp:4112` | untagged neutral name |
-| 1 | `Unknown_74BF80` | `app/client/sclient.cpp:4137` | untagged neutral name |
+| 1 | `SpaceClientClass::Unknown_74BF00` | `app/client/sclient.cpp:4124` | neutral: a placeholder kept (sclient.h's; moved to the client's order only) |
+| 1 | `SpaceClientClass::Unknown_74BF80` | `app/client/sclient.cpp:4137` | neutral: a placeholder kept (sclient.h's; moved to the client's order only) |
 | 1 | `Unknown1328` | `app/client/sclient.cpp:4139` | untagged neutral name |
 | 1 | `Unknown_Find_Valid` | `app/client/sclient.cpp:4149` | neutral: neutral (D10) |
 | 1 | `t` | `app/client/sclient.cpp:4149` | neutral: parameter of Unknown_Find_Valid |
@@ -6056,17 +6064,17 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown_79B630` | `app/client/sclient.cpp:4159` | untagged neutral name |
 | 1 | `Unknown_79B650` | `app/client/sclient.cpp:4160` | untagged neutral name |
 | 1 | `Unknown_Avatar_Desc` | `app/client/sclient.cpp:4166` | neutral (D10) |
-| 1 | `Unknown_74BFB0` | `app/client/sclient.cpp:4172` | untagged neutral name |
 | 1 | `Unknown_Find_Changed_Field_By_Name` | `app/client/sclient.cpp:4188` | untagged neutral name |
-| 1 | `Unknown_74C370` | `app/client/sclient.cpp:4251` | untagged neutral name |
-| 1 | `Unknown_74C3B0` | `app/client/sclient.cpp:4263` | untagged neutral name |
-| 1 | `Unknown_74C530` | `app/client/sclient.cpp:4273` | untagged neutral name |
-| 1 | `Unknown_74C690` | `app/client/sclient.cpp:4284` | untagged neutral name |
-| 1 | `Unknown_74C7B0` | `app/client/sclient.cpp:4297` | untagged neutral name |
-| 1 | `Unknown_74C840` | `app/client/sclient.cpp:4309` | untagged neutral name |
-| 1 | `Unknown_77E610` | `app/client/sclient.cpp:4313` | untagged neutral name |
-| 1 | `Unknown_74C8D0` | `app/client/sclient.cpp:4322` | untagged neutral name |
-| 1 | `Unknown_74C960` | `app/client/sclient.cpp:4328` | untagged neutral name |
+| 1 | `Unknown_74C370` | `app/client/sclient.cpp:4245` | untagged neutral name |
+| 1 | `Unknown_74C3B0` | `app/client/sclient.cpp:4257` | untagged neutral name |
+| 1 | `Unknown_74C530` | `app/client/sclient.cpp:4267` | untagged neutral name |
+| 1 | `Unknown_74C690` | `app/client/sclient.cpp:4278` | untagged neutral name |
+| 1 | `Unknown_74C7B0` | `app/client/sclient.cpp:4291` | untagged neutral name |
+| 1 | `Unknown_74C840` | `app/client/sclient.cpp:4303` | untagged neutral name |
+| 1 | `Unknown_77E610` | `app/client/sclient.cpp:4307` | untagged neutral name |
+| 1 | `Unknown_74C8D0` | `app/client/sclient.cpp:4316` | untagged neutral name |
+| 1 | `Unknown_74C960` | `app/client/sclient.cpp:4322` | untagged neutral name |
+| 1 | `SpaceClientClass::Unknown_74CA70` | `app/client/sclient.cpp:4344` | neutral: a placeholder kept (sclient.h's; moved to the client's order only) |
 | 1 | `Duration` | `app/client/sclient.cpp:4365` | what 0x750C20 does with them |
 | 1 | `DescID` | `app/client/sclient.cpp:4365` | what 0x750C20 does with them |
 | 1 | `Distance` | `app/client/sclient.cpp:4365` | what 0x750C20 does with them |
@@ -6080,20 +6088,21 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Delay` | `app/client/sclient.cpp:4367` | what 0x750C20 does with them |
 | 1 | `Name` | `app/client/sclient.cpp:4368` | what 0x750C20 prints |
 | 1 | `Unknown_6EA550` | `app/client/sclient.cpp:4380` | untagged neutral name |
-| 1 | `Unknown_744560` | `app/client/sclient.cpp:4504` | untagged neutral name |
-| 1 | `t` | `app/client/sclient.cpp:4507` | neutral: the ClientSendUITriggers field (a filler name) |
-| 1 | `Unknown_Find_Set_Field` | `app/client/sclient.cpp:4507` | untagged neutral name |
+| 1 | `SpaceClientClass::Unknown_74D730` | `app/client/sclient.cpp:4497` | neutral: a placeholder kept (sclient.h's; moved to the client's order only) |
+| 1 | `Unknown_744560` | `app/client/sclient.cpp:4509` | untagged neutral name |
+| 1 | `t` | `app/client/sclient.cpp:4512` | neutral: the ClientSendUITriggers field (a filler name) |
+| 1 | `Unknown_Find_Set_Field` | `app/client/sclient.cpp:4512` | untagged neutral name |
 | 1 | `Unknown_70BAC0` | `app/client/sclient.cpp:4528` | untagged neutral name |
 | 1 | `Unknown_74D8B0` | `app/client/sclient.cpp:4549` | untagged neutral name |
 | 1 | `Unknown_6F5F60` | `app/client/sclient.cpp:4554` | untagged neutral name |
+| 1 | `SpaceClientClass::Unknown_74D950` | `app/client/sclient.cpp:4559` | neutral: a placeholder kept (sclient.h's; moved to the client's order only) |
+| 1 | `Unknown174` | `app/client/sclient.cpp:4561` | untagged neutral name |
+| 1 | `Unknown18C` | `app/client/sclient.cpp:4562` | untagged neutral name |
 | 1 | `Unknown_563760` | `app/client/sclient.cpp:4617` | untagged neutral name |
-| 1 | `Unknown_B03208` | `app/client/sclient.cpp:4625` | neutral (D10): the guild messages that change the member list |
-| 1 | `Unknown_74DFF0` | `app/client/sclient.cpp:4627` | untagged neutral name |
-| 1 | `UnknownE0` | `app/client/sclient.cpp:4633` | untagged neutral name |
-| 1 | `Unknown_81C380` | `app/client/sclient.cpp:4659` | untagged neutral name |
-| 1 | `Unknown_750210` | `app/client/sclient.cpp:4720` | untagged neutral name |
-| 1 | `Unknown_74FA30` | `app/client/sclient.cpp:4722` | untagged neutral name |
-| 1 | `Unknown_74FEC0` | `app/client/sclient.cpp:4723` | untagged neutral name |
+| 1 | `Unknown_B03208` | `app/client/sclient.cpp:4637` | neutral (D10): the guild messages that change the member list |
+| 1 | `Unknown_74DFF0` | `app/client/sclient.cpp:4639` | untagged neutral name |
+| 1 | `UnknownE0` | `app/client/sclient.cpp:4645` | untagged neutral name |
+| 1 | `Unknown_81C380` | `app/client/sclient.cpp:4671` | untagged neutral name |
 | 1 | `Unknown_74E580` | `app/client/sclient.cpp:4738` | untagged neutral name |
 | 1 | `Unknown119C` | `app/client/sclient.cpp:4749` | untagged neutral name |
 | 1 | `Unknown_74E710` | `app/client/sclient.cpp:4755` | untagged neutral name |
@@ -6101,19 +6110,25 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown_74EB00` | `app/client/sclient.cpp:4793` | untagged neutral name |
 | 1 | `Unknown120C` | `app/client/sclient.cpp:4797` | untagged neutral name |
 | 1 | `timedlist` | `app/client/sclient.cpp:4991` | 0x74EB00's queue |
+| 1 | `Unknown_74FA30` | `app/client/sclient.cpp:5025` | untagged neutral name |
 | 1 | `timedlist` | `app/client/sclient.cpp:5035` | 0x74EB00's queue |
+| 1 | `Unknown_74FEC0` | `app/client/sclient.cpp:5068` | untagged neutral name |
 | 1 | `timedlist` | `app/client/sclient.cpp:5070` | 0x74EB00's queue |
+| 1 | `SpaceClientClass::Unknown_750210` | `app/client/sclient.cpp:5090` | neutral: a placeholder kept (sclient.h's; moved to the client's order only) |
 | 1 | `Unknown_750260` | `app/client/sclient.cpp:5118` | untagged neutral name |
 | 1 | `Unknown_750800` | `app/client/sclient.cpp:5180` | untagged neutral name |
 | 1 | `timedlist` | `app/client/sclient.cpp:5183` | 0x74EB00's queue |
-| 1 | `Unknown_750A70` | `app/client/sclient.cpp:5227` | untagged neutral name |
-| 1 | `Unknown_750B30` | `app/client/sclient.cpp:5251` | untagged neutral name |
-| 1 | `Unknown_750B60` | `app/client/sclient.cpp:5259` | untagged neutral name |
-| 1 | `Unknown_750C20` | `app/client/sclient.cpp:5282` | untagged neutral name |
-| 1 | `Unknown_28` | `app/client/sclient.cpp:5289` | untagged neutral name |
-| 1 | `Unknown_6E9490` | `app/client/sclient.cpp:5292` | untagged neutral name |
-| 1 | `Unknown_2C` | `app/client/sclient.cpp:5306` | untagged neutral name |
-| 1 | `Unknown_38` | `app/client/sclient.cpp:5310` | untagged neutral name |
+| 1 | `Unknown_750B30` | `app/client/sclient.cpp:5224` | untagged neutral name |
+| 1 | `Unknown_750B60` | `app/client/sclient.cpp:5232` | untagged neutral name |
+| 1 | `Unknown_750C20` | `app/client/sclient.cpp:5255` | untagged neutral name |
+| 1 | `Unknown_28` | `app/client/sclient.cpp:5262` | untagged neutral name |
+| 1 | `Unknown_6E9490` | `app/client/sclient.cpp:5265` | untagged neutral name |
+| 1 | `Unknown_2C` | `app/client/sclient.cpp:5279` | untagged neutral name |
+| 1 | `Unknown_38` | `app/client/sclient.cpp:5283` | untagged neutral name |
+| 1 | `SpaceClientClass::Unknown_750F70` | `app/client/sclient.cpp:5300` | neutral: a placeholder kept (sclient.h's; moved to the client's order only) |
+| 1 | `Unknown_765DF0` | `app/client/sclient.cpp:5309` | untagged neutral name |
+| 1 | `Unknown_6425D0` | `app/client/sclient.cpp:5314` | untagged neutral name |
+| 1 | `Unknown_700820` | `app/client/sclient.cpp:5321` | untagged neutral name |
 | 1 | `Unknown_7511A0` | `app/client/sclient.cpp:5330` | untagged neutral name |
 | 1 | `Unknown_751460` | `app/client/sclient.cpp:5359` | untagged neutral name |
 | 1 | `table` | `app/client/sclient.cpp:5371` | neutral |
@@ -6124,22 +6139,6 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `SClientUnknown12C4Class` | `app/client/sclient.cpp:5467` | untagged neutral name |
 | 1 | `Unknown_Copy_Root` | `app/client/sclient.cpp:5488` | neutral (D10) |
 | 1 | `Unknown_0C` | `app/client/sclient.cpp:5492` | untagged neutral name |
-| 1 | `Unknown_BE5F20` | `app/client/sclient.cpp:5542` | neutral (D10) |
-| 1 | `Unknown05` | `app/client/sclient.cpp:5584` | untagged neutral name |
-| 1 | `Unknown_640150` | `app/client/sclient.cpp:5626` | untagged neutral name |
-| 1 | `Unknown_74D950` | `app/client/sclient.cpp:5696` | untagged neutral name |
-| 1 | `Unknown174` | `app/client/sclient.cpp:5698` | untagged neutral name |
-| 1 | `Unknown18C` | `app/client/sclient.cpp:5699` | untagged neutral name |
-| 1 | `Unknown_750F70` | `app/client/sclient.cpp:5718` | untagged neutral name |
-| 1 | `Unknown_765DF0` | `app/client/sclient.cpp:5727` | untagged neutral name |
-| 1 | `Unknown_6425D0` | `app/client/sclient.cpp:5732` | untagged neutral name |
-| 1 | `Unknown_700820` | `app/client/sclient.cpp:5739` | untagged neutral name |
-| 1 | `Unknown_568690` | `app/client/sclient.cpp:5757` | untagged neutral name |
-| 1 | `Unknown_Resume_All` | `app/client/sclient.cpp:5795` | untagged neutral name |
-| 1 | `Unknown6C` | `app/client/sclient.cpp:5801` | untagged neutral name |
-| 1 | `Unknown_74B680` | `app/client/sclient.cpp:5827` | untagged neutral name |
-| 1 | `Unknown_74BA30` | `app/client/sclient.cpp:5849` | untagged neutral name |
-| 1 | `Unknown_692160` | `app/client/sclient.cpp:5854` | untagged neutral name |
 | 1 | `LoginUnknown18Class` | `app/client/sclient.h:43` | untagged neutral name |
 | 1 | `ScriptedMovieEffectStruct` | `app/client/sclient.h:73` | neutral (D10) |
 | 1 | `SClientUnknown12C4Class` | `app/client/sclient.h:99` | neutral (D10): the elements of SpaceClientClass +0x12C4 |
@@ -20895,19 +20894,88 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `RKey` | `app/client/sbaseview.h:366` | builder: the lights loader's G_ASSERT '!RKey.Peek()' (0x6A0590) |
 | 2 | `RCamera` | `app/client/sbaseview.h:367` | builder: the lights loader's G_ASSERT '!RCamera.Peek()' (0x6A0590) |
 | 2 | `StarbaseSound` | `app/client/sbaseview.h:371` | what it holds |
+| 2 | `text` | `app/client/sclient.cpp:267` | builder: parameter of Unknown_73FEF0 |
+| 2 | `text` | `app/client/sclient.cpp:273` | builder: parameter of Unknown_740050 |
+| 2 | `delimiters` | `app/client/sclient.cpp:273` | builder: parameter of Unknown_740050 |
+| 2 | `max` | `app/client/sclient.cpp:273` | builder: parameter of Unknown_740050 |
+| 2 | `words` | `app/client/sclient.cpp:273` | builder: parameter of Unknown_740050 |
 | 2 | `INIUsers` | `app/client/sclient.cpp:299` | what it counts |
 | 2 | `view` | `app/client/sclient.cpp:892` | builder: what it holds |
-| 2 | `enode` | `app/client/sclient.cpp:1017` | builder |
-| 2 | `next` | `app/client/sclient.cpp:1017` | builder |
-| 2 | `effect` | `app/client/sclient.cpp:1020` | builder |
-| 2 | `position` | `app/client/sclient.cpp:1032` | builder: the main view camera's position |
-| 2 | `state` | `app/client/sclient.cpp:1356` | builder |
-| 2 | `state` | `app/client/sclient.cpp:1365` | builder |
-| 2 | `ChatCommandHelp` | `app/client/sclient.cpp:2365` | 0x745FF0's '/chat' help lines |
-| 2 | `LogoffCommandStruct` | `app/client/sclient.cpp:2372` | what 0x74ABC0 does with an entry |
-| 2 | `LogoffCommands` | `app/client/sclient.cpp:2373` | what 0x74ABC0 sends for them |
-| 2 | `CampCommands` | `app/client/sclient.cpp:2374` | the command 0x74ABC0 refuses |
+| 2 | `SpaceClientClass::Set_Debug_Mode` | `app/client/sclient.cpp:962` | builder: ClientClass's slot +0x3C |
+| 2 | `on` | `app/client/sclient.cpp:962` | builder: parameter of SpaceClientClass::Set_Debug_Mode |
+| 2 | `node` | `app/client/sclient.cpp:1192` | builder |
+| 2 | `enode` | `app/client/sclient.cpp:1202` | builder |
+| 2 | `next` | `app/client/sclient.cpp:1202` | builder |
+| 2 | `effect` | `app/client/sclient.cpp:1205` | builder |
+| 2 | `position` | `app/client/sclient.cpp:1217` | builder: the main view camera's position |
+| 2 | `rnode` | `app/client/sclient.cpp:1218` | builder |
+| 2 | `next` | `app/client/sclient.cpp:1220` | builder |
+| 2 | `record` | `app/client/sclient.cpp:1221` | builder |
+| 2 | `panel` | `app/client/sclient.cpp:1237` | builder |
+| 2 | `dx8_draw` | `app/client/sclient.cpp:1260` | builder |
+| 2 | `sorting_draw` | `app/client/sclient.cpp:1261` | builder |
+| 2 | `on` | `app/client/sclient.cpp:1262` | builder |
+| 2 | `camera` | `app/client/sclient.cpp:1281` | builder |
+| 2 | `tm` | `app/client/sclient.cpp:1292` | builder |
+| 2 | `z` | `app/client/sclient.cpp:1300` | builder |
+| 2 | `SpaceClientClass::Add_Object` | `app/client/sclient.cpp:2043` | builder: ClientClass's slot |
+| 2 | `object` | `app/client/sclient.cpp:2043` | builder: parameter of SpaceClientClass::Add_Object |
+| 2 | `SpaceClientClass::Remove_Object` | `app/client/sclient.cpp:2050` | builder: ClientClass's slot |
+| 2 | `id` | `app/client/sclient.cpp:2050` | builder: parameter of SpaceClientClass::Remove_Object |
+| 2 | `object` | `app/client/sclient.cpp:2052` | builder |
+| 2 | `chase` | `app/client/sclient.cpp:2061` | builder: parameter of Unknown_Chase_Flag |
+| 2 | `scene` | `app/client/sclient.cpp:2067` | builder |
+| 2 | `mode` | `app/client/sclient.cpp:2079` | builder |
+| 2 | `fov` | `app/client/sclient.cpp:2085` | builder |
+| 2 | `target` | `app/client/sclient.cpp:2100` | builder |
+| 2 | `Get_Game_ID` | `app/client/sclient.cpp:2114` | builder |
+| 2 | `avatar` | `app/client/sclient.cpp:2115` | builder |
+| 2 | `base_asset` | `app/client/sclient.cpp:2129` | builder: parameter of SpaceClientClass::Unknown_745000 |
+| 2 | `ini` | `app/client/sclient.cpp:2146` | builder |
+| 2 | `cockpit` | `app/client/sclient.cpp:2159` | builder |
+| 2 | `SpaceClientClass::Set_Avatar_ID` | `app/client/sclient.cpp:2307` | builder: ClientClass's slot |
+| 2 | `id` | `app/client/sclient.cpp:2307` | builder: parameter of SpaceClientClass::Set_Avatar_ID |
+| 2 | `list` | `app/client/sclient.cpp:2315` | builder: parameter of Unknown_Delete_Records |
+| 2 | `node` | `app/client/sclient.cpp:2317` | builder |
+| 2 | `next` | `app/client/sclient.cpp:2319` | builder |
+| 2 | `record` | `app/client/sclient.cpp:2320` | builder |
+| 2 | `node` | `app/client/sclient.cpp:2330` | builder |
+| 2 | `next` | `app/client/sclient.cpp:2333` | builder |
+| 2 | `object` | `app/client/sclient.cpp:2334` | builder |
+| 2 | `enode` | `app/client/sclient.cpp:2339` | builder |
+| 2 | `next` | `app/client/sclient.cpp:2341` | builder |
+| 2 | `effect` | `app/client/sclient.cpp:2342` | builder |
+| 2 | `it` | `app/client/sclient.cpp:2349` | builder |
+| 2 | `object` | `app/client/sclient.cpp:2351` | builder |
+| 2 | `avatar` | `app/client/sclient.cpp:2366` | builder |
+| 2 | `state` | `app/client/sclient.cpp:2368` | builder |
+| 2 | `avatar` | `app/client/sclient.cpp:2375` | builder |
+| 2 | `state` | `app/client/sclient.cpp:2377` | builder |
+| 2 | `avatar` | `app/client/sclient.cpp:2404` | builder |
+| 2 | `avatar` | `app/client/sclient.cpp:2413` | builder |
+| 2 | `ChatCommandHelp` | `app/client/sclient.cpp:2494` | 0x745FF0's '/chat' help lines |
+| 2 | `LogoffCommandStruct` | `app/client/sclient.cpp:2501` | what 0x74ABC0 does with an entry |
+| 2 | `LogoffCommands` | `app/client/sclient.cpp:2502` | what 0x74ABC0 sends for them |
+| 2 | `CampCommands` | `app/client/sclient.cpp:2503` | the command 0x74ABC0 refuses |
 | 2 | `Unknown_Player_Avatar` | `app/client/sclient.cpp:3201` | what it does (the callers pass Get_Avatar_ID()) |
+| 2 | `reason` | `app/client/sclient.cpp:3442` | builder |
+| 2 | `quit` | `app/client/sclient.cpp:3443` | builder |
+| 2 | `message` | `app/client/sclient.cpp:3462` | builder |
+| 2 | `ui_view` | `app/client/sclient.cpp:3488` | builder |
+| 2 | `dialog` | `app/client/sclient.cpp:3489` | builder |
+| 2 | `packet` | `app/client/sclient.cpp:3498` | builder: the packet it sends |
+| 2 | `packet` | `app/client/sclient.cpp:3502` | builder: the packet it sends |
+| 2 | `packet` | `app/client/sclient.cpp:3506` | builder: the packet it sends |
+| 2 | `starbase` | `app/client/sclient.cpp:3510` | builder: what it holds |
+| 2 | `land` | `app/client/sclient.cpp:3515` | builder |
+| 2 | `decorations` | `app/client/sclient.cpp:3517` | builder |
+| 2 | `option` | `app/client/sclient.cpp:3528` | builder |
+| 2 | `option` | `app/client/sclient.cpp:3536` | builder |
+| 2 | `ship` | `app/client/sclient.cpp:3554` | builder |
+| 2 | `name` | `app/client/sclient.cpp:3556` | builder |
+| 2 | `radar` | `app/client/sclient.cpp:3558` | builder |
+| 2 | `id` | `app/client/sclient.cpp:3616` | builder |
+| 2 | `id` | `app/client/sclient.cpp:3641` | builder |
 | 2 | `root` | `app/client/sclient.cpp:4153` | builder: parameter of Unknown_Field_Value |
 | 2 | `name` | `app/client/sclient.cpp:4153` | builder: parameter of Unknown_Field_Value |
 | 2 | `client` | `app/client/sclient.cpp:4155` | builder: parameter of Unknown_Music_Type |
@@ -20920,20 +20988,26 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `music` | `app/client/sclient.cpp:4188` | builder: parameter of music |
 | 2 | `name` | `app/client/sclient.cpp:4188` | builder: parameter of music |
 | 2 | `TestEffectStruct` | `app/client/sclient.cpp:4363` | testeffects.ini's record |
-| 2 | `for` | `app/client/sclient.cpp:4665` | builder: the guild message type tested |
-| 2 | `type` | `app/client/sclient.cpp:4665` | builder: parameter of for |
+| 2 | `for` | `app/client/sclient.cpp:4499` | builder |
+| 2 | `SpaceClientClass::Print` | `app/client/sclient.cpp:4621` | builder: printf into a chat line |
+| 2 | `channel` | `app/client/sclient.cpp:4621` | builder: parameter of SpaceClientClass::Print |
+| 2 | `format` | `app/client/sclient.cpp:4621` | builder: parameter of SpaceClientClass::Print |
+| 2 | `buffer` | `app/client/sclient.cpp:4623` | builder |
+| 2 | `va` | `app/client/sclient.cpp:4624` | builder |
+| 2 | `for` | `app/client/sclient.cpp:4677` | builder: the guild message type tested |
+| 2 | `type` | `app/client/sclient.cpp:4677` | builder: parameter of for |
 | 2 | `ACTIONTYPE_MAX` | `app/client/sclient.cpp:4752` | builder: the assert's (Unknown120C's two queues) |
 | 2 | `confirmedlist` | `app/client/sclient.cpp:5035` | builder: the FAIL_IF's |
 | 2 | `confirmedlist` | `app/client/sclient.cpp:5070` | builder: the FAIL_IFs' |
 | 2 | `chat_panel` | `app/client/sclient.cpp:5070` | builder: the FAIL_IFs' |
+| 2 | `panel` | `app/client/sclient.cpp:5095` | builder |
 | 2 | `Sample2DNames` | `app/client/sclient.cpp:5116` | what it holds |
 | 2 | `Sample3DNames` | `app/client/sclient.cpp:5117` | what it holds |
 | 2 | `confirmedlist` | `app/client/sclient.cpp:5183` | builder: the G_ASSERT's |
-| 2 | `packet` | `app/client/sclient.cpp:5613` | builder: the packet it sends |
-| 2 | `packet` | `app/client/sclient.cpp:5617` | builder: the packet it sends |
-| 2 | `packet` | `app/client/sclient.cpp:5621` | builder: the packet it sends |
-| 2 | `starbase` | `app/client/sclient.cpp:5625` | builder: what it holds |
-| 2 | `starbase` | `app/client/sclient.cpp:5730` | builder: what it holds |
+| 2 | `sender` | `app/client/sclient.cpp:5305` | builder |
+| 2 | `color` | `app/client/sclient.cpp:5309` | builder |
+| 2 | `starbase` | `app/client/sclient.cpp:5312` | builder: what it holds |
+| 2 | `object` | `app/client/sclient.cpp:5317` | builder |
 | 2 | `sclient.h` | `app/client/sclient.h:21` | d24: header name assumed from the class |
 | 2 | `ID` | `app/client/sclient.h:75` | what Unknown_50 gets |
 | 2 | `EndTime` | `app/client/sclient.h:76` | what 0x807520 compares |
@@ -31770,7 +31844,7 @@ The thunk order: retail's decorated name hashes into its slot of LINK's thunk ta
 | assert | 28 |
 | kind not stated (old form) | 661 |
 | rtti | 2 |
-| string | 98 |
+| string | 99 |
 | thunk | 25 |
 | thunk A | 305 |
 | thunk B | 4 |
