@@ -64,7 +64,7 @@ public:
 	const char *Unknown_565BA0();						// 0x565BA0: +0x248's text
 	const char *Unknown_565BC0();						// 0x565BC0: the +0x158 name for +0x148 (6..9), else NULL
 	const char *Unknown_565C00();						// 0x565C00: the +0x188 name for +0x150 (0..4), else NULL
-	void Unknown_565C40(int index);						// 0x565C40: talk to the +0x188 name 'index' ('To %s:')  // NAME 1 [index]: neutral
+	void Set_Reply_Target(int index);						// 0x565C40: talk to the +0x188 name 'index' ('To %s:')  // NAME 2 builder [index 2]: names the +0x188 entry 'index' the reply target ('To %s:'); was Unknown_565C40
 	void Unknown_565D80(const char *name);				// 0x565D80 (CLIENT_CHAT_EVENT 165: the private sender, first in the +0x188 names)  // NAME 1 [name]: cpacket.cpp's
 	void Unknown_5658B0(const char *name);				// 0x5658B0  // NAME 1 [name]: neutral
 	void Unknown_565F30(int arg);
@@ -90,7 +90,7 @@ public:
 	void Unknown_5698F0(int id);						// 0x5698F0 (FAIL_IF '(index < 0) || (index >= NUM_COMBO)' l.1980)  // NAME 1 [id]: neutral
 	void Unknown_569A00();								// 0x569A00 (slot +0x68's key 15: the options combo)
 	void Send_Chat_Requests();								// 0x56B700: the chat requests sent ('RestrictedStatus'), once	// NAME 3 agree qwen+sonnet; was Unknown_56B700
-	void Unknown_56BA40(bool on);						// 0x56BA40 (SpaceClientClass's Do_Frame, when the lag changes)  // NAME 1 [on]: what Do_Frame passes
+	void Set_Lag_Flag(bool on);						// 0x56BA40 (SpaceClientClass's Do_Frame, when the lag changes)  // NAME 2 builder [on 2]: the lag flag Do_Frame passes when it changes; was Unknown_56BA40
 	bool Unknown_56BA80();								// 0x56BA80
 	void Show_Message_Button(bool show, const char *text);	// 0x56BAA0 (FAIL_IF '!font' l.2297; 0x74E710: 1 and the message)	// NAME 5 thunk probable [show 1, text 1]; was Unknown_56BAA0
 	void Unknown_56BEF0();								// 0x56BEF0 (FAIL_IF '!sclient' l.2326): talk to the main view's target

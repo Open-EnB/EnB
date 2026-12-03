@@ -461,7 +461,7 @@ void ChatPanelInterface::Unknown_54()
 	if (LagLight) {
 		InterfaceMesh->Add_Sub_Object_To_Bone(LagLight.Peek(), "frame_detail");
 	}
-	Unknown_56BA40(false);
+	Set_Lag_Flag(false);
 
 
 
@@ -1049,7 +1049,7 @@ const char *ChatPanelInterface::Unknown_565C00()
 }
 
 // 0x565C40
-void ChatPanelInterface::Unknown_565C40(int index)
+void ChatPanelInterface::Set_Reply_Target(int index)
 {
 	Unknown150 = index;
 	Unknown148 = 9;
@@ -1240,7 +1240,7 @@ void ChatPanelInterface::Unknown_567760()
 		int index = ((UIChatReplyListClass *)ReplyList.Peek())->Get_Selected_Index();
 		if (index != 0) {
 			if (index > 0) {
-				Unknown_565C40(index - 1);
+				Set_Reply_Target(index - 1);
 
 
 
@@ -2273,7 +2273,7 @@ void ChatPanelInterface::Send_Chat_Requests()
 }
 
 // 0x56BA40
-void ChatPanelInterface::Unknown_56BA40(bool on)
+void ChatPanelInterface::Set_Lag_Flag(bool on)
 {
 	LagFlag = on;
 	Unknown260 = 0;

@@ -812,7 +812,7 @@ int SpaceClientClass::Do_Frame(bool focused)
 		Connection->Get_Stats(&a, &b, &c, &d, &e, &f, &g);
 		bool lagging = false; if (g > 15) lagging = true;
 		if (lagging != ChatPanel->Unknown_56BA80()) {
-			ChatPanel->Unknown_56BA40(lagging);
+			ChatPanel->Set_Lag_Flag(lagging);
 		}
 	}
 
