@@ -142,13 +142,13 @@
 // 0x84F640: 64 channels; channel 0 is the connection's own (mode 5: the empty message that carries
 // acks when nothing else is queued, the keep-alive, the close). The statistics object (0x4C bytes,
 // constructor 0x85BF30) gets stats_arg, the window limit ACK2 carries. Unknown1C and Unknown98 stay
-// unset, as in the client. The six size() statements make no code: they spend the inliner's budget so
+// unset, as in the client. The six dead size() reads (D302 devices; no real form found) spend the budget so
 // that Active_'s push_back keeps insert(P, n, x) 0x855E40 out of line, as the client (with five or
 // fewer it is inlined).
 CordCon::CordCon(unsigned int ip, unsigned short port, int session, unsigned short unknown0c, bool is_server,
 	UDP *udp, int stats_arg, __int64 key)
 {
-	Channels_.size();
+	Channels_.size();	// device (D302): dead-read x6, holds 0x84F640
 	Channels_.size();
 	Channels_.size();
 	Channels_.size();
@@ -625,7 +625,7 @@ bool CordCon::write(int channel, unsigned int len, const void *data, int priorit
 
 
 
-// 0x850FD0: m through wlib's getPointer; two dead BytesRead_ sums at the end keep both Ready_.erase expansions whole (D272).
+// 0x850FD0: m through wlib's getPointer; two dead BytesRead_ sums at the end (D302 devices) keep both Ready_.erase expansions whole.
 bool CordCon::read(int *channel, int *len, void *buf, bool peek)
 {
 	WWPROFILE("CordCon::read");
@@ -690,7 +690,7 @@ bool CordCon::read(int *channel, int *len, void *buf, bool peek)
 	if (State == 3) {
 		State = 4;
 	}
-	(void)(BytesRead_ + 1); (void)(BytesRead_ + 1); return false;
+	(void)(BytesRead_ + 1); (void)(BytesRead_ + 1); return false;	// device (D302): dead-read x2, holds 0x850FD0
 }
 
 int __stdcall Cord_Get_Small(const unsigned char *in, unsigned short *value);
@@ -1148,7 +1148,7 @@ bool CordCon::handlePacket(unsigned char *data, int datalen)
 					it->SendTime.setMsec(0);
 					CordMessage m = *it;
 					c->Sent.erase(it);
-					c->Sent.insert(c->Sent.begin(), m); (void)c->Sent.size(); (void)c->Sent.size(); (void)c->Sent.size();
+					c->Sent.insert(c->Sent.begin(), m);
 					CORD_HARNESS_COUNT(this, ResendRequests);
 					break;
 				}
@@ -2087,7 +2087,7 @@ void CordCon::Queue_Empty_Message()
 	QueuedMessageCount++;
 }
 
-// 0x8551F0 NOT EXACT (D64, functional, the file's notes): the datagram header and the ack list (at most 8 acks and 32 resend requests). Masked residue 25 (was 49), register-only: one dead Active_.size() after the ToAck removeHead site (D272) calls get 0x401654 in its inlined remove(node, 0) as the client; left: the ack loop's registers (the client holds the sequence in edi and tests 'any' in al)
+// 0x8551F0 NOT EXACT (D64, functional, the file's notes): the datagram header and the ack list (at most 8 acks and 32 resend requests). Masked residue 49, register-only (a dead Active_.size() after the ToAck removeHead site gave 25, the client's out-of-line get 0x401654 in its inlined remove(node, 0); removed under D302); left: the ack loop's registers (the client holds the sequence in edi and tests 'any' in al)
 bool CordCon::buildHeader(unsigned char *out, int *len, unsigned short *counter)
 {
 	WWPROFILE("CordCon::buildHeader");
@@ -2143,7 +2143,7 @@ bool CordCon::buildHeader(unsigned char *out, int *len, unsigned short *counter)
 			last = entries;
 			i = 0;
 		}
-		if (acks < 8 && Active_[i]->ToAck.removeHead(seq)) { Active_.size();
+		if (acks < 8 && Active_[i]->ToAck.removeHead(seq)) {
 			PendingAcks--;
 			list[pos++] = 0;
 			pos += Cord_Put_Small(list + pos, (unsigned short)Active_[i]->Index);

@@ -19,7 +19,7 @@ Unknown431E30Class::Unknown431E30Class() :
 	Sector(0)
 {
 	Load_INI();
-	Is_Active();
+	Is_Active();	// device (D302): dead-read (its value; the _Instance store is the client's 0x431F61), holds 0x431E30 0x4333A0 0x4333D0 0x4334D0
 }
 
 // @0x432080
@@ -59,7 +59,7 @@ void Unknown431E30Class::Load_INI()
 		}
 		int sector = ini.Get_Int(section, "Sector", 0);
 		int track = ini.Get_Int(section, "DefaultMusic", 1);
-		SectorMusicMap[sector] = track; SectorMusicMap.size();	// a dead read: it sends operator[] (0x433410) out of line, as the client has it (workflow.md 3.1.2, inline budget)
+		SectorMusicMap[sector] = track; SectorMusicMap.size();	// device (D302): dead-read, holds 0x4322B0 0x433410 0x42A6C0 (the client calls operator[]'s find_or_insert 0x433410 out of line here)
 		music++;
 	}
 	float volume = OptionManagerClass::Instance->Get_Float("Sound_Music") * 0.01F;
@@ -125,7 +125,7 @@ int Unknown431E30Class::Is_Playing()
 }
 
 // @0x4328B0
-// The lookup's const_iterator: the client converts end() through __hashtable_const_iterator(const iterator &) 0x432C00, called out of line here; the three dead size() reads after the Get_Default_Music call are budget devices (no bytes, D272) that keep that conversion out of line as the client
+// The lookup's const_iterator: the client converts end() through __hashtable_const_iterator(const iterator &) 0x432C00, called out of line here; ours calls it out of line only with the three dead size() reads after the Get_Default_Music call (D302 devices: the client's real form for that budget not found)
 void Unknown431E30Class::Update(bool flag)
 {
 	float volume = WWAudioClass::Get_Instance()->Get_Music_Volume();
@@ -149,7 +149,7 @@ void Unknown431E30Class::Update(bool flag)
 		if (State != 0) {
 			int track = State;
 			if (State == MUSIC_SECTOR) {
-				track = Get_Default_Music(flag); if (0) { SectorMusicMap.size(); } if (0) { SectorMusicMap.size(); } if (0) { SectorMusicMap.size(); }
+				track = Get_Default_Music(flag); if (0) { SectorMusicMap.size(); } if (0) { SectorMusicMap.size(); } if (0) { SectorMusicMap.size(); }	// device (D302): dead-read x3, holds 0x4328B0 0x432C00
 			}
 			Play(track, true);
 		}
