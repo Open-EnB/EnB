@@ -10,7 +10,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 5 | the client names it (a string, RTTI, an assert, `__FILE__`, the thunk order) | 1576 | 661 |
 | 4 | unused | 0 | 0 |
 | 3 | two models agree, and the name follows the conventions | 6319 | 0 |
-| 2 | one namer's description of what it is or does | 6841 | 3221 |
+| 2 | one namer's description of what it is or does | 6840 | 3221 |
 | 1 | does not describe: a placeholder, a filler name (untagged declarations score 1 too: declcensus.py) | 18746 | 5212 |
 
 ## For review (score 3 and below)
@@ -19450,9 +19450,8 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `hashtable` | `app/client/control_keys_manager.cpp:19` | builder: the SGI STL hashtable constructor's own names (libs/sgistl) |
 | 2 | `__n_buckets` | `app/client/control_keys_manager.cpp:19` | builder: the SGI STL hashtable constructor's own names (libs/sgistl) |
 | 2 | `_Empty` | `app/client/control_keys_manager.cpp:20` | 0xBE7B80, what the accessors return without a definition |
-| 2 | `next_section` | `app/client/control_keys_manager.cpp:390` | builder |
+| 2 | `section` | `app/client/control_keys_manager.cpp:390` | builder |
 | 2 | `count` | `app/client/control_keys_manager.cpp:391` | builder |
-| 2 | `section` | `app/client/control_keys_manager.cpp:396` | builder |
 | 2 | `psw` | `app/client/control_keys_manager.cpp:435` | builder |
 | 2 | `sim` | `app/client/control_keys_manager.cpp:435` | builder |
 | 2 | `control_keys_manager.h` | `app/client/control_keys_manager.h:18` | d24: header name assumed from the client's control_keys_manager.cpp |
