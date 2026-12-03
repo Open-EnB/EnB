@@ -10,7 +10,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 5 | the client names it (a string, RTTI, an assert, `__FILE__`, the thunk order) | 1571 | 661 |
 | 4 | unused | 0 | 0 |
 | 3 | two models agree, and the name follows the conventions | 6328 | 0 |
-| 2 | one namer's description of what it is or does | 6650 | 3221 |
+| 2 | one namer's description of what it is or does | 6655 | 3221 |
 | 1 | does not describe: a placeholder, a filler name (untagged declarations score 1 too: declcensus.py) | 18758 | 5227 |
 
 ## For review (score 3 and below)
@@ -19892,6 +19892,9 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `GalaxyBackground` | `app/client/galaxy_map_pip.h:74` | builder: the FAIL_IF's |
 | 2 | `Grid` | `app/client/galaxy_map_pip.h:75` | builder: the FAIL_IF's |
 | 2 | `line` | `app/client/galaxy_map_render.cpp:1707` | builder: the gate's line render object |
+| 2 | `dummy` | `app/client/galaxy_map_render.cpp:1843` | builder: *side's stand-in when the caller passes none |
+| 2 | `ab` | `app/client/galaxy_map_render.cpp:1845` | builder |
+| 2 | `len` | `app/client/galaxy_map_render.cpp:1845` | builder |
 | 2 | `Peek_RObj` | `app/client/galaxy_map_render.h:70` | 0x7A9940 adds it to the scene |
 | 2 | `Get_Data` | `app/client/galaxy_map_render.h:71` | 0x7B1090 reads its Get_Hash_ID |
 | 2 | `Add_To_Scene` | `app/client/galaxy_map_render.h:195` | what it does |
@@ -21269,6 +21272,8 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `ValidityIndicator` | `app/client/skill_render.h:51` | builder: its assert |
 | 2 | `WrongTargetTypeIndicator` | `app/client/skill_render.h:52` | builder: its assert |
 | 2 | `RechargeIndicator` | `app/client/skill_render.h:53` | builder: its assert |
+| 2 | `hashtable` | `app/client/skillnam.cpp:21` | builder: sgistl's own names |
+| 2 | `__n_buckets` | `app/client/skillnam.cpp:21` | builder: sgistl's own names |
 | 2 | `SkillNameClass` | `app/client/skillnam.cpp:31` | an entry of _AllSkills |
 | 2 | `Name` | `app/client/skillnam.cpp:46` | 'All Skills' entry's value |
 | 2 | `Icon` | `app/client/skillnam.cpp:47` | its 'Icon' |
