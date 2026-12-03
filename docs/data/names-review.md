@@ -11,7 +11,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 4 | unused | 0 | 0 |
 | 3 | two models agree, and the name follows the conventions | 6328 | 0 |
 | 2 | one namer's description of what it is or does | 6634 | 3221 |
-| 1 | does not describe: a placeholder, a filler name (untagged declarations score 1 too: declcensus.py) | 18766 | 5237 |
+| 1 | does not describe: a placeholder, a filler name (untagged declarations score 1 too: declcensus.py) | 18766 | 5235 |
 
 ## For review (score 3 and below)
 
@@ -5889,7 +5889,6 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown14F0` | `app/client/sclient.cpp:358` | untagged neutral name |
 | 1 | `Unknown14F4` | `app/client/sclient.cpp:359` | untagged neutral name |
 | 1 | `m_Unknown19A5` | `app/client/sclient.cpp:365` | untagged neutral name |
-| 1 | `Unknown119C` | `app/client/sclient.cpp:366` | untagged neutral name |
 | 1 | `Unknown1394` | `app/client/sclient.cpp:381` | untagged neutral name |
 | 1 | `Unknown_7228C0` | `app/client/sclient.cpp:395` | untagged neutral name |
 | 1 | `Unknown_817070` | `app/client/sclient.cpp:397` | untagged neutral name |
@@ -6083,13 +6082,13 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Name` | `app/client/sclient.cpp:4368` | what 0x750C20 prints |
 | 1 | `Unknown_6EA550` | `app/client/sclient.cpp:4380` | untagged neutral name |
 | 1 | `Unknown_744560` | `app/client/sclient.cpp:4504` | untagged neutral name |
+| 1 | `t` | `app/client/sclient.cpp:4507` | neutral: the ClientSendUITriggers field (a filler name) |
+| 1 | `Unknown_Find_Set_Field` | `app/client/sclient.cpp:4507` | untagged neutral name |
 | 1 | `Unknown_70BAC0` | `app/client/sclient.cpp:4528` | untagged neutral name |
 | 1 | `Unknown_74D8B0` | `app/client/sclient.cpp:4549` | untagged neutral name |
 | 1 | `Unknown_6F5F60` | `app/client/sclient.cpp:4554` | untagged neutral name |
 | 1 | `Unknown_563760` | `app/client/sclient.cpp:4617` | untagged neutral name |
 | 1 | `Unknown_B03208` | `app/client/sclient.cpp:4625` | neutral (D10): the guild messages that change the member list |
-| 1 | `Unknown_Clear_Lines` | `app/client/sclient.cpp:4626` | neutral (D10): the client's erase call sits one inline layer down |
-| 1 | `lines` | `app/client/sclient.cpp:4626` | neutral (D10): the client's erase call sits one inline layer down |
 | 1 | `Unknown_74DFF0` | `app/client/sclient.cpp:4627` | untagged neutral name |
 | 1 | `UnknownE0` | `app/client/sclient.cpp:4633` | untagged neutral name |
 | 1 | `Unknown_81C380` | `app/client/sclient.cpp:4659` | untagged neutral name |
@@ -6097,6 +6096,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown_74FA30` | `app/client/sclient.cpp:4722` | untagged neutral name |
 | 1 | `Unknown_74FEC0` | `app/client/sclient.cpp:4723` | untagged neutral name |
 | 1 | `Unknown_74E580` | `app/client/sclient.cpp:4738` | untagged neutral name |
+| 1 | `Unknown119C` | `app/client/sclient.cpp:4749` | untagged neutral name |
 | 1 | `Unknown_74E710` | `app/client/sclient.cpp:4755` | untagged neutral name |
 | 1 | `Unknown11AC` | `app/client/sclient.cpp:4769` | untagged neutral name |
 | 1 | `Unknown_74EB00` | `app/client/sclient.cpp:4793` | untagged neutral name |
