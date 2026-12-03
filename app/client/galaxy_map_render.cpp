@@ -820,7 +820,7 @@ bool GalaxyMapRendererClass::Get_Home_Bounds(SphereClass &sphere)
 	return(false);
 }
 
-// NOT EXACT: masked residue 36 rows (frame 0x60 as the client): the iterator loops are for loops (the system render released before Next), the sector remove branch continues (its render released inline), the update test continues when the render needs none (N45: 77 -> 36), the insert converts render (0x7AF200 out of line), 7 dead sums at the end (D272) give the client's registers (0 in ebp, this in ebx); left: the remove branch's Remove_Item / release block (rows 33/19, 16/4) and registers (see attempts.csv)
+// NOT EXACT: masked residue 303 rows (frame 0x64, the client 0x60): the iterator loops are for loops (the system render released before Next), the sector remove branch continues (its render released inline), the update test continues when the render needs none, the insert converts render (0x7AF200 out of line); 7 dead member sums at the end gave the client's budget state (residue 36, 0 in ebp, this in ebx) and were removed (D302, C5: they held no pair); left: the source's real top-level spend the client has before the sector insert (see attempts.csv)
 
 
 
@@ -910,7 +910,7 @@ void GalaxyMapRendererClass::Unknown_7A8B70()
 		}
 
 	}
-	Unknown_7A9500(); (void)(HomeSectorID + 1); (void)(HomeSectorID + 1); (void)(HomeSectorID + 1); (void)(HomeSectorID + 1); (void)(HomeSectorID + 1); (void)(HomeSectorID + 1); (void)(HomeSectorID + 1);
+	Unknown_7A9500();
 }
 
 static GalaxyMapRenderSystemClass *New_Item(const RefCountPtr<GalaxyMapSystemClass> &data)
@@ -1840,12 +1840,12 @@ static float Unknown_7ADF80(const Vector2 &p, const Vector2 &a, const Vector2 &b
 // The distance of p from the line a-b (the 2D cross product's side in *side), or from a when a == b
 static inline float Distance_To_Line(const Vector2 &p, const Vector2 &a, const Vector2 &b, float *side)	// NAME 3 agree qwen+sonnet; was Unknown_Distance: what it computes
 {
-	float dummy; p.X; p.X; p.X; p.X; p.X; p.X; p.X; p.X;	// dead reads: the helper's inline cost (5 to 12 of them give 0x7AD850 the client's inline state, to_name's last ~RefCountPtr alone out of line; the real body is not known)
+	float dummy;	// the two lengths through Vector2s built from components: the client's inline state for 0x7AD850 (the (a - b) / (p - a) operator forms leave all inline)	// NAME 2 builder: *side's stand-in when the caller passes none
 	if (side == NULL) { side = &dummy; }
-	float len = (a - b).Length();
+	Vector2 ab(a.X - b.X, a.Y - b.Y); float len = ab.Length();	// NAME 2 builder [ab, len]
 	if (len < 0.0001f) {
 		*side = 0.0f;
-		return((p - a).Length());
+		return(Vector2(p.X - a.X, p.Y - a.Y).Length());
 	}
 	*side = Unknown_7ADF80(p, a, b);
 	return(fabs(*side / len));
