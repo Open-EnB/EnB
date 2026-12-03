@@ -52,6 +52,7 @@ import difflib
 import json
 import os
 import re
+import struct
 import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -424,6 +425,12 @@ def explain(obj_path, symbol, address, n=0, window=3):
               'client': len(R), 'residue': n_s, 'residue_regs': n_r, 'residue_raw': n_raw, 'tables': tables,
               'branch': branch_shape(L, R, sm)}
     branch = result['branch']
+    try:    # the /GX unwind map, which byte matching never sees (unwind.py)
+        import unwind
+        result['unwind'] = unwind.compare(unwind.obj_map(obj, sec, s, e), unwind.client_map(img, addr, e - s), img,
+                                          symbol_addresses())
+    except (struct.error, KeyError, TypeError, IndexError, AttributeError) as ex:
+        result['unwind'] = [f'unreadable: {ex!r}'[:60]]
 
     def done(cls, reason, at=None):
         result.update({'class': cls, 'reason': reason})
@@ -589,6 +596,8 @@ def show(result, ctx, window):
     b = result.get('branch')
     if b and branch_differs(b):
         print(f"branches: {b['size']} short/near, {b['target']} to another row; code {b['bytes'][0]}/{b['bytes'][1]} bytes")
+    if result.get('unwind'):
+        print('unwind map differs: ' + '; '.join(result['unwind']))
     for t in result.get('tables', ()):
         print(f"switch {t['kind']} table" + (f" 0x{t['at']:06X}" if t['at'] else '') +
               f": {t['ours']}/{t['client']} entries, " + ('equal' if not t['diff'] else f"{t['diff']} differ"))
