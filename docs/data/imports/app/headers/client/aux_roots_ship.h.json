@@ -1,0 +1,4 @@
+{
+ "copy": "reconstructed",
+ "description": "The Ship root 0x6F66E0 with the families it holds as a plain header: Stats, the lego family, the ship inventory, the shake, the buff classes, the root's class and constructor, each constructor with its class in co.obj's COMDAT order (RECONSTRUCTED; PROVISIONAL file name and placement, D137)"
+}

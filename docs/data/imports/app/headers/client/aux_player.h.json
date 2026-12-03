@@ -1,0 +1,4 @@
+{
+ "copy": "reconstructed",
+ "description": "The Player root 0x752510 with its tree as a plain header: aux_roots_player.h's declarations, then the constructors in sclient.obj's COMDAT order (RECONSTRUCTED; PROVISIONAL file name and placement, D137)"
+}

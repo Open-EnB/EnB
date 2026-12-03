@@ -1,0 +1,4 @@
+{
+ "copy": "reconstructed",
+ "description": "sclient.cpp's aux headers in its object's numbering order (item classes, Hull and player declarations, the Ship root, its own constructors); one header because sclient.cpp's asserts fix its line count (RECONSTRUCTED; PROVISIONAL file name and placement, D137)"
+}

@@ -1,12 +1,10 @@
 // Earth & Beyond client (reconstruction)
 /*
-**	The ship inventory's constructor with the item family's (inv_manu_render: 0x68BE10 / 0x68BE50).
-**	The aux-data constructors are gated by family in aux_roots.h / aux_roots_send.h: an object compiles
-**	(and numbers at start-up, the Delta templates' per-class globals: workflow.md 3.4) exactly the
-**	families whose constructors it sees, as the client's objects do (their initialisers from 0xBE3B44).
-**	Include this header first, before anything that includes aux_roots.h (the macros must come first).
+**	The ship inventory: Ship.Inventory's class and inline constructor over the item family's classes
+**	(aux_roots_item.h: declarations), a plain header (inv_manu_render 0x68BE10 / 0x68BE50; the Hull root holds one
+**	too). The ship's root includes it after the lego family's (co's COMDAT order: Stats, Lego, ShipInv, Shake).
 **
-**	// NAME 1 [aux_shipinv.h]: provisional file name (the client's headers are not named by any string)
+**	// NAME 1 [aux_shipinv.h]: provisional file name and placement, D137 (the client's headers are not named by any string)
 */
 
 #if defined(_MSC_VER)
@@ -17,9 +15,53 @@
 #define __AUX_SHIPINV_H
 
 #include "..\shared\auxdata\delta_numbering.h"
-#define AUX_CTORS_SHIPINV
 #include "aux_roots_item.h"
-#include "aux_roots.h"
-#include "aux_item.h"
+
+// vtable 0xB00C7C (e.g. Ship.Inventory)
+// NAME 2 net7: Net-7 AuxShipInv confirmed by structure (C# fields = ours (same names, same order); Net-7 Construct 11 children = ours); C# ShipInventory
+class DeltaShipInvClass : public DeltaContainer
+{
+public:
+	DeltaShipInvClass(const char *name);
+
+	DeltaTemplate<int> CargoSpace;	// +0x9C  // NAME 5 string: the aux tree's field name
+	DeltaString EquipMountModel;	// +0x124  // NAME 5 string: the aux tree's field name
+	DeltaArray<InvSlotStruct> Mounts;	// +0x1AC  // NAME 5 string: the aux tree's field name
+	DeltaItemArrayClass<DeltaString> MountBoneNames;	// +0x248  // NAME 5 string: the aux tree's field name
+	DeltaTemplate<int> FutureWeapons;	// +0x2E4  // NAME 5 string: the aux tree's field name
+	DeltaTemplate<int> FutureDevices;	// +0x36C  // NAME 5 string: the aux tree's field name
+	DeltaItemArrayClass<DeltaItemContainer> Cargo;	// +0x3F4  // NAME 5 string: the aux tree's field name
+	DeltaItemArrayClass<DeltaEquipItemClass> Equipped;	// +0x490
+	DeltaItemArrayClass<DeltaItemContainer> Ammo;	// +0x52C  // NAME 5 string: the aux tree's field name
+	DeltaItemArrayClass<DeltaItemContainer> Hull;	// +0x5C8  // NAME 5 string: the aux tree's field name
+	DeltaItemArrayClass<DeltaItemContainer> PlayerTrade;	// +0x664  // NAME 5 string: the aux tree's field name
+};
+
+inline DeltaShipInvClass::DeltaShipInvClass(const char *name) :	// NAME 2 net7 [name 2]: the class's (Net-7's structure name); the field's name, the base's argument
+	DeltaContainer(name),
+	CargoSpace("CargoSpace"),
+	EquipMountModel("EquipMountModel", ""),
+	Mounts("Mounts", 20),
+	MountBoneNames("MountBoneNames", 20),
+	FutureWeapons("FutureWeapons"),
+	FutureDevices("FutureDevices"),
+	Cargo("Cargo", 40),
+	Equipped("Equipped", 20),
+	Ammo("Ammo", 20),
+	Hull("Hull", 1),
+	PlayerTrade("PlayerTrade", 6)
+{
+	Add(&CargoSpace);
+	Add(&EquipMountModel);
+	Add(&Mounts);
+	Add(&MountBoneNames);
+	Add(&FutureWeapons);
+	Add(&FutureDevices);
+	Add(&Cargo);
+	Add(&Equipped);
+	Add(&Ammo);
+	Add(&Hull);
+	Add(&PlayerTrade);
+}
 
 #endif //__AUX_SHIPINV_H

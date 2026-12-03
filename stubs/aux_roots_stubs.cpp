@@ -4,6 +4,6 @@
 // returns the client's string, the others treat the value as a number.
 #include <stdio.h>
 #include "stub_log.h"
-#include "..\app\client\aux_roots.h"
+#include "..\app\client\aux_roots_types.h"
 
 

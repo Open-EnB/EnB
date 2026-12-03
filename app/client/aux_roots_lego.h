@@ -1,9 +1,9 @@
-// Earth & Beyond client (reconstruction). Hand-maintained; tools/re/auxroots.py wrote it until 2026-12-03 (its history holds the tables named below).
-// The lego classes (Attachment, Lego).
-// Included back in its place (aux_roots.h; Hull's in aux_roots_send.h); the family headers (aux_<family>.h) include
-// it first, in the order the client's objects number the classes (auxroots.py SPLITS).
-// Functional (D42) as aux_roots.h is: a function not byte-exact is marked on its own address line.
-// NAME 1 [aux_roots_lego.h]: provisional file name (the client's headers are not named by any string)
+// Earth & Beyond client (reconstruction)
+// The lego classes (Ship.Legos and its attachments). Attachment's constructor is in its class: co.obj emits T<int>'s
+// destructor 0x6F8660 before ??_GDeltaStatsContainer 0x6F8680, so a constructor with T<int> members is compiled
+// before Stats's (the ship root includes this header ahead of Stats; with Attachment's constructor at Lego's place
+// the two swap, measured). Lego's constructor is aux_lego.h's. Functional (D42).
+// NAME 1 [aux_roots_lego.h]: provisional file name, D137 (the client's headers are not named by any string)
 
 #if defined(_MSC_VER)
 #pragma once
@@ -19,7 +19,6 @@
 class DeltaAttachmentClass : public DeltaContainer
 {
 public:
-#if defined(AUX_ROOTS_ALL) || defined(AUX_CTORS_LEGO)
 	DeltaAttachmentClass(const char *name) :
 		DeltaContainer(name),
 		BoneName("BoneName", ""),
@@ -32,9 +31,6 @@ public:
 		Add(&Assets);
 		Add(&Data);
 	}
-#else
-	DeltaAttachmentClass(const char *name);
-#endif
 
 	DeltaString BoneName;	// +0x9C  // NAME 5 string: the aux tree's field name
 	DeltaTemplate<int> Type;	// +0x124  // NAME 5 string: the aux tree's field name

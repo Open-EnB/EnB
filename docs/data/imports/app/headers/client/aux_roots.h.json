@@ -1,4 +1,4 @@
 {
  "copy": "reconstructed",
- "description": "The aux-data root classes: one class per compound vtable, fields in the client's order, the templates' instances and the family gates; hand-maintained since 2026-12-03 (tools/re/auxroots.py wrote it until then, M1.3, D43; PROVISIONAL file name)"
+ "description": "The aux-data roots co.cpp's CREATE factory 0x6F6000 builds, for co.cpp alone: the Ship root's header, Starbase, Planet, Hulk, Light, the Decoration root's header, Stargate, the Harvestable's, the ManufacturingLab's, Component, in co.obj's COMDAT order; hand-maintained plain source (tools/re/auxroots.py wrote the monolith until 2026-12-03, M1.3, D43) (RECONSTRUCTED; PROVISIONAL file name and placement, D137)"
 }

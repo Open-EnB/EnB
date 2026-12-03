@@ -1,0 +1,4 @@
+{
+ "copy": "reconstructed",
+ "description": "ui_mfd_extended_context_harvestable's aux headers in its object's numbering order (skill classes, item family, Harvestable root, skill constructors, the player root's declarations); one header because the file's asserts fix its line count (RECONSTRUCTED; PROVISIONAL file name and placement, D137)"
+}
