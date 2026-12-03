@@ -403,7 +403,7 @@ void SpaceClientClass::Load_INIs()
 	INIUsers++;
 }
 
-static inline PxProcessList *Unknown_Px_Process(SpaceClientClass *client) { return(client->PxProcess); } static inline void Unknown_Set_FOV(CameraManagerClass *cm, float fov) { cm->FOV = fov; }	// SpaceClientClass::Init 0x741180: PxProcess and CameraManager->FOV through inline accessors (the client's registers at Load_INIs / ChatPanel / FOV / Font)  // NAME 1 [Unknown_Px_Process, Unknown_Set_FOV, client, cm, fov]: neutral
+static inline PxProcessList *Unknown_Px_Process(SpaceClientClass *client) { return(client->PxProcess); } static inline void Unknown_Set_FOV(CameraManagerClass *cm, float fov) { cm->FOV = fov; }	// device (D302): inline-helper x2, holds 0x741180 0x741BB0 (SpaceClientClass::Init 0x741180: PxProcess and CameraManager->FOV through inline accessors (the client's registers at Load_INIs / ChatPanel / FOV / Font; the direct forms res 5 / 14, Shutdown loses its pair))  // NAME 1 [Unknown_Px_Process, Unknown_Set_FOV, client, cm, fov]: neutral
 // 0x741180
 void SpaceClientClass::Init()
 {
@@ -4258,7 +4258,7 @@ void SpaceClientClass::Unknown_74C370(RefCountClass *object)
 		object->Add_Ref();
 	}
 }
-// The avatar's description through AvatarClass::Get_Desc() (avatar.h's getter) takes operator[]'s nested budget, so resize 0x759660, the node allocator 0x759030 and the second bucket count go out of line as the client's
+// The avatar's description through AvatarClass::Get_Desc() (avatar.h's getter): with it resize 0x759660, the node allocator 0x759030 and the second bucket count go out of line as the client's
 // 0x74C3B0 (out of line in 0x7511A0, as the client has it)
 void SpaceClientClass::Unknown_74C3B0(int game_id, AvatarDescriptionClass &desc)
 {
