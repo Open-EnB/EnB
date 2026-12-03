@@ -1,0 +1,18 @@
+HYPOTHESIS = 'D302 (d) 0x5F9460: the year read written out at the site through the client\'s own inline UIComboBoxClass::Get_Selected() (0x5FFFE0) instead of the invented Selected_Year layer'
+FILE = 'app/client/ui_registration.cpp'
+SYMBOL = 'RegistrationInterface::Unknown_5F9460'
+ADDRESS = 0x5F9460
+
+Y_OLD = '\tint year = Selected_Year(years);'
+Y = {
+    'cmp': '\tint year = (years->Get_Selected() < years->Items.size()) ? atoi(years->Items[years->Selected].c_str()) : 0;',
+    'idx': '\tint year = (years->Selected < years->Items.size()) ? atoi(years->Items[years->Get_Selected()].c_str()) : 0;',
+    'both': '\tint year = (years->Get_Selected() < years->Items.size()) ? atoi(years->Items[years->Get_Selected()].c_str()) : 0;',
+    'bothgt': '\tint year = (years->Items.size() > years->Get_Selected()) ? atoi(years->Items[years->Get_Selected()].c_str()) : 0;',
+    'bothif': '\tint year = 0; if (years->Get_Selected() < years->Items.size()) year = atoi(years->Items[years->Get_Selected()].c_str());',
+    'local': '\tint selected = years->Get_Selected(); int year = (selected < years->Items.size()) ? atoi(years->Items[selected].c_str()) : 0;',
+}
+
+FORMS = {}
+for k, v in Y.items():
+    FORMS[k] = [(Y_OLD, v)]

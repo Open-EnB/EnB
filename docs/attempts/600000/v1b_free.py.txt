@@ -1,0 +1,21 @@
+HYPOTHESIS = 'D302 (d): the four measured-free dead-read sites of 0x5FBD30 / 0x600000 removed (lines kept)'
+FILE = 'app/client/ui_registration.cpp'
+SYMBOL = 'RegistrationInterface::On_Complete'
+ADDRESS = 0x600000
+
+L3467_OLD = '\t\t\tdelete number; UnknownD8.begin(); UnknownD8.begin(); UnknownD8.begin(); UnknownD8.begin();'
+L3467_NEW = '\t\t\tdelete number;'
+L3687_OLD = '\tUnknown390 = Unknown1AC->Unknown_7D1AC0(); UnknownD8.begin(); UnknownD8.begin(); UnknownD8.begin(); UnknownD8.begin(); UnknownD8.begin(); UnknownD8.begin(); UnknownD8.begin(); UnknownD8.begin();'
+L3687_NEW = '\tUnknown390 = Unknown1AC->Unknown_7D1AC0();'
+L4104_OLD = '\t\t\t\tUnknown5A8 = Unknown1AC->Unknown_7D4530(); UnknownD8.begin(); UnknownD8.begin();'
+L4104_NEW = '\t\t\t\tUnknown5A8 = Unknown1AC->Unknown_7D4530();'
+L4109_OLD = '\t\t\tUnknown_5F8560(); UnknownD8.size();'
+L4109_NEW = '\t\t\tUnknown_5F8560();'
+
+FORMS = {
+    'f3467': [(L3467_OLD, L3467_NEW)],
+    'f3687': [(L3687_OLD, L3687_NEW)],
+    'f4104': [(L4104_OLD, L4104_NEW)],
+    'f4109': [(L4109_OLD, L4109_NEW)],
+    'fall': [(L3467_OLD, L3467_NEW), (L3687_OLD, L3687_NEW), (L4104_OLD, L4104_NEW), (L4109_OLD, L4109_NEW)],
+}

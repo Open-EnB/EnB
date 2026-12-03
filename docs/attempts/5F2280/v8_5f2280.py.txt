@@ -1,0 +1,13 @@
+HYPOTHESIS = 'D302 (d) 0x5F2280: Is_Prefix_Of (0x5F2950) as an explicit inline member (a COMDAT the budget cuts) instead of the auto_inline(off) pragma'
+FILE = 'app/client/ui_registration.cpp'
+SYMBOL = 'RegistrationInterface::Unknown_5F2280'
+ADDRESS = 0x5F2280
+
+OFF = '#pragma auto_inline(off)  // device (D302): auto-inline, holds 0x5F2280 (the client calls 0x5F2950 out of line from it; with line 742)\n// @0x5F2950\nbool RegistrationCardPrefixStruct::Is_Prefix_Of'
+ON = "#pragma auto_inline(on)  // device (D302): auto-inline, the end of line 736's\n// @0x5F2990"
+
+FORMS = {
+    'nopragma': [(OFF, '\n// @0x5F2950\nbool RegistrationCardPrefixStruct::Is_Prefix_Of'), (ON, '\n// @0x5F2990')],
+    'inline_kw': [(OFF, '\n// @0x5F2950\ninline bool RegistrationCardPrefixStruct::Is_Prefix_Of'), (ON, '\n// @0x5F2990')],
+    'inline_kw_pragma': [(OFF, OFF.replace('\nbool Registration', '\ninline bool Registration'))],
+}
