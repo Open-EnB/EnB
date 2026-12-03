@@ -10,7 +10,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 5 | the client names it (a string, RTTI, an assert, `__FILE__`, the thunk order) | 1554 | 658 |
 | 4 | unused | 0 | 0 |
 | 3 | two models agree, and the name follows the conventions | 6329 | 0 |
-| 2 | one namer's description of what it is or does | 6599 | 3223 |
+| 2 | one namer's description of what it is or does | 6604 | 3223 |
 | 1 | does not describe: a placeholder, a filler name (untagged declarations score 1 too: declcensus.py) | 18765 | 5238 |
 
 ## For review (score 3 and below)
@@ -19412,6 +19412,11 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `ContextEqualStruct` | `app/client/control_keys_manager.cpp:15` | describes what it does (the SGI documentation's eqstr; strcmp inlined in 0x71ECD0) |
 | 2 | `ContextMapStruct` | `app/client/control_keys_manager.cpp:18` | what it holds; an inline layer over the hash_map (implicit constructor): Load_Key_Definitions calls hash_map() 0x71DCE0 out of line only through one |
 | 2 | `_Empty` | `app/client/control_keys_manager.cpp:20` | 0xBE7B80, what the accessors return without a definition |
+| 2 | `next_section` | `app/client/control_keys_manager.cpp:390` | builder |
+| 2 | `count` | `app/client/control_keys_manager.cpp:391` | builder |
+| 2 | `section` | `app/client/control_keys_manager.cpp:396` | builder |
+| 2 | `psw` | `app/client/control_keys_manager.cpp:435` | builder |
+| 2 | `sim` | `app/client/control_keys_manager.cpp:435` | builder |
 | 2 | `control_keys_manager.h` | `app/client/control_keys_manager.h:18` | d24: header name assumed from the client's control_keys_manager.cpp |
 | 2 | `Name` | `app/client/control_keys_manager.h:34` | 0x71CC60 returns it; the table's key |
 | 2 | `Key` | `app/client/control_keys_manager.h:73` | the key's code |
