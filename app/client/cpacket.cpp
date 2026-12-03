@@ -1338,7 +1338,7 @@ bool SplinePacketClass::Process_Packet(void *instance)
 }
 
 
-// NOT EXACT: register (residue 28: the copies declared client_sent, server_received, client_received, server_sent give the client's load order +0x10, +0x18, +0xC, +0x14, its spills and its unwind map; left: the client keeps client_total's low half in ebx and rtt's in edi, ours the other way round; attempts.py show 0x737960)
+// (the debug flag is a named bool read after the zero stores: the form that gives the client its registers, edi for rtt and sclient, ebp:ebx for the correction; attempts.py show 0x737960)
 // 0x737960 (placed after SPLINE 0x737C10 so that no assert line moves)
 #include "postate.h"	// State_Blend_Time (postate.cpp)
 bool SetClientTimePacketClass::Process_Packet(void *instance)
@@ -1355,14 +1355,14 @@ bool SetClientTimePacketClass::Process_Packet(void *instance)
 	sclient->ServerTimeOffset = correction;
 	sclient->Unknown10D0 = 0;
 	sclient->LagAccumulator = 0;
-	if (sclient->DebugMode) {
+	bool debug = sclient->DebugMode;  // NAME 2 builder: the client's DebugMode read into a local
+	if (debug) {
 		char buffer[256];
 		sprintf(buffer, "rtt = %u  correction = %d", rtt.Get(), sclient->ServerTimeOffset.Get());
 		sclient->Unknown_74D990(0x17, buffer, 0);
 	}
 	return(true);
 }
-
 
 
 
