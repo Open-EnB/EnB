@@ -596,30 +596,30 @@ void ControlKeysManager::Reset_Keys(std::vector<KeyMappingStruct> *keys)
 
 
 
-
+// 0x71C9C0: the value's own members, out of line in the client (the options screen 0x5CB000 calls 0x71C9C0 / 0x71CA20); not ControlKeyStruct's: the mappings' keys copy as dwords (0x71F110, 0x720850)
 ControlKeyValueStruct::ControlKeyValueStruct(const ControlKeyValueStruct &src)
 {
 	Key = src.Key;
 	Modifiers = src.Modifiers;
 }
-
+// 0x71C9F0 (no caller)
 ControlKeyValueStruct &ControlKeyValueStruct::operator=(const ControlKeyValueStruct &src)
 {
 	Key = src.Key;
 	Modifiers = src.Modifiers;
 	return *this;
 }
-
+// 0x71CA20
 ControlKeyValueStruct::operator KernelEventClass() const
 {
 	return KernelEventClass(Key, Modifiers);
 }
-
+// 0x71CA50 (no caller)
 ControlKeyValueStruct::operator unsigned int() const
 {
 	return (Modifiers << 16) | Key;
 }
-
+// 0x71CA80 (no caller)
 ControlKeyValueStruct::ControlKeyValueStruct(unsigned int value)
 {
 	Key = (unsigned short)value;
