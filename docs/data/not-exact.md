@@ -7,7 +7,7 @@ comment. The function is the next signature after a comment at column 0, otherwi
 above the line (best effort: check the line). Regenerate with `python tools/re/notexact.py`;
 edit the comments in the code, not this file.
 
-193 entries in 108 files.
+192 entries in 108 files.
 
 | File:line | Function | Form | Comment |
 |---|---|---|---|
@@ -30,7 +30,6 @@ edit the comments in the code, not this file.
 | `app/client/co_player_relationship.cpp:351` | `Unknown_70CD50` | mention | NOT EXACT 0x70B450), Attacking 0x70B790, Group 0x70BC30 (through 0x70BAC0, the GroupInfo aux-data test with asserts on lines 207 / 210 on SpaceClientClass's AuxData +0x12C0; rtti.h's DeltaContainer cast 0x598D80 out of line), PVPAttackable 0x70BF90 (through 0x70BF60), Player 0x70C2A0 and the reaction colours 0x70C5D0; the three packet handlers cpacket.cpp calls (0x70CC40, 0x70CC90, 0x70CD50) and t... |
 | `app/client/co_subtypes.cpp:60` | `Unknown70E5A0Class::Unknown_20` | marker | NOT EXACT: order (masked 0, raw 2: the cross product's z.Y = dir.Z * y.X loads y.X first, the client dir.Z; the frame, 0x128, the temporaries and the sums are the client's; attempts.py show 0x70E850) 0x70E850 |
 | `app/client/co_subtypes.cpp:120` | `Unknown70E5A0Class::Unknown_20` | mention | NOT EXACT (shape): Inverse_Transform_Vector gives the client's subtractions from memory; the client normalises with vector3.h's free Normalize (one Length2, the result copied first; NF: the same bytes as the member-wise copy-and-scale S9A wrote out), builds the aim in a Matrix3D temporary and takes the CRT's fabs (the fabs instruction, not WWMath::Fabs's and): frame 0x128 as the client's; z is Vec... |
-| `app/client/cpacket.cpp:1341` | `SetClientTimePacketClass::Process_Packet` | marker | NOT EXACT: register (residue 28: the copies declared client_sent, server_received, client_received, server_sent give the client's load order +0x10, +0x18, +0xC, +0x14, its spills and its unwind map; left: the client keeps client_total's low half in ebx and rtt's in edi, ours the other way round; attempts.py show 0x737960) 0x737960 (placed after SPLINE 0x737C10 so that no assert line moves) |
 | `app/client/cpacket.cpp:2488` | `ClientChatEventPacketClass::Process_Packet` | marker | NOT EXACT: inline-budget (masked residue 287; the cases in the client's jump-table target order; the group status block in an inline helper (the client calls the range constructor 0x73F680 out of line at the top level: a missing source layer, workflow 3.1.1) and 16 dead Unknown54.size() reads after its call take its nested budget (D272); case 7 jumps into case 8's guild block as the client does (g... |
 | `app/client/eff_line.cpp:258` | `LineEffectClass::Unknown_6E6030` | marker | NOT EXACT: stack slots only (every instruction is the client's once stack offsets are masked; the ax < ay result temporary stores at 0x20 where the client coalesces it into p at 0x2c, 0x6E6406 / 0x6E6434); attempts.py show 0x6E6030 |
 | `app/client/eff_seek.cpp:110` | `SpiralSeekEffectClass::Unknown_1C` | marker | NOT EXACT: shape (the frame 0xB0, the sine's slot and the kept product radius * s are the client's; the client has point above rate above direction where this has rate, direction, point, and it stores point.X before rate.X from the FPU stack, 0x6F0E3D); attempts.py show 0x6F0D40 0x6F0D40 |
