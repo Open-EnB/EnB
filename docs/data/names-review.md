@@ -73,8 +73,8 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `aux_decoration.h` | `app/client/aux_decoration.h:11` | provisional file name (the client's headers are not named by any string) |
 | 1 | `aux_faction.h` | `app/client/aux_faction.h:9` | provisional file name (the client's headers are not named by any string) |
 | 1 | `aux_formation.h` | `app/client/aux_formation.h:4` | provisional file name (the client's headers are not named by any string) |
-| 1 | `aux_group.h` | `app/client/aux_group.h:12` | provisional file name (the client's headers are not named by any string) |
-| 1 | `aux_group_ctors.h` | `app/client/aux_group_ctors.h:5` | provisional file name (the client's headers are not named by any string) |
+| 1 | `aux_group.h` | `app/client/aux_group.h:11` | provisional file name and placement, D137 (the client's headers are not named by any string) |
+| 1 | `aux_group_player.h` | `app/client/aux_group_player.h:9` | provisional file name and placement, D137 (the client's headers are not named by any string) |
 | 1 | `aux_group_ship.h` | `app/client/aux_group_ship.h:11` | provisional file name (the client's headers are not named by any string) |
 | 1 | `aux_harvestable.h` | `app/client/aux_harvestable.h:9` | provisional file name (the client's headers are not named by any string) |
 | 1 | `aux_item.h` | `app/client/aux_item.h:9` | provisional file name (the client's headers are not named by any string) |
@@ -103,7 +103,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `UnknownB0122CEnum` | `app/client/aux_roots.h:1283` | untagged neutral name |
 | 1 | `aux_roots_all.h` | `app/client/aux_roots_all.h:9` | provisional file name (the client's headers are not named by any string) |
 | 1 | `aux_roots_decoration.h` | `app/client/aux_roots_decoration.h:6` | provisional file name (the client's headers are not named by any string) |
-| 1 | `aux_roots_group.h` | `app/client/aux_roots_group.h:6` | provisional file name (the client's headers are not named by any string) |
+| 1 | `aux_roots_group.h` | `app/client/aux_roots_group.h:5` | provisional file name (the client's headers are not named by any string) |
 | 1 | `aux_roots_hull.h` | `app/client/aux_roots_hull.h:6` | provisional file name (the client's headers are not named by any string) |
 | 1 | `UnknownSendRootClass` | `app/client/aux_roots_hull.h:25` | untagged neutral name |
 | 1 | `unknown` | `app/client/aux_roots_hull.h:29` | untagged neutral name |
@@ -120,7 +120,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `aux_roots_send.h` | `app/client/aux_roots_send.h:5` | provisional file name (a build aid: kept out of aux_roots.cpp, workflow.md 3.3) |
 | 1 | `unknown` | `app/client/aux_roots_send.h:21` | neutral: parameter of HullPreviewAuxDataClass::HullPreviewAuxDataClass |
 | 1 | `UnknownSendRootClass` | `app/client/aux_roots_send.h:22` | untagged neutral name |
-| 1 | `AuxRootsSendSymbolPadType` | `app/client/aux_roots_send.h:239` | a build aid (SC1) |
+| 1 | `AuxRootsSendSymbolPadType` | `app/client/aux_roots_send.h:241` | a build aid (SC1) |
 | 1 | `aux_roots_shipinv.h` | `app/client/aux_roots_shipinv.h:6` | provisional file name (the client's headers are not named by any string) |
 | 1 | `aux_roots_skill.h` | `app/client/aux_roots_skill.h:6` | provisional file name (the client's headers are not named by any string) |
 | 1 | `aux_roots_types.h` | `app/client/aux_roots_types.h:6` | provisional file name (the client's headers are not named by any string) |
@@ -18949,7 +18949,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `ActionClass` | `app/client/acticon.h:43` | action.ini's 'Action%04d' sections |
 | 2 | `filename` | `app/client/acticon.h:52` | builder: parameter of Load_Actions |
 | 2 | `name` | `app/client/aux_buff.h:28` | builder: parameter of DeltaBuffElementContainer::DeltaBuffElementContainer |
-| 2 | `name` | `app/client/aux_group_ctors.h:36` | builder: parameter of DeltaGroupContainer::DeltaGroupContainer |
+| 2 | `name` | `app/client/aux_group.h:41` | builder: parameter of DeltaGroupContainer::DeltaGroupContainer |
 | 2 | `name` | `app/client/aux_item.h:26` | builder: parameter of DeltaItemContainer::DeltaItemContainer |
 | 2 | `name` | `app/client/aux_roots.h:308` | builder: parameter of DeltaStatsContainer |
 | 2 | `DeltaLegoClass::DeltaLegoClass` | `app/client/aux_roots.h:366` | net7: the class's (Net-7's structure name); the field's name, the base's argument |
@@ -18990,8 +18990,8 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `unknown` | `app/client/aux_roots.h:1268` | builder: parameter of ManufacturingLabAuxData::ManufacturingLabAuxData |
 | 2 | `unknown` | `app/client/aux_roots.h:1319` | builder: parameter of ComponentAuxDataClass::ComponentAuxDataClass |
 | 2 | `unknown` | `app/client/aux_roots_decoration.h:22` | builder: parameter of DecoAuxDataClass |
-| 2 | `name` | `app/client/aux_roots_group.h:25` | builder: parameter of DeltaGroupMember |
-| 2 | `name` | `app/client/aux_roots_group.h:38` | builder: parameter of DeltaGroupContainer |
+| 2 | `name` | `app/client/aux_roots_group.h:24` | builder: parameter of DeltaGroupMember |
+| 2 | `name` | `app/client/aux_roots_group.h:37` | builder: parameter of DeltaGroupContainer |
 | 2 | `Type_Name` | `app/client/aux_roots_hull.h:19` | builder: the pairs' type-name overload (kv_pair.h's Get_Type_Name passes the value) |
 | 2 | `name` | `app/client/aux_roots_item.h:22` | builder: parameter of DeltaItemContainer |
 | 2 | `name` | `app/client/aux_roots_item.h:42` | builder: parameter of DeltaItemEffectContainer |
@@ -19019,7 +19019,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `name` | `app/client/aux_roots_send.h:132` | builder: parameter of DeltaMission::DeltaMission |
 | 2 | `DeltaReputationContainer::DeltaReputationContainer` | `app/client/aux_roots_send.h:179` | net7: the class's (its declaration's tag) |
 | 2 | `name` | `app/client/aux_roots_send.h:179` | builder: parameter of DeltaReputationContainer::DeltaReputationContainer |
-| 2 | `PlayerAuxDataClass::PlayerAuxDataClass` | `app/client/aux_roots_send.h:194` | d24: the class's (its declaration's tag) |
+| 2 | `PlayerAuxDataClass::PlayerAuxDataClass` | `app/client/aux_roots_send.h:196` | d24: the class's (its declaration's tag) |
 | 2 | `DeltaShipInvClass` | `app/client/aux_roots_shipinv.h:18` | net7: Net-7 AuxShipInv confirmed by structure (C# fields = ours (same names, same order); Net-7 Construct 11 children = ours); C# ShipInventory |
 | 2 | `name` | `app/client/aux_roots_skill.h:22` | builder: parameter of DeltaSkill |
 | 2 | `name` | `app/client/aux_roots_skill.h:38` | builder: parameter of DeltaSkillAbility |
