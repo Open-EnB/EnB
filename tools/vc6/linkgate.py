@@ -1,4 +1,4 @@
-"""Link check (pipeline-plan §4 item 6b): build app.lib in a tree, link the client and the test programs there,
+r"""Link check (pipeline-plan §4 item 6b): build app.lib in a tree, link the client and the test programs there,
 and refuse on a duplicate definition, on any unresolved symbol or stand-in object in the client, or on an unresolved
 symbol of a test program the baseline does not list.
 
