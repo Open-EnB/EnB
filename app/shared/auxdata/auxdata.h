@@ -166,7 +166,18 @@ template<class C> inline C *Unknown_Find_Set_Field(DeltaContainer *root, const A
 	return(NULL);
 }
 
-// The same two by the field's name as a string (own names: an overload would take the call sites that pass a string
+// A field under root that changed (+0x70 above 1), else NULL: the set find's twin (the name built by the caller; ui_ship_cust 0x61E8E0's
+// changed branch as its set branch, co.cpp's decal pools 0x6FD310, sclient 0x74BFB0's MusicID).
+template<class C> inline C *Unknown_Find_Changed_Field_By_Name(DeltaContainer *root, const AuxDataName &name)	// NAME 1 neutral [root 2, name 2]: neutral (D10), the changed find
+{
+	C *t = Unknown_Find_Field<C>(root, name);	// NAME 1 neutral [t 1]
+	if (t && t->Is_Changed()) {
+		return(t);
+	}
+	return(NULL);
+}
+
+// The find and the set find by the field's name as a string (own names: an overload would take the call sites that pass a string
 // for the AuxDataName today, 18 in other files), the name built here, one inline level more over the find. Under
 // inline_depth(2) (ui_experience.cpp, ui_power.cpp) the find called this way is at depth 3 and out of line
 // (0x546710 / 0x5BF2B0 at 0x58CB50's and 0x5DC4A0's first sites) while Is_Valid() stays inline, as the client.
@@ -180,6 +191,18 @@ template<class C> inline C *Unknown_Find_Set_Field_By_String(DeltaContainer *roo
 {
 	C *t = Unknown_Find_Field_By_String<C>(root, string);	// NAME 1 neutral [t 1]
 	if (t && t->Is_Valid()) {
+		return(t);
+	}
+	return(NULL);
+}
+
+// The changed field by string (+0x70 above 1), else NULL: the set find's twin. The client calls the find out of line in
+// both branches of 0x54A640 (set and changed), as through this layer (and in 0x545190's four changed finds, which keep
+// ui_analyze.cpp's own layers: they match only with the root copied after the name, a form that costs ship_stats_display).
+template<class C> inline C *Unknown_Find_Changed_Field_By_String(DeltaContainer *root, const char *string)	// NAME 1 neutral [root 2, string 2]: neutral (D10), the changed find by string
+{
+	C *t = Unknown_Find_Field_By_String<C>(root, string);	// NAME 1 neutral [t 1]
+	if (t && t->Is_Changed()) {
 		return(t);
 	}
 	return(NULL);

@@ -1320,6 +1320,12 @@ def cmd_measure(a):
 EVIDENCE = {   # (file, function): client evidence named by a call (coordinator's, D246) that the scan cannot see
     ('app/shared/unknown_46c730.cpp', 'Land_Normalize'):
         "the client's own slot and copy-in bytes (v = s before the length test) at every call site (C9, run 2026-11-19b)",
+    ('app/audio/unknown_431e30.cpp', 'Unknown431E30Class::Unknown431E30Class'):
+        "the client's own inlined Is_Active() (the _Instance test and store at 0x431F61; the same inline in 0x432080 / "
+        "0x432610 / 0x4327D0 / 0x4328B0), its result unused (C16, run 2026-12-03-night)",
+    ('app/client/fontsys.cpp', 'FontSys::Reset_Effects'):
+        "the client's own call to Get_Position 0x941E60 at 0x6D5D72, its result unused; removing it loses 0x6D5D40 "
+        "(C26, D14, run 2026-12-03-night)",
 }
 
 

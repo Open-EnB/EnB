@@ -106,7 +106,7 @@ static const char *WingStyleNames[3] = { "WING00_buy_ship01", "WING01_buy_ship01
 
 
 // (the set-field find: auxdata.h's Unknown_Find_Set_Field; BD1, was this file's UIShipCust_Find_Valid)
-template<class C> inline C *UIShipCust_Find_Changed(DeltaContainer *root, const char *name) { AuxDataName n(name); C *t = Unknown_Find_Field<C>(root, n); if (t && t->Is_Changed()) return(t); return(NULL); }	// NAME 1 neutral [root 2, name 2, n 1, t 1]: neutral (D10): as ui_avatar_cust.cpp's; device (D302): inline-helper, holds 0x61E8E0
+// (the changed-field find: auxdata.h's Unknown_Find_Changed_Field_By_Name, the name built here as for the set find; was this file's UIShipCust_Find_Changed)
 // 0xBB9654 is WW3D::ThumbnailEnabled (ww3d.cpp, initial true): WW3D::Set_Thumbnail_Enabled (the constructor clears it, the destructor sets it)
 
 // The pages' font styles and string files (0xB894A0)
@@ -2048,10 +2048,10 @@ void StarbaseShipCustomizeInterface::Unknown_61E8E0(bool any)
 	if (any) {
 		money = Unknown_Find_Set_Field<DeltaTemplateClass<MoneyType> >(aux, "Money");
 	} else {
-		money = UIShipCust_Find_Changed<DeltaTemplateClass<MoneyType> >(aux, "Money");
+		money = Unknown_Find_Changed_Field_By_Name<DeltaTemplateClass<MoneyType> >(aux, "Money");
 	}
 	if (money) {
-		Unknown320 = money->Value; Gadgets.size(); Gadgets.size();	// device (D302): dead-read, holds 0x61E8E0; dead reads (D272; two with auxdata.h's find above, three with the old copy): with the cost line's direct append they spend what the client spent (its inline _Eos in the credits line, the cost line's append inlined; 1-2 do not)
+		Unknown320 = money->Value;
 		FontSys *text = NULL;
 		switch (Page) {
 			case 0: text = TheFontManager->Get_Style("credits_buy_ship01", InterfaceMesh->Peek_Object()); break;

@@ -882,7 +882,7 @@ void MFDInterface::Set_SP_Cur(UIMFDValueStruct &value)
 		value.Flags |= 8;
 	}
 }
-template<class C> inline C *Unknown_MFD_Field(DeltaContainer *const &root, const char *name) { AuxDataName n(name); DeltaContainer *r = root; C *t = Unknown_Find_Field<C>(r, n); return((t && t->Is_Valid()) ? t : NULL); } template<class C> inline C *Unknown_MFD_Find(DeltaContainer *const &root, const char *name) { return(Unknown_MFD_Field<C>(root, name)); }	// NAME 1 neutral [root 2, name 2, n 1, r 1, t 1, Unknown_MFD_Find 1, root 2, name 2]: neutral (D10): two inline layers (ui_analyze.cpp's form): the find 0x5BF2B0 out of line in 0x5BDED0 as the client; Is_Valid as one conditional (the if form loses 0x5BDED0 / 0x5BF2B0)
+template<class C> inline C *Unknown_MFD_Field(DeltaContainer *const &root, const char *name) { AuxDataName n(name); DeltaContainer *r = root; C *t = Unknown_Find_Field<C>(r, n); return((t && t->Is_Valid()) ? t : NULL); } template<class C> inline C *Unknown_MFD_Find(DeltaContainer *const &root, const char *name) { return(Unknown_MFD_Field<C>(root, name)); }	// device (D302): inline-layer, holds 0x5BE120 0x5BF350 (auxdata.h's set find by string: 0x5BE120 res 4, D13)	// NAME 1 neutral [root 2, name 2, n 1, r 1, t 1, Unknown_MFD_Find 1, root 2, name 2]: neutral (D10): two inline layers (ui_analyze.cpp's form): the find 0x5BF2B0 out of line in 0x5BDED0 as the client; Is_Valid as one conditional (the if form loses 0x5BDED0 / 0x5BF2B0)
 void MFDInterface::Set_SP_Percent(UIMFDValueStruct &value, bool as_float)
 {
 	DeltaContainer *aux = (DeltaContainer *)value.Target->AuxData;
@@ -890,8 +890,8 @@ void MFDInterface::Set_SP_Percent(UIMFDValueStruct &value, bool as_float)
 
 		DeltaInterpolator *percent = Unknown_MFD_Find<DeltaInterpolator>(aux, "ShieldPercent");
 		if (percent != NULL) {
-			DurationClass time;
-			time = DurationClass(value.Target->Client->CurrentTime);	// assigned, not constructed: the inline operator= spends the budget that sends Cast 0x5BF350 out of line as the client
+			DurationClass time(value.Target->Client->CurrentTime);	// NAME 2 builder: the target's client time
+
 			if (as_float) {
 				value.Float = percent->Get_Value(time);
 				value.Flags |= 8;

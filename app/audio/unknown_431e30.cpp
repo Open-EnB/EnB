@@ -19,7 +19,7 @@ Unknown431E30Class::Unknown431E30Class() :
 	Sector(0)
 {
 	Load_INI();
-	Is_Active();	// device (D302): dead-read (its value; the _Instance store is the client's 0x431F61), holds 0x431E30 0x4333A0 0x4333D0 0x4334D0
+	Is_Active();	// the client's own: Is_Active() inlined here, its result unused (the _Instance test and store at 0x431F61; inline in 0x432080 / 0x432610 / 0x4327D0 / 0x4328B0)
 }
 
 // @0x432080
