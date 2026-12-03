@@ -11,7 +11,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 4 | unused | 0 | 0 |
 | 3 | two models agree, and the name follows the conventions | 6337 | 0 |
 | 2 | one namer's description of what it is or does | 6543 | 3226 |
-| 1 | does not describe: a placeholder, a filler name (untagged declarations score 1 too: declcensus.py) | 18784 | 5250 |
+| 1 | does not describe: a placeholder, a filler name (untagged declarations score 1 too: declcensus.py) | 18786 | 5250 |
 
 ## For review (score 3 and below)
 
@@ -13390,10 +13390,10 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown_B8A870` | `app/client/ui_starbase.cpp:88` | neutral (D10) |
 | 1 | `Unknown_B8A880` | `app/client/ui_starbase.cpp:89` | neutral (D10) |
 | 1 | `Unknown_B8A950` | `app/client/ui_starbase.cpp:90` | neutral (D10) |
-| 1 | `UIStarbaseUnknownCCClass` | `app/client/ui_starbase.cpp:96` | untagged neutral name |
 | 1 | `Unknown_788EF0` | `app/client/ui_starbase.cpp:99` | untagged neutral name |
 | 1 | `Unknown10` | `app/client/ui_starbase.cpp:107` | untagged neutral name |
 | 1 | `Unknown14` | `app/client/ui_starbase.cpp:111` | untagged neutral name |
+| 1 | `c` | `app/client/ui_starbase.cpp:116` | neutral: the room's light kind 1..3 (0x0B 3, 0x0A 2), what the kinds mean not shown |
 | 1 | `Unknown_Kind` | `app/client/ui_starbase.cpp:116` | untagged neutral name |
 | 1 | `Unknown0B` | `app/client/ui_starbase.cpp:116` | untagged neutral name |
 | 1 | `Unknown0A` | `app/client/ui_starbase.cpp:116` | untagged neutral name |
@@ -13507,6 +13507,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown_B8ABBC` | `app/client/ui_starbase.cpp:670` | neutral (D10) |
 | 1 | `Unknown_496DB0` | `app/client/ui_starbase.cpp:676` | neutral: avatar.cpp's; the layer helper and ro_funcs.cpp's function not named here |
 | 1 | `robj` | `app/client/ui_starbase.cpp:676` | neutral: avatar.cpp's; the layer helper and ro_funcs.cpp's function not named here |
+| 1 | `UIStarbaseUnknownCCClass::UIStarbaseUnknownCCClass` | `app/client/ui_starbase.cpp:677` | neutral: the placeholder class's constructor |
 | 1 | `Unknown00` | `app/client/ui_starbase.cpp:677` | untagged neutral name |
 | 1 | `Unknown1C` | `app/client/ui_starbase.cpp:677` | untagged neutral name |
 | 1 | `Unknown_54` | `app/client/ui_starbase.cpp:683` | untagged neutral name |
@@ -13519,6 +13520,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown_74C7B0` | `app/client/ui_starbase.cpp:701` | untagged neutral name |
 | 1 | `Unknown_6FFFF0` | `app/client/ui_starbase.cpp:707` | untagged neutral name |
 | 1 | `Unknown_700670` | `app/client/ui_starbase.cpp:709` | untagged neutral name |
+| 1 | `i` | `app/client/ui_starbase.cpp:721` | neutral: the loops' slot counter |
 | 1 | `Unknown_642740` | `app/client/ui_starbase.cpp:729` | untagged neutral name |
 | 1 | `Get_Unknown80` | `app/client/ui_starbase.cpp:730` | untagged neutral name |
 | 1 | `Unknown2C_0A` | `app/client/ui_starbase.cpp:731` | untagged neutral name |

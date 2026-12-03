@@ -193,7 +193,7 @@ void PlayerTradeInterface::Activate()
 		Enable_Buttons(true);
 		Unknown_5E2F70(false);
 		Unknown0E0 = MoneyType();
-		CloseTimer = 0;	// (budget-device audit 2026-11-19: a dead font.Peek() here is no longer needed (the file is exact without it))
+		CloseTimer = 0;
 	}
 }
 
