@@ -1,0 +1,4 @@
+{
+ "copy": "reconstructed",
+ "description": "The groups' value type FormationState and its pair's type name; hand-maintained since 2026-12-03 (tools/re/auxroots.py wrote it until then, M1.3, D43; PROVISIONAL file name)"
+}

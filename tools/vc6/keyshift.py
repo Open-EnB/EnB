@@ -21,8 +21,8 @@ The tree, the importer lock and the ledger are never touched: it runs from the m
       Every value's exact set goes to DIR/auxpad-sets.json / sendpad-sets.json (default .work/log, the files
       auxpad.py / sendpad.py write, which tools/re/matchaudit.py reads). ~8 min for 64 values of one unit.
   keyshift.py set co|send N
-      write the pad: co = auxpad.py set N (tools/re/auxroots.py's SYMBOL_PAD and co.cpp's block); send = aux_roots_send.h's
-      enum and auxroots.py's SEND_SYMBOL_PAD (sendpad.py's own writers).
+      write the pad into the source: co = auxpad.py set N (co.cpp's block); send = aux_roots_send.h's enum
+      (sendpad.py's writer). The source is the only copy of either value (auxroots.py's went with its generator, R1).
   keyshift.py profile FILE
       the key counter at every include boundary of FILE (repo-relative .cpp): a marker function is put before each
       boundary of the faithful text and its first label ($L<key>) read from a /FAs listing. Writes
@@ -505,8 +505,7 @@ def set_pad(name, n):
         text = f.read().decode('latin-1')
     with open(sendpad.H, 'wb') as f:
         f.write(sendpad.with_pad(text, n).encode('latin-1'))
-    sendpad.set_generator(n)
-    print(f'keyshift: SEND_SYMBOL_PAD = {n} (tools/re/auxroots.py, app/client/aux_roots_send.h)')
+    print(f'keyshift: AuxRootsSendSymbolPadType holds {n} (app/client/aux_roots_send.h)')
     return 0
 
 

@@ -1,4 +1,4 @@
-"""Sweep and set SEND_SYMBOL_PAD, the symbol pad in app/client/aux_roots_send.h (workflow.md 3.4).
+"""Sweep and set the symbol pad in app/client/aux_roots_send.h (AuxRootsSendSymbolPadType; workflow.md 3.4).
 
 Every declaration sclient.cpp sees moves the window of pad values that keep its padded constructors and
 0x74D990 exact (sclient 0x758210, 0x702240, 0x74D990 ...). Any edit to a header sclient.cpp includes can
@@ -46,7 +46,6 @@ REPO = os.path.dirname(os.path.dirname(HERE))
 sys.path.insert(0, HERE)
 
 H = os.path.join(REPO, 'app', 'client', 'aux_roots_send.h')
-AUXROOTS = os.path.join(REPO, 'tools', 're', 'auxroots.py')      # the generator holds SEND_SYMBOL_PAD too
 CPP = os.path.join(REPO, 'app', 'client', 'sclient.cpp')
 APP = os.path.join(REPO, 'app')
 WATCH = ['0x74D990', '0x758210', '0x702240', '0x742B60', '0x743380', '0x744B60', '0x744560']
@@ -62,14 +61,6 @@ def with_pad(text, n):
     enums = ', '.join(f'AUX_ROOTS_SEND_PAD_{i:02d}' for i in range(n))
     body = 'enum AuxRootsSendSymbolPadType { ' + enums + ' };' if n else 'enum AuxRootsSendSymbolPadType { };'
     return LINE.sub(lambda m: body, text, count=1)
-
-
-def set_generator(n):
-    """SEND_SYMBOL_PAD = n in tools/re/auxroots.py, so a regeneration of aux_roots_send.h keeps the pad."""
-    src = open(AUXROOTS, 'rb').read().decode('utf-8')
-    new, k = re.subn(r'^SEND_SYMBOL_PAD = \d+', f'SEND_SYMBOL_PAD = {n}', src, flags=re.M)
-    if k == 1 and new != src:
-        open(AUXROOTS, 'wb').write(new.encode('utf-8'))
 
 
 def current_pad(text):
@@ -346,7 +337,6 @@ def main(argv=None):
                 text = open(H, 'rb').read().decode('latin-1')
                 with open(H, 'wb') as f:
                     f.write(with_pad(text, pick).encode('latin-1'))
-                set_generator(pick)
             line = (f'sendpad: window {wtxt}; was {was}; ' + (f'dry run, pad stays {was}' if a.dry else f'pad set to {pick}')
                     + f' ({time.time() - t0:.0f} s)')
         print(line, file=log)
