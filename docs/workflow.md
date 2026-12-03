@@ -1484,6 +1484,11 @@ Find the row for what `explain.py` or the diff shows; the bullets after the tabl
 
 **Declarations and headers**
 
+* **A .cpp with asserts cannot gain an include line** (`__LINE__` moves every assert after it): when a unit needs
+  one more header, include it from a header the unit already includes (a combo header such as aux_group_ship.h, or a
+  trailing include at the end of the family header), or swap it onto the line of an include the unit no longer
+  needs. Check `git diff --numstat` shows equal added / removed counts in the .cpp.
+
 * **Create_Peek / Create_Get bind to whichever RefCountPtr<X> is already instantiated** (VC6 injects the
   friends only on instantiation): until `RefCountPtr<T>` exists in the object, `Create_Peek(T *)` resolves to
   the base's or `RefCountClass *` overload (C2440 in ref_ptr.h(249), naming another class than the caller) or

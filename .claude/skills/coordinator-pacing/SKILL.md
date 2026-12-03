@@ -157,6 +157,9 @@ on known-pattern files moved the meter about 1 point an hour with two to four ru
 - A pad sweep is good only for the co.cpp / sclient.cpp source it measured: a later landing that edits co.cpp can move
   co's window (57..59 became 2..4 after one function's rework). Sweep after the last landing that touches either file,
   or sweep again after it.
+- Also at the drain, on a fresh build of the final head (the checker's worktree): `python tools/re/budgetdev.py scan`
+  then `nearmiss` (the register, committed), and `python tools/re/unwind.py audit --named --by-lib` (the unwind-map
+  differences per library: log the count; a new difference is a §4 item).
 - Then: `python tools/vc6/pool.py stop-idle --minutes 0`, `python tools/harness/clientrun.py clean --all` (client
   instances; a running client's is kept), `git status` clean except `.claude/settings.json`,
   HEAD's ledger parses, `python tools/vc6/wt.py list --unlanded` is empty, or each one is named in the log with
