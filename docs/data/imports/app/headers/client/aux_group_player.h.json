@@ -1,4 +1,0 @@
-{
- "copy": "reconstructed",
- "description": "The group family's header (aux_group.h) followed by the player root's class declarations (aux_roots_player.h), for the objects that hand SpaceClientClass::AuxData to the lookups as its DeltaContainer base; one header because those files' asserts fix their line counts (RECONSTRUCTED; PROVISIONAL file name and placement, D137)"
-}

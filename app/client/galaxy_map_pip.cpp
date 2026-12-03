@@ -5,7 +5,7 @@
 #include "galaxy_map_client.h"
 #include "fontdatabase.h"
 #include "local_interface_sort.h"
-#include "aux_group_player.h"
+#include "aux_group.h"
 #include "..\shared\g_assert.h"
 #include "..\shared\auxdata\auxdata.h"
 #include "..\shared\auxdata\delta_template.h"
@@ -163,7 +163,7 @@ void GalaxyMapPIPClass::Unknown_53F9E0()
 	}
 	PlayerAuxDataClass *aux = Client->As_Space_Client()->AuxData;	// NAME 2 builder: the space client's AuxData
 	if (aux) {
-		DeltaTemplate<int> *sector = Unknown_Find_Field<DeltaTemplate<int> >(aux, "SectorNum");  // NAME 2 builder
+		DeltaTemplate<int> *sector = Unknown_Find_Field<DeltaTemplate<int> >((DeltaContainer *)aux, "SectorNum");  // NAME 2 builder
 		if (sector && sector->Is_Changed()) {
 			Unknown_5404E0(false);
 		}
@@ -411,7 +411,7 @@ void GalaxyMapPIPClass::Unknown_5404E0(bool arg)
 	Renderer->Unknown_7A7070(false);
 	PlayerAuxDataClass *aux = Client->As_Space_Client()->AuxData;	// NAME 2 builder: the space client's AuxData
 	if (aux) {
-		DeltaTemplate<int> *sector = Unknown_Find_Valid<DeltaTemplate<int> >(aux, "SectorNum");  // NAME 2 builder
+		DeltaTemplate<int> *sector = Unknown_Find_Valid<DeltaTemplate<int> >((DeltaContainer *)aux, "SectorNum");  // NAME 2 builder
 		if (sector) {
 			Renderer->Set_Home_Sector(sector->Value);
 		}
