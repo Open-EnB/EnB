@@ -873,14 +873,24 @@ def release(names, log):
 
 # ---------------------------------------------------------------- compiling
 
+def include_list(overlay, edited_dirs, tree_dir, tree_includes):
+    """The /I list: the edited headers' overlay folders first, then the tree folders of those headers (so a quoted
+    #include of a sibling, which the overlay does not hold, resolves), the unit's folder, the rest."""
+    sib = [os.path.normpath(os.path.join(REPO, os.path.relpath(d, overlay))) for d in edited_dirs]
+    out = []
+    for d in edited_dirs + [x for x in sib if os.path.isdir(x)] + [tree_dir] + list(tree_includes):
+        if not any(os.path.normcase(d) == os.path.normcase(o) for o in out):
+            out.append(d)
+    return out
+
+
 def compile_form(vc6, libdefs, overlay, file, flags, listing):
     """Compile overlay/<file> as verify compiles FILE; returns (rc, compiler text, object path or None)."""
     lib = libdefs.lib_of(os.path.join(REPO, file))
     src = os.path.join(overlay, file.replace('/', os.sep))
     tree_dir = os.path.dirname(os.path.join(REPO, file.replace('/', os.sep)))
     edited_dirs = sorted({d for d, _, fs in os.walk(overlay) if any(f.lower().endswith(libdefs.HEADER_EXT) for f in fs)})
-    includes = edited_dirs + [tree_dir] + [d for d in libdefs.tree_includes()
-                                           if os.path.normcase(d) != os.path.normcase(tree_dir)]
+    includes = include_list(overlay, edited_dirs, tree_dir, libdefs.tree_includes())
     sync = [d for d, _, _ in os.walk(overlay) if os.path.basename(d) != 'obj'] + libdefs.late_sync()
     out = os.path.join(overlay, 'obj')
     if listing:
