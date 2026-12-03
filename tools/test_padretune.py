@@ -1,8 +1,8 @@
 """Tests for the 2026-11-11 pad-retune changes (D227, D228):
 
-  D227  wt.py bring-over's pad retune commits both of sendpad.py's outputs (aux_roots_send.h and auxroots.py's
-        SEND_SYMBOL_PAD), so the regeneration after it no longer refuses with "regenerating changed other files";
-        any other changed file is still left out (and still refuses there)
+  D227  wt.py bring-over's pad retune commits sendpad.py's output (aux_roots_send.h; auxroots.py's SEND_SYMBOL_PAD
+        until R1 retired the generator), so the regeneration after it no longer refuses with "regenerating changed
+        other files"; any other changed file is still left out (and still refuses there)
   D228  sendpad.py takes its watch set from the onto commit's ledger when HEAD is a `wt.py rebase` record commit
         (--watch-from REV names it outright; wt.py passes its target when the landing carries such a commit)
 
@@ -62,7 +62,6 @@ class Repo(unittest.TestCase):
                      ('commit.gpgsign', 'false')):
             run(self.td, 'config', k, v)
         self.base = commit(self.td, 'base', {'app/client/aux_roots_send.h': 'enum P { };\n',
-                                             'tools/re/auxroots.py': 'SEND_SYMBOL_PAD = 44\n',
                                              'app/client/x.h': 'int x;\n'})
 
 
@@ -143,7 +142,6 @@ class Retune(Repo):
                 return 0, ['app/client/x.h']
             if any(str(x).endswith('sendpad.py') for x in args):
                 write(self.td, 'app/client/aux_roots_send.h', 'enum P { A, B };\n')
-                write(self.td, 'tools/re/auxroots.py', 'SEND_SYMBOL_PAD = 49\n')
                 return 0, ['sendpad: window 46..53; was 44; pad set to 49 (1 s)']
             return 0, ['verify ok']
         wt.run_logged = run_logged
@@ -153,7 +151,7 @@ class Retune(Repo):
         with contextlib.redirect_stdout(io.StringIO()):
             return wt.sendpad_retune(self.a, self.td, ['app'], 'run/x')
 
-    def test_commits_both_outputs_only(self):
+    def test_commits_its_output_only(self):
         commit(self.td, 'Change x.h', {'app/client/x.h': 'int y;\n', 'tools/vc6/sendpad.py': '# --watch-from\n'})
         write(self.td, 'docs/other.md', 'stray\n')
         run(self.td, 'add', 'docs/other.md')
@@ -168,8 +166,7 @@ class Retune(Repo):
 
     def test_unchanged_pad_commits_nothing(self):
         commit(self.td, 'Change x.h', {'app/client/x.h': 'int y;\n',
-                                       'app/client/aux_roots_send.h': 'enum P { A, B };\n',
-                                       'tools/re/auxroots.py': 'SEND_SYMBOL_PAD = 49\n'})
+                                       'app/client/aux_roots_send.h': 'enum P { A, B };\n'})
         head = run(self.td, 'rev-parse', 'HEAD')
         self.assertFalse(self.retune())
         self.assertEqual(run(self.td, 'rev-parse', 'HEAD'), head)

@@ -62,8 +62,8 @@ bring-over: puts wt/NAME's commits on TARGET only when the loss rule below holds
      generated file, the landing's commits are replayed onto TARGET's tip (plumbing on a temporary index; no verify:
      nothing it verified changed) and the compare-and-swap retried; otherwise it refuses naming the overlapping paths.
   The pad (off since D279: pad-held pairs are no loss and the handoff sweeps; --sendpad turns it on): when the verify loses sclient.cpp pairs outright and the changes
-  touch a header sclient.cpp includes, tools/vc6/sendpad.py re-sweeps SEND_SYMBOL_PAD, both its outputs
-  (app/client/aux_roots_send.h and tools/re/auxroots.py, D227) are committed and the verify runs once more
+  touch a header sclient.cpp includes, tools/vc6/sendpad.py re-sweeps SEND_SYMBOL_PAD, its output
+  (app/client/aux_roots_send.h; D227's second, tools/re/auxroots.py, went with the generator, R1) is committed and the verify runs once more
   (workflow.md 3.4). sendpad always watches the target's ledger (--watch-from, D228; since P-L18-3 not only after a
   `wt.py rebase` record commit: a builder's own verify commit can record the loss too). It costs nothing when no sclient.cpp pair is lost.
   --dry stops before landing; --keep keeps the scratch worktree; logs go to .work/wt/NAME.bo.*.log.
@@ -996,7 +996,7 @@ def run_verify(a, bo, libs, target):
     return sendpad_retune(a, bo, libs, target) if getattr(a, 'sendpad', False) else False
 
 
-PAD_OUTPUTS = ('app/client/aux_roots_send.h', 'tools/re/auxroots.py')    # what sendpad.py writes (D227)
+PAD_OUTPUTS = ('app/client/aux_roots_send.h',)    # what sendpad.py writes (D227; auxroots.py no more since R1)
 # record_subject's form for a rebase (sendpad.py's REBASE_RECORD): its ledger has recorded the rebase's losses
 REBASE_RECORD = re.compile(r'^Record the verified pairs of wt/\S+ after rebasing it onto (\S+) ([0-9a-f]{7,40}):')
 
@@ -1041,7 +1041,7 @@ def sendpad_retune(a, bo, libs, target):
     print('  ' + ' '.join(tail[-1:]))
     if rc:
         sys.exit(f'wt: sendpad found no pad keeping sclient.cpp: {tail[-1:]}; {target} untouched')
-    git('add', '--', *PAD_OUTPUTS, cwd=bo)      # the header and its generator's SEND_SYMBOL_PAD, together (D227)
+    git('add', '--', *PAD_OUTPUTS, cwd=bo)      # the header holding the pad enum (D227)
     if not git('diff', '--cached', '--name-only', '--', *PAD_OUTPUTS, cwd=bo).strip():
         return False
     msg = ('Retune SEND_SYMBOL_PAD for the changes this bring-over carries (wt.py --sendpad): ' + ' '.join(tail[-1:])

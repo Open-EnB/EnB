@@ -46,7 +46,7 @@ SRC_DIRS = ['app', 'libs', 'ww3d2', 'wwaudio', 'wwdebug', 'wwlib', 'wwmath', 'ww
             'programs', 'tests', 'stubs']
 SRC_EXT = {'.cpp', '.h', '.inl', '.c', '.hpp'}
 SYMBOL_FILES = ['docs/data/symbols.json', 'tools/re/symbols_named.json']
-TOOL_FILES = ['tools/re/auxroots.py', 'tools/re/objmatch.py', 'tools/re/test_objmatch.py', 'tools/re/auxextract.py',
+TOOL_FILES = ['tools/re/objmatch.py', 'tools/re/test_objmatch.py', 'tools/re/auxextract.py',
               'tools/re/pkclasses.py', 'tools/re/pkdecode.py', 'tools/re/pkemit.py', 'tools/re/pklayout.py',
               'tools/re/crtseq.py', 'tools/re/symbols.py', 'tools/re/behaudit_known.tsv', 'tools/re/test_behaudit.py',
               'tools/re/test_trybatch.py', 'tools/test_linkgate.py', 'tools/test_standins.py',

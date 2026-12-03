@@ -1,0 +1,4 @@
+{
+ "copy": "reconstructed",
+ "description": "The group classes (Player.GroupInfo and its members), parsed before aux_roots.h's by the objects that number the group's types first (radar_system, co_player_relationship, starmap_pip, ui_starbase); hand-maintained since 2026-12-03 (tools/re/auxroots.py wrote it until then, M1.3, D43; PROVISIONAL file name)"
+}
