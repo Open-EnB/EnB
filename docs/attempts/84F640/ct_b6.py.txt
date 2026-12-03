@@ -1,0 +1,38 @@
+HYPOTHESIS = ("0x84F640 batch 6: 6 states and residue 0 without dead reads: the state-making folded branch in another "
+              "shape (inside the Reset loop, around the push_back, naming Active_ / Channels_), or two branches (a "
+              "state-making one mid-function, a stateless one after the push_back)")
+FILE = 'app/wwudp/cordcon.cpp'
+SYMBOL = 'CordCon::CordCon'
+ADDRESS = 0x84F640
+F = FILE
+DEAD = ('	Channels_.size();	// device (D302): dead-read x6, holds 0x84F640\n' + '	Channels_.size();\n' * 5)
+BLANK = '\n' * 6
+A4 = '	Active_.push_back(Channels_[0]);\n}\n\n// 0x84F8C0'
+A3 = '	Channels_[0]->Mode = 5;\n'
+A2 = '	CloseSeq_ = 0;\n'
+A1 = '	Stats_ = new CordStatsClass(stats_arg);\n'
+AL = '		Channels_[i]->Reset();\n'
+U = 'if (Unknown_850200()) { '
+SA = 'std::string s; s = "CordCon";'
+XU = 'Xtime t; t.update();'
+def end(body):
+    return [(F, DEAD, BLANK), (F, A4, '	Active_.push_back(Channels_[0]); ' + U + body + ' }\n}\n\n// 0x84F8C0')]
+def mid(anchor, body):
+    return [(F, anchor, anchor.rstrip('\n') + ' ' + U + body + ' }\n')]
+FORMS = {
+    'loop_string': [(F, DEAD, BLANK)] + mid(AL, SA),
+    'loop_xtime': [(F, DEAD, BLANK)] + mid(AL, XU),
+    'wrap_string': [(F, DEAD, BLANK), (F, A4, '	' + U + SA + ' Active_.push_back(Channels_[0]); } else { Active_.push_back(Channels_[0]); }\n}\n\n// 0x84F8C0')],
+    'end_string_active': end(SA + ' Active_.size();'),
+    'end_xtime_active': end('Xtime t; t.setMsec(Active_.size()); t.update();'),
+    'end_xtime_channels': end('Xtime t; t.setMsec(Channels_.size()); t.update();'),
+    'end_xtime_mode': end('Xtime t; t.setMsec(Channels_[0]->Mode); t.update();'),
+    'end_xtime_ip': end('Xtime t; t.setMsec(Ip_ + Port_); t.update();'),
+    'stats_x_end_string': end('std::string s;') + mid(A1, XU),
+    'close_x_end_string': end('std::string s;') + mid(A2, XU),
+    'mode_x_end_string': end('std::string s;') + mid(A3, XU),
+    'stats_s_end_string': end('std::string s;') + mid(A1, SA),
+    'close_s_end_string': end('std::string s;') + mid(A2, SA),
+    'stats_x_end_inf': end('INFMSG("CordCon");') + mid(A1, XU),
+    'top_x_end_string': end('std::string s;') + [(F, '	Add_Channels(0x40);\n', '	' + U + XU + ' } Add_Channels(0x40);\n')],
+}

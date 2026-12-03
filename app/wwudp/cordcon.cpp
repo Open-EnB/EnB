@@ -1414,7 +1414,7 @@ bool CordCon::pump(Xtime &now)
 }
 
 
-// NOT EXACT: 0x853A30 (masked 32; attempts.csv 0x853A30): the client's unwind map (FuncInfo 0xB56678) has two NULL-action states, 9 and 13, one after each send block's Write profile (an object in a branch the optimiser folded away, as vector::swap's else branch gives 0x688F70), so its resend copy is state 0xA and the final profiles 0xB / 0xC; its resend erase loads Channels_[channel] once.
+// NOT EXACT: 0x853A30 (masked 27, raw 27; attempts.csv 0x853A30): the unwind map is the client's (FuncInfo 0xB56678: 14 states, NULL-action states 9 and 13 after each send block's Write profile) since each Write block is followed by a branch on Unknown_850200 (0x850200: returns false and has no caller in the client, so every use was inlined and folded): the optimiser drops the branch, its object's state number stays. What the branch held is not known: any object with a destructor alive across a call gives the state, the Xtime is a stand-in (the constructor 0x84F640 has the same state, 5, not reproduced yet). Left: the resend erase loads Channels_[channel] once (0x854337) and reads begin / end through it (r69 / r71), now is reloaded before pos at the two loop ends (r36 / r74); functional
 // pumpClose; every 8 calls the unreliable (mode 1 / 4) sent records older than 6 round trips are
 // dropped (the client logs 'Removing unreliable'); then the records by priority
 // (getHighestPriorityMessage) while the send window allows (CordStatsClass::Allow), packed into
@@ -1806,7 +1806,7 @@ bool CordCon::pumpInternal(Xtime &now)
 				WWPROFILE("CordCon::pumpInternal Udp_->Write");
 				Udp_->Write(buf, pos, Ip_, Port_);
 			}
-			DatagramCounter++;
+			if (Unknown_850200()) { Xtime sent(now); sent.update(); } DatagramCounter++;	// NAME 2: sent: a stand-in for the folded object
 			buildHeader(head, &hlen, &counter);
 			{
 				WWPROFILE("CordCon::pumpInternal memcpy");
@@ -1847,7 +1847,7 @@ bool CordCon::pumpInternal(Xtime &now)
 			WWPROFILE("CordCon::pumpInternal Udp_->Write");
 			Udp_->Write(buf, pos, Ip_, Port_);
 		}
-		DatagramCounter++;
+		if (Unknown_850200()) { Xtime sent(now); sent.update(); } DatagramCounter++;	// NAME 2: sent: a stand-in for the folded object
 		LastSendTime = now.getTime_t();
 	}
 	if (reliable != 0) {
