@@ -19486,6 +19486,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `Reset_Keys` | `app/client/control_keys_manager.h:166` | describes what it does |
 | 2 | `cpacket.cpp` | `app/client/cpacket.cpp:75` | the class id the handlers test |
 | 2 | `client_sent` | `app/client/cpacket.cpp:1348` | builder: the packet's ClientSent (+0xC) widened |
+| 2 | `debug` | `app/client/cpacket.cpp:1358` | builder: the client's DebugMode read into a local |
 | 2 | `gadget` | `app/client/cpacket.cpp:1850` | builder |
 | 2 | `sclient` | `app/client/cpacket.cpp:2007` | builder: the space client (As_Space_Client) |
 | 2 | `sclient` | `app/client/cpacket.cpp:2021` | builder: the space client (As_Space_Client) |

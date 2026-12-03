@@ -1,0 +1,28 @@
+import sys
+sys.path.insert(0, r'C:\EnBDevelopment\EnB\.work\run-2026-12-03-day\F8')
+from f8_common import *
+HYPOTHESIS = ('F8 i (0x737960): `if (sclient->DebugMode == true)` gives the client\'s registers with `cmp al, 1` for the '
+              'client\'s `test al, al` (res 2, rows 161/161): forms of the debug test that name true and still fold to a '
+              'test (?: true : false, !!, != false, a bool local, == false with the arms swapped), casts at the sprintf.')
+DBG = '\tif (sclient->DebugMode) {\n'
+CALL = '\t\tsclient->Unknown_74D990(0x17, buffer, 0);\n'
+TAIL = CALL + '\t}\n\treturn(true);\n'
+Z2 = '\tsclient->LagAccumulator = 0;\n'
+FORMS = {
+    'i_ternary': [(DBG, '\tif (sclient->DebugMode ? true : false) {\n')],
+    'i_ne0_true': [(DBG, '\tif ((sclient->DebugMode != 0) == true) {\n')],
+    'i_notnot': [(DBG, '\tif (!!sclient->DebugMode) {\n')],
+    'i_ne_false': [(DBG, '\tif (sclient->DebugMode != false) {\n')],
+    'i_local_ternary': [(DBG, '\tbool debug = sclient->DebugMode ? true : false; if (debug) {\n')],
+    'i_local': [(DBG, '\tbool debug = sclient->DebugMode; if (debug) {\n')],
+    'i_local_true': [(DBG, '\tbool debug = sclient->DebugMode; if (debug == true) {\n')],
+    'i_int_true': [(DBG, '\tif ((int)sclient->DebugMode == 1) {\n')],
+    'i_ne_true_not': [(DBG, '\tif (!(sclient->DebugMode != true)) {\n')],
+    'i_ge_true': [(DBG, '\tif (sclient->DebugMode >= true) {\n')],
+    'i_and_true': [(DBG, '\tif (sclient->DebugMode && true) {\n')],
+    'i_eq_false_not': [(DBG, '\tif (!(sclient->DebugMode == false)) {\n')],
+    'i_gt_false': [(DBG, '\tif (sclient->DebugMode > false) {\n')],
+    'i_ret_debug': [(DBG, '\tbool result = true; if (sclient->DebugMode == result) {\n'), (TAIL, CALL + '\t}\n\treturn(result);\n')],
+    'i_ret_cond': [(TAIL, CALL + '\t}\n\treturn(sclient ? true : true);\n')],
+    'i_lag_ternary': [(Z2, '\tsclient->LagAccumulator = true ? 0.0f : 1.0f;\n')],
+}
