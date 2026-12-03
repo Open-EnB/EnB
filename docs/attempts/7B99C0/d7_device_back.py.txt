@@ -1,0 +1,5 @@
+HYPOTHESIS = 'D302: the removed dead read put back, to measure its effect on the not-exact function'
+FILE = 'app/client/nav_list_line_draw.cpp'
+SYMBOL = ''
+ADDRESS = 0x7b99c0
+FORMS = {'with_device': [('\tClear();\n\tAvatar = avatar;\n', '\tClear(); Lines.end(); Lines.end();\n\tAvatar = avatar;\n')]}

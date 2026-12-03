@@ -1696,7 +1696,7 @@ RefCountPtr<GalaxyMapLineRObj> &GalaxyMapRenderLineClass::Get_Line()
 	return(Line);
 }
 
-// NOT EXACT: inline-budget (the client inlines name's ~RefCountPtr and so keeps the pointer in esi; ours calls it); the matrix (identity, Set_Translation, Rotate_Z(s, c)), the branch order and '!line' are the client's
+// NOT EXACT: masked 51, frame 0x64 against the client's 0x68 (49 and 0x68 with a dead Peek_RObj() before line, removed under D302; attempts.py 0x7AD090); inline-budget (the client inlines name's ~RefCountPtr and so keeps the pointer in esi; ours calls it); the matrix (identity, Set_Translation, Rotate_Z(s, c)), the branch order and '!line' are the client's
 
 
 

@@ -227,7 +227,7 @@ template<class C> inline C *Unknown_Find_Changed_Field(DeltaContainer *root, con
 { C *t = Unknown_Find_Field<C>(root, name); return((t && t->Is_Changed()) ? t : NULL); }	// NAME 2 builder [t 1]
 
 // 0x58DC20
-// NOT EXACT: register (the client keeps the reputation in esi and its frame slot after the order's, +0x28; this keeps it in ebx, at +0x14; the rest is the client's, including the tail call made a jump)
+// NOT EXACT: masked 154 (50 with two dead Faction.Children.size() at the end, removed under D302; attempts.py 0x58DC20); register (the client keeps the reputation in esi and its frame slot after the order's, +0x28; this keeps it in ebx, at +0x14; the rest is the client's, including the tail call made a jump)
 void FactionInterface::Unknown_58DC20(bool arg)
 {
 	FAIL_IF(!Get_Client()) return;
