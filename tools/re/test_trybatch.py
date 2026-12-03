@@ -629,5 +629,25 @@ class KeySensitive(unittest.TestCase):
             self.assertEqual(T.key_sensitive(0x74D990, os.path.join(d, 'missing.json')), '')
 
 
+class IncludeList(unittest.TestCase):
+    def test_edited_header_keeps_its_tree_folder(self):
+        ov = os.path.join(T.REPO, '.work', 'ov')
+        edited = [os.path.join(ov, 'app', 'shared', 'auxdata')]
+        tree_aux = os.path.join(T.REPO, 'app', 'shared', 'auxdata')
+        other = os.path.join(T.REPO, 'app', 'other')
+        with tempfile.TemporaryDirectory() as d:
+            real = T.REPO
+            T.REPO = d
+            try:
+                os.makedirs(os.path.join(d, 'app', 'shared', 'auxdata'))
+                ov = os.path.join(d, 'ov')
+                edited = [os.path.join(ov, 'app', 'shared', 'auxdata')]
+                tree_aux = os.path.join(d, 'app', 'shared', 'auxdata')
+                got = T.include_list(ov, edited, os.path.join(d, 'app', 'x'), [tree_aux, other])
+            finally:
+                T.REPO = real
+        self.assertEqual(got, [edited[0], tree_aux, os.path.join(d, 'app', 'x'), other])
+
+
 if __name__ == '__main__':
     unittest.main()
