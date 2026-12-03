@@ -326,50 +326,50 @@ HAND_TYPES = {
 '''),
     0xB00A00: (None, r'''// leaf vtable 0xB00A00's value type is wwmath's Vector3: its slot +0x00 0x703D50 builds KVPairTemplateClass<Vector3> (vtable 0xAEB484, kv_encoder.cpp's) with the accessor 0xB01B2C, whose Set 0x705FD0 compares with fld / fcomp (Vector3's operator!=)
 #include "vector3.h"
-inline const char *Type_Name(Vector3 *) { return "Vector3"; }	// KVPairTemplateClass<Vector3>::Get_Type_Name 0x4B24F0
+inline const char *Type_Name(const Vector3 &) { return "Vector3"; }	// KVPairTemplateClass<Vector3>::Get_Type_Name 0x4B24F0
 // its writer and reader are strconv_lib.h's (strconv_lib.cpp 0x4A3750 Value_To_String,
 // 0x4A3810 String_To_Value)
 '''),
     0xB00A58: (None, r'''#include "..\common\guild_defs.h"	// GuildRankType (KVPair vtable 0xB01AF4, leaf vtable 0xB00A58), its Type_Name 0x83D8B0 and converters 0x83D7D0 / 0x83D860
 
 
-template<> inline const char *KVPairTemplateClass<GuildRankType>::Get_Type_Name() const { return Type_Name(Value); }	// 0x708240
+
 
 '''),
     # I8 (run 2026-11-29): the three flag types' own headers declare each enum, its Type_Name and converters once (I3's
-    # unknown_835040.h, target_generator_summary.h; game_action_validity.h); the KVPair's Get_Type_Name stays here (six
+    # unknown_835040.h, target_generator_summary.h; game_action_validity.h); the KVPair's Get_Type_Name specialisations were here, gone since kv_pair.h's passes the value (six
     # generated lines, their count kept)
     0xB01844: (None, r'''#include "..\common\unknown_835040.h"	// EffectGeneratorUsageBF (KVPair vtable 0xB0194C, leaf vtable 0xB01844), its Type_Name 0x835370 and converters 0x835390 / 0x835590
 
 
-template<> inline const char *KVPairTemplateClass<EffectGeneratorUsageBF>::Get_Type_Name() const { return Type_Name(Value); }	// 0x707BA0
+
 
 '''),
     0xB0189C: (None, r'''#include "..\common\target_generator_summary.h"	// TargetGeneratorSummaryBF (KVPair vtable 0xB01984, leaf vtable 0xB0189C), its Type_Name 0x84BE40 and converters 0x84BE60 / 0x84C060
 
 
-template<> inline const char *KVPairTemplateClass<TargetGeneratorSummaryBF>::Get_Type_Name() const { return Type_Name(Value); }	// 0x707D10
+
 
 '''),
     0xB018F4: (None, r'''#include "..\common\game_action_validity.h"	// GameActionValidityBitFlag (KVPair vtable 0xB019BC, leaf vtable 0xB018F4), its Type_Name 0x83D270 and converters 0x83D290 / 0x83D490
 
 
-template<> inline const char *KVPairTemplateClass<GameActionValidityBitFlag>::Get_Type_Name() const { return Type_Name(Value); }	// 0x707E80
+
 
 '''),
     # I8 (run 2026-11-29): app/common/item_state.h declares the enum and its two converters once (audit item #2); the
     # five generated lines keep their count
     0xB017EC: (None, r'''#include "..\common\item_state.h"	// ItemStateEnum (KVPair vtable 0xB019F4, leaf vtable 0xB017EC) and its converters 0x842930 / 0x842970
-inline const char *Type_Name(ItemStateEnum *) { return "ItemStateEnum"; }	// the client's Get_Type_Name string (0x707FF0 inline)  // NAME 2 builder: strconv_lib.h's type-name overload
+inline const char *Type_Name(ItemStateEnum) { return "ItemStateEnum"; }	// the client's Get_Type_Name string (0x707FF0 inline)  // NAME 2 builder: strconv_lib.h's type-name overload
 
 
 '''),
     0xB011D4: ('unsigned int', r'''// leaf vtable 0xB011D4's value type is unsigned int: its KVAccessorClass table 0xAEB258 (slot 0 KVAccessorClass<unsigned int>'s ??_G) is stored by 0x706D80
 #include "..\common\manufacturing_defs.h"	// the subcategory, mode, validity and difficulty types (vtables 0xB0122C, 0xB013EC, 0xB01394, 0xB0133C) and their converters
-inline const char *Type_Name(UnknownB0122CEnum *) { return "int"; }	// the KVPair's Get_Type_Name 0x708690 says 'int'
-inline const char *Type_Name(UnknownB0133CEnum *) { return "int"; }	// the KVPair's Get_Type_Name 0x708AE0 says 'int'
-inline const char *Type_Name(UnknownB01394Enum *) { return "int"; }	// the KVPair's Get_Type_Name 0x708970 says 'int'
-inline const char *Type_Name(UnknownB013ECEnum *) { return "int"; }	// the KVPair's Get_Type_Name 0x708800 says 'int'
+inline const char *Type_Name(UnknownB0122CEnum) { return "int"; }	// the KVPair's Get_Type_Name 0x708690 says 'int'
+inline const char *Type_Name(UnknownB0133CEnum) { return "int"; }	// the KVPair's Get_Type_Name 0x708AE0 says 'int'
+inline const char *Type_Name(UnknownB01394Enum) { return "int"; }	// the KVPair's Get_Type_Name 0x708970 says 'int'
+inline const char *Type_Name(UnknownB013ECEnum) { return "int"; }	// the KVPair's Get_Type_Name 0x708800 says 'int'
 
 
 
@@ -392,22 +392,22 @@ inline const char *Type_Name(UnknownB013ECEnum *) { return "int"; }	// the KVPai
     0xB016DC: (None, r'''// NAME 5: the client's Get_Type_Name string 'InvSlotStruct' (KVPair vtable 0xB01E28, 0x709C80 inline, string 0xB94480), leaf vtable 0xB016DC: its slot +0x00 0x706DF0 builds that KVPair (the Mounts elements)
 struct InvSlotStruct { int I00; int I04; int I08; InvSlotStruct() : I00(-1), I04(-1), I08(-1) {} InvSlotStruct(const InvSlotStruct &v) { I00 = v.I00; I04 = v.I04; I08 = v.I08; } };	// vtable 0xB016DC, 12 bytes, constructed {-1, -1, -1} (the Mounts elements' default, Ship 0x6F6E29); the copy constructor is the client's: sclient's 0x751BE0 calls it out of line (0x752170)
 inline bool operator!=(const InvSlotStruct &a, const InvSlotStruct &b) { return a.I00 != b.I00 || a.I04 != b.I04 || a.I08 != b.I08; }	// the accessor's Set 0x7080C0 compares the three ints (cmp / jne)
-inline const char *Type_Name(InvSlotStruct *) { return "InvSlotStruct"; }
+inline const char *Type_Name(const InvSlotStruct &) { return "InvSlotStruct"; }
 inline char *Value_To_String(char *buf, int, const InvSlotStruct &value) { sprintf(buf, "%d,%d,%d", value.I00, value.I04, value.I08); return buf; }	// Get_Value_String 0x709CA0 (the size unused)
 inline bool String_To_Value(const char *text, InvSlotStruct *value) { return sscanf(text, "%d,%d,%d", &value->I00, &value->I04, &value->I08) == 3; }	// Set_Value_String 0x709E10'''),
     0xB01A40: (None, r'''// NAME 5: the client's Get_Type_Name string 'ProjectedDecalClass' (KVPair vtable 0xB01D00, 0x708C60 inline), leaf vtable 0xB01A40; member ProjDecalAssetID from 0x7633E0 FAIL_IF
 struct ProjectedDecalClass { float F00; float F04; float F08; int ProjDecalAssetID; float F10; ProjectedDecalClass() : F00(1.0f), F04(0.0f), F08(0.0f), ProjDecalAssetID(-1), F10(0.0f) {} ProjectedDecalClass(const ProjectedDecalClass &v) { F00 = v.F00; F04 = v.F04; F08 = v.F08; ProjDecalAssetID = v.ProjDecalAssetID; F10 = v.F10; } ProjectedDecalClass &operator=(const ProjectedDecalClass &v) { F00 = v.F00; F04 = v.F04; F08 = v.F08; ProjDecalAssetID = v.ProjDecalAssetID; F10 = v.F10; return *this; } };	// vtable 0xB01A40, 20 bytes, constructed {1.0f, 0.0f, 0.0f, -1, 0.0f} (0x705640; Ship 0x6F70BE stores the zeros as immediates among register zeros: floats, workflow.md 3.1)
 inline bool operator!=(const ProjectedDecalClass &a, const ProjectedDecalClass &b) { return !bool(a.F00 == b.F00 && a.F04 == b.F04 && a.F08 == b.F08 && a.ProjDecalAssetID == b.ProjDecalAssetID && a.F10 == b.F10); }	// Is_Changed 0x708CF0 materialises the equality (mov eax, 1) and negates it (test al, al / sete): the bool() conversion; a separate operator== leaves no aux pad window
-inline const char *Type_Name(ProjectedDecalClass *) { return "ProjectedDecalClass"; }
+inline const char *Type_Name(const ProjectedDecalClass &) { return "ProjectedDecalClass"; }
 inline char *Value_To_String(char *buf, int, const ProjectedDecalClass &value) { sprintf(buf, "%f,%f,%f,%d,%f", value.F00, value.F04, value.F08, value.ProjDecalAssetID, value.F10); return buf; }
 inline bool String_To_Value(const char *text, ProjectedDecalClass *value) { return sscanf(text, "%f,%f,%f,%d,%f", &value->F00, &value->F04, &value->F08, &value->ProjDecalAssetID, &value->F10) == 5; }'''),
     0xB03588: ('ProfessionType', r'''#include "..\common\prof.h"	// leaf vtable 0xB03588's value type: KVAccessorClass table 0xAEC9C8 is stored by both ~KVPointerAccessor<ProfessionType> 0x4F76E0 and this accessor's destructor 0x7595F0
 #include "..\common\race.h"	// leaf vtable 0xB035E0's value type: KVAccessorClass table 0xAEC9DC is shared with shipcust_desc's RaceType accessor likewise
-#ifndef KVPAIR_PROF_RACE_TYPE_NAMES	// the profession's and race's pairs name their type from the saved value (prof.cpp 0x848CA0, race.cpp 0x848FF0)
-#define KVPAIR_PROF_RACE_TYPE_NAMES
-template<> inline const char *KVPairTemplateClass<ProfessionType>::Get_Type_Name() const { return Type_Name(Value); }	// 0x4F6ED0
-template<> inline const char *KVPairTemplateClass<RaceType>::Get_Type_Name() const { return Type_Name(Value); }	// 0x4F70C0
-#endif'''),
+// the profession's and race's pairs name their type from the saved value (prof.cpp 0x848CA0, race.cpp 0x848FF0: kv_pair.h's Get_Type_Name passes it)
+
+
+
+'''),
     0xB035E0: ('RaceType', r''''''),
     0xB03694: (None, r'''#include "..\common\skill_level_availability.h"	// SkillLevelAvailabilityStruct (KVPair vtable 0xB03AB4, leaf vtable 0xB03694) and its converters 0x84A560 / 0x84A600
 
@@ -417,7 +417,7 @@ template<> inline const char *KVPairTemplateClass<RaceType>::Get_Type_Name() con
 '''),
     0xB03970: ('FormationState', r'''// NAME 5: the client's Get_Type_Name string 'FormationState' (KVPair 0x759E80 hands the saved value to Type_Name 0x835CF0; 0x759EA0 / 0x75A200 call 0x835D80 / 0x835D10), leaf vtable 0xB03970: the groups' 'Formation'
 #include "..\common\faction_and_reputation.h"	// FormationState and its three converters (4 bytes)
-template<> inline const char *KVPairTemplateClass<FormationState>::Get_Type_Name() const { return Type_Name(Value); }	// 0x759E80
+
 
 '''),
 }
@@ -979,14 +979,12 @@ class Gen:
                 tn, s2v, v2s = ext
                 if tn:
                     out.append(f'const char *Type_Name({name} value);\t// 0x{tn:X} (\'{tname}\')')
-                    out.append(f'template<> inline const char *KVPairTemplateClass<{name}>::Get_Type_Name() const '
-                               f'{{ return Type_Name(Value); }}\t// 0x{CLIENT_TYPES[vt][2]:X}')
                 else:
-                    out.append(f'inline const char *Type_Name({name} *) {{ return "{tname}"; }}')
+                    out.append(f'inline const char *Type_Name({ref}) {{ return "{tname}"; }}')
                 out.append(f'bool String_To_Value(const char *text, {name} *value);\t// 0x{s2v:X}')
                 out.append(f'char *Value_To_String(char *buf, int size, {name} value);\t// 0x{v2s:X}')
                 continue
-            out.append(f'inline const char *Type_Name({name} *) {{ return "{tname}"; }}')
+            out.append(f'inline const char *Type_Name({ref}) {{ return "{tname}"; }}')
             bext = BLOB_EXTERN.get(vt) if kind != 'enum' else None
             if bext:
                 out.append(f'bool String_To_Value(const char *text, {name} *value);\t// 0x{bext[0]:X}')

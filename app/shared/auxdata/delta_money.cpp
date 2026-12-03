@@ -16,7 +16,7 @@
 // The pair's type name passes the value (0x4A7600, as the guild rank's 0x708240) and its change test
 // calls money.cpp's != (0x4A7670); Set_Value tests money.cpp's == (0x4A7150, inlined in the accessor's
 // Set 0x4A7360). Specialisations: the generic ones use MoneyType's inline member !=
-template<> inline const char *KVPairTemplateClass<MoneyType>::Get_Type_Name() const { return Type_Name(Value); }	// NAME 2 builder
+
 template<> inline bool KVPairTemplateClass<MoneyType>::Is_Changed() const { return ::operator!=(Value, Accessor->Get()); } template<> char *KVPairTemplateClass<MoneyType>::Get_Value_String(char *buf, int size) const { const MoneyType &v = Accessor->Get(); return Value_To_String(buf, size, v); }	// NAME 2 builder [Get_Value_String 2, v 1, buf 2, size 2]
 void DeltaTemplateClass<MoneyType>::Set_Value(const MoneyType &value) { if (!(Value == value)) { Value = value; On_Change(this); } }	// NAME 2 builder [value 2]
 // The per-class global (0xBE3A94), the constructor (0x4A7080, delta_template.h's body) and the

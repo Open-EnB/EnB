@@ -76,7 +76,7 @@ public:
 	}
 	virtual const char *Get_Type_Name() const	// NAME 3 agree qwen+sonnet
 	{
-		return Type_Name((T *)0);
+		return Type_Name(Value);
 	}
 	virtual char *Get_Value_String(char *buf, int size) const
 	{

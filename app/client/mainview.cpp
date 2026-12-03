@@ -1105,7 +1105,7 @@ void MainViewClass::Update(CameraClass *camera, bool under)
 
 #include "..\shared\auxdata\auxdata.h"
 #include "..\shared\auxdata\delta_string.h"
-#include "aux_buff.h"			// (Type_Name(int *) for DeltaTemplateClass<int>; the buff family: the guard 0x514C40 numbers the Elements array, 0x514C90 its base, as ui_buff.cpp's)
+#include "aux_buff.h"			// (Type_Name(int) for DeltaTemplateClass<int>; the buff family: the guard 0x514C40 numbers the Elements array, 0x514C90 its base, as ui_buff.cpp's)
 #include "ui_chat_panel.h"	// ChatPanelInterface (SClient +0x127C): the main view's 0x512400 calls 0x563910, reads +0x118
 
 
