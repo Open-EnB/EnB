@@ -10,7 +10,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 5 | the client names it (a string, RTTI, an assert, `__FILE__`, the thunk order) | 1814 | 661 |
 | 4 | unused | 0 | 0 |
 | 3 | two models agree, and the name follows the conventions | 6320 | 0 |
-| 2 | one namer's description of what it is or does | 6954 | 3221 |
+| 2 | one namer's description of what it is or does | 6957 | 3221 |
 | 1 | does not describe: a placeholder, a filler name (untagged declarations score 1 too: declcensus.py) | 18755 | 5210 |
 
 ## For review (score 3 and below)
@@ -2059,6 +2059,8 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown44` | `app/client/cpacket.cpp:2495` | untagged neutral name |
 | 1 | `UnknownE4` | `app/client/cpacket.cpp:2513` | untagged neutral name |
 | 1 | `UnknownE8` | `app/client/cpacket.cpp:2514` | untagged neutral name |
+| 1 | `UnknownD8` | `app/client/cpacket.cpp:2517` | untagged neutral name |
+| 1 | `UnknownDC` | `app/client/cpacket.cpp:2517` | untagged neutral name |
 | 1 | `Unknown24` | `app/client/cpacket.cpp:2518` | untagged neutral name |
 | 1 | `Unknown_750F70` | `app/client/cpacket.cpp:2540` | untagged neutral name |
 | 1 | `Unknown78` | `app/client/cpacket.cpp:2578` | untagged neutral name |
@@ -2072,10 +2074,8 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown_5E8FF0` | `app/client/cpacket.cpp:2608` | untagged neutral name |
 | 1 | `Unknown_5E9160` | `app/client/cpacket.cpp:2617` | untagged neutral name |
 | 1 | `UnknownE0` | `app/client/cpacket.cpp:2621` | untagged neutral name |
-| 1 | `UnknownD8` | `app/client/cpacket.cpp:2633` | untagged neutral name |
 | 1 | `Unknown_5DA780` | `app/client/cpacket.cpp:2634` | untagged neutral name |
 | 1 | `Get_Unknown54` | `app/client/cpacket.cpp:2634` | untagged neutral name |
-| 1 | `UnknownDC` | `app/client/cpacket.cpp:2647` | untagged neutral name |
 | 1 | `Get_Unknown64` | `app/client/cpacket.cpp:2648` | untagged neutral name |
 | 1 | `Unknown64` | `app/client/cpacket.cpp:2772` | untagged neutral name |
 | 1 | `Get_UnknownF8` | `app/client/cpacket.cpp:2819` | untagged neutral name |
@@ -19489,6 +19489,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `Register_Key` | `app/client/control_keys_manager.h:164` | describes what it does |
 | 2 | `Reset_Keys` | `app/client/control_keys_manager.h:166` | describes what it does |
 | 2 | `cpacket.cpp` | `app/client/cpacket.cpp:75` | the class id the handlers test |
+| 2 | `client_sent` | `app/client/cpacket.cpp:1348` | builder: the packet's ClientSent (+0xC) widened |
 | 2 | `gadget` | `app/client/cpacket.cpp:1850` | builder |
 | 2 | `sclient` | `app/client/cpacket.cpp:2007` | builder: the space client (As_Space_Client) |
 | 2 | `sclient` | `app/client/cpacket.cpp:2021` | builder: the space client (As_Space_Client) |
@@ -19502,6 +19503,8 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `sclient` | `app/client/cpacket.cpp:2166` | builder: the space client (As_Space_Client) |
 | 2 | `starbase` | `app/client/cpacket.cpp:2320` | builder: what it holds |
 | 2 | `starbase` | `app/client/cpacket.cpp:2336` | builder: what it holds |
+| 2 | `d8` | `app/client/cpacket.cpp:2517` | builder: the panel members they copy (+0xD8, +0xDC) |
+| 2 | `dc` | `app/client/cpacket.cpp:2517` | builder: the panel members they copy (+0xD8, +0xDC) |
 | 2 | `desc` | `app/client/cpacket.cpp:2791` | builder: the avatar's description and its full name |
 | 2 | `name` | `app/client/cpacket.cpp:2791` | builder: the avatar's description and its full name |
 | 2 | `find` | `app/client/cpacket.cpp:2820` | builder: the group window found |
