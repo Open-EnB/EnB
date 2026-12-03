@@ -87,8 +87,8 @@ void StringInfo::Reset()
 	Rotate90 = false;
 	Underline = false;
 	// Each sound back to its defaults through FontSoundStruct's inline Reset: its ID = "" is the
-	// client's out-of-line operator= at 0x6BE39B / 0x6BE3B5 / 0x6BE3CD (VC6's budget is spent by
-	// then); the loop's 24 assignments are called too, from EffectConst's address (+0x9C).
+	// client's out-of-line assignment at 0x6BE39B / 0x6BE3B5 / 0x6BE3CD (VC6 stops inlining there
+	// on its own: the source as written, no device); the loop's 24 assignments are called too, from EffectConst's address (+0x9C).
 	SoundOn.Reset();
 	SoundOver.Reset();
 	SoundClick.Reset();
@@ -110,20 +110,20 @@ void FontDatabaseClass::Unknown_6BE520()
 }
 
 
-inline void FontDatabaseClass::Load()
-{
-	Clear_Infos();
-	Clear_Tables();
-	Unknown_6BF910();
-	Unknown_6BFD00("fontcode.ini");
-	Unknown_6BFD00("fontart.ini");
-	Clear_Strings();
-	Unknown_6C2080();
-}
 
+
+
+
+
+
+
+
+
+
+// Reload 0x6C1EC0 inlined (its body is the constructor's up to 0x6C2080), then the fonts
 FontDatabaseClass::FontDatabaseClass()
 {
-	Load();
+	Reload(); Unknown_6C2080();
 }
 
 
@@ -683,25 +683,25 @@ void FontDatabaseClass::Parse_Justify(const char *text, int *values)
 		values[i] = Get_Direction(parts[i]);
 	}
 }
-#pragma auto_inline(off)	// Split_Four 0x6C2A10 out of line (Get_Blend_Type, Get_Direction, Get_Effect_Type and Parse_Justify need no pragma)
-static inline void Split_Text(char ch, const char *p, StringClass *parts)		// NAME 1: an inline layer with no client address (its locals take the client's registers in Split_Four)
-{
-	int index = 0;
-	do {
-		if (ch == ',') index++; else parts[index] += ch;
-		ch = *++p;
-	} while (ch != 0);
-}
+// Parse_Justify's loop over a copy of the first character (the client's [esi + edx] in the inlined +=); with the
+// loop written here, VC6 calls Split_Four out of line from Load_String_Template on its own, as the client does
 void FontDatabaseClass::Split_Four(const char *text, StringClass *values)
 {
 	char ch = *text;
 	StringClass parts[4];
-	if (ch != 0) Split_Text(ch, text, parts);
+	if (ch != 0) {
+		char c = ch; const char *p = text;	// NAME 2 builder [c, p]: the character in hand and the cursor
+		int index = 0;	// NAME 2 builder: the part being filled
+		do {
+			if (c == ',') index++; else parts[index] += c;
+			c = *++p;
+		} while (c != 0);
+	}
 	for (int i = 0; i < 4; i++) {
 		values[i] = parts[i];
 	}
 }
-#pragma auto_inline(on)
+
 
 FontStruct *FontDatabaseClass::Find_Font(const StringClass &name, float &scale)
 {
@@ -1246,7 +1246,7 @@ bool FontInitStruct::Save_Fonts(FontDatabaseClass *fdb)
 			text += ':';
 			text += buffer;
 			text += "\\n";
-			text.size();
+			text.size();	// device (D302): dead-read, holds 0x6C57B0
 			for (unsigned int j = 0; j < file.Count(); j++) {
 				char *str = (char *)file.Get(j);
 
@@ -1265,7 +1265,7 @@ bool FontInitStruct::Save_Fonts(FontDatabaseClass *fdb)
 				}
 			}
 			option->Value = text.c_str();
-			text.size();
+			text.size();	// device (D302): dead-read, holds 0x6C57B0
 		}
 	}
 	OptionManagerClass::Instance->Save();
@@ -1339,16 +1339,16 @@ FontStringFilesClass::~FontStringFilesClass()
 **	0x6C7F00 / 0x6C8080 / 0x6C8200).
 **
 **	MessageCount so far: StringInfo's constructors 0x6BDA40 / 0x6BDD30 and Reset 0x6BE0E0 (the
-**	struct's implicit destructor is the client's folded copy 0x67F490 in chat_window.cpp), 0x6BE520 (walks Strings, its body compiled out), the constructor 0x6BE5C0 (through an inline Load: Clear_Infos, Clear_Tables, the three ini
-**	loaders, Clear_Strings, 0x6C2080), FontStruct's inline constructor 0x6BE7C0 and implicit destructor
+**	struct's implicit destructor is the client's folded copy 0x67F490 in chat_window.cpp), 0x6BE520 (walks Strings, its body compiled out), the constructor 0x6BE5C0 (Reload inlined: Clear_Infos, Clear_Tables, the three ini
+**	loaders, Clear_Strings; then 0x6C2080), FontStruct's inline constructor 0x6BE7C0 and implicit destructor
 **	0x6BEB60, the destructor 0x6BEBF0, Load_Init 0x6BF330 (an INIT section, its Template%d sections first,
 **	recursively), 0x6BF910 (fontsys.ini: ALL_FONTS into AllFonts, the INIT-n sections into Infos, with
 **	FontInitStruct's inline constructor), Load_String_Template 0x6C0430 (a string template, its Template%d templates first, the String%d lines joined),
 **	the string files' loader 0x6C1500 and unloader 0x6C1AA0 (STR-n / WRAP-n sections), Remove_String
 **	0x6C3030 (not exact), Reload 0x6C1EC0 (the ini files again; the
-**	constructor's inline Load is the same plus 0x6C2080: written as one member the constructor inlines, it moved
-**	Load_Init's registers), 0x6C2080 (the eight fonts for the resolution: Font32Bit through RefCountPtr's Create_NEW), Get_Blend_Type / Get_Direction / Get_Effect_Type 0x6C2340 / 0x6C2460 / 0x6C25A0 (the ini words to
-**	their values), Parse_Justify 0x6C2890 and Split_Four 0x6C2A10 (Split_Four exact), 0x6BFD00 (fontcode.ini / fontart.ini: the COLOR-n and EFFECT-n
+**	constructor inlines it and then calls 0x6C2080, the bodies the client's; an invented inline Load holding both
+**	dropped, D302), 0x6C2080 (the eight fonts for the resolution: Font32Bit through RefCountPtr's Create_NEW), Get_Blend_Type / Get_Direction / Get_Effect_Type 0x6C2340 / 0x6C2460 / 0x6C25A0 (the ini words to
+**	their values), Parse_Justify 0x6C2890 and Split_Four 0x6C2A10 (exact, its loop inline and out of line in 0x6C0430 with no pragma), 0x6BFD00 (fontcode.ini / fontart.ini: the COLOR-n and EFFECT-n
 **	sections through Add_Color / Add_Effect, inlined with the asserts on lines 909 / 895), Clear_Infos 0x6BEE60 (with FontInitStruct's implicit destructor 0x6BEEF0), Clear_Tables
 **	0x6BEFD0 (Colors and Effects), Clear_Strings 0x6BF1F0, Find_Font 0x6C2BF0, Get_Info(width, height) 0x6C2CB0, the tables' Find_Color /
 **	Find_Effect / Find_String 0x6C2D00-0x6C2F20 and Add_String / Add_Effect / Add_Color 0x6C3380-0x6C3720
@@ -1358,7 +1358,7 @@ FontStringFilesClass::~FontStringFilesClass()
 **	+0x98 value 0x6C42E0 / 0x6C4450 / 0x6C45B0, Get_Info 0x6C4720 (the INIT section for the current
 **	resolution: the last whose ResWidth / ResHeight fit), 0x6C47B0 (line 1096), 0x6C49C0, and FontInitStruct::Find_Chat_Index
 **	0x6C5730, Save_Fonts 0x6C57B0 (lines 1235 / 1261: the chat fonts' lines into their options' text, then
-**	option.cpp's 0x7F8EF0; two dead text.size() place the budget as the client's) and Load_Saved_Font 0x6C5C60 (lines 1278-1308: the chat font's saved file through option.cpp's
+**	option.cpp's 0x7F8EF0; two dead text.size() hold it, marked D302 devices: no statement form found) and Load_Saved_Font 0x6C5C60 (lines 1278-1308: the chat font's saved file through option.cpp's
 **	0x7F95E0 and split_string.h's SplitStringClass 0x4F9BF0 (the text split into lines)); FontStringFilesClass (0xBE67BC: the string files in use, counted): Lower 0x6C4A80, the constructor
 **	0x6C4C80, Find 0x6C51A0, Load 0x6C52B0 (HL2: Find inlined, its find 0x6C62A0 and conversion 0x6C6370 called a level
 **	deeper), Unload 0x6C55B0 and the destructor 0x6C4F50 (written after Load_Saved_Font, past the

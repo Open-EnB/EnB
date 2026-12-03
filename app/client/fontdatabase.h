@@ -104,7 +104,6 @@ public:
 	FontDatabaseClass();													// 0x6BE5C0
 	~FontDatabaseClass();													// 0x6BEBF0
 	void Reload();														// 0x6C1EC0: the ini files again (the constructor inlines it)  // NAME 3 agree qwen+sonnet: what it does
-	void Load();														// inline: what the constructor does  // NAME 2: what it does
 	void Load_Init(INIClass &ini, char *section, FontInitStruct *info);	// 0x6BF330: one INIT section and its templates  // NAME 2: what it does
 	void Unknown_6BE520();												// 0x6BE520: walks Strings, the body compiled out  // NAME 1 [Unknown_6BE520]: neutral (D10)
 	void Load_String_Template(INIClass &ini, char *section, StringInfo *str);	// 0x6C0430: one string template and its Template%d templates  // NAME 3 agree qwen+sonnet; was Load_String: what it does

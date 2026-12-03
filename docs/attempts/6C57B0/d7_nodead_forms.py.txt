@@ -1,0 +1,29 @@
+HYPOTHESIS = 'Save_Fonts without its two dead text.size() (D302): statement forms of the appends / the final assign that move the inline pool as the client (the four top appends called, the loop appends and the c_str assign inlined)'
+FILE = 'app/client/fontdatabase.cpp'
+SYMBOL = 'FontInitStruct::Save_Fonts'
+ADDRESS = 0x6C57B0
+
+T = "\t\t\t"
+TOP_OLD = (T + "text = Name;\n" + T + "text += Font[i];\n" + T + "text += ':';\n" + T + "text += buffer;\n"
+           + T + "text += \"\\\\n\";\n" + T + "text.size();\n")
+TOP_NODEAD = (T + "text = Name;\n" + T + "text += Font[i];\n" + T + "text += ':';\n" + T + "text += buffer;\n"
+              + T + "text += \"\\\\n\";\n\n")
+TOP_APPEND = (T + "text = Name;\n" + T + "text.append(Font[i]);\n" + T + "text.append(1, ':');\n" + T + "text.append(buffer);\n"
+              + T + "text.append(\"\\\\n\");\n\n")
+LOOP_OLD = "\t\t\t\t\ttext += str;\n\t\t\t\t\ttext += \"\\\\n\";\n"
+LOOP_APPEND = "\t\t\t\t\ttext.append(str);\n\t\t\t\t\ttext.append(\"\\\\n\");\n"
+END_OLD = T + "option->Value = text.c_str();\n" + T + "text.size();\n"
+END_NODEAD = T + "option->Value = text.c_str();\n\n"
+END_ASSIGN = T + "option->Value.assign(text.c_str());\n\n"
+END_ASSIGN_N = T + "option->Value.assign(text.c_str(), strlen(text.c_str()));\n\n"
+
+NODEAD = [(TOP_OLD, TOP_NODEAD), (END_OLD, END_NODEAD)]
+FORMS = {
+    'nodead': NODEAD,
+    'end_assign': [(TOP_OLD, TOP_NODEAD), (END_OLD, END_ASSIGN)],
+    'end_assign_n': [(TOP_OLD, TOP_NODEAD), (END_OLD, END_ASSIGN_N)],
+    'top_append': [(TOP_OLD, TOP_APPEND), (END_OLD, END_NODEAD)],
+    'loop_append': NODEAD + [(LOOP_OLD, LOOP_APPEND)],
+    'both_append': [(TOP_OLD, TOP_APPEND), (END_OLD, END_NODEAD), (LOOP_OLD, LOOP_APPEND)],
+    'top_append_end_assign': [(TOP_OLD, TOP_APPEND), (END_OLD, END_ASSIGN)],
+}
