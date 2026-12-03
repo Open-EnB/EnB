@@ -66,15 +66,15 @@ public:
 
 #include "unknown_root_time.h"	// Get_Milliseconds, the aux-data clock 0x4A3B40
 
-
-
-
-
-
-
-
-
-
+// Layout (2026-12-03, the 2002 builds beside retail). The find's assert is this header's only one: line 155 in retail
+// (186 sites), line 183 in EA's 2002 builds (client.exe linked 2002-08-24, 179 sites; the creator of 2002-09-13), while
+// rtti.h 32, delta_template.h 91 / 110, delta_array.h 71 / 93 and delta_item_array.h 60 kept their lines: 28 lines left
+// the part above the find. In 2002 the send root's functions were inline in a header sclient.cpp saw: Initialize (2002's
+// 0x6EA0F0), the destructor (0x6EA580) and the policy helper classes' virtuals (0x6EA310-0x6EA550) are COMDATs of
+// sclient.obj there, the constructor is inlined in the Player root's (0x6E980D) and Encode_Changes has no copy; retail
+// has the four out of line in auxdata.obj (0x4A3FF0, 0x4A40B0, 0x4A4590, 0x4A4660; 26 lines of bodies in auxdata.cpp).
+// What the blank lines below held is not known: nothing with an assert; a candidate is auxdata.cpp's three policy helper
+// classes, which 2002's inline Initialize needed in a header (this one or policy.h). PLACEMENT of those: provisional (D137).
 
 
 
