@@ -228,6 +228,29 @@ class NewKindsTest(unittest.TestCase):
         lines = ['inline int K::Kind() { return(1); }\t// device (D302): inline-helper, holds 0x401000']
         self.assertIsNone(B.address_of({'header_line': 1, 'body_line': 1, 'name': 'K::Kind'}, lines, {0x401000})[0])
 
+    def test_mark_outside_a_comment_warns(self):              # C34
+        import contextlib
+        import io
+        for line, warned in (('x; /* device (D302): dead-read, holds 0x401000 */', True),
+                             ('s = "device (D302): dead-read"; // why', True),
+                             ('** a \'device (D302)\' mark on its line (D16)', False),   # prose, no KIND: no mark
+                             ('x; // device (D302): dead-read, holds 0x401000', False)):
+            err = io.StringIO()
+            with contextlib.redirect_stderr(err):
+                B.marks_of(line, None, 'app/a.cpp:7')
+            self.assertEqual('app/a.cpp:7' in err.getvalue(), warned, line)
+
+    def test_copy_operator_of_its_own_class_only(self):       # C36
+        src = ('struct K {\n\tK &operator=(const KernelEventClass &e) { Key = e.Key; return *this; }\n'
+               '\tK &operator=(const K &o) { Key = o.Key; return *this; }\n\tint Key;\n};\n'
+               'template<class T> class L { public: L<T> &operator=(const L<T> &o) { return *this; } };\n'
+               'S &S::operator=(const S &o) { X = o.X; return(*this); }\n'
+               'S &S::operator=(const char *o) { return(*this); }\n'
+               'ns::V &ns::V::operator=(const ns::W &o) { return(*this); }\n')
+        rows = B.scan_text(src, 'app/a.h', set(), set(), {})
+        self.assertEqual(sorted(r['lines'][0] for r in rows if r['kind'] == 'copy-operator'), [3, 6, 7])
+        self.assertEqual([f.get('cls') for f in B.functions(src)][:3], ['K', 'K', 'L'])
+
     def test_layer_index_across_files(self):
         hdr = 'class K { public: inline int Peek_Thing() { return(1); } };\n'
         user = '// 0x402000\nint D::u()\n{\n\treturn(k.Peek_Thing());\n}\n'
@@ -493,6 +516,19 @@ class CheckTest(unittest.TestCase):
             self.assertEqual(B.main(['check', '--since', 'HEAD', '--repo', td]), 1)
             with open(p, 'w', newline='\n') as f:
                 f.write(self.OLD.replace('List.size(); ', ''))
+            self.assertEqual(B.main(['check', '--since', 'HEAD', '--repo', td]), 0)
+            # a class renamed by a keep row of class-renames.tsv: the device whose text names it is not new (C32a)
+            old = '// 0x401000\nvoid A::f()\n{\n\tUnknown_Find_Field<OldName>(NULL, *(NameClass *)this); Go();\n}\n'
+            with open(p, 'w', newline='\n') as f:
+                f.write(old)
+            run('commit', '-qam', 'b')
+            with open(p, 'w', newline='\n') as f:
+                f.write(old.replace('OldName', 'NewName'))
+            self.assertEqual(B.main(['check', '--since', 'HEAD', '--repo', td]), 1)    # no row: a new text
+            os.makedirs(os.path.join(td, 'docs', 'data'))
+            with open(os.path.join(td, 'docs', 'data', 'class-renames.tsv'), 'w', newline='\n') as f:
+                f.write('ours\tretail\tverdict\nOldName\tNewName\tkeep\nWeak\tOther\tweak\n')
+            self.assertEqual(B.class_renames(td), {'OldName': 'NewName'})
             self.assertEqual(B.main(['check', '--since', 'HEAD', '--repo', td]), 0)
         finally:
             B._CTX.clear()
