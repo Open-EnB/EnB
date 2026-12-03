@@ -1,0 +1,35 @@
+# F4 batch g5 for 0x7A8B70 on g2's three-named-result state (the client's calls, frame 0x68 / 0x60, res 49-52).
+# Hypothesis: the left residue is in the inlined callees' forms (workflow: an inlined callee's form decides whether its
+# temporaries share slots): Remove_Stale_Items copies 'here' before the test (the client loads the iterator's two
+# words before cmp [data+8], -1: the stale loops' eax / ecx naming), Remove_Item / the insert temporaries named.
+FILE = 'app/client/galaxy_map_render.cpp'
+SYMBOL = 'GalaxyMapRendererClass::Unknown_7A8B70'
+ADDRESS = 0x7A8B70
+AT = ('\n\t\tif (!render->Attach_To_System(Systems, GalaxyMap->Unknown_7A5400(sectors.Current))) {\n',
+      '\t\tbool attached = render->Attach_To_System(Systems, GalaxyMap->Unknown_7A5400(sectors.Current));\n\t\tif (!attached) {\n')
+NU0 = '\t\t} if (!render->Needs_Update()) {\n\t\t\tcontinue;\n\t\t} UpdateList.insert(UpdateList.end(), render);\n\n'
+NU = (NU0, '\t\t} bool needs = render->Needs_Update();\n\t\tif (needs) {\n\t\t\tUpdateList.insert(UpdateList.end(), render);\n\t\t}\n')
+NU_IT = (NU0, '\t\t} bool needs = render->Needs_Update();\n\t\tif (needs) {\n\t\t\tRefCountPtr<GalaxyMapRenderItemClass> item(render); UpdateList.insert(UpdateList.end(), item);\n\t\t}\n')
+LN0 = '\t\tif (!render->Link_Sectors(Sectors)) {\n\t\t\tRemove_Item(Gates, RefCountPtr<GalaxyMapRenderItemClass>(render));\n\t\t}\n\n'
+LN = (LN0, '\t\tbool linked = render->Link_Sectors(Sectors);\n\t\tif (!linked) {\n\t\t\tRemove_Item(Gates, RefCountPtr<GalaxyMapRenderItemClass>(render));\n\t\t}\n')
+LN_GI = (LN0, '\t\tbool linked = render->Link_Sectors(Sectors);\n\t\tif (!linked) {\n\t\t\tRefCountPtr<GalaxyMapRenderItemClass> item(render); Remove_Item(Gates, item);\n\t\t}\n')
+SI = ('\t\t\tRemove_Item(Sectors, RefCountPtr<GalaxyMapRenderItemClass>(render)); continue;\n', '\t\t\tRefCountPtr<GalaxyMapRenderItemClass> item(render); Remove_Item(Sectors, item); continue;\n')
+RS0 = ('\t\tRefCountPtr<GalaxyMapDataClass> data = (*it).second->Get_Data();\n\t\tif (data->Is_In_Galaxy_Map()) {\n\t\t\t++it;\n\t\t} else {\n'
+       '\t\t\tCONTAINER::iterator here = it;\n\t\t\t++it;\n\t\t\t(*here).second->Release_Item();\n\t\t\tcontainer.erase(here);\n\t\t}\n')
+RS1 = (RS0, '\t\tCONTAINER::iterator here = it;\n\t\tRefCountPtr<GalaxyMapDataClass> data = (*here).second->Get_Data();\n\t\tif (data->Is_In_Galaxy_Map()) {\n\t\t\t++it;\n\t\t} else {\n'
+       '\t\t\t++it;\n\t\t\t(*here).second->Release_Item();\n\t\t\tcontainer.erase(here);\n\t\t}\n\n')
+RS2 = (RS0, '\t\tRefCountPtr<GalaxyMapDataClass> data = (*it).second->Get_Data();\n\t\tCONTAINER::iterator here = it;\n\t\tif (data->Is_In_Galaxy_Map()) {\n\t\t\t++it;\n\t\t} else {\n'
+       '\t\t\t++it;\n\t\t\t(*here).second->Release_Item();\n\t\t\tcontainer.erase(here);\n\t\t}\n\n')
+RS4 = (RS0, '\t\tRefCountPtr<GalaxyMapDataClass> data = (*it).second->Get_Data();\n\t\tif (!data->Is_In_Galaxy_Map()) {\n'
+       '\t\t\tCONTAINER::iterator here = it;\n\t\t\t++it;\n\t\t\t(*here).second->Release_Item();\n\t\t\tcontainer.erase(here);\n\t\t} else {\n\t\t\t++it;\n\t\t}\n')
+RS5 = (RS0, '\t\tRefCountPtr<GalaxyMapDataClass> data = (*it).second->Get_Data();\n\t\tCONTAINER::iterator here = it;\n\t\tif (!data->Is_In_Galaxy_Map()) {\n'
+       '\t\t\t++it;\n\t\t\t(*here).second->Release_Item();\n\t\t\tcontainer.erase(here);\n\t\t} else {\n\t\t\t++it;\n\t\t}\n\n')
+B = [AT, NU, LN]
+BG = [AT, NU, LN_GI]
+FORMS = {
+    'b_rs1': B + [RS1], 'b_rs2': B + [RS2], 'b_rs4': B + [RS4], 'b_rs5': B + [RS5],
+    'bg_rs1': BG + [RS1], 'bg_rs2': BG + [RS2], 'bg_rs4': BG + [RS4], 'bg_rs5': BG + [RS5],
+    'b_it': [AT, NU_IT, LN], 'bg_it': [AT, NU_IT, LN_GI], 'bg_it_si': [AT, NU_IT, LN_GI, SI], 'b_it_si': [AT, NU_IT, LN, SI],
+    'a_rs1': [AT, RS1], 'a_rs2': [AT, RS2], 'a_rs4': [AT, RS4], 'a_rs5': [AT, RS5],
+    'rs2': [RS2], 'rs5': [RS5],
+}

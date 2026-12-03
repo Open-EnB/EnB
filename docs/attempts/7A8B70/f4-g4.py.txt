@@ -1,0 +1,41 @@
+# F4 batch g4 for 0x7A8B70. Hypothesis (slots of g3's b3_gi): the client's remove-branch item temporary and the
+# insert's share one slot and its Needs_Update block is 'if (needs) { insert }' (the client's pseudocode), not N45's
+# 'if (!needs) continue;' polarity, which was fitted to the 7-sum budget: with the budget from named results the plain
+# polarity gives the client's frame.
+FILE = 'app/client/galaxy_map_render.cpp'
+SYMBOL = 'GalaxyMapRendererClass::Unknown_7A8B70'
+ADDRESS = 0x7A8B70
+CS = ('\t\tif (!Create_Item(render, Systems, systems.Current, Scene)) {\n\t\t\trender->Clear_Sectors();\n\t\t}\n\n',
+      '\t\tbool created = Create_Item(render, Systems, systems.Current, Scene);\n\t\tif (!created) {\n\t\t\trender->Clear_Sectors();\n\t\t}\n')
+CE = ('\t\tif (!Create_Item(render, Sectors, sectors.Current, Scene)) {\n\t\t\trender->Clear_Gates();\n\t\t}\n\n',
+      '\t\tbool created = Create_Item(render, Sectors, sectors.Current, Scene);\n\t\tif (!created) {\n\t\t\trender->Clear_Gates();\n\t\t}\n')
+AT = ('\n\t\tif (!render->Attach_To_System(Systems, GalaxyMap->Unknown_7A5400(sectors.Current))) {\n',
+      '\t\tbool attached = render->Attach_To_System(Systems, GalaxyMap->Unknown_7A5400(sectors.Current));\n\t\tif (!attached) {\n')
+NU0 = '\t\t} if (!render->Needs_Update()) {\n\t\t\tcontinue;\n\t\t} UpdateList.insert(UpdateList.end(), render);\n\n'
+NU_PLAIN = (NU0, '\t\t} if (render->Needs_Update()) {\n\t\t\tUpdateList.insert(UpdateList.end(), render);\n\t\t}\n\n')
+NU_NAMED = (NU0, '\t\t} bool needs = render->Needs_Update();\n\t\tif (needs) {\n\t\t\tUpdateList.insert(UpdateList.end(), render);\n\t\t}\n')
+NU_NAMED_PB = (NU0, '\t\t} bool needs = render->Needs_Update();\n\t\tif (needs) {\n\t\t\tUpdateList.push_back(render);\n\t\t}\n')
+NU_ELSE = ('\t\t\tRemove_Item(Sectors, RefCountPtr<GalaxyMapRenderItemClass>(render)); continue;\n' + NU0,
+           '\t\t\tRemove_Item(Sectors, RefCountPtr<GalaxyMapRenderItemClass>(render)); continue;\n'
+           '\t\t} else {\n\t\t\tbool needs = render->Needs_Update();\n\t\t\tif (needs) { UpdateList.insert(UpdateList.end(), render); }\n\t\t}\n')
+LN0 = '\t\tif (!render->Link_Sectors(Sectors)) {\n\t\t\tRemove_Item(Gates, RefCountPtr<GalaxyMapRenderItemClass>(render));\n\t\t}\n\n'
+LN = (LN0, '\t\tbool linked = render->Link_Sectors(Sectors);\n\t\tif (!linked) {\n\t\t\tRemove_Item(Gates, RefCountPtr<GalaxyMapRenderItemClass>(render));\n\t\t}\n')
+LN_GI = (LN0, '\t\tbool linked = render->Link_Sectors(Sectors);\n\t\tif (!linked) {\n\t\t\tRefCountPtr<GalaxyMapRenderItemClass> item(render); Remove_Item(Gates, item);\n\t\t}\n')
+FORMS = {
+    'p_at_ln_cs': [CS, AT, NU_PLAIN, LN],
+    'p_at_ln': [AT, NU_PLAIN, LN],
+    'p_at': [AT, NU_PLAIN],
+    'p': [NU_PLAIN],
+    'p_all': [CS, CE, AT, NU_PLAIN, LN],
+    'p_all_gi': [CS, CE, AT, NU_PLAIN, LN_GI],
+    'n_at_ln': [AT, NU_NAMED, LN],
+    'n_at': [AT, NU_NAMED],
+    'n': [NU_NAMED],
+    'n_at_ln_gi': [AT, NU_NAMED, LN_GI],
+    'n_all': [CS, CE, AT, NU_NAMED, LN],
+    'n_all_gi': [CS, CE, AT, NU_NAMED, LN_GI],
+    'n_at_ln_pb': [AT, NU_NAMED_PB, LN],
+    'e_at_ln': [AT, NU_ELSE, LN],
+    'e_at_ln_gi': [AT, NU_ELSE, LN_GI],
+    'e_all': [CS, CE, AT, NU_ELSE, LN],
+}

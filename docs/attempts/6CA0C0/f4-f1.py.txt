@@ -1,0 +1,32 @@
+# F4 batch f1 for 0x6CA0C0 (base 365 since D14's C5 removal). Hypotheses:
+# (1) the two Get_Length() statements after RANDLETTER's Erase are the client's own code, not devices: its bytes hold
+#     a whole Get_Length (empty test, [buf-4] read, strlen, Store_Length) with the result unused before the copy's own
+#     length read (0x6CA50B-0x6CA52D head, 0x6CA7D7-0x6CA7FD tail);
+# (2) the +0x404 stores: through the members (no 'style' alias), or a FontSys member setter beside Is_Complete.
+import io, re
+FILE = 'app/client/unknown_6ca0c0.cpp'
+SYMBOL = 'FontSys::Update_Effect'
+ADDRESS = 0x6CA0C0
+src = io.open(FILE, encoding='latin-1', newline='').read().replace('\r\n', '\n')
+GL = [(FILE, '\t\t\thead.Erase(shown, count);\n\n', '\t\t\thead.Erase(shown, count);\n\t\t\thead.Get_Length();\n'),
+      (FILE, '\t\t\ttail.Erase(0, count);\n\n', '\t\t\ttail.Erase(0, count);\n\t\t\ttail.Get_Length();\n')]
+GL_H = [GL[0]]; GL_T = [GL[1]]
+a = src.index('void FontSys::Update_Effect(EffectInfoStruct *effect)')
+b = src.index('\n}\n', a) + 3
+body = src[a:b]
+def with_gl(t):
+    for _, o, n in GL:
+        assert t.count(o) == 1; t = t.replace(o, n)
+    return t
+setm = re.sub(r'style->IsComplete = (true|false);', r'style->Set_Complete(\1);', body)
+setm2 = re.sub(r'style->IsComplete = (true|false);', r'Set_Complete(\1);', body)
+this_ = body.replace('\tFontSys *style = this;\n', '\n').replace('style->', '').replace('(style,', '(this,').replace('(style)', '(this)')
+HDR = ('app/client/fontsys.h', '\tvirtual bool Is_Complete(void) { return IsComplete; }', '\tvoid Set_Complete(bool done) { IsComplete = done; } virtual bool Is_Complete(void) { return IsComplete; }')
+FORMS = {
+    'gl': GL, 'gl_h': GL_H, 'gl_t': GL_T,
+    'setm': [(FILE, body, setm), HDR],
+    'gl_setm': [(FILE, body, with_gl(setm)), HDR],
+    'gl_setm2': [(FILE, body, with_gl(setm2)), HDR],
+    'this': [(FILE, body, this_)],
+    'gl_this': [(FILE, body, with_gl(this_))],
+}

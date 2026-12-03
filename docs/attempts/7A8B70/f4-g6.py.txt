@@ -1,0 +1,36 @@
+# F4 batch g6 for 0x7A8B70. Hypothesis: N3b's Scene reference for the sector loop (the client keeps &Scene in edi
+# through that loop and recomputes &Sectors) costs a little budget (g3: rows 492, frame 0x64); more named results
+# (created x2, explored) pay for it and reach N3b's gi_4 state (raw 51) with no dead sums.
+import itertools
+FILE = 'app/client/galaxy_map_render.cpp'
+SYMBOL = 'GalaxyMapRendererClass::Unknown_7A8B70'
+ADDRESS = 0x7A8B70
+CS = ('\t\tif (!Create_Item(render, Systems, systems.Current, Scene)) {\n\t\t\trender->Clear_Sectors();\n\t\t}\n\n',
+      '\t\tbool created = Create_Item(render, Systems, systems.Current, Scene);\n\t\tif (!created) {\n\t\t\trender->Clear_Sectors();\n\t\t}\n')
+CE0 = '\t\tif (!Create_Item(render, Sectors, sectors.Current, Scene)) {\n\t\t\trender->Clear_Gates();\n\t\t}\n\n'
+CE_SC = (CE0, '\t\tbool created = Create_Item(render, Sectors, sectors.Current, scene);\n\t\tif (!created) {\n\t\t\trender->Clear_Gates();\n\t\t}\n')
+SC_ONLY = ('\t\tif (!Create_Item(render, Sectors, sectors.Current, Scene)) {\n', '\t\tif (!Create_Item(render, Sectors, sectors.Current, scene)) {\n')
+SCDECL = ('\tGalaxyMapSectorIteratorClass sectors(GalaxyMap);\n', '\tGalaxyMapSectorIteratorClass sectors(GalaxyMap); const RefCountPtr<SceneClass> &scene = Scene;\n')
+AT0 = '\n\t\tif (!render->Attach_To_System(Systems, GalaxyMap->Unknown_7A5400(sectors.Current))) {\n'
+AT = (AT0, '\t\tbool attached = render->Attach_To_System(Systems, GalaxyMap->Unknown_7A5400(sectors.Current));\n\t\tif (!attached) {\n')
+NU0 = '\t\t} if (!render->Needs_Update()) {\n\t\t\tcontinue;\n\t\t} UpdateList.insert(UpdateList.end(), render);\n\n'
+NU = (NU0, '\t\t} bool needs = render->Needs_Update();\n\t\tif (needs) {\n\t\t\tUpdateList.insert(UpdateList.end(), render);\n\t\t}\n')
+NU_PLAIN = (NU0, '\t\t} if (render->Needs_Update()) {\n\t\t\tUpdateList.insert(UpdateList.end(), render);\n\t\t}\n\n')
+LN0 = '\t\tif (!render->Link_Sectors(Sectors)) {\n\t\t\tRemove_Item(Gates, RefCountPtr<GalaxyMapRenderItemClass>(render));\n\t\t}\n\n'
+def ln(named, gi):
+    body = 'RefCountPtr<GalaxyMapRenderItemClass> item(render); Remove_Item(Gates, item);' if gi else 'Remove_Item(Gates, RefCountPtr<GalaxyMapRenderItemClass>(render));'
+    if named:
+        return (LN0, '\t\tbool linked = render->Link_Sectors(Sectors);\n\t\tif (!linked) {\n\t\t\t' + body + '\n\t\t}\n')
+    return (LN0, '\t\tif (!render->Link_Sectors(Sectors)) {\n\t\t\t' + body + '\n\t\t}\n\n')
+def build(names, gi):
+    h = [SCDECL]
+    if 'cs' in names: h.append(CS)
+    h.append(CE_SC if 'ce' in names else SC_ONLY)
+    if 'at' in names: h.append(AT)
+    h.append(NU if 'nu' in names else NU_PLAIN)
+    h.append(ln('ln' in names, gi))
+    return h
+FORMS = {}
+for names in (('at',), ('at', 'ln'), ('at', 'nu', 'ln'), ('cs', 'at', 'nu', 'ln'), ('ce', 'at', 'nu', 'ln'), ('cs', 'ce', 'at', 'nu', 'ln'), ('cs', 'ce', 'at', 'nu'), ('cs', 'ce', 'nu'), ('nu',), ('cs', 'ce')):
+    for gi in (0, 1):
+        FORMS['sc_' + '_'.join(names) + ('_gi' if gi else '')] = build(names, gi)

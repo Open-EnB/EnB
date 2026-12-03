@@ -1,0 +1,15 @@
+# F4 batch f2 for 0x6CA0C0 on the worktree's form (the client's two Get_Length statements back: 264). Hypothesis: the
+# inverse of 0x7A8B70's named-result finding: ours inlines more than the client here (rows 2720 / 2673), so single-use
+# named results of ours (STAY's timed_out, the buffer locals, RANDLETTER's source reference) are not the client's.
+FILE = 'app/client/unknown_6ca0c0.cpp'
+SYMBOL = 'FontSys::Update_Effect'
+ADDRESS = 0x6CA0C0
+TO = ('\t\tbool timed_out = !(now < limit || limit < 0);\n\t\tbool all_done = limit < 0 && style->IsComplete;\n\t\tif (!timed_out && !all_done) {\n',
+      '\n\t\tbool all_done = limit < 0 && style->IsComplete;\n\t\tif ((now < limit || limit < 0) && !all_done) {\n')
+TO2 = (TO[0], '\t\tbool timed_out = !(now < limit || limit < 0);\n\t\tbool all_done = limit < 0 && style->IsComplete;\n\t\tif (!(timed_out || all_done)) {\n')
+SRC = ('\t\tconst StringClass &source = style->Info.Text;\n\t\tint length = source.Get_Length();\n', '\n\t\tint length = style->Info.Text.Get_Length();\n')
+SRC2 = [SRC, ('\t\t\tStringClass head(source); int count', '\t\t\tStringClass head(style->Info.Text); int count'), ('\t\t\tStringClass tail(source); int count', '\t\t\tStringClass tail(style->Info.Text); int count')]
+B1 = ('\t\tchar *buffer = text.Get_Buffer(text.Get_Length()); Rebuild_Texture(style, buffer, true);\n\t\tstyle->Unknown4C5 = false;\n\t\trect[0] = 0;\n\t\trect[1] = style->TextWidth = style->Font->String_Pixel_Width(buffer);\n',
+      '\t\tRebuild_Texture(style, text.Get_Buffer(text.Get_Length()), true);\n\t\tstyle->Unknown4C5 = false;\n\t\trect[0] = 0;\n\t\trect[1] = style->TextWidth = style->Font->String_Pixel_Width(text.Get_Buffer(text.Get_Length()));\n')
+CMP = ('\t\tif (target > length) {\n\t\t\tstyle->IsComplete = true;\n\t\t} else {\n\t\t\tstyle->IsComplete = false;\n\t\t}\n', '\t\tstyle->IsComplete = (target > length);\n\n\n\n\n')
+FORMS = {'to': [TO], 'to2': [TO2], 'src': SRC2, 'b1': [B1], 'cmp': [CMP], 'to_src': [TO] + SRC2, 'to_src_b1': [TO] + SRC2 + [B1]}

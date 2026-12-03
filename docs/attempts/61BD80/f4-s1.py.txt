@@ -1,0 +1,23 @@
+# F4 batch s1 for 0x61BD80 (base 1386 since D6 removed the five dead Gadgets.size() reads). Hypothesis: the inverse of
+# tonight's 0x7A8B70 finding (a named result raises the caller's budget): this function has too much budget (the client
+# calls begin() out of line at the very first site), so its own code is written with fewer nodes than ours: plain
+# deletes (delete tests for NULL itself), no named clamp locals, short pointer tests.
+FILE = 'app/client/ui_ship_cust.cpp'
+SYMBOL = 'StarbaseShipCustomizeInterface::Unknown_61BD80'
+ADDRESS = 0x61BD80
+D1 = ('\t\t\tUnknown64.Remove_Gadget(Unknown300->Gadget);\n\t\t\tif (Unknown300) { delete Unknown300; }\n\t\t\tUnknown300 = NULL;\n\t\t\tbreak;\n\t\tcase 2:',
+      '\t\t\tUnknown64.Remove_Gadget(Unknown300->Gadget);\n\t\t\tdelete Unknown300;\n\t\t\tUnknown300 = NULL;\n\t\t\tbreak;\n\t\tcase 2:')
+D3 = ('\t\t\tNameGadget = NULL;\n\t\t\tUnknown64.Remove_Gadget(Unknown300->Gadget);\n\t\t\tif (Unknown300) { delete Unknown300; }\n',
+      '\t\t\tNameGadget = NULL;\n\t\t\tUnknown64.Remove_Gadget(Unknown300->Gadget);\n\t\t\tdelete Unknown300;\n')
+CL = ('\t\t\t\tint last = DecalLibrary->TextureArray.size() - 8;\n\t\t\t\tint first = Unknown318;\n\t\t\t\tif (first < 0) {\n\t\t\t\t\tfirst = 0;\n\t\t\t\t} else if (first > last) {\n\t\t\t\t\tfirst = last;\n\t\t\t\t}\n\t\t\t\tUnknown314 = first;\n',
+      '\t\t\t\tint last = DecalLibrary->TextureArray.size() - 8;\n\t\t\t\tif (Unknown318 < 0) {\n\t\t\t\t\tUnknown314 = 0;\n\t\t\t\t} else if (Unknown318 > last) {\n\t\t\t\t\tUnknown314 = last;\n\t\t\t\t} else {\n\t\t\t\t\tUnknown314 = Unknown318;\n\t\t\t\t}\n')
+CL2 = (CL[0], '\t\t\t\tUnknown314 = Unknown318;\n\t\t\t\tif (Unknown314 < 0) {\n\t\t\t\t\tUnknown314 = 0;\n\t\t\t\t} else if (Unknown314 > (int)DecalLibrary->TextureArray.size() - 8) {\n\t\t\t\t\tUnknown314 = DecalLibrary->TextureArray.size() - 8;\n\t\t\t\t}\n\n')
+ST = ('\t\t\t\tif (style != NULL && style->SoundEnabled) {\n', '\t\t\t\tif (style && style->SoundEnabled) {\n')
+SL = ('\t\t\tif (strlen(Desc.Ship_Name) != 0) {\n', '\t\t\tif (strlen(Desc.Ship_Name)) {\n')
+MO = ('\tRenderObjClass *model = InterfaceMesh->Peek_Object();\n\tUnknown_BE67BC->Load(Unknown_B894A0[page][1]);\n\tTheFontManager->Add(model);\n',
+      '\tUnknown_BE67BC->Load(Unknown_B894A0[page][1]);\n\n\tTheFontManager->Add(InterfaceMesh->Peek_Object());\n')
+FORMS = {
+    'd1': [D1], 'd3': [D3], 'd13': [D1, D3], 'cl': [CL], 'cl2': [CL2], 'st': [ST], 'sl': [SL], 'mo': [MO],
+    'd13_cl': [D1, D3, CL], 'd13_cl_st_sl': [D1, D3, CL, ST, SL], 'd13_cl2_st_sl': [D1, D3, CL2, ST, SL],
+    'all': [D1, D3, CL, ST, SL, MO], 'd13_st_sl': [D1, D3, ST, SL],
+}

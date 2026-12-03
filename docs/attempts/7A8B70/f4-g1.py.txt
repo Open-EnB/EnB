@@ -1,0 +1,41 @@
+# F4 batch g1 for 0x7A8B70. Hypothesis: the client's function calls Find_Item (0x7B14A0 / 0x7B0D70) itself, with the
+# hash id computed in the function and New_Item out of line, where the gate loop calls Create_Item 0x7B0E10: the
+# systems / sectors loops' create bodies are written in the function (own code raises the budget), not through
+# Create_Item. Also the update insert as push_back (the client's inline end read is push_back's).
+FILE = 'app/client/galaxy_map_render.cpp'
+SYMBOL = 'GalaxyMapRendererClass::Unknown_7A8B70'
+ADDRESS = 0x7A8B70
+
+SYS = ('\t\tif (!Create_Item(render, Systems, systems.Current, Scene)) {\n\t\t\trender->Clear_Sectors();\n\t\t}\n\n\n\n\n\n\n')
+def sys_hand(order):
+    create = ('\t\t\trender = Create_NEW(New_Item(systems.Current));\n\t\t\tSystems[id] = render;\n'
+              '\t\t\tif (Scene) { render->Add_To_Scene(Scene); }\n')
+    if order == 'n':
+        return ('\t\tint id = systems.Current->Get_Hash_ID();\n\t\tif (!Find_Item(render, Systems, id)) {\n' + create +
+                '\t\t} else {\n\t\t\trender->Clear_Sectors();\n\t\t}\n')
+    return ('\t\tint id = systems.Current->Get_Hash_ID();\n\t\tif (Find_Item(render, Systems, id)) {\n'
+            '\t\t\trender->Clear_Sectors();\n\t\t} else {\n' + create + '\t\t}\n')
+SEC = ('\t\tif (!Create_Item(render, Sectors, sectors.Current, Scene)) {\n\t\t\trender->Clear_Gates();\n\t\t}\n\n\n\n\n\n')
+def sec_hand(order):
+    create = ('\t\t\trender = Create_NEW(New_Item(sectors.Current));\n\t\t\tSectors[id] = render;\n'
+              '\t\t\tif (Scene) { render->Add_To_Scene(Scene); }\n')
+    if order == 'n':
+        return ('\t\tint id = sectors.Current->Get_Hash_ID();\n\t\tif (!Find_Item(render, Sectors, id)) {\n' + create +
+                '\t\t} else {\n\t\t\trender->Clear_Gates();\n\t\t}')
+    return ('\t\tint id = sectors.Current->Get_Hash_ID();\n\t\tif (Find_Item(render, Sectors, id)) {\n'
+            '\t\t\trender->Clear_Gates();\n\t\t} else {\n' + create + '\t\t}')
+INS = '\t\t} UpdateList.insert(UpdateList.end(), render);\n'
+PB = '\t\t} UpdateList.push_back(render);\n'
+GATE = '\t\tCreate_Item(render, Gates, gates.Current, Scene);\n'
+
+FORMS = {
+    'sys_n': [(SYS, sys_hand('n'))],
+    'sys_p': [(SYS, sys_hand('p'))],
+    'sec_n': [(SEC, sec_hand('n'))],
+    'sec_p': [(SEC, sec_hand('p'))],
+    'both_n': [(SYS, sys_hand('n')), (SEC, sec_hand('n'))],
+    'both_p': [(SYS, sys_hand('p')), (SEC, sec_hand('p'))],
+    'both_n_pb': [(SYS, sys_hand('n')), (SEC, sec_hand('n')), (INS, PB)],
+    'both_p_pb': [(SYS, sys_hand('p')), (SEC, sec_hand('p')), (INS, PB)],
+    'pb': [(INS, PB)],
+}

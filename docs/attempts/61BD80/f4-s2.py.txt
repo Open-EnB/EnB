@@ -1,0 +1,21 @@
+# F4 batch s2 for 0x61BD80 (base 1386). Hypothesis (tonight's lever D1): the function-wide pointer-test style spends
+# inline budget as the five dead Gadgets.size() reads did: '!= NULL' on every pointer test, the style test as a nested
+# if, the flag tests spelled out; measured as whole sets.
+import itertools
+FILE = 'app/client/ui_ship_cust.cpp'
+SYMBOL = 'StarbaseShipCustomizeInterface::Unknown_61BD80'
+ADDRESS = 0x61BD80
+NE1 = ('\t\t\tUnknown64.Remove_Gadget(Unknown300->Gadget);\n\t\t\tif (Unknown300) { delete Unknown300; }\n\t\t\tUnknown300 = NULL;\n\t\t\tbreak;\n\t\tcase 2:',
+       '\t\t\tUnknown64.Remove_Gadget(Unknown300->Gadget);\n\t\t\tif (Unknown300 != NULL) { delete Unknown300; }\n\t\t\tUnknown300 = NULL;\n\t\t\tbreak;\n\t\tcase 2:')
+NE3 = ('\t\t\tNameGadget = NULL;\n\t\t\tUnknown64.Remove_Gadget(Unknown300->Gadget);\n\t\t\tif (Unknown300) { delete Unknown300; }\n',
+       '\t\t\tNameGadget = NULL;\n\t\t\tUnknown64.Remove_Gadget(Unknown300->Gadget);\n\t\t\tif (Unknown300 != NULL) { delete Unknown300; }\n')
+NEST = ('\t\t\t\tif (style != NULL && style->SoundEnabled) {\n\t\t\t\t\tstyle->Set_Hidden(1);\n\t\t\t\t}\n',
+        '\t\t\t\tif (style != NULL) { if (style->SoundEnabled) {\n\t\t\t\t\tstyle->Set_Hidden(1);\n\t\t\t\t} }\n')
+FL = ('\tif (FontsLoaded) {\n\t\tTheFontManager->Remove', '\tif (FontsLoaded != false) {\n\t\tTheFontManager->Remove')
+SL = ('\t\t\tif (strlen(Desc.Ship_Name) != 0) {\n', '\t\t\tif (strlen(Desc.Ship_Name) > 0) {\n')
+SW = ('\t\t\tUnknown2D4 = NULL; Unknown2D8 = NULL; Unknown2DC = NULL;\n', '\t\t\tUnknown2D4 = NULL;\n\t\t\tUnknown2D8 = NULL;\n\t\t\tUnknown2DC = NULL;\n')
+H = {'ne': [NE1, NE3], 'nest': [NEST], 'fl': [FL], 'sl': [SL]}
+FORMS = {}
+for n in range(1, 5):
+    for c in itertools.combinations(sorted(H), n):
+        FORMS['_'.join(c)] = sum((H[k] for k in c), [])

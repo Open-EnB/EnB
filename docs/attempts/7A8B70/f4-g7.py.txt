@@ -1,0 +1,38 @@
+# F4 batch g7 for 0x7A8B70 on the kept candidate A = attached + linked named, plain Needs_Update block, the gate's
+# named item (39). Hypothesis: the stale loops' eax / ecx / edx naming (r8 / r17 / r18 / r20 / r21, in every form of
+# three rounds) is Remove_Stale_Items' own form: the postfix increment (here = it++), the element through a
+# reference, operator->, a while loop.
+FILE = 'app/client/galaxy_map_render.cpp'
+SYMBOL = 'GalaxyMapRendererClass::Unknown_7A8B70'
+ADDRESS = 0x7A8B70
+AT = ('\n\t\tif (!render->Attach_To_System(Systems, GalaxyMap->Unknown_7A5400(sectors.Current))) {\n',
+      '\t\tbool attached = render->Attach_To_System(Systems, GalaxyMap->Unknown_7A5400(sectors.Current));\n\t\tif (!attached) {\n')
+NU0 = '\t\t} if (!render->Needs_Update()) {\n\t\t\tcontinue;\n\t\t} UpdateList.insert(UpdateList.end(), render);\n\n'
+NU_PLAIN = (NU0, '\t\t} if (render->Needs_Update()) {\n\t\t\tUpdateList.insert(UpdateList.end(), render);\n\t\t}\n\n')
+NU = (NU0, '\t\t} bool needs = render->Needs_Update();\n\t\tif (needs) {\n\t\t\tUpdateList.insert(UpdateList.end(), render);\n\t\t}\n')
+LN0 = '\t\tif (!render->Link_Sectors(Sectors)) {\n\t\t\tRemove_Item(Gates, RefCountPtr<GalaxyMapRenderItemClass>(render));\n\t\t}\n\n'
+LN_GI = (LN0, '\t\tbool linked = render->Link_Sectors(Sectors);\n\t\tif (!linked) {\n\t\t\tRefCountPtr<GalaxyMapRenderItemClass> item(render); Remove_Item(Gates, item);\n\t\t}\n')
+HEAD = '\tfor (CONTAINER::iterator it = container.begin(); it != container.end(); ) {\n'
+RS0 = (HEAD + '\t\tRefCountPtr<GalaxyMapDataClass> data = (*it).second->Get_Data();\n\t\tif (data->Is_In_Galaxy_Map()) {\n\t\t\t++it;\n\t\t} else {\n'
+       '\t\t\tCONTAINER::iterator here = it;\n\t\t\t++it;\n\t\t\t(*here).second->Release_Item();\n\t\t\tcontainer.erase(here);\n\t\t}\n')
+def rs(body, head=HEAD):
+    return (RS0, head + body)
+POST = rs('\t\tRefCountPtr<GalaxyMapDataClass> data = (*it).second->Get_Data();\n\t\tif (data->Is_In_Galaxy_Map()) {\n\t\t\t++it;\n\t\t} else {\n'
+          '\t\t\tCONTAINER::iterator here = it++;\n\n\t\t\t(*here).second->Release_Item();\n\t\t\tcontainer.erase(here);\n\t\t}\n')
+POST2 = rs('\t\tRefCountPtr<GalaxyMapDataClass> data = (*it).second->Get_Data();\n\t\tif (data->Is_In_Galaxy_Map()) {\n\t\t\tit++;\n\t\t} else {\n'
+           '\t\t\tCONTAINER::iterator here = it++;\n\n\t\t\t(*here).second->Release_Item();\n\t\t\tcontainer.erase(here);\n\t\t}\n')
+ARROW = rs('\t\tRefCountPtr<GalaxyMapDataClass> data = it->second->Get_Data();\n\t\tif (data->Is_In_Galaxy_Map()) {\n\t\t\t++it;\n\t\t} else {\n'
+           '\t\t\tCONTAINER::iterator here = it;\n\t\t\t++it;\n\t\t\there->second->Release_Item();\n\t\t\tcontainer.erase(here);\n\t\t}\n')
+REF = rs('\t\tCONTAINER::value_type &entry = *it;\n\t\tRefCountPtr<GalaxyMapDataClass> data = entry.second->Get_Data();\n\t\tif (data->Is_In_Galaxy_Map()) {\n\t\t\t++it;\n\t\t} else {\n'
+         '\t\t\tCONTAINER::iterator here = it;\n\t\t\t++it;\n\t\t\tentry.second->Release_Item();\n\t\t\tcontainer.erase(here);\n\t\t}\n\n'[:-1])
+WHILE = rs('\t\tRefCountPtr<GalaxyMapDataClass> data = (*it).second->Get_Data();\n\t\tif (data->Is_In_Galaxy_Map()) {\n\t\t\t++it;\n\t\t} else {\n'
+           '\t\t\tCONTAINER::iterator here = it;\n\t\t\t++it;\n\t\t\t(*here).second->Release_Item();\n\t\t\tcontainer.erase(here);\n\t\t}\n',
+           '\tCONTAINER::iterator it = container.begin(); while (it != container.end()) {\n')
+DIRECT = rs('\t\tRefCountPtr<GalaxyMapDataClass> data = (*it).second->Get_Data();\n\t\tif (data->GalaxyMapID != GalaxyMapDataClass::NOT_IN_GALAXY_MAP) {\n\t\t\t++it;\n\t\t} else {\n'
+            '\t\t\tCONTAINER::iterator here = it;\n\t\t\t++it;\n\t\t\t(*here).second->Release_Item();\n\t\t\tcontainer.erase(here);\n\t\t}\n')
+A = [AT, NU_PLAIN, LN_GI]
+B = [AT, NU, LN_GI]
+FORMS = {'A': A, 'B': B}
+for n, f in (('post', POST), ('post2', POST2), ('arrow', ARROW), ('while', WHILE), ('direct', DIRECT)):
+    FORMS['A_' + n] = A + [f]
+    FORMS['B_' + n] = B + [f]

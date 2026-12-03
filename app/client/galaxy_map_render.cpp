@@ -820,7 +820,7 @@ bool GalaxyMapRendererClass::Get_Home_Bounds(SphereClass &sphere)
 	return(false);
 }
 
-// NOT EXACT: masked residue 303 rows (frame 0x64, the client 0x60): the iterator loops are for loops (the system render released before Next), the sector remove branch continues (its render released inline), the update test continues when the render needs none, the insert converts render (0x7AF200 out of line); 7 dead member sums at the end gave the client's budget state (residue 36, 0 in ebp, this in ebx) and were removed (D302, C5: they held no pair); left: the source's real top-level spend the client has before the sector insert (see attempts.csv)
+// NOT EXACT: masked residue 39 rows (frame 0x64, the client 0x60), no dead code: the iterator loops are for loops (the system render released before Next), the sector remove branch continues, the Attach_To_System result is a named bool (one named result gives the budget the 7 dead sums gave, removed under D302), the gate's item a named local; left: the insert's converting constructor (inline in the client, 0x7A9078) and the sector render's release at the continue (0x7A9054), the stale loops' eax / ecx / edx naming (see attempts.csv)
 
 
 
@@ -891,13 +891,13 @@ void GalaxyMapRendererClass::Unknown_7A8B70()
 
 
 
-
-		if (!render->Attach_To_System(Systems, GalaxyMap->Unknown_7A5400(sectors.Current))) {
+		bool attached = render->Attach_To_System(Systems, GalaxyMap->Unknown_7A5400(sectors.Current));	// NAME 2 builder
+		if (!attached) {
 			Remove_Item(Sectors, RefCountPtr<GalaxyMapRenderItemClass>(render)); continue;
-		} if (!render->Needs_Update()) {
-			continue;
-		} UpdateList.insert(UpdateList.end(), render);
-
+		}
+		if (render->Needs_Update()) {
+			UpdateList.insert(UpdateList.end(), render);
+		}
 
 
 	}
@@ -906,9 +906,9 @@ void GalaxyMapRendererClass::Unknown_7A8B70()
 		RefCountPtr<GalaxyMapRenderGateClass> render;
 		Create_Item(render, Gates, gates.Current, Scene);
 		if (!render->Link_Sectors(Sectors)) {
-			Remove_Item(Gates, RefCountPtr<GalaxyMapRenderItemClass>(render));
+			RefCountPtr<GalaxyMapRenderItemClass> item(render);	// NAME 2 builder
+			Remove_Item(Gates, item);
 		}
-
 	}
 	Unknown_7A9500();
 }
@@ -2026,6 +2026,12 @@ const RefCountPtr<GalaxyMapRenderSectorClass> &GalaxyMapRenderGateClass::Get_Nea
 **	0x7B14A0 / 0x7B0D70, New_Item and operator[] stay calls, one level deeper), the found branch through
 **	the uncalled members 0x7AA8C0 / 0x7ABFE0 (their clear stays a call), the remove branch first;
 **	Create_Item calls New_Item; Find_Item tests it != end() first (the client's one return-false tail).
+**	0x7A8B70 without dead code (F4, run 2026-12-03-night; residue 303 -> 39): the sector loop's Attach_To_System result
+**	in a named bool before its test (one named result gives the function the inline budget the seven dead sums
+**	gave: the remove branch and its item temporary inline as the client's), the gate loop's item a named local (the
+**	client leas it again after 0x7B1060), the Needs_Update block in the client's polarity. Left: the insert's
+**	converting constructor (inline in the client) and the sector render's release at the continue, the stale loops'
+**	eax / ecx / edx naming; three named results reach the client's calls but a frame of 0x68 (attempts.csv).
 **	GalaxyMapRenderMeshClass's constructor is a .cpp function: the
 **	client keeps an uncalled copy at 0x7A9B20, its derived constructors inline it.
 */
