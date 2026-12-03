@@ -10,8 +10,8 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 5 | the client names it (a string, RTTI, an assert, `__FILE__`, the thunk order) | 1571 | 661 |
 | 4 | unused | 0 | 0 |
 | 3 | two models agree, and the name follows the conventions | 6328 | 0 |
-| 2 | one namer's description of what it is or does | 6643 | 3221 |
-| 1 | does not describe: a placeholder, a filler name (untagged declarations score 1 too: declcensus.py) | 18760 | 5232 |
+| 2 | one namer's description of what it is or does | 6650 | 3221 |
+| 1 | does not describe: a placeholder, a filler name (untagged declarations score 1 too: declcensus.py) | 18758 | 5227 |
 
 ## For review (score 3 and below)
 
@@ -1551,14 +1551,17 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown_6F58B0` | `app/client/co.cpp:1192` | untagged neutral name |
 | 1 | `Unknown_6F5F60` | `app/client/co.cpp:1201` | untagged neutral name |
 | 1 | `unknown` | `app/client/co.cpp:1215` | untagged neutral name |
-| 1 | `Unknown_Find_Inner` | `app/client/co.cpp:1448` | neutral (D10) |
-| 1 | `Unknown_Read_Changed_2L` | `app/client/co.cpp:1451` | neutral (D10) |
+| 1 | `Unknown_Find_Inner` | `app/client/co.cpp:1448` | neutral: an invented layer over the find (D10) |
+| 1 | `Unknown_Read_Changed_2L` | `app/client/co.cpp:1451` | neutral: an invented layer, o the object (D10) |
+| 1 | `o` | `app/client/co.cpp:1451` | neutral: parameter of Unknown_Read_Changed_2L |
 | 1 | `r` | `app/client/co.cpp:1452` | neutral: parameter of r |
 | 1 | `t` | `app/client/co.cpp:1452` | neutral: parameter of r |
-| 1 | `Unknown_Check_Global_2L` | `app/client/co.cpp:1454` | neutral (D10) |
+| 1 | `Unknown_Check_Global_2L` | `app/client/co.cpp:1454` | neutral: an invented layer, o the object (D10) |
+| 1 | `o` | `app/client/co.cpp:1454` | neutral: parameter of Unknown_Check_Global_2L |
 | 1 | `r` | `app/client/co.cpp:1455` | neutral: parameter of r |
 | 1 | `t` | `app/client/co.cpp:1455` | neutral: parameter of r |
-| 1 | `Unknown_Find_Valid_2L` | `app/client/co.cpp:1457` | neutral (D10) |
+| 1 | `Unknown_Find_Valid_2L` | `app/client/co.cpp:1457` | neutral: an invented layer, o the object (D10) |
+| 1 | `o` | `app/client/co.cpp:1457` | neutral: parameter of Unknown_Find_Valid_2L |
 | 1 | `r` | `app/client/co.cpp:1458` | neutral: parameter of r |
 | 1 | `t` | `app/client/co.cpp:1458` | neutral: parameter of r |
 | 1 | `Unknown_74D990` | `app/client/co.cpp:1484` | untagged neutral name |
@@ -1586,17 +1589,12 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `i` | `app/client/co.cpp:1829` | neutral: parameter of for |
 | 1 | `Unknown_7633E0` | `app/client/co.cpp:1859` | untagged neutral name |
 | 1 | `Unknown_6FD7A0` | `app/client/co.cpp:1891` | untagged neutral name |
-| 1 | `Unknown_Find_Engine_Changed` | `app/client/co.cpp:1936` | neutral: neutral (D10) |
-| 1 | `o` | `app/client/co.cpp:1936` | neutral: parameter of Unknown_Find_Engine_Changed |
-| 1 | `f` | `app/client/co.cpp:1936` | neutral: parameter of Unknown_Find_Engine_Changed |
-| 1 | `n` | `app/client/co.cpp:1936` | neutral: parameter of Unknown_Find_Engine_Changed |
-| 1 | `t` | `app/client/co.cpp:1936` | neutral: parameter of Unknown_Find_Engine_Changed |
-| 1 | `Unknown_Find_Engine_Changed_2L` | `app/client/co.cpp:1937` | neutral (D10) |
-| 1 | `Unknown_Find_Engine_Valid` | `app/client/co.cpp:1938` | neutral: neutral (D10) |
-| 1 | `o` | `app/client/co.cpp:1938` | neutral: parameter of Unknown_Find_Engine_Valid |
-| 1 | `f` | `app/client/co.cpp:1938` | neutral: parameter of Unknown_Find_Engine_Valid |
-| 1 | `n` | `app/client/co.cpp:1938` | neutral: parameter of Unknown_Find_Engine_Valid |
-| 1 | `t` | `app/client/co.cpp:1938` | neutral: parameter of Unknown_Find_Engine_Valid |
+| 1 | `t` | `app/client/co.cpp:1949` | neutral: t the changed EngineTrailType field, n its name (fillers) |
+| 1 | `t` | `app/client/co.cpp:1949` | neutral: parameter of t |
+| 1 | `n` | `app/client/co.cpp:1949` | neutral: parameter of t |
+| 1 | `t` | `app/client/co.cpp:1995` | neutral: t the set EngineThrustState field, n its name (fillers) |
+| 1 | `t` | `app/client/co.cpp:1995` | neutral: parameter of t |
+| 1 | `n` | `app/client/co.cpp:1995` | neutral: parameter of t |
 | 1 | `Unknown_7E7A70` | `app/client/co.cpp:2003` | untagged neutral name |
 | 1 | `Unknown_79B690` | `app/client/co.cpp:2005` | untagged neutral name |
 | 1 | `damage` | `app/client/co.cpp:2114` | what it is |
@@ -19319,8 +19317,14 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `Old` | `app/client/client_object_events.h:19` | what it holds |
 | 2 | `New` | `app/client/client_object_events.h:20` | what it holds |
 | 2 | `co.cpp` | `app/client/co.cpp:841` | the class id the handlers test |
+| 2 | `root` | `app/client/co.cpp:1448` | builder: parameter of Unknown_Find_Inner |
+| 2 | `name` | `app/client/co.cpp:1448` | builder: parameter of Unknown_Find_Inner |
+| 2 | `name` | `app/client/co.cpp:1451` | builder: parameter of Unknown_Read_Changed_2L |
+| 2 | `out` | `app/client/co.cpp:1451` | builder: parameter of Unknown_Read_Changed_2L |
 | 2 | `r` | `app/client/co.cpp:1452` | builder |
+| 2 | `name` | `app/client/co.cpp:1454` | builder: parameter of Unknown_Check_Global_2L |
 | 2 | `r` | `app/client/co.cpp:1455` | builder |
+| 2 | `name` | `app/client/co.cpp:1457` | builder: parameter of Unknown_Find_Valid_2L |
 | 2 | `r` | `app/client/co.cpp:1458` | builder |
 | 2 | `stats` | `app/client/co.cpp:1517` | builder |
 | 2 | `stats_name` | `app/client/co.cpp:1518` | builder |
@@ -19339,6 +19343,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `points` | `app/client/co.cpp:2149` | builder: parameter of points |
 | 2 | `max` | `app/client/co.cpp:2151` | builder: the maximum hit points field |
 | 2 | `max` | `app/client/co.cpp:2151` | builder: parameter of max |
+| 2 | `client` | `app/client/co.cpp:2283` | builder: the object's client |
 | 2 | `root` | `app/client/co.cpp:2323` | builder: parameter of Unknown_Valid_F |
 | 2 | `name` | `app/client/co.cpp:2323` | builder: parameter of Unknown_Valid_F |
 | 2 | `guild` | `app/client/co.cpp:2469` | builder: the ship's guild name |
