@@ -47,7 +47,7 @@ public:
 };
 
 // KVEncoderClass, the argument of DeltaItem's slot 0, is kv_encoder.h's: this header does not reach <string>
-// (the client's objects of unknown_root, encode, unknown_changes, lookup, policy and delta_visitor have no
+// (the client's objects of auxdata, encode, unknown_changes, lookup, policy and delta_visitor have no
 // ctype<unsigned short> initialiser).
 
 // The base DeltaItem's constructor stores first (vtable 0xAEADC8: one slot, _purecall).
@@ -136,7 +136,7 @@ public:
 	void Add(DeltaItem *child);														// 0x4A5670  // NAME 2 builder [child 2]: describes what it does
 	LookupClass *Get_Lookup();															// 0x4A5510  // NAME 3 agree qwen+sonnet: after the asserts' Lookup
 	// 0x4A3FA0: one byte picks the decoder (0 the record form, else the tree form, encode.cpp).
-	// Defined in the root's object 0x4A3B40-0x4A4780 (unknown_root.cpp, UnknownRootClass's, derived
+	// Defined in the root's object 0x4A3B40-0x4A4780 (auxdata.cpp, AuxDataClass's, derived
 	// from this one); which class the client declared it in isn't known
 	bool Decode(LinearBuffer &buf, const DurationClass &base);  // NAME 3 agree qwen+sonnet: describes what it does
 	unsigned int Get_Size() const { return Children.size(); }	// the client's FAIL_IF texts 0xB784AC, 0xB95290 (on item arrays)

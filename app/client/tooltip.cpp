@@ -17,7 +17,7 @@
 #include "..\packets\pkgadget.h"
 #include "..\shared\g_assert.h"
 #include "aabox.h"
-#include "..\shared\auxdata\unknown_root.h"	// Get_Milliseconds
+#include "..\shared\auxdata\auxdata.h"	// Get_Milliseconds
 #include "..\input\input.h"	// Unknown_42EC60
 
 

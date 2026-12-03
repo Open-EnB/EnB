@@ -3,10 +3,10 @@
 **	Original location: e:\build\beta\G\app\shared\auxdata\auxdata.h (the client's assert string
 **	'..\shared/auxdata/auxdata.h', G_ASSERT 't' on line 155: D25, D41).
 **
-**	The aux-data lookup the client inlines in its callers (84 of them, co.cpp's 0x6F58B0, 0x6F5E40,
+**	The aux-data root AuxDataClass (auxdata.cpp's object 0x4A3B40-0x4A4780; the class's name by the thunk order) and
+**	the aux-data lookup the client inlines in its callers (186 sites, co.cpp's 0x6F58B0, 0x6F5E40,
 **	0x6F5ED0, ...): the root's Lookup finds the named field, the field's per-class global at +0x04
-**	tests its type (the bool field's 0xC416AC) and the assert catches a mismatch. The client doesn't
-**	name the helper (D24).
+**	tests its type (the bool field's 0xC416AC) and the assert catches a mismatch. The helper's name is ours (D24).
 */
 
 
@@ -25,46 +25,46 @@
 #include "rtti.h"
 #include "delta_money.h"	// the money field's whole-class specialisation before any use (else its users instantiate the primary template: a second global)
 
+class LinearBuffer;
+class PolicyClass;
+class PolicyStateClass;
+class DeltaChangeTableClass;
 
+// vtable 0xAEAB88 (DeltaContainer's 0xAEABE4 with its own destructor), size 0xA0
+// NAME 5 thunk A: binary.md 5.11 (??0 6310 in 6310-6315, ??_G 14896 in 14889-14901, ??_E 3 in 1-7); was UnknownRootClass. The root of every aux-data tree (vtable 0xAEAB88)
+class AuxDataClass : public DeltaContainer
+{
+public:
+	AuxDataClass(int unknown, const char *name);		// 0x4A3BD0  // NAME 5 thunk A [unknown 1, name 2]
+	virtual ~AuxDataClass() {}							// +0x04 0x4A3D30 (deleting 0x4A3D00): inline, as every root's destructor has it (0x6FBA30 ...); only the deleting destructor and unwind funclets call the copy  // NAME 5 thunk A
 
+	// 0x4A3D50: an update of what changed since the last (UpdateCollectorClass, encode.cpp), in the
+	// record form or the tree form, whichever is smaller; 0 when there is nothing to send
+	LinearBuffer *Encode(PolicyClass *policy, DeltaChangeTableClass *changes);  // NAME 2 builder [policy 2, changes 2]: describes what it does
 
+	int Unknown9C;					// +0x9C the constructor's int (the factory's second argument)  // NAME 1 neutral: its use is not known
+};
 
+// vtable 0xAEAC40, size 0xAC: a root that sends its fields (the Player root 0x752510 derives from
+// it). Unknown_48 gives it a policy (everything INCLUDE) and a change table, and Encode_Changes
+// writes an update from them.
+// NAME 1: neutral, after AuxDataClass; it adds the encoder's side (policy, change table)
+class UnknownSendRootClass : public AuxDataClass
+{
+public:
+	UnknownSendRootClass(int unknown, const char *name);	// 0x4A3FF0 (name isn't used: the client's root is named "Hull")  // NAME 1 neutral [unknown 1, name 2]: the class's placeholder name
+	virtual ~UnknownSendRootClass();							// +0x04 0x4A4590 (deleting 0x4A4080)  // NAME 1 neutral: the class's placeholder name
+	virtual void Initialize();										// +0x48 0x4A40B0  // NAME 2 d24: override of the NAME 5 virtual
+	// 0x4A4660 (no caller in the client): sets the change table's time, rescans it when a field
+	// moved, and encodes when something changed
+	LinearBuffer *Encode_Changes(unsigned int time);  // NAME 2 builder [time 2]: describes what it does
 
+	PolicyClass *Policy;					// +0xA0  // NAME 3 agree qwen+sonnet: describes what it does
+	PolicyStateClass *PolicyState;	// +0xA4 the policy's state (0x4AF190's, 0x14 bytes)	// NAME 3 agree qwen+sonnet; was UnknownA4
+	DeltaChangeTableClass *Changes;			// +0xA8  // NAME 2: describes what it does
+};
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
+#include "unknown_root_time.h"	// Get_Milliseconds, the aux-data clock 0x4A3B40
 
 
 

@@ -70,7 +70,7 @@ public:
 class PolicyClass;
 class DeltaChangeTableClass;
 
-// What an update carries (vtable 0xAEB290, 0x30 bytes; UnknownRootClass::Unknown_Encode 0x4A3D50
+// What an update carries (vtable 0xAEB290, 0x30 bytes; AuxDataClass::Unknown_Encode 0x4A3D50
 // has the root Accept one): per field the policy's action (policy.h) and the change table's
 // counts (unknown_changes.h) give a list or none: INCLUDE sends a changed field as updated, a
 // field never sent as defaulted, a compound whose leaves all changed as a whole; EXCLUDE clears

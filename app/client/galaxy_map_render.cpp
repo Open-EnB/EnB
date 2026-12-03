@@ -21,7 +21,7 @@
 #include "..\shared\ro_funcs.h"
 
 
-#include "..\shared\auxdata\unknown_root.h"
+#include "..\shared\auxdata\auxdata.h"
 
 static int SectorNameSortLevel = 9;	// .data 0xB9E934: the sector name's sort level  // NAME 3 agree qwen+sonnet; was Unknown_B9E934: neutral (D10)
 static float Unknown_B9E93C = 1.5f;	// .data 0xB9E93C: how near a gate line picks  // NAME 1: neutral (D10)

@@ -21,7 +21,7 @@
 
 #include <stdio.h>
 #include <string.h>
-#include "..\shared\auxdata\unknown_root.h"
+#include "..\shared\auxdata\auxdata.h"
 #include "..\shared\auxdata\delta_template.h"
 #include "..\shared\auxdata\delta_string.h"
 #include "..\shared\auxdata\delta_interpolator.h"
@@ -500,7 +500,7 @@ typedef DeltaDerivedItemArrayClass<DeltaBuffClass> DeltaBuffsClass;
 
 // vtable 0xB0094C, constructor 0x6F66E0
 // NAME 2 d24: the client's root string "Ship", Westwood XxxClass (D24); structure = Net-7 AuxShipIndex / C# ShipObject (C# fields = ours (same names, same order); Net-7 Construct 58 children = ours)
-class DeltaShipClass : public UnknownRootClass
+class DeltaShipClass : public AuxDataClass
 {
 public:
 	DeltaShipClass(int unknown);
@@ -582,7 +582,7 @@ public:
 
 // vtable 0xB01610, constructor 0x6FBDA0
 // NAME 2 d24: the client's root string "Component", Westwood XxxClass (D24); structure = C# ComponentObject (C# fields = ours (same names, same order))
-class DeltaComponentClass : public UnknownRootClass
+class DeltaComponentClass : public AuxDataClass
 {
 public:
 	DeltaComponentClass(int unknown);
@@ -592,7 +592,7 @@ public:
 
 // vtable 0xB00FB0, constructor 0x6F9870
 // NAME 2 d24: the client's root string "Light", Westwood XxxClass (D24); structure = C# LightObject (C# fields = ours (same names, same order))
-class DeltaLightClass : public UnknownRootClass
+class DeltaLightClass : public AuxDataClass
 {
 public:
 	DeltaLightClass(int unknown);
@@ -620,7 +620,7 @@ public:
 
 // vtable 0xB010C0, constructor 0x6F9ED0
 // NAME 2 d24: the client's root string "Harvestable", Westwood XxxClass (D24); structure = Net-7 AuxHarvestable / C# HarvestableObject (C# fields = ours (same names, same order); Net-7 Construct 4 children = ours)
-class DeltaHarvestableClass : public UnknownRootClass
+class DeltaHarvestableClass : public AuxDataClass
 {
 public:
 	DeltaHarvestableClass(int unknown);
@@ -957,7 +957,7 @@ public:
 #if defined(AUX_ROOTS_ALL) || defined(AUX_CTORS_SHIP)
 // Ship (0x6F66E0)
 inline DeltaShipClass::DeltaShipClass(int unknown) :
-	UnknownRootClass(unknown, "Ship"),
+	AuxDataClass(unknown, "Ship"),
 	Name("Name", "Default"),
 	Owner("Owner", "Default"),
 	Title("Title", ""),
@@ -1084,12 +1084,12 @@ inline DeltaShipClass::DeltaShipClass(int unknown) :
 
 // vtable 0xB00838
 // NAME 2 d24: the client's root string "Starbase", Westwood XxxClass (D24); structure = C# StarbaseObject (C# fields = ours (same names, same order))
-class DeltaStarbaseClass : public UnknownRootClass
+class DeltaStarbaseClass : public AuxDataClass
 {
 public:
 #if defined(AUX_ROOTS_ALL) || defined(AUX_CTORS_STARBASE)
 	DeltaStarbaseClass(int unknown) :	// NAME 2 d24 [unknown 1]: the class's (the client's root string); the base's argument
-		UnknownRootClass(unknown, "Starbase"),
+		AuxDataClass(unknown, "Starbase"),
 		Name("Name", "")
 	{
 		Add(&Name);
@@ -1104,12 +1104,12 @@ public:
 
 // vtable 0xB00894
 // NAME 2 d24: the client's root string "Planet", Westwood XxxClass (D24); structure = C# PlanetObject (C# fields = ours (same names, same order))
-class DeltaPlanetClass : public UnknownRootClass
+class DeltaPlanetClass : public AuxDataClass
 {
 public:
 #if defined(AUX_ROOTS_ALL) || defined(AUX_CTORS_PLANET)
 	DeltaPlanetClass(int unknown) :	// NAME 2 d24 [unknown 1]: the class's (the client's root string); the base's argument
-		UnknownRootClass(unknown, "Planet"),
+		AuxDataClass(unknown, "Planet"),
 		Name("Name", "")
 	{
 		Add(&Name);
@@ -1124,12 +1124,12 @@ public:
 
 // vtable 0xB008F0
 // NAME 2 d24: the client's root string "Hulk", Westwood XxxClass (D24); structure = Net-7 AuxHulkIndex / C# HulkObject (C# fields = ours (same names, same order); Net-7 Construct 8 children = ours)
-class DeltaHulkClass : public UnknownRootClass
+class DeltaHulkClass : public AuxDataClass
 {
 public:
 #if defined(AUX_ROOTS_ALL) || defined(AUX_CTORS_HULK)
 	DeltaHulkClass(int unknown) :	// NAME 2 d24 [unknown 1]: the class's (the client's root string); the base's argument
-		UnknownRootClass(unknown, "Hulk"),
+		AuxDataClass(unknown, "Hulk"),
 		Name("Name", ""),
 		Owner("Owner", ""),
 		VisibleQuadrantDamagePercent("VisibleQuadrantDamagePercent", 4, 1.0f),
@@ -1174,7 +1174,7 @@ public:
 #if defined(AUX_ROOTS_ALL) || defined(AUX_CTORS_LIGHT)
 // Light (0x6F9870)
 inline DeltaLightClass::DeltaLightClass(int unknown) :
-	UnknownRootClass(unknown, "Light"),
+	AuxDataClass(unknown, "Light"),
 	Name("Name", ""),
 	Intensity("Intensity"),
 	DiffuseRGB("DiffuseRGB"),
@@ -1197,7 +1197,7 @@ inline DeltaLightClass::DeltaLightClass(int unknown) :
 #if defined(AUX_ROOTS_ALL) || defined(AUX_CTORS_DECORATION)
 // Decoration (0x6F9C30)
 inline DeltaDecorationClass::DeltaDecorationClass(int unknown) :
-	UnknownRootClass(unknown, "Decoration"),
+	AuxDataClass(unknown, "Decoration"),
 	Name("Name", ""),
 	AppearsInRadar("AppearsInRadar"),
 	RadarRange("RadarRange")
@@ -1211,12 +1211,12 @@ inline DeltaDecorationClass::DeltaDecorationClass(int unknown) :
 
 // vtable 0xB007DC
 // NAME 2 d24: the client's root string "Stargate", Westwood XxxClass (D24); structure = C# StargateObject (C# fields = ours (same names, same order))
-class DeltaStargateClass : public UnknownRootClass
+class DeltaStargateClass : public AuxDataClass
 {
 public:
 #if defined(AUX_ROOTS_ALL) || defined(AUX_CTORS_STARGATE)
 	DeltaStargateClass(int unknown) :	// NAME 2 d24 [unknown 1]: the class's (the client's root string); the base's argument
-		UnknownRootClass(unknown, "Stargate"),
+		AuxDataClass(unknown, "Stargate"),
 		Name("Name", "")
 	{
 		Add(&Name);
@@ -1232,7 +1232,7 @@ public:
 #if defined(AUX_ROOTS_ALL) || defined(AUX_CTORS_HARVESTABLE)
 // Harvestable (0x6F9ED0)
 inline DeltaHarvestableClass::DeltaHarvestableClass(int unknown) :
-	UnknownRootClass(unknown, "Harvestable"),
+	AuxDataClass(unknown, "Harvestable"),
 	Name("Name", "Harvestable"),
 	HarvestableResources("HarvestableResources", 40),
 	PercentFull("PercentFull", 1.0f),
@@ -1266,7 +1266,7 @@ KnownFormulaData::KnownFormulaData(const char *name) :
 #if defined(AUX_ROOTS_ALL) || defined(AUX_CTORS_MANU)
 // ManufacturingLab (0x6FA6F0)
 inline DeltaManufacturingLabClass::DeltaManufacturingLabClass(int unknown) :
-	UnknownRootClass(unknown, "ManufacturingLab"),
+	AuxDataClass(unknown, "ManufacturingLab"),
 	Name("Name", "Manufacturing Lab"),
 	Mode("Mode", (UnknownB013ECEnum)1),
 	Validity("Validity"),
@@ -1317,7 +1317,7 @@ inline DeltaManufacturingLabClass::DeltaManufacturingLabClass(int unknown) :
 #if defined(AUX_ROOTS_ALL) || defined(AUX_CTORS_COMPONENT)
 // Component (0x6FBDA0)
 inline DeltaComponentClass::DeltaComponentClass(int unknown) :
-	UnknownRootClass(unknown, "Component"),
+	AuxDataClass(unknown, "Component"),
 	Name("Name", "")
 {
 	Add(&Name);

@@ -215,7 +215,7 @@ public: GadgetSliderEvent();  // NAME 5 thunk probable
 };
 
 
-#include "..\shared\auxdata\unknown_root.h"
+#include "..\shared\auxdata\auxdata.h"
 #include "gadget.h"
 
 extern const int Unknown_B8D430;	// 0xB8D430 (500: the first repeat's delay, ms)  // NAME 1: neutral

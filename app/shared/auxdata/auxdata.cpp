@@ -1,6 +1,6 @@
-// Earth & Beyond client (reconstruction): the aux-data root's object, PROVISIONAL file name (M1.3).
+// Earth & Beyond client (reconstruction): the aux-data root's object (AuxDataClass).
 // Notes at the end of the file.
-// NAME 1 [unknown_root.cpp]: provisional file name: the object 0x4A3B40-0x4A4780 has no assert and no __FILE__
+// NAME 2 d24 [auxdata.cpp]: source name assumed from the client's auxdata.h and its class; the object 0x4A3B40-0x4A4780 has no assert and no __FILE__; AuxDataClass by the thunk order (binary.md 5.11: ??0AuxDataClass@@QAE@HPBD@Z bucket 6310 in slot 0x40A44D's window 6310-6315, ??_G 14896 in 14889-14901, ??_E 3 in 1-7), the file by the class and by its place right before bitset.cpp, the first of shared/auxdata's objects in the link
 #include <windows.h>
 #include <mmsystem.h>
 
@@ -19,21 +19,21 @@ unsigned int Get_Milliseconds()
 	return timeGetTime() - TicksStart;
 }
 
-#include "unknown_root.h"	// (after the clock: permstr.h's static, 0x4A3B80, follows 0x4A3B40)
+#include "auxdata.h"	// (after the clock: permstr.h's static, 0x4A3B80, follows 0x4A3B40)
 #include "encode.h"
 #include "linearbu.h"
 #include "policy.h"
 #include "unknown_changes.h"
 
-UnknownRootClass::UnknownRootClass(int unknown, const char *name) : DeltaContainer(name), Unknown9C(unknown)
+AuxDataClass::AuxDataClass(int unknown, const char *name) : DeltaContainer(name), Unknown9C(unknown)	// NAME 5 thunk A [unknown 1, name 2]
 {
 }
 
-// (the destructor 0x4A3D30 is inline in unknown_root.h)
+// (the destructor 0x4A3D30 is inline in auxdata.h)
 
 
 
-LinearBuffer *UnknownRootClass::Encode(PolicyClass *policy, DeltaChangeTableClass *changes)
+LinearBuffer *AuxDataClass::Encode(PolicyClass *policy, DeltaChangeTableClass *changes)	// NAME 2 builder [policy 2, changes 2]
 {
 	UpdateCollectorClass collector(policy, changes);
 	Accept(collector);
@@ -76,7 +76,7 @@ bool DeltaContainer::Decode(LinearBuffer &buf, const DurationClass &base)
 	return codec->Decode(this, buf, base);
 }
 
-UnknownSendRootClass::UnknownSendRootClass(int unknown, const char *) : UnknownRootClass(unknown, "Hull"), Policy(0), Changes(0)
+UnknownSendRootClass::UnknownSendRootClass(int unknown, const char *) : AuxDataClass(unknown, "Hull"), Policy(0), Changes(0)	// NAME 1 neutral [unknown 1]: the class's placeholder name
 {
 }
 
@@ -156,10 +156,10 @@ void DeltaVisitorClass::Visit_Children(DeltaContainer *delta)
 /*
 **	Reconstruction notes
 **
-**	client.exe 0x4A3B40-0x4A4780 (no assert, no __FILE__: the file name is provisional, as
-**	unknown_root.cpp; the user decides the name). Rebuilt here:
+**	client.exe 0x4A3B40-0x4A4780 (no assert, no __FILE__: the file name follows the class's, see the head;
+**	it was unknown_root.cpp until run 2026-12-03-day, AX). Rebuilt here:
 **	* Get_Milliseconds 0x4A3B40, the aux-data clock (TicksFirst 0xB72FF8, TicksStart 0xBE3A6C).
-**	* UnknownRootClass (vtable 0xAEAB88, size 0xA0): constructor 0x4A3BD0 (int, name: the int at
+**	* AuxDataClass (vtable 0xAEAB88, size 0xA0): constructor 0x4A3BD0 (int, name: the int at
 **	  +0x9C), destructor 0x4A3D30 (deleting 0x4A3D00). The 10 roots of the CREATE factory 0x6F6000
 **	  and the Player root 0x752510 derive from it (app/client/aux_roots.cpp, generated).
 **	* DeltaContainer::Decode 0x4A3FA0: the encoding byte picks the record form (0) or the tree
@@ -184,5 +184,5 @@ void DeltaVisitorClass::Visit_Children(DeltaContainer *delta)
 **	  helpers 0x4A42D0-0x4A4780 (vtables 0xAEAC9C-0xAEACD4).
 **	* The clock is defined before the includes (PS, run 2026-11-18): permstr.h's PermStringInit static (0x4A3B80,
 **	  atexit 0x4A3BB0; CRT entry 49, the object's only one) follows the clock 0x4A3B40 in the client, so the header
-**	  that brings it (unknown_root.h through delta.h and name.h) comes after it.
+**	  that brings it (auxdata.h through delta.h and name.h) comes after it.
 */
