@@ -367,7 +367,7 @@ def once(dry=False):
                     continue
                 args = [sys.executable, os.path.join(HERE, 'verify_pr.py'), str(n)] + (['--approved'] if approved else [])
                 with open(os.path.join(OUT, f'pr{n}.run.log'), 'w', encoding='utf-8', newline='\n') as f:
-                    p = subprocess.Popen(args, cwd=ROOT, stdout=f, stderr=subprocess.STDOUT)
+                    p = subprocess.Popen(args, cwd=ROOT, stdin=subprocess.DEVNULL, stdout=f, stderr=subprocess.STDOUT)
                     try:
                         rc = p.wait(timeout=VERIFY_TIMEOUT)
                     except subprocess.TimeoutExpired:
@@ -439,7 +439,9 @@ def launch(ref):
     if not os.path.exists(script):
         log(f'launch: {target[:9]} has no tools/vc6/verify_watch.py yet; nothing to do')
         return
-    subprocess.run([sys.executable, script, 'once'], cwd=VERIFIER)
+    # stdin closed: under the scheduled task's headless console an inherited stdin keeps Windows OpenSSH from exiting
+    # after the VM's command finishes, and verify.py hangs until VERIFY_TIMEOUT
+    subprocess.run([sys.executable, script, 'once'], cwd=VERIFIER, stdin=subprocess.DEVNULL)
 
 
 def task_command(minutes):
