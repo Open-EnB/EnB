@@ -10,8 +10,8 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 5 | the client names it (a string, RTTI, an assert, `__FILE__`, the thunk order) | 1572 | 661 |
 | 4 | unused | 0 | 0 |
 | 3 | two models agree, and the name follows the conventions | 6325 | 0 |
-| 2 | one namer's description of what it is or does | 6765 | 3220 |
-| 1 | does not describe: a placeholder, a filler name (untagged declarations score 1 too: declcensus.py) | 18755 | 5223 |
+| 2 | one namer's description of what it is or does | 6773 | 3220 |
+| 1 | does not describe: a placeholder, a filler name (untagged declarations score 1 too: declcensus.py) | 18755 | 5222 |
 
 ## For review (score 3 and below)
 
@@ -813,7 +813,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown0C` | `app/client/camctrl_land.h:41` | untagged neutral name |
 | 1 | `Unknown10` | `app/client/camctrl_land.h:42` | untagged neutral name |
 | 1 | `Unknown14` | `app/client/camctrl_land.h:43` | untagged neutral name |
-| 1 | `Unknown_Rotate` | `app/client/camctrl_pland.cpp:22` | 794D5E..E8A inline rotation, matching dock helper |
+| 1 | `Unknown_Rotate` | `app/client/camctrl_pland.cpp:22` | neutral: 794D5E..E8A inline rotation, matching dock helper |
 | 1 | `Unknown_B9E3B0` | `app/client/camctrl_pland.cpp:24` | neutral (D10): 0x794A90's section id |
 | 1 | `Unknown0C` | `app/client/camctrl_pland.cpp:29` | untagged neutral name |
 | 1 | `Unknown10` | `app/client/camctrl_pland.cpp:30` | untagged neutral name |
@@ -19045,6 +19045,10 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `name` | `app/client/avatar_file.h:46` | builder: parameter of Save_Avatar |
 | 2 | `Make_Folder` | `app/client/avatar_file.h:55` | what it does |
 | 2 | `npc_id` | `app/client/avatar_pip.cpp:216` | builder: the 'PIPAvatarID' field |
+| 2 | `pos` | `app/client/avatar_pip.cpp:261` | builder: the camera's position |
+| 2 | `delta` | `app/client/avatar_pip.cpp:262` | builder: from the target to the camera, its length |
+| 2 | `delta` | `app/client/avatar_pip.cpp:262` | builder: parameter of delta |
+| 2 | `dist` | `app/client/avatar_pip.cpp:262` | builder: parameter of delta |
 | 2 | `avatar_pip.h` | `app/client/avatar_pip.h:18` | d24: header name assumed from the client's avatar_pip.cpp |
 | 2 | `sclient` | `app/client/avatar_pip.h:42` | builder: parameter of Initialize |
 | 2 | `vp` | `app/client/avatar_pip.h:42` | builder: parameter of Initialize |
@@ -19107,6 +19111,8 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `value` | `app/client/camctrl_land.h:22` | builder: parameter of Set_Unknown38 |
 | 2 | `Set_Axis` | `app/client/camctrl_land.h:24` | builder: what it sets, after the member |
 | 2 | `axis` | `app/client/camctrl_land.h:24` | builder: parameter of Set_Axis |
+| 2 | `tm` | `app/client/camctrl_pland.cpp:22` | builder: parameter of Unknown_Rotate |
+| 2 | `v` | `app/client/camctrl_pland.cpp:22` | builder: parameter of Unknown_Rotate |
 | 2 | `camctrl_pland.h` | `app/client/camctrl_pland.h:3` | d24: header name from camctrl_pland.cpp (D24) |
 | 2 | `camctrl_rescue.h` | `app/client/camctrl_rescue.h:3` | d24: header name from camctrl_rescue.cpp (D24) |
 | 2 | `Start` | `app/client/camctrl_rescue.h:16` | d24: override of the NAME 5 virtual |
@@ -19119,6 +19125,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `camctrl_stargate.h` | `app/client/camctrl_stargate.h:3` | d24: header name from camctrl_stargate.cpp (D24) |
 | 2 | `i` | `app/client/camctrl_takeoff.cpp:226` | builder: the count of casts tried |
 | 2 | `top` | `app/client/camctrl_takeoff.cpp:228` | builder: the climb's top, read through its address as the client's edi |
+| 2 | `i` | `app/client/camctrl_takeoff.cpp:231` | builder: the random pitch, degrees to radians |
 | 2 | `offset` | `app/client/camctrl_takeoff.cpp:238` | builder: the sweep from the climb to the cast end |
 | 2 | `model_box` | `app/client/camctrl_takeoff.cpp:241` | 0x796b98 |
 | 2 | `local_box` | `app/client/camctrl_takeoff.cpp:242` | identity basis and model box, 0x796bd8 |
@@ -19430,6 +19437,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `filename` | `app/client/co_player_relationship.h:51` | builder: parameter of Unknown_70A7E0 |
 | 2 | `object` | `app/client/co_player_relationship.h:53` | builder: parameter of Unknown_70B3D0 |
 | 2 | `owner` | `app/client/co_subtypes.cpp:40` | builder |
+| 2 | `dir` | `app/client/co_subtypes.cpp:82` | builder: the unit direction to the target in the bone's frame |
 | 2 | `Bone` | `app/client/co_subtypes.h:84` | what it holds |
 | 2 | `control_key_list.h` | `app/client/control_key_list.h:17` | d24: header name assumed from control_key_list.cpp (PROVISIONAL) |
 | 2 | `Add` | `app/client/control_key_list.h:33` | describes what it does |

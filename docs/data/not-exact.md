@@ -7,15 +7,13 @@ comment. The function is the next signature after a comment at column 0, otherwi
 above the line (best effort: check the line). Regenerate with `python tools/re/notexact.py`;
 edit the comments in the code, not this file.
 
-197 entries in 111 files.
+195 entries in 109 files.
 
 | File:line | Function | Form | Comment |
 |---|---|---|---|
 | `app/audio/sectorsound.cpp:56` | `SectorSoundClass::Load_INI` | marker | NOT EXACT: register-only (explain.py, same length, 0.76): the frame is the client's since num_channels == 0 returns (D252); the client loads 'this' for Load_Section before the pushes and &ini into eax |
-| `app/client/avatar_pip.cpp:198` | `AvatarPipClass::Update_Avatar` | marker | NOT EXACT: order (4 masked rows): the client pushes the light's Set_Transform argument before the last translation store; pos is a dead copy here (without it the distance's squares sum in another order) |
 | `app/client/bridge_int.cpp:534` | `BridgeInterface::Play_Animation` | marker | NOT EXACT: shape (explain.py): the same instructions in another block order (the client's numbered code follows 'get_hit' and runs into the call, 'use_controls' jumps back to it; the goto is the nearest form, not the client's) 0x53CD60 |
-| `app/client/camctrl_pland.cpp:115` | `PLandCameraControllerClass::Unknown_794A90` | marker | NOT EXACT: order-only: one moved copy (rotated.Z reaches tangent1 two rows late, 0x794E8E); every call, literal, register and member offset is the client's; functional |
-| `app/client/camctrl_takeoff.cpp:210` | `TakeoffCameraControllerClass::Unknown_796920` | marker | NOT EXACT: order-only: scheduling in the retry's body (a push and a load a few rows off at 0x796B58, 0x796CBF, 0x796DC4, 0x796E77); every call, literal, register and member offset is the client's; functional |
+| `app/client/camctrl_takeoff.cpp:210` | `TakeoffCameraControllerClass::Unknown_796920` | marker | NOT EXACT: order-only (masked 0, raw 4): the retry body is the client's since the pitch's random product carries a (float) cast (one more instruction before VC6's scheduler pieces); left: the tail's lookat * Vector3(0, c, s) row 0 takes the c term first, the client the s term (0x797020); functional |
 | `app/client/camctrl_tractor.cpp:73` | `TractorCameraControllerClass::Update_Phase` | marker | NOT EXACT: the register choice (edx / ebp for 3) and the duplicated !ship test differ; functional |
 | `app/client/cammod_chase.cpp:145` | `ChaseCameraModuleClass::Unknown_79BFC0` | marker | NOT EXACT: 0.99, the inlining is the client's; left: the client negates dir.Y before it copies the translation (the copy's X in memory, -dir.Y on the x87) |
 | `app/client/cammod_chase.h:30` | `?` | marker | NOT EXACT 0x79BFC0 // NAME 1 neutral [des_quat 2, des_pos 2, obj 2]: the parameters after its FAIL_IFs; what the function is for is not settled |
