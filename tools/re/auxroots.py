@@ -127,6 +127,16 @@ ARRAY_VALUES = {'VisibleQuadrantDamagePercent': '1.0f'}
 # the equipped item's effect's Validity 0x100 (0x70245B, in the Equipped array 0x702240).
 LEAF_VALUES = {(0xB01790, 'Validity'): 0x100}
 INLINE_ROOT_VT = {'Planet': 0xB00894, 'Stargate': 0xB007DC, 'Starbase': 0xB00838}   # built in the factory
+# The factory's in-class roots (their constructors inline in the factory 0x6F6000): vtable, the client's destructor
+# (??_G). VC6 emits the pending inline copies in definition order (the note at SEND_HEADER_ROOTS), and the client's
+# co emits these destructors among the out-of-line roots' groups: Starbase 0x6F93F0, Planet 0x6F94A0, Hulk 0x6F9550
+# after Ship's (0x6F66E0-0x6F8D30) and before Light 0x6F9870, Stargate 0x6F9E20 after Decoration 0x6F9C30 and before
+# Harvestable 0x6F9ED0; and its vtables of the Hulk's arrays (DeltaArrayClass<ProjectedDecalClass> 0xB00BC4, <float>
+# 0xB00C20, DeltaItemArrayClass<DeltaItemClass> 0xB00F54) in Ship's member order, not after Hulk's (0xB008F0).
+# So the classes follow the constructor before their destructor's address (PH2, run 2026-12-03-night: co's object
+# then emits all of these in the client's order; co 0x6FD310 exact at the pad of the day).
+INCLASS_ROOT_DTOR = {'Hulk': (0xB008F0, 0x6F9550), 'Planet': (0xB00894, 0x6F94A0),
+                     'Starbase': (0xB00838, 0x6F93F0), 'Stargate': (0xB007DC, 0x6F9E20)}
 
 LEAF = {
     0xAEB0E4: ('DeltaString', None),
@@ -751,7 +761,7 @@ class Gen:
                      f'\t\t\t{ecls} *item = new {ecls}(item_name' + (', ""' if ecls == 'DeltaString' else '') + ');',
                      '\t\t\tif (item == 0) {', '\t\t\t\tG_ASSERT(item);', '\t\t\t\tbreak;', '\t\t\t}']
             if el.get('mask') is not None:
-                lines.append(f'\t\t\titem->Unknown80 = 0x{el["mask"]:X};')
+                lines.append(f'\t\t\titem->EncoderMask = 0x{el["mask"]:X};')
             lines += ['\t\t\tAdd(item);', '\t\t}', '\t}', '};']
             self.decl[vt] = '\n'.join(lines)
             self.order.append(vt)
@@ -788,7 +798,8 @@ class Gen:
                 ctor_args += ', MoneyType(0)'
             elif cls == 'DeltaTemplateClass<DurationClass>':
                 # the client passes a zeroed time (two zero stores into the temporary, 0x707430)
-                ctor_args += ', 0'
+                # (Buff's BuffRemovalTime as an explicit DurationClass(0): #426's form, 5b8e3ed59, +1 pair)
+                ctor_args += ', DurationClass(0)' if f['name'] == 'BuffRemovalTime' else ', 0'
             mask = f.get('mask', f.get('rmask'))
             if fa == base_alloc and fo > base_off:
                 m = ident(f['name'])
@@ -806,12 +817,12 @@ class Gen:
                 if ref.startswith('&') and 'mask' not in f:
                     # a mask from a register: the client stores it after the last Add (Hulk 0x6F6000)
                     body.append(f'\tAdd({ref});')
-                    late.append(f'\t{ref[1:]}.Unknown80 = 0x{mask:X};')
+                    late.append(f'\t{ref[1:]}.EncoderMask = 0x{mask:X};')
                 elif ref.startswith('&'):
                     body.append(f'\tAdd({ref});')
-                    body.append(f'\t{ref[1:]}.Unknown80 = 0x{mask:X};')
+                    body.append(f'\t{ref[1:]}.EncoderMask = 0x{mask:X};')
                 else:
-                    body.append(f'\t{{ DeltaItem *field = {ref}; Add(field); field->Unknown80 = 0x{mask:X}; }}')
+                    body.append(f'\t{{ DeltaItem *field = {ref}; Add(field); field->EncoderMask = 0x{mask:X}; }}')
         body += late
         self.layout[vt] = (name, [(off, m) for off, _, m, _ in members])
         for off, count in self.pads.get(vt, []):
@@ -1303,7 +1314,7 @@ void DeltaShipClass::Add(int narrow, DeltaItem *child)  // NAME 2 builder [narro
 {
 	DeltaContainer::Add(child); child->DeltaItem::As_Delta();	// the dead read spends inline budget as the client's (D272): Ship inlines four narrow Adds (Name-Rank), calls the rest
 	if (narrow == 1) {
-		child->Unknown80 = 0xCF;
+		child->EncoderMask = 0xCF;
 	}
 }'''
 
@@ -1386,6 +1397,56 @@ def family_body(out_dir, header, body):
         with open(path, 'w', encoding='latin-1', newline='\n') as f:
             f.write(new)
         print(f'auxroots: {header}: {first} rewritten')
+
+
+def place_inclass_roots(h):
+    """aux_roots.h with the factory's in-class roots (INCLASS_ROOT_DTOR) moved among the out-of-class roots'
+    constructors by the address of their destructor (line count kept, the factory's comment before the first
+    constructor): VC6 emits the pending inline copies in definition order (the note at SEND_HEADER_ROOTS)."""
+    lines = h.split('\n')
+    blocks = {}
+    for name, (vt, _) in INCLASS_ROOT_DTOR.items():
+        i = lines.index(f'// vtable {vt:#X}'.replace('0X', '0x'))
+        j = lines.index('};', i) + 1
+        while j < len(lines) and lines[j] == '':
+            j += 1
+        blocks[name] = (INCLASS_ROOT_DTOR[name][1], i, j)
+        # the moved lines' declarations tagged (declcensus): the constructor as its class (the root string),
+        # the fields by the aux tree's names the constructor passes
+        for k in range(i, j):
+            x = lines[k]
+            if 'NAME' in x:
+                continue
+            if re.match(r'\t\w+\(int unknown\)( :|;)$', x):
+                lines[k] = x + "\t// NAME 2 d24 [unknown 1]: the class's (the client's root string); the base's argument"
+            elif re.match(r'\t[\w<>, ]+ \w+;\t// \+0x[0-9A-F]+$', x):
+                lines[k] = x + "  // NAME 5 string: the aux tree's field name"
+    for name, addr in ROOT_CTOR.items():
+        mark = f'// {name} (0x{addr:X})'
+        at = [k for k, x in enumerate(lines) if x.startswith(mark)]
+        if not at:
+            continue
+        i = at[0] - 1
+        assert lines[i].startswith('#if defined('), (name, lines[i])
+        j = lines.index('#endif', i) + 1
+        while j < len(lines) and lines[j] == '':
+            j += 1
+        blocks[name] = (addr, i, j)
+    lo = min(b[1] for b in blocks.values())
+    hi = max(b[2] for b in blocks.values())
+    covered = set()
+    for _, i, j in blocks.values():
+        covered.update(range(i, j))
+    loose = [lines[k] for k in range(lo, hi) if k not in covered]
+    out = []
+    for name, (addr, i, j) in sorted(blocks.items(), key=lambda kv: kv[1][0]):
+        if name in ROOT_CTOR and loose is not None:
+            out += loose
+            loose = None
+        out += lines[i:j]
+    new = lines[:lo] + out + lines[hi:]
+    assert len(new) == len(lines)
+    return '\n'.join(new)
 
 
 def generate(doc, out_dir):
@@ -1502,6 +1563,7 @@ def generate(doc, out_dir):
         a, b = (f'#include "{x}"' for x in SPLIT_SWAP)
         assert h.count(a) == 1 and h.count(b) == 1
         h = h.replace(a, '\0').replace(b, a).replace('\0', b)
+    h = place_inclass_roots(h)
     hull_types = g.type_decls(only=send_types)
     hull_classes = '\n\n'.join(g.decl[vt] for vt in g.order if vt in send_vts)
     hull_block = family_gate(hull_types + '\n\n' + hull_classes)

@@ -938,115 +938,6 @@ public:
 
 
 
-// vtable 0xB008F0
-// NAME 2 d24: the client's root string "Hulk", Westwood XxxClass (D24); structure = Net-7 AuxHulkIndex / C# HulkObject (C# fields = ours (same names, same order); Net-7 Construct 8 children = ours)
-class DeltaHulkClass : public UnknownRootClass
-{
-public:
-#if defined(AUX_ROOTS_ALL) || defined(AUX_CTORS_HULK)
-	DeltaHulkClass(int unknown) :
-		UnknownRootClass(unknown, "Hulk"),
-		Name("Name", ""),
-		Owner("Owner", ""),
-		VisibleQuadrantDamagePercent("VisibleQuadrantDamagePercent", 4, 1.0f),
-		DamageSpot("DamageSpot", 15),
-		DamageLine("DamageLine", 10),
-		DamageBlotch("DamageBlotch", 5),
-		Unknown420(0),
-		Unknown424(0),
-		Unknown428(0),
-		Equipped("Equipped", 20),
-		Cargo("Cargo", 40)
-	{
-		Add(&Name);
-		Add(&Owner);
-		Add(&VisibleQuadrantDamagePercent);
-		Add(&DamageSpot);
-		Add(&DamageLine);
-		Add(&DamageBlotch);
-		Add(&Equipped);
-		Add(&Cargo);
-		Equipped.EncoderMask = 0xCF;
-		Cargo.EncoderMask = 0xCF;
-		DeltaContainer::Initialize();
-	}
-#else
-	DeltaHulkClass(int unknown);
-#endif
-
-	DeltaString Name;	// +0xA0  // NAME 5 string: the aux tree's field name
-	DeltaString Owner;	// +0x128  // NAME 5 string: the aux tree's field name
-	DeltaArrayClass<float> VisibleQuadrantDamagePercent;	// +0x1B0
-	DeltaArrayClass<ProjectedDecalClass> DamageSpot;	// +0x24C
-	DeltaArrayClass<ProjectedDecalClass> DamageLine;	// +0x2E8
-	DeltaArrayClass<ProjectedDecalClass> DamageBlotch;	// +0x384
-	int Unknown420;	// +0x420  // NAME 1: neutral (D10): a member, not a field of the tree
-	int Unknown424;	// +0x424  // NAME 1: neutral (D10): a member, not a field of the tree
-	int Unknown428;	// +0x428  // NAME 1: neutral (D10): a member, not a field of the tree
-	DeltaItemArrayClass<DeltaItemClass> Equipped;	// +0x42C
-	DeltaItemArrayClass<DeltaItemClass> Cargo;	// +0x4C8
-};
-
-// vtable 0xB00894
-// NAME 2 d24: the client's root string "Planet", Westwood XxxClass (D24); structure = C# PlanetObject (C# fields = ours (same names, same order))
-class DeltaPlanetClass : public UnknownRootClass
-{
-public:
-#if defined(AUX_ROOTS_ALL) || defined(AUX_CTORS_PLANET)
-	DeltaPlanetClass(int unknown) :
-		UnknownRootClass(unknown, "Planet"),
-		Name("Name", "")
-	{
-		Add(&Name);
-		DeltaContainer::Initialize();
-	}
-#else
-	DeltaPlanetClass(int unknown);
-#endif
-
-	DeltaString Name;	// +0xA0  // NAME 5 string: the aux tree's field name
-};
-
-// vtable 0xB00838
-// NAME 2 d24: the client's root string "Starbase", Westwood XxxClass (D24); structure = C# StarbaseObject (C# fields = ours (same names, same order))
-class DeltaStarbaseClass : public UnknownRootClass
-{
-public:
-#if defined(AUX_ROOTS_ALL) || defined(AUX_CTORS_STARBASE)
-	DeltaStarbaseClass(int unknown) :
-		UnknownRootClass(unknown, "Starbase"),
-		Name("Name", "")
-	{
-		Add(&Name);
-		DeltaContainer::Initialize();
-	}
-#else
-	DeltaStarbaseClass(int unknown);
-#endif
-
-	DeltaString Name;	// +0xA0  // NAME 5 string: the aux tree's field name
-};
-
-// vtable 0xB007DC
-// NAME 2 d24: the client's root string "Stargate", Westwood XxxClass (D24); structure = C# StargateObject (C# fields = ours (same names, same order))
-class DeltaStargateClass : public UnknownRootClass
-{
-public:
-#if defined(AUX_ROOTS_ALL) || defined(AUX_CTORS_STARGATE)
-	DeltaStargateClass(int unknown) :
-		UnknownRootClass(unknown, "Stargate"),
-		Name("Name", "")
-	{
-		Add(&Name);
-		DeltaContainer::Initialize();
-	}
-#else
-	DeltaStargateClass(int unknown);
-#endif
-
-	DeltaString Name;	// +0xA0  // NAME 5 string: the aux tree's field name
-};
-
 // ------------------------------------------------------------------------- the factory
 
 // The factory 0x6F6000 is ClientObjectClass's member (co.h; `ret 8`, called with the object in ecx)
@@ -1180,6 +1071,95 @@ inline DeltaShipClass::DeltaShipClass(int unknown) :
 }
 #endif
 
+// vtable 0xB00838
+// NAME 2 d24: the client's root string "Starbase", Westwood XxxClass (D24); structure = C# StarbaseObject (C# fields = ours (same names, same order))
+class DeltaStarbaseClass : public UnknownRootClass
+{
+public:
+#if defined(AUX_ROOTS_ALL) || defined(AUX_CTORS_STARBASE)
+	DeltaStarbaseClass(int unknown) :	// NAME 2 d24 [unknown 1]: the class's (the client's root string); the base's argument
+		UnknownRootClass(unknown, "Starbase"),
+		Name("Name", "")
+	{
+		Add(&Name);
+		DeltaContainer::Initialize();
+	}
+#else
+	DeltaStarbaseClass(int unknown);	// NAME 2 d24 [unknown 1]: the class's (the client's root string); the base's argument
+#endif
+
+	DeltaString Name;	// +0xA0  // NAME 5 string: the aux tree's field name
+};
+
+// vtable 0xB00894
+// NAME 2 d24: the client's root string "Planet", Westwood XxxClass (D24); structure = C# PlanetObject (C# fields = ours (same names, same order))
+class DeltaPlanetClass : public UnknownRootClass
+{
+public:
+#if defined(AUX_ROOTS_ALL) || defined(AUX_CTORS_PLANET)
+	DeltaPlanetClass(int unknown) :	// NAME 2 d24 [unknown 1]: the class's (the client's root string); the base's argument
+		UnknownRootClass(unknown, "Planet"),
+		Name("Name", "")
+	{
+		Add(&Name);
+		DeltaContainer::Initialize();
+	}
+#else
+	DeltaPlanetClass(int unknown);	// NAME 2 d24 [unknown 1]: the class's (the client's root string); the base's argument
+#endif
+
+	DeltaString Name;	// +0xA0  // NAME 5 string: the aux tree's field name
+};
+
+// vtable 0xB008F0
+// NAME 2 d24: the client's root string "Hulk", Westwood XxxClass (D24); structure = Net-7 AuxHulkIndex / C# HulkObject (C# fields = ours (same names, same order); Net-7 Construct 8 children = ours)
+class DeltaHulkClass : public UnknownRootClass
+{
+public:
+#if defined(AUX_ROOTS_ALL) || defined(AUX_CTORS_HULK)
+	DeltaHulkClass(int unknown) :	// NAME 2 d24 [unknown 1]: the class's (the client's root string); the base's argument
+		UnknownRootClass(unknown, "Hulk"),
+		Name("Name", ""),
+		Owner("Owner", ""),
+		VisibleQuadrantDamagePercent("VisibleQuadrantDamagePercent", 4, 1.0f),
+		DamageSpot("DamageSpot", 15),
+		DamageLine("DamageLine", 10),
+		DamageBlotch("DamageBlotch", 5),
+		Unknown420(0),
+		Unknown424(0),
+		Unknown428(0),
+		Equipped("Equipped", 20),
+		Cargo("Cargo", 40)
+	{
+		Add(&Name);
+		Add(&Owner);
+		Add(&VisibleQuadrantDamagePercent);
+		Add(&DamageSpot);
+		Add(&DamageLine);
+		Add(&DamageBlotch);
+		Add(&Equipped);
+		Add(&Cargo);
+		Equipped.EncoderMask = 0xCF;
+		Cargo.EncoderMask = 0xCF;
+		DeltaContainer::Initialize();
+	}
+#else
+	DeltaHulkClass(int unknown);	// NAME 2 d24 [unknown 1]: the class's (the client's root string); the base's argument
+#endif
+
+	DeltaString Name;	// +0xA0  // NAME 5 string: the aux tree's field name
+	DeltaString Owner;	// +0x128  // NAME 5 string: the aux tree's field name
+	DeltaArrayClass<float> VisibleQuadrantDamagePercent;	// +0x1B0  // NAME 5 string: the aux tree's field name
+	DeltaArrayClass<ProjectedDecalClass> DamageSpot;	// +0x24C  // NAME 5 string: the aux tree's field name
+	DeltaArrayClass<ProjectedDecalClass> DamageLine;	// +0x2E8  // NAME 5 string: the aux tree's field name
+	DeltaArrayClass<ProjectedDecalClass> DamageBlotch;	// +0x384  // NAME 5 string: the aux tree's field name
+	int Unknown420;	// +0x420  // NAME 1: neutral (D10): a member, not a field of the tree
+	int Unknown424;	// +0x424  // NAME 1: neutral (D10): a member, not a field of the tree
+	int Unknown428;	// +0x428  // NAME 1: neutral (D10): a member, not a field of the tree
+	DeltaItemArrayClass<DeltaItemClass> Equipped;	// +0x42C  // NAME 5 string: the aux tree's field name
+	DeltaItemArrayClass<DeltaItemClass> Cargo;	// +0x4C8  // NAME 5 string: the aux tree's field name
+};
+
 #if defined(AUX_ROOTS_ALL) || defined(AUX_CTORS_LIGHT)
 // Light (0x6F9870)
 inline DeltaLightClass::DeltaLightClass(int unknown) :
@@ -1217,6 +1197,26 @@ inline DeltaDecorationClass::DeltaDecorationClass(int unknown) :
 	DeltaContainer::Initialize();
 }
 #endif
+
+// vtable 0xB007DC
+// NAME 2 d24: the client's root string "Stargate", Westwood XxxClass (D24); structure = C# StargateObject (C# fields = ours (same names, same order))
+class DeltaStargateClass : public UnknownRootClass
+{
+public:
+#if defined(AUX_ROOTS_ALL) || defined(AUX_CTORS_STARGATE)
+	DeltaStargateClass(int unknown) :	// NAME 2 d24 [unknown 1]: the class's (the client's root string); the base's argument
+		UnknownRootClass(unknown, "Stargate"),
+		Name("Name", "")
+	{
+		Add(&Name);
+		DeltaContainer::Initialize();
+	}
+#else
+	DeltaStargateClass(int unknown);	// NAME 2 d24 [unknown 1]: the class's (the client's root string); the base's argument
+#endif
+
+	DeltaString Name;	// +0xA0  // NAME 5 string: the aux tree's field name
+};
 
 #if defined(AUX_ROOTS_ALL) || defined(AUX_CTORS_HARVESTABLE)
 // Harvestable (0x6F9ED0)
