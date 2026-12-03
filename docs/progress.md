@@ -989,9 +989,6 @@ unknown_46c730, rs_list), ui_starbase, camctrl_tractor / entersector, cameraeffe
    * **Crediting (pairs, imagediff):** a rule for identical vector COMDATs (selector 0x4A0B90, CR6's 96 app multiples left);
      the crediting census's 134 left and 109 siblings; two addresses for one class name in two libraries (0x4EDAD0
      LookupTableClass); 0x7BDF40's CRT entry 654; relocaudit's check inside verify, withdrawing false credits.
-   * **One symbols.json regeneration** (`symbols.py --objs`, with SY1's `??_G` slot-count reject): clears the stale
-     ChatFontSys 0xAFBF28, Unknown_675120Class 0xAFB5F4, DefinitionMgrClass::Name 0xA049C0, the old D198 and
-     W4UnknownB03970Enum names (also out of ghidra_symbols.py, and ghidra_symbols.py into wt.py's GENERATED set).
    * **Data (imagediff):** datacmp's 193 unplaced static tables; ui_manu's _Unknown_BE5C20 (BSS); the source_alias
      `__FILE__` case.
    * **Builder accuracy:** budgetdev's freeset measure checking not-exact callers' residue before a removal, and kinds
