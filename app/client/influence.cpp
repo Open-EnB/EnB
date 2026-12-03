@@ -122,7 +122,7 @@ void UnknownObjectInfluenceClass::Update_Sphere()
 }
 
 
-// NOT EXACT 0x7E87C0 (0.99, attempts.py 0x7E87C0): every slot matches (one i, one count, red / green / blue reused); left: the FogColorR pushes in sky_color (r61): VC6 schedules the last block in 80-instruction chunks and the client chunk starts 4 units earlier (4 unreferenced labels before sky_color make it exact: a diagnostic, not the source)
+// NOT EXACT 0x7E87C0 (0.99, attempts.py 0x7E87C0): every slot matches (one i, one count, red / green / blue reused); left: the FogColorR pushes in sky_color (r61, 4 rows): VC6 schedules the last block in 80-instruction pieces; the Room fog colour's (float) casts are 3 of the 4 pre-schedule units the client has more (X1: one unreferenced label more makes it exact, a diagnostic, not the source)
 NebulaInfluenceClass::NebulaInfluenceClass(ClientClass *client, unsigned id, RenderObjClass *model) :
 	UnknownObjectInfluenceClass(client, id),
 	CurrentRoom(NULL),
@@ -287,7 +287,7 @@ NebulaInfluenceClass::NebulaInfluenceClass(ClientClass *client, unsigned id, Ren
 	int red = ini.Get_Int("Room", "FogColorR", 0);
 	int green = ini.Get_Int("Room", "FogColorG", 0);
 	int blue = ini.Get_Int("Room", "FogColorB", 0);
-	RoomFogColor.X = red * (1.0f / 255.0f); RoomFogColor.Y = green * (1.0f / 255.0f); RoomFogColor.Z = blue * (1.0f / 255.0f);
+	RoomFogColor.X = (float)(red * (1.0f / 255.0f)); RoomFogColor.Y = (float)(green * (1.0f / 255.0f)); RoomFogColor.Z = (float)(blue * (1.0f / 255.0f));
 	RoomFogNearRange = ini.Get_Float("Room", "FogNearRange", 0.0f);
 	RoomFogFarRange = ini.Get_Float("Room", "FogFarRange", 1.0f);
 	red = ini.Get_Int("Between", "SkyBoxColorR", 0);
