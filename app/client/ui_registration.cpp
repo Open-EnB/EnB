@@ -2969,7 +2969,7 @@ void RegistrationInterface::On_Error()
 
 // NOT EXACT: inline-budget (functional; group loops through 0x5F33E0, pushes through 0x5F87D0, back-outs through 0x5F8560, server boxes through 0x5FB890,
 // email checks through 0x5F8F60, case 6 switch(Unknown26C), cases 0x11 / 0x14 / 0x12 written out; combo boxes' Selected through UIComboBoxClass::Get_Selected
-// (0x5FFFE0, out of line at cases 0xB / 0xE; the three month reads go through it), the days / years through Selected_Number (the client's combo cuts in case 0xC); four dead UnknownD8.begin() reads at case 0xC end; left: five map::insert the client calls (case 4's 2nd text, case 10's country, case 0xC's texts 5-7); masked residue 72)
+// (0x5FFFE0, out of line at cases 0xB / 0xE; the three month reads go through it), the days / years through Selected_Number (the client's combo cuts in case 0xC); left (C5, D302: case 0xC's four dead reads removed, 72 with them): five map::insert the client calls (case 4's 2nd text, case 10's country, case 0xC's texts 5-7); masked residue 201)
 // @0x5FBD30
 void RegistrationInterface::Unknown_5FBD30()
 {
@@ -3464,7 +3464,7 @@ bad_login:
 			delete state;
 			delete zip;
 			delete phone;
-			delete number; UnknownD8.begin(); UnknownD8.begin(); UnknownD8.begin(); UnknownD8.begin();  // device (D302): dead-read x4, holds no pair, only the near miss 0x5FBD30's residue 72 (201 without) (D272: re-swept 0-14 with the months through Get_Selected(), the days / years through Selected_Number and 0x5F89F0's cost)
+			delete number;
 			break;
 		}
 		case 0xD:
@@ -3679,12 +3679,12 @@ static const char *ProductBeta = "EB-BETA";  // NAME 1 [ProductBeta]: client .da
 static const char *RegistrationGameId = "2184";  // NAME 1 [RegistrationGameId]: client .data 0xB85EF0 (0x600000: 0x7D7E10's third argument, atoi'd against the game features' ids)
 // NOT EXACT: inline-budget (functional; the server boxes through 0x5FB890 and the back-outs through 0x5F8560 as the client inlines them, one per
 // branch; its cases in jump table 0x602AE4's layout order, case 3's !+0x1CE branch first, case 1's !Unknown11B and cases 8/9 !Apply_Pricing_Selection forms, the US picks through 0x603B20;
-// case 4's 7D8D60 request after the case's last return (goto); frame 0xB18, eight dead reads at the top, three in case 0x10: all 28 back-outs inline or call 0x5F89F0 / 0x5F86F0 as the client's; left: cross-jump choices among the copies; masked residue 167)
+// case 4's 7D8D60 request after the case's last return (goto); frame 0xB18; C5, D302: the eleven dead reads (top, case 0x10) removed, 167 with them; left: the back-outs' inline / call choices (0x5F89F0 / 0x5F86F0) and cross-jumps; masked residue 363)
 // @0x600000
 void RegistrationInterface::On_Complete()
 {
 
-	Unknown390 = Unknown1AC->Unknown_7D1AC0(); UnknownD8.begin(); UnknownD8.begin(); UnknownD8.begin(); UnknownD8.begin(); UnknownD8.begin(); UnknownD8.begin(); UnknownD8.begin(); UnknownD8.begin();  // device (D302): dead-read x8, holds no pair, only the near miss 0x600000's residue 167 (462 without; 363 without all three sites) (D272: swept 0-22 on the goto form)
+	Unknown390 = Unknown1AC->Unknown_7D1AC0();
 	if (Unknown390.Unknown10 == 99) {
 		Unknown_5FB890();
 		Unknown_5F8560();
@@ -4101,12 +4101,12 @@ request_7D8D60:
 			return;
 		case 0x10:
 			if (Unknown390.Unknown10 == 0) {
-				Unknown5A8 = Unknown1AC->Unknown_7D4530(); UnknownD8.begin(); UnknownD8.begin();  // device (D302): dead-read x2, holds no pair, only the near miss 0x600000's residue 167 (259 without) (D272: begin() / end() kinds cut 341 -> 312, size() / empty() 341)
+				Unknown5A8 = Unknown1AC->Unknown_7D4530();
 				Unknown_5F3770(0xB);
 				return;
 			}
 			UnknownBC->Unknown34->Unknown_588A70("OK", 0, "An Internal Error has occured.  Please try again.", 0x140, 0, 0);
-			Unknown_5F8560(); UnknownD8.size();  // device (D302): dead-read, holds no pair, only the near miss 0x600000's residue 167 (260 without) (D272: swept 0-7, with case 5's back-out 0-7)
+			Unknown_5F8560();
 			return;
 	}
 }
