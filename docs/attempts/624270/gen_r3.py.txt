@@ -1,0 +1,84 @@
+"""Round 3 (D6): 0x61A4D0 / 0x624270 with GadgetClass::Is_Held() (gadget.h; the avatar twin 0x54E3C0 in
+ui_avatar_cust.cpp writes Unknown1CC[k]->Is_Held()) in place of the file-static Is_Pressed / Is_Pressed_Id helpers,
+Set_Float written as the plain store, dead-read count swept."""
+import os
+import re
+
+WT = r'C:\EnBDevelopment\EnB\.work\wt\D6'
+OUT = os.path.dirname(os.path.abspath(__file__))
+
+
+def read(rel):
+    with open(os.path.join(WT, rel), encoding='utf-8', newline='') as f:
+        return f.read()
+
+
+def func_text(src, start, end):
+    a = src.index(start)
+    b = src.index(end, a)
+    return src[a:b]
+
+
+def held(body, idform):
+    body = re.sub(r'Is_Pressed\((\w+)\)', r'\1->Is_Held()', body)
+    if idform == 'call':
+        body = re.sub(r'Is_Pressed_Id\(Gadgets, (0x[0-9A-F]+)\)', r'Gadgets[\1].Gadget->Is_Held()', body)
+    return body
+
+
+def plain_store(body):
+    return re.sub(r'Set_Float\(([^,]+), ([^;]+)\);', r'\1 = \2;', body)
+
+
+def reads(body, k, n_now):
+    old = ' '.join(['Gadgets.size();'] * n_now)
+    assert old in body, n_now
+    new = ' '.join(['Gadgets.size();'] * k)
+    return body.replace(old, new) if k else body.replace(old + ' ', '').replace(old, '')
+
+
+def emit(name, rel, addr, hyp, forms):
+    with open(os.path.join(OUT, name), 'w', encoding='utf-8', newline='\n') as f:
+        f.write('HYPOTHESIS = %r\n' % hyp)
+        f.write('FILE = %r\n' % rel)
+        f.write("SYMBOL = ''\n")
+        f.write('ADDRESS = 0x%X\n' % addr)
+        f.write('FORMS = %r\n' % forms)
+    print(name, len(forms), list(forms))
+
+
+# ui_ship_cust.cpp 0x61A4D0
+rel = 'app/client/ui_ship_cust.cpp'
+src = read(rel)
+body = func_text(src, '// @0x61A4D0\n', '// @0x61AC20\n')
+forms = {}
+for store in ('sf', 'st'):
+    for k in (0, 2, 4, 6):
+        b = held(body, 'call')
+        if store == 'st':
+            b = plain_store(b)
+        b = reads(b, k, 4)
+        forms['held_%s_r%d' % (store, k)] = [(body, b)]
+# group 1 through the gadget local as groups 2 / 3
+b1 = body
+for k_id in ('0x0E', '0x0D', '0x0B', '0x0C'):
+    pass
+emit('r3_61A4D0.py', rel, 0x61A4D0,
+     'D302 (d) 0x61A4D0: GadgetClass::Is_Held() (gadget.h; avatar twin 0x54E3C0) for the file-static Is_Pressed helpers, Set_Float as a store, dead reads swept',
+     forms)
+
+# ui_shipcust.cpp 0x624270
+rel = 'app/client/ui_shipcust.cpp'
+src = read(rel)
+body = func_text(src, '// @0x624270\n', '\n// @0x')
+forms = {}
+for store in ('sf', 'st'):
+    for k in (0, 2, 4, 6, 8):
+        b = held(body, 'call')
+        if store == 'st':
+            b = plain_store(b)
+        b = reads(b, k, 6)
+        forms['held_%s_r%d' % (store, k)] = [(body, b)]
+emit('r3_624270.py', rel, 0x624270,
+     'D302 (d) 0x624270: GadgetClass::Is_Held() (gadget.h; avatar twin 0x54E3C0) for the file-static Is_Pressed helper, Set_Float as a store, dead reads swept',
+     forms)
