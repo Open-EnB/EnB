@@ -274,7 +274,7 @@ void FontSys::Reset_Effects()
 	if (Object != NULL) {
 		RenderObjClass *sub = Object->Get_Sub_Object_By_Name(Info.Attach);
 		if (sub != NULL) {
-			sub->Get_Position();
+			sub->Get_Position();	// the client's call 0x941E60 (0x6D5D72), its result unused
 			AABoxClass box = sub->Get_Bounding_Box();
 			int value = (int)(box.Center.X - box.Extent.X + Info.BoxOffset.X);
 			Unknown430[0] = value < -320 ? -320 : (value > 320 ? 320 : value);
@@ -412,7 +412,7 @@ static inline void Pass_Vertex_Color(FontSys *f, float r, float g, float b, floa
 
 static inline void Apply_Shader(FontSys *f) { ShaderClass shader; f->Unknown_6D5F40(shader); f->Set_Shader(shader); }	// NAME 3 agree qwen+sonnet: inline only (Update_Text)
 
-static inline void Append_Ellipsis(StringClass &text, bool on) { if (on) { text += "..."; text.Peek_Buffer(); } }	// NAME 3 agree qwen+sonnet; was Append_Dots: inline only: Update_Text's "..." (the client calls the += copy's Get_Length and Store_Length, 0x6D676E / 0x6D679B); the dead read is the layer's budget (D272)
+static inline void Append_Ellipsis(StringClass &text, bool on) { if (on) { text += "..."; } }	// NAME 3 agree qwen+sonnet [text 2, on 2]; was Append_Dots: inline only: Update_Text's "..." (the client calls the += copy's Get_Length and Store_Length, 0x6D676E / 0x6D679B)
 
 /*
 **	0x6D64C0 FontSys::Update_Text (the client's profile label): with unknown set (Render) it runs the delay (0x6D60C0),
@@ -676,8 +676,8 @@ void FontSys::Update_Text(int unknown)
 				UV(u_end, v_high);
 				End_Vertex();
 				End_Tri_Strip();
-				int cell; float size2;
-				if (Underline && !IsBlank && (size2 = (float)(cell = UnderlineTexture.Size)) > 0.0f) {	// the underline: +0x2E0's "_" cell, stretched
+				float size2;	// NAME 2 builder: the underline cell's size
+				if (Underline && !IsBlank && (size2 = (float)UnderlineTexture.Size) > 0.0f) {	// the underline: +0x2E0's "_" cell, stretched
 
 					float u2 = (float)Font->String_Pixel_Width("_") / size2;
 					float v2 = (float)Font->Get_Height() / size2;
@@ -694,7 +694,7 @@ void FontSys::Update_Text(int unknown)
 					End_Vertex();
 					Location(x, y_high - drop, 0.0f);
 					UV(u_a, 0.0f);
-					End_Vertex(); Peek_Model(); Peek_Model();	// two dead reads after site 7 (D272): the client's Vector2() through ??_H at underline sites 5-7, inline at 8
+					End_Vertex(); Peek_Model(); Peek_Model();	// device (D302): dead-read x2, holds 0x6D8080 0x6D80A0 (the client's Vector2() through ??_H at underline sites 5-7, inline at 8)
 					Location(x + w, y_high - drop, 0.0f);
 					UV(u_b, 0.0f);
 					End_Vertex();

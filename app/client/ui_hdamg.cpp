@@ -111,7 +111,7 @@ void HullDamageDisplayClass::Update()
 				Message_Stat("", "HullDamage", __FILE__, __LINE__, (frame & 1) ? 0 : 30, i, "%2.2f -- %2.2f", value, damage->Get_Value(i));
 			}
 		}
-	} return; Unknown_Find_Set_Field<DeltaArrayClass<float> >(NULL, *(AuxDataName *)this); Unknown_Find_Set_Field<DeltaArrayClass<float> >(NULL, *(AuxDataName *)this); Unknown_Find_Set_Field<DeltaArrayClass<float> >(NULL, *(AuxDataName *)this);	// D130: dead spenders after the find send rtti.h's Cast (0x59C670) out of line
+	} return; Unknown_Find_Set_Field<DeltaArrayClass<float> >(NULL, *(AuxDataName *)this); Unknown_Find_Set_Field<DeltaArrayClass<float> >(NULL, *(AuxDataName *)this); Unknown_Find_Set_Field<DeltaArrayClass<float> >(NULL, *(AuxDataName *)this);	// device (D302): dead-read x3, holds 0x59C190 0x59C670
 }
 
 // 0x59C3B0
@@ -201,7 +201,7 @@ void UIHullDamageQuadrantClass::Set(float damage, bool immediate)
 **	- The client calls Find_Mapper and Set from every site: Set's nested else-if and its current-offset local (its own
 **	  code unchanged) keep both out of line in their callers;
 **	  Init has no caller and is inlined into the constructor.
-**	- Update's 'VisibleQuadrantDamagePercent' lookup is auxdata.h's Unknown_Find_Set_Field; 3 dead finds (root NULL: no code,
-**	  D130) after the find spend the nested inline budget so rtti.h's Cast goes out of line (0x59C670), matching Update
-**	  0x59C190 byte for byte.
+**	- Update's 'VisibleQuadrantDamagePercent' lookup is auxdata.h's Unknown_Find_Set_Field; 3 dead finds after the return (root NULL:
+**	  no code) are a D302 device: they spend the nested budget so rtti.h's Cast goes out of line (0x59C670). Without them
+**	  both are lost; the set find by string (one layer more) keeps Cast out of line but not Update's assert exit (D14).
 */
