@@ -18,6 +18,7 @@
 #define __AUX_DECORATION_H
 
 #include "..\shared\auxdata\delta_numbering.h"
+#include "..\shared\auxdata\auxdata.h"	// a root: AuxDataClass
 #include "aux_roots_types.h"
 
 // vtable 0xB01064, constructor 0x6F9C30

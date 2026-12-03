@@ -12,6 +12,7 @@
 #ifndef __AUX_ROOTS_PLAYER_H
 #define __AUX_ROOTS_PLAYER_H
 
+#include "..\shared\auxdata\auxdata.h"	// a root: AuxDataClass
 #include "aux_roots_skill.h"
 #include "aux_roots_item.h"
 

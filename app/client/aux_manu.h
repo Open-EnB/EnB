@@ -17,6 +17,7 @@
 #define __AUX_MANU_H
 
 #include "..\shared\auxdata\delta_numbering.h"
+#include "..\shared\auxdata\auxdata.h"	// a root: AuxDataClass
 #include "aux_roots_item.h"
 
 // vtable 0xB01BE8 (e.g. ManufacturingLab.PrimaryCategories.N.Categories.N.Subcategories.N)
