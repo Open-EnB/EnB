@@ -7,7 +7,7 @@ Where a data symbol sits in the client:
   1. an exact function (objmatch) whose relocation reaches the symbol: the client's dword at that
      spot minus the object's addend;
   2. else the symbol's bytes (relocations masked) found once in the client's .data / .rdata;
-  3. else, for a plain `_Unknown_XXXXXX` name (or a C++ global `?Unknown_XXXXXX@@3`), the address in the name (not for names that embed a
+  3. else, for a plain `_Unknown_XXXXXX` name, the address in the name (not for names that embed a
      function address, such as `HORIZON_SCALE_*` or a `first@` static local).
 Each symbol is sized from the next symbol of its section; the last one of a section ends at its
 last non-zero byte (the rest is section padding). A relocated pointer compares by target: the string
@@ -34,7 +34,7 @@ from clientimage import ClientImage, DEFAULT_CLIENT  # noqa: E402
 
 APP_REGION = (0x401000, 0x8C1B50)   # tools/vc6/importer.py APP_LIBS['app']['region']
 EH_PREFIXES = ('__ehfuncinfo', '__unwind', '__catch', '__tryblock', '__ip2', '__cppx', '__ehhandler')
-# `_Unknown_XXXXXX` (C) or `?Unknown_XXXXXX@@3...` (a C++ global, such as gadget.obj's const ints)
+# a C name `_Unknown_XXXXXX`, or a C++ global `?Unknown_XXXXXX@@3...` (a namespace-scope variable)
 PLAIN_UNKNOWN = re.compile(r'^(?:_Unknown_([0-9A-F]{6})|\?Unknown_([0-9A-F]{6})@@3.*)$')
 MIN_FIXED = 6   # fewer fixed bytes than this: too weak to search
 
@@ -193,7 +193,7 @@ class Audit:
             addend = struct.unpack_from('<I', ours, rel)[0]
             cv = struct.unpack_from('<I', cl, rel)[0]
             if t[0] == 'addr':
-                if (t[1] + addend) & 0xFFFFFFFF != cv:
+                if (t[1] + addend) & 0xFFFFFFFF != cv and thunk_target(self.img, cv) != (t[1] + addend) & 0xFFFFFFFF:
                     diffs.append((rel, 'ptr', '0x%X' % ((t[1] + addend) & 0xFFFFFFFF), '0x%X' % cv))
             else:
                 want = t[1].rstrip(b'\0')
@@ -212,6 +212,15 @@ class Audit:
                 k += 1
         diffs.sort(key=lambda d: d[0])
         return diffs, masked
+
+
+def thunk_target(img, va):
+    """The target of an incremental-link thunk (`jmp rel32`) at va, else None: the client's tables hold
+    a function's thunk where ours resolve to the function itself."""
+    off = img.offset(va)
+    if off is None or off + 5 > len(img.data) or img.data[off] != 0xE9:
+        return None
+    return (va + 5 + struct.unpack_from('<i', img.data, off + 1)[0]) & 0xFFFFFFFF
 
 
 def run(img, objs, results):
