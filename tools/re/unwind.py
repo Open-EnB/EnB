@@ -13,9 +13,10 @@ blocks (low / high / catchHigh / catch count).
   python tools/re/unwind.py client 0xADDR                  the client's map
   python tools/re/unwind.py obj OBJ SYMBOL                 ours
   python tools/re/unwind.py cmp OBJ SYMBOL 0xADDR          the differences (exit 1 when any)
-  python tools/re/unwind.py audit [OBJ ...] [--objs DIR] [--out FILE]
+  python tools/re/unwind.py audit [OBJ ...] [--objs DIR] [--out FILE] [--named]
                                                            every exact function (trybatch's exact_set) with a
-                                                           map on either side whose maps differ
+                                                           map on either side whose maps differ; --named adds
+                                                           the not-exact ones symbols.json places (U3)
 
 trybatch.py prints `UNWIND n` on a form whose map differs (exact forms included); explain.py adds an
 `unwind map:` line. Tests: test_unwind.py (no VM, no client.exe needed).
@@ -284,21 +285,33 @@ def summary_line(diffs):
     return f' UNWIND {len(diffs)} ({diffs[0][:40]})'
 
 
-def audit(objs, img, log=print):
-    """[(object, symbol, address, diffs)] for every exact function of the objects whose maps differ."""
+def audit(objs, img, log=print, named=False, per=None):
+    """[(object, symbol, address, diffs)] for every exact function of the objects whose maps differ, and its checked
+    count. NAMED (U3): also every not-exact function whose symbol symbols.json places at one address, its rows with
+    the diff list led by 'not exact' (its funclets' code is compared too, so a frame slot that moved with the rest of
+    a not-exact function's frame shows as funclet code). A COMDAT copy exact in any of the objects is not checked
+    again: the linker keeps one copy, and the libraries built without /GX (ww3d2, wwlib, ...) define template and
+    inline copies with no frame handler where a /GX object's copy has one, and the other way round. PER, a dict,
+    gets each object's checked count."""
     from objmatch import CoffObject, symbol_addresses
     import trybatch as T
     known = symbol_addresses()
-    out, checked = [], 0
+    out, checked, loaded = [], 0, []
     for path in objs:
         try:
-            obj = CoffObject(path)
-            exact = T.exact_set(path, img)
+            loaded.append((path, CoffObject(path), T.exact_set(path, img)))
         except (ValueError, OSError, struct.error) as ex:
             log(f'{os.path.basename(path)}: skipped ({ex})')
-            continue
+    done = {sym for _, _, exact in loaded for sym, _ in exact}
+    for path, obj, exact in loaded:
         funcs = {f[0]: f for f in obj.functions()}
-        for sym, addr in sorted(exact):
+        todo = [(sym, addr, False) for sym, addr in sorted(exact)]
+        if named:
+            for sym in sorted(funcs):
+                where = known.get(sym, ())
+                if sym not in done and len(where) == 1:
+                    todo.append((sym, next(iter(where)), True))
+        for sym, addr, loose in todo:
             f = funcs.get(sym)
             if not f:
                 continue
@@ -306,15 +319,59 @@ def audit(objs, img, log=print):
                 ours = obj_map(obj, f[1], f[2], f[3])
                 theirs = client_map(img, addr, f[3] - f[2])
             except (struct.error, KeyError, TypeError, IndexError) as ex:
-                out.append((path, sym, addr, [f'unreadable: {ex!r}'[:60]]))
+                out.append((path, sym, addr, (['not exact'] if loose else []) + [f'unreadable: {ex!r}'[:60]]))
                 continue
             if ours is None and theirs is None:
                 continue
             checked += 1
+            if per is not None:
+                per[path] = per.get(path, 0) + 1
             d = compare(ours, theirs, img, known)
             if d:
-                out.append((path, sym, addr, d))
+                out.append((path, sym, addr, (['not exact'] if loose else []) + d))
     return out, checked
+
+
+KINDS = (('handler', ('ours no frame handler', 'client no frame handler')), ('states', ('states ',)),
+         ('parent', (' parent ',)), ('action', (' action ',)), ('callee', (' funclet calls ',)),
+         ('funclet code', (' funclet code', ' funclet client code', ' funclet no client code')),
+         ('tries', ('tries ',)), ('unreadable', ('unreadable',)))
+
+
+def kinds(diffs):
+    """The kinds of difference in one function's diff list (KINDS' names), each once."""
+    return [k for k, keys in KINDS if any(any(key in d for key in keys) for d in diffs)]
+
+
+def tally(rows):
+    """{kind: functions} over audit rows (a function counts once per kind)."""
+    t = {}
+    for _, _, _, d in rows:
+        for k in kinds(d):
+            t[k] = t.get(k, 0) + 1
+    return t
+
+
+def _lib(path):
+    return os.path.basename(os.path.dirname(os.path.dirname(os.path.abspath(path))))
+
+
+def by_lib(objs, rows, per):
+    """Table lines: per library, functions with a frame handler checked, maps differing (exact / not exact), by kind."""
+    libs = []
+    for p in objs:
+        if _lib(p) not in libs:
+            libs.append(_lib(p))
+    names = [k for k, _ in KINDS]
+    out = ['library       checked  differ  exact  not-exact  ' + '  '.join(names)]
+    for lib in libs:
+        r = [x for x in rows if _lib(x[0]) == lib]
+        n = sum(v for p, v in per.items() if _lib(p) == lib)
+        loose = sum(1 for x in r if x[3][:1] == ['not exact'])
+        t = tally(r)
+        out.append(f'{lib:12s} {n:8d} {len(r):7d} {len(r) - loose:6d} {loose:10d}  '
+                   + '  '.join(f'{t.get(k, 0):{len(k)}d}' for k in names))
+    return out
 
 
 def main(argv=None):
@@ -331,8 +388,12 @@ def main(argv=None):
     m.add_argument('addr')
     u = sub.add_parser('audit')
     u.add_argument('objs', nargs='*')
-    u.add_argument('--objs', dest='objdir')
+    u.add_argument('--objs', dest='objdir', action='append', help='a folder of objects (repeatable)')
     u.add_argument('--out')
+    u.add_argument('--named', action='store_true',
+                   help='also the not-exact functions symbols.json places at one address (rows led by "not exact")')
+    u.add_argument('--by-lib', action='store_true',
+                   help='a table per library (the library of an object: the folder above its obj folder)')
     a = ap.parse_args(argv)
     from clientimage import ClientImage
     from objmatch import CoffObject
@@ -358,19 +419,27 @@ def main(argv=None):
         print('unwind maps ' + ('agree' if not d else 'differ: ' + '; '.join(d)))
         return 1 if d else 0
     objs = list(a.objs)
-    if a.objdir:
-        objs += sorted(os.path.join(a.objdir, f) for f in os.listdir(a.objdir) if f.endswith('.obj'))
+    for d in a.objdir or ():
+        objs += sorted(os.path.join(d, f) for f in os.listdir(d) if f.endswith('.obj'))
     if not objs:
         objs = sorted(os.path.join(HERE, '..', '..', 'build', 'app', 'obj', f)
                       for f in os.listdir(os.path.join(HERE, '..', '..', 'build', 'app', 'obj')) if f.endswith('.obj'))
     img = ClientImage()
-    rows, checked = audit(objs, img, log=lambda s: print(s, file=sys.stderr))
+    per = {}
+    rows, checked = audit(objs, img, log=lambda s: print(s, file=sys.stderr), named=a.named, per=per)
     text = [f'0x{addr:06X}\t{os.path.basename(p)}\t{sym}\t' + '; '.join(d) for p, sym, addr, d in rows]
+    what = 'exact and named not-exact' if a.named else 'exact'
+    loose = sum(1 for r in rows if r[3][:1] == ['not exact'])
+    by_kind = ', '.join(f'{k} {n}' for k, n in sorted(tally(rows).items()))
+    head = (f'{checked} {what} functions with a frame handler checked, {len(rows)} differ'
+            + (f' ({loose} not exact)' if a.named else '') + (f'; by kind: {by_kind}' if rows else ''))
+    table = by_lib(objs, rows, per) if a.by_lib else []
     if a.out:
         with open(a.out, 'w') as f:
-            f.write(f'# unwind.py audit: {checked} exact functions with a frame handler on either side, '
-                    f'{len(rows)} differ\n' + '\n'.join(text) + '\n')
-    print(f'{checked} exact functions with a frame handler checked, {len(rows)} differ')
+            f.write(f'# unwind.py audit: {head}\n' + ''.join(f'# {t}\n' for t in table) + '\n'.join(text) + '\n')
+    print(head)
+    for t in table:
+        print(t)
     for t in text[:20]:
         print(t[:200])
     return 0
