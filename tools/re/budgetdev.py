@@ -9,7 +9,8 @@ against the unmodified file, so the pairs the device holds are known.
 Device kinds (code: found from the code; comment: from a comment that names the budget):
   dead-read        an expression statement whose value is discarded: an accessor read (size, length, c_str, end,
                    begin, Peek, Is_*, Get_*, ...), a bare `std::char_traits<char>::length;`, a find whose result is
-                   dropped (Unknown_Find_Field / Unknown_Find_Valid), a compare (code; D272, formerly D130); also the
+                   dropped (any Unknown_Find_*), a bare member read (`p.X;`), every statement after a return up
+                   to the block's end, a compare (code; D272, formerly D130); also the
                    left operands of a comma operator (`f(a, (x.size(), y))`, `x.size(), y = 1;`): found `comma ...`
   dead-store       a local of a scalar type that is set and never read (`bool found = false; ... found = true;`)
                    (code); measurable when every store is a whole statement storing a constant
@@ -17,6 +18,8 @@ Device kinds (code: found from the code; comment: from a comment that names the 
                    (code); the rows are the wrapped function, `held` its same-file callers
   inline-depth     a function between `#pragma inline_depth(N)` and the next `inline_depth()` (or the file's end)
                    (code); `held` the wrapped functions and the addresses the pragma line's comment names
+  volatile-read    a site-local volatile cast `*(volatile T *)&x` (a provisional register pin, workflow.md 3.1.2)
+                   (code); measured with the cast cut (the plain read kept)
   copy-operator    a user-written `operator=(const T &)` of an app class (code): spends budget the implicit one does not
   inline-helper    an `inline` or `static` file-scope function of a .cpp with no client address (code): a layer the
                    client may not have (invented layer or helper split)
@@ -37,7 +40,10 @@ Device kinds (code: found from the code; comment: from a comment that names the 
                                                          file once more with every device measured `free` removed
                                                          together (the source change a builder would make). --sweep:
                                                          each holding dead-read row with n reads, only its first / last
-                                                         m kept (m = 1..n-1; D272: the count matters)
+                                                         m kept (m = 1..n-1; D272: the count matters). A plain
+                                                         measure then runs `nearmiss` on its files (--no-nearmiss:
+                                                         not): a free device's not-exact host gets its residue in the
+                                                         status, `worsens near miss` when one <= 10 grows (C5, C13)
     python tools/re/budgetdev.py nearmiss [FILE...]      each free device apply keeps for a near miss (a function it
                                                          sits in or holds is not exact), compiled away with the near
                                                          miss as the function: `identical` code or its residue a -> b
@@ -85,11 +91,11 @@ WORK = os.path.join(ROOT, '.work', 'budgetdev')
 OUT_MD = os.path.join(ROOT, 'docs', 'data', 'budget-devices.md')
 OUT_JSON = os.path.join(ROOT, 'docs', 'data', 'budget-devices.json')
 SHARDS = os.path.join(ROOT, 'docs', 'data', 'imports')
-KINDS = ('dead-read', 'dead-store', 'auto-inline', 'inline-depth', 'copy-operator', 'inline-helper', 'inline-layer',
-         'direct-read', 'statement-order', 'class-view', 'interim-forwarder', 'budget-other')
-MEASURABLE = ('dead-read', 'dead-store', 'auto-inline', 'inline-depth')
+KINDS = ('dead-read', 'dead-store', 'auto-inline', 'inline-depth', 'volatile-read', 'copy-operator', 'inline-helper',
+         'inline-layer', 'direct-read', 'statement-order', 'class-view', 'interim-forwarder', 'budget-other')
+MEASURABLE = ('dead-read', 'dead-store', 'auto-inline', 'inline-depth', 'volatile-read')
 CHECK_FAIL = ('dead-read', 'dead-store', 'auto-inline', 'inline-depth')    # D302: never added in new work
-CHECK_NOTE = ('inline-helper', 'copy-operator')                             # may be the client's source: printed
+CHECK_NOTE = ('inline-helper', 'copy-operator', 'volatile-read')            # may be the client's source: printed
 HOLDER_KINDS = ('auto-inline', 'inline-depth', 'inline-helper', 'inline-layer')
 NL = '\n'
 
@@ -219,7 +225,7 @@ def comment_above(lines, k):
     return out
 
 
-MARK_TEXT = re.compile(r'\bdevice\s*\(\s*D302\s*\)[^/]*(?://|$)', re.I)
+MARK_TEXT = re.compile(r'\bdevice\s*\(\s*D302\s*\).*?(?=//|$)', re.I)     # to the next `//`, a note's lone `/` in it
 
 
 def address_of(f, lines, known):
@@ -230,14 +236,67 @@ def address_of(f, lines, known):
     marker = [l for l in above if re.match(r'//\s*@?0x[0-9A-Fa-f]{6}\b', l)]   # the `// 0xADDR` marker line first
     named = re.search(r'_([0-9A-Fa-f]{6})$', f['name'])                        # then an Unknown_XXXXXX name
     if named and int(named.group(1), 16) in known and not marker:
-        return int(named.group(1), 16), ' '.join(above)[:300]
-    for text in marker + above + [l.split('//', 1)[1] for l in own if '//' in l]:
-        text = MARK_TEXT.sub('', text)          # a D302 mark's `holds ADDR` names the functions held, not this one
-        for m in ADDR.finditer(text):
-            a = int(m.group(1), 16)
-            if a in known:
-                return a, ' '.join(above)[:300]
-    return None, ' '.join(above)[:300]
+        return int(named.group(1), 16), ' '.join(above)[:300], 'name'
+    for src, texts in (('marker', marker), ('above', above), ('own', [l.split('//', 1)[1] for l in own if '//' in l])):
+        for text in texts:
+            text = MARK_TEXT.sub('', text)      # a D302 mark's `holds ADDR` names the functions held, not this one
+            for m in ADDR.finditer(text):
+                a = int(m.group(1), 16)
+                if a in known:
+                    return a, ' '.join(above)[:300], src
+    return None, ' '.join(above)[:300], None
+
+
+def drop_borrowed(funcs):
+    """Clear the address a definition took from its own line's trailing comment when that address is another
+    definition's in the same file (taken from a marker / name / comment above), or when two definitions share the
+    line (`static inline A() {..} static inline B() {..}  // holds 0x741180`, C39; `layer for 0x521C10`, D9): the
+    comment then names the function the helper is inlined into, not the helper."""
+    by = {}
+    for f in funcs:
+        if f.get('address'):
+            by.setdefault(f['address'], []).append(f)
+    for a, fs in by.items():
+        if len(fs) < 2:
+            continue
+        strong = [f for f in fs if f.get('addr_from') != 'own']
+        for f in fs:
+            if f.get('addr_from') == 'own' and (strong or any(g is not f and g['header_line'] == f['header_line']
+                                                              for g in fs)):
+                f['address'], f['addr_from'] = None, None
+
+
+def header_slot(hdr_code, hdr_lines, name, known):
+    """The client address a class's header declaration names for a member defined in a .cpp (`virtual void
+    Release_Item();  // +0x08 0x7AA7E0`, D18): the declarations of the method inside the class's body, when their
+    comments name exactly one known function start."""
+    parts = re.sub(r'\s+', '', name).split('::')
+    if len(parts) < 2 or parts[-1].startswith(('operator', '~')):
+        return None
+    cls, meth = parts[-2], parts[-1]
+    m = re.search(r'\b(?:class|struct)\s+' + re.escape(cls) + r'\b[^;{()]*\{', hdr_code)
+    if not m:
+        return None
+    depth, j = 0, m.end() - 1
+    while j < len(hdr_code):
+        depth += {'{': 1, '}': -1}.get(hdr_code[j], 0)
+        if not depth:
+            break
+        j += 1
+    lo, hi = line_of(hdr_code, m.end()), line_of(hdr_code, j)
+    code_lines = hdr_code.split('\n')
+    got = set()
+    for n in range(lo, min(hi, len(hdr_lines)) + 1):
+        c = code_lines[n - 1]
+        if not re.search(r'(?<![\w~])' + re.escape(meth) + r'\s*\(', c) or '{' in c or ';' not in c:
+            continue
+        l = hdr_lines[n - 1]
+        # a vtable slot, or a comment that opens with the address: not `(inline in 0x5DED10 ...)`, the holder's
+        if '//' in l and (re.search(r'\bvirtual\b', c) or re.match(r'\s*(?:\+0x[0-9A-Fa-f]+\s+)?@?0x[0-9A-Fa-f]{6}\b',
+                                                                  l.split('//', 1)[1])):
+            first = [int(x, 16) for x in ADDR.findall(MARK_TEXT.sub('', l.split('//', 1)[1])) if int(x, 16) in known]
+            got |= set(first[:1])
+    return got.pop() if len(got) == 1 else None
 
 
 # ---------------------------------------------------------------- devices
@@ -246,7 +305,10 @@ ACC = (r'(?:size|max_size|length|c_str|data|empty|begin|end|rbegin|rend|front|ba
        r'Count|Length|Length2)')
 DEAD_ACCESS = re.compile(r'^(?:[A-Za-z_(*][\w\s.\->\[\]()*&:<>,]*?(?:\.|->))?' + ACC + r'\s*\(\s*\)$')
 DEAD_TRAITS = re.compile(r'^std\s*::\s*char_traits\s*<\s*\w+\s*>\s*::\s*length$')
-DEAD_FIND = re.compile(r'^Unknown_Find_(?:Field|Valid)\s*<.*>\s*\(.*\)$|^[\w.\->\[\]]+(?:\.|->)find\s*\(.*\)$')
+DEAD_FIND = re.compile(r'^Unknown_Find_\w+\s*(?:<.*>\s*)?\(.*\)$|^[\w.\->\[\]]+(?:\.|->)find\s*\(.*\)$')
+DEAD_MEMBER = re.compile(r'^\(?\s*\*?\s*\w+(?:\s*\[[^\[\]]*\])*\s*\)?(?:\s*(?:\.|->)\s*\w+(?:\s*\[[^\[\]]*\])*)+$')
+VOLATILE_CAST = re.compile(r'\*\s*\(\s*(?:const\s+)?[\w:<>]+(?:\s*\*)*\s*(?:const\s+)?volatile\b[\s*]*\*\s*\)\s*&|'
+                           r'\*\s*\(\s*volatile\s+(?:const\s+)?[\w:<>]+(?:\s+\w+)?[\s*]*\*\s*\)\s*&')
 DEAD_CMP = re.compile(r'^[\w.\->\[\]()*]+\s*(?:==|!=)\s*[\w.\->\[\]()*"\' ]+$')
 STMT_KW = re.compile(r'^(?:return|if|while|for|case|else|do|delete|throw|goto|break|continue|default|typedef|using)\b')
 
@@ -285,6 +347,8 @@ def dead_kind(s):
         return 'accessor ' + re.search(r'(\w+)\s*\(\s*\)$', s).group(1)
     if DEAD_FIND.match(s):
         return 'find'
+    if DEAD_MEMBER.match(s) and not re.match(r'^\w+$', s):
+        return 'member read'        # a bare `p.X;` / `obj->Field;` (D18): the read is dropped
     if DEAD_CMP.match(s) and top_level_compare(s):
         return 'compare'
     return None
@@ -423,7 +487,7 @@ def dead_stores(code, lo, hi, macro_words=frozenset()):
 
 MARK = re.compile(r'\bdevice\s*\(\s*D302\s*\)\s*:\s*((?:[^,;()]|\(\w*\))+)(?:,\s*holds\s+((?:@?0x[0-9A-Fa-f]{6}\b[\s,/+]*'
                   r'(?:and\s+)?)+))?(?=[\s(;,]|$)', re.I)       # holds: the run of addresses after it
-MARK_KINDS = (('never read', 'dead-store'), ('dead store', 'dead-store'), ('dead-store', 'dead-store'),
+MARK_KINDS = (('volatile', 'volatile-read'), ('never read', 'dead-store'), ('dead store', 'dead-store'), ('dead-store', 'dead-store'),
               ('dead', 'dead-read'), ('auto_inline', 'auto-inline'), ('auto-inline', 'auto-inline'),
               ('inline_depth', 'inline-depth'), ('inline-depth', 'inline-depth'), ('operator=', 'copy-operator'),
               ('copy', 'copy-operator'), ('direct', 'direct-read'), ('helper', 'inline-helper'),
@@ -452,6 +516,10 @@ def marks_of(line, known=None):
 
 
 BUDGET = re.compile(r'\bbudget\b', re.I)
+# a comment naming a layer without the word budget ('inline accessor layer for 0x521C10', D9)
+LAYER_WORDS = re.compile(r'\b(?:inline|accessor|invented|extra)\s+(?:\w+\s+)?layers?\b', re.I)
+# the renderer's polygon budget, not the inline one (sclient.h's PolyBudget / LandPolyBudget, stars.h; C39)
+POLY = re.compile(r'poly\w*[ _]?budget|\bBudget \(\+', re.I)
 PRAGMA_AI = re.compile(r'^[ \t]*#[ \t]*pragma[ \t]+auto_inline[ \t]*\(\s*(on|off)\s*\)', re.M)
 PRAGMA_ID = re.compile(r'^[ \t]*#[ \t]*pragma[ \t]+inline_depth[ \t]*\(\s*(\d*)\s*\)[^\n]*', re.M)
 COPY_OP = re.compile(r'operator\s*=$')
@@ -484,17 +552,29 @@ def scan_file(path, rel, known, ledger_exact, sizes, others=None, sink=None):
     """The device rows of one source file."""
     with open(path, encoding='latin-1') as fh:
         text = fh.read()
-    return scan_text(text, rel, known, ledger_exact, sizes, others, sink)
+    hdr = os.path.splitext(path)[0] + '.h'
+    header = None
+    if rel.endswith('.cpp') and os.path.exists(hdr):
+        with open(hdr, encoding='latin-1') as fh:
+            header = fh.read()
+    return scan_text(text, rel, known, ledger_exact, sizes, others, sink, header)
 
 
-def scan_text(text, rel, known, ledger_exact, sizes, others=None, sink=None):
+def scan_text(text, rel, known, ledger_exact, sizes, others=None, sink=None, header=None):
     """The device rows of one source text (LF line ends); sink (a dict) gets {rel: (funcs, code)} for the layer
-    index."""
+    index; header (a .cpp's own .h text) gives a member defined here the address its declaration names."""
     lines = text.splitlines()
     code = code_of(text)
     funcs = functions(text, code)
     for f in funcs:
-        f['address'], f['note'] = address_of(f, lines, known)
+        f['address'], f['note'], f['addr_from'] = address_of(f, lines, known)
+    drop_borrowed(funcs)
+    if header is not None:
+        hcode, hlines = code_of(header), header.splitlines()
+        for f in funcs:
+            if not f['address'] and '::' in f['name'] and not f['scope'] and not f.get('in_class'):
+                f['address'] = header_slot(hcode, hlines, f['name'], known)
+                f['addr_from'] = 'header' if f['address'] else None
     if sink is not None:
         sink[rel] = (funcs, code)
     rows = []
@@ -528,12 +608,16 @@ def scan_text(text, rel, known, ledger_exact, sizes, others=None, sink=None):
 
     # dead reads: per function, its dead statements (and the dead operands of its comma expressions)
     for f in funcs:
-        dead, prev = [], None
+        dead, prev, unreach = [], None, False
         for s0, s1, s in statements(code, f['open'] + 1, f['end']):
             k = dead_kind(s)
-            if not k and prev and prev[2].strip().startswith('return') and not code[prev[1] + 1:s0].strip() \
-                    and s.strip() and not re.match(r'\s*\w+\s*:(?!:)', s):
-                k = 'after return'          # unreachable: no code, but it spends the budget (workflow.md 3.1.1)
+            # unreachable: no code, but it spends the budget (workflow.md 3.1.1); every statement after the return
+            # up to the block's end or a label (`} return; a(); b(); c();`: all three, D14), not only the first
+            after = prev and (re.match(r'return\b', prev[2].strip()) or unreach) and not code[prev[1] + 1:s0].strip() \
+                and s.strip() and not re.match(r'\s*\w+\s*:(?!:)', s)
+            if not k and after:
+                k = 'after return'
+            unreach = bool(after)
             prev = (s0, s1, s)
             if k:
                 st = s0 + len(s) - len(s.lstrip())
@@ -569,6 +653,19 @@ def scan_text(text, rel, known, ledger_exact, sizes, others=None, sink=None):
             r['items'] = [name]
             if spans:
                 r['spans'] = spans
+            if not f['address']:
+                r['held'] = [f'0x{g["address"]:06X}' for g in callers(f['name'])]
+    # site-local volatile reads `*(volatile T *)&x` (provisional register pins, workflow.md 3.1.2; 0x5C25C0,
+    # 0x6661F0): the cast is cut, the plain read stays
+    for f in funcs:
+        vs = list(VOLATILE_CAST.finditer(code, f['open'] + 1, f['end']))
+        if vs:
+            r = row('volatile-read', f, sorted({line_of(code, m.start()) for m in vs}),
+                    '; '.join(' '.join(text[m.start():m.end() + 40].split('\n')[0].split()) for m in vs[:4]),
+                    f'code: site-local volatile cast x{len(vs)}')
+            r['spans'] = [[m.start(), m.end()] for m in vs]
+            r['items'] = [' '.join(text[m.start():re.compile(r'\(*[\w.>\-]*').match(code, m.end()).end()].split())
+                          for m in vs]
             if not f['address']:
                 r['held'] = [f'0x{g["address"]:06X}' for g in callers(f['name'])]
     # #pragma auto_inline(off) ... (on)
@@ -626,13 +723,14 @@ def scan_text(text, rel, known, ledger_exact, sizes, others=None, sink=None):
         if '//' not in l:
             continue
         c = l.split('//', 1)[1]
-        if not BUDGET.search(c) or 'NOT EXACT' in c or re.search(r'poly[ _]budget|\bBudget \(\+', c, re.I) \
-                or MARK.search(c):
+        if not (BUDGET.search(c) or LAYER_WORDS.search(c)) or 'NOT EXACT' in c or MARK.search(c) \
+                or POLY.search(c) and not re.search(r'\binline\b', c, re.I):
             continue
         f = func_at(n) or func_below(n)
         kind = comment_kind(c)
-        twin = next((r for r in rows if f is not None and r['kind'] == kind and r['function'] == f['name']
-                     and r['found'].startswith('code')), None)
+        twin = next((r for r in rows if f is not None and (r['kind'] == kind or (kind, r['kind']) == (
+                     'inline-layer', 'inline-helper')) and r['function'] == f['name'] and r['found'].startswith('code')),
+                    None)       # a layer comment on a helper the code scan found explains that helper
         if twin:                           # the comment explains a device the code scan found
             twin['found'] += ' + comment'
             twin.setdefault('comment', c.strip()[:240])
@@ -1315,6 +1413,10 @@ def cmd_measure(a):
             vs = [v['verdict'] for kk, v in got.items() if not kk.startswith('_') or kk.startswith(('_freeset', '_sweep'))]
             print(f'[{k}/{len(order)}] {rel}: ' + (', '.join(f'{x} {vs.count(x)}' for x in sorted(set(vs))) or
                                                     got.get('_error', 'nothing')), flush=True)
+    if order and not a.freeset and not a.sweep and not getattr(a, 'no_nearmiss', False):
+        # C13: a device measured free in a not-exact function (or holding one) is not yet 'not needed': its near
+        # misses' residue without it, so a removal that worsens one (residue <= NEAR, C5) shows in the table
+        cmd_nearmiss(argparse.Namespace(files=list(order), vms=a.vms))
     return cmd_table(a)
 
 
@@ -1343,6 +1445,48 @@ def evidence_of(r):
     if r['kind'] == 'copy-operator' and r.get('exact') and r.get('address'):
         return f"the client's own out-of-line operator= at {r['address']} (exact)"
     return ''
+
+
+NEAR = 10       # C5: a residue at or under this is a near miss a removal must not worsen
+
+
+def near_hosts(r, exact):
+    """The not-exact client functions a device sits in or holds (its residue may move though no pair does)."""
+    out = set()
+    if r.get('address') and int(r['address'], 16) not in exact:
+        out.add(r['address'])
+    out |= {h for h in r.get('held') or [] if int(h, 16) not in exact}
+    return sorted(out)
+
+
+def nearmiss_by_row():
+    """{row key: {address: 'identical' | 'residue a -> b' | 'error: ..'}} from `nearmiss`'s results."""
+    out = {}
+    for v in (load('nearmiss', {}) or {}).values():
+        for k in v.get('rows', []):
+            out.setdefault(k, {}).update(v.get('near') or {})
+    return out
+
+
+def near_status(r, hosts, got):
+    """(status, {address: result}) of a device measured free (no pair lost) whose host is not exact (C13): the
+    residue each near miss has without it, `worsens near miss` when one at or under NEAR (C5) grows."""
+    parts, worse, todo = [], [], []
+    for h in hosts:
+        v = got.get(h)
+        if v is None:
+            todo.append(h)
+            continue
+        parts.append(f'{h} {v}')
+        m = re.match(r'residue (\d+) -> (\d+)', v)
+        if m and int(m.group(1)) <= NEAR and int(m.group(2)) > int(m.group(1)):
+            worse.append(h)
+    s = 'no pair lost (device not needed for pairs); not exact: ' + (', '.join(parts) or '-')
+    if todo:
+        s += '; residue unmeasured for ' + ' '.join(todo) + ' (`budgetdev.py nearmiss`)'
+    if worse:
+        s += '; worsens near miss ' + ' '.join(worse) + ' (C5: keep, mark)'
+    return s, {h: got.get(h, 'unmeasured') for h in hosts}
 
 
 def marked_cell(r):
@@ -1374,6 +1518,8 @@ def cmd_table(a):
             rk, form = k[len('_sweep|'):].rsplit('|', 1)
             sweeps.setdefault(rk, {})[form] = v['verdict']
     reg = register_measures()           # the committed register's measurements, by the device's text
+    allexact = context(classes=False)[3]
+    nms = nearmiss_by_row()
     carried = 0
     for r in scan['rows']:
         n = len(r.get('spans') or [])
@@ -1395,6 +1541,8 @@ def cmd_table(a):
         ev = evidence_of(r)
         if m and m['verdict'] == 'holds':
             r['status'] = 'budget-held, ' + ('client-evidenced: ' + ev if ev else 'source unproven')
+        elif m and m['verdict'] == 'free' and near_hosts(r, allexact):
+            r['status'], r['nearmiss'] = near_status(r, near_hosts(r, allexact), nms.get(row_key(r)) or {})
         elif m and m['verdict'] in ('free', 'gains'):
             r['status'] = 'both exact (device not needed)' if m['verdict'] == 'free' else 'device costs pairs'
         elif m:
@@ -1480,6 +1628,11 @@ def cmd_table(a):
           f'layers / helpers / pragmas; '
           f'{sum(s["holds"] for s in summ.values())} hold pairs ({len(held)} ledger pairs), '
           f'{sum(s["free"] for s in summ.values())} not needed; {os.path.relpath(OUT_MD, ROOT)}')
+    near = [r for r in rows if r.get('nearmiss')]
+    if near:
+        print(f'table: of the not needed, {len(near)} sit in or hold a not-exact function (C13): '
+              f'{sum("worsens near miss" in r["status"] for r in near)} worsen a near miss (residue <= {NEAR}, C5), '
+              f'{sum("unmeasured" in r["status"] for r in near)} residue unmeasured (`budgetdev.py nearmiss`)')
     return 0
 
 
@@ -1495,6 +1648,8 @@ def main(argv=None):
     m.add_argument('--vms', type=int, default=2, help='VMs per file batch (trybatch --vms)')
     m.add_argument('--kinds', help='comma list of kinds to measure (default: ' + ','.join(MEASURABLE) + ')')
     m.add_argument('--redo', action='store_true', help='measure files already measured again')
+    m.add_argument('--no-nearmiss', action='store_true', help='skip the near-miss residue of the devices measured '
+                   'free in (or holding) a not-exact function (C13: run by default after a plain measure)')
     m.add_argument('--sweep', action='store_true',
                    help="each holding dead-read row's count swept: only its first / last m of n reads kept")
     m.add_argument('--freeset', action='store_true',
