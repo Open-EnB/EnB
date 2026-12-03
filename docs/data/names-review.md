@@ -10,7 +10,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 5 | the client names it (a string, RTTI, an assert, `__FILE__`, the thunk order) | 1548 | 658 |
 | 4 | unused | 0 | 0 |
 | 3 | two models agree, and the name follows the conventions | 6336 | 0 |
-| 2 | one namer's description of what it is or does | 6552 | 3226 |
+| 2 | one namer's description of what it is or does | 6559 | 3225 |
 | 1 | does not describe: a placeholder, a filler name (untagged declarations score 1 too: declcensus.py) | 18786 | 5247 |
 
 ## For review (score 3 and below)
@@ -7877,7 +7877,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown114` | `app/client/ui_analyze.h:58` | untagged neutral name |
 | 1 | `Unknown118` | `app/client/ui_analyze.h:59` | untagged neutral name |
 | 1 | `Unknown_Find_Field` | `app/client/ui_attrb.cpp:102` | untagged neutral name |
-| 1 | `Unknown_Find_Set_Layer` | `app/client/ui_attrb.cpp:103` | neutral: neutral (D10): one more inline layer over the set find (0x547FD0: its Cast goes out of line first, the changed find's stays inline as the client's) |
+| 1 | `Unknown_Find_Set_Layer` | `app/client/ui_attrb.cpp:103` | neutral: neutral (D10): one more inline layer over the set find (0x547FD0: its Cast goes out of line first, the changed find's stays inline as the client's)	// device (D302): inline-layer, holds 0x547FD0 |
 | 1 | `Unknown_Find_Valid` | `app/client/ui_attrb.cpp:105` | neutral: neutral (D10), as ui_avatar_cust.cpp's; the member's test as one conditional (the if form with Is_Valid loses 0x5477C0) |
 | 1 | `n` | `app/client/ui_attrb.cpp:105` | neutral: parameter of Unknown_Find_Valid |
 | 1 | `t` | `app/client/ui_attrb.cpp:105` | neutral: parameter of Unknown_Find_Valid |
@@ -21432,6 +21432,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `avatar` | `app/client/ui_attrb.cpp:227` | builder: holds Client->As_Space_Client()->Unknown_74C840(Client->Get_Avatar_ID()) |
 | 2 | `money` | `app/client/ui_attrb.cpp:320` | builder |
 | 2 | `field` | `app/client/ui_attrb.cpp:321` | builder |
+| 2 | `aux` | `app/client/ui_attrb.cpp:399` | builder: the space client's aux data root |
 | 2 | `Activate` | `app/client/ui_attrb.h:26` | d24: override of the NAME 5 virtual |
 | 2 | `Process_Input` | `app/client/ui_attrb.h:30` | d24: override of the NAME 5 virtual |
 | 2 | `Process_Input` | `app/client/ui_attrb.h:64` | d24: override of the NAME 5 virtual |
@@ -22244,10 +22245,15 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `Activate` | `app/client/ui_refinery.h:26` | d24: override of the NAME 5 virtual |
 | 2 | `Process_Input` | `app/client/ui_refinery.h:29` | d24: InterfaceClass's / override of the NAME 5 virtual |
 | 2 | `State` | `app/client/ui_refinery.h:60` | builder: the assert's |
-| 2 | `Selected_Year` | `app/client/ui_registration.cpp:2080` | what it returns |
+| 2 | `Selected_Number` | `app/client/ui_registration.cpp:2080` | builder: what it returns: the selected item read as a number (the day and year combos); was Selected_Year |
+| 2 | `box` | `app/client/ui_registration.cpp:2080` | builder: parameter of Selected_Number |
 | 2 | `month` | `app/client/ui_registration.cpp:2084` | builder: the month combo's selected index (0-based, DaysInMonth's) |
 | 2 | `day` | `app/client/ui_registration.cpp:2085` | builder: the day combo's selected index |
-| 2 | `year` | `app/client/ui_registration.cpp:2088` | builder: the selected year (Selected_Year) |
+| 2 | `year` | `app/client/ui_registration.cpp:2088` | builder: the selected year (Selected_Number) |
+| 2 | `day` | `app/client/ui_registration.cpp:3304` | builder: the day combo's number |
+| 2 | `year` | `app/client/ui_registration.cpp:3306` | builder: the year combo's number |
+| 2 | `year` | `app/client/ui_registration.cpp:3402` | builder: the year combo's number |
+| 2 | `year` | `app/client/ui_registration.cpp:3491` | builder: the year combo's number |
 | 2 | `ui_registration.h` | `app/client/ui_registration.h:16` | d24: header name assumed from ui_registration.cpp |
 | 2 | `Process_Input` | `app/client/ui_registration.h:84` | d24: override of the NAME 5 virtual |
 | 2 | `UIScanButtonNames` | `app/client/ui_scan.cpp:34` | what it holds |
@@ -28620,7 +28626,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 3 | `Fonts` | `app/client/ui_mfdm.h:101` | agree qwen+sonnet; was Lines: what it holds |
 | 3 | `Pitch` | `app/client/ui_mfdm.h:102` | agree qwen+sonnet: its label 'Pitch: %d' |
 | 3 | `Heading` | `app/client/ui_mfdm.h:103` | agree qwen+sonnet: its label 'Heading: %d' |
-| 3 | `Find_Field_Outlined` | `app/client/ui_missn.cpp:182` | agree qwen+sonnet; was Unknown_Find_Field_Outlined: neutral (D10)	// D272: four dead size() reads (six before 0x5C4C90's test read the member) send the find out of line as the client's 0x5AA9D0 |
+| 3 | `Find_Field_Outlined` | `app/client/ui_missn.cpp:182` | agree qwen+sonnet; was Unknown_Find_Field_Outlined: neutral (D10)	// device (D302): dead-read x3, holds 0x5C4C90 0x5AA9D0 (with Is_Active() at the talk-tree test; 0-2 lose both, D1) |
 | 3 | `missions` | `app/client/ui_missn.cpp:220` | agree qwen+sonnet |
 | 3 | `missions` | `app/client/ui_missn.cpp:338` | agree qwen+sonnet |
 | 3 | `client` | `app/client/ui_missn.h:27` | agree qwen+sonnet: as BioInterface's |
