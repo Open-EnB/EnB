@@ -1,0 +1,63 @@
+HYPOTHESIS = ('F2 0x67F7F0 batch 8 (lever: the element / slot locals crossed; batch 6\'s reference slot with an unnamed index '
+              'is the one form whose loop divides by max_lines\' slot as the client does): slot as two evaluations / a '
+              'reference / an iterator x a raw font pointer local or not x the element reference or old[i] x index named '
+              'or not x the zero test of the slot through Peek() or the conversion; with the grow test flipped')
+FILE = 'app/client/chat_window.cpp'
+SYMBOL = 'ChatWindowClass::Resize_Fonts'
+ADDRESS = 0x67F7F0
+
+GROW = '\t} else if (old_size < max_lines + 4) {\n'
+GROW_F = '\t} else if (max_lines + 4 > old_size) {\n'
+LOOP = ('\tfor (unsigned int i = 0; i < old_size; i++) {\n'
+        '\t\tRefCountPtr<ChatWindowFont> &font = old[i];  // NAME 2 builder\n'
+        '\t\tif (font.Peek()) {\n'
+        '\t\t\tif (font->Line.Peek()) {\n'
+        '\t\t\t\tunsigned int index = font->Line->ID % max_lines;\n'
+        '\t\t\t\tif (!Fonts[index].Peek()) {\n'
+        '\t\t\t\t\tFonts[index] = font;\n'
+        '\t\t\t\t} else {\n'
+        '\t\t\t\t\tfont->Set_Line(RefCountPtr<ChatLineData>());\n'
+        '\t\t\t\t}\n'
+        '\t\t\t}\n'
+        '\t\t\tfont = NULL;\n'
+        '\t\t}\n'
+        '\t}\n')
+V = 'std::vector< RefCountPtr<ChatWindowFont> >'
+T = '\t\t\t\t'
+
+
+def loop(slot, raw, ref, named):
+    el = 'font' if ref else 'old[i]'
+    p = 'font_ptr' if raw else el
+    s = '\tfor (unsigned int i = 0; i < old_size; i++) {\n'
+    if ref:
+        s += '\t\tRefCountPtr<ChatWindowFont> &font = old[i];\n'
+    if raw:
+        s += '\t\tChatWindowFont *font_ptr = ' + el + '.Peek();\n'
+    s += '\t\tif (' + ('font_ptr' if raw else el + '.Peek()') + ') {\n'
+    s += '\t\t\tif (' + p + '->Line.Peek()) {\n'
+    idx = p + '->Line->ID % max_lines'
+    if named:
+        s += T + 'unsigned int index = ' + idx + ';\n'
+        idx = 'index'
+    if slot == 'two':
+        test, store = '!Fonts[' + idx + '].Peek()', 'Fonts[' + idx + '] = ' + el + ';'
+    elif slot == 'ref':
+        s += T + 'RefCountPtr<ChatWindowFont> &slot = Fonts[' + idx + '];\n'
+        test, store = '!slot.Peek()', 'slot = ' + el + ';'
+    else:
+        s += T + V + '::iterator slot = Fonts.begin() + ' + idx + ';\n'
+        test, store = '!slot->Peek()', '*slot = ' + el + ';'
+    s += (T + 'if (' + test + ') {\n' + T + '\t' + store + '\n' + T + '} else {\n'
+          + T + '\t' + p + '->Set_Line(RefCountPtr<ChatLineData>());\n' + T + '}\n\t\t\t}\n')
+    return s + '\t\t\t' + el + ' = NULL;\n\t\t}\n\t}\n'
+
+
+FORMS = {}
+for slot in ('two', 'ref', 'it'):
+    for raw in (0, 1):
+        for ref in (0, 1):
+            for named in (0, 1):
+                if (slot, raw, ref, named) == ('two', 0, 1, 1):
+                    continue
+                FORMS['%s_p%d_r%d_n%d' % (slot, raw, ref, named)] = [(GROW, GROW_F), (LOOP, loop(slot, raw, ref, named))]
