@@ -1,12 +1,9 @@
 // Earth & Beyond client (reconstruction)
 /*
-**	The harvestable's constructor with the skill and item families' (ui_mfd_extended_context_harvestable: 0x5C0FD0).
-**	The aux-data constructors are gated by family in aux_roots.h / aux_roots_send.h: an object compiles
-**	(and numbers at start-up, the Delta templates' per-class globals: workflow.md 3.4) exactly the
-**	families whose constructors it sees, as the client's objects do (their initialisers from 0xBE3B44).
-**	Include this header first, before anything that includes aux_roots.h (the macros must come first).
+**	The Harvestable root: its class and inline constructor 0x6F9ED0 over the item family's classes, a plain header
+**	(co.cpp's factory builds it; ui_mfd_extended_context_harvestable numbers its types, 0x5C0FD0).
 **
-**	// NAME 1 [aux_harvestable.h]: provisional file name (the client's headers are not named by any string)
+**	// NAME 1 [aux_harvestable.h]: provisional file name and placement, D137 (the client's headers are not named by any string)
 */
 
 #if defined(_MSC_VER)
@@ -17,10 +14,35 @@
 #define __AUX_HARVESTABLE_H
 
 #include "..\shared\auxdata\delta_numbering.h"
-#define AUX_CTORS_HARVESTABLE
-#define AUX_CTORS_SKILL
-#include "aux_roots_skill.h"	// the skill classes, then the item's (ui_mfd_extended_context_harvestable)
-#include "aux_item.h"
-#include "aux_roots_send.h"
+#include "aux_roots_item.h"
+
+// vtable 0xB010C0, constructor 0x6F9ED0
+// NAME 5 thunk A: binary.md 5.11; before the rename NAME 2 d24: the client's root string "Harvestable", Westwood XxxClass (D24); structure = Net-7 AuxHarvestable / C# HarvestableObject (C# fields = ours (same names, same order); Net-7 Construct 4 children = ours)
+class HarvestableAuxDataClass : public AuxDataClass
+{
+public:
+	HarvestableAuxDataClass(int unknown);  // NAME 5 thunk A [unknown 2]
+	~HarvestableAuxDataClass() {}	// 0x6FA5E0: user-declared (it stores the vtable first)  // NAME 5 thunk A
+
+	DeltaString Name;	// +0xA0  // NAME 5 string: the aux tree's field name
+	DeltaItemArrayClass<DeltaItemContainer> HarvestableResources;	// +0x128  // NAME 5 string: the aux tree's field name
+	DeltaTemplate<float> PercentFull;	// +0x1C4  // NAME 5 string: the aux tree's field name
+	DeltaTemplate<int> TechLevel;	// +0x24C  // NAME 5 string: the aux tree's field name
+};
+
+// Harvestable (0x6F9ED0)
+inline HarvestableAuxDataClass::HarvestableAuxDataClass(int unknown) :  // NAME 5 thunk A [unknown 2]
+	AuxDataClass(unknown, "Harvestable"),
+	Name("Name", "Harvestable"),
+	HarvestableResources("HarvestableResources", 40),
+	PercentFull("PercentFull", 1.0f),
+	TechLevel("TechLevel", -1)
+{
+	Add(&Name);
+	Add(&HarvestableResources);
+	Add(&PercentFull);
+	Add(&TechLevel);
+	DeltaContainer::Initialize();
+}
 
 #endif //__AUX_HARVESTABLE_H

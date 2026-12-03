@@ -34,8 +34,8 @@
 #include <vector>
 #include <set>
 #include <algorithm>
-#define AUX_CTORS_FACTION	// Player's Reputation.Faction: AUX_ROOTS_ALL (co.cpp's) leaves the Faction family out
-#include "aux_roots_all.h"
+#include "aux_roots.h"	// co.cpp's roots
+#include "aux_roots_send.h"	// the Hull root and the Player root's tree (sclient.cpp's)
 #include "linearbu.h"
 #include "encode.h"
 #include "policy.h"

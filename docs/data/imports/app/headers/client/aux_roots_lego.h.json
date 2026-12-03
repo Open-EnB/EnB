@@ -1,4 +1,4 @@
 {
  "copy": "reconstructed",
- "description": "The lego classes (Attachment, Lego); in a header of its own so that the family headers (aux_<family>.h) can include it first, in the order the client's objects number the classes (their numbering initialisers); aux_roots.h includes it back in its place; hand-maintained since 2026-12-03 (tools/re/auxroots.py wrote it until then, M1.3, D43; PROVISIONAL file name)"
+ "description": "The lego classes (Attachment with its constructor in its class, Lego) (RECONSTRUCTED; PROVISIONAL file name and placement, D137)"
 }

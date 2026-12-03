@@ -12,7 +12,7 @@
 #ifndef __AUX_ROOTS_HULL_H
 #define __AUX_ROOTS_HULL_H
 
-#include "aux_roots_types.h"
+#include "aux_shipinv.h"	// the root holds a ship inventory
 
 // NAME 5: the client's Get_Type_Name string 'HullPreviewStatusEnum' (KVPair vtable 0xB03A7C, 0x759B50 inline), leaf vtable 0xB03A24
 enum HullPreviewStatusEnum { UNKNOWN_B03A24_0 };	// vtable 0xB03A24, 4 bytes
@@ -25,29 +25,7 @@ inline bool String_To_Value(const char *text, HullPreviewStatusEnum *value) { re
 class HullPreviewAuxDataClass : public UnknownSendRootClass
 {
 public:
-#if (defined(AUX_ROOTS_ALL) || defined(AUX_CTORS_HULL)) && !defined(AUX_CTORS_PLAYER)
-	HullPreviewAuxDataClass(int unknown) :
-		UnknownSendRootClass(unknown, "Hull"),
-		Name("Name", ""),
-		Owner("Owner", ""),
-		Inventory("Inventory"),
-		HullIndex("HullIndex"),
-		BaseAsset("BaseAsset"),
-		ExchangeCost("ExchangeCost"),
-		Status("Status")
-	{
-		Add(&Name);
-		Add(&Owner);
-		Add(&Inventory);
-		Add(&HullIndex);
-		Add(&BaseAsset);
-		Add(&ExchangeCost);
-		Add(&Status);
-		Initialize();
-	}
-#else
 	HullPreviewAuxDataClass(int unknown);
-#endif
 
 	DeltaString Name;	// +0xAC  // NAME 5 string: the aux tree's field name
 	DeltaString Owner;	// +0x134  // NAME 5 string: the aux tree's field name

@@ -1,0 +1,4 @@
+{
+ "copy": "reconstructed",
+ "description": "radar_system's aux headers in its object's numbering order (the group family, then the Ship root); one header because its asserts fix its line count (RECONSTRUCTED; PROVISIONAL file name and placement, D137)"
+}

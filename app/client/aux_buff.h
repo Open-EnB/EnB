@@ -1,13 +1,11 @@
 // Earth & Beyond client (reconstruction)
 /*
-**	The buff constructors: Element (below: inline, plain in the roots' object), Buff, the Elements and BuffMap arrays
-**	(delta_item_array.h's DeltaDerivedItemArrayClass<T>; ui_buff: 0x561C10-0x561D30).
-**	The aux-data constructors are gated by family in aux_roots.h / aux_roots_send.h: an object compiles
-**	(and numbers at start-up, the Delta templates' per-class globals: workflow.md 3.4) exactly the
-**	families whose constructors it sees, as the client's objects do (their initialisers from 0xBE3B44).
-**	Include this header first, before anything that includes aux_roots.h (the macros must come first).
+**	The buff family: aux_roots_buff.h's classes and the element's constructor 0x707430 (the Elements and BuffMap
+**	arrays are delta_item_array.h's DeltaDerivedItemArrayClass<T>; ui_buff 0x561C10-0x561D30, mainview), a plain
+**	header: an object that includes it numbers the buff family's types and no other family's. The ship's root
+**	includes it last (the element's constructor follows the item family's in co's and sclient's objects).
 **
-**	// NAME 1 [aux_buff.h]: provisional file name (the client's headers are not named by any string)
+**	// NAME 1 [aux_buff.h]: provisional file name and placement, D137 (the client's headers are not named by any string)
 */
 
 #if defined(_MSC_VER)
@@ -18,11 +16,10 @@
 #define __AUX_BUFF_H
 
 #include "..\shared\auxdata\delta_numbering.h"
-#define AUX_CTORS_BUFF
-#include "aux_roots.h"
+#include "aux_roots_buff.h"
 
 // Ship.BuffArray.N.Elements.N (0x707430)
-#if !defined(AUX_ROOTS_ALL)
+#if !defined(AUX_BUFF_ELEMENT_OUT_OF_LINE)	// co.cpp's copy is a plain function (0x707430 is lost when it is inline, measured: aux_roots.h)
 inline
 #endif
 DeltaBuffElementContainer::DeltaBuffElementContainer(const char *name) :  // NAME 5 thunk A [name 2]
