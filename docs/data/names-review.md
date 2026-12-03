@@ -9,8 +9,8 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 |---|---|---|---|
 | 5 | the client names it (a string, RTTI, an assert, `__FILE__`, the thunk order) | 1576 | 661 |
 | 4 | unused | 0 | 0 |
-| 3 | two models agree, and the name follows the conventions | 6321 | 0 |
-| 2 | one namer's description of what it is or does | 6787 | 3220 |
+| 3 | two models agree, and the name follows the conventions | 6319 | 0 |
+| 2 | one namer's description of what it is or does | 6814 | 3220 |
 | 1 | does not describe: a placeholder, a filler name (untagged declarations score 1 too: declcensus.py) | 18737 | 5213 |
 
 ## For review (score 3 and below)
@@ -18963,6 +18963,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `DeltaDecorationClass` | `app/client/aux_roots_decoration.h:18` | d24: the client's root string "Decoration", Westwood XxxClass (D24); structure = C# DecorationObject (C# fields = ours (same names, same order)) |
 | 2 | `name` | `app/client/aux_roots_group.h:25` | builder: parameter of DeltaGroupMember |
 | 2 | `DeltaGroupInfoClass` | `app/client/aux_roots_group.h:34` | net7: Net-7 AuxGroupInfo confirmed by structure (C# fields = ours (same names, same order); Net-7 Construct 11 children = ours); C# PilotGroupInfo |
+| 2 | `Type_Name` | `app/client/aux_roots_hull.h:19` | builder: the pairs' type-name overload (kv_pair.h's Get_Type_Name passes the value) |
 | 2 | `DeltaHullClass` | `app/client/aux_roots_hull.h:24` | d24: the client's root string "Hull", Westwood XxxClass (D24); structure = - (no match) |
 | 2 | `DeltaItemClass` | `app/client/aux_roots_item.h:18` | net7: Net-7 AuxItem confirmed by structure (C# fields = ours (same names, same order); Net-7 Construct 10 children = ours); C# Item |
 | 2 | `DeltaEffectClass` | `app/client/aux_roots_item.h:37` | net7: Net-7 AuxEffect confirmed by structure (C# fields = ours (same names, same order); Net-7 Construct 4 children = ours); C# ItemEffects |
@@ -18994,7 +18995,15 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `name` | `app/client/aux_roots_skill.h:22` | builder: parameter of DeltaSkill |
 | 2 | `name` | `app/client/aux_roots_skill.h:38` | builder: parameter of DeltaSkillAbility |
 | 2 | `DeltaRPGInfoClass` | `app/client/aux_roots_skill.h:50` | net7: Net-7 AuxRPGInfo confirmed by structure (C# fields = ours (same names, same order); Net-7 Construct 16 children = ours); C# PilotRpgInfo |
+| 2 | `Type_Name` | `app/client/aux_roots_types.h:50` | builder: the pairs' type-name overload |
+| 2 | `Type_Name` | `app/client/aux_roots_types.h:62` | builder: the pairs' type-name overload (kv_pair.h's Get_Type_Name passes the value) |
+| 2 | `Type_Name` | `app/client/aux_roots_types.h:67` | builder: the pairs' type-name overload |
+| 2 | `Type_Name` | `app/client/aux_roots_types.h:68` | builder: the pairs' type-name overload |
+| 2 | `Type_Name` | `app/client/aux_roots_types.h:69` | builder: the pairs' type-name overload |
+| 2 | `Type_Name` | `app/client/aux_roots_types.h:70` | builder: the pairs' type-name overload |
+| 2 | `Type_Name` | `app/client/aux_roots_types.h:89` | builder: the pairs' type-name overload (kv_pair.h's Get_Type_Name passes the value) |
 | 2 | `Type_Name` | `app/client/aux_roots_types.h:93` | builder: strconv_lib.h's type-name overload |
+| 2 | `Type_Name` | `app/client/aux_roots_types.h:118` | builder: the pairs' type-name overload (kv_pair.h's Get_Type_Name passes the value) |
 | 2 | `delay` | `app/client/avatar.cpp:1618` | builder |
 | 2 | `delay` | `app/client/avatar.cpp:1695` | builder |
 | 2 | `anim` | `app/client/avatar.cpp:1775` | builder: the animation number of the tag |
@@ -19308,6 +19317,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `Object` | `app/client/client_object_events.h:18` | what it holds |
 | 2 | `Old` | `app/client/client_object_events.h:19` | what it holds |
 | 2 | `New` | `app/client/client_object_events.h:20` | what it holds |
+| 2 | `changed` | `app/client/co.cpp:553` | builder: whether the X / Y clamp moved the position |
 | 2 | `co.cpp` | `app/client/co.cpp:841` | the class id the handlers test |
 | 2 | `type` | `app/client/co.cpp:1215` | builder: parameter of ClientObjectClass::Unknown_Create_Aux_Root |
 | 2 | `root` | `app/client/co.cpp:1448` | builder: parameter of Unknown_Find_Inner |
@@ -23089,6 +23099,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `Text` | `app/common/guild_strings.cpp:10` | what it holds |
 | 2 | `guild_strings.h` | `app/common/guild_strings.h:16` | d24: header name assumed from the client's guild_strings.cpp |
 | 2 | `interrupt_defs.h` | `app/common/interrupt_defs.h:17` | d24: header name assumed from the client's interrupt_defs.cpp |
+| 2 | `Type_Name` | `app/common/interrupt_defs.h:22` | builder: the pairs' type-name overload (kv_pair.h's Get_Type_Name passes the value) |
 | 2 | `ItemEffectClass::ItemEffectClass` | `app/common/item_effect.cpp:18` | builder: the members they fill |
 | 2 | `description` | `app/common/item_effect.cpp:18` | builder: parameter of ItemEffectClass::ItemEffectClass |
 | 2 | `usage` | `app/common/item_effect.cpp:18` | builder: parameter of ItemEffectClass::ItemEffectClass |
@@ -23226,6 +23237,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `String_To_Value` | `app/common/sector_types.h:25` | builder: race.h's converters' names |
 | 2 | `Value_To_String` | `app/common/sector_types.h:26` | builder: race.h's converters' names |
 | 2 | `skill_level_availability.h` | `app/common/skill_level_availability.h:19` | d24: header name assumed from the client's skill_level_availability.cpp |
+| 2 | `Type_Name` | `app/common/skill_level_availability.h:53` | builder: the pairs' type-name overload (kv_pair.h's Get_Type_Name passes the value) |
 | 2 | `CLASS_QUALIFICATION_NOT_FOUND` | `app/common/skill_level_availability.h:61` | builder: parameter of ClassQualification |
 | 2 | `starbase_defs.h` | `app/common/starbase_defs.h:16` | d24: header name assumed from the client's starbase_defs.cpp |
 | 2 | `TextGadgetFlags` | `app/common/stredit.cpp:454` | builder: was Unknown_B08C9C (an old NAME 3 vote) |
@@ -24248,7 +24260,6 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `Get_Change` | `app/shared/auxdata/delta_interpolator.h:32` | describes what it does |
 | 2 | `Update` | `app/shared/auxdata/delta_interpolator.h:33` | describes what it does |
 | 2 | `Set` | `app/shared/auxdata/delta_interpolator.h:34` | describes what it does |
-| 2 | `Get_Type_Name` | `app/shared/auxdata/delta_money.cpp:19` | builder |
 | 2 | `Is_Changed` | `app/shared/auxdata/delta_money.cpp:20` | builder |
 | 2 | `Get_Value_String` | `app/shared/auxdata/delta_money.cpp:20` | builder: parameter of Is_Changed |
 | 2 | `buf` | `app/shared/auxdata/delta_money.cpp:20` | builder: parameter of Is_Changed |
@@ -24486,6 +24497,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `AvatarDescriptionClass::AvatarDefinitions` | `app/shared/avatar_desc.cpp:18` | avatardef.ini (initialiser 0x4BE970, before the constructors; atexit 0x4BE9A0 guarded: a static member) |
 | 2 | `AvatarRaceNames` | `app/shared/avatar_desc.cpp:414` | what it holds |
 | 2 | `AvatarProfessionNames` | `app/shared/avatar_desc.cpp:415` | what it holds |
+| 2 | `Type_Name` | `app/shared/avatar_desc.cpp:1111` | builder: the pairs' type-name overload |
 | 2 | `avatar_desc.h` | `app/shared/avatar_desc.h:18` | d24: header name assumed from the client's avatar_desc.cpp |
 | 2 | `AvatarDefinitions` | `app/shared/avatar_desc.h:32` | what it holds |
 | 2 | `name` | `app/shared/avatar_desc.h:35` | Load_Defaults' |
@@ -24732,6 +24744,9 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `Seconds` | `app/shared/kv_acc_time.h:48` | what it holds |
 | 2 | `Get` | `app/shared/kv_accessor.h:21` | describes what it does |
 | 2 | `Set` | `app/shared/kv_accessor.h:22` | describes what it does |
+| 2 | `Type_Name` | `app/shared/kv_encoder.cpp:13` | builder: the pairs' type-name overload (kv_pair.h's Get_Type_Name passes the value) |
+| 2 | `Type_Name` | `app/shared/kv_encoder.cpp:14` | builder: the pairs' type-name overload (kv_pair.h's Get_Type_Name passes the value) |
+| 2 | `Type_Name` | `app/shared/kv_encoder.cpp:17` | builder: the pairs' type-name overload (kv_pair.h's Get_Type_Name passes the value) |
 | 2 | `Value0` | `app/shared/kv_encoder.cpp:33` | what it holds |
 | 2 | `Value1` | `app/shared/kv_encoder.cpp:34` | what it holds |
 | 2 | `kv_encoder.h` | `app/shared/kv_encoder.h:6` | builder: PROVISIONAL |
@@ -24775,7 +24790,12 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `Update_Saved` | `app/shared/kv_pair.h:37` | descriptive name of the vtable slot (D57) |
 | 2 | `Key` | `app/shared/kv_pair.h:39` | builder: after the assert's parameter key (kv_pair.cpp) |
 | 2 | `KVPairTemplateClass` | `app/shared/kv_pair.h:52` | after KVPairClass (D24) and its template role |
-| 2 | `Value` | `app/shared/kv_pair.h:77` | describes what it does |
+| 2 | `Get_Value_String` | `app/shared/kv_pair.h:81` | builder: the slot's (D57) |
+| 2 | `buf` | `app/shared/kv_pair.h:81` | builder: parameter of Get_Value_String |
+| 2 | `size` | `app/shared/kv_pair.h:81` | builder: parameter of Get_Value_String |
+| 2 | `Is_Changed` | `app/shared/kv_pair.h:86` | builder: the slot's (D57) |
+| 2 | `Update_Saved` | `app/shared/kv_pair.h:90` | builder: the slot's (D57) |
+| 2 | `Value` | `app/shared/kv_pair.h:96` | describes what it does |
 | 2 | `KVStringPairClass::KVStringPairClass` | `app/shared/kv_pair_string.cpp:17` | builder |
 | 2 | `key` | `app/shared/kv_pair_string.cpp:17` | builder: parameter of KVStringPairClass::KVStringPairClass |
 | 2 | `accessor` | `app/shared/kv_pair_string.cpp:17` | builder: parameter of KVStringPairClass::KVStringPairClass |
@@ -25232,6 +25252,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `object` | `app/shared/shipcust_desc.cpp:149` | builder: parameter of ShipCustomizationDesc::Unknown_00 |
 | 2 | `shipcust_desc.h` | `app/shared/shipcust_desc.h:20` | d24: header name assumed from the client's shipcust_desc.cpp |
 | 2 | `METAL_*` | `app/shared/shipcust_desc.h:31` | the converters' names |
+| 2 | `Type_Name` | `app/shared/shipcust_desc.h:36` | builder: the pairs' type-name overload |
 | 2 | `ShipCustSettingsClass` | `app/shared/shipcust_desc.h:47` | the parts' key 'Settings%d' |
 | 2 | `ShipCustSettingsClass` | `app/shared/shipcust_desc.h:50` | builder: the class's default constructor |
 | 2 | `ShipCustPartClass` | `app/shared/shipcust_desc.h:63` | the description's key 'PartAttributes%d' |
@@ -25343,6 +25364,10 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `Type_Name` | `app/shared/strconv_lib.h:50` | describes what it does |
 | 2 | `Value_To_String` | `app/shared/strconv_lib.h:51` | builder |
 | 2 | `String_To_Value` | `app/shared/strconv_lib.h:52` | builder |
+| 2 | `Type_Name` | `app/shared/strconv_lib.h:55` | builder: the pairs' type-name overload (kv_pair.h's Get_Type_Name passes the value) |
+| 2 | `Type_Name` | `app/shared/strconv_lib.h:56` | builder: the pairs' type-name overload (kv_pair.h's Get_Type_Name passes the value) |
+| 2 | `Type_Name` | `app/shared/strconv_lib.h:57` | builder: the pairs' type-name overload (kv_pair.h's Get_Type_Name passes the value) |
+| 2 | `Type_Name` | `app/shared/strconv_lib.h:58` | builder: the pairs' type-name overload (kv_pair.h's Get_Type_Name passes the value) |
 | 2 | `Get` | `app/shared/string_value.h:20` | describes what it does |
 | 2 | `Set` | `app/shared/string_value.h:21` | describes what it does |
 | 2 | `Erase_Char` | `app/shared/symbol_substitution.cpp:98` | describes what it does (not in the client: a one-line layer, D272) |
@@ -25424,6 +25449,8 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `object` | `app/shared/unknown_login_data.cpp:126` | builder: parameter of CharacterInfoClass::Unknown_00 |
 | 2 | `new` | `app/shared/unknown_new.cpp:7` | builder: the standard placement form |
 | 2 | `p` | `app/shared/unknown_new.cpp:7` | builder: parameter of new |
+| 2 | `Type_Name` | `app/shared/unknown_packetdata.h:30` | builder: the pairs' type-name overload |
+| 2 | `Type_Name` | `app/shared/unknown_packetdata.h:31` | builder: the pairs' type-name overload |
 | 2 | `object` | `app/shared/unknown_px_callbacks.h:27` | builder: parameter of PxBoxCallback |
 | 2 | `callback` | `app/shared/unknown_px_callbacks.h:27` | builder: parameter of PxBoxCallback |
 | 2 | `extent` | `app/shared/unknown_px_callbacks.h:27` | builder: parameter of PxBoxCallback |
@@ -31273,11 +31300,9 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 3 | `Get_Type_Name` | `app/shared/kv_pair.h:33` | agree qwen+sonnet: descriptive name of the vtable slot (D57) |
 | 3 | `Get_Even` | `app/shared/kv_pair.h:44` | agree qwen+sonnet; was Get_Unknown08: neutral (D10) |
 | 3 | `Get_Odd` | `app/shared/kv_pair.h:45` | agree qwen+sonnet; was Get_Unknown09: neutral (D10) |
-| 3 | `Clone` | `app/shared/kv_pair.h:69` | agree qwen+sonnet |
-| 3 | `Get_Type_Name` | `app/shared/kv_pair.h:70` | agree qwen+sonnet |
-| 3 | `Accessor` | `app/shared/kv_pair.h:76` | agree qwen+sonnet: after the assert's parameter accessor (kv_pair.cpp) |
-| 3 | `Clone` | `app/shared/kv_pair.h:87` | agree qwen+sonnet |
-| 3 | `Get_Type_Name` | `app/shared/kv_pair.h:92` | agree qwen+sonnet |
+| 3 | `Clone` | `app/shared/kv_pair.h:73` | agree qwen+sonnet |
+| 3 | `Get_Type_Name` | `app/shared/kv_pair.h:77` | agree qwen+sonnet |
+| 3 | `Accessor` | `app/shared/kv_pair.h:95` | agree qwen+sonnet: after the assert's parameter accessor (kv_pair.cpp) |
 | 3 | `Accessor` | `app/shared/kv_pair_string.h:39` | agree qwen+sonnet: after the assert's parameter accessor (kv_pair_string.cpp) |
 | 3 | `Add_Tick_Seconds` | `app/shared/kv_time_adds.cpp:14` | agree qwen+sonnet: what it does |
 | 3 | `Add_Tenths_Seconds` | `app/shared/kv_time_adds.cpp:20` | agree qwen+sonnet: what it does |
@@ -32125,7 +32150,7 @@ The thunk order: retail's decorated name hashes into its slot of LINK's thunk ta
 | probable | `Set_Target_ID` | `app/client/cammod_chase.h:29` |
 | probable | `Set_Texture` | `app/client/ui_mesh.h:62` |
 | probable | `Set_Value` | `app/shared/kv_pair.h:35` |
-| probable | `Set_Value` | `app/shared/kv_pair.h:72` |
+| probable | `Set_Value` | `app/shared/kv_pair.h:85` |
 | probable | `Set_Value` | `app/shared/kv_pair_string.h:35` |
 | probable | `Show_Message_Button` | `app/client/ui_chat_panel.h:95` |
 | probable | `Start_Flashing` | `app/client/gadget.h:106` |
