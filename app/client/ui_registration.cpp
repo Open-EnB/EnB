@@ -2969,7 +2969,7 @@ void RegistrationInterface::On_Error()
 
 // NOT EXACT: inline-budget (functional; group loops through 0x5F33E0, pushes through 0x5F87D0, back-outs through 0x5F8560, server boxes through 0x5FB890,
 // email checks through 0x5F8F60, case 6 switch(Unknown26C), cases 0x11 / 0x14 / 0x12 written out; combo boxes' Selected through UIComboBoxClass::Get_Selected
-// (0x5FFFE0, out of line at cases 0xB / 0xE; the three month reads go through it), the days / years through Selected_Number (the client's combo cuts in case 0xC); left (C5, D302: case 0xC's four dead reads removed, 72 with them): five map::insert the client calls (case 4's 2nd text, case 10's country, case 0xC's texts 5-7); masked residue 201)
+// (0x5FFFE0, out of line at cases 0xB / 0xE; the three month reads go through it), the days / years through Selected_Number (the client's combo cuts in case 0xC); left (C5, D302: case 0xC's four dead reads removed, 72 with them): five map::insert the client calls (case 4's 2nd text, case 10's country, case 0xC's texts 5-7); case 8 ends in return as its siblings: the back-out block in line at 0x5FC0D6 as the client's (F6); masked residue 189)
 // @0x5FBD30
 void RegistrationInterface::Unknown_5FBD30()
 {
@@ -3093,7 +3093,7 @@ void RegistrationInterface::Unknown_5FBD30()
 
 
 
-			break;
+			return;
 		}
 		case 1:
 		{
@@ -3679,7 +3679,7 @@ static const char *ProductBeta = "EB-BETA";  // NAME 1 [ProductBeta]: client .da
 static const char *RegistrationGameId = "2184";  // NAME 1 [RegistrationGameId]: client .data 0xB85EF0 (0x600000: 0x7D7E10's third argument, atoi'd against the game features' ids)
 // NOT EXACT: inline-budget (functional; the server boxes through 0x5FB890 and the back-outs through 0x5F8560 as the client inlines them, one per
 // branch; its cases in jump table 0x602AE4's layout order, case 3's !+0x1CE branch first, case 1's !Unknown11B and cases 8/9 !Apply_Pricing_Selection forms, the US picks through 0x603B20;
-// case 4's 7D8D60 request after the case's last return (goto); frame 0xB18; C5, D302: the eleven dead reads (top, case 0x10) removed, 167 with them; left: the back-outs' inline / call choices (0x5F89F0 / 0x5F86F0) and cross-jumps; masked residue 363)
+// case 4's 7D8D60 request after the case's last return (goto); frame 0xB18; C5, D302: the eleven dead reads (top, case 0x10) removed, 167 with them; the last case (0x10) ends in break: one more back-out copy kept apart as the client's 0x600305 (F6); left: the back-outs' inline / call choices (0x5F89F0 / 0x5F86F0) and cross-jumps; masked residue 353)
 // @0x600000
 void RegistrationInterface::On_Complete()
 {
@@ -4107,7 +4107,7 @@ request_7D8D60:
 			}
 			UnknownBC->Unknown34->Unknown_588A70("OK", 0, "An Internal Error has occured.  Please try again.", 0x140, 0, 0);
 			Unknown_5F8560();
-			return;
+			break;
 	}
 }
 

@@ -1,0 +1,163 @@
+"""F6 (run 2026-12-03-night, Fable high): the batches of 0x600000 (c1.py and c2.py take their edit helpers from the head of b3.py / b8.py of docs/attempts/5FBD30/f6_batches.py.txt)."""
+
+##### c1.py
+HYPOTHESIS = 'F6 c1: lever (4) on On_Complete after the C5 removal, a request result kept in a named bool, by count and site'
+FILE = 'app/client/ui_registration.cpp'
+SYMBOL = 'RegistrationInterface::On_Complete'
+ADDRESS = 0x600000
+
+import io
+_lines = io.open(FILE, encoding='latin-1', newline='').read().split('\n')
+_text = '\n'.join(_lines)
+
+
+def _edit(first, last, new_lines):
+    assert len(new_lines) == last - first + 1
+    a = first
+    while True:
+        old = '\n'.join(_lines[a - 1:last])
+        if _text.count(old) == 1:
+            break
+        a -= 1
+    new = '\n'.join(_lines[a - 1:first - 1] + new_lines)
+    return (old, new)
+
+
+def _app(n, extra):
+    line = _lines[n - 1]
+    return _edit(n, n, [line + ' ' + extra])
+
+
+
+import re
+def NB(n):
+    l = _lines[n - 1]
+    m = re.match(r'^(	+)if \((!?)(.*)\) \{( return; \})?$', l)
+    assert m, l
+    new = '%sbool sent = %s; if (%ssent) {%s' % (m.group(1), m.group(3), m.group(2), m.group(4) or '')
+    return _edit(n, n, [new])
+SITES = [3745, 3769, 3845, 3855, 3871, 3882, 3918, 3963, 4092]
+S = {n: NB(n) for n in SITES}
+FORMS = {}
+for n in SITES:
+    FORMS['s%d' % n] = [S[n]]
+for k in (2, 3, 4, 5, 6, 7, 8, 9):
+    FORMS['first%d' % k] = [S[n] for n in SITES[:k]]
+for k in (2, 3, 4):
+    FORMS['last%d' % k] = [S[n] for n in SITES[-k:]]
+
+##### c2.py
+HYPOTHESIS = 'F6 c2: On_Complete, each case-level return as break and break as return (the b9 lever of 0x600000: sibling cases ending alike)'
+FILE = 'app/client/ui_registration.cpp'
+SYMBOL = 'RegistrationInterface::On_Complete'
+ADDRESS = 0x600000
+
+import io
+_lines = io.open(FILE, encoding='latin-1', newline='').read().split('\n')
+_text = '\n'.join(_lines)
+
+
+def _edit(first, last, new_lines):
+    assert len(new_lines) == last - first + 1
+    a = first
+    while True:
+        old = '\n'.join(_lines[a - 1:last])
+        if _text.count(old) == 1:
+            break
+        a -= 1
+    new = '\n'.join(_lines[a - 1:first - 1] + new_lines)
+    return (old, new)
+
+
+def _app(n, extra):
+    line = _lines[n - 1]
+    return _edit(n, n, [line + ' ' + extra])
+
+
+
+import re
+LO, HI = 2974, 3683
+def W(fn, lo=LO, hi=HI):
+    new = [fn(l) for l in _lines[lo - 1:hi]]
+    ch = [k for k in range(len(new)) if new[k] != _lines[lo - 1 + k]]
+    assert ch, 'no change'
+    a, b = lo + ch[0], lo + ch[-1]
+    return [_edit(a, b, new[ch[0]:ch[-1] + 1])]
+
+def R(l):
+    return l.replace('return;', 'break;')
+def B(l):
+    return re.sub(r'^(\t\t\t)break;$', r'\1return;', l)
+
+FORMS = {}
+alln = []
+for n in range(3684, 4131):
+    l = _lines[n - 1]
+    if re.match(r'^\t\t\treturn;$', l):
+        FORMS['r%d' % n] = [_edit(n, n, [R(l)])]; alln.append(n)
+    elif B(l) != l:
+        FORMS['b%d' % n] = [_edit(n, n, [B(l)])]; alln.append(n)
+print(len(FORMS), alln)
+
+##### c3.py
+HYPOTHESIS = 'F6 c3: On_Complete, the last case ending in break (c2 cut, 353) with each other return of a case or of an if in a case as break'
+FILE = 'app/client/ui_registration.cpp'
+SYMBOL = 'RegistrationInterface::On_Complete'
+ADDRESS = 0x600000
+
+import io
+_lines = io.open(FILE, encoding='latin-1', newline='').read().split('\n')
+_text = '\n'.join(_lines)
+
+
+def _edit(first, last, new_lines):
+    assert len(new_lines) == last - first + 1
+    a = first
+    while True:
+        old = '\n'.join(_lines[a - 1:last])
+        if _text.count(old) == 1:
+            break
+        a -= 1
+    new = '\n'.join(_lines[a - 1:first - 1] + new_lines)
+    return (old, new)
+
+
+def _app(n, extra):
+    line = _lines[n - 1]
+    return _edit(n, n, [line + ' ' + extra])
+
+
+
+import re
+LO, HI = 2974, 3683
+def W(fn, lo=LO, hi=HI):
+    new = [fn(l) for l in _lines[lo - 1:hi]]
+    ch = [k for k in range(len(new)) if new[k] != _lines[lo - 1 + k]]
+    assert ch, 'no change'
+    a, b = lo + ch[0], lo + ch[-1]
+    return [_edit(a, b, new[ch[0]:ch[-1] + 1])]
+
+def R(l):
+    return l.replace('return;', 'break;')
+def B(l):
+    return re.sub(r'^(\t\t\t)break;$', r'\1return;', l)
+
+
+K = 4110
+TOP = [3759, 3774, 3794, 3850, 3858, 3891, 3906, 3931, 3941, 4031, 4058, 4086, 4101]
+NEST = [3753, 3770, 3846, 3887, 3902, 3927, 3935, 3994, 4097, 4106]
+def many(ns):
+    lo, hi = min(ns), max(ns)
+    ls = list(_lines[lo - 1:hi])
+    for n in ns:
+        assert 'return;' in ls[n - lo], n
+        ls[n - lo] = R(ls[n - lo])
+    return [_edit(lo, hi, ls)]
+FORMS = {'k': many([K])}
+for n in TOP + NEST:
+    FORMS['k_r%d' % n] = many([K, n])
+for n in NEST:
+    FORMS['r%d' % n] = many([n])
+FORMS['k_top'] = many([K] + TOP)
+FORMS['k_nest'] = many([K] + NEST)
+FORMS['k_all'] = many([K] + TOP + NEST)
