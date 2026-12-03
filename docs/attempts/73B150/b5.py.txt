@@ -1,0 +1,37 @@
+HYPOTHESIS = ('S4 b5 (0x73B150): the client sends cases 19-22 / 27 through case 1\'s Unknown_74D990(0, buffer, 0) and _Tidy '
+              'call (jmp 0x73B418), where ours keeps a return per case and inlines the channel destructor at 21 / 22: those cases '
+              'end with goto into case 1\'s send (one return site), on the after_from d8 / dc base (287); lines kept.')
+FILE = 'app/client/cpacket.cpp'
+SYMBOL = 'ClientChatEventPacketClass::Process_Packet'
+ADDRESS = 0x73B150
+
+D8 = ' PlayerOptionsInterface *d8 = panel->UnknownD8;'
+DC = ' UIFriendsClass *dc = panel->UnknownDC;'
+NAME = '  // NAME 2 builder [d8, dc]: the panel members they copy (+0xD8, +0xDC)'
+RES = '\tif (pos != std::string::npos) channel.resize(pos);'
+FROM = '\tconst char *from = Unknown24.c_str();'
+AF = [(RES + D8 + DC + NAME + '\n', RES + NAME + '\n'), (FROM, FROM + D8 + DC)]
+
+SEND = '\t\t\tsclient->Unknown_74D990(0, buffer, 0);\n\t\t\treturn(true);\n'
+FMT = {1: '"%s logged in.", from);\n', 2: '"%s logged out.", from);\n', 19: '"%s is now ignoring %s.", from, text);\n',
+       20: '"%s is no longer ignoring %s.", from, text);\n', 21: '"%s is now friends with %s.", from, text);\n',
+       22: '"%s is no longer friends with %s.", from, text);\n', 27: '"%s has been gagged by GM %s.", text, name);\n',
+       28: '"GM %s has removed the gag on %s.", name, text);\n'}
+LABEL = [(FMT[1] + SEND, FMT[1] + '\t\tsay0:\n\t\t\tsclient->Unknown_74D990(0, buffer, 0);\n\t\t\treturn(true);\n')]
+
+
+def gotos(cases, label=LABEL):
+    # the label shares case 1's lines: put it on the send line to keep the count
+    lab = [(FMT[1] + SEND, FMT[1] + '\t\t\tsay0: sclient->Unknown_74D990(0, buffer, 0);\n\t\t\treturn(true);\n')]
+    return AF + lab + [(FMT[c] + SEND, FMT[c] + '\t\t\tgoto say0;\n\n') for c in cases]
+
+
+FORMS = {
+    'af': AF,
+    'g_19_22_27': gotos([19, 20, 21, 22, 27]),
+    'g_19_22': gotos([19, 20, 21, 22]),
+    'g_21_22': gotos([21, 22]),
+    'g_21_22_27': gotos([21, 22, 27]),
+    'g_2_19_22_27': gotos([2, 19, 20, 21, 22, 27]),
+    'g_all': gotos([2, 19, 20, 21, 22, 27, 28]),
+}

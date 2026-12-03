@@ -10,7 +10,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 5 | the client names it (a string, RTTI, an assert, `__FILE__`, the thunk order) | 1815 | 661 |
 | 4 | unused | 0 | 0 |
 | 3 | two models agree, and the name follows the conventions | 6320 | 0 |
-| 2 | one namer's description of what it is or does | 6971 | 3221 |
+| 2 | one namer's description of what it is or does | 6972 | 3221 |
 | 1 | does not describe: a placeholder, a filler name (untagged declarations score 1 too: declcensus.py) | 18751 | 5207 |
 
 ## For review (score 3 and below)
@@ -2058,9 +2058,9 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown44` | `app/client/cpacket.cpp:2495` | untagged neutral name |
 | 1 | `UnknownE4` | `app/client/cpacket.cpp:2513` | untagged neutral name |
 | 1 | `UnknownE8` | `app/client/cpacket.cpp:2514` | untagged neutral name |
-| 1 | `UnknownD8` | `app/client/cpacket.cpp:2517` | untagged neutral name |
-| 1 | `UnknownDC` | `app/client/cpacket.cpp:2517` | untagged neutral name |
 | 1 | `Unknown24` | `app/client/cpacket.cpp:2518` | untagged neutral name |
+| 1 | `UnknownD8` | `app/client/cpacket.cpp:2518` | untagged neutral name |
+| 1 | `UnknownDC` | `app/client/cpacket.cpp:2518` | untagged neutral name |
 | 1 | `Unknown_750F70` | `app/client/cpacket.cpp:2540` | untagged neutral name |
 | 1 | `Unknown78` | `app/client/cpacket.cpp:2578` | untagged neutral name |
 | 1 | `Unknown_74C840` | `app/client/cpacket.cpp:2578` | untagged neutral name |
@@ -19499,8 +19499,9 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `sclient` | `app/client/cpacket.cpp:2166` | builder: the space client (As_Space_Client) |
 | 2 | `starbase` | `app/client/cpacket.cpp:2320` | builder: what it holds |
 | 2 | `starbase` | `app/client/cpacket.cpp:2336` | builder: what it holds |
-| 2 | `d8` | `app/client/cpacket.cpp:2517` | builder: the panel members they copy (+0xD8, +0xDC) |
-| 2 | `dc` | `app/client/cpacket.cpp:2517` | builder: the panel members they copy (+0xD8, +0xDC) |
+| 2 | `from` | `app/client/cpacket.cpp:2518` | builder: the sender (Unknown24) and the panel members they copy (+0xD8, +0xDC) |
+| 2 | `d8` | `app/client/cpacket.cpp:2518` | builder: the sender (Unknown24) and the panel members they copy (+0xD8, +0xDC) |
+| 2 | `dc` | `app/client/cpacket.cpp:2518` | builder: the sender (Unknown24) and the panel members they copy (+0xD8, +0xDC) |
 | 2 | `desc` | `app/client/cpacket.cpp:2791` | builder: the avatar's description and its full name |
 | 2 | `name` | `app/client/cpacket.cpp:2791` | builder: the avatar's description and its full name |
 | 2 | `find` | `app/client/cpacket.cpp:2820` | builder: the group window found |
