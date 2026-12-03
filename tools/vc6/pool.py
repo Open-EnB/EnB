@@ -74,6 +74,8 @@ PROGRESS = 60                   # seconds between a queued lease's progress line
 DEFAULT_MAX = CFG['max_vms']    # 7 on a 32 GB host; dynamic memory, ~1.1 GB steady per VM (user, 2026-10-27)
 RESERVE_GB = CFG['reserve_gb']  # host memory that must stay free after a clone's startup memory
 STARTUP_GB = 2                  # startup memory of a clone; Win10's 4 GB failed clone starts on a loaded host
+MEM_WAIT = int(os.environ.get('ENB_VC6_MEM_WAIT') or 1800)  # seconds a VM start waits for host memory (wait_memory)
+MEM_POLL = 10                   # seconds between its checks
 MAX_AGE = 8                     # hours after which any lease counts as orphaned
 KEEP = 2                        # free stopped VMs `--prune` keeps
 IDLE_MIN = 10                   # minutes a free running VM may idle before reclaim stops it
@@ -529,13 +531,34 @@ def free_gb():
     return float(ps('[math]::Round((Get-CimInstance Win32_OperatingSystem).FreePhysicalMemory / 1MB, 2)').strip())
 
 
+def wait_memory(name, wait=None, sleep=time.sleep, clock=time.time):
+    """Wait until the host has a clone's startup memory plus RESERVE_GB free, polling every MEM_POLL seconds with a
+    progress line every PROGRESS seconds, up to `wait` seconds (MEM_WAIT; $ENB_VC6_MEM_WAIT); then exit. Starting a VM
+    below that floor invites the host's memory reaper, which kills whole runs (residue.py, 2026-12-02: 7 VMs, 5.6 GB
+    free). Returns the free GB seen last."""
+    wait = MEM_WAIT if wait is None else wait
+    need = STARTUP_GB + RESERVE_GB
+    t0, said = clock(), None
+    while True:
+        free = free_gb()
+        if free >= need:
+            return free
+        waited = clock() - t0
+        if waited >= wait:
+            raise SystemExit(f'host memory: {free:.1f} GB free after {waited:.0f} s of waiting, a clone needs '
+                             f'{STARTUP_GB} GB and {RESERVE_GB} GB must stay free (ENB_VC6_RESERVE_GB); '
+                             f'not starting {name}')
+        if said is None or clock() - said >= PROGRESS:
+            print(f'pool: {name} waits for host memory: {free:.1f} GB free, {need} GB needed; '
+                  f'{waited:.0f} s of {wait}', file=sys.stderr, flush=True)
+            said = clock()
+        sleep(MEM_POLL)
+
+
 def start_vm(name):
     vm = checked(get_vm(name))
     if vm['State'] != 'Running':
-        free = free_gb()
-        if free < STARTUP_GB + RESERVE_GB:
-            raise SystemExit(f'host memory: {free:.1f} GB free, a clone needs {STARTUP_GB} GB and '
-                             f'{RESERVE_GB} GB must stay free (ENB_VC6_RESERVE_GB); not starting {name}')
+        wait_memory(name)
         if not IS_WIN:
             p = subprocess.run(['prlctl', 'start', name], capture_output=True, text=True)
             if p.returncode != 0:

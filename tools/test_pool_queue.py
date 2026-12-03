@@ -316,6 +316,29 @@ class Concurrent(PoolCase):
         self.assertEqual(self.violations(), '')
 
 
+class MemoryWait(unittest.TestCase):
+    def run_wait(self, readings, wait):
+        now = [0.0]
+        seen = iter(readings)
+        saved = pool.free_gb
+        pool.free_gb = lambda: next(seen)
+        try:
+            with contextlib.redirect_stderr(io.StringIO()):
+                return pool.wait_memory('vm', wait=wait, sleep=lambda s: now.__setitem__(0, now[0] + s),
+                                        clock=lambda: now[0])
+        finally:
+            pool.free_gb = saved
+
+    def test_waits_until_memory_is_free(self):
+        need = pool.STARTUP_GB + pool.RESERVE_GB
+        self.assertEqual(self.run_wait([need - 1, need - 0.5, need + 1], 600), need + 1)
+
+    def test_gives_up_after_the_wait(self):
+        need = pool.STARTUP_GB + pool.RESERVE_GB
+        with self.assertRaises(SystemExit):
+            self.run_wait([need - 1] * 100, 30)
+
+
 if __name__ == '__main__':
     if len(sys.argv) > 2 and sys.argv[1] == 'child':
         install(sys.argv[2])
