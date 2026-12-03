@@ -10,7 +10,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 5 | the client names it (a string, RTTI, an assert, `__FILE__`, the thunk order) | 1548 | 658 |
 | 4 | unused | 0 | 0 |
 | 3 | two models agree, and the name follows the conventions | 6330 | 0 |
-| 2 | one namer's description of what it is or does | 6571 | 3224 |
+| 2 | one namer's description of what it is or does | 6572 | 3223 |
 | 1 | does not describe: a placeholder, a filler name (untagged declarations score 1 too: declcensus.py) | 18766 | 5244 |
 
 ## For review (score 3 and below)
@@ -25351,7 +25351,8 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `port3` | `app/wwudp/cordmgr.h:147` | the parameters (the name is the client's profile string) |
 | 2 | `Releases_` | `app/wwudp/cordmgr.h:154` | +0x1C connections to free (Release, Pump_Releases) |
 | 2 | `Reset_Channel` | `app/wwudp/unknown_84df30.cpp:17` | Reset's body |
-| 2 | `Message_Count` | `app/wwudp/unknown_84df30.cpp:57` | what it returns |
+| 2 | `Message_Count` | `app/wwudp/unknown_84df30.cpp:57` | builder: what it returns |
+| 2 | `messages` | `app/wwudp/unknown_84df30.cpp:57` | builder: parameter of Message_Count |
 | 2 | `AckGrowth` | `app/wwudp/unknown_85bf30.cpp:81` | 0xBF411C the window growth this round, all connections |
 | 2 | `RoundTripRound` | `app/wwudp/unknown_85bf30.cpp:110` | 0xBB1DB8 |
 | 3 | `MinPan` | `app/audio/ambientsoundmanager.h:35` | agree qwen+sonnet: the ini's MinPan%d |
