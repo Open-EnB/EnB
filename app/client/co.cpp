@@ -363,7 +363,7 @@ void ClientObjectClass::Unknown_6F3BF0(bool hidden)
 		RenderObject->Set_Hidden(hidden);
 	}
 }
-#pragma auto_inline(off)
+#pragma auto_inline(off)	// device (D302): auto-inline, holds 0x6F3FA0
 // 0x6F3ED0
 float ClientObjectClass::Unknown_6F3ED0()
 {
@@ -1445,16 +1445,16 @@ UnknownRootClass *ClientObjectClass::Unknown_Create_Aux_Root(int type, int unkno
 
 
 
-template<class C> static inline C *Unknown_Find_Inner(DeltaContainer *root, const AuxDataName &name) {	// NAME 1: neutral (D10)
+template<class C> static inline C *Unknown_Find_Inner(DeltaContainer *root, const AuxDataName &name) {	// device (D302): inline-helper, holds 0x6FBEF0	// NAME 1 neutral [root 2, name 2]: an invented layer over the find (D10)
 	DeltaContainer *r = root; C *t = Unknown_Find_Field<C>(r, name); if (!t) return(NULL); return(t);
 }
-static inline bool Unknown_Read_Changed_2L(ClientObjectClass *o, const AuxDataName &name, int &out) {	// NAME 1: neutral (D10)
+static inline bool Unknown_Read_Changed_2L(ClientObjectClass *o, const AuxDataName &name, int &out) {	// device (D302): inline-helper, holds 0x6FBEF0	// NAME 1 neutral [o 1, name 2, out 2]: an invented layer, o the object (D10)
 	DeltaContainer *r = (DeltaContainer *)o->AuxData; DeltaTemplateClass<int> *t = Unknown_Find_Inner<DeltaTemplateClass<int> >(r, name); if (!t || !t->Is_Changed()) return(false); out = t->Value; return(true);	// NAME 2 builder [r 1, t 1]
 }
-static inline bool Unknown_Check_Global_2L(ClientObjectClass *o, const AuxDataName &name) {	// NAME 1: neutral (D10)
+static inline bool Unknown_Check_Global_2L(ClientObjectClass *o, const AuxDataName &name) {	// device (D302): inline-helper, holds 0x6FBEF0	// NAME 1 neutral [o 1, name 2]: an invented layer, o the object (D10)
 	DeltaContainer *r = (DeltaContainer *)o->AuxData; DeltaTemplateClass<int> *t = Unknown_Find_Inner<DeltaTemplateClass<int> >(r, name); if (!t || !t->Is_Changed()) return(false); if (o->Unknown128) return(false); o->WarpState = t->Value; return(true);	// NAME 2 builder [r 1, t 1]
 }
-template<class C> static inline C *Unknown_Find_Valid_2L(ClientObjectClass *o, const AuxDataName &name) {	// NAME 1: neutral (D10)
+template<class C> static inline C *Unknown_Find_Valid_2L(ClientObjectClass *o, const AuxDataName &name) {	// device (D302): inline-helper, holds 0x6FBEF0	// NAME 1 neutral [o 1, name 2]: an invented layer, o the object (D10)
 	DeltaContainer *r = (DeltaContainer *)o->AuxData; C *t = Unknown_Find_Inner<C>(r, name); if (!t || !t->Is_Valid()) return(NULL); return(t);	// NAME 2 builder [r 1, t 1]
 }
 
@@ -1745,10 +1745,10 @@ inline void ClientObjectClass::Unknown_Damage_Reset() { if ((Unknown_6F58B0() ||
 // then for an organic type 0 or 1 that isn't IsOrganic the six bone models (+0x158) from base assets 0x618 / 0x617 / 0x73F, hidden
 void ClientObjectClass::Unknown_6FCB70()
 {
-	Colorization.size(); Colorization.size(); Colorization.size(); Colorization.size(); Colorization.size(); Colorization.size(); Colorization.size(); Get_Game_ID(); Get_Game_ID(); Unknown_Damage_Reset();
+	Colorization.size(); Colorization.size(); Colorization.size(); Colorization.size(); Colorization.size(); Colorization.size(); Unknown_Damage_Reset();	// device (D302): dead-read x6, holds 0x6FCB70
 	Unknown_6FED30();
 	if (!Colorization.empty() && RenderObject) Apply_Ship_Colorization(RenderObject, Colorization);
-	SpaceClientClass *sclient = (SpaceClientClass *)Client->As_Space_Client(); if (sclient && sclient->Get_Avatar_ID() == GameID) sclient->Unknown_74D950();	// NAME 2 builder: the client as its SpaceClientClass
+	SpaceClientClass *sclient = (SpaceClientClass *)Get_Client()->As_Space_Client(); if (sclient && sclient->Get_Avatar_ID() == Get_Game_ID()) sclient->Unknown_74D950();	// NAME 2 builder: the client as its SpaceClientClass
 	if (Is_Ship()) {
 
 
@@ -1933,9 +1933,9 @@ void ClientObjectClass::Unknown_6FD7A0(RenderObjClass *robj)
 
 
 
-static inline DeltaTemplateClass<int> *Unknown_Find_Engine_Changed(ClientObjectClass *o, const char *f) { AuxDataName n(f); DeltaTemplateClass<int> *t = Unknown_Find_Field<DeltaTemplateClass<int> >((DeltaContainer *)o->AuxData, n); if (t && t->Is_Changed()) return(t); return(NULL); }	// NAME 1 neutral [o 1, f 1, n 1, t 1]: neutral (D10)
-static inline DeltaTemplateClass<int> *Unknown_Find_Engine_Changed_2L(ClientObjectClass *o, const char *f) { return(Unknown_Find_Engine_Changed(o, f)); }	// NAME 1: neutral (D10)
-static inline DeltaTemplateClass<int> *Unknown_Find_Engine_Valid(ClientObjectClass *o, const char *f) { AuxDataName n(f); DeltaTemplateClass<int> *t = Unknown_Find_Field<DeltaTemplateClass<int> >((DeltaContainer *)o->AuxData, n); if (t && t->Is_Valid()) return(t); return(NULL); }	// NAME 1 neutral [o 1, f 1, n 1, t 1]: neutral (D10)
+// (0x6FDBD0's changed find: auxdata.h's Unknown_Find_Changed_Field_By_Name, the name built in the caller)
+// (was a second layer over it, invented)
+// (0x6FDBD0's set find: auxdata.h's Unknown_Find_Set_Field)
 
 
 // 0x6FDBD0 (the engine sounds: the engine and thrust loops when EngineTrailType changed, then EngineThrustState)
@@ -1946,7 +1946,7 @@ void ClientObjectClass::Unknown_6FDBD0()
 		return;
 	}
 	{
-		DeltaTemplateClass<int> *t = Unknown_Find_Engine_Changed_2L(this, "EngineTrailType");
+		DeltaTemplateClass<int> *t; { AuxDataName n("EngineTrailType"); t = Unknown_Find_Changed_Field_By_Name<DeltaTemplateClass<int> >((DeltaContainer *)AuxData, n); }	// NAME 1 neutral [t 1, n 1]: t the changed EngineTrailType field, n its name (fillers)
 		if (t) {
 			if (Type == 1 && ((SpaceClientClass *)Client->As_Space_Client())->ViewMode == 1) {
 				Unknown_6FD7A0(RenderObject);
@@ -1992,7 +1992,7 @@ void ClientObjectClass::Unknown_6FDBD0()
 		}
 	}
 
-	DeltaTemplateClass<int> *t = Unknown_Find_Engine_Valid(this, "EngineThrustState");
+	DeltaTemplateClass<int> *t; { AuxDataName n("EngineThrustState"); t = Unknown_Find_Set_Field<DeltaTemplateClass<int> >((DeltaContainer *)AuxData, n); }	// NAME 1 neutral [t 1, n 1]: t the set EngineThrustState field, n its name (fillers)
 	if (!t) {
 		return;
 	}
@@ -2116,7 +2116,7 @@ static inline int Unknown_Damage_Level(const float &damage) { if (damage >= 0.5f
 
 // 0x6FE1E0 (the damage state: the damage sounds of a type-1 object, then the shield or hull and the four quadrants' levels into the model)
 void ClientObjectClass::Unknown_6FE1E0()
-{	Unknown_Find_Field<DeltaTemplateClass<int> >(NULL, *(AuxDataName *)this); Unknown_Find_Field<DeltaTemplateClass<int> >(NULL, *(AuxDataName *)this); Unknown_Find_Field<DeltaTemplateClass<int> >(NULL, *(AuxDataName *)this); Unknown_Find_Field<DeltaTemplateClass<int> >(NULL, *(AuxDataName *)this); 	// dead finds (root NULL: no code) spend the inline budget (P-IB1-1): the float field's Cast 0x546970 then goes out of line as the client's; with Unknown_Find_Valid on ShieldPercent and the quadrants 96 -> 73 rows
+{
 	if (!Unknown_6F5850()) {
 		return;
 	}
@@ -2208,7 +2208,7 @@ void ClientObjectClass::Unknown_6FE1E0()
 // The levels as one chained assignment: VC6 then keeps the 1 in ebx for the levels, the hull level, the +0x104 stores and the Type <= 1 compare (the client's)
 // 0x6FEAC0 (unreferenced in the client) the damage state back to level 1: the model's levels and +0x104
 void ClientObjectClass::Unknown_6FEAC0()
-{	Unknown_Find_Field<DeltaTemplateClass<int> >(NULL, *(AuxDataName *)this); 	// a dead find (root NULL: no code, P-IB1-1): the bool Cast 0x584FF0 then stays out of line, as the client's
+{	Unknown_Find_Field<DeltaTemplateClass<int> >(NULL, *(AuxDataName *)this); 	// device (D302): dead-read x1, holds 0x6FEAC0 (and the bool Cast 0x584FF0 out of line)
 	Unknown_Damage_Reset();
 
 
@@ -2272,7 +2272,7 @@ void ClientObjectClass::Unknown_6FEEE0(const RelationshipClass &relationship)
 // list takes the packet's names, and each gets its lego from 0x7294D0; then 0x6FCB70
 #include "unknown_7294d0.h"
 void ClientObjectClass::Unknown_6FEF70(SubPartsPacket *packet)
-{	UnknownB8.size();	// a dead read (no code) spends the inline budget: the vector's _Destroy 0x700E60 then stays out of line as the client's (P-IB1-1)
+{
 	if (UnknownB4) {
 		for (std::vector<LegoIdentifierClass>::reverse_iterator it = UnknownB8.rbegin(); it != UnknownB8.rend(); it++) {
 
@@ -2280,7 +2280,7 @@ void ClientObjectClass::Unknown_6FEF70(SubPartsPacket *packet)
 		}
 	}
 	UnknownB8.clear();
-	ClientClass *client = Client;
+	ClientClass *client = Get_Client();	// NAME 2 builder: the object's client
 	G_ASSERT(client);
 	unsigned count = packet->Get_Count();
 	for (unsigned i = 0; i < count; i++) {
@@ -2353,10 +2353,10 @@ template<class C> inline bool Unknown_Field_Changed(C *, ClientObjectClass *obje
 	return(t && t->Is_Changed());
 }
 
-// 0x6FFC80 (the two dead type tests spend the inline budget: rtti.h's cast then stays out of line for Owner only, as the client's)
+// 0x6FFC80 (Owner's Cast out of line, the other three inline, as the client's)
 bool ClientObjectClass::Unknown_6FFC80(std::string &text)
 {
-	Unknown_6F5A40(); Unknown_6F5A40(); if (Unknown_Field_Changed((DeltaString *)NULL, this, "Owner")
+	Unknown_6F5A40(); Unknown_6F5A40(); if (Unknown_Field_Changed((DeltaString *)NULL, this, "Owner")	// device (D302): dead-read x2, holds 0x6FFC80
 		|| Unknown_Field_Changed((DeltaString *)NULL, this, "Name")
 		|| Unknown_Field_Changed((DeltaString *)NULL, this, "Rank")
 		|| Unknown_Field_Changed((DeltaString *)NULL, this, "Title")) {
@@ -2679,9 +2679,9 @@ template class UnknownRTTIClass<DeltaStatsContainer>;	// the CurrentStats find's
 **	type 1 go through the inline one-case switch 0x6F5A40 (movsx, dec, jne) where the client has that
 **	form, and a plain 'Type == 1' where it compares the byte. Float copies the client makes through the
 **	FPU need an inline getter or setter (LightClass's setters in 0x6FC9A0, SphereClass::Init).
-**	0x6FFFF0 under D165's FAIL_IF (the && form, cheaper for the inline budget than the ?: form): a dead
-**	'text.size();' after the guild-tag branch's last append keeps the result's append out of line, as the
-**	client calls it (FI1, 2026-10-31; one at the else branch's start works too).
+**	0x6FFFF0 under D165's FAIL_IF (the && form): exact with no dead read since run 2026-12-02 (KD). The
+**	dead-code devices still in this file carry a 'device (D302)' mark on their line (D16, 2026-12-03:
+**	0x6FCB70, 0x6FEAC0, 0x6FFC80, 0x6F3ED0's auto_inline pair, 0x6FBEF0's two-level find helpers).
 */
 // VC6 symbol pad (not the client's code): the aux-data constructors (auxroots.py's region above) match only when the
 // count of the declarations this file sees falls in a window of a cycle of 64 (tools/re/auxroots.py SYMBOL_PAD)
