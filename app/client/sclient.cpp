@@ -263,14 +263,14 @@ typedef SignalBaseClass::CallbackClass SClientCallbackBaseClass;	// NAME 1 [SCli
 typedef SignalBaseClass::MemberCallback<CameraModuleClass, SpaceClientClass, void (SpaceClientClass::*)(CameraModuleSignal *, CameraModuleClass *), CameraModuleSignal> SClientCallbackClass;	// NAME 1 [SClientCallbackClass]: neutral (D10)
 #include "cammod.h"
 
-// 0x73FEF0 (0x749590, 0x749A70, 0x749ED0): the text without its leading and trailing white space
-static std::string Unknown_73FEF0(const char *text) {
+// 0x73FEF0 (0x749590, 0x749A70, 0x749ED0): the text without its leading and trailing white space (not static: the client emits it first, before 0x740400)
+std::string Unknown_73FEF0(const char *text) {	// NAME 1 neutral [text 2]: a placeholder kept (the text trimmed of white space; moved only)
 	const char *end = text + strlen(text) - 1;
 	while (isspace(*text)) text++;
 	while (end > text && isspace(*end)) end--;
 	return(std::string(text, end + 1)); }
-// 0x740050 (0x749590, 0x749ED0): the text cut at the delimiters into at most max words, the last one the rest of it
-static void Unknown_740050(const char *text, const char *delimiters, unsigned max, std::vector<std::string> &words) {	// NAME 1 [Unknown_740050, words]: neutral (D10)
+// 0x740050 (0x749590, 0x749ED0): the text cut at the delimiters into at most max words, the last one the rest of it (not static, as 0x73FEF0)
+void Unknown_740050(const char *text, const char *delimiters, unsigned max, std::vector<std::string> &words) {	// NAME 1 neutral [text 2, delimiters 2, max 2, words 2]: a placeholder kept (D10)
 	if (max == 0) return;
 	if (max == 1) { words.push_back(text); return; }
 	char *copy = nstrdup(text);
@@ -697,47 +697,47 @@ void SpaceClientClass::Process_Messages()
 	}
 }
 
-// 0x743330
-void SpaceClientClass::Set_Debug_Mode(bool on)
-{
-	ClientClass::Set_Debug_Mode(on);
-	Print(0x17, "Debug mode turned %s.", on ? "ON" : "OFF");
-}
 
-// 0x744B90
-void SpaceClientClass::Add_Object(ClientObjectClass *object)
-{
-	ClientClass::Add_Object(object);
-	MainView->Add_Object(object);
-}
 
-// 0x744BD0
-ClientObjectClass *SpaceClientClass::Remove_Object(unsigned id)
-{
-	ClientObjectClass *object = ClientClass::Remove_Object(id);
-	if (object) {
-		MainView->Remove_Object(object);
-	}
-	return(object);
-}
 
-// 0x745730
-unsigned SpaceClientClass::Set_Avatar_ID(unsigned id)
-{
-	return(ClientClass::Set_Avatar_ID(id));
-}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 #include "..\packets\pkclientchat.h"
-// 0x744D80 (out of line for 0x6B58A0, auto-inlined into 0x7436A0's camera keys; Init has the block written out). Unknown12B0 (one DurationClass) set through its Time: the conversion (the constructor and the template's user operator=) makes this too heavy to inline four times into 0x7436A0 as the client does; Init and ctrngadg assign through it (their high half from xor reg, reg, as the client's). The mode through SpaceClientOptionsClass::Get_Current_Camera_Mode(): 0x7436A0's case-3 copy reads it through this+0x1150
-void SpaceClientClass::Select_Self() {
-	Unknown12B0.Time = CurrentTime;
-	CameraModeStruct &mode = Get_Current_Camera_Mode();
-	CameraManager->Set_Heading(mode.Heading);
-	CameraManager->Set_Distance(mode.Distance);
-	CameraManager->Set_Tilt(mode.Tilt);
-	CameraManager->Set_Elevation_Offset(mode.ElevationOffset);
-	CameraManager->Unknown_79B4B0(CurrentCameraMode == 0);
-	{ float fov = mode.FOV; CameraManager->FOV = fov; }	// the client copies it through the FPU (fld / fstp), as in Init
-	Unknown_744C10(); }
+
+
+
+
+
+
+
+
+
+
+
 // The packet is a temporary (a named local cost 6 rows); the avatar id through Get_Avatar_ID() gives the client's eax for the button > 1 call's table
 // 0x7429B0 (Do_Frame, after the lost-connection check: the reset-ship question; out of line as the client has it)
 
@@ -789,7 +789,7 @@ void SpaceClientClass::Unknown_7429B0()
 #include "..\audio\soundlib.h"
 #include "..\shared\auxdata\delta.h"
 
-// 0x742B60 (placed in the blank run after Process_AI: no assert line moves)
+// 0x742B60 (in the client's order, after 0x7429B0; no assert line moves)
 int SpaceClientClass::Do_Frame(bool focused)
 {
 	if (Connection->Is_Dead()) {
@@ -958,89 +958,89 @@ void SpaceClientClass::Unknown_743290()
 	}
 }
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-// NOT EXACT: shape, 7 masked rows (the effect loop as if (enode) while ((next = enode->Next()) != NULL) gives the client's registers (N39, 10 -> 7); left: the back edge, where the client tests the new enode and jumps to the next load and ours rotates the next load, and eax / edx swapped in the inlined 0x7456B0; the dead First_Valid spends the inline budget so that the third list's Remove 0x7572E0 is called out of line, as the client's)
-// 0x744260 (placed in the blank run after Do_Frame, before 0x744C10: no assert line moves; no asserts of its own)
-void SpaceClientClass::Process_AI()
+// 0x743330
+void SpaceClientClass::Set_Debug_Mode(bool on)	// NAME 2 builder [on 2]: ClientClass's slot +0x3C
 {
-	WWPROFILE("SClient::Process_AI"); InfluenceList.First_Valid();
-
-	// every object's per-frame update (co.cpp's slot +0x20 0x6F3C60)
-	HashNodeClass<ClientObjectClass *> *node = ObjectList.First_Valid();
-	while (node && node->Next()) {
-		node->Get_Record()->Unknown_20();
-		node = node->Next();
-	}
-	if (!CurrentView || CurrentView != StarbaseView) {
-		CameraManager->Unknown_799E40();
-	}
-
-	// the effects that are done: out of the list, then eff_o.cpp's 0x6E6A90
-	HashNodeClass<EffectClass *> *enode = EffectList.First_Valid(); HashNodeClass<EffectClass *> *next;	// NAME 2 builder [enode, next]
-	if (enode) {
-		while ((next = enode->Next()) != NULL) {
-			EffectClass *effect = enode->Get_Record();	// NAME 2 builder
-			if (!effect->Unknown_6E6AD0()) {
-				EffectList.Remove(enode);
-				Unknown_6E6A90(effect);
-			}
-			enode = next;
-		}
-	}
-
-	Unknown_7456B0();
-
-	// the third list's records against the main view's camera position: those that refuse go
-	Vector3 position = (MainView->Unknown_7C())->Get_Position();	// NAME 2 builder: the main view camera's position
-	HashNodeClass<Unknown86CRecordClass *> *rnode = InfluenceList.First_Valid();
-	while (rnode && rnode->Next()) {
-		HashNodeClass<Unknown86CRecordClass *> *next = rnode->Next();
-		Unknown86CRecordClass *record = rnode->Get_Record();
-		if (!record->Unknown_08(position)) {
-			InfluenceList.Remove(rnode);
-			delete record;
-		}
-		rnode = next;
-	}
+	ClientClass::Set_Debug_Mode(on);
+	Print(0x17, "Debug mode turned %s.", on ? "ON" : "OFF");
 }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 
@@ -1174,6 +1174,135 @@ bool SpaceClientClass::Unknown_7436A0(KernelEventClass event)
 	return(false);
 }
 
+// @0x744240 (ret 0x10: the event by value, nothing done; after 0x7436A0, the client's order). Do_Frame calls it:
+// auto_inline(off), as the client keeps the call (defined in this file it is inlined away, Do_Frame loses its match)
+#pragma auto_inline(off)	// device (D302): auto-inline, holds 0x742B60
+void SpaceClientClass::Unknown_744240(KernelEventClass event)	// NAME 1 neutral: a placeholder kept (sclient.h's; moved to the client's order only)
+{
+}
+#pragma auto_inline(on)
+
+// NOT EXACT: shape, 7 masked rows (the effect loop as if (enode) while ((next = enode->Next()) != NULL) gives the client's registers (N39, 10 -> 7); left: the back edge, where the client tests the new enode and jumps to the next load and ours rotates the next load, and eax / edx swapped in the inlined 0x7456B0; the dead First_Valid spends the inline budget so that the third list's Remove 0x7572E0 is called out of line, as the client's)
+// 0x744260 (after 0x744240, the client's order: no assert line moves; no asserts of its own)
+void SpaceClientClass::Process_AI()	// NAME 5 string: WWPROFILE "SClient::Process_AI"
+{
+	WWPROFILE("SClient::Process_AI"); InfluenceList.First_Valid();
+
+	// every object's per-frame update (co.cpp's slot +0x20 0x6F3C60)
+	HashNodeClass<ClientObjectClass *> *node = ObjectList.First_Valid();	// NAME 2 builder
+	while (node && node->Next()) {
+		node->Get_Record()->Unknown_20();
+		node = node->Next();
+	}
+	if (!CurrentView || CurrentView != StarbaseView) {
+		CameraManager->Unknown_799E40();
+	}
+
+	// the effects that are done: out of the list, then eff_o.cpp's 0x6E6A90
+	HashNodeClass<EffectClass *> *enode = EffectList.First_Valid(); HashNodeClass<EffectClass *> *next;	// NAME 2 builder [enode, next]
+	if (enode) {
+		while ((next = enode->Next()) != NULL) {
+			EffectClass *effect = enode->Get_Record();	// NAME 2 builder
+			if (!effect->Unknown_6E6AD0()) {
+				EffectList.Remove(enode);
+				Unknown_6E6A90(effect);
+			}
+			enode = next;
+		}
+	}
+
+	Unknown_7456B0();
+
+	// the third list's records against the main view's camera position: those that refuse go
+	Vector3 position = (MainView->Unknown_7C())->Get_Position();	// NAME 2 builder: the main view camera's position
+	HashNodeClass<Unknown86CRecordClass *> *rnode = InfluenceList.First_Valid();	// NAME 2 builder
+	while (rnode && rnode->Next()) {
+		HashNodeClass<Unknown86CRecordClass *> *next = rnode->Next();	// NAME 2 builder
+		Unknown86CRecordClass *record = rnode->Get_Record();	// NAME 2 builder
+		if (!record->Unknown_08(position)) {
+			InfluenceList.Remove(rnode);
+			delete record;
+		}
+		rnode = next;
+	}
+}
+
+// 0xBB9C40: DX8Wrapper::_EnableTriangleDraw (DX8Wrapper::Draw 0x9252A0 reads it): both off while 0x744690 renders the first frames
+// NOT EXACT: order only (B97, 15 rows with registers masked): the client's copy of the camera's transform interleaves its loads and stores, ours copies row by row (as 0x7ECDC0's)
+// 0x744690: ClientTaskClass::Render's frame: the loading view's while loading, else the current view's, then the listener
+void SpaceClientClass::Render()
+{
+	ThreadClass::Switch_Thread();
+	if (Task->Has_Focus() && LoadingView->IsLoading) {
+		ChatPanelInterface *panel = ChatPanel.Peek();	// NAME 2 builder
+		if (panel) {
+			panel->Unknown_5685C0();
+			panel->Unknown_568690(); }
+		LoadingView->Render(true);
+		if (MusicManager) {
+			MusicManager->Update(MusicManagerClass::MUSIC_TYPE_WANDER, 0, 0, 8);
+			SoundLibrary::On_Frame_Update();
+		}
+		if (SectorSound) {
+			delete SectorSound;
+			SectorSound = NULL;
+		}
+		return;
+	}
+	if (Unknown14F0) {
+		Send_Packet(&ClientChatRequestPacketClass(0x1E, PlayerID));
+		Unknown14F0 = false;
+	}
+	if (IsInitializing && !Unknown1388) {
+		return;
+	}
+	Mouse->Update();
+	bool dx8_draw = DX8Wrapper::_Is_Triangle_Draw_Enabled();	// NAME 2 builder
+	bool sorting_draw = SortingRendererClass::_Is_Triangle_Draw_Enabled();	// NAME 2 builder
+	bool on = true;	// NAME 2 builder
+	if (Unknown1374) {
+		on = false;
+		WWAudioClass::Get_Instance()->m_Unknown19A5 = true;
+		DX8Wrapper::_Enable_Triangle_Draw(false);
+		SortingRendererClass::_Enable_Triangle_Draw(false);
+	}
+	if (CurrentView) {
+		CurrentView->Render(on);
+	}
+	if (Unknown1374) {
+		Unknown1374--;
+		DX8Wrapper::_Enable_Triangle_Draw(dx8_draw);
+		SortingRendererClass::_Enable_Triangle_Draw(sorting_draw);
+		TextureLoader::Flush_Pending_Load_Tasks();
+		if (Unknown1374 == 0 && WWAudioClass::Get_Instance()) {
+			WWAudioClass::Get_Instance()->Unknown_Resume_All();
+		}
+	}
+	RenderObjClass *camera;	// NAME 2 builder
+	if (CurrentView && CurrentView == StarbaseView) {
+		camera = (RenderObjClass *)Unknown12B8;
+		if (camera == NULL) camera = StarbaseView->Unknown6C.Peek();
+	} else {
+		camera = (RenderObjClass *)Unknown12B8;
+		if (camera == NULL) camera = MainView->Unknown_7C();
+	}
+	if (camera == NULL) {
+		return;
+	}
+	Matrix3D tm = camera->Get_Transform();	// NAME 2 builder
+	if (camera->Class_ID() == RenderObjClass::CLASSID_CAMERA) {
+		tm.Rotate_X(-1.5707964f);
+		tm.Rotate_Z(1.5707964f);
+	}
+	SoundLibrary::Set_Listener_Transform(tm);
+	Unknown_74BFB0();
+	if (SectorSound) {
+		float z = tm[2][3];	// NAME 2 builder
+		SectorSound->Update(CurrentTime, z);
+	}
+	SoundLibrary::On_Frame_Update();
+}
+
 
 
 
@@ -1292,205 +1421,59 @@ bool SpaceClientClass::Unknown_7436A0(KernelEventClass event)
 
 
 #include "dx8renderer.h"
-// NOT EXACT: inline budget (masked residue 42, was 132): the third list through the Unknown_Delete_Records layer and the hash_map loop's postfix it++ (prefix ++ 0x757680 out of line) give the client's calls (hashtable::clear 0x757700 out of line as the client's, no dead read needed); left: the objects' Next_Valid, inline in the client, is called here (the effects' 0x7559E0 is called on both sides); attempts.py show 0x745750
-// 0x745750 (SERVER_HANDOFF 58: the sector's objects, effects and third-list records go, then the +0x1394 values)
-// 0x745750's third list (the client calls its Remove 0x7572E0 and GenericList::First_Valid 0x71BCC0 out of line there, as in Process_AI 0x744260: a layer)
-template<class T, class U, int N> inline void Unknown_Delete_Records(HashListClass<T, U, N> &list)	// NAME 1: neutral (D10)
-{
-	HashNodeClass<T, U> *node = list.First_Valid();
-	while (node && node->Next()) {
-		HashNodeClass<T, U> *next = node->Next();
-		T record = node->Get_Record();
-		list.Remove(node);
-		delete record;
-		node = next;
-	}
-}
-void SpaceClientClass::Unknown_745750()
-{
-	TheDX8MeshRenderer.Invalidate();
-	HashNodeClass<ClientObjectClass *> *node = ObjectList.First_Valid();
-	CameraManager->Unknown_79B2B0(true);
-	while (node && node->Next()) {
-		HashNodeClass<ClientObjectClass *> *next = node->Next();
-		ClientObjectClass *object = node->Get_Record();
-		ObjectList.Remove(node);
-		delete object;
-		node = next;
-	}
-	HashNodeClass<EffectClass *> *enode = EffectList.First_Valid();
-	while (enode && enode->Next()) {
-		HashNodeClass<EffectClass *> *next = enode->Next();
-		EffectClass *effect = enode->Get_Record();
-		EffectList.Remove(enode);
-		Unknown_6E6A90(effect);
-		enode = next;
-	}
-	Unknown_Delete_Records(InfluenceList);
-	Unknown_755600();
-	std::hash_map<unsigned, AvatarClass *>::iterator it;
-	for (it = Unknown1394.begin(); it != Unknown1394.end(); it++) {
-		AvatarClass *object = (*it).second;
-		if (object) {
-			object->Remove();
-			object->Release_Ref();
-		}
-	}
-	Unknown1394.clear();
 
-}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 
 
 
 #include "postate.h"
-
-// The player's steering (ui_cpit.cpp 0x5806E0, 0x6B58A0): each hands the avatar's type-4 state (postate.cpp) the client's
-// +0x10D4 limits, the avatar's aux data and the clock +0x10BC
-// 0x745AA0
-void SpaceClientClass::Unknown_745AA0(float *turn, float *tilt, int *move_direction, bool fixed_speed)
-{
-	ClientObjectClass *avatar = Get_Avatar();
-	if (avatar && avatar->PositionalState->Get_Type() == 4) {
-		PlayerPositionalStateClass *state = (PlayerPositionalStateClass *)avatar->PositionalState; state->Unknown_717430(&ZBand, (DeltaContainer *)avatar->AuxData, CurrentTime, turn, tilt, move_direction, fixed_speed);	// NAME 2 builder [state]
-	}
-}
-
-// 0x745B20
-void SpaceClientClass::Unknown_745B20(bool level, bool auto_level)
-{
-	ClientObjectClass *avatar = Get_Avatar();
-	if (avatar && avatar->PositionalState->Get_Type() == 4) {
-		PlayerPositionalStateClass *state = (PlayerPositionalStateClass *)avatar->PositionalState; state->Unknown_7179A0(&ZBand, (DeltaContainer *)avatar->AuxData, CurrentTime, level, auto_level);	// NAME 2 builder [state]
-	}
-}
-
-// 0x745B90
-void SpaceClientClass::Unknown_745B90(float turn)
-{
-	if (fabs(turn) < 0.0001f) {
-		Unknown_745B20(true, false);
-	} else {
-		Unknown_745AA0(&turn, NULL, NULL, false);
-	}
-}
-
-// 0x745C70
-void SpaceClientClass::Unknown_745C70(float tilt)
-{
-	if (fabs(tilt) < 0.0001f) {
-		Unknown_745B20(false, true);
-	} else {
-		Unknown_745AA0(NULL, &tilt, NULL, false);
-	}
-}
-
-// 0x745D50
-void SpaceClientClass::Unknown_745D50(float turn, float tilt)
-{
-	ClientObjectClass *avatar = Get_Avatar();
-	if (avatar && avatar->PositionalState->Get_Type() == 4) {
-		((PlayerPositionalStateClass *)avatar->PositionalState)->Unknown_717430(&ZBand, (DeltaContainer *)avatar->AuxData, CurrentTime, &turn, &tilt, NULL, false);
-	}
-}
-
-// 0x745DD0
-void SpaceClientClass::Unknown_745DD0()
-{
-	ClientObjectClass *avatar = Get_Avatar();
-	if (avatar && avatar->PositionalState->Get_Type() == 4) {
-		((PlayerPositionalStateClass *)avatar->PositionalState)->Unknown_7179A0(&ZBand, (DeltaContainer *)avatar->AuxData, CurrentTime, true, true);
-	}
-}
-
-// 0x745E40
-void SpaceClientClass::Unknown_745E40(int move_direction, bool fixed_speed)
-{
-	Unknown_745AA0(NULL, NULL, &move_direction, fixed_speed);
-}
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-// 0x74B5E0 (0x639630, 0x63A100)
-bool SpaceClientClass::Unknown_74B5E0()
-{
-	return(Task->Has_Focus());
-}
-
-// 0x74B600 (cpacket.cpp: mode change 76, mode 0)
-void SpaceClientClass::Unknown_74B600()
-{
-	Unknown1380 = 0;
-	if (Unknown137C) {
-		MainView->Unknown_514220();
-	} else {
-		MainView->Unknown_5141A0();
-	}
-}
-
-// 0x74B640 (cpacket.cpp: mode change 76, mode 1)
-void SpaceClientClass::Unknown_74B640()
-{
-	Unknown1380 = 1;
-	if (Unknown137C) {
-		MainView->Unknown_514220();
-	} else {
-		MainView->Unknown_5141E0();
-	}
-}
-
-// 0x74CA70 (0x69F8F0)
-void SpaceClientClass::Unknown_74CA70()
-{
-	Unknown1374 = 3;
-}
-
-// 0x74D730 (camera_manager.cpp 0x799E40: some object is attacking, from RELATIONSHIP 137's IsAttacking)
-bool SpaceClientClass::Unknown_74D730()
-{
-	for (HashNodeClass<ClientObjectClass *> *node = ObjectList.First_Valid(); node; node = node->Next_Valid()) {
-		if (node->Get_Record()->Relationship.IsAttacking) return(true);
-	}
-	return(false);
-}
-
-
-
-
-
-
-
-
-
-
-
-
 
 
 
@@ -2056,15 +2039,32 @@ bool SpaceClientClass::Is_In_Space()
 	if (CurrentView != NULL && CurrentView == StarbaseView) return(true); return(false);
 }
 
+// 0x744B90
+void SpaceClientClass::Add_Object(ClientObjectClass *object)	// NAME 2 builder [object 2]: ClientClass's slot
+{
+	ClientClass::Add_Object(object);
+	MainView->Add_Object(object);
+}
+
+// 0x744BD0
+ClientObjectClass *SpaceClientClass::Remove_Object(unsigned id)	// NAME 2 builder [id 2]: ClientClass's slot
+{
+	ClientObjectClass *object = ClientClass::Remove_Object(id);	// NAME 2 builder
+	if (object) {
+		MainView->Remove_Object(object);
+	}
+	return(object);
+}
 
 
-static inline bool Unknown_Chase_Flag(ChaseCameraModuleClass *chase) { return(chase->Unknown34); }	// (inlined: 0x744C10 reads the flag with the chase module kept in ecx, the main view moved from edx)  // NAME 1: neutral (D10)
+
+static inline bool Unknown_Chase_Flag(ChaseCameraModuleClass *chase) { return(chase->Unknown34); }	// (inlined: 0x744C10 reads the flag with the chase module kept in ecx, the main view moved from edx)  // NAME 1 neutral [chase 2]: (D10)
 
 // 0x744C10
-void SpaceClientClass::Unknown_744C10()
+void SpaceClientClass::Unknown_744C10()	// NAME 1 neutral: a placeholder kept (sclient.h's; moved to the client's order only)
 {
 	if (!Bridge) return;
-	SimpleSceneClass *scene = NULL;
+	SimpleSceneClass *scene = NULL;	// NAME 2 builder
 	FAIL_IF(!CameraManager) return;
 	FAIL_IF(!CameraManager->Get_Player_Chase_Camera_Module()) return;
 	if (CurrentView == MainView && CurrentCameraMode == 0 && Unknown28 && Unknown_Chase_Flag(CameraManager->Get_Player_Chase_Camera_Module())) {
@@ -2073,16 +2073,19 @@ void SpaceClientClass::Unknown_744C10()
 	Bridge->Set_Scene(Create_Peek((RefCountClass *)scene));
 }
 
-
-
-
-
-
-
-
-
+// 0x744D80 (out of line for 0x6B58A0, auto-inlined into 0x7436A0's camera keys; Init has the block written out). Unknown12B0 (one DurationClass) set through its Time: the conversion (the constructor and the template's user operator=) makes this too heavy to inline four times into 0x7436A0 as the client does; Init and ctrngadg assign through it (their high half from xor reg, reg, as the client's). The mode through SpaceClientOptionsClass::Get_Current_Camera_Mode(): 0x7436A0's case-3 copy reads it through this+0x1150
+void SpaceClientClass::Select_Self() {
+	Unknown12B0.Time = CurrentTime;
+	CameraModeStruct &mode = Get_Current_Camera_Mode();	// NAME 2 builder
+	CameraManager->Set_Heading(mode.Heading);
+	CameraManager->Set_Distance(mode.Distance);
+	CameraManager->Set_Tilt(mode.Tilt);
+	CameraManager->Set_Elevation_Offset(mode.ElevationOffset);
+	CameraManager->Unknown_79B4B0(CurrentCameraMode == 0);
+	{ float fov = mode.FOV; CameraManager->FOV = fov; }	// the client copies it through the FPU (fld / fstp), as in Init  // NAME 2 builder
+	Unknown_744C10(); }
 // 0x744E50: the camera manager's callback (Init registers it, Shutdown removes it)
-void SpaceClientClass::Unknown_744E50(CameraModuleSignal *signal, CameraModuleClass *camera)
+void SpaceClientClass::Unknown_744E50(CameraModuleSignal *signal, CameraModuleClass *camera)	// NAME 1 neutral: a placeholder kept (sclient.h's; moved to the client's order only)
 {
 	Unknown_744C10();
 }
@@ -2090,14 +2093,11 @@ void SpaceClientClass::Unknown_744E50(CameraModuleSignal *signal, CameraModuleCl
 
 
 
-
-
-
 // 0x744E70
-void SpaceClientClass::Unknown_744E70(bool arg)
+void SpaceClientClass::Unknown_744E70(bool arg)	// NAME 1 neutral: a placeholder kept (sclient.h's; moved to the client's order only)
 {
 	if (!(CurrentView != NULL && CurrentView == StarbaseView) && !arg) {
-		ClientObjectClass *target = MainView->Get_Target_Object();
+		ClientObjectClass *target = MainView->Get_Target_Object();	// NAME 2 builder
 
 
 
@@ -2111,8 +2111,8 @@ void SpaceClientClass::Unknown_744E70(bool arg)
 		if (target->Type == 1) {
 			if (ChatPanel && ChatPanel->ChatInt) {
 				ChatPanel->ChatInt->Unknown_AC(true);
-			} return; } int id = target->Get_Game_ID();
-		int avatar = AvatarID;
+			} return; } int id = target->Get_Game_ID();	// NAME 2 builder
+		int avatar = AvatarID;	// NAME 2 builder
 		Send_Packet(&ActionPacketClass(avatar, 2, id, 0));
 		return; } if (ChatPanel && ChatPanel->ChatInt) {
 		ChatPanel->ChatInt->Unknown_AC(false); }
@@ -2123,62 +2123,10 @@ void SpaceClientClass::Unknown_744E70(bool arg)
 
 
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-// 0x745160
-void SpaceClientClass::Unknown_745160()
-{
-	IsInitializing = false;
-	FAIL_IF(!MainView) return;
-	CockpitInterface *cockpit = MainView->Cpit;
-	FAIL_IF(!cockpit) return;
-	cockpit->Unknown_584A60();
-}
-
-// 0x745080 (no caller in the client: dead code kept): settings.ini's 'Lights' 'GlobalZ' from SpaceClientOptionsClass +0x1C, then
-// the main view's and +0x1358's interface objects (0x6B4900), saved
-void SpaceClientClass::Unknown_745080()
-{
-	INIClass ini;
-	ini.Load("settings.ini");
-	ini.Put_Float("Lights", "GlobalZ", GlobalZ);
-	MainView->Unknown_6B4900(ini);
-	Unknown1358->Unknown_6B4900(ini);
-	ini.Save("settings.ini");
-}
-
-
-
-
 ClientObjectClass *SpaceClientClass::Get_Target() { return(MainView->Get_Target_Object()); }	// 0x744FE0 (called only from other files)
+
 // 0x745000
-void SpaceClientClass::Unknown_745000(int base_asset)
+void SpaceClientClass::Unknown_745000(int base_asset)	// NAME 1 neutral [base_asset 2]: a placeholder kept (sclient.h's; moved to the client's order only)
 {
 	Unknown126C = base_asset;
 	MainView->Unknown_513540(base_asset);
@@ -2186,10 +2134,62 @@ void SpaceClientClass::Unknown_745000(int base_asset)
 }
 
 // 0x745050
-void SpaceClientClass::Unknown_745050()
+void SpaceClientClass::Unknown_745050()	// NAME 1 neutral: a placeholder kept (sclient.h's; moved to the client's order only)
 {
 	EnvironmentMapManager->Unknown_760770(Unknown126C, Unknown1320);
 }
+
+// 0x745080 (no caller in the client: dead code kept): settings.ini's 'Lights' 'GlobalZ' from SpaceClientOptionsClass +0x1C, then
+// the main view's and +0x1358's interface objects (0x6B4900), saved
+void SpaceClientClass::Unknown_745080()	// NAME 1 neutral: a placeholder kept (sclient.h's; moved to the client's order only)
+{
+	INIClass ini;	// NAME 2 builder
+	ini.Load("settings.ini");
+	ini.Put_Float("Lights", "GlobalZ", GlobalZ);
+	MainView->Unknown_6B4900(ini);
+	Unknown1358->Unknown_6B4900(ini);
+	ini.Save("settings.ini");
+}
+
+// 0x745160
+void SpaceClientClass::Unknown_745160()	// NAME 1 neutral: a placeholder kept (sclient.h's; moved to the client's order only)
+{
+	IsInitializing = false;
+	FAIL_IF(!MainView) return;
+	CockpitInterface *cockpit = MainView->Cpit;	// NAME 2 builder
+	FAIL_IF(!cockpit) return;
+	cockpit->Unknown_584A60();
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 // 0x7451D0
@@ -2237,15 +2237,15 @@ void SpaceClientClass::Unknown_7451D0()
 
 
 
-// 0x7456B0
-void SpaceClientClass::Unknown_7456B0()
-{
-	MainView->Unknown_513CD0(DebrisMode);
-	MainView->Set_Debris_Density(1.0f);
-	MainView->Unknown_513600(0);
-	MainView->RenderStars = true;
-	MainView->Unknown_64()->Set_Fog_Enable(false);
-}
+
+
+
+
+
+
+
+
+
 
 
 
@@ -2293,12 +2293,141 @@ bool SpaceClientClass::Unknown_745490()
 	return(ini.Save(filename) > 0);
 }
 
+// 0x7456B0
+void SpaceClientClass::Unknown_7456B0()	// NAME 1 neutral: a placeholder kept (sclient.h's; moved to the client's order only)
+{
+	MainView->Unknown_513CD0(DebrisMode);
+	MainView->Set_Debris_Density(1.0f);
+	MainView->Unknown_513600(0);
+	MainView->RenderStars = true;
+	MainView->Unknown_64()->Set_Fog_Enable(false);
+}
+
+// 0x745730
+unsigned SpaceClientClass::Set_Avatar_ID(unsigned id)	// NAME 2 builder [id 2]: ClientClass's slot
+{
+	return(ClientClass::Set_Avatar_ID(id));
+}
+
+// NOT EXACT: inline budget (masked residue 42, was 132): the third list through the Unknown_Delete_Records layer and the hash_map loop's postfix it++ (prefix ++ 0x757680 out of line) give the client's calls (hashtable::clear 0x757700 out of line as the client's, no dead read needed); left: the objects' Next_Valid, inline in the client, is called here (the effects' 0x7559E0 is called on both sides); attempts.py show 0x745750
+// 0x745750 (SERVER_HANDOFF 58: the sector's objects, effects and third-list records go, then the +0x1394 values)
+// 0x745750's third list (the client calls its Remove 0x7572E0 and GenericList::First_Valid 0x71BCC0 out of line there, as in Process_AI 0x744260: a layer)
+template<class T, class U, int N> inline void Unknown_Delete_Records(HashListClass<T, U, N> &list)	// NAME 1 neutral [list 2]: (D10)
+{
+	HashNodeClass<T, U> *node = list.First_Valid();	// NAME 2 builder
+	while (node && node->Next()) {
+		HashNodeClass<T, U> *next = node->Next();	// NAME 2 builder
+		T record = node->Get_Record();	// NAME 2 builder
+		list.Remove(node);
+		delete record;
+		node = next;
+	}
+}
+
+void SpaceClientClass::Unknown_745750()	// NAME 1 neutral: a placeholder kept (sclient.h's; moved to the client's order only)
+{
+	TheDX8MeshRenderer.Invalidate();
+	HashNodeClass<ClientObjectClass *> *node = ObjectList.First_Valid();	// NAME 2 builder
+	CameraManager->Unknown_79B2B0(true);
+	while (node && node->Next()) {
+		HashNodeClass<ClientObjectClass *> *next = node->Next();	// NAME 2 builder
+		ClientObjectClass *object = node->Get_Record();	// NAME 2 builder
+		ObjectList.Remove(node);
+		delete object;
+		node = next;
+	}
+	HashNodeClass<EffectClass *> *enode = EffectList.First_Valid();	// NAME 2 builder
+	while (enode && enode->Next()) {
+		HashNodeClass<EffectClass *> *next = enode->Next();	// NAME 2 builder
+		EffectClass *effect = enode->Get_Record();	// NAME 2 builder
+		EffectList.Remove(enode);
+		Unknown_6E6A90(effect);
+		enode = next;
+	}
+	Unknown_Delete_Records(InfluenceList);
+	Unknown_755600();
+	std::hash_map<unsigned, AvatarClass *>::iterator it;	// NAME 2 builder
+	for (it = Unknown1394.begin(); it != Unknown1394.end(); it++) {
+		AvatarClass *object = (*it).second;	// NAME 2 builder
+		if (object) {
+			object->Remove();
+			object->Release_Ref();
+		}
+	}
+	Unknown1394.clear();
+
+}
+
+// The player's steering (ui_cpit.cpp 0x5806E0, 0x6B58A0): each hands the avatar's type-4 state (postate.cpp) the client's
+// +0x10D4 limits, the avatar's aux data and the clock +0x10BC
+// 0x745AA0
+void SpaceClientClass::Unknown_745AA0(float *turn, float *tilt, int *move_direction, bool fixed_speed)	// NAME 1 neutral: a placeholder kept (sclient.h's; moved to the client's order only)
+{
+	ClientObjectClass *avatar = Get_Avatar();	// NAME 2 builder
+	if (avatar && avatar->PositionalState->Get_Type() == 4) {
+		PlayerPositionalStateClass *state = (PlayerPositionalStateClass *)avatar->PositionalState; state->Unknown_717430(&ZBand, (DeltaContainer *)avatar->AuxData, CurrentTime, turn, tilt, move_direction, fixed_speed);	// NAME 2 builder [state]
+	}
+}
+
+// 0x745B20
+void SpaceClientClass::Unknown_745B20(bool level, bool auto_level)	// NAME 1 neutral: a placeholder kept (sclient.h's; moved to the client's order only)
+{
+	ClientObjectClass *avatar = Get_Avatar();	// NAME 2 builder
+	if (avatar && avatar->PositionalState->Get_Type() == 4) {
+		PlayerPositionalStateClass *state = (PlayerPositionalStateClass *)avatar->PositionalState; state->Unknown_7179A0(&ZBand, (DeltaContainer *)avatar->AuxData, CurrentTime, level, auto_level);	// NAME 2 builder [state]
+	}
+}
+
+// 0x745B90
+void SpaceClientClass::Unknown_745B90(float turn)	// NAME 1 neutral: a placeholder kept (sclient.h's; moved to the client's order only)
+{
+	if (fabs(turn) < 0.0001f) {
+		Unknown_745B20(true, false);
+	} else {
+		Unknown_745AA0(&turn, NULL, NULL, false);
+	}
+}
+
+// 0x745C70
+void SpaceClientClass::Unknown_745C70(float tilt)	// NAME 1 neutral: a placeholder kept (sclient.h's; moved to the client's order only)
+{
+	if (fabs(tilt) < 0.0001f) {
+		Unknown_745B20(false, true);
+	} else {
+		Unknown_745AA0(NULL, &tilt, NULL, false);
+	}
+}
+
+// 0x745D50
+void SpaceClientClass::Unknown_745D50(float turn, float tilt)	// NAME 1 neutral: a placeholder kept (sclient.h's; moved to the client's order only)
+{
+	ClientObjectClass *avatar = Get_Avatar();	// NAME 2 builder
+	if (avatar && avatar->PositionalState->Get_Type() == 4) {
+		((PlayerPositionalStateClass *)avatar->PositionalState)->Unknown_717430(&ZBand, (DeltaContainer *)avatar->AuxData, CurrentTime, &turn, &tilt, NULL, false);
+	}
+}
+
+// 0x745DD0
+void SpaceClientClass::Unknown_745DD0()	// NAME 1 neutral: a placeholder kept (sclient.h's; moved to the client's order only)
+{
+	ClientObjectClass *avatar = Get_Avatar();	// NAME 2 builder
+	if (avatar && avatar->PositionalState->Get_Type() == 4) {
+		((PlayerPositionalStateClass *)avatar->PositionalState)->Unknown_7179A0(&ZBand, (DeltaContainer *)avatar->AuxData, CurrentTime, true, true);
+	}
+}
+
+// 0x745E40
+void SpaceClientClass::Unknown_745E40(int move_direction, bool fixed_speed)	// NAME 1 neutral: a placeholder kept (sclient.h's; moved to the client's order only)
+{
+	Unknown_745AA0(NULL, NULL, &move_direction, fixed_speed);
+}
+
 
 
 
 
 // 0x745EC0
-void SpaceClientClass::Unknown_745EC0(FileClass *file, int indent)
+void SpaceClientClass::Unknown_745EC0(FileClass *file, int indent)	// NAME 1 neutral: a placeholder kept (sclient.h's; moved to the client's order only)
 {
 	file->Printf_Indented(indent, "Client %x\n", this);
 	file->Printf_Indented(indent, "--------------------\n");
@@ -2543,135 +2672,6 @@ bool SpaceClientClass::Unknown_745FF0(const char *text)
 	delete [] copy;
 	return(ok);
 }
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 
 
 
@@ -3421,234 +3421,234 @@ invalid:
 	return(true);
 }
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
+#include "..\packets\pkmessagestring.h"
+
+#include "..\packets\pkincapacitancerequest.h"
+
+SpaceClientClass *Unknown_BE5F20;	// NAME 1: neutral (D10)
+
+// 0x74ABC0 (slot +0x34: the chat line's '/' commands; true when the line was a command)
+bool SpaceClientClass::Handle_Command(const char *text)
+{
+	if (strncmp(text, "/group", strlen("/group")) == 0) {
+		return(Unknown_747510(text));
+	}
+	if (strncmp(text, ChatCommandHelp[0], strlen(ChatCommandHelp[0])) == 0) {
+		return(Unknown_745FF0(text));
+	}
+	if (Unknown_747C70(text)) {
+		return(true);
+	}
+	std::string reason;	// NAME 2 builder
+	bool quit;	// NAME 2 builder
+	if (Unknown_747990(text, reason, &quit)) {
+		Unknown_747AF0(reason, quit);
+		return(true);
+	}
+
+
+
+
+
+
+
+
+
+
+
+
+
+	if (strnicmp(text, CampCommands[0], 4) == 0) {
+		MessageStringPacketClass message(0x11, "Unable to camp - insufficient marshmallows.");	// NAME 2 builder
+		message.Process_Packet(this);
+		return(true);
+	}
+	if (strncmp(text, "/fps", 4) == 0) {
+		if (Unknown14EC != 1) {
+			Unknown14EC = 1;
+			Unknown05 = true;
+			Unknown_74D990(0x17, "FPS reporting enabled.", 0);
+		} else {
+			Unknown14EC = 0;
+			Unknown05 = false;
+			Unknown_74D990(0x17, "FPS reporting disabled.", 0);
+		}
+		return(true);
+	}
+	if (Unknown14EC == 3) {
+		if (!WWProfileManager::Is_Profile_Enabled()) {
+			WWProfileManager::Enable_Profile(true);
+			WWProfileManager::Reset();
+		}
+	} else if (WWProfileManager::Is_Profile_Enabled()) {
+		WWProfileManager::Enable_Profile(false);
+	}
+	if (stricmp(text, "/resetship") == 0) {
+		if (CurrentView && Unknown1378 == 0) {
+			UIViewClass *ui_view = CurrentView->Unknown_1C();	// NAME 2 builder
+			ViewUnknown34Class *dialog;	// NAME 2 builder
+			if (ui_view && (dialog = ui_view->Get_Unknown34()) != NULL) {
+				Unknown1378 = 1;
+				dialog->Unknown_588A70("YES_NO", 0, "This will reset all ship systems, leaving you vulnerable to attack.  Are you sure you want to continue?", 0x140, 0, 0);
+			}
+		}
+		return(true);
+	}
+	if (stricmp(text, "/beacon") == 0) {
+		IncapacitanceDistressBeaconPacket packet(Get_Avatar_ID(), true); Connection->Send_Packet(&packet);	// NAME 2 builder: the packet it sends
+		return(true);
+	}
+	if (stricmp(text, "/beacon off") == 0) {
+		IncapacitanceDistressBeaconPacket packet(Get_Avatar_ID(), false); Connection->Send_Packet(&packet);	// NAME 2 builder: the packet it sends
+		return(true);
+	}
+	if (stricmp(text, "/rescue") == 0) {
+		Packet_008FClass packet(Get_Avatar_ID()); Connection->Send_Packet(&packet);	// NAME 2 builder: the packet it sends
+		return(true);
+	}
+	if (stricmp(text, "/starbase reset") == 0 && CurrentView && CurrentView == StarbaseView) {
+		StarbaseInterface *starbase = (StarbaseInterface *)StarbaseView->Get_Starbase().Peek();	// NAME 2 builder: what it holds
+		starbase->Unknown_640150();
+		return(true);
+	}
+	if (stricmp(text, "/deco") == 0) {
+		LandClass *land = MainView->Land;	// NAME 2 builder
+		if (land) {
+			bool &decorations = ((bool *)land)[0x192];	// LandClass's DecorationsEnabled (protected)  // NAME 2 builder
+			decorations = !decorations;
+			if (decorations) {
+				Unknown_74D990(0x17, "Decoration rendering is on.", 0);
+			} else {
+				Unknown_74D990(0x17, "Decoration rendering is off.", 0);
+			}
+		}
+		return(true);
+	}
+	if (stricmp(text, "/self tag on") == 0) {
+		BoolOptionStruct *option = OptionManagerClass::Instance->Find_Bool("Show_Self_Name");	// NAME 2 builder
+		if (option) {
+			option->Set_Value(true);
+			Unknown_74D990(0x17, "Your own avatar name tag will now be displayed.", 0);
+		}
+		return(true);
+	}
+	if (stricmp(text, "/self tag off") == 0) {
+		BoolOptionStruct *option = OptionManagerClass::Instance->Find_Bool("Show_Self_Name");	// NAME 2 builder
+		if (option) {
+			option->Set_Value(false);
+			Unknown_74D990(0x17, "Your own avatar name tag will now be hidden.", 0);
+		}
+		return(true);
+	}
+	if (Unknown_747FA0(text)) return(true);
+	if (Unknown_749020(text)) return(true);
+	if (Unknown_749590(text)) return(true); if (Unknown_749A70(text)) return(true); if (Unknown_749ED0(text)) return(true);
+	if (text[0] == '/' && text[1] == 'g' && text[2] == ' ') {
+		Connection->Send_Packet(&ClientChatPacketClass(Get_Avatar_ID(), (char *)text + 3, 1, NULL));
+		return(true);
+	}
+	if (strnicmp(text, "/gu ", 4) == 0) {
+		Connection->Send_Packet(&ClientChatPacketClass(Get_Avatar_ID(), (char *)text + 4, 2, NULL));
+		return(true);
+	}
+	ClientObjectClass *ship;	// NAME 2 builder
+	if (stricmp(text, "/art name") == 0 && (ship = Get_Ship()) != NULL) {
+		std::string name;	// NAME 2 builder
+		ship->Get_Display_Name(name);
+		RadarSystemClass *radar;	// NAME 2 builder
+		if (strstr(name.c_str(), "[DEV]") && MainView && (radar = MainView->Radar) != NULL) {
+			radar->ShowObjectNames = !radar->ShowObjectNames;
+			if (radar->ShowObjectNames) {
+				Unknown_BE5F20 = this;
+				Unknown_74D990(0x17, "Showing of objects under mouse.", 0);
+			} else {
+				Unknown_BE5F20 = NULL;
+				Unknown_74D990(0x17, "No longer showing name of objects under mouse.", 0);
+			}
+			return(true);
+		}
+	}
+	if (strcmp(text, "/texture_flush") == 0) {
+		WW3D::_Invalidate_Textures();
+		Unknown_74D990(0, "TEXTURES FLUSHED", 0);
+		return(true);
+	}
+	return(ClientClass::Handle_Command(text));
+}
+
+// 0x74B5E0 (0x639630, 0x63A100)
+bool SpaceClientClass::Unknown_74B5E0()	// NAME 1 neutral: a placeholder kept (sclient.h's; moved to the client's order only)
+{
+	return(Task->Has_Focus());
+}
+
+// 0x74B600 (cpacket.cpp: mode change 76, mode 0)
+void SpaceClientClass::Unknown_74B600()	// NAME 1 neutral: a placeholder kept (sclient.h's; moved to the client's order only)
+{
+	Unknown1380 = 0;
+	if (Unknown137C) {
+		MainView->Unknown_514220();
+	} else {
+		MainView->Unknown_5141A0();
+	}
+}
+
+// 0x74B640 (cpacket.cpp: mode change 76, mode 1)
+void SpaceClientClass::Unknown_74B640()	// NAME 1 neutral: a placeholder kept (sclient.h's; moved to the client's order only)
+{
+	Unknown1380 = 1;
+	if (Unknown137C) {
+		MainView->Unknown_514220();
+	} else {
+		MainView->Unknown_5141E0();
+	}
+}
+
+#include "..\packets\pkstarbasetow.h"	// StarbaseRequestPacketClass (0x8A2D70): 0x74B680, 0x74BA30
+
+// 0x74B680 (cpacket.cpp: starbase tow 80 and STARBASE_SET 79's entry, request false): the avatar stopped (0x745E40,
+// 0x745B90, 0x745C70 inline), the starbase's sector (0x750A70 inline) and its view made current; request: the
+// STARBASE_REQUEST for it (action 0) unless one is up
+void SpaceClientClass::Unknown_74B680(bool request, int starbase_id)	// NAME 1 neutral: a placeholder kept (sclient.h's; moved to the client's order only)
+{
+	if (request) {
+		if (!Unknown1324) {
+			int id = PlayerID;	// NAME 2 builder
+			Send_Packet(&StarbaseReqPacketClass(id, 0, starbase_id));
+		}
+	} else if (!StarbaseView) {
+		Unknown_745E40(0, false);
+		Unknown_745B90(0.0f);
+		Unknown_745C70(0.0f);
+		Unknown1324 = starbase_id;
+		Unknown_750A70(starbase_id);
+		StarbaseView = new StarbaseViewClass(Task, Unknown1324);
+		StarbaseView->Init();
+		StarbaseView->Init_Interface();
+		Unknown_745F30(4);
+	}
+}
+
+// 0x74BA30 (cpacket.cpp: STARBASE_SET 79's exit; sbaseview.cpp's leave button, request true): the starbase view shut
+// and deleted, the view mode to mode; request: the loading view up and STARBASE_REQUEST action 1 for the starbase
+void SpaceClientClass::Unknown_74BA30(bool request, int starbase_id, int mode)	// NAME 1 neutral: a placeholder kept (sclient.h's; moved to the client's order only)
+{
+	if (request) {
+		if (Unknown1324) {
+			if (LoadingView) {
+				LoadingView->Unknown_692160();
+			}
+			int id = PlayerID;	// NAME 2 builder
+			Send_Packet(&StarbaseReqPacketClass(id, 1, Unknown1324));
+		}
+	} else if (StarbaseView && starbase_id == Unknown1324) {
+		Unknown_745F30(mode);
+		StarbaseView->Shutdown();
+		delete StarbaseView;
+		StarbaseView = NULL;
+		Unknown1324 = 0;
+	}
+}
 
 
 
@@ -4056,7 +4056,7 @@ invalid:
 
 
 // 0x74BB50
-void SpaceClientClass::Unknown_74BB50(int type)
+void SpaceClientClass::Unknown_74BB50(int type)	// NAME 1 neutral: a placeholder kept (sclient.h's; moved to the client's order only)
 {
 	if (Unknown138C) {
 		switch (type) {
@@ -4084,7 +4084,7 @@ void SpaceClientClass::Unknown_74BB50(int type)
 
 
 // 0x74BC20
-void SpaceClientClass::Unknown_74BC20(int arg)
+void SpaceClientClass::Unknown_74BC20(int arg)	// NAME 1 neutral: a placeholder kept (sclient.h's; moved to the client's order only)
 {
 
 	G_ASSERT(!Movie3DView);
@@ -4096,7 +4096,7 @@ void SpaceClientClass::Unknown_74BC20(int arg)
 }
 
 // 0x74BD10
-void SpaceClientClass::Unknown_74BD10()
+void SpaceClientClass::Unknown_74BD10()	// NAME 1 neutral: a placeholder kept (sclient.h's; moved to the client's order only)
 {
 
 
@@ -4121,7 +4121,7 @@ void SpaceClientClass::Unknown_74BD90(const char *filename)
 }
 
 // 0x74BF00
-void SpaceClientClass::Unknown_74BF00(int mode)
+void SpaceClientClass::Unknown_74BF00(int mode)	// NAME 1 neutral: a placeholder kept (sclient.h's; moved to the client's order only)
 {
 
 	G_ASSERT(ScriptedMovieView);
@@ -4134,7 +4134,7 @@ void SpaceClientClass::Unknown_74BF00(int mode)
 
 
 // 0x74BF80
-ClientObjectClass *SpaceClientClass::Unknown_74BF80()
+ClientObjectClass *SpaceClientClass::Unknown_74BF80()	// NAME 1 neutral: a placeholder kept (sclient.h's; moved to the client's order only)
 {
 	if (Unknown1328) {
 		return(Find_Object(Unknown1328));
@@ -4190,12 +4190,6 @@ void SpaceClientClass::Unknown_74BFB0()
 		MusicManager->Play_Music(music->Value);
 	}
 }
-
-
-
-
-
-
 
 
 
@@ -4346,6 +4340,12 @@ void SpaceClientClass::Set_Current_Talk_Tree(const RefCountPtr<TalkTreeInterface
 	}
 }
 
+// 0x74CA70 (0x69F8F0)
+void SpaceClientClass::Unknown_74CA70()	// NAME 1 neutral: a placeholder kept (sclient.h's; moved to the client's order only)
+{
+	Unknown1374 = 3;
+}
+
 
 
 
@@ -4472,9 +4472,6 @@ void Unknown_74CA90(const char *filename)
 		Unknown_BE7D80.push_back(record);
 	}
 }
-
-
-
 #include "aux_roots_send.h"			// DeltaHullClass (0x7518A0)
 // 0x74D570 (the player is in a group: one of GroupInfo.Members' first five has a name)
 bool SpaceClientClass::Is_In_Group()
@@ -4496,9 +4493,17 @@ bool SpaceClientClass::Is_Group_Leader()
 	return(group && group->Is_Valid() && group->IsGroupLeader.Value);
 }
 
+// 0x74D730 (camera_manager.cpp 0x799E40: some object is attacking, from RELATIONSHIP 137's IsAttacking)
+bool SpaceClientClass::Unknown_74D730()	// NAME 1 neutral: a placeholder kept (sclient.h's; moved to the client's order only)
+{
+	for (HashNodeClass<ClientObjectClass *> *node = ObjectList.First_Valid(); node; node = node->Next_Valid()) {	// NAME 2 builder
+		if (node->Get_Record()->Relationship.IsAttacking) return(true);
+	}
+	return(false);
+}
+
 // 0x744560: the client calls UnknownRTTIClass<DeltaTemplateClass<int> >::Cast out of line in auxdata.h's Unknown_Find_Field, reached through its set find Unknown_Find_Set_Field (exact with two to four dead reads after it; twelve over the plain find)
 #include "..\packets\pkuitrigger.h"						// UiTriggerPacketClass (UI_TRIGGER 101): 0x744560 (defined here, after auxdata.h: Unknown_Find_Field)
-
 // 0x744560 (ui_cpit.cpp: 11 when the hulk is let in, 12 when it goes): a UI_TRIGGER packet with the avatar's id
 // when the player's ClientSendUITriggers field is set and positive
 void SpaceClientClass::Unknown_744560(int arg)
@@ -4509,11 +4514,6 @@ void SpaceClientClass::Unknown_744560(int arg)
 		Send_Packet(&UITriggerPacketClass(Get_Avatar_ID(), arg));
 	}	Get_Avatar_ID();Get_Avatar_ID();	// device (D302): dead-read x2, holds 0x744560
 }
-
-
-
-
-
 // 0x74D780
 bool SpaceClientClass::Is_PVP_Attackable(ClientObjectClass *co)
 {
@@ -4554,14 +4554,14 @@ bool SpaceClientClass::Unknown_74D8B0(ClientObjectClass *co)	// 0x74D8B0
 	return(player_co->Unknown_6F5F60() || co->Unknown_6F5F60());
 }
 
-
-
-
-
-
-
-
-
+// 0x74D950 (cpacket.cpp: CHANGE_BASE_ASSET 38, after 0x744B60, for the objects 0x6F5A40 picks): in the starbase view,
+// its +0x174 object's +0x18C is set
+void SpaceClientClass::Unknown_74D950()	// NAME 1 neutral: a placeholder kept (sclient.h's; moved to the client's order only)
+{
+	if (CurrentView && CurrentView == StarbaseView && StarbaseView->Unknown174) {
+		StarbaseView->Unknown174->Unknown18C = true;
+	}
+}
 
 
 
@@ -4615,6 +4615,18 @@ void SpaceClientClass::Unknown_74D990(int color, char *text, int a)
 	}
 	line += text;
 	chatpanel->Unknown_563760(color, line);
+}
+
+// 0x74DF70 (cdecl): printf into a line of the chat panel (0x74D990)
+void SpaceClientClass::Print(int channel, const char *format, ...)	// NAME 2 builder [channel 2, format 2]: printf into a chat line
+{
+	char buffer[512];	// NAME 2 builder
+	va_list va;	// NAME 2 builder
+	va_start(va, format);
+	_vsnprintf(buffer, sizeof(buffer), format, va);
+	va_end(va);
+	buffer[sizeof(buffer) - 1] = 0;
+	Unknown_74D990(channel, buffer, 0);
 }
 
 
@@ -4716,18 +4728,6 @@ void SpaceClientClass::Unknown_74DFF0(int color, const char *text, int message_t
 
 
 
-// 0x750210 (defined before 0x74EB00, which inlines it as the client does)
-void SpaceClientClass::Unknown_750210()
-{
-	Unknown_74FA30();
-	Unknown_74FEC0();
-	if (ChatPanel) {
-		UIGuildClass *panel = ChatPanel->UnknownE0;
-		if (panel && panel->Active && Is_Guilded()) {
-			panel->Request_Member_List();
-		}
-	}
-}
 
 
 
@@ -5086,18 +5086,18 @@ void SpaceClientClass::Unknown_74FEC0()
 	}
 }
 
-
-
-
-
-
-
-
-
-
-
-
-
+// 0x750210 (defined before 0x74EB00, which inlines it as the client does)
+void SpaceClientClass::Unknown_750210()	// NAME 1 neutral: a placeholder kept (sclient.h's; moved to the client's order only)
+{
+	Unknown_74FA30();
+	Unknown_74FEC0();
+	if (ChatPanel) {
+		UIGuildClass *panel = ChatPanel->UnknownE0;	// NAME 2 builder
+		if (panel && panel->Active && Is_Guilded()) {
+			panel->Request_Member_List();
+		}
+	}
+}
 
 
 
@@ -5196,33 +5196,6 @@ void SpaceClientClass::Unknown_750800()
 }
 
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 // 0x750A70
 void SpaceClientClass::Unknown_750A70(unsigned sector)
 {
@@ -5319,6 +5292,33 @@ void SpaceClientClass::Unknown_750C20(int index)
 	} else {
 		Print(0x17, "Playing effect #%i: %s.", desc_id, name);
 	}
+}
+
+// NOT EXACT: branch (masked residue 0, was 36): every exit an early return gives the client's code but one jump: VC6 joins the starbase call's exit to the object-NULL return block, the client to the end (0x751092 -> 0x7510E5); if / else forms join the end but lose the client's zero register in edi (35 rows); attempts.py show 0x750F70
+// 0x750F70 (cpacket.cpp: CLIENT_CHAT_EVENT 165, the sender and 2..15 by the channel): the channel's colour (+0x13CC)
+// goes to the sender's object, or in the starbase view to its interface
+void SpaceClientClass::Unknown_750F70(const char *name, int channel)	// NAME 1 neutral: a placeholder kept (sclient.h's; moved to the client's order only)
+{
+	if (name == NULL) {
+		return;
+	}
+	std::string sender(name);	// NAME 2 builder
+	if (sender.empty()) {
+		return;
+	}
+	Vector3 color = Unknown13CC.Unknown_765DF0(channel);	// NAME 2 builder
+	if (CurrentView && CurrentView == StarbaseView) {
+		if (!StarbaseView) return;
+		StarbaseInterface *starbase = (StarbaseInterface *)StarbaseView->Get_Starbase().Peek();	// NAME 2 builder: what it holds
+		if (!starbase) return;
+		starbase->Unknown_6425D0(sender.c_str(), color);
+		return;
+	}
+	ClientObjectClass *object = Find_Object(sender.c_str());	// NAME 2 builder
+	if (!object) {
+		return;
+	}
+	object->Unknown_700820(color);
 }
 
 #include "..\shared\avatar_desc.h"
@@ -5519,8 +5519,6 @@ void SpaceClientClass::Unknown_755600()
 
 
 
-#include "..\packets\pkmessagestring.h"
-#include "..\packets\pkincapacitancerequest.h"
 
 
 
@@ -5539,27 +5537,6 @@ void SpaceClientClass::Unknown_755600()
 
 
 
-SpaceClientClass *Unknown_BE5F20;	// NAME 1: neutral (D10)
-
-
-// 0x74ABC0 (slot +0x34: the chat line's '/' commands; true when the line was a command)
-bool SpaceClientClass::Handle_Command(const char *text)
-{
-	if (strncmp(text, "/group", strlen("/group")) == 0) {
-		return(Unknown_747510(text));
-	}
-	if (strncmp(text, ChatCommandHelp[0], strlen(ChatCommandHelp[0])) == 0) {
-		return(Unknown_745FF0(text));
-	}
-	if (Unknown_747C70(text)) {
-		return(true);
-	}
-	std::string reason;
-	bool quit;
-	if (Unknown_747990(text, reason, &quit)) {
-		Unknown_747AF0(reason, quit);
-		return(true);
-	}
 
 
 
@@ -5573,297 +5550,320 @@ bool SpaceClientClass::Handle_Command(const char *text)
 
 
 
-	if (strnicmp(text, CampCommands[0], 4) == 0) {
-		MessageStringPacketClass message(0x11, "Unable to camp - insufficient marshmallows.");
-		message.Process_Packet(this);
-		return(true);
-	}
-	if (strncmp(text, "/fps", 4) == 0) {
-		if (Unknown14EC != 1) {
-			Unknown14EC = 1;
-			Unknown05 = true;
-			Unknown_74D990(0x17, "FPS reporting enabled.", 0);
-		} else {
-			Unknown14EC = 0;
-			Unknown05 = false;
-			Unknown_74D990(0x17, "FPS reporting disabled.", 0);
-		}
-		return(true);
-	}
-	if (Unknown14EC == 3) {
-		if (!WWProfileManager::Is_Profile_Enabled()) {
-			WWProfileManager::Enable_Profile(true);
-			WWProfileManager::Reset();
-		}
-	} else if (WWProfileManager::Is_Profile_Enabled()) {
-		WWProfileManager::Enable_Profile(false);
-	}
-	if (stricmp(text, "/resetship") == 0) {
-		if (CurrentView && Unknown1378 == 0) {
-			UIViewClass *ui_view = CurrentView->Unknown_1C();
-			ViewUnknown34Class *dialog;
-			if (ui_view && (dialog = ui_view->Get_Unknown34()) != NULL) {
-				Unknown1378 = 1;
-				dialog->Unknown_588A70("YES_NO", 0, "This will reset all ship systems, leaving you vulnerable to attack.  Are you sure you want to continue?", 0x140, 0, 0);
-			}
-		}
-		return(true);
-	}
-	if (stricmp(text, "/beacon") == 0) {
-		IncapacitanceDistressBeaconPacket packet(Get_Avatar_ID(), true); Connection->Send_Packet(&packet);	// NAME 2 builder: the packet it sends
-		return(true);
-	}
-	if (stricmp(text, "/beacon off") == 0) {
-		IncapacitanceDistressBeaconPacket packet(Get_Avatar_ID(), false); Connection->Send_Packet(&packet);	// NAME 2 builder: the packet it sends
-		return(true);
-	}
-	if (stricmp(text, "/rescue") == 0) {
-		Packet_008FClass packet(Get_Avatar_ID()); Connection->Send_Packet(&packet);	// NAME 2 builder: the packet it sends
-		return(true);
-	}
-	if (stricmp(text, "/starbase reset") == 0 && CurrentView && CurrentView == StarbaseView) {
-		StarbaseInterface *starbase = (StarbaseInterface *)StarbaseView->Get_Starbase().Peek();	// NAME 2 builder: what it holds
-		starbase->Unknown_640150();
-		return(true);
-	}
-	if (stricmp(text, "/deco") == 0) {
-		LandClass *land = MainView->Land;
-		if (land) {
-			bool &decorations = ((bool *)land)[0x192];	// LandClass's DecorationsEnabled (protected)
-			decorations = !decorations;
-			if (decorations) {
-				Unknown_74D990(0x17, "Decoration rendering is on.", 0);
-			} else {
-				Unknown_74D990(0x17, "Decoration rendering is off.", 0);
-			}
-		}
-		return(true);
-	}
-	if (stricmp(text, "/self tag on") == 0) {
-		BoolOptionStruct *option = OptionManagerClass::Instance->Find_Bool("Show_Self_Name");
-		if (option) {
-			option->Set_Value(true);
-			Unknown_74D990(0x17, "Your own avatar name tag will now be displayed.", 0);
-		}
-		return(true);
-	}
-	if (stricmp(text, "/self tag off") == 0) {
-		BoolOptionStruct *option = OptionManagerClass::Instance->Find_Bool("Show_Self_Name");
-		if (option) {
-			option->Set_Value(false);
-			Unknown_74D990(0x17, "Your own avatar name tag will now be hidden.", 0);
-		}
-		return(true);
-	}
-	if (Unknown_747FA0(text)) return(true);
-	if (Unknown_749020(text)) return(true);
-	if (Unknown_749590(text)) return(true); if (Unknown_749A70(text)) return(true); if (Unknown_749ED0(text)) return(true);
-	if (text[0] == '/' && text[1] == 'g' && text[2] == ' ') {
-		Connection->Send_Packet(&ClientChatPacketClass(Get_Avatar_ID(), (char *)text + 3, 1, NULL));
-		return(true);
-	}
-	if (strnicmp(text, "/gu ", 4) == 0) {
-		Connection->Send_Packet(&ClientChatPacketClass(Get_Avatar_ID(), (char *)text + 4, 2, NULL));
-		return(true);
-	}
-	ClientObjectClass *ship;
-	if (stricmp(text, "/art name") == 0 && (ship = Get_Ship()) != NULL) {
-		std::string name;
-		ship->Get_Display_Name(name);
-		RadarSystemClass *radar;
-		if (strstr(name.c_str(), "[DEV]") && MainView && (radar = MainView->Radar) != NULL) {
-			radar->ShowObjectNames = !radar->ShowObjectNames;
-			if (radar->ShowObjectNames) {
-				Unknown_BE5F20 = this;
-				Unknown_74D990(0x17, "Showing of objects under mouse.", 0);
-			} else {
-				Unknown_BE5F20 = NULL;
-				Unknown_74D990(0x17, "No longer showing name of objects under mouse.", 0);
-			}
-			return(true);
-		}
-	}
-	if (strcmp(text, "/texture_flush") == 0) {
-		WW3D::_Invalidate_Textures();
-		Unknown_74D990(0, "TEXTURES FLUSHED", 0);
-		return(true);
-	}
-	return(ClientClass::Handle_Command(text));
-}
 
-// 0x74D950 (cpacket.cpp: CHANGE_BASE_ASSET 38, after 0x744B60, for the objects 0x6F5A40 picks): in the starbase view,
-// its +0x174 object's +0x18C is set
-void SpaceClientClass::Unknown_74D950()
-{
-	if (CurrentView && CurrentView == StarbaseView && StarbaseView->Unknown174) {
-		StarbaseView->Unknown174->Unknown18C = true;
-	}
-}
 
-// 0x74DF70 (cdecl): printf into a line of the chat panel (0x74D990)
-void SpaceClientClass::Print(int channel, const char *format, ...)
-{
-	char buffer[512];
-	va_list va;
-	va_start(va, format);
-	_vsnprintf(buffer, sizeof(buffer), format, va);
-	va_end(va);
-	buffer[sizeof(buffer) - 1] = 0;
-	Unknown_74D990(channel, buffer, 0);
-}
 
-// NOT EXACT: branch (masked residue 0, was 36): every exit an early return gives the client's code but one jump: VC6 joins the starbase call's exit to the object-NULL return block, the client to the end (0x751092 -> 0x7510E5); if / else forms join the end but lose the client's zero register in edi (35 rows); attempts.py show 0x750F70
-// 0x750F70 (cpacket.cpp: CLIENT_CHAT_EVENT 165, the sender and 2..15 by the channel): the channel's colour (+0x13CC)
-// goes to the sender's object, or in the starbase view to its interface
-void SpaceClientClass::Unknown_750F70(const char *name, int channel)
-{
-	if (name == NULL) {
-		return;
-	}
-	std::string sender(name);
-	if (sender.empty()) {
-		return;
-	}
-	Vector3 color = Unknown13CC.Unknown_765DF0(channel);
-	if (CurrentView && CurrentView == StarbaseView) {
-		if (!StarbaseView) return;
-		StarbaseInterface *starbase = (StarbaseInterface *)StarbaseView->Get_Starbase().Peek();	// NAME 2 builder: what it holds
-		if (!starbase) return;
-		starbase->Unknown_6425D0(sender.c_str(), color);
-		return;
-	}
-	ClientObjectClass *object = Find_Object(sender.c_str());
-	if (!object) {
-		return;
-	}
-	object->Unknown_700820(color);
-}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 
 #include "thread.h"
 #include "textureloader.h"
 #include "sortingrenderer.h"	// 0xBBB5D0: SortingRendererClass::_EnableTriangleDraw (0x983410 reads it)
-// 0xBB9C40: DX8Wrapper::_EnableTriangleDraw (DX8Wrapper::Draw 0x9252A0 reads it): both off while 0x744690 renders the first frames
-// NOT EXACT: order only (B97, 15 rows with registers masked): the client's copy of the camera's transform interleaves its loads and stores, ours copies row by row (as 0x7ECDC0's)
-// 0x744690: ClientTaskClass::Render's frame: the loading view's while loading, else the current view's, then the listener
-void SpaceClientClass::Render()
-{
-	ThreadClass::Switch_Thread();
-	if (Task->Has_Focus() && LoadingView->IsLoading) {
-		ChatPanelInterface *panel = ChatPanel.Peek();
-		if (panel) {
-			panel->Unknown_5685C0();
-			panel->Unknown_568690(); }
-		LoadingView->Render(true);
-		if (MusicManager) {
-			MusicManager->Update(MusicManagerClass::MUSIC_TYPE_WANDER, 0, 0, 8);
-			SoundLibrary::On_Frame_Update();
-		}
-		if (SectorSound) {
-			delete SectorSound;
-			SectorSound = NULL;
-		}
-		return;
-	}
-	if (Unknown14F0) {
-		Send_Packet(&ClientChatRequestPacketClass(0x1E, PlayerID));
-		Unknown14F0 = false;
-	}
-	if (IsInitializing && !Unknown1388) {
-		return;
-	}
-	Mouse->Update();
-	bool dx8_draw = DX8Wrapper::_Is_Triangle_Draw_Enabled();
-	bool sorting_draw = SortingRendererClass::_Is_Triangle_Draw_Enabled();
-	bool on = true;
-	if (Unknown1374) {
-		on = false;
-		WWAudioClass::Get_Instance()->m_Unknown19A5 = true;
-		DX8Wrapper::_Enable_Triangle_Draw(false);
-		SortingRendererClass::_Enable_Triangle_Draw(false);
-	}
-	if (CurrentView) {
-		CurrentView->Render(on);
-	}
-	if (Unknown1374) {
-		Unknown1374--;
-		DX8Wrapper::_Enable_Triangle_Draw(dx8_draw);
-		SortingRendererClass::_Enable_Triangle_Draw(sorting_draw);
-		TextureLoader::Flush_Pending_Load_Tasks();
-		if (Unknown1374 == 0 && WWAudioClass::Get_Instance()) {
-			WWAudioClass::Get_Instance()->Unknown_Resume_All();
-		}
-	}
-	RenderObjClass *camera;
-	if (CurrentView && CurrentView == StarbaseView) {
-		camera = (RenderObjClass *)Unknown12B8;
-		if (camera == NULL) camera = StarbaseView->Unknown6C.Peek();
-	} else {
-		camera = (RenderObjClass *)Unknown12B8;
-		if (camera == NULL) camera = MainView->Unknown_7C();
-	}
-	if (camera == NULL) {
-		return;
-	}
-	Matrix3D tm = camera->Get_Transform();
-	if (camera->Class_ID() == RenderObjClass::CLASSID_CAMERA) {
-		tm.Rotate_X(-1.5707964f);
-		tm.Rotate_Z(1.5707964f);
-	}
-	SoundLibrary::Set_Listener_Transform(tm);
-	Unknown_74BFB0();
-	if (SectorSound) {
-		float z = tm[2][3];
-		SectorSound->Update(CurrentTime, z);
-	}
-	SoundLibrary::On_Frame_Update();
-}
 
-#include "..\packets\pkstarbasetow.h"	// StarbaseRequestPacketClass (0x8A2D70): 0x74B680, 0x74BA30
-// 0x74B680 (cpacket.cpp: starbase tow 80 and STARBASE_SET 79's entry, request false): the avatar stopped (0x745E40,
-// 0x745B90, 0x745C70 inline), the starbase's sector (0x750A70 inline) and its view made current; request: the
-// STARBASE_REQUEST for it (action 0) unless one is up
-void SpaceClientClass::Unknown_74B680(bool request, int starbase_id)
-{
-	if (request) {
-		if (!Unknown1324) {
-			int id = PlayerID;
-			Send_Packet(&StarbaseReqPacketClass(id, 0, starbase_id));
-		}
-	} else if (!StarbaseView) {
-		Unknown_745E40(0, false);
-		Unknown_745B90(0.0f);
-		Unknown_745C70(0.0f);
-		Unknown1324 = starbase_id;
-		Unknown_750A70(starbase_id);
-		StarbaseView = new StarbaseViewClass(Task, Unknown1324);
-		StarbaseView->Init();
-		StarbaseView->Init_Interface();
-		Unknown_745F30(4);
-	}
-}
 
-// 0x74BA30 (cpacket.cpp: STARBASE_SET 79's exit; sbaseview.cpp's leave button, request true): the starbase view shut
-// and deleted, the view mode to mode; request: the loading view up and STARBASE_REQUEST action 1 for the starbase
-void SpaceClientClass::Unknown_74BA30(bool request, int starbase_id, int mode)
-{
-	if (request) {
-		if (Unknown1324) {
-			if (LoadingView) {
-				LoadingView->Unknown_692160();
-			}
-			int id = PlayerID;
-			Send_Packet(&StarbaseReqPacketClass(id, 1, Unknown1324));
-		}
-	} else if (StarbaseView && starbase_id == Unknown1324) {
-		Unknown_745F30(mode);
-		StarbaseView->Shutdown();
-		delete StarbaseView;
-		StarbaseView = NULL;
-		Unknown1324 = 0;
-	}
-}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 /*
 **	Reconstruction notes
@@ -5871,12 +5871,12 @@ void SpaceClientClass::Unknown_74BA30(bool request, int starbase_id, int mode)
 **	The skeleton (D90 9d): the layout (sclient.h) and the functions in the window before the first
 **	assert (0x7429B0, l.749), plus the base slots' overrides the brief names. Init 0x741180 and Shutdown
 **	0x741BB0 are functional rewrites (marked); Render 0x744690 is declared only (clienttest stands in for
-**	it); the chat commands 0x74ABC0 (SC2) sit after the last assert, with the tables they read.
-**	The frame Do_Frame 0x742B60 (DF1, byte-exact) sits in the blank run after Process_AI; it inlines the movie
+**	it); the chat commands 0x74ABC0 (SC2) sit after 0x749ED0, with the packets' includes they need.
+**	The frame Do_Frame 0x742B60 (DF1, byte-exact) sits after 0x7429B0; it inlines the movie
 **	views' ends 0x74BD10 / 0x74BF00 (their G_ASSERTs on ll.4104 / 4127) and writes the 'current view is +0x135C'
 **	test (0x744B60, not rebuilt) out: once as an if / else of two whole calls (the lost-connection box), once as
 **	a choice of view (its answer). The frame toggle is two statements (+0x1128 ^ 1 into the global, then back).
-**	The body (T18): the small helpers at their place between the client's assert lines (the file keeps the
+**	The body (T18): the definitions in the client's address order (its emission order; 0x744560 still after auxdata.h) between the client's assert lines (the file keeps the
 **	client's __LINE__s through blank padding, as cpacket.cpp: 0x745160's FAIL_IFs on lines 2158 / 2160).
 **	0x745F30's empty loop compiles to nothing; it spends the inline budget so that VC6 calls the view-mode
 **	setter out of line from the movie views (0x74BC20-0x74BF00), as the client does (workflow.md 3.1: the
@@ -5891,10 +5891,10 @@ void SpaceClientClass::Unknown_74BA30(bool request, int starbase_id, int mode)
 **	Get_2D_Sample_Count(), work too).
 */
 
-// @0x744240 (ret 0x10: the event by value, nothing done; placed here, after the file's notes). Do_Frame calls it:
-// auto_inline(off), as the client keeps the call (defined in this file it is inlined away, Do_Frame loses its match)
-#pragma auto_inline(off)	// device (D302): auto-inline, holds 0x742B60
-void SpaceClientClass::Unknown_744240(KernelEventClass event)
-{
-}
-#pragma auto_inline(on)
+
+
+
+
+
+
+
