@@ -65,38 +65,42 @@ public:
 		Value(that.Value)
 	{
 	}
+	// Clone ... Update_Saved in the class, the destructor and Set_Value out of it: the client's objects emit each
+	// pair's Clone, Get_Type_Name, Get_Value_String, Is_Changed, Update_Saved, then its ??_G / ~, then Set_Value
+	// (0x4A8770-0x4A8990; 0x4484C0-0x448B60 for two pairs; 0x759C10-0x75A200 for three): VC6 emits a template's
+	// in-class bodies before its out-of-class ones (measured on delta_time.cpp's object, K1)
 	virtual ~KVPairTemplateClass();
-	virtual KVPairClass *Clone() const;	// NAME 3 agree qwen+sonnet
-	virtual const char *Get_Type_Name() const;	// NAME 3 agree qwen+sonnet
-	virtual char *Get_Value_String(char *buf, int size) const;
+	virtual KVPairClass *Clone() const	// NAME 3 agree qwen+sonnet
+	{
+		return new KVPairTemplateClass<T>(*this);
+	}
+	virtual const char *Get_Type_Name() const	// NAME 3 agree qwen+sonnet
+	{
+		return Type_Name((T *)0);
+	}
+	virtual char *Get_Value_String(char *buf, int size) const
+	{
+		return Value_To_String(buf, size, Accessor->Get());
+	}
 	virtual bool Set_Value(const char *text);	// NAME 5 thunk probable; was Set_Value_String: override of the slot the rows name (0x405FB0)
-	virtual bool Is_Changed() const;
-	virtual void Update_Saved();
+	virtual bool Is_Changed() const
+	{
+		return Value != Accessor->Get();
+	}
+	virtual void Update_Saved()
+	{
+		Value = Accessor->Get();
+	}
 
 	KVAccessorClass<T> *Accessor;		// +0x0C  // NAME 3 agree qwen+sonnet: after the assert's parameter accessor (kv_pair.cpp)
 	T Value;									// +0x10 the saved value  // NAME 2: describes what it does
 };
 
-// The bodies (the time field's unsigned int pair in delta_time.cpp's object: 0x4A8770-0x4A8990,
-// vtable 0xAEB26C; the float pair's in a client object, 0x4484C0-0x448B10, vtable 0xAE7860)
+// The out-of-class bodies (the time field's unsigned int pair in delta_time.cpp's object: ~ 0x4A8910,
+// Set_Value 0x4A8990, vtable 0xAEB26C; the float pair's in a client object, 0x4488E0 / 0x448B10, vtable 0xAE7860)
 template<class T> KVPairTemplateClass<T>::~KVPairTemplateClass()
 {
 	delete Accessor;
-}
-
-template<class T> KVPairClass *KVPairTemplateClass<T>::Clone() const	// NAME 3 agree qwen+sonnet
-{
-	return new KVPairTemplateClass<T>(*this);
-}
-
-template<class T> const char *KVPairTemplateClass<T>::Get_Type_Name() const	// NAME 3 agree qwen+sonnet
-{
-	return Type_Name((T *)0);
-}
-
-template<class T> char *KVPairTemplateClass<T>::Get_Value_String(char *buf, int size) const
-{
-	return Value_To_String(buf, size, Accessor->Get());
 }
 
 template<class T> bool KVPairTemplateClass<T>::Set_Value(const char *text)
@@ -107,16 +111,6 @@ template<class T> bool KVPairTemplateClass<T>::Set_Value(const char *text)
 		return true;
 	}
 	return false;
-}
-
-template<class T> bool KVPairTemplateClass<T>::Is_Changed() const
-{
-	return Value != Accessor->Get();
-}
-
-template<class T> void KVPairTemplateClass<T>::Update_Saved()
-{
-	Value = Accessor->Get();
 }
 
 #endif //__KV_PAIR_H
