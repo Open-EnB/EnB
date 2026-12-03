@@ -10,13 +10,18 @@ CREATE factory 0x6F6000's ten, the Player root 0x752510 and the Hull root SpaceC
 inline); `schema` writes them without the positions (vt, ctors, at, defaults), `check` compares them with the
 committed schema (exit 1 when they differ).
 
-`layout` reads the members of the classes app/client/aux_roots_send.h sees (it and the aux_*.h headers it includes,
-aux_roots.h among them:
-member lines `\tTYPE NAME;\t// +0xOFF`, OFF the client's offset), compiles a probe of offsetof(class, member) for each
-(as tools/vc6/layout.py; a build VM: vc6.py's host) and lists the classes with a member off its client offset.
+`layout` reads the members of the classes the two top headers see (TOPS: app/client/aux_roots.h, co.cpp's list of the
+CREATE factory's roots with their families, and aux_roots_send.h, the Hull and Player roots with theirs; each and the
+aux_*.h headers it includes: member lines `\tTYPE NAME;\t// +0xOFF`, OFF the client's offset), compiles a probe of
+offsetof(class, member) for each (as tools/vc6/layout.py; a build VM: vc6.py's host) and lists the classes with a
+member off its client offset.
 
-Until 2026-12-03 (R1, the coordinator's call C2 on AX's study) this file also generated those classes:
-app/client/aux_roots*.h, aux_group_ctors.h, aux_formation.h, co.cpp's CREATE factory and the roots' constructors,
+Since AX4 (2026-12-03) the headers are plain per-family source: aux_roots_<family>.h hold a family's class declarations
+(aux_roots_types.h the shared types), aux_<family>.h a family's constructors after its classes (what a unit includes:
+an object numbers the families its own .cpp includes), aux_roots.h / aux_roots_ship.h / aux_roots_hull.h /
+aux_player.h the roots; no AUX_CTORS_* / AUX_ROOTS_ALL gate is left.
+Until 2026-12-03 (R1, the coordinator's call C2 on AX's study) this file also generated those classes (then
+app/client/aux_roots*.h, aux_group_ctors.h, aux_formation.h), co.cpp's CREATE factory and the roots' constructors,
 three family constructors in aux_item.h / aux_manu.h / aux_buff.h, and stubs/aux_roots_stubs.cpp. Every function it
 wrote was byte-exact and nothing was left to extract (`check`), so the files are hand-maintained source since. The
 placement tables their notes cite by name (SPLITS, GROUP_VTS, MEMBER_OOC, SEND_OOC, INCLASS_ROOT_DTOR, ...) and the
@@ -36,7 +41,7 @@ sys.path.insert(0, HERE)
 CLIENT = os.path.join(os.environ.get('ENB_RETAIL_INSTALL') or r'C:\Program Files (x86)\EA GAMES\Earth & Beyond', 'release', 'client.exe')
 SCHEMA = os.path.join(REPO, 'docs', 'data', 'client-auxdata.json')
 OUT_DIR = os.path.join(REPO, 'app', 'client')
-TOP = 'aux_roots_send.h'      # it includes aux_roots.h and Hull's header (aux_roots_hull.h)
+TOPS = ('aux_roots.h', 'aux_roots_send.h')    # co's roots with their families; Hull's and Player's with theirs
 
 CLASS = re.compile(r'^(?:class|struct) (\w+)\b[^;]*$')
 MEMBER = re.compile(r'^\t[^\t/]+ (\w+);\t// \+0x([0-9A-F]+)\b')
@@ -60,8 +65,8 @@ def strip(x):
     return x
 
 
-def headers(client_dir=OUT_DIR, top=TOP):
-    """TOP and the aux_*.h headers it includes (transitively, within client_dir), each once, in first-include order."""
+def headers(client_dir=OUT_DIR, tops=TOPS):
+    """TOPS and the aux_*.h headers they include (transitively, within client_dir), each once, in first-include order."""
     out = []
 
     def visit(name):
@@ -72,14 +77,15 @@ def headers(client_dir=OUT_DIR, top=TOP):
         with open(p, encoding='latin-1') as f:
             for inc in INCLUDE.findall(f.read()):
                 visit(inc)
-    visit(top)
+    for top in tops:
+        visit(top)
     return out
 
 
-def members(client_dir=OUT_DIR, top=TOP):
+def members(client_dir=OUT_DIR, tops=TOPS):
     """[(class, member, client offset)] from the member lines of headers()' classes, in file and line order."""
     rows = []
-    for name in headers(client_dir, top):
+    for name in headers(client_dir, tops):
         cls = None
         with open(os.path.join(client_dir, name), encoding='latin-1') as f:
             for line in f.read().splitlines():
@@ -96,7 +102,7 @@ def members(client_dir=OUT_DIR, top=TOP):
 
 
 def layout(out_dir):
-    """Compile a probe of out_dir's TOP (offsetof of every member members() finds, as tools/vc6/layout.py)
+    """Compile a probe of out_dir's TOPS (offsetof of every member members() finds, as tools/vc6/layout.py)
     and list the members whose offset isn't the client's, with the gap before them."""
     sys.path.insert(0, os.path.join(REPO, 'tools', 'vc6'))
     import vc6
@@ -105,9 +111,9 @@ def layout(out_dir):
     os.makedirs(work, exist_ok=True)
     rows = members(out_dir)
     if not rows:
-        raise SystemExit(f'auxroots: no member lines in {os.path.join(out_dir, TOP)} and its aux headers')
+        raise SystemExit(f'auxroots: no member lines in {" / ".join(TOPS)} and their aux headers')
     src = os.path.join(work, 'probe.cpp')
-    lines = ['#include <stddef.h>', '#include "' + os.path.join(out_dir, TOP) + '"',
+    lines = ['#include <stddef.h>'] + ['#include "' + os.path.join(out_dir, top) + '"' for top in TOPS] + [
              'extern "C" const unsigned int ENB_LAYOUT[] = {']
     lines += [f'\toffsetof({c}, {m}),' for c, m, _ in rows] + ['};', '']
     with open(src, 'w', newline='\n') as f:
