@@ -449,6 +449,48 @@ class HeldOrder(unittest.TestCase):
         self.assertEqual(self._run(), [])
 
 
+class SameNameComdat(unittest.TestCase):
+    """USE_CB_SAME_NAME (run 2026-12-03): COMDAT F is exact at 0x1010 from one object (its callers placed it) and tied
+    in another (skill_data's vector<unsigned long>::insert, selector's 0x4A0880); the tied copy takes 0x1010. Refused
+    when the name is exact at two addresses, and for own code; another symbol at the address does not refuse it."""
+    BASE = 0x1000
+
+    class _Obj:
+        def __init__(self, own):
+            self._own = own
+
+        def own(self, sec):
+            return self._own
+
+    def setUp(self):
+        self.saved = objmatch._fullmatch_at, objmatch.break_tie
+        objmatch._fullmatch_at = lambda obj, sec, s, length, text, base, a: True
+        objmatch.break_tie = lambda obj, sec, s, length, text, base, hits, img, known=None: (list(hits), [])
+
+    def tearDown(self):
+        objmatch._fullmatch_at, objmatch.break_tie = self.saved
+
+    def _run(self, placed=('0x1010',), other=(), own=False):
+        comdat = self._Obj(False)
+        items = [({'symbol': 'F', 'status': 'exact', 'addresses': [a]}, comdat, 1, 0, 0x10) for a in placed]
+        tied = ({'symbol': 'F', 'status': 'multiple', 'addresses': ['0x1000', '0x1010']}, self._Obj(own), 1, 0, 0x10)
+        claimed = collections.defaultdict(set)
+        for a in placed:
+            claimed[int(a, 16)].add('F')
+        for a in other:
+            claimed[a].add('G')
+        got = objmatch.same_name_comdats(None, items + [tied], set(), claimed, b'\xCC' * 0x40, self.BASE, {})
+        return [(it[0]['symbol'], a) for it, a in got]
+
+    def test_credited(self):
+        self.assertEqual(self._run(), [('F', 0x1010)])
+
+    def test_refused(self):
+        self.assertEqual(self._run(placed=('0x1010', '0x1020')), [])
+        self.assertEqual(self._run(other=(0x1010,)), [('F', 0x1010)])
+        self.assertEqual(self._run(own=True), [])
+
+
 class RelocTargetTie(unittest.TestCase):
     """USE_RELOC_TARGET_TIE (N14, run 2026-12-02): a function tied at 0x1000 / 0x1010 whose copies differ only in a
     pushed function address (`push imm32`: 0x3000, a thunk to 0x2000, and 0x2010); its target symbol T is exact at

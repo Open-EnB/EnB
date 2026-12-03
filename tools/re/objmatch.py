@@ -1817,6 +1817,17 @@ def _match_objects(img, paths, region=None, callers=False, extern_called=None, c
             claimed[a].add(r['symbol'])
             learn(r, obj, sec, s, length, a)
             done.add(id(r))
+    if USE_CB_SAME_NAME:
+        for item, a in same_name_comdats(img, results, done, claimed, text, start, known):
+            r, obj, sec, s, length = item[:5]
+            r['status'] = 'exact'
+            r['addresses'] = [f'0x{a:06X}']
+            r['tiebreak'] = True
+            r['same_name'] = True
+            r.pop('count', None), r.pop('identical', None)
+            claimed[a].add(r['symbol'])
+            learn(r, obj, sec, s, length, a)
+            done.add(id(r))
     if USE_VX_SLOT_CONTRA:
         bad = vx_slot_contradicted(img, results, known, thunk)
         for r, *_ in results:
@@ -1859,6 +1870,38 @@ def _match_objects(img, paths, region=None, callers=False, extern_called=None, c
         if r.get('short_known') and not obj.own(sec):
             r['shared'] = True      # D188: a short COMDAT credits the address, not a file placement
     return [x[0] for x in results]
+
+
+# D246 (CB, run 2026-12-03): a tied COMDAT (`multiple`, not own code) whose mangled name another object of the
+# same run already holds exact at one address A, with A among its own hits (fullmatch, D80's break_tie leaving
+# it), takes A; other symbols already at A do not refuse it (the name itself is held there). The linker keeps
+# one body per COMDAT name, so every object's copy of
+# that name is the one client function the other object's evidence placed (skill_data's vector<unsigned
+# long>::insert at 0x4A0880, placed by selector / inv_data's calls).
+USE_CB_SAME_NAME = True
+
+
+def same_name_comdats(img, results, done, claimed, text, base, known):
+    """D246 (CB): [(item, address)] for tied COMDATs whose name is exact at exactly one address elsewhere in the
+    run, that address being one of their own hits."""
+    at = collections.defaultdict(set)
+    for r, obj, sec, s, length in results:
+        if r['status'] == 'exact' and not obj.own(sec):
+            at[r['symbol']].add(int(r['addresses'][0], 16))
+    out = []
+    for item in results:
+        r, obj, sec, s, length = item
+        if id(r) in done or r['status'] != 'multiple' or obj.own(sec) or generated(r['symbol']) or length <= 0:
+            continue
+        there = at.get(r['symbol'], ())
+        if len(there) != 1:
+            continue
+        a = next(iter(there))
+        if not _fullmatch_at(obj, sec, s, length, text, base, a) \
+                or a not in break_tie(obj, sec, s, length, text, base, [a], img, known)[0]:
+            continue
+        out.append((item, a))
+    return out
 
 
 def contribution_ties(results, pending, done, claimed, text, base, img, known):
