@@ -1,0 +1,204 @@
+{
+  "before_object_sha256": "986381d94e881bc66a64472fb13f01fc7e198448d121f2a950f200615b47d900",
+  "after_object_sha256": "1925f483752fb62f5a2b04d593fd8a45c098409beb74bfb5e01688813529a752",
+  "pass": true,
+  "comparison": "complete vtable COMDAT fixed data, section layout and symbols, relocation targets and addends",
+  "before": {
+    "??_7InterfaceRenderClass@@6BDefaultStaticSortListClass@@@": {
+      "section_name": ".rdata",
+      "section_flags": 1076891712,
+      "comdat_selection": 2,
+      "size": 12,
+      "vtable_offset": 0,
+      "fixed_data_sha256": "15ec7bf0b50732b49f8228e07d24365338f9e3ab994b00af08e5a3bffe55fd8b",
+      "section_symbols": [
+        {
+          "symbol": "??_7InterfaceRenderClass@@6BDefaultStaticSortListClass@@@",
+          "offset": 0,
+          "type": 0,
+          "storage_class": 2
+        }
+      ],
+      "relocations": [
+        {
+          "offset": 0,
+          "width": 4,
+          "kind": 6,
+          "target": "??_EInterfaceRenderClass@@UAEPAXI@Z",
+          "target_type": 32,
+          "target_storage_class": 105,
+          "target_kind": "undefined",
+          "addend": 0,
+          "weak_external": {
+            "symbol": "??_GInterfaceRenderClass@@UAEPAXI@Z",
+            "type": 32,
+            "storage_class": 2,
+            "section_kind": "undefined",
+            "characteristics": 2,
+            "reserved_sha256": "01d448afd928065458cf670b60f5a594d735af0172c8d67f22a81680132681ca"
+          }
+        },
+        {
+          "offset": 4,
+          "width": 4,
+          "kind": 6,
+          "target": "?Add_To_List@InterfaceRenderClass@@UAEXPAVRenderObjClass@@I@Z",
+          "target_type": 32,
+          "target_storage_class": 2,
+          "target_kind": "defined",
+          "addend": 0,
+          "target_section": ".text"
+        },
+        {
+          "offset": 8,
+          "width": 4,
+          "kind": 6,
+          "target": "?Render_And_Clear@DefaultStaticSortListClass@@UAEXAAVRenderInfoClass@@@Z",
+          "target_type": 32,
+          "target_storage_class": 2,
+          "target_kind": "undefined",
+          "addend": 0
+        }
+      ]
+    },
+    "??_7InterfaceRenderClass@@6BRefCountClass@@@": {
+      "section_name": ".rdata",
+      "section_flags": 1076891712,
+      "comdat_selection": 2,
+      "size": 8,
+      "vtable_offset": 0,
+      "fixed_data_sha256": "af5570f5a1810b7af78caf4bc70a660f0df51e42baf91d4de5b2328de0e83dfc",
+      "section_symbols": [
+        {
+          "symbol": "??_7InterfaceRenderClass@@6BRefCountClass@@@",
+          "offset": 0,
+          "type": 0,
+          "storage_class": 2
+        }
+      ],
+      "relocations": [
+        {
+          "offset": 0,
+          "width": 4,
+          "kind": 6,
+          "target": "?Delete_This@RefCountClass@@UAEXXZ",
+          "target_type": 32,
+          "target_storage_class": 2,
+          "target_kind": "defined",
+          "addend": 0,
+          "target_section": ".text"
+        },
+        {
+          "offset": 4,
+          "width": 4,
+          "kind": 6,
+          "target": "??_EInterfaceRenderClass@@WDCE@AEPAXI@Z",
+          "target_type": 32,
+          "target_storage_class": 2,
+          "target_kind": "defined",
+          "addend": 0,
+          "target_section": ".text"
+        }
+      ]
+    }
+  },
+  "after": {
+    "??_7InterfaceRenderClass@@6BDefaultStaticSortListClass@@@": {
+      "section_name": ".rdata",
+      "section_flags": 1076891712,
+      "comdat_selection": 2,
+      "size": 12,
+      "vtable_offset": 0,
+      "fixed_data_sha256": "15ec7bf0b50732b49f8228e07d24365338f9e3ab994b00af08e5a3bffe55fd8b",
+      "section_symbols": [
+        {
+          "symbol": "??_7InterfaceRenderClass@@6BDefaultStaticSortListClass@@@",
+          "offset": 0,
+          "type": 0,
+          "storage_class": 2
+        }
+      ],
+      "relocations": [
+        {
+          "offset": 0,
+          "width": 4,
+          "kind": 6,
+          "target": "??_EInterfaceRenderClass@@UAEPAXI@Z",
+          "target_type": 32,
+          "target_storage_class": 105,
+          "target_kind": "undefined",
+          "addend": 0,
+          "weak_external": {
+            "symbol": "??_GInterfaceRenderClass@@UAEPAXI@Z",
+            "type": 32,
+            "storage_class": 2,
+            "section_kind": "undefined",
+            "characteristics": 2,
+            "reserved_sha256": "01d448afd928065458cf670b60f5a594d735af0172c8d67f22a81680132681ca"
+          }
+        },
+        {
+          "offset": 4,
+          "width": 4,
+          "kind": 6,
+          "target": "?Add_To_List@InterfaceRenderClass@@UAEXPAVRenderObjClass@@I@Z",
+          "target_type": 32,
+          "target_storage_class": 2,
+          "target_kind": "defined",
+          "addend": 0,
+          "target_section": ".text"
+        },
+        {
+          "offset": 8,
+          "width": 4,
+          "kind": 6,
+          "target": "?Render_And_Clear@DefaultStaticSortListClass@@UAEXAAVRenderInfoClass@@@Z",
+          "target_type": 32,
+          "target_storage_class": 2,
+          "target_kind": "undefined",
+          "addend": 0
+        }
+      ]
+    },
+    "??_7InterfaceRenderClass@@6BRefCountClass@@@": {
+      "section_name": ".rdata",
+      "section_flags": 1076891712,
+      "comdat_selection": 2,
+      "size": 8,
+      "vtable_offset": 0,
+      "fixed_data_sha256": "af5570f5a1810b7af78caf4bc70a660f0df51e42baf91d4de5b2328de0e83dfc",
+      "section_symbols": [
+        {
+          "symbol": "??_7InterfaceRenderClass@@6BRefCountClass@@@",
+          "offset": 0,
+          "type": 0,
+          "storage_class": 2
+        }
+      ],
+      "relocations": [
+        {
+          "offset": 0,
+          "width": 4,
+          "kind": 6,
+          "target": "?Delete_This@RefCountClass@@UAEXXZ",
+          "target_type": 32,
+          "target_storage_class": 2,
+          "target_kind": "defined",
+          "addend": 0,
+          "target_section": ".text"
+        },
+        {
+          "offset": 4,
+          "width": 4,
+          "kind": 6,
+          "target": "??_EInterfaceRenderClass@@WDCE@AEPAXI@Z",
+          "target_type": 32,
+          "target_storage_class": 2,
+          "target_kind": "defined",
+          "addend": 0,
+          "target_section": ".text"
+        }
+      ]
+    }
+  }
+}

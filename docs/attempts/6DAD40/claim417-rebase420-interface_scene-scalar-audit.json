@@ -1,0 +1,35 @@
+{
+  "object_sha256": "8803966e7b5c1de281cf772ef5c47275fc86d945fb31c8f3b12c3da4e09643c3",
+  "source_sha256": "293198c0663172a65292d803a4d004de2efc37cca82650fc16a690104946cbcc",
+  "functions": [
+    {
+      "symbol": "??_GInterfaceRenderClass@@UAEPAXI@Z",
+      "va": "0x6dad10",
+      "length": 30,
+      "relocations": [
+        {
+          "offset": "0x4",
+          "symbol": "??1InterfaceRenderClass@@UAE@XZ",
+          "kind": 20,
+          "addend": "0x0",
+          "linked": "0x40f8bc",
+          "resolved": "0x6dad40"
+        },
+        {
+          "offset": "0x11",
+          "symbol": "??3@YAXPAX@Z",
+          "kind": 20,
+          "addend": "0x0",
+          "linked": "0x412b7a",
+          "resolved": "0x4e9d10"
+        }
+      ],
+      "handler": null,
+      "states": [],
+      "predecessors": []
+    }
+  ],
+  "semantic_graph_pass": true,
+  "full_literal_payload_parity": true,
+  "exceptions": []
+}

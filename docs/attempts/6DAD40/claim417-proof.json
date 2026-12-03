@@ -1,0 +1,43 @@
+{
+  "base": "143cbeff916373ec3eff607e1a4f2470abaf5e08",
+  "source_sha256": "293198c0663172a65292d803a4d004de2efc37cca82650fc16a690104946cbcc",
+  "rebuilt_comparison": {
+    "gained": [
+      [
+        "app",
+        "interface_scene",
+        "0x6DAD40"
+      ],
+      [
+        "app",
+        "interface_static_sort_list",
+        "0x6DAD40"
+      ]
+    ],
+    "raw_lost": [],
+    "lost": [],
+    "corrected": [],
+    "pad_held": [],
+    "moves": [],
+    "outright": [],
+    "symbol_gained": [],
+    "symbol_lost": []
+  },
+  "target_bytes": 69,
+  "normal_copies_audited": 2,
+  "source_pairs_gained": 2,
+  "original_app_graphs_preserved": 32344,
+  "canonical_metadata": [
+    "docs/data/called.json",
+    "docs/data/imports/app/fontdatabase.json",
+    "docs/data/imports/app/interface_scene.json",
+    "docs/data/imports/app/interface_static_sort_list.json",
+    "docs/data/imports/app/nav_list_builder.json",
+    "docs/data/imports/app/sbaseview.json",
+    "docs/data/imports/app/sclient.json",
+    "docs/data/imports/app/ui_option_quit.json"
+  ],
+  "source_forms": 1,
+  "controls": "baseline plus formatting/documentation controls; all compiled inputs recorded",
+  "limits": "Full all-consumer graph proof; implicit destructor selected by client vptr behavior, with no invented lifetime operations or layout changes"
+}
