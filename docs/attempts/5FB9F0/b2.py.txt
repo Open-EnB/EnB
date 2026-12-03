@@ -1,0 +1,39 @@
+HYPOTHESIS = 'P2 b2 (stack form): On_Error 0x5FB9F0 copy 0x60A060 out of line: shapes of 0x5F8A90 (return forms) x 0x5F89F0 (test / early return)'
+FILE = 'app/client/ui_registration.cpp'
+SYMBOL = 'RegistrationInterface::On_Error'
+ADDRESS = 0x5FB9F0
+
+H = 'app/client/ui_registration.h'
+
+STACK = [
+    (H, '\tstd::vector<long> UnknownD8;', '\tstd::stack<long, std::vector<long> > UnknownD8;'),
+    (H, '#include <string>\n', '#include <string>\n#include <stack>\n'),
+    (FILE, '\tUnknownD8.size(); switch (mode) {', '\tswitch (mode) {'),
+    (FILE, '\tUnknownD8.push_back(UnknownD4);\n\tUnknown_5F3770(UnknownD4);', '\tUnknownD8.push(UnknownD4);\n\tUnknown_5F3770(UnknownD4);'),
+    (FILE, 'void RegistrationInterface::Unknown_5F87D0()\n{\n\tUnknownD8.push_back(UnknownD4);', 'void RegistrationInterface::Unknown_5F87D0()\n{\n\tUnknownD8.push(UnknownD4);'),
+]
+B1 = 'Unknown_5F3510(7, Unknown1D0); UnknownD8.begin(); UnknownD8.begin(); UnknownD8.begin(); UnknownD8.begin();'
+B2 = 'TheDX8MeshRenderer.Invalidate(); return; UnknownD8.begin(); UnknownD8.begin(); UnknownD8.begin(); UnknownD8.begin();'
+STACK += [(FILE, B1, B1.replace('UnknownD8.begin();', 'Unknown598.begin();')), (FILE, B2, B2.replace('UnknownD8.begin();', 'Unknown598.begin();'))]
+
+OLD89 = ('\tint state = Unknown_5F8A90();\n\tif (UnknownD8.size()) {\t// no != 0: the function costs the inliner two nodes less, and the client inlines it into 0x5F8560\'s copies where ours called it (0x5FBD30 cases 1 / 3, 0x600000 case 4)\n'
+         '\t\tUnknownD8.pop_back();\n\t}\n\treturn(state);\n')
+OLD8A = '\tif (UnknownD8.size() != 0) {\n\t\treturn(UnknownD8.back());\n\t}\n\treturn(0);\n'
+
+V89 = {
+    'e': '\tint state = Unknown_5F8A90();\n\tif (!UnknownD8.empty()) {\n\t\tUnknownD8.pop();\n\t}\n\treturn(state);\n',
+    's': '\tint state = Unknown_5F8A90();\n\tif (UnknownD8.size()) {\n\t\tUnknownD8.pop();\n\t}\n\treturn(state);\n',
+    'r': '\tint state = Unknown_5F8A90();\n\tif (UnknownD8.empty()) {\n\t\treturn(state);\n\t}\n\tUnknownD8.pop();\n\treturn(state);\n',
+}
+V8A = {
+    'e': '\tif (!UnknownD8.empty()) {\n\t\treturn(UnknownD8.top());\n\t}\n\treturn(0);\n',
+    'r': '\tif (UnknownD8.empty()) {\n\t\treturn(0);\n\t}\n\treturn(UnknownD8.top());\n',
+    'c': '\treturn(UnknownD8.empty() ? 0 : UnknownD8.top());\n',
+    'd': '\treturn(UnknownD8.size() ? UnknownD8.top() : 0);\n',
+    'l': '\tint state = 0;\n\tif (!UnknownD8.empty()) {\n\t\tstate = UnknownD8.top();\n\t}\n\treturn(state);\n',
+    'n': '\tif (UnknownD8.size() != 0) {\n\t\treturn(UnknownD8.top());\n\t}\n\treturn(0);\n',
+}
+FORMS = {}
+for a in V89:
+    for b in V8A:
+        FORMS['f89%s_8a%s' % (a, b)] = STACK + [(FILE, OLD89, V89[a]), (FILE, OLD8A, V8A[b])]

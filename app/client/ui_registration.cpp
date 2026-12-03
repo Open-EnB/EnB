@@ -2393,7 +2393,7 @@ void RegistrationInterface::Unknown_5FA5F0()
 	Unknown328 = Unknown588[0];
 }
 
-// @0x5FA900
+// @0x5FA900 (0x5FAFF0 inlined at its three wait texts, the bytes of its body)
 bool RegistrationInterface::Unknown_5FA900()
 {
 	Unknown1D0 = true;
@@ -2402,9 +2402,9 @@ bool RegistrationInterface::Unknown_5FA900()
 		Unknown_5FAE90(this, 0);
 		if (Unknown1AC->Apply_Pricing_Selection(Unknown1D8.c_str(), Unknown1E8.c_str(), Unknown328.Unknown00.c_str(), Unknown328.PaymentTypes[0],
 				Unknown_5FB330(Unknown238).c_str(), 0, 0, true, Unknown_BE8AD4)) {
-			Unknown_5F8DB0(false);
-			Unknown_5F3770(0x16);
-			Unknown_5FAE90(this, "Registering GameTime...");
+			Unknown_5FAFF0("Registering GameTime...");
+
+
 			UnknownBC->Get_Unknown198()->Unknown_784E00();
 			return true;
 		}
@@ -2413,9 +2413,9 @@ bool RegistrationInterface::Unknown_5FA900()
 		if (!Unknown1D1 && !Unknown1D3) {
 			if (Unknown1AC->Unknown_7D4E30(Unknown1D8.c_str(), Unknown1E8.c_str(), &Unknown3C4,
 					Unknown1C9 ? Unknown208.c_str() : 0, true, 0, Unknown_BE8AD4)) {
-				Unknown_5F8DB0(false);
-				Unknown_5F3770(0x16);
-				Unknown_5FAE90(this, "Creating EA Account...");
+				Unknown_5FAFF0("Creating EA Account...");
+
+
 				UnknownBC->Get_Unknown198()->Unknown_784C90("REG21", false);
 				return true;
 			}
@@ -2424,9 +2424,9 @@ bool RegistrationInterface::Unknown_5FA900()
 				Unknown3C4.Country = "US";
 			}
 			if (Unknown1AC->Unknown_7D5600(Unknown1D8.c_str(), Unknown1E8.c_str(), &Unknown3C4, false, Unknown_BE8AD4)) {
-				Unknown_5F8DB0(false);
-				Unknown_5F3770(0x16);
-				Unknown_5FAE90(this, "Updating EA Account...");
+				Unknown_5FAFF0("Updating EA Account...");
+
+
 				UnknownBC->Get_Unknown198()->Unknown_784C90("REG21", false);
 				return true;
 			}
