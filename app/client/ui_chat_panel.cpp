@@ -1002,7 +1002,7 @@ found:
 			} else {
 				Unknown1F4 = CurrentChannelName;
 			}
-			CurrentChannelName.size(); CurrentChannelName.size(); CurrentChannelName.size(); StringOptionStruct *label = OptionManagerClass::Instance->Find_String("Channel_Label");	// device (D302): dead-read, holds 0x565390
+			CurrentChannelName.size(); CurrentChannelName.size(); CurrentChannelName.size(); StringOptionStruct *label = OptionManagerClass::Instance->Find_String("Channel_Label");	// device (D302): dead-read, holds 0x565390; NAME 2 builder: the Channel_Label string option
 			if (label) label->Value = Unknown1F4.c_str();
 			Unknown_5689D0(0);
 		}
