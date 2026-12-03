@@ -9,9 +9,9 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 |---|---|---|---|
 | 5 | the client names it (a string, RTTI, an assert, `__FILE__`, the thunk order) | 1548 | 658 |
 | 4 | unused | 0 | 0 |
-| 3 | two models agree, and the name follows the conventions | 6336 | 0 |
-| 2 | one namer's description of what it is or does | 6559 | 3225 |
-| 1 | does not describe: a placeholder, a filler name (untagged declarations score 1 too: declcensus.py) | 18786 | 5247 |
+| 3 | two models agree, and the name follows the conventions | 6330 | 0 |
+| 2 | one namer's description of what it is or does | 6571 | 3224 |
+| 1 | does not describe: a placeholder, a filler name (untagged declarations score 1 too: declcensus.py) | 18766 | 5244 |
 
 ## For review (score 3 and below)
 
@@ -2734,22 +2734,21 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown18` | `app/client/extrap.h:296` | untagged neutral name |
 | 1 | `Unknown04` | `app/client/fontdatabase.cpp:63` | untagged neutral name |
 | 1 | `Unknown_6BE520` | `app/client/fontdatabase.cpp:106` | untagged neutral name |
-| 1 | `Unknown_6BF910` | `app/client/fontdatabase.cpp:117` | untagged neutral name |
-| 1 | `Unknown_6BFD00` | `app/client/fontdatabase.cpp:118` | untagged neutral name |
-| 1 | `Unknown_6C2080` | `app/client/fontdatabase.cpp:121` | untagged neutral name |
+| 1 | `Unknown_6C2080` | `app/client/fontdatabase.cpp:126` | untagged neutral name |
 | 1 | `Unknown98` | `app/client/fontdatabase.cpp:186` | untagged neutral name |
-| 1 | `Split_Text` | `app/client/fontdatabase.cpp:687` | an inline layer with no client address (its locals take the client's registers in Split_Four) |
+| 1 | `Unknown_6BF910` | `app/client/fontdatabase.cpp:195` | untagged neutral name |
+| 1 | `Unknown_6BFD00` | `app/client/fontdatabase.cpp:291` | untagged neutral name |
 | 1 | `Get_Unknown98` | `app/client/fontdatabase.cpp:1068` | untagged neutral name |
 | 1 | `Unknown_6C49C0` | `app/client/fontdatabase.cpp:1118` | untagged neutral name |
 | 1 | `Unknown_BE67BC` | `app/client/fontdatabase.cpp:1388` | neutral (D10) |
 | 1 | `Unknown98` | `app/client/fontdatabase.h:66` | neutral (D10) |
-| 1 | `Unknown_6BE520` | `app/client/fontdatabase.h:109` | neutral (D10) |
-| 1 | `Unknown_6BF910` | `app/client/fontdatabase.h:111` | neutral (D10) |
-| 1 | `Unknown_6BFD00` | `app/client/fontdatabase.h:112` | neutral (D10) |
-| 1 | `Unknown_6C2080` | `app/client/fontdatabase.h:116` | neutral (D10) |
-| 1 | `Get_Unknown98` | `app/client/fontdatabase.h:138` | neutral (D10) |
-| 1 | `Unknown_6C49C0` | `app/client/fontdatabase.h:143` | neutral (D10) |
-| 1 | `Unknown_BE67BC` | `app/client/fontdatabase.h:176` | neutral (D10) |
+| 1 | `Unknown_6BE520` | `app/client/fontdatabase.h:108` | neutral (D10) |
+| 1 | `Unknown_6BF910` | `app/client/fontdatabase.h:110` | neutral (D10) |
+| 1 | `Unknown_6BFD00` | `app/client/fontdatabase.h:111` | neutral (D10) |
+| 1 | `Unknown_6C2080` | `app/client/fontdatabase.h:115` | neutral (D10) |
+| 1 | `Get_Unknown98` | `app/client/fontdatabase.h:137` | neutral (D10) |
+| 1 | `Unknown_6C49C0` | `app/client/fontdatabase.h:142` | neutral (D10) |
+| 1 | `Unknown_BE67BC` | `app/client/fontdatabase.h:175` | neutral (D10) |
 | 1 | `Unknown_6D5140` | `app/client/fontmanager.cpp:37` | untagged neutral name |
 | 1 | `Unknown04` | `app/client/fontmanager.cpp:81` | untagged neutral name |
 | 1 | `Unknown470` | `app/client/fontmanager.cpp:86` | untagged neutral name |
@@ -4499,8 +4498,6 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `unknown` | `app/client/item/client_item_property_attribute_string.h:25` | neutral: parameter of Create |
 | 1 | `value` | `app/client/item/client_item_property_attribute_string.h:25` | neutral: parameter of Create |
 | 1 | `Unknown_14` | `app/client/item/client_item_property_attribute_string.h:29` | neutral (D10) |
-| 1 | `Get_Template_Info` | `app/client/item/client_item_property_builder.cpp:24` | neutral: neutral (D10); an inline layer the client spends budget on (InvDataPeekItem's member) |
-| 1 | `item` | `app/client/item/client_item_property_builder.cpp:24` | neutral: parameter of Get_Template_Info |
 | 1 | `item` | `app/client/item/client_item_property_builder.cpp:25` | neutral: parameter of Get_Item_Subcategory |
 | 1 | `maker` | `app/client/item/client_item_property_builder.cpp:29` | neutral |
 | 1 | `name` | `app/client/item/client_item_property_builder.cpp:29` | neutral |
@@ -4536,12 +4533,12 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `special` | `app/client/item/client_item_property_builder.cpp:845` | neutral |
 | 1 | `client_item_property_builder.h` | `app/client/item/client_item_property_builder.h:4` | header name assumed from the client's client_item_property_builder.cpp |
 | 1 | `ItemFlagsStruct` | `app/client/item/client_item_property_builder.h:43` | neutral (D10) |
-| 1 | `Unknown5` | `app/client/item/client_item_property_builder.h:56` | neutral |
-| 1 | `Unknown6` | `app/client/item/client_item_property_builder.h:57` | neutral |
-| 1 | `data` | `app/client/item/client_item_property_builder.h:102` | neutral: parameter of ClientItemPropertyBuilderClass |
-| 1 | `slot` | `app/client/item/client_item_property_builder.h:102` | neutral: parameter of ClientItemPropertyBuilderClass |
-| 1 | `router` | `app/client/item/client_item_property_builder.h:104` | what it gets |
-| 1 | `Unknown_528460` | `app/client/item/client_item_property_builder.h:111` | neutral (D10) |
+| 1 | `Unknown5` | `app/client/item/client_item_property_builder.h:50` | neutral |
+| 1 | `Unknown6` | `app/client/item/client_item_property_builder.h:51` | neutral |
+| 1 | `data` | `app/client/item/client_item_property_builder.h:96` | neutral: parameter of ClientItemPropertyBuilderClass |
+| 1 | `slot` | `app/client/item/client_item_property_builder.h:96` | neutral: parameter of ClientItemPropertyBuilderClass |
+| 1 | `router` | `app/client/item/client_item_property_builder.h:98` | what it gets |
+| 1 | `Unknown_528460` | `app/client/item/client_item_property_builder.h:105` | neutral (D10) |
 | 1 | `Unknown_08` | `app/client/item/client_item_property_description.cpp:17` | untagged neutral name |
 | 1 | `client_item_property_description.h` | `app/client/item/client_item_property_description.h:15` | provisional (D137), after client_item_property_icon.cpp |
 | 1 | `Create` | `app/client/item/client_item_property_description.h:26` | as the icon's |
@@ -6045,10 +6042,10 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown_Find_Valid` | `app/client/sclient.cpp:4149` | neutral: neutral (D10) |
 | 1 | `t` | `app/client/sclient.cpp:4149` | neutral: parameter of Unknown_Find_Valid |
 | 1 | `Unknown_Find_Field` | `app/client/sclient.cpp:4149` | untagged neutral name |
-| 1 | `Unknown_Find_Changed` | `app/client/sclient.cpp:4150` | neutral: neutral (D10): the changed field, else NULL (the set find's twin; 0x74BFB0's MusicID) |
+| 1 | `Unknown_Find_Changed` | `app/client/sclient.cpp:4150` | neutral: neutral (D10): the changed field, else NULL (the set find's twin; 0x74BFB0's MusicID)	// device (D302): invented layer, holds 0x74BFB0 (the changed test open at the call site: res 40-44; co.cpp's nested-if shape: identical, D2) |
 | 1 | `t` | `app/client/sclient.cpp:4150` | neutral: parameter of Unknown_Find_Changed |
-| 1 | `Unknown_Field_Value` | `app/client/sclient.cpp:4153` | neutral (D10) |
-| 1 | `Unknown_Music_Type` | `app/client/sclient.cpp:4155` | neutral (D10) |
+| 1 | `Unknown_Field_Value` | `app/client/sclient.cpp:4153` | neutral: neutral (D10)	// device (D302): invented layer, holds 0x74BFB0 (the valid / set find at the sites: res 33, 59 without the dead reads, D2) |
+| 1 | `Unknown_Music_Type` | `app/client/sclient.cpp:4155` | neutral: neutral (D10)	// device (D302): invented layer, holds 0x74BFB0 (the tests in the body: res 24, D2) |
 | 1 | `Unknown_79B630` | `app/client/sclient.cpp:4159` | untagged neutral name |
 | 1 | `Unknown_79B650` | `app/client/sclient.cpp:4160` | untagged neutral name |
 | 1 | `Unknown_Avatar_Desc` | `app/client/sclient.cpp:4166` | neutral (D10) |
@@ -6941,11 +6938,6 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown0E8` | `app/client/ship_pip.h:96` | untagged neutral name |
 | 1 | `Unknown0EC` | `app/client/ship_pip.h:97` | untagged neutral name |
 | 1 | `Unknown0F0` | `app/client/ship_pip.h:98` | untagged neutral name |
-| 1 | `Unknown_Find_Valid` | `app/client/ship_stats_display.cpp:23` | neutral: neutral (D10), as co.cpp's |
-| 1 | `Unknown_Find_Valid` | `app/client/ship_stats_display.cpp:23` | neutral: parameter of Unknown_Find_Valid |
-| 1 | `string` | `app/client/ship_stats_display.cpp:23` | neutral: parameter of Unknown_Find_Valid |
-| 1 | `t` | `app/client/ship_stats_display.cpp:23` | neutral: parameter of Unknown_Find_Valid |
-| 1 | `Unknown_Find_Field` | `app/client/ship_stats_display.cpp:23` | untagged neutral name |
 | 1 | `Get_String` | `app/client/ship_stats_display.cpp:79` | the FAIL_IF's i |
 | 1 | `i` | `app/client/ship_stats_display.cpp:79` | the FAIL_IF's i |
 | 1 | `Get_Higher_Is_Better` | `app/client/ship_stats_display.cpp:85` | what the update compares it with |
@@ -6954,6 +6946,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown_6D2700` | `app/client/ship_stats_display.cpp:118` | untagged neutral name |
 | 1 | `Unknown_4960C0` | `app/client/ship_stats_display.cpp:130` | untagged neutral name |
 | 1 | `Unknown_6A34E0` | `app/client/ship_stats_display.cpp:151` | untagged neutral name |
+| 1 | `Unknown_Find_Set_Field_By_String` | `app/client/ship_stats_display.cpp:159` | untagged neutral name |
 | 1 | `Unknown_495FD0` | `app/client/ship_stats_display.cpp:176` | untagged neutral name |
 | 1 | `Unknown_6A3C10` | `app/client/ship_stats_display.cpp:246` | untagged neutral name |
 | 1 | `ship_stats_display.h` | `app/client/ship_stats_display.h:5` | provisional header name for ship_stats_display.cpp |
@@ -7980,17 +7973,13 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown64` | `app/client/ui_attrb_skills.cpp:137` | untagged neutral name |
 | 1 | `Unknown_6870E0` | `app/client/ui_attrb_skills.cpp:137` | untagged neutral name |
 | 1 | `Unknown_62F4D0` | `app/client/ui_attrb_skills.cpp:161` | untagged neutral name |
-| 1 | `Unknown_Find_Set_Field_Inner` | `app/client/ui_attrb_skills.cpp:179` | neutral: neutral (D10) |
-| 1 | `n` | `app/client/ui_attrb_skills.cpp:179` | neutral: parameter of Unknown_Find_Set_Field_Inner |
-| 1 | `r` | `app/client/ui_attrb_skills.cpp:179` | neutral: parameter of Unknown_Find_Set_Field_Inner |
-| 1 | `t` | `app/client/ui_attrb_skills.cpp:179` | neutral: parameter of Unknown_Find_Set_Field_Inner |
-| 1 | `Unknown_Find_Set_Field` | `app/client/ui_attrb_skills.cpp:179` | neutral: parameter of Unknown_Find_Set_Field_Inner |
-| 1 | `Unknown_Find_Field` | `app/client/ui_attrb_skills.cpp:179` | untagged neutral name |
 | 1 | `Unknown_Find_Changed_Field_Inner` | `app/client/ui_attrb_skills.cpp:180` | neutral: neutral (D10) |
 | 1 | `n` | `app/client/ui_attrb_skills.cpp:180` | neutral: parameter of Unknown_Find_Changed_Field_Inner |
 | 1 | `r` | `app/client/ui_attrb_skills.cpp:180` | neutral: parameter of Unknown_Find_Changed_Field_Inner |
 | 1 | `t` | `app/client/ui_attrb_skills.cpp:180` | neutral: parameter of Unknown_Find_Changed_Field_Inner |
 | 1 | `Unknown_Find_Changed_Field` | `app/client/ui_attrb_skills.cpp:180` | neutral: parameter of Unknown_Find_Changed_Field_Inner |
+| 1 | `Unknown_Find_Field` | `app/client/ui_attrb_skills.cpp:180` | untagged neutral name |
+| 1 | `Unknown_Find_Set_Field_By_String` | `app/client/ui_attrb_skills.cpp:188` | untagged neutral name |
 | 1 | `Unknown_54B400` | `app/client/ui_attrb_skills.cpp:202` | untagged neutral name |
 | 1 | `Unknown_54A860` | `app/client/ui_attrb_skills.cpp:211` | untagged neutral name |
 | 1 | `Unknown_54A900` | `app/client/ui_attrb_skills.cpp:215` | untagged neutral name |
@@ -9572,11 +9561,6 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown_24` | `app/client/ui_experience.cpp:59` | untagged neutral name |
 | 1 | `Controller` | `app/client/ui_experience.cpp:64` | what it holds |
 | 1 | `Unknown_496AE0` | `app/client/ui_experience.cpp:86` | untagged neutral name |
-| 1 | `Unknown_Experience_Lookup` | `app/client/ui_experience.cpp:131` | neutral: neutral (D10): one more inline layer over the find: below Unknown_Experience_Find it sits at depth 3 and goes out of line (0x546710) under the file end's inline_depth(2), as the client |
-| 1 | `Unknown_Find_Field` | `app/client/ui_experience.cpp:131` | untagged neutral name |
-| 1 | `Unknown_Experience_Find` | `app/client/ui_experience.cpp:132` | neutral: neutral (D10); the set test here, at depth 2 (inline under inline_depth(2) as the client's), the find out of line below it at 0x58CB50's first site |
-| 1 | `n` | `app/client/ui_experience.cpp:132` | neutral: parameter of Unknown_Experience_Find |
-| 1 | `t` | `app/client/ui_experience.cpp:132` | neutral: parameter of Unknown_Experience_Find |
 | 1 | `UnknownExperienceParentClass` | `app/client/ui_experience.cpp:138` | untagged neutral name |
 | 1 | `Unknown64` | `app/client/ui_experience.cpp:146` | untagged neutral name |
 | 1 | `Unknown_6870E0` | `app/client/ui_experience.cpp:146` | untagged neutral name |
@@ -9584,6 +9568,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown_Watch_0C` | `app/client/ui_experience.cpp:177` | untagged neutral name |
 | 1 | `Unknown_08` | `app/client/ui_experience.cpp:183` | untagged neutral name |
 | 1 | `Unknown_10` | `app/client/ui_experience.cpp:190` | untagged neutral name |
+| 1 | `Unknown_Find_Set_Field_By_String` | `app/client/ui_experience.cpp:201` | untagged neutral name |
 | 1 | `Set_Unknown14` | `app/client/ui_experience.cpp:205` | untagged neutral name |
 | 1 | `Unknown_Find_Set_Field` | `app/client/ui_experience.cpp:208` | untagged neutral name |
 | 1 | `UnknownExperienceParentClass` | `app/client/ui_experience.h:19` | neutral (D10) |
@@ -9795,8 +9780,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown_5981B0` | `app/client/ui_group.cpp:1806` | untagged neutral name |
 | 1 | `Unknown_598200` | `app/client/ui_group.cpp:1819` | untagged neutral name |
 | 1 | `Unknown_5982A0` | `app/client/ui_group.cpp:1841` | untagged neutral name |
-| 1 | `Unknown_Group_Find_Set` | `app/client/ui_group.cpp:1858` | neutral: neutral (D10): auxdata.h's find, NULL unless set (+0x70); the dead read spends the inline budget (0x598370; D130, not the client's code) |
-| 1 | `t` | `app/client/ui_group.cpp:1858` | neutral: parameter of Unknown_Group_Find_Set |
+| 1 | `Unknown_Find_Set_Field` | `app/client/ui_group.cpp:1875` | untagged neutral name |
 | 1 | `ui_group.h` | `app/client/ui_group.h:4` | provisional header name for ui_group.cpp |
 | 1 | `owner` | `app/client/ui_group.h:22` | what it holds |
 | 1 | `Unknown_5934A0` | `app/client/ui_group.h:25` | untagged neutral name |
@@ -11584,16 +11568,6 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `mesh` | `app/client/ui_power.cpp:22` | what 0x5DBFC0 passes |
 | 1 | `format` | `app/client/ui_power.cpp:22` | what 0x5DBFC0 passes |
 | 1 | `sound` | `app/client/ui_power.cpp:22` | what 0x5DBFC0 passes |
-| 1 | `Unknown_Power_Lookup` | `app/client/ui_power.cpp:29` | neutral: neutral (D10): AuxDataName and the root copy over the find (ui_mfd.cpp's form); below Unknown_Power_Find the find sits at depth 3 and goes out of line (0x5BF2B0) under the file end's inline_depth(2) |
-| 1 | `n` | `app/client/ui_power.cpp:29` | neutral: parameter of Unknown_Power_Lookup |
-| 1 | `r` | `app/client/ui_power.cpp:29` | neutral: parameter of Unknown_Power_Lookup |
-| 1 | `Unknown_Find_Field` | `app/client/ui_power.cpp:29` | untagged neutral name |
-| 1 | `Unknown_Power_Field` | `app/client/ui_power.cpp:30` | neutral: neutral (D10): the set field, the find inline (its Cast out of line) |
-| 1 | `n` | `app/client/ui_power.cpp:30` | neutral: parameter of Unknown_Power_Field |
-| 1 | `r` | `app/client/ui_power.cpp:30` | neutral: parameter of Unknown_Power_Field |
-| 1 | `t` | `app/client/ui_power.cpp:30` | neutral: parameter of Unknown_Power_Field |
-| 1 | `Unknown_Power_Find` | `app/client/ui_power.cpp:31` | neutral: neutral (D10): the set test here, at depth 2 (inline under inline_depth(2), as the client), over the lookup layer |
-| 1 | `t` | `app/client/ui_power.cpp:31` | neutral: parameter of Unknown_Power_Find |
 | 1 | `UnknownPowerParentClass` | `app/client/ui_power.cpp:35` | untagged neutral name |
 | 1 | `Unknown_28` | `app/client/ui_power.cpp:41` | untagged neutral name |
 | 1 | `Unknown64` | `app/client/ui_power.cpp:45` | untagged neutral name |
@@ -11602,7 +11576,9 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown_Watch_0C` | `app/client/ui_power.cpp:89` | untagged neutral name |
 | 1 | `Unknown_08` | `app/client/ui_power.cpp:95` | untagged neutral name |
 | 1 | `Unknown_10` | `app/client/ui_power.cpp:102` | untagged neutral name |
+| 1 | `Unknown_Find_Set_Field_By_String` | `app/client/ui_power.cpp:108` | untagged neutral name |
 | 1 | `Is_Unknown2C_08` | `app/client/ui_power.cpp:111` | untagged neutral name |
+| 1 | `Unknown_Find_Set_Field` | `app/client/ui_power.cpp:128` | untagged neutral name |
 | 1 | `Unknown_5DCAE0` | `app/client/ui_power.cpp:167` | untagged neutral name |
 | 1 | `ui_power.h` | `app/client/ui_power.h:5` | provisional header name |
 | 1 | `UnknownPowerParentClass` | `app/client/ui_power.h:20` | neutral: parameter of Parent |
@@ -15477,10 +15453,10 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown2` | `app/common/effect_description.h:61` | neutral |
 | 1 | `Unknown3` | `app/common/effect_description.h:62` | neutral |
 | 1 | `Unknown4` | `app/common/effect_description.h:63` | neutral |
-| 1 | `Is_Unknown1` | `app/common/effect_description.h:77` | neutral; an inline layer the client spends budget on (0x83DB40) |
-| 1 | `Is_Unknown2` | `app/common/effect_description.h:78` | neutral; an inline layer the client spends budget on (0x83DB40) |
-| 1 | `Is_Unknown3` | `app/common/effect_description.h:79` | neutral; an inline layer the client spends budget on (0x83DB40) |
-| 1 | `Is_Unknown4` | `app/common/effect_description.h:80` | neutral; an inline layer the client spends budget on (0x83DB40) |
+| 1 | `Is_Unknown1` | `app/common/effect_description.h:77` | neutral |
+| 1 | `Is_Unknown2` | `app/common/effect_description.h:78` | neutral |
+| 1 | `Is_Unknown3` | `app/common/effect_description.h:79` | neutral |
+| 1 | `Is_Unknown4` | `app/common/effect_description.h:80` | neutral |
 | 1 | `MobReactionNames` | `app/common/faction_and_reputation.cpp:39` | what it holds |
 | 1 | `NPCReactionNames` | `app/common/faction_and_reputation.cpp:40` | what it holds |
 | 1 | `Unknown835BD0Class` | `app/common/faction_and_reputation.cpp:146` | untagged neutral name |
@@ -17324,6 +17300,10 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `d` | `app/shared/auxdata/auxdata.h:151` | neutral |
 | 1 | `UnknownRTTIClass` | `app/shared/auxdata/auxdata.h:154` | untagged neutral name |
 | 1 | `Unknown_Find_Set_Field` | `app/shared/auxdata/auxdata.h:160` | neutral (D10) |
+| 1 | `Unknown_Find_Field_By_String` | `app/shared/auxdata/auxdata.h:173` | neutral: neutral (D10), the find by string |
+| 1 | `Unknown_Find_Set_Field_By_String` | `app/shared/auxdata/auxdata.h:179` | neutral: neutral (D10), the set find by string |
+| 1 | `t` | `app/shared/auxdata/auxdata.h:181` | neutral |
+| 1 | `t` | `app/shared/auxdata/auxdata.h:181` | neutral: parameter of t |
 | 1 | `DeltaUnknownGlobal` | `app/shared/auxdata/delta.cpp:5` | untagged neutral name |
 | 1 | `UnknownGlobal` | `app/shared/auxdata/delta.cpp:5` | untagged neutral name |
 | 1 | `Unknown78` | `app/shared/auxdata/delta.cpp:11` | untagged neutral name |
@@ -19697,6 +19677,9 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `Peek_Surface` | `app/client/font32bit.h:34` | Westwood's Peek_ style |
 | 2 | `length` | `app/client/fontdatabase.cpp:618` | builder: the name's length, for its buffer |
 | 2 | `text` | `app/client/fontdatabase.cpp:619` | builder: the name's text |
+| 2 | `c` | `app/client/fontdatabase.cpp:693` | builder: the character in hand and the cursor |
+| 2 | `p` | `app/client/fontdatabase.cpp:693` | builder: the character in hand and the cursor |
+| 2 | `index` | `app/client/fontdatabase.cpp:694` | builder: the part being filled |
 | 2 | `fontdatabase.h` | `app/client/fontdatabase.h:19` | d24: header name assumed from the client's fontdatabase.cpp |
 | 2 | `FontInitStruct` | `app/client/fontdatabase.h:36` | one INIT-n section of fontsys.ini (a screen resolution's fonts) |
 | 2 | `Save_Fonts` | `app/client/fontdatabase.h:56` | what it does |
@@ -19706,33 +19689,32 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `FontID` | `app/client/fontdatabase.h:62` | the ini key |
 | 2 | `Font` | `app/client/fontdatabase.h:63` | the ini key |
 | 2 | `FontDatabaseClass` | `app/client/fontdatabase.h:101` | d24: by convention (D24) from the client's fontdatabase.cpp |
-| 2 | `Load` | `app/client/fontdatabase.h:107` | what it does |
-| 2 | `Load_Init` | `app/client/fontdatabase.h:108` | what it does |
-| 2 | `Get_Blend_Type` | `app/client/fontdatabase.h:114` | what it does |
-| 2 | `Get_Direction` | `app/client/fontdatabase.h:115` | what it does |
-| 2 | `Get_Effect_Type` | `app/client/fontdatabase.h:116` | what it does												// 0x6C2080 |
-| 2 | `Split_Four` | `app/client/fontdatabase.h:118` | what it does |
-| 2 | `Clear_Infos` | `app/client/fontdatabase.h:128` | what it does |
-| 2 | `Clear_Tables` | `app/client/fontdatabase.h:129` | what it does |
-| 2 | `Set_Font` | `app/client/fontdatabase.h:131` | what it does |
-| 2 | `Restore_Font` | `app/client/fontdatabase.h:132` | what it does |
-| 2 | `Name` | `app/client/fontdatabase.h:159` | what it holds |
-| 2 | `Count` | `app/client/fontdatabase.h:160` | what it counts |
-| 2 | `FontStringFilesClass` | `app/client/fontdatabase.h:163` | the string files in use, counted (0x18 bytes, 0xBE67BC; fc_default.ini always) |
-| 2 | `Lower` | `app/client/fontdatabase.h:169` | what it does |
-| 2 | `Find` | `app/client/fontdatabase.h:170` | what it does |
-| 2 | `Load` | `app/client/fontdatabase.h:171` | what it does |
-| 2 | `Unload` | `app/client/fontdatabase.h:172` | what it does |
-| 2 | `Files` | `app/client/fontdatabase.h:174` | what it holds |
-| 2 | `ColorInfoStruct` | `app/client/fontdatabase.h:181` | builder: the struct's constructor (inline in fontdatabase.cpp's loaders) |
-| 2 | `Name` | `app/client/fontdatabase.h:183` | the ini key |
-| 2 | `RGB` | `app/client/fontdatabase.h:184` | the ini key |
-| 2 | `EffectInfoStruct` | `app/client/fontdatabase.h:189` | builder: the struct's constructor (inline in fontdatabase.cpp's loaders) |
-| 2 | `Name` | `app/client/fontdatabase.h:202` | the ini key |
-| 2 | `EffectType` | `app/client/fontdatabase.h:203` | the ini key |
-| 2 | `Initial` | `app/client/fontdatabase.h:204` | the ini key |
-| 2 | `Speed` | `app/client/fontdatabase.h:206` | the ini key |
-| 2 | `Time` | `app/client/fontdatabase.h:207` | the ini key |
+| 2 | `Load_Init` | `app/client/fontdatabase.h:107` | what it does |
+| 2 | `Get_Blend_Type` | `app/client/fontdatabase.h:113` | what it does |
+| 2 | `Get_Direction` | `app/client/fontdatabase.h:114` | what it does |
+| 2 | `Get_Effect_Type` | `app/client/fontdatabase.h:115` | what it does												// 0x6C2080 |
+| 2 | `Split_Four` | `app/client/fontdatabase.h:117` | what it does |
+| 2 | `Clear_Infos` | `app/client/fontdatabase.h:127` | what it does |
+| 2 | `Clear_Tables` | `app/client/fontdatabase.h:128` | what it does |
+| 2 | `Set_Font` | `app/client/fontdatabase.h:130` | what it does |
+| 2 | `Restore_Font` | `app/client/fontdatabase.h:131` | what it does |
+| 2 | `Name` | `app/client/fontdatabase.h:158` | what it holds |
+| 2 | `Count` | `app/client/fontdatabase.h:159` | what it counts |
+| 2 | `FontStringFilesClass` | `app/client/fontdatabase.h:162` | the string files in use, counted (0x18 bytes, 0xBE67BC; fc_default.ini always) |
+| 2 | `Lower` | `app/client/fontdatabase.h:168` | what it does |
+| 2 | `Find` | `app/client/fontdatabase.h:169` | what it does |
+| 2 | `Load` | `app/client/fontdatabase.h:170` | what it does |
+| 2 | `Unload` | `app/client/fontdatabase.h:171` | what it does |
+| 2 | `Files` | `app/client/fontdatabase.h:173` | what it holds |
+| 2 | `ColorInfoStruct` | `app/client/fontdatabase.h:180` | builder: the struct's constructor (inline in fontdatabase.cpp's loaders) |
+| 2 | `Name` | `app/client/fontdatabase.h:182` | the ini key |
+| 2 | `RGB` | `app/client/fontdatabase.h:183` | the ini key |
+| 2 | `EffectInfoStruct` | `app/client/fontdatabase.h:188` | builder: the struct's constructor (inline in fontdatabase.cpp's loaders) |
+| 2 | `Name` | `app/client/fontdatabase.h:201` | the ini key |
+| 2 | `EffectType` | `app/client/fontdatabase.h:202` | the ini key |
+| 2 | `Initial` | `app/client/fontdatabase.h:203` | the ini key |
+| 2 | `Speed` | `app/client/fontdatabase.h:205` | the ini key |
+| 2 | `Time` | `app/client/fontdatabase.h:206` | the ini key |
 | 2 | `fontmanager.h` | `app/client/fontmanager.h:17` | d24: header name assumed from the client's fontmanager.cpp |
 | 2 | `ManagedFontClass` | `app/client/fontmanager.h:34` | what the manager holds per id (0x24 bytes; its +4 is the id) |
 | 2 | `object` | `app/client/fontmanager.h:38` | the render object Create_Wrapped_Styles gets |
@@ -19871,6 +19853,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `Ease` | `app/client/galaxy_map_pip.h:72` | what it holds |
 | 2 | `GalaxyBackground` | `app/client/galaxy_map_pip.h:74` | builder: the FAIL_IF's |
 | 2 | `Grid` | `app/client/galaxy_map_pip.h:75` | builder: the FAIL_IF's |
+| 2 | `line` | `app/client/galaxy_map_render.cpp:1707` | builder: the gate's line render object |
 | 2 | `Peek_RObj` | `app/client/galaxy_map_render.h:70` | 0x7A9940 adds it to the scene |
 | 2 | `Get_Data` | `app/client/galaxy_map_render.h:71` | 0x7B1090 reads its Get_Hash_ID |
 | 2 | `Add_To_Scene` | `app/client/galaxy_map_render.h:195` | what it does |
@@ -20348,22 +20331,22 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `client_item_property_attribute_string.h` | `app/client/item/client_item_property_attribute_string.h:14` | d24: assumed from the client's client_item_property_attribute_string.cpp |
 | 2 | `label` | `app/client/item/client_item_property_attribute_string.h:25` | builder: parameter of Create |
 | 2 | `tooltip` | `app/client/item/client_item_property_attribute_string.h:25` | builder: parameter of Create |
-| 2 | `Get_Item_Subcategory` | `app/client/item/client_item_property_builder.cpp:25` | builder; was Unknown_Item_Unknown08: neutral (D10); inline accessor layer for 0x521C10 |
+| 2 | `Get_Item_Subcategory` | `app/client/item/client_item_property_builder.cpp:25` | builder; was Unknown_Item_Unknown08: neutral (D10) |
 | 2 | `subcategory` | `app/client/item/client_item_property_builder.cpp:37` | builder: the fields they read; was id, type; both branches start with the same loads, which VC6 hoists above the branch as the client has them |
 | 2 | `tech_level` | `app/client/item/client_item_property_builder.cpp:37` | builder: the fields they read; was id, type; both branches start with the same loads, which VC6 hoists above the branch as the client has them |
 | 2 | `subcategory` | `app/client/item/client_item_property_builder.cpp:39` | builder: the fields they read; was id, type |
 | 2 | `tech_level` | `app/client/item/client_item_property_builder.cpp:39` | builder: the fields they read; was id, type |
 | 2 | `tech_level` | `app/client/item/client_item_property_builder.cpp:330` | builder: the field it reads; was unknown |
 | 2 | `property` | `app/client/item/client_item_property_builder.cpp:332` | builder |
-| 2 | `NotTradable` | `app/client/item/client_item_property_builder.h:51` | its label |
-| 2 | `Temporary` | `app/client/item/client_item_property_builder.h:52` | its label |
-| 2 | `Unique` | `app/client/item/client_item_property_builder.h:53` | its label |
-| 2 | `NotStorable` | `app/client/item/client_item_property_builder.h:54` | its label |
-| 2 | `NotDestroyable` | `app/client/item/client_item_property_builder.h:55` | its label |
-| 2 | `NotManufacturable` | `app/client/item/client_item_property_builder.h:58` | its label |
-| 2 | `MODE_NONE_BF` | `app/client/item/client_item_property_builder.h:90` | builder: the client's assert |
-| 2 | `ClientItemPropertyBuilderClass` | `app/client/item/client_item_property_builder.h:102` | builder: its class's constructor |
-| 2 | `Build` | `app/client/item/client_item_property_builder.h:104` | what it does |
+| 2 | `NotTradable` | `app/client/item/client_item_property_builder.h:45` | its label |
+| 2 | `Temporary` | `app/client/item/client_item_property_builder.h:46` | its label |
+| 2 | `Unique` | `app/client/item/client_item_property_builder.h:47` | its label |
+| 2 | `NotStorable` | `app/client/item/client_item_property_builder.h:48` | its label |
+| 2 | `NotDestroyable` | `app/client/item/client_item_property_builder.h:49` | its label |
+| 2 | `NotManufacturable` | `app/client/item/client_item_property_builder.h:52` | its label |
+| 2 | `MODE_NONE_BF` | `app/client/item/client_item_property_builder.h:84` | builder: the client's assert |
+| 2 | `ClientItemPropertyBuilderClass` | `app/client/item/client_item_property_builder.h:96` | builder: its class's constructor |
+| 2 | `Build` | `app/client/item/client_item_property_builder.h:98` | what it does |
 | 2 | `Get_Tooltip` | `app/client/item/client_item_property_description.h:31` | what its callers do with it (ui_item_examination_attributes / _options / _specials.cpp make it the row's tooltip; P-L14-2) |
 | 2 | `client_item_property_icon.h` | `app/client/item/client_item_property_icon.h:17` | d24: header name assumed from the client's client_item_property_icon.cpp |
 | 2 | `icon_texture` | `app/client/item/client_item_property_icon.h:29` | builder: the FAIL_IF's |
@@ -20883,10 +20866,14 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `Unknown_Player_Avatar` | `app/client/sclient.cpp:3201` | what it does (the callers pass Get_Avatar_ID()) |
 | 2 | `root` | `app/client/sclient.cpp:4150` | builder: parameter of Unknown_Find_Changed |
 | 2 | `name` | `app/client/sclient.cpp:4150` | builder: parameter of Unknown_Find_Changed |
+| 2 | `root` | `app/client/sclient.cpp:4153` | builder: parameter of Unknown_Field_Value |
+| 2 | `name` | `app/client/sclient.cpp:4153` | builder: parameter of Unknown_Field_Value |
+| 2 | `client` | `app/client/sclient.cpp:4155` | builder: parameter of Unknown_Music_Type |
+| 2 | `type` | `app/client/sclient.cpp:4155` | builder: parameter of Unknown_Music_Type |
+| 2 | `theme_race` | `app/client/sclient.cpp:4155` | builder: parameter of Unknown_Music_Type |
 | 2 | `type` | `app/client/sclient.cpp:4162` | builder: what it holds |
 | 2 | `id` | `app/client/sclient.cpp:4168` | builder |
-| 2 | `id` | `app/client/sclient.cpp:4168` | builder: parameter of id |
-| 2 | `it` | `app/client/sclient.cpp:4168` | builder: parameter of id |
+| 2 | `it` | `app/client/sclient.cpp:4168` | builder |
 | 2 | `music` | `app/client/sclient.cpp:4188` | builder |
 | 2 | `music` | `app/client/sclient.cpp:4188` | builder: parameter of music |
 | 2 | `name` | `app/client/sclient.cpp:4188` | builder: parameter of music |
@@ -21129,7 +21116,10 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `ship_pip.h` | `app/client/ship_pip.h:17` | d24: header name assumed from the client's ship_pip.cpp |
 | 2 | `PIPView` | `app/client/ship_pip.h:62` | builder: the FAIL_IF's |
 | 2 | `Get_Min_Distance` | `app/client/ship_pip.h:80` | builder: what it returns (the file-static helper's agreed name) |
-| 2 | `name` | `app/client/ship_stats_display.cpp:23` | builder: parameter of Unknown_Find_Valid |
+| 2 | `hull` | `app/client/ship_stats_display.cpp:159` | builder |
+| 2 | `max_hull` | `app/client/ship_stats_display.cpp:160` | builder |
+| 2 | `base` | `app/client/ship_stats_display.cpp:186` | builder |
+| 2 | `current` | `app/client/ship_stats_display.cpp:189` | builder |
 | 2 | `Up` | `app/client/ship_stats_display.h:32` | its texture |
 | 2 | `Down` | `app/client/ship_stats_display.h:33` | its texture |
 | 2 | `Values` | `app/client/ship_stats_display.h:34` | what it holds |
@@ -21441,10 +21431,6 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `level` | `app/client/ui_attrb_skill_panel.cpp:161` | builder: what it holds |
 | 2 | `max` | `app/client/ui_attrb_skill_panel.cpp:162` | builder: what it holds |
 | 2 | `maxed` | `app/client/ui_attrb_skill_panel.cpp:163` | builder: what it holds |
-| 2 | `root` | `app/client/ui_attrb_skills.cpp:179` | builder: parameter of Unknown_Find_Set_Field_Inner |
-| 2 | `name` | `app/client/ui_attrb_skills.cpp:179` | builder: parameter of Unknown_Find_Set_Field_Inner |
-| 2 | `root` | `app/client/ui_attrb_skills.cpp:179` | builder: parameter of Unknown_Find_Set_Field_Inner |
-| 2 | `name` | `app/client/ui_attrb_skills.cpp:179` | builder: parameter of Unknown_Find_Set_Field_Inner |
 | 2 | `root` | `app/client/ui_attrb_skills.cpp:180` | builder: parameter of Unknown_Find_Changed_Field_Inner |
 | 2 | `name` | `app/client/ui_attrb_skills.cpp:180` | builder: parameter of Unknown_Find_Changed_Field_Inner |
 | 2 | `id` | `app/client/ui_attrb_skills.cpp:228` | builder: id the client's AvatarID, avatar holds Client->As_Space_Client()->Unknown_74C840(id) |
@@ -21603,7 +21589,9 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `root` | `app/client/ui_cpit.cpp:698` | builder: parameter of Unknown_Cpit_Find_Set_Field2 |
 | 2 | `name` | `app/client/ui_cpit.cpp:698` | builder: parameter of Unknown_Cpit_Find_Set_Field2 |
 | 2 | `loading` | `app/client/ui_cpit.cpp:1071` | builder: the space client's LoadingView |
+| 2 | `cpit` | `app/client/ui_cpit.cpp:1251` | builder: parameter of avatar |
 | 2 | `camera` | `app/client/ui_cpit.cpp:1311` | builder: the space client's CameraManager |
+| 2 | `warp` | `app/client/ui_cpit.cpp:1365` | builder: the WarpAvailable field (set) |
 | 2 | `client` | `app/client/ui_cpit.cpp:1396` | builder: the space client (As_Space_Client) |
 | 2 | `view` | `app/client/ui_cpit.cpp:1415` | builder: the main view (its camera effects) |
 | 2 | `client` | `app/client/ui_cpit.cpp:1416` | builder: the space client (As_Space_Client) |
@@ -21638,11 +21626,8 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `MainWindow` | `app/client/ui_dynamicwindow.h:52` | builder: the FAIL_IF's |
 | 2 | `UIExperienceBarClass` | `app/client/ui_experience.cpp:54` | its sub-objects are the mesh's '*_bar' |
 | 2 | `Set_Value_Clamped` | `app/client/ui_experience.cpp:61` | what it does |
-| 2 | `root` | `app/client/ui_experience.cpp:131` | builder: parameter of Unknown_Experience_Lookup |
-| 2 | `name` | `app/client/ui_experience.cpp:131` | builder: parameter of Unknown_Experience_Lookup |
-| 2 | `root` | `app/client/ui_experience.cpp:132` | builder: parameter of Unknown_Experience_Find |
-| 2 | `name` | `app/client/ui_experience.cpp:132` | builder: parameter of Unknown_Experience_Find |
 | 2 | `sclient` | `app/client/ui_experience.cpp:196` | builder: the space client (As_Space_Client) |
+| 2 | `field` | `app/client/ui_experience.cpp:201` | builder |
 | 2 | `ui_experience.h` | `app/client/ui_experience.h:5` | builder: provisional header name for ui_experience.cpp |
 | 2 | `t` | `app/client/ui_faction.cpp:227` | builder |
 | 2 | `affiliation` | `app/client/ui_faction.cpp:248` | what it holds |
@@ -21701,9 +21686,8 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `aux` | `app/client/ui_group.cpp:1769` | builder: the space client's AuxData |
 | 2 | `aux` | `app/client/ui_group.cpp:1781` | builder: the space client's AuxData |
 | 2 | `member` | `app/client/ui_group.cpp:1847` | builder |
-| 2 | `root` | `app/client/ui_group.cpp:1858` | builder: parameter of Unknown_Group_Find_Set |
-| 2 | `name` | `app/client/ui_group.cpp:1858` | builder: parameter of Unknown_Group_Find_Set |
 | 2 | `sclient` | `app/client/ui_group.cpp:1872` | builder: the space client (As_Space_Client) |
+| 2 | `group` | `app/client/ui_group.cpp:1875` | builder: the GroupInfo field (set) |
 | 2 | `Get_Interface` | `app/client/ui_group.h:24` | builder: the asserts' |
 | 2 | `Name` | `app/client/ui_group.h:34` | the assert's name |
 | 2 | `ID` | `app/client/ui_group.h:35` | what it holds |
@@ -22153,13 +22137,16 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `Process_Input` | `app/client/ui_popup_browser.h:21` | d24: override of the NAME 5 virtual |
 | 2 | `ui_popupmsg.cpp` | `app/client/ui_popupmsg.cpp:61` | builder: the G_ASSERT's |
 | 2 | `Process_Input` | `app/client/ui_popupmsg.h:35` | d24: override of the NAME 5 virtual |
-| 2 | `root` | `app/client/ui_power.cpp:29` | builder: parameter of Unknown_Power_Lookup |
-| 2 | `name` | `app/client/ui_power.cpp:29` | builder: parameter of Unknown_Power_Lookup |
-| 2 | `root` | `app/client/ui_power.cpp:30` | builder: parameter of Unknown_Power_Field |
-| 2 | `name` | `app/client/ui_power.cpp:30` | builder: parameter of Unknown_Power_Field |
-| 2 | `root` | `app/client/ui_power.cpp:31` | builder: parameter of Unknown_Power_Find |
-| 2 | `name` | `app/client/ui_power.cpp:31` | builder: parameter of Unknown_Power_Find |
 | 2 | `time` | `app/client/ui_power.cpp:106` | builder |
+| 2 | `percent` | `app/client/ui_power.cpp:108` | builder |
+| 2 | `field` | `app/client/ui_power.cpp:112` | builder |
+| 2 | `percent` | `app/client/ui_power.cpp:124` | builder |
+| 2 | `name` | `app/client/ui_power.cpp:128` | builder |
+| 2 | `field` | `app/client/ui_power.cpp:128` | builder |
+| 2 | `max_name` | `app/client/ui_power.cpp:144` | builder |
+| 2 | `max_field` | `app/client/ui_power.cpp:144` | builder |
+| 2 | `name` | `app/client/ui_power.cpp:145` | builder |
+| 2 | `field` | `app/client/ui_power.cpp:145` | builder |
 | 2 | `uimesh` | `app/client/ui_proc.h:23` | builder: the FAIL_IFs' '!uimesh' (0x5DCD20 l.36) |
 | 2 | `uimesh` | `app/client/ui_proc.h:50` | builder: parameter of UIAnimProcessClass |
 | 2 | `anim_name` | `app/client/ui_proc.h:50` | builder: parameter of UIAnimProcessClass |
@@ -24003,6 +23990,11 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `Link` | `app/shared/attrib_dir_collective.h:146` | what it does |
 | 2 | `Detach_Owned_Mods` | `app/shared/attrib_dir_collective.h:147` | what it does |
 | 2 | `Dir` | `app/shared/attrib_dir_collective.h:151` | what it holds |
+| 2 | `root` | `app/shared/auxdata/auxdata.h:173` | builder: parameter of Unknown_Find_Field_By_String |
+| 2 | `string` | `app/shared/auxdata/auxdata.h:173` | builder: parameter of Unknown_Find_Field_By_String |
+| 2 | `name` | `app/shared/auxdata/auxdata.h:175` | builder |
+| 2 | `root` | `app/shared/auxdata/auxdata.h:179` | builder: parameter of Unknown_Find_Set_Field_By_String |
+| 2 | `string` | `app/shared/auxdata/auxdata.h:179` | builder: parameter of Unknown_Find_Set_Field_By_String |
 | 2 | `bitset.h` | `app/shared/auxdata/bitset.h:16` | d24: header name assumed from the client's bitset.cpp |
 | 2 | `Swap` | `app/shared/auxdata/bitset.h:26` | describes what it does |
 | 2 | `Is_Set` | `app/shared/auxdata/bitset.h:30` | describes what it does |
@@ -26154,36 +26146,36 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 3 | `DefaultSpacing` | `app/client/fontdatabase.h:69` | agree qwen+sonnet: what 0x6C3D40 restores Spacing from |
 | 3 | `DefaultYSpacing` | `app/client/fontdatabase.h:70` | agree qwen+sonnet; was DefaultUnknown98: neutral (D10) |
 | 3 | `Reload` | `app/client/fontdatabase.h:106` | agree qwen+sonnet: what it does |
-| 3 | `Load_String_Template` | `app/client/fontdatabase.h:110` | agree qwen+sonnet; was Load_String: what it does |
-| 3 | `Parse_Justify` | `app/client/fontdatabase.h:117` | agree qwen+sonnet; was Parse_Directions: what it does |
-| 3 | `Find_Font` | `app/client/fontdatabase.h:119` | agree qwen+sonnet: what it does |
-| 3 | `Get_Current_Info` | `app/client/fontdatabase.h:120` | agree qwen+sonnet; was Get_Info: as Get_Info, for a given resolution |
-| 3 | `Find_Color` | `app/client/fontdatabase.h:121` | agree qwen+sonnet: what it does |
-| 3 | `Find_Effect` | `app/client/fontdatabase.h:122` | agree qwen+sonnet: what it does |
-| 3 | `Find_String` | `app/client/fontdatabase.h:123` | agree qwen+sonnet: what it does |
-| 3 | `Remove_String` | `app/client/fontdatabase.h:124` | agree qwen+sonnet: what it does |
-| 3 | `Add_String` | `app/client/fontdatabase.h:125` | agree qwen+sonnet: what it does |
-| 3 | `Add_Effect` | `app/client/fontdatabase.h:126` | agree qwen+sonnet: what it does |
-| 3 | `Add_Color` | `app/client/fontdatabase.h:127` | agree qwen+sonnet: what it does |
-| 3 | `Clear_Strings` | `app/client/fontdatabase.h:130` | agree qwen+sonnet: what it does |
-| 3 | `Get_Font_File_Index` | `app/client/fontdatabase.h:134` | agree qwen+sonnet: what it does |
-| 3 | `Get_Font_File_Name` | `app/client/fontdatabase.h:135` | agree qwen+sonnet: what it does |
-| 3 | `Get_Scale` | `app/client/fontdatabase.h:136` | agree qwen+sonnet: what it returns |
-| 3 | `Get_Spacing` | `app/client/fontdatabase.h:137` | agree qwen+sonnet: what it returns |
-| 3 | `Get_Current_Info` | `app/client/fontdatabase.h:139` | agree qwen+sonnet; was Get_Info: the INIT section for the resolution |
-| 3 | `Load_String_File` | `app/client/fontdatabase.h:140` | agree qwen+sonnet; was Unknown_6C1500: neutral (D10) |
-| 3 | `Unload_String_File` | `app/client/fontdatabase.h:141` | agree qwen+sonnet; was Unknown_6C1AA0: neutral (D10) |
-| 3 | `Load_Saved_Fonts` | `app/client/fontdatabase.h:142` | agree qwen+sonnet; was Unknown_6C47B0: neutral (D10) |
-| 3 | `Infos` | `app/client/fontdatabase.h:145` | agree qwen+sonnet: the INIT sections, by resolution |
-| 3 | `Colors` | `app/client/fontdatabase.h:146` | agree qwen+sonnet: what it holds |
-| 3 | `Effects` | `app/client/fontdatabase.h:147` | agree qwen+sonnet: what it holds |
-| 3 | `Strings` | `app/client/fontdatabase.h:148` | agree qwen+sonnet: what it holds |
-| 3 | `StringFileEntryStruct` | `app/client/fontdatabase.h:155` | agree qwen+sonnet; was FontStringFileStruct: one loaded string file (0x14 bytes) |
-| 3 | `ColorInfoStruct` | `app/client/fontdatabase.h:179` | agree qwen+sonnet; was FontColorStruct: one COLOR-n section of fontcode.ini / fontart.ini (0x10 bytes) |
-| 3 | `EffectInfoStruct` | `app/client/fontdatabase.h:187` | agree qwen+sonnet; was FontEffectStruct: one EFFECT-n section of fontcode.ini / fontart.ini (0x24 bytes) |
-| 3 | `Intensity` | `app/client/fontdatabase.h:205` | agree qwen+sonnet: the ini key |
-| 3 | `Direction` | `app/client/fontdatabase.h:208` | agree qwen+sonnet: the ini key |
-| 3 | `Offset` | `app/client/fontdatabase.h:209` | agree qwen+sonnet: the ini key |
+| 3 | `Load_String_Template` | `app/client/fontdatabase.h:109` | agree qwen+sonnet; was Load_String: what it does |
+| 3 | `Parse_Justify` | `app/client/fontdatabase.h:116` | agree qwen+sonnet; was Parse_Directions: what it does |
+| 3 | `Find_Font` | `app/client/fontdatabase.h:118` | agree qwen+sonnet: what it does |
+| 3 | `Get_Current_Info` | `app/client/fontdatabase.h:119` | agree qwen+sonnet; was Get_Info: as Get_Info, for a given resolution |
+| 3 | `Find_Color` | `app/client/fontdatabase.h:120` | agree qwen+sonnet: what it does |
+| 3 | `Find_Effect` | `app/client/fontdatabase.h:121` | agree qwen+sonnet: what it does |
+| 3 | `Find_String` | `app/client/fontdatabase.h:122` | agree qwen+sonnet: what it does |
+| 3 | `Remove_String` | `app/client/fontdatabase.h:123` | agree qwen+sonnet: what it does |
+| 3 | `Add_String` | `app/client/fontdatabase.h:124` | agree qwen+sonnet: what it does |
+| 3 | `Add_Effect` | `app/client/fontdatabase.h:125` | agree qwen+sonnet: what it does |
+| 3 | `Add_Color` | `app/client/fontdatabase.h:126` | agree qwen+sonnet: what it does |
+| 3 | `Clear_Strings` | `app/client/fontdatabase.h:129` | agree qwen+sonnet: what it does |
+| 3 | `Get_Font_File_Index` | `app/client/fontdatabase.h:133` | agree qwen+sonnet: what it does |
+| 3 | `Get_Font_File_Name` | `app/client/fontdatabase.h:134` | agree qwen+sonnet: what it does |
+| 3 | `Get_Scale` | `app/client/fontdatabase.h:135` | agree qwen+sonnet: what it returns |
+| 3 | `Get_Spacing` | `app/client/fontdatabase.h:136` | agree qwen+sonnet: what it returns |
+| 3 | `Get_Current_Info` | `app/client/fontdatabase.h:138` | agree qwen+sonnet; was Get_Info: the INIT section for the resolution |
+| 3 | `Load_String_File` | `app/client/fontdatabase.h:139` | agree qwen+sonnet; was Unknown_6C1500: neutral (D10) |
+| 3 | `Unload_String_File` | `app/client/fontdatabase.h:140` | agree qwen+sonnet; was Unknown_6C1AA0: neutral (D10) |
+| 3 | `Load_Saved_Fonts` | `app/client/fontdatabase.h:141` | agree qwen+sonnet; was Unknown_6C47B0: neutral (D10) |
+| 3 | `Infos` | `app/client/fontdatabase.h:144` | agree qwen+sonnet: the INIT sections, by resolution |
+| 3 | `Colors` | `app/client/fontdatabase.h:145` | agree qwen+sonnet: what it holds |
+| 3 | `Effects` | `app/client/fontdatabase.h:146` | agree qwen+sonnet: what it holds |
+| 3 | `Strings` | `app/client/fontdatabase.h:147` | agree qwen+sonnet: what it holds |
+| 3 | `StringFileEntryStruct` | `app/client/fontdatabase.h:154` | agree qwen+sonnet; was FontStringFileStruct: one loaded string file (0x14 bytes) |
+| 3 | `ColorInfoStruct` | `app/client/fontdatabase.h:178` | agree qwen+sonnet; was FontColorStruct: one COLOR-n section of fontcode.ini / fontart.ini (0x10 bytes) |
+| 3 | `EffectInfoStruct` | `app/client/fontdatabase.h:186` | agree qwen+sonnet; was FontEffectStruct: one EFFECT-n section of fontcode.ini / fontart.ini (0x24 bytes) |
+| 3 | `Intensity` | `app/client/fontdatabase.h:204` | agree qwen+sonnet: the ini key |
+| 3 | `Direction` | `app/client/fontdatabase.h:207` | agree qwen+sonnet: the ini key |
+| 3 | `Offset` | `app/client/fontdatabase.h:208` | agree qwen+sonnet: the ini key |
 | 3 | `TheFontManager` | `app/client/fontmanager.cpp:611` | agree qwen+sonnet; was Unknown_BE67C4: neutral (D10) |
 | 3 | `Create_Wrapped_Styles` | `app/client/fontmanager.h:39` | agree qwen+sonnet; was Unknown_6CF930: neutral (D10) |
 | 3 | `Add_Style` | `app/client/fontmanager.h:46` | agree qwen+sonnet; was Unknown_6D1220: neutral (D10) |
@@ -26926,23 +26918,17 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 3 | `Create` | `app/client/item/client_item_property_attribute_string.h:25` | agree qwen+sonnet: as the icon's / the FAIL_IFs' / the builder's |
 | 3 | `ClientItemPropertyAttributeStringClass` | `app/client/item/client_item_property_attribute_string.h:27` | agree qwen+sonnet |
 | 3 | `Value` | `app/client/item/client_item_property_attribute_string.h:31` | agree qwen+sonnet: the builder's value |
-| 3 | `Is_NotTradable` | `app/client/item/client_item_property_builder.h:45` | agree qwen+sonnet: neutral (D10); an inline layer the client spends budget on |
-| 3 | `Is_Temporary` | `app/client/item/client_item_property_builder.h:46` | agree qwen+sonnet: neutral (D10); an inline layer the client spends budget on |
-| 3 | `Is_Unique` | `app/client/item/client_item_property_builder.h:47` | agree qwen+sonnet: neutral (D10); an inline layer the client spends budget on |
-| 3 | `Is_NotStorable` | `app/client/item/client_item_property_builder.h:48` | agree qwen+sonnet: neutral (D10); an inline layer the client spends budget on |
-| 3 | `Is_NotDestroyable` | `app/client/item/client_item_property_builder.h:49` | agree qwen+sonnet: neutral (D10); an inline layer the client spends budget on |
-| 3 | `Is_NotManufacturable` | `app/client/item/client_item_property_builder.h:50` | agree qwen+sonnet: neutral (D10); an inline layer the client spends budget on |
-| 3 | `ClientItemPropertyBuilderClass` | `app/client/item/client_item_property_builder.h:99` | agree qwen+sonnet: (2 d24) / class-from-file (D24) for client_item_property_builder.cpp |
-| 3 | `space_client` | `app/client/item/client_item_property_builder.h:102` | agree: parameter of ClientItemPropertyBuilderClass |
-| 3 | `item` | `app/client/item/client_item_property_builder.h:102` | agree: parameter of ClientItemPropertyBuilderClass |
-| 3 | `Build_Basic_Properties` | `app/client/item/client_item_property_builder.h:107` | agree qwen+sonnet; was Unknown_521C10: neutral (D10) |
-| 3 | `Build_Attribute_Properties` | `app/client/item/client_item_property_builder.h:108` | agree qwen+sonnet; was Unknown_522860: neutral (D10) |
-| 3 | `Build_Effect_Properties` | `app/client/item/client_item_property_builder.h:109` | agree qwen+sonnet; was Unknown_527F40: neutral (D10) |
-| 3 | `Build_Flag_Properties` | `app/client/item/client_item_property_builder.h:110` | agree qwen+sonnet; was Unknown_5285A0: neutral (D10) |
-| 3 | `SpaceClient` | `app/client/item/client_item_property_builder.h:113` | agree qwen+sonnet: neutral |
-| 3 | `Item` | `app/client/item/client_item_property_builder.h:114` | agree qwen+sonnet: neutral |
-| 3 | `Data` | `app/client/item/client_item_property_builder.h:115` | agree qwen+sonnet: neutral |
-| 3 | `Slot` | `app/client/item/client_item_property_builder.h:116` | agree qwen+sonnet: neutral |
+| 3 | `ClientItemPropertyBuilderClass` | `app/client/item/client_item_property_builder.h:93` | agree qwen+sonnet: (2 d24) / class-from-file (D24) for client_item_property_builder.cpp |
+| 3 | `space_client` | `app/client/item/client_item_property_builder.h:96` | agree: parameter of ClientItemPropertyBuilderClass |
+| 3 | `item` | `app/client/item/client_item_property_builder.h:96` | agree: parameter of ClientItemPropertyBuilderClass |
+| 3 | `Build_Basic_Properties` | `app/client/item/client_item_property_builder.h:101` | agree qwen+sonnet; was Unknown_521C10: neutral (D10) |
+| 3 | `Build_Attribute_Properties` | `app/client/item/client_item_property_builder.h:102` | agree qwen+sonnet; was Unknown_522860: neutral (D10) |
+| 3 | `Build_Effect_Properties` | `app/client/item/client_item_property_builder.h:103` | agree qwen+sonnet; was Unknown_527F40: neutral (D10) |
+| 3 | `Build_Flag_Properties` | `app/client/item/client_item_property_builder.h:104` | agree qwen+sonnet; was Unknown_5285A0: neutral (D10) |
+| 3 | `SpaceClient` | `app/client/item/client_item_property_builder.h:107` | agree qwen+sonnet: neutral |
+| 3 | `Item` | `app/client/item/client_item_property_builder.h:108` | agree qwen+sonnet: neutral |
+| 3 | `Data` | `app/client/item/client_item_property_builder.h:109` | agree qwen+sonnet: neutral |
+| 3 | `Slot` | `app/client/item/client_item_property_builder.h:110` | agree qwen+sonnet: neutral |
 | 3 | `ClientItemPropertyDescriptionClass` | `app/client/item/client_item_property_description.h:23` | agree qwen+sonnet: provisional (D137), class-from-file for the provisional client_item_property_description.cpp |
 | 3 | `ClientItemPropertyDescriptionClass` | `app/client/item/client_item_property_description.h:28` | agree qwen+sonnet |
 | 3 | `Description` | `app/client/item/client_item_property_description.h:34` | agree qwen+sonnet: what it holds (the item's +0x24) |
