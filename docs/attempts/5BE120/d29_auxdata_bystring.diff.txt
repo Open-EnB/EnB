@@ -1,0 +1,246 @@
+diff --git a/app/client/ui_analyze.cpp b/app/client/ui_analyze.cpp
+index 995aa7dbf..5138c6feb 100644
+--- a/app/client/ui_analyze.cpp
++++ b/app/client/ui_analyze.cpp
+@@ -66,12 +66,12 @@ static const float Unknown_AEF0EC = 2.0f;			// NAME 1: neutral (D10): what 0x546
+ // 'Validity': ManufacturingLabAuxData's DeltaTemplate<UnknownB01394Enum> (aux_roots.h; its per-class global 0xC41640)
+ 
+ template<class C> static inline C *Find_Root_Field(DeltaContainer *root, AuxDataName &name) { if (!root) return(NULL); C *t = Unknown_Find_Field<C>(root, name); if (!t) return(NULL); return(t); }	// device (D302): inline-helper, holds 0x5443F0 0x546090 0x5469C0	// NAME 3 agree qwen+sonnet [root 1 neutral, name 1 neutral, t 1]; was Unknown_Find_Root_Field: neutral (D10): the find with its own root test (0x546090 calls the Cast out of line inside it, as the client) / neutral
+-// The field if it is set, else NULL, through two inline layers: with them the client's finds 0x546780 / 0x5467F0 stay out of line in 0x545E40 (the root copied after the AuxDataName: the client's registers; IB1) // device (D302): inline-layer x2, holds 0x5458B0 0x545E40
+-template<class C> inline C *Unknown_Find_Valid_Field(DeltaContainer *const &root, const char *name) { AuxDataName n(name); DeltaContainer *r = root; C *t = Unknown_Find_Field<C>(r, n); if (t && t->Is_Valid()) return(t); return(NULL); }	// NAME 1: neutral (D10)  // NAME 1 [root, name, n, r, t]: neutral
+-template<class C> inline C *Unknown_Find_Valid(DeltaContainer *const &root, const char *name) { return(Unknown_Find_Valid_Field<C>(root, name)); }	// NAME 1: neutral (D10)  // NAME 1 [root, name]: neutral
++
++
++
+ 
+ // 'Mode': ManufacturingLabAuxData's DeltaTemplate<UnknownB013ECEnum> (aux_roots.h; its per-class global 0xC41634)
+-template<class C> inline C *Unknown_Find_Changed_Field(DeltaContainer *const &root, const char *name) { AuxDataName n(name); DeltaContainer *r = root; C *t = Unknown_Find_Field<C>(r, n); if (t && t->Is_Changed()) return(t); return(NULL); } template<class C> inline C *Unknown_Find_Changed(DeltaContainer *const &root, const char *name) { return(Unknown_Find_Changed_Field<C>(root, name)); }	// device (D302): inline-helper x2, holds 0x545190	// NAME 1 neutral [Unknown_Find_Changed 1]: neutral (D10): Unknown_Find_Valid's two layers with the changed test (> 1): the client's out-of-line finds in 0x545190  // NAME 1 [root, name, n, r, t]: neutral
++
+ 
+ 
+ 
+@@ -330,7 +330,7 @@ void UIAnalyzeClass::Unknown_60()
+ 					OverStrip->Set_Drag_Enabled(true);
+ 				}
+ 			}
+-			DeltaTemplate<UnknownB01394Enum> *validity = Unknown_Find_Valid<DeltaTemplate<UnknownB01394Enum> >(Unknown10C, "Validity");  // NAME 2 builder
++			DeltaTemplate<UnknownB01394Enum> *validity = Unknown_Find_Set_Field_By_String<DeltaTemplate<UnknownB01394Enum> >(Unknown10C, "Validity");  // NAME 2 builder
+ 			if (validity != NULL && validity->Value == 15) {
+ 				int player = ((SpaceClientClass *)Client)->PlayerID; ManufactureActionPacketClass packet(player, 1); Client->Send_Packet(&packet);	// NAME 2 builder [player, packet]: player holds ((SpaceClientClass *)Client)->PlayerID, packet built from (player, 1)
+ 			}
+@@ -512,28 +512,28 @@ void UIAnalyzeClass::Unknown_544D80()
+ 	Unknown_544C50(5, true, text);
+ }
+ 
+-// 0x545190: the four finds out of line under Unknown_Find_Changed's two layers, one dead read (D272); the cases in the client's body order (its jump table)
++// 0x545190: the four finds out of line through auxdata.h's Unknown_Find_Changed_Field_By_String, one dead read (D272); the cases in the client's body order (its jump table)
+ // @0x545190
+ void UIAnalyzeClass::Update_Changed_Texts()
+ {
+ 	MoneyType cost;	// NAME 2 builder
+-	DeltaTemplate<MoneyType> *negotiated = Unknown_Find_Changed<DeltaTemplate<MoneyType> >(Unknown10C, "NegotiatedCost");	// NAME 2 builder
++	DeltaTemplate<MoneyType> *negotiated = Unknown_Find_Changed_Field_By_String<DeltaTemplate<MoneyType> >(Unknown10C, "NegotiatedCost");	// NAME 2 builder
+ 	if (negotiated) {
+ 		cost = negotiated->Value;
+ 		Unknown_544C50(3, true, cost.Amount_As_Text(false).c_str());
+ 	}
+ 	char text[32];
+-	DeltaTemplate<float> *success_probability = Unknown_Find_Changed<DeltaTemplate<float> >(Unknown10C, "SuccessProbability");  // NAME 2 builder
++	DeltaTemplate<float> *success_probability = Unknown_Find_Changed_Field_By_String<DeltaTemplate<float> >(Unknown10C, "SuccessProbability");  // NAME 2 builder
+ 	if (success_probability) {
+ 		sprintf(text, "%1.0f%%", success_probability->Value * 100.0f);
+ 		Unknown_544C50(4, true, text);
+ 	}
+-	DeltaTemplate<float> *critical_probability = Unknown_Find_Changed<DeltaTemplate<float> >(Unknown10C, "CriticalSuccessProbability");  // NAME 2 builder
++	DeltaTemplate<float> *critical_probability = Unknown_Find_Changed_Field_By_String<DeltaTemplate<float> >(Unknown10C, "CriticalSuccessProbability");  // NAME 2 builder
+ 	if (critical_probability) {
+ 		sprintf(text, "%1.0f%%", critical_probability->Value * 100.0f);
+ 		Unknown_544C50(5, true, text);
+ 	}
+-	DeltaTemplate<UnknownB01394Enum> *validity = Unknown_Find_Changed<DeltaTemplate<UnknownB01394Enum> >(Unknown10C, "Validity");  // NAME 2 builder
++	DeltaTemplate<UnknownB01394Enum> *validity = Unknown_Find_Changed_Field_By_String<DeltaTemplate<UnknownB01394Enum> >(Unknown10C, "Validity");  // NAME 2 builder
+ 	if (validity) {
+ 		const char *message = NULL;
+ 		switch (validity->Value) {
+@@ -612,7 +612,7 @@ void UIAnalyzeClass::Unknown_545610()
+ 
+ 
+ 
+-// 0x5458B0: the 'Mode' find out of line (0x546630) under Unknown_Find_Valid's two layers, as the client
++// 0x5458B0: the 'Mode' find out of line (0x546630) through auxdata.h's Unknown_Find_Set_Field_By_String, as the client
+ // @0x5458B0
+ void UIAnalyzeClass::Start_Analysis()
+ {
+@@ -624,7 +624,7 @@ void UIAnalyzeClass::Start_Analysis()
+ 	if (OverStrip) {
+ 		OverStrip->Set_Drag_Enabled(false);
+ 	}
+-	DeltaTemplate<UnknownB013ECEnum> *mode = Unknown_Find_Valid<DeltaTemplate<UnknownB013ECEnum> >(Unknown10C, "Mode");  // NAME 2 builder
++	DeltaTemplate<UnknownB013ECEnum> *mode = Unknown_Find_Set_Field_By_String<DeltaTemplate<UnknownB013ECEnum> >(Unknown10C, "Mode");  // NAME 2 builder
+ 	if (mode) {
+ 		if (mode->Value == 2) {
+ 			Unknown_544C50(6, true, Unknown_B796A8[0]);
+@@ -655,13 +655,13 @@ void UIAnalyzeClass::Unknown_545D30()
+ 	CategoryIcons[2]->Set_Hidden(true);
+ }
+ 
+-// The finds through Unknown_Find_Valid (two inline layers, the file's top): out of line as the client's // device (D302): inline-layer x2, holds 0x545E40
++// The finds through auxdata.h's Unknown_Find_Set_Field_By_String: out of line as the client's
+ // @0x545E40
+ void UIAnalyzeClass::Unknown_545E40()
+ {
+-	DeltaTemplate<UnknownB0122CEnum> *current = Unknown_Find_Valid<DeltaTemplate<UnknownB0122CEnum> >(Unknown10C, "CurrentItemCategory");  // NAME 2 builder
++	DeltaTemplate<UnknownB0122CEnum> *current = Unknown_Find_Set_Field_By_String<DeltaTemplate<UnknownB0122CEnum> >(Unknown10C, "CurrentItemCategory");  // NAME 2 builder
+ 	if (current) {
+-		DeltaItemArrayClass<DeltaPrimaryCategoryClass> *categories = Unknown_Find_Valid<DeltaItemArrayClass<DeltaPrimaryCategoryClass> >(Unknown10C, "PrimaryCategories");
++		DeltaItemArrayClass<DeltaPrimaryCategoryClass> *categories = Unknown_Find_Set_Field_By_String<DeltaItemArrayClass<DeltaPrimaryCategoryClass> >(Unknown10C, "PrimaryCategories");
+ 		if (categories) {
+ 			for (unsigned int a = 0; a < categories->Children.size(); a++) {
+ 				DeltaPrimaryCategoryClass *primary = (DeltaPrimaryCategoryClass *)categories->Children[a];
+diff --git a/app/client/ui_mfd.cpp b/app/client/ui_mfd.cpp
+index 665dcbd23..dd5367591 100644
+--- a/app/client/ui_mfd.cpp
++++ b/app/client/ui_mfd.cpp
+@@ -882,13 +882,13 @@ void MFDInterface::Set_SP_Cur(UIMFDValueStruct &value)
+ 		value.Flags |= 8;
+ 	}
+ }
+-template<class C> inline C *Unknown_MFD_Field(DeltaContainer *const &root, const char *name) { AuxDataName n(name); DeltaContainer *r = root; C *t = Unknown_Find_Field<C>(r, n); return((t && t->Is_Valid()) ? t : NULL); } template<class C> inline C *Unknown_MFD_Find(DeltaContainer *const &root, const char *name) { return(Unknown_MFD_Field<C>(root, name)); }	// device (D302): inline-layer, holds 0x5BE120 0x5BF350 (auxdata.h's set find by string: 0x5BE120 res 4, D13)	// NAME 1 neutral [root 2, name 2, n 1, r 1, t 1, Unknown_MFD_Find 1, root 2, name 2]: neutral (D10): two inline layers (ui_analyze.cpp's form): the find 0x5BF2B0 out of line in 0x5BDED0 as the client; Is_Valid as one conditional (the if form loses 0x5BDED0 / 0x5BF2B0)
++
+ void MFDInterface::Set_SP_Percent(UIMFDValueStruct &value, bool as_float)
+ {
+ 	DeltaContainer *aux = (DeltaContainer *)value.Target->AuxData;
+ 	if (aux != NULL) {
+ 
+-		DeltaInterpolator *percent = Unknown_MFD_Find<DeltaInterpolator>(aux, "ShieldPercent");
++		DeltaInterpolator *percent = Unknown_Find_Set_Field_By_String<DeltaInterpolator>(aux, "ShieldPercent");
+ 		if (percent != NULL) {
+ 			DurationClass time(value.Target->Client->CurrentTime);	// NAME 2 builder: the target's client time
+ 
+diff --git a/app/shared/auxdata/auxdata.h b/app/shared/auxdata/auxdata.h
+index a02577d68..f68ce1efd 100644
+--- a/app/shared/auxdata/auxdata.h
++++ b/app/shared/auxdata/auxdata.h
+@@ -177,8 +177,10 @@ template<class C> inline C *Unknown_Find_Changed_Field_By_Name(DeltaContainer *r
+ 	return(NULL);
+ }
+ 
+-// The find and the set find by the field's name as a string (own names: an overload would take the call sites that pass a string
+-// for the AuxDataName today, 18 in other files), the name built here, one inline level more over the find. Under
++// The find, the set find and the changed find by the field's name as a string (own names: an overload would take the call sites
++// that pass a string for the AuxDataName today, 18 in other files), the name built in the by-string layer, one inline level
++// more over the find / the set and changed finds (the root by const reference: ui_analyze.cpp 0x545190 / 0x545E40 and
++// ui_mfd.cpp 0x5BE120 match through them, their file-local two-layer finds gone). Under
+ // inline_depth(2) (ui_experience.cpp, ui_power.cpp) the find called this way is at depth 3 and out of line
+ // (0x546710 / 0x5BF2B0 at 0x58CB50's and 0x5DC4A0's first sites) while Is_Valid() stays inline, as the client.
+ template<class C> inline C *Unknown_Find_Field_By_String(DeltaContainer *root, const char *string)	// NAME 1 neutral [root 2, string 2]: neutral (D10), the find by string
+@@ -187,25 +189,18 @@ template<class C> inline C *Unknown_Find_Field_By_String(DeltaContainer *root, c
+ 	return(Unknown_Find_Field<C>(root, name));
+ }
+ 
+-template<class C> inline C *Unknown_Find_Set_Field_By_String(DeltaContainer *root, const char *string)	// NAME 1 neutral [root 2, string 2]: neutral (D10), the set find by string
++template<class C> inline C *Unknown_Find_Set_Field_By_String(DeltaContainer *const &root, const char *string)	// NAME 1 neutral [root 2, string 2]: neutral (D10), the set find by string
+ {
+-	C *t = Unknown_Find_Field_By_String<C>(root, string);	// NAME 1 neutral [t 1]
+-	if (t && t->Is_Valid()) {
+-		return(t);
+-	}
+-	return(NULL);
++	AuxDataName name(string);	// NAME 2 builder
++	return(Unknown_Find_Set_Field<C>(root, name));
+ }
+ 
+ // The changed field by string (+0x70 above 1), else NULL: the set find's twin. The client calls the find out of line in
+-// both branches of 0x54A640 (set and changed), as through this layer (and in 0x545190's four changed finds, which keep
+-// ui_analyze.cpp's own layers: they match only with the root copied after the name, a form that costs ship_stats_display).
+-template<class C> inline C *Unknown_Find_Changed_Field_By_String(DeltaContainer *root, const char *string)	// NAME 1 neutral [root 2, string 2]: neutral (D10), the changed find by string
++// both branches of 0x54A640 (set and changed), as through this layer, and in 0x545190's four changed finds.
++template<class C> inline C *Unknown_Find_Changed_Field_By_String(DeltaContainer *const &root, const char *string)	// NAME 1 neutral [root 2, string 2]: neutral (D10), the changed find by string
+ {
+-	C *t = Unknown_Find_Field_By_String<C>(root, string);	// NAME 1 neutral [t 1]
+-	if (t && t->Is_Changed()) {
+-		return(t);
+-	}
+-	return(NULL);
++	AuxDataName name(string);	// NAME 2 builder
++	return(Unknown_Find_Changed_Field_By_Name<C>(root, name));
+ }
+ 
+ #endif //__AUXDATA_H
+diff --git a/docs/data/imports/app/ship_stats_display.json b/docs/data/imports/app/ship_stats_display.json
+index a04ce0543..a7e8f5047 100644
+--- a/docs/data/imports/app/ship_stats_display.json
++++ b/docs/data/imports/app/ship_stats_display.json
+@@ -1,7 +1,5 @@
+ {
+- "ambiguous": [
+-  "0x62A5D0"
+- ],
++ "ambiguous": [],
+  "copy": "reconstructed",
+  "description": "RECONSTRUCTED from client.exe 0x6A2D50-0x6A3D50: __FILE__ e:\\build\\beta\\G\\app\\Client\\ship_stats_display.cpp (asserts l.76, 81, 87, 113, 114, 128, 155, 217); the PDA equipment window's ship statistics (SSDC table 0xBE65E0)",
+  "expected": {},
+@@ -22,7 +20,6 @@
+   "0x514B60",
+   "0x51C630",
+   "0x5464F0",
+-  "0x546710",
+   "0x553A80",
+   "0x58E9C0",
+   "0x6A2D50",
+@@ -54,7 +51,6 @@
+   "0x514B60",
+   "0x51C630",
+   "0x5464F0",
+-  "0x546710",
+   "0x553A80",
+   "0x58E9C0"
+  ],
+diff --git a/docs/data/imports/app/ui_attrb_skills.json b/docs/data/imports/app/ui_attrb_skills.json
+index 60f960a9f..9cdaca932 100644
+--- a/docs/data/imports/app/ui_attrb_skills.json
++++ b/docs/data/imports/app/ui_attrb_skills.json
+@@ -46,7 +46,6 @@
+   "0x54A400",
+   "0x54A480",
+   "0x54A5B0",
+-  "0x54A640",
+   "0x54A860",
+   "0x54A900",
+   "0x54AB20",
+diff --git a/docs/data/imports/app/ui_avatar_cust.json b/docs/data/imports/app/ui_avatar_cust.json
+index 19ddef6d1..7a6d6c3d4 100644
+--- a/docs/data/imports/app/ui_avatar_cust.json
++++ b/docs/data/imports/app/ui_avatar_cust.json
+@@ -94,7 +94,6 @@
+   "0x551270",
+   "0x551320",
+   "0x5513E0",
+-  "0x551520",
+   "0x551900",
+   "0x551A80",
+   "0x551B20",
+diff --git a/docs/data/imports/app/ui_experience.json b/docs/data/imports/app/ui_experience.json
+index 044729e4e..f34e64a7b 100644
+--- a/docs/data/imports/app/ui_experience.json
++++ b/docs/data/imports/app/ui_experience.json
+@@ -54,7 +54,6 @@
+   "0x58C7B0",
+   "0x58C8E0",
+   "0x58CA10",
+-  "0x58CB50",
+   "0x58CF60",
+   "0x58CFD0",
+   "0x58D000"
+diff --git a/docs/data/imports/app/ui_power.json b/docs/data/imports/app/ui_power.json
+index 37ca8ba4b..6e0a7ab7c 100644
+--- a/docs/data/imports/app/ui_power.json
++++ b/docs/data/imports/app/ui_power.json
+@@ -46,7 +46,6 @@
+   "0x5DC390",
+   "0x5DC450",
+   "0x5DC470",
+-  "0x5DC4A0",
+   "0x5DCAE0",
+   "0x5DCB50",
+   "0x5DCB90",
