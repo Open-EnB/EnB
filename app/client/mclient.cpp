@@ -20,7 +20,7 @@
 #include "..\shared\auth_product.h"
 #include "..\input\input.h"
 
-#include "..\shared\auxdata\unknown_root.h"
+#include "..\shared\auxdata\auxdata.h"
 
 // The scripted movie view's link back to the movie client (vtable 0xB078D4, 8 bytes; Load_Movie makes it), as SpaceClientClass's
 // SClientMovieCallbackClass (sclient.h) is for SpaceClientClass

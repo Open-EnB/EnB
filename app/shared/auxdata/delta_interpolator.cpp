@@ -171,7 +171,7 @@ void DeltaInterpolator::On_Read(DeltaItem *delta)  // NAME 2 builder [delta 2]; 
 }
 
 // the time since the first call (0x4A3B40, timeGetTime through a pointer; not rebuilt yet)
-#include "unknown_root.h"
+#include "auxdata.h"
 
 // The interpolator's value for the encoder (vtable 0xAEAF08): read-only
 class CurrentValueAccessorClass : public KVAccessorClass<float>  // NAME 3 agree qwen+sonnet; was DeltaInterpolatorValueClass: describes what it does

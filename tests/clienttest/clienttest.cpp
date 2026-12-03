@@ -164,9 +164,9 @@ static void Check(bool ok, const char *what)
 
 extern unsigned int State_Blend_Time;	// postate.cpp (CLIENT_SET_TIME 52 stores the round trip time)
 static unsigned int Test_Ticks = 0;
-#include "..\..\..\app\shared\auxdata\unknown_root.h"	// Get_Milliseconds: unknown_root.cpp's 0x4A3B40 (timeGetTime since the first call), linked for real
+#include "..\..\..\app\shared\auxdata\auxdata.h"	// Get_Milliseconds: auxdata.cpp's 0x4A3B40 (timeGetTime since the first call), linked for real
 static unsigned int Test_Get_Ticks() { return Test_Ticks; }		// the aux-data clock (dbgconn.cpp's rate wrapper; SpaceClientClass::Do_Frame's clock): 0 but in (4)
-// main() jumps the real clock to Test_Get_Ticks (a second definition would be a LNK2005 with unknown_root.obj)
+// main() jumps the real clock to Test_Get_Ticks (a second definition would be a LNK2005 with auxdata.obj)
 void Hook_Audio_Functions();	// audio_stubs.cpp: WWAudioClass::Flush_Cache to a trace line
 static LONG WINAPI Crash_Filter(EXCEPTION_POINTERS *info)
 {
@@ -338,11 +338,11 @@ const char *Aux_Root_Name(const void *root)
 }
 // co.cpp's constructor asks co.cpp's factory 0x6F6000 for the object's root (clienttest.py's stage_co compiles
 // co.cpp without it): the types the factory gives a root (packet-flow.md 2.4) get the harness's, the others none
-UnknownRootClass *ClientObjectClass::Unknown_Create_Aux_Root(int type, int)
+AuxDataClass *ClientObjectClass::Unknown_Create_Aux_Root(int type, int)
 {
 	switch (type) {
 		case 0: case 1: case 3: case 4: case 8: case 11: case 12: case 25: case 34: case 37: case 38: case 39: case 41:
-			return((UnknownRootClass *)Fake_Aux);
+			return((AuxDataClass *)Fake_Aux);
 	}
 	return(0);
 }

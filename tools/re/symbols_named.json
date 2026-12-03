@@ -1208,9 +1208,9 @@
  },
  {
   "address": "0x6F6000",
-  "symbol": "?Unknown_Create_Aux_Root@ClientObjectClass@@QAEPAVUnknownRootClass@@HH@Z",
+  "symbol": "?Unknown_Create_Aux_Root@ClientObjectClass@@QAEPAVAuxDataClass@@HH@Z",
   "evidence": "the CREATE factory is ClientObjectClass's member (co.h; co.cpp's constructor 0x6F2820 calls it with the object in ecx): aux_roots.h's UnknownCOClass merged into co.h (P-H13-2, C2 2026-11-08)",
-  "replaces": "?Unknown_Create_Aux_Root@UnknownCOClass@@QAEPAVUnknownRootClass@@HH@Z"
+  "replaces": "?Unknown_Create_Aux_Root@UnknownCOClass@@QAEPAVAuxDataClass@@HH@Z"
  },
  {
   "address": "0x5379B0",
@@ -18107,9 +18107,9 @@
  },
  {
   "address": "0x4A3D50",
-  "symbol": "?Encode@UnknownRootClass@@QAEPAVLinearBuffer@@PAVPolicyClass@@PAVDeltaChangeTableClass@@@Z",
-  "evidence": "agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was UnknownRootClass::Encode",
-  "replaces": "?Encode@UnknownRootClass@@QAEPAVLinearBuffer@@PAVPolicyClass@@PAVChangeTableClass@@@Z"
+  "symbol": "?Encode@AuxDataClass@@QAEPAVLinearBuffer@@PAVPolicyClass@@PAVDeltaChangeTableClass@@@Z",
+  "evidence": "agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was AuxDataClass::Encode",
+  "replaces": "?Encode@AuxDataClass@@QAEPAVLinearBuffer@@PAVPolicyClass@@PAVChangeTableClass@@@Z"
  },
  {
   "address": "0x4A42D0",

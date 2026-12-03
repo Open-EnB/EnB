@@ -10,7 +10,7 @@
 #include "unknown_signalbase.h"
 #include "wwmath.h"
 #include "..\shared\g_assert.h"
-#include "..\shared\auxdata\unknown_root.h"	// Get_Milliseconds
+#include "..\shared\auxdata\auxdata.h"	// Get_Milliseconds
 #include "..\shared\auth_product.h"
 
 

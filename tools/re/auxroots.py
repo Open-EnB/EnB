@@ -8,7 +8,7 @@
 The trees come from tools/re/auxextract.py (symbolic execution of the 12 roots' constructors: the
 CREATE factory 0x6F6000's ten, the Player root 0x752510 and the Hull root SpaceClientClass 0x7518A0 builds inline). Each compound the client builds has
 its own vtable, so each becomes one C++ class: the roots `Delta<Name>Class` (derived from
-UnknownRootClass, unknown_root.h; `<Name>` is the client's string; NAME 2 d24, D292), the nested
+AuxDataClass, auxdata.h; `<Name>` is the client's string; NAME 2 d24, D292), the nested
 compounds `Delta<X>Class` where tools/re/auxnames.py matched Net-7's `Aux<X>` (or a C# class) by
 structure (tools/re/auxroots_names.json; NAME 2 net7, D292, the evidence in the `// NAME` tag), else
 `Unknown<VTABLE>Class` (score 1). Arrays are the client's templates where it has one
@@ -80,7 +80,7 @@ def not_exact(addr):
 # The factory's create types (0x6F6000's switch) and the roots it builds; Player is game id 0.
 ROOT_CTOR = {'Ship': 0x6F66E0, 'Component': 0x6FBDA0, 'Light': 0x6F9870, 'Decoration': 0x6F9C30,
              'Harvestable': 0x6F9ED0, 'ManufacturingLab': 0x6FA6F0, 'Player': 0x752510}
-SEND_ROOTS = {'Player', 'Hull'}     # derived from UnknownSendRootClass (unknown_root.h)
+SEND_ROOTS = {'Player', 'Hull'}     # derived from UnknownSendRootClass (auxdata.h)
 # Send roots the client builds inline in another file's function (auxextract.py INLINE_SEND): their
 # constructor is inline in the header and takes the base's first argument (Hull: SpaceClientClass 0x7518A0
 # passes its +0x112C).
@@ -872,8 +872,8 @@ class Gen:
             raise SystemExit(f'{path}: two members at one offset')
         if root:
             # Player's base is the second root class (vtable 0xAEAC40, ctor 0x4A3FF0: the name
-            # argument is passed but not used); the factory's roots derive from UnknownRootClass
-            basecls = 'UnknownSendRootClass' if root in SEND_ROOTS else 'UnknownRootClass'
+            # argument is passed but not used); the factory's roots derive from AuxDataClass
+            basecls = 'UnknownSendRootClass' if root in SEND_ROOTS else 'AuxDataClass'
             if root in INLINE_SEND:
                 init = [f'{basecls}(unknown, "{n["_cname"]}")']
                 sig = f'{name}(int unknown)'
@@ -1151,7 +1151,7 @@ TYPES_WHAT = "The aux-data value types: their type names and conversions (aux_ro
 HULL_WHAT = "The Hull root (built inline in SpaceClientClass 0x7518A0) and its value type."
 TYPES_INCLUDES = r'''#include <stdio.h>
 #include <string.h>
-#include "..\shared\auxdata\unknown_root.h"
+#include "..\shared\auxdata\auxdata.h"
 #include "..\shared\auxdata\delta_template.h"
 #include "..\shared\auxdata\delta_string.h"
 #include "..\shared\auxdata\delta_array.h"
@@ -1204,7 +1204,7 @@ HEADER = r'''// Earth & Beyond client (reconstruction)
 
 #include <stdio.h>
 #include <string.h>
-#include "..\shared\auxdata\unknown_root.h"
+#include "..\shared\auxdata\auxdata.h"
 #include "..\shared\auxdata\delta_template.h"
 #include "..\shared\auxdata\delta_string.h"
 #include "..\shared\auxdata\delta_interpolator.h"
@@ -1365,7 +1365,7 @@ SHIP_ADD = '''#if defined(AUX_ROOTS_ALL) || defined(AUX_CTORS_SHIP)
 #endif'''
 
 FACTORY = '''// the CREATE factory (0x6F6000)
-UnknownRootClass *ClientObjectClass::Unknown_Create_Aux_Root(int type, int unknown)
+AuxDataClass *ClientObjectClass::Unknown_Create_Aux_Root(int type, int unknown)	// NAME 1 neutral [type 2, unknown 1]: neutral (D10)
 {
 	switch (type) {
 %(cases)s

@@ -7,7 +7,7 @@
 #include "client.h"
 #include "..\shared\auxdata\auxdata.h"
 #include "..\shared\auxdata\delta_interpolator.h"
-#include "..\shared\auxdata\unknown_root.h"	// Get_Milliseconds (0x6E32E0, 0x6E3F00)
+#include "..\shared\auxdata\auxdata.h"	// Get_Milliseconds (0x6E32E0, 0x6E3F00)
 #include "..\shared\g_assert.h"
 #include "camera.h"
 #include "bridge_int.h"	// the bridge's On_Hit (0x6E2CC0)

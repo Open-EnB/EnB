@@ -1,9 +1,12 @@
 {
- "ambiguous": [],
+ "ambiguous": [
+  "0x42B2F0"
+ ],
  "copy": "reconstructed",
  "description": "RECONSTRUCTED: the time accessors' object (client 0x4B1160-0x4B1723): KVTickSecondsAccessorClass, KVTenthsSecondsAccessorClass, KVTenthsSpanAccessorClass; no initialiser of its own in the CRT table (kv_encoder.cpp's entry 81 follows the string accessors' guard 0x4B1130), so no <string>; split from kv_acc.cpp (DE, 2026-11-18); name PROVISIONAL (D137), after kv_acc_time.h",
  "expected": {},
  "in_tree": [
+  "0x42B320",
   "0x4A8600",
   "0x4B1160",
   "0x4B1190",
@@ -27,12 +30,14 @@
  "merged": [],
  "name": "shared/kv_acc_time.cpp",
  "shared": [
+  "0x42B320",
   "0x4A8600",
   "0x4B11C0",
   "0x4B13A0",
   "0x4B1640"
  ],
  "short_known": [
+  "0x42B320",
   "0x4B11C0",
   "0x4B13A0",
   "0x4B1640"

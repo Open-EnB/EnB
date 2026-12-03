@@ -16,7 +16,7 @@
 
 // vtable 0xB01064, constructor 0x6F9C30
 // NAME 2 d24: the client's root string "Decoration", Westwood XxxClass (D24); structure = C# DecorationObject (C# fields = ours (same names, same order))
-class DeltaDecorationClass : public UnknownRootClass
+class DeltaDecorationClass : public AuxDataClass
 {
 public:
 	DeltaDecorationClass(int unknown);

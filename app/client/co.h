@@ -45,7 +45,7 @@ class AudibleSoundClass;
 // co.cpp's +0xB4 object is the client's lego root (client_lego_root.h; 0x731FA0 makes it)
 // The +0xB4 object's source (cdecl; co.cpp's constructor assigns its result)
 class ClientObjectClass; class Unknown70E2E0Class;	// co_subtypes.h's (slot +0x44 returns it)
-class UnknownRootClass;
+class AuxDataClass;
 RefCountPtr<ClientLegoRootClass> Unknown_731FA0(ClientObjectClass *object);	// 0x731FA0  // NAME 1 [object]: neutral
 
 
@@ -262,7 +262,7 @@ public:
 	void Unknown_6FEEE0(const RelationshipClass &relationship);	// 0x6FEEE0: sets +0x12C and emits PlayerObjectRelationshipChangeEvent
 	void Set_Render_Object(RenderObjClass *model, int base_asset, float scale);	// 0x6F33F0 (CREATE 4: the new model, the packet's BaseAsset and Scale; a NULL Null3DObjClass, -1 and 1.0f for type 10)  // NAME 2 [model, base_asset, scale]: what CREATE passes  // NAME 5: thunk order probable, binary.md 5.11
 	void Unknown_6FCB70();								// 0x6FCB70 (Set_Model calls it last)
-	UnknownRootClass *Unknown_Create_Aux_Root(int type, int unknown);	// 0x6F6000 (co.cpp's generated region): the root for a CREATE's type, 0 when it has no aux data  // NAME 1 [Unknown_Create_Aux_Root, unknown]: neutral (D10)
+	AuxDataClass *Unknown_Create_Aux_Root(int type, int unknown);	// 0x6F6000 (co.cpp's generated region): the root for a CREATE's type, 0 when it has no aux data  // NAME 1 neutral [type 2, unknown 1]: neutral (D10)
 	static RenderObjClass *Unknown_6F5140(int base_asset, ClientClass *client, float scale, float *hsv);	// 0x6F5140 (cdecl; CREATE 4 and 19 other callers: the model for a BaseAsset)  // NAME 2 [base_asset, client, scale, hsv]: what CREATE passes
 	Matrix3D Unknown_6FED80(const LegoIdentifierClass &lego);	// 0x6FED80 (G_ASSERT 'RenderObject', l.2259): +0xB4's transform of the lego or the model's  // NAME 1 [lego]: what eff_o.cpp's 0x6E8F80 passes
 

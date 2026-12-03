@@ -14,7 +14,7 @@
 
 #include <stdio.h>
 #include <string.h>
-#include "..\shared\auxdata\unknown_root.h"
+#include "..\shared\auxdata\auxdata.h"
 #include "..\shared\auxdata\delta_template.h"
 #include "..\shared\auxdata\delta_string.h"
 #include "..\shared\auxdata\delta_array.h"

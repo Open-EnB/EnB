@@ -5,7 +5,7 @@
 #include "..\..\ww3d2\scene.h"
 #include "..\..\ww3d2\ww3d.h"
 #include "..\..\ww3d2\render2d.h"
-#include "..\shared\auxdata\unknown_root.h"
+#include "..\shared\auxdata\auxdata.h"
 #include "mss.h"
 #include <string.h>
 #include "..\shared\auth_product.h"

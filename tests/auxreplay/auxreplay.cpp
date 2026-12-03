@@ -19,7 +19,7 @@
 // The end: a summary per root and form, as the reference decoder's aux-census, and one of the client-path encode.
 //
 // The client-path encode: after each decode the root writes an update through
-// UnknownRootClass::Encode (0x4A3D50: the collector, the policy, the change table), as the server
+// AuxDataClass::Encode (0x4A3D50: the collector, the policy, the change table), as the server
 // would, if its encoder is the same code. The server's fields count their changes up
 // (DeltaItem::On_Change); the client's decode sets 2 instead. So the harness keeps a server-side
 // version per field: an updated field and its parents get new ones, a defaulted field keeps its
@@ -121,7 +121,7 @@ public:
 };
 
 // The factory 0x6F6000's cases (co.cpp's Unknown_Create_Aux_Root) with tracked roots
-static UnknownRootClass *Create(int type, const char **name)
+static AuxDataClass *Create(int type, const char **name)
 {
 	switch (type) {
 		case 0:
@@ -239,14 +239,14 @@ struct Tally
 
 struct Object
 {
-	UnknownRootClass *Root;
+	AuxDataClass *Root;
 	const char *Name;
 	PolicyClass *Policy;			// the factory's roots: made here (Player has its own)
 	DeltaChangeTableClass *Changes;
 };
 
 // the policy UnknownSendRootClass::Initialize (0x4A40B0) gives Player: one rule set, always
-// enabled, with "*" INCLUDE (the client's classes are local to unknown_root.cpp)
+// enabled, with "*" INCLUDE (the client's classes are local to auxdata.cpp)
 class HarnessAlwaysClass : public PolicyConditionClass
 {
 public:
@@ -288,7 +288,7 @@ static void Encoder_State(Object &o)
 }
 
 // UnknownSendRootClass::Encode_Changes (0x4A4660) for a root with its policy and change table
-static LinearBuffer *Encode_Changes(UnknownRootClass *root, PolicyClass *policy, DeltaChangeTableClass *changes, unsigned int time)
+static LinearBuffer *Encode_Changes(AuxDataClass *root, PolicyClass *policy, DeltaChangeTableClass *changes, unsigned int time)
 {
 	changes->Time = time;
 	if (changes->Root->Dirty || changes->Delta->ChangeState != changes->Root->Stamp) {
@@ -302,7 +302,7 @@ static LinearBuffer *Encode_Changes(UnknownRootClass *root, PolicyClass *policy,
 
 // what the collector lists (for a message the encoder doesn't give back): run again on a copy of
 // the change table's entries as they were before the encode
-static void Print_Lists(FILE *f, UnknownRootClass *root, PolicyClass *policy, DeltaChangeTableClass *changes,
+static void Print_Lists(FILE *f, AuxDataClass *root, PolicyClass *policy, DeltaChangeTableClass *changes,
 	unsigned int time, std::vector<ChangeEntryClass> &before)
 {
 	std::vector<ChangeEntryClass> after = changes->Entries;
@@ -345,7 +345,7 @@ int main(int argc, char **argv)
 		return 2;
 	}
 	std::map<std::string, std::map<int, Object> > objects;		// per channel
-	std::map<std::string, UnknownRootClass *> players;
+	std::map<std::string, AuxDataClass *> players;
 	std::map<std::string, Tally> tallies;
 	std::map<std::string, EncodeTally> encodes;
 	int noroot = 0;
@@ -377,12 +377,12 @@ int main(int argc, char **argv)
 		}
 		int id;
 		memcpy(&id, &payload[0], 4);
-		UnknownRootClass *root = 0;
+		AuxDataClass *root = 0;
 		const char *name = 0;
 		PolicyClass *policy = 0;
 		DeltaChangeTableClass *changes = 0;
 		if (id == 0) {
-			UnknownRootClass *&p = players[chan];
+			AuxDataClass *&p = players[chan];
 			if (p == 0) {
 				p = new Tracked<DeltaPlayerClass>();
 			}

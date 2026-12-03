@@ -263,7 +263,7 @@ void DeltaChangeTableClass::Include(ChangeEntryClass *entry)
 **	Reconstruction notes
 **
 **	client.exe 0x4AB580-0x4AC250 (no assert, no __FILE__: the file name is provisional, as
-**	unknown_root.cpp; the user decides the name). The order of the functions is the client's. The
+**	auxdata.cpp; the user decides the name). The order of the functions is the client's. The
 **	entries are kept by field id in a vector (its insert 0x4ABE40 is the STL instance, its
 **	destructor's copy 0x4ABE00); the three visitors are local classes with the two Visit slots only.
 **	How a field counts as changed: Scan compares each field's ChangeState with the entry's Stamp

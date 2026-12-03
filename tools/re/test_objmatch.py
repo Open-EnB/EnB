@@ -1008,10 +1008,10 @@ class Cr7Callers(unittest.TestCase):
 
 
 class NbXcuStretch(unittest.TestCase):
-    """D246 (NB): USE_NB_XCU_STRETCH's test, xcu_in_stretch on the client's CRT table. unknown_root.obj's <string> guard
+    """D246 (NB): USE_NB_XCU_STRETCH's test, xcu_in_stretch on the client's CRT table. auxdata.obj's <string> guard
     `_$E32` took 0x4A7840 (CRT entry 60) by the range round in the full app run, where delta_money.obj's own `_$E32`
-    sits by the table round, past delta.obj's entries 50-53, with unknown_root's PermStringInit 0x4A3B80 at entry 49:
-    entry 60 lies outside unknown_root's stretch and inside delta_money's (the full run: that one credit gone, nothing
+    sits by the table round, past delta.obj's entries 50-53, with auxdata's PermStringInit 0x4A3B80 at entry 49:
+    entry 60 lies outside auxdata's stretch and inside delta_money's (the full run: that one credit gone, nothing
     else changed). Synthetic results, so no object is needed."""
     def test_stretch(self):
         img = objmatch.ClientImage(objmatch.DEFAULT_CLIENT)

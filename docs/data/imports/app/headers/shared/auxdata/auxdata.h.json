@@ -1,4 +1,4 @@
 {
  "copy": "reconstructed",
- "description": "the aux-data field lookups the client inlines in its callers (D24 helper names; __FILE__ ..\\shared/auxdata/auxdata.h, G_ASSERT 't' on the client's line 155): Unknown_Find_Field<T> (co.cpp's 0x6F58B0, 0x6F5E40, 0x6F5ED0, 0x7008B0) and Unknown_Find_Set_Field<T>"
+ "description": "AuxDataClass (the aux-data root, vtable 0xAEAB88, size 0xA0; the int at +0x9C; its name by the thunk order: ??0AuxDataClass@@QAE@HPBD@Z bucket 6310 in slot 0x40A44D's window 6310-6315, ??_G 14896 in 14889-14901, ??_E 3 in 1-7) and UnknownSendRootClass (vtable 0xAEAC40, size 0xAC, Player's and Hull's base), moved from unknown_root.h into the 118 lines the client's line 155 leaves before the lookup; the aux-data field lookups the client inlines in its callers (D24 helper names; __FILE__ ..\\shared/auxdata/auxdata.h, G_ASSERT 't' on the client's line 155): Unknown_Find_Field<T> (co.cpp's 0x6F58B0, 0x6F5E40, 0x6F5ED0, 0x7008B0) and Unknown_Find_Set_Field<T>"
 }

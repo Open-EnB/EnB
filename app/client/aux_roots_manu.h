@@ -89,7 +89,7 @@ public:
 
 // vtable 0xB01178, constructor 0x6FA6F0
 // NAME 2 d24: the client's root string "ManufacturingLab", Westwood XxxClass (D24); structure = Net-7 AuxManufacturingIndex / C# ManufacturingLabObject (C# fields = ours (same names, same order); Net-7 Construct 21 children = ours)
-class DeltaManufacturingLabClass : public UnknownRootClass
+class DeltaManufacturingLabClass : public AuxDataClass
 {
 public:
 	DeltaManufacturingLabClass(int unknown);

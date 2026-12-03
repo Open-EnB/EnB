@@ -7,11 +7,11 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 
 | Score | Meaning | Names | Of them in the old form |
 |---|---|---|---|
-| 5 | the client names it (a string, RTTI, an assert, `__FILE__`, the thunk order) | 1572 | 661 |
+| 5 | the client names it (a string, RTTI, an assert, `__FILE__`, the thunk order) | 1576 | 661 |
 | 4 | unused | 0 | 0 |
 | 3 | two models agree, and the name follows the conventions | 6323 | 0 |
-| 2 | one namer's description of what it is or does | 6778 | 3222 |
-| 1 | does not describe: a placeholder, a filler name (untagged declarations score 1 too: declcensus.py) | 18754 | 5223 |
+| 2 | one namer's description of what it is or does | 6790 | 3220 |
+| 1 | does not describe: a placeholder, a filler name (untagged declarations score 1 too: declcensus.py) | 18749 | 5218 |
 
 ## For review (score 3 and below)
 
@@ -84,7 +84,6 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `aux_player.h` | `app/client/aux_player.h:9` | provisional file name (the client's headers are not named by any string) |
 | 1 | `aux_roots.h` | `app/client/aux_roots.h:8` | provisional file name (the client's code is in co.cpp and an unattributed object) |
 | 1 | `Unknown9C` | `app/client/aux_roots.h:162` | neutral (D10): a member, not a field of the tree |
-| 1 | `UnknownRootClass` | `app/client/aux_roots.h:503` | untagged neutral name |
 | 1 | `Unknown2390` | `app/client/aux_roots.h:562` | neutral (D10): a member, not a field of the tree |
 | 1 | `Unknown2394` | `app/client/aux_roots.h:563` | neutral (D10): a member, not a field of the tree |
 | 1 | `Unknown2398` | `app/client/aux_roots.h:564` | neutral (D10): a member, not a field of the tree |
@@ -104,7 +103,6 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `UnknownB0122CEnum` | `app/client/aux_roots.h:1283` | untagged neutral name |
 | 1 | `aux_roots_all.h` | `app/client/aux_roots_all.h:9` | provisional file name (the client's headers are not named by any string) |
 | 1 | `aux_roots_decoration.h` | `app/client/aux_roots_decoration.h:6` | provisional file name (the client's headers are not named by any string) |
-| 1 | `UnknownRootClass` | `app/client/aux_roots_decoration.h:19` | untagged neutral name |
 | 1 | `unknown` | `app/client/aux_roots_decoration.h:22` | untagged neutral name |
 | 1 | `aux_roots_group.h` | `app/client/aux_roots_group.h:6` | provisional file name (the client's headers are not named by any string) |
 | 1 | `aux_roots_hull.h` | `app/client/aux_roots_hull.h:6` | provisional file name (the client's headers are not named by any string) |
@@ -114,7 +112,6 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `aux_roots_lego.h` | `app/client/aux_roots_lego.h:6` | provisional file name (the client's headers are not named by any string) |
 | 1 | `aux_roots_manu.h` | `app/client/aux_roots_manu.h:6` | provisional file name (the client's headers are not named by any string) |
 | 1 | `UnknownB0122CEnum` | `app/client/aux_roots_manu.h:26` | untagged neutral name |
-| 1 | `UnknownRootClass` | `app/client/aux_roots_manu.h:92` | untagged neutral name |
 | 1 | `unknown` | `app/client/aux_roots_manu.h:95` | untagged neutral name |
 | 1 | `UnknownB013ECEnum` | `app/client/aux_roots_manu.h:98` | untagged neutral name |
 | 1 | `UnknownB01394Enum` | `app/client/aux_roots_manu.h:99` | untagged neutral name |
@@ -1470,7 +1467,6 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown154` | `app/client/co.cpp:111` | untagged neutral name |
 | 1 | `Unknown170` | `app/client/co.cpp:112` | untagged neutral name |
 | 1 | `Unknown184` | `app/client/co.cpp:115` | untagged neutral name |
-| 1 | `Unknown_Create_Aux_Root` | `app/client/co.cpp:117` | untagged neutral name |
 | 1 | `UnknownB006B8Class` | `app/client/co.cpp:118` | untagged neutral name |
 | 1 | `UnknownB4` | `app/client/co.cpp:120` | untagged neutral name |
 | 1 | `Unknown_731FA0` | `app/client/co.cpp:120` | untagged neutral name |
@@ -1478,7 +1474,6 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown_6F4590` | `app/client/co.cpp:121` | untagged neutral name |
 | 1 | `Unknown104` | `app/client/co.cpp:124` | untagged neutral name |
 | 1 | `Unknown_732690` | `app/client/co.cpp:165` | untagged neutral name |
-| 1 | `UnknownRootClass` | `app/client/co.cpp:178` | untagged neutral name |
 | 1 | `UnknownB007A4Class` | `app/client/co.cpp:296` | untagged neutral name |
 | 1 | `Unknown_6FCB70` | `app/client/co.cpp:316` | untagged neutral name |
 | 1 | `Unknown_6F3BF0` | `app/client/co.cpp:359` | untagged neutral name |
@@ -1550,7 +1545,8 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown_Find_Set_Field` | `app/client/co.cpp:1177` | untagged neutral name |
 | 1 | `Unknown_6F58B0` | `app/client/co.cpp:1192` | untagged neutral name |
 | 1 | `Unknown_6F5F60` | `app/client/co.cpp:1201` | untagged neutral name |
-| 1 | `unknown` | `app/client/co.cpp:1215` | untagged neutral name |
+| 1 | `ClientObjectClass::Unknown_Create_Aux_Root` | `app/client/co.cpp:1215` | neutral: neutral (D10) |
+| 1 | `unknown` | `app/client/co.cpp:1215` | neutral: parameter of ClientObjectClass::Unknown_Create_Aux_Root |
 | 1 | `Unknown_Find_Inner` | `app/client/co.cpp:1448` | neutral: an invented layer over the find (D10) |
 | 1 | `Unknown_Read_Changed_2L` | `app/client/co.cpp:1451` | neutral: an invented layer, o the object (D10) |
 | 1 | `o` | `app/client/co.cpp:1451` | neutral: parameter of Unknown_Read_Changed_2L |
@@ -1626,7 +1622,6 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `UnknownRTTIClass` | `app/client/co.cpp:2648` | untagged neutral name |
 | 1 | `CoSymbolPadType` | `app/client/co.cpp:2688` | a build aid (HX1) |
 | 1 | `Unknown70E2E0Class` | `app/client/co.h:47` | untagged neutral name |
-| 1 | `UnknownRootClass` | `app/client/co.h:48` | untagged neutral name |
 | 1 | `object` | `app/client/co.h:49` | neutral |
 | 1 | `Unknown_731FA0` | `app/client/co.h:49` | untagged neutral name |
 | 1 | `unknown` | `app/client/co.h:81` | neutral |
@@ -1767,8 +1762,8 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown_7009A0` | `app/client/co.h:260` | untagged neutral name |
 | 1 | `Unknown_6FEEE0` | `app/client/co.h:262` | untagged neutral name |
 | 1 | `Unknown_6FCB70` | `app/client/co.h:264` | untagged neutral name |
-| 1 | `Unknown_Create_Aux_Root` | `app/client/co.h:265` | neutral (D10) |
-| 1 | `unknown` | `app/client/co.h:265` | neutral (D10) |
+| 1 | `Unknown_Create_Aux_Root` | `app/client/co.h:265` | neutral: neutral (D10) |
+| 1 | `unknown` | `app/client/co.h:265` | neutral: parameter of Unknown_Create_Aux_Root |
 | 1 | `Unknown_6F5140` | `app/client/co.h:266` | untagged neutral name |
 | 1 | `lego` | `app/client/co.h:267` | what eff_o.cpp's 0x6E8F80 passes |
 | 1 | `Unknown_6FED80` | `app/client/co.h:267` | untagged neutral name |
@@ -17278,6 +17273,18 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `relationship.h` | `app/packets/relationship.h:13` | neutral, what it declares (D10) |
 | 1 | `Unknown1C` | `app/shared/attrib_dir_collective.cpp:33` | untagged neutral name |
 | 1 | `Unknown1C` | `app/shared/attrib_dir_collective.h:53` | neutral placeholder (D10) |
+| 1 | `unknown` | `app/shared/auxdata/auxdata.cpp:28` | neutral: parameter of AuxDataClass::AuxDataClass |
+| 1 | `Unknown9C` | `app/shared/auxdata/auxdata.cpp:28` | untagged neutral name |
+| 1 | `Unknown98` | `app/shared/auxdata/auxdata.cpp:45` | untagged neutral name |
+| 1 | `UnknownSendRootClass::UnknownSendRootClass` | `app/shared/auxdata/auxdata.cpp:79` | neutral: the class's placeholder name |
+| 1 | `unknown` | `app/shared/auxdata/auxdata.cpp:79` | neutral: parameter of UnknownSendRootClass::UnknownSendRootClass |
+| 1 | `Unknown7C` | `app/shared/auxdata/auxdata.cpp:141` | untagged neutral name |
+| 1 | `unknown` | `app/shared/auxdata/auxdata.h:38` | neutral: parameter of AuxDataClass |
+| 1 | `Unknown9C` | `app/shared/auxdata/auxdata.h:45` | neutral: its use is not known |
+| 1 | `UnknownSendRootClass` | `app/shared/auxdata/auxdata.h:51` | neutral, after AuxDataClass; it adds the encoder's side (policy, change table) |
+| 1 | `UnknownSendRootClass` | `app/shared/auxdata/auxdata.h:55` | neutral: the class's placeholder name |
+| 1 | `unknown` | `app/shared/auxdata/auxdata.h:55` | neutral: parameter of UnknownSendRootClass |
+| 1 | `UnknownSendRootClass` | `app/shared/auxdata/auxdata.h:56` | neutral: the class's placeholder name |
 | 1 | `Unknown_Find_Field` | `app/shared/auxdata/auxdata.h:147` | neutral (D10) |
 | 1 | `d` | `app/shared/auxdata/auxdata.h:151` | neutral |
 | 1 | `UnknownRTTIClass` | `app/shared/auxdata/auxdata.h:154` | untagged neutral name |
@@ -17369,19 +17376,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown7C` | `app/shared/auxdata/unknown_changes.cpp:78` | untagged neutral name |
 | 1 | `Unknown98` | `app/shared/auxdata/unknown_changes.cpp:135` | untagged neutral name |
 | 1 | `unknown_changes.h` | `app/shared/auxdata/unknown_changes.h:4` | provisional file name, the object has no __FILE__ |
-| 1 | `unknown_root.cpp` | `app/shared/auxdata/unknown_root.cpp:3` | provisional file name: the object 0x4A3B40-0x4A4780 has no assert and no __FILE__ |
-| 1 | `UnknownRootClass` | `app/shared/auxdata/unknown_root.cpp:28` | untagged neutral name |
-| 1 | `unknown` | `app/shared/auxdata/unknown_root.cpp:28` | untagged neutral name |
-| 1 | `Unknown9C` | `app/shared/auxdata/unknown_root.cpp:28` | untagged neutral name |
-| 1 | `Unknown98` | `app/shared/auxdata/unknown_root.cpp:45` | untagged neutral name |
-| 1 | `UnknownSendRootClass` | `app/shared/auxdata/unknown_root.cpp:79` | untagged neutral name |
-| 1 | `Unknown7C` | `app/shared/auxdata/unknown_root.cpp:141` | untagged neutral name |
-| 1 | `unknown_root.h` | `app/shared/auxdata/unknown_root.h:4` | provisional file name, the object has no __FILE__ |
-| 1 | `UnknownRootClass` | `app/shared/auxdata/unknown_root.h:31` | neutral; the root of every aux-data tree (vtable 0xAEAB88). Hints: C# AuxRoot (the reference game model; a schema object, not this class), Net-7 has none (its roots derive from AuxBase directly) |
-| 1 | `unknown` | `app/shared/auxdata/unknown_root.h:35` | untagged neutral name |
-| 1 | `Unknown9C` | `app/shared/auxdata/unknown_root.h:42` | untagged neutral name |
-| 1 | `UnknownSendRootClass` | `app/shared/auxdata/unknown_root.h:48` | neutral, after UnknownRootClass; it adds the encoder's side (policy, change table) |
-| 1 | `unknown_root_time.h` | `app/shared/auxdata/unknown_root_time.h:5` | provisional, unknown_root.cpp's stem and the clock it declares |
+| 1 | `unknown_root_time.h` | `app/shared/auxdata/unknown_root_time.h:5` | provisional, auxdata.cpp's stem and the clock it declares |
 | 1 | `Unknown0C` | `app/shared/avatar_desc.cpp:51` | untagged neutral name |
 | 1 | `Unknown_00` | `app/shared/avatar_desc.cpp:301` | untagged neutral name |
 | 1 | `Unknown_4BE9D0` | `app/shared/avatar_desc.cpp:776` | untagged neutral name |
@@ -19325,6 +19320,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `Old` | `app/client/client_object_events.h:19` | what it holds |
 | 2 | `New` | `app/client/client_object_events.h:20` | what it holds |
 | 2 | `co.cpp` | `app/client/co.cpp:841` | the class id the handlers test |
+| 2 | `type` | `app/client/co.cpp:1215` | builder: parameter of ClientObjectClass::Unknown_Create_Aux_Root |
 | 2 | `root` | `app/client/co.cpp:1448` | builder: parameter of Unknown_Find_Inner |
 | 2 | `name` | `app/client/co.cpp:1448` | builder: parameter of Unknown_Find_Inner |
 | 2 | `name` | `app/client/co.cpp:1451` | builder: parameter of Unknown_Read_Changed_2L |
@@ -19396,6 +19392,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `model` | `app/client/co.h:263` | what CREATE passes |
 | 2 | `base_asset` | `app/client/co.h:263` | what CREATE passes |
 | 2 | `scale` | `app/client/co.h:263` | what CREATE passes |
+| 2 | `type` | `app/client/co.h:265` | builder: parameter of Unknown_Create_Aux_Root |
 | 2 | `base_asset` | `app/client/co.h:266` | what CREATE passes |
 | 2 | `client` | `app/client/co.h:266` | what CREATE passes |
 | 2 | `scale` | `app/client/co.h:266` | what CREATE passes |
@@ -24172,6 +24169,21 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `Link` | `app/shared/attrib_dir_collective.h:146` | what it does |
 | 2 | `Detach_Owned_Mods` | `app/shared/attrib_dir_collective.h:147` | what it does |
 | 2 | `Dir` | `app/shared/attrib_dir_collective.h:151` | what it holds |
+| 2 | `auxdata.cpp` | `app/shared/auxdata/auxdata.cpp:3` | d24: source name assumed from the client's auxdata.h and its class; the object 0x4A3B40-0x4A4780 has no assert and no __FILE__; AuxDataClass by the thunk order (binary.md 5.11: ??0AuxDataClass@@QAE@HPBD@Z bucket 6310 in slot 0x40A44D's window 6310-6315, ??_G 14896 in 14889-14901, ??_E 3 in 1-7), the file by the class and by its place right before bitset.cpp, the first of shared/auxdata's objects in the link |
+| 2 | `name` | `app/shared/auxdata/auxdata.cpp:28` | builder: parameter of AuxDataClass::AuxDataClass |
+| 2 | `AuxDataClass::Encode` | `app/shared/auxdata/auxdata.cpp:36` | builder |
+| 2 | `policy` | `app/shared/auxdata/auxdata.cpp:36` | builder: parameter of AuxDataClass::Encode |
+| 2 | `changes` | `app/shared/auxdata/auxdata.cpp:36` | builder: parameter of AuxDataClass::Encode |
+| 2 | `PolicyConditionalSetClass` | `app/shared/auxdata/auxdata.cpp:97` | describes what it does |
+| 2 | `name` | `app/shared/auxdata/auxdata.h:38` | builder: parameter of AuxDataClass |
+| 2 | `Encode` | `app/shared/auxdata/auxdata.h:43` | builder: describes what it does |
+| 2 | `policy` | `app/shared/auxdata/auxdata.h:43` | builder: parameter of Encode |
+| 2 | `changes` | `app/shared/auxdata/auxdata.h:43` | builder: parameter of Encode |
+| 2 | `name` | `app/shared/auxdata/auxdata.h:55` | builder: parameter of UnknownSendRootClass |
+| 2 | `Initialize` | `app/shared/auxdata/auxdata.h:57` | d24: override of the NAME 5 virtual |
+| 2 | `Encode_Changes` | `app/shared/auxdata/auxdata.h:60` | builder: describes what it does |
+| 2 | `time` | `app/shared/auxdata/auxdata.h:60` | builder: parameter of Encode_Changes |
+| 2 | `Changes` | `app/shared/auxdata/auxdata.h:64` | describes what it does |
 | 2 | `root` | `app/shared/auxdata/auxdata.h:171` | builder: parameter of Unknown_Find_Changed_Field_By_Name |
 | 2 | `name` | `app/shared/auxdata/auxdata.h:171` | builder: parameter of Unknown_Find_Changed_Field_By_Name |
 | 2 | `root` | `app/shared/auxdata/auxdata.h:184` | builder: parameter of Unknown_Find_Field_By_String |
@@ -24486,11 +24498,6 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `Root` | `app/shared/auxdata/unknown_changes.h:82` | describes what it does |
 | 2 | `Time` | `app/shared/auxdata/unknown_changes.h:83` | describes what it does |
 | 2 | `Delta` | `app/shared/auxdata/unknown_changes.h:84` | describes what it does |
-| 2 | `PolicyConditionalSetClass` | `app/shared/auxdata/unknown_root.cpp:97` | describes what it does |
-| 2 | `Encode` | `app/shared/auxdata/unknown_root.h:40` | describes what it does |
-| 2 | `Initialize` | `app/shared/auxdata/unknown_root.h:54` | d24: override of the NAME 5 virtual |
-| 2 | `Encode_Changes` | `app/shared/auxdata/unknown_root.h:57` | describes what it does |
-| 2 | `Changes` | `app/shared/auxdata/unknown_root.h:61` | describes what it does |
 | 2 | `AvatarDescriptionClass::AvatarDefinitions` | `app/shared/avatar_desc.cpp:18` | avatardef.ini (initialiser 0x4BE970, before the constructors; atexit 0x4BE9A0 guarded: a static member) |
 | 2 | `AvatarRaceNames` | `app/shared/avatar_desc.cpp:414` | what it holds |
 | 2 | `AvatarProfessionNames` | `app/shared/avatar_desc.cpp:415` | what it holds |
@@ -30960,6 +30967,12 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 3 | `Function` | `app/shared/attrib_dir_collective.h:116` | agree qwen+sonnet: what it holds |
 | 3 | `Member` | `app/shared/attrib_dir_collective.h:126` | agree qwen+sonnet: what it holds |
 | 3 | `Callback` | `app/shared/attrib_dir_collective.h:134` | agree qwen+sonnet: what it holds |
+| 3 | `AlwaysTrueConditionClass` | `app/shared/auxdata/auxdata.cpp:85` | agree qwen+sonnet; was PolicyAlwaysClass: describes what it does |
+| 3 | `Create_Always_True_Condition` | `app/shared/auxdata/auxdata.cpp:94` | agree qwen+sonnet; was New_Always: describes what it does |
+| 3 | `Condition` | `app/shared/auxdata/auxdata.cpp:103` | agree qwen+sonnet: describes what it does |
+| 3 | `IncludeAllRuleSetClass` | `app/shared/auxdata/auxdata.cpp:107` | agree qwen+sonnet; was PolicyIncludeAllClass: describes what it does |
+| 3 | `Policy` | `app/shared/auxdata/auxdata.h:62` | agree qwen+sonnet: describes what it does |
+| 3 | `PolicyState` | `app/shared/auxdata/auxdata.h:63` | agree qwen+sonnet; was UnknownA4 |
 | 3 | `Clear` | `app/shared/auxdata/bitset.h:34` | agree qwen+sonnet: describes what it does |
 | 3 | `Is_Any_Set` | `app/shared/auxdata/bitset.h:36` | agree qwen+sonnet: describes what it does |
 | 3 | `Is_None_Set` | `app/shared/auxdata/bitset.h:37` | agree qwen+sonnet: Is_Any_Set's inverse |
@@ -31071,12 +31084,6 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 3 | `Clear_Sent` | `app/shared/auxdata/unknown_changes.h:74` | agree qwen+sonnet; was Set_Unsent: describes what it does |
 | 3 | `Clear_Sent` | `app/shared/auxdata/unknown_changes.h:75` | agree qwen+sonnet; was Set_Unsent: describes what it does |
 | 3 | `Entries` | `app/shared/auxdata/unknown_changes.h:81` | agree qwen+sonnet: describes what it does |
-| 3 | `AlwaysTrueConditionClass` | `app/shared/auxdata/unknown_root.cpp:85` | agree qwen+sonnet; was PolicyAlwaysClass: describes what it does |
-| 3 | `Create_Always_True_Condition` | `app/shared/auxdata/unknown_root.cpp:94` | agree qwen+sonnet; was New_Always: describes what it does |
-| 3 | `Condition` | `app/shared/auxdata/unknown_root.cpp:103` | agree qwen+sonnet: describes what it does |
-| 3 | `IncludeAllRuleSetClass` | `app/shared/auxdata/unknown_root.cpp:107` | agree qwen+sonnet; was PolicyIncludeAllClass: describes what it does |
-| 3 | `Policy` | `app/shared/auxdata/unknown_root.h:59` | agree qwen+sonnet: describes what it does |
-| 3 | `PolicyState` | `app/shared/auxdata/unknown_root.h:60` | agree qwen+sonnet; was UnknownA4 |
 | 3 | `GenderNames` | `app/shared/avatar_desc.cpp:413` | agree qwen+sonnet; was AvatarGenderNames: what it holds |
 | 3 | `AvatarSpecialNames` | `app/shared/avatar_desc.cpp:416` | agree qwen+sonnet; was AvatarOtherNames: what it holds |
 | 3 | `profession` | `app/shared/avatar_desc.h:34` | agree qwen+sonnet; was unknown, unknown2: neutral (D10) |
@@ -31886,7 +31893,7 @@ The thunk order: retail's decorated name hashes into its slot of LINK's thunk ta
 | rtti | 2 |
 | string | 99 |
 | thunk | 25 |
-| thunk A | 305 |
+| thunk A | 309 |
 | thunk B | 4 |
 | thunk C | 29 |
 | thunk confirmed | 201 |

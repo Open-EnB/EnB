@@ -4179,9 +4179,9 @@ USE_SG_XCU_OPEN_END = True
 # D246 (NB, run 2026-11-18): the range round (a tie inside the object's range) places an initialiser the object's
 # .CRT$XCU lists only at a CRT table entry inside the object's stretch: no entry from the object's own table-placed
 # initialisers to it (both ends included) is another object's table-placed initialiser. Only <string>'s plain guard
-# (_string_guard), the kind measured: unknown_root.obj's guard `_$E32` took 0x4A7840 (CRT entry 60) by the range round
+# (_string_guard), the kind measured: auxdata.obj's guard `_$E32` took 0x4A7840 (CRT entry 60) by the range round
 # beside delta_money.obj's own `_$E32` placed there by the table (the claim is by symbol name, and `_$E` names are per
-# translation unit), past delta.obj's entries 50-53, with unknown_root's own PermStringInit at entry 49
+# translation unit), past delta.obj's entries 50-53, with auxdata's own PermStringInit at entry 49
 USE_NB_XCU_STRETCH = True
 USE_XCU_POSITION = True     # D242 P-C1-2: the `_$E` initialisers credited by their CRT table position
 USE_XCU_SUBRUN = True       # C15 (2026-11-16): the unique consecutive sub-run fitting every initialiser
