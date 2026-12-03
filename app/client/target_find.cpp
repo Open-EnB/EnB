@@ -7,7 +7,7 @@
 #include "radar_data.h"
 #include "..\shared\g_assert.h"
 #include "..\shared\auxdata\auxdata.h"
-#include "aux_group_player.h"
+#include "aux_group.h"
 #include <algorithm>
 #include "..\shared\auth_product.h"
 #include "distance_calc_client.h"	// 0x7E6060 / 0x7E6130
@@ -180,7 +180,7 @@ ClientObjectClass *TargetFindClass::Select_Group_Member(unsigned idx)
 
 	FAIL_IF(idx >= MAX_VISIBLE_GROUP_MEMBERS) return(NULL);
 	AuxDataName name("GroupInfo");
-	DeltaGroupContainer *group = (DeltaGroupContainer *)Unknown_Find_Set_Field<DeltaContainer>(Client->AuxData, name);	// NAME 2 builder: the set GroupInfo field
+	DeltaGroupContainer *group = (DeltaGroupContainer *)Unknown_Find_Set_Field<DeltaContainer>((DeltaContainer *)Client->AuxData, name);	// NAME 2 builder: the set GroupInfo field
 	if (group) {
 		int id = ((DeltaGroupMember *)group->Members.Children[idx])->GameID.Value;
 		if (id) {

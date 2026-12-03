@@ -598,7 +598,7 @@ void StarbaseInterface::Unknown_641B70()
 #include "postate.h"
 #include "coltest.h"
 #include "random.h"
-#include "aux_group_player.h"
+#include "aux_group.h"
 #include "..\shared\auxdata\auxdata.h"
 #include "..\main\unknown_4441e0.h"	// TheRandom 0xBDBB84, The_Camera_Random 0xBDB1C0
 // The docking sounds by the starbase's column +0x18 (0xB8A8B0: 0x6415B0)
@@ -3113,7 +3113,7 @@ void StarbaseInterface::Unknown_641C00()
 bool StarbaseInterface::Unknown_641EB0(UIStarbaseUnknownCCClass *savatar)
 {
 	if (savatar && Client->As_Space_Client()->Is_In_Group()) {
-		DeltaContainer *aux_data = Client->As_Space_Client()->AuxData;	// NAME 1 neutral: restates the type
+		DeltaContainer *aux_data = (DeltaContainer *)Client->As_Space_Client()->AuxData;	// NAME 1 neutral: restates the type
 		if (aux_data) {
 			AuxDataName name("GroupInfo");
 			DeltaGroupContainer *group = (DeltaGroupContainer *)Unknown_Find_Set_Field<DeltaContainer>(aux_data, name);	// NAME 2 builder: the set GroupInfo field

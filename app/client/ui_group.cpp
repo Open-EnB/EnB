@@ -9,7 +9,7 @@
 #include "rendobj.h"
 #include "control_keys_manager.h"
 #include "..\shared\auxdata\auxdata.h"
-#include "aux_group_player.h"				// (after auxdata.h: its Type_Name(int) for kv_pair.h, C2665 without)
+#include "aux_group.h"				// (after auxdata.h: its Type_Name(int) for kv_pair.h, C2665 without)
 #include "..\shared\g_assert.h"
 #include "..\..\wwlib\nstrdup.h"
 #include "..\packets\pkcta_request.h"
@@ -227,7 +227,7 @@ void UIGroupUnknownE8Class::Unknown_592BB0()
 void UIGroupUnknownE8Class::Build_Formation_Model()
 {
 	Unknown_592BB0();
-	DeltaContainer *aux = ((Owner->Client)->As_Space_Client())->AuxData;	// NAME 2 builder: holds ((Owner->Client)->As_Space_Client())->AuxData
+	DeltaContainer *aux = (DeltaContainer *)((Owner->Client)->As_Space_Client())->AuxData;	// NAME 2 builder: holds ((Owner->Client)->As_Space_Client())->AuxData
 
 	if (!aux) {
 		FormationModel = Create_NEW(WW3DAssetManager::Get_Instance()->Create_Render_Obj("tsi03a_form0"));
@@ -1261,7 +1261,7 @@ void GroupInterface::Unknown_596770(bool arg)
 	SpaceClientClass *sclient = client->As_Space_Client();	// NAME 2 builder: the space client (As_Space_Client)
 
 	FAIL_IF(!sclient) return;
-	DeltaContainer *aux = sclient->AuxData;
+	DeltaContainer *aux = (DeltaContainer *)sclient->AuxData;
 
 	FAIL_IF(!aux) return;
 	DeltaGroupContainer *group;  // NAME 2 builder
@@ -1607,7 +1607,7 @@ void GroupInterface::Emit_Group_Event(unsigned int id, bool value)
 bool GroupInterface::Unknown_5979A0()
 {
 	SpaceClientClass *sclient = Client->As_Space_Client();	// NAME 2 builder: the space client (As_Space_Client)
-	DeltaContainer *aux = sclient->AuxData;
+	DeltaContainer *aux = (DeltaContainer *)sclient->AuxData;
 	if (aux) {
 		DeltaGroupContainer *group = Unknown_Find_Set_Field<DeltaGroupContainer>(aux, "GroupInfo");	// NAME 2 builder: the set GroupInfo field
 		if (group) {
@@ -1625,7 +1625,7 @@ bool GroupInterface::Unknown_5979A0()
 bool GroupInterface::Unknown_597A60()
 {
 	SpaceClientClass *sclient = Client->As_Space_Client();	// NAME 2 builder: the space client (As_Space_Client)
-	DeltaContainer *aux = sclient->AuxData;
+	DeltaContainer *aux = (DeltaContainer *)sclient->AuxData;
 	if (aux) {
 		DeltaGroupContainer *group = Unknown_Find_Set_Field<DeltaGroupContainer>(aux, "GroupInfo");	// NAME 2 builder: the set GroupInfo field
 		if (group) {
@@ -1766,7 +1766,7 @@ void GroupInterface::Set_Formation_Buttons_Visible(bool value)
 	if (sclient->Is_Group_Leader()) {
 		FormationButtons[3]->Enable(false);
 		FormationButtons[4]->Enable(false);
-		DeltaContainer *aux = Client->As_Space_Client()->AuxData;	// NAME 2 builder: the space client's AuxData
+		DeltaContainer *aux = (DeltaContainer *)Client->As_Space_Client()->AuxData;	// NAME 2 builder: the space client's AuxData
 		if (aux) {
 			DeltaGroupContainer *group = Unknown_Group_FieldA<DeltaGroupContainer>(aux, "GroupInfo");  // NAME 2 builder
 			if (group && group->Formation.Value) return;
@@ -1778,17 +1778,17 @@ void GroupInterface::Set_Formation_Buttons_Visible(bool value)
 	FormationButtons[6]->Enable(false);
 	FormationButtons[8]->Enable(false);
 	FormationButtons[7]->Enable(false);
-	DeltaContainer *aux = Client->As_Space_Client()->AuxData;	// NAME 2 builder: the space client's AuxData
+	DeltaContainer *aux = (DeltaContainer *)Client->As_Space_Client()->AuxData;	// NAME 2 builder: the space client's AuxData
 	DeltaGroupContainer *group;  // NAME 2 builder
 	if (!aux || !(group = Unknown_Group_FieldA<DeltaGroupContainer>(aux, "GroupInfo")) || !group->Formation.Value) {
 		FormationButtons[4]->Enable(false);
 	}
-	aux = Client->As_Space_Client()->AuxData;
+	aux = (DeltaContainer *)Client->As_Space_Client()->AuxData;
 	if (aux) {
 		DeltaGroupContainer *info = Unknown_Group_FieldB<DeltaGroupContainer>(aux, "GroupInfo");  // NAME 2 builder
 		if (info && info->Formation.Value) goto set;
 	}
-	aux = Client->As_Space_Client()->AuxData;
+	aux = (DeltaContainer *)Client->As_Space_Client()->AuxData;
 	if (aux) {
 		DeltaGroupContainer *named = Unknown_Group_FieldC<DeltaGroupContainer>(aux, "GroupInfo");  // NAME 2 builder
 		if (named) {
@@ -1870,7 +1870,7 @@ void GroupInterface::Update_Formation_Display()
 			FormationButtons[0]->Set_Render_Obj(Unknown0E8->Get_Formation_Model().Peek());
 		}
 		SpaceClientClass *sclient = Client->As_Space_Client();	// NAME 2 builder: the space client (As_Space_Client)
-		DeltaContainer *aux = sclient->AuxData;
+		DeltaContainer *aux = (DeltaContainer *)sclient->AuxData;
 		if (aux) {
 			DeltaGroupContainer *group = Unknown_Find_Set_Field<DeltaGroupContainer>(aux, "GroupInfo");	// NAME 2 builder: the GroupInfo field (set)
 			if (group) {
