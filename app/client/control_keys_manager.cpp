@@ -372,7 +372,7 @@ bool ControlKeysManager::_Does_Key_Exist(const std::string &key_name)
 
 
 
-// NOT EXACT 0x71B1F0: inline budget, 25 rows: the client calls the first First_Valid 0x71BCC0 out of line and inlines the last KeyMappingStruct() temporary's array constructor, ours the reverse; frame 0x3e0 for 0x3dc (attempts.csv)
+// NOT EXACT 0x71B1F0: inline budget, 5 rows: the client calls the first First_Valid 0x71BCC0 (the section line's) out of line, ours inlines it; every other inline decision and the frame 0x3dc are the client's (attempts.csv)
 void ControlKeysManager::Load_Key_Definitions()
 {
 	FAIL_IF(_NumKeyDefs) return;
@@ -387,13 +387,13 @@ void ControlKeysManager::Load_Key_Definitions()
 
 	INIClass ini("control_keys.ini");
 	List<INISection *> &list = ini.Get_Section_List();
-	INISection *section = list.First_Valid();
-	int count = ini.Get_Section_List().Get_Valid_Count(); _DefaultPSW.size();	// a dead read (D272; the count sweep, 2026-11-19: one is enough): it spends VC6's inline budget, so the last two contexts[] pair constructors 0x71ED90 and Get_Valid_Count's First_Valid 0x71BCC0 stay out of line
+	INISection *next_section = list.First_Valid();	// NAME 2 builder
+	int count = list.Get_Valid_Count();		// through the same reference: the client keeps the list in esi across both First_Valid calls  // NAME 2 builder
 	_DefaultPSW.resize(count);
 	_DefaultSIM.resize(count);
 
-	INISection *next_section;
-	for (; section; section = next_section) {
+	while (next_section) {
+		INISection *section = next_section;	// NAME 2 builder
 
 
 
@@ -431,9 +431,9 @@ void ControlKeysManager::Load_Key_Definitions()
 		char key_str[256];
 		ini.Get_String(section_name, "KEY", "", key_str, sizeof(key_str));
 		std::auto_ptr<ControlKeyDefStruct> def_ptr(new ControlKeyDefStruct(section_name, text_str, key_str, context, _NumKeyDefs));
-		ControlKeyDefStruct *def = def_ptr.get();
-		_KeyDefinitions[def->Name] = def_ptr;
-		KeyMappingStruct &psw = _DefaultPSW[_NumKeyDefs]; KeyMappingStruct &sim = _DefaultSIM[_NumKeyDefs]; psw.DefPtr = sim.DefPtr = def;
+		_KeyDefinitions[def_ptr->Name] = def_ptr;
+		KeyMappingStruct &psw = _DefaultPSW[_NumKeyDefs]; KeyMappingStruct &sim = _DefaultSIM[_NumKeyDefs];	// NAME 2 builder [psw, sim]
+		sim.DefPtr = def_ptr.get(); psw.DefPtr = def_ptr.get();
 		if (!key_str[0]) {
 			psw.Keys[0] = Unknown_42A1A0(ini, section_name, "PSW_1");
 			psw.Keys[1] = Unknown_42A1A0(ini, section_name, "PSW_2");
