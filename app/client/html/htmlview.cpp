@@ -198,7 +198,7 @@ void HTMLViewer::Layout(void)
 	}
 }
 
-static inline bool Has_Graph(char *str)
+static inline bool Has_Graph(char *str)	// device (D302): inline-helper, holds 0x7759E0  // NAME 2 builder [str 2]: true when str has a printable character (isgraph)
 {
 	int len = strlen(str);
 	for (int i = 0; i < len; i++) {
@@ -1681,11 +1681,11 @@ void HTMLViewer::Draw_Line_32(int x1, int y1, int x2, int y2, int clipx, int cli
 }
 
 
-#pragma auto_inline(off)
+#pragma auto_inline(off)	// device (D302): auto-inline, holds 0x7777C0
 void HTMLViewer::Draw_Line_24(int, int, int, int, int, int, int, int, int, int)
 {
 }
-#pragma auto_inline(on)
+#pragma auto_inline(on)	// device (D302): auto-inline, holds 0x7777C0
 
 
 static unsigned int Alpha16;  // NAME 3 agree qwen+sonnet: 0xC4153C, the 16-bit (555) blend's alpha & 0xFF
@@ -1783,7 +1783,7 @@ void HTMLViewer::Draw_Line_16(int x1, int y1, int x2, int y2, int clipx, int cli
 
 
 
-// A tag attribute's value from offset on: quoted ("...") or up to the next delimiter; the offset after it, or -1.
+// 0x7784D0: a tag attribute's value from offset on: quoted ("...") or up to the next delimiter; the offset after it, or -1.
 static int Get_Value(int offset, Wstring &tag, Wstring &value)
 {
 	char *cptr = tag.get() + offset;

@@ -1,0 +1,5 @@
+HYPOTHESIS = 'D302: the removed dead read put back, to measure its effect on the not-exact function'
+FILE = 'app/client/ui_faction.cpp'
+SYMBOL = ''
+ADDRESS = 0x58dc20
+FORMS = {'with_device': [('\t\tSlider->Set_Value((float)UnknownC0, false);\n\t}\n\n}\n', '\t\tSlider->Set_Value((float)UnknownC0, false);\n\t}\n\treputation->Faction.Children.size(); reputation->Faction.Children.size();\n}\n')]}

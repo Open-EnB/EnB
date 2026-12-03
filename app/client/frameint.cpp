@@ -190,8 +190,8 @@ void FrameInterfaceClass::Deactivate()
 
 
 
-
-static inline void Frame_Memory_Line(StringClass &text, int i, unsigned memory) { StringClass line; line.Format("%s : %2.2fMb\n", WWMemoryLogClass::Get_Category_Name(i), (float)memory / (1024.0f * 1024.0f)); text += line; } static inline void Frame_Display_Memory_Line(StringClass &text, int i, unsigned memory) { Frame_Memory_Line(text, i, memory); } static inline void Frame_FPS_Line(StringClass &text, StringClass &line, float rate) { line.Format("FPS = %4.0f\n", rate); text += line; } static inline void Frame_Video_Line(StringClass &text, StringClass &line) { line.Format("%d bytes free (AGP + Video)\n", DX8Wrapper::Get_Free_Texture_RAM()); text += line; text.Is_Empty(); }
+static inline void Frame_Memory_Line(StringClass &text, int i, unsigned memory) { StringClass line; line.Format("%s : %2.2fMb\n", WWMemoryLogClass::Get_Category_Name(i), (float)memory / (1024.0f * 1024.0f)); text += line; }	// device (D302): inline-layer, holds 0x53F1C0 0x510BE0 (with the layer below; the loop's StringClass(int, bool) and += out of line)	// NAME 2 builder [text 2, i 2, memory 2, line 2]: one memory category's line (name and megabytes) appended to the text
+static inline void Frame_Display_Memory_Line(StringClass &text, int i, unsigned memory) { Frame_Memory_Line(text, i, memory); }	// device (D302): inline-layer, holds 0x53F1C0 (one layer only: the loop's StringClass(int, bool) inlined)	// NAME 2 builder [text 2, i 2, memory 2]: the loop's call of the category line
 // slot +0x60's file-static layers above (the notes)
 // 0x53EB00 NOT EXACT (D64): not byte-exact (attempts.py show 0x53EB00)
 void FrameInterfaceClass::Unknown_60()
@@ -259,9 +259,9 @@ void FrameInterfaceClass::Unknown_60()
 	if (((SpaceClientClass *)Client)->Unknown14EC == 1) {
 		StringClass line(255, true);
 		StringClass text(1024, true);
-		Frame_FPS_Line(text, line, FrameRate);
+		line.Format("FPS = %4.0f\n", FrameRate); text += line;
 
-		Frame_Video_Line(text, line);
+		line.Format("%d bytes free (AGP + Video)\n", DX8Wrapper::Get_Free_Texture_RAM()); text += line;
 
 		((SpaceClientClass *)Client)->Text->Draw_Text(text);
 	}
@@ -312,9 +312,9 @@ bool FrameInterfaceClass::Process_Input(int key)
 **	The client's display mode (SpaceClientClass +0x14EC) picks what slot +0x60 draws with the client's text (+0x13C4): 4 the
 **	memory statistics, 1 the frame rate and the free texture memory.
 **	Slot +0x60's layers (B8, 2026-11-28): the category line (StringClass line, Format, +=) in Frame_Memory_Line under a
-**	one-line Frame_Display_Memory_Line, the two FPS lines in Frame_FPS_Line / Frame_Video_Line, the latter with a dead
-**	text.Is_Empty() after its += (D272): the client calls StringClass(int, bool) and += out of line only in the loop and
-**	Store_Length out of line only in the second FPS +=, the nested cuts these layers give. The reciprocal is a named float
+**	one-line Frame_Display_Memory_Line (devices, D302: with the line written out or one layer the loop's StringClass(int, bool)
+**	0x53F1C0 and += 0x510BE0 calls are inlined); the client calls StringClass(int, bool) and += out of line only in the loop and
+**	Store_Length out of line only in the second FPS += (the FPS lines written out, D20 2026-12-03). The reciprocal is a named float
 **	local (the client computes it before loading FrameRate). The include order (texture.h after the dx8 headers,
 **	fastallocator.h before wwmemlog.h) sets the two texture differences' call order (right operand first), as in
 **	sbaseview.cpp 0x6A1180 (B30); measured through verify's compile path, trybatch's overlay breaks the tie the other way.

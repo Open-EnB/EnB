@@ -469,7 +469,7 @@ typedef SignalBaseClass::MemberCallback<GadgetClass, AvatarCreationInterface, vo
 
 static int UIAvatrEnvMaps[3] = { 100003, 100004, 100002 };	// 0xB7B128: the environment maps' base asset by race  // NAME 1: neutral (D10)
 
-// Nine dead Peek_Model() after the second palette site and two after the mp3 (D272) send both palette models' ~RefCountPtr out as
+// The tutorial lines through Get_Instance() and two dead Peek_Model() after the second palette site (D272) send both palette models' ~RefCountPtr out as
 // 0x5543C0 / 0x554478; the +0x1BC pair's inline constructor holds the AvatarDescriptionClass this / EH state after +0x1C0 as the client
 // 0x553AF0
 AvatarCreationInterface::AvatarCreationInterface(UIViewClass *view, LayerClass *layer, bool keep) :
@@ -586,7 +586,7 @@ AvatarCreationInterface::AvatarCreationInterface(UIViewClass *view, LayerClass *
 	if (!keep && !back) {
 		Unknown_Set_Palette("fa_skin_color.tga");
 		Unknown_557950(2, 1, 0);
-		Unknown_Set_Palette("fa_avatar_color.tga"); Unknown08C->Peek_Model(); Unknown08C->Peek_Model(); Unknown08C->Peek_Model(); Unknown08C->Peek_Model(); Unknown08C->Peek_Model(); Unknown08C->Peek_Model(); Unknown08C->Peek_Model(); Unknown08C->Peek_Model(); Unknown08C->Peek_Model();
+		Unknown_Set_Palette("fa_avatar_color.tga"); Unknown08C->Peek_Model(); Unknown08C->Peek_Model();	// device (D302): dead-read x2, holds 0x553AF0
 		Unknown_557950(0, 1, 0);
 		Unknown_557950(1, 1, 0);
 		Unknown_557950(3, 1, 0);
@@ -607,9 +607,9 @@ AvatarCreationInterface::AvatarCreationInterface(UIViewClass *view, LayerClass *
 	Update_Gender_Text();
 	Unknown_556B20(0);
 	Unknown08C->Stop_Speech();
-	if (!TutorialManagerClass::TheTutorialManager->Is_Completed("AvatarCreationIntro")) {
-		Unknown08C->Queue_Speech("1492_00_347se.mp3"); Unknown08C->Peek_Model(); Unknown08C->Peek_Model();
-		TutorialManagerClass::TheTutorialManager->Set_Completed("AvatarCreationIntro");
+	if (!TutorialManagerClass::Get_Instance()->Is_Completed("AvatarCreationIntro")) {
+		Unknown08C->Queue_Speech("1492_00_347se.mp3");
+		TutorialManagerClass::Get_Instance()->Set_Completed("AvatarCreationIntro");
 	}
 	void (AvatarCreationInterface::*function)(FlashingGadgetEvent *, GadgetClass *) = &AvatarCreationInterface::Unknown_55C280;
 	SignalMap *notifier = &GadgetClass::Get_Signal_Map();
@@ -1005,8 +1005,8 @@ void AvatarCreationInterface::Unknown_556B20(int tab)
 			Unknown094->Set_Near_View(false);
 			Unknown094->Unknown_88();
 			Unknown094->Unknown_8C();
-			{ AvatarClass *avatar = (AvatarClass *)Unknown094->Peek_Model(); avatar->IsHeadMode = false;
-			avatar->Unknown214 = true; }
+			{ AvatarClass *avatar = (AvatarClass *)Unknown094->Peek_Model(); avatar->Set_Head_Mode(false);	// NAME 2 builder
+			}
 			break;
 		case 1:
 			Unknown_556630(0, false);
@@ -1020,8 +1020,8 @@ void AvatarCreationInterface::Unknown_556B20(int tab)
 			Unknown094->Set_Near_View(true);
 			Unknown094->Unknown_88();
 			Unknown094->Unknown_8C();
-			{ AvatarClass *avatar = (AvatarClass *)Unknown094->Peek_Model(); avatar->IsHeadMode = true;
-			avatar->Unknown214 = true; }
+			{ AvatarClass *avatar = (AvatarClass *)Unknown094->Peek_Model(); avatar->Set_Head_Mode(true);	// NAME 2 builder
+			}
 			break;
 		case 2:
 			Unknown_556630(0, false);
@@ -1034,8 +1034,8 @@ void AvatarCreationInterface::Unknown_556B20(int tab)
 			Unknown094->Set_Near_View(false);
 			Unknown094->Unknown_88();
 			Unknown094->Unknown_8C();
-			{ AvatarClass *avatar = (AvatarClass *)Unknown094->Peek_Model(); avatar->IsHeadMode = false;
-			avatar->Unknown214 = true; } frame.Peek(); frame.Peek(); frame.Peek(); frame.Peek(); frame.Peek(); frame.Peek();	// dead Peek()s (D130; not the client's): they spend VC6's inline budget, so the palette helper's copies call their ~RefCountPtr out of line (5 too few)
+			{ AvatarClass *avatar = (AvatarClass *)Unknown094->Peek_Model(); avatar->Set_Head_Mode(false);	// NAME 2 builder
+			} frame.Peek();	// device (D302): dead-read x1, holds 0x556B20; a dead Peek() (D130; not the client's): it spends VC6's inline budget, so the palette helper's copies call their ~RefCountPtr out of line (six before the head-mode setter took the flag)
 			break;
 	}
 }
@@ -1302,7 +1302,7 @@ void AvatarCreationInterface::Unknown_55B540(int zoom)
 	Unknown_55A550(1, 0, 0, 0);
 }
 
-static inline RefCountPtr<RenderObjClass> Unknown_55BAC0_Model(RenderObjClass *robj) { robj->Num_Refs(); robj->Num_Refs(); return(Unknown_497300(robj)); }	// NAME 1: neutral (D10). 0x55BAC0's inline layer over 0x497300; the two dead Num_Refs() reads are a budget device (D272, provisional: not known to be the client's): with them the third temporary's and the model's ~RefCountPtr stay out of line as the client's (0x40E2D2), with one or none the third temporary's is inline (attempts.py show 0x55BAC0)
+static inline RefCountPtr<RenderObjClass> Unknown_55BAC0_Model(RenderObjClass *robj) { robj->Num_Refs(); robj->Num_Refs(); return(Unknown_497300(robj)); }	// NAME 1 neutral [robj 2]: (D10). device (D302): dead-read x2 (inline layer), holds 0x55BAC0; 0x55BAC0's inline layer over 0x497300; the two dead Num_Refs() reads are a budget device (D272, provisional: not known to be the client's): with them the third temporary's and the model's ~RefCountPtr stay out of line as the client's (0x40E2D2), with one or none the third temporary's is inline (attempts.py show 0x55BAC0)
 // 0x55BAC0 (each model through gd_robj.h's Peek_Render_Obj() and the layer above; every block the same if / else of two Rotate_Y calls, as ui_avatar_cust.cpp's 0x550A10)
 void AvatarCreationInterface::Unknown_55BAC0()
 {
@@ -1346,7 +1346,7 @@ void AvatarCreationInterface::Unknown_55BAC0()
 		Unknown124[14]->Update_Flash_Transform();
 	}
 }
-static inline RefCountPtr<RenderObjClass> Unknown_Palette_Model(RenderObjClass *robj) { return(Unknown_497300(robj)); }	// NAME 1: neutral (D10). Set_Palette's inline layer over 0x497300, no dead reads: with it 0x557290's four inlined palettes call the palette's and the model's ~RefCountPtr 0x4740B0 out of line as the client (B36); likely a header inline over 0x497300 (0x55BAC0's layer above is the same with two budget reads, which the palette sites do not take)
+static inline RefCountPtr<RenderObjClass> Unknown_Palette_Model(RenderObjClass *robj) { return(Unknown_497300(robj)); }	// NAME 1 neutral [robj 2]: (D10). device (D302): inline-layer, holds 0x554E80 0x557290; Set_Palette's inline layer over 0x497300, no dead reads: with it 0x557290's four inlined palettes call the palette's and the model's ~RefCountPtr 0x4740B0 out of line as the client (B36); likely a header inline over 0x497300 (0x55BAC0's layer above is the same with two budget reads, which the palette sites do not take)
 // 0x55C350 (after the FAIL_IFs of 0x55C280, lines 2207 / 2211, in the client; no caller: 0x556B20 inlines it)
 void AvatarCreationInterface::Unknown_Set_Palette(const char *name)
 {

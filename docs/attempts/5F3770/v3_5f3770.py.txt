@@ -1,0 +1,33 @@
+HYPOTHESIS = 'D302 (d) 0x5F3770: the string tests written as empty() (a nested inline: real statement shapes, identical code) stand for the dead UnknownD8.begin() reads at 1733 / 1815'
+FILE = 'app/client/ui_registration.cpp'
+SYMBOL = 'RegistrationInterface::Unknown_5F3770'
+ADDRESS = 0x5F3770
+
+B = ' UnknownD8.begin();'
+A_OLD = '\t\t\t\tUnknown_5F3510(7, Unknown1D0);' + B * 4 + '  // D272'
+E_OLD = '\tTheDX8MeshRenderer.Invalidate(); return;' + B * 4 + '  // D272'
+
+
+def reads(a, e):
+    h = []
+    if a != 4:
+        h.append((A_OLD, '\t\t\t\tUnknown_5F3510(7, Unknown1D0);' + B * a + '  // D272'))
+    if e != 4:
+        h.append((E_OLD, '\tTheDX8MeshRenderer.Invalidate(); return;' + B * e + '  // D272'))
+    return h
+
+
+S1 = [
+    ('\t\t\t\tif (Unknown3C4.Country.size() != 0) {\n', '\t\t\t\tif (!Unknown3C4.Country.empty()) {\n'),
+    ('\t\t\t\t} else if (Unknown3C4.Country.size() != 0) {\n', '\t\t\t\t} else if (!Unknown3C4.Country.empty()) {\n'),
+    ('\t\t\t\telse if (Unknown3C4.Country.size() != 0) { Unknown108[0x19]', '\t\t\t\telse if (!Unknown3C4.Country.empty()) { Unknown108[0x19]'),
+]
+S2 = [
+    ('\t\t\tif (Unknown228.size() == 0 || Unknown1D0) {', '\t\t\tif (Unknown228.empty() || Unknown1D0) {'),
+    ('\t\t\tif (Unknown238.size() == 0 || Unknown1D0) {', '\t\t\tif (Unknown238.empty() || Unknown1D0) {'),
+]
+
+FORMS = {'d00': reads(0, 0)}
+for tag, s in (('s1', S1), ('s2', S2), ('s12', S1 + S2)):
+    for a, e in ((4, 4), (4, 0), (0, 4), (2, 2), (0, 0)):
+        FORMS['%s_%d%d' % (tag, a, e)] = s + reads(a, e)

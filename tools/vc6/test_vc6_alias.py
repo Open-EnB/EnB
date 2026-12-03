@@ -1,0 +1,67 @@
+"""Tests for vc6._alias_setup (no VM): every source under the tree is renamed under the __FILE__ alias, from the main
+tree and from a git worktree alike (R0a, 2026-12-03: a worktree's compile was left unaliased, so its __FILE__
+strings and the code of some functions differed from the main tree's: verify in a worktree and residue.py /
+keyshift.py in the main tree disagreed on co 0x6FD310, fontdatabase 0x6C38F0, sclient 0x701D70 ...).
+
+    python -m unittest discover -s tools/vc6 -p "test_vc6_alias.py"
+"""
+import os
+import sys
+import unittest
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+
+import vc6  # noqa: E402
+
+BS = '\\'
+ALIAS = r'e:\build\beta\G'
+MAIN = r'C:\EnBDevelopment\EnB'
+WORKTREE = r'C:\EnBDevelopment\EnB\.work\wt\R0a'
+
+
+def srcs(tree, *names):
+    out = []
+    for n in names:
+        p = tree + BS + n.replace('/', BS)
+        out.append((vc6.vm_path(p), vc6.under_root(p)[1]))
+    return out
+
+
+class AliasSetup(unittest.TestCase):
+    def setUp(self):
+        self.old = vc6.REPO
+
+    def tearDown(self):
+        vc6.REPO = self.old
+
+    def check(self, tree):
+        vc6.REPO = tree
+        setup, renamed = vc6._alias_setup(srcs(tree, 'app/client/co.cpp', 'app/shared/auxdata/auxdata.cpp'),
+                                          tree, ALIAS)
+        self.assertEqual([r[0] for r in renamed],
+                         [ALIAS + r'\app\client\co.cpp', ALIAS + r'\app\shared\auxdata\auxdata.cpp'])
+        junction = [l for l in setup if l.startswith('mklink /J')]
+        self.assertEqual(len(junction), 1)
+        self.assertIn('"%s"' % vc6.vm_path(tree).rstrip('.\\/'), junction[0])
+
+    def test_main_tree(self):
+        self.check(MAIN)
+
+    def test_worktree(self):
+        self.check(WORKTREE)
+
+    def test_outside_the_aliased_folder_kept(self):
+        vc6.REPO = WORKTREE
+        other = MAIN + r'\app\client\co.cpp'          # the main tree's file, compiled from a worktree's run
+        _, renamed = vc6._alias_setup([(vc6.vm_path(other), vc6.under_root(other)[1])], WORKTREE, ALIAS)
+        self.assertEqual(renamed[0][0], vc6.vm_path(other))
+
+    def test_subfolder_as_local_dir(self):
+        vc6.REPO = WORKTREE
+        sub = WORKTREE + r'\app'
+        _, renamed = vc6._alias_setup(srcs(WORKTREE, 'app/client/co.cpp'), sub, ALIAS)
+        self.assertEqual(renamed[0][0], ALIAS + r'\client\co.cpp')
+
+
+if __name__ == '__main__':
+    unittest.main()

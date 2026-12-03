@@ -1,0 +1,25 @@
+HYPOTHESIS = 'D302 (d) 0x5FB0C0: the appends written as append(1, c) / the clamp without min (statement shapes that move the inline budget) for the dead number.size() reads'
+FILE = 'app/client/ui_registration.cpp'
+SYMBOL = 'RegistrationInterface::Unknown_5FB0C0'
+ADDRESS = 0x5FB0C0
+
+OLD = ("\t\tif (number.length() != 0 && *(number.end() - 1) == '-') { number.size(); number.size();\n"
+       "\t\t\tnumber.erase(number.end() - 1); number.size();\n")
+
+
+def reads(a, b):
+    if (a, b) == (2, 1):
+        return []
+    return [(OLD, "\t\tif (number.length() != 0 && *(number.end() - 1) == '-') {%s\n\t\t\tnumber.erase(number.end() - 1);%s\n"
+             % (' number.size();' * a, ' number.size();' * b))]
+
+
+AP1 = ('\t\t\t\tnumber += text[i];\n', '\t\t\t\tnumber.append(1, text[i]);\n')
+AP2 = ("\t\t\t\t\tnumber += '-';\n", "\t\t\t\t\tnumber.append(1, '-');\n")
+APS = ('\t\t\t\tnumber += text[i];\n', '\t\t\t\tnumber += std::string(1, text[i]);\n')
+STL = ('\t\tfor (unsigned int i = 0; i < min(strlen(text), 19u); i++) {\n', '\t\tfor (unsigned int i = 0; i < std::_cpp_min(strlen(text), 19u); i++) {\n')
+
+FORMS = {}
+for tag, h in (('ap12', [AP1, AP2]), ('ap1', [AP1]), ('ap2', [AP2]), ('stl', [STL])):
+    for a, b in ((2, 1), (1, 1), (1, 0), (0, 0)):
+        FORMS['%s_%d%d' % (tag, a, b)] = h + reads(a, b)

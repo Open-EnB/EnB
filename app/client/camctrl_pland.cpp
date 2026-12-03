@@ -19,7 +19,7 @@
 struct LandClassAccessor : public LandClass {
 	HeightMapClass *Get_Field() const { return Field; }
 };
-inline Vector3 Unknown_Rotate(const Matrix3D &tm, const Vector3 &v) { return Vector3(tm[0][0]*v.X + tm[0][1]*v.Y + tm[0][2]*v.Z, tm[1][0]*v.X + tm[1][1]*v.Y + tm[1][2]*v.Z, tm[2][0]*v.X + tm[2][1]*v.Y + tm[2][2]*v.Z); } // NAME 1: 794D5E..E8A inline rotation, matching dock helper
+inline Vector3 Unknown_Rotate(const Matrix3D &tm, const Vector3 &v) { return Vector3((float)(tm[0][0]*v.X + tm[0][1]*v.Y + tm[0][2]*v.Z), (float)(tm[1][0]*v.X + tm[1][1]*v.Y + tm[1][2]*v.Z), (float)(tm[2][0]*v.X + tm[2][1]*v.Y + tm[2][2]*v.Z)); } // NAME 1 neutral [tm 2, v 2]: 794D5E..E8A inline rotation, matching dock helper
 #include "..\main\unknown_4441e0.h"
 static int Unknown_B9E3B0 = 0;					// NAME 1: neutral (D10): 0x794A90's section id
 
@@ -112,7 +112,7 @@ void PLandCameraControllerClass::Stop()
 }
 // (0x794A90 stores the module's flag and target id through WarpCameraModuleClass's inline setters: stored plainly the tail's scratch registers rotate, edx / eax / ecx / edx against the client's eax / edx / ecx / eax at 0x79508B)
 // @0x794A90
-// NOT EXACT: order-only: one moved copy (rotated.Z reaches tangent1 two rows late, 0x794E8E); every call, literal, register and member offset is the client's; functional
+// 0x794A90 (exact: the rotation's rows carry (float) casts as EA's Matrix3D code writes them; each cast is one more instruction before VC6's scheduler, which hoists the X copy into tangent1 to the client's place, 0x794E8E)
 void PLandCameraControllerClass::Unknown_794A90()
 {
 	ClientObjectClass *ship = Client->Get_Avatar();

@@ -68,7 +68,7 @@ std::string Unknown_7E9CB0(int category)
 // 0x7EA190: the named char_traits::length (no code) spends the inline budget that puts the assign at the client's sites (D272)
 std::string Unknown_7EA190(int id)
 {
-	std::char_traits<char>::length; switch (id) {
+	std::char_traits<char>::length; switch (id) {	// device (D302): dead-read, holds 0x7EA190
 		case -1: return "im_default.tga";
 		case 100: return "im_000.tga";
 		case 101: return "im_001.tga";
@@ -162,7 +162,7 @@ std::string Unknown_7EAFE0(int category)
 // 0x7EB4D0: as 0x7EA190 (the named char_traits::length before the switch, D272)
 std::string Get_Item_Type_Name(int type)
 {
-	std::char_traits<char>::length; switch (type) {
+	std::char_traits<char>::length; switch (type) {	// device (D302): dead-read, holds 0x7EB4D0 0x42B320 0x7EC3B0
 		case -1: return "";
 		case 100: return "Beam Weapon";
 		case 101: return "Projectile Weapon";

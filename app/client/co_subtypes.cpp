@@ -57,7 +57,7 @@ void Unknown70E5A0Class::Unknown_18(UnknownB02C90Class *parent, int slot, int ch
 	Bone = -1;
 }
 
-// NOT EXACT: shape (the frame, 0x128, and the temporaries are the client's; the x87 order of the inverse rotation's and the length's sums and of z's Y differs; attempts.py show 0x70E850)
+// NOT EXACT: order (masked 0, raw 2: the cross product's z.Y = dir.Z * y.X loads y.X first, the client dir.Z; the frame, 0x128, the temporaries and the sums are the client's; attempts.py show 0x70E850)
 // 0x70E850
 void Unknown70E5A0Class::Unknown_20()
 {
@@ -76,10 +76,10 @@ void Unknown70E5A0Class::Unknown_20()
 	LastAimRotation.Get_Orthogonal_Inverse(inverse);
 	Matrix3D base(true);
 	Matrix3D::Multiply(bone, inverse, &base);
-	bone = base;
+	bone = Matrix3D(base);
 	Vector3 local;
-	Matrix3D::Inverse_Transform_Vector(base, target_pos, &local);
-	Vector3 dir = Normalize(local);
+	Matrix3D::Inverse_Transform_Vector(bone, target_pos, &local);
+	Vector3 dir; dir = Normalize(local);	// NAME 2 builder: the unit direction to the target in the bone's frame
 	Vector3 y_axis(-dir.Y, dir.X, 0.0f);
 	Vector3 z_axis = Vector3::Cross_Product(dir, y_axis);
 	Matrix3D aim;
@@ -121,6 +121,6 @@ void Unknown70E5A0Class::Unknown_20()
 ** normalises with vector3.h's free Normalize (one Length2, the result copied first; NF: the same bytes as the
 ** member-wise copy-and-scale S9A wrote out), builds the aim
 ** in a Matrix3D temporary and takes the CRT's fabs (the fabs instruction, not WWMath::Fabs's and): frame 0x128 as
-** the client's; z is Vector3::Cross_Product(dir, y) (the same bytes as the terms written out). Left: the x87 order
-** of the inverse rotation's and the length's sums and of z's Y (S9A, 51 rows).
+** the client's; z is Vector3::Cross_Product(dir, y) (the same bytes as the terms written out). X1 (2026-12-03): the
+** sums follow the client once bone = Matrix3D(base), the transform reads bone and dir is assigned (scheduler pieces).
 */

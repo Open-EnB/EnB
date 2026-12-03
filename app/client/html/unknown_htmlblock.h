@@ -33,12 +33,12 @@ public:
 	int Get_Y(void) { return Y; }  // NAME 3 agree qwen+sonnet: inline
 	int Get_Width(void) { return Width; }  // NAME 3 agree qwen+sonnet: inline
 	int Get_Height(void) { return Height; }  // NAME 3 agree qwen+sonnet: inline
-	int Get_HPadding(void) { return HPadding; }  // NAME 3 agree qwen+sonnet: inline; their cost in Parse's inline budget (0x7710D0) gives the client's out-of-line copies
-	int Get_Line_Start_X(void) { return LineStartX; }  // NAME 3 agree qwen+sonnet: inline; their cost in Parse's inline budget (0x7710D0) gives the client's out-of-line copies
-	int Get_Cursor_X(void) { return CursorX; }  // NAME 3 agree qwen+sonnet: inline; their cost in Parse's inline budget (0x7710D0) gives the client's out-of-line copies
-	int Get_Cursor_Y(void) { return CursorY; }  // NAME 3 agree qwen+sonnet: inline; their cost in Parse's inline budget (0x7710D0) gives the client's out-of-line copies
-	void New_Line(void) { CursorX = LineStartX; }  // NAME 3 agree qwen+sonnet: inline; their cost in Parse's inline budget (0x7710D0) gives the client's out-of-line copies
-	void Set_Line_Start_X(int x) { LineStartX = x; }  // NAME 3 agree qwen+sonnet: inline; their cost in Parse's inline budget (0x7710D0) gives the client's out-of-line copies
+	int Get_HPadding(void) { return HPadding; }  // device (D302): inline-layer, holds 0x778CF0  // NAME 3 agree qwen+sonnet: inline; Parse's cursor accessors (the members read directly lose 0x778CF0)
+	int Get_Line_Start_X(void) { return LineStartX; }  // device (D302): inline-layer, holds 0x778CF0  // NAME 3 agree qwen+sonnet: inline; Parse's cursor accessors (the members read directly lose 0x778CF0)
+	int Get_Cursor_X(void) { return CursorX; }  // device (D302): inline-layer, holds 0x778CF0  // NAME 3 agree qwen+sonnet: inline; Parse's cursor accessors (the members read directly lose 0x778CF0)
+	int Get_Cursor_Y(void) { return CursorY; }  // device (D302): inline-layer, holds 0x778CF0  // NAME 3 agree qwen+sonnet: inline; Parse's cursor accessors (the members read directly lose 0x778CF0)
+	void New_Line(void) { CursorX = LineStartX; }  // device (D302): inline-layer, holds 0x778CF0  // NAME 3 agree qwen+sonnet: inline; Parse's cursor accessors (the members read directly lose 0x778CF0)
+	void Set_Line_Start_X(int x) { LineStartX = x; }  // device (D302): inline-layer, holds 0x778CF0  // NAME 3 agree qwen+sonnet [x 2]: inline; Parse's cursor accessors (the members read directly lose 0x778CF0)
 	int Get_Abs_X(void);  // 0x76F8F0  // NAME 2: AbsX plus the parents'
 	int Get_Abs_Y(void);  // 0x76F920  // NAME 2: AbsY plus the parents'
 	void Set_X(int x);  // 0x76F950  // NAME 2: moves the children's AbsX by the difference

@@ -9,13 +9,19 @@ against the unmodified file, so the pairs the device holds are known.
 Device kinds (code: found from the code; comment: from a comment that names the budget):
   dead-read        an expression statement whose value is discarded: an accessor read (size, length, c_str, end,
                    begin, Peek, Is_*, Get_*, ...), a bare `std::char_traits<char>::length;`, a find whose result is
-                   dropped (Unknown_Find_Field / Unknown_Find_Valid), a compare (code; D272, formerly D130)
+                   dropped (Unknown_Find_Field / Unknown_Find_Valid), a compare (code; D272, formerly D130); also the
+                   left operands of a comma operator (`f(a, (x.size(), y))`, `x.size(), y = 1;`): found `comma ...`
+  dead-store       a local of a scalar type that is set and never read (`bool found = false; ... found = true;`)
+                   (code); measurable when every store is a whole statement storing a constant
   auto-inline      a function between `#pragma auto_inline(off)` and `(on)`: kept out of line in its same-file callers
                    (code); the rows are the wrapped function, `held` its same-file callers
+  inline-depth     a function between `#pragma inline_depth(N)` and the next `inline_depth()` (or the file's end)
+                   (code); `held` the wrapped functions and the addresses the pragma line's comment names
   copy-operator    a user-written `operator=(const T &)` of an app class (code): spends budget the implicit one does not
-  inline-helper    an `inline` / file-static function of a .cpp with no client address (code): a layer the client may
-                   not have (invented layer or helper split)
+  inline-helper    an `inline` or `static` file-scope function of a .cpp with no client address (code): a layer the
+                   client may not have (invented layer or helper split)
   inline-layer     a comment calling a layer / wrapper / helper / accessor a budget spender (comment)
+  direct-read      a comment keeping a member read directly (not through its accessor) for the budget (comment)
   statement-order  a comment tying a statement order to the budget (comment)
   class-view       a class the file defines that another app/ file defines too (matchaudit.py's test)
   interim-forwarder an inline body on a line marked interim (matchaudit.py's test)
@@ -39,6 +45,22 @@ Device kinds (code: found from the code; comment: from a comment that names the 
                                                          shared with a kept row left whole), or with --sweep the fewest
                                                          reads, into the tree (lines kept); then verify as usual
     python tools/re/budgetdev.py table                   docs/data/budget-devices.md and .json (generated)
+    python tools/re/budgetdev.py check --since REV [--to REV2] [--repo DIR]
+                                                         exit 1 when a dead-code device (dead-read, dead-store,
+                                                         auto-inline, inline-depth) was added or moved in app/ between
+                                                         REV and REV2 (default: the working tree); the other kinds
+                                                         (helpers, copy operators) are printed as notes (D302)
+
+Every row records the `// device (D302): KIND, holds ADDR` comment on its lines (or in its function) as `marked`
+({kind, holds}); a mark no scanned device takes becomes a row of its own. `held` of a layer / helper / pragma row
+lists the client functions it holds (its callers, through helpers without an address; a header's helper across
+app/ when its name is defined once); the table indexes them by function held.
+
+The measured rows survive a re-scan: `table` (and so `scan`) takes each row's measurement from .work/budgetdev's
+measure files by row key, else from the committed register by the device's text (kind, file, function, source), so
+a bare `scan` on a fresh tree keeps the register's measured rows (a device whose text changed loses its
+measurement). `measure`, `forms`, `apply` and `nearmiss` re-scan each file they cut first, so the spans are the
+file's current text, never stale offsets.
 
 Measured verdicts (per device row): `holds` (the file without the device loses exact pairs: listed), `free` (nothing
 lost: the device is not needed at this state of the file), `gains` (the file without it gains pairs), `error` (the
@@ -63,16 +85,19 @@ WORK = os.path.join(ROOT, '.work', 'budgetdev')
 OUT_MD = os.path.join(ROOT, 'docs', 'data', 'budget-devices.md')
 OUT_JSON = os.path.join(ROOT, 'docs', 'data', 'budget-devices.json')
 SHARDS = os.path.join(ROOT, 'docs', 'data', 'imports')
-KINDS = ('dead-read', 'auto-inline', 'copy-operator', 'inline-helper', 'inline-layer', 'statement-order',
-         'class-view', 'interim-forwarder', 'budget-other')
-MEASURABLE = ('dead-read', 'auto-inline')
+KINDS = ('dead-read', 'dead-store', 'auto-inline', 'inline-depth', 'copy-operator', 'inline-helper', 'inline-layer',
+         'direct-read', 'statement-order', 'class-view', 'interim-forwarder', 'budget-other')
+MEASURABLE = ('dead-read', 'dead-store', 'auto-inline', 'inline-depth')
+CHECK_FAIL = ('dead-read', 'dead-store', 'auto-inline', 'inline-depth')    # D302: never added in new work
+CHECK_NOTE = ('inline-helper', 'copy-operator')                             # may be the client's source: printed
+HOLDER_KINDS = ('auto-inline', 'inline-depth', 'inline-helper', 'inline-layer')
 NL = '\n'
 
 # ---------------------------------------------------------------- the text
 
 STR = re.compile(r'"(?:\\.|[^"\\\n])*"|\'(?:\\.|[^\'\\\n])*\'')
 COMMENT = re.compile(r'//[^\n]*|/\*.*?\*/', re.S)
-PP = re.compile(r'^[ \t]*#[^\n]*(?:\\\n[^\n]*)*', re.M)
+PP = re.compile(r'^[ \t]*#(?:[^\n\\]|\\\n|\\)*', re.M)     # a directive with its `\` continuation lines
 
 
 def blank(s):
@@ -142,7 +167,8 @@ def functions(text, code=None):
             k = first_paren(header)
             if SCOPE_KW.search(header) and (k < 0 or re.match(r'^(?:template\s*<[^{};]*>\s*)?(?:class|struct|union|'
                                                               r'enum|namespace)\b[^(]*$', header[:k] if k >= 0 else header)):
-                stack.append(('scope', i, None))
+                stack.append(('scope', i, 'class' if re.match(r'^(?:template\s*<[^{};]*>\s*)?(?:typedef\s+)?(?:class|struct|union)\b',
+                                                              header) else None))
             elif re.match(r'^extern\s*"', header) and k < 0:
                 stack.append(('scope', i, None))
             elif k > 0 and '=' not in re.sub(r'operator\s*\S+', '', header[:k]):
@@ -153,7 +179,8 @@ def functions(text, code=None):
                     continue
                 hs = last + (len(code[last:i]) - len(code[last:i].lstrip()))
                 stack.append(('func', i, {'name': name, 'start': hs, 'open': i, 'header': ' '.join(header.split())[:200],
-                                          'scope': [s[2] for s in stack if s[0] == 'scope' and s[2]]}))
+                                          'scope': [s[2] for s in stack if s[0] == 'scope' and s[2] and s[2] != 'class'],
+                                          'in_class': any(s[0] == 'scope' and s[2] == 'class' for s in stack)}))
             else:
                 stack.append(('init', i, None))
             last = i + 1
@@ -192,6 +219,9 @@ def comment_above(lines, k):
     return out
 
 
+MARK_TEXT = re.compile(r'\bdevice\s*\(\s*D302\s*\)[^/]*(?://|$)', re.I)
+
+
 def address_of(f, lines, known):
     """The client address a definition's comment names: the first address in the comment block above it (or on its
     header line) that is a known function start."""
@@ -202,6 +232,7 @@ def address_of(f, lines, known):
     if named and int(named.group(1), 16) in known and not marker:
         return int(named.group(1), 16), ' '.join(above)[:300]
     for text in marker + above + [l.split('//', 1)[1] for l in own if '//' in l]:
+        text = MARK_TEXT.sub('', text)          # a D302 mark's `holds ADDR` names the functions held, not this one
         for m in ADDR.finditer(text):
             a = int(m.group(1), 16)
             if a in known:
@@ -211,7 +242,7 @@ def address_of(f, lines, known):
 
 # ---------------------------------------------------------------- devices
 
-ACC = (r'(?:size|length|c_str|data|empty|begin|end|rbegin|rend|front|back|capacity|Peek|Peek_\w+|Is_\w+|Get_\w+|'
+ACC = (r'(?:size|max_size|length|c_str|data|empty|begin|end|rbegin|rend|front|back|capacity|Peek|Peek_\w+|Is_\w+|Get_\w+|'
        r'Count|Length|Length2)')
 DEAD_ACCESS = re.compile(r'^(?:[A-Za-z_(*][\w\s.\->\[\]()*&:<>,]*?(?:\.|->))?' + ACC + r'\s*\(\s*\)$')
 DEAD_TRAITS = re.compile(r'^std\s*::\s*char_traits\s*<\s*\w+\s*>\s*::\s*length$')
@@ -272,19 +303,174 @@ def top_level_compare(s):
     return False
 
 
+def split_top(s, lo, hi, sep=','):
+    """[(start, end)] of the parts of s[lo:hi] between its separators at paren / bracket / brace depth 0."""
+    out, depth, start = [], 0, lo
+    for i in range(lo, hi):
+        c = s[i]
+        if c in '([{':
+            depth += 1
+        elif c in ')]}':
+            depth -= 1
+        elif c == sep and not depth:
+            out.append((start, i))
+            start = i + 1
+    out.append((start, hi))
+    return out
+
+
+def comma_cuts(code, parts):
+    """[(start, end, kind)] for the dead operands among a comma expression's parts (absolute positions in code): a
+    part with a dead_kind, cut with its comma (the one after it, or for the last part the one before it)."""
+    if len(parts) < 2:
+        return []
+    out = []
+    for k, (p0, p1) in enumerate(parts):
+        kind = dead_kind(code[p0:p1])
+        if not kind:
+            continue
+        st = p0 + len(code[p0:p1]) - len(code[p0:p1].lstrip())
+        if k < len(parts) - 1:
+            nxt = parts[k + 1][0]
+            en = nxt + len(code[nxt:parts[k + 1][1]]) - len(code[nxt:parts[k + 1][1]].lstrip())
+            out.append((st, en, 'comma ' + kind))
+        else:
+            out.append((parts[k - 1][1], p1 - (len(code[p0:p1]) - len(code[p0:p1].rstrip())), 'comma ' + kind))
+    if len(out) == len(parts):          # every operand dead: the whole statement's own dead read covers it
+        return []
+    return out
+
+
+def comma_dead(code, lo, hi):
+    """The dead left operands of the comma expressions inside parentheses between lo and hi (`f(a, (x.size(), y))`,
+    `if (x.size(), y)`): a group whose '(' follows no name / call (not an argument list) and holds no ';'."""
+    out = []
+    for i in range(lo, hi):
+        if code[i] != '(':
+            continue
+        b = code[max(lo, i - 40):i].rstrip()
+        if b and (b[-1].isalnum() or b[-1] in '_)]>'):
+            if not re.search(r'(?<!\w)(?:if|while|switch|return)$', b):
+                continue
+        depth, j = 0, i
+        while j < hi:
+            if code[j] in '([{':
+                depth += 1
+            elif code[j] in ')]}':
+                depth -= 1
+                if not depth:
+                    break
+            j += 1
+        if j >= hi or ';' in code[i + 1:j]:
+            continue
+        out += comma_cuts(code, split_top(code, i + 1, j))
+    return out
+
+
+SCALAR = (r'(?:bool|int|unsigned(?:\s+(?:int|char|short|long))?|signed(?:\s+(?:int|char|short|long))?|char|short|long|'
+          r'float|double|DWORD|WORD|BYTE|BOOL|UINT|ULONG|size_t)')
+LOCAL_DECL = re.compile(r'(?:^|(?<=[;{}]))\s*(?:const\s+)?' + SCALAR + r'\s+(\w+)\s*(?:=\s*([^;,(){}]+?))?\s*;')
+CONSTANT = re.compile(r'^(?:true|false|NULL|TRUE|FALSE|-?\s*\d+[uUlLfF]*|-?\s*\d*\.\d+[fF]?|0[xX][0-9A-Fa-f]+[uUlL]*)$')
+STORE_AFTER = re.compile(r'\s*(?:[-+*/|&^%]?=(?!=)|\+\+|--)')
+
+
+def dead_stores(code, lo, hi, macro_words=frozenset()):
+    """[(name, decl (start, end), [(store start, end)], spans or None)]: the scalar locals declared between lo and hi
+    that are only ever stored (`=`, `op=`, `++`, `--`), never read; spans when the declaration and every store are
+    whole statements of constants (mechanically removable)."""
+    out = []
+    for m in LOCAL_DECL.finditer(code, lo, hi):
+        name, init = m.group(1), m.group(2)
+        if name in ('return', 'else', 'case', 'goto', 'delete') or name in macro_words:   # a macro may read it
+            continue
+        st = m.start(1)
+        while st > lo and code[st - 1] not in ';{}':
+            st -= 1
+        st += len(code[st:m.end()]) - len(code[st:m.end()].lstrip())
+        opener = code.rfind('{', lo - 1, st + 1)
+        if opener >= 0 and code.count('{', opener, st) > code.count('}', opener, st) and \
+                re.search(r'\b(?:struct|class|union)\s*\w*\s*$', code[max(lo, opener - 60):opener]):
+            continue                                # a member of a local struct, not a local
+        stores, ok = [], True
+        for u in re.compile(r'(?<![\w.>:])' + re.escape(name) + r'\b').finditer(code, m.end(), hi):
+            prev = code[lo:u.start()].rstrip()
+            pre = prev[-1:] if prev else ';'
+            after = STORE_AFTER.match(code, u.end())
+            op = code[u.end():after.end()].strip() if after else ''
+            if op in ('++', '--') or prev.endswith(('++', '--')):
+                # an increment: a store only as a statement of its own (`i++;`, a for's `; i++)`), else a read
+                p2 = prev[:-2].rstrip() if prev.endswith(('++', '--')) else prev
+                nxt = code[after.end() if op in ('++', '--') else u.end():hi].lstrip()[:1]
+                if not ((p2[-1:] if p2 else ';') in ';{}' and nxt in (';', ')', ',')):
+                    ok = False
+                    break
+            elif not after:
+                ok = False
+                break
+            # a whole statement `name = CONSTANT;`
+            e = code.find(';', u.end())
+            rhs = code[after.end():e].strip() if op == '=' else None
+            whole = pre in ';{})' or re.search(r'(?<!\w)else$', prev)
+            body = pre == ')' or re.search(r'(?<!\w)else$', prev)     # an if / else / loop body: keep its `;`
+            stores.append((u.start(), e if body else e + 1, bool(whole and rhs is not None and CONSTANT.match(rhs))))
+        if not ok:
+            continue
+        removable = (init is None or CONSTANT.match(init.strip())) and all(w for _, _, w in stores)
+        spans = [[st, m.end()]] + [[s, e] for s, e, _ in stores] if removable else None
+        out.append((name, (st, m.end()), [(s, e) for s, e, _ in stores], spans))
+    return out
+
+
+MARK = re.compile(r'\bdevice\s*\(\s*D302\s*\)\s*:\s*((?:[^,;()]|\(\w*\))+)(?:,\s*holds\s+((?:@?0x[0-9A-Fa-f]{6}\b[\s,/+]*'
+                  r'(?:and\s+)?)+))?(?=[\s(;,]|$)', re.I)       # holds: the run of addresses after it
+MARK_KINDS = (('never read', 'dead-store'), ('dead store', 'dead-store'), ('dead-store', 'dead-store'),
+              ('dead', 'dead-read'), ('auto_inline', 'auto-inline'), ('auto-inline', 'auto-inline'),
+              ('inline_depth', 'inline-depth'), ('inline-depth', 'inline-depth'), ('operator=', 'copy-operator'),
+              ('copy', 'copy-operator'), ('direct', 'direct-read'), ('helper', 'inline-helper'),
+              ('layer', 'inline-layer'), ('order', 'statement-order'), ('view', 'class-view'),
+              ('forwarder', 'interim-forwarder'))
+
+
+def mark_kind(k):
+    """The register kind a `// device (D302): KIND` names (its own when it is one, else by its words)."""
+    k = k.strip().lower()
+    if k in KINDS:
+        return k
+    return next((v for w, v in MARK_KINDS if w in k), 'budget-other')
+
+
+def marks_of(line, known=None):
+    """[(kind as written, [addresses])] of the D302 marks in a source line's comment."""
+    if '//' not in line:
+        return []
+    c = line.split('//', 1)[1]
+    out = []
+    for m in MARK.finditer(c):
+        held = [f'0x{int(x, 16):06X}' for x in ADDR.findall(m.group(2) or '') if known is None or int(x, 16) in known]
+        out.append((m.group(1).strip(), held))
+    return out
+
+
 BUDGET = re.compile(r'\bbudget\b', re.I)
 PRAGMA_AI = re.compile(r'^[ \t]*#[ \t]*pragma[ \t]+auto_inline[ \t]*\(\s*(on|off)\s*\)', re.M)
+PRAGMA_ID = re.compile(r'^[ \t]*#[ \t]*pragma[ \t]+inline_depth[ \t]*\(\s*(\d*)\s*\)[^\n]*', re.M)
 COPY_OP = re.compile(r'operator\s*=$')
 
 
 def comment_kind(c):
     lc = c.lower()
+    if 'never read' in lc:
+        return 'dead-store'
     if re.search(r'\bdead\b', lc):
         return 'dead-read'
     if 'auto_inline' in lc:
         return 'auto-inline'
+    if 'inline_depth' in lc:
+        return 'inline-depth'
     if 'operator=' in lc or 'assigned, not constructed' in lc:
         return 'copy-operator'
+    if re.search(r'\b(?:read|reads|kept|accessed)\s+directly\b|\bdirect\s+(?:read|reads|access)\b|\bopen-coded\b', lc):
+        return 'direct-read'
     if re.search(r'\b(layer|layers|wrapper|helper|accessor)\b', lc):
         return 'inline-layer'
     if re.search(r'\border\b', lc):
@@ -294,15 +480,23 @@ def comment_kind(c):
     return 'budget-other'
 
 
-def scan_file(path, rel, known, ledger_exact, sizes, others=None):
+def scan_file(path, rel, known, ledger_exact, sizes, others=None, sink=None):
     """The device rows of one source file."""
     with open(path, encoding='latin-1') as fh:
         text = fh.read()
+    return scan_text(text, rel, known, ledger_exact, sizes, others, sink)
+
+
+def scan_text(text, rel, known, ledger_exact, sizes, others=None, sink=None):
+    """The device rows of one source text (LF line ends); sink (a dict) gets {rel: (funcs, code)} for the layer
+    index."""
     lines = text.splitlines()
     code = code_of(text)
     funcs = functions(text, code)
     for f in funcs:
         f['address'], f['note'] = address_of(f, lines, known)
+    if sink is not None:
+        sink[rel] = (funcs, code)
     rows = []
 
     def func_at(line):
@@ -312,12 +506,14 @@ def scan_file(path, rel, known, ledger_exact, sizes, others=None):
                 best = f
         return best
 
+    def func_below(n):
+        """The definition a comment block at line n sits above (comments, blanks and pragmas between)."""
+        return next((g for g in funcs if 0 < g['header_line'] - n <= 16 and all(
+            lines[j].strip().startswith('//') or not lines[j].strip() or lines[j].strip().startswith('#pragma')
+            for j in range(n, g['header_line'] - 1))), None)
+
     def callers(name):
-        short = re.sub(r'^.*::', '', name)
-        if not short or short.startswith('operator'):
-            return []
-        pat = re.compile(r'(?<![\w~])' + re.escape(short) + r'\s*\(')
-        return [g for g in funcs if g['name'] != name and pat.search(code[g['open']:g['end']])]
+        return [g for g in holders_of(name, funcs, code) if g['address']]
 
     def row(kind, f, line_list, src, found, held=None):
         a = f['address'] if f else None
@@ -330,7 +526,7 @@ def scan_file(path, rel, known, ledger_exact, sizes, others=None):
         rows.append(r)
         return r
 
-    # dead reads: per function, its dead statements
+    # dead reads: per function, its dead statements (and the dead operands of its comma expressions)
     for f in funcs:
         dead, prev = [], None
         for s0, s1, s in statements(code, f['open'] + 1, f['end']):
@@ -342,18 +538,39 @@ def scan_file(path, rel, known, ledger_exact, sizes, others=None):
             if k:
                 st = s0 + len(s) - len(s.lstrip())
                 dead.append((line_of(code, st), k, text[st:s1 + 1], st, s1 + 1))
+            elif not STMT_KW.match(s.strip()):          # `x.size(), y = 1;`: a statement-level comma expression
+                for c0, c1, ck in comma_cuts(code, split_top(code, s0, s1)):
+                    dead.append((line_of(code, c0), ck, text[c0:c1], c0, c1))
+        for c0, c1, ck in comma_dead(code, f['open'] + 1, f['end']):
+            if not any(d[3] <= c0 < d[4] for d in dead):
+                dead.append((line_of(code, c0), ck, text[c0:c1], c0, c1))
+        dead.sort(key=lambda d: d[3])
         if dead:
             r = row('dead-read', f, sorted({d[0] for d in dead}), '; '.join(f'{d[2].strip()}' for d in dead[:8])
                     + (f' (+{len(dead) - 8})' if len(dead) > 8 else ''),
                     'code: ' + ', '.join(sorted({d[1] for d in dead})) + f' x{len(dead)}')
             r['spans'] = [[d[3], d[4]] for d in dead]
+            r['items'] = [' '.join(d[2].split()) for d in dead]
             body = lines[f['body_line']:f['end_line'] - 1]
             if any(re.search(r'\b(G_ASSERT|FAIL_IF|WWASSERT|WWDEBUG_\w+)\s*\(', l) for l in body):
                 pad = sum(1 for l in body if not l.strip())
                 if pad:     # the client's source had lines here that ours keeps blank for __LINE__: room, not proof
                     r['hint'] = f'{pad} blank lines kept for __LINE__ inside the function'
             if not f['address']:
-                r['held'] = [f'0x{g["address"]:06X}' for g in callers(f['name']) if g['address']]
+                r['held'] = [f'0x{g["address"]:06X}' for g in callers(f['name'])]
+    # locals set and never read
+    macro_words = {w for m in PP.finditer(text) if re.match(r'\s*#\s*define\b', m.group(0))
+                   for w in re.findall(r'[A-Za-z_]\w*', m.group(0))}
+    for f in funcs:
+        for name, (d0, d1), stores, spans in dead_stores(code, f['open'] + 1, f['end'], macro_words):
+            r = row('dead-store', f, sorted({line_of(code, d0)} | {line_of(code, s) for s, _ in stores}),
+                    ' '.join(text[d0:d1].split()) + (f' (+{len(stores)} stores)' if stores else ' (never used)'),
+                    f'code: {name} set, never read' + ('' if spans else ' (not mechanically removable)'))
+            r['items'] = [name]
+            if spans:
+                r['spans'] = spans
+            if not f['address']:
+                r['held'] = [f'0x{g["address"]:06X}' for g in callers(f['name'])]
     # #pragma auto_inline(off) ... (on)
     offs = []
     for m in PRAGMA_AI.finditer(text):
@@ -366,32 +583,53 @@ def scan_file(path, rel, known, ledger_exact, sizes, others=None):
         inside = [f for f in funcs if ln < f['header_line'] < hi and not f['scope']]
         spans = [[p0, p1]] + ([[nxt[2], nxt[3]]] if nxt else [])
         for f in inside or [None]:
-            held = [f'0x{g["address"]:06X}' for g in (callers(f['name']) if f else []) if g['address']]
+            held = [f'0x{g["address"]:06X}' for g in (callers(f['name']) if f else [])]
             r = row('auto-inline', f, [ln] + ([nxt[1]] if nxt else []),
                     f'#pragma auto_inline(off) .. (on) around {f["name"] if f else "nothing"}', 'code: pragma',
                     held=held)
             r['spans'] = spans
-    # user-written copy operators, inline helpers without an address
+            r['items'] = ['pragma']
+    # #pragma inline_depth(N) ... inline_depth() (or the file's end: the templates instantiated there)
+    ids = [(m.group(1), line_of(text, m.start()), m.start(), m.start() + len(m.group(0).split('//', 1)[0].rstrip()),
+            m.group(0)) for m in PRAGMA_ID.finditer(text)]
+    for k, (depth, ln, p0, p1, whole) in enumerate(ids):
+        if depth == '':
+            continue
+        nxt = next((o for o in ids[k + 1:] if o[0] == ''), None)
+        hi = nxt[1] if nxt else len(lines) + 1
+        inside = [f for f in funcs if ln < f['header_line'] < hi and not f['scope']]
+        spans = [[p0, p1]] + ([[nxt[2], nxt[3]]] if nxt else [])
+        named = [f'0x{int(x, 16):06X}' for x in ADDR.findall(whole.split('//', 1)[1] if '//' in whole else '')
+                 if int(x, 16) in known]
+        for f in inside or [None]:
+            held = sorted(set(named) | {f'0x{g["address"]:06X}' for g in inside if g['address']})
+            r = row('inline-depth', f, [ln] + ([nxt[1]] if nxt else []),
+                    f'#pragma inline_depth({depth}) .. () around {f["name"] if f else "nothing (file end)"}',
+                    'code: pragma', held=held)
+            r['spans'] = spans
+            r['items'] = ['pragma']
+    # user-written copy operators, inline / static helpers without an address
     for f in funcs:
         if COPY_OP.search(f['name']) and re.search(r'\(\s*const\s+[\w:<>, ]+&', f['header']):
             row('copy-operator', f, [f['header_line']], f['header'], 'code: user-written operator=')
-        elif rel.endswith('.cpp') and not f['address'] and not f['scope'] and \
-                re.search(r'\b(inline|__inline|__forceinline)\b', f['header'].split('(')[0]):
-            held = [f'0x{g["address"]:06X}' for g in callers(f['name']) if g['address']]
-            row('inline-helper', f, [f['header_line']], f['header'], 'code: inline in a .cpp, no client address',
-                held=held)
-    # comments that name the budget (not NOT EXACT notes, not the end-of-file notes block)
+        elif rel.endswith('.cpp') and not f['address'] and not f['scope'] and not f.get('in_class'):
+            spec = re.search(r'\b(inline|__inline|__forceinline|static)\b', f['header'].split('(')[0])
+            if spec:
+                held = [f'0x{g["address"]:06X}' for g in callers(f['name'])]
+                r = row('inline-helper', f, [f['header_line']], f['header'],
+                        'code: ' + ('static' if spec.group(1) == 'static' and not re.search(
+                            r'\b(inline|__inline|__forceinline)\b', f['header'].split('(')[0]) else 'inline')
+                        + ' in a .cpp, no client address', held=held)
+                r['items'] = [f['name']]
+    # comments that name the budget (not NOT EXACT notes, not the end-of-file notes block, not D302 marks)
     for n, l in enumerate(lines, 1):
         if '//' not in l:
             continue
         c = l.split('//', 1)[1]
-        if not BUDGET.search(c) or 'NOT EXACT' in c or re.search(r'poly[ _]budget|\bBudget \(\+', c, re.I):
+        if not BUDGET.search(c) or 'NOT EXACT' in c or re.search(r'poly[ _]budget|\bBudget \(\+', c, re.I) \
+                or MARK.search(c):
             continue
-        f = func_at(n)
-        if f is None:                      # a comment block above a definition
-            f = next((g for g in funcs if 0 < g['header_line'] - n <= 16 and all(
-                lines[j].strip().startswith('//') or not lines[j].strip() or lines[j].strip().startswith('#pragma')
-                for j in range(n, g['header_line'] - 1))), None)
+        f = func_at(n) or func_below(n)
         kind = comment_kind(c)
         twin = next((r for r in rows if f is not None and r['kind'] == kind and r['function'] == f['name']
                      and r['found'].startswith('code')), None)
@@ -402,6 +640,8 @@ def scan_file(path, rel, known, ledger_exact, sizes, others=None):
         held = None
         if f is None:
             held = sorted({f'0x{int(m, 16):06X}' for m in ADDR.findall(c) if int(m, 16) in known})
+        elif kind in ('inline-layer', 'direct-read') and not f['address']:
+            held = [f'0x{g["address"]:06X}' for g in callers(f['name'])]
         row(kind, f, [n], c.strip(), 'comment', held=held)
     # class views and interim forwarders (matchaudit's tests)
     if others is not None:
@@ -409,6 +649,69 @@ def scan_file(path, rel, known, ledger_exact, sizes, others=None):
         for kind, n, detail in matchaudit.scan_devices(text, others, rel):
             if kind in ('class-view', 'interim-forwarder'):
                 row(kind, func_at(n), [n], detail, 'code: matchaudit ' + kind)
+    # the D302 marks: `// device (D302): KIND, holds ADDR` on a device's line (or in its function)
+    for n, l in enumerate(lines, 1):
+        for wkind, holds in marks_of(l, known):
+            mk = mark_kind(wkind)
+            f = func_at(n) or func_below(n)
+            fname = f['name'] if f else None
+            cands = [r for r in rows if r['file'] == rel and n in r['lines']]
+            cands = cands or [r for r in rows if fname is not None and r['function'] == fname and r['kind'] == mk]
+            cands = cands or [r for r in rows if fname is not None and r['function'] == fname]
+            if cands:
+                r = sorted(cands, key=lambda r: (r['kind'] != mk, abs(r['lines'][0] - n)))[0]
+            else:
+                r = row(mk, f, [n], l.split('//', 1)[1].strip(), 'comment: D302 mark', held=list(holds))
+            mark = r.setdefault('marked', {'kind': wkind, 'holds': [], 'lines': []})
+            mark['holds'] = sorted(set(mark['holds']) | set(holds))
+            mark['lines'] = sorted(set(mark['lines']) | {n})
+    return rows
+
+
+def holders_of(name, funcs, code):
+    """The functions of one file that call name, directly or through functions without a client address (an
+    inline layer over a layer)."""
+    short = re.sub(r'^.*::', '', name)
+    if not short or short.startswith('operator'):
+        return []
+    out, todo, seen = [], [short], {short}
+    while todo:
+        s = todo.pop()
+        pat = re.compile(r'(?<![\w~])' + re.escape(s) + r'\s*(?:<[^;{}()]*>\s*)?\(')
+        if not pat.search(code):
+            continue
+        for g in funcs:
+            if g['name'] == name or g in out or not pat.search(code, g['open'], g['end']):
+                continue
+            out.append(g)
+            gs = re.sub(r'^.*::', '', g['name'])
+            if not g.get('address') and gs and gs not in seen and not gs.startswith('operator'):
+                seen.add(gs)
+                todo.append(gs)
+    return out
+
+
+def index_layers(rows, sink):
+    """Each layer / helper row's `held`: the client functions that call it (through helpers without an address),
+    in its own file, and for a header's across app/ when its name is defined once (a common name would match
+    another class's member)."""
+    defs = {}
+    for rel, (funcs, _) in sink.items():
+        for f in funcs:
+            s = re.sub(r'^.*::', '', f['name'])
+            defs[s] = defs.get(s, 0) + 1
+    for r in rows:
+        if r['kind'] not in ('inline-helper', 'inline-layer', 'direct-read') or not r['function'] or r['address']:
+            continue
+        short = re.sub(r'^.*::', '', r['function'])
+        files = [r['file']] if r['file'].endswith('.cpp') or defs.get(short, 0) != 1 else list(sink)
+        held = set(r.get('held') or [])
+        for rel in files:
+            if rel not in sink:
+                continue
+            funcs, code = sink[rel]
+            held |= {f'0x{g["address"]:06X}' for g in holders_of(r['function'], funcs, code) if g.get('address')}
+        r['held'] = sorted(held)
     return rows
 
 
@@ -459,15 +762,31 @@ def source_files():
     return sorted(out, key=lambda x: x[1])
 
 
+_CTX = {}
+
+
+def context(classes=True):
+    """(known, sizes, ledger by path, all exact, class index or None), loaded once per run."""
+    if 'known' not in _CTX:
+        _CTX['known'], _CTX['sizes'] = known_starts()
+        _CTX['led'] = ledger()
+        _CTX['allexact'] = set().union(*_CTX['led'].values()) if _CTX['led'] else set()
+    if classes and 'others' not in _CTX:
+        import matchaudit
+        _CTX['others'] = matchaudit.class_index()
+    return _CTX['known'], _CTX['sizes'], _CTX['led'], _CTX['allexact'], _CTX.get('others') if classes else None
+
+
+def exact_of(rel, led, allexact):
+    return led.get(rel, allexact if rel.endswith(('.h', '.inl')) else set())
+
+
 def cmd_scan(a):
-    import matchaudit
-    known, sizes = known_starts()
-    led = ledger()
-    allexact = set().union(*led.values()) if led else set()
-    others = matchaudit.class_index()
-    rows = []
+    known, sizes, led, allexact, others = context()
+    rows, sink = [], {}
     for p, rel in source_files():
-        rows += scan_file(p, rel, known, led.get(rel, allexact if rel.endswith(('.h', '.inl')) else set()), sizes, others)
+        rows += scan_file(p, rel, known, exact_of(rel, led, allexact), sizes, others, sink)
+    index_layers(rows, sink)
     os.makedirs(WORK, exist_ok=True)
     json.dump({'rows': rows}, open(os.path.join(WORK, 'scan.json'), 'w', encoding='utf-8'), indent=0)
     by = {}
@@ -476,7 +795,39 @@ def cmd_scan(a):
         by[r['kind']][0] += 1
         by[r['kind']][1] += r['exact']
     print('scan: ' + ', '.join(f'{k} {by[k][0]} ({by[k][1]} in exact functions)' for k in KINDS if k in by))
+    marked = sum(1 for r in rows if r.get('marked'))
+    print(f'scan: {marked} rows marked `device (D302)`')
     return cmd_table(a)
+
+
+def refresh(scan, rels):
+    """Re-scan the files rels (their text now) and put their measurable rows into scan in place of the stored ones:
+    the spans are then the current text's, never offsets a later source edit made stale. A row keeps the stored
+    one's `held` when it has none of its own (the cross-file layer index). Saves scan.json when anything moved;
+    returns the number of rows whose spans changed."""
+    known, sizes, led, allexact, _ = context(classes=False)
+    moved = 0
+    for rel in rels:
+        p = os.path.join(ROOT, rel)
+        old = [r for r in scan['rows'] if r['file'] == rel and r['kind'] in MEASURABLE]
+        new = [r for r in (scan_file(p, rel, known, exact_of(rel, led, allexact), sizes) if os.path.exists(p) else [])
+               if r['kind'] in MEASURABLE]
+        by_text = {text_key(r): r for r in old}
+        for r in new:
+            o = by_text.get(text_key(r))
+            if o is not None and 'held' in o and not r.get('held'):
+                r['held'] = o['held']
+            if o is None or o.get('spans') != r.get('spans'):
+                moved += 1
+        moved += sum(1 for r in old if text_key(r) not in {text_key(x) for x in new})
+        keep = [r for r in scan['rows'] if not (r['file'] == rel and r['kind'] in MEASURABLE)]
+        scan['rows'] = keep + new
+    if moved:
+        os.makedirs(WORK, exist_ok=True)
+        with open(os.path.join(WORK, 'scan.json'), 'w', encoding='utf-8') as fh:
+            json.dump(scan, fh, indent=0)
+        print(f'refresh: {moved} device rows of {len(rels)} files re-located on the current text', flush=True)
+    return moved
 
 
 # ---------------------------------------------------------------- measuring
@@ -496,8 +847,102 @@ def load_measures():
     return out
 
 
+def register_measures(path=None):
+    """{text key: (measure, sweep)} of the committed register's measured rows (the table's fallback, so a scan on
+    a tree without .work/budgetdev keeps them)."""
+    path = path or OUT_JSON
+    if not os.path.exists(path):
+        return {}
+    try:
+        with open(path, encoding='utf-8') as fh:
+            d = json.load(fh)
+    except ValueError:
+        return {}
+    return {text_key(r): (r['measure'], r.get('sweep')) for r in d.get('rows', []) if r.get('measure')}
+
+
 def row_key(r):
     return f"{r['kind']}|{r['file']}|{r['address'] or r['function']}|{r['lines'][0]}"
+
+
+def text_key(r):
+    """A row's identity by its text, not its line: kind, file, function (address, else name), the device's source."""
+    return f"{r['kind']}|{r['file']}|{r['address'] or r['function']}|{' '.join((r.get('source') or '').split())}"
+
+
+# ---------------------------------------------------------------- the D302 check
+
+def git(repo, *args, ok=(0,)):
+    import subprocess
+    p = subprocess.run(['git', '-C', repo] + list(args), capture_output=True)
+    if p.returncode not in ok:
+        raise SystemExit(f'check: git {" ".join(args)}: {p.stderr.decode("latin-1").strip()[:200]}')
+    return p.stdout.decode('latin-1'), p.returncode
+
+
+def device_items(rows, kinds):
+    """{(kind, file, holder): Counter(item)} of the rows of kinds: holder the function's address (else its name),
+    item each dead statement / local / pragma / helper (so a moved or re-counted one shows as added)."""
+    from collections import Counter
+    out = {}
+    for r in rows:
+        if r['kind'] not in kinds or not r['found'].startswith('code'):      # code devices only, not comments
+            continue
+        key = (r['kind'], r['file'], r['address'] or r['function'] or f'line {r["lines"][0]}')
+        out.setdefault(key, Counter()).update(r.get('items') or [' '.join(r['source'].split())])
+    return out
+
+
+def added_devices(old_rows, new_rows, kinds):
+    """[(kind, file, holder, item, count, rows)]: the devices new_rows has more of than old_rows."""
+    old, new = device_items(old_rows, kinds), device_items(new_rows, kinds)
+    out = []
+    for key, items in sorted(new.items()):
+        more = items - old.get(key, type(items)())
+        for item, n in sorted(more.items()):
+            out.append(key + (item, n, [r for r in new_rows if (r['kind'], r['file'], r['address'] or r['function']
+                                                                 or f'line {r["lines"][0]}') == key]))
+    return out
+
+
+def cmd_check(a):
+    """Exit 1 when app/ gained a dead-code device (CHECK_FAIL kinds) between --since and --to (default: the
+    repo's working tree); CHECK_NOTE kinds are printed as notes. Each changed file is scanned at both revisions."""
+    repo = os.path.abspath(a.repo or ROOT)
+    rng = [a.since] + ([a.to] if a.to else [])
+    out, _ = git(repo, 'diff', '--name-only', '--diff-filter=AMR', *rng, '--', 'app')
+    files = [f for f in out.split() if f.lower().endswith(('.cpp', '.h', '.inl'))]
+    known, sizes, _, _, _ = context(classes=False)
+    fails, notes, evident = [], [], []
+    for rel in files:
+        old, rc = git(repo, 'show', f'{a.since}:{rel}', ok=(0, 128))
+        old = old if rc == 0 else ''
+        if a.to:
+            new, _ = git(repo, 'show', f'{a.to}:{rel}')
+        else:
+            with open(os.path.join(repo, rel), encoding='latin-1', newline='') as fh:
+                new = fh.read()
+        old, new = old.replace('\r\n', '\n'), new.replace('\r\n', '\n')
+        o = scan_text(old, rel, known, set(), sizes) if old else []
+        n = scan_text(new, rel, known, set(), sizes)
+        for d in added_devices(o, n, CHECK_FAIL):   # a device in a function of the EVIDENCE table (a coordinator's call) is the client's own code: a note
+            (evident if d[5] and all(evidence_of(r) for r in d[5]) else fails).append(d)
+        notes += added_devices(o, n, CHECK_NOTE)
+
+    def line(d):
+        kind, rel, holder, item, cnt, rows = d
+        ln = sorted({x for r in rows for x in r['lines']})[:6]
+        return f'{kind} {rel}:{",".join(map(str, ln))} {holder}: {item[:110]}' + (f' (x{cnt})' if cnt > 1 else '')
+
+    for d in evident:
+        print('client evidence (EVIDENCE table, not a device): ' + line(d))
+    for d in notes:
+        print('note (may be the client\'s source; D302 if it holds a budget): ' + line(d))
+    for d in fails:
+        print('ADDED (D302: no new dead-code budget device): ' + line(d))
+    print(f'check {a.since}..{a.to or "working tree"}: {len(files)} app files changed, {len(fails)} dead-code devices '
+          f'added, {len(notes)} notes')
+    return 1 if fails else 0
 
 
 def without(text, spans):
@@ -571,6 +1016,8 @@ def cmd_nearmiss(a):
     (the near miss's code does not change: the device does nothing there either) or its residue before -> after."""
     import trybatch
     scan, meas, led = load('scan'), load_measures(), ledger()
+    refresh(scan, sorted({r['file'] for r in scan['rows'] if r['kind'] in MEASURABLE
+                          and (not a.files or r['file'] in a.files)}))
     mine = load('nearmiss', {})
     names = {r['address']: r['function'] for r in scan['rows'] if r['address']}
     todo = [g for g in near_misses(scan, meas, led) if (not a.files or g[0] in a.files)
@@ -644,6 +1091,7 @@ def cmd_apply(a):
     """Write each file's measured free set (its `_freeset` verdict free or gains) into the tree, line ends and line
     count kept; prints the comment lines that name the removed devices (reword them by hand)."""
     scan = load('scan') or {'rows': []}
+    refresh(scan, sorted({f.replace('\\', '/') for f in a.files}))
     meas = load_measures()
     if a.sweep:
         return apply_sweeps(a.files, scan, meas)
@@ -697,7 +1145,9 @@ def cmd_apply(a):
 
 def cmd_forms(a):
     rel = a.file.replace('\\', '/')
-    rows = [r for r in (load('scan') or {}).get('rows', []) if r['file'] == rel]
+    scan = load('scan') or {'rows': []}
+    refresh(scan, [rel])
+    rows = [r for r in scan['rows'] if r['file'] == rel]
     text, forms = forms_of(rel, rows)
     for name, (keys, new) in forms.items():
         print(name, keys)
@@ -824,6 +1274,9 @@ def cmd_measure(a):
     tag = ('freeset-' if a.freeset else 'sweep-' if a.sweep else '') + '-'.join(sorted(kinds))
     meas = load_measures()
     mine = load('measure-' + tag, {})          # one file per kind set: parallel runs never overwrite each other
+    want = {f.replace('\\', '/') for f in a.files} if a.files else None
+    refresh(scan, sorted({r['file'] for r in scan['rows'] if r['kind'] in kinds and r['file'].endswith('.cpp')
+                          and (want is None or r['file'] in want)}))     # the spans of the text now, not stale ones
     files = {}
     for r in scan['rows']:
         if r['kind'] in kinds and r.get('spans') and r['file'].endswith('.cpp'):
@@ -870,6 +1323,16 @@ def cmd_measure(a):
 EVIDENCE = {   # (file, function): client evidence named by a call (coordinator's, D246) that the scan cannot see
     ('app/shared/unknown_46c730.cpp', 'Land_Normalize'):
         "the client's own slot and copy-in bytes (v = s before the length test) at every call site (C9, run 2026-11-19b)",
+    ('app/audio/unknown_431e30.cpp', 'Unknown431E30Class::Unknown431E30Class'):
+        "the client's own inlined Is_Active() (the _Instance test and store at 0x431F61; the same inline in 0x432080 / "
+        "0x432610 / 0x4327D0 / 0x4328B0), its result unused (C16, run 2026-12-03-night)",
+    ('app/client/fontsys.cpp', 'FontSys::Reset_Effects'):
+        "the client's own call to Get_Position 0x941E60 at 0x6D5D72, its result unused; removing it loses 0x6D5D40 "
+        "(C26, D14, run 2026-12-03-night)",
+    ('app/client/unknown_6ca0c0.cpp', 'FontSys::Update_Effect'):
+        "the client's own head.Get_Length() / tail.Get_Length() after RANDLETTER's Erase: a whole inlined Get_Length "
+        "(empty test, [buffer - 4], strlen, the length stored) at 0x6CA50B-0x6CA52D and 0x6CA7D7-0x6CA7FD, its result "
+        "unused (C58, F4, run 2026-12-03-night)",
 }
 
 
@@ -882,6 +1345,25 @@ def evidence_of(r):
     return ''
 
 
+def marked_cell(r):
+    m = r.get('marked')
+    if not m:
+        return '-'
+    return (m['kind'] + (' holds ' + ' '.join(m['holds'][:4]) if m['holds'] else ''))[:60].replace('|', '/')
+
+
+def held_index(rows):
+    """{address: [holder]}: each client function a layer / helper / pragma row (or a D302 mark) holds, with the
+    rows that hold it (`kind file:line function`)."""
+    out = {}
+    for r in rows:
+        hs = set(r.get('held') or []) if r['kind'] in HOLDER_KINDS else set()
+        hs |= set((r.get('marked') or {}).get('holds') or [])
+        for h in hs:
+            out.setdefault(h, []).append(f"{r['kind']} {r['file']}:{r['lines'][0]} {r['function'] or '-'}")
+    return {a: sorted(set(v)) for a, v in sorted(out.items())}
+
+
 def cmd_table(a):
     scan = load('scan') or {'rows': []}
     meas = load_measures()
@@ -891,10 +1373,16 @@ def cmd_table(a):
         if k.startswith('_sweep|'):
             rk, form = k[len('_sweep|'):].rsplit('|', 1)
             sweeps.setdefault(rk, {})[form] = v['verdict']
+    reg = register_measures()           # the committed register's measurements, by the device's text
+    carried = 0
     for r in scan['rows']:
         n = len(r.get('spans') or [])
-        r = {k: v for k, v in r.items() if k != 'spans'}
+        r = {k: v for k, v in r.items() if k not in ('spans', 'items')}
         m = meas.get(row_key(r))
+        rm, rsw = reg.get(text_key(r), (None, None))
+        if not m and rm:
+            m = rm
+            carried += 1
         if m:
             r['measure'] = m
         sw = sweeps.get(row_key(r))
@@ -902,6 +1390,8 @@ def cmd_table(a):
             r['sweep'] = {'reads': n, **{side: min([int(f[1:]) for f, v in sw.items() if f[0] == side[0]
                                                      and v in ('free', 'gains')], default=None)
                                          for side in ('first', 'last')}}
+        elif rsw and r.get('measure') is rm:
+            r['sweep'] = rsw
         ev = evidence_of(r)
         if m and m['verdict'] == 'holds':
             r['status'] = 'budget-held, ' + ('client-evidenced: ' + ev if ev else 'source unproven')
@@ -920,8 +1410,9 @@ def cmd_table(a):
     summ = {}
     for r in rows:
         s = summ.setdefault(r['kind'], {'rows': 0, 'exact': 0, 'measured': 0, 'holds': 0, 'free': 0, 'gains': 0,
-                                        'error': 0, 'evidenced': 0})
+                                        'error': 0, 'evidenced': 0, 'marked': 0})
         s['rows'] += 1
+        s['marked'] += bool(r.get('marked'))
         s['exact'] += r['exact']
         if 'measure' in r:
             s['measured'] += 1
@@ -930,11 +1421,12 @@ def cmd_table(a):
     held = sorted({(r['file'], x) for r in rows if r.get('measure', {}).get('verdict') == 'holds'
                    for x in r['measure'].get('lost_ledger', [])})
     freesets = {k.split('|', 1)[1]: v for k, v in meas.items() if k.startswith('_freeset|')}
-    summary = {'rows': len(rows), 'kinds': summ, 'held_pairs': len(held),
+    index = held_index(rows)
+    summary = {'rows': len(rows), 'kinds': summ, 'held_pairs': len(held), 'functions_held': len(index),
                'freesets': {f: {'verdict': v['verdict'], 'rows': len(v.get('rows', [])), 'lost': v.get('lost', []),
                                 'gained': v.get('gained', [])} for f, v in sorted(freesets.items())}}
     with open(OUT_JSON, 'w', encoding='utf-8', newline='\n') as f:
-        head = json.dumps({'summary': summary}, indent=1, sort_keys=True)
+        head = json.dumps({'summary': summary, 'held_index': index}, indent=1, sort_keys=True)
         f.write(head[:-2] + ',\n "rows": [\n')
         f.write(',\n'.join('  ' + json.dumps(r, sort_keys=True) for r in rows))
         f.write('\n ]\n}\n')
@@ -945,20 +1437,20 @@ def cmd_table(a):
           'device (trybatch.py --file-check). The kinds and verdicts are in the tool\'s docstring; rows in '
           'budget-devices.json.', '',
           f"Rows: {len(rows)}. Ledger pairs a measured device holds: {len(held)}.", '',
-          '| Kind | Rows | In exact functions | Measured | Holds pairs | Not needed | Costs pairs | Failed | Client-evidenced |',
-          '|---|---|---|---|---|---|---|---|---|']
+          '| Kind | Rows | In exact functions | Measured | Holds pairs | Not needed | Costs pairs | Failed | Client-evidenced | Marked (D302) |',
+          '|---|---|---|---|---|---|---|---|---|---|']
     for k in KINDS:
         if k in summ:
             s = summ[k]
             md.append(f"| {k} | {s['rows']} | {s['exact']} | {s['measured']} | {s['holds']} | {s['free']} | {s['gains']} "
-                      f"| {s['error']} | {s['evidenced']} |")
-    md += ['', '## Measured', '', '| Kind | File | Function | Address | Size | Lines | Verdict | Pairs lost without it |',
-           '|---|---|---|---|---|---|---|---|']
+                      f"| {s['error']} | {s['evidenced']} | {s['marked']} |")
+    md += ['', '## Measured', '', '| Kind | File | Function | Address | Size | Lines | Verdict | Pairs lost without it | Marked |',
+           '|---|---|---|---|---|---|---|---|---|']
     for r in rows:
         if 'measure' in r:
             m = r['measure']
             md.append(f"| {r['kind']} | {r['file']} | {r['function'][:40]} | {r['address'] or '-'} | {r['size']} | "
-                      f"{', '.join(map(str, r['lines'][:6]))} | {r['status']} | {' '.join(m.get('lost', [])[:8]) or '-'} |")
+                      f"{', '.join(map(str, r['lines'][:6]))} | {r['status']} | {' '.join(m.get('lost', [])[:8]) or '-'} | {marked_cell(r)} |")
     swept = [r for r in rows if r.get('sweep')]
     if swept:
         md += ['', '## Count sweeps (holding dead-read rows with several reads: the fewest kept with nothing lost)', '',
@@ -971,15 +1463,21 @@ def cmd_table(a):
         md += [f"| {f} | {len(v.get('rows', []))} | {v['verdict']} | {' '.join(v.get('lost', [])) or '-'} | "
                f"{' '.join(v.get('gained', [])) or '-'} |" for f, v in sorted(freesets.items())]
     md += ['', '## Unmeasured, by kind (exact functions first; every row is in the .json)', '',
-           '| Kind | File | Function | Address | Size | Lines | Found |', '|---|---|---|---|---|---|---|']
+           '| Kind | File | Function | Address | Size | Lines | Found | Marked |', '|---|---|---|---|---|---|---|---|']
     for r in rows:
         if 'measure' not in r:
             md.append(f"| {r['kind']} | {r['file']} | {r['function'][:40].replace('|', '/')} | {r['address'] or '-'}"
                       f"{'' if r['exact'] else ' (not exact)'} | {r['size']} | {', '.join(map(str, r['lines'][:6]))} | "
-                      f"{r['found'][:60].replace('|', '/')} |")
+                      f"{r['found'][:60].replace('|', '/')} | {marked_cell(r)} |")
+    if index:
+        md += ['', '## Functions held by a layer, helper or pragma (by address; every holder is a row above)', '',
+               '| Function held | Held by |', '|---|---|']
+        md += [f"| {a} | {'; '.join(h.replace('|', '/') for h in hs)} |" for a, hs in sorted(index.items())]
     with open(OUT_MD, 'w', encoding='utf-8', newline='\n') as f:
         f.write(NL.join(md) + NL)
-    print(f'table: {len(rows)} rows, {sum(s["measured"] for s in summ.values())} measured, '
+    print(f'table: {len(rows)} rows, {sum(s["measured"] for s in summ.values())} measured ({carried} from the '
+          f'committed register), {sum(s["marked"] for s in summ.values())} marked, {len(index)} functions held by '
+          f'layers / helpers / pragmas; '
           f'{sum(s["holds"] for s in summ.values())} hold pairs ({len(held)} ledger pairs), '
           f'{sum(s["free"] for s in summ.values())} not needed; {os.path.relpath(OUT_MD, ROOT)}')
     return 0
@@ -995,13 +1493,17 @@ def main(argv=None):
     m.add_argument('files', nargs='*')
     m.add_argument('--top', type=int, default=0, help='only the N files with the biggest held exact function')
     m.add_argument('--vms', type=int, default=2, help='VMs per file batch (trybatch --vms)')
-    m.add_argument('--kinds', help='comma list of kinds to measure (default: dead-read,auto-inline)')
+    m.add_argument('--kinds', help='comma list of kinds to measure (default: ' + ','.join(MEASURABLE) + ')')
     m.add_argument('--redo', action='store_true', help='measure files already measured again')
     m.add_argument('--sweep', action='store_true',
                    help="each holding dead-read row's count swept: only its first / last m of n reads kept")
     m.add_argument('--freeset', action='store_true',
                    help='per file, every device measured free alone removed together (the source change to make)')
     sub.add_parser('table')
+    c = sub.add_parser('check')
+    c.add_argument('--since', required=True, help='the revision to compare with (e.g. the merge base)')
+    c.add_argument('--to', help='the revision to check (default: the working tree)')
+    c.add_argument('--repo', help='the git tree (default: this tool\'s)')
     p = sub.add_parser('apply')
     p.add_argument('files', nargs='+')
     p.add_argument('--sweep', action='store_true', help='cut holding dead reads to the fewest the count sweep kept')
@@ -1011,7 +1513,7 @@ def main(argv=None):
     n.add_argument('--vms', type=int, default=2)
     a = ap.parse_args(argv)
     return {'scan': cmd_scan, 'forms': cmd_forms, 'measure': cmd_measure, 'table': cmd_table, 'apply': cmd_apply,
-            'nearmiss': cmd_nearmiss}[a.cmd](a)
+            'nearmiss': cmd_nearmiss, 'check': cmd_check}[a.cmd](a)
 
 
 if __name__ == '__main__':

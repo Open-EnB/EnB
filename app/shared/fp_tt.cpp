@@ -317,15 +317,16 @@ int FpTTClass::Steer(const Vector3 &target, Matrix3D *transforms, float dist, fl
 
 
 // 0x449EA0
-// NOT EXACT: register (173 masked rows, 55 with registers masked; nearest declared before count gives the client's count in ebx; frame 0x94 and 785 rows as the client; target_climb as Vector2(1, slope) * c keeps the pitch sine / cosine on the FPU as the client, the slope through WWMath::Clamp copies MaxSlope as the client): the pitch turns through Vector2::Rotate_Towards_Vector as the yaw does; this sits in esi (spilled) where the client keeps it in ebp, and the registers shift with it (forms in attempts.csv)
+// NOT EXACT: register (residue 80 of 785 rows; this in ebp, nearest in edi and frame 0x94 are the client's): the client keeps count in ebx and the obstacle list in a slot (ours the list in ebx), reads each obstacle's position from the stack temporary and picks other scratch registers for the dir = heading and x_axis copies. The client's own forms here: the two AvoidState arms each store Unknown2C and AvoidHeading (0x44A328 / 0x44A345, their own registers), and a second obstacle pointer lives in slot 0x54, set with nearest at 0x44A0E0 and the only receiver of Unknown_44AFD0 (forms in attempts.csv)
 int FpTTClass::Unknown_08(const Vector3 &target, Matrix3D *transforms, float dist, float &yaw, float &pitch, PxWrapper &proxim, float radius, DynamicObjectClass *self, Vector3 *aims)
 {
 	G_ASSERT(proxim.Get_Avoidance());
 	Vector3 pos = transforms[Frame_Toggle ^ 1].Get_Translation();
 	Vector3 delta = target - pos;
 	std::vector<DynamicObjectClass *> &list = proxim.Unknown_4568E0();
-	DynamicObjectClass *nearest = NULL;
+	DynamicObjectClass *other = NULL;	// NAME 2 builder: the obstacle again, in the client's second slot (0x54; only Unknown_44AFD0 is called on it)
 	int count = list.size();
+	DynamicObjectClass *nearest = NULL;	// NAME 2 builder: the obstacle chosen (the nearest inside its reach, else the nearest ahead)
 	bool inside = false;
 	Vector3 away;
 	if (count != 0) {
@@ -344,15 +345,17 @@ int FpTTClass::Unknown_08(const Vector3 &target, Matrix3D *transforms, float dis
 				float gap = sqrt(d2) - reach;
 				if (gap < best_inside) {
 					best_inside = gap;
-					nearest = obj;
+					other = obj;
 					away = d;
+					nearest = obj;
 				}
 			} else if (!inside) {
 				float ahead = Vector3::Dot_Product(d, delta) * inv_len;
 				if (ahead >= 0.0f && d2 - ahead * ahead <= reach2 && ahead - reach < best_ahead) {
 					best_ahead = ahead - reach;
-					nearest = obj;
+					other = obj;
 					away = d;
+					nearest = obj;
 				}
 			}
 		}
@@ -390,20 +393,17 @@ int FpTTClass::Unknown_08(const Vector3 &target, Matrix3D *transforms, float dis
 				dir.Y = inv * away.X;
 			}
 			if (Vector2::Dot_Product(dir, heading) < 0.0f) {
-				dir.X = -dir.X;
-				dir.Y = -dir.Y;
+				dir = -dir;
 			}
 			Vector3 fwd = nearest->Unknown_Dyn4C();
 			if (fwd.X * x_axis.X + fwd.Y * x_axis.Y + fwd.Z * x_axis.Z >= 0.70710677f && dist != 0.0f) {
 				float speed = nearest->Unknown_Dyn58();
-				if (speed / dist < 2.0f && speed / dist > 0.5f && (!nearest->Unknown_44AFD0() || (int)self < (int)nearest)) {
+				if (speed / dist < 2.0f && speed / dist > 0.5f && (!other->Unknown_44AFD0() || (int)self < (int)nearest)) {
 					if (Vector2::Perp_Dot_Product(dir, heading) > 0.0f) {
-						AvoidState = 2;
+						AvoidState = 2; Unknown2C = nearest; AvoidHeading = heading;
 					} else {
-						AvoidState = 1;
+						AvoidState = 1; Unknown2C = nearest; AvoidHeading.Set(heading);
 					}
-					Unknown2C = nearest;
-					AvoidHeading = heading;
 				}
 			}
 		} else {

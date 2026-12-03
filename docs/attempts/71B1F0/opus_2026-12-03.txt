@@ -1,0 +1,41 @@
+0x71B1F0 ControlKeysManager::Load_Key_Definitions, builder FM (Opus high), 2026-12-03: the FAIL_IF / G_ASSERT macro lead
+from F1's batch 17-18 (the two dead _DefaultPSW.size() that make the landed form exact sit at the two size FAIL_IF lines).
+
+Hypothesis: the client's release FAIL_IF (or G_ASSERT) carries its condition a second time in a form that is parsed and
+inlined (budget spent) but leaves no code, so our dead reads stand in for that copy. Refuted for every shape tried.
+
+Macro text. Ours (app/shared/g_assert.h): G_ASSERT(expr) ((expr) ? (void)0 : G_Assert_Report(#expr, __FILE__, __LINE__)),
+FAIL_IF(expr) if ((expr) && (Fail_If_Report(#expr, __FILE__, __LINE__), 1)): both compiled in, condition evaluated once
+(D165). E&B's two macros are not in EA's published code. EA's release assert / trace forms (ZH and Generals Debug.h
+DEBUG_LOG / DEBUG_ASSERTCRASH, wwdebug.h WWASSERT / WWASSERT_PRINT / WWDEBUG_SAY, Renegade wwdebug.h, WWDownload
+DownloadDebug.h, the tools' debug.h) all drop their arguments unparsed: ((void)0), empty, or {}. None parses them, so EA's
+text gives no budget-spending release form. The client's FAIL_IF code tests the condition once and calls 0x4E9450 once
+(0x71B932-0x71B963: the size conditions jump to shared push / call tails); a macro that evaluates the condition twice in
+emitted code would call any out-of-line condition twice, which exact functions with FAIL_IF(f()) exclude.
+
+Batch 1 (g_assert.h FAIL_IF forms, no dead reads; base res 5, MPPFHssiseHssiseNssiseR; client MPPFFHssiseHssiseNssiseR):
+  dead_reads_control (two _DefaultPSW.size() on the size FAIL_IF lines)  res 0 exact (F1's finding reproduced)
+  ... , 1 || (expr)  and  ... , sizeof(expr)                        res 5 (= base: folded / unevaluated, nothing spent)
+  ... if (0) (void)(expr); else  /  if (0) (void)(expr); else if ...  res 86  MNHssise...
+  ... , 0 && (expr), 1  /  ((expr) || (0 && (expr)))  /  (false && (expr)) || ...  res 154 (final resizes inline: raises)
+  while (0) (void)(expr); if ...                                     res 193
+Batch 2 (second copy on the two size lines only): (void)(C) before or after, bool dummy = (C): res 89 (MPPFN..., not the
+  dead read's MPPFF); if (0) (void)(C) before / after, 0 && (C): res 18 (MPFF: F right, one P too many inlined);
+  if (0) x.size(): res 47; FAIL_IF(C) else (void)(C): res 5; FAIL_IF(C) FAIL_IF(C) break: res 272.
+Batch 3 (an inline helper per FAIL_IF: identity bool / template, report wrapper, cond+report wrapper; an empty inline
+  trace call taking size() or the condition, defined one line above the function, so those two forms also move the
+  asserts' __LINE__): res 178-250; their call strings (MPPPP...) show they spend far more than the two dead reads.
+So only a plain dead x.size() statement spends what the client's source spends; a duplicated condition (the compare
+included) spends differently, and every code-free copy (if (0), 0 &&, false &&, while (0)) raises the budget or spends
+elsewhere.
+
+Cross-checks on two exact functions whose device sits beside a macro (device removed, macro forms in g_assert.h):
+  skill_data 0x6A4C20 (dead Get_Client() under FAIL_IF(!Get_Client())): no_device res 30; FAIL_IF forms if0_else,
+    and_zero, false_and_first, helper_bool all identical to no_device (they spend nothing there).
+  ui_verb 0x659240 (G_ASSERT(!Is_Active()); Buttons.size();): no_device res 41; G_ASSERT forms (0 ? (void)(expr) : 0
+    tail, 0 && (expr) in the report arm, false && first, if form, identity helper) all identical to no_device.
+Device census (run head 4bd39520a): of 115 marked `device (D302)` lines, 1 lies within 3 lines of a FAIL_IF / G_ASSERT
+(9 within 8); of the register's 312 dead-read / dead-find lines, 23 within 3 lines (13 sharing a name with the macro's
+argument, mostly pointer tests of the object the read goes through). Not a pattern.
+No project-wide verify run: no form made 0x71B1F0 exact (the item's gate). 0x71B1F0 stays at 5 rows.
+Do not retry: any FAIL_IF / G_ASSERT macro form above; the helper forms; the per-line copies.

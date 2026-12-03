@@ -177,7 +177,7 @@ void DecalLibraryClass::Get_Decal_Material(int i, const Vector4 &color, Unknown6
 		}
 	} else {
 		*mat_desc = SwatchArray[-(i + 1)];
-		// (budget-device audit 2026-11-19: a dead TextureArray.size() here is no longer needed (the file is exact without it))
+
 	}
 }
 

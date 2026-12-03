@@ -21,8 +21,8 @@ void ClientItemPropertyBuilderClass::Build(UIItemExaminationPropertyRouterBaseCl
 	Build_Effect_Properties(router);
 	Build_Flag_Properties(router);
 }
-static inline const RefCountPtr<ItemInfoClass> &Get_Template_Info(const ItemTemplateClass *item) { return(item->Info); }	// NAME 1 neutral [item 1]: neutral (D10); an inline layer the client spends budget on (InvDataPeekItem's member)
-static inline int Get_Item_Subcategory(const ItemTemplateClass *item) { return(item->Subcategory); }	// NAME 2 builder [item 1 neutral]; was Unknown_Item_Unknown08: neutral (D10); inline accessor layer for 0x521C10
+
+static inline int Get_Item_Subcategory(const ItemTemplateClass *item) { return(item->Subcategory); }	// device (D302): inline-helper, holds 0x521C10 (Item->Subcategory at its site loses it)  // NAME 2 builder [item 1 neutral]; was Unknown_Item_Unknown08: neutral (D10)
 // 0x521C10
 void ClientItemPropertyBuilderClass::Build_Basic_Properties(UIItemExaminationPropertyRouterBaseClass &router)
 {
@@ -32,7 +32,7 @@ void ClientItemPropertyBuilderClass::Build_Basic_Properties(UIItemExaminationPro
 	router.Route(ClientItemPropertyNameClass::Create(name));
 	router.Route(ClientItemPropertyCategoryClass::Create(Get_Item_Subcategory(Item)));
 	router.Route(ClientItemPropertyIconClass::Create(Create_Get(Item->Get_Icon_Texture())));
-	int value = 0; const RefCountPtr<ItemInfoClass> &template_info = Get_Template_Info(Item);	// NAME 5 assert [template_info, value 1]: the FAIL_IF '!template_info' (l.818)
+	int value = 0; const RefCountPtr<ItemInfoClass> &template_info = Item->Info;	// NAME 5 assert [template_info, value 1]: the FAIL_IF '!template_info' (l.818)
 	if (template_info->Get_Int(ITEM_INFO_TYPE, &value)) {
 		int subcategory = Item->Subcategory; int tech_level = Item->TechLevel; router.Route(ClientItemPropertyTypeClass::Create(tech_level, value, subcategory));	// NAME 2 builder [subcategory, tech_level]: the fields they read; was id, type; both branches start with the same loads, which VC6 hoists above the branch as the client has them
 	} else {
@@ -83,15 +83,15 @@ void ClientItemPropertyBuilderClass::Build_Basic_Properties(UIItemExaminationPro
 void ClientItemPropertyBuilderClass::Build_Attribute_Properties(UIItemExaminationPropertyRouterBaseClass &router)
 {
 	Data->Unknown_688830()->Get_Quality(Slot);
-	const RefCountPtr<ItemInfoClass> &template_info = Get_Template_Info(Item);	// NAME 5 assert: the FAIL_IF '!template_info' (l.155)  // NAME 1 [info, count, i, ok, base, actual, level and the cases' locals]: neutral
+	const RefCountPtr<ItemInfoClass> &template_info = Item->Info;	// NAME 5 assert: the FAIL_IF '!template_info' (l.155)  // NAME 1 [info, count, i, ok, base, actual, level and the cases' locals]: neutral
+	Data.Peek();	// device (D302): dead-read x7, holds 0x522860 0x4D2270
 	Data.Peek();
 	Data.Peek();
 	Data.Peek();
 	Data.Peek();
 	Data.Peek();
 	Data.Peek();
-	Data.Peek();
-	(void)(Slot + 100);
+	(void)(Slot + 100);	// device (D302): dead-sum x18, holds 0x522860 0x4D2270
 	(void)(Slot + 101);
 	(void)(Slot + 102);
 	(void)(Slot + 103);
@@ -812,7 +812,7 @@ void ClientItemPropertyBuilderClass::Build_Attribute_Properties(UIItemExaminatio
 // 0x527F40
 void ClientItemPropertyBuilderClass::Build_Effect_Properties(UIItemExaminationPropertyRouterBaseClass &router)
 {
-	const RefCountPtr<ItemInfoClass> &template_info = Get_Template_Info(Item);	// NAME 5 assert: the FAIL_IF '!template_info' (l.818)
+	const RefCountPtr<ItemInfoClass> &template_info = Item->Info;	// NAME 5 assert: the FAIL_IF '!template_info' (l.818)
 
 
 	FAIL_IF(!template_info) return;
@@ -832,7 +832,7 @@ void ClientItemPropertyBuilderClass::Build_Effect_Properties(UIItemExaminationPr
 
 void ClientItemPropertyBuilderClass::Unknown_528460(UIItemExaminationPropertyRouterBaseClass &router, const ItemEffectDescriptionClass &effects)
 {
-	unsigned int count = effects.Get_Effects().size();	// unused: an inline layer the client spends budget on (0x527F40 calls the RefCountPtr copies and both strings' _Tidy out of line)  // NAME 1 [count]: neutral
+	unsigned int count = effects.Get_Effects().size();	// device (D302): dead-read, holds 0x527F40 0x529350 (0x527F40 calls the RefCountPtr copies and both strings' _Tidy out of line)  // NAME 1 [count]: neutral
 	for (std::vector<ItemEffectClass>::const_iterator it = effects.Get_Effects().begin(); it != effects.Get_Effects().end(); ++it) {	// NAME 1 [it, special]: neutral
 		RefCountPtr<ClientItemPropertyClass> special = ClientItemPropertySpecialEffectClass::Create(*it);
 		router.Route(special);
@@ -843,27 +843,27 @@ void ClientItemPropertyBuilderClass::Unknown_528460(UIItemExaminationPropertyRou
 void ClientItemPropertyBuilderClass::Build_Flag_Properties(UIItemExaminationPropertyRouterBaseClass &router)
 {
 	ItemFlagsStruct flags = *(const ItemFlagsStruct *)&Item->Flags;	// NAME 1 [flags, special]: neutral
-	if (flags.Is_NotTradable()) {
+	if ((bool)flags.NotTradable) {
 		RefCountPtr<ClientItemPropertyClass> special = ClientItemPropertySpecialFlagClass::Create(3, "Not Tradable", "This item cannot be traded or sold.", 0, true);
 		router.Route(RefCountPtr<const ClientItemPropertyClass>(special));
 	}
-	if (flags.Is_Temporary()) {
+	if ((bool)flags.Temporary) {
 		RefCountPtr<ClientItemPropertyClass> special = ClientItemPropertySpecialFlagClass::Create(3, "Temporary", "This item will disappear when player logs out.", 0, true);
 		router.Route(RefCountPtr<const ClientItemPropertyClass>(special));
 	}
-	if (flags.Is_Unique()) {
+	if ((bool)flags.Unique) {
 		RefCountPtr<ClientItemPropertyClass> special = ClientItemPropertySpecialFlagClass::Create(3, "Unique", "Player cannot have more than one of this item.", 0, true);
 		router.Route(RefCountPtr<const ClientItemPropertyClass>(special));
 	}
-	if (flags.Is_NotStorable()) {
+	if ((bool)flags.NotStorable) {
 		RefCountPtr<ClientItemPropertyClass> special = ClientItemPropertySpecialFlagClass::Create(3, "Not Storable", "This item cannot be placed in storage.", 0, true);
 		router.Route(RefCountPtr<const ClientItemPropertyClass>(special));
 	}
-	if (flags.Is_NotDestroyable()) {
+	if ((bool)flags.NotDestroyable) {
 		RefCountPtr<ClientItemPropertyClass> special = ClientItemPropertySpecialFlagClass::Create(3, "Not Destroyable", "This item cannot be destroyed.", 0, true);
 		router.Route(RefCountPtr<const ClientItemPropertyClass>(special));
 	}
-	if (flags.Is_NotManufacturable()) {
+	if ((bool)flags.NotManufacturable) {
 		RefCountPtr<ClientItemPropertyClass> special = ClientItemPropertySpecialFlagClass::Create(3, "Not Manufacturable", "This item cannot be analyzed or manufactured.", 0, true);
 		router.Route(special);
 	}
@@ -876,8 +876,8 @@ void ClientItemPropertyBuilderClass::Build_Flag_Properties(UIItemExaminationProp
 **
 **	IP1, run 2026-11-08d: the constructor 0x521B80, destructor 0x521BB0, Build 0x521BD0, the effects' loop 0x528460
 **	(a member that never reads this: ret 8, inlined twice into 0x527F40) and the flags' specials 0x5285A0 exact (the
-**	flag tests are inline bool accessors: the client shifts each bit down and tests bit 0; a plain bitfield test or an
-**	explicit shift folds to a mask test); 0x521C10 (the name, id, icon, level, description, quality, structure and
+**	flag tests are bool conversions, (bool) casts since D9 2026-12-03 (the accessors held nothing): the client shifts each bit down and tests bit 0; a plain bitfield test or an
+**	explicit shift / != 0 folds to a mask test); 0x521C10 (the name, id, icon, level, description, quality, structure and
 **	maker properties; stack slots), 0x522860 (the template's attributes by id, each compared with the slot's delta
 **	copy: level 0 worse, 1 unchanged, 2 better; the requirements; the asserts on the client's lines 155-796) and
 **	0x527F40 (inline budget), all three exact now (0x522860 since B34, run 2026-11-27: see its comment). The callees in files the tree does not have yet are declared in

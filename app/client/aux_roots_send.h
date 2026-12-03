@@ -15,10 +15,80 @@
 
 #include "aux_roots_hull.h"
 
+#if (defined(AUX_ROOTS_ALL) || defined(AUX_CTORS_HULL)) && defined(AUX_CTORS_PLAYER)
+// DeltaHullClass's constructor, out of its class for the player's objects (auxroots.py SEND_OOC)
+inline
+DeltaHullClass::DeltaHullClass(int unknown) :	// NAME 2 d24 [unknown 1]: the class's (its declaration's tag)
+	UnknownSendRootClass(unknown, "Hull"),
+	Name("Name", ""),
+	Owner("Owner", ""),
+	Inventory("Inventory"),
+	HullIndex("HullIndex"),
+	BaseAsset("BaseAsset"),
+	ExchangeCost("ExchangeCost"),
+	Status("Status")
+{
+	Add(&Name);
+	Add(&Owner);
+	Add(&Inventory);
+	Add(&HullIndex);
+	Add(&BaseAsset);
+	Add(&ExchangeCost);
+	Add(&Status);
+	Initialize();
+}
+#endif
+
+#if defined(AUX_ROOTS_ALL) || defined(AUX_CTORS_SKILL)
+// Player.RPGInfo.Skills.N (0x753520)
+inline
+DeltaSkill::DeltaSkill(const char *name) :	// NAME 5 [name 2]: the class's (its declaration's tag)
+	DeltaContainer(name),
+	Level("Level"),
+	RecycleTime("RecycleTime"),
+	LastActivation("LastActivation", 0),
+	Availability("Availability"),
+	QuestOnlyLevels("QuestOnlyLevels"),
+	MaxSkillLevels("MaxSkillLevels"),
+	Affiliations("Affiliations", "")
+{
+	Add(&Level);
+	Add(&RecycleTime);
+	Add(&LastActivation);
+	Add(&Availability);
+	Add(&QuestOnlyLevels);
+	Add(&MaxSkillLevels);
+	Add(&Affiliations);
+}
+#endif
+
+#if defined(AUX_ROOTS_ALL) || defined(AUX_CTORS_SKILL)
+// Player.RPGInfo.SkillAbilities.N (0x7538B0)
+inline
+DeltaSkillAbility::DeltaSkillAbility(const char *name) :	// NAME 5 [name 2]: the class's (its declaration's tag)
+	DeltaContainer(name),
+	HasAbility("HasAbility"),
+	Usage("Usage"),
+	Targets("Targets"),
+	Range("Range"),
+	Radius("Radius"),
+	Validity("Validity"),
+	CanBeUsedWhileIncapacitated("CanBeUsedWhileIncapacitated")
+{
+	Add(&HasAbility);
+	Add(&Usage);
+	Add(&Targets);
+	Add(&Range);
+	Add(&Radius);
+	Add(&Validity);
+	Add(&CanBeUsedWhileIncapacitated);
+}
+#endif
+
 #if defined(AUX_ROOTS_ALL) || defined(AUX_CTORS_SKILL)
 // Player.RPGInfo (0x752E60)
 inline
-DeltaRPGInfoClass::DeltaRPGInfoClass(const char *name) :
+DeltaRPGInfoClass::DeltaRPGInfoClass(const char *name) :	// NAME 2 net7 [name 2]: the class's (its declaration's tag)
 	DeltaContainer(name),
 	Race("Race"),
 	Profession("Profession"),
@@ -56,56 +126,10 @@ DeltaRPGInfoClass::DeltaRPGInfoClass(const char *name) :
 }
 #endif
 
-#if defined(AUX_ROOTS_ALL) || defined(AUX_CTORS_SKILL)
-// Player.RPGInfo.Skills.N (0x753520)
-inline
-DeltaSkill::DeltaSkill(const char *name) :
-	DeltaContainer(name),
-	Level("Level"),
-	RecycleTime("RecycleTime"),
-	LastActivation("LastActivation", 0),
-	Availability("Availability"),
-	QuestOnlyLevels("QuestOnlyLevels"),
-	MaxSkillLevels("MaxSkillLevels"),
-	Affiliations("Affiliations", "")
-{
-	Add(&Level);
-	Add(&RecycleTime);
-	Add(&LastActivation);
-	Add(&Availability);
-	Add(&QuestOnlyLevels);
-	Add(&MaxSkillLevels);
-	Add(&Affiliations);
-}
-#endif
-
-#if defined(AUX_ROOTS_ALL) || defined(AUX_CTORS_SKILL)
-// Player.RPGInfo.SkillAbilities.N (0x7538B0)
-inline
-DeltaSkillAbility::DeltaSkillAbility(const char *name) :
-	DeltaContainer(name),
-	HasAbility("HasAbility"),
-	Usage("Usage"),
-	Targets("Targets"),
-	Range("Range"),
-	Radius("Radius"),
-	Validity("Validity"),
-	CanBeUsedWhileIncapacitated("CanBeUsedWhileIncapacitated")
-{
-	Add(&HasAbility);
-	Add(&Usage);
-	Add(&Targets);
-	Add(&Range);
-	Add(&Radius);
-	Add(&Validity);
-	Add(&CanBeUsedWhileIncapacitated);
-}
-#endif
-
 #if defined(AUX_ROOTS_ALL) || defined(AUX_CTORS_MISSION)
 // Player.Missions.N (0x753DF0)
 inline
-DeltaMission::DeltaMission(const char *name) :
+DeltaMission::DeltaMission(const char *name) :	// NAME 5 [name 2]: the class's (its declaration's tag)
 	DeltaContainer(name),
 	ID("ID", -1),
 	Name("Name", ""),
@@ -149,12 +173,25 @@ DeltaMission::DeltaMission(const char *name) :
 }
 #endif
 
+#if defined(AUX_CTORS_FACTION) && defined(AUX_CTORS_PLAYER)
+// DeltaReputationClass's constructor, out of its class for the player's objects (auxroots.py SEND_OOC)
+inline
+DeltaReputationClass::DeltaReputationClass(const char *name) :	// NAME 2 net7 [name 2]: the class's (its declaration's tag)
+	DeltaContainer(name),
+	Faction("Faction", 32),
+	Affiliation("Affiliation", "")
+{
+	Add(&Faction);
+	Add(&Affiliation);
+}
+#endif
+
 #include "aux_group_ctors.h"
 
 #if defined(AUX_ROOTS_ALL) || defined(AUX_CTORS_PLAYER)
 // Player (0x752510)
 inline
-DeltaPlayerClass::DeltaPlayerClass() :
+DeltaPlayerClass::DeltaPlayerClass() :	// NAME 2 d24: the class's (its declaration's tag)
 	UnknownSendRootClass(0, "Player"),
 	Money("Money", MoneyType(0)),
 	XPDebt("XPDebt"),
@@ -199,6 +236,6 @@ DeltaPlayerClass::DeltaPlayerClass() :
 
 // VC6 symbol pad (not the client's code): sclient.cpp's copy of 0x758210 matches only when the count of
 // the declarations it sees falls in a window (tools/re/auxroots.py SEND_SYMBOL_PAD)
-enum AuxRootsSendSymbolPadType { AUX_ROOTS_SEND_PAD_00, AUX_ROOTS_SEND_PAD_01, AUX_ROOTS_SEND_PAD_02, AUX_ROOTS_SEND_PAD_03, AUX_ROOTS_SEND_PAD_04, AUX_ROOTS_SEND_PAD_05, AUX_ROOTS_SEND_PAD_06, AUX_ROOTS_SEND_PAD_07, AUX_ROOTS_SEND_PAD_08, AUX_ROOTS_SEND_PAD_09, AUX_ROOTS_SEND_PAD_10, AUX_ROOTS_SEND_PAD_11, AUX_ROOTS_SEND_PAD_12, AUX_ROOTS_SEND_PAD_13, AUX_ROOTS_SEND_PAD_14, AUX_ROOTS_SEND_PAD_15, AUX_ROOTS_SEND_PAD_16, AUX_ROOTS_SEND_PAD_17, AUX_ROOTS_SEND_PAD_18, AUX_ROOTS_SEND_PAD_19, AUX_ROOTS_SEND_PAD_20, AUX_ROOTS_SEND_PAD_21, AUX_ROOTS_SEND_PAD_22, AUX_ROOTS_SEND_PAD_23, AUX_ROOTS_SEND_PAD_24, AUX_ROOTS_SEND_PAD_25, AUX_ROOTS_SEND_PAD_26, AUX_ROOTS_SEND_PAD_27, AUX_ROOTS_SEND_PAD_28, AUX_ROOTS_SEND_PAD_29, AUX_ROOTS_SEND_PAD_30, AUX_ROOTS_SEND_PAD_31, AUX_ROOTS_SEND_PAD_32, AUX_ROOTS_SEND_PAD_33, AUX_ROOTS_SEND_PAD_34, AUX_ROOTS_SEND_PAD_35, AUX_ROOTS_SEND_PAD_36, AUX_ROOTS_SEND_PAD_37, AUX_ROOTS_SEND_PAD_38 };	// NAME 1: a build aid (SC1)
+enum AuxRootsSendSymbolPadType { };	// NAME 1: a build aid (SC1)
 
 #endif //__AUX_ROOTS_SEND_H

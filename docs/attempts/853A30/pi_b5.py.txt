@@ -1,0 +1,29 @@
+HYPOTHESIS = ("0x853A30 batch 5: VC6 counts a folded branch's variable uses before it drops the code (register weights): "
+              "do r69 / r71 (the resend erase through one channel load) and r36 / r74 (now reloaded before pos) move "
+              "with what the folded Unknown_850200 body names (now, pos, buf, channel, index, m, Channels_)")
+FILE = 'app/wwudp/cordcon.cpp'
+SYMBOL = 'CordCon::pumpInternal'
+ADDRESS = 0x853A30
+F = FILE
+ELSE = '			DatagramCounter++;\n			buildHeader(head, &hlen, &counter);\n'
+FINAL = '		DatagramCounter++;\n		LastSendTime = now.getTime_t();\n'
+def both(body, body2=None):
+    d = 'if (Unknown_850200()) { ' + body + ' }'
+    d2 = 'if (Unknown_850200()) { ' + (body2 or body) + ' }'
+    return [(F, ELSE, '			' + d + ' ' + ELSE.lstrip('\t')), (F, FINAL, '		' + d2 + ' ' + FINAL.lstrip('\t'))]
+FORMS = {
+    'write_again': both('Xtime t(now); Udp_->Write(buf, pos, Ip_, Port_);'),
+    'inf_pos': both('Xtime t; INFMSG("Write " << pos);'),
+    'inf_three': both('Xtime t; INFMSG(channel << index << pos);'),
+    'stats_update': both('Xtime t(now); Stats_->Update(t);'),
+    'm_sendtime': both('Xtime t(now); t.update(); m->SendTime = t;'),
+    'string_buf': both('std::string s((const char *)buf, pos); INFMSG(s.c_str());'),
+    'sent_size': both('Xtime t; t.setMsec(Channels_[channel]->Sent.size()); t.update();'),
+    'mode': both('Xtime t; t.setMsec(Channels_[channel]->Mode); t.update();'),
+    'now_many': both('Xtime t(now); t -= now; t.update(); LastSendTime = now.getTime_t();'),
+    'now_ref': both('Xtime &t = now; Xtime u(t); u.update(); t.update();'),
+    'pos_many': both('Xtime t; t.setMsec(pos); t.setDay(pos); t.update();'),
+    'index_many': both('Xtime t; t.setMsec(index); t.setDay(index + channel); t.update();'),
+    'head': both('Xtime t; t.update(); buildHeader(head, &hlen, &counter);'),
+    'profile_write': both('WWPROFILE("Write"); Udp_->Write(buf, pos, Ip_, Port_);'),
+}

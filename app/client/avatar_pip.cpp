@@ -195,8 +195,8 @@ bool AvatarPipClass::Initialize(SpaceClientClass *sclient, const RefCountPtr<Ren
 
 
 // @0x7E3A20
-// NOT EXACT: order (4 masked rows): the client pushes the light's Set_Transform argument before the last translation
-// store; pos is a dead copy here (without it the distance's squares sum in another order)
+// 0x7E3A20 (exact: the camera position by const reference, the delta from it; the clip distance's sum carries a (float)
+// cast, one more instruction before VC6's scheduler, which then pushes &lm before the last translation store as the client)
 bool AvatarPipClass::Update_Avatar(const char *name, unsigned id, AvatarClass *avatar)
 {
 	bool changed = false;
@@ -258,9 +258,9 @@ bool AvatarPipClass::Update_Avatar(const char *name, unsigned id, AvatarClass *a
 			cam.Translate_Z(radius * 1.8f);
 		}
 		Camera->Set_Transform(cam);
-		Vector3 pos = cam.Get_Translation();
-		Vector3 delta = cam.Get_Translation() - target; float dist = delta.Length();
-		Camera->Set_Clip_Planes(0.1f, dist + dist);
+		const Vector3 &pos = cam.Get_Translation();	// NAME 2 builder: the camera's position
+		Vector3 delta = pos - target; float dist = delta.Length();	// NAME 2 builder [delta 2, dist 2]: from the target to the camera, its length
+		Camera->Set_Clip_Planes(0.1f, (float)(dist + dist));
 		Matrix3D lm(target);
 		lm.Translate(0.0f, dist * 1.5f, dist * 1.5f);
 

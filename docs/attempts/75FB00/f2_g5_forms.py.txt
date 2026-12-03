@@ -1,0 +1,50 @@
+HYPOTHESIS = ('F2 0x75FB00 batch 5 (lever: real inline forms move the row state, batch 3: AABoxClass::Contains makes r7 '
+              'exact): with Contains kept, a factorial over forms a Westwood source could have: the Extent growth '
+              '(three +=, += Vector3, a named Vector3), params initialised, one iterator per branch, box.Init(points, 16), '
+              'a const Matrix3D & local for the transform')
+FILE = 'app/client/enbscene.cpp'
+SYMBOL = 'ENBSceneClass::Cast_Box'
+ADDRESS = 0x75FB00
+
+T = '\t\t\t\t'
+INC = '#include "..\..\wwmath\wwmath.h"\n'
+INC_N = INC + '#include "..\..\wwmath\colmathinlines.h"\n'
+EXT = T + 'obj_box.Extent.X += radius;\n' + T + 'obj_box.Extent.Y += radius;\n' + T + 'obj_box.Extent.Z += radius;\n'
+IF = (T + 'if (WWMath::Fabs(center.X - obj_box.Center.X) <= obj_box.Extent.X &&\n'
+      + T + '\tWWMath::Fabs(center.Y - obj_box.Center.Y) <= obj_box.Extent.Y &&\n'
+      + T + '\tWWMath::Fabs(center.Z - obj_box.Center.Z) <= obj_box.Extent.Z) {\n')
+PAR = T + 'float params[3];\n' + T + 'params[0] = (float)i;\n' + T + 'params[1] = (float)j;\n' + T + 'params[2] = (float)k;\n'
+PAR_I = T + 'float params[3] = { (float)i, (float)j, (float)k };\n'
+IT = '\tRefMultiListIterator<RenderObjClass> it(&UnknownDC);\n\tif (ship) {\n\t\tfor (it.First(); !it.Is_Done(); it.Next()) {\n'
+IT2 = '\t} else {\n\t\tfor (it.First(); !it.Is_Done(); it.Next()) {\n'
+IT_PB = '\tif (ship) {\n\t\tRefMultiListIterator<RenderObjClass> it(&UnknownDC);\n\t\tfor (it.First(); !it.Is_Done(); it.Next()) {\n'
+IT2_PB = '\t} else {\n\t\tRefMultiListIterator<RenderObjClass> it(&UnknownDC);\n\t\tfor (it.First(); !it.Is_Done(); it.Next()) {\n'
+BOX = '\tAABoxClass box(points, 16);\n'
+BOX_I = '\tAABoxClass box;\n\tbox.Init(points, 16);\n'
+ITV = T + 'Matrix3D::Inverse_Transform_Vector(obj->Get_Transform(), from.Center, &center);\n'
+ITV_R = T + 'const Matrix3D &tm = obj->Get_Transform();\n' + T + 'Matrix3D::Inverse_Transform_Vector(tm, from.Center, &center);\n'
+
+EXTS = {
+    'e3': None,
+    'ev': T + 'obj_box.Extent += Vector3(radius, radius, radius);\n',
+    'en': T + 'Vector3 grow(radius, radius, radius);\n' + T + 'obj_box.Extent += grow;\n',
+}
+
+FORMS = {}
+for en, e in EXTS.items():
+    for pn, p in (('pa', None), ('pi', PAR_I)):
+        for itn, itf in (('i1', False), ('i2', True)):
+            for bn, b in (('bc', None), ('bi', BOX_I)):
+                for mn, m in (('m0', None), ('mr', ITV_R)):
+                    hs = [(INC, INC_N), (IF, T + 'if (obj_box.Contains(center)) {\n')]
+                    if e:
+                        hs.append((EXT, e))
+                    if p:
+                        hs.append((PAR, p))
+                    if itf:
+                        hs += [(IT, IT_PB), (IT2, IT2_PB)]
+                    if b:
+                        hs.append((BOX, b))
+                    if m:
+                        hs.append((ITV, m))
+                    FORMS['%s_%s_%s_%s_%s' % (en, pn, itn, bn, mn)] = hs

@@ -175,9 +175,9 @@ void AttributeSkillsInterface::Unknown_54()
 
 #include "..\shared\auxdata\auxdata.h"
 #include "aux_skill.h"				// (after auxdata.h, as ui_buff.cpp)
-// auxdata.h's find, set (+0x70) or changed since (+0x70 above 1), else NULL, through two inline layers (AuxDataName and the root copy inner, ui_analyze.cpp's form; IB2: in place of a dead size() read): the find is called out of line, as the client's
-template<class C> inline C *Unknown_Find_Set_Field_Inner(DeltaContainer * root, const char *name) { AuxDataName n(name); DeltaContainer *r = root; C *t = Unknown_Find_Field<C>(r, n); return((t && t->Is_Valid()) ? t : NULL); } template<class C> inline C *Unknown_Find_Set_Field(DeltaContainer * root, const char *name) { return(Unknown_Find_Set_Field_Inner<C>(root, name)); }	// NAME 1 neutral [root 2, name 2, n 1, r 1, t 1, Unknown_Find_Set_Field 1, root 2, name 2]: neutral (D10)
-template<class C> inline C *Unknown_Find_Changed_Field_Inner(DeltaContainer * root, const char *name) { AuxDataName n(name); DeltaContainer *r = root; C *t = Unknown_Find_Field<C>(r, n); return((t && t->Is_Changed()) ? t : NULL); } template<class C> inline C *Unknown_Find_Changed_Field(DeltaContainer * root, const char *name) { return(Unknown_Find_Changed_Field_Inner<C>(root, name)); }	// NAME 1 neutral [root 2, name 2, n 1, r 1, t 1, Unknown_Find_Changed_Field 1]: neutral (D10)
+// The set and changed fields through auxdata.h's finds by string (Unknown_Find_Set_Field_By_String, Unknown_Find_Changed_Field_By_String): the find is called out of line in both branches, as the client's
+
+// (was this file's Unknown_Find_Changed_Field over Unknown_Find_Changed_Field_Inner: auxdata.h's changed find by string has the same layers)
 // 0x54A640
 // The text and the font in the found block (if (points) { ... }): the client's frame (0x54) shares one AuxDataName slot between the finds and puts the font in arg's slot
 void AttributeSkillsInterface::Update_Skill_Points(bool arg)
@@ -185,9 +185,9 @@ void AttributeSkillsInterface::Update_Skill_Points(bool arg)
 	DeltaContainer *aux_data = (DeltaContainer *)Client->As_Space_Client()->AuxData;
 	DeltaTemplateClass<int> *points;
 	if (arg) {
-		points = Unknown_Find_Set_Field<DeltaTemplateClass<int> >(aux_data, "RPGInfo.SkillPoints");
+		points = Unknown_Find_Set_Field_By_String<DeltaTemplateClass<int> >(aux_data, "RPGInfo.SkillPoints");
 	} else {
-		points = Unknown_Find_Changed_Field<DeltaTemplateClass<int> >(aux_data, "RPGInfo.SkillPoints");
+		points = Unknown_Find_Changed_Field_By_String<DeltaTemplateClass<int> >(aux_data, "RPGInfo.SkillPoints");
 	}
 	if (points) {
 

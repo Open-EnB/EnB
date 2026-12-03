@@ -1,0 +1,63 @@
+HYPOTHESIS = 'Split_Four without the Split_Text layer and without the pragma: the layer is a device (D302); forms that copy what the inlined layer copied (ch, the parts pointer, p), a part pointer stepped on a comma (the client strength-reduces to ebp += 4)'
+FILE = 'app/client/fontdatabase.cpp'
+SYMBOL = 'FontDatabaseClass::Split_Four'
+ADDRESS = 0x6C2A10
+
+PRAGMA_OFF = "#pragma auto_inline(off)\t// Split_Four 0x6C2A10 out of line (Get_Blend_Type, Get_Direction, Get_Effect_Type and Parse_Justify need no pragma)\n"
+PRAGMA_ON = "}\n#pragma auto_inline(on)\n"
+
+SPLIT_OLD = ("static inline void Split_Text(char ch, const char *p, StringClass *parts)\t\t// NAME 1: an inline layer with no client address (its locals take the client's registers in Split_Four)\n"
+             "{\n"
+             "\tint index = 0;\n"
+             "\tdo {\n"
+             "\t\tif (ch == ',') index++; else parts[index] += ch;\n"
+             "\t\tch = *++p;\n"
+             "\t} while (ch != 0);\n"
+             "}\n"
+             "void FontDatabaseClass::Split_Four(const char *text, StringClass *values)\n"
+             "{\n"
+             "\tchar ch = *text;\n"
+             "\tStringClass parts[4];\n"
+             "\tif (ch != 0) Split_Text(ch, text, parts);\n"
+             "\tfor (int i = 0; i < 4; i++) {\n"
+             "\t\tvalues[i] = parts[i];\n"
+             "\t}\n"
+             "}\n")
+
+
+def body(lines):
+    """Split_Four's text as 17 lines (the layer's 8 + the function's 9), blank lines first."""
+    text = ("void FontDatabaseClass::Split_Four(const char *text, StringClass *values)\n{\n"
+            + "".join(l + "\n" for l in lines)
+            + "\tfor (int i = 0; i < 4; i++) {\n\t\tvalues[i] = parts[i];\n\t}\n}\n")
+    n = text.count("\n")
+    assert n <= 17, n
+    return "\n" * (17 - n) + text
+
+
+NOP = [(PRAGMA_OFF, "\n"), (PRAGMA_ON, "}\n\n")]
+
+F = {}
+F['justify'] = body(["\tchar ch = *text;", "\tStringClass parts[4];", "\tif (ch != 0) {", "\t\tint index = 0;",
+                     "\t\tconst char *p = text;", "\t\tdo {", "\t\t\tif (ch == ',') index++; else parts[index] += ch;",
+                     "\t\t\tch = *++p;", "\t\t} while (ch != 0);", "\t}"])
+F['part_ptr'] = body(["\tchar ch = *text;", "\tStringClass parts[4];", "\tif (ch != 0) {", "\t\tStringClass *part = parts;",
+                      "\t\tconst char *p = text;", "\t\tdo {", "\t\t\tif (ch == ',') part++; else *part += ch;",
+                      "\t\t\tch = *++p;", "\t\t} while (ch != 0);", "\t}"])
+F['copies'] = body(["\tchar ch = *text;", "\tStringClass parts[4];", "\tif (ch != 0) {",
+                    "\t\tchar c = ch; const char *p = text; StringClass *list = parts;", "\t\tint index = 0;", "\t\tdo {",
+                    "\t\t\tif (c == ',') index++; else list[index] += c;", "\t\t\tc = *++p;", "\t\t} while (c != 0);", "\t}"])
+F['copy_parts'] = body(["\tchar ch = *text;", "\tStringClass parts[4];", "\tif (ch != 0) {",
+                        "\t\tStringClass *list = parts; const char *p = text;", "\t\tint index = 0;", "\t\tdo {",
+                        "\t\t\tif (ch == ',') index++; else list[index] += ch;", "\t\t\tch = *++p;", "\t\t} while (ch != 0);", "\t}"])
+F['copy_ch'] = body(["\tchar ch = *text;", "\tStringClass parts[4];", "\tif (ch != 0) {",
+                     "\t\tchar c = ch; const char *p = text;", "\t\tint index = 0;", "\t\tdo {",
+                     "\t\t\tif (c == ',') index++; else parts[index] += c;", "\t\t\tc = *++p;", "\t\t} while (c != 0);", "\t}"])
+F['walk_text_ptr'] = body(["\tchar ch = *text;", "\tStringClass parts[4];", "\tif (ch != 0) {", "\t\tStringClass *part = parts;",
+                           "\t\tdo {", "\t\t\tif (ch == ',') part++; else *part += ch;",
+                           "\t\t\tch = *++text;", "\t\t} while (ch != 0);", "\t}"])
+F['part_ptr_c'] = body(["\tchar ch = *text;", "\tStringClass parts[4];", "\tif (ch != 0) {",
+                        "\t\tchar c = ch; const char *p = text; StringClass *part = parts;", "\t\tdo {",
+                        "\t\t\tif (c == ',') part++; else *part += c;", "\t\t\tc = *++p;", "\t\t} while (c != 0);", "\t}"])
+
+FORMS = {k: NOP + [(SPLIT_OLD, v)] for k, v in F.items()}

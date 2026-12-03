@@ -1,0 +1,570 @@
+HYPOTHESIS = ("0x8B4A90: the client computes a << 5 (slot 0x2c) and a >> 27 (eax) before the f / K branches and keeps t in a slot "
+              "with ebp as a reloaded cache: f(t, b, c, d) and K(t) as inline functions inside the one sum expression "
+              "(FIPS 180-1's notation), their parameter copies taking t's weight")
+FILE = 'libs/wwonline/wlib/unknown_8b45b0.cpp'
+SYMBOL = 'Cord_SHA'
+ADDRESS = 0x8B4A90
+
+OLD_DEF = '''#define ROTL(n, x)	(((x) << (n)) | ((x) >> (32 - (n))))
+'''
+
+F_RET = '''static inline unsigned long SHA_F(unsigned t, unsigned long b, unsigned long c, unsigned long d)
+{
+	if (t < 20) {
+		return (b & c) | (~b & d);
+	}
+	if (t >= 40 && t < 60) {
+		return (b & c) | ((b | c) & d);
+	}
+	return b ^ c ^ d;
+}
+'''
+F_ELSE = '''static inline unsigned long SHA_F(unsigned t, unsigned long b, unsigned long c, unsigned long d)
+{
+	if (t < 20) {
+		return (b & c) | (~b & d);
+	} else if (t >= 40 && t < 60) {
+		return (b & c) | ((b | c) & d);
+	} else {
+		return b ^ c ^ d;
+	}
+}
+'''
+F_LOC = '''static inline unsigned long SHA_F(unsigned t, unsigned long b, unsigned long c, unsigned long d)
+{
+	unsigned long f;
+	if (t < 20) {
+		f = (b & c) | (~b & d);
+	} else if (t >= 40 && t < 60) {
+		f = (b & c) | ((b | c) & d);
+	} else {
+		f = b ^ c ^ d;
+	}
+	return f;
+}
+'''
+K_RET = '''static inline unsigned long SHA_K(unsigned t)
+{
+	if (t < 20) {
+		return 0x5A827999;
+	}
+	if (t < 40) {
+		return 0x6ED9EBA1;
+	}
+	if (t < 60) {
+		return 0x8F1BBCDC;
+	}
+	return 0xCA62C1D6;
+}
+'''
+K_ELSE = '''static inline unsigned long SHA_K(unsigned t)
+{
+	if (t < 20) {
+		return 0x5A827999;
+	} else if (t < 40) {
+		return 0x6ED9EBA1;
+	} else if (t < 60) {
+		return 0x8F1BBCDC;
+	} else {
+		return 0xCA62C1D6;
+	}
+}
+'''
+K_LOC = '''static inline unsigned long SHA_K(unsigned t)
+{
+	unsigned long k;
+	if (t < 20) {
+		k = 0x5A827999;
+	} else if (t < 40) {
+		k = 0x6ED9EBA1;
+	} else if (t < 60) {
+		k = 0x8F1BBCDC;
+	} else {
+		k = 0xCA62C1D6;
+	}
+	return k;
+}
+'''
+ROTL_FN = '''static inline unsigned long SHA_ROTL(int n, unsigned long x)
+{
+	return (x << n) | (x >> (32 - n));
+}
+'''
+
+OLD_BODY = '''			unsigned long hi = a << 5;
+			unsigned long lo = a >> 27;
+			unsigned long f, k;
+			if (t < 20) {
+				f = (b & c) | (~b & d);
+			} else if (t >= 40 && t < 60) {
+				f = (b & c) | ((b | c) & d);
+			} else {
+				f = b ^ c ^ d;
+			}
+			if (t < 20) {
+				k = 0x5A827999;
+			} else if (t < 40) {
+				k = 0x6ED9EBA1;
+			} else if (t < 60) {
+				k = 0x8F1BBCDC;
+			} else {
+				k = 0xCA62C1D6;
+			}
+			unsigned long temp = (lo | hi) + k + f + e + w[t];
+'''
+
+SUMS = {
+    'fewk': 'ROTL(5, a) + SHA_F(t, b, c, d) + e + w[t] + SHA_K(t)',
+    'kfew': 'ROTL(5, a) + SHA_K(t) + SHA_F(t, b, c, d) + e + w[t]',
+    'fkew': 'ROTL(5, a) + SHA_F(t, b, c, d) + SHA_K(t) + e + w[t]',
+    'fekw': 'ROTL(5, a) + SHA_F(t, b, c, d) + e + SHA_K(t) + w[t]',
+}
+
+FORMS = {}
+for sname, s in SUMS.items():
+    for fname, fk in (('ret', F_RET + K_RET), ('else', F_ELSE + K_ELSE), ('loc', F_LOC + K_LOC)):
+        FORMS['%s_%s' % (sname, fname)] = [(OLD_DEF, OLD_DEF + fk), (OLD_BODY, '\t\t\tunsigned long temp = %s;\n' % s)]
+# the rotate as an inline function too
+FORMS['fewk_ret_rotfn'] = [(OLD_DEF, OLD_DEF + ROTL_FN + F_RET + K_RET),
+                           (OLD_BODY, '\t\t\tunsigned long temp = SHA_ROTL(5, a) + SHA_F(t, b, c, d) + e + w[t] + SHA_K(t);\n')]
+FORMS['kfew_ret_rotfn'] = [(OLD_DEF, OLD_DEF + ROTL_FN + F_RET + K_RET),
+                           (OLD_BODY, '\t\t\tunsigned long temp = SHA_ROTL(5, a) + SHA_K(t) + SHA_F(t, b, c, d) + e + w[t];\n')]
+# only K / only F as functions, hi / lo kept
+FORMS['hilo_fk'] = [(OLD_DEF, OLD_DEF + F_RET + K_RET),
+                    (OLD_BODY, '\t\t\tunsigned long hi = a << 5;\n\t\t\tunsigned long lo = a >> 27;\n\t\t\tunsigned long temp = (lo | hi) + SHA_K(t) + SHA_F(t, b, c, d) + e + w[t];\n')]
+
+# ---- batch 2: hi / lo statements kept, F / K inline in each mix
+HILO = '\t\t\tunsigned long hi = a << 5;\n\t\t\tunsigned long lo = a >> 27;\n'
+F_STMT = '''			unsigned long f;
+			if (t < 20) {
+				f = (b & c) | (~b & d);
+			} else if (t >= 40 && t < 60) {
+				f = (b & c) | ((b | c) & d);
+			} else {
+				f = b ^ c ^ d;
+			}
+'''
+K_STMT = '''			unsigned long k;
+			if (t < 20) {
+				k = 0x5A827999;
+			} else if (t < 40) {
+				k = 0x6ED9EBA1;
+			} else if (t < 60) {
+				k = 0x8F1BBCDC;
+			} else {
+				k = 0xCA62C1D6;
+			}
+'''
+B2 = {}
+DEFS = (OLD_DEF, OLD_DEF + F_RET + K_RET)
+def T(s): return '\t\t\tunsigned long temp = %s;\n' % s
+B2['h_fewk'] = [DEFS, (OLD_BODY, HILO + T('(lo | hi) + SHA_F(t, b, c, d) + e + w[t] + SHA_K(t)'))]
+B2['h_fkew'] = [DEFS, (OLD_BODY, HILO + T('(lo | hi) + SHA_F(t, b, c, d) + SHA_K(t) + e + w[t]'))]
+B2['h_fl_kl'] = [DEFS, (OLD_BODY, HILO + '\t\t\tunsigned long f = SHA_F(t, b, c, d);\n\t\t\tunsigned long k = SHA_K(t);\n' + T('(lo | hi) + k + f + e + w[t]'))]
+B2['h_fs_ki'] = [DEFS, (OLD_BODY, HILO + F_STMT + T('(lo | hi) + SHA_K(t) + f + e + w[t]'))]
+B2['h_fs_kl'] = [DEFS, (OLD_BODY, HILO + F_STMT + '\t\t\tunsigned long k = SHA_K(t);\n' + T('(lo | hi) + k + f + e + w[t]'))]
+B2['h_fi_ks'] = [DEFS, (OLD_BODY, HILO + K_STMT + T('(lo | hi) + k + SHA_F(t, b, c, d) + e + w[t]'))]
+B2['h_fl_ks'] = [DEFS, (OLD_BODY, HILO + '\t\t\tunsigned long f = SHA_F(t, b, c, d);\n' + K_STMT + T('(lo | hi) + k + f + e + w[t]'))]
+B2['r_fl_kl'] = [DEFS, (OLD_BODY, '\t\t\tunsigned long r = ROTL(5, a);\n\t\t\tunsigned long f = SHA_F(t, b, c, d);\n\t\t\tunsigned long k = SHA_K(t);\n' + T('r + k + f + e + w[t]'))]
+B2['fl_kl_rot'] = [DEFS, (OLD_BODY, '\t\t\tunsigned long f = SHA_F(t, b, c, d);\n\t\t\tunsigned long k = SHA_K(t);\n' + T('ROTL(5, a) + k + f + e + w[t]'))]
+B2['temp_acc'] = [DEFS, (OLD_BODY, '\t\t\tunsigned long temp = ROTL(5, a);\n\t\t\ttemp += SHA_F(t, b, c, d);\n\t\t\ttemp += e;\n\t\t\ttemp += w[t];\n\t\t\ttemp += SHA_K(t);\n')]
+import os
+if os.environ.get('SHA_BATCH') == '2':
+    FORMS = B2
+
+# ---- batch 3: FIPS 180-1's four ranges of f (VC6 merges the two parity tails: jb / jae to one block)
+F4 = '''			if (t < 20) {
+				f = (b & c) | (~b & d);
+			} else if (t < 40) {
+				f = b ^ c ^ d;
+			} else if (t < 60) {
+				f = (b & c) | ((b | c) & d);
+			} else {
+				f = b ^ c ^ d;
+			}
+'''
+F3OLD = '''			if (t < 20) {
+				f = (b & c) | (~b & d);
+			} else if (t >= 40 && t < 60) {
+				f = (b & c) | ((b | c) & d);
+			} else {
+				f = b ^ c ^ d;
+			}
+'''
+B3 = {}
+B3['f4'] = [(F3OLD, F4)]
+B3['f4_rot'] = [(F3OLD, F4), ('			unsigned long hi = a << 5;\n			unsigned long lo = a >> 27;\n', ''), ('(lo | hi) + k + f + e + w[t]', 'ROTL(5, a) + k + f + e + w[t]')]
+B3['f4_rot_fewk'] = [(F3OLD, F4), ('			unsigned long hi = a << 5;\n			unsigned long lo = a >> 27;\n', ''), ('(lo | hi) + k + f + e + w[t]', 'ROTL(5, a) + f + e + w[t] + k')]
+F4B = F4.replace('f = b ^ c ^ d;\n\t\t\t} else if (t < 60)', 'f = d ^ c ^ b;\n\t\t\t} else if (t < 60)')
+B3['f4_swapped'] = [(F3OLD, F4B)]
+if os.environ.get('SHA_BATCH') == '3':
+    FORMS = B3
+
+# ---- batch 4: on f4, the sum's order (24 permutations) and where nblocks is made
+import itertools
+B4 = {}
+SUM_OLD = '(lo | hi) + k + f + e + w[t]'
+for p in itertools.permutations(['k', 'f', 'e', 'w[t]']):
+    name = 's_' + ''.join(x[0] for x in p)
+    if name == 's_kfew':
+        continue
+    B4[name] = [(F3OLD, F4), (SUM_OLD, '(lo | hi) + ' + ' + '.join(p))]
+NB_OLD = '''	nblocks = total / 64;
+
+	digest[0] = 0x67452301;
+	digest[1] = 0xEFCDAB89;
+	digest[2] = 0x98BADCFE;
+	digest[3] = 0x10325476;
+	digest[4] = 0xC3D2E1F0;
+'''
+NB_AFTER = '''
+	digest[0] = 0x67452301;
+	digest[1] = 0xEFCDAB89;
+	digest[2] = 0x98BADCFE;
+	digest[3] = 0x10325476;
+	digest[4] = 0xC3D2E1F0;
+	nblocks = total / 64;
+'''
+B4['nb_after'] = [(F3OLD, F4), (NB_OLD, NB_AFTER)]
+B4['nb_none'] = [(F3OLD, F4), (NB_OLD, NB_AFTER.replace('	nblocks = total / 64;\n', '')), ('i < nblocks; i++', 'i < total / 64; i++'),
+                 ('if (i == nblocks - 2)', 'if (i == total / 64 - 2)'), ('if (i == nblocks - 1)', 'if (i == total / 64 - 1)'), ('	unsigned nblocks;\n', '')]
+if os.environ.get('SHA_BATCH') == '4':
+    FORMS = B4
+
+# ---- batch 5: on f4 + nb_after, what fixes the sum's order (k, f, e, w[t] in the client)
+B5 = {}
+BASE5 = [(F3OLD, F4), (NB_OLD, NB_AFTER)]
+KT = '((t < 20) ? 0x5A827999 : (t < 40) ? 0x6ED9EBA1 : (t < 60) ? 0x8F1BBCDC : 0xCA62C1D6)'
+FT = '((t < 20) ? ((b & c) | (~b & d)) : (t < 40) ? (b ^ c ^ d) : (t < 60) ? ((b & c) | ((b | c) & d)) : (b ^ c ^ d))'
+K_OLD = K_STMT.replace('			unsigned long k;\n', '')
+FULL_OLD = '			unsigned long f, k;\n' + F3OLD + K_OLD + '			unsigned long temp = (lo | hi) + k + f + e + w[t];\n'
+def full(decl, fpart, kpart, s):
+    return [(FULL_OLD, decl + fpart + kpart + s), (NB_OLD, NB_AFTER)]
+B5['kt_sum'] = full('			unsigned long f;\n', F4, '', T('(lo | hi) + ' + KT + ' + f + e + w[t]'))
+B5['kt_ft_sum'] = full('', '', '', T('(lo | hi) + ' + KT + ' + ' + FT + ' + e + w[t]'))
+B5['ft_kt_sum'] = full('', '', '', T('(lo | hi) + ' + FT + ' + ' + KT + ' + e + w[t]'))
+B5['ft_e_w_kt'] = full('', '', '', T('(lo | hi) + ' + FT + ' + e + w[t] + ' + KT))
+B5['acc_each'] = BASE5 + [('			unsigned long temp = (lo | hi) + k + f + e + w[t];\n',
+                           '			unsigned long temp = lo | hi;\n			temp += k;\n			temp += f;\n			temp += e;\n			temp += w[t];\n')]
+B5['acc_w'] = BASE5 + [('			unsigned long temp = (lo | hi) + k + f + e + w[t];\n',
+                        '			unsigned long temp = (lo | hi) + k + f + e;\n			temp += w[t];\n')]
+B5['acc_kf'] = BASE5 + [('			unsigned long temp = (lo | hi) + k + f + e + w[t];\n',
+                         '			unsigned long temp = (lo | hi) + k + f;\n			temp += e + w[t];\n')]
+B5['paren'] = BASE5 + [('(lo | hi) + k + f + e + w[t]', '((((lo | hi) + k) + f) + e) + w[t]')]
+B5['w_local'] = BASE5 + [('			unsigned long temp = (lo | hi) + k + f + e + w[t];\n',
+                          '			unsigned long x = w[t];\n			unsigned long temp = (lo | hi) + k + f + e + x;\n')]
+B5['wp'] = BASE5 + [('(lo | hi) + k + f + e + w[t]', '(lo | hi) + k + f + e + *wp++'),
+                    ('		for (t = 0; t < 80; t++) {\n			unsigned long hi', '		unsigned long *wp = w;\n		for (t = 0; t < 80; t++) {\n			unsigned long hi')]
+B5['rot_tern'] = [(FULL_OLD.replace('			unsigned long f, k;\n', '			unsigned long hi = a << 5;\n			unsigned long lo = a >> 27;\n			unsigned long f, k;\n'),
+                   T('ROTL(5, a) + ' + KT + ' + ' + FT + ' + e + w[t]')), (NB_OLD, NB_AFTER)]
+B5['rot_tern_fk'] = [(FULL_OLD.replace('			unsigned long f, k;\n', '			unsigned long hi = a << 5;\n			unsigned long lo = a >> 27;\n			unsigned long f, k;\n'),
+                   T('ROTL(5, a) + ' + FT + ' + ' + KT + ' + e + w[t]')), (NB_OLD, NB_AFTER)]
+if os.environ.get('SHA_BATCH') == '5':
+    FORMS = B5
+
+# ---- batch 6: on f4 + nb_after, w[t] last in the sum (the client adds k, f, e, then w[t] between the rotation's moves)
+B6 = {}
+TAIL_OLD = '''			unsigned long temp = (lo | hi) + k + f + e + w[t];
+			e = d;
+			d = c;
+			c = ROTL(30, b);
+			b = a;
+			a = temp;
+'''
+def tail(s): return BASE5 + [(TAIL_OLD, s)]
+B6['a_plus_w'] = tail('''			unsigned long temp = (lo | hi) + k + f + e;
+			e = d;
+			d = c;
+			c = ROTL(30, b);
+			b = a;
+			a = temp + w[t];
+''')
+B6['w_after_e'] = tail('''			unsigned long temp = (lo | hi) + k + f + e;
+			e = d;
+			temp += w[t];
+			d = c;
+			c = ROTL(30, b);
+			b = a;
+			a = temp;
+''')
+B6['w_after_d'] = tail('''			unsigned long temp = (lo | hi) + k + f + e;
+			e = d;
+			d = c;
+			temp += w[t];
+			c = ROTL(30, b);
+			b = a;
+			a = temp;
+''')
+B6['e_acc'] = tail('''			e += (lo | hi) + k + f + w[t];
+			unsigned long temp = e;
+			e = d;
+			d = c;
+			c = ROTL(30, b);
+			b = a;
+			a = temp;
+''')
+B6['decl_w_late'] = BASE5 + [('	unsigned long w[80];\n', ''), ('	unsigned t;\n', '	unsigned t;\n	unsigned long w[80];\n')]
+B6['decl_kf'] = BASE5 + [('unsigned long f, k;', 'unsigned long k, f;')]
+B6['decl_abcde_late'] = BASE5 + [('''		unsigned long a = digest[0];
+		unsigned long b = digest[1];
+		unsigned long c = digest[2];
+		unsigned long d = digest[3];
+		unsigned long e = digest[4];
+''', '''		a = digest[0];
+		b = digest[1];
+		c = digest[2];
+		d = digest[3];
+		e = digest[4];
+'''), ('	unsigned long w[80];\n', '	unsigned long a, b, c, d, e;\n	unsigned long w[80];\n')]
+B6['w_first_src'] = BASE5 + [('(lo | hi) + k + f + e + w[t]', 'w[t] + e + f + k + (lo | hi)')]
+B6['t_int_w'] = BASE5 + [('(lo | hi) + k + f + e + w[t]', '(lo | hi) + k + f + e + w[(int)t]')]
+B6['w_deref'] = BASE5 + [('(lo | hi) + k + f + e + w[t]', '(lo | hi) + k + f + e + *(w + t)')]
+if os.environ.get('SHA_BATCH') == '6':
+    FORMS = B6
+
+# ---- batch 7: on f4 + nb_after, an explicit w pointer declared before a..e (the sum's operands in reverse order of declaration?)
+B7 = {}
+TOP = ('	unsigned t;\n', '	unsigned t;\n	unsigned long *wp;\n')
+TOP0 = ('	unsigned long block[2][16];\n', '	unsigned long *wp;\n	unsigned long block[2][16];\n')
+LOOP = '		for (t = 0; t < 80; t++) {\n			unsigned long hi'
+SUMW = '(lo | hi) + k + f + e + w[t]'
+for nm, top in (('top', TOP), ('top0', TOP0)):
+    B7[nm + '_inc_sum'] = BASE5 + [top, (LOOP, '		wp = w;\n' + LOOP), (SUMW, '(lo | hi) + k + f + e + *wp++')]
+    B7[nm + '_inc_for'] = BASE5 + [top, (LOOP, LOOP.replace('t = 0; t < 80; t++', 't = 0, wp = w; t < 80; t++, wp++')), (SUMW, '(lo | hi) + k + f + e + *wp')]
+    B7[nm + '_inc_end'] = BASE5 + [top, (LOOP, '		wp = w;\n' + LOOP), (SUMW, '(lo | hi) + k + f + e + *wp'), ('			a = temp;\n', '			a = temp;\n			wp++;\n')]
+B7['abcde_before_w'] = BASE5 + [('''		unsigned long a = digest[0];
+		unsigned long b = digest[1];
+		unsigned long c = digest[2];
+		unsigned long d = digest[3];
+		unsigned long e = digest[4];
+''', '''		a = digest[0];
+		b = digest[1];
+		c = digest[2];
+		d = digest[3];
+		e = digest[4];
+'''), ('	unsigned long block[2][16];\n', '	unsigned long a, b, c, d, e;\n	unsigned long block[2][16];\n')]
+B7['wt_local_top'] = BASE5 + [TOP0[0:1] + ('	unsigned long x;\n	unsigned long block[2][16];\n',), (TAIL_OLD.split('\n')[0] + '\n', '			x = w[t];\n			unsigned long temp = (lo | hi) + k + f + e + x;\n')]
+if os.environ.get('SHA_BATCH') == '7':
+    FORMS = B7
+
+# ---- batch 8: on f4 + nb_after, the w term's type (a conversion node keeps it out of the sorted chain?)
+B8 = {}
+WDECL = '	unsigned long w[80];\n'
+for nm, ty in (('uint', 'unsigned int'), ('int', 'int'), ('long', 'long'), ('ushort_no', None)):
+    if ty:
+        B8['w_' + nm] = BASE5 + [(WDECL, '	%s w[80];\n' % ty)]
+ABCDE = '''		unsigned long a = digest[0];
+		unsigned long b = digest[1];
+		unsigned long c = digest[2];
+		unsigned long d = digest[3];
+		unsigned long e = digest[4];
+'''
+B8['abcde_uint'] = BASE5 + [(ABCDE, ABCDE.replace('unsigned long', 'unsigned int')), ('unsigned long f, k;', 'unsigned int f, k;'),
+                            ('unsigned long hi', 'unsigned int hi'), ('unsigned long lo', 'unsigned int lo'), ('unsigned long temp', 'unsigned int temp')]
+B8['abcde_int'] = BASE5 + [(ABCDE, ABCDE.replace('unsigned long', 'int'))]
+B8['e_long'] = BASE5 + [(ABCDE, ABCDE.replace('unsigned long e', 'long e'))]
+B8['fk_int'] = BASE5 + [('unsigned long f, k;', 'int f, k;')]
+B8['fk_uint'] = BASE5 + [('unsigned long f, k;', 'unsigned int f, k;')]
+B8['temp_uint'] = BASE5 + [('unsigned long temp', 'unsigned int temp')]
+B8['w_cast'] = BASE5 + [(SUMW, '(lo | hi) + k + f + e + (unsigned int)w[t]')]
+B8['w_uint_all_uint'] = B8['abcde_uint'] + [(WDECL, '	unsigned int w[80];\n')]
+if os.environ.get('SHA_BATCH') == '8':
+    FORMS = B8
+
+# ---- batch 9: on f4 + nb_after, w[t] read apart from the sum
+B9 = {}
+HI_LINE = '			unsigned long hi = a << 5;\n'
+B9['x_top'] = BASE5 + [(HI_LINE, '			unsigned long x = w[t];\n' + HI_LINE), (SUMW, '(lo | hi) + k + f + e + x')]
+B9['x_after_lo'] = BASE5 + [('			unsigned long f, k;\n', '			unsigned long f, k;\n			unsigned long x = w[t];\n'), (SUMW, '(lo | hi) + k + f + e + x')]
+B9['x_mid'] = BASE5 + [('			if (t < 20) {\n				k = 0x5A827999;', '			unsigned long x = w[t];\n			if (t < 20) {\n				k = 0x5A827999;'), (SUMW, '(lo | hi) + k + f + e + x')]
+B9['rotb_first'] = tail('''			unsigned long temp = (lo | hi) + k + f + e + w[t];
+			b = ROTL(30, b);
+			e = d;
+			d = c;
+			c = b;
+			b = a;
+			a = temp;
+''')
+B9['apw_rotb_first'] = tail('''			unsigned long temp = (lo | hi) + k + f + e;
+			b = ROTL(30, b);
+			e = d;
+			d = c;
+			c = b;
+			b = a;
+			a = temp + w[t];
+''')
+B9['e_first'] = tail('''			e += (lo | hi) + k + f;
+			e += w[t];
+			unsigned long temp = e;
+			e = d;
+			d = c;
+			c = ROTL(30, b);
+			b = a;
+			a = temp;
+''')
+B9['w_then_e'] = tail('''			unsigned long temp = (lo | hi) + k + f + e;
+			temp += w[t];
+			e = d;
+			d = c;
+			c = ROTL(30, b);
+			b = a;
+			a = temp;
+''')
+B9['t_inc_body'] = BASE5 + [('for (t = 0; t < 80; t++) {\n			unsigned long hi', 'for (t = 0; t < 80; ) {\n			unsigned long hi'), (SUMW, '(lo | hi) + k + f + e + w[t++]')]
+B9['t_inc_end'] = BASE5 + [('for (t = 0; t < 80; t++) {\n			unsigned long hi', 'for (t = 0; t < 80; ) {\n			unsigned long hi'), ('			a = temp;\n', '			a = temp;\n			t++;\n')]
+B9['while_t'] = BASE5 + [('for (t = 0; t < 80; t++) {\n			unsigned long hi', 't = 0;\n		do {\n			unsigned long hi'), ('			a = temp;\n		}\n', '			a = temp;\n			t++;\n		} while (t < 80);\n')]
+if os.environ.get('SHA_BATCH') == '9':
+    FORMS = B9
+
+# ---- batch 10: on f4 + nb_after, the sum through e finished before the rotation of the five, w[t] added after it
+B10 = {}
+XOLD = '''			unsigned long x = w[t - 3] ^ w[t - 8] ^ w[t - 14] ^ w[t - 16];
+			w[t] = ROTL(1, x);
+'''
+XNEW = '''			temp = w[t - 3] ^ w[t - 8] ^ w[t - 14] ^ w[t - 16];
+			w[t] = ROTL(1, temp);
+'''
+SHARED = [(XOLD, XNEW), ('	unsigned t;\n', '	unsigned t;\n	unsigned long temp;\n')]
+SH = '''			e = d;
+			d = c;
+			c = ROTL(30, b);
+			b = a;
+'''
+def tl(s, shared=True): return BASE5 + (SHARED if shared else []) + [(TAIL_OLD, s)]
+B10['sh_std'] = tl('			temp = (lo | hi) + k + f + e + w[t];\n' + SH + '			a = temp;\n')
+B10['sh_apw'] = tl('			temp = (lo | hi) + k + f + e;\n' + SH + '			a = temp + w[t];\n')
+B10['sh_w_then'] = tl('			temp = (lo | hi) + k + f + e;\n			temp += w[t];\n' + SH + '			a = temp;\n')
+B10['sh_w_end'] = tl('			temp = (lo | hi) + k + f + e;\n' + SH + '			temp += w[t];\n			a = temp;\n')
+B10['lo_apw'] = tl('			lo = (lo | hi) + k + f + e;\n' + SH + '			a = lo + w[t];\n', False)
+B10['a_then_w'] = tl('			unsigned long temp = (lo | hi) + k + f + e;\n' + SH + '			a = temp;\n			a += w[t];\n', False)
+B10['a_w_plus'] = tl('			unsigned long temp = (lo | hi) + k + f + e;\n' + SH + '			a = w[t] + temp;\n', False)
+B10['e_sum_apw'] = tl('			unsigned long temp = e + (lo | hi) + k + f;\n			e = d;\n			d = c;\n			c = ROTL(30, b);\n			b = a;\n			a = temp + w[t];\n', False)
+B10['vol'] = tl('			volatile unsigned long temp = (lo | hi) + k + f + e;\n' + SH + '			a = temp + w[t];\n', False)
+if os.environ.get('SHA_BATCH') == '10':
+    FORMS = B10
+
+# ---- batch 11: the sum's leaves in reverse order of first appearance? an explicit w pointer set before a..e are read
+B11 = {}
+AB_OLD = '		unsigned long a = digest[0];\n'
+for nm, top in (('top', TOP),):
+    B11['pre_inc_sum'] = BASE5 + [top, (AB_OLD, '		wp = w;\n' + AB_OLD), (SUMW, '(lo | hi) + k + f + e + *wp++')]
+    B11['pre_inc_for'] = BASE5 + [top, (AB_OLD, '		wp = w;\n' + AB_OLD), (LOOP, LOOP.replace('t++', 't++, wp++')), (SUMW, '(lo | hi) + k + f + e + *wp')]
+    B11['pre_inc_end'] = BASE5 + [top, (AB_OLD, '		wp = w;\n' + AB_OLD), (SUMW, '(lo | hi) + k + f + e + *wp'), ('			a = temp;\n', '			a = temp;\n			wp++;\n')]
+# wp also walks the expansion: first appearance well before e
+EXP_OLD = '''		for (t = 16; t < 80; t++) {
+			unsigned long x = w[t - 3] ^ w[t - 8] ^ w[t - 14] ^ w[t - 16];
+			w[t] = ROTL(1, x);
+		}
+'''
+EXP_WP = '''		for (t = 16, wp = w + 16; t < 80; t++, wp++) {
+			unsigned long x = wp[-3] ^ wp[-8] ^ wp[-14] ^ wp[-16];
+			*wp = ROTL(1, x);
+		}
+'''
+B11['exp_wp_inc_for'] = BASE5 + [TOP, (EXP_OLD, EXP_WP), (LOOP, LOOP.replace('t = 0; t < 80; t++', 't = 0, wp = w; t < 80; t++, wp++')), (SUMW, '(lo | hi) + k + f + e + *wp')]
+B11['exp_wp_inc_sum'] = BASE5 + [TOP, (EXP_OLD, EXP_WP), (LOOP, '		wp = w;\n' + LOOP), (SUMW, '(lo | hi) + k + f + e + *wp++')]
+# theory check: k's chain before f's
+B11['k_chain_first'] = [(NB_OLD, NB_AFTER), (F3OLD + K_OLD, K_OLD + F4)]
+# e read last / first of the five
+B11['e_first_read'] = BASE5 + [(ABCDE, '''		unsigned long e = digest[4];
+		unsigned long a = digest[0];
+		unsigned long b = digest[1];
+		unsigned long c = digest[2];
+		unsigned long d = digest[3];
+''')]
+if os.environ.get('SHA_BATCH') == '11':
+    FORMS = B11
+
+# ---- batch 12: pre_inc_for's tail is the client's; the preheader (e read first, then a..d, t = 0, wp = w)
+B12 = {}
+E_FIRST = '''		unsigned long e = digest[4];
+		unsigned long a = digest[0];
+		unsigned long b = digest[1];
+		unsigned long c = digest[2];
+		unsigned long d = digest[3];
+'''
+INC_FOR = [(LOOP, LOOP.replace('t++', 't++, wp++')), (SUMW, '(lo | hi) + k + f + e + *wp')]
+INIT_FOR = [(LOOP, LOOP.replace('t = 0; t < 80; t++', 't = 0, wp = w; t < 80; t++, wp++')), (SUMW, '(lo | hi) + k + f + e + *wp')]
+B12['A_wp_efirst'] = BASE5 + [TOP, (ABCDE, '		wp = w;\n' + E_FIRST)] + INC_FOR
+B12['B_abcd_wp_e'] = BASE5 + [TOP, (ABCDE, ABCDE.replace('		unsigned long e = digest[4];\n', '		wp = w;\n		unsigned long e = digest[4];\n'))] + INC_FOR
+B12['C_efirst_forinit'] = BASE5 + [TOP, (ABCDE, E_FIRST)] + INIT_FOR
+B12['F_wp_loop_top'] = BASE5 + [TOP, ('		for (t = 0; t < 16; t++) {\n', '		wp = w;\n		for (t = 0; t < 16; t++) {\n')] + INC_FOR
+B12['F2_wp_before_exp'] = BASE5 + [TOP, ('		for (t = 16; t < 80; t++) {\n', '		wp = w;\n		for (t = 16; t < 80; t++) {\n')] + INC_FOR
+B12['G_wp_decl'] = BASE5 + [(ABCDE, '		unsigned long *wp = w;\n' + ABCDE)] + INC_FOR
+B12['H_wp_after_a'] = BASE5 + [TOP, (ABCDE, ABCDE.replace('		unsigned long b', '		wp = w;\n		unsigned long b'))] + INC_FOR
+B12['I_wp_after_d'] = BASE5 + [TOP, (ABCDE, ABCDE + '		wp = w;\n')] + INC_FOR
+B12['J_wp_efirst_after'] = BASE5 + [TOP, (ABCDE, E_FIRST + '		wp = w;\n')] + INC_FOR
+if os.environ.get('SHA_BATCH') == '12':
+    FORMS = B12
+
+# ---- batch 13: the preheader: e in ecx first, then a..d, e stored, t = 0, wp = w, a / t / wp stored
+B13 = {}
+NOINIT = [(LOOP, LOOP.replace('t = 0; t < 80; t++', '; t < 80; t++, wp++')), (SUMW, '(lo | hi) + k + f + e + *wp')]
+B13['K1_e_wp_abcd'] = BASE5 + [TOP, (ABCDE, E_FIRST.replace('		unsigned long a', '		wp = w;\n		unsigned long a'))] + INC_FOR
+B13['K2_t_wp_e'] = BASE5 + [TOP, (ABCDE, '		t = 0;\n		wp = w;\n' + E_FIRST)] + NOINIT
+B13['K3_t_wp_a'] = BASE5 + [TOP, (ABCDE, '		t = 0;\n		wp = w;\n' + ABCDE)] + NOINIT
+B13['K4_wp_t_e'] = BASE5 + [TOP, (ABCDE, '		wp = w;\n		t = 0;\n' + E_FIRST)] + NOINIT
+B13['K5_e_t_wp_abcd'] = BASE5 + [TOP, (ABCDE, E_FIRST.replace('		unsigned long a', '		t = 0;\n		wp = w;\n		unsigned long a'))] + NOINIT
+B13['K6_wp_e_last_d'] = BASE5 + [TOP, (ABCDE, '		wp = w;\n' + '''		unsigned long a = digest[0];
+		unsigned long e = digest[4];
+		unsigned long b = digest[1];
+		unsigned long c = digest[2];
+		unsigned long d = digest[3];
+''')] + INC_FOR
+B13['K7_wp_before_exp_loop_e'] = BASE5 + [TOP, ('		for (t = 16; t < 80; t++) {\n', '		wp = w;\n		for (t = 16; t < 80; t++) {\n'), (ABCDE, E_FIRST)] + INC_FOR
+B13['K8_t_e_wp'] = BASE5 + [TOP, (ABCDE, '		t = 0;\n' + E_FIRST.replace('		unsigned long a', '		wp = w;\n		unsigned long a'))] + NOINIT
+if os.environ.get('SHA_BATCH') == '13':
+    FORMS = B13
+
+# ---- batch 14: no pointer: t = 0 before the five reads (the w pointer is made where t starts), i = 0 before the digest's start values
+B14 = {}
+TNOINIT = [(LOOP, LOOP.replace('t = 0; t < 80; t++', '; t < 80; t++'))]
+OUT_OLD = NB_OLD + '''
+	for (i = 0; i < nblocks; i++) {
+'''
+OUT_NEW = '''	nblocks = total / 64;
+	i = 0;
+
+	digest[0] = 0x67452301;
+	digest[1] = 0xEFCDAB89;
+	digest[2] = 0x98BADCFE;
+	digest[3] = 0x10325476;
+	digest[4] = 0xC3D2E1F0;
+
+	for (; i < nblocks; i++) {
+'''
+B14['L1_t_abcde'] = BASE5 + [(ABCDE, '		t = 0;\n' + ABCDE)] + TNOINIT
+B14['L2_t_eabcd'] = BASE5 + [(ABCDE, '		t = 0;\n' + E_FIRST)] + TNOINIT
+B14['L3_i0_t_abcde'] = [(F3OLD, F4), (OUT_OLD, OUT_NEW), (ABCDE, '		t = 0;\n' + ABCDE)] + TNOINIT
+B14['L4_i0_t_eabcd'] = [(F3OLD, F4), (OUT_OLD, OUT_NEW), (ABCDE, '		t = 0;\n' + E_FIRST)] + TNOINIT
+B14['L5_i0_only'] = [(F3OLD, F4), (OUT_OLD, OUT_NEW)]
+if os.environ.get('SHA_BATCH') == '14':
+    FORMS = B14
+
+# ---- batch 15: the natural order (a..e read, then t = 0, wp = w) gives the client's preheader; what puts *wp last in the sum
+B15 = {}
+ASSIGN = ABCDE.replace('unsigned long ', '')
+B15['M1_decl_in_block'] = BASE5 + [(ABCDE, '		unsigned long *wp;\n' + ABCDE)] + INIT_FOR
+B15['M3a_top_wp_abcde'] = BASE5 + [('	unsigned t;\n', '	unsigned t;\n	unsigned long *wp;\n	unsigned long a, b, c, d, e;\n'), (ABCDE, ASSIGN)] + INIT_FOR
+B15['M3b_top_abcde_wp'] = BASE5 + [('	unsigned t;\n', '	unsigned t;\n	unsigned long a, b, c, d, e;\n	unsigned long *wp;\n'), (ABCDE, ASSIGN)] + INIT_FOR
+B15['M5_decl_loop_top'] = BASE5 + [('		const unsigned long *src = ', '		unsigned long *wp;\n		const unsigned long *src = ')] + INIT_FOR
+B15['M6_decl_for'] = BASE5 + [(LOOP, LOOP.replace('for (t = 0; t < 80; t++)', 'for (unsigned long *wp = (t = 0, w); t < 80; t++, wp++)')), (SUMW, '(lo | hi) + k + f + e + *wp')]
+# wp walks the first two loops too (one pointer for all of w), reset in the for
+EXP16_OLD = '''		for (t = 0; t < 16; t++) {
+			w[t] = ntohl(src[t]);
+		}
+'''
+B15['M7_wp_first_loop'] = BASE5 + [TOP, (EXP16_OLD, '''		for (t = 0, wp = w; t < 16; t++, wp++) {
+			*wp = ntohl(src[t]);
+		}
+''')] + INIT_FOR
+B15['M8_wp_both_loops'] = BASE5 + [TOP, (EXP16_OLD, '''		for (t = 0, wp = w; t < 16; t++, wp++) {
+			*wp = ntohl(src[t]);
+		}
+'''), (EXP_OLD, '''		for (; t < 80; t++, wp++) {
+			unsigned long x = wp[-3] ^ wp[-8] ^ wp[-14] ^ wp[-16];
+			*wp = ROTL(1, x);
+		}
+''')] + INIT_FOR
+if os.environ.get('SHA_BATCH') == '15':
+    FORMS = B15

@@ -152,6 +152,8 @@ on known-pattern files moved the meter about 1 point an hour with two to four ru
   A detached `Start-Process` needs `-RedirectStandardInput` on an empty file (with stdout / stderr redirected): with
   stdin left open, Windows OpenSSH never exits after the VM's command finishes and the job hangs with the pool idle
   (the log stops; the VMs show no compile). Recognise it by an idle host and a log with no new line for 10+ minutes.
+  It stops itself when HEAD moves ("the tree moved off the measured commit"): commit nothing and land nothing until it
+  ends (about 32 minutes on seven VMs), then `residue.py write` and commit pad-held.json.
 - A pad sweep is good only for the co.cpp / sclient.cpp source it measured: a later landing that edits co.cpp can move
   co's window (57..59 became 2..4 after one function's rework). Sweep after the last landing that touches either file,
   or sweep again after it.
@@ -427,6 +429,10 @@ Stop times, launchers and POC checks:
   Bash set `MSYS_NO_PATHCONV=1` (also for `agy -p /usage`); agy runs its commands in PowerShell whatever the brief
   says; the stream's `usage` is per turn: sum the lines for a running item. `tools/agy/launch.sh` wants `RUN_DIR`
   relative to the repo.
+- **The preflight budget gate (2026-12-03, T1, C11, C62):** `wt.py bring-over` / `--preflight-only` runs `budgetdev.py check --since <base>` from the *target's* tree and refuses new or more dead reads (`--skip-budget UNIT` waives it). A branch that carries its own EVIDENCE row for client code (F4's 0x6CA0C0 Get_Length calls) is refused by the target's older table: land it with `--skip-budget UNIT` and name the row in the log. A `check --since` from a stale base counts others' devices: use the base commit.
+- **`wt.py rebase` after a landing by cherry-pick keeps a ledger-only copy plus a cancelling record commit (PH6):** read `git log run..wt/X` and squash before landing.
+- **`run_branch.py release BUILDER` releases every claim the builder holds** (F3: all four, including the three it had worked and landed); `release UNIT` is the form for one claim.
+- **Builders' `declcensus --changed run/<date>` counts others' landed lines once the run head moved** (D10 reported 52 untagged in 33 files, the head had 0): run it at the builder's base commit; at the drain check it on the run head.
 
 ## agy builders (D187)
 

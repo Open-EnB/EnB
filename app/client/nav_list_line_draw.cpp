@@ -58,11 +58,11 @@ void NavListLineDrawClass::Clear()
 	Scene = NULL;
 }
 
-// NOT EXACT: (0.99, attempts.py 0x7B99C0): two dead Lines.end() after the inlined 0x7B9CD0 send Scene = NULL (0x7BA340) out of line as the client (D272); the loop nested in the size test threads begin == 0 to the exit; sort first in the line ctor loads Sort as the client; left: the loop test's je (ours jbe)
+// NOT EXACT: (masked 45, attempts.py 0x7B99C0; 1 with two dead Lines.end() after Clear(), removed under D302: they sent Scene = NULL 0x7BA340 out of line as the client): the loop nested in the size test threads begin == 0 to the exit; sort first in the line ctor loads Sort as the client; left: the loop test's je (ours jbe)
 // @0x7B99C0
 void NavListLineDrawClass::Set_Path(ClientObjectClass *avatar, NavigationListBuilder *path, const RefCountPtr<SceneClass> &scene, bool arg)
 {
-	Clear(); Lines.end(); Lines.end();
+	Clear();
 	Avatar = avatar;
 	if (avatar) {
 		Scene = scene;

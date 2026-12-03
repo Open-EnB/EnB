@@ -106,7 +106,7 @@ static const char *WingStyleNames[3] = { "WING00_buy_ship01", "WING01_buy_ship01
 
 
 // (the set-field find: auxdata.h's Unknown_Find_Set_Field; BD1, was this file's UIShipCust_Find_Valid)
-template<class C> inline C *UIShipCust_Find_Changed(DeltaContainer *root, const char *name) { AuxDataName n(name); C *t = Unknown_Find_Field<C>(root, n); if (t && t->Is_Changed()) return(t); return(NULL); }	// NAME 1 neutral [root 2, name 2, n 1, t 1]: neutral (D10): as ui_avatar_cust.cpp's
+// (the changed-field find: auxdata.h's Unknown_Find_Changed_Field_By_Name, the name built here as for the set find; was this file's UIShipCust_Find_Changed)
 // 0xBB9654 is WW3D::ThumbnailEnabled (ww3d.cpp, initial true): WW3D::Set_Thumbnail_Enabled (the constructor clears it, the destructor sets it)
 
 // The pages' font styles and string files (0xB894A0)
@@ -214,7 +214,7 @@ void StarbaseShipCustomizeInterface::Unknown_54()
 	// (SignalMap's template connect: its inline layer leaves the callback's constructor 0x620BC0 out of line, as the
 	// client's; the eight dead size() reads after 0x61F1D0 (nine before BD1's sweep) keep the inline budget balanced with Get_Avatar_ID())
 
-	Unknown_61F1D0(); Gadgets.size(); Gadgets.size(); Gadgets.size(); Gadgets.size(); Gadgets.size(); Gadgets.size(); Gadgets.size(); Gadgets.size(); 	// (inline: 0x61F1D0 is defined later in the file; its expansion spends VC6's inline budget so ShipCustPartClass's constructor 0x6191F0 is called out of line, as the client's)
+	Unknown_61F1D0(); Gadgets.size(); Gadgets.size(); Gadgets.size(); Gadgets.size(); Gadgets.size(); Gadgets.size(); Gadgets.size(); Gadgets.size(); 	// device (D302): dead-read, holds 0x618CA0 0x61FAB0 0x61FB60 0x620BC0; (inline: 0x61F1D0 is defined later in the file; its expansion spends VC6's inline budget so ShipCustPartClass's constructor 0x6191F0 is called out of line, as the client's)
 }
 
 // @0x6193A0
@@ -431,7 +431,7 @@ bool StarbaseShipCustomizeInterface::Process_Input(int key)
 			ShipPreview->Unknown_8C();
 			return(false);
 	}
-	return(false); Gadgets.size(); Gadgets.size(); Gadgets.size(); Gadgets.size(); Gadgets.size(); Gadgets.size(); Gadgets.size(); Gadgets.size(); Gadgets.size(); Gadgets.size(); Gadgets.size(); Gadgets.size(); Gadgets.size();	// dead reads (D130; not the client's): 13 spend VC6's inline budget so the cases' inlined 0x61BAC0 copies call 0x61BCE0 / operator[] / map::insert out of line as the client does (12: 0.92, 14: 0.89)
+	return(false); Gadgets.size(); Gadgets.size(); Gadgets.size(); Gadgets.size(); Gadgets.size(); Gadgets.size(); Gadgets.size(); Gadgets.size(); Gadgets.size(); Gadgets.size(); Gadgets.size(); Gadgets.size(); Gadgets.size();	// device (D302): dead-read, holds 0x619470; dead reads (D130; not the client's): 13 spend VC6's inline budget so the cases' inlined 0x61BAC0 copies call 0x61BCE0 / operator[] / map::insert out of line as the client does (12: 0.92, 14: 0.89)
 }
 
 
@@ -622,8 +622,8 @@ bool StarbaseShipCustomizeInterface::Process_Input(int key)
 static const float Unknown_AF77B4 = 1.0f;	// NAME 1 [Unknown_AF77B4]: neutral (D10); three .rdata 1.0f 0xAF77B4 / 0xAF77B8 / 0xAF77BC read only by 0x61A4D0 (fld, fchs for the negatives): named statics, one per axis
 static const float Unknown_AF77B8 = 1.0f;	// NAME 1 [Unknown_AF77B8]: neutral (D10)
 static const float Unknown_AF77BC = 1.0f;	// NAME 1 [Unknown_AF77BC]: neutral (D10)
-static void Set_Float(float &dst, float value) { dst = value; }	// NAME 3 agree qwen+sonnet: neutral (D10)
-static bool Is_Pressed(GadgetClass *gadget) { return Unknown_BE5F24 == gadget || Unknown_BE5F28 == gadget; } static bool Is_Pressed_Id(std::map<int, StarbaseShipCustGadgetStruct> &m, int k) { GadgetClass *g = m[k].Gadget; return Is_Pressed(g); }	// NAME 1 [Is_Pressed, Is_Pressed_Id]: neutral (D10)
+static void Set_Float(float &dst, float value) { dst = value; }	// NAME 3 agree qwen+sonnet [dst 2, value 2]: neutral (D10); device (D302): inline-helper, holds 0x61A4D0 0x6209D0
+static bool Is_Pressed(GadgetClass *gadget) { return Unknown_BE5F24 == gadget || Unknown_BE5F28 == gadget; } static bool Is_Pressed_Id(std::map<int, StarbaseShipCustGadgetStruct> &m, int k) { GadgetClass *g = m[k].Gadget; return Is_Pressed(g); }	// NAME 1 neutral [Is_Pressed 1, Is_Pressed_Id 1, gadget 2, m 2, k 2, g 1]: neutral (D10); device (D302): inline-helper, holds 0x61A4D0 0x6209D0
 
 // @0x61A4D0
 void StarbaseShipCustomizeInterface::Unknown_61A4D0()
@@ -738,7 +738,7 @@ void StarbaseShipCustomizeInterface::Unknown_61A4D0()
 	}
 
 
-	Gadgets.size(); Gadgets.size(); Gadgets.size(); Gadgets.size(); }	// D272 budget device: 4 dead Gadgets.size() reads with Is_Pressed_Id on Group 1 and inlined Unknown_61BC50(0) match the client's inline cuts (map::insert out of line at lookups 1..4, _Tree::begin 0x61FBE0 and _Min 0x6209D0 out of line, _Inc inlined)
+	Gadgets.size(); Gadgets.size(); Gadgets.size(); Gadgets.size(); }	// device (D302): dead-read, holds 0x61A4D0 0x6209D0; D272 budget device: 4 dead Gadgets.size() reads with Is_Pressed_Id on Group 1 and inlined Unknown_61BC50(0) match the client's inline cuts (map::insert out of line at lookups 1..4, _Tree::begin 0x61FBE0 and _Min 0x6209D0 out of line, _Inc inlined)
 
 // @0x61AC20
 void StarbaseShipCustomizeInterface::Unknown_61AC20(bool on)
@@ -1153,7 +1153,7 @@ int StarbaseShipCustomizeInterface::Unknown_61BC50(short group)
 // @0x61BCE0
 void StarbaseShipCustomizeInterface::Unknown_61BCE0(short group)
 {
-	bool found = false;	// set, never read (D130): as ui_shipcust.cpp's 0x6259C0, its weight keeps 0x61BAC0, which inlines this loop, calling _Inc out of line as the client does
+	bool found = false;	// NAME 2 builder: device (D302): dead-store, holds 0x61BAC0; set, never read (D130): as ui_shipcust.cpp's 0x6259C0, its weight keeps 0x61BAC0, which inlines this loop, calling _Inc out of line as the client does
 	std::map<int, StarbaseShipCustGadgetStruct>::iterator it = Gadgets.begin();
 	while (it != Gadgets.end()) {
 		if (it->second.Group == group) {
@@ -1166,7 +1166,7 @@ void StarbaseShipCustomizeInterface::Unknown_61BCE0(short group)
 	}
 }
 
-// NOT EXACT: inline budget (0.97, residue 41: case 0's second lookup inline in the client (ours calls operator[]), case 1's first pair constructor out of line there; register ties)
+// NOT EXACT: inline budget (residue 1386 since its five dead reads went (D302): the lookups' inline cuts; with them 0.97, residue 41: case 0's second lookup inline in the client (ours calls operator[]), case 1's first pair constructor out of line there; register ties)
 // @0x61BD80
 void StarbaseShipCustomizeInterface::Unknown_61BD80(int page)
 {
@@ -1264,7 +1264,7 @@ void StarbaseShipCustomizeInterface::Unknown_61BD80(int page)
 			Unknown_61ADA0(0x31, "TURN", NULL, 0, 0);
 			Unknown_61B760();
 			Activate();
-			Unknown_61BAC0((Gadgets.size(), Gadgets.size(), 4));	// dead reads (D272), evaluated before the call (after it: 49): with the three at the end, the client's lookup mix
+			Unknown_61BAC0(4);
 			Unknown_61B580();
 			Update_Button_States();
 			break;
@@ -1336,7 +1336,7 @@ void StarbaseShipCustomizeInterface::Unknown_61BD80(int page)
 			break;
 	}
 	TheDX8MeshRenderer.Invalidate();
-	Unknown_61E8E0(true); Gadgets.size(); Gadgets.size(); Gadgets.size();	// dead reads (D272): with the two after case 1's site, the client's frame 0x3C and lookup mix (SC b13-b22: Peek_Render_Obj / Get_View, 0.96)
+	Unknown_61E8E0(true);
 }
 
 // @0x61D180
@@ -1483,7 +1483,7 @@ void StarbaseShipCustomizeInterface::Unknown_61DBF0()
 			}
 		}
 		sub->Release_Ref();
-	} Gadgets.size();	// a dead read (D272; one is enough, 2026-11-19): as ui_shipcust.cpp's 0x6280E0, it spends VC6's inline budget, so the inlined 0x61BAC0 keeps its map lookups as the client's (without them 0.47)
+	} Gadgets.size();	// device (D302): dead-read, holds 0x61DBF0; a dead read (D272; one is enough, 2026-11-19): as ui_shipcust.cpp's 0x6280E0, it spends VC6's inline budget, so the inlined 0x61BAC0 keeps its map lookups as the client's (without them 0.47)
 }
 
 
@@ -2048,10 +2048,10 @@ void StarbaseShipCustomizeInterface::Unknown_61E8E0(bool any)
 	if (any) {
 		money = Unknown_Find_Set_Field<DeltaTemplateClass<MoneyType> >(aux, "Money");
 	} else {
-		money = UIShipCust_Find_Changed<DeltaTemplateClass<MoneyType> >(aux, "Money");
+		money = Unknown_Find_Changed_Field_By_Name<DeltaTemplateClass<MoneyType> >(aux, "Money");
 	}
 	if (money) {
-		Unknown320 = money->Value; Gadgets.size(); Gadgets.size();	// dead reads (D272; two with auxdata.h's find above, three with the old copy): with the cost line's direct append they spend what the client spent (its inline _Eos in the credits line, the cost line's append inlined; 1-2 do not)
+		Unknown320 = money->Value;
 		FontSys *text = NULL;
 		switch (Page) {
 			case 0: text = TheFontManager->Get_Style("credits_buy_ship01", InterfaceMesh->Peek_Object()); break;
@@ -2140,7 +2140,7 @@ void StarbaseShipCustomizeInterface::Unknown_61F1D0()
 	client->Send_Packet(&StarbaseReqPacketClass(id, 11, 0));
 }
 
-// NOT EXACT: functional (D64)
+// NOT EXACT: functional (D64; residue 101, 0.59, since its dead read went (D302); with it 0.78: the second copy's ShipCustPartClass::operator= 0x619320 out of line)
 // @0x61F250
 void StarbaseShipCustomizeInterface::Unknown_61F250(ShipCustomizationDesc *desc, ShipRecustomizationCostClass *cost, int a, int b, int c, int d)	// NAME 1 neutral
 {
@@ -2150,7 +2150,7 @@ void StarbaseShipCustomizeInterface::Unknown_61F250(ShipCustomizationDesc *desc,
 	ProfessionVariant = c;
 	EngineVariant = d;
 	OriginalDesc = *desc;
-	Desc = *desc; Gadgets.size();	// a dead read (D130; not the client's): it spends VC6's inline budget so this copy calls ShipCustPartClass's operator= 0x619320 out of line while the copy above keeps ShipCustSettingsClass's 0x61F640 out of line, as the client's (2+ reads put both on 0x619320)
+	Desc = *desc;
 	if (Desc.Selected_Decal != 0x7FFFFFF) {
 		Unknown318 = (Desc.Selected_Decal >= 0) ? Desc.Selected_Decal + 1 : Desc.Selected_Decal;
 	}

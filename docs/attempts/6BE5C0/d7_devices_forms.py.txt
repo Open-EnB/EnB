@@ -1,0 +1,82 @@
+HYPOTHESIS = 'fontdatabase D302 devices: each removed (pragma around Split_Four, the Split_Text layer, the inline Load, the dead text.size() in Save_Fonts), the real forms (constructor through Reload, Split_Four with the loop inline as Parse_Justify)'
+FILE = 'app/client/fontdatabase.cpp'
+SYMBOL = 'FontDatabaseClass::Load_String_Template'
+ADDRESS = 0x6C0430
+
+PRAGMA_OFF = "#pragma auto_inline(off)\t// Split_Four 0x6C2A10 out of line (Get_Blend_Type, Get_Direction, Get_Effect_Type and Parse_Justify need no pragma)\n"
+PRAGMA_ON = "}\n#pragma auto_inline(on)\n"
+
+SPLIT_OLD = ("static inline void Split_Text(char ch, const char *p, StringClass *parts)\t\t// NAME 1: an inline layer with no client address (its locals take the client's registers in Split_Four)\n"
+             "{\n"
+             "\tint index = 0;\n"
+             "\tdo {\n"
+             "\t\tif (ch == ',') index++; else parts[index] += ch;\n"
+             "\t\tch = *++p;\n"
+             "\t} while (ch != 0);\n"
+             "}\n"
+             "void FontDatabaseClass::Split_Four(const char *text, StringClass *values)\n"
+             "{\n"
+             "\tchar ch = *text;\n"
+             "\tStringClass parts[4];\n"
+             "\tif (ch != 0) Split_Text(ch, text, parts);\n"
+             "\tfor (int i = 0; i < 4; i++) {\n"
+             "\t\tvalues[i] = parts[i];\n"
+             "\t}\n"
+             "}\n")
+# 17 lines -> 17 lines: Parse_Justify's own loop (the client's sibling 0x6C2890)
+SPLIT_NEW = ("\n"
+             "void FontDatabaseClass::Split_Four(const char *text, StringClass *values)\n"
+             "{\n"
+             "\tchar ch = *text;\n"
+             "\tStringClass parts[4];\n"
+             "\tif (ch != 0) {\n"
+             "\t\tint index = 0;\n"
+             "\t\tconst char *p = text;\n"
+             "\t\tdo {\n"
+             "\t\t\tif (ch == ',') index++; else parts[index] += ch;\n"
+             "\t\t\tch = *++p;\n"
+             "\t\t} while (ch != 0);\n"
+             "\t}\n"
+             "\tfor (int i = 0; i < 4; i++) {\n"
+             "\t\tvalues[i] = parts[i];\n"
+             "\t}\n"
+             "}\n")
+
+LOAD_OLD = ("inline void FontDatabaseClass::Load()\n"
+            "{\n"
+            "\tClear_Infos();\n"
+            "\tClear_Tables();\n"
+            "\tUnknown_6BF910();\n"
+            "\tUnknown_6BFD00(\"fontcode.ini\");\n"
+            "\tUnknown_6BFD00(\"fontart.ini\");\n"
+            "\tClear_Strings();\n"
+            "\tUnknown_6C2080();\n"
+            "}\n"
+            "\n"
+            "FontDatabaseClass::FontDatabaseClass()\n"
+            "{\n"
+            "\tLoad();\n"
+            "}\n")
+LOAD_NEW = ("\n\n\n\n\n\n\n\n\n\n"
+            "\n"
+            "FontDatabaseClass::FontDatabaseClass()\n"
+            "{\n"
+            "\tReload(); Unknown_6C2080();\n"
+            "}\n")
+
+S1 = "\t\t\ttext += \"\\\\n\";\n\t\t\ttext.size();\n"
+S2 = "\t\t\toption->Value = text.c_str();\n\t\t\ttext.size();\n"
+
+NOPRAGMA = [(PRAGMA_OFF, "\n"), (PRAGMA_ON, "}\n\n")]
+NOSPLIT = [(SPLIT_OLD, SPLIT_NEW)]
+RELOAD = [(LOAD_OLD, LOAD_NEW)]
+NOSIZE = [(S1, "\t\t\ttext += \"\\\\n\";\n\n"), (S2, "\t\t\toption->Value = text.c_str();\n\n")]
+
+FORMS = {
+    'nopragma': NOPRAGMA,
+    'nosplit': NOSPLIT,
+    'nopragma_nosplit': NOPRAGMA + NOSPLIT,
+    'reload': RELOAD,
+    'nosize': NOSIZE,
+    'all': NOPRAGMA + NOSPLIT + RELOAD + NOSIZE,
+}

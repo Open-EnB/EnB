@@ -179,13 +179,13 @@ void UIGroupOptClass::Deactivate()
 
 
 
-template<class C> inline C *Unknown_GroupOpt_Find_Changed(DeltaContainer *root, const AuxDataName &name) { root->Children.size(); C *t = Unknown_Find_Field<C>(root, name); return((t && t->Is_Changed()) ? t : NULL); }  // NAME 1 neutral [root 2, name 2, t 1]: neutral (D10): auxdata.h's find, NULL unless changed (+0x70 > 1); as ui_group.cpp's Unknown_Group_Find_Set, the dead read spends the inline budget so rtti.h's Cast 0x598D80 goes out of line as the client (D130, not the client's code)
+
 // 0x59B220
 void UIGroupOptClass::Unknown_60()
 {
 	SpaceClientClass *sclient = Client->As_Space_Client();
 	FAIL_IF(!sclient) return;
-	AuxDataName name("GroupInfo"); DeltaGroupInfoClass *group = (DeltaGroupInfoClass *)Unknown_GroupOpt_Find_Changed<DeltaContainer>(sclient->AuxData, name);	// NAME 2 builder [name 2, group 2]: the aux-data name GroupInfo and its field
+	AuxDataName name("GroupInfo"); DeltaGroupInfoClass *group = (DeltaGroupInfoClass *)Unknown_Find_Changed_Field_By_Name<DeltaContainer>(sclient->AuxData, name);	// NAME 2 builder [name 2, group 2]: the aux-data name GroupInfo and its field
 	if (group) {
 		Update_Button_States();
 		Update_From_Group_Info();

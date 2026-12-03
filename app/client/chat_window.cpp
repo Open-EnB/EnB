@@ -296,7 +296,7 @@ void ChatWindowClass::Clear_Fonts()
 	Fonts.erase(Fonts.begin(), Fonts.end());
 }
 
-// NOT EXACT 0x67F7F0: registers only (max_lines, old_size and the old font rotate; the client divides by the stack copy)
+// NOT EXACT 0x67F7F0: registers only, res 46 (max_lines / old_size take ebp / ebx, the client ebx / ebp; so our loop keeps max_lines in ebp and makes index * 4 after the slot test, where the client divides by max_lines' slot, gives ebp to the font and tests [index4 + first])
 bool ChatWindowClass::Resize_Fonts(unsigned int max_lines)
 {
 	max_lines += ExtraLines * 2;
@@ -309,7 +309,7 @@ bool ChatWindowClass::Resize_Fonts(unsigned int max_lines)
 	}
 	if (old_size < max_lines) {
 		max_lines += 4;
-	} else if (old_size < max_lines + 4) {
+	} else if (max_lines + 4 > old_size) {
 		return false;
 	}
 	std::vector< RefCountPtr<ChatWindowFont> > old;  // NAME 1 neutral: placeholder or filler name, not examined in the class rename

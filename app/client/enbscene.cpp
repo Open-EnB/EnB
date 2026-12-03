@@ -196,9 +196,10 @@ void ENBSceneClass::Apply_Projectors(CameraClass * camera)
 #include "..\..\ww3d2\coltest.h"
 #include "..\..\ww3d2\inttest.h"
 #include "..\..\wwmath\wwmath.h"
+#include "..\..\wwmath\colmathinlines.h"
 
 // @0x75FB00
-// NOT EXACT: field-offset (explain.py; 0.84): FP operand order only: the client evaluates the inlined Matrix3::Rotate_Vector rows (Compute_Point) and Matrix3D::Inverse_Transform_Vector in another order than the tree's wwmath forms
+// NOT EXACT: res 34 (explain.py: field-offset; x87 operand order only): the two inlined Compute_Point sites; the client's first site has the row order our second gets (sig.py, attempts.py show 0x75FB00). The box test through AABoxClass::Contains makes the Inverse_Transform_Vector rows the client's
 void ENBSceneClass::Cast_Box(const OBBoxClass &to, const OBBoxClass &from, const Vector3 &move, CastResultStruct *result, RenderObjClass *ignore, bool ship)
 {
 	Vector3 points[16];
@@ -241,9 +242,7 @@ void ENBSceneClass::Cast_Box(const OBBoxClass &to, const OBBoxClass &from, const
 				obj_box.Extent.X += radius;
 				obj_box.Extent.Y += radius;
 				obj_box.Extent.Z += radius;
-				if (WWMath::Fabs(center.X - obj_box.Center.X) <= obj_box.Extent.X &&
-					WWMath::Fabs(center.Y - obj_box.Center.Y) <= obj_box.Extent.Y &&
-					WWMath::Fabs(center.Z - obj_box.Center.Z) <= obj_box.Extent.Z) {
+				if (obj_box.Contains(center)) {
 					obj->Cast_OBBox(obbox_test);
 				}
 			} else if (obj->Class_ID() == RenderObjClass::CLASSID_LAND) {

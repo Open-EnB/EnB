@@ -137,7 +137,7 @@ void Get_Lock_States(SpaceClientClass *sclient, bool *lock_speed, bool *lock_ori
 		{
 			AuxDataName name("LockSpeed");
 			DeltaTemplateClass<bool> *t = Unknown_Find_Set_Field<DeltaTemplateClass<bool> >((DeltaContainer *)avatar->AuxData, name);
-			if (t) *lock_speed = t->Value; ((DeltaContainer *)avatar->AuxData)->Children.size(); ((DeltaContainer *)avatar->AuxData)->Children.size(); ((DeltaContainer *)avatar->AuxData)->Children.size(); ((DeltaContainer *)avatar->AuxData)->Children.size(); ((DeltaContainer *)avatar->AuxData)->Children.size();
+			if (t) *lock_speed = t->Value; ((DeltaContainer *)avatar->AuxData)->Children.size(); ((DeltaContainer *)avatar->AuxData)->Children.size(); ((DeltaContainer *)avatar->AuxData)->Children.size(); ((DeltaContainer *)avatar->AuxData)->Children.size(); ((DeltaContainer *)avatar->AuxData)->Children.size();	// device (D302): dead-read x5, holds 0x57D6C0 0x5806E0
 		}
 		{
 			AuxDataName name("LockOrient");
@@ -281,7 +281,7 @@ void CockpitInterface::Unknown_54()
 			}
 		}
 	}
-	UIViewClass *view = Get_View()->As_Main_View();	// NAME 2 builder: the cockpit's main view
+	UIViewClass *view = Get_View()->As_Main_View();	// device (D302): inline-layer (intrface.h's Get_View() accessor where the function reads View elsewhere), holds 0x47D370 0x57DD20  // NAME 2 builder: the cockpit's main view
 
 
 
@@ -698,7 +698,7 @@ void CockpitInterface::Remove_Control_Keys(ControlKeysManager *manager)
 template<class C> inline C *Unknown_Cpit_Find_Set_Field2(DeltaContainer *root, const AuxDataName &name) { C *t = Unknown_Find_Field<C>(root, name); if (t && t->Is_Valid()) return(t); return(NULL); } template<class C> inline C *Unknown_Cpit_Find_Set_Field(DeltaContainer *root, const AuxDataName &name) { return(Unknown_Cpit_Find_Set_Field2<C>(root, name)); }	// NAME 1 neutral [root 2, name 2, t 1, Unknown_Cpit_Find_Set_Field 1, root 2, name 2]: neutral (D10), ui_cpit.cpp's if/return form through one more layer (auxdata.h's ternary Unknown_Find_Set_Field in 0x584000: 0x5806E0's copies inline the find); 0x584000: its expansions call the find (0x5806E0) or the set-field layer (0x5821C0) out of line
 
 // 0x5806E0: the steering keys (the client's key ids 2 .. 21; 0x48, 0x4B .. 0x4E taken, others not)
-// (the cases break to one return(true), the client's single 0x58123F; the inner switches list case 3 first, the client's EH state order; the dead Peeks after the case 10 / 11 and case 12 engine tests spend the inline budget so their 0x584000 copies call the find out of line, 0x546710, as the client's: D272)
+// (the cases break to one return(true), the client's single 0x58123F; the inner switches list case 3 first, the client's EH state order; the seven dead Peeks after the case 12 engine test spend the inline budget so their 0x584000 copies call the find out of line, 0x546710, as the client's: D272)
 bool CockpitInterface::Process_Input(int key)
 {
 	SpaceClientClass *sclient = (SpaceClientClass *)Client;
@@ -753,7 +753,7 @@ bool CockpitInterface::Process_Input(int key)
 		case 10:
 		case 11:
 			if (lock_speed) break;
-			if (!Unknown_584000(true)) break; Unknown16C.Peek();
+			if (!Unknown_584000(true)) break;
 			switch (Unknown144) {
 				case 3:
 					if (key == 11) break;
@@ -785,7 +785,7 @@ bool CockpitInterface::Process_Input(int key)
 			} break;
 		case 12:
 			if (lock_speed) break;
-			if (!Unknown_584000(true)) break; Unknown16C.Peek(); Unknown16C.Peek(); Unknown16C.Peek(); Unknown16C.Peek(); Unknown16C.Peek(); Unknown16C.Peek(); Unknown16C.Peek();
+			if (!Unknown_584000(true)) break; Unknown16C.Peek(); Unknown16C.Peek(); Unknown16C.Peek(); Unknown16C.Peek(); Unknown16C.Peek(); Unknown16C.Peek(); Unknown16C.Peek();	// device (D302): dead-read x7, holds 0x5806E0
 			switch (Unknown144) {
 				case 3:
 					Client->Send_Packet(&MovementPacketClass(Client->Get_Avatar_ID(), 4));
@@ -1248,7 +1248,7 @@ void CockpitInterface::Unknown_582190(ClientObjectClass *object, int arg)
 
 
 // 0x5821C0's inline copy of 0x584000 with one dead Unknown16C.Peek() after the set-field find so 0x546710 stays out of line (+0x70 test inline) and 0x5806E0 keeps Unknown_584000
-inline bool Unknown_Cpit_Engine(CockpitInterface *cpit) { SpaceClientClass *sclient = (SpaceClientClass *)cpit->Client; ClientObjectClass *avatar = sclient->Get_Avatar(); if (!avatar) return(false); if (!avatar->AuxData) return(false); AuxDataName name("MaxSpeed"); DeltaTemplateClass<float> *t = Unknown_Cpit_Find_Set_Field<DeltaTemplateClass<float> >((DeltaContainer *)avatar->AuxData, name); cpit->Unknown16C.Peek(); bool ok = (t && t->Value != 0.0f); if (!ok) { sclient->Unknown_74D990(17, "Engine unavailable. Please wait.", 0); return(false); } return(true); }	// NAME 3 agree qwen+sonnet [avatar, Unknown_Cpit_Engine 1 neutral, sclient 1 neutral, name 1 neutral, t 1 neutral, ok 1 neutral]: neutral (D10)
+inline bool Unknown_Cpit_Engine(CockpitInterface *cpit) { SpaceClientClass *sclient = (SpaceClientClass *)cpit->Client; ClientObjectClass *avatar = sclient->Get_Avatar(); if (!avatar) return(false); if (!avatar->AuxData) return(false); AuxDataName name("MaxSpeed"); DeltaTemplateClass<float> *t = Unknown_Cpit_Find_Set_Field<DeltaTemplateClass<float> >((DeltaContainer *)avatar->AuxData, name); cpit->Unknown16C.Peek(); bool ok = (t && t->Value != 0.0f); if (!ok) { sclient->Unknown_74D990(17, "Engine unavailable. Please wait.", 0); return(false); } return(true); }	// device (D302): inline-helper (a copy of 0x584000) + dead-read x1, holds 0x5821C0  // NAME 3 agree qwen+sonnet [cpit 2 builder, avatar, Unknown_Cpit_Engine 1 neutral, sclient 1 neutral, name 1 neutral, t 1 neutral, ok 1 neutral]: neutral (D10)
 // auxdata.h's find through two inline layers, the AuxDataName built in the inner one: set (+0x70), or changed since (+0x70
 // above 1), else NULL. 0x5821C0's copies call the Casts out of line as the client's (0x546970, 0x584FF0, 0x531590, 0x585040)
 template<class C> inline C *Unknown_Find_Valid_Field(DeltaContainer *root, const char *name)	// NAME 1: neutral (D10)
@@ -1258,7 +1258,7 @@ template<class C> inline C *Unknown_Find_Valid_Field(DeltaContainer *root, const
 	return((t && t->Is_Valid()) ? t : NULL);
 
 }
-template<class C> inline C *Unknown_Find_Valid(DeltaContainer *root, const char *name)	// NAME 1: neutral (D10), as ui_attrb.cpp's
+template<class C> inline C *Unknown_Find_Valid(DeltaContainer *root, const char *name)	// device (D302): inline-layer, holds 0x5821C0  // NAME 1: neutral (D10), as ui_attrb.cpp's
 {
 	return(Unknown_Find_Valid_Field<C>(root, name));
 }
@@ -1269,18 +1269,18 @@ template<class C> inline C *Unknown_Find_Changed_Field(DeltaContainer *root, con
 	return((t && t->Is_Changed()) ? t : NULL);
 
 }
-template<class C> inline C *Unknown_Find_Changed(DeltaContainer *root, const char *name)	// NAME 1: neutral (D10), as ui_attrb.cpp's
+template<class C> inline C *Unknown_Find_Changed(DeltaContainer *root, const char *name)	// device (D302): inline-layer, holds 0x5821C0  // NAME 1: neutral (D10), as ui_attrb.cpp's
 {
 	return(Unknown_Find_Changed_Field<C>(root, name));
 }
 
 // 0x5821C0: the warp button's state from the avatar's aux data, the throttle lights and the speed display (slot +0x60)
-// (cases 3 / 1 pass "WarpTriggerTime" implicitly to Unknown_Cpit_Find_Set_Field's const AuxDataName & so VC6 allocates temporary slots -0xB8 / -0x84 with lea ecx; the dead Unknown16C.Peek() in Unknown_Cpit_Engine and dead Children.size() reads keep 0x546710 and every Cast but the last two out of line: D272; the main view read through intrface.h's inline Get_View() at the end stands for a sixth, NX7)
+// (cases 3 / 1 pass "WarpTriggerTime" implicitly to Unknown_Cpit_Find_Set_Field's const AuxDataName & so VC6 allocates temporary slots -0xB8 / -0x84 with lea ecx; the dead Unknown16C.Peek() in Unknown_Cpit_Engine keeps 0x546710 and every Cast but the last two out of line: D272; the four dead Children.size() reads beside WarpAvailable / WarpTriggerTime held nothing and are gone, D302 (d), as is the WARP_DONE case's Get_View() read, now View itself)
 void CockpitInterface::Update_Avatar_State(ClientObjectClass *avatar)
 {
 	DeltaContainer *aux = (DeltaContainer *)avatar->AuxData;
 	{
-		DeltaTemplateClass<float> *max_speed = Unknown_Find_Changed_Field<DeltaTemplateClass<float> >(aux, "MaxSpeed");	// one layer: 0x585090 numbers T<float> before T<int> (Cast<float> instantiated a layer above int's)
+		DeltaTemplateClass<float> *max_speed = Unknown_Find_Changed_Field_By_Name<DeltaTemplateClass<float> >(aux, "MaxSpeed");	// one layer: 0x585090 numbers T<float> before T<int> (Cast<float> instantiated a layer above int's)  // NAME 2 builder
 		DeltaTemplateClass<bool> *lock_speed = Unknown_Find_Changed<DeltaTemplateClass<bool> >(aux, "LockSpeed");
 		if (max_speed || lock_speed) {
 			if (max_speed && !lock_speed) {
@@ -1362,7 +1362,7 @@ void CockpitInterface::Update_Avatar_State(ClientObjectClass *avatar)
 						} else {
 							WarpButton->Enable(0);
 							Unknown_5845A0();
-							DeltaTemplateClass<int> *warp = Unknown_Find_Valid_Field<DeltaTemplateClass<int> >(aux, "WarpAvailable"); aux->Children.size(); aux->Children.size();
+							DeltaTemplateClass<int> *warp = Unknown_Find_Set_Field<DeltaTemplateClass<int> >(aux, "WarpAvailable");	// NAME 2 builder: the WarpAvailable field (set)
 							if (warp && warp->Value == 1) {
 								GadgetClass::Set_Tooltip(WarpButton, "UI_CPIT", "NO_WARP");
 							} else {
@@ -1402,7 +1402,7 @@ void CockpitInterface::Update_Avatar_State(ClientObjectClass *avatar)
 					{
 						GadgetClass::Set_Tooltip(WarpButton, "UI_CPIT", "WARP_DONE");
 						DeltaTemplateClass<DurationClass> *time = Unknown_Cpit_Find_Set_Field<DeltaTemplateClass<DurationClass> >(aux, "WarpTriggerTime");
-						aux->Children.size(); aux->Children.size(); if (time) WarpButton->Set_State(1, time->Value.Get());
+						if (time) WarpButton->Set_State(1, time->Value.Get());
 						WarpButton->Set_Alpha(0);
 						break;
 					}
@@ -1412,7 +1412,7 @@ void CockpitInterface::Update_Avatar_State(ClientObjectClass *avatar)
 						Unknown174->Set_Hidden(false);
 						WarpButton->Set_State(2, 0);
 						WarpButton->Set_Alpha(1.0f);
-						MainViewClass *view = (MainViewClass *)Get_View()->As_Main_View(); view->CameraEffects->Add_Effect(2, 1.0f, 0);	// NAME 2 builder: the main view (its camera effects)
+						MainViewClass *view = (MainViewClass *)View->As_Main_View(); view->CameraEffects->Add_Effect(2, 1.0f, 0);	// NAME 2 builder: the main view (its camera effects)
 						SpaceClientClass *client = Client->As_Space_Client();	// NAME 2 builder: the space client (As_Space_Client)
 						if (client && client->Bridge) client->Bridge->On_Warp_Done();
 						break;
@@ -1448,7 +1448,7 @@ void CockpitInterface::Update_Avatar_State(ClientObjectClass *avatar)
 		}
 	}
 	if (Unknown144 == 1 || Unknown144 == 3) {
-		DeltaTemplateClass<float> *t = Unknown_Find_Valid_Field<DeltaTemplateClass<float> >(aux, "MaxSpeed");
+		DeltaTemplateClass<float> *t = Unknown_Find_Set_Field<DeltaTemplateClass<float> >(aux, "MaxSpeed");	// NAME 1 neutral [t 1]: the MaxSpeed field, a filler
 		if (!t) return;
 		if (t->Value * 0.99f < speed) {
 			if (ThrottleButton->Unknown80 == 0) ThrottleButton->Unknown_674120(1);
@@ -1456,7 +1456,7 @@ void CockpitInterface::Update_Avatar_State(ClientObjectClass *avatar)
 			return;
 		}
 	} else if (Unknown144 == 2 || Unknown144 == 4) {
-		DeltaTemplateClass<float> *t = Unknown_Find_Valid_Field<DeltaTemplateClass<float> >(aux, "MinSpeed");
+		DeltaTemplateClass<float> *t = Unknown_Find_Set_Field<DeltaTemplateClass<float> >(aux, "MinSpeed");	// NAME 1 neutral [t 1]: the MinSpeed field, a filler
 		if (!t) return;
 		if (t->Value * 0.99f > speed) {
 			if (ReverseButton->Unknown80 == 0) ReverseButton->Unknown_674120(1);
@@ -1728,10 +1728,10 @@ void CockpitInterface::Unknown_583510()
 	Unknown0C0->Clear_Button_Flags();
 	Unknown0C4->Clear_Button_Flags();
 }
-template<class C> inline C *Unknown_Find_Changed_Field(char *const &root, const char *name) { AuxDataName n(name); C *t = Unknown_Find_Field<C>((DeltaContainer *)root, n); if (t && t->Is_Changed()) return(t); return(NULL); }	// NAME 1 neutral [n 1, t 1]: neutral (D10); the root by reference: 0x583790 reads it after the AuxDataName
-template<class C> inline C *Unknown_Find_Changed(char *const &root, const char *name) { return(Unknown_Find_Changed_Field<C>(root, name)); }	// NAME 1: neutral (D10)
+
+
 // 0x583790: the throttle (+0xB8) and reverse (+0xBC) buttons
-// The IsAutoFollowing find through two inline layers, the root by reference: its Cast out of line as the client's (0x584FF0)
+// The IsAutoFollowing find through auxdata.h's changed find (the name a temporary): its Cast out of line as the client's (0x584FF0)
 void CockpitInterface::Update_Throttle_Buttons()
 {
 	if (!ThrottleButton->Is_Enabled() && !ReverseButton->Is_Enabled()) return;
@@ -1740,7 +1740,7 @@ void CockpitInterface::Update_Throttle_Buttons()
 	ClientObjectClass *avatar = sclient->Get_Avatar();	// NAME 3 agree qwen+sonnet
 	if (!avatar) return;
 	if (!avatar->AuxData) return;
-	DeltaTemplateClass<bool> *t = Unknown_Find_Changed<DeltaTemplateClass<bool> >(avatar->AuxData, "IsAutoFollowing");
+	DeltaTemplateClass<bool> *t = Unknown_Find_Changed_Field_By_Name<DeltaTemplateClass<bool> >((DeltaContainer *)avatar->AuxData, "IsAutoFollowing");	// NAME 1 neutral [t 1]: the IsAutoFollowing field, a filler
 	if (t) {
 		ThrottleButton->Unknown_671740(false, 0);
 		ReverseButton->Unknown_671740(false, 0);
@@ -1880,7 +1880,7 @@ void CockpitInterface::Unknown_583DC0(FontSys *text, FontSys *header, int inflic
 		} else {
 			InterfaceMesh->Peek_Object()->Add_Sub_Object_To_Bone((RenderObjClass *)header, "shield_bar0");
 		}
-		DamageEffects.push_back(*(RenderObjClass **)&header); DamageEffects.size();
+		DamageEffects.push_back(*(RenderObjClass **)&header); DamageEffects.size();	// device (D302): dead-read x1, holds 0x583DC0 0x584F90
 		if (inflicted == 3) {
 			TheSoundManager->Unknown_75B0D0(Unknown_BE5BD0.c_str(), 1);
 		}

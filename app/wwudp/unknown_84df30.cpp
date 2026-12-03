@@ -54,15 +54,15 @@ CordChannel &CordChannel::operator=(const CordChannel &other)
 
 // Sent's count in Copy, a layer over size(): the client calls vector::size() out of line there (both
 // loop tests) and inlines Queue's.
-static inline unsigned int Message_Count(const std::vector<CordMessage> &v)	// NAME 2: what it returns
+static inline unsigned int Message_Count(const std::vector<CordMessage> &messages)	// device (D302): inline-helper, holds 0x84E260  // NAME 2 builder [messages 2]: what it returns
 {
-	return v.size();
+	return messages.size();
 }
 
 // 0x84E260: member by member in the client's order (the arrays through wlib's operator=, Incoming
 // through Clear / getPointer / Add, the vectors by clear / push_back, their erase / insert out of line as
-// the client); Sent's loop tests through Message_Count with one dead size() read after the loop (D272),
-// which sends its size() out of line as the client.
+// the client); exact only with Sent's loop tests through Message_Count and one dead size() read after the
+// loop (D302 devices: no real form found), which send its size() and push_back's insert out of line as the client.
 void CordChannel::Copy(const CordChannel &other)
 {
 	if (this == &other) {
@@ -92,7 +92,7 @@ void CordChannel::Copy(const CordChannel &other)
 	for (i = 0; i < Message_Count(from.Sent); i++) {
 		Sent.push_back(from.Sent[i]);
 	}
-	(void)from.Sent.size();
+	(void)from.Sent.size();	// device (D302): dead-read, holds 0x84E260
 	Index = from.Index;
 }
 

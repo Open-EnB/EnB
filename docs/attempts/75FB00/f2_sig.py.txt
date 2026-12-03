@@ -1,0 +1,51 @@
+"""F2: the term / operand order signature of the two inlined Compute_Point sites of 0x75FB00, per form of a batch.
+
+    python sig.py BATCHDIR [FORM ...]
+
+A row prints as three tokens in evaluation order: the component (x, y, z) and which operand is loaded (v: the
+point, A: the basis); site 1 | site 2. The client's line first.
+"""
+import os
+import re
+import sys
+
+ROOT = os.getcwd()
+sys.path.insert(0, os.path.join(ROOT, 'tools', 're'))
+import explain as X  # noqa: E402
+
+M = re.compile(r'(fld|fmul) dword ptr \[(e[a-z][a-z])(?: \+ (0x[0-9a-f]+|\d+))?\]')
+
+
+def sig(rows):
+    toks = []
+    for a, b in zip(rows, rows[1:]):
+        ma, mb = M.search(a), M.search(b)
+        if not (ma and mb and ma.group(1) == 'fld' and mb.group(1) == 'fmul'):
+            continue
+        ra, rb = ma.group(2), mb.group(2)
+        if (ra == 'eax') == (rb == 'eax'):
+            continue
+        v = ma if ra == 'eax' else mb
+        toks.append('xyz'[int(v.group(3) or '0', 0) // 4] + ('v' if ra == 'eax' else 'A'))
+    toks = toks[:int(os.environ.get("SIGN", "18"))]
+    rows3 = [''.join(toks[i:i + 3]) for i in range(0, len(toks), 3)]
+    return " | ".join(" ".join(rows3[i:i + 3]) for i in range(0, len(rows3), 3))
+
+
+def main():
+    d = sys.argv[1]
+    forms = sys.argv[2:] or sorted(f for f in os.listdir(d) if os.path.isfile(os.path.join(d, f, 'obj', 'enbscene.obj')))
+    seen = {}
+    first = True
+    for f in forms:
+        result, (L, R, SL, SR, sm, at) = X.explain(os.path.join(d, f, 'obj', 'enbscene.obj'), 'ENBSceneClass::Cast_Box', '0x75FB00')
+        if first:
+            print('%-22s %s' % ('CLIENT', sig([t for _, t in R])))
+            first = False
+        s = sig([t for _, t in L])
+        seen.setdefault(s, []).append(f)
+    for s, fs in seen.items():
+        print('%-22s %s  %s' % (fs[0], s, ('= ' + ', '.join(fs[1:])) if fs[1:] else ''))
+
+
+main()

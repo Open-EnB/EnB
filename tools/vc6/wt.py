@@ -3,7 +3,7 @@
     python tools/vc6/wt.py new NAME [--base REV]
     python tools/vc6/wt.py list [--unlanded]
     python tools/vc6/wt.py bring-over NAME [--target BRANCH] [--lib X ...] [--pool K] [--dry] [--keep] [--no-link] [--no-sendpad]
-                                      [--preflight-only] [--skip-naming NAME]
+                                      [--preflight-only] [--skip-naming NAME] [--skip-budget NAME]
     python tools/vc6/wt.py bring-over A B..C D [--batch-name N] [--target BRANCH] [--lib X ...] [--pool K] [--trailer T]
                                       [--dry] [--picks-only] [--resume] [--keep] [--no-link]
     python tools/vc6/wt.py rebase NAME [--onto BRANCH] [--continue] [--lib X ...] [--pool K] [--trailer T]
@@ -78,6 +78,9 @@ Preflight (both forms, before anything else; seconds, no importer lock, no VM; n
   coordinator> acts: ...`, and the whole bring-over refused when any branch is: a modified non-generated file in the
   builder's worktree, a stacked branch before its parent, merge commits, the naming check (the lander's `declcensus.py
   --changed <merge-base with TARGET>` with the branch's own copy at its tip; --skip-naming NAME for a waived branch),
+  the D302 budget-device check (the lander's `budgetdev.py check --since <merge-base> --to <tip>`: a dead read, dead
+  store or auto_inline / inline_depth pragma added, moved to another function or re-counted up; a mark, a NAME tag, a
+  moved line, a cut or a removal pass; --skip-budget NAME for a waived branch),
   the cherry-picks with the landing's conflict resolution in a scratch .work/wt/<first>.<pid>.pf at TARGET (in a batch,
   in order: a branch that picks alone but not after the earlier ones is the coordinator's), the loss rule on the
   committed ledger records against TARGET's accepted corrections, the stand-in check, a dirty TARGET (batch) and
@@ -179,6 +182,7 @@ def _main_root():
 
 ROOT = _main_root()
 WTDIR = os.path.join(ROOT, '.work', 'wt')
+BUDGETDEV = os.path.join(HERE, '..', 're', 'budgetdev.py')     # the lander's copy (a branch's may predate `check`)
 JUNCTIONS = ('locks', 'pool', 'pseudo')
 BUILD_DIRS = ('art', 'd3d8shot')                        # build/ folders the harness runs need: copied whole by `new`
 IMPORTS = ledger.REL                                    # docs/data/imports: one shard per source file
@@ -1428,6 +1432,21 @@ def _caught(fn, *args):
     return None
 
 
+def budget_gate(n, tip, old):
+    """None, or the refusal: wt/n adds a dead-code budget device (D302) since its merge-base with TARGET, by the
+    lander's budgetdev.py check (a device new, moved to another function or with more reads; marks, NAME tags, moved
+    lines, cuts and removals pass)."""
+    if not os.path.exists(BUDGETDEV):
+        return None
+    mb = git('merge-base', tip, old).strip()
+    logp = wt_path(n) + '.pf.budget.log'
+    rc, tail = run_logged([sys.executable, BUDGETDEV, 'check', '--since', mb, '--to', tip, '--repo', ROOT], ROOT, logp)
+    if not rc:
+        return None
+    return (f'budget devices (D302): {tail[-1] if tail else "budgetdev.py check failed"} (log {logp}): remove the '
+            f'added dead code (or the coordinator waives it with --skip-budget {n}), commit, rerun the preflight')
+
+
 def preflight(a):
     """Every refusal of the landing decidable without compiling, run before the importer lock or a VM lease
     (TL1, run 2026-11-30). One line per branch naming who acts next; exits when any branch is refused.
@@ -1445,6 +1464,7 @@ def preflight(a):
     target = a.target
     old = rev('refs/heads/' + target)
     skip = set(getattr(a, 'skip_naming', None) or ())
+    skip_budget = set(getattr(a, 'skip_budget', None) or ())
     rows = []                                   # (label, [(who, why)])
     tgt = []                                    # target-level problems: the coordinator's
     if batch:
@@ -1494,6 +1514,14 @@ def preflight(a):
             if rc:
                 probs[label].append(('builder', f'naming: {tail[-1] if tail else "declcensus failed"} (log {logp}): '
                                                 f'the naming skill, commit, rerun the preflight'))
+        # the D302 budget-device check, each branch against its merge-base (no checkout: git show both sides)
+        for label, n, tip, low in specs:
+            if n in skip_budget:
+                print(f'preflight {label}: budget-device check skipped (--skip-budget)')
+                continue
+            why = budget_gate(n, tip, old)
+            if why:
+                probs[label].append(('builder', why))
         # the picks, in order on one scratch at TARGET
         git('checkout', '-q', '--force', '--detach', old, cwd=pf)
         before = ledger.load(old, repo=ROOT)
@@ -1862,6 +1890,8 @@ def parser():
                         'seconds, no lock, no VM) and stop')
     p.add_argument('--skip-naming', action='append', default=[], metavar='NAME',
                    help='no naming check for wt/NAME (a branch the coordinator waived; repeatable)')
+    p.add_argument('--skip-budget', action='append', default=[], metavar='NAME',
+                   help='no D302 budget-device check for wt/NAME (a device the coordinator waived; repeatable)')
     p.add_argument('--no-link', action='store_true',
                    help='skip the link check (item 6b; doc-only or tools-only landings), with a warning')
     p.add_argument('--sendpad', action=argparse.BooleanOptionalAction, default=False,

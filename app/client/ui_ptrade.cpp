@@ -193,7 +193,7 @@ void PlayerTradeInterface::Activate()
 		Enable_Buttons(true);
 		Unknown_5E2F70(false);
 		Unknown0E0 = MoneyType();
-		CloseTimer = 0;	// (budget-device audit 2026-11-19: a dead font.Peek() here is no longer needed (the file is exact without it))
+		CloseTimer = 0;
 	}
 }
 
@@ -244,11 +244,11 @@ bool PlayerTradeInterface::Process_Input(int key)
 		case 1:
 		case 2:
 			SoundLibrary::Play_2D_Sound("Roll_Select02b.wav", 2);
-			sclient->Send_Packet(&ActionPacketClass(avatar = sclient->AvatarID, 0x16, id = Client->TradePartnerID, 0));
+			id = Client->TradePartnerID; avatar = sclient->AvatarID; sclient->Send_Packet(&ActionPacketClass(avatar, 0x16, id, 0));
 			return(true);
 		case 3:
 			SoundLibrary::Play_2D_Sound("Roll_Select02b.wav", 2);
-			sclient->Send_Packet(&ActionPacketClass(avatar = sclient->AvatarID, 0x15, id = Client->TradePartnerID, 0));
+			id = Client->TradePartnerID; avatar = sclient->AvatarID; sclient->Send_Packet(&ActionPacketClass(avatar, 0x15, id, 0));
 			return(true);
 		case 4:
 		{
@@ -394,23 +394,23 @@ void PlayerTradeInterface::Unknown_5E3210(const char *name, bool visible, const 
 	font->Set_Hidden(!visible);
 }
 
-// The money field's lookups through two inline layers: with them the client's find 0x5466A0 stays out of line (as ui_avatar_cust.cpp's)
-template<class C> inline C *Unknown_Find_Valid(DeltaContainer *root, const char *name) { AuxDataName n(name); C *t = Unknown_Find_Field<C>(root, n); return((t && t->Is_Valid()) ? t : NULL); }	// NAME 1 neutral [n 1, t 1]: neutral (D10); Is_Valid as one conditional (the if form loses 0x5E3340)
-static inline DeltaTemplateClass<MoneyType> *Find_Money_Field(DeltaContainer *aux, const char *field) { return(Unknown_Find_Valid<DeltaTemplateClass<MoneyType> >(aux, field)); }	// NAME 3 agree qwen+sonnet [aux 2, field 2]; was Unknown_Find_Money: neutral (D10)
+// The money field's lookups: auxdata.h's set find by string (two inline layers over the find: the client's find 0x5466A0 stays out of line)
+
+
 
 // 0x5E3340
 void PlayerTradeInterface::Unknown_5E3340()
 {
 	MoneyType money;	// NAME 2 builder
 	DeltaContainer *aux = (DeltaContainer *)Client->As_Space_Client()->AuxData;
-	DeltaTemplateClass<MoneyType> *t = Find_Money_Field(aux, "Money");	// NAME 1 neutral
+	DeltaTemplateClass<MoneyType> *t = Unknown_Find_Set_Field_By_String<DeltaTemplateClass<MoneyType> >(aux, "Money");	// NAME 1 neutral
 	if (t) money = t->Value;
 	Unknown_5E3210("CREDITS_TRADE00", true, money.Amount_As_Text(false).c_str());
 	Unknown_5E3210("CRED1_TRADE00", true, Unknown0E0.Amount_As_Text(false).c_str());
 	if (Client->Find_Object(Client->TradePartnerID)) {
 		money = MoneyType();
 		DeltaContainer *other = (DeltaContainer *)Client->Find_Object(Client->TradePartnerID)->AuxData;	// NAME 2 builder: holds (DeltaContainer *)Client->Find_Object(Client->TradePartnerID)->AuxData
-		t = Find_Money_Field(other, "TradeMoney");
+		t = Unknown_Find_Set_Field_By_String<DeltaTemplateClass<MoneyType> >(other, "TradeMoney");
 		if (t) money = t->Value;
 		Unknown_5E3210("CRED2_TRADE00", true, money.Amount_As_Text(false).c_str());
 	}
@@ -432,7 +432,7 @@ void PlayerTradeInterface::Enable_Buttons(bool on)
 	}
 }
 
-// Whether the object's field changed (above 1: LookupClass's test, or the money field's own)
+// Whether the object's field changed (above 1: LookupClass's test, or the money field's own). Client-evidenced layers: 0x5E37F0 builds each AuxDataName as a named local (lea) only when the test before it in the ||/&& chain fails, after the object's Find_Object; written out (a temporary per test, the finds of auxdata.h) 0x5E37F0 is lost (D20)
 static inline bool Is_Field_Changed(ClientObjectClass *object, const char *field) { AuxDataName name(field); return(((DeltaContainer *)object->AuxData)->Get_Lookup()->Is_Changed(name)); }	// NAME 3 agree qwen+sonnet; was Unknown_Changed: neutral (D10)
 static inline bool Is_Money_Changed(ClientObjectClass *object, const char *field) { DeltaContainer *aux = (DeltaContainer *)object->AuxData; AuxDataName name(field); DeltaTemplateClass<MoneyType> *t = Unknown_Find_Field<DeltaTemplateClass<MoneyType> >(aux, name); return(t && t->Is_Changed()); }	// NAME 3 agree qwen+sonnet [aux 2, object 2, field 2, name 2, t 1]; was Unknown_Changed_Money: neutral (D10)
 
@@ -462,7 +462,7 @@ void PlayerTradeInterface::Unknown_5E39F0()
 				int amount = atoi(CreditsEntry->Unknown_64A240());
 				MoneyType money;	// NAME 2 builder
 				DeltaContainer *aux = (DeltaContainer *)Client->As_Space_Client()->AuxData;
-				DeltaTemplateClass<MoneyType> *t = Find_Money_Field(aux, "Money");	// NAME 1 neutral
+				DeltaTemplateClass<MoneyType> *t = Unknown_Find_Set_Field_By_String<DeltaTemplateClass<MoneyType> >(aux, "Money");	// NAME 1 neutral
 				if (t) money = t->Value;
 				if (money + Unknown0E0 >= MoneyType(amount)) {
 					Unknown0E0.Amount = amount;

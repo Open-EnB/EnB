@@ -48,7 +48,7 @@ void Update_Planet_Phase_From_Sun(RenderObjClass *obj, const Vector3 &sun, const
 				angle += (2.0f * WWMATH_PI);
 			}
 			float phase = 1.0f - angle * (1.0f / (2.0f * WWMATH_PI));
-			// (budget-device audit 2026-11-19: a dead cross.Length2() here changed nothing, the residue the same without it)
+
 			Unknown_75BB50(obj, phase);
 		}
 	}

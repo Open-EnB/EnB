@@ -30,7 +30,7 @@ sys.exit(1 if n else 0)
 
 def args(*names, **kw):
     d = dict(names=list(names), batch_name=None, target='run/x', lib=[], pool=1, trailer=None, dry=False,
-             picks_only=False, resume=False, keep=False, lock_wait=1, preflight_only=True, skip_naming=[])
+             picks_only=False, resume=False, keep=False, lock_wait=1, preflight_only=True, skip_naming=[], skip_budget=[])
     d.update(kw)
     return argparse.Namespace(**d)
 
@@ -73,6 +73,25 @@ class Preflight(GitRepo):
         self.assertIn('no lock taken', why)
         out, why = self.go('A', skip_naming=['A'])
         self.assertIsNone(why)
+
+    def test_budget_device_gate(self):
+        """D302: a dead read added (or re-counted up) refuses the branch; a mark, a NAME tag, moved lines and a cut
+        pass; --skip-budget waives it. The real budgetdev.py check (the lander's copy) on the temporary repo."""
+        src = 'void A::f()\n{\n\tGo(); List.size(); List.size();\n}\n'
+        self.base = commit(self.root, 'app', **{'app__a_dot_cpp': src})
+        p = self.worktree('A')
+        commit(p, 'a', **{'app__a_dot_cpp': src.replace('Go();', 'Go(); Name.c_str();')})
+        out, why = self.go('A')
+        self.assertIn('preflight A: REFUSED, builder acts: budget devices (D302): check', why)
+        self.assertIn('1 dead-code devices added', why)
+        out, why = self.go('A', skip_budget=['A'])
+        self.assertIsNone(why)
+        self.assertIn('budget-device check skipped', out)
+        p = self.worktree('B')
+        commit(p, 'b', **{'app__a_dot_cpp': '// a new comment line\n\n' + src.replace(
+            'List.size(); List.size();', 'List.size();\t// device (D302): dead-read, holds 0x401000  // NAME 1 x')})
+        out, why = self.go('B')
+        self.assertIsNone(why, out)
 
     def test_conflict_with_target_builder_acts(self):
         p = self.worktree('A')

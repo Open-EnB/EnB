@@ -1,0 +1,625 @@
+"""F6 (run 2026-12-03-night, Fable high): the batches of 0x5FBD30, one after the other (each a trybatch variants file; cut at the ##### lines)."""
+
+##### b1.py
+HYPOTHESIS = 'F6 b1: lever (4), a bool call result kept in a named bool, at each bool-call test of 0x5FBD30 (plain if sites; else-if sites nested)'
+FILE = 'app/client/ui_registration.cpp'
+SYMBOL = 'RegistrationInterface::Unknown_5FBD30'
+ADDRESS = 0x5FBD30
+
+import io
+_lines = io.open(FILE, encoding='latin-1', newline='').read().split('\n')
+_text = '\n'.join(_lines)
+
+
+def _edit(first, last, new_lines):
+    """Replace lines first..last (1-based, inclusive) by new_lines (same count), anchor grown upward until unique."""
+    assert len(new_lines) == last - first + 1
+    a = first
+    while True:
+        old = '\n'.join(_lines[a - 1:last])
+        if _text.count(old) == 1:
+            break
+        a -= 1
+    new = '\n'.join(_lines[a - 1:first - 1] + new_lines)
+    return (old, new)
+
+
+def _sub(n, a, b):
+    line = _lines[n - 1]
+    assert a in line, (n, line)
+    return _edit(n, n, [line.replace(a, b)])
+
+
+def _plain(n, call, name):
+    return _sub(n, 'if (%s) {' % call, 'bool %s = %s; if (%s) {' % (name, call, name))
+
+
+def _notplain(n, call, name):
+    return _sub(n, 'if (!%s) {' % call, 'bool %s = %s; if (!%s) {' % (name, call, name))
+
+
+def _elseif(n, call, name, close):
+    """'} else if (!CALL) {' at n ... its closing brace line at close."""
+    l1 = _lines[n - 1].replace('} else if (!%s) {' % call, '} else { bool %s = %s; if (!%s) {' % (name, call, name))
+    assert l1 != _lines[n - 1], n
+    mid = _lines[n:close - 1]
+    lc = _lines[close - 1]
+    assert lc.strip().startswith('}'), (close, lc)
+    lc2 = lc.replace('}', '} }', 1)
+    return _edit(n, close, [l1] + mid + [lc2])
+
+
+def _close(n):
+    """line number of the brace closing the block opened at line n's last '{' (by indentation)."""
+    ind = len(_lines[n - 1]) - len(_lines[n - 1].lstrip('\t'))
+    k = n + 1
+    while True:
+        l = _lines[k - 1]
+        if l.strip() and len(l) - len(l.lstrip('\t')) == ind and l.strip().startswith('}'):
+            return k
+        k += 1
+
+
+P = 'Unknown_5FA900()'
+S = {
+    'a3169': _plain(3169, P, 'done'),
+    'a3280': _plain(3280, P, 'done'),
+    'a3606': _plain(3606, P, 'done'),
+    'a3574': _sub(3574, 'if (Unknown_5FA900()) { return; }', 'bool done = Unknown_5FA900(); if (done) { return; }'),
+    'a3599': _sub(3599, 'if (Unknown_5FA900()) { return; }', 'bool done = Unknown_5FA900(); if (done) { return; }'),
+    'e3346': _elseif(3346, P, 'done', _close(3346)),
+    'e3441': _elseif(3441, P, 'done', _close(3441)),
+    'e3535': _elseif(3535, P, 'done', _close(3535)),
+    'f3041': _notplain(3041, 'Unknown_5F8F60(Unknown258.c_str())', 'valid'),
+    'f3651': _notplain(3651, 'Unknown_5F8F60(email)', 'valid'),
+    'g3110': _plain(3110, 'Unknown_5FB750(Unknown1E8.c_str())', 'same'),
+    'g3126': _plain(3126, 'Unknown1AC->Unknown_7D47F0(Unknown1D8.c_str(), Unknown1E8.c_str(), NULL, Unknown_BE8AD4)', 'sent'),
+}
+FORMS = {k: [v] for k, v in S.items()}
+FORMS['a_all'] = [S[k] for k in ('a3169', 'a3280', 'a3606', 'a3574', 'a3599')]
+FORMS['e_all'] = [S[k] for k in ('e3346', 'e3441', 'e3535')]
+FORMS['ae_all'] = FORMS['a_all'] + FORMS['e_all']
+FORMS['e_cd'] = [S['e3441'], S['e3535']]
+FORMS['all'] = [S[k] for k in S]
+
+##### b2.py
+HYPOTHESIS = 'F6 b2: counts and combinations; lever (4), a bool call result kept in a named bool, at each bool-call test of 0x5FBD30 (plain if sites; else-if sites nested)'
+FILE = 'app/client/ui_registration.cpp'
+SYMBOL = 'RegistrationInterface::Unknown_5FBD30'
+ADDRESS = 0x5FBD30
+
+import io
+_lines = io.open(FILE, encoding='latin-1', newline='').read().split('\n')
+_text = '\n'.join(_lines)
+
+
+def _edit(first, last, new_lines):
+    """Replace lines first..last (1-based, inclusive) by new_lines (same count), anchor grown upward until unique."""
+    assert len(new_lines) == last - first + 1
+    a = first
+    while True:
+        old = '\n'.join(_lines[a - 1:last])
+        if _text.count(old) == 1:
+            break
+        a -= 1
+    new = '\n'.join(_lines[a - 1:first - 1] + new_lines)
+    return (old, new)
+
+
+def _sub(n, a, b):
+    line = _lines[n - 1]
+    assert a in line, (n, line)
+    return _edit(n, n, [line.replace(a, b)])
+
+
+def _plain(n, call, name):
+    return _sub(n, 'if (%s) {' % call, 'bool %s = %s; if (%s) {' % (name, call, name))
+
+
+def _notplain(n, call, name):
+    return _sub(n, 'if (!%s) {' % call, 'bool %s = %s; if (!%s) {' % (name, call, name))
+
+
+def _elseif(n, call, name, close):
+    """'} else if (!CALL) {' at n ... its closing brace line at close."""
+    l1 = _lines[n - 1].replace('} else if (!%s) {' % call, '} else { bool %s = %s; if (!%s) {' % (name, call, name))
+    assert l1 != _lines[n - 1], n
+    mid = _lines[n:close - 1]
+    lc = _lines[close - 1]
+    assert lc.strip().startswith('}'), (close, lc)
+    lc2 = lc.replace('}', '} }', 1)
+    return _edit(n, close, [l1] + mid + [lc2])
+
+
+def _close(n):
+    """line number of the brace closing the block opened at line n's last '{' (by indentation)."""
+    ind = len(_lines[n - 1]) - len(_lines[n - 1].lstrip('\t'))
+    k = n + 1
+    while True:
+        l = _lines[k - 1]
+        if l.strip() and len(l) - len(l.lstrip('\t')) == ind and l.strip().startswith('}'):
+            return k
+        k += 1
+
+
+P = 'Unknown_5FA900()'
+S = {
+    'a3169': _plain(3169, P, 'done'),
+    'a3280': _plain(3280, P, 'done'),
+    'a3606': _plain(3606, P, 'done'),
+    'a3574': _sub(3574, 'if (Unknown_5FA900()) { return; }', 'bool done = Unknown_5FA900(); if (done) { return; }'),
+    'a3599': _sub(3599, 'if (Unknown_5FA900()) { return; }', 'bool done = Unknown_5FA900(); if (done) { return; }'),
+    'e3346': _elseif(3346, P, 'done', _close(3346)),
+    'e3441': _elseif(3441, P, 'done', _close(3441)),
+    'e3535': _elseif(3535, P, 'done', _close(3535)),
+    'f3041': _notplain(3041, 'Unknown_5F8F60(Unknown258.c_str())', 'valid'),
+    'f3651': _notplain(3651, 'Unknown_5F8F60(email)', 'valid'),
+    'g3110': _plain(3110, 'Unknown_5FB750(Unknown1E8.c_str())', 'same'),
+    'g3126': _plain(3126, 'Unknown1AC->Unknown_7D47F0(Unknown1D8.c_str(), Unknown1E8.c_str(), NULL, Unknown_BE8AD4)', 'sent'),
+}
+
+del S['a3606']
+E = ['e3346', 'e3441', 'e3535']
+A = ['a3169', 'a3280', 'a3574', 'a3599']
+O = ['f3041', 'f3651', 'g3110', 'g3126']
+FORMS = {}
+for k in A + O:
+    FORMS['E_' + k] = [S[x] for x in E + [k]]
+FORMS['e46_41'] = [S['e3346'], S['e3441']]
+FORMS['e46_35'] = [S['e3346'], S['e3535']]
+FORMS['A4'] = [S[x] for x in A]
+FORMS['A2'] = [S[x] for x in A[:2]]
+FORMS['A4E'] = [S[x] for x in A + E]
+FORMS['A2E'] = [S[x] for x in A[:2] + E]
+FORMS['EO'] = [S[x] for x in E + O]
+FORMS['EO2'] = [S[x] for x in E + O[:2]]
+FORMS['all'] = [S[x] for x in S]
+FORMS['O4'] = [S[x] for x in O]
+
+##### b3.py
+HYPOTHESIS = 'F6 b3 (probes, not forms): what kind of source at case 0xC end moves the budget as the four removed begin() reads did'
+FILE = 'app/client/ui_registration.cpp'
+SYMBOL = 'RegistrationInterface::Unknown_5FBD30'
+ADDRESS = 0x5FBD30
+
+import io
+_lines = io.open(FILE, encoding='latin-1', newline='').read().split('\n')
+_text = '\n'.join(_lines)
+
+
+def _edit(first, last, new_lines):
+    assert len(new_lines) == last - first + 1
+    a = first
+    while True:
+        old = '\n'.join(_lines[a - 1:last])
+        if _text.count(old) == 1:
+            break
+        a -= 1
+    new = '\n'.join(_lines[a - 1:first - 1] + new_lines)
+    return (old, new)
+
+
+def _app(n, extra):
+    line = _lines[n - 1]
+    return _edit(n, n, [line + ' ' + extra])
+
+
+assert _lines[3467 - 1].strip() == 'delete number;', _lines[3467 - 1]
+N = 3467
+FORMS = {}
+for k in (1, 2, 3, 4, 5, 6):
+    FORMS['rd%d' % k] = [_app(N, 'UnknownD8.begin(); ' * k)]
+FORMS['sz4'] = [_app(N, 'UnknownD8.size(); ' * 4)]
+FORMS['acc4'] = [_app(N, 'UnknownBC->Get_Unknown34(); ' * 4)]
+FORMS['st4'] = [_app(N, 'StatusIndex = StatusIndex; ' * 4)]
+FORMS['loc4'] = [_app(N, '{ int probe = 0; probe++; } ' * 4)]
+FORMS['rand4'] = [_app(N, 'rand(); ' * 4)]
+FORMS['rand8'] = [_app(N, 'rand(); ' * 8)]
+FORMS['sel4'] = [_app(N, 'Unknown108[0x14].Combo->Get_Selected(); ' * 4)]
+FORMS['if4'] = [_app(N, 'if (Unknown1D0) { } ' * 4)]
+FORMS['push1'] = [_app(N, 'Unknown_5F87D0();')]
+FORMS['str1'] = [_app(N, 'Unknown478.Unknown04.c_str(); ' * 4)]
+
+##### b4.py
+HYPOTHESIS = 'F6 b4 (probes, not forms): four accessor reads by position, to read the order the inliner spends in'
+FILE = 'app/client/ui_registration.cpp'
+SYMBOL = 'RegistrationInterface::Unknown_5FBD30'
+ADDRESS = 0x5FBD30
+
+import io
+_lines = io.open(FILE, encoding='latin-1', newline='').read().split('\n')
+_text = '\n'.join(_lines)
+
+
+def _edit(first, last, new_lines):
+    assert len(new_lines) == last - first + 1
+    a = first
+    while True:
+        old = '\n'.join(_lines[a - 1:last])
+        if _text.count(old) == 1:
+            break
+        a -= 1
+    new = '\n'.join(_lines[a - 1:first - 1] + new_lines)
+    return (old, new)
+
+
+def _app(n, extra):
+    line = _lines[n - 1]
+    return _edit(n, n, [line + ' ' + extra])
+
+
+
+R = 'UnknownBC->Get_Unknown34(); ' * 4
+POS = {'top': 2979, 'c17': 2982, 'c1s': 3100, 'cCs': 3391, 'cCarms': 3405, 'cCe': 3467, 'cDs': 3471, 'cDarms': 3494, 'cDe': 3549, 'c13': 3680}
+FORMS = {}
+for k, n in POS.items():
+    FORMS[k] = [_app(n, R)]
+for k in ('top', 'c1s', 'cCs', 'cCarms', 'cDarms', 'cDe', 'c13'):
+    FORMS['cCe_' + k] = [_app(POS['cCe'], R), _app(POS[k], R)]
+
+##### b5.py
+HYPOTHESIS = 'F6 b5: the selected-number layer reads through the real Get_Selected() 0x5FFFE0 / Get_Item_Text / Get_Selected_Text (two sites in the zone the four removed reads sat in)'
+FILE = 'app/client/ui_registration.cpp'
+SYMBOL = 'RegistrationInterface::Unknown_5FBD30'
+ADDRESS = 0x5FBD30
+
+import io
+_lines = io.open(FILE, encoding='latin-1', newline='').read().split('\n')
+_text = '\n'.join(_lines)
+
+
+def _edit(first, last, new_lines):
+    assert len(new_lines) == last - first + 1
+    a = first
+    while True:
+        old = '\n'.join(_lines[a - 1:last])
+        if _text.count(old) == 1:
+            break
+        a -= 1
+    new = '\n'.join(_lines[a - 1:first - 1] + new_lines)
+    return (old, new)
+
+
+def _app(n, extra):
+    line = _lines[n - 1]
+    return _edit(n, n, [line + ' ' + extra])
+
+
+
+N = 2080
+OLD = 'return((box->Selected < box->Items.size()) ? atoi(box->Items[box->Selected].c_str()) : 0);'
+assert OLD in _lines[N - 1]
+def F(new):
+    return [_edit(N, N, [_lines[N - 1].replace(OLD, new)])]
+FORMS = {
+    'g_first': F('return((box->Get_Selected() < box->Items.size()) ? atoi(box->Items[box->Selected].c_str()) : 0);'),
+    'g_second': F('return((box->Selected < box->Items.size()) ? atoi(box->Items[box->Get_Selected()].c_str()) : 0);'),
+    'g_both': F('return((box->Get_Selected() < box->Items.size()) ? atoi(box->Items[box->Get_Selected()].c_str()) : 0);'),
+    'g_local': F('int selected = box->Get_Selected(); return((selected < box->Items.size()) ? atoi(box->Items[selected].c_str()) : 0);'),
+    'g_ulocal': F('unsigned selected = box->Get_Selected(); return((selected < box->Items.size()) ? atoi(box->Items[selected].c_str()) : 0);'),
+    'txt': F('return(atoi(box->Get_Selected_Text()));'),
+    'item': F('return((box->Selected < box->Items.size()) ? atoi(box->Get_Item_Text(box->Selected)) : 0);'),
+    'item_g': F('return((box->Get_Selected() < box->Items.size()) ? atoi(box->Get_Item_Text(box->Get_Selected())) : 0);'),
+    'ifret': F('if (box->Get_Selected() < box->Items.size()) { return(atoi(box->Items[box->Get_Selected()].c_str())); } return(0);'),
+    'g_both_cast': F('return(((unsigned)box->Get_Selected() < box->Items.size()) ? atoi(box->Items[box->Get_Selected()].c_str()) : 0);'),
+}
+
+##### b6.py
+HYPOTHESIS = 'F6 b6: delete [] on the Get_Text copies (char arrays) by case, the country string by copy-initialisation, the pay arm nested'
+FILE = 'app/client/ui_registration.cpp'
+SYMBOL = 'RegistrationInterface::Unknown_5FBD30'
+ADDRESS = 0x5FBD30
+
+import io
+_lines = io.open(FILE, encoding='latin-1', newline='').read().split('\n')
+_text = '\n'.join(_lines)
+
+
+def _edit(first, last, new_lines):
+    assert len(new_lines) == last - first + 1
+    a = first
+    while True:
+        old = '\n'.join(_lines[a - 1:last])
+        if _text.count(old) == 1:
+            break
+        a -= 1
+    new = '\n'.join(_lines[a - 1:first - 1] + new_lines)
+    return (old, new)
+
+
+def _app(n, extra):
+    line = _lines[n - 1]
+    return _edit(n, n, [line + ' ' + extra])
+
+
+
+def D(lo, hi):
+    ns = [n for n in range(lo, hi + 1) if 'delete ' in _lines[n - 1]]
+    lo, hi = ns[0], ns[-1]
+    return [_edit(lo, hi, [l.replace('delete ', 'delete [] ') for l in _lines[lo - 1:hi]])]
+def C(n):
+    l = _lines[n - 1]
+    assert 'std::string country(' in l, l
+    return _edit(n, n, [l.replace('std::string country(', 'std::string country = (')])
+FORMS = {
+    'dC': D(3459, 3467),
+    'dD': D(3540, 3549),
+    'dCD': D(3459, 3549),
+    'dall': D(2974, 3683),
+    'dpre': D(2974, 3400),
+    'dpreC': D(2974, 3467),
+}
+
+##### b7.py
+HYPOTHESIS = 'F6 b7: D1 statement styles function-wide: bool tests against false / true, strlen tests as !strlen, nested ifs for the && / || arms'
+FILE = 'app/client/ui_registration.cpp'
+SYMBOL = 'RegistrationInterface::Unknown_5FBD30'
+ADDRESS = 0x5FBD30
+
+import io
+_lines = io.open(FILE, encoding='latin-1', newline='').read().split('\n')
+_text = '\n'.join(_lines)
+
+
+def _edit(first, last, new_lines):
+    assert len(new_lines) == last - first + 1
+    a = first
+    while True:
+        old = '\n'.join(_lines[a - 1:last])
+        if _text.count(old) == 1:
+            break
+        a -= 1
+    new = '\n'.join(_lines[a - 1:first - 1] + new_lines)
+    return (old, new)
+
+
+def _app(n, extra):
+    line = _lines[n - 1]
+    return _edit(n, n, [line + ' ' + extra])
+
+
+
+import re
+LO, HI = 2974, 3683
+def W(fn, lo=LO, hi=HI):
+    new = [fn(l) for l in _lines[lo - 1:hi]]
+    ch = [k for k in range(len(new)) if new[k] != _lines[lo - 1 + k]]
+    assert ch, 'no change'
+    a, b = lo + ch[0], lo + ch[-1]
+    return [_edit(a, b, new[ch[0]:ch[-1] + 1])]
+FORMS = {
+    'not_false': W(lambda l: re.sub(r'if \(!(Unknown_[0-9A-F]+\([^()]*(\([^()]*\))?[^()]*\))\)', r'if (\1 == false)', l)),
+    'pos_true': W(lambda l: re.sub(r'if \((Unknown_5FA900\(\))\)', r'if (\1 == true)', l)),
+    'pos_nf': W(lambda l: re.sub(r'if \((Unknown_5FA900\(\))\)', r'if (\1 != false)', l)),
+    'd0_false': W(lambda l: l.replace('if (!Unknown1D0)', 'if (Unknown1D0 == false)')),
+    'strlen_not': W(lambda l: re.sub(r'\(strlen\((\w+)\) == 0\)', r'(!strlen(\1))', l)),
+    'strlen_lt1': W(lambda l: re.sub(r'\(strlen\((\w+)\) == 0\)', r'(strlen(\1) < 1)', l)),
+    'strlen_notD': W(lambda l: re.sub(r'\(strlen\((\w+)\) == 0\)', r'(!strlen(\1))', l), 3470, 3552),
+    'strlen_notC': W(lambda l: re.sub(r'\(strlen\((\w+)\) == 0\)', r'(!strlen(\1))', l), 3390, 3470),
+    'gettext_ne': W(lambda l: l.replace('Gadget->Get_Text() != "")', 'Gadget->Get_Text() != (char *)"")')),
+    'null0': W(lambda l: l.replace(', NULL, Unknown_BE8AD4', ', 0, Unknown_BE8AD4')),
+}
+
+##### b8.py
+HYPOTHESIS = 'F6 b8: other statement nodes with the same code: return in a case as break and break as return, by range'
+FILE = 'app/client/ui_registration.cpp'
+SYMBOL = 'RegistrationInterface::Unknown_5FBD30'
+ADDRESS = 0x5FBD30
+
+import io
+_lines = io.open(FILE, encoding='latin-1', newline='').read().split('\n')
+_text = '\n'.join(_lines)
+
+
+def _edit(first, last, new_lines):
+    assert len(new_lines) == last - first + 1
+    a = first
+    while True:
+        old = '\n'.join(_lines[a - 1:last])
+        if _text.count(old) == 1:
+            break
+        a -= 1
+    new = '\n'.join(_lines[a - 1:first - 1] + new_lines)
+    return (old, new)
+
+
+def _app(n, extra):
+    line = _lines[n - 1]
+    return _edit(n, n, [line + ' ' + extra])
+
+
+
+import re
+LO, HI = 2974, 3683
+def W(fn, lo=LO, hi=HI):
+    new = [fn(l) for l in _lines[lo - 1:hi]]
+    ch = [k for k in range(len(new)) if new[k] != _lines[lo - 1 + k]]
+    assert ch, 'no change'
+    a, b = lo + ch[0], lo + ch[-1]
+    return [_edit(a, b, new[ch[0]:ch[-1] + 1])]
+
+def R(l):
+    return l.replace('return;', 'break;')
+def B(l):
+    return re.sub(r'^(\t\t\t)break;$', r'\1return;', l)
+FORMS = {
+    'ret_all': W(R),
+    'ret_a': W(R, 2974, 3150),
+    'ret_b': W(R, 3150, 3300),
+    'ret_c': W(R, 3300, 3683),
+    'brk_all': W(B),
+    'brk_a': W(B, 2974, 3300),
+    'brk_b': W(B, 3300, 3683),
+    'brk_CD': W(B, 3390, 3552),
+}
+
+##### b9.py
+HYPOTHESIS = 'F6 b9: which single return / break of the cases before 0xC gives b8 its cut (the back-out block in line at 0x5FC0D6)'
+FILE = 'app/client/ui_registration.cpp'
+SYMBOL = 'RegistrationInterface::Unknown_5FBD30'
+ADDRESS = 0x5FBD30
+
+import io
+_lines = io.open(FILE, encoding='latin-1', newline='').read().split('\n')
+_text = '\n'.join(_lines)
+
+
+def _edit(first, last, new_lines):
+    assert len(new_lines) == last - first + 1
+    a = first
+    while True:
+        old = '\n'.join(_lines[a - 1:last])
+        if _text.count(old) == 1:
+            break
+        a -= 1
+    new = '\n'.join(_lines[a - 1:first - 1] + new_lines)
+    return (old, new)
+
+
+def _app(n, extra):
+    line = _lines[n - 1]
+    return _edit(n, n, [line + ' ' + extra])
+
+
+
+import re
+LO, HI = 2974, 3683
+def W(fn, lo=LO, hi=HI):
+    new = [fn(l) for l in _lines[lo - 1:hi]]
+    ch = [k for k in range(len(new)) if new[k] != _lines[lo - 1 + k]]
+    assert ch, 'no change'
+    a, b = lo + ch[0], lo + ch[-1]
+    return [_edit(a, b, new[ch[0]:ch[-1] + 1])]
+
+def R(l):
+    return l.replace('return;', 'break;')
+def B(l):
+    return re.sub(r'^(\t\t\t)break;$', r'\1return;', l)
+
+FORMS = {}
+for n in range(2974, 3301):
+    l = _lines[n - 1]
+    if 'return;' in l:
+        FORMS['r%d' % n] = [_edit(n, n, [R(l)])]
+    elif B(l) != l:
+        FORMS['b%d' % n] = [_edit(n, n, [B(l)])]
+
+##### b10.py
+HYPOTHESIS = 'F6 b10: case 8 ending in return as its siblings (b9 cut, 189) with each other single return / break of the function swapped'
+FILE = 'app/client/ui_registration.cpp'
+SYMBOL = 'RegistrationInterface::Unknown_5FBD30'
+ADDRESS = 0x5FBD30
+
+import io
+_lines = io.open(FILE, encoding='latin-1', newline='').read().split('\n')
+_text = '\n'.join(_lines)
+
+
+def _edit(first, last, new_lines):
+    assert len(new_lines) == last - first + 1
+    a = first
+    while True:
+        old = '\n'.join(_lines[a - 1:last])
+        if _text.count(old) == 1:
+            break
+        a -= 1
+    new = '\n'.join(_lines[a - 1:first - 1] + new_lines)
+    return (old, new)
+
+
+def _app(n, extra):
+    line = _lines[n - 1]
+    return _edit(n, n, [line + ' ' + extra])
+
+
+
+import re
+LO, HI = 2974, 3683
+def W(fn, lo=LO, hi=HI):
+    new = [fn(l) for l in _lines[lo - 1:hi]]
+    ch = [k for k in range(len(new)) if new[k] != _lines[lo - 1 + k]]
+    assert ch, 'no change'
+    a, b = lo + ch[0], lo + ch[-1]
+    return [_edit(a, b, new[ch[0]:ch[-1] + 1])]
+
+def R(l):
+    return l.replace('return;', 'break;')
+def B(l):
+    return re.sub(r'^(\t\t\t)break;$', r'\1return;', l)
+
+K = 3096
+FORMS = {'k': [_edit(K, K, [B(_lines[K - 1])])]}
+def two(n, new):
+    lo, hi = min(n, K), max(n, K)
+    ls = list(_lines[lo - 1:hi])
+    ls[n - lo] = new
+    ls[K - lo] = B(_lines[K - 1])
+    return [_edit(lo, hi, ls)]
+for n in range(2974, 3684):
+    if n == K:
+        continue
+    l = _lines[n - 1]
+    if 'return;' in l:
+        FORMS['k_r%d' % n] = two(n, R(l))
+    elif B(l) != l:
+        FORMS['k_b%d' % n] = two(n, B(l))
+
+##### b11.py
+HYPOTHESIS = 'F6 b11: the exits after the back-out call of cases 7 / 8 / 1 / 3 / 4 / 9 as return or break, all 64 assignments (base: r r r r r b)'
+FILE = 'app/client/ui_registration.cpp'
+SYMBOL = 'RegistrationInterface::Unknown_5FBD30'
+ADDRESS = 0x5FBD30
+
+import io
+_lines = io.open(FILE, encoding='latin-1', newline='').read().split('\n')
+_text = '\n'.join(_lines)
+
+
+def _edit(first, last, new_lines):
+    assert len(new_lines) == last - first + 1
+    a = first
+    while True:
+        old = '\n'.join(_lines[a - 1:last])
+        if _text.count(old) == 1:
+            break
+        a -= 1
+    new = '\n'.join(_lines[a - 1:first - 1] + new_lines)
+    return (old, new)
+
+
+def _app(n, extra):
+    line = _lines[n - 1]
+    return _edit(n, n, [line + ' ' + extra])
+
+
+
+import re
+LO, HI = 2974, 3683
+def W(fn, lo=LO, hi=HI):
+    new = [fn(l) for l in _lines[lo - 1:hi]]
+    ch = [k for k in range(len(new)) if new[k] != _lines[lo - 1 + k]]
+    assert ch, 'no change'
+    a, b = lo + ch[0], lo + ch[-1]
+    return [_edit(a, b, new[ch[0]:ch[-1] + 1])]
+
+def R(l):
+    return l.replace('return;', 'break;')
+def B(l):
+    return re.sub(r'^(\t\t\t)break;$', r'\1return;', l)
+
+E = [3065, 3096, 3144, 3187, 3224, 3298]
+import itertools
+FORMS = {}
+for bits in itertools.product('rb', repeat=len(E)):
+    lo, hi = E[0], E[-1]
+    ls = list(_lines[lo - 1:hi])
+    ch = False
+    for n, b in zip(E, bits):
+        l = ls[n - lo]
+        cur = 'r' if 'return;' in l else 'b'
+        assert l.strip() in ('return;', 'break;'), (n, l)
+        if cur != b:
+            ls[n - lo] = l.replace('return;', 'break;') if b == 'b' else l.replace('break;', 'return;')
+            ch = True
+    if ch:
+        FORMS[''.join(bits)] = [_edit(lo, hi, ls)]

@@ -1,0 +1,39 @@
+# F4 batch g3 for 0x7A8B70, on g2's cut (one named bool result: 303 -> 42; three: the client's calls, 52, frame 0x68).
+# Hypothesis: with the budget reached by named results, N3b's frame forms (the Scene reference for the sector loop,
+# the remove temporaries named) and push_back / the map local settle the frame (0x60) and the insert region.
+import itertools
+FILE = 'app/client/galaxy_map_render.cpp'
+SYMBOL = 'GalaxyMapRendererClass::Unknown_7A8B70'
+ADDRESS = 0x7A8B70
+AT = ('\n\t\tif (!render->Attach_To_System(Systems, GalaxyMap->Unknown_7A5400(sectors.Current))) {\n',
+      '\t\tbool attached = render->Attach_To_System(Systems, GalaxyMap->Unknown_7A5400(sectors.Current));\n\t\tif (!attached) {\n')
+NU = ('\t\t} if (!render->Needs_Update()) {\n\t\t\tcontinue;\n\t\t} UpdateList.insert(UpdateList.end(), render);\n\n',
+      '\t\t} bool needs = render->Needs_Update();\n\t\tif (!needs) {\n\t\t\tcontinue;\n\t\t} UpdateList.insert(UpdateList.end(), render);\n')
+NU_PB = (NU[0], NU[1].replace('UpdateList.insert(UpdateList.end(), render)', 'UpdateList.push_back(render)'))
+PB = ('\t\t} UpdateList.insert(UpdateList.end(), render);\n', '\t\t} UpdateList.push_back(render);\n')
+LN = ('\t\tif (!render->Link_Sectors(Sectors)) {\n\t\t\tRemove_Item(Gates, RefCountPtr<GalaxyMapRenderItemClass>(render));\n\t\t}\n\n',
+      '\t\tbool linked = render->Link_Sectors(Sectors);\n\t\tif (!linked) {\n\t\t\tRemove_Item(Gates, RefCountPtr<GalaxyMapRenderItemClass>(render));\n\t\t}\n')
+LN_GI = (LN[0], LN[1].replace('Remove_Item(Gates, RefCountPtr<GalaxyMapRenderItemClass>(render));', 'RefCountPtr<GalaxyMapRenderItemClass> item(render); Remove_Item(Gates, item);'))
+GI = ('\t\t\tRemove_Item(Gates, RefCountPtr<GalaxyMapRenderItemClass>(render));\n', '\t\t\tRefCountPtr<GalaxyMapRenderItemClass> item(render); Remove_Item(Gates, item);\n')
+SI = ('\t\t\tRemove_Item(Sectors, RefCountPtr<GalaxyMapRenderItemClass>(render)); continue;\n', '\t\t\tRefCountPtr<GalaxyMapRenderItemClass> item(render); Remove_Item(Sectors, item); continue;\n')
+SC = [('\tGalaxyMapSectorIteratorClass sectors(GalaxyMap);\n', '\tGalaxyMapSectorIteratorClass sectors(GalaxyMap); const RefCountPtr<SceneClass> &scene = Scene;\n'),
+      ('\t\tif (!Create_Item(render, Sectors, sectors.Current, Scene)) {\n', '\t\tif (!Create_Item(render, Sectors, sectors.Current, scene)) {\n')]
+NOMAP = ('\tGalaxyMapClient *map = GalaxyMap;\n', '\n')
+
+def build(nbool, mods):
+    h = [AT]
+    pb = 'pb' in mods; gi = 'gi' in mods
+    if nbool == 3:
+        h.append(NU_PB if pb else NU); h.append(LN_GI if gi else LN)
+    else:
+        if pb: h.append(PB)
+        if gi: h.append(GI)
+    if 'si' in mods: h.append(SI)
+    if 'sc' in mods: h += SC
+    if 'nomap' in mods: h.append(NOMAP)
+    return h
+FORMS = {}
+sets = [('sc',), ('gi',), ('si',), ('pb',), ('nomap',), ('sc', 'gi'), ('sc', 'pb'), ('sc', 'gi', 'pb'), ('sc', 'si'), ('sc', 'gi', 'si'), ('sc', 'gi', 'si', 'pb')]
+for nb in (1, 3):
+    for m in sets:
+        FORMS['b%d_%s' % (nb, '_'.join(m))] = build(nb, m)

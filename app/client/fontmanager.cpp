@@ -190,7 +190,7 @@ void ManagedFontClass::Unknown_6D0A70(const char *name, const char *text)
 	Create_Wrapped_Styles(&def, Id);
 }
 
-#pragma inline_depth(0)	// 0x6D1010 (exact so: the client calls std::string(const char *, allocator) out of line; the colour stored field by field, its copy read back through a pointer)
+#pragma inline_depth(0)	// device (D302): inline-depth, holds 0x6D1010 (exact so: the client calls std::string(const char *, allocator) out of line; the colour stored field by field, its copy read back through a pointer)
 void ManagedFontClass::Set_Style_Color(const char *name, Vector3 color)
 {
 	FontSys *style = Get_Style(name);
@@ -379,7 +379,7 @@ FontSys *ManagedFontClass::Get_Style(std::string name)
 {
 	std::hash_map<std::string, FontSys *>::iterator it;
 	it = Styles.find(name);
-	Styles.size();
+	Styles.size();	// device (D302): dead-read x2, holds 0x6D1600 (hashtable::find out of line as the client's; it == end() / != end(), the iterator initialised, one if-else do not stand for them, D10)
 	Styles.size();
 	if (it == Styles.end()) return Unknown_6D1480(name);
 	return it->second;
@@ -486,7 +486,7 @@ void FontManagerClass::Set_Style_Color(const char *name, Vector3 color, RenderOb
 	Find(object)->Set_Style_Color(name, color);
 }
 
-inline ManagedFontClass *FontManagerClass::Peek_Font(RenderObjClass *object)
+inline ManagedFontClass *FontManagerClass::Peek_Font(RenderObjClass *object)	// device (D302): inline-helper, holds 0x6D2400 0x6D2480 0x6D2500 0x6D28C0 0x6D2AE0 while Find carries the pragma (Find's inline twin; with one Find and no pragma only 0x6D2700 0x546510 are lost, D10)  // NAME 2 builder [object 2]: Find's body inline; object the render object the fonts are keyed by
 {
 	std::hash_map<RenderObjClass *, ManagedFontClass *>::iterator it = Fonts.find(object);
 	if (it == Fonts.end()) return NULL;
@@ -554,7 +554,7 @@ RefCountPtr<FontSys> FontManagerClass::Unknown_6D2700(const char *name, const Re
 // (one dead Fonts.end() after the call spends the inline budget: the styles table's begin and bucket helpers called out of line, as the client's; D272)
 void FontManagerClass::Unknown_6D28C0(int value, RenderObjClass *object)
 {
-	Peek_Font(object)->Unknown_Set_Styles(value); Fonts.end();
+	Peek_Font(object)->Unknown_Set_Styles(value); Fonts.end();	// device (D302): dead-read x1, holds 0x6D28C0 (a font local does not stand for it, D10)
 }
 
 void FontManagerClass::Add(ManagedFontClass *font)
@@ -564,7 +564,7 @@ void FontManagerClass::Add(ManagedFontClass *font)
 	}
 }
 
-#pragma auto_inline(off)
+#pragma auto_inline(off)	// device (D302): auto-inline, holds 0x6D2700 0x546510 (with Peek_Font; one Find without the pragma loses only these two, D10)
 ManagedFontClass *FontManagerClass::Find(RenderObjClass *object)
 {
 	std::hash_map<RenderObjClass *, ManagedFontClass *>::iterator it = Fonts.find(object);

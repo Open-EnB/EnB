@@ -104,7 +104,7 @@ ChatWindowSplitInterface::~ChatWindowSplitInterface()
 	}
 	delete UnknownEC;
 	UnknownEC = NULL;
-	name.size(); name.size(); name.size(); name.size();
+	name.size(); name.size(); name.size(); name.size();	// device (D302): dead-read, holds 0x572040 (without it verify loses 0x572040: the option-name assigns inline)
 }
 
 

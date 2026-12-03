@@ -1,0 +1,312 @@
+HYPOTHESIS = ("0x449EA0: the client keeps this in ebp and target in esi with a reload (ours the reverse): weights. "
+              "this read inside the box loop (the reach product is loop-invariant, hoisted) outweighs target's two reads there")
+FILE = 'app/shared/fp_tt.cpp'
+SYMBOL = 'FpTTClass::Unknown_08'
+ADDRESS = 0x449EA0
+
+OLD = '''	float reach = dist * MaxYawInv * 1.15f;
+	for (int axis = 0; axis < 3; axis++) {
+		float over = target[axis] - box_max[axis];
+		if (over > 0.0f) {
+			if (over > reach) {
+				over = reach;
+			}
+			box_max[axis] += over;
+		} else {
+			over = box_min[axis] - target[axis];
+			if (over > 0.0f) {
+				if (over > reach) {
+					over = reach;
+				}
+				box_min[axis] -= over;
+			}
+		}
+	}
+'''
+R = 'dist * MaxYawInv * 1.15f'
+def body(reach_decl_out, in_decl, r):
+    return (reach_decl_out + '''	for (int axis = 0; axis < 3; axis++) {
+''' + in_decl + '''		float over = target[axis] - box_max[axis];
+		if (over > 0.0f) {
+			if (over > R) {
+				over = R;
+			}
+			box_max[axis] += over;
+		} else {
+			over = box_min[axis] - target[axis];
+			if (over > 0.0f) {
+				if (over > R) {
+					over = R;
+				}
+				box_min[axis] -= over;
+			}
+		}
+	}
+''').replace('R', r)
+FORMS = {
+    'inl_all': [(OLD, body('	\n', '', R))],
+    'decl_in': [(OLD, body('	\n', '		float reach = %s;\n' % R, 'reach'))],
+    'inl_first': [(OLD, body('	\n', '', R).replace('over = box_min[axis] - target[axis];\n			if (over > 0.0f) {\n				if (over > %s) {\n					over = %s;' % (R, R),
+                                                   'over = box_min[axis] - target[axis];\n			if (over > 0.0f) {\n				if (over > %s) {\n					over = %s;' % (R, R)))],
+    'min_fn': [(OLD, body('	float reach = %s;\n' % R, '', 'reach').replace('''			if (over > reach) {
+				over = reach;
+			}
+			box_max[axis] += over;''', '''			box_max[axis] += min(over, reach);'''))],
+}
+HYPOTHESIS = ("0x449EA0: the client's two AvoidState arms each store Unknown2C and AvoidHeading with their own registers "
+              "(eax / ecx, then edx / eax at 0x44A345): the stores written in both arms; this and nearest gain weight")
+FILE = 'app/shared/fp_tt.cpp'
+SYMBOL = 'FpTTClass::Unknown_08'
+ADDRESS = 0x449EA0
+
+OLD = '''					if (Vector2::Perp_Dot_Product(dir, heading) > 0.0f) {
+						AvoidState = 2;
+					} else {
+						AvoidState = 1;
+					}
+					Unknown2C = nearest;
+					AvoidHeading = heading;
+'''
+DUP = '''					if (Vector2::Perp_Dot_Product(dir, heading) > 0.0f) {
+						AvoidState = 2; Unknown2C = nearest; AvoidHeading = heading;
+					} else {
+						AvoidState = 1; Unknown2C = nearest; AvoidHeading = heading;
+					}
+'''
+DUP2 = '''					if (Vector2::Perp_Dot_Product(dir, heading) > 0.0f) {
+						AvoidState = 2; Unknown2C = nearest; AvoidHeading = heading;
+					} else {
+						AvoidState = 1; Unknown2C = nearest; AvoidHeading.X = heading.X; AvoidHeading.Y = heading.Y;
+					}
+'''
+DUP3 = '''					if (Vector2::Perp_Dot_Product(dir, heading) > 0.0f) {
+						AvoidState = 2; Unknown2C = nearest; AvoidHeading = heading;
+					} else {
+						AvoidState = 1; Unknown2C = nearest; AvoidHeading.Set(heading);
+					}
+'''
+SET = '''					if (Vector2::Perp_Dot_Product(dir, heading) > 0.0f) {
+						Unknown_Set_Avoid(2, nearest, heading);
+					} else {
+						Unknown_Set_Avoid(1, nearest, heading);
+					}
+'''
+YAW_OLD = '''		if (heading.Rotate_Towards_Vector(dir, MaxYawSin, MaxYawCos, positive)) {
+			yaw = 0.0f;
+		} else if (positive) {
+			yaw = MaxYaw;
+		} else {
+			yaw = -MaxYaw;
+		}
+		LastHeading = dir;
+'''
+YAW_DUP = '''		if (heading.Rotate_Towards_Vector(dir, MaxYawSin, MaxYawCos, positive)) {
+			yaw = 0.0f; LastHeading = dir;
+		} else if (positive) {
+			yaw = MaxYaw; LastHeading = dir;
+		} else {
+			yaw = -MaxYaw; LastHeading = dir;
+		}
+'''
+FORMS = {
+    'dup': [(OLD, DUP)],
+    'dup_members': [(OLD, DUP2)],
+    'dup_set': [(OLD, DUP3)],
+    'dup_yaw': [(OLD, DUP), (YAW_OLD, YAW_DUP)],
+    'yaw_only': [(YAW_OLD, YAW_DUP)],
+}
+
+# ---- batch 3: on dup_set (frame 0x90), the client's second obstacle pointer (slot 0x54: set with nearest at 0x44A0E0, the only receiver of Unknown_44AFD0)
+B3 = {}
+N_OLD = '''	DynamicObjectClass *nearest = NULL;
+	int count = list.size();
+	bool inside = false;
+'''
+def two(decl, assign, base=DUP3):
+    return [(OLD, base.replace(base, base)), (N_OLD, decl),
+            ('''					best_inside = gap;
+					nearest = obj;
+''', '''					best_inside = gap;
+''' + assign), ('''					best_ahead = ahead - reach;
+					nearest = obj;
+''', '''					best_ahead = ahead - reach;
+''' + assign), ('!nearest->Unknown_44AFD0()', '!other->Unknown_44AFD0()')]
+def fix(forms):
+    out = []
+    for o, n in forms:
+        out.append((o, DUP3) if o == OLD else (o, n))
+    return out
+A1 = '					nearest = obj; other = obj;\n'
+A2 = '					other = obj; nearest = obj;\n'
+A3 = '					nearest = other = obj;\n'
+A4 = '					other = nearest = obj;\n'
+D1 = '''	DynamicObjectClass *nearest = NULL;
+	int count = list.size();
+	DynamicObjectClass *other = NULL;
+	bool inside = false;
+'''
+D2 = '''	DynamicObjectClass *nearest = NULL;
+	DynamicObjectClass *other = NULL;
+	int count = list.size();
+	bool inside = false;
+'''
+D3 = '''	DynamicObjectClass *other = NULL;
+	DynamicObjectClass *nearest = NULL;
+	int count = list.size();
+	bool inside = false;
+'''
+D4 = '''	DynamicObjectClass *nearest = NULL;
+	int count = list.size();
+	bool inside = false;
+	DynamicObjectClass *other = NULL;
+'''
+for dn, d in (('d1', D1), ('d2', D2), ('d3', D3), ('d4', D4)):
+    for an, a in (('a1', A1), ('a2', A2)):
+        B3['%s_%s' % (dn, an)] = fix(two(d, a))
+B3['d1_a3'] = fix(two(D1, A3))
+B3['d1_a4'] = fix(two(D1, A4))
+import os
+if os.environ.get('FP_BATCH') == '3':
+    FORMS = B3
+
+# ---- batch 4: on d1_a1 (89): the order of the three stores of the 'nearest' block (the client: fstp best first, loads edx / eax / ecx, one merged tail), count against list
+import itertools
+B4 = {}
+INS_OLD = '''					best_inside = gap;
+					nearest = obj;
+					away = d;
+'''
+AH_OLD = '''					best_ahead = ahead - reach;
+					nearest = obj;
+					away = d;
+'''
+def blk(order, decl=D1, extra=()):
+    st = {'n': '					nearest = obj;\n', 'o': '					other = obj;\n', 'a': '					away = d;\n'}
+    body = ''.join(st[c] for c in order)
+    return [(OLD, DUP3), (N_OLD, decl), (INS_OLD, '					best_inside = gap;\n' + body), (AH_OLD, '					best_ahead = ahead - reach;\n' + body),
+            ('!nearest->Unknown_44AFD0()', '!other->Unknown_44AFD0()')] + list(extra)
+for p in itertools.permutations('noa'):
+    B4['o_' + ''.join(p)] = blk(p)
+B4['cnt_gt'] = blk('noa', extra=[('	if (count != 0) {\n		float inv_len', '	if (count > 0) {\n		float inv_len')])
+B4['cnt_bool'] = blk('noa', extra=[('	if (count != 0) {\n		float inv_len', '	if (count) {\n		float inv_len')])
+B4['i_out'] = blk('noa', extra=[('		for (int i = 0; i < count; i++) {', '		int i;\n		for (i = 0; i < count; i++) {')])
+B4['best_last'] = [(OLD, DUP3), (N_OLD, D1), (INS_OLD, '					nearest = obj;\n					other = obj;\n					away = d;\n					best_inside = gap;\n'),
+                   (AH_OLD, '					nearest = obj;\n					other = obj;\n					away = d;\n					best_ahead = ahead - reach;\n'), ('!nearest->Unknown_44AFD0()', '!other->Unknown_44AFD0()')]
+if os.environ.get('FP_BATCH') == '4':
+    FORMS = B4
+
+# ---- batch 5: on o_oan (81): the client keeps count in ebx and the list in a slot (ours the list in ebx, count in a slot)
+B5 = {}
+LREF = '	std::vector<DynamicObjectClass *> &list = proxim.Unknown_4568E0();\n'
+def b5(extra): return blk('oan', extra=extra)
+B5['l_ptr'] = b5([(LREF, '	std::vector<DynamicObjectClass *> *list = &proxim.Unknown_4568E0();\n'), ('int count = list.size();', 'int count = list->size();'), ('DynamicObjectClass *obj = list[i];', 'DynamicObjectClass *obj = (*list)[i];')])
+B5['l_const'] = b5([(LREF, '	const std::vector<DynamicObjectClass *> &list = proxim.Unknown_4568E0();\n')])
+B5['l_begin_i'] = b5([('DynamicObjectClass *obj = list[i];', 'DynamicObjectClass *obj = list.begin()[i];')])
+B5['l_at'] = b5([('DynamicObjectClass *obj = list[i];', 'DynamicObjectClass *obj = *(list.begin() + i);')])
+B5['cnt_unsigned'] = b5([('int count = list.size();', 'int count = (int)list.size();')])
+B5['cnt_first'] = [(OLD, DUP3), (N_OLD, '''	int count = list.size();
+	DynamicObjectClass *nearest = NULL;
+	DynamicObjectClass *other = NULL;
+	bool inside = false;
+''')] + blk('oan')[2:]
+B5['other_first'] = [(OLD, DUP3), (N_OLD, '''	DynamicObjectClass *other = NULL;
+	int count = list.size();
+	DynamicObjectClass *nearest = NULL;
+	bool inside = false;
+''')] + blk('oan')[2:]
+B5['no_if'] = b5([('	if (count != 0) {\n		float inv_len', '	if (count == 0) {\n	} else {\n		float inv_len')])
+B5['obj_out'] = b5([('		for (int i = 0; i < count; i++) {\n			DynamicObjectClass *obj = list[i];', '		DynamicObjectClass *obj;\n		for (int i = 0; i < count; i++) {\n			obj = list[i];')])
+B5['i_lt_size'] = b5([('	if (count != 0) {\n		float inv_len', '	if (list.size() != 0) {\n		float inv_len')])
+if os.environ.get('FP_BATCH') == '5':
+    FORMS = B5
+HYPOTHESIS = ("0x449EA0 (after the two-pointer form, 80): the client reads the obstacle's position from a stack temporary through esp "
+              "(a named local the virtual returns into), ours through the returned pointer; dir negated through a by-value temporary (Y by mov)")
+FILE = 'app/shared/fp_tt.cpp'
+SYMBOL = 'FpTTClass::Unknown_08'
+ADDRESS = 0x449EA0
+POS_OLD = '			Vector3 d = obj->Get_Position() - pos;\n'
+POS_NEW = '			Vector3 obj_pos = obj->Get_Position();\n			Vector3 d = obj_pos - pos;\n'
+POS_REF = '			const Vector3 &obj_pos = obj->Get_Position();\n			Vector3 d = obj_pos - pos;\n'
+NEG_OLD = '''				dir.X = -dir.X;
+				dir.Y = -dir.Y;
+'''
+P1 = [(POS_OLD, POS_NEW)]
+FORMS = {
+    'pos_named': P1,
+    'pos_ref': [(POS_OLD, POS_REF)],
+    'neg_set': [(NEG_OLD, '				dir.Set(-dir.X, -dir.Y);\n')],
+    'neg_op': [(NEG_OLD, '				dir = -dir;\n')],
+    'neg_ctor': [(NEG_OLD, '				dir = Vector2(-dir.X, -dir.Y);\n')],
+    'pos_neg_set': P1 + [(NEG_OLD, '				dir.Set(-dir.X, -dir.Y);\n')],
+    'pos_neg_op': P1 + [(NEG_OLD, '				dir = -dir;\n')],
+    'pos_neg_ctor': P1 + [(NEG_OLD, '				dir = Vector2(-dir.X, -dir.Y);\n')],
+}
+
+NEG = [(NEG_OLD, '				dir = -dir;\n')]
+C2 = {
+    'd_minus_eq': NEG + [(POS_OLD, '			Vector3 d = obj->Get_Position();\n			d -= pos;\n')],
+    'd_assign': NEG + [(POS_OLD, '			Vector3 d = obj->Get_Position();\n			d = d - pos;\n')],
+    'd_members': NEG + [(POS_OLD, '			Vector3 d = obj->Get_Position();\n			d.X -= pos.X;\n			d.Y -= pos.Y;\n			d.Z -= pos.Z;\n')],
+    'd_ctor': NEG + [(POS_OLD, '			Vector3 d(obj->Get_Position());\n			d -= pos;\n')],
+}
+import os
+if os.environ.get('FP_BATCH') == 'c2':
+    FORMS = C2
+HYPOTHESIS = ("0x449EA0 (78): the client's obstacle list lives in a slot and is reloaded for each list[i], count is a pure register: "
+              "a local that VC6 does not enregister (a one-pointer struct, a pointer whose address is taken)")
+FILE = 'app/shared/fp_tt.cpp'
+SYMBOL = 'FpTTClass::Unknown_08'
+ADDRESS = 0x449EA0
+SIG = 'int FpTTClass::Unknown_08(const Vector3 &target'
+LREF = '	std::vector<DynamicObjectClass *> &list = proxim.Unknown_4568E0();\n'
+WRAP = '''struct ObstacleListRef {
+	std::vector<DynamicObjectClass *> *List;
+	int size() const { return List->size(); }
+	DynamicObjectClass *operator[](int i) const { return (*List)[i]; }
+};
+'''
+def pre(s): return (('// 0x449EA0\n', s + '// 0x449EA0\n'))
+FORMS = {
+    'wrap_member': [pre(WRAP), (LREF, '	ObstacleListRef list;\n	list.List = &proxim.Unknown_4568E0();\n')],
+    'wrap_init': [pre(WRAP), (LREF, '	ObstacleListRef list = { &proxim.Unknown_4568E0() };\n')],
+    'wrap_cast': [pre(WRAP), (LREF, '	ObstacleListRef list = *(ObstacleListRef *)&proxim;\n	list.List = &proxim.Unknown_4568E0();\n')],
+    'ptr_vol': [(LREF, '	std::vector<DynamicObjectClass *> *volatile lp = &proxim.Unknown_4568E0();\n	std::vector<DynamicObjectClass *> &list = *lp;\n')],
+    'ptr_ptr': [(LREF, '	std::vector<DynamicObjectClass *> *lp = &proxim.Unknown_4568E0();\n	std::vector<DynamicObjectClass *> **lpp = &lp;\n'),
+                ('int count = list.size();', 'int count = (*lpp)->size();'), ('DynamicObjectClass *obj = list[i];', 'DynamicObjectClass *obj = (**lpp)[i];')],
+}
+
+D2 = {}
+DECL = '''	DynamicObjectClass *other = NULL;
+	int count = list.size();
+	DynamicObjectClass *nearest = NULL;
+'''
+USE = ('DynamicObjectClass *obj = list[i];', 'DynamicObjectClass *obj = (*list)[i];')
+LP = '	std::vector<DynamicObjectClass *> *list;\n'
+D2['asg_o_c_n'] = [(LREF, LP), (DECL, '''	DynamicObjectClass *other = NULL;
+	int count = (list = &proxim.Unknown_4568E0())->size();
+	DynamicObjectClass *nearest = NULL;
+'''), USE]
+D2['asg_n_c_o'] = [(LREF, LP), (DECL, '''	DynamicObjectClass *nearest = NULL;
+	int count = (list = &proxim.Unknown_4568E0())->size();
+	DynamicObjectClass *other = NULL;
+'''), USE]
+D2['asg_n_o_c'] = [(LREF, LP), (DECL, '''	DynamicObjectClass *nearest = NULL;
+	DynamicObjectClass *other = NULL;
+	int count = (list = &proxim.Unknown_4568E0())->size();
+'''), USE]
+D2['asg_c_n_o'] = [(LREF, LP), (DECL, '''	int count = (list = &proxim.Unknown_4568E0())->size();
+	DynamicObjectClass *nearest = NULL;
+	DynamicObjectClass *other = NULL;
+'''), USE]
+# the list read again for the loop: a second reference made from the wrapper's member? (0x4568E0 is called once: not this)
+D2['n_c_o'] = [(DECL, '''	DynamicObjectClass *nearest = NULL;
+	int count = list.size();
+	DynamicObjectClass *other = NULL;
+''')]
+D2['n_o_c'] = [(DECL, '''	DynamicObjectClass *nearest = NULL;
+	DynamicObjectClass *other = NULL;
+	int count = list.size();
+''')]
+import os
+if os.environ.get('FP_BATCH') == 'd2':
+    FORMS = D2

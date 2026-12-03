@@ -1,0 +1,23 @@
+# F4 batch s3 for 0x61BD80 (base 1386). Hypothesis (workflow 3.1.2: a costlier callee shape replaces dead reads): the
+# same-file callees the client inlines here (0x61AF50 at the top, 0x61BAC0 -> 0x61BCE0 at the four selects) are written
+# in a costlier form than ours: iterator locals, for loops, the device-free 0x61BCE0. File check: their own copies.
+FILE = 'app/client/ui_ship_cust.cpp'
+SYMBOL = 'StarbaseShipCustomizeInterface::Unknown_61BD80'
+ADDRESS = 0x61BD80
+AF0 = ('\twhile (Gadgets.begin() != Gadgets.end()) {\n\t\tUnknown64.Remove_Gadget(Gadgets.begin()->second.Gadget);\n\t\tGadgets.erase(Gadgets.begin());\n\t}\n')
+AF1 = (AF0, '\tstd::map<int, StarbaseShipCustGadgetStruct>::iterator it;\n\twhile ((it = Gadgets.begin()) != Gadgets.end()) {\n\t\tUnknown64.Remove_Gadget(it->second.Gadget); Gadgets.erase(it);\n\t}\n')
+AF2 = (AF0, '\tfor (;;) {\n\t\tif (Gadgets.begin() == Gadgets.end()) { break; }\n\t\tUnknown64.Remove_Gadget(Gadgets.begin()->second.Gadget); Gadgets.erase(Gadgets.begin());\n\t}\n')
+AF3 = (AF0, '\twhile (!(Gadgets.begin() == Gadgets.end())) {\n\t\tUnknown64.Remove_Gadget(Gadgets.begin()->second.Gadget);\n\t\tGadgets.erase(Gadgets.begin());\n\t}\n')
+BCE0 = ('\tstd::map<int, StarbaseShipCustGadgetStruct>::iterator it = Gadgets.begin();\n\twhile (it != Gadgets.end()) {\n\t\tif (it->second.Group == group) {\n'
+        '\t\t\tit->second.Gadget->IsSelected = 0;\n\t\t\tit->second.Gadget->Stop_Flashing();\n\t\t\tit->second.Selected = false;\n\t\t\tfound = true;\n\t\t}\n\t\tit++;\n\t}\n')
+BCE_NF = (BCE0, BCE0.replace('\t\t\tfound = true;\n', '\n'))
+BCE_FOR = (BCE0, '\n\tfor (std::map<int, StarbaseShipCustGadgetStruct>::iterator it = Gadgets.begin(); it != Gadgets.end(); it++) {\n\t\tif (it->second.Group == group) {\n'
+           '\t\t\tit->second.Gadget->IsSelected = 0;\n\t\t\tit->second.Gadget->Stop_Flashing();\n\t\t\tit->second.Selected = false;\n\t\t\tfound = true;\n\t\t}\n\n\t}\n')
+BCE_CONT = (BCE0, '\tstd::map<int, StarbaseShipCustGadgetStruct>::iterator it = Gadgets.begin();\n\twhile (it != Gadgets.end()) {\n\t\tif (it->second.Group != group) { it++; continue; }\n'
+            '\t\tit->second.Gadget->IsSelected = 0;\n\t\tit->second.Gadget->Stop_Flashing();\n\t\tit->second.Selected = false;\n\t\tfound = true;\n\n\t\tit++;\n\t}\n')
+BAC0 = '\tGadgets[id].Gadget->IsSelected = 1;\n\tGadgets[id].Gadget->Start_Flashing(false, NULL);\n\tGadgets[id].Selected = true;\n'
+BAC_T = (BAC0, '\tGadgets[id].Gadget->IsSelected = true;\n\tGadgets[id].Gadget->Start_Flashing(false, NULL);\n\tGadgets[id].Selected = true;\n')
+FORMS = {
+    'af1': [AF1], 'af2': [AF2], 'af3': [AF3], 'bce_nf': [BCE_NF], 'bce_for': [BCE_FOR], 'bce_cont': [BCE_CONT], 'bac_t': [BAC_T],
+    'af1_bce_for': [AF1, BCE_FOR], 'af1_bce_cont': [AF1, BCE_CONT], 'af2_bce_cont': [AF2, BCE_CONT],
+}

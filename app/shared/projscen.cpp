@@ -353,7 +353,7 @@ void ProjectionSceneClass::Apply_Projectors(CameraClass * camera)
 {
 	if (ProjectionManager == NULL) return;
 	ProjectorReceiverListClass dynamic_receivers;
-	dynamic_receivers.Is_Empty();	// a dead read: it sends this list's constructor out of line, as the client has it (inline budget)
+	dynamic_receivers.Is_Empty();	// device (D302): dead-read, holds 0x495990 0x494E10 0x494E50 (the client calls this list's constructor out of line)
 	if (DynamicCullingSystem != NULL) {
 		DynamicCullingSystem->Reset_Collection();
 		DynamicCullingSystem->Collect_Objects(camera->Get_Frustum());

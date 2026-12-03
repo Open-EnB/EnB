@@ -25,7 +25,7 @@ inline bool String_To_Value(const char *text, HullPreviewStatusEnum *value) { re
 class DeltaHullClass : public UnknownSendRootClass
 {
 public:
-#if defined(AUX_ROOTS_ALL) || defined(AUX_CTORS_HULL)
+#if (defined(AUX_ROOTS_ALL) || defined(AUX_CTORS_HULL)) && !defined(AUX_CTORS_PLAYER)
 	DeltaHullClass(int unknown) :
 		UnknownSendRootClass(unknown, "Hull"),
 		Name("Name", ""),

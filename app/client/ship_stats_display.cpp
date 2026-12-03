@@ -20,7 +20,7 @@
 #include "..\shared\auth_product.h"
 // The field named string under root when it holds a value (its ChangeState set), else NULL (the name a local of its own:
 // the two finds of each pair share the caller's two name slots)
-template<class C> inline C *Unknown_Find_Valid(DeltaContainer *root, const char *string) { AuxDataName name(string); C *t = Unknown_Find_Field<C>(root, name); if (t && t->Is_Valid()) return(t); return(NULL); }	// NAME 1 neutral [Unknown_Find_Valid 1, string 1, name 2, t 1]: neutral (D10), as co.cpp's
+
 
 // The fields on the display: each one's name (the font style on the mesh, after 'BaseStats.' / 'CurrentStats.' the
 // ship's field) and whether a higher value is the better one (0xBE65E0 / 0xBE661C; its constructor is the static
@@ -156,8 +156,8 @@ void ShipStatsDisplayClass::Unknown_6A34E0(bool on)
 	if (UnknownC8) on = true;
 	DeltaContainer *aux = (DeltaContainer *)ship->AuxData;
 	{
-		DeltaTemplateClass<float> *hull = Unknown_Find_Valid<DeltaTemplateClass<float> >(aux, "HullPoints");
-		DeltaTemplateClass<float> *max_hull = Unknown_Find_Valid<DeltaTemplateClass<float> >(aux, "MaxHullPoints");
+		DeltaTemplateClass<float> *hull = Unknown_Find_Set_Field_By_String<DeltaTemplateClass<float> >(aux, "HullPoints");	// NAME 2 builder
+		DeltaTemplateClass<float> *max_hull = Unknown_Find_Set_Field_By_String<DeltaTemplateClass<float> >(aux, "MaxHullPoints");	// NAME 2 builder
 		if (hull && max_hull && (hull->Is_Changed() || max_hull->Is_Changed() || on) && Fonts[0]) {
 			int hp = (int)hull->Value;
 			int max_hp = (int)max_hull->Value;
@@ -183,11 +183,11 @@ void ShipStatsDisplayClass::Unknown_6A34E0(bool on)
 		if (!field || !*field) continue;
 		name = "BaseStats.";
 		name += field;
-		DeltaTemplateClass<int> *base = Unknown_Find_Valid<DeltaTemplateClass<int> >(aux, name.c_str());
+		DeltaTemplateClass<int> *base = Unknown_Find_Set_Field_By_String<DeltaTemplateClass<int> >(aux, name.c_str());	// NAME 2 builder
 		name = "CurrentStats.";
 		name += field;
-		DeltaTemplateClass<int> *current = Unknown_Find_Valid<DeltaTemplateClass<int> >(aux, name.c_str());
-		if (!base || !current) continue; if (!on && !base->Is_Changed() && !current->Is_Changed()) continue;
+		DeltaTemplateClass<int> *current = Unknown_Find_Set_Field_By_String<DeltaTemplateClass<int> >(aux, name.c_str());	// NAME 2 builder
+		if (!base || !current || (!on && !base->Is_Changed() && !current->Is_Changed())) continue;
 		int base_value = base->Value;
 		int value = current->Value;
 		RefCountPtr<FontSys> &font = Fonts[lp];

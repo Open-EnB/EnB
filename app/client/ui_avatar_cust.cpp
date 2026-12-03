@@ -262,7 +262,7 @@ static const char *UIAvatarCustRaces[3] = { "T", "J", "P" };	// 0xB7A46C: the mo
 
 
 // (the set-field find: auxdata.h's Unknown_Find_Set_Field through an AuxDataName temporary; BD3, was this file's char * copy Unknown_Find_Valid)
-template<class C> inline C *Unknown_Find_Changed(DeltaContainer *root, const char *name) { AuxDataName n(name); C *t = Unknown_Find_Field<C>(root, n); if (t && t->Is_Changed()) return(t); return(NULL); }	// NAME 1 neutral [n 1, t 1]: neutral (D10)
+
 
 
 
@@ -463,7 +463,7 @@ StarbaseAvatarCreationInterface::~StarbaseAvatarCreationInterface()
 
 // The window made (slot +0x54, as ui_avatr.cpp's constructor 0x553AF0): the player's avatar, its look kept at +0xC0,
 // the tattoo offset (the client copies one Vector3 into +0x30C..+0x314: u, v and the zoom, one member since),
-// the buttons, the turn arrows hidden, the ShipPip, both palettes (eight dead Peek() after the second, D272: their
+// the buttons, the turn arrows hidden, the ShipPip, both palettes (four dead Peek() after the second, D272: their
 // ~RefCountPtr out of line as the client's 0x4740B0), the callback, the title and STARBASE_REQUEST (0x551C80 inline)
 // 0x54BD30
 void StarbaseAvatarCreationInterface::Unknown_54()
@@ -475,7 +475,7 @@ void StarbaseAvatarCreationInterface::Unknown_54()
 	AvatarDescriptionClass *avatar = (AvatarDescriptionClass *)client->Unknown_74C960(client->Get_Avatar_ID());
 	Avatar = Create_NEW(new AvatarClass(avatar, 1, 1, client->Peek_Environment_Map_Manager()));
 	Avatar->Unknown_77E3D0(1);
-	Avatar->Unknown_Inline_231();
+	Avatar->Set_Head_Mode(false);
 	Avatar->Unknown232 = true;
 	Unknown0C0 = *avatar;
 	Unknown30C = Avatar->Desc.Tattoo_Offset;
@@ -522,7 +522,7 @@ void StarbaseAvatarCreationInterface::Unknown_54()
 	Unknown_54DA50();
 	Unknown_54D8A0();
 	Unknown_5513E0("fa_skin_color.tga");
-	Unknown_5513E0("fa_avatar_color.tga"); Avatar.Peek(); Avatar.Peek(); Avatar.Peek(); Avatar.Peek();
+	Unknown_5513E0("fa_avatar_color.tga"); Avatar.Peek(); Avatar.Peek(); Avatar.Peek(); Avatar.Peek();	// device (D302): dead-read x4, holds 0x54BD30
 	Avatar->Unknown_780810(client->Peek_Environment_Map_Manager());
 	Avatar->Unknown232 = true;
 	ShipPip->Unknown_84(Avatar);
@@ -787,7 +787,7 @@ void StarbaseAvatarCreationInterface::Unknown_54DC20(int mode, bool on)
 
 // The tab switch: the palette helper 0x5513E0 inlined twice, its two ~RefCountPtr out of line (0x4740B0) in both
 // copies; the pip's +0xDC through an inline setter and the avatar through one pointer per tab (the client's single
-// load of +0xBC); two dead Peek()s spend the inline budget the client spent (D130; not the client's)
+// load of +0xBC), the head mode through Set_Head_Mode(flag); one dead Peek() spends the rest of the client's inline budget (D130)
 // 0x54DFE0
 void StarbaseAvatarCreationInterface::Unknown_54DFE0(int mode)
 {
@@ -809,8 +809,8 @@ void StarbaseAvatarCreationInterface::Unknown_54DFE0(int mode)
 			ShipPip->Set_Near_View(true);
 			ShipPip->Unknown_88();
 			ShipPip->Unknown_8C();
-			{ AvatarClass *avatar = Avatar.Peek(); avatar->IsHeadMode = true;
-			avatar->Unknown214 = true; }
+			{ AvatarClass *avatar = Avatar.Peek(); avatar->Set_Head_Mode(true);	// NAME 2 builder
+			}
 			break;
 		case 2:
 			Unknown_54DC20(1, false);
@@ -821,8 +821,8 @@ void StarbaseAvatarCreationInterface::Unknown_54DFE0(int mode)
 			ShipPip->Set_Near_View(false);
 			ShipPip->Unknown_88();
 			ShipPip->Unknown_8C();
-			{ AvatarClass *avatar = Avatar.Peek(); avatar->IsHeadMode = false;
-			avatar->Unknown214 = true; } Avatar.Peek(); Avatar.Peek();	// dead Peek()s (D130; not the client's): they spend VC6's inline budget, so the helper's second copy calls its ~RefCountPtr out of line
+			{ AvatarClass *avatar = Avatar.Peek(); avatar->Set_Head_Mode(false);	// NAME 2 builder
+			} Avatar.Peek();	// device (D302): dead-read x1, holds 0x54DFE0; a dead Peek() (D130; not the client's): it spends VC6's inline budget, so the helper's second copy calls its ~RefCountPtr out of line (two before the head-mode setter took the flag)
 			break;
 	}
 }
@@ -1410,7 +1410,7 @@ void StarbaseAvatarCreationInterface::Unknown_550970(int value)
 // 0x550A10
 void StarbaseAvatarCreationInterface::Unknown_550A10()
 {
-	Unknown_Find_Field<DeltaTemplateClass<float> >(NULL, *(AuxDataName *)this); Unknown_Find_Field<DeltaTemplateClass<float> >(NULL, *(AuxDataName *)this);	// dead finds (not the client's): they spend VC6's inline budget, so block 3's two Rotate_Y sites stay out of line as the client's (matrix3d.h's copy 0x551270). Exact with 1, 2 or 3 of them; six were needed while the models came as Unknown240[k]->RObj and the translation went through three operator [] stores (attempts.py show 0x550A10)
+	Unknown_Find_Field<DeltaTemplateClass<float> >(NULL, *(AuxDataName *)this); Unknown_Find_Field<DeltaTemplateClass<float> >(NULL, *(AuxDataName *)this);	// device (D302): dead-read x2 (finds), holds 0x550A10 (free under trybatch --file-check, lost under the full verify); dead finds (not the client's): they spend VC6's inline budget, so block 3's two Rotate_Y sites stay out of line as the client's (matrix3d.h's copy 0x551270). Exact with 1, 2 or 3 of them; six were needed while the models came as Unknown240[k]->RObj and the translation went through three operator [] stores (attempts.py show 0x550A10)
 	if (Unknown0B0 != 2) {
 		return;
 	}
@@ -2240,7 +2240,7 @@ void StarbaseAvatarCreationInterface::Unknown_551520(bool any)
 	if (any) {
 		money = Unknown_Find_Set_Field<DeltaTemplateClass<MoneyType> >(aux, "Money");
 	} else {
-		money = Unknown_Find_Changed<DeltaTemplateClass<MoneyType> >(aux, "Money");
+		money = Unknown_Find_Changed_Field_By_String<DeltaTemplateClass<MoneyType> >(aux, "Money");
 	}
 	if (money) {
 		Credits = money->Value;

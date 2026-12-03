@@ -154,7 +154,7 @@ void CameraEffectsClass::Unknown_34()
 			bridge->On_Hit(hit);
 		}
 	}
-	// (budget-device audit 2026-11-19: two dead finds here changed nothing, the residue the same without them)
+
 }
 
 

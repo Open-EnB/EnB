@@ -571,7 +571,7 @@ ShipCustomizeInterface::ShipCustomizeInterface(UIViewClass *view, LayerClass *la
 			CharacterView->Queue_Speech(std::string("1492_00_300se.mp3"));
 			CharacterView->Queue_Speech(std::string("1492_00_301se.mp3"));
 			CharacterView->Queue_Speech(std::string("1492_00_302se.mp3")); CharacterView->Queue_Speech(std::string("1492_00_303se.mp3"));
-			TutorialManagerClass::Get_Instance()->Set_Completed("ShipCreationGeometry"); Gadgets.max_size(); Gadgets.max_size(); Gadgets.max_size(); Gadgets.max_size();
+			TutorialManagerClass::Get_Instance()->Set_Completed("ShipCreationGeometry"); Gadgets.max_size(); Gadgets.max_size(); Gadgets.max_size(); Gadgets.max_size();	// device (D302): dead-read, holds 0x622180 0x619320
 		}
 	}
 	CharacterView->Peek_Environment_Map_Manager()->Unknown_760770(100005, true);
@@ -585,7 +585,7 @@ ShipCustomizeInterface::ShipCustomizeInterface(UIViewClass *view, LayerClass *la
 	ShipPreview->Unknown_80C540(Vector2(640.0f, 480.0f), Vector3(0.0f, 0.0f, 0.0f), 0x1C);
 	Unknown64.Unknown_6870E0(ShipPreview, 0x34, View, 1, 0);
 	CharacterView->Unknown_67A8D0(true);
-	DecalLibrary = new DecalLibraryClass; Gadgets.size(); Gadgets.size(); Gadgets.size(); Gadgets.size(); Gadgets.size(); Gadgets.size();	// dead reads (6 with the environment maps read through Peek_Environment_Map_Manager() above, NX6; 7 with the member read directly) (D272): they spend VC6's inline budget so the decal library's inlined constructor calls SwatchArray's vector constructor 0x61FB60 out of line and, with the four after the tutorial block, the Desc copy calls ShipCustPartClass::operator= 0x619320 out of line, as the client's
+	DecalLibrary = new DecalLibraryClass; Gadgets.size(); Gadgets.size(); Gadgets.size(); Gadgets.size(); Gadgets.size(); Gadgets.size();	// device (D302): dead-read, holds 0x622180 0x61FB60 0x619320; dead reads (6 with the environment maps read through Peek_Environment_Map_Manager() above, NX6; 7 with the member read directly) (D272): they spend VC6's inline budget so the decal library's inlined constructor calls SwatchArray's vector constructor 0x61FB60 out of line and, with the four after the tutorial block, the Desc copy calls ShipCustPartClass::operator= 0x619320 out of line, as the client's
 	DecalLibrary->Load("decal_textures.ini", "decal_swatches.ini", "secret_decal_textures.ini");
 	KeyList.Add(KernelEventClass(0x1B), (void *)0x1C);
 	Unknown_621790(CharacterView->Peek_Environment_Map_Manager(), Unknown264, DecalLibrary);
@@ -850,7 +850,7 @@ bool ShipCustomizeInterface::Process_Input(int key)
 			SoundLibrary::Play_2D_Sound("ButtonClick02.wav", 2);
 			ShipPreview->Unknown_8C(); return(false);
 	}
-	return(false); Gadgets.size(); Gadgets.size(); Gadgets.size(); Gadgets.size(); Gadgets.size(); Gadgets.size(); Gadgets.size(); Gadgets.size(); Gadgets.size(); Gadgets.size(); Gadgets.size(); Gadgets.size(); Gadgets.size(); Gadgets.size(); Gadgets.size(); Gadgets.size(); Gadgets.size(); Gadgets.size();	// dead reads (D130; not the client's): 18 here and one after case 0x10's 0x6257A0 spend VC6's inline budget so the inlined 0x6257A0 copies keep the client's mix (the second Gadgets[] inline only at 0x17 / 0x18)
+	return(false); Gadgets.size(); Gadgets.size(); Gadgets.size(); Gadgets.size(); Gadgets.size(); Gadgets.size(); Gadgets.size(); Gadgets.size(); Gadgets.size(); Gadgets.size(); Gadgets.size(); Gadgets.size(); Gadgets.size(); Gadgets.size(); Gadgets.size(); Gadgets.size(); Gadgets.size(); Gadgets.size();	// device (D302): dead-read, holds 0x623080; dead reads (D130; not the client's): 18 here and one after case 0x10's 0x6257A0 spend VC6's inline budget so the inlined 0x6257A0 copies keep the client's mix (the second Gadgets[] inline only at 0x17 / 0x18)
 }
 
 
@@ -1141,28 +1141,28 @@ bool ShipCustomizeInterface::Process_Input(int key)
 static const float Unknown_AF794C = 1.0f;	// NAME 1 [Unknown_AF794C]: neutral (D10); three .rdata 1.0f 0xAF794C / 0xAF7950 / 0xAF7954 read only by 0x624270 (fld, fchs for the negatives): named statics, one per axis, as ui_ship_cust.cpp's 0x61A4D0
 static const float Unknown_AF7950 = 1.0f;	// NAME 1 [Unknown_AF7950]: neutral (D10)
 static const float Unknown_AF7954 = 1.0f;	// NAME 1 [Unknown_AF7954]: neutral (D10)
-static void Set_Float(float &dst, float value) { dst = value; }	// NAME 1 [Set_Float]: neutral (D10)
-static bool Is_Pressed(GadgetClass *gadget) { return Unknown_BE5F24 == gadget || Unknown_BE5F28 == gadget; }	// NAME 3 agree qwen+sonnet: neutral (D10)
-static void Copy_Desc(ShipCustomizationDesc &dst, const ShipCustomizationDesc &src) { dst = src; } static void Set_Decal(ShipCustomizationDesc &d, int index) { d.Selected_Decal = (index == 0) ? 0x7FFFFFF : index - 1; }	// NAME 1 neutral [Copy_Desc 1, Set_Decal 1, dst 2, src 2, d 1, index 2]: neutral (D10); Set_Decal is a layer of its own (0x624270 stores Selected_Decal before it loads CharacterView)
+static void Set_Float(float &dst, float value) { dst = value; }	// NAME 1 neutral [dst 2, value 2]: Set_Float, neutral (D10); device (D302): inline-helper, holds 0x624270
+
+static void Copy_Desc(ShipCustomizationDesc &dst, const ShipCustomizationDesc &src) { dst = src; } static void Set_Decal(ShipCustomizationDesc &d, int index) { d.Selected_Decal = (index == 0) ? 0x7FFFFFF : index - 1; }	// NAME 1 neutral [Copy_Desc 1, Set_Decal 1, dst 2, src 2, d 1, index 2]: neutral (D10); Set_Decal is a layer of its own (0x624270 stores Selected_Decal before it loads CharacterView); device (D302): inline-helper, holds 0x624270 0x55D8A0
 
 // @0x624270
 void ShipCustomizeInterface::Unknown_624270()
 {
 	GadgetClass *gadget;
 	gadget = Gadgets[0x0F].Gadget;
-	if (Is_Pressed(gadget)) {
+	if (gadget->Is_Held()) {
 		Set_Float(ShipPreview->TurnSpeedX, Unknown_AF794C);
 	} else {
 		gadget = Gadgets[0x0E].Gadget;
-		if (Is_Pressed(gadget)) {
+		if (gadget->Is_Held()) {
 			Set_Float(ShipPreview->TurnSpeedX, -Unknown_AF794C);
 		} else {
 			gadget = Gadgets[0x0C].Gadget;
-			if (Is_Pressed(gadget)) {
+			if (gadget->Is_Held()) {
 				Set_Float(ShipPreview->TurnSpeedY, Unknown_AF794C);
 			} else {
 				gadget = Gadgets[0x0D].Gadget;
-				if (Is_Pressed(gadget)) {
+				if (gadget->Is_Held()) {
 					Set_Float(ShipPreview->TurnSpeedY, -Unknown_AF794C);
 				} else {
 					ShipPreview->TurnSpeedX = 0.0f;
@@ -1172,19 +1172,19 @@ void ShipCustomizeInterface::Unknown_624270()
 		}
 	}
 	gadget = Gadgets[0x2C].Gadget;
-	if (Is_Pressed(gadget)) {
+	if (gadget->Is_Held()) {
 		Set_Float(ShipPreview->PanSpeedX, -Unknown_AF7950);
 	} else {
 		gadget = Gadgets[0x2B].Gadget;
-		if (Is_Pressed(gadget)) {
+		if (gadget->Is_Held()) {
 			Set_Float(ShipPreview->PanSpeedX, Unknown_AF7950);
 		} else {
 			gadget = Gadgets[0x2D].Gadget;
-			if (Is_Pressed(gadget)) {
+			if (gadget->Is_Held()) {
 				Set_Float(ShipPreview->PanSpeedY, -Unknown_AF7950);
 			} else {
 				gadget = Gadgets[0x2E].Gadget;
-				if (Is_Pressed(gadget)) {
+				if (gadget->Is_Held()) {
 					Set_Float(ShipPreview->PanSpeedY, Unknown_AF7950);
 				} else {
 					ShipPreview->PanSpeedX = 0.0f;
@@ -1194,11 +1194,11 @@ void ShipCustomizeInterface::Unknown_624270()
 		}
 	}
 	gadget = Gadgets[0x2F].Gadget;
-	if (Is_Pressed(gadget)) {
+	if (gadget->Is_Held()) {
 		Set_Float(ShipPreview->ZoomSpeed, -Unknown_AF7954);
 	} else {
 		gadget = Gadgets[0x30].Gadget;
-		if (Is_Pressed(gadget)) {
+		if (gadget->Is_Held()) {
 			Set_Float(ShipPreview->ZoomSpeed, Unknown_AF7954);
 		} else {
 			ShipPreview->ZoomSpeed = 0.0f;
@@ -1249,7 +1249,7 @@ void ShipCustomizeInterface::Unknown_624270()
 	}
 
 
-	Gadgets.size(); Gadgets.size(); Gadgets.size(); Gadgets.size(); Gadgets.size(); Gadgets.size(); }	// dead reads (D130; not the client's; 6 since NX6 read the quit box through the inline Get_Message_Box()->Is_Active(), 11 with the members read directly): with the while loop and the file-static inlines they spend VC6's inline budget as the client does: map::insert out of line at the first four lookups, the step's _Inc 0x6296C0 out of line with the group-0 lookup through the inlined 0x625930 (its extra inline layer puts _Tree::begin 0x628F00 out of line too); 13-15 reads, 10-12 leave three lookups deep
+	Gadgets.size(); Gadgets.size(); Gadgets.size(); Gadgets.size(); Gadgets.size(); Gadgets.size(); }	// device (D302): dead-read, holds 0x624270 0x55D8A0; dead reads (D130; not the client's; 6 since NX6 read the quit box through the inline Get_Message_Box()->Is_Active(), 11 with the members read directly): with the while loop and the file-static inlines they spend VC6's inline budget as the client does: map::insert out of line at the first four lookups, the step's _Inc 0x6296C0 out of line with the group-0 lookup through the inlined 0x625930 (its extra inline layer puts _Tree::begin 0x628F00 out of line too); 13-15 reads, 10-12 leave three lookups deep
 
 
 // @0x6249D0
@@ -1652,7 +1652,7 @@ int ShipCustomizeInterface::Unknown_625930(short group)
 // @0x6259C0
 void ShipCustomizeInterface::Unknown_6259C0(short group)
 {
-	bool found = false;	// set, never read (D130): its weight keeps 0x6257A0, which inlines this loop, calling _Inc out of line as the client does
+	bool found = false;	// NAME 2 builder: device (D302): dead-store, holds 0x6257A0; set, never read (D130): its weight keeps 0x6257A0, which inlines this loop, calling _Inc out of line as the client does
 	std::map<int, ShipCustGadgetStruct>::iterator it = Gadgets.begin();
 	while (it != Gadgets.end()) {
 		if (it->second.Group == group) {
@@ -1798,7 +1798,7 @@ void ShipCustomizeInterface::Set_Page(int page)
 			Unknown_624B50(0x30, "ZOOM_OUT", NULL, 0, 0);
 			Unknown_624B50(0x31, "PAN", NULL, 0, 0);
 			Unknown_624B50(0x32, "TURN", NULL, 0, 0);
-			Unknown_6257A0(2); Gadgets.size(); Gadgets.size(); Gadgets.size(); Gadgets.size();	// dead reads (D272): with case 3's three and the one at the end
+			Unknown_6257A0(2); Gadgets.size(); Gadgets.size(); Gadgets.size(); Gadgets.size();	// device (D302): dead-read, holds 0x625A60; dead reads (D272): with case 3's three and the one at the end
 			Unknown_627FA0();
 			{
 				int last = DecalLibrary->TextureArray.size() - 9;
@@ -1837,7 +1837,7 @@ void ShipCustomizeInterface::Set_Page(int page)
 			Unknown_624B50(0x30, "ZOOM_OUT", NULL, 0, 0);
 			Unknown_624B50(0x31, "PAN", NULL, 0, 0);
 			Unknown_624B50(0x32, "TURN", NULL, 0, 0);
-			Unknown_6257A0(3); Gadgets.size(); Gadgets.size(); Gadgets.size();	// dead reads (D272): with case 2's four and the one at the end, the client's mix (case 0's 0x6259C0 out of line, case 3's _Grow inline)
+			Unknown_6257A0(3); Gadgets.size(); Gadgets.size(); Gadgets.size();	// device (D302): dead-read, holds 0x625A60; dead reads (D272): with case 2's four and the one at the end, the client's mix (case 0's 0x6259C0 out of line, case 3's _Grow inline)
 			NameGadget = new UnknownTextGadgetClass(this, 0x19, "NAME_fa_ship04", CharacterView->Peek_Model(), TEXT_GADGET_FLAGS | Unknown_B08CB8, 0);
 			NameGadget->Unknown78 = 10.0f;
 			NameGadget->Unknown_28(Layer);
@@ -1863,7 +1863,7 @@ void ShipCustomizeInterface::Set_Page(int page)
 
 	InterfaceClass::Activate();
 	Activate();
-	TheDX8MeshRenderer.Invalidate(); Gadgets.size();	// dead read (D272): with case 2's four and case 3's three (0x624D00's loop-test begin() out of line as the client's)
+	TheDX8MeshRenderer.Invalidate(); Gadgets.size();	// device (D302): dead-read, holds 0x625A60; dead read (D272): with case 2's four and case 3's three (0x624D00's loop-test begin() out of line as the client's)
 }
 
 
@@ -2123,7 +2123,7 @@ void ShipCustomizeInterface::Update_Decal_Textures()
 			}
 		}
 		sub->Release_Ref();
-	} Gadgets.size();	// a dead read (D272; one is enough, 2026-11-19): it spends VC6's inline budget, so the inlined 0x6257A0 keeps its second Gadgets[] inline and calls the rest out of line as the client's (with one, not exact)
+	} Gadgets.size();	// device (D302): dead-read, holds 0x6280E0; a dead read (D272; one is enough, 2026-11-19): it spends VC6's inline budget, so the inlined 0x6257A0 keeps its second Gadgets[] inline and calls the rest out of line as the client's (with one, not exact)
 }
 
 

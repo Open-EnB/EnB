@@ -1,0 +1,70 @@
+# ===== v1.py
+HYPOTHESIS = 'C65 b1: an inline call after the FPS += sites (Draw_Text through the real Peek_Buffer accessor) or a client-pointer local as sbaseview.cpp writes the same debug page, to cut the += nested Get_Length / Store_Length deepest first'
+FILE = 'app/client/frameint.cpp'
+SYMBOL = 'FrameInterfaceClass::Unknown_60'
+ADDRESS = 0x53EB00
+
+# same-line forms only: Message_Stat's __LINE__ (0x10D) must not move
+D1 = ("\t\t((SpaceClientClass *)Client)->Text->Draw_Text(text);\n\t}\n\n\tMessage_Stat",
+      "\t\t((SpaceClientClass *)Client)->Text->Draw_Text(text.Peek_Buffer());\n\t}\n\n\tMessage_Stat")
+D4 = ("\t\t((SpaceClientClass *)Client)->Text->Draw_Text(text);\n\t\tWWMemoryLogClass",
+      "\t\t((SpaceClientClass *)Client)->Text->Draw_Text(text.Peek_Buffer());\n\t\tWWMemoryLogClass")
+CL = ("\tif (((SpaceClientClass *)Client)->Unknown14EC == 1) {",
+      "\tSpaceClientClass *client = (SpaceClientClass *)Client; if (client->Unknown14EC == 1) {")
+CLD = ("\t\t((SpaceClientClass *)Client)->Text->Draw_Text(text);\n\t}\n\n\tMessage_Stat",
+       "\t\tclient->Text->Draw_Text(text);\n\t}\n\n\tMessage_Stat")
+CLDP = ("\t\t((SpaceClientClass *)Client)->Text->Draw_Text(text);\n\t}\n\n\tMessage_Stat",
+        "\t\tclient->Text->Draw_Text(text.Peek_Buffer());\n\t}\n\n\tMessage_Stat")
+CS1 = ("\t\t((SpaceClientClass *)Client)->Text->Draw_Text(text);\n\t}\n\n\tMessage_Stat",
+       "\t\t((SpaceClientClass *)Client)->Text->Draw_Text((const char *)text);\n\t}\n\n\tMessage_Stat")
+FPS2 = ("text += line;\n\n\t\tline.Format(\"%d bytes", "text += line;\n\n\t\tline.Format(\"%d bytes")
+
+FORMS = {
+    'peek1': [D1],
+    'peek4': [D4],
+    'peek14': [D1, D4],
+    'cast1': [CS1],
+    'client_local': [CL, CLD],
+    'client_local_peek': [CL, CLDP],
+}
+# ===== v2.py
+HYPOTHESIS = 'C65 b2 (diagnostic, not a landing form: D302 bans the pragma): do the FPS += sites show the client nesting signature (G G Z, G G Z S) once FastAllocatorGeneral sums 0x53F200 / 0x53F250 are out of line as in the client? If so the appends need no extra layer and the lever is the sums.'
+FILE = 'app/client/frameint.cpp'
+SYMBOL = 'FrameInterfaceClass::Unknown_60'
+ADDRESS = 0x53EB00
+
+# line count kept: the pragmas take blank lines' places (Message_Stat's __LINE__ is above them)
+P_OFF = ("}\n\n\n// 0x53F200\n", "}\n\n#pragma auto_inline(off)\n// 0x53F200\n")
+P_ON = ("return count; }\n\n\n// 0x53F2A0", "return count; }\n#pragma auto_inline(on)\n\n// 0x53F2A0")
+CL = ("\tif (((SpaceClientClass *)Client)->Unknown14EC == 1) {",
+      "\tSpaceClientClass *client = (SpaceClientClass *)Client; if (client->Unknown14EC == 1) {")
+CLD = ("\t\t((SpaceClientClass *)Client)->Text->Draw_Text(text);\n\t}\n\n\tMessage_Stat",
+       "\t\tclient->Text->Draw_Text(text);\n\t}\n\n\tMessage_Stat")
+
+FORMS = {
+    'sums_out': [P_OFF, P_ON],
+    'sums_out_client_local': [P_OFF, P_ON, CL, CLD],
+}
+# ===== v3.py
+HYPOTHESIS = 'C65 b3: a real inline call after the FPS += sites (InterfaceClass::Get_Client() in the Draw_Text statement, the client reads Client there) takes their nested budget: watch the += regions r49 / r54 (ours 17 rows to the Get_Length call, client 3)'
+FILE = 'app/client/frameint.cpp'
+SYMBOL = 'FrameInterfaceClass::Unknown_60'
+ADDRESS = 0x53EB00
+
+P_OFF = ("}\n\n\n// 0x53F200\n", "}\n\n#pragma auto_inline(off)\n// 0x53F200\n")
+P_ON = ("return count; }\n\n\n// 0x53F2A0", "return count; }\n#pragma auto_inline(on)\n\n// 0x53F2A0")
+D1 = ("\t\t((SpaceClientClass *)Client)->Text->Draw_Text(text);\n\t}\n\n\tMessage_Stat",
+      "\t\t((SpaceClientClass *)Get_Client())->Text->Draw_Text(text);\n\t}\n\n\tMessage_Stat")
+T1 = ("\tif (((SpaceClientClass *)Client)->Unknown14EC == 1) {", "\tif (((SpaceClientClass *)Get_Client())->Unknown14EC == 1) {")
+D4 = ("\t\t((SpaceClientClass *)Client)->Text->Draw_Text(text);\n\t\tWWMemoryLogClass", "\t\t((SpaceClientClass *)Get_Client())->Text->Draw_Text(text);\n\t\tWWMemoryLogClass")
+T4 = ("\tif (((SpaceClientClass *)Client)->Unknown14EC == 4) {", "\tif (((SpaceClientClass *)Get_Client())->Unknown14EC == 4) {")
+MS = ("\tMessage_Stat(\"Render\"", "\tMessage_Stat(\"Render\"")
+
+FORMS = {
+    'gc_d1': [D1],
+    'gc_t1_d1': [T1, D1],
+    'gc_all': [T4, D4, T1, D1],
+    'diag_sums_gc_d1': [P_OFF, P_ON, D1],
+    'diag_sums_gc_t1_d1': [P_OFF, P_ON, T1, D1],
+    'diag_sums_gc_all': [P_OFF, P_ON, T4, D4, T1, D1],
+}

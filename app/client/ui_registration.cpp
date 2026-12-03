@@ -336,7 +336,7 @@ RegistrationInterface::RegistrationInterface(UIViewClass *view, LayerClass *laye
 	// +0x560 / +0x564 are Unknown478.UnknownE8 / UnknownEC: its constructor zeroes them
 
 {
-	UnknownD8.size(); switch (mode) {  // D272: a dead read (two with the view read directly below)
+	UnknownD8.size(); switch (mode) {  // device (D302): dead-read, holds 0x5EF0B0 0x603BB0 0x603E90 (D272: two with the view read through Get_View() directly below)
 		case 3: UnknownD4 = 0x17;
 		Unknown11D = true;
 		Unknown1C8 = false;
@@ -572,7 +572,7 @@ bool RegistrationInterface::Process_Input(int key)
 			}
 			break;
 	}
-	UnknownF8.size(); UnknownF8.size(); UnknownF8.size();  // D272: three dead reads (the client's 0x2F / 0x30 sites cut as its own; four with the combos' Selected read directly, NX6: Get_Selected() stands for one)
+	UnknownF8.size(); UnknownF8.size(); UnknownF8.size();  // device (D302): dead-read x3, holds 0x5F1A10 (D272: the client's 0x2F / 0x30 sites cut as its own; Get_Selected() stands for a fourth; Is_Active() for Active spends nothing: 2 reads lose it)
 	return false;
 }
 
@@ -733,13 +733,13 @@ void RegistrationInterface::Unknown_5F2280()
 
 
 
-#pragma auto_inline(off)
+#pragma auto_inline(off)  // device (D302): auto-inline, holds 0x5F2280 (the client calls 0x5F2950 out of line from it; with line 742)
 // @0x5F2950
 bool RegistrationCardPrefixStruct::Is_Prefix_Of(const char *text) const
 {
 	return strncmp(text, Prefix.c_str(), Prefix.size()) == 0 ? true : false;
 }
-#pragma auto_inline(on)
+#pragma auto_inline(on)  // device (D302): auto-inline, the end of line 736's
 // @0x5F2990
 void RegistrationInterface::Unknown_5F2990(bool on)
 {
@@ -1730,7 +1730,7 @@ void RegistrationInterface::Unknown_5F3770(int state)
 				Unknown_5F2B20(0x2d,"LEFT_BUTTON","LEFT_BUTTON_RG_D4",0,0,0);
 				Unknown_5F2B20(6,"RIGHT_BUTTON","RIGHT_BUTTON_RG_D4",0,0,0);
 				Unknown_5F2B20(7,"MIDDLE_BUTTON","MIDDLE_BUTTON_RG_D4",0,0,0);
-				Unknown_5F3510(7, Unknown1D0); UnknownD8.begin(); UnknownD8.begin(); UnknownD8.begin(); UnknownD8.begin();  // D272: dead reads (4 here + 4 post-return: exact 0x6092D0 cuts and 0x5F6D01..0x5F6D41 out-of-line)
+				Unknown_5F3510(7, Unknown1D0); UnknownD8.begin(); UnknownD8.begin(); UnknownD8.begin(); UnknownD8.begin();  // device (D302): dead-read x4, holds 0x5F3770 0x604E70 0x604F50 with line 1815 (D272: exact 0x6092D0 cuts and 0x5F6D01..0x5F6D41 out of line)
 				if (!Unknown1CD) {
 					if (!TutorialManagerClass::Get_Instance()->Is_Completed("REG13")) {
 						UnknownBC->Get_Unknown198()->Unknown_784C90("REG13", false);
@@ -1812,7 +1812,7 @@ void RegistrationInterface::Unknown_5F3770(int state)
 	}
 	InterfaceClass::Activate();
 	Activate();
-	TheDX8MeshRenderer.Invalidate(); return; UnknownD8.begin(); UnknownD8.begin(); UnknownD8.begin(); UnknownD8.begin();  // D272: dead reads (nested budget for case 0xC 0x6092D0 cuts)
+	TheDX8MeshRenderer.Invalidate(); return; UnknownD8.begin(); UnknownD8.begin(); UnknownD8.begin(); UnknownD8.begin();  // device (D302): dead-read x4 after the return, holds 0x5F3770 0x604E70 0x604F50 with line 1733 (D272: nested budget for case 0xC 0x6092D0 cuts)
 }
 
 
@@ -2006,7 +2006,7 @@ void RegistrationInterface::Unknown_5F8DB0(bool arg)
 	}
 	button->Release_Ref();
 }
-#pragma auto_inline(off)
+#pragma auto_inline(off)  // device (D302): auto-inline, holds 0x5F9460 (the client calls 0x5F8EA0 out of line from it and 0x5FBD30; with line 2034)
 // @0x5F8EA0
 bool RegistrationInterface::Unknown_5F8EA0(int month, int day, int year)
 {
@@ -2031,7 +2031,7 @@ bool RegistrationInterface::Unknown_5F8EA0(int month, int day, int year)
 	return(valid);
 }
 
-#pragma auto_inline(on)
+#pragma auto_inline(on)  // device (D302): auto-inline, the end of line 2009's
 // @0x5F8F60
 bool RegistrationInterface::Unknown_5F8F60(const char *text)
 {
@@ -2077,7 +2077,7 @@ void RegistrationInterface::Unknown_5F8FD0()
 	}
 }
 
-static inline int Selected_Year(UIComboBoxClass *box) { return((box->Selected < box->Items.size()) ? atoi(box->Items[box->Selected].c_str()) : 0); }	// (inline: 0x5F9460, a layer the budget needs)  // NAME 2: what it returns
+static inline int Selected_Number(UIComboBoxClass *box) { return((box->Selected < box->Items.size()) ? atoi(box->Items[box->Selected].c_str()) : 0); }	// device (D302): inline-layer, holds 0x5F9460 (no client address; used by 0x5FBD30 too; written out at the site, even through the client's Get_Selected(), 0x5F9460 loses: residue 63-121)  // NAME 2 builder [box 2]: what it returns: the selected item read as a number (the day and year combos); was Selected_Year
 // @0x5F9460
 void RegistrationInterface::Unknown_5F9460()
 {
@@ -2085,7 +2085,7 @@ void RegistrationInterface::Unknown_5F9460()
 	int day = Unknown108[0x15].Combo->Get_Selected();	// NAME 2 builder: the day combo's selected index
 	int days = DaysInMonth[month];
 	UIComboBoxClass *years = Unknown108[0x16].Combo;
-	int year = Selected_Year(years);	// (NX6: with the month / day read through Get_Selected() the dead years->Items.size() read that left the first two operator[]'s pair ctor out of line is not needed)  // NAME 2 builder: the selected year (Selected_Year)
+	int year = Selected_Number(years);	// (NX6: with the month / day read through Get_Selected(), the extra item-count read that left the first two operator[]'s pair ctor out of line went)  // NAME 2 builder: the selected year (Selected_Number)
 	if (month == 1 && Unknown_5F8EA0(2, 29, year)) {
 		days = 29;
 	}
@@ -2553,8 +2553,8 @@ void RegistrationInterface::Unknown_5FB0C0()
 			}
 		}
 		delete text;
-		if (number.length() != 0 && *(number.end() - 1) == '-') { number.size(); number.size();
-			number.erase(number.end() - 1); number.size();
+		if (number.length() != 0 && *(number.end() - 1) == '-') { number.size(); number.size();  // device (D302): dead-read x3 (two here, one on the next line), holds 0x5FB0C0
+			number.erase(number.end() - 1); number.size();  // device (D302): dead-read, line 2556's third
 		}
 		gadget->Set_Text(number.c_str(), false);
 	}
@@ -2969,7 +2969,7 @@ void RegistrationInterface::On_Error()
 
 // NOT EXACT: inline-budget (functional; group loops through 0x5F33E0, pushes through 0x5F87D0, back-outs through 0x5F8560, server boxes through 0x5FB890,
 // email checks through 0x5F8F60, case 6 switch(Unknown26C), cases 0x11 / 0x14 / 0x12 written out; combo boxes' Selected through UIComboBoxClass::Get_Selected
-// (0x5FFFE0, out of line at cases 0xB / 0xE; the three month reads go through it), the days / years through Selected_Year (the client's combo cuts in case 0xC); four dead UnknownD8.begin() reads at case 0xC end; left: five map::insert the client calls (case 4's 2nd text, case 10's country, case 0xC's texts 5-7); masked residue 72)
+// (0x5FFFE0, out of line at cases 0xB / 0xE; the three month reads go through it), the days / years through Selected_Number (the client's combo cuts in case 0xC); left (C5, D302: case 0xC's four dead reads removed, 72 with them): five map::insert the client calls (case 4's 2nd text, case 10's country, case 0xC's texts 5-7); case 8 ends in return as its siblings: the back-out block in line at 0x5FC0D6 as the client's (F6); masked residue 189)
 // @0x5FBD30
 void RegistrationInterface::Unknown_5FBD30()
 {
@@ -3093,7 +3093,7 @@ void RegistrationInterface::Unknown_5FBD30()
 
 
 
-			break;
+			return;
 		}
 		case 1:
 		{
@@ -3301,9 +3301,9 @@ bad_login:
 		{
 			char *email = UnknownF8[0x13].Gadget->Get_Text();
 			int month = Unknown108[0x14].Combo->Get_Selected() + 1;
-			int day = Selected_Year(Unknown108[0x15].Combo);
+			int day = Selected_Number(Unknown108[0x15].Combo);	// NAME 2 builder: the day combo's number
 
-			int year = Selected_Year(Unknown108[0x16].Combo);
+			int year = Selected_Number(Unknown108[0x16].Combo);	// NAME 2 builder: the year combo's number
 
 			int selected = Unknown_5F33E0(1);
 
@@ -3399,7 +3399,7 @@ bad_login:
 			char *phone = UnknownF8[0x21].Gadget->Get_Text();
 			char *number = UnknownF8[0x23].Gadget->Get_Text();
 			int month = Unknown108[0x14].Combo->Get_Selected() + 1;
-			int year = Selected_Year(Unknown108[0x16].Combo);
+			int year = Selected_Number(Unknown108[0x16].Combo);	// NAME 2 builder: the year combo's number
 
 			std::string country(Unknown108[0x19].Combo->Get_Selected_Text());
 			int type = Unknown5A8[Unknown108[0x22].Combo->Get_Selected()].Unknown00;
@@ -3464,7 +3464,7 @@ bad_login:
 			delete state;
 			delete zip;
 			delete phone;
-			delete number; UnknownD8.begin(); UnknownD8.begin(); UnknownD8.begin(); UnknownD8.begin();   // D272: dead reads (re-swept 0-14 with the months through Get_Selected(), the days / years through Selected_Year and 0x5F89F0's cost: 4 begin() best; size() kinds and end reads worse)
+			delete number;
 			break;
 		}
 		case 0xD:
@@ -3488,7 +3488,7 @@ bad_login:
 				start_year = atoi(UnknownF8[0x26].Gadget->Get_Text());
 			}
 			int month = Unknown108[0x14].Combo->Get_Selected() + 1;
-			int year = Selected_Year(Unknown108[0x16].Combo);
+			int year = Selected_Number(Unknown108[0x16].Combo);	// NAME 2 builder: the year combo's number
 
 			std::string country(Unknown108[0x19].Combo->Get_Selected_Text());
 			int type = Unknown5A8[Unknown108[0x22].Combo->Get_Selected()].Unknown00;
@@ -3679,12 +3679,12 @@ static const char *ProductBeta = "EB-BETA";  // NAME 1 [ProductBeta]: client .da
 static const char *RegistrationGameId = "2184";  // NAME 1 [RegistrationGameId]: client .data 0xB85EF0 (0x600000: 0x7D7E10's third argument, atoi'd against the game features' ids)
 // NOT EXACT: inline-budget (functional; the server boxes through 0x5FB890 and the back-outs through 0x5F8560 as the client inlines them, one per
 // branch; its cases in jump table 0x602AE4's layout order, case 3's !+0x1CE branch first, case 1's !Unknown11B and cases 8/9 !Apply_Pricing_Selection forms, the US picks through 0x603B20;
-// case 4's 7D8D60 request after the case's last return (goto); frame 0xB18, eight dead reads at the top, three in case 0x10: all 28 back-outs inline or call 0x5F89F0 / 0x5F86F0 as the client's; left: cross-jump choices among the copies; masked residue 167)
+// case 4's 7D8D60 request after the case's last return (goto); frame 0xB18; C5, D302: the eleven dead reads (top, case 0x10) removed, 167 with them; the last case (0x10) ends in break: one more back-out copy kept apart as the client's 0x600305 (F6); left: the back-outs' inline / call choices (0x5F89F0 / 0x5F86F0) and cross-jumps; masked residue 353)
 // @0x600000
 void RegistrationInterface::On_Complete()
 {
 
-	Unknown390 = Unknown1AC->Unknown_7D1AC0(); UnknownD8.begin(); UnknownD8.begin(); UnknownD8.begin(); UnknownD8.begin(); UnknownD8.begin(); UnknownD8.begin(); UnknownD8.begin(); UnknownD8.begin();   // D272: dead reads (swept 0-22 on the goto form: 8-10 give every back-out the client's inlined / called 0x5F89F0 and 0x5F86F0; 6 here with 1 in case 0x10: 196)
+	Unknown390 = Unknown1AC->Unknown_7D1AC0();
 	if (Unknown390.Unknown10 == 99) {
 		Unknown_5FB890();
 		Unknown_5F8560();
@@ -4101,13 +4101,13 @@ request_7D8D60:
 			return;
 		case 0x10:
 			if (Unknown390.Unknown10 == 0) {
-				Unknown5A8 = Unknown1AC->Unknown_7D4530(); UnknownD8.begin(); UnknownD8.begin();   // D272: dead reads (swept 0-4 here x 0-5 at the end x 0-2 at case 5's back-out, vector / map kinds; one more at any line: worse; begin() / end() here cut 341 -> 312, size() / empty() 341)
+				Unknown5A8 = Unknown1AC->Unknown_7D4530();
 				Unknown_5F3770(0xB);
 				return;
 			}
 			UnknownBC->Unknown34->Unknown_588A70("OK", 0, "An Internal Error has occured.  Please try again.", 0x140, 0, 0);
-			Unknown_5F8560(); UnknownD8.size();   // D272: dead reads (swept 0-7, with case 5's back-out 0-7)
-			return;
+			Unknown_5F8560();
+			break;
 	}
 }
 

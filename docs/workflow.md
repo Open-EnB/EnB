@@ -134,6 +134,7 @@ UTF-8 docs, never waiting for a clean tree) are in CLAUDE.md and builders.md §2
   one step. Never write a hand-built ledger shard into the working copy (commit_mine takes the file as it is;
   build a private record elsewhere). names.py reads the working tree, others' untracked drafts and line shifts
   included: commit through commit_mine and restore the leftover diff. `git stash` is shared across worktrees.
+* **A worktree compile before f082a7db4 kept the worktree's own `__FILE__` (2026-12-03, R0a):** `vc6._alias_setup` named the alias folder by `basename(REPO)`, so from 32945ab6e (2026-11-26) a worktree's sources kept their own path in assert strings and c2 ties, and every worktree verify and bring-over .bo verify disagreed with the main tree's (residue, keyshift and the handoff verify were aliased). Symptom: pad-sensitive pairs flip between a builder's verify and the landing or residue.py, with no source difference. Remedy: f082a7db4 (`prefix_rel` from under_root; test_vc6_alias.py); a worktree older than it cherry-picks it before its next verify.
 * **The importer lock** (§1). In a worktree on its own lease (`--pool K`) only that tree's lock; global for the
   main tree, unleased runs and landings (§3.4). A script holding it that starts `importer.py`, `tryvariants.py` or `trydiff.py` as a child
   deadlocks: start children from an unlocked parent or call in-process; release it between variants of a long
@@ -679,6 +680,10 @@ Find the row for what `explain.py` or the diff shows; the bullets after the tabl
 * **A static inline helper makes a Cast out of line at some sites only:** the helper (`Unknown_Damage_Pool`) calls the out-of-line Cast for Spot / Line and the decal test generator-first; the direct sites keep it inlined (0x709A40).
 * **Dead spenders against dead growers form a grid, and the exact cell sits mid-plateau:** 104 dead `Notified.size()` reads with 31 dead `(void)(box->Self + k)` sums (0x44C900); one dead `(void)(count + 1)` after the accessor (0x596770). Sweep both axes with no cap (D272).
 
+* **A call's result kept in a named `bool` raises the caller's inline budget (2026-12-03, F4; coordinator C59: real source, not a device):** the budget is count-based and saturates. 0x7A8B70 303 -> 39 with a named bool for Attach_To_System's result, the gate loop's item as a named local (the client's `lea` shows it) and a plain `if` around the insert, no dead code (the 7 dead sums it replaced had held the same budget). Try it on a function whose dead reads were removed.
+* **A statement shape with no discarded expression is real source (2026-12-03, D1; C6):** a function-wide `!= NULL` on every pointer test, or a nested `if (p) { if (p->X()) ... }` instead of `&&`, spends budget where one `!= NULL` changes nothing: measure the whole set, not one site. Real accessors that held budget: `InterfaceClass::Get_Client()` (0x547FD0, ui_talkt 0x64C8D0's 6 max_size reads, ui_friends 0x591A30's `Get_Client()->Send_Packet`), `InterfaceClass::Is_Active()` (0x5C4C90; ui_group's assert is the evidence; Unknown431E30's ctor, client code at 0x431F61 / 0x432080), `gadget->Is_Held()` (0x624270, twin 0x54E3C0), `TutorialManagerClass::Get_Instance()` (ui_avatr 0x553AF0 11 -> 2 reads), `Set_Slider_Top(0)` (0x5EC270). An inlined real setter or layer the client has (Set_Window 0x565F60, 0x56BA40, 0x565C40) spends budget like a read: try the client's own functions around a device's statement. D5's 0x567760 lost 8 dead Peek by inlining the real 0x565C40.
+* **Out-of-line finds at depth 3 (2026-12-03, D2, D13):** the client calls the first find out of line at depth 3 under `inline_depth(2)` (0x546710 / 0x5BF2B0, 0x54A640's two branches): auxdata.h's `Unknown_Find_Field_By_String`, `Unknown_Find_Set_Field_By_String`, `Unknown_Find_Changed_Field_By_String` / `_By_Name` are the client's out-of-line finds (C9, C33), and the file-local layers onto them are gone in ui_experience, ui_power, ui_attrb_skills, ui_ship_cust, ui_faction, ui_scan, ui_manu, ui_refinery, ui_groupopt, ui_cpit, ui_avatar_cust, co.cpp and sclient. A `const char *` overload of an auxdata find captured 18 literal sites (lost 10); ui_analyze keeps its layers (a copied-root header form would cost 0x546710 / 0x42A970, C34). A file-local layer swapped for another invented layer is no remedy (C42: ui_hdamg).
+* **A release `FAIL_IF` / `G_ASSERT` does not parse its arguments, so it is not the dead reads' cause (2026-12-03, FM; C29):** our macros test once like the client's and EA's release macros drop their arguments; on 0x71B1F0 only a plain dead `size()` spends what the client spends (`sizeof`, `1||` spend nothing; `if (0)`, `0&&`, condition copies spend elsewhere); 1 of 115 marked devices is within 3 lines of a macro. 0x71B1F0's two missing expansions point to a real loop statement.
 **Register-only, order-only** (two attempts, then the stop rule)
 
 * **Scratch registers turned by one from some statement on:** a pointer load with its own register in the client (`mov eax,[this+N]; lea edx,[ret]; push edx; mov ecx,[eax]` where ours reuses ecx, or argument / return-slot registers swapped): a named local pointer, or the class's inline accessor, at the first differing statement.
@@ -828,6 +833,7 @@ Find the row for what `explain.py` or the diff shows; the bullets after the tabl
 * **A register-only residue already at the inline budget** does not move with dead reads: compile one tail read first. Compare the call relocations in order with the client's call string to see which nested decision differs.
 * **Helper size limit and `#pragma inline_depth`:** a helper that indexes an array of structs is never inlined, named members are; a lone nested call left out of line means the caller's budget ran out on its last nested expansion. `inline_depth` is read at the end of the file for template expansions (a push / restore around one plain function does apply to that function), and the file must tolerate the depth: ui_manu needs 6 or more, co.cpp loses 0x6FF330 at 5.
 
+* **VC6 weighs register candidates before tail-merging (2026-12-03, F3):** writing out the duplicate arms the client shows merged changes the allocation: Cord_SHA 0x8B4A90 132 -> 7 (FIPS 180-1's four f ranges written out, the block count after the start values, `w` by pointer); FpTTClass::Unknown_08 0x449EA0 173 -> 78 (each AvoidState arm stores its own fields). A register swap can be a measured tie: drop one statement as a diagnostic to see which candidate is one reference short (0x552980's esi / edi swap: one `this` reference fewer gives residue 10 of 110; parked at 110, no source change).
 **Shape: returns, tails, loops, switches**
 
 * **Branch and loop spellings seen once:** `if (a || b) x.Set_Hidden(...)` against `if (a) {...} else if (b) {...}` (try both when the qualified setter's jumps differ); a `^` gives the client's `xor al` bool test; a bool local read by two conditions emits `sete` + `test`, not a re-test; a `DynamicVectorClass` delete loop is `while ((count = Count()) != 0)`.
@@ -1271,6 +1277,7 @@ Find the row for what `explain.py` or the diff shows; the bullets after the tabl
 * **An inlined one-line void setter keeps a store's `fst` ahead of a byte store:** a file-static `Set_Target_Speed` setter, with a negated acceleration local (0x7102B0, 0x710530).
 * **The x87 order of inlined matrix code is a per-function tie-break moved by the count of class-type locals and empty inline expansions:** the same body orders differently in two functions (0x75FB00, 0x70E850); a body copied into a header changes the others (0x4469A0 lost).
 
+* **The Pentium scheduler's 80-instruction pieces and `(float)` casts as pre-schedule units (2026-12-03, F2, X1):** VC6's scheduler works on 80-instruction pieces counted from the block label before x87 allocation; a `(float)` cast on a float product or sum before `+=` adds one such instruction, a `Vector3` temporary 2, casts on call results, int reads and constants none; where the cast stands matters. A residue of 'one scheduled `mov` late' / x87 row order near an inlined Translate / Rotate may be this: 0x80CE10 exact (EA's three-float Translate overload, whose casts count; locals at the top), 0x794A90 exact (casts in the file's rotation helper), 0x7E3A20 exact (a const-reference camera position removes a dead copy, plus a cast); 0x80D5E0 40 -> 16, 0x796920 26 -> 0 masked (raw 4), 0x70E850 10 -> 0 masked (raw 2). Not the lever: casts inside `Matrix3D::Translate(const Vector3 &)` (loses 8 library pairs); operand order is not a piece effect (12 parked with attempts rows). 0x75FB00 44 -> 34 with EA's inline `obj_box.Contains`; 0x67F7F0 47 -> 46 with `max_lines + 4 > old_size`; 0x7AD850's 8 dead `p.X` reads became component-built Vector2 lengths (exact, no dead code). `NULL == ref_ptr` needs g_assert.h before ref_ptr.h.
 **Reading the client**
 
 * **`lea eax, [this+X]` / `mov ecx, [eax]` at one site against `mov ecx, [this+X]` at its twins** marks the site that goes through an inline layer.
@@ -1887,6 +1894,7 @@ are in 3.0.
   watched (a middle value of 50 lost both; 57 kept them): confirm the set value with one full verify.
 * **More pad-sensitive headers:** declarations added to a header reached through sbaseview.h move sclient's send pad 0x758210 (a declaration stays local in the .cpp that needs it); replacing aux_roots.h's views with an include of a new header lost the six padded constructors (0x702240, 0x7045F0): keep co.cpp's declaration count, with money.h's guard pattern. Out-of-class definitions of member templates compile in VC6 (only explicit specialisations hit C1001): a way to add a member without changing a pad-sensitive header (a plain overload in kv_encoder_base.h cost the send pad and 0x597080). Members added to aux_roots_types.h move skill_data 0x6A4F40, client_lego_impl 0x72D5F0 and sbaseview 0x6A1180 like a pad window; `appfile.py` cannot see it, only the full verify does. (2026-11-30) A header gaining declarations moves tie-breaks in files that never include it directly: pairs_cmp the files you did not touch. One unused inline added to client.h changed registers in TUs that only reach it (key % 64): an inline layer one file needs goes in that file. One inline in a wide header undid another TU's include-order fix: re-measure include order after every header change. After an include swap an order-only loss came back by putting the include on an existing include line (no new line).
 * **Names inside a header guard macro** (money.h's `__X_ALL` pattern) cannot be enumerators of a type declared outside the guard: use anonymous enums, with casts where an enum value is returned or passed (C2440 / C2665).
+* **COMDAT emission order is shift-independent evidence of definition order; a pad's missing keys can be one out-of-order function (2026-12-03, PH2-PH6):** the client's COMDAT function and vtable order does not depend on the pad, so `PH2/fnorder.py` / `vtorder.py` read it directly and our unit is placed to match; a function defined at the wrong place adds or drops keys (PH6: sclient's 0x744560 defined between Process_AI and Render, with auxdata.h, aux_ship_player.h and pkuitrigger.h moved up to it, took the pad-less send window from 9..14, 17..18, 34..36 to the whole watch set at shifts 61..14). Moving an out-of-class / in-class definition changes `??_G` emission order and keys (1 + params per prototype). Not a lever: reordering sclient.cpp's 35 definitions alone left the window unchanged (PH5); relative `__FILE__` content (PH). `keyshift.py`'s faithful text has no `#line` (anchor on code lines) and its shift cache keeps variants (`--fresh`). The co unit's pad stood for ~4 missing keys, not 59; 0x758210 follows the unit's total key count, 0x74D990 only the keys above it.
 * **Keeping both pads still:** put members only one file needs behind a guard macro defined only by its users
   (money.h's pattern; a declaration added to delta_array.h reaches aux_roots and sclient: `#ifdef
   __DELTA_ARRAY_MEMBERS`), and keep a single caller's accessor file-local. A hash_map / list / vector member in a header sclient.cpp includes can leave no pad window at all (the signal classes' members sit behind `__SIGNAL_MEMBERS` for that). A stopped sendpad.py leaves its pool lease: release it.
@@ -2240,6 +2248,9 @@ are in 3.0.
   `Delete_This` at [0] and hands Policy's `Evaluate` the mappers' `Get_Scene_ID` (2026-11-27; tier1a's templates
   and tier2_methods' override groups both used it).
 
+* **budgetdev.py (2026-12-03 night):** `measure` / `apply` cut at the character offsets stored in budget-devices.json: after a source edit they are stale (false 'free', broken compiles): `scan` first, or read each form's diff; a bare `scan` / `measure` rewrites docs/data/budget-devices.md / .json: `git checkout --` them before committing. 'Free' counts pairs only (`nearmiss` measures residue: a not-exact host can lose residue, C5 / C13), and `measure`'s 'identical' compares only the measured function. It removes only the first statement of a multi-statement dead-read line (D14). `scan` misses a bare member-read statement (`p.X;`, D18) and the kinds comma read, `max_size`, set-never-read local, static helper (T1 added them; still false: two static inline helpers on one line, PolyBudget / 'polygon budget' words, C39; and a 'no client address' report for a .cpp override whose slot is in the header, D18); a 'layer' comment without the word 'budget' is not seen (D9). `check --since REV` from a stale base counts others' devices: pass the base commit (D16). Client-evidenced reads go in its EVIDENCE table (Unknown431E30's ctor Is_Active, Reset_Effects' `sub->Get_Position()` 0x941E60, 0x6CA0C0's two Get_Length calls 0x6CA50B / 0x6CA7D7; `check` consults it).
+* **trybatch `--file-check` (2026-12-03 night):** 'not needed' can still hold under the full verify (0x572040: remove only after a verify shows no loss, C8); '+1' / '+3' can be an address another file holds (0x7E5170, 0x429630 / 0x4D42C0 / 0x79DE00: check in_tree); it is skipped when the target is identical to base (compare the .obj, D19); a form can change a function that does not call the edited code (D10: file-check always); the overlay misreads some functions (frameint 0x53EB00: 118 against verify's 120) and regions misalign on 0x6CA0C0 (read the bytes). Header hunks on auxdata.h do nothing when reached through another tree header (edit the tree header, measure base); from a worktree run its own trybatch.py (the main tree's compiles the main tree's files, F4 again); do not edit the tree while a trybatch waits for a VM (the base compiles from the live tree, D9); `--show K` is a region index, objdiff.py shows the rows (D2); a script's `str.count` of repeated lines counts non-overlapping (D9). A header inline whose signature changes breaks other files' callers: grep app/ first (verify shows only '2 errors', D11). A worktree verify rewrites docs/data/called.json (restore, F2).
+* **declcensus / names.py / notexact.py (2026-12-03 night):** declcensus reads only the last `//` comment on a line: put the `// device (D302)` mark before the `// NAME` tag (D2); two declarations on one line leave the second untagged (D20); a local's tag with a bracket list reads as a parameter (D15); `--changed run/<date>` counts others' landed lines (builders' 52 untagged in 33 files were base-relative; on the run head 0), and moving code in an assert file makes it list unmoved neighbours (PH5). names.py credits a NAME tag on a dead-read line to `size` (D5). The words 'NOT EXACT' in a device marker add a not-exact.md mention row (D4). A shell `until [ $(grep -c ...) -ge N ]` spins forever when the log is missing (PH).
 ### 3.7 Harnesses, programs, unattended runs
 
 Builds and links (every program: clienttest, udpreplay, kerneltest, VIDTEST, the POC):
@@ -2693,6 +2704,8 @@ are alphabetical; add a note under its file's heading (merge with what is there)
   return;` gives the CLIENT_CHAT handlers' layout (0x5E8FF0).
 * UIChatPanelWindowClass (+0xF8 / +0x104) is really ChatPanelUIBase.
 
+* ui_chat_panel.h (2026-12-03, D5, D11): `Unknown_56BA40` -> `Set_Lag_Flag`, `Unknown_565C40` -> `Set_Reply_Target` (NAME 2; thunk misses). 0x567760's 8 dead Peek were the real 0x565C40 inlined (no callers in the client); 0x567DF0 3 -> 2 (`Set_Window` 0x565F60), 0x5629E0 2 -> 1 (0x56BA40's body).
+
 #### client.cpp / ClientClass's constructor (0x726100)
 
 * Adding a line to client.cpp loses nine assert-line functions. The constructor 0x726100 is exact with four Vector2 members (+0x10D4, +0x10DC, +0x10E4, +0x1110) built in the initialiser list and the dead `Num_Records` reads as comma expressions in the "Null Item" statement.
@@ -2702,6 +2715,8 @@ are alphabetical; add a note under its file's heading (merge with what is there)
 * The out-of-line `hash_map()` 0x71DCE0 is a missing inline layer (struct row in §3.1.2): ContextMapStruct plus three D130 dead
   `_DefaultPSW.size()` reads, which act by total and callee, not position. Residue: First_Valid 0x71BCC0 out of line in the client at
   the section line, and the fourth KeyMappingStruct temporary's array constructor inline.
+
+* 0x71B1F0 is at 5 masked rows with frame 0x3dc as the client's (2026-12-03, F1; 43 -> 5): the dead `_DefaultPSW.size()` read is gone; left: First_Valid 0x71BCC0 inlined where the client calls it out of line. The landed form plus two dead `size()` before the final resizes is byte-exact but not landed (D302, C24). 0x71DCE0's 'crediting' question is stale (in_tree).
 
 #### client_item_property_builder.cpp / builder.h
 
@@ -2744,6 +2759,8 @@ are alphabetical; add a note under its file's heading (merge with what is there)
 * Its constructor calls the aux-root factory 0x6F6000 (test links: §3.7); its loader reads basset.ini /
   cbasset.ini from the working directory (§3.7 clienttest's data files).
 
+* **co's definition order is the client's COMDAT order (2026-12-03, PH2, PH3, D16):** auxroots.py's INCLASS_ROOT_DTOR / `place_inclass_roots` (Starbase / Planet / Hulk dtors after Ship's group, Stargate's after Decoration's), MEMBER_OOC (Stats / Lego / ShipInv / Shake ctors out of class in the client's order), SHIP_ADD (Ship's Add in its class; its dead read moves with it, marked, holds 0x6F66E0) and NESTED_BEFORE_ROOT (the lab's PrimaryCategories / KnownFormula ctors before the lab ctor); the unit now lacks 0 keys: without the pad all six watched pairs are exact at shifts 62, 63, 0 (0x6FD310 exact at any pad). auxroots.py's output had drifted from the committed headers (EncoderMask ee8baebef, BuffRemovalTime #426): regenerate and diff before editing a header. Harvestable's `??_G` / `~` order is the one difference left. D16's removed helpers moved the window 55-58 -> 25-28 (pad-held flux: the handoff sweep sets it). 0x6FEF70's dead `size()` -> `Get_Client()`; 0x6FE1E0's 4 dead finds gone; 0x6FDBD0's 3 helpers -> auxdata.h By_Name / Set_Field; 0x6FCB70 9 -> 6 reads (Get_Client, Get_Game_ID; C44).
+
 #### connect (Key_Exchange 0x829180)
 
 * Byte readers keep a running offset (`offset += 4; offset += len`); `buf + len + 8` changes the arithmetic;
@@ -2756,6 +2773,8 @@ are alphabetical; add a note under its file's heading (merge with what is there)
   0x8514D0). buildHeader, write and read still use the byte-wise Read_* / Write_* statics. `CordCon::read`
   with peek adds to `BytesRead_`. `CordCon::Is_Closed` is `cmp bl, 1` in Connect, Is_Connected and the
   destructor, a plain test in Send_Data and Receive. CordCon::write takes `(channel, len, data, priority)`.
+
+* (2026-12-03, D12) cordcon 0x851AE0's 3 dead reads removed (res 13 -> 19), 0x8551F0's 1 (25 -> 49): C5 residue costs recorded in the attempts rows; CordCon ctor 0x84F640's 6 reads and Copy 0x84E260 are marked devices.
 
 #### cpacket.cpp
 
@@ -2770,6 +2789,8 @@ are alphabetical; add a note under its file's heading (merge with what is there)
 
 * POC: a settings.ini without Debris00 crashes in DebrisInterfaceClass (+0x58 indexes `Fields[Mode]`), as the client would. FastAllocator.h (wwlib)
   carries E&B getters in its EnB block: a change there needs a wwlib verify.
+
+* frameint 0x53EB00 (2026-12-03, D20): the FPS / Video layers and a dead `Is_Empty` were written out under C5 (120 -> 162): the earlier 'res 2' was an old key-shift reading, the head's residue is 120.
 
 #### duration.h / delta_template.h
 
@@ -2817,6 +2838,8 @@ are alphabetical; add a note under its file's heading (merge with what is there)
   copies.
 * A generated stub for 0x6CE420 (vsnprintf, then Change_Text) leaves every formatted text in the POC empty
   (chat lines, inventory counts): poc_world.cpp's stand-in fills them.
+
+* (2026-12-03, D7, D14, D20) fontdatabase's invented inline `Load` is the client's `Reload` 0x6C1EC0 (body match), its Split_Text layer and `auto_inline` pair gone (Split_Four writes Parse_Justify's loop inline, sibling 0x6C2890). unknown_6ca0c0.cpp 0x6CA0C0: Set_Complete / Add_Dots / Copy_Text layers and 3 reads removed (29 -> 365, C5), then the client's two Get_Length calls put back (365 -> 264; C58); fontsys 0x6D64C0 164 -> 187 with Apply_Shader / Append_Ellipsis written out; Set_Complete as a FontSys setter has no client evidence (C60). Pass_Vertex_Color marked (holds 0x6D80A0).
 
 #### gadget.h / ui_manu.cpp / ui_manu.h
 
@@ -2930,6 +2953,8 @@ are alphabetical; add a note under its file's heading (merge with what is there)
   with `// @0xADDR` marker lines (~3 min).
 * A plain member test (sclient 0x744C10's +0x34 flag) in the wrong register: a file-static inline accessor for the member read last gives the client's register; the form is provisional (the bytes are its only evidence).
 
+* **The send pad and the unit's order (2026-12-03, PH4, PH5, PH6, D15):** auxroots.py's SEND_POST_ORDER (Player's tree children first) and SEND_OOC (Hull / Reputation ctors out of class for AUX_CTORS_PLAYER objects) put all 37 functions of 0x7518A0-0x7551D0 in the client's order; sclient.cpp's 35 definitions are in client order (asserts' lines kept; Unknown_73FEF0 / 0x740050 not static: the client emits them first) and 0x744560 sits between Process_AI and Render (client order 0x744260 / 0x744560 / 0x744670 / 0x744690). The pad-less window then holds sendpad.py's whole watch set around 0 (the send pad looks removable; the handoff sweep decides). Moving auxdata.h earlier in sclient.cpp moves the window; sclient's copies of 0x701D70 / 0x702240 are not pad evidence (co.obj supplies them). D15: Init 0x741180 9 -> 4 reads (`Peek_Environment_Map_Manager`, `Get_Player_Chase_Camera_Module`), 0x744560 12 -> 2 (`Unknown_Find_Set_Field`), 0x74C3B0's dead `size()` -> AvatarClass `Get_Desc()`, 0x74DFF0's layer -> `lines.clear()` + `Is_Active()`. ScriptedMovieCameraStruct::operator= 0x80B100 is client code (called at 0x800C9C).
+
 #### settings_store.cpp / unknown_6af220.cpp
 
 * Declarations added to tsk_game.h flip ui_radio_main 0x5E9410 in verify's path only (the BrowserType enum's position compensates). The five
@@ -2943,6 +2968,8 @@ are alphabetical; add a note under its file's heading (merge with what is there)
   explicit specialisations at the top of attrib_dir.cpp / ini_manager.cpp: removing them, or an explicit
   instantiation in their place, changes VC6's code for the table's other members (13 pairs).
 * **`_M_destroy_val` is the form for the hash_map's pair destruction:** stl_hashtable.h's `_M_destroy_val` fits 110 of the 114 client pair callers; a `push 1; call _Tidy` beside a `??_G(0)` site is an inlined `~pair` (inline budget), not the deletion form (FontDatabaseClass::Remove_String 0x6C3030).
+
+* The flat `hashtable<string,int>` B-form specialisation is an inline-helper device (2026-12-03, D19, C45; no client form known): marked in soundlib (0x4402E0), cfaction_database (0x7E5170), client_lego_impl x2 (0x72D5F0, 0x72E560), control_keys_manager (5 functions), co_player_relationship (0x70CE50), sbase_info (0x699150), skill_ability_names (0x42C650), unknown_79d250 x5; co_data's held nothing and is removed. Removing cfaction_database's loses 0x7E5170 and gains nothing (0x429630 / 0x4D42C0 / 0x79DE00 are held by inpdsp, attrib_dir, unknown_79d250; the '+3' was a one-file count); the specialisation-less form is residue 12 (inline budget) and the sized ctor is not the client's default ctor (D21; wt/D21 not landed).
 
 #### ship customisation (ui_ship_cust.cpp, ui_shipcust.cpp)
 
@@ -2975,6 +3002,8 @@ are alphabetical; add a note under its file's heading (merge with what is there)
   result. Adding 0x5513E0-0x551C80 made 0x550A10 inline a third Rotate_Y, and 0x551BF0's form flips with
   0x551520's body. Switching the file from a local view to real headers added inline slots and grew the TU's
   inline budget: 0x550A10 needed one more D130 dead find; recheck such functions after every view-to-header switch.
+
+* (2026-12-03, D11, N1) avatar.h `Set_Head_Mode(bool)` (was Unknown_Inline_231) sets IsHeadMode and Unknown214 together as the client does at 7 sites: 0x556B20 6 -> 1 reads, 0x54DFE0 2 -> 1; with `TutorialManagerClass::Get_Instance()` (ui_avatr 0x553AF0 11 -> 2). Including avatar.h drops sbaseview's 0x6A1180 and co's 0x6FD310 to pad-held (flux, C18).
 
 #### ui_avatar_dialog.cpp
 

@@ -1,0 +1,22 @@
+HYPOTHESIS = 'Set_Path 0x7B99C0 without the two dead Lines.end() (D302): statement forms that spend the inline pool so the inlined Clear() calls erase and Scene = NULL (0x7BA340) out of line as the client'
+FILE = 'app/client/nav_list_line_draw.cpp'
+SYMBOL = ''
+ADDRESS = 0x7B99C0
+
+CLR = "\tLines.clear();\n\tScene = NULL;\n}\n"
+LOOP = "\tfor (std::vector<RefCountPtr<Unknown_466920Class> >::iterator it = Lines.begin(); it != Lines.end(); it++) {\n"
+PUSH = "\t\t\t\tRefCountPtr<Unknown_466920Class> line = Create_NEW((Unknown_466920Class *)new NavLineClass(Sort, Width, Color, Opacity)); Lines.push_back(line);\n"
+SP = "\tClear();\n\tAvatar = avatar;\n"
+WH = "\t\t\twhile (count-- > 0) {\n"
+
+FORMS = {
+    'device_back': [(SP, "\tClear(); Lines.end(); Lines.end();\n\tAvatar = avatar;\n")],
+    'erase': [(CLR, "\tLines.erase(Lines.begin(), Lines.end());\n\tScene = NULL;\n}\n")],
+    'push_temp': [(PUSH, "\t\t\t\tLines.push_back(Create_NEW((Unknown_466920Class *)new NavLineClass(Sort, Width, Color, Opacity)));\n")],
+    'push_ctor': [(PUSH, "\t\t\t\tLines.push_back(RefCountPtr<Unknown_466920Class>(Create_NEW((Unknown_466920Class *)new NavLineClass(Sort, Width, Color, Opacity))));\n")],
+    'loop_pre': [(LOOP, "\tfor (std::vector<RefCountPtr<Unknown_466920Class> >::iterator it = Lines.begin(); it != Lines.end(); ++it) {\n")],
+    'scene_assign_null': [(CLR, "\tLines.clear();\n\tScene = (SceneClass *)NULL;\n}\n")],
+    'for_count': [(WH, "\t\t\tfor (unsigned int i = 0; i < count; i++) {\n")],
+    'erase_push_temp': [(CLR, "\tLines.erase(Lines.begin(), Lines.end());\n\tScene = NULL;\n}\n"),
+                        (PUSH, "\t\t\t\tLines.push_back(Create_NEW((Unknown_466920Class *)new NavLineClass(Sort, Width, Color, Opacity)));\n")],
+}

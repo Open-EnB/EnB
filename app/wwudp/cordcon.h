@@ -477,7 +477,7 @@ public:
 	bool closec(int channel);	// NAME 1: after openc
 	// No socket, or state 4. 0x8501D0
 	bool Is_Closed();	// NAME 3 agree qwen+sonnet: what it returns
-	bool Unknown_850200();	// 0x850200 (D10: always false, no caller)
+	bool Unknown_850200();	// 0x850200 (D10: always false, no caller: inlined and folded at each use; pumpInternal 0x853A30 tests it after each Write, the unwind map keeps the folded objects' states)  // NAME 1: neutral
 
 	unsigned int Ip_;							// NAME 2: +0x00 (host order)
 	unsigned short Port_;						// NAME 3 agree qwen+sonnet: +0x04

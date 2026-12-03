@@ -289,8 +289,8 @@ BoolParserClass::~BoolParserClass()
 
 
 
-static inline void Skip_White(const char **p) { SKIP_WHITE(p); }
-static inline bool Is_End(const char *p) { return *p == '\n' || *p == '\0'; }
+static inline void Skip_White(const char **p) { SKIP_WHITE(p); }	// device (D302): inline-helper, holds 0x49A430 (with Is_End: written out, residue 73; one of them 0.58-0.74, W4a)	// NAME 2 builder [p 2]: skips blanks (SKIP_WHITE)
+static inline bool Is_End(const char *p) { return *p == '\n' || *p == '\0'; }	// device (D302): inline-helper, holds 0x49A430	// NAME 2 builder [p 2]: the end of the text (a newline or the terminator)
 
 void BoolParserClass::Set_Callbacks(BoolEvaluatorMap *callbacks)
 {
@@ -306,8 +306,8 @@ static char *Duplicate_String(const char *text)	// NAME 3 agree qwen+sonnet; was
 	}
 	return p;
 }
-inline BoolNodeClass *BoolParserClass::Parse_And_Unrolled(const char **p) { BoolNodeClass *left = Parse_Factor(p); if (left == NULL) { return NULL; } SKIP_WHITE(p); if (strncmp(*p, "&&", 2) != 0) { return left; } *p += 2; BoolNodeClass *right = Parse_Factor(p); if (right == NULL) { return NULL; } return Parse_And_Rest(p, Create_Logic_Node(BooleanOperatorClass::OP_AND, left, right)); }  // NAME 2 builder [p 1, left 2, right 2]
-inline BoolNodeClass *BoolParserClass::Parse_Or_Unrolled(const char **p) { BoolNodeClass *left = Parse_And_Unrolled(p); if (left == NULL) { return NULL; } SKIP_WHITE(p); if (strncmp(*p, "||", 2) != 0) { return left; } *p += 2; BoolNodeClass *right = Parse_And(p); if (right == NULL) { return NULL; } return Parse_Or_Rest(p, Create_Logic_Node(BooleanOperatorClass::OP_OR, left, right)); }  // NAME 2 builder [p 1, left 2, right 2]
+inline BoolNodeClass *BoolParserClass::Parse_And_Unrolled(const char **p) { BoolNodeClass *left = Parse_Factor(p); if (left == NULL) { return NULL; } SKIP_WHITE(p); if (strncmp(*p, "&&", 2) != 0) { return left; } *p += 2; BoolNodeClass *right = Parse_Factor(p); if (right == NULL) { return NULL; } return Parse_And_Rest(p, Create_Logic_Node(BooleanOperatorClass::OP_AND, left, right)); }	// device (D302): inline-layer, holds 0x49A430  // NAME 2 builder [p 1, left 2, right 2]
+inline BoolNodeClass *BoolParserClass::Parse_Or_Unrolled(const char **p) { BoolNodeClass *left = Parse_And_Unrolled(p); if (left == NULL) { return NULL; } SKIP_WHITE(p); if (strncmp(*p, "||", 2) != 0) { return left; } *p += 2; BoolNodeClass *right = Parse_And(p); if (right == NULL) { return NULL; } return Parse_Or_Rest(p, Create_Logic_Node(BooleanOperatorClass::OP_OR, left, right)); }	// device (D302): inline-layer, holds 0x49A430  // NAME 2 builder [p 1, left 2, right 2]
 // 0x49A430 (through Parse_Or_Unrolled: the client calls the second Parse_And 0x49A900 out of line; notes at the end)
 BoolExpressionClass *BoolParserClass::Parse(const char *text)
 {

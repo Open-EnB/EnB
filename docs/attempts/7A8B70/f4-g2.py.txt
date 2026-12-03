@@ -1,0 +1,30 @@
+# F4 batch g2 for 0x7A8B70. Hypothesis: N3's named bool (bool needs = render->Needs_Update(); if (needs)) was worth
+# about four dead sums of own code; the function's other conditions written the same way (one style function-wide:
+# a named result per call, then the test) raise the budget to the client's with no dead code.
+import itertools
+FILE = 'app/client/galaxy_map_render.cpp'
+SYMBOL = 'GalaxyMapRendererClass::Unknown_7A8B70'
+ADDRESS = 0x7A8B70
+
+H = {
+ 'cs': ('\t\tif (!Create_Item(render, Systems, systems.Current, Scene)) {\n\t\t\trender->Clear_Sectors();\n\t\t}\n\n',
+        '\t\tbool created = Create_Item(render, Systems, systems.Current, Scene);\n\t\tif (!created) {\n\t\t\trender->Clear_Sectors();\n\t\t}\n'),
+ 'ce': ('\t\tif (!Create_Item(render, Sectors, sectors.Current, Scene)) {\n\t\t\trender->Clear_Gates();\n\t\t}\n\n',
+        '\t\tbool created = Create_Item(render, Sectors, sectors.Current, Scene);\n\t\tif (!created) {\n\t\t\trender->Clear_Gates();\n\t\t}\n'),
+ 'at': ('\n\t\tif (!render->Attach_To_System(Systems, GalaxyMap->Unknown_7A5400(sectors.Current))) {\n',
+        '\t\tbool attached = render->Attach_To_System(Systems, GalaxyMap->Unknown_7A5400(sectors.Current));\n\t\tif (!attached) {\n'),
+ 'nu': ('\t\t} if (!render->Needs_Update()) {\n\t\t\tcontinue;\n\t\t} UpdateList.insert(UpdateList.end(), render);\n\n',
+        '\t\t} bool needs = render->Needs_Update();\n\t\tif (!needs) {\n\t\t\tcontinue;\n\t\t} UpdateList.insert(UpdateList.end(), render);\n'),
+ 'ln': ('\t\tif (!render->Link_Sectors(Sectors)) {\n\t\t\tRemove_Item(Gates, RefCountPtr<GalaxyMapRenderItemClass>(render));\n\t\t}\n\n',
+        '\t\tbool linked = render->Link_Sectors(Sectors);\n\t\tif (!linked) {\n\t\t\tRemove_Item(Gates, RefCountPtr<GalaxyMapRenderItemClass>(render));\n\t\t}\n'),
+}
+# explored: a second variant of 'at' (the inner call named)
+H['ex'] = ('\n\t\tif (!render->Attach_To_System(Systems, GalaxyMap->Unknown_7A5400(sectors.Current))) {\n',
+           '\t\tbool explored = GalaxyMap->Unknown_7A5400(sectors.Current);\n\t\tif (!render->Attach_To_System(Systems, explored)) {\n')
+keys = ['cs', 'ce', 'at', 'nu', 'ln']
+FORMS = {}
+for n in range(1, 6):
+    for c in itertools.combinations(keys, n):
+        FORMS['_'.join(c)] = [H[k] for k in c]
+for c in (('ex',), ('ex', 'nu'), ('cs', 'ce', 'ex', 'nu', 'ln'), ('ex', 'nu', 'ln')):
+    FORMS['_'.join(c)] = [H[k] for k in c]

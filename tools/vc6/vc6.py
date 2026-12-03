@@ -430,9 +430,10 @@ def _alias_setup(srcs, local_dir, alias):
              f'mklink /J "{link}" "{vm_local_dir}" >nul',
              f'if not exist {drive}\\{rest}\\ subst {drive.upper()} "{base}"']
     renamed = []
-    rel_local = os.path.relpath(local_dir, REPO)
-    prefix_rel = os.path.basename(REPO) if rel_local == '.' else os.path.join(os.path.basename(REPO), rel_local)
-    prefix_rel = prefix_rel.replace('/', BS)
+    # local_dir's name relative to the VM's root, made the way the sources' names are (under_root): a git
+    # worktree is ROOT\EnB\.work\wt\X, not ROOT\X (32945ab6e's basename(REPO) left every worktree compile
+    # unaliased: __FILE__ the worktree's path, other string literals, other code; R0a, 2026-12-03)
+    prefix_rel = os.path.normpath(under_root(local_dir)[1]).replace('/', BS)
     for vm_f, rel in srcs:
         rel_norm = rel.replace('/', BS)
         if rel_norm == prefix_rel or rel_norm.startswith(prefix_rel + BS):

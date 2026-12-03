@@ -1,0 +1,12 @@
+# F4 g8: the form to keep for 0x7A8B70 (file check): attached named, the gate's named item (the client's lea reload
+# after 0x7B1060), the Needs_Update block in the client's polarity.
+FILE = 'app/client/galaxy_map_render.cpp'
+SYMBOL = 'GalaxyMapRendererClass::Unknown_7A8B70'
+ADDRESS = 0x7A8B70
+AT = ('\n\t\tif (!render->Attach_To_System(Systems, GalaxyMap->Unknown_7A5400(sectors.Current))) {\n',
+      '\t\tbool attached = render->Attach_To_System(Systems, GalaxyMap->Unknown_7A5400(sectors.Current));\n\t\tif (!attached) {\n')
+NU0 = '\t\t} if (!render->Needs_Update()) {\n\t\t\tcontinue;\n\t\t} UpdateList.insert(UpdateList.end(), render);\n\n'
+NU_PLAIN = (NU0, '\t\t}\n\t\tif (render->Needs_Update()) {\n\t\t\tUpdateList.insert(UpdateList.end(), render);\n\t\t}\n')
+GI = ('\t\t\tRemove_Item(Gates, RefCountPtr<GalaxyMapRenderItemClass>(render));\n', '\t\t\tRefCountPtr<GalaxyMapRenderItemClass> item(render);\n\t\t\tRemove_Item(Gates, item);\n')
+GI2 = ('\t\t\tRemove_Item(Gates, RefCountPtr<GalaxyMapRenderItemClass>(render));\n\t\t}\n\n', '\t\t\tRefCountPtr<GalaxyMapRenderItemClass> item(render);\n\t\t\tRemove_Item(Gates, item);\n\t\t}\n')
+FORMS = {'final': [AT, NU_PLAIN, GI2], 'final_cont': [AT, GI2]}

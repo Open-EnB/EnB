@@ -74,10 +74,10 @@ public:
 	void Read(PacketClass *raw);																		// 0x834F80  // NAME 2: as the packets'
 	std::string Get_Summary() const;																	// 0x834FC0 (one of the '#'-joined summary_strings)  // NAME 2: the client's 'summary_strings'
 	void Set_Summary(const std::string &summary);														// 0x834FF0  // NAME 2: the client's 'summary_strings'
-	bool Is_Unknown1() const { return(Flags.Unknown1); }			// NAME 1: neutral; an inline layer the client spends budget on (0x83DB40)
-	bool Is_Unknown2() const { return(Flags.Unknown2); }			// NAME 1: neutral; an inline layer the client spends budget on (0x83DB40)
-	bool Is_Unknown3() const { return(Flags.Unknown3); }			// NAME 1: neutral; an inline layer the client spends budget on (0x83DB40)
-	bool Is_Unknown4() const { return(Flags.Unknown4 != 0); }		// NAME 1: neutral; an inline layer the client spends budget on (0x83DB40)
+	bool Is_Unknown1() const { return(Flags.Unknown1); }			// device (D302): inline-layer, holds 0x83DB40 0x83E7C0 (without it the vector copy's _Ucopy inlines)  // NAME 1: neutral
+	bool Is_Unknown2() const { return(Flags.Unknown2); }			// device (D302): inline-layer, holds 0x83DB40 0x83E7C0 (without it the vector copy's _Ucopy inlines)  // NAME 1: neutral
+	bool Is_Unknown3() const { return(Flags.Unknown3); }			// device (D302): inline-layer, holds 0x83DB40 0x83E7C0 (without it the vector copy's _Ucopy inlines)  // NAME 1: neutral
+	bool Is_Unknown4() const { return(Flags.Unknown4 != 0); }		// device (D302): inline-layer, holds 0x83DB40 0x83E7C0 (without it the vector copy's _Ucopy inlines)  // NAME 1: neutral
 
 	EffectGeneratorUsageBF Usage;																							// +0x50 (an EffectGeneratorUsageBF: 0x83DB40 gives an activated effect the duration)  // NAME 3 agree qwen+sonnet: the client's enum
 	ItemEffectFlagsStruct Flags;																		// +0x54  // NAME 3 agree qwen+sonnet: what it is

@@ -274,7 +274,7 @@ void FontSys::Reset_Effects()
 	if (Object != NULL) {
 		RenderObjClass *sub = Object->Get_Sub_Object_By_Name(Info.Attach);
 		if (sub != NULL) {
-			sub->Get_Position();
+			sub->Get_Position();	// the client's call 0x941E60 (0x6D5D72), its result unused
 			AABoxClass box = sub->Get_Bounding_Box();
 			int value = (int)(box.Center.X - box.Extent.X + Info.BoxOffset.X);
 			Unknown430[0] = value < -320 ? -320 : (value > 320 ? 320 : value);
@@ -408,11 +408,11 @@ static inline float Step_Colour(float value, float target)	// NAME 2: one colour
 	return value;
 }
 
-static inline void Pass_Vertex_Color(FontSys *f, float r, float g, float b, float a) { f->Set_Vertex_Color(Vector4(r, g, b, a)); }	// NAME 2: inline only: Update_Text's pass colour, one Set_Vertex_Color per layer (the client inlines Switch_To_Multi_Vertex_Color at both sites 0x6D6D55 / 0x6D6E24 and calls Convert_Color_Clamp)
+static inline void Pass_Vertex_Color(FontSys *f, float r, float g, float b, float a) { f->Set_Vertex_Color(Vector4(r, g, b, a)); }	// device (D302): inline-layer, holds 0x6D80A0 (written out: Set_Vertex_Color(Vector4(...)) at both sites, named or not, inlines Convert_Color_Clamp; D20)	// NAME 2 builder [f 2, r 2, g 2, b 2, a 2]: inline only: Update_Text's pass colour, one Set_Vertex_Color per layer (the client inlines Switch_To_Multi_Vertex_Color at both sites 0x6D6D55 / 0x6D6E24 and calls Convert_Color_Clamp)
 
-static inline void Apply_Shader(FontSys *f) { ShaderClass shader; f->Unknown_6D5F40(shader); f->Set_Shader(shader); }	// NAME 3 agree qwen+sonnet: inline only (Update_Text)
 
-static inline void Append_Ellipsis(StringClass &text, bool on) { if (on) { text += "..."; text.Peek_Buffer(); } }	// NAME 3 agree qwen+sonnet; was Append_Dots: inline only: Update_Text's "..." (the client calls the += copy's Get_Length and Store_Length, 0x6D676E / 0x6D679B); the dead read is the layer's budget (D272)
+
+
 
 /*
 **	0x6D64C0 FontSys::Update_Text (the client's profile label): with unknown set (Render) it runs the delay (0x6D60C0),
@@ -426,7 +426,7 @@ static inline void Append_Ellipsis(StringClass &text, bool on) { if (on) { text 
 // NOT EXACT 0x6D64C0: written from the client's code (0x6D64C0) for the POC; PT5->PT9->FC->B3->GN18: masked residue 1404 -> 145 (regs 81 -> 69, 1507/1507 rows, frame 0xB4 / 0xE4): Unknown_6D8650() inlined (r4 0/0, drops dead reads in text refresh and Pass_Vertex_Color), WWMath::Max for w / h (fimul + max at 0x6D72BD..0x6D7316), v_low swapped first, 2 dead reads after site 7; left: ebx zero-register contest vs WWProfile flag in bl, early returns' merge, frame 0xB4 / 0xE4
 void FontSys::Update_Text(int unknown)
 {
-	WWPROFILE("FontSys::Update_Text");
+	ShaderClass shader; WWPROFILE("FontSys::Update_Text");	// NAME 2 builder [shader 2]: the pass shader (Unknown_6D5F40 fills it, Set_Shader takes it); declared first, the client calls its Reset 0x46C620 out of line
 	float *color = (float *)&CurrentColor;		// r, g, b, a now
 	float *target = (float *)&TargetColor;		// r, g, b, a it moves to
 	float *second = (float *)&SecondColor;		// the second pass's r, g, b
@@ -472,7 +472,7 @@ void FontSys::Update_Text(int unknown)
 			if (refresh) {
 				StringClass text = Info.Text;		// flat: the client inlines the copy's first Get_Length (0x6D6719) and calls operator=
 				// Unknown_6D8650() + WWMath::Max spend the budget that sends operator= out of line (0x6D6753)
-				Append_Ellipsis(text, Unknown406);
+				Append_Ellipsis(text);	// fontsys.h's shared "..." layer: the client calls the += copy's Get_Length and Store_Length (0x6D676E / 0x6D679B)
 				char *buffer = text.Get_Buffer(text.Get_Length());
 				Font.Peek()->XSpacing = Font.Peek()->MinXSpacing;
 				Unknown4C4 = TextTexture.Unknown_6D8DC0(&Font, buffer, 0);
@@ -565,7 +565,7 @@ void FontSys::Update_Text(int unknown)
 	Unknown4C5 = true;
 	Unknown4C8[0] = polys;
 	Reset_Mesh_Counters();
-	Apply_Shader(this);
+	Unknown_6D5F40(shader); Set_Shader(shader);
 	color[0] = Step_Colour(color[0], target[0]);		// the colour steps to the target, 1 a frame
 	color[1] = Step_Colour(color[1], target[1]);
 	color[2] = Step_Colour(color[2], target[2]);
@@ -676,8 +676,8 @@ void FontSys::Update_Text(int unknown)
 				UV(u_end, v_high);
 				End_Vertex();
 				End_Tri_Strip();
-				int cell; float size2;
-				if (Underline && !IsBlank && (size2 = (float)(cell = UnderlineTexture.Size)) > 0.0f) {	// the underline: +0x2E0's "_" cell, stretched
+				float size2;	// NAME 2 builder: the underline cell's size
+				if (Underline && !IsBlank && (size2 = (float)UnderlineTexture.Size) > 0.0f) {	// the underline: +0x2E0's "_" cell, stretched
 
 					float u2 = (float)Font->String_Pixel_Width("_") / size2;
 					float v2 = (float)Font->Get_Height() / size2;
@@ -694,7 +694,7 @@ void FontSys::Update_Text(int unknown)
 					End_Vertex();
 					Location(x, y_high - drop, 0.0f);
 					UV(u_a, 0.0f);
-					End_Vertex(); Peek_Model(); Peek_Model();	// two dead reads after site 7 (D272): the client's Vector2() through ??_H at underline sites 5-7, inline at 8
+					End_Vertex(); Peek_Model(); Peek_Model();	// device (D302): dead-read x2, holds 0x6D8080 0x6D80A0 (the client's Vector2() through ??_H at underline sites 5-7, inline at 8)
 					Location(x + w, y_high - drop, 0.0f);
 					UV(u_b, 0.0f);
 					End_Vertex();

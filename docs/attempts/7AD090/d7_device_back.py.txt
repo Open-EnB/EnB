@@ -1,0 +1,5 @@
+HYPOTHESIS = 'D302: the removed dead read put back, to measure its effect on the not-exact function'
+FILE = 'app/client/galaxy_map_render.cpp'
+SYMBOL = ''
+ADDRESS = 0x7ad090
+FORMS = {'with_device': [('\tGalaxyMapLineRObj *line = (GalaxyMapLineRObj *)Line.Peek();', '\tPeek_RObj(); GalaxyMapLineRObj *line = (GalaxyMapLineRObj *)Line.Peek();')]}

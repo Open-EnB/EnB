@@ -1,0 +1,55 @@
+HYPOTHESIS = 'F4 lever (C61): named call results / bools before their tests spend the budget the FPS layers held'
+FILE = 'app/client/frameint.cpp'
+SYMBOL = 'FrameInterfaceClass::Unknown_60'
+ADDRESS = 0x53EB00
+
+# same-line forms: Message_Stat's __LINE__ (0x10D) must not move
+MEM = ("\tif (((SpaceClientClass *)Client)->Unknown14EC == 4) {\n\t\tStringClass text;\n",
+       "\tbool show_memory = ((SpaceClientClass *)Client)->Unknown14EC == 4; if (show_memory) {\n\t\tStringClass text;\n")
+FPS = ("\tif (((SpaceClientClass *)Client)->Unknown14EC == 1) {\n\t\tStringClass line(255, true);\n",
+       "\tbool show_rate = ((SpaceClientClass *)Client)->Unknown14EC == 1; if (show_rate) {\n\t\tStringClass line(255, true);\n")
+RAM = ("line.Format(\"%d bytes free (AGP + Video)\\n\", DX8Wrapper::Get_Free_Texture_RAM());",
+       "unsigned free_ram = DX8Wrapper::Get_Free_Texture_RAM(); line.Format(\"%d bytes free (AGP + Video)\\n\", free_ram);")
+MEMZ = ("\t\t\tif (memory != 0) {\n", "\t\t\tbool used = memory != 0; if (used) {\n")
+FT = ("\tif (frame_time <= 1) {\n", "\tbool too_short = frame_time <= 1; if (too_short) {\n")
+
+FORMS = {
+    'mem': [MEM],
+    'fps': [FPS],
+    'mem_fps': [MEM, FPS],
+    'ram': [RAM],
+    'mem_fps_ram': [MEM, FPS, RAM],
+    'memz': [MEMZ],
+    'ft': [FT],
+    'mem_fps_memz': [MEM, FPS, MEMZ],
+    'ft_mem_fps': [FT, MEM, FPS],
+    'fps_ram': [FPS, RAM],
+}
+HYPOTHESIS = 'C61 on 0x53EB00 b2: budget spent by real accessors / named results: Get_Client() at the sites, a named client pointer, named Bal / free RAM'
+FILE = 'app/client/frameint.cpp'
+SYMBOL = 'FrameInterfaceClass::Unknown_60'
+ADDRESS = 0x53EB00
+
+T4 = ("\tif (((SpaceClientClass *)Client)->Unknown14EC == 4) {", "\tif (((SpaceClientClass *)Get_Client())->Unknown14EC == 4) {")
+D4 = ("\t\t((SpaceClientClass *)Client)->Text->Draw_Text(text);\n\t\tWWMemoryLogClass", "\t\t((SpaceClientClass *)Get_Client())->Text->Draw_Text(text);\n\t\tWWMemoryLogClass")
+T1 = ("\tif (((SpaceClientClass *)Client)->Unknown14EC == 1) {", "\tif (((SpaceClientClass *)Get_Client())->Unknown14EC == 1) {")
+D1 = ("\t\t((SpaceClientClass *)Client)->Text->Draw_Text(text);\n\t}\n\n\tMessage_Stat", "\t\t((SpaceClientClass *)Get_Client())->Text->Draw_Text(text);\n\t}\n\n\tMessage_Stat")
+BAL = ("\t\tunsigned malloc_count = FastAllocatorGeneral::Get_Allocator()->AllocatedWithMallocCount;\n",
+       "\t\tunsigned malloc_count = FastAllocatorGeneral::Get_Allocator()->AllocatedWithMallocCount; int balance = WWMemoryLogClass::Get_Allocate_Count() - WWMemoryLogClass::Get_Free_Count();\n")
+BALU = ("\t\t\tWWMemoryLogClass::Get_Allocate_Count() - WWMemoryLogClass::Get_Free_Count(),\n", "\t\t\tbalance,\n")
+TX1 = ("\tif (((SpaceClientClass *)Client)->Unknown14EC == 1) {\n\t\tStringClass line(255, true);\n\t\tStringClass text(1024, true);\n",
+       "\tif (((SpaceClientClass *)Client)->Unknown14EC == 1) {\n\t\tStringClass line(255, true);\n\t\tStringClass text(1024, true); Render2DTextClass *renderer = ((SpaceClientClass *)Client)->Text;\n")
+TX1U = ("\t\t((SpaceClientClass *)Client)->Text->Draw_Text(text);\n\t}\n\n\tMessage_Stat", "\t\trenderer->Draw_Text(text);\n\t}\n\n\tMessage_Stat")
+TX2 = ("\t\tFastAllocatorGeneral::Get_Allocator()->Unknown_Reset_Statistics();\n",
+       "\t\tFastAllocatorGeneral::Get_Allocator()->Unknown_Reset_Statistics();\n")
+
+FORMS = {
+    'gc_t4': [T4],
+    'gc_t4_t1': [T4, T1],
+    'gc_all': [T4, D4, T1, D1],
+    'gc_tests_draws': [D4, D1],
+    'gc_t1_d1': [T1, D1],
+    'bal': [BAL, BALU],
+    'bal_gc_all': [BAL, BALU, T4, D4, T1, D1],
+    'rend': [TX1, TX1U],
+}

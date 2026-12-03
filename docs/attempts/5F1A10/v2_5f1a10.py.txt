@@ -1,0 +1,23 @@
+HYPOTHESIS = 'D302 (d) 0x5F1A10: the client reads Active through InterfaceClass::Is_Active() (accessor lever), standing for dead UnknownF8.size() reads'
+FILE = 'app/client/ui_registration.cpp'
+SYMBOL = 'RegistrationInterface::Process_Input'
+ADDRESS = 0x5F1A10
+
+A_OLD = '\tif (Flags.UnknownC5 || !Active) {'
+A_NEW = '\tif (Flags.UnknownC5 || !Is_Active()) {'
+R_OLD = '\tUnknownF8.size(); UnknownF8.size(); UnknownF8.size();  // D272'
+R = {
+    0: '\t// D272',
+    1: '\tUnknownF8.size();  // D272',
+    2: '\tUnknownF8.size(); UnknownF8.size();  // D272',
+    3: R_OLD,
+    4: '\tUnknownF8.size(); UnknownF8.size(); UnknownF8.size(); UnknownF8.size();  // D272',
+}
+
+FORMS = {}
+for n in (0, 1, 2, 3, 4):
+    hunks = [(A_OLD, A_NEW)]
+    if n != 3:
+        hunks.append((R_OLD, R[n]))
+    FORMS['ia%d' % n] = hunks
+FORMS['noreads'] = [(R_OLD, R[0])]

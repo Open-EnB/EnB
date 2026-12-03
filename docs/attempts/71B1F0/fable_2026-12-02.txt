@@ -1,0 +1,76 @@
+ControlKeysManager::Load_Key_Definitions 0x71B1F0 (app/client/control_keys_manager.cpp), F1 (Fable high), 2026-12-02.
+Lever: workflow.md 3.1.2 "Locals the /FAs listing puts in one client slot" (the loop variables against the client's frame).
+16 trybatch batches, about 420 forms; variant files .work/run-2026-12-03-night/F1/v1.py .. v16.py.
+
+Tree form after this round (5 masked rows, was 43; raw 5, was 194; frame 0x3dc = the client's; pairs unchanged; no device):
+  List<INISection *> &list = ini.Get_Section_List();
+  INISection *next_section = list.First_Valid();
+  int count = list.Get_Valid_Count();                 // was ini.Get_Section_List().Get_Valid_Count(); _DefaultPSW.size();
+  ...
+  while (next_section) {                              // was for (; section; section = next_section)
+      INISection *section = next_section;
+      ...
+      next_section = section->Next_Valid();
+      ...
+      std::auto_ptr<ControlKeyDefStruct> def_ptr(new ControlKeyDefStruct(...));
+      _KeyDefinitions[def_ptr->Name] = def_ptr;       // was a def local: def = def_ptr.get(); [def->Name]
+      KeyMappingStruct &psw = ...; KeyMappingStruct &sim = ...;
+      sim.DefPtr = def_ptr.get(); psw.DefPtr = def_ptr.get();   // was psw.DefPtr = sim.DefPtr = def;
+
+Client evidence behind it:
+  - `mov ecx,[esp+0x3c]; mov esi,ecx; call 0x71BCC0; mov ecx,esi; mov ebx,eax; call 0x71BCC0`: the list is loaded once
+    and kept in esi across both First_Valid calls, so the count goes through the same reference (the accessor form
+    reloads it and only matched while the first First_Valid was inlined).
+  - loop bottom `mov eax,[esp+0x24]; cmp eax,edi; je; mov ebx,eax; jmp top` and the frame map (next_section shares a
+    slot with early temporaries): a while loop over next_section; the for form cost 3 rows and 4 bytes of frame.
+  - the stores are sim then psw (psw first: 9 rows).
+
+Residue (5 rows at 0x71B358): the client calls GenericList::First_Valid 0x71BCC0 at the section line, ours inlines it.
+
+Inline decisions, as tools/re/inlineprof.py prints them (--obj control_keys_manager.obj; letters: M 0x71DCE0 hash_map(),
+P 0x71ED90 pair ctor, F 0x71BCC0 First_Valid, N 0x71BC90 Next_Valid, H 0x42F250 vector constructor iterator,
+s 0x71D0B0 size, i 0x71E450 insert, e 0x71E850 erase, R 0x71CD60 resize; a letter = called out of line):
+  CLIENT                         MPPFFHssiseHssiseNssiseR
+  tree (this round)              MPPFHssiseHssiseNssiseR         res 5
+  tree before                    MPFHssiseHssiseNssiseHR         res 43
+
+The decisions follow the number of inline expansions in the function, not their place (unit-level key shifts of 1..32
+declarations change nothing). With two DefPtr stores through an accessor each, counting one per get() and two per
+operator-> / operator* (VC6's expand get() inside) and one more for the one-variable loop (while (section) ...
+section = section->Next_Valid()):
+  3 expansions   MPFFHssiseHssiseNssiseR        res 18   (key through def_ptr.get()->Name)
+  4              MPPFHssiseHssiseNssiseR        res 5    (the tree; also get()->Name with one store through &*def_ptr,
+                                                          or get()->Name with the one-variable loop)
+  5              MPPFHssiseHssiseNssiseHssise   res 47
+  6              MPPFNHssiseHssiseNsiseHssise   res 89
+  7              MPPFNHssiseHssiseNssisessise   res 40
+Other store shapes leave the ladder: a copy (psw.DefPtr = sim.DefPtr) or a def local gives MPFHssiseHssiseNssiseHR
+(res 40) or MPFNHssiseHssiseNssiseHssise (res 84).
+
+Diagnostic, not landable (D302): the tree form plus two dead `_DefaultPSW.size();` statements is EXACT (res 0, raw 0),
+at the count line or after the stores in the loop alike (v15: size_count2, size_loop2). One gives
+MPPFNHssiseHssiseNsiseHssise, three MPPPFNH..., four MPPPFFH...; dead def_ptr.get() statements never do (two give
+MPPFFHssiseHssiseNsisessise); a dead ini.Get_Section_List() neither. So the client's source has two more expansions
+the size of vector::size() somewhere after the contexts[] lines, in a form that leaves no code (the arguments of a
+compiled-out log or check are the likely kind). Next lead: a real statement of the client's that carries them.
+
+Do not retry (no effect or a different family): unit-level key shifts; explicit KeyMappingStruct() arguments;
+(*it).second; !(it == end); the end iterator in a local; layer shapes (explicit ctor / dtor); ControlKeyStruct's ctor
+form; psw / sim as pointers or through begin() + n; declarations split from their assignment; a named key reference;
+a first-section local copied into the loop variable; _DefaultSIM.resize(_DefaultPSW.size()); the stores in psw-sim
+order; a static or member contexts map; Load_Keys moved; a third resize; the def local from new without get().
+A landable form's string must keep M, P, F, N and R: without them the COMDAT pairs 0x71DCE0, 0x71ED90, 0x71BCC0,
+0x71BC90, 0x71CD60 leave the object.
+
+Batch 16 (real vector accessors: the DefPtr stores through _DefaultSIM[n] / _DefaultPSW[n] directly, chained or not, the
+references after them or inside the key block, no references at all): none exact; the head reaches MPPFF with one
+direct store or the chained direct form, but the code changes (128 rows and more).
+
+Batch 17 (diagnostic): the two dead reads as _DefaultPSW.size(); _DefaultSIM.size(); are exact too, after the two
+first resizes or at the loop's end (after _NumKeyDefs++); at the function's end (before or after Load_Keys) they are
+not (the last resize goes inline: MPPFFHssiseHssiseNssiseHssise). So the two expansions sit before the final resizes.
+Batch 18 (diagnostic): the two size FAIL_IF conditions written twice (hand-expanded: cond && cond && report,
+cond ? report : cond, nested if, cond && (cond ? report : 0)) change the code (93 rows and more); with the second
+evaluation after the report call (cond && (report, cond)) the decision string is the client's exactly but the
+re-test costs 61 rows. Not confirmed as the source of the two expansions, not excluded in another shape.
+Batches 15, 17 and 18 are 34 more forms (about 455 in all).

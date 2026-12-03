@@ -42,12 +42,6 @@ class UIItemExaminationPropertyRouterBaseClass;
 // An item's flags (client.h's ItemTemplateClass::Flags, +0x58; the labels and tooltips 0x5285A0 gives them)
 struct ItemFlagsStruct  // NAME 1: neutral (D10)
 {
-	bool Is_NotTradable() const { return(NotTradable); }	// NAME 3 agree qwen+sonnet: neutral (D10); an inline layer the client spends budget on
-	bool Is_Temporary() const { return(Temporary); }	// NAME 3 agree qwen+sonnet: neutral (D10); an inline layer the client spends budget on
-	bool Is_Unique() const { return(Unique); }	// NAME 3 agree qwen+sonnet: neutral (D10); an inline layer the client spends budget on
-	bool Is_NotStorable() const { return(NotStorable); }	// NAME 3 agree qwen+sonnet: neutral (D10); an inline layer the client spends budget on
-	bool Is_NotDestroyable() const { return(NotDestroyable); }	// NAME 3 agree qwen+sonnet: neutral (D10); an inline layer the client spends budget on
-	bool Is_NotManufacturable() const { return(NotManufacturable); }	// NAME 3 agree qwen+sonnet: neutral (D10); an inline layer the client spends budget on
 	unsigned int NotTradable : 1;																		// bit 0 'Not Tradable'  // NAME 2: its label
 	unsigned int Temporary : 1;																			// bit 1 'Temporary'  // NAME 2: its label
 	unsigned int Unique : 1;																			// bit 2 'Unique'  // NAME 2: its label

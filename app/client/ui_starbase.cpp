@@ -113,8 +113,8 @@ UIStarbaseUnknownCCClass::~UIStarbaseUnknownCCClass()
 		Unknown14 = NULL;
 	}
 }
-inline int StarbaseInterface::Unknown_Kind() { int c = 1; if (RoomInfo->Unknown0B) { c = 3; } else if (RoomInfo->Unknown0A) { c = 2; } return(c); }
-inline StarbaseInfoClass *StarbaseInterface::Get_Info() { return(UnknownB0->Info); }
+inline int StarbaseInterface::Unknown_Kind() { int c = 1; if (RoomInfo->Unknown0B) { c = 3; } else if (RoomInfo->Unknown0A) { c = 2; } return(c); }	// device (D302): inline-helper, holds 0x640810 0x6444A0  // NAME 1 neutral [c]: the room's light kind 1..3 (0x0B 3, 0x0A 2), what the kinds mean not shown
+inline StarbaseInfoClass *StarbaseInterface::Get_Info() { return(UnknownB0->Info); }	// device (D302): inline-helper, holds 0x6333E0 0x6366A0 0x640810 0x642740
 // 0x6333E0
 StarbaseInterface::StarbaseInterface(UIViewClass *view, LayerClass *layer, int index, const char *name) :
 	Unknown5BB320Class(new UIMeshClass(name, 1), view, *layer),
@@ -674,7 +674,7 @@ static const char *Unknown_B8ABBC[4][10] = {	// NAME 1: neutral (D10)
 	{ "tbar01", "jbar01", "pbar01", "nbar01", "nbar01", "nbar01", "nbar01", "nbar01", "nbar01", "nbar01" },
 };
 void Unknown_496DB0(RenderObjClass *robj);	// 0x496DB0 (ro_funcs.cpp, cdecl), as avatar.cpp's; StarbaseViewClass::Get_Unknown80 / SpaceClientClass::Peek_Environment_Map_Manager: the starbase view's +0x80 layer and the space client's map manager through inlines (0x634140's three NPC buttons and its NPC avatars take the client's registers so)  // NAME 1 neutral [Unknown_496DB0, robj]: avatar.cpp's; the layer helper and ro_funcs.cpp's function not named here
-inline UIStarbaseUnknownCCClass::UIStarbaseUnknownCCClass() : Unknown00(0), Avatar(NULL), AmbientAvatar(NULL), NameTag(NULL), Unknown10(NULL), Unknown14(0), Unknown18(0), Unknown1C(0), Unknown20(0), Unknown24(""), Unknown34(-1) {}
+inline UIStarbaseUnknownCCClass::UIStarbaseUnknownCCClass() : Unknown00(0), Avatar(NULL), AmbientAvatar(NULL), NameTag(NULL), Unknown10(NULL), Unknown14(0), Unknown18(0), Unknown1C(0), Unknown20(0), Unknown24(""), Unknown34(-1) {}	// device (D302): inline-helper, holds 0x63CA50 0x47CE60 (the class's constructor, inlined at the client's only new; out of line it loses both, D3)  // NAME 1 neutral: the placeholder class's constructor
 // NOT EXACT: 0x634140, functional from the pseudocode (D64; SU1): the window's set-up (slot +0x54): the full-screen
 // gadget, the +0x1F8 interface, the player's avatar entry with its name and guild texts, the 14 NPC slots, the four
 // terminals, the four doors with their signs, the ship on the hangar's extents, the bar and table models and the
@@ -718,7 +718,7 @@ void StarbaseInterface::Unknown_54()
 		UnknownC0.D->Unknown10->Unknown_6CE7D0(2);
 		char name[32];
 		char model[32];
-		int i; Get_Info(); Get_Info(); Get_Info(); Get_Info(); Get_Info();
+		int i;	// NAME 1 neutral: the loops' slot counter
 		for (i = 0; i < 14; i++) {
 			if (RoomInfo->Find_NPC(i) == NULL) {
 				continue;
@@ -832,7 +832,7 @@ void StarbaseInterface::Unknown_54()
 					robj = Create_Get(WW3DAssetManager::Get_Instance()->Create_Render_Obj(sign.c_str()));
 					if (robj) {
 						InterfaceMesh->Peek_Object()->Add_Sub_Object_To_Bone(robj.Peek(), Unknown_B8AA3C[Room * 4 + i]);
-						Unknown194.push_back(robj); Get_Info(); Get_Info();
+						Unknown194.push_back(robj);
 					}
 				}
 			} else {
@@ -1773,7 +1773,7 @@ void StarbaseInterface::Unknown_6390A0()
 			if (npc->Booth >= StarbaseNPCClass::NO_BOOTH && npc->Booth <= StarbaseNPCClass::BOOTH_BLACKMKT) {
 				UnknownB0->Unknown_69F8F0(11, npc->Unknown04);
 				if (UnknownB0->Unknown190) {
-					UnknownB0->Unknown190->Set_NPC_Name(npc->Desc.Get_Full_Name().c_str()); UnknownC0.D->Avatar->Unknown318.size();	// D272: a dead read; the client destroys the name string through _Tidy(true) out of line
+					UnknownB0->Unknown190->Set_NPC_Name(npc->Desc.Get_Full_Name().c_str()); UnknownC0.D->Avatar->Unknown318.size();	// device (D302): dead-read, holds 0x6390A0 (the client destroys the name string through _Tidy(true) out of line; a named name string or an explicit std::string temporary do not, D3)
 				}
 			}
 		} else if (UnknownC0.A >= 0) {
@@ -2333,7 +2333,7 @@ void StarbaseInterface::Unknown_63AC60()
 				savatar->NameTag->Set_Color(Vector3(0.66f, 0.0f, 0.66f));
 			} else {
 				savatar->NameTag->Set_Color(Vector3(0.33f, 0.33f, 0.99f));
-			} savatar->NameTag.Peek(); savatar->NameTag.Peek(); 	// D272: two dead reads (swept from four, BD1, BD4 over SGI's hash_map; the client calls the first Unknown24 = "" assign out of line)
+			} savatar->NameTag.Peek(); savatar->NameTag.Peek(); 	// device (D302): dead-read, holds 0x63AC60 (two, swept from four, BD1, BD4 over SGI's hash_map; the client calls the first Unknown24 = "" assign out of line; one Set_Color of a ?: or of a colour local does not, D3)
 
 		}
 
@@ -2782,7 +2782,7 @@ void StarbaseInterface::Unknown_63CA50(int id, const Matrix3D &transform, int fl
 		// (Set_Color: +0x494's colour, then +0x4A4 copied from it)
 		savatar->Unknown34 = object->Get_Guild_Rank();
 	} else {
-		savatar->Unknown24 = ""; savatar->Avatar->Unknown318.size(); savatar->Avatar->Unknown318.size();	// D272: two dead reads; the client calls the string's assign out of line here
+		savatar->Unknown24 = ""; savatar->Avatar->Unknown318.size(); savatar->Avatar->Unknown318.size();	// device (D302): dead-read, holds 0x63CA50 (two; the client calls the string's assign out of line here; assign("") does not, D3)
 	}
 	savatar->Unknown18 = flags;
 	if (flags & 1) savatar->Avatar->Unknown_784F60(true); else savatar->Avatar->Unknown_784F60(false);

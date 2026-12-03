@@ -152,7 +152,7 @@ void UIRefineryClass::Unknown_7C(UIViewClass *view, bool arg)
 // @0x5EC270
 void UIRefineryClass::Activate()
 {
-	Unknown_Find_Field<DeltaTemplateClass<int> >(NULL, *(AuxDataName *)this); Unknown_Find_Field<DeltaTemplateClass<int> >(NULL, *(AuxDataName *)this);	// not the client's (D130): dead finds spending the inline budget the client spent (it calls 0x5ED310 out of line here; 2 are enough with the row button's render object read through gd_robj.h's inline Peek_Render_Obj() below, NX7; 3 with it read directly)
+
 	SpaceClientClass *sclient = Client->As_Space_Client();
 	Client->Send_Packet(&ManufactureItemCatagoryPacketClass(sclient->Get_Unknown1138(), 4));
 	if (State == UI_CLOSED) {
@@ -231,13 +231,13 @@ void UIRefineryClass::Deactivate()
 // (ui_manu.cpp's aux data classes, as this file reads them: each per-class global is its aux data type's)
 
 // (the set-field find: auxdata.h's Unknown_Find_Set_Field; BD1, was this file's copy Unknown_Find_Valid)
-template<class C> inline C *Unknown_Manu_Raw_Field(DeltaContainer *const &root, const char *name) { AuxDataName n(name); DeltaContainer *r = root; return(Unknown_Find_Field<C>(r, n)); } template<class C> inline C *Unknown_Manu_Raw(DeltaContainer *const &root, const char *name) { return(Unknown_Manu_Raw_Field<C>(root, name)); }	// NAME 1: neutral (D10): as ui_manu.cpp's
-template<class C> C *Unknown_Find_Changed(DeltaContainer *root, const AuxDataName &name) { C *t = Unknown_Find_Field<C>(root, name); if (t && t->Is_Changed()) return(t); return(NULL); }	// NAME 1 neutral [t 1]: neutral (D10): 0x5EEBA0 (out of line after 0x5EDFD0)
+template<class C> inline C *Unknown_Manu_Raw_Field(DeltaContainer *const &root, const char *name) { AuxDataName n(name); DeltaContainer *r = root; return(Unknown_Find_Field<C>(r, n)); }	// device (D302): inline-helper, holds 0x5ECEF0 0x5B7130 0x5EDCC0 (Unknown_Find_Field over a temporary or a named AuxDataName, or auxdata.h's Unknown_Find_Set_Field, do not stand for it, D10)  // NAME 1 neutral [root 2, name 2, n 1, r 1]: as ui_manu.cpp's; root the aux data root, name the field's name; n / r the name's and the root's copies (the budget shape)
+
 
 // @0x5EC6D0
 void UIRefineryClass::Unknown_60()
 {
-	Unknown_Find_Field<DeltaTemplateClass<int> >(NULL, *(AuxDataName *)this); Unknown_Find_Field<DeltaTemplateClass<int> >(NULL, *(AuxDataName *)this); Unknown_Find_Field<DeltaTemplateClass<int> >(NULL, *(AuxDataName *)this); Unknown_Find_Field<DeltaTemplateClass<int> >(NULL, *(AuxDataName *)this); Unknown_Find_Field<DeltaTemplateClass<int> >(NULL, *(AuxDataName *)this);	// not the client's (D130): dead finds spending the inline budget the client spent (both Casts out of line, 0x5B7210 / 0x5468D0; 4 are not enough)
+	Unknown_Find_Field<DeltaTemplateClass<int> >(NULL, *(AuxDataName *)this); Unknown_Find_Field<DeltaTemplateClass<int> >(NULL, *(AuxDataName *)this); Unknown_Find_Field<DeltaTemplateClass<int> >(NULL, *(AuxDataName *)this); Unknown_Find_Field<DeltaTemplateClass<int> >(NULL, *(AuxDataName *)this); Unknown_Find_Field<DeltaTemplateClass<int> >(NULL, *(AuxDataName *)this);	// device (D302): dead-find x5, holds 0x5EC6D0 0x5B7210 0x5468D0 (the two finds through Unknown_Find_Changed_Field_By_Name 0x5EEBA0 / Unknown_Find_Set_Field do not stand for them, D10); not the client's (D130): dead finds spending the inline budget the client spent (both Casts out of line, 0x5B7210 / 0x5468D0; 4 are not enough)
 	Unknown_5EDFD0();
 	if (Unknown0AF4 != 0.0f) {
 		Unknown0AF4 -= (float)(__int64)(WW3D::Get_Frame_Time()) * 0.001f;
@@ -285,7 +285,7 @@ slider:
 // @0x5EC990
 bool UIRefineryClass::Process_Input(int key)
 {
-	Unknown_Find_Field<DeltaTemplateClass<int> >(NULL, *(AuxDataName *)this); Unknown_Find_Field<DeltaTemplateClass<int> >(NULL, *(AuxDataName *)this); Unknown_Find_Field<DeltaTemplateClass<int> >(NULL, *(AuxDataName *)this);	// not the client's (D130): dead finds spending the inline budget the client spent (its inlined 0x5ECCE0 calls the Cast out of line; with 0x5ED470's find through auxdata.h's Unknown_Find_Set_Field, 3 and no fewer, BD1)
+	Unknown_Find_Field<DeltaTemplateClass<int> >(NULL, *(AuxDataName *)this); Unknown_Find_Field<DeltaTemplateClass<int> >(NULL, *(AuxDataName *)this); Unknown_Find_Field<DeltaTemplateClass<int> >(NULL, *(AuxDataName *)this);	// device (D302): dead-find x3, holds 0x5EC990 0x5B7260; not the client's (D130): dead finds spending the inline budget the client spent (its inlined 0x5ECCE0 calls the Cast out of line; with 0x5ED470's find through auxdata.h's Unknown_Find_Set_Field, 3 and no fewer, BD1)
 	if (Unknown0AF4 != 0.0f) {
 		return(true);
 	}
@@ -438,10 +438,10 @@ void UIRefineryClass::Update_Buttons()
 	RefCountPtr<FontSys> go;
 	go = Create_Peek(TheFontManager->Get_Style(Unknown_B85C48[1], InterfaceMesh->Peek_Mesh_Object()));
 	RefCountPtr<FontSys> stack = Create_Peek(TheFontManager->Get_Style(Unknown_B85C48[2], InterfaceMesh->Peek_Mesh_Object()));
-	DeltaTemplateClass<UnknownB01394Enum> *v = Unknown_Manu_Raw<DeltaTemplateClass<UnknownB01394Enum> >(TargetAuxData, "Validity");
-	DeltaTemplateClass<UnknownB01394Enum> *validity = (v && v->Is_Valid()) ? v : NULL;	// NAME 2 builder [validity 2]
-	UIManuTechLevelFilterClass *n = Unknown_Manu_Raw<UIManuTechLevelFilterClass>(TargetAuxData, "AdditionalIterations");
-	UIManuTechLevelFilterClass *iterations = (n && n->Is_Valid()) ? n : NULL;	// NAME 2 builder [iterations 2]
+	DeltaTemplateClass<UnknownB01394Enum> *validity_field = Unknown_Manu_Raw_Field<DeltaTemplateClass<UnknownB01394Enum> >(TargetAuxData, "Validity");	// NAME 2 builder; was v
+	DeltaTemplateClass<UnknownB01394Enum> *validity = (validity_field && validity_field->Is_Valid()) ? validity_field : NULL;	// NAME 2 builder [validity 2]
+	UIManuTechLevelFilterClass *iterations_field = Unknown_Manu_Raw_Field<UIManuTechLevelFilterClass>(TargetAuxData, "AdditionalIterations");	// NAME 2 builder; was n
+	UIManuTechLevelFilterClass *iterations = (iterations_field && iterations_field->Is_Valid()) ? iterations_field : NULL;	// NAME 2 builder [iterations 2]
 	bool can_go;
 	bool can_stack;
 	can_go = validity && validity->Value == 13;
@@ -480,8 +480,8 @@ void UIRefineryClass::Update_Buttons()
 void UIRefineryClass::Reset_Selection()
 {
 	SelectedRow = -1;
-	Unknown0B0->Set_Range(0, 10.0f, true);
-	Unknown_5ED310();
+	Set_Slider_Top(0);	// through 0x5ED2A0: its 0x5ED310 one level deeper, out of line in Activate 0x5EC270 as the client's (D10: it replaced two dead finds there)
+
 }
 
 // @0x5ED2A0
@@ -618,7 +618,7 @@ void UIRefineryClass::Unknown_5EDA10(UIManuListClass *list)
 void UIRefineryClass::Unknown_5EDCC0()
 {
 	MoneyType credits;	// NAME 2 builder
-	DeltaTemplateClass<MoneyType> *money = Unknown_Manu_Raw<DeltaTemplateClass<MoneyType> >((DeltaContainer *)Client->As_Space_Client()->AuxData, "Money");	// NAME 2 builder
+	DeltaTemplateClass<MoneyType> *money = Unknown_Manu_Raw_Field<DeltaTemplateClass<MoneyType> >((DeltaContainer *)Client->As_Space_Client()->AuxData, "Money");	// NAME 2 builder
 	if (money && money->Is_Valid()) {
 		credits = money->Value;
 	}
@@ -637,7 +637,7 @@ static std::string Get_Target_Item_Name(DeltaContainer *auxdata, ClientClass *cl
 
 void UIRefineryClass::Unknown_5EDFD0()
 {
-	DeltaTemplateClass<UnknownB01394Enum> *validity = Unknown_Find_Changed<DeltaTemplateClass<UnknownB01394Enum> >(TargetAuxData, "Validity");
+	DeltaTemplateClass<UnknownB01394Enum> *validity = Unknown_Find_Changed_Field_By_Name<DeltaTemplateClass<UnknownB01394Enum> >(TargetAuxData, "Validity");	// NAME 2 builder
 	if (validity) {
 		int value; std::string reason = Unknown_5EE7F0(value = validity->Value);
 		if (reason.length()) {
@@ -652,18 +652,18 @@ void UIRefineryClass::Unknown_5EDFD0()
 	}
 
 	MoneyType credits;	// NAME 2 builder
-	DeltaContainer *root = (DeltaContainer *)Client->As_Space_Client()->AuxData; DeltaTemplateClass<MoneyType> *money = Unknown_Find_Changed<DeltaTemplateClass<MoneyType> >(root, "Money");	// NAME 2 builder [money 2]
+	DeltaContainer *root = (DeltaContainer *)Client->As_Space_Client()->AuxData; DeltaTemplateClass<MoneyType> *money = Unknown_Find_Changed_Field_By_Name<DeltaTemplateClass<MoneyType> >(root, "Money");	// NAME 2 builder [money 2]
 	if (money) {
 		credits = money->Value;
 		Set_Text(0, true, credits.Amount_As_Text(false).c_str());
 	}
 	MoneyType cost;	// NAME 2 builder
-	DeltaTemplateClass<MoneyType> *negotiated = Unknown_Find_Changed<DeltaTemplateClass<MoneyType> >(TargetAuxData, "NegotiatedCost");	// NAME 2 builder
+	DeltaTemplateClass<MoneyType> *negotiated = Unknown_Find_Changed_Field_By_Name<DeltaTemplateClass<MoneyType> >(TargetAuxData, "NegotiatedCost");	// NAME 2 builder
 	if (negotiated) {
 		cost = negotiated->Value;
 		Set_Text(3, true, cost.Amount_As_Text(false).c_str());
 	}
-	UIManuListClass *list = Unknown_Find_Changed<UIManuListClass>(TargetAuxData, "KnownFormula");
+	UIManuListClass *list = Unknown_Find_Changed_Field_By_Name<UIManuListClass>(TargetAuxData, "KnownFormula");	// NAME 2 builder
 	if (list) {
 		Unknown_5EDA10(list);
 		Unknown_5ECE20();
@@ -693,7 +693,7 @@ static std::string Get_Target_Item_Name(DeltaContainer *auxdata, ClientClass *cl
 	AuxDataName name("ManufactureTarget");
 	UIManuComponentsClass *target_item_auxdata_set = Unknown_Find_Set_Field<UIManuComponentsClass>(auxdata, name);	// NAME 2 builder: the target's ManufactureTarget component set, when set
 	FAIL_IF(!target_item_auxdata_set) return(unknown_item);
-	target_item_auxdata_set->Children.begin();	// not the client's: a dead read (D130 / D272) spends the inline budget the client spent (the find out of line, 0x5B7050; begin() costs one expansion, Get_Size two: with Get_Size the '!item_template' copy's _Tidy stays a call)
+	target_item_auxdata_set->Children.begin();	// device (D302): dead-read x1, holds 0x5EE460 0x5B7050 (Children.front() or *begin() for Children[0] do not stand for it, D10); not the client's: a dead read (D130 / D272) spends the inline budget the client spent (the find out of line, 0x5B7050; begin() costs one expansion, Get_Size two: with Get_Size the '!item_template' copy's _Tidy stays a call)
 
 
 	int item_template_id = ((DeltaItemClass *)target_item_auxdata_set->Children[0])->ItemTemplateID.Value;
