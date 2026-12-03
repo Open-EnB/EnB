@@ -229,7 +229,7 @@ void CameraManagerClass::Unknown_7998B0(int id)
 
 
 
-// (0x799E40's bit 15 lookup reads the tractor target through the inline SpaceClientClass::Get_Tractor_Target_ID: one inline layer, its Get_Avatar / Unknown_24 vtable registers, workflow.md 3.1.2 off-by-one rotation)
+// (0x799E40's bit 15 lookup reads the tractor target through the inline SpaceClientClass::Get_Tractor_Target_ID: one inline layer, its Get_Avatar / Unknown_24 vtable registers, workflow.md 3.1.2 off-by-one rotation)	// device (D302): inline-layer, holds 0x799E40
 
 // 0x799DA0
 bool CameraManagerClass::Unknown_799DA0(int *new_state, int state)

@@ -1496,6 +1496,11 @@ EVIDENCE = {   # (file, function): (evidence kind, client evidence) named by a c
     ('app/client/ui_ping.cpp', 'UIPing_Peek_Model'): ('shape at 3 sites', "inlined three times in 0x5D85B0 (exact)"),
     ('app/client/ui_trade.cpp', 'TradeInterfaceClass::Close_Box'): ('shape at 10 sites',
         "inlined in 0x651470, eight times in 0x651830 and in 0x651DB0 (all exact)"),
+    # T3's rows left without evidence (D26, run 2026-12-03-day): Get_Tractor_Target_ID and Get_Ship_ID (one site each,
+    # no out-of-line copy, no client name) are marked devices; Get_Slot_Data is the interface's accessor
+    ('app/client/ui_slot_data.h', 'Get_Slot_Data'): ('shape at 4 sites',
+        "the slot interface's +0x98 load at 0x63057C (0x630490), 0x6307E4 (0x6307B0), 0x630990 (0x630980) and "
+        "0x6A92DB (0x6A90A0), two files' callers; read directly, 0x630490 and 0x6A90A0 are lost (both exact)"),
     ('app/client/ui_manu.cpp', 'Unknown_Find_Set_List'): ('out of line',
         "the client's own copy 0x5B6DB0, called from 0x5B1230, 0x5B16C0 and 0x5B5320"),
     ('app/client/galaxy_map_render.cpp', 'New_Item'): ('out of line',

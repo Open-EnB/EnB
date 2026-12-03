@@ -1032,7 +1032,7 @@ public:
 	std::hash_map<unsigned, AvatarClass *> Unknown1394;	// +0x1394 keyed by game id (0x756820: the debug object's)
 	int DockTargetID;									// +0x13AC	// NAME 3 agree qwen+sonnet; was Unknown13AC
 	int Unknown13B0;									// +0x13B0
-	int TractorTargetID;	int Get_Tractor_Target_ID() { return(TractorTargetID); }	// +0x13B4; the getter: one inline layer at camera_manager.cpp's 0x799E40 bit 15 lookup (its Get_Avatar / Unknown_24 vtable registers)	// NAME 3 agree qwen+sonnet [TractorTargetID 3 agree, Get_Tractor_Target_ID 2 builder]; was Unknown13B4
+	int TractorTargetID;	int Get_Tractor_Target_ID() { return(TractorTargetID); }	// +0x13B4; the getter: one inline layer at camera_manager.cpp's 0x799E40 bit 15 lookup (its Get_Avatar / Unknown_24 vtable registers)	// device (D302): inline-layer, holds 0x799E40 (Client->TractorTargetID read directly loses it; no client name, no out-of-line copy)	// NAME 3 agree qwen+sonnet [TractorTargetID 3 agree, Get_Tractor_Target_ID 2 builder]; was Unknown13B4
 	int LandTargetID;									// +0x13B8	// NAME 3 agree qwen+sonnet; was Unknown13B8
 	int Unknown13BC;									// +0x13BC
 	bool Unknown13C0;									// +0x13C0

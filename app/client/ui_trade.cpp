@@ -444,7 +444,7 @@ bool TradeInterfaceClass::Process_Input(int key)
 		case 17:
 			SoundLibrary::Play_2D_Sound("fontclick.wav", 2);
 			Toggle_Sort();
-			ShownSlots.size();
+			ShownSlots.size();	// device (D302): dead-read, holds 0x651830 (0x653A80 called out of line, as the client)
 			Close_Box();
 			return(true);
 		case 18:
