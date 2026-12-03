@@ -1,0 +1,40 @@
+{
+  "base": "9485706ff2797fe0783c43c184e51aa58418d5a3",
+  "compiled_revision": "9c1bfcef581e699f433af7d54928648fe4076f25",
+  "compiled_sources": 1050,
+  "rebuilt_comparison": {
+    "gained": [
+      [
+        "app",
+        "interface_scene",
+        "0x6DAD40"
+      ],
+      [
+        "app",
+        "interface_static_sort_list",
+        "0x6DAD40"
+      ]
+    ],
+    "raw_lost": [],
+    "lost": [],
+    "corrected": [],
+    "pad_held": [],
+    "moves": [],
+    "outright": [],
+    "symbol_gained": [],
+    "symbol_lost": []
+  },
+  "original_app_graphs_preserved": 32349,
+  "normal_and_scalar_copies_audited": 2,
+  "vtables_preserved": true,
+  "source_sha256": {
+    "app/client/interface_static_sort_list.h": "293198c0663172a65292d803a4d004de2efc37cca82650fc16a690104946cbcc",
+    "app/client/interface_scene.cpp": "69cc84bbe3b9fc0d5a28a1babf9deb0038867da9a14efc6cad5e92efef6237e9",
+    "app/client/interface_static_sort_list.cpp": "fb4a80060146c28fe140ef9514f1a051a5dd9baeaf83d026fd13a74ccdd148b0"
+  },
+  "canonical_outputs": [
+    "docs/data/imports/app/co.json",
+    "docs/data/imports/app/sclient.json"
+  ],
+  "original_evidence": "Earlier claim417 records retain their original 143cbeff9 baseline; this supplement rechecks the same source correction after rebase."
+}

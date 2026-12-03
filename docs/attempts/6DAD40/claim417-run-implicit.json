@@ -1,0 +1,25 @@
+{
+  "run": "implicit",
+  "base_revision": "143cbeff916373ec3eff607e1a4f2470abaf5e08",
+  "inputs": [
+    {
+      "unit": "app/client/interface_scene.cpp",
+      "base_sha256": "69cc84bbe3b9fc0d5a28a1babf9deb0038867da9a14efc6cad5e92efef6237e9",
+      "input_sha256": "69cc84bbe3b9fc0d5a28a1babf9deb0038867da9a14efc6cad5e92efef6237e9",
+      "edits": []
+    },
+    {
+      "unit": "app/client/interface_static_sort_list.h",
+      "base_sha256": "8b3294e2fa8ca6c4b8927f3bacb4cc63f868c56491dda69f59c93f53526e8912",
+      "input_sha256": "5d5ea7cfd3b24fdc4b1aee23df6da3b84eb239ba54fcf7e81bdc3332f99a0c09",
+      "edits": [
+        {
+          "start": 2463,
+          "end": 2543,
+          "text": "\t/* implicit destructor */\t\t\t\t\t\t// 0x6DAD40 (scalar deleting 0x6DAD10)\n"
+        }
+      ]
+    }
+  ],
+  "replay_verified": true
+}

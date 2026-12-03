@@ -1,0 +1,22 @@
+Claim #417: InterfaceRenderClass implicit destructor at 0x6DAD40.
+Replace the explicit empty virtual destructor declaration with a comment,
+leaving the compiler-generated public virtual destructor. One source form;
+baseline and comment controls are separately replayable. The existing
+workflow.md section 3.1 destructor/vptr lever supports this source inference.
+No layout, base/member order, virtual slot, ownership or caller is invented.
+Fresh761-app verification gains the target in interface_scene.cpp and
+interface_static_sort_list.cpp: one function, two file/address pairs, zero
+raw losses against rebuilt master. All32344 previous exact app graphs are
+unchanged. Each normal69-byte body and scalar30-byte deleting body is fully
+audited, all references/addends resolve, and neither has an EH graph. Both
+vtables in each object preserve complete data, slots, metadata, relocation
+targets/addends and vector-deleting weak alias to the scalar destructor.
+First Terra high pass and fresh Terra xhigh group review support the change;
+no claimed unmatched target remains and no escalation is needed.
+No declaration/name is added or renamed. Existing class certainty remains2;
+the destructor name cannot be tested in the existing thunk-name state.
+Only interface_static_sort_list.h changes C++ source, on one physical line.
+Generated records also refresh five credits and two preaccepted D203 misses
+that occur on unmodified locally rebuilt master; these are not extra solves
+or source-caused losses. Pending claim405 slider/event code is untouched.
+The final committed-HEAD all1050-source preflight is recorded in the handoff.

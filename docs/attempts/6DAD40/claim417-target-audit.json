@@ -1,0 +1,43 @@
+{
+  "object_sha256": "fa0f0961832cf3ead9e398757eb6bafcb30a0bf23cbb86782a271552a9f249d0",
+  "source_sha256": "293198c0663172a65292d803a4d004de2efc37cca82650fc16a690104946cbcc",
+  "functions": [
+    {
+      "symbol": "??1InterfaceRenderClass@@UAE@XZ",
+      "va": "0x6dad40",
+      "length": 69,
+      "relocations": [
+        {
+          "offset": "0x10",
+          "symbol": "??3@YAXPAX@Z",
+          "kind": 20,
+          "addend": "0x0",
+          "linked": "0x412b7a",
+          "resolved": "0x4e9d10"
+        },
+        {
+          "offset": "0x39",
+          "symbol": "??_7RefCountClass@@6B@",
+          "kind": 6,
+          "addend": "0x0",
+          "linked": "0xae7fb0",
+          "resolved": "0xae7fb0"
+        },
+        {
+          "offset": "0x3e",
+          "symbol": "??1DefaultStaticSortListClass@@UAE@XZ",
+          "kind": 20,
+          "addend": "0x0",
+          "linked": "0x97cff0",
+          "resolved": "0x97cff0"
+        }
+      ],
+      "handler": null,
+      "states": [],
+      "predecessors": []
+    }
+  ],
+  "semantic_graph_pass": true,
+  "full_literal_payload_parity": true,
+  "exceptions": []
+}

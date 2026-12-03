@@ -1,0 +1,2 @@
+slot 0x40F8BC -> 0x6DAD40 (unnamed)
+  not testable: no decorated name of ours to vary
