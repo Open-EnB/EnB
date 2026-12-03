@@ -800,7 +800,7 @@ void UIJobsClass::On_Job_Description(JobDescriptionPacketClass *packet)
 
 // Two codeless layers over 0x5A3AF0 for On_Job_Accept_Reply 0x5A3FB0 (budget devices, run 2026-12-02 N25): the client calls 0x5A3AF0 out of line after the job is removed and expands it at the end; the outer layer's dead size() reads cut the nested call
 static inline void Refresh_Job_List(UIJobsClass *self) { self->Unknown_5A3AF0(); }	// NAME 2 builder [self 2 builder]: a layer over 0x5A3AF0 (budget device)
-static inline void Refresh_Job_List_After_Delete(UIJobsClass *self) { Refresh_Job_List(self); self->Unknown0EC.size(); self->Unknown0EC.size(); self->Unknown0EC.size(); self->Unknown0EC.size(); }	// NAME 2 builder [self 2 builder]: four dead size() reads cut 0x5A3AF0 out of line (lever (d))
+static inline void Refresh_Job_List_After_Delete(UIJobsClass *self) { Refresh_Job_List(self); self->Unknown0EC.size(); self->Unknown0EC.size(); self->Unknown0EC.size(); self->Unknown0EC.size(); }	// device (D302): inline-helper, holds 0x5A3FB0; device (D302): dead-read x4, holds 0x5A3FB0	// NAME 2 builder [self 2 builder]: four dead size() reads cut 0x5A3AF0 out of line (lever (d))
 // (inline in 0x5A3FB0 and 0x5A4430: no copy of its own in the client)
 inline void UIJobsClass::Remove_Job(int job_id)
 {

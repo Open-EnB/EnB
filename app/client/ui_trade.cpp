@@ -62,7 +62,7 @@ static const char *Unknown_B8BE98[13] = { "category00", "category01", "category0
 #include "control_key_list.h"	// ControlKeyListClass: InterfaceClass +0x4C, keyed by kernel.h's KernelEventClass
 
 #include "..\shared\ro_funcs.h"	// Unknown_496AE0 (ro_funcs.cpp)
-inline float Get_Slider_Value(GadgetInvSlider *slider) { return(slider->Value); }	// (0x651510 reads it through st0: an accessor's return)  // NAME 1: neutral (D10)
+inline float Get_Slider_Value(GadgetInvSlider *slider) { return(slider->Value); }	// device (D302): inline-helper, holds 0x651510	// (0x651510 reads it through st0: an accessor's return)  // NAME 1 [slider 2]: neutral (D10)
 inline void TradeInterfaceClass::Close_Box() { if (View && View->Unknown34) View->Unknown34->Unknown_5896C0("BUY_CONFIRMATION"); Unknown174 = 0; }	// (0x652E70's body)
 
 

@@ -128,7 +128,7 @@ SlotDataInterface::SlotDataInterface(SpaceClientClass *client) :
 }
 
 static inline int Get_Button_Count(SlotDataInterface *window) { return(window->Buttons.size()); }	// NAME 3 agree qwen+sonnet; was Unknown_Button_Count: what it returns (the layer that leaves size() 0x62F7E0 out of line in 0x62E320)
-static inline void Unknown_Destroy_Buttons(SlotDataInterface *window)	// NAME 1: what it does (inline in 0x62E320; copy 0x62FB00 / _Destroy 0x62F840 out of line under it)
+static inline void Unknown_Destroy_Buttons(SlotDataInterface *window)	// device (D302): inline-helper, holds 0x62E320 0x62FB00 0x62F7E0	// NAME 1 [window 2]: what it does (inline in 0x62E320; copy 0x62FB00 / _Destroy 0x62F840 out of line under it)
 {
 	int count = Get_Button_Count(window);
 	for (int i = 0; i < count; i++) {

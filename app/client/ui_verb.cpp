@@ -437,7 +437,7 @@ void VerbInterface::Update_Verb(VerbEnum verb)
 	GadgetClass::Set_Tooltip(vb, "UI_VERB", "STRING", text);
 }
 
-static inline unsigned int Verb_Count(const std::vector<UIVerbButtonClass *> &buttons) { return(buttons.size()); }	// NAME 1: neutral (D10): one inline layer over size(), so Set_Client_Object's first Clear_Buttons copy calls size() (0x659BF0) as the client does
+static inline unsigned int Verb_Count(const std::vector<UIVerbButtonClass *> &buttons) { return(buttons.size()); }	// device (D302): inline-layer, holds 0x658C90 0x659BF0	// NAME 1 [buttons 2]: neutral (D10): one inline layer over size(), so Set_Client_Object's first Clear_Buttons copy calls size() (0x659BF0) as the client does
 void VerbInterface::Clear_Buttons()
 {
 	if (Verb_Count(Buttons) != 0) {

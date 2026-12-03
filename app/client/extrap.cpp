@@ -1856,7 +1856,7 @@ Unknown710030Class *ComponentMotionClass::Unknown_0C()
 }
 
 
-static inline float Negate_Float(float x) { return(-x); }	// NAME 2: 0x7140E0's fchs right after the speed's fld (an inline layer; -x schedules it after the leas)
+static inline float Negate_Float(float x) { return(-x); }	// device (D302): inline-helper, holds 0x7140E0	// NAME 2 [x 1]: 0x7140E0's fchs right after the speed's fld (an inline layer; -x schedules it after the leas)
 bool ComponentMotionClass::Get_Tractor_Pull(Vector3 *result)
 {
 	if (TractorID) {

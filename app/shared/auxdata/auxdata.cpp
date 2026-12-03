@@ -89,9 +89,9 @@ public:
 	virtual void Attach(PolicyStateClass *, int) {}					// 0x4A42D0
 };
 
-// The always-true condition, made through one inline layer: Unknown_48 calls PolicyConditionClass's
+// The always-true condition, made through one inline layer: Unknown_48 calls PolicyConditionClass's // device (D302): inline-layer, holds 0x4A4520 0x4A4540 0x4A4570 0x4A40B0
 // constructor 0x4A4520 out of line (the budget drops that deepest expansion), as the client does
-inline PolicyConditionClass *Create_Always_True_Condition() { return new AlwaysTrueConditionClass; }  // NAME 3 agree qwen+sonnet; was New_Always: describes what it does
+inline PolicyConditionClass *Create_Always_True_Condition() { return new AlwaysTrueConditionClass; }  // device (D302): inline-helper, holds 0x4A4520 0x4A4540 0x4A4570 0x4A40B0	// NAME 3 agree qwen+sonnet; was New_Always: describes what it does
 
 // vtable 0xAEACA8: a rule set with a condition of its own
 class PolicyConditionalSetClass : public PolicyRuleSetClass  // NAME 2: describes what it does

@@ -185,7 +185,7 @@ void BuffInterface::Remove_Buff(int slot)
 #include "..\input\input.h"
 
 enum { MAX_BUFF_ELEMENTS = 5 };	// NAME 2 builder: the assert's (the ship's BuffArray.N.Elements count)
-template<class C> inline C *Unknown_Find_Aux_Field(ClientObjectClass *object, const char *name) { AuxDataName n(name); DeltaContainer *r = (DeltaContainer *)object->AuxData; return(Unknown_Find_Field<C>(r, n)); } template<class C> inline C *Find_Aux(ClientObjectClass *object, const char *name) { return(Unknown_Find_Aux_Field<C>(object, name)); }	// NAME 3 agree qwen+sonnet; was Unknown_Find_Aux: neutral (D10): two inline layers (as ui_analyze.cpp's): the client's find 0x561C40 out of line in 0x561030
+template<class C> inline C *Unknown_Find_Aux_Field(ClientObjectClass *object, const char *name) { AuxDataName n(name); DeltaContainer *r = (DeltaContainer *)object->AuxData; return(Unknown_Find_Field<C>(r, n)); } template<class C> inline C *Find_Aux(ClientObjectClass *object, const char *name) { return(Unknown_Find_Aux_Field<C>(object, name)); }	// device (D302): inline-helper x2, holds 0x561030 0x561C40 0x561D00 0x561D30	// NAME 3 agree qwen+sonnet [object 2, name 2, n 1, r 1, Find_Aux 2, object 2, name 2]; was Unknown_Find_Aux: neutral (D10): two inline layers (as ui_analyze.cpp's): the client's find 0x561C40 out of line in 0x561030
 // 0x5615C0: the ship's DeltaBuffClass to a BuffDataClass (static: called directly)
 // (the removal time a named local, its own slot as the client's; three dead Children.size() reads on the empty path: D272)
 static void Unknown_5615C0(BuffDataClass &info, DeltaBuffClass *buff)	// NAME 1 [Unknown_5615C0, info, buff]: neutral (D10)

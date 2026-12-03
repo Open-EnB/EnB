@@ -1075,7 +1075,7 @@ void SpaceClientClass::Unknown_743440() {
 
 #include "option.h"
 #include "..\packets\pkmove.h"
-static std::string &Unknown_Module() { static std::string module("sclient"); return module; } static inline float Unknown_Get_FOV(CameraManagerClass *cm) { return cm->FOV; } static void Unknown_Register_Key(const std::string &module, const char *name, int id) { ControlKeysManager::Register_Key(module, name, id); }	// 0x7436A0's module static, FOV FPU read, and first-four-key layer  // NAME 1 [Unknown_Module, Unknown_Get_FOV, Unknown_Register_Key, cm, module, name, id]: neutral (D10)
+static std::string &Unknown_Module() { static std::string module("sclient"); return module; } static inline float Unknown_Get_FOV(CameraManagerClass *cm) { return cm->FOV; } static void Unknown_Register_Key(const std::string &module, const char *name, int id) { ControlKeysManager::Register_Key(module, name, id); }	// device (D302): inline-helper x3, holds 0x7436A0 (Unknown_Module, Unknown_Get_FOV, Unknown_Register_Key: each written at its site loses it)	// 0x7436A0's module static, FOV FPU read, and first-four-key layer  // NAME 1 [Unknown_Module, Unknown_Get_FOV, Unknown_Register_Key, cm, module, name, id]: neutral (D10)
 // 0x7436A0: exact via Unknown_Module, Unknown_Get_FOV, Get_Avatar_ID, Get_Current_Camera_Mode, named m in case 3, wrapped if/else in case 5/6
 // 0x7436A0 (Do_Frame: an event no dispatcher took; the module 'sclient' keys, registered on the first call)
 bool SpaceClientClass::Unknown_7436A0(KernelEventClass event)
@@ -1151,7 +1151,7 @@ bool SpaceClientClass::Unknown_7436A0(KernelEventClass event)
 				if (!CurrentView || CurrentView != StarbaseView) {
 					if (CurrentCameraMode == 0) {
 						Unknown28 = !Unknown28;
-						if (*(volatile unsigned *)&CurrentCameraMode == 0 && *(volatile bool *)&Unknown28) {
+						if (*(volatile unsigned *)&CurrentCameraMode == 0 && *(volatile bool *)&Unknown28) {	// device (D302): volatile-read x2, holds 0x7436A0 (provisional register pin, workflow.md 3.1.2)
 							Unknown_74D990(0x17, "Camera set to 1st person mode with bridge.", 0);
 						} else {
 							Unknown_74D990(0x17, "Camera set to 1st person mode without bridge.", 0);
@@ -2058,7 +2058,7 @@ ClientObjectClass *SpaceClientClass::Remove_Object(unsigned id)	// NAME 2 builde
 
 
 
-static inline bool Unknown_Chase_Flag(ChaseCameraModuleClass *chase) { return(chase->Unknown34); }	// (inlined: 0x744C10 reads the flag with the chase module kept in ecx, the main view moved from edx)  // NAME 1 neutral [chase 2]: (D10)
+static inline bool Unknown_Chase_Flag(ChaseCameraModuleClass *chase) { return(chase->Unknown34); }	// device (D302): inline-helper, holds 0x744C10	// (inlined: 0x744C10 reads the flag with the chase module kept in ecx, the main view moved from edx)  // NAME 1 neutral [chase 2]: (D10)
 
 // 0x744C10
 void SpaceClientClass::Unknown_744C10()	// NAME 1 neutral: a placeholder kept (sclient.h's; moved to the client's order only)

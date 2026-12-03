@@ -74,8 +74,8 @@ void LoadingViewClass::Shutdown()
 	Unknown64 = NULL;
 }
 
-// START's teardown as 0x691830 inlines it: the inline layer leaves its RefCountPtr clears out of line (0x5988A0, 0x6926B0)
-static inline void Release_Screen(LoadingViewClass *view)	// NAME 3 agree qwen+sonnet: what it does
+// START's teardown as 0x691830 inlines it: the inline layer leaves its RefCountPtr clears out of line (0x5988A0, 0x6926B0) // device (D302): inline-layer, holds 0x691830 0x5988A0 0x6926B0
+static inline void Release_Screen(LoadingViewClass *view)	// device (D302): inline-helper, holds 0x691830 0x5988A0 0x6926B0	// NAME 3 agree qwen+sonnet [view 2]: what it does
 {
 	if (view->IsLoading) {
 		if (view->Unknown64) {
