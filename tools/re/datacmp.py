@@ -8,7 +8,12 @@ Where a data symbol sits in the client:
      spot minus the object's addend;
   2. else the symbol's bytes (relocations masked) found once in the client's .data / .rdata;
   3. else, for a plain `_Unknown_XXXXXX` name, the address in the name (not for names that embed a
-     function address, such as `HORIZON_SCALE_*` or a `first@` static local).
+     function address, such as `HORIZON_SCALE_*` or a `first@` static local);
+  4. else the offset of its section: the linker copies an object's section whole, so when every
+     symbol of the section placed by 1-3 (in the client's section of the same name) agrees on where
+     offset 0 went, the rest follow (an unread header static such as AUTH_PRODUCT).
+A symbol placed in the client's other data section (our .data, the client's .rdata) is a mismatch
+of kind `section`: a const the source lacks or has too many.
 Each symbol is sized from the next symbol of its section; the last one of a section ends at its
 last non-zero byte (the rest is section padding). A relocated pointer compares by target: the string
 text for a literal, the client address for a function or data. String literals, vtables, RTTI, EH data
@@ -223,10 +228,27 @@ def thunk_target(img, va):
     return (va + 5 + struct.unpack_from('<i', img.data, off + 1)[0]) & 0xFFFFFFFF
 
 
+def client_section(img, va):
+    """The name of the client section holding va, else None."""
+    for name, (sva, vs, _raw, _rs) in img.sections.items():
+        if sva <= va < sva + vs:
+            return name
+    return None
+
+
+def section_anchor(placed):
+    """The client address of a section's offset 0 when every placed symbol of the section agrees on it
+    (the linker copies an object's section whole, so one offset holds for all its symbols), else None.
+    placed: [(object offset, client address)]."""
+    bases = {(ca - lo) & 0xFFFFFFFF for lo, ca in placed}
+    return bases.pop() if len(bases) == 1 else None
+
+
 def run(img, objs, results):
     au = Audit(img, objs, results)
     rows = []
     for f, o in objs.items():
+        pending, placed = [], collections.defaultdict(list)
         for s, sec, lo, hi in data_symbols(o):
             info = o.sections[sec]
             cat = category(s['name'], info['name'])
@@ -245,8 +267,23 @@ def run(img, objs, results):
                     m = PLAIN_UNKNOWN.match(s['name'])
                     if m:
                         row['client'], row['how'] = int(m.group(1) or m.group(2), 16), 'name'
+            # an anchor in the client's other data section (our .data where the client has .rdata: a
+            # const the source lacks) says nothing about where the rest of the section went
+            if row['client'] is not None and \
+                    client_section(img, row['client']) == info['name'].split('$')[0]:
+                placed[sec].append((lo, row['client']))
+            pending.append((row, sec, lo, hi))
+        # 4. else the offset its section's placed symbols share (the 'section' rule)
+        for row, sec, lo, hi in pending:
+            if row['client'] is None and placed[sec]:
+                base = section_anchor(placed[sec])
+                if base is not None:
+                    row['client'], row['how'] = (base + lo) & 0xFFFFFFFF, 'section'
             if row['client'] is not None:
                 diffs, masked = au.compare(f, o, sec, lo, hi, row['client'])
+                ours_sec, theirs_sec = o.sections[sec]['name'].split('$')[0], client_section(img, row['client'])
+                if ours_sec != theirs_sec:   # equal bytes, other section: a const too many or too few
+                    diffs.insert(0, (0, 'section', ours_sec, theirs_sec))
                 row.update(diffs=diffs, masked=masked, status='mismatch' if diffs else 'match')
             rows.append(row)
     return rows

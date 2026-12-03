@@ -56,5 +56,21 @@ class TestThunkTarget(unittest.TestCase):
         self.assertIsNone(datacmp.thunk_target(FakeImage(b'\xE9\x00'), 0x401000))   # truncated
 
 
+class TestSectionRule(unittest.TestCase):
+    def test_agreeing_anchors(self):
+        # Default_Speed at +4 -> 0xB04AF0 and Default_Lead at +8 -> 0xB04AF4: offset 0 is 0xB04AEC
+        self.assertEqual(datacmp.section_anchor([(4, 0xB04AF0), (8, 0xB04AF4)]), 0xB04AEC)
+
+    def test_disagreeing_anchors(self):
+        self.assertIsNone(datacmp.section_anchor([(4, 0xB04AF0), (8, 0xB04AF8)]))
+
+    def test_client_section(self):
+        class Img:
+            sections = {'.rdata': (0xAE7000, 0x84B41, 0, 0), '.data': (0xB6C000, 0xD7000, 0, 0)}
+        self.assertEqual(datacmp.client_section(Img, 0xB04AF0), '.rdata')
+        self.assertEqual(datacmp.client_section(Img, 0xB90F38), '.data')
+        self.assertIsNone(datacmp.client_section(Img, 0x401000))
+
+
 if __name__ == '__main__':
     unittest.main()
