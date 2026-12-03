@@ -95,7 +95,9 @@ def blobs(history, exclude=None):
                 out.append((parts[2], path))
         return out
     seen, out = set(), []
-    args = ['rev-list', '--objects', '--all'] + (['--not'] + exclude if exclude else [])
+    # branches and tags only: a push sends nothing else, and refs/enb/* (the verify service's PR fetches,
+    # mostly forks' commits no remote has) would otherwise be rescanned on every push
+    args = ['rev-list', '--objects', '--branches', '--tags'] + (['--not'] + exclude if exclude else [])
     for line in git(*args).splitlines():
         sha, _, path = line.partition(' ')
         if path and sha not in seen:

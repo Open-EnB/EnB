@@ -319,6 +319,20 @@ def eligible(r, p, rec, master, comments):
     return True, None
 
 
+def prune_refs(r):
+    """Delete refs/enb/pr/N/* and refs/enb/landing/N of PRs no longer open: nothing reads them once a PR has
+    landed or closed, and kept they pin its objects (no gc) and grow every `--all` walk without bound."""
+    keep = {p['number'] for p in open_prs(r)}
+    gone = 0
+    for ref in wt.git('for-each-ref', '--format=%(refname)', 'refs/enb/pr', 'refs/enb/landing').splitlines():
+        m = re.match(r'refs/enb/(?:pr|landing)/(\d+)', ref)
+        if m and int(m.group(1)) not in keep:
+            wt.git('update-ref', '-d', ref)
+            gone += 1
+    if gone:
+        log(f'pruned {gone} ref(s) of closed PRs')
+
+
 # ---------------------------------------------------------------- the pass
 
 def once(dry=False):
@@ -407,6 +421,7 @@ def once(dry=False):
                     log(f'#{n}: landing failed: {e}')
         if not dry:
             tend_landings(r, master)
+            prune_refs(r)
         if not todo:
             print(f'nothing to verify ({len(prs)} open PRs)')
     finally:
