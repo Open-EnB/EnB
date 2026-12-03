@@ -381,13 +381,16 @@ def once(dry=False):
                     continue
                 args = [sys.executable, os.path.join(HERE, 'verify_pr.py'), str(n)] + (['--approved'] if approved else [])
                 with open(os.path.join(OUT, f'pr{n}.run.log'), 'w', encoding='utf-8', newline='\n') as f:
-                    p = subprocess.Popen(args, cwd=ROOT, stdin=subprocess.DEVNULL, stdout=f, stderr=subprocess.STDOUT)
+                    # not `p`: that is the PR, which eligible() reads below (2026-12-02: the Popen in its place
+                    # raised TypeError after every contributor verify, so the pass never reached tend_landings)
+                    proc = subprocess.Popen(args, cwd=ROOT, stdin=subprocess.DEVNULL, stdout=f,
+                                            stderr=subprocess.STDOUT)
                     try:
-                        rc = p.wait(timeout=VERIFY_TIMEOUT)
+                        rc = proc.wait(timeout=VERIFY_TIMEOUT)
                     except subprocess.TimeoutExpired:
                         rc = None           # kill the whole tree (verify.py, its ssh), not just verify_pr.py
-                        subprocess.run(['taskkill', '/PID', str(p.pid), '/T', '/F'], capture_output=True)
-                        p.wait()
+                        subprocess.run(['taskkill', '/PID', str(proc.pid), '/T', '/F'], capture_output=True)
+                        proc.wait()
                 if rc is None:              # no vc6-verify result was posted, so the next pass runs it again
                     log(f'#{n}: verify_pr killed after {VERIFY_TIMEOUT // 60} min (.work/verify/pr{n}.run.log); '
                         f'retrying next pass')
