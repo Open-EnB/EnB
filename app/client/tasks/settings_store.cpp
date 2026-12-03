@@ -22,6 +22,8 @@ static SHELLEXECUTEINFOA Unknown_BE8A08;				// 0xBE8A08  // NAME 1: neutral (D10
 
 // 0xB072A0 (and 0xBA01B8, the copy the interface map points at): the client's own dispatch interface, in its type library
 static const GUID Unknown_B072A0 = { 0x12FE6B61, 0x2669, 0x4F9B, { 0xA8, 0x6C, 0xBD, 0xF0, 0x27, 0xB6, 0xC8, 0x22 } };	// NAME 1: neutral (D10)
+// 0xBA01B8: the same GUID in .data (not const: the client's interface map 0xB07380 points here, datacmp D201)
+static GUID Unknown_BA01B8 = { 0x12FE6B61, 0x2669, 0x4F9B, { 0xA8, 0x6C, 0xBD, 0xF0, 0x27, 0xB6, 0xC8, 0x22 } };	// NAME 1: neutral (D10)
 
 // @0x7CAB30
 inline BrowserInfoStruct::BrowserInfoStruct() :
@@ -119,7 +121,7 @@ static HRESULT WINAPI Delegate_Query_Interface(void *object, REFIID iid, void **
 
 // 0xB07380: the interface map (ATL's BEGIN_COM_MAP: the interface itself, IDispatch from the +0x08 object)
 static const _ATL_INTMAP_ENTRY Interface_Map[] = {		// NAME 3 agree qwen+sonnet; was Unknown_B07380: neutral (D10)
-	{ &Unknown_B072A0, 0, _ATL_SIMPLEMAPENTRY },
+	{ &Unknown_BA01B8, 0, _ATL_SIMPLEMAPENTRY },
 	{ &IID_IDispatch, 8, Delegate_Query_Interface },
 	{ NULL, 0, NULL }
 };

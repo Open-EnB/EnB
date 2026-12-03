@@ -7,7 +7,7 @@ Where a data symbol sits in the client:
   1. an exact function (objmatch) whose relocation reaches the symbol: the client's dword at that
      spot minus the object's addend;
   2. else the symbol's bytes (relocations masked) found once in the client's .data / .rdata;
-  3. else, for a plain `_Unknown_XXXXXX` name, the address in the name (not for names that embed a
+  3. else, for a plain `_Unknown_XXXXXX` name (or a C++ global `?Unknown_XXXXXX@@3`), the address in the name (not for names that embed a
      function address, such as `HORIZON_SCALE_*` or a `first@` static local).
 Each symbol is sized from the next symbol of its section; the last one of a section ends at its
 last non-zero byte (the rest is section padding). A relocated pointer compares by target: the string
@@ -34,7 +34,8 @@ from clientimage import ClientImage, DEFAULT_CLIENT  # noqa: E402
 
 APP_REGION = (0x401000, 0x8C1B50)   # tools/vc6/importer.py APP_LIBS['app']['region']
 EH_PREFIXES = ('__ehfuncinfo', '__unwind', '__catch', '__tryblock', '__ip2', '__cppx', '__ehhandler')
-PLAIN_UNKNOWN = re.compile(r'^_Unknown_([0-9A-F]{6})$')
+# `_Unknown_XXXXXX` (C) or `?Unknown_XXXXXX@@3...` (a C++ global, such as gadget.obj's const ints)
+PLAIN_UNKNOWN = re.compile(r'^(?:_Unknown_([0-9A-F]{6})|\?Unknown_([0-9A-F]{6})@@3.*)$')
 MIN_FIXED = 6   # fewer fixed bytes than this: too weak to search
 
 
@@ -234,7 +235,7 @@ def run(img, objs, results):
                 else:
                     m = PLAIN_UNKNOWN.match(s['name'])
                     if m:
-                        row['client'], row['how'] = int(m.group(1), 16), 'name'
+                        row['client'], row['how'] = int(m.group(1) or m.group(2), 16), 'name'
             if row['client'] is not None:
                 diffs, masked = au.compare(f, o, sec, lo, hi, row['client'])
                 row.update(diffs=diffs, masked=masked, status='mismatch' if diffs else 'match')
