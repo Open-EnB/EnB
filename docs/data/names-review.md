@@ -9,8 +9,8 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 |---|---|---|---|
 | 5 | the client names it (a string, RTTI, an assert, `__FILE__`, the thunk order) | 1554 | 658 |
 | 4 | unused | 0 | 0 |
-| 3 | two models agree, and the name follows the conventions | 6329 | 0 |
-| 2 | one namer's description of what it is or does | 6615 | 3223 |
+| 3 | two models agree, and the name follows the conventions | 6328 | 0 |
+| 2 | one namer's description of what it is or does | 6623 | 3221 |
 | 1 | does not describe: a placeholder, a filler name (untagged declarations score 1 too: declcensus.py) | 18762 | 5237 |
 
 ## For review (score 3 and below)
@@ -19771,6 +19771,9 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `y` | `app/client/fontsys.cpp:250` | builder: the half height |
 | 2 | `Step_Colour` | `app/client/fontsys.cpp:404` | one colour channel a step of 1 toward the target; inline only (Update_Text 0x6D64C0's unrolled per-channel code) |
 | 2 | `Pass_Vertex_Color` | `app/client/fontsys.cpp:411` | inline only: Update_Text's pass colour, one Set_Vertex_Color per layer (the client inlines Switch_To_Multi_Vertex_Color at both sites 0x6D6D55 / 0x6D6E24 and calls Convert_Color_Clamp) |
+| 2 | `text` | `app/client/fontsys.cpp:415` | builder: parameter of Append_Ellipsis |
+| 2 | `on` | `app/client/fontsys.cpp:415` | builder: parameter of Append_Ellipsis |
+| 2 | `size2` | `app/client/fontsys.cpp:679` | builder: the underline cell's size |
 | 2 | `Is_Printed` | `app/client/fontsys.h:36` | what it tests |
 | 2 | `Size` | `app/client/fontsys.h:39` | what the constructor gives the texture |
 | 2 | `Text` | `app/client/fontsys.h:40` | what it holds |
@@ -20101,6 +20104,8 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `Get_Icon_Scale` | `app/client/gutter_radar.h:41` | its options |
 | 2 | `Position` | `app/client/gutter_radar.h:47` | what it holds |
 | 2 | `Size` | `app/client/gutter_radar.h:48` | what it holds |
+| 2 | `Has_Graph` | `app/client/html/htmlview.cpp:201` | builder: true when str has a printable character (isgraph) |
+| 2 | `str` | `app/client/html/htmlview.cpp:201` | builder: parameter of Has_Graph |
 | 2 | `Data` | `app/client/html/htmlview.h:13` | Add_Data appends to it and keeps it NUL-terminated |
 | 2 | `Name` | `app/client/html/htmlview.h:14` | 0x770860 compares it with its first argument |
 | 2 | `Clear` | `app/client/html/htmlview.h:24` | Links and Blocks emptied (the blocks deleted) |
@@ -20156,6 +20161,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `Advance_X` | `app/client/html/unknown_htmlblock.h:28` | CursorX += width |
 | 2 | `Advance_Y` | `app/client/html/unknown_htmlblock.h:29` | ends the cursor's line (alignment, baseline) and moves down |
 | 2 | `Add_Child` | `app/client/html/unknown_htmlblock.h:30` | Children.addTail, child->Parent = this |
+| 2 | `x` | `app/client/html/unknown_htmlblock.h:41` | builder: parameter of Set_Line_Start_X |
 | 2 | `Get_Abs_X` | `app/client/html/unknown_htmlblock.h:42` | AbsX plus the parents' |
 | 2 | `Get_Abs_Y` | `app/client/html/unknown_htmlblock.h:43` | AbsY plus the parents' |
 | 2 | `Set_X` | `app/client/html/unknown_htmlblock.h:44` | moves the children's AbsX by the difference |
@@ -22669,8 +22675,10 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `Process_Input` | `app/client/unknown_6b2460.h:26` | d24: InterfaceClass's / override of the NAME 5 virtual |
 | 2 | `Pass` | `app/client/unknown_6bb7e0.h:20` | what it holds |
 | 2 | `Random_Letter` | `app/client/unknown_6ca0c0.cpp:28` | random ASCII alphanumeric for FONT_EFFECT_RANDLETTER (0x6CA070) |
-| 2 | `Add_Dots` | `app/client/unknown_6ca0c0.cpp:48` | Update_Text's "..." layer (fontsys.cpp): the client calls the += copy's Get_Length out of line here too (0x6CAC4E, as 0x6D676E); the dead read is the layer's budget (D272) |
-| 2 | `Copy_Text` | `app/client/unknown_6ca0c0.cpp:49` | what it does; an inline layer, the client calls the copy's Get_Length out of line (0x6CC2AC) |
+| 2 | `Append_Dots` | `app/client/unknown_6ca0c0.cpp:48` | builder: Update_Text's "..." layer (fontsys.cpp): the client calls the += copy's Get_Length out of line here too (0x6CAC4E, as 0x6D676E) |
+| 2 | `text` | `app/client/unknown_6ca0c0.cpp:48` | builder: parameter of Append_Dots |
+| 2 | `on` | `app/client/unknown_6ca0c0.cpp:48` | builder: parameter of Append_Dots |
+| 2 | `text` | `app/client/unknown_6ca0c0.cpp:651` | builder |
 | 2 | `EffectInfoStruct::EffectType` | `app/client/unknown_6ca0c0.h:7` | the client's ini words |
 | 2 | `EffectInfoStruct::Direction` | `app/client/unknown_6ca0c0.h:33` | the client's ini words |
 | 2 | `font` | `app/client/unknown_6cce60.cpp:67` | builder |
@@ -26250,7 +26258,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 3 | `SoundClick` | `app/client/fontstring.h:87` | agree qwen+sonnet: the ini keys |
 | 3 | `Scale` | `app/client/fontsys.cpp:64` | agree qwen+sonnet: neutral (D10): FontSys +0x2B4..+0x2CC (Width..Scale) as the sub-object 0x6D5170 initialises through its own pointer (edi = this + 0x2B4: the resolution call's four arguments and the three stores after it); provisional view until fontsys.h holds it |
 | 3 | `Apply_Shader` | `app/client/fontsys.cpp:413` | agree qwen+sonnet: inline only (Update_Text) |
-| 3 | `Append_Ellipsis` | `app/client/fontsys.cpp:415` | agree qwen+sonnet; was Append_Dots: inline only: Update_Text's "..." (the client calls the += copy's Get_Length and Store_Length, 0x6D676E / 0x6D679B); the dead read is the layer's budget (D272) |
+| 3 | `Append_Ellipsis` | `app/client/fontsys.cpp:415` | agree qwen+sonnet; was Append_Dots: inline only: Update_Text's "..." (the client calls the += copy's Get_Length and Store_Length, 0x6D676E / 0x6D679B) |
 | 3 | `Color` | `app/client/fontsys.h:27` | agree qwen+sonnet: what 0x6D1010 stores |
 | 3 | `Texture` | `app/client/fontsys.h:42` | agree qwen+sonnet: what it holds |
 | 3 | `Count` | `app/client/fontsys.h:44` | agree qwen+sonnet: what 0x6D8B90 / 0x6D8C50 do with it |
@@ -26726,12 +26734,12 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 3 | `Get_Y` | `app/client/html/unknown_htmlblock.h:33` | agree qwen+sonnet: inline |
 | 3 | `Get_Width` | `app/client/html/unknown_htmlblock.h:34` | agree qwen+sonnet: inline |
 | 3 | `Get_Height` | `app/client/html/unknown_htmlblock.h:35` | agree qwen+sonnet: inline |
-| 3 | `Get_HPadding` | `app/client/html/unknown_htmlblock.h:36` | agree qwen+sonnet: inline; their cost in Parse's inline budget (0x7710D0) gives the client's out-of-line copies |
-| 3 | `Get_Line_Start_X` | `app/client/html/unknown_htmlblock.h:37` | agree qwen+sonnet: inline; their cost in Parse's inline budget (0x7710D0) gives the client's out-of-line copies |
-| 3 | `Get_Cursor_X` | `app/client/html/unknown_htmlblock.h:38` | agree qwen+sonnet: inline; their cost in Parse's inline budget (0x7710D0) gives the client's out-of-line copies |
-| 3 | `Get_Cursor_Y` | `app/client/html/unknown_htmlblock.h:39` | agree qwen+sonnet: inline; their cost in Parse's inline budget (0x7710D0) gives the client's out-of-line copies |
-| 3 | `New_Line` | `app/client/html/unknown_htmlblock.h:40` | agree qwen+sonnet: inline; their cost in Parse's inline budget (0x7710D0) gives the client's out-of-line copies |
-| 3 | `Set_Line_Start_X` | `app/client/html/unknown_htmlblock.h:41` | agree qwen+sonnet: inline; their cost in Parse's inline budget (0x7710D0) gives the client's out-of-line copies |
+| 3 | `Get_HPadding` | `app/client/html/unknown_htmlblock.h:36` | agree qwen+sonnet: inline; Parse's cursor accessors (the members read directly lose 0x778CF0) |
+| 3 | `Get_Line_Start_X` | `app/client/html/unknown_htmlblock.h:37` | agree qwen+sonnet: inline; Parse's cursor accessors (the members read directly lose 0x778CF0) |
+| 3 | `Get_Cursor_X` | `app/client/html/unknown_htmlblock.h:38` | agree qwen+sonnet: inline; Parse's cursor accessors (the members read directly lose 0x778CF0) |
+| 3 | `Get_Cursor_Y` | `app/client/html/unknown_htmlblock.h:39` | agree qwen+sonnet: inline; Parse's cursor accessors (the members read directly lose 0x778CF0) |
+| 3 | `New_Line` | `app/client/html/unknown_htmlblock.h:40` | agree qwen+sonnet: inline; Parse's cursor accessors (the members read directly lose 0x778CF0) |
+| 3 | `Set_Line_Start_X` | `app/client/html/unknown_htmlblock.h:41` | agree qwen+sonnet: inline; Parse's cursor accessors (the members read directly lose 0x778CF0) |
 | 3 | `Get_Item_Attribute` | `app/client/html/unknown_htmlblock.h:50` | agree qwen+sonnet; was Find_Style: the item's value, else the block's (inline: Get_Font_Height pushes the key before choosing the stack) |
 | 3 | `HPadding` | `app/client/html/unknown_htmlblock.h:63` | agree qwen+sonnet: 'Horizontal_Padding' |
 | 3 | `VPadding` | `app/client/html/unknown_htmlblock.h:64` | agree qwen+sonnet: 'Vertical_Padding' |
@@ -29673,7 +29681,6 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 3 | `Add_Pass` | `app/client/unknown_6bb7e0.h:30` | agree qwen+sonnet; was Unknown_6BB8E0: what Unknown_18 passes |
 | 3 | `Remove_Pass` | `app/client/unknown_6bb7e0.h:31` | agree qwen+sonnet; was Unknown_6BBA20: what Unknown_20 passes |
 | 3 | `PassList` | `app/client/unknown_6bb7e0.h:33` | agree qwen+sonnet; was Passes: what it holds |
-| 3 | `Set_Complete` | `app/client/unknown_6ca0c0.cpp:50` | agree qwen+sonnet: Is_Complete's setter (0x67EEE0 reads +0x404); an inline layer, as the client spends inline budget here |
 | 3 | `Add_Dots` | `app/client/unknown_6cce60.cpp:32` | agree qwen+sonnet: what it does; the one-line layer spends the budget so the client's += calls Get_Length and Store_Length out of line (0x6CCFDC / 0x6CD009) |
 | 3 | `Print_Text` | `app/client/unknown_6cce60.cpp:264` | agree qwen+sonnet: what it does |
 | 3 | `Set_Opaque_Color` | `app/client/unknown_6cce60.cpp:272` | agree qwen+sonnet: what it does; the colour and its alpha through one pointer (the client schedules the alpha store above the three fstp: one base, no alias) |
