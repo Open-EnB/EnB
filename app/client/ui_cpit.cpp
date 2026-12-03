@@ -1258,7 +1258,7 @@ template<class C> inline C *Unknown_Find_Valid_Field(DeltaContainer *root, const
 	return((t && t->Is_Valid()) ? t : NULL);
 
 }
-template<class C> inline C *Unknown_Find_Valid(DeltaContainer *root, const char *name)	// NAME 1: neutral (D10), as ui_attrb.cpp's
+template<class C> inline C *Unknown_Find_Valid(DeltaContainer *root, const char *name)	// device (D302): inline-layer, holds 0x5821C0  // NAME 1: neutral (D10), as ui_attrb.cpp's
 {
 	return(Unknown_Find_Valid_Field<C>(root, name));
 }
@@ -1269,7 +1269,7 @@ template<class C> inline C *Unknown_Find_Changed_Field(DeltaContainer *root, con
 	return((t && t->Is_Changed()) ? t : NULL);
 
 }
-template<class C> inline C *Unknown_Find_Changed(DeltaContainer *root, const char *name)	// NAME 1: neutral (D10), as ui_attrb.cpp's
+template<class C> inline C *Unknown_Find_Changed(DeltaContainer *root, const char *name)	// device (D302): inline-layer, holds 0x5821C0  // NAME 1: neutral (D10), as ui_attrb.cpp's
 {
 	return(Unknown_Find_Changed_Field<C>(root, name));
 }
@@ -1280,7 +1280,7 @@ void CockpitInterface::Update_Avatar_State(ClientObjectClass *avatar)
 {
 	DeltaContainer *aux = (DeltaContainer *)avatar->AuxData;
 	{
-		DeltaTemplateClass<float> *max_speed = Unknown_Find_Changed_Field<DeltaTemplateClass<float> >(aux, "MaxSpeed");	// one layer: 0x585090 numbers T<float> before T<int> (Cast<float> instantiated a layer above int's)
+		DeltaTemplateClass<float> *max_speed = Unknown_Find_Changed_Field_By_Name<DeltaTemplateClass<float> >(aux, "MaxSpeed");	// one layer: 0x585090 numbers T<float> before T<int> (Cast<float> instantiated a layer above int's)  // NAME 2 builder
 		DeltaTemplateClass<bool> *lock_speed = Unknown_Find_Changed<DeltaTemplateClass<bool> >(aux, "LockSpeed");
 		if (max_speed || lock_speed) {
 			if (max_speed && !lock_speed) {
@@ -1362,7 +1362,7 @@ void CockpitInterface::Update_Avatar_State(ClientObjectClass *avatar)
 						} else {
 							WarpButton->Enable(0);
 							Unknown_5845A0();
-							DeltaTemplateClass<int> *warp = Unknown_Find_Valid_Field<DeltaTemplateClass<int> >(aux, "WarpAvailable");	// NAME 2 builder: the WarpAvailable field (set)
+							DeltaTemplateClass<int> *warp = Unknown_Find_Set_Field<DeltaTemplateClass<int> >(aux, "WarpAvailable");	// NAME 2 builder: the WarpAvailable field (set)
 							if (warp && warp->Value == 1) {
 								GadgetClass::Set_Tooltip(WarpButton, "UI_CPIT", "NO_WARP");
 							} else {
@@ -1448,7 +1448,7 @@ void CockpitInterface::Update_Avatar_State(ClientObjectClass *avatar)
 		}
 	}
 	if (Unknown144 == 1 || Unknown144 == 3) {
-		DeltaTemplateClass<float> *t = Unknown_Find_Valid_Field<DeltaTemplateClass<float> >(aux, "MaxSpeed");
+		DeltaTemplateClass<float> *t = Unknown_Find_Set_Field<DeltaTemplateClass<float> >(aux, "MaxSpeed");	// NAME 1 neutral [t 1]: the MaxSpeed field, a filler
 		if (!t) return;
 		if (t->Value * 0.99f < speed) {
 			if (ThrottleButton->Unknown80 == 0) ThrottleButton->Unknown_674120(1);
@@ -1456,7 +1456,7 @@ void CockpitInterface::Update_Avatar_State(ClientObjectClass *avatar)
 			return;
 		}
 	} else if (Unknown144 == 2 || Unknown144 == 4) {
-		DeltaTemplateClass<float> *t = Unknown_Find_Valid_Field<DeltaTemplateClass<float> >(aux, "MinSpeed");
+		DeltaTemplateClass<float> *t = Unknown_Find_Set_Field<DeltaTemplateClass<float> >(aux, "MinSpeed");	// NAME 1 neutral [t 1]: the MinSpeed field, a filler
 		if (!t) return;
 		if (t->Value * 0.99f > speed) {
 			if (ReverseButton->Unknown80 == 0) ReverseButton->Unknown_674120(1);
@@ -1728,10 +1728,10 @@ void CockpitInterface::Unknown_583510()
 	Unknown0C0->Clear_Button_Flags();
 	Unknown0C4->Clear_Button_Flags();
 }
-template<class C> inline C *Unknown_Find_Changed_Field(char *const &root, const char *name) { AuxDataName n(name); C *t = Unknown_Find_Field<C>((DeltaContainer *)root, n); if (t && t->Is_Changed()) return(t); return(NULL); }	// NAME 1 neutral [n 1, t 1]: neutral (D10); the root by reference: 0x583790 reads it after the AuxDataName
-template<class C> inline C *Unknown_Find_Changed(char *const &root, const char *name) { return(Unknown_Find_Changed_Field<C>(root, name)); }	// NAME 1: neutral (D10)
+
+
 // 0x583790: the throttle (+0xB8) and reverse (+0xBC) buttons
-// The IsAutoFollowing find through two inline layers, the root by reference: its Cast out of line as the client's (0x584FF0)
+// The IsAutoFollowing find through auxdata.h's changed find (the name a temporary): its Cast out of line as the client's (0x584FF0)
 void CockpitInterface::Update_Throttle_Buttons()
 {
 	if (!ThrottleButton->Is_Enabled() && !ReverseButton->Is_Enabled()) return;
@@ -1740,7 +1740,7 @@ void CockpitInterface::Update_Throttle_Buttons()
 	ClientObjectClass *avatar = sclient->Get_Avatar();	// NAME 3 agree qwen+sonnet
 	if (!avatar) return;
 	if (!avatar->AuxData) return;
-	DeltaTemplateClass<bool> *t = Unknown_Find_Changed<DeltaTemplateClass<bool> >(avatar->AuxData, "IsAutoFollowing");
+	DeltaTemplateClass<bool> *t = Unknown_Find_Changed_Field_By_Name<DeltaTemplateClass<bool> >((DeltaContainer *)avatar->AuxData, "IsAutoFollowing");	// NAME 1 neutral [t 1]: the IsAutoFollowing field, a filler
 	if (t) {
 		ThrottleButton->Unknown_671740(false, 0);
 		ReverseButton->Unknown_671740(false, 0);

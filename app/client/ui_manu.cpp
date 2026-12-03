@@ -474,7 +474,7 @@ void UIManuClass::Unknown_54()
 	}
 	Initialize();
 }
-template<class C> C *Unknown_Find_Changed(DeltaContainer *root, const AuxDataName &name) { C *t = Unknown_Find_Field<C>(root, name); if (t && t->Is_Changed()) return(t); return(NULL); }	// NAME 1 neutral [Unknown_Find_Changed 1, t 1]: neutral (D10); existing ui_refinery.cpp predicate
+
 // NOT EXACT: inline budget (0x5B3640's two dead finds are called out of line in its inlined copy here; without them only registers differ) (0x5B1230)
 void UIManuClass::Unknown_60()
 {
@@ -490,7 +490,7 @@ void UIManuClass::Unknown_60()
 		bool done = false;
 		if (Unknown0BA4 == 1) {
 			AuxDataName name("ManufactureComponents");
-			UIManuComponentsClass *components = Unknown_Find_Changed<UIManuComponentsClass>((DeltaContainer *)TargetAuxData, name);
+			UIManuComponentsClass *components = Unknown_Find_Changed_Field_By_Name<UIManuComponentsClass>((DeltaContainer *)TargetAuxData, name);	// NAME 2 builder
 			if (components) {
 				Unknown0BA4 = 0;
 				done = true;

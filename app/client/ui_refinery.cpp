@@ -232,12 +232,12 @@ void UIRefineryClass::Deactivate()
 
 // (the set-field find: auxdata.h's Unknown_Find_Set_Field; BD1, was this file's copy Unknown_Find_Valid)
 template<class C> inline C *Unknown_Manu_Raw_Field(DeltaContainer *const &root, const char *name) { AuxDataName n(name); DeltaContainer *r = root; return(Unknown_Find_Field<C>(r, n)); }	// device (D302): inline-helper, holds 0x5ECEF0 0x5B7130 0x5EDCC0 (Unknown_Find_Field over a temporary or a named AuxDataName, or auxdata.h's Unknown_Find_Set_Field, do not stand for it, D10)  // NAME 1 neutral [root 2, name 2, n 1, r 1]: as ui_manu.cpp's; root the aux data root, name the field's name; n / r the name's and the root's copies (the budget shape)
-template<class C> C *Unknown_Find_Changed(DeltaContainer *root, const AuxDataName &name) { C *t = Unknown_Find_Field<C>(root, name); if (t && t->Is_Changed()) return(t); return(NULL); }	// NAME 1 neutral [t 1]: neutral (D10): 0x5EEBA0 (out of line after 0x5EDFD0)
+
 
 // @0x5EC6D0
 void UIRefineryClass::Unknown_60()
 {
-	Unknown_Find_Field<DeltaTemplateClass<int> >(NULL, *(AuxDataName *)this); Unknown_Find_Field<DeltaTemplateClass<int> >(NULL, *(AuxDataName *)this); Unknown_Find_Field<DeltaTemplateClass<int> >(NULL, *(AuxDataName *)this); Unknown_Find_Field<DeltaTemplateClass<int> >(NULL, *(AuxDataName *)this); Unknown_Find_Field<DeltaTemplateClass<int> >(NULL, *(AuxDataName *)this);	// device (D302): dead-find x5, holds 0x5EC6D0 0x5B7210 0x5468D0 (the two finds through Unknown_Find_Changed 0x5EEBA0 / Unknown_Find_Set_Field do not stand for them, D10); not the client's (D130): dead finds spending the inline budget the client spent (both Casts out of line, 0x5B7210 / 0x5468D0; 4 are not enough)
+	Unknown_Find_Field<DeltaTemplateClass<int> >(NULL, *(AuxDataName *)this); Unknown_Find_Field<DeltaTemplateClass<int> >(NULL, *(AuxDataName *)this); Unknown_Find_Field<DeltaTemplateClass<int> >(NULL, *(AuxDataName *)this); Unknown_Find_Field<DeltaTemplateClass<int> >(NULL, *(AuxDataName *)this); Unknown_Find_Field<DeltaTemplateClass<int> >(NULL, *(AuxDataName *)this);	// device (D302): dead-find x5, holds 0x5EC6D0 0x5B7210 0x5468D0 (the two finds through Unknown_Find_Changed_Field_By_Name 0x5EEBA0 / Unknown_Find_Set_Field do not stand for them, D10); not the client's (D130): dead finds spending the inline budget the client spent (both Casts out of line, 0x5B7210 / 0x5468D0; 4 are not enough)
 	Unknown_5EDFD0();
 	if (Unknown0AF4 != 0.0f) {
 		Unknown0AF4 -= (float)(__int64)(WW3D::Get_Frame_Time()) * 0.001f;
@@ -637,7 +637,7 @@ static std::string Get_Target_Item_Name(DeltaContainer *auxdata, ClientClass *cl
 
 void UIRefineryClass::Unknown_5EDFD0()
 {
-	DeltaTemplateClass<UnknownB01394Enum> *validity = Unknown_Find_Changed<DeltaTemplateClass<UnknownB01394Enum> >(TargetAuxData, "Validity");
+	DeltaTemplateClass<UnknownB01394Enum> *validity = Unknown_Find_Changed_Field_By_Name<DeltaTemplateClass<UnknownB01394Enum> >(TargetAuxData, "Validity");	// NAME 2 builder
 	if (validity) {
 		int value; std::string reason = Unknown_5EE7F0(value = validity->Value);
 		if (reason.length()) {
@@ -652,18 +652,18 @@ void UIRefineryClass::Unknown_5EDFD0()
 	}
 
 	MoneyType credits;	// NAME 2 builder
-	DeltaContainer *root = (DeltaContainer *)Client->As_Space_Client()->AuxData; DeltaTemplateClass<MoneyType> *money = Unknown_Find_Changed<DeltaTemplateClass<MoneyType> >(root, "Money");	// NAME 2 builder [money 2]
+	DeltaContainer *root = (DeltaContainer *)Client->As_Space_Client()->AuxData; DeltaTemplateClass<MoneyType> *money = Unknown_Find_Changed_Field_By_Name<DeltaTemplateClass<MoneyType> >(root, "Money");	// NAME 2 builder [money 2]
 	if (money) {
 		credits = money->Value;
 		Set_Text(0, true, credits.Amount_As_Text(false).c_str());
 	}
 	MoneyType cost;	// NAME 2 builder
-	DeltaTemplateClass<MoneyType> *negotiated = Unknown_Find_Changed<DeltaTemplateClass<MoneyType> >(TargetAuxData, "NegotiatedCost");	// NAME 2 builder
+	DeltaTemplateClass<MoneyType> *negotiated = Unknown_Find_Changed_Field_By_Name<DeltaTemplateClass<MoneyType> >(TargetAuxData, "NegotiatedCost");	// NAME 2 builder
 	if (negotiated) {
 		cost = negotiated->Value;
 		Set_Text(3, true, cost.Amount_As_Text(false).c_str());
 	}
-	UIManuListClass *list = Unknown_Find_Changed<UIManuListClass>(TargetAuxData, "KnownFormula");
+	UIManuListClass *list = Unknown_Find_Changed_Field_By_Name<UIManuListClass>(TargetAuxData, "KnownFormula");	// NAME 2 builder
 	if (list) {
 		Unknown_5EDA10(list);
 		Unknown_5ECE20();

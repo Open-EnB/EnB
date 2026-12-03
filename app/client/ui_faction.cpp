@@ -220,11 +220,11 @@ bool FactionInterface::Process_Input(int key)
 #include "..\shared\auxdata\auxdata.h"
 #include "aux_player.h"				// (after auxdata.h, as ui_buff.cpp)
 
-// A field under root that is set (+0x70), else NULL (auxdata.h's Unknown_Find_Set_Field); and one changed since (+0x70 above 1): as co_player_relationship.cpp's wrapper
+// A field under root that is set (+0x70), else NULL (auxdata.h's Unknown_Find_Set_Field); and one changed since (+0x70 above 1): auxdata.h's Unknown_Find_Changed_Field_By_Name
 
 
-template<class C> inline C *Unknown_Find_Changed_Field(DeltaContainer *root, const AuxDataName &name)	// NAME 1: neutral (D10)
-{ C *t = Unknown_Find_Field<C>(root, name); return((t && t->Is_Changed()) ? t : NULL); }	// NAME 2 builder [t 1]
+
+
 
 // 0x58DC20
 // NOT EXACT: masked 154 (50 with two dead Faction.Children.size() at the end, removed under D302; attempts.py 0x58DC20); register (the client keeps the reputation in esi and its frame slot after the order's, +0x28; this keeps it in ebx, at +0x14; the rest is the client's, including the tail call made a jump)
@@ -241,7 +241,7 @@ void FactionInterface::Unknown_58DC20(bool arg)
 	if (arg) {
 		reputation = Unknown_Find_Set_Field<DeltaReputationClass>((DeltaContainer *)aux_data, "Reputation");
 	} else {
-		reputation = Unknown_Find_Changed_Field<DeltaReputationClass>((DeltaContainer *)aux_data, "Reputation");
+		reputation = Unknown_Find_Changed_Field_By_Name<DeltaReputationClass>((DeltaContainer *)aux_data, "Reputation");
 	}
 	if (!reputation) return;
 
