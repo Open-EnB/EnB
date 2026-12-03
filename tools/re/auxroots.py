@@ -93,6 +93,27 @@ INLINE_SEND = {'Hull': 0x7518A0}
 # Player's destructor 0x7551D0 / RPGInfo's 0x753C60 are exact only when the enum instances' destructors
 # (0x753C20 / 0x753C40, from RPGInfo's constructor) come before them. Placement interim (D137, SC1).
 SEND_HEADER_ROOTS = {'Player': 0x7518A0}
+# Player's tree in post-order, each compound's out-of-line children before it (Gen.compound appends a compound's
+# constructor after its members'): the client's sclient emits Player 0x752510, RPGInfo 0x752E60, Skill 0x753520 with
+# its ??_G / ~, SkillAbility 0x7538B0 with its ??_G / ~, then RPGInfo's ??_G 0x753BF0 / ~ 0x753C60, and GroupInfo
+# 0x7548D0, GroupMember 0x754DB0 with its ??_G 0x754F60 / ~, then GroupInfo's ??_G 0x755040: an implicit ??_G / ~ is
+# defined at its class's constructor (the note at INCLASS_ROOT_DTOR), so RPGInfo's and GroupInfo's constructors are
+# defined after their children's (PH4, run 2026-12-03-night; in address order ours emitted RPGInfo's and GroupInfo's
+# ??_G / ~ right after their constructors).
+SEND_POST_ORDER = True
+# In-class constructors the player's objects (AUX_CTORS_PLAYER: aux_roots_send.h's includers) define out of their class,
+# in Player's post-order, before the given line of aux_roots_send.h: the client's sclient emits Reputation's ??_G 0x7547C0
+# / ~ 0x7547F0 after Mission's ~ 0x754630 and before GroupInfo 0x7548D0 (its constructor is inlined into Player
+# 0x752510), so its vtable is first needed between Mission's constructor and the group's; in its class (aux_roots_player.h,
+# parsed before every send constructor) ours emitted them right after Player's constructor (PH4, run 2026-12-03-night).
+# The other objects of the family (aux_faction.h: ui_scan) keep the in-class constructor.
+#   Hull's constructor (inlined into SpaceClientClass 0x7518A0) likewise: the client emits ShipInv's out-of-line
+# constructor 0x751BE0 and InvSlotStruct's copy constructor 0x752170 before Hull's ??_G 0x7521A0, so Hull's constructor
+# follows ShipInv's out-of-class one (aux_roots.h, MEMBER_OOC); in its class (aux_roots_hull.h, which sclient.cpp parses
+# before aux_roots.h) ours emitted Hull's ??_G / ~ first.
+# (header, class, anchor line of aux_roots_send.h, after it)
+SEND_OOC = [('aux_roots_hull.h', 'DeltaHullClass', '#include "aux_roots_hull.h"', True),
+            ('aux_roots_player.h', 'DeltaReputationClass', '#include "aux_group_ctors.h"', False)]
 # The factory's roots' constructors are inline functions in the header (the rest: SEND_ROOTS, in
 # aux_roots.cpp): the client's out-of-line copies follow the factory 0x6F6000, their first caller
 # (Ship 0x6F66E0 right after it), and the factory is exact only so (with 1.0f in ARRAY_VALUES).
@@ -1521,6 +1542,50 @@ def place_inclass_roots(h):
     return '\n'.join(new)
 
 
+def send_out_of_class(header, send, cls, anchor, after):
+    """(header, send) with cls's gated in-class constructor (family_gate's form) kept in its header for the objects
+    without AUX_CTORS_PLAYER and defined out of its class, inline, in aux_roots_send.h before (after) the line anchor for
+    the rest (SEND_OOC)."""
+    nl, tab = chr(10), chr(9)
+    L = header.split(nl)
+    i = next(k for k, x in enumerate(L) if x.startswith(f'{tab}{cls}(') and x.endswith(') :'))
+    gate = L[i - 1]
+    assert gate.startswith('#if defined(AUX_'), gate
+    cond = gate[len('#if '):]
+    if ' || ' in cond:
+        cond = f'({cond})'
+    j = L.index(tab + '}', i)
+    assert L[j + 1] == '#else' and L[j + 3] == '#endif', L[j + 1:j + 4]
+    body = [x[1:] for x in L[i + 1:j + 1]]
+    L[i - 1] = f'#if {cond} && !defined(AUX_CTORS_PLAYER)'
+    text = nl.join([f'#if {cond} && defined(AUX_CTORS_PLAYER)',
+                    f"// {cls}'s constructor, out of its class for the player's objects (auxroots.py SEND_OOC)",
+                    'inline', f'{cls}::{L[i][1:]}'] + body + ['#endif', ''])
+    assert send.count(anchor) == 1, anchor
+    send = send.replace(anchor, anchor + nl + nl + text.rstrip(nl)) if after else send.replace(anchor, text + nl + anchor)
+    return nl.join(L), send
+
+
+def tag_send_definitions(files):
+    """aux_roots_send.h with each out-of-class constructor definition line tagged with its class's grade (the `// NAME`
+    line above the class in the generated files) and its parameter's (declcensus.py: SEND_POST_ORDER / SEND_OOC move
+    these lines)."""
+    nl, tab = chr(10), chr(9)
+    every = nl.join(files.values())
+    out = []
+    for line in files['aux_roots_send.h'].split(nl):
+        m = re.match(r'^(\w+)::(\w+)\(([^)]*)\) :$', line)
+        if m and m.group(1) == m.group(2) and 'NAME' not in line:
+            c = re.search(r'^// NAME ([1-5])(?: ([a-z0-9]+))?[^\n]*\nclass ' + m.group(1) + r'\b', every, re.M)
+            if c:
+                param = m.group(3).split(' ')[-1].lstrip('*') if m.group(3) else ''
+                plist = f' [{param} {1 if param == "unknown" else 2}]' if param else ''
+                line += (f'{tab}// NAME {c.group(1)}{" " + c.group(2) if c.group(2) else ""}{plist}: '
+                         "the class's (its declaration's tag)")
+        out.append(line)
+    files['aux_roots_send.h'] = nl.join(out)
+
+
 def generate(doc, out_dir):
     g = Gen(doc)
     ctors = []
@@ -1543,8 +1608,10 @@ def generate(doc, out_dir):
         nested_before = len(g.nested)
         g.compound(r, rname, root=rname)
         if rname in SEND_HEADER_ROOTS:
-            # the nested constructors first (address order), the root's last (the note at SEND_HEADER_ROOTS)
-            send_defs += sorted(g.nested[nested_before:], key=lambda x: x[0])
+            # the nested constructors first, the root's last (the note at SEND_HEADER_ROOTS): each compound's
+            # children before it (SEND_POST_ORDER), else address order
+            nested = g.nested[nested_before:]
+            send_defs += nested if SEND_POST_ORDER else sorted(nested, key=lambda x: x[0])
             del g.nested[nested_before:]
         if rname in INLINE_SEND:
             send_vts |= set(g.order) - before[0]
@@ -1662,11 +1729,16 @@ def generate(doc, out_dir):
     pad = PAD % ', '.join(f'{PAD_NAME}{i:02d}' for i in range(SYMBOL_PAD)) if SYMBOL_PAD else ''
     os.makedirs(out_dir, exist_ok=True)
     write_co(out_dir, retail_names(body), pad)
-    for name, text in (('aux_roots.h', h), ('aux_roots_send.h', send), ('aux_roots_group.h', group),
-                       ('aux_group_ctors.h', group_ctors), ('aux_formation.h', formation_h), ('aux_roots_types.h', types_h),
-                       ('aux_roots_hull.h', hull_h)) + tuple(split_files):
+    files = dict((name, retail_names(text)) for name, text in (
+        ('aux_roots.h', h), ('aux_roots_send.h', send), ('aux_roots_group.h', group), ('aux_group_ctors.h', group_ctors),
+        ('aux_formation.h', formation_h), ('aux_roots_types.h', types_h), ('aux_roots_hull.h', hull_h)) + tuple(split_files))
+    for header, cls, anchor, after in SEND_OOC:
+        files[header], files['aux_roots_send.h'] = send_out_of_class(files[header], files['aux_roots_send.h'], cls,
+                                                                     anchor, after)
+    tag_send_definitions(files)
+    for name, text in files.items():
         with open(os.path.join(out_dir, name), 'w', newline='\n') as f:
-            f.write(retail_names(text))
+            f.write(text)
     if os.path.normcase(os.path.abspath(out_dir)) == os.path.normcase(OUT_DIR):
         for header, body in sorted(moved.items()):
             family_body(out_dir, header, retail_names(body))

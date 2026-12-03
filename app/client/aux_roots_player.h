@@ -95,7 +95,7 @@ public:
 class DeltaReputationClass : public DeltaContainer
 {
 public:
-#if defined(AUX_CTORS_FACTION)
+#if defined(AUX_CTORS_FACTION) && !defined(AUX_CTORS_PLAYER)
 	DeltaReputationClass(const char *name) :
 		DeltaContainer(name),
 		Faction("Faction", 32),

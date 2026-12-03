@@ -14,6 +14,23 @@
 #include "aux_roots_group.h"
 
 #if defined(AUX_CTORS_GROUP)
+// Player.GroupInfo.Members.N (0x754DB0)
+inline
+DeltaGroupMember::DeltaGroupMember(const char *name) :
+	DeltaContainer(name),
+	Name("Name", ""),
+	GameID("GameID"),
+	Formation("Formation"),
+	Position("Position", -1)
+{
+	Add(&Name);
+	Add(&GameID);
+	Add(&Formation);
+	Add(&Position);
+}
+#endif
+
+#if defined(AUX_CTORS_GROUP)
 // Player.GroupInfo (0x7548D0)
 inline
 DeltaGroupInfoClass::DeltaGroupInfoClass(const char *name) :
@@ -41,23 +58,6 @@ DeltaGroupInfoClass::DeltaGroupInfoClass(const char *name) :
 	Add(&Formation);
 	Add(&Position);
 	Add(&Members);
-}
-#endif
-
-#if defined(AUX_CTORS_GROUP)
-// Player.GroupInfo.Members.N (0x754DB0)
-inline
-DeltaGroupMember::DeltaGroupMember(const char *name) :
-	DeltaContainer(name),
-	Name("Name", ""),
-	GameID("GameID"),
-	Formation("Formation"),
-	Position("Position", -1)
-{
-	Add(&Name);
-	Add(&GameID);
-	Add(&Formation);
-	Add(&Position);
 }
 #endif
 
