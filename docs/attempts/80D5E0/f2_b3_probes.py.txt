@@ -1,0 +1,35 @@
+HYPOTHESIS = ('F2 0x80CE10 batch 3: the P5 scheduler works on pieces of 80 pre-stack-allocation instructions from the '
+              'block\'s label and hoists an integer instruction only inside its piece; ours has the piece boundary at '
+              'row 2\'s fadd, the client\'s is 2-4 instructions earlier: a temporary whose x87 stores are elided '
+              '(center through a temporary, the last Translate\'s argument through one more) adds them without code. '
+              'k1-k5: probes (integer stores before the last Translate)')
+FILE = 'app/client/ship_pip.cpp'
+SYMBOL = 'ShipPIPClass::Unknown_78'
+ADDRESS = 0x80CE10
+
+CEN = '\t\t\tVector3 center = inverse.Get_Translation();\n'
+T1 = '\t\t\tUnknown06C.Translate(center);\n'
+MUL = '\t\t\tMatrix3D::Multiply(Unknown06C, Build_Matrix3D(q), &Unknown06C);\n'
+T2 = '\t\t\tUnknown06C.Translate(-center);\n'
+CALL = '\t\t\tUnknown_90();\n'
+RET = '\t\t\treturn;\n'
+OLD = CEN + T1 + MUL + T2 + CALL + RET
+
+
+def f(cen=CEN, t1=T1, mul=MUL, t2=T2, pre=''):
+    return [(OLD, cen + t1 + mul + pre + t2 + CALL + RET)]
+
+
+STORES = ['PointerX = 5;', 'PointerY = 6;', 'Width = 7;', 'Height = 8;', 'Type = 9;']
+
+FORMS = {
+    'c1_assign': f(cen='\t\t\tVector3 center; center = inverse.Get_Translation();\n'),
+    'c2_ctor': f(cen='\t\t\tVector3 center(inverse.Get_Translation());\n'),
+    'c3_tempctor': f(cen='\t\t\tVector3 center = Vector3(inverse.Get_Translation());\n'),
+    'c6_t2copy': f(t2='\t\t\tUnknown06C.Translate(Vector3(-center));\n'),
+    'c7_t2negcopy': f(t2='\t\t\tUnknown06C.Translate(-Vector3(center));\n'),
+    'c8_t1copy': f(t1='\t\t\tUnknown06C.Translate(Vector3(center));\n'),
+    'c9_both': f(t1='\t\t\tUnknown06C.Translate(Vector3(center));\n', t2='\t\t\tUnknown06C.Translate(-Vector3(center));\n'),
+}
+for k in range(1, 6):
+    FORMS['k%d' % k] = f(pre='\t\t\t' + ' '.join(STORES[:k]) + '\n')

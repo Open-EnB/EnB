@@ -1,0 +1,52 @@
+"""F2: the forms of batch m1, shared by the 0x80CE10 and the 0x80D5E0 batch files (same edits, two measures).
+
+The libraries need EA's cast-less Matrix3D::Translate(const Vector3 &) (8 library functions lose with the cast), yet
+both ship_pip functions are the client's only with a (float) cast on each row's sum and the vector reached through
+operator[]: so the two sites do not call that overload. Forms: an app-side inline with the casts, the three-float
+overload (which has the casts) with indexed arguments.
+"""
+I = '\t\t\t'
+MUL = I + 'Matrix3D::Multiply(Unknown06C, Build_Matrix3D(q), &Unknown06C);\n'
+A_OLD = I + 'Unknown06C.Translate(center);\n' + MUL + I + 'Unknown06C.Translate(-center);\n'
+B_OLD = (I + 'Unknown06C.Translate(center);\n' + MUL + I + 'Vector3 back(-center.X, -center.Y, -center.Z);\n'
+         + I + 'Unknown06C.Translate(back);\n')
+
+ZOOM = '// The zoom by distance within +0xB0..+0xAC as 0x80CA30 (twice) and 0x80CE10 inline it'
+
+
+def helper(sig, m):
+    return ('static inline void Unknown_Translate(' + sig + ')\n{\n'
+            '\t' + m + '[0][3] += (float)(' + m + '[0][0]*t[0] + ' + m + '[0][1]*t[1] + ' + m + '[0][2]*t[2]);\n'
+            '\t' + m + '[1][3] += (float)(' + m + '[1][0]*t[0] + ' + m + '[1][1]*t[1] + ' + m + '[1][2]*t[2]);\n'
+            '\t' + m + '[2][3] += (float)(' + m + '[2][0]*t[0] + ' + m + '[2][1]*t[1] + ' + m + '[2][2]*t[2]);\n'
+            '}\n\n')
+
+
+def sites(t1, t2, t2b=None, pre=''):
+    """Both functions' two Translate statements (B's second through `back` when t2b is given)."""
+    hunks = [(A_OLD, I + t1 + '\n' + MUL + I + t2 + '\n'),
+             (B_OLD, I + t1 + '\n' + MUL + '\n' + I + (t2b or t2) + '\n')]
+    if pre:
+        hunks.append((ZOOM, pre + ZOOM))
+    return hunks
+
+
+FORMS = {
+    'm1_helper_ref': sites('Unknown_Translate(Unknown06C, center);', 'Unknown_Translate(Unknown06C, -center);',
+                           pre=helper('Matrix3D &tm, const Vector3 &t', 'tm')),
+    'm6_helper_ptr': sites('Unknown_Translate(&Unknown06C, center);', 'Unknown_Translate(&Unknown06C, -center);',
+                           pre=helper('Matrix3D *tm, const Vector3 &t', '(*tm)')),
+    'm7_helper_val': sites('Unknown_Translate(Unknown06C, center);', 'Unknown_Translate(Unknown06C, -center);',
+                           pre=helper('Matrix3D &tm, Vector3 t', 'tm')),
+    'm2_idx_t1': sites('Unknown06C.Translate(center[0], center[1], center[2]);', 'Unknown06C.Translate(-center);'),
+    'm3_idx_back': sites('Unknown06C.Translate(center[0], center[1], center[2]);',
+                         'Vector3 back = -center; Unknown06C.Translate(back[0], back[1], back[2]);'),
+    'm4_idx_neg3': sites('Unknown06C.Translate(center[0], center[1], center[2]);',
+                         'Unknown06C.Translate((-center)[0], (-center)[1], (-center)[2]);'),
+    'm5_xyz_t1': sites('Unknown06C.Translate(center.X, center.Y, center.Z);', 'Unknown06C.Translate(-center);'),
+    'm8_back_idx': sites('Unknown06C.Translate(center);',
+                         'Vector3 back = -center; Unknown06C.Translate(back[0], back[1], back[2]);'),
+    'm9_idx_negidx': sites('Unknown06C.Translate(center[0], center[1], center[2]);',
+                           'Unknown06C.Translate(-center[0], -center[1], -center[2]);'),
+    'm0_neg_only': sites('Unknown06C.Translate(center);', 'Unknown06C.Translate(-center);'),
+}

@@ -7,7 +7,7 @@ comment. The function is the next signature after a comment at column 0, otherwi
 above the line (best effort: check the line). Regenerate with `python tools/re/notexact.py`;
 edit the comments in the code, not this file.
 
-198 entries in 111 files.
+197 entries in 111 files.
 
 | File:line | Function | Form | Comment |
 |---|---|---|---|
@@ -86,8 +86,7 @@ edit the comments in the code, not this file.
 | `app/client/sclient.cpp:3335` | `SpaceClientClass::Unknown_749ED0` | marker | NOT EXACT: shape (explain.py): 822 against 818 instructions, one region: the words-fail return(true) keeps its own ~channel (4 rows) where the client jumps back into the /rad message's (0x74A68C jmp 0x74A5A4); with plain return(true) in both messages VC6 joins it but keeps the shared tail in the join message, not the /rad one (818 rows, order-only). valid / monitoring leave no code (VC6 threads co... |
 | `app/client/sclient.cpp:5715` | `SpaceClientClass::Unknown_750F70` | marker | NOT EXACT: branch (masked residue 0, was 36): every exit an early return gives the client's code but one jump: VC6 joins the starbase call's exit to the object-NULL return block, the client to the end (0x751092 -> 0x7510E5); if / else forms join the end but lose the client's zero register in edi (35 rows); attempts.py show 0x750F70 0x750F70 (cpacket.cpp: CLIENT_CHAT_EVENT 165, the sender and 2..15... |
 | `app/client/sclient.cpp:5748` | `SpaceClientClass::Render` | marker | NOT EXACT: order only (B97, 15 rows with registers masked): the client's copy of the camera's transform interleaves its loads and stores, ours copies row by row (as 0x7ECDC0's) 0x744690: ClientTaskClass::Render's frame: the loading view's while loading, else the current view's, then the listener |
-| `app/client/ship_pip.cpp:378` | `ShipPIPClass::Unknown_78` | marker | NOT EXACT: ShipPIPClass, order (one mov ecx, edi two FPU rows late in the inlined Translate(-center); attempts.py show 0x80CE10) @0x80CE10 |
-| `app/client/ship_pip.cpp:459` | `ShipPIPClass::Unknown_2C` | marker | NOT EXACT: res 26 (raw 34); the second Translate on a Vector3 local of the negated center matches; remaining: r17 Translate FPU order and eax vs ecx at 4 Unknown_80E7D0() sites @0x80D5E0 |
+| `app/client/ship_pip.cpp:459` | `ShipPIPClass::Unknown_2C` | marker | NOT EXACT: res 16 (raw 16); both Translates are the client's (the first through the three-float overload, as 0x80CE10); remaining: eax vs ecx at 4 Unknown_80E7D0() sites @0x80D5E0 |
 | `app/client/ship_stats_display.cpp:149` | `ShipStatsDisplayClass::Unknown_6A34E0` | marker | NOT EXACT: functional from the pseudocode (D64); the arrow's texture pick takes eax / ecx the other way round 0x6A34E0 |
 | `app/client/shortcut_range_gauge.cpp:67` | `ShortcutRangeGaugeClass::Update` | marker | NOT EXACT: functional from the pseudocode (D64); the turn's product takes 1 - distance / range before the frame time (6 rows) 0x6A4020 |
 | `app/client/skill_data_peek.cpp:149` | `SkillDataPeekClass::Get_Affiliations` | marker | NOT EXACT: 0x6A57B5 has mov byte ptr [ebx + ecx], 0 where this has [ecx + ebx] (register-only, three forms of the return) 0x6A5730 |

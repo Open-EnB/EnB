@@ -375,7 +375,7 @@ void ShipPIPClass::Unknown_84(const RefCountPtr<RenderObjClass> &model)
 	Unknown_90();
 }
 
-// NOT EXACT: ShipPIPClass, order (one mov ecx, edi two FPU rows late in the inlined Translate(-center); attempts.py show 0x80CE10)
+// 0x80CE10 (exact: the first Translate is the three-float overload on center[0..2], whose (float) casts put three more instructions before the scheduler's 80-instruction piece; inverse declared above the Build_Matrix3D temporary)
 // @0x80CE10
 void ShipPIPClass::Unknown_78()
 {
@@ -383,6 +383,8 @@ void ShipPIPClass::Unknown_78()
 		return;
 	}
 	float time = WW3D::Get_Frame_Time() * 0.001f;
+	Quaternion q;  // NAME 2 builder
+	Matrix3D inverse;  // NAME 2 builder
 	float x = 0.0f;
 	float y = 0.0f;
 	if (Type == 0 && FloatParent) {
@@ -420,16 +422,14 @@ void ShipPIPClass::Unknown_78()
 			return;
 		}
 		if (fabs(x) >= 0.0001 || fabs(y) >= 0.0001) {
-			Quaternion q;
 			if (Type == 0) {
 				q = Trackball(0.0f, 0.0f, x, y, 0.8f);
 			} else {
 				q = Trackball(0.0f, 0.0f, x, 0.0f, 0.8f);
 			}
-			Matrix3D inverse;
 			Unknown06C.Get_Orthogonal_Inverse(inverse);
 			Vector3 center = inverse.Get_Translation();
-			Unknown06C.Translate(center);
+			Unknown06C.Translate(center[0], center[1], center[2]);
 			Matrix3D::Multiply(Unknown06C, Build_Matrix3D(q), &Unknown06C);
 			Unknown06C.Translate(-center);
 			Unknown_90();
@@ -456,7 +456,7 @@ bool ShipPIPClass::Is_Over(float x, float y)
 	return(false);
 }
 
-// NOT EXACT: res 26 (raw 34); the second Translate on a Vector3 local of the negated center matches; remaining: r17 Translate FPU order and eax vs ecx at 4 Unknown_80E7D0() sites
+// NOT EXACT: res 16 (raw 16); both Translates are the client's (the first through the three-float overload, as 0x80CE10); remaining: eax vs ecx at 4 Unknown_80E7D0() sites
 // @0x80D5E0
 bool ShipPIPClass::Unknown_2C(KernelEventClass *event, float x, float y, unsigned int mask)
 {
@@ -522,10 +522,9 @@ bool ShipPIPClass::Unknown_2C(KernelEventClass *event, float x, float y, unsigne
 			Matrix3D inverse;
 			Unknown06C.Get_Orthogonal_Inverse(inverse);
 			Vector3 center = inverse.Get_Translation();
-			Unknown06C.Translate(center);
+			Unknown06C.Translate(center[0], center[1], center[2]);
 			Matrix3D::Multiply(Unknown06C, Build_Matrix3D(q), &Unknown06C);
-			Vector3 back(-center.X, -center.Y, -center.Z);
-			Unknown06C.Translate(back);
+			Unknown06C.Translate(-center);
 			Unknown_90();
 			Unknown09C = PointerX;
 			Unknown0A0 = PointerY;

@@ -6892,7 +6892,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `distance` | `app/client/ship_pip.cpp:335` | neutral, PROVISIONAL (the form is the client's, the helpers' names and signatures a guess) |
 | 1 | `Unknown_84` | `app/client/ship_pip.cpp:347` | untagged neutral name |
 | 1 | `Unknown_78` | `app/client/ship_pip.cpp:380` | untagged neutral name |
-| 1 | `Unknown_80E7A0` | `app/client/ship_pip.cpp:417` | untagged neutral name |
+| 1 | `Unknown_80E7A0` | `app/client/ship_pip.cpp:419` | untagged neutral name |
 | 1 | `Unknown_80E020` | `app/client/ship_pip.cpp:439` | untagged neutral name |
 | 1 | `Unknown_2C` | `app/client/ship_pip.cpp:461` | untagged neutral name |
 | 1 | `Unknown_BE5F24` | `app/client/ship_pip.cpp:468` | untagged neutral name |
@@ -6900,15 +6900,15 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `LoginUnknown18Class` | `app/client/ship_pip.cpp:470` | untagged neutral name |
 | 1 | `Unknown_80E7D0` | `app/client/ship_pip.cpp:470` | untagged neutral name |
 | 1 | `Unknown_6C` | `app/client/ship_pip.cpp:482` | untagged neutral name |
-| 1 | `Unknown_42ED80` | `app/client/ship_pip.cpp:551` | untagged neutral name |
-| 1 | `Unknown_42EC90` | `app/client/ship_pip.cpp:552` | untagged neutral name |
-| 1 | `Unknown_42ECC0` | `app/client/ship_pip.cpp:552` | untagged neutral name |
-| 1 | `Unknown_80E190` | `app/client/ship_pip.cpp:563` | untagged neutral name |
-| 1 | `Unknown_68` | `app/client/ship_pip.cpp:581` | untagged neutral name |
-| 1 | `Unknown_77D9F0` | `app/client/ship_pip.cpp:627` | untagged neutral name |
-| 1 | `Unknown14` | `app/client/ship_pip.cpp:687` | untagged neutral name |
-| 1 | `Unknown_08` | `app/client/ship_pip.cpp:687` | untagged neutral name |
-| 1 | `Unknown_30` | `app/client/ship_pip.cpp:690` | untagged neutral name |
+| 1 | `Unknown_42ED80` | `app/client/ship_pip.cpp:550` | untagged neutral name |
+| 1 | `Unknown_42EC90` | `app/client/ship_pip.cpp:551` | untagged neutral name |
+| 1 | `Unknown_42ECC0` | `app/client/ship_pip.cpp:551` | untagged neutral name |
+| 1 | `Unknown_80E190` | `app/client/ship_pip.cpp:562` | untagged neutral name |
+| 1 | `Unknown_68` | `app/client/ship_pip.cpp:580` | untagged neutral name |
+| 1 | `Unknown_77D9F0` | `app/client/ship_pip.cpp:626` | untagged neutral name |
+| 1 | `Unknown14` | `app/client/ship_pip.cpp:686` | untagged neutral name |
+| 1 | `Unknown_08` | `app/client/ship_pip.cpp:686` | untagged neutral name |
+| 1 | `Unknown_30` | `app/client/ship_pip.cpp:689` | untagged neutral name |
 | 1 | `LoginUnknown18Class` | `app/client/ship_pip.h:33` | untagged neutral name |
 | 1 | `event` | `app/client/ship_pip.h:41` | GadgetClass's |
 | 1 | `x` | `app/client/ship_pip.h:41` | GadgetClass's |
@@ -21144,6 +21144,8 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `Frame` | `app/client/scriptedmovieline.h:17` | what the order compares |
 | 2 | `Text` | `app/client/scriptedmovieline.h:18` | what it holds |
 | 2 | `clamped` | `app/client/ship_pip.cpp:339` | builder: the distance clamped to the range |
+| 2 | `q` | `app/client/ship_pip.cpp:386` | builder |
+| 2 | `inverse` | `app/client/ship_pip.cpp:387` | builder |
 | 2 | `ship_pip.h` | `app/client/ship_pip.h:17` | d24: header name assumed from the client's ship_pip.cpp |
 | 2 | `PIPView` | `app/client/ship_pip.h:62` | builder: the FAIL_IF's |
 | 2 | `Get_Min_Distance` | `app/client/ship_pip.h:80` | builder: what it returns (the file-static helper's agreed name) |
@@ -27507,8 +27509,8 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 3 | `distance` | `app/client/ship_pip.cpp:336` | agree: parameter of Unknown_Zoom |
 | 3 | `distance` | `app/client/ship_pip.cpp:365` | agree qwen+sonnet |
 | 3 | `distance` | `app/client/ship_pip.cpp:369` | agree qwen+sonnet |
-| 3 | `distance` | `app/client/ship_pip.cpp:417` | agree qwen+sonnet |
-| 3 | `distance` | `app/client/ship_pip.cpp:562` | agree qwen+sonnet |
+| 3 | `distance` | `app/client/ship_pip.cpp:419` | agree qwen+sonnet |
+| 3 | `distance` | `app/client/ship_pip.cpp:561` | agree qwen+sonnet |
 | 3 | `type` | `app/client/ship_pip.h:38` | agree qwen+sonnet: neutral |
 | 3 | `race` | `app/client/ship_pip.h:44` | agree qwen+sonnet: what ui_avatr.cpp passes (its +0x108) |
 | 3 | `model` | `app/client/ship_pip.h:46` | agree qwen+sonnet: what it holds |
