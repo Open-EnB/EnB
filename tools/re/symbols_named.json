@@ -73,7 +73,7 @@
  },
  {
   "address": "0x706610",
-  "symbol": "??_E?$DeltaTemplate@UProjectedDecalClass@@@@UAEPAXI@Z",
+  "symbol": "??_G?$DeltaTemplate@UProjectedDecalClass@@@@UAEPAXI@Z",
   "evidence": "the generated value type renamed after its KVPair's Get_Type_Name string (tools/re/auxroots.py CLIENT_TYPES, AR2 2026-10-31)",
   "replaces": "??_E?$DeltaTemplate@UUnknownB01A40Type@@@@UAEPAXI@Z"
  },
@@ -639,7 +639,7 @@
  },
  {
   "address": "0x66C470",
-  "symbol": "?Unknown_90@RenderObjGadgetClass@@UAEXPAVTextureClass@@@Z",
+  "symbol": "?Set_Texture@RenderObjGadgetClass@@UAEXPAVTextureClass@@@Z",
   "evidence": "RObjGadgetClass's slot +0x90 (the vtable's proof, as before) passes its argument to ro_funcs.cpp's 0x495FD0 as the TextureClass * it takes; ui_chat_panel.cpp calls the slot with a texture (2026-11-03)",
   "replaces": "?Unknown_90@RenderObjGadgetClass@@UAEXH@Z"
  },
@@ -687,7 +687,7 @@
  },
  {
   "address": "0xAFBF28",
-  "symbol": "??_7FontSys@@6BRefCountClass@@@",
+  "symbol": "??_7ChatWindowFont@@6BRefCountClass@@@",
   "evidence": "FontSys's vtable 0xAFBF28 (the vtable's proof, as before); the class is the client's FontSys: Get_Name 0x67EF20 returns \"FontSys\", the profile label 'FontSys::Change_Text' 0x6CDBC0 (renamed from FontStyleClass, 2026-11-03)",
   "replaces": "??_7FontStyleClass@@6BRefCountClass@@@",
   "kind": "vtable"
@@ -802,7 +802,7 @@
  },
  {
   "address": "0x75A190",
-  "symbol": "?Set_Value_String@?$KVPairTemplateClass@USkillLevelAvailabilityStruct@@@@UAE_NPBD@Z",
+  "symbol": "?Set_Value@?$KVPairTemplateClass@USkillLevelAvailabilityStruct@@@@UAE_NPBD@Z",
   "evidence": "the generated value type renamed after its KVPair's Get_Type_Name string 'SkillLevelAvailabilityStruct' (0x759CE0; tools/re/auxroots.py CLIENT_TYPES, AUXR 2026-11-04)",
   "replaces": "?Set_Value_String@?$KVPairTemplateClass@UUnknownB03694Type@@@@UAE_NPBD@Z"
  },
@@ -949,7 +949,7 @@
  },
  {
   "address": "0x4B1790",
-  "symbol": "??0KVEncoderClass@@QAE@PAVKVListClass@@HPBD@Z",
+  "symbol": "??0KVEncoderClass@@QAE@AAVKVListClass@@HPBD@Z",
   "evidence": "DeltaChildVisitorClass renamed KVEncoderClass (D206)",
   "replaces": "??0DeltaChildVisitorClass@@QAE@PAVKVListClass@@HPBD@Z"
  },
@@ -1346,7 +1346,7 @@
  },
  {
   "address": "0x6BEA90",
-  "symbol": "??1?$hash_map@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAUStringInfo@@U?$hash@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@U?$equal_to@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@V?$allocator@PAUStringInfo@@@2@@std@@QAE@XZ",
+  "symbol": "??1?$hash_map@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAVStringInfo@@U?$hash@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@U?$equal_to@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@V?$allocator@PAVStringInfo@@@2@@std@@QAE@XZ",
   "evidence": "FontDatabaseClass's constructor 0x6BE5C0: unwind funclet 0xAC254F 'add ecx, 0x40; jmp', the Strings hash_map at +0x40 (0xAC2544 before it: its bucket vector); F2 2026-11-11"
  },
  {
@@ -1366,7 +1366,7 @@
  },
  {
   "address": "0x6C6270",
-  "symbol": "??0?$_Hashtable_const_iterator@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAUStringInfo@@@std@@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@2@U?$hash@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@U?$_Select1st@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAUStringInfo@@@std@@@2@U?$equal_to@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@V?$allocator@PAUStringInfo@@@2@@std@@QAE@ABU?$_Hashtable_iterator@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAUStringInfo@@@std@@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@2@U?$hash@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@U?$_Select1st@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAUStringInfo@@@std@@@2@U?$equal_to@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@V?$allocator@PAUStringInfo@@@2@@1@@Z",
+  "symbol": "??0?$__hashtable_const_iterator@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAVStringInfo@@@std@@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@2@U?$hash@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@U?$select1st@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAVStringInfo@@@std@@@2@U?$equal_to@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@V?$allocator@PAVStringInfo@@@2@@std@@QAE@ABU?$__hashtable_iterator@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAVStringInfo@@@std@@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@2@U?$hash@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@U?$select1st@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAVStringInfo@@@std@@@2@U?$equal_to@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@V?$allocator@PAVStringInfo@@@2@@1@@Z",
   "evidence": "the iterator -> const_iterator conversion of the Strings table (FontDatabaseClass +0x40): 0x6C1500 calls it on the _Hashtable_iterator its call 0x6C1658 to hash_map<string, FontStringStruct *>::find returns (0x6C1662, 0x6C168B; again at 0x6C1883, 0x6C18AC); an 8-byte copy, ret 4; F2 2026-11-11"
  },
  {
@@ -1524,7 +1524,7 @@
  },
  {
   "address": "0x50AAC0",
-  "symbol": "?Is_Enabled@GadgetClass@@UAE_NXZ",
+  "symbol": "?Is_Enabled@GadgetClass@@UBE_NXZ",
   "evidence": "GadgetClass's slot +0x60 (table 0xAF9AF0; bit 5 of +0x2C), named after gd_key_press.cpp's FAIL_IF 'Is_Enabled()' l.135, where 0x66AAD0 calls this slot (S2, 2026-11-14)",
   "replaces": "?Unknown_60@GadgetClass@@UAE_NXZ"
  },
@@ -1759,7 +1759,7 @@
  },
  {
   "address": "0x4D90C0",
-  "symbol": "??1?$vector@PAU?$_Hashtable_node@U?$pair@QAVAttributeInfo@@H@std@@@std@@V?$_Bucket_allocator@PAU?$_Hashtable_node@U?$pair@QAVAttributeInfo@@H@std@@@std@@@2@@std@@QAE@XZ",
+  "symbol": "??1?$vector@PAU?$__hashtable_node@U?$pair@QAVAttributeInfo@@H@std@@@std@@V?$_Bucket_allocator@PAU?$__hashtable_node@U?$pair@QAVAttributeInfo@@H@std@@@std@@@2@@std@@QAE@XZ",
   "evidence": "AttributeInfo::AttributeInfo 0x4D6360 (also 0x4D6620, 0x4DA3C0) (attrib_dir.cpp): unwind funclet 0xAA84B4 'mov ecx, dword ptr [ebp + 4]; add ecx, 4; jmp' reaches it, the same state's funclet in the object jumps to this symbol, and its body matches at 0x4D90C0 (funclet-only callers, objmatch's tie-break never proposes it); FD 2026-11-15"
  },
  {
@@ -1844,17 +1844,17 @@
  },
  {
   "address": "0x72F4D0",
-  "symbol": "??1?$vector@PAU?$_Hashtable_node@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V?$RefCountPtr@VLegoKnobClass@@@@@std@@@std@@V?$_Bucket_allocator@PAU?$_Hashtable_node@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V?$RefCountPtr@VLegoKnobClass@@@@@std@@@std@@@2@@std@@QAE@XZ",
+  "symbol": "??1?$vector@PAU?$__hashtable_node@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V?$RefCountPtr@VLegoKnobClass@@@@@std@@@std@@V?$_Bucket_allocator@PAU?$__hashtable_node@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V?$RefCountPtr@VLegoKnobClass@@@@@std@@@std@@@2@@std@@QAE@XZ",
   "evidence": "??1?$hash_map@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V?$RefCountPtr@VLegoKnobClass@@@@U?$hash@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@U?$equal_to@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@V?$allocator@V?$RefCountPtr@VLegoKnobClass@@@@@2@@std@@QAE@XZ 0x72DB40 (also 0x72DC10, 0x72F300, 0x731930) (client_lego_impl.cpp): unwind funclet 0xAC9820 'mov ecx, dword ptr [ebp - 0x10]; add ecx, 4; jmp' reaches it, the same state's funclet in the object jumps to this symbol, and its body matches at 0x72F4D0 (funclet-only callers, objmatch's tie-break never proposes it); FD 2026-11-15"
  },
  {
   "address": "0x72F580",
-  "symbol": "??1?$vector@PAU?$_Hashtable_node@U?$pair@$$CBHV?$RefCountPtr@VLegoBoneMapClass@@@@@std@@@std@@V?$_Bucket_allocator@PAU?$_Hashtable_node@U?$pair@$$CBHV?$RefCountPtr@VLegoBoneMapClass@@@@@std@@@std@@@2@@std@@QAE@XZ",
+  "symbol": "??1?$vector@PAU?$__hashtable_node@U?$pair@$$CBHV?$RefCountPtr@VLegoBoneMapClass@@@@@std@@@std@@V?$_Bucket_allocator@PAU?$__hashtable_node@U?$pair@$$CBHV?$RefCountPtr@VLegoBoneMapClass@@@@@std@@@std@@@2@@std@@QAE@XZ",
   "evidence": "??1?$hash_map@HV?$RefCountPtr@VLegoBoneMapClass@@@@U?$hash@H@std@@U?$equal_to@H@3@V?$allocator@V?$RefCountPtr@VLegoBoneMapClass@@@@@3@@std@@QAE@XZ 0x729B00 (also 0x731B10) (client_lego_impl.cpp): unwind funclet 0xAC9050 'mov ecx, dword ptr [ebp - 0x10]; add ecx, 4; jmp' reaches it, the same state's funclet in the object jumps to this symbol, and its body matches at 0x72F580 (funclet-only callers, objmatch's tie-break never proposes it); FD 2026-11-15"
  },
  {
   "address": "0x628EC0",
-  "symbol": "??1?$vector@UColorizationRegionStruct@@V?$allocator@UColorizationRegionStruct@@@std@@@std@@QAE@XZ",
+  "symbol": "??1?$vector@U?$pair@UColorizationHalfStruct@@U1@@std@@V?$allocator@U?$pair@UColorizationHalfStruct@@U1@@std@@@2@@std@@QAE@XZ",
   "evidence": "ClientObjectClass::ClientObjectClass 0x6F2820 (also 0x6F2FE0, 0x87F320, 0x87F510, 0x6211D0) (co.cpp): unwind funclet 0xAC4BE2 'mov ecx, dword ptr [ebp - 0x24]; add ecx, 0xc8; jmp' reaches it, the same state's funclet in the object jumps to this symbol, and its body matches at 0x628EC0 (funclet-only callers, objmatch's tie-break never proposes it); FD 2026-11-15"
  },
  {
@@ -1869,12 +1869,12 @@
  },
  {
   "address": "0x71EB40",
-  "symbol": "??1?$vector@PAU?$_Hashtable_node@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V?$auto_ptr@UControlKeyDefStruct@@@2@@std@@@std@@V?$_Bucket_allocator@PAU?$_Hashtable_node@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V?$auto_ptr@UControlKeyDefStruct@@@2@@std@@@std@@@2@@std@@QAE@XZ",
+  "symbol": "??1?$vector@PAU?$__hashtable_node@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V?$auto_ptr@UControlKeyDefStruct@@@2@@std@@@std@@V?$_Bucket_allocator@PAU?$__hashtable_node@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V?$auto_ptr@UControlKeyDefStruct@@@2@@std@@@std@@@2@@std@@QAE@XZ",
   "evidence": "??1?$hash_map@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V?$auto_ptr@UControlKeyDefStruct@@@2@U?$hash@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@U?$equal_to@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@V?$allocator@V?$auto_ptr@UControlKeyDefStruct@@@std@@@2@@std@@QAE@XZ 0x719B50 (control_keys_manager.cpp): unwind funclet 0xAC84F0 'mov ecx, dword ptr [ebp - 0x10]; add ecx, 4; jmp' reaches it, the same state's funclet in the object jumps to this symbol, and its body matches at 0x71EB40 (funclet-only callers, objmatch's tie-break never proposes it); FD 2026-11-15"
  },
  {
   "address": "0x71EC90",
-  "symbol": "??1?$vector@PAU?$_Hashtable_node@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@UKeyIdStruct@@@std@@@std@@V?$_Bucket_allocator@PAU?$_Hashtable_node@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@UKeyIdStruct@@@std@@@std@@@2@@std@@QAE@XZ",
+  "symbol": "??1?$vector@PAU?$__hashtable_node@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@UKeyIdStruct@@@std@@@std@@V?$_Bucket_allocator@PAU?$__hashtable_node@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@UKeyIdStruct@@@std@@@std@@@2@@std@@QAE@XZ",
   "evidence": "??1?$hash_map@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@UKeyIdStruct@@U?$hash@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@U?$equal_to@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@V?$allocator@UKeyIdStruct@@@2@@std@@QAE@XZ 0x719C80 (control_keys_manager.cpp): unwind funclet 0xAC8510 'mov ecx, dword ptr [ebp - 0x10]; add ecx, 4; jmp' reaches it, the same state's funclet in the object jumps to this symbol, and its body matches at 0x71EC90 (funclet-only callers, objmatch's tie-break never proposes it); FD 2026-11-15"
  },
  {
@@ -1934,22 +1934,22 @@
  },
  {
   "address": "0x83A370",
-  "symbol": "??1?$vector@PAU?$_Hashtable_node@U?$pair@$$CBHV?$RefCountPtr@VGalaxyMapSystemClass@@@@@std@@@std@@V?$_Bucket_allocator@PAU?$_Hashtable_node@U?$pair@$$CBHV?$RefCountPtr@VGalaxyMapSystemClass@@@@@std@@@std@@@2@@std@@QAE@XZ",
+  "symbol": "??1?$vector@PAU?$__hashtable_node@U?$pair@$$CBHV?$RefCountPtr@VGalaxyMapSystemClass@@@@@std@@@std@@V?$_Bucket_allocator@PAU?$__hashtable_node@U?$pair@$$CBHV?$RefCountPtr@VGalaxyMapSystemClass@@@@@std@@@std@@@2@@std@@QAE@XZ",
   "evidence": "GalaxyMapClass::GalaxyMapClass 0x835DD0 (also 0x835FD0, 0x836240, 0x83BED0) (galaxy_map.cpp): unwind funclet 0xAD70DB 'mov ecx, dword ptr [ebp - 0x18]; add ecx, 4; jmp' reaches it, the same state's funclet in the object jumps to this symbol, and its body matches at 0x83A370 (funclet-only callers, objmatch's tie-break never proposes it); FD 2026-11-15"
  },
  {
   "address": "0x83A490",
-  "symbol": "??1?$vector@PAU?$_Hashtable_node@U?$pair@$$CBHV?$RefCountPtr@VGalaxyMapSectorClass@@@@@std@@@std@@V?$_Bucket_allocator@PAU?$_Hashtable_node@U?$pair@$$CBHV?$RefCountPtr@VGalaxyMapSectorClass@@@@@std@@@std@@@2@@std@@QAE@XZ",
+  "symbol": "??1?$vector@PAU?$__hashtable_node@U?$pair@$$CBHV?$RefCountPtr@VGalaxyMapSectorClass@@@@@std@@@std@@V?$_Bucket_allocator@PAU?$__hashtable_node@U?$pair@$$CBHV?$RefCountPtr@VGalaxyMapSectorClass@@@@@std@@@std@@@2@@std@@QAE@XZ",
   "evidence": "GalaxyMapClass::GalaxyMapClass 0x835DD0 (also 0x8360A0, 0x836240, 0x83C0A0) (galaxy_map.cpp): unwind funclet 0xAD70F1 'mov ecx, dword ptr [ebp - 0x18]; add ecx, 4; jmp' reaches it, the same state's funclet in the object jumps to this symbol, and its body matches at 0x83A490 (funclet-only callers, objmatch's tie-break never proposes it); FD 2026-11-15"
  },
  {
   "address": "0x83A5B0",
-  "symbol": "??1?$vector@PAU?$_Hashtable_node@U?$pair@$$CBHV?$RefCountPtr@VGalaxyMapGateClass@@@@@std@@@std@@V?$_Bucket_allocator@PAU?$_Hashtable_node@U?$pair@$$CBHV?$RefCountPtr@VGalaxyMapGateClass@@@@@std@@@std@@@2@@std@@QAE@XZ",
+  "symbol": "??1?$vector@PAU?$__hashtable_node@U?$pair@$$CBHV?$RefCountPtr@VGalaxyMapGateClass@@@@@std@@@std@@V?$_Bucket_allocator@PAU?$__hashtable_node@U?$pair@$$CBHV?$RefCountPtr@VGalaxyMapGateClass@@@@@std@@@std@@@2@@std@@QAE@XZ",
   "evidence": "GalaxyMapClass::GalaxyMapClass 0x835DD0 (also 0x836170, 0x836240, 0x83C270) (galaxy_map.cpp): unwind funclet 0xAD7107 'mov ecx, dword ptr [ebp - 0x10]; add ecx, 4; jmp' reaches it, the same state's funclet in the object jumps to this symbol, and its body matches at 0x83A5B0 (funclet-only callers, objmatch's tie-break never proposes it); FD 2026-11-15"
  },
  {
   "address": "0x83A6D0",
-  "symbol": "??1?$vector@PAU?$_Hashtable_node@U?$pair@$$CBHV?$RefCountPtr@VGalaxyMapStarbaseClass@@@@@std@@@std@@V?$_Bucket_allocator@PAU?$_Hashtable_node@U?$pair@$$CBHV?$RefCountPtr@VGalaxyMapStarbaseClass@@@@@std@@@std@@@2@@std@@QAE@XZ",
+  "symbol": "??1?$vector@PAU?$__hashtable_node@U?$pair@$$CBHV?$RefCountPtr@VGalaxyMapStarbaseClass@@@@@std@@@std@@V?$_Bucket_allocator@PAU?$__hashtable_node@U?$pair@$$CBHV?$RefCountPtr@VGalaxyMapStarbaseClass@@@@@std@@@std@@@2@@std@@QAE@XZ",
   "evidence": "GalaxyMapClass::GalaxyMapClass 0x835DD0 (also 0x836240, 0x8364C0, 0x83C470) (galaxy_map.cpp): unwind funclet 0xAD711D 'mov ecx, dword ptr [ebp - 0x10]; add ecx, 4; jmp' reaches it, the same state's funclet in the object jumps to this symbol, and its body matches at 0x83A6D0 (funclet-only callers, objmatch's tie-break never proposes it); FD 2026-11-15"
  },
  {
@@ -2024,7 +2024,7 @@
  },
  {
   "address": "0x42CEF0",
-  "symbol": "??1?$vector@PAU?$_Hashtable_node@U?$pair@$$CBHV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@std@@@std@@V?$_Bucket_allocator@PAU?$_Hashtable_node@U?$pair@$$CBHV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@std@@@std@@@2@@std@@QAE@XZ",
+  "symbol": "??1?$vector@PAU?$__hashtable_node@U?$pair@$$CBHV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@std@@@std@@V?$_Bucket_allocator@PAU?$__hashtable_node@U?$pair@$$CBHV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@std@@@std@@@2@@std@@QAE@XZ",
   "evidence": "??1?$hash_map@HV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@U?$hash@H@2@U?$equal_to@H@2@V?$allocator@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@@std@@QAE@XZ 0x42B540 (inpkeys.cpp): unwind funclet 0xAA1CD0 'mov ecx, dword ptr [ebp - 0x10]; add ecx, 4; jmp' reaches it, the same state's funclet in the object jumps to this symbol, and its body matches at 0x42CEF0 (funclet-only callers, objmatch's tie-break never proposes it); FD 2026-11-15"
  },
  {
@@ -2034,7 +2034,7 @@
  },
  {
   "address": "0x4B9F10",
-  "symbol": "??1?$vector@PAU?$_Hashtable_node@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAVKVTripleClass@@@std@@@std@@V?$_Bucket_allocator@PAU?$_Hashtable_node@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAVKVTripleClass@@@std@@@std@@@2@@std@@QAE@XZ",
+  "symbol": "??1?$vector@PAU?$__hashtable_node@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAVKVTripleClass@@@std@@@std@@V?$_Bucket_allocator@PAU?$__hashtable_node@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAVKVTripleClass@@@std@@@std@@@2@@std@@QAE@XZ",
   "evidence": "KVTripleListClass::KVTripleListClass 0x4B87B0 (also 0x4B8CF0, 0x4B9180, 0x4BACD0) (kv_tripl.cpp): unwind funclet 0xAA6488 'mov ecx, dword ptr [ebp - 0x10]; add ecx, 4; jmp' reaches it, the same state's funclet in the object jumps to this symbol, and its body matches at 0x4B9F10 (funclet-only callers, objmatch's tie-break never proposes it); FD 2026-11-15"
  },
  {
@@ -2049,7 +2049,7 @@
  },
  {
   "address": "0x4EEE10",
-  "symbol": "??1?$vector@PAU?$_Hashtable_node@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V?$RefCountPtr@VLookupTableClass@@@@@std@@@std@@V?$_Bucket_allocator@PAU?$_Hashtable_node@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V?$RefCountPtr@VLookupTableClass@@@@@std@@@std@@@2@@std@@QAE@XZ",
+  "symbol": "??1?$vector@PAU?$__hashtable_node@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V?$RefCountPtr@VLookupTableClass@@@@@std@@@std@@V?$_Bucket_allocator@PAU?$__hashtable_node@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V?$RefCountPtr@VLookupTableClass@@@@@std@@@std@@@2@@std@@QAE@XZ",
   "evidence": "LookupTableSetClass::LookupTableSetClass 0x4ECC10 (also 0x4ECE50, 0x4ECFE0, 0x4EFA00) (lookup_table.cpp): unwind funclet 0xAA92C8 'mov ecx, dword ptr [ebp - 0x10]; add ecx, 4; jmp' reaches it, the same state's funclet in the object jumps to this symbol, and its body matches at 0x4EEE10 (funclet-only callers, objmatch's tie-break never proposes it); FD 2026-11-15"
  },
  {
@@ -2129,12 +2129,12 @@
  },
  {
   "address": "0x6A2790",
-  "symbol": "??1?$RefCountPtr@VSBaseViewUnknown184Class@@@@QAE@XZ",
+  "symbol": "??1?$RefCountPtr@VUIRefineryClass@@@@QAE@XZ",
   "evidence": "SBaseViewClass::SBaseViewClass 0x69AD30 (also 0x69B0C0, 0x69F8F0) (sbaseview.cpp): unwind funclet 0xAC04B2 'mov ecx, dword ptr [ebp - 0x10]; add ecx, 0x184; jmp' reaches it, the same state's funclet in the object jumps to this symbol, and its body matches at 0x6A2790 (funclet-only callers, objmatch's tie-break never proposes it); FD 2026-11-15"
  },
  {
   "address": "0x6A2800",
-  "symbol": "??1?$RefCountPtr@VSBaseViewUnknown188Class@@@@QAE@XZ",
+  "symbol": "??1?$RefCountPtr@VUIAnalyzeClass@@@@QAE@XZ",
   "evidence": "SBaseViewClass::SBaseViewClass 0x69AD30 (also 0x69B0C0, 0x69F8F0) (sbaseview.cpp): unwind funclet 0xAC04C0 'mov ecx, dword ptr [ebp - 0x10]; add ecx, 0x188; jmp' reaches it, the same state's funclet in the object jumps to this symbol, and its body matches at 0x6A2800 (funclet-only callers, objmatch's tie-break never proposes it); FD 2026-11-15"
  },
  {
@@ -2391,12 +2391,12 @@
  },
  {
   "address": "0x4DD9A0",
-  "symbol": "??1?$vector@PAU?$_Hashtable_node@U?$pair@$$CBIPAUMemberStruct@AttribDirCollective@@@std@@@std@@V?$_Bucket_allocator@PAU?$_Hashtable_node@U?$pair@$$CBIPAUMemberStruct@AttribDirCollective@@@std@@@std@@@2@@std@@QAE@XZ",
+  "symbol": "??1?$vector@PAU?$__hashtable_node@U?$pair@$$CBIPAUMemberStruct@AttribDirCollective@@@std@@@std@@V?$_Bucket_allocator@PAU?$__hashtable_node@U?$pair@$$CBIPAUMemberStruct@AttribDirCollective@@@std@@@std@@@2@@std@@QAE@XZ",
   "evidence": "AttribDirCollective::AttribDirCollective 0x4DBBC0 (also 0x4DF0B0) (attrib_dir_collective.cpp): unwind funclet 0xAA8650 'mov ecx, dword ptr [ebp - 0x14]; add ecx, 4; jmp' reaches it, the same state's funclet in the object jumps to this symbol, and its body matches at 0x4DD9A0 (4 callers, not all funclets: the caller tie-break leaves it tied); FD 2026-11-15"
  },
  {
   "address": "0x4DDCB0",
-  "symbol": "??1?$vector@PAU?$_Hashtable_node@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAUDestinationStruct@AttribDirCollective@@@std@@@std@@V?$_Bucket_allocator@PAU?$_Hashtable_node@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAUDestinationStruct@AttribDirCollective@@@std@@@std@@@2@@std@@QAE@XZ",
+  "symbol": "??1?$vector@PAU?$__hashtable_node@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAUDestinationStruct@AttribDirCollective@@@std@@@std@@V?$_Bucket_allocator@PAU?$__hashtable_node@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAUDestinationStruct@AttribDirCollective@@@std@@@std@@@2@@std@@QAE@XZ",
   "evidence": "AttribDirCollective::AttribDirCollective 0x4DBBC0 (also 0x4DBF00, 0x4DF2B0) (attrib_dir_collective.cpp): unwind funclet 0xAA8663 'mov ecx, dword ptr [ebp - 0x10]; add ecx, 4; jmp' reaches it, the same state's funclet in the object jumps to this symbol, and its body matches at 0x4DDCB0 (5 callers, not all funclets: the caller tie-break leaves it tied); FD 2026-11-15"
  },
  {
@@ -2688,7 +2688,7 @@
  },
  {
   "address": "0x653E40",
-  "symbol": "??1?$vector@PAU?$_Hashtable_node@H@std@@V?$_Bucket_allocator@PAU?$_Hashtable_node@H@std@@@2@@std@@QAE@XZ",
+  "symbol": "??1?$vector@PAU?$__hashtable_node@H@std@@V?$_Bucket_allocator@PAU?$__hashtable_node@H@std@@@2@@std@@QAE@XZ",
   "evidence": "InvDataClass::InvDataClass 0x688410 (inv_data.cpp; not exact: paired by its whole unwind map, 4 states, found at no other client function): unwind funclet 0xABF611 'mov ecx, dword ptr [ebp - 0x10]; add ecx, 4; jmp' reaches it, the same state's funclet in the object jumps to this symbol, and its body matches at 0x653E40; FD2 2026-11-15 (C37)"
  },
  {
@@ -3034,7 +3034,7 @@
  },
  {
   "address": "0x709E10",
-  "symbol": "?Set_Value_String@?$KVPairTemplateClass@UInvSlotStruct@@@@UAE_NPBD@Z",
+  "symbol": "?Set_Value@?$KVPairTemplateClass@UInvSlotStruct@@@@UAE_NPBD@Z",
   "evidence": "leaf vtable 0xB016DC's value type is InvSlotStruct: its slot +0x00 0x706DF0 builds KVPairTemplateClass<InvSlotStruct> (0xB01E28, Get_Type_Name 0x709C80 'InvSlotStruct') with the accessor 0xB01E4C, whose Set 0x7080C0 compares ints (C5, AR run 2026-11-16)",
   "replaces": "?Set_Value_String@?$KVPairTemplateClass@UUnknownB00A00Type@@@@UAE_NPBD@Z"
  },
@@ -3371,7 +3371,7 @@
  },
  {
   "address": "0x75A200",
-  "symbol": "?Set_Value_String@?$KVPairTemplateClass@W4FormationState@@@@UAE_NPBD@Z",
+  "symbol": "?Set_Value@?$KVPairTemplateClass@W4FormationState@@@@UAE_NPBD@Z",
   "evidence": "aux_roots.h's UnknownB03970Enum renamed FormationState (148276192: the KVPair's Get_Type_Name 0x759E80 returns 0x835CF0's 'FormationState', 0xBA9734); the client address keeps its earlier proof",
   "replaces": "?Set_Value_String@?$KVPairTemplateClass@W4UnknownB03970Enum@@@@UAE_NPBD@Z"
  },
@@ -3643,7 +3643,7 @@
  },
  {
   "address": "0x551D40",
-  "symbol": "??0?$RefCountPtr@VRefCountClass@@@@QAE@ABV?$RefCountPtr@VAvatarClass@@@@@Z",
+  "symbol": "??0?$RefCountPtr@VRenderObjClass@@@@QAE@ABV?$RefCountPtr@VAvatarClass@@@@@Z",
   "evidence": "byte-exact here in the tree's objects (verify 2026-11-17); the exact name it replaces matches no object since the source's retype (stale-name scan .work/sn/stale_scan.py, SN, 2026-11-17)",
   "replaces": "??0?$RefCountPtr@VRefCountClass@@@@QAE@ABV?$RefCountPtr@VUIAvatarCustAvatarClass@@@@@Z"
  },
@@ -3817,7 +3817,7 @@
  },
  {
   "address": "0x6AB190",
-  "symbol": "?Unknown_6AB190@UnknownTextGadgetClass@@SAPADPADMAAV?$RefCountPtr@VFont32Bit@@@@AAH@Z",
+  "symbol": "?Wrap_Text@UnknownTextGadgetClass@@SAPADPADMAAV?$RefCountPtr@VFont32Bit@@@@AAH@Z",
   "evidence": "byte-exact here in the tree's objects (verify 2026-11-17); the exact name it replaces matches no object since the source's retype (stale-name scan .work/sn/stale_scan.py, SN, 2026-11-17)",
   "replaces": "?Unknown_6AB190@UnknownTextGadgetClass@@SAPADPADMAAPAVFont32Bit@@AAH@Z"
  },
@@ -4225,7 +4225,7 @@
  },
  {
   "address": "0x56CE40",
-  "symbol": "?Remove@SignalMap@@QAEXPAVInterfaceClass@@PAVChatPanelInterface@@P83@AEXPAVOptionFontInterfaceEvent@@0@ZABV4@@Z",
+  "symbol": "?Remove@SignalMap@@QAEXPAVOptionFontInterface@@PAVChatPanelInterface@@P83@AEXPAVOptionFontInterfaceEvent@@0@ZABV4@@Z",
   "evidence": "byte-exact here in the tree's objects (verify 2026-11-17); the exact name it replaces matches no object since the source's rename (stale-name scan .work/sn/stale_scan.py, SN, 2026-11-17)",
   "replaces": "?Remove@UnknownEventDispatcherClass@@QAEXPAVInterfaceClass@@PAVChatPanelInterface@@P83@AEXPAVOptionFontInterfaceEvent@@0@ZABV4@@Z"
  },
@@ -4273,19 +4273,19 @@
  },
  {
   "address": "0x670E30",
-  "symbol": "??0SlotDataShortcutGadget@@QAE@PAVSlotDataIFaceClass@@PAVSlotDataRenderClass@@PAVLayerClass@@@Z",
+  "symbol": "??0SlotDataShortcutGadget@@QAE@PAVSlotDataInterface@@PAVSlotDataRenderClass@@PAVLayerClass@@@Z",
   "evidence": "byte-exact here in the tree's objects (verify 2026-11-17); the exact name it replaces matches no object since the source's rename (stale-name scan .work/sn/stale_scan.py, SN, 2026-11-17)",
   "replaces": "??0Unknown_670E30Class@@QAE@PAVSlotDataIFaceClass@@PAVSlotDataRenderClass@@PAVLayerClass@@@Z"
  },
  {
   "address": "0x670F40",
-  "symbol": "??_GSlotDataShortcutGadget@@UAEPAXI@Z",
+  "symbol": "??_GSlotDataShortcutGadget@@MAEPAXI@Z",
   "evidence": "byte-exact here in the tree's objects (verify 2026-11-17); the exact name it replaces matches no object since the source's rename (stale-name scan .work/sn/stale_scan.py, SN, 2026-11-17)",
   "replaces": "??_GUnknown_670E30Class@@UAEPAXI@Z"
  },
  {
   "address": "0x670F70",
-  "symbol": "??1SlotDataShortcutGadget@@UAE@XZ",
+  "symbol": "??1SlotDataShortcutGadget@@MAE@XZ",
   "evidence": "byte-exact here in the tree's objects (verify 2026-11-17); the exact name it replaces matches no object since the source's rename (stale-name scan .work/sn/stale_scan.py, SN, 2026-11-17)",
   "replaces": "??1Unknown_670E30Class@@UAE@XZ"
  },
@@ -4327,55 +4327,55 @@
  },
  {
   "address": "0x7567B0",
-  "symbol": "?begin@?$hashtable@U?$pair@$$CBIPAVAvatarClass@@@std@@IU?$hash@I@2@U?$_Select1st@U?$pair@$$CBIPAVAvatarClass@@@std@@@2@U?$equal_to@I@2@V?$allocator@PAVAvatarClass@@@2@@std@@QAE?AU?$_Hashtable_iterator@U?$pair@$$CBIPAVAvatarClass@@@std@@IU?$hash@I@2@U?$_Select1st@U?$pair@$$CBIPAVAvatarClass@@@std@@@2@U?$equal_to@I@2@V?$allocator@PAVAvatarClass@@@2@@2@XZ",
+  "symbol": "?begin@?$hashtable@U?$pair@$$CBIPAVAvatarClass@@@std@@IU?$hash@I@2@U?$select1st@U?$pair@$$CBIPAVAvatarClass@@@std@@@2@U?$equal_to@I@2@V?$allocator@PAVAvatarClass@@@2@@std@@QAE?AU?$__hashtable_iterator@U?$pair@$$CBIPAVAvatarClass@@@std@@IU?$hash@I@2@U?$select1st@U?$pair@$$CBIPAVAvatarClass@@@std@@@2@U?$equal_to@I@2@V?$allocator@PAVAvatarClass@@@2@@2@XZ",
   "evidence": "byte-exact here in the tree's objects (verify 2026-11-17); the exact name it replaces matches no object since the source's rename (stale-name scan .work/sn/stale_scan.py, SN, 2026-11-17)",
   "replaces": "?begin@?$hashtable@U?$pair@$$CBIPAVSClientUnknown1394Class@@@std@@IU?$hash@I@2@U?$_Select1st@U?$pair@$$CBIPAVSClientUnknown1394Class@@@std@@@2@U?$equal_to@I@2@V?$allocator@PAVSClientUnknown1394Class@@@2@@std@@QAE?AU?$_Hashtable_iterator@U?$pair@$$CBIPAVSClientUnknown1394Class@@@std@@IU?$hash@I@2@U?$_Select1st@U?$pair@$$CBIPAVSClientUnknown1394Class@@@std@@@2@U?$equal_to@I@2@V?$allocator@PAVSClientUnknown1394Class@@@2@@2@XZ"
  },
  {
   "address": "0x756890",
-  "symbol": "??1?$vector@PAU?$_Hashtable_node@U?$pair@$$CBIPAVAvatarClass@@@std@@@std@@V?$_Bucket_allocator@PAU?$_Hashtable_node@U?$pair@$$CBIPAVAvatarClass@@@std@@@std@@@2@@std@@QAE@XZ",
+  "symbol": "??1?$vector@PAU?$__hashtable_node@U?$pair@$$CBIPAVAvatarClass@@@std@@@std@@V?$_Bucket_allocator@PAU?$__hashtable_node@U?$pair@$$CBIPAVAvatarClass@@@std@@@std@@@2@@std@@QAE@XZ",
   "evidence": "byte-exact here in the tree's objects (verify 2026-11-17); the exact name it replaces matches no object since the source's rename (stale-name scan .work/sn/stale_scan.py, SN, 2026-11-17)",
   "replaces": "??1?$vector@PAU?$_Hashtable_node@U?$pair@$$CBIPAVSClientUnknown1394Class@@@std@@@std@@V?$_Bucket_allocator@PAU?$_Hashtable_node@U?$pair@$$CBIPAVSClientUnknown1394Class@@@std@@@std@@@2@@std@@QAE@XZ"
  },
  {
   "address": "0x7569D0",
-  "symbol": "?_M_initialize_buckets@?$hashtable@U?$pair@$$CBIPAVAvatarClass@@@std@@IU?$hash@I@2@U?$_Select1st@U?$pair@$$CBIPAVAvatarClass@@@std@@@2@U?$equal_to@I@2@V?$allocator@PAVAvatarClass@@@2@@std@@AAEXI@Z",
+  "symbol": "?initialize_buckets@?$hashtable@U?$pair@$$CBIPAVAvatarClass@@@std@@IU?$hash@I@2@U?$select1st@U?$pair@$$CBIPAVAvatarClass@@@std@@@2@U?$equal_to@I@2@V?$allocator@PAVAvatarClass@@@2@@std@@AAEXI@Z",
   "evidence": "byte-exact here in the tree's objects (verify 2026-11-17); the exact name it replaces matches no object since the source's rename (stale-name scan .work/sn/stale_scan.py, SN, 2026-11-17)",
   "replaces": "?_M_initialize_buckets@?$hashtable@U?$pair@$$CBIPAVSClientUnknown1394Class@@@std@@IU?$hash@I@2@U?$_Select1st@U?$pair@$$CBIPAVSClientUnknown1394Class@@@std@@@2@U?$equal_to@I@2@V?$allocator@PAVSClientUnknown1394Class@@@2@@std@@AAEXI@Z"
  },
  {
   "address": "0x756D10",
-  "symbol": "?size@?$vector@PAU?$_Hashtable_node@U?$pair@$$CBIPAVAvatarClass@@@std@@@std@@V?$_Bucket_allocator@PAU?$_Hashtable_node@U?$pair@$$CBIPAVAvatarClass@@@std@@@std@@@2@@std@@QBEIXZ",
+  "symbol": "?size@?$vector@PAU?$__hashtable_node@U?$pair@$$CBIPAVAvatarClass@@@std@@@std@@V?$_Bucket_allocator@PAU?$__hashtable_node@U?$pair@$$CBIPAVAvatarClass@@@std@@@std@@@2@@std@@QBEIXZ",
   "evidence": "byte-exact here in the tree's objects (verify 2026-11-17); the exact name it replaces matches no object since the source's rename (stale-name scan .work/sn/stale_scan.py, SN, 2026-11-17)",
   "replaces": "?size@?$vector@PAU?$_Hashtable_node@U?$pair@$$CBIPAVSClientUnknown1394Class@@@std@@@std@@V?$_Bucket_allocator@PAU?$_Hashtable_node@U?$pair@$$CBIPAVSClientUnknown1394Class@@@std@@@std@@@2@@std@@QBEIXZ"
  },
  {
   "address": "0x756D40",
-  "symbol": "?_Destroy@?$vector@PAU?$_Hashtable_node@U?$pair@$$CBIPAVAvatarClass@@@std@@@std@@V?$_Bucket_allocator@PAU?$_Hashtable_node@U?$pair@$$CBIPAVAvatarClass@@@std@@@std@@@2@@std@@IAEXPAPAU?$_Hashtable_node@U?$pair@$$CBIPAVAvatarClass@@@std@@@2@0@Z",
+  "symbol": "?_Destroy@?$vector@PAU?$__hashtable_node@U?$pair@$$CBIPAVAvatarClass@@@std@@@std@@V?$_Bucket_allocator@PAU?$__hashtable_node@U?$pair@$$CBIPAVAvatarClass@@@std@@@std@@@2@@std@@IAEXPAPAU?$__hashtable_node@U?$pair@$$CBIPAVAvatarClass@@@std@@@2@0@Z",
   "evidence": "byte-exact here in the tree's objects (verify 2026-11-17); the exact name it replaces matches no object since the source's rename (stale-name scan .work/sn/stale_scan.py, SN, 2026-11-17)",
   "replaces": "?_Destroy@?$vector@PAU?$_Hashtable_node@U?$pair@$$CBIPAVSClientUnknown1394Class@@@std@@@std@@V?$_Bucket_allocator@PAU?$_Hashtable_node@U?$pair@$$CBIPAVSClientUnknown1394Class@@@std@@@std@@@2@@std@@IAEXPAPAU?$_Hashtable_node@U?$pair@$$CBIPAVSClientUnknown1394Class@@@std@@@2@0@Z"
  },
  {
   "address": "0x757260",
-  "symbol": "?_Ucopy@?$vector@PAU?$_Hashtable_node@U?$pair@$$CBIPAVAvatarClass@@@std@@@std@@V?$_Bucket_allocator@PAU?$_Hashtable_node@U?$pair@$$CBIPAVAvatarClass@@@std@@@std@@@2@@std@@IAEPAPAU?$_Hashtable_node@U?$pair@$$CBIPAVAvatarClass@@@std@@@2@PBQAU32@0PAPAU32@@Z",
+  "symbol": "?_Ucopy@?$vector@PAU?$__hashtable_node@U?$pair@$$CBIPAVAvatarClass@@@std@@@std@@V?$_Bucket_allocator@PAU?$__hashtable_node@U?$pair@$$CBIPAVAvatarClass@@@std@@@std@@@2@@std@@IAEPAPAU?$__hashtable_node@U?$pair@$$CBIPAVAvatarClass@@@std@@@2@PBQAU32@0PAPAU32@@Z",
   "evidence": "byte-exact here in the tree's objects (verify 2026-11-17); the exact name it replaces matches no object since the source's rename (stale-name scan .work/sn/stale_scan.py, SN, 2026-11-17)",
   "replaces": "?_Ucopy@?$vector@PAU?$_Hashtable_node@U?$pair@$$CBIPAVSClientUnknown1394Class@@@std@@@std@@V?$_Bucket_allocator@PAU?$_Hashtable_node@U?$pair@$$CBIPAVSClientUnknown1394Class@@@std@@@std@@@2@@std@@IAEPAPAU?$_Hashtable_node@U?$pair@$$CBIPAVSClientUnknown1394Class@@@std@@@2@PBQAU32@0PAPAU32@@Z"
  },
  {
   "address": "0x7572A0",
-  "symbol": "?_Ufill@?$vector@PAU?$_Hashtable_node@U?$pair@$$CBIPAVAvatarClass@@@std@@@std@@V?$_Bucket_allocator@PAU?$_Hashtable_node@U?$pair@$$CBIPAVAvatarClass@@@std@@@std@@@2@@std@@IAEXPAPAU?$_Hashtable_node@U?$pair@$$CBIPAVAvatarClass@@@std@@@2@IABQAU32@@Z",
+  "symbol": "?_Ufill@?$vector@PAU?$__hashtable_node@U?$pair@$$CBIPAVAvatarClass@@@std@@@std@@V?$_Bucket_allocator@PAU?$__hashtable_node@U?$pair@$$CBIPAVAvatarClass@@@std@@@std@@@2@@std@@IAEXPAPAU?$__hashtable_node@U?$pair@$$CBIPAVAvatarClass@@@std@@@2@IABQAU32@@Z",
   "evidence": "byte-exact here in the tree's objects (verify 2026-11-17); the exact name it replaces matches no object since the source's rename (stale-name scan .work/sn/stale_scan.py, SN, 2026-11-17)",
   "replaces": "?_Ufill@?$vector@PAU?$_Hashtable_node@U?$pair@$$CBIPAVSClientUnknown1394Class@@@std@@@std@@V?$_Bucket_allocator@PAU?$_Hashtable_node@U?$pair@$$CBIPAVSClientUnknown1394Class@@@std@@@std@@@2@@std@@IAEXPAPAU?$_Hashtable_node@U?$pair@$$CBIPAVSClientUnknown1394Class@@@std@@@2@IABQAU32@@Z"
  },
  {
   "address": "0x757680",
-  "symbol": "??E?$_Hashtable_iterator@U?$pair@$$CBIPAVAvatarClass@@@std@@IU?$hash@I@2@U?$_Select1st@U?$pair@$$CBIPAVAvatarClass@@@std@@@2@U?$equal_to@I@2@V?$allocator@PAVAvatarClass@@@2@@std@@QAEAAU01@XZ",
+  "symbol": "??E?$__hashtable_iterator@U?$pair@$$CBIPAVAvatarClass@@@std@@IU?$hash@I@2@U?$select1st@U?$pair@$$CBIPAVAvatarClass@@@std@@@2@U?$equal_to@I@2@V?$allocator@PAVAvatarClass@@@2@@std@@QAEAAU01@XZ",
   "evidence": "byte-exact here in the tree's objects (verify 2026-11-17); the exact name it replaces matches no object since the source's rename (stale-name scan .work/sn/stale_scan.py, SN, 2026-11-17)",
   "replaces": "??E?$_Hashtable_iterator@U?$pair@$$CBIPAVSClientUnknown1394Class@@@std@@IU?$hash@I@2@U?$_Select1st@U?$pair@$$CBIPAVSClientUnknown1394Class@@@std@@@2@U?$equal_to@I@2@V?$allocator@PAVSClientUnknown1394Class@@@2@@std@@QAEAAU01@XZ"
  },
  {
   "address": "0x757700",
-  "symbol": "?clear@?$hashtable@U?$pair@$$CBIPAVAvatarClass@@@std@@IU?$hash@I@2@U?$_Select1st@U?$pair@$$CBIPAVAvatarClass@@@std@@@2@U?$equal_to@I@2@V?$allocator@PAVAvatarClass@@@2@@std@@QAEXXZ",
+  "symbol": "?clear@?$hashtable@U?$pair@$$CBIPAVAvatarClass@@@std@@IU?$hash@I@2@U?$select1st@U?$pair@$$CBIPAVAvatarClass@@@std@@@2@U?$equal_to@I@2@V?$allocator@PAVAvatarClass@@@2@@std@@QAEXXZ",
   "evidence": "byte-exact here in the tree's objects (verify 2026-11-17); the exact name it replaces matches no object since the source's rename (stale-name scan .work/sn/stale_scan.py, SN, 2026-11-17)",
   "replaces": "?clear@?$hashtable@U?$pair@$$CBIPAVSClientUnknown1394Class@@@std@@IU?$hash@I@2@U?$_Select1st@U?$pair@$$CBIPAVSClientUnknown1394Class@@@std@@@2@U?$equal_to@I@2@V?$allocator@PAVSClientUnknown1394Class@@@2@@std@@QAEXXZ"
  },
@@ -4773,14 +4773,14 @@
  },
  {
   "address": "0xAFB1A4",
-  "symbol": "??_7SlotDataShortcutGadgetClass@@6B@",
+  "symbol": "??_7SlotDataShortcutGadget@@6B@",
   "kind": "vtable",
   "evidence": "stored by SlotDataShortcutGadgetClass's constructor 0x670E30 (byte-exact under that name) (stale-name scan, SN, 2026-11-17)",
   "replaces": "??_7Unknown_670E30Class@@6B@"
  },
  {
   "address": "0xAEE298",
-  "symbol": "??_7UIItemExaminationClass@@6BGadgetCollectionInterface@@@",
+  "symbol": "??_7ItemExaminationInterface@@6BGadgetCollectionInterface@@@",
   "kind": "vtable",
   "evidence": "UIItemExaminationClass's constructor 0x531660 / destructor 0x5321C0 store it; the base UIDynamicWindowUnknown84Class was renamed GadgetCollectionInterface (its parts' constructors 0x532BA0 / 0x5352D0 / 0x537AD0 now take GadgetCollectionInterface *) (stale-name scan, SN, 2026-11-17)",
   "replaces": "??_7UIItemExaminationClass@@6BUIDynamicWindowUnknown84Class@@@"
@@ -4800,7 +4800,7 @@
  },
  {
   "address": "0x660DD0",
-  "symbol": "?Unknown_30@RectangleGadgetClass@@UAE_NMM@Z",
+  "symbol": "?Is_Over@RectangleGadgetClass@@UAE_NMM@Z",
   "evidence": "gadget.h's RectangleGadgetClass +0x30 0x660DD0; D239 renamed InterfaceDeactivationGadgetClass (stale-name scan, SN, 2026-11-17)",
   "replaces": "?Unknown_30@InterfaceDeactivationGadgetClass@@UAE_NMM@Z"
  },
@@ -5712,7 +5712,7 @@
  },
  {
   "address": "0xAF7220",
-  "symbol": "??_7ScannerInterface@@6BUnknownObjectWatchClass@@@",
+  "symbol": "??_7ScannerInterface@@6BObjectWatchClass@@@",
   "evidence": "class renamed to the client's name: the receiver in MemberCallback<ClientObjectClass, ScannerInterface, ..., PlayerObjectRelationshipChangeEvent> (callback table 0xAF7300, its Type() 0x6101A0 returns the descriptor named '.PBV?$MemberCallback@VClientObjectClass@@VScannerInterface@@P82@AEXPAVPlayerObjectRelationshipChangeEvent@@PAV1@@ZV3@@SignalBaseClass@@'; the method 0x60ED10); the name it replaces is the tree's earlier one (M1, run 2026-11-24-night)",
   "kind": "vtable",
   "replaces": "??_7UIScanClass@@6BUnknownObjectWatchClass@@@"
@@ -7706,7 +7706,7 @@
  },
  {
   "address": "0x52B210",
-  "symbol": "?Encode@VirtualPacketClass@@UAEPAVPacketClass@@XZ",
+  "symbol": "?Encode@UnknownPacketBaseClass@@UAEPAVPacketClass@@XZ",
   "evidence": "the packet virtual Build renamed Encode after the thunk order (SA1 audit, 248 off-order slots; binary.md 5.11; SA2a 2026-11-27)",
   "replaces": "?Build@UnknownPacketBaseClass@@UAEPAVPacketClass@@XZ",
   "kind": "function"
@@ -13668,7 +13668,7 @@
  },
  {
   "address": "0x50AB30",
-  "symbol": "?Unknown_30@CockpitCameraGadgetClass@@UAE_NMM@Z",
+  "symbol": "?Is_Over@CockpitCameraGadgetClass@@UAE_NMM@Z",
   "evidence": "agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was CtrnGadgetClass::Unknown_30",
   "replaces": "?Unknown_30@CtrnGadgetClass@@UAE_NMM@Z"
  },
@@ -13776,7 +13776,7 @@
  },
  {
   "address": "0x70D030",
-  "symbol": "?find@?$hash_map@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@UGutterColorsClass@@U?$hash@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@U?$equal_to@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@V?$allocator@UGutterColorsClass@@@2@@std@@QAE?AU?$_Hashtable_iterator@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@UGutterColorsClass@@@std@@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@2@U?$hash@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@U?$_Select1st@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@UGutterColorsClass@@@std@@@2@U?$equal_to@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@V?$allocator@UGutterColorsClass@@@2@@2@ABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@2@@Z",
+  "symbol": "?find@?$hash_map@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@UGutterColorsClass@@U?$hash@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@U?$equal_to@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@V?$allocator@UGutterColorsClass@@@2@@std@@QAE?AU?$__hashtable_iterator@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@UGutterColorsClass@@@std@@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@2@U?$hash@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@U?$select1st@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@UGutterColorsClass@@@std@@@2@U?$equal_to@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@V?$allocator@UGutterColorsClass@@@2@@2@ABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@2@@Z",
   "evidence": "agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was ?find@?$hash_map@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@UGutterColorSetStruct@@U?$hash@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@U?$equal_to@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@V?$allocator@UGutterColorSetStruct@@@2@@std@@QAE?AU?$_Hashtable_iterator@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@UGutterColorSetStruct@@@std@@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@2@U?$hash@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@U?$_Select1st@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@UGutterColorSetStruct@@@std@@@2@U?$equal_to@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@V?$allocator@UGutterColorSetStruct@@@2@@2@ABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@2@@Z",
   "replaces": "?find@?$hash_map@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@UGutterColorSetStruct@@U?$hash@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@U?$equal_to@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@V?$allocator@UGutterColorSetStruct@@@2@@std@@QAE?AU?$_Hashtable_iterator@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@UGutterColorSetStruct@@@std@@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@2@U?$hash@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@U?$_Select1st@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@UGutterColorSetStruct@@@std@@@2@U?$equal_to@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@V?$allocator@UGutterColorSetStruct@@@2@@2@ABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@2@@Z"
  },
@@ -13788,49 +13788,49 @@
  },
  {
   "address": "0x70D150",
-  "symbol": "?find@?$hashtable@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@UGutterColorsClass@@@std@@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@2@U?$hash@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@U?$_Select1st@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@UGutterColorsClass@@@std@@@2@U?$equal_to@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@V?$allocator@UGutterColorsClass@@@2@@std@@QAE?AU?$_Hashtable_iterator@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@UGutterColorsClass@@@std@@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@2@U?$hash@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@U?$_Select1st@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@UGutterColorsClass@@@std@@@2@U?$equal_to@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@V?$allocator@UGutterColorsClass@@@2@@2@ABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@2@@Z",
+  "symbol": "?find@?$hashtable@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@UGutterColorsClass@@@std@@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@2@U?$hash@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@U?$select1st@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@UGutterColorsClass@@@std@@@2@U?$equal_to@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@V?$allocator@UGutterColorsClass@@@2@@std@@QAE?AU?$__hashtable_iterator@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@UGutterColorsClass@@@std@@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@2@U?$hash@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@U?$select1st@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@UGutterColorsClass@@@std@@@2@U?$equal_to@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@V?$allocator@UGutterColorsClass@@@2@@2@ABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@2@@Z",
   "evidence": "agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was ?find@?$hashtable@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@UGutterColorSetStruct@@@std@@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@2@U?$hash@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@U?$_Select1st@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@UGutterColorSetStruct@@@std@@@2@U?$equal_to@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@V?$allocator@UGutterColorSetStruct@@@2@@std@@QAE?AU?$_Hashtable_iterator@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@UGutterColorSetStruct@@@std@@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@2@U?$hash@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@U?$_Select1st@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@UGutterColorSetStruct@@@std@@@2@U?$equal_to@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@V?$allocator@UGutterColorSetStruct@@@2@@2@ABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@2@@Z",
   "replaces": "?find@?$hashtable@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@UGutterColorSetStruct@@@std@@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@2@U?$hash@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@U?$_Select1st@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@UGutterColorSetStruct@@@std@@@2@U?$equal_to@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@V?$allocator@UGutterColorSetStruct@@@2@@std@@QAE?AU?$_Hashtable_iterator@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@UGutterColorSetStruct@@@std@@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@2@U?$hash@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@U?$_Select1st@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@UGutterColorSetStruct@@@std@@@2@U?$equal_to@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@V?$allocator@UGutterColorSetStruct@@@2@@2@ABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@2@@Z"
  },
  {
   "address": "0x70D220",
-  "symbol": "??1?$vector@PAU?$_Hashtable_node@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@UGutterColorsClass@@@std@@@std@@V?$_Bucket_allocator@PAU?$_Hashtable_node@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@UGutterColorsClass@@@std@@@std@@@2@@std@@QAE@XZ",
+  "symbol": "??1?$vector@PAU?$__hashtable_node@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@UGutterColorsClass@@@std@@@std@@V?$_Bucket_allocator@PAU?$__hashtable_node@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@UGutterColorsClass@@@std@@@std@@@2@@std@@QAE@XZ",
   "evidence": "agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was ??1?$vector@PAU?$_Hashtable_node@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@UGutterColorSetStruct@@@std@@@std@@V?$_Bucket_allocator@PAU?$_Hashtable_node@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@UGutterColorSetStruct@@@std@@@std@@@2@@std@@QAE@XZ",
   "replaces": "??1?$vector@PAU?$_Hashtable_node@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@UGutterColorSetStruct@@@std@@@std@@V?$_Bucket_allocator@PAU?$_Hashtable_node@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@UGutterColorSetStruct@@@std@@@std@@@2@@std@@QAE@XZ"
  },
  {
   "address": "0x70D280",
-  "symbol": "?_M_bkt_num_key@?$hashtable@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@UGutterColorsClass@@@std@@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@2@U?$hash@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@U?$_Select1st@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@UGutterColorsClass@@@std@@@2@U?$equal_to@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@V?$allocator@UGutterColorsClass@@@2@@std@@ABEIABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@2@I@Z",
+  "symbol": "?bkt_num_key@?$hashtable@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@UGutterColorsClass@@@std@@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@2@U?$hash@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@U?$select1st@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@UGutterColorsClass@@@std@@@2@U?$equal_to@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@V?$allocator@UGutterColorsClass@@@2@@std@@ABEIABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@2@I@Z",
   "evidence": "agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was ?_M_bkt_num_key@?$hashtable@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@UGutterColorSetStruct@@@std@@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@2@U?$hash@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@U?$_Select1st@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@UGutterColorSetStruct@@@std@@@2@U?$equal_to@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@V?$allocator@UGutterColorSetStruct@@@2@@std@@ABEIABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@2@I@Z",
   "replaces": "?_M_bkt_num_key@?$hashtable@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@UGutterColorSetStruct@@@std@@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@2@U?$hash@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@U?$_Select1st@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@UGutterColorSetStruct@@@std@@@2@U?$equal_to@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@V?$allocator@UGutterColorSetStruct@@@2@@std@@ABEIABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@2@I@Z"
  },
  {
   "address": "0x70D400",
-  "symbol": "?size@?$vector@PAU?$_Hashtable_node@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@UGutterColorsClass@@@std@@@std@@V?$_Bucket_allocator@PAU?$_Hashtable_node@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@UGutterColorsClass@@@std@@@std@@@2@@std@@QBEIXZ",
+  "symbol": "?size@?$vector@PAU?$__hashtable_node@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@UGutterColorsClass@@@std@@@std@@V?$_Bucket_allocator@PAU?$__hashtable_node@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@UGutterColorsClass@@@std@@@std@@@2@@std@@QBEIXZ",
   "evidence": "agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was ?size@?$vector@PAU?$_Hashtable_node@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@UGutterColorSetStruct@@@std@@@std@@V?$_Bucket_allocator@PAU?$_Hashtable_node@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@UGutterColorSetStruct@@@std@@@std@@@2@@std@@QBEIXZ",
   "replaces": "?size@?$vector@PAU?$_Hashtable_node@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@UGutterColorSetStruct@@@std@@@std@@V?$_Bucket_allocator@PAU?$_Hashtable_node@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@UGutterColorSetStruct@@@std@@@std@@@2@@std@@QBEIXZ"
  },
  {
   "address": "0x70D430",
-  "symbol": "?insert@?$vector@PAU?$_Hashtable_node@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@UGutterColorsClass@@@std@@@std@@V?$_Bucket_allocator@PAU?$_Hashtable_node@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@UGutterColorsClass@@@std@@@std@@@2@@std@@QAEXPAPAU?$_Hashtable_node@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@UGutterColorsClass@@@std@@@2@IABQAU32@@Z",
+  "symbol": "?insert@?$vector@PAU?$__hashtable_node@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@UGutterColorsClass@@@std@@@std@@V?$_Bucket_allocator@PAU?$__hashtable_node@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@UGutterColorsClass@@@std@@@std@@@2@@std@@QAEXPAPAU?$__hashtable_node@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@UGutterColorsClass@@@std@@@2@IABQAU32@@Z",
   "evidence": "agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was ?insert@?$vector@PAU?$_Hashtable_node@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@UGutterColorSetStruct@@@std@@@std@@V?$_Bucket_allocator@PAU?$_Hashtable_node@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@UGutterColorSetStruct@@@std@@@std@@@2@@std@@QAEXPAPAU?$_Hashtable_node@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@UGutterColorSetStruct@@@std@@@2@IABQAU32@@Z",
   "replaces": "?insert@?$vector@PAU?$_Hashtable_node@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@UGutterColorSetStruct@@@std@@@std@@V?$_Bucket_allocator@PAU?$_Hashtable_node@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@UGutterColorSetStruct@@@std@@@std@@@2@@std@@QAEXPAPAU?$_Hashtable_node@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@UGutterColorSetStruct@@@std@@@2@IABQAU32@@Z"
  },
  {
   "address": "0x70D6D0",
-  "symbol": "?find_or_insert@?$hashtable@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@UGutterColorsClass@@@std@@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@2@U?$hash@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@U?$_Select1st@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@UGutterColorsClass@@@std@@@2@U?$equal_to@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@V?$allocator@UGutterColorsClass@@@2@@std@@QAEAAU?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@UGutterColorsClass@@@2@ABU32@@Z",
+  "symbol": "?find_or_insert@?$hashtable@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@UGutterColorsClass@@@std@@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@2@U?$hash@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@U?$select1st@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@UGutterColorsClass@@@std@@@2@U?$equal_to@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@V?$allocator@UGutterColorsClass@@@2@@std@@QAEAAU?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@UGutterColorsClass@@@2@ABU32@@Z",
   "evidence": "agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was ?find_or_insert@?$hashtable@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@UGutterColorSetStruct@@@std@@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@2@U?$hash@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@U?$_Select1st@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@UGutterColorSetStruct@@@std@@@2@U?$equal_to@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@V?$allocator@UGutterColorSetStruct@@@2@@std@@QAEAAU?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@UGutterColorSetStruct@@@2@ABU32@@Z",
   "replaces": "?find_or_insert@?$hashtable@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@UGutterColorSetStruct@@@std@@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@2@U?$hash@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@U?$_Select1st@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@UGutterColorSetStruct@@@std@@@2@U?$equal_to@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@V?$allocator@UGutterColorSetStruct@@@2@@std@@QAEAAU?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@UGutterColorSetStruct@@@2@ABU32@@Z"
  },
  {
   "address": "0x70D800",
-  "symbol": "?_Construct@std@@YAXPAPAU?$_Hashtable_node@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@UGutterColorsClass@@@std@@@1@ABQAU21@@Z",
+  "symbol": "?_Construct@std@@YAXPAPAU?$__hashtable_node@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@UGutterColorsClass@@@std@@@1@ABQAU21@@Z",
   "evidence": "agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was std::_Construct",
   "replaces": "?_Construct@std@@YAXPAPAU?$_Hashtable_node@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@UGutterColorSetStruct@@@std@@@1@ABQAU21@@Z"
  },
  {
   "address": "0x70D860",
-  "symbol": "?resize@?$hashtable@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@UGutterColorsClass@@@std@@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@2@U?$hash@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@U?$_Select1st@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@UGutterColorsClass@@@std@@@2@U?$equal_to@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@V?$allocator@UGutterColorsClass@@@2@@std@@QAEXI@Z",
+  "symbol": "?resize@?$hashtable@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@UGutterColorsClass@@@std@@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@2@U?$hash@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@U?$select1st@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@UGutterColorsClass@@@std@@@2@U?$equal_to@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@V?$allocator@UGutterColorsClass@@@2@@std@@QAEXI@Z",
   "evidence": "agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was ?resize@?$hashtable@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@UGutterColorSetStruct@@@std@@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@2@U?$hash@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@U?$_Select1st@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@UGutterColorSetStruct@@@std@@@2@U?$equal_to@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@V?$allocator@UGutterColorSetStruct@@@2@@std@@QAEXI@Z",
   "replaces": "?resize@?$hashtable@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@UGutterColorSetStruct@@@std@@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@2@U?$hash@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@U?$_Select1st@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@UGutterColorSetStruct@@@std@@@2@U?$equal_to@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@V?$allocator@UGutterColorSetStruct@@@2@@std@@QAEXI@Z"
  },
@@ -13956,7 +13956,7 @@
  },
  {
   "address": "0x793670",
-  "symbol": "?Unknown_04@EnterSectorCameraControllerClass@@UAEXXZ",
+  "symbol": "?Start@EnterSectorCameraControllerClass@@UAEXXZ",
   "evidence": "agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was CameraController04Class::Unknown_04",
   "replaces": "?Unknown_04@CameraController04Class@@UAEXXZ"
  },
@@ -13968,7 +13968,7 @@
  },
  {
   "address": "0x793720",
-  "symbol": "?Unknown_0C@EnterSectorCameraControllerClass@@UAEXXZ",
+  "symbol": "?Stop@EnterSectorCameraControllerClass@@UAEXXZ",
   "evidence": "agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was CameraController04Class::Unknown_0C",
   "replaces": "?Unknown_0C@CameraController04Class@@UAEXXZ"
  },
@@ -13992,7 +13992,7 @@
  },
  {
   "address": "0x795500",
-  "symbol": "?Unknown_04@RescueCameraControllerClass@@UAEXXZ",
+  "symbol": "?Start@RescueCameraControllerClass@@UAEXXZ",
   "evidence": "agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was CameraController11Class::Unknown_04",
   "replaces": "?Unknown_04@CameraController11Class@@UAEXXZ"
  },
@@ -14004,7 +14004,7 @@
  },
  {
   "address": "0x795550",
-  "symbol": "?Unknown_0C@RescueCameraControllerClass@@UAEXXZ",
+  "symbol": "?Stop@RescueCameraControllerClass@@UAEXXZ",
   "evidence": "agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was CameraController11Class::Unknown_0C",
   "replaces": "?Unknown_0C@CameraController11Class@@UAEXXZ"
  },
@@ -14028,7 +14028,7 @@
  },
  {
   "address": "0x797490",
-  "symbol": "?Unknown_04@TractorCameraControllerClass@@UAEXXZ",
+  "symbol": "?Start@TractorCameraControllerClass@@UAEXXZ",
   "evidence": "agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was CameraController08Class::Unknown_04",
   "replaces": "?Unknown_04@CameraController08Class@@UAEXXZ"
  },
@@ -14040,7 +14040,7 @@
  },
  {
   "address": "0x797720",
-  "symbol": "?Unknown_0C@TractorCameraControllerClass@@UAEXXZ",
+  "symbol": "?Stop@TractorCameraControllerClass@@UAEXXZ",
   "evidence": "agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was CameraController08Class::Unknown_0C",
   "replaces": "?Unknown_0C@CameraController08Class@@UAEXXZ"
  },
@@ -14112,43 +14112,43 @@
  },
  {
   "address": "0x7E5660",
-  "symbol": "??1?$vector@PAU?$_Hashtable_node@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@UFactionStruct@FactionDatabaseClass@@@std@@@std@@V?$_Bucket_allocator@PAU?$_Hashtable_node@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@UFactionStruct@FactionDatabaseClass@@@std@@@std@@@2@@std@@QAE@XZ",
+  "symbol": "??1?$vector@PAU?$__hashtable_node@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@UFactionStruct@FactionDatabaseClass@@@std@@@std@@V?$_Bucket_allocator@PAU?$__hashtable_node@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@UFactionStruct@FactionDatabaseClass@@@std@@@std@@@2@@std@@QAE@XZ",
   "evidence": "agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was ??1?$vector@PAU?$_Hashtable_node@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@UFactionStruct@CFactionDatabaseClass@@@std@@@std@@V?$_Bucket_allocator@PAU?$_Hashtable_node@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@UFactionStruct@CFactionDatabaseClass@@@std@@@std@@@2@@std@@QAE@XZ",
   "replaces": "??1?$vector@PAU?$_Hashtable_node@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@UFactionStruct@CFactionDatabaseClass@@@std@@@std@@V?$_Bucket_allocator@PAU?$_Hashtable_node@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@UFactionStruct@CFactionDatabaseClass@@@std@@@std@@@2@@std@@QAE@XZ"
  },
  {
   "address": "0x7E56C0",
-  "symbol": "?_M_bkt_num_key@?$hashtable@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@UFactionStruct@FactionDatabaseClass@@@std@@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@2@U?$hash@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@U?$_Select1st@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@UFactionStruct@FactionDatabaseClass@@@std@@@2@U?$equal_to@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@V?$allocator@UFactionStruct@FactionDatabaseClass@@@2@@std@@ABEIABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@2@I@Z",
+  "symbol": "?bkt_num_key@?$hashtable@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@UFactionStruct@FactionDatabaseClass@@@std@@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@2@U?$hash@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@U?$select1st@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@UFactionStruct@FactionDatabaseClass@@@std@@@2@U?$equal_to@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@V?$allocator@UFactionStruct@FactionDatabaseClass@@@2@@std@@ABEIABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@2@I@Z",
   "evidence": "agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was ?_M_bkt_num_key@?$hashtable@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@UFactionStruct@CFactionDatabaseClass@@@std@@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@2@U?$hash@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@U?$_Select1st@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@UFactionStruct@CFactionDatabaseClass@@@std@@@2@U?$equal_to@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@V?$allocator@UFactionStruct@CFactionDatabaseClass@@@2@@std@@ABEIABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@2@I@Z",
   "replaces": "?_M_bkt_num_key@?$hashtable@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@UFactionStruct@CFactionDatabaseClass@@@std@@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@2@U?$hash@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@U?$_Select1st@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@UFactionStruct@CFactionDatabaseClass@@@std@@@2@U?$equal_to@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@V?$allocator@UFactionStruct@CFactionDatabaseClass@@@2@@std@@ABEIABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@2@I@Z"
  },
  {
   "address": "0x7E5840",
-  "symbol": "?size@?$vector@PAU?$_Hashtable_node@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@UFactionStruct@FactionDatabaseClass@@@std@@@std@@V?$_Bucket_allocator@PAU?$_Hashtable_node@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@UFactionStruct@FactionDatabaseClass@@@std@@@std@@@2@@std@@QBEIXZ",
+  "symbol": "?size@?$vector@PAU?$__hashtable_node@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@UFactionStruct@FactionDatabaseClass@@@std@@@std@@V?$_Bucket_allocator@PAU?$__hashtable_node@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@UFactionStruct@FactionDatabaseClass@@@std@@@std@@@2@@std@@QBEIXZ",
   "evidence": "agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was ?size@?$vector@PAU?$_Hashtable_node@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@UFactionStruct@CFactionDatabaseClass@@@std@@@std@@V?$_Bucket_allocator@PAU?$_Hashtable_node@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@UFactionStruct@CFactionDatabaseClass@@@std@@@std@@@2@@std@@QBEIXZ",
   "replaces": "?size@?$vector@PAU?$_Hashtable_node@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@UFactionStruct@CFactionDatabaseClass@@@std@@@std@@V?$_Bucket_allocator@PAU?$_Hashtable_node@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@UFactionStruct@CFactionDatabaseClass@@@std@@@std@@@2@@std@@QBEIXZ"
  },
  {
   "address": "0x7E5870",
-  "symbol": "?insert@?$vector@PAU?$_Hashtable_node@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@UFactionStruct@FactionDatabaseClass@@@std@@@std@@V?$_Bucket_allocator@PAU?$_Hashtable_node@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@UFactionStruct@FactionDatabaseClass@@@std@@@std@@@2@@std@@QAEXPAPAU?$_Hashtable_node@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@UFactionStruct@FactionDatabaseClass@@@std@@@2@IABQAU32@@Z",
+  "symbol": "?insert@?$vector@PAU?$__hashtable_node@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@UFactionStruct@FactionDatabaseClass@@@std@@@std@@V?$_Bucket_allocator@PAU?$__hashtable_node@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@UFactionStruct@FactionDatabaseClass@@@std@@@std@@@2@@std@@QAEXPAPAU?$__hashtable_node@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@UFactionStruct@FactionDatabaseClass@@@std@@@2@IABQAU32@@Z",
   "evidence": "agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was ?insert@?$vector@PAU?$_Hashtable_node@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@UFactionStruct@CFactionDatabaseClass@@@std@@@std@@V?$_Bucket_allocator@PAU?$_Hashtable_node@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@UFactionStruct@CFactionDatabaseClass@@@std@@@std@@@2@@std@@QAEXPAPAU?$_Hashtable_node@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@UFactionStruct@CFactionDatabaseClass@@@std@@@2@IABQAU32@@Z",
   "replaces": "?insert@?$vector@PAU?$_Hashtable_node@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@UFactionStruct@CFactionDatabaseClass@@@std@@@std@@V?$_Bucket_allocator@PAU?$_Hashtable_node@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@UFactionStruct@CFactionDatabaseClass@@@std@@@std@@@2@@std@@QAEXPAPAU?$_Hashtable_node@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@UFactionStruct@CFactionDatabaseClass@@@std@@@2@IABQAU32@@Z"
  },
  {
   "address": "0x7E5B10",
-  "symbol": "?find_or_insert@?$hashtable@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@UFactionStruct@FactionDatabaseClass@@@std@@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@2@U?$hash@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@U?$_Select1st@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@UFactionStruct@FactionDatabaseClass@@@std@@@2@U?$equal_to@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@V?$allocator@UFactionStruct@FactionDatabaseClass@@@2@@std@@QAEAAU?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@UFactionStruct@FactionDatabaseClass@@@2@ABU32@@Z",
+  "symbol": "?find_or_insert@?$hashtable@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@UFactionStruct@FactionDatabaseClass@@@std@@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@2@U?$hash@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@U?$select1st@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@UFactionStruct@FactionDatabaseClass@@@std@@@2@U?$equal_to@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@V?$allocator@UFactionStruct@FactionDatabaseClass@@@2@@std@@QAEAAU?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@UFactionStruct@FactionDatabaseClass@@@2@ABU32@@Z",
   "evidence": "agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was ?find_or_insert@?$hashtable@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@UFactionStruct@CFactionDatabaseClass@@@std@@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@2@U?$hash@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@U?$_Select1st@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@UFactionStruct@CFactionDatabaseClass@@@std@@@2@U?$equal_to@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@V?$allocator@UFactionStruct@CFactionDatabaseClass@@@2@@std@@QAEAAU?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@UFactionStruct@CFactionDatabaseClass@@@2@ABU32@@Z",
   "replaces": "?find_or_insert@?$hashtable@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@UFactionStruct@CFactionDatabaseClass@@@std@@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@2@U?$hash@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@U?$_Select1st@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@UFactionStruct@CFactionDatabaseClass@@@std@@@2@U?$equal_to@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@V?$allocator@UFactionStruct@CFactionDatabaseClass@@@2@@std@@QAEAAU?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@UFactionStruct@CFactionDatabaseClass@@@2@ABU32@@Z"
  },
  {
   "address": "0x7E5C40",
-  "symbol": "?_Construct@std@@YAXPAPAU?$_Hashtable_node@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@UFactionStruct@FactionDatabaseClass@@@std@@@1@ABQAU21@@Z",
+  "symbol": "?_Construct@std@@YAXPAPAU?$__hashtable_node@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@UFactionStruct@FactionDatabaseClass@@@std@@@1@ABQAU21@@Z",
   "evidence": "agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was std::_Construct",
   "replaces": "?_Construct@std@@YAXPAPAU?$_Hashtable_node@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@UFactionStruct@CFactionDatabaseClass@@@std@@@1@ABQAU21@@Z"
  },
  {
   "address": "0x7E5C70",
-  "symbol": "?resize@?$hashtable@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@UFactionStruct@FactionDatabaseClass@@@std@@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@2@U?$hash@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@U?$_Select1st@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@UFactionStruct@FactionDatabaseClass@@@std@@@2@U?$equal_to@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@V?$allocator@UFactionStruct@FactionDatabaseClass@@@2@@std@@QAEXI@Z",
+  "symbol": "?resize@?$hashtable@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@UFactionStruct@FactionDatabaseClass@@@std@@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@2@U?$hash@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@U?$select1st@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@UFactionStruct@FactionDatabaseClass@@@std@@@2@U?$equal_to@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@V?$allocator@UFactionStruct@FactionDatabaseClass@@@2@@std@@QAEXI@Z",
   "evidence": "agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was ?resize@?$hashtable@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@UFactionStruct@CFactionDatabaseClass@@@std@@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@2@U?$hash@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@U?$_Select1st@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@UFactionStruct@CFactionDatabaseClass@@@std@@@2@U?$equal_to@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@V?$allocator@UFactionStruct@CFactionDatabaseClass@@@2@@std@@QAEXI@Z",
   "replaces": "?resize@?$hashtable@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@UFactionStruct@CFactionDatabaseClass@@@std@@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@2@U?$hash@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@U?$_Select1st@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@UFactionStruct@CFactionDatabaseClass@@@std@@@2@U?$equal_to@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@V?$allocator@UFactionStruct@CFactionDatabaseClass@@@2@@std@@QAEXI@Z"
  },
@@ -14297,7 +14297,7 @@
  },
  {
   "address": "0x6C0430",
-  "symbol": "?Load_String_Template@FontDatabaseClass@@QAEXAAVINIClass@@PADPAUStringInfo@@@Z",
+  "symbol": "?Load_String_Template@FontDatabaseClass@@QAEXAAVINIClass@@PADPAVStringInfo@@@Z",
   "evidence": "agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was FontDatabaseClass::Load_String",
   "replaces": "?Load_String@FontDatabaseClass@@QAEXAAVINIClass@@PADPAUStringInfo@@@Z"
  },
@@ -14363,13 +14363,13 @@
  },
  {
   "address": "0x6C62A0",
-  "symbol": "?find@?$hash_map@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAUStringFileEntryStruct@@U?$hash@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@U?$equal_to@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@V?$allocator@PAUStringFileEntryStruct@@@2@@std@@QAE?AU?$_Hashtable_iterator@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAUStringFileEntryStruct@@@std@@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@2@U?$hash@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@U?$_Select1st@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAUStringFileEntryStruct@@@std@@@2@U?$equal_to@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@V?$allocator@PAUStringFileEntryStruct@@@2@@2@ABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@2@@Z",
+  "symbol": "?find@?$hash_map@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAUStringFileEntryStruct@@U?$hash@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@U?$equal_to@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@V?$allocator@PAUStringFileEntryStruct@@@2@@std@@QAE?AU?$__hashtable_iterator@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAUStringFileEntryStruct@@@std@@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@2@U?$hash@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@U?$select1st@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAUStringFileEntryStruct@@@std@@@2@U?$equal_to@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@V?$allocator@PAUStringFileEntryStruct@@@2@@2@ABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@2@@Z",
   "evidence": "agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was ?find@?$hash_map@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAUFontStringFileStruct@@U?$hash@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@U?$equal_to@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@V?$allocator@PAUFontStringFileStruct@@@2@@std@@QAE?AU?$_Hashtable_iterator@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAUFontStringFileStruct@@@std@@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@2@U?$hash@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@U?$_Select1st@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAUFontStringFileStruct@@@std@@@2@U?$equal_to@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@V?$allocator@PAUFontStringFileStruct@@@2@@2@ABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@2@@Z",
   "replaces": "?find@?$hash_map@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAUFontStringFileStruct@@U?$hash@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@U?$equal_to@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@V?$allocator@PAUFontStringFileStruct@@@2@@std@@QAE?AU?$_Hashtable_iterator@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAUFontStringFileStruct@@@std@@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@2@U?$hash@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@U?$_Select1st@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAUFontStringFileStruct@@@std@@@2@U?$equal_to@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@V?$allocator@PAUFontStringFileStruct@@@2@@2@ABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@2@@Z"
  },
  {
   "address": "0x6C6370",
-  "symbol": "??0?$_Hashtable_const_iterator@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAUStringFileEntryStruct@@@std@@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@2@U?$hash@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@U?$_Select1st@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAUStringFileEntryStruct@@@std@@@2@U?$equal_to@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@V?$allocator@PAUStringFileEntryStruct@@@2@@std@@QAE@ABU?$_Hashtable_iterator@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAUStringFileEntryStruct@@@std@@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@2@U?$hash@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@U?$_Select1st@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAUStringFileEntryStruct@@@std@@@2@U?$equal_to@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@V?$allocator@PAUStringFileEntryStruct@@@2@@1@@Z",
+  "symbol": "??0?$__hashtable_const_iterator@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAUStringFileEntryStruct@@@std@@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@2@U?$hash@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@U?$select1st@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAUStringFileEntryStruct@@@std@@@2@U?$equal_to@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@V?$allocator@PAUStringFileEntryStruct@@@2@@std@@QAE@ABU?$__hashtable_iterator@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAUStringFileEntryStruct@@@std@@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@2@U?$hash@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@U?$select1st@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAUStringFileEntryStruct@@@std@@@2@U?$equal_to@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@V?$allocator@PAUStringFileEntryStruct@@@2@@1@@Z",
   "evidence": "agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was ??0?$_Hashtable_const_iterator@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAUFontStringFileStruct@@@std@@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@2@U?$hash@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@U?$_Select1st@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAUFontStringFileStruct@@@std@@@2@U?$equal_to@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@V?$allocator@PAUFontStringFileStruct@@@2@@std@@QAE@ABU?$_Hashtable_iterator@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAUFontStringFileStruct@@@std@@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@2@U?$hash@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@U?$_Select1st@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAUFontStringFileStruct@@@std@@@2@U?$equal_to@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@V?$allocator@PAUFontStringFileStruct@@@2@@1@@Z",
   "replaces": "??0?$_Hashtable_const_iterator@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAUFontStringFileStruct@@@std@@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@2@U?$hash@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@U?$_Select1st@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAUFontStringFileStruct@@@std@@@2@U?$equal_to@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@V?$allocator@PAUFontStringFileStruct@@@2@@std@@QAE@ABU?$_Hashtable_iterator@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAUFontStringFileStruct@@@std@@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@2@U?$hash@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@U?$_Select1st@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAUFontStringFileStruct@@@std@@@2@U?$equal_to@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@V?$allocator@PAUFontStringFileStruct@@@2@@1@@Z"
  },
@@ -14393,13 +14393,13 @@
  },
  {
   "address": "0x6C6530",
-  "symbol": "?begin@?$hashtable@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAUColorInfoStruct@@@std@@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@2@U?$hash@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@U?$_Select1st@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAUColorInfoStruct@@@std@@@2@U?$equal_to@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@V?$allocator@PAUColorInfoStruct@@@2@@std@@QAE?AU?$_Hashtable_iterator@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAUColorInfoStruct@@@std@@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@2@U?$hash@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@U?$_Select1st@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAUColorInfoStruct@@@std@@@2@U?$equal_to@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@V?$allocator@PAUColorInfoStruct@@@2@@2@XZ",
+  "symbol": "?begin@?$hashtable@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAUColorInfoStruct@@@std@@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@2@U?$hash@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@U?$select1st@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAUColorInfoStruct@@@std@@@2@U?$equal_to@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@V?$allocator@PAUColorInfoStruct@@@2@@std@@QAE?AU?$__hashtable_iterator@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAUColorInfoStruct@@@std@@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@2@U?$hash@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@U?$select1st@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAUColorInfoStruct@@@std@@@2@U?$equal_to@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@V?$allocator@PAUColorInfoStruct@@@2@@2@XZ",
   "evidence": "agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was ?begin@?$hashtable@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAUFontColorStruct@@@std@@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@2@U?$hash@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@U?$_Select1st@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAUFontColorStruct@@@std@@@2@U?$equal_to@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@V?$allocator@PAUFontColorStruct@@@2@@std@@QAE?AU?$_Hashtable_iterator@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAUFontColorStruct@@@std@@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@2@U?$hash@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@U?$_Select1st@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAUFontColorStruct@@@std@@@2@U?$equal_to@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@V?$allocator@PAUFontColorStruct@@@2@@2@XZ",
   "replaces": "?begin@?$hashtable@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAUFontColorStruct@@@std@@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@2@U?$hash@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@U?$_Select1st@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAUFontColorStruct@@@std@@@2@U?$equal_to@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@V?$allocator@PAUFontColorStruct@@@2@@std@@QAE?AU?$_Hashtable_iterator@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAUFontColorStruct@@@std@@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@2@U?$hash@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@U?$_Select1st@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAUFontColorStruct@@@std@@@2@U?$equal_to@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@V?$allocator@PAUFontColorStruct@@@2@@2@XZ"
  },
  {
   "address": "0x6C65A0",
-  "symbol": "?find@?$hashtable@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAUColorInfoStruct@@@std@@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@2@U?$hash@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@U?$_Select1st@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAUColorInfoStruct@@@std@@@2@U?$equal_to@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@V?$allocator@PAUColorInfoStruct@@@2@@std@@QAE?AU?$_Hashtable_iterator@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAUColorInfoStruct@@@std@@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@2@U?$hash@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@U?$_Select1st@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAUColorInfoStruct@@@std@@@2@U?$equal_to@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@V?$allocator@PAUColorInfoStruct@@@2@@2@ABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@2@@Z",
+  "symbol": "?find@?$hashtable@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAUColorInfoStruct@@@std@@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@2@U?$hash@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@U?$select1st@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAUColorInfoStruct@@@std@@@2@U?$equal_to@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@V?$allocator@PAUColorInfoStruct@@@2@@std@@QAE?AU?$__hashtable_iterator@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAUColorInfoStruct@@@std@@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@2@U?$hash@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@U?$select1st@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAUColorInfoStruct@@@std@@@2@U?$equal_to@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@V?$allocator@PAUColorInfoStruct@@@2@@2@ABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@2@@Z",
   "evidence": "agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was ?find@?$hashtable@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAUFontColorStruct@@@std@@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@2@U?$hash@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@U?$_Select1st@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAUFontColorStruct@@@std@@@2@U?$equal_to@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@V?$allocator@PAUFontColorStruct@@@2@@std@@QAE?AU?$_Hashtable_iterator@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAUFontColorStruct@@@std@@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@2@U?$hash@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@U?$_Select1st@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAUFontColorStruct@@@std@@@2@U?$equal_to@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@V?$allocator@PAUFontColorStruct@@@2@@2@ABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@2@@Z",
   "replaces": "?find@?$hashtable@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAUFontColorStruct@@@std@@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@2@U?$hash@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@U?$_Select1st@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAUFontColorStruct@@@std@@@2@U?$equal_to@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@V?$allocator@PAUFontColorStruct@@@2@@std@@QAE?AU?$_Hashtable_iterator@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAUFontColorStruct@@@std@@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@2@U?$hash@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@U?$_Select1st@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAUFontColorStruct@@@std@@@2@U?$equal_to@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@V?$allocator@PAUFontColorStruct@@@2@@2@ABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@2@@Z"
  },
@@ -14411,19 +14411,19 @@
  },
  {
   "address": "0x6C6800",
-  "symbol": "??1?$vector@PAU?$_Hashtable_node@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAUColorInfoStruct@@@std@@@std@@V?$_Bucket_allocator@PAU?$_Hashtable_node@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAUColorInfoStruct@@@std@@@std@@@2@@std@@QAE@XZ",
+  "symbol": "??1?$vector@PAU?$__hashtable_node@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAUColorInfoStruct@@@std@@@std@@V?$_Bucket_allocator@PAU?$__hashtable_node@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAUColorInfoStruct@@@std@@@std@@@2@@std@@QAE@XZ",
   "evidence": "agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was ??1?$vector@PAU?$_Hashtable_node@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAUFontColorStruct@@@std@@@std@@V?$_Bucket_allocator@PAU?$_Hashtable_node@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAUFontColorStruct@@@std@@@std@@@2@@std@@QAE@XZ",
   "replaces": "??1?$vector@PAU?$_Hashtable_node@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAUFontColorStruct@@@std@@@std@@V?$_Bucket_allocator@PAU?$_Hashtable_node@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAUFontColorStruct@@@std@@@std@@@2@@std@@QAE@XZ"
  },
  {
   "address": "0x6C6840",
-  "symbol": "?begin@?$hashtable@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAUEffectInfoStruct@@@std@@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@2@U?$hash@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@U?$_Select1st@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAUEffectInfoStruct@@@std@@@2@U?$equal_to@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@V?$allocator@PAUEffectInfoStruct@@@2@@std@@QAE?AU?$_Hashtable_iterator@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAUEffectInfoStruct@@@std@@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@2@U?$hash@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@U?$_Select1st@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAUEffectInfoStruct@@@std@@@2@U?$equal_to@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@V?$allocator@PAUEffectInfoStruct@@@2@@2@XZ",
+  "symbol": "?begin@?$hashtable@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAUEffectInfoStruct@@@std@@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@2@U?$hash@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@U?$select1st@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAUEffectInfoStruct@@@std@@@2@U?$equal_to@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@V?$allocator@PAUEffectInfoStruct@@@2@@std@@QAE?AU?$__hashtable_iterator@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAUEffectInfoStruct@@@std@@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@2@U?$hash@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@U?$select1st@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAUEffectInfoStruct@@@std@@@2@U?$equal_to@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@V?$allocator@PAUEffectInfoStruct@@@2@@2@XZ",
   "evidence": "agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was ?begin@?$hashtable@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAUFontEffectStruct@@@std@@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@2@U?$hash@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@U?$_Select1st@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAUFontEffectStruct@@@std@@@2@U?$equal_to@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@V?$allocator@PAUFontEffectStruct@@@2@@std@@QAE?AU?$_Hashtable_iterator@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAUFontEffectStruct@@@std@@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@2@U?$hash@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@U?$_Select1st@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAUFontEffectStruct@@@std@@@2@U?$equal_to@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@V?$allocator@PAUFontEffectStruct@@@2@@2@XZ",
   "replaces": "?begin@?$hashtable@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAUFontEffectStruct@@@std@@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@2@U?$hash@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@U?$_Select1st@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAUFontEffectStruct@@@std@@@2@U?$equal_to@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@V?$allocator@PAUFontEffectStruct@@@2@@std@@QAE?AU?$_Hashtable_iterator@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAUFontEffectStruct@@@std@@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@2@U?$hash@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@U?$_Select1st@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAUFontEffectStruct@@@std@@@2@U?$equal_to@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@V?$allocator@PAUFontEffectStruct@@@2@@2@XZ"
  },
  {
   "address": "0x6C68B0",
-  "symbol": "?find@?$hashtable@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAUEffectInfoStruct@@@std@@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@2@U?$hash@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@U?$_Select1st@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAUEffectInfoStruct@@@std@@@2@U?$equal_to@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@V?$allocator@PAUEffectInfoStruct@@@2@@std@@QAE?AU?$_Hashtable_iterator@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAUEffectInfoStruct@@@std@@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@2@U?$hash@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@U?$_Select1st@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAUEffectInfoStruct@@@std@@@2@U?$equal_to@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@V?$allocator@PAUEffectInfoStruct@@@2@@2@ABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@2@@Z",
+  "symbol": "?find@?$hashtable@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAUEffectInfoStruct@@@std@@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@2@U?$hash@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@U?$select1st@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAUEffectInfoStruct@@@std@@@2@U?$equal_to@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@V?$allocator@PAUEffectInfoStruct@@@2@@std@@QAE?AU?$__hashtable_iterator@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAUEffectInfoStruct@@@std@@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@2@U?$hash@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@U?$select1st@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAUEffectInfoStruct@@@std@@@2@U?$equal_to@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@V?$allocator@PAUEffectInfoStruct@@@2@@2@ABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@2@@Z",
   "evidence": "agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was ?find@?$hashtable@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAUFontEffectStruct@@@std@@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@2@U?$hash@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@U?$_Select1st@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAUFontEffectStruct@@@std@@@2@U?$equal_to@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@V?$allocator@PAUFontEffectStruct@@@2@@std@@QAE?AU?$_Hashtable_iterator@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAUFontEffectStruct@@@std@@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@2@U?$hash@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@U?$_Select1st@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAUFontEffectStruct@@@std@@@2@U?$equal_to@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@V?$allocator@PAUFontEffectStruct@@@2@@2@ABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@2@@Z",
   "replaces": "?find@?$hashtable@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAUFontEffectStruct@@@std@@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@2@U?$hash@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@U?$_Select1st@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAUFontEffectStruct@@@std@@@2@U?$equal_to@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@V?$allocator@PAUFontEffectStruct@@@2@@std@@QAE?AU?$_Hashtable_iterator@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAUFontEffectStruct@@@std@@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@2@U?$hash@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@U?$_Select1st@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAUFontEffectStruct@@@std@@@2@U?$equal_to@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@V?$allocator@PAUFontEffectStruct@@@2@@2@ABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@2@@Z"
  },
@@ -14435,199 +14435,199 @@
  },
  {
   "address": "0x6C6B10",
-  "symbol": "??1?$vector@PAU?$_Hashtable_node@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAUEffectInfoStruct@@@std@@@std@@V?$_Bucket_allocator@PAU?$_Hashtable_node@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAUEffectInfoStruct@@@std@@@std@@@2@@std@@QAE@XZ",
+  "symbol": "??1?$vector@PAU?$__hashtable_node@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAUEffectInfoStruct@@@std@@@std@@V?$_Bucket_allocator@PAU?$__hashtable_node@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAUEffectInfoStruct@@@std@@@std@@@2@@std@@QAE@XZ",
   "evidence": "agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was ??1?$vector@PAU?$_Hashtable_node@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAUFontEffectStruct@@@std@@@std@@V?$_Bucket_allocator@PAU?$_Hashtable_node@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAUFontEffectStruct@@@std@@@std@@@2@@std@@QAE@XZ",
   "replaces": "??1?$vector@PAU?$_Hashtable_node@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAUFontEffectStruct@@@std@@@std@@V?$_Bucket_allocator@PAU?$_Hashtable_node@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAUFontEffectStruct@@@std@@@std@@@2@@std@@QAE@XZ"
  },
  {
   "address": "0x6C6E60",
-  "symbol": "?begin@?$hashtable@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAUStringFileEntryStruct@@@std@@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@2@U?$hash@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@U?$_Select1st@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAUStringFileEntryStruct@@@std@@@2@U?$equal_to@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@V?$allocator@PAUStringFileEntryStruct@@@2@@std@@QAE?AU?$_Hashtable_iterator@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAUStringFileEntryStruct@@@std@@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@2@U?$hash@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@U?$_Select1st@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAUStringFileEntryStruct@@@std@@@2@U?$equal_to@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@V?$allocator@PAUStringFileEntryStruct@@@2@@2@XZ",
+  "symbol": "?begin@?$hashtable@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAUStringFileEntryStruct@@@std@@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@2@U?$hash@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@U?$select1st@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAUStringFileEntryStruct@@@std@@@2@U?$equal_to@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@V?$allocator@PAUStringFileEntryStruct@@@2@@std@@QAE?AU?$__hashtable_iterator@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAUStringFileEntryStruct@@@std@@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@2@U?$hash@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@U?$select1st@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAUStringFileEntryStruct@@@std@@@2@U?$equal_to@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@V?$allocator@PAUStringFileEntryStruct@@@2@@2@XZ",
   "evidence": "agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was ?begin@?$hashtable@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAUFontStringFileStruct@@@std@@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@2@U?$hash@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@U?$_Select1st@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAUFontStringFileStruct@@@std@@@2@U?$equal_to@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@V?$allocator@PAUFontStringFileStruct@@@2@@std@@QAE?AU?$_Hashtable_iterator@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAUFontStringFileStruct@@@std@@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@2@U?$hash@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@U?$_Select1st@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAUFontStringFileStruct@@@std@@@2@U?$equal_to@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@V?$allocator@PAUFontStringFileStruct@@@2@@2@XZ",
   "replaces": "?begin@?$hashtable@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAUFontStringFileStruct@@@std@@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@2@U?$hash@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@U?$_Select1st@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAUFontStringFileStruct@@@std@@@2@U?$equal_to@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@V?$allocator@PAUFontStringFileStruct@@@2@@std@@QAE?AU?$_Hashtable_iterator@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAUFontStringFileStruct@@@std@@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@2@U?$hash@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@U?$_Select1st@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAUFontStringFileStruct@@@std@@@2@U?$equal_to@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@V?$allocator@PAUFontStringFileStruct@@@2@@2@XZ"
  },
  {
   "address": "0x6C6ED0",
-  "symbol": "?find@?$hashtable@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAUStringFileEntryStruct@@@std@@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@2@U?$hash@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@U?$_Select1st@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAUStringFileEntryStruct@@@std@@@2@U?$equal_to@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@V?$allocator@PAUStringFileEntryStruct@@@2@@std@@QAE?AU?$_Hashtable_iterator@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAUStringFileEntryStruct@@@std@@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@2@U?$hash@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@U?$_Select1st@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAUStringFileEntryStruct@@@std@@@2@U?$equal_to@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@V?$allocator@PAUStringFileEntryStruct@@@2@@2@ABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@2@@Z",
+  "symbol": "?find@?$hashtable@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAUStringFileEntryStruct@@@std@@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@2@U?$hash@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@U?$select1st@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAUStringFileEntryStruct@@@std@@@2@U?$equal_to@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@V?$allocator@PAUStringFileEntryStruct@@@2@@std@@QAE?AU?$__hashtable_iterator@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAUStringFileEntryStruct@@@std@@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@2@U?$hash@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@U?$select1st@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAUStringFileEntryStruct@@@std@@@2@U?$equal_to@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@V?$allocator@PAUStringFileEntryStruct@@@2@@2@ABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@2@@Z",
   "evidence": "agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was ?find@?$hashtable@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAUFontStringFileStruct@@@std@@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@2@U?$hash@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@U?$_Select1st@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAUFontStringFileStruct@@@std@@@2@U?$equal_to@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@V?$allocator@PAUFontStringFileStruct@@@2@@std@@QAE?AU?$_Hashtable_iterator@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAUFontStringFileStruct@@@std@@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@2@U?$hash@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@U?$_Select1st@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAUFontStringFileStruct@@@std@@@2@U?$equal_to@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@V?$allocator@PAUFontStringFileStruct@@@2@@2@ABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@2@@Z",
   "replaces": "?find@?$hashtable@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAUFontStringFileStruct@@@std@@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@2@U?$hash@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@U?$_Select1st@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAUFontStringFileStruct@@@std@@@2@U?$equal_to@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@V?$allocator@PAUFontStringFileStruct@@@2@@std@@QAE?AU?$_Hashtable_iterator@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAUFontStringFileStruct@@@std@@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@2@U?$hash@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@U?$_Select1st@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAUFontStringFileStruct@@@std@@@2@U?$equal_to@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@V?$allocator@PAUFontStringFileStruct@@@2@@2@ABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@2@@Z"
  },
  {
   "address": "0x6C6FA0",
-  "symbol": "??1?$vector@PAU?$_Hashtable_node@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAUStringFileEntryStruct@@@std@@@std@@V?$_Bucket_allocator@PAU?$_Hashtable_node@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAUStringFileEntryStruct@@@std@@@std@@@2@@std@@QAE@XZ",
+  "symbol": "??1?$vector@PAU?$__hashtable_node@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAUStringFileEntryStruct@@@std@@@std@@V?$_Bucket_allocator@PAU?$__hashtable_node@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAUStringFileEntryStruct@@@std@@@std@@@2@@std@@QAE@XZ",
   "evidence": "agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was ??1?$vector@PAU?$_Hashtable_node@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAUFontStringFileStruct@@@std@@@std@@V?$_Bucket_allocator@PAU?$_Hashtable_node@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAUFontStringFileStruct@@@std@@@std@@@2@@std@@QAE@XZ",
   "replaces": "??1?$vector@PAU?$_Hashtable_node@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAUFontStringFileStruct@@@std@@@std@@V?$_Bucket_allocator@PAU?$_Hashtable_node@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAUFontStringFileStruct@@@std@@@std@@@2@@std@@QAE@XZ"
  },
  {
   "address": "0x6C7280",
-  "symbol": "?_M_initialize_buckets@?$hashtable@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAUColorInfoStruct@@@std@@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@2@U?$hash@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@U?$_Select1st@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAUColorInfoStruct@@@std@@@2@U?$equal_to@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@V?$allocator@PAUColorInfoStruct@@@2@@std@@AAEXI@Z",
+  "symbol": "?initialize_buckets@?$hashtable@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAUColorInfoStruct@@@std@@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@2@U?$hash@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@U?$select1st@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAUColorInfoStruct@@@std@@@2@U?$equal_to@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@V?$allocator@PAUColorInfoStruct@@@2@@std@@AAEXI@Z",
   "evidence": "agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was ?_M_initialize_buckets@?$hashtable@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAUFontColorStruct@@@std@@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@2@U?$hash@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@U?$_Select1st@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAUFontColorStruct@@@std@@@2@U?$equal_to@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@V?$allocator@PAUFontColorStruct@@@2@@std@@AAEXI@Z",
   "replaces": "?_M_initialize_buckets@?$hashtable@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAUFontColorStruct@@@std@@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@2@U?$hash@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@U?$_Select1st@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAUFontColorStruct@@@std@@@2@U?$equal_to@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@V?$allocator@PAUFontColorStruct@@@2@@std@@AAEXI@Z"
  },
  {
   "address": "0x6C75C0",
-  "symbol": "?size@?$vector@PAU?$_Hashtable_node@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAUColorInfoStruct@@@std@@@std@@V?$_Bucket_allocator@PAU?$_Hashtable_node@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAUColorInfoStruct@@@std@@@std@@@2@@std@@QBEIXZ",
+  "symbol": "?size@?$vector@PAU?$__hashtable_node@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAUColorInfoStruct@@@std@@@std@@V?$_Bucket_allocator@PAU?$__hashtable_node@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAUColorInfoStruct@@@std@@@std@@@2@@std@@QBEIXZ",
   "evidence": "agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was ?size@?$vector@PAU?$_Hashtable_node@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAUFontColorStruct@@@std@@@std@@V?$_Bucket_allocator@PAU?$_Hashtable_node@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAUFontColorStruct@@@std@@@std@@@2@@std@@QBEIXZ",
   "replaces": "?size@?$vector@PAU?$_Hashtable_node@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAUFontColorStruct@@@std@@@std@@V?$_Bucket_allocator@PAU?$_Hashtable_node@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAUFontColorStruct@@@std@@@std@@@2@@std@@QBEIXZ"
  },
  {
   "address": "0x6C75F0",
-  "symbol": "?_Destroy@?$vector@PAU?$_Hashtable_node@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAUColorInfoStruct@@@std@@@std@@V?$_Bucket_allocator@PAU?$_Hashtable_node@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAUColorInfoStruct@@@std@@@std@@@2@@std@@IAEXPAPAU?$_Hashtable_node@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAUColorInfoStruct@@@std@@@2@0@Z",
+  "symbol": "?_Destroy@?$vector@PAU?$__hashtable_node@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAUColorInfoStruct@@@std@@@std@@V?$_Bucket_allocator@PAU?$__hashtable_node@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAUColorInfoStruct@@@std@@@std@@@2@@std@@IAEXPAPAU?$__hashtable_node@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAUColorInfoStruct@@@std@@@2@0@Z",
   "evidence": "agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was ?_Destroy@?$vector@PAU?$_Hashtable_node@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAUFontColorStruct@@@std@@@std@@V?$_Bucket_allocator@PAU?$_Hashtable_node@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAUFontColorStruct@@@std@@@std@@@2@@std@@IAEXPAPAU?$_Hashtable_node@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAUFontColorStruct@@@std@@@2@0@Z",
   "replaces": "?_Destroy@?$vector@PAU?$_Hashtable_node@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAUFontColorStruct@@@std@@@std@@V?$_Bucket_allocator@PAU?$_Hashtable_node@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAUFontColorStruct@@@std@@@std@@@2@@std@@IAEXPAPAU?$_Hashtable_node@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAUFontColorStruct@@@std@@@2@0@Z"
  },
  {
   "address": "0x6C7610",
-  "symbol": "?_M_initialize_buckets@?$hashtable@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAUEffectInfoStruct@@@std@@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@2@U?$hash@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@U?$_Select1st@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAUEffectInfoStruct@@@std@@@2@U?$equal_to@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@V?$allocator@PAUEffectInfoStruct@@@2@@std@@AAEXI@Z",
+  "symbol": "?initialize_buckets@?$hashtable@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAUEffectInfoStruct@@@std@@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@2@U?$hash@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@U?$select1st@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAUEffectInfoStruct@@@std@@@2@U?$equal_to@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@V?$allocator@PAUEffectInfoStruct@@@2@@std@@AAEXI@Z",
   "evidence": "agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was ?_M_initialize_buckets@?$hashtable@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAUFontEffectStruct@@@std@@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@2@U?$hash@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@U?$_Select1st@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAUFontEffectStruct@@@std@@@2@U?$equal_to@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@V?$allocator@PAUFontEffectStruct@@@2@@std@@AAEXI@Z",
   "replaces": "?_M_initialize_buckets@?$hashtable@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAUFontEffectStruct@@@std@@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@2@U?$hash@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@U?$_Select1st@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAUFontEffectStruct@@@std@@@2@U?$equal_to@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@V?$allocator@PAUFontEffectStruct@@@2@@std@@AAEXI@Z"
  },
  {
   "address": "0x6C7950",
-  "symbol": "?size@?$vector@PAU?$_Hashtable_node@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAUEffectInfoStruct@@@std@@@std@@V?$_Bucket_allocator@PAU?$_Hashtable_node@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAUEffectInfoStruct@@@std@@@std@@@2@@std@@QBEIXZ",
+  "symbol": "?size@?$vector@PAU?$__hashtable_node@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAUEffectInfoStruct@@@std@@@std@@V?$_Bucket_allocator@PAU?$__hashtable_node@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAUEffectInfoStruct@@@std@@@std@@@2@@std@@QBEIXZ",
   "evidence": "agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was ?size@?$vector@PAU?$_Hashtable_node@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAUFontEffectStruct@@@std@@@std@@V?$_Bucket_allocator@PAU?$_Hashtable_node@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAUFontEffectStruct@@@std@@@std@@@2@@std@@QBEIXZ",
   "replaces": "?size@?$vector@PAU?$_Hashtable_node@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAUFontEffectStruct@@@std@@@std@@V?$_Bucket_allocator@PAU?$_Hashtable_node@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAUFontEffectStruct@@@std@@@std@@@2@@std@@QBEIXZ"
  },
  {
   "address": "0x6C7980",
-  "symbol": "?_Destroy@?$vector@PAU?$_Hashtable_node@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAUEffectInfoStruct@@@std@@@std@@V?$_Bucket_allocator@PAU?$_Hashtable_node@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAUEffectInfoStruct@@@std@@@std@@@2@@std@@IAEXPAPAU?$_Hashtable_node@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAUEffectInfoStruct@@@std@@@2@0@Z",
+  "symbol": "?_Destroy@?$vector@PAU?$__hashtable_node@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAUEffectInfoStruct@@@std@@@std@@V?$_Bucket_allocator@PAU?$__hashtable_node@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAUEffectInfoStruct@@@std@@@std@@@2@@std@@IAEXPAPAU?$__hashtable_node@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAUEffectInfoStruct@@@std@@@2@0@Z",
   "evidence": "agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was ?_Destroy@?$vector@PAU?$_Hashtable_node@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAUFontEffectStruct@@@std@@@std@@V?$_Bucket_allocator@PAU?$_Hashtable_node@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAUFontEffectStruct@@@std@@@std@@@2@@std@@IAEXPAPAU?$_Hashtable_node@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAUFontEffectStruct@@@std@@@2@0@Z",
   "replaces": "?_Destroy@?$vector@PAU?$_Hashtable_node@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAUFontEffectStruct@@@std@@@std@@V?$_Bucket_allocator@PAU?$_Hashtable_node@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAUFontEffectStruct@@@std@@@std@@@2@@std@@IAEXPAPAU?$_Hashtable_node@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAUFontEffectStruct@@@std@@@2@0@Z"
  },
  {
   "address": "0x6C7D30",
-  "symbol": "?size@?$vector@PAU?$_Hashtable_node@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAUStringFileEntryStruct@@@std@@@std@@V?$_Bucket_allocator@PAU?$_Hashtable_node@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAUStringFileEntryStruct@@@std@@@std@@@2@@std@@QBEIXZ",
+  "symbol": "?size@?$vector@PAU?$__hashtable_node@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAUStringFileEntryStruct@@@std@@@std@@V?$_Bucket_allocator@PAU?$__hashtable_node@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAUStringFileEntryStruct@@@std@@@std@@@2@@std@@QBEIXZ",
   "evidence": "agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was ?size@?$vector@PAU?$_Hashtable_node@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAUFontStringFileStruct@@@std@@@std@@V?$_Bucket_allocator@PAU?$_Hashtable_node@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAUFontStringFileStruct@@@std@@@std@@@2@@std@@QBEIXZ",
   "replaces": "?size@?$vector@PAU?$_Hashtable_node@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAUFontStringFileStruct@@@std@@@std@@V?$_Bucket_allocator@PAU?$_Hashtable_node@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAUFontStringFileStruct@@@std@@@std@@@2@@std@@QBEIXZ"
  },
  {
   "address": "0x6C7D60",
-  "symbol": "?_Destroy@?$vector@PAU?$_Hashtable_node@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAUStringFileEntryStruct@@@std@@@std@@V?$_Bucket_allocator@PAU?$_Hashtable_node@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAUStringFileEntryStruct@@@std@@@std@@@2@@std@@IAEXPAPAU?$_Hashtable_node@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAUStringFileEntryStruct@@@std@@@2@0@Z",
+  "symbol": "?_Destroy@?$vector@PAU?$__hashtable_node@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAUStringFileEntryStruct@@@std@@@std@@V?$_Bucket_allocator@PAU?$__hashtable_node@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAUStringFileEntryStruct@@@std@@@std@@@2@@std@@IAEXPAPAU?$__hashtable_node@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAUStringFileEntryStruct@@@std@@@2@0@Z",
   "evidence": "agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was ?_Destroy@?$vector@PAU?$_Hashtable_node@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAUFontStringFileStruct@@@std@@@std@@V?$_Bucket_allocator@PAU?$_Hashtable_node@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAUFontStringFileStruct@@@std@@@std@@@2@@std@@IAEXPAPAU?$_Hashtable_node@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAUFontStringFileStruct@@@std@@@2@0@Z",
   "replaces": "?_Destroy@?$vector@PAU?$_Hashtable_node@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAUFontStringFileStruct@@@std@@@std@@V?$_Bucket_allocator@PAU?$_Hashtable_node@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAUFontStringFileStruct@@@std@@@std@@@2@@std@@IAEXPAPAU?$_Hashtable_node@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAUFontStringFileStruct@@@std@@@2@0@Z"
  },
  {
   "address": "0x6C7D80",
-  "symbol": "?_M_bkt_num_key@?$hashtable@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAUColorInfoStruct@@@std@@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@2@U?$hash@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@U?$_Select1st@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAUColorInfoStruct@@@std@@@2@U?$equal_to@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@V?$allocator@PAUColorInfoStruct@@@2@@std@@ABEIABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@2@I@Z",
+  "symbol": "?bkt_num_key@?$hashtable@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAUColorInfoStruct@@@std@@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@2@U?$hash@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@U?$select1st@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAUColorInfoStruct@@@std@@@2@U?$equal_to@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@V?$allocator@PAUColorInfoStruct@@@2@@std@@ABEIABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@2@I@Z",
   "evidence": "agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was ?_M_bkt_num_key@?$hashtable@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAUFontColorStruct@@@std@@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@2@U?$hash@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@U?$_Select1st@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAUFontColorStruct@@@std@@@2@U?$equal_to@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@V?$allocator@PAUFontColorStruct@@@2@@std@@ABEIABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@2@I@Z",
   "replaces": "?_M_bkt_num_key@?$hashtable@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAUFontColorStruct@@@std@@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@2@U?$hash@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@U?$_Select1st@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAUFontColorStruct@@@std@@@2@U?$equal_to@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@V?$allocator@PAUFontColorStruct@@@2@@std@@ABEIABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@2@I@Z"
  },
  {
   "address": "0x6C7F00",
-  "symbol": "?_M_bkt_num_key@?$hashtable@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAUEffectInfoStruct@@@std@@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@2@U?$hash@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@U?$_Select1st@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAUEffectInfoStruct@@@std@@@2@U?$equal_to@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@V?$allocator@PAUEffectInfoStruct@@@2@@std@@ABEIABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@2@I@Z",
+  "symbol": "?bkt_num_key@?$hashtable@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAUEffectInfoStruct@@@std@@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@2@U?$hash@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@U?$select1st@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAUEffectInfoStruct@@@std@@@2@U?$equal_to@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@V?$allocator@PAUEffectInfoStruct@@@2@@std@@ABEIABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@2@I@Z",
   "evidence": "agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was ?_M_bkt_num_key@?$hashtable@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAUFontEffectStruct@@@std@@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@2@U?$hash@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@U?$_Select1st@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAUFontEffectStruct@@@std@@@2@U?$equal_to@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@V?$allocator@PAUFontEffectStruct@@@2@@std@@ABEIABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@2@I@Z",
   "replaces": "?_M_bkt_num_key@?$hashtable@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAUFontEffectStruct@@@std@@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@2@U?$hash@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@U?$_Select1st@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAUFontEffectStruct@@@std@@@2@U?$equal_to@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@V?$allocator@PAUFontEffectStruct@@@2@@std@@ABEIABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@2@I@Z"
  },
  {
   "address": "0x6C8200",
-  "symbol": "?_M_bkt_num_key@?$hashtable@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAUStringFileEntryStruct@@@std@@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@2@U?$hash@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@U?$_Select1st@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAUStringFileEntryStruct@@@std@@@2@U?$equal_to@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@V?$allocator@PAUStringFileEntryStruct@@@2@@std@@ABEIABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@2@I@Z",
+  "symbol": "?bkt_num_key@?$hashtable@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAUStringFileEntryStruct@@@std@@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@2@U?$hash@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@U?$select1st@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAUStringFileEntryStruct@@@std@@@2@U?$equal_to@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@V?$allocator@PAUStringFileEntryStruct@@@2@@std@@ABEIABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@2@I@Z",
   "evidence": "agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was ?_M_bkt_num_key@?$hashtable@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAUFontStringFileStruct@@@std@@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@2@U?$hash@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@U?$_Select1st@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAUFontStringFileStruct@@@std@@@2@U?$equal_to@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@V?$allocator@PAUFontStringFileStruct@@@2@@std@@ABEIABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@2@I@Z",
   "replaces": "?_M_bkt_num_key@?$hashtable@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAUFontStringFileStruct@@@std@@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@2@U?$hash@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@U?$_Select1st@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAUFontStringFileStruct@@@std@@@2@U?$equal_to@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@V?$allocator@PAUFontStringFileStruct@@@2@@std@@ABEIABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@2@I@Z"
  },
  {
   "address": "0x6C8380",
-  "symbol": "?insert@?$vector@PAU?$_Hashtable_node@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAUStringFileEntryStruct@@@std@@@std@@V?$_Bucket_allocator@PAU?$_Hashtable_node@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAUStringFileEntryStruct@@@std@@@std@@@2@@std@@QAEXPAPAU?$_Hashtable_node@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAUStringFileEntryStruct@@@std@@@2@IABQAU32@@Z",
+  "symbol": "?insert@?$vector@PAU?$__hashtable_node@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAUStringFileEntryStruct@@@std@@@std@@V?$_Bucket_allocator@PAU?$__hashtable_node@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAUStringFileEntryStruct@@@std@@@std@@@2@@std@@QAEXPAPAU?$__hashtable_node@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAUStringFileEntryStruct@@@std@@@2@IABQAU32@@Z",
   "evidence": "agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was ?insert@?$vector@PAU?$_Hashtable_node@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAUFontStringFileStruct@@@std@@@std@@V?$_Bucket_allocator@PAU?$_Hashtable_node@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAUFontStringFileStruct@@@std@@@std@@@2@@std@@QAEXPAPAU?$_Hashtable_node@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAUFontStringFileStruct@@@std@@@2@IABQAU32@@Z",
   "replaces": "?insert@?$vector@PAU?$_Hashtable_node@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAUFontStringFileStruct@@@std@@@std@@V?$_Bucket_allocator@PAU?$_Hashtable_node@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAUFontStringFileStruct@@@std@@@std@@@2@@std@@QAEXPAPAU?$_Hashtable_node@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAUFontStringFileStruct@@@std@@@2@IABQAU32@@Z"
  },
  {
   "address": "0x6C8620",
-  "symbol": "?_Ucopy@?$vector@PAU?$_Hashtable_node@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAUColorInfoStruct@@@std@@@std@@V?$_Bucket_allocator@PAU?$_Hashtable_node@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAUColorInfoStruct@@@std@@@std@@@2@@std@@IAEPAPAU?$_Hashtable_node@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAUColorInfoStruct@@@std@@@2@PBQAU32@0PAPAU32@@Z",
+  "symbol": "?_Ucopy@?$vector@PAU?$__hashtable_node@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAUColorInfoStruct@@@std@@@std@@V?$_Bucket_allocator@PAU?$__hashtable_node@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAUColorInfoStruct@@@std@@@std@@@2@@std@@IAEPAPAU?$__hashtable_node@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAUColorInfoStruct@@@std@@@2@PBQAU32@0PAPAU32@@Z",
   "evidence": "agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was ?_Ucopy@?$vector@PAU?$_Hashtable_node@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAUFontColorStruct@@@std@@@std@@V?$_Bucket_allocator@PAU?$_Hashtable_node@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAUFontColorStruct@@@std@@@std@@@2@@std@@IAEPAPAU?$_Hashtable_node@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAUFontColorStruct@@@std@@@2@PBQAU32@0PAPAU32@@Z",
   "replaces": "?_Ucopy@?$vector@PAU?$_Hashtable_node@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAUFontColorStruct@@@std@@@std@@V?$_Bucket_allocator@PAU?$_Hashtable_node@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAUFontColorStruct@@@std@@@std@@@2@@std@@IAEPAPAU?$_Hashtable_node@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAUFontColorStruct@@@std@@@2@PBQAU32@0PAPAU32@@Z"
  },
  {
   "address": "0x6C8660",
-  "symbol": "?_Ufill@?$vector@PAU?$_Hashtable_node@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAUColorInfoStruct@@@std@@@std@@V?$_Bucket_allocator@PAU?$_Hashtable_node@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAUColorInfoStruct@@@std@@@std@@@2@@std@@IAEXPAPAU?$_Hashtable_node@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAUColorInfoStruct@@@std@@@2@IABQAU32@@Z",
+  "symbol": "?_Ufill@?$vector@PAU?$__hashtable_node@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAUColorInfoStruct@@@std@@@std@@V?$_Bucket_allocator@PAU?$__hashtable_node@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAUColorInfoStruct@@@std@@@std@@@2@@std@@IAEXPAPAU?$__hashtable_node@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAUColorInfoStruct@@@std@@@2@IABQAU32@@Z",
   "evidence": "agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was ?_Ufill@?$vector@PAU?$_Hashtable_node@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAUFontColorStruct@@@std@@@std@@V?$_Bucket_allocator@PAU?$_Hashtable_node@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAUFontColorStruct@@@std@@@std@@@2@@std@@IAEXPAPAU?$_Hashtable_node@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAUFontColorStruct@@@std@@@2@IABQAU32@@Z",
   "replaces": "?_Ufill@?$vector@PAU?$_Hashtable_node@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAUFontColorStruct@@@std@@@std@@V?$_Bucket_allocator@PAU?$_Hashtable_node@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAUFontColorStruct@@@std@@@std@@@2@@std@@IAEXPAPAU?$_Hashtable_node@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAUFontColorStruct@@@std@@@2@IABQAU32@@Z"
  },
  {
   "address": "0x6C86A0",
-  "symbol": "?_Ucopy@?$vector@PAU?$_Hashtable_node@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAUEffectInfoStruct@@@std@@@std@@V?$_Bucket_allocator@PAU?$_Hashtable_node@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAUEffectInfoStruct@@@std@@@std@@@2@@std@@IAEPAPAU?$_Hashtable_node@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAUEffectInfoStruct@@@std@@@2@PBQAU32@0PAPAU32@@Z",
+  "symbol": "?_Ucopy@?$vector@PAU?$__hashtable_node@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAUEffectInfoStruct@@@std@@@std@@V?$_Bucket_allocator@PAU?$__hashtable_node@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAUEffectInfoStruct@@@std@@@std@@@2@@std@@IAEPAPAU?$__hashtable_node@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAUEffectInfoStruct@@@std@@@2@PBQAU32@0PAPAU32@@Z",
   "evidence": "agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was ?_Ucopy@?$vector@PAU?$_Hashtable_node@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAUFontEffectStruct@@@std@@@std@@V?$_Bucket_allocator@PAU?$_Hashtable_node@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAUFontEffectStruct@@@std@@@std@@@2@@std@@IAEPAPAU?$_Hashtable_node@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAUFontEffectStruct@@@std@@@2@PBQAU32@0PAPAU32@@Z",
   "replaces": "?_Ucopy@?$vector@PAU?$_Hashtable_node@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAUFontEffectStruct@@@std@@@std@@V?$_Bucket_allocator@PAU?$_Hashtable_node@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAUFontEffectStruct@@@std@@@std@@@2@@std@@IAEPAPAU?$_Hashtable_node@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAUFontEffectStruct@@@std@@@2@PBQAU32@0PAPAU32@@Z"
  },
  {
   "address": "0x6C86E0",
-  "symbol": "?_Ufill@?$vector@PAU?$_Hashtable_node@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAUEffectInfoStruct@@@std@@@std@@V?$_Bucket_allocator@PAU?$_Hashtable_node@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAUEffectInfoStruct@@@std@@@std@@@2@@std@@IAEXPAPAU?$_Hashtable_node@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAUEffectInfoStruct@@@std@@@2@IABQAU32@@Z",
+  "symbol": "?_Ufill@?$vector@PAU?$__hashtable_node@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAUEffectInfoStruct@@@std@@@std@@V?$_Bucket_allocator@PAU?$__hashtable_node@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAUEffectInfoStruct@@@std@@@std@@@2@@std@@IAEXPAPAU?$__hashtable_node@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAUEffectInfoStruct@@@std@@@2@IABQAU32@@Z",
   "evidence": "agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was ?_Ufill@?$vector@PAU?$_Hashtable_node@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAUFontEffectStruct@@@std@@@std@@V?$_Bucket_allocator@PAU?$_Hashtable_node@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAUFontEffectStruct@@@std@@@std@@@2@@std@@IAEXPAPAU?$_Hashtable_node@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAUFontEffectStruct@@@std@@@2@IABQAU32@@Z",
   "replaces": "?_Ufill@?$vector@PAU?$_Hashtable_node@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAUFontEffectStruct@@@std@@@std@@V?$_Bucket_allocator@PAU?$_Hashtable_node@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAUFontEffectStruct@@@std@@@std@@@2@@std@@IAEXPAPAU?$_Hashtable_node@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAUFontEffectStruct@@@std@@@2@IABQAU32@@Z"
  },
  {
   "address": "0x6C87A0",
-  "symbol": "?find_or_insert@?$hashtable@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAUColorInfoStruct@@@std@@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@2@U?$hash@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@U?$_Select1st@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAUColorInfoStruct@@@std@@@2@U?$equal_to@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@V?$allocator@PAUColorInfoStruct@@@2@@std@@QAEAAU?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAUColorInfoStruct@@@2@ABU32@@Z",
+  "symbol": "?find_or_insert@?$hashtable@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAUColorInfoStruct@@@std@@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@2@U?$hash@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@U?$select1st@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAUColorInfoStruct@@@std@@@2@U?$equal_to@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@V?$allocator@PAUColorInfoStruct@@@2@@std@@QAEAAU?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAUColorInfoStruct@@@2@ABU32@@Z",
   "evidence": "agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was ?find_or_insert@?$hashtable@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAUFontColorStruct@@@std@@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@2@U?$hash@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@U?$_Select1st@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAUFontColorStruct@@@std@@@2@U?$equal_to@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@V?$allocator@PAUFontColorStruct@@@2@@std@@QAEAAU?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAUFontColorStruct@@@2@ABU32@@Z",
   "replaces": "?find_or_insert@?$hashtable@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAUFontColorStruct@@@std@@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@2@U?$hash@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@U?$_Select1st@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAUFontColorStruct@@@std@@@2@U?$equal_to@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@V?$allocator@PAUFontColorStruct@@@2@@std@@QAEAAU?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAUFontColorStruct@@@2@ABU32@@Z"
  },
  {
   "address": "0x6C88D0",
-  "symbol": "?clear@?$hashtable@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAUColorInfoStruct@@@std@@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@2@U?$hash@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@U?$_Select1st@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAUColorInfoStruct@@@std@@@2@U?$equal_to@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@V?$allocator@PAUColorInfoStruct@@@2@@std@@QAEXXZ",
+  "symbol": "?clear@?$hashtable@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAUColorInfoStruct@@@std@@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@2@U?$hash@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@U?$select1st@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAUColorInfoStruct@@@std@@@2@U?$equal_to@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@V?$allocator@PAUColorInfoStruct@@@2@@std@@QAEXXZ",
   "evidence": "agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was ?clear@?$hashtable@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAUFontColorStruct@@@std@@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@2@U?$hash@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@U?$_Select1st@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAUFontColorStruct@@@std@@@2@U?$equal_to@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@V?$allocator@PAUFontColorStruct@@@2@@std@@QAEXXZ",
   "replaces": "?clear@?$hashtable@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAUFontColorStruct@@@std@@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@2@U?$hash@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@U?$_Select1st@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAUFontColorStruct@@@std@@@2@U?$equal_to@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@V?$allocator@PAUFontColorStruct@@@2@@std@@QAEXXZ"
  },
  {
   "address": "0x6C8950",
-  "symbol": "?find_or_insert@?$hashtable@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAUEffectInfoStruct@@@std@@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@2@U?$hash@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@U?$_Select1st@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAUEffectInfoStruct@@@std@@@2@U?$equal_to@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@V?$allocator@PAUEffectInfoStruct@@@2@@std@@QAEAAU?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAUEffectInfoStruct@@@2@ABU32@@Z",
+  "symbol": "?find_or_insert@?$hashtable@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAUEffectInfoStruct@@@std@@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@2@U?$hash@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@U?$select1st@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAUEffectInfoStruct@@@std@@@2@U?$equal_to@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@V?$allocator@PAUEffectInfoStruct@@@2@@std@@QAEAAU?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAUEffectInfoStruct@@@2@ABU32@@Z",
   "evidence": "agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was ?find_or_insert@?$hashtable@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAUFontEffectStruct@@@std@@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@2@U?$hash@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@U?$_Select1st@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAUFontEffectStruct@@@std@@@2@U?$equal_to@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@V?$allocator@PAUFontEffectStruct@@@2@@std@@QAEAAU?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAUFontEffectStruct@@@2@ABU32@@Z",
   "replaces": "?find_or_insert@?$hashtable@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAUFontEffectStruct@@@std@@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@2@U?$hash@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@U?$_Select1st@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAUFontEffectStruct@@@std@@@2@U?$equal_to@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@V?$allocator@PAUFontEffectStruct@@@2@@std@@QAEAAU?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAUFontEffectStruct@@@2@ABU32@@Z"
  },
  {
   "address": "0x6C8A80",
-  "symbol": "?clear@?$hashtable@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAUEffectInfoStruct@@@std@@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@2@U?$hash@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@U?$_Select1st@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAUEffectInfoStruct@@@std@@@2@U?$equal_to@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@V?$allocator@PAUEffectInfoStruct@@@2@@std@@QAEXXZ",
+  "symbol": "?clear@?$hashtable@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAUEffectInfoStruct@@@std@@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@2@U?$hash@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@U?$select1st@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAUEffectInfoStruct@@@std@@@2@U?$equal_to@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@V?$allocator@PAUEffectInfoStruct@@@2@@std@@QAEXXZ",
   "evidence": "agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was ?clear@?$hashtable@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAUFontEffectStruct@@@std@@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@2@U?$hash@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@U?$_Select1st@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAUFontEffectStruct@@@std@@@2@U?$equal_to@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@V?$allocator@PAUFontEffectStruct@@@2@@std@@QAEXXZ",
   "replaces": "?clear@?$hashtable@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAUFontEffectStruct@@@std@@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@2@U?$hash@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@U?$_Select1st@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAUFontEffectStruct@@@std@@@2@U?$equal_to@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@V?$allocator@PAUFontEffectStruct@@@2@@std@@QAEXXZ"
  },
  {
   "address": "0x6C8DF0",
-  "symbol": "?find_or_insert@?$hashtable@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAUStringFileEntryStruct@@@std@@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@2@U?$hash@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@U?$_Select1st@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAUStringFileEntryStruct@@@std@@@2@U?$equal_to@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@V?$allocator@PAUStringFileEntryStruct@@@2@@std@@QAEAAU?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAUStringFileEntryStruct@@@2@ABU32@@Z",
+  "symbol": "?find_or_insert@?$hashtable@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAUStringFileEntryStruct@@@std@@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@2@U?$hash@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@U?$select1st@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAUStringFileEntryStruct@@@std@@@2@U?$equal_to@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@V?$allocator@PAUStringFileEntryStruct@@@2@@std@@QAEAAU?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAUStringFileEntryStruct@@@2@ABU32@@Z",
   "evidence": "agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was ?find_or_insert@?$hashtable@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAUFontStringFileStruct@@@std@@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@2@U?$hash@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@U?$_Select1st@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAUFontStringFileStruct@@@std@@@2@U?$equal_to@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@V?$allocator@PAUFontStringFileStruct@@@2@@std@@QAEAAU?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAUFontStringFileStruct@@@2@ABU32@@Z",
   "replaces": "?find_or_insert@?$hashtable@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAUFontStringFileStruct@@@std@@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@2@U?$hash@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@U?$_Select1st@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAUFontStringFileStruct@@@std@@@2@U?$equal_to@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@V?$allocator@PAUFontStringFileStruct@@@2@@std@@QAEAAU?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAUFontStringFileStruct@@@2@ABU32@@Z"
  },
  {
   "address": "0x6C8F20",
-  "symbol": "?erase@?$hashtable@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAUStringFileEntryStruct@@@std@@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@2@U?$hash@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@U?$_Select1st@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAUStringFileEntryStruct@@@std@@@2@U?$equal_to@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@V?$allocator@PAUStringFileEntryStruct@@@2@@std@@QAEIABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@2@@Z",
+  "symbol": "?erase@?$hashtable@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAUStringFileEntryStruct@@@std@@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@2@U?$hash@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@U?$select1st@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAUStringFileEntryStruct@@@std@@@2@U?$equal_to@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@V?$allocator@PAUStringFileEntryStruct@@@2@@std@@QAEIABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@2@@Z",
   "evidence": "agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was ?erase@?$hashtable@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAUFontStringFileStruct@@@std@@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@2@U?$hash@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@U?$_Select1st@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAUFontStringFileStruct@@@std@@@2@U?$equal_to@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@V?$allocator@PAUFontStringFileStruct@@@2@@std@@QAEIABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@2@@Z",
   "replaces": "?erase@?$hashtable@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAUFontStringFileStruct@@@std@@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@2@U?$hash@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@U?$_Select1st@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAUFontStringFileStruct@@@std@@@2@U?$equal_to@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@V?$allocator@PAUFontStringFileStruct@@@2@@std@@QAEIABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@2@@Z"
  },
  {
   "address": "0x6C90B0",
-  "symbol": "?_Construct@std@@YAXPAPAU?$_Hashtable_node@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAUColorInfoStruct@@@std@@@1@ABQAU21@@Z",
+  "symbol": "?_Construct@std@@YAXPAPAU?$__hashtable_node@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAUColorInfoStruct@@@std@@@1@ABQAU21@@Z",
   "evidence": "agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was std::_Construct",
   "replaces": "?_Construct@std@@YAXPAPAU?$_Hashtable_node@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAUFontColorStruct@@@std@@@1@ABQAU21@@Z"
  },
  {
   "address": "0x6C90E0",
-  "symbol": "?_Construct@std@@YAXPAPAU?$_Hashtable_node@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAUEffectInfoStruct@@@std@@@1@ABQAU21@@Z",
+  "symbol": "?_Construct@std@@YAXPAPAU?$__hashtable_node@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAUEffectInfoStruct@@@std@@@1@ABQAU21@@Z",
   "evidence": "agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was std::_Construct",
   "replaces": "?_Construct@std@@YAXPAPAU?$_Hashtable_node@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAUFontEffectStruct@@@std@@@1@ABQAU21@@Z"
  },
  {
   "address": "0x6C9140",
-  "symbol": "?_Construct@std@@YAXPAPAU?$_Hashtable_node@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAUStringFileEntryStruct@@@std@@@1@ABQAU21@@Z",
+  "symbol": "?_Construct@std@@YAXPAPAU?$__hashtable_node@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAUStringFileEntryStruct@@@std@@@1@ABQAU21@@Z",
   "evidence": "agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was std::_Construct",
   "replaces": "?_Construct@std@@YAXPAPAU?$_Hashtable_node@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAUFontStringFileStruct@@@std@@@1@ABQAU21@@Z"
  },
  {
   "address": "0x6C9170",
-  "symbol": "?_M_delete_node@?$hashtable@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAUColorInfoStruct@@@std@@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@2@U?$hash@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@U?$_Select1st@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAUColorInfoStruct@@@std@@@2@U?$equal_to@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@V?$allocator@PAUColorInfoStruct@@@2@@std@@AAEXPAU?$_Hashtable_node@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAUColorInfoStruct@@@std@@@2@@Z",
+  "symbol": "?delete_node@?$hashtable@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAUColorInfoStruct@@@std@@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@2@U?$hash@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@U?$select1st@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAUColorInfoStruct@@@std@@@2@U?$equal_to@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@V?$allocator@PAUColorInfoStruct@@@2@@std@@AAEXPAU?$__hashtable_node@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAUColorInfoStruct@@@std@@@2@@Z",
   "evidence": "agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was ?_M_delete_node@?$hashtable@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAUFontColorStruct@@@std@@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@2@U?$hash@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@U?$_Select1st@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAUFontColorStruct@@@std@@@2@U?$equal_to@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@V?$allocator@PAUFontColorStruct@@@2@@std@@AAEXPAU?$_Hashtable_node@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAUFontColorStruct@@@std@@@2@@Z",
   "replaces": "?_M_delete_node@?$hashtable@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAUFontColorStruct@@@std@@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@2@U?$hash@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@U?$_Select1st@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAUFontColorStruct@@@std@@@2@U?$equal_to@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@V?$allocator@PAUFontColorStruct@@@2@@std@@AAEXPAU?$_Hashtable_node@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAUFontColorStruct@@@std@@@2@@Z"
  },
  {
   "address": "0x6C91A0",
-  "symbol": "?resize@?$hashtable@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAUColorInfoStruct@@@std@@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@2@U?$hash@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@U?$_Select1st@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAUColorInfoStruct@@@std@@@2@U?$equal_to@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@V?$allocator@PAUColorInfoStruct@@@2@@std@@QAEXI@Z",
+  "symbol": "?resize@?$hashtable@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAUColorInfoStruct@@@std@@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@2@U?$hash@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@U?$select1st@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAUColorInfoStruct@@@std@@@2@U?$equal_to@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@V?$allocator@PAUColorInfoStruct@@@2@@std@@QAEXI@Z",
   "evidence": "agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was ?resize@?$hashtable@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAUFontColorStruct@@@std@@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@2@U?$hash@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@U?$_Select1st@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAUFontColorStruct@@@std@@@2@U?$equal_to@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@V?$allocator@PAUFontColorStruct@@@2@@std@@QAEXI@Z",
   "replaces": "?resize@?$hashtable@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAUFontColorStruct@@@std@@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@2@U?$hash@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@U?$_Select1st@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAUFontColorStruct@@@std@@@2@U?$equal_to@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@V?$allocator@PAUFontColorStruct@@@2@@std@@QAEXI@Z"
  },
  {
   "address": "0x6C9380",
-  "symbol": "?resize@?$hashtable@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAUEffectInfoStruct@@@std@@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@2@U?$hash@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@U?$_Select1st@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAUEffectInfoStruct@@@std@@@2@U?$equal_to@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@V?$allocator@PAUEffectInfoStruct@@@2@@std@@QAEXI@Z",
+  "symbol": "?resize@?$hashtable@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAUEffectInfoStruct@@@std@@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@2@U?$hash@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@U?$select1st@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAUEffectInfoStruct@@@std@@@2@U?$equal_to@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@V?$allocator@PAUEffectInfoStruct@@@2@@std@@QAEXI@Z",
   "evidence": "agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was ?resize@?$hashtable@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAUFontEffectStruct@@@std@@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@2@U?$hash@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@U?$_Select1st@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAUFontEffectStruct@@@std@@@2@U?$equal_to@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@V?$allocator@PAUFontEffectStruct@@@2@@std@@QAEXI@Z",
   "replaces": "?resize@?$hashtable@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAUFontEffectStruct@@@std@@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@2@U?$hash@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@U?$_Select1st@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAUFontEffectStruct@@@std@@@2@U?$equal_to@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@V?$allocator@PAUFontEffectStruct@@@2@@std@@QAEXI@Z"
  },
  {
   "address": "0x6C9740",
-  "symbol": "?resize@?$hashtable@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAUStringFileEntryStruct@@@std@@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@2@U?$hash@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@U?$_Select1st@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAUStringFileEntryStruct@@@std@@@2@U?$equal_to@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@V?$allocator@PAUStringFileEntryStruct@@@2@@std@@QAEXI@Z",
+  "symbol": "?resize@?$hashtable@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAUStringFileEntryStruct@@@std@@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@2@U?$hash@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@U?$select1st@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAUStringFileEntryStruct@@@std@@@2@U?$equal_to@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@V?$allocator@PAUStringFileEntryStruct@@@2@@std@@QAEXI@Z",
   "evidence": "agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was ?resize@?$hashtable@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAUFontStringFileStruct@@@std@@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@2@U?$hash@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@U?$_Select1st@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAUFontStringFileStruct@@@std@@@2@U?$equal_to@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@V?$allocator@PAUFontStringFileStruct@@@2@@std@@QAEXI@Z",
   "replaces": "?resize@?$hashtable@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAUFontStringFileStruct@@@std@@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@2@U?$hash@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@U?$_Select1st@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAUFontStringFileStruct@@@std@@@2@U?$equal_to@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@V?$allocator@PAUFontStringFileStruct@@@2@@std@@QAEXI@Z"
  },
@@ -14657,7 +14657,7 @@
  },
  {
   "address": "0x6CF930",
-  "symbol": "?Create_Wrapped_Styles@ManagedFontClass@@QAEXPAUStringInfo@@PAVRenderObjClass@@@Z",
+  "symbol": "?Create_Wrapped_Styles@ManagedFontClass@@QAEXPAVStringInfo@@PAVRenderObjClass@@@Z",
   "evidence": "agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was ManagedFontClass::Unknown_6CF930",
   "replaces": "?Unknown_6CF930@ManagedFontClass@@QAEXPAUStringInfo@@PAVRenderObjClass@@@Z"
  },
@@ -14783,7 +14783,7 @@
  },
  {
   "address": "0x7102B0",
-  "symbol": "?Set_Motion@AdvancedNodeClass@@UAEXHPAM000@Z",
+  "symbol": "?Set_Motion@AdvancedNodeClass@@UAEXIPAM000@Z",
   "evidence": "agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was Unknown710110Class::Set_Motion",
   "replaces": "?Set_Motion@Unknown710110Class@@UAEXHPAM000@Z"
  },
@@ -14909,7 +14909,7 @@
  },
  {
   "address": "0x7120F0",
-  "symbol": "?Set_Motion@HermiteBlendNodeClass@@UAEXHPAM000@Z",
+  "symbol": "?Set_Motion@HermiteBlendNodeClass@@UAEXIPAM000@Z",
   "evidence": "agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was Unknown7119B0Class::Set_Motion",
   "replaces": "?Set_Motion@Unknown7119B0Class@@UAEXHPAM000@Z"
  },
@@ -14963,7 +14963,7 @@
  },
  {
   "address": "0x713370",
-  "symbol": "?Set_Motion@CachedBlendNodeClass@@UAEXHPAM000@Z",
+  "symbol": "?Set_Motion@CachedBlendNodeClass@@UAEXIPAM000@Z",
   "evidence": "agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was Unknown712DB0Class::Set_Motion",
   "replaces": "?Set_Motion@Unknown712DB0Class@@UAEXHPAM000@Z"
  },
@@ -15583,7 +15583,7 @@
  },
  {
   "address": "0x68C3E0",
-  "symbol": "?Unknown_68C3E0@@YA_NPAVSpaceClientClass@@PAVInvDataPeekItem@@ABV?$RefCountPtr@VInvDataClass@@@@H@Z",
+  "symbol": "?Unknown_68C3E0@@YA_NPAVSpaceClientClass@@PAVItemTemplateClass@@ABV?$RefCountPtr@VInvDataClass@@@@H@Z",
   "evidence": "agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was Unknown_68C3E0",
   "replaces": "?Unknown_68C3E0@@YA_NPAVSpaceClientClass@@PAVUnknown688830Item@@ABV?$RefCountPtr@VInvDataClass@@@@H@Z"
  },
@@ -15643,7 +15643,7 @@
  },
  {
   "address": "0x68EB10",
-  "symbol": "?Unknown_68EB10@InventoryRenderClass@@QAEXPAVInvDataPeekItem@@@Z",
+  "symbol": "?Unknown_68EB10@InventoryRenderClass@@QAEXPAVItemTemplateClass@@@Z",
   "evidence": "agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was InventoryRenderClass::Unknown_68EB10",
   "replaces": "?Unknown_68EB10@InventoryRenderClass@@QAEXPAVUnknown688830Item@@@Z"
  },
@@ -17234,7 +17234,7 @@
  },
  {
   "address": "0xAEE818",
-  "symbol": "??_7ItemExaminationTitleClass@@6BDynamicWindowElementClass@@@",
+  "symbol": "??_7ItemExaminationTitleClass@@6BDynamicWindowElement@@@",
   "evidence": "agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was ??_7UIItemExaminationTitleClass@@6BDynamicWindowElementClass@@@",
   "replaces": "??_7UIItemExaminationTitleClass@@6BDynamicWindowElementClass@@@",
   "kind": "vtable"
@@ -17708,7 +17708,7 @@
  },
  {
   "address": "0x797B10",
-  "symbol": "?Unknown_04@WarpCameraControllerClass@@UAEXXZ",
+  "symbol": "?Start@WarpCameraControllerClass@@UAEXXZ",
   "evidence": "agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was CameraController02Class::Unknown_04",
   "replaces": "?Unknown_04@CameraController02Class@@UAEXXZ"
  },
@@ -17720,7 +17720,7 @@
  },
  {
   "address": "0x798130",
-  "symbol": "?Unknown_0C@WarpCameraControllerClass@@UAEXXZ",
+  "symbol": "?Stop@WarpCameraControllerClass@@UAEXXZ",
   "evidence": "agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was CameraController02Class::Unknown_0C",
   "replaces": "?Unknown_0C@CameraController02Class@@UAEXXZ"
  },
@@ -19589,7 +19589,7 @@
  },
  {
   "address": "0x44BA70",
-  "symbol": "?Get_Bounds@PxBox@@QAEXPAVVector3@@0@Z",
+  "symbol": "?Get_Bounds@PxBox@@QBEXPAVVector3@@0@Z",
   "evidence": "agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was PxBox::Get_Corners",
   "replaces": "?Get_Corners@PxBox@@QAEXPAVVector3@@0@Z"
  },
@@ -19805,7 +19805,7 @@
  },
  {
   "address": "0x45A270",
-  "symbol": "?Peek_Render_Object@RenderStateLinkClass@@UAEPAVRenderObjClass@@XZ",
+  "symbol": "?Peek_Render_Object@RenderStateLinkClass@@UBEPAVRenderObjClass@@XZ",
   "evidence": "agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was Unknown45A090Class::Peek_Render_Object",
   "replaces": "?Peek_Render_Object@Unknown45A090Class@@UAEPAVRenderObjClass@@XZ"
  },
@@ -19823,7 +19823,7 @@
  },
  {
   "address": "0x45D840",
-  "symbol": "??0RenderStateMessageClass@@QAE@PAVRenderStateListClass@@HHIH@Z",
+  "symbol": "??0RenderStateMessageClass@@QAE@PBVRenderStateListClass@@HHIH@Z",
   "evidence": "agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was Unknown45D840Class::Unknown45D840Class",
   "replaces": "??0Unknown45D840Class@@QAE@PAVRenderStateListClass@@HHIH@Z"
  },
@@ -19835,7 +19835,7 @@
  },
  {
   "address": "0x45D8C0",
-  "symbol": "??0RenderStateMessageClass@@QAE@PAVRenderStateListClass@@ABV0@@Z",
+  "symbol": "??0RenderStateMessageClass@@QAE@PBVRenderStateListClass@@ABV0@@Z",
   "evidence": "agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was Unknown45D840Class::Unknown45D840Class",
   "replaces": "??0Unknown45D840Class@@QAE@PAVRenderStateListClass@@ABV0@@Z"
  },
@@ -20649,19 +20649,19 @@
  },
  {
   "address": "0x80EFF0",
-  "symbol": "?Unknown_80EFF0@@YAXPAVRenderObjClass@@AAV?$vector@UColorizationRegionStruct@@V?$allocator@UColorizationRegionStruct@@@std@@@std@@PAVEnvMapManagerClass@@@Z",
+  "symbol": "?Unknown_80EFF0@@YAXPAVRenderObjClass@@AAV?$vector@U?$pair@UColorizationHalfStruct@@U1@@std@@V?$allocator@U?$pair@UColorizationHalfStruct@@U1@@std@@@2@@std@@PAVEnvMapManagerClass@@@Z",
   "evidence": "agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was Unknown_80EFF0",
   "replaces": "?Unknown_80EFF0@@YAXPAVRenderObjClass@@AAV?$vector@UColorizationRegionStruct@@V?$allocator@UColorizationRegionStruct@@@std@@@std@@PAVEnvironmentMapManagerClass@@@Z"
  },
  {
   "address": "0x80FCE0",
-  "symbol": "?Unknown_80FCE0@@YAXPAVRenderObjClass@@AAV?$vector@UColorizationRegionStruct@@V?$allocator@UColorizationRegionStruct@@@std@@@std@@PAVEnvMapManagerClass@@PBVVector3@@@Z",
+  "symbol": "?Unknown_80FCE0@@YAXPAVRenderObjClass@@AAV?$vector@U?$pair@UColorizationHalfStruct@@U1@@std@@V?$allocator@U?$pair@UColorizationHalfStruct@@U1@@std@@@2@@std@@PAVEnvMapManagerClass@@PBVVector3@@@Z",
   "evidence": "agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was Unknown_80FCE0",
   "replaces": "?Unknown_80FCE0@@YAXPAVRenderObjClass@@AAV?$vector@UColorizationRegionStruct@@V?$allocator@UColorizationRegionStruct@@@std@@@std@@PAVEnvironmentMapManagerClass@@PBVVector3@@@Z"
  },
  {
   "address": "0x9CCD10",
-  "symbol": "?Unknown_00@CameraEffectClass@@UAE_NXZ",
+  "symbol": "__purecall",
   "evidence": "agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was UnknownAFFE6CClass::Unknown_00",
   "replaces": "?Unknown_00@UnknownAFFE6CClass@@UAE_NXZ"
  },
