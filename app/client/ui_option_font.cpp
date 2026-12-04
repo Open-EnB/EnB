@@ -205,13 +205,13 @@ bool OptionFontInterface::Process_Input(int key)
 		case 1:
 		case 3:
 			OkPressed = false;
-			Deactivate();
-			Closed = 1;
+			Close();
+
 			return(true);
 		case 2:
 			OkPressed = true;
-			Deactivate();
-			Closed = 1;
+			Close();
+
 			return(true);
 		case 4: {
 			fontDatabase->Restore_Font(FontNames[Selected].c_str());

@@ -116,8 +116,8 @@ bool UISpaceLightsClass::Process_Input(int key)
 	switch (key) {
 		case 1:
 			Restore_Lights();
-			Deactivate();
-			Closed = 1;
+			Close();
+
 			return(true);
 		case 2:
 			Save_Lights();

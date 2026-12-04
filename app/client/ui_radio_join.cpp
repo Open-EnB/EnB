@@ -84,8 +84,8 @@ void UIRadioJoinClass::Update_Render()
 	if (Entry) {
 		Entry->Update();
 		if (EntryFocused && !Entry->Active) {
-			Deactivate();
-			Closed = 1;
+			Close();
+
 			Unknown_5EB2F0();
 		}
 	}
@@ -100,8 +100,8 @@ bool UIRadioJoinClass::Process_Input(int button_id)
 		case 1:
 			SoundLibrary::Play_2D_Sound("Roll_Select02b.wav", 2);
 			Entry->Unknown_74(false);
-			Deactivate();
-			Closed = 1;
+			Close();
+
 			return(true);
 		case 2:
 			SoundLibrary::Play_2D_Sound("fontclick.wav", 2);
@@ -114,8 +114,8 @@ bool UIRadioJoinClass::Process_Input(int button_id)
 		case 3:
 			SoundLibrary::Play_2D_Sound("Roll_Select02b.wav", 2);
 			Entry->Unknown_74(false);
-			Deactivate();
-			Closed = 1;
+			Close();
+
 			if (chat) {
 				chat->Set_Window(2);
 			}
@@ -123,8 +123,8 @@ bool UIRadioJoinClass::Process_Input(int button_id)
 		case 4:
 			SoundLibrary::Play_2D_Sound("Roll_Select02b.wav", 2);
 			Entry->Unknown_74(false);
-			Deactivate();
-			Closed = 1;
+			Close();
+
 			Unknown_5EB2F0();
 			return(true);
 	}

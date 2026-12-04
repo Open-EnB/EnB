@@ -118,8 +118,8 @@ bool PopupBrowserInterface::Process_Input(int id)
 	SoundLibrary::Play_2D_Sound("Roll_Select02b.wav", 2);
 	switch (id) {
 		case 1:
-			Deactivate();
-			Closed = 1;
+			Close();
+
 			return(true);
 	}
 	return(false);

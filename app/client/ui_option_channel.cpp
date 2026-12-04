@@ -135,8 +135,8 @@ bool OptionChannelInterface::Process_Input(int key)
 	switch (key) {
 		case 1:
 			SoundLibrary::Play_2D_Sound("Roll_Select02b.wav", 2);
-			Deactivate();
-			Closed = 1;
+			Close();
+
 			return(true);
 		case 2:
 			SoundLibrary::Play_2D_Sound("Roll_Select02b.wav", 2);
@@ -144,8 +144,8 @@ bool OptionChannelInterface::Process_Input(int key)
 				chat->Unknown_565F30(1);
 			}
 			Unknown_5C93B0();
-			Deactivate();
-			Closed = 1;
+			Close();
+
 			return(true);
 		case 3:
 			SoundLibrary::Play_2D_Sound("Roll_Select02b.wav", 2);
@@ -160,8 +160,8 @@ bool OptionChannelInterface::Process_Input(int key)
 		default:
 			return(false);
 	}
-	Deactivate();
-	Closed = 1;
+	Close();
+
 	return(true);
 }
 

@@ -247,8 +247,8 @@ void GuildInterface::Update_Render()
 		}
 	}
 	if (!InterfaceMesh->Is_Hidden() && !Client->As_Space_Client()->Is_Guilded()) {
-		Deactivate();
-		Closed = 1;
+		Close();
+
 	}
 }
 
@@ -259,8 +259,8 @@ bool GuildInterface::Process_Input(int key)
 	switch (key) {
 		case 1:
 			SoundLibrary::Play_2D_Sound("Roll_Select02b.wav", 2);
-			Deactivate();
-			Closed = 1;
+			Close();
+
 			return(true);
 		case 2:
 			Unknown0C8 = 2;
@@ -671,8 +671,8 @@ void GuildInterface::Unknown_81CB90()
 		}
 		entry->Deactivate();
 		if (Unknown0C8 == 24) {
-			Deactivate();
-			Closed = 1;
+			Close();
+
 		} else {
 			Update_Buttons(true);
 		}

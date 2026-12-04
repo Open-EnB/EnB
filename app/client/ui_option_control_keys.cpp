@@ -216,21 +216,21 @@ bool OptionControlKeysInterface::Process_Input(int key)
 	switch (key) {
 		case 1:
 			key_manager->Restore_Keys();
-			Deactivate();
-			Closed = 1;
+			Close();
+
 			return(true);
 		case 2:
 			key_manager->Restore_Keys();
-			Deactivate();
-			Closed = 1;
+			Close();
+
 			if (!Mode) {
 				chat_panel->Unknown_565F30(1);
 			}
 			return(true);
 		case 3:
 			key_manager->Save();
-			Deactivate();
-			Closed = 1;
+			Close();
+
 			if (!Mode) {
 				chat_panel->Unknown_565F30(1);
 			}

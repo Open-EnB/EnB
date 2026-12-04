@@ -135,8 +135,8 @@ bool OptionSliderInterface::Process_Input(int key)
 			Apply_Sound_Options(true);
 			Client->As_Space_Client()->MainView->Unknown_514480();
 			Client->As_Space_Client()->MainView->Update_Settings();
-			Deactivate();
-			Closed = 1;
+			Close();
+
 			return(true);
 		case 2:
 			SoundLibrary::Play_2D_Sound("Roll_Select02b.wav", 2);
@@ -146,8 +146,8 @@ bool OptionSliderInterface::Process_Input(int key)
 			Unknown_5CF7E0();
 			Client->As_Space_Client()->MainView->Unknown_514480();
 			Client->As_Space_Client()->MainView->Update_Settings();
-			Deactivate();
-			Closed = 1;
+			Close();
+
 			return(true);
 		case 3:
 			SoundLibrary::Play_2D_Sound("Roll_Select02b.wav", 2);
@@ -157,14 +157,14 @@ bool OptionSliderInterface::Process_Input(int key)
 			Apply_Sound_Options(true);
 			Client->As_Space_Client()->MainView->Unknown_514480();
 			Client->As_Space_Client()->MainView->Update_Settings();
-			Deactivate();
-			Closed = 1;
+			Close();
+
 			return(true);
 		case 4:
 			SoundLibrary::Play_2D_Sound("Roll_Select02b.wav", 2);
 			chat->Unknown_565F30(10);
-			Deactivate();
-			Closed = 1;
+			Close();
+
 			return(true);
 		case 12:
 			SoundLibrary::Play_2D_Sound("fontclick.wav", 2);

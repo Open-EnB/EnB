@@ -78,8 +78,8 @@ bool RadioMainInterface::Process_Input(int key)
 	switch (key) {
 		case 1:
 			SoundLibrary::Play_2D_Sound("Roll_Select02b.wav", 2);
-			Deactivate();
-			Closed = 1;
+			Close();
+
 			return(true);
 		case 2:
 		case 3:
@@ -98,8 +98,8 @@ void RadioMainInterface::Unknown_5E9910(int key)  // NAME 1 neutral
 	ChatPanelInterface *chat = sclient->ChatPanel.Peek();	// NAME 1: neutral (D10)
 	switch (State) {
 		case 0:
-			Deactivate();
-			Closed = 1;
+			Close();
+
 			if (key == 2) {
 				Leave_Channel();
 			} else if (key == 3) {
@@ -113,8 +113,8 @@ void RadioMainInterface::Unknown_5E9910(int key)  // NAME 1 neutral
 			}
 			break;
 		case 1:
-			Deactivate();
-			Closed = 1;
+			Close();
+
 			if (key == 2) {
 				if (chat) {
 					chat->Set_Window(3);
@@ -126,8 +126,8 @@ void RadioMainInterface::Unknown_5E9910(int key)  // NAME 1 neutral
 			break;
 		case 2:
 			if (key == 2) {
-				Deactivate();
-				Closed = 1;
+				Close();
+
 				if (chat) {
 					chat->Set_Window(2);
 				}
@@ -135,12 +135,12 @@ void RadioMainInterface::Unknown_5E9910(int key)  // NAME 1 neutral
 			break;
 		case 3:
 			if (key == 2) {
-				Deactivate();
-				Closed = 1;
+				Close();
+
 				Unknown_5EA550();
 			} else if (key == 4) {
-				Deactivate();
-				Closed = 1;
+				Close();
+
 				if (chat) {
 					chat->Set_Window(9);
 				}

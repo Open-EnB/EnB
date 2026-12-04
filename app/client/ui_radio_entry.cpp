@@ -134,8 +134,8 @@ bool RadioEntryInterface::Process_Input(int key)
 			if (ConfirmGadget) {
 				ConfirmGadget->Unknown_74(false);
 			}
-			Deactivate();
-			Closed = 1;
+			Close();
+
 			return(true);
 		case 2:
 			SoundLibrary::Play_2D_Sound("fontclick.wav", 2);
@@ -187,21 +187,21 @@ void RadioEntryInterface::Unknown_5E6A20(int key)  // NAME 1 neutral
 		case 0:
 		case 1:
 			if (key == 4) {
-				Deactivate();
-				Closed = 1;
+				Close();
+
 				if (chat) {
 					chat->Set_Window(3);
 				}
 			} else if (key == 5) {
-				Deactivate();
-				Closed = 1;
+				Close();
+
 				Unknown_5E6EC0();
 			}
 			break;
 		case 2:
 			if (key == 4) {
-				Deactivate();
-				Closed = 1;
+				Close();
+
 				if (chat) {
 					chat->Set_Window(8);
 				}
@@ -307,8 +307,8 @@ void RadioEntryInterface::Unknown_5E70A0()
 		packet.Unknown34 = std::string(PasswordGadget->Get_Text());
 		packet.Unknown24 = chat->Unknown_5682C0();
 		Client->Send_Packet(&packet);
-		Deactivate();
-		Closed = 1;
+		Close();
+
 		return;
 	}
 	RefCountPtr<FontSys> title = Create_Peek(TheFontManager->Get_Style("TITLE01_Cht04", Interface_Mesh()));	// NAME 1: neutral (D10)

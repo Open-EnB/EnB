@@ -127,8 +127,8 @@ bool GMInventoryWindowClass::Process_Input(int key)
 	switch (key) {
 		case 1:
 			SoundLibrary::Play_2D_Sound("Roll_Select02b.wav", 2);
-			Deactivate();
-			Closed = 1;
+			Close();
+
 			return(true);
 		case 2:
 			SoundLibrary::Play_2D_Sound("Roll_Select02b.wav", 2);
@@ -297,8 +297,8 @@ void GMInventoryWindowClass::Remove_All()
 {
 	GMDestroyItemRequestPacketClass packet(PlayerID, NULL, true);
 	Client->Send_Packet(&packet);
-	Deactivate();
-	Closed = 1;
+	Close();
+
 }
 
 // 0x6B0F30

@@ -78,42 +78,42 @@ bool OptionMainInterface::Process_Input(int button_id)
 	switch (button_id) {
 		case 1:
 			OptionManagerClass::Instance->Save();
-			Deactivate();
-			Closed = 1;
+			Close();
+
 			return(true);
 		case 2:
-			Deactivate();
-			Closed = 1;
+			Close();
+
 			chat_panel->Unknown_565F30(4);
 			return(true);
 		case 3:
-			Deactivate();
-			Closed = 1;
+			Close();
+
 			chat_panel->Unknown_565F30(8);
 			return(true);
 		case 4:
-			Deactivate();
-			Closed = 1;
+			Close();
+
 			chat_panel->Unknown_565F30(7);
 			return(true);
 		case 5:
-			Deactivate();
-			Closed = 1;
+			Close();
+
 			chat_panel->Unknown_565F30(5);
 			return(true);
 		case 6:
-			Deactivate();
-			Closed = 1;
+			Close();
+
 			chat_panel->Unknown_565F30(6);
 			return(true);
 		case 7:
-			Deactivate();
-			Closed = 1;
+			Close();
+
 			chat_panel->Unknown_565F30(11);
 			return(true);
 		case 8:
-			Deactivate();
-			Closed = 1;
+			Close();
+
 			chat_panel->Unknown_565F30(12);
 			return(true);
 	}

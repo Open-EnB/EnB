@@ -326,8 +326,8 @@ bool StarbaseLightInterface::Process_Input(int key)
 	SoundLibrary::Play_2D_Sound("Roll_Select02b.wav", 2);
 	switch (key) {
 		case 1:
-			Deactivate();
-			Closed = 1;
+			Close();
+
 			return(true);
 		case 2:
 			Unknown_646E00();

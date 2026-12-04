@@ -181,8 +181,8 @@ bool UILogClass::Process_Input(int key)
 		{
 			SoundLibrary::Play_2D_Sound("Roll_Select02b.wav", 2);
 			Save_Page();
-			Deactivate();
-			Closed = 1;
+			Close();
+
 			IntOptionStruct *option = OptionManagerClass::Instance->Find_Int("Current_Log_Page");
 			if (option) {
 				option->Value = Page;

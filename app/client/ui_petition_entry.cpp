@@ -209,8 +209,8 @@ bool PetitionEntryInterface::Process_Input(int key)
 				Pending = 1;
 				return(true);
 			}
-			Deactivate();
-			Closed = 1;
+			Close();
+
 			return(true);
 		case 1:
 			SoundLibrary::Play_2D_Sound("Roll_Select02b.wav", 2);

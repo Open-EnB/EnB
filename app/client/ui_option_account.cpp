@@ -81,12 +81,12 @@ bool OptionAccountInterface::Process_Input(int key)
 	SoundLibrary::Play_2D_Sound("Roll_Select02b.wav", 2);
 	switch (key) {
 		case 1:
-			Deactivate();
-			Closed = 1;
+			Close();
+
 			return(true);
 		case 2:
-			Deactivate();
-			Closed = 1;
+			Close();
+
 			if (Mode == 1) {
 				chat->Unknown_565F30(5);
 			} else {

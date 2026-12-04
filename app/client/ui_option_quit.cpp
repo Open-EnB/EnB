@@ -87,12 +87,12 @@ bool OptionQuitInterface::Process_Input(int key)
 	SoundLibrary::Play_2D_Sound("Roll_Select02b.wav", 2);
 	switch (key) {
 		case 1:
-			Deactivate();
-			Closed = 1;
+			Close();
+
 			return(true);
 		case 2:
-			Deactivate();
-			Closed = 1;
+			Close();
+
 			if (!Mode) {
 				chat_panel->Unknown_565F30(1);
 			}
@@ -101,22 +101,22 @@ bool OptionQuitInterface::Process_Input(int key)
 			OptionManagerClass::Instance->Save();
 			space_client->Unknown_74BB50(1);
 			Deactivate();
-			Deactivate();
-			Closed = 1;
+			Close();
+
 			return(true);
 		case 4:
 			OptionManagerClass::Instance->Save();
 			space_client->Unknown_74BB50(3);
 			Deactivate();
-			Deactivate();
-			Closed = 1;
+			Close();
+
 			return(true);
 		case 5:
 			OptionManagerClass::Instance->Save();
 			space_client->Unknown_74BB50(2);
 			Deactivate();
-			Deactivate();
-			Closed = 1;
+			Close();
+
 			return(true);
 	}
 	return(false);
