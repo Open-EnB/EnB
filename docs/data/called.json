@@ -3158,7 +3158,7 @@
 "data:?TheInstance@WW3DAssetManager@@1PAV1@A": [
 "0xBFAEE0"
 ],
-"data:?TheOpenComboBox@@3PAVUIComboBoxClass@@A": [
+"data:?TheOpenComboBox@@3PAVComboboxInterface@@A": [
 "0xBE5BC4"
 ],
 "data:?ThePersonalityManager@@3PAVPersonalityManagerClass@@A": [
