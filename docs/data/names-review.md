@@ -7,11 +7,11 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 
 | Score | Meaning | Names | Of them in the old form |
 |---|---|---|---|
-| 5 | the client names it (a string, RTTI, an assert, `__FILE__`, the thunk order) | 3591 | 644 |
+| 5 | the client names it (a string, RTTI, an assert, `__FILE__`, the thunk order) | 3592 | 644 |
 | 4 | unused | 0 | 0 |
 | 3 | two models agree, and the name follows the conventions | 6169 | 0 |
-| 2 | one namer's description of what it is or does | 9074 | 3052 |
-| 1 | does not describe: a placeholder, a filler name (untagged declarations score 1 too: declcensus.py) | 17499 | 4788 |
+| 2 | one namer's description of what it is or does | 9100 | 3052 |
+| 1 | does not describe: a placeholder, a filler name (untagged declarations score 1 too: declcensus.py) | 17498 | 4788 |
 
 ## For review (score 3 and below)
 
@@ -2751,68 +2751,68 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `object` | `app/client/fontsys.h:66` | neutral (D10) |
 | 1 | `Unknown_6D6390` | `app/client/fontsys.h:67` | neutral (D10) |
 | 1 | `unknown` | `app/client/fontsys.h:69` | neutral (D10) |
-| 1 | `Unknown_6D5140` | `app/client/fontsys.h:73` | neutral (D10) |
-| 1 | `Unknown_6CE7D0` | `app/client/fontsys.h:74` | neutral (D10) |
-| 1 | `Unknown_6D5A80` | `app/client/fontsys.h:76` | neutral (D10) |
-| 1 | `Unknown_6D5EF0` | `app/client/fontsys.h:78` | neutral (D10), onoff as Set_Hidden's |
-| 1 | `onoff` | `app/client/fontsys.h:78` | neutral (D10), onoff as Set_Hidden's |
-| 1 | `index` | `app/client/fontsys.h:79` | neutral: parameter of Trigger_Effect |
-| 1 | `time` | `app/client/fontsys.h:79` | neutral: parameter of Trigger_Effect |
-| 1 | `on` | `app/client/fontsys.h:80` | neutral: parameter of Set_Has_Focus |
-| 1 | `Unknown_6D89C0` | `app/client/fontsys.h:80` | untagged neutral name |
-| 1 | `left` | `app/client/fontsys.h:81` | what textgadg.cpp passes |
-| 1 | `top` | `app/client/fontsys.h:81` | what textgadg.cpp passes |
-| 1 | `right` | `app/client/fontsys.h:81` | what textgadg.cpp passes |
-| 1 | `bottom` | `app/client/fontsys.h:81` | what textgadg.cpp passes |
-| 1 | `Unknown_6D88F0` | `app/client/fontsys.h:81` | untagged neutral name |
-| 1 | `Unknown_6D8650` | `app/client/fontsys.h:82` | neutral (D10) |
-| 1 | `Unknown_6D8780` | `app/client/fontsys.h:83` | neutral (D10) |
-| 1 | `x` | `app/client/fontsys.h:83` | neutral (D10) |
-| 1 | `y` | `app/client/fontsys.h:83` | neutral (D10) |
-| 1 | `Unknown_6D8A80` | `app/client/fontsys.h:86` | neutral (D10) |
-| 1 | `on` | `app/client/fontsys.h:86` | neutral (D10) |
-| 1 | `Unknown_6D87D0` | `app/client/fontsys.h:87` | neutral (D10) |
-| 1 | `on` | `app/client/fontsys.h:88` | neutral: parameter of Set_Height |
-| 1 | `Unknown_6D5F40` | `app/client/fontsys.h:89` | neutral (D10) |
-| 1 | `Unknown_6D60C0` | `app/client/fontsys.h:90` | neutral (D10) |
-| 1 | `Unknown_6CD6F0` | `app/client/fontsys.h:92` | neutral (D10) |
-| 1 | `Unknown_6CCE60` | `app/client/fontsys.h:93` | neutral (D10) |
-| 1 | `Unknown_6CDAB0` | `app/client/fontsys.h:94` | neutral (D10) |
-| 1 | `Unknown_6D5B10` | `app/client/fontsys.h:96` | neutral: neutral (D10) |
-| 1 | `Unknown_6CE4E0` | `app/client/fontsys.h:98` | neutral (D10) |
-| 1 | `font_index` | `app/client/fontsys.h:98` | neutral (D10) |
-| 1 | `unknown` | `app/client/fontsys.h:99` | neutral: parameter of Set_Text |
-| 1 | `format` | `app/client/fontsys.h:99` | neutral: parameter of Set_Text |
-| 1 | `Unknown250` | `app/client/fontsys.h:106` | neutral (D10) |
-| 1 | `Unknown254` | `app/client/fontsys.h:107` | neutral (D10) |
-| 1 | `Unknown270` | `app/client/fontsys.h:109` | neutral (D10) |
-| 1 | `Unknown274` | `app/client/fontsys.h:110` | neutral (D10) |
-| 1 | `Unknown2F4` | `app/client/fontsys.h:121` | neutral (D10) |
-| 1 | `Unknown301` | `app/client/fontsys.h:123` | neutral (D10) |
-| 1 | `Unknown402` | `app/client/fontsys.h:126` | neutral (D10) |
-| 1 | `Unknown403` | `app/client/fontsys.h:127` | neutral (D10) |
-| 1 | `Unknown406` | `app/client/fontsys.h:130` | neutral (D10) |
-| 1 | `Unknown409` | `app/client/fontsys.h:133` | neutral (D10) |
-| 1 | `Unknown410` | `app/client/fontsys.h:135` | neutral (D10) |
-| 1 | `Unknown418` | `app/client/fontsys.h:137` | neutral (D10) |
-| 1 | `Unknown430` | `app/client/fontsys.h:140` | neutral (D10) |
-| 1 | `Unknown440` | `app/client/fontsys.h:141` | neutral (D10) |
-| 1 | `Unknown444` | `app/client/fontsys.h:142` | neutral (D10) |
-| 1 | `Unknown448` | `app/client/fontsys.h:143` | neutral (D10) |
-| 1 | `Unknown450` | `app/client/fontsys.h:145` | neutral (D10) |
-| 1 | `Unknown454` | `app/client/fontsys.h:146` | neutral (D10) |
-| 1 | `Unknown464` | `app/client/fontsys.h:150` | neutral (D10) |
-| 1 | `Unknown470` | `app/client/fontsys.h:151` | neutral (D10) |
-| 1 | `Unknown488` | `app/client/fontsys.h:153` | neutral (D10) |
-| 1 | `Unknown4C4` | `app/client/fontsys.h:157` | neutral (D10) |
-| 1 | `Unknown4C5` | `app/client/fontsys.h:158` | neutral (D10) |
-| 1 | `Unknown4C6` | `app/client/fontsys.h:159` | neutral (D10) |
-| 1 | `Unknown4C8` | `app/client/fontsys.h:160` | neutral (D10) |
-| 1 | `Unknown4DC` | `app/client/fontsys.h:162` | neutral (D10) |
-| 1 | `Unknown4E0` | `app/client/fontsys.h:163` | neutral (D10) |
-| 1 | `Unknown4E4` | `app/client/fontsys.h:164` | neutral (D10) |
-| 1 | `Unknown4E6` | `app/client/fontsys.h:166` | neutral (D10) |
-| 1 | `Unknown4E7` | `app/client/fontsys.h:167` | neutral (D10) |
+| 1 | `Unknown_6D5140` | `app/client/fontsys.h:75` | neutral (D10) |
+| 1 | `Unknown_6CE7D0` | `app/client/fontsys.h:76` | neutral (D10) |
+| 1 | `Unknown_6D5A80` | `app/client/fontsys.h:78` | neutral (D10) |
+| 1 | `Unknown_6D5EF0` | `app/client/fontsys.h:80` | neutral (D10), onoff as Set_Hidden's |
+| 1 | `onoff` | `app/client/fontsys.h:80` | neutral (D10), onoff as Set_Hidden's |
+| 1 | `index` | `app/client/fontsys.h:81` | neutral: parameter of Trigger_Effect |
+| 1 | `time` | `app/client/fontsys.h:81` | neutral: parameter of Trigger_Effect |
+| 1 | `on` | `app/client/fontsys.h:82` | neutral: parameter of Set_Has_Focus |
+| 1 | `Unknown_6D89C0` | `app/client/fontsys.h:82` | untagged neutral name |
+| 1 | `left` | `app/client/fontsys.h:83` | what textgadg.cpp passes |
+| 1 | `top` | `app/client/fontsys.h:83` | what textgadg.cpp passes |
+| 1 | `right` | `app/client/fontsys.h:83` | what textgadg.cpp passes |
+| 1 | `bottom` | `app/client/fontsys.h:83` | what textgadg.cpp passes |
+| 1 | `Unknown_6D88F0` | `app/client/fontsys.h:83` | untagged neutral name |
+| 1 | `Unknown_6D8650` | `app/client/fontsys.h:84` | neutral (D10) |
+| 1 | `Unknown_6D8780` | `app/client/fontsys.h:85` | neutral (D10) |
+| 1 | `x` | `app/client/fontsys.h:85` | neutral (D10) |
+| 1 | `y` | `app/client/fontsys.h:85` | neutral (D10) |
+| 1 | `Unknown_6D8A80` | `app/client/fontsys.h:88` | neutral (D10) |
+| 1 | `on` | `app/client/fontsys.h:88` | neutral (D10) |
+| 1 | `Unknown_6D87D0` | `app/client/fontsys.h:89` | neutral (D10) |
+| 1 | `on` | `app/client/fontsys.h:90` | neutral: parameter of Set_Height |
+| 1 | `Unknown_6D5F40` | `app/client/fontsys.h:91` | neutral (D10) |
+| 1 | `Unknown_6D60C0` | `app/client/fontsys.h:92` | neutral (D10) |
+| 1 | `Unknown_6CD6F0` | `app/client/fontsys.h:94` | neutral (D10) |
+| 1 | `Unknown_6CCE60` | `app/client/fontsys.h:95` | neutral (D10) |
+| 1 | `Unknown_6CDAB0` | `app/client/fontsys.h:96` | neutral (D10) |
+| 1 | `Unknown_6D5B10` | `app/client/fontsys.h:98` | neutral: neutral (D10) |
+| 1 | `Unknown_6CE4E0` | `app/client/fontsys.h:100` | neutral (D10) |
+| 1 | `font_index` | `app/client/fontsys.h:100` | neutral (D10) |
+| 1 | `unknown` | `app/client/fontsys.h:101` | neutral: parameter of Set_Text |
+| 1 | `format` | `app/client/fontsys.h:101` | neutral: parameter of Set_Text |
+| 1 | `Unknown250` | `app/client/fontsys.h:108` | neutral (D10) |
+| 1 | `Unknown254` | `app/client/fontsys.h:109` | neutral (D10) |
+| 1 | `Unknown270` | `app/client/fontsys.h:111` | neutral (D10) |
+| 1 | `Unknown274` | `app/client/fontsys.h:112` | neutral (D10) |
+| 1 | `Unknown2F4` | `app/client/fontsys.h:123` | neutral (D10) |
+| 1 | `Unknown301` | `app/client/fontsys.h:125` | neutral (D10) |
+| 1 | `Unknown402` | `app/client/fontsys.h:128` | neutral (D10) |
+| 1 | `Unknown403` | `app/client/fontsys.h:129` | neutral (D10) |
+| 1 | `Unknown406` | `app/client/fontsys.h:132` | neutral (D10) |
+| 1 | `Unknown409` | `app/client/fontsys.h:135` | neutral (D10) |
+| 1 | `Unknown410` | `app/client/fontsys.h:137` | neutral (D10) |
+| 1 | `Unknown418` | `app/client/fontsys.h:139` | neutral (D10) |
+| 1 | `Unknown430` | `app/client/fontsys.h:142` | neutral (D10) |
+| 1 | `Unknown440` | `app/client/fontsys.h:143` | neutral (D10) |
+| 1 | `Unknown444` | `app/client/fontsys.h:144` | neutral (D10) |
+| 1 | `Unknown448` | `app/client/fontsys.h:145` | neutral (D10) |
+| 1 | `Unknown450` | `app/client/fontsys.h:147` | neutral (D10) |
+| 1 | `Unknown454` | `app/client/fontsys.h:148` | neutral (D10) |
+| 1 | `Unknown464` | `app/client/fontsys.h:152` | neutral (D10) |
+| 1 | `Unknown470` | `app/client/fontsys.h:153` | neutral (D10) |
+| 1 | `Unknown488` | `app/client/fontsys.h:155` | neutral (D10) |
+| 1 | `Unknown4C4` | `app/client/fontsys.h:159` | neutral (D10) |
+| 1 | `Unknown4C5` | `app/client/fontsys.h:160` | neutral (D10) |
+| 1 | `Unknown4C6` | `app/client/fontsys.h:161` | neutral (D10) |
+| 1 | `Unknown4C8` | `app/client/fontsys.h:162` | neutral (D10) |
+| 1 | `Unknown4DC` | `app/client/fontsys.h:164` | neutral (D10) |
+| 1 | `Unknown4E0` | `app/client/fontsys.h:165` | neutral (D10) |
+| 1 | `Unknown4E4` | `app/client/fontsys.h:166` | neutral (D10) |
+| 1 | `Unknown4E6` | `app/client/fontsys.h:168` | neutral (D10) |
+| 1 | `Unknown4E7` | `app/client/fontsys.h:169` | neutral (D10) |
 | 1 | `Unknown_685680` | `app/client/fontsys_cursor.cpp:19` | neutral |
 | 1 | `unknown` | `app/client/fontsys_cursor.cpp:19` | untagged neutral name |
 | 1 | `Unknown_685AB0` | `app/client/fontsys_cursor.cpp:50` | untagged neutral name |
@@ -4793,41 +4793,41 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `frame` | `app/client/mv3dview.h:37` | neutral: parameter of Update |
 | 1 | `ms` | `app/client/mv3dview.h:37` | neutral: parameter of Update |
 | 1 | `Unknown_7EDA60` | `app/client/mv3dview.h:38` | untagged neutral name |
-| 1 | `MeshSoundListClass` | `app/client/mv3dview.h:61` | after MeshSoundClass |
-| 1 | `frame` | `app/client/mv3dview.h:66` | what 0x7EE690 passes |
-| 1 | `mesh` | `app/client/mv3dview.h:66` | what 0x7EE690 passes |
-| 1 | `Unknown_7EDAD0` | `app/client/mv3dview.h:66` | untagged neutral name |
-| 1 | `Unknown_7EDB60` | `app/client/mv3dview.h:67` | untagged neutral name |
-| 1 | `ms` | `app/client/mv3dview.h:68` | neutral: parameter of Update |
-| 1 | `Started` | `app/client/mv3dview.h:71` | what sets it |
-| 1 | `Sounds` | `app/client/mv3dview.h:72` | what it holds |
-| 1 | `ini` | `app/client/mv3dview.h:81` | what 0x7EF220 passes |
-| 1 | `section` | `app/client/mv3dview.h:81` | what 0x7EF220 passes |
-| 1 | `frame` | `app/client/mv3dview.h:83` | neutral: parameter of id |
-| 1 | `mesh` | `app/client/mv3dview.h:83` | neutral: parameter of id |
-| 1 | `Unknown_7EE690` | `app/client/mv3dview.h:83` | untagged neutral name |
-| 1 | `Unknown_7EE700` | `app/client/mv3dview.h:84` | untagged neutral name |
-| 1 | `frame` | `app/client/mv3dview.h:85` | neutral: parameter of Set_Frame |
-| 1 | `ms` | `app/client/mv3dview.h:86` | neutral: parameter of Update_Sounds |
-| 1 | `Movie3DStruct` | `app/client/mv3dview.h:91` | neutral (D10) |
-| 1 | `Unknown65B810ViewClass` | `app/client/mv3dview.h:100` | untagged neutral name |
-| 1 | `task` | `app/client/mv3dview.h:103` | neutral: parameter of Movie3DViewClass |
-| 1 | `movie` | `app/client/mv3dview.h:103` | neutral: parameter of Movie3DViewClass |
-| 1 | `arg` | `app/client/mv3dview.h:110` | the base's |
-| 1 | `Unknown_18` | `app/client/mv3dview.h:110` | untagged neutral name |
-| 1 | `Unknown_34` | `app/client/mv3dview.h:111` | neutral: returns this (what the slot is for is not shown) |
-| 1 | `Unknown_5C` | `app/client/mv3dview.h:112` | untagged neutral name |
-| 1 | `subject` | `app/client/mv3dview.h:113` | the base's |
-| 1 | `event` | `app/client/mv3dview.h:113` | the base's |
-| 1 | `Unknown_00` | `app/client/mv3dview.h:113` | untagged neutral name |
-| 1 | `Unknown_7F0460` | `app/client/mv3dview.h:118` | untagged neutral name |
-| 1 | `Unknown_7F06C0` | `app/client/mv3dview.h:119` | untagged neutral name |
-| 1 | `format` | `app/client/mv3dview.h:121` | neutral: parameter of Format_Entry_Name |
-| 1 | `number` | `app/client/mv3dview.h:121` | neutral: parameter of Format_Entry_Name |
-| 1 | `Unknown_5B9290` | `app/client/mv3dview.h:123` | untagged neutral name |
-| 1 | `Unknown70` | `app/client/mv3dview.h:123` | untagged neutral name |
-| 1 | `Sounds` | `app/client/mv3dview.h:128` | what it holds |
-| 1 | `Movie` | `app/client/mv3dview.h:135` | what it points to |
+| 1 | `MeshSoundListClass` | `app/client/mv3dview.h:71` | after MeshSoundClass |
+| 1 | `frame` | `app/client/mv3dview.h:76` | what 0x7EE690 passes |
+| 1 | `mesh` | `app/client/mv3dview.h:76` | what 0x7EE690 passes |
+| 1 | `Unknown_7EDAD0` | `app/client/mv3dview.h:76` | untagged neutral name |
+| 1 | `Unknown_7EDB60` | `app/client/mv3dview.h:77` | untagged neutral name |
+| 1 | `ms` | `app/client/mv3dview.h:78` | neutral: parameter of Update |
+| 1 | `Started` | `app/client/mv3dview.h:81` | what sets it |
+| 1 | `Sounds` | `app/client/mv3dview.h:82` | what it holds |
+| 1 | `ini` | `app/client/mv3dview.h:91` | what 0x7EF220 passes |
+| 1 | `section` | `app/client/mv3dview.h:91` | what 0x7EF220 passes |
+| 1 | `frame` | `app/client/mv3dview.h:93` | neutral: parameter of id |
+| 1 | `mesh` | `app/client/mv3dview.h:93` | neutral: parameter of id |
+| 1 | `Unknown_7EE690` | `app/client/mv3dview.h:93` | untagged neutral name |
+| 1 | `Unknown_7EE700` | `app/client/mv3dview.h:94` | untagged neutral name |
+| 1 | `frame` | `app/client/mv3dview.h:95` | neutral: parameter of Set_Frame |
+| 1 | `ms` | `app/client/mv3dview.h:96` | neutral: parameter of Update_Sounds |
+| 1 | `Movie3DStruct` | `app/client/mv3dview.h:101` | neutral (D10) |
+| 1 | `Unknown65B810ViewClass` | `app/client/mv3dview.h:110` | untagged neutral name |
+| 1 | `task` | `app/client/mv3dview.h:113` | neutral: parameter of Movie3DViewClass |
+| 1 | `movie` | `app/client/mv3dview.h:113` | neutral: parameter of Movie3DViewClass |
+| 1 | `arg` | `app/client/mv3dview.h:120` | the base's |
+| 1 | `Unknown_18` | `app/client/mv3dview.h:120` | untagged neutral name |
+| 1 | `Unknown_34` | `app/client/mv3dview.h:121` | neutral: returns this (what the slot is for is not shown) |
+| 1 | `Unknown_5C` | `app/client/mv3dview.h:122` | untagged neutral name |
+| 1 | `subject` | `app/client/mv3dview.h:123` | the base's |
+| 1 | `event` | `app/client/mv3dview.h:123` | the base's |
+| 1 | `Unknown_00` | `app/client/mv3dview.h:123` | untagged neutral name |
+| 1 | `Unknown_7F0460` | `app/client/mv3dview.h:128` | untagged neutral name |
+| 1 | `Unknown_7F06C0` | `app/client/mv3dview.h:129` | untagged neutral name |
+| 1 | `format` | `app/client/mv3dview.h:131` | neutral: parameter of Format_Entry_Name |
+| 1 | `number` | `app/client/mv3dview.h:131` | neutral: parameter of Format_Entry_Name |
+| 1 | `Unknown_5B9290` | `app/client/mv3dview.h:133` | untagged neutral name |
+| 1 | `Unknown70` | `app/client/mv3dview.h:133` | untagged neutral name |
+| 1 | `Sounds` | `app/client/mv3dview.h:138` | what it holds |
+| 1 | `Movie` | `app/client/mv3dview.h:145` | what it points to |
 | 1 | `Unknown1C` | `app/client/nav_list_builder.cpp:32` | neutral |
 | 1 | `Unknown_7B7C80` | `app/client/nav_list_builder.cpp:51` | untagged neutral name |
 | 1 | `Unknown08` | `app/client/nav_list_builder.cpp:282` | untagged neutral name |
@@ -13500,28 +13500,27 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `pass` | `app/client/unknown_6bb7e0.h:30` | neutral: parameter of Add_Pass |
 | 1 | `flag` | `app/client/unknown_6bb7e0.h:30` | neutral: parameter of Add_Pass |
 | 1 | `pass` | `app/client/unknown_6bb7e0.h:31` | neutral: parameter of Remove_Pass |
-| 1 | `Unknown4C4` | `app/client/unknown_6ca0c0.cpp:46` | untagged neutral name |
-| 1 | `Unknown_6D8DC0` | `app/client/unknown_6ca0c0.cpp:46` | untagged neutral name |
-| 1 | `Unknown270` | `app/client/unknown_6ca0c0.cpp:63` | untagged neutral name |
-| 1 | `Unknown274` | `app/client/unknown_6ca0c0.cpp:64` | untagged neutral name |
-| 1 | `Unknown0C` | `app/client/unknown_6ca0c0.cpp:65` | untagged neutral name |
-| 1 | `Unknown2F4` | `app/client/unknown_6ca0c0.cpp:66` | untagged neutral name |
-| 1 | `Unknown254` | `app/client/unknown_6ca0c0.cpp:77` | untagged neutral name |
-| 1 | `Unknown4C5` | `app/client/unknown_6ca0c0.cpp:79` | untagged neutral name |
-| 1 | `Unknown454` | `app/client/unknown_6ca0c0.cpp:246` | untagged neutral name |
-| 1 | `Unknown4E0` | `app/client/unknown_6ca0c0.cpp:250` | untagged neutral name |
-| 1 | `Unknown4DC` | `app/client/unknown_6ca0c0.cpp:264` | untagged neutral name |
-| 1 | `Unknown_6D5B10` | `app/client/unknown_6ca0c0.cpp:278` | untagged neutral name |
-| 1 | `Unknown464` | `app/client/unknown_6ca0c0.cpp:308` | untagged neutral name |
-| 1 | `Unknown444` | `app/client/unknown_6ca0c0.cpp:460` | untagged neutral name |
-| 1 | `Unknown418` | `app/client/unknown_6ca0c0.cpp:461` | untagged neutral name |
-| 1 | `Unknown488` | `app/client/unknown_6ca0c0.cpp:502` | untagged neutral name |
-| 1 | `Unknown470` | `app/client/unknown_6ca0c0.cpp:524` | untagged neutral name |
-| 1 | `Unknown_6CE4E0` | `app/client/unknown_6ca0c0.cpp:535` | untagged neutral name |
-| 1 | `Unknown448` | `app/client/unknown_6ca0c0.cpp:593` | untagged neutral name |
-| 1 | `Unknown406` | `app/client/unknown_6ca0c0.cpp:596` | untagged neutral name |
-| 1 | `Unknown440` | `app/client/unknown_6ca0c0.cpp:632` | untagged neutral name |
-| 1 | `Unknown450` | `app/client/unknown_6ca0c0.cpp:634` | untagged neutral name |
+| 1 | `Unknown270` | `app/client/unknown_6ca0c0.cpp:55` | untagged neutral name |
+| 1 | `Unknown274` | `app/client/unknown_6ca0c0.cpp:56` | untagged neutral name |
+| 1 | `Unknown0C` | `app/client/unknown_6ca0c0.cpp:57` | untagged neutral name |
+| 1 | `Unknown2F4` | `app/client/unknown_6ca0c0.cpp:58` | untagged neutral name |
+| 1 | `Unknown254` | `app/client/unknown_6ca0c0.cpp:69` | untagged neutral name |
+| 1 | `Unknown4C5` | `app/client/unknown_6ca0c0.cpp:71` | untagged neutral name |
+| 1 | `Unknown4C4` | `app/client/unknown_6ca0c0.cpp:217` | untagged neutral name |
+| 1 | `Unknown_6D8DC0` | `app/client/unknown_6ca0c0.cpp:217` | untagged neutral name |
+| 1 | `Unknown454` | `app/client/unknown_6ca0c0.cpp:238` | untagged neutral name |
+| 1 | `Unknown4E0` | `app/client/unknown_6ca0c0.cpp:242` | untagged neutral name |
+| 1 | `Unknown4DC` | `app/client/unknown_6ca0c0.cpp:256` | untagged neutral name |
+| 1 | `Unknown_6D5B10` | `app/client/unknown_6ca0c0.cpp:270` | untagged neutral name |
+| 1 | `Unknown464` | `app/client/unknown_6ca0c0.cpp:300` | untagged neutral name |
+| 1 | `Unknown444` | `app/client/unknown_6ca0c0.cpp:452` | untagged neutral name |
+| 1 | `Unknown418` | `app/client/unknown_6ca0c0.cpp:453` | untagged neutral name |
+| 1 | `Unknown488` | `app/client/unknown_6ca0c0.cpp:494` | untagged neutral name |
+| 1 | `Unknown470` | `app/client/unknown_6ca0c0.cpp:516` | untagged neutral name |
+| 1 | `Unknown_6CE4E0` | `app/client/unknown_6ca0c0.cpp:527` | untagged neutral name |
+| 1 | `Unknown448` | `app/client/unknown_6ca0c0.cpp:585` | untagged neutral name |
+| 1 | `Unknown440` | `app/client/unknown_6ca0c0.cpp:624` | untagged neutral name |
+| 1 | `Unknown450` | `app/client/unknown_6ca0c0.cpp:626` | untagged neutral name |
 | 1 | `Unknown_6CCE60` | `app/client/unknown_6cce60.cpp:37` | untagged neutral name |
 | 1 | `Unknown254` | `app/client/unknown_6cce60.cpp:39` | untagged neutral name |
 | 1 | `Unknown488` | `app/client/unknown_6cce60.cpp:40` | untagged neutral name |
@@ -18851,22 +18850,25 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `Append_Ellipsis` | `app/client/fontsys.h:68` | builder: what it does |
 | 2 | `text` | `app/client/fontsys.h:68` | builder: parameter of Append_Ellipsis |
 | 2 | `Update_Text` | `app/client/fontsys.h:69` | builder: the client's label |
-| 2 | `Is_Shown` | `app/client/fontsys.h:72` | builder: what it tells |
-| 2 | `Change_Text` | `app/client/fontsys.h:75` | builder: the client's label |
-| 2 | `vertical` | `app/client/fontsys.h:85` | 1 / 2 and 3 / 4 |
-| 2 | `horizontal` | `app/client/fontsys.h:85` | 1 / 2 and 3 / 4 |
-| 2 | `width` | `app/client/fontsys.h:96` | builder: parameter of Unknown_6D5B10 |
-| 2 | `height` | `app/client/fontsys.h:96` | builder: parameter of Unknown_6D5B10 |
-| 2 | `Get_Justify` | `app/client/fontsys.h:100` | builder: Set_Justify's pair, one at a time |
-| 2 | `i` | `app/client/fontsys.h:100` | builder: Set_Justify's pair, one at a time |
-| 2 | `Info` | `app/client/fontsys.h:101` | what it holds |
-| 2 | `Colors` | `app/client/fontsys.h:102` | what 0x6D5170 stores |
-| 2 | `Object` | `app/client/fontsys.h:104` | what the constructors pass |
-| 2 | `Font` | `app/client/fontsys.h:105` | builder: the assert's |
-| 2 | `Width` | `app/client/fontsys.h:111` | what it holds |
-| 2 | `Height` | `app/client/fontsys.h:112` | what it holds |
-| 2 | `Bits` | `app/client/fontsys.h:113` | what it holds |
-| 2 | `Windowed` | `app/client/fontsys.h:114` | what it holds |
+| 2 | `Set_Complete` | `app/client/fontsys.h:72` | builder: what it sets |
+| 2 | `on` | `app/client/fontsys.h:72` | builder: parameter of Set_Complete |
+| 2 | `Clear_Revealed_Letters` | `app/client/fontsys.h:73` | builder: what it clears |
+| 2 | `Is_Shown` | `app/client/fontsys.h:74` | builder: what it tells |
+| 2 | `Change_Text` | `app/client/fontsys.h:77` | builder: the client's label |
+| 2 | `vertical` | `app/client/fontsys.h:87` | 1 / 2 and 3 / 4 |
+| 2 | `horizontal` | `app/client/fontsys.h:87` | 1 / 2 and 3 / 4 |
+| 2 | `width` | `app/client/fontsys.h:98` | builder: parameter of Unknown_6D5B10 |
+| 2 | `height` | `app/client/fontsys.h:98` | builder: parameter of Unknown_6D5B10 |
+| 2 | `Get_Justify` | `app/client/fontsys.h:102` | builder: Set_Justify's pair, one at a time |
+| 2 | `i` | `app/client/fontsys.h:102` | builder: Set_Justify's pair, one at a time |
+| 2 | `Info` | `app/client/fontsys.h:103` | what it holds |
+| 2 | `Colors` | `app/client/fontsys.h:104` | what 0x6D5170 stores |
+| 2 | `Object` | `app/client/fontsys.h:106` | what the constructors pass |
+| 2 | `Font` | `app/client/fontsys.h:107` | builder: the assert's |
+| 2 | `Width` | `app/client/fontsys.h:113` | what it holds |
+| 2 | `Height` | `app/client/fontsys.h:114` | what it holds |
+| 2 | `Bits` | `app/client/fontsys.h:115` | what it holds |
+| 2 | `Windowed` | `app/client/fontsys.h:116` | what it holds |
 | 2 | `FontSysCursor::FontSysCursor` | `app/client/fontsys_cursor.cpp:24` | builder |
 | 2 | `fontsys_cursor.h` | `app/client/fontsys_cursor.h:18` | d24: the header of fontsys_cursor.cpp |
 | 2 | `iface` | `app/client/fontsys_cursor.h:31` | builder: parameter of FontSysCursor |
@@ -19687,19 +19689,39 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `entry_section` | `app/client/mv3dsnd.cpp:155` | builder: the section name built as section "\\" entry; 248 bytes from the client frame (slots 0x4C / 0x144) |
 | 2 | `MeshSoundClass` | `app/client/mv3dview.h:30` | d24: class-from-file (D24) for meshsnd.cpp |
 | 2 | `mesh` | `app/client/mv3dview.h:35` | builder: parameter of Start |
-| 2 | `Loop` | `app/client/mv3dview.h:43` | the INI entry's |
-| 2 | `PitchSpeed` | `app/client/mv3dview.h:44` | the INI entry's |
-| 2 | `PitchChange` | `app/client/mv3dview.h:45` | the INI entry's |
-| 2 | `PlaybackRate` | `app/client/mv3dview.h:46` | the INI entry's |
-| 2 | `Name` | `app/client/mv3dview.h:52` | the INI entry's |
-| 2 | `Mono` | `app/client/mv3dview.h:56` | the INI entry's |
-| 2 | `Movie3DSoundClass` | `app/client/mv3dview.h:78` | d24: class-from-file (D24) for mv3dsnd.cpp, after Movie3DViewClass |
-| 2 | `Movie` | `app/client/mv3dview.h:94` | the 'Movie%d' entry's number |
-| 2 | `Init` | `app/client/mv3dview.h:105` | d24: override of the NAME 5 virtual |
-| 2 | `Init_Interface` | `app/client/mv3dview.h:106` | d24: override of the NAME 5 virtual |
-| 2 | `Process` | `app/client/mv3dview.h:109` | d24: override of the NAME 5 virtual |
-| 2 | `Ship` | `app/client/mv3dview.h:131` | the INI entry's |
-| 2 | `Started` | `app/client/mv3dview.h:138` | builder: the G_ASSERT's '!Started' (l.472) |
+| 2 | `Set_Start_Frame` | `app/client/mv3dview.h:39` | builder: StartFrame's setter |
+| 2 | `frame` | `app/client/mv3dview.h:39` | builder: parameter of Set_Start_Frame |
+| 2 | `Set_End_Frame` | `app/client/mv3dview.h:40` | builder: EndFrame's setter |
+| 2 | `frame` | `app/client/mv3dview.h:40` | builder: parameter of Set_End_Frame |
+| 2 | `Set_Volume` | `app/client/mv3dview.h:41` | builder: Volume's setter |
+| 2 | `volume` | `app/client/mv3dview.h:41` | builder: parameter of Set_Volume |
+| 2 | `Set_Priority` | `app/client/mv3dview.h:42` | builder: Priority's setter |
+| 2 | `priority` | `app/client/mv3dview.h:42` | builder: parameter of Set_Priority |
+| 2 | `Set_DropOff_Radius` | `app/client/mv3dview.h:43` | builder: DropOffRadius's setter |
+| 2 | `radius` | `app/client/mv3dview.h:43` | builder: parameter of Set_DropOff_Radius |
+| 2 | `Set_Loop` | `app/client/mv3dview.h:44` | builder: Loop's setter |
+| 2 | `loop` | `app/client/mv3dview.h:44` | builder: parameter of Set_Loop |
+| 2 | `Set_Pitch_Speed` | `app/client/mv3dview.h:45` | builder: PitchSpeed's setter |
+| 2 | `speed` | `app/client/mv3dview.h:45` | builder: parameter of Set_Pitch_Speed |
+| 2 | `Set_Pitch_Change` | `app/client/mv3dview.h:46` | builder: PitchChange's setter |
+| 2 | `change` | `app/client/mv3dview.h:46` | builder: parameter of Set_Pitch_Change |
+| 2 | `Set_Playback_Rate` | `app/client/mv3dview.h:47` | builder: PlaybackRate's setter |
+| 2 | `rate` | `app/client/mv3dview.h:47` | builder: parameter of Set_Playback_Rate |
+| 2 | `Set_Mono` | `app/client/mv3dview.h:48` | builder: Mono's setter |
+| 2 | `mono` | `app/client/mv3dview.h:48` | builder: parameter of Set_Mono |
+| 2 | `Loop` | `app/client/mv3dview.h:53` | the INI entry's |
+| 2 | `PitchSpeed` | `app/client/mv3dview.h:54` | the INI entry's |
+| 2 | `PitchChange` | `app/client/mv3dview.h:55` | the INI entry's |
+| 2 | `PlaybackRate` | `app/client/mv3dview.h:56` | the INI entry's |
+| 2 | `Name` | `app/client/mv3dview.h:62` | the INI entry's |
+| 2 | `Mono` | `app/client/mv3dview.h:66` | the INI entry's |
+| 2 | `Movie3DSoundClass` | `app/client/mv3dview.h:88` | d24: class-from-file (D24) for mv3dsnd.cpp, after Movie3DViewClass |
+| 2 | `Movie` | `app/client/mv3dview.h:104` | the 'Movie%d' entry's number |
+| 2 | `Init` | `app/client/mv3dview.h:115` | d24: override of the NAME 5 virtual |
+| 2 | `Init_Interface` | `app/client/mv3dview.h:116` | d24: override of the NAME 5 virtual |
+| 2 | `Process` | `app/client/mv3dview.h:119` | d24: override of the NAME 5 virtual |
+| 2 | `Ship` | `app/client/mv3dview.h:141` | the INI entry's |
+| 2 | `Started` | `app/client/mv3dview.h:148` | builder: the G_ASSERT's '!Started' (l.472) |
 | 2 | `nav_list_builder.h` | `app/client/nav_list_builder.h:12` | d24: header name assumed from the client's nav_list_builder.cpp |
 | 2 | `client` | `app/client/nav_list_builder.h:25` | what it stores |
 | 2 | `Build_Nodes` | `app/client/nav_list_builder.h:30` | what it does; the rest the FAIL_IFs' |
@@ -22420,7 +22442,10 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `Process_Input` | `app/client/unknown_6b2460.h:26` | d24: InterfaceMemberClass's / override of the NAME 5 virtual |
 | 2 | `Pass` | `app/client/unknown_6bb7e0.h:20` | what it holds |
 | 2 | `Random_Letter` | `app/client/unknown_6ca0c0.cpp:28` | random ASCII alphanumeric for FONT_EFFECT_RANDLETTER (0x6CA070) |
-| 2 | `text` | `app/client/unknown_6ca0c0.cpp:651` | builder |
+| 2 | `buffer` | `app/client/unknown_6ca0c0.cpp:217` | builder: the text 0x6D8DC0 prints |
+| 2 | `buffer` | `app/client/unknown_6ca0c0.cpp:591` | builder: the text 0x6D8DC0 prints |
+| 2 | `text` | `app/client/unknown_6ca0c0.cpp:643` | builder |
+| 2 | `buffer` | `app/client/unknown_6ca0c0.cpp:647` | builder: the text 0x6D8DC0 prints |
 | 2 | `EffectInfoStruct::EffectType` | `app/client/unknown_6ca0c0.h:7` | the client's ini words |
 | 2 | `EffectInfoStruct::Direction` | `app/client/unknown_6ca0c0.h:33` | the client's ini words |
 | 2 | `font` | `app/client/unknown_6cce60.cpp:67` | builder |
@@ -27453,42 +27478,42 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 3 | `Set_Hidden` | `app/client/fontsys.h:57` | agree qwen+sonnet: RenderObjClass's |
 | 3 | `Set_Color` | `app/client/fontsys.h:70` | agree qwen+sonnet: describes what it does |
 | 3 | `Set_Alpha` | `app/client/fontsys.h:71` | agree qwen+sonnet; was Unknown_Set_2FC: neutral (D10), as ui_manu.cpp's |
-| 3 | `Reset_Effects` | `app/client/fontsys.h:77` | agree qwen+sonnet; was Unknown_6D5D40: neutral (D10) |
-| 3 | `Trigger_Effect` | `app/client/fontsys.h:79` | agree qwen+sonnet; was Unknown_6CD950: neutral (D10) |
-| 3 | `Set_Offset` | `app/client/fontsys.h:84` | agree qwen+sonnet: what it does |
-| 3 | `Set_Height` | `app/client/fontsys.h:88` | agree qwen+sonnet; was Unknown_6D8940: neutral (D10) |
-| 3 | `Is_Mouse_Over` | `app/client/fontsys.h:91` | agree qwen+sonnet; was Unknown_6CD180: neutral (D10) |
-| 3 | `Update_Effect` | `app/client/fontsys.h:95` | agree qwen+sonnet; was Unknown_6CA0C0: neutral (D10) |
-| 3 | `Set_Text` | `app/client/fontsys.h:99` | agree qwen+sonnet; was Unknown_6CE420: neutral (D10) |
-| 3 | `Effects` | `app/client/fontsys.h:103` | agree qwen+sonnet: what 0x6D5170 stores |
-| 3 | `ShowDelay` | `app/client/fontsys.h:108` | agree qwen+sonnet; was Unknown26C: neutral (D10) |
-| 3 | `TextWidth` | `app/client/fontsys.h:115` | agree qwen+sonnet; was Unknown2C4: neutral (D10) |
-| 3 | `TextHeight` | `app/client/fontsys.h:116` | agree qwen+sonnet; was Unknown2C8: neutral (D10) |
-| 3 | `Scale` | `app/client/fontsys.h:117` | agree qwen+sonnet: what Find_Font writes |
-| 3 | `TextTexture` | `app/client/fontsys.h:118` | agree qwen+sonnet; was Unknown2D0: neutral (D10) |
-| 3 | `UnderlineTexture` | `app/client/fontsys.h:119` | agree qwen+sonnet; was Unknown2E0: neutral (D10) |
-| 3 | `SavedText` | `app/client/fontsys.h:120` | agree qwen+sonnet; was Unknown2F0: neutral (D10) |
-| 3 | `SoundEnabled` | `app/client/fontsys.h:122` | agree qwen+sonnet; was Unknown300: neutral (D10) |
-| 3 | `UseAbsolutePosition` | `app/client/fontsys.h:124` | agree qwen+sonnet; was Unknown302: neutral (D10) |
-| 3 | `LetterRevealed` | `app/client/fontsys.h:125` | agree qwen+sonnet; was Unknown303: neutral (D10) |
-| 3 | `IsComplete` | `app/client/fontsys.h:128` | agree qwen+sonnet; was Unknown404: neutral (D10) |
-| 3 | `RestoreText` | `app/client/fontsys.h:129` | agree qwen+sonnet; was Unknown405: neutral (D10) |
-| 3 | `Underline` | `app/client/fontsys.h:131` | agree qwen+sonnet: what 0x6D5170 copies |
-| 3 | `IsBlank` | `app/client/fontsys.h:132` | agree qwen+sonnet; was Unknown408: neutral (D10) |
-| 3 | `FontIndex` | `app/client/fontsys.h:134` | agree qwen+sonnet: what 0x6D5170 indexes with |
-| 3 | `RevealedCount` | `app/client/fontsys.h:136` | agree qwen+sonnet; was Unknown414: neutral (D10) |
-| 3 | `DropOffsetY` | `app/client/fontsys.h:138` | agree qwen+sonnet; was Unknown41C: neutral (D10) |
-| 3 | `TextRect` | `app/client/fontsys.h:139` | agree qwen+sonnet; was Unknown420: neutral (D10) |
-| 3 | `ColorIndex` | `app/client/fontsys.h:144` | agree qwen+sonnet; was Unknown44C: neutral (D10) |
-| 3 | `ScrollDistance` | `app/client/fontsys.h:147` | agree qwen+sonnet; was Unknown458: neutral (D10) |
-| 3 | `LineCount` | `app/client/fontsys.h:148` | agree qwen+sonnet: what 0x6CF930 stores |
-| 3 | `CurrentLine` | `app/client/fontsys.h:149` | agree qwen+sonnet; was LineNumber: what 0x6CF930 stores |
-| 3 | `Position` | `app/client/fontsys.h:152` | agree qwen+sonnet; was Unknown47C: neutral (D10) |
-| 3 | `CurrentColor` | `app/client/fontsys.h:154` | agree qwen+sonnet; was Unknown494: neutral (D10) |
-| 3 | `TargetColor` | `app/client/fontsys.h:155` | agree qwen+sonnet; was Unknown4A4: neutral (D10) |
-| 3 | `SecondColor` | `app/client/fontsys.h:156` | agree qwen+sonnet; was Unknown4B4: neutral (D10) |
-| 3 | `LastTranslation` | `app/client/fontsys.h:161` | agree qwen+sonnet; was Unknown4D0: neutral (D10) |
-| 3 | `TransformDirty` | `app/client/fontsys.h:165` | agree qwen+sonnet; was Unknown4E5: neutral (D10) |
+| 3 | `Reset_Effects` | `app/client/fontsys.h:79` | agree qwen+sonnet; was Unknown_6D5D40: neutral (D10) |
+| 3 | `Trigger_Effect` | `app/client/fontsys.h:81` | agree qwen+sonnet; was Unknown_6CD950: neutral (D10) |
+| 3 | `Set_Offset` | `app/client/fontsys.h:86` | agree qwen+sonnet: what it does |
+| 3 | `Set_Height` | `app/client/fontsys.h:90` | agree qwen+sonnet; was Unknown_6D8940: neutral (D10) |
+| 3 | `Is_Mouse_Over` | `app/client/fontsys.h:93` | agree qwen+sonnet; was Unknown_6CD180: neutral (D10) |
+| 3 | `Update_Effect` | `app/client/fontsys.h:97` | agree qwen+sonnet; was Unknown_6CA0C0: neutral (D10) |
+| 3 | `Set_Text` | `app/client/fontsys.h:101` | agree qwen+sonnet; was Unknown_6CE420: neutral (D10) |
+| 3 | `Effects` | `app/client/fontsys.h:105` | agree qwen+sonnet: what 0x6D5170 stores |
+| 3 | `ShowDelay` | `app/client/fontsys.h:110` | agree qwen+sonnet; was Unknown26C: neutral (D10) |
+| 3 | `TextWidth` | `app/client/fontsys.h:117` | agree qwen+sonnet; was Unknown2C4: neutral (D10) |
+| 3 | `TextHeight` | `app/client/fontsys.h:118` | agree qwen+sonnet; was Unknown2C8: neutral (D10) |
+| 3 | `Scale` | `app/client/fontsys.h:119` | agree qwen+sonnet: what Find_Font writes |
+| 3 | `TextTexture` | `app/client/fontsys.h:120` | agree qwen+sonnet; was Unknown2D0: neutral (D10) |
+| 3 | `UnderlineTexture` | `app/client/fontsys.h:121` | agree qwen+sonnet; was Unknown2E0: neutral (D10) |
+| 3 | `SavedText` | `app/client/fontsys.h:122` | agree qwen+sonnet; was Unknown2F0: neutral (D10) |
+| 3 | `SoundEnabled` | `app/client/fontsys.h:124` | agree qwen+sonnet; was Unknown300: neutral (D10) |
+| 3 | `UseAbsolutePosition` | `app/client/fontsys.h:126` | agree qwen+sonnet; was Unknown302: neutral (D10) |
+| 3 | `LetterRevealed` | `app/client/fontsys.h:127` | agree qwen+sonnet; was Unknown303: neutral (D10) |
+| 3 | `IsComplete` | `app/client/fontsys.h:130` | agree qwen+sonnet; was Unknown404: neutral (D10) |
+| 3 | `RestoreText` | `app/client/fontsys.h:131` | agree qwen+sonnet; was Unknown405: neutral (D10) |
+| 3 | `Underline` | `app/client/fontsys.h:133` | agree qwen+sonnet: what 0x6D5170 copies |
+| 3 | `IsBlank` | `app/client/fontsys.h:134` | agree qwen+sonnet; was Unknown408: neutral (D10) |
+| 3 | `FontIndex` | `app/client/fontsys.h:136` | agree qwen+sonnet: what 0x6D5170 indexes with |
+| 3 | `RevealedCount` | `app/client/fontsys.h:138` | agree qwen+sonnet; was Unknown414: neutral (D10) |
+| 3 | `DropOffsetY` | `app/client/fontsys.h:140` | agree qwen+sonnet; was Unknown41C: neutral (D10) |
+| 3 | `TextRect` | `app/client/fontsys.h:141` | agree qwen+sonnet; was Unknown420: neutral (D10) |
+| 3 | `ColorIndex` | `app/client/fontsys.h:146` | agree qwen+sonnet; was Unknown44C: neutral (D10) |
+| 3 | `ScrollDistance` | `app/client/fontsys.h:149` | agree qwen+sonnet; was Unknown458: neutral (D10) |
+| 3 | `LineCount` | `app/client/fontsys.h:150` | agree qwen+sonnet: what 0x6CF930 stores |
+| 3 | `CurrentLine` | `app/client/fontsys.h:151` | agree qwen+sonnet; was LineNumber: what 0x6CF930 stores |
+| 3 | `Position` | `app/client/fontsys.h:154` | agree qwen+sonnet; was Unknown47C: neutral (D10) |
+| 3 | `CurrentColor` | `app/client/fontsys.h:156` | agree qwen+sonnet; was Unknown494: neutral (D10) |
+| 3 | `TargetColor` | `app/client/fontsys.h:157` | agree qwen+sonnet; was Unknown4A4: neutral (D10) |
+| 3 | `SecondColor` | `app/client/fontsys.h:158` | agree qwen+sonnet; was Unknown4B4: neutral (D10) |
+| 3 | `LastTranslation` | `app/client/fontsys.h:163` | agree qwen+sonnet; was Unknown4D0: neutral (D10) |
+| 3 | `TransformDirty` | `app/client/fontsys.h:167` | agree qwen+sonnet; was Unknown4E5: neutral (D10) |
 | 3 | `FontSysCursor` | `app/client/fontsys_cursor.h:31` | agree qwen+sonnet: what it stores; neutral |
 | 3 | `Set_Scene` | `app/client/fontsys_cursor.h:34` | agree qwen+sonnet; was Unknown_685A30: what 0x6AB0F0 passes |
 | 3 | `scene` | `app/client/fontsys_cursor.h:34` | agree: parameter of Set_Scene |
@@ -28308,49 +28333,49 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 3 | `release` | `app/client/mv3dview.h:36` | agree qwen+sonnet: parameter of Stop |
 | 3 | `Update` | `app/client/mv3dview.h:37` | agree qwen+sonnet; was Unknown_7ED6C0: what the list passes |
 | 3 | `name` | `app/client/mv3dview.h:38` | agree qwen+sonnet: what it is compared with |
-| 3 | `Node` | `app/client/mv3dview.h:40` | agree qwen+sonnet: what it is |
-| 3 | `StartFrame` | `app/client/mv3dview.h:41` | agree qwen+sonnet: what 0x7ED6C0 compares |
-| 3 | `EndFrame` | `app/client/mv3dview.h:42` | agree qwen+sonnet: what 0x7ED6C0 compares |
-| 3 | `Volume` | `app/client/mv3dview.h:47` | agree qwen+sonnet: the INI entry's |
-| 3 | `Priority` | `app/client/mv3dview.h:48` | agree qwen+sonnet: the INI entry's |
-| 3 | `DropOffRadius` | `app/client/mv3dview.h:49` | agree qwen+sonnet: the INI entry's |
-| 3 | `MaxVolRadius` | `app/client/mv3dview.h:50` | agree qwen+sonnet: Set_Max_Vol_Radius's |
-| 3 | `BoneName` | `app/client/mv3dview.h:51` | agree qwen+sonnet: the constructor's |
-| 3 | `Model` | `app/client/mv3dview.h:53` | agree qwen+sonnet: what it holds |
-| 3 | `BoneIndex` | `app/client/mv3dview.h:54` | agree qwen+sonnet: Get_Bone_Index's result |
-| 3 | `Playing` | `app/client/mv3dview.h:55` | agree qwen+sonnet: what 0x7ED6C0 keeps in it |
-| 3 | `Sound` | `app/client/mv3dview.h:57` | agree qwen+sonnet: what it holds |
-| 3 | `Update` | `app/client/mv3dview.h:68` | agree qwen+sonnet; was Unknown_7EDBE0: what 0x7EE7E0 passes |
-| 3 | `Frame` | `app/client/mv3dview.h:70` | agree qwen+sonnet: what it holds |
-| 3 | `id` | `app/client/mv3dview.h:83` | agree qwen+sonnet: what 0x7EF850 passes |
-| 3 | `id` | `app/client/mv3dview.h:84` | agree qwen+sonnet: as above |
-| 3 | `Set_Frame` | `app/client/mv3dview.h:85` | agree qwen+sonnet; was Unknown_7EE770: as above |
-| 3 | `id` | `app/client/mv3dview.h:85` | agree: parameter of Set_Frame |
-| 3 | `Update_Sounds` | `app/client/mv3dview.h:86` | agree qwen+sonnet; was Unknown_7EE7E0: WW3D's frame time |
-| 3 | `Get_Sound_List` | `app/client/mv3dview.h:87` | agree qwen+sonnet; was Unknown_7EE830: as above |
-| 3 | `id` | `app/client/mv3dview.h:87` | agree: parameter of Get_Sound_List |
-| 3 | `Section` | `app/client/mv3dview.h:93` | agree qwen+sonnet: what the INI calls take it as |
-| 3 | `Movie3DViewClass` | `app/client/mv3dview.h:100` | agree qwen+sonnet: SpaceClientClass's member 'Movie3DView' (G_ASSERT l.4104) |
-| 3 | `Movie3DViewClass` | `app/client/mv3dview.h:103` | agree qwen+sonnet: what 0x74BC20 passes / what it selects |
-| 3 | `Is_Done` | `app/client/mv3dview.h:115` | agree qwen+sonnet; was Unknown_7EFCC0 |
-| 3 | `Load_Movie` | `app/client/mv3dview.h:116` | agree qwen+sonnet; was Unknown_7EFD00 |
-| 3 | `Start_Movie` | `app/client/mv3dview.h:117` | agree qwen+sonnet; was Unknown_7F0410 |
-| 3 | `Build_Section_Name` | `app/client/mv3dview.h:120` | agree qwen+sonnet; was Unknown_7F0880: what it counts |
-| 3 | `count` | `app/client/mv3dview.h:120` | agree: parameter of Build_Section_Name |
-| 3 | `Format_Entry_Name` | `app/client/mv3dview.h:121` | agree qwen+sonnet; was Unknown_7F09B0: sprintf's |
-| 3 | `Add_Mesh` | `app/client/mv3dview.h:123` | agree qwen+sonnet: what it does |
-| 3 | `Camera` | `app/client/mv3dview.h:125` | agree qwen+sonnet: what it holds |
-| 3 | `Scene` | `app/client/mv3dview.h:126` | agree qwen+sonnet: what it holds |
-| 3 | `Meshes` | `app/client/mv3dview.h:127` | agree qwen+sonnet: what it holds |
-| 3 | `Settings` | `app/client/mv3dview.h:129` | agree qwen+sonnet: after the struct |
-| 3 | `Light` | `app/client/mv3dview.h:130` | agree qwen+sonnet: what it holds |
-| 3 | `CameraMeshIndex` | `app/client/mv3dview.h:132` | agree qwen+sonnet; was CameraMesh: the INI entry 'Camera' |
-| 3 | `INI` | `app/client/mv3dview.h:133` | agree qwen+sonnet: what it holds |
-| 3 | `Frames` | `app/client/mv3dview.h:134` | agree qwen+sonnet: what it counts |
-| 3 | `MovieIndex` | `app/client/mv3dview.h:136` | agree qwen+sonnet: what it indexes |
-| 3 | `Loaded` | `app/client/mv3dview.h:137` | agree qwen+sonnet: what sets it |
-| 3 | `SectionName` | `app/client/mv3dview.h:139` | agree qwen+sonnet: what the INI calls take it as |
-| 3 | `EntryName` | `app/client/mv3dview.h:140` | agree qwen+sonnet: what the INI calls take it as |
+| 3 | `Node` | `app/client/mv3dview.h:50` | agree qwen+sonnet: what it is |
+| 3 | `StartFrame` | `app/client/mv3dview.h:51` | agree qwen+sonnet: what 0x7ED6C0 compares |
+| 3 | `EndFrame` | `app/client/mv3dview.h:52` | agree qwen+sonnet: what 0x7ED6C0 compares |
+| 3 | `Volume` | `app/client/mv3dview.h:57` | agree qwen+sonnet: the INI entry's |
+| 3 | `Priority` | `app/client/mv3dview.h:58` | agree qwen+sonnet: the INI entry's |
+| 3 | `DropOffRadius` | `app/client/mv3dview.h:59` | agree qwen+sonnet: the INI entry's |
+| 3 | `MaxVolRadius` | `app/client/mv3dview.h:60` | agree qwen+sonnet: Set_Max_Vol_Radius's |
+| 3 | `BoneName` | `app/client/mv3dview.h:61` | agree qwen+sonnet: the constructor's |
+| 3 | `Model` | `app/client/mv3dview.h:63` | agree qwen+sonnet: what it holds |
+| 3 | `BoneIndex` | `app/client/mv3dview.h:64` | agree qwen+sonnet: Get_Bone_Index's result |
+| 3 | `Playing` | `app/client/mv3dview.h:65` | agree qwen+sonnet: what 0x7ED6C0 keeps in it |
+| 3 | `Sound` | `app/client/mv3dview.h:67` | agree qwen+sonnet: what it holds |
+| 3 | `Update` | `app/client/mv3dview.h:78` | agree qwen+sonnet; was Unknown_7EDBE0: what 0x7EE7E0 passes |
+| 3 | `Frame` | `app/client/mv3dview.h:80` | agree qwen+sonnet: what it holds |
+| 3 | `id` | `app/client/mv3dview.h:93` | agree qwen+sonnet: what 0x7EF850 passes |
+| 3 | `id` | `app/client/mv3dview.h:94` | agree qwen+sonnet: as above |
+| 3 | `Set_Frame` | `app/client/mv3dview.h:95` | agree qwen+sonnet; was Unknown_7EE770: as above |
+| 3 | `id` | `app/client/mv3dview.h:95` | agree: parameter of Set_Frame |
+| 3 | `Update_Sounds` | `app/client/mv3dview.h:96` | agree qwen+sonnet; was Unknown_7EE7E0: WW3D's frame time |
+| 3 | `Get_Sound_List` | `app/client/mv3dview.h:97` | agree qwen+sonnet; was Unknown_7EE830: as above |
+| 3 | `id` | `app/client/mv3dview.h:97` | agree: parameter of Get_Sound_List |
+| 3 | `Section` | `app/client/mv3dview.h:103` | agree qwen+sonnet: what the INI calls take it as |
+| 3 | `Movie3DViewClass` | `app/client/mv3dview.h:110` | agree qwen+sonnet: SpaceClientClass's member 'Movie3DView' (G_ASSERT l.4104) |
+| 3 | `Movie3DViewClass` | `app/client/mv3dview.h:113` | agree qwen+sonnet: what 0x74BC20 passes / what it selects |
+| 3 | `Is_Done` | `app/client/mv3dview.h:125` | agree qwen+sonnet; was Unknown_7EFCC0 |
+| 3 | `Load_Movie` | `app/client/mv3dview.h:126` | agree qwen+sonnet; was Unknown_7EFD00 |
+| 3 | `Start_Movie` | `app/client/mv3dview.h:127` | agree qwen+sonnet; was Unknown_7F0410 |
+| 3 | `Build_Section_Name` | `app/client/mv3dview.h:130` | agree qwen+sonnet; was Unknown_7F0880: what it counts |
+| 3 | `count` | `app/client/mv3dview.h:130` | agree: parameter of Build_Section_Name |
+| 3 | `Format_Entry_Name` | `app/client/mv3dview.h:131` | agree qwen+sonnet; was Unknown_7F09B0: sprintf's |
+| 3 | `Add_Mesh` | `app/client/mv3dview.h:133` | agree qwen+sonnet: what it does |
+| 3 | `Camera` | `app/client/mv3dview.h:135` | agree qwen+sonnet: what it holds |
+| 3 | `Scene` | `app/client/mv3dview.h:136` | agree qwen+sonnet: what it holds |
+| 3 | `Meshes` | `app/client/mv3dview.h:137` | agree qwen+sonnet: what it holds |
+| 3 | `Settings` | `app/client/mv3dview.h:139` | agree qwen+sonnet: after the struct |
+| 3 | `Light` | `app/client/mv3dview.h:140` | agree qwen+sonnet: what it holds |
+| 3 | `CameraMeshIndex` | `app/client/mv3dview.h:142` | agree qwen+sonnet; was CameraMesh: the INI entry 'Camera' |
+| 3 | `INI` | `app/client/mv3dview.h:143` | agree qwen+sonnet: what it holds |
+| 3 | `Frames` | `app/client/mv3dview.h:144` | agree qwen+sonnet: what it counts |
+| 3 | `MovieIndex` | `app/client/mv3dview.h:146` | agree qwen+sonnet: what it indexes |
+| 3 | `Loaded` | `app/client/mv3dview.h:147` | agree qwen+sonnet: what sets it |
+| 3 | `SectionName` | `app/client/mv3dview.h:149` | agree qwen+sonnet: what the INI calls take it as |
+| 3 | `EntryName` | `app/client/mv3dview.h:150` | agree qwen+sonnet: what the INI calls take it as |
 | 3 | `NavLinkStruct` | `app/client/nav_list_builder.cpp:14` | agree qwen+sonnet: neutral; the assert's 'link' |
 | 3 | `Distance` | `app/client/nav_list_builder.cpp:19` | agree qwen+sonnet: what it holds |
 | 3 | `NavNodeStruct` | `app/client/nav_list_builder.cpp:23` | agree qwen+sonnet: neutral; the asserts' 'nav_points' |
@@ -32771,7 +32796,7 @@ The thunk order: retail's decorated name hashes into its slot of LINK's thunk ta
 | assert | 101 |
 | kind not stated (old form) | 644 |
 | rtti | 2 |
-| string | 284 |
+| string | 285 |
 | thunk | 34 |
 | thunk A | 393 |
 | thunk B | 4 |
@@ -33186,7 +33211,7 @@ The thunk order: retail's decorated name hashes into its slot of LINK's thunk ta
 | probable | `Set_Filter` | `app/client/ui_slot_data.h:70` |
 | probable | `Set_First_Name` | `app/shared/avatar_desc.h:51` |
 | probable | `Set_Hair_Color` | `app/client/avatar.h:181` |
-| probable | `Set_Has_Focus` | `app/client/fontsys.h:80` |
+| probable | `Set_Has_Focus` | `app/client/fontsys.h:82` |
 | probable | `Set_Highlight` | `app/client/galaxy_map_robj.h:40` |
 | probable | `Set_Icon_Scale` | `app/client/gutter_data.h:43` |
 | probable | `Set_Key_Repeat` | `app/input/input.h:86` |
@@ -33292,7 +33317,7 @@ The thunk order: retail's decorated name hashes into its slot of LINK's thunk ta
 | probable | `x6E0AC0` | `app/client/linebox.h:45` |
 | probable | `x7E7EF0` | `app/client/unknown_7e7e00.h:28` |
 | probable (ClientClass 0x728300 hits too) | `Is_Guilded` | `app/client/co.h:182` |
-| probable (slot 0x40EE67, bucket 8133, 5 candidates tried) | `Switch_Font` | `app/client/fontsys.h:97` |
+| probable (slot 0x40EE67, bucket 8133, 5 candidates tried) | `Switch_Font` | `app/client/fontsys.h:99` |
 | probable agree qwen+sonnet | `AdditionalIterations` | `app/client/ui_refinery.h:35` |
 | probable agree qwen+sonnet | `CheckGadgetClass` | `app/client/unknown_7e7e00.h:26` |
 | probable agree qwen+sonnet | `buttons` | `app/client/ui_trade.h:42` |
