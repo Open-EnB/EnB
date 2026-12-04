@@ -9,9 +9,9 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 |---|---|---|---|
 | 5 | the client names it (a string, RTTI, an assert, `__FILE__`, the thunk order) | 3474 | 644 |
 | 4 | unused | 0 | 0 |
-| 3 | two models agree, and the name follows the conventions | 6212 | 0 |
-| 2 | one namer's description of what it is or does | 9035 | 3052 |
-| 1 | does not describe: a placeholder, a filler name (untagged declarations score 1 too: declcensus.py) | 17574 | 4797 |
+| 3 | two models agree, and the name follows the conventions | 6213 | 0 |
+| 2 | one namer's description of what it is or does | 9043 | 3052 |
+| 1 | does not describe: a placeholder, a filler name (untagged declarations score 1 too: declcensus.py) | 17571 | 4797 |
 
 ## For review (score 3 and below)
 
@@ -13719,9 +13719,6 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown_75B7B0` | `app/client/unknown_75b7b0.h:8` | neutral: neutral (D10); what 0x75BB50 does with it |
 | 1 | `obj` | `app/client/unknown_75b7b0.h:8` | neutral: parameter of Unknown_75B7B0 |
 | 1 | `phase` | `app/client/unknown_75b7b0.h:8` | neutral: parameter of Unknown_75B7B0 |
-| 1 | `obj` | `app/client/unknown_75b7b0.h:9` | neutral: parameter of Update_Planet_Phase_From_Sun |
-| 1 | `sun` | `app/client/unknown_75b7b0.h:9` | neutral: parameter of Update_Planet_Phase_From_Sun |
-| 1 | `camera` | `app/client/unknown_75b7b0.h:9` | neutral: parameter of Update_Planet_Phase_From_Sun |
 | 1 | `obj` | `app/client/unknown_75b7b0.h:10` | neutral (D10); the 'plt_dn' textures' U offset |
 | 1 | `phase` | `app/client/unknown_75b7b0.h:10` | neutral (D10); the 'plt_dn' textures' U offset |
 | 1 | `Unknown_75BB50` | `app/client/unknown_75b7b0.h:10` | untagged neutral name |
@@ -22484,8 +22481,16 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `model` | `app/client/unknown_7294d0.h:18` | builder: parameter of LegoModelInfoStruct |
 | 2 | `node` | `app/client/unknown_73fa60.h:17` | builder: parameter of Unknown_73FDB0 |
 | 2 | `object` | `app/client/unknown_73fa60.h:17` | builder: parameter of Unknown_73FDB0 |
-| 2 | `sine` | `app/client/unknown_75b7b0.cpp:41` | builder: the sine of the sun angle, the cross product's length |
-| 2 | `cosine` | `app/client/unknown_75b7b0.cpp:42` | builder: the cosine, the dot product |
+| 2 | `planet` | `app/client/unknown_75b7b0.cpp:30` | builder: parameter of Update_Planet_Phase_From_Sun |
+| 2 | `sun_direction` | `app/client/unknown_75b7b0.cpp:30` | builder: parameter of Update_Planet_Phase_From_Sun |
+| 2 | `camera_position` | `app/client/unknown_75b7b0.cpp:30` | builder: parameter of Update_Planet_Phase_From_Sun |
+| 2 | `name` | `app/client/unknown_75b7b0.cpp:33` | builder: the model's name, lower-cased for the 'plt' test |
+| 2 | `dir` | `app/client/unknown_75b7b0.cpp:36` | builder: the unit direction from the planet to the camera |
+| 2 | `sine` | `app/client/unknown_75b7b0.cpp:40` | builder: the sine of the sun angle, the cross product's length |
+| 2 | `cosine` | `app/client/unknown_75b7b0.cpp:41` | builder: the cosine, the dot product |
+| 2 | `planet` | `app/client/unknown_75b7b0.h:9` | builder: parameter of Update_Planet_Phase_From_Sun |
+| 2 | `sun_direction` | `app/client/unknown_75b7b0.h:9` | builder: parameter of Update_Planet_Phase_From_Sun |
+| 2 | `camera_position` | `app/client/unknown_75b7b0.h:9` | builder: parameter of Update_Planet_Phase_From_Sun |
 | 2 | `LightSceneClass::Add_Light_Environment` | `app/client/unknown_761c80.cpp:50` | builder |
 | 2 | `obj` | `app/client/unknown_761c80.cpp:50` | builder: parameter of LightSceneClass::Add_Light_Environment |
 | 2 | `LightSceneClass::Get_Light_Environment` | `app/client/unknown_761c80.cpp:117` | builder |
@@ -30854,7 +30859,8 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 3 | `AssetId` | `app/client/unknown_7294d0.h:20` | agree qwen+sonnet: what 0x7294D0 passes to Create as the asset id |
 | 3 | `Model` | `app/client/unknown_7294d0.h:21` | agree qwen+sonnet: what it holds |
 | 3 | `node` | `app/client/unknown_73fa60.h:16` | agree: parameter of Unknown_04 |
-| 3 | `Update_Planet_Phase_From_Sun` | `app/client/unknown_75b7b0.h:9` | agree qwen+sonnet; was Unknown_75B8F0: neutral (D10); what 0x75F690 passes |
+| 3 | `Update_Planet_Phase_From_Sun` | `app/client/unknown_75b7b0.cpp:30` | agree qwen+sonnet |
+| 3 | `Update_Planet_Phase_From_Sun` | `app/client/unknown_75b7b0.h:9` | agree qwen+sonnet; was Unknown_75B8F0 (obj, sun, camera): a 'plt' model; the normalised direction to the sun (orbitalmanager.cpp's caller) and the camera's Get_Position |
 | 3 | `Get_Light_Environment` | `app/client/unknown_761c80.h:34` | agree qwen+sonnet; was Peek_Light_Environment: what it does |
 | 3 | `Remove_Light_Environment` | `app/client/unknown_761c80.h:35` | agree qwen+sonnet: what it does |
 | 3 | `Set_Fill_Intensity` | `app/client/unknown_761c80.h:36` | agree qwen+sonnet: LightEnvironmentClass's |
