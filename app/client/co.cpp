@@ -1200,7 +1200,7 @@ bool ClientObjectClass::Unknown_6F58B0()
 // 0x6F5F60
 bool ClientObjectClass::Unknown_6F5F60()
 {
-	return(Unknown_Is_Field_Changed<DeltaTemplate<bool> >((DeltaContainer *)AuxData, "IsInPVP"));
+	return(Unknown_Find_Changed_Field_By_Name<DeltaTemplate<bool> >((DeltaContainer *)AuxData, "IsInPVP") != NULL);
 
 
 
@@ -2352,14 +2352,14 @@ void ClientObjectClass::Get_Name(std::string &name)
 
 
 
-
-// 0x6FFC80 (Owner's Cast out of line, the other three inline, as the client's)
+inline bool ClientObjectClass::Is_String_Field_Changed(const AuxDataName &name) { return(Unknown_Find_Changed_Field_By_Name<DeltaString>((DeltaContainer *)AuxData, name) != NULL); }
+// 0x6FFC80 (Owner's Cast out of line, the other three inline, as the client's: each test through the inline member above, one level over the changed find)
 bool ClientObjectClass::Unknown_6FFC80(std::string &text)
 {
-	if (Unknown_Is_Field_Changed<DeltaString>((DeltaContainer *)AuxData, "Owner")
-		|| Unknown_Is_Field_Changed<DeltaString>((DeltaContainer *)AuxData, "Name")
-		|| Unknown_Is_Field_Changed<DeltaString>((DeltaContainer *)AuxData, "Rank")
-		|| Unknown_Is_Field_Changed<DeltaString>((DeltaContainer *)AuxData, "Title")) {
+	if (Is_String_Field_Changed("Owner")
+		|| Is_String_Field_Changed("Name")
+		|| Is_String_Field_Changed("Rank")
+		|| Is_String_Field_Changed("Title")) {
 		Get_Display_Name(text);
 		return(true);
 	}
@@ -2369,10 +2369,10 @@ bool ClientObjectClass::Unknown_6FFC80(std::string &text)
 // 0x700400
 bool ClientObjectClass::Unknown_700400()
 {
-	if (Unknown_Is_Field_Changed<DeltaString>((DeltaContainer *)AuxData, "GuildName")
-		|| Unknown_Find_Changed_Field_By_Name<DeltaTemplate<GuildRankType> >((DeltaContainer *)AuxData, "GuildRank")	// the find, not Unknown_Is_Field_Changed: through it this first Cast<DeltaTemplate<GuildRankType> > moves its COMDAT (0x709B30)
-		|| Unknown_Is_Field_Changed<DeltaString>((DeltaContainer *)AuxData, "GuildRankName")
-		|| Unknown_Find_Changed_Field_By_Name<DeltaTemplate<Vector3> >((DeltaContainer *)AuxData, "SameGuildTagColor")	// the colours too: through it the first Cast<DeltaTemplate<Vector3> > takes Cast<DeltaString>'s place (0x5469C0)
+	if (Is_String_Field_Changed("GuildName")
+		|| Unknown_Find_Changed_Field_By_Name<DeltaTemplate<GuildRankType> >((DeltaContainer *)AuxData, "GuildRank")
+		|| Is_String_Field_Changed("GuildRankName")
+		|| Unknown_Find_Changed_Field_By_Name<DeltaTemplate<Vector3> >((DeltaContainer *)AuxData, "SameGuildTagColor")
 		|| Unknown_Find_Changed_Field_By_Name<DeltaTemplate<Vector3> >((DeltaContainer *)AuxData, "OtherGuildTagColor")) return(true);
 	return(false);
 }
@@ -2681,7 +2681,7 @@ template class UnknownRTTIClass<DeltaStatsContainer>;	// the CurrentStats find's
 **	FPU need an inline getter or setter (LightClass's setters in 0x6FC9A0, SphereClass::Init).
 **	0x6FFFF0 under D165's FAIL_IF (the && form): exact with no dead read since run 2026-12-02 (KD). The
 **	dead-code devices still in this file carry a 'device (D302)' mark on their line (D16, 2026-12-03:
-**	0x6F3ED0's auto_inline pair; 0x6FEAC0's dead find went with Is_Organic's Get_Value(), 0x6FFC80's dead reads with auxdata.h's Unknown_Is_Field_Changed, 0x6FCB70's with 0x6F5140's Vector3 temporaries and SpaceClientClass::Get_Unknown1320(), run 2026-12-03 eve).
+**	0x6F3ED0's auto_inline pair; 0x6FEAC0's dead find went with Is_Organic's Get_Value(), 0x6FFC80's dead reads with the member Is_String_Field_Changed, 0x6FCB70's with 0x6F5140's Vector3 temporaries and SpaceClientClass::Get_Unknown1320(), run 2026-12-03 eve).
 */
 // VC6 symbol pad (not the client's code): the aux-data constructors (the roots' block above) match only when the
 // count of the declarations this file sees falls in a window of a cycle of 64 (tools/vc6/auxpad.py set N)

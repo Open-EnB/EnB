@@ -177,15 +177,9 @@ template<class C> inline C *Unknown_Find_Changed_Field_By_Name(DeltaContainer *r
 	return(NULL);
 }
 
-// Has the named field changed: the changed find as a bool, one inline level over it. The client's bool-only changed tests
-// run one more inline level than the find alone: co.cpp's 0x6FFC80 (Owner's Cast called, Name / Rank / Title inline) is exact only
-// through it, and it is neutral at 0x6F5F60, 0x700400's strings, ui_ptrade 0x5E37F0, galaxy_map_pip 0x53F9E0, mainview 0x512400,
-// ui_cpit 0x583790, ui_groupopt 0x59B220 and ui_refinery 0x5EC6D0 (run 2026-12-03 eve). Where it would be a type's first
-// Cast<C> in the file it moves that Cast's COMDAT (0x700400's GuildRank and colours, ui_manu 0x5B1230): those keep the find.
-template<class C> inline bool Unknown_Is_Field_Changed(DeltaContainer *root, const AuxDataName &name)	// NAME 2 builder [root 2, name 2]: whether the named field changed
-{
-	return(Unknown_Find_Changed_Field_By_Name<C>(root, name) != NULL);
-}
+// (No bool twin of the changed find here: a function template whose template argument is not in its signature, template<class C> bool f(root, name),
+// gets ONE decorated name from VC6 for all its instantiations, and a file that uses two types runs the last one's body at every site, inline copies
+// included. The removed Unknown_Is_Field_Changed<C> did that in co.cpp: IsInPVP's test cast to DeltaString. The finds are safe: they return C *.)
 
 // One more inline level over the set find, the name built by the caller (the literal at the call). PROVISIONAL, a device:
 // what the client's code is at its three sites is not known. client.exe shows the level only through the inline count: at

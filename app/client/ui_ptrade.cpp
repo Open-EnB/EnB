@@ -443,7 +443,7 @@ void PlayerTradeInterface::Unknown_5E37F0()
 			Unknown_5E3340();
 		} else if (Client->Find_Object(Client->TradePartnerID)) {
 			DeltaContainer *other = (DeltaContainer *)Client->Find_Object(Client->TradePartnerID)->AuxData;	// NAME 2 builder: as Unknown_5E3340
-			if (Unknown_Is_Field_Changed<DeltaTemplate<MoneyType> >(other, "TradeMoney")) {
+			if (Unknown_Find_Changed_Field_By_Name<DeltaTemplate<MoneyType> >(other, "TradeMoney")) {
 				Unknown_5E3340();
 			}
 		}

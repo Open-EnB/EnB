@@ -1740,8 +1740,8 @@ void CockpitInterface::Update_Throttle_Buttons()
 	ClientObjectClass *avatar = sclient->Get_Avatar();	// NAME 3 agree qwen+sonnet
 	if (!avatar) return;
 	if (!avatar->AuxData) return;
-
-	if (Unknown_Is_Field_Changed<DeltaTemplate<bool> >((DeltaContainer *)avatar->AuxData, "IsAutoFollowing")) {
+	DeltaTemplate<bool> *t = Unknown_Find_Changed_Field_By_Name<DeltaTemplate<bool> >((DeltaContainer *)avatar->AuxData, "IsAutoFollowing");	// NAME 1 neutral [t 1]: the IsAutoFollowing field, a filler
+	if (t) {
 		ThrottleButton->Unknown_671740(false, 0);
 		ReverseButton->Unknown_671740(false, 0);
 		Unknown144 = 0;
