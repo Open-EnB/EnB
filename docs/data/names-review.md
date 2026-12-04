@@ -7,11 +7,11 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 
 | Score | Meaning | Names | Of them in the old form |
 |---|---|---|---|
-| 5 | the client names it (a string, RTTI, an assert, `__FILE__`, the thunk order) | 1980 | 647 |
+| 5 | the client names it (a string, RTTI, an assert, `__FILE__`, the thunk order) | 1984 | 647 |
 | 4 | unused | 0 | 0 |
-| 3 | two models agree, and the name follows the conventions | 6300 | 0 |
-| 2 | one namer's description of what it is or does | 7349 | 3188 |
-| 1 | does not describe: a placeholder, a filler name (untagged declarations score 1 too: declcensus.py) | 18353 | 5143 |
+| 3 | two models agree, and the name follows the conventions | 6299 | 0 |
+| 2 | one namer's description of what it is or does | 7351 | 3187 |
+| 1 | does not describe: a placeholder, a filler name (untagged declarations score 1 too: declcensus.py) | 18345 | 5143 |
 
 ## For review (score 3 and below)
 
@@ -9612,8 +9612,6 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown_BE5F34` | `app/client/ui_group.cpp:736` | untagged neutral name |
 | 1 | `Get_Unknown34` | `app/client/ui_group.cpp:846` | untagged neutral name |
 | 1 | `Unknown_588A70` | `app/client/ui_group.cpp:846` | untagged neutral name |
-| 1 | `Unknown_597A60` | `app/client/ui_group.cpp:896` | untagged neutral name |
-| 1 | `Unknown_5979A0` | `app/client/ui_group.cpp:896` | untagged neutral name |
 | 1 | `Unknown_7C` | `app/client/ui_group.cpp:1001` | untagged neutral name |
 | 1 | `Unknown_595530` | `app/client/ui_group.cpp:1021` | untagged neutral name |
 | 1 | `Unknown_08` | `app/client/ui_group.cpp:1088` | untagged neutral name |
@@ -9622,13 +9620,10 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown_28` | `app/client/ui_group.cpp:1099` | untagged neutral name |
 | 1 | `Unknown_74C7B0` | `app/client/ui_group.cpp:1106` | untagged neutral name |
 | 1 | `Unknown_84` | `app/client/ui_group.cpp:1118` | untagged neutral name |
-| 1 | `Unknown_596040` | `app/client/ui_group.cpp:1121` | untagged neutral name |
 | 1 | `Unknown_597BF0` | `app/client/ui_group.cpp:1170` | untagged neutral name |
 | 1 | `Unknown_597820` | `app/client/ui_group.cpp:1177` | untagged neutral name |
 | 1 | `next` | `app/client/ui_group.cpp:1201` | neutral: placeholder or filler name, not examined in the class rename |
 | 1 | `Unknown_597D10` | `app/client/ui_group.cpp:1204` | untagged neutral name |
-| 1 | `g` | `app/client/ui_group.cpp:1254` | neutral: parameter of Get_Group_Member |
-| 1 | `i` | `app/client/ui_group.cpp:1254` | neutral: parameter of Get_Group_Member |
 | 1 | `Unknown_597B70` | `app/client/ui_group.cpp:1299` | untagged neutral name |
 | 1 | `Unknown_596E20` | `app/client/ui_group.cpp:1367` | untagged neutral name |
 | 1 | `Unknown_597000` | `app/client/ui_group.cpp:1421` | untagged neutral name |
@@ -9679,13 +9674,10 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `leader` | `app/client/ui_group.h:102` | what the format takes |
 | 1 | `Unknown_596E20` | `app/client/ui_group.h:102` | untagged neutral name |
 | 1 | `Unknown_597BF0` | `app/client/ui_group.h:103` | untagged neutral name |
-| 1 | `Unknown_596040` | `app/client/ui_group.h:107` | untagged neutral name |
 | 1 | `Unknown_597000` | `app/client/ui_group.h:108` | untagged neutral name |
 | 1 | `raise` | `app/client/ui_group.h:110` | neutral: parameter of model |
 | 1 | `Unknown_597310` | `app/client/ui_group.h:110` | untagged neutral name |
 | 1 | `Unknown_5975D0` | `app/client/ui_group.h:111` | untagged neutral name |
-| 1 | `Unknown_5979A0` | `app/client/ui_group.h:112` | untagged neutral name |
-| 1 | `Unknown_597A60` | `app/client/ui_group.h:113` | untagged neutral name |
 | 1 | `text` | `app/client/ui_group.h:114` | the message's parts |
 | 1 | `name` | `app/client/ui_group.h:114` | the message's parts |
 | 1 | `index` | `app/client/ui_group.h:114` | the message's parts |
@@ -16949,8 +16941,8 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown_00` | `app/shared/auxdata/delta_interpolator.cpp:189` | untagged neutral name |
 | 1 | `Unknown_00` | `app/shared/auxdata/delta_interpolator.h:29` | untagged neutral name |
 | 1 | `Unknown24C` | `app/shared/auxdata/delta_interpolator.h:66` | neutral: a flag Update sets and tests, no text names it |
-| 1 | `UnknownGlobal` | `app/shared/auxdata/delta_item_array.h:31` | untagged neutral name |
-| 1 | `for` | `app/shared/auxdata/delta_item_array.h:41` | neutral: a filler name |
+| 1 | `UnknownGlobal` | `app/shared/auxdata/delta_item_array.h:32` | untagged neutral name |
+| 1 | `for` | `app/shared/auxdata/delta_item_array.h:42` | neutral: a filler name |
 | 1 | `Unknown04` | `app/shared/auxdata/delta_item_array.h:52` | untagged neutral name |
 | 1 | `DeltaDerivedItemArrayClass` | `app/shared/auxdata/delta_item_array.h:72` | neutral (no client name) |
 | 1 | `DeltaMoney::UnknownGlobal` | `app/shared/auxdata/delta_money.cpp:24` | neutral |
@@ -21271,6 +21263,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `id` | `app/client/starmap_pip.cpp:1282` | builder: the object's game id, the member slot |
 | 2 | `i` | `app/client/starmap_pip.cpp:1282` | builder: the object's game id, the member slot |
 | 2 | `member` | `app/client/starmap_pip.cpp:1283` | builder: the group member in slot i |
+| 2 | `grouped` | `app/client/starmap_pip.cpp:1322` | builder: the object is in the avatar's group |
 | 2 | `starmap_pip.h` | `app/client/starmap_pip.h:16` | d24: header name assumed from the client's starmap_pip.cpp |
 | 2 | `co` | `app/client/starmap_pip.h:56` | builder: parameter of Set_Object |
 | 2 | `Text` | `app/client/starmap_pip.h:59` | what it holds |
@@ -21287,7 +21280,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `target` | `app/client/starmap_pip.h:81` | what it receives |
 | 2 | `warp_path` | `app/client/starmap_pip.h:81` | what it receives |
 | 2 | `target_path` | `app/client/starmap_pip.h:81` | what it receives |
-| 2 | `Is_Grouped` | `app/client/starmap_pip.h:103` | what it does |
+| 2 | `co` | `app/client/starmap_pip.h:103` | builder: parameter of Is_Group_Member |
 | 2 | `CurMult` | `app/client/starmap_pip.h:110` | builder: the FAIL_IF's |
 | 2 | `MapRange_ws` | `app/client/starmap_pip.h:116` | builder: 0x7C1510's FAIL_IF 'MapRange_ws.X < WWMATH_EPSILON' |
 | 2 | `TargetPath` | `app/client/starmap_pip.h:117` | builder: 0x7C0EE0's FAIL_IF |
@@ -21730,7 +21723,6 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `it` | `app/client/ui_group.cpp:1137` | builder |
 | 2 | `member` | `app/client/ui_group.cpp:1164` | builder |
 | 2 | `it` | `app/client/ui_group.cpp:1214` | builder |
-| 2 | `Get_Group_Member` | `app/client/ui_group.cpp:1254` | builder: parameter of Get_Group_Member |
 | 2 | `sclient` | `app/client/ui_group.cpp:1261` | builder: the space client (As_Space_Client) |
 | 2 | `aux` | `app/client/ui_group.cpp:1264` | builder: the space client's AuxData, the player root |
 | 2 | `group` | `app/client/ui_group.cpp:1267` | builder |
@@ -21756,8 +21748,8 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `sclient` | `app/client/ui_group.cpp:1666` | builder: the space client (As_Space_Client) |
 | 2 | `aux` | `app/client/ui_group.cpp:1742` | builder: the space client's AuxData |
 | 2 | `sclient` | `app/client/ui_group.cpp:1754` | builder: the space client (As_Space_Client) |
-| 2 | `group` | `app/client/ui_group.cpp:1769` | builder |
 | 2 | `group` | `app/client/ui_group.cpp:1778` | builder |
+| 2 | `index` | `app/client/ui_group.cpp:1844` | builder: the member's slot, -1 when not in the group |
 | 2 | `member` | `app/client/ui_group.cpp:1847` | builder |
 | 2 | `sclient` | `app/client/ui_group.cpp:1872` | builder: the space client (As_Space_Client) |
 | 2 | `aux` | `app/client/ui_group.cpp:1873` | builder: the space client's AuxData, the player root |
@@ -24332,6 +24324,8 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `Set` | `app/shared/auxdata/delta_interpolator.h:34` | describes what it does |
 | 2 | `time` | `app/shared/auxdata/delta_interpolator.h:39` | builder: parameter of Get_Value |
 | 2 | `LastTime` | `app/shared/auxdata/delta_interpolator.h:64` | builder: the time Update last ran for (mutable: provisional, C29's const finds read the value) |
+| 2 | `Get_Item` | `app/shared/auxdata/delta_item_array.h:30` | builder: what it returns |
+| 2 | `index` | `app/shared/auxdata/delta_item_array.h:30` | builder: parameter of Get_Item |
 | 2 | `DeltaMoney::DeltaMoney` | `app/shared/auxdata/delta_money.cpp:26` | builder |
 | 2 | `name` | `app/shared/auxdata/delta_money.cpp:26` | builder: parameter of DeltaMoney::DeltaMoney |
 | 2 | `value` | `app/shared/auxdata/delta_money.cpp:26` | builder: parameter of DeltaMoney::DeltaMoney |
@@ -28559,7 +28553,6 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 3 | `model` | `app/client/ui_group.cpp:651` | agree qwen+sonnet |
 | 3 | `object` | `app/client/ui_group.cpp:1086` | agree qwen+sonnet |
 | 3 | `id` | `app/client/ui_group.cpp:1199` | agree qwen+sonnet |
-| 3 | `Get_Group_Member` | `app/client/ui_group.cpp:1254` | agree qwen+sonnet |
 | 3 | `client` | `app/client/ui_group.cpp:1259` | agree qwen+sonnet |
 | 3 | `id` | `app/client/ui_group.cpp:1293` | agree qwen+sonnet |
 | 3 | `id` | `app/client/ui_group.cpp:1399` | agree qwen+sonnet |
@@ -28594,7 +28587,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 3 | `id` | `app/client/ui_group.h:104` | agree: parameter of Add_Member |
 | 3 | `Remove_Member` | `app/client/ui_group.h:105` | agree qwen+sonnet: what it does |
 | 3 | `Remove_Member` | `app/client/ui_group.h:106` | agree qwen+sonnet: what it does / the FAIL_IF's |
-| 3 | `id` | `app/client/ui_group.h:107` | agree qwen+sonnet: what it compares |
+| 3 | `id` | `app/client/ui_group.h:107` | agree: parameter of Get_Member_Slot |
 | 3 | `on` | `app/client/ui_group.h:108` | agree qwen+sonnet: neutral |
 | 3 | `model` | `app/client/ui_group.h:109` | agree: parameter of Get_Main_Sort_Level |
 | 3 | `model` | `app/client/ui_group.h:110` | agree qwen+sonnet: neutral |
@@ -32037,7 +32030,7 @@ The thunk order: retail's decorated name hashes into its slot of LINK's thunk ta
 | thunk B | 4 |
 | thunk C | 29 |
 | thunk confirmed | 339 |
-| thunk probable | 240 |
+| thunk probable | 244 |
 | thunk probable (ClientClass 0x728300 hits too) | 1 |
 | thunk probable (slot 0x40EE67, bucket 8133, 5 candidates tried) | 1 |
 
@@ -32200,6 +32193,7 @@ The thunk order: retail's decorated name hashes into its slot of LINK's thunk ta
 | probable | `Get_ID` | `app/shared/rs_track.h:35` |
 | probable | `Get_Link` | `app/shared/rs_track.h:42` |
 | probable | `Get_Main_Sort_Level` | `app/client/ui_group.h:109` |
+| probable | `Get_Member_Slot` | `app/client/ui_group.h:107` |
 | probable | `Get_Milliseconds` | `app/shared/auxdata/unknown_root_time.h:9` |
 | probable | `Get_Next` | `app/shared/rs_track.h:41` |
 | probable | `Get_Orbital_Clip_Planes` | `app/client/sclient.h:559` |
@@ -32221,9 +32215,12 @@ The thunk order: retail's decorated name hashes into its slot of LINK's thunk ta
 | probable | `Is_Error` | `app/shared/expr/expr_lexer_impl.h:32` |
 | probable | `Is_Error` | `app/shared/expr/expr_math_lexer.h:42` |
 | probable | `Is_Focused_Task` | `app/kernel/kernel.h:105` |
+| probable | `Is_Formation_Available` | `app/client/ui_group.h:112` |
 | probable | `Is_Group_Leader` | `app/client/sclient.h:935` |
 | probable | `Is_Group_Leader` | `app/client/ui_group.h:118` |
+| probable | `Is_Group_Member` | `app/client/starmap_pip.h:103` |
 | probable | `Is_Guilded` | `app/client/client.h:147` |
+| probable | `Is_In_Formation` | `app/client/ui_group.h:113` |
 | probable | `Is_In_Group` | `app/client/sclient.h:934` |
 | probable | `Is_In_PVP` | `app/client/co.h:205` |
 | probable | `Is_PVP_Attackable` | `app/client/sclient.h:936` |
