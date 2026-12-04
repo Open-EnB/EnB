@@ -237,7 +237,7 @@ void UIRefineryClass::Deactivate()
 // @0x5EC6D0
 void UIRefineryClass::Unknown_60()
 {
-	Unknown_Find_Field<DeltaTemplate<int> >(NULL, *(AuxDataName *)this); Unknown_Find_Field<DeltaTemplate<int> >(NULL, *(AuxDataName *)this); Unknown_Find_Field<DeltaTemplate<int> >(NULL, *(AuxDataName *)this); Unknown_Find_Field<DeltaTemplate<int> >(NULL, *(AuxDataName *)this); Unknown_Find_Field<DeltaTemplate<int> >(NULL, *(AuxDataName *)this);	// device (D302): dead-find x5, holds 0x5EC6D0 0x5B7210 0x5468D0 (the two finds through Unknown_Find_Changed_Field_By_Name 0x5EEBA0 / Unknown_Find_Set_Field do not stand for them, D10); not the client's (D130): dead finds spending the inline budget the client spent (both Casts out of line, 0x5B7210 / 0x5468D0; 4 are not enough)
+
 	Unknown_5EDFD0();
 	if (Unknown0AF4 != 0.0f) {
 		Unknown0AF4 -= (float)(__int64)(WW3D::Get_Frame_Time()) * 0.001f;
@@ -248,9 +248,9 @@ void UIRefineryClass::Unknown_60()
 		Set_Text(4, true, Unknown_B85C48[5]);
 	} else if (Unknown0AF0 != 0) {
 		if (Unknown0AF0 == 1) {
-			AuxDataName name("ManufactureComponents");
-			UIManuComponentsClass *components = Unknown_Find_Field<UIManuComponentsClass>(TargetAuxData, name);
-			if (components && components->Is_Changed()) {
+
+			UIManuComponentsClass *components = Unknown_Find_Changed_Field_By_Name<UIManuComponentsClass>(TargetAuxData, "ManufactureComponents");	// NAME 2 builder
+			if (components) {
 				Unknown0AF0 = 0;
 				Update_Buttons();
 				if (!TutorialPlayed) {
@@ -260,9 +260,9 @@ void UIRefineryClass::Unknown_60()
 			}
 		}
 		if (Unknown0AF0 == 3) {
-			AuxDataName name("Validity");
-			DeltaTemplate<UnknownB01394Enum> *found = Unknown_Find_Field<DeltaTemplate<UnknownB01394Enum> >(TargetAuxData, name); DeltaTemplate<UnknownB01394Enum> *validity = (found && found->Is_Valid()) ? found : NULL;	// NAME 2 builder [found 2, validity 2]
-			int value = validity->Value;
+
+			DeltaTemplate<UnknownB01394Enum> *validity = Unknown_Find_Set_Field<DeltaTemplate<UnknownB01394Enum> >(TargetAuxData, "Validity");	// NAME 2 builder
+			int value = validity->Get_Value();
 			if (Is_Validity_Attempt((UnknownB01394Enum)value)) {
 				Unknown0AF0 = 0;
 				Set_Text(4, true, Unknown_B85C60[1]);
@@ -444,8 +444,8 @@ void UIRefineryClass::Update_Buttons()
 
 	bool can_go;
 	bool can_stack;
-	can_go = validity && validity->Value == 13;
-	can_stack = can_go && iterations && (unsigned int)iterations->Value > 0;
+	can_go = validity && validity->Get_Value() == 13;
+	can_stack = can_go && iterations && (unsigned int)iterations->Get_Value() > 0;
 
 
 
@@ -466,7 +466,7 @@ void UIRefineryClass::Update_Buttons()
 		Unknown0BC[3]->Enable(true);
 		stack->Set_Alpha(1.0f);
 		char text[52];
-		sprintf(text, "Refine %d", iterations->Value + 1);
+		sprintf(text, "Refine %d", iterations->Get_Value() + 1);
 		stack->Change_Text(text, 0);
 	} else {
 		Unknown0BC[3]->Enable(false);
@@ -620,13 +620,13 @@ void UIRefineryClass::Unknown_5EDCC0()
 	MoneyType credits;	// NAME 2 builder
 	DeltaContainer *aux = (DeltaContainer *)Client->As_Space_Client()->AuxData; DeltaTemplate<MoneyType> *money = Unknown_Find_Set_Field<DeltaTemplate<MoneyType> >(aux, "Money");	// NAME 2 builder [aux]
 	if (money) {
-		credits = money->Value;
+		credits = money->Get_Value();
 	}
 	int index; Set_Text(index = 0, true, credits.Amount_As_Text(false).c_str()); // NAME 1 [index]: neutral (D10)
 	MoneyType cost;	// NAME 2 builder
 	DeltaTemplate<MoneyType> *negotiated = Unknown_Find_Set_Field<DeltaTemplate<MoneyType> >(TargetAuxData, "NegotiatedCost");	// NAME 2 builder
 	if (negotiated) {
-		cost = negotiated->Value;
+		cost = negotiated->Get_Value();
 	}
 	Set_Text(index = 3, true, cost.Amount_As_Text(false).c_str());
 }
@@ -639,7 +639,7 @@ void UIRefineryClass::Unknown_5EDFD0()
 {
 	DeltaTemplate<UnknownB01394Enum> *validity = Unknown_Find_Changed_Field_By_Name<DeltaTemplate<UnknownB01394Enum> >(TargetAuxData, "Validity");	// NAME 2 builder
 	if (validity) {
-		int value; std::string reason = Unknown_5EE7F0(value = validity->Value);
+		int value; std::string reason = Unknown_5EE7F0(value = validity->Get_Value());
 		if (reason.length()) {
 			if (Unknown0B05) {
 				SelectedRow = -1;
@@ -654,13 +654,13 @@ void UIRefineryClass::Unknown_5EDFD0()
 	MoneyType credits;	// NAME 2 builder
 	DeltaContainer *aux = (DeltaContainer *)Client->As_Space_Client()->AuxData; DeltaTemplate<MoneyType> *money = Unknown_Find_Changed_Field_By_Name<DeltaTemplate<MoneyType> >(aux, "Money");	// NAME 2 builder [aux, money 2]
 	if (money) {
-		credits = money->Value;
+		credits = money->Get_Value();
 		Set_Text(0, true, credits.Amount_As_Text(false).c_str());
 	}
 	MoneyType cost;	// NAME 2 builder
 	DeltaTemplate<MoneyType> *negotiated = Unknown_Find_Changed_Field_By_Name<DeltaTemplate<MoneyType> >(TargetAuxData, "NegotiatedCost");	// NAME 2 builder
 	if (negotiated) {
-		cost = negotiated->Value;
+		cost = negotiated->Get_Value();
 		Set_Text(3, true, cost.Amount_As_Text(false).c_str());
 	}
 	UIManuListClass *list = Unknown_Find_Changed_Field_By_Name<UIManuListClass>(TargetAuxData, "KnownFormula");	// NAME 2 builder
@@ -690,13 +690,13 @@ static std::string Get_Target_Item_Name(DeltaContainer *auxdata, ClientClass *cl
 	static std::string unknown_item("Unknown Item");	// NAME 3 agree qwen+sonnet
 	FAIL_IF(!auxdata) return(unknown_item);
 	FAIL_IF(!client) return(unknown_item);
-	AuxDataName name("ManufactureTarget");
-	UIManuComponentsClass *target_item_auxdata_set = Unknown_Find_Set_Field<UIManuComponentsClass>(auxdata, name);	// NAME 2 builder: the target's ManufactureTarget component set, when set
+
+	UIManuComponentsClass *target_item_auxdata_set = Unknown_Find_Set_Field<UIManuComponentsClass>(auxdata, "ManufactureTarget");	// NAME 2 builder: the target's ManufactureTarget component set, when set
 	FAIL_IF(!target_item_auxdata_set) return(unknown_item);
-	target_item_auxdata_set->Children.begin();	// device (D302): dead-read x1, holds 0x5EE460 0x5B7050 (Children.front() or *begin() for Children[0] do not stand for it, D10); not the client's: a dead read (D130 / D272) spends the inline budget the client spent (the find out of line, 0x5B7050; begin() costs one expansion, Get_Size two: with Get_Size the '!item_template' copy's _Tidy stays a call)
 
 
-	int item_template_id = ((DeltaItemContainer *)target_item_auxdata_set->Children[0])->ItemTemplateID.Value;  // NAME 2 builder
+
+	int item_template_id = ((DeltaItemContainer *)target_item_auxdata_set->Children[0])->ItemTemplateID.Get_Value();  // NAME 2 builder
 	FAIL_IF(item_template_id == -1) return(unknown_item);
 
 	ItemTemplateClass *item_template = Find_Item_Template(item_template_id, client);	// NAME 2 builder: holds Find_Item_Template(item_template_id, client)

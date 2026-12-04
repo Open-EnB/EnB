@@ -404,14 +404,14 @@ void PlayerTradeInterface::Unknown_5E3340()
 	MoneyType money;	// NAME 2 builder
 	DeltaContainer *aux = (DeltaContainer *)Client->As_Space_Client()->AuxData;
 	DeltaTemplate<MoneyType> *t = Unknown_Find_Set_Field<DeltaTemplate<MoneyType> >(aux, "Money");	// NAME 1 neutral
-	if (t) money = t->Value;
+	if (t) money = t->Get_Value();
 	Unknown_5E3210("CREDITS_TRADE00", true, money.Amount_As_Text(false).c_str());
 	Unknown_5E3210("CRED1_TRADE00", true, Unknown0E0.Amount_As_Text(false).c_str());
 	if (Client->Find_Object(Client->TradePartnerID)) {
 		money = MoneyType();
 		DeltaContainer *other = (DeltaContainer *)Client->Find_Object(Client->TradePartnerID)->AuxData;	// NAME 2 builder: holds (DeltaContainer *)Client->Find_Object(Client->TradePartnerID)->AuxData
 		t = Unknown_Find_Set_Field_By_String<DeltaTemplate<MoneyType> >(other, "TradeMoney");
-		if (t) money = t->Value;
+		if (t) money = t->Get_Value();
 		Unknown_5E3210("CRED2_TRADE00", true, money.Amount_As_Text(false).c_str());
 	}
 }
@@ -461,8 +461,8 @@ void PlayerTradeInterface::Unknown_5E39F0()
 				int amount = atoi(CreditsEntry->Unknown_64A240());
 				MoneyType money;	// NAME 2 builder
 				DeltaContainer *aux = (DeltaContainer *)Client->As_Space_Client()->AuxData;
-				DeltaTemplate<MoneyType> *t = Unknown_Find_Set_Field_By_String<DeltaTemplate<MoneyType> >(aux, "Money");	// NAME 1 neutral
-				if (t) money = t->Value;
+				DeltaTemplate<MoneyType> *t = Unknown_Find_Set_Field<DeltaTemplate<MoneyType> >(aux, "Money");	// NAME 1 neutral
+				if (t) money = t->Get_Value();
 				if (money + Unknown0E0 >= MoneyType(amount)) {
 					Unknown0E0.Amount = amount;
 					SpaceClientClass *sclient = Client->As_Space_Client();
