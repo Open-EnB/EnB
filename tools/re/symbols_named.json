@@ -18044,7 +18044,7 @@
   "address": "0x861AB0",
   "symbol": "?Get_Debug_String@GameEditorPositionalUpdatePacketClass@@UAEHPADH@Z",
   "evidence": "thunk-order name Get_Debug_String(char *, int) (binary.md 5.11): 248 of the 271 packet slots land, one name among 3.6M x 8 signatures; Print with any of 2.2M two-argument signatures: 0 (run 2026-12-04 PK); was GameEditorPositionalUpdatePacketClass::Print; earlier: agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was Packet_7532Class::Print",
-  "replaces": "?Print@Packet_7532Class@@UAEHPADH@Z"
+  "replaces": "?Print@GameEditorPositionalUpdatePacketClass@@UAEHPADH@Z"
  },
  {
   "address": "0x861AE0",
@@ -24956,5 +24956,11 @@
   "evidence": "thunk-order class name (run 2026-12-04 PK; class-renames.tsv / its destructor slots)",
   "kind": "vtable",
   "replaces": "??_7Unknown_B0A794PacketClass@@6B@"
+ },
+ {
+  "address": "0x89DAF0",
+  "symbol": "?Get_Debug_String@MessageLinePacketClass@@UAEHPADH@Z",
+  "evidence": "thunk-order name Get_Debug_String(char *, int) (binary.md 5.11), the family of 249 of 271 packet slots (run 2026-12-04 PK); public: the UAE form lands, the MAE form (the 2026-11-25 single-slot access correction of Print) does not; was MessageLinePacketClass::Print",
+  "replaces": "?Print@MessageLinePacketClass@@MAEHPADH@Z"
  }
 ]
