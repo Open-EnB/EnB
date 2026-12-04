@@ -187,24 +187,24 @@ void BuffInterface::Remove_Buff(int slot)
 enum { MAX_BUFF_ELEMENTS = 5 };	// NAME 2 builder: the assert's (the ship's BuffArray.N.Elements count)
 template<class C> inline const C *Find_Changed_Aux_Field(ClientObjectClass *object, const AuxDataName &name) { return(Find_Changed<C>(object->AuxData, name)); }	// one template level over auxdata.h's changed find. Evidence: the client's two id initialisers 0x561D00 / 0x561D30 are separate functions, which this file compiles only with an even number of template levels over the Cast (the changed find called direct, three: one merged initialiser, both pairs lost; the find direct, two: 0x561030 res 26; the changed find by string, four: res 2); 0x561030 then calls the find 0x561C40 out of line as the client. What the level is in the client is not attested  // device (D302): inline-helper, holds 0x561030 0x561D00 0x561D30  // NAME 2 builder [object 2, name 2]; was Unknown_Find_Aux_Field under Find_Aux
 // 0x5615C0: the ship's DeltaBuffClass to a BuffDataClass (static: called directly)
-// (the removal time a named local, its own slot as the client's; three dead Items.size() reads on the empty path: D272)
+// (the removal time a named local, its own slot as the client's; the fields through Get_Value(), the elements through Get_Item(i) and Get_Size(): their inline calls spend the budget three dead Items.size() reads on the empty path stood for)
 static void Unknown_5615C0(BuffDataClass &info, DeltaBuffClass *buff)	// NAME 1 [Unknown_5615C0, info, buff]: neutral (D10)
 {
 	info.Set_Scrub_Type_Name(std::string(buff->ScrubTypeName.Get()));
-	info.Set_Is_Permanent(buff->IsPermanent.Value);
-	DurationClass removal_time(buff->BuffRemovalTime.Value); info.Set_Buff_Removal_Time(removal_time);	// NAME 1 [removal_time]: neutral (D10)
-	unsigned int buff_element_count = buff->Elements.Items.size();	// NAME 2 builder
+	info.Set_Is_Permanent(buff->IsPermanent.Get_Value());
+	DurationClass removal_time(buff->BuffRemovalTime.Get_Value()); info.Set_Buff_Removal_Time(removal_time);	// NAME 1 [removal_time]: neutral (D10)
+	unsigned int buff_element_count = buff->Elements.Get_Size();	// NAME 2 builder
 	G_ASSERT(buff_element_count == MAX_BUFF_ELEMENTS);
 	for (unsigned int i = 0; i < buff_element_count; i++) {
-		DeltaBuffElementContainer *element = (DeltaBuffElementContainer *)buff->Elements.Items[i];  // NAME 2 builder
+		DeltaBuffElementContainer *element = buff->Elements.Get_Item(i);  // NAME 2 builder
 		std::string source_entity(element->SourceEntity.Get());
 		std::string source_object(element->SourceObject.Get());
-		int magnitude = element->Magnitude.Value;
+		int magnitude = element->Magnitude.Get_Value();
 
 
 		G_ASSERT(source_object.empty() == (magnitude == 0));
-		if (source_object.empty()) { buff->Elements.Items.size(); buff->Elements.Items.size(); buff->Elements.Items.size(); continue; }
-		BuffElementStruct element_info(source_entity, source_object, magnitude, element->ExpirationTime.Value, element->IsActive.Value);	// NAME 1 [element_info]: neutral (D10)
+		if (source_object.empty()) { continue; }
+		BuffElementStruct element_info(source_entity, source_object, magnitude, element->ExpirationTime.Get_Value(), element->IsActive.Get_Value());	// NAME 1 [element_info]: neutral (D10)
 		info.Add_Element(element_info);
 	}
 	info.Sort_Elements();
