@@ -199,7 +199,7 @@ public:
 	virtual unsigned int Unknown_38(int time);	// +0x38 0x717ED0 (0)  // NAME 2 [time]: as the base's
 
 	unsigned int MovementID;					// +0x1C (the packet's)  // NAME 3 agree qwen+sonnet: the packet's MovementID
-	bool Unknown20;								// +0x20
+	void Set_Input_Pending(bool pending) { InputPending = pending; } bool InputPending;	// +0x20 (set by the two input steps 0x717430 / 0x7179A0, which raise MovementID; cleared when 0x717290 takes a server update; while set, an update with a lower MovementID is dropped)  // NAME 2 builder [Set_Input_Pending, pending, InputPending]; was Unknown20: the setter is inline (no thunk slot), provisional: 0x7179A0 needs exactly one inline call after its lookups, and this is the member all four stores of the file write
 	StateNode *Unknown24;						// +0x24 (the last packet's extrapolator)
 };
 

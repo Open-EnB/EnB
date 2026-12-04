@@ -532,7 +532,7 @@ unsigned int ShipPositionalStateClass::Unknown_38(int time)
 PlayerPositionalStateClass::PlayerPositionalStateClass(int time, AdvancedPositionalUpdatePacketClass *packet) :
 	ShipPositionalStateClass(time, packet),
 	MovementID(packet->MovementID),
-	Unknown20(false),
+	InputPending(false),
 	Unknown24(Extrap)
 {
 	IsPlayer = true;
@@ -541,7 +541,7 @@ PlayerPositionalStateClass::PlayerPositionalStateClass(int time, AdvancedPositio
 PlayerPositionalStateClass::PlayerPositionalStateClass(SpaceClientClass *client, FormationPositionalUpdatePacketClass *packet) :
 	ShipPositionalStateClass(client, packet),
 	MovementID(0),
-	Unknown20(false),
+	InputPending(false),
 	Unknown24(0)
 {
 	IsPlayer = true;
@@ -557,12 +557,12 @@ void PlayerPositionalStateClass::Unknown_717290(AdvancedPositionalUpdatePacketCl
 		float distance2 = (position - packet->Position).Length2();
 		if (distance2 > 6250000.0f) {
 			MovementID = packet->MovementID;
-			Unknown20 = false;
+			Set_Input_Pending(false);
 			Unknown_34(time, packet, 0);
 			return;
 		}
 		bool settled = speed < 0.0001f && !moving && distance2 < 10.0f;
-		if (Unknown20) {
+		if (InputPending) {
 			if (packet->MovementID < MovementID) {
 				return;
 			}
@@ -571,7 +571,7 @@ void PlayerPositionalStateClass::Unknown_717290(AdvancedPositionalUpdatePacketCl
 			}
 		}
 		MovementID = packet->MovementID;
-		Unknown20 = false;
+		Set_Input_Pending(false);
 		Unknown_34(time, packet, moving ? 2000 : 500);
 	}
 }
@@ -917,7 +917,7 @@ void PlayerPositionalStateClass::Unknown_717400(FormationPositionalUpdatePacketC
 
 
 
-// 0x717430 (the found fields read through DeltaTemplate's inline Get_Value(): the inline calls that put the Cast 0x546970 out of line at the first three lookups, as the client's)
+// 0x717430 (the found fields read through DeltaTemplate's inline Get_Value(); the acceleration counted by `if (speed && acceleration)` after the speed block: the client tests speed twice (lea edx / lea ebx / test edx at 0x7176CC) and rereads acceleration at the join 0x717746; the flag at +0x20 through its inline setter)
 void PlayerPositionalStateClass::Unknown_717430(Vector2 *zband, DeltaContainer *aux_data, int time, float *turn, float *tilt, int *move_direction, bool fixed_speed)
 {
 	int count = 0;
@@ -985,9 +985,9 @@ void PlayerPositionalStateClass::Unknown_717430(Vector2 *zband, DeltaContainer *
 				acceleration_value = t->Get_Value() * 0.000001f;
 				acceleration = &acceleration_value;
 			}
-			if (acceleration) {
-				count++;
-			}
+		}
+		if (speed && acceleration) {
+			count++;
 		}
 	}
 	if (count == 0) {
@@ -1005,11 +1005,11 @@ void PlayerPositionalStateClass::Unknown_717430(Vector2 *zband, DeltaContainer *
 	} else {
 		Extrap->Set_Motion(time, speed, acceleration, turn_rate, tilt_rate);
 	}
-	Unknown20 = true;
-	MovementID += count; return; Unknown_Find_Set_Field<DeltaTemplate<float> >(NULL, *(AuxDataName *)&acceleration);	// a dead find (unreachable: no code) takes acceleration's address, so VC6 keeps it in memory untracked: the join after the Acceleration find rereads it and tests (not threaded), and the six rate locals take the client's slots (ui_manu 0x5B6060's device; D272)
+	Set_Input_Pending(true);
+	MovementID += count;
 }
 
-// 0x7179A0 (the found fields read through Get_Value(); and the rate field's own Is_Valid() test after its set find: the inline calls that put the AutoLevel find's Cast 0x584FF0 out of line, as the client's)
+// 0x7179A0 (the found fields read through Get_Value(); the one inline call after the lookups that puts the AutoLevel find's Cast 0x584FF0 out of line, as the client's, is the flag's setter at the function's last store: exactly one, measured; a second one, or none, loses it)
 void PlayerPositionalStateClass::Unknown_7179A0(Vector2 *zband, DeltaContainer *aux_data, int time, bool level, bool auto_level)
 {
 	float zero = 0.0f;
@@ -1020,7 +1020,7 @@ void PlayerPositionalStateClass::Unknown_7179A0(Vector2 *zband, DeltaContainer *
 		if (t && t->Get_Value()) {
 
 			DeltaTemplate<float> *r = Unknown_Find_Set_Field<DeltaTemplate<float> >(aux_data, "MaxTiltRate");  // NAME 1 neutral: the rate field the aux lookup found
-			if (r && r->Is_Valid()) {
+			if (r) {
 				tilt_rate = r->Get_Value() * 0.001f;
 			}
 		}
@@ -1053,7 +1053,7 @@ void PlayerPositionalStateClass::Unknown_7179A0(Vector2 *zband, DeltaContainer *
 	if (auto_level) {
 		MovementID++;
 	}
-	Unknown20 = true;
+	Set_Input_Pending(true);
 }
 
 void PlayerPositionalStateClass::Unknown_34(int time, AdvancedPositionalUpdatePacketClass *packet, unsigned int duration)
@@ -1479,7 +1479,7 @@ Vector3 BonePositionalStateClass::Unknown_14(int time)
 **	'PositionState' on 53-90, type 4's '*move_direction == 0' on 977, type 15's on 1422-1457.
 **	Built: the forwarding state (vtable 0xB026EC), type 1 (0xB02728), the record Unknown714E10Struct
 **	(0x714E10-0x7151D0, no callers), type 9 (0xB02764), the extrapolator base (0xB027A0) with types 3
-**	(0xB027DC), 5 (0xB02818), 8 (0xB02854), 4 (0xB028A4; its input steps 0x717430 and 0x7179A0 exact by D272 devices)
+**	(0xB027DC), 5 (0xB02818), 8 (0xB02854), 4 (0xB028A4; its input steps 0x717430 and 0x7179A0 exact, no device left)
 **	and 11 (0xB028F0), type 12 (0xB0292C), type 13 (0xB029C0, a HermiteSpline3DClass path; its transform
 **	0x718830 exact), type 14 (0xB02A00), type 15 (0xB02A40). Not rebuilt: the statics 0x714820 and
 **	after 0x719620, 0x7196C0. extrap.cpp's classes are declared in postate.h only.
