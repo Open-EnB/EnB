@@ -391,7 +391,7 @@ public:
 
 static const char *Unknown_B81880[] = { "Manufacturing Target", "Attempt Succeeded", "N/A", " " };	// NAME 1: neutral (D10)
 // (the set-field find by an AuxDataName: auxdata.h's Unknown_Find_Set_Field; BD3, was this file's copy Unknown_Find_Valid)
-template<class C> inline C *Unknown_Find_Valid_Field(DeltaContainer *const &root, const char *name) { AuxDataName n(name); DeltaContainer *r = root; C *t = Unknown_Find_Field<C>(r, n); return((t && t->Is_Valid()) ? t : NULL); } template<class C> inline C *Unknown_Find_Valid(DeltaContainer *const &root, const char *name) { return(Unknown_Find_Valid_Field<C>(root, name)); }	// device (D302): inline-helper x2, holds 0x5B4680 0x5B4B10	// NAME 1 neutral [n 1, r 1, t 1, Unknown_Find_Valid 1]: neutral (D10): as ui_analyze.cpp's (two inline layers: the client's finds 0x546780 / 0x5467F0 out of line in 0x5B4680); Is_Valid as one conditional (the if form loses 0x5B4B10)
+template<class C> inline C *Find_Set_Target_Field(DeltaContainer *root, const AuxDataName &name) { return(Unknown_Find_Set_Field<C>(root, name)); }	// one template level over auxdata.h's set find, for 0x5B4B10's ExpectedQuality find alone: the client calls that find (0x4138E0) out of line although the MinimumQuality / MaximumQuality finds right before it are inline, which this file compiles only with the fourth find one level deeper (direct: res 56; one diagnostic read more after it: res 16). What the level is in the client is not attested  // device (D302): inline-helper, holds 0x5B4B10  // NAME 2 builder [root 2, name 2]; was Unknown_Find_Valid over Unknown_Find_Valid_Field (two levels, the name built inside)
 // 0x5AFFC0
 void UIManuClass::Unknown_54()
 {
@@ -1448,19 +1448,19 @@ inline bool UIManuClass::Unknown_All_Levels_Checked()
 
 
 
-// 0x5B4B10 the names of the Min / Max / filter finds block-scoped locals (the client re-addresses them with lea after Get_Lookup; a temporary's ctor result would stay in esi); two dead size reads after the ExpectedQuality site (D302 device)
+// 0x5B4B10 the five fields on auxdata.h's set find with the literal (the client's three name slots {NegotiatedCost, MinimumQuality} {MaximumQuality} {ExpectedQuality, TechLevelFilterBitfield} are those of five function-level temporaries), the values through Get_Value(); the client calls the first and the fourth find out of line (0x4138E0): the first by its place, the fourth through Find_Set_Target_Field (a marked device). F3 c1-c4
 void UIManuClass::Unknown_5B4B10()
 {
 	MoneyType cost;	// NAME 2 builder
-	DeltaTemplate<MoneyType> *negotiated = Unknown_Find_Valid<DeltaTemplate<MoneyType> >(TargetAuxData, "NegotiatedCost");	// NAME 2 builder
+	DeltaTemplate<MoneyType> *negotiated = Unknown_Find_Set_Field<DeltaTemplate<MoneyType> >(TargetAuxData, "NegotiatedCost");	// NAME 2 builder
 	if (negotiated) {
-		cost = negotiated->Value;
+		cost = negotiated->Get_Value();
 	}
 	Unknown_5B1AF0(1, true, cost.Amount_As_Text(false).c_str());
 
-	DeltaTemplate<float> *min; { AuxDataName name("MinimumQuality"); min = Unknown_Find_Set_Field<DeltaTemplate<float> >((DeltaContainer *)TargetAuxData, name); }	// NAME 2 builder [min, name]
-	DeltaTemplate<float> *max; { AuxDataName name("MaximumQuality"); max = Unknown_Find_Set_Field<DeltaTemplate<float> >((DeltaContainer *)TargetAuxData, name); }	// NAME 2 builder [max, name]
-	DeltaTemplate<float> *expected = Unknown_Find_Valid<DeltaTemplate<float> >(TargetAuxData, "ExpectedQuality"); ((DeltaContainer *)TargetAuxData)->Children.size(); ((DeltaContainer *)TargetAuxData)->Children.size();	// device (D302): dead-read x2, holds 0x5B4B10 (!= NULL tests or a named-name Set_Field find do not replace them, D1): two dead size reads after this site: this find goes out of line as the client's 0x546710 and the filter's Cast alone out of line (with NegotiatedCost through Unknown_Find_Valid and the set test in auxdata.h's flat form; 0-1 or 3-5 not exact, KD)  // NAME 2 builder
+	DeltaTemplate<float> *min = Unknown_Find_Set_Field<DeltaTemplate<float> >(TargetAuxData, "MinimumQuality");	// NAME 2 builder
+	DeltaTemplate<float> *max = Unknown_Find_Set_Field<DeltaTemplate<float> >(TargetAuxData, "MaximumQuality");	// NAME 2 builder
+	DeltaTemplate<float> *expected = Find_Set_Target_Field<DeltaTemplate<float> >(TargetAuxData, "ExpectedQuality");	// NAME 2 builder
 
 
 
@@ -1468,7 +1468,7 @@ void UIManuClass::Unknown_5B4B10()
 
 	char text[64];
 	if (min && max) {
-		float min_quality = min->Value; float max_quality = max->Value;
+		float min_quality = min->Get_Value(); float max_quality = max->Get_Value();	// NAME 2 builder [min_quality, max_quality]
 		if (min_quality != -1.0f && max_quality != -1.0f) {
 		FAIL_IF(min_quality < 0.0f) min_quality = 0.0f;
 		FAIL_IF(max_quality > 3.0f) max_quality = 3.0f;
@@ -1484,7 +1484,7 @@ void UIManuClass::Unknown_5B4B10()
 	Unknown_5B1AF0(2, true, text);
 
 	if (expected) {
-		float expected_quality = expected->Value;
+		float expected_quality = expected->Get_Value();	// NAME 2 builder
 		if (expected_quality == -1.0f) {
 			sprintf(text, Unknown_B81880[2]);
 		} else {
@@ -1500,13 +1500,13 @@ void UIManuClass::Unknown_5B4B10()
 	}
 	Unknown_5B1AF0(3, true, text);
 
-	UIManuTechLevelFilterClass *filter; { AuxDataName name("TechLevelFilterBitfield"); filter = Unknown_Find_Set_Field<UIManuTechLevelFilterClass>((DeltaContainer *)TargetAuxData, name); }	// a named, block-scoped name: the client re-addresses it (lea) after Get_Lookup, a temporary's ctor result would be kept in esi  // NAME 2 builder [filter, name]
-	if (filter) { unsigned int bits = filter->Value;
+	UIManuTechLevelFilterClass *filter = Unknown_Find_Set_Field<UIManuTechLevelFilterClass>(TargetAuxData, "TechLevelFilterBitfield");	// NAME 2 builder
+	if (filter) { unsigned int bits = filter->Get_Value();	// NAME 2 builder
 		for (int i = 1; i < 10; i++) {
 			Set_Tech_Level_Filter(i, (bits & (1 << (i - 1))) != 0, 1);
 		}
 	}
-	// (the dead member sum B9 kept here is not needed with the block-scoped names: with it res 19)
+
 }
 
 #include "..\common\item_template.h"
@@ -1857,9 +1857,9 @@ void UIManuClass::Unknown_5B6D30()
 **	statements or a chained assignment keep -1 in a register across the rows' loop, memset goes through a pointer),
 **	while the constructor's are a memset. The tree checks 0x5B3B90 / 0x5B3CA0 call the next level's check (inlined: the
 **	level pointer hoisted, the vector indexed again on every pass). 0x5B1AF0 reads the name into a local before the
-**	mesh. The formula lists are found through one inline helper holding the AuxDataName (one stack slot for both
-**	names, as co.cpp's Find_Aux); 0x5B3640's two finds are 0x5B3580(true) inlined (the client's out-of-line
-**	copy of the local Unknown_Find_Valid template is 0x5B6DB0). The player id the packets carry is the space client's
+**	mesh. The formula lists are found through auxdata.h's set find (its UIManuListClass copy out of line is
+**	0x5B6DB0); 0x5B3640's first find is written out, its second is 0x5B3580(true) inlined; 0x5B3850 picks the
+**	list in an if / else of its own. The player id the packets carry is the space client's
 **	+0x1138 (ClientClass::PlayerID).
 **
 **	The target's texts 0x5B4B10 (lines 1473-1495) and 0x5B5320 (1625-1646) read the money and float fields through
