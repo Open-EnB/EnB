@@ -7,11 +7,11 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 
 | Score | Meaning | Names | Of them in the old form |
 |---|---|---|---|
-| 5 | the client names it (a string, RTTI, an assert, `__FILE__`, the thunk order) | 1884 | 647 |
+| 5 | the client names it (a string, RTTI, an assert, `__FILE__`, the thunk order) | 1978 | 647 |
 | 4 | unused | 0 | 0 |
 | 3 | two models agree, and the name follows the conventions | 6300 | 0 |
-| 2 | one namer's description of what it is or does | 7291 | 3195 |
-| 1 | does not describe: a placeholder, a filler name (untagged declarations score 1 too: declcensus.py) | 18356 | 5147 |
+| 2 | one namer's description of what it is or does | 7344 | 3188 |
+| 1 | does not describe: a placeholder, a filler name (untagged declarations score 1 too: declcensus.py) | 18361 | 5145 |
 
 ## For review (score 3 and below)
 
@@ -15968,8 +15968,8 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Packet_7536Class` | `app/packets/gameedit/pkgekv.h:41` | neutral (D10): opcode 0x7536 |
 | 1 | `packet_data.h` | `app/packets/packet_data.h:12` | neutral, what it declares (D10) |
 | 1 | `Unknown_PacketDataClass` | `app/packets/packet_data.h:18` | neutral placeholder (D10) |
-| 1 | `Unknown_Create_Packet` | `app/packets/pk.cpp:13` | untagged neutral name |
-| 1 | `Unknown_869790` | `app/packets/pk.cpp:16` | untagged neutral name |
+| 1 | `Unknown_Create_Packet` | `app/packets/pk.cpp:13` | neutral |
+| 1 | `Unknown_869790` | `app/packets/pk.cpp:21` | neutral |
 | 1 | `Unknown_PacketDataClass` | `app/packets/pk.cpp:1091` | untagged neutral name |
 | 1 | `Unknown_8B4510` | `app/packets/pk.cpp:1098` | untagged neutral name |
 | 1 | `Unknown_8B4560` | `app/packets/pk.cpp:1192` | untagged neutral name |
@@ -15978,9 +15978,11 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown_Set_Size` | `app/packets/pk.h:54` | untagged neutral name |
 | 1 | `Unknown2A` | `app/packets/pk.h:70` | untagged neutral name |
 | 1 | `Unknown_PacketDataClass` | `app/packets/pk.h:74` | untagged neutral name |
-| 1 | `Unknown_14` | `app/packets/pk.h:114` | untagged neutral name |
-| 1 | `Unknown_Create_Packet` | `app/packets/pk.h:127` | what it does |
-| 1 | `Unknown_869790` | `app/packets/pk.h:130` | neutral (D10) |
+| 1 | `Unknown_14` | `app/packets/pk.h:114` | neutral: use not shown |
+| 1 | `a` | `app/packets/pk.h:114` | neutral: parameter of Unknown_14 |
+| 1 | `b` | `app/packets/pk.h:114` | neutral: parameter of Unknown_14 |
+| 1 | `Unknown_Create_Packet` | `app/packets/pk.h:127` | neutral: what it does |
+| 1 | `Unknown_869790` | `app/packets/pk.h:130` | neutral: neutral (D10) |
 | 1 | `pk_classes.h` | `app/packets/pk_classes.h:15` | provisional file name (D37) |
 | 1 | `Unknown_14` | `app/packets/pk_player_object_relationship.cpp:12` | untagged neutral name |
 | 1 | `Unknown_8743C0` | `app/packets/pk_player_object_relationship.cpp:85` | neutral (D10) |
@@ -16270,14 +16272,17 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown28` | `app/packets/pkglobalcontainer.cpp:12` | untagged neutral name |
 | 1 | `Unknown30` | `app/packets/pkglobalcontainer.cpp:13` | untagged neutral name |
 | 1 | `Unknown34` | `app/packets/pkglobalcontainer.cpp:14` | untagged neutral name |
-| 1 | `unknown18` | `app/packets/pkglobalcontainer.h:24` | untagged neutral name |
-| 1 | `unknown28` | `app/packets/pkglobalcontainer.h:24` | untagged neutral name |
-| 1 | `unknown30` | `app/packets/pkglobalcontainer.h:24` | untagged neutral name |
+| 1 | `unknown18` | `app/packets/pkglobalcontainer.h:24` | neutral: parameter of GlobalContainerRequestPacketClass |
+| 1 | `unknown28` | `app/packets/pkglobalcontainer.h:24` | neutral: parameter of GlobalContainerRequestPacketClass |
+| 1 | `unknown30` | `app/packets/pkglobalcontainer.h:24` | neutral: parameter of GlobalContainerRequestPacketClass |
 | 1 | `Unknown18` | `app/packets/pkglobalcontainer.h:35` | untagged neutral name |
 | 1 | `String` | `app/packets/pkglobalcontainer.h:36` | neutral (D10) |
 | 1 | `Unknown28` | `app/packets/pkglobalcontainer.h:37` | untagged neutral name |
 | 1 | `Unknown30` | `app/packets/pkglobalcontainer.h:38` | untagged neutral name |
-| 1 | `Unknown34` | `app/packets/pkglobalcontainer.h:39` | untagged neutral name |
+| 1 | `Unknown34` | `app/packets/pkglobalcontainer.h:39` | neutral |
+| 1 | `unknown18` | `app/packets/pkglobalcontainer.h:46` | neutral: parameter of GlobalContainerResponsePacketClass |
+| 1 | `unknown28` | `app/packets/pkglobalcontainer.h:46` | neutral: parameter of GlobalContainerResponsePacketClass |
+| 1 | `unknown30` | `app/packets/pkglobalcontainer.h:46` | neutral: parameter of GlobalContainerResponsePacketClass |
 | 1 | `String` | `app/packets/pkglobalcontainer.h:58` | neutral (D10) |
 | 1 | `unknown` | `app/packets/pkglobalcreatecharacter.cpp:9` | untagged neutral name |
 | 1 | `Unknown14` | `app/packets/pkglobalcreatecharacter.cpp:12` | untagged neutral name |
@@ -18905,7 +18910,8 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `Find_Object` | `app/client/client.h:138` | builder: what it does |
 | 2 | `Find_Effect` | `app/client/client.h:139` | what it does |
 | 2 | `Get_Stats` | `app/client/client.h:143` | what it does |
-| 2 | `Send_Packet` | `app/client/client.h:144` | what it does |
+| 2 | `Send_Packet` | `app/client/client.h:144` | builder: what it does |
+| 2 | `packet` | `app/client/client.h:144` | builder: parameter of Send_Packet |
 | 2 | `Get_Objects_Changed` | `app/client/client.h:152` | what it does |
 | 2 | `Px` | `app/client/client.h:155` | builder: px.cpp's |
 | 2 | `PxProcess` | `app/client/client.h:156` | builder: px_process.cpp's |
@@ -20733,6 +20739,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `max` | `app/client/sclient.cpp:273` | builder: parameter of Unknown_740050 |
 | 2 | `words` | `app/client/sclient.cpp:273` | builder: parameter of Unknown_740050 |
 | 2 | `INIUsers` | `app/client/sclient.cpp:299` | what it counts |
+| 2 | `packet` | `app/client/sclient.cpp:673` | builder |
 | 2 | `view` | `app/client/sclient.cpp:892` | builder: what it holds |
 | 2 | `SpaceClientClass::Set_Debug_Mode` | `app/client/sclient.cpp:962` | builder: ClientClass's slot +0x3C |
 | 2 | `on` | `app/client/sclient.cpp:962` | builder: parameter of SpaceClientClass::Set_Debug_Mode |
@@ -21331,10 +21338,12 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `Get_Target` | `app/client/targeting.h:28` | what it does |
 | 2 | `Select_Next_Target_Filtered` | `app/client/targeting.h:31` | what it does |
 | 2 | `Select_Prev_Target_Filtered` | `app/client/targeting.h:32` | what it does |
+| 2 | `packet` | `app/client/tasks/tsk_game.cpp:213` | builder |
 | 2 | `tsk_game.h` | `app/client/tasks/tsk_game.h:18` | d24: header name assumed from the client's tsk_game.cpp |
 | 2 | `ClientTaskClass` | `app/client/tasks/tsk_game.h:29` | d24: the client's 'ClientTask' (its profile label) in LoginTaskClass's form (D24) |
 | 2 | `username` | `app/client/tasks/tsk_game.h:39` | LoginTaskClass's 0x7697A0 / 0x7697E0 get them back |
 | 2 | `password` | `app/client/tasks/tsk_game.h:39` | LoginTaskClass's 0x7697A0 / 0x7697E0 get them back |
+| 2 | `packet` | `app/client/tasks/tsk_login.cpp:448` | builder |
 | 2 | `galaxy` | `app/client/tasks/tsk_login.cpp:478` | builder: parameter of LoginTaskClass::Unknown_48 |
 | 2 | `characters` | `app/client/tasks/tsk_login.cpp:522` | builder: parameter of LoginTaskClass::Unknown_768CB0 |
 | 2 | `look` | `app/client/tasks/tsk_login.cpp:1031` | builder |
@@ -22921,6 +22930,12 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `Local_IP` | `app/common/connect.cpp:40` | what it holds |
 | 2 | `Is_Local` | `app/common/connect.cpp:42` | what it does |
 | 2 | `Get_Local_IP` | `app/common/connect.cpp:249` | what it does |
+| 2 | `packet` | `app/common/connect.cpp:415` | builder |
+| 2 | `packet` | `app/common/connect.cpp:468` | builder |
+| 2 | `packet` | `app/common/connect.cpp:618` | builder |
+| 2 | `retval` | `app/common/connect.cpp:633` | builder |
+| 2 | `testpacket` | `app/common/connect.cpp:637` | builder |
+| 2 | `packet` | `app/common/connect.cpp:1105` | builder |
 | 2 | `packet` | `app/common/connect.h:35` | builder: parameter of Send_Packet |
 | 2 | `packet` | `app/common/connect.h:36` | builder: parameter of Send_Packet |
 | 2 | `Get_Address` | `app/common/connect.h:38` | what UDP's returns |
@@ -22939,6 +22954,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `Message_Ready` | `app/common/connect.h:95` | what it does |
 | 2 | `Fill` | `app/common/connect.h:96` | what it does |
 | 2 | `Ring` | `app/common/connect.h:98` | what it is |
+| 2 | `Last_Packet` | `app/common/connect.h:114` | builder |
 | 2 | `packet` | `app/common/connect.h:122` | builder: parameter of Send_Packet |
 | 2 | `packet` | `app/common/connect.h:123` | builder: parameter of Send_Packet |
 | 2 | `Is_Listening` | `app/common/connect.h:132` | what it does |
@@ -22954,7 +22970,8 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `next` | `app/common/connect.h:175` | builder: parameter of Receive_Packet |
 | 2 | `Receive` | `app/common/connect.h:176` | what it does |
 | 2 | `packet` | `app/common/connect.h:177` | builder: parameter of Send_Packet_To_All |
-| 2 | `Mark` | `app/common/connect.h:178` | what it does |
+| 2 | `Mark` | `app/common/connect.h:178` | builder: what it does |
+| 2 | `packet` | `app/common/connect.h:178` | builder: parameter of Mark |
 | 2 | `Get_Port` | `app/common/connect.h:181` | what it does |
 | 2 | `Remove_Connection` | `app/common/connect.h:186` | what it does |
 | 2 | `Add_Unwrapped` | `app/common/connect.h:187` | what it does |
@@ -22963,19 +22980,28 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `Is_Managed` | `app/common/connect.h:191` | what it does |
 | 2 | `Name` | `app/common/connect.h:198` | what it holds |
 | 2 | `Create_Connection_Manager` | `app/common/connect.h:207` | what it does |
+| 2 | `packet` | `app/common/dbgconn.cpp:76` | builder |
+| 2 | `packet` | `app/common/dbgconn.cpp:174` | builder |
 | 2 | `Record_Sent` | `app/common/dbgconn.cpp:210` | what it does |
 | 2 | `Record_Received` | `app/common/dbgconn.cpp:211` | what it does |
+| 2 | `packet` | `app/common/dbgconn.cpp:327` | builder |
 | 2 | `i` | `app/common/dbgconn.cpp:344` | builder: the entry found |
 | 2 | `i` | `app/common/dbgconn.cpp:361` | builder: the entry found |
 | 2 | `dbgconn.h` | `app/common/dbgconn.h:19` | d24: a .h paired with the client's dbgconn.cpp (D24) |
-| 2 | `LogConnectionClass` | `app/common/dbgconn.h:45` | what it does |
+| 2 | `connection` | `app/common/dbgconn.h:48` | builder: parameter of DebugConnection |
+| 2 | `name` | `app/common/dbgconn.h:48` | builder: parameter of DebugConnection |
 | 2 | `packet` | `app/common/dbgconn.h:50` | builder: parameter of Send_Packet |
 | 2 | `packet` | `app/common/dbgconn.h:51` | builder: parameter of Send_Packet |
-| 2 | `Describe` | `app/common/dbgconn.h:53` | what it does |
+| 2 | `Describe` | `app/common/dbgconn.h:53` | builder: what it does |
+| 2 | `packet` | `app/common/dbgconn.h:53` | builder: parameter of Describe |
+| 2 | `label` | `app/common/dbgconn.h:53` | builder: parameter of Describe |
 | 2 | `Describe` | `app/common/dbgconn.h:54` | what it does |
 | 2 | `File` | `app/common/dbgconn.h:56` | what it holds |
 | 2 | `Buffer` | `app/common/dbgconn.h:57` | what it holds |
 | 2 | `TimedLogConnectionClass` | `app/common/dbgconn.h:62` | what it does |
+| 2 | `Describe` | `app/common/dbgconn.h:66` | builder |
+| 2 | `packet` | `app/common/dbgconn.h:66` | builder: parameter of Describe |
+| 2 | `label` | `app/common/dbgconn.h:66` | builder: parameter of Describe |
 | 2 | `RateCounterStruct` | `app/common/dbgconn.h:76` | what it holds |
 | 2 | `Current` | `app/common/dbgconn.h:80` | what it holds |
 | 2 | `Time` | `app/common/dbgconn.h:81` | what it holds |
@@ -23201,6 +23227,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `Is_Validity_Success` | `app/common/manufacturing_defs.h:77` | what it does |
 | 2 | `Is_Validity_Attempt` | `app/common/manufacturing_defs.h:80` | builder: what it does |
 | 2 | `validity` | `app/common/manufacturing_defs.h:80` | builder: parameter of Is_Validity_Attempt |
+| 2 | `packet` | `app/common/memconn.cpp:53` | builder |
 | 2 | `memconn.h` | `app/common/memconn.h:20` | d24: a .h paired with the client's memconn.cpp (D24) |
 | 2 | `Time` | `app/common/memconn.h:31` | what it holds |
 | 2 | `vp` | `app/common/memconn.h:51` | builder: parameter of Send_Packet |
@@ -23265,14 +23292,16 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `KeyPair` | `app/common/tcpconn.h:86` | what it holds |
 | 2 | `con` | `app/common/udpconn.cpp:126` | builder: parameter of Unknown_Ip |
 | 2 | `con` | `app/common/udpconn.cpp:126` | builder: parameter of Unknown_Ip |
+| 2 | `packet` | `app/common/udpconn.cpp:556` | builder |
 | 2 | `udpconn.h` | `app/common/udpconn.h:19` | d24: header name assumed from the client's udpconn.cpp |
 | 2 | `Channel` | `app/common/udpconn.h:37` | what it holds |
 | 2 | `Channel` | `app/common/udpconn.h:46` | the CordCon channel openc gave |
 | 2 | `Lock` | `app/common/udpconn.h:57` | what it guards |
-| 2 | `packet` | `app/common/udpconn.h:60` | builder: parameter of Send_Packet |
+| 2 | `source` | `app/common/udpconn.h:60` | builder: parameter of Send_Packet |
 | 2 | `packet` | `app/common/udpconn.h:61` | builder: parameter of Send_Packet |
 | 2 | `Try_Connect` | `app/common/udpconn.h:70` | what it does |
 | 2 | `Send_Data` | `app/common/udpconn.h:72` | what it does |
+| 2 | `InRate` | `app/common/udpconn.h:78` | builder: the bytes in (Receive_Packet's samples) |
 | 2 | `Mgr` | `app/common/udpconn.h:117` | what it holds |
 | 2 | `Init` | `app/common/udpconn.h:131` | what it does |
 | 2 | `Shutdown_Task` | `app/common/udpconn.h:133` | what it does |
@@ -23438,13 +23467,36 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `Data` | `app/packets/gameedit/pkgespwn.h:49` | builder: the client's assert 'Data' and Print text 'DefaultValues=' |
 | 2 | `Size` | `app/packets/gameedit/pkgespwn.h:50` | what it holds |
 | 2 | `Owned` | `app/packets/gameedit/pkgespwn.h:51` | what it means, as MessageStringPacketClass's |
+| 2 | `packet` | `app/packets/pk.cpp:23` | builder |
 | 2 | `Opcode` | `app/packets/pk.h:41` | net7: Net-7's (the Net-7 opcode table) |
 | 2 | `Data` | `app/packets/pk.h:65` | what it holds |
-| 2 | `Add` | `app/packets/pk.h:73` | what it does (and the overloads below) |
+| 2 | `data` | `app/packets/pk.h:73` | builder: parameter of Add_Data |
+| 2 | `len` | `app/packets/pk.h:73` | builder: parameter of Add_Data |
+| 2 | `object` | `app/packets/pk.h:74` | builder: parameter of Add_Data |
+| 2 | `value` | `app/packets/pk.h:75` | builder: parameter of Add_Data |
+| 2 | `value` | `app/packets/pk.h:76` | builder: parameter of Add_Data |
+| 2 | `value` | `app/packets/pk.h:77` | builder: parameter of Add_Data |
+| 2 | `value` | `app/packets/pk.h:78` | builder: parameter of Add_Data |
+| 2 | `value` | `app/packets/pk.h:79` | builder: parameter of Add_Data |
 | 2 | `Add_String` | `app/packets/pk.h:80` | what it does |
-| 2 | `Get` | `app/packets/pk.h:83` | what it does (and the overloads below) |
-| 2 | `Get_Size` | `app/packets/pk.h:84` | what it returns |
+| 2 | `str` | `app/packets/pk.h:81` | builder: parameter of Add_Data |
+| 2 | `s` | `app/packets/pk.h:82` | builder: parameter of Add_Data |
+| 2 | `s` | `app/packets/pk.h:83` | builder: parameter of Get_Data |
+| 2 | `Get_Size` | `app/packets/pk.h:84` | builder: what it returns |
+| 2 | `s` | `app/packets/pk.h:84` | builder: parameter of Get_Size |
+| 2 | `buffer` | `app/packets/pk.h:85` | builder: parameter of Get_Data |
+| 2 | `len` | `app/packets/pk.h:85` | builder: parameter of Get_Data |
+| 2 | `object` | `app/packets/pk.h:86` | builder: parameter of Get_Data |
+| 2 | `object` | `app/packets/pk.h:87` | builder: parameter of Get_Data |
+| 2 | `value` | `app/packets/pk.h:88` | builder: parameter of Get_Data |
+| 2 | `value` | `app/packets/pk.h:89` | builder: parameter of Get_Data |
+| 2 | `value` | `app/packets/pk.h:90` | builder: parameter of Get_Data |
+| 2 | `value` | `app/packets/pk.h:91` | builder: parameter of Get_Data |
+| 2 | `value` | `app/packets/pk.h:92` | builder: parameter of Get_Data |
 | 2 | `Get_String` | `app/packets/pk.h:93` | what it does |
+| 2 | `str` | `app/packets/pk.h:94` | builder: parameter of Get_Data |
+| 2 | `Get_Size` | `app/packets/pk.h:95` | builder |
+| 2 | `str` | `app/packets/pk.h:95` | builder: parameter of Get_Size |
 | 2 | `Get_Data_Size` | `app/packets/pk.h:112` | what it returns |
 | 2 | `Print` | `app/packets/pk.h:113` | what it does |
 | 2 | `Get_Channel` | `app/packets/pk.h:115` | Send_Packet's use (udpconn.cpp) |
@@ -23453,6 +23505,8 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `Connection` | `app/packets/pk.h:120` | what it holds |
 | 2 | `Serial` | `app/packets/pk.h:121` | what it holds |
 | 2 | `Next_Serial` | `app/packets/pk.h:122` | what it holds |
+| 2 | `buffer` | `app/packets/pk.h:127` | builder: parameter of Unknown_Create_Packet |
+| 2 | `raw` | `app/packets/pk.h:130` | builder: parameter of Unknown_869790 |
 | 2 | `Cur` | `app/packets/pk_player_object_relationship.cpp:166` | what it holds |
 | 2 | `End` | `app/packets/pk_player_object_relationship.cpp:167` | what it holds |
 | 2 | `Cur` | `app/packets/pk_player_object_relationship.cpp:258` | what it holds |
@@ -23584,9 +23638,13 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `GlobalAvatarListPacketClass::GlobalAvatarListPacketClass` | `app/packets/pkglobalavatarlist.cpp:5` | builder |
 | 2 | `GlobalAvatarListPacketClass` | `app/packets/pkglobalavatarlist.h:28` | builder: what they hold |
 | 2 | `pkglobalcontainer.h` | `app/packets/pkglobalcontainer.h:15` | d24: by convention from its class GlobalContainerRequest / Response (thunk order) and its place in retail's object order (between pkglobalconnect and pkglobalcreatecharacter) |
+| 2 | `string` | `app/packets/pkglobalcontainer.h:24` | builder: parameter of GlobalContainerRequestPacketClass |
+| 2 | `packet` | `app/packets/pkglobalcontainer.h:24` | builder: parameter of GlobalContainerRequestPacketClass |
 | 2 | `Get_Type` | `app/packets/pkglobalcontainer.h:31` | as TaskStartPacketClass's |
 | 2 | `Data` | `app/packets/pkglobalcontainer.h:33` | what it holds |
 | 2 | `DataSize` | `app/packets/pkglobalcontainer.h:34` | what it holds |
+| 2 | `string` | `app/packets/pkglobalcontainer.h:46` | builder: parameter of GlobalContainerResponsePacketClass |
+| 2 | `packet` | `app/packets/pkglobalcontainer.h:46` | builder: parameter of GlobalContainerResponsePacketClass |
 | 2 | `Get_Type` | `app/packets/pkglobalcontainer.h:53` | as TaskStartPacketClass's |
 | 2 | `Data` | `app/packets/pkglobalcontainer.h:55` | what it holds |
 | 2 | `DataSize` | `app/packets/pkglobalcontainer.h:56` | what it holds |
@@ -31981,7 +32039,7 @@ The thunk order: retail's decorated name hashes into its slot of LINK's thunk ta
 | thunk A | 361 |
 | thunk B | 4 |
 | thunk C | 29 |
-| thunk confirmed | 245 |
+| thunk confirmed | 339 |
 | thunk probable | 238 |
 | thunk probable (ClientClass 0x728300 hits too) | 1 |
 | thunk probable (slot 0x40EE67, bucket 8133, 5 candidates tried) | 1 |
