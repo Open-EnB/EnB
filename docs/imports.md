@@ -1618,7 +1618,7 @@ Base copy: reconstructed. Headers: 724 from reconstructed.
 | client/client_lego_impl.cpp | reconstructed | 162 | 0 | - | - | - |  |
 | client/client_lego_root.cpp | reconstructed | 36 | 0 | - | - | - |  |
 | packets/clientstub.cpp | reconstructed | 152 | 0 | - | - | - |  |
-| client/co.cpp | reconstructed | 640 | 0 | - | - | - |  |
+| client/co.cpp | reconstructed | 641 | 0 | - | - | - |  |
 | client/co_data.cpp | reconstructed | 9 | 0 | - | - | - |  |
 | client/co_player_relationship.cpp | reconstructed | 73 | 0 | - | - | - |  |
 | client/co_subtype_base.cpp | reconstructed | 61 | 0 | - | - | - |  |
@@ -2096,7 +2096,7 @@ Base copy: reconstructed. Headers: 724 from reconstructed.
 | client/ui_faction.cpp | reconstructed | 83 | 0 | - | - | - |  |
 | client/ui_faction_panel.cpp | reconstructed | 33 | 0 | - | - | - |  |
 | client/ui_friends.cpp | reconstructed | 90 | 0 | - | - | - |  |
-| client/ui_group.cpp | reconstructed | 119 | 0 | - | - | - |  |
+| client/ui_group.cpp | reconstructed | 118 | 0 | - | - | - |  |
 | client/ui_groupfind.cpp | reconstructed | 65 | 0 | - | - | - |  |
 | client/ui_groupopt.cpp | reconstructed | 57 | 0 | - | - | - |  |
 | client/ui_guild.cpp | reconstructed | 110 | 0 | - | - | - |  |
