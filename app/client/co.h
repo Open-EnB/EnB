@@ -255,15 +255,15 @@ public:
 	void Unknown_6FD7A0(RenderObjClass *model);			// 0x6FD7A0 (co.cpp, not rebuilt: the engine sounds call it for a type-1 object in view mode 1 when EngineTrailType changed)  // NAME 1 [model]: what 0x6FDBD0 passes
 	void Unknown_6FE1E0();								// 0x6FE1E0 the damage state: the damage sounds of a type-1 object, the shield or hull and the four quadrants' levels (+0x104) into the model
 	Unknown8CClass *Unknown_6F5090();					// 0x6F5090 the +0x8C object, made on first use (0x73FDB0 asks for it)
-	void Unknown_Damage_Reset();
-	void Unknown_6FEAC0();								// 0x6FEAC0 the damage state back to level 1 (unreferenced)
+
+	void Unknown_6FEAC0();								// 0x6FEAC0 the damage state back to level 1 (no caller in the client: 0x6FCB70 calls it and inlines it)
 	void Unknown_7009A0(bool on, bool force);			// 0x7009A0  // NAME 2 [on, force]: what it tests
 	void Get_Bounding_Sphere(SphereClass *sphere);			// 0x6FEC40 (FAIL_IF '!sphere', l.2232): the bounding sphere in slot +0x28's frame	// NAME 3 agree qwen+sonnet; was Unknown_6FEC40
 	void Unknown_6FEEE0(const RelationshipClass &relationship);	// 0x6FEEE0: sets +0x12C and emits PlayerObjectRelationshipChangeEvent
 	void Set_Render_Object(RenderObjClass *model, int base_asset, float scale);	// 0x6F33F0 (CREATE 4: the new model, the packet's BaseAsset and Scale; a NULL Null3DObjClass, -1 and 1.0f for type 10)  // NAME 2 [model, base_asset, scale]: what CREATE passes  // NAME 5: thunk order probable, binary.md 5.11
 	void Unknown_6FCB70();								// 0x6FCB70 (Set_Model calls it last)
 	AuxDataClass *Unknown_Create_Aux_Root(int type, int unknown);	// 0x6F6000 (co.cpp's aux-data roots' block): the root for a CREATE's type, 0 when it has no aux data  // NAME 1 neutral [type 2, unknown 1]: neutral (D10)
-	static RenderObjClass *Unknown_6F5140(int base_asset, ClientClass *client, float scale, float *hsv);	// 0x6F5140 (cdecl; CREATE 4 and 19 other callers: the model for a BaseAsset)  // NAME 2 [base_asset, client, scale, hsv]: what CREATE passes
+	static RenderObjClass *Unknown_6F5140(int base_asset, ClientClass *client, float scale, const Vector3 &hsv);	// 0x6F5140 (cdecl; CREATE 4 and 19 other callers: the model for a BaseAsset)  // NAME 1 neutral [base_asset 2, client 2, scale 2, hsv 2]: a placeholder kept; the parameters are what CREATE passes
 	Matrix3D Unknown_6FED80(const LegoIdentifierClass &lego);	// 0x6FED80 (G_ASSERT 'RenderObject', l.2259): +0xB4's transform of the lego or the model's  // NAME 1 [lego]: what eff_o.cpp's 0x6E8F80 passes
 
 	HashNodeClass<ClientObjectClass *> Node;			// +0x60 ClientClass::ObjectList's node  // NAME 2: what it is

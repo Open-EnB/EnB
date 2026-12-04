@@ -857,7 +857,7 @@ float ClientObjectClass::Unknown_6F4290()
 #include "..\shared\segline_create.h"
 
 #include "..\shared\message.h"	// Message_Error 0x4BC260
-static RenderObjClass *Unknown_6F51D0(int base_asset, ClientClass *client, float scale, float *hsv);
+static RenderObjClass *Unknown_6F51D0(int base_asset, ClientClass *client, float scale, const Vector3 &hsv_shift);	// NAME 1 neutral [base_asset 2, client 2, scale 2, hsv_shift 2]: a placeholder kept; the parameters are 0x6F5140's
 
 // 0x6F5120
 void ClientObjectClass::Unknown_1C()	// NAME 1 neutral: virtual slot +0x1C, forwards to the aux data's slot +0x20, use not shown
@@ -868,11 +868,11 @@ void ClientObjectClass::Unknown_1C()	// NAME 1 neutral: virtual slot +0x1C, forw
 }
 
 // 0x6F5140
-RenderObjClass *ClientObjectClass::Unknown_6F5140(int base_asset, ClientClass *client, float scale, float *hsv)
+RenderObjClass *ClientObjectClass::Unknown_6F5140(int base_asset, ClientClass *client, float scale, const Vector3 &hsv)
 {
-	SpaceClientClass *sclient; if (client) { sclient = (SpaceClientClass *)client->As_Space_Client(); } else { sclient = NULL; }	// NAME 2 builder: the client as its space client, NULL without one
+	SpaceClientClass *sclient = client ? client->As_Space_Client() : NULL;	// NAME 2 builder: the client as its space client, NULL without one
 	WW3DAssetManager::Get_Instance()->Set_Activate_Fog_On_Load(true);
-	if (sclient && sclient->Unknown1320) {
+	if (sclient && sclient->Get_Unknown1320()) {
 		WW3D::Enable_Overbright_Modify_On_Load(true);
 	}
 	RenderObjClass *robj = Unknown_6F51D0(base_asset, client, scale, hsv);
@@ -882,8 +882,8 @@ RenderObjClass *ClientObjectClass::Unknown_6F5140(int base_asset, ClientClass *c
 }
 // (basset.ini: 0x6F51D0's guarded static, its guard 0xBE6D02 tested at 0x6F51DE)
 // 0x6F51D0
-static RenderObjClass *Unknown_6F51D0(int base_asset, ClientClass *client, float scale, float *hsv)
-{
+static RenderObjClass *Unknown_6F51D0(int base_asset, ClientClass *client, float scale, const Vector3 &hsv_shift)	// NAME 1 neutral: a placeholder kept (the prototype above scores the parameters)
+{ float *hsv = (float *)&hsv_shift.X;	// NAME 2 builder: the hue shift as the float triple the render-state, asset-manager and segmented-line loaders below still take (interim: their parameters are float * until that chain is retyped)
 	static INIClass ini; if (!ini.Is_Loaded()) { ini.Load("basset.ini"); }	// NAME 2 builder: basset.ini's sections
 	
 	
@@ -1739,13 +1739,13 @@ template<class T> static inline DeltaTemplate<T> *Unknown_Get_Item(DeltaArray<T>
 // a field that is set (+0x70 not 0), else NULL (auxdata.h's find; the bool copy 0x705450 is out of line in 0x6FCB70)
 
 
-inline void ClientObjectClass::Unknown_Damage_Reset() { if ((Unknown_6F58B0() || Unknown_6F5880()) && RenderObject) { int levels[4]; levels[3] = levels[2] = levels[1] = levels[0] = 1; Set_Engine_Glow(RenderObject, 0); Unknown150 = Update_Damage_Particles(RenderObject, levels, 1, Client, GameID, Unknown150); UnknownFC = false; for (int j = 0; j < 4; j++) Unknown104[j] = 1; Unknown104[4] = 1; } }
-// Three dead Colorization.size() reads at the top spend the inline budget (D272): the client inlines 0x6F5140 and operator= at three sites, only the temporary's destructor at the fourth, nothing at the last two. The hue shift is a Vector3 passed as &hsv.X (cpacket.cpp's callers' form) and 0x6F5140 picks its space client in an if / else: with both the device went from six reads to three (N2's lead, run 2026-12-03 eve)
+
+// No dead read (run 2026-12-03 eve, F5): the hue shift is 0x6F5140's const Vector3 & (a Vector3 temporary per site: the six share one slot as the client's, frame 0x58, with no braces), 0x6F5140 picks its space client in one conditional expression and reads +0x1320 through SpaceClientClass's inline Get_Unknown1320(), and the reset is 0x6FEAC0 itself, which the client holds out of line with no caller: so the client inlines 0x6F5140 and operator= at three sites, only the temporary's destructor at the fourth, nothing at the last two
 // 0x6FCB70 (Set_Model and SUBPARTS 0x6FEF70 call it last): the damage state reset, the sphere, the colorization,
 // then for an organic type 0 or 1 that isn't IsOrganic the six bone models (+0x158) from base assets 0x618 / 0x617 / 0x73F, hidden
 void ClientObjectClass::Unknown_6FCB70()
 {
-	Colorization.size(); Colorization.size(); Colorization.size(); Unknown_Damage_Reset();	// device (D302): dead-read x3, holds 0x6FCB70
+	Unknown_6FEAC0();
 	Unknown_6FED30();
 	if (!Colorization.empty() && RenderObject) Apply_Ship_Colorization(RenderObject, Colorization);
 	SpaceClientClass *sclient = (SpaceClientClass *)Get_Client()->As_Space_Client(); if (sclient && sclient->Get_Avatar_ID() == Get_Game_ID()) sclient->Unknown_74D950();	// NAME 2 builder: the client as its SpaceClientClass
@@ -1753,12 +1753,12 @@ void ClientObjectClass::Unknown_6FCB70()
 
 
 		if (!Is_Organic()) {
-			{ Vector3 hsv(0.0f, 0.0f, 0.0f); Unknown158[0] = Create_Get(Unknown_6F5140(0x618, Get_Client(), 1.0f, &hsv.X)); }	// NAME 2 builder: the hue shift (none), cpacket.cpp's HSV
-			{ Vector3 hsv(0.0f, 0.0f, 0.0f); Unknown158[2] = Create_Get(Unknown_6F5140(0x618, Get_Client(), 1.0f, &hsv.X)); }	// NAME 2 builder: the hue shift (none), cpacket.cpp's HSV
-			{ Vector3 hsv(0.0f, 0.0f, 0.0f); Unknown158[1] = Create_Get(Unknown_6F5140(0x617, Get_Client(), 1.0f, &hsv.X)); }	// NAME 2 builder: the hue shift (none), cpacket.cpp's HSV
-			{ Vector3 hsv(0.0f, 0.0f, 0.0f); Unknown158[3] = Create_Get(Unknown_6F5140(0x617, Get_Client(), 1.0f, &hsv.X)); }	// NAME 2 builder: the hue shift (none), cpacket.cpp's HSV
-			{ Vector3 hsv(0.0f, 0.0f, 0.0f); Unknown158[4] = Create_Get(Unknown_6F5140(0x73F, Get_Client(), 1.0f, &hsv.X)); }	// NAME 2 builder: the hue shift (none), cpacket.cpp's HSV
-			{ Vector3 hsv(0.0f, 0.0f, 0.0f); Unknown158[5] = Create_Get(Unknown_6F5140(0x73F, Get_Client(), 1.0f, &hsv.X)); }	// NAME 2 builder: the hue shift (none), cpacket.cpp's HSV
+			Unknown158[0] = Create_Get(Unknown_6F5140(0x618, Get_Client(), 1.0f, Vector3(0.0f, 0.0f, 0.0f)));
+			Unknown158[2] = Create_Get(Unknown_6F5140(0x618, Get_Client(), 1.0f, Vector3(0.0f, 0.0f, 0.0f)));
+			Unknown158[1] = Create_Get(Unknown_6F5140(0x617, Get_Client(), 1.0f, Vector3(0.0f, 0.0f, 0.0f)));
+			Unknown158[3] = Create_Get(Unknown_6F5140(0x617, Get_Client(), 1.0f, Vector3(0.0f, 0.0f, 0.0f)));
+			Unknown158[4] = Create_Get(Unknown_6F5140(0x73F, Get_Client(), 1.0f, Vector3(0.0f, 0.0f, 0.0f)));
+			Unknown158[5] = Create_Get(Unknown_6F5140(0x73F, Get_Client(), 1.0f, Vector3(0.0f, 0.0f, 0.0f)));
 			Unknown170 = true;
 			for (int i = 0; i < 6; i++) {
 				if (Unknown158[i]) {
@@ -2206,17 +2206,17 @@ void ClientObjectClass::Unknown_6FE1E0()
 }
 
 // The levels as one chained assignment: VC6 then keeps the 1 in ebx for the levels, the hull level, the +0x104 stores and the Type <= 1 compare (the client's)
-// 0x6FEAC0 (unreferenced in the client) the damage state back to level 1: the model's levels and +0x104
+// 0x6FEAC0 (no caller in the client: 0x6FCB70 inlines it, with 0x6F58B0 / 0x6F5880 called there) the damage state back to level 1: the model's levels and +0x104
 void ClientObjectClass::Unknown_6FEAC0()
 {
-	Unknown_Damage_Reset();
-
-
-
-
-
-
-
+	if ((Unknown_6F58B0() || Unknown_6F5880()) && RenderObject) {
+		int levels[4]; levels[3] = levels[2] = levels[1] = levels[0] = 1;	// NAME 2 builder [levels 2]: the four quadrants' damage levels
+		Set_Engine_Glow(RenderObject, 0);
+		Unknown150 = Update_Damage_Particles(RenderObject, levels, 1, Client, GameID, Unknown150);
+		UnknownFC = false;
+		for (int j = 0; j < 4; j++) Unknown104[j] = 1;	// NAME 2 builder [j 1]
+		Unknown104[4] = 1;
+	}
 }
 
 
@@ -2681,7 +2681,7 @@ template class UnknownRTTIClass<DeltaStatsContainer>;	// the CurrentStats find's
 **	FPU need an inline getter or setter (LightClass's setters in 0x6FC9A0, SphereClass::Init).
 **	0x6FFFF0 under D165's FAIL_IF (the && form): exact with no dead read since run 2026-12-02 (KD). The
 **	dead-code devices still in this file carry a 'device (D302)' mark on their line (D16, 2026-12-03:
-**	0x6FCB70, 0x6F3ED0's auto_inline pair; 0x6FEAC0's dead find went with Is_Organic's Get_Value(), 0x6FFC80's dead reads with auxdata.h's Unknown_Is_Field_Changed, run 2026-12-03 eve).
+**	0x6F3ED0's auto_inline pair; 0x6FEAC0's dead find went with Is_Organic's Get_Value(), 0x6FFC80's dead reads with auxdata.h's Unknown_Is_Field_Changed, 0x6FCB70's with 0x6F5140's Vector3 temporaries and SpaceClientClass::Get_Unknown1320(), run 2026-12-03 eve).
 */
 // VC6 symbol pad (not the client's code): the aux-data constructors (the roots' block above) match only when the
 // count of the declarations this file sees falls in a window of a cycle of 64 (tools/vc6/auxpad.py set N)

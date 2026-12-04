@@ -123,10 +123,10 @@ OrbitalObject *OrbitalObject::Create(INIClass &ini, const char *section, ClientC
 	OrbitalObject *orb = new OrbitalObject;
 	int object = ini.Get_Int(section, "OBJECT", 0);
 	float scale = ini.Get_Float(section, "SCALE", 1.0f);
-	float hsv[3];
-	hsv[0] = ini.Get_Float(section, "HUE", 0);
-	hsv[1] = ini.Get_Float(section, "SAT", 0);
-	hsv[2] = ini.Get_Float(section, "VAL", 0);
+	Vector3 hsv;	// NAME 2 builder [hsv 2]: the HUE / SAT / VAL shift of the section
+	hsv.X = ini.Get_Float(section, "HUE", 0);
+	hsv.Y = ini.Get_Float(section, "SAT", 0);
+	hsv.Z = ini.Get_Float(section, "VAL", 0);
 	orb->Object = ClientObjectClass::Unknown_6F5140(object, client, scale, hsv);
 	G_ASSERT(orb->Object);
 	orb->StartAngle = ini.Get_Float(section, "STARTANGLE", 0);

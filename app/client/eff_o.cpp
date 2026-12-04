@@ -1064,43 +1064,43 @@ EffectClass *Unknown_6E9490(int desc_id, unsigned id, unsigned duration, unsigne
 	EffectClass *effect;
 	switch (effect_class) {
 		case 0:
-			effect = Unknown_6EA5E0(ini, section, id, start_time, duration, cycle_time, client, effect_scale, &hsv.X);
+			effect = Unknown_6EA5E0(ini, section, id, start_time, duration, cycle_time, client, effect_scale, hsv);
 			break;
 		case 1:
-			effect = Unknown_6EA830(ini, section, id, start_time, duration, cycle_time, client, effect_scale, &hsv.X);
+			effect = Unknown_6EA830(ini, section, id, start_time, duration, cycle_time, client, effect_scale, hsv);
 			break;
 		case 2:
-			effect = Unknown_6EAA40(ini, section, id, start_time, duration, cycle_time, client, effect_scale, &hsv.X);
+			effect = Unknown_6EAA40(ini, section, id, start_time, duration, cycle_time, client, effect_scale, hsv);
 			break;
 		case 3:
-			effect = Unknown_6EAC50(ini, section, id, start_time, duration, cycle_time, client, effect_scale, &hsv.X, speedup);
+			effect = Unknown_6EAC50(ini, section, id, start_time, duration, cycle_time, client, effect_scale, hsv, speedup);
 			break;
 		case 4:
-			effect = Unknown_6EAFA0(ini, section, id, start_time, duration, cycle_time, client, effect_scale, &hsv.X);
+			effect = Unknown_6EAFA0(ini, section, id, start_time, duration, cycle_time, client, effect_scale, hsv);
 			break;
 		case 5:
-			effect = Unknown_6EB150(ini, section, id, start_time, duration, cycle_time, client, effect_scale, &hsv.X);
+			effect = Unknown_6EB150(ini, section, id, start_time, duration, cycle_time, client, effect_scale, hsv);
 			break;
 		case 6:
-			effect = Unknown_6EB330(ini, section, id, start_time, duration, cycle_time, client, effect_scale, &hsv.X);
+			effect = Unknown_6EB330(ini, section, id, start_time, duration, cycle_time, client, effect_scale, hsv);
 			break;
 		case 7:
-			effect = Unknown_6EB590(ini, section, id, start_time, duration, cycle_time, client, effect_scale, &hsv.X);
+			effect = Unknown_6EB590(ini, section, id, start_time, duration, cycle_time, client, effect_scale, hsv);
 			break;
 		case 8:
-			effect = Unknown_6EB850(ini, section, id, start_time, duration, cycle_time, client, effect_scale, &hsv.X);
+			effect = Unknown_6EB850(ini, section, id, start_time, duration, cycle_time, client, effect_scale, hsv);
 			break;
 		case 9:
-			effect = Unknown_6EB9B0(ini, section, id, start_time, duration, cycle_time, client, effect_scale, &hsv.X);
+			effect = Unknown_6EB9B0(ini, section, id, start_time, duration, cycle_time, client, effect_scale, hsv);
 			break;
 		case 10:
-			effect = Unknown_6EC570(ini, section, id, start_time, duration, cycle_time, client, effect_scale, &hsv.X);
+			effect = Unknown_6EC570(ini, section, id, start_time, duration, cycle_time, client, effect_scale, hsv);
 			break;
 		case 11:
-			effect = Unknown_6EC7D0(ini, section, id, start_time, duration, cycle_time, client, effect_scale, &hsv.X);
+			effect = Unknown_6EC7D0(ini, section, id, start_time, duration, cycle_time, client, effect_scale, hsv);
 			break;
 		case 12:
-			effect = Unknown_6EC950(ini, section, id, start_time, duration, cycle_time, client, effect_scale, &hsv.X);
+			effect = Unknown_6EC950(ini, section, id, start_time, duration, cycle_time, client, effect_scale, hsv);
 			break;
 		default:
 			effect = NULL;
@@ -1228,7 +1228,7 @@ INIClass *Unknown_6EA550()
 
 
 // 0x6EA5E0
-EffectClass *Unknown_6EA5E0(INIClass *ini, const char *section, unsigned id, unsigned start_time, unsigned duration, unsigned cycle_time, ClientClass *client, float scale, float *hsv)
+EffectClass *Unknown_6EA5E0(INIClass *ini, const char *section, unsigned id, unsigned start_time, unsigned duration, unsigned cycle_time, ClientClass *client, float scale, const Vector3 &hsv)	// NAME 1 neutral: a placeholder kept (eff_o.h's declaration scores the parameters)
 {
 	int base_asset = ini->Get_Int(section, "BaseAssetID", -1);
 	RenderObjClass *robj = ClientObjectClass::Unknown_6F5140(base_asset, client, scale, hsv);
@@ -1258,7 +1258,7 @@ EffectClass *Unknown_6EA5E0(INIClass *ini, const char *section, unsigned id, uns
 
 
 // 0x6EA830
-EffectClass *Unknown_6EA830(INIClass *ini, const char *section, unsigned id, unsigned start_time, unsigned duration, unsigned cycle_time, ClientClass *client, float scale, float *hsv)
+EffectClass *Unknown_6EA830(INIClass *ini, const char *section, unsigned id, unsigned start_time, unsigned duration, unsigned cycle_time, ClientClass *client, float scale, const Vector3 &hsv)	// NAME 1 neutral: a placeholder kept (eff_o.h's declaration scores the parameters)
 {
 	int base_asset = ini->Get_Int(section, "BaseAssetID", -1);
 	RenderObjClass *robj = ClientObjectClass::Unknown_6F5140(base_asset, client, scale, hsv);
@@ -1286,7 +1286,7 @@ EffectClass *Unknown_6EA830(INIClass *ini, const char *section, unsigned id, uns
 
 
 // 0x6EAA40
-EffectClass *Unknown_6EAA40(INIClass *ini, const char *section, unsigned id, unsigned start_time, unsigned duration, unsigned cycle_time, ClientClass *client, float scale, float *hsv)
+EffectClass *Unknown_6EAA40(INIClass *ini, const char *section, unsigned id, unsigned start_time, unsigned duration, unsigned cycle_time, ClientClass *client, float scale, const Vector3 &hsv)	// NAME 1 neutral: a placeholder kept (eff_o.h's declaration scores the parameters)
 {
 	int base_asset = ini->Get_Int(section, "BaseAssetID", -1);
 	RenderObjClass *robj = ClientObjectClass::Unknown_6F5140(base_asset, client, scale, hsv);
@@ -1314,7 +1314,7 @@ EffectClass *Unknown_6EAA40(INIClass *ini, const char *section, unsigned id, uns
 
 
 // 0x6EAC50
-EffectClass *Unknown_6EAC50(INIClass *ini, const char *section, unsigned id, unsigned start_time, unsigned duration, unsigned cycle_time, ClientClass *client, float scale, float *hsv, float speedup)
+EffectClass *Unknown_6EAC50(INIClass *ini, const char *section, unsigned id, unsigned start_time, unsigned duration, unsigned cycle_time, ClientClass *client, float scale, const Vector3 &hsv, float speedup)	// NAME 1 neutral: a placeholder kept (eff_o.h's declaration scores the parameters)
 {
 	int base_asset = ini->Get_Int(section, "BaseAssetID", -1);
 	RenderObjClass *robj = ClientObjectClass::Unknown_6F5140(base_asset, client, scale, hsv);
@@ -1355,7 +1355,7 @@ EffectClass *Unknown_6EAC50(INIClass *ini, const char *section, unsigned id, uns
 
 
 // 0x6EAFA0
-EffectClass *Unknown_6EAFA0(INIClass *ini, const char *section, unsigned id, unsigned start_time, unsigned duration, unsigned cycle_time, ClientClass *client, float scale, float *hsv)
+EffectClass *Unknown_6EAFA0(INIClass *ini, const char *section, unsigned id, unsigned start_time, unsigned duration, unsigned cycle_time, ClientClass *client, float scale, const Vector3 &hsv)	// NAME 1 neutral: a placeholder kept (eff_o.h's declaration scores the parameters)
 {
 	int base_asset = ini->Get_Int(section, "BaseAssetID", -1);
 	RenderObjClass *robj = ClientObjectClass::Unknown_6F5140(base_asset, client, scale, hsv);
@@ -1379,7 +1379,7 @@ EffectClass *Unknown_6EAFA0(INIClass *ini, const char *section, unsigned id, uns
 
 
 // 0x6EB150 (the spin rate's 2 pi / 1000 as a statement of its own: the client loads ResetMappers before the fmul)
-EffectClass *Unknown_6EB150(INIClass *ini, const char *section, unsigned id, unsigned start_time, unsigned duration, unsigned cycle_time, ClientClass *client, float scale, float *hsv)
+EffectClass *Unknown_6EB150(INIClass *ini, const char *section, unsigned id, unsigned start_time, unsigned duration, unsigned cycle_time, ClientClass *client, float scale, const Vector3 &hsv)	// NAME 1 neutral: a placeholder kept (eff_o.h's declaration scores the parameters)
 {
 	int base_asset = ini->Get_Int(section, "BaseAssetID", -1);
 	RenderObjClass *robj = ClientObjectClass::Unknown_6F5140(base_asset, client, scale, hsv);
@@ -1410,7 +1410,7 @@ EffectClass *Unknown_6EB150(INIClass *ini, const char *section, unsigned id, uns
 
 
 // 0x6EB330
-EffectClass *Unknown_6EB330(INIClass *ini, const char *section, unsigned id, unsigned start_time, unsigned duration, unsigned cycle_time, ClientClass *client, float scale, float *hsv)
+EffectClass *Unknown_6EB330(INIClass *ini, const char *section, unsigned id, unsigned start_time, unsigned duration, unsigned cycle_time, ClientClass *client, float scale, const Vector3 &hsv)	// NAME 1 neutral: a placeholder kept (eff_o.h's declaration scores the parameters)
 {
 	int base_asset = ini->Get_Int(section, "BaseAssetID", -1);
 	RenderObjClass *robj = ClientObjectClass::Unknown_6F5140(base_asset, client, scale, hsv);
@@ -1444,7 +1444,7 @@ EffectClass *Unknown_6EB330(INIClass *ini, const char *section, unsigned id, uns
 
 
 // 0x6EB590
-EffectClass *Unknown_6EB590(INIClass *ini, const char *section, unsigned id, unsigned start_time, unsigned duration, unsigned cycle_time, ClientClass *client, float scale, float *hsv)
+EffectClass *Unknown_6EB590(INIClass *ini, const char *section, unsigned id, unsigned start_time, unsigned duration, unsigned cycle_time, ClientClass *client, float scale, const Vector3 &hsv)	// NAME 1 neutral: a placeholder kept (eff_o.h's declaration scores the parameters)
 {
 	int base_asset = ini->Get_Int(section, "BaseAssetID", -1);
 	RenderObjClass *robj = ClientObjectClass::Unknown_6F5140(base_asset, client, scale, hsv);
@@ -1467,7 +1467,7 @@ EffectClass *Unknown_6EB590(INIClass *ini, const char *section, unsigned id, uns
 }
 
 // 0x6EB850
-EffectClass *Unknown_6EB850(INIClass *ini, const char *section, unsigned id, unsigned start_time, unsigned duration, unsigned cycle_time, ClientClass *client, float scale, float *hsv)
+EffectClass *Unknown_6EB850(INIClass *ini, const char *section, unsigned id, unsigned start_time, unsigned duration, unsigned cycle_time, ClientClass *client, float scale, const Vector3 &hsv)	// NAME 1 neutral: a placeholder kept (eff_o.h's declaration scores the parameters)
 {
 	return(new TrackingUnaryEffectClass(client, id, start_time, duration, cycle_time));
 }
@@ -1491,7 +1491,7 @@ EffectClass *Unknown_6EB850(INIClass *ini, const char *section, unsigned id, uns
 #include "eff_pass.h"
 
 static char *ProjectionAxisNames[] = {"X", "Y", "Z", NULL};	// 0xB92E68: effect.ini's Projection0Axis / Projection1Axis values  // NAME 3 agree qwen+sonnet; was Unknown_B92E68: neutral (D10)
-EffectClass *Unknown_6EB9B0(INIClass *ini, const char *section, unsigned id, unsigned start_time, unsigned duration, unsigned cycle_time, ClientClass *client, float scale, float *hsv)
+EffectClass *Unknown_6EB9B0(INIClass *ini, const char *section, unsigned id, unsigned start_time, unsigned duration, unsigned cycle_time, ClientClass *client, float scale, const Vector3 &hsv)	// NAME 1 neutral: a placeholder kept (eff_o.h's declaration scores the parameters)
 {
 	RefCountPtr<MaterialPassClass> pass;
 	char swatch[252];
@@ -1503,10 +1503,10 @@ EffectClass *Unknown_6EB9B0(INIClass *ini, const char *section, unsigned id, uns
 	if (swatch[0] != '\0') {
 		char filename[256];
 		sprintf(filename, "%s.w3d", swatch);
-		RenderObjClass *robj = AssetManager->Unknown_78(swatch, 1.0f, hsv);
+		RenderObjClass *robj = AssetManager->Unknown_78(swatch, 1.0f, (float *)&hsv.X);	// NAME 1 neutral [robj 1]: a filler kept (the swatch model); the cast is interim, until the asset manager takes the Vector3
 		if (robj == NULL) {
 			AssetManager->Load_3D_Assets(filename);
-			robj = AssetManager->Unknown_78(swatch, 1.0f, hsv);
+			robj = AssetManager->Unknown_78(swatch, 1.0f, (float *)&hsv.X);
 		}
 		if (robj) {
 			if (robj->Class_ID() == RenderObjClass::CLASSID_MESH) {
@@ -1633,7 +1633,7 @@ EffectClass *Unknown_6EB9B0(INIClass *ini, const char *section, unsigned id, uns
 
 
 // 0x6EC570
-EffectClass *Unknown_6EC570(INIClass *ini, const char *section, unsigned id, unsigned start_time, unsigned duration, unsigned cycle_time, ClientClass *client, float scale, float *hsv)
+EffectClass *Unknown_6EC570(INIClass *ini, const char *section, unsigned id, unsigned start_time, unsigned duration, unsigned cycle_time, ClientClass *client, float scale, const Vector3 &hsv)	// NAME 1 neutral: a placeholder kept (eff_o.h's declaration scores the parameters)
 {
 	int base_asset = ini->Get_Int(section, "BaseAssetID", -1);
 	RefCountPtr<RenderObjClass> robj = Create_Get(ClientObjectClass::Unknown_6F5140(base_asset, client, scale, hsv));
@@ -1652,7 +1652,7 @@ EffectClass *Unknown_6EC570(INIClass *ini, const char *section, unsigned id, uns
 }
 
 // 0x6EC7D0
-EffectClass *Unknown_6EC7D0(INIClass *ini, const char *section, unsigned id, unsigned start_time, unsigned duration, unsigned cycle_time, ClientClass *client, float scale, float *hsv)
+EffectClass *Unknown_6EC7D0(INIClass *ini, const char *section, unsigned id, unsigned start_time, unsigned duration, unsigned cycle_time, ClientClass *client, float scale, const Vector3 &hsv)	// NAME 1 neutral: a placeholder kept (eff_o.h's declaration scores the parameters)
 {
 	int render_state = ini->Get_Int(section, "RenderStateID", -1);
 	char *actions[] = { "Activate", "Deactivate", "Linger", "Ramp", "ActivateNextStateOnce", NULL };
@@ -1688,7 +1688,7 @@ EffectClass *Unknown_6EC7D0(INIClass *ini, const char *section, unsigned id, uns
 
 
 // 0x6EC950
-EffectClass *Unknown_6EC950(INIClass *ini, const char *section, unsigned id, unsigned start_time, unsigned duration, unsigned cycle_time, ClientClass *client, float scale, float *hsv)
+EffectClass *Unknown_6EC950(INIClass *ini, const char *section, unsigned id, unsigned start_time, unsigned duration, unsigned cycle_time, ClientClass *client, float scale, const Vector3 &hsv)	// NAME 1 neutral: a placeholder kept (eff_o.h's declaration scores the parameters)
 {
 	int base_asset = ini->Get_Int(section, "BaseAssetID", -1);
 	RenderObjClass *robj = ClientObjectClass::Unknown_6F5140(base_asset, client, scale, hsv);

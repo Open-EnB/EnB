@@ -1911,8 +1911,8 @@ void MainViewClass::Unknown_513540(int base_asset)
 			base_asset = 1141;
 		}
 	}
-	float hsv[3] = { 0.0f, 0.0f, 0.0f };
-	RenderObjClass *model = ClientObjectClass::Unknown_6F5140(base_asset, Client, 1.0f, hsv);
+
+	RenderObjClass *model = ClientObjectClass::Unknown_6F5140(base_asset, Client, 1.0f, Vector3(0.0f, 0.0f, 0.0f));	// NAME 2 builder [model 2]: the backdrop's model
 	BackInterface->Unknown_88(model);
 	model->Release_Ref();
 }
@@ -1979,7 +1979,7 @@ void MainViewClass::Unknown_5137F0(unsigned sector)
 	SpaceClientClass *sclient = Client->As_Space_Client();	// NAME 2 builder: the space client (As_Space_Client)
 
 	FAIL_IF(!sclient) {return;}
-	bool flag = sclient->Unknown1320; Land = LandClass::Create_Land(filename, flag);	// the flag through a local, as the client (one line: the FAIL_IFs)
+	Land = LandClass::Create_Land(filename, sclient->Get_Unknown1320());	// (the flag through SpaceClientClass's inline accessor: its result takes the frame slot the client has, 0x9C)
 	FAIL_IF(NULL==Land) {return;}
 	Scene->Add_Render_Object(Land);
 	INIClass ini(filename);
