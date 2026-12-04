@@ -44,7 +44,7 @@ public:
 	~HullDamageDisplayClass();									// 0x59C0B0
 	void Set_Object(ClientObjectClass *object);			// 0x59C150  // NAME 2 [all]: what it does
 	virtual void Update();									// 0x59C190 (Message_Stat 'HullDamage' l.111)  // NAME 3 agree qwen+sonnet: what it does
-
+	void Set_Quadrant_Damage(int index, float damage) { Quadrants[index].Set(damage, false); }	// (inline: Update sets each quadrant through it; 0x59C190's Cast 0x59C670 is out of line so, see the .cpp's notes)  // NAME 2 builder [index 2, damage 2]: what it does
 	UIHullDamageQuadrantClass Quadrants[4];				// +0x04 (rt/rb, br/bl, lb/lt, tl/tr)  // NAME 3 agree qwen+sonnet; was Quadrant: 'VisibleQuadrantDamagePercent'
 	ClientObjectClass *Object;								// +0x74 (its +0x88 aux data)  // NAME 3 agree qwen+sonnet: what it holds
 };

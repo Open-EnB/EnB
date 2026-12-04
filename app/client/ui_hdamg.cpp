@@ -104,10 +104,10 @@ void HullDamageDisplayClass::Update()
 		// (the root is read before the name is built, as the client: +0x88 first, then the AuxDataName call)
 		DeltaContainer *aux = (DeltaContainer *)Object->AuxData;
 		DeltaArray<float> *damage = Unknown_Find_Set_Field<DeltaArray<float> >(aux, "VisibleQuadrantDamagePercent");	// NAME 2 builder: the quadrants' damage
-		if (damage && damage->Is_Valid()) {
+		if (damage) {
 			for (int i = 0; i < 4; i++) {
 				float value = WWMath::Clamp(damage->Get_Value(i), 0.0f, 1.0f);
-				Quadrants[i].Set(value, false);
+				Set_Quadrant_Damage(i, value);
 				Message_Stat("", "HullDamage", __FILE__, __LINE__, (frame & 1) ? 0 : 30, i, "%2.2f -- %2.2f", value, damage->Get_Value(i));
 			}
 		}
@@ -201,8 +201,10 @@ void UIHullDamageQuadrantClass::Set(float damage, bool immediate)
 **	- The client calls Find_Mapper and Set from every site: Set's nested else-if and its current-offset local (its own
 **	  code unchanged) keep both out of line in their callers;
 **	  Init has no caller and is inlined into the constructor.
-**	- Update's 'VisibleQuadrantDamagePercent' lookup is auxdata.h's Unknown_Find_Set_Field in one statement, and Update tests
-**	  the array's Is_Valid() itself after it (same code: the set find's test folds with it). The client's Cast is out of line
-**	  (0x59C670): its budget holds exactly one more inline call after the find than the bare lookup (measured: 1..6 extra reads
-**	  exact, 0 and 8 not; the root through an accessor before the find, the plain find with Is_Valid(): not exact).
+**	- Update's 'VisibleQuadrantDamagePercent' lookup is auxdata.h's Unknown_Find_Set_Field in one statement. The client's Cast is
+**	  out of line (0x59C670): its budget holds exactly one more inline call after the find than the bare lookup (measured:
+**	  1..6 extra reads exact, 0 and 8 not). That call is the quadrant's setter reached through an inline of the display
+**	  (Set_Quadrant_Damage; an inline one-argument Set of the quadrant gives the same bytes: which of the two the client has
+**	  its code does not tell). Not it: the array's element access (operator[], an item accessor, Get_Value()'s body),
+**	  the root through an accessor, the clamp as Min / Max (other code), the plain find with Is_Valid().
 */
