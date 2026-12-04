@@ -1,0 +1,114 @@
+{
+  "format": "claim448-source-archive-v1",
+  "kind": "sources",
+  "records": [
+    {
+      "path": "libs/wwonline/wlib/arraylist.h",
+      "sha256": "51f96bac73c0384da4c1f0da05393186a141baa282e63da04578ed14ffeec67e",
+      "parent_sha256": "c7a69e4b83bbd59f6c1bc3e80119d602e114c4b98c59c2e6ea1c762cacfcdc2c",
+      "depth": 1,
+      "edits": [
+        {
+          "line": 230,
+          "old": "  if (pos > Entries_)      // You can only access one of the end of the vector\n    pos=Entries_; \n  if (pos >= Slots_)        // If we're at the end, grow the list\n",
+          "new": "  // You can only access one of the end of the vector\n  const sint32 insertPos = pos > Entries_ ? Entries_ : pos;\n  if (insertPos >= Slots_)        // If we're at the end, grow the list\n"
+        },
+        {
+          "line": 239,
+          "old": "  if (pos < Entries_)   // If there are elements after the add point\n    memmove(Vector_+pos+1,Vector_+pos,sizeof(T)*(Entries_-pos)); // move them forward\n",
+          "new": "  if (insertPos < Entries_)   // If there are elements after the add point\n    memmove(Vector_+insertPos+1,Vector_+insertPos,sizeof(T)*(Entries_-insertPos)); // move them forward\n"
+        },
+        {
+          "line": 242,
+          "old": "  //fprintf(stderr,\"Placement new to %p\\n\",(Vector_+pos));\n",
+          "new": "  //fprintf(stderr,\"Placement new to %p\\n\",(Vector_+insertPos));\n"
+        },
+        {
+          "line": 246,
+          "old": "  //  want it at the 'pos' index into our array.\n  new((void *)(Vector_+pos)) T((T &)node); // Trust me, this isn't a memory leak\n",
+          "new": "  //  want it at the 'insertPos' index into our array.\n  new((void *)(Vector_+insertPos)) T((T &)node); // Trust me, this isn't a memory leak\n"
+        }
+      ]
+    },
+    {
+      "path": "libs/wwonline/wlib/arraylist.h",
+      "sha256": "ac99f56fa4774b6867ac095410df11ed87a5615c0c1b4c3e30050274d65e0f10",
+      "parent_sha256": "c7a69e4b83bbd59f6c1bc3e80119d602e114c4b98c59c2e6ea1c762cacfcdc2c",
+      "depth": 1,
+      "edits": [
+        {
+          "line": 666,
+          "old": "  if (Entries_+howmany < Slots_)   // Don't grow until we're at 100% usage\n",
+          "new": "  const sint32 needed=Entries_+howmany;\n  if (needed < Slots_)   // Don't grow until we're at 100% usage\n"
+        },
+        {
+          "line": 669,
+          "old": "  int   newSlots=(Entries_+howmany)*2;\n",
+          "new": "  int   newSlots=needed*2;\n"
+        }
+      ]
+    },
+    {
+      "path": "libs/wwonline/wlib/arraylist.h",
+      "sha256": "1aee5233018405276563f916dd538a40525e1d530c6dfcbecb900f8c24de3266",
+      "parent_sha256": "c7a69e4b83bbd59f6c1bc3e80119d602e114c4b98c59c2e6ea1c762cacfcdc2c",
+      "depth": 1,
+      "edits": [
+        {
+          "line": 681,
+          "old": "  memset(newVector,0,newSlots * sizeof(T)); // zero just to be safe\n",
+          "new": "  newVector=(T *)memset(newVector,0,newSlots * sizeof(T)); // zero just to be safe\n"
+        }
+      ]
+    },
+    {
+      "path": "libs/wwonline/wlib/arraylist.h",
+      "sha256": "d4971e07209069a0cdc5083a0aa0dbfbcb375c4517fdfe18509736e3fbc59398",
+      "parent_sha256": "c7a69e4b83bbd59f6c1bc3e80119d602e114c4b98c59c2e6ea1c762cacfcdc2c",
+      "depth": 1,
+      "edits": [
+        {
+          "line": 680,
+          "old": "  T *newVector=(T *)(new uint8[newSlots * sizeof(T)]);\n  memset(newVector,0,newSlots * sizeof(T)); // zero just to be safe\n",
+          "new": "  const size_t bytes = newSlots * sizeof(T);\n  T *newVector=(T *)(new uint8[bytes]);\n  memset(newVector,0,bytes); // zero just to be safe\n"
+        }
+      ]
+    },
+    {
+      "path": "libs/wwonline/wlib/arraylist.h",
+      "sha256": "a5661e168c0e9e15b295af1fb7ce77eeab3accfbbb7f361b5cb97cabc460c310",
+      "parent_sha256": "c7a69e4b83bbd59f6c1bc3e80119d602e114c4b98c59c2e6ea1c762cacfcdc2c",
+      "depth": 1,
+      "edits": [
+        {
+          "line": 607,
+          "old": "  if ((pos < 0)||(pos >= Entries_))\n",
+          "new": "  if ((pos >= 0)&&(pos < Entries_))\n"
+        },
+        {
+          "line": 609,
+          "old": "    *node=NULL;  // E&B: NULL on a miss (every inlined call: tcpmgr.cpp 0x8BCD10, 0x8BDF80, cordmgr.cpp, unknown_htmlattrib.cpp)\n    return(FALSE);\n",
+          "new": "    *node=&(Vector_[pos]);\n    return(TRUE);\n"
+        },
+        {
+          "line": 612,
+          "old": "  *node=&(Vector_[pos]);\n  return(TRUE);  \n",
+          "new": "  *node=NULL;  // E&B: NULL on a miss (every inlined call: tcpmgr.cpp 0x8BCD10, 0x8BDF80, cordmgr.cpp, unknown_htmlattrib.cpp)\n  return(FALSE);\n"
+        }
+      ]
+    },
+    {
+      "path": "app/client/html/unknown_htmlblock.h",
+      "sha256": "6f60b9cd6d6aa981c82258299a29fd1527bc1b5b28dc879b2f39487d60b0c54f",
+      "parent_sha256": "ef732152f8e347c35b97d561b50ac2b61ee61a23cff82c337081f718484924db",
+      "depth": 1,
+      "edits": [
+        {
+          "line": 26,
+          "old": "\n",
+          "new": "\tint Get_Content_Height(void) const { return ContentHeight; }\n"
+        }
+      ]
+    }
+  ]
+}

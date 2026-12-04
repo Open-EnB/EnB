@@ -1,0 +1,1073 @@
+{
+  "format": "claim448-source-archive-v1",
+  "kind": "inputs",
+  "records": [
+    {
+      "name": "resolve-display-image",
+      "status": "compiled",
+      "inputs": {
+        "app/client/html/htmlview.cpp": "826635f434a694ff93df34905320e437661bec50331b442d987e52232db40771",
+        "libs/wwonline/wlib/arraylist.h": "c7a69e4b83bbd59f6c1bc3e80119d602e114c4b98c59c2e6ea1c762cacfcdc2c",
+        "app/client/html/unknown_htmlblock.h": "ef732152f8e347c35b97d561b50ac2b61ee61a23cff82c337081f718484924db"
+      },
+      "hypothesis": "The full-cache-match result and the newly registered resource must feed the display path, while only the miss path uses Loader/Open, the checked link, and Set_Data. Return the matched image immediately from a genuine complete lookup/load operation, keeping its created resource local until loading completes, including the original null-new and zero-length cases. Compare watcher evidence for the competing viewer, constructor and two induction ranges.",
+      "counted_in_initial_record": false,
+      "result": {
+        "masked_rows": 1540,
+        "raw_rows": 1882,
+        "instructions": 4508,
+        "frame": [
+          "0x284",
+          false,
+          true
+        ],
+        "unwind_differences": 23,
+        "body_sha256": "defe92154fa9910045b665f7adc78fdaf2eedce2a73fd2e0dd2156172e1148f3",
+        "instruction_sha256": "26ba5efb886798028f9c7c7b976f2c8c3b7de3f899273bac88d9b9f46ae5d603",
+        "object_sha256": "83b5f28d207fe57d1bfef28971e1d79b6858380ad5ab59498b8baf08250b6be6",
+        "normalized_object_sha256": "8553dab86956625ee4ec54ce3f22d9f45c515596124839eb65140b58fb29ab7d"
+      },
+      "call_check": {
+        "physical_calls": 451,
+        "native_physical_calls": 452,
+        "changed_sites": 2,
+        "calibration_ambiguity": false,
+        "ordered_targets_equal": false
+      },
+      "pair_check": {
+        "prior_addresses_retained": 44,
+        "lost_prior_addresses": [],
+        "additional_pattern_addresses_diagnostic_only": [],
+        "symbol_address_set_sha256": "b3f700cf4eca054d250910330b01489ff0ad995ac9e4dac9baa9a86d08424695"
+      },
+      "provenance": {
+        "response_sha256": "3d9ce8aa6ae5cecc1f5933e7ed0d7e9e7e03f44441d2ff02391ca664c9d8ca45",
+        "snapshot_manifest": "9e0e817c5a711efe7c5b1bac4822d33bd629ceedcd7287d5c16bf7576c47aa63",
+        "toolchain_manifest": "aa0293314593f1b7e648eecee661b03165779d385b67124890032d628675a959"
+      }
+    },
+    {
+      "name": "resolve-inline-image",
+      "status": "compiled",
+      "inputs": {
+        "app/client/html/htmlview.cpp": "ee46ad4345d35ffaa1633b47d8380fe57d7937093dbd83ad1d9486f9ce024c9a",
+        "libs/wwonline/wlib/arraylist.h": "c7a69e4b83bbd59f6c1bc3e80119d602e114c4b98c59c2e6ea1c762cacfcdc2c",
+        "app/client/html/unknown_htmlblock.h": "ef732152f8e347c35b97d561b50ac2b61ee61a23cff82c337081f718484924db"
+      },
+      "hypothesis": "The image cache operation has two distinct results: a display object on either path and whether the source needs to be loaded. Keep exact Find_Image and Register_Inline_Image inside the cache-resolution operation. Only a newly registered image makes the caller request bytes from the loader, including the original null-allocation behavior.",
+      "counted_in_initial_record": false,
+      "result": {
+        "masked_rows": 169,
+        "raw_rows": 301,
+        "instructions": 4566,
+        "frame": [
+          "0x284",
+          false,
+          true
+        ],
+        "unwind_differences": 14,
+        "body_sha256": "0dad843c552726b949ae95efe5bbcfbf2e3da08b0434cfcae7205bfde7f66481",
+        "instruction_sha256": "3701d596caf333e9b6001d436597355dd59f4c9cad43bb231318a6c2fdeef54d",
+        "object_sha256": "1b25a720a1e702b80f1ba83e88b4feeb63d6bb08f38e93830dff5caa73c4ea38",
+        "normalized_object_sha256": "955e0bca9773ada81310558b5510bbc8eb213ced648195837a9c58cd6652bfe8"
+      },
+      "call_check": {
+        "physical_calls": 452,
+        "native_physical_calls": 452,
+        "changed_sites": 0,
+        "calibration_ambiguity": false,
+        "ordered_targets_equal": true
+      },
+      "provenance": {
+        "response_sha256": "3d9ce8aa6ae5cecc1f5933e7ed0d7e9e7e03f44441d2ff02391ca664c9d8ca45",
+        "snapshot_manifest": "9e0e817c5a711efe7c5b1bac4822d33bd629ceedcd7287d5c16bf7576c47aa63",
+        "toolchain_manifest": "aa0293314593f1b7e648eecee661b03165779d385b67124890032d628675a959"
+      }
+    },
+    {
+      "name": "resolved-comparison-loop",
+      "status": "compiled",
+      "inputs": {
+        "app/client/html/htmlview.cpp": "c805b662719b5836ae9be902fa6a4a7bcc0df1f1d4c9dcb3e85f0310db3e8c6f",
+        "libs/wwonline/wlib/arraylist.h": "c7a69e4b83bbd59f6c1bc3e80119d602e114c4b98c59c2e6ea1c762cacfcdc2c",
+        "app/client/html/unknown_htmlblock.h": "ef732152f8e347c35b97d561b50ac2b61ee61a23cff82c337081f718484924db"
+      },
+      "hypothesis": "The native test of the name comparison takes its zero edge directly to the matched payload; only the failed name goes through the remaining-count latch. Use the actual comparison result as the traversal termination reason and again as the condition for consuming the final checked entry, keeping the fetched cursor advance and one used link. An empty list still skips both. VC6 can thread the two uses of the same result through the physical match/miss edges without an extra nullable pointer test.",
+      "counted_in_initial_record": false,
+      "result": {
+        "masked_rows": 43,
+        "raw_rows": 89,
+        "instructions": 4570,
+        "frame": [
+          "0x284",
+          false,
+          true
+        ],
+        "unwind_differences": 7,
+        "body_sha256": "f98e9b5132ef5135986c5258b487750c0e26291f24c83ea45c5a952ea7e41b86",
+        "instruction_sha256": "ba36ea24a913eac30cbfc2cbe7a0ef0d0cf358be6142adcd6e64923eefba9133",
+        "object_sha256": "f8b5f76ce5cef55f19033b54dfd23c5b34183b7c183c554abcdb85302e746f69",
+        "normalized_object_sha256": "231c634cbef60bbdc7160e883eaab2ad8d636b6aca26ee3ea67919a639b50d51"
+      },
+      "call_check": {
+        "physical_calls": 452,
+        "native_physical_calls": 452,
+        "changed_sites": 0,
+        "calibration_ambiguity": false,
+        "ordered_targets_equal": true
+      },
+      "pair_check": {
+        "prior_addresses_retained": 44,
+        "lost_prior_addresses": [],
+        "additional_pattern_addresses_diagnostic_only": [],
+        "symbol_address_set_sha256": "e656a69d6dc1068c7320dc533d1f0e8935925dc65c6a61539508966b001aea90"
+      },
+      "provenance": {
+        "response_sha256": "3d9ce8aa6ae5cecc1f5933e7ed0d7e9e7e03f44441d2ff02391ca664c9d8ca45",
+        "snapshot_manifest": "9e0e817c5a711efe7c5b1bac4822d33bd629ceedcd7287d5c16bf7576c47aa63",
+        "toolchain_manifest": "aa0293314593f1b7e648eecee661b03165779d385b67124890032d628675a959"
+      }
+    },
+    {
+      "name": "resolved-image-reference",
+      "status": "compiled",
+      "inputs": {
+        "app/client/html/htmlview.cpp": "e9a729150188d9e3ff167fd30085ae0a3f36824a7cc4d427510ddec683ff28f6",
+        "libs/wwonline/wlib/arraylist.h": "c7a69e4b83bbd59f6c1bc3e80119d602e114c4b98c59c2e6ea1c762cacfcdc2c",
+        "app/client/html/unknown_htmlblock.h": "ef732152f8e347c35b97d561b50ac2b61ee61a23cff82c337081f718484924db"
+      },
+      "hypothesis": "All original viewer operations in the inline-src path (cache search, construction, registration, Open and fresh checked resource lookup) complete before common placement. Earlier extracted operations each left several of those uses attached to the caller receiver, while a whole returned resource delayed display. Give this complete resolution its own viewer and the true display output by reference, the same early-written output behavior as native/Find_Image, and leave a single common layout in the caller. Check whether the viewer now partitions before the scan, whether it inlines and whether all 452 site identities survive.",
+      "counted_in_initial_record": false,
+      "result": {
+        "masked_rows": 829,
+        "raw_rows": 1651,
+        "instructions": 4468,
+        "frame": [
+          "0x288",
+          false,
+          true
+        ],
+        "unwind_differences": 23,
+        "body_sha256": "24fc351acaa3de79eeba0cc07fe27e07900eee9ccdb15e3bd548aa23f388c886",
+        "instruction_sha256": "588ca730c8eb2a69914c5a6d1fe17ea4a91e73f84ce86dfc2aee4d45a771c32d",
+        "object_sha256": "93aae90587b22a1f611a221e098cecad58290204bfd789a1c9b12f61885854f5",
+        "normalized_object_sha256": "2f482f167098b2b9c26d3d7ed6e18781104dc8c180dbb46a3b4be836f8ce79f8"
+      },
+      "call_check": {
+        "physical_calls": 449,
+        "native_physical_calls": 452,
+        "changed_sites": 2,
+        "calibration_ambiguity": false,
+        "ordered_targets_equal": false
+      },
+      "pair_check": {
+        "prior_addresses_retained": 44,
+        "lost_prior_addresses": [],
+        "additional_pattern_addresses_diagnostic_only": [],
+        "symbol_address_set_sha256": "d284b6cc02e038a3db2d39c56df62c8401b1fbbc3cf32483e2a555d20b31377b"
+      },
+      "provenance": {
+        "response_sha256": "3d9ce8aa6ae5cecc1f5933e7ed0d7e9e7e03f44441d2ff02391ca664c9d8ca45",
+        "snapshot_manifest": "9e0e817c5a711efe7c5b1bac4822d33bd629ceedcd7287d5c16bf7576c47aa63",
+        "toolchain_manifest": "aa0293314593f1b7e648eecee661b03165779d385b67124890032d628675a959"
+      }
+    },
+    {
+      "name": "resolved-resource-measurement",
+      "status": "compiled",
+      "inputs": {
+        "app/client/html/htmlview.cpp": "a8cc6ae03c7f52612458044ce359cd522a6c0cb85a630792fca9cb9b66e9eadd",
+        "libs/wwonline/wlib/arraylist.h": "c7a69e4b83bbd59f6c1bc3e80119d602e114c4b98c59c2e6ea1c762cacfcdc2c",
+        "app/client/html/unknown_htmlblock.h": "ef732152f8e347c35b97d561b50ac2b61ee61a23cff82c337081f718484924db"
+      },
+      "hypothesis": "The split Create_Image_Item with common styles/registration spills neither induction and reloads viewer, but adds one physical constructor/extra EH and duplicates the first Get_Surface. Keep the unique common item construction and both cursor reads, then measure only the appropriate cached or newly created resource using its true cache-hit fact. Both measurements include the 32px fallback on absent surfaces, and preserve the three original virtual reads when present. Compare actual static call sharing, viewer and both induction homes with both parsed controls.",
+      "counted_in_initial_record": false,
+      "result": {
+        "masked_rows": 1349,
+        "raw_rows": 2718,
+        "instructions": 4551,
+        "frame": [
+          "0x2a4",
+          false,
+          true
+        ],
+        "unwind_differences": 27,
+        "body_sha256": "8a3d2b3d3c9e6b6138ba5a0d38cc85142e9fae0b125a275f555f15eb1227bf4e",
+        "instruction_sha256": "ebb6c0f2d89429645ef298f379565ed833081bdc93a65b0fbe4c466306f9e854",
+        "object_sha256": "745f32fb0fbdb9204fe6e53a325dc03cdd277977cc5538cc0b0a79288079372a",
+        "normalized_object_sha256": "b5fe0e31b6bf4817802cb6e385823545dfd2b1135249059cc0f9b42ee1d924d1"
+      },
+      "call_check": {
+        "physical_calls": 456,
+        "native_physical_calls": 452,
+        "changed_sites": 3,
+        "calibration_ambiguity": false,
+        "ordered_targets_equal": false
+      },
+      "pair_check": {
+        "prior_addresses_retained": 44,
+        "lost_prior_addresses": [],
+        "additional_pattern_addresses_diagnostic_only": [],
+        "symbol_address_set_sha256": "b3f700cf4eca054d250910330b01489ff0ad995ac9e4dac9baa9a86d08424695"
+      },
+      "provenance": {
+        "response_sha256": "3d9ce8aa6ae5cecc1f5933e7ed0d7e9e7e03f44441d2ff02391ca664c9d8ca45",
+        "snapshot_manifest": "9e0e817c5a711efe7c5b1bac4822d33bd629ceedcd7287d5c16bf7576c47aa63",
+        "toolchain_manifest": "aa0293314593f1b7e648eecee661b03165779d385b67124890032d628675a959"
+      }
+    },
+    {
+      "name": "resource-index-at-match",
+      "status": "compiled",
+      "inputs": {
+        "app/client/html/htmlview.cpp": "5ee369a672a643b48388d2ed98e1d85d51c1bd849541153222a81160bdc9ee97",
+        "libs/wwonline/wlib/arraylist.h": "c7a69e4b83bbd59f6c1bc3e80119d602e114c4b98c59c2e6ea1c762cacfcdc2c",
+        "app/client/html/unknown_htmlblock.h": "ef732152f8e347c35b97d561b50ac2b61ee61a23cff82c337081f718484924db"
+      },
+      "hypothesis": "The actual native index begins at zero, advances only on name mismatch and controls traversal to the stable post-Open bound. Preserve the current checked entry, break on the first equal name and use i<count as the actual success condition before consuming its payload. Unlike earlier post-scan pointer and comparison outputs, this consumes the genuine terminal index and bound: exhaustion leaves i==count and a match leaves i<count. The positive guard prevents uninitialized output use. Verify whether C2 threads the test into native JE/JL/JMP, and whether the bound survives rather than being rematerialized from the global viewer.",
+      "counted_in_initial_record": false,
+      "result": {
+        "masked_rows": 45,
+        "raw_rows": 342,
+        "instructions": 4573,
+        "frame": [
+          "0x284",
+          false,
+          true
+        ],
+        "unwind_differences": 21,
+        "body_sha256": "05322a56cca1d2c1e165928a583149d1f00bbeff105d9bd01e21975d8c039863",
+        "instruction_sha256": "9697d66ab5cca91e0c6158a1ddf4f7c920068bed0c680a9dbdc18a69f32eb266",
+        "object_sha256": "94ad446a9f92c80ad9ebef99fdb5bfe4aa241502fd2ef80f1c81a8096ea35a22",
+        "normalized_object_sha256": "6b6b065525d3e9169fdcb1397d59b1915c32f6f5378a40ad7526259f87912abc"
+      },
+      "call_check": {
+        "physical_calls": 452,
+        "native_physical_calls": 452,
+        "changed_sites": 0,
+        "calibration_ambiguity": false,
+        "ordered_targets_equal": true
+      },
+      "pair_check": {
+        "prior_addresses_retained": 44,
+        "lost_prior_addresses": [],
+        "additional_pattern_addresses_diagnostic_only": [],
+        "symbol_address_set_sha256": "e656a69d6dc1068c7320dc533d1f0e8935925dc65c6a61539508966b001aea90"
+      },
+      "provenance": {
+        "response_sha256": "3d9ce8aa6ae5cecc1f5933e7ed0d7e9e7e03f44441d2ff02391ca664c9d8ca45",
+        "snapshot_manifest": "9e0e817c5a711efe7c5b1bac4822d33bd629ceedcd7287d5c16bf7576c47aa63",
+        "toolchain_manifest": "aa0293314593f1b7e648eecee661b03165779d385b67124890032d628675a959"
+      }
+    },
+    {
+      "name": "resource-specific-measured-item",
+      "status": "compiled",
+      "inputs": {
+        "app/client/html/htmlview.cpp": "a21fdc488177d6e74627e754791fe913bed373fc4b76fafb4477695851798687",
+        "libs/wwonline/wlib/arraylist.h": "c7a69e4b83bbd59f6c1bc3e80119d602e114c4b98c59c2e6ea1c762cacfcdc2c",
+        "app/client/html/unknown_htmlblock.h": "ef732152f8e347c35b97d561b50ac2b61ee61a23cff82c337081f718484924db"
+      },
+      "hypothesis": "Retain one common Add_All/Type/URL, Items insertion and Advance_X. Invoke the genuine allocation/measurement operation once on the cached resource path or once after load on the new resource path, preserving native dynamic calls and distinct cache failure semantics. Does viewer split need duplicated late styling/registration, or only the real input-dependent creation/measurement? Compare to common-measured-item, including physical constructor and state identities.",
+      "counted_in_initial_record": false,
+      "result": {
+        "masked_rows": 663,
+        "raw_rows": 1315,
+        "instructions": 4569,
+        "frame": [
+          "0x284",
+          false,
+          true
+        ],
+        "unwind_differences": 24,
+        "body_sha256": "3d14584c4eb6ae7c555bac91b73dd057b9d3d00b74c6d28901a6ff5688e15bca",
+        "instruction_sha256": "b79c064e7840d114526d767c032f788e92868a4db32ac1d8fdd88ab9f21d2758",
+        "object_sha256": "26b7e6fca0163008e99178b734168d774252e947481bb8821f2bc5b61b00d102",
+        "normalized_object_sha256": "5f6db456e175a49a7c35c2fab8c75f57259cf64f779c35667024916cba6d4ac9"
+      },
+      "call_check": {
+        "physical_calls": 455,
+        "native_physical_calls": 452,
+        "changed_sites": 1,
+        "calibration_ambiguity": false,
+        "ordered_targets_equal": false
+      },
+      "pair_check": {
+        "prior_addresses_retained": 44,
+        "lost_prior_addresses": [],
+        "additional_pattern_addresses_diagnostic_only": [],
+        "symbol_address_set_sha256": "e656a69d6dc1068c7320dc533d1f0e8935925dc65c6a61539508966b001aea90"
+      },
+      "provenance": {
+        "response_sha256": "3d9ce8aa6ae5cecc1f5933e7ed0d7e9e7e03f44441d2ff02391ca664c9d8ca45",
+        "snapshot_manifest": "9e0e817c5a711efe7c5b1bac4822d33bd629ceedcd7287d5c16bf7576c47aa63",
+        "toolchain_manifest": "aa0293314593f1b7e648eecee661b03165779d385b67124890032d628675a959"
+      }
+    },
+    {
+      "name": "resource-specific-placement",
+      "status": "compiled",
+      "inputs": {
+        "app/client/html/htmlview.cpp": "ff090929ed54e97902e3ab1cd86f0807de3e8ed0ae949b9c1df174acb9a3871b",
+        "libs/wwonline/wlib/arraylist.h": "c7a69e4b83bbd59f6c1bc3e80119d602e114c4b98c59c2e6ea1c762cacfcdc2c",
+        "app/client/html/unknown_htmlblock.h": "ef732152f8e347c35b97d561b50ac2b61ee61a23cff82c337081f718484924db"
+      },
+      "hypothesis": "The old source with two real placements alone releases the viewer before the img link scan, proven by two actual final C2 groups. Test that observation on the single shared source where all six remaining masked regions are in this path; separate the cache-hit and loaded-miss calls to the exact same complete placement operation. Classify duplicated fields/calls/EH as diagnostic.",
+      "counted_in_initial_record": false,
+      "result": {
+        "masked_rows": 2057,
+        "raw_rows": 4113,
+        "instructions": 4883,
+        "frame": [
+          "0x288",
+          false,
+          true
+        ],
+        "unwind_differences": 14,
+        "body_sha256": "90832ebe010c487126fe293d1f08547adbc0313324de2eb9b655af0a57196e0d",
+        "instruction_sha256": "bf991698a87743288a00da41b9ff5790328f86f73919a4a3ea1ac1cc679d7dcd",
+        "object_sha256": "e71da98ab3df0415cf64b3b54f67d7454964725826cab6844d67e3b7cd21871f",
+        "normalized_object_sha256": "afca012c944111ebd33daf54c3615e21e5f6dc456f5f8def077e81968831fffc"
+      },
+      "call_check": {
+        "physical_calls": 468,
+        "native_physical_calls": 452,
+        "changed_sites": 1,
+        "calibration_ambiguity": false,
+        "ordered_targets_equal": false
+      },
+      "pair_check": {
+        "prior_addresses_retained": 44,
+        "lost_prior_addresses": [],
+        "additional_pattern_addresses_diagnostic_only": [],
+        "symbol_address_set_sha256": "e656a69d6dc1068c7320dc533d1f0e8935925dc65c6a61539508966b001aea90"
+      },
+      "provenance": {
+        "response_sha256": "3d9ce8aa6ae5cecc1f5933e7ed0d7e9e7e03f44441d2ff02391ca664c9d8ca45",
+        "snapshot_manifest": "9e0e817c5a711efe7c5b1bac4822d33bd629ceedcd7287d5c16bf7576c47aa63",
+        "toolchain_manifest": "aa0293314593f1b7e648eecee661b03165779d385b67124890032d628675a959"
+      }
+    },
+    {
+      "name": "resume-child-input",
+      "status": "compiled",
+      "inputs": {
+        "app/client/html/htmlview.cpp": "81e3cdef40133a1cfeef93f85c8fef2364e135462240a4f937084828762d6f5b",
+        "libs/wwonline/wlib/arraylist.h": "c7a69e4b83bbd59f6c1bc3e80119d602e114c4b98c59c2e6ea1c762cacfcdc2c",
+        "app/client/html/unknown_htmlblock.h": "ef732152f8e347c35b97d561b50ac2b61ee61a23cff82c337081f718484924db"
+      },
+      "hypothesis": "The child input points at the first character after its opening tag; the parser consumes length characters from that input. Resume directly at childstart+length then continue, rather than keeping tagend independently alive across both registrations and Parse merely to compute the same next cursor.",
+      "counted_in_initial_record": false,
+      "result": {
+        "masked_rows": 639,
+        "raw_rows": 935,
+        "instructions": 4556,
+        "frame": [
+          "0x284",
+          false,
+          true
+        ],
+        "unwind_differences": 18,
+        "body_sha256": "04bf189f4002a03ddaf2c14bcbf1f467e066e208ddbb22f846c3c45adb3d62b7",
+        "instruction_sha256": "d4e43475e556085f7b692e99c6719986c4e263c31050ad2b9891260a845bd6a7",
+        "object_sha256": "c846f1df31ec422f37f80bbf201cab7227248b1a25f18ec4ec1eeb32da224322",
+        "normalized_object_sha256": "af02645c5453f44451356180b6d835e48c108c311df64f48a2e5912ef726e176"
+      },
+      "call_check": {
+        "physical_calls": 454,
+        "native_physical_calls": 452,
+        "changed_sites": 1,
+        "calibration_ambiguity": false,
+        "ordered_targets_equal": false
+      },
+      "pair_check": {
+        "prior_addresses_retained": 44,
+        "lost_prior_addresses": [],
+        "additional_pattern_addresses_diagnostic_only": [],
+        "symbol_address_set_sha256": "e656a69d6dc1068c7320dc533d1f0e8935925dc65c6a61539508966b001aea90"
+      },
+      "provenance": {
+        "response_sha256": "3d9ce8aa6ae5cecc1f5933e7ed0d7e9e7e03f44441d2ff02391ca664c9d8ca45",
+        "snapshot_manifest": "9e0e817c5a711efe7c5b1bac4822d33bd629ceedcd7287d5c16bf7576c47aa63",
+        "toolchain_manifest": "aa0293314593f1b7e648eecee661b03165779d385b67124890032d628675a959"
+      }
+    },
+    {
+      "name": "return-matching-resource-entry",
+      "status": "compiled",
+      "inputs": {
+        "app/client/html/htmlview.cpp": "ee6f0e04fd57feb53d55593e2e253e41849ed34d1fc417235af218edf07fa02c",
+        "libs/wwonline/wlib/arraylist.h": "c7a69e4b83bbd59f6c1bc3e80119d602e114c4b98c59c2e6ea1c762cacfcdc2c",
+        "app/client/html/unknown_htmlblock.h": "ef732152f8e347c35b97d561b50ac2b61ee61a23cff82c337081f718484924db"
+      },
+      "hypothesis": "The released source recovers the real EDI match entry from checked lookup through positive payload. The remaining fresh viewer is charged8 by the true filename value, and whole-collection delivery incorrectly folds its current length. Keep independent view-length reads and the same signed index guard. A one-entry name lookup naturally returns the actual matching HtmlLinkStruct pointer or NULL, leaving mismatch continuation/count and byte delivery with the caller. Contrast prior Match_Next_Resource boolean plus output, which gave the caller a candidate even on a mismatched name. The checked get, unconditional read of entry->Name including failure behavior, exact order of name calls, first-match return for empty payload and all real delivery arguments remain. Inspect whether the nullable match adds a test, or changes the source lifetimes of name/view/match into the required native rematerialization.",
+      "counted_in_initial_record": false,
+      "result": {
+        "masked_rows": 236,
+        "raw_rows": 559,
+        "instructions": 4560,
+        "frame": [
+          "0x284",
+          false,
+          true
+        ],
+        "unwind_differences": 15,
+        "body_sha256": "e93951a41ce664a9816a93c436bb8d5ce63d30082a5c1adae1e1167baebc4a31",
+        "instruction_sha256": "5e35e24295b4a0235c8d075b35b646bcb0a68d336cdf9ba055f3ac526c1673a7",
+        "object_sha256": "9cf0ec3389fcb6b0da563771e70f2f67b66d1614ed95038c91d0add588d8648b",
+        "normalized_object_sha256": "1692068037114d0e0f2f9da9240d319b0f08234097168af16c52461b4a2feeb2"
+      },
+      "call_check": {
+        "physical_calls": 452,
+        "native_physical_calls": 452,
+        "changed_sites": 0,
+        "calibration_ambiguity": false,
+        "ordered_targets_equal": true
+      },
+      "pair_check": {
+        "prior_addresses_retained": 44,
+        "lost_prior_addresses": [],
+        "additional_pattern_addresses_diagnostic_only": [],
+        "symbol_address_set_sha256": "e656a69d6dc1068c7320dc533d1f0e8935925dc65c6a61539508966b001aea90"
+      },
+      "provenance": {
+        "response_sha256": "3d9ce8aa6ae5cecc1f5933e7ed0d7e9e7e03f44441d2ff02391ca664c9d8ca45",
+        "snapshot_manifest": "9e0e817c5a711efe7c5b1bac4822d33bd629ceedcd7287d5c16bf7576c47aa63",
+        "toolchain_manifest": "aa0293314593f1b7e648eecee661b03165779d385b67124890032d628675a959"
+      }
+    },
+    {
+      "name": "right-extent-padding",
+      "status": "compiled",
+      "inputs": {
+        "app/client/html/htmlview.cpp": "aaaa5e8de32c5f491c5170cc5eedef4a04b5c0677e525ddd557d5763cc2f6ccd",
+        "libs/wwonline/wlib/arraylist.h": "c7a69e4b83bbd59f6c1bc3e80119d602e114c4b98c59c2e6ea1c762cacfcdc2c",
+        "app/client/html/unknown_htmlblock.h": "ef732152f8e347c35b97d561b50ac2b61ee61a23cff82c337081f718484924db"
+      },
+      "hypothesis": "The extracted width traversal fixes the width-maximum register and the terminal padding accessor restores the native height-store-before-width-load order. Combine the two operations at their existing sequence points.",
+      "counted_in_initial_record": false,
+      "result": {
+        "masked_rows": 444,
+        "raw_rows": 608,
+        "instructions": 4545,
+        "frame": [
+          "0x284",
+          false,
+          true
+        ],
+        "unwind_differences": 8,
+        "body_sha256": "433e1ffc94d9ae143248de7e3df8821960d353c8636aa591f46c45d693ea0dad",
+        "instruction_sha256": "62e81f2bb8f718f7008f0ef973f94f583ffc752746d1bb2774db992680740005",
+        "object_sha256": "47f95689bd05b0ad2ab71b29bca08f120a65bf5ce026b4c3bbfbd80abf688ce9",
+        "normalized_object_sha256": "0ae5168748a98583b18e22f4dada23eabd156793b0578137a6730b48ae454eb8"
+      },
+      "call_check": {
+        "physical_calls": 451,
+        "native_physical_calls": 452,
+        "changed_sites": 1,
+        "calibration_ambiguity": false,
+        "ordered_targets_equal": false
+      },
+      "pair_check": {
+        "prior_addresses_retained": 44,
+        "lost_prior_addresses": [],
+        "additional_pattern_addresses_diagnostic_only": [],
+        "symbol_address_set_sha256": "b3f700cf4eca054d250910330b01489ff0ad995ac9e4dac9baa9a86d08424695"
+      },
+      "provenance": {
+        "response_sha256": "3d9ce8aa6ae5cecc1f5933e7ed0d7e9e7e03f44441d2ff02391ca664c9d8ca45",
+        "snapshot_manifest": "9e0e817c5a711efe7c5b1bac4822d33bd629ceedcd7287d5c16bf7576c47aa63",
+        "toolchain_manifest": "aa0293314593f1b7e648eecee661b03165779d385b67124890032d628675a959"
+      }
+    },
+    {
+      "name": "right-scan-growth-bytes",
+      "status": "compiled",
+      "inputs": {
+        "app/client/html/htmlview.cpp": "e10e21b37412b7eff066fa4ab8c6a69ba89c66e3f5aa0a53633423bf608602ec",
+        "libs/wwonline/wlib/arraylist.h": "d4971e07209069a0cdc5083a0aa0dbfbcb375c4517fdfe18509736e3fbc59398",
+        "app/client/html/unknown_htmlblock.h": "ef732152f8e347c35b97d561b50ac2b61ee61a23cff82c337081f718484924db"
+      },
+      "hypothesis": "Native second image growth spills newSlots and gives the allocation to EBX; source writes sizeof(T)*newSlots twice even though the byte count lives in ESI across allocation and zero-fill. Materialize the used size_t byte count once in the template, preserving both consumers, allocation order and overflow arithmetic. Test exact standalone growths and full ordered parser calls. Isolate against the calibrated end-right-scan control with both native body growth sites inlined.",
+      "counted_in_initial_record": false,
+      "result": {
+        "masked_rows": 192,
+        "raw_rows": 502,
+        "instructions": 4569,
+        "frame": [
+          "0x284",
+          false,
+          true
+        ],
+        "unwind_differences": 19,
+        "body_sha256": "f9904a604a1df9dab20017d196c14699b5bcda22ba57c2651b963ea4c7d06695",
+        "instruction_sha256": "e60a4ec6e31ca06860e0b96bfd24d708308cc3ccc372957d38d78708d577a7a4",
+        "object_sha256": "3deb526377bc810e6c80a9267ae7d92aff52df53585ac419e255d0f5e5b58bb4",
+        "normalized_object_sha256": "58de4b78a8b0669cedbcb8371468454913cd35f64be75a0a1ad17094eeed104a"
+      },
+      "call_check": {
+        "physical_calls": 452,
+        "native_physical_calls": 452,
+        "changed_sites": 0,
+        "calibration_ambiguity": false,
+        "ordered_targets_equal": true
+      },
+      "pair_check": {
+        "prior_addresses_retained": 44,
+        "lost_prior_addresses": [],
+        "additional_pattern_addresses_diagnostic_only": [],
+        "symbol_address_set_sha256": "e656a69d6dc1068c7320dc533d1f0e8935925dc65c6a61539508966b001aea90"
+      },
+      "provenance": {
+        "response_sha256": "3d9ce8aa6ae5cecc1f5933e7ed0d7e9e7e03f44441d2ff02391ca664c9d8ca45",
+        "snapshot_manifest": "9e0e817c5a711efe7c5b1bac4822d33bd629ceedcd7287d5c16bf7576c47aa63",
+        "toolchain_manifest": "aa0293314593f1b7e648eecee661b03165779d385b67124890032d628675a959"
+      }
+    },
+    {
+      "name": "right-scan-resolution-url",
+      "status": "compiled",
+      "inputs": {
+        "app/client/html/htmlview.cpp": "e375fededdcee205cacae77d1fc93a43dd9465339abded1c08cc68f1548c342c",
+        "libs/wwonline/wlib/arraylist.h": "c7a69e4b83bbd59f6c1bc3e80119d602e114c4b98c59c2e6ea1c762cacfcdc2c",
+        "app/client/html/unknown_htmlblock.h": "ef732152f8e347c35b97d561b50ac2b61ee61a23cff82c337081f718484924db"
+      },
+      "hypothesis": "The refreshed resource URL improved raw stack offsets while leaving masked instruction hash unchanged on the positional marker control; the independent right-edge traversal gave the best 192 masked. Test both actual source changes without the separate registered-result helper, which previously altered the same slot group.",
+      "counted_in_initial_record": false,
+      "result": {
+        "masked_rows": 192,
+        "raw_rows": 484,
+        "instructions": 4569,
+        "frame": [
+          "0x284",
+          false,
+          true
+        ],
+        "unwind_differences": 19,
+        "body_sha256": "59b0d56af4623553b5eed2a210ff08c64ff10d310c2c257d7e2336c37f1b65de",
+        "instruction_sha256": "45f74d9fc884cc6909135900a3061de5e5bd763bd70fa02d3d6694daad2d64d6",
+        "object_sha256": "c6069de508125f3eb4b3e22f1a3750b97315faeacb74f57ed76874ecbbb27738",
+        "normalized_object_sha256": "f89c203d731d522da1f673de949e9f9a4cbcb5e6cac76bb2b296308e2c06e1f6"
+      },
+      "call_check": {
+        "physical_calls": 452,
+        "native_physical_calls": 452,
+        "changed_sites": 0,
+        "calibration_ambiguity": false,
+        "ordered_targets_equal": true
+      },
+      "pair_check": {
+        "prior_addresses_retained": 44,
+        "lost_prior_addresses": [],
+        "additional_pattern_addresses_diagnostic_only": [],
+        "symbol_address_set_sha256": "e656a69d6dc1068c7320dc533d1f0e8935925dc65c6a61539508966b001aea90"
+      },
+      "provenance": {
+        "response_sha256": "3d9ce8aa6ae5cecc1f5933e7ed0d7e9e7e03f44441d2ff02391ca664c9d8ca45",
+        "snapshot_manifest": "9e0e817c5a711efe7c5b1bac4822d33bd629ceedcd7287d5c16bf7576c47aa63",
+        "toolchain_manifest": "aa0293314593f1b7e648eecee661b03165779d385b67124890032d628675a959"
+      }
+    },
+    {
+      "name": "row-and-child-content",
+      "status": "compiled",
+      "inputs": {
+        "app/client/html/htmlview.cpp": "23b276d1bb9e3a364cdd8922a2ff1337dee00cbe8b218ade86cebc5daf56eee9",
+        "libs/wwonline/wlib/arraylist.h": "c7a69e4b83bbd59f6c1bc3e80119d602e114c4b98c59c2e6ea1c762cacfcdc2c",
+        "app/client/html/unknown_htmlblock.h": "ef732152f8e347c35b97d561b50ac2b61ee61a23cff82c337081f718484924db"
+      },
+      "hypothesis": "Both row maximum reads access the exact same measured ContentHeight as the cell finalization that restored seven contiguous regions. Read this documented property consistently at the row comparison and assignment; check the formerly different first-row result register and global tag ranges.",
+      "counted_in_initial_record": false,
+      "result": {
+        "masked_rows": 354,
+        "raw_rows": 727,
+        "instructions": 4555,
+        "frame": [
+          "0x284",
+          false,
+          true
+        ],
+        "unwind_differences": 19,
+        "body_sha256": "b9d80a5152ea1d8fde7a998662740f7a19f75bff7e70f86612d5346a647dd655",
+        "instruction_sha256": "e9921c560fb48e4a55f0cd58feb8fbab557cd01fe07376ba5e4e40867bfa3abf",
+        "object_sha256": "56ed4d48fc3c6109131a8ce61ecb3c910055f408a1b44626db69f7e95724da79",
+        "normalized_object_sha256": "99618e876d423c1ee725df28bfbb08c3104ffec2721b9647380fa921eb845105"
+      },
+      "call_check": {
+        "physical_calls": 452,
+        "native_physical_calls": 452,
+        "changed_sites": 0,
+        "calibration_ambiguity": false,
+        "ordered_targets_equal": true
+      },
+      "pair_check": {
+        "prior_addresses_retained": 44,
+        "lost_prior_addresses": [],
+        "additional_pattern_addresses_diagnostic_only": [],
+        "symbol_address_set_sha256": "e656a69d6dc1068c7320dc533d1f0e8935925dc65c6a61539508966b001aea90"
+      },
+      "provenance": {
+        "response_sha256": "3d9ce8aa6ae5cecc1f5933e7ed0d7e9e7e03f44441d2ff02391ca664c9d8ca45",
+        "snapshot_manifest": "9e0e817c5a711efe7c5b1bac4822d33bd629ceedcd7287d5c16bf7576c47aa63",
+        "toolchain_manifest": "aa0293314593f1b7e648eecee661b03165779d385b67124890032d628675a959"
+      }
+    },
+    {
+      "name": "row-cell-width-result",
+      "status": "compiled",
+      "inputs": {
+        "app/client/html/htmlview.cpp": "f272933000fc9b1edf8c99c8e5518252eca1c2d599e0bc1e937c2f33b118e077",
+        "libs/wwonline/wlib/arraylist.h": "c7a69e4b83bbd59f6c1bc3e80119d602e114c4b98c59c2e6ea1c762cacfcdc2c",
+        "app/client/html/unknown_htmlblock.h": "ef732152f8e347c35b97d561b50ac2b61ee61a23cff82c337081f718484924db"
+      },
+      "hypothesis": "The native row loop computes the occupied width of the just-fetched cell and adds it to the running total, while retaining the taller ContentHeight. Return this actual width contribution and update the independent maximum by reference; keep the exact same get output and fallback in both loops.",
+      "counted_in_initial_record": false,
+      "result": {
+        "masked_rows": 248,
+        "raw_rows": 413,
+        "instructions": 4565,
+        "frame": [
+          "0x284",
+          false,
+          true
+        ],
+        "unwind_differences": 8,
+        "body_sha256": "c0d8ab46a49848deeddda6c23d02b527045a64b37176f092a0af6dab63ed36bc",
+        "instruction_sha256": "c32419ccd490b9f53f3006e4a2429d58e646730cfc8f412f5efa26e7243984fe",
+        "object_sha256": "2a2c5f9d163a87caab21051551271984845d603a0a76618315423088c4471e6e",
+        "normalized_object_sha256": "ce61e54bb75cba8e38741c3307ede60f008f2f9f8b31d46224dc74a76b57e247"
+      },
+      "provenance": {
+        "response_sha256": "3d9ce8aa6ae5cecc1f5933e7ed0d7e9e7e03f44441d2ff02391ca664c9d8ca45",
+        "snapshot_manifest": "9e0e817c5a711efe7c5b1bac4822d33bd629ceedcd7287d5c16bf7576c47aa63",
+        "toolchain_manifest": "aa0293314593f1b7e648eecee661b03165779d385b67124890032d628675a959"
+      }
+    },
+    {
+      "name": "row-pass-cells",
+      "status": "compiled",
+      "inputs": {
+        "app/client/html/htmlview.cpp": "efe156d2ee41305e426a6b8a7defb5f04597484f9b3e6063136ac38bab1d25f3",
+        "libs/wwonline/wlib/arraylist.h": "c7a69e4b83bbd59f6c1bc3e80119d602e114c4b98c59c2e6ea1c762cacfcdc2c",
+        "app/client/html/unknown_htmlblock.h": "ef732152f8e347c35b97d561b50ac2b61ee61a23cff82c337081f718484924db"
+      },
+      "hypothesis": "In both native checked row passes the selected cell uses ESP+0xac: valid stores, invalid loads. The current shared output has reference weight5 and is placed at -532 instead of -500. Scope the actual fetched cell to each iteration of its own row pass. Each index is nonnegative and less than this local array length immediately before the unobserved checked getter, so the fetch succeeds on its supported inputs.",
+      "counted_in_initial_record": false,
+      "result": {
+        "masked_rows": 248,
+        "raw_rows": 615,
+        "instructions": 4565,
+        "frame": [
+          "0x288",
+          false,
+          true
+        ],
+        "unwind_differences": 27,
+        "body_sha256": "4e622470b44a7edcc762c91eb7b1f4010f872fc00731f86c7d133304c199404f",
+        "instruction_sha256": "60c6a0d9e27ce1e083798e6c518ff983fb0322ae7f22c89b59ad5abaa38a0d44",
+        "object_sha256": "d21afd77a770fde33489d078136ff4c0153f5370a6613a37cea217232bac2e69",
+        "normalized_object_sha256": "7a0674ccee6acaf7b56b9fec87fa6699512b0ee5e3bf8f37d6563502734b2ca3"
+      },
+      "call_check": {
+        "physical_calls": 452,
+        "native_physical_calls": 452,
+        "changed_sites": 0,
+        "calibration_ambiguity": false,
+        "ordered_targets_equal": true
+      },
+      "pair_check": {
+        "prior_addresses_retained": 44,
+        "lost_prior_addresses": [],
+        "additional_pattern_addresses_diagnostic_only": [],
+        "symbol_address_set_sha256": "e656a69d6dc1068c7320dc533d1f0e8935925dc65c6a61539508966b001aea90"
+      },
+      "provenance": {
+        "response_sha256": "3d9ce8aa6ae5cecc1f5933e7ed0d7e9e7e03f44441d2ff02391ca664c9d8ca45",
+        "snapshot_manifest": "9e0e817c5a711efe7c5b1bac4822d33bd629ceedcd7287d5c16bf7576c47aa63",
+        "toolchain_manifest": "aa0293314593f1b7e648eecee661b03165779d385b67124890032d628675a959"
+      }
+    },
+    {
+      "name": "row-size",
+      "status": "compiled",
+      "inputs": {
+        "app/client/html/htmlview.cpp": "0675979618256834dc90bdbebf581845bec33c78fa91b06b7eac82778992dc4b",
+        "libs/wwonline/wlib/arraylist.h": "c7a69e4b83bbd59f6c1bc3e80119d602e114c4b98c59c2e6ea1c762cacfcdc2c",
+        "app/client/html/unknown_htmlblock.h": "ef732152f8e347c35b97d561b50ac2b61ee61a23cff82c337081f718484924db"
+      },
+      "hypothesis": "Accumulate the actual row dimensions using SIZE, the type already used in text layout. Its width is the sum of occupied cell widths; its height is the maximum child content height. Compare the live first-row output register and its slot.",
+      "counted_in_initial_record": false,
+      "result": {
+        "masked_rows": 192,
+        "raw_rows": 690,
+        "instructions": 4569,
+        "frame": [
+          "0x28c",
+          false,
+          true
+        ],
+        "unwind_differences": 27,
+        "body_sha256": "8577dc9b9355d0a693c24248b800facec0aa29b07e13ededb4343743f1dbac93",
+        "instruction_sha256": "ede5dacdd05f958d928fdf8b44a9d3b2197f48fec1cd27ce24151a8070a19b0c",
+        "object_sha256": "3a59c8e9036f598b826c3d18525baf2bfe2ffa613d4324ce08e16a6efd768714",
+        "normalized_object_sha256": "1f590ddb88ce7d7e718bc184e067c042599ea1e1558299b5f0882c62f443577a"
+      },
+      "call_check": {
+        "physical_calls": 452,
+        "native_physical_calls": 452,
+        "changed_sites": 0,
+        "calibration_ambiguity": false,
+        "ordered_targets_equal": true
+      },
+      "pair_check": {
+        "prior_addresses_retained": 44,
+        "lost_prior_addresses": [],
+        "additional_pattern_addresses_diagnostic_only": [],
+        "symbol_address_set_sha256": "e656a69d6dc1068c7320dc533d1f0e8935925dc65c6a61539508966b001aea90"
+      },
+      "provenance": {
+        "response_sha256": "3d9ce8aa6ae5cecc1f5933e7ed0d7e9e7e03f44441d2ff02391ca664c9d8ca45",
+        "snapshot_manifest": "9e0e817c5a711efe7c5b1bac4822d33bd629ceedcd7287d5c16bf7576c47aa63",
+        "toolchain_manifest": "aa0293314593f1b7e648eecee661b03165779d385b67124890032d628675a959"
+      }
+    },
+    {
+      "name": "row-uses-leaf",
+      "status": "compiled",
+      "inputs": {
+        "app/client/html/htmlview.cpp": "1e1a102424994ee63f58f42f13c561014d86de246f0e83b4839c4767eef87658",
+        "libs/wwonline/wlib/arraylist.h": "c7a69e4b83bbd59f6c1bc3e80119d602e114c4b98c59c2e6ea1c762cacfcdc2c",
+        "app/client/html/unknown_htmlblock.h": "ef732152f8e347c35b97d561b50ac2b61ee61a23cff82c337081f718484924db"
+      },
+      "hypothesis": "Debugger-only duplicate of image-data-leaf. Inspect normal C2 stack allocation with read-only hardware breakpoints, retaining the exact source and flags.",
+      "counted_in_initial_record": false,
+      "result": {
+        "masked_rows": 599,
+        "raw_rows": 814,
+        "instructions": 4636,
+        "frame": [
+          "0x284",
+          false,
+          true
+        ],
+        "unwind_differences": 8,
+        "body_sha256": "d0ffa30d76e003fb02bb0cbfb6f6ba44f014a139e28a6d0745558a7b41b5917c",
+        "instruction_sha256": "863f348cdf773fd8759adeb366f678c5ed34b9fd476a7affd6a5fd820a3177b5",
+        "object_sha256": "7c51c1db2ab93b71f7178dbe0c1cea0a14e79a0cd176c7560e320ceaa1fadf52",
+        "normalized_object_sha256": "ed15693389a70ed243916ccb04fe8a1f2ca649a30a427e5e3be3bb3958f341e7"
+      },
+      "provenance": {
+        "response_sha256": "3d9ce8aa6ae5cecc1f5933e7ed0d7e9e7e03f44441d2ff02391ca664c9d8ca45",
+        "snapshot_manifest": "9e0e817c5a711efe7c5b1bac4822d33bd629ceedcd7287d5c16bf7576c47aa63",
+        "toolchain_manifest": "aa0293314593f1b7e648eecee661b03165779d385b67124890032d628675a959"
+      }
+    },
+    {
+      "name": "saved-row-cell-result",
+      "status": "compiled",
+      "inputs": {
+        "app/client/html/htmlview.cpp": "e6133f9f7b72c7c38bb0d768cc8baca0d7c7dd004cdcd6d3679c8b8b4cf5f837",
+        "libs/wwonline/wlib/arraylist.h": "c7a69e4b83bbd59f6c1bc3e80119d602e114c4b98c59c2e6ea1c762cacfcdc2c",
+        "app/client/html/unknown_htmlblock.h": "ef732152f8e347c35b97d561b50ac2b61ee61a23cff82c337081f718484924db"
+      },
+      "hypothesis": "Retail has one retained row cell across both measurement and sizing scans. Both success edges store a newly selected cell and both failure edges alone reload it. Use the exact checked get into its current result, publishing it to the one retained output only when valid, as the native success branches do. Preserve the previously selected output on failure in both scans.",
+      "counted_in_initial_record": false,
+      "result": {
+        "masked_rows": 192,
+        "raw_rows": 484,
+        "instructions": 4569,
+        "frame": [
+          "0x284",
+          false,
+          true
+        ],
+        "unwind_differences": 19,
+        "body_sha256": "59b0d56af4623553b5eed2a210ff08c64ff10d310c2c257d7e2336c37f1b65de",
+        "instruction_sha256": "45f74d9fc884cc6909135900a3061de5e5bd763bd70fa02d3d6694daad2d64d6",
+        "object_sha256": "3f1512b98a08cbcc72d355a4cc9a3ce428d5d702e58ab63eed59671d2f518100",
+        "normalized_object_sha256": "d696de585a1cdb225540d8238b5d5cbed37d546014400946049bc24f15a676e7"
+      },
+      "call_check": {
+        "physical_calls": 452,
+        "native_physical_calls": 452,
+        "changed_sites": 0,
+        "calibration_ambiguity": false,
+        "ordered_targets_equal": true
+      },
+      "provenance": {
+        "response_sha256": "3d9ce8aa6ae5cecc1f5933e7ed0d7e9e7e03f44441d2ff02391ca664c9d8ca45",
+        "snapshot_manifest": "9e0e817c5a711efe7c5b1bac4822d33bd629ceedcd7287d5c16bf7576c47aa63",
+        "toolchain_manifest": "aa0293314593f1b7e648eecee661b03165779d385b67124890032d628675a959"
+      }
+    },
+    {
+      "name": "scan-cached-image-entry",
+      "status": "compiled",
+      "inputs": {
+        "app/client/html/htmlview.cpp": "f67cd00aaf5c4d925725c494ee97d8ec4255e02bdb5690a1711c8342e931bda9",
+        "libs/wwonline/wlib/arraylist.h": "c7a69e4b83bbd59f6c1bc3e80119d602e114c4b98c59c2e6ea1c762cacfcdc2c",
+        "app/client/html/unknown_htmlblock.h": "ef732152f8e347c35b97d561b50ac2b61ee61a23cff82c337081f718484924db"
+      },
+      "hypothesis": "The native pre-append cache lookup loads the checked ArrayList::get output once at 774360, retains its old value on a miss through Get_Name, and stores it on exhaustion 7743B7 and successful match 774402. ArrayList::get deliberately leaves the output untouched on failure. Give the genuine cache candidate a per-search lifetime in the existing Find_Image, keeping the display output separate, its final NULL write, all true calls/order, and its inline callers. No default value or out-of-loop synthetic store. Compare standalone 7774F0 as well as Add_Data/whole prior44 and both search-site cleanup/receiver graphs before considering retention.",
+      "counted_in_initial_record": false,
+      "result": {
+        "masked_rows": 40,
+        "raw_rows": 86,
+        "instructions": 4568,
+        "frame": [
+          "0x284",
+          false,
+          true
+        ],
+        "unwind_differences": 7,
+        "body_sha256": "b924a836b9634bfb3ed78136f813b9d6e5a4d8352112eafc589ece9c4bef4ebf",
+        "instruction_sha256": "1d4f08682b12d513f069fc5d64bcab82856b49aa3839f13b76a616a67c376e3d",
+        "object_sha256": "7f45a3debcb74614c0bb340af7bd04bc9ac93941bca8e8615fb3bbb11dc2fdf2",
+        "normalized_object_sha256": "f982333d6de1c5278e997deb82483b24069e6c402e78604e46a6be8e17d26915"
+      },
+      "call_check": {
+        "physical_calls": 452,
+        "native_physical_calls": 452,
+        "changed_sites": 0,
+        "calibration_ambiguity": false,
+        "ordered_targets_equal": true
+      },
+      "pair_check": {
+        "prior_addresses_retained": 44,
+        "lost_prior_addresses": [],
+        "additional_pattern_addresses_diagnostic_only": [],
+        "symbol_address_set_sha256": "e656a69d6dc1068c7320dc533d1f0e8935925dc65c6a61539508966b001aea90"
+      },
+      "provenance": {
+        "response_sha256": "3d9ce8aa6ae5cecc1f5933e7ed0d7e9e7e03f44441d2ff02391ca664c9d8ca45",
+        "snapshot_manifest": "9e0e817c5a711efe7c5b1bac4822d33bd629ceedcd7287d5c16bf7576c47aa63",
+        "toolchain_manifest": "aa0293314593f1b7e648eecee661b03165779d385b67124890032d628675a959"
+      }
+    },
+    {
+      "name": "search-array-result",
+      "status": "compiled",
+      "inputs": {
+        "app/client/html/htmlview.cpp": "e5a145cdbda5a7d99668501f83b54d65d47d0f254488affb4e8f2f8158e307af",
+        "libs/wwonline/wlib/arraylist.h": "c7a69e4b83bbd59f6c1bc3e80119d602e114c4b98c59c2e6ea1c762cacfcdc2c",
+        "app/client/html/unknown_htmlblock.h": "ef732152f8e347c35b97d561b50ac2b61ee61a23cff82c337081f718484924db"
+      },
+      "hypothesis": "Search the read-only resource array itself, capturing its count and returning the matching link. This separates array receiver lifetime from the enclosing view held in EBP, which currently forces the one stack spill conflicting with the image home.",
+      "counted_in_initial_record": false,
+      "result": {
+        "masked_rows": 205,
+        "raw_rows": 512,
+        "instructions": 4571,
+        "frame": [
+          "0x284",
+          false,
+          true
+        ],
+        "unwind_differences": 19,
+        "body_sha256": "d3a233b984709fde4ed3efdc482ae4f8244a0b7c3cca26fc08f6659764f31ef8",
+        "instruction_sha256": "a56b47e0fa128a5918ac17803ec327b3b5d82314fd5f235c6bd29eb8d57fa24e",
+        "object_sha256": "a6f829aabbb493b59171c793a4866c897dd1f3deda3d44ea5b52662d110e5be0",
+        "normalized_object_sha256": "c50f385e9261e7b47f6435d9913618e75eb8702f230b00f5b17f7c6a7583b94e"
+      },
+      "call_check": {
+        "physical_calls": 452,
+        "native_physical_calls": 452,
+        "changed_sites": 0,
+        "calibration_ambiguity": false,
+        "ordered_targets_equal": true
+      },
+      "pair_check": {
+        "prior_addresses_retained": 44,
+        "lost_prior_addresses": [],
+        "additional_pattern_addresses_diagnostic_only": [],
+        "symbol_address_set_sha256": "e656a69d6dc1068c7320dc533d1f0e8935925dc65c6a61539508966b001aea90"
+      },
+      "provenance": {
+        "response_sha256": "3d9ce8aa6ae5cecc1f5933e7ed0d7e9e7e03f44441d2ff02391ca664c9d8ca45",
+        "snapshot_manifest": "9e0e817c5a711efe7c5b1bac4822d33bd629ceedcd7287d5c16bf7576c47aa63",
+        "toolchain_manifest": "aa0293314593f1b7e648eecee661b03165779d385b67124890032d628675a959"
+      }
+    },
+    {
+      "name": "search-loaded-resources",
+      "status": "compiled",
+      "inputs": {
+        "app/client/html/htmlview.cpp": "e1776dab218d0a4a6fbb885280477ba030cbff33d2a61111c3abadd5de82dcd3",
+        "libs/wwonline/wlib/arraylist.h": "c7a69e4b83bbd59f6c1bc3e80119d602e114c4b98c59c2e6ea1c762cacfcdc2c",
+        "app/client/html/unknown_htmlblock.h": "ef732152f8e347c35b97d561b50ac2b61ee61a23cff82c337081f718484924db"
+      },
+      "hypothesis": "Both background and inline images look up a loaded resource under its URL. Use the same bounded result-returning resource-array operation at both sites. The body search is an in-TU EBX-stride/EBP-index control.",
+      "counted_in_initial_record": false,
+      "result": {
+        "masked_rows": 213,
+        "raw_rows": 518,
+        "instructions": 4573,
+        "frame": [
+          "0x284",
+          false,
+          true
+        ],
+        "unwind_differences": 19,
+        "body_sha256": "bc666905f9bbb636a9c5887f953a379224dc8a62269b0834fce704ed9e615744",
+        "instruction_sha256": "aa0ac22b210ce2805580ab243e261927471eddefafe7492f6d8830d3a2529b95",
+        "object_sha256": "7f7ddd08de0ee759f043630be789f72589ca78b67196c4faf0b1edb92793c005",
+        "normalized_object_sha256": "e3a9cd21ec4adb42050a534be14e64690f6276c3a14f3750034fcb55d42e5519"
+      },
+      "call_check": {
+        "physical_calls": 452,
+        "native_physical_calls": 452,
+        "changed_sites": 0,
+        "calibration_ambiguity": false,
+        "ordered_targets_equal": true
+      },
+      "pair_check": {
+        "prior_addresses_retained": 44,
+        "lost_prior_addresses": [],
+        "additional_pattern_addresses_diagnostic_only": [],
+        "symbol_address_set_sha256": "e656a69d6dc1068c7320dc533d1f0e8935925dc65c6a61539508966b001aea90"
+      },
+      "provenance": {
+        "response_sha256": "3d9ce8aa6ae5cecc1f5933e7ed0d7e9e7e03f44441d2ff02391ca664c9d8ca45",
+        "snapshot_manifest": "9e0e817c5a711efe7c5b1bac4822d33bd629ceedcd7287d5c16bf7576c47aa63",
+        "toolchain_manifest": "aa0293314593f1b7e648eecee661b03165779d385b67124890032d628675a959"
+      }
+    },
+    {
+      "name": "search-view-result",
+      "status": "compiled",
+      "inputs": {
+        "app/client/html/htmlview.cpp": "ec255bda2affa2e6a7f223dcb3bac026220e2ff0e9ff9903263b92c21883023c",
+        "libs/wwonline/wlib/arraylist.h": "c7a69e4b83bbd59f6c1bc3e80119d602e114c4b98c59c2e6ea1c762cacfcdc2c",
+        "app/client/html/unknown_htmlblock.h": "ef732152f8e347c35b97d561b50ac2b61ee61a23cff82c337081f718484924db"
+      },
+      "hypothesis": "The native img link scan spends EBX on the 528-byte stride and reloads the view from its home. Return the matched resource from its own bounded operation on the view so the result out-parameter is no longer live during the search.",
+      "counted_in_initial_record": false,
+      "result": {
+        "masked_rows": 204,
+        "raw_rows": 512,
+        "instructions": 4571,
+        "frame": [
+          "0x284",
+          false,
+          true
+        ],
+        "unwind_differences": 19,
+        "body_sha256": "2e95f79a62d6fa7626129eb4fb7788b6a9f1aa55da43b7739b5c9072b090aeec",
+        "instruction_sha256": "83ae21fa02df1979ea5d4756006c6e0f97a7ba0cb48f55903721f593b814e959",
+        "object_sha256": "fc08be635aaf2c2153b09db91e5407a5e5a45a0c6218f41be8a3c995faf3e52a",
+        "normalized_object_sha256": "5155df1d61598d36c5728bbdc8e8e57a5c5d8abcabb38047d6d1cb4ee3063860"
+      },
+      "call_check": {
+        "physical_calls": 452,
+        "native_physical_calls": 452,
+        "changed_sites": 0,
+        "calibration_ambiguity": false,
+        "ordered_targets_equal": true
+      },
+      "pair_check": {
+        "prior_addresses_retained": 44,
+        "lost_prior_addresses": [],
+        "additional_pattern_addresses_diagnostic_only": [],
+        "symbol_address_set_sha256": "e656a69d6dc1068c7320dc533d1f0e8935925dc65c6a61539508966b001aea90"
+      },
+      "provenance": {
+        "response_sha256": "3d9ce8aa6ae5cecc1f5933e7ed0d7e9e7e03f44441d2ff02391ca664c9d8ca45",
+        "snapshot_manifest": "9e0e817c5a711efe7c5b1bac4822d33bd629ceedcd7287d5c16bf7576c47aa63",
+        "toolchain_manifest": "aa0293314593f1b7e648eecee661b03165779d385b67124890032d628675a959"
+      }
+    },
+    {
+      "name": "selector-table-control",
+      "status": "compiled",
+      "inputs": {
+        "app/client/html/htmlview.cpp": "8bff0c31c276e64825f3a7d81e35d31f64e02a1203d179cd177ae74ec5d76824",
+        "libs/wwonline/wlib/arraylist.h": "c7a69e4b83bbd59f6c1bc3e80119d602e114c4b98c59c2e6ea1c762cacfcdc2c",
+        "app/client/html/unknown_htmlblock.h": "ef732152f8e347c35b97d561b50ac2b61ee61a23cff82c337081f718484924db"
+      },
+      "hypothesis": "Debugger-only duplicate of posttest-tail-margin. Inspect normal C2 stack allocation with read-only hardware breakpoints, retaining the exact source and flags.",
+      "counted_in_initial_record": false,
+      "result": {
+        "masked_rows": 47,
+        "raw_rows": 268,
+        "instructions": 4570,
+        "frame": [
+          "0x284",
+          false,
+          true
+        ],
+        "unwind_differences": 14,
+        "body_sha256": "0a6d88f028a8da7b076a4d181aa882ac980b834c28cf3095f3a849444c751b61",
+        "instruction_sha256": "0ee113acc41169d16ee266f8cd50ae9d7a5bd685fada338e9f0d86d45483f93b",
+        "object_sha256": "f6826cfb21139c97a0e0bb1c2cdbdf21c59f479e60cd1e6257b824a4b6037012",
+        "normalized_object_sha256": "465cfb70735cc850d6f9588f73ce421e55ba9604f991f3adc8044d4f15651531"
+      },
+      "provenance": {
+        "response_sha256": "3d9ce8aa6ae5cecc1f5933e7ed0d7e9e7e03f44441d2ff02391ca664c9d8ca45",
+        "snapshot_manifest": "9e0e817c5a711efe7c5b1bac4822d33bd629ceedcd7287d5c16bf7576c47aa63",
+        "toolchain_manifest": "aa0293314593f1b7e648eecee661b03165779d385b67124890032d628675a959"
+      }
+    },
+    {
+      "name": "selfcolor-content",
+      "status": "compiled",
+      "inputs": {
+        "app/client/html/htmlview.cpp": "3b82d3407772ace3977213d9cfbc2b42077dc9dbda0269f98156dd16d62ab743",
+        "libs/wwonline/wlib/arraylist.h": "c7a69e4b83bbd59f6c1bc3e80119d602e114c4b98c59c2e6ea1c762cacfcdc2c",
+        "app/client/html/unknown_htmlblock.h": "ef732152f8e347c35b97d561b50ac2b61ee61a23cff82c337081f718484924db"
+      },
+      "hypothesis": "Debugger-only duplicate of child-content-getter. Inspect normal C2 stack allocation with read-only hardware breakpoints, retaining the exact source and flags.",
+      "counted_in_initial_record": false,
+      "result": {
+        "masked_rows": 354,
+        "raw_rows": 727,
+        "instructions": 4555,
+        "frame": [
+          "0x284",
+          false,
+          true
+        ],
+        "unwind_differences": 19,
+        "body_sha256": "b9d80a5152ea1d8fde7a998662740f7a19f75bff7e70f86612d5346a647dd655",
+        "instruction_sha256": "e9921c560fb48e4a55f0cd58feb8fbab557cd01fe07376ba5e4e40867bfa3abf",
+        "object_sha256": "8a903671c2d6a96fc15e1b9197af075511968cf55716bc4856ef7af2118546e6",
+        "normalized_object_sha256": "83c85be8a3809b39bc2fdd5031add5168d5d7bfec8d7815885dbef2b1a4a726b"
+      },
+      "provenance": {
+        "response_sha256": "3d9ce8aa6ae5cecc1f5933e7ed0d7e9e7e03f44441d2ff02391ca664c9d8ca45",
+        "snapshot_manifest": "9e0e817c5a711efe7c5b1bac4822d33bd629ceedcd7287d5c16bf7576c47aa63",
+        "toolchain_manifest": "aa0293314593f1b7e648eecee661b03165779d385b67124890032d628675a959"
+      }
+    },
+    {
+      "name": "selfcolor-right",
+      "status": "compiled",
+      "inputs": {
+        "app/client/html/htmlview.cpp": "e10e21b37412b7eff066fa4ab8c6a69ba89c66e3f5aa0a53633423bf608602ec",
+        "libs/wwonline/wlib/arraylist.h": "c7a69e4b83bbd59f6c1bc3e80119d602e114c4b98c59c2e6ea1c762cacfcdc2c",
+        "app/client/html/unknown_htmlblock.h": "ef732152f8e347c35b97d561b50ac2b61ee61a23cff82c337081f718484924db"
+      },
+      "hypothesis": "Debugger-only duplicate of end-right-scan. Inspect normal C2 stack allocation with read-only hardware breakpoints, retaining the exact source and flags.",
+      "counted_in_initial_record": false,
+      "result": {
+        "masked_rows": 192,
+        "raw_rows": 502,
+        "instructions": 4569,
+        "frame": [
+          "0x284",
+          false,
+          true
+        ],
+        "unwind_differences": 19,
+        "body_sha256": "f9904a604a1df9dab20017d196c14699b5bcda22ba57c2651b963ea4c7d06695",
+        "instruction_sha256": "e60a4ec6e31ca06860e0b96bfd24d708308cc3ccc372957d38d78708d577a7a4",
+        "object_sha256": "ccddb5d5c1fdb94511aeba125058823207b8209b5d821fee87d7150e0667b4a0",
+        "normalized_object_sha256": "b6bf8f96e6b92f95bb2823ffa7b36bf74ad049b4eb9d7f09c51bdf33abd51acb"
+      },
+      "provenance": {
+        "response_sha256": "3d9ce8aa6ae5cecc1f5933e7ed0d7e9e7e03f44441d2ff02391ca664c9d8ca45",
+        "snapshot_manifest": "9e0e817c5a711efe7c5b1bac4822d33bd629ceedcd7287d5c16bf7576c47aa63",
+        "toolchain_manifest": "aa0293314593f1b7e648eecee661b03165779d385b67124890032d628675a959"
+      }
+    }
+  ]
+}

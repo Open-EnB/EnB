@@ -1,0 +1,892 @@
+{
+  "format": "claim448-source-archive-v1",
+  "kind": "sources",
+  "records": [
+    {
+      "path": "app/client/html/htmlview.cpp",
+      "sha256": "bdc8e8edb9f5cab54f07f263584f57b54a814cbe41686e84ae383eb1b8ce708f",
+      "parent_sha256": "c16dc68df997b2ff369a29cf49e0ac12051c299d55cf0a19354d2d32387ca1c3",
+      "depth": 1,
+      "edits": [
+        {
+          "line": 410,
+          "old": "",
+          "new": "static inline void Add_Table_Item(HtmlBlockClass *block, HtmlItemStruct *item, HtmlAttributeClass &tableattrs, char *buffer)\n{\n\titem->Attributes.Add_All(tableattrs);\n\titem->Attributes.Set(\"Type\", \"Table\");\n\tblock->Add_Item(item);\n\tsprintf(buffer, \"%p\", item);\n\ttableattrs.Set(\"ElementPointer\", buffer);\n}\n"
+        },
+        {
+          "line": 411,
+          "old": "",
+          "new": "static inline void Place_Table_Item(HtmlBlockClass *block, HtmlItemStruct *item, HtmlAttributeClass &tableattrs, char *buffer)\n{\n\titem->X = block->Get_Cursor_X();\n\titem->Y = block->Get_Cursor_Y();\n\titem->Width = 0;\n\titem->Height = 0;\n\tAdd_Table_Item(block, item, tableattrs, buffer);\n}\n"
+        },
+        {
+          "line": 412,
+          "old": "",
+          "new": "static inline int Get_Content_Right(HtmlBlockClass *block)\n{\n\tint right = 0;\n\tfor (int i = 0; i < block->Items.length(); i++) {\n\t\tHtmlItemStruct *item = block->Get_Item(i);\n\t\tif (item->Width + item->X > right)\n\t\t\tright = item->Width + item->X;\n\t}\n\treturn right;\n}\n"
+        },
+        {
+          "line": 413,
+          "old": "",
+          "new": "static inline int Get_Content_Height(const HtmlBlockClass *cell)\n{\n\treturn cell->ContentHeight;\n}\n"
+        },
+        {
+          "line": 414,
+          "old": "\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n",
+          "new": "static inline bool Find_Loaded_Link(HTMLViewer *view, char *name, int count, HtmlLinkStruct **link)\n{\n    for (int i = 0; i < count; i++) {\n        view->Links.getPointer(link, i);\n        if (strcmp((*link)->Name, name) == 0)\n            return true;\n    }\n    *link = NULL;\n    return false;\n}\n"
+        },
+        {
+          "line": 506,
+          "old": "\t\t\t\tAdd_Text(block, cptr, strlen(cptr), block->Get_Width() - block->Get_HPadding(), -1);\n",
+          "new": "\t\t\t\tAdd_Text(block, cptr, strlen(cptr), block->Get_Width() - block->HPadding, -1);\n"
+        },
+        {
+          "line": 510,
+          "old": "\t\t\t\tAdd_Text(block, cptr, tagstart - cptr, block->Get_Width() - block->Get_HPadding(), -1);\n",
+          "new": "\t\t\t\tAdd_Text(block, cptr, tagstart - cptr, block->Get_Width() - block->HPadding, -1);\n"
+        },
+        {
+          "line": 627,
+          "old": "\t\t\t\t\t\t\twidth = (block->Get_Width() - block->Get_HPadding() * 2) * width / 100;\n",
+          "new": "\t\t\t\t\t\t\twidth = (block->Get_Width() - block->HPadding * 2) * width / 100;\n"
+        },
+        {
+          "line": 645,
+          "old": "\t\t\t\tint avail = block->Get_Width() - block->Get_HPadding() * 2;\n",
+          "new": "\t\t\t\tint avail = block->Get_Width() - block->HPadding * 2;\n"
+        },
+        {
+          "line": 661,
+          "old": "\t\t\t\titem->X = block->Get_Cursor_X();\n\t\t\t\titem->Y = block->Get_Cursor_Y();\n\t\t\t\titem->Width = 0;\n\t\t\t\titem->Height = 0;\n\t\t\t\titem->Attributes.Add_All(tableattrs);\n\t\t\t\titem->Attributes.Set(\"Type\", \"Table\");\n\t\t\t\tblock->Add_Item(item);\n\t\t\t\tsprintf(buffer, \"%p\", item);\n\t\t\t\ttableattrs.Set(\"ElementPointer\", buffer);\n",
+          "new": "\t\t\t\tPlace_Table_Item(block, item, tableattrs, buffer);\n\n\n\n\n\n\n\n\n"
+        },
+        {
+          "line": 673,
+          "old": "\t\t\t\t\tint inset = spacing / 2 + border;\n\t\t\t\t\tblock->Advance_Y(inset, true);\n\t\t\t\t\tblock->Advance_X(inset, true);\n\t\t\t\t\tblock->LineStartX += inset;\n",
+          "new": "\t\t\t\t\tint half = spacing / 2;\n\t\t\t\t\tblock->Advance_Y(half + border, true);\n\t\t\t\t\tblock->Advance_X(half + border, true);\n\t\t\t\t\tblock->LineStartX += half + border;\n"
+        },
+        {
+          "line": 828,
+          "old": "\t\t\t\tint half = spacing / 2;\n\t\t\t\tcell->AbsX = block->Get_Cursor_X() + border + half;\n\t\t\t\tcell->AbsY = border + half + block->Get_Cursor_Y();\n",
+          "new": "\t\t\t\tint inset = border + spacing / 2;\n\t\t\t\tcell->AbsX = block->Get_Cursor_X() + inset;\n\t\t\t\tcell->AbsY = inset + block->Get_Cursor_Y();\n"
+        },
+        {
+          "line": 834,
+          "old": "\t\t\t\tcell->Height = cell->ContentHeight;\n",
+          "new": "\t\t\t\tcell->Height = Get_Content_Height(cell);\n"
+        },
+        {
+          "line": 836,
+          "old": "\t\t\t\titem->X = half + block->Get_Cursor_X();\n\t\t\t\titem->Y = half + block->Get_Cursor_Y();\n",
+          "new": "\t\t\t\titem->X = spacing / 2 + block->Get_Cursor_X();\n\t\t\t\titem->Y = spacing / 2 + block->Get_Cursor_Y();\n"
+        },
+        {
+          "line": 901,
+          "old": "\t\t\t\t\t\tImages.add(image, Images.length());\n",
+          "new": "\t\t\t\t\t\tImages.addTail(image);\n"
+        },
+        {
+          "line": 903,
+          "old": "\t\t\t\t\t\tHtmlLinkStruct *data;\n\t\t\t\t\t\tif (Find_Link(value.get(), &data)) {\n",
+          "new": "\t\t\t\t\t\tHtmlLinkStruct *data; char *backgroundName = value.get(); int backgroundCount = Links.length();\n\t\t\t\t\t\tif (Find_Loaded_Link(this, backgroundName, backgroundCount, &data)) {\n"
+        },
+        {
+          "line": 934,
+          "old": "\t\t\t\titem->Width = block->Get_Width() - block->Get_HPadding() - item->X;\n",
+          "new": "\t\t\t\titem->Width = block->Get_Width() - block->HPadding - item->X;\n"
+        },
+        {
+          "line": 943,
+          "old": "\t\t\t\tif (block->Get_Line_Start_X() == block->Get_HPadding() + 32)\n",
+          "new": "\t\t\t\tif (block->Get_Line_Start_X() == block->HPadding + 32)\n"
+        },
+        {
+          "line": 946,
+          "old": "\t\t\t\tif (block->Get_Line_Start_X() >= block->Get_HPadding() + 32) {\n",
+          "new": "\t\t\t\tif (block->Get_Line_Start_X() >= block->HPadding + 32) {\n"
+        },
+        {
+          "line": 948,
+          "old": "\t\t\t\t\tif (block->Get_Cursor_X() >= block->Get_HPadding() + 32)\n",
+          "new": "\t\t\t\t\tif (block->Get_Cursor_X() >= block->HPadding + 32)\n"
+        },
+        {
+          "line": 952,
+          "old": "\t\t\t\tif (block->Get_Line_Start_X() == block->Get_HPadding())\n",
+          "new": "\t\t\t\tif (block->Get_Line_Start_X() == block->HPadding)\n"
+        },
+        {
+          "line": 963,
+          "old": "\t\t\t\tblock->Items.add(item, block->Items.length());\n",
+          "new": "\t\t\t\tblock->Items.addTail(item);\n"
+        },
+        {
+          "line": 971,
+          "old": "\t\t\t\t\t\tif (!Find_Image(value.get(), &image)) {\n",
+          "new": "\t\t\t\t\t\tchar *filename = value.get(); if (!Find_Image(filename, &image)) {\n"
+        },
+        {
+          "line": 975,
+          "old": "\t\t\t\t\t\t\tHtmlLinkStruct *data;\n\t\t\t\t\t\t\tif (Find_Link(value.get(), &data)) {\n\t\t\t\t\t\t\t\tif (data->Data.length() > 0) {\n",
+          "new": "\t\t\t\t\t\t\tfilename = value.get();\n\t\t\t\t\t\t\tint count = Links.length();\n\t\t\t\t\t\t\tif (count > 0) {\n\t\t\t\t\t\t\t\tint i = 0;\n\t\t\t\t\t\t\t\tdo {\n\t\t\t\t\t\t\t\t\tHtmlLinkStruct *data;\n\t\t\t\t\t\t\t\t\tLinks.getPointer(&data, i); ++i;\n\t\t\t\t\t\t\t\t\tif (strcmp(data->Name, filename) == 0) {\n\t\t\t\t\t\t\t\t\t\tif (data->Data.length() > 0) {\n"
+        },
+        {
+          "line": 982,
+          "old": "",
+          "new": "\t\t\t\t\t\t\t\t\t\tbreak;\n\t\t\t\t\t\t\t\t\t}\n\t\t\t\t\t\t\t\t} while (i < count);\n"
+        },
+        {
+          "line": 984,
+          "old": "\n\n\n\n\n\n\n\n\n",
+          "new": ""
+        },
+        {
+          "line": 1032,
+          "old": "\tint right = 0;\n\tfor (i = 0; i < block->Items.length(); i++) {\n\t\tHtmlItemStruct *item = block->Get_Item(i);\n\t\tif (item->Width + item->X > right)\n\t\t\tright = item->Width + item->X;\n\t}\n\tblock->ContentHeight = block->VPadding + 2 + bottom;\n\tblock->ContentWidth = block->Get_HPadding() + right;\n",
+          "new": "\tint right = Get_Content_Right(block);\n\n\n\n\n\n\tbottom += block->VPadding + 2; block->ContentHeight = bottom;\n\tright += block->Get_HPadding(); block->ContentWidth = right;\n"
+        }
+      ]
+    },
+    {
+      "path": "app/client/html/htmlview.cpp",
+      "sha256": "b2a69fc80f7e040b4855b35da4b031752ac291056af2cac40d1286dd0d1be81a",
+      "parent_sha256": "bdc8e8edb9f5cab54f07f263584f57b54a814cbe41686e84ae383eb1b8ce708f",
+      "depth": 2,
+      "edits": [
+        {
+          "line": 520,
+          "old": "\t\t\tint fontheight = block->Get_Font_Height(NULL);\n",
+          "new": "\t\t\tint fontheight = block->Get_Font_Height(NULL); int resourceCount;\n"
+        },
+        {
+          "line": 903,
+          "old": "\t\t\t\t\t\tHtmlLinkStruct *data; char *backgroundName = value.get(); int backgroundCount = Links.length();\n\t\t\t\t\t\tif (Find_Loaded_Link(this, backgroundName, backgroundCount, &data)) {\n",
+          "new": "\t\t\t\t\t\tHtmlLinkStruct *data; char *backgroundName = value.get(); resourceCount = Links.length();\n\t\t\t\t\t\tif (Find_Loaded_Link(this, backgroundName, resourceCount, &data)) {\n"
+        },
+        {
+          "line": 976,
+          "old": "\t\t\t\t\t\t\tint count = Links.length();\n\t\t\t\t\t\t\tif (count > 0) {\n",
+          "new": "\t\t\t\t\t\t\tresourceCount = Links.length();\n\t\t\t\t\t\t\tif (resourceCount > 0) {\n"
+        },
+        {
+          "line": 990,
+          "old": "\t\t\t\t\t\t\t\t} while (i < count);\n",
+          "new": "\t\t\t\t\t\t\t\t} while (i < resourceCount);\n"
+        }
+      ]
+    },
+    {
+      "path": "app/client/html/htmlview.cpp",
+      "sha256": "9ae3fcdd83c17afca140f32fb01c2ba55c214130bfe125d0e1b1ca4a803a90eb",
+      "parent_sha256": "b2a69fc80f7e040b4855b35da4b031752ac291056af2cac40d1286dd0d1be81a",
+      "depth": 3,
+      "edits": [
+        {
+          "line": 409,
+          "old": "\n",
+          "new": ""
+        },
+        {
+          "line": 444,
+          "old": "static inline bool Find_Loaded_Link(HTMLViewer *view, char *name, int count, HtmlLinkStruct **link)\n",
+          "new": "static inline HtmlImageClass *Register_Inline_Image(ArrayList<HtmlImageClass *> &images, HtmlImageClass *created)\n"
+        },
+        {
+          "line": 446,
+          "old": "    for (int i = 0; i < count; i++) {\n        view->Links.getPointer(link, i);\n        if (strcmp((*link)->Name, name) == 0)\n            return true;\n    }\n    *link = NULL;\n    return false;\n",
+          "new": "\timages.addTail(created);\n\treturn created;\n}\n\nstatic inline void Ensure_Column_Width(ArrayList<int> &widths, int column, int &colwidth)\n{\n    if (column < 0 || column >= widths.length())\n        widths.add(colwidth, column);\n"
+        },
+        {
+          "line": 506,
+          "old": "\t\t\t\tAdd_Text(block, cptr, strlen(cptr), block->Get_Width() - block->HPadding, -1);\n",
+          "new": "\t\t\t\tAdd_Text(block, cptr, strlen(cptr), block->Get_Width() - block->Get_HPadding(), -1);\n"
+        },
+        {
+          "line": 510,
+          "old": "\t\t\t\tAdd_Text(block, cptr, tagstart - cptr, block->Get_Width() - block->HPadding, -1);\n",
+          "new": "\t\t\t\tAdd_Text(block, cptr, tagstart - cptr, block->Get_Width() - block->Get_HPadding(), -1);\n"
+        },
+        {
+          "line": 520,
+          "old": "\t\t\tint fontheight = block->Get_Font_Height(NULL); int resourceCount;\n",
+          "new": "\t\t\tint fontheight = block->Get_Font_Height(NULL);\n"
+        },
+        {
+          "line": 627,
+          "old": "\t\t\t\t\t\t\twidth = (block->Get_Width() - block->HPadding * 2) * width / 100;\n",
+          "new": "\t\t\t\t\t\t\twidth = (block->Get_Width() - block->Get_HPadding() * 2) * width / 100;\n"
+        },
+        {
+          "line": 645,
+          "old": "\t\t\t\tint avail = block->Get_Width() - block->HPadding * 2;\n",
+          "new": "\t\t\t\tint avail = block->Get_Width() - block->Get_HPadding() * 2;\n"
+        },
+        {
+          "line": 673,
+          "old": "\t\t\t\t\tint half = spacing / 2;\n\t\t\t\t\tblock->Advance_Y(half + border, true);\n\t\t\t\t\tblock->Advance_X(half + border, true);\n\t\t\t\t\tblock->LineStartX += half + border;\n",
+          "new": "\t\t\t\t\tint inset = spacing / 2 + border;\n\t\t\t\t\tblock->Advance_Y(inset, true);\n\t\t\t\t\tblock->Advance_X(inset, true);\n\t\t\t\t\tblock->LineStartX += inset;\n"
+        },
+        {
+          "line": 816,
+          "old": "\t\t\t\t\tif (column + i < 0 || column + i >= colwidths.length())\n\t\t\t\t\t\tcolwidths.add(colwidth, column + i);\n",
+          "new": "\t\t\t\t\tEnsure_Column_Width(colwidths, column + i, colwidth);\n\n"
+        },
+        {
+          "line": 903,
+          "old": "\t\t\t\t\t\tHtmlLinkStruct *data; char *backgroundName = value.get(); resourceCount = Links.length();\n\t\t\t\t\t\tif (Find_Loaded_Link(this, backgroundName, resourceCount, &data)) {\n",
+          "new": "\t\t\t\t\t\tHtmlLinkStruct *data;\n\t\t\t\t\t\tif (Find_Link(value.get(), &data)) {\n"
+        },
+        {
+          "line": 963,
+          "old": "\t\t\t\tblock->Items.addTail(item);\n",
+          "new": "\t\t\t\tint pos = block->Items.length(); block->Items.add(item, pos);\n"
+        },
+        {
+          "line": 971,
+          "old": "\t\t\t\t\t\tchar *filename = value.get(); if (!Find_Image(filename, &image)) {\n\t\t\t\t\t\t\timage = new HtmlGifImageClass(value.get(), Surf->Bytes_Per_Pixel() << 3);\n\t\t\t\t\t\t\tImages.addTail(image);\n",
+          "new": "\t\t\t\t\t\tif (!Find_Image(value.get(), &image)) {\n\t\t\t\t\t\t\timage = Register_Inline_Image(Images, new HtmlGifImageClass(value.get(), Surf->Bytes_Per_Pixel() << 3));\n\n"
+        },
+        {
+          "line": 975,
+          "old": "\t\t\t\t\t\t\tfilename = value.get();\n\t\t\t\t\t\t\tresourceCount = Links.length();\n\t\t\t\t\t\t\tif (resourceCount > 0) {\n\t\t\t\t\t\t\t\tint i = 0;\n\t\t\t\t\t\t\t\tdo {\n\t\t\t\t\t\t\t\t\tHtmlLinkStruct *data;\n\t\t\t\t\t\t\t\t\tLinks.getPointer(&data, i); ++i;\n\t\t\t\t\t\t\t\t\tif (strcmp(data->Name, filename) == 0) {\n\t\t\t\t\t\t\t\t\t\tif (data->Data.length() > 0) {\n",
+          "new": "\t\t\t\t\t\t\tHtmlLinkStruct *data;\n\t\t\t\t\t\t\tif (Find_Link(value.get(), &data)) {\n\t\t\t\t\t\t\t\tif (data->Data.length() > 0) {\n"
+        },
+        {
+          "line": 988,
+          "old": "\t\t\t\t\t\t\t\t\t\tbreak;\n\t\t\t\t\t\t\t\t\t}\n\t\t\t\t\t\t\t\t} while (i < resourceCount);\n",
+          "new": ""
+        },
+        {
+          "line": 993,
+          "old": "",
+          "new": "\n\n\n\n\n\n\n\n\n"
+        },
+        {
+          "line": 1038,
+          "old": "\tbottom += block->VPadding + 2; block->ContentHeight = bottom;\n\tright += block->Get_HPadding(); block->ContentWidth = right;\n",
+          "new": "\tblock->ContentHeight = block->VPadding + 2 + bottom;\n\tblock->ContentWidth = block->HPadding + right;\n"
+        }
+      ]
+    },
+    {
+      "path": "app/client/html/htmlview.cpp",
+      "sha256": "a8cc6ae03c7f52612458044ce359cd522a6c0cb85a630792fca9cb9b66e9eadd",
+      "parent_sha256": "9ae3fcdd83c17afca140f32fb01c2ba55c214130bfe125d0e1b1ca4a803a90eb",
+      "depth": 4,
+      "edits": [
+        {
+          "line": 443,
+          "old": "static inline HtmlImageClass *Register_Inline_Image(ArrayList<HtmlImageClass *> &images, HtmlImageClass *created)\n",
+          "new": "static inline SIZE Get_Image_Size(HtmlImageClass *image)\n"
+        },
+        {
+          "line": 445,
+          "old": "\timages.addTail(created);\n\treturn created;\n}\n\nstatic inline void Ensure_Column_Width(ArrayList<int> &widths, int column, int &colwidth)\n{\n    if (column < 0 || column >= widths.length())\n        widths.add(colwidth, column);\n",
+          "new": "    SIZE size;\n    size.cx = 32;\n    size.cy = 32;\n    if (image->Get_Surface() != NULL) {\n        size.cx = image->Get_Surface()->Get_Width();\n        size.cy = image->Get_Surface()->Get_Height();\n    }\n    return size;\n"
+        },
+        {
+          "line": 506,
+          "old": "\t\t\t\tAdd_Text(block, cptr, strlen(cptr), block->Get_Width() - block->Get_HPadding(), -1);\n",
+          "new": "\t\t\t\tAdd_Text(block, cptr, strlen(cptr), block->Get_Width() - block->HPadding, -1);\n"
+        },
+        {
+          "line": 510,
+          "old": "\t\t\t\tAdd_Text(block, cptr, tagstart - cptr, block->Get_Width() - block->Get_HPadding(), -1);\n",
+          "new": "\t\t\t\tAdd_Text(block, cptr, tagstart - cptr, block->Get_Width() - block->HPadding, -1);\n"
+        },
+        {
+          "line": 627,
+          "old": "\t\t\t\t\t\t\twidth = (block->Get_Width() - block->Get_HPadding() * 2) * width / 100;\n",
+          "new": "\t\t\t\t\t\t\twidth = (block->Get_Width() - block->HPadding * 2) * width / 100;\n"
+        },
+        {
+          "line": 645,
+          "old": "\t\t\t\tint avail = block->Get_Width() - block->Get_HPadding() * 2;\n",
+          "new": "\t\t\t\tint avail = block->Get_Width() - block->HPadding * 2;\n"
+        },
+        {
+          "line": 673,
+          "old": "\t\t\t\t\tint inset = spacing / 2 + border;\n\t\t\t\t\tblock->Advance_Y(inset, true);\n\t\t\t\t\tblock->Advance_X(inset, true);\n\t\t\t\t\tblock->LineStartX += inset;\n",
+          "new": "\t\t\t\t\tint half = spacing / 2;\n\t\t\t\t\tblock->Advance_Y(half + border, true);\n\t\t\t\t\tblock->Advance_X(half + border, true);\n\t\t\t\t\tblock->LineStartX += half + border;\n"
+        },
+        {
+          "line": 816,
+          "old": "\t\t\t\t\tEnsure_Column_Width(colwidths, column + i, colwidth);\n\n",
+          "new": "\t\t\t\t\tif (column + i < 0 || column + i >= colwidths.length())\n\t\t\t\t\t\tcolwidths.add(colwidth, column + i);\n"
+        },
+        {
+          "line": 963,
+          "old": "\t\t\t\tint pos = block->Items.length(); block->Items.add(item, pos);\n",
+          "new": "\t\t\t\tblock->Items.addTail(item);\n"
+        },
+        {
+          "line": 970,
+          "old": "\t\t\t\t\t\tHtmlImageClass *image;\n\t\t\t\t\t\tif (!Find_Image(value.get(), &image)) {\n\t\t\t\t\t\t\timage = Register_Inline_Image(Images, new HtmlGifImageClass(value.get(), Surf->Bytes_Per_Pixel() << 3));\n\n",
+          "new": "\t\t\t\t\t\tHtmlImageClass *cached, *created; bool found = Find_Image(value.get(), &cached);\n\t\t\t\t\t\tif (!found) {\n\t\t\t\t\t\t\tcreated = new HtmlGifImageClass(value.get(), Surf->Bytes_Per_Pixel() << 3);\n\t\t\t\t\t\t\tImages.addTail(created);\n"
+        },
+        {
+          "line": 975,
+          "old": "\t\t\t\t\t\t\tHtmlLinkStruct *data;\n\t\t\t\t\t\t\tif (Find_Link(value.get(), &data)) {\n\t\t\t\t\t\t\t\tif (data->Data.length() > 0) {\n",
+          "new": "\t\t\t\t\t\t\tchar *filename = value.get();\n\t\t\t\t\t\t\tint count = Links.length();\n\t\t\t\t\t\t\tif (count > 0) {\n\t\t\t\t\t\t\t\tint i = 0;\n\t\t\t\t\t\t\t\tdo {\n\t\t\t\t\t\t\t\t\tHtmlLinkStruct *data;\n\t\t\t\t\t\t\t\t\tLinks.getPointer(&data, i);\n\t\t\t\t\t\t\t\t\tif (strcmp(data->Name, filename) == 0) {\n\t\t\t\t\t\t\t\t\t\tif (data->Data.length() > 0) {\n"
+        },
+        {
+          "line": 980,
+          "old": "\t\t\t\t\t\t\t\t\timage->Set_Data(bytes, data->Data.length());\n",
+          "new": "\t\t\t\t\t\t\t\t\tcreated->Set_Data(bytes, data->Data.length());\n"
+        },
+        {
+          "line": 982,
+          "old": "",
+          "new": "\t\t\t\t\t\t\t\t\t\tbreak;\n\t\t\t\t\t\t\t\t\t}\n\t\t\t\t\t\t\t\t} while (++i < count);\n"
+        },
+        {
+          "line": 987,
+          "old": "",
+          "new": "\t\t\t\t\t\tHtmlItemStruct *item = new HtmlItemStruct;\n\t\t\t\t\t\t\n\n\t\t\t\t\t\titem->X = block->Get_Cursor_X();\n\t\t\t\t\t\titem->Y = block->Get_Cursor_Y();\n\t\t\t\t\t\tSIZE size = found ? Get_Image_Size(cached) : Get_Image_Size(created);\n"
+        },
+        {
+          "line": 990,
+          "old": "\n\n\n\n\n\n\t\t\t\t\t\tHtmlItemStruct *item = new HtmlItemStruct;\n\t\t\t\t\t\tint width = 32;\n\t\t\t\t\t\tint height = 32;\n\t\t\t\t\t\titem->X = block->Get_Cursor_X();\n\t\t\t\t\t\titem->Y = block->Get_Cursor_Y();\n\t\t\t\t\t\tif (image->Get_Surface() != NULL) {\n\t\t\t\t\t\t\twidth = image->Get_Surface()->Get_Width();\n\t\t\t\t\t\t\theight = image->Get_Surface()->Get_Height();\n\t\t\t\t\t\t}\n\t\t\t\t\t\titem->Height = height;\n\t\t\t\t\t\titem->Width = width;\n",
+          "new": "\t\t\t\t\t\titem->Height = size.cy;\n\t\t\t\t\t\titem->Width = size.cx;\n"
+        },
+        {
+          "line": 1011,
+          "old": "\t\t\t\t\t\tblock->Advance_X(width, true);\n",
+          "new": "\t\t\t\t\t\tblock->Advance_X(size.cx, true);\n"
+        },
+        {
+          "line": 1038,
+          "old": "\tblock->ContentHeight = block->VPadding + 2 + bottom;\n\tblock->ContentWidth = block->HPadding + right;\n",
+          "new": "\tbottom += block->VPadding + 2; block->ContentHeight = bottom;\n\tright += block->Get_HPadding(); block->ContentWidth = right;\n"
+        }
+      ]
+    },
+    {
+      "path": "app/client/html/htmlview.cpp",
+      "sha256": "117946d4543bd004b592d1ba946607ec0e8dca21034c0fcb4eaa6e2cdd757e27",
+      "parent_sha256": "a8cc6ae03c7f52612458044ce359cd522a6c0cb85a630792fca9cb9b66e9eadd",
+      "depth": 5,
+      "edits": [
+        {
+          "line": 970,
+          "old": "\t\t\t\t\t\tHtmlImageClass *cached, *created; bool found = Find_Image(value.get(), &cached);\n\t\t\t\t\t\tif (!found) {\n\t\t\t\t\t\t\tcreated = new HtmlGifImageClass(value.get(), Surf->Bytes_Per_Pixel() << 3);\n\t\t\t\t\t\t\tImages.addTail(created);\n",
+          "new": "\t\t\t\t\t\tHtmlImageClass *image;\n\t\t\t\t\t\tif (!Find_Image(value.get(), &image)) {\n\t\t\t\t\t\t\timage = new HtmlGifImageClass(value.get(), Surf->Bytes_Per_Pixel() << 3);\n\t\t\t\t\t\t\tImages.addTail(image);\n"
+        },
+        {
+          "line": 986,
+          "old": "\t\t\t\t\t\t\t\t\tcreated->Set_Data(bytes, data->Data.length());\n",
+          "new": "\t\t\t\t\t\t\t\t\timage->Set_Data(bytes, data->Data.length());\n"
+        },
+        {
+          "line": 1001,
+          "old": "\t\t\t\t\t\tSIZE size = found ? Get_Image_Size(cached) : Get_Image_Size(created);\n",
+          "new": "\t\t\t\t\t\tSIZE size = Get_Image_Size(image);\n"
+        }
+      ]
+    },
+    {
+      "path": "app/client/html/htmlview.cpp",
+      "sha256": "628265662094d0e5959d7d5a905e8b99e87e3fcee57bd5b55a563cab00bb97a4",
+      "parent_sha256": "c16dc68df997b2ff369a29cf49e0ac12051c299d55cf0a19354d2d32387ca1c3",
+      "depth": 1,
+      "edits": [
+        {
+          "line": 408,
+          "old": "",
+          "new": "static inline void Add_Table_Item(HtmlBlockClass *block, HtmlItemStruct *item, HtmlAttributeClass &tableattrs, char *buffer)\n{\n\titem->Attributes.Add_All(tableattrs);\n\titem->Attributes.Set(\"Type\", \"Table\");\n\tblock->Add_Item(item);\n\tsprintf(buffer, \"%p\", item);\n\ttableattrs.Set(\"ElementPointer\", buffer);\n}\n"
+        },
+        {
+          "line": 409,
+          "old": "",
+          "new": "static inline void Place_Table_Item(HtmlBlockClass *block, HtmlItemStruct *item, HtmlAttributeClass &tableattrs, char *buffer)\n{\n\titem->X = block->Get_Cursor_X();\n\titem->Y = block->Get_Cursor_Y();\n\titem->Width = 0;\n\titem->Height = 0;\n\tAdd_Table_Item(block, item, tableattrs, buffer);\n}\n"
+        },
+        {
+          "line": 410,
+          "old": "",
+          "new": "static inline HtmlImageClass *Register_Inline_Image(ArrayList<HtmlImageClass *> &images, HtmlImageClass *created)\n{\n\timages.addTail(created);\n\treturn created;\n}\n"
+        },
+        {
+          "line": 411,
+          "old": "",
+          "new": "static inline int Get_Content_Right(HtmlBlockClass *block)\n{\n\tint right = 0;\n\tfor (int i = 0; i < block->Items.length(); i++) {\n\t\tHtmlItemStruct *item = block->Get_Item(i);\n\t\tif (item->Width + item->X > right)\n\t\t\tright = item->Width + item->X;\n\t}\n\treturn right;\n}\n"
+        },
+        {
+          "line": 412,
+          "old": "\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n",
+          "new": "static inline void Size_Row_Cells(ArrayList<HtmlBlockClass *> &rowcells, int height, int border)\n{\n\tHtmlBlockClass *cell;\n\tfor (int i = 0; i < rowcells.length(); i++) {\n\t\trowcells.get(cell, i);\n\t\tcell->Height = height;\n\t\tHtmlItemStruct *item = NULL;\n\t\tsscanf(cell->Get_Style(\"ElementPointer\"), \"%p\", &item);\n\t\titem->Height = height + border * 2;\n\t}\n}\n"
+        },
+        {
+          "line": 661,
+          "old": "\t\t\t\titem->X = block->Get_Cursor_X();\n\t\t\t\titem->Y = block->Get_Cursor_Y();\n\t\t\t\titem->Width = 0;\n\t\t\t\titem->Height = 0;\n\t\t\t\titem->Attributes.Add_All(tableattrs);\n\t\t\t\titem->Attributes.Set(\"Type\", \"Table\");\n\t\t\t\tblock->Add_Item(item);\n\t\t\t\tsprintf(buffer, \"%p\", item);\n\t\t\t\ttableattrs.Set(\"ElementPointer\", buffer);\n",
+          "new": "\t\t\t\tPlace_Table_Item(block, item, tableattrs, buffer);\n\n\n\n\n\n\n\n\n"
+        },
+        {
+          "line": 745,
+          "old": "\t\t\t\tfor (i = 0; i < rowcells.length(); i++) {\n\t\t\t\t\trowcells.get(cell, i);\n\t\t\t\t\tcell->Height = height;\n\t\t\t\t\tHtmlItemStruct *item = NULL;\n\t\t\t\t\tsscanf(cell->Get_Style(\"ElementPointer\"), \"%p\", &item);\n\t\t\t\t\titem->Height = height + border * 2;\n\t\t\t\t}\n",
+          "new": "\t\t\t\tSize_Row_Cells(rowcells, height, border);\n\n\n\n\n\n\n"
+        },
+        {
+          "line": 901,
+          "old": "\t\t\t\t\t\tImages.add(image, Images.length());\n",
+          "new": "\t\t\t\t\t\tImages.addTail(image);\n"
+        },
+        {
+          "line": 934,
+          "old": "\t\t\t\titem->Width = block->Get_Width() - block->Get_HPadding() - item->X;\n",
+          "new": "\t\t\t\titem->Width = block->Get_Width() - block->HPadding - item->X;\n"
+        },
+        {
+          "line": 943,
+          "old": "\t\t\t\tif (block->Get_Line_Start_X() == block->Get_HPadding() + 32)\n",
+          "new": "\t\t\t\tif (block->Get_Line_Start_X() == block->HPadding + 32)\n"
+        },
+        {
+          "line": 946,
+          "old": "\t\t\t\tif (block->Get_Line_Start_X() >= block->Get_HPadding() + 32) {\n",
+          "new": "\t\t\t\tif (block->Get_Line_Start_X() >= block->HPadding + 32) {\n"
+        },
+        {
+          "line": 948,
+          "old": "\t\t\t\t\tif (block->Get_Cursor_X() >= block->Get_HPadding() + 32)\n",
+          "new": "\t\t\t\t\tif (block->Get_Cursor_X() >= block->HPadding + 32)\n"
+        },
+        {
+          "line": 952,
+          "old": "\t\t\t\tif (block->Get_Line_Start_X() == block->Get_HPadding())\n",
+          "new": "\t\t\t\tif (block->Get_Line_Start_X() == block->HPadding)\n"
+        },
+        {
+          "line": 963,
+          "old": "\t\t\t\tblock->Items.add(item, block->Items.length());\n",
+          "new": "\t\t\t\tint pos = block->Items.length(); block->Items.add(item, pos);\n"
+        },
+        {
+          "line": 972,
+          "old": "\t\t\t\t\t\t\timage = new HtmlGifImageClass(value.get(), Surf->Bytes_Per_Pixel() << 3);\n\t\t\t\t\t\t\tImages.addTail(image);\n",
+          "new": "\t\t\t\t\t\t\timage = Register_Inline_Image(Images, new HtmlGifImageClass(value.get(), Surf->Bytes_Per_Pixel() << 3));\n\n"
+        },
+        {
+          "line": 1032,
+          "old": "\tint right = 0;\n\tfor (i = 0; i < block->Items.length(); i++) {\n\t\tHtmlItemStruct *item = block->Get_Item(i);\n\t\tif (item->Width + item->X > right)\n\t\t\tright = item->Width + item->X;\n\t}\n",
+          "new": "\tint right = Get_Content_Right(block);\n\n\n\n\n\n"
+        },
+        {
+          "line": 1039,
+          "old": "\tblock->ContentWidth = block->Get_HPadding() + right;\n",
+          "new": "\tblock->ContentWidth = block->HPadding + right;\n"
+        }
+      ]
+    },
+    {
+      "path": "app/client/html/htmlview.cpp",
+      "sha256": "c4cc15c8b2165fc050146b4d8b16a6ca60d29a095aacc2c65a3641f2ab7bebb5",
+      "parent_sha256": "628265662094d0e5959d7d5a905e8b99e87e3fcee57bd5b55a563cab00bb97a4",
+      "depth": 2,
+      "edits": [
+        {
+          "line": 426,
+          "old": "static inline HtmlImageClass *Register_Inline_Image(ArrayList<HtmlImageClass *> &images, HtmlImageClass *created)\n{\n\timages.addTail(created);\n\treturn created;\n}\n\n",
+          "new": ""
+        },
+        {
+          "line": 443,
+          "old": "static inline void Size_Row_Cells(ArrayList<HtmlBlockClass *> &rowcells, int height, int border)\n",
+          "new": "static inline int Get_Content_Height(const HtmlBlockClass *cell)\n"
+        },
+        {
+          "line": 445,
+          "old": "\tHtmlBlockClass *cell;\n\tfor (int i = 0; i < rowcells.length(); i++) {\n\t\trowcells.get(cell, i);\n\t\tcell->Height = height;\n\t\tHtmlItemStruct *item = NULL;\n\t\tsscanf(cell->Get_Style(\"ElementPointer\"), \"%p\", &item);\n\t\titem->Height = height + border * 2;\n\t}\n",
+          "new": "\treturn cell->ContentHeight;\n}\n\nstatic inline bool Open_Image_Resource(HtmlLoaderClass *&loader, const ArrayList<HtmlLinkStruct> &links, Wstring &url, HtmlLinkStruct **result)\n{\n    loader->Open(url.get());\n    char *name = url.get();\n    for (int i = 0; i < links.length(); i++) {\n        links.getPointer(result, i);\n        if (strcmp((*result)->Name, name) == 0)\n            return true;\n    }\n    *result = NULL;\n    return false;\n"
+        },
+        {
+          "line": 673,
+          "old": "\t\t\t\t\tint inset = spacing / 2 + border;\n\t\t\t\t\tblock->Advance_Y(inset, true);\n\t\t\t\t\tblock->Advance_X(inset, true);\n\t\t\t\t\tblock->LineStartX += inset;\n",
+          "new": "\t\t\t\t\tint half = spacing / 2;\n\t\t\t\t\tblock->Advance_Y(half + border, true);\n\t\t\t\t\tblock->Advance_X(half + border, true);\n\t\t\t\t\tblock->LineStartX += half + border;\n"
+        },
+        {
+          "line": 745,
+          "old": "\t\t\t\tSize_Row_Cells(rowcells, height, border);\n\n\n\n\n\n\n",
+          "new": "\t\t\t\tfor (i = 0; i < rowcells.length(); i++) {\n\t\t\t\t\trowcells.get(cell, i);\n\t\t\t\t\tcell->Height = height;\n\t\t\t\t\tHtmlItemStruct *item = NULL;\n\t\t\t\t\tsscanf(cell->Get_Style(\"ElementPointer\"), \"%p\", &item);\n\t\t\t\t\titem->Height = height + border * 2;\n\t\t\t\t}\n"
+        },
+        {
+          "line": 828,
+          "old": "\t\t\t\tint half = spacing / 2;\n\t\t\t\tcell->AbsX = block->Get_Cursor_X() + border + half;\n\t\t\t\tcell->AbsY = border + half + block->Get_Cursor_Y();\n",
+          "new": "\t\t\t\tint inset = border + spacing / 2;\n\t\t\t\tcell->AbsX = block->Get_Cursor_X() + inset;\n\t\t\t\tcell->AbsY = inset + block->Get_Cursor_Y();\n"
+        },
+        {
+          "line": 834,
+          "old": "\t\t\t\tcell->Height = cell->ContentHeight;\n",
+          "new": "\t\t\t\tcell->Height = Get_Content_Height(cell);\n"
+        },
+        {
+          "line": 836,
+          "old": "\t\t\t\titem->X = half + block->Get_Cursor_X();\n\t\t\t\titem->Y = half + block->Get_Cursor_Y();\n",
+          "new": "\t\t\t\titem->X = spacing / 2 + block->Get_Cursor_X();\n\t\t\t\titem->Y = spacing / 2 + block->Get_Cursor_Y();\n"
+        },
+        {
+          "line": 902,
+          "old": "\t\t\t\t\t\tLoader->Open(value.get());\n",
+          "new": ""
+        },
+        {
+          "line": 904,
+          "old": "\t\t\t\t\t\tif (Find_Link(value.get(), &data)) {\n",
+          "new": "\t\t\t\t\t\tif (Open_Image_Resource(Loader, Links, value, &data)) {\n\n"
+        },
+        {
+          "line": 963,
+          "old": "\t\t\t\tint pos = block->Items.length(); block->Items.add(item, pos);\n",
+          "new": "\t\t\t\tblock->Items.addTail(item);\n"
+        },
+        {
+          "line": 972,
+          "old": "\t\t\t\t\t\t\timage = Register_Inline_Image(Images, new HtmlGifImageClass(value.get(), Surf->Bytes_Per_Pixel() << 3));\n",
+          "new": "\t\t\t\t\t\t\timage = new HtmlGifImageClass(value.get(), Surf->Bytes_Per_Pixel() << 3);\n\t\t\t\t\t\t\tImages.addTail(image);\n\t\t\t\t\t\t\tHtmlLinkStruct *data;\n\t\t\t\t\t\t\tif (Open_Image_Resource(Loader, Links, value, &data)) {\n"
+        },
+        {
+          "line": 974,
+          "old": "\t\t\t\t\t\t\tLoader->Open(value.get());\n\t\t\t\t\t\t\tHtmlLinkStruct *data;\n\t\t\t\t\t\t\tif (Find_Link(value.get(), &data)) {\n",
+          "new": ""
+        }
+      ]
+    },
+    {
+      "path": "app/client/html/htmlview.cpp",
+      "sha256": "b3b6ea0236897ea1ce22ebeb8ccf4a402080bc3e1192131bc449697d1b89570f",
+      "parent_sha256": "c4cc15c8b2165fc050146b4d8b16a6ca60d29a095aacc2c65a3641f2ab7bebb5",
+      "depth": 3,
+      "edits": [
+        {
+          "line": 442,
+          "old": "static inline bool Open_Image_Resource(HtmlLoaderClass *&loader, const ArrayList<HtmlLinkStruct> &links, Wstring &url, HtmlLinkStruct **result)\n",
+          "new": "static inline void Add_List_Marker(HtmlBlockClass *block, int fontheight)\n"
+        },
+        {
+          "line": 444,
+          "old": "    loader->Open(url.get());\n    char *name = url.get();\n    for (int i = 0; i < links.length(); i++) {\n        links.getPointer(result, i);\n        if (strcmp((*result)->Name, name) == 0)\n            return true;\n    }\n    *result = NULL;\n    return false;\n",
+          "new": "\tblock->New_Line();\n\tblock->Advance_Y(4, false);\n\tHtmlItemStruct *item = new HtmlItemStruct;\n\titem->X = block->Get_Cursor_X() - 10;\n\titem->Y = fontheight / 2 + block->Get_Cursor_Y();\n\titem->Width = 4;\n\titem->Height = 4;\n\titem->Attributes.Set(\"Type\", \"LI\");\n\tint pos = block->Items.length(); block->Items.add(item, pos);\n"
+        },
+        {
+          "line": 673,
+          "old": "\t\t\t\t\tint half = spacing / 2;\n\t\t\t\t\tblock->Advance_Y(half + border, true);\n\t\t\t\t\tblock->Advance_X(half + border, true);\n\t\t\t\t\tblock->LineStartX += half + border;\n",
+          "new": "\t\t\t\t\tint inset = spacing / 2 + border;\n\t\t\t\t\tblock->Advance_Y(inset, true);\n\t\t\t\t\tblock->Advance_X(inset, true);\n\t\t\t\t\tblock->LineStartX += inset;\n"
+        },
+        {
+          "line": 828,
+          "old": "\t\t\t\tint inset = border + spacing / 2;\n\t\t\t\tcell->AbsX = block->Get_Cursor_X() + inset;\n\t\t\t\tcell->AbsY = inset + block->Get_Cursor_Y();\n",
+          "new": "\t\t\t\tint half = spacing / 2;\n\t\t\t\tcell->AbsX = block->Get_Cursor_X() + border + half;\n\t\t\t\tcell->AbsY = border + half + block->Get_Cursor_Y();\n"
+        },
+        {
+          "line": 836,
+          "old": "\t\t\t\titem->X = spacing / 2 + block->Get_Cursor_X();\n\t\t\t\titem->Y = spacing / 2 + block->Get_Cursor_Y();\n",
+          "new": "\t\t\t\titem->X = half + block->Get_Cursor_X();\n\t\t\t\titem->Y = half + block->Get_Cursor_Y();\n"
+        },
+        {
+          "line": 902,
+          "old": "",
+          "new": "\t\t\t\t\t\tLoader->Open(value.get());\n"
+        },
+        {
+          "line": 903,
+          "old": "\t\t\t\t\t\tif (Open_Image_Resource(Loader, Links, value, &data)) {\n\n",
+          "new": "\t\t\t\t\t\tif (Find_Link(value.get(), &data)) {\n"
+        },
+        {
+          "line": 955,
+          "old": "\t\t\t\tblock->New_Line();\n\t\t\t\tblock->Advance_Y(4, false);\n\t\t\t\tHtmlItemStruct *item = new HtmlItemStruct;\n\t\t\t\titem->X = block->Get_Cursor_X() - 10;\n\t\t\t\titem->Y = fontheight / 2 + block->Get_Cursor_Y();\n\t\t\t\titem->Width = 4;\n\t\t\t\titem->Height = 4;\n\t\t\t\titem->Attributes.Set(\"Type\", \"LI\");\n\t\t\t\tblock->Items.addTail(item);\n",
+          "new": "\t\t\t\tAdd_List_Marker(block, fontheight);\n\n\n\n\n\n\n\n\n"
+        },
+        {
+          "line": 974,
+          "old": "",
+          "new": "\t\t\t\t\t\t\tLoader->Open(value.get());\n"
+        },
+        {
+          "line": 975,
+          "old": "\t\t\t\t\t\t\tif (Open_Image_Resource(Loader, Links, value, &data)) {\n\n",
+          "new": "\t\t\t\t\t\t\tif (Find_Link(value.get(), &data)) {\n"
+        }
+      ]
+    },
+    {
+      "path": "app/client/html/htmlview.cpp",
+      "sha256": "7b0c0a78643c19fe0ae9c6247e684cdb830aece5b356245564b0cd0d4b00ebd8",
+      "parent_sha256": "b3b6ea0236897ea1ce22ebeb8ccf4a402080bc3e1192131bc449697d1b89570f",
+      "depth": 4,
+      "edits": [
+        {
+          "line": 407,
+          "old": "\n",
+          "new": ""
+        },
+        {
+          "line": 442,
+          "old": "static inline void Add_List_Marker(HtmlBlockClass *block, int fontheight)\n",
+          "new": "static inline HtmlBlockClass *Layout_Table_Cell(HTMLViewer *view, HtmlLinkStruct *link, HtmlBlockClass *block, ArrayList<HtmlBlockClass *> &rowcells, HtmlAttributeClass &attributes, int cellwidth, int border, int spacing, int childoffset, int &length)\n"
+        },
+        {
+          "line": 444,
+          "old": "\tblock->New_Line();\n\tblock->Advance_Y(4, false);\n\tHtmlItemStruct *item = new HtmlItemStruct;\n\titem->X = block->Get_Cursor_X() - 10;\n\titem->Y = fontheight / 2 + block->Get_Cursor_Y();\n\titem->Width = 4;\n\titem->Height = 4;\n\titem->Attributes.Set(\"Type\", \"LI\");\n\tint pos = block->Items.length(); block->Items.add(item, pos);\n",
+          "new": "    HtmlBlockClass *cell = new HtmlBlockClass((void *)1, cellwidth - border * 2 - spacing, 100, &attributes, NULL);\n    block->Add_Child(cell);\n    int inset = border + spacing / 2;\n    cell->AbsX = block->Get_Cursor_X() + inset;\n    cell->AbsY = inset + block->Get_Cursor_Y();\n    view->Blocks.add(cell, view->Blocks.length());\n    rowcells.add(cell, rowcells.length());\n    length = view->Parse(link, cell, childoffset);\n    cell->Height = Get_Content_Height(cell);\n    return cell;\n"
+        },
+        {
+          "line": 506,
+          "old": "\t\t\t\tAdd_Text(block, cptr, strlen(cptr), block->Get_Width() - block->Get_HPadding(), -1);\n",
+          "new": "\t\t\t\tAdd_Text(block, cptr, strlen(cptr), block->Get_Width() - block->HPadding, -1);\n"
+        },
+        {
+          "line": 510,
+          "old": "\t\t\t\tAdd_Text(block, cptr, tagstart - cptr, block->Get_Width() - block->Get_HPadding(), -1);\n",
+          "new": "\t\t\t\tAdd_Text(block, cptr, tagstart - cptr, block->Get_Width() - block->HPadding, -1);\n"
+        },
+        {
+          "line": 627,
+          "old": "\t\t\t\t\t\t\twidth = (block->Get_Width() - block->Get_HPadding() * 2) * width / 100;\n",
+          "new": "\t\t\t\t\t\t\twidth = (block->Get_Width() - block->HPadding * 2) * width / 100;\n"
+        },
+        {
+          "line": 645,
+          "old": "\t\t\t\tint avail = block->Get_Width() - block->Get_HPadding() * 2;\n",
+          "new": "\t\t\t\tint avail = block->Get_Width() - block->HPadding * 2;\n"
+        },
+        {
+          "line": 673,
+          "old": "\t\t\t\t\tint inset = spacing / 2 + border;\n\t\t\t\t\tblock->Advance_Y(inset, true);\n\t\t\t\t\tblock->Advance_X(inset, true);\n\t\t\t\t\tblock->LineStartX += inset;\n",
+          "new": "\t\t\t\t\tint half = spacing / 2;\n\t\t\t\t\tblock->Advance_Y(half + border, true);\n\t\t\t\t\tblock->Advance_X(half + border, true);\n\t\t\t\t\tblock->LineStartX += half + border;\n"
+        },
+        {
+          "line": 826,
+          "old": "\t\t\t\tHtmlBlockClass *cell = new HtmlBlockClass((void *)1, cellwidth - border * 2 - spacing, 100, &attributes, NULL);\n\t\t\t\tblock->Add_Child(cell);\n\t\t\t\tint half = spacing / 2;\n\t\t\t\tcell->AbsX = block->Get_Cursor_X() + border + half;\n\t\t\t\tcell->AbsY = border + half + block->Get_Cursor_Y();\n\t\t\t\tBlocks.addTail(cell);\n\t\t\t\trowcells.addTail(cell);\n\t\t\t\tint length = Parse(link, cell, tagend - start + offset + 1);\n\t\t\t\tcell->Height = Get_Content_Height(cell);\n",
+          "new": "\t\t\t\tint length;\n\t\t\t\tHtmlBlockClass *cell = Layout_Table_Cell(this, link, block, rowcells, attributes, cellwidth, border, spacing, tagend - start + offset + 1, length);\n\n\n\n\n\n\n\n"
+        },
+        {
+          "line": 836,
+          "old": "\t\t\t\titem->X = half + block->Get_Cursor_X();\n\t\t\t\titem->Y = half + block->Get_Cursor_Y();\n",
+          "new": "\t\t\t\titem->X = spacing / 2 + block->Get_Cursor_X();\n\t\t\t\titem->Y = spacing / 2 + block->Get_Cursor_Y();\n"
+        },
+        {
+          "line": 955,
+          "old": "\t\t\t\tAdd_List_Marker(block, fontheight);\n\n\n\n\n\n\n\n\n",
+          "new": "\t\t\t\tblock->New_Line();\n\t\t\t\tblock->Advance_Y(4, false);\n\t\t\t\tHtmlItemStruct *item = new HtmlItemStruct;\n\t\t\t\titem->X = block->Get_Cursor_X() - 10;\n\t\t\t\titem->Y = fontheight / 2 + block->Get_Cursor_Y();\n\t\t\t\titem->Width = 4;\n\t\t\t\titem->Height = 4;\n\t\t\t\titem->Attributes.Set(\"Type\", \"LI\");\n\t\t\t\tblock->Items.addTail(item);\n"
+        },
+        {
+          "line": 971,
+          "old": "\t\t\t\t\t\tif (!Find_Image(value.get(), &image)) {\n",
+          "new": "\t\t\t\t\t\tchar *filename = value.get(); if (!Find_Image(filename, &image)) {\n"
+        },
+        {
+          "line": 975,
+          "old": "\t\t\t\t\t\t\tHtmlLinkStruct *data;\n\t\t\t\t\t\t\tif (Find_Link(value.get(), &data)) {\n\t\t\t\t\t\t\t\tif (data->Data.length() > 0) {\n",
+          "new": "\t\t\t\t\t\t\tfilename = value.get();\n\t\t\t\t\t\t\tint count = Links.length();\n\t\t\t\t\t\t\tif (count > 0) {\n\t\t\t\t\t\t\t\tint i = 0;\n\t\t\t\t\t\t\t\tdo {\n\t\t\t\t\t\t\t\t\tHtmlLinkStruct *data;\n\t\t\t\t\t\t\t\t\tLinks.getPointer(&data, i); ++i;\n\t\t\t\t\t\t\t\t\tif (strcmp(data->Name, filename) != 0) continue;\n\t\t\t\t\t\t\t\t\t\tif (data->Data.length() > 0) {\n"
+        },
+        {
+          "line": 982,
+          "old": "",
+          "new": "\t\t\t\t\t\t\t\t\t\tbreak;\n\n\t\t\t\t\t\t\t\t} while (i < count);\n"
+        },
+        {
+          "line": 984,
+          "old": "\n\n\n\n\n\n\n\n\n",
+          "new": ""
+        },
+        {
+          "line": 1038,
+          "old": "\tblock->ContentHeight = block->VPadding + 2 + bottom;\n\tblock->ContentWidth = block->HPadding + right;\n",
+          "new": "\tbottom += block->VPadding + 2; block->ContentHeight = bottom;\n\tright += block->Get_HPadding(); block->ContentWidth = right;\n"
+        }
+      ]
+    },
+    {
+      "path": "app/client/html/htmlview.cpp",
+      "sha256": "db7fa8367940ab61737adce71c3007652e2e6b66c2bba3a4e28ee96dc4a26356",
+      "parent_sha256": "7b0c0a78643c19fe0ae9c6247e684cdb830aece5b356245564b0cd0d4b00ebd8",
+      "depth": 5,
+      "edits": [
+        {
+          "line": 448,
+          "old": "    view->Blocks.add(cell, view->Blocks.length());\n    rowcells.add(cell, rowcells.length());\n",
+          "new": "    view->Blocks.addTail(cell);\n    rowcells.addTail(cell);\n"
+        }
+      ]
+    },
+    {
+      "path": "app/client/html/htmlview.cpp",
+      "sha256": "ee46ad4345d35ffaa1633b47d8380fe57d7937093dbd83ad1d9486f9ce024c9a",
+      "parent_sha256": "db7fa8367940ab61737adce71c3007652e2e6b66c2bba3a4e28ee96dc4a26356",
+      "depth": 6,
+      "edits": [
+        {
+          "line": 441,
+          "old": "static inline HtmlBlockClass *Layout_Table_Cell(HTMLViewer *view, HtmlLinkStruct *link, HtmlBlockClass *block, ArrayList<HtmlBlockClass *> &rowcells, HtmlAttributeClass &attributes, int cellwidth, int border, int spacing, int childoffset, int &length)\n",
+          "new": "static inline HtmlImageClass *Register_Inline_Image(ArrayList<HtmlImageClass *> &images, HtmlImageClass *created)\n"
+        },
+        {
+          "line": 443,
+          "old": "    HtmlBlockClass *cell = new HtmlBlockClass((void *)1, cellwidth - border * 2 - spacing, 100, &attributes, NULL);\n    block->Add_Child(cell);\n    int inset = border + spacing / 2;\n    cell->AbsX = block->Get_Cursor_X() + inset;\n    cell->AbsY = inset + block->Get_Cursor_Y();\n    view->Blocks.addTail(cell);\n    rowcells.addTail(cell);\n    length = view->Parse(link, cell, childoffset);\n    cell->Height = Get_Content_Height(cell);\n    return cell;\n",
+          "new": "\timages.addTail(created);\n\treturn created;\n}\n\nstatic inline bool Resolve_Inline_Image(HTMLViewer *view, Wstring &source, HtmlImageClass *&image)\n{\n    if (view->Find_Image(source.get(), &image))\n        return false;\n    image = Register_Inline_Image(view->Images, new HtmlGifImageClass(source.get(), view->Surf->Bytes_Per_Pixel() << 3));\n    return true;\n"
+        },
+        {
+          "line": 506,
+          "old": "\t\t\t\tAdd_Text(block, cptr, strlen(cptr), block->Get_Width() - block->HPadding, -1);\n",
+          "new": "\t\t\t\tAdd_Text(block, cptr, strlen(cptr), block->Get_Width() - block->Get_HPadding(), -1);\n"
+        },
+        {
+          "line": 510,
+          "old": "\t\t\t\tAdd_Text(block, cptr, tagstart - cptr, block->Get_Width() - block->HPadding, -1);\n",
+          "new": "\t\t\t\tAdd_Text(block, cptr, tagstart - cptr, block->Get_Width() - block->Get_HPadding(), -1);\n"
+        },
+        {
+          "line": 627,
+          "old": "\t\t\t\t\t\t\twidth = (block->Get_Width() - block->HPadding * 2) * width / 100;\n",
+          "new": "\t\t\t\t\t\t\twidth = (block->Get_Width() - block->Get_HPadding() * 2) * width / 100;\n"
+        },
+        {
+          "line": 645,
+          "old": "\t\t\t\tint avail = block->Get_Width() - block->HPadding * 2;\n",
+          "new": "\t\t\t\tint avail = block->Get_Width() - block->Get_HPadding() * 2;\n"
+        },
+        {
+          "line": 673,
+          "old": "\t\t\t\t\tint half = spacing / 2;\n\t\t\t\t\tblock->Advance_Y(half + border, true);\n\t\t\t\t\tblock->Advance_X(half + border, true);\n\t\t\t\t\tblock->LineStartX += half + border;\n",
+          "new": "\t\t\t\t\tint inset = spacing / 2 + border;\n\t\t\t\t\tblock->Advance_Y(inset, true);\n\t\t\t\t\tblock->Advance_X(inset, true);\n\t\t\t\t\tblock->LineStartX += inset;\n"
+        },
+        {
+          "line": 826,
+          "old": "\t\t\t\tint length;\n\t\t\t\tHtmlBlockClass *cell = Layout_Table_Cell(this, link, block, rowcells, attributes, cellwidth, border, spacing, tagend - start + offset + 1, length);\n\n\n\n\n\n\n\n",
+          "new": "\t\t\t\tHtmlBlockClass *cell = new HtmlBlockClass((void *)1, cellwidth - border * 2 - spacing, 100, &attributes, NULL);\n\t\t\t\tblock->Add_Child(cell);\n\t\t\t\tint inset = border + spacing / 2;\n\t\t\t\tcell->AbsX = block->Get_Cursor_X() + inset;\n\t\t\t\tcell->AbsY = inset + block->Get_Cursor_Y();\n\t\t\t\tBlocks.addTail(cell);\n\t\t\t\trowcells.addTail(cell);\n\t\t\t\tint length = Parse(link, cell, tagend - start + offset + 1);\n\t\t\t\tcell->Height = Get_Content_Height(cell);\n"
+        },
+        {
+          "line": 963,
+          "old": "\t\t\t\tblock->Items.addTail(item);\n",
+          "new": "\t\t\t\tint pos = block->Items.length(); block->Items.add(item, pos);\n"
+        },
+        {
+          "line": 971,
+          "old": "\t\t\t\t\t\tchar *filename = value.get(); if (!Find_Image(filename, &image)) {\n\t\t\t\t\t\t\timage = new HtmlGifImageClass(value.get(), Surf->Bytes_Per_Pixel() << 3);\n\t\t\t\t\t\t\tImages.addTail(image);\n",
+          "new": "\t\t\t\t\t\tif (Resolve_Inline_Image(this, value, image)) {\n\n\n"
+        },
+        {
+          "line": 975,
+          "old": "\t\t\t\t\t\t\tfilename = value.get();\n\t\t\t\t\t\t\tint count = Links.length();\n\t\t\t\t\t\t\tif (count > 0) {\n\t\t\t\t\t\t\t\tint i = 0;\n\t\t\t\t\t\t\t\tdo {\n\t\t\t\t\t\t\t\t\tHtmlLinkStruct *data;\n\t\t\t\t\t\t\t\t\tLinks.getPointer(&data, i); ++i;\n\t\t\t\t\t\t\t\t\tif (strcmp(data->Name, filename) != 0) continue;\n\t\t\t\t\t\t\t\t\t\tif (data->Data.length() > 0) {\n",
+          "new": "\t\t\t\t\t\t\tHtmlLinkStruct *data;\n\t\t\t\t\t\t\tif (Find_Link(value.get(), &data)) {\n\t\t\t\t\t\t\t\tif (data->Data.length() > 0) {\n"
+        },
+        {
+          "line": 988,
+          "old": "\t\t\t\t\t\t\t\t\t\tbreak;\n\n\t\t\t\t\t\t\t\t} while (i < count);\n",
+          "new": ""
+        },
+        {
+          "line": 993,
+          "old": "",
+          "new": "\n\n\n\n\n\n\n\n\n"
+        },
+        {
+          "line": 1038,
+          "old": "\tbottom += block->VPadding + 2; block->ContentHeight = bottom;\n\tright += block->Get_HPadding(); block->ContentWidth = right;\n",
+          "new": "\tblock->ContentHeight = block->VPadding + 2 + bottom;\n\tblock->ContentWidth = block->HPadding + right;\n"
+        }
+      ]
+    },
+    {
+      "path": "app/client/html/htmlview.cpp",
+      "sha256": "42d5aaec461c7d51dcbdd021648a2e92881768d1014e7d44251edcfa57d7e83f",
+      "parent_sha256": "ee46ad4345d35ffaa1633b47d8380fe57d7937093dbd83ad1d9486f9ce024c9a",
+      "depth": 7,
+      "edits": [
+        {
+          "line": 406,
+          "old": "\n",
+          "new": ""
+        },
+        {
+          "line": 425,
+          "old": "",
+          "new": "static inline HtmlImageClass *Register_Inline_Image(ArrayList<HtmlImageClass *> &images, HtmlImageClass *created)\n{\n\timages.addTail(created);\n\treturn created;\n}\n\n"
+        },
+        {
+          "line": 436,
+          "old": "static inline int Get_Content_Height(const HtmlBlockClass *cell)\n",
+          "new": "static int Get_Value(int offset, Wstring &tag, Wstring &value);  // 0x7784D0\t// NAME 3 agree qwen+sonnet\n\nstatic inline int Read_Attribute(int pos, Wstring &tag, Wstring &key, Wstring &value)\n"
+        },
+        {
+          "line": 438,
+          "old": "\treturn cell->ContentHeight;\n",
+          "new": "\tint valuepos = tag.getToken(pos, \" =\\t\\r\\n\", key);\n\tif (valuepos == -1) return -1;\n\treturn Get_Value(valuepos, tag, value);\n"
+        },
+        {
+          "line": 441,
+          "old": "static inline HtmlImageClass *Register_Inline_Image(ArrayList<HtmlImageClass *> &images, HtmlImageClass *created)\n",
+          "new": "static inline int Get_Table_Interior_Width(HtmlBlockClass *block)\n"
+        },
+        {
+          "line": 443,
+          "old": "\timages.addTail(created);\n\treturn created;\n}\n\nstatic inline bool Resolve_Inline_Image(HTMLViewer *view, Wstring &source, HtmlImageClass *&image)\n{\n    if (view->Find_Image(source.get(), &image))\n        return false;\n    image = Register_Inline_Image(view->Images, new HtmlGifImageClass(source.get(), view->Surf->Bytes_Per_Pixel() << 3));\n    return true;\n",
+          "new": "    return block->Get_Width() - block->HPadding * 2;\n"
+        },
+        {
+          "line": 459,
+          "old": "static int Get_Value(int offset, Wstring &tag, Wstring &value);  // 0x7784D0\t// NAME 3 agree qwen+sonnet\n",
+          "new": "\n"
+        },
+        {
+          "line": 530,
+          "old": "\t\t\t\twhile (true) { if ((pos = tag.getToken(pos, \" =\\t\\r\\n\", key)) == -1) break; if ((pos = Get_Value(pos, tag, value)) == -1) break;\n",
+          "new": "\t\t\t\twhile (true) { if ((pos = Read_Attribute(pos, tag, key, value)) == -1) break;\n"
+        },
+        {
+          "line": 547,
+          "old": "\t\t\t\twhile (true) { if ((pos = tag.getToken(pos, \" =\\t\\r\\n\", key)) == -1) break; if ((pos = Get_Value(pos, tag, value)) == -1) break;\n",
+          "new": "\t\t\t\twhile (true) { if ((pos = Read_Attribute(pos, tag, key, value)) == -1) break;\n"
+        },
+        {
+          "line": 610,
+          "old": "\t\t\t\twhile (true) { if ((pos = tag.getToken(pos, \" =\\t\\r\\n\", key)) == -1) break; if ((pos = Get_Value(pos, tag, value)) == -1) break;\n",
+          "new": "\t\t\t\twhile (true) { if ((pos = Read_Attribute(pos, tag, key, value)) == -1) break;\n"
+        },
+        {
+          "line": 627,
+          "old": "\t\t\t\t\t\t\twidth = (block->Get_Width() - block->Get_HPadding() * 2) * width / 100;\n",
+          "new": "\t\t\t\t\t\t\twidth = (Get_Table_Interior_Width(block)) * width / 100;\n"
+        },
+        {
+          "line": 645,
+          "old": "\t\t\t\tint avail = block->Get_Width() - block->Get_HPadding() * 2;\n",
+          "new": "\t\t\t\tint avail = Get_Table_Interior_Width(block);\n"
+        },
+        {
+          "line": 762,
+          "old": "\t\t\t\twhile (true) { if ((pos = tag.getToken(pos, \" =\\t\\r\\n\", key)) == -1) break; if ((pos = Get_Value(pos, tag, value)) == -1) break;\n",
+          "new": "\t\t\t\twhile (true) { if ((pos = Read_Attribute(pos, tag, key, value)) == -1) break;\n"
+        },
+        {
+          "line": 828,
+          "old": "\t\t\t\tint inset = border + spacing / 2;\n\t\t\t\tcell->AbsX = block->Get_Cursor_X() + inset;\n\t\t\t\tcell->AbsY = inset + block->Get_Cursor_Y();\n",
+          "new": "\t\t\t\tint half = spacing / 2;\n\t\t\t\tcell->AbsX = block->Get_Cursor_X() + border + half;\n\t\t\t\tcell->AbsY = border + half + block->Get_Cursor_Y();\n"
+        },
+        {
+          "line": 834,
+          "old": "\t\t\t\tcell->Height = Get_Content_Height(cell);\n",
+          "new": "\t\t\t\tcell->Height = cell->ContentHeight;\n"
+        },
+        {
+          "line": 836,
+          "old": "\t\t\t\titem->X = spacing / 2 + block->Get_Cursor_X();\n\t\t\t\titem->Y = spacing / 2 + block->Get_Cursor_Y();\n",
+          "new": "\t\t\t\titem->X = half + block->Get_Cursor_X();\n\t\t\t\titem->Y = half + block->Get_Cursor_Y();\n"
+        },
+        {
+          "line": 879,
+          "old": "\t\t\t\twhile (true) { if ((pos = tag.getToken(pos, \" =\\t\\r\\n\", key)) == -1) break; if ((pos = Get_Value(pos, tag, value)) == -1) break;\n",
+          "new": "\t\t\t\twhile (true) { if ((pos = Read_Attribute(pos, tag, key, value)) == -1) break;\n"
+        },
+        {
+          "line": 967,
+          "old": "\t\t\t\twhile (true) { if ((pos = tag.getToken(pos, \" =\\t\\r\\n\", key)) == -1) break; if ((pos = Get_Value(pos, tag, value)) == -1) break;\n",
+          "new": "\t\t\t\twhile (true) { if ((pos = Read_Attribute(pos, tag, key, value)) == -1) break;\n"
+        },
+        {
+          "line": 971,
+          "old": "\t\t\t\t\t\tif (Resolve_Inline_Image(this, value, image)) {\n\n",
+          "new": "\t\t\t\t\t\tif (!Find_Image(value.get(), &image)) {\n\t\t\t\t\t\t\timage = Register_Inline_Image(Images, new HtmlGifImageClass(value.get(), Surf->Bytes_Per_Pixel() << 3));\n"
+        }
+      ]
+    }
+  ]
+}
