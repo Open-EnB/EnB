@@ -252,13 +252,13 @@ bool FriendsInterface::Process_Input(int key)
 			SoundLibrary::Play_2D_Sound("fontclick.wav", 2);
 			SortByLocation = false;
 			Unknown_5908B0();
-			Refresh_Rows();
+			Update_Slots();
 			return(true);
 		case 7:
 			SoundLibrary::Play_2D_Sound("fontclick.wav", 2);
 			SortByLocation = true;
 			Unknown_5908B0();
-			Refresh_Rows();
+			Update_Slots();
 			return(true);
 		case 8:
 			SoundLibrary::Play_2D_Sound("fontclick.wav", 2);
@@ -303,13 +303,13 @@ void FriendsInterface::Unknown_590500()
 	int top = (int)Slider->Value;
 	if (Top != top) {
 		Top = top;
-		Refresh_Rows();
+		Update_Slots();
 	}
 	Slider->Unknown_66FD80(false);
 }
 
 // 0x590550
-void FriendsInterface::Refresh_Rows()
+void FriendsInterface::Update_Slots()
 {
 	for (int i = 0; i < 7; i++) {
 		unsigned int index = Top + i;
@@ -613,7 +613,7 @@ void FriendsInterface::Unknown_5913E0(std::vector<std::string> names, std::vecto
 		Unknown0C4.push_back(new FriendsInfoClass(*it, *loc));
 	}
 	Unknown_5908B0();
-	Refresh_Rows();
+	Update_Slots();
 	Set_Buttons_Enabled(true);
 }
 
@@ -622,11 +622,11 @@ void FriendsInterface::Add_Friend(std::string name, std::string location)
 {
 	Unknown0C4.push_back(new FriendsInfoClass(name, location));
 	Unknown_5908B0();
-	Refresh_Rows();
+	Update_Slots();
 }
 
 // 0x591880
-void FriendsInterface::Remove_Friend(std::string name)
+void FriendsInterface::Remove_Player(std::string name)
 {
 	for (std::list<FriendsInfoClass *>::iterator it = Unknown0C4.begin(); it != Unknown0C4.end(); it++) {
 		FriendsInfoClass *info = *it;
@@ -637,7 +637,7 @@ void FriendsInterface::Remove_Friend(std::string name)
 		}
 	}
 	Unknown_5908B0();
-	Refresh_Rows();
+	Update_Slots();
 }
 
 // 0x591A30

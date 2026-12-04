@@ -34318,5 +34318,65 @@
   "symbol": "??0FormationNode@@QAE@PAVClientClass@@PAVFormationPositionalUpdatePacketClass@@@Z",
   "evidence": "thunk order (AE from S2, run 2026-12-04): ctors take ClientClass *, 3 of 70 slots, chance 9.6e-7 (S2); the member stays a SpaceClientClass *, so the init casts (probable)",
   "replaces": "??0FormationNode@@QAE@PAVSpaceClientClass@@PAVFormationPositionalUpdatePacketClass@@@Z"
+ },
+ {
+  "address": "0x81ABA0",
+  "symbol": "?Update_Slots@GuildInterface@@AAEXXZ",
+  "evidence": "MH-1 proven: Update_Slots family (MH report, null.md), private",
+  "replaces": "?Refresh_Rows@GuildInterface@@QAEXXZ"
+ },
+ {
+  "address": "0x590550",
+  "symbol": "?Update_Slots@FriendsInterface@@AAEXXZ",
+  "evidence": "MH-1 proven: Update_Slots family (MH report, null.md), private",
+  "replaces": "?Refresh_Rows@FriendsInterface@@QAEXXZ"
+ },
+ {
+  "address": "0x5A3090",
+  "symbol": "?Update_Slots@JobsInterface@@IAEXXZ",
+  "evidence": "MH-1 proven: Update_Slots family (MH report, null.md), protected",
+  "replaces": "?Refresh_Rows@JobsInterface@@QAEXXZ"
+ },
+ {
+  "address": "0x5E4D10",
+  "symbol": "?Update_Slots@RadioAdminInterface@@IAEXXZ",
+  "evidence": "MH-1 proven: Update_Slots family (MH report, null.md), protected",
+  "replaces": "?Refresh_Rows@RadioAdminInterface@@QAEXXZ"
+ },
+ {
+  "address": "0x57CAA0",
+  "symbol": "?Update_Slots@CommandsInterface@@IAEXXZ",
+  "evidence": "MH-1 proven: Update_Slots family (MH report, null.md), protected",
+  "replaces": "?Update_Row_Texts@CommandsInterface@@QAEXXZ"
+ },
+ {
+  "address": "0x590480",
+  "symbol": "?Set_Slider_Range@FriendsInterface@@AAEXH@Z",
+  "evidence": "MH-1 probable: access from the hit (MH apply.md), private",
+  "replaces": "?Set_Slider_Range@FriendsInterface@@QAEXH@Z"
+ },
+ {
+  "address": "0x57C8B0",
+  "symbol": "?Set_Slider_Range@CommandsInterface@@AAEXH@Z",
+  "evidence": "MH-1 probable: access from the hit (MH apply.md), private",
+  "replaces": "?Set_Slider_Range@CommandsInterface@@QAEXH@Z"
+ },
+ {
+  "address": "0x5E6030",
+  "symbol": "?Remove_Player@RadioAdminInterface@@QAEXV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@Z",
+  "evidence": "MH-1 probable: Remove_Player 2/2 0.0026",
+  "replaces": "?Remove_Member@RadioAdminInterface@@QAEXV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@Z"
+ },
+ {
+  "address": "0x591880",
+  "symbol": "?Remove_Player@FriendsInterface@@QAEXV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@Z",
+  "evidence": "MH-1 probable: Remove_Player 2/2 0.0026",
+  "replaces": "?Remove_Friend@FriendsInterface@@QAEXV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@Z"
+ },
+ {
+  "address": "0x5A36F0",
+  "symbol": "?Accept_Job@JobsInterface@@AAEXXZ",
+  "evidence": "MH-1 probable: access from the hit (MH apply.md), private (Q>A 16/0.69; Q>I 10/0.69)",
+  "replaces": "?Accept_Job@JobsInterface@@QAEXXZ"
  }
 ]

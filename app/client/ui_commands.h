@@ -36,10 +36,10 @@ public:
 	virtual bool Process_Input(int key);					// +0x68 0x57C320 (1 exit, 2 add: close; 4-10 the rows: select)  // NAME 1 [key]: InterfaceMemberClass's  // NAME 2 d24: override of the NAME 5 virtual
 	virtual void Change_View(UIViewClass *view, bool arg);	// +0x7C 0x57C450 (InterfaceMemberClass's unless already on the view)  // NAME 5 thunk confirmed [view 1, arg 1]; was Unknown_7C: 8 of 9 hierarchy slots land, chance 3.6e-15 (FS 2026-12-04)
 	void Load_Commands();								// 0x57C480 (the list from slash_commands.ini, 'SLASH-000' on until a section is missing)	// NAME 3 agree qwen+sonnet; was Unknown_57C480
-	void Set_Slider_Range(int count);						// 0x57C8B0 (the slider's range, then 0x57C980; inlined into 0x57C080)  // NAME 3 agree qwen+sonnet [count 3 agree]; was Unknown_57C8B0: what 0x57C080 passes
+	private: void Set_Slider_Range(int count); public:						// 0x57C8B0 (the slider's range, then 0x57C980; inlined into 0x57C080)  	// NAME 5 thunk probable [count 3 agree]: Set_Slider_Range kept (hash-identical to Refresh_Scroller_Limit / Setup_List_Slider / Initialize_Size: the code calls the slider's Set_Range, then the top-row update); private, family 3/3 0.0083 (MH 2026-12-04)
 	void Update_Top_Row();								// 0x57C980 (the top row from the slider, then the rows' texts; inlined)	// NAME 3 agree qwen+sonnet; was Unknown_57C980
 	void Update_Selection_Highlight();								// 0x57CA20 (the selected row lit; inlined into 0x57C210)	// NAME 3 agree qwen+sonnet; was Unknown_57CA20
-	void Update_Row_Texts();								// 0x57CAA0 (the rows' texts from the top row; inlined)	// NAME 3 agree qwen+sonnet; was Unknown_57CAA0
+	protected: void Update_Slots(); public:								// 0x57CAA0 (the rows' texts from the top row; inlined)	// NAME 5 thunk confirmed; was Update_Row_Texts (Unknown_57CAA0): Update_Slots family, 4/4 Refresh_Rows 8.3e-7 over 10,594 candidates, 5/5 with CommandsInterface 1.1e-4 over 766k (MH 2026-12-04); protected
 	void Unknown_57CB20(bool on);						// 0x57CB20 (the buttons' slot +0x40; inlined)  // NAME 1 [on]: GadgetClass's
 	void Unknown_57CB60(int row);						// 0x57CB60 (a row selected: its description shown; inlined into 0x57C320)  // NAME 3 agree qwen+sonnet [row]: neutral
 

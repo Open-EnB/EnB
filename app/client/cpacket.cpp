@@ -2612,7 +2612,7 @@ bool ClientChatEventPacketClass::Process_Packet(void *instance)
 			if (!strnicmp(chan, "Sector", 6)) return(true);
 			panel->Unknown_5679A0(8, std::string(chan), std::string(name), Unknown10 != 0);
 			if (e8) {
-				e8->Remove_Member(Get_Unknown14());
+				e8->Remove_Player(Get_Unknown14());
 			} else if (e4) {
 				e4->Unknown_5E9160(1, Get_Unknown14());
 			}
@@ -2652,7 +2652,7 @@ bool ClientChatEventPacketClass::Process_Packet(void *instance)
 			return(true);
 		case 22:
 			if (dc) {
-				dc->Remove_Friend(Get_Unknown54());
+				dc->Remove_Player(Get_Unknown54());
 			}
 			_snprintf(buffer, sizeof(buffer), "%s is no longer friends with %s.", from, text);
 			sclient->Unknown_74D990(0, buffer, 0);
@@ -2676,7 +2676,7 @@ bool ClientChatEventPacketClass::Process_Packet(void *instance)
 				e4->Unknown_5E9160(1, Get_Unknown54());
 			}
 			if (e8) {
-				e8->Remove_Member(Get_Unknown54());
+				e8->Remove_Player(Get_Unknown54());
 			}
 			_snprintf(buffer, sizeof(buffer), "[%s] %s banned %s.", chan, from, text);
 			break;
@@ -2688,7 +2688,7 @@ bool ClientChatEventPacketClass::Process_Packet(void *instance)
 				e4->Unknown_5E9160(1, Get_Unknown54());
 			}
 			if (e8) {
-				e8->Remove_Member(Get_Unknown54());
+				e8->Remove_Player(Get_Unknown54());
 			}
 			_snprintf(buffer, sizeof(buffer), "[%s] %s kicked %s.", chan, from, target);
 			break;

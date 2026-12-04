@@ -361,13 +361,13 @@ void GuildInterface::Unknown_81AB50()
 	int top = (int)Slider->Value;
 	if (Top != top) {
 		Top = top;
-		Refresh_Rows();
+		Update_Slots();
 	}
 	Slider->Unknown_66FD80(false);
 }
 
 // 0x81ABA0
-void GuildInterface::Refresh_Rows()
+void GuildInterface::Update_Slots()
 {
 	for (int i = 0; i < 7; i++) {
 		unsigned int index = Top + i;	// NAME 3 agree qwen+sonnet
@@ -545,7 +545,7 @@ void GuildInterface::Update_Buttons(bool on)
 		Buttons[4]->Enable(false);
 		Buttons[6]->Enable(false);
 		Buttons[11]->Enable(false);
-		Refresh_Rows();
+		Update_Slots();
 		return;
 	}
 	int rank = Get_Rank_Number(SortedMembers[Selection]->Location);
@@ -555,7 +555,7 @@ void GuildInterface::Update_Buttons(bool on)
 	Buttons[4]->Enable(rank > DemoteLimit && rank < own);
 	Buttons[6]->Enable((RankRights >> 9) & 1);
 	Buttons[11]->Enable((RankRights >> 1) & 1);
-	Refresh_Rows();
+	Update_Slots();
 }
 
 // 0x81BF40
@@ -601,7 +601,7 @@ void GuildInterface::Unknown_81C380(std::vector<std::string> lines)
 	}
 	Unknown_81AEB0();
 	Update_Buttons(true);
-	Refresh_Rows();
+	Update_Slots();
 }
 
 // 0x81C5E0

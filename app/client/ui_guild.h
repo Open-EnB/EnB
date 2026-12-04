@@ -33,7 +33,7 @@ public:
 	virtual void Change_View(UIViewClass *view, bool arg);	// +0x7C 0x81AA50 (the three entries moved too)  // NAME 5 thunk confirmed [view 1, arg 1]; was Unknown_7C: 8 of 9 hierarchy slots land, chance 3.6e-15 (FS 2026-12-04)
 	void Unknown_81AAD0(int count);						// 0x81AAD0 (the slider over count rows, 7 shown)  // NAME 3 agree qwen+sonnet [count]: neutral
 	void Unknown_81AB50();								// 0x81AB50 (Top from the slider's value; the rows refreshed when it moved)  // NAME 1 neutral
-	void Refresh_Rows();								// 0x81ABA0 (the rows from Top)	// NAME 3 agree qwen+sonnet; was Unknown_81ABA0
+	private: void Update_Slots(); public:								// 0x81ABA0 (the rows from Top)	// NAME 5 thunk confirmed; was Refresh_Rows (Unknown_81ABA0): Update_Slots family, 4/4 Refresh_Rows 8.3e-7 over 10,594 candidates, 5/5 with CommandsInterface 1.1e-4 over 766k (MH 2026-12-04); private
 	private: void Clear_Members(); public:								// 0x81AC90 (the members deleted, the vector emptied)	// NAME 5 thunk probable agree qwen+sonnet; was Unknown_81AC90: one access edit on the class, chance per slot in sigpass (probable)
 	void Unknown_81AE10();								// 0x81AE10 (the list's members deleted, the list emptied)  // NAME 1 neutral
 	void Unknown_81AEB0();								// 0x81AEB0 (the vector rebuilt from the list, '(offline)' last, by name; the selection kept by name)  // NAME 1 neutral

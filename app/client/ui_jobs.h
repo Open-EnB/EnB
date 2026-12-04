@@ -63,13 +63,13 @@ public:
 	int Compare_Jobs(UIJobsInfoStruct *a, UIJobsInfoStruct *b, int column);	// 0x5A2AA0: a against b on column  // NAME 3 agree qwen+sonnet [a 1 neutral, b 1 neutral, column 3 agree]; was Unknown_5A2AA0: neutral
 	void Unknown_5A2C50();								// 0x5A2C50: the jobs of the category, sorted, into JobInfo  // NAME 1 neutral
 	void Highlight_Row(int row);						// 0x5A2FB0: the row's texts highlighted when it is the pick  // NAME 3 agree qwen+sonnet [row 3 agree]; was Unknown_5A2FB0: neutral
-	void Refresh_Rows();								// 0x5A3090: the rows refilled	// NAME 3 agree qwen+sonnet; was Unknown_5A3090
+	protected: void Update_Slots(); public:								// 0x5A3090: the rows refilled	// NAME 5 thunk confirmed; was Refresh_Rows (Unknown_5A3090): Update_Slots family, 4/4 Refresh_Rows 8.3e-7 over 10,594 candidates, 5/5 with CommandsInterface 1.1e-4 over 766k (MH 2026-12-04); protected
 	void Unknown_5A3240();								// 0x5A3240: the buttons by the pick  // NAME 1 neutral
 	void Unknown_5A32B0();								// 0x5A32B0: the slider to the top, the texts and the rows emptied  // NAME 1 neutral
-	void Set_Slider_Range(int count);						// 0x5A3390: the slider over count rows  // NAME 3 agree qwen+sonnet [count 3 agree]; was Unknown_5A3390: neutral
+	void Set_Slider_Range(int count);						// 0x5A3390: the slider over count rows  	// NAME 5 thunk probable [count 3 agree]: Set_Slider_Range kept (hash-identical to Refresh_Scroller_Limit / Setup_List_Slider / Initialize_Size: the code calls the slider's Set_Range, then the top-row update); public (already), family 3/3 0.0083 (MH 2026-12-04)
 	void Update_Scroll_Position();								// 0x5A3400: the first row from the slider (the rows refilled when it moved)	// NAME 3 agree qwen+sonnet; was Unknown_5A3400
 	void Unknown_5A3440(int category);					// 0x5A3440: a category picked ('COMBAT JOBS' / 'TRADE JOBS' / 'EXPLORE JOBS')  // NAME 3 agree qwen+sonnet [category]: neutral
-	void Accept_Job();								// 0x5A36F0: the pick accepted (StarbaseReqPacketClass 8)	// NAME 3 agree qwen+sonnet; was Unknown_5A36F0
+	private: void Accept_Job(); public:								// 0x5A36F0: the pick accepted (StarbaseReqPacketClass 8)	// NAME 5 thunk probable; was Unknown_5A36F0: private (access Q>A 16 hits / 0.69 expected, 0.0026; MH sigpass 2026-12-04)
 	void Clear_Job_Info();								// 0x5A37D0: JobInfo emptied	// NAME 3 agree qwen+sonnet; was Unknown_5A37D0
 	void Unknown_5A3890();								// 0x5A3890: the job list emptied  // NAME 1 neutral
 	void Unknown_5A3930(const char *title, const char *detail, const char *item);	// 0x5A3930: the description's texts  // NAME 1 [title, detail, item]: neutral

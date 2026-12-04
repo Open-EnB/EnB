@@ -179,7 +179,7 @@ void JobsInterface::Activate()
 			sclient->StarbaseView->Unknown_69DC40();
 		}
 		MeshInterfaceClass::Activate();
-		Refresh_Rows();
+		Update_Slots();
 		Unknown_5A3890();
 		sclient->Unknown_744560(0x1B);
 		sclient->Send_Packet(&StarbaseReqPacketClass(sclient->Get_Unknown1138(), 6, 0));
@@ -360,7 +360,7 @@ void JobsInterface::Select_Row(int row)
 	int job_id = JobInfo[index]->Unknown44;	// NAME 3 agree qwen+sonnet
 	SelectedIndex = index;
 	SelectedJobId = job_id;
-	Refresh_Rows();
+	Update_Slots();
 	Unknown_5A3240();
 	Client->As_Space_Client()->Send_Packet(&StarbaseReqPacketClass(Client->As_Space_Client()->Get_Unknown1138(), 7, JobInfo[SelectedIndex]->Unknown44));
 	Unknown0C4 = 2;
@@ -479,7 +479,7 @@ void JobsInterface::Unknown_5A2C50()
 			SelectedJobId = 0;
 		}
 	}
-	Refresh_Rows();
+	Update_Slots();
 }
 
 // @0x5A2FB0
@@ -499,7 +499,7 @@ void JobsInterface::Highlight_Row(int row)
 }
 
 // @0x5A3090
-void JobsInterface::Refresh_Rows()
+void JobsInterface::Update_Slots()
 {
 	for (int i = 0; i < 10; i++) {
 		unsigned int index = FirstRow + i;
@@ -539,7 +539,7 @@ void JobsInterface::Unknown_5A32B0()
 	Set_Slider_Range(0);
 	Unknown_5A3930(NULL, NULL, NULL);
 	Unknown0F8[10]->Enable(false);
-	Refresh_Rows();
+	Update_Slots();
 	Unknown_5A3240();
 }
 
@@ -556,7 +556,7 @@ void JobsInterface::Update_Scroll_Position()
 	int top = (int)ListSlider->Get_Value();
 	if (FirstRow != top) {
 		FirstRow = top;
-		Refresh_Rows();
+		Update_Slots();
 	}
 }
 
@@ -648,7 +648,7 @@ void JobsInterface::Unknown_5A3AF0()
 {
 	if (CurrentCategory >= 0) {
 		Unknown_5A2C50();
-		Refresh_Rows();
+		Update_Slots();
 		Set_Slider_Range(JobInfo.size());
 		FirstRow = (int)ListSlider->Get_Value();
 	}

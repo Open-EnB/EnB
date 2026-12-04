@@ -25,7 +25,7 @@ public:
 	virtual bool Process_Input(int key);					// +0x68 0x5E4B80 (1, 7 exit; 2-6 the requests: 0x5E5360; 9-15 the rows: 0x5E5290)  // NAME 1 [key]: InterfaceMemberClass's  // NAME 2 d24: override of the NAME 5 virtual
 	void Unknown_5E4C60(int count);						// 0x5E4C60 (the slider over count rows, 7 shown)  // NAME 1 [count]: neutral
 	void Update_Top();								// 0x5E4CD0 (Top from the slider's value; the rows refreshed when it moved)	// NAME 3 agree qwen+sonnet; was Unknown_5E4CD0
-	void Refresh_Rows();								// 0x5E4D10 (the rows from Top)	// NAME 3 agree qwen+sonnet; was Unknown_5E4D10
+	protected: void Update_Slots(); public:								// 0x5E4D10 (the rows from Top)	// NAME 5 thunk confirmed; was Refresh_Rows (Unknown_5E4D10): Update_Slots family, 4/4 Refresh_Rows 8.3e-7 over 10,594 candidates, 5/5 with CommandsInterface 1.1e-4 over 766k (MH 2026-12-04); protected
 	void Clear_Names();								// 0x5E4DB0 (Names emptied)	// NAME 3 agree qwen+sonnet; was Unknown_5E4DB0
 	void Unknown_5E4E70();								// 0x5E4E70 (Unknown0BC emptied)  // NAME 1 neutral
 	void Rebuild_Sorted_Names();								// 0x5E4F10 (Names rebuilt from Unknown0BC, sorted)	// NAME 3 agree qwen+sonnet; was Unknown_5E4F10
@@ -36,7 +36,7 @@ public:
 	void Unknown_5E5B10();								// 0x5E5B10 (chat request 27: the channel's members)  // NAME 1 neutral
 	void Set_Member_List(std::vector<std::string> names);	// 0x5E5D70 (cpacket.cpp: CLIENT_CHAT_LIST 164 type 2)  // NAME 3 agree qwen+sonnet [names 1 neutral]; was Unknown_5E5D70: as cpacket.cpp's
 	void Add_Member(std::string name);				// 0x5E5EF0 (cpacket.cpp: CLIENT_CHAT_EVENT 165, event 7: one added)  // NAME 3 agree qwen+sonnet [name 3 agree]; was Unknown_5E5EF0: as cpacket.cpp's
-	void Remove_Member(std::string name);				// 0x5E6030 (cpacket.cpp: CLIENT_CHAT_EVENT 165, events 8, 16, 18: one removed)  // NAME 3 agree qwen+sonnet [name 3 agree]; was Unknown_5E6030: as cpacket.cpp's
+	void Remove_Player(std::string name);				// 0x5E6030 (cpacket.cpp: CLIENT_CHAT_EVENT 165, events 8, 16, 18: one removed)  	// NAME 5 thunk probable [name 3 agree]; was Remove_Member (Unknown_5E6030): Remove_Player, RadioAdmin Remove_Member + Friends Remove_Friend 2/2 0.0026 (PlayerOptionsInterface::Remove_Player on order with the same tail; MH 2026-12-04)
 
 	GadgetSlider *Slider;								// +0xA0  // NAME 1: neutral (D10)
 	int Top;											// +0xA4 (the first row's index: the slider's value)  // NAME 1: neutral (D10)

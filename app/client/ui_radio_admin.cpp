@@ -151,12 +151,12 @@ void RadioAdminInterface::Update_Top()
 	int top = (int)Slider->Value;	// NAME 3 agree qwen+sonnet: neutral (D10)
 	if (Top != top) {
 		Top = top;
-		Refresh_Rows();
+		Update_Slots();
 	}
 }
 
 // 0x5E4D10
-void RadioAdminInterface::Refresh_Rows()
+void RadioAdminInterface::Update_Slots()
 {
 	for (int i = 0; i < 7; i++) {
 		unsigned int index = Top + i;	// NAME 3 agree qwen+sonnet: neutral (D10)
@@ -343,7 +343,7 @@ void RadioAdminInterface::Set_Member_List(std::vector<std::string> names)
 	}
 	Rebuild_Sorted_Names();
 	Unknown_5E5A40(true);
-	Refresh_Rows();
+	Update_Slots();
 }
 
 // 0x5E5EF0
@@ -351,11 +351,11 @@ void RadioAdminInterface::Add_Member(std::string name)
 {
 	Unknown0BC.push_back(name);
 	Rebuild_Sorted_Names();
-	Refresh_Rows();
+	Update_Slots();
 }
 
 // 0x5E6030
-void RadioAdminInterface::Remove_Member(std::string name)
+void RadioAdminInterface::Remove_Player(std::string name)
 {
 	for (std::list<std::string>::iterator it = Unknown0BC.begin(); it != Unknown0BC.end(); it++) {
 		std::string other = *it;	// NAME 3 agree qwen+sonnet: neutral (D10)
@@ -365,7 +365,7 @@ void RadioAdminInterface::Remove_Member(std::string name)
 		}
 	}
 	Rebuild_Sorted_Names();
-	Refresh_Rows();
+	Update_Slots();
 }
 
 /*

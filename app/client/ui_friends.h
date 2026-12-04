@@ -47,15 +47,15 @@ public:
 	void Request_Friend_List();								// 0x591350 (slot +0x60 once +0xAE is set, slot +0x58: request 0x18 sent)	// NAME 3 agree qwen+sonnet; was Unknown_591350
 	void Unknown_5913E0(std::vector<std::string> names, std::vector<std::string> locations);	// 0x5913E0 (cpacket.cpp: CLIENT_CHAT_LIST 164 type 0; FAIL_IF 'player_list_size != location_list_size', line 610)  // NAME 1 [names, locations]: the assert's
 	void Add_Friend(std::string name, std::string location);	// 0x5916B0 (cpacket.cpp: CLIENT_CHAT_EVENT 165, event 21 'is now friends with')  // NAME 3 agree qwen+sonnet [name 1 neutral, location 1 neutral]; was Unknown_5916B0: the members they set
-	void Remove_Friend(std::string name);				// 0x591880 (cpacket.cpp: CLIENT_CHAT_EVENT 165, event 22 'is no longer friends with')  // NAME 3 agree qwen+sonnet [name 1 neutral]; was Unknown_591880: what it compares
+	void Remove_Player(std::string name);				// 0x591880 (cpacket.cpp: CLIENT_CHAT_EVENT 165, event 22 'is no longer friends with')  	// NAME 5 thunk probable [name 1 neutral]; was Remove_Friend (Unknown_591880): Remove_Player, RadioAdmin Remove_Member + Friends Remove_Friend 2/2 0.0026 (PlayerOptionsInterface::Remove_Player on order with the same tail; MH 2026-12-04)
 	void Add_Target_As_Friend();								// 0x591A30 (request 8 with the target's name, when the target is a player)	// NAME 3 agree qwen+sonnet; was Unknown_591A30
 	void Unknown_592090();								// 0x592090 (no caller: slot +0x60's last part, [3] with a player target, [7] in a group)  // NAME 1 neutral
 	ClientObjectClass *Get_Target_Player();				// 0x592150 (no caller: the main view's target when it is a player, else NULL)	// NAME 3 agree qwen+sonnet; was Unknown_592150
 	void Remove_Selected_Friend();								// 0x5910D0 (FAIL_IF 'Selection < 0 || Selection >= list_size', line 586: request 9 with the selected player's name)	// NAME 3 agree qwen+sonnet; was Unknown_5910D0
 	virtual void Change_View(UIViewClass *view, bool arg);	// +0x7C 0x590430 (the symbol chat moved too; +0xAE set)  // NAME 5 thunk confirmed [view 1, arg 1]; was Unknown_7C: 8 of 9 hierarchy slots land, chance 3.6e-15 (FS 2026-12-04)
-	void Set_Slider_Range(int count);						// 0x590480 (the slider over count rows, 7 shown; 0x5908B0 expands it)  // NAME 3 agree qwen+sonnet [count 1 neutral]; was Unknown_590480: neutral
+	private: void Set_Slider_Range(int count); public:						// 0x590480 (the slider over count rows, 7 shown; 0x5908B0 expands it)  	// NAME 5 thunk probable [count 1 neutral]: Set_Slider_Range kept (hash-identical to Refresh_Scroller_Limit / Setup_List_Slider / Initialize_Size: the code calls the slider's Set_Range, then the top-row update); private, family 3/3 0.0083 (MH 2026-12-04)
 	void Unknown_590500();								// 0x590500 (Top from the slider's value; the rows refreshed when it moved)  // NAME 1 neutral
-	void Refresh_Rows();								// 0x590550 (0x5908B0: the rows from the slider's position)	// NAME 3 agree qwen+sonnet; was Unknown_590550
+	private: void Update_Slots(); public:								// 0x590550 (0x5908B0: the rows from the slider's position)	// NAME 5 thunk confirmed; was Refresh_Rows (Unknown_590550): Update_Slots family, 4/4 Refresh_Rows 8.3e-7 over 10,594 candidates, 5/5 with CommandsInterface 1.1e-4 over 766k (MH 2026-12-04); private
 	void Unknown_590C70();								// 0x590C70 (slot +0x60, every frame: the rows under the pointer or selected lit)  // NAME 1 neutral
 	void Unknown_590DB0(int index);						// 0x590DB0: a row clicked (twice: 0x591EE0)  // NAME 1 [index]: neutral
 	void Unknown_590E50();								// 0x590E50 (slot +0x60: a symbol picked is sent, request 8)  // NAME 1 neutral

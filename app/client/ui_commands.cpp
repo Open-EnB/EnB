@@ -171,7 +171,7 @@ void CommandsInterface::Update_Top_Row()
 	int value = (int)Slider->Value;
 	if (Top != value) {
 		Top = value;
-		Update_Row_Texts();
+		Update_Slots();
 	}
 }
 
@@ -190,7 +190,7 @@ void CommandsInterface::Update_Selection_Highlight()
 }
 
 // @0x57CAA0
-void CommandsInterface::Update_Row_Texts()
+void CommandsInterface::Update_Slots()
 {
 	for (int i = 0; i < 7; i++) {
 		unsigned int index = Top + i;
