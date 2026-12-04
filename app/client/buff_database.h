@@ -26,6 +26,7 @@ class BuffInfoClass  // NAME 5 thunk confirmed: a class, not a struct (stl30k), 
 public:
 	BuffInfoClass(const char *type, const char *asset, const char *tool_tip, const char *alt_tool_tip, bool is_good);	// 0x676CD0
 	~BuffInfoClass();																		// 0x676D40
+	const char *Get_Type() const { return(Type); }									// (inline in ui_buff's 0x561030) the type loaded before the compared name, as the client; read direct: the two loads swapped (res 2); was ui_buff.cpp's file-static Type_Of  // NAME 2 builder
 
 	char *Type;																				// +0x00, BuffType  // NAME 2: the ini key
 	char *Asset;																			// +0x04, BuffAsset  // NAME 3 agree qwen+sonnet: the ini key
