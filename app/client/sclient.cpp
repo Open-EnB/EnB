@@ -4146,48 +4146,48 @@ ClientObjectClass *SpaceClientClass::Unknown_74BF80()	// NAME 1 neutral: a place
 
 #include "sbaseview.h"	// UIStarbaseClass, SBaseViewClass (0x74BFB0's Info, '/starbase reset', 0x74D950, the chat-event colour)
 #include "sbase_info.h"	// StarbaseInfoClass: the starbase view's Info (0x74BFB0)
-template<class C> inline C *Unknown_Find_Valid(DeltaContainer *root, const AuxDataName &name) { C *t = Unknown_Find_Field<C>(root, name); return((t != NULL && t->Is_Valid()) ? t : NULL); }	// (cameraeffects.cpp's, ui_mfd.cpp's)  // NAME 1 neutral [t 1]: neutral (D10)
+// (the set find: auxdata.h's Unknown_Find_Set_Field; was this file's Unknown_Find_Valid, the same code, under 0x74BFB0's level layer)
 // (the changed find: auxdata.h's Unknown_Find_Changed_Field_By_Name; was this file's Unknown_Find_Changed, the same code)
-// 0x74BFB0's dead reads (D272): each name a literal into the layer (the temporary's address taken by lea, as the client's), the type through an int & layer, the avatar id a named local in the desc layer; one dead size() after the desc layer and two in it after its find put the MusicID find's Cast 0x531590 and the conversions out of line as the client, with MusicID found and tested (Is_Changed) through Unknown_Find_Changed (KD: the test open after the find sent the level finds out of line; with the helper 1+2 or 2+1 reads exact, 1+1, 0+n not); attempts.py show 0x74BFB0
+// 0x74BFB0: the music type written out in the body, the three levels through auxdata.h's set find with the literal and Get_Value() (the first find out of line, 0x514B60, as the client's), the avatar's description through the inline Get_Avatar_Description(): the one inline level that puts the table's two const_iterator conversions 0x409D4F out of line, as the client's (the lookup written in the body inlines them, res 67)
 // 0x74BFB0 (0x744690, after the listener: every frame): MusicManagerClass::Update's type, level, race and theme race, then the aux data's MusicID
-static inline int Unknown_Field_Value(DeltaContainer *root, const AuxDataName &name) { return(Unknown_Find_Valid<DeltaTemplate<int> >(root, name)->Value); }	// NAME 1 neutral [root 2, name 2]: neutral (D10)	// device (D302): invented layer, holds 0x74BFB0 (the valid / set find at the sites: res 33, 59 without the dead reads, D2)
-// 0x74BFB0's layers (the client calls the conversions 0x755BD0, the first Find_Field and the Casts out of line)
-static inline void Unknown_Music_Type(SpaceClientClass *client, int &type, int &theme_race)	// NAME 1 neutral [client 2, type 2, theme_race 2]: neutral (D10)	// device (D302): invented layer, holds 0x74BFB0 (the tests in the body: res 24, D2)
+inline AvatarDescriptionClass *SpaceClientClass::Get_Avatar_Description()	// NAME 2 builder: what it returns (provisional)
 {
-	type = 0;
-	if (client->ViewMode == 6) { type = -1;
-	} else if (client->CameraManager && client->CameraManager->Unknown_79B630()) { type = -1;
-	} else if (client->CameraManager && client->CameraManager->Unknown_79B650()) { type = 4;
-	} else if (client->CurrentView && client->CurrentView == client->StarbaseView) {
-		type = 3; StarbaseViewClass *view = client->StarbaseView;	// NAME 2 builder: what it holds
-		if (view && view->Info) { theme_race = view->Info->Style; if (theme_race > 2) theme_race = 8; }
-	} else if (client->ViewMode == 1 || client->ViewMode == 5) { type = 2; }
-}
-static inline AvatarDescriptionClass *Unknown_Avatar_Desc(SpaceClientClass *client)	// NAME 1: neutral (D10)
-{
-	unsigned id = client->Get_Avatar_ID(); std::hash_map<unsigned, AvatarClass *>::const_iterator it = client->Unknown1394.find(id); client->Unknown1394.size(); client->Unknown1394.size();	// device (D302): dead read x2, holds 0x74BFB0 (with the one after the call: every count but 1+2 res 19; six real shapes of the lookup res 19, D2)	// NAME 2 builder [id, it]
-	if (it == client->Unknown1394.end() || !(*it).second) return(NULL);
+	unsigned id = Get_Avatar_ID(); std::hash_map<unsigned, AvatarClass *>::const_iterator it = Unknown1394.find(id);	// NAME 2 builder [id, it]: the avatar's game id, its table entry
+	if (it == Unknown1394.end() || !(*it).second) return(NULL);
 	return(&(*it).second->Desc);
 }
+
+
+
+
+
+
+
+
+
 void SpaceClientClass::Unknown_74BFB0()
 {
 	int theme_race = 8;
-	int type; Unknown_Music_Type(this, type, theme_race);
+	int type = 0;	// NAME 2 builder: MusicManagerClass::Update's type
+	if (ViewMode == 6) { type = -1;
+	} else if (CameraManager && CameraManager->Unknown_79B630()) { type = -1;
+	} else if (CameraManager && CameraManager->Unknown_79B650()) { type = 4;
+	} else if (CurrentView && CurrentView == StarbaseView) {
+		type = 3; StarbaseViewClass *view = StarbaseView;	// NAME 2 builder: what it holds
+		if (view && view->Info) { theme_race = view->Info->Style; if (theme_race > 2) theme_race = 8; }
+	} else if (ViewMode == 1 || ViewMode == 5) { type = 2; }
 	if (Unknown_74D730()) type = 1;
-	AvatarDescriptionClass *desc = Unknown_Avatar_Desc(this);
-	Unknown1394.size();	// device (D302): dead read, holds 0x74BFB0
-
+	AvatarDescriptionClass *desc = Get_Avatar_Description();	// NAME 2 builder: what it holds
 	if (!desc) return;
 	int race = desc->Race;
-
 	G_ASSERT(AuxData);
-	int level = Unknown_Field_Value((DeltaContainer *)AuxData, "RPGInfo.CombatLevel");	// NAME 2 builder: the three levels summed
-	level += Unknown_Field_Value((DeltaContainer *)AuxData, "RPGInfo.TradeLevel");
-	level += Unknown_Field_Value((DeltaContainer *)AuxData, "RPGInfo.ExploreLevel");
+	int level = Unknown_Find_Set_Field<DeltaTemplate<int> >((DeltaContainer *)AuxData, "RPGInfo.CombatLevel")->Get_Value();	// NAME 2 builder: the three levels summed
+	level += Unknown_Find_Set_Field<DeltaTemplate<int> >((DeltaContainer *)AuxData, "RPGInfo.TradeLevel")->Get_Value();
+	level += Unknown_Find_Set_Field<DeltaTemplate<int> >((DeltaContainer *)AuxData, "RPGInfo.ExploreLevel")->Get_Value();
 	MusicManager->Update(type, level, race, theme_race);
 	DeltaTemplate<int> *music = Unknown_Find_Changed_Field_By_Name<DeltaTemplate<int> >((DeltaContainer *)AuxData, "MusicID");	// NAME 2 builder
 	if (music) {
-		MusicManager->Play_Music(music->Value);
+		MusicManager->Play_Music(music->Get_Value());
 	}
 }
 
