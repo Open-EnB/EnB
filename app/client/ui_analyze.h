@@ -44,6 +44,7 @@ public:
 	void Unknown_546000();								// 0x546000: the category columns and their icons hidden
 	void Show_Failure_Message();								// 0x546090: the item's 'FailureMessage' shown	// NAME 3 agree qwen+sonnet; was Unknown_546090
 	void Update_Category_Icons(int a, int b, int c) { Unknown_5461C0(0, a, -1, -1); Unknown_5461C0(1, a, b, -1); Unknown_5461C0(2, a, b, c); }	// (inline: 0x545E40's one call after its last find; ui_manu.h's Update_Category_Icons, its sister screen's, is the same kind, C15)	// NAME 2 builder [a 2, b 2, c 2]: the three columns' icons for the pick (as ui_manu.cpp's Update_Category_Icon per level)
+	void Disable_Go() { Buttons[5]->Enable(false); Unknown_544C50(1, true, ""); }	// (inline: 0x545610's early exit and Start_Analysis's tail, the same two statements; with it 0x545610 needs no dead read, F4 p7)	// NAME 2 builder: the go button off and its text cleared
 	void Unknown_5461C0(int level, int a, int b, int c);	// 0x5461C0: the icon of a category column (as ui_manu.cpp's 0x5B42F0)  // NAME 1 [level, a, b, c]: neutral
 
 	LayerClass Unknown0AC;								// +0x0AC (the constructor's layer)

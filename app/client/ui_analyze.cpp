@@ -210,8 +210,8 @@ void UIAnalyzeClass::Deactivate()
 {
 	if (State == UI_OPEN) {
 		State = UI_CLOSED;
-		Client->Send_Packet(&ManufactureActionPacketClass(Client->As_Space_Client()->Get_Unknown1138(), 0));
-		Unknown_546000();
+		Unknown_545D30();
+
 		SpaceClientClass *sclient = Client->As_Space_Client();
 		Client->Send_Packet(&ManufactureItemCatagoryPacketClass(sclient->Get_Unknown1138(), 0));
 		Unknown0D0->Unknown_69DC60();
@@ -565,26 +565,26 @@ void UIAnalyzeClass::Update_Changed_Texts()
 	}
 }
 
-// 0x545610: Unknown_Find_Set_Field on both finds (the names temporaries), early !validity return, hoisted go = NULL, bool analyze = (mode && mode->Get_Value() == 2), the values through Get_Value() and one dead read of 0x544C50's accessor (D272; five before Get_Value) send both Casts (0x5468D0 / 0x546920) out of line
+// 0x545610: Unknown_Find_Set_Field on both finds (the names temporaries), early !validity return, hoisted go = NULL, bool analyze = (mode && mode->Get_Value() == 2), the values through Get_Value(); the six hides are 0x546000 (inline here) and the early exit is the class's inline Disable_Go(): with them both Casts (0x5468D0 / 0x546920) go out of line as the client's, no dead read (F4 p7: the hides written out or the exit written out lose it)
 // @0x545610
 void UIAnalyzeClass::Unknown_545610()
 {
 	Buttons[6]->Enable(true);
 	Buttons[1]->Enable(true);
-	Buttons[2]->Unknown_8C(true);
-	Buttons[3]->Unknown_8C(true);
-	Buttons[4]->Unknown_8C(true);
-	CategoryIcons[0]->Set_Hidden(true);
-	CategoryIcons[1]->Set_Hidden(true);
-	CategoryIcons[2]->Set_Hidden(true);
+	Unknown_546000();
+
+
+
+
+
 	DeltaTemplate<UnknownB01394Enum> *validity = Unknown_Find_Set_Field<DeltaTemplate<UnknownB01394Enum> >(TargetAuxData, "Validity");  // NAME 2 builder
 	if (!validity) {
-		Buttons[5]->Enable(false);
-		Unknown_544C50(1, true, "");
+		Disable_Go();
+
 		return;
 	}
 	const char *go = NULL;
-	DeltaTemplate<UnknownB013ECEnum> *mode = Unknown_Find_Set_Field<DeltaTemplate<UnknownB013ECEnum> >(TargetAuxData, "Mode"); InterfaceMesh->Peek_Mesh_Object();  // NAME 2 builder	// device (D302): dead-read x1, holds 0x545610 (the Mode Cast 0x546920 out of line; by string under D29's header too)
+	DeltaTemplate<UnknownB013ECEnum> *mode = Unknown_Find_Set_Field<DeltaTemplate<UnknownB013ECEnum> >(TargetAuxData, "Mode");  // NAME 2 builder
 	bool analyze = (mode && mode->Get_Value() == 2);	// NAME 2 builder: whether the item's Mode is analysis (2)
 	if (analyze) {
 		Unknown_544C50(8, true, Unknown_B796A8[11]);
@@ -636,21 +636,21 @@ void UIAnalyzeClass::Start_Analysis()
 	}
 	Client->Send_Packet(&ManufactureActionPacketClass(Client->As_Space_Client()->Get_Unknown1138(), 2));
 	Unknown_546000();
-	Buttons[5]->Enable(false);
-	Unknown_544C50(1, true, "");
+	Disable_Go();
+
 }
 
 // @0x545D30
 void UIAnalyzeClass::Unknown_545D30()
 {
-	int player = Client->As_Space_Client()->PlayerID;
+	int player = Client->As_Space_Client()->Get_Unknown1138();	// NAME 2 builder: the player's id for the packet (through client.h's accessor, as the file's other packets; with the direct read Deactivate's inline copy of this function expands 0x546000 too, F4 p6)
 	Client->Send_Packet(&ManufactureActionPacketClass(player, 0));
-	Buttons[2]->Unknown_8C(true);
-	Buttons[3]->Unknown_8C(true);
-	Buttons[4]->Unknown_8C(true);
-	CategoryIcons[0]->Set_Hidden(true);
-	CategoryIcons[1]->Set_Hidden(true);
-	CategoryIcons[2]->Set_Hidden(true);
+	Unknown_546000();
+
+
+
+
+
 }
 
 // 0x545E40: both finds through Unknown_Find_Set_Field (out of line as the client's 0x546780 / 0x5467F0), the values through Get_Value(), the three icons through the class's inline Update_Category_Icons
@@ -679,7 +679,7 @@ void UIAnalyzeClass::Unknown_545E40()
 
 
 
-#pragma auto_inline(off)
+
 // @0x546000
 void UIAnalyzeClass::Unknown_546000()
 {
@@ -690,7 +690,7 @@ void UIAnalyzeClass::Unknown_546000()
 	CategoryIcons[1]->Set_Hidden(true);
 	CategoryIcons[2]->Set_Hidden(true);
 }
-#pragma auto_inline(on)
+
 
 // 0x546090: auxdata.h's Unknown_Find_Set_Field (the name a temporary): the client's Cast out of line inside the inlined find
 // @0x546090
@@ -756,8 +756,8 @@ void UIAnalyzeClass::Unknown_5461C0(int level, int a, int b, int c)
 // AN2 (2026-11-08): slots +0x54 0x5439F0 and +0x60 0x5443F0 (its default G_ASSERT on line 381) and the text and
 // validity functions 0x544D80-0x5458B0 written (exact); the functions now in the client's order.
 // The 'Validity' / 'Mode' fields are ManufacturingLabAuxData's own types (aux_roots.h; per-class globals 0xC41640 /
-// 0xC41634, VM1: ui_manu.cpp shares the Cast 0x5468D0). 0x545D30 repeats 0x546000's six hides (the client inlines them there but calls 0x546000 out of line
-// from slot +0x5C; auto_inline(off) around 0x546000 gives both). UIAnalyzeClass is laid out from the constructor. The client calls the finds of
+// 0xC41634, VM1: ui_manu.cpp shares the Cast 0x5468D0). 0x545D30 and 0x545610 call 0x546000 for the six hides (inline there, as the client's); slot +0x5C calls 0x545D30
+// (inline: its packet is the slot's first), whose 0x546000 stays out of line there as the client's: no pragma (F4 p7). UIAnalyzeClass is laid out from the constructor. The client calls the finds of
 // 'CurrentItemCategory' / 'PrimaryCategories' out of line (0x546780 / 0x5467F0, Unknown_Find_Field over aux_roots.h's
 // own types: ui_manu.cpp's 0x5B4680 calls the same copies, so it uses the same types) and inlines the 'FailureMessage'
 // find but not its Cast: the inline budget of the whole file, not reproduced with only these functions (auto_inline(off)
