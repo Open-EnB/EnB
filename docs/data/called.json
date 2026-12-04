@@ -2664,7 +2664,7 @@
 "data:??_R0PBV?$MemberCallback@VClientObjectClass@@VScannerInterface@@P82@AEXPAVPlayerObjectRelationshipChangeEvent@@PAV1@@ZV3@@SignalBaseClass@@@8": [
 "0xB88B50"
 ],
-"data:??_R0PBV?$MemberCallback@VControlKeysManager@@VInterfaceClass@@P82@AEXPAVKeysSavedEvent@@PAV1@@ZV3@@SignalBaseClass@@@8": [
+"data:??_R0PBV?$MemberCallback@VControlKeysManager@@VInterfaceMemberClass@@P82@AEXPAVKeysSavedEvent@@PAV1@@ZV3@@SignalBaseClass@@@8": [
 "0xB79548"
 ],
 "data:??_R0PBV?$MemberCallback@VGadgetClass@@VAvatarCreationInterface@@P82@AEXPAVFlashingGadgetEvent@@PAV1@@ZV3@@SignalBaseClass@@@8": [
@@ -2715,7 +2715,7 @@
 "data:??_R0PBV?$MemberCallback@VToggleButtonDynamicWindow@@VItemOptionObject@@P82@AEXPAVToggleButtonStateEvent@@PAV1@@ZV3@@SignalBaseClass@@@8": [
 "0xB789B0"
 ],
-"data:??_R0PBV?$MemberCallback@XVInterfaceClass@@P81@AEXPAVGadgetGroupToFrontEvent@@PAX@ZV2@@SignalBaseClass@@@8": [
+"data:??_R0PBV?$MemberCallback@XVInterfaceMemberClass@@P81@AEXPAVGadgetGroupToFrontEvent@@PAX@ZV2@@SignalBaseClass@@@8": [
 "0xB79460"
 ],
 "data:??_R0X@8": [
@@ -3522,7 +3522,7 @@
 "data:?_AbilityIndex@SkillAbilityNamesDatabase@@0V?$hash_map@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@IU?$hash@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@U?$equal_to@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@V?$allocator@I@2@@std@@A": [
 "0xBE8DC8"
 ],
-"data:?_ActiveInterface@SlotInfoInterfaceClass@@2PAV1@A": [
+"data:?_ActiveInterface@SlotInfoInterface@@2PAV1@A": [
 "0xBE5E5C"
 ],
 "data:?_ActiveUI@TextGadgetClass@@2PAV1@A": [
