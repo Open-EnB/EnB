@@ -14268,9 +14268,9 @@
  },
  {
   "address": "0x6BCDE0",
-  "symbol": "?Update_Screen_Resolution@Font32Bit@@QAEXXZ",
-  "evidence": "agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was Font32Bit::Update_Resolution",
-  "replaces": "?Update_Resolution@Font32Bit@@QAEXXZ"
+  "symbol": "?Update_Resolution@Font32Bit@@QAEXXZ",
+  "evidence": "thunk-order: public Font32Bit form lands (bucket 12663 in window 12661-12664, IM 2026-12-04); the census name Update_Screen_Resolution misses",
+  "replaces": "?Update_Screen_Resolution@Font32Bit@@QAEXXZ"
  },
  {
   "address": "0x6BE8F0",
