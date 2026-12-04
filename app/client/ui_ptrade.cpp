@@ -403,7 +403,7 @@ void PlayerTradeInterface::Unknown_5E3340()
 {
 	MoneyType money;	// NAME 2 builder
 	DeltaContainer *aux = (DeltaContainer *)Client->As_Space_Client()->AuxData;
-	DeltaTemplate<MoneyType> *t = Unknown_Find_Set_Field_By_String<DeltaTemplate<MoneyType> >(aux, "Money");	// NAME 1 neutral
+	DeltaTemplate<MoneyType> *t = Unknown_Find_Set_Field<DeltaTemplate<MoneyType> >(aux, "Money");	// NAME 1 neutral
 	if (t) money = t->Value;
 	Unknown_5E3210("CREDITS_TRADE00", true, money.Amount_As_Text(false).c_str());
 	Unknown_5E3210("CRED1_TRADE00", true, Unknown0E0.Amount_As_Text(false).c_str());

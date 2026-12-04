@@ -109,7 +109,7 @@ public:
 	void Unknown_5B5320();								// 0x5B5320: the target's texts (lines 1517-1646)
 	void Unknown_5B4680();								// 0x5B4680: the picks set to the item's 'CurrentItemCategory'
 	void Unknown_5B4850();								// 0x5B4850: MANUFACTURE_ACTION 126 of 0 sent, the go button dimmed (0x5B1AF0 inlined twice)
-	UIManuListClass *Unknown_Find_List(const char *field);	// (inline) the formula list named field  // NAME 1: neutral (D10)
+
 	UIManuListClass *Unknown_Find_Valid_List(const char *field);	// (inline) the formula list named field, when its +0x70 is set  // NAME 1: neutral (D10)
 	UIManuListClass *Get_Current_List();				// (inline in 0x5B1ED0 / 0x5B3850) the previous attempts, else the known formulas  // NAME 3 agree qwen+sonnet; was Unknown_Get_List: neutral (D10)
 	void Unknown_5B39B0(int item_id);	// NAME 3 agree qwen+sonnet [item_id]

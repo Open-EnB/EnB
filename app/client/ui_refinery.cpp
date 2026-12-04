@@ -618,7 +618,7 @@ void UIRefineryClass::Unknown_5EDA10(UIManuListClass *list)
 void UIRefineryClass::Unknown_5EDCC0()
 {
 	MoneyType credits;	// NAME 2 builder
-	DeltaTemplate<MoneyType> *money = Unknown_Find_Set_Field_By_String<DeltaTemplate<MoneyType> >((DeltaContainer *)Client->As_Space_Client()->AuxData, "Money");	// NAME 2 builder
+	DeltaContainer *aux = (DeltaContainer *)Client->As_Space_Client()->AuxData; DeltaTemplate<MoneyType> *money = Unknown_Find_Set_Field<DeltaTemplate<MoneyType> >(aux, "Money");	// NAME 2 builder [aux]
 	if (money) {
 		credits = money->Value;
 	}
@@ -652,7 +652,7 @@ void UIRefineryClass::Unknown_5EDFD0()
 	}
 
 	MoneyType credits;	// NAME 2 builder
-	DeltaContainer *root = (DeltaContainer *)Client->As_Space_Client()->AuxData; DeltaTemplate<MoneyType> *money = Unknown_Find_Changed_Field_By_Name<DeltaTemplate<MoneyType> >(root, "Money");	// NAME 2 builder [money 2]
+	DeltaContainer *aux = (DeltaContainer *)Client->As_Space_Client()->AuxData; DeltaTemplate<MoneyType> *money = Unknown_Find_Changed_Field_By_Name<DeltaTemplate<MoneyType> >(aux, "Money");	// NAME 2 builder [aux, money 2]
 	if (money) {
 		credits = money->Value;
 		Set_Text(0, true, credits.Amount_As_Text(false).c_str());
