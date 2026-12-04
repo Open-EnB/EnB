@@ -23,7 +23,7 @@
 #include <vector>
 
 class GadgetCollectionInterface;  // ui_dynamicwindow.h's gadget side (the examination window's +0x84, table 0xAEE298)
-class DynamicElementGadgetClass;
+class DynamicWindowElementGadgetClass;
 class ToggleButtonDynamicWindow;
 class ToggleButtonStateEvent;
 
@@ -38,7 +38,7 @@ protected:
 
 	RefCountPtr<ClientItemPropertyOptionClass> Option;										// +0x64  // NAME 3 agree qwen+sonnet: the FAIL_IF's '!Option'
 	GadgetCollectionInterface *Listener;													// +0x68 (takes the tooltip's gadget)  // NAME 1 [Listener]: as the panel's
-	DynamicElementGadgetClass *Gadget;														// +0x6C (the tooltip's, 'ItemOptionObject')  // NAME 3 agree qwen+sonnet: what it holds
+	DynamicWindowElementGadgetClass *Gadget;														// +0x6C (the tooltip's, 'ItemOptionObject')  // NAME 3 agree qwen+sonnet: what it holds
 	RefCountPtr<ToggleButtonDynamicWindow> Toggle;											// +0x70 (if_check_off.tga / if_check_on.tga)  // NAME 3 agree qwen+sonnet: what it holds
 };
 

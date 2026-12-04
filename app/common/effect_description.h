@@ -28,11 +28,11 @@ class PacketClass;
 
 // An effect's texts and the values their '%value...%' tags show (0x50 bytes; the client has its implicit operator= out
 // of line, 0x83EE00, called where ItemEffectClass's own operator= 0x83EBF0 is inlined: the vector's insert 0x83E810)
-class EffectDescriptionClass  // NAME 2: the client's file effect_description.cpp
+class EffectDescription  // NAME 5 thunk confirmed; was EffectDescriptionClass: 6 of 16 slots land, chance 3.6e-11 (FS 2026-12-04)
 {
 public:
-	EffectDescriptionClass();																			// 0x8320D0
-	EffectDescriptionClass(const std::string &unknown, const std::string &name, const std::string &description);	// 0x832200  // NAME 1 [unknown]: neutral
+	EffectDescription();																			// 0x8320D0  // NAME 5 thunk confirmed
+	EffectDescription(const std::string &unknown, const std::string &name, const std::string &description);	// 0x832200  // NAME 5 thunk confirmed [unknown 2, name 2, description 2]
 	void Add_Name_Value(float value);																	// 0x832310  // NAME 3 agree qwen+sonnet: what it does
 	void Add_Description_Value(float value);															// 0x832530  // NAME 3 agree qwen+sonnet: what it does
 	void Get_Name_Values(std::vector<float> &values) const;												// 0x832750  // NAME 2: what it does
@@ -64,11 +64,11 @@ struct ItemEffectFlagsStruct  // NAME 1: what it is
 };
 
 // One effect of an item (0x58 bytes; its copy 0x5293B0 and destructors 0x5295C0 / 0x5296D0 are the implicit ones)
-class ItemEffectClass : public EffectDescriptionClass  // NAME 3 agree qwen+sonnet: neutral (D10)
+class ItemEffectClass : public EffectDescription  // NAME 3 agree qwen+sonnet: neutral (D10)
 {
 public:
 	ItemEffectClass();																					// 0x834D30
-	ItemEffectClass(const EffectDescriptionClass &description, EffectGeneratorUsageBF usage, ItemEffectFlagsStruct flags);	// 0x834D60 (no caller in the client)
+	ItemEffectClass(const EffectDescription &description, EffectGeneratorUsageBF usage, ItemEffectFlagsStruct flags);	// 0x834D60 (no caller in the client)
 	int Get_Size();																						// 0x834F20 (its bytes in a message)  // NAME 2: as the packets'
 	void Write(PacketClass *raw);																	// 0x834F40  // NAME 2: as the packets'
 	void Read(PacketClass *raw);																		// 0x834F80  // NAME 2: as the packets'

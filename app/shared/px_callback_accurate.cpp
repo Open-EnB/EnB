@@ -290,7 +290,7 @@ bool PxAccurateBoxCallback::Test(PxObject *object)
 	float r = object->Radius;
 	Vector3 low;
 	Vector3 high;
-	Box->Get_Bounds(&low, &high);
+	Box->Get_Corners(&low, &high);
 	return(x < high.X + r && low.X - r < x && y < high.Y + r && low.Y - r < y && z < high.Z + r && low.Z - r < z);
 }
 

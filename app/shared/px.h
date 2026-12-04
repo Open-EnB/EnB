@@ -53,7 +53,7 @@ public:
 	protected: friend class PxList; friend struct PxBoxAccess; virtual void On_Enter(PxBox *b);						// 0x44BAF0 'PxBox::On_Enter'  // NAME 5: thunk order confirmed, binary.md 5.11
 	virtual void On_Exit(PxBox *b); public:							// 0x44BB20 'PxBox::On_Exit'  // NAME 5: thunk order confirmed, binary.md 5.11
 
-	void Get_Bounds(Vector3 *low, Vector3 *high) const;			// 0x44BA70 (FAIL_IF '!(low && high)' l.180)  // NAME 3 agree qwen+sonnet; was Get_Corners: what it does
+	void Get_Corners(Vector3 *low, Vector3 *high) const;			// 0x44BA70 (FAIL_IF '!(low && high)' l.180)  // NAME 5 thunk confirmed [low 2, high 2]; was Get_Bounds: ?Get_Corners@PxBox@@QBEXPAVVector3@@0@Z lands (1 of 81 forms, 0.020 expected), the census name misses under all 81
 	void Remove();											// 0x44BB50 (FAIL_IF '!List' l.200)  // NAME 2: what it does
 	void Set_Self(int self);								// 0x44BB90  // NAME 2 builder: the dump's "Self"
 	void Set_Test(int test);								// 0x44BBD0  // NAME 3 agree qwen+sonnet: the dump's "Test"

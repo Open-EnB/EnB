@@ -19599,9 +19599,9 @@
  },
  {
   "address": "0x44BA70",
-  "symbol": "?Get_Bounds@PxBox@@QBEXPAVVector3@@0@Z",
-  "evidence": "agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was PxBox::Get_Corners",
-  "replaces": "?Get_Corners@PxBox@@QAEXPAVVector3@@0@Z"
+  "symbol": "?Get_Corners@PxBox@@QBEXPAVVector3@@0@Z",
+  "evidence": "thunk order (IM, run 2026-12-04): ?Get_Corners@PxBox@@QBEXPAVVector3@@0@Z lands in bucket 4481, 1 of 81 forms, 0.020 expected; the census name Get_Bounds misses under all 81 forms",
+  "replaces": "?Get_Bounds@PxBox@@QBEXPAVVector3@@0@Z"
  },
  {
   "address": "0x44FE50",
@@ -33792,5 +33792,201 @@
   "evidence": "thunk order (FS, run 2026-12-04): the InterfaceMemberClass slot Update_Render (was Unknown_60): 19 of 25 hierarchy slots land, chance 3.7e-20 (FS 2026-12-04); hash-identical to Kill_Clear_Gadget: the code (a per-frame update) chooses",
   "kind": "function",
   "replaces": "?Unknown_60@StarmapInterface@@UAEXXZ"
+ },
+ {
+  "address": "0x5295C0",
+  "symbol": "??1EffectDescription@@QAE@XZ",
+  "evidence": "thunk order (FS, run 2026-12-04): class EffectDescription (was EffectDescriptionClass) lands in 6 of 16 slots, chance 3.6e-11 (proven)",
+  "kind": "function",
+  "replaces": "??1EffectDescriptionClass@@QAE@XZ"
+ },
+ {
+  "address": "0x6686F0",
+  "symbol": "??0DynamicWindowElementGadgetClass@@QAE@PAVDynamicWindowElement@@@Z",
+  "evidence": "thunk order (FS, run 2026-12-04): class DynamicWindowElementGadgetClass (was DynamicElementGadgetClass) lands in 4 of 5 slots, chance 2.1e-05 (probable)",
+  "kind": "function",
+  "replaces": "??0DynamicElementGadgetClass@@QAE@PAVDynamicWindowElement@@@Z"
+ },
+ {
+  "address": "0x668720",
+  "symbol": "??_GDynamicWindowElementGadgetClass@@UAEPAXI@Z",
+  "evidence": "thunk order (FS, run 2026-12-04): class DynamicWindowElementGadgetClass (was DynamicElementGadgetClass) lands in 4 of 5 slots, chance 2.1e-05 (probable)",
+  "kind": "function",
+  "replaces": "??_GDynamicElementGadgetClass@@UAEPAXI@Z"
+ },
+ {
+  "address": "0x668750",
+  "symbol": "??1DynamicWindowElementGadgetClass@@UAE@XZ",
+  "evidence": "thunk order (FS, run 2026-12-04): class DynamicWindowElementGadgetClass (was DynamicElementGadgetClass) lands in 4 of 5 slots, chance 2.1e-05 (probable)",
+  "kind": "function",
+  "replaces": "??1DynamicElementGadgetClass@@UAE@XZ"
+ },
+ {
+  "address": "0x668770",
+  "symbol": "?Is_Over@DynamicWindowElementGadgetClass@@UAE_NMM@Z",
+  "evidence": "thunk order (FS, run 2026-12-04): class DynamicWindowElementGadgetClass (was DynamicElementGadgetClass) lands in 4 of 5 slots, chance 2.1e-05 (probable)",
+  "kind": "function",
+  "replaces": "?Is_Over@DynamicElementGadgetClass@@UAE_NMM@Z"
+ },
+ {
+  "address": "0x668840",
+  "symbol": "?Get_Bounding_Box@DynamicWindowElementGadgetClass@@UBEXAAVAABoxClass@@@Z",
+  "evidence": "thunk order (FS, run 2026-12-04): class DynamicWindowElementGadgetClass (was DynamicElementGadgetClass) lands in 4 of 5 slots, chance 2.1e-05 (probable)",
+  "kind": "function",
+  "replaces": "?Get_Bounding_Box@DynamicElementGadgetClass@@UBEXAAVAABoxClass@@@Z"
+ },
+ {
+  "address": "0x8320D0",
+  "symbol": "??0EffectDescription@@QAE@XZ",
+  "evidence": "thunk order (FS, run 2026-12-04): class EffectDescription (was EffectDescriptionClass) lands in 6 of 16 slots, chance 3.6e-11 (proven)",
+  "kind": "function",
+  "replaces": "??0EffectDescriptionClass@@QAE@XZ"
+ },
+ {
+  "address": "0x832200",
+  "symbol": "??0EffectDescription@@QAE@ABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@00@Z",
+  "evidence": "thunk order (FS, run 2026-12-04): class EffectDescription (was EffectDescriptionClass) lands in 6 of 16 slots, chance 3.6e-11 (proven)",
+  "kind": "function",
+  "replaces": "??0EffectDescriptionClass@@QAE@ABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@00@Z"
+ },
+ {
+  "address": "0x832310",
+  "symbol": "?Add_Name_Value@EffectDescription@@QAEXM@Z",
+  "evidence": "thunk order (FS, run 2026-12-04): class EffectDescription (was EffectDescriptionClass) lands in 6 of 16 slots, chance 3.6e-11 (proven)",
+  "kind": "function",
+  "replaces": "?Add_Name_Value@EffectDescriptionClass@@QAEXM@Z"
+ },
+ {
+  "address": "0x832530",
+  "symbol": "?Add_Description_Value@EffectDescription@@QAEXM@Z",
+  "evidence": "thunk order (FS, run 2026-12-04): class EffectDescription (was EffectDescriptionClass) lands in 6 of 16 slots, chance 3.6e-11 (proven)",
+  "kind": "function",
+  "replaces": "?Add_Description_Value@EffectDescriptionClass@@QAEXM@Z"
+ },
+ {
+  "address": "0x832750",
+  "symbol": "?Get_Name_Values@EffectDescription@@QBEXAAV?$vector@MV?$allocator@M@std@@@std@@@Z",
+  "evidence": "thunk order (FS, run 2026-12-04): class EffectDescription (was EffectDescriptionClass) lands in 6 of 16 slots, chance 3.6e-11 (proven)",
+  "kind": "function",
+  "replaces": "?Get_Name_Values@EffectDescriptionClass@@QBEXAAV?$vector@MV?$allocator@M@std@@@std@@@Z"
+ },
+ {
+  "address": "0x832930",
+  "symbol": "?Get_Description_Values@EffectDescription@@QBEXAAV?$vector@MV?$allocator@M@std@@@std@@@Z",
+  "evidence": "thunk order (FS, run 2026-12-04): class EffectDescription (was EffectDescriptionClass) lands in 6 of 16 slots, chance 3.6e-11 (proven)",
+  "kind": "function",
+  "replaces": "?Get_Description_Values@EffectDescriptionClass@@QBEXAAV?$vector@MV?$allocator@M@std@@@std@@@Z"
+ },
+ {
+  "address": "0x832B10",
+  "symbol": "?Get_Size@EffectDescription@@QAEHXZ",
+  "evidence": "thunk order (FS, run 2026-12-04): class EffectDescription (was EffectDescriptionClass) lands in 6 of 16 slots, chance 3.6e-11 (proven)",
+  "kind": "function",
+  "replaces": "?Get_Size@EffectDescriptionClass@@QAEHXZ"
+ },
+ {
+  "address": "0x832B90",
+  "symbol": "?Write@EffectDescription@@QAEXPAVPacketClass@@@Z",
+  "evidence": "thunk order (FS, run 2026-12-04): class EffectDescription (was EffectDescriptionClass) lands in 6 of 16 slots, chance 3.6e-11 (proven)",
+  "kind": "function",
+  "replaces": "?Write@EffectDescriptionClass@@QAEXPAVPacketClass@@@Z"
+ },
+ {
+  "address": "0x832CA0",
+  "symbol": "?Read@EffectDescription@@QAEXPAVPacketClass@@@Z",
+  "evidence": "thunk order (FS, run 2026-12-04): class EffectDescription (was EffectDescriptionClass) lands in 6 of 16 slots, chance 3.6e-11 (proven)",
+  "kind": "function",
+  "replaces": "?Read@EffectDescriptionClass@@QAEXPAVPacketClass@@@Z"
+ },
+ {
+  "address": "0x832F20",
+  "symbol": "?Set_Name@EffectDescription@@QAEXABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@Z",
+  "evidence": "thunk order (FS, run 2026-12-04): class EffectDescription (was EffectDescriptionClass) lands in 6 of 16 slots, chance 3.6e-11 (proven)",
+  "kind": "function",
+  "replaces": "?Set_Name@EffectDescriptionClass@@QAEXABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@Z"
+ },
+ {
+  "address": "0x833D00",
+  "symbol": "?Get_Name_Text@EffectDescription@@QBE?AV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@XZ",
+  "evidence": "thunk order (FS, run 2026-12-04): class EffectDescription (was EffectDescriptionClass) lands in 6 of 16 slots, chance 3.6e-11 (proven)",
+  "kind": "function",
+  "replaces": "?Get_Name_Text@EffectDescriptionClass@@QBE?AV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@XZ"
+ },
+ {
+  "address": "0x833D40",
+  "symbol": "?Get_Description@EffectDescription@@QBE?AV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@XZ",
+  "evidence": "thunk order (FS, run 2026-12-04): class EffectDescription (was EffectDescriptionClass) lands in 6 of 16 slots, chance 3.6e-11 (proven)",
+  "kind": "function",
+  "replaces": "?Get_Description@EffectDescriptionClass@@QBE?AV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@XZ"
+ },
+ {
+  "address": "0x833FE0",
+  "symbol": "?Get_Summary@EffectDescription@@QBE?AV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@XZ",
+  "evidence": "thunk order (FS, run 2026-12-04): class EffectDescription (was EffectDescriptionClass) lands in 6 of 16 slots, chance 3.6e-11 (proven)",
+  "kind": "function",
+  "replaces": "?Get_Summary@EffectDescriptionClass@@QBE?AV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@XZ"
+ },
+ {
+  "address": "0x8342A0",
+  "symbol": "?Set_Summary@EffectDescription@@QAEXABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@Z",
+  "evidence": "thunk order (FS, run 2026-12-04): class EffectDescription (was EffectDescriptionClass) lands in 6 of 16 slots, chance 3.6e-11 (proven)",
+  "kind": "function",
+  "replaces": "?Set_Summary@EffectDescriptionClass@@QAEXABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@Z"
+ },
+ {
+  "address": "0x834D60",
+  "symbol": "??0ItemEffectClass@@QAE@ABVEffectDescription@@W4EffectGeneratorUsageBF@@UItemEffectFlagsStruct@@@Z",
+  "evidence": "thunk order (FS, run 2026-12-04): class EffectDescription (was EffectDescriptionClass) lands in 6 of 16 slots, chance 3.6e-11 (proven)",
+  "kind": "function",
+  "replaces": "??0ItemEffectClass@@QAE@ABVEffectDescriptionClass@@W4EffectGeneratorUsageBF@@UItemEffectFlagsStruct@@@Z"
+ },
+ {
+  "address": "0x83C870",
+  "symbol": "??0GameActionValidity@@QAE@XZ",
+  "evidence": "thunk order (FS, run 2026-12-04): class GameActionValidity (was GameActionValidityClass) lands in 2 of 3 slots, chance 9.9e-05 (probable)",
+  "kind": "function",
+  "replaces": "??0GameActionValidityClass@@QAE@XZ"
+ },
+ {
+  "address": "0x83C8A0",
+  "symbol": "??0GameActionValidity@@QAE@IABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@Z",
+  "evidence": "thunk order (FS, run 2026-12-04): class GameActionValidity (was GameActionValidityClass) lands in 2 of 3 slots, chance 9.9e-05 (probable)",
+  "kind": "function",
+  "replaces": "??0GameActionValidityClass@@QAE@IABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@Z"
+ },
+ {
+  "address": "0x83CA30",
+  "symbol": "??_5GameActionValidity@@QAEAAV0@ABV0@@Z",
+  "evidence": "thunk order (FS, run 2026-12-04): class GameActionValidity (was GameActionValidityClass) lands in 2 of 3 slots, chance 9.9e-05 (probable)",
+  "kind": "function",
+  "replaces": "??_5GameActionValidityClass@@QAEAAV0@ABV0@@Z"
+ },
+ {
+  "address": "0x83CC00",
+  "symbol": "??U@YA?AVGameActionValidity@@ABV0@0@Z",
+  "evidence": "thunk order (FS, run 2026-12-04): class GameActionValidity (was GameActionValidityClass) lands in 2 of 3 slots, chance 9.9e-05 (probable)",
+  "kind": "function",
+  "replaces": "??U@YA?AVGameActionValidityClass@@ABV0@0@Z"
+ },
+ {
+  "address": "0x83CE30",
+  "symbol": "??1GameActionValidity@@QAE@XZ",
+  "evidence": "thunk order (FS, run 2026-12-04): class GameActionValidity (was GameActionValidityClass) lands in 2 of 3 slots, chance 9.9e-05 (probable)",
+  "kind": "function",
+  "replaces": "??1GameActionValidityClass@@QAE@XZ"
+ },
+ {
+  "address": "0x83EE00",
+  "symbol": "??4EffectDescription@@QAEAAV0@ABV0@@Z",
+  "evidence": "thunk order (FS, run 2026-12-04): class EffectDescription (was EffectDescriptionClass) lands in 6 of 16 slots, chance 3.6e-11 (proven)",
+  "kind": "function",
+  "replaces": "??4EffectDescriptionClass@@QAEAAV0@ABV0@@Z"
+ },
+ {
+  "address": "0xAF9F48",
+  "symbol": "??_7DynamicWindowElementGadgetClass@@6B@",
+  "evidence": "thunk order (FS, run 2026-12-04): class DynamicWindowElementGadgetClass (was DynamicElementGadgetClass) lands in 4 of 5 slots, chance 2.1e-05 (probable)",
+  "kind": "vtable",
+  "replaces": "??_7DynamicElementGadgetClass@@6B@"
  }
 ]

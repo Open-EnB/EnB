@@ -65,7 +65,7 @@ UIItemExaminationAttributeClass::UIItemExaminationAttributeClass(const RefCountP
 	Add_Element(value);
 	std::string tooltip = attribute->Get_Tooltip();
 	if (!tooltip.empty()) {
-		Gadget = new DynamicElementGadgetClass(this);
+		Gadget = new DynamicWindowElementGadgetClass(this);
 		Gadget->Set_Unknown14(tooltip.c_str());
 		Gadget->Unknown2C_06 = false;
 		Listener->Add_Gadget(Gadget, Listener->Get_Next_Gadget_Id(), -2);
@@ -95,5 +95,5 @@ UIItemExaminationAttributeClass::~UIItemExaminationAttributeClass()
 **	Set_Contents(NULL), clear() and List = NULL (erase(begin, end) or RefCountPtr<>() temporaries change what VC6
 **	inlines in its erase). IE3 (run 2026-11-10): the row UIItemExaminationAttributeClass, constructor 0x533450
 **	(its value column's minimum size a function-local static, guard 0xBE5A60), destructor 0x533AC0 and deleting
-**	0x533A90 exact: label, value and units texts, the tooltip on a DynamicElementGadgetClass (0x6686F0).
+**	0x533A90 exact: label, value and units texts, the tooltip on a DynamicWindowElementGadgetClass (0x6686F0).
 */

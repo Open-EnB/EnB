@@ -10,7 +10,7 @@
 #include "..\shared\unknown_4fac20.h"
 
 // 0x8320D0
-EffectDescriptionClass::EffectDescriptionClass() :
+EffectDescription::EffectDescription() :  // NAME 5 thunk confirmed
 	Unknown00(""),
 	Name(""),
 	Description("")
@@ -18,7 +18,7 @@ EffectDescriptionClass::EffectDescriptionClass() :
 }
 
 // 0x832200
-EffectDescriptionClass::EffectDescriptionClass(const std::string &unknown, const std::string &name, const std::string &description) :
+EffectDescription::EffectDescription(const std::string &unknown, const std::string &name, const std::string &description) :  // NAME 5 thunk confirmed [name 2, description 2]
 	Unknown00(unknown),
 	Name(name),
 	Description(description)
@@ -26,31 +26,31 @@ EffectDescriptionClass::EffectDescriptionClass(const std::string &unknown, const
 }
 
 // 0x832310
-void EffectDescriptionClass::Add_Name_Value(float value)
+void EffectDescription::Add_Name_Value(float value)  // NAME 2 builder [value 2]
 {
 	NameValues.push_back(value);
 }
 
 // 0x832530
-void EffectDescriptionClass::Add_Description_Value(float value)
+void EffectDescription::Add_Description_Value(float value)  // NAME 2 builder [value 2]
 {
 	DescriptionValues.push_back(value);
 }
 
 // 0x832750
-void EffectDescriptionClass::Get_Name_Values(std::vector<float> &values) const
+void EffectDescription::Get_Name_Values(std::vector<float> &values) const  // NAME 2 builder [values 2]
 {
 	values = NameValues;
 }
 
 // 0x832930
-void EffectDescriptionClass::Get_Description_Values(std::vector<float> &values) const
+void EffectDescription::Get_Description_Values(std::vector<float> &values) const  // NAME 2 builder [values 2]
 {
 	values = DescriptionValues;
 }
 
 // 0x832B10: the three strings, then each value list as its count and the values
-int EffectDescriptionClass::Get_Size()
+int EffectDescription::Get_Size()
 {
 	int size = PacketClass::Get_Size(Unknown00);	// NAME 3 agree qwen+sonnet: neutral
 	size += PacketClass::Get_Size(Name);
@@ -61,7 +61,7 @@ int EffectDescriptionClass::Get_Size()
 }
 
 // 0x832B90
-void EffectDescriptionClass::Write(PacketClass *raw)
+void EffectDescription::Write(PacketClass *raw)  // NAME 2 builder [raw 2]
 {
 	raw->Add_Data(Unknown00);
 	raw->Add_Data(Name);
@@ -82,7 +82,7 @@ void EffectDescriptionClass::Write(PacketClass *raw)
 }
 
 // 0x832CA0
-void EffectDescriptionClass::Read(PacketClass *raw)
+void EffectDescription::Read(PacketClass *raw)  // NAME 2 builder [raw 2]
 {
 	raw->Get_Data(&Unknown00);
 	raw->Get_Data(&Name);
@@ -117,7 +117,7 @@ Unknown832E00Struct::Unknown832E00Struct(const std::string &text) :
 }
 
 // 0x832F20
-void EffectDescriptionClass::Set_Name(const std::string &name)
+void EffectDescription::Set_Name(const std::string &name)  // NAME 2 builder [name 2]
 {
 	Name = name;
 }
@@ -278,20 +278,20 @@ static std::string Fill_Values(const std::string &text, const std::vector<float>
 }
 
 // 0x833D00
-std::string EffectDescriptionClass::Get_Name_Text() const
+std::string EffectDescription::Get_Name_Text() const
 {
 	return(Fill_Values(Name, NameValues));
 }
 
 // 0x833D40
-std::string EffectDescriptionClass::Get_Description() const
+std::string EffectDescription::Get_Description() const
 {
 	return(Fill_Values(Description, DescriptionValues));
 }
 static std::string NameDescriptionSeparator("^");	// 0xBF32D8 (between a summary's name and description values)  // NAME 3 agree qwen+sonnet: what it is
 static std::string ValueSeparator(",");				// 0xBF32C0 (after each value of a summary)  // NAME 3 agree qwen+sonnet: what it is
 // 0x833FE0: the name values, then the description values, each followed by ValueSeparator
-std::string EffectDescriptionClass::Get_Summary() const
+std::string EffectDescription::Get_Summary() const
 {
 	std::stringstream summary;	// NAME 1 [summary, it, value, out]: neutral
 	std::vector<float>::const_iterator it;
@@ -329,7 +329,7 @@ inline void Set_Values(const std::vector<std::string> &strings, std::vector<floa
 
 
 // 0x8342A0: the values from a Get_Summary string
-void EffectDescriptionClass::Set_Summary(const std::string &summary)
+void EffectDescription::Set_Summary(const std::string &summary)  // NAME 2 builder [summary 2]
 {
 	std::vector<std::string> name_and_description;
 	Split_String(name_and_description, summary, NameDescriptionSeparator);
@@ -353,7 +353,7 @@ void EffectDescriptionClass::Set_Summary(const std::string &summary)
 /*
 **	Reconstruction notes
 **
-**	The object: EffectDescriptionClass in source order 0x8320D0-0x8342A0 with the statics' initialisers after their
+**	The object: EffectDescription in source order 0x8320D0-0x8342A0 with the statics' initialisers after their
 **	definitions, then its template and <sstream> instances and <xlocale>'s guarded statics 0x834CB0. ItemEffectClass
 **	(0x834D30 on) is another object, item_effect.cpp: it calls the constructor and Get_Size this object inlines.
 **	The names NameValues, DescriptionValues, match_start, match_end, value_iterator, values, strings, name_and_description, name_value_strings, description_value_strings and summary_strings are

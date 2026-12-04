@@ -2,13 +2,13 @@
 #include "gd_dynamicelement.h"
 #include "dynamic_window_render_object.h"
 
-DynamicElementGadgetClass::DynamicElementGadgetClass(DynamicWindowElement *element) :
+DynamicWindowElementGadgetClass::DynamicWindowElementGadgetClass(DynamicWindowElement *element) :
 	GadgetClass(0x55),
 	Element(element)
 {
 }
 
-bool DynamicElementGadgetClass::Is_Over(float x, float y)
+bool DynamicWindowElementGadgetClass::Is_Over(float x, float y)  // NAME 2 builder [x 2, y 2]
 {
 	AABoxClass box;
 	Element->Get_Bounds(box);
@@ -21,7 +21,7 @@ bool DynamicElementGadgetClass::Is_Over(float x, float y)
 	return(false);
 }
 
-void DynamicElementGadgetClass::Get_Bounding_Box(AABoxClass &box) const
+void DynamicWindowElementGadgetClass::Get_Bounding_Box(AABoxClass &box) const  // NAME 2 builder [box 2]
 {
 	Element->Get_Bounds(box);
 }

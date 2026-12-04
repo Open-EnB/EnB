@@ -75,7 +75,7 @@ ItemOptionObject::ItemOptionObject(const RefCountPtr<ClientItemPropertyOptionCla
 	Add_Element(label);
 	std::string tooltip = option->Get_Tooltip();
 	if (!tooltip.empty()) {
-		Gadget = new DynamicElementGadgetClass(this);
+		Gadget = new DynamicWindowElementGadgetClass(this);
 		Gadget->Set_Unknown14(tooltip.c_str());
 		GadgetClass::Set_Tooltip_Name(Gadget, "ItemOptionObject");
 		Listener->Add_Gadget(Gadget, Listener->Get_Next_Gadget_Id(), -1);
