@@ -712,7 +712,7 @@ void MFDInterface::Set_Same_Dir(UIMFDValueStruct &value)
 	}
 }
 
-// 0x5BDED0 exact: the ShieldPercent find out of line as the client (0x5BF2B0, two inline layers), Set_SP_Max's Cast<float> out of line through its two dead Get_String reads // device (D302): dead-read x2 (Set_SP_Max's), holds 0x5BDED0
+// 0x5BDED0 exact: both finds through auxdata.h's Unknown_Find_Set_Field (the names temporaries), the target's client through ClientObjectClass::Get_Client() and Set_SP_Max's value through Get_Value(): the ShieldPercent find out of line as the client's (0x5BF2B0), Set_SP_Max's Cast<float> out of line
 void MFDInterface::Set_SP_Cur(UIMFDValueStruct &value)
 {
 	UIMFDValueStruct max = value;
@@ -882,15 +882,14 @@ void MFDInterface::Set_SP_Cur(UIMFDValueStruct &value)
 		value.Flags |= 8;
 	}
 }
-template<class C> inline C *Unknown_MFD_Field(DeltaContainer *const &root, const char *name) { AuxDataName n(name); DeltaContainer *r = root; C *t = Unknown_Find_Field<C>(r, n); return((t && t->Is_Valid()) ? t : NULL); } template<class C> inline C *Unknown_MFD_Find(DeltaContainer *const &root, const char *name) { return(Unknown_MFD_Field<C>(root, name)); }	// device (D302): inline-layer, holds 0x5BE120 0x5BF350 (auxdata.h's set find by string: 0x5BE120 res 4, D13)	// NAME 1 neutral [root 2, name 2, n 1, r 1, t 1, Unknown_MFD_Find 1, root 2, name 2]: neutral (D10): two inline layers (ui_analyze.cpp's form): the find 0x5BF2B0 out of line in 0x5BDED0 as the client; Is_Valid as one conditional (the if form loses 0x5BDED0 / 0x5BF2B0)
 void MFDInterface::Set_SP_Percent(UIMFDValueStruct &value, bool as_float)
 {
 	DeltaContainer *aux = (DeltaContainer *)value.Target->AuxData;
 	if (aux != NULL) {
 
-		DeltaInterpolator *percent = Unknown_MFD_Find<DeltaInterpolator>(aux, "ShieldPercent");
+		DeltaInterpolator *percent = Unknown_Find_Set_Field<DeltaInterpolator>(aux, "ShieldPercent");
 		if (percent != NULL) {
-			DurationClass time(value.Target->Client->CurrentTime);	// NAME 2 builder: the target's client time
+			DurationClass time(value.Target->Get_Client()->CurrentTime);	// NAME 2 builder: the target's client time
 
 			if (as_float) {
 				value.Float = percent->Get_Value(time);
@@ -907,10 +906,9 @@ void MFDInterface::Set_SP_Max(UIMFDValueStruct &value)
 {
 	DeltaContainer *aux = (DeltaContainer *)value.Target->AuxData;
 	if (aux != NULL) {
-		AuxDataName name("MaxShieldPower");
-		DeltaTemplate<float> *max = Unknown_Find_Set_Field<DeltaTemplate<float> >(aux, name); (void)name.Get_String(); (void)name.Get_String();	// device (D302): dead-read x2, holds 0x546970 0x5BDED0	// two dead reads (D272): the inline budget sends Cast<float> 0x403459 out of line in 0x5BDED0 as the client	// NAME 2 [max 2]: what they hold
+		DeltaTemplate<float> *max = Unknown_Find_Set_Field<DeltaTemplate<float> >(aux, "MaxShieldPower");	// NAME 2 [max 2]: what it holds
 		if (max != NULL) {
-			value.Int = (int)max->Value;
+			value.Int = (int)max->Get_Value();
 			value.Flags |= 4;
 		}
 	}
