@@ -51,6 +51,7 @@ review and the first local round.
 | `classsearch2.py` | Class-name search without a model: variants of our own name (abbreviations, prefixes, suffixes) and a 1.86M-word dictionary (18 processes, ~70 s; at chance so far). |
 | `abbrev.py` | Spelling variants of a name: an abbreviation dictionary both ways (with `classsearch2.ABBR`) and the four case styles; run alone it counts each spelling among the confirmed names (Westwood spells out: `Process` 280 against `Proc` 1). `namevote.py hash` tests the variants of every vote: at chance (2026-11-29), so a vote's own spelling is the one worth testing. |
 | `tryname.py FUNCTION NAME ...` | One function (address or `Class::Method`) against the thunk order, for a builder choosing a name (the `naming` skill): `on order` (the current name is the client's), `HIT` (a candidate is: NAME 5 `thunk probable`), `miss`, or `not testable`; prints the chance of a false hit for the candidates tried. Reads only. |
+| `sigpass.py run|null` | **Current-name signature pass** (S2, 2026-12-04): every non-placeholder symbols.json name at an off / unnamed slot under one signature edit (access, const, virtual, static, callconv, int kind, pointer cv / ref, class relatives; `--pairs` adds pairs), near hits vs the near share's expectation and the shift null; writes hits.tsv (graded), families.tsv, tree.tsv, xfam.tsv, summary.txt to `.work/names/sigpass/`. Uses `dname.py` (decorated-name parser / encoder) and `sigeng.py` (the variants). Seconds. |
 | `tier2_ctx.py`, `tier2_ctx3.py` | Compact per-class contexts for a model (round 3's: destructor slots marked, names already tried, confirmed relatives). |
 | `tier2_eval.py` | Scores model proposals (every file under `proposals/`): each class's open slots renamed, every access / const / `??_E` form, chance = C(n, k) x prod(forms x prob(near)) x candidates tried. `--perm 1000` runs the salted null and sets the threshold (`--fwer`, expected false classes per run). The cross-class pass (300 other classes' candidates per class, `--seed`) is a search: its `CROSS HIT` lines are candidates to look at. METHOD lines are ignored unless `--methods` (the cloud rounds' rule, no threshold): `tier2_methods.py` scores method names. | `--contained` (2026-11-30): a class also owns the slots that spell it inside template arguments or parameters (only names our source declares as a class / struct); `tier2_ctx3.py --contained` lists them as USED IN.
 | `permnull.py` | The salted null: a candidate + two salt characters, K salts at once (numpy). A salt can spell a true name (`HTMLView` + `er`): look at any salted draw far under the rest. |
@@ -65,6 +66,19 @@ review and the first local round.
 | `export.py` | Writes the state and class-renames.tsv (and once, the hits file from a session's per-step hits). |
 | `bodymatch.py`, `oracle2002.py`, `null2002.py` | The 2002 build (binary.md §5.13; the exe from `--other` / `ENB_CLIENT2002`, never in git): retail's functions matched by masked body, the 2002 thunk table as a second window (P2 fit, leave-one-out, gain, `--test SLOT=NAME`), and the salted / conditional nulls. Same hash as retail's: no grading evidence (the conditional null expects 78 of 102). |
 | `classsearch.py`, `rounds.py`, `null.py` | Round 1 (2026-11-26 morning): the dictionary and the iterated token search with its random-name null. Kept for the dictionary and for reproducing round 1 from IM3's `namecheck.tsv`. |
+
+## The current-name signature pass (`sigpass.py`)
+Run it after each naming landing (the state is the tree's: `gapguess.State` plus the current names already in their
+near part, 28 on 2026-12-04): `python tools/re/thunknames/sigpass.py run` (4 s; `--pairs` 11 s). Headline at the
+2026-12-04 run head: 98,711 single-edit candidates over 5,658 off slots, **131 near hits vs 26.5 expected** (shift
+null 28.3), 95 slots with a hit. S2's first run (658f4efde) had 145 vs 26.6 over 5,676 slots; the 14 fewer are the
+S2-A / S2-B groups applied since (those slots are on order now, so no longer tested), the slot count drops by 18 for
+the same reason. Grades (hits.tsv): proven 21 (class or cross-class family), probable 35, lead 36; expected false
+rows per grade in summary.txt (sum of per-slot chances). Leads are chance-level singles: never apply them. The
+cross-class families (`XFAMS` in the file) were chosen after looking at S2's hits: multiply their figures by ~1e4;
+a family that reads 0 hits now (effect ctors int id) is applied. Rules for applying a row: S2's report (int kinds
+through trybatch first, a virtual's change to every override, an access change that breaks a caller's compile is
+evidence against the row). `null` prints the false-hit rate by edit kind alone.
 
 ## A typical round
 1. Propose: write a GUESSES.tsv (slot, name, tier, note), or model proposals as `CLASS<TAB>ours<TAB>candidate`
