@@ -62,7 +62,7 @@ RefCountPtr<UIMFDExtendedContextClass> Unknown_5BF790(ClientObjectClass *self, C
 
 	FAIL_IF(0 == skills)
 		return(NULL);
-	DeltaSkill *skill = (DeltaSkill *)skills->Children[prospect_skill_index];
+	DeltaSkill *skill = (DeltaSkill *)skills->Items[prospect_skill_index];	// NAME 2 builder
 	if (skill->Level.Value == 0)
 		return(NULL);
 

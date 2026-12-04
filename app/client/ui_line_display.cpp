@@ -665,7 +665,7 @@ void LineDisplayInterface::Update_Mission_Messages()
 	if (missions && missions->Is_Changed()) {
 		if (MissionsInitialized) {
 			for (int i = 0; i < 12; i++) {
-				DeltaMission *delta_item = (DeltaMission *)missions->Children[i];
+				DeltaMission *delta_item = (DeltaMission *)missions->Items[i];	// NAME 2 builder
 
 
 				FAIL_IF(!delta_item) continue;
@@ -734,7 +734,7 @@ void LineDisplayInterface::Update_Mission_Messages()
 
 						G_ASSERT(stage_idx >= 0);
 						if (stage_idx >= 0) {
-							DeltaMissionStage *stage_item = (DeltaMissionStage *)delta_item->Stages.Children[stage_idx]; text += stage_item->Text.Get();
+							DeltaMissionStage *stage_item = (DeltaMissionStage *)delta_item->Stages.Items[stage_idx]; text += stage_item->Text.Get();	// NAME 2 builder
 						}
 						Unknown_Strip_Tags(text);
 						Add_Line_7(text.c_str(), 5000, "MessageLine");

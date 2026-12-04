@@ -661,12 +661,12 @@ void UIAnalyzeClass::Unknown_545E40()
 	if (current) {
 		const DeltaItemArrayClass<DeltaPrimaryCategoryClass> *categories = Find_Valid<DeltaItemArrayClass<DeltaPrimaryCategoryClass> >(TargetAuxData, "PrimaryCategories");	// NAME 2 builder: the PrimaryCategories field
 		if (categories) {
-			for (unsigned int a = 0; a < categories->Children.size(); a++) {
-				DeltaPrimaryCategoryClass *primary = (DeltaPrimaryCategoryClass *)categories->Children[a];
-				for (unsigned int b = 0; b < primary->Categories.Children.size(); b++) {
-					ItemCategoryData *category = (ItemCategoryData *)primary->Categories.Children[b];  // NAME 2 builder
-					for (unsigned int c = 0; c < category->Subcategories.Children.size(); c++) {
-						if (current->Get_Value() == ((ItemSubcategoryData *)category->Subcategories.Children[c])->ID.Get_Value()) {
+			for (unsigned int a = 0; a < categories->Items.size(); a++) {	// NAME 1 neutral: a filler name
+				DeltaPrimaryCategoryClass *primary = (DeltaPrimaryCategoryClass *)categories->Items[a];	// NAME 2 builder
+				for (unsigned int b = 0; b < primary->Categories.Items.size(); b++) {	// NAME 1 neutral: a filler name
+					ItemCategoryData *category = (ItemCategoryData *)primary->Categories.Items[b];  // NAME 2 builder
+					for (unsigned int c = 0; c < category->Subcategories.Items.size(); c++) {	// NAME 1 neutral: a filler name
+						if (current->Get_Value() == ((ItemSubcategoryData *)category->Subcategories.Items[c])->ID.Get_Value()) {
 							Update_Category_Icons(a, b, c);
 							return;
 						}

@@ -266,7 +266,7 @@ void UIGroupUnknownE8Class::Build_Formation_Model()
 				FormationModel->Add_Sub_Object_To_Bone(ShipModels[position].Peek(), bone);
 			}
 			for (int i = 0; i < 5; i++) {
-				DeltaGroupMember *member = (DeltaGroupMember *)group->Members.Children[i]; position = member->Position.Value;
+				DeltaGroupMember *member = (DeltaGroupMember *)group->Members.Items[i]; position = member->Position.Value;	// NAME 2 builder
 				if (position >= 0) {
 					ShipModels[position] = Create_NEW(WW3DAssetManager::Get_Instance()->Create_Render_Obj("tsi03a_ShipSml"));
 					Unknown_496AE0(ShipModels[position].Peek(), 0);
@@ -1251,7 +1251,7 @@ void GroupInterface::Unknown_5966A0()
 
 
 
-static inline DeltaGroupMember *Get_Group_Member(const DeltaGroupContainer *g, int i) { return((DeltaGroupMember *)g->Members.Children[i]); }	// device (D302): inline-helper, holds 0x596770 0x598920 (the group's i-th member through one inline layer at 0x596770's five sites: with the element read in place six of the function's inline decisions are wrong, whatever its own weight; F1 g9)	// NAME 3 agree qwen+sonnet [Get_Group_Member 2, g 1, i 1]
+static inline DeltaGroupMember *Get_Group_Member(const DeltaGroupContainer *g, int i) { return((DeltaGroupMember *)g->Members.Items[i]); }	// device (D302): inline-helper, holds 0x596770 0x598920 (the group's i-th member through one inline layer at 0x596770's five sites: with the element read in place six of the function's inline decisions are wrong, whatever its own weight; F1 g9)	// NAME 3 agree qwen+sonnet [Get_Group_Member 2, g 1, i 1]
 // 0x596770
 // exact: auxdata.h's set / changed find with the literal, the fields through Get() / Get_Value(), the client through Get_Client() and both counts const; both loops read the group's i-th member through Get_Group_Member (the first loop's compare and the second loop's head are the client's). The function's own weight decides the two std::string temporaries' inline cut (Add_Member's assign inline, Remove_Member's size called): exact from 2 to 6 nodes above the plain accessor form, here Get_Client() 1 + const old_count 1 (F1 g7 / g8); attempts.py show 0x596770
 void GroupInterface::Unknown_596770(bool arg)
@@ -1875,7 +1875,7 @@ void GroupInterface::Update_Formation_Display()
 			const DeltaGroupContainer *group = Find_Valid<DeltaGroupContainer>(aux, "GroupInfo");	// NAME 2 builder: the GroupInfo field (set)
 			if (group) {
 				for (unsigned int i = 0; i < Members.size(); i++) {
-					Members[i]->Unknown18 = ((DeltaGroupMember *)group->Members.Children[i])->Position.Value;
+					Members[i]->Unknown18 = ((DeltaGroupMember *)group->Members.Items[i])->Position.Value;
 				}
 			}
 		}
@@ -1942,7 +1942,7 @@ void GroupInterface::Remove_Control_Keys(ControlKeysManager *manager)
 **	i == 3 branch on Unknown0C0[2]; 0x5938A0 tests 'Unknown28 == NULL || strcmp' so the inner null test stays.
 **	intrface.h's slots +0x70 / +0x74 take control_keys_manager.h's ControlKeysManager (the client's RTTI;
 **	intrface.h's stand-in ControlKeysManagerClass and its casts went on 2026-11-03).
-**	0x597E40: exact with 6 / 4 / 3 dead Children.size() reads in its three lookup wrappers (13; 92a34cb8's form, back
+**	0x597E40: exact with 6 / 4 / 3 dead Items.size() reads in its three lookup wrappers (13; 92a34cb8's form, back
 **	under D272, which lifted D130's cap of 6): A's two sites call the find 0x5927E0 out of line, B / C's the cast 0x598D80;
 **	the stricmp's string through a named local; its argument is a bool (stored in +0xF0 by byte).
 */

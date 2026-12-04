@@ -107,7 +107,7 @@ public:
 	AuxDataName FullName;				// +0x3C the parent's FullName, then Name (Set_Parent)  // NAME 3 agree qwen+sonnet: describes what it does
 	unsigned int ChangeState;		// +0x70 a DeltaChangeStateType value, or above DELTA_CHANGED once On_Change counts local edits  // NAME 2 builder: the user's name (2026-12-01; no client string names it): reset to DELTA_APPLIED every frame, to DELTA_UNSET by Invalidate, so a change state, not a version; was Version, Unknown70
 	DeltaItem *Parent;				// +0x74  // NAME 3 agree qwen+sonnet: describes what it does
-	int Unknown78;					// +0x78 the position in the parent's Children
+	int Unknown78;					// +0x78 the position in the parent's Items  // NAME 1 neutral: an index its parent sets, no text names it
 	int Unknown7C;					// +0x7C a running index over the tree (Set_Parent)
 	int EncoderMask;					// +0x80 0x3FF: the mask Unknown_00 hands KVEncoderClass's adds (KVEncoderBaseClass::Unknown_Test's even 0x155 / odd 0x2AA bits); 0xCF for Equipped / Cargo  // NAME 2 builder; was Unknown80
 };
@@ -139,9 +139,9 @@ public:
 	// Defined in the root's object 0x4A3B40-0x4A4780 (auxdata.cpp, AuxDataClass's, derived
 	// from this one); which class the client declared it in isn't known
 	bool Decode(LinearBuffer &buf, const DurationClass &base);  // NAME 3 agree qwen+sonnet: describes what it does
-	unsigned int Get_Size() const { return Children.size(); }	// the client's FAIL_IF texts 0xB784AC, 0xB95290 (on item arrays)
+	unsigned int Get_Size() const { return Items.size(); }	// the client's FAIL_IF texts 0xB784AC, 0xB95290 (on item arrays)  // NAME 5 assert: `AuxData->Attachments.Get_Size()` (0xB95290)
 
-	std::vector<DeltaItem *> Children;		// +0x84  // NAME 3 agree qwen+sonnet: describes what it does
+	std::vector<DeltaItem *> Items;		// +0x84  // NAME 5 assert: 'index < Items.size()' (delta_array.h l.93); was Children
 	DeltaLookup *Lookup;							// +0x94 (assert name), made on first use  // NAME 5 assert: delta.cpp's `Lookup`
 	int Unknown98;								// +0x98 the number of indices Set_Parent gave the subtree
 };

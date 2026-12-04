@@ -94,7 +94,7 @@ void InvDataPeekClass::Attach(AuxDataClass *root)
 		if (d) {
 			List = d->As_Container();
 			if (List) {
-				SlotCount = List->Children.size();
+				SlotCount = List->Items.size();
 			}
 		}
 		if (HasMounts) {
@@ -298,7 +298,7 @@ const InvSlotStruct *InvDataPeekClass::Get_Mount(int slot)
 	if ((unsigned int)slot < SlotCount) {
 		if (Mounts) {
 			const InvSlotStruct *m = &Mounts->Get_Value(slot);	// NAME 1 neutral: a filler name
-			Status = (Mounts->Children[slot]->Is_Changed()) ? 0 : 1;
+			Status = (Mounts->Items[slot]->Is_Changed()) ? 0 : 1;
 			return(m);
 		}
 		Status = 1;
@@ -343,7 +343,7 @@ DeltaContainer *InvDataPeekClass::Get_Slot_Container(int slot)
 	Status = 2;
 	if (!List) return(0);
 	if ((unsigned int)slot >= SlotCount) return(0);
-	DeltaItem *ditem = List->Children[slot];  // NAME 2 builder [ditem]
+	DeltaItem *ditem = List->Items[slot];  // NAME 2 builder [ditem]
 	FAIL_IF(!ditem) return(0);
 	DeltaContainer *dcont = ditem->As_Container();
 
@@ -368,7 +368,7 @@ DeltaItem *InvDataPeekClass::Get_Field(int slot, int field)  // NAME 2 builder [
 	if (!dcont) {
 		return(0);
 	}
-	DeltaItem *ditem = dcont->Children[index];  // NAME 2 builder [ditem]
+	DeltaItem *ditem = dcont->Items[index];  // NAME 2 builder [ditem]
 	FAIL_IF(!ditem) {
 		Status = 2;
 		return(0);
@@ -393,14 +393,14 @@ void InvDataPeekClass::Update_Fields()
 {
 	for (int f = 0; f < 14; f++) FieldIndex[f] = -1;
 	if (List) {
-		DeltaItem *ditem = List->Children[0];  // NAME 2 builder [ditem]
+		DeltaItem *ditem = List->Items[0];  // NAME 2 builder [ditem]
 		FAIL_IF(!ditem) return;
 		DeltaContainer *dcont = ditem->As_Container();
 
 		FAIL_IF(!dcont) return;
-		int count = dcont->Children.size();
+		int count = dcont->Items.size();	// NAME 2 builder
 		for (int i = 0; i < count; i++) {
-			ditem = dcont->Children[i];
+			ditem = dcont->Items[i];
 
 
 			FAIL_IF(!ditem) continue;

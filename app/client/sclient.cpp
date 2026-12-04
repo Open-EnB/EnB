@@ -4479,7 +4479,7 @@ bool SpaceClientClass::Is_In_Group()
 	const DeltaGroupContainer *group = Find_Valid<DeltaGroupContainer>(AuxData, "GroupInfo");	// NAME 2 builder: the set GroupInfo field
 	if (group) {
 		for (int i = 0; i < 5; i++) {
-			const char *name = ((DeltaGroupMember *)group->Members.Children[i])->Name.String;
+			const char *name = ((DeltaGroupMember *)group->Members.Items[i])->Name.String;	// NAME 2 builder
 			if (name && strcmp(name, "") != 0) return(true);
 		}
 	}

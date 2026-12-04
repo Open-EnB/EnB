@@ -961,9 +961,9 @@ void UIManuClass::Unknown_5B3260(const UIManuListClass *list)
 	int i = 0;
 	int pick = -1;
 	if (list) {
-		ListCount = list->Children.size();
+		ListCount = list->Items.size();
 		for (i = 0; i < ListCount; i++) {
-			FormulaEntryClass *entry = (FormulaEntryClass *)list->Children[i];
+			FormulaEntryClass *entry = (FormulaEntryClass *)list->Items[i];	// NAME 2 builder
 			const char *name = entry->Unknown120;
 			if (strcmp(name, "") == 0) {
 				ListCount = i;
@@ -1033,7 +1033,7 @@ void UIManuClass::Unknown_5B3850()
 	if (pick >= 0) {
 		const UIManuListClass *list; if (Unknown0BAD) { list = Find_Valid<UIManuListClass>(Get_Target_Aux_Data(), "PreviousAttempts"); } else { list = Find_Valid<UIManuListClass>(Get_Target_Aux_Data(), "KnownFormula"); }	// NAME 2 builder: the list shown, when set
 		if (list) {
-			Unknown_5B39B0(((KnownFormulaData *)list->Children[pick])->ItemID.Get_Value());
+			Unknown_5B39B0(((KnownFormulaData *)list->Items[pick])->ItemID.Get_Value());
 		}
 	}
 }
@@ -1522,7 +1522,7 @@ static std::string Get_Manufacture_Target_Name(AuxDataClass *auxdata, ClientClas
 
 
 
-	int item_template_id = ((DeltaItemContainer *)target_item_auxdata_set->Children[0])->ItemTemplateID.Get_Value();  // NAME 2 builder
+	int item_template_id = ((DeltaItemContainer *)target_item_auxdata_set->Items[0])->ItemTemplateID.Get_Value();  // NAME 2 builder
 	FAIL_IF(item_template_id == -1) return(unknown_item);
 
 	ItemTemplateClass *item_template = Find_Item_Template(item_template_id, (ClientClass *)client);

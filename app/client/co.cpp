@@ -1727,7 +1727,7 @@ void ClientObjectClass::Unknown_6FCB20(bool visible)
 
 // delta_array.h's item accessor (its G_ASSERT on that header's line 93, inline in the damage decals 0x6FD310), written
 // here with the client's file string for the assert, 0xB80078 (the header's own Get_Value names the path this tree includes it by)
-template<class T> static inline const DeltaTemplate<T> *Unknown_Get_Item(const DeltaArray<T> *array, unsigned index) { const std::vector<DeltaItem *> &Items = array->Children; if (!(index < Items.size())) G_Assert_Report("index < Items.size()", "..\\shared/auxdata/delta_array.h", 93); return((DeltaTemplate<T> *)Items[index]); }	// NAME 2 builder [array 2, index 2, Items 2]: what it does; the client's name is unknown (D198)
+template<class T> static inline const DeltaTemplate<T> *Unknown_Get_Item(const DeltaArray<T> *array, unsigned index) { const std::vector<DeltaItem *> &Items = array->Items; if (!(index < Items.size())) G_Assert_Report("index < Items.size()", "..\\shared/auxdata/delta_array.h", 93); return((DeltaTemplate<T> *)Items[index]); }	// NAME 2 builder [array 2, index 2, Items 2]: what it does; the client's name is unknown (D198)
 // the decal pools of co.cpp's decal system (the constructor's MultiFixedPoolDecalSystemClass(3, ...))
 #define NUM_DAMAGE_POOLS 3	// NAME 2 builder: the FAIL_IF's name
 #include "proj_decal_manager.h"
@@ -1804,7 +1804,7 @@ void ClientObjectClass::Unknown_6FD310()
 
 		arrays[0] = t;
 		if (t) {
-			for (int i = 0; i < 15; i++) spot_changed[i] = t->Children[i]->Is_Changed();	// NAME 2 builder [i 1]
+			for (int i = 0; i < 15; i++) spot_changed[i] = t->Items[i]->Is_Changed();	// NAME 2 builder [i 1]
 		} else {
 			memset(spot_changed, 0, sizeof(spot_changed));
 		}
@@ -1814,7 +1814,7 @@ void ClientObjectClass::Unknown_6FD310()
 
 		arrays[1] = t;
 		if (t) {
-			for (int i = 0; i < 10; i++) line_changed[i] = t->Children[i]->Is_Changed();	// NAME 2 builder [i 1]
+			for (int i = 0; i < 10; i++) line_changed[i] = t->Items[i]->Is_Changed();	// NAME 2 builder [i 1]
 		} else {
 			memset(line_changed, 0, sizeof(line_changed));
 		}
@@ -1826,7 +1826,7 @@ void ClientObjectClass::Unknown_6FD310()
 
 		arrays[2] = t;
 		if (t) {
-			for (int i = 0; i < 5; i++) blotch_changed[i] = t->Children[i]->Is_Changed();	// NAME 2 builder [i 1]
+			for (int i = 0; i < 5; i++) blotch_changed[i] = t->Items[i]->Is_Changed();	// NAME 2 builder [i 1]
 		} else {
 			memset(blotch_changed, 0, sizeof(blotch_changed));
 		}

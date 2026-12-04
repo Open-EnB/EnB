@@ -42,8 +42,8 @@ public:
 
 template<class T> DeltaArray<T>::~DeltaArray()  // NAME 5 thunk A
 {
-	for (unsigned int i = 0; i < Children.size(); i++) {
-		delete Children[i];
+	for (unsigned int i = 0; i < Items.size(); i++) {	// NAME 1 neutral: a filler name
+		delete Items[i];
 	}
 }
 
@@ -89,7 +89,7 @@ template<class T> DeltaArray<T>::DeltaArray(const char *name, int count, const T
 
 template<class T> inline const T &DeltaArray<T>::Get_Value(unsigned int index) const  // NAME 2 builder [index 2]
 {
-	const std::vector<DeltaItem *> &Items = Children;  // NAME 2 builder [Items]
+
 	G_ASSERT(index < Items.size());
 	return(((DeltaTemplate<T> *)Items[index])->Value);
 }

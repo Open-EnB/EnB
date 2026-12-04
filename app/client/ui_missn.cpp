@@ -179,7 +179,7 @@ void MissionInterface::Unknown_54()
 }
 
 // auxdata.h's find through a wrapper whose three dead size() reads (no code) spend the inline budget: 0x5C4C90 then calls the find out of line (0x5AA9D0), as the client does
-template<class C> inline const C *Find_Field_Outlined(AuxDataClass *root, const AuxDataName &name) { root->Children.size(); root->Children.size(); root->Children.size(); return(Find<C>(root, name)); }	// NAME 3 agree qwen+sonnet [root 2, name 2]; was Unknown_Find_Field_Outlined: neutral (D10)	// device (D302): dead-read x3, holds 0x5C4C90 0x5AA9D0 (with Is_Active() at the talk-tree test; 0-2 lose both, D1)
+template<class C> inline const C *Find_Field_Outlined(AuxDataClass *root, const AuxDataName &name) { root->Items.size(); root->Items.size(); root->Items.size(); return(Find<C>(root, name)); }	// NAME 3 agree qwen+sonnet [root 2, name 2]; was Unknown_Find_Field_Outlined: neutral (D10)	// device (D302): dead-read x3, holds 0x5C4C90 0x5AA9D0 (with Is_Active() at the talk-tree test; 0-2 lose both, D1)
 
 
 
@@ -320,7 +320,7 @@ void MissionInterface::Unknown_5C4FC0(std::vector<DeltaMission *> &missions)
 
 	missions.reserve(12);
 	for (int i = 0; i < 12; i++) {
-		DeltaMission *delta_item = (DeltaMission *)ad_missions->Children[i];
+		DeltaMission *delta_item = (DeltaMission *)ad_missions->Items[i];	// NAME 2 builder
 
 		FAIL_IF(!delta_item) continue;
 		DeltaMission *mission = delta_item; const char *name = mission->Name.Get();
@@ -449,7 +449,7 @@ void MissionInterface::Unknown_5C5500(unsigned int cur_mission_idx)
 
 		G_ASSERT(stage_idx >= 0);
 		if (stage_idx >= 0) {
-			text += ((DeltaMissionStage *)mission->Stages.Children[stage_idx])->Text.Get();
+			text += ((DeltaMissionStage *)mission->Stages.Items[stage_idx])->Text.Get();
 		}
 	}
 	Unknown_Strip_Tags(text);
@@ -487,7 +487,7 @@ void MissionInterface::Render_Time(unsigned int cur_mission_idx, bool arg) const
 		int stage_idx = mission->Stage.Value - 1;
 
 		G_ASSERT(stage_idx >= 0);
-		if (stage_idx >= 0 && ((DeltaMissionStage *)mission->Stages.Children[stage_idx])->IsTimed.Value) {
+		if (stage_idx >= 0 && ((DeltaMissionStage *)mission->Stages.Items[stage_idx])->IsTimed.Value) {
 			time = mission->StageExpirationTime.Value.Get();
 		} else if (mission->IsTimed.Value) {
 			time = mission->ExpirationTime.Value.Get();
@@ -575,7 +575,7 @@ void MissionInterface::Select_Mission(int new_mission)
 	text += "Mission Steps:\n";
 	int count = mission->StageCount.Value;
 	for (int i = 0; i < count; i++) {
-		const char *step = (i < 20) ? ((DeltaMissionStage *)mission->Stages.Children[i])->Text.Get() : "Error: Designer exceeded MAX_STAGES";
+		const char *step = (i < 20) ? ((DeltaMissionStage *)mission->Stages.Items[i])->Text.Get() : "Error: Designer exceeded MAX_STAGES";	// NAME 2 builder
 		if (!step || !*step) break;
 		char num[8];
 		sprintf(num, "%d. ", i + 1);

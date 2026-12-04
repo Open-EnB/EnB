@@ -104,8 +104,8 @@ static void Sync(DeltaItem *d)
 	d->ChangeState = i == Version.end() ? 0 : i->second;
 	DeltaContainer *c = d->As_Container();
 	if (c != 0) {
-		for (size_t j = 0; j < c->Children.size(); j++) {
-			Sync(c->Children[j]);
+		for (size_t j = 0; j < c->Items.size(); j++) {
+			Sync(c->Items[j]);
 		}
 	}
 }
@@ -213,8 +213,8 @@ static void Leaves(FILE *f, int k, DeltaItem *d)
 {
 	DeltaContainer *c = d->As_Container();
 	if (c != 0) {
-		for (size_t i = 0; i < c->Children.size(); i++) {
-			Leaves(f, k, c->Children[i]);
+		for (size_t i = 0; i < c->Items.size(); i++) {
+			Leaves(f, k, c->Items[i]);
 		}
 		return;
 	}

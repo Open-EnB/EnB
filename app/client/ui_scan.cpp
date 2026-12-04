@@ -845,13 +845,13 @@ void ScannerInterface::Unknown_60F1A0(bool arg)
 		if (reputation) {
 			FactionFont->Set_Hidden(0);
 			FactionFont->Change_Text("", 0);
-			int count = reputation->Faction.Children.size();
+			int count = reputation->Faction.Items.size();	// NAME 2 builder
 			const std::string &name = FactionDatabaseClass::Get_Name(std::string(faction->String));
 			FactionFont->Set_Color(Vector3(0.7f, 0.7f, 0.7f));
 			for (int i = 0; i < count; i++) {
-				const char *faction_name = ((DeltaFaction *)reputation->Faction.Children[i])->Name.Get(); // NAME 3 agree qwen+sonnet; was entry_name: the faction entry string used by the null check and comparison
+				const char *faction_name = ((DeltaFaction *)reputation->Faction.Items[i])->Name.Get(); // NAME 3 agree qwen+sonnet; was entry_name: the faction entry string used by the null check and comparison
 				if (faction_name && strcmp(faction_name, faction->String) == 0) {
-					int reaction = (int)((DeltaFaction *)reputation->Faction.Children[i])->Reaction.Value;
+					int reaction = (int)((DeltaFaction *)reputation->Faction.Items[i])->Reaction.Value;	// NAME 2 builder
 					if (reaction >= 2000) {
 						FactionFont->Set_Color(Vector3(0.1f, 1.0f, 0.1f));
 					} else if (reaction >= -2000) {

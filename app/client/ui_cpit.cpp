@@ -137,7 +137,7 @@ void Get_Lock_States(SpaceClientClass *sclient, bool *lock_speed, bool *lock_ori
 		{
 
 			const DeltaTemplate<bool> *t = Find_Valid<DeltaTemplate<bool> >(avatar->AuxData, "LockSpeed");  // NAME 1 neutral: the field the aux lookup found (named by its type)
-			if (t) *lock_speed = t->Get_Value(); ((DeltaContainer *)avatar->AuxData)->Children.size();	// device (D302): dead-read x1, holds 0x57D6C0 (it lacks one inline call: with none its first Cast inlines)
+			if (t) *lock_speed = t->Get_Value(); ((DeltaContainer *)avatar->AuxData)->Items.size();	// device (D302): dead-read x1, holds 0x57D6C0 (it lacks one inline call: with none its first Cast inlines)
 		}
 		{
 

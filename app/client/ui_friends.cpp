@@ -670,7 +670,7 @@ void UIFriendsClass::Unknown_591C30()
 	const DeltaGroupContainer *group = Find_Valid<DeltaGroupContainer>(aux, "GroupInfo");	// NAME 2 builder: the player's GroupInfo aux field, when set
 	if (group) {
 		for (int i = 0; i < 5; i++) {
-			DeltaGroupMember *member = (DeltaGroupMember *)group->Members.Children[i];
+			DeltaGroupMember *member = (DeltaGroupMember *)group->Members.Items[i];	// NAME 2 builder
 			std::string name(member->Name.Get());	// NAME 2 builder: the group member's name
 
 			if (name.length()) {

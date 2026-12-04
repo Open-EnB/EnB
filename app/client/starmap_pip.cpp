@@ -1280,7 +1280,7 @@ bool StarmapPIPClass::Is_Grouped(ClientObjectClass *co)
 			const DeltaGroupContainer *group = Get_Group_Info(aux);  // NAME 2 builder
 			if (group) {
 				unsigned id = co->Get_Game_ID(); for (int i = 0; i < 5; i++) {	// NAME 2 builder [id, i]: the object's game id, the member slot
-					DeltaGroupMember *member = (DeltaGroupMember *)group->Members.Children[i]; if (id == member->GameID.Get_Value()) {	// NAME 2 builder: the group member in slot i
+					DeltaGroupMember *member = (DeltaGroupMember *)group->Members.Items[i]; if (id == member->GameID.Get_Value()) {	// NAME 2 builder: the group member in slot i
 						return(true);
 					}
 				}
@@ -1291,7 +1291,7 @@ bool StarmapPIPClass::Is_Grouped(ClientObjectClass *co)
 }
 
 // Is_Grouped is expanded here (its AuxDataName and Find_Set_Field 0x7C30E0 out of line through Get_Group_Info, the bool in
-// the dead force slot); its id and member locals give the client's registers in the expanded loop (the Children base
+// the dead force slot); its id and member locals give the client's registers in the expanded loop (the Items base
 // in edi, the element in ecx). attempts.py show 0x7C2850
 // @0x7C2850
 void StarmapPIPClass::Update_Labels(bool force)

@@ -532,7 +532,7 @@ void UIRefineryClass::Unknown_5ED470()
 
 		const UIManuListClass *list = Find_Valid<UIManuListClass>(TargetAuxData, "KnownFormula");	// NAME 2 builder: the target's KnownFormula list, when set
 		if (list) {
-			Send_Item_ID(((FormulaEntryClass *)list->Children[pick])->Unknown1A8);
+			Send_Item_ID(((FormulaEntryClass *)list->Items[pick])->Unknown1A8);
 		}
 	}
 }
@@ -587,9 +587,9 @@ void UIRefineryClass::Unknown_5EDA10(const UIManuListClass *list)
 	int i = 0;
 	int pick = -1;
 	if (list) {
-		EntryCount = list->Children.size();
+		EntryCount = list->Items.size();
 		for (i = 0; i < EntryCount; i++) {
-			FormulaEntryClass *entry = (FormulaEntryClass *)list->Children[i];
+			FormulaEntryClass *entry = (FormulaEntryClass *)list->Items[i];	// NAME 2 builder
 			const char *name = entry->Unknown120;
 			if (strcmp(name, "") == 0) {
 				EntryCount = i;
@@ -696,7 +696,7 @@ static std::string Get_Target_Item_Name(AuxDataClass *auxdata, ClientClass *clie
 
 
 
-	int item_template_id = ((DeltaItemContainer *)target_item_auxdata_set->Children[0])->ItemTemplateID.Get_Value();  // NAME 2 builder
+	int item_template_id = ((DeltaItemContainer *)target_item_auxdata_set->Items[0])->ItemTemplateID.Get_Value();  // NAME 2 builder
 	FAIL_IF(item_template_id == -1) return(unknown_item);
 
 	ItemTemplateClass *item_template = Find_Item_Template(item_template_id, client);	// NAME 2 builder: holds Find_Item_Template(item_template_id, client)

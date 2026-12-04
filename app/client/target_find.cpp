@@ -182,7 +182,7 @@ ClientObjectClass *TargetFindClass::Select_Group_Member(unsigned idx)
 
 	const DeltaGroupContainer *group = Find_Valid<DeltaGroupContainer>((AuxDataClass *)Client->AuxData, "GroupInfo");	// NAME 2 builder: the set GroupInfo field
 	if (group) {
-		int id = ((DeltaGroupMember *)group->Members.Children[idx])->GameID.Value;
+		int id = ((DeltaGroupMember *)group->Members.Items[idx])->GameID.Value;	// NAME 2 builder
 		if (id) {
 			return(Select(Client->Find_Object(id)));
 		}

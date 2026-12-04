@@ -455,7 +455,7 @@ void UIPdaEquipClass::Load_Mounts()
 	if (!aux) return;
 	const DeltaArray<InvSlotStruct> *mounts = Find_Valid<DeltaArray<InvSlotStruct> >(aux, "Inventory.Mounts");	// NAME 2 builder
 	if (!mounts) return;
-	int count = mounts->Children.size();
+	int count = mounts->Items.size();	// NAME 2 builder
 	for (int i = 0; i < count; i++) {
 		const InvSlotStruct &value = mounts->Get_Value(i);	// NAME 2 builder
 		UnknownMountSlotStruct *mount = new UnknownMountSlotStruct;

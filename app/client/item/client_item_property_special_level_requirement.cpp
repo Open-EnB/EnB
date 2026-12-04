@@ -88,7 +88,7 @@ std::vector<ClientItemPropertySpecialLineStruct> ClientItemPropertySpecialLevelR
 	return(lines);
 }
 
-// 0x531080 (the dead aux_data->Children.size() in the failure branch spends the inline budget: the Cast 0x531590 called out of line, as the client's; D272)
+// 0x531080 (the dead aux_data->Items.size() in the failure branch spends the inline budget: the Cast 0x531590 called out of line, as the client's; D272)
 bool ClientItemPropertySpecialLevelRequirementClass::Is_Usable()
 {
 	AuxDataClass *aux_data = (AuxDataClass *)SpaceClient->AuxData;	// NAME 2 builder

@@ -318,7 +318,7 @@ void UIMountClass::Build_Mount_Points()
 		}
 	}
 
-	int count = mounts->Children.size();
+	int count = mounts->Items.size();	// NAME 2 builder
 	Vector2 button_size(-1.0f, -1.0f);	// NAME 1 [button_size, min_v, max_v]: neutral
 	float &button_w = button_size.X; float &button_h = button_size.Y;
 	ViewportClass vp = Camera->Get_Viewport();
@@ -384,7 +384,7 @@ void UIMountClass::Build_Mount_Points()
 	for (int i = 0; i < count; i++) {
 		const InvSlotStruct *mount = &mounts->Get_Value(i);	// NAME 2 builder
 		if (!mount->I00) continue;
-		DeltaString *ds = (DeltaString *)bone_names->Children[i]; const char *bone_name = ds->Get();
+		DeltaString *ds = (DeltaString *)bone_names->Items[i]; const char *bone_name = ds->Get();	// NAME 2 builder [ds 1, bone_name]
 		if (!bone_name) continue;
 		int boneidx = Model->Get_Bone_Index(bone_name);
 		if (strlen(bone_name) != 0) {

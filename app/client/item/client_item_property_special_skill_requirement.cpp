@@ -97,7 +97,7 @@ bool ClientItemPropertySpecialSkillRequirementClass::Is_Usable()
 	int skill_index = SkillNamesDatabase::Find_Skill(Skill.c_str());
 	FAIL_IF(skill_index < 0) return(false);
 	FAIL_IF(skill_index >= (int)skills_aux_data->Get_Size()) return(false);
-	DeltaSkill *skill = (DeltaSkill *)skills_aux_data->Children[skill_index];
+	DeltaSkill *skill = (DeltaSkill *)skills_aux_data->Items[skill_index];	// NAME 2 builder
 	if (skill->Level.Value >= Level) return(true); return(false);
 }
 

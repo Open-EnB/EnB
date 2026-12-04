@@ -84,7 +84,7 @@ void ClientLegoRootClass::On_Aux_Data_Changed(void)
 	if (AuxData->Attachments.Is_Changed()) {
 		unsigned int count = AuxData->Attachments.Get_Size();
 		for (unsigned int i = 0; i < count; i++) {
-			if (AuxData->Attachments.Children[i]->Is_Changed()) {
+			if (AuxData->Attachments.Items[i]->Is_Changed()) {
 				Update_Attachment(i);
 			}
 		}
@@ -106,7 +106,7 @@ void ClientLegoRootClass::Update_Attachment(unsigned int aux_data_index)
 	FAIL_IF(aux_data_index >= AuxData->Attachments.Get_Size()) return;
 	bool create = false;
 	bool data_changed = false;
-	DeltaAttachmentClass *attachment = (DeltaAttachmentClass *)AuxData->Attachments.Children[aux_data_index];
+	DeltaAttachmentClass *attachment = (DeltaAttachmentClass *)AuxData->Attachments.Items[aux_data_index];	// NAME 2 builder
 	LegoIdentifierClass &id = AttachmentIDs[aux_data_index];
 	RefCountPtr<LegoClass> lego;
 

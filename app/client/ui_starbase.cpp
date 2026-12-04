@@ -3119,7 +3119,7 @@ bool StarbaseInterface::Unknown_641EB0(UIStarbaseUnknownCCClass *savatar)
 			const DeltaGroupContainer *group = Find_Valid<DeltaGroupContainer>(aux_data, "GroupInfo");	// NAME 2 builder: the set GroupInfo field
 			if (group) {
 				for (int i = 0; i < 5; i++) {
-					if (savatar->Unknown00 == ((DeltaGroupMember *)group->Members.Children[i])->GameID.Value) {
+					if (savatar->Unknown00 == ((DeltaGroupMember *)group->Members.Items[i])->GameID.Value) {
 						return(true);
 					}
 				}

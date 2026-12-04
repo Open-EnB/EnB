@@ -208,9 +208,9 @@ bool Unknown_70BAC0(SpaceClientClass *client, ClientObjectClass *object)	// NAME
 		const DeltaGroupContainer *group_data = Find_Valid<DeltaGroupContainer>(aux_data, "GroupInfo");  // NAME 2 builder
 
 		FAIL_IF(!group_data) return(false);
-		int count = group_data->Members.Children.size();
+		int count = group_data->Members.Items.size();	// NAME 2 builder
 		for (int i = 0; i < count; i++) {
-			if (((DeltaGroupMember *)group_data->Members.Children[i])->GameID.Get_Value() == object->Get_Game_ID()) return(true);
+			if (((DeltaGroupMember *)group_data->Members.Items[i])->GameID.Get_Value() == object->Get_Game_ID()) return(true);
 		}
 	}
 	return(false);
