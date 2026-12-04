@@ -311,7 +311,7 @@ void ViewUnknown34Class::Unknown_588A70(const char *type, bool follow_mouse, con
 		Flush_Queue();
 		Deactivate();
 	}
-	if (Active) {
+	if (Is_Active()) {
 		Queue_Message(type, follow_mouse, text, width, hide_on_key);
 		return;
 	}
@@ -321,15 +321,15 @@ void ViewUnknown34Class::Unknown_588A70(const char *type, bool follow_mouse, con
 	if (text && width) {
 		Set_Message_Text(text, width);
 	}
-	// (three dead reads of the queue's front: they spend the inline budget the client's source spent, so the appends' _Eos
-	// and the flush's ~message / _Freefront stay out of line as in the client; they emit no code)
-	Queue.front();
-	Queue.front();
-	Queue.front();
+	// (three statement-level inline units after the flush keep the appends' _Eos and the flush's ~message / _Freefront
+	// out of line as in the client: the two Is_Active() tests are two; one dead read of the queue's front is the third)
+	Queue.front();	// device (D302): dead-read x1, holds 0x588A70
+
+
 	FollowMouse = follow_mouse;
 	Activate();
 	SoundLibrary::Play_2D_Sound("Roll_Select02b.wav", 2);
-	if (Active) {
+	if (Is_Active()) {
 		HideOnKey = hide_on_key;
 	}
 }

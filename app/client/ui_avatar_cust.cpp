@@ -522,7 +522,7 @@ void StarbaseAvatarCreationInterface::One_Time()
 	Unknown_54DA50();
 	Unknown_54D8A0();
 	Unknown_5513E0("fa_skin_color.tga");
-	Unknown_5513E0("fa_avatar_color.tga"); Avatar.Peek(); Avatar.Peek(); Avatar.Peek(); Avatar.Peek();	// device (D302): dead-read x4, holds 0x54BD30
+	Unknown_5513E0("fa_avatar_color.tga"); Avatar.Peek(); Avatar.Peek(); Avatar.Peek();	// device (D302): dead-read x3, holds 0x54BD30 (four units after this site: the title's Get_Desc() is one)
 	Avatar->Unknown_780810(client->Peek_Environment_Map_Manager());
 	Avatar->Unknown232 = true;
 	ShipPip->Unknown_84(Avatar);
@@ -538,7 +538,7 @@ void StarbaseAvatarCreationInterface::One_Time()
 	notifier->connect(NULL, new UIAvatarCustCallbackClass(this, function));
 	FontSys *title = TheFontManager->Get_Style("title_buy_avatar00", InterfaceMesh->Peek_Object());
 	if (title) {
-		title->Change_Text(Avatar->Desc.Get_Full_Name().c_str(), 0);
+		title->Change_Text(Avatar->Get_Desc()->Get_Full_Name().c_str(), 0);
 	}
 	Unknown_551520(true);
 	Unknown_551C80();

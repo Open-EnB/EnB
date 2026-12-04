@@ -586,7 +586,7 @@ AvatarCreationInterface::AvatarCreationInterface(UIViewClass *view, LayerClass &
 	if (!keep && !back) {
 		Unknown_Set_Palette("fa_skin_color.tga");
 		Unknown_557950(2, 1, 0);
-		Unknown_Set_Palette("fa_avatar_color.tga"); Unknown08C->Peek_Model(); Unknown08C->Peek_Model();	// device (D302): dead-read x2, holds 0x553AF0
+		Unknown_Set_Palette("fa_avatar_color.tga"); Unknown08C->Peek_Model();	// device (D302): dead-read x1, holds 0x553AF0 (two units after this site: the env map's Get_Desc() is one)
 		Unknown_557950(0, 1, 0);
 		Unknown_557950(1, 1, 0);
 		Unknown_557950(3, 1, 0);
@@ -596,7 +596,7 @@ AvatarCreationInterface::AvatarCreationInterface(UIViewClass *view, LayerClass &
 	}
 
 
-		Unknown08C->Peek_Environment_Map_Manager()->Unknown_760770(UIAvatrEnvMaps[desc->Desc.Race], 1);
+		Unknown08C->Peek_Environment_Map_Manager()->Unknown_760770(UIAvatrEnvMaps[desc->Get_Desc()->Race], 1);
 		Unknown08C->Peek_Unknown194()->Unknown_780810(Unknown08C->Peek_Environment_Map_Manager());
 		Unknown08C->Peek_Unknown194()->Unknown232 = true;
 		Unknown094->Unknown_84(Create_Peek(Unknown08C->Peek_Unknown194()));
