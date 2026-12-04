@@ -185,8 +185,8 @@ void UIGroupOptClass::Unknown_60()
 {
 	SpaceClientClass *sclient = Client->As_Space_Client();
 	FAIL_IF(!sclient) return;
-	DeltaGroupContainer *group = (DeltaGroupContainer *)Unknown_Find_Changed_Field_By_Name<DeltaContainer>((DeltaContainer *)sclient->AuxData, "GroupInfo");	// NAME 2 builder: the GroupInfo field when it changed
-	if (group) {
+
+	if (Unknown_Is_Field_Changed<DeltaContainer>((DeltaContainer *)sclient->AuxData, "GroupInfo")) {
 		Update_Button_States();
 		Update_From_Group_Info();
 	}

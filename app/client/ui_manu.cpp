@@ -490,7 +490,7 @@ void UIManuClass::Unknown_60()
 		bool done = false;
 		if (Unknown0BA4 == 1) {
 
-			UIManuComponentsClass *components = Unknown_Find_Changed_Field_By_Name<UIManuComponentsClass>(TargetAuxData, "ManufactureComponents");	// NAME 2 builder
+			UIManuComponentsClass *components = Unknown_Find_Changed_Field_By_Name<UIManuComponentsClass>(TargetAuxData, "ManufactureComponents");	// NAME 2 builder: the changed ManufactureComponents field (the find, not auxdata.h's Unknown_Is_Field_Changed: through it Cast<UIManuComponentsClass> 0x5B7210 moves its COMDAT)
 			if (components) {
 				Unknown0BA4 = 0;
 				done = true;

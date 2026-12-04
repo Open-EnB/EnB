@@ -249,8 +249,8 @@ void UIRefineryClass::Unknown_60()
 	} else if (Unknown0AF0 != 0) {
 		if (Unknown0AF0 == 1) {
 
-			UIManuComponentsClass *components = Unknown_Find_Changed_Field_By_Name<UIManuComponentsClass>(TargetAuxData, "ManufactureComponents");	// NAME 2 builder
-			if (components) {
+
+			if (Unknown_Is_Field_Changed<UIManuComponentsClass>(TargetAuxData, "ManufactureComponents")) {
 				Unknown0AF0 = 0;
 				Update_Buttons();
 				if (!TutorialPlayed) {

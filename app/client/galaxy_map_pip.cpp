@@ -163,8 +163,8 @@ void GalaxyMapPIPClass::Unknown_53F9E0()
 	}
 	PlayerAuxDataClass *aux = Client->As_Space_Client()->AuxData;	// NAME 2 builder: the space client's AuxData
 	if (aux) {
-		DeltaTemplate<int> *sector = Unknown_Find_Changed_Field_By_Name<DeltaTemplate<int> >((DeltaContainer *)aux, "SectorNum");  // NAME 2 builder
-		if (sector) {
+
+		if (Unknown_Is_Field_Changed<DeltaTemplate<int> >((DeltaContainer *)aux, "SectorNum")) {
 			Unknown_5404E0(false);
 		}
 	}
