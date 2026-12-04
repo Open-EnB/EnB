@@ -20,7 +20,7 @@
 static const char *Unknown_B91C40[4] = { "exit", "button01", "button02", "button03" };	// NAME 1: neutral (D10)
 
 // 0x6B2460
-Unknown6B2460Class::Unknown6B2460Class(SpaceClientClass *client) :
+GMViewMissionsInterfaceClass::GMViewMissionsInterfaceClass(SpaceClientClass *client) :  // NAME 5 thunk confirmed
 	ChatPanelUIBase(client),
 	Slider(NULL),
 	Top(0),
@@ -35,7 +35,7 @@ Unknown6B2460Class::Unknown6B2460Class(SpaceClientClass *client) :
 }
 
 // 0x6B25D0
-Unknown6B2460Class::~Unknown6B2460Class()
+GMViewMissionsInterfaceClass::~GMViewMissionsInterfaceClass()  // NAME 5 thunk confirmed
 {
 	Deactivate();
 	if (Slider) {
@@ -44,7 +44,7 @@ Unknown6B2460Class::~Unknown6B2460Class()
 }
 
 // 0x6B27E0
-void Unknown6B2460Class::One_Time()
+void GMViewMissionsInterfaceClass::One_Time()
 {
 	if (Load_Interface_Mesh("tsi27a", "fa_tsi27a.ini")) {
 		char name[0x40];
@@ -84,15 +84,15 @@ void Unknown6B2460Class::One_Time()
 }
 
 // 0x6B2AB0
-void Unknown6B2460Class::Activate()
+void GMViewMissionsInterfaceClass::Activate()
 {
 	if (!Is_Active()) {
 		InterfaceSortScopeClass sort(this);
 		ChatPanelUIBase::Activate();
 		Clear_List();
 		Top = -1;
-		Set_Slider_Range(0);
-		Unknown_6B32B0(true);
+		Setup_List_Slider(0);
+		Enable_Buttons(true);
 		if (Buttons[0]) {
 			((RenderObjGadgetClass *)Buttons[0])->Unknown_66C360();
 		}
@@ -101,24 +101,24 @@ void Unknown6B2460Class::Activate()
 }
 
 // 0x6B2C30
-void Unknown6B2460Class::Deactivate()
+void GMViewMissionsInterfaceClass::Deactivate()
 {
 	if (Active) {
-		Unknown_6B32B0(false);
+		Enable_Buttons(false);
 		Clear_List();
 		InterfaceMemberClass::Deactivate();
 	}
 }
 
 // 0x6B2D10
-void Unknown6B2460Class::Update_Render()
+void GMViewMissionsInterfaceClass::Update_Render()
 {
-	Unknown_6B2FE0();
-	Unknown_6B31A0();
+	Update_List_Slider();
+	Update_Highlights();
 }
 
 // 0x6B2DF0
-bool Unknown6B2460Class::Process_Input(int key)
+bool GMViewMissionsInterfaceClass::Process_Input(int key)
 {
 	switch (key) {
 		case 1:
@@ -132,7 +132,7 @@ bool Unknown6B2460Class::Process_Input(int key)
 			return(true);
 		case 3:
 			SoundLibrary::Play_2D_Sound("Roll_Select02b.wav", 2);
-			Reset_All_Missions();
+			Remove_All();
 			return(true);
 		case 6:
 		case 7:
@@ -142,14 +142,14 @@ bool Unknown6B2460Class::Process_Input(int key)
 		case 11:
 		case 12:
 			SoundLibrary::Play_2D_Sound("fontclick.wav", 2);
-			Select_Row(key - 6);
+			Process_Selection(key - 6);
 			return(true);
 	}
 	return(false);
 }
 
 // 0x6B2F30
-void Unknown6B2460Class::Change_View(UIViewClass *view, bool arg)
+void GMViewMissionsInterfaceClass::Change_View(UIViewClass *view, bool arg)
 {
 	if (View != view) {
 		InterfaceMemberClass::Change_View(view, arg);
@@ -157,25 +157,25 @@ void Unknown6B2460Class::Change_View(UIViewClass *view, bool arg)
 }
 
 // 0x6B2F60
-void Unknown6B2460Class::Set_Slider_Range(int count)
+void GMViewMissionsInterfaceClass::Setup_List_Slider(int count)	// NAME 5 thunk confirmed; was Set_Slider_Range
 {
 	Slider->Set_Range((float)count, 7.0f, true);
-	Unknown_6B2FE0();
+	Update_List_Slider();
 }
 
 // 0x6B2FE0
-void Unknown6B2460Class::Unknown_6B2FE0()
+void GMViewMissionsInterfaceClass::Update_List_Slider()	// NAME 5 thunk confirmed; was Unknown_6B2FE0
 {
 	int top = (int)Slider->Value;
 	if (Top != top) {
 		Top = top;
-		Unknown_6B3030();
+		Update_Slots();
 	}
 	Slider->Unknown_66FD80(false);
 }
 
 // 0x6B3030
-void Unknown6B2460Class::Unknown_6B3030()
+void GMViewMissionsInterfaceClass::Update_Slots()	// NAME 5 thunk confirmed; was Unknown_6B3030
 {
 	for (int i = 0; i < 7; i++) {
 		unsigned int index = Top + i;
@@ -190,16 +190,16 @@ void Unknown6B2460Class::Unknown_6B3030()
 }
 
 // 0x6B30D0
-void Unknown6B2460Class::Unknown_6B30D0()
+void GMViewMissionsInterfaceClass::Unknown_6B30D0()  // NAME 1 neutral
 {
 	Top = -1;
-	Set_Slider_Range(Items.size());
+	Setup_List_Slider(Items.size());
 	Selected = -1;
 	Buttons[1]->Enable(false);
 }
 
 // 0x6B31A0
-void Unknown6B2460Class::Unknown_6B31A0()
+void GMViewMissionsInterfaceClass::Update_Highlights()	// NAME 5 thunk probable; was Unknown_6B31A0
 {
 	float x = 0.0f;
 	float y = 0.0f;
@@ -214,7 +214,7 @@ void Unknown6B2460Class::Unknown_6B31A0()
 }
 
 // 0x6B3240
-void Unknown6B2460Class::Select_Row(int row)
+void GMViewMissionsInterfaceClass::Process_Selection(int row)	// NAME 5 thunk confirmed; was Select_Row
 {
 	int size = Items.size();
 	if (Top + row < size) {
@@ -224,7 +224,7 @@ void Unknown6B2460Class::Select_Row(int row)
 }
 
 // 0x6B32B0
-void Unknown6B2460Class::Unknown_6B32B0(bool on)
+void GMViewMissionsInterfaceClass::Enable_Buttons(bool on)	// NAME 5 thunk confirmed; was Unknown_6B32B0
 {
 	int i;
 	for (i = 0; i < 4; i++) {
@@ -245,16 +245,16 @@ void Unknown6B2460Class::Unknown_6B32B0(bool on)
 }
 
 // 0x6B3340
-void Unknown6B2460Class::Set_Mission_List(int unknown, std::vector<std::string> *strings)
+void GMViewMissionsInterfaceClass::Set_Mission_List(int unknown, std::vector<std::string> *strings)
 {
 	PlayerID = unknown;
 	Items = *strings;
 	Unknown_6B38B0(0);
-	Unknown_6B32B0(true);
+	Enable_Buttons(true);
 }
 
 // 0x6B35F0
-void Unknown6B2460Class::Reset_Selected_Mission()
+void GMViewMissionsInterfaceClass::Reset_Selected_Mission()
 {
 	int index = Selected;
 	if (index != -1) {
@@ -267,7 +267,7 @@ void Unknown6B2460Class::Reset_Selected_Mission()
 }
 
 // 0x6B3810
-void Unknown6B2460Class::Reset_All_Missions()
+void GMViewMissionsInterfaceClass::Remove_All()	// NAME 5 thunk probable; was Reset_All_Missions
 {
 	GMResetMissionRequestPacketClass packet(PlayerID, NULL, true);
 	Client->Send_Packet(&packet);
@@ -276,14 +276,14 @@ void Unknown6B2460Class::Reset_All_Missions()
 }
 
 // 0x6B38B0
-void Unknown6B2460Class::Unknown_6B38B0(int unknown)
+void GMViewMissionsInterfaceClass::Unknown_6B38B0(int unknown)  // NAME 1 neutral
 {
 	Unknown_6B30D0();
-	Unknown_6B3030();
+	Update_Slots();
 }
 
 // 0x6B3980
-void Unknown6B2460Class::Clear_List()
+void GMViewMissionsInterfaceClass::Clear_List()
 {
 	Items.clear();
 	PlayerID = -1;

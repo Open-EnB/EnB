@@ -14,27 +14,27 @@ class FontSys;				// fontmanager.h's
 
 // The mission log window GM_VIEW_MISSION_LOG 235 opens (0x108 bytes; constructor 0x6B2460 over
 // ui_chat_panel_base.cpp's 0x56D280, destructor 0x6B25D0, tables 0xAFDDCC / 0xAFDDC0 / 0xAFDDB4)
-class Unknown6B2460Class : public ChatPanelUIBase	// NAME 1: neutral (D10), as cpacket.cpp's handler 0x73F1F0 names it
+class GMViewMissionsInterfaceClass : public ChatPanelUIBase  // NAME 5 thunk confirmed; was Unknown6B2460Class: 15 of 15 slots land, chance 8.1e-40 over 2.43M candidates; own slots alone 10/10 1.1e-25 (GW 2026-12-04)
 {
 public:
-	Unknown6B2460Class(SpaceClientClass *client);				// 0x6B2460  // NAME 3 agree qwen+sonnet [client]: ChatPanelUIBase's
-	virtual ~Unknown6B2460Class();						// 0x6B25D0 (deleting 0x6B25A0)
+	GMViewMissionsInterfaceClass(SpaceClientClass *client);				// 0x6B2460  // NAME 5 thunk confirmed [client 2]
+	virtual ~GMViewMissionsInterfaceClass();						// 0x6B25D0 (deleting 0x6B25A0)  // NAME 5 thunk confirmed
 	virtual void One_Time();							// +0x54 0x6B27E0 ('tsi27a', 'fa_tsi27a.ini': the four buttons, the seven rows, the title, the slider)  // NAME 5 thunk confirmed; was Unknown_54: 6 of 8 hierarchy slots land, chance 4.6e-9 (FS 2026-12-04); hash-identical to Use_Time: the code (the base calls the set-up slot +0x10, MFDInterface's is a set-up body) chooses
 	virtual void Activate();							// +0x58 0x6B2AB0 (activated: the list emptied, the buttons on)  // NAME 2 d24: override of the NAME 5 virtual
 	virtual void Deactivate();							// +0x5C 0x6B2C30 (deactivated: the buttons off, the list emptied)	// NAME 5 thunk confirmed; was Unknown_5C: override of the slot the rows name (0x40182F, 0x403D5A, 0x40508D)
 	virtual void Update_Render();							// +0x60 0x6B2D10 (every frame: the slider, the rows lit)  // NAME 5 thunk confirmed; was Unknown_60: 19 of 25 hierarchy slots land, chance 3.7e-20 (FS 2026-12-04); hash-identical to Kill_Clear_Gadget: the code (a per-frame update) chooses
 	virtual bool Process_Input(int key);					// +0x68 0x6B2DF0 (1 exit; 2 'Reset'; 3 'Reset All'; 6-12 the rows)  // NAME 2 d24 [key 3 agree]: InterfaceMemberClass's / override of the NAME 5 virtual
 	virtual void Change_View(UIViewClass *view, bool arg);	// +0x7C 0x6B2F30  // NAME 5 thunk confirmed [view 1, arg 1]; was Unknown_7C: 8 of 9 hierarchy slots land, chance 3.6e-15 (FS 2026-12-04)
-	void Set_Slider_Range(int count);						// 0x6B2F60 (no caller, expanded: the slider over count rows, 7 shown)  // NAME 3 agree qwen+sonnet [count 3 agree]; was Unknown_6B2F60: neutral
-	void Unknown_6B2FE0();								// 0x6B2FE0 (no caller, expanded: Top from the slider's value; the rows refreshed when it moved)
-	void Unknown_6B3030();								// 0x6B3030 (the rows from Top)
+	private: void Setup_List_Slider(int count); public:						// 0x6B2F60 (no caller, expanded: the slider over count rows, 7 shown)	// NAME 5 thunk confirmed [count 3]; was Set_Slider_Range (Unknown_6B2F60): Setup_List_Slider GW: class proven 15/15 5.7e-39 / 8.1e-40, role family 1.1e-18 (LX) (GW 2026-12-04)
+	private: void Update_List_Slider(); public:								// 0x6B2FE0 (no caller, expanded: Top from the slider's value; the rows refreshed when it moved)	// NAME 5 thunk confirmed; was Unknown_6B2FE0: Update_List_Slider GW: class proven, role family 1.2e-16 (LX) (GW 2026-12-04)
+	private: void Update_Slots(); public:								// 0x6B3030 (the rows from Top)	// NAME 5 thunk confirmed; was Unknown_6B3030: Update_Slots GW: class proven, role family 6.6e-12 (LX) (GW 2026-12-04)
 	void Unknown_6B30D0();								// 0x6B30D0 (no caller, expanded: the slider over the whole list, nothing selected, 'Reset' off)
-	void Unknown_6B31A0();								// 0x6B31A0 (no caller, slot +0x60 expands it: the rows under the pointer or selected lit)
-	void Select_Row(int row);						// 0x6B3240 (no caller, slot +0x68 expands it: a row clicked, 'Reset' on)  // NAME 3 agree qwen+sonnet [row 3 agree]; was Unknown_6B3240: neutral
-	void Unknown_6B32B0(bool on);						// 0x6B32B0: the buttons and rows' slot +0x40; 'Reset' off while nothing is selected  // NAME 1 [on]: neutral
+	private: void Update_Highlights(); public:								// 0x6B31A0 (no caller, slot +0x60 expands it: the rows under the pointer or selected lit)	// NAME 5 thunk probable; was Unknown_6B31A0: Update_Highlights GW: 2 of 2 twin slots land at L0, chance 9.3e-4 (GW 2026-12-04)
+	private: void Process_Selection(int row); public:						// 0x6B3240 (no caller, slot +0x68 expands it: a row clicked, 'Reset' on)	// NAME 5 thunk confirmed [row 3]; was Select_Row (Unknown_6B3240): Process_Selection GW: class proven, role family 6.6e-11 (LX) (GW 2026-12-04)
+	private: void Enable_Buttons(bool on); public:						// 0x6B32B0: the buttons and rows' slot +0x40; 'Reset' off while nothing is selected	// NAME 5 thunk confirmed [on 2]; was Unknown_6B32B0: Enable_Buttons GW: class proven, role family 2.8e-9 (LX) (GW 2026-12-04)
 	void Set_Mission_List(int unknown, std::vector<std::string> *strings);	// 0x6B3340 (cpacket.cpp's 0x73F1F0: the packet's +0x0C and its strings)  // NAME 3 agree qwen+sonnet [unknown 1 neutral, strings 1 neutral]; was Unknown_6B3340: what the handler passes
 	void Reset_Selected_Mission();								// 0x6B35F0 (key 2: GM_RESET_MISSION for the selected mission, the mission taken off the list)	// NAME 3 agree qwen+sonnet; was Unknown_6B35F0
-	void Reset_All_Missions();								// 0x6B3810 (key 3: GM_RESET_MISSION for all, the window closed)	// NAME 3 agree qwen+sonnet; was Unknown_6B3810
+	private: void Remove_All(); public:								// 0x6B3810 (key 3: GM_RESET_MISSION for all, the window closed)	// NAME 5 thunk probable; was Reset_All_Missions (Unknown_6B3810): Remove_All GW: 2 of 2 twin slots land at L0, chance 9.3e-4 (GW 2026-12-04)
 	void Unknown_6B38B0(int unknown);					// 0x6B38B0 (no caller, expanded: 0x6B30D0, then the rows; its argument is not read: the client's 'ret 4')  // NAME 1 [unknown]: neutral
 	void Clear_List();								// 0x6B3980 (no caller, expanded: the list emptied, +0xF4 -1)	// NAME 3 agree qwen+sonnet; was Unknown_6B3980
 

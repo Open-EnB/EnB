@@ -21,7 +21,7 @@
 static const char *Unknown_B91B80[4] = { "exit", "button01", "button02", "button03" };	// NAME 1: neutral (D10)
 
 // 0x6AF220
-GMInventoryWindowClass::GMInventoryWindowClass(SpaceClientClass *client) :
+GMEditInvInterfaceClass::GMEditInvInterfaceClass(SpaceClientClass *client) :  // NAME 5 thunk confirmed
 	ChatPanelUIBase(client),
 	Slider(NULL),
 	Top(0),
@@ -39,7 +39,7 @@ GMInventoryWindowClass::GMInventoryWindowClass(SpaceClientClass *client) :
 }
 
 // 0x6AF810
-GMInventoryWindowClass::~GMInventoryWindowClass()
+GMEditInvInterfaceClass::~GMEditInvInterfaceClass()  // NAME 5 thunk confirmed
 {
 	Deactivate();
 	if (Slider) {
@@ -48,7 +48,7 @@ GMInventoryWindowClass::~GMInventoryWindowClass()
 }
 
 // 0x6AFB10
-void GMInventoryWindowClass::One_Time()
+void GMEditInvInterfaceClass::One_Time()
 {
 	if (Load_Interface_Mesh("tsi27a", "fa_tsi27a.ini")) {
 		char name[0x40];
@@ -88,15 +88,15 @@ void GMInventoryWindowClass::One_Time()
 }
 
 // 0x6AFDE0
-void GMInventoryWindowClass::Activate()
+void GMEditInvInterfaceClass::Activate()
 {
 	if (!Is_Active()) {
 		InterfaceSortScopeClass sort(this);
 		ChatPanelUIBase::Activate();
 		Unknown_6B1000();
 		Top = -1;
-		Set_Slider_Range(0);
-		Unknown_6B0940(true);
+		Setup_List_Slider(0);
+		Enable_Buttons(true);
 		if (Buttons[0]) {
 			((RenderObjGadgetClass *)Buttons[0])->Unknown_66C360();
 		}
@@ -105,24 +105,24 @@ void GMInventoryWindowClass::Activate()
 }
 
 // 0x6AFF60
-void GMInventoryWindowClass::Deactivate()
+void GMEditInvInterfaceClass::Deactivate()
 {
 	if (Active) {
-		Unknown_6B0940(false);
+		Enable_Buttons(false);
 		Unknown_6B1000();
 		InterfaceMemberClass::Deactivate();
 	}
 }
 
 // 0x6B0040
-void GMInventoryWindowClass::Update_Render()
+void GMEditInvInterfaceClass::Update_Render()
 {
-	Update_Scroll();
+	Update_List_Slider();
 	Update_Highlights();
 }
 
 // 0x6B0090
-bool GMInventoryWindowClass::Process_Input(int key)
+bool GMEditInvInterfaceClass::Process_Input(int key)
 {
 	switch (key) {
 		case 1:
@@ -146,7 +146,7 @@ bool GMInventoryWindowClass::Process_Input(int key)
 		case 11:
 		case 12:
 			SoundLibrary::Play_2D_Sound("fontclick.wav", 2);
-			Select_Row(key - 6);
+			Process_Selection(key - 6);
 			Items.size();	// dead read (D130, not the client's code): spends the inline budget so the expanded 0x6B0820 calls the map's lower_bound 0x6B18E0 out of line as the client does
 			return(true);
 	}
@@ -154,7 +154,7 @@ bool GMInventoryWindowClass::Process_Input(int key)
 }
 
 // 0x6B0290
-void GMInventoryWindowClass::Change_View(UIViewClass *view, bool arg)
+void GMEditInvInterfaceClass::Change_View(UIViewClass *view, bool arg)
 {
 	if (View != view) {
 		InterfaceMemberClass::Change_View(view, arg);
@@ -162,25 +162,25 @@ void GMInventoryWindowClass::Change_View(UIViewClass *view, bool arg)
 }
 
 // 0x6B02C0
-void GMInventoryWindowClass::Set_Slider_Range(int count)
+void GMEditInvInterfaceClass::Setup_List_Slider(int count)	// NAME 5 thunk confirmed; was Set_Slider_Range
 {
 	Slider->Set_Range((float)count, 7.0f, true);
-	Update_Scroll();
+	Update_List_Slider();
 }
 
 // 0x6B0340
-void GMInventoryWindowClass::Update_Scroll()
+void GMEditInvInterfaceClass::Update_List_Slider()	// NAME 5 thunk confirmed; was Update_Scroll
 {
 	int top = (int)Slider->Value;
 	if (Top != top) {
 		Top = top;
-		Update_Rows();
+		Update_Slots();
 	}
 	Slider->Unknown_66FD80(false);
 }
 
 // 0x6B0390
-bool GMInventoryWindowClass::Is_Heading(unsigned int index)
+bool GMEditInvInterfaceClass::Is_Heading(unsigned int index)
 {
 	if (index < Items.size()) {
 		if (Names.find(Items[index]) != Names.end()) {
@@ -191,7 +191,7 @@ bool GMInventoryWindowClass::Is_Heading(unsigned int index)
 }
 
 // 0x6B0460
-void GMInventoryWindowClass::Update_Rows()
+void GMEditInvInterfaceClass::Update_Slots()	// NAME 5 thunk confirmed; was Update_Rows
 {
 	for (int i = 0; i < 7; i++) {
 		unsigned int index = Top + i;
@@ -211,16 +211,16 @@ void GMInventoryWindowClass::Update_Rows()
 }
 
 // 0x6B05F0
-void GMInventoryWindowClass::Reset_Selection()
+void GMEditInvInterfaceClass::Reset_Selection()
 {
 	Top = -1;
-	Set_Slider_Range(Items.size());
+	Setup_List_Slider(Items.size());
 	Selected = -1;
 	Buttons[1]->Enable(false);
 }
 
 // 0x6B06C0
-void GMInventoryWindowClass::Update_Highlights()
+void GMEditInvInterfaceClass::Update_Highlights()	// NAME 5 thunk probable; was Unknown_6B06C0
 {
 	float x = 0.0f;
 	float y = 0.0f;
@@ -236,7 +236,7 @@ void GMInventoryWindowClass::Update_Highlights()
 }
 
 // 0x6B0820
-void GMInventoryWindowClass::Select_Row(int row)
+void GMEditInvInterfaceClass::Process_Selection(int row)	// NAME 5 thunk confirmed; was Select_Row
 {
 	int size = Items.size();
 	if (Top + row < size) {
@@ -251,7 +251,7 @@ void GMInventoryWindowClass::Select_Row(int row)
 }
 
 // 0x6B0940
-void GMInventoryWindowClass::Unknown_6B0940(bool on)
+void GMEditInvInterfaceClass::Enable_Buttons(bool on)	// NAME 5 thunk confirmed; was Unknown_6B0940
 {
 	int i;
 	for (i = 0; i < 4; i++) {
@@ -272,16 +272,16 @@ void GMInventoryWindowClass::Unknown_6B0940(bool on)
 }
 
 // 0x6B09D0
-void GMInventoryWindowClass::Set_Inventory(int unknown, std::vector<std::string> *strings)
+void GMEditInvInterfaceClass::Set_Inventory(int unknown, std::vector<std::string> *strings)
 {
 	PlayerID = unknown;
 	Items = *strings;
 	Refresh_List(0);
-	Unknown_6B0940(true);
+	Enable_Buttons(true);
 }
 
 // 0x6B0C80
-void GMInventoryWindowClass::Remove_Selected()
+void GMEditInvInterfaceClass::Remove_Selected()
 {
 	int index = Selected;
 	if (index != -1) {
@@ -293,7 +293,7 @@ void GMInventoryWindowClass::Remove_Selected()
 }
 
 // 0x6B0E90
-void GMInventoryWindowClass::Remove_All()
+void GMEditInvInterfaceClass::Remove_All()	// NAME 5 thunk probable; was Unknown_6B0E90
 {
 	GMDestroyItemRequestPacketClass packet(PlayerID, NULL, true);
 	Client->Send_Packet(&packet);
@@ -302,14 +302,14 @@ void GMInventoryWindowClass::Remove_All()
 }
 
 // 0x6B0F30
-void GMInventoryWindowClass::Refresh_List(int unknown)
+void GMEditInvInterfaceClass::Refresh_List(int unknown)
 {
 	Reset_Selection();
-	Update_Rows();
+	Update_Slots();
 }
 
 // 0x6B1000
-void GMInventoryWindowClass::Unknown_6B1000()
+void GMEditInvInterfaceClass::Unknown_6B1000()  // NAME 1 neutral
 {
 	Items.clear();
 	PlayerID = -1;
