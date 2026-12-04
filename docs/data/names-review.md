@@ -10,7 +10,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 5 | the client names it (a string, RTTI, an assert, `__FILE__`, the thunk order) | 1815 | 661 |
 | 4 | unused | 0 | 0 |
 | 3 | two models agree, and the name follows the conventions | 6320 | 0 |
-| 2 | one namer's description of what it is or does | 6977 | 3222 |
+| 2 | one namer's description of what it is or does | 6978 | 3222 |
 | 1 | does not describe: a placeholder, a filler name (untagged declarations score 1 too: declcensus.py) | 18750 | 5207 |
 
 ## For review (score 3 and below)
@@ -24449,6 +24449,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `Assign` | `app/shared/auxdata/delta_string.h:35` | describes what it does |
 | 2 | `Set` | `app/shared/auxdata/delta_string.h:36` | describes what it does |
 | 2 | `Get` | `app/shared/auxdata/delta_string.h:38` | describes what it does |
+| 2 | `Get_Value` | `app/shared/auxdata/delta_template.h:46` | builder: what it returns, as the time field's |
 | 2 | `Write` | `app/shared/auxdata/delta_template.h:88` | builder: DeltaItem's Write (thunk order not testable) |
 | 2 | `Read` | `app/shared/auxdata/delta_template.h:106` | builder: DeltaItem's Read (thunk order not testable) |
 | 2 | `DeltaValueAccessorClass` | `app/shared/auxdata/delta_template.h:121` | builder |
