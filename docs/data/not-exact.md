@@ -7,7 +7,7 @@ comment. The function is the next signature after a comment at column 0, otherwi
 above the line (best effort: check the line). Regenerate with `python tools/re/notexact.py`;
 edit the comments in the code, not this file.
 
-192 entries in 108 files.
+191 entries in 107 files.
 
 | File:line | Function | Form | Comment |
 |---|---|---|---|
@@ -195,7 +195,6 @@ edit the comments in the code, not this file.
 | `app/wwudp/cordcon.cpp:1978` | `Cord_Get_Seq` | marker | NOT EXACT (0x854C90, 0.84, explain.py: order-only): the client loads `value` between the call and the 0xFFFF mask of the short branch, ours after the mask (12 forms tried: attempts.py show 0x854C90). |
 | `app/wwudp/cordcon.cpp:2090` | `CordCon::buildHeader` | mention | NOT EXACT (D64, functional, the file's notes): the datagram header and the ack list (at most 8 acks and 32 resend requests). Masked residue 49, register-only (a dead Active_.size() after the ToAck removeHead site gave 25, the client's out-of-line get 0x401654 in its inlined remove(node, 0); removed under D302); left: the ack loop's registers (the client holds the sequence in edi and tests 'any' in... |
 | `app/wwudp/cordmgr.cpp:655` | `CordMgr::Process_Go_Away_Packet` | mention | NOT EXACT): 06, the address (4 bytes), the port (2), the type it answers, the session (2). Types 4 / 5: the connection on a socket bound to that port, to the sender's address and port, with that session, goes away. Types 0 / 2 (a refused handshake): every connecting record on such a socket to that address dates from 1970, so Pump_Connections gives up. |
-| `libs/wwonline/wlib/unknown_8b45b0.cpp:188` | `Cord_SHA` | marker | NOT EXACT: residue 7 of 283 rows, all in the round loop's preheader: the client reads e into ecx and a into eax before it stores either, and stores a before t and the w pointer; every other row, register and slot is its @0x8B4A90 |
 | `libs/wwonline/wnet/tcpmgr.cpp:468` | `TCPMgr::pumpConnections` | marker | NOT EXACT (0x8BE270): the client keeps retval (edi) live and tests it after the doh branch's createSocket; ours jumps past the test (VC6 knows it is SOCKET_ERROR there) |
 | `ww3d2/unknown_distortion.cpp:323` | `UnknownRippleClass::Unknown_Distort` | mention | NOT EXACT 0x9961E0, run 2026-11-19 BG3): corner1's translation first, the index loop's running row base stepped after j, uvs[i].Set, Matrix4(view) and the end's dead indices.Count() (D272) from the client's bytes; left: the frame (0x1f4 vs 0x208, see attempts.csv) and the loop's registers |
 | `ww3d2/ww3d.cpp:2080` | `WW3D::Set_Gamma` | marker | NOT EXACT 0x9182C0 (register-only: the rectangle block's load order and registers, 5 masked rows; attempts.py show 0x9182C0) EnB: WW3D::Update_Movie_Capture (line 1570 at the freeze): E&B moves the window rectangle to the origin after GetWindowRect, as in its Make_Screen_Shot (0x918B68: the size into right / bottom, left and top zeroed before |
