@@ -32,7 +32,7 @@ RadioMainInterface::RadioMainInterface(SpaceClientClass *client, int state, std:
 RadioMainInterface::~RadioMainInterface()
 {
 	if (Active) {
-		Set_Buttons_Enabled(false);
+		Enable_Buttons(false);
 		InterfaceMemberClass::Deactivate();
 	}
 }
@@ -56,7 +56,7 @@ void RadioMainInterface::Activate()
 	if (!Active) {
 		InterfaceSortScopeClass sort(this);	// NAME 1: neutral (D10)
 		ChatPanelUIBase::Activate();
-		Set_Buttons_Enabled(true);
+		Enable_Buttons(true);
 		if (Buttons[0]) {
 			((RenderObjGadgetClass *)Buttons[0])->Unknown_66C360();
 		}
@@ -67,7 +67,7 @@ void RadioMainInterface::Activate()
 void RadioMainInterface::Deactivate()
 {
 	if (Active) {
-		Set_Buttons_Enabled(false);
+		Enable_Buttons(false);
 		InterfaceMemberClass::Deactivate();
 	}
 }
@@ -218,7 +218,7 @@ void RadioMainInterface::Update_Texts()
 }
 
 // 0x5EA260
-void RadioMainInterface::Set_Buttons_Enabled(bool on)
+void RadioMainInterface::Enable_Buttons(bool on)	// NAME 5 thunk confirmed; was Set_Buttons_Enabled
 {
 	for (int i = 0; i < 4; i++) {
 		if (Buttons[i]) {

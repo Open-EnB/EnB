@@ -202,7 +202,7 @@ void GuildInterface::Activate()
 		Unknown_81AE10(); SortedMembers.size(); SortedMembers.size(); SortedMembers.size(); SortedMembers.size(); SortedMembers.size(); SortedMembers.size();	// device (D302): dead-read x6, holds 0x819FB0; dead reads (D272)
 		Selection = -1;
 		Top = -1;
-		Unknown_81AAD0(0);
+		Setup_List_Slider(0);
 		SelectedName = "";
 		if (Buttons[0]) {
 			((RenderObjGadgetClass *)Buttons[0])->Unknown_66C360();
@@ -212,13 +212,13 @@ void GuildInterface::Activate()
 			LongEntry->Activate();
 			LongEntry->Unknown_64A2B0("");
 			Unknown0C8 = 24;
-			Update_Buttons(false);
+			Enable_Buttons(false);
 			InterfaceMesh->Set_Hidden(true);
 			return;
 		}
 		Request_Rank_Names();
 		Request_Member_List();
-		Update_Buttons(true);
+		Enable_Buttons(true);
 	}
 }
 
@@ -226,7 +226,7 @@ void GuildInterface::Activate()
 void GuildInterface::Deactivate()
 {
 	if (Active) {
-		Update_Buttons(false);
+		Enable_Buttons(false);
 		Clear_Members();
 		Unknown_81AE10();
 		InterfaceMemberClass::Deactivate();
@@ -236,7 +236,7 @@ void GuildInterface::Deactivate()
 // 0x81A330
 void GuildInterface::Update_Render()
 {
-	Unknown_81AB50();
+	Update_List_Slider();
 	Unknown_81B350();
 	Unknown_81CB90();
 	if (Client->As_Space_Client()->Is_Guilded() && GuildListWindow && GuildListWindow->Active) {
@@ -268,7 +268,7 @@ bool GuildInterface::Process_Input(int key)
 			ShortEntry->Unknown_64A270("Recruit Member");
 			ShortEntry->Activate();
 			ShortEntry->Unknown_64A2B0("");
-			Update_Buttons(false);
+			Enable_Buttons(false);
 			return(true);
 		case 8:
 			Unknown0C8 = 8;
@@ -276,7 +276,7 @@ bool GuildInterface::Process_Input(int key)
 			LongEntry->Unknown_64A270("Enter Guild Message");
 			LongEntry->Activate();
 			LongEntry->Unknown_64A2B0("");
-			Update_Buttons(false);
+			Enable_Buttons(false);
 			return(true);
 		case 13:
 			Unknown0C8 = 13;
@@ -284,7 +284,7 @@ bool GuildInterface::Process_Input(int key)
 			LongEntry->Unknown_64A270("Enter Guild Name");
 			LongEntry->Activate();
 			LongEntry->Unknown_64A2B0("");
-			Update_Buttons(false);
+			Enable_Buttons(false);
 			return(true);
 		case 7:
 			Unknown0C8 = 7;
@@ -292,7 +292,7 @@ bool GuildInterface::Process_Input(int key)
 			ShortEntry->Unknown_64A270("Set Member Tag");
 			ShortEntry->Activate();
 			ShortEntry->Unknown_64A2B0("");
-			Update_Buttons(false);
+			Enable_Buttons(false);
 			return(true);
 		case 3:
 		case 4:
@@ -325,7 +325,7 @@ bool GuildInterface::Process_Input(int key)
 		case 20:
 		case 21:
 			SoundLibrary::Play_2D_Sound("fontclick.wav", 2);
-			Select_Row(key - 15); SortedMembers.size();	// device (D302): dead-read x1, holds 0x81A420; dead read (D130)
+			Process_Selection(key - 15); SortedMembers.size();	// device (D302): dead-read x1, holds 0x81A420; dead read (D130)
 			return(true);
 	}
 	return(false);
@@ -349,14 +349,14 @@ void GuildInterface::Change_View(UIViewClass *view, bool arg)  // NAME 1 neutral
 }
 
 // 0x81AAD0
-void GuildInterface::Unknown_81AAD0(int count)  // NAME 1 neutral
+void GuildInterface::Setup_List_Slider(int count)	// NAME 5 thunk confirmed; was Unknown_81AAD0
 {
 	Slider->Set_Range((float)count, 7.0f, true);
-	Unknown_81AB50();
+	Update_List_Slider();
 }
 
 // 0x81AB50
-void GuildInterface::Unknown_81AB50()
+void GuildInterface::Update_List_Slider()	// NAME 5 thunk confirmed; was Unknown_81AB50
 {
 	int top = (int)Slider->Value;
 	if (Top != top) {
@@ -450,7 +450,7 @@ void GuildInterface::Unknown_81AEB0()
 	}
 	int last = SortedMembers.size() - 1;
 	Top = (Top < last) ? Top : last;
-	Unknown_81AAD0(SortedMembers.size());
+	Setup_List_Slider(SortedMembers.size());
 	Buttons[3]->Enable(false);
 	Buttons[4]->Enable(false);
 	Buttons[2]->Enable(false);
@@ -476,12 +476,12 @@ void GuildInterface::Unknown_81B350()
 }
 
 // 0x81B3F0
-void GuildInterface::Select_Row(int index)
+void GuildInterface::Process_Selection(int index)	// NAME 5 thunk confirmed; was Select_Row
 {
 	Selection = Top + index;
 	if (Selection >= 0 && Selection < (int)SortedMembers.size()) {
 		SelectedName = SortedMembers[Selection]->Name;
-		Update_Buttons(true);
+		Enable_Buttons(true);
 	}
 }
 
@@ -511,7 +511,7 @@ void GuildInterface::Unknown_81B610(int key)  // NAME 1 neutral
 }
 
 // 0x81BA60
-void GuildInterface::Update_Buttons(bool on)
+void GuildInterface::Enable_Buttons(bool on)	// NAME 5 thunk confirmed; was Update_Buttons
 {
 	int i;
 	for (i = 0; i < 13; i++) {
@@ -600,7 +600,7 @@ void GuildInterface::Unknown_81C380(std::vector<std::string> lines)
 		Unknown0DC.push_back(member);
 	}
 	Unknown_81AEB0();
-	Update_Buttons(true);
+	Enable_Buttons(true);
 	Update_Slots();
 }
 
@@ -611,14 +611,14 @@ void GuildInterface::Set_Rank_Rights(int rights, int unknown1, int unknown2, int
 	PromoteLimit = unknown1;
 	RemoveLimit = unknown2;
 	DemoteLimit = unknown3;
-	Update_Buttons(true);
+	Enable_Buttons(true);
 }
 
 // 0x81C630 (sclient.cpp 0x751850: GUILD_RANK_NAMES_SECTOR 211's rank names; vector::operator= inline)
 void GuildInterface::Set_Rank_Names(std::vector<GuildRankNameStruct> &ranks)
 {
 	RankNames = ranks;
-	Update_Buttons(true);
+	Enable_Buttons(true);
 }
 
 // 0x81C930
@@ -674,7 +674,7 @@ void GuildInterface::Unknown_81CB90()
 			Close();
 
 		} else {
-			Update_Buttons(true);
+			Enable_Buttons(true);
 		}
 	}
 }

@@ -57,7 +57,7 @@ public:
 	virtual void Update_Render();							// 0x5A2560  // NAME 5 thunk confirmed; was Unknown_60: 19 of 25 hierarchy slots land, chance 3.7e-20 (FS 2026-12-04); hash-identical to Kill_Clear_Gadget: the code (a per-frame update) chooses
 	virtual bool Process_Input(int key);					// 0x5A25B0  // NAME 2 d24 [key 3 agree]: InterfaceMemberClass's / override of the NAME 5 virtual
 	virtual void Change_View(UIViewClass *view, bool arg);	// 0x5A2010  // NAME 5 thunk confirmed [view 1, arg 1]; was Unknown_7C: 8 of 9 hierarchy slots land, chance 3.6e-15 (FS 2026-12-04)
-	void Select_Row(int row);						// 0x5A2730: row picked (FAIL_IFs l.358 / l.359), its description asked for  // NAME 3 agree qwen+sonnet [row 3 agree]; was Unknown_5A2730: neutral
+	protected: void Process_Selection(int row); public:						// 0x5A2730: row picked (FAIL_IFs l.358 / l.359), its description asked for	// NAME 5 thunk confirmed [row 3]; was Select_Row (Unknown_5A2730): Process_Selection 5 of 11 role slots land, chance 6.6e-11 (LX 2026-12-04)
 	void Set_Description_Text(int index, bool show, const char *text);	// 0x5A2900 (FAIL_IF '!font', l.380; no caller)  // NAME 3 agree qwen+sonnet [index 1 neutral, show 1 neutral, text 1 neutral]; was Unknown_5A2900: as ui_manu.cpp's 0x5B1AF0
 	void Set_Sort_Column(int column);					// 0x5A2A30: the sort column picked (again: the order turned round)  // NAME 3 agree qwen+sonnet [column 3 agree]; was Unknown_5A2A30: neutral
 	int Compare_Jobs(UIJobsInfoStruct *a, UIJobsInfoStruct *b, int column);	// 0x5A2AA0: a against b on column  // NAME 3 agree qwen+sonnet [a 1 neutral, b 1 neutral, column 3 agree]; was Unknown_5A2AA0: neutral
@@ -66,8 +66,8 @@ public:
 	protected: void Update_Slots(); public:								// 0x5A3090: the rows refilled	// NAME 5 thunk confirmed; was Refresh_Rows (Unknown_5A3090): Update_Slots family, 4/4 Refresh_Rows 8.3e-7 over 10,594 candidates, 5/5 with CommandsInterface 1.1e-4 over 766k (MH 2026-12-04); protected
 	void Unknown_5A3240();								// 0x5A3240: the buttons by the pick  // NAME 1 neutral
 	void Unknown_5A32B0();								// 0x5A32B0: the slider to the top, the texts and the rows emptied  // NAME 1 neutral
-	void Set_Slider_Range(int count);						// 0x5A3390: the slider over count rows  	// NAME 5 thunk probable [count 3 agree]: Set_Slider_Range kept (hash-identical to Refresh_Scroller_Limit / Setup_List_Slider / Initialize_Size: the code calls the slider's Set_Range, then the top-row update); public (already), family 3/3 0.0083 (MH 2026-12-04)
-	void Update_Scroll_Position();								// 0x5A3400: the first row from the slider (the rows refilled when it moved)	// NAME 3 agree qwen+sonnet; was Unknown_5A3400
+	protected: void Setup_List_Slider(int count); public:						// 0x5A3390: the slider over count rows	// NAME 5 thunk confirmed [count 3]; was Set_Slider_Range: Setup_List_Slider 8 of 10 role slots land, chance 1.1e-18; hash-tied with Refresh_Scroller_Limit: the code pairs it with Update_List_Slider (LX 2026-12-04)
+	protected: void Update_List_Slider(); public:								// 0x5A3400: the first row from the slider (the rows refilled when it moved)	// NAME 5 thunk confirmed; was Update_Scroll_Position (Unknown_5A3400): Update_List_Slider 7 of 9 role slots land, chance 1.2e-16 (LX 2026-12-04)
 	void Unknown_5A3440(int category);					// 0x5A3440: a category picked ('COMBAT JOBS' / 'TRADE JOBS' / 'EXPLORE JOBS')  // NAME 3 agree qwen+sonnet [category]: neutral
 	private: void Accept_Job(); public:								// 0x5A36F0: the pick accepted (StarbaseReqPacketClass 8)	// NAME 5 thunk probable; was Unknown_5A36F0: private (access Q>A 16 hits / 0.69 expected, 0.0026; MH sigpass 2026-12-04)
 	void Clear_Job_Info();								// 0x5A37D0: JobInfo emptied	// NAME 3 agree qwen+sonnet; was Unknown_5A37D0

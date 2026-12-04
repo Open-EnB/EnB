@@ -154,14 +154,14 @@ void FriendsInterface::Activate()
 		for (it = PlayersInfo.begin(); it != PlayersInfo.end(); it++) {
 			delete *it;
 		}
-		PlayersInfo.clear(); Unknown0B0.Peek(); Unknown0B0.Peek(); Unknown0B0.Peek(); Unknown0B0.Peek(); Unknown0B0.Peek(); Unknown0B0.Peek(); Unknown0B0.Peek(); Unknown0B0.Peek();	// device (D302): dead-read x8, holds 0x58FBA0 (the client's Clear_Players_Info 0x5906C0 in place of the loop and clear() does not stand for them, D10)
+		PlayersInfo.clear(); Unknown0B0.Peek(); Unknown0B0.Peek(); Unknown0B0.Peek(); Unknown0B0.Peek(); Unknown0B0.Peek(); Unknown0B0.Peek(); Unknown0B0.Peek(); Unknown0B0.Peek();	// device (D302): dead-read x8, holds 0x58FBA0 (the client's Clear_Players 0x5906C0 in place of the loop and clear() does not stand for them, D10)
 		Unknown_590810();
 		Top = -1;
-		Set_Slider_Range(0);
+		Setup_List_Slider(0);
 		Request_Friend_List();
 
 
-		Set_Buttons_Enabled(true);
+		Enable_Buttons(true);
 		if (Buttons[0]) {
 			((RenderObjGadgetClass *)Buttons[0])->Unknown_66C360();
 		}
@@ -172,8 +172,8 @@ void FriendsInterface::Activate()
 void FriendsInterface::Deactivate()
 {
 	if (Active) {
-		Set_Buttons_Enabled(false);
-		Clear_Players_Info();
+		Enable_Buttons(false);
+		Clear_Players();
 		Unknown_590810();
 		InterfaceMemberClass::Deactivate();
 	}
@@ -186,7 +186,7 @@ void FriendsInterface::Update_Render()
 		Unknown0AE = false;
 		Request_Friend_List();
 	}
-	Unknown_590500();
+	Update_List_Slider();
 	Unknown_590C70();
 	Unknown_590E50();
 	SpaceClientClass *sclient = Client->As_Space_Client();
@@ -272,7 +272,7 @@ bool FriendsInterface::Process_Input(int key)
 		case 18:
 		case 19:
 			SoundLibrary::Play_2D_Sound("fontclick.wav", 2);
-			Unknown_590DB0(key - 13);
+			Process_Selection(key - 13);
 			return(true);
 	}
 	return(false);
@@ -291,14 +291,14 @@ void FriendsInterface::Change_View(UIViewClass *view, bool arg)  // NAME 1 neutr
 }
 
 // 0x590480
-void FriendsInterface::Set_Slider_Range(int count)
+void FriendsInterface::Setup_List_Slider(int count)	// NAME 5 thunk confirmed; was Set_Slider_Range
 {
 	Slider->Set_Range((float)count, 7.0f, true);
-	Unknown_590500();
+	Update_List_Slider();
 }
 
 // 0x590500
-void FriendsInterface::Unknown_590500()
+void FriendsInterface::Update_List_Slider()	// NAME 5 thunk confirmed; was Unknown_590500
 {
 	int top = (int)Slider->Value;
 	if (Top != top) {
@@ -336,7 +336,7 @@ void FriendsInterface::Update_Slots()
 }
 
 // 0x5906C0
-void FriendsInterface::Clear_Players_Info()
+void FriendsInterface::Clear_Players()	// NAME 5 thunk confirmed; was Clear_Players_Info
 {
 	std::vector<FriendsInfoClass *>::iterator it;
 	for (it = PlayersInfo.begin(); it != PlayersInfo.end(); it++) {
@@ -358,7 +358,7 @@ void FriendsInterface::Unknown_590810()
 // 0x5908B0
 void FriendsInterface::Unknown_5908B0()
 {
-	Clear_Players_Info();
+	Clear_Players();
 
 	for (std::list<FriendsInfoClass *>::iterator node = Unknown0C4.begin(); node != Unknown0C4.end(); node++) {
 		FriendsInfoClass *info = *node;
@@ -387,7 +387,7 @@ void FriendsInterface::Unknown_5908B0()
 	}
 
 	Top = -1;
-	Set_Slider_Range(PlayersInfo.size());
+	Setup_List_Slider(PlayersInfo.size());
 	Selection = -1;
 	Buttons[2]->Enable(false);
 	Buttons[4]->Enable(false);
@@ -421,7 +421,7 @@ void FriendsInterface::Unknown_590C70()
 
 
 // 0x590DB0
-void FriendsInterface::Unknown_590DB0(int index)  // NAME 1 neutral
+void FriendsInterface::Process_Selection(int index)	// NAME 5 thunk confirmed; was Unknown_590DB0
 {
 	if (index >= 0 && index < 7) {
 		int size = PlayersInfo.size();
@@ -458,7 +458,7 @@ void FriendsInterface::Unknown_590E50()
 }
 
 // 0x591030
-void FriendsInterface::Set_Buttons_Enabled(bool on)
+void FriendsInterface::Enable_Buttons(bool on)	// NAME 5 thunk confirmed; was Set_Buttons_Enabled
 {
 	int i;
 	for (i = 0; i < 8; i++) {
@@ -614,7 +614,7 @@ void FriendsInterface::Unknown_5913E0(std::vector<std::string> names, std::vecto
 	}
 	Unknown_5908B0();
 	Update_Slots();
-	Set_Buttons_Enabled(true);
+	Enable_Buttons(true);
 }
 
 // 0x5916B0

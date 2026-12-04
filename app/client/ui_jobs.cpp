@@ -206,7 +206,7 @@ void JobsInterface::Deactivate()
 // @0x5A2560
 void JobsInterface::Update_Render()
 {
-	Update_Scroll_Position();
+	Update_List_Slider();
 	MeshInterfaceClass::Update_Render();
 }
 
@@ -245,7 +245,7 @@ bool JobsInterface::Process_Input(int key)
 			case 19:
 			case 20:
 			case 21:
-				Select_Row(key - 12);
+				Process_Selection(key - 12);
 				return(true);
 			case 10:
 				Accept_Job();
@@ -352,7 +352,7 @@ bool JobsInterface::Process_Input(int key)
 
 
 // @0x5A2730
-void JobsInterface::Select_Row(int row)
+void JobsInterface::Process_Selection(int row)	// NAME 5 thunk confirmed; was Select_Row
 {
 	int index = FirstRow + row;
 	FAIL_IF(index >= (int)JobInfo.size()) return;
@@ -536,7 +536,7 @@ void JobsInterface::Unknown_5A3240()
 // @0x5A32B0
 void JobsInterface::Unknown_5A32B0()
 {
-	Set_Slider_Range(0);
+	Setup_List_Slider(0);
 	Unknown_5A3930(NULL, NULL, NULL);
 	Unknown0F8[10]->Enable(false);
 	Update_Slots();
@@ -544,14 +544,14 @@ void JobsInterface::Unknown_5A32B0()
 }
 
 // @0x5A3390
-void JobsInterface::Set_Slider_Range(int count)
+void JobsInterface::Setup_List_Slider(int count)	// NAME 5 thunk confirmed; was Set_Slider_Range
 {
 	ListSlider->Set_Range((float)count, 10.0f, true);
-	Update_Scroll_Position();
+	Update_List_Slider();
 }
 
 // @0x5A3400
-void JobsInterface::Update_Scroll_Position()
+void JobsInterface::Update_List_Slider()	// NAME 5 thunk confirmed; was Update_Scroll_Position
 {
 	int top = (int)ListSlider->Get_Value();
 	if (FirstRow != top) {
@@ -649,7 +649,7 @@ void JobsInterface::Unknown_5A3AF0()
 	if (CurrentCategory >= 0) {
 		Unknown_5A2C50();
 		Update_Slots();
-		Set_Slider_Range(JobInfo.size());
+		Setup_List_Slider(JobInfo.size());
 		FirstRow = (int)ListSlider->Get_Value();
 	}
 }

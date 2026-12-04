@@ -24,11 +24,11 @@ public:
 	virtual void Update_Render();							// +0x60 0x81E860 (every frame: the slider)  // NAME 5 thunk confirmed; was Unknown_60: 19 of 25 hierarchy slots land, chance 3.7e-20 (FS 2026-12-04); hash-identical to Kill_Clear_Gadget: the code (a per-frame update) chooses
 	virtual bool Process_Input(int key);					// +0x68 0x81E920 (the buttons 1-2: Unknown0A8 set)  // NAME 1 [key]: InterfaceMemberClass's  // NAME 2 d24: override of the NAME 5 virtual
 	virtual void Change_View(UIViewClass *view, bool arg);	// +0x7C 0x81E970  // NAME 5 thunk confirmed [view 1, arg 1]; was Unknown_7C: 8 of 9 hierarchy slots land, chance 3.6e-15 (FS 2026-12-04)
-	void Unknown_81E9A0(int count);						// 0x81E9A0 (the slider over count lines, 9 shown)  // NAME 3 agree qwen+sonnet [count]: neutral
-	void Unknown_81EA70();								// 0x81EA70 (Top from the slider's value; the rows refreshed when it moved)  // NAME 1 neutral
+	private: void Setup_List_Slider(int count); public:						// 0x81E9A0 (the slider over count lines, 9 shown)	// NAME 5 thunk confirmed [count 2]; was Unknown_81E9A0: Setup_List_Slider 8 of 10 role slots land, chance 1.1e-18; hash-tied with Refresh_Scroller_Limit: the code pairs it with Update_List_Slider (LX 2026-12-04)
+	private: void Update_List_Slider(); public:								// 0x81EA70 (Top from the slider's value; the rows refreshed when it moved)	// NAME 5 thunk confirmed; was Unknown_81EA70: Update_List_Slider 7 of 9 role slots land, chance 1.2e-16 (LX 2026-12-04)
 	void Refresh_Rows();								// 0x81EB10 (the rows from Top)	// NAME 3 agree qwen+sonnet; was Unknown_81EB10
 	void Clear_Lines();								// 0x81EB90 (the lines emptied)	// NAME 3 agree qwen+sonnet; was Unknown_81EB90
-	void Unknown_81EC50(bool on);						// 0x81EC50 (the buttons' slot +0x40)  // NAME 1 [on]: neutral
+	private: void Enable_Buttons(bool on); public:						// 0x81EC50 (the buttons' slot +0x40)	// NAME 5 thunk confirmed [on 2]; was Unknown_81EC50: Enable_Buttons 4 of 6 role slots land, chance 2.8e-9 (LX 2026-12-04)
 	void Add_Lines(std::vector<std::string> lines);	// 0x81EC90 (the guild window's 0x81C060: lines added)  // NAME 3 agree qwen+sonnet [lines 3 agree]; was Unknown_81EC90: neutral
 	void Set_Slots(std::vector<std::string> lines);	// 0x81EEA0 (the guild window's 0x81C1F0: the lines replaced, the buttons on)  // NAME 5 thunk probable [lines 3 agree]; was Unknown_81EEA0: neutral
 

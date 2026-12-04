@@ -34664,5 +34664,185 @@
   "symbol": "?Process_Selection@FindMembersInterface@@AAEXH@Z",
   "evidence": "thunk order (LX, run 2026-12-04): FindMembersInterface::Process_Selection lands in the thunk window, 5 of 11 role slots land, chance 6.6e-11 (proven); was Unknown_59A290",
   "replaces": "?Unknown_59A290@FindMembersInterface@@QAEXH@Z"
+ },
+ {
+  "address": "0x590480",
+  "symbol": "?Setup_List_Slider@FriendsInterface@@AAEXH@Z",
+  "evidence": "thunk order (LX, run 2026-12-04): FriendsInterface::Setup_List_Slider lands in the thunk window, 8 of 10 role slots land, chance 1.1e-18 (proven); was Set_Slider_Range; hash-tied with Refresh_Scroller_Limit: the code pairs it with Update_List_Slider",
+  "replaces": "?Set_Slider_Range@FriendsInterface@@AAEXH@Z"
+ },
+ {
+  "address": "0x57C8B0",
+  "symbol": "?Setup_List_Slider@CommandsInterface@@AAEXH@Z",
+  "evidence": "thunk order (LX, run 2026-12-04): CommandsInterface::Setup_List_Slider lands in the thunk window, 8 of 10 role slots land, chance 1.1e-18 (proven); was Set_Slider_Range; hash-tied with Refresh_Scroller_Limit: the code pairs it with Update_List_Slider",
+  "replaces": "?Set_Slider_Range@CommandsInterface@@AAEXH@Z"
+ },
+ {
+  "address": "0x5A3390",
+  "symbol": "?Setup_List_Slider@JobsInterface@@IAEXH@Z",
+  "evidence": "thunk order (LX, run 2026-12-04): JobsInterface::Setup_List_Slider lands in the thunk window, 8 of 10 role slots land, chance 1.1e-18 (proven); was Set_Slider_Range; hash-tied with Refresh_Scroller_Limit: the code pairs it with Update_List_Slider",
+  "replaces": "?Set_Slider_Range@JobsInterface@@QAEXH@Z"
+ },
+ {
+  "address": "0x81AAD0",
+  "symbol": "?Setup_List_Slider@GuildInterface@@AAEXH@Z",
+  "evidence": "thunk order (LX, run 2026-12-04): GuildInterface::Setup_List_Slider lands in the thunk window, 8 of 10 role slots land, chance 1.1e-18 (proven); was Unknown_81AAD0; hash-tied with Refresh_Scroller_Limit: the code pairs it with Update_List_Slider",
+  "replaces": "?Unknown_81AAD0@GuildInterface@@QAEXH@Z"
+ },
+ {
+  "address": "0x81E9A0",
+  "symbol": "?Setup_List_Slider@GuildListInterface@@AAEXH@Z",
+  "evidence": "thunk order (LX, run 2026-12-04): GuildListInterface::Setup_List_Slider lands in the thunk window, 8 of 10 role slots land, chance 1.1e-18 (proven); was Unknown_81E9A0; hash-tied with Refresh_Scroller_Limit: the code pairs it with Update_List_Slider",
+  "replaces": "?Unknown_81E9A0@GuildListInterface@@QAEXH@Z"
+ },
+ {
+  "address": "0x5E4C60",
+  "symbol": "?Setup_List_Slider@RadioAdminInterface@@AAEXH@Z",
+  "evidence": "thunk order (LX, run 2026-12-04): RadioAdminInterface::Setup_List_Slider lands in the thunk window, 8 of 10 role slots land, chance 1.1e-18 (proven); was Unknown_5E4C60; hash-tied with Refresh_Scroller_Limit: the code pairs it with Update_List_Slider",
+  "replaces": "?Unknown_5E4C60@RadioAdminInterface@@QAEXH@Z"
+ },
+ {
+  "address": "0x5E7F90",
+  "symbol": "?Setup_List_Slider@RadioListInterface@@AAEXH@Z",
+  "evidence": "thunk order (LX, run 2026-12-04): RadioListInterface::Setup_List_Slider lands in the thunk window, 8 of 10 role slots land, chance 1.1e-18 (proven); was Unknown_5E7F90; hash-tied with Refresh_Scroller_Limit: the code pairs it with Update_List_Slider",
+  "replaces": "?Unknown_5E7F90@RadioListInterface@@QAEXH@Z"
+ },
+ {
+  "address": "0x5E8000",
+  "symbol": "?Update_List_Slider@RadioListInterface@@AAEXXZ",
+  "evidence": "thunk order (LX, run 2026-12-04): RadioListInterface::Update_List_Slider lands in the thunk window, 7 of 9 role slots land, chance 1.2e-16 (proven); was Update_Top",
+  "replaces": "?Update_Top@RadioListInterface@@QAEXXZ"
+ },
+ {
+  "address": "0x5E4CD0",
+  "symbol": "?Update_List_Slider@RadioAdminInterface@@AAEXXZ",
+  "evidence": "thunk order (LX, run 2026-12-04): RadioAdminInterface::Update_List_Slider lands in the thunk window, 7 of 9 role slots land, chance 1.2e-16 (proven); was Update_Top",
+  "replaces": "?Update_Top@RadioAdminInterface@@QAEXXZ"
+ },
+ {
+  "address": "0x57C980",
+  "symbol": "?Update_List_Slider@CommandsInterface@@AAEXXZ",
+  "evidence": "thunk order (LX, run 2026-12-04): CommandsInterface::Update_List_Slider lands in the thunk window, 7 of 9 role slots land, chance 1.2e-16 (proven); was Update_Top_Row",
+  "replaces": "?Update_Top_Row@CommandsInterface@@QAEXXZ"
+ },
+ {
+  "address": "0x5A3400",
+  "symbol": "?Update_List_Slider@JobsInterface@@IAEXXZ",
+  "evidence": "thunk order (LX, run 2026-12-04): JobsInterface::Update_List_Slider lands in the thunk window, 7 of 9 role slots land, chance 1.2e-16 (proven); was Update_Scroll_Position",
+  "replaces": "?Update_Scroll_Position@JobsInterface@@QAEXXZ"
+ },
+ {
+  "address": "0x590500",
+  "symbol": "?Update_List_Slider@FriendsInterface@@AAEXXZ",
+  "evidence": "thunk order (LX, run 2026-12-04): FriendsInterface::Update_List_Slider lands in the thunk window, 7 of 9 role slots land, chance 1.2e-16 (proven); was Unknown_590500",
+  "replaces": "?Unknown_590500@FriendsInterface@@QAEXXZ"
+ },
+ {
+  "address": "0x81AB50",
+  "symbol": "?Update_List_Slider@GuildInterface@@AAEXXZ",
+  "evidence": "thunk order (LX, run 2026-12-04): GuildInterface::Update_List_Slider lands in the thunk window, 7 of 9 role slots land, chance 1.2e-16 (proven); was Unknown_81AB50",
+  "replaces": "?Unknown_81AB50@GuildInterface@@QAEXXZ"
+ },
+ {
+  "address": "0x81EA70",
+  "symbol": "?Update_List_Slider@GuildListInterface@@AAEXXZ",
+  "evidence": "thunk order (LX, run 2026-12-04): GuildListInterface::Update_List_Slider lands in the thunk window, 7 of 9 role slots land, chance 1.2e-16 (proven); was Unknown_81EA70",
+  "replaces": "?Unknown_81EA70@GuildListInterface@@QAEXXZ"
+ },
+ {
+  "address": "0x5EA260",
+  "symbol": "?Enable_Buttons@RadioMainInterface@@AAEX_N@Z",
+  "evidence": "thunk order (LX, run 2026-12-04): RadioMainInterface::Enable_Buttons lands in the thunk window, 4 of 6 role slots land, chance 2.8e-9 (proven); was Set_Buttons_Enabled",
+  "replaces": "?Set_Buttons_Enabled@RadioMainInterface@@QAEX_N@Z"
+ },
+ {
+  "address": "0x591030",
+  "symbol": "?Enable_Buttons@FriendsInterface@@AAEX_N@Z",
+  "evidence": "thunk order (LX, run 2026-12-04): FriendsInterface::Enable_Buttons lands in the thunk window, 4 of 6 role slots land, chance 2.8e-9 (proven); was Set_Buttons_Enabled",
+  "replaces": "?Set_Buttons_Enabled@FriendsInterface@@QAEX_N@Z"
+ },
+ {
+  "address": "0x81BA60",
+  "symbol": "?Enable_Buttons@GuildInterface@@AAEX_N@Z",
+  "evidence": "thunk order (LX, run 2026-12-04): GuildInterface::Enable_Buttons lands in the thunk window, 4 of 6 role slots land, chance 2.8e-9 (proven); was Update_Buttons",
+  "replaces": "?Update_Buttons@GuildInterface@@QAEX_N@Z"
+ },
+ {
+  "address": "0x57CB20",
+  "symbol": "?Enable_Buttons@CommandsInterface@@AAEX_N@Z",
+  "evidence": "thunk order (LX, run 2026-12-04): CommandsInterface::Enable_Buttons lands in the thunk window, 4 of 6 role slots land, chance 2.8e-9 (proven); was Unknown_57CB20",
+  "replaces": "?Unknown_57CB20@CommandsInterface@@QAEX_N@Z"
+ },
+ {
+  "address": "0x81EC50",
+  "symbol": "?Enable_Buttons@GuildListInterface@@AAEX_N@Z",
+  "evidence": "thunk order (LX, run 2026-12-04): GuildListInterface::Enable_Buttons lands in the thunk window, 4 of 6 role slots land, chance 2.8e-9 (proven); was Unknown_81EC50",
+  "replaces": "?Unknown_81EC50@GuildListInterface@@QAEX_N@Z"
+ },
+ {
+  "address": "0x5E5A40",
+  "symbol": "?Enable_Buttons@RadioAdminInterface@@AAEX_N@Z",
+  "evidence": "thunk order (LX, run 2026-12-04): RadioAdminInterface::Enable_Buttons lands in the thunk window, 4 of 6 role slots land, chance 2.8e-9 (proven); was Unknown_5E5A40",
+  "replaces": "?Unknown_5E5A40@RadioAdminInterface@@QAEX_N@Z"
+ },
+ {
+  "address": "0x5E8860",
+  "symbol": "?Enable_Buttons@RadioListInterface@@AAEX_N@Z",
+  "evidence": "thunk order (LX, run 2026-12-04): RadioListInterface::Enable_Buttons lands in the thunk window, 4 of 6 role slots land, chance 2.8e-9 (proven); was Unknown_5E8860",
+  "replaces": "?Unknown_5E8860@RadioListInterface@@QAEX_N@Z"
+ },
+ {
+  "address": "0x81B3F0",
+  "symbol": "?Process_Selection@GuildInterface@@AAEXH@Z",
+  "evidence": "thunk order (LX, run 2026-12-04): GuildInterface::Process_Selection lands in the thunk window, 5 of 11 role slots land, chance 6.6e-11 (proven); was Select_Row",
+  "replaces": "?Select_Row@GuildInterface@@QAEXH@Z"
+ },
+ {
+  "address": "0x5A2730",
+  "symbol": "?Process_Selection@JobsInterface@@IAEXH@Z",
+  "evidence": "thunk order (LX, run 2026-12-04): JobsInterface::Process_Selection lands in the thunk window, 5 of 11 role slots land, chance 6.6e-11 (proven); was Select_Row",
+  "replaces": "?Select_Row@JobsInterface@@QAEXH@Z"
+ },
+ {
+  "address": "0x57CB60",
+  "symbol": "?Process_Selection@CommandsInterface@@AAEXH@Z",
+  "evidence": "thunk order (LX, run 2026-12-04): CommandsInterface::Process_Selection lands in the thunk window, 5 of 11 role slots land, chance 6.6e-11 (proven); was Unknown_57CB60",
+  "replaces": "?Unknown_57CB60@CommandsInterface@@QAEXH@Z"
+ },
+ {
+  "address": "0x590DB0",
+  "symbol": "?Process_Selection@FriendsInterface@@AAEXH@Z",
+  "evidence": "thunk order (LX, run 2026-12-04): FriendsInterface::Process_Selection lands in the thunk window, 5 of 11 role slots land, chance 6.6e-11 (proven); was Unknown_590DB0",
+  "replaces": "?Unknown_590DB0@FriendsInterface@@QAEXH@Z"
+ },
+ {
+  "address": "0x5E8580",
+  "symbol": "?Process_Selection@RadioListInterface@@AAEXH@Z",
+  "evidence": "thunk order (LX, run 2026-12-04): RadioListInterface::Process_Selection lands in the thunk window, 5 of 11 role slots land, chance 6.6e-11 (proven); was Unknown_5E8580",
+  "replaces": "?Unknown_5E8580@RadioListInterface@@QAEXH@Z"
+ },
+ {
+  "address": "0x5E80E0",
+  "symbol": "?Clear_Players@RadioListInterface@@AAEXXZ",
+  "evidence": "thunk order (LX, run 2026-12-04): RadioListInterface::Clear_Players lands in the thunk window, 2 of 2 role slots land, chance 3.3e-5 (proven); was Clear_Names",
+  "replaces": "?Clear_Names@RadioListInterface@@QAEXXZ"
+ },
+ {
+  "address": "0x5E4DB0",
+  "symbol": "?Clear_Players@RadioAdminInterface@@AAEXXZ",
+  "evidence": "thunk order (LX, run 2026-12-04): RadioAdminInterface::Clear_Players lands in the thunk window, 2 of 2 role slots land, chance 3.3e-5 (proven); was Clear_Names",
+  "replaces": "?Clear_Names@RadioAdminInterface@@QAEXXZ"
+ },
+ {
+  "address": "0x5906C0",
+  "symbol": "?Clear_Players@FriendsInterface@@AAEXXZ",
+  "evidence": "thunk order (LX, run 2026-12-04): FriendsInterface::Clear_Players lands in the thunk window, 2 of 2 role slots land, chance 3.3e-5 (proven); was Clear_Players_Info",
+  "replaces": "?Clear_Players_Info@FriendsInterface@@QAEXXZ"
+ },
+ {
+  "address": "0x5E8040",
+  "symbol": "?Update_Slots@RadioListInterface@@AAEXXZ",
+  "evidence": "thunk order (LX, run 2026-12-04): RadioListInterface::Update_Slots lands in the thunk window, 5 of 8 role slots land, chance 6.6e-12 (proven); was Unknown_5E8040",
+  "replaces": "?Unknown_5E8040@RadioListInterface@@QAEXXZ"
  }
 ]

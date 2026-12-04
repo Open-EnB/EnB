@@ -76,12 +76,12 @@ void RadioAdminInterface::Activate()
 	if (!Active) {
 		InterfaceSortScopeClass sort(this);	// NAME 3 agree qwen+sonnet: neutral (D10)
 		ChatPanelUIBase::Activate();
-		Clear_Names();
+		Clear_Players();
 		Unknown_5E4E70();
 		Top = -1;
-		Unknown_5E4C60(0);
+		Setup_List_Slider(0);
 		Unknown_5E5B10();
-		Unknown_5E5A40(true);
+		Enable_Buttons(true);
 		if (Buttons[0]) {
 			((RenderObjGadgetClass *)Buttons[0])->Unknown_66C360();
 		}
@@ -92,8 +92,8 @@ void RadioAdminInterface::Activate()
 void RadioAdminInterface::Deactivate()
 {
 	if (Active) {
-		Unknown_5E5A40(false);
-		Clear_Names();
+		Enable_Buttons(false);
+		Clear_Players();
 		Unknown_5E4E70();
 		InterfaceMemberClass::Deactivate();
 	}
@@ -102,7 +102,7 @@ void RadioAdminInterface::Deactivate()
 // 0x5E4AC0
 void RadioAdminInterface::Update_Render()
 {
-	Update_Top();
+	Update_List_Slider();
 	Unknown_5E5200();
 }
 
@@ -139,14 +139,14 @@ bool RadioAdminInterface::Process_Input(int key)
 }
 
 // 0x5E4C60
-void RadioAdminInterface::Unknown_5E4C60(int count)  // NAME 1 neutral
+void RadioAdminInterface::Setup_List_Slider(int count)	// NAME 5 thunk confirmed; was Unknown_5E4C60
 {
 	Slider->Set_Range((float)count, 7.0f, true);
-	Update_Top();
+	Update_List_Slider();
 }
 
 // 0x5E4CD0
-void RadioAdminInterface::Update_Top()
+void RadioAdminInterface::Update_List_Slider()	// NAME 5 thunk confirmed; was Update_Top
 {
 	int top = (int)Slider->Value;	// NAME 3 agree qwen+sonnet: neutral (D10)
 	if (Top != top) {
@@ -171,7 +171,7 @@ void RadioAdminInterface::Update_Slots()
 }
 
 // 0x5E4DB0
-void RadioAdminInterface::Clear_Names()
+void RadioAdminInterface::Clear_Players()	// NAME 5 thunk confirmed; was Clear_Names
 {
 	Names.clear();
 }
@@ -187,7 +187,7 @@ void RadioAdminInterface::Unknown_5E4E70()
 // test inline, the inner copy's destructor is merged into one _Tidy call and the copies' slots swap)
 void RadioAdminInterface::Rebuild_Sorted_Names()
 {
-	Clear_Names();
+	Clear_Players();
 	for (std::list<std::string>::iterator it = Unknown0BC.begin(); it != Unknown0BC.end(); ++it) {
 		std::string name = *it;	// NAME 3 agree qwen+sonnet: neutral (D10)
 		std::vector<std::string>::iterator pos;
@@ -201,7 +201,7 @@ void RadioAdminInterface::Rebuild_Sorted_Names()
 		Names.insert(pos, name);
 	}
 	Top = -1;
-	Unknown_5E4C60(Names.size());
+	Setup_List_Slider(Names.size());
 	Selection = -1;
 	Buttons[1]->Enable(false);
 	Buttons[2]->Enable(false);
@@ -301,7 +301,7 @@ void RadioAdminInterface::Unknown_5E5360(int key)  // NAME 1 neutral
 }
 
 // 0x5E5A40
-void RadioAdminInterface::Unknown_5E5A40(bool on)  // NAME 1 neutral
+void RadioAdminInterface::Enable_Buttons(bool on)	// NAME 5 thunk confirmed; was Unknown_5E5A40
 {
 	int i;
 	for (i = 0; i < 7; i++) {
@@ -342,7 +342,7 @@ void RadioAdminInterface::Set_Member_List(std::vector<std::string> names)
 		Unknown0BC.push_back(*it);
 	}
 	Rebuild_Sorted_Names();
-	Unknown_5E5A40(true);
+	Enable_Buttons(true);
 	Update_Slots();
 }
 

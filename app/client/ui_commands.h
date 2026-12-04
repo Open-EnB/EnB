@@ -36,12 +36,12 @@ public:
 	virtual bool Process_Input(int key);					// +0x68 0x57C320 (1 exit, 2 add: close; 4-10 the rows: select)  // NAME 1 [key]: InterfaceMemberClass's  // NAME 2 d24: override of the NAME 5 virtual
 	virtual void Change_View(UIViewClass *view, bool arg);	// +0x7C 0x57C450 (InterfaceMemberClass's unless already on the view)  // NAME 5 thunk confirmed [view 1, arg 1]; was Unknown_7C: 8 of 9 hierarchy slots land, chance 3.6e-15 (FS 2026-12-04)
 	void Load_Commands();								// 0x57C480 (the list from slash_commands.ini, 'SLASH-000' on until a section is missing)	// NAME 3 agree qwen+sonnet; was Unknown_57C480
-	private: void Set_Slider_Range(int count); public:						// 0x57C8B0 (the slider's range, then 0x57C980; inlined into 0x57C080)  	// NAME 5 thunk probable [count 3 agree]: Set_Slider_Range kept (hash-identical to Refresh_Scroller_Limit / Setup_List_Slider / Initialize_Size: the code calls the slider's Set_Range, then the top-row update); private, family 3/3 0.0083 (MH 2026-12-04)
-	void Update_Top_Row();								// 0x57C980 (the top row from the slider, then the rows' texts; inlined)	// NAME 3 agree qwen+sonnet; was Unknown_57C980
+	private: void Setup_List_Slider(int count); public:						// 0x57C8B0 (the slider's range, then 0x57C980; inlined into 0x57C080)	// NAME 5 thunk confirmed [count 3]; was Set_Slider_Range: Setup_List_Slider 8 of 10 role slots land, chance 1.1e-18; hash-tied with Refresh_Scroller_Limit: the code pairs it with Update_List_Slider (LX 2026-12-04)
+	private: void Update_List_Slider(); public:								// 0x57C980 (the top row from the slider, then the rows' texts; inlined)	// NAME 5 thunk confirmed; was Update_Top_Row (Unknown_57C980): Update_List_Slider 7 of 9 role slots land, chance 1.2e-16 (LX 2026-12-04)
 	void Update_Selection_Highlight();								// 0x57CA20 (the selected row lit; inlined into 0x57C210)	// NAME 3 agree qwen+sonnet; was Unknown_57CA20
 	protected: void Update_Slots(); public:								// 0x57CAA0 (the rows' texts from the top row; inlined)	// NAME 5 thunk confirmed; was Update_Row_Texts (Unknown_57CAA0): Update_Slots family, 4/4 Refresh_Rows 8.3e-7 over 10,594 candidates, 5/5 with CommandsInterface 1.1e-4 over 766k (MH 2026-12-04); protected
-	void Unknown_57CB20(bool on);						// 0x57CB20 (the buttons' slot +0x40; inlined)  // NAME 1 [on]: GadgetClass's
-	void Unknown_57CB60(int row);						// 0x57CB60 (a row selected: its description shown; inlined into 0x57C320)  // NAME 3 agree qwen+sonnet [row]: neutral
+	private: void Enable_Buttons(bool on); public:						// 0x57CB20 (the buttons' slot +0x40; inlined)	// NAME 5 thunk confirmed [on 2]; was Unknown_57CB20: Enable_Buttons 4 of 6 role slots land, chance 2.8e-9 (LX 2026-12-04)
+	private: void Process_Selection(int row); public:						// 0x57CB60 (a row selected: its description shown; inlined into 0x57C320)	// NAME 5 thunk confirmed [row 2]; was Unknown_57CB60: Process_Selection 5 of 11 role slots land, chance 6.6e-11 (LX 2026-12-04)
 
 	GadgetSlider *Slider;								// +0xA0 (Add_Slider's, id 12)  // NAME 3 agree qwen+sonnet: what it is
 	int Top;											// +0xA4 (the list's index of the first row; the slider's value)  // NAME 2: what it holds

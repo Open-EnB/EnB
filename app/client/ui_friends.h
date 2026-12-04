@@ -38,9 +38,9 @@ public:
 	virtual bool Process_Input(int key);					// +0x68 0x590020 (the buttons 1-5, the sort 6 / 7, 8, the check buttons 10 / 11, the rows 13-19)  // NAME 2 d24 [key 3 agree]: InterfaceMemberClass's / override of the NAME 5 virtual
 	void Unknown_591C30();								// 0x591C30 (key 8)  // NAME 1 neutral
 	void Unknown_5908B0();								// 0x5908B0: PlayersInfo rebuilt from +0xC4, sorted (by name, or by location with 'offline' last)  // NAME 1 neutral
-	void Clear_Players_Info();								// 0x5906C0: PlayersInfo's players deleted, the vector emptied (0x5908B0 expands it; the destructor calls it)	// NAME 3 agree qwen+sonnet; was Unknown_5906C0
+	private: void Clear_Players(); public:								// 0x5906C0: PlayersInfo's players deleted, the vector emptied (0x5908B0 expands it; the destructor calls it)	// NAME 5 thunk confirmed; was Clear_Players_Info (Unknown_5906C0): Clear_Players 2 of 2 role slots land, chance 3.3e-5 (LX 2026-12-04)
 	void Unknown_590810();								// 0x590810: +0xC4's players deleted, the list emptied (the destructor calls it)  // NAME 1 neutral
-	void Set_Buttons_Enabled(bool on);						// 0x591030: the buttons and rows' slot +0x40; [2] / [4] off while nothing is selected  // NAME 3 agree qwen+sonnet [on 1 neutral]; was Unknown_591030: neutral
+	private: void Enable_Buttons(bool on); public:						// 0x591030: the buttons and rows' slot +0x40; [2] / [4] off while nothing is selected	// NAME 5 thunk confirmed [on 1]; was Set_Buttons_Enabled (Unknown_591030): Enable_Buttons 4 of 6 role slots land, chance 2.8e-9 (LX 2026-12-04)
 	virtual void Activate();							// +0x58 0x58FBA0 (activated: both lists emptied, request 0x18 sent, the buttons on)  // NAME 2 d24: override of the NAME 5 virtual
 	virtual void Deactivate();							// +0x5C 0x58FDD0 (deactivated: the buttons off, both lists emptied)	// NAME 5 thunk confirmed; was Unknown_5C: override of the slot the rows name (0x40182F, 0x403D5A, 0x40508D)
 	virtual void Update_Render();							// +0x60 0x58FF00 (every frame: the slider, the rows, the symbol chat; [3] with a target, [7] in a group)  // NAME 5 thunk confirmed; was Unknown_60: 19 of 25 hierarchy slots land, chance 3.7e-20 (FS 2026-12-04); hash-identical to Kill_Clear_Gadget: the code (a per-frame update) chooses
@@ -53,11 +53,11 @@ public:
 	ClientObjectClass *Get_Target_Player();				// 0x592150 (no caller: the main view's target when it is a player, else NULL)	// NAME 3 agree qwen+sonnet; was Unknown_592150
 	void Remove_Selected_Friend();								// 0x5910D0 (FAIL_IF 'Selection < 0 || Selection >= list_size', line 586: request 9 with the selected player's name)	// NAME 3 agree qwen+sonnet; was Unknown_5910D0
 	virtual void Change_View(UIViewClass *view, bool arg);	// +0x7C 0x590430 (the symbol chat moved too; +0xAE set)  // NAME 5 thunk confirmed [view 1, arg 1]; was Unknown_7C: 8 of 9 hierarchy slots land, chance 3.6e-15 (FS 2026-12-04)
-	private: void Set_Slider_Range(int count); public:						// 0x590480 (the slider over count rows, 7 shown; 0x5908B0 expands it)  	// NAME 5 thunk probable [count 1 neutral]: Set_Slider_Range kept (hash-identical to Refresh_Scroller_Limit / Setup_List_Slider / Initialize_Size: the code calls the slider's Set_Range, then the top-row update); private, family 3/3 0.0083 (MH 2026-12-04)
-	void Unknown_590500();								// 0x590500 (Top from the slider's value; the rows refreshed when it moved)  // NAME 1 neutral
+	private: void Setup_List_Slider(int count); public:						// 0x590480 (the slider over count rows, 7 shown; 0x5908B0 expands it)	// NAME 5 thunk confirmed [count 1]; was Set_Slider_Range: Setup_List_Slider 8 of 10 role slots land, chance 1.1e-18; hash-tied with Refresh_Scroller_Limit: the code pairs it with Update_List_Slider (LX 2026-12-04)
+	private: void Update_List_Slider(); public:								// 0x590500 (Top from the slider's value; the rows refreshed when it moved)	// NAME 5 thunk confirmed; was Unknown_590500: Update_List_Slider 7 of 9 role slots land, chance 1.2e-16 (LX 2026-12-04)
 	private: void Update_Slots(); public:								// 0x590550 (0x5908B0: the rows from the slider's position)	// NAME 5 thunk confirmed; was Refresh_Rows (Unknown_590550): Update_Slots family, 4/4 Refresh_Rows 8.3e-7 over 10,594 candidates, 5/5 with CommandsInterface 1.1e-4 over 766k (MH 2026-12-04); private
 	void Unknown_590C70();								// 0x590C70 (slot +0x60, every frame: the rows under the pointer or selected lit)  // NAME 1 neutral
-	void Unknown_590DB0(int index);						// 0x590DB0: a row clicked (twice: 0x591EE0)  // NAME 1 [index]: neutral
+	private: void Process_Selection(int index); public:						// 0x590DB0: a row clicked (twice: 0x591EE0)	// NAME 5 thunk confirmed [index 2]; was Unknown_590DB0: Process_Selection 5 of 11 role slots land, chance 6.6e-11 (LX 2026-12-04)
 	void Unknown_590E50();								// 0x590E50 (slot +0x60: a symbol picked is sent, request 8)  // NAME 1 neutral
 	void Chat_With_Selected();								// 0x591EE0 (FAIL_IFs 'Selection < 0 || Selection >= (int)PlayersInfo.size()', '!friend_info')	// NAME 3 agree qwen+sonnet; was Unknown_591EE0
 

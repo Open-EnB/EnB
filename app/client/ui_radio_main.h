@@ -21,7 +21,7 @@ public:
 	void Unknown_5E9910(int key);						// 0x5E9910 (a button per state: leave, create, the other windows)  // NAME 1 [key]: what 0x5E9890 passes
 	void Set_Button_Text(RefCountPtr<FontSys> font, const char *text, int id);	// 0x5E9AD0 (the text, and button id's tooltip, 'EMPTY' for none)  // NAME 3 agree qwen+sonnet [font 1 neutral, text 1 neutral, id 1 neutral]; was Unknown_5E9AD0: neutral
 	void Update_Texts();								// 0x5E9BB0 (the title, the message and the buttons' texts per state)	// NAME 3 agree qwen+sonnet; was Unknown_5E9BB0
-	void Set_Buttons_Enabled(bool on);						// 0x5EA260 (the buttons' slot +0x40; 'BUTTON01' / 'BUTTON03' hidden when unused)  // NAME 3 agree qwen+sonnet [on 1 neutral]; was Unknown_5EA260: GadgetClass's
+	private: void Enable_Buttons(bool on); public:						// 0x5EA260 (the buttons' slot +0x40; 'BUTTON01' / 'BUTTON03' hidden when unused)	// NAME 5 thunk confirmed [on 1]; was Set_Buttons_Enabled (Unknown_5EA260): Enable_Buttons 4 of 6 role slots land, chance 2.8e-9 (LX 2026-12-04)
 	void Unknown_5EA370();								// 0x5EA370 (chat request 4: a new channel)  // NAME 1 neutral
 	void Unknown_5EA550();								// 0x5EA550 (chat request 21 with 'none' and the channel)  // NAME 1 neutral
 	private: void Leave_Channel(); public:								// 0x5EA7F0 (chat request 7: the channel left)	// NAME 5 thunk probable agree qwen+sonnet; was Unknown_5EA7F0: one access edit on the class, chance per slot in sigpass (probable)

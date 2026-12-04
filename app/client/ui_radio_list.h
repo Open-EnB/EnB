@@ -23,16 +23,16 @@ public:
 	virtual void Deactivate();							// +0x5C 0x5E7C80	// NAME 5 thunk confirmed; was Unknown_5C: override of the slot the rows name (0x40182F, 0x403D5A, 0x40508D)
 	virtual void Update_Render();							// +0x60 0x5E7DA0 (every frame: the slider, the rows under the pointer or selected lit)  // NAME 5 thunk confirmed; was Unknown_60: 19 of 25 hierarchy slots land, chance 3.7e-20 (FS 2026-12-04); hash-identical to Kill_Clear_Gadget: the code (a per-frame update) chooses
 	virtual bool Process_Input(int key);					// +0x68 0x5E7E60 (1 exit; 2, 3 the buttons: 0x5E85F0; 5-11 the rows: 0x5E8580)  // NAME 1 [key]: InterfaceMemberClass's  // NAME 2 d24: override of the NAME 5 virtual
-	void Unknown_5E7F90(int count);						// 0x5E7F90 (the slider over count rows, 7 shown)  // NAME 1 [count]: neutral
-	void Update_Top();								// 0x5E8000 (Top from the slider's value; the rows refreshed when it moved)	// NAME 3 agree qwen+sonnet; was Unknown_5E8000
-	void Unknown_5E8040();								// 0x5E8040 (the rows from Top)  // NAME 1 neutral
-	void Clear_Names();								// 0x5E80E0 (Names emptied)	// NAME 3 agree qwen+sonnet; was Unknown_5E80E0
+	private: void Setup_List_Slider(int count); public:						// 0x5E7F90 (the slider over count rows, 7 shown)	// NAME 5 thunk confirmed [count 2]; was Unknown_5E7F90: Setup_List_Slider 8 of 10 role slots land, chance 1.1e-18; hash-tied with Refresh_Scroller_Limit: the code pairs it with Update_List_Slider (LX 2026-12-04)
+	private: void Update_List_Slider(); public:								// 0x5E8000 (Top from the slider's value; the rows refreshed when it moved)	// NAME 5 thunk confirmed; was Update_Top (Unknown_5E8000): Update_List_Slider 7 of 9 role slots land, chance 1.2e-16 (LX 2026-12-04)
+	private: void Update_Slots(); public:								// 0x5E8040 (the rows from Top)	// NAME 5 thunk confirmed; was Unknown_5E8040: Update_Slots 5 of 8 role slots land, chance 6.6e-12 (LX 2026-12-04)
+	private: void Clear_Players(); public:								// 0x5E80E0 (Names emptied)	// NAME 5 thunk confirmed; was Clear_Names (Unknown_5E80E0): Clear_Players 2 of 2 role slots land, chance 3.3e-5 (LX 2026-12-04)
 	void Unknown_5E81A0();								// 0x5E81A0 (Unknown0C0 emptied)  // NAME 1 neutral
 	void Unknown_5E8240();								// 0x5E8240 (Names rebuilt from Unknown0C0, sorted)  // NAME 1 neutral
 	void Unknown_5E84F0();								// 0x5E84F0 (the rows under the pointer or selected lit)  // NAME 1 neutral
-	void Unknown_5E8580(int index);						// 0x5E8580 (a row clicked: BUTTON01 on)  // NAME 1 [index]: neutral
+	private: void Process_Selection(int index); public:						// 0x5E8580 (a row clicked: BUTTON01 on)	// NAME 5 thunk confirmed [index 2]; was Unknown_5E8580: Process_Selection 5 of 11 role slots land, chance 6.6e-11 (LX 2026-12-04)
 	void Unknown_5E85F0(int key);						// 0x5E85F0 (the buttons per state: join the selected channel, private, OK)  // NAME 1 [key]: what 0x5E7E60 passes
-	void Unknown_5E8860(bool on);						// 0x5E8860 (the buttons and rows' slot +0x40)  // NAME 1 [on]: GadgetClass's
+	private: void Enable_Buttons(bool on); public:						// 0x5E8860 (the buttons and rows' slot +0x40)	// NAME 5 thunk confirmed [on 2]; was Unknown_5E8860: Enable_Buttons 4 of 6 role slots land, chance 2.8e-9 (LX 2026-12-04)
 	private: void Request_List(); public:								// 0x5E8930 (chat request 25 or 27 per state)	// NAME 5 thunk probable agree qwen+sonnet; was Unknown_5E8930: one access edit on the class, chance per slot in sigpass (probable)
 	void Unknown_5E8C20();								// 0x5E8C20 (the title and the buttons' texts per state)  // NAME 1 neutral
 	void Set_Channel_List(int state, std::vector<std::string> names);	// 0x5E8E30 (cpacket.cpp: CLIENT_CHAT_LIST 164, the list for state)  // NAME 3 agree qwen+sonnet [state 1 neutral, names 1 neutral]; was Unknown_5E8E30: neutral

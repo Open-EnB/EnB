@@ -78,13 +78,13 @@ void RadioListInterface::Activate()
 	if (!Active) {
 		InterfaceSortScopeClass sort_scope(this);	// NAME 3 agree qwen+sonnet; was sort: neutral (D10)
 		ChatPanelUIBase::Activate();
-		Clear_Names();
+		Clear_Players();
 		Unknown_5E81A0();
 		Top = -1;
-		Unknown_5E7F90(0);
+		Setup_List_Slider(0);
 		Request_List();
-		Unknown_5E8860(true);
-		Unknown_5E8040();
+		Enable_Buttons(true);
+		Update_Slots();
 		if (Buttons[0]) {
 			((RenderObjGadgetClass *)Buttons[0])->Unknown_66C360();
 		}
@@ -95,8 +95,8 @@ void RadioListInterface::Activate()
 void RadioListInterface::Deactivate()
 {
 	if (Active) {
-		Unknown_5E8860(false);
-		Clear_Names();
+		Enable_Buttons(false);
+		Clear_Players();
 		Unknown_5E81A0();
 		InterfaceMemberClass::Deactivate();
 	}
@@ -105,7 +105,7 @@ void RadioListInterface::Deactivate()
 // 0x5E7DA0
 void RadioListInterface::Update_Render()
 {
-	Update_Top();
+	Update_List_Slider();
 	Unknown_5E84F0();
 }
 
@@ -131,31 +131,31 @@ bool RadioListInterface::Process_Input(int key)
 		case 10:
 		case 11:
 			SoundLibrary::Play_2D_Sound("fontclick.wav", 2);
-			Unknown_5E8580(key - 5);
+			Process_Selection(key - 5);
 			return(true);
 	}
 	return(false);
 }
 
 // 0x5E7F90
-void RadioListInterface::Unknown_5E7F90(int count)  // NAME 1 neutral
+void RadioListInterface::Setup_List_Slider(int count)	// NAME 5 thunk confirmed; was Unknown_5E7F90
 {
 	Slider->Set_Range((float)count, 7.0f, true);
-	Update_Top();
+	Update_List_Slider();
 }
 
 // 0x5E8000
-void RadioListInterface::Update_Top()
+void RadioListInterface::Update_List_Slider()	// NAME 5 thunk confirmed; was Update_Top
 {
 	int top = (int)Slider->Value;	// NAME 3 agree qwen+sonnet: neutral (D10)
 	if (Top != top) {
 		Top = top;
-		Unknown_5E8040();
+		Update_Slots();
 	}
 }
 
 // 0x5E8040
-void RadioListInterface::Unknown_5E8040()
+void RadioListInterface::Update_Slots()	// NAME 5 thunk confirmed; was Unknown_5E8040
 {
 	for (int i = 0; i < 7; i++) {
 		unsigned int index = Top + i;	// NAME 1: neutral (D10)
@@ -170,7 +170,7 @@ void RadioListInterface::Unknown_5E8040()
 }
 
 // 0x5E80E0
-void RadioListInterface::Clear_Names()
+void RadioListInterface::Clear_Players()	// NAME 5 thunk confirmed; was Clear_Names
 {
 	Names.clear();
 }
@@ -186,7 +186,7 @@ void RadioListInterface::Unknown_5E81A0()
 // test inline, the inner copy's destructor is merged into one _Tidy call and the copies' slots swap)
 void RadioListInterface::Unknown_5E8240()
 {
-	Clear_Names();
+	Clear_Players();
 	for (std::list<std::string>::iterator it = Unknown0C0.begin(); it != Unknown0C0.end(); ++it) {
 		std::string name = *it;	// NAME 3 agree qwen+sonnet: neutral (D10)
 		std::vector<std::string>::iterator pos;
@@ -200,7 +200,7 @@ void RadioListInterface::Unknown_5E8240()
 		Names.insert(pos, name);
 	}
 	Top = -1;
-	Unknown_5E7F90(Names.size());
+	Setup_List_Slider(Names.size());
 	Selection = -1;
 	Buttons[1]->Enable(false);
 }
@@ -221,7 +221,7 @@ void RadioListInterface::Unknown_5E84F0()
 }
 
 // 0x5E8580
-void RadioListInterface::Unknown_5E8580(int index)  // NAME 1 neutral
+void RadioListInterface::Process_Selection(int index)	// NAME 5 thunk confirmed; was Unknown_5E8580
 {
 	if (State != 1) {
 		Selection = index + Top;
@@ -269,7 +269,7 @@ void RadioListInterface::Unknown_5E85F0(int key)  // NAME 1 neutral
 }
 
 // 0x5E8860
-void RadioListInterface::Unknown_5E8860(bool on)  // NAME 1 neutral
+void RadioListInterface::Enable_Buttons(bool on)	// NAME 5 thunk confirmed; was Unknown_5E8860
 {
 	int i;
 	for (i = 0; i < 3; i++) {
@@ -353,8 +353,8 @@ void RadioListInterface::Set_Channel_List(int state, std::vector<std::string> na
 		Unknown0C0.push_back(*it);
 	}
 	Unknown_5E8240();
-	Unknown_5E8860(true);
-	Unknown_5E8040();
+	Enable_Buttons(true);
+	Update_Slots();
 }
 
 // 0x5E8FF0
@@ -365,7 +365,7 @@ void RadioListInterface::Unknown_5E8FF0(int state, std::string name)  // NAME 1 
 	}
 	Unknown0C0.push_back(name);
 	Unknown_5E8240();
-	Unknown_5E8040();
+	Update_Slots();
 }
 
 // 0x5E9160
@@ -382,7 +382,7 @@ void RadioListInterface::Unknown_5E9160(int state, std::string name)  // NAME 1 
 		}
 	}
 	Unknown_5E8240();
-	Unknown_5E8040();
+	Update_Slots();
 }
 
 /*

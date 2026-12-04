@@ -71,9 +71,9 @@ void GuildListInterface::Activate()
 		ChatPanelUIBase::Activate();
 		Lines.clear();
 		Top = -1;
-		Unknown_81E9A0(0);
+		Setup_List_Slider(0);
 		Slider->Set_Value(0.0f, false);
-		Unknown_81EC50(true);
+		Enable_Buttons(true);
 		if (Buttons[0]) {
 			((RenderObjGadgetClass *)Buttons[0])->Unknown_66C360();
 		}
@@ -86,7 +86,7 @@ void GuildListInterface::Deactivate()
 {
 	if (Is_Active()) {
 		State = 0;
-		Unknown_81EC50(false);
+		Enable_Buttons(false);
 		Clear_Lines();
 		InterfaceMemberClass::Deactivate();
 	}
@@ -95,7 +95,7 @@ void GuildListInterface::Deactivate()
 // 0x81E860
 void GuildListInterface::Update_Render()
 {
-	Unknown_81EA70();
+	Update_List_Slider();
 	Slider->Unknown_66FD80(false);
 }
 
@@ -119,14 +119,14 @@ void GuildListInterface::Change_View(UIViewClass *view, bool arg)  // NAME 1 neu
 }
 
 // 0x81E9A0
-void GuildListInterface::Unknown_81E9A0(int count)  // NAME 1 neutral
+void GuildListInterface::Setup_List_Slider(int count)	// NAME 5 thunk confirmed; was Unknown_81E9A0
 {
 	Slider->Set_Range((float)count, 9.0f, true);
-	Unknown_81EA70();
+	Update_List_Slider();
 }
 
 // 0x81EA70
-void GuildListInterface::Unknown_81EA70()
+void GuildListInterface::Update_List_Slider()	// NAME 5 thunk confirmed; was Unknown_81EA70
 {
 	int top = (int)Slider->Value;
 	if (Top != top) {
@@ -155,7 +155,7 @@ void GuildListInterface::Clear_Lines()
 }
 
 // 0x81EC50
-void GuildListInterface::Unknown_81EC50(bool on)  // NAME 1 neutral
+void GuildListInterface::Enable_Buttons(bool on)	// NAME 5 thunk confirmed; was Unknown_81EC50
 {
 	for (int i = 0; i < 2; i++) {
 		if (Buttons[i]) {
@@ -172,7 +172,7 @@ void GuildListInterface::Add_Lines(std::vector<std::string> lines)
 		Lines.push_back(*it);
 	}
 	Refresh_Rows();
-	Unknown_81E9A0(Lines.size());
+	Setup_List_Slider(Lines.size());
 }
 
 // 0x81EEA0
@@ -184,9 +184,9 @@ void GuildListInterface::Set_Slots(std::vector<std::string> lines)
 		Lines.push_back(*it);
 	}
 	Top = -1;
-	Unknown_81E9A0(Lines.size());
+	Setup_List_Slider(Lines.size());
 	Refresh_Rows();
-	Unknown_81EC50(true);
+	Enable_Buttons(true);
 }
 
 /*
