@@ -14,7 +14,7 @@ WarpPacketClass::WarpPacketClass(PacketClass *raw) :
 	PlayerID(0),
 	List(0)
 {
-	raw->Get(&PlayerID, sizeof(PlayerID));
+	raw->Get_Data(&PlayerID, sizeof(PlayerID));
 	List = new NavigationListClass(raw);
 }
 
@@ -27,7 +27,7 @@ WarpPacketClass::~WarpPacketClass()
 PacketClass *WarpPacketClass::Encode()
 {
 	PacketClass *raw = new PacketClass(155, Get_Data_Size());
-	raw->Add(&PlayerID, sizeof(PlayerID));
+	raw->Add_Data(&PlayerID, sizeof(PlayerID));
 	List->Add(raw);
 	return(raw);
 }
@@ -50,13 +50,13 @@ WarpIndexPacketClass::WarpIndexPacketClass(int index) : Index(index)
 WarpIndexPacketClass::WarpIndexPacketClass(PacketClass *raw)
 {
 	Index = -1;
-	raw->Get(&Index, sizeof(Index));
+	raw->Get_Data(&Index, sizeof(Index));
 }
 
 PacketClass *WarpIndexPacketClass::Encode()
 {
 	PacketClass *raw = new PacketClass(156, Get_Data_Size());
-	raw->Add(&Index, sizeof(Index));
+	raw->Add_Data(&Index, sizeof(Index));
 	return(raw);
 }
 

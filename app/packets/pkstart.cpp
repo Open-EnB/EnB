@@ -9,13 +9,13 @@ StartPacketClass::StartPacketClass(int, int player_id) : PlayerID(player_id)
 
 StartPacketClass::StartPacketClass(PacketClass *raw)
 {
-	raw->Get(&PlayerID, sizeof(PlayerID));
+	raw->Get_Data(&PlayerID, sizeof(PlayerID));
 }
 
 PacketClass *StartPacketClass::Encode()
 {
 	PacketClass *raw = new PacketClass(5, Get_Data_Size());
-	raw->Add(&PlayerID, sizeof(PlayerID));
+	raw->Add_Data(&PlayerID, sizeof(PlayerID));
 	return(raw);
 }
 
@@ -35,13 +35,13 @@ StartAckPacketClass::StartAckPacketClass(int player_id) : PlayerID(player_id)
 
 StartAckPacketClass::StartAckPacketClass(PacketClass *raw)
 {
-	raw->Get(&PlayerID, sizeof(PlayerID));
+	raw->Get_Data(&PlayerID, sizeof(PlayerID));
 }
 
 PacketClass *StartAckPacketClass::Encode()
 {
 	PacketClass *raw = new PacketClass(6, Get_Data_Size());
-	raw->Add(&PlayerID, sizeof(PlayerID));
+	raw->Add_Data(&PlayerID, sizeof(PlayerID));
 	return(raw);
 }
 

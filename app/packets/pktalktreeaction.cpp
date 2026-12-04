@@ -22,10 +22,10 @@ TalkTreePacketClass::TalkTreePacketClass(PacketClass *raw)
 	NPCSoundFileName = string;
 	delete string;
 	char count;
-	raw->Get(&count, 1);
+	raw->Get_Data(&count, 1);
 	TalkTreeResponseStruct response(0, "");
 	for (char i = 0; i < count; i++) {
-		raw->Get(&response.Unknown00, sizeof(response.Unknown00));
+		raw->Get_Data(&response.Unknown00, sizeof(response.Unknown00));
 		string = raw->Get_String();
 		response.Text = string;
 		delete string;
@@ -48,9 +48,9 @@ PacketClass *TalkTreePacketClass::Encode()
 	raw->Add_String(NPCSay.c_str());
 	raw->Add_String(NPCSoundFileName.c_str());
 	char count = Responses.size();
-	raw->Add(&count, sizeof(count));
+	raw->Add_Data(&count, sizeof(count));
 	for (std::vector<TalkTreeResponseStruct>::iterator it = Responses.begin(); it != Responses.end(); it++) {
-		raw->Add(&it->Unknown00, sizeof(it->Unknown00));
+		raw->Add_Data(&it->Unknown00, sizeof(it->Unknown00));
 		raw->Add_String(it->Text.c_str());
 	}
 	return(raw);
@@ -77,13 +77,13 @@ TalkTreeActionPacketClass::TalkTreeActionPacketClass(int action) : Action(action
 
 TalkTreeActionPacketClass::TalkTreeActionPacketClass(PacketClass *raw)
 {
-	raw->Get(&Action, sizeof(Action));
+	raw->Get_Data(&Action, sizeof(Action));
 }
 
 PacketClass *TalkTreeActionPacketClass::Encode()
 {
 	PacketClass *raw = new PacketClass(86, Get_Data_Size());
-	raw->Add(&Action, sizeof(Action));
+	raw->Add_Data(&Action, sizeof(Action));
 	return(raw);
 }
 
@@ -104,15 +104,15 @@ SelectTalkTreePacketClass::SelectTalkTreePacketClass(int player_id, int selectio
 
 SelectTalkTreePacketClass::SelectTalkTreePacketClass(PacketClass *raw)
 {
-	raw->Get(&PlayerID, sizeof(PlayerID));
-	raw->Get(&Selection, sizeof(Selection));
+	raw->Get_Data(&PlayerID, sizeof(PlayerID));
+	raw->Get_Data(&Selection, sizeof(Selection));
 }
 
 PacketClass *SelectTalkTreePacketClass::Encode()
 {
 	PacketClass *raw = new PacketClass(85, Get_Data_Size());
-	raw->Add(&PlayerID, sizeof(PlayerID));
-	raw->Add(&Selection, sizeof(Selection));
+	raw->Add_Data(&PlayerID, sizeof(PlayerID));
+	raw->Add_Data(&Selection, sizeof(Selection));
 	return(raw);
 }
 

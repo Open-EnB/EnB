@@ -63,43 +63,43 @@ int EffectDescriptionClass::Get_Size()
 // 0x832B90
 void EffectDescriptionClass::Write(PacketClass *raw)
 {
-	raw->Add(Unknown00);
-	raw->Add(Name);
-	raw->Add(Description);
+	raw->Add_Data(Unknown00);
+	raw->Add_Data(Name);
+	raw->Add_Data(Description);
 	int count = NameValues.size();
-	raw->Add(count);
+	raw->Add_Data(count);
 	std::vector<float>::iterator it;	// NAME 1 [it, count, value, i]: neutral
 	for (it = NameValues.begin(); it != NameValues.end(); ++it) {
 		float value = *it;
-		raw->Add(value);
+		raw->Add_Data(value);
 	}
 	count = DescriptionValues.size();
-	raw->Add(count);
+	raw->Add_Data(count);
 	for (it = DescriptionValues.begin(); it != DescriptionValues.end(); ++it) {
 		float value = *it;
-		raw->Add(value);
+		raw->Add_Data(value);
 	}
 }
 
 // 0x832CA0
 void EffectDescriptionClass::Read(PacketClass *raw)
 {
-	raw->Get(&Unknown00);
-	raw->Get(&Name);
-	raw->Get(&Description);
+	raw->Get_Data(&Unknown00);
+	raw->Get_Data(&Name);
+	raw->Get_Data(&Description);
 	NameValues.clear();
 	DescriptionValues.clear();
 	int count = 0;
-	raw->Get(count);
+	raw->Get_Data(&count);
 	float value = 0;
 	int i;
 	for (i = 0; i < count; i++) {
-		raw->Get(value);
+		raw->Get_Data(&value);
 		NameValues.push_back(value);
 	}
-	raw->Get(count);
+	raw->Get_Data(&count);
 	for (i = 0; i < count; i++) {
-		raw->Get(value);
+		raw->Get_Data(&value);
 		DescriptionValues.push_back(value);
 	}
 }

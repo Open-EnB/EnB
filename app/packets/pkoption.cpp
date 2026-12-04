@@ -11,17 +11,17 @@ OptionPacketClass::OptionPacketClass(int game_id, int option_type, bool option_v
 
 OptionPacketClass::OptionPacketClass(PacketClass *raw)
 {
-	raw->Get(&GameID, sizeof(GameID));
-	raw->Get(&OptionType, sizeof(OptionType));
-	raw->Get(&OptionVar, sizeof(OptionVar));
+	raw->Get_Data(&GameID, sizeof(GameID));
+	raw->Get_Data(&OptionType, sizeof(OptionType));
+	raw->Get_Data(&OptionVar, sizeof(OptionVar));
 }
 
 PacketClass *OptionPacketClass::Encode()
 {
 	PacketClass *raw = new PacketClass(46, Get_Data_Size());
-	raw->Add(&GameID, sizeof(GameID));
-	raw->Add(&OptionType, sizeof(OptionType));
-	raw->Add(&OptionVar, sizeof(OptionVar));
+	raw->Add_Data(&GameID, sizeof(GameID));
+	raw->Add_Data(&OptionType, sizeof(OptionType));
+	raw->Add_Data(&OptionVar, sizeof(OptionVar));
 	return(raw);
 }
 

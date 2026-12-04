@@ -10,15 +10,15 @@ FirePacketClass::FirePacketClass(int game_id, char slot) :
 
 FirePacketClass::FirePacketClass(PacketClass *raw)
 {
-	raw->Get(&GameID, sizeof(GameID));
-	raw->Get(&Slot, sizeof(Slot));
+	raw->Get_Data(&GameID, sizeof(GameID));
+	raw->Get_Data(&Slot, sizeof(Slot));
 }
 
 PacketClass *FirePacketClass::Encode()
 {
 	PacketClass *raw = new PacketClass(Get_Type(), Get_Data_Size());
-	raw->Add(&GameID, sizeof(GameID));
-	raw->Add(&Slot, sizeof(Slot));
+	raw->Add_Data(&GameID, sizeof(GameID));
+	raw->Add_Data(&Slot, sizeof(Slot));
 	return(raw);
 }
 

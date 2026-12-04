@@ -8,13 +8,13 @@ GameEditorRemovePacketClass::GameEditorRemovePacketClass(int game_id) : GameID(g
 
 GameEditorRemovePacketClass::GameEditorRemovePacketClass(PacketClass *raw)
 {
-	raw->Get(&GameID, sizeof(GameID));
+	raw->Get_Data(&GameID, sizeof(GameID));
 }
 
 PacketClass *GameEditorRemovePacketClass::Encode()
 {
 	PacketClass *raw = new PacketClass(30004, Get_Data_Size());
-	raw->Add(&GameID, sizeof(GameID));
+	raw->Add_Data(&GameID, sizeof(GameID));
 	return(raw);
 }
 

@@ -12,13 +12,13 @@ LogoffPacketClass::LogoffPacketClass(int player_id) : PlayerID(player_id)
 
 LogoffPacketClass::LogoffPacketClass(PacketClass *raw)
 {
-	raw->Get(&PlayerID, sizeof(PlayerID));
+	raw->Get_Data(&PlayerID, sizeof(PlayerID));
 }
 
 PacketClass *LogoffPacketClass::Encode()
 {
 	PacketClass *raw = new PacketClass(3, Get_Data_Size());
-	raw->Add(&PlayerID, sizeof(PlayerID));
+	raw->Add_Data(&PlayerID, sizeof(PlayerID));
 	return(raw);
 }
 
@@ -42,13 +42,13 @@ LogoffRequestPacketClass::LogoffRequestPacketClass(int player_id) : PlayerID(pla
 
 LogoffRequestPacketClass::LogoffRequestPacketClass(PacketClass *raw)
 {
-	raw->Get(&PlayerID, sizeof(PlayerID));
+	raw->Get_Data(&PlayerID, sizeof(PlayerID));
 }
 
 PacketClass *LogoffRequestPacketClass::Encode()
 {
 	PacketClass *raw = new PacketClass(185, Get_Data_Size());
-	raw->Add(&PlayerID, sizeof(PlayerID));
+	raw->Add_Data(&PlayerID, sizeof(PlayerID));
 	return(raw);
 }
 

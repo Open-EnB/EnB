@@ -5,7 +5,7 @@
 void Add_Flagged(PacketClass *raw, unsigned int flags, int flag, const void *data, int len)
 {
 	if (flags & (1 << flag)) {
-		raw->Add(data, len);
+		raw->Add_Data(data, len);
 	}
 }
 
@@ -13,7 +13,7 @@ void Add_Flagged(PacketClass *raw, unsigned int flags, int flag, const void *dat
 void Get_Flagged(PacketClass *raw, unsigned int flags, int flag, void *data, int len)
 {
 	if (flags & (1 << flag)) {
-		raw->Get(data, len);
+		raw->Get_Data(data, len);
 	}
 }
 
@@ -54,13 +54,13 @@ void FlagPacketClass::Write_Flags(PacketClass *raw, unsigned int flags)
 		unsigned char value8;
 		G_ASSERT(flags <= 255);
 		value8 = (unsigned char)flags;
-		raw->Add(&value8, sizeof(value8));
+		raw->Add_Data(&value8, sizeof(value8));
 	} else if (flag_max <= 16) {
 		G_ASSERT(flags < 0xffff);
 		unsigned short value16 = (unsigned short)flags;
-		raw->Add(&value16, sizeof(value16));
+		raw->Add_Data(&value16, sizeof(value16));
 	} else {
-		raw->Add(&flags, sizeof(flags));
+		raw->Add_Data(&flags, sizeof(flags));
 	}
 }
 
@@ -71,14 +71,14 @@ void FlagPacketClass::Read_Flags(PacketClass *raw, unsigned int *flags)
 	G_ASSERT(flag_max <= 32);
 	if (flag_max <= 8) {
 		unsigned char value8 = 0;
-		raw->Get(&value8, sizeof(value8));
+		raw->Get_Data(&value8, sizeof(value8));
 		*flags = value8;
 	} else if (flag_max <= 16) {
 		unsigned short value16 = 0;
-		raw->Get(&value16, sizeof(value16));
+		raw->Get_Data(&value16, sizeof(value16));
 		*flags = value16;
 	} else {
-		raw->Get(flags, sizeof(*flags));
+		raw->Get_Data(flags, sizeof(*flags));
 	}
 }
 

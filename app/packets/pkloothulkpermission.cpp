@@ -10,13 +10,13 @@ LootHulkPermissionPacketClass::LootHulkPermissionPacketClass(int hulk_game_id) :
 LootHulkPermissionPacketClass::LootHulkPermissionPacketClass(PacketClass *raw)
 {
 	HulkGameID = -1;
-	raw->Get(HulkGameID);
+	raw->Get_Data(&HulkGameID);
 }
 
 PacketClass *LootHulkPermissionPacketClass::Encode()
 {
 	PacketClass *raw = new PacketClass(140, Get_Data_Size());
-	raw->Add(HulkGameID);
+	raw->Add_Data(HulkGameID);
 	return(raw);
 }
 

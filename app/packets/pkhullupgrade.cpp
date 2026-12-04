@@ -9,15 +9,15 @@ HullUpgradePacketClass::HullUpgradePacketClass(int ship_id, int hull_upgrade_lev
 
 HullUpgradePacketClass::HullUpgradePacketClass(PacketClass *raw)
 {
-	raw->Get(&ShipID, sizeof(ShipID));
-	raw->Get(&HullUpgradeLevel, sizeof(HullUpgradeLevel));
+	raw->Get_Data(&ShipID, sizeof(ShipID));
+	raw->Get_Data(&HullUpgradeLevel, sizeof(HullUpgradeLevel));
 }
 
 PacketClass *HullUpgradePacketClass::Encode()
 {
 	PacketClass *raw = new PacketClass(89, Get_Data_Size());
-	raw->Add(&ShipID, sizeof(ShipID));
-	raw->Add(&HullUpgradeLevel, sizeof(HullUpgradeLevel));
+	raw->Add_Data(&ShipID, sizeof(ShipID));
+	raw->Add_Data(&HullUpgradeLevel, sizeof(HullUpgradeLevel));
 	return(raw);
 }
 

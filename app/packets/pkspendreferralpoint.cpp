@@ -13,13 +13,13 @@ SpendReferralPointPacketClass::~SpendReferralPointPacketClass()
 
 SpendReferralPointPacketClass::SpendReferralPointPacketClass(PacketClass *raw) : Unknown0C(0), Unknown10(0)
 {
-	raw->Get(Unknown0C);
+	raw->Get_Data(&Unknown0C);
 }
 
 PacketClass *SpendReferralPointPacketClass::Encode()
 {
 	PacketClass *raw = new PacketClass(Get_Type(), Get_Data_Size());
-	raw->Add(Unknown0C);
+	raw->Add_Data(Unknown0C);
 	return(raw);
 }
 

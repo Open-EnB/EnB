@@ -18,17 +18,17 @@ PlayerObjectRelationshipPacket::PlayerObjectRelationshipPacket(PacketClass *raw)
 	Priority(-63),
 	Channel(-1)
 {
-	raw->Get(ObjectID);
-	raw->Get(&Relationship.Reaction, sizeof(Relationship.Reaction));
-	raw->Get(&Relationship.IsAttacking, sizeof(Relationship.IsAttacking));
+	raw->Get_Data(&ObjectID);
+	raw->Get_Data(&Relationship.Reaction, sizeof(Relationship.Reaction));
+	raw->Get_Data(&Relationship.IsAttacking, sizeof(Relationship.IsAttacking));
 }
 
 PacketClass *PlayerObjectRelationshipPacket::Encode()
 {
 	PacketClass *raw = new PacketClass(137, Get_Data_Size());
-	raw->Add(ObjectID);
-	raw->Add(&Relationship.Reaction, sizeof(Relationship.Reaction));
-	raw->Add(&Relationship.IsAttacking, sizeof(Relationship.IsAttacking));
+	raw->Add_Data(ObjectID);
+	raw->Add_Data(&Relationship.Reaction, sizeof(Relationship.Reaction));
+	raw->Add_Data(&Relationship.IsAttacking, sizeof(Relationship.IsAttacking));
 	return(raw);
 }
 
@@ -54,12 +54,12 @@ PlayerObjectReactionUpdatePacket::PlayerObjectReactionUpdatePacket(int priority)
 PlayerObjectReactionUpdatePacket::PlayerObjectReactionUpdatePacket(PacketClass *raw)
 {
 	int count = 0;
-	raw->Get(count);
+	raw->Get_Data(&count);
 	int id = 0;
 	MobReactionType reaction = (MobReactionType)1;
 	while (count--) {
-		raw->Get(id);
-		raw->Get(&reaction, sizeof(reaction));
+		raw->Get_Data(&id);
+		raw->Get_Data(&reaction, sizeof(reaction));
 		Add_Reaction(id, reaction);
 	}
 }
@@ -68,10 +68,10 @@ PacketClass *PlayerObjectReactionUpdatePacket::Encode()
 {
 	PacketClass *raw = new PacketClass(138, Get_Data_Size());
 	int count = Reactions.size();
-	raw->Add(count);
+	raw->Add_Data(count);
 	for (std::vector<ReactionUpdateStruct>::iterator it = Reactions.begin(); it != Reactions.end(); ++it) {
-		raw->Add(it->ObjectID);
-		raw->Add(&it->Reaction, sizeof(it->Reaction));
+		raw->Add_Data(it->ObjectID);
+		raw->Add_Data(&it->Reaction, sizeof(it->Reaction));
 	}
 	return(raw);
 }
@@ -180,12 +180,12 @@ PlayerObjectIsAttackingUpdatePacket::PlayerObjectIsAttackingUpdatePacket(bool at
 
 PlayerObjectIsAttackingUpdatePacket::PlayerObjectIsAttackingUpdatePacket(PacketClass *raw)
 {
-	raw->Get(&Attacking, sizeof(Attacking));
+	raw->Get_Data(&Attacking, sizeof(Attacking));
 	int count = 0;
-	raw->Get(count);
+	raw->Get_Data(&count);
 	int id = 0;
 	while (count--) {
-		raw->Get(id);
+		raw->Get_Data(&id);
 		int value = id;
 		Attackers.push_back(value);
 	}
@@ -194,11 +194,11 @@ PlayerObjectIsAttackingUpdatePacket::PlayerObjectIsAttackingUpdatePacket(PacketC
 PacketClass *PlayerObjectIsAttackingUpdatePacket::Encode()
 {
 	PacketClass *raw = new PacketClass(139, Get_Data_Size());
-	raw->Add(&Attacking, sizeof(Attacking));
+	raw->Add_Data(&Attacking, sizeof(Attacking));
 	int count = Attackers.size();
-	raw->Add(count);
+	raw->Add_Data(count);
 	for (std::vector<unsigned long>::iterator it = Attackers.begin(); it != Attackers.end(); ++it) {
-		raw->Add((int &)*it);
+		raw->Add_Data((int &)*it);
 	}
 	return(raw);
 }

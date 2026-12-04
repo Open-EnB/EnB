@@ -96,7 +96,7 @@ int ItemEffectDescriptionClass::Get_Size()
 void ItemEffectDescriptionClass::Write(PacketClass *raw)
 {
 	int count = Effects.size();
-	raw->Add(count);
+	raw->Add_Data(count);
 	if (count == 0) {
 		return;
 	}
@@ -104,17 +104,17 @@ void ItemEffectDescriptionClass::Write(PacketClass *raw)
 		it->Write(raw);
 	}
 	int time = Duration.Get();
-	raw->Add(time);
-	raw->Add(Unknown18);
-	raw->Add(Range);
-	raw->Add(Radius);
+	raw->Add_Data(time);
+	raw->Add_Data(Unknown18);
+	raw->Add_Data(Range);
+	raw->Add_Data(Radius);
 }
 
 // 0x83E040
 void ItemEffectDescriptionClass::Read(PacketClass *raw)
 {
 	int count = 0;
-	raw->Get(count);
+	raw->Get_Data(&count);
 	if (count == 0) {
 		return;
 	}
@@ -125,11 +125,11 @@ void ItemEffectDescriptionClass::Read(PacketClass *raw)
 		Effects.push_back(effect);
 	}
 	int time = 0;
-	raw->Get(time);
+	raw->Get_Data(&time);
 	Duration = time;
-	raw->Get(Unknown18);
-	raw->Get(Range);
-	raw->Get(Radius);
+	raw->Get_Data(&Unknown18);
+	raw->Get_Data(&Range);
+	raw->Get_Data(&Radius);
 }
 
 static std::string SummarySeparator("#");	// 0xBF34C8 (its initialiser 0x83E270, its destructor 0x83E330)  // NAME 3 agree qwen+sonnet: what it is

@@ -9,13 +9,13 @@ ClientShipPacketClass::ClientShipPacketClass(int ship_id) : ShipID(ship_id)
 
 ClientShipPacketClass::ClientShipPacketClass(PacketClass *raw)
 {
-	raw->Get(&ShipID, sizeof(ShipID));
+	raw->Get_Data(&ShipID, sizeof(ShipID));
 }
 
 PacketClass *ClientShipPacketClass::Encode()
 {
 	PacketClass *raw = new PacketClass(71, Get_Data_Size());
-	raw->Add(&ShipID, sizeof(ShipID));
+	raw->Add_Data(&ShipID, sizeof(ShipID));
 	return(raw);
 }
 

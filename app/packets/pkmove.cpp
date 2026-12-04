@@ -27,15 +27,15 @@ MovementPacketClass::MovementPacketClass(int game_id, char move_type) :
 
 MovementPacketClass::MovementPacketClass(PacketClass *raw)
 {
-	raw->Get(&GameID, sizeof(GameID));
-	raw->Get(&MoveType, sizeof(MoveType));
+	raw->Get_Data(&GameID, sizeof(GameID));
+	raw->Get_Data(&MoveType, sizeof(MoveType));
 }
 
 PacketClass *MovementPacketClass::Encode()
 {
 	PacketClass *raw = new PacketClass(20, Get_Data_Size());
-	raw->Add(&GameID, sizeof(GameID));
-	raw->Add(&MoveType, sizeof(MoveType));
+	raw->Add_Data(&GameID, sizeof(GameID));
+	raw->Add_Data(&MoveType, sizeof(MoveType));
 	return(raw);
 }
 

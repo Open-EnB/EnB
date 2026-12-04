@@ -14,11 +14,11 @@ MessageChatstreamPacketClass::MessageChatstreamPacketClass(unsigned char color, 
 MessageChatstreamPacketClass::MessageChatstreamPacketClass(PacketClass *raw) :
 	Owned(true)
 {
-	raw->Get(&Chatsize, sizeof(Chatsize));
-	raw->Get(&Color, sizeof(Color));
-	raw->Get(&ShipID, sizeof(ShipID));
+	raw->Get_Data(&Chatsize, sizeof(Chatsize));
+	raw->Get_Data(&Color, sizeof(Color));
+	raw->Get_Data(&ShipID, sizeof(ShipID));
 	ChatString = new char[Chatsize];
-	raw->Get(ChatString, Chatsize);
+	raw->Get_Data(ChatString, Chatsize);
 }
 
 MessageChatstreamPacketClass::~MessageChatstreamPacketClass()
@@ -31,10 +31,10 @@ MessageChatstreamPacketClass::~MessageChatstreamPacketClass()
 PacketClass *MessageChatstreamPacketClass::Encode()
 {
 	PacketClass *raw = new PacketClass(95, Get_Data_Size());
-	raw->Add(&Chatsize, sizeof(Chatsize));
-	raw->Add(&Color, sizeof(Color));
-	raw->Add(&ShipID, sizeof(ShipID));
-	raw->Add(ChatString, Chatsize);
+	raw->Add_Data(&Chatsize, sizeof(Chatsize));
+	raw->Add_Data(&Color, sizeof(Color));
+	raw->Add_Data(&ShipID, sizeof(ShipID));
+	raw->Add_Data(ChatString, Chatsize);
 	return(raw);
 }
 

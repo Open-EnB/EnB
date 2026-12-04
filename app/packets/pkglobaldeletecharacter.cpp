@@ -11,7 +11,7 @@ GlobalDeleteCharacterPacketClass::GlobalDeleteCharacterPacketClass(int slot) :
 
 GlobalDeleteCharacterPacketClass::GlobalDeleteCharacterPacketClass(PacketClass *raw)
 {
-	raw->Get(Unknown0C);
+	raw->Get_Data(&Unknown0C);
 }
 
 GlobalDeleteCharacterPacketClass::~GlobalDeleteCharacterPacketClass()	// NAME 2 builder: the class's destructor
@@ -21,7 +21,7 @@ GlobalDeleteCharacterPacketClass::~GlobalDeleteCharacterPacketClass()	// NAME 2 
 PacketClass *GlobalDeleteCharacterPacketClass::Encode()
 {
 	PacketClass *raw = new PacketClass(113, Get_Data_Size());
-	raw->Add(Unknown0C);
+	raw->Add_Data(Unknown0C);
 	return(raw);
 }
 

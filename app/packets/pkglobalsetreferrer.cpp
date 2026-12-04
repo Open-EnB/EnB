@@ -11,13 +11,13 @@ GlobalSetReferrerPacketClass::GlobalSetReferrerPacketClass(const char *name) :
 GlobalSetReferrerPacketClass::GlobalSetReferrerPacketClass(PacketClass *raw) :
 	Unknown1C(0)
 {
-	raw->Get(&Name);
+	raw->Get_Data(&Name);
 }
 
 PacketClass *GlobalSetReferrerPacketClass::Encode()
 {
 	PacketClass *raw = new PacketClass(119, Get_Data_Size());
-	raw->Add(Name);
+	raw->Add_Data(Name);
 	return(raw);
 }
 
@@ -35,13 +35,13 @@ int GlobalSetReferrerPacketClass::Print(char *buffer, int)
 
 GlobalSetReferrerResponsePacketClass::GlobalSetReferrerResponsePacketClass(PacketClass *raw)
 {
-	raw->Get(Result);
+	raw->Get_Data(&Result);
 }
 
 PacketClass *GlobalSetReferrerResponsePacketClass::Encode()
 {
 	PacketClass *raw = new PacketClass(120, Get_Data_Size());
-	raw->Add(Result);
+	raw->Add_Data(Result);
 	return(raw);
 }
 

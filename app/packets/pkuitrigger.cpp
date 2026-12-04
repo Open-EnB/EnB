@@ -9,15 +9,15 @@ UITriggerPacketClass::UITriggerPacketClass(int id, int action) : ID(id), Action(
 
 UITriggerPacketClass::UITriggerPacketClass(PacketClass *raw)
 {
-	raw->Get(&ID, sizeof(ID));
-	raw->Get(&Action, sizeof(Action));
+	raw->Get_Data(&ID, sizeof(ID));
+	raw->Get_Data(&Action, sizeof(Action));
 }
 
 PacketClass *UITriggerPacketClass::Encode()
 {
 	PacketClass *raw = new PacketClass(101, Get_Data_Size());
-	raw->Add(&ID, sizeof(ID));
-	raw->Add(&Action, sizeof(Action));
+	raw->Add_Data(&ID, sizeof(ID));
+	raw->Add_Data(&Action, sizeof(Action));
 	return(raw);
 }
 

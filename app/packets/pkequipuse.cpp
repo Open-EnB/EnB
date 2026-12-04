@@ -9,17 +9,17 @@ UseInventoryPacketClass::UseInventoryPacketClass(int game_id, int inventory, int
 
 UseInventoryPacketClass::UseInventoryPacketClass(PacketClass *raw)
 {
-	raw->Get(&GameID, sizeof(GameID));
-	raw->Get(&Inventory, sizeof(Inventory));
-	raw->Get(&Slot, sizeof(Slot));
+	raw->Get_Data(&GameID, sizeof(GameID));
+	raw->Get_Data(&Inventory, sizeof(Inventory));
+	raw->Get_Data(&Slot, sizeof(Slot));
 }
 
 PacketClass *UseInventoryPacketClass::Encode()
 {
 	PacketClass *raw = new PacketClass(93, Get_Data_Size());
-	raw->Add(&GameID, sizeof(GameID));
-	raw->Add(&Inventory, sizeof(Inventory));
-	raw->Add(&Slot, sizeof(Slot));
+	raw->Add_Data(&GameID, sizeof(GameID));
+	raw->Add_Data(&Inventory, sizeof(Inventory));
+	raw->Add_Data(&Slot, sizeof(Slot));
 	return(raw);
 }
 

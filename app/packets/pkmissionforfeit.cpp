@@ -9,15 +9,15 @@ MissionForfeitPacketClass::MissionForfeitPacketClass(int playerid, int id) : pla
 
 MissionForfeitPacketClass::MissionForfeitPacketClass(PacketClass *raw) : playerid(0), ID(-1)
 {
-	raw->Get(playerid);
-	raw->Get(ID);
+	raw->Get_Data(&playerid);
+	raw->Get_Data(&ID);
 }
 
 PacketClass *MissionForfeitPacketClass::Encode()
 {
 	PacketClass *raw = new PacketClass(134, Get_Data_Size());
-	raw->Add(playerid);
-	raw->Add(ID);
+	raw->Add_Data(playerid);
+	raw->Add_Data(ID);
 	return(raw);
 }
 
@@ -37,15 +37,15 @@ MissionDismissPacketClass::MissionDismissPacketClass(int playerid, int id) : pla
 
 MissionDismissPacketClass::MissionDismissPacketClass(PacketClass *raw) : playerid(0), ID(-1)
 {
-	raw->Get(playerid);
-	raw->Get(ID);
+	raw->Get_Data(&playerid);
+	raw->Get_Data(&ID);
 }
 
 PacketClass *MissionDismissPacketClass::Encode()
 {
 	PacketClass *raw = new PacketClass(135, Get_Data_Size());
-	raw->Add(playerid);
-	raw->Add(ID);
+	raw->Add_Data(playerid);
+	raw->Add_Data(ID);
 	return(raw);
 }
 

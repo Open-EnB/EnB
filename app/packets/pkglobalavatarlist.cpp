@@ -22,14 +22,14 @@ GlobalAvatarListPacketClass::GlobalAvatarListPacketClass(PacketClass *raw)
 	Characters = new CharacterInfoClass[5];
 	Avatars = new AvatarDescriptionClass[5];
 	for (int i = 0; i < 5; i++) {
-		raw->Get(&Characters[i]);
-		raw->Get(&Avatars[i]);
+		raw->Get_Data(&Characters[i]);
+		raw->Get_Data(&Avatars[i]);
 	}
 	int count = 0;
-	raw->Get(count);
+	raw->Get_Data(&count);
 	LoginGalaxyClass galaxy;
 	for (int j = 0; j < count; j++) {
-		raw->Get(&galaxy);
+		raw->Get_Data(&galaxy);
 		Galaxies.push_back(galaxy);
 	}
 }
@@ -44,13 +44,13 @@ PacketClass *GlobalAvatarListPacketClass::Encode()
 {
 	PacketClass *raw = new PacketClass(112, Get_Data_Size());
 	for (int i = 0; i < 5; i++) {
-		raw->Add(Characters[i]);
-		raw->Add(Avatars[i]);
+		raw->Add_Data(Characters[i]);
+		raw->Add_Data(Avatars[i]);
 	}
 	int count = Galaxies.size();
-	raw->Add(count);
+	raw->Add_Data(count);
 	for (std::list<LoginGalaxyClass>::iterator it = Galaxies.begin(); it != Galaxies.end(); it++) {
-		raw->Add(*it);
+		raw->Add_Data(*it);
 	}
 	return(raw);
 }

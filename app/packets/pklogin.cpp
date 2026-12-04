@@ -23,11 +23,11 @@ LoginPacketClass::LoginPacketClass(const TicketClass &ticket, const char *name, 
 LoginPacketClass::LoginPacketClass(PacketClass *raw) :
 	Ticket(0)
 {
-	raw->Get(&Ticket);
-	raw->Get(&TimeSent, sizeof(TimeSent));
+	raw->Get_Data(&Ticket);
+	raw->Get_Data(&TimeSent, sizeof(TimeSent));
 	TimeReceived = Get_Milliseconds();
-	raw->Get(Name, sizeof(Name));
-	raw->Get(&UnknownA4, sizeof(UnknownA4));
+	raw->Get_Data(Name, sizeof(Name));
+	raw->Get_Data(&UnknownA4, sizeof(UnknownA4));
 	UnknownA8 = 0;
 	UnknownAC = 0;
 	UnknownB0 = 0;
@@ -40,11 +40,11 @@ LoginPacketClass::~LoginPacketClass()
 PacketClass *LoginPacketClass::Encode()
 {
 	PacketClass *raw = new PacketClass(2, Get_Data_Size());
-	raw->Add(Ticket);
+	raw->Add_Data(Ticket);
 	TimeSent = Get_Milliseconds();
-	raw->Add(&TimeSent, sizeof(TimeSent));
-	raw->Add(Name, sizeof(Name));
-	raw->Add(&UnknownA4, sizeof(UnknownA4));
+	raw->Add_Data(&TimeSent, sizeof(TimeSent));
+	raw->Add_Data(Name, sizeof(Name));
+	raw->Add_Data(&UnknownA4, sizeof(UnknownA4));
 	return(raw);
 }
 

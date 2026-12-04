@@ -8,14 +8,14 @@ GlobalLockBasePacketClass::GlobalLockBasePacketClass(__int64 a, int b) : Unknown
 
 GlobalLockBasePacketClass::GlobalLockBasePacketClass(PacketClass *raw)
 {
-	raw->Get(Unknown10);
-	raw->Get(Unknown18);
+	raw->Get_Data(&Unknown10);
+	raw->Get_Data(&Unknown18);
 }
 
 void GlobalLockBasePacketClass::Unknown_28(PacketClass *raw)
 {
-	raw->Add(Unknown10);
-	raw->Add(Unknown18);
+	raw->Add_Data(Unknown10);
+	raw->Add_Data(Unknown18);
 }
 
 int GlobalLockBasePacketClass::Get_Data_Size()
@@ -29,14 +29,14 @@ GlobalLockRequestPacketClass::GlobalLockRequestPacketClass(__int64 a, int b, int
 
 GlobalLockRequestPacketClass::GlobalLockRequestPacketClass(PacketClass *raw) : GlobalLockBasePacketClass(raw)
 {
-	raw->Get(Unknown20);
+	raw->Get_Data(&Unknown20);
 }
 
 PacketClass *GlobalLockRequestPacketClass::Encode()
 {
 	PacketClass *raw = new PacketClass(227, Get_Data_Size());
 	GlobalLockBasePacketClass::Unknown_28(raw);
-	raw->Add(Unknown20);
+	raw->Add_Data(Unknown20);
 	return(raw);
 }
 
@@ -56,14 +56,14 @@ GlobalLockResponsePacketClass::GlobalLockResponsePacketClass(int x, __int64 a, i
 
 GlobalLockResponsePacketClass::GlobalLockResponsePacketClass(PacketClass *raw) : GlobalLockBasePacketClass(raw)
 {
-	raw->Get(Unknown20);
+	raw->Get_Data(&Unknown20);
 }
 
 PacketClass *GlobalLockResponsePacketClass::Encode()
 {
 	PacketClass *raw = new PacketClass(228, Get_Data_Size());
 	GlobalLockBasePacketClass::Unknown_28(raw);
-	raw->Add(Unknown20);
+	raw->Add_Data(Unknown20);
 	return(raw);
 }
 

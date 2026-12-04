@@ -8,15 +8,15 @@ ManufactureItemCatagoryPacketClass::ManufactureItemCatagoryPacketClass(int playe
 
 ManufactureItemCatagoryPacketClass::ManufactureItemCatagoryPacketClass(PacketClass *raw) : player(0), Mode(0)
 {
-	raw->Get(player);
-	raw->Get(Mode);
+	raw->Get_Data(&player);
+	raw->Get_Data(&Mode);
 }
 
 PacketClass *ManufactureItemCatagoryPacketClass::Encode()
 {
 	PacketClass *raw = new PacketClass(121, Get_Data_Size());
-	raw->Add(player);
-	raw->Add(Mode);
+	raw->Add_Data(player);
+	raw->Add_Data(Mode);
 	return(raw);
 }
 
@@ -38,15 +38,15 @@ ManufactureSetItemCategoryPacketClass::ManufactureSetItemCategoryPacketClass(int
 
 ManufactureSetItemCategoryPacketClass::ManufactureSetItemCategoryPacketClass(PacketClass *raw) : player(0), Category(-1)
 {
-	raw->Get(player);
-	raw->Get(Category);
+	raw->Get_Data(&player);
+	raw->Get_Data(&Category);
 }
 
 PacketClass *ManufactureSetItemCategoryPacketClass::Encode()
 {
 	PacketClass *raw = new PacketClass(122, Get_Data_Size());
-	raw->Add(player);
-	raw->Add(Category);
+	raw->Add_Data(player);
+	raw->Add_Data(Category);
 	return(raw);
 }
 
@@ -66,15 +66,15 @@ ManufactureSetItemIDPacketClass::ManufactureSetItemIDPacketClass(int player, int
 
 ManufactureSetItemIDPacketClass::ManufactureSetItemIDPacketClass(PacketClass *raw) : player(0), ItemID(-1)
 {
-	raw->Get(player);
-	raw->Get(ItemID);
+	raw->Get_Data(&player);
+	raw->Get_Data(&ItemID);
 }
 
 PacketClass *ManufactureSetItemIDPacketClass::Encode()
 {
 	PacketClass *raw = new PacketClass(123, Get_Data_Size());
-	raw->Add(player);
-	raw->Add(ItemID);
+	raw->Add_Data(player);
+	raw->Add_Data(ItemID);
 	return(raw);
 }
 
@@ -94,15 +94,15 @@ RefinerySetItemIDPacketClass::RefinerySetItemIDPacketClass(int player, int item_
 
 RefinerySetItemIDPacketClass::RefinerySetItemIDPacketClass(PacketClass *raw) : player(0), ItemID(-1)
 {
-	raw->Get(&player, sizeof(player));
-	raw->Get(&ItemID, sizeof(ItemID));
+	raw->Get_Data(&player, sizeof(player));
+	raw->Get_Data(&ItemID, sizeof(ItemID));
 }
 
 PacketClass *RefinerySetItemIDPacketClass::Encode()
 {
 	PacketClass *raw = new PacketClass(124, Get_Data_Size());
-	raw->Add(&player, sizeof(player));
-	raw->Add(&ItemID, sizeof(ItemID));
+	raw->Add_Data(&player, sizeof(player));
+	raw->Add_Data(&ItemID, sizeof(ItemID));
 	return(raw);
 }
 
@@ -122,17 +122,17 @@ Packet_007DClass::Packet_007DClass(int player, int cargo_slot_id, int vault_slot
 
 Packet_007DClass::Packet_007DClass(PacketClass *raw) : player(0), CargoSlotID(-1), VaultSlotID(-1)
 {
-	raw->Get(player);
-	raw->Get(CargoSlotID);
-	raw->Get(VaultSlotID);
+	raw->Get_Data(&player);
+	raw->Get_Data(&CargoSlotID);
+	raw->Get_Data(&VaultSlotID);
 }
 
 PacketClass *Packet_007DClass::Encode()
 {
 	PacketClass *raw = new PacketClass(125, Get_Data_Size());
-	raw->Add(player);
-	raw->Add(CargoSlotID);
-	raw->Add(VaultSlotID);
+	raw->Add_Data(player);
+	raw->Add_Data(CargoSlotID);
+	raw->Add_Data(VaultSlotID);
 	return(raw);
 }
 
@@ -152,15 +152,15 @@ ManufactureActionPacketClass::ManufactureActionPacketClass(int player, int actio
 
 ManufactureActionPacketClass::ManufactureActionPacketClass(PacketClass *raw) : player(0), ActionID(0)
 {
-	raw->Get(player);
-	raw->Get(ActionID);
+	raw->Get_Data(&player);
+	raw->Get_Data(&ActionID);
 }
 
 PacketClass *ManufactureActionPacketClass::Encode()
 {
 	PacketClass *raw = new PacketClass(126, Get_Data_Size());
-	raw->Add(player);
-	raw->Add(ActionID);
+	raw->Add_Data(player);
+	raw->Add_Data(ActionID);
 	return(raw);
 }
 
@@ -181,13 +181,13 @@ ManufactureSetPacketClass::ManufactureSetPacketClass(int manufacture_id) : Manuf
 ManufactureSetPacketClass::ManufactureSetPacketClass(PacketClass *raw)
 {
 	ManufactureID = 0;
-	raw->Get(ManufactureID);
+	raw->Get_Data(&ManufactureID);
 }
 
 PacketClass *ManufactureSetPacketClass::Encode()
 {
 	PacketClass *raw = new PacketClass(127, Get_Data_Size());
-	raw->Add(ManufactureID);
+	raw->Add_Data(ManufactureID);
 	return(raw);
 }
 
@@ -213,17 +213,17 @@ ManufactureSetTechLevelFilterPacketClass::ManufactureSetTechLevelFilterPacketCla
 	Mode(true),
 	BitField(0)
 {
-	raw->Get(Player);
-	raw->Get(Mode);
-	raw->Get((int &)BitField);
+	raw->Get_Data(&Player);
+	raw->Get_Data(&Mode);
+	raw->Get_Data((int *)&BitField);
 }
 
 PacketClass *ManufactureSetTechLevelFilterPacketClass::Encode()
 {
 	PacketClass *raw = new PacketClass(128, Get_Data_Size());
-	raw->Add(Player);
-	raw->Add(Mode);
-	raw->Add((int)BitField);
+	raw->Add_Data(Player);
+	raw->Add_Data(Mode);
+	raw->Add_Data((int)BitField);
 	return(raw);
 }
 

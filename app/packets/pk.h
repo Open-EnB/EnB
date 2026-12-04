@@ -70,29 +70,29 @@ public:
 	char Unknown2A[0x22C - 0x2A];	// +0x2A
 
 	// pk.cpp 0x86E870-0x86EFE0: the payload's fields, numbers in network byte order.
-	int Add(const void *data, int len);			// 0x86E870  // NAME 2: what it does (and the overloads below)
-	void Add(Unknown_PacketDataClass &object);	// 0x86E8A0
-	void Add(const __int64 &value);				// 0x86E8D0
-	void Add(const int &value);					// 0x86E920
-	void Add(const short &value);				// 0x86E960
-	void Add(const bool &value);				// 0x86E9A0
-	void Add(const float &value);				// 0x86E9E0 (its bits, as a long)
+	void Add_Data(const void *data, int len);	// 0x86E870  // NAME 5 thunk confirmed [data 2, len 2]; was Add: seven of the eight testable overload slots land, three with independent tails (1.2e7 names x forms tried, 3e-4 expected); returns void in the client's name
+	void Add_Data(Unknown_PacketDataClass &object);	// 0x86E8A0  // NAME 5 thunk confirmed [object 2]; was Add: the overload group's name (this slot waits for the data class's name)
+	void Add_Data(const __int64 &value);			// 0x86E8D0  // NAME 5 thunk confirmed [value 2]; was Add
+	void Add_Data(const int &value);				// 0x86E920  // NAME 5 thunk confirmed [value 2]; was Add
+	void Add_Data(const short &value);			// 0x86E960  // NAME 5 thunk confirmed [value 2]; was Add
+	void Add_Data(const bool &value);				// 0x86E9A0  // NAME 5 thunk confirmed [value 2]; was Add: in the window, one bucket off the near part
+	void Add_Data(const float &value);			// 0x86E9E0 (its bits, as a long)  // NAME 5 thunk confirmed [value 2]; was Add
 	void Add_String(const char *string);		// 0x86EA20 (LinearBuffer::Write_String)  // NAME 2: what it does
-	void Add(const char *str);					// 0x86EA40: a 4-byte length (with the 0), then the bytes
-	void Add(const std::string &s);				// 0x86EAC0: a 2-byte length, then the bytes
-	void Get(std::string *s);					// 0x86EB50  // NAME 2: what it does (and the overloads below)
-	static int Get_Size(const std::string &s);	// 0x86ECE0: what Add(s) writes  // NAME 2: what it returns
-	int Get(void *buffer, int len);				// 0x86ED20
-	void Get(Unknown_PacketDataClass *object);	// 0x86ED50
-	void Get(Unknown_PacketDataClass &object);	// 0x86ED80
-	void Get(__int64 &value);					// 0x86EDB0
-	void Get(int &value);						// 0x86EDF0
-	void Get(short &value);						// 0x86EE20
-	void Get(bool &value);						// 0x86EE50
-	void Get(float &value);						// 0x86EE90
+	void Add_Data(const char *str);				// 0x86EA40: a 4-byte length (with the 0), then the bytes  // NAME 5 thunk confirmed [str 2]; was Add
+	void Add_Data(const std::string &s);			// 0x86EAC0: a 2-byte length, then the bytes  // NAME 5 thunk confirmed [s 2]; was Add
+	void Get_Data(std::string *s);				// 0x86EB50  // NAME 5 thunk confirmed [s 2]; was Get: all eight testable overload slots land (std::string *, char ** and the raw one independent of the scalars' tails: 1e-6 expected over the names tried)
+	static int Get_Size(const std::string &s);	// 0x86ECE0: what Add_Data(s) writes  // NAME 2: what it returns
+	void Get_Data(void *buffer, int len);		// 0x86ED20  // NAME 5 thunk confirmed [buffer 2, len 2]; was Get: returns void in the client's name
+	void Get_Data(Unknown_PacketDataClass *object);	// 0x86ED50  // NAME 5 thunk confirmed [object 2]; was Get: the overload group's name (this slot waits for the data class's name)
+	void Get_Data(Unknown_PacketDataClass &object);	// 0x86ED80  // NAME 5 thunk confirmed [object 2]; was Get: the overload group's name (this slot waits for the data class's name)
+	void Get_Data(__int64 *value);				// 0x86EDB0  // NAME 5 thunk confirmed [value 2]; was Get(__int64 &): by pointer in the client's name
+	void Get_Data(int *value);					// 0x86EDF0  // NAME 5 thunk confirmed [value 2]; was Get(int &)
+	void Get_Data(short *value);					// 0x86EE20  // NAME 5 thunk confirmed [value 2]; was Get(short &)
+	void Get_Data(bool *value);					// 0x86EE50  // NAME 5 thunk confirmed [value 2]; was Get(bool &): BB2's single-slot Get_Gadget const was a chance hit
+	void Get_Data(float *value);				// 0x86EE90  // NAME 5 thunk confirmed [value 2]; was Get(float &)
 	char *Get_String();							// 0x86EED0 (LinearBuffer::Read_String)  // NAME 2: what it does
-	void Get(char **str);						// 0x86EEF0: new[]'d
-	static int Get_Size(const char *str);		// 0x86EFE0: what Add(str) writes after the length
+	void Get_Data(char **str);					// 0x86EEF0: new[]'d  // NAME 5 thunk confirmed [str 2]; was Get
+	static int Get_Size(const char *str);		// 0x86EFE0: what Add_Data(str) writes after the length
 };
 
 // The packet base class (vtable 0xAEDE88, 10 slots; constructor 0x52B1F0, inline). Its defaults

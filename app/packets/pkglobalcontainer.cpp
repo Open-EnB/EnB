@@ -34,13 +34,13 @@ GlobalContainerRequestPacketClass::GlobalContainerRequestPacketClass(PacketClass
 	Unknown30(0),
 	Unknown34(NULL)
 {
-	raw->Get(Unknown18);
+	raw->Get_Data(&Unknown18);
 	String = raw->Get_String();
-	raw->Get(Unknown28);
-	raw->Get(Unknown30);
-	raw->Get(DataSize);
+	raw->Get_Data(&Unknown28);
+	raw->Get_Data(&Unknown30);
+	raw->Get_Data(&DataSize);
 	Data = new char[DataSize];
-	raw->Get(Data, DataSize);
+	raw->Get_Data(Data, DataSize);
 }
 
 GlobalContainerRequestPacketClass::~GlobalContainerRequestPacketClass()
@@ -58,12 +58,12 @@ GlobalContainerRequestPacketClass::~GlobalContainerRequestPacketClass()
 PacketClass *GlobalContainerRequestPacketClass::Encode()
 {
 	PacketClass *raw = new PacketClass(Get_Type(), Get_Data_Size());
-	raw->Add(Unknown18);
+	raw->Add_Data(Unknown18);
 	raw->Add_String(String);
-	raw->Add(Unknown28);
-	raw->Add(Unknown30);
-	raw->Add(DataSize);
-	raw->Add(Data, DataSize);
+	raw->Add_Data(Unknown28);
+	raw->Add_Data(Unknown30);
+	raw->Add_Data(DataSize);
+	raw->Add_Data(Data, DataSize);
 	return(raw);
 }
 
@@ -111,13 +111,13 @@ GlobalContainerResponsePacketClass::GlobalContainerResponsePacketClass(PacketCla
 	Unknown28(0),
 	Unknown30(0)
 {
-	raw->Get(Unknown18);
+	raw->Get_Data(&Unknown18);
 	String = raw->Get_String();
-	raw->Get(Unknown28);
-	raw->Get(Unknown30);
-	raw->Get(DataSize);
+	raw->Get_Data(&Unknown28);
+	raw->Get_Data(&Unknown30);
+	raw->Get_Data(&DataSize);
 	Data = new char[DataSize];
-	raw->Get(Data, DataSize);
+	raw->Get_Data(Data, DataSize);
 }
 
 GlobalContainerResponsePacketClass::~GlobalContainerResponsePacketClass()
@@ -131,12 +131,12 @@ GlobalContainerResponsePacketClass::~GlobalContainerResponsePacketClass()
 PacketClass *GlobalContainerResponsePacketClass::Encode()
 {
 	PacketClass *raw = new PacketClass(Get_Type(), Get_Data_Size());
-	raw->Add(Unknown18);
+	raw->Add_Data(Unknown18);
 	raw->Add_String(String);
-	raw->Add(Unknown28);
-	raw->Add(Unknown30);
-	raw->Add(DataSize);
-	raw->Add(Data, DataSize);
+	raw->Add_Data(Unknown28);
+	raw->Add_Data(Unknown30);
+	raw->Add_Data(DataSize);
+	raw->Add_Data(Data, DataSize);
 	return(raw);
 }
 

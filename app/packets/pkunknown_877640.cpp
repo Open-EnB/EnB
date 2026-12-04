@@ -13,15 +13,15 @@ AvatarDescPacketClass::AvatarDescPacketClass(int game_id, const AvatarDescriptio
 
 AvatarDescPacketClass::AvatarDescPacketClass(PacketClass *raw)
 {
-	raw->Get(&GameID, sizeof(GameID));
-	raw->Get((Unknown_PacketDataClass *)&Desc);
+	raw->Get_Data(&GameID, sizeof(GameID));
+	raw->Get_Data((Unknown_PacketDataClass *)&Desc);
 }
 
 PacketClass *AvatarDescPacketClass::Encode()
 {
 	PacketClass *raw = new PacketClass(97, Get_Data_Size());
-	raw->Add(&GameID, sizeof(GameID));
-	raw->Add((Unknown_PacketDataClass &)Desc);
+	raw->Add_Data(&GameID, sizeof(GameID));
+	raw->Add_Data((Unknown_PacketDataClass &)Desc);
 	return(raw);
 }
 

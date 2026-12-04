@@ -13,10 +13,10 @@ AuxDataPacketClass::AuxDataPacketClass(int game_id, const void *data, int size) 
 
 AuxDataPacketClass::AuxDataPacketClass(PacketClass *raw)
 {
-	raw->Get(&GameID, sizeof(GameID));
-	raw->Get(&Size, sizeof(Size));
+	raw->Get_Data(&GameID, sizeof(GameID));
+	raw->Get_Data(&Size, sizeof(Size));
 	Data = new char[Size];
-	raw->Get(Data, Size);
+	raw->Get_Data(Data, Size);
 }
 
 AuxDataPacketClass::~AuxDataPacketClass()
@@ -29,9 +29,9 @@ AuxDataPacketClass::~AuxDataPacketClass()
 PacketClass *AuxDataPacketClass::Encode()
 {
 	PacketClass *raw = new PacketClass(Get_Type(), Get_Data_Size());
-	raw->Add(&GameID, sizeof(GameID));
-	raw->Add(&Size, sizeof(Size));
-	raw->Add(Data, Size);
+	raw->Add_Data(&GameID, sizeof(GameID));
+	raw->Add_Data(&Size, sizeof(Size));
+	raw->Add_Data(Data, Size);
 	return(raw);
 }
 

@@ -21,13 +21,13 @@ void FindMemberPacketClass::Add_Player(int unknown00, int unknown04, char unknow
 
 FindMemberPacketClass::FindMemberPacketClass(PacketClass *raw)
 {
-	raw->Get(&NumPlayers, sizeof(NumPlayers));
+	raw->Get_Data(&NumPlayers, sizeof(NumPlayers));
 	for (int i = 0; i < NumPlayers; i++) {
 		FindMemberStruct *player = new FindMemberStruct;
-		raw->Get(player->ObjectID);
-		raw->Get(player->Unknown04);
-		raw->Get(player->Unknown08);
-		raw->Get(player->Unknown0C);
+		raw->Get_Data(&player->ObjectID);
+		raw->Get_Data(&player->Unknown04);
+		raw->Get_Data(&player->Unknown08);
+		raw->Get_Data(&player->Unknown0C);
 		PlayerList.push_back(player);
 	}
 }
@@ -46,13 +46,13 @@ FindMemberPacketClass::~FindMemberPacketClass()
 PacketClass *FindMemberPacketClass::Encode()
 {
 	PacketClass *raw = new PacketClass(83, Get_Data_Size());
-	raw->Add(&NumPlayers, sizeof(NumPlayers));
+	raw->Add_Data(&NumPlayers, sizeof(NumPlayers));
 	for (std::list<FindMemberStruct *>::iterator it = PlayerList.begin(); it != PlayerList.end(); it++) {
 		FindMemberStruct *player = *it;
-		raw->Add(player->ObjectID);
-		raw->Add(player->Unknown04);
-		raw->Add(player->Unknown08);
-		raw->Add(player->Unknown0C);
+		raw->Add_Data(player->ObjectID);
+		raw->Add_Data(player->Unknown04);
+		raw->Add_Data(player->Unknown08);
+		raw->Add_Data(player->Unknown0C);
 	}
 	return(raw);
 }

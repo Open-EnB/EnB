@@ -11,16 +11,16 @@ ColorizationPacketClass::ColorizationPacketClass(int game_id, const std::vector<
 
 ColorizationPacketClass::ColorizationPacketClass(PacketClass *raw)
 {
-	raw->Get(&GameID, sizeof(GameID));
+	raw->Get_Data(&GameID, sizeof(GameID));
 	short count = 0;
-	raw->Get(&count, sizeof(count));
+	raw->Get_Data(&count, sizeof(count));
 	Regions.reserve(count);
 	for (int i = 0; i < count; i++) {
 		ColorizationRegionStruct region;
-		raw->Get(&region.first.Unknown00, sizeof(region.first.Unknown00));
-		raw->Get(&region.first.Unknown04, sizeof(region.first.Unknown04));
-		raw->Get(&region.second.Unknown00, sizeof(region.second.Unknown00));
-		raw->Get(&region.second.Unknown04, sizeof(region.second.Unknown04));
+		raw->Get_Data(&region.first.Unknown00, sizeof(region.first.Unknown00));
+		raw->Get_Data(&region.first.Unknown04, sizeof(region.first.Unknown04));
+		raw->Get_Data(&region.second.Unknown00, sizeof(region.second.Unknown00));
+		raw->Get_Data(&region.second.Unknown04, sizeof(region.second.Unknown04));
 		Regions.push_back(region);
 	}
 }
@@ -28,14 +28,14 @@ ColorizationPacketClass::ColorizationPacketClass(PacketClass *raw)
 PacketClass *ColorizationPacketClass::Encode()
 {
 	PacketClass *raw = new PacketClass(17, Get_Data_Size());
-	raw->Add(&GameID, sizeof(GameID));
+	raw->Add_Data(&GameID, sizeof(GameID));
 	int count = Regions.size();
-	raw->Add(&count, sizeof(short));
+	raw->Add_Data(&count, sizeof(short));
 	for (std::vector<ColorizationRegionStruct>::iterator it = Regions.begin(); it != Regions.end(); ++it) {
-		raw->Add(&it->first.Unknown00, sizeof(it->first.Unknown00));
-		raw->Add(&it->first.Unknown04, sizeof(it->first.Unknown04));
-		raw->Add(&it->second.Unknown00, sizeof(it->second.Unknown00));
-		raw->Add(&it->second.Unknown04, sizeof(it->second.Unknown04));
+		raw->Add_Data(&it->first.Unknown00, sizeof(it->first.Unknown00));
+		raw->Add_Data(&it->first.Unknown04, sizeof(it->first.Unknown04));
+		raw->Add_Data(&it->second.Unknown00, sizeof(it->second.Unknown00));
+		raw->Add_Data(&it->second.Unknown04, sizeof(it->second.Unknown04));
 	}
 	return(raw);
 }

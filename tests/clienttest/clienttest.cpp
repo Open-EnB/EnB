@@ -1879,8 +1879,8 @@ static std::vector<unsigned char> Two_Strings(int opcode, const char *a, const c
 {
 	std::string sa(a), sb(b);
 	PacketClass *raw = new PacketClass(opcode, 4 + sa.size() + sb.size());
-	raw->Add(sa);
-	raw->Add(sb);
+	raw->Add_Data(sa);
+	raw->Add_Data(sb);
 	return(Raw_Bytes(raw));
 }
 
@@ -1910,9 +1910,9 @@ static void Test_Guild(SpaceClientClass *client, FakeMainViewClass *main_view)
 	int traced[2];
 	for (int t = 0; t < 2; t++) {
 		PacketClass *raw = new PacketClass(208, 4 + 4 + other.size() + guild.size());
-		raw->Add(&types[t], 4);
-		raw->Add(other);
-		raw->Add(guild);
+		raw->Add_Data(&types[t], 4);
+		raw->Add_Data(other);
+		raw->Add_Data(guild);
 		Memory->Incoming.push_back(Raw_Bytes(raw));
 		int before = Lines;
 		client->Process_Packets();
@@ -2018,8 +2018,8 @@ static void Test_Chat_Lists(SpaceClientClass *client)
 	for (int t = 0; t < (int)(sizeof(types) / sizeof(types[0])); t++) {
 		std::string name("Alex");
 		PacketClass *raw = new PacketClass(204, 4 + 2 + name.size());
-		raw->Add(&types[t], 4);
-		raw->Add(name);
+		raw->Add_Data(&types[t], 4);
+		raw->Add_Data(name);
 		client->Unknown119C = "";
 		Memory->Incoming.push_back(Raw_Bytes(raw));
 		client->Process_Packets();

@@ -38,10 +38,10 @@ NavigationListClass::NavigationListClass(PacketClass *raw) :
 	CurrentIndex(0)
 {
 	unsigned short count;
-	raw->Get(&count, sizeof(count));
+	raw->Get_Data(&count, sizeof(count));
 	for (int i = 0; i < count; i++) {
 		unsigned long id;
-		raw->Get(&id, sizeof(id));
+		raw->Get_Data(&id, sizeof(id));
 		List.push_back(id);
 	}
 }
@@ -53,10 +53,10 @@ NavigationListClass::~NavigationListClass()
 void NavigationListClass::Add(PacketClass *raw)
 {
 	int count = List.size();
-	raw->Add(&count, sizeof(short));
+	raw->Add_Data(&count, sizeof(short));
 	for (std::vector<unsigned long>::iterator it = List.begin(); it != List.end(); ++it) {
 		unsigned long id = *it;
-		raw->Add(&id, sizeof(id));
+		raw->Add_Data(&id, sizeof(id));
 	}
 }
 

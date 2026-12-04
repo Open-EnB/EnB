@@ -13,14 +13,14 @@ JobListPacketClass::JobListPacketClass() :
 
 JobListPacketClass::JobListPacketClass(PacketClass *raw)
 {
-	raw->Get(&JobCount, sizeof(JobCount));
+	raw->Get_Data(&JobCount, sizeof(JobCount));
 	JobList.resize(JobCount);
 	for (int i = 0; i < JobCount; i++) {
 		JobStruct *job = new JobStruct;
-		raw->Get(&job->Unknown00, sizeof(job->Unknown00));
-		raw->Get(&job->Unknown04, sizeof(job->Unknown04));
-		raw->Get(&job->Unknown08, sizeof(job->Unknown08));
-		raw->Get(&job->Unknown0C, sizeof(job->Unknown0C));
+		raw->Get_Data(&job->Unknown00, sizeof(job->Unknown00));
+		raw->Get_Data(&job->Unknown04, sizeof(job->Unknown04));
+		raw->Get_Data(&job->Unknown08, sizeof(job->Unknown08));
+		raw->Get_Data(&job->Unknown0C, sizeof(job->Unknown0C));
 		char *string = raw->Get_String();
 		job->Title = string;
 		delete [] string;
@@ -45,7 +45,7 @@ JobListPacketClass::~JobListPacketClass()
 PacketClass *JobListPacketClass::Encode()
 {
 	PacketClass *raw = new PacketClass(147, Get_Data_Size());
-	raw->Add(&JobCount, sizeof(JobCount));
+	raw->Add_Data(&JobCount, sizeof(JobCount));
 	for (int i = 0; i < JobCount; i++) {
 		JobStruct *job = JobList[i];
 
@@ -70,10 +70,10 @@ PacketClass *JobListPacketClass::Encode()
 			delete raw;
 			return(NULL);
 		}
-		raw->Add(&job->Unknown00, sizeof(job->Unknown00));
-		raw->Add(&job->Unknown04, sizeof(job->Unknown04));
-		raw->Add(&job->Unknown08, sizeof(job->Unknown08));
-		raw->Add(&job->Unknown0C, sizeof(job->Unknown0C));
+		raw->Add_Data(&job->Unknown00, sizeof(job->Unknown00));
+		raw->Add_Data(&job->Unknown04, sizeof(job->Unknown04));
+		raw->Add_Data(&job->Unknown08, sizeof(job->Unknown08));
+		raw->Add_Data(&job->Unknown0C, sizeof(job->Unknown0C));
 		raw->Add_String(job->Title.c_str());
 		raw->Add_String(job->Unknown20.c_str());
 		raw->Add_String(job->Unknown30.c_str());
@@ -130,8 +130,8 @@ JobDescriptionPacketClass::JobDescriptionPacketClass(PacketClass *raw) :
 	Title(NULL),
 	Description(NULL)
 {
-	raw->Get(&JobID, sizeof(JobID));
-	raw->Get(&StillAvail, sizeof(StillAvail));
+	raw->Get_Data(&JobID, sizeof(JobID));
+	raw->Get_Data(&StillAvail, sizeof(StillAvail));
 	Title = raw->Get_String();
 	Description = raw->Get_String();
 }
@@ -147,8 +147,8 @@ JobDescriptionPacketClass::~JobDescriptionPacketClass()
 PacketClass *JobDescriptionPacketClass::Encode()
 {
 	PacketClass *raw = new PacketClass(148, Get_Data_Size());
-	raw->Add(&JobID, sizeof(JobID));
-	raw->Add(&StillAvail, sizeof(StillAvail));
+	raw->Add_Data(&JobID, sizeof(JobID));
+	raw->Add_Data(&StillAvail, sizeof(StillAvail));
 	raw->Add_String(Title);
 	raw->Add_String(Description);
 	return(raw);
@@ -191,13 +191,13 @@ JobDeletePacketClass::JobDeletePacketClass(int job_id) : JobID(job_id)
 
 JobDeletePacketClass::JobDeletePacketClass(PacketClass *raw) : JobID(0)
 {
-	raw->Get(&JobID, sizeof(JobID));
+	raw->Get_Data(&JobID, sizeof(JobID));
 }
 
 PacketClass *JobDeletePacketClass::Encode()
 {
 	PacketClass *raw = new PacketClass(149, Get_Data_Size());
-	raw->Add(&JobID, sizeof(JobID));
+	raw->Add_Data(&JobID, sizeof(JobID));
 	return(raw);
 }
 
@@ -217,17 +217,17 @@ JobAcceptReplyPacketClass::JobAcceptReplyPacketClass(int job_id, int accept_stat
 
 JobAcceptReplyPacketClass::JobAcceptReplyPacketClass(PacketClass *raw)
 {
-	raw->Get(&JobID, sizeof(JobID));
-	raw->Get(&AcceptStatus, sizeof(AcceptStatus));
-	raw->Get(&SecondsRemaining, sizeof(SecondsRemaining));
+	raw->Get_Data(&JobID, sizeof(JobID));
+	raw->Get_Data(&AcceptStatus, sizeof(AcceptStatus));
+	raw->Get_Data(&SecondsRemaining, sizeof(SecondsRemaining));
 }
 
 PacketClass *JobAcceptReplyPacketClass::Encode()
 {
 	PacketClass *raw = new PacketClass(150, Get_Data_Size());
-	raw->Add(&JobID, sizeof(JobID));
-	raw->Add(&AcceptStatus, sizeof(AcceptStatus));
-	raw->Add(&SecondsRemaining, sizeof(SecondsRemaining));
+	raw->Add_Data(&JobID, sizeof(JobID));
+	raw->Add_Data(&AcceptStatus, sizeof(AcceptStatus));
+	raw->Add_Data(&SecondsRemaining, sizeof(SecondsRemaining));
 	return(raw);
 }
 

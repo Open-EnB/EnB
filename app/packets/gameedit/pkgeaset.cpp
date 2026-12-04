@@ -18,11 +18,11 @@ GameEditorAssetMappingPacketClass::GameEditorAssetMappingPacketClass(const char 
 
 GameEditorAssetMappingPacketClass::GameEditorAssetMappingPacketClass(PacketClass *raw)
 {
-	raw->Get(&Size, sizeof(Size));
+	raw->Get_Data(&Size, sizeof(Size));
 	Data = new char[Size];
 
 	G_ASSERT(Data);
-	raw->Get(Data, Size);
+	raw->Get_Data(Data, Size);
 }
 
 GameEditorAssetMappingPacketClass::~GameEditorAssetMappingPacketClass()
@@ -40,8 +40,8 @@ PacketClass *GameEditorAssetMappingPacketClass::Encode()
 
 
 	G_ASSERT(packet);
-	packet->Add(&Size, sizeof(Size));
-	packet->Add(Data, Size);
+	packet->Add_Data(&Size, sizeof(Size));
+	packet->Add_Data(Data, Size);
 	return(packet);
 }
 

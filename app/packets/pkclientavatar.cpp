@@ -10,13 +10,13 @@ ClientAvatarPacketClass::ClientAvatarPacketClass(int avatar_id) : AvatarID(avata
 
 ClientAvatarPacketClass::ClientAvatarPacketClass(PacketClass *raw)
 {
-	raw->Get(&AvatarID, sizeof(AvatarID));
+	raw->Get_Data(&AvatarID, sizeof(AvatarID));
 }
 
 PacketClass *ClientAvatarPacketClass::Encode()
 {
 	PacketClass *raw = new PacketClass(55, Get_Data_Size());
-	raw->Add(&AvatarID, sizeof(AvatarID));
+	raw->Add_Data(&AvatarID, sizeof(AvatarID));
 	return(raw);
 }
 

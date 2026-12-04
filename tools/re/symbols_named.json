@@ -22042,5 +22042,119 @@
   "symbol": "?Is_Final@RemovePacketClass@@UAE_NXZ",
   "evidence": "thunk-order method name (binary.md 5.11): the connection family's override groups, run 2026-12-04 TA (Send_Packet 5 of 5, Receive_Packet 6 of 6, Close 4 of 4; Peek_Packet, Receive_Packet(bool), Send_Packet_To_All, Is_Final probable); was RemovePacketClass::Close_Channel",
   "replaces": "?Close_Channel@RemovePacketClass@@UAE_NXZ"
+ },
+ {
+  "address": "0x86E870",
+  "symbol": "?Add_Data@PacketClass@@QAEXPBXH@Z",
+  "evidence": "thunk-order name and signature (binary.md 5.11): PacketClass's Add_Data / Get_Data overload groups, run 2026-12-04 TA (Add_Data 7 of 8 testable slots, Get_Data 8 of 8; the scalars by pointer, the raw ones void); was PacketClass::Add",
+  "replaces": "?Add@PacketClass@@QAEHPBXH@Z"
+ },
+ {
+  "address": "0x86E8A0",
+  "symbol": "?Add_Data@PacketClass@@QAEXAAVUnknown_PacketDataClass@@@Z",
+  "evidence": "thunk-order name and signature (binary.md 5.11): PacketClass's Add_Data / Get_Data overload groups, run 2026-12-04 TA (Add_Data 7 of 8 testable slots, Get_Data 8 of 8; the scalars by pointer, the raw ones void); was PacketClass::Add",
+  "replaces": "?Add@PacketClass@@QAEXAAVUnknown_PacketDataClass@@@Z"
+ },
+ {
+  "address": "0x86E8D0",
+  "symbol": "?Add_Data@PacketClass@@QAEXAB_J@Z",
+  "evidence": "thunk-order name and signature (binary.md 5.11): PacketClass's Add_Data / Get_Data overload groups, run 2026-12-04 TA (Add_Data 7 of 8 testable slots, Get_Data 8 of 8; the scalars by pointer, the raw ones void); was PacketClass::Add",
+  "replaces": "?Add@PacketClass@@QAEXAB_J@Z"
+ },
+ {
+  "address": "0x86E920",
+  "symbol": "?Add_Data@PacketClass@@QAEXABH@Z",
+  "evidence": "thunk-order name and signature (binary.md 5.11): PacketClass's Add_Data / Get_Data overload groups, run 2026-12-04 TA (Add_Data 7 of 8 testable slots, Get_Data 8 of 8; the scalars by pointer, the raw ones void); was PacketClass::Add",
+  "replaces": "?Add@PacketClass@@QAEXABH@Z"
+ },
+ {
+  "address": "0x86E960",
+  "symbol": "?Add_Data@PacketClass@@QAEXABF@Z",
+  "evidence": "thunk-order name and signature (binary.md 5.11): PacketClass's Add_Data / Get_Data overload groups, run 2026-12-04 TA (Add_Data 7 of 8 testable slots, Get_Data 8 of 8; the scalars by pointer, the raw ones void); was PacketClass::Add",
+  "replaces": "?Add@PacketClass@@QAEXABF@Z"
+ },
+ {
+  "address": "0x86E9A0",
+  "symbol": "?Add_Data@PacketClass@@QAEXAB_N@Z",
+  "evidence": "thunk-order name and signature (binary.md 5.11): PacketClass's Add_Data / Get_Data overload groups, run 2026-12-04 TA (Add_Data 7 of 8 testable slots, Get_Data 8 of 8; the scalars by pointer, the raw ones void); was PacketClass::Add",
+  "replaces": "?Add@PacketClass@@QAEXAB_N@Z"
+ },
+ {
+  "address": "0x86E9E0",
+  "symbol": "?Add_Data@PacketClass@@QAEXABM@Z",
+  "evidence": "thunk-order name and signature (binary.md 5.11): PacketClass's Add_Data / Get_Data overload groups, run 2026-12-04 TA (Add_Data 7 of 8 testable slots, Get_Data 8 of 8; the scalars by pointer, the raw ones void); was PacketClass::Add",
+  "replaces": "?Add@PacketClass@@QAEXABM@Z"
+ },
+ {
+  "address": "0x86EA40",
+  "symbol": "?Add_Data@PacketClass@@QAEXPBD@Z",
+  "evidence": "thunk-order name and signature (binary.md 5.11): PacketClass's Add_Data / Get_Data overload groups, run 2026-12-04 TA (Add_Data 7 of 8 testable slots, Get_Data 8 of 8; the scalars by pointer, the raw ones void); was PacketClass::Add",
+  "replaces": "?Add@PacketClass@@QAEXPBD@Z"
+ },
+ {
+  "address": "0x86EAC0",
+  "symbol": "?Add_Data@PacketClass@@QAEXABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@Z",
+  "evidence": "thunk-order name and signature (binary.md 5.11): PacketClass's Add_Data / Get_Data overload groups, run 2026-12-04 TA (Add_Data 7 of 8 testable slots, Get_Data 8 of 8; the scalars by pointer, the raw ones void); was PacketClass::Add",
+  "replaces": "?Add@PacketClass@@QAEXABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@Z"
+ },
+ {
+  "address": "0x86EB50",
+  "symbol": "?Get_Data@PacketClass@@QAEXPAV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@Z",
+  "evidence": "thunk-order name and signature (binary.md 5.11): PacketClass's Add_Data / Get_Data overload groups, run 2026-12-04 TA (Add_Data 7 of 8 testable slots, Get_Data 8 of 8; the scalars by pointer, the raw ones void); was PacketClass::Get",
+  "replaces": "?Get@PacketClass@@QAEXPAV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@Z"
+ },
+ {
+  "address": "0x86ED20",
+  "symbol": "?Get_Data@PacketClass@@QAEXPAXH@Z",
+  "evidence": "thunk-order name and signature (binary.md 5.11): PacketClass's Add_Data / Get_Data overload groups, run 2026-12-04 TA (Add_Data 7 of 8 testable slots, Get_Data 8 of 8; the scalars by pointer, the raw ones void); was PacketClass::Get",
+  "replaces": "?Get@PacketClass@@QAEHPAXH@Z"
+ },
+ {
+  "address": "0x86ED50",
+  "symbol": "?Get_Data@PacketClass@@QAEXPAVUnknown_PacketDataClass@@@Z",
+  "evidence": "thunk-order name and signature (binary.md 5.11): PacketClass's Add_Data / Get_Data overload groups, run 2026-12-04 TA (Add_Data 7 of 8 testable slots, Get_Data 8 of 8; the scalars by pointer, the raw ones void); was PacketClass::Get",
+  "replaces": "?Get@PacketClass@@QAEXPAVUnknown_PacketDataClass@@@Z"
+ },
+ {
+  "address": "0x86ED80",
+  "symbol": "?Get_Data@PacketClass@@QAEXAAVUnknown_PacketDataClass@@@Z",
+  "evidence": "thunk-order name and signature (binary.md 5.11): PacketClass's Add_Data / Get_Data overload groups, run 2026-12-04 TA (Add_Data 7 of 8 testable slots, Get_Data 8 of 8; the scalars by pointer, the raw ones void); was PacketClass::Get",
+  "replaces": "?Get@PacketClass@@QAEXAAVUnknown_PacketDataClass@@@Z"
+ },
+ {
+  "address": "0x86EDB0",
+  "symbol": "?Get_Data@PacketClass@@QAEXPA_J@Z",
+  "evidence": "thunk-order name and signature (binary.md 5.11): PacketClass's Add_Data / Get_Data overload groups, run 2026-12-04 TA (Add_Data 7 of 8 testable slots, Get_Data 8 of 8; the scalars by pointer, the raw ones void); was PacketClass::Get",
+  "replaces": "?Get@PacketClass@@QAEXAA_J@Z"
+ },
+ {
+  "address": "0x86EDF0",
+  "symbol": "?Get_Data@PacketClass@@QAEXPAH@Z",
+  "evidence": "thunk-order name and signature (binary.md 5.11): PacketClass's Add_Data / Get_Data overload groups, run 2026-12-04 TA (Add_Data 7 of 8 testable slots, Get_Data 8 of 8; the scalars by pointer, the raw ones void); was PacketClass::Get",
+  "replaces": "?Get@PacketClass@@QAEXAAH@Z"
+ },
+ {
+  "address": "0x86EE20",
+  "symbol": "?Get_Data@PacketClass@@QAEXPAF@Z",
+  "evidence": "thunk-order name and signature (binary.md 5.11): PacketClass's Add_Data / Get_Data overload groups, run 2026-12-04 TA (Add_Data 7 of 8 testable slots, Get_Data 8 of 8; the scalars by pointer, the raw ones void); was PacketClass::Get",
+  "replaces": "?Get@PacketClass@@QAEXAAF@Z"
+ },
+ {
+  "address": "0x86EE50",
+  "symbol": "?Get_Data@PacketClass@@QAEXPA_N@Z",
+  "evidence": "thunk-order name and signature (binary.md 5.11): PacketClass's Add_Data / Get_Data overload groups, run 2026-12-04 TA (Add_Data 7 of 8 testable slots, Get_Data 8 of 8; the scalars by pointer, the raw ones void); was PacketClass::Get",
+  "replaces": "?Get@PacketClass@@QAEXAA_N@Z"
+ },
+ {
+  "address": "0x86EE90",
+  "symbol": "?Get_Data@PacketClass@@QAEXPAM@Z",
+  "evidence": "thunk-order name and signature (binary.md 5.11): PacketClass's Add_Data / Get_Data overload groups, run 2026-12-04 TA (Add_Data 7 of 8 testable slots, Get_Data 8 of 8; the scalars by pointer, the raw ones void); was PacketClass::Get",
+  "replaces": "?Get@PacketClass@@QAEXAAM@Z"
+ },
+ {
+  "address": "0x86EEF0",
+  "symbol": "?Get_Data@PacketClass@@QAEXPAPAD@Z",
+  "evidence": "thunk-order name and signature (binary.md 5.11): PacketClass's Add_Data / Get_Data overload groups, run 2026-12-04 TA (Add_Data 7 of 8 testable slots, Get_Data 8 of 8; the scalars by pointer, the raw ones void); was PacketClass::Get",
+  "replaces": "?Get@PacketClass@@QAEXPAPAD@Z"
  }
 ]

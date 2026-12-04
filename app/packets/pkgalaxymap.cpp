@@ -11,18 +11,18 @@ GalaxyMapPacketClass::GalaxyMapPacketClass(int type, LinearBuffer &buffer, int c
 
 GalaxyMapPacketClass::GalaxyMapPacketClass(PacketClass *raw) : Type(-1), Data(0), Size(0), Channel(0)
 {
-	raw->Get(&Type, sizeof(Type));
-	raw->Get(&Size, sizeof(Size));
+	raw->Get_Data(&Type, sizeof(Type));
+	raw->Get_Data(&Size, sizeof(Size));
 	Data = new char[Size];
-	raw->Get(Data, Size);
+	raw->Get_Data(Data, Size);
 }
 
 PacketClass *GalaxyMapPacketClass::Encode()
 {
 	PacketClass *raw = new PacketClass(Get_Type(), Get_Data_Size());
-	raw->Add(&Type, sizeof(Type));
-	raw->Add(&Size, sizeof(Size));
-	raw->Add(Data, Size);
+	raw->Add_Data(&Type, sizeof(Type));
+	raw->Add_Data(&Size, sizeof(Size));
+	raw->Add_Data(Data, Size);
 	return(raw);
 }
 
@@ -48,15 +48,15 @@ GalaxyMapRequestPacketClass::GalaxyMapRequestPacketClass(int type, LinearBuffer 
 
 GalaxyMapRequestPacketClass::GalaxyMapRequestPacketClass(PacketClass *raw) : GalaxyMapPacketClass(raw), Unknown1C(false)
 {
-	raw->Get(&Channel, sizeof(Channel));
-	raw->Get(&Unknown1C, sizeof(Unknown1C));
+	raw->Get_Data(&Channel, sizeof(Channel));
+	raw->Get_Data(&Unknown1C, sizeof(Unknown1C));
 }
 
 PacketClass *GalaxyMapRequestPacketClass::Encode()
 {
 	PacketClass *raw = GalaxyMapPacketClass::Encode();
-	raw->Add(&Channel, sizeof(Channel));
-	raw->Add(&Unknown1C, sizeof(Unknown1C));
+	raw->Add_Data(&Channel, sizeof(Channel));
+	raw->Add_Data(&Unknown1C, sizeof(Unknown1C));
 	return(raw);
 }
 

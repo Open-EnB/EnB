@@ -8,13 +8,13 @@ CreateCharacterPacketClass::CreateCharacterPacketClass(PacketClass *raw) :
 	Unknown2D8(0),
 	Unknown2DC(0)
 {
-	raw->Get(Unknown0C);
-	raw->Get(Unknown10);
-	raw->Get(Unknown14);
-	raw->Get(Name, sizeof(Name));
-	raw->Get(Unknown60);
-	raw->Get((Unknown_PacketDataClass *)&Desc);
-	raw->Get((Unknown_PacketDataClass *)&Ship);
+	raw->Get_Data(&Unknown0C);
+	raw->Get_Data(&Unknown10);
+	raw->Get_Data(&Unknown14);
+	raw->Get_Data(Name, sizeof(Name));
+	raw->Get_Data(&Unknown60);
+	raw->Get_Data((Unknown_PacketDataClass *)&Desc);
+	raw->Get_Data((Unknown_PacketDataClass *)&Ship);
 }
 
 // The client calls AvatarDescriptionClass's assignment out of line (0x85CB00, emitted in this object), inlines
@@ -42,13 +42,13 @@ CreateCharacterPacketClass::~CreateCharacterPacketClass()
 PacketClass *CreateCharacterPacketClass::Encode()
 {
 	PacketClass *raw = new PacketClass(72, Get_Data_Size());
-	raw->Add(Unknown0C);
-	raw->Add(Unknown10);
-	raw->Add(Unknown14);
-	raw->Add(Name, sizeof(Name));
-	raw->Add(Unknown60);
-	raw->Add((Unknown_PacketDataClass &)Desc);
-	raw->Add((Unknown_PacketDataClass &)Ship);
+	raw->Add_Data(Unknown0C);
+	raw->Add_Data(Unknown10);
+	raw->Add_Data(Unknown14);
+	raw->Add_Data(Name, sizeof(Name));
+	raw->Add_Data(Unknown60);
+	raw->Add_Data((Unknown_PacketDataClass &)Desc);
+	raw->Add_Data((Unknown_PacketDataClass &)Ship);
 	return(raw);
 }
 

@@ -9,15 +9,15 @@ SkillStringRqPacketClass::SkillStringRqPacketClass(int player_id, int request) :
 
 SkillStringRqPacketClass::SkillStringRqPacketClass(PacketClass *raw)
 {
-	raw->Get(&PlayerID, sizeof(PlayerID));
-	raw->Get(&Request, sizeof(Request));
+	raw->Get_Data(&PlayerID, sizeof(PlayerID));
+	raw->Get_Data(&Request, sizeof(Request));
 }
 
 PacketClass *SkillStringRqPacketClass::Encode()
 {
 	PacketClass *raw = new PacketClass(81, Get_Data_Size());
-	raw->Add(&PlayerID, sizeof(PlayerID));
-	raw->Add(&Request, sizeof(Request));
+	raw->Add_Data(&PlayerID, sizeof(PlayerID));
+	raw->Add_Data(&Request, sizeof(Request));
 	return(raw);
 }
 

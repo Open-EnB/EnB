@@ -14,10 +14,10 @@ GadgetPacketClass::GadgetPacketClass(int function, char *name) :
 GadgetPacketClass::GadgetPacketClass(PacketClass *raw) :
 	Owned(true)
 {
-	raw->Get(&Size, sizeof(Size));
-	raw->Get(&Function, sizeof(Function));
+	raw->Get_Data(&Size, sizeof(Size));
+	raw->Get_Data(&Function, sizeof(Function));
 	Name = new char[Size];
-	raw->Get(Name, Size);
+	raw->Get_Data(Name, Size);
 }
 
 GadgetPacketClass::~GadgetPacketClass()
@@ -30,9 +30,9 @@ GadgetPacketClass::~GadgetPacketClass()
 PacketClass *GadgetPacketClass::Encode()
 {
 	PacketClass *raw = new PacketClass(Get_Type(), Get_Data_Size());
-	raw->Add(&Size, sizeof(Size));
-	raw->Add(&Function, sizeof(Function));
-	raw->Add(Name, Size);
+	raw->Add_Data(&Size, sizeof(Size));
+	raw->Add_Data(&Function, sizeof(Function));
+	raw->Add_Data(Name, Size);
 	return(raw);
 }
 
@@ -62,7 +62,7 @@ Packet_0068Class::Packet_0068Class(PacketClass *raw) :
 	GadgetPacketClass(raw),
 	AvatarID(0)
 {
-	raw->Get(&AvatarID, sizeof(AvatarID));
+	raw->Get_Data(&AvatarID, sizeof(AvatarID));
 }
 
 int Packet_0068Class::Get_Data_Size()
@@ -73,7 +73,7 @@ int Packet_0068Class::Get_Data_Size()
 PacketClass *Packet_0068Class::Encode()
 {
 	PacketClass *raw = GadgetPacketClass::Encode();
-	raw->Add(&AvatarID, sizeof(AvatarID));
+	raw->Add_Data(&AvatarID, sizeof(AvatarID));
 	return(raw);
 }
 

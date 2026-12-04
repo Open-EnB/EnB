@@ -24,7 +24,7 @@ GameEditorRequestSpawnDefaultsPacketClass::GameEditorRequestSpawnDefaultsPacketC
 	Data(NULL),
 	Owned(false)
 {
-	raw->Get(&Size, sizeof(Size));
+	raw->Get_Data(&Size, sizeof(Size));
 	if (Size > 0) {
 		Data = new char[Size];
 
@@ -32,7 +32,7 @@ GameEditorRequestSpawnDefaultsPacketClass::GameEditorRequestSpawnDefaultsPacketC
 
 		G_ASSERT(Data);
 		Owned = true;
-		raw->Get(Data, Size);
+		raw->Get_Data(Data, Size);
 	}
 }
 
@@ -46,9 +46,9 @@ GameEditorRequestSpawnDefaultsPacketClass::~GameEditorRequestSpawnDefaultsPacket
 PacketClass *GameEditorRequestSpawnDefaultsPacketClass::Encode()
 {
 	PacketClass *raw = new PacketClass(30017, Get_Data_Size());
-	raw->Add(&Size, sizeof(Size));
+	raw->Add_Data(&Size, sizeof(Size));
 	if (Size > 0) {
-		raw->Add(Data, Size);
+		raw->Add_Data(Data, Size);
 	}
 	return(raw);
 }
@@ -75,7 +75,7 @@ GameEditorSpawnDefaultsPacketClass::GameEditorSpawnDefaultsPacketClass(PacketCla
 	Size(0),
 	Owned(false)
 {
-	raw->Get(&Size, sizeof(Size));
+	raw->Get_Data(&Size, sizeof(Size));
 	if (Size > 0) {
 		Data = new char[Size];
 
@@ -92,7 +92,7 @@ GameEditorSpawnDefaultsPacketClass::GameEditorSpawnDefaultsPacketClass(PacketCla
 
 		G_ASSERT(Data);
 		Owned = true;
-		raw->Get(Data, Size);
+		raw->Get_Data(Data, Size);
 	}
 }
 
@@ -107,8 +107,8 @@ PacketClass *GameEditorSpawnDefaultsPacketClass::Encode()
 {
 	PacketClass *packet = new PacketClass(30018, Get_Data_Size());
 	G_ASSERT(packet);
-	packet->Add(&Size, sizeof(Size));
-	packet->Add(Data, Size);
+	packet->Add_Data(&Size, sizeof(Size));
+	packet->Add_Data(Data, Size);
 	return(packet);
 }
 

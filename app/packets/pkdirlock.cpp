@@ -12,11 +12,11 @@ DirLockPacketClass::DirLockPacketClass(int a, const char *name, __int64 b, Unkno
 
 DirLockPacketClass::DirLockPacketClass(PacketClass *raw)
 {
-	raw->Get(Unknown0C);
+	raw->Get_Data(&Unknown0C);
 	Unknown10 = raw->Get_String();
-	raw->Get(Unknown18);
-	raw->Get(&Unknown20, sizeof(Unknown20));
-	raw->Get(Unknown28);
+	raw->Get_Data(&Unknown18);
+	raw->Get_Data(&Unknown20, sizeof(Unknown20));
+	raw->Get_Data(&Unknown28);
 }
 
 DirLockPacketClass::~DirLockPacketClass()
@@ -27,11 +27,11 @@ DirLockPacketClass::~DirLockPacketClass()
 
 void DirLockPacketClass::Unknown_28(PacketClass *raw)
 {
-	raw->Add(Unknown0C);
+	raw->Add_Data(Unknown0C);
 	raw->Add_String(Unknown10);
-	raw->Add(Unknown18);
-	raw->Add(&Unknown20, sizeof(Unknown20));
-	raw->Add(Unknown28);
+	raw->Add_Data(Unknown18);
+	raw->Add_Data(&Unknown20, sizeof(Unknown20));
+	raw->Add_Data(Unknown28);
 }
 
 int DirLockPacketClass::Get_Data_Size()
@@ -71,14 +71,14 @@ DirLockResponseSectorPacketClass::DirLockResponseSectorPacketClass(int x, int a,
 
 DirLockResponseSectorPacketClass::DirLockResponseSectorPacketClass(PacketClass *raw) : DirLockPacketClass(raw)
 {
-	raw->Get(Unknown30);
+	raw->Get_Data(&Unknown30);
 }
 
 PacketClass *DirLockResponseSectorPacketClass::Encode()
 {
 	PacketClass *raw = new PacketClass(225, Get_Data_Size());
 	DirLockPacketClass::Unknown_28(raw);
-	raw->Add(Unknown30);
+	raw->Add_Data(Unknown30);
 	return(raw);
 }
 
@@ -98,16 +98,16 @@ DirLockResponseGlobalPacketClass::DirLockResponseGlobalPacketClass(int x, int a,
 
 DirLockResponseGlobalPacketClass::DirLockResponseGlobalPacketClass(PacketClass *raw) : DirLockPacketClass(raw)
 {
-	raw->Get(Unknown30);
-	raw->Get(Unknown34);
+	raw->Get_Data(&Unknown30);
+	raw->Get_Data(&Unknown34);
 }
 
 PacketClass *DirLockResponseGlobalPacketClass::Encode()
 {
 	PacketClass *raw = new PacketClass(224, Get_Data_Size());
 	DirLockPacketClass::Unknown_28(raw);
-	raw->Add(Unknown30);
-	raw->Add(Unknown34);
+	raw->Add_Data(Unknown30);
+	raw->Add_Data(Unknown34);
 	return(raw);
 }
 

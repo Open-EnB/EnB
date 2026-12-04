@@ -9,21 +9,21 @@ ItemStatePacketClass::ItemStatePacketClass(int id, int inventory, int slot, int 
 
 ItemStatePacketClass::ItemStatePacketClass(PacketClass *raw)
 {
-	raw->Get(&ID, sizeof(ID));
-	raw->Get(&State, sizeof(State));
-	raw->Get(&BoolVal, sizeof(BoolVal));
-	raw->Get(&Inventory, sizeof(Inventory));
-	raw->Get(&Slot, sizeof(Slot));
+	raw->Get_Data(&ID, sizeof(ID));
+	raw->Get_Data(&State, sizeof(State));
+	raw->Get_Data(&BoolVal, sizeof(BoolVal));
+	raw->Get_Data(&Inventory, sizeof(Inventory));
+	raw->Get_Data(&Slot, sizeof(Slot));
 }
 
 PacketClass *ItemStatePacketClass::Encode()
 {
 	PacketClass *raw = new PacketClass(41, Get_Data_Size());
-	raw->Add(&ID, sizeof(ID));
-	raw->Add(&State, sizeof(State));
-	raw->Add(&BoolVal, sizeof(BoolVal));
-	raw->Add(&Inventory, sizeof(Inventory));
-	raw->Add(&Slot, sizeof(Slot));
+	raw->Add_Data(&ID, sizeof(ID));
+	raw->Add_Data(&State, sizeof(State));
+	raw->Add_Data(&BoolVal, sizeof(BoolVal));
+	raw->Add_Data(&Inventory, sizeof(Inventory));
+	raw->Add_Data(&Slot, sizeof(Slot));
 	return(raw);
 }
 

@@ -24,12 +24,12 @@ GlobalCreateCharacterPacketClass::GlobalCreateCharacterPacketClass(PacketClass *
 	Slot(0),
 	Unknown14(0)
 {
-	raw->Get(Galaxy);
-	raw->Get(Slot);
-	raw->Get(Unknown14);
-	raw->Get(Name, sizeof(Name));
-	raw->Get(&Desc);
-	raw->Get(&Ship);
+	raw->Get_Data(&Galaxy);
+	raw->Get_Data(&Slot);
+	raw->Get_Data(&Unknown14);
+	raw->Get_Data(Name, sizeof(Name));
+	raw->Get_Data(&Desc);
+	raw->Get_Data(&Ship);
 	for (unsigned int i = 0; i < strlen(Name); i++) {
 		Name[i] = (char)tolower(Name[i]);
 	}
@@ -42,12 +42,12 @@ GlobalCreateCharacterPacketClass::~GlobalCreateCharacterPacketClass()
 PacketClass *GlobalCreateCharacterPacketClass::Encode()
 {
 	PacketClass *raw = new PacketClass(114, Get_Data_Size());
-	raw->Add(Galaxy);
-	raw->Add(Slot);
-	raw->Add(Unknown14);
-	raw->Add(Name, sizeof(Name));
-	raw->Add(Desc);
-	raw->Add(Ship);
+	raw->Add_Data(Galaxy);
+	raw->Add_Data(Slot);
+	raw->Add_Data(Unknown14);
+	raw->Add_Data(Name, sizeof(Name));
+	raw->Add_Data(Desc);
+	raw->Add_Data(Ship);
 	return(raw);
 }
 

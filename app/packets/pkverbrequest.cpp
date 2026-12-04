@@ -8,17 +8,17 @@ VerbRequestPacketClass::VerbRequestPacketClass(int subject_id, int object_id, in
 
 VerbRequestPacketClass::VerbRequestPacketClass(PacketClass *raw)
 {
-	raw->Get(SubjectID);
-	raw->Get(ObjectID);
-	raw->Get(&Action, sizeof(Action));
+	raw->Get_Data(&SubjectID);
+	raw->Get_Data(&ObjectID);
+	raw->Get_Data(&Action, sizeof(Action));
 }
 
 PacketClass *VerbRequestPacketClass::Encode()
 {
 	PacketClass *raw = new PacketClass(Get_Type(), Get_Data_Size());
-	raw->Add(SubjectID);
-	raw->Add(ObjectID);
-	raw->Add(&Action, sizeof(Action));
+	raw->Add_Data(SubjectID);
+	raw->Add_Data(ObjectID);
+	raw->Add_Data(&Action, sizeof(Action));
 	return(raw);
 }
 
@@ -45,10 +45,10 @@ int VerbRequestPacketClass::Print(char *buffer, int)
 static void Read_Verbs(PacketClass *raw, std::set<VerbEnum> &verbs)
 {
 	int count;
-	raw->Get(count);
+	raw->Get_Data(&count);
 	for (int i = 0; i < count; i++) {
 		VerbEnum verb;
-		raw->Get(&verb, sizeof(verb));
+		raw->Get_Data(&verb, sizeof(verb));
 		verbs.insert(verb);
 	}
 }
@@ -56,11 +56,11 @@ static void Read_Verbs(PacketClass *raw, std::set<VerbEnum> &verbs)
 static void Write_Verbs(PacketClass *raw, const std::set<VerbEnum> &verbs)
 {
 	int count = verbs.size();
-	raw->Add(count);
+	raw->Add_Data(count);
 	std::set<VerbEnum>::const_iterator it = verbs.begin();
 	while (it != verbs.end()) {
 		VerbEnum verb = *it;
-		raw->Add(&verb, sizeof(verb));
+		raw->Add_Data(&verb, sizeof(verb));
 		++it;
 	}
 }
@@ -86,14 +86,14 @@ VerbListPacketClass::VerbListPacketClass(int game_id, const std::set<VerbEnum> &
 VerbListPacketClass::VerbListPacketClass(PacketClass *raw) :
 	GameID(0)
 {
-	raw->Get(GameID);
+	raw->Get_Data(&GameID);
 	Read_Verbs(raw, Verbs);
 }
 
 PacketClass *VerbListPacketClass::Encode()
 {
 	PacketClass *raw = new PacketClass(Get_Type(), Get_Data_Size());
-	raw->Add(GameID);
+	raw->Add_Data(GameID);
 	Write_Verbs(raw, Verbs);
 	return(raw);
 }
@@ -120,7 +120,7 @@ VerbUpdatePacketClass::VerbUpdatePacketClass(int game_id, const std::set<VerbEnu
 VerbUpdatePacketClass::VerbUpdatePacketClass(PacketClass *raw) :
 	GameID(0)
 {
-	raw->Get(GameID);
+	raw->Get_Data(&GameID);
 	Read_Verbs(raw, Drops);
 	Read_Verbs(raw, Adds);
 }
@@ -128,7 +128,7 @@ VerbUpdatePacketClass::VerbUpdatePacketClass(PacketClass *raw) :
 PacketClass *VerbUpdatePacketClass::Encode()
 {
 	PacketClass *raw = new PacketClass(Get_Type(), Get_Data_Size());
-	raw->Add(GameID);
+	raw->Add_Data(GameID);
 	Write_Verbs(raw, Drops);
 	Write_Verbs(raw, Adds);
 	return(raw);

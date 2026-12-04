@@ -5,9 +5,9 @@
 GMEditPlayerInventoryPacketClass::GMEditPlayerInventoryPacketClass(PacketClass *raw) :
 	Unknown0C(0)
 {
-	raw->Get(Unknown0C);
+	raw->Get_Data(&Unknown0C);
 	int count = 0;
-	raw->Get(count);
+	raw->Get_Data(&count);
 	for (int i = 0; i < count; i++) {
 		char *string = raw->Get_String();
 		Strings.push_back(std::string(string));
@@ -28,9 +28,9 @@ GMEditPlayerInventoryPacketClass::~GMEditPlayerInventoryPacketClass()
 PacketClass *GMEditPlayerInventoryPacketClass::Encode()
 {
 	PacketClass *raw = new PacketClass(234, Get_Data_Size());
-	raw->Add(Unknown0C);
+	raw->Add_Data(Unknown0C);
 	int count = Strings.size();
-	raw->Add(count);
+	raw->Add_Data(count);
 	for (int i = 0; i < count; i++) {
 		raw->Add_String(Strings[i].c_str());
 	}

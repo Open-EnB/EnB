@@ -14,21 +14,21 @@ CreatePacketClass::CreatePacketClass(int game_id, short base_asset, char type, f
 
 CreatePacketClass::CreatePacketClass(PacketClass *raw)
 {
-	raw->Get(&GameID, sizeof(GameID));
-	raw->Get(&Scale, sizeof(Scale));
-	raw->Get(&BaseAsset, sizeof(BaseAsset));
-	raw->Get(&Type, sizeof(Type));
-	raw->Get(&HSV, sizeof(HSV));
+	raw->Get_Data(&GameID, sizeof(GameID));
+	raw->Get_Data(&Scale, sizeof(Scale));
+	raw->Get_Data(&BaseAsset, sizeof(BaseAsset));
+	raw->Get_Data(&Type, sizeof(Type));
+	raw->Get_Data(&HSV, sizeof(HSV));
 }
 
 PacketClass *CreatePacketClass::Encode()
 {
 	PacketClass *raw = new PacketClass(4, Get_Data_Size());
-	raw->Add(&GameID, sizeof(GameID));
-	raw->Add(&Scale, sizeof(Scale));
-	raw->Add(&BaseAsset, sizeof(BaseAsset));
-	raw->Add(&Type, sizeof(Type));
-	raw->Add(&HSV, sizeof(HSV));
+	raw->Add_Data(&GameID, sizeof(GameID));
+	raw->Add_Data(&Scale, sizeof(Scale));
+	raw->Add_Data(&BaseAsset, sizeof(BaseAsset));
+	raw->Add_Data(&Type, sizeof(Type));
+	raw->Add_Data(&HSV, sizeof(HSV));
 	return(raw);
 }
 

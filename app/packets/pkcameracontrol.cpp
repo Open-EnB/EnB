@@ -10,15 +10,15 @@ CameraControlPacketClass::CameraControlPacketClass(int message, int game_id) : M
 
 CameraControlPacketClass::CameraControlPacketClass(PacketClass *raw) : Message(-1), GameID(0), Channel(-1)
 {
-	raw->Get(Message);
-	raw->Get(GameID);
+	raw->Get_Data(&Message);
+	raw->Get_Data(&GameID);
 }
 
 PacketClass *CameraControlPacketClass::Encode()
 {
 	PacketClass *raw = new PacketClass(Get_Type(), Get_Data_Size());
-	raw->Add(Message);
-	raw->Add(GameID);
+	raw->Add_Data(Message);
+	raw->Add_Data(GameID);
 	return(raw);
 }
 

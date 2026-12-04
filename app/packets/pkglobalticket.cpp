@@ -11,15 +11,15 @@ GlobalTicketPacketClass::GlobalTicketPacketClass(int status, const TicketClass &
 GlobalTicketPacketClass::GlobalTicketPacketClass(PacketClass *raw) :
 	Ticket(0)
 {
-	raw->Get(Status);
-	raw->Get(&Ticket);
+	raw->Get_Data(&Status);
+	raw->Get_Data(&Ticket);
 }
 
 PacketClass *GlobalTicketPacketClass::Encode()
 {
 	PacketClass *raw = new PacketClass(111, Get_Data_Size());
-	raw->Add(Status);
-	raw->Add(Ticket);
+	raw->Add_Data(Status);
+	raw->Add_Data(Ticket);
 	return(raw);
 }
 

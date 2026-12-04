@@ -34,13 +34,13 @@ SubPartsPacket::SubPartsPacket(PacketClass *raw) :
 	GameID(-1),
 	Channel(-1)
 {
-	raw->Get(GameID);
+	raw->Get_Data(&GameID);
 	int count = 0;
-	raw->Get(count);
+	raw->Get_Data(&count);
 	for (int i = 0; i < count; i++) {
 		char *name = raw->Get_String();
 		int value = 0;
-		raw->Get(value);
+		raw->Get_Data(&value);
 		Add(name, value);
 		delete [] name;
 	}
@@ -71,12 +71,12 @@ const SubPartStruct &SubPartsPacket::Get(unsigned int index)
 PacketClass *SubPartsPacket::Encode()
 {
 	PacketClass *raw = new PacketClass(180, Get_Data_Size());
-	raw->Add(GameID);
+	raw->Add_Data(GameID);
 	int count = SubParts.size();
-	raw->Add(count);
+	raw->Add_Data(count);
 	for (std::vector<SubPartStruct>::iterator it = SubParts.begin(); it != SubParts.end(); ++it) {
 		raw->Add_String(it->Name.c_str());
-		raw->Add(it->Value);
+		raw->Add_Data(it->Value);
 	}
 	return(raw);
 }

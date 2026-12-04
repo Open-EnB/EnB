@@ -12,8 +12,8 @@ GlobalConnectPacketClass::GlobalConnectPacketClass(const char *ticket, const cha
 
 GlobalConnectPacketClass::GlobalConnectPacketClass(PacketClass *raw)
 {
-	raw->Get(&Ticket);
-	raw->Get(&Password);
+	raw->Get_Data(&Ticket);
+	raw->Get_Data(&Password);
 }
 
 GlobalConnectPacketClass::~GlobalConnectPacketClass()
@@ -25,8 +25,8 @@ GlobalConnectPacketClass::~GlobalConnectPacketClass()
 PacketClass *GlobalConnectPacketClass::Encode()
 {
 	PacketClass *raw = new PacketClass(109, Get_Data_Size());
-	raw->Add(Ticket);
-	raw->Add(Password);
+	raw->Add_Data(Ticket);
+	raw->Add_Data(Password);
 	return(raw);
 }
 

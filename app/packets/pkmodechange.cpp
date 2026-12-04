@@ -12,15 +12,15 @@ ModeChangePacketClass::ModeChangePacketClass(int unknown0c, int mode) :
 
 ModeChangePacketClass::ModeChangePacketClass(PacketClass *raw)
 {
-	raw->Get(&Unknown0C, sizeof(Unknown0C));
-	raw->Get(&Mode, sizeof(Mode));
+	raw->Get_Data(&Unknown0C, sizeof(Unknown0C));
+	raw->Get_Data(&Mode, sizeof(Mode));
 }
 
 PacketClass *ModeChangePacketClass::Encode()
 {
 	PacketClass *raw = new PacketClass(76, Get_Data_Size());
-	raw->Add(&Unknown0C, sizeof(Unknown0C));
-	raw->Add(&Mode, sizeof(Mode));
+	raw->Add_Data(&Unknown0C, sizeof(Unknown0C));
+	raw->Add_Data(&Mode, sizeof(Mode));
 	return(raw);
 }
 

@@ -42,7 +42,7 @@ GameEditorPlanetUnitTypesPacketClass::GameEditorPlanetUnitTypesPacketClass(Packe
 	Size(0),
 	Owned(false)
 {
-	raw->Get(&Size, sizeof(Size));
+	raw->Get_Data(&Size, sizeof(Size));
 	if (Size > 0) {
 		Data = new char[Size];
 
@@ -68,7 +68,7 @@ GameEditorPlanetUnitTypesPacketClass::GameEditorPlanetUnitTypesPacketClass(Packe
 
 		G_ASSERT(Data);
 		Owned = true;
-		raw->Get(Data, Size);
+		raw->Get_Data(Data, Size);
 	}
 }
 
@@ -83,8 +83,8 @@ PacketClass *GameEditorPlanetUnitTypesPacketClass::Encode()
 {
 	PacketClass *packet = new PacketClass(30024, Get_Data_Size());
 	G_ASSERT(packet);
-	packet->Add(&Size, sizeof(Size));
-	packet->Add(Data, Size);
+	packet->Add_Data(&Size, sizeof(Size));
+	packet->Add_Data(Data, Size);
 	return(packet);
 }
 
@@ -110,13 +110,13 @@ GameEditorRequestPlanetUnitDetailsPacketClass::GameEditorRequestPlanetUnitDetail
 
 GameEditorRequestPlanetUnitDetailsPacketClass::GameEditorRequestPlanetUnitDetailsPacketClass(PacketClass *raw)
 {
-	raw->Get(&UnitType, sizeof(UnitType));
+	raw->Get_Data(&UnitType, sizeof(UnitType));
 }
 
 PacketClass *GameEditorRequestPlanetUnitDetailsPacketClass::Encode()
 {
 	PacketClass *raw = new PacketClass(30025, Get_Data_Size());
-	raw->Add(&UnitType, sizeof(UnitType));
+	raw->Add_Data(&UnitType, sizeof(UnitType));
 	return(raw);
 }
 
@@ -142,7 +142,7 @@ GameEditorPlanetUnitDetailsPacketClass::GameEditorPlanetUnitDetailsPacketClass(P
 	Size(0),
 	Owned(false)
 {
-	raw->Get(&Size, sizeof(Size));
+	raw->Get_Data(&Size, sizeof(Size));
 	if (Size > 0) {
 		Data = new char[Size];
 
@@ -181,7 +181,7 @@ GameEditorPlanetUnitDetailsPacketClass::GameEditorPlanetUnitDetailsPacketClass(P
 
 		G_ASSERT(Data);
 		Owned = true;
-		raw->Get(Data, Size);
+		raw->Get_Data(Data, Size);
 	}
 }
 
@@ -196,8 +196,8 @@ PacketClass *GameEditorPlanetUnitDetailsPacketClass::Encode()
 {
 	PacketClass *packet = new PacketClass(30026, Get_Data_Size());
 	G_ASSERT(packet);
-	packet->Add(&Size, sizeof(Size));
-	packet->Add(Data, Size);
+	packet->Add_Data(&Size, sizeof(Size));
+	packet->Add_Data(Data, Size);
 	return(packet);
 }
 

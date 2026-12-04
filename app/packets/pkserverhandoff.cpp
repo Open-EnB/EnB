@@ -15,21 +15,21 @@ ServerHandoffPacketClass::ServerHandoffPacketClass(const TicketClass &ticket, co
 ServerHandoffPacketClass::ServerHandoffPacketClass(PacketClass *raw) :
 	Ticket(0)
 {
-	raw->Get((Unknown_PacketDataClass *)&Ticket);
-	raw->Get(&Source_Sector);
-	raw->Get(&Source_System);
-	raw->Get(&Name);
-	raw->Get(&System);
+	raw->Get_Data((Unknown_PacketDataClass *)&Ticket);
+	raw->Get_Data(&Source_Sector);
+	raw->Get_Data(&Source_System);
+	raw->Get_Data(&Name);
+	raw->Get_Data(&System);
 }
 
 PacketClass *ServerHandoffPacketClass::Encode()
 {
 	PacketClass *raw = new PacketClass(58, Get_Data_Size());
-	raw->Add((Unknown_PacketDataClass &)Ticket);
-	raw->Add(Source_Sector);
-	raw->Add(Source_System);
-	raw->Add(Name);
-	raw->Add(System);
+	raw->Add_Data((Unknown_PacketDataClass &)Ticket);
+	raw->Add_Data(Source_Sector);
+	raw->Add_Data(Source_System);
+	raw->Add_Data(Name);
+	raw->Add_Data(System);
 	return(raw);
 }
 

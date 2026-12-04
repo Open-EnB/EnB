@@ -9,17 +9,17 @@ InitRenderStatePacketClass::InitRenderStatePacketClass(int game_id, int render_s
 
 InitRenderStatePacketClass::InitRenderStatePacketClass(PacketClass *raw)
 {
-	raw->Get(&GameID, sizeof(GameID));
-	raw->Get(&RenderStateID, sizeof(RenderStateID));
-	raw->Get(&LinkID, sizeof(LinkID));
+	raw->Get_Data(&GameID, sizeof(GameID));
+	raw->Get_Data(&RenderStateID, sizeof(RenderStateID));
+	raw->Get_Data(&LinkID, sizeof(LinkID));
 }
 
 PacketClass *InitRenderStatePacketClass::Encode()
 {
 	PacketClass *raw = new PacketClass(47, Get_Data_Size());
-	raw->Add(&GameID, sizeof(GameID));
-	raw->Add(&RenderStateID, sizeof(RenderStateID));
-	raw->Add(&LinkID, sizeof(LinkID));
+	raw->Add_Data(&GameID, sizeof(GameID));
+	raw->Add_Data(&RenderStateID, sizeof(RenderStateID));
+	raw->Add_Data(&LinkID, sizeof(LinkID));
 	return(raw);
 }
 
@@ -40,15 +40,15 @@ ActivateRenderStatePacketClass::ActivateRenderStatePacketClass(int game_id, int 
 
 ActivateRenderStatePacketClass::ActivateRenderStatePacketClass(PacketClass *raw)
 {
-	raw->Get(&GameID, sizeof(GameID));
-	raw->Get(&RenderStateID, sizeof(RenderStateID));
+	raw->Get_Data(&GameID, sizeof(GameID));
+	raw->Get_Data(&RenderStateID, sizeof(RenderStateID));
 }
 
 PacketClass *ActivateRenderStatePacketClass::Encode()
 {
 	PacketClass *raw = new PacketClass(48, Get_Data_Size());
-	raw->Add(&GameID, sizeof(GameID));
-	raw->Add(&RenderStateID, sizeof(RenderStateID));
+	raw->Add_Data(&GameID, sizeof(GameID));
+	raw->Add_Data(&RenderStateID, sizeof(RenderStateID));
 	return(raw);
 }
 
@@ -69,15 +69,15 @@ ActivateNextRenderStateOncePacketClass::ActivateNextRenderStateOncePacketClass(i
 
 ActivateNextRenderStateOncePacketClass::ActivateNextRenderStateOncePacketClass(PacketClass *raw)
 {
-	raw->Get(&GameID, sizeof(GameID));
-	raw->Get(&RenderStateID, sizeof(RenderStateID));
+	raw->Get_Data(&GameID, sizeof(GameID));
+	raw->Get_Data(&RenderStateID, sizeof(RenderStateID));
 }
 
 PacketClass *ActivateNextRenderStateOncePacketClass::Encode()
 {
 	PacketClass *raw = new PacketClass(49, Get_Data_Size());
-	raw->Add(&GameID, sizeof(GameID));
-	raw->Add(&RenderStateID, sizeof(RenderStateID));
+	raw->Add_Data(&GameID, sizeof(GameID));
+	raw->Add_Data(&RenderStateID, sizeof(RenderStateID));
 	return(raw);
 }
 
@@ -98,15 +98,15 @@ DeactivateRenderStatePacketClass::DeactivateRenderStatePacketClass(int game_id, 
 
 DeactivateRenderStatePacketClass::DeactivateRenderStatePacketClass(PacketClass *raw)
 {
-	raw->Get(&GameID, sizeof(GameID));
-	raw->Get(&RenderStateID, sizeof(RenderStateID));
+	raw->Get_Data(&GameID, sizeof(GameID));
+	raw->Get_Data(&RenderStateID, sizeof(RenderStateID));
 }
 
 PacketClass *DeactivateRenderStatePacketClass::Encode()
 {
 	PacketClass *raw = new PacketClass(50, Get_Data_Size());
-	raw->Add(&GameID, sizeof(GameID));
-	raw->Add(&RenderStateID, sizeof(RenderStateID));
+	raw->Add_Data(&GameID, sizeof(GameID));
+	raw->Add_Data(&RenderStateID, sizeof(RenderStateID));
 	return(raw);
 }
 

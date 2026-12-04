@@ -11,8 +11,8 @@ GuildSimpleSectorClientPacket::GuildSimpleSectorClientPacket(int type, const cha
 
 GuildSimpleSectorClientPacket::GuildSimpleSectorClientPacket(PacketClass *raw)
 {
-	raw->Get(&Type, sizeof(Type));
-	raw->Get(&OptionalParam);
+	raw->Get_Data(&Type, sizeof(Type));
+	raw->Get_Data(&OptionalParam);
 }
 
 GuildSimpleSectorClientPacket::~GuildSimpleSectorClientPacket()
@@ -22,8 +22,8 @@ GuildSimpleSectorClientPacket::~GuildSimpleSectorClientPacket()
 PacketClass *GuildSimpleSectorClientPacket::Encode()
 {
 	PacketClass *raw = new PacketClass(204, Get_Data_Size());
-	raw->Add(&Type, sizeof(Type));
-	raw->Add(OptionalParam);
+	raw->Add_Data(&Type, sizeof(Type));
+	raw->Add_Data(OptionalParam);
 	return(raw);
 }
 
@@ -43,9 +43,9 @@ GuildSimpleClientSectorPacket::GuildSimpleClientSectorPacket(int type, int playe
 
 GuildSimpleClientSectorPacket::GuildSimpleClientSectorPacket(PacketClass *raw)
 {
-	raw->Get(&Type, sizeof(Type));
-	raw->Get(PlayerID);
-	raw->Get(&OptionalParam);
+	raw->Get_Data(&Type, sizeof(Type));
+	raw->Get_Data(&PlayerID);
+	raw->Get_Data(&OptionalParam);
 }
 
 GuildSimpleClientSectorPacket::~GuildSimpleClientSectorPacket()
@@ -55,9 +55,9 @@ GuildSimpleClientSectorPacket::~GuildSimpleClientSectorPacket()
 PacketClass *GuildSimpleClientSectorPacket::Encode()
 {
 	PacketClass *raw = new PacketClass(205, Get_Data_Size());
-	raw->Add(&Type, sizeof(Type));
-	raw->Add(PlayerID);
-	raw->Add(OptionalParam);
+	raw->Add_Data(&Type, sizeof(Type));
+	raw->Add_Data(PlayerID);
+	raw->Add_Data(OptionalParam);
 	return(raw);
 }
 
@@ -78,9 +78,9 @@ GuildLeaderAcceptClientPacket::GuildLeaderAcceptClientPacket(int player_id, cons
 
 GuildLeaderAcceptClientPacket::GuildLeaderAcceptClientPacket(PacketClass *raw)
 {
-	raw->Get(PlayerID);
-	raw->Get(&GuildName);
-	raw->Get(&Accept, sizeof(Accept));
+	raw->Get_Data(&PlayerID);
+	raw->Get_Data(&GuildName);
+	raw->Get_Data(&Accept, sizeof(Accept));
 }
 
 GuildLeaderAcceptClientPacket::~GuildLeaderAcceptClientPacket()
@@ -90,9 +90,9 @@ GuildLeaderAcceptClientPacket::~GuildLeaderAcceptClientPacket()
 PacketClass *GuildLeaderAcceptClientPacket::Encode()
 {
 	PacketClass *raw = new PacketClass(197, Get_Data_Size());
-	raw->Add(PlayerID);
-	raw->Add(GuildName);
-	raw->Add(&Accept, sizeof(Accept));
+	raw->Add_Data(PlayerID);
+	raw->Add_Data(GuildName);
+	raw->Add_Data(&Accept, sizeof(Accept));
 	return(raw);
 }
 
@@ -112,8 +112,8 @@ GuildRecruitConfirmSectorPacket::GuildRecruitConfirmSectorPacket(const char *inv
 
 GuildRecruitConfirmSectorPacket::GuildRecruitConfirmSectorPacket(PacketClass *raw)
 {
-	raw->Get(&InviterName);
-	raw->Get(&GuildName);
+	raw->Get_Data(&InviterName);
+	raw->Get_Data(&GuildName);
 }
 
 GuildRecruitConfirmSectorPacket::~GuildRecruitConfirmSectorPacket()
@@ -123,8 +123,8 @@ GuildRecruitConfirmSectorPacket::~GuildRecruitConfirmSectorPacket()
 PacketClass *GuildRecruitConfirmSectorPacket::Encode()
 {
 	PacketClass *raw = new PacketClass(200, Get_Data_Size());
-	raw->Add(InviterName);
-	raw->Add(GuildName);
+	raw->Add_Data(InviterName);
+	raw->Add_Data(GuildName);
 	return(raw);
 }
 
@@ -144,8 +144,8 @@ GuildRecruitAcceptClientPacket::GuildRecruitAcceptClientPacket(int player_id, bo
 
 GuildRecruitAcceptClientPacket::GuildRecruitAcceptClientPacket(PacketClass *raw)
 {
-	raw->Get(PlayerID);
-	raw->Get(&Accept, sizeof(Accept));
+	raw->Get_Data(&PlayerID);
+	raw->Get_Data(&Accept, sizeof(Accept));
 }
 
 GuildRecruitAcceptClientPacket::~GuildRecruitAcceptClientPacket()
@@ -155,8 +155,8 @@ GuildRecruitAcceptClientPacket::~GuildRecruitAcceptClientPacket()
 PacketClass *GuildRecruitAcceptClientPacket::Encode()
 {
 	PacketClass *raw = new PacketClass(201, Get_Data_Size());
-	raw->Add(PlayerID);
-	raw->Add(&Accept, sizeof(Accept));
+	raw->Add_Data(PlayerID);
+	raw->Add_Data(&Accept, sizeof(Accept));
 	return(raw);
 }
 
@@ -176,9 +176,9 @@ GuildMessageSectorPacket::GuildMessageSectorPacket(int message_type, const char 
 
 GuildMessageSectorPacket::GuildMessageSectorPacket(PacketClass *raw)
 {
-	raw->Get(&MessageType, sizeof(MessageType));
-	raw->Get(&OtherName);
-	raw->Get(&GuildName);
+	raw->Get_Data(&MessageType, sizeof(MessageType));
+	raw->Get_Data(&OtherName);
+	raw->Get_Data(&GuildName);
 }
 
 GuildMessageSectorPacket::~GuildMessageSectorPacket()
@@ -188,9 +188,9 @@ GuildMessageSectorPacket::~GuildMessageSectorPacket()
 PacketClass *GuildMessageSectorPacket::Encode()
 {
 	PacketClass *raw = new PacketClass(208, Get_Data_Size());
-	raw->Add(&MessageType, sizeof(MessageType));
-	raw->Add(OtherName);
-	raw->Add(GuildName);
+	raw->Add_Data(&MessageType, sizeof(MessageType));
+	raw->Add_Data(OtherName);
+	raw->Add_Data(GuildName);
 	return(raw);
 }
 
@@ -211,21 +211,21 @@ GuildPlayerPermissionsPacket::GuildPlayerPermissionsPacket(GuildPermissionEnum u
 GuildPlayerPermissionsPacket::GuildPlayerPermissionsPacket(PacketClass *raw)
 {
 	int value;
-	raw->Get(value);
+	raw->Get_Data(&value);
 	Unknown0C = (GuildPermissionEnum)value;
-	raw->Get(Unknown10);
-	raw->Get(Unknown14);
-	raw->Get(Unknown18);
+	raw->Get_Data(&Unknown10);
+	raw->Get_Data(&Unknown14);
+	raw->Get_Data(&Unknown18);
 }
 
 PacketClass *GuildPlayerPermissionsPacket::Encode()
 {
 	PacketClass *raw = new PacketClass(210, Get_Data_Size());
 	int value = Unknown0C;
-	raw->Add(value);
-	raw->Add(Unknown10);
-	raw->Add(Unknown14);
-	raw->Add(Unknown18);
+	raw->Add_Data(value);
+	raw->Add_Data(Unknown10);
+	raw->Add_Data(Unknown14);
+	raw->Add_Data(Unknown18);
 	return(raw);
 }
 
@@ -245,13 +245,13 @@ GuildRankNamesRequestClientPacket::GuildRankNamesRequestClientPacket(int player_
 
 GuildRankNamesRequestClientPacket::GuildRankNamesRequestClientPacket(PacketClass *raw)
 {
-	raw->Get(PlayerID);
+	raw->Get_Data(&PlayerID);
 }
 
 PacketClass *GuildRankNamesRequestClientPacket::Encode()
 {
 	PacketClass *raw = new PacketClass(212, Get_Data_Size());
-	raw->Add(PlayerID);
+	raw->Add_Data(PlayerID);
 	return(raw);
 }
 
@@ -272,11 +272,11 @@ GuildRankNamesSectorPacket::GuildRankNamesSectorPacket(const std::vector<GuildRa
 GuildRankNamesSectorPacket::GuildRankNamesSectorPacket(PacketClass *raw)
 {
 	int count = 0;
-	raw->Get(count);
+	raw->Get_Data(&count);
 	for (int i = 0; i < count; i++) {
 		char *name = raw->Get_String();
 		int rank = 0;
-		raw->Get(rank);
+		raw->Get_Data(&rank);
 		Add(name, rank);
 		delete [] name;
 	}
@@ -286,10 +286,10 @@ PacketClass *GuildRankNamesSectorPacket::Encode()
 {
 	PacketClass *raw = new PacketClass(211, Get_Data_Size());
 	int count = Ranks.size();
-	raw->Add(count);
+	raw->Add_Data(count);
 	for (std::vector<GuildRankNameStruct>::iterator it = Ranks.begin(); it != Ranks.end(); ++it) {
 		raw->Add_String(it->Name.c_str());
-		raw->Add(it->Rank);
+		raw->Add_Data(it->Rank);
 	}
 	return(raw);
 }
@@ -322,8 +322,8 @@ GuildGMRenameConfirmSectorPacket::GuildGMRenameConfirmSectorPacket(const char *o
 
 GuildGMRenameConfirmSectorPacket::GuildGMRenameConfirmSectorPacket(PacketClass *raw)
 {
-	raw->Get(&OldGuildName);
-	raw->Get(&NewGuildName);
+	raw->Get_Data(&OldGuildName);
+	raw->Get_Data(&NewGuildName);
 }
 
 GuildGMRenameConfirmSectorPacket::~GuildGMRenameConfirmSectorPacket()
@@ -333,8 +333,8 @@ GuildGMRenameConfirmSectorPacket::~GuildGMRenameConfirmSectorPacket()
 PacketClass *GuildGMRenameConfirmSectorPacket::Encode()
 {
 	PacketClass *raw = new PacketClass(216, Get_Data_Size());
-	raw->Add(OldGuildName);
-	raw->Add(NewGuildName);
+	raw->Add_Data(OldGuildName);
+	raw->Add_Data(NewGuildName);
 	return(raw);
 }
 

@@ -11,7 +11,7 @@ RequestTimePacketClass::RequestTimePacketClass()
 
 RequestTimePacketClass::RequestTimePacketClass(PacketClass *raw)
 {
-	raw->Get(&TimeSent, sizeof(TimeSent));
+	raw->Get_Data(&TimeSent, sizeof(TimeSent));
 	TimeReceived = Get_Milliseconds();
 }
 
@@ -19,7 +19,7 @@ PacketClass *RequestTimePacketClass::Encode()
 {
 	PacketClass *raw = new PacketClass(68, Get_Data_Size());
 	TimeSent = Get_Milliseconds();
-	raw->Add(&TimeSent, sizeof(TimeSent));
+	raw->Add_Data(&TimeSent, sizeof(TimeSent));
 	return(raw);
 }
 
@@ -43,19 +43,19 @@ SetClientTimePacketClass::SetClientTimePacketClass(unsigned int client_sent, uns
 
 SetClientTimePacketClass::SetClientTimePacketClass(PacketClass *raw)
 {
-	raw->Get(&ClientSent, sizeof(ClientSent));
-	raw->Get(&ServerReceived, sizeof(ServerReceived));
-	raw->Get(&ServerSent, sizeof(ServerSent));
+	raw->Get_Data(&ClientSent, sizeof(ClientSent));
+	raw->Get_Data(&ServerReceived, sizeof(ServerReceived));
+	raw->Get_Data(&ServerSent, sizeof(ServerSent));
 	ClientReceived = Get_Milliseconds();
 }
 
 PacketClass *SetClientTimePacketClass::Encode()
 {
 	PacketClass *raw = new PacketClass(52, Get_Data_Size());
-	raw->Add(&ClientSent, sizeof(ClientSent));
-	raw->Add(&ServerReceived, sizeof(ServerReceived));
+	raw->Add_Data(&ClientSent, sizeof(ClientSent));
+	raw->Add_Data(&ServerReceived, sizeof(ServerReceived));
 	ServerSent = Get_Milliseconds();
-	raw->Add(&ServerSent, sizeof(ServerSent));
+	raw->Add_Data(&ServerSent, sizeof(ServerSent));
 	return(raw);
 }
 

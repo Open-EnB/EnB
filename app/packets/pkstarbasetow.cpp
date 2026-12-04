@@ -11,17 +11,17 @@ StarbaseReqPacketClass::StarbaseReqPacketClass(int player_id, unsigned char acti
 
 StarbaseReqPacketClass::StarbaseReqPacketClass(PacketClass *raw)
 {
-	raw->Get(&PlayerID, sizeof(PlayerID));
-	raw->Get(&StarbaseID, sizeof(StarbaseID));
-	raw->Get(&Action, sizeof(Action));
+	raw->Get_Data(&PlayerID, sizeof(PlayerID));
+	raw->Get_Data(&StarbaseID, sizeof(StarbaseID));
+	raw->Get_Data(&Action, sizeof(Action));
 }
 
 PacketClass *StarbaseReqPacketClass::Encode()
 {
 	PacketClass *raw = new PacketClass(78, Get_Data_Size());
-	raw->Add(&PlayerID, sizeof(PlayerID));
-	raw->Add(&StarbaseID, sizeof(StarbaseID));
-	raw->Add(&Action, sizeof(Action));
+	raw->Add_Data(&PlayerID, sizeof(PlayerID));
+	raw->Add_Data(&StarbaseID, sizeof(StarbaseID));
+	raw->Add_Data(&Action, sizeof(Action));
 	return(raw);
 }
 
@@ -44,17 +44,17 @@ StarbaseSetPacketClass::StarbaseSetPacketClass(unsigned char action, unsigned ch
 
 StarbaseSetPacketClass::StarbaseSetPacketClass(PacketClass *raw)
 {
-	raw->Get(&StarbaseID, sizeof(StarbaseID));
-	raw->Get(&Action, sizeof(Action));
-	raw->Get(&ExitMode, sizeof(ExitMode));
+	raw->Get_Data(&StarbaseID, sizeof(StarbaseID));
+	raw->Get_Data(&Action, sizeof(Action));
+	raw->Get_Data(&ExitMode, sizeof(ExitMode));
 }
 
 PacketClass *StarbaseSetPacketClass::Encode()
 {
 	PacketClass *raw = new PacketClass(79, Get_Data_Size());
-	raw->Add(&StarbaseID, sizeof(StarbaseID));
-	raw->Add(&Action, sizeof(Action));
-	raw->Add(&ExitMode, sizeof(ExitMode));
+	raw->Add_Data(&StarbaseID, sizeof(StarbaseID));
+	raw->Add_Data(&Action, sizeof(Action));
+	raw->Add_Data(&ExitMode, sizeof(ExitMode));
 	return(raw);
 }
 
@@ -74,23 +74,23 @@ StarbaseTowPacketClass::StarbaseTowPacketClass(int starbase_id1, int tow_cost1, 
 
 StarbaseTowPacketClass::StarbaseTowPacketClass(PacketClass *raw)
 {
-	raw->Get(&StarbaseID1, sizeof(StarbaseID1));
-	raw->Get(&StarbaseID2, sizeof(StarbaseID2));
-	raw->Get(&StarbaseID3, sizeof(StarbaseID3));
-	raw->Get(&TowCost1, sizeof(TowCost1));
-	raw->Get(&TowCost2, sizeof(TowCost2));
-	raw->Get(&TowCost3, sizeof(TowCost3));
+	raw->Get_Data(&StarbaseID1, sizeof(StarbaseID1));
+	raw->Get_Data(&StarbaseID2, sizeof(StarbaseID2));
+	raw->Get_Data(&StarbaseID3, sizeof(StarbaseID3));
+	raw->Get_Data(&TowCost1, sizeof(TowCost1));
+	raw->Get_Data(&TowCost2, sizeof(TowCost2));
+	raw->Get_Data(&TowCost3, sizeof(TowCost3));
 }
 
 PacketClass *StarbaseTowPacketClass::Encode()
 {
 	PacketClass *raw = new PacketClass(80, Get_Data_Size());
-	raw->Add(&StarbaseID1, sizeof(StarbaseID1));
-	raw->Add(&StarbaseID2, sizeof(StarbaseID2));
-	raw->Add(&StarbaseID3, sizeof(StarbaseID3));
-	raw->Add(&TowCost1, sizeof(TowCost1));
-	raw->Add(&TowCost2, sizeof(TowCost2));
-	raw->Add(&TowCost3, sizeof(TowCost3));
+	raw->Add_Data(&StarbaseID1, sizeof(StarbaseID1));
+	raw->Add_Data(&StarbaseID2, sizeof(StarbaseID2));
+	raw->Add_Data(&StarbaseID3, sizeof(StarbaseID3));
+	raw->Add_Data(&TowCost1, sizeof(TowCost1));
+	raw->Add_Data(&TowCost2, sizeof(TowCost2));
+	raw->Add_Data(&TowCost3, sizeof(TowCost3));
 	return(raw);
 }
 

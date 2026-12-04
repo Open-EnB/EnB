@@ -24,15 +24,15 @@ ChatstreamPacketClass::ChatstreamPacketClass(PacketClass *raw) :
 	TargetName(NULL),
 	Owned(true)
 {
-	raw->Get(&GameID, sizeof(GameID));
-	raw->Get(&Type, sizeof(Type));
-	raw->Get(&ChatSize, sizeof(ChatSize));
+	raw->Get_Data(&GameID, sizeof(GameID));
+	raw->Get_Data(&Type, sizeof(Type));
+	raw->Get_Data(&ChatSize, sizeof(ChatSize));
 	ChatString = new char[ChatSize];
-	raw->Get(ChatString, ChatSize);
-	raw->Get(&TargetNameSize, sizeof(TargetNameSize));
+	raw->Get_Data(ChatString, ChatSize);
+	raw->Get_Data(&TargetNameSize, sizeof(TargetNameSize));
 	if (TargetNameSize != 0) {
 		TargetName = new char[TargetNameSize];
-		raw->Get(TargetName, TargetNameSize);
+		raw->Get_Data(TargetName, TargetNameSize);
 	}
 }
 
@@ -53,13 +53,13 @@ ChatstreamPacketClass::~ChatstreamPacketClass()
 PacketClass *ChatstreamPacketClass::Encode()
 {
 	PacketClass *raw = new PacketClass(94, Get_Data_Size());
-	raw->Add(&GameID, sizeof(GameID));
-	raw->Add(&Type, sizeof(Type));
-	raw->Add(&ChatSize, sizeof(ChatSize));
-	raw->Add(ChatString, ChatSize);
-	raw->Add(&TargetNameSize, sizeof(TargetNameSize));
+	raw->Add_Data(&GameID, sizeof(GameID));
+	raw->Add_Data(&Type, sizeof(Type));
+	raw->Add_Data(&ChatSize, sizeof(ChatSize));
+	raw->Add_Data(ChatString, ChatSize);
+	raw->Add_Data(&TargetNameSize, sizeof(TargetNameSize));
 	if (TargetName != NULL) {
-		raw->Add(TargetName, TargetNameSize);
+		raw->Add_Data(TargetName, TargetNameSize);
 	}
 	return(raw);
 }

@@ -55,17 +55,17 @@ DebugPacketClass::DebugPacketClass(int game_id, int debug_idx, int user_data) :
 
 DebugPacketClass::DebugPacketClass(PacketClass *raw)
 {
-	raw->Get(&GameID, sizeof(GameID));
-	raw->Get(&DebugIdx, sizeof(DebugIdx));
-	raw->Get(&UserData, sizeof(UserData));
+	raw->Get_Data(&GameID, sizeof(GameID));
+	raw->Get_Data(&DebugIdx, sizeof(DebugIdx));
+	raw->Get_Data(&UserData, sizeof(UserData));
 }
 
 PacketClass *DebugPacketClass::Encode()
 {
 	PacketClass *raw = new PacketClass(26, Get_Data_Size());
-	raw->Add(&GameID, sizeof(GameID));
-	raw->Add(&DebugIdx, sizeof(DebugIdx));
-	raw->Add(&UserData, sizeof(UserData));
+	raw->Add_Data(&GameID, sizeof(GameID));
+	raw->Add_Data(&DebugIdx, sizeof(DebugIdx));
+	raw->Add_Data(&UserData, sizeof(UserData));
 	return(raw);
 }
 

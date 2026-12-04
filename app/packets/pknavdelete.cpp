@@ -22,21 +22,21 @@ NavigationPacketClass::NavigationPacketClass(PacketClass *raw) :
 	IsHuge(false),
 	Channel(-1)
 {
-	raw->Get(&GameID, sizeof(GameID));
-	raw->Get(&Signature, sizeof(Signature));
-	raw->Get(&PlayerHasVisited, sizeof(PlayerHasVisited));
-	raw->Get(&NavType, sizeof(NavType));
-	raw->Get(&IsHuge, sizeof(IsHuge));
+	raw->Get_Data(&GameID, sizeof(GameID));
+	raw->Get_Data(&Signature, sizeof(Signature));
+	raw->Get_Data(&PlayerHasVisited, sizeof(PlayerHasVisited));
+	raw->Get_Data(&NavType, sizeof(NavType));
+	raw->Get_Data(&IsHuge, sizeof(IsHuge));
 }
 
 PacketClass *NavigationPacketClass::Encode()
 {
 	PacketClass *raw = new PacketClass(153, Get_Data_Size());
-	raw->Add(&GameID, sizeof(GameID));
-	raw->Add(&Signature, sizeof(Signature));
-	raw->Add(&PlayerHasVisited, sizeof(PlayerHasVisited));
-	raw->Add(&NavType, sizeof(NavType));
-	raw->Add(&IsHuge, sizeof(IsHuge));
+	raw->Add_Data(&GameID, sizeof(GameID));
+	raw->Add_Data(&Signature, sizeof(Signature));
+	raw->Add_Data(&PlayerHasVisited, sizeof(PlayerHasVisited));
+	raw->Add_Data(&NavType, sizeof(NavType));
+	raw->Add_Data(&IsHuge, sizeof(IsHuge));
 	return(raw);
 }
 
@@ -57,13 +57,13 @@ NavDeletePacketClass::NavDeletePacketClass(int game_id) : GameID(game_id), Chann
 
 NavDeletePacketClass::NavDeletePacketClass(PacketClass *raw) : GameID(0), Channel(-1)
 {
-	raw->Get(&GameID, sizeof(GameID));
+	raw->Get_Data(&GameID, sizeof(GameID));
 }
 
 PacketClass *NavDeletePacketClass::Encode()
 {
 	PacketClass *raw = new PacketClass(154, Get_Data_Size());
-	raw->Add(&GameID, sizeof(GameID));
+	raw->Add_Data(&GameID, sizeof(GameID));
 	return(raw);
 }
 

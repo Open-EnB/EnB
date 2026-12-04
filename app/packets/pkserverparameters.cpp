@@ -27,49 +27,49 @@ ServerParametersPacketClass::ServerParametersPacketClass(float zband_min, float 
 
 ServerParametersPacketClass::ServerParametersPacketClass(PacketClass *raw)
 {
-	raw->Get(&ZBandMin, sizeof(ZBandMin));
-	raw->Get(&ZBandMax, sizeof(ZBandMax));
-	raw->Get(&Min, sizeof(Min));
-	raw->Get(&Max, sizeof(Max));
-	raw->Get(&FogNear, sizeof(FogNear));
-	raw->Get(&FogFar, sizeof(FogFar));
-	raw->Get(&DebrisMode, sizeof(DebrisMode));
-	raw->Get(&LightBackdrop, sizeof(LightBackdrop));
-	raw->Get(&FogBackdrop, sizeof(FogBackdrop));
-	raw->Get(&SwapBackdrop, sizeof(SwapBackdrop));
-	raw->Get(&BackdropFogNear, sizeof(BackdropFogNear));
-	raw->Get(&BackdropFogFar, sizeof(BackdropFogFar));
-	raw->Get(&MaxTilt, sizeof(MaxTilt));
-	raw->Get(&AutoLevel, sizeof(AutoLevel));
-	raw->Get(&ImpulseRate, sizeof(ImpulseRate));
-	raw->Get(&DecayVelocity, sizeof(DecayVelocity));
-	raw->Get(&DecaySpin, sizeof(DecaySpin));
-	raw->Get(&BackdropBaseAsset, sizeof(BackdropBaseAsset));
-	raw->Get(&SectorNum, sizeof(SectorNum));
+	raw->Get_Data(&ZBandMin, sizeof(ZBandMin));
+	raw->Get_Data(&ZBandMax, sizeof(ZBandMax));
+	raw->Get_Data(&Min, sizeof(Min));
+	raw->Get_Data(&Max, sizeof(Max));
+	raw->Get_Data(&FogNear, sizeof(FogNear));
+	raw->Get_Data(&FogFar, sizeof(FogFar));
+	raw->Get_Data(&DebrisMode, sizeof(DebrisMode));
+	raw->Get_Data(&LightBackdrop, sizeof(LightBackdrop));
+	raw->Get_Data(&FogBackdrop, sizeof(FogBackdrop));
+	raw->Get_Data(&SwapBackdrop, sizeof(SwapBackdrop));
+	raw->Get_Data(&BackdropFogNear, sizeof(BackdropFogNear));
+	raw->Get_Data(&BackdropFogFar, sizeof(BackdropFogFar));
+	raw->Get_Data(&MaxTilt, sizeof(MaxTilt));
+	raw->Get_Data(&AutoLevel, sizeof(AutoLevel));
+	raw->Get_Data(&ImpulseRate, sizeof(ImpulseRate));
+	raw->Get_Data(&DecayVelocity, sizeof(DecayVelocity));
+	raw->Get_Data(&DecaySpin, sizeof(DecaySpin));
+	raw->Get_Data(&BackdropBaseAsset, sizeof(BackdropBaseAsset));
+	raw->Get_Data(&SectorNum, sizeof(SectorNum));
 }
 
 PacketClass *ServerParametersPacketClass::Encode()
 {
 	PacketClass *raw = new PacketClass(66, Get_Data_Size());
-	raw->Add(&ZBandMin, sizeof(ZBandMin));
-	raw->Add(&ZBandMax, sizeof(ZBandMax));
-	raw->Add(&Min, sizeof(Min));
-	raw->Add(&Max, sizeof(Max));
-	raw->Add(&FogNear, sizeof(FogNear));
-	raw->Add(&FogFar, sizeof(FogFar));
-	raw->Add(&DebrisMode, sizeof(DebrisMode));
-	raw->Add(&LightBackdrop, sizeof(LightBackdrop));
-	raw->Add(&FogBackdrop, sizeof(FogBackdrop));
-	raw->Add(&SwapBackdrop, sizeof(SwapBackdrop));
-	raw->Add(&BackdropFogNear, sizeof(BackdropFogNear));
-	raw->Add(&BackdropFogFar, sizeof(BackdropFogFar));
-	raw->Add(&MaxTilt, sizeof(MaxTilt));
-	raw->Add(&AutoLevel, sizeof(AutoLevel));
-	raw->Add(&ImpulseRate, sizeof(ImpulseRate));
-	raw->Add(&DecayVelocity, sizeof(DecayVelocity));
-	raw->Add(&DecaySpin, sizeof(DecaySpin));
-	raw->Add(&BackdropBaseAsset, sizeof(BackdropBaseAsset));
-	raw->Add(&SectorNum, sizeof(SectorNum));
+	raw->Add_Data(&ZBandMin, sizeof(ZBandMin));
+	raw->Add_Data(&ZBandMax, sizeof(ZBandMax));
+	raw->Add_Data(&Min, sizeof(Min));
+	raw->Add_Data(&Max, sizeof(Max));
+	raw->Add_Data(&FogNear, sizeof(FogNear));
+	raw->Add_Data(&FogFar, sizeof(FogFar));
+	raw->Add_Data(&DebrisMode, sizeof(DebrisMode));
+	raw->Add_Data(&LightBackdrop, sizeof(LightBackdrop));
+	raw->Add_Data(&FogBackdrop, sizeof(FogBackdrop));
+	raw->Add_Data(&SwapBackdrop, sizeof(SwapBackdrop));
+	raw->Add_Data(&BackdropFogNear, sizeof(BackdropFogNear));
+	raw->Add_Data(&BackdropFogFar, sizeof(BackdropFogFar));
+	raw->Add_Data(&MaxTilt, sizeof(MaxTilt));
+	raw->Add_Data(&AutoLevel, sizeof(AutoLevel));
+	raw->Add_Data(&ImpulseRate, sizeof(ImpulseRate));
+	raw->Add_Data(&DecayVelocity, sizeof(DecayVelocity));
+	raw->Add_Data(&DecaySpin, sizeof(DecaySpin));
+	raw->Add_Data(&BackdropBaseAsset, sizeof(BackdropBaseAsset));
+	raw->Add_Data(&SectorNum, sizeof(SectorNum));
 	return(raw);
 }
 

@@ -9,13 +9,13 @@ SetClientTypePacketClass::SetClientTypePacketClass(int type) :
 
 SetClientTypePacketClass::SetClientTypePacketClass(PacketClass *raw)
 {
-	raw->Get(&Type, sizeof(Type));
+	raw->Get_Data(&Type, sizeof(Type));
 }
 
 PacketClass *SetClientTypePacketClass::Encode()
 {
 	PacketClass *raw = new PacketClass(60, Get_Data_Size());
-	raw->Add(&Type, sizeof(Type));
+	raw->Add_Data(&Type, sizeof(Type));
 	return(raw);
 }
 

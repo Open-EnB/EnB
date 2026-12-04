@@ -11,13 +11,13 @@ IncapacitanceDetailsRequestPacket::IncapacitanceDetailsRequestPacket(int game_id
 IncapacitanceDetailsRequestPacket::IncapacitanceDetailsRequestPacket(PacketClass *raw)
 {
 	GameID = -1;
-	raw->Get(GameID);
+	raw->Get_Data(&GameID);
 }
 
 PacketClass *IncapacitanceDetailsRequestPacket::Encode()
 {
 	PacketClass *raw = new PacketClass(141, Get_Data_Size());
-	raw->Add(GameID);
+	raw->Add_Data(GameID);
 	return(raw);
 }
 
@@ -37,15 +37,15 @@ IncapacitanceDistressBeaconPacket::IncapacitanceDistressBeaconPacket(int game_id
 
 IncapacitanceDistressBeaconPacket::IncapacitanceDistressBeaconPacket(PacketClass *raw) : GameID(-1), On(true)
 {
-	raw->Get(GameID);
-	raw->Get(&On, sizeof(On));
+	raw->Get_Data(&GameID);
+	raw->Get_Data(&On, sizeof(On));
 }
 
 PacketClass *IncapacitanceDistressBeaconPacket::Encode()
 {
 	PacketClass *raw = new PacketClass(142, Get_Data_Size());
-	raw->Add(GameID);
-	raw->Add(&On, sizeof(On));
+	raw->Add_Data(GameID);
+	raw->Add_Data(&On, sizeof(On));
 	return(raw);
 }
 
@@ -68,13 +68,13 @@ Packet_008FClass::Packet_008FClass(int game_id) : GameID(game_id)
 Packet_008FClass::Packet_008FClass(PacketClass *raw)
 {
 	GameID = -1;
-	raw->Get(GameID);
+	raw->Get_Data(&GameID);
 }
 
 PacketClass *Packet_008FClass::Encode()
 {
 	PacketClass *raw = new PacketClass(143, Get_Data_Size());
-	raw->Add(GameID);
+	raw->Add_Data(GameID);
 	return(raw);
 }
 

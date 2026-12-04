@@ -9,15 +9,15 @@ ClickIndicatorPacketClass::ClickIndicatorPacketClass(bool turn_on, int obj_id) :
 
 ClickIndicatorPacketClass::ClickIndicatorPacketClass(PacketClass *raw)
 {
-	raw->Get(&TurnOn, sizeof(TurnOn));
-	raw->Get(&ObjID, sizeof(ObjID));
+	raw->Get_Data(&TurnOn, sizeof(TurnOn));
+	raw->Get_Data(&ObjID, sizeof(ObjID));
 }
 
 PacketClass *ClickIndicatorPacketClass::Encode()
 {
 	PacketClass *raw = new PacketClass(105, Get_Data_Size());
-	raw->Add(&TurnOn, sizeof(TurnOn));
-	raw->Add(&ObjID, sizeof(ObjID));
+	raw->Add_Data(&TurnOn, sizeof(TurnOn));
+	raw->Add_Data(&ObjID, sizeof(ObjID));
 	return(raw);
 }
 

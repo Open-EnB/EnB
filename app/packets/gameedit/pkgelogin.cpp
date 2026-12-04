@@ -9,13 +9,13 @@ GameEditorLoginPacketClass::GameEditorLoginPacketClass(int editor_protocol_versi
 
 GameEditorLoginPacketClass::GameEditorLoginPacketClass(PacketClass *raw)
 {
-	raw->Get(&EditorProtocolVersion, sizeof(EditorProtocolVersion));
+	raw->Get_Data(&EditorProtocolVersion, sizeof(EditorProtocolVersion));
 }
 
 PacketClass *GameEditorLoginPacketClass::Encode()
 {
 	PacketClass *raw = new PacketClass(30000, Get_Data_Size());
-	raw->Add(&EditorProtocolVersion, sizeof(EditorProtocolVersion));
+	raw->Add_Data(&EditorProtocolVersion, sizeof(EditorProtocolVersion));
 	return(raw);
 }
 
@@ -55,13 +55,13 @@ GameEditorProtocolVersionPacketClass::GameEditorProtocolVersionPacketClass(unsig
 
 GameEditorProtocolVersionPacketClass::GameEditorProtocolVersionPacketClass(PacketClass *raw)
 {
-	raw->Get(&ServerProtocolVersion, sizeof(ServerProtocolVersion));
+	raw->Get_Data(&ServerProtocolVersion, sizeof(ServerProtocolVersion));
 }
 
 PacketClass *GameEditorProtocolVersionPacketClass::Encode()
 {
 	PacketClass *raw = new PacketClass(30019, Get_Data_Size());
-	raw->Add(&ServerProtocolVersion, sizeof(ServerProtocolVersion));
+	raw->Add_Data(&ServerProtocolVersion, sizeof(ServerProtocolVersion));
 	return(raw);
 }
 

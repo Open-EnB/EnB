@@ -9,15 +9,15 @@ TiltPacketClass::TiltPacketClass(int game_id, float intensity) : GameID(game_id)
 
 TiltPacketClass::TiltPacketClass(PacketClass *raw)
 {
-	raw->Get(&GameID, sizeof(GameID));
-	raw->Get(&Intensity, sizeof(Intensity));
+	raw->Get_Data(&GameID, sizeof(GameID));
+	raw->Get_Data(&Intensity, sizeof(Intensity));
 }
 
 PacketClass *TiltPacketClass::Encode()
 {
 	PacketClass *raw = new PacketClass(19, Get_Data_Size());
-	raw->Add(&GameID, sizeof(GameID));
-	raw->Add(&Intensity, sizeof(Intensity));
+	raw->Add_Data(&GameID, sizeof(GameID));
+	raw->Add_Data(&Intensity, sizeof(Intensity));
 	return(raw);
 }
 

@@ -9,9 +9,9 @@ ChatBasicRequestPacketClass::ChatBasicRequestPacketClass() : Unknown0C(0)
 
 ChatBasicRequestPacketClass::ChatBasicRequestPacketClass(PacketClass *raw) : Unknown0C(0)
 {
-	raw->Get(&Unknown0C, sizeof(Unknown0C));
-	raw->Get(&Unknown10);
-	raw->Get(&Unknown20);
+	raw->Get_Data(&Unknown0C, sizeof(Unknown0C));
+	raw->Get_Data(&Unknown10);
+	raw->Get_Data(&Unknown20);
 }
 
 ChatBasicRequestPacketClass::~ChatBasicRequestPacketClass()
@@ -21,9 +21,9 @@ ChatBasicRequestPacketClass::~ChatBasicRequestPacketClass()
 PacketClass *ChatBasicRequestPacketClass::Encode()
 {
 	PacketClass *raw = new PacketClass(167, Get_Data_Size());
-	raw->Add(&Unknown0C, sizeof(Unknown0C));
-	raw->Add(Unknown10);
-	raw->Add(Unknown20);
+	raw->Add_Data(&Unknown0C, sizeof(Unknown0C));
+	raw->Add_Data(Unknown10);
+	raw->Add_Data(Unknown20);
 	return(raw);
 }
 

@@ -173,16 +173,16 @@ def defs(cls):
                 get.append('\t%s = %d;' % (mv['cname'], v))
             continue
         if a[2] == 'raw':
-            get.append('\traw->Get(%s%s, sizeof(%s));' % ('' if mv['count'] else '&', mv['cname'], mv['cname']))
+            get.append('\traw->Get_Data(%s%s, sizeof(%s));' % ('' if mv['count'] else '&', mv['cname'], mv['cname']))
         elif a[2] == 'string':
-            get.append('\traw->Get(&%s);' % mv['cname'])
+            get.append('\traw->Get_Data(&%s);' % mv['cname'])
         elif a[2] == 'cstr':
             first = not any('char *string' in g for g in get)
             get.append('\t%sstring = raw->Get_String();' % ('char *' if first else ''))
             get.append('\t%s = string;' % mv['cname'])
             get.append('\tdelete [] string;')
         else:
-            get.append('\traw->Get(%s);' % mv['cname'])
+            get.append('\traw->Get_Data(&%s);' % mv['cname'])
     uses = any('raw->' in g for g in get)
     out.append((cls['ctor'], ['%s::%s(PacketClass *%s)%s' % (cls['name'], cls['name'], 'raw' if uses else '', il),
                               '{'] + get + ['}']))
@@ -192,11 +192,11 @@ def defs(cls):
     for off, kind, n in cls['adds']:
         mv = byoff[off]
         if kind == 'raw':
-            b.append('\traw->Add(%s%s, sizeof(%s));' % ('' if mv['count'] else '&', mv['cname'], mv['cname']))
+            b.append('\traw->Add_Data(%s%s, sizeof(%s));' % ('' if mv['count'] else '&', mv['cname'], mv['cname']))
         elif kind == 'cstr':
             b.append('\traw->Add_String(%s.c_str());' % mv['cname'])
         else:
-            b.append('\traw->Add(%s);' % mv['cname'])
+            b.append('\traw->Add_Data(%s);' % mv['cname'])
     b += ['\treturn(raw);', '}']
     out.append((cls['build'], b))
     if cls.get('gettype') and cls['gettype'] > cls['sdd']:

@@ -10,21 +10,21 @@ RequestTransformChangePacketClass::RequestTransformChangePacketClass(int player_
 
 RequestTransformChangePacketClass::RequestTransformChangePacketClass(PacketClass *raw)
 {
-	raw->Get(&PlayerID, sizeof(PlayerID));
-	raw->Get(&GameID, sizeof(GameID));
-	raw->Get(&Position, sizeof(Position));
-	raw->Get(&Orientation, sizeof(Orientation));
-	raw->Get(&Velocity, sizeof(Velocity));
+	raw->Get_Data(&PlayerID, sizeof(PlayerID));
+	raw->Get_Data(&GameID, sizeof(GameID));
+	raw->Get_Data(&Position, sizeof(Position));
+	raw->Get_Data(&Orientation, sizeof(Orientation));
+	raw->Get_Data(&Velocity, sizeof(Velocity));
 }
 
 PacketClass *RequestTransformChangePacketClass::Encode()
 {
 	PacketClass *raw = new PacketClass(67, Get_Data_Size());
-	raw->Add(&PlayerID, sizeof(PlayerID));
-	raw->Add(&GameID, sizeof(GameID));
-	raw->Add(&Position, sizeof(Position));
-	raw->Add(&Orientation, sizeof(Orientation));
-	raw->Add(&Velocity, sizeof(Velocity));
+	raw->Add_Data(&PlayerID, sizeof(PlayerID));
+	raw->Add_Data(&GameID, sizeof(GameID));
+	raw->Add_Data(&Position, sizeof(Position));
+	raw->Add_Data(&Orientation, sizeof(Orientation));
+	raw->Add_Data(&Velocity, sizeof(Velocity));
 	return(raw);
 }
 

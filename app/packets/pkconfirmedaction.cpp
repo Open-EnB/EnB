@@ -15,18 +15,18 @@ ConfirmedActionOfferPacket::ConfirmedActionOfferPacket(PacketClass *raw) :
 	Type(CONFIRMED_ACTION_NONE)
 {
 	int value;
-	raw->Get(value);
+	raw->Get_Data(&value);
 	Type = (ConfirmedActionEnum)value;
-	raw->Get(ID);
-	raw->Get(&Message);
+	raw->Get_Data(&ID);
+	raw->Get_Data(&Message);
 }
 
 PacketClass *ConfirmedActionOfferPacket::Encode()
 {
 	PacketClass *raw = new PacketClass(190, Get_Data_Size());
-	raw->Add((int)Type);
-	raw->Add(ID);
-	raw->Add(Message);
+	raw->Add_Data((int)Type);
+	raw->Add_Data(ID);
+	raw->Add_Data(Message);
 	return(raw);
 }
 
@@ -51,16 +51,16 @@ ConfirmedActionTimeoutPacket::ConfirmedActionTimeoutPacket(PacketClass *raw) :
 	Type(CONFIRMED_ACTION_NONE)
 {
 	int value;
-	raw->Get(value);
+	raw->Get_Data(&value);
 	Type = (ConfirmedActionEnum)value;
-	raw->Get(ID);
+	raw->Get_Data(&ID);
 }
 
 PacketClass *ConfirmedActionTimeoutPacket::Encode()
 {
 	PacketClass *raw = new PacketClass(191, Get_Data_Size());
-	raw->Add((int)Type);
-	raw->Add(ID);
+	raw->Add_Data((int)Type);
+	raw->Add_Data(ID);
 	return(raw);
 }
 
@@ -86,20 +86,20 @@ ConfirmedActionResponsePacket::ConfirmedActionResponsePacket(PacketClass *raw) :
 	ID(0),
 	Response(false)
 {
-	raw->Get(AvatarID);
-	raw->Get(ID);
+	raw->Get_Data(&AvatarID);
+	raw->Get_Data(&ID);
 	int value = 0;
-	raw->Get(value);
+	raw->Get_Data(&value);
 	Response = value > 0;
 }
 
 PacketClass *ConfirmedActionResponsePacket::Encode()
 {
 	PacketClass *raw = new PacketClass(192, Get_Data_Size());
-	raw->Add(AvatarID);
-	raw->Add(ID);
+	raw->Add_Data(AvatarID);
+	raw->Add_Data(ID);
 	int value = Response;
-	raw->Add(value);
+	raw->Add_Data(value);
 	return(raw);
 }
 

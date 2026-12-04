@@ -9,15 +9,15 @@ TradePacketClass::TradePacketClass(bool type, int partner_id) : PartnerID(partne
 
 TradePacketClass::TradePacketClass(PacketClass *raw)
 {
-	raw->Get(&PartnerID, sizeof(PartnerID));
-	raw->Get(&Type, sizeof(Type));
+	raw->Get_Data(&PartnerID, sizeof(PartnerID));
+	raw->Get_Data(&Type, sizeof(Type));
 }
 
 PacketClass *TradePacketClass::Encode()
 {
 	PacketClass *raw = new PacketClass(31, Get_Data_Size());
-	raw->Add(&PartnerID, sizeof(PartnerID));
-	raw->Add(&Type, sizeof(Type));
+	raw->Add_Data(&PartnerID, sizeof(PartnerID));
+	raw->Add_Data(&Type, sizeof(Type));
 	return(raw);
 }
 

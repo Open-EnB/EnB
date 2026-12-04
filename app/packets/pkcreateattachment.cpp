@@ -14,17 +14,17 @@ CreateAttachmentPacketClass::CreateAttachmentPacketClass(int unknown0c, int pare
 
 CreateAttachmentPacketClass::CreateAttachmentPacketClass(PacketClass *raw)
 {
-	raw->Get(Parent_ID);
-	raw->Get(Child_ID);
-	raw->Get(Unknown18);
+	raw->Get_Data(&Parent_ID);
+	raw->Get_Data(&Child_ID);
+	raw->Get_Data(&Unknown18);
 }
 
 PacketClass *CreateAttachmentPacketClass::Encode()
 {
 	PacketClass *raw = new PacketClass(74, Get_Data_Size());
-	raw->Add(Parent_ID);
-	raw->Add(Child_ID);
-	raw->Add(Unknown18);
+	raw->Add_Data(Parent_ID);
+	raw->Add_Data(Child_ID);
+	raw->Add_Data(Unknown18);
 	return(raw);
 }
 

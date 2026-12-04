@@ -12,9 +12,9 @@ SplinePacketClass::SplinePacketClass(int count, SplineEntryClass **entries)
 
 SplinePacketClass::SplinePacketClass(PacketClass *raw)
 {
-	raw->Get(&Blocksize, sizeof(Blocksize));
+	raw->Get_Data(&Blocksize, sizeof(Blocksize));
 	Block = new char[Blocksize];
-	raw->Get(Block, Blocksize);
+	raw->Get_Data(Block, Blocksize);
 }
 
 SplinePacketClass::~SplinePacketClass()
@@ -25,8 +25,8 @@ SplinePacketClass::~SplinePacketClass()
 PacketClass *SplinePacketClass::Encode()
 {
 	PacketClass *raw = new PacketClass(56, Get_Data_Size());
-	raw->Add(&Blocksize, sizeof(Blocksize));
-	raw->Add(Block, Blocksize);
+	raw->Add_Data(&Blocksize, sizeof(Blocksize));
+	raw->Add_Data(Block, Blocksize);
 	return(raw);
 }
 

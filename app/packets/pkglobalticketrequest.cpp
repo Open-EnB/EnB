@@ -10,13 +10,13 @@ GlobalTicketRequestPacketClass::GlobalTicketRequestPacketClass(int unknown0_c)
 
 GlobalTicketRequestPacketClass::GlobalTicketRequestPacketClass(PacketClass *raw)
 {
-	raw->Get(Unknown0C);
+	raw->Get_Data(&Unknown0C);
 }
 
 PacketClass *GlobalTicketRequestPacketClass::Encode()
 {
 	PacketClass *raw = new PacketClass(110, Get_Data_Size());
-	raw->Add(Unknown0C);
+	raw->Add_Data(Unknown0C);
 	return(raw);
 }
 

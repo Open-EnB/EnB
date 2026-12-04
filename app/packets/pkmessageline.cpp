@@ -22,8 +22,8 @@ MessageLinePacketClass::MessageLinePacketClass(PacketClass *raw) :
 {
 	String = raw->Get_String();
 	Ephemeral_Type = raw->Get_String();
-	raw->Get(&TimeMS, sizeof(TimeMS));
-	raw->Get(&Display_Priority, sizeof(Display_Priority));
+	raw->Get_Data(&TimeMS, sizeof(TimeMS));
+	raw->Get_Data(&Display_Priority, sizeof(Display_Priority));
 }
 
 MessageLinePacketClass::~MessageLinePacketClass()
@@ -43,8 +43,8 @@ PacketClass *MessageLinePacketClass::Encode()
 	PacketClass *raw = new PacketClass(Get_Type(), Get_Data_Size());
 	raw->Add_String(String);
 	raw->Add_String(Ephemeral_Type);
-	raw->Add(&TimeMS, sizeof(TimeMS));
-	raw->Add(&Display_Priority, sizeof(Display_Priority));
+	raw->Add_Data(&TimeMS, sizeof(TimeMS));
+	raw->Add_Data(&Display_Priority, sizeof(Display_Priority));
 	return(raw);
 }
 

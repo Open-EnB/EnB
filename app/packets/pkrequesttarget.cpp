@@ -9,15 +9,15 @@ RequestTargetPacketClass::RequestTargetPacketClass(int game_id, int target_id) :
 
 RequestTargetPacketClass::RequestTargetPacketClass(PacketClass *raw)
 {
-	raw->Get(&GameID, sizeof(GameID));
-	raw->Get(&TargetID, sizeof(TargetID));
+	raw->Get_Data(&GameID, sizeof(GameID));
+	raw->Get_Data(&TargetID, sizeof(TargetID));
 }
 
 PacketClass *RequestTargetPacketClass::Encode()
 {
 	PacketClass *raw = new PacketClass(23, Get_Data_Size());
-	raw->Add(&GameID, sizeof(GameID));
-	raw->Add(&TargetID, sizeof(TargetID));
+	raw->Add_Data(&GameID, sizeof(GameID));
+	raw->Add_Data(&TargetID, sizeof(TargetID));
 	return(raw);
 }
 
@@ -37,15 +37,15 @@ RequestTargetTargetPacketClass::RequestTargetTargetPacketClass(int game_id, int 
 
 RequestTargetTargetPacketClass::RequestTargetTargetPacketClass(PacketClass *raw)
 {
-	raw->Get(&GameID, sizeof(GameID));
-	raw->Get(&TargetID, sizeof(TargetID));
+	raw->Get_Data(&GameID, sizeof(GameID));
+	raw->Get_Data(&TargetID, sizeof(TargetID));
 }
 
 PacketClass *RequestTargetTargetPacketClass::Encode()
 {
 	PacketClass *raw = new PacketClass(24, Get_Data_Size());
-	raw->Add(&GameID, sizeof(GameID));
-	raw->Add(&TargetID, sizeof(TargetID));
+	raw->Add_Data(&GameID, sizeof(GameID));
+	raw->Add_Data(&TargetID, sizeof(TargetID));
 	return(raw);
 }
 
@@ -65,15 +65,15 @@ SetTargetPacketClass::SetTargetPacketClass(int target_id, int unknown10) : Targe
 
 SetTargetPacketClass::SetTargetPacketClass(PacketClass *raw)
 {
-	raw->Get(&TargetID, sizeof(TargetID));
-	raw->Get(&Unknown10, sizeof(Unknown10));
+	raw->Get_Data(&TargetID, sizeof(TargetID));
+	raw->Get_Data(&Unknown10, sizeof(Unknown10));
 }
 
 PacketClass *SetTargetPacketClass::Encode()
 {
 	PacketClass *raw = new PacketClass(25, Get_Data_Size());
-	raw->Add(&TargetID, sizeof(TargetID));
-	raw->Add(&Unknown10, sizeof(Unknown10));
+	raw->Add_Data(&TargetID, sizeof(TargetID));
+	raw->Add_Data(&Unknown10, sizeof(Unknown10));
 	return(raw);
 }
 

@@ -9,15 +9,15 @@ VersionRequestPacketClass::VersionRequestPacketClass(int major, int minor) : Maj
 
 VersionRequestPacketClass::VersionRequestPacketClass(PacketClass *raw)
 {
-	raw->Get(Major);
-	raw->Get(Minor);
+	raw->Get_Data(&Major);
+	raw->Get_Data(&Minor);
 }
 
 PacketClass *VersionRequestPacketClass::Encode()
 {
 	PacketClass *raw = new PacketClass(0, Get_Data_Size());
-	raw->Add(Major);
-	raw->Add(Minor);
+	raw->Add_Data(Major);
+	raw->Add_Data(Minor);
 	return(raw);
 }
 
@@ -37,13 +37,13 @@ VersionResponsePacketClass::VersionResponsePacketClass(int status) : Status(stat
 
 VersionResponsePacketClass::VersionResponsePacketClass(PacketClass *raw)
 {
-	raw->Get(&Status, sizeof(Status));
+	raw->Get_Data(&Status, sizeof(Status));
 }
 
 PacketClass *VersionResponsePacketClass::Encode()
 {
 	PacketClass *raw = new PacketClass(1, Get_Data_Size());
-	raw->Add(&Status, sizeof(Status));
+	raw->Add_Data(&Status, sizeof(Status));
 	return(raw);
 }
 

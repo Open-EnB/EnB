@@ -12,7 +12,7 @@ MasterJoinPacketClass::MasterJoinPacketClass(PacketClass *raw) :
 	Ticket(0),
 	Unknown58(0)
 {
-	raw->Get((Unknown_PacketDataClass *)&Ticket);
+	raw->Get_Data((Unknown_PacketDataClass *)&Ticket);
 }
 
 MasterJoinPacketClass::~MasterJoinPacketClass()
@@ -22,7 +22,7 @@ MasterJoinPacketClass::~MasterJoinPacketClass()
 PacketClass *MasterJoinPacketClass::Encode()
 {
 	PacketClass *raw = new PacketClass(53, Get_Data_Size());
-	raw->Add((Unknown_PacketDataClass &)Ticket);
+	raw->Add_Data((Unknown_PacketDataClass &)Ticket);
 	return(raw);
 }
 

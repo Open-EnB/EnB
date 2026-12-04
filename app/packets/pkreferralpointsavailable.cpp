@@ -5,15 +5,15 @@
 
 ReferralPointsAvailablePacketClass::ReferralPointsAvailablePacketClass(PacketClass *raw) : PointsTotal(0), PointsSpent(0)
 {
-	raw->Get(PointsTotal);
-	raw->Get(PointsSpent);
+	raw->Get_Data(&PointsTotal);
+	raw->Get_Data(&PointsSpent);
 }
 
 PacketClass *ReferralPointsAvailablePacketClass::Encode()
 {
 	PacketClass *raw = new PacketClass(233, Get_Data_Size());
-	raw->Add(PointsTotal);
-	raw->Add(PointsSpent);
+	raw->Add_Data(PointsTotal);
+	raw->Add_Data(PointsSpent);
 	return(raw);
 }
 

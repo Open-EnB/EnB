@@ -6,9 +6,9 @@ GMDestroyItemRequestPacketClass::GMDestroyItemRequestPacketClass(PacketClass *ra
 	Unknown0C(0),
 	Unknown20(false)
 {
-	raw->Get(Unknown0C);
+	raw->Get_Data(&Unknown0C);
 	int value = 0;
-	raw->Get(value);
+	raw->Get_Data(&value);
 	Unknown20 = value != 0;
 	char *name = raw->Get_String();
 	ItemName = name;
@@ -31,9 +31,9 @@ GMDestroyItemRequestPacketClass::~GMDestroyItemRequestPacketClass()
 PacketClass *GMDestroyItemRequestPacketClass::Encode()
 {
 	PacketClass *raw = new PacketClass(236, Get_Data_Size());
-	raw->Add(Unknown0C);
+	raw->Add_Data(Unknown0C);
 	int value = Unknown20;
-	raw->Add(value);
+	raw->Add_Data(value);
 	raw->Add_String(ItemName.c_str());
 	return(raw);
 }

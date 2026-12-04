@@ -20,15 +20,15 @@ TriggerEmotePacketClass::TriggerEmotePacketClass(int game_id, int emote) :
 
 TriggerEmotePacketClass::TriggerEmotePacketClass(PacketClass *raw)
 {
-	raw->Get(GameID);
-	raw->Get(&Emote, sizeof(Emote));
+	raw->Get_Data(&GameID);
+	raw->Get_Data(&Emote, sizeof(Emote));
 }
 
 PacketClass *TriggerEmotePacketClass::Encode()
 {
 	PacketClass *raw = new PacketClass(161, Get_Data_Size());
-	raw->Add(GameID);
-	raw->Add(&Emote, sizeof(Emote));
+	raw->Add_Data(GameID);
+	raw->Add_Data(&Emote, sizeof(Emote));
 	return(raw);
 }
 
@@ -54,15 +54,15 @@ NotifyEmotePacketClass::NotifyEmotePacketClass(int game_id, int emote) :
 NotifyEmotePacketClass::NotifyEmotePacketClass(PacketClass *raw) :
 	Channel(-1)
 {
-	raw->Get(GameID);
-	raw->Get(&Emote, sizeof(Emote));
+	raw->Get_Data(&GameID);
+	raw->Get_Data(&Emote, sizeof(Emote));
 }
 
 PacketClass *NotifyEmotePacketClass::Encode()
 {
 	PacketClass *raw = new PacketClass(162, Get_Data_Size());
-	raw->Add(GameID);
-	raw->Add(&Emote, sizeof(Emote));
+	raw->Add_Data(GameID);
+	raw->Add_Data(&Emote, sizeof(Emote));
 	return(raw);
 }
 

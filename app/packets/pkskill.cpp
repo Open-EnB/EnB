@@ -9,17 +9,17 @@ SkillPacketClass::SkillPacketClass(int game_id, int action, int skill_index) : G
 
 SkillPacketClass::SkillPacketClass(PacketClass *raw)
 {
-	raw->Get(&GameID, sizeof(GameID));
-	raw->Get(&Action, sizeof(Action));
-	raw->Get(&SkillIndex, sizeof(SkillIndex));
+	raw->Get_Data(&GameID, sizeof(GameID));
+	raw->Get_Data(&Action, sizeof(Action));
+	raw->Get_Data(&SkillIndex, sizeof(SkillIndex));
 }
 
 PacketClass *SkillPacketClass::Encode()
 {
 	PacketClass *raw = new PacketClass(87, Get_Data_Size());
-	raw->Add(&GameID, sizeof(GameID));
-	raw->Add(&Action, sizeof(Action));
-	raw->Add(&SkillIndex, sizeof(SkillIndex));
+	raw->Add_Data(&GameID, sizeof(GameID));
+	raw->Add_Data(&Action, sizeof(Action));
+	raw->Add_Data(&SkillIndex, sizeof(SkillIndex));
 	return(raw);
 }
 
@@ -39,17 +39,17 @@ SkillAbilityPacketClass::SkillAbilityPacketClass(int game_id, int action, int ab
 
 SkillAbilityPacketClass::SkillAbilityPacketClass(PacketClass *raw)
 {
-	raw->Get(&GameID, sizeof(GameID));
-	raw->Get(&Action, sizeof(Action));
-	raw->Get(&AbilityIndex, sizeof(AbilityIndex));
+	raw->Get_Data(&GameID, sizeof(GameID));
+	raw->Get_Data(&Action, sizeof(Action));
+	raw->Get_Data(&AbilityIndex, sizeof(AbilityIndex));
 }
 
 PacketClass *SkillAbilityPacketClass::Encode()
 {
 	PacketClass *raw = new PacketClass(88, Get_Data_Size());
-	raw->Add(&GameID, sizeof(GameID));
-	raw->Add(&Action, sizeof(Action));
-	raw->Add(&AbilityIndex, sizeof(AbilityIndex));
+	raw->Add_Data(&GameID, sizeof(GameID));
+	raw->Add_Data(&Action, sizeof(Action));
+	raw->Add_Data(&AbilityIndex, sizeof(AbilityIndex));
 	return(raw);
 }
 

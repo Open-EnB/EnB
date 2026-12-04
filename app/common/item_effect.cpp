@@ -32,16 +32,16 @@ int ItemEffectClass::Get_Size()
 void ItemEffectClass::Write(PacketClass *raw)
 {
 	EffectDescriptionClass::Write(raw);
-	raw->Add(&Usage, sizeof(Usage));
-	raw->Add(&Flags, sizeof(Flags));
+	raw->Add_Data(&Usage, sizeof(Usage));
+	raw->Add_Data(&Flags, sizeof(Flags));
 }
 
 // 0x834F80
 void ItemEffectClass::Read(PacketClass *raw)
 {
 	EffectDescriptionClass::Read(raw);
-	raw->Get(&Usage, sizeof(Usage));
-	raw->Get(&Flags, sizeof(Flags));
+	raw->Get_Data(&Usage, sizeof(Usage));
+	raw->Get_Data(&Flags, sizeof(Flags));
 }
 
 // 0x834FC0

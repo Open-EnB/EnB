@@ -18,8 +18,8 @@ PetitionPacketClass::PetitionPacketClass(int game_id, int game_id2, const char *
 
 PetitionPacketClass::PetitionPacketClass(PacketClass *raw)
 {
-	raw->Get(&GameID, sizeof(GameID));
-	raw->Get(&GameID2, sizeof(GameID2));
+	raw->Get_Data(&GameID, sizeof(GameID));
+	raw->Get_Data(&GameID2, sizeof(GameID2));
 	Subject = raw->Get_String();
 	Complaint = raw->Get_String();
 	PlayerList = raw->Get_String();
@@ -38,8 +38,8 @@ PetitionPacketClass::~PetitionPacketClass()
 PacketClass *PetitionPacketClass::Encode()
 {
 	PacketClass *raw = new PacketClass(136, Get_Data_Size());
-	raw->Add(&GameID, sizeof(GameID));
-	raw->Add(&GameID2, sizeof(GameID2));
+	raw->Add_Data(&GameID, sizeof(GameID));
+	raw->Add_Data(&GameID2, sizeof(GameID2));
 	raw->Add_String(Subject);
 	raw->Add_String(Complaint);
 	raw->Add_String(PlayerList);

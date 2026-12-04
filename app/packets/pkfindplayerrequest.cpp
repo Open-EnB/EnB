@@ -12,20 +12,20 @@ FindPlayerRequestPacketClass::FindPlayerRequestPacketClass(int unknown0c, const 
 FindPlayerRequestPacketClass::FindPlayerRequestPacketClass(PacketClass *raw)
 {
 	int unknown51;
-	raw->Get(Unknown0C);
-	raw->Get(Name, sizeof(Name));
+	raw->Get_Data(&Unknown0C);
+	raw->Get_Data(Name, sizeof(Name));
 	Name[sizeof(Name) - 1] = 0;
-	raw->Get(unknown51);
+	raw->Get_Data(&unknown51);
 	Unknown51 = unknown51 != 0;
 }
 
 PacketClass *FindPlayerRequestPacketClass::Encode()
 {
 	PacketClass *raw = new PacketClass(181, Get_Data_Size());
-	raw->Add(Unknown0C);
-	raw->Add(Name, sizeof(Name));
+	raw->Add_Data(Unknown0C);
+	raw->Add_Data(Name, sizeof(Name));
 	int unknown51 = Unknown51;
-	raw->Add(unknown51);
+	raw->Add_Data(unknown51);
 	return(raw);
 }
 
@@ -50,22 +50,22 @@ FindPlayerResponsePacketClass::FindPlayerResponsePacketClass(int unknown0c, cons
 FindPlayerResponsePacketClass::FindPlayerResponsePacketClass(PacketClass *raw)
 {
 	int unknown51;
-	raw->Get(Unknown0C);
-	raw->Get(Name, sizeof(Name));
+	raw->Get_Data(&Unknown0C);
+	raw->Get_Data(Name, sizeof(Name));
 	Name[sizeof(Name) - 1] = 0;
-	raw->Get(unknown51);
+	raw->Get_Data(&unknown51);
 	Unknown51 = unknown51 != 0;
-	raw->Get(Unknown54);
+	raw->Get_Data(&Unknown54);
 }
 
 PacketClass *FindPlayerResponsePacketClass::Encode()
 {
 	PacketClass *raw = new PacketClass(182, Get_Data_Size());
-	raw->Add(Unknown0C);
-	raw->Add(Name, sizeof(Name));
+	raw->Add_Data(Unknown0C);
+	raw->Add_Data(Name, sizeof(Name));
 	int unknown51 = Unknown51;
-	raw->Add(unknown51);
-	raw->Add(Unknown54);
+	raw->Add_Data(unknown51);
+	raw->Add_Data(Unknown54);
 	return(raw);
 }
 

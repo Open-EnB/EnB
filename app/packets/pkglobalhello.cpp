@@ -15,25 +15,25 @@ GlobalHelloPacketClass::GlobalHelloPacketClass(int unknown0c, int unknown10, int
 
 GlobalHelloPacketClass::GlobalHelloPacketClass(PacketClass *raw)
 {
-	raw->Get(Unknown0C);
-	raw->Get(Unknown10);
-	raw->Get(Unknown14);
-	raw->Get(Unknown18, sizeof(Unknown18));
-	raw->Get(Unknown5C);
-	raw->Get(Unknown60);
-	raw->Get(Unknown64);
+	raw->Get_Data(&Unknown0C);
+	raw->Get_Data(&Unknown10);
+	raw->Get_Data(&Unknown14);
+	raw->Get_Data(Unknown18, sizeof(Unknown18));
+	raw->Get_Data(&Unknown5C);
+	raw->Get_Data(&Unknown60);
+	raw->Get_Data(&Unknown64);
 }
 
 PacketClass *GlobalHelloPacketClass::Encode()
 {
 	PacketClass *raw = new PacketClass(Get_Type(), Get_Data_Size());
-	raw->Add(Unknown0C);
-	raw->Add(Unknown10);
-	raw->Add(Unknown14);
-	raw->Add(Unknown18, sizeof(Unknown18));
-	raw->Add(Unknown5C);
-	raw->Add(Unknown60);
-	raw->Add(Unknown64);
+	raw->Add_Data(Unknown0C);
+	raw->Add_Data(Unknown10);
+	raw->Add_Data(Unknown14);
+	raw->Add_Data(Unknown18, sizeof(Unknown18));
+	raw->Add_Data(Unknown5C);
+	raw->Add_Data(Unknown60);
+	raw->Add_Data(Unknown64);
 	return(raw);
 }
 

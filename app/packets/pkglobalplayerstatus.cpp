@@ -13,21 +13,21 @@ GlobalPlayerStatusPacketClass::GlobalPlayerStatusPacketClass(int unknown0c, cons
 
 GlobalPlayerStatusPacketClass::GlobalPlayerStatusPacketClass(PacketClass *raw)
 {
-	raw->Get(Unknown0C);
-	raw->Get(Unknown10, sizeof(Unknown10));
-	raw->Get(Unknown58);
-	raw->Get(Unknown60);
-	raw->Get(Unknown64);
+	raw->Get_Data(&Unknown0C);
+	raw->Get_Data(Unknown10, sizeof(Unknown10));
+	raw->Get_Data(&Unknown58);
+	raw->Get_Data(&Unknown60);
+	raw->Get_Data(&Unknown64);
 }
 
 PacketClass *GlobalPlayerStatusPacketClass::Encode()
 {
 	PacketClass *raw = new PacketClass(Get_Type(), Get_Data_Size());
-	raw->Add(Unknown0C);
-	raw->Add(Unknown10, sizeof(Unknown10));
-	raw->Add(Unknown58);
-	raw->Add(Unknown60);
-	raw->Add(Unknown64);
+	raw->Add_Data(Unknown0C);
+	raw->Add_Data(Unknown10, sizeof(Unknown10));
+	raw->Add_Data(Unknown58);
+	raw->Add_Data(Unknown60);
+	raw->Add_Data(Unknown64);
 	return(raw);
 }
 

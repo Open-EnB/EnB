@@ -23,10 +23,10 @@ GroupPacketClass::GroupPacketClass(unsigned char type, const std::string &text) 
 GroupPacketClass::GroupPacketClass(PacketClass *raw) :
 	Owned(true)
 {
-	raw->Get(&Size, sizeof(Size));
-	raw->Get(&Type, sizeof(Type));
+	raw->Get_Data(&Size, sizeof(Size));
+	raw->Get_Data(&Type, sizeof(Type));
 	String = new char[Size];
-	raw->Get(String, Size);
+	raw->Get_Data(String, Size);
 }
 
 GroupPacketClass::~GroupPacketClass()
@@ -39,9 +39,9 @@ GroupPacketClass::~GroupPacketClass()
 PacketClass *GroupPacketClass::Encode()
 {
 	PacketClass *raw = new PacketClass(30, Get_Data_Size());
-	raw->Add(&Size, sizeof(Size));
-	raw->Add(&Type, sizeof(Type));
-	raw->Add(String, Size);
+	raw->Add_Data(&Size, sizeof(Size));
+	raw->Add_Data(&Type, sizeof(Type));
+	raw->Add_Data(String, Size);
 	return(raw);
 }
 

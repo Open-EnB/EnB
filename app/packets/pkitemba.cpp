@@ -47,23 +47,23 @@ ItemBasePacketClass::ItemBasePacketClass(int item_template_id, int category, int
 ItemBasePacketClass::ItemBasePacketClass(PacketClass *raw)
 {
 	Info = Create_NEW(new ItemInfoClass);
-	raw->Get(ItemTemplateID);
-	raw->Get(&Category, sizeof(Category));
-	raw->Get(&Subcategory, sizeof(Subcategory));
-	raw->Get(&ItemType, sizeof(ItemType));
+	raw->Get_Data(&ItemTemplateID);
+	raw->Get_Data(&Category, sizeof(Category));
+	raw->Get_Data(&Subcategory, sizeof(Subcategory));
+	raw->Get_Data(&ItemType, sizeof(ItemType));
 	Info->Read(raw);
-	raw->Get(GameBasset);
-	raw->Get(IconBaseAsset);
-	raw->Get(TechLevel);
-	raw->Get(Cost);
-	raw->Get(MaxStack);
+	raw->Get_Data(&GameBasset);
+	raw->Get_Data(&IconBaseAsset);
+	raw->Get_Data(&TechLevel);
+	raw->Get_Data(&Cost);
+	raw->Get_Data(&MaxStack);
 	int effect_usage;
-	raw->Get(effect_usage);
+	raw->Get_Data(&effect_usage);
 	EffectUsage = effect_usage;
-	raw->Get(&Flags, sizeof(Flags));
-	raw->Get(&Name);
-	raw->Get(&Unknown30);
-	raw->Get(&Unknown40);
+	raw->Get_Data(&Flags, sizeof(Flags));
+	raw->Get_Data(&Name);
+	raw->Get_Data(&Unknown30);
+	raw->Get_Data(&Unknown40);
 }
 
 ItemBasePacketClass::~ItemBasePacketClass()
@@ -74,22 +74,22 @@ ItemBasePacketClass::~ItemBasePacketClass()
 PacketClass *ItemBasePacketClass::Encode()
 {
 	PacketClass *raw = new PacketClass(37, Get_Data_Size());
-	raw->Add(ItemTemplateID);
-	raw->Add(&Category, sizeof(Category));
-	raw->Add(&Subcategory, sizeof(Subcategory));
-	raw->Add(&ItemType, sizeof(ItemType));
+	raw->Add_Data(ItemTemplateID);
+	raw->Add_Data(&Category, sizeof(Category));
+	raw->Add_Data(&Subcategory, sizeof(Subcategory));
+	raw->Add_Data(&ItemType, sizeof(ItemType));
 	Info->Write(raw);
-	raw->Add(GameBasset);
-	raw->Add(IconBaseAsset);
-	raw->Add(TechLevel);
-	raw->Add(Cost);
-	raw->Add(MaxStack);
+	raw->Add_Data(GameBasset);
+	raw->Add_Data(IconBaseAsset);
+	raw->Add_Data(TechLevel);
+	raw->Add_Data(Cost);
+	raw->Add_Data(MaxStack);
 	int effect_usage = EffectUsage;
-	raw->Add(effect_usage);
-	raw->Add(&Flags, sizeof(Flags));
-	raw->Add(Name);
-	raw->Add(Unknown30);
-	raw->Add(Unknown40);
+	raw->Add_Data(effect_usage);
+	raw->Add_Data(&Flags, sizeof(Flags));
+	raw->Add_Data(Name);
+	raw->Add_Data(Unknown30);
+	raw->Add_Data(Unknown40);
 	return(raw);
 }
 
