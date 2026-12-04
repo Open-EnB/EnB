@@ -139,7 +139,7 @@
 
 
 
-// NOT EXACT 0x7EDCB0: register-only (explain.py; behaviour the client's, FN 2026-12-04): 16 masked rows (attempts.py show 0x7EDCB0): the lookup through 0x7EE830 (inlined: defined later in the file) and the sound's ten settings through MeshSoundClass's inline setters (statement-level inline units at the token loop's end, in place of twelve dead Num_Records() reads: SB 2026-12-04) give the client's calls (GenericList, Find, the node's constructor, Add(node), Unlink out of line); left: the missing-Name assert inline (the client's sits after the loop), the Loop default's bool
+// NOT EXACT 0x7EDCB0: register-only (explain.py; behaviour the client's, FN 2026-12-04): 16 masked rows (attempts.py show 0x7EDCB0): the lookup through 0x7EE830 (inlined: defined later in the file) and the sound's ten settings through MeshSoundClass's inline setters (statement-level inline units at the token loop's end, in place of twelve dead Num_Records() reads: SB 2026-12-04) give the client's calls (GenericList, Find, the node's constructor, Add(node), Unlink out of line); left: the missing-Name assert inline (the client's sits after the loop); the Loop default as time != 0 ? false : true (the client's jne / xor al / mov al, 1: SB, 16 -> 13)
 
 // 0x7EDCB0
 Movie3DSoundClass::Movie3DSoundClass(INIClass &ini, const char *section)
@@ -170,7 +170,7 @@ Movie3DSoundClass::Movie3DSoundClass(INIClass &ini, const char *section)
 		float pitch_speed = ini.Get_Float(entry_section, "PitchSpeed", -1.0f);
 		float pitch_change = ini.Get_Float(entry_section, "PitchChange", 1.0f);
 		int playback_rate = ini.Get_Int(entry_section, "PlaybackRate", 0);
-		bool loop = ini.Get_Bool(entry_section, "Loop", time == 0.0f);
+		bool loop = ini.Get_Bool(entry_section, "Loop", time != 0.0f ? false : true);
 		bool mono = ini.Get_Bool(entry_section, "Mono", false);
 		char anims[256];
 		ini.Get_String(entry_section, "Anim", "1", anims, 255);
