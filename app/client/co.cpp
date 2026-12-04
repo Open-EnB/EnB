@@ -870,7 +870,7 @@ void ClientObjectClass::Unknown_1C()	// NAME 1 neutral: virtual slot +0x1C, forw
 // 0x6F5140
 RenderObjClass *ClientObjectClass::Unknown_6F5140(int base_asset, ClientClass *client, float scale, float *hsv)
 {
-	SpaceClientClass *sclient = client ? (SpaceClientClass *)client->As_Space_Client() : NULL;
+	SpaceClientClass *sclient; if (client) { sclient = (SpaceClientClass *)client->As_Space_Client(); } else { sclient = NULL; }	// NAME 2 builder: the client as its space client, NULL without one
 	WW3DAssetManager::Get_Instance()->Set_Activate_Fog_On_Load(true);
 	if (sclient && sclient->Unknown1320) {
 		WW3D::Enable_Overbright_Modify_On_Load(true);
@@ -1740,12 +1740,12 @@ template<class T> static inline DeltaTemplate<T> *Unknown_Get_Item(DeltaArray<T>
 
 
 inline void ClientObjectClass::Unknown_Damage_Reset() { if ((Unknown_6F58B0() || Unknown_6F5880()) && RenderObject) { int levels[4]; levels[3] = levels[2] = levels[1] = levels[0] = 1; Set_Engine_Glow(RenderObject, 0); Unknown150 = Update_Damage_Particles(RenderObject, levels, 1, Client, GameID, Unknown150); UnknownFC = false; for (int j = 0; j < 4; j++) Unknown104[j] = 1; Unknown104[4] = 1; } }
-// Seven dead Colorization.size() and two dead Get_Game_ID() reads at the top spend the inline budget (D272): the client inlines 0x6F5140 and operator= at three sites, only the temporary's destructor at the fourth, nothing at the last two
+// Three dead Colorization.size() reads at the top spend the inline budget (D272): the client inlines 0x6F5140 and operator= at three sites, only the temporary's destructor at the fourth, nothing at the last two. The hue shift is a Vector3 passed as &hsv.X (cpacket.cpp's callers' form) and 0x6F5140 picks its space client in an if / else: with both the device went from six reads to three (N2's lead, run 2026-12-03 eve)
 // 0x6FCB70 (Set_Model and SUBPARTS 0x6FEF70 call it last): the damage state reset, the sphere, the colorization,
 // then for an organic type 0 or 1 that isn't IsOrganic the six bone models (+0x158) from base assets 0x618 / 0x617 / 0x73F, hidden
 void ClientObjectClass::Unknown_6FCB70()
 {
-	Colorization.size(); Colorization.size(); Colorization.size(); Colorization.size(); Colorization.size(); Colorization.size(); Unknown_Damage_Reset();	// device (D302): dead-read x6, holds 0x6FCB70
+	Colorization.size(); Colorization.size(); Colorization.size(); Unknown_Damage_Reset();	// device (D302): dead-read x3, holds 0x6FCB70
 	Unknown_6FED30();
 	if (!Colorization.empty() && RenderObject) Apply_Ship_Colorization(RenderObject, Colorization);
 	SpaceClientClass *sclient = (SpaceClientClass *)Get_Client()->As_Space_Client(); if (sclient && sclient->Get_Avatar_ID() == Get_Game_ID()) sclient->Unknown_74D950();	// NAME 2 builder: the client as its SpaceClientClass
@@ -1753,12 +1753,12 @@ void ClientObjectClass::Unknown_6FCB70()
 
 
 		if (!Is_Organic()) {
-			{ float hsv[3] = { 0.0f, 0.0f, 0.0f }; Unknown158[0] = Create_Get(Unknown_6F5140(0x618, Get_Client(), 1.0f, hsv)); }
-			{ float hsv[3] = { 0.0f, 0.0f, 0.0f }; Unknown158[2] = Create_Get(Unknown_6F5140(0x618, Get_Client(), 1.0f, hsv)); }
-			{ float hsv[3] = { 0.0f, 0.0f, 0.0f }; Unknown158[1] = Create_Get(Unknown_6F5140(0x617, Get_Client(), 1.0f, hsv)); }
-			{ float hsv[3] = { 0.0f, 0.0f, 0.0f }; Unknown158[3] = Create_Get(Unknown_6F5140(0x617, Get_Client(), 1.0f, hsv)); }
-			{ float hsv[3] = { 0.0f, 0.0f, 0.0f }; Unknown158[4] = Create_Get(Unknown_6F5140(0x73F, Get_Client(), 1.0f, hsv)); }
-			{ float hsv[3] = { 0.0f, 0.0f, 0.0f }; Unknown158[5] = Create_Get(Unknown_6F5140(0x73F, Get_Client(), 1.0f, hsv)); }
+			{ Vector3 hsv(0.0f, 0.0f, 0.0f); Unknown158[0] = Create_Get(Unknown_6F5140(0x618, Get_Client(), 1.0f, &hsv.X)); }	// NAME 2 builder: the hue shift (none), cpacket.cpp's HSV
+			{ Vector3 hsv(0.0f, 0.0f, 0.0f); Unknown158[2] = Create_Get(Unknown_6F5140(0x618, Get_Client(), 1.0f, &hsv.X)); }	// NAME 2 builder: the hue shift (none), cpacket.cpp's HSV
+			{ Vector3 hsv(0.0f, 0.0f, 0.0f); Unknown158[1] = Create_Get(Unknown_6F5140(0x617, Get_Client(), 1.0f, &hsv.X)); }	// NAME 2 builder: the hue shift (none), cpacket.cpp's HSV
+			{ Vector3 hsv(0.0f, 0.0f, 0.0f); Unknown158[3] = Create_Get(Unknown_6F5140(0x617, Get_Client(), 1.0f, &hsv.X)); }	// NAME 2 builder: the hue shift (none), cpacket.cpp's HSV
+			{ Vector3 hsv(0.0f, 0.0f, 0.0f); Unknown158[4] = Create_Get(Unknown_6F5140(0x73F, Get_Client(), 1.0f, &hsv.X)); }	// NAME 2 builder: the hue shift (none), cpacket.cpp's HSV
+			{ Vector3 hsv(0.0f, 0.0f, 0.0f); Unknown158[5] = Create_Get(Unknown_6F5140(0x73F, Get_Client(), 1.0f, &hsv.X)); }	// NAME 2 builder: the hue shift (none), cpacket.cpp's HSV
 			Unknown170 = true;
 			for (int i = 0; i < 6; i++) {
 				if (Unknown158[i]) {
