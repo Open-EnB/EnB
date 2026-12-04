@@ -1,0 +1,12 @@
+HYPOTHESIS = ("IB o2 (0x600000): NM's count lever, diagnostics only: k dead UnknownD8.begin() at the top (D4 removed 8 there) "
+              "alone, without the end reads, to count the units the top needs now (after F6's case 0x10 break)")
+FILE = 'app/client/ui_registration.cpp'
+SYMBOL = 'RegistrationInterface::On_Complete'
+ADDRESS = 0x600000
+TOP = "void RegistrationInterface::On_Complete()\n{\n\n\tUnknown390 = Unknown1AC->Unknown_7D1AC0();"
+R = " UnknownD8.begin();"
+def top(k, kind=R):
+    return (TOP, "void RegistrationInterface::On_Complete()\n{\n" + (kind * k)[1:] + "\n\tUnknown390 = Unknown1AC->Unknown_7D1AC0();")
+FORMS = dict(('top%d' % k, [top(k)]) for k in (1, 2, 3, 4, 6, 8))
+FORMS['after1'] = [(TOP, "void RegistrationInterface::On_Complete()\n{\n\n\tUnknown390 = Unknown1AC->Unknown_7D1AC0();" + R)]
+FORMS['after2'] = [(TOP, "void RegistrationInterface::On_Complete()\n{\n\n\tUnknown390 = Unknown1AC->Unknown_7D1AC0();" + R + R)]
