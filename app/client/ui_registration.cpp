@@ -562,11 +562,11 @@ bool RegistrationInterface::Process_Input(int key)
 			{
 				UIComboBoxClass *open = TheOpenComboBox;
 				if (open == NULL) {
-					Unknown_5F2990(true);
+					Enable_Buttons(true);
 					Unknown_5F2A80(true, NULL);
 				} else {
 					Unknown_5F8CD0(0, true);
-					Unknown_5F2990(false);
+					Enable_Buttons(false);
 					Unknown_5F2A80(false, open);
 				}
 			}
@@ -663,7 +663,7 @@ void RegistrationInterface::Unknown_5F2280()
 	if (UnknownBC->Get_Unknown198()->Is_Unknown220() && Flags.UnknownC6) {
 		Flags.UnknownC6 = false;
 		Flags.UnknownC5 = false;
-		Unknown_5F2990(true);
+		Enable_Buttons(true);
 		Unknown_5F2A80(true, NULL);
 	}
 	if (Flags.UnknownCA && UnknownBC->Get_Unknown198()->Unknown_7863E0()) {
@@ -711,11 +711,11 @@ void RegistrationInterface::Unknown_5F2280()
 	bool shown = UnknownBC->Get_Unknown34()->Is_Active();
 	if (UnknownBC->Get_Unknown34()->Is_Active() && !Flags.UnknownC5) {
 		Flags.UnknownC5 = true;
-		Unknown_5F2990(false);
+		Enable_Buttons(false);
 		Unknown_5F2A80(false, NULL);
 	} else if (!shown && Flags.UnknownC5) {
 		Flags.UnknownC5 = false;
-		Unknown_5F2990(true);
+		Enable_Buttons(true);
 		for (std::map<int, RegistrationComboStruct>::iterator combo = Unknown108.begin(); combo != Unknown108.end(); ++combo) {
 			if ((*combo).second.Combo) {
 				(*combo).second.Combo->Enable(1);
@@ -741,7 +741,7 @@ bool RegistrationCardPrefixStruct::Is_Prefix_Of(const char *text) const
 }
 #pragma auto_inline(on)  // device (D302): auto-inline, the end of line 736's
 // @0x5F2990
-void RegistrationInterface::Unknown_5F2990(bool on)
+void RegistrationInterface::Enable_Buttons(bool on)	// NAME 5 thunk confirmed; was Unknown_5F2990
 {
 	std::map<int, RegistrationButtonStruct>::iterator button = UnknownE8.begin();
 	while (button != UnknownE8.end()) {
@@ -1904,7 +1904,7 @@ void RegistrationInterface::Unknown_5F8560()
 // @0x5F86F0 (0x5F8560 and 0x5F1A10's key 0x2D inline it; its 0x5F2A80 inlined here, a call there)
 void RegistrationInterface::Unknown_5F86F0()
 {
-	Unknown_5F2990(false);
+	Enable_Buttons(false);
 	Unknown_5F2A80(false, NULL);
 	Flags.UnknownCA = true;
 	Flags.UnknownC7 = true;
@@ -3665,7 +3665,7 @@ bad_login:
 			break;
 		}
 		case 0x13:
-			Unknown_5F2990(false);
+			Enable_Buttons(false);
 			Unknown_5F2A80(false, NULL);
 			Flags.UnknownCA = true;
 			Flags.UnknownC7 = true;

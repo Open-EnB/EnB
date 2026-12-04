@@ -53,7 +53,7 @@ public:
 	virtual void Update_Render();							// 0x6193A0 (every frame, then MeshInterfaceClass's 0x5BB660)  // NAME 5 thunk confirmed; was Unknown_60: 19 of 25 hierarchy slots land, chance 3.7e-20 (FS 2026-12-04); hash-identical to Kill_Clear_Gadget: the code (a per-frame update) chooses
 	virtual bool Process_Input(int key);					// +0x68 0x619470 (the events: the gadgets' ids)  // NAME 2 d24 [key 3 agree]: InterfaceMemberClass's / override of the NAME 5 virtual
 	void Unknown_61A4D0();								// 0x61A4D0 (the frame: held buttons, a tab change, leaving; G_ASSERT l.712: as ui_shipcust.cpp's 0x624270)
-	void Unknown_61AC20(bool on);						// 0x61AC20 (the gadgets on or off, their texts dimmed: as ui_shipcust.cpp's 0x6249D0)  // NAME 3 agree qwen+sonnet [on]: neutral
+	protected: void Enable_Buttons(bool on); public:	// 0x61AC20 (the gadgets on or off, their texts dimmed: as ui_shipcust.cpp's 0x6249D0)	// NAME 5 thunk confirmed [on]; was Unknown_61AC20: Enable_Buttons 4 of 6 role slots land, chance 2.8e-9 (LX 2026-12-04)
 	void Unknown_61AD30(const char *style, bool on);	// 0x61AD30 (a style shown or hidden: as 0x624AE0)  // NAME 3 agree qwen+sonnet [on, style 1 neutral]: neutral
 	void Unknown_61ADA0(int id, const char *name, const char *style, short key, short group);	// 0x61ADA0 (a button of the model's sub-object into the map: as 0x624B50)  // NAME 3 agree qwen+sonnet [id, group, key, all 1 neutral]: as ui_shipcust.h's
 	void Unknown_61AFC0();								// 0x61AFC0 (the ship rebuilt and handed to the preview, then priced: as ui_shipcust.cpp's 0x624D70)

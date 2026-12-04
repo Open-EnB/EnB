@@ -34928,5 +34928,22 @@
   "symbol": "?Enable_Buttons@ShipCustomizeInterface@@IAEX_N@Z",
   "evidence": "thunk order (LX, run 2026-12-04): ShipCustomizeInterface::Enable_Buttons lands in the thunk window, 4 of 6 role slots land, chance 2.8e-9 (proven); was Unknown_6249D0",
   "replaces": "?Unknown_6249D0@ShipCustomizeInterface@@QAEX_N@Z"
+ },
+ {
+  "address": "0x5F2990",
+  "symbol": "?Enable_Buttons@RegistrationInterface@@AAEX_N@Z",
+  "evidence": "thunk order (LX, run 2026-12-04): RegistrationInterface::Enable_Buttons lands in the thunk window, 4 of 6 role slots land, chance 2.8e-9 (proven); was Unknown_5F2990",
+  "replaces": "?Unknown_5F2990@RegistrationInterface@@QAEX_N@Z"
+ },
+ {
+  "address": "0x61AC20",
+  "symbol": "?Enable_Buttons@StarbaseShipCustomizeInterface@@IAEX_N@Z",
+  "evidence": "thunk order (LX, run 2026-12-04): StarbaseShipCustomizeInterface::Enable_Buttons lands in the thunk window, 4 of 6 role slots land, chance 2.8e-9 (proven); was Unknown_61AC20",
+  "replaces": "?Unknown_61AC20@StarbaseShipCustomizeInterface@@QAEX_N@Z"
+ },
+ {
+  "address": "0xA27762",
+  "symbol": "_atoi",
+  "evidence": "CRT atoi: push [esp+4]; call 0xA276D7 (_atol); pop ecx; ret (the VC6 libc atoi is a one-line wrapper of atol)"
  }
 ]

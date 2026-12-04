@@ -175,7 +175,7 @@ public:
 	void Unknown_5F1660();
 	void Unknown_5F1940();
 	void Unknown_5F2280();
-	void Unknown_5F2990(bool on);  // NAME 1 [on]: the gadgets' slot +0x40
+	private: void Enable_Buttons(bool on); public:	// NAME 1 [on]: the gadgets' slot +0x40	// NAME 5 thunk confirmed [on]; was Unknown_5F2990: Enable_Buttons 4 of 6 role slots land, chance 2.8e-9 (LX 2026-12-04)
 	void Unknown_5F2A80(bool on, UIComboBoxClass *except);  // NAME 1 [on, except]: neutral
 	void Unknown_5F2B20(int id, const char *name, const char *style, unsigned short key, unsigned short group, bool in_frame);  // NAME 1 [id, name, style, key, group, in_frame]: neutral
 	void Unknown_5F2D30(int id, const char *name, const char *style, int length, const char *text, int next, bool password, unsigned int flags, const char *chars);  // NAME 1 [id, name, style, length, text, next, password, flags, chars]: neutral

@@ -728,12 +728,12 @@ void StarbaseShipCustomizeInterface::Unknown_61A4D0()
 	}
 	if (SBaseView->Unknown34->Active && !Unknown235) {
 		Unknown235 = true;
-		Unknown_61AC20(false);
+		Enable_Buttons(false);
 		return;
 	}
 	if (!SBaseView->Unknown34->Active && Unknown235) {
 		Unknown235 = false;
-		Unknown_61AC20(true);
+		Enable_Buttons(true);
 		Update_Button_States();
 	}
 
@@ -741,7 +741,7 @@ void StarbaseShipCustomizeInterface::Unknown_61A4D0()
 	Gadgets.size(); Gadgets.size(); Gadgets.size(); Gadgets.size(); }	// device (D302): dead-read, holds 0x61A4D0 0x6209D0; D272 budget device: 4 dead Gadgets.size() reads with Is_Pressed_Id on Group 1 and inlined Unknown_61BC50(0) match the client's inline cuts (map::insert out of line at lookups 1..4, _Tree::begin 0x61FBE0 and _Min 0x6209D0 out of line, _Inc inlined)
 
 // @0x61AC20
-void StarbaseShipCustomizeInterface::Unknown_61AC20(bool on)
+void StarbaseShipCustomizeInterface::Enable_Buttons(bool on)	// NAME 5 thunk confirmed; was Unknown_61AC20
 {
 	std::map<int, StarbaseShipCustGadgetStruct>::iterator it = Gadgets.begin();
 	while (it != Gadgets.end()) {
