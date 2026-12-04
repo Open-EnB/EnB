@@ -10,8 +10,8 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 5 | the client names it (a string, RTTI, an assert, `__FILE__`, the thunk order) | 1818 | 661 |
 | 4 | unused | 0 | 0 |
 | 3 | two models agree, and the name follows the conventions | 6313 | 0 |
-| 2 | one namer's description of what it is or does | 6979 | 3222 |
-| 1 | does not describe: a placeholder, a filler name (untagged declarations score 1 too: declcensus.py) | 18647 | 5183 |
+| 2 | one namer's description of what it is or does | 6977 | 3222 |
+| 1 | does not describe: a placeholder, a filler name (untagged declarations score 1 too: declcensus.py) | 18646 | 5182 |
 
 ## For review (score 3 and below)
 
@@ -1537,11 +1537,12 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `t` | `app/client/co.cpp:1185` | neutral: parameter of t |
 | 1 | `Unknown_6F58B0` | `app/client/co.cpp:1192` | untagged neutral name |
 | 1 | `Unknown_6F5F60` | `app/client/co.cpp:1201` | untagged neutral name |
-| 1 | `Unknown_Find_Changed_Field_By_Name` | `app/client/co.cpp:1203` | untagged neutral name |
+| 1 | `Unknown_Is_Field_Changed` | `app/client/co.cpp:1203` | untagged neutral name |
 | 1 | `ClientObjectClass::Unknown_Create_Aux_Root` | `app/client/co.cpp:1215` | neutral: neutral (D10) |
 | 1 | `unknown` | `app/client/co.cpp:1215` | neutral: parameter of ClientObjectClass::Unknown_Create_Aux_Root |
 | 1 | `t` | `app/client/co.cpp:1478` | neutral: the changed field |
 | 1 | `t` | `app/client/co.cpp:1478` | neutral: parameter of t |
+| 1 | `Unknown_Find_Changed_Field_By_Name` | `app/client/co.cpp:1478` | untagged neutral name |
 | 1 | `Unknown_74D990` | `app/client/co.cpp:1484` | untagged neutral name |
 | 1 | `t` | `app/client/co.cpp:1508` | neutral: the changed field |
 | 1 | `t` | `app/client/co.cpp:1508` | neutral: parameter of t |
@@ -3145,7 +3146,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown_7A5890` | `app/client/galaxy_map_pip.cpp:155` | untagged neutral name |
 | 1 | `Unknown_7A72C0` | `app/client/galaxy_map_pip.cpp:160` | untagged neutral name |
 | 1 | `Unknown_7A7450` | `app/client/galaxy_map_pip.cpp:162` | untagged neutral name |
-| 1 | `Unknown_Find_Changed_Field_By_Name` | `app/client/galaxy_map_pip.cpp:166` | untagged neutral name |
+| 1 | `Unknown_Is_Field_Changed` | `app/client/galaxy_map_pip.cpp:167` | untagged neutral name |
 | 1 | `Unknown_53FCA0` | `app/client/galaxy_map_pip.cpp:174` | untagged neutral name |
 | 1 | `Unknown_53FD10` | `app/client/galaxy_map_pip.cpp:183` | untagged neutral name |
 | 1 | `Unknown_7A5980` | `app/client/galaxy_map_pip.cpp:186` | untagged neutral name |
@@ -4772,7 +4773,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown_5103F0` | `app/client/mainview.cpp:1210` | untagged neutral name |
 | 1 | `Unknown_512400` | `app/client/mainview.cpp:1409` | untagged neutral name |
 | 1 | `Unknown_Find_Set_Field` | `app/client/mainview.cpp:1419` | untagged neutral name |
-| 1 | `Unknown_Find_Changed_Field_By_Name` | `app/client/mainview.cpp:1422` | untagged neutral name |
+| 1 | `Unknown_Is_Field_Changed` | `app/client/mainview.cpp:1423` | untagged neutral name |
 | 1 | `Unknown10` | `app/client/mainview.cpp:1426` | untagged neutral name |
 | 1 | `Unknown_563910` | `app/client/mainview.cpp:1455` | untagged neutral name |
 | 1 | `Unknown_513630` | `app/client/mainview.cpp:1456` | untagged neutral name |
@@ -9333,8 +9334,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `t` | `app/client/ui_cpit.cpp:1463` | neutral: parameter of t |
 | 1 | `Unknown_7BD980` | `app/client/ui_cpit.cpp:1616` | untagged neutral name |
 | 1 | `Unknown_79B2B0` | `app/client/ui_cpit.cpp:1630` | untagged neutral name |
-| 1 | `t` | `app/client/ui_cpit.cpp:1743` | neutral: the IsAutoFollowing field, a filler |
-| 1 | `t` | `app/client/ui_cpit.cpp:1743` | neutral: parameter of t |
+| 1 | `Unknown_Is_Field_Changed` | `app/client/ui_cpit.cpp:1744` | untagged neutral name |
 | 1 | `Unknown_6740E0` | `app/client/ui_cpit.cpp:1793` | untagged neutral name |
 | 1 | `Unknown_583DA0` | `app/client/ui_cpit.cpp:1861` | untagged neutral name |
 | 1 | `Unknown_583DC0` | `app/client/ui_cpit.cpp:1867` | untagged neutral name |
@@ -9813,7 +9813,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown_54` | `app/client/ui_groupopt.cpp:62` | untagged neutral name |
 | 1 | `Unknown_7C` | `app/client/ui_groupopt.cpp:66` | untagged neutral name |
 | 1 | `Unknown_60` | `app/client/ui_groupopt.cpp:184` | untagged neutral name |
-| 1 | `Unknown_Find_Changed_Field_By_Name` | `app/client/ui_groupopt.cpp:188` | untagged neutral name |
+| 1 | `Unknown_Is_Field_Changed` | `app/client/ui_groupopt.cpp:189` | untagged neutral name |
 | 1 | `Unknown34` | `app/client/ui_groupopt.cpp:199` | untagged neutral name |
 | 1 | `Unknown_59B910` | `app/client/ui_groupopt.cpp:284` | untagged neutral name |
 | 1 | `Unknown_59BBC0` | `app/client/ui_groupopt.cpp:305` | untagged neutral name |
@@ -10449,9 +10449,8 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown4E4` | `app/client/ui_manu.cpp:674` | untagged neutral name |
 | 1 | `Unknown_5B3260` | `app/client/ui_manu.cpp:686` | untagged neutral name |
 | 1 | `Unknown_5B4850` | `app/client/ui_manu.cpp:689` | untagged neutral name |
-| 1 | `Unknown_Find_Set_List` | `app/client/ui_manu.cpp:693` | neutral: neutral (D10): the set test as one conditional expression (0x5B3850's jumps go straight to the end; the if form loses 0x5B3640, 0x5B1ED0, 0x5B3850); out of line as the client's 0x5B6DB0 |
+| 1 | `Unknown_Find_Set_List` | `app/client/ui_manu.cpp:693` | neutral: neutral (D10)  device (D302): inline-layer, holds 0x5B1ED0, 0x5B3850, 0x5B3640: a conditional-expression copy of auxdata.h's set find (0x5B6DB0 is that template's UIManuListClass copy, its line-155 assert: AH); every list site of the file goes through it; auxdata.h's if form here, or a no-argument list getter over it, with or without an entry accessor after it, loses 0x5B3640, 0x5B1ED0, 0x5B3850 (B4d l1-l6, B4e e1-e2) |
 | 1 | `t` | `app/client/ui_manu.cpp:693` | neutral: parameter of Unknown_Find_Set_List |
-| 1 | `UIManuClass::Unknown_Find_Valid_List` | `app/client/ui_manu.cpp:694` | neutral: neutral (D10) |
 | 1 | `Unknown_5B3850` | `app/client/ui_manu.cpp:709` | untagged neutral name |
 | 1 | `Unknown_5B2FE0` | `app/client/ui_manu.cpp:731` | untagged neutral name |
 | 1 | `Unknown_5B2A80` | `app/client/ui_manu.cpp:760` | untagged neutral name |
@@ -10524,36 +10523,35 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown_5B4680` | `app/client/ui_manu.h:110` | untagged neutral name |
 | 1 | `Unknown_5B4850` | `app/client/ui_manu.h:111` | untagged neutral name |
 | 1 | `Unknown0B80` | `app/client/ui_manu.h:112` | untagged neutral name |
-| 1 | `Unknown_Find_Valid_List` | `app/client/ui_manu.h:113` | neutral (D10) |
-| 1 | `Unknown_5B39B0` | `app/client/ui_manu.h:115` | untagged neutral name |
-| 1 | `Unknown_5B3E00` | `app/client/ui_manu.h:116` | untagged neutral name |
-| 1 | `Unknown_5B4B10` | `app/client/ui_manu.h:117` | untagged neutral name |
-| 1 | `tree` | `app/client/ui_manu.h:119` | neutral: parameter of Is_Category_Empty |
-| 1 | `a` | `app/client/ui_manu.h:119` | neutral: parameter of Is_Category_Empty |
-| 1 | `tree` | `app/client/ui_manu.h:120` | neutral: parameter of Is_Subcategory_Empty |
-| 1 | `a` | `app/client/ui_manu.h:120` | neutral: parameter of Is_Subcategory_Empty |
-| 1 | `b` | `app/client/ui_manu.h:120` | neutral: parameter of Is_Subcategory_Empty |
-| 1 | `tree` | `app/client/ui_manu.h:121` | neutral |
-| 1 | `a` | `app/client/ui_manu.h:121` | neutral |
-| 1 | `b` | `app/client/ui_manu.h:121` | neutral |
-| 1 | `c` | `app/client/ui_manu.h:121` | neutral |
-| 1 | `Unknown_5B3D70` | `app/client/ui_manu.h:121` | untagged neutral name |
-| 1 | `id` | `app/client/ui_manu.h:122` | neutral: parameter of Create_Tech_Level_Button |
-| 1 | `tech_level` | `app/client/ui_manu.h:122` | neutral: parameter of Create_Tech_Level_Button |
-| 1 | `plain` | `app/client/ui_manu.h:122` | neutral: parameter of Create_Tech_Level_Button |
-| 1 | `Unknown_All_Levels_Checked` | `app/client/ui_manu.h:123` | neutral (D10) |
-| 1 | `on` | `app/client/ui_manu.h:124` | neutral: parameter of Set_Tech_Level_Filter |
-| 1 | `on` | `app/client/ui_manu.h:125` | neutral: parameter of source |
-| 1 | `Unknown_5B6A80` | `app/client/ui_manu.h:125` | untagged neutral name |
-| 1 | `Unknown_5B6D30` | `app/client/ui_manu.h:127` | untagged neutral name |
-| 1 | `Unknown0B4` | `app/client/ui_manu.h:131` | untagged neutral name |
-| 1 | `Unknown0CC` | `app/client/ui_manu.h:135` | untagged neutral name |
-| 1 | `Unknown98C` | `app/client/ui_manu.h:142` | untagged neutral name |
-| 1 | `Unknown0BA4` | `app/client/ui_manu.h:149` | untagged neutral name |
-| 1 | `Unknown0BA8` | `app/client/ui_manu.h:150` | untagged neutral name |
-| 1 | `Unknown0BAD` | `app/client/ui_manu.h:152` | untagged neutral name |
-| 1 | `Unknown0BAE` | `app/client/ui_manu.h:153` | untagged neutral name |
-| 1 | `Unknown0BB4` | `app/client/ui_manu.h:155` | untagged neutral name |
+| 1 | `Unknown_5B39B0` | `app/client/ui_manu.h:116` | untagged neutral name |
+| 1 | `Unknown_5B3E00` | `app/client/ui_manu.h:117` | untagged neutral name |
+| 1 | `Unknown_5B4B10` | `app/client/ui_manu.h:118` | untagged neutral name |
+| 1 | `tree` | `app/client/ui_manu.h:120` | neutral: parameter of Is_Category_Empty |
+| 1 | `a` | `app/client/ui_manu.h:120` | neutral: parameter of Is_Category_Empty |
+| 1 | `tree` | `app/client/ui_manu.h:121` | neutral: parameter of Is_Subcategory_Empty |
+| 1 | `a` | `app/client/ui_manu.h:121` | neutral: parameter of Is_Subcategory_Empty |
+| 1 | `b` | `app/client/ui_manu.h:121` | neutral: parameter of Is_Subcategory_Empty |
+| 1 | `tree` | `app/client/ui_manu.h:122` | neutral |
+| 1 | `a` | `app/client/ui_manu.h:122` | neutral |
+| 1 | `b` | `app/client/ui_manu.h:122` | neutral |
+| 1 | `c` | `app/client/ui_manu.h:122` | neutral |
+| 1 | `Unknown_5B3D70` | `app/client/ui_manu.h:122` | untagged neutral name |
+| 1 | `id` | `app/client/ui_manu.h:123` | neutral: parameter of Create_Tech_Level_Button |
+| 1 | `tech_level` | `app/client/ui_manu.h:123` | neutral: parameter of Create_Tech_Level_Button |
+| 1 | `plain` | `app/client/ui_manu.h:123` | neutral: parameter of Create_Tech_Level_Button |
+| 1 | `Unknown_All_Levels_Checked` | `app/client/ui_manu.h:124` | neutral (D10) |
+| 1 | `on` | `app/client/ui_manu.h:125` | neutral: parameter of Set_Tech_Level_Filter |
+| 1 | `on` | `app/client/ui_manu.h:126` | neutral: parameter of source |
+| 1 | `Unknown_5B6A80` | `app/client/ui_manu.h:126` | untagged neutral name |
+| 1 | `Unknown_5B6D30` | `app/client/ui_manu.h:128` | untagged neutral name |
+| 1 | `Unknown0B4` | `app/client/ui_manu.h:132` | untagged neutral name |
+| 1 | `Unknown0CC` | `app/client/ui_manu.h:136` | untagged neutral name |
+| 1 | `Unknown98C` | `app/client/ui_manu.h:143` | untagged neutral name |
+| 1 | `Unknown0BA4` | `app/client/ui_manu.h:150` | untagged neutral name |
+| 1 | `Unknown0BA8` | `app/client/ui_manu.h:151` | untagged neutral name |
+| 1 | `Unknown0BAD` | `app/client/ui_manu.h:153` | untagged neutral name |
+| 1 | `Unknown0BAE` | `app/client/ui_manu.h:154` | untagged neutral name |
+| 1 | `Unknown0BB4` | `app/client/ui_manu.h:156` | untagged neutral name |
 | 1 | `Unknown48` | `app/client/ui_manu_util.cpp:19` | untagged neutral name |
 | 1 | `Unknown_8C` | `app/client/ui_manu_util.cpp:42` | untagged neutral name |
 | 1 | `Unknown_5B7570` | `app/client/ui_manu_util.cpp:94` | untagged neutral name |
@@ -11665,7 +11663,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `t` | `app/client/ui_ptrade.cpp:406` | neutral |
 | 1 | `Unknown_Find_Set_Field` | `app/client/ui_ptrade.cpp:406` | untagged neutral name |
 | 1 | `Unknown_Find_Set_Field_By_String` | `app/client/ui_ptrade.cpp:413` | untagged neutral name |
-| 1 | `Unknown_Find_Changed_Field_By_Name` | `app/client/ui_ptrade.cpp:446` | untagged neutral name |
+| 1 | `Unknown_Is_Field_Changed` | `app/client/ui_ptrade.cpp:446` | untagged neutral name |
 | 1 | `Unknown_64A220` | `app/client/ui_ptrade.cpp:458` | untagged neutral name |
 | 1 | `Unknown_64A240` | `app/client/ui_ptrade.cpp:461` | untagged neutral name |
 | 1 | `t` | `app/client/ui_ptrade.cpp:464` | neutral |
@@ -11922,7 +11920,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown_695A00` | `app/client/ui_refinery.cpp:198` | untagged neutral name |
 | 1 | `Unknown_60` | `app/client/ui_refinery.cpp:238` | untagged neutral name |
 | 1 | `Unknown_5EDFD0` | `app/client/ui_refinery.cpp:241` | untagged neutral name |
-| 1 | `Unknown_Find_Changed_Field_By_Name` | `app/client/ui_refinery.cpp:252` | untagged neutral name |
+| 1 | `Unknown_Is_Field_Changed` | `app/client/ui_refinery.cpp:253` | untagged neutral name |
 | 1 | `Unknown_5B8DF0` | `app/client/ui_refinery.cpp:257` | untagged neutral name |
 | 1 | `UnknownB01394Enum` | `app/client/ui_refinery.cpp:264` | untagged neutral name |
 | 1 | `Unknown_Find_Set_Field` | `app/client/ui_refinery.cpp:264` | untagged neutral name |
@@ -11936,6 +11934,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown_5EDA10` | `app/client/ui_refinery.cpp:585` | untagged neutral name |
 | 1 | `Unknown120` | `app/client/ui_refinery.cpp:593` | untagged neutral name |
 | 1 | `index` | `app/client/ui_refinery.cpp:625` | neutral (D10) |
+| 1 | `Unknown_Find_Changed_Field_By_Name` | `app/client/ui_refinery.cpp:640` | untagged neutral name |
 | 1 | `Unknown_74D990` | `app/client/ui_refinery.cpp:649` | untagged neutral name |
 | 1 | `Unknown_5EE7F0` | `app/client/ui_refinery.cpp:708` | neutral (D10) |
 | 1 | `validity` | `app/client/ui_refinery.cpp:708` | the 'Validity' value |
@@ -17190,13 +17189,13 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown_Find_Changed_Field_By_Name` | `app/shared/auxdata/auxdata.h:171` | neutral: neutral (D10), the changed find |
 | 1 | `t` | `app/shared/auxdata/auxdata.h:173` | neutral |
 | 1 | `t` | `app/shared/auxdata/auxdata.h:173` | neutral: parameter of t |
-| 1 | `Unknown_Find_Field_By_String` | `app/shared/auxdata/auxdata.h:184` | neutral: neutral (D10), the find by string |
-| 1 | `Unknown_Find_Set_Field_By_String` | `app/shared/auxdata/auxdata.h:190` | neutral: neutral (D10), the set find by string |
-| 1 | `t` | `app/shared/auxdata/auxdata.h:192` | neutral |
-| 1 | `t` | `app/shared/auxdata/auxdata.h:192` | neutral: parameter of t |
-| 1 | `Unknown_Find_Changed_Field_By_String` | `app/shared/auxdata/auxdata.h:202` | neutral: neutral (D10), the changed find by string |
-| 1 | `t` | `app/shared/auxdata/auxdata.h:204` | neutral |
-| 1 | `t` | `app/shared/auxdata/auxdata.h:204` | neutral: parameter of t |
+| 1 | `Unknown_Find_Field_By_String` | `app/shared/auxdata/auxdata.h:194` | neutral: neutral (D10), the find by string |
+| 1 | `Unknown_Find_Set_Field_By_String` | `app/shared/auxdata/auxdata.h:200` | neutral: neutral (D10), the set find by string |
+| 1 | `t` | `app/shared/auxdata/auxdata.h:202` | neutral |
+| 1 | `t` | `app/shared/auxdata/auxdata.h:202` | neutral: parameter of t |
+| 1 | `Unknown_Find_Changed_Field_By_String` | `app/shared/auxdata/auxdata.h:212` | neutral: neutral (D10), the changed find by string |
+| 1 | `t` | `app/shared/auxdata/auxdata.h:214` | neutral |
+| 1 | `t` | `app/shared/auxdata/auxdata.h:214` | neutral: parameter of t |
 | 1 | `DeltaUnknownGlobal` | `app/shared/auxdata/delta.cpp:5` | untagged neutral name |
 | 1 | `UnknownGlobal` | `app/shared/auxdata/delta.cpp:5` | untagged neutral name |
 | 1 | `Unknown78` | `app/shared/auxdata/delta.cpp:11` | untagged neutral name |
@@ -19823,7 +19822,6 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `operator ==` | `app/client/galaxy_map_focal_point.h:40` | what it compares |
 | 2 | `that` | `app/client/galaxy_map_focal_point.h:40` | what it compares |
 | 2 | `aux` | `app/client/galaxy_map_pip.cpp:164` | builder: the space client's AuxData |
-| 2 | `sector` | `app/client/galaxy_map_pip.cpp:166` | builder |
 | 2 | `aux` | `app/client/galaxy_map_pip.cpp:412` | builder: the space client's AuxData |
 | 2 | `sector` | `app/client/galaxy_map_pip.cpp:414` | builder |
 | 2 | `v` | `app/client/galaxy_map_pip.cpp:419` | builder: the home bounds |
@@ -20404,7 +20402,6 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `client` | `app/client/mainview.cpp:897` | builder: parameter of Get_Server_Time |
 | 2 | `client` | `app/client/mainview.cpp:898` | builder: parameter of Unknown_Time |
 | 2 | `target` | `app/client/mainview.cpp:1419` | builder |
-| 2 | `set` | `app/client/mainview.cpp:1422` | builder |
 | 2 | `threat_data_assessment` | `app/client/mainview.cpp:1432` | builder |
 | 2 | `threat_data_sound` | `app/client/mainview.cpp:1433` | builder |
 | 2 | `threat_mob_level` | `app/client/mainview.cpp:1434` | builder |
@@ -21896,7 +21893,6 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `Activate` | `app/client/ui_groupfind.h:49` | d24: override of the NAME 5 virtual |
 | 2 | `Process_Input` | `app/client/ui_groupfind.h:52` | d24: InterfaceClass's / override of the NAME 5 virtual |
 | 2 | `PlayersInfo` | `app/client/ui_groupfind.h:69` | builder: the assert's |
-| 2 | `group` | `app/client/ui_groupopt.cpp:188` | builder: the GroupInfo field when it changed |
 | 2 | `checked` | `app/client/ui_groupopt.cpp:254` | builder: the box's state |
 | 2 | `checked` | `app/client/ui_groupopt.cpp:263` | builder: the box's state |
 | 2 | `group` | `app/client/ui_groupopt.cpp:415` | builder: the GroupInfo field when set |
@@ -22050,21 +22046,18 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `key` | `app/client/ui_login.h:26` | builder: parameter of Process_Input |
 | 2 | `AccountMenu` | `app/client/ui_login.h:41` | builder: the G_ASSERT's |
 | 2 | `tech_level` | `app/client/ui_manu.cpp:316` | builder: the FAIL_IF's |
-| 2 | `components` | `app/client/ui_manu.cpp:493` | builder |
+| 2 | `components` | `app/client/ui_manu.cpp:493` | builder: the changed ManufactureComponents field (the find, not auxdata.h's Unknown_Is_Field_Changed: through it Cast<UIManuComponentsClass> 0x5B7210 moves its COMDAT) |
 | 2 | `validity` | `app/client/ui_manu.cpp:510` | builder |
 | 2 | `list` | `app/client/ui_manu.cpp:677` | builder |
 | 2 | `root` | `app/client/ui_manu.cpp:693` | builder: parameter of Unknown_Find_Set_List |
 | 2 | `name` | `app/client/ui_manu.cpp:693` | builder: parameter of Unknown_Find_Set_List |
-| 2 | `field` | `app/client/ui_manu.cpp:694` | builder: parameter of UIManuClass::Unknown_Find_Valid_List |
-| 2 | `name` | `app/client/ui_manu.cpp:694` | builder: parameter of UIManuClass::Unknown_Find_Valid_List |
-| 2 | `name` | `app/client/ui_manu.cpp:701` | builder |
-| 2 | `name` | `app/client/ui_manu.cpp:701` | builder: parameter of name |
 | 2 | `validity` | `app/client/ui_manu.cpp:801` | builder: the 'Validity' field, when set |
 | 2 | `valid` | `app/client/ui_manu.cpp:802` | builder |
 | 2 | `valid` | `app/client/ui_manu.cpp:802` | builder: parameter of valid |
 | 2 | `categories` | `app/client/ui_manu.cpp:893` | builder: the 'PrimaryCategories' field, when set |
 | 2 | `list` | `app/client/ui_manu.cpp:932` | builder |
 | 2 | `categories` | `app/client/ui_manu.cpp:947` | builder |
+| 2 | `list` | `app/client/ui_manu.cpp:997` | builder: the 'PreviousAttempts' list, when set |
 | 2 | `categories` | `app/client/ui_manu.cpp:1119` | builder: the 'PrimaryCategories' field, when set |
 | 2 | `current` | `app/client/ui_manu.cpp:1255` | builder: the 'CurrentItemCategory' field, when set |
 | 2 | `categories` | `app/client/ui_manu.cpp:1257` | builder: the 'PrimaryCategories' field, when set |
@@ -22107,10 +22100,12 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `level1` | `app/client/ui_manu.h:112` | builder: parameter of Set_Selection |
 | 2 | `level2` | `app/client/ui_manu.h:112` | builder: parameter of Set_Selection |
 | 2 | `level3` | `app/client/ui_manu.h:112` | builder: parameter of Set_Selection |
-| 2 | `item_id` | `app/client/ui_manu.h:117` | the packet's ItemID |
-| 2 | `bttn_name` | `app/client/ui_manu.h:122` | builder: parameter of Create_Tech_Level_Button |
-| 2 | `tech_level` | `app/client/ui_manu.h:124` | builder: parameter of Set_Tech_Level_Filter |
-| 2 | `Update_Category_Icons` | `app/client/ui_manu.h:128` | builder: what it does |
+| 2 | `Get_Previous_Attempts` | `app/client/ui_manu.h:113` | builder |
+| 2 | `Get_Known_Formulas` | `app/client/ui_manu.h:114` | builder |
+| 2 | `item_id` | `app/client/ui_manu.h:118` | the packet's ItemID |
+| 2 | `bttn_name` | `app/client/ui_manu.h:123` | builder: parameter of Create_Tech_Level_Button |
+| 2 | `tech_level` | `app/client/ui_manu.h:125` | builder: parameter of Set_Tech_Level_Filter |
+| 2 | `Update_Category_Icons` | `app/client/ui_manu.h:129` | builder: what it does |
 | 2 | `primary` | `app/client/ui_manu_util.h:19` | builder: the asserts' |
 | 2 | `category` | `app/client/ui_manu_util.h:19` | builder: the asserts' |
 | 2 | `IDs` | `app/client/ui_manu_util.h:24` | what it holds |
@@ -22407,7 +22402,6 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `Process_Input` | `app/client/ui_radio_list.h:25` | d24: override of the NAME 5 virtual |
 | 2 | `Activate` | `app/client/ui_radio_main.h:18` | d24: override of the NAME 5 virtual |
 | 2 | `Process_Input` | `app/client/ui_radio_main.h:20` | d24: override of the NAME 5 virtual |
-| 2 | `components` | `app/client/ui_refinery.cpp:252` | builder |
 | 2 | `validity` | `app/client/ui_refinery.cpp:264` | builder |
 | 2 | `value` | `app/client/ui_refinery.cpp:265` | builder |
 | 2 | `validity` | `app/client/ui_refinery.cpp:441` | builder |
@@ -24222,13 +24216,16 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `Changes` | `app/shared/auxdata/auxdata.h:64` | describes what it does |
 | 2 | `root` | `app/shared/auxdata/auxdata.h:171` | builder: parameter of Unknown_Find_Changed_Field_By_Name |
 | 2 | `name` | `app/shared/auxdata/auxdata.h:171` | builder: parameter of Unknown_Find_Changed_Field_By_Name |
-| 2 | `root` | `app/shared/auxdata/auxdata.h:184` | builder: parameter of Unknown_Find_Field_By_String |
-| 2 | `string` | `app/shared/auxdata/auxdata.h:184` | builder: parameter of Unknown_Find_Field_By_String |
-| 2 | `name` | `app/shared/auxdata/auxdata.h:186` | builder |
-| 2 | `root` | `app/shared/auxdata/auxdata.h:190` | builder: parameter of Unknown_Find_Set_Field_By_String |
-| 2 | `string` | `app/shared/auxdata/auxdata.h:190` | builder: parameter of Unknown_Find_Set_Field_By_String |
-| 2 | `root` | `app/shared/auxdata/auxdata.h:202` | builder: parameter of Unknown_Find_Changed_Field_By_String |
-| 2 | `string` | `app/shared/auxdata/auxdata.h:202` | builder: parameter of Unknown_Find_Changed_Field_By_String |
+| 2 | `Unknown_Is_Field_Changed` | `app/shared/auxdata/auxdata.h:185` | builder: whether the named field changed |
+| 2 | `root` | `app/shared/auxdata/auxdata.h:185` | builder: parameter of Unknown_Is_Field_Changed |
+| 2 | `name` | `app/shared/auxdata/auxdata.h:185` | builder: parameter of Unknown_Is_Field_Changed |
+| 2 | `root` | `app/shared/auxdata/auxdata.h:194` | builder: parameter of Unknown_Find_Field_By_String |
+| 2 | `string` | `app/shared/auxdata/auxdata.h:194` | builder: parameter of Unknown_Find_Field_By_String |
+| 2 | `name` | `app/shared/auxdata/auxdata.h:196` | builder |
+| 2 | `root` | `app/shared/auxdata/auxdata.h:200` | builder: parameter of Unknown_Find_Set_Field_By_String |
+| 2 | `string` | `app/shared/auxdata/auxdata.h:200` | builder: parameter of Unknown_Find_Set_Field_By_String |
+| 2 | `root` | `app/shared/auxdata/auxdata.h:212` | builder: parameter of Unknown_Find_Changed_Field_By_String |
+| 2 | `string` | `app/shared/auxdata/auxdata.h:212` | builder: parameter of Unknown_Find_Changed_Field_By_String |
 | 2 | `bitset.h` | `app/shared/auxdata/bitset.h:16` | d24: header name assumed from the client's bitset.cpp |
 | 2 | `Swap` | `app/shared/auxdata/bitset.h:26` | describes what it does |
 | 2 | `Is_Set` | `app/shared/auxdata/bitset.h:30` | describes what it does |
@@ -28810,36 +28807,36 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 3 | `Update_Category_Icon` | `app/client/ui_manu.h:103` | agree qwen+sonnet; was Unknown_5B42F0: neutral |
 | 3 | `Update_Previous_Attempts` | `app/client/ui_manu.h:106` | agree qwen+sonnet; was Unknown_5B3580: neutral |
 | 3 | `Show_Previous_Attempts` | `app/client/ui_manu.h:107` | agree qwen+sonnet; was Unknown_5B3640: neutral |
-| 3 | `Get_Current_List` | `app/client/ui_manu.h:114` | agree qwen+sonnet; was Unknown_Get_List: neutral (D10) |
-| 3 | `item_id` | `app/client/ui_manu.h:115` | agree qwen+sonnet |
-| 3 | `Start_Manufacture` | `app/client/ui_manu.h:118` | agree qwen+sonnet; was Unknown_5B3A70 |
-| 3 | `Is_Category_Empty` | `app/client/ui_manu.h:119` | agree qwen+sonnet; was Unknown_5B3B90: neutral |
-| 3 | `Is_Subcategory_Empty` | `app/client/ui_manu.h:120` | agree qwen+sonnet; was Unknown_5B3CA0: neutral |
-| 3 | `Create_Tech_Level_Button` | `app/client/ui_manu.h:122` | agree qwen+sonnet; was Unknown_5B6410: the FAIL_IF's / neutral |
-| 3 | `Set_Tech_Level_Filter` | `app/client/ui_manu.h:124` | agree qwen+sonnet; was Unknown_5B67C0: the asserts' / neutral |
-| 3 | `source` | `app/client/ui_manu.h:124` | agree: parameter of Set_Tech_Level_Filter |
-| 3 | `source` | `app/client/ui_manu.h:125` | agree qwen+sonnet: the assert's / neutral |
-| 3 | `Update_Filter_Buttons` | `app/client/ui_manu.h:126` | agree qwen+sonnet; was Unknown_5B6CA0 |
-| 3 | `StarbaseView` | `app/client/ui_manu.h:129` | agree qwen+sonnet; was Unknown0AC |
-| 3 | `ListSlider` | `app/client/ui_manu.h:130` | agree qwen+sonnet; was Unknown0B0 |
-| 3 | `ResultStrip` | `app/client/ui_manu.h:132` | agree qwen+sonnet; was Unknown0B8 |
-| 3 | `OverStrip` | `app/client/ui_manu.h:133` | agree qwen+sonnet; was Unknown0BC |
-| 3 | `CategoryColumns` | `app/client/ui_manu.h:134` | agree qwen+sonnet; was Unknown0C0 |
-| 3 | `RowButtons` | `app/client/ui_manu.h:136` | agree qwen+sonnet; was Unknown0E8 |
-| 3 | `ColumnIcons` | `app/client/ui_manu.h:137` | agree qwen+sonnet; was Unknown110 |
-| 3 | `TechLevelFilters` | `app/client/ui_manu.h:138` | agree qwen+sonnet; was Unknown11C |
-| 3 | `RowNameTexts` | `app/client/ui_manu.h:139` | agree qwen+sonnet; was Unknown16C |
-| 3 | `RowValueTexts` | `app/client/ui_manu.h:140` | agree qwen+sonnet; was Unknown194 |
-| 3 | `ListNames` | `app/client/ui_manu.h:141` | agree qwen+sonnet; was Unknown1BC |
-| 3 | `FirstRow` | `app/client/ui_manu.h:144` | agree qwen+sonnet; was Unknown0B90 |
-| 3 | `ListCount` | `app/client/ui_manu.h:145` | agree qwen+sonnet; was Unknown0B94 |
-| 3 | `CurrentLevel` | `app/client/ui_manu.h:146` | agree qwen+sonnet; was Unknown0B98 |
-| 3 | `State` | `app/client/ui_manu.h:147` | agree qwen+sonnet: the assert's |
-| 3 | `TargetAuxData` | `app/client/ui_manu.h:148` | agree qwen+sonnet; was Unknown0BA0 |
-| 3 | `PDAWasOpen` | `app/client/ui_manu.h:151` | agree qwen+sonnet; was Unknown0BAC |
-| 3 | `PendingItemId` | `app/client/ui_manu.h:154` | agree qwen+sonnet; was Unknown0BB0 |
-| 3 | `NextFilterTime` | `app/client/ui_manu.h:156` | agree qwen+sonnet; was Unknown0BB8 |
-| 3 | `FilterRequestCount` | `app/client/ui_manu.h:157` | agree qwen+sonnet; was Unknown0BC0 |
+| 3 | `Get_Current_List` | `app/client/ui_manu.h:115` | agree qwen+sonnet; was Unknown_Get_List: neutral (D10) |
+| 3 | `item_id` | `app/client/ui_manu.h:116` | agree qwen+sonnet |
+| 3 | `Start_Manufacture` | `app/client/ui_manu.h:119` | agree qwen+sonnet; was Unknown_5B3A70 |
+| 3 | `Is_Category_Empty` | `app/client/ui_manu.h:120` | agree qwen+sonnet; was Unknown_5B3B90: neutral |
+| 3 | `Is_Subcategory_Empty` | `app/client/ui_manu.h:121` | agree qwen+sonnet; was Unknown_5B3CA0: neutral |
+| 3 | `Create_Tech_Level_Button` | `app/client/ui_manu.h:123` | agree qwen+sonnet; was Unknown_5B6410: the FAIL_IF's / neutral |
+| 3 | `Set_Tech_Level_Filter` | `app/client/ui_manu.h:125` | agree qwen+sonnet; was Unknown_5B67C0: the asserts' / neutral |
+| 3 | `source` | `app/client/ui_manu.h:125` | agree: parameter of Set_Tech_Level_Filter |
+| 3 | `source` | `app/client/ui_manu.h:126` | agree qwen+sonnet: the assert's / neutral |
+| 3 | `Update_Filter_Buttons` | `app/client/ui_manu.h:127` | agree qwen+sonnet; was Unknown_5B6CA0 |
+| 3 | `StarbaseView` | `app/client/ui_manu.h:130` | agree qwen+sonnet; was Unknown0AC |
+| 3 | `ListSlider` | `app/client/ui_manu.h:131` | agree qwen+sonnet; was Unknown0B0 |
+| 3 | `ResultStrip` | `app/client/ui_manu.h:133` | agree qwen+sonnet; was Unknown0B8 |
+| 3 | `OverStrip` | `app/client/ui_manu.h:134` | agree qwen+sonnet; was Unknown0BC |
+| 3 | `CategoryColumns` | `app/client/ui_manu.h:135` | agree qwen+sonnet; was Unknown0C0 |
+| 3 | `RowButtons` | `app/client/ui_manu.h:137` | agree qwen+sonnet; was Unknown0E8 |
+| 3 | `ColumnIcons` | `app/client/ui_manu.h:138` | agree qwen+sonnet; was Unknown110 |
+| 3 | `TechLevelFilters` | `app/client/ui_manu.h:139` | agree qwen+sonnet; was Unknown11C |
+| 3 | `RowNameTexts` | `app/client/ui_manu.h:140` | agree qwen+sonnet; was Unknown16C |
+| 3 | `RowValueTexts` | `app/client/ui_manu.h:141` | agree qwen+sonnet; was Unknown194 |
+| 3 | `ListNames` | `app/client/ui_manu.h:142` | agree qwen+sonnet; was Unknown1BC |
+| 3 | `FirstRow` | `app/client/ui_manu.h:145` | agree qwen+sonnet; was Unknown0B90 |
+| 3 | `ListCount` | `app/client/ui_manu.h:146` | agree qwen+sonnet; was Unknown0B94 |
+| 3 | `CurrentLevel` | `app/client/ui_manu.h:147` | agree qwen+sonnet; was Unknown0B98 |
+| 3 | `State` | `app/client/ui_manu.h:148` | agree qwen+sonnet: the assert's |
+| 3 | `TargetAuxData` | `app/client/ui_manu.h:149` | agree qwen+sonnet; was Unknown0BA0 |
+| 3 | `PDAWasOpen` | `app/client/ui_manu.h:152` | agree qwen+sonnet; was Unknown0BAC |
+| 3 | `PendingItemId` | `app/client/ui_manu.h:155` | agree qwen+sonnet; was Unknown0BB0 |
+| 3 | `NextFilterTime` | `app/client/ui_manu.h:157` | agree qwen+sonnet; was Unknown0BB8 |
+| 3 | `FilterRequestCount` | `app/client/ui_manu.h:158` | agree qwen+sonnet; was Unknown0BC0 |
 | 3 | `CategoryColumnClass` | `app/client/ui_manu_util.h:12` | agree qwen+sonnet; was UIManuUnknownC0Class: neutral (D10) |
 | 3 | `column` | `app/client/ui_manu_util.h:15` | agree qwen+sonnet: neutral |
 | 3 | `Show_All` | `app/client/ui_manu_util.h:17` | agree qwen+sonnet; was Unknown_5B74A0 |
