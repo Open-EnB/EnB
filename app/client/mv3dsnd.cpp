@@ -170,7 +170,7 @@ Movie3DSoundClass::Movie3DSoundClass(INIClass &ini, const char *section)
 		float pitch_speed = ini.Get_Float(entry_section, "PitchSpeed", -1.0f);
 		float pitch_change = ini.Get_Float(entry_section, "PitchChange", 1.0f);
 		int playback_rate = ini.Get_Int(entry_section, "PlaybackRate", 0);
-		bool loop = ini.Get_Bool(entry_section, "Loop", time != 0.0f ? false : true);
+		bool loop = ini.Get_Bool(entry_section, "Loop", time != 0.0f ? false : true);	// NAME 5 string: the ini key "Loop"
 		bool mono = ini.Get_Bool(entry_section, "Mono", false);
 		char anims[256];
 		ini.Get_String(entry_section, "Anim", "1", anims, 255);
