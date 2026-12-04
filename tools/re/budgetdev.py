@@ -1139,13 +1139,20 @@ def cmd_check(a):
     repo's working tree); CHECK_NOTE kinds are printed as notes. Each changed file is scanned at both revisions."""
     repo = os.path.abspath(a.repo or ROOT)
     rng = [a.since] + ([a.to] if a.to else [])
-    out, _ = git(repo, 'diff', '--name-only', '--diff-filter=AMR', *rng, '--', 'app')
-    files = [f for f in out.split() if f.lower().endswith(('.cpp', '.h', '.inl'))]
+    out, _ = git(repo, 'diff', '--name-status', '-M', '--diff-filter=AMR', *rng, '--', 'app')
+    was = {}           # a file renamed between the revisions (D289's file renames) is read at its old path: no new device
+    files = []
+    for ln in out.splitlines():
+        f = ln.split('	')
+        if f[0].startswith('R') and len(f) == 3:
+            was[f[2]] = f[1]
+        if f[-1].lower().endswith(('.cpp', '.h', '.inl')):
+            files.append(f[-1])
     known, sizes, _, _, _ = context(classes=False)
     fails, notes, evident = [], [], []
     renames = dict(MEMBER_RENAMES, **class_renames(repo, a.to))
     for rel in files:
-        old, rc = git(repo, 'show', f'{a.since}:{rel}', ok=(0, 128))
+        old, rc = git(repo, 'show', f'{a.since}:{was.get(rel, rel)}', ok=(0, 128))
         old = old if rc == 0 else ''
         if a.to:
             new, _ = git(repo, 'show', f'{a.to}:{rel}')
