@@ -1251,12 +1251,12 @@ void GroupInterface::Unknown_5966A0()
 
 
 
-template<class C> inline C *Unknown_Find_Aux_Field(DeltaContainer *const &root, const char *name) { AuxDataName n(name); DeltaContainer *r = root; return(Unknown_Find_Field<C>(r, n)); } template<class C> inline C *Find_Aux(DeltaContainer *const &root, const char *name) { return(Unknown_Find_Aux_Field<C>(root, name)); } static inline DeltaGroupMember *Get_Group_Member(DeltaGroupContainer *g, int i) { return((DeltaGroupMember *)g->Members.Children[i]); }	// device (D302): inline-helper x2, holds 0x596770 0x598920 (Unknown_Find_Aux_Field, Find_Aux; Get_Group_Member is the client's shape at six sites)	// NAME 3 agree qwen+sonnet [root 2, name 2, n 1, r 1, Find_Aux 2, Get_Group_Member 2, g 1, i 1, root 2, name 2]; was Unknown_Find_Aux: neutral (D10): auxdata.h's find through two inline layers (ui_manu.cpp's form): out of line as the client in both branches; Get_Group_Member: the group's i-th member through one inline layer (0x596770's second loop: the client's inline cut, no dead read)
+static inline DeltaGroupMember *Get_Group_Member(DeltaGroupContainer *g, int i) { return((DeltaGroupMember *)g->Members.Children[i]); }	// device (D302): inline-helper, holds 0x596770 0x598920 (the group's i-th member through one inline layer at 0x596770's five sites: with the element read in place six of the function's inline decisions are wrong, whatever its own weight; F1 g9)	// NAME 3 agree qwen+sonnet [Get_Group_Member 2, g 1, i 1]
 // 0x596770
-// exact (W9b): both loops read the group's i-th member through Get_Group_Member (the first loop's compare and the second loop's head are the client's) and the count as a const local (BD1; it replaced a discarded sum) gives the two std::string temporaries the client's inline cut (night 2026-11-28 lever: dead spenders + growers, 0x44C900); attempts.py show 0x596770
+// exact: auxdata.h's set / changed find with the literal, the fields through Get() / Get_Value(), the client through Get_Client() and both counts const; both loops read the group's i-th member through Get_Group_Member (the first loop's compare and the second loop's head are the client's). The function's own weight decides the two std::string temporaries' inline cut (Add_Member's assign inline, Remove_Member's size called): exact from 2 to 6 nodes above the plain accessor form, here Get_Client() 1 + const old_count 1 (F1 g7 / g8); attempts.py show 0x596770
 void GroupInterface::Unknown_596770(bool arg)
 {
-	ClientClass *client = Client;	// NAME 3 agree qwen+sonnet
+	ClientClass *client = Get_Client();	// NAME 3 agree qwen+sonnet
 	FAIL_IF(!client) return;
 	SpaceClientClass *sclient = client->As_Space_Client();	// NAME 2 builder: the space client (As_Space_Client)
 
@@ -1266,19 +1266,19 @@ void GroupInterface::Unknown_596770(bool arg)
 	FAIL_IF(!aux) return;
 	DeltaGroupContainer *group;  // NAME 2 builder
 	if (arg) {
-		DeltaGroupContainer *t = Find_Aux<DeltaGroupContainer>(aux, "GroupInfo");  // NAME 1 neutral: the field the aux lookup found (named by its type)
-		group = (t && t->Is_Valid()) ? t : NULL;
+		group = Unknown_Find_Set_Field<DeltaGroupContainer>(aux, "GroupInfo");
+
 	} else {
-		DeltaGroupContainer *t = Find_Aux<DeltaGroupContainer>(aux, "GroupInfo");  // NAME 1 neutral: the field the aux lookup found (named by its type)
-		group = (t && t->Is_Changed()) ? t : NULL;
+		group = Unknown_Find_Changed_Field_By_Name<DeltaGroupContainer>(aux, "GroupInfo");
+
 	}
 	if (group) {
-		int old_count = Members.size();
+		const int old_count = Members.size();	// NAME 2 builder: the members before the update
 		std::vector<GroupMemberInfoClass *>::iterator it = Members.begin();  // NAME 2 builder
 		while (it != Members.end()) {
 			bool found = false;
 			for (int i = 0; i < 5; i++) {
-				if ((*it)->Name == Get_Group_Member(group, i)->Name.String) {
+				if ((*it)->Name == Get_Group_Member(group, i)->Name.Get()) {
 					found = true;
 					break;
 				}
@@ -1290,10 +1290,10 @@ void GroupInterface::Unknown_596770(bool arg)
 			}
 		}
 		for (int i = 0; i < 5; i++) {
-			int id = Get_Group_Member(group, i)->GameID.Value;	// NAME 3 agree qwen+sonnet
-			const char *name = Get_Group_Member(group, i)->Name.String;
-			int position = Get_Group_Member(group, i)->Position.Value;
-			int formation = Get_Group_Member(group, i)->Formation.Value;
+			int id = Get_Group_Member(group, i)->GameID.Get_Value();	// NAME 3 agree qwen+sonnet
+			const char *name = Get_Group_Member(group, i)->Name.Get();	// NAME 2 builder: the field it reads
+			int position = Get_Group_Member(group, i)->Position.Get_Value();	// NAME 2 builder: the field it reads
+			int formation = Get_Group_Member(group, i)->Formation.Get_Value();	// NAME 2 builder: the field it reads
 			if (!name || !*name) break;
 			if (!position && formation) {
 				Unknown_597B70(true);
