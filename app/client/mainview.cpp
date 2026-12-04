@@ -1419,8 +1419,8 @@ void MainViewClass::Unknown_512400()
 	DeltaTemplate<int> *target = Unknown_Find_Set_Field<DeltaTemplate<int> >((DeltaContainer *)avatar->AuxData, "TargetGameID");  // NAME 2 builder
 	if (!target) return;
 
-
-	if (Unknown_Is_Field_Changed<DeltaTemplate<int> >((DeltaContainer *)avatar->AuxData, "TargetGameID") && Client) {
+	DeltaTemplate<int> *set = Unknown_Find_Changed_Field_By_Name<DeltaTemplate<int> >((DeltaContainer *)avatar->AuxData, "TargetGameID");  // NAME 2 builder: the changed TargetGameID field (a local: the client keeps its slot, frame 0x108)
+	if (set && Client) {
 		TargetSelectClass *targeting = Client->Targeting;
 		if (targeting) {
 			targeting->Unknown10 = false;
