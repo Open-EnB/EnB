@@ -283,6 +283,7 @@ Landing and bring-over (the lander does the landing; these are what you see arou
   warn when the linked client has no movie library).
 - **Stacked builders (`--base wt/P`) pay a rebase with its own verify** after P lands, and conflict when another landed
   branch touched the same file (a shared header's users): prefer landing P first when the lock is free.
+- **`wt.py rebase` of a worktree stacked on a branch that was itself rebased before it landed refuses for good** (the parent's commits differ from the landed ones): make a fresh worktree on the run head and re-apply the stacked commits by script.
 - **A `wt.py rebase` record goes stale when another branch lands after it** (the next bring-over refuses the branch
   for the newly landed functions, "lost outright"): rebase immediately before the landing, and only a branch that
   needs it (a conflict, a landed parent); bring-over cherry-picks unrebased branches itself. Read the whole rebase
