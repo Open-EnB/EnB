@@ -7,11 +7,11 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 
 | Score | Meaning | Names | Of them in the old form |
 |---|---|---|---|
-| 5 | the client names it (a string, RTTI, an assert, `__FILE__`, the thunk order) | 3430 | 644 |
+| 5 | the client names it (a string, RTTI, an assert, `__FILE__`, the thunk order) | 3463 | 644 |
 | 4 | unused | 0 | 0 |
-| 3 | two models agree, and the name follows the conventions | 6233 | 0 |
-| 2 | one namer's description of what it is or does | 9016 | 3052 |
-| 1 | does not describe: a placeholder, a filler name (untagged declarations score 1 too: declcensus.py) | 17588 | 4812 |
+| 3 | two models agree, and the name follows the conventions | 6223 | 0 |
+| 2 | one namer's description of what it is or does | 9030 | 3052 |
+| 1 | does not describe: a placeholder, a filler name (untagged declarations score 1 too: declcensus.py) | 17574 | 4797 |
 
 ## For review (score 3 and below)
 
@@ -2626,8 +2626,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `result` | `app/client/extrap.h:258` | neutral: parameter of Get_Orbit_Center |
 | 1 | `state` | `app/client/extrap.h:276` | neutral: parameter of DelayNode |
 | 1 | `offset` | `app/client/extrap.h:276` | neutral: parameter of DelayNode |
-| 1 | `client` | `app/client/extrap.h:288` | what postate's state passes |
-| 1 | `packet` | `app/client/extrap.h:288` | what postate's state passes |
+| 1 | `packet` | `app/client/extrap.h:288` | neutral: parameter of FormationNode |
 | 1 | `Unknown18` | `app/client/extrap.h:296` | untagged neutral name |
 | 1 | `Unknown04` | `app/client/fontdatabase.cpp:63` | untagged neutral name |
 | 1 | `Unknown_6BE520` | `app/client/fontdatabase.cpp:106` | untagged neutral name |
@@ -5036,8 +5035,6 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `UnknownLerpStruct` | `app/client/postate.h:125` | neutral (D10) |
 | 1 | `Change` | `app/client/postate.h:141` | neutral: what it does |
 | 1 | `packet` | `app/client/postate.h:162` | neutral: parameter of ShipPositionalStateClass |
-| 1 | `client` | `app/client/postate.h:163` | what the handler passes |
-| 1 | `packet` | `app/client/postate.h:163` | what the handler passes |
 | 1 | `packet` | `app/client/postate.h:164` | neutral: parameter of Update |
 | 1 | `client` | `app/client/postate.h:165` | what the handler passes |
 | 1 | `packet` | `app/client/postate.h:165` | what the handler passes |
@@ -5059,8 +5056,6 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `duration` | `app/client/postate.h:179` | neutral: parameter of Unknown_34 |
 | 1 | `Unknown_38` | `app/client/postate.h:180` | neutral: as Unknown_08's |
 | 1 | `packet` | `app/client/postate.h:190` | neutral: parameter of AvatarPositionalStateClass |
-| 1 | `client` | `app/client/postate.h:191` | what the handler passes |
-| 1 | `packet` | `app/client/postate.h:191` | what the handler passes |
 | 1 | `Unknown_717290` | `app/client/postate.h:192` | neutral: what the handler passes |
 | 1 | `packet` | `app/client/postate.h:192` | neutral: parameter of Unknown_717290 |
 | 1 | `Unknown_717400` | `app/client/postate.h:193` | neutral: what the handler passes |
@@ -6879,8 +6874,8 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `update` | `app/client/skill_render.h:42` | neutral |
 | 1 | `Unknown_6A72E0` | `app/client/skill_render.h:42` | untagged neutral name |
 | 1 | `Get_34` | `app/client/skill_render.h:43` | neutral (D10) |
-| 1 | `on` | `app/client/skill_render.h:45` | neutral: parameter of Set_Indicator |
-| 1 | `robj` | `app/client/skill_render.h:45` | neutral: parameter of Set_Indicator |
+| 1 | `on` | `app/client/skill_render.h:45` | neutral: parameter of container |
+| 1 | `robj` | `app/client/skill_render.h:45` | neutral: parameter of container |
 | 1 | `Unknown58` | `app/client/skill_render.h:58` | untagged neutral name |
 | 1 | `Unknown_6A7380` | `app/client/skill_render.h:61` | untagged neutral name |
 | 1 | `Unknown_817070` | `app/client/skillnam.cpp:158` | untagged neutral name |
@@ -8101,9 +8096,6 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `UIAvatrWeightRange` | `app/client/ui_avatr.cpp:1906` | neutral (D10) |
 | 1 | `UIAvatrHeightBase` | `app/client/ui_avatr.cpp:1907` | neutral (D10) |
 | 1 | `UIAvatrHeightRange` | `app/client/ui_avatr.cpp:1908` | neutral (D10) |
-| 1 | `view` | `app/client/ui_avatr.h:26` | neutral |
-| 1 | `layer` | `app/client/ui_avatr.h:26` | neutral |
-| 1 | `keep` | `app/client/ui_avatr.h:26` | neutral |
 | 1 | `key` | `app/client/ui_avatr.h:29` | InterfaceMemberClass's |
 | 1 | `Unknown_557290` | `app/client/ui_avatr.h:30` | neutral |
 | 1 | `a` | `app/client/ui_avatr.h:31` | neutral |
@@ -8758,6 +8750,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown_67B4F0` | `app/client/ui_class.cpp:204` | untagged neutral name |
 | 1 | `Unknown_BE67BC` | `app/client/ui_class.cpp:206` | untagged neutral name |
 | 1 | `Unknown_496AE0` | `app/client/ui_class.cpp:212` | untagged neutral name |
+| 1 | `slot` | `app/client/ui_class.cpp:213` | neutral |
 | 1 | `Unknown64` | `app/client/ui_class.cpp:214` | untagged neutral name |
 | 1 | `Unknown_6870E0` | `app/client/ui_class.cpp:214` | untagged neutral name |
 | 1 | `Unknown_497300` | `app/client/ui_class.cpp:231` | untagged neutral name |
@@ -8800,8 +8793,6 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Planet_Of` | `app/client/ui_class.cpp:1117` | neutral (D10) |
 | 1 | `Unknown_77B7D0` | `app/client/ui_class.cpp:1177` | untagged neutral name |
 | 1 | `ui_class.h` | `app/client/ui_class.h:3` | provisional header name for ui_class.cpp |
-| 1 | `view` | `app/client/ui_class.h:27` | neutral |
-| 1 | `layer` | `app/client/ui_class.h:27` | neutral |
 | 1 | `Unknown_577B80` | `app/client/ui_class.h:32` | untagged neutral name |
 | 1 | `Unknown_5779D0` | `app/client/ui_class.h:33` | untagged neutral name |
 | 1 | `arg` | `app/client/ui_class.h:34` | neutral: parameter of Enable_Buttons |
@@ -11982,8 +11973,6 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown5C` | `app/client/ui_shard.cpp:524` | untagged neutral name |
 | 1 | `ui_shard.h` | `app/client/ui_shard.h:4` | provisional header name for ui_shard.cpp |
 | 1 | `UnknownTextGadgetClass` | `app/client/ui_shard.h:14` | untagged neutral name |
-| 1 | `view` | `app/client/ui_shard.h:24` | as LoginInterface's |
-| 1 | `layer` | `app/client/ui_shard.h:24` | as LoginInterface's |
 | 1 | `Unknown_616A10` | `app/client/ui_shard.h:29` | untagged neutral name |
 | 1 | `Unknown_616DA0` | `app/client/ui_shard.h:30` | untagged neutral name |
 | 1 | `Unknown_617660` | `app/client/ui_shard.h:36` | untagged neutral name |
@@ -12464,7 +12453,6 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown_18` | `app/client/ui_slot_data.cpp:845` | untagged neutral name |
 | 1 | `Unknown44` | `app/client/ui_slot_data.cpp:847` | untagged neutral name |
 | 1 | `ui_slot_data.h` | `app/client/ui_slot_data.h:5` | provisional header name for ui_slot_data.cpp |
-| 1 | `client` | `app/client/ui_slot_data.h:32` | neutral |
 | 1 | `SlotDataInterface` | `app/client/ui_slot_data.h:33` | neutral: InterfaceMemberClass's (scene was int unknown) |
 | 1 | `view` | `app/client/ui_slot_data.h:33` | neutral: parameter of SlotDataInterface |
 | 1 | `Unknown_64` | `app/client/ui_slot_data.h:39` | untagged neutral name |
@@ -13358,8 +13346,6 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown_5BB4F0` | `app/client/unknown_5b7ab0.cpp:30` | untagged neutral name |
 | 1 | `Unknown_5B8DF0` | `app/client/unknown_5b7ab0.cpp:51` | untagged neutral name |
 | 1 | `unknown_5b7ab0.h` | `app/client/unknown_5b7ab0.h:9` | interim placement (D137) |
-| 1 | `view` | `app/client/unknown_5b7ab0.h:19` | what 0x514E70 passes |
-| 1 | `layer` | `app/client/unknown_5b7ab0.h:19` | what 0x514E70 passes |
 | 1 | `key` | `app/client/unknown_5b7ab0.h:25` | InterfaceMemberClass's |
 | 1 | `MeshInterfaceClass::Change_View` | `app/client/unknown_5bb250.cpp:30` | neutral |
 | 1 | `Unknown_50` | `app/client/unknown_5bb250.cpp:33` | untagged neutral name |
@@ -18486,6 +18472,10 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `texture_names` | `app/client/dynamic_window_toggle.h:39` | the FAIL_IFs' |
 | 2 | `size` | `app/client/dynamic_window_toggle.h:39` | the FAIL_IFs' |
 | 2 | `state` | `app/client/dynamic_window_toggle.h:45` | the FAIL_IF's |
+| 2 | `texture_name` | `app/client/dynamic_window_toggle.h:50` | builder: parameter of manager |
+| 2 | `size` | `app/client/dynamic_window_toggle.h:50` | builder: parameter of manager |
+| 2 | `texture` | `app/client/dynamic_window_toggle.h:51` | builder: parameter of size |
+| 2 | `size` | `app/client/dynamic_window_toggle.h:51` | builder: parameter of size |
 | 2 | `gadget_event` | `app/client/dynamic_window_toggle.h:52` | the FAIL_IF's |
 | 2 | `State` | `app/client/dynamic_window_toggle.h:56` | the FAIL_IF's 'state' |
 | 2 | `StateRenderObjects` | `app/client/dynamic_window_toggle.h:57` | builder: the FAIL_IF's |
@@ -18814,6 +18804,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `time` | `app/client/extrap.h:278` | builder: parameter of Get_State |
 | 2 | `predict` | `app/client/extrap.h:278` | builder: parameter of Get_State |
 | 2 | `Offset` | `app/client/extrap.h:281` | what it does |
+| 2 | `client` | `app/client/extrap.h:288` | builder: parameter of FormationNode |
 | 2 | `time` | `app/client/extrap.h:289` | builder: parameter of Get_State |
 | 2 | `predict` | `app/client/extrap.h:289` | builder: parameter of Get_State |
 | 2 | `Set_Motion` | `app/client/extrap.h:290` | as the base's |
@@ -20831,7 +20822,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `target` | `app/client/starmap_pip.h:81` | what it receives |
 | 2 | `warp_path` | `app/client/starmap_pip.h:81` | what it receives |
 | 2 | `target_path` | `app/client/starmap_pip.h:81` | what it receives |
-| 2 | `co` | `app/client/starmap_pip.h:103` | builder: parameter of Is_Group_Member |
+| 2 | `co` | `app/client/starmap_pip.h:103` | builder: parameter of AAE |
 | 2 | `CurMult` | `app/client/starmap_pip.h:110` | builder: the FAIL_IF's |
 | 2 | `MapRange_ws` | `app/client/starmap_pip.h:116` | builder: 0x7C1510's FAIL_IF 'MapRange_ws.X < WWMATH_EPSILON' |
 | 2 | `TargetPath` | `app/client/starmap_pip.h:117` | builder: 0x7C0EE0's FAIL_IF |
@@ -21164,6 +21155,10 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `ChatWindowSplitInterface::ChatWindowSplitInterface` | `app/client/ui_chat_window_split.cpp:17` | builder |
 | 2 | `Process_Input` | `app/client/ui_chat_window_split.h:37` | d24: override of the NAME 5 virtual |
 | 2 | `Process_Input` | `app/client/ui_cinfo.h:25` | d24: InterfaceMemberClass's / override of the NAME 5 virtual |
+| 2 | `view` | `app/client/ui_class.cpp:157` | builder: parameter of ClassSelectInterface::ClassSelectInterface |
+| 2 | `layer` | `app/client/ui_class.cpp:157` | builder: parameter of ClassSelectInterface::ClassSelectInterface |
+| 2 | `view` | `app/client/ui_class.h:27` | builder: parameter of ClassSelectInterface |
+| 2 | `layer` | `app/client/ui_class.h:27` | builder: parameter of ClassSelectInterface |
 | 2 | `Process_Input` | `app/client/ui_class.h:30` | d24: InterfaceMemberClass's / override of the NAME 5 virtual |
 | 2 | `UIComboBoxClass::UIComboBoxClass` | `app/client/ui_combobox.cpp:124` | builder |
 | 2 | `UIComboBoxClass::UIComboBoxClass` | `app/client/ui_combobox.cpp:155` | builder |
@@ -21367,7 +21362,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `arg` | `app/client/ui_group.h:94` | builder: parameter of Change_View |
 | 2 | `Get_Member` | `app/client/ui_group.h:96` | builder: the asserts' |
 | 2 | `name` | `app/client/ui_group.h:96` | builder: parameter of Get_Member |
-| 2 | `it` | `app/client/ui_group.h:106` | builder: parameter of Remove_Member |
+| 2 | `it` | `app/client/ui_group.h:106` | builder: parameter of end |
 | 2 | `Get_Group_Info` | `app/client/ui_group.h:126` | builder: what it returns |
 | 2 | `SymbolChatUI` | `app/client/ui_group.h:127` | builder: the FAIL_IF's |
 | 2 | `Members` | `app/client/ui_group.h:128` | builder: the asserts' |
@@ -21459,7 +21454,6 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `kind` | `app/client/ui_inv.h:85` | what it does with them |
 | 2 | `ItemExaminationInterface::ItemExaminationInterface` | `app/client/ui_item_examination.cpp:71` | builder: the class's constructor (the header's tag) |
 | 2 | `client` | `app/client/ui_item_examination.cpp:235` | builder |
-| 2 | `ItemExaminationInterface` | `app/client/ui_item_examination.h:28` | builder: neutral |
 | 2 | `Process_Input` | `app/client/ui_item_examination.h:34` | d24: override of the NAME 5 virtual |
 | 2 | `CloseButton` | `app/client/ui_item_examination.h:45` | builder: the assert's |
 | 2 | `ui_item_examination_attributes.h` | `app/client/ui_item_examination_attributes.h:18` | d24: assumed from the window section 'ITEM_EXAMINATION_ATTRIBUTES' (interim, D137) |
@@ -21521,7 +21515,6 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `LineDisplayLineStruct` | `app/client/ui_line_display.h:66` | what it holds |
 | 2 | `Text` | `app/client/ui_line_display.h:68` | describes what it holds |
 | 2 | `Font` | `app/client/ui_line_display.h:69` | describes what it holds |
-| 2 | `LineDisplayInterface` | `app/client/ui_line_display.h:79` | builder: the class's constructor |
 | 2 | `client` | `app/client/ui_line_display.h:79` | builder: parameter of LineDisplayInterface |
 | 2 | `Activate` | `app/client/ui_line_display.h:82` | d24: override of the NAME 5 virtual |
 | 2 | `Process_Input` | `app/client/ui_line_display.h:85` | d24: override of the NAME 5 virtual |
@@ -21884,7 +21877,6 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `Has_Text` | `app/client/ui_petition_player_entry.h:44` | builder |
 | 2 | `warn` | `app/client/ui_petition_player_entry.h:44` | builder: parameter of Has_Text |
 | 2 | `PingInterface::PingInterface` | `app/client/ui_ping.cpp:36` | builder: the class's constructor (the header's tag) |
-| 2 | `PingInterface` | `app/client/ui_ping.h:22` | builder: InterfaceMemberClass's |
 | 2 | `Process_Input` | `app/client/ui_ping.h:28` | d24: InterfaceMemberClass's / override of the NAME 5 virtual |
 | 2 | `id` | `app/client/ui_playeropt.cpp:277` | builder: the client's PlayerID |
 | 2 | `id` | `app/client/ui_playeropt.cpp:397` | builder: the client's PlayerID |
@@ -22112,6 +22104,10 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `Section` | `app/client/ui_scut_gadgets.h:66` | what it is in shortcut.ini |
 | 2 | `Name` | `app/client/ui_scut_gadgets.h:67` | the entry's |
 | 2 | `ShortcutBeenCreated` | `app/client/ui_scut_gadgets.h:69` | the entry's |
+| 2 | `view` | `app/client/ui_shard.cpp:61` | builder: parameter of ShardInterface::ShardInterface |
+| 2 | `layer` | `app/client/ui_shard.cpp:61` | builder: parameter of ShardInterface::ShardInterface |
+| 2 | `view` | `app/client/ui_shard.h:24` | builder: parameter of ShardInterface |
+| 2 | `layer` | `app/client/ui_shard.h:24` | builder: parameter of ShardInterface |
 | 2 | `Process_Input` | `app/client/ui_shard.h:27` | d24: InterfaceMemberClass's / override of the NAME 5 virtual |
 | 2 | `ShardSelection` | `app/client/ui_shard.h:45` | builder: the FAIL_IF's |
 | 2 | `SortedGalaxies` | `app/client/ui_shard.h:59` | builder: the FAIL_IF's |
@@ -22416,6 +22412,10 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `ship` | `app/client/unknown_58b680.cpp:127` | builder: holds Client->Get_Ship() |
 | 2 | `Activate` | `app/client/unknown_58b680.h:24` | d24: override of the NAME 5 virtual |
 | 2 | `Process_Input` | `app/client/unknown_59dea0.h:17` | d24: override of the NAME 5 virtual |
+| 2 | `view` | `app/client/unknown_5b7ab0.cpp:10` | builder: parameter of MenuInterfaceClass::MenuInterfaceClass |
+| 2 | `layer` | `app/client/unknown_5b7ab0.cpp:10` | builder: parameter of MenuInterfaceClass::MenuInterfaceClass |
+| 2 | `view` | `app/client/unknown_5b7ab0.h:19` | builder: parameter of MenuInterfaceClass |
+| 2 | `layer` | `app/client/unknown_5b7ab0.h:19` | builder: parameter of MenuInterfaceClass |
 | 2 | `Activate` | `app/client/unknown_5b7ab0.h:22` | d24: override of the NAME 5 virtual |
 | 2 | `Process_Input` | `app/client/unknown_5b7ab0.h:25` | d24: override of the NAME 5 virtual |
 | 2 | `mesh` | `app/client/unknown_5bb250.h:24` | builder: parameter of MeshInterfaceClass |
@@ -28803,7 +28803,6 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 3 | `string` | `app/client/skill_render.h:34` | agree qwen+sonnet: its FAIL_IF |
 | 3 | `force` | `app/client/skill_render.h:35` | agree: parameter of Update_Render |
 | 3 | `color` | `app/client/skill_render.h:37` | agree qwen+sonnet: neutral |
-| 3 | `Set_Indicator` | `app/client/skill_render.h:45` | agree qwen+sonnet; was Unknown_6A73C0: neutral |
 | 3 | `ActiveIndicator` | `app/client/skill_render.h:47` | agree qwen+sonnet; was Unknown2C |
 | 3 | `Ability` | `app/client/skill_render.h:49` | agree qwen+sonnet; was Unknown34 |
 | 3 | `SlotType` | `app/client/skill_render.h:50` | agree qwen+sonnet; was Unknown38 |
@@ -29125,8 +29124,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 3 | `all` | `app/client/ui_attrb.h:33` | agree: parameter of Update_Levels |
 | 3 | `Update_Credits` | `app/client/ui_attrb.h:34` | agree qwen+sonnet; was Unknown_547C20: neutral |
 | 3 | `all` | `app/client/ui_attrb.h:34` | agree: parameter of Update_Credits |
-| 3 | `Update_Rank` | `app/client/ui_attrb.h:35` | agree qwen+sonnet; was Unknown_547E40: neutral |
-| 3 | `all` | `app/client/ui_attrb.h:35` | agree: parameter of Update_Rank |
+| 3 | `all` | `app/client/ui_attrb.h:35` | agree: parameter of line |
 | 3 | `Update_XP_Debt` | `app/client/ui_attrb.h:36` | agree qwen+sonnet; was Unknown_547FD0: neutral |
 | 3 | `all` | `app/client/ui_attrb.h:36` | agree: parameter of Update_XP_Debt |
 | 3 | `TabMesh` | `app/client/ui_attrb.h:37` | agree qwen+sonnet; was Unknown84 |
@@ -29481,8 +29479,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 3 | `position` | `app/client/ui_group.h:104` | agree: parameter of Add_Member |
 | 3 | `id` | `app/client/ui_group.h:104` | agree: parameter of Add_Member |
 | 3 | `Remove_Member` | `app/client/ui_group.h:105` | agree qwen+sonnet: what it does |
-| 3 | `Remove_Member` | `app/client/ui_group.h:106` | agree qwen+sonnet: what it does / the FAIL_IF's |
-| 3 | `id` | `app/client/ui_group.h:107` | agree: parameter of Get_Member_Slot |
+| 3 | `id` | `app/client/ui_group.h:107` | agree: parameter of AAEHH |
 | 3 | `on` | `app/client/ui_group.h:108` | agree qwen+sonnet: neutral |
 | 3 | `model` | `app/client/ui_group.h:109` | agree: parameter of Get_Main_Sort_Level |
 | 3 | `model` | `app/client/ui_group.h:110` | agree qwen+sonnet: neutral |
@@ -29535,7 +29532,6 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 3 | `key` | `app/client/ui_guild.h:32` | agree: parameter of Process_Input |
 | 3 | `count` | `app/client/ui_guild.h:34` | agree qwen+sonnet: neutral |
 | 3 | `Refresh_Rows` | `app/client/ui_guild.h:36` | agree qwen+sonnet; was Unknown_81ABA0 |
-| 3 | `Clear_Members` | `app/client/ui_guild.h:37` | agree qwen+sonnet; was Unknown_81AC90 |
 | 3 | `Select_Row` | `app/client/ui_guild.h:41` | agree qwen+sonnet; was Unknown_81B3F0: neutral |
 | 3 | `index` | `app/client/ui_guild.h:41` | agree: parameter of Select_Row |
 | 3 | `key` | `app/client/ui_guild.h:42` | agree qwen+sonnet: slot +0x68's |
@@ -29762,7 +29758,6 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 3 | `Update_Scroll_Position` | `app/client/ui_manu.h:96` | agree qwen+sonnet; was Unknown_5B2950 |
 | 3 | `Scroll_To_Pick` | `app/client/ui_manu.h:97` | agree qwen+sonnet; was Unknown_5B2990 |
 | 3 | `Clear_List` | `app/client/ui_manu.h:99` | agree qwen+sonnet; was Unknown_5B2B40 |
-| 3 | `Update_Buttons` | `app/client/ui_manu.h:102` | agree qwen+sonnet; was Unknown_5B2480 |
 | 3 | `Update_Category_Icon` | `app/client/ui_manu.h:103` | agree qwen+sonnet; was Unknown_5B42F0: neutral |
 | 3 | `Update_Previous_Attempts` | `app/client/ui_manu.h:106` | agree qwen+sonnet; was Unknown_5B3580: neutral |
 | 3 | `Show_Previous_Attempts` | `app/client/ui_manu.h:107` | agree qwen+sonnet; was Unknown_5B3640: neutral |
@@ -30261,7 +30256,6 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 3 | `other` | `app/client/ui_radio_list.cpp:378` | agree qwen+sonnet: neutral (D10) |
 | 3 | `Update_Top` | `app/client/ui_radio_list.h:27` | agree qwen+sonnet; was Unknown_5E8000 |
 | 3 | `Clear_Names` | `app/client/ui_radio_list.h:29` | agree qwen+sonnet; was Unknown_5E80E0 |
-| 3 | `Request_List` | `app/client/ui_radio_list.h:36` | agree qwen+sonnet; was Unknown_5E8930 |
 | 3 | `Set_Channel_List` | `app/client/ui_radio_list.h:38` | agree qwen+sonnet; was Unknown_5E8E30: neutral |
 | 3 | `name` | `app/client/ui_radio_list.h:39` | agree qwen+sonnet: neutral |
 | 3 | `name` | `app/client/ui_radio_list.h:40` | agree qwen+sonnet: neutral |
@@ -30269,7 +30263,6 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 3 | `Set_Button_Text` | `app/client/ui_radio_main.h:22` | agree qwen+sonnet; was Unknown_5E9AD0: neutral |
 | 3 | `Update_Texts` | `app/client/ui_radio_main.h:23` | agree qwen+sonnet; was Unknown_5E9BB0 |
 | 3 | `Set_Buttons_Enabled` | `app/client/ui_radio_main.h:24` | agree qwen+sonnet; was Unknown_5EA260: GadgetClass's |
-| 3 | `Leave_Channel` | `app/client/ui_radio_main.h:27` | agree qwen+sonnet; was Unknown_5EA7F0 |
 | 3 | `Channel` | `app/client/ui_radio_main.h:30` | agree qwen+sonnet: what 0x5E9BB0 prints with it |
 | 3 | `Buttons` | `app/client/ui_radio_main.h:31` | agree qwen+sonnet: what they are |
 | 3 | `UI_CLOSED` | `app/client/ui_refinery.cpp:50` | agree qwen+sonnet: the assert's |
@@ -30286,7 +30279,6 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 3 | `Select_Row` | `app/client/ui_refinery.h:32` | agree qwen+sonnet; was Unknown_5ECCE0: neutral |
 | 3 | `row` | `app/client/ui_refinery.h:32` | agree: parameter of Select_Row |
 | 3 | `row` | `app/client/ui_refinery.h:33` | agree qwen+sonnet: neutral |
-| 3 | `Update_Buttons` | `app/client/ui_refinery.h:35` | agree qwen+sonnet; was Unknown_5ECEF0 |
 | 3 | `Reset_Selection` | `app/client/ui_refinery.h:36` | agree qwen+sonnet; was Unknown_5ED230 |
 | 3 | `Set_Slider_Top` | `app/client/ui_refinery.h:37` | agree qwen+sonnet; was Unknown_5ED2A0: neutral |
 | 3 | `top` | `app/client/ui_refinery.h:37` | agree: parameter of Set_Slider_Top |
@@ -30625,7 +30617,6 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 3 | `Update_Categories` | `app/client/ui_trade.h:39` | agree qwen+sonnet; was Unknown_651EC0 |
 | 3 | `Select_Category` | `app/client/ui_trade.h:40` | agree qwen+sonnet; was Unknown_651F60: neutral |
 | 3 | `Show_Buy_Back` | `app/client/ui_trade.h:41` | agree qwen+sonnet; was Unknown_652030 |
-| 3 | `Update_Category_Buttons` | `app/client/ui_trade.h:42` | agree qwen+sonnet; was Unknown_652360 |
 | 3 | `Update_Credits` | `app/client/ui_trade.h:43` | agree qwen+sonnet; was Unknown_652450: neutral |
 | 3 | `force` | `app/client/ui_trade.h:43` | agree: parameter of Update_Credits |
 | 3 | `Show_Loss_Warning` | `app/client/ui_trade.h:46` | agree qwen+sonnet; was Unknown_652BA0: neutral |
@@ -30998,7 +30989,6 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 3 | `PostData` | `app/client/unknown_7e1e40.h:53` | agree qwen+sonnet; was Unknown2C |
 | 3 | `ErrorText` | `app/client/unknown_7e1e40.h:59` | agree qwen+sonnet; was Unknown40 |
 | 3 | `Callback` | `app/client/unknown_7e1e40.h:60` | agree qwen+sonnet; was Unknown44 |
-| 3 | `CheckGadgetClass` | `app/client/unknown_7e7e00.h:26` | agree qwen+sonnet: the base's |
 | 3 | `Set_Checked` | `app/client/unknown_7e7e00.h:30` | agree qwen+sonnet; was Unknown_7E8030: neutral |
 | 3 | `checked` | `app/client/unknown_7e7e00.h:30` | agree: parameter of Set_Checked |
 | 3 | `Update_Texture` | `app/client/unknown_7e7e00.h:31` | agree qwen+sonnet; was Unknown_7E8050 |
@@ -32871,10 +32861,13 @@ The thunk order: retail's decorated name hashes into its slot of LINK's thunk ta
 | thunk A | 393 |
 | thunk B | 4 |
 | thunk C | 29 |
-| thunk confirmed | 1534 |
-| thunk probable | 403 |
+| thunk confirmed | 1545 |
+| thunk confirmed agree qwen+sonnet | 1 |
+| thunk confirmed builder | 3 |
+| thunk probable | 412 |
 | thunk probable (ClientClass 0x728300 hits too) | 1 |
 | thunk probable (slot 0x40EE67, bucket 8133, 5 candidates tried) | 1 |
+| thunk probable agree qwen+sonnet | 9 |
 
 | Thunk order | Name | Where |
 |---|---|---|
@@ -32945,6 +32938,14 @@ The thunk order: retail's decorated name hashes into its slot of LINK's thunk ta
 | C | `VaultInterface` | `app/client/ui_vault.h:19` |
 | C | `VaultInterface` | `app/client/ui_vault.h:24` |
 | C | `VaultInterface::~VaultInterface` | `app/client/ui_vault.cpp:80` |
+| confirmed agree qwen+sonnet | `end` | `app/client/ui_group.h:106` |
+| confirmed builder | `ItemExaminationInterface` | `app/client/ui_item_examination.h:28` |
+| confirmed builder | `LineDisplayInterface` | `app/client/ui_line_display.h:79` |
+| confirmed builder | `PingInterface` | `app/client/ui_ping.h:22` |
+| probable | `AAE` | `app/client/starmap_pip.h:103` |
+| probable | `AAEHH` | `app/client/ui_group.h:107` |
+| probable | `AAE_NXZ` | `app/client/ui_group.h:112` |
+| probable | `AAE_NXZ` | `app/client/ui_group.h:113` |
 | probable | `Accept_Connections` | `app/common/connect.h:184` |
 | probable | `Activate` | `app/client/pdaint.h:53` |
 | probable | `Activate` | `app/client/sclient.h:454` |
@@ -33012,7 +33013,6 @@ The thunk order: retail's decorated name hashes into its slot of LINK's thunk ta
 | probable | `ChatHistoryManager` | `app/client/unknown_67d430.h:28` |
 | probable | `ChatHistoryManager` | `app/client/unknown_67d430.h:29` |
 | probable | `CheckGadgetClass` | `app/client/unknown_7e7e00.h:23` |
-| probable | `CheckGadgetClass` | `app/client/unknown_7e7e00.h:28` |
 | probable | `Check_Mailslot` | `app/shared/spln_db.h:148` |
 | probable | `Clear_Paths` | `app/client/starmap_pip.h:104` |
 | probable | `Clear_Projectors` | `app/shared/land.h:176` |
@@ -33052,12 +33052,12 @@ The thunk order: retail's decorated name hashes into its slot of LINK's thunk ta
 | probable | `Fill_Year_Combo` | `app/client/ui_registration.h:205` |
 | probable | `Flash_Max_Arrow` | `app/client/gd_slider.h:43` |
 | probable | `Flash_Min_Arrow` | `app/client/gd_slider.h:42` |
+| probable | `FormationNode` | `app/client/extrap.h:288` |
 | probable | `GadgetSliderEvent` | `app/client/gd_slider.cpp:211` |
 | probable | `GadgetSliderEvent` | `app/client/gd_slider.cpp:212` |
 | probable | `GadgetSliderEvent::GadgetSliderEvent` | `app/client/gd_slider.cpp:609` |
 | probable | `GalaxyMapGadgetClass` | `app/client/gd_galaxy_map.h:24` |
 | probable | `GalaxyMapGadgetClass` | `app/client/gd_galaxy_map.h:27` |
-| probable | `GalaxyMapGadgetClass` | `app/client/gd_galaxy_map.h:28` |
 | probable | `GalaxyMapGadgetClass::GalaxyMapGadgetClass` | `app/client/gd_galaxy_map.cpp:57` |
 | probable | `GameActionValidity` | `app/common/game_action_validity.h:16` |
 | probable | `GameActionValidity` | `app/common/game_action_validity.h:21` |
@@ -33094,7 +33094,6 @@ The thunk order: retail's decorated name hashes into its slot of LINK's thunk ta
 | probable | `Get_Link` | `app/shared/rs_track.h:43` |
 | probable | `Get_Main_Sort_Level` | `app/client/ui_group.h:109` |
 | probable | `Get_Mapper` | `app/shared/rs_track.h:158` |
-| probable | `Get_Member_Slot` | `app/client/ui_group.h:107` |
 | probable | `Get_Message` | `app/shared/rs_track.h:44` |
 | probable | `Get_Milliseconds` | `app/shared/auxdata/unknown_root_time.h:9` |
 | probable | `Get_Next` | `app/shared/rs_track.h:42` |
@@ -33142,13 +33141,10 @@ The thunk order: retail's decorated name hashes into its slot of LINK's thunk ta
 | probable | `Is_Error` | `app/shared/expr/expr_lexer_impl.h:32` |
 | probable | `Is_Error` | `app/shared/expr/expr_math_lexer.h:42` |
 | probable | `Is_Focused_Task` | `app/kernel/kernel.h:105` |
-| probable | `Is_Formation_Available` | `app/client/ui_group.h:112` |
 | probable | `Is_Group_Leader` | `app/client/sclient.h:935` |
 | probable | `Is_Group_Leader` | `app/client/ui_group.h:118` |
-| probable | `Is_Group_Member` | `app/client/starmap_pip.h:103` |
 | probable | `Is_Guilded` | `app/client/client.h:147` |
 | probable | `Is_Harvestable` | `app/client/co.h:238` |
-| probable | `Is_In_Formation` | `app/client/ui_group.h:113` |
 | probable | `Is_In_Group` | `app/client/sclient.h:934` |
 | probable | `Is_In_PVP` | `app/client/co.h:205` |
 | probable | `Is_Incapacitated` | `app/client/sclient.h:974` |
@@ -33160,6 +33156,8 @@ The thunk order: retail's decorated name hashes into its slot of LINK's thunk ta
 | probable | `ItemTimerGauge` | `app/client/item_timer_gauge.h:26` |
 | probable | `ItemTimerGauge::~ItemTimerGauge` | `app/client/item_timer_gauge.cpp:82` |
 | probable | `Load_Default_Palette` | `app/client/deffont.h:29` |
+| probable | `MenuInterfaceClass` | `app/client/unknown_5b7ab0.h:19` |
+| probable | `MenuInterfaceClass::MenuInterfaceClass` | `app/client/unknown_5b7ab0.cpp:10` |
 | probable | `NULL` | `app/shared/enbassetmgr.h:36` |
 | probable | `Notify_Observers` | `app/shared/observer.h:28` |
 | probable | `On_Change` | `app/shared/auxdata/delta.h:96` |
@@ -33172,7 +33170,6 @@ The thunk order: retail's decorated name hashes into its slot of LINK's thunk ta
 | probable | `OrbitalManagerClass` | `app/shared/orbitalmanager.h:26` |
 | probable | `OrbitalManagerClass` | `app/shared/orbitalmanager.h:30` |
 | probable | `PIPSceneGadget` | `app/client/gd_pip_scene.h:27` |
-| probable | `PIPSceneGadget` | `app/client/gd_pip_scene.h:31` |
 | probable | `Page_Down` | `app/client/ui_chat_window.h:66` |
 | probable | `Page_Up` | `app/client/ui_chat_window.h:65` |
 | probable | `Peek_Client` | `app/client/co_data.h:41` |
@@ -33238,8 +33235,6 @@ The thunk order: retail's decorated name hashes into its slot of LINK's thunk ta
 | probable | `Restore_Shortcuts` | `app/client/ui_scut_gadgets.h:51` |
 | probable | `Reverse_Tick` | `app/client/extrap.h:98` |
 | probable | `SafePtrBase` | `app/shared/safe_ptr.h:15` |
-| probable | `SafePtrBase` | `app/shared/safe_ptr.h:18` |
-| probable | `SafePtrBase` | `app/shared/safe_ptr.h:19` |
 | probable | `SafePtrBase::SafePtrBase` | `app/shared/safe_ptr.cpp:15` |
 | probable | `SafePtrBase::~SafePtrBase` | `app/shared/safe_ptr.cpp:20` |
 | probable | `Scroll_Down` | `app/client/ui_chat_window.h:64` |
@@ -33340,13 +33335,33 @@ The thunk order: retail's decorated name hashes into its slot of LINK's thunk ta
 | probable | `Wrap_Text` | `app/client/textgadg.h:88` |
 | probable | `Zoom` | `app/client/galaxy_map_focal_point.h:37` |
 | probable | `bytes` | `app/packets/pkflag.h:29` |
+| probable | `client` | `app/client/postate.h:163` |
+| probable | `client` | `app/client/postate.h:191` |
 | probable | `in` | `app/audio/musicmanager.h:35` |
+| probable | `manager` | `app/client/dynamic_window_toggle.h:50` |
 | probable | `module` | `app/client/camctrl_emote.h:19` |
+| probable | `packet` | `app/client/postate.h:163` |
+| probable | `packet` | `app/client/postate.h:191` |
+| probable | `public:` | `app/shared/safe_ptr.h:18` |
+| probable | `public:` | `app/shared/safe_ptr.h:19` |
 | probable | `released` | `app/audio/musiclist.h:29` |
 | probable | `s` | `app/kernel/kernel.h:107` |
+| probable | `size` | `app/client/dynamic_window_toggle.h:51` |
 | probable | `update` | `app/client/camctrl_tractor.h:20` |
 | probable | `x492200` | `app/shared/proj_man.h:133` |
 | probable | `x4D5F10` | `app/shared/attrib_dir.h:287` |
+| probable | `x668EC0` | `app/client/gd_galaxy_map.h:28` |
+| probable | `x66ADA0` | `app/client/gd_pip_scene.h:31` |
 | probable | `x6E0AC0` | `app/client/linebox.h:45` |
+| probable | `x7E7EF0` | `app/client/unknown_7e7e00.h:28` |
 | probable (ClientClass 0x728300 hits too) | `Is_Guilded` | `app/client/co.h:182` |
 | probable (slot 0x40EE67, bucket 8133, 5 candidates tried) | `Switch_Font` | `app/client/fontsys.h:97` |
+| probable agree qwen+sonnet | `AdditionalIterations` | `app/client/ui_refinery.h:35` |
+| probable agree qwen+sonnet | `CheckGadgetClass` | `app/client/unknown_7e7e00.h:26` |
+| probable agree qwen+sonnet | `buttons` | `app/client/ui_trade.h:42` |
+| probable agree qwen+sonnet | `container` | `app/client/skill_render.h:45` |
+| probable agree qwen+sonnet | `emptied` | `app/client/ui_guild.h:37` |
+| probable agree qwen+sonnet | `left` | `app/client/ui_radio_main.h:27` |
+| probable agree qwen+sonnet | `line` | `app/client/ui_attrb.h:35` |
+| probable agree qwen+sonnet | `state` | `app/client/ui_radio_list.h:36` |
+| probable agree qwen+sonnet | `twice` | `app/client/ui_manu.h:102` |
