@@ -77,7 +77,7 @@ class DeltaItem : public DeltaInterfaceClass  // NAME 5 thunk A: binary.md 5.11
 {
 public:
 	DeltaItem(const char *name);														// 0x4A4D40  // NAME 2 builder [name 2]
-	virtual void Unknown_00(KVEncoderClass *visitor);					// +0x00 0x4A4E10
+	virtual void Add_Pairs(KVEncoderClass *visitor);					// +0x00 0x4A4E10  // NAME 5 thunk probable [visitor 2]; was Unknown_00: FS 2026-12-04, slot +0x00 of the DeltaItem hierarchy, 4 of 6 classes land, chance 6.9e-4
 	virtual ~DeltaItem() {}															// +0x04 0x4A5150  // NAME 2 builder
 	virtual void Accept(DeltaVisitorClass &visitor);								// +0x08 0x4A4FE0  // NAME 2: describes what it does
 	virtual bool Unknown_0C(LinearBuffer &buf);							// +0x0C 0x4A4EC0, On_Write then Write
@@ -121,7 +121,7 @@ public:
 		Unknown04 = UnknownGlobal;
 	}
 	static int UnknownGlobal;	// the per-class global at +0x04 (0xBE3A74)
-	virtual void Unknown_00(KVEncoderClass *visitor);					// +0x00 0x4A55D0
+	virtual void Add_Pairs(KVEncoderClass *visitor);					// +0x00 0x4A55D0  // NAME 5 thunk probable [visitor 2]; was Unknown_00: FS 2026-12-04, slot +0x00 of the DeltaItem hierarchy, 4 of 6 classes land, chance 6.9e-4
 	virtual ~DeltaContainer();													// +0x04 0x4A5070
 	virtual void Accept(DeltaVisitorClass &visitor);								// +0x08 0x4A5650
 	virtual bool Unknown_0C(LinearBuffer &buf);							// +0x0C 0x4A5270

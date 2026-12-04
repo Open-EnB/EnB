@@ -157,7 +157,7 @@ public:
 	DeltaString *Owner;		// +0x04  // NAME 3 agree qwen+sonnet: describes what it does
 };
 
-void DeltaString::Unknown_00(KVEncoderClass *visitor)
+void DeltaString::Add_Pairs(KVEncoderClass *visitor)  // NAME 5 thunk probable [visitor 2]; was Unknown_00: FS 2026-12-04, slot +0x00 of the DeltaItem hierarchy, 4 of 6 classes land, chance 6.9e-4
 {
 	visitor->Add_String(EncoderMask, Name.Get_String(), new DeltaStringValueClass(this));
 }

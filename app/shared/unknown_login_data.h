@@ -70,7 +70,7 @@ public:
 	virtual bool Write(LinearBuffer *buffer);		// +0x00 0x8C0770 (vtable 0xB0C560)
 	virtual bool Read(LinearBuffer *buffer);		// +0x04 0x8C0940
 	virtual int Get_Encoded_Size();								// +0x08 0x8C0AC0	// NAME 5 thunk probable; was Get_Size: override of the slot the rows name (0x411CCA)
-	virtual void Unknown_00(KVEncoderClass *visitor);			// second table +0x00 0x8C0AE0 (0xB0C55C)
+	virtual void Add_Pairs(KVEncoderClass *visitor);			// second table +0x00 0x8C0AE0 (0xB0C55C)  // NAME 5 thunk probable [visitor 2]; was Unknown_00: FS 2026-12-04, slot +0x00 of the DeltaItem hierarchy, 4 of 6 classes land, chance 6.9e-4
 
 	int Slot;											// +0x08 NAME 2: its key 'slot'
 	int Sector;											// +0x0C NAME 2: its key 'sector'

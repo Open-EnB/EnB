@@ -31,7 +31,7 @@ public:
 	// guard-less initialiser of the types reached while parsing, workflow.md 3.4); float's is inlined in 0x4A6110
 	DeltaTemplate(const char *name, const T &value = T()) : DeltaItem(name), Value(value) { Unknown04 = UnknownGlobal; }
 
-	virtual void Unknown_00(KVEncoderClass *visitor);					// +0x00 (float: 0x4A6C90)
+	virtual void Add_Pairs(KVEncoderClass *visitor);					// +0x00 (float: 0x4A6C90)  // NAME 5 thunk probable [visitor 2]; was Unknown_00: FS 2026-12-04, slot +0x00 of the DeltaItem hierarchy, 4 of 6 classes land, chance 6.9e-4
 	virtual bool Read(LinearBuffer &buf, const DurationClass &base);	// +0x2C (float: 0x4A6DF0)
 	virtual bool Write(LinearBuffer &buf);				// +0x30 (float: 0x4A6E60)
 
@@ -58,7 +58,7 @@ template<> class DeltaTemplate<DurationClass> : public DeltaItem  // NAME 5 thun
 public:
 	DeltaTemplate(const char *name, const DurationClass &value = DurationClass());	// 0x4A8150
 
-	virtual void Unknown_00(KVEncoderClass *visitor);					// +0x00
+	virtual void Add_Pairs(KVEncoderClass *visitor);					// +0x00  // NAME 5 thunk probable [visitor 2]; was Unknown_00: FS 2026-12-04, slot +0x00 of the DeltaItem hierarchy, 4 of 6 classes land, chance 6.9e-4
 	virtual bool Read(LinearBuffer &buf, const DurationClass &base);	// +0x2C 0x4A81D0
 	virtual bool Write(LinearBuffer &buf);				// +0x30 0x4A8270
 
@@ -126,7 +126,7 @@ public:
 	DeltaTemplate<T> *Owner;		// +0x04  // NAME 3 agree qwen+sonnet: describes what it does
 };
 
-template<class T> void DeltaTemplate<T>::Unknown_00(KVEncoderClass *visitor)  // NAME 1 neutral: the key / value encoder's visit, slot +0x00
+template<class T> void DeltaTemplate<T>::Add_Pairs(KVEncoderClass *visitor)  // NAME 5 thunk probable [visitor 2]; was Unknown_00: FS 2026-12-04, slot +0x00 of the DeltaItem hierarchy, 4 of 6 classes land, chance 6.9e-4
 {
 	visitor->Add_Accessor(EncoderMask, Name.Get_String(), new DeltaValueAccessorClass<T>(this));
 }

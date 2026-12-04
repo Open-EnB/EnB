@@ -123,7 +123,7 @@ int CharacterInfoClass::Get_Encoded_Size()
 }
 
 // 0x8C0AE0
-void CharacterInfoClass::Unknown_00(KVEncoderClass *object)	// NAME 1 neutral [object 2]
+void CharacterInfoClass::Add_Pairs(KVEncoderClass *object)	// NAME 5 thunk probable [object 2]; was Unknown_00: FS 2026-12-04, slot +0x00 of the DeltaItem hierarchy, 4 of 6 classes land, chance 6.9e-4
 {
 	KVEncoderClass *visitor = object;
 

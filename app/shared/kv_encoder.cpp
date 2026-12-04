@@ -54,7 +54,7 @@ void KVEncoderClass::Add_Child(int mask, const char *name, DeltaInterfaceClass *
 		Push_Prefix(name);
 		Push_Flags();
 		Set_Flags(Get_Flags() & mask);
-		child->Unknown_00(this);
+		child->Add_Pairs(this);
 		Pop_Flags();
 		Pop_Prefix();
 	}

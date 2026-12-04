@@ -37,7 +37,7 @@ void DeltaItem::Unknown_20()  // NAME 1 neutral: Clear_Changed hits this slot bu
 	}
 }
 
-void DeltaItem::Unknown_00(KVEncoderClass *)  // NAME 1 neutral
+void DeltaItem::Add_Pairs(KVEncoderClass *)  // NAME 5 thunk probable; was Unknown_00: FS 2026-12-04, slot +0x00 of the DeltaItem hierarchy, 4 of 6 classes land, chance 6.9e-4
 {
 }
 
@@ -230,7 +230,7 @@ DeltaLookup *DeltaContainer::Get_Lookup()
 }
 
 
-void DeltaContainer::Unknown_00(KVEncoderClass *visitor)
+void DeltaContainer::Add_Pairs(KVEncoderClass *visitor)  // NAME 5 thunk probable [visitor 2]; was Unknown_00: FS 2026-12-04, slot +0x00 of the DeltaItem hierarchy, 4 of 6 classes land, chance 6.9e-4
 {
 	int count = Items.size();	// NAME 2 builder
 	for (int i = 0; i < count; i++) {

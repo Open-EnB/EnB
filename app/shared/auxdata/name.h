@@ -38,7 +38,7 @@ public:
 	PermString Get_Rest() const;											// 0x4ADBB0 (after the first dot, or "")  // NAME 2: describes what it does
 	PermString Get_First() const;											// 0x4ADB80  // NAME 2: describes what it does
 
-	// DeltaContainer::Unknown_00 (0x4A55D0) passes the whole name on as a string.
+	// DeltaContainer::Add_Pairs (0x4A55D0) passes the whole name on as a string.
 	const char *Get_String() const { return Name.Get_String(); }  // NAME 2: describes what it does
 	bool Is_Wildcard() const { return HasWildcard; }				// (DeltaLookup's asserts)  // NAME 5 assert: lookup.cpp's `!name.Is_Wildcard()` (0xB73548)
 

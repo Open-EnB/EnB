@@ -43,9 +43,9 @@
  },
  {
   "address": "0x7054C0",
-  "symbol": "?Unknown_00@?$DeltaTemplate@UProjectedDecalClass@@@@UAEXPAVKVEncoderClass@@@Z",
-  "evidence": "the generated value type renamed after its KVPair's Get_Type_Name string (tools/re/auxroots.py CLIENT_TYPES, AR2 2026-10-31)",
-  "replaces": "?Unknown_00@?$DeltaTemplate@UProjectedDecalClass@@@@UAEXPAVDeltaChildVisitorClass@@@Z"
+  "symbol": "?Add_Pairs@?$DeltaTemplate@UProjectedDecalClass@@@@UAEXPAVKVEncoderClass@@@Z",
+  "evidence": "thunk order (FS, run 2026-12-04): the DeltaItem hierarchy's slot +0x00 is Add_Pairs; 4 of 6 classes (DeltaItem, DeltaContainer, DeltaInterpolator, DeltaString, ShipCustPartClass, ShipCustSettingsClass) land in their slots' near parts, chance 6.9e-4 (probable)",
+  "replaces": "?Unknown_00@?$DeltaTemplate@UProjectedDecalClass@@@@UAEXPAVKVEncoderClass@@@Z"
  },
  {
   "address": "0x705640",
@@ -706,9 +706,9 @@
  },
  {
   "address": "0x757990",
-  "symbol": "?Unknown_00@?$DeltaTemplate@USkillLevelAvailabilityStruct@@@@UAEXPAVKVEncoderClass@@@Z",
-  "evidence": "the generated value type renamed after its KVPair's Get_Type_Name string 'SkillLevelAvailabilityStruct' (0x759CE0; tools/re/auxroots.py CLIENT_TYPES, AUXR 2026-11-04)",
-  "replaces": "?Unknown_00@?$DeltaTemplate@USkillLevelAvailabilityStruct@@@@UAEXPAVDeltaChildVisitorClass@@@Z"
+  "symbol": "?Add_Pairs@?$DeltaTemplate@USkillLevelAvailabilityStruct@@@@UAEXPAVKVEncoderClass@@@Z",
+  "evidence": "thunk order (FS, run 2026-12-04): the DeltaItem hierarchy's slot +0x00 is Add_Pairs; 4 of 6 classes (DeltaItem, DeltaContainer, DeltaInterpolator, DeltaString, ShipCustPartClass, ShipCustSettingsClass) land in their slots' near parts, chance 6.9e-4 (probable)",
+  "replaces": "?Unknown_00@?$DeltaTemplate@USkillLevelAvailabilityStruct@@@@UAEXPAVKVEncoderClass@@@Z"
  },
  {
   "address": "0x757B00",
@@ -907,27 +907,27 @@
  },
  {
   "address": "0x4A4E10",
-  "symbol": "?Unknown_00@DeltaItem@@UAEXPAVKVEncoderClass@@@Z",
-  "evidence": "DeltaChildVisitorClass renamed KVEncoderClass (D206)",
-  "replaces": "?Unknown_00@DeltaItem@@UAEXPAVDeltaChildVisitorClass@@@Z"
+  "symbol": "?Add_Pairs@DeltaItem@@UAEXPAVKVEncoderClass@@@Z",
+  "evidence": "thunk order (FS, run 2026-12-04): the DeltaItem hierarchy's slot +0x00 is Add_Pairs; 4 of 6 classes (DeltaItem, DeltaContainer, DeltaInterpolator, DeltaString, ShipCustPartClass, ShipCustSettingsClass) land in their slots' near parts, chance 6.9e-4 (probable)",
+  "replaces": "?Unknown_00@DeltaItem@@UAEXPAVKVEncoderClass@@@Z"
  },
  {
   "address": "0x4A55D0",
-  "symbol": "?Unknown_00@DeltaContainer@@UAEXPAVKVEncoderClass@@@Z",
-  "evidence": "DeltaChildVisitorClass renamed KVEncoderClass (D206)",
-  "replaces": "?Unknown_00@DeltaContainer@@UAEXPAVDeltaChildVisitorClass@@@Z"
+  "symbol": "?Add_Pairs@DeltaContainer@@UAEXPAVKVEncoderClass@@@Z",
+  "evidence": "thunk order (FS, run 2026-12-04): the DeltaItem hierarchy's slot +0x00 is Add_Pairs; 4 of 6 classes (DeltaItem, DeltaContainer, DeltaInterpolator, DeltaString, ShipCustPartClass, ShipCustSettingsClass) land in their slots' near parts, chance 6.9e-4 (probable)",
+  "replaces": "?Unknown_00@DeltaContainer@@UAEXPAVKVEncoderClass@@@Z"
  },
  {
   "address": "0x4A6930",
-  "symbol": "?Unknown_00@DeltaInterpolator@@UAEXPAVKVEncoderClass@@@Z",
-  "evidence": "DeltaChildVisitorClass renamed KVEncoderClass (D206)",
-  "replaces": "?Unknown_00@DeltaInterpolator@@UAEXPAVDeltaChildVisitorClass@@@Z"
+  "symbol": "?Add_Pairs@DeltaInterpolator@@UAEXPAVKVEncoderClass@@@Z",
+  "evidence": "thunk order (FS, run 2026-12-04): the DeltaItem hierarchy's slot +0x00 is Add_Pairs; 4 of 6 classes (DeltaItem, DeltaContainer, DeltaInterpolator, DeltaString, ShipCustPartClass, ShipCustSettingsClass) land in their slots' near parts, chance 6.9e-4 (probable)",
+  "replaces": "?Unknown_00@DeltaInterpolator@@UAEXPAVKVEncoderClass@@@Z"
  },
  {
   "address": "0x4A6C90",
-  "symbol": "?Unknown_00@?$DeltaTemplate@M@@UAEXPAVKVEncoderClass@@@Z",
-  "evidence": "DeltaChildVisitorClass renamed KVEncoderClass (D206)",
-  "replaces": "?Unknown_00@?$DeltaTemplate@M@@UAEXPAVDeltaChildVisitorClass@@@Z"
+  "symbol": "?Add_Pairs@?$DeltaTemplate@M@@UAEXPAVKVEncoderClass@@@Z",
+  "evidence": "thunk order (FS, run 2026-12-04): the DeltaItem hierarchy's slot +0x00 is Add_Pairs; 4 of 6 classes (DeltaItem, DeltaContainer, DeltaInterpolator, DeltaString, ShipCustPartClass, ShipCustSettingsClass) land in their slots' near parts, chance 6.9e-4 (probable)",
+  "replaces": "?Unknown_00@?$DeltaTemplate@M@@UAEXPAVKVEncoderClass@@@Z"
  },
  {
   "address": "0x4A71E0",
@@ -937,15 +937,15 @@
  },
  {
   "address": "0x4A7E60",
-  "symbol": "?Unknown_00@DeltaString@@UAEXPAVKVEncoderClass@@@Z",
-  "evidence": "DeltaChildVisitorClass renamed KVEncoderClass (D206)",
-  "replaces": "?Unknown_00@DeltaString@@UAEXPAVDeltaChildVisitorClass@@@Z"
+  "symbol": "?Add_Pairs@DeltaString@@UAEXPAVKVEncoderClass@@@Z",
+  "evidence": "thunk order (FS, run 2026-12-04): the DeltaItem hierarchy's slot +0x00 is Add_Pairs; 4 of 6 classes (DeltaItem, DeltaContainer, DeltaInterpolator, DeltaString, ShipCustPartClass, ShipCustSettingsClass) land in their slots' near parts, chance 6.9e-4 (probable)",
+  "replaces": "?Unknown_00@DeltaString@@UAEXPAVKVEncoderClass@@@Z"
  },
  {
   "address": "0x4A8330",
-  "symbol": "?Unknown_00@?$DeltaTemplate@VDurationClass@@@@UAEXPAVKVEncoderClass@@@Z",
-  "evidence": "DeltaChildVisitorClass renamed KVEncoderClass (D206)",
-  "replaces": "?Unknown_00@?$DeltaTemplate@VDurationClass@@@@UAEXPAVDeltaChildVisitorClass@@@Z"
+  "symbol": "?Add_Pairs@?$DeltaTemplate@VDurationClass@@@@UAEXPAVKVEncoderClass@@@Z",
+  "evidence": "thunk order (FS, run 2026-12-04): the DeltaItem hierarchy's slot +0x00 is Add_Pairs; 4 of 6 classes (DeltaItem, DeltaContainer, DeltaInterpolator, DeltaString, ShipCustPartClass, ShipCustSettingsClass) land in their slots' near parts, chance 6.9e-4 (probable)",
+  "replaces": "?Unknown_00@?$DeltaTemplate@VDurationClass@@@@UAEXPAVKVEncoderClass@@@Z"
  },
  {
   "address": "0x4B1790",
@@ -1033,147 +1033,147 @@
  },
  {
   "address": "0x4BFED0",
-  "symbol": "?Unknown_00@AvatarDescriptionClass@@UAEXPAVKVEncoderClass@@@Z",
-  "evidence": "DeltaChildVisitorClass renamed KVEncoderClass (D206)",
-  "replaces": "?Unknown_00@AvatarDescriptionClass@@UAEXPAVDeltaChildVisitorClass@@@Z"
+  "symbol": "?Add_Pairs@AvatarDescriptionClass@@UAEXPAVKVEncoderClass@@@Z",
+  "evidence": "thunk order (FS, run 2026-12-04): the DeltaItem hierarchy's slot +0x00 is Add_Pairs; 4 of 6 classes (DeltaItem, DeltaContainer, DeltaInterpolator, DeltaString, ShipCustPartClass, ShipCustSettingsClass) land in their slots' near parts, chance 6.9e-4 (probable)",
+  "replaces": "?Unknown_00@AvatarDescriptionClass@@UAEXPAVKVEncoderClass@@@Z"
  },
  {
   "address": "0x4F6750",
-  "symbol": "?Unknown_00@ShipCustomizationDesc@@UAEXPAVKVEncoderClass@@@Z",
-  "evidence": "DeltaChildVisitorClass renamed KVEncoderClass (D206)",
-  "replaces": "?Unknown_00@ShipCustomizationDesc@@UAEXPAVDeltaChildVisitorClass@@@Z"
+  "symbol": "?Add_Pairs@ShipCustomizationDesc@@UAEXPAVKVEncoderClass@@@Z",
+  "evidence": "thunk order (FS, run 2026-12-04): the DeltaItem hierarchy's slot +0x00 is Add_Pairs; 4 of 6 classes (DeltaItem, DeltaContainer, DeltaInterpolator, DeltaString, ShipCustPartClass, ShipCustSettingsClass) land in their slots' near parts, chance 6.9e-4 (probable)",
+  "replaces": "?Unknown_00@ShipCustomizationDesc@@UAEXPAVKVEncoderClass@@@Z"
  },
  {
   "address": "0x4F6890",
-  "symbol": "?Unknown_00@ShipCustPartClass@@UAEXPAVKVEncoderClass@@@Z",
-  "evidence": "DeltaChildVisitorClass renamed KVEncoderClass (D206)",
-  "replaces": "?Unknown_00@ShipCustPartClass@@UAEXPAVDeltaChildVisitorClass@@@Z"
+  "symbol": "?Add_Pairs@ShipCustPartClass@@UAEXPAVKVEncoderClass@@@Z",
+  "evidence": "thunk order (FS, run 2026-12-04): the DeltaItem hierarchy's slot +0x00 is Add_Pairs; 4 of 6 classes (DeltaItem, DeltaContainer, DeltaInterpolator, DeltaString, ShipCustPartClass, ShipCustSettingsClass) land in their slots' near parts, chance 6.9e-4 (probable)",
+  "replaces": "?Unknown_00@ShipCustPartClass@@UAEXPAVKVEncoderClass@@@Z"
  },
  {
   "address": "0x4F6900",
-  "symbol": "?Unknown_00@ShipCustSettingsClass@@UAEXPAVKVEncoderClass@@@Z",
-  "evidence": "DeltaChildVisitorClass renamed KVEncoderClass (D206)",
-  "replaces": "?Unknown_00@ShipCustSettingsClass@@UAEXPAVDeltaChildVisitorClass@@@Z"
+  "symbol": "?Add_Pairs@ShipCustSettingsClass@@UAEXPAVKVEncoderClass@@@Z",
+  "evidence": "thunk order (FS, run 2026-12-04): the DeltaItem hierarchy's slot +0x00 is Add_Pairs; 4 of 6 classes (DeltaItem, DeltaContainer, DeltaInterpolator, DeltaString, ShipCustPartClass, ShipCustSettingsClass) land in their slots' near parts, chance 6.9e-4 (probable)",
+  "replaces": "?Unknown_00@ShipCustSettingsClass@@UAEXPAVKVEncoderClass@@@Z"
  },
  {
   "address": "0x701290",
-  "symbol": "?Unknown_00@?$DeltaTemplate@H@@UAEXPAVKVEncoderClass@@@Z",
-  "evidence": "DeltaChildVisitorClass renamed KVEncoderClass (D206)",
-  "replaces": "?Unknown_00@?$DeltaTemplate@H@@UAEXPAVDeltaChildVisitorClass@@@Z"
+  "symbol": "?Add_Pairs@?$DeltaTemplate@H@@UAEXPAVKVEncoderClass@@@Z",
+  "evidence": "thunk order (FS, run 2026-12-04): the DeltaItem hierarchy's slot +0x00 is Add_Pairs; 4 of 6 classes (DeltaItem, DeltaContainer, DeltaInterpolator, DeltaString, ShipCustPartClass, ShipCustSettingsClass) land in their slots' near parts, chance 6.9e-4 (probable)",
+  "replaces": "?Unknown_00@?$DeltaTemplate@H@@UAEXPAVKVEncoderClass@@@Z"
  },
  {
   "address": "0x702A10",
-  "symbol": "?Unknown_00@?$DeltaTemplate@W4EffectGeneratorUsageBF@@@@UAEXPAVKVEncoderClass@@@Z",
-  "evidence": "DeltaChildVisitorClass renamed KVEncoderClass (D206)",
-  "replaces": "?Unknown_00@?$DeltaTemplate@W4EffectGeneratorUsageBF@@@@UAEXPAVDeltaChildVisitorClass@@@Z"
+  "symbol": "?Add_Pairs@?$DeltaTemplate@W4EffectGeneratorUsageBF@@@@UAEXPAVKVEncoderClass@@@Z",
+  "evidence": "thunk order (FS, run 2026-12-04): the DeltaItem hierarchy's slot +0x00 is Add_Pairs; 4 of 6 classes (DeltaItem, DeltaContainer, DeltaInterpolator, DeltaString, ShipCustPartClass, ShipCustSettingsClass) land in their slots' near parts, chance 6.9e-4 (probable)",
+  "replaces": "?Unknown_00@?$DeltaTemplate@W4EffectGeneratorUsageBF@@@@UAEXPAVKVEncoderClass@@@Z"
  },
  {
   "address": "0x702C30",
-  "symbol": "?Unknown_00@?$DeltaTemplate@W4TargetGeneratorSummaryBF@@@@UAEXPAVKVEncoderClass@@@Z",
-  "evidence": "DeltaChildVisitorClass renamed KVEncoderClass (D206)",
-  "replaces": "?Unknown_00@?$DeltaTemplate@W4TargetGeneratorSummaryBF@@@@UAEXPAVDeltaChildVisitorClass@@@Z"
+  "symbol": "?Add_Pairs@?$DeltaTemplate@W4TargetGeneratorSummaryBF@@@@UAEXPAVKVEncoderClass@@@Z",
+  "evidence": "thunk order (FS, run 2026-12-04): the DeltaItem hierarchy's slot +0x00 is Add_Pairs; 4 of 6 classes (DeltaItem, DeltaContainer, DeltaInterpolator, DeltaString, ShipCustPartClass, ShipCustSettingsClass) land in their slots' near parts, chance 6.9e-4 (probable)",
+  "replaces": "?Unknown_00@?$DeltaTemplate@W4TargetGeneratorSummaryBF@@@@UAEXPAVKVEncoderClass@@@Z"
  },
  {
   "address": "0x702E50",
-  "symbol": "?Unknown_00@?$DeltaTemplate@W4GameActionValidityBitFlag@@@@UAEXPAVKVEncoderClass@@@Z",
-  "evidence": "DeltaChildVisitorClass renamed KVEncoderClass (D206)",
-  "replaces": "?Unknown_00@?$DeltaTemplate@W4GameActionValidityBitFlag@@@@UAEXPAVDeltaChildVisitorClass@@@Z"
+  "symbol": "?Add_Pairs@?$DeltaTemplate@W4GameActionValidityBitFlag@@@@UAEXPAVKVEncoderClass@@@Z",
+  "evidence": "thunk order (FS, run 2026-12-04): the DeltaItem hierarchy's slot +0x00 is Add_Pairs; 4 of 6 classes (DeltaItem, DeltaContainer, DeltaInterpolator, DeltaString, ShipCustPartClass, ShipCustSettingsClass) land in their slots' near parts, chance 6.9e-4 (probable)",
+  "replaces": "?Unknown_00@?$DeltaTemplate@W4GameActionValidityBitFlag@@@@UAEXPAVKVEncoderClass@@@Z"
  },
  {
   "address": "0x703070",
-  "symbol": "?Unknown_00@?$DeltaTemplate@W4ItemStateEnum@@@@UAEXPAVKVEncoderClass@@@Z",
-  "evidence": "DeltaChildVisitorClass renamed KVEncoderClass (D206)",
-  "replaces": "?Unknown_00@?$DeltaTemplate@W4ItemStateEnum@@@@UAEXPAVDeltaChildVisitorClass@@@Z"
+  "symbol": "?Add_Pairs@?$DeltaTemplate@W4ItemStateEnum@@@@UAEXPAVKVEncoderClass@@@Z",
+  "evidence": "thunk order (FS, run 2026-12-04): the DeltaItem hierarchy's slot +0x00 is Add_Pairs; 4 of 6 classes (DeltaItem, DeltaContainer, DeltaInterpolator, DeltaString, ShipCustPartClass, ShipCustSettingsClass) land in their slots' near parts, chance 6.9e-4 (probable)",
+  "replaces": "?Unknown_00@?$DeltaTemplate@W4ItemStateEnum@@@@UAEXPAVKVEncoderClass@@@Z"
  },
  {
   "address": "0x703330",
-  "symbol": "?Unknown_00@?$DeltaTemplate@_N@@UAEXPAVKVEncoderClass@@@Z",
-  "evidence": "DeltaChildVisitorClass renamed KVEncoderClass (D206)",
-  "replaces": "?Unknown_00@?$DeltaTemplate@_N@@UAEXPAVDeltaChildVisitorClass@@@Z"
+  "symbol": "?Add_Pairs@?$DeltaTemplate@_N@@UAEXPAVKVEncoderClass@@@Z",
+  "evidence": "thunk order (FS, run 2026-12-04): the DeltaItem hierarchy's slot +0x00 is Add_Pairs; 4 of 6 classes (DeltaItem, DeltaContainer, DeltaInterpolator, DeltaString, ShipCustPartClass, ShipCustSettingsClass) land in their slots' near parts, chance 6.9e-4 (probable)",
+  "replaces": "?Unknown_00@?$DeltaTemplate@_N@@UAEXPAVKVEncoderClass@@@Z"
  },
  {
   "address": "0x703B30",
-  "symbol": "?Unknown_00@?$DeltaTemplate@W4GuildRankType@@@@UAEXPAVKVEncoderClass@@@Z",
-  "evidence": "DeltaChildVisitorClass renamed KVEncoderClass (D206)",
-  "replaces": "?Unknown_00@?$DeltaTemplate@W4GuildRankType@@@@UAEXPAVDeltaChildVisitorClass@@@Z"
+  "symbol": "?Add_Pairs@?$DeltaTemplate@W4GuildRankType@@@@UAEXPAVKVEncoderClass@@@Z",
+  "evidence": "thunk order (FS, run 2026-12-04): the DeltaItem hierarchy's slot +0x00 is Add_Pairs; 4 of 6 classes (DeltaItem, DeltaContainer, DeltaInterpolator, DeltaString, ShipCustPartClass, ShipCustSettingsClass) land in their slots' near parts, chance 6.9e-4 (probable)",
+  "replaces": "?Unknown_00@?$DeltaTemplate@W4GuildRankType@@@@UAEXPAVKVEncoderClass@@@Z"
  },
  {
   "address": "0x703F90",
-  "symbol": "?Unknown_00@?$DeltaTemplate@W4InterruptStateType@@@@UAEXPAVKVEncoderClass@@@Z",
-  "evidence": "DeltaChildVisitorClass renamed KVEncoderClass (D206)",
-  "replaces": "?Unknown_00@?$DeltaTemplate@W4InterruptStateType@@@@UAEXPAVDeltaChildVisitorClass@@@Z"
+  "symbol": "?Add_Pairs@?$DeltaTemplate@W4InterruptStateType@@@@UAEXPAVKVEncoderClass@@@Z",
+  "evidence": "thunk order (FS, run 2026-12-04): the DeltaItem hierarchy's slot +0x00 is Add_Pairs; 4 of 6 classes (DeltaItem, DeltaContainer, DeltaInterpolator, DeltaString, ShipCustPartClass, ShipCustSettingsClass) land in their slots' near parts, chance 6.9e-4 (probable)",
+  "replaces": "?Unknown_00@?$DeltaTemplate@W4InterruptStateType@@@@UAEXPAVKVEncoderClass@@@Z"
  },
  {
   "address": "0x7041B0",
-  "symbol": "?Unknown_00@?$DeltaTemplate@W4WW3DLightAttenuationType@@@@UAEXPAVKVEncoderClass@@@Z",
-  "evidence": "DeltaChildVisitorClass renamed KVEncoderClass (D206)",
-  "replaces": "?Unknown_00@?$DeltaTemplate@W4WW3DLightAttenuationType@@@@UAEXPAVDeltaChildVisitorClass@@@Z"
+  "symbol": "?Add_Pairs@?$DeltaTemplate@W4WW3DLightAttenuationType@@@@UAEXPAVKVEncoderClass@@@Z",
+  "evidence": "thunk order (FS, run 2026-12-04): the DeltaItem hierarchy's slot +0x00 is Add_Pairs; 4 of 6 classes (DeltaItem, DeltaContainer, DeltaInterpolator, DeltaString, ShipCustPartClass, ShipCustSettingsClass) land in their slots' near parts, chance 6.9e-4 (probable)",
+  "replaces": "?Unknown_00@?$DeltaTemplate@W4WW3DLightAttenuationType@@@@UAEXPAVKVEncoderClass@@@Z"
  },
  {
   "address": "0x7043D0",
-  "symbol": "?Unknown_00@?$DeltaTemplate@W4UnknownB0122CEnum@@@@UAEXPAVKVEncoderClass@@@Z",
-  "evidence": "DeltaChildVisitorClass renamed KVEncoderClass (D206)",
-  "replaces": "?Unknown_00@?$DeltaTemplate@W4UnknownB0122CEnum@@@@UAEXPAVDeltaChildVisitorClass@@@Z"
+  "symbol": "?Add_Pairs@?$DeltaTemplate@W4UnknownB0122CEnum@@@@UAEXPAVKVEncoderClass@@@Z",
+  "evidence": "thunk order (FS, run 2026-12-04): the DeltaItem hierarchy's slot +0x00 is Add_Pairs; 4 of 6 classes (DeltaItem, DeltaContainer, DeltaInterpolator, DeltaString, ShipCustPartClass, ShipCustSettingsClass) land in their slots' near parts, chance 6.9e-4 (probable)",
+  "replaces": "?Unknown_00@?$DeltaTemplate@W4UnknownB0122CEnum@@@@UAEXPAVKVEncoderClass@@@Z"
  },
  {
   "address": "0x704A90",
-  "symbol": "?Unknown_00@?$DeltaTemplate@W4UnknownB013ECEnum@@@@UAEXPAVKVEncoderClass@@@Z",
-  "evidence": "DeltaChildVisitorClass renamed KVEncoderClass (D206)",
-  "replaces": "?Unknown_00@?$DeltaTemplate@W4UnknownB013ECEnum@@@@UAEXPAVDeltaChildVisitorClass@@@Z"
+  "symbol": "?Add_Pairs@?$DeltaTemplate@W4UnknownB013ECEnum@@@@UAEXPAVKVEncoderClass@@@Z",
+  "evidence": "thunk order (FS, run 2026-12-04): the DeltaItem hierarchy's slot +0x00 is Add_Pairs; 4 of 6 classes (DeltaItem, DeltaContainer, DeltaInterpolator, DeltaString, ShipCustPartClass, ShipCustSettingsClass) land in their slots' near parts, chance 6.9e-4 (probable)",
+  "replaces": "?Unknown_00@?$DeltaTemplate@W4UnknownB013ECEnum@@@@UAEXPAVKVEncoderClass@@@Z"
  },
  {
   "address": "0x704CB0",
-  "symbol": "?Unknown_00@?$DeltaTemplate@W4UnknownB01394Enum@@@@UAEXPAVKVEncoderClass@@@Z",
-  "evidence": "DeltaChildVisitorClass renamed KVEncoderClass (D206)",
-  "replaces": "?Unknown_00@?$DeltaTemplate@W4UnknownB01394Enum@@@@UAEXPAVDeltaChildVisitorClass@@@Z"
+  "symbol": "?Add_Pairs@?$DeltaTemplate@W4UnknownB01394Enum@@@@UAEXPAVKVEncoderClass@@@Z",
+  "evidence": "thunk order (FS, run 2026-12-04): the DeltaItem hierarchy's slot +0x00 is Add_Pairs; 4 of 6 classes (DeltaItem, DeltaContainer, DeltaInterpolator, DeltaString, ShipCustPartClass, ShipCustSettingsClass) land in their slots' near parts, chance 6.9e-4 (probable)",
+  "replaces": "?Unknown_00@?$DeltaTemplate@W4UnknownB01394Enum@@@@UAEXPAVKVEncoderClass@@@Z"
  },
  {
   "address": "0x704ED0",
-  "symbol": "?Unknown_00@?$DeltaTemplate@W4UnknownB0133CEnum@@@@UAEXPAVKVEncoderClass@@@Z",
-  "evidence": "DeltaChildVisitorClass renamed KVEncoderClass (D206)",
-  "replaces": "?Unknown_00@?$DeltaTemplate@W4UnknownB0133CEnum@@@@UAEXPAVDeltaChildVisitorClass@@@Z"
+  "symbol": "?Add_Pairs@?$DeltaTemplate@W4UnknownB0133CEnum@@@@UAEXPAVKVEncoderClass@@@Z",
+  "evidence": "thunk order (FS, run 2026-12-04): the DeltaItem hierarchy's slot +0x00 is Add_Pairs; 4 of 6 classes (DeltaItem, DeltaContainer, DeltaInterpolator, DeltaString, ShipCustPartClass, ShipCustSettingsClass) land in their slots' near parts, chance 6.9e-4 (probable)",
+  "replaces": "?Unknown_00@?$DeltaTemplate@W4UnknownB0133CEnum@@@@UAEXPAVKVEncoderClass@@@Z"
  },
  {
   "address": "0x705230",
-  "symbol": "?Unknown_00@?$DeltaTemplate@I@@UAEXPAVKVEncoderClass@@@Z",
-  "evidence": "DeltaChildVisitorClass renamed KVEncoderClass (D206); the value type renamed with the client's shared KVAccessorClass tables: 0xAEC9C8 is stored by both ~KVPointerAccessorClass<ProfessionType> 0x4F76E0 and ~DeltaTemplateAccessorClass 0x7595F0, 0xAEC9DC by ~KVPointerAccessorClass<RaceType> 0x4F7730 and 0x7595D0, 0xAEB258's slot 0 is KVAccessorClass<unsigned int>'s ??_G 0x4A8600 and 0x706D80 stores it (KV, 2026-11-17)",
-  "replaces": "?Unknown_00@?$DeltaTemplate@W4UnknownB011D4Enum@@@@UAEXPAVKVEncoderClass@@@Z"
+  "symbol": "?Add_Pairs@?$DeltaTemplate@I@@UAEXPAVKVEncoderClass@@@Z",
+  "evidence": "thunk order (FS, run 2026-12-04): the DeltaItem hierarchy's slot +0x00 is Add_Pairs; 4 of 6 classes (DeltaItem, DeltaContainer, DeltaInterpolator, DeltaString, ShipCustPartClass, ShipCustSettingsClass) land in their slots' near parts, chance 6.9e-4 (probable)",
+  "replaces": "?Unknown_00@?$DeltaTemplate@I@@UAEXPAVKVEncoderClass@@@Z"
  },
  {
   "address": "0x706DF0",
-  "symbol": "?Unknown_00@?$DeltaTemplate@UInvSlotStruct@@@@UAEXPAVKVEncoderClass@@@Z",
-  "evidence": "leaf vtable 0xB016DC's value type is InvSlotStruct: its slot +0x00 0x706DF0 builds KVPairTemplateClass<InvSlotStruct> (0xB01E28, Get_Type_Name 0x709C80 'InvSlotStruct') with the accessor 0xB01E4C, whose Set 0x7080C0 compares ints (C5, AR run 2026-11-16)",
-  "replaces": "?Unknown_00@?$DeltaTemplate@UUnknownB016DCType@@@@UAEXPAVKVEncoderClass@@@Z"
+  "symbol": "?Add_Pairs@?$DeltaTemplate@UInvSlotStruct@@@@UAEXPAVKVEncoderClass@@@Z",
+  "evidence": "thunk order (FS, run 2026-12-04): the DeltaItem hierarchy's slot +0x00 is Add_Pairs; 4 of 6 classes (DeltaItem, DeltaContainer, DeltaInterpolator, DeltaString, ShipCustPartClass, ShipCustSettingsClass) land in their slots' near parts, chance 6.9e-4 (probable)",
+  "replaces": "?Unknown_00@?$DeltaTemplate@UInvSlotStruct@@@@UAEXPAVKVEncoderClass@@@Z"
  },
  {
   "address": "0x757770",
-  "symbol": "?Unknown_00@?$DeltaTemplate@W4HullPreviewStatusEnum@@@@UAEXPAVKVEncoderClass@@@Z",
-  "evidence": "DeltaChildVisitorClass renamed KVEncoderClass (D206)",
-  "replaces": "?Unknown_00@?$DeltaTemplate@W4HullPreviewStatusEnum@@@@UAEXPAVDeltaChildVisitorClass@@@Z"
+  "symbol": "?Add_Pairs@?$DeltaTemplate@W4HullPreviewStatusEnum@@@@UAEXPAVKVEncoderClass@@@Z",
+  "evidence": "thunk order (FS, run 2026-12-04): the DeltaItem hierarchy's slot +0x00 is Add_Pairs; 4 of 6 classes (DeltaItem, DeltaContainer, DeltaInterpolator, DeltaString, ShipCustPartClass, ShipCustSettingsClass) land in their slots' near parts, chance 6.9e-4 (probable)",
+  "replaces": "?Unknown_00@?$DeltaTemplate@W4HullPreviewStatusEnum@@@@UAEXPAVKVEncoderClass@@@Z"
  },
  {
   "address": "0x757BF0",
-  "symbol": "?Unknown_00@?$DeltaTemplate@W4RaceType@@@@UAEXPAVKVEncoderClass@@@Z",
-  "evidence": "DeltaChildVisitorClass renamed KVEncoderClass (D206); the value type renamed with the client's shared KVAccessorClass tables: 0xAEC9C8 is stored by both ~KVPointerAccessorClass<ProfessionType> 0x4F76E0 and ~DeltaTemplateAccessorClass 0x7595F0, 0xAEC9DC by ~KVPointerAccessorClass<RaceType> 0x4F7730 and 0x7595D0, 0xAEB258's slot 0 is KVAccessorClass<unsigned int>'s ??_G 0x4A8600 and 0x706D80 stores it (KV, 2026-11-17)",
-  "replaces": "?Unknown_00@?$DeltaTemplate@W4UnknownB035E0Enum@@@@UAEXPAVKVEncoderClass@@@Z"
+  "symbol": "?Add_Pairs@?$DeltaTemplate@W4RaceType@@@@UAEXPAVKVEncoderClass@@@Z",
+  "evidence": "thunk order (FS, run 2026-12-04): the DeltaItem hierarchy's slot +0x00 is Add_Pairs; 4 of 6 classes (DeltaItem, DeltaContainer, DeltaInterpolator, DeltaString, ShipCustPartClass, ShipCustSettingsClass) land in their slots' near parts, chance 6.9e-4 (probable)",
+  "replaces": "?Unknown_00@?$DeltaTemplate@W4RaceType@@@@UAEXPAVKVEncoderClass@@@Z"
  },
  {
   "address": "0x757E10",
-  "symbol": "?Unknown_00@?$DeltaTemplate@W4ProfessionType@@@@UAEXPAVKVEncoderClass@@@Z",
-  "evidence": "DeltaChildVisitorClass renamed KVEncoderClass (D206); the value type renamed with the client's shared KVAccessorClass tables: 0xAEC9C8 is stored by both ~KVPointerAccessorClass<ProfessionType> 0x4F76E0 and ~DeltaTemplateAccessorClass 0x7595F0, 0xAEC9DC by ~KVPointerAccessorClass<RaceType> 0x4F7730 and 0x7595D0, 0xAEB258's slot 0 is KVAccessorClass<unsigned int>'s ??_G 0x4A8600 and 0x706D80 stores it (KV, 2026-11-17)",
-  "replaces": "?Unknown_00@?$DeltaTemplate@W4UnknownB03588Enum@@@@UAEXPAVKVEncoderClass@@@Z"
+  "symbol": "?Add_Pairs@?$DeltaTemplate@W4ProfessionType@@@@UAEXPAVKVEncoderClass@@@Z",
+  "evidence": "thunk order (FS, run 2026-12-04): the DeltaItem hierarchy's slot +0x00 is Add_Pairs; 4 of 6 classes (DeltaItem, DeltaContainer, DeltaInterpolator, DeltaString, ShipCustPartClass, ShipCustSettingsClass) land in their slots' near parts, chance 6.9e-4 (probable)",
+  "replaces": "?Unknown_00@?$DeltaTemplate@W4ProfessionType@@@@UAEXPAVKVEncoderClass@@@Z"
  },
  {
   "address": "0x758610",
-  "symbol": "?Unknown_00@?$DeltaTemplate@W4FormationState@@@@UAEXPAVKVEncoderClass@@@Z",
-  "evidence": "DeltaChildVisitorClass renamed KVEncoderClass (D206); UnknownB03970Enum renamed FormationState (0xBA9734)",
-  "replaces": "?Unknown_00@?$DeltaTemplate@W4FormationState@@@@UAEXPAVDeltaChildVisitorClass@@@Z"
+  "symbol": "?Add_Pairs@?$DeltaTemplate@W4FormationState@@@@UAEXPAVKVEncoderClass@@@Z",
+  "evidence": "thunk order (FS, run 2026-12-04): the DeltaItem hierarchy's slot +0x00 is Add_Pairs; 4 of 6 classes (DeltaItem, DeltaContainer, DeltaInterpolator, DeltaString, ShipCustPartClass, ShipCustSettingsClass) land in their slots' near parts, chance 6.9e-4 (probable)",
+  "replaces": "?Unknown_00@?$DeltaTemplate@W4FormationState@@@@UAEXPAVKVEncoderClass@@@Z"
  },
  {
   "address": "0x8C0AE0",
-  "symbol": "?Unknown_00@CharacterInfoClass@@UAEXPAVKVEncoderClass@@@Z",
-  "evidence": "DeltaChildVisitorClass renamed KVEncoderClass (D206)",
-  "replaces": "?Unknown_00@CharacterInfoClass@@UAEXPAVDeltaChildVisitorClass@@@Z"
+  "symbol": "?Add_Pairs@CharacterInfoClass@@UAEXPAVKVEncoderClass@@@Z",
+  "evidence": "thunk order (FS, run 2026-12-04): the DeltaItem hierarchy's slot +0x00 is Add_Pairs; 4 of 6 classes (DeltaItem, DeltaContainer, DeltaInterpolator, DeltaString, ShipCustPartClass, ShipCustSettingsClass) land in their slots' near parts, chance 6.9e-4 (probable)",
+  "replaces": "?Unknown_00@CharacterInfoClass@@UAEXPAVKVEncoderClass@@@Z"
  },
  {
   "address": "0xAEB460",
@@ -3224,8 +3224,9 @@
  },
  {
   "address": "0x703D50",
-  "symbol": "?Unknown_00@?$DeltaTemplate@VVector3@@@@UAEXPAVKVEncoderClass@@@Z",
-  "evidence": "the client's vtable 0xB00A00 holds it (+0x00 / +0x2C; 0xB016DC's are 0x706DF0 / 0x706F60): leaf vtable 0xB00A00's value type is Vector3: its slot +0x00 0x703D50 builds KVPairTemplateClass<Vector3> (0xAEB484) with the accessor 0xB01B2C, whose Set 0x705FD0 compares with fld / fcomp (C5, AR run 2026-11-16)"
+  "symbol": "?Add_Pairs@?$DeltaTemplate@VVector3@@@@UAEXPAVKVEncoderClass@@@Z",
+  "evidence": "thunk order (FS, run 2026-12-04): the DeltaItem hierarchy's slot +0x00 is Add_Pairs; 4 of 6 classes (DeltaItem, DeltaContainer, DeltaInterpolator, DeltaString, ShipCustPartClass, ShipCustSettingsClass) land in their slots' near parts, chance 6.9e-4 (probable)",
+  "replaces": "?Unknown_00@?$DeltaTemplate@VVector3@@@@UAEXPAVKVEncoderClass@@@Z"
  },
  {
   "address": "0x703EC0",
@@ -18151,33 +18152,33 @@
  },
  {
   "address": "0x4A6AF0",
-  "symbol": "?Clone@CurrentValueAccessorClass@@UBEPAV?$KVAccessorClass@M@@XZ",
-  "evidence": "agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was DeltaInterpolatorValueClass::Clone",
-  "replaces": "?Clone@DeltaInterpolatorValueClass@@UBEPAV?$KVAccessorClass@M@@XZ"
+  "symbol": "?Clone@ValueAccessor@@UBEPAV?$KVAccessorClass@M@@XZ",
+  "evidence": "thunk order (FS, run 2026-12-04): 4 of 5 slots land under the name, chance 7.8e-6 (probable)",
+  "replaces": "?Clone@CurrentValueAccessorClass@@UBEPAV?$KVAccessorClass@M@@XZ"
  },
  {
   "address": "0x4A6B30",
-  "symbol": "?Get@CurrentValueAccessorClass@@UAEABMXZ",
-  "evidence": "agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was DeltaInterpolatorValueClass::Get",
-  "replaces": "?Get@DeltaInterpolatorValueClass@@UAEABMXZ"
+  "symbol": "?Get@ValueAccessor@@UAEABMXZ",
+  "evidence": "thunk order (FS, run 2026-12-04): 4 of 5 slots land under the name, chance 7.8e-6 (probable)",
+  "replaces": "?Get@CurrentValueAccessorClass@@UAEABMXZ"
  },
  {
   "address": "0x4A6BF0",
-  "symbol": "?Set@CurrentValueAccessorClass@@UAEXABM@Z",
-  "evidence": "agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was DeltaInterpolatorValueClass::Set",
-  "replaces": "?Set@DeltaInterpolatorValueClass@@UAEXABM@Z"
+  "symbol": "?Set@ValueAccessor@@UAEXABM@Z",
+  "evidence": "thunk order (FS, run 2026-12-04): 4 of 5 slots land under the name, chance 7.8e-6 (probable)",
+  "replaces": "?Set@CurrentValueAccessorClass@@UAEXABM@Z"
  },
  {
   "address": "0x4A6C10",
-  "symbol": "??_GCurrentValueAccessorClass@@UAEPAXI@Z",
-  "evidence": "agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was DeltaInterpolatorValueClass::scalar deleting dtor",
-  "replaces": "??_GDeltaInterpolatorValueClass@@UAEPAXI@Z"
+  "symbol": "??_GValueAccessor@@UAEPAXI@Z",
+  "evidence": "thunk order (FS, run 2026-12-04): 4 of 5 slots land under the name, chance 7.8e-6 (probable)",
+  "replaces": "??_GCurrentValueAccessorClass@@UAEPAXI@Z"
  },
  {
   "address": "0x4A6C40",
-  "symbol": "??1CurrentValueAccessorClass@@UAE@XZ",
-  "evidence": "agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was DeltaInterpolatorValueClass::~DeltaInterpolatorValueClass",
-  "replaces": "??1DeltaInterpolatorValueClass@@UAE@XZ"
+  "symbol": "??1ValueAccessor@@UAE@XZ",
+  "evidence": "thunk order (FS, run 2026-12-04): 4 of 5 slots land under the name, chance 7.8e-6 (probable)",
+  "replaces": "??1CurrentValueAccessorClass@@UAE@XZ"
  },
  {
   "address": "0x4A6EE0",
@@ -19359,9 +19360,9 @@
  },
  {
   "address": "0xAEAF08",
-  "symbol": "??_7CurrentValueAccessorClass@@6B@",
-  "evidence": "agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was ??_7DeltaInterpolatorValueClass@@6B@",
-  "replaces": "??_7DeltaInterpolatorValueClass@@6B@",
+  "symbol": "??_7ValueAccessor@@6B@",
+  "evidence": "thunk order (FS, run 2026-12-04): 4 of 5 slots land under the name, chance 7.8e-6 (probable)",
+  "replaces": "??_7CurrentValueAccessorClass@@6B@",
   "kind": "vtable"
  },
  {
@@ -21558,9 +21559,9 @@
  },
  {
   "address": "0x4A71E0",
-  "symbol": "?Unknown_00@DeltaMoney@@UAEXPAVKVEncoderClass@@@Z",
-  "evidence": "C34 (run 2026-12-03 eve): the money field is the class DeltaMoney (AH's thunk order test: its constructor, destructor, Set, operator= and the Find / safe_cast copies of it sit on their slots, 6 of 6; none as DeltaTemplate<MoneyType>); the source's name of the same function",
-  "replaces": "?Unknown_00@?$DeltaTemplate@VMoneyType@@@@UAEXPAVKVEncoderClass@@@Z"
+  "symbol": "?Add_Pairs@DeltaMoney@@UAEXPAVKVEncoderClass@@@Z",
+  "evidence": "thunk order (FS, run 2026-12-04): the DeltaItem hierarchy's slot +0x00 is Add_Pairs; 4 of 6 classes (DeltaItem, DeltaContainer, DeltaInterpolator, DeltaString, ShipCustPartClass, ShipCustSettingsClass) land in their slots' near parts, chance 6.9e-4 (probable)",
+  "replaces": "?Unknown_00@DeltaMoney@@UAEXPAVKVEncoderClass@@@Z"
  },
  {
   "address": "0x4A7470",

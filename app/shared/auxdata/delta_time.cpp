@@ -106,7 +106,7 @@ public:
 
 static KVAccessorClass<unsigned int> *Make_Accessor(DurationClass *duration);  // NAME 2: describes what it does
 
-void DeltaTemplate<DurationClass>::Unknown_00(KVEncoderClass *visitor)  // NAME 1 neutral: the key / value encoder's visit, slot +0x00
+void DeltaTemplate<DurationClass>::Add_Pairs(KVEncoderClass *visitor)  // NAME 5 thunk probable [visitor 2]; was Unknown_00: FS 2026-12-04, slot +0x00 of the DeltaItem hierarchy, 4 of 6 classes land, chance 6.9e-4
 {
 	visitor->Add_Accessor(EncoderMask, Name.Get_String(), Make_Accessor(&Value));
 }

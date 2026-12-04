@@ -146,7 +146,7 @@ int ShipCustomizationDesc::Get_Short_Size()
 }
 
 // 0x4F6750
-void ShipCustomizationDesc::Unknown_00(KVEncoderClass *object)	// NAME 1 neutral [object 2]
+void ShipCustomizationDesc::Add_Pairs(KVEncoderClass *object)	// NAME 5 thunk probable [object 2]; was Unknown_00: FS 2026-12-04, slot +0x00 of the DeltaItem hierarchy, 4 of 6 classes land, chance 6.9e-4
 {
 	KVEncoderClass *visitor = object;
 	char name[64];
@@ -166,7 +166,7 @@ void ShipCustomizationDesc::Unknown_00(KVEncoderClass *object)	// NAME 1 neutral
 }
 
 // 0x4F6890
-void ShipCustPartClass::Unknown_00(KVEncoderClass *object)
+void ShipCustPartClass::Add_Pairs(KVEncoderClass *object)  // NAME 5 thunk probable [object 2]; was Unknown_00: FS 2026-12-04, slot +0x00 of the DeltaItem hierarchy, 4 of 6 classes land, chance 6.9e-4
 {
 	KVEncoderClass *visitor = object;
 	char name[64];
@@ -178,7 +178,7 @@ void ShipCustPartClass::Unknown_00(KVEncoderClass *object)
 }
 
 // 0x4F6900
-void ShipCustSettingsClass::Unknown_00(KVEncoderClass *object)
+void ShipCustSettingsClass::Add_Pairs(KVEncoderClass *object)  // NAME 5 thunk probable [object 2]; was Unknown_00: FS 2026-12-04, slot +0x00 of the DeltaItem hierarchy, 4 of 6 classes land, chance 6.9e-4
 {
 	KVEncoderClass *visitor = object;
 
