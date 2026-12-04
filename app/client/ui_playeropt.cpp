@@ -219,7 +219,7 @@ void PlayerOptionsInterface::Unknown_5D9C70()
 
 // the client's loop form: ++ on the list iterator, the wcscoll result in a named int (as ui_radio_list 0x5E8240)
 // 0x5D9D10
-void PlayerOptionsInterface::Unknown_5D9D10()
+void PlayerOptionsInterface::Update_Players()	// NAME 5 thunk probable; was Unknown_5D9D10
 {
 	Clear_Players();
 	for (std::list<std::string>::iterator node = Unknown0C0.begin(); node != Unknown0C0.end(); ++node) {
@@ -415,7 +415,7 @@ void PlayerOptionsInterface::Unknown_5DA600(std::vector<std::string> names)
 	for (std::vector<std::string>::iterator it = names.begin(); it != names.end(); it++) {
 		Unknown0C0.push_back(*it);
 	}
-	Unknown_5D9D10();
+	Update_Players();
 	Update_Slots();
 	Enable_Buttons(true);
 }
@@ -424,7 +424,7 @@ void PlayerOptionsInterface::Unknown_5DA600(std::vector<std::string> names)
 void PlayerOptionsInterface::Unknown_5DA780(std::string name)
 {
 	Unknown0C0.push_back(name);
-	Unknown_5D9D10();
+	Update_Players();
 	Update_Slots();
 }
 
@@ -438,7 +438,7 @@ void PlayerOptionsInterface::Remove_Player(std::string name)
 			break;
 		}
 	}
-	Unknown_5D9D10();
+	Update_Players();
 	Update_Slots();
 }
 

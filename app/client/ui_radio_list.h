@@ -28,8 +28,8 @@ public:
 	private: void Update_Slots(); public:								// 0x5E8040 (the rows from Top)	// NAME 5 thunk confirmed; was Unknown_5E8040: Update_Slots 5 of 8 role slots land, chance 6.6e-12 (LX 2026-12-04)
 	private: void Clear_Players(); public:								// 0x5E80E0 (Names emptied)	// NAME 5 thunk confirmed; was Clear_Names (Unknown_5E80E0): Clear_Players 2 of 2 role slots land, chance 3.3e-5 (LX 2026-12-04)
 	void Unknown_5E81A0();								// 0x5E81A0 (Unknown0C0 emptied)  // NAME 1 neutral
-	void Unknown_5E8240();								// 0x5E8240 (Names rebuilt from Unknown0C0, sorted)  // NAME 1 neutral
-	void Unknown_5E84F0();								// 0x5E84F0 (the rows under the pointer or selected lit)  // NAME 1 neutral
+	private: void Update_Players(); public:								// 0x5E8240 (Names rebuilt from Unknown0C0, sorted)	// NAME 5 thunk probable; was Unknown_5E8240: Update_Players NS: 3 of 3 REBUILD slots land, chance 4.6e-4 (L1 12,088 x 9 groups) (NS 2026-12-04)
+	private: void Update_Highlights(); public:								// 0x5E84F0 (the rows under the pointer or selected lit)	// NAME 5 thunk confirmed; was Unknown_5E84F0: Update_Highlights NS: 5 of 5 list-interface slots land, chance 7.3e-12 (6 predictions), L1 1.5e-8 (NS 2026-12-04)
 	private: void Process_Selection(int index); public:						// 0x5E8580 (a row clicked: BUTTON01 on)	// NAME 5 thunk confirmed [index 2]; was Unknown_5E8580: Process_Selection 5 of 11 role slots land, chance 6.6e-11 (LX 2026-12-04)
 	void Unknown_5E85F0(int key);						// 0x5E85F0 (the buttons per state: join the selected channel, private, OK)  // NAME 1 [key]: what 0x5E7E60 passes
 	private: void Enable_Buttons(bool on); public:						// 0x5E8860 (the buttons and rows' slot +0x40)	// NAME 5 thunk confirmed [on 2]; was Unknown_5E8860: Enable_Buttons 4 of 6 role slots land, chance 2.8e-9 (LX 2026-12-04)

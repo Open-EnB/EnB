@@ -33,7 +33,7 @@ public:
 	private: void Update_Slots(); public:								// 0x5D9B10 (the rows from Top)	// NAME 5 thunk confirmed; was Unknown_5D9B10: Update_Slots 5 of 8 role slots land, chance 6.6e-12 (LX 2026-12-04)
 	private: void Clear_Players(); public:								// 0x5D9BB0 (the names emptied)	// NAME 5 thunk confirmed; was Unknown_5D9BB0: Clear_Players 2 of 2 role slots land, chance 3.3e-5 (LX 2026-12-04)
 	void Unknown_5D9C70();								// 0x5D9C70 (the list emptied)
-	void Unknown_5D9D10();								// 0x5D9D10 (the names rebuilt from the list, sorted; the selection cleared)
+	private: void Update_Players(); public:								// 0x5D9D10 (the names rebuilt from the list, sorted; the selection cleared)	// NAME 5 thunk probable; was Unknown_5D9D10: Update_Players NS: 3 of 3 REBUILD slots land, chance 4.6e-4 (L1 12,088 x 9 groups) (NS 2026-12-04)
 	void Update_Highlights();								// 0x5D9FD0 (the rows under the pointer or selected lit)	// NAME 5 thunk probable; was Unknown_5D9FD0
 	private: void Process_Selection(int index); public:						// 0x5DA060 (a row clicked)	// NAME 5 thunk confirmed [index 2]; was Unknown_5DA060: Process_Selection 5 of 11 role slots land, chance 6.6e-11 (LX 2026-12-04)
 	void Unknown_5DA0D0();								// 0x5DA0D0 (the entry answered: request 10 with the name typed)

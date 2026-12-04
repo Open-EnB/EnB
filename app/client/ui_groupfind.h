@@ -56,7 +56,7 @@ public:
 	private: void Clear_Players(); public:								// 0x599D00: PlayersInfo's players deleted, the vector emptied	// NAME 5 thunk confirmed; was Clear_Players_Info (Unknown_599D00): Clear_Players 2 of 2 role slots land, chance 3.3e-5 (LX 2026-12-04)
 	void Unknown_599E60();								// 0x599E60: +0x148's players deleted, the list emptied
 	void Sort_Players(int sort);						// 0x599F30: PlayersInfo rebuilt from +0x148 without the player, sorted (0 name, 1 race / profession, 2 level)  // NAME 3 agree qwen+sonnet [sort 1 neutral]; was Unknown_599F30: neutral
-	void Unknown_59A1D0();								// 0x59A1D0: the rows under the pointer lit
+	private: void Update_Highlights(); public:								// 0x59A1D0: the rows under the pointer lit	// NAME 5 thunk confirmed; was Unknown_59A1D0: Update_Highlights NS: 5 of 5 list-interface slots land, chance 7.3e-12 (6 predictions), L1 1.5e-8 (NS 2026-12-04)
 	private: void Process_Selection(int row); public:						// 0x59A290: a row clicked: its player targeted (FAIL_IFs 'index >= (int)PlayersInfo.size()', 'index < 0', '!targeting', '!co': index is Top + row)	// NAME 5 thunk confirmed [row 2]; was Unknown_59A290: Process_Selection 5 of 11 role slots land, chance 6.6e-11 (LX 2026-12-04)
 	int Unknown_59A3D0(int a, int b);					// 0x59A3D0: -1, 0 or 1 as a is below, equal to or above b (this unused: ret 8; no caller: 0x599F30 compares the levels itself)  // NAME 1 [a, b]: neutral
 	void Unknown_59A400(FindMemberPacketClass *packet);	// 0x59A400 (cpacket.cpp: FIND_MEMBER 83; FAIL_IFs 'race >= NUMBER_PLAYER_RACES', 'prof >= MAX_PLAYER_PROFESSIONS')  // NAME 3 agree qwen+sonnet [packet]: the handler's

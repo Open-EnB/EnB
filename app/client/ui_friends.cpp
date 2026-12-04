@@ -187,7 +187,7 @@ void FriendsInterface::Update_Render()
 		Request_Friend_List();
 	}
 	Update_List_Slider();
-	Unknown_590C70();
+	Update_Highlights();
 	Unknown_590E50();
 	SpaceClientClass *sclient = Client->As_Space_Client();
 	SpaceClientClass *space = Client->As_Space_Client();
@@ -394,7 +394,7 @@ void FriendsInterface::Unknown_5908B0()
 }
 
 // 0x590C70
-void FriendsInterface::Unknown_590C70()
+void FriendsInterface::Update_Highlights()	// NAME 5 thunk confirmed; was Unknown_590C70
 {
 	float x;
 	float y;

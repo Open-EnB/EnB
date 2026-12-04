@@ -36,8 +36,8 @@ public:
 	private: void Update_Slots(); public:								// 0x81ABA0 (the rows from Top)	// NAME 5 thunk confirmed; was Refresh_Rows (Unknown_81ABA0): Update_Slots family, 4/4 Refresh_Rows 8.3e-7 over 10,594 candidates, 5/5 with CommandsInterface 1.1e-4 over 766k (MH 2026-12-04); private
 	private: void Clear_Members(); public:								// 0x81AC90 (the members deleted, the vector emptied)	// NAME 5 thunk probable agree qwen+sonnet; was Unknown_81AC90: one access edit on the class, chance per slot in sigpass (probable)
 	void Unknown_81AE10();								// 0x81AE10 (the list's members deleted, the list emptied)  // NAME 1 neutral
-	void Unknown_81AEB0();								// 0x81AEB0 (the vector rebuilt from the list, '(offline)' last, by name; the selection kept by name)  // NAME 1 neutral
-	void Unknown_81B350();								// 0x81B350 (the rows under the pointer or selected lit)  // NAME 1 neutral
+	private: void Update_Players(); public:								// 0x81AEB0 (the vector rebuilt from the list, '(offline)' last, by name; the selection kept by name)	// NAME 5 thunk probable; was Unknown_81AEB0: Update_Players NS: 3 of 3 REBUILD slots land, chance 4.6e-4 (L1 12,088 x 9 groups) (NS 2026-12-04)
+	private: void Update_Highlights(); public:								// 0x81B350 (the rows under the pointer or selected lit)	// NAME 5 thunk confirmed; was Unknown_81B350: Update_Highlights NS: 5 of 5 list-interface slots land, chance 7.3e-12 (6 predictions), L1 1.5e-8 (NS 2026-12-04)
 	private: void Process_Selection(int index); public:						// 0x81B3F0 (a row clicked: its name copied, the buttons updated)	// NAME 5 thunk confirmed [index 3]; was Select_Row (Unknown_81B3F0): Process_Selection 5 of 11 role slots land, chance 6.6e-11 (LX 2026-12-04)
 	void Unknown_81B610(int key);						// 0x81B610 (the selected member's /gc remove, promote, demote, contributions)  // NAME 3 agree qwen+sonnet [key]: slot +0x68's
 	private: void Enable_Buttons(bool on); public:						// 0x81BA60 (the buttons' slot +0x40 and tooltips by the rank's rights)	// NAME 5 thunk confirmed [on 1]; was Update_Buttons (Unknown_81BA60): Enable_Buttons 4 of 6 role slots land, chance 2.8e-9 (LX 2026-12-04)

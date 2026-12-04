@@ -29,7 +29,7 @@ public:
 	private: void Clear_Players(); public:								// 0x5E4DB0 (Names emptied)	// NAME 5 thunk confirmed; was Clear_Names (Unknown_5E4DB0): Clear_Players 2 of 2 role slots land, chance 3.3e-5 (LX 2026-12-04)
 	void Unknown_5E4E70();								// 0x5E4E70 (Unknown0BC emptied)  // NAME 1 neutral
 	void Rebuild_Sorted_Names();								// 0x5E4F10 (Names rebuilt from Unknown0BC, sorted)	// NAME 3 agree qwen+sonnet; was Unknown_5E4F10
-	void Unknown_5E5200();								// 0x5E5200 (the rows under the pointer or selected lit)  // NAME 1 neutral
+	private: void Update_Highlights(); public:								// 0x5E5200 (the rows under the pointer or selected lit)	// NAME 5 thunk confirmed; was Unknown_5E5200: Update_Highlights NS: 5 of 5 list-interface slots land, chance 7.3e-12 (6 predictions), L1 1.5e-8 (NS 2026-12-04)
 	void Unknown_5E5290(int index);						// 0x5E5290 (a row clicked: BUTTON01-BUTTON05 on when the panel's +0x224 is set)  // NAME 3 agree qwen+sonnet [index]: neutral
 	void Unknown_5E5360(int key);						// 0x5E5360 (chat requests 16, 17, 14, 20, 18 with the channel and the selected member)  // NAME 1 [key]: what 0x5E4B80 passes
 	private: void Enable_Buttons(bool on); public:						// 0x5E5A40 (the buttons and rows' slot +0x40)	// NAME 5 thunk confirmed [on 2]; was Unknown_5E5A40: Enable_Buttons 4 of 6 role slots land, chance 2.8e-9 (LX 2026-12-04)

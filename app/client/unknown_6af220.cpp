@@ -132,7 +132,7 @@ bool GMEditInvInterfaceClass::Process_Input(int key)
 			return(true);
 		case 2:
 			SoundLibrary::Play_2D_Sound("Roll_Select02b.wav", 2);
-			Remove_Selected();
+			Remove_Item();
 			return(true);
 		case 3:
 			SoundLibrary::Play_2D_Sound("Roll_Select02b.wav", 2);
@@ -281,7 +281,7 @@ void GMEditInvInterfaceClass::Set_Inventory(int unknown, std::vector<std::string
 }
 
 // 0x6B0C80
-void GMEditInvInterfaceClass::Remove_Selected()
+void GMEditInvInterfaceClass::Remove_Item()	// NAME 5 thunk probable; was Remove_Selected
 {
 	int index = Selected;
 	if (index != -1) {

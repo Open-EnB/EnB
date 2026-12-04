@@ -185,7 +185,7 @@ public:
 	void Queue_Message(const char *type, bool follow_mouse, const char *text, int width, bool hide_on_key);	// 0x589140 (queued)  // NAME 3 agree qwen+sonnet; was Unknown_589140: 0x588A70's
 	const char *Get_Font_Name(INIClass &ini);			// 0x589740 (the font: FontSize FONT_SMALL makes 16 lines of DIALOG_INFO_SMALL)  // NAME 3 agree qwen+sonnet [ini 1 neutral]; was Unknown_589740: neutral
 	ViewUnknown34MessageStruct *Pop_Message();		// 0x5893F0 (the queue's front, popped; NULL when empty; no caller in the client)	// NAME 3 agree qwen+sonnet; was Unknown_5893F0
-	void Flush_Queue();									// 0x589530 (inlined in the destructor and 0x588A70)  // NAME 1 [Flush_Queue]: what it does
+	private: void Flush_Queue(); public:									// 0x589530 (inlined in the destructor and 0x588A70)	// NAME 5 thunk probable: Flush_Queue NS: one slot of the 7 of 12 class hits, ?Flush_Queue@DialogBoxInterface@@AAEXXZ, own callers only (NS 2026-12-04)
 
 	bool HasOptions;									// +0x84  // NAME 1: set when Option0 was found
 	bool FollowMouse;									// +0x85  // NAME 1: as the message's

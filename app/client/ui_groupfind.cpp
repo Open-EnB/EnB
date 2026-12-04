@@ -151,7 +151,7 @@ void FindMembersInterface::Deactivate()
 // 0x5999F0
 void FindMembersInterface::Update_Render()
 {
-	Unknown_59A1D0();
+	Update_Highlights();
 	Update_List_Slider();
 }
 
@@ -283,7 +283,7 @@ void FindMembersInterface::Sort_Players(int sort)
 }
 
 // 0x59A1D0
-void FindMembersInterface::Unknown_59A1D0()  // NAME 1 neutral
+void FindMembersInterface::Update_Highlights()	// NAME 5 thunk confirmed; was Unknown_59A1D0
 {
 	float x;
 	float y;

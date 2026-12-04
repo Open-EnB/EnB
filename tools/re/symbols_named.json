@@ -36816,5 +36816,162 @@
   "evidence": "thunk order (NS, run 2026-12-04): class StarmapGadgetClass (was GadgetStarmapClass) lands in 3 of 3 slots, chance 5.3e-7 over 605 (proven)",
   "kind": "vtable",
   "replaces": "??_7GadgetStarmapClass@@6B@"
+ },
+ {
+  "address": "0x59A1D0",
+  "symbol": "?Update_Highlights@FindMembersInterface@@AAEXXZ",
+  "evidence": "thunk order (NS, run 2026-12-04): FindMembersInterface::Update_Highlights lands in the thunk window, NS: 5 of 5 list-interface slots land, chance 7.3e-12 (6 predictions), L1 1.5e-8 (proven); was Unknown_59A1D0",
+  "replaces": "?Unknown_59A1D0@FindMembersInterface@@QAEXXZ"
+ },
+ {
+  "address": "0x590C70",
+  "symbol": "?Update_Highlights@FriendsInterface@@AAEXXZ",
+  "evidence": "thunk order (NS, run 2026-12-04): FriendsInterface::Update_Highlights lands in the thunk window, NS: 5 of 5 list-interface slots land, chance 7.3e-12 (6 predictions), L1 1.5e-8 (proven); was Unknown_590C70",
+  "replaces": "?Unknown_590C70@FriendsInterface@@QAEXXZ"
+ },
+ {
+  "address": "0x81B350",
+  "symbol": "?Update_Highlights@GuildInterface@@AAEXXZ",
+  "evidence": "thunk order (NS, run 2026-12-04): GuildInterface::Update_Highlights lands in the thunk window, NS: 5 of 5 list-interface slots land, chance 7.3e-12 (6 predictions), L1 1.5e-8 (proven); was Unknown_81B350",
+  "replaces": "?Unknown_81B350@GuildInterface@@QAEXXZ"
+ },
+ {
+  "address": "0x5E5200",
+  "symbol": "?Update_Highlights@RadioAdminInterface@@AAEXXZ",
+  "evidence": "thunk order (NS, run 2026-12-04): RadioAdminInterface::Update_Highlights lands in the thunk window, NS: 5 of 5 list-interface slots land, chance 7.3e-12 (6 predictions), L1 1.5e-8 (proven); was Unknown_5E5200",
+  "replaces": "?Unknown_5E5200@RadioAdminInterface@@QAEXXZ"
+ },
+ {
+  "address": "0x5E84F0",
+  "symbol": "?Update_Highlights@RadioListInterface@@AAEXXZ",
+  "evidence": "thunk order (NS, run 2026-12-04): RadioListInterface::Update_Highlights lands in the thunk window, NS: 5 of 5 list-interface slots land, chance 7.3e-12 (6 predictions), L1 1.5e-8 (proven); was Unknown_5E84F0",
+  "replaces": "?Unknown_5E84F0@RadioListInterface@@QAEXXZ"
+ },
+ {
+  "address": "0x81AEB0",
+  "symbol": "?Update_Players@GuildInterface@@AAEXXZ",
+  "evidence": "thunk order (NS, run 2026-12-04): GuildInterface::Update_Players lands in the thunk window, NS: 3 of 3 REBUILD slots land, chance 4.6e-4 (L1 12,088 x 9 groups) (probable); was Unknown_81AEB0",
+  "replaces": "?Unknown_81AEB0@GuildInterface@@QAEXXZ"
+ },
+ {
+  "address": "0x5D9D10",
+  "symbol": "?Update_Players@PlayerOptionsInterface@@AAEXXZ",
+  "evidence": "thunk order (NS, run 2026-12-04): PlayerOptionsInterface::Update_Players lands in the thunk window, NS: 3 of 3 REBUILD slots land, chance 4.6e-4 (L1 12,088 x 9 groups) (probable); was Unknown_5D9D10",
+  "replaces": "?Unknown_5D9D10@PlayerOptionsInterface@@QAEXXZ"
+ },
+ {
+  "address": "0x5E8240",
+  "symbol": "?Update_Players@RadioListInterface@@AAEXXZ",
+  "evidence": "thunk order (NS, run 2026-12-04): RadioListInterface::Update_Players lands in the thunk window, NS: 3 of 3 REBUILD slots land, chance 4.6e-4 (L1 12,088 x 9 groups) (probable); was Unknown_5E8240",
+  "replaces": "?Unknown_5E8240@RadioListInterface@@QAEXXZ"
+ },
+ {
+  "address": "0x6B0C80",
+  "symbol": "?Remove_Item@GMEditInvInterfaceClass@@AAEXXZ",
+  "evidence": "thunk order (NS, run 2026-12-04): GMEditInvInterfaceClass::Remove_Item lands in the thunk window, NS: 2 of 2 REMSEL twins land, chance 5.2e-4 (6 predictions) (probable); was Remove_Selected",
+  "replaces": "?Remove_Selected@GMEditInvInterfaceClass@@QAEXXZ"
+ },
+ {
+  "address": "0x6B35F0",
+  "symbol": "?Remove_Item@GMViewMissionsInterfaceClass@@AAEXXZ",
+  "evidence": "thunk order (NS, run 2026-12-04): GMViewMissionsInterfaceClass::Remove_Item lands in the thunk window, NS: 2 of 2 REMSEL twins land, chance 5.2e-4 (6 predictions) (probable); was Reset_Selected_Mission",
+  "replaces": "?Reset_Selected_Mission@GMViewMissionsInterfaceClass@@QAEXXZ"
+ },
+ {
+  "address": "0x589530",
+  "symbol": "?Flush_Queue@DialogBoxInterface@@AAEXXZ",
+  "evidence": "thunk order (NS, run 2026-12-04): DialogBoxInterface::Flush_Queue lands in the thunk window, NS: one slot of the 7 of 12 class hits, ?Flush_Queue@DialogBoxInterface@@AAEXXZ, own callers only (probable); was Flush_Queue",
+  "replaces": "?Flush_Queue@DialogBoxInterface@@QAEXXZ"
+ },
+ {
+  "address": "0x481A20",
+  "symbol": "??0StarClass@@QAE@XZ",
+  "evidence": "thunk order (NS, run 2026-12-04): class StarClass (was StarLayerClass) lands in 3 of 4 slots, chance 8.9e-6 over 11,270 (x59: 5.3e-4) (probable)",
+  "kind": "function",
+  "replaces": "??0StarLayerClass@@QAE@XZ"
+ },
+ {
+  "address": "0x481A50",
+  "symbol": "??1StarClass@@QAE@XZ",
+  "evidence": "thunk order (NS, run 2026-12-04): class StarClass (was StarLayerClass) lands in 3 of 4 slots, chance 8.9e-6 over 11,270 (x59: 5.3e-4) (probable)",
+  "kind": "function",
+  "replaces": "??1StarLayerClass@@QAE@XZ"
+ },
+ {
+  "address": "0x481B70",
+  "symbol": "?Render@StarClass@@QAEXAAVRenderInfoClass@@I@Z",
+  "evidence": "thunk order (NS, run 2026-12-04): class StarClass (was StarLayerClass) lands in 3 of 4 slots, chance 8.9e-6 over 11,270 (x59: 5.3e-4) (probable)",
+  "kind": "function",
+  "replaces": "?Render@StarLayerClass@@QAEXAAVRenderInfoClass@@I@Z"
+ },
+ {
+  "address": "0x481DB0",
+  "symbol": "?Load@StarClass@@QAE_NABVINIClass@@PBD@Z",
+  "evidence": "thunk order (NS, run 2026-12-04): class StarClass (was StarLayerClass) lands in 3 of 4 slots, chance 8.9e-6 over 11,270 (x59: 5.3e-4) (probable)",
+  "kind": "function",
+  "replaces": "?Load@StarLayerClass@@QAE_NABVINIClass@@PBD@Z"
+ },
+ {
+  "address": "0x482E70",
+  "symbol": "??1?$vector@PAVStarClass@@V?$allocator@PAVStarClass@@@std@@@std@@QAE@XZ",
+  "evidence": "thunk order (NS, run 2026-12-04): class StarClass (was StarLayerClass) lands in 3 of 4 slots, chance 8.9e-6 over 11,270 (x59: 5.3e-4) (probable)",
+  "kind": "function",
+  "replaces": "??1?$vector@PAVStarLayerClass@@V?$allocator@PAVStarLayerClass@@@std@@@std@@QAE@XZ"
+ },
+ {
+  "address": "0x482EB0",
+  "symbol": "?clear@?$vector@PAVStarClass@@V?$allocator@PAVStarClass@@@std@@@std@@QAEXXZ",
+  "evidence": "thunk order (NS, run 2026-12-04): class StarClass (was StarLayerClass) lands in 3 of 4 slots, chance 8.9e-6 over 11,270 (x59: 5.3e-4) (probable)",
+  "kind": "function",
+  "replaces": "?clear@?$vector@PAVStarLayerClass@@V?$allocator@PAVStarLayerClass@@@std@@@std@@QAEXXZ"
+ },
+ {
+  "address": "0x483020",
+  "symbol": "?insert@?$vector@PAVStarClass@@V?$allocator@PAVStarClass@@@std@@@std@@QAEPAPAVStarClass@@PAPAV3@ABQAV3@@Z",
+  "evidence": "thunk order (NS, run 2026-12-04): class StarClass (was StarLayerClass) lands in 3 of 4 slots, chance 8.9e-6 over 11,270 (x59: 5.3e-4) (probable)",
+  "kind": "function",
+  "replaces": "?insert@?$vector@PAVStarLayerClass@@V?$allocator@PAVStarLayerClass@@@std@@@std@@QAEPAPAVStarLayerClass@@PAPAV3@ABQAV3@@Z"
+ },
+ {
+  "address": "0x483230",
+  "symbol": "?_Destroy@?$vector@PAVStarClass@@V?$allocator@PAVStarClass@@@std@@@std@@IAEXPAPAVStarClass@@0@Z",
+  "evidence": "thunk order (NS, run 2026-12-04): class StarClass (was StarLayerClass) lands in 3 of 4 slots, chance 8.9e-6 over 11,270 (x59: 5.3e-4) (probable)",
+  "kind": "function",
+  "replaces": "?_Destroy@?$vector@PAVStarLayerClass@@V?$allocator@PAVStarLayerClass@@@std@@@std@@IAEXPAPAVStarLayerClass@@0@Z"
+ },
+ {
+  "address": "0x483250",
+  "symbol": "?insert@?$vector@PAVStarClass@@V?$allocator@PAVStarClass@@@std@@@std@@QAEXPAPAVStarClass@@IABQAV3@@Z",
+  "evidence": "thunk order (NS, run 2026-12-04): class StarClass (was StarLayerClass) lands in 3 of 4 slots, chance 8.9e-6 over 11,270 (x59: 5.3e-4) (probable)",
+  "kind": "function",
+  "replaces": "?insert@?$vector@PAVStarLayerClass@@V?$allocator@PAVStarLayerClass@@@std@@@std@@QAEXPAPAVStarLayerClass@@IABQAV3@@Z"
+ },
+ {
+  "address": "0x4834F0",
+  "symbol": "?size@?$vector@PAVStarClass@@V?$allocator@PAVStarClass@@@std@@@std@@QBEIXZ",
+  "evidence": "thunk order (NS, run 2026-12-04): class StarClass (was StarLayerClass) lands in 3 of 4 slots, chance 8.9e-6 over 11,270 (x59: 5.3e-4) (probable)",
+  "kind": "function",
+  "replaces": "?size@?$vector@PAVStarLayerClass@@V?$allocator@PAVStarLayerClass@@@std@@@std@@QBEIXZ"
+ },
+ {
+  "address": "0x483520",
+  "symbol": "?_Ucopy@?$vector@PAVStarClass@@V?$allocator@PAVStarClass@@@std@@@std@@IAEPAPAVStarClass@@PBQAV3@0PAPAV3@@Z",
+  "evidence": "thunk order (NS, run 2026-12-04): class StarClass (was StarLayerClass) lands in 3 of 4 slots, chance 8.9e-6 over 11,270 (x59: 5.3e-4) (probable)",
+  "kind": "function",
+  "replaces": "?_Ucopy@?$vector@PAVStarLayerClass@@V?$allocator@PAVStarLayerClass@@@std@@@std@@IAEPAPAVStarLayerClass@@PBQAV3@0PAPAV3@@Z"
+ },
+ {
+  "address": "0x483560",
+  "symbol": "?_Ufill@?$vector@PAVStarClass@@V?$allocator@PAVStarClass@@@std@@@std@@IAEXPAPAVStarClass@@IABQAV3@@Z",
+  "evidence": "thunk order (NS, run 2026-12-04): class StarClass (was StarLayerClass) lands in 3 of 4 slots, chance 8.9e-6 over 11,270 (x59: 5.3e-4) (probable)",
+  "kind": "function",
+  "replaces": "?_Ufill@?$vector@PAVStarLayerClass@@V?$allocator@PAVStarLayerClass@@@std@@@std@@IAEXPAPAVStarLayerClass@@IABQAV3@@Z"
+ },
+ {
+  "address": "0x4835A0",
+  "symbol": "?_Construct@std@@YAXPAPAVStarClass@@ABQAV2@@Z",
+  "evidence": "thunk order (NS, run 2026-12-04): class StarClass (was StarLayerClass) lands in 3 of 4 slots, chance 8.9e-6 over 11,270 (x59: 5.3e-4) (probable)",
+  "kind": "function",
+  "replaces": "?_Construct@std@@YAXPAPAVStarLayerClass@@ABQAV2@@Z"
  }
 ]

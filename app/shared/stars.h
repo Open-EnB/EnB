@@ -6,10 +6,10 @@
 **
 **	The star field: a render object holding layers of point sprites read from stars.ini, drawn
 **	around the camera at radius 100 (the points are transformed by the view rotation only). The
-**	client names neither class (D24); StarFieldClass / StarLayerClass and the method names are
+**	client names StarFieldClass nowhere (D24; StarClass is the thunk order's, probable) and the method names are
 **	descriptive (D10), the ini keys are the client's.
 **
-**	StarLayerClass, 0x20 bytes (client 0x481A20 ctor, 0x481A50 dtor):
+**	StarClass, 0x20 bytes (client 0x481A20 ctor, 0x481A50 dtor):
 **	  +0x00 PointGroup, +0x04 Points (world, unit sphere x 100), +0x08 TransformedPoints (camera
 **	  space, rebuilt each frame), +0x0C Sizes, +0x10 Orientations, +0x14 Frames (RefCountPtr, E&B's
 **	  ref_ptr.h), +0x18 NumStars, +0x1C Quads.
@@ -40,11 +40,11 @@ class PointGroupClass;
 class RenderInfoClass;
 
 // NAME 2: one stars.ini layer (Texture, NumStars, ...); the client names no class
-class StarLayerClass
+class StarClass  // NAME 5 thunk probable; was StarLayerClass: 3 of 4 slots land, chance 8.9e-6 over 11,270 (x59: 5.3e-4) (NS 2026-12-04)
 {
 public:
-	StarLayerClass(void);
-	~StarLayerClass(void);
+	StarClass(void);  // NAME 5 thunk probable
+	~StarClass(void);  // NAME 5 thunk probable
 
 // NAME 2: draws the first max_polys polygons (0x481B70)
 	void		Render(RenderInfoClass &rinfo, unsigned int max_polys);
@@ -86,7 +86,7 @@ public:
 
 protected:
 // NAME 2: Layers (+0x8C), TotalPolys (+0x9C), Budget (+0xA0)
-	std::vector<StarLayerClass *>	Layers;	// NAME 3 agree qwen+sonnet
+	std::vector<StarClass *>	Layers;	// NAME 3 agree qwen+sonnet
 	int									TotalPolys;
 	unsigned int						Budget;
 };

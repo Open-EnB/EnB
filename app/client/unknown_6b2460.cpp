@@ -128,7 +128,7 @@ bool GMViewMissionsInterfaceClass::Process_Input(int key)
 			return(true);
 		case 2:
 			SoundLibrary::Play_2D_Sound("Roll_Select02b.wav", 2);
-			Reset_Selected_Mission();
+			Remove_Item();
 			return(true);
 		case 3:
 			SoundLibrary::Play_2D_Sound("Roll_Select02b.wav", 2);
@@ -254,7 +254,7 @@ void GMViewMissionsInterfaceClass::Set_Mission_List(int unknown, std::vector<std
 }
 
 // 0x6B35F0
-void GMViewMissionsInterfaceClass::Reset_Selected_Mission()
+void GMViewMissionsInterfaceClass::Remove_Item()	// NAME 5 thunk probable; was Reset_Selected_Mission
 {
 	int index = Selected;
 	if (index != -1) {

@@ -106,7 +106,7 @@ void RadioListInterface::Deactivate()
 void RadioListInterface::Update_Render()
 {
 	Update_List_Slider();
-	Unknown_5E84F0();
+	Update_Highlights();
 }
 
 // 0x5E7E60
@@ -184,7 +184,7 @@ void RadioListInterface::Unknown_5E81A0()
 // 0x5E8240
 // the client's loop form: ++ on the list iterator, the wcscoll result in a named int (with it++ and the
 // test inline, the inner copy's destructor is merged into one _Tidy call and the copies' slots swap)
-void RadioListInterface::Unknown_5E8240()
+void RadioListInterface::Update_Players()	// NAME 5 thunk probable; was Unknown_5E8240
 {
 	Clear_Players();
 	for (std::list<std::string>::iterator it = Unknown0C0.begin(); it != Unknown0C0.end(); ++it) {
@@ -206,7 +206,7 @@ void RadioListInterface::Unknown_5E8240()
 }
 
 // 0x5E84F0
-void RadioListInterface::Unknown_5E84F0()
+void RadioListInterface::Update_Highlights()	// NAME 5 thunk confirmed; was Unknown_5E84F0
 {
 	float x;
 	float y;
@@ -352,7 +352,7 @@ void RadioListInterface::Set_Channel_List(int state, std::vector<std::string> na
 	for (std::vector<std::string>::iterator it = names.begin(); it != names.end(); it++) {
 		Unknown0C0.push_back(*it);
 	}
-	Unknown_5E8240();
+	Update_Players();
 	Enable_Buttons(true);
 	Update_Slots();
 }
@@ -364,7 +364,7 @@ void RadioListInterface::Unknown_5E8FF0(int state, std::string name)  // NAME 1 
 		return;
 	}
 	Unknown0C0.push_back(name);
-	Unknown_5E8240();
+	Update_Players();
 	Update_Slots();
 }
 
@@ -381,7 +381,7 @@ void RadioListInterface::Unknown_5E9160(int state, std::string name)  // NAME 1 
 			break;
 		}
 	}
-	Unknown_5E8240();
+	Update_Players();
 	Update_Slots();
 }
 

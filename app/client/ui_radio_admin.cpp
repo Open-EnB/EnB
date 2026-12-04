@@ -103,7 +103,7 @@ void RadioAdminInterface::Deactivate()
 void RadioAdminInterface::Update_Render()
 {
 	Update_List_Slider();
-	Unknown_5E5200();
+	Update_Highlights();
 }
 
 // 0x5E4B80
@@ -211,7 +211,7 @@ void RadioAdminInterface::Rebuild_Sorted_Names()
 }
 
 // 0x5E5200
-void RadioAdminInterface::Unknown_5E5200()
+void RadioAdminInterface::Update_Highlights()	// NAME 5 thunk confirmed; was Unknown_5E5200
 {
 	float x;
 	float y;

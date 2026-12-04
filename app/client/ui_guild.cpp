@@ -237,7 +237,7 @@ void GuildInterface::Deactivate()
 void GuildInterface::Update_Render()
 {
 	Update_List_Slider();
-	Unknown_81B350();
+	Update_Highlights();
 	Unknown_81CB90();
 	if (Client->As_Space_Client()->Is_Guilded() && GuildListWindow && GuildListWindow->Active) {
 		if (GuildListWindow->State == 1) {
@@ -404,7 +404,7 @@ void GuildInterface::Unknown_81AE10()
 }
 
 // 0x81AEB0
-void GuildInterface::Unknown_81AEB0()
+void GuildInterface::Update_Players()	// NAME 5 thunk probable; was Unknown_81AEB0
 {
 	Clear_Members();
 	for (std::list<UIGuildMemberClass *>::iterator node = Unknown0DC.begin(); node != Unknown0DC.end(); node++) {
@@ -459,7 +459,7 @@ void GuildInterface::Unknown_81AEB0()
 }
 
 // 0x81B350
-void GuildInterface::Unknown_81B350()
+void GuildInterface::Update_Highlights()	// NAME 5 thunk confirmed; was Unknown_81B350
 {
 	float x;
 	float y;
@@ -599,7 +599,7 @@ void GuildInterface::Unknown_81C380(std::vector<std::string> lines)
 		Parse_Member_Line(*it, member->Name, member->Location);
 		Unknown0DC.push_back(member);
 	}
-	Unknown_81AEB0();
+	Update_Players();
 	Enable_Buttons(true);
 	Update_Slots();
 }
