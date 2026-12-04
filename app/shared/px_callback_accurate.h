@@ -54,7 +54,7 @@ class PxCallbackAccurate : public PxProcessNode, public PxCallback  // NAME 5: t
 {
 public:
 	PxCallbackAccurate(PxObject *object, PxCallbackFunction callback);		// 0x44E020  // NAME 2 [object, callback]: what it stores
-	PxCallbackAccurate(PxObject *object, const PxCallbackAccurate &src);	// 0x44E260 (only the function is copied)  // NAME 2 [object, src]: as the boxes'
+	protected: PxCallbackAccurate(PxObject *object, const PxCallbackAccurate &src); public:	// 0x44E260 (only the function is copied)  // NAME 5 thunk confirmed [object 2 builder, src 2 builder]: protected (IAE), 8 of 800 non-virtual ctor / dtor slots, chance 1.1e-10; params as the boxes'
 	protected: virtual ~PxCallbackAccurate(); public:											// 0x44E390 (deleting 0x44E1A0)  // NAME 5: thunk order confirmed, binary.md 5.11
 
 	virtual void Process();								// 0x44F2F0 (node slot +0x04)

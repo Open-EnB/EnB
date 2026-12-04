@@ -25194,5 +25194,29 @@
   "symbol": "??_GRObjEffectClass@@MAEPAXI@Z",
   "evidence": "thunk order (AS from S2, run 2026-12-04): protected virtual destructor, 12 of 985 virtual dtor / scalar-deleting slots, family chance 2.5e-16 (proven)",
   "replaces": "??_GRObjEffectClass@@UAEPAXI@Z"
+ },
+ {
+  "address": "0x4F7930",
+  "symbol": "??0SignalBaseClass@@IAE@XZ",
+  "evidence": "thunk order (AS from S2, run 2026-12-04): protected (IAE) non-virtual ctor / dtor, 8 of 800 slots, family chance 1.1e-10 (proven)",
+  "replaces": "??0SignalBaseClass@@QAE@XZ"
+ },
+ {
+  "address": "0x4F7960",
+  "symbol": "??1SignalBaseClass@@IAE@XZ",
+  "evidence": "thunk order (AS from S2, run 2026-12-04): protected (IAE) non-virtual ctor / dtor, 8 of 800 slots, family chance 1.1e-10 (proven)",
+  "replaces": "??1SignalBaseClass@@QAE@XZ"
+ },
+ {
+  "address": "0x44E260",
+  "symbol": "??0PxCallbackAccurate@@IAE@PAVPxObject@@ABV0@@Z",
+  "evidence": "thunk order (AS from S2, run 2026-12-04): protected (IAE) non-virtual ctor / dtor, 8 of 800 slots, family chance 1.1e-10 (proven)",
+  "replaces": "??0PxCallbackAccurate@@QAE@PAVPxObject@@ABV0@@Z"
+ },
+ {
+  "address": "0x51F900",
+  "symbol": "??0ClientItemPropertyClass@@IAE@XZ",
+  "evidence": "thunk order (AS from S2, run 2026-12-04): protected (IAE) non-virtual ctor / dtor, 8 of 800 slots, family chance 1.1e-10 (proven)",
+  "replaces": "??0ClientItemPropertyClass@@QAE@XZ"
  }
 ]

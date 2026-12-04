@@ -67,8 +67,8 @@ public:
 	typedef std::vector<CallbackList::iterator *> IteratorVector;	// NAME 1: neutral (D10)
 	typedef std::hash_map<unsigned int, CallbackList> SignalHashMap;	// NAME 1: neutral (D10); the client's hashtable<pair<const unsigned int, list<CallbackClass *> >, ...>::find_or_insert 0x4F8F00
 
-	SignalBaseClass();									// 0x4F7930
-	~SignalBaseClass();									// 0x4F7960
+	protected: SignalBaseClass(); public:									// 0x4F7930  // NAME 5 thunk confirmed: protected (IAE), 8 of 800 non-virtual ctor / dtor slots, chance 1.1e-10
+	protected: ~SignalBaseClass(); public:									// 0x4F7960  // NAME 5 thunk confirmed: protected (IAE), 8 of 800 non-virtual ctor / dtor slots, chance 1.1e-10
 
 protected:
 	void Delete_All(CallbackList &list);					// 0x4F79A0: deletes a list's callbacks and empties it (the destructors)  // NAME 1: what it does
