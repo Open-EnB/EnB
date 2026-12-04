@@ -7,11 +7,11 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 
 | Score | Meaning | Names | Of them in the old form |
 |---|---|---|---|
-| 5 | the client names it (a string, RTTI, an assert, `__FILE__`, the thunk order) | 3721 | 644 |
+| 5 | the client names it (a string, RTTI, an assert, `__FILE__`, the thunk order) | 3744 | 644 |
 | 4 | unused | 0 | 0 |
-| 3 | two models agree, and the name follows the conventions | 6146 | 0 |
-| 2 | one namer's description of what it is or does | 9209 | 3050 |
-| 1 | does not describe: a placeholder, a filler name (untagged declarations score 1 too: declcensus.py) | 17421 | 4759 |
+| 3 | two models agree, and the name follows the conventions | 6141 | 0 |
+| 2 | one namer's description of what it is or does | 9221 | 3047 |
+| 1 | does not describe: a placeholder, a filler name (untagged declarations score 1 too: declcensus.py) | 17414 | 4752 |
 
 ## For review (score 3 and below)
 
@@ -3358,11 +3358,9 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `frame` | `app/client/gd_gauge.h:82` | the base's |
 | 1 | `indicator` | `app/client/gd_gauge.h:82` | the base's |
 | 1 | `Unknown_24` | `app/client/gd_gauge.h:82` | untagged neutral name |
-| 1 | `value` | `app/client/gd_gauge.h:84` | what it stores |
 | 1 | `value` | `app/client/gd_gauge.h:85` | what it stores |
-| 1 | `mesh` | `app/client/gd_gauge.h:96` | neutral: parameter of TrailGaugeGadgetClass |
-| 1 | `format` | `app/client/gd_gauge.h:96` | neutral: parameter of TrailGaugeGadgetClass |
-| 1 | `value` | `app/client/gd_gauge.h:98` | the base's |
+| 1 | `mesh` | `app/client/gd_gauge.h:96` | neutral: parameter of DelayGaugeGadget |
+| 1 | `format` | `app/client/gd_gauge.h:96` | neutral: parameter of DelayGaugeGadget |
 | 1 | `value` | `app/client/gd_gauge.h:99` | the base's |
 | 1 | `Unknown_66A4E0` | `app/client/gd_inv_slider.cpp:38` | untagged neutral name |
 | 1 | `Unknown_66A3C0` | `app/client/gd_inv_slider.cpp:59` | untagged neutral name |
@@ -3485,7 +3483,6 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown_80` | `app/client/gd_robj.h:45` | untagged neutral name |
 | 1 | `Unknown_84` | `app/client/gd_robj.h:46` | neutral: 0x671150's FAIL_IF '!scut_gadg' (was int arg) |
 | 1 | `Unknown_8C` | `app/client/gd_robj.h:48` | untagged neutral name |
-| 1 | `robj` | `app/client/gd_robj.h:50` | neutral |
 | 1 | `style` | `app/client/gd_robj.h:51` | neutral: parameter of Set_Font_Style |
 | 1 | `Unknown_9C` | `app/client/gd_robj.h:52` | untagged neutral name |
 | 1 | `Unknown_A0` | `app/client/gd_robj.h:53` | untagged neutral name |
@@ -7633,7 +7630,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `r` | `app/client/ui_attrb_skill_panel.cpp:151` | neutral (D10) |
 | 1 | `g` | `app/client/ui_attrb_skill_panel.cpp:151` | neutral (D10) |
 | 1 | `b` | `app/client/ui_attrb_skill_panel.cpp:151` | neutral (D10) |
-| 1 | `Unknown_548D60` | `app/client/ui_attrb_skill_panel.cpp:157` | untagged neutral name |
+| 1 | `SkillInfoPanelInterface::Unknown_548D60` | `app/client/ui_attrb_skill_panel.cpp:157` | neutral |
 | 1 | `Unknown_818200` | `app/client/ui_attrb_skill_panel.cpp:165` | untagged neutral name |
 | 1 | `Unknown_6D0A70` | `app/client/ui_attrb_skill_panel.cpp:185` | untagged neutral name |
 | 1 | `Unknown_8182A0` | `app/client/ui_attrb_skill_panel.cpp:190` | untagged neutral name |
@@ -10807,10 +10804,6 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `layer` | `app/client/ui_popupmsg.h:32` | as LoginInterface's |
 | 1 | `arg` | `app/client/ui_popupmsg.h:36` | neutral: parameter of Change_View |
 | 1 | `Unknown0B4` | `app/client/ui_popupmsg.h:44` | untagged neutral name |
-| 1 | `UIPowerGaugeClass` | `app/client/ui_power.cpp:20` | neutral (D10) |
-| 1 | `mesh` | `app/client/ui_power.cpp:23` | what 0x5DBFC0 passes |
-| 1 | `format` | `app/client/ui_power.cpp:23` | what 0x5DBFC0 passes |
-| 1 | `sound` | `app/client/ui_power.cpp:23` | what 0x5DBFC0 passes |
 | 1 | `UnknownPowerParentClass` | `app/client/ui_power.cpp:36` | untagged neutral name |
 | 1 | `Unknown_28` | `app/client/ui_power.cpp:42` | untagged neutral name |
 | 1 | `Get_Unknown64` | `app/client/ui_power.cpp:46` | untagged neutral name |
@@ -18984,16 +18977,21 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `pip` | `app/client/gd_galaxy_map.h:27` | builder: parameter of GalaxyMapGadgetClass |
 | 2 | `Is_Over` | `app/client/gd_galaxy_map.h:30` | d24: override of the NAME 5 virtual |
 | 2 | `GalaxyMap` | `app/client/gd_galaxy_map.h:36` | builder: the asserts' |
-| 2 | `GaugeGadget::Set_Render_Obj` | `app/client/gd_gauge.cpp:95` | builder |
+| 2 | `GaugeGadget::Change_Render_Obj` | `app/client/gd_gauge.cpp:95` | builder |
+| 2 | `value` | `app/client/gd_gauge.cpp:113` | builder: parameter of GaugeGadget::Update_Render |
+| 2 | `DelayGaugeGadget::Update_Render` | `app/client/gd_gauge.cpp:177` | builder |
 | 2 | `changed` | `app/client/gd_gauge.cpp:179` | builder |
+| 2 | `DelayGaugeGadget::Force_Value` | `app/client/gd_gauge.cpp:204` | builder |
 | 2 | `Gauge` | `app/client/gd_gauge.h:72` | builder: the asserts' |
 | 2 | `mesh` | `app/client/gd_gauge.h:80` | builder: parameter of GaugeGadget |
 | 2 | `format` | `app/client/gd_gauge.h:80` | builder: parameter of GaugeGadget |
-| 2 | `Set_Value` | `app/client/gd_gauge.h:84` | what it does |
+| 2 | `robj` | `app/client/gd_gauge.h:83` | builder: parameter of Change_Render_Obj |
+| 2 | `value` | `app/client/gd_gauge.h:84` | builder: parameter of Update_Render |
 | 2 | `Force_Value` | `app/client/gd_gauge.h:85` | what it does |
 | 2 | `Does_Exist` | `app/client/gd_gauge.h:87` | builder: what it tells |
 | 2 | `Exists` | `app/client/gd_gauge.h:88` | as ui_experience.cpp's bars' |
 | 2 | `Current` | `app/client/gd_gauge.h:89` | builder: the assert's |
+| 2 | `value` | `app/client/gd_gauge.h:98` | builder: parameter of Update_Render |
 | 2 | `GadgetInvSlider::GadgetInvSlider` | `app/client/gd_inv_slider.cpp:22` | builder |
 | 2 | `layer` | `app/client/gd_inv_slider.cpp:22` | builder: parameter of GadgetInvSlider::GadgetInvSlider |
 | 2 | `Set_Value` | `app/client/gd_inv_slider.cpp:129` | d24: override of the NAME 5 virtual |
@@ -19025,9 +19023,10 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `StickySave` | `app/client/gd_proxy.h:42` | builder: the assert's |
 | 2 | `gd_resize.h` | `app/client/gd_resize.h:16` | d24: header name assumed from the client's gd_resize.cpp |
 | 2 | `ResizeGadget` | `app/client/gd_resize.h:25` | d24: class-from-file (D24) for app\Client\gd_resize.cpp |
+| 2 | `robj` | `app/client/gd_robj.cpp:51` | builder: parameter of RenderObjGadgetClass::Change_Render_Obj |
 | 2 | `gd_robj.h` | `app/client/gd_robj.h:18` | d24: header name assumed from the client's gd_robj.cpp |
 | 2 | `RenderObjGadgetClass` | `app/client/gd_robj.h:29` | d24: class-from-file (D24) for app\Client\gd_robj.cpp |
-| 2 | `Set_Render_Obj` | `app/client/gd_robj.h:50` | as Peek_Render_Obj |
+| 2 | `robj` | `app/client/gd_robj.h:50` | builder: parameter of Change_Render_Obj |
 | 2 | `Peek_Render_Obj` | `app/client/gd_robj.h:55` | builder: the FAIL_IF's |
 | 2 | `RObj` | `app/client/gd_robj.h:64` | builder: the assert's |
 | 2 | `gd_scut_proxy.h` | `app/client/gd_scut_proxy.h:18` | the link order puts the file between gd_robj.cpp and gd_selct.cpp; what it holds |
@@ -19076,6 +19075,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `StarmapPIP` | `app/client/gd_starmap.h:35` | builder: the asserts' |
 | 2 | `TextEditorGadget::TextEditorGadget` | `app/client/gd_text_editor.cpp:119` | builder |
 | 2 | `slider` | `app/client/gd_text_editor.cpp:119` | builder: parameter of TextEditorGadget::TextEditorGadget |
+| 2 | `robj` | `app/client/gd_text_editor.cpp:165` | builder: parameter of TextEditorGadget::Change_Render_Obj |
 | 2 | `move` | `app/client/gd_text_editor.cpp:444` | builder: the cursor move |
 | 2 | `Offset_From_First_Line` | `app/client/gd_text_editor.cpp:567` | builder: what it returns |
 | 2 | `editor` | `app/client/gd_text_editor.cpp:567` | builder: parameter of Offset_From_First_Line |
@@ -19083,7 +19083,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `view` | `app/client/gd_text_editor.cpp:625` | builder: what it holds |
 | 2 | `view` | `app/client/gd_text_editor.cpp:630` | builder: what it holds |
 | 2 | `slider` | `app/client/gd_text_editor.h:32` | builder: parameter of TextEditorGadget |
-| 2 | `Set_Render_Obj` | `app/client/gd_text_editor.h:40` | the base's |
+| 2 | `robj` | `app/client/gd_text_editor.h:40` | builder: parameter of Change_Render_Obj |
 | 2 | `Set_Text` | `app/client/gd_text_editor.h:43` | what it does |
 | 2 | `Insert_Text` | `app/client/gd_text_editor.h:44` | what it does |
 | 2 | `Update_Lines` | `app/client/gd_text_editor.h:47` | what it does |
@@ -21814,6 +21814,10 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `ui_popupmsg.cpp` | `app/client/ui_popupmsg.cpp:61` | builder: the G_ASSERT's |
 | 2 | `Process_Input` | `app/client/ui_popupmsg.h:35` | d24: override of the NAME 5 virtual |
 | 2 | `view` | `app/client/ui_popupmsg.h:36` | builder: parameter of Change_View |
+| 2 | `mesh` | `app/client/ui_power.cpp:23` | builder: parameter of PowerGaugeClass |
+| 2 | `format` | `app/client/ui_power.cpp:23` | builder: parameter of PowerGaugeClass |
+| 2 | `sound` | `app/client/ui_power.cpp:23` | builder: parameter of PowerGaugeClass |
+| 2 | `value` | `app/client/ui_power.cpp:25` | builder: parameter of Update_Render |
 | 2 | `aux` | `app/client/ui_power.cpp:106` | builder |
 | 2 | `time` | `app/client/ui_power.cpp:107` | builder |
 | 2 | `percent` | `app/client/ui_power.cpp:109` | builder |
@@ -21826,6 +21830,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `field` | `app/client/ui_power.cpp:138` | builder |
 | 2 | `max` | `app/client/ui_power.cpp:139` | builder: the hull's maximum |
 | 2 | `cur` | `app/client/ui_power.cpp:140` | builder: the hull's current points |
+| 2 | `PowerGaugeClass::Update_Render` | `app/client/ui_power.cpp:176` | builder |
 | 2 | `Parent` | `app/client/ui_power.h:20` | builder: parameter of UnknownPowerParentClass |
 | 2 | `parent` | `app/client/ui_power.h:20` | builder: parameter of UnknownPowerParentClass |
 | 2 | `uimesh` | `app/client/ui_proc.h:23` | builder: the FAIL_IFs' '!uimesh' (0x5DCD20 l.36) |
@@ -27776,10 +27781,8 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 3 | `Highlight` | `app/client/gd_dynamicwindow.h:36` | agree qwen+sonnet: what it does |
 | 3 | `GAUGE_OBJ_NAME_SIZE` | `app/client/gd_gauge.cpp:14` | agree qwen+sonnet: neutral (D10): the asserts' 'size' |
 | 3 | `robj` | `app/client/gd_gauge.cpp:158` | agree qwen+sonnet |
-| 3 | `robj` | `app/client/gd_gauge.h:83` | agree qwen+sonnet: the base's |
 | 3 | `Get_Value` | `app/client/gd_gauge.h:86` | agree qwen+sonnet: what it returns |
-| 3 | `TrailGaugeGadgetClass` | `app/client/gd_gauge.h:93` | agree qwen+sonnet: neutral (D10): what the second bar does |
-| 3 | `TrailGaugeGadgetClass` | `app/client/gd_gauge.h:96` | agree qwen+sonnet: the base's |
+| 3 | `DelayGaugeGadget` | `app/client/gd_gauge.h:96` | agree qwen+sonnet: the base's |
 | 3 | `Trail` | `app/client/gd_gauge.h:101` | agree qwen+sonnet: neutral (D10): what it does |
 | 3 | `TrailAccel` | `app/client/gd_gauge.h:102` | agree qwen+sonnet: its type and whose it is |
 | 3 | `TrailOffset` | `app/client/gd_gauge.h:103` | agree qwen+sonnet: what 0x669C70 does with it |
@@ -29152,7 +29155,6 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 3 | `RankFont` | `app/client/ui_attrb.h:43` | agree qwen+sonnet; was Unknown9C |
 | 3 | `CreditsFont` | `app/client/ui_attrb.h:44` | agree qwen+sonnet; was UnknownA0 |
 | 3 | `AvatarPip` | `app/client/ui_attrb.h:46` | agree qwen+sonnet: its class's |
-| 3 | `SkillPanelClass` | `app/client/ui_attrb.h:57` | agree qwen+sonnet; was Unknown548D60Class: neutral (D10), as ui_attrb_skills.cpp's |
 | 3 | `skill` | `app/client/ui_attrb.h:64` | agree qwen+sonnet: as ui_attrb_skills.cpp's |
 | 3 | `Set_Upgrade_Enabled` | `app/client/ui_attrb.h:65` | agree qwen+sonnet; was Unknown_5494E0: neutral |
 | 3 | `on` | `app/client/ui_attrb.h:65` | agree: parameter of Set_Upgrade_Enabled |
@@ -29997,9 +29999,8 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 3 | `key` | `app/client/ui_petition.h:20` | agree: parameter of Process_Input |
 | 3 | `key` | `app/client/ui_petition.h:23` | agree qwen+sonnet: Unknown_68's |
 | 3 | `Buttons` | `app/client/ui_petition.h:27` | agree qwen+sonnet: what they are |
-| 3 | `UIPetitionAvatarPipClass` | `app/client/ui_petition_avatar_pip.h:15` | agree qwen+sonnet: (2 d24) / class-from-file (D24) for ui_petition_avatar_pip.cpp |
-| 3 | `UIPetitionAvatarPipClass` | `app/client/ui_petition_avatar_pip.h:18` | agree qwen+sonnet: ChatPanelUIBase's |
-| 3 | `client` | `app/client/ui_petition_avatar_pip.h:18` | agree: parameter of UIPetitionAvatarPipClass |
+| 3 | `PetitionAvatarPIPInterface` | `app/client/ui_petition_avatar_pip.h:18` | agree qwen+sonnet: ChatPanelUIBase's |
+| 3 | `client` | `app/client/ui_petition_avatar_pip.h:18` | agree: parameter of PetitionAvatarPIPInterface |
 | 3 | `Avatar` | `app/client/ui_petition_avatar_pip.h:25` | agree qwen+sonnet: what it holds |
 | 3 | `button` | `app/client/ui_petition_entry.cpp:50` | agree qwen+sonnet: neutral (D10) |
 | 3 | `text` | `app/client/ui_petition_entry.cpp:258` | agree qwen+sonnet: neutral (D10) |
@@ -30072,7 +30073,6 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 3 | `CharacterView` | `app/client/ui_popupmsg.h:42` | agree qwen+sonnet: as LoginInterface's |
 | 3 | `Model` | `app/client/ui_popupmsg.h:43` | agree qwen+sonnet: what it holds |
 | 3 | `Buttons` | `app/client/ui_popupmsg.h:45` | agree qwen+sonnet: neutral (D10) |
-| 3 | `value` | `app/client/ui_power.cpp:25` | agree qwen+sonnet: the base's |
 | 3 | `SoundName` | `app/client/ui_power.cpp:27` | agree qwen+sonnet; was Sound: what the warning's name takes |
 | 3 | `value` | `app/client/ui_power.cpp:110` | agree qwen+sonnet |
 | 3 | `value` | `app/client/ui_power.cpp:122` | agree qwen+sonnet |
@@ -32810,7 +32810,7 @@ The thunk order: retail's decorated name hashes into its slot of LINK's thunk ta
 | thunk A | 393 |
 | thunk B | 4 |
 | thunk C | 29 |
-| thunk confirmed | 1756 |
+| thunk confirmed | 1779 |
 | thunk confirmed agree qwen+sonnet | 1 |
 | thunk confirmed builder | 3 |
 | thunk probable | 458 |
