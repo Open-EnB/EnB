@@ -660,8 +660,8 @@ void LineDisplayInterface::Update_Mission_Messages()
 	PlayerAuxDataClass *ad_player = sclient->AuxData;  // NAME 2 builder
 	FAIL_IF(!ad_player) return;
 
-	AuxDataName name("Missions");
-	DeltaItemArrayClass<DeltaMission> *missions = Unknown_Find_Set_Field<DeltaItemArrayClass<DeltaMission> >((DeltaContainer *)ad_player, name);
+
+	DeltaItemArrayClass<DeltaMission> *missions = Unknown_Find_Set_Field<DeltaItemArrayClass<DeltaMission> >((DeltaContainer *)ad_player, "Missions");	// NAME 2 builder
 	if (missions && missions->Is_Changed()) {
 		if (MissionsInitialized) {
 			for (int i = 0; i < 12; i++) {

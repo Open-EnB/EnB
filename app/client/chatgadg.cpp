@@ -677,8 +677,8 @@ bool ChatGadgetClass::Insert_Target_Position()
 		char text[0x100];
 		text[0] = 0;
 		if (target->AuxData != NULL) {
-			AuxDataName field("Name");
-			DeltaString *name = Unknown_Find_Set_Field<DeltaString>((DeltaContainer *)target->AuxData, field);
+
+			DeltaString *name = Unknown_Find_Set_Field<DeltaString>((DeltaContainer *)target->AuxData, "Name");	// NAME 2 builder: the target's set Name field
 			const char *string = name->String;
 
 			if (string != NULL && *string != 0) {
@@ -732,8 +732,8 @@ bool ChatGadgetClass::Reply_To_Target()
 	FAIL_IF(!chatpanel) return(false);
 	ClientObjectClass *target;
 	if (sclient->MainView != NULL && (target = sclient->MainView->Get_Target_Object()) != NULL && target->Unknown_6F5A40() && target->AuxData != NULL) {
-		AuxDataName field("Owner");
-		DeltaString *owner = Unknown_Find_Set_Field<DeltaString>((DeltaContainer *)target->AuxData, field);
+
+		DeltaString *owner = Unknown_Find_Set_Field<DeltaString>((DeltaContainer *)target->AuxData, "Owner");	// NAME 2 builder: the target's set Owner field
 		const char *string = owner->String;
 
 		if (string != NULL && *string != 0) {

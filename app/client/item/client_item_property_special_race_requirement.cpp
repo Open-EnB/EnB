@@ -110,8 +110,8 @@ bool ClientItemPropertySpecialRaceRequirementClass::Is_Usable()
 {
 	DeltaContainer *aux_data = (DeltaContainer *)SpaceClient->AuxData;
 	FAIL_IF(!aux_data) return(false);
-	AuxDataName name("RPGInfo.Race");
-	DeltaTemplate<RaceType> *race_aux_data = Unknown_Find_Set_Field<DeltaTemplate<RaceType> >(aux_data, name);	// NAME 2 builder
+
+	DeltaTemplate<RaceType> *race_aux_data = Unknown_Find_Set_Field<DeltaTemplate<RaceType> >(aux_data, "RPGInfo.Race");	// NAME 2 builder
 	FAIL_IF(!race_aux_data) return(false);
 	if (Races & (1 << race_aux_data->Value)) { return(false); } return(true);
 }

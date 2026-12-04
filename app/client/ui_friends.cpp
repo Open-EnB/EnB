@@ -666,8 +666,8 @@ void UIFriendsClass::Add_Target_As_Friend()
 void UIFriendsClass::Unknown_591C30()
 {
 	DeltaContainer *aux = (DeltaContainer *)Client->As_Space_Client()->AuxData;	// NAME 2 builder: the space client's AuxData, the player root
-	AuxDataName field("GroupInfo");
-	DeltaGroupContainer *group = Unknown_Find_Set_Field<DeltaGroupContainer>(aux, field);	// NAME 2 builder: the player's GroupInfo aux field, when set
+
+	DeltaGroupContainer *group = Unknown_Find_Set_Field<DeltaGroupContainer>(aux, "GroupInfo");	// NAME 2 builder: the player's GroupInfo aux field, when set
 	if (group) {
 		for (int i = 0; i < 5; i++) {
 			DeltaGroupMember *member = (DeltaGroupMember *)group->Members.Children[i];

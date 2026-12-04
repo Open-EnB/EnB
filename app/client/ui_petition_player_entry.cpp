@@ -317,11 +317,9 @@ bool UIPetitionPlayerNameClass::Process_Input(int key)
 				ClientObjectClass *target = sclient->Get_Target();	// NAME 3 agree qwen+sonnet: neutral (D10)
 				if (target && target->Type == 1) {
 					SoundLibrary::Play_2D_Sound("fontclick.wav", 2);
-					AuxDataName owner("Owner");
-					DeltaString *t = Unknown_Find_Set_Field<DeltaString>((DeltaContainer *)target->AuxData, owner);	// NAME 1: neutral (D10)
+					DeltaString *t = Unknown_Find_Set_Field<DeltaString>((DeltaContainer *)target->AuxData, "Owner");	// NAME 1: neutral (D10)
 					if (!t) {
-						AuxDataName field("Name");
-						t = Unknown_Find_Set_Field<DeltaString>((DeltaContainer *)target->AuxData, field);
+						t = Unknown_Find_Set_Field<DeltaString>((DeltaContainer *)target->AuxData, "Name");
 					}
 					const char *name = t ? t->String : "Unknown";	// NAME 3 agree qwen+sonnet: neutral (D10)
 					bool append = NameEditor->TextChanged;	// NAME 3 agree qwen+sonnet: neutral (D10)

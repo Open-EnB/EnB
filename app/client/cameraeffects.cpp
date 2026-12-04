@@ -96,21 +96,21 @@ void CameraEffectsClass::Unknown_34()
 	if (client && client->Get_Ship()) {
 		DeltaContainer *aux = (DeltaContainer *)client->Get_Ship()->AuxData;
 		if (aux) {
-			DeltaTemplate<float> *field = Unknown_Find_Changed_Field_By_String<DeltaTemplate<float> >(aux, "Shake.ForceX");	// NAME 2 builder: the Shake.Force* / Shake.Damage field (auxdata.h's finds by string)
+			DeltaTemplate<float> *field = Unknown_Find_Changed_Field_By_Name<DeltaTemplate<float> >(aux, "Shake.ForceX");	// NAME 2 builder: the Shake.Force* / Shake.Damage field (auxdata.h's finds, the name a literal)
 			if (field) {
 				Vector3 force;
 				force.X = field->Value;
 				force.Y = 0.0f;
 				force.Z = 0.0f;
-				field = Unknown_Find_Set_Field_By_String<DeltaTemplate<float> >(aux, "Shake.ForceY");
+				field = Unknown_Find_Set_Field<DeltaTemplate<float> >(aux, "Shake.ForceY");
 				if (field) force.Y = field->Value;
-				field = Unknown_Find_Set_Field_By_String<DeltaTemplate<float> >(aux, "Shake.ForceZ");
+				field = Unknown_Find_Set_Field<DeltaTemplate<float> >(aux, "Shake.ForceZ");
 				if (field) force.Z = field->Value;
 				if (force.Y + force.X + force.Z != 0.0) {
 					new UnknownAFFE64Class(this, force);
 				}
 			}
-			field = Unknown_Find_Changed_Field_By_String<DeltaTemplate<float> >(aux, "Shake.Damage");
+			field = Unknown_Find_Changed_Field_By_Name<DeltaTemplate<float> >(aux, "Shake.Damage");
 			if (field) {
 				float damage = field->Value;
 				new UnknownAFFE84Class(this, damage);
@@ -299,10 +299,10 @@ UnknownAFFE84Class::UnknownAFFE84Class(CameraEffectsClass *owner, float damage) 
 	if (aux == NULL) {
 		return;
 	}
-	AuxDataName max_name("MaxShieldPower");
-	DeltaTemplate<float> *max_power = Unknown_Find_Set_Field<DeltaTemplate<float> >(aux, max_name);	// NAME 2 builder: the 'MaxShieldPower' field
-	AuxDataName percent_name("ShieldPercent");
-	DeltaInterpolator *percent = Unknown_Find_Set_Field<DeltaInterpolator>(aux, percent_name);	// NAME 2 builder: the 'ShieldPercent' field
+
+	DeltaTemplate<float> *max_power = Unknown_Find_Set_Field<DeltaTemplate<float> >(aux, "MaxShieldPower");	// NAME 2 builder: the 'MaxShieldPower' field
+
+	DeltaInterpolator *percent = Unknown_Find_Set_Field<DeltaInterpolator>(aux, "ShieldPercent");	// NAME 2 builder: the 'ShieldPercent' field
 	float power;
 	if (max_power) power = max_power->Value;
 	else power = damage * 4.0f;

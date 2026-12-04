@@ -2240,7 +2240,7 @@ void StarbaseAvatarCreationInterface::Unknown_551520(bool any)
 	if (any) {
 		money = Unknown_Find_Set_Field<DeltaTemplate<MoneyType> >(aux, "Money");
 	} else {
-		money = Unknown_Find_Changed_Field_By_String<DeltaTemplate<MoneyType> >(aux, "Money");
+		money = Unknown_Find_Changed_Field_By_Name<DeltaTemplate<MoneyType> >(aux, "Money");
 	}
 	if (money) {
 		Credits = money->Value;

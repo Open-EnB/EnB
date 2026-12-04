@@ -38,8 +38,8 @@ ClientLegoRootClass::ClientLegoRootClass(ClientObjectClass &client_object) :
 {
 	G_ASSERT(client_object.AuxData);
 	if (client_object.AuxData) {
-		AuxDataName name("Legos");
-		AuxData = Unknown_Find_Field<DeltaLegoClass>((DeltaContainer *)client_object.AuxData, name);
+
+		AuxData = Unknown_Find_Field<DeltaLegoClass>((DeltaContainer *)client_object.AuxData, "Legos");
 		if (AuxData) {
 			unsigned int count = AuxData->Attachments.Get_Size();
 			AttachmentIDs.resize(count);

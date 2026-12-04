@@ -98,9 +98,9 @@ void InvDataPeekClass::Attach(DeltaContainer *root)
 			}
 		}
 		if (HasMounts) {
-			AuxDataName mounts_name("Inventory.Mounts");  // NAME 3 agree qwen+sonnet: neutral (D10)
-			Mounts = Unknown_Find_Set_Field<DeltaArray<InvSlotStruct> >(root,
-				mounts_name);
+			Mounts = Unknown_Find_Set_Field<DeltaArray<InvSlotStruct> >(root, "Inventory.Mounts");
+
+
 			G_ASSERT(Mounts);
 		}
 	}

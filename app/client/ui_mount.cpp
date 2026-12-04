@@ -272,15 +272,15 @@ void UIMountClass::Build_Mount_Points()
 
 	DeltaContainer *auxdata = (DeltaContainer *)cobj->AuxData;
 	FAIL_IF(!auxdata) return;
-	DeltaString *model_name;
-	{ AuxDataName model_field("Inventory.EquipMountModel"); model_name = Unknown_Find_Set_Field<DeltaString>(auxdata, model_field); }
+	DeltaString *model_name = Unknown_Find_Set_Field<DeltaString>(auxdata, "Inventory.EquipMountModel");	// NAME 2 builder
+
 	if (!model_name) return;
 	const char *model_file = model_name->Get();
-	DeltaArray<InvSlotStruct> *mounts;  // NAME 2 builder
-	{ AuxDataName mounts_field("Inventory.Mounts"); mounts = Unknown_Find_Set_Field<DeltaArray<InvSlotStruct> >(auxdata, mounts_field); }  // NAME 2 builder
+	DeltaArray<InvSlotStruct> *mounts = Unknown_Find_Set_Field<DeltaArray<InvSlotStruct> >(auxdata, "Inventory.Mounts");  // NAME 2 builder
+
 	if (!mounts) return;
-	DeltaItemArrayClass<DeltaString> *bone_names;
-	{ AuxDataName bones_field("Inventory.MountBoneNames"); bone_names = Unknown_Find_Set_Field<DeltaItemArrayClass<DeltaString> >(auxdata, bones_field); }
+	DeltaItemArrayClass<DeltaString> *bone_names = Unknown_Find_Set_Field<DeltaItemArrayClass<DeltaString> >(auxdata, "Inventory.MountBoneNames");	// NAME 2 builder
+
 	if (!bone_names) return;
 
 	Model = AssetManager->Create_Render_Obj(model_file);

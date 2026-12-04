@@ -60,8 +60,8 @@ int SkillDataClass::Get_Skill_Points()
 {
 
 	FAIL_IF(!Peek_Aux_Data()) return(0);
-	AuxDataName name("RPGInfo.SkillPoints");
-	DeltaTemplate<int> *int_ptr = Unknown_Find_Set_Field<DeltaTemplate<int> >(Peek_Aux_Data(), name);	// NAME 1 neutral: restates the type
+
+	DeltaTemplate<int> *int_ptr = Unknown_Find_Set_Field<DeltaTemplate<int> >(Peek_Aux_Data(), "RPGInfo.SkillPoints");	// NAME 1 neutral: restates the type
 	FAIL_IF(!int_ptr) return(0);
 	return(int_ptr->Value);
 }
@@ -70,7 +70,7 @@ int SkillDataClass::Get_Skill_Points()
 int SkillDataClass::Get_Skill_Powerup_Start()
 {
 	FAIL_IF(!Peek_Aux_Data()) return(0);
-	AuxDataName name("RPGInfo.SkillPowerupStart"); DeltaTemplate<DurationClass> *time_ptr = Unknown_Find_Set_Field<DeltaTemplate<DurationClass> >(Peek_Aux_Data(), name);	// NAME 2 builder [name, time_ptr]
+	DeltaTemplate<DurationClass> *time_ptr = Unknown_Find_Set_Field<DeltaTemplate<DurationClass> >(Peek_Aux_Data(), "RPGInfo.SkillPowerupStart");	// NAME 2 builder [time_ptr]
 	FAIL_IF(!time_ptr) return(0);
 	return(time_ptr->Value.Get());
 }
@@ -78,7 +78,7 @@ int SkillDataClass::Get_Skill_Powerup_Start()
 int SkillDataClass::Get_Skill_Powerup_End()
 {
 	FAIL_IF(!Peek_Aux_Data()) return(0);
-	AuxDataName name("RPGInfo.SkillPowerupEnd"); DeltaTemplate<DurationClass> *time_ptr = Unknown_Find_Set_Field<DeltaTemplate<DurationClass> >(Peek_Aux_Data(), name);	// NAME 2 builder [name, time_ptr]
+	DeltaTemplate<DurationClass> *time_ptr = Unknown_Find_Set_Field<DeltaTemplate<DurationClass> >(Peek_Aux_Data(), "RPGInfo.SkillPowerupEnd");	// NAME 2 builder [time_ptr]
 	FAIL_IF(!time_ptr) return(0);
 	return(time_ptr->Value.Get());
 }
@@ -87,8 +87,8 @@ int SkillDataClass::Get_Skill_Powerup_End()
 int SkillDataClass::Get_Skill_Powerup_Ability_Number()
 {
 	FAIL_IF(!Peek_Aux_Data()) return(0);
-	AuxDataName name("RPGInfo.SkillPowerupAbilityNumber");
-	DeltaTemplate<int> *int_ptr = Unknown_Find_Set_Field<DeltaTemplate<int> >(Peek_Aux_Data(), name);	// NAME 1 neutral: restates the type
+
+	DeltaTemplate<int> *int_ptr = Unknown_Find_Set_Field<DeltaTemplate<int> >(Peek_Aux_Data(), "RPGInfo.SkillPowerupAbilityNumber");	// NAME 1 neutral: restates the type
 	FAIL_IF(!int_ptr) return(0);
 	return(int_ptr->Value);
 }

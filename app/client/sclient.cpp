@@ -1237,8 +1237,8 @@ void SpaceClientClass::Process_AI()	// NAME 5 string: WWPROFILE "SClient::Proces
 // when the player's ClientSendUITriggers field is set and positive
 void SpaceClientClass::Unknown_744560(int arg)	// NAME 1 neutral: a placeholder kept (sclient.h's; moved to the client's order only)
 {
-	AuxDataName name("ClientSendUITriggers");	// NAME 2 builder: the aux-data field's name it finds
-	DeltaTemplate<int> *t = Unknown_Find_Set_Field<DeltaTemplate<int> >((DeltaContainer *)AuxData, name);	// NAME 1 neutral: the ClientSendUITriggers field (a filler name)
+
+	DeltaTemplate<int> *t = Unknown_Find_Set_Field<DeltaTemplate<int> >(AuxData, "ClientSendUITriggers");	// NAME 1 neutral: the ClientSendUITriggers field (a filler name)
 	if (t && t->Value > 0) {
 		Send_Packet(&UITriggerPacketClass(Get_Avatar_ID(), arg));
 	}	Get_Avatar_ID();Get_Avatar_ID();	// device (D302): dead-read x2, holds 0x744560
@@ -4476,7 +4476,7 @@ void Unknown_74CA90(const char *filename)
 // 0x74D570 (the player is in a group: one of GroupInfo.Members' first five has a name)
 bool SpaceClientClass::Is_In_Group()
 {
-	AuxDataName name("GroupInfo"); DeltaGroupContainer *group = (DeltaGroupContainer *)Unknown_Find_Set_Field<DeltaContainer>(AuxData, name);	// NAME 2 builder [name, group]: the GroupInfo field's name and the set field
+	DeltaGroupContainer *group = (DeltaGroupContainer *)Unknown_Find_Set_Field<DeltaContainer>(AuxData, "GroupInfo");	// NAME 2 builder: the set GroupInfo field
 	if (group) {
 		for (int i = 0; i < 5; i++) {
 			const char *name = ((DeltaGroupMember *)group->Members.Children[i])->Name.String;
@@ -4489,7 +4489,7 @@ bool SpaceClientClass::Is_In_Group()
 // 0x74D690 (the player leads its group: GroupInfo.IsGroupLeader)
 bool SpaceClientClass::Is_Group_Leader()
 {
-	AuxDataName name("GroupInfo"); DeltaGroupContainer *group = (DeltaGroupContainer *)Unknown_Find_Set_Field<DeltaContainer>(AuxData, name);	// NAME 2 builder [name, group]: the GroupInfo field's name and the set field
+	DeltaGroupContainer *group = (DeltaGroupContainer *)Unknown_Find_Set_Field<DeltaContainer>(AuxData, "GroupInfo");	// NAME 2 builder: the set GroupInfo field
 	return(group && group->IsGroupLeader.Value);
 }
 
@@ -5233,7 +5233,7 @@ bool SpaceClientClass::Unknown_750B60()
 {
 	ClientObjectClass *avatar = Get_Avatar();
 	if (avatar && avatar->AuxData) {
-		AuxDataName name("IsIncapacitated"); DeltaTemplate<bool> *t = Unknown_Find_Set_Field<DeltaTemplate<bool> >((DeltaContainer *)avatar->AuxData, name);	// NAME 2 builder [name, t]: the IsIncapacitated field's name and the set field
+		DeltaTemplate<bool> *t = Unknown_Find_Set_Field<DeltaTemplate<bool> >((DeltaContainer *)avatar->AuxData, "IsIncapacitated");	// NAME 2 builder: the set IsIncapacitated field
 		if (t) return(t->Value);
 	}
 	return(false);

@@ -90,8 +90,8 @@ bool ClientItemPropertySpecialSkillRequirementClass::Is_Usable()
 {
 	DeltaContainer *aux_data = (DeltaContainer *)SpaceClient->AuxData;
 	FAIL_IF(!aux_data) return(false);
-	AuxDataName name("RPGInfo.Skills");
-	DeltaItemArrayClass<DeltaSkill> *skills_aux_data = Unknown_Find_Set_Field<DeltaItemArrayClass<DeltaSkill> >(aux_data, name); Skill.max_size(); Skill.max_size(); Skill.max_size();	// dead reads (D272)  // NAME 2 builder
+
+	DeltaItemArrayClass<DeltaSkill> *skills_aux_data = Unknown_Find_Set_Field<DeltaItemArrayClass<DeltaSkill> >(aux_data, "RPGInfo.Skills"); Skill.max_size(); Skill.max_size(); Skill.max_size();	// dead reads (D272)  // NAME 2 builder
 	FAIL_IF(!skills_aux_data) return(false);
 
 	int skill_index = SkillNamesDatabase::Find_Skill(Skill.c_str());

@@ -1387,7 +1387,7 @@ void MainViewClass::Render_Sea_Tint(Vector3 &arg)
 
 
 
-template<class C> inline C *Unknown_Find_Field_Layer(DeltaContainer *root, const AuxDataName &name) { return(Unknown_Find_Field<C>(root, name)); }  // device (D302): inline-helper, holds 0x512400	// NAME 1 [root 2, name 2]: neutral (D10): 0x512400's set lookup layer (the client calls Unknown_Find_Field out of line there, the other four through Unknown_Find_Set_Field)
+
 
 
 
@@ -1405,7 +1405,7 @@ void MainViewClass::Set_Camera(CameraClass *camera)
 }
 
 
-// 0x512400 (exact: the names in blocks give the client's slots, set and threat sharing esp+0x48; the set through one inline layer over Unknown_Find_Field, out of line with no ChangeState != 0 test as the client; Find_Object through the client local and the no-target scanner through a local (the client's registers); nine dead ChatPanel.Peek() at the end spend the budget as the client, D272)
+// 0x512400 (exact: every lookup one call through auxdata.h's finds with the field's name as a literal; the TargetGameID changed test through its changed find, as the client's [+0x70] above 1; Find_Object through the client local and the no-target scanner through a local (the client's registers); seven dead ChatPanel.Peek() at the end spend the budget as the client, D272: 7-9 exact under verify's compile, 5-6 and 10 not)
 void MainViewClass::Unknown_512400()
 {
 	if (!Cpit || !Cpit->Scan) return;
@@ -1415,26 +1415,26 @@ void MainViewClass::Unknown_512400()
 	if (!client) return;
 	ClientObjectClass *avatar = client->Get_Avatar();
 	if (!avatar || !avatar->AuxData) return;
-	AuxDataName target_name("TargetGameID");
-	DeltaTemplate<int> *target = Unknown_Find_Set_Field<DeltaTemplate<int> >((DeltaContainer *)avatar->AuxData, target_name);  // NAME 2 builder
+
+	DeltaTemplate<int> *target = Unknown_Find_Set_Field<DeltaTemplate<int> >((DeltaContainer *)avatar->AuxData, "TargetGameID");  // NAME 2 builder
 	if (!target) return;
-	{AuxDataName set_name("TargetGameID");
-	DeltaTemplate<int> *set = Unknown_Find_Field_Layer<DeltaTemplate<int> >((DeltaContainer *)avatar->AuxData, set_name);  // NAME 2 builder
-	if (set && set->Is_Changed() && Client) {
+
+	DeltaTemplate<int> *set = Unknown_Find_Changed_Field_By_Name<DeltaTemplate<int> >((DeltaContainer *)avatar->AuxData, "TargetGameID");  // NAME 2 builder
+	if (set && Client) {
 		TargetSelectClass *targeting = Client->Targeting;
 		if (targeting) {
 			targeting->Unknown10 = false;
 		} else {
 			G_ASSERT(targeting);
 		}
-	}}
+	}
 	if (current_id == (unsigned)target->Value) return;
-	DeltaString *threat_data_assessment; {AuxDataName threat_name("TargetThreat");
-	threat_data_assessment = Unknown_Find_Set_Field<DeltaString>((DeltaContainer *)avatar->AuxData, threat_name);}
-	DeltaString *threat_data_sound; {AuxDataName sound_name("TargetThreatSound");
-	threat_data_sound = Unknown_Find_Set_Field<DeltaString>((DeltaContainer *)avatar->AuxData, sound_name);}
-	DeltaTemplate<int> *threat_mob_level; {AuxDataName level_name("TargetThreatLevel");  // NAME 2 builder [threat_mob_level, level_name]
-	threat_mob_level = Unknown_Find_Set_Field<DeltaTemplate<int> >((DeltaContainer *)avatar->AuxData, level_name);}
+	DeltaString *threat_data_assessment = Unknown_Find_Set_Field<DeltaString>((DeltaContainer *)avatar->AuxData, "TargetThreat");	// NAME 2 builder
+	DeltaString *threat_data_sound = Unknown_Find_Set_Field<DeltaString>((DeltaContainer *)avatar->AuxData, "TargetThreatSound");	// NAME 2 builder
+	DeltaTemplate<int> *threat_mob_level = Unknown_Find_Set_Field<DeltaTemplate<int> >((DeltaContainer *)avatar->AuxData, "TargetThreatLevel");	// NAME 2 builder
+
+
+
 
 
 
@@ -1465,7 +1465,7 @@ void MainViewClass::Unknown_512400()
 		}
 	}
 	if (Radar) Radar->Set_Target(co);
-	if (Cpit) Cpit->Scan->Unknown_60E540(co, assessment, sound, level); client->ChatPanel.Peek(); client->ChatPanel.Peek(); client->ChatPanel.Peek(); client->ChatPanel.Peek(); client->ChatPanel.Peek(); client->ChatPanel.Peek(); client->ChatPanel.Peek(); client->ChatPanel.Peek(); client->ChatPanel.Peek();
+	if (Cpit) Cpit->Scan->Unknown_60E540(co, assessment, sound, level); client->ChatPanel.Peek(); client->ChatPanel.Peek(); client->ChatPanel.Peek(); client->ChatPanel.Peek(); client->ChatPanel.Peek(); client->ChatPanel.Peek(); client->ChatPanel.Peek();	// device (D302): dead-read x7, holds 0x512400 client->ChatPanel.Peek(); client->ChatPanel.Peek();
 }
 
 

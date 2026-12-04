@@ -95,8 +95,8 @@ bool ClientItemPropertySpecialLevelRequirementClass::Is_Usable()
 	FAIL_IF(!aux_data) return(false);
 
 	if (Kind == KIND_TOTAL) {
-		AuxDataName name("RPGInfo");
-		DeltaRPGContainer *rpg_aux_data = Unknown_Find_Set_Field<DeltaRPGContainer>(aux_data, name);	// NAME 2 builder
+
+		DeltaRPGContainer *rpg_aux_data = Unknown_Find_Set_Field<DeltaRPGContainer>(aux_data, "RPGInfo");	// NAME 2 builder
 
 		FAIL_IF(!rpg_aux_data) return(false);
 	} else {
