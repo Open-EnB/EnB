@@ -37,10 +37,10 @@ FindMemberPacketClass::~FindMemberPacketClass()
 
 
 	G_ASSERT(NumPlayers == (int)PlayerList.size());
-	for (std::list<FindMemberStruct *>::iterator it = PlayerList.begin(); it != PlayerList.end(); it++) {
+	for (std::list<FindMemberStruct *>::iterator it = PlayerList.begin(); it != PlayerList.end(); ++it) {
 		delete *it;
 	}
-	PlayerList.erase(PlayerList.begin(), PlayerList.end()); PlayerList.size();	// the dead size() keeps erase's inner it++ out of line, as the client (workflow.md 3.1, 6bd0611)
+	PlayerList.clear();
 }
 
 PacketClass *FindMemberPacketClass::Encode()
@@ -81,4 +81,6 @@ int FindMemberPacketClass::Get_Debug_String(char *buffer, int len)  // NAME 5 th
 **	* Print passes NumPlayers where its format wants the name first (the client's own slip: four arguments).
 **	* The object also holds std::list's out-of-line ~list body (0x886B60), erase (0x886BD0) and the
 **	  iterator's post-increment (0x886C20).
+**	* The destructor's delete loop steps with ++it and empties the list with clear(): the client's inline erase
+**	  with its out-of-line it++ (0x886C20), with no dead read (DV1, run 2026-12-04; workflow.md §3.9's form).
 */
