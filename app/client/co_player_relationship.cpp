@@ -197,7 +197,7 @@ bool Unknown_70B790(SpaceClientClass *client, ClientObjectClass *object, GutterC
 // A field under root that is set (+0x70), else NULL: a wrapper over auxdata.h's lookup; the four dead size() reads spend the inline budget so rtti.h's cast stays out of line (0x598D80), as the client's (three are too few, six push the lookup out too)
 template<class C> inline C *Unknown_Relationship_Find_Set_Field(DeltaContainer *root, const AuxDataName &name)	// NAME 1: neutral (D10)
 {
-	root->Children.size(); root->Children.size(); root->Children.size(); root->Children.size(); C *t = Unknown_Find_Field<C>(root, name);
+	root->Children.size(); root->Children.size(); root->Children.size(); root->Children.size(); C *t = Unknown_Find_Field<C>(root, name);	// device (D302): dead-read x4, holds 0x70BAC0 (rtti.h's Cast 0x598D80 out of line; the shared set find in one call inlines it, res 5: B1 r1-r4)	// NAME 1 neutral [t 1]: the found field
 	return((t && t->Is_Valid()) ? t : NULL);
 }
 bool Unknown_70BAC0(SpaceClientClass *client, ClientObjectClass *object)	// NAME 1 [Unknown_70BAC0]: the object is a player in the client's group (GroupInfo.Members' game ids)

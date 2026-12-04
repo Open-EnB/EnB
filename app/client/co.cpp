@@ -1473,7 +1473,7 @@ AuxDataClass *ClientObjectClass::Unknown_Create_Aux_Root(int type, int unknown)	
 // 0x6FBEF0 (the warp state: PrivateWarpState's messages, then GlobalWarpState's sounds, effects and camera modes)
 void ClientObjectClass::Unknown_6FBEF0()
 {
-	bool player = (Unknown_6F5A40() && GameID == Get_Client()->AvatarID);
+	bool player = (Unknown_6F5A40() && GameID == Get_Client()->AvatarID);	// NAME 2 builder: the object is the player's own ship (type 1, the client's avatar id)
 	{
 		DeltaTemplate<int> *t = Unknown_Find_Changed_Field_By_Name<DeltaTemplate<int> >((DeltaContainer *)AuxData, "PrivateWarpState");	// NAME 1 neutral [t 1]: the changed field
 		if (t) {
@@ -1577,7 +1577,7 @@ void ClientObjectClass::Unknown_6FBEF0()
 			} else {
 				G_ASSERT(0);
 			}
-			MainViewClass *view = ((SpaceClientClass *)Get_Client()->As_Space_Client())->MainView;
+			MainViewClass *view = ((SpaceClientClass *)Get_Client()->As_Space_Client())->MainView;	// NAME 2 builder
 			Client->Add_Effect(effect, view->Unknown_64(), view->Unknown_7C());
 			break;
 		}
@@ -1604,7 +1604,7 @@ void ClientObjectClass::Unknown_6FBEF0()
 			if (!Unknown14C) {
 				return;
 			}
-			EffectClass *old = Get_Client()->Get_Effect(Unknown14C);
+			EffectClass *old = Get_Client()->Get_Effect(Unknown14C);	// NAME 2 builder: the previous warp effect
 			if (old) {
 				old->Unknown_6E6E30();
 			}
@@ -1619,7 +1619,7 @@ void ClientObjectClass::Unknown_6FBEF0()
 			} else {
 				G_ASSERT(0);
 			}
-			MainViewClass *view = ((SpaceClientClass *)Get_Client()->As_Space_Client())->MainView;
+			MainViewClass *view = ((SpaceClientClass *)Get_Client()->As_Space_Client())->MainView;	// NAME 2 builder
 			Client->Add_Effect(effect, view->Unknown_64(), view->Unknown_7C());
 			break;
 		}
