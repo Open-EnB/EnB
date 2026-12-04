@@ -2337,7 +2337,7 @@ void StarbaseInterface::Unknown_63AC60()
 
 		}
 
-		ClientObjectClass *object = Get_Client()->As_Space_Client()->Find_Object(savatar->Unknown00);	// NAME 1 neutral: restates the type (Client through intrface.h's inline Get_Client(), and assign("") below: with them the first Unknown24 = "" assign is out of line as the client's, no dead read, DV2)
+		ClientObjectClass *object = Get_Client()->As_Space_Client()->Find_Object(savatar->Unknown00);	// (Client through intrface.h's inline Get_Client(), and assign("") below: with them the first Unknown24 = "" assign is out of line as the client's, no dead read, DV2)  // NAME 1 neutral: restates the type
 		if (object && object->Get_Guild_Rank() != savatar->Unknown34) {
 			if (object->Is_Guilded()) {
 				object->Unknown_6FFFF0(savatar->Unknown24);
