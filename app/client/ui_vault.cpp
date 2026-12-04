@@ -151,7 +151,7 @@ void VaultInterface::Unknown_54()	// NAME 1 neutral
 	Filter->Select_By_Text(FilterName.c_str());
 	Filter->Hide_Arrow(true);
 	Filter->Set_Label("Filter");
-	Unknown_62F620(FilterName.c_str());
+	Set_Filter(FilterName.c_str());
 	GadgetInvSlider *slider = new GadgetInvSlider(this, NULL);
 	slider->Set_Sort_Order(first);
 	slider->Attach(InterfaceMesh, false, 0);
@@ -244,7 +244,7 @@ bool VaultInterface::Process_Input(int key)
 		if (option) {
 			option->Value = FilterName.c_str();
 		}
-		Unknown_62F620(FilterName.c_str());
+		Set_Filter(FilterName.c_str());
 		Unknown_B0();
 	}
 	return(true);

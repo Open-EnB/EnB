@@ -69,7 +69,7 @@ public:
 	virtual UIScutProxyGadgetClass *As_UIScutProxyGadget() { return(NULL); }								// +0x14 0x50A920 (the shortcut bar's proxy button, gd_scut_proxy.h's UIScutProxyGadgetClass, answers this one: 0x66CA10, ui_scut.cpp's 0x610F30)  // NAME 2: what it answers (D239: named after the client's FAIL_IF '!gadget->As_SlotDataShortcutGadget()' of the same family)
 	virtual GadgetClass *Unknown_18() { return(NULL); }								// +0x18 0x50A940 (the rectangle gadget of constructor 0x6B56A0, table 0xAFE0C4, answers this one: 0x6B57B0)
 	virtual GadgetClass *Unknown_1C() { return(NULL); }								// +0x1C 0x50A960 (the rectangle gadget of constructor 0x6B6050, table 0xAFE174, answers this one: 0x6B60A0)
-	virtual void Unknown_20(int arg) {}									// +0x20 0x50A980  // NAME 1 [arg]: neutral
+	virtual void Update_Tooltip(bool current) {}									// +0x20 0x50A980  // NAME 5 thunk confirmed [current 2 builder]; was Unknown_20: with SlotDataGadget's 0x670990, joint chance 3.2e-6 (SL, run 2026-12-04); current: true for the gadget the tooltip turns to, false for the one it leaves
 	virtual RenderObjClass *Unknown_24(Vector3 *position, float *frame, bool indicator) { return(NULL); }	// +0x24 0x50A9A0 (the flash's model, where it is and its animation frame)  // NAME 1 [position, frame, indicator]: what 0x6603A0 / 0x6609A0 do with them
 	virtual void Unknown_28(LayerClass *layer) {}						// +0x28 0x50A9C0 (the windows pass their layer)  // NAME 3 agree qwen+sonnet [layer]: what the windows pass
 	virtual bool Unknown_2C(KernelEventClass *event, float x, float y, unsigned int mask);	// +0x2C 0x65F4B0 (the event gets the id; the owner's slot +0x44)  // NAME 3 agree qwen+sonnet [event, mask, x 1 neutral, y 1 neutral]: what 0x65F780 passes

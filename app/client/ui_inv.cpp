@@ -752,7 +752,7 @@ bool UIInvClass::Handle_Drop(SlotDataGadget *slot_gadget)
 	SlotDataGadget *gadget = slot_gadget;	// NAME 2 builder: as 0x59FE30's 'gadget' (its FAIL_IF)
 	if (!SlotDrag->Drop()) {
 		if (gadget->As_SlotDataShortcutGadget()) {
-			if (sclient->Unknown_750B60()) {
+			if (sclient->Is_Incapacitated()) {
 				sclient->Unknown_74D990(0x11, "Cannot perform action while incapacitated.", 0);
 				return(true);
 			}

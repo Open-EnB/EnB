@@ -5,7 +5,7 @@
 
 SplinePacketClass::SplinePacketClass(int count, SplineEntryClass **entries)
 {
-	Blocksize = SplineDatabaseClass::Get_Packed_Size(count, entries);
+	Blocksize = SplineDatabaseClass::Get_Size(count, entries);
 	Block = new char[Blocksize];
 	SplineDatabaseClass::Pack(count, entries, Block);
 }

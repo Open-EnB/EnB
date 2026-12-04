@@ -835,7 +835,7 @@ void SlotDataInterface::Set_Drag_Enabled(bool on)
 }
 
 // 0x62F620
-void SlotDataInterface::Unknown_62F620(const char *name)
+void SlotDataInterface::Set_Filter(const char *name)
 {
 	if (!name) return;
 	int count = Buttons.size();

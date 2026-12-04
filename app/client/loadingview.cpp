@@ -243,7 +243,7 @@ int LoadingViewClass::Render(bool on)
 	}
 	int result = UIViewClass::Render(on);
 	((SpaceClientClass *)Client->As_Space_Client())->Text->Reset();
-	if (((SpaceClientClass *)Client->As_Space_Client())->Unknown_750B60()) {
+	if (((SpaceClientClass *)Client->As_Space_Client())->Is_Incapacitated()) {
 		if (IsLoading) {
 			if (Unknown64) {
 				Unknown64->Remove();

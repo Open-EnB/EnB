@@ -241,8 +241,8 @@ void ClientClass::Add_Effect(EffectClass *effect, SimpleSceneClass *scene, Camer
 {
 	effect->Node.Set_Key(effect->ID);
 	EffectList.Add(&effect->Node);
-	effect->Unknown_6E74B0(scene);
-	effect->Unknown_6E6ED0(camera);
+	effect->Set_Scene(scene);
+	effect->Set_Camera(camera);
 }
 
 // 0x7278F0

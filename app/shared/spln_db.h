@@ -155,7 +155,7 @@ public:
 	void						Get_Entries(unsigned int count, const unsigned int *keys, SplineEntryClass **entries);
 	static unsigned int	Get_Key(const char *name);
 // NAME 2: entries packed for a message (0x486E10 size, assert 'entry_array[count]'; 0x486EF0, assert 'EntryArray[i]')
-	static int				Get_Packed_Size(unsigned int count, SplineEntryClass **entry_array);
+	static int				Get_Size(int count, SplineEntryClass **entry_array);	// NAME 5 thunk probable [count 2 builder, entry_array 5 assert]; was Get_Packed_Size: chance 0.0058 (SL, run 2026-12-04); an int count as Pack's (unsigned misses)
 	static void				Pack(int count, SplineEntryClass **EntryArray, char *buffer);
 // NAME 2: packed entries added or merged (0x486F60, assert 'false' 1409)
 	void						Unpack(char *buffer);

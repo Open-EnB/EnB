@@ -67,7 +67,7 @@ public:
 	SlotDataGadget *Get_Button(unsigned int idx);	// 0x62F290 (FAIL_IF 'idx >= Buttons.size()' l.780)  // NAME 3 agree qwen+sonnet [idx 2 builder]; was Unknown_62F290: the FAIL_IF's
 	void Unknown_62F4D0(RefCountPtr<RenderObjClass> &frame, int id);	// 0x62F4D0 (FAIL_IF '!robj' l.822: a back gadget; the attributes tab passes its 'new_frame' and 0x138C)  // NAME 1 [frame, id]: neutral
 	void Set_Drag_Enabled(bool on);						// 0x62F5B0 (AllowDrag and every button's 0x670C90)  // NAME 3 agree qwen+sonnet [on 1 neutral]; was Unknown_62F5B0: neutral
-	void Unknown_62F620(const char *name);				// 0x62F620 (a name into every button's render)  // NAME 1 [name]: neutral
+	void Set_Filter(const char *name);				// 0x62F620 (a name into every button's render)  // NAME 5 thunk probable [name 1 neutral]; was Unknown_62F620: chance 0.0027 (SL, run 2026-12-04)
 
 	ShortcutGadgetsInterface *ShortcutUI;					// +0x84 (0x62E150 news it: FAIL_IF 'ShortcutUI' l.172; ui_inv.cpp's 0x5A0740 makes the shortcut)  // NAME 2 builder: the assert's
 	std::vector<SlotDataGadget *> Buttons;		// +0x88 (the slots' gadgets: the trade window's 0x652890 reads 0..4 as '!bttn')  // NAME 2 builder: the FAIL_IF 'idx >= Buttons.size()'

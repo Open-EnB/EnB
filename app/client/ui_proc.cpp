@@ -20,7 +20,7 @@ void UIProcessClass::Unknown_5DCCE0(int event, int arg)
 	info.Proc = this;
 	info.Event = event;
 	info.Arg = arg;
-	Mesh->Unknown_49EAB0(&info);
+	Mesh->Notify_Observers(&info);
 }
 
 // @0x5DCD20

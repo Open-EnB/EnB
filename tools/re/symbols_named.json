@@ -12048,9 +12048,9 @@
  },
  {
   "address": "0x445590",
-  "symbol": "?Get_Build_Date@@YAPADXZ",
-  "evidence": "thunk-order name (binary.md 5.11): the 2026-11-29 name census hash hit, run 2026-11-29 BB2; was Unknown_445590",
-  "replaces": "?Unknown_445590@@YAPADXZ"
+  "symbol": "?Get_Build_Date@@YAPBDXZ",
+  "evidence": "thunk order (namevote 2026-11-29: probable; AP2, run 2026-12-04: const char * as its four siblings, the bucket is the same either way)",
+  "replaces": "?Get_Build_Date@@YAPADXZ"
  },
  {
   "address": "0x44B6C0",
@@ -20987,15 +20987,15 @@
  },
  {
   "address": "0x6E74B0",
-  "symbol": "?Unknown_6E74B0@EffectClass@@QAEXPAVSceneClass@@@Z",
-  "evidence": "retyped by AP4C (run 2026-11-30, audit item #4 follow-up): same address; Add_Effect hands its two arguments to the effect's scene / camera setters (0x6E74B0 stores the SceneClass * at +0x4C, 0x6E6ED0 the CameraClass * at +0x50), its callers pass the views' scene / camera slots",
-  "replaces": "?Unknown_6E74B0@EffectClass@@QAEXH@Z"
+  "symbol": "?Set_Scene@EffectClass@@QAEXPAVSceneClass@@@Z",
+  "evidence": "thunk order (SL / AP2, run 2026-12-04): the plain rename hits the near part, chance 0.0037; stores the SceneClass * at +0x4C (AP4C, run 2026-11-30)",
+  "replaces": "?Unknown_6E74B0@EffectClass@@QAEXPAVSceneClass@@@Z"
  },
  {
   "address": "0x6E6ED0",
-  "symbol": "?Unknown_6E6ED0@EffectClass@@QAEXPAVCameraClass@@@Z",
-  "evidence": "retyped by AP4C (run 2026-11-30, audit item #4 follow-up): same address; Add_Effect hands its two arguments to the effect's scene / camera setters (0x6E74B0 stores the SceneClass * at +0x4C, 0x6E6ED0 the CameraClass * at +0x50), its callers pass the views' scene / camera slots",
-  "replaces": "?Unknown_6E6ED0@EffectClass@@QAEXH@Z"
+  "symbol": "?Set_Camera@EffectClass@@QAEXPAVCameraClass@@@Z",
+  "evidence": "thunk order (SL / AP2, run 2026-12-04): the plain rename hits the near part, chance 0.0024; stores the CameraClass * at +0x50 (AP4C, run 2026-11-30)",
+  "replaces": "?Unknown_6E6ED0@EffectClass@@QAEXPAVCameraClass@@@Z"
  },
  {
   "address": "0x50B740",
@@ -21437,9 +21437,9 @@
  },
  {
   "address": "0x6889F0",
-  "symbol": "?Unknown_1C@InvDataClass@@UAEPAVAuxDataClass@@XZ",
-  "evidence": "C29 (run 2026-12-03 eve): auxdata.h's finds, rtti.h's cast and the lookup class under the client's names and signatures (T1's thunk order test: Find / Find_Valid return const T * from an AuxDataClass * root, safe_cast a free template, DeltaLookup::Is_Valid); the source's name of the same function",
-  "replaces": "?Unknown_1C@InvDataClass@@UAEPAVDeltaContainer@@XZ"
+  "symbol": "?Get_Aux_Data@InvDataClass@@MAEPAVAuxDataClass@@XZ",
+  "evidence": "thunk order (SL / AP2, run 2026-12-04): with SkillDataClass's 0x6A4EE0, joint chance 8.4e-7",
+  "replaces": "?Unknown_1C@InvDataClass@@UAEPAVAuxDataClass@@XZ"
  },
  {
   "address": "0x689AF0",
@@ -21455,9 +21455,9 @@
  },
  {
   "address": "0x6A4EE0",
-  "symbol": "?Unknown_1C@SkillDataClass@@UAEPAVAuxDataClass@@XZ",
-  "evidence": "C29 (run 2026-12-03 eve): auxdata.h's finds, rtti.h's cast and the lookup class under the client's names and signatures (T1's thunk order test: Find / Find_Valid return const T * from an AuxDataClass * root, safe_cast a free template, DeltaLookup::Is_Valid); the source's name of the same function",
-  "replaces": "?Unknown_1C@SkillDataClass@@UAEPAVDeltaContainer@@XZ"
+  "symbol": "?Get_Aux_Data@SkillDataClass@@MAEPAVAuxDataClass@@XZ",
+  "evidence": "thunk order (SL / AP2, run 2026-12-04): protected virtual Get_Aux_Data hits here and at InvDataClass's 0x6889F0, joint chance 8.4e-7; public misses",
+  "replaces": "?Unknown_1C@SkillDataClass@@UAEPAVAuxDataClass@@XZ"
  },
  {
   "address": "0x7079B0",
@@ -22582,5 +22582,101 @@
   "symbol": "?Reset_Render_State@RenderStateSoundClass@@UAEXPAVRenderStateTrackerClass@@@Z",
   "evidence": "thunk order (binary.md 5.11): the render states' virtuals Set_Render_State 7 of 7 slots, Reset_Render_State 5 of 8, Pre_Render / Post_Render 2 of 2 each with the list's callers of the same names, Set_Link 2 of 3; the list's Peek_Render_State and the Get_Render_State pair (const overload returning a const state) one slot each (AP1, run 2026-12-04)",
   "replaces": "?Unknown_18@RenderStateSoundClass@@UAEXPAVRenderStateTrackerClass@@@Z"
+ },
+ {
+  "address": "0x50A980",
+  "symbol": "?Update_Tooltip@GadgetClass@@UAEX_N@Z",
+  "evidence": "thunk order (SL / AP2, run 2026-12-04): Update_Tooltip(bool) hits the near part at GadgetClass's slot and SlotDataGadget's 0x670990, joint chance 3.2e-6; with an int parameter it misses",
+  "replaces": "?Unknown_20@GadgetClass@@UAEXH@Z"
+ },
+ {
+  "address": "0x670990",
+  "symbol": "?Update_Tooltip@SlotDataGadget@@UAEX_N@Z",
+  "evidence": "thunk order (SL / AP2, run 2026-12-04): with GadgetClass's 0x50A980, joint chance 3.2e-6",
+  "replaces": "?Unknown_20@SlotDataGadget@@UAEXH@Z"
+ },
+ {
+  "address": "0x74C7B0",
+  "symbol": "?Get_Avatar_Object@SpaceClientClass@@QAEPAVAvatarClass@@I@Z",
+  "evidence": "thunk order (SL / AP2, run 2026-12-04): the plain rename hits the near part, chance 0.0024",
+  "replaces": "?Unknown_74C7B0@SpaceClientClass@@QAEPAVAvatarClass@@I@Z"
+ },
+ {
+  "address": "0x750B60",
+  "symbol": "?Is_Incapacitated@SpaceClientClass@@QAE_NXZ",
+  "evidence": "thunk order (SL / AP2, run 2026-12-04): the plain rename hits the near part, chance 0.0033",
+  "replaces": "?Unknown_750B60@SpaceClientClass@@QAE_NXZ"
+ },
+ {
+  "address": "0x62F620",
+  "symbol": "?Set_Filter@SlotDataInterface@@QAEXPBD@Z",
+  "evidence": "thunk order (SL / AP2, run 2026-12-04): the plain rename hits the near part, chance 0.0027",
+  "replaces": "?Unknown_62F620@SlotDataInterface@@QAEXPBD@Z"
+ },
+ {
+  "address": "0x693040",
+  "symbol": "?Is_Active@MapPIPClass@@QAE_NXZ",
+  "evidence": "thunk order (SL / AP2, run 2026-12-04): the plain rename hits the near part, chance 0.0027",
+  "replaces": "?Unknown_693040@MapPIPClass@@QAE_NXZ"
+ },
+ {
+  "address": "0x49EAB0",
+  "symbol": "?Notify_Observers@ObserverSubjectClass@@QAEXPAX@Z",
+  "evidence": "thunk order (SL / AP2, run 2026-12-04): the plain rename hits the near part, chance 0.0027",
+  "replaces": "?Unknown_49EAB0@ObserverSubjectClass@@QAEXPAX@Z"
+ },
+ {
+  "address": "0x7ED630",
+  "symbol": "?Stop@MeshSoundClass@@QAEX_N@Z",
+  "evidence": "thunk order (SL / AP2, run 2026-12-04): the plain rename hits the near part, chance 0.0033",
+  "replaces": "?Unknown_7ED630@MeshSoundClass@@QAEX_N@Z"
+ },
+ {
+  "address": "0x445560",
+  "symbol": "?Get_Build_Time@@YAPBDXZ",
+  "evidence": "thunk order (AP2, run 2026-12-04): the family const char *Get_Build_Time / _Date / _User / _Platform / _Type; this slot hits with 1 of 6 names tried (chance 0.004), only with a const char * return",
+  "replaces": "?Unknown_445560@@YAPADXZ"
+ },
+ {
+  "address": "0x4455C0",
+  "symbol": "?Get_Build_User@@YAPBDXZ",
+  "evidence": "thunk order (AP2, run 2026-12-04): 1 hit of 14 names tried (chance 0.0034), const char * as its family",
+  "replaces": "?Unknown_4455C0@@YAPADXZ"
+ },
+ {
+  "address": "0x4455F0",
+  "symbol": "?Get_Build_Platform@@YAPBDXZ",
+  "evidence": "thunk order (AP2, run 2026-12-04): 1 hit of 3 names tried (chance 0.0007), only with a const char * return",
+  "replaces": "?Get_Platform_String@@YAPADXZ"
+ },
+ {
+  "address": "0x445610",
+  "symbol": "?Get_Build_Type@@YAPBDXZ",
+  "evidence": "thunk order (SL / AP2, run 2026-12-04): chance 0.0021; const char * (char * misses by 4 buckets) as its family",
+  "replaces": "?Unknown_445610@@YAPADXZ"
+ },
+ {
+  "address": "0x6F5E20",
+  "symbol": "?Is_Harvestable@ClientObjectClass@@QAE_NXZ",
+  "evidence": "thunk order (SL / AP2, run 2026-12-04): chance 0.004, only with a bool return",
+  "replaces": "?Unknown_6F5E20@ClientObjectClass@@QAEHXZ"
+ },
+ {
+  "address": "0x513CD0",
+  "symbol": "?Set_Debris_Mode@MainViewClass@@QAEXI@Z",
+  "evidence": "thunk order (AP2, run 2026-12-04): 1 name tried, chance 0.0007 (the same bucket with an int)",
+  "replaces": "?Unknown_513CD0@MainViewClass@@QAEXH@Z"
+ },
+ {
+  "address": "0x513D00",
+  "symbol": "?Get_Debris_Mode@MainViewClass@@QAEIXZ",
+  "evidence": "thunk order (SL / AP2, run 2026-12-04): chance 0.004, only with an unsigned int return",
+  "replaces": "?Unknown_513D00@MainViewClass@@QAEHXZ"
+ },
+ {
+  "address": "0x486E10",
+  "symbol": "?Get_Size@SplineDatabaseClass@@SAHHPAPAVSplineEntryClass@@@Z",
+  "evidence": "thunk order (SL / AP2, run 2026-12-04): chance 0.0058, only with an int count",
+  "replaces": "?Get_Packed_Size@SplineDatabaseClass@@SAHIPAPAVSplineEntryClass@@@Z"
  }
 ]

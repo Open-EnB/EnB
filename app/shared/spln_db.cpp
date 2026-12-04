@@ -1326,7 +1326,7 @@ void SplineDatabaseClass::Get_Entries(unsigned int count, const unsigned int *ke
 
 
 
-int SplineDatabaseClass::Get_Packed_Size(unsigned int count, SplineEntryClass **entry_array)
+int SplineDatabaseClass::Get_Size(int count, SplineEntryClass **entry_array)
 {
 	int size = 2;
 	while (count--) {
@@ -3267,7 +3267,7 @@ inline GenericNode::GenericNode(void) : NextNode(0), PrevNode(0) {}
 **	  client copy decide the inlining: Save_Key_Names (Save_Chunks small enough for Save to inline) and
 **	  Save_Entry_Data (Save_Entry small enough for Save_Chunks to inline; Save still calls it).
 **
-**	  Create_Blend 0x486200 (896), Delete 0x4864F0 (965); the packing code: Get_Packed_Size 0x486E10
+**	  Create_Blend 0x486200 (896), Delete 0x4864F0 (965); the packing code: Get_Size 0x486E10
 **	  (1333) and 0x4895E0 (2959), Pack 0x486EF0 (1356) and 0x489660 (3074), Unpack 0x486F60 (1409) and
 **	  0x489830 (3099-3226), the entry's second constructor 0x489480.
 **

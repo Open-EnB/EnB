@@ -44,7 +44,7 @@ RefCountPtr<UIMFDExtendedContextClass> Unknown_5BF790(ClientObjectClass *self, C
 
 	FAIL_IF(0 == co)
 		return(NULL);
-	if (!(char)co->Unknown_6F5E20())
+	if (!co->Is_Harvestable())
 		return(NULL);
 	static int prospect_skill_index = SkillNamesDatabase::Find_Skill("Prospect");
 

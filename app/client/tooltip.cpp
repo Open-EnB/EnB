@@ -121,7 +121,7 @@ void ToolTipClass::Update() {
 		ShowTime += delay;
 	}
 	if (Unknown0C) {
-		CurGadget->Unknown_20(0);
+		CurGadget->Update_Tooltip(false);
 		if (CurGadget->Is_Tooltip_Changed()) {
 			Hide_Window();
 			Show_Window();
@@ -233,7 +233,7 @@ void ToolTipClass::Set_Current_Gadget(GadgetClass *gadget)
 	Unknown0E = false;
 	CurGadget = gadget;
 	if (gadget) {
-		gadget->Unknown_20(1);
+		gadget->Update_Tooltip(true);
 		LoginUnknown18Class *mouse = View->Unknown_44();	// NAME 2 builder: the view's mouse (slot +0x44 returns the client's Mouse)
 		if (mouse) {
 			Vector2 pos(mouse->Unknown14, mouse->Y);

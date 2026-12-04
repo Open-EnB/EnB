@@ -1066,7 +1066,7 @@ void CockpitInterface::Unknown_60()
 	Unknown_583510();
 	Unknown_583F70();
 	Unknown0D0->Unknown_10();
-	if (Client->As_Space_Client()->Unknown_750B60()) {
+	if (Client->As_Space_Client()->Is_Incapacitated()) {
 		if (!Unknown13D) {
 			LoadingViewClass *loading = Client->As_Space_Client()->LoadingView;	// NAME 2 builder: the space client's LoadingView
 			if (loading && loading->IsLoading) loading->Stop_Loading();

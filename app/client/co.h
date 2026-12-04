@@ -235,7 +235,7 @@ public:
 	bool Unknown_6F5D90();
 	int Unknown_6F5DE0();
 	int Unknown_6F5E00();
-	int Unknown_6F5E20();
+	bool Is_Harvestable();								// 0x6F5E20 (Type == 38)  // NAME 5 thunk probable; was Unknown_6F5E20: chance 0.004 (SL, run 2026-12-04); bool: the name hits only so, and the caller tests al
 	void Unknown_6FC950(bool value);					// 0x6FC950  // NAME 1 [value]: neutral
 	bool Unknown_6FC970();								// 0x6FC970
 	void Unknown_6FED30();								// 0x6FED30 the bounding sphere from the model

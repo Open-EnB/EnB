@@ -324,7 +324,7 @@ ScriptedMovieViewClass::~ScriptedMovieViewClass()
 	}
 	Lines.clear();
 	for (std::vector<MeshSoundClass *>::iterator itor3 = UnknownF0.begin(); itor3 != UnknownF0.end(); itor3++) {
-		(*itor3)->Unknown_7ED630(1);
+		(*itor3)->Stop(1);
 		delete *itor3;
 	}
 	UnknownF0.clear();
@@ -2435,7 +2435,7 @@ bool ScriptedMovieViewClass::Stop_Audio(ScriptedMovieLineClass *params)
 	FAIL_IF((audio_name == NULL) && "User error: Stop_Audio: Need audio name") {return(false);}
 	for (std::vector<MeshSoundClass *>::iterator i = UnknownF0.begin(); i != UnknownF0.end(); i++) {
 		if ((*i)->Unknown_7EDA60(audio_name)) {
-			(*i)->Unknown_7ED630(0);
+			(*i)->Stop(0);
 			return(true);
 		}
 	}

@@ -133,7 +133,7 @@ SlotDataClass *SlotDataGadget::Unknown_670950()	// NAME 1 neutral: the header's
 
 
 
-void SlotDataGadget::Unknown_20(int arg)
+void SlotDataGadget::Update_Tooltip(bool current)
 {
 	FAIL_IF(!SlotRender) return;
 	std::string text;

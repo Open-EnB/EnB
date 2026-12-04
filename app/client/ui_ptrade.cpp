@@ -180,7 +180,7 @@ void PlayerTradeInterface::Activate()
 		Unknown5BB320Class::Activate();
 		Unknown_5E3340();
 		RefCountPtr<FontSys> font = Create_Peek(TheFontManager->Get_Style("PLAYER_NAME_TRADE00", InterfaceMesh->Peek_Object()));
-		int id = Client->AvatarID; RefCountPtr<AvatarClass> avatar = Create_NEW(sclient->Unknown_74C7B0(id));	// NAME 2 builder [id, avatar]: id the client's AvatarID, avatar holds Create_NEW(sclient->Unknown_74C7B0(id))
+		int id = Client->AvatarID; RefCountPtr<AvatarClass> avatar = Create_NEW(sclient->Get_Avatar_Object(id));	// NAME 2 builder [id, avatar]: id the client's AvatarID, avatar holds Create_NEW(sclient->Get_Avatar_Object(id))
 		if (avatar && font) {
 			std::string name;
 			avatar->Desc.Get_Full_Name(name);
@@ -487,7 +487,7 @@ void PlayerTradeInterface::Unknown_5E3C90()
 	const char *text = font->Unknown_6D87D0();
 	if (text && *text && *text != ' ') return;
 	SpaceClientClass *sclient = Client->As_Space_Client();
-	int id = Client->TradePartnerID; RefCountPtr<AvatarClass> avatar = Create_NEW(sclient->Unknown_74C7B0(id));	// NAME 2 builder [id, avatar]: id the client's TradePartnerID, avatar holds Create_NEW(sclient->Unknown_74C7B0(id))
+	int id = Client->TradePartnerID; RefCountPtr<AvatarClass> avatar = Create_NEW(sclient->Get_Avatar_Object(id));	// NAME 2 builder [id, avatar]: id the client's TradePartnerID, avatar holds Create_NEW(sclient->Get_Avatar_Object(id))
 	if (!avatar) return;
 	std::string name;
 	avatar->Desc.Get_Full_Name(name);

@@ -40,7 +40,7 @@ public:
 	virtual InvDataClass *Unknown_10() { return(0); }			// +0x10 0x6A46A0
 	virtual SkillDataClass *Unknown_14() { return(0); }		// +0x14 0x688660
 	virtual bool Unknown_18() = 0;								// +0x18
-	virtual AuxDataClass *Unknown_1C() = 0;				// +0x1C  // NAME 1 neutral: returns the aux root the slot data's lists hang on; Get_Aux_Data, Peek_Aux_Data and Get_Root miss the thunk order at SkillDataClass's 0x6A4EE0
+	protected: virtual AuxDataClass *Get_Aux_Data() = 0; public:				// +0x1C  // NAME 5 thunk confirmed; was Unknown_1C: returns the aux root the slot data's lists hang on; protected: the name hits the thunk order only so, at SkillDataClass's 0x6A4EE0 and InvDataClass's 0x6889F0 (joint chance 8.4e-7)
 	virtual bool Unknown_20() = 0;								// +0x20
 	virtual void Clear_Data();										// +0x24 0x6A7A40	// NAME 5 thunk confirmed; was Unknown_24
 

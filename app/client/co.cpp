@@ -1167,7 +1167,7 @@ int ClientObjectClass::Unknown_6F5DE0() { return(Type == 37); }
 // 0x6F5E00
 int ClientObjectClass::Unknown_6F5E00() { return(Type == 39); }
 // 0x6F5E20
-int ClientObjectClass::Unknown_6F5E20() { return(Type == 38); }
+bool ClientObjectClass::Is_Harvestable() { return(Type == 38); }
 
 
 // 0x6F5E40

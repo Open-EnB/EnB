@@ -49,7 +49,7 @@ public:
 	SlotDataGadget(SlotDataInterface *slot_iface, SlotDataRenderClass *slot_render);	// 0x670650 (mask 0xE55)  // NAME 5 thunk A [slot_iface 2 builder, slot_render 2 builder]: the class's; the asserts' members, ui_slot_data.cpp's '!slot_render'
 	protected: virtual ~SlotDataGadget(); public:										// +0x00 0x6707B0 (deleting 0x670780)  // NAME 5: thunk order confirmed, binary.md 5.11
 	virtual SlotDataGadget *As_SlotDataGadget() { return(this); }						// +0x10 0x670740 (itself)
-	virtual void Unknown_20(int arg);									// +0x20 0x670990 (the tooltip from the render)  // NAME 1 [arg]: the base's
+	virtual void Update_Tooltip(bool current);									// +0x20 0x670990 (the tooltip from the render)  // NAME 5 thunk confirmed [current 2 builder]; was Unknown_20: with GadgetClass's 0x50A980, joint chance 3.2e-6
 	virtual RenderObjClass *Unknown_24(Vector3 *position, float *frame, bool indicator);	// +0x24 0x670CF0
 	virtual bool Unknown_2C(KernelEventClass *event, float x, float y, unsigned int mask);	// +0x2C 0x670B20 (highlight, press, report to SlotIFace)
 	virtual bool Is_Over(float x, float y);							// +0x30 0x670AF0  // NAME 5: thunk order confirmed, binary.md 5.11

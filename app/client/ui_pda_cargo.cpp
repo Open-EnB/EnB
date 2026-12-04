@@ -155,7 +155,7 @@ void PDACargoInterface::Unknown_54()	// NAME 1 neutral
 	Filter->Select_By_Text(FilterName.c_str());
 	Filter->Hide_Arrow(true);
 	Filter->Set_Label("Filter");
-	Unknown_62F620(FilterName.c_str());
+	Set_Filter(FilterName.c_str());
 
 	FontSys *font = TheFontManager->Get_Style("Vault_inv", InterfaceMesh.Peek());
 
@@ -255,7 +255,7 @@ bool PDACargoInterface::Process_Input(int key)
 		if (option) {
 			option->Value = FilterName.c_str();
 		}
-		Unknown_62F620(FilterName.c_str());
+		Set_Filter(FilterName.c_str());
 		Unknown_B0();
 	}
 	return(true);

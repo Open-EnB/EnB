@@ -255,7 +255,7 @@ bool MapPIPClass::Is_Visible()
 	return(ViewportGadget->PointerInside);
 }
 
-bool MapPIPClass::Unknown_693040()
+bool MapPIPClass::Is_Active()
 {
 	return(Unknown40);
 }

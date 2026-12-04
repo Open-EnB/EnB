@@ -92,7 +92,7 @@ void InvDataClass::Set_Filter(unsigned int mask, const std::hash_set<int> *ids)
 
 
 // 0x6889F0
-AuxDataClass *InvDataClass::Unknown_1C()
+AuxDataClass *InvDataClass::Get_Aux_Data()
 {
 	G_ASSERT(!Peek_Object());
 	AuxDataClass *root = NULL;	// NAME 2 builder

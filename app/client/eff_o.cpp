@@ -226,7 +226,7 @@ void EffectClass::Unknown_6E6E30()
 }
 
 // 0x6E6ED0
-void EffectClass::Unknown_6E6ED0(CameraClass *camera)
+void EffectClass::Set_Camera(CameraClass *camera)
 {
 	// (Add_Effect's camera, or the linking effect's own: 0x6E78A0)
 	REF_PTR_SET(Camera, camera);
@@ -348,7 +348,7 @@ void EffectClass::Unknown_6E73F0(const char *name, bool sfx_2d, float radius, in
 }
 
 // 0x6E74B0
-void EffectClass::Unknown_6E74B0(SceneClass *scene)
+void EffectClass::Set_Scene(SceneClass *scene)
 {
 	// (Add_Effect's scene, or the linking effect's own: 0x6E78A0)
 	if (scene != Scene) {
@@ -532,8 +532,8 @@ void UnaryEffectClass::Unknown_24(int next)
 {
 	EffectClass *link = (next == 0) ? StartLink : NextLink;
 	if (link) {
-		link->Unknown_6E74B0(Scene);
-		link->Unknown_6E6ED0(Camera);
+		link->Set_Scene(Scene);
+		link->Set_Camera(Camera);
 		if ((bool)Flag.Unknown2) {
 			link->Unknown_6E6E30();
 		}
@@ -783,8 +783,8 @@ void BinaryEffectClass::Unknown_24(int next)
 {
 	EffectClass *link = (next == 0) ? StartLink : NextLink;
 	if (link) {
-		link->Unknown_6E74B0(Scene);
-		link->Unknown_6E6ED0(Camera);
+		link->Set_Scene(Scene);
+		link->Set_Camera(Camera);
 		if ((bool)Flag.Unknown2) {
 			link->Unknown_6E6E30();
 		}

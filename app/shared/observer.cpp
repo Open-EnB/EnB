@@ -104,7 +104,7 @@ void ObserverSubjectClass::Unknown_49EA60()
 }
 
 // @0x49EAB0
-void ObserverSubjectClass::Unknown_49EAB0(void *event)
+void ObserverSubjectClass::Notify_Observers(void *event)
 {
 	int i = Observers.Count();
 	while (i--) {

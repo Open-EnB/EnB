@@ -698,7 +698,7 @@ void StarbaseInterface::Unknown_54()
 		UnknownC0.D = new UIStarbaseUnknownCCClass;
 		UnknownB0->Unknown_6A1880(UnknownC0.D->NameTag, 0);
 		unsigned int id = Client->AvatarID;	// NAME 1 neutral: the client's AvatarID, a bare id
-		UnknownC0.D->Avatar = Create_NEW((AvatarClass *)Client->As_Space_Client()->Unknown_74C7B0(id));
+		UnknownC0.D->Avatar = Create_NEW((AvatarClass *)Client->As_Space_Client()->Get_Avatar_Object(id));
 		UnknownC0.D->NameTag->Change_Text(UnknownC0.D->Avatar->Desc.First_Name, 0);
 		UnknownC0.D->NameTag->Set_Color(Vector3(0.33f, 0.33f, 0.99f));
 		// (Set_Color: +0x494's colour, then +0x4A4 copied from it)
@@ -987,7 +987,7 @@ void StarbaseInterface::Unknown_63C080(const char *name, bool a, bool b)
 	UnknownC0.D->Avatar->Remove();
 	UnknownC0.D->Avatar = NULL;
 	unsigned int id = Client->AvatarID;	// NAME 1 neutral: the client's AvatarID, a bare id
-	UnknownC0.D->Avatar = Create_NEW((AvatarClass *)Client->As_Space_Client()->Unknown_74C7B0(id));
+	UnknownC0.D->Avatar = Create_NEW((AvatarClass *)Client->As_Space_Client()->Get_Avatar_Object(id));
 	UnknownB0->Unknown70.Peek()->Add_Render_Object(UnknownC0.D->Avatar.Peek());
 	UnknownB0->Unknown70.Peek()->Add_Light_Environment(UnknownC0.D->Avatar.Peek());
 	UnknownB0->Unknown_69DC80(UnknownC0.D->Avatar, name, b);
@@ -2766,7 +2766,7 @@ void StarbaseInterface::Unknown_63CA50(int id, const Matrix3D &transform, int fl
 	SpaceClientClass *sclient = Client->As_Space_Client();	// NAME 2 builder
 	UIStarbaseUnknownCCClass *savatar = new UIStarbaseUnknownCCClass;
 	savatar->Unknown00 = id;
-	savatar->Avatar = Create_NEW(sclient->Unknown_74C7B0(id));
+	savatar->Avatar = Create_NEW(sclient->Get_Avatar_Object(id));
 	savatar->Avatar->Set_Transform(transform);
 	savatar->Avatar->Unknown330 = transform;
 	savatar->Avatar->Unknown_785F20(true);
@@ -3135,7 +3135,7 @@ void StarbaseInterface::Unknown_6435E0()
 	UnknownC0.D->Avatar->Remove();
 	UnknownC0.D->Avatar = NULL;
 	unsigned int id = Client->AvatarID;	// NAME 1 neutral: the client's AvatarID, a bare id
-	UnknownC0.D->Avatar = Create_NEW((AvatarClass *)Client->As_Space_Client()->Unknown_74C7B0(id));
+	UnknownC0.D->Avatar = Create_NEW((AvatarClass *)Client->As_Space_Client()->Get_Avatar_Object(id));
 	Unknown_63BDB0(tm);
 }
 

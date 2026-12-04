@@ -53,7 +53,7 @@
 // main.cpp's (the object at 0x445330-0x445725, 'Main.cpp:' in its log texts): the exception hooks, the build texts, the
 // window-message handlers
 #include "main.h"	// main.cpp's: Unknown_445330 (Exception_Handler), Application_Exception_Callback, the WM_ACTIVATEAPP / WM_DESTROY / WM_CLOSE handlers
-#include "unknown_445560.h"	// Unknown_445560 / Get_Build_Date / Unknown_445610 (the string resources), Unknown_BDBE4C (GetTickCount at start-up)
+#include "unknown_445560.h"	// Get_Build_Time / Get_Build_Date / Get_Build_Type (the string resources), Unknown_BDBE4C (GetTickCount at start-up)
 
 
 
@@ -430,7 +430,7 @@ int WINAPI WinMain(HINSTANCE hInstance, HINSTANCE hPrevInstance, LPSTR lpCmdLine
 	WWMath::Init();
 	Unknown_BDBE4C = GetTickCount();
 	Unknown_509E70();
-	Unknown_Debug_Printf("Build: %s %s %s\n", Unknown_445610(), Get_Build_Date(), Unknown_445560());
+	Unknown_Debug_Printf("Build: %s %s %s\n", Get_Build_Type(), Get_Build_Date(), Get_Build_Time());
 
 	Unknown_Debug_Begin_Step("initializing the asset manager");
 	AssetManager = new ENBAssetManager;

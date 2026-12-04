@@ -36,7 +36,7 @@ bool SlotDataClass::Unknown_6A7730() {
 	if (AuxData) {
 		result = Unknown_18();
 	} else {
-		AuxData = Unknown_1C();
+		AuxData = Get_Aux_Data();
 		if (AuxData) {
 			result = true;
 		}

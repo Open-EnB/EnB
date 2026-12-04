@@ -2010,8 +2010,8 @@ void MainViewClass::Unknown_513B90(unsigned sector)
 	Wind.Z = ini.Get_Float("GENERAL", "WINDZ", 0.0f);
 	Wind *= 3600.0f;
 }
-void MainViewClass::Unknown_513CD0(int mode) { Debris->Set_Mode(mode); }
-int MainViewClass::Unknown_513D00() { return(Debris->Mode); }
+void MainViewClass::Set_Debris_Mode(unsigned int mode) { Debris->Set_Mode(mode); }
+unsigned int MainViewClass::Get_Debris_Mode() { return(Debris->Mode); }
 void MainViewClass::Set_Debris_Density(float value) { Debris->Set_Density(value); }
 
 float MainViewClass::Get_Debris_Density() { return(true ? Debris->Unknown_53E0B0() : 0.0f); }	// the float getters tail-jump (jmp) as the client only through a ternary; plain gives call / ret (workflow.md 3.9 ro_proxy.cpp)

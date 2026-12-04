@@ -1103,7 +1103,7 @@ void GroupInterface::Unknown_595530()
 			char name[32];
 			_snprintf(name, sizeof(name), "NAME%02d_TSI03A", index);
 			FontSys *text = TheFontManager->Get_Style(name, InterfaceMesh->Peek_Mesh_Object());
-			RefCountPtr<AvatarClass> avatar = Create_NEW(Client->As_Space_Client()->Unknown_74C7B0(member->ID));	// NAME 2 builder: the group member's avatar
+			RefCountPtr<AvatarClass> avatar = Create_NEW(Client->As_Space_Client()->Get_Avatar_Object(member->ID));	// NAME 2 builder: the group member's avatar
 			if (avatar) {
 				text->Change_Text(avatar->Desc.First_Name, 0);
 			} else {

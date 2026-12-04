@@ -587,8 +587,8 @@ public:
 	void Unknown_513700(unsigned sector);				// 0x513700 (cpacket.cpp: SERVER_PARAMETERS 66)  // NAME 1 [sector]: the packet's SectorNum
 	void Unknown_5137F0(unsigned sector);				// 0x5137F0 (cpacket.cpp: SERVER_PARAMETERS 66, view mode 1)  // NAME 1 [sector]: the packet's SectorNum
 	void Unknown_513B90(unsigned sector);				// 0x513B90 (cpacket.cpp: SERVER_PARAMETERS 66, view mode 5)  // NAME 1 [sector]: the packet's SectorNum
-	void Unknown_513CD0(int mode);						// 0x513CD0 (SpaceClientClass 0x7456B0 passes the base's DebrisMode, DebrisMode)  // NAME 1 [mode]: what it gets
-	int Unknown_513D00();								// 0x513D00 (+0x138's +0x9C)
+	void Set_Debris_Mode(unsigned int mode);						// 0x513CD0 (SpaceClientClass 0x7456B0 passes the base's DebrisMode, DebrisMode)  // NAME 5 thunk probable [mode 2 builder]; was Unknown_513CD0: 1 name tried, chance 0.0007 (AP2, run 2026-12-04; the bucket is the same with an int)
+	unsigned int Get_Debris_Mode();								// 0x513D00 (+0x138's +0x9C)  // NAME 5 thunk probable; was Unknown_513D00: chance 0.004 (SL, run 2026-12-04); unsigned: the name hits only so (int, long miss by 14 buckets), and Mode is unsigned
 	void Set_Debris_Density(float value);					// 0x513D20 (SpaceClientClass 0x7456B0 passes 1.0)  // NAME 3 agree qwen+sonnet [value 1 neutral]; was Unknown_513D20: neutral
 	float Get_Debris_Density();								// 0x513D50	// NAME 3 agree qwen+sonnet; was Unknown_513D50
 	float Get_Debris_Spacing();								// 0x513D70	// NAME 3 agree qwen+sonnet; was Unknown_513D70
@@ -941,7 +941,7 @@ public:
 	void Unknown_74BD90(const char *filename);			// 0x74BD90: the scripted movie view made, view mode 6 (G_ASSERT '!ScriptedMovieView', l.4117)  // NAME 1 neutral [filename 2]: what the scripted movie view's constructor gets
 	void Unknown_74BF00(int mode);						// 0x74BF00: the scripted movie view ended into view mode 'mode' (l.4127)  // NAME 1 [mode]: what it is
 	void Unknown_744E70(bool arg);						// 0x744E70: the main view's target (FAIL_IF '!target', l.2110) as an ACTION 44 packet, else the chat panel's +0x138  // NAME 1 [arg]: neutral
-	AvatarClass *Unknown_74C7B0(unsigned id);	// 0x74C7B0: Unknown1394's value of id, its 0x77E3F0 given EnvironmentMapManager  // NAME 1 [id]: the table's key
+	AvatarClass *Get_Avatar_Object(unsigned id);	// 0x74C7B0: Unknown1394's value of id, its 0x77E3F0 given EnvironmentMapManager  // NAME 5 thunk probable [id 2 builder]; was Unknown_74C7B0: chance 0.0024 (SL, run 2026-12-04; the name hits with an int id too); id: the table's key
 	AvatarClass *Unknown_74C840(unsigned id);	// 0x74C840: as 0x74C7B0 through 0x77E610  // NAME 1 [id]: the table's key
 	AvatarClass *Unknown_74C8D0(const char *name);	// 0x74C8D0: as 0x74C840 for the named object's GameID  // NAME 1 [name]: Find_Object's
 	int *Unknown_74C960(unsigned id);					// 0x74C960: Unknown1394's value's +0xF8  // NAME 1 [id]: the table's key
@@ -971,7 +971,7 @@ public:
 	void Unknown_750B30(float elevation);				// 0x750B30: SectorSound's Update 0x43C660  // NAME 2 [elevation]: what SectorSoundClass::Update compares with the ini's MaxElevation
 	void Unknown_74E580(const char *text, const char *type, const char *value);	// 0x74E580 (the guild confirmations 0x73E720 / 0x73EEF0)  // NAME 1 [text, type, value]: what it does with them
 	void Unknown_74DFF0(int color, const char *text, int message_type, int arg);	// 0x74DFF0 (cpacket.cpp: GUILD_MESSAGE 208 passes 8, the substituted text, MessageType, 0)  // NAME 1 [color, text, message_type, arg]: what the handler passes
-	bool Unknown_750B60();								// 0x750B60 (camera_manager.cpp 0x7992F0 / 0x7993E0): the avatar is incapacitated (its aux data IsIncapacitated)
+	bool Is_Incapacitated();								// 0x750B60 (camera_manager.cpp 0x7992F0 / 0x7993E0): the avatar is incapacitated (its aux data IsIncapacitated)  // NAME 5 thunk probable; was Unknown_750B60: chance 0.0033 (SL, run 2026-12-04)
 	AvatarDescriptionClass *Get_Avatar_Description();		// (inline: the avatar's description from Unknown1394, else NULL; 0x74BFB0 its music race)  // NAME 2 builder: what it returns
 	bool IsInitializing;									// +0x1198 (true)	// NAME 3 agree qwen+sonnet; was Unknown1198
 	std::string Unknown119C;							// +0x119C

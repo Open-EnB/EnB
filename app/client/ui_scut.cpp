@@ -806,7 +806,7 @@ bool UIScutBarClass::On_Key(int key)
 		int index = key - FirstId;
 		RenderObjGadgetClass *shortcut = ProxyButtons[index]->Target;
 		if (shortcut && !ProxyButtons[index]->Pressed) {
-			if (sclient->Unknown_750B60()) {
+			if (sclient->Is_Incapacitated()) {
 				sclient->Unknown_74D990(0x11, "Cannot perform action while incapacitated.", 0);
 				return(true);
 			}

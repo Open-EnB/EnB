@@ -590,7 +590,7 @@ void StarmapInterface::Unknown_7C8C20(int mode)
 	}
 	StarmapHowToWindow->Deactivate();
 	GalaxyMapHowToWindow->Deactivate();
-	bool active = CurrentPip ? CurrentPip->Unknown_693040() : false;
+	bool active = CurrentPip ? CurrentPip->Is_Active() : false;
 	if (active) {
 		Unknown_7C94C0(false);
 	}
@@ -621,7 +621,7 @@ bool StarmapInterface::Is_Pointer_Inside()
 // @0x7C8DB0
 StarmapPIPClass *StarmapInterface::Get_Starmap_PIP(bool on)
 {
-	if (on && (!Active || !StarmapPip->Unknown_693040())) {
+	if (on && (!Active || !StarmapPip->Is_Active())) {
 		return(NULL);
 	}
 	return(StarmapPip);
@@ -692,7 +692,7 @@ bool StarmapInterface::Unknown_7C8E50(bool force)
 
 
 	FAIL_IF(!SectorFont) return(false);
-	if (StarmapPip->Unknown_693040()) {
+	if (StarmapPip->Is_Active()) {
 
 		FAIL_IF(!Client) return(false);
 		SpaceClientClass *sclient = Client->As_Space_Client();	// NAME 2 builder: the space client (As_Space_Client)
@@ -740,7 +740,7 @@ bool StarmapInterface::Unknown_7C8E50(bool force)
 // @0x7C91A0
 bool StarmapInterface::Unknown_7C91A0()
 {
-	if (StarmapPip->Unknown_693040()) {
+	if (StarmapPip->Is_Active()) {
 		unsigned long id = 0;
 		NavigationListClass *path = StarmapPip->Unknown_7C0EE0();
 		if (path) {

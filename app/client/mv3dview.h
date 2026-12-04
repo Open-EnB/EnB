@@ -33,7 +33,7 @@ public:
 	MeshSoundClass(const char *name, const char *bone_name);	// 0x7ED1D0 (the sound's name and the bone's, both copied; no bone: a 2-D sound)  // NAME 3 agree qwen+sonnet [name, bone_name 1 neutral]: what Play_Audio passes
 	~MeshSoundClass();									// 0x7ED300: stopped, out of the scene, everything released
 	void Start(RenderObjClass *mesh);			// 0x7ED410 (G_ASSERT 'mesh' l.123): the sound made on the model's bone (a 2-D one without a bone), its settings applied  // NAME 3 agree qwen+sonnet [mesh 2 builder]; was Unknown_7ED410: the assert's
-	void Unknown_7ED630(bool release);					// 0x7ED630: stopped and out of the scene; true also releases the sound and the model  // NAME 3 agree qwen+sonnet [release]: what it does
+	void Stop(bool release);					// 0x7ED630: stopped and out of the scene; true also releases the sound and the model  // NAME 5 thunk probable [release 3 agree qwen+sonnet]; was Unknown_7ED630: chance 0.0033 (SL, run 2026-12-04)
 	void Update(int frame, unsigned int ms);	// 0x7ED6C0: a frame: started inside StartFrame..EndFrame, stopped after; the sound follows the bone, its pitch the bone's speed  // NAME 3 agree qwen+sonnet [frame 1 neutral, ms 1 neutral]; was Unknown_7ED6C0: what the list passes
 	bool Unknown_7EDA60(const char *name);				// 0x7EDA60: the sound's name is this one  // NAME 3 agree qwen+sonnet [name]: what it is compared with
 

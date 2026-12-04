@@ -2296,7 +2296,7 @@ bool SpaceClientClass::Unknown_745490()
 // 0x7456B0
 void SpaceClientClass::Unknown_7456B0()	// NAME 1 neutral: a placeholder kept (sclient.h's; moved to the client's order only)
 {
-	MainView->Unknown_513CD0(DebrisMode);
+	MainView->Set_Debris_Mode(DebrisMode);
 	MainView->Set_Debris_Density(1.0f);
 	MainView->Unknown_513600(0);
 	MainView->RenderStars = true;
@@ -4288,7 +4288,7 @@ void SpaceClientClass::Unknown_74C690()
 	Unknown1394.clear();
 }
 // 0x74C7B0
-AvatarClass *SpaceClientClass::Unknown_74C7B0(unsigned id)
+AvatarClass *SpaceClientClass::Get_Avatar_Object(unsigned id)
 {
 	std::hash_map<unsigned, AvatarClass *>::iterator it = Unknown1394.find(id);
 	if (it != Unknown1394.end() && (*it).second) {
@@ -5229,7 +5229,7 @@ void SpaceClientClass::Unknown_750B30(float elevation)
 }
 
 // 0x750B60 (camera_manager.cpp 0x7992F0 / 0x7993E0: the avatar's aux data IsIncapacitated)
-bool SpaceClientClass::Unknown_750B60()
+bool SpaceClientClass::Is_Incapacitated()
 {
 	ClientObjectClass *avatar = Get_Avatar();
 	if (avatar && avatar->AuxData) {
