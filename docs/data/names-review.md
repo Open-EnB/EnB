@@ -10,8 +10,8 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 5 | the client names it (a string, RTTI, an assert, `__FILE__`, the thunk order) | 1818 | 661 |
 | 4 | unused | 0 | 0 |
 | 3 | two models agree, and the name follows the conventions | 6312 | 0 |
-| 2 | one namer's description of what it is or does | 7113 | 3218 |
-| 1 | does not describe: a placeholder, a filler name (untagged declarations score 1 too: declcensus.py) | 18626 | 5169 |
+| 2 | one namer's description of what it is or does | 7114 | 3218 |
+| 1 | does not describe: a placeholder, a filler name (untagged declarations score 1 too: declcensus.py) | 18624 | 5169 |
 
 ## For review (score 3 and below)
 
@@ -7793,7 +7793,6 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown_69F440` | `app/client/ui_analyze.cpp:410` | untagged neutral name |
 | 1 | `Unknown_Find_Changed_Field_By_Name` | `app/client/ui_analyze.cpp:520` | untagged neutral name |
 | 1 | `Unknown_74D990` | `app/client/ui_analyze.cpp:563` | untagged neutral name |
-| 1 | `Unknown_546000` | `app/client/ui_analyze.cpp:574` | untagged neutral name |
 | 1 | `UnknownB0122CEnum` | `app/client/ui_analyze.cpp:660` | untagged neutral name |
 | 1 | `Unknown_8C` | `app/client/ui_analyze.cpp:686` | untagged neutral name |
 | 1 | `Unknown_5461C0` | `app/client/ui_analyze.cpp:715` | untagged neutral name |
@@ -7815,9 +7814,8 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `show` | `app/client/ui_analyze.h:41` | neutral |
 | 1 | `text` | `app/client/ui_analyze.h:41` | neutral |
 | 1 | `Unknown_544C50` | `app/client/ui_analyze.h:41` | untagged neutral name |
-| 1 | `Unknown_545D30` | `app/client/ui_analyze.h:42` | untagged neutral name |
+| 1 | `Unknown_545D30` | `app/client/ui_analyze.h:42` | neutral: button 6's ('ICON_INV') action and Deactivate's first step; what action 0 asks of the server is not shown (tryname: Cancel_Analysis, Stop_Analysis, Reset miss) |
 | 1 | `Unknown_545E40` | `app/client/ui_analyze.h:43` | untagged neutral name |
-| 1 | `Unknown_546000` | `app/client/ui_analyze.h:44` | untagged neutral name |
 | 1 | `Unknown_5461C0` | `app/client/ui_analyze.h:46` | untagged neutral name |
 | 1 | `level` | `app/client/ui_analyze.h:48` | neutral |
 | 1 | `a` | `app/client/ui_analyze.h:48` | neutral |
@@ -21657,6 +21655,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `UI_CLOSED` | `app/client/ui_analyze.h:19` | builder: the assert's |
 | 2 | `Activate` | `app/client/ui_analyze.h:32` | d24: override of the NAME 5 virtual |
 | 2 | `Process_Input` | `app/client/ui_analyze.h:35` | d24: InterfaceClass's / override of the NAME 5 virtual |
+| 2 | `Hide_Categories` | `app/client/ui_analyze.h:44` | builder; was Unknown_546000 (tryname: Hide_Categories, Hide_Category_Buttons, Clear_Categories miss) |
 | 2 | `Update_Category_Icons` | `app/client/ui_analyze.h:46` | builder: the three columns' icons for the pick (as ui_manu.cpp's Update_Category_Icon per level) |
 | 2 | `a` | `app/client/ui_analyze.h:46` | builder: parameter of Update_Category_Icons |
 | 2 | `b` | `app/client/ui_analyze.h:46` | builder: parameter of Update_Category_Icons |
