@@ -199,7 +199,7 @@ static void Unknown_5615C0(BuffDataClass &info, DeltaBuffClass *buff)	// NAME 1 
 		DeltaBuffElementContainer *element = buff->Elements.Get_Item(i);  // NAME 2 builder
 		std::string source_entity(element->SourceEntity.Get());
 		std::string source_object(element->SourceObject.Get());
-		int magnitude = element->Magnitude.Get_Value();
+		int magnitude = element->Magnitude.Get_Value();	// NAME 2 builder: the element's Magnitude field
 
 
 		G_ASSERT(source_object.empty() == (magnitude == 0));

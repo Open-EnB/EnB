@@ -37,7 +37,7 @@ FindMemberPacketClass::~FindMemberPacketClass()
 
 
 	G_ASSERT(NumPlayers == (int)PlayerList.size());
-	for (std::list<FindMemberStruct *>::iterator it = PlayerList.begin(); it != PlayerList.end(); ++it) {
+	for (std::list<FindMemberStruct *>::iterator it = PlayerList.begin(); it != PlayerList.end(); ++it) {	// NAME 1 neutral: the loop's iterator
 		delete *it;
 	}
 	PlayerList.clear();
