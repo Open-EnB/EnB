@@ -10,8 +10,8 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 5 | the client names it (a string, RTTI, an assert, `__FILE__`, the thunk order) | 1815 | 661 |
 | 4 | unused | 0 | 0 |
 | 3 | two models agree, and the name follows the conventions | 6320 | 0 |
-| 2 | one namer's description of what it is or does | 6978 | 3222 |
-| 1 | does not describe: a placeholder, a filler name (untagged declarations score 1 too: declcensus.py) | 18750 | 5207 |
+| 2 | one namer's description of what it is or does | 6979 | 3222 |
+| 1 | does not describe: a placeholder, a filler name (untagged declarations score 1 too: declcensus.py) | 18749 | 5207 |
 
 ## For review (score 3 and below)
 
@@ -4164,9 +4164,10 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `event` | `app/client/intrface.h:96` | neutral: parameter of On_Keys_Saved |
 | 1 | `event` | `app/client/intrface.h:97` | neutral: parameter of On_Gadget_Group_To_Front |
 | 1 | `sender` | `app/client/intrface.h:97` | neutral: parameter of On_Gadget_Group_To_Front |
+| 1 | `Get_Unknown64` | `app/client/intrface.h:104` | neutral: the member's placeholder name |
+| 1 | `Unknown64` | `app/client/intrface.h:104` | untagged neutral name |
 | 1 | `InterfaceUnknown58Class` | `app/client/intrface.h:109` | untagged neutral name |
 | 1 | `Unknown58` | `app/client/intrface.h:109` | untagged neutral name |
-| 1 | `Unknown64` | `app/client/intrface.h:110` | untagged neutral name |
 | 1 | `Unknown70` | `app/client/intrface.h:111` | untagged neutral name |
 | 1 | `Unknown78` | `app/client/intrface.h:113` | untagged neutral name |
 | 1 | `InterfaceKeyHandlerClass` | `app/client/intrface.h:120` | neutral (D10) |
@@ -9568,15 +9569,14 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Controller` | `app/client/ui_experience.cpp:64` | what it holds |
 | 1 | `Unknown_496AE0` | `app/client/ui_experience.cpp:86` | untagged neutral name |
 | 1 | `UnknownExperienceParentClass` | `app/client/ui_experience.cpp:138` | untagged neutral name |
-| 1 | `Unknown64` | `app/client/ui_experience.cpp:146` | untagged neutral name |
+| 1 | `Get_Unknown64` | `app/client/ui_experience.cpp:146` | untagged neutral name |
 | 1 | `Unknown_6870E0` | `app/client/ui_experience.cpp:146` | untagged neutral name |
 | 1 | `Unknown_58C7B0` | `app/client/ui_experience.cpp:169` | untagged neutral name |
 | 1 | `Unknown_Watch_0C` | `app/client/ui_experience.cpp:177` | untagged neutral name |
 | 1 | `Unknown_08` | `app/client/ui_experience.cpp:183` | untagged neutral name |
 | 1 | `Unknown_10` | `app/client/ui_experience.cpp:190` | untagged neutral name |
-| 1 | `Unknown_Find_Set_Field_By_String` | `app/client/ui_experience.cpp:201` | untagged neutral name |
+| 1 | `Unknown_Find_Set_Field` | `app/client/ui_experience.cpp:201` | untagged neutral name |
 | 1 | `Set_Unknown14` | `app/client/ui_experience.cpp:205` | untagged neutral name |
-| 1 | `Unknown_Find_Set_Field` | `app/client/ui_experience.cpp:208` | untagged neutral name |
 | 1 | `UnknownExperienceParentClass` | `app/client/ui_experience.h:19` | neutral (D10) |
 | 1 | `mesh` | `app/client/ui_experience.h:23` | what its callers pass |
 | 1 | `parent` | `app/client/ui_experience.h:23` | what its callers pass |
@@ -11564,22 +11564,21 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown_60` | `app/client/ui_popupmsg.h:34` | untagged neutral name |
 | 1 | `Unknown_7C` | `app/client/ui_popupmsg.h:36` | untagged neutral name |
 | 1 | `Unknown0B4` | `app/client/ui_popupmsg.h:44` | untagged neutral name |
-| 1 | `UIPowerGaugeClass` | `app/client/ui_power.cpp:19` | neutral (D10) |
-| 1 | `mesh` | `app/client/ui_power.cpp:22` | what 0x5DBFC0 passes |
-| 1 | `format` | `app/client/ui_power.cpp:22` | what 0x5DBFC0 passes |
-| 1 | `sound` | `app/client/ui_power.cpp:22` | what 0x5DBFC0 passes |
-| 1 | `UnknownPowerParentClass` | `app/client/ui_power.cpp:35` | untagged neutral name |
-| 1 | `Unknown_28` | `app/client/ui_power.cpp:41` | untagged neutral name |
-| 1 | `Unknown64` | `app/client/ui_power.cpp:45` | untagged neutral name |
-| 1 | `Unknown_6870E0` | `app/client/ui_power.cpp:45` | untagged neutral name |
-| 1 | `Unknown_5DC390` | `app/client/ui_power.cpp:72` | untagged neutral name |
-| 1 | `Unknown_Watch_0C` | `app/client/ui_power.cpp:89` | untagged neutral name |
-| 1 | `Unknown_08` | `app/client/ui_power.cpp:95` | untagged neutral name |
-| 1 | `Unknown_10` | `app/client/ui_power.cpp:102` | untagged neutral name |
-| 1 | `Unknown_Find_Set_Field_By_String` | `app/client/ui_power.cpp:108` | untagged neutral name |
-| 1 | `Is_Unknown2C_08` | `app/client/ui_power.cpp:111` | untagged neutral name |
-| 1 | `Unknown_Find_Set_Field` | `app/client/ui_power.cpp:128` | untagged neutral name |
-| 1 | `Unknown_5DCAE0` | `app/client/ui_power.cpp:167` | untagged neutral name |
+| 1 | `UIPowerGaugeClass` | `app/client/ui_power.cpp:20` | neutral (D10) |
+| 1 | `mesh` | `app/client/ui_power.cpp:23` | what 0x5DBFC0 passes |
+| 1 | `format` | `app/client/ui_power.cpp:23` | what 0x5DBFC0 passes |
+| 1 | `sound` | `app/client/ui_power.cpp:23` | what 0x5DBFC0 passes |
+| 1 | `UnknownPowerParentClass` | `app/client/ui_power.cpp:36` | untagged neutral name |
+| 1 | `Unknown_28` | `app/client/ui_power.cpp:42` | untagged neutral name |
+| 1 | `Get_Unknown64` | `app/client/ui_power.cpp:46` | untagged neutral name |
+| 1 | `Unknown_6870E0` | `app/client/ui_power.cpp:46` | untagged neutral name |
+| 1 | `Unknown_5DC390` | `app/client/ui_power.cpp:73` | untagged neutral name |
+| 1 | `Unknown_Watch_0C` | `app/client/ui_power.cpp:90` | untagged neutral name |
+| 1 | `Unknown_08` | `app/client/ui_power.cpp:96` | untagged neutral name |
+| 1 | `Unknown_10` | `app/client/ui_power.cpp:103` | untagged neutral name |
+| 1 | `Unknown_Find_Set_Field` | `app/client/ui_power.cpp:109` | untagged neutral name |
+| 1 | `Is_Unknown2C_08` | `app/client/ui_power.cpp:112` | untagged neutral name |
+| 1 | `Unknown_5DCAE0` | `app/client/ui_power.cpp:156` | untagged neutral name |
 | 1 | `ui_power.h` | `app/client/ui_power.h:5` | provisional header name |
 | 1 | `UnknownPowerParentClass` | `app/client/ui_power.h:20` | neutral: parameter of Parent |
 | 1 | `mesh` | `app/client/ui_power.h:24` | neutral: parameter of UIPowerClass |
@@ -20034,6 +20033,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `GaugeGadgetClass` | `app/client/gd_gauge.h:77` | d24: class-from-file (D24) for app\Client\gd_gauge.cpp |
 | 2 | `Set_Value` | `app/client/gd_gauge.h:84` | what it does |
 | 2 | `Force_Value` | `app/client/gd_gauge.h:85` | what it does |
+| 2 | `Does_Exist` | `app/client/gd_gauge.h:87` | builder: what it tells |
 | 2 | `Exists` | `app/client/gd_gauge.h:88` | as ui_experience.cpp's bars' |
 | 2 | `Current` | `app/client/gd_gauge.h:89` | builder: the assert's |
 | 2 | `Set_Value` | `app/client/gd_inv_slider.cpp:129` | d24: override of the NAME 5 virtual |
@@ -21886,12 +21886,14 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `MainWindow` | `app/client/ui_dynamicwindow.h:52` | builder: the FAIL_IF's |
 | 2 | `UIExperienceBarClass` | `app/client/ui_experience.cpp:54` | its sub-objects are the mesh's '*_bar' |
 | 2 | `Set_Value_Clamped` | `app/client/ui_experience.cpp:61` | what it does |
+| 2 | `Does_Exist` | `app/client/ui_experience.cpp:62` | builder: what it tells |
 | 2 | `sclient` | `app/client/ui_experience.cpp:196` | builder: the space client (As_Space_Client) |
 | 2 | `field` | `app/client/ui_experience.cpp:201` | builder |
-| 2 | `name` | `app/client/ui_experience.cpp:208` | builder |
+| 2 | `value` | `app/client/ui_experience.cpp:202` | builder: the bar's value |
 | 2 | `field` | `app/client/ui_experience.cpp:208` | builder |
-| 2 | `name` | `app/client/ui_experience.cpp:215` | builder |
+| 2 | `value` | `app/client/ui_experience.cpp:209` | builder: the bar's value |
 | 2 | `field` | `app/client/ui_experience.cpp:215` | builder |
+| 2 | `value` | `app/client/ui_experience.cpp:216` | builder: the bar's value |
 | 2 | `ui_experience.h` | `app/client/ui_experience.h:5` | builder: provisional header name for ui_experience.cpp |
 | 2 | `ad_player` | `app/client/ui_faction.cpp:184` | builder |
 | 2 | `aux_data` | `app/client/ui_faction.cpp:237` | builder |
@@ -21997,12 +21999,8 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `Activate` | `app/client/ui_groupfind.h:49` | d24: override of the NAME 5 virtual |
 | 2 | `Process_Input` | `app/client/ui_groupfind.h:52` | d24: InterfaceClass's / override of the NAME 5 virtual |
 | 2 | `PlayersInfo` | `app/client/ui_groupfind.h:69` | builder: the assert's |
-| 2 | `name` | `app/client/ui_groupopt.cpp:188` | builder: the aux-data name GroupInfo and its field |
-| 2 | `name` | `app/client/ui_groupopt.cpp:188` | builder: parameter of name |
-| 2 | `group` | `app/client/ui_groupopt.cpp:188` | builder: parameter of name |
-| 2 | `name` | `app/client/ui_groupopt.cpp:415` | builder: the aux-data name GroupInfo and its field, when set |
-| 2 | `name` | `app/client/ui_groupopt.cpp:415` | builder: parameter of name |
-| 2 | `group` | `app/client/ui_groupopt.cpp:415` | builder: parameter of name |
+| 2 | `group` | `app/client/ui_groupopt.cpp:188` | builder: the GroupInfo field when it changed |
+| 2 | `group` | `app/client/ui_groupopt.cpp:415` | builder: the GroupInfo field when set |
 | 2 | `Activate` | `app/client/ui_groupopt.h:22` | d24: override of the NAME 5 virtual |
 | 2 | `Process_Input` | `app/client/ui_groupopt.h:25` | d24: override of the NAME 5 virtual |
 | 2 | `Name` | `app/client/ui_guild.cpp:33` | its style's |
@@ -22440,16 +22438,17 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `Process_Input` | `app/client/ui_popup_browser.h:21` | d24: override of the NAME 5 virtual |
 | 2 | `ui_popupmsg.cpp` | `app/client/ui_popupmsg.cpp:61` | builder: the G_ASSERT's |
 | 2 | `Process_Input` | `app/client/ui_popupmsg.h:35` | d24: override of the NAME 5 virtual |
-| 2 | `time` | `app/client/ui_power.cpp:106` | builder |
-| 2 | `percent` | `app/client/ui_power.cpp:108` | builder |
-| 2 | `field` | `app/client/ui_power.cpp:112` | builder |
-| 2 | `percent` | `app/client/ui_power.cpp:124` | builder |
-| 2 | `name` | `app/client/ui_power.cpp:128` | builder |
-| 2 | `field` | `app/client/ui_power.cpp:128` | builder |
-| 2 | `max_name` | `app/client/ui_power.cpp:144` | builder |
-| 2 | `max_field` | `app/client/ui_power.cpp:144` | builder |
-| 2 | `name` | `app/client/ui_power.cpp:145` | builder |
-| 2 | `field` | `app/client/ui_power.cpp:145` | builder |
+| 2 | `time` | `app/client/ui_power.cpp:107` | builder |
+| 2 | `percent` | `app/client/ui_power.cpp:109` | builder |
+| 2 | `field` | `app/client/ui_power.cpp:113` | builder |
+| 2 | `max` | `app/client/ui_power.cpp:114` | builder: the maximum the percent scales |
+| 2 | `percent` | `app/client/ui_power.cpp:121` | builder |
+| 2 | `field` | `app/client/ui_power.cpp:125` | builder |
+| 2 | `max` | `app/client/ui_power.cpp:126` | builder: the maximum the percent scales |
+| 2 | `max_field` | `app/client/ui_power.cpp:137` | builder |
+| 2 | `field` | `app/client/ui_power.cpp:138` | builder |
+| 2 | `max` | `app/client/ui_power.cpp:139` | builder: the hull's maximum |
+| 2 | `cur` | `app/client/ui_power.cpp:140` | builder: the hull's current points |
 | 2 | `uimesh` | `app/client/ui_proc.h:23` | builder: the FAIL_IFs' '!uimesh' (0x5DCD20 l.36) |
 | 2 | `uimesh` | `app/client/ui_proc.h:50` | builder: parameter of UIAnimProcessClass |
 | 2 | `anim_name` | `app/client/ui_proc.h:50` | builder: parameter of UIAnimProcessClass |
@@ -24441,6 +24440,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `value` | `app/shared/auxdata/delta_money.h:35` | builder: parameter of Set_Value |
 | 2 | `caller` | `app/shared/auxdata/delta_money.h:36` | builder |
 | 2 | `that` | `app/shared/auxdata/delta_money.h:36` | builder: parameter of caller |
+| 2 | `Get_Value` | `app/shared/auxdata/delta_money.h:37` | builder: what it returns |
 | 2 | `Value` | `app/shared/auxdata/delta_money.h:38` | describes what it does |
 | 2 | `DeltaStringValueClass` | `app/shared/auxdata/delta_string.cpp:149` | describes what it does |
 | 2 | `Clone` | `app/shared/auxdata/delta_string.cpp:155` | builder |
@@ -29257,10 +29257,10 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 3 | `CharacterView` | `app/client/ui_popupmsg.h:42` | agree qwen+sonnet: as LoginInterface's |
 | 3 | `Model` | `app/client/ui_popupmsg.h:43` | agree qwen+sonnet: what it holds |
 | 3 | `Buttons` | `app/client/ui_popupmsg.h:45` | agree qwen+sonnet: neutral (D10) |
-| 3 | `value` | `app/client/ui_power.cpp:24` | agree qwen+sonnet: the base's |
-| 3 | `SoundName` | `app/client/ui_power.cpp:26` | agree qwen+sonnet; was Sound: what the warning's name takes |
-| 3 | `value` | `app/client/ui_power.cpp:109` | agree qwen+sonnet |
-| 3 | `value` | `app/client/ui_power.cpp:125` | agree qwen+sonnet |
+| 3 | `value` | `app/client/ui_power.cpp:25` | agree qwen+sonnet: the base's |
+| 3 | `SoundName` | `app/client/ui_power.cpp:27` | agree qwen+sonnet; was Sound: what the warning's name takes |
+| 3 | `value` | `app/client/ui_power.cpp:110` | agree qwen+sonnet |
+| 3 | `value` | `app/client/ui_power.cpp:122` | agree qwen+sonnet |
 | 3 | `Parent` | `app/client/ui_power.h:20` | agree qwen+sonnet: neutral (D10) |
 | 3 | `UIPowerClass` | `app/client/ui_power.h:21` | agree qwen+sonnet: neutral (D10), from the tooltips' section UI_POWER |
 | 3 | `UIPowerClass` | `app/client/ui_power.h:24` | agree qwen+sonnet: what the set-ups pass |

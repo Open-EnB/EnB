@@ -34,7 +34,7 @@ public:
 	void Assign(const MoneyType &value);	// 0x4A7120 (no caller; DeltaString::Assign's form)  // NAME 2 builder [value 2]: describes what it does
 	void Set_Value(const MoneyType &value);	// 0x4A7150  // NAME 2 builder [value 2]: describes what it does
 	DeltaTemplate &operator=(const DeltaTemplate &that);	// 0x4A71A0 (no caller)  // NAME 2 builder [that 2]
-
+	const MoneyType &Get_Value() const { return(Value); }	// (inline, as the primary template's and the time field's 0x60ECD0)  // NAME 2 builder: what it returns
 	MoneyType Value;	// +0x88 (8-aligned)  // NAME 2: describes what it does
 
 	static int UnknownGlobal;	// 0xBE3A94

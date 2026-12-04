@@ -101,7 +101,7 @@ public:
 	bool Is_Active() { return(Active); }													// (ui_group.cpp's asserts 'Get_Interface()->Is_Active()')  // NAME 3 agree qwen+sonnet: the asserts'
 	ClientClass *Get_Client() { return(Client); }	// (inline: ui_avatar_cust.cpp's 0x54EC30 and ui_skills.cpp's 0x62D730 read Client through it; the windows' FAIL_IFs '!Get_Client()')  // NAME 2 builder: the FAIL_IFs'
 	bool Is_Partially_Deactivated() { return(PartialDeactivatedGadget != NULL); }			// (ui_group.cpp's G_ASSERT line 403)  // NAME 2 builder: the assert's
-
+	InterfaceUnknown64Class &Get_Unknown64() { return(Unknown64); }						// (inline: the watchers of ui_experience.cpp / ui_power.cpp reach the parent's gadgets through it; 0x58C450 / 0x5DBFC0 are exact without inline_depth so)  // NAME 1 neutral: the member's placeholder name
 	ClientClass *Client;															// +0x40 (ui_line_display.cpp's assert's name; the constructor: the view's slot +0x20's +0x4C)  // NAME 2 builder: the client the window works for
 	SceneClass *Scene;																			// +0x44: nothing is shown while it is 0 (the view's scene, slot +0x50: referenced)  // NAME 2 builder: the scene the windows add their render objects to (Peek_Scene returns it; the constructor's callers pass a layer's Peek_Scene())
 	UIViewClass *View;																		// +0x48 (the destructor's G_ASSERT '!View')  // NAME 2 builder: the assert's

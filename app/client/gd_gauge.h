@@ -84,7 +84,7 @@ public:
 	virtual bool Set_Value(float value);				// +0xA4 0x6698C0 (clamped to 0..1; false without a bar or when it is the value already)  // NAME 2: what it does; NAME 1 [value]: what it stores
 	virtual float Force_Value(float value);				// +0xA8 0x669990 (clamped to 0..1 and stored, shown or not; returns it)  // NAME 2: what it does; NAME 1 [value]: what it stores
 	float Get_Value() { return(Current.Value); }		// (inline: ui_power.cpp's 0x5DCBE0 loads it through the FPU)  // NAME 3 agree qwen+sonnet: what it returns
-
+	bool Does_Exist() const { return(Exists); }		// (inline: ui_power.cpp reads the flag through it; 0x5DBFC0 / 0x5DC4A0 are exact without inline_depth so)  // NAME 2 builder: what it tells
 	bool Exists;										// +0x60 (the sub-object found: Set_Render_Obj sets it, the slots test it)  // NAME 2: as ui_experience.cpp's bars'
 	GaugeBarStruct Current;								// +0x64 (G_ASSERT '!Current.Gauge')  // NAME 2 builder: the assert's
 };

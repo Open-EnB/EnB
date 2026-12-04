@@ -185,15 +185,15 @@ void UIGroupOptClass::Unknown_60()
 {
 	SpaceClientClass *sclient = Client->As_Space_Client();
 	FAIL_IF(!sclient) return;
-	AuxDataName name("GroupInfo"); DeltaGroupContainer *group = (DeltaGroupContainer *)Unknown_Find_Changed_Field_By_Name<DeltaContainer>((DeltaContainer *)sclient->AuxData, name);	// NAME 2 builder [name 2, group 2]: the aux-data name GroupInfo and its field
+	DeltaGroupContainer *group = (DeltaGroupContainer *)Unknown_Find_Changed_Field_By_Name<DeltaContainer>((DeltaContainer *)sclient->AuxData, "GroupInfo");	// NAME 2 builder: the GroupInfo field when it changed
 	if (group) {
 		Update_Button_States();
 		Update_From_Group_Info();
 	}
 	ClientObjectClass *avatar = sclient->Get_Avatar();
-	if (avatar && LastAvatarID != avatar->GameID) {
+	if (avatar && LastAvatarID != avatar->Get_Game_ID()) {
 		GroupFindWindow->Deactivate();
-		LastAvatarID = avatar->GameID;
+		LastAvatarID = avatar->Get_Game_ID();
 	}
 	if (!GroupFindWindow->Is_Active()) {
 		((RenderObjGadgetClass *)Buttons[2])->Unknown34->Change_Text(Find_Button_Texts[0], 0);
@@ -405,21 +405,21 @@ bool UIGroupOptClass::Unknown_59BC00()
 }
 
 
-#pragma inline_depth(2)	// read at the file end, so for every function here: depth 2 keeps the ctor / dtor's RefCountPtr -> Release_Ref inline and puts rtti.h's Cast 0x598D80 (depth 3 through auxdata.h's set-field find) out of line in 0x59BC40 as the client (a code-generation lever, D130; inline_depth(1) lost the ctor / dtor)
+
 // 0x59BC40
 void UIGroupOptClass::Update_From_Group_Info()
 {
 	SpaceClientClass *sclient = Client->As_Space_Client();
 	FAIL_IF(!sclient) return;
 	FAIL_IF(!sclient->AuxData) return;
-	AuxDataName name("GroupInfo"); DeltaGroupContainer *group = (DeltaGroupContainer *)Unknown_Find_Set_Field<DeltaContainer>((DeltaContainer *)sclient->AuxData, name);	// NAME 2 builder [name 2, group 2]: the aux-data name GroupInfo and its field, when set
+	DeltaGroupContainer *group = (DeltaGroupContainer *)Unknown_Find_Set_Field<DeltaContainer>((DeltaContainer *)sclient->AuxData, "GroupInfo");	// NAME 2 builder: the GroupInfo field when set
 	if (group) {
-		Unknown0A0 = group->LookingForGroup.Value;
+		Unknown0A0 = group->LookingForGroup.Get_Value();
 		((RenderObjGadgetClass *)Buttons[1])->Unknown34->Change_Text(Looking_Button_Texts[Unknown0A0], 0);
-		CheckButtons[0]->Set_Checked(group->AllowGroupInvite.Value);
-		CheckButtons[1]->Set_Checked(group->ForceAutoSplit.Value);
-		CheckButtons[2]->Set_Checked(group->RestrictedLootingRights.Value);
-		CheckButtons[3]->Set_Checked(group->AutoReleaseLootingRestrictions.Value);
+		CheckButtons[0]->Set_Checked(group->AllowGroupInvite.Get_Value());
+		CheckButtons[1]->Set_Checked(group->ForceAutoSplit.Get_Value());
+		CheckButtons[2]->Set_Checked(group->RestrictedLootingRights.Get_Value());
+		CheckButtons[3]->Set_Checked(group->AutoReleaseLootingRestrictions.Get_Value());
 	}
 }
 

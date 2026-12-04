@@ -59,7 +59,7 @@ public:
 	virtual RenderObjClass *Unknown_24(Vector3 *position, float *frame, bool indicator) { if (!indicator) return(NULL); return(RenderObjGadgetClass::Unknown_24(position, frame, indicator)); }	// +0x24 0x58C1F0  // NAME 1 [position, frame, indicator]: the base's
 	void Set_Value(float value);						// 0x58C300 (the offset 0.46 * value, when it differs)  // NAME 3 agree qwen+sonnet: what it does
 	void Set_Value_Clamped(float value);				// 0x58C390 (clamped to 0..1)  // NAME 2: what it does
-
+	bool Does_Exist() const { return(Exists); }		// (inline: the bars' owner reads the flag through it; 0x58C450 / 0x58CB50 are exact without inline_depth so)  // NAME 2 builder: what it tells
 	bool Exists;										// +0x60 (the sub-object found)  // NAME 5: the asserts'
 	UIExperienceGaugeClass Controller;					// +0x64  // NAME 1: what it holds
 };
@@ -133,7 +133,7 @@ void UIExperienceBarClass::Set_Value_Clamped(float value)
 
 
 
-// @0x58C450  (Parent through the plain base first; GenericNode() out of line by the inline_depth at the file's end)
+// @0x58C450  (Parent through the plain base first; the bars' flag and the parent's view and gadgets through their inline accessors: GenericNode() goes out of line as the client's)
 ExperienceBarsClass::ExperienceBarsClass(RenderObjClass *mesh, InterfaceClass *parent) :
 	UnknownExperienceParentClass(parent),
 	CombatBar(NULL),
@@ -142,18 +142,18 @@ ExperienceBarsClass::ExperienceBarsClass(RenderObjClass *mesh, InterfaceClass *p
 {
 	CombatBar = new UIExperienceBarClass(mesh, "combat_bar");
 	GadgetClass::Set_Tooltip(CombatBar, "UI_EXPERIENCE", "COMBAT");
-	if (CombatBar->Exists) {
-		Parent->Unknown64.Unknown_6870E0(CombatBar, 0, Parent->View, true, true);
+	if (CombatBar->Does_Exist()) {
+		Parent->Get_Unknown64().Unknown_6870E0(CombatBar, 0, Parent->Get_View(), true, true);
 	}
 	TradeBar = new UIExperienceBarClass(mesh, "trade_bar");
 	GadgetClass::Set_Tooltip(TradeBar, "UI_EXPERIENCE", "TRADE");
-	if (TradeBar->Exists) {
-		Parent->Unknown64.Unknown_6870E0(TradeBar, 0, Parent->View, true, true);
+	if (TradeBar->Does_Exist()) {
+		Parent->Get_Unknown64().Unknown_6870E0(TradeBar, 0, Parent->Get_View(), true, true);
 	}
 	ExploreBar = new UIExperienceBarClass(mesh, "explore_bar");
 	GadgetClass::Set_Tooltip(ExploreBar, "UI_EXPERIENCE", "EXPLORE");
-	if (ExploreBar->Exists) {
-		Parent->Unknown64.Unknown_6870E0(ExploreBar, 0, Parent->View, true, true);
+	if (ExploreBar->Does_Exist()) {
+		Parent->Get_Unknown64().Unknown_6870E0(ExploreBar, 0, Parent->Get_View(), true, true);
 	}
 }
 
@@ -168,9 +168,9 @@ ExperienceBarsClass::~ExperienceBarsClass()
 // @0x58C7B0
 void ExperienceBarsClass::Unknown_58C7B0()
 {
-	if (CombatBar->Exists) CombatBar->Set_Value_Clamped(0.0f);
-	if (TradeBar->Exists) TradeBar->Set_Value_Clamped(0.0f);
-	if (ExploreBar->Exists) ExploreBar->Set_Value_Clamped(0.0f);
+	if (CombatBar->Does_Exist()) CombatBar->Set_Value_Clamped(0.0f);
+	if (TradeBar->Does_Exist()) TradeBar->Set_Value_Clamped(0.0f);
+	if (ExploreBar->Does_Exist()) ExploreBar->Set_Value_Clamped(0.0f);
 }
 
 // @0x58C8E0
@@ -186,7 +186,7 @@ void ExperienceBarsClass::Unknown_08(ClientObjectClass *object)
 	ObjectWatchClass::Unknown_08(object);
 }
 
-// @0x58CB50  (CombatExp through auxdata.h's set find by string: Unknown_Find_Field out of line there under the file end's inline_depth; named names at the other two)
+// @0x58CB50  (the three bars alike: the set find of the bar's field in one call, its value through Get_Value(), the bar's flag through Does_Exist(); the client's first find out of line and the three Casts are VC6's cuts of that one form)
 void ExperienceBarsClass::Unknown_10()
 {
 	if (!Object) return;
@@ -197,23 +197,23 @@ void ExperienceBarsClass::Unknown_10()
 	FAIL_IF(!sclient) return;
 	DeltaContainer *aux = (DeltaContainer *)sclient->AuxData;
 	char text[32];
-	if (CombatBar->Exists) {
-		DeltaTemplate<float> *field = Unknown_Find_Set_Field_By_String<DeltaTemplate<float> >(aux, "RPGInfo.CombatExp");	// NAME 2 builder
-		float value = field ? field->Value : 0.0f;
+	if (CombatBar->Does_Exist()) {
+		DeltaTemplate<float> *field = Unknown_Find_Set_Field<DeltaTemplate<float> >(aux, "RPGInfo.CombatExp");	// NAME 2 builder
+		float value = field ? field->Get_Value() : 0.0f;	// NAME 2 builder: the bar's value
 		CombatBar->Set_Value(value);
 		_snprintf(text, sizeof(text), "Progress: %1.2f%%", value * 100.0f);
 		CombatBar->Set_Unknown14(text);
 	}
-	if (TradeBar->Exists) {
-		AuxDataName name("RPGInfo.TradeExp"); DeltaTemplate<float> *field = Unknown_Find_Set_Field<DeltaTemplate<float> >(aux, name);  // NAME 2 builder [name, field]
-		float value = field ? field->Value : 0.0f;
+	if (TradeBar->Does_Exist()) {
+		DeltaTemplate<float> *field = Unknown_Find_Set_Field<DeltaTemplate<float> >(aux, "RPGInfo.TradeExp");	// NAME 2 builder
+		float value = field ? field->Get_Value() : 0.0f;	// NAME 2 builder: the bar's value
 		TradeBar->Set_Value(value);
 		_snprintf(text, sizeof(text), "Progress: %1.2f%%", value * 100.0f);
 		TradeBar->Set_Unknown14(text);
 	}
-	if (ExploreBar->Exists) {
-		AuxDataName name("RPGInfo.ExploreExp"); DeltaTemplate<float> *field = Unknown_Find_Set_Field<DeltaTemplate<float> >(aux, name);  // NAME 2 builder [name, field]
-		float value = field ? field->Value : 0.0f;
+	if (ExploreBar->Does_Exist()) {
+		DeltaTemplate<float> *field = Unknown_Find_Set_Field<DeltaTemplate<float> >(aux, "RPGInfo.ExploreExp");	// NAME 2 builder
+		float value = field ? field->Get_Value() : 0.0f;	// NAME 2 builder: the bar's value
 		ExploreBar->Set_Value(value);
 		_snprintf(text, sizeof(text), "Progress: %1.2f%%", value * 100.0f);
 		ExploreBar->Set_Unknown14(text);
@@ -223,9 +223,9 @@ void ExperienceBarsClass::Unknown_10()
 // @0x58CF60
 void ExperienceBarsClass::Remove_Bars()
 {
-	if (CombatBar->Exists) Parent->Unknown64.Remove_Gadget(CombatBar);
-	if (TradeBar->Exists) Parent->Unknown64.Remove_Gadget(TradeBar);
-	if (ExploreBar->Exists) Parent->Unknown64.Remove_Gadget(ExploreBar);
+	if (CombatBar->Does_Exist()) Parent->Get_Unknown64().Remove_Gadget(CombatBar);
+	if (TradeBar->Does_Exist()) Parent->Get_Unknown64().Remove_Gadget(TradeBar);
+	if (ExploreBar->Does_Exist()) Parent->Get_Unknown64().Remove_Gadget(ExploreBar);
 }
 
 /*
@@ -237,4 +237,3 @@ void ExperienceBarsClass::Remove_Bars()
 **	Every __FILE__ in 0x58BFE0-0x58CF60 is 'e:\build\beta\G\app\Client\ui_experience.cpp' (0xB7EFBC). The asserts:
 **	'!Gauge' l.47, '!name' l.79, '!robj' l.85, '!Exists' l.106 / l.118, '!client' l.195, '!sclient' l.197.
 */
-#pragma inline_depth(2)	// templates take the file end's inline state: the watcher's DataNode<> calls GenericNode() 0x48A060 out of line in 0x58C450, as the client	// device (D302): inline_depth pragma, holds 0x58C450, 0x58CB50, 0x57DBA0, 0x48A060 (removed: all four lost, D2)
