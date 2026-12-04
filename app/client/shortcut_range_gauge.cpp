@@ -38,7 +38,7 @@ void ShortcutRangeGauge::Stop_Sound()
 
 
 // 0x6A3D60
-ShortcutRangeGauge::ShortcutRangeGauge(RenderObjClass *robj) :
+ShortcutRangeGauge::ShortcutRangeGauge(RenderObjClass &robj) :
 	Unknown04(NULL),
 	Frame(-1),
 	Angle(0),
@@ -47,9 +47,9 @@ ShortcutRangeGauge::ShortcutRangeGauge(RenderObjClass *robj) :
 	RenderObject = Create_Get(WW3DAssetManager::Get_Instance()->Create_Render_Obj("if_targ"));
 	FAIL_IF(!RenderObject) return;
 	Unknown_496AE0(RenderObject.Peek(), false);
-	RenderObjClass *container = robj->Get_Container();
-	if (!container) container = robj;
-	int bone = container->Get_Sub_Object_Bone_Index(robj);
+	RenderObjClass *container = robj.Get_Container();
+	if (!container) container = &robj;
+	int bone = container->Get_Sub_Object_Bone_Index(&robj);
 	container->Add_Sub_Object_To_Bone(RenderObject.Peek(), bone);
 	Unknown04 = new Unknown4A13F0Class(RenderObject.Peek(), 0, 0);
 	Update(1.0f, 0.0f, 0, false);

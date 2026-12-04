@@ -2,9 +2,9 @@
 #include "gd_dynamicelement.h"
 #include "dynamic_window_render_object.h"
 
-DynamicWindowElementGadgetClass::DynamicWindowElementGadgetClass(DynamicWindowElement *element) :
+DynamicWindowElementGadgetClass::DynamicWindowElementGadgetClass(DynamicWindowElement &element) :
 	GadgetClass(0x55),
-	Element(element)
+	Element(&element)
 {
 }
 

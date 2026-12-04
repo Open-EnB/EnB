@@ -34378,5 +34378,23 @@
   "symbol": "?Accept_Job@JobsInterface@@AAEXXZ",
   "evidence": "MH-1 probable: access from the hit (MH apply.md), private (Q>A 16/0.69; Q>I 10/0.69)",
   "replaces": "?Accept_Job@JobsInterface@@QAEXXZ"
+ },
+ {
+  "address": "0x6686F0",
+  "symbol": "??0DynamicWindowElementGadgetClass@@QAE@AAVDynamicWindowElement@@@Z",
+  "evidence": "ctor takes DynamicWindowElement &: the thunk slot 0x40FB64 sits in the AAV window of ??0DynamicWindowElementGadgetClass, one ptrref edit, chance per slot 0.0016 (sigpass probable)",
+  "replaces": "??0DynamicWindowElementGadgetClass@@QAE@PAVDynamicWindowElement@@@Z"
+ },
+ {
+  "address": "0x6A3D60",
+  "symbol": "??0ShortcutRangeGauge@@QAE@AAVRenderObjClass@@@Z",
+  "evidence": "ctor takes RenderObjClass &: thunk slot 0x40919C in the AAV window of ??0ShortcutRangeGauge, one ptrref edit, chance per slot 0.0015 (sigpass probable)",
+  "replaces": "??0ShortcutRangeGauge@@QAE@PAVRenderObjClass@@@Z"
+ },
+ {
+  "address": "0x89A740",
+  "symbol": "??0LoginPacketClass@@QAE@AAVCharacterTicketClass@@PBDH@Z",
+  "evidence": "ctor takes a non-const CharacterTicketClass &: thunk slot 0x416289, one ptrcv edit, chance per slot 0.0061 (sigpass probable)",
+  "replaces": "??0LoginPacketClass@@QAE@ABVCharacterTicketClass@@PBDH@Z"
  }
 ]

@@ -545,7 +545,7 @@ bool Unknown68DC20Class::Init(SlotDataClass *sd, RenderObjClass *robj)
 	G_ASSERT(RechargeIndicator);
 	RenderObjClass *mesh = Mesh;
 	if (mesh) {
-		RangeGauge = new ShortcutRangeGauge(mesh);
+		RangeGauge = new ShortcutRangeGauge(*mesh);
 	}
 	return(true);
 }

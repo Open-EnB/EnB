@@ -4,7 +4,7 @@
 #include <stdio.h>
 #include <string.h>
 #include "..\shared\auth_product.h"
-LoginPacketClass::LoginPacketClass(const CharacterTicketClass &ticket, const char *name, int unknown) :  // NAME 2 builder [ticket 2]
+LoginPacketClass::LoginPacketClass(CharacterTicketClass &ticket, const char *name, int unknown) :  // NAME 5 thunk probable [ticket 2]
 	Ticket(ticket),
 	UnknownA4(unknown)
 {

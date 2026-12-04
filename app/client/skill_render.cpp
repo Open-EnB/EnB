@@ -117,7 +117,7 @@ bool SkillRenderClass::Init(SlotDataClass *sd, RenderObjClass *robj)
 
 	RenderObjClass *render_object = Mesh;
 	FAIL_IF(!render_object) return(false);
-	RangeGauge = new ShortcutRangeGauge(render_object);
+	RangeGauge = new ShortcutRangeGauge(*render_object);
 	return(true);
 }
 

@@ -17,7 +17,7 @@ class Unknown4A13F0Class;		// uvcontrl.h's frame mapper
 class ShortcutRangeGauge  // NAME 5 thunk probable; was ShortcutRangeGaugeClass: 2 of 3 slots land, chance 6.2e-05 (FS 2026-12-04)
 {
 public:
-	ShortcutRangeGauge(RenderObjClass *robj);		// 0x6A3D60 (FAIL_IF '!RenderObject' l.48)  // NAME 3 agree qwen+sonnet [robj 1 neutral]: what the slots pass
+	ShortcutRangeGauge(RenderObjClass &robj);		// 0x6A3D60 (FAIL_IF '!RenderObject' l.48)  // NAME 5 thunk probable [robj 2]: what the slots pass; takes a reference, chance 0.0015 (sigpass)
 	~ShortcutRangeGauge();							// 0x6A3F10  // NAME 5 thunk probable
 	void Update(float distance, float range, int state, bool arg);	// 0x6A4020: hidden unless state and a range; the frame and the turn from distance / range  // NAME 3 agree qwen+sonnet [distance 1 neutral, range 1 neutral, state 1 neutral, arg 1 neutral]; was Unknown_6A4020: neutral (D10)
 	void Unknown_6A43D0(int mode);						// 0x6A43D0: the sound for mode (1: none)  // NAME 1 [Unknown_6A43D0, mode]: neutral (D10)

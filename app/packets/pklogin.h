@@ -22,7 +22,7 @@
 class LoginPacketClass : public VirtualPacketClass  // NAME 3 agree qwen+sonnet: Net-7's opcode name LOGIN (the Net-7 opcode table), the client's Print text 'Login'
 {
 public:
-	LoginPacketClass(const CharacterTicketClass &ticket, const char *name, int unknown);	// 0x89A740  // NAME 3 agree qwen+sonnet [name 1, unknown 1, ticket 2]: neutral (D10)
+	LoginPacketClass(CharacterTicketClass &ticket, const char *name, int unknown);	// 0x89A740  // NAME 5 thunk probable [name 1, unknown 1, ticket 2]: non-const reference, chance 0.0061 (sigpass)
 	LoginPacketClass(PacketClass *raw);	// 0x89A850
 	virtual ~LoginPacketClass();	// +0x00 0x89A940 / 0x89A820
 	virtual PacketClass *Encode();	// +0x04 0x89A9B0  // NAME 5: thunk order confirmed, binary.md 5.11
