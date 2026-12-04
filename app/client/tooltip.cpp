@@ -222,7 +222,7 @@ void ToolTipClass::Set_Current_Gadget(GadgetClass *gadget)
 			UIViewClass *view = View->Unknown_20();
 			if (view && ((Unknown65B810ViewClass *)view)->Client) {
 				SpaceClientClass *client = ((Unknown65B810ViewClass *)view)->Client;
-				char *name = CurGadget->Unknown24; client->Send_Packet(&Packet_0068Class(client->Get_Avatar_ID(), 0x10, name)); // NAME 3 agree qwen+sonnet: the gadget's packet name
+				char *name = CurGadget->Unknown24; client->Send_Packet(&RequestGadgetPacketClass(client->Get_Avatar_ID(), 0x10, name)); // NAME 3 agree qwen+sonnet: the gadget's packet name
 
 			}
 		}
@@ -390,6 +390,6 @@ void ToolTipClass::Unknown_6ABE90()
 **	(its +0x14, or its name +0x24 in the debug mode) becomes CurGadget (0x6AB930: the DestroyGadgetEvent
 **	callback 0x6AB8F0 connected, the delay 1200 ms (30 with the gadget's bit 6) scaled by the option
 **	'Interface_Tooltip_Delay' in percent); after the delay 0x6ABC60 splits the text into up to 20 lines
-**	(widths 100 to 600 by 50) and 0x6ABE90 places the window at the pointer. 0x6ABBF0 is Packet_0068Class's
+**	(widths 100 to 600 by 50) and 0x6ABE90 places the window at the pointer. 0x6ABBF0 is RequestGadgetPacketClass's
 **	inline destructor (0x6AB930 sends it in the debug mode), 0x6ABC10 the inline hide.
 */

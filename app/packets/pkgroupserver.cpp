@@ -16,12 +16,12 @@ GroupServerEntryStruct::GroupServerEntryStruct(const std::string &unknown00, __i
 {
 }
 
-int Unknown_B0A794PacketClass::Get_Size(const GroupServerEntryStruct &entry)
+int GroupServerBasePacketClass::Get_Size(const GroupServerEntryStruct &entry)  // NAME 2 builder [entry 2]
 {
 	return(PacketClass::Get_Size(entry.Unknown00) + sizeof(entry.Unknown10) + sizeof(entry.Unknown18));
 }
 
-bool Unknown_B0A794PacketClass::Write(const GroupServerEntryStruct &entry, PacketClass *raw)
+bool GroupServerBasePacketClass::Write(const GroupServerEntryStruct &entry, PacketClass *raw)  // NAME 2 builder [entry 2, raw 2]
 {
 	raw->Add_Data(entry.Unknown00);
 	raw->Add_Data(entry.Unknown10);
@@ -29,7 +29,7 @@ bool Unknown_B0A794PacketClass::Write(const GroupServerEntryStruct &entry, Packe
 	return(true);
 }
 
-bool Unknown_B0A794PacketClass::Read(GroupServerEntryStruct &entry, PacketClass *raw)
+bool GroupServerBasePacketClass::Read(GroupServerEntryStruct &entry, PacketClass *raw)  // NAME 2 builder [entry 2, raw 2]
 {
 	raw->Get_Data(&entry.Unknown00);
 	raw->Get_Data(&entry.Unknown10);
@@ -37,7 +37,7 @@ bool Unknown_B0A794PacketClass::Read(GroupServerEntryStruct &entry, PacketClass 
 	return(true);
 }
 
-int Unknown_B0A794PacketClass::Get_Size(const std::vector<GroupServerEntryStruct> &list)
+int GroupServerBasePacketClass::Get_Size(const std::vector<GroupServerEntryStruct> &list)  // NAME 2 builder [list 2]
 {
 	int size = sizeof(unsigned char);
 	for (std::vector<GroupServerEntryStruct>::const_iterator it = list.begin(); it != list.end(); it++) {
@@ -46,7 +46,7 @@ int Unknown_B0A794PacketClass::Get_Size(const std::vector<GroupServerEntryStruct
 	return(size);
 }
 
-bool Unknown_B0A794PacketClass::Write(const std::vector<GroupServerEntryStruct> &list, PacketClass *raw)
+bool GroupServerBasePacketClass::Write(const std::vector<GroupServerEntryStruct> &list, PacketClass *raw)  // NAME 2 builder [list 2, raw 2]
 {
 	unsigned char count = list.size();
 	raw->Add_Data(&count, sizeof(count));
@@ -56,7 +56,7 @@ bool Unknown_B0A794PacketClass::Write(const std::vector<GroupServerEntryStruct> 
 	return(true);
 }
 
-bool Unknown_B0A794PacketClass::Read(std::vector<GroupServerEntryStruct> &list, PacketClass *raw)
+bool GroupServerBasePacketClass::Read(std::vector<GroupServerEntryStruct> &list, PacketClass *raw)  // NAME 2 builder [list 2, raw 2]
 {
 	unsigned char count = 0;
 	raw->Get_Data(&count, sizeof(count));
@@ -73,7 +73,7 @@ GroupServerEntryStruct::~GroupServerEntryStruct()
 {
 }
 
-Packet_00ADClass::Packet_00ADClass(int unknown0c, const std::string &unknown10, __int64 unknown20, __int64 unknown28) :
+GroupServerLoginPacketClass::GroupServerLoginPacketClass(int unknown0c, const std::string &unknown10, __int64 unknown20, __int64 unknown28) :  // NAME 5 thunk confirmed [unknown0c 1, unknown10 1, unknown20 1, unknown28 1]
 	Unknown0C(unknown0c)
 {
 	Unknown10.Unknown00 = unknown10;
@@ -81,14 +81,14 @@ Packet_00ADClass::Packet_00ADClass(int unknown0c, const std::string &unknown10, 
 	Unknown10.Unknown18 = unknown28;
 }
 
-Packet_00ADClass::Packet_00ADClass(PacketClass *raw) :
+GroupServerLoginPacketClass::GroupServerLoginPacketClass(PacketClass *raw) :  // NAME 5 thunk confirmed [raw 2]
 	Unknown0C(0)
 {
 	raw->Get_Data(&Unknown0C);
 	Read(Unknown10, raw);
 }
 
-PacketClass *Packet_00ADClass::Encode()
+PacketClass *GroupServerLoginPacketClass::Encode()
 {
 	PacketClass *raw = new PacketClass(173, Get_Data_Size());
 	raw->Add_Data(Unknown0C);
@@ -96,12 +96,12 @@ PacketClass *Packet_00ADClass::Encode()
 	return(raw);
 }
 
-int Packet_00ADClass::Get_Data_Size()
+int GroupServerLoginPacketClass::Get_Data_Size()  // NAME 5 thunk confirmed
 {
 	return(Get_Size(Unknown10) + sizeof(Unknown0C));
 }
 
-int Packet_00ADClass::Get_Debug_String(char *buffer, int)  // NAME 5 thunk confirmed [buffer 2]; was Print
+int GroupServerLoginPacketClass::Get_Debug_String(char *buffer, int)  // NAME 5 thunk confirmed [buffer 2]; was Print
 {
 	return(sprintf(buffer, "%s", "GroupServerLoginPacketClass"));
 }

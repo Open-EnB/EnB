@@ -52,25 +52,25 @@ int GadgetPacketClass::Get_Debug_String(char *buffer, int)  // NAME 5 thunk conf
 	return(sprintf(buffer, "%s {Name=%s Size=%hd Function=%d}", Get_Name(), name, Size, Function));
 }
 
-Packet_0068Class::Packet_0068Class(int unknown18, int function, char *name) :
+RequestGadgetPacketClass::RequestGadgetPacketClass(int unknown18, int function, char *name) :  // NAME 5 thunk confirmed [unknown18 1, function 2, name 2]
 	GadgetPacketClass(function, name),
 	AvatarID(unknown18)
 {
 }
 
-Packet_0068Class::Packet_0068Class(PacketClass *raw) :
+RequestGadgetPacketClass::RequestGadgetPacketClass(PacketClass *raw) :  // NAME 5 thunk confirmed [raw 2]
 	GadgetPacketClass(raw),
 	AvatarID(0)
 {
 	raw->Get_Data(&AvatarID, sizeof(AvatarID));
 }
 
-int Packet_0068Class::Get_Data_Size()
+int RequestGadgetPacketClass::Get_Data_Size()  // NAME 5 thunk confirmed
 {
 	return(GadgetPacketClass::Get_Data_Size() + sizeof(AvatarID));
 }
 
-PacketClass *Packet_0068Class::Encode()
+PacketClass *RequestGadgetPacketClass::Encode()
 {
 	PacketClass *raw = GadgetPacketClass::Encode();
 	raw->Add_Data(&AvatarID, sizeof(AvatarID));

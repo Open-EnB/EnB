@@ -2713,8 +2713,9 @@
  },
  {
   "address": "0x6ABBF0",
-  "symbol": "??1Packet_0068Class@@UAE@XZ",
-  "evidence": "UIViewUnknown30Class::Unknown_6AB930 0x6AB930 (tooltip.cpp; not exact: paired by its whole unwind map, 2 states, found at no other client function): unwind funclet 0xAC1500 'lea ecx, [ebp - 0x28]; jmp' reaches it, the same state's funclet in the object jumps to this symbol, and its body matches at 0x6ABBF0 (short: no pair until D188 takes funclet evidence); FD2 2026-11-15 (C37)"
+  "symbol": "??1RequestGadgetPacketClass@@UAE@XZ",
+  "evidence": "thunk-order class name RequestGadgetPacketClass (was Packet_0068Class): class-renames.tsv keep: 6 of 6 slots, chance 4.1e-18 (t1d); earlier: UIViewUnknown30Class::Unknown_6AB930 0x6AB930 (tooltip.cpp; not exact: paired by its whole unwind map, 2 states, found at no other client function): unwind funclet 0xAC1500 'lea ecx, [ebp - 0x28]; jmp' reaches it, the same state's funclet in the object jumps to this symbol, and its body matches at 0x6ABBF0 (short: no pair until D188 takes funclet evidence); FD2 2026-11-15 (C37)",
+  "replaces": "??1Packet_0068Class@@UAE@XZ"
  },
  {
   "address": "0x6ABFD0",
@@ -7195,7 +7196,7 @@
  },
  {
   "address": "0x4136C9",
-  "symbol": "j_?Encode@Packet_0068Class@@UAEPAVPacketClass@@XZ",
+  "symbol": "j_?Encode@RequestGadgetPacketClass@@UAEPAVPacketClass@@XZ",
   "evidence": "the packet virtual Build renamed Encode after the thunk order (SA1 audit, 248 off-order slots; binary.md 5.11; SA2a 2026-11-27)",
   "replaces": "j_?Build@Packet_0068Class@@UAEPAVPacketClass@@XZ",
   "kind": "thunk"
@@ -7559,7 +7560,7 @@
  },
  {
   "address": "0x4179F4",
-  "symbol": "j_?Encode@Packet_00ADClass@@UAEPAVPacketClass@@XZ",
+  "symbol": "j_?Encode@GroupServerLoginPacketClass@@UAEPAVPacketClass@@XZ",
   "evidence": "the packet virtual Build renamed Encode after the thunk order (SA1 audit, 248 off-order slots; binary.md 5.11; SA2a 2026-11-27)",
   "replaces": "j_?Build@Packet_00ADClass@@UAEPAVPacketClass@@XZ",
   "kind": "thunk"
@@ -8567,9 +8568,9 @@
  },
  {
   "address": "0x887EC0",
-  "symbol": "?Encode@Packet_0068Class@@UAEPAVPacketClass@@XZ",
-  "evidence": "the packet virtual Build renamed Encode after the thunk order (SA1 audit, 248 off-order slots; binary.md 5.11; SA2a 2026-11-27)",
-  "replaces": "?Build@Packet_0068Class@@UAEPAVPacketClass@@XZ",
+  "symbol": "?Encode@RequestGadgetPacketClass@@UAEPAVPacketClass@@XZ",
+  "evidence": "thunk-order class name RequestGadgetPacketClass (was Packet_0068Class): class-renames.tsv keep: 6 of 6 slots, chance 4.1e-18 (t1d); earlier: the packet virtual Build renamed Encode after the thunk order (SA1 audit, 248 off-order slots; binary.md 5.11; SA2a 2026-11-27)",
+  "replaces": "?Encode@Packet_0068Class@@UAEPAVPacketClass@@XZ",
   "kind": "function"
  },
  {
@@ -8595,9 +8596,9 @@
  },
  {
   "address": "0x889740",
-  "symbol": "?Encode@Packet_00ADClass@@UAEPAVPacketClass@@XZ",
-  "evidence": "the packet virtual Build renamed Encode after the thunk order (SA1 audit, 248 off-order slots; binary.md 5.11; SA2a 2026-11-27)",
-  "replaces": "?Build@Packet_00ADClass@@UAEPAVPacketClass@@XZ",
+  "symbol": "?Encode@GroupServerLoginPacketClass@@UAEPAVPacketClass@@XZ",
+  "evidence": "thunk-order class name GroupServerLoginPacketClass (was Packet_00ADClass): class-renames.tsv keep: 6 of 6 slots, chance 2.7e-18 (t1d); its Get_Debug_String slot lands too, run 2026-12-04 PK; earlier: the packet virtual Build renamed Encode after the thunk order (SA1 audit, 248 off-order slots; binary.md 5.11; SA2a 2026-11-27)",
+  "replaces": "?Encode@Packet_00ADClass@@UAEPAVPacketClass@@XZ",
   "kind": "function"
  },
  {
@@ -23941,8 +23942,8 @@
  },
  {
   "address": "0x889840",
-  "symbol": "?Get_Debug_String@Packet_00ADClass@@UAEHPADH@Z",
-  "evidence": "thunk-order name Get_Debug_String(char *, int) (binary.md 5.11): 248 of the 271 packet slots land, one name among 3.6M x 8 signatures; Print with any of 2.2M two-argument signatures: 0 (run 2026-12-04 PK); was Packet_00ADClass::Print",
+  "symbol": "?Get_Debug_String@GroupServerLoginPacketClass@@UAEHPADH@Z",
+  "evidence": "thunk-order class name GroupServerLoginPacketClass (was Packet_00ADClass): class-renames.tsv keep: 6 of 6 slots, chance 2.7e-18 (t1d); its Get_Debug_String slot lands too, run 2026-12-04 PK; earlier: thunk-order name Get_Debug_String(char *, int) (binary.md 5.11): 248 of the 271 packet slots land, one name among 3.6M x 8 signatures; Print with any of 2.2M two-argument signatures: 0 (run 2026-12-04 PK); was Packet_00ADClass::Print",
   "replaces": "?Print@Packet_00ADClass@@UAEHPADH@Z"
  },
  {
@@ -24808,5 +24809,152 @@
   "symbol": "?Get_Debug_String@WarpIndexPacketClass@@UAEHPADH@Z",
   "evidence": "thunk-order name Get_Debug_String(char *, int) (binary.md 5.11): 248 of the 271 packet slots land, one name among 3.6M x 8 signatures; Print with any of 2.2M two-argument signatures: 0 (run 2026-12-04 PK); was WarpIndexPacketClass::Print",
   "replaces": "?Print@WarpIndexPacketClass@@UAEHPADH@Z"
+ },
+ {
+  "address": "0x868640",
+  "symbol": "?Process_Packet@RequestGadgetPacketClass@@UAE_NPAX@Z",
+  "evidence": "thunk-order class name RequestGadgetPacketClass (was Packet_0068Class): class-renames.tsv keep: 6 of 6 slots, chance 4.1e-18 (t1d)",
+  "replaces": "?Process_Packet@Packet_0068Class@@UAE_NPAX@Z"
+ },
+ {
+  "address": "0x868E50",
+  "symbol": "?Process_Packet@GroupServerLoginPacketClass@@UAE_NPAX@Z",
+  "evidence": "thunk-order class name GroupServerLoginPacketClass (was Packet_00ADClass): class-renames.tsv keep: 6 of 6 slots, chance 2.7e-18 (t1d); its Get_Debug_String slot lands too, run 2026-12-04 PK",
+  "replaces": "?Process_Packet@Packet_00ADClass@@UAE_NPAX@Z"
+ },
+ {
+  "address": "0x887CC0",
+  "symbol": "??0RequestGadgetPacketClass@@QAE@HHPAD@Z",
+  "evidence": "thunk-order class name RequestGadgetPacketClass (was Packet_0068Class): class-renames.tsv keep: 6 of 6 slots, chance 4.1e-18 (t1d)",
+  "replaces": "??0Packet_0068Class@@QAE@HHPAD@Z"
+ },
+ {
+  "address": "0x887D40",
+  "symbol": "?Get_Type@RequestGadgetPacketClass@@UAEHXZ",
+  "evidence": "thunk-order class name RequestGadgetPacketClass (was Packet_0068Class): class-renames.tsv keep: 6 of 6 slots, chance 4.1e-18 (t1d)",
+  "replaces": "?Get_Type@Packet_0068Class@@UAEHXZ"
+ },
+ {
+  "address": "0x887D60",
+  "symbol": "?Get_Name@RequestGadgetPacketClass@@UAEPBDXZ",
+  "evidence": "thunk-order class name RequestGadgetPacketClass (was Packet_0068Class): class-renames.tsv keep: 6 of 6 slots, chance 4.1e-18 (t1d)",
+  "replaces": "?Get_Name@Packet_0068Class@@UAEPBDXZ"
+ },
+ {
+  "address": "0x887D80",
+  "symbol": "??_GRequestGadgetPacketClass@@UAEPAXI@Z",
+  "evidence": "thunk-order class name RequestGadgetPacketClass (was Packet_0068Class): class-renames.tsv keep: 6 of 6 slots, chance 4.1e-18 (t1d)",
+  "replaces": "??_GPacket_0068Class@@UAEPAXI@Z"
+ },
+ {
+  "address": "0x887DB0",
+  "symbol": "??0RequestGadgetPacketClass@@QAE@PAVPacketClass@@@Z",
+  "evidence": "thunk-order class name RequestGadgetPacketClass (was Packet_0068Class): class-renames.tsv keep: 6 of 6 slots, chance 4.1e-18 (t1d)",
+  "replaces": "??0Packet_0068Class@@QAE@PAVPacketClass@@@Z"
+ },
+ {
+  "address": "0x887EA0",
+  "symbol": "?Get_Data_Size@RequestGadgetPacketClass@@UAEHXZ",
+  "evidence": "thunk-order class name RequestGadgetPacketClass (was Packet_0068Class): class-renames.tsv keep: 6 of 6 slots, chance 4.1e-18 (t1d)",
+  "replaces": "?Get_Data_Size@Packet_0068Class@@UAEHXZ"
+ },
+ {
+  "address": "0x888E10",
+  "symbol": "?Get_Size@GroupServerBasePacketClass@@QAEHABUGroupServerEntryStruct@@@Z",
+  "evidence": "thunk-order class name GroupServerBasePacketClass (was Unknown_B0A794PacketClass): its 3 destructor slots land, 0.00043 expected by chance over 1.85M class names (run 2026-12-04 PK)",
+  "replaces": "?Get_Size@Unknown_B0A794PacketClass@@QAEHABUGroupServerEntryStruct@@@Z"
+ },
+ {
+  "address": "0x888E40",
+  "symbol": "?Write@GroupServerBasePacketClass@@QAE_NABUGroupServerEntryStruct@@PAVPacketClass@@@Z",
+  "evidence": "thunk-order class name GroupServerBasePacketClass (was Unknown_B0A794PacketClass): its 3 destructor slots land, 0.00043 expected by chance over 1.85M class names (run 2026-12-04 PK)",
+  "replaces": "?Write@Unknown_B0A794PacketClass@@QAE_NABUGroupServerEntryStruct@@PAVPacketClass@@@Z"
+ },
+ {
+  "address": "0x888E80",
+  "symbol": "?Read@GroupServerBasePacketClass@@QAE_NAAUGroupServerEntryStruct@@PAVPacketClass@@@Z",
+  "evidence": "thunk-order class name GroupServerBasePacketClass (was Unknown_B0A794PacketClass): its 3 destructor slots land, 0.00043 expected by chance over 1.85M class names (run 2026-12-04 PK)",
+  "replaces": "?Read@Unknown_B0A794PacketClass@@QAE_NAAUGroupServerEntryStruct@@PAVPacketClass@@@Z"
+ },
+ {
+  "address": "0x888EC0",
+  "symbol": "?Get_Size@GroupServerBasePacketClass@@QAEHABV?$vector@UGroupServerEntryStruct@@V?$allocator@UGroupServerEntryStruct@@@std@@@std@@@Z",
+  "evidence": "thunk-order class name GroupServerBasePacketClass (was Unknown_B0A794PacketClass): its 3 destructor slots land, 0.00043 expected by chance over 1.85M class names (run 2026-12-04 PK)",
+  "replaces": "?Get_Size@Unknown_B0A794PacketClass@@QAEHABV?$vector@UGroupServerEntryStruct@@V?$allocator@UGroupServerEntryStruct@@@std@@@std@@@Z"
+ },
+ {
+  "address": "0x888F10",
+  "symbol": "?Write@GroupServerBasePacketClass@@QAE_NABV?$vector@UGroupServerEntryStruct@@V?$allocator@UGroupServerEntryStruct@@@std@@@std@@PAVPacketClass@@@Z",
+  "evidence": "thunk-order class name GroupServerBasePacketClass (was Unknown_B0A794PacketClass): its 3 destructor slots land, 0.00043 expected by chance over 1.85M class names (run 2026-12-04 PK)",
+  "replaces": "?Write@Unknown_B0A794PacketClass@@QAE_NABV?$vector@UGroupServerEntryStruct@@V?$allocator@UGroupServerEntryStruct@@@std@@@std@@PAVPacketClass@@@Z"
+ },
+ {
+  "address": "0x888FB0",
+  "symbol": "?Read@GroupServerBasePacketClass@@QAE_NAAV?$vector@UGroupServerEntryStruct@@V?$allocator@UGroupServerEntryStruct@@@std@@@std@@PAVPacketClass@@@Z",
+  "evidence": "thunk-order class name GroupServerBasePacketClass (was Unknown_B0A794PacketClass): its 3 destructor slots land, 0.00043 expected by chance over 1.85M class names (run 2026-12-04 PK)",
+  "replaces": "?Read@Unknown_B0A794PacketClass@@QAE_NAAV?$vector@UGroupServerEntryStruct@@V?$allocator@UGroupServerEntryStruct@@@std@@@std@@PAVPacketClass@@@Z"
+ },
+ {
+  "address": "0x889280",
+  "symbol": "??0GroupServerLoginPacketClass@@QAE@HABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@_J1@Z",
+  "evidence": "thunk-order class name GroupServerLoginPacketClass (was Packet_00ADClass): class-renames.tsv keep: 6 of 6 slots, chance 2.7e-18 (t1d); its Get_Debug_String slot lands too, run 2026-12-04 PK",
+  "replaces": "??0Packet_00ADClass@@QAE@HABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@_J1@Z"
+ },
+ {
+  "address": "0x8894F0",
+  "symbol": "??_GGroupServerLoginPacketClass@@UAEPAXI@Z",
+  "evidence": "thunk-order class name GroupServerLoginPacketClass (was Packet_00ADClass): class-renames.tsv keep: 6 of 6 slots, chance 2.7e-18 (t1d); its Get_Debug_String slot lands too, run 2026-12-04 PK",
+  "replaces": "??_GPacket_00ADClass@@UAEPAXI@Z"
+ },
+ {
+  "address": "0x889520",
+  "symbol": "??1GroupServerBasePacketClass@@UAE@XZ",
+  "evidence": "thunk-order class name GroupServerBasePacketClass (was Unknown_B0A794PacketClass): its 3 destructor slots land, 0.00043 expected by chance over 1.85M class names (run 2026-12-04 PK)",
+  "replaces": "??1Unknown_B0A794PacketClass@@UAE@XZ"
+ },
+ {
+  "address": "0x889540",
+  "symbol": "??1GroupServerLoginPacketClass@@UAE@XZ",
+  "evidence": "thunk-order class name GroupServerLoginPacketClass (was Packet_00ADClass): class-renames.tsv keep: 6 of 6 slots, chance 2.7e-18 (t1d); its Get_Debug_String slot lands too, run 2026-12-04 PK",
+  "replaces": "??1Packet_00ADClass@@UAE@XZ"
+ },
+ {
+  "address": "0x8895B0",
+  "symbol": "??_GGroupServerBasePacketClass@@UAEPAXI@Z",
+  "evidence": "thunk-order class name GroupServerBasePacketClass (was Unknown_B0A794PacketClass): its 3 destructor slots land, 0.00043 expected by chance over 1.85M class names (run 2026-12-04 PK)",
+  "replaces": "??_GUnknown_B0A794PacketClass@@UAEPAXI@Z"
+ },
+ {
+  "address": "0x8895E0",
+  "symbol": "??0GroupServerLoginPacketClass@@QAE@PAVPacketClass@@@Z",
+  "evidence": "thunk-order class name GroupServerLoginPacketClass (was Packet_00ADClass): class-renames.tsv keep: 6 of 6 slots, chance 2.7e-18 (t1d); its Get_Debug_String slot lands too, run 2026-12-04 PK",
+  "replaces": "??0Packet_00ADClass@@QAE@PAVPacketClass@@@Z"
+ },
+ {
+  "address": "0x889820",
+  "symbol": "?Get_Data_Size@GroupServerLoginPacketClass@@UAEHXZ",
+  "evidence": "thunk-order class name GroupServerLoginPacketClass (was Packet_00ADClass): class-renames.tsv keep: 6 of 6 slots, chance 2.7e-18 (t1d); its Get_Debug_String slot lands too, run 2026-12-04 PK",
+  "replaces": "?Get_Data_Size@Packet_00ADClass@@UAEHXZ"
+ },
+ {
+  "address": "0xB0A698",
+  "symbol": "??_7RequestGadgetPacketClass@@6B@",
+  "evidence": "thunk-order class name (run 2026-12-04 PK; class-renames.tsv / its destructor slots)",
+  "kind": "vtable",
+  "replaces": "??_7Packet_0068Class@@6B@"
+ },
+ {
+  "address": "0xB0A764",
+  "symbol": "??_7GroupServerLoginPacketClass@@6B@",
+  "evidence": "thunk-order class name (run 2026-12-04 PK; class-renames.tsv / its destructor slots)",
+  "kind": "vtable",
+  "replaces": "??_7Packet_00ADClass@@6B@"
+ },
+ {
+  "address": "0xB0A794",
+  "symbol": "??_7GroupServerBasePacketClass@@6B@",
+  "evidence": "thunk-order class name (run 2026-12-04 PK; class-renames.tsv / its destructor slots)",
+  "kind": "vtable",
+  "replaces": "??_7Unknown_B0A794PacketClass@@6B@"
  }
 ]

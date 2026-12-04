@@ -446,7 +446,7 @@ VirtualPacketClass *Unknown_869790(PacketClass *raw)  // NAME 1 neutral
 			packet = new GadgetPacketClass(raw);
 			break;
 		case 104:
-			packet = new Packet_0068Class(raw);
+			packet = new RequestGadgetPacketClass(raw);
 			break;
 		case 105:
 			packet = new ClickIndicatorPacketClass(raw);
@@ -638,7 +638,7 @@ VirtualPacketClass *Unknown_869790(PacketClass *raw)  // NAME 1 neutral
 			packet = new ClientChatErrorPacketClass(raw);
 			break;
 		case 173:
-			packet = new Packet_00ADClass(raw);
+			packet = new GroupServerLoginPacketClass(raw);
 			break;
 		case 174:
 			packet = new GroupServerRequestPacketClass(raw);

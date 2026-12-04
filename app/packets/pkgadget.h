@@ -40,11 +40,11 @@ public:
 };
 
 // opcode 104 (0x0068, ?): vtable 0xB0A698, constructor 0x887DB0, 0x1C bytes
-class Packet_0068Class : public GadgetPacketClass  // NAME 1: neutral (D10): opcode 0x0068 (Get_Name 'Request Gadget Control')
+class RequestGadgetPacketClass : public GadgetPacketClass  // NAME 5 thunk confirmed; was Packet_0068Class: class-renames.tsv keep: 6 of 6 slots, chance 4.1e-18 (t1d); neutral (D10): opcode 0x0068 (Get_Name 'Request Gadget Control')
 {
 public:
-	Packet_0068Class(int unknown18, int function, char *name);	// 0x887CC0
-	Packet_0068Class(PacketClass *raw);	// 0x887DB0
+	RequestGadgetPacketClass(int unknown18, int function, char *name);	// 0x887CC0  // NAME 5 thunk confirmed [unknown18 1, function 2, name 2]
+	RequestGadgetPacketClass(PacketClass *raw);	// 0x887DB0  // NAME 5 thunk confirmed [raw 2]
 	virtual PacketClass *Encode();	// +0x04 0x887EC0  // NAME 2 d24: override of the NAME 5 virtual Encode
 	virtual bool Process_Packet(void *client);	// +0x08 0x868640 (clientstub.cpp)
 	virtual int Get_Data_Size();	// +0x0C 0x887EA0

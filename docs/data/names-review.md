@@ -7,11 +7,11 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 
 | Score | Meaning | Names | Of them in the old form |
 |---|---|---|---|
-| 5 | the client names it (a string, RTTI, an assert, `__FILE__`, the thunk order) | 2902 | 645 |
+| 5 | the client names it (a string, RTTI, an assert, `__FILE__`, the thunk order) | 2917 | 645 |
 | 4 | unused | 0 | 0 |
 | 3 | two models agree, and the name follows the conventions | 6280 | 0 |
-| 2 | one namer's description of what it is or does | 8513 | 3081 |
-| 1 | does not describe: a placeholder, a filler name (untagged declarations score 1 too: declcensus.py) | 18155 | 5023 |
+| 2 | one namer's description of what it is or does | 8537 | 3081 |
+| 1 | does not describe: a placeholder, a filler name (untagged declarations score 1 too: declcensus.py) | 18151 | 5020 |
 
 ## For review (score 3 and below)
 
@@ -16070,10 +16070,9 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `pkfire` | `app/packets/pkfire.h:16` | provisional, pk + its first class's name |
 | 1 | `Unknown_2C` | `app/packets/pkfire.h:33` | neutral (D10) |
 | 1 | `Unknown14` | `app/packets/pkfire.h:48` | neutral (D10) |
-| 1 | `unknown18` | `app/packets/pkgadget.cpp:55` | untagged neutral name |
+| 1 | `unknown18` | `app/packets/pkgadget.cpp:55` | neutral: parameter of RequestGadgetPacketClass::RequestGadgetPacketClass |
 | 1 | `pkgadget` | `app/packets/pkgadget.h:15` | provisional, pk + its class's name |
-| 1 | `Packet_0068Class` | `app/packets/pkgadget.h:43` | neutral (D10): opcode 0x0068 (Get_Name 'Request Gadget Control') |
-| 1 | `unknown18` | `app/packets/pkgadget.h:46` | untagged neutral name |
+| 1 | `unknown18` | `app/packets/pkgadget.h:46` | neutral: parameter of RequestGadgetPacketClass |
 | 1 | `Unknown1C` | `app/packets/pkgalaxymap.cpp:45` | untagged neutral name |
 | 1 | `pkgalaxymap` | `app/packets/pkgalaxymap.h:16` | provisional, pk + its first named class's name |
 | 1 | `Unknown1C` | `app/packets/pkgalaxymap.h:52` | untagged neutral name |
@@ -16260,12 +16259,11 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown10` | `app/packets/pkgroupserver.cpp:7` | untagged neutral name |
 | 1 | `Unknown18` | `app/packets/pkgroupserver.cpp:8` | untagged neutral name |
 | 1 | `unknown00` | `app/packets/pkgroupserver.cpp:12` | untagged neutral name |
-| 1 | `unknown10` | `app/packets/pkgroupserver.cpp:12` | untagged neutral name |
 | 1 | `unknown18` | `app/packets/pkgroupserver.cpp:12` | untagged neutral name |
-| 1 | `Unknown_B0A794PacketClass` | `app/packets/pkgroupserver.cpp:19` | untagged neutral name |
-| 1 | `unknown0c` | `app/packets/pkgroupserver.cpp:76` | untagged neutral name |
-| 1 | `unknown20` | `app/packets/pkgroupserver.cpp:76` | untagged neutral name |
-| 1 | `unknown28` | `app/packets/pkgroupserver.cpp:76` | untagged neutral name |
+| 1 | `unknown0c` | `app/packets/pkgroupserver.cpp:76` | neutral: parameter of GroupServerLoginPacketClass::GroupServerLoginPacketClass |
+| 1 | `unknown10` | `app/packets/pkgroupserver.cpp:76` | neutral: parameter of GroupServerLoginPacketClass::GroupServerLoginPacketClass |
+| 1 | `unknown20` | `app/packets/pkgroupserver.cpp:76` | neutral: parameter of GroupServerLoginPacketClass::GroupServerLoginPacketClass |
+| 1 | `unknown28` | `app/packets/pkgroupserver.cpp:76` | neutral: parameter of GroupServerLoginPacketClass::GroupServerLoginPacketClass |
 | 1 | `Unknown0C` | `app/packets/pkgroupserver.cpp:77` | untagged neutral name |
 | 1 | `Unknown20` | `app/packets/pkgroupserver.cpp:113` | untagged neutral name |
 | 1 | `unknown0_c` | `app/packets/pkgroupserver.cpp:149` | untagged neutral name |
@@ -16278,16 +16276,14 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Set_Unknown18` | `app/packets/pkgroupserver.cpp:265` | untagged neutral name |
 | 1 | `GroupServerEntryStruct` | `app/packets/pkgroupserver.h:27` | neutral (D10): what it holds |
 | 1 | `unknown00` | `app/packets/pkgroupserver.h:30` | untagged neutral name |
-| 1 | `unknown10` | `app/packets/pkgroupserver.h:30` | untagged neutral name |
 | 1 | `unknown18` | `app/packets/pkgroupserver.h:30` | untagged neutral name |
 | 1 | `Unknown00` | `app/packets/pkgroupserver.h:33` | neutral (D10) |
 | 1 | `Unknown10` | `app/packets/pkgroupserver.h:34` | neutral (D10) |
 | 1 | `Unknown18` | `app/packets/pkgroupserver.h:35` | neutral (D10) |
-| 1 | `Unknown_B0A794PacketClass` | `app/packets/pkgroupserver.h:41` | neutral (D10): its vtable |
-| 1 | `Packet_00ADClass` | `app/packets/pkgroupserver.h:53` | neutral (D10): opcode 0x00AD (its Print says 'GroupServerLoginPacketClass') |
-| 1 | `unknown0c` | `app/packets/pkgroupserver.h:56` | untagged neutral name |
-| 1 | `unknown20` | `app/packets/pkgroupserver.h:56` | untagged neutral name |
-| 1 | `unknown28` | `app/packets/pkgroupserver.h:56` | untagged neutral name |
+| 1 | `unknown0c` | `app/packets/pkgroupserver.h:56` | neutral: parameter of GroupServerLoginPacketClass |
+| 1 | `unknown10` | `app/packets/pkgroupserver.h:56` | neutral: parameter of GroupServerLoginPacketClass |
+| 1 | `unknown20` | `app/packets/pkgroupserver.h:56` | neutral: parameter of GroupServerLoginPacketClass |
+| 1 | `unknown28` | `app/packets/pkgroupserver.h:56` | neutral: parameter of GroupServerLoginPacketClass |
 | 1 | `Unknown0C` | `app/packets/pkgroupserver.h:63` | untagged neutral name |
 | 1 | `Unknown20` | `app/packets/pkgroupserver.h:81` | untagged neutral name |
 | 1 | `unknown0_c` | `app/packets/pkgroupserver.h:88` | untagged neutral name |
@@ -23779,6 +23775,9 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `Flagged_Size` | `app/packets/pkflag.h:36` | what it returns |
 | 2 | `Set_Flag` | `app/packets/pkflag.h:37` | what it does |
 | 2 | `buffer` | `app/packets/pkgadget.cpp:44` | builder: parameter of GadgetPacketClass::Get_Debug_String |
+| 2 | `function` | `app/packets/pkgadget.cpp:55` | builder: parameter of RequestGadgetPacketClass::RequestGadgetPacketClass |
+| 2 | `name` | `app/packets/pkgadget.cpp:55` | builder: parameter of RequestGadgetPacketClass::RequestGadgetPacketClass |
+| 2 | `raw` | `app/packets/pkgadget.cpp:61` | builder: parameter of RequestGadgetPacketClass::RequestGadgetPacketClass |
 | 2 | `GadgetPacketClass` | `app/packets/pkgadget.h:21` | gen: the client's Print text 'Gadget Control' |
 | 2 | `buffer` | `app/packets/pkgadget.h:30` | builder: parameter of Get_Debug_String |
 | 2 | `len` | `app/packets/pkgadget.h:30` | builder: parameter of Get_Debug_String |
@@ -23788,6 +23787,9 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `Name` | `app/packets/pkgadget.h:37` | gen: the client's Print text 'Name=' |
 | 2 | `Size` | `app/packets/pkgadget.h:38` | gen: the client's Print text 'Size=' |
 | 2 | `Owned` | `app/packets/pkgadget.h:39` | what it means |
+| 2 | `function` | `app/packets/pkgadget.h:46` | builder: parameter of RequestGadgetPacketClass |
+| 2 | `name` | `app/packets/pkgadget.h:46` | builder: parameter of RequestGadgetPacketClass |
+| 2 | `raw` | `app/packets/pkgadget.h:47` | builder: parameter of RequestGadgetPacketClass |
 | 2 | `Encode` | `app/packets/pkgadget.h:48` | d24: override of the NAME 5 virtual Encode |
 | 2 | `Get_Type` | `app/packets/pkgadget.h:51` | as GadgetPacketClass's |
 | 2 | `Get_Name` | `app/packets/pkgadget.h:52` | as GadgetPacketClass's |
@@ -23920,7 +23922,24 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `Size` | `app/packets/pkgroup.h:36` | gen: the client's Print text 'Size=' |
 | 2 | `Type` | `app/packets/pkgroup.h:37` | gen: the client's Print text 'Type=' |
 | 2 | `Owned` | `app/packets/pkgroup.h:38` | what it means |
-| 2 | `buffer` | `app/packets/pkgroupserver.cpp:104` | builder: parameter of Packet_00ADClass::Get_Debug_String |
+| 2 | `GroupServerBasePacketClass::Get_Size` | `app/packets/pkgroupserver.cpp:19` | builder |
+| 2 | `entry` | `app/packets/pkgroupserver.cpp:19` | builder: parameter of GroupServerBasePacketClass::Get_Size |
+| 2 | `GroupServerBasePacketClass::Write` | `app/packets/pkgroupserver.cpp:24` | builder |
+| 2 | `entry` | `app/packets/pkgroupserver.cpp:24` | builder: parameter of GroupServerBasePacketClass::Write |
+| 2 | `raw` | `app/packets/pkgroupserver.cpp:24` | builder: parameter of GroupServerBasePacketClass::Write |
+| 2 | `GroupServerBasePacketClass::Read` | `app/packets/pkgroupserver.cpp:32` | builder |
+| 2 | `entry` | `app/packets/pkgroupserver.cpp:32` | builder: parameter of GroupServerBasePacketClass::Read |
+| 2 | `raw` | `app/packets/pkgroupserver.cpp:32` | builder: parameter of GroupServerBasePacketClass::Read |
+| 2 | `GroupServerBasePacketClass::Get_Size` | `app/packets/pkgroupserver.cpp:40` | builder |
+| 2 | `list` | `app/packets/pkgroupserver.cpp:40` | builder: parameter of GroupServerBasePacketClass::Get_Size |
+| 2 | `GroupServerBasePacketClass::Write` | `app/packets/pkgroupserver.cpp:49` | builder |
+| 2 | `list` | `app/packets/pkgroupserver.cpp:49` | builder: parameter of GroupServerBasePacketClass::Write |
+| 2 | `raw` | `app/packets/pkgroupserver.cpp:49` | builder: parameter of GroupServerBasePacketClass::Write |
+| 2 | `GroupServerBasePacketClass::Read` | `app/packets/pkgroupserver.cpp:59` | builder |
+| 2 | `list` | `app/packets/pkgroupserver.cpp:59` | builder: parameter of GroupServerBasePacketClass::Read |
+| 2 | `raw` | `app/packets/pkgroupserver.cpp:59` | builder: parameter of GroupServerBasePacketClass::Read |
+| 2 | `raw` | `app/packets/pkgroupserver.cpp:84` | builder: parameter of GroupServerLoginPacketClass::GroupServerLoginPacketClass |
+| 2 | `buffer` | `app/packets/pkgroupserver.cpp:104` | builder: parameter of GroupServerLoginPacketClass::Get_Debug_String |
 | 2 | `buffer` | `app/packets/pkgroupserver.cpp:144` | builder: parameter of GroupServerRequestPacketClass::Get_Debug_String |
 | 2 | `buffer` | `app/packets/pkgroupserver.cpp:172` | builder: parameter of GroupServerResponsePacketClass::Get_Debug_String |
 | 2 | `buffer` | `app/packets/pkgroupserver.cpp:212` | builder: parameter of GroupServerCreatePacketClass::Get_Debug_String |
@@ -23928,6 +23947,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `pkgroupserver.h` | `app/packets/pkgroupserver.h:16` | d24: by convention from its class GroupServer... (4) (thunk order) and its place in retail's object order (between pkgroup and the guild packets) |
 | 2 | `Get_Size` | `app/packets/pkgroupserver.h:44` | what it returns |
 | 2 | `Read` | `app/packets/pkgroupserver.h:46` | what it does |
+| 2 | `raw` | `app/packets/pkgroupserver.h:57` | builder: parameter of GroupServerLoginPacketClass |
 | 2 | `Encode` | `app/packets/pkgroupserver.h:58` | d24: override of the NAME 5 virtual Encode |
 | 2 | `buffer` | `app/packets/pkgroupserver.h:61` | builder: parameter of Get_Debug_String |
 | 2 | `len` | `app/packets/pkgroupserver.h:61` | builder: parameter of Get_Debug_String |
@@ -32982,7 +33002,7 @@ The thunk order: retail's decorated name hashes into its slot of LINK's thunk ta
 | thunk A | 394 |
 | thunk B | 4 |
 | thunk C | 29 |
-| thunk confirmed | 1101 |
+| thunk confirmed | 1116 |
 | thunk probable | 307 |
 | thunk probable (ClientClass 0x728300 hits too) | 1 |
 | thunk probable (slot 0x40EE67, bucket 8133, 5 candidates tried) | 1 |

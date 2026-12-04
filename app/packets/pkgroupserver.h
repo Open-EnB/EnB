@@ -38,7 +38,7 @@ struct GroupServerEntryStruct  // NAME 1: neutral (D10): what it holds
 // The group-server packets' base (vtable 0xB0A794: VirtualPacketClass's defaults; its implicit destructor 0x889520 /
 // 0x8895B0 out of line here): opcodes 173, 176 and 177. Its helpers read and write the entries (they don't
 // use this; 176's constructor calls Read through its packet)
-class Unknown_B0A794PacketClass : public VirtualPacketClass  // NAME 1: neutral (D10): its vtable
+class GroupServerBasePacketClass : public VirtualPacketClass  // NAME 5 thunk confirmed; was Unknown_B0A794PacketClass: its 3 destructor slots land, 0.00043 expected by chance over 1.85M class names (run 2026-12-04 PK); neutral (D10): its vtable
 {
 public:
 	int Get_Size(const GroupServerEntryStruct &entry);	// 0x888E10  // NAME 2: what it returns
@@ -50,11 +50,11 @@ public:
 };
 
 // opcode 173 (0x00AD, ?): vtable 0xB0A764, constructor 0x8895E0, 0x30 bytes
-class Packet_00ADClass : public Unknown_B0A794PacketClass  // NAME 1: neutral (D10): opcode 0x00AD (its Print says 'GroupServerLoginPacketClass')
+class GroupServerLoginPacketClass : public GroupServerBasePacketClass  // NAME 5 thunk confirmed; was Packet_00ADClass: class-renames.tsv keep: 6 of 6 slots, chance 2.7e-18 (t1d); its Get_Debug_String slot lands too, run 2026-12-04 PK; neutral (D10): opcode 0x00AD (its Print says 'GroupServerLoginPacketClass')
 {
 public:
-	Packet_00ADClass(int unknown0c, const std::string &unknown10, __int64 unknown20, __int64 unknown28);	// 0x889280
-	Packet_00ADClass(PacketClass *raw);	// 0x8895E0
+	GroupServerLoginPacketClass(int unknown0c, const std::string &unknown10, __int64 unknown20, __int64 unknown28);	// 0x889280  // NAME 5 thunk confirmed [unknown0c 1, unknown10 1, unknown20 1, unknown28 1]
+	GroupServerLoginPacketClass(PacketClass *raw);	// 0x8895E0  // NAME 5 thunk confirmed [raw 2]
 	virtual PacketClass *Encode();	// +0x04 0x889740  // NAME 2 d24: override of the NAME 5 virtual Encode
 	virtual bool Process_Packet(void *client);	// +0x08 0x868E50 (clientstub.cpp)
 	virtual int Get_Data_Size();	// +0x0C 0x889820
@@ -97,7 +97,7 @@ public:
 };
 
 // opcode 176 (0x00B0, ?): vtable 0xB0A824, constructor 0x889F30, 0x40 bytes
-class GroupServerCreatePacketClass : public Unknown_B0A794PacketClass  // NAME 5: thunk order A, binary.md 5.11
+class GroupServerCreatePacketClass : public GroupServerBasePacketClass  // NAME 5: thunk order A, binary.md 5.11
 {
 public:
 	GroupServerCreatePacketClass(__int64 unknown10);	// 0x889DA0
@@ -118,7 +118,7 @@ public:
 };
 
 // opcode 177 (0x00B1, ?): vtable 0xB0A854, constructor 0x88ABC0, 0x40 bytes
-class GroupServerUpdatePacketClass : public Unknown_B0A794PacketClass  // NAME 5: thunk order A, binary.md 5.11
+class GroupServerUpdatePacketClass : public GroupServerBasePacketClass  // NAME 5: thunk order A, binary.md 5.11
 {
 public:
 	GroupServerUpdatePacketClass(__int64 unknown10, int unknown38);	// 0x88A9A0
