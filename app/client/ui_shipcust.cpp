@@ -1234,17 +1234,17 @@ void ShipCustomizeInterface::Unknown_624270()
 		}
 	}
 	if (CharacterView->Unknown_67B2B0()) {
-		Unknown_6249D0(true);
+		Enable_Buttons(true);
 		Unknown_6277A0();
 	}
 	if (CharacterView->Get_Message_Box()->Is_Active() && !QuitBoxUp) {
 		QuitBoxUp = true;
-		Unknown_6249D0(false);
+		Enable_Buttons(false);
 		return;
 	}
 	if (!CharacterView->Get_Message_Box()->Is_Active() && QuitBoxUp) {
 		QuitBoxUp = false;
-		Unknown_6249D0(true);
+		Enable_Buttons(true);
 		Unknown_6277A0();
 	}
 
@@ -1253,7 +1253,7 @@ void ShipCustomizeInterface::Unknown_624270()
 
 
 // @0x6249D0
-void ShipCustomizeInterface::Unknown_6249D0(bool on)
+void ShipCustomizeInterface::Enable_Buttons(bool on)	// NAME 5 thunk confirmed; was Unknown_6249D0
 {
 	std::map<int, ShipCustGadgetStruct>::iterator it = Gadgets.begin();
 	while (it != Gadgets.end()) {

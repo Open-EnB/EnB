@@ -44,8 +44,8 @@ public:
 	void Unknown_576A60();							// 0x576A60 (Unknown_5779D0 inlines it)
 	void Unknown_576A80();							// 0x576A80
 	void Unknown_577D30();							// 0x577D30 (Unknown_60 inlines it)
-	void Unknown_577E70(int count);					// 0x577E70 (Unknown_576360 inlines it: the skills' count)  // NAME 1 [count]: what 0x576360 passes
-	void Unknown_577EE0();							// 0x577EE0 (Unknown_60 inlines it)
+	private: void Setup_List_Slider(int count); public:					// 0x577E70 (Unknown_576360 inlines it: the skills' count)	// NAME 5 thunk confirmed [count 2]; was Unknown_577E70: Setup_List_Slider 8 of 10 role slots land, chance 1.1e-18; hash-tied with Refresh_Scroller_Limit: the code pairs it with Update_List_Slider (LX 2026-12-04)
+	private: void Update_List_Slider(); public:							// 0x577EE0 (Unknown_60 inlines it)	// NAME 5 thunk confirmed; was Unknown_577EE0: Update_List_Slider 7 of 9 role slots land, chance 1.2e-16 (LX 2026-12-04)
 	void Unknown_577F20();							// 0x577F20 (Unknown_60 inlines it)
 	void Unknown_Dialog(const char *name);			// inline (ui_class.cpp): the layer the constructor's four dialog calls go through (0x574710: _Grow out of line with no dead read)  // NAME 1: neutral (no client name; provisional placement: an inline of CharacterViewClass would do the same); NAME 1 [name]: 0x67C920's
 	CharacterViewClass *CharacterView;				// +0x84

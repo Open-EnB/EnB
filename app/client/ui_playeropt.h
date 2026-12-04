@@ -28,14 +28,14 @@ public:
 	virtual void Update_Render();							// +0x60 0x5D9730 (every frame)  // NAME 5 thunk confirmed; was Unknown_60: 19 of 25 hierarchy slots land, chance 3.7e-20 (FS 2026-12-04); hash-identical to Kill_Clear_Gadget: the code (a per-frame update) chooses
 	virtual bool Process_Input(int key);					// +0x68 0x5D9870 (the buttons 1-4, the rows 6-12)  // NAME 2 d24 [key 3 agree]: InterfaceMemberClass's / override of the NAME 5 virtual
 	virtual void Change_View(UIViewClass *view, bool arg);	// +0x7C 0x5D99F0 (the entry moved too)  // NAME 5 thunk confirmed [view 1, arg 1]; was Unknown_7C: 8 of 9 hierarchy slots land, chance 3.6e-15 (FS 2026-12-04)
-	void Unknown_5D9A40(int count);						// 0x5D9A40 (the slider over count rows, 7 shown)  // NAME 3 agree qwen+sonnet [count]: neutral
-	void Unknown_5D9AC0();								// 0x5D9AC0 (Top from the slider's value; the rows refreshed when it moved)
-	void Unknown_5D9B10();								// 0x5D9B10 (the rows from Top)
-	void Unknown_5D9BB0();								// 0x5D9BB0 (the names emptied)
+	private: void Setup_List_Slider(int count); public:						// 0x5D9A40 (the slider over count rows, 7 shown)	// NAME 5 thunk confirmed [count 2]; was Unknown_5D9A40: Setup_List_Slider 8 of 10 role slots land, chance 1.1e-18; hash-tied with Refresh_Scroller_Limit: the code pairs it with Update_List_Slider (LX 2026-12-04)
+	private: void Update_List_Slider(); public:								// 0x5D9AC0 (Top from the slider's value; the rows refreshed when it moved)	// NAME 5 thunk confirmed; was Unknown_5D9AC0: Update_List_Slider 7 of 9 role slots land, chance 1.2e-16 (LX 2026-12-04)
+	private: void Update_Slots(); public:								// 0x5D9B10 (the rows from Top)	// NAME 5 thunk confirmed; was Unknown_5D9B10: Update_Slots 5 of 8 role slots land, chance 6.6e-12 (LX 2026-12-04)
+	private: void Clear_Players(); public:								// 0x5D9BB0 (the names emptied)	// NAME 5 thunk confirmed; was Unknown_5D9BB0: Clear_Players 2 of 2 role slots land, chance 3.3e-5 (LX 2026-12-04)
 	void Unknown_5D9C70();								// 0x5D9C70 (the list emptied)
 	void Unknown_5D9D10();								// 0x5D9D10 (the names rebuilt from the list, sorted; the selection cleared)
 	void Update_Highlights();								// 0x5D9FD0 (the rows under the pointer or selected lit)	// NAME 5 thunk probable; was Unknown_5D9FD0
-	void Unknown_5DA060(int index);						// 0x5DA060 (a row clicked)  // NAME 3 agree qwen+sonnet [index]: neutral
+	private: void Process_Selection(int index); public:						// 0x5DA060 (a row clicked)	// NAME 5 thunk confirmed [index 2]; was Unknown_5DA060: Process_Selection 5 of 11 role slots land, chance 6.6e-11 (LX 2026-12-04)
 	void Unknown_5DA0D0();								// 0x5DA0D0 (the entry answered: request 10 with the name typed)
 	void Enable_Buttons(bool on);						// 0x5DA2B0 (the buttons and rows' slot +0x40; [2] off while nothing is selected)	// NAME 5 thunk probable [on 3 agree]; was Unknown_5DA2B0
 	void Unknown_5DA340();								// 0x5DA340 (FAIL_IF 'Selection < 0 || Selection >= list_size', line 395: request 11 with the selected name)

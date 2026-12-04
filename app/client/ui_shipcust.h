@@ -80,7 +80,7 @@ public:
 	virtual bool Unknown_78(GlobalErrorPacketClass *packet);				// +0x78 0x6288C0 (the global error packet: 'BAD SHIP NAME')  // NAME 1 [packet 2]: a GlobalErrorPacketClass *, LoginTaskClass::Handle_Global_Error 0x76B000 passes it
 
 	void Unknown_624270();							// 0x624270 (the frame: held buttons, a tab change, leaving; G_ASSERT l.1223)
-	void Unknown_6249D0(bool on);					// 0x6249D0 (the gadgets on or off, their texts dimmed)  // NAME 3 agree qwen+sonnet [on]: neutral
+	protected: void Enable_Buttons(bool on); public:					// 0x6249D0 (the gadgets on or off, their texts dimmed)	// NAME 5 thunk confirmed [on 2]; was Unknown_6249D0: Enable_Buttons 4 of 6 role slots land, chance 2.8e-9 (LX 2026-12-04)
 	void Unknown_624AE0(const char *style, bool on);	// 0x624AE0 (a style shown or hidden)  // NAME 3 agree qwen+sonnet [on, style 1 neutral]: neutral
 	void Unknown_624B50(int id, const char *name, const char *style, short key, short group);	// 0x624B50 (a button of the model's sub-object into the map)  // NAME 3 agree qwen+sonnet [key, group, id, all 1 neutral]: what it does with them
 	void Unknown_624D00();							// 0x624D00 (the map emptied)

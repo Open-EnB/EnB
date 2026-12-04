@@ -31,11 +31,11 @@ public:
 	void Set_Text(int index, bool show, const char *text);	// 0x5ECBB0 (FAIL_IF '!font', l.390): a text of Unknown_B85C48 set and shown  // NAME 3 agree qwen+sonnet [index 1 neutral, show 1 neutral, text 1 neutral]; was Unknown_5ECBB0: as ui_manu.h's 0x5B1AF0
 	void Select_Row(int row);						// 0x5ECCE0: row picked, its item id asked for  // NAME 3 agree qwen+sonnet [row 3 agree]; was Unknown_5ECCE0: neutral
 	void Unknown_5ECDD0(int row);						// 0x5ECDD0: the row's text highlighted when it is the pick  // NAME 3 agree qwen+sonnet [row]: neutral
-	void Unknown_5ECE20();								// 0x5ECE20: the rows refilled  // NAME 1 neutral
+	protected: void Update_Slots(); public:								// 0x5ECE20: the rows refilled	// NAME 5 thunk confirmed; was Unknown_5ECE20: Update_Slots 5 of 8 role slots land, chance 6.6e-12 (LX 2026-12-04)
 	protected: void Update_Buttons(); public:								// 0x5ECEF0: the go and stack buttons by the item's 'Validity' and 'AdditionalIterations'	// NAME 5 thunk probable agree qwen+sonnet; was Unknown_5ECEF0: one access edit on the class, chance per slot in sigpass (probable)
 	void Reset_Selection();								// 0x5ED230: no pick, the slider to the top	// NAME 3 agree qwen+sonnet; was Unknown_5ED230
-	void Set_Slider_Top(int top);						// 0x5ED2A0: the slider to row top  // NAME 3 agree qwen+sonnet [top 3 agree]; was Unknown_5ED2A0: neutral
-	void Unknown_5ED310();								// 0x5ED310: the first row from the slider (the rows refilled when it moved)  // NAME 1 neutral
+	protected: void Setup_List_Slider(int top); public:						// 0x5ED2A0: the slider to row top	// NAME 5 thunk confirmed [top 3]; was Set_Slider_Top (Unknown_5ED2A0): Setup_List_Slider 8 of 10 role slots land, chance 1.1e-18; hash-tied with Refresh_Scroller_Limit: the code pairs it with Update_List_Slider (LX 2026-12-04)
+	protected: void Update_List_Slider(); public:								// 0x5ED310: the first row from the slider (the rows refilled when it moved)	// NAME 5 thunk confirmed; was Unknown_5ED310: Update_List_Slider 7 of 9 role slots land, chance 1.2e-16 (LX 2026-12-04)
 	void Scroll_To_Pick();								// 0x5ED350: the slider moved to show the pick	// NAME 3 agree qwen+sonnet; was Unknown_5ED350
 	void Request_Refresh();								// 0x5ED440: a refresh asked for (+0xAF0 2)	// NAME 3 agree qwen+sonnet; was Unknown_5ED440
 	void Unknown_5ED470();								// 0x5ED470: the pick's item id asked for  // NAME 1 neutral

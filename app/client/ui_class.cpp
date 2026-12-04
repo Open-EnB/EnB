@@ -293,7 +293,7 @@ void ClassSelectInterface::Update_Render()
 {
 	Update_Planet_Rotation();
 	Unknown_577D30();
-	Unknown_577EE0();
+	Update_List_Slider();
 	Unknown_577F20();
 	Unknown_575CD0();
 }
@@ -985,7 +985,7 @@ void ClassSelectInterface::Unknown_577DA0(FlashingGadgetEvent *event, GadgetClas
 
 // Unknown_576360 inlines it
 // @0x577E70
-void ClassSelectInterface::Unknown_577E70(int count)
+void ClassSelectInterface::Setup_List_Slider(int count)	// NAME 5 thunk confirmed; was Unknown_577E70
 {
 	((GadgetSlider *)Slider)->Set_Range((float)count, 8.0f, true);
 	int value = (int)((GadgetSlider *)Slider)->Value;
@@ -996,9 +996,9 @@ void ClassSelectInterface::Unknown_577E70(int count)
 }
 
 
-// Unknown_60 inlines it; Unknown_577E70 has the same code
+// Unknown_60 inlines it; Setup_List_Slider has the same code
 // @0x577EE0
-void ClassSelectInterface::Unknown_577EE0()
+void ClassSelectInterface::Update_List_Slider()	// NAME 5 thunk confirmed; was Unknown_577EE0
 {
 	int value = (int)((GadgetSlider *)Slider)->Value;
 	if (SliderValue != value) {
@@ -1035,7 +1035,7 @@ void ClassSelectInterface::Unknown_576360()
 	while (true) {
 		_snprintf(entry, sizeof(entry), "Info%d", i);
 		if (INI.Find_Entry(section, entry) == NULL) {
-			Unknown_577E70(Descriptions.size());
+			Setup_List_Slider(Descriptions.size());
 			Unknown_576270();
 			return;
 		} else {

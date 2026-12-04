@@ -34844,5 +34844,89 @@
   "symbol": "?Update_Slots@RadioListInterface@@AAEXXZ",
   "evidence": "thunk order (LX, run 2026-12-04): RadioListInterface::Update_Slots lands in the thunk window, 5 of 8 role slots land, chance 6.6e-12 (proven); was Unknown_5E8040",
   "replaces": "?Unknown_5E8040@RadioListInterface@@QAEXXZ"
+ },
+ {
+  "address": "0x5D9A40",
+  "symbol": "?Setup_List_Slider@PlayerOptionsInterface@@AAEXH@Z",
+  "evidence": "thunk order (LX, run 2026-12-04): PlayerOptionsInterface::Setup_List_Slider lands in the thunk window, 8 of 10 role slots land, chance 1.1e-18 (proven); was Unknown_5D9A40; hash-tied with Refresh_Scroller_Limit: the code pairs it with Update_List_Slider",
+  "replaces": "?Unknown_5D9A40@PlayerOptionsInterface@@QAEXH@Z"
+ },
+ {
+  "address": "0x5D9AC0",
+  "symbol": "?Update_List_Slider@PlayerOptionsInterface@@AAEXXZ",
+  "evidence": "thunk order (LX, run 2026-12-04): PlayerOptionsInterface::Update_List_Slider lands in the thunk window, 7 of 9 role slots land, chance 1.2e-16 (proven); was Unknown_5D9AC0",
+  "replaces": "?Unknown_5D9AC0@PlayerOptionsInterface@@QAEXXZ"
+ },
+ {
+  "address": "0x5D9B10",
+  "symbol": "?Update_Slots@PlayerOptionsInterface@@AAEXXZ",
+  "evidence": "thunk order (LX, run 2026-12-04): PlayerOptionsInterface::Update_Slots lands in the thunk window, 5 of 8 role slots land, chance 6.6e-12 (proven); was Unknown_5D9B10",
+  "replaces": "?Unknown_5D9B10@PlayerOptionsInterface@@QAEXXZ"
+ },
+ {
+  "address": "0x5D9BB0",
+  "symbol": "?Clear_Players@PlayerOptionsInterface@@AAEXXZ",
+  "evidence": "thunk order (LX, run 2026-12-04): PlayerOptionsInterface::Clear_Players lands in the thunk window, 2 of 2 role slots land, chance 3.3e-5 (proven); was Unknown_5D9BB0",
+  "replaces": "?Unknown_5D9BB0@PlayerOptionsInterface@@QAEXXZ"
+ },
+ {
+  "address": "0x5DA060",
+  "symbol": "?Process_Selection@PlayerOptionsInterface@@AAEXH@Z",
+  "evidence": "thunk order (LX, run 2026-12-04): PlayerOptionsInterface::Process_Selection lands in the thunk window, 5 of 11 role slots land, chance 6.6e-11 (proven); was Unknown_5DA060",
+  "replaces": "?Unknown_5DA060@PlayerOptionsInterface@@QAEXH@Z"
+ },
+ {
+  "address": "0x5B28E0",
+  "symbol": "?Setup_List_Slider@ManufacturingInterface@@IAEXH@Z",
+  "evidence": "thunk order (LX, run 2026-12-04): ManufacturingInterface::Setup_List_Slider lands in the thunk window, 8 of 10 role slots land, chance 1.1e-18 (proven); was Set_Slider_Top; hash-tied with Refresh_Scroller_Limit: the code pairs it with Update_List_Slider",
+  "replaces": "?Set_Slider_Top@ManufacturingInterface@@QAEXH@Z"
+ },
+ {
+  "address": "0x5B2950",
+  "symbol": "?Update_List_Slider@ManufacturingInterface@@IAEXXZ",
+  "evidence": "thunk order (LX, run 2026-12-04): ManufacturingInterface::Update_List_Slider lands in the thunk window, 7 of 9 role slots land, chance 1.2e-16 (proven); was Update_Scroll_Position",
+  "replaces": "?Update_Scroll_Position@ManufacturingInterface@@QAEXXZ"
+ },
+ {
+  "address": "0x5B2230",
+  "symbol": "?Update_Slots@ManufacturingInterface@@IAEXXZ",
+  "evidence": "thunk order (LX, run 2026-12-04): ManufacturingInterface::Update_Slots lands in the thunk window, 5 of 8 role slots land, chance 6.6e-12 (proven); was Unknown_5B2230",
+  "replaces": "?Unknown_5B2230@ManufacturingInterface@@QAEXXZ"
+ },
+ {
+  "address": "0x5ED2A0",
+  "symbol": "?Setup_List_Slider@RefineryInterface@@IAEXH@Z",
+  "evidence": "thunk order (LX, run 2026-12-04): RefineryInterface::Setup_List_Slider lands in the thunk window, 8 of 10 role slots land, chance 1.1e-18 (proven); was Set_Slider_Top; hash-tied with Refresh_Scroller_Limit: the code pairs it with Update_List_Slider",
+  "replaces": "?Set_Slider_Top@RefineryInterface@@QAEXH@Z"
+ },
+ {
+  "address": "0x5ED310",
+  "symbol": "?Update_List_Slider@RefineryInterface@@IAEXXZ",
+  "evidence": "thunk order (LX, run 2026-12-04): RefineryInterface::Update_List_Slider lands in the thunk window, 7 of 9 role slots land, chance 1.2e-16 (proven); was Unknown_5ED310",
+  "replaces": "?Unknown_5ED310@RefineryInterface@@QAEXXZ"
+ },
+ {
+  "address": "0x5ECE20",
+  "symbol": "?Update_Slots@RefineryInterface@@IAEXXZ",
+  "evidence": "thunk order (LX, run 2026-12-04): RefineryInterface::Update_Slots lands in the thunk window, 5 of 8 role slots land, chance 6.6e-12 (proven); was Unknown_5ECE20",
+  "replaces": "?Unknown_5ECE20@RefineryInterface@@QAEXXZ"
+ },
+ {
+  "address": "0x577E70",
+  "symbol": "?Setup_List_Slider@ClassSelectInterface@@AAEXH@Z",
+  "evidence": "thunk order (LX, run 2026-12-04): ClassSelectInterface::Setup_List_Slider lands in the thunk window, 8 of 10 role slots land, chance 1.1e-18 (proven); was Unknown_577E70; hash-tied with Refresh_Scroller_Limit: the code pairs it with Update_List_Slider",
+  "replaces": "?Unknown_577E70@ClassSelectInterface@@QAEXH@Z"
+ },
+ {
+  "address": "0x577EE0",
+  "symbol": "?Update_List_Slider@ClassSelectInterface@@AAEXXZ",
+  "evidence": "thunk order (LX, run 2026-12-04): ClassSelectInterface::Update_List_Slider lands in the thunk window, 7 of 9 role slots land, chance 1.2e-16 (proven); was Unknown_577EE0",
+  "replaces": "?Unknown_577EE0@ClassSelectInterface@@QAEXXZ"
+ },
+ {
+  "address": "0x6249D0",
+  "symbol": "?Enable_Buttons@ShipCustomizeInterface@@IAEX_N@Z",
+  "evidence": "thunk order (LX, run 2026-12-04): ShipCustomizeInterface::Enable_Buttons lands in the thunk window, 4 of 6 role slots land, chance 2.8e-9 (proven); was Unknown_6249D0",
+  "replaces": "?Unknown_6249D0@ShipCustomizeInterface@@QAEX_N@Z"
  }
 ]

@@ -93,10 +93,10 @@ void PlayerOptionsInterface::Activate()
 	if (!Is_Active()) {
 		InterfaceSortScopeClass sort(this);
 		ChatPanelUIBase::Activate();
-		Unknown_5D9BB0();
+		Clear_Players();
 		Unknown_5D9C70();
 		Top = -1;
-		Unknown_5D9A40(0);
+		Setup_List_Slider(0);
 		Unknown_5DA570();
 		Enable_Buttons(true);
 		if (ButtonGadgets[0]) {
@@ -110,7 +110,7 @@ void PlayerOptionsInterface::Deactivate()
 {
 	if (Active) {
 		Enable_Buttons(false);
-		Unknown_5D9BB0();
+		Clear_Players();
 		Unknown_5D9C70();
 		InterfaceMemberClass::Deactivate();
 	}
@@ -119,7 +119,7 @@ void PlayerOptionsInterface::Deactivate()
 // 0x5D9730
 void PlayerOptionsInterface::Update_Render()
 {
-	Unknown_5D9AC0();
+	Update_List_Slider();
 	Update_Highlights();
 	Update_Target_Button();
 	Unknown_5DA0D0();
@@ -155,7 +155,7 @@ bool PlayerOptionsInterface::Process_Input(int key)
 		case 11:
 		case 12:
 			SoundLibrary::Play_2D_Sound("fontclick.wav", 2);
-			Unknown_5DA060(key - 6);
+			Process_Selection(key - 6);
 			return(true);
 	}
 	return(false);
@@ -173,25 +173,25 @@ void PlayerOptionsInterface::Change_View(UIViewClass *view, bool arg)
 }
 
 // 0x5D9A40
-void PlayerOptionsInterface::Unknown_5D9A40(int count)
+void PlayerOptionsInterface::Setup_List_Slider(int count)	// NAME 5 thunk confirmed; was Unknown_5D9A40
 {
 	Slider->Set_Range((float)count, 7.0f, true);
-	Unknown_5D9AC0();
+	Update_List_Slider();
 }
 
 // 0x5D9AC0
-void PlayerOptionsInterface::Unknown_5D9AC0()
+void PlayerOptionsInterface::Update_List_Slider()	// NAME 5 thunk confirmed; was Unknown_5D9AC0
 {
 	int top = (int)Slider->Value;
 	if (Top != top) {
 		Top = top;
-		Unknown_5D9B10();
+		Update_Slots();
 	}
 	Slider->Unknown_66FD80(false);
 }
 
 // 0x5D9B10
-void PlayerOptionsInterface::Unknown_5D9B10()
+void PlayerOptionsInterface::Update_Slots()	// NAME 5 thunk confirmed; was Unknown_5D9B10
 {
 	for (int i = 0; i < 7; i++) {
 		unsigned int index = Top + i;	// NAME 3 agree qwen+sonnet
@@ -206,7 +206,7 @@ void PlayerOptionsInterface::Unknown_5D9B10()
 }
 
 // 0x5D9BB0
-void PlayerOptionsInterface::Unknown_5D9BB0()
+void PlayerOptionsInterface::Clear_Players()	// NAME 5 thunk confirmed; was Unknown_5D9BB0
 {
 	SortedNames.clear();
 }
@@ -221,7 +221,7 @@ void PlayerOptionsInterface::Unknown_5D9C70()
 // 0x5D9D10
 void PlayerOptionsInterface::Unknown_5D9D10()
 {
-	Unknown_5D9BB0();
+	Clear_Players();
 	for (std::list<std::string>::iterator node = Unknown0C0.begin(); node != Unknown0C0.end(); ++node) {
 		std::string name = *node;	// NAME 3 agree qwen+sonnet
 		std::vector<std::string>::iterator pos;
@@ -235,7 +235,7 @@ void PlayerOptionsInterface::Unknown_5D9D10()
 		SortedNames.insert(pos, name);
 	}
 	Top = -1;
-	Unknown_5D9A40(SortedNames.size());
+	Setup_List_Slider(SortedNames.size());
 	Selection = -1;
 	ButtonGadgets[2]->Enable(false);
 }
@@ -256,7 +256,7 @@ void PlayerOptionsInterface::Update_Highlights()
 }
 
 // 0x5DA060
-void PlayerOptionsInterface::Unknown_5DA060(int index)
+void PlayerOptionsInterface::Process_Selection(int index)	// NAME 5 thunk confirmed; was Unknown_5DA060
 {
 	int size = SortedNames.size();
 	int selection = Top + index;
@@ -416,7 +416,7 @@ void PlayerOptionsInterface::Unknown_5DA600(std::vector<std::string> names)
 		Unknown0C0.push_back(*it);
 	}
 	Unknown_5D9D10();
-	Unknown_5D9B10();
+	Update_Slots();
 	Enable_Buttons(true);
 }
 
@@ -425,7 +425,7 @@ void PlayerOptionsInterface::Unknown_5DA780(std::string name)
 {
 	Unknown0C0.push_back(name);
 	Unknown_5D9D10();
-	Unknown_5D9B10();
+	Update_Slots();
 }
 
 // 0x5DA8C0
@@ -439,7 +439,7 @@ void PlayerOptionsInterface::Remove_Player(std::string name)
 		}
 	}
 	Unknown_5D9D10();
-	Unknown_5D9B10();
+	Update_Slots();
 }
 
 // 0x5DAAD0

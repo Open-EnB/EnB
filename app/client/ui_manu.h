@@ -90,10 +90,10 @@ public:
 	void Unknown_5B1ED0(int row);						// 0x5B1ED0: row picked on level 3, its item id asked for  // NAME 1 [row]: neutral
 	void Unknown_5B2060(int index);						// 0x5B2060: entry index of the current level picked, the next level shown  // NAME 1 [index]: neutral
 	void Highlight_Row(int row);						// 0x5B21A0: the row's two texts highlighted when it is the current level's pick  // NAME 3 agree qwen+sonnet [row 1 neutral]; was Unknown_5B21A0: neutral
-	void Unknown_5B2230();								// 0x5B2230: the rows refilled (level 3: names; else the category buttons)  // NAME 1 neutral
+	protected: void Update_Slots(); public:								// 0x5B2230: the rows refilled (level 3: names; else the category buttons)	// NAME 5 thunk confirmed; was Unknown_5B2230: Update_Slots 5 of 8 role slots land, chance 6.6e-12 (LX 2026-12-04)
 	void Unknown_5B2820();								// 0x5B2820: no level, no picks, the slider to the top  // NAME 1 neutral
-	void Set_Slider_Top(int top);						// 0x5B28E0: the slider to row top  // NAME 3 agree qwen+sonnet [top 1 neutral]; was Unknown_5B28E0: neutral
-	void Update_Scroll_Position();								// 0x5B2950: the first row from the slider (the rows refilled when it moved)	// NAME 3 agree qwen+sonnet; was Unknown_5B2950
+	protected: void Setup_List_Slider(int top); public:						// 0x5B28E0: the slider to row top	// NAME 5 thunk confirmed [top 1]; was Set_Slider_Top (Unknown_5B28E0): Setup_List_Slider 8 of 10 role slots land, chance 1.1e-18; hash-tied with Refresh_Scroller_Limit: the code pairs it with Update_List_Slider (LX 2026-12-04)
+	protected: void Update_List_Slider(); public:								// 0x5B2950: the first row from the slider (the rows refilled when it moved)	// NAME 5 thunk confirmed; was Update_Scroll_Position (Unknown_5B2950): Update_List_Slider 7 of 9 role slots land, chance 1.2e-16 (LX 2026-12-04)
 	void Scroll_To_Pick();								// 0x5B2990: the slider moved to show the level 3 pick	// NAME 3 agree qwen+sonnet; was Unknown_5B2990
 	void Unknown_5B2A80(char *name, char *text, int index);	// 0x5B2A80: list entry index's name, else ""  // NAME 1 [name, text, index]: neutral
 	void Clear_List();								// 0x5B2B40: the list emptied	// NAME 3 agree qwen+sonnet; was Unknown_5B2B40

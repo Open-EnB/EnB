@@ -261,7 +261,7 @@ void ManufacturingInterface::Activate()
 		Unknown_5B3E00();
 		Update_Buttons();
 		Unknown_5B2BD0(true);
-		Unknown_5B2230();
+		Update_Slots();
 		sclient->Unknown_744560(0x17);
 	}
 }
@@ -517,7 +517,7 @@ void ManufacturingInterface::Update_Render()
 					Show_Previous_Attempts(false);
 				}
 				Unknown_5B39B0(PendingItemId);
-				Unknown_5B2230();
+				Update_Slots();
 				goto refresh;
 			}
 		}
@@ -528,7 +528,7 @@ void ManufacturingInterface::Update_Render()
 refresh:
 	Update_Buttons();
 slider:
-	Update_Scroll_Position();
+	Update_List_Slider();
 	MeshInterfaceClass::Update_Render();
 	for (int i = 0; i < 3; i++) {
 		CategoryColumns[i]->Unknown_5B7880();
@@ -665,7 +665,7 @@ void ManufacturingInterface::Unknown_5B1C20(int level)  // NAME 1 neutral
 		CurrentLevel = level;
 		Update_Filter_Buttons();
 		Unknown_5B2BD0(true);
-		Unknown_5B2230();
+		Update_Slots();
 	} else {
 		CurrentLevel = 3;
 		Update_Filter_Buttons();
@@ -711,7 +711,7 @@ void ManufacturingInterface::Unknown_5B1ED0(int row)  // NAME 1 neutral
 
 
 
-		Unknown_5B2230();
+		Update_Slots();
 		Update_Buttons();
 	}
 }
@@ -733,7 +733,7 @@ void ManufacturingInterface::Unknown_5B2060(int index)  // NAME 1 neutral
 		}
 	}
 	Unknown_5B2BD0(true);
-	Unknown_5B2230();
+	Update_Slots();
 	Update_Buttons();
 }
 
@@ -750,7 +750,7 @@ void ManufacturingInterface::Highlight_Row(int row)
 }
 
 // 0x5B2230
-void ManufacturingInterface::Unknown_5B2230()
+void ManufacturingInterface::Update_Slots()	// NAME 5 thunk confirmed; was Unknown_5B2230
 {
 	if (TargetAuxData) {
 		if (CurrentLevel == 3) {
@@ -823,23 +823,23 @@ void ManufacturingInterface::Unknown_5B2820()
 
 
 	ListSlider->Set_Range(0, 10.0f, true);
-	Update_Scroll_Position();
+	Update_List_Slider();
 }
 
 // 0x5B28E0
-void ManufacturingInterface::Set_Slider_Top(int top)
+void ManufacturingInterface::Setup_List_Slider(int top)	// NAME 5 thunk confirmed; was Set_Slider_Top
 {
 	ListSlider->Set_Range((float)top, 10.0f, true);
-	Update_Scroll_Position();
+	Update_List_Slider();
 }
 
 // 0x5B2950
-void ManufacturingInterface::Update_Scroll_Position()
+void ManufacturingInterface::Update_List_Slider()	// NAME 5 thunk confirmed; was Update_Scroll_Position
 {
 	int top = (int)ListSlider->Value;
 	if (FirstRow != top) {
 		FirstRow = top;
-		Unknown_5B2230();
+		Update_Slots();
 	}
 }
 
@@ -853,10 +853,10 @@ void ManufacturingInterface::Scroll_To_Pick()
 	if (pick >= 0) {
 		if (pick < top) {
 			slider->Set_Value((float)pick, 0);
-			Update_Scroll_Position();
+			Update_List_Slider();
 		} else if (pick > bottom) {
 			slider->Set_Value((float)(pick - bottom + top), 0);
-			Update_Scroll_Position();
+			Update_List_Slider();
 		}
 	}
 }
@@ -883,7 +883,7 @@ void ManufacturingInterface::Clear_List()
 	}
 	ListCount = 0;
 	ListSlider->Set_Range(0, 10.0f, true);
-	Update_Scroll_Position();
+	Update_List_Slider();
 }
 
 // The set find out of line as the client (0x5467F0); the B98 test a switch (sub / dec); the dead size reads (D302 devices) send 0x5B2950 and the inlined checks' sizes out of line (five: one at case 0's end, four at case 1's; with Is_Valid / Is_Changed in the test none after Clear_List, KD: no other count or place of the 20 swept is exact)
@@ -919,7 +919,7 @@ void ManufacturingInterface::Unknown_5B2BD0(bool force)  // NAME 1 neutral [forc
 			if (count < 500) {
 				memset(&Unknown98C[count], 1, 500 - count);
 			}
-			Unknown_5B2230();
+			Update_Slots();
 		}
 	}
 }
@@ -983,10 +983,10 @@ void ManufacturingInterface::Unknown_5B3260(const UIManuListClass *list)
 		Unknown98C[i] = true;
 	}
 	Unknown0B80[3] = pick;
-	Set_Slider_Top(ListCount);
+	Setup_List_Slider(ListCount);
 	Scroll_To_Pick();
 	CurrentLevel = 3;
-	Unknown_5B2230();
+	Update_Slots();
 	Update_Filter_Buttons();
 }
 

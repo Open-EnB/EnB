@@ -179,7 +179,7 @@ void RefineryInterface::Activate()
 		}
 		Request_Refresh();
 		Update_Buttons();
-		Unknown_5ECE20();
+		Update_Slots();
 		sclient->Unknown_744560(0x1D);
 	}
 }
@@ -278,7 +278,7 @@ void RefineryInterface::Update_Render()
 refresh:
 	Update_Buttons();
 slider:
-	Unknown_5ED310();
+	Update_List_Slider();
 	MeshInterfaceClass::Update_Render();
 }
 
@@ -398,7 +398,7 @@ void RefineryInterface::Select_Row(int row)
 	if (EntryCount != 0 && row < EntryCount) {
 		SelectedRow = FirstRow + row;
 		Unknown_5ED470();
-		Unknown_5ECE20();
+		Update_Slots();
 		Update_Buttons();
 	}
 }
@@ -414,7 +414,7 @@ void RefineryInterface::Unknown_5ECDD0(int row)  // NAME 1 neutral
 }
 
 // @0x5ECE20
-void RefineryInterface::Unknown_5ECE20()
+void RefineryInterface::Update_Slots()	// NAME 5 thunk confirmed; was Unknown_5ECE20
 {
 	if (TargetAuxData) {
 		for (int i = 0; i < 10; i++) {
@@ -480,24 +480,24 @@ void RefineryInterface::Update_Buttons()
 void RefineryInterface::Reset_Selection()
 {
 	SelectedRow = -1;
-	Set_Slider_Top(0);	// through 0x5ED2A0: its 0x5ED310 one level deeper, out of line in Activate 0x5EC270 as the client's (D10: it replaced two dead finds there)
+	Setup_List_Slider(0);	// through 0x5ED2A0: its 0x5ED310 one level deeper, out of line in Activate 0x5EC270 as the client's (D10: it replaced two dead finds there)
 
 }
 
 // @0x5ED2A0
-void RefineryInterface::Set_Slider_Top(int top)
+void RefineryInterface::Setup_List_Slider(int top)	// NAME 5 thunk confirmed; was Set_Slider_Top
 {
 	Unknown0B0->Set_Range((float)top, 10.0f, true);
-	Unknown_5ED310();
+	Update_List_Slider();
 }
 
 // @0x5ED310
-void RefineryInterface::Unknown_5ED310()
+void RefineryInterface::Update_List_Slider()	// NAME 5 thunk confirmed; was Unknown_5ED310
 {
 	int top = (int)Unknown0B0->Get_Value();	// NAME 3 agree qwen+sonnet
 	if (FirstRow != top) {
 		FirstRow = top;
-		Unknown_5ECE20();
+		Update_Slots();
 	}
 }
 
@@ -510,10 +510,10 @@ void RefineryInterface::Scroll_To_Pick()
 	int pick = SelectedRow;
 	if (pick < top) {
 		slider->Set_Value((float)pick, 0);
-		Unknown_5ED310();
+		Update_List_Slider();
 	} else if (pick > bottom) {
 		slider->Set_Value((float)(pick - bottom + top), 0);
-		Unknown_5ED310();
+		Update_List_Slider();
 	}
 }
 
@@ -609,7 +609,7 @@ void RefineryInterface::Unknown_5EDA10(const UIManuListClass *list)
 		Unknown8EC[i] = true;
 	}
 	SelectedRow = pick;
-	Set_Slider_Top(EntryCount);
+	Setup_List_Slider(EntryCount);
 	Scroll_To_Pick();
 	Unknown0B04 = (list != NULL);
 }
@@ -666,7 +666,7 @@ void RefineryInterface::Unknown_5EDFD0()
 	const UIManuListClass *list = Find_Changed<UIManuListClass>(TargetAuxData, "KnownFormula");	// NAME 2 builder
 	if (list) {
 		Unknown_5EDA10(list);
-		Unknown_5ECE20();
+		Update_Slots();
 		if (Unknown0AF0 == 0) {
 			Update_Buttons();
 		}
