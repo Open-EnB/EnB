@@ -143,7 +143,7 @@ AuxDataClass *InvDataClass::Unknown_1C()
 			G_ASSERT(false);
 			return(NULL);
 	}
-	if (object != NULL && (root = (AuxDataClass *)object->AuxData) != NULL) {
+	if (object != NULL && (root = object->AuxData) != NULL) {
 		Unknown_08(object);
 	}
 	Items.Attach(root);

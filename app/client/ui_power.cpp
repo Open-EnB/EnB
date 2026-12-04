@@ -103,7 +103,7 @@ void UIPowerClass::Unknown_08(ClientObjectClass *object)
 void UIPowerClass::Unknown_10()
 {
 	if (!Object) return;
-	AuxDataClass *aux = (AuxDataClass *)Object->AuxData;	// NAME 2 builder
+	AuxDataClass *aux = Object->AuxData;	// NAME 2 builder
 	DurationClass time(Object->Client->CurrentTime);  // NAME 2 builder
 	if (EnergyGauge->Does_Exist()) {
 		const DeltaInterpolator *percent = Find_Valid<DeltaInterpolator>(aux, "EnergyPercent");	// NAME 2 builder

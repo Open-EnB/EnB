@@ -355,7 +355,7 @@ void UIPdaEquipClass::Unknown_B0()
 
 	ClientObjectClass *ship = Client->Get_Ship();	// NAME 2 builder
 	if (!ship) return;
-	AuxDataClass *aux = (AuxDataClass *)ship->AuxData;	// NAME 2 builder
+	AuxDataClass *aux = ship->AuxData;	// NAME 2 builder
 	if (!aux) return;
 
 	const DeltaTemplate<int> *future_weapons = Find_Valid<DeltaTemplate<int> >(aux, "Inventory.FutureWeapons");	// NAME 2 builder
@@ -451,7 +451,7 @@ void UIPdaEquipClass::Load_Mounts()
 	FAIL_IF(!Get_Client()) return;
 	ClientObjectClass *ship = Client->Get_Ship();	// NAME 2 builder
 	if (!ship || !ship->RenderObject) return;
-	AuxDataClass *aux = (AuxDataClass *)ship->AuxData;	// NAME 2 builder
+	AuxDataClass *aux = ship->AuxData;	// NAME 2 builder
 	if (!aux) return;
 	const DeltaArray<InvSlotStruct> *mounts = Find_Valid<DeltaArray<InvSlotStruct> >(aux, "Inventory.Mounts");	// NAME 2 builder
 	if (!mounts) return;

@@ -2365,7 +2365,7 @@ void SpaceClientClass::Unknown_745AA0(float *turn, float *tilt, int *move_direct
 {
 	ClientObjectClass *avatar = Get_Avatar();	// NAME 2 builder
 	if (avatar && avatar->PositionalState->Get_Type() == 4) {
-		PlayerPositionalStateClass *state = (PlayerPositionalStateClass *)avatar->PositionalState; state->Unknown_717430(&ZBand, (AuxDataClass *)avatar->AuxData, CurrentTime, turn, tilt, move_direction, fixed_speed);	// NAME 2 builder [state]
+		PlayerPositionalStateClass *state = (PlayerPositionalStateClass *)avatar->PositionalState; state->Unknown_717430(&ZBand, avatar->AuxData, CurrentTime, turn, tilt, move_direction, fixed_speed);	// NAME 2 builder [state]
 	}
 }
 
@@ -2374,7 +2374,7 @@ void SpaceClientClass::Unknown_745B20(bool level, bool auto_level)	// NAME 1 neu
 {
 	ClientObjectClass *avatar = Get_Avatar();	// NAME 2 builder
 	if (avatar && avatar->PositionalState->Get_Type() == 4) {
-		PlayerPositionalStateClass *state = (PlayerPositionalStateClass *)avatar->PositionalState; state->Unknown_7179A0(&ZBand, (AuxDataClass *)avatar->AuxData, CurrentTime, level, auto_level);	// NAME 2 builder [state]
+		PlayerPositionalStateClass *state = (PlayerPositionalStateClass *)avatar->PositionalState; state->Unknown_7179A0(&ZBand, avatar->AuxData, CurrentTime, level, auto_level);	// NAME 2 builder [state]
 	}
 }
 
@@ -2403,7 +2403,7 @@ void SpaceClientClass::Unknown_745D50(float turn, float tilt)	// NAME 1 neutral:
 {
 	ClientObjectClass *avatar = Get_Avatar();	// NAME 2 builder
 	if (avatar && avatar->PositionalState->Get_Type() == 4) {
-		((PlayerPositionalStateClass *)avatar->PositionalState)->Unknown_717430(&ZBand, (AuxDataClass *)avatar->AuxData, CurrentTime, &turn, &tilt, NULL, false);
+		((PlayerPositionalStateClass *)avatar->PositionalState)->Unknown_717430(&ZBand, avatar->AuxData, CurrentTime, &turn, &tilt, NULL, false);
 	}
 }
 
@@ -2412,7 +2412,7 @@ void SpaceClientClass::Unknown_745DD0()	// NAME 1 neutral: a placeholder kept (s
 {
 	ClientObjectClass *avatar = Get_Avatar();	// NAME 2 builder
 	if (avatar && avatar->PositionalState->Get_Type() == 4) {
-		((PlayerPositionalStateClass *)avatar->PositionalState)->Unknown_7179A0(&ZBand, (AuxDataClass *)avatar->AuxData, CurrentTime, true, true);
+		((PlayerPositionalStateClass *)avatar->PositionalState)->Unknown_7179A0(&ZBand, avatar->AuxData, CurrentTime, true, true);
 	}
 }
 
@@ -4181,11 +4181,11 @@ void SpaceClientClass::Unknown_74BFB0()
 	if (!desc) return;
 	int race = desc->Race;
 	G_ASSERT(AuxData);
-	int level = Find_Valid<DeltaTemplate<int> >((AuxDataClass *)AuxData, "RPGInfo.CombatLevel")->Get_Value();	// NAME 2 builder: the three levels summed
-	level += Find_Valid<DeltaTemplate<int> >((AuxDataClass *)AuxData, "RPGInfo.TradeLevel")->Get_Value();
-	level += Find_Valid<DeltaTemplate<int> >((AuxDataClass *)AuxData, "RPGInfo.ExploreLevel")->Get_Value();
+	int level = Find_Valid<DeltaTemplate<int> >(AuxData, "RPGInfo.CombatLevel")->Get_Value();	// NAME 2 builder: the three levels summed
+	level += Find_Valid<DeltaTemplate<int> >(AuxData, "RPGInfo.TradeLevel")->Get_Value();
+	level += Find_Valid<DeltaTemplate<int> >(AuxData, "RPGInfo.ExploreLevel")->Get_Value();
 	MusicManager->Update(type, level, race, theme_race);
-	const DeltaTemplate<int> *music = Find_Changed<DeltaTemplate<int> >((AuxDataClass *)AuxData, "MusicID");	// NAME 2 builder
+	const DeltaTemplate<int> *music = Find_Changed<DeltaTemplate<int> >(AuxData, "MusicID");	// NAME 2 builder
 	if (music) {
 		MusicManager->Play_Music(music->Get_Value());
 	}
@@ -5233,7 +5233,7 @@ bool SpaceClientClass::Unknown_750B60()
 {
 	ClientObjectClass *avatar = Get_Avatar();
 	if (avatar && avatar->AuxData) {
-		const DeltaTemplate<bool> *t = Find_Valid<DeltaTemplate<bool> >((AuxDataClass *)avatar->AuxData, "IsIncapacitated");	// NAME 2 builder: the set IsIncapacitated field
+		const DeltaTemplate<bool> *t = Find_Valid<DeltaTemplate<bool> >(avatar->AuxData, "IsIncapacitated");	// NAME 2 builder: the set IsIncapacitated field
 		if (t) return(t->Value);
 	}
 	return(false);

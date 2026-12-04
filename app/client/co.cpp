@@ -175,7 +175,7 @@ ClientObjectClass::~ClientObjectClass()
 		PositionalState = NULL;
 	}
 	if (AuxData) {
-		delete (AuxDataClass *)AuxData;
+		delete AuxData;
 		AuxData = NULL;
 	}
 	GameID = (unsigned)-1;
@@ -491,7 +491,7 @@ Matrix3D ClientObjectClass::Unknown_28(bool thrust)
 		if (Unknown170) {
 			bool on = false;
 
-			const DeltaTemplate<int> *t = Find_Valid<DeltaTemplate<int> >((AuxDataClass *)AuxData, "EngineThrustState");	// NAME 1 neutral: the set field
+			const DeltaTemplate<int> *t = Find_Valid<DeltaTemplate<int> >(AuxData, "EngineThrustState");	// NAME 1 neutral: the set field
 			if (t) {
 				bool full = (t->Value == 2);
 				on = (t->Value == 1 || Unknown_6FC970());
@@ -1173,7 +1173,7 @@ int ClientObjectClass::Unknown_6F5E20() { return(Type == 38); }
 // 0x6F5E40
 bool ClientObjectClass::Is_Organic()
 {
-	const DeltaTemplate<bool> *t = Find_Valid<DeltaTemplate<bool> >((AuxDataClass *)AuxData, "IsOrganic");	// NAME 1 neutral [t 1]: the found field
+	const DeltaTemplate<bool> *t = Find_Valid<DeltaTemplate<bool> >(AuxData, "IsOrganic");	// NAME 1 neutral [t 1]: the found field
 	if (t) return(t->Get_Value());
 	return(false);
 
@@ -1182,7 +1182,7 @@ bool ClientObjectClass::Is_Organic()
 // 0x6F5ED0
 bool ClientObjectClass::Is_In_PVP()
 {
-	const DeltaTemplate<bool> *t = Find_Valid<DeltaTemplate<bool> >((AuxDataClass *)AuxData, "IsInPVP");	// NAME 1 neutral [t 1]: the found field
+	const DeltaTemplate<bool> *t = Find_Valid<DeltaTemplate<bool> >(AuxData, "IsInPVP");	// NAME 1 neutral [t 1]: the found field
 
 	if (t) return(t->Value);
 	return(false);
@@ -1200,7 +1200,7 @@ bool ClientObjectClass::Unknown_6F58B0()
 // 0x6F5F60
 bool ClientObjectClass::Unknown_6F5F60()
 {
-	return(Find_Changed<DeltaTemplate<bool> >((AuxDataClass *)AuxData, "IsInPVP") != NULL);
+	return(Find_Changed<DeltaTemplate<bool> >(AuxData, "IsInPVP") != NULL);
 
 
 
@@ -1475,7 +1475,7 @@ void ClientObjectClass::Unknown_6FBEF0()
 {
 	bool player = (Unknown_6F5A40() && GameID == Get_Client()->AvatarID);	// NAME 2 builder: the object is the player's own ship (type 1, the client's avatar id)
 	{
-		const DeltaTemplate<int> *t = Find_Changed<DeltaTemplate<int> >((AuxDataClass *)AuxData, "PrivateWarpState");	// NAME 1 neutral [t 1]: the changed field
+		const DeltaTemplate<int> *t = Find_Changed<DeltaTemplate<int> >(AuxData, "PrivateWarpState");	// NAME 1 neutral [t 1]: the changed field
 		if (t) {
 			WarpState = t->Value;
 
@@ -1505,7 +1505,7 @@ void ClientObjectClass::Unknown_6FBEF0()
 			}
 		}
 	}
-	const DeltaTemplate<int> *t = Find_Changed<DeltaTemplate<int> >((AuxDataClass *)AuxData, "GlobalWarpState");	// NAME 1 neutral [t 1]: the changed field
+	const DeltaTemplate<int> *t = Find_Changed<DeltaTemplate<int> >(AuxData, "GlobalWarpState");	// NAME 1 neutral [t 1]: the changed field
 	if (!t || Unknown128) {
 		return;
 	}
@@ -1514,7 +1514,7 @@ void ClientObjectClass::Unknown_6FBEF0()
 
 
 
-	const DeltaStatsContainer *stats = Find_Valid<DeltaStatsContainer>((AuxDataClass *)AuxData, "CurrentStats");	// NAME 2 builder
+	const DeltaStatsContainer *stats = Find_Valid<DeltaStatsContainer>(AuxData, "CurrentStats");	// NAME 2 builder
 
 
 	int level = 1;
@@ -1531,7 +1531,7 @@ void ClientObjectClass::Unknown_6FBEF0()
 	EffectClass *effect;
 	switch (WarpState) {
 		case 1: {
-			const DeltaTemplate<int> *trail = Find_Valid<DeltaTemplate<int> >((AuxDataClass *)AuxData, "EngineTrailType");  // NAME 2 builder
+			const DeltaTemplate<int> *trail = Find_Valid<DeltaTemplate<int> >(AuxData, "EngineTrailType");  // NAME 2 builder
 
 			int trail_id = 22; if (trail) trail_id = trail->Value + 22;
 			_snprintf(loop, sizeof(loop), "engine_loop_%d", trail_id);
@@ -1799,7 +1799,7 @@ void ClientObjectClass::Unknown_6FD310()
 	bool blotch_changed[5];
 	const DeltaArray<ProjectedDecalClass> *arrays[NUM_DAMAGE_POOLS];  // NAME 2 builder
 	{
-		const DeltaArray<ProjectedDecalClass> *t = Find_Changed<DeltaArray<ProjectedDecalClass> >((AuxDataClass *)AuxData, "DamageSpot");	// NAME 1 neutral [t 1]: the changed array, if any
+		const DeltaArray<ProjectedDecalClass> *t = Find_Changed<DeltaArray<ProjectedDecalClass> >(AuxData, "DamageSpot");	// NAME 1 neutral [t 1]: the changed array, if any
 
 
 		arrays[0] = t;
@@ -1810,7 +1810,7 @@ void ClientObjectClass::Unknown_6FD310()
 		}
 	}
 	{
-		const DeltaArray<ProjectedDecalClass> *t = Find_Changed<DeltaArray<ProjectedDecalClass> >((AuxDataClass *)AuxData, "DamageLine");	// NAME 1 neutral [t 1]: the changed array, if any
+		const DeltaArray<ProjectedDecalClass> *t = Find_Changed<DeltaArray<ProjectedDecalClass> >(AuxData, "DamageLine");	// NAME 1 neutral [t 1]: the changed array, if any
 
 		arrays[1] = t;
 		if (t) {
@@ -1821,7 +1821,7 @@ void ClientObjectClass::Unknown_6FD310()
 
 	}
 	{
-		const DeltaArray<ProjectedDecalClass> *t = Find_Changed<DeltaArray<ProjectedDecalClass> >((AuxDataClass *)AuxData, "DamageBlotch");	// NAME 1 neutral [t 1]: the changed array, if any
+		const DeltaArray<ProjectedDecalClass> *t = Find_Changed<DeltaArray<ProjectedDecalClass> >(AuxData, "DamageBlotch");	// NAME 1 neutral [t 1]: the changed array, if any
 
 
 		arrays[2] = t;
@@ -1946,7 +1946,7 @@ void ClientObjectClass::Unknown_6FDBD0()
 		return;
 	}
 	{
-		const DeltaTemplate<int> *t = Find_Changed<DeltaTemplate<int> >((AuxDataClass *)AuxData, "EngineTrailType");	// NAME 1 neutral [t 1]: the changed EngineTrailType field
+		const DeltaTemplate<int> *t = Find_Changed<DeltaTemplate<int> >(AuxData, "EngineTrailType");	// NAME 1 neutral [t 1]: the changed EngineTrailType field
 		if (t) {
 			if (Type == 1 && ((SpaceClientClass *)Client->As_Space_Client())->ViewMode == 1) {
 				Unknown_6FD7A0(RenderObject);
@@ -1992,7 +1992,7 @@ void ClientObjectClass::Unknown_6FDBD0()
 		}
 	}
 
-	const DeltaTemplate<int> *t = Find_Valid<DeltaTemplate<int> >((AuxDataClass *)AuxData, "EngineThrustState");	// NAME 1 neutral [t 1]: the set EngineThrustState field
+	const DeltaTemplate<int> *t = Find_Valid<DeltaTemplate<int> >(AuxData, "EngineThrustState");	// NAME 1 neutral [t 1]: the set EngineThrustState field
 	if (!t) {
 		return;
 	}
@@ -2137,7 +2137,7 @@ void ClientObjectClass::Unknown_6FE1E0()
 	}
 	float hull = 0.0f;
 	if (Is_Organic()) {
-		const DeltaInterpolator *t = Find_Valid<DeltaInterpolator>((AuxDataClass *)AuxData, "ShieldPercent");	// NAME 1 neutral [t 1]: the found field
+		const DeltaInterpolator *t = Find_Valid<DeltaInterpolator>(AuxData, "ShieldPercent");	// NAME 1 neutral [t 1]: the found field
 
 		float shield;
 		if (t) shield = t->Get_Value(DurationClass((unsigned)Client->CurrentTime));
@@ -2145,9 +2145,9 @@ void ClientObjectClass::Unknown_6FE1E0()
 		hull = WWMath::Clamp(1.0f - shield, 0.0f, 1.0f);
 	} else {
 
-		const DeltaTemplate<float> *points = Find_Valid<DeltaTemplate<float> >((AuxDataClass *)AuxData, "HullPoints");	// NAME 2 builder [points 2]: the hit points field
+		const DeltaTemplate<float> *points = Find_Valid<DeltaTemplate<float> >(AuxData, "HullPoints");	// NAME 2 builder [points 2]: the hit points field
 
-		const DeltaTemplate<float> *max = Find_Valid<DeltaTemplate<float> >((AuxDataClass *)AuxData, "MaxHullPoints");	// NAME 2 builder [max 2]: the maximum hit points field
+		const DeltaTemplate<float> *max = Find_Valid<DeltaTemplate<float> >(AuxData, "MaxHullPoints");	// NAME 2 builder [max 2]: the maximum hit points field
 
 
 		if (points && max && max->Value != 0.0f) {
@@ -2156,7 +2156,7 @@ void ClientObjectClass::Unknown_6FE1E0()
 	}
 	float quadrant[4];
 	{
-		const DeltaArray<float> *t = Find_Valid<DeltaArray<float> >((AuxDataClass *)AuxData, "VisibleQuadrantDamagePercent");	// NAME 1 neutral [t 1]: the found field
+		const DeltaArray<float> *t = Find_Valid<DeltaArray<float> >(AuxData, "VisibleQuadrantDamagePercent");	// NAME 1 neutral [t 1]: the found field
 
 
 		if (t) {
@@ -2327,7 +2327,7 @@ void ClientObjectClass::Unknown_6FEF70(SubPartsPacket *packet)
 void ClientObjectClass::Get_Name(std::string &name)
 {
 	const DeltaString *t;	// NAME 1 neutral [t 1]: the set field
-	!Unknown_6F5A40() ? ((t = Find_Valid<DeltaString>((AuxDataClass *)AuxData, "Name")) || (t = Find_Valid<DeltaString>((AuxDataClass *)AuxData, "Owner"))) : ((t = Find_Valid<DeltaString>((AuxDataClass *)AuxData, "Owner")) || (t = Find_Valid<DeltaString>((AuxDataClass *)AuxData, "Name")));
+	!Unknown_6F5A40() ? ((t = Find_Valid<DeltaString>(AuxData, "Name")) || (t = Find_Valid<DeltaString>(AuxData, "Owner"))) : ((t = Find_Valid<DeltaString>(AuxData, "Owner")) || (t = Find_Valid<DeltaString>(AuxData, "Name")));
 
 
 
@@ -2352,7 +2352,7 @@ void ClientObjectClass::Get_Name(std::string &name)
 
 
 
-inline bool ClientObjectClass::Is_String_Field_Changed(const AuxDataName &name) { return(Find_Changed<DeltaString>((AuxDataClass *)AuxData, name) != NULL); }
+inline bool ClientObjectClass::Is_String_Field_Changed(const AuxDataName &name) { return(Find_Changed<DeltaString>(AuxData, name) != NULL); }
 // 0x6FFC80 (Owner's Cast out of line, the other three inline, as the client's: each test through the inline member above, one level over the changed find)
 bool ClientObjectClass::Unknown_6FFC80(std::string &text)
 {
@@ -2370,10 +2370,10 @@ bool ClientObjectClass::Unknown_6FFC80(std::string &text)
 bool ClientObjectClass::Unknown_700400()
 {
 	if (Is_String_Field_Changed("GuildName")
-		|| Find_Changed<DeltaTemplate<GuildRankType> >((AuxDataClass *)AuxData, "GuildRank")
+		|| Find_Changed<DeltaTemplate<GuildRankType> >(AuxData, "GuildRank")
 		|| Is_String_Field_Changed("GuildRankName")
-		|| Find_Changed<DeltaTemplate<Vector3> >((AuxDataClass *)AuxData, "SameGuildTagColor")
-		|| Find_Changed<DeltaTemplate<Vector3> >((AuxDataClass *)AuxData, "OtherGuildTagColor")) return(true);
+		|| Find_Changed<DeltaTemplate<Vector3> >(AuxData, "SameGuildTagColor")
+		|| Find_Changed<DeltaTemplate<Vector3> >(AuxData, "OtherGuildTagColor")) return(true);
 	return(false);
 }
 
@@ -2395,7 +2395,7 @@ bool ClientObjectClass::Unknown_700400()
 void ClientObjectClass::Unknown_6FF1D0()
 {
 	if (Type == 38 && RenderObject && RenderObject->Class_ID() == RSTRACK_CLASSID && AuxData) {
-		const DeltaTemplate<float> *t = Find_Changed<DeltaTemplate<float> >((AuxDataClass *)AuxData, "PercentFull");	// NAME 1 neutral [t 1]: the changed field
+		const DeltaTemplate<float> *t = Find_Changed<DeltaTemplate<float> >(AuxData, "PercentFull");	// NAME 1 neutral [t 1]: the changed field
 		if (t) {
 
 			float percent = t->Value;
@@ -2416,7 +2416,7 @@ void ClientObjectClass::Unknown_6FF1D0()
 void ClientObjectClass::Get_Combat_Level(std::string &text)
 {
 	int level = 0;
-	const DeltaTemplate<int> *t = Find_Valid<DeltaTemplate<int> >((AuxDataClass *)AuxData, "CombatLevel");	// NAME 1 neutral [t 1]: the found field
+	const DeltaTemplate<int> *t = Find_Valid<DeltaTemplate<int> >(AuxData, "CombatLevel");	// NAME 1 neutral [t 1]: the found field
 
 	if (t) level = t->Value;
 	char buf[64];
@@ -2610,7 +2610,7 @@ void ClientObjectClass::Unknown_7009A0(bool on, bool force)
 void ClientObjectClass::Get_Display_Name(std::string &text)
 {
 	const DeltaString *t;	// NAME 1 neutral [t 1]: the set field
-	!Unknown_6F5A40() ? ((t = Find_Valid<DeltaString>((AuxDataClass *)AuxData, "Name")) || (t = Find_Valid<DeltaString>((AuxDataClass *)AuxData, "Owner"))) : ((t = Find_Valid<DeltaString>((AuxDataClass *)AuxData, "Owner")) || (t = Find_Valid<DeltaString>((AuxDataClass *)AuxData, "Name")));
+	!Unknown_6F5A40() ? ((t = Find_Valid<DeltaString>(AuxData, "Name")) || (t = Find_Valid<DeltaString>(AuxData, "Owner"))) : ((t = Find_Valid<DeltaString>(AuxData, "Owner")) || (t = Find_Valid<DeltaString>(AuxData, "Name")));
 
 
 
@@ -2618,11 +2618,11 @@ void ClientObjectClass::Get_Display_Name(std::string &text)
 	if (Type == 0) {
 		text = std::string(name);
 	} else {
-		const char *title; t = Find_Valid<DeltaString>((AuxDataClass *)AuxData, "Title"); title = t ? t->String : "";	// NAME 2 builder [title 2]: the title text
+		const char *title; t = Find_Valid<DeltaString>(AuxData, "Title"); title = t ? t->String : "";	// NAME 2 builder [title 2]: the title text
 		if (*title) {
 			text = std::string(title) + " " + name;
 		} else {
-			const char *rank; t = Find_Valid<DeltaString>((AuxDataClass *)AuxData, "Rank"); rank = t ? t->String : "";	// NAME 2 builder [rank 2]: the rank text
+			const char *rank; t = Find_Valid<DeltaString>(AuxData, "Rank"); rank = t ? t->String : "";	// NAME 2 builder [rank 2]: the rank text
 			if (*rank) {
 				text = std::string(rank) + " " + name;
 			} else {

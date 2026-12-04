@@ -586,7 +586,7 @@ void ScannerInterface::Unknown_60E6A0(ClientObjectClass *object)
 		if (!target || !target->AuxData) return;
 		InterruptInfo->ProgressDisplay->Unknown_59E600();
 		{ ClientClass *client = Client; InterruptInfo->ProgressDisplay->Set_Start_Time(Scan_Clock(client)); }	// NAME 2 builder: the client
-		const DeltaTemplate<DurationClass> *time = Find_Valid<DeltaTemplate<DurationClass> >((AuxDataClass *)target->AuxData, "InterruptibleActivationTime");  // NAME 2 builder
+		const DeltaTemplate<DurationClass> *time = Find_Valid<DeltaTemplate<DurationClass> >(target->AuxData, "InterruptibleActivationTime");  // NAME 2 builder
 		if (time) {
 			InterruptInfo->ProgressDisplay->Set_Activation_Time(time->Get_Value());
 		}
@@ -610,7 +610,7 @@ void ScannerInterface::Unknown_60E6A0(ClientObjectClass *object)
 
 
 		G_ASSERT(robj);
-		const DeltaString *name = Find_Valid<DeltaString>((AuxDataClass *)object->AuxData, "InterruptibleAbilityName");  // NAME 2 builder: the set InterruptibleAbilityName field
+		const DeltaString *name = Find_Valid<DeltaString>(object->AuxData, "InterruptibleAbilityName");  // NAME 2 builder: the set InterruptibleAbilityName field
 		if (name) {
 			InterruptInfo->AbilityName = name->Get();
 		} else {
@@ -753,7 +753,7 @@ void ScannerInterface::Unknown_60F1A0(bool arg)
 	ClientObjectClass *object = Object;
 	if (!object || !object->AuxData) return;
 	bool expired = false;
-	const DeltaTemplate<InterruptStateType> *state = Find_Valid<DeltaTemplate<InterruptStateType> >((AuxDataClass *)object->AuxData, "InterruptState");  // NAME 2 builder
+	const DeltaTemplate<InterruptStateType> *state = Find_Valid<DeltaTemplate<InterruptStateType> >(object->AuxData, "InterruptState");  // NAME 2 builder
 	if (state) {
 		switch (state->Value) {
 			case 0:
@@ -815,7 +815,7 @@ void ScannerInterface::Unknown_60F1A0(bool arg)
 			expired = true;
 		}
 		if (InterruptInfo->ProgressDisplay) {
-			const DeltaTemplate<float> *progress = Find_Valid<DeltaTemplate<float> >((AuxDataClass *)object->AuxData, "InterruptProgress");  // NAME 2 builder
+			const DeltaTemplate<float> *progress = Find_Valid<DeltaTemplate<float> >(object->AuxData, "InterruptProgress");  // NAME 2 builder
 			InterruptInfo->ProgressDisplay->Unknown40 = progress ? progress->Value : 0.0f;
 			InterruptInfo->Update();
 
@@ -825,7 +825,7 @@ void ScannerInterface::Unknown_60F1A0(bool arg)
 		}
 	}
 
-	const DeltaString *faction = Find_Valid<DeltaString>((AuxDataClass *)object->AuxData, "FactionIdentifier");	// NAME 2 builder
+	const DeltaString *faction = Find_Valid<DeltaString>(object->AuxData, "FactionIdentifier");	// NAME 2 builder
 	if (faction) {
 
 
@@ -867,8 +867,8 @@ void ScannerInterface::Unknown_60F1A0(bool arg)
 	}
 
 	const DeltaTemplate<int> *tech = (!arg && !expired) ?  // NAME 2 builder
-		Find_Changed<DeltaTemplate<int> >((AuxDataClass *)object->AuxData, "TechLevel") :
-		Find_Valid<DeltaTemplate<int> >((AuxDataClass *)object->AuxData, "TechLevel");
+		Find_Changed<DeltaTemplate<int> >(object->AuxData, "TechLevel") :
+		Find_Valid<DeltaTemplate<int> >(object->AuxData, "TechLevel");
 
 
 	if (tech && tech->Value) {

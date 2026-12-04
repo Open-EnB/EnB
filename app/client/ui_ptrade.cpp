@@ -409,7 +409,7 @@ void PlayerTradeInterface::Unknown_5E3340()
 	Unknown_5E3210("CRED1_TRADE00", true, Unknown0E0.Amount_As_Text(false).c_str());
 	if (Client->Find_Object(Client->TradePartnerID)) {
 		money = MoneyType();
-		AuxDataClass *other = (AuxDataClass *)Client->Find_Object(Client->TradePartnerID)->AuxData;	// NAME 2 builder: holds (AuxDataClass *)Client->Find_Object(Client->TradePartnerID)->AuxData
+		AuxDataClass *other = Client->Find_Object(Client->TradePartnerID)->AuxData;	// NAME 2 builder: holds (AuxDataClass *)Client->Find_Object(Client->TradePartnerID)->AuxData
 		t = Find_Valid<DeltaMoney>(other, "TradeMoney");
 		if (t) money.Set(t->Get_Value());
 		Unknown_5E3210("CRED2_TRADE00", true, money.Amount_As_Text(false).c_str());
@@ -438,11 +438,11 @@ void PlayerTradeInterface::Unknown_5E37F0()
 	ClientClass *sclient = Client->As_Space_Client();
 	ClientObjectClass *avatar = sclient->Get_Avatar();
 	if (avatar && avatar->AuxData) {
-		if (((AuxDataClass *)avatar->AuxData)->Get_Lookup()->Is_Changed("Inventory.PlayerTrade") || ((AuxDataClass *)avatar->AuxData)->Get_Lookup()->Is_Changed("TradeMoney")) {
+		if (avatar->AuxData->Get_Lookup()->Is_Changed("Inventory.PlayerTrade") || avatar->AuxData->Get_Lookup()->Is_Changed("TradeMoney")) {
 			int id = Client->TradePartnerID; sclient->Send_Packet(&ActionPacketClass(sclient->AvatarID, 0x17, id, 0));	// NAME 2 builder: the client's TradePartnerID
 			Unknown_5E3340();
 		} else if (Client->Find_Object(Client->TradePartnerID)) {
-			AuxDataClass *other = (AuxDataClass *)Client->Find_Object(Client->TradePartnerID)->AuxData;	// NAME 2 builder: as Unknown_5E3340
+			AuxDataClass *other = Client->Find_Object(Client->TradePartnerID)->AuxData;	// NAME 2 builder: as Unknown_5E3340
 			if (Find_Changed<DeltaMoney>(other, "TradeMoney")) {
 				Unknown_5E3340();
 			}

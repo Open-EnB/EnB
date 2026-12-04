@@ -270,7 +270,7 @@ void UIMountClass::Build_Mount_Points()
 
 	FAIL_IF(!cobj) return;
 
-	AuxDataClass *auxdata = (AuxDataClass *)cobj->AuxData;	// NAME 2 builder
+	AuxDataClass *auxdata = cobj->AuxData;	// NAME 2 builder
 	FAIL_IF(!auxdata) return;
 	const DeltaString *model_name = Find_Valid<DeltaString>(auxdata, "Inventory.EquipMountModel");	// NAME 2 builder
 

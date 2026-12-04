@@ -265,7 +265,7 @@ void TargetReticleClass::Update(const Vector3 &pos, float size)
 		FAIL_IF(!gdata) return;
 
 		float shield = -1.0f;
-		AuxDataClass *aux = (AuxDataClass *)ClientObject->AuxData;	// NAME 2 builder
+		AuxDataClass *aux = ClientObject->AuxData;	// NAME 2 builder
 		if (aux != NULL) {
 
 

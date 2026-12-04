@@ -154,7 +154,7 @@ void ShipStatsDisplayClass::Unknown_6A34E0(bool on)
 	ClientObjectClass *ship = Client->Get_Ship();
 	FAIL_IF(!ship) return;
 	if (UnknownC8) on = true;
-	AuxDataClass *aux = (AuxDataClass *)ship->AuxData;	// NAME 2 builder
+	AuxDataClass *aux = ship->AuxData;	// NAME 2 builder
 	{
 		const DeltaTemplate<float> *hull = Find_Valid<DeltaTemplate<float> >(aux, "HullPoints");	// NAME 2 builder
 		const DeltaTemplate<float> *max_hull = Find_Valid<DeltaTemplate<float> >(aux, "MaxHullPoints");	// NAME 2 builder

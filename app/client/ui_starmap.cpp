@@ -749,7 +749,7 @@ bool StarmapInterface::Unknown_7C91A0()
 		if (id != DestinationID) {
 			ClientObjectClass *object = Client->Find_Object(id);	// NAME 2 builder: holds Client->Find_Object(id)
 			if (object) {
-				const DeltaString *name = Find_Valid<DeltaString>((AuxDataClass *)object->AuxData, "Name");	// NAME 2 builder
+				const DeltaString *name = Find_Valid<DeltaString>(object->AuxData, "Name");	// NAME 2 builder
 				std::string text("Dest: ");
 				text += name ? name->Get() : "?";
 				DestinationFont->Change_Text(text.c_str(), 0);

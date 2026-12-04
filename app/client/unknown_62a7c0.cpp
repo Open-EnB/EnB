@@ -54,7 +54,7 @@ void ShieldGadgetClass::Unknown_00()
 {
 	ClientObjectClass *object = Object;	// NAME 3 agree qwen+sonnet; was co
 	if (object != NULL) {
-		AuxDataClass *aux = (AuxDataClass *)object->AuxData;	// NAME 2 builder
+		AuxDataClass *aux = object->AuxData;	// NAME 2 builder
 		if (aux != NULL) {
 			DurationClass now(object->Client->CurrentTime);  // NAME 2 builder
 			const DeltaInterpolator *percent = Find_Valid<DeltaInterpolator>(aux, "ShieldPercent");	// NAME 3 agree qwen+sonnet

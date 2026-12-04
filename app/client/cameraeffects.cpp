@@ -94,7 +94,7 @@ void CameraEffectsClass::Unknown_34()
 	}
 	SpaceClientClass *client = Client->As_Space_Client();	// NAME 2 builder: the space client (As_Space_Client)
 	if (client && client->Get_Ship()) {
-		AuxDataClass *aux = (AuxDataClass *)client->Get_Ship()->AuxData;	// NAME 2 builder
+		AuxDataClass *aux = client->Get_Ship()->AuxData;	// NAME 2 builder
 		if (aux) {
 			const DeltaTemplate<float> *field = Find_Changed<DeltaTemplate<float> >(aux, "Shake.ForceX");	// NAME 2 builder: the Shake.Force* / Shake.Damage field (auxdata.h's finds, the name a literal)
 			if (field) {
@@ -295,7 +295,7 @@ UnknownAFFE84Class::UnknownAFFE84Class(CameraEffectsClass *owner, float damage) 
 	if (self == NULL) {
 		return;
 	}
-	AuxDataClass *aux = (AuxDataClass *)self->Get_Ship()->AuxData;	// NAME 2 builder
+	AuxDataClass *aux = self->Get_Ship()->AuxData;	// NAME 2 builder
 	if (aux == NULL) {
 		return;
 	}

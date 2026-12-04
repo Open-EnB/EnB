@@ -102,7 +102,7 @@ void HullDamageDisplayClass::Update()
 	frame++;
 	if (Object) {
 		// (the root is read before the name is built, as the client: +0x88 first, then the AuxDataName call)
-		AuxDataClass *aux = (AuxDataClass *)Object->AuxData;	// NAME 2 builder
+		AuxDataClass *aux = Object->AuxData;	// NAME 2 builder
 		const DeltaArray<float> *damage = Find_Valid<DeltaArray<float> >(aux, "VisibleQuadrantDamagePercent");	// NAME 2 builder: the quadrants' damage
 		if (damage) {
 			for (int i = 0; i < 4; i++) {

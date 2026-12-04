@@ -884,7 +884,7 @@ void MFDInterface::Set_SP_Cur(UIMFDValueStruct &value)
 }
 void MFDInterface::Set_SP_Percent(UIMFDValueStruct &value, bool as_float)
 {
-	AuxDataClass *aux = (AuxDataClass *)value.Target->AuxData;	// NAME 2 builder
+	AuxDataClass *aux = value.Target->AuxData;	// NAME 2 builder
 	if (aux != NULL) {
 
 		const DeltaInterpolator *percent = Find_Valid<DeltaInterpolator>(aux, "ShieldPercent");	// NAME 2 builder: the ShieldPercent field
@@ -904,7 +904,7 @@ void MFDInterface::Set_SP_Percent(UIMFDValueStruct &value, bool as_float)
 
 void MFDInterface::Set_SP_Max(UIMFDValueStruct &value)
 {
-	AuxDataClass *aux = (AuxDataClass *)value.Target->AuxData;	// NAME 2 builder
+	AuxDataClass *aux = value.Target->AuxData;	// NAME 2 builder
 	if (aux != NULL) {
 		const DeltaTemplate<float> *max = Find_Valid<DeltaTemplate<float> >(aux, "MaxShieldPower");	// NAME 2 [max 2]: what it holds
 		if (max != NULL) {

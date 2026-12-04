@@ -255,7 +255,7 @@ void UIManuClass::Activate()
 		Unknown5BB320Class::Activate();
 		ClientObjectClass *target = Client->As_Space_Client()->Unknown_74BF80();
 		if (target) {
-			TargetAuxData = (AuxDataClass *)target->AuxData;
+			TargetAuxData = target->AuxData;
 		}
 		Unknown_5B4B10();
 		Unknown_5B3E00();

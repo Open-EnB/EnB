@@ -1387,7 +1387,7 @@ void GroupInterface::Unknown_596E20(const char *text, bool leader)
 		ClientObjectClass *avatar = Client->Get_Avatar();	// NAME 2 builder: holds Client->Get_Avatar()
 		FAIL_IF(!avatar) return;
 
-		const DeltaString *d_name = Find_Valid<DeltaString>((AuxDataClass *)avatar->AuxData, "Owner");	// NAME 2 builder: the set Owner field
+		const DeltaString *d_name = Find_Valid<DeltaString>(avatar->AuxData, "Owner");	// NAME 2 builder: the set Owner field
 		FAIL_IF(!d_name) return;
 		const char *name = d_name->String;
 		const char *space = strchr(name, ' ');

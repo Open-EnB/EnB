@@ -196,7 +196,7 @@ void UIAnalyzeClass::Activate()
 		Unknown_544D80();
 		ClientObjectClass *target = Client->As_Space_Client()->Unknown_74BF80();
 		if (target) {
-			TargetAuxData = (AuxDataClass *)target->AuxData;
+			TargetAuxData = target->AuxData;
 		}
 		Buttons[2]->Enable(false);
 		Buttons[3]->Enable(false);

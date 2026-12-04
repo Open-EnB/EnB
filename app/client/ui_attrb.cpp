@@ -381,7 +381,7 @@ void AttributesPanelClass::Update_Rank(bool all)
 	ClientObjectClass *avatar = Client->Get_Avatar();
 	G_ASSERT(avatar);
 	if (avatar && avatar->AuxData) {
-		const DeltaString *rank = all ? Find_Valid<DeltaString>((AuxDataClass *)avatar->AuxData, "Rank") : Find_Changed<DeltaString>((AuxDataClass *)avatar->AuxData, "Rank");	// NAME 2 builder: the avatar's Rank field (set, or changed)
+		const DeltaString *rank = all ? Find_Valid<DeltaString>(avatar->AuxData, "Rank") : Find_Changed<DeltaString>(avatar->AuxData, "Rank");	// NAME 2 builder: the avatar's Rank field (set, or changed)
 		if (rank) {
 			RankFont->Change_Text(rank->Get(), 0);
 			return;

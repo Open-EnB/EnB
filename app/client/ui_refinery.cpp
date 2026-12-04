@@ -175,7 +175,7 @@ void UIRefineryClass::Activate()
 		Unknown_5EDCC0();
 		ClientObjectClass *target = Client->As_Space_Client()->Unknown_74BF80();
 		if (target) {
-			TargetAuxData = (AuxDataClass *)target->AuxData;
+			TargetAuxData = target->AuxData;
 		}
 		Request_Refresh();
 		Update_Buttons();

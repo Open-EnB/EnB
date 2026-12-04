@@ -136,12 +136,12 @@ void Get_Lock_States(SpaceClientClass *sclient, bool *lock_speed, bool *lock_ori
 	if (avatar && avatar->AuxData) {
 		{
 
-			const DeltaTemplate<bool> *t = Find_Valid<DeltaTemplate<bool> >((AuxDataClass *)avatar->AuxData, "LockSpeed");  // NAME 1 neutral: the field the aux lookup found (named by its type)
+			const DeltaTemplate<bool> *t = Find_Valid<DeltaTemplate<bool> >(avatar->AuxData, "LockSpeed");  // NAME 1 neutral: the field the aux lookup found (named by its type)
 			if (t) *lock_speed = t->Get_Value(); ((DeltaContainer *)avatar->AuxData)->Children.size();	// device (D302): dead-read x1, holds 0x57D6C0 (it lacks one inline call: with none its first Cast inlines)
 		}
 		{
 
-			const DeltaTemplate<bool> *t = Find_Valid<DeltaTemplate<bool> >((AuxDataClass *)avatar->AuxData, "LockOrient");  // NAME 1 neutral: the field the aux lookup found (named by its type)
+			const DeltaTemplate<bool> *t = Find_Valid<DeltaTemplate<bool> >(avatar->AuxData, "LockOrient");  // NAME 1 neutral: the field the aux lookup found (named by its type)
 			if (t) *lock_orient = t->Get_Value();
 		}
 	}
@@ -1278,7 +1278,7 @@ inline bool Unknown_Cpit_Engine(CockpitInterface *cpit) { SpaceClientClass *scli
 // (the house form: auxdata.h's set / changed finds with the name a temporary and the fields' values through Get_Value(); the WarpAvailable / PrivateWarpState picks are if / else statements, the client builds one name for both arms)
 void CockpitInterface::Update_Avatar_State(ClientObjectClass *avatar)
 {
-	AuxDataClass *aux = (AuxDataClass *)avatar->AuxData;	// NAME 2 builder
+	AuxDataClass *aux = avatar->AuxData;	// NAME 2 builder
 	{
 		const DeltaTemplate<float> *max_speed = Find_Changed<DeltaTemplate<float> >(aux, "MaxSpeed");	// one layer: 0x585090 numbers T<float> before T<int> (Cast<float> instantiated a layer above int's)  // NAME 2 builder
 		const DeltaTemplate<bool> *lock_speed = Find_Changed<DeltaTemplate<bool> >(aux, "LockSpeed");  // NAME 2 builder
@@ -1740,7 +1740,7 @@ void CockpitInterface::Update_Throttle_Buttons()
 	ClientObjectClass *avatar = sclient->Get_Avatar();	// NAME 3 agree qwen+sonnet
 	if (!avatar) return;
 	if (!avatar->AuxData) return;
-	const DeltaTemplate<bool> *t = Find_Changed<DeltaTemplate<bool> >((AuxDataClass *)avatar->AuxData, "IsAutoFollowing");	// NAME 1 neutral [t 1]: the IsAutoFollowing field, a filler
+	const DeltaTemplate<bool> *t = Find_Changed<DeltaTemplate<bool> >(avatar->AuxData, "IsAutoFollowing");	// NAME 1 neutral [t 1]: the IsAutoFollowing field, a filler
 	if (t) {
 		ThrottleButton->Unknown_671740(false, 0);
 		ReverseButton->Unknown_671740(false, 0);
@@ -1922,7 +1922,7 @@ bool CockpitInterface::Unknown_584000(bool report)
 	if (!avatar) return(false);
 	if (!avatar->AuxData) return(false);
 
-	const DeltaTemplate<float> *t = Find_Valid<DeltaTemplate<float> >((AuxDataClass *)avatar->AuxData, "MaxSpeed");  // NAME 1 neutral: the field the aux lookup found (named by its type)
+	const DeltaTemplate<float> *t = Find_Valid<DeltaTemplate<float> >(avatar->AuxData, "MaxSpeed");  // NAME 1 neutral: the field the aux lookup found (named by its type)
 	bool ok = (t && t->Get_Value() != 0.0f);	// NAME 2 builder: the engine has a non-zero MaxSpeed
 	if (!ok) {
 		if (report) sclient->Unknown_74D990(17, "Engine unavailable. Please wait.", 0);

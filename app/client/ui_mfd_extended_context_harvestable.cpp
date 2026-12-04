@@ -71,7 +71,7 @@ RefCountPtr<UIMFDExtendedContextClass> Unknown_5BF790(ClientObjectClass *self, C
 
 	FAIL_IF(0 == co->AuxData)
 		return(NULL);
-	const DeltaItemArrayClass<DeltaItemContainer> *harvestable_aux_data = Find<DeltaItemArrayClass<DeltaItemContainer> >((AuxDataClass *)co->AuxData, HarvestableName);  // NAME 2 builder
+	const DeltaItemArrayClass<DeltaItemContainer> *harvestable_aux_data = Find<DeltaItemArrayClass<DeltaItemContainer> >(co->AuxData, HarvestableName);  // NAME 2 builder
 
 
 
@@ -92,7 +92,7 @@ UIMFDExtendedContextHarvestableClass::UIMFDExtendedContextHarvestableClass(Clien
 	Peek(co->Get_Client(), "HarvestableResources", false),
 	UnknownB4(false)
 {
-	Peek.Attach((AuxDataClass *)co->AuxData);
+	Peek.Attach(co->AuxData);
 	Create_Fonts();
 	Unknown_Clear(Slots);
 	unsigned int count = Peek.SlotCount;

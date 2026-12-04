@@ -73,7 +73,7 @@ void UIMountHullClass::Unknown_60()
 {
 	ClientObjectClass *ship = Client->Get_Ship();	// NAME 2 builder: holds Client->Get_Ship()
 	if (ship) {
-		AuxDataClass *auxdata = (AuxDataClass *)ship->AuxData;	// NAME 2 builder
+		AuxDataClass *auxdata = ship->AuxData;	// NAME 2 builder
 		if (auxdata->Get_Lookup()->Is_Changed("Inventory.Hull")) {
 			bool shown = Shown;
 			Deactivate();
