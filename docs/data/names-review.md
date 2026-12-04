@@ -10,7 +10,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 5 | the client names it (a string, RTTI, an assert, `__FILE__`, the thunk order) | 1818 | 661 |
 | 4 | unused | 0 | 0 |
 | 3 | two models agree, and the name follows the conventions | 6313 | 0 |
-| 2 | one namer's description of what it is or does | 6965 | 3222 |
+| 2 | one namer's description of what it is or does | 6966 | 3222 |
 | 1 | does not describe: a placeholder, a filler name (untagged declarations score 1 too: declcensus.py) | 18653 | 5184 |
 
 ## For review (score 3 and below)
@@ -19269,6 +19269,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `own` | `app/client/co.cpp:2470` | builder: the player's own guild name |
 | 2 | `guild` | `app/client/co.cpp:2513` | builder: the ship's guild name |
 | 2 | `own_guild` | `app/client/co.cpp:2514` | builder: the player's own guild name |
+| 2 | `name` | `app/client/co.cpp:2617` | builder: the picked Name / Owner text |
 | 2 | `title` | `app/client/co.cpp:2621` | builder: the title text |
 | 2 | `title` | `app/client/co.cpp:2621` | builder: parameter of title |
 | 2 | `rank` | `app/client/co.cpp:2625` | builder: the rank text |
