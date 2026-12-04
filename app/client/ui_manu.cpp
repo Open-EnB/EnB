@@ -1249,12 +1249,12 @@ void UIManuClass::Update_Category_Icon(int level)
 	}
 }
 
-// The finds through Unknown_Find_Valid (two inline layers, above): out of line as the client's (0x5B4680) // device (D302): inline-layer x2, holds 0x5B4680
+// The set finds (auxdata.h's), out of line as the client's; the picks and the three icons through UIManuClass's inline Set_Selection and Update_Category_Icons, as ui_analyze's sister screen 0x545E40 (0x5B4680)
 void UIManuClass::Unknown_5B4680()
 {
-	UIManuCurrentCategoryClass *current = Unknown_Find_Valid<UIManuCurrentCategoryClass>(TargetAuxData, "CurrentItemCategory");
+	UIManuCurrentCategoryClass *current = Unknown_Find_Set_Field<UIManuCurrentCategoryClass>(TargetAuxData, "CurrentItemCategory");
 	if (current) {
-		UIManuCategoriesClass *categories = Unknown_Find_Valid<UIManuCategoriesClass>(TargetAuxData, "PrimaryCategories");
+		UIManuCategoriesClass *categories = Unknown_Find_Set_Field<UIManuCategoriesClass>(TargetAuxData, "PrimaryCategories");
 		if (categories) {
 			UIManuNodeClass *tree = (UIManuNodeClass *)categories;
 			for (unsigned int a = 0; a < tree->Unknown084.size(); a++) {
@@ -1263,12 +1263,12 @@ void UIManuClass::Unknown_5B4680()
 					UIManuLevel2Class *level2 = level1->Unknown1A8[b];
 					for (unsigned int c = 0; c < level2->Unknown230.size(); c++) {
 						if (current->Get_Value() == level2->Unknown230[c]->Unknown1A8) {
-							Unknown0B80[0] = a;
-							Unknown0B80[1] = b;
-							Unknown0B80[2] = c;
-							Update_Category_Icon(0);
-							Update_Category_Icon(1);
-							Update_Category_Icon(2);
+							Set_Selection(a, b, c);
+							Update_Category_Icons();
+
+
+
+
 							return;
 						}
 					}

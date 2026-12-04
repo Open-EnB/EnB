@@ -109,7 +109,7 @@ public:
 	void Unknown_5B5320();								// 0x5B5320: the target's texts (lines 1517-1646)
 	void Unknown_5B4680();								// 0x5B4680: the picks set to the item's 'CurrentItemCategory'
 	void Unknown_5B4850();								// 0x5B4850: MANUFACTURE_ACTION 126 of 0 sent, the go button dimmed (0x5B1AF0 inlined twice)
-
+	void Set_Selection(int level1, int level2, int level3) { Unknown0B80[0] = level1; Unknown0B80[1] = level2; Unknown0B80[2] = level3; }	// (inline in 0x5B4680) the pick on each of the three levels  // NAME 2 builder [level1 2, level2 2, level3 2]: what it sets
 	UIManuListClass *Unknown_Find_Valid_List(const char *field);	// (inline) the formula list named field, when its +0x70 is set  // NAME 1: neutral (D10)
 	UIManuListClass *Get_Current_List();				// (inline in 0x5B1ED0 / 0x5B3850) the previous attempts, else the known formulas  // NAME 3 agree qwen+sonnet; was Unknown_Get_List: neutral (D10)
 	void Unknown_5B39B0(int item_id);	// NAME 3 agree qwen+sonnet [item_id]
@@ -125,7 +125,7 @@ public:
 	void Unknown_5B6A80(bool on, int source);			// 0x5B6A80: every tech level filter set (G_ASSERT l.1808)  // NAME 3 agree qwen+sonnet [source, on 1 neutral]: the assert's / neutral
 	void Update_Filter_Buttons();								// 0x5B6CA0: the rows enabled at level 3 when nothing is pending	// NAME 3 agree qwen+sonnet; was Unknown_5B6CA0
 	void Unknown_5B6D30();								// 0x5B6D30: the filter request warning (FAIL_IFs '!Client' l.1834, '!Client->As_Space_Client()' l.1835)
-
+	void Update_Category_Icons() { Update_Category_Icon(0); Update_Category_Icon(1); Update_Category_Icon(2); }	// (inline in 0x5B4680) the three columns' icons  // NAME 2 builder: what it does
 	StarbaseViewClass *StarbaseView;							// +0x0AC (the constructor's view)	// NAME 3 agree qwen+sonnet; was Unknown0AC
 	GadgetSlider *ListSlider;						// +0x0B0 (the list's slider: its +0xD4 the first row)	// NAME 3 agree qwen+sonnet; was Unknown0B0
 	RefCountPtr<UIInvRobjStripClass> Unknown0B4;				// +0x0B4 'TSM01A.E%02d' (slots +0x58 / +0x5C / +0x7C passed on)
