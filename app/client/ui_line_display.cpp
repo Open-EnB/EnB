@@ -309,11 +309,11 @@ void LineDisplayInterface::Remove_Control_Keys(ControlKeysManager *manager)
 
 
 
-static inline void Push_Line(std::vector<LineDisplayLineStruct *> &lines, LineDisplayLineStruct *const &line) { lines.size(); lines.push_back(line); }  // NAME 2: what it does; the dead size() read spends the inline budget the client spends (workflow.md §3.3, the find-if-set wrapper's reads)
 
 
 
-// 0x5A69B0: the trim's push_back goes through Push_Line, so insert(P, x) 0x5A8DD0 is called out of line as in the client
+
+// 0x5A69B0: the chat test reads the client through Get_Client() (the inline accessor's budget keeps insert(P, x) 0x5A8DD0 out of line, as the client)
 void LineDisplayInterface::Unknown_60()
 {
 	Update_Mission_Messages();
@@ -334,7 +334,7 @@ void LineDisplayInterface::Unknown_60()
 							delete History[0];
 							History.erase(History.begin());
 						}
-						Push_Line(History, Current);
+						History.push_back(Current);
 						Queue.erase(Queue.begin());
 					}
 					Clear();
@@ -407,7 +407,7 @@ void LineDisplayInterface::Unknown_60()
 	if (Style == "Simple" || Style == "MessageLine") {
 		SpaceClientClass *sclient;	// NAME 2 builder: the client as its SpaceClientClass
 		ChatPanelInterface *panel; ChatWindowInterface *object;	// NAME 2 builder [panel 2 builder, object 1 neutral]: the client's chat panel and its chat window (what the texts are moved by)
-		if (Client && (sclient = Client->As_Space_Client()) != 0 && (panel = sclient->ChatPanel.Peek()) != 0 && (object = panel->ChatInt.Peek()) != 0) {
+		if (Client && (sclient = Get_Client()->As_Space_Client()) != 0 && (panel = sclient->ChatPanel.Peek()) != 0 && (object = panel->ChatInt.Peek()) != 0) {
 			Vector3 offset(0.0f, object->Viewport.Rect.Bottom, 0.0f);	// NAME 2 builder: what Set_Position takes
 			text->Set_Position(offset);
 		}
