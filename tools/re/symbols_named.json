@@ -20975,8 +20975,8 @@
  },
  {
   "address": "0x76C760",
-  "symbol": "?Unknown_18@ScriptedMovieTaskClass@@UAEPAV1@XZ",
-  "evidence": "retyped by AP4B (run 2026-11-30, audit item #4 follow-up): same address, the parameter / return types the callers and overrides show",
+  "symbol": "?As_Scripted_Movie_Task@ScriptedMovieTaskClass@@UAEPAV1@XZ",
+  "evidence": "retyped by AP4B (run 2026-11-30, audit item #4 follow-up): same address, the parameter / return types the callers and overrides show; renamed As_Scripted_Movie_Task with run 2026-12-04 1e3b51905 / bb3bf29a7 (the row kept the old name, so symbols.py --apply-named put it back)",
   "replaces": "?Unknown_18@ScriptedMovieTaskClass@@UAEHXZ"
  },
  {
