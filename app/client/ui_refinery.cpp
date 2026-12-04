@@ -231,7 +231,7 @@ void UIRefineryClass::Deactivate()
 // (ui_manu.cpp's aux data classes, as this file reads them: each per-class global is its aux data type's)
 
 // (the set-field find: auxdata.h's Unknown_Find_Set_Field; BD1, was this file's copy Unknown_Find_Valid)
-template<class C> inline C *Unknown_Manu_Raw_Field(DeltaContainer *const &root, const char *name) { AuxDataName n(name); DeltaContainer *r = root; return(Unknown_Find_Field<C>(r, n)); }	// device (D302): inline-helper, holds 0x5ECEF0 0x5B7130 (Unknown_Find_Field over a temporary or a named AuxDataName, or auxdata.h's set finds by name or by string, do not stand for it, D10; 0x5EDCC0 takes auxdata.h's Unknown_Find_Set_Field_By_String, C28)  // NAME 1 neutral [root 2, name 2, n 1, r 1]: as ui_manu.cpp's; root the aux data root, name the field's name; n / r the name's and the root's copies (the budget shape)
+
 
 
 // @0x5EC6D0
@@ -438,10 +438,10 @@ void UIRefineryClass::Update_Buttons()
 	RefCountPtr<FontSys> go;
 	go = Create_Peek(TheFontManager->Get_Style(Unknown_B85C48[1], InterfaceMesh->Peek_Mesh_Object()));
 	RefCountPtr<FontSys> stack = Create_Peek(TheFontManager->Get_Style(Unknown_B85C48[2], InterfaceMesh->Peek_Mesh_Object()));
-	DeltaTemplate<UnknownB01394Enum> *validity_field = Unknown_Manu_Raw_Field<DeltaTemplate<UnknownB01394Enum> >(TargetAuxData, "Validity");	// NAME 2 builder; was v
-	DeltaTemplate<UnknownB01394Enum> *validity = (validity_field && validity_field->Is_Valid()) ? validity_field : NULL;	// NAME 2 builder [validity 2]
-	UIManuTechLevelFilterClass *iterations_field = Unknown_Manu_Raw_Field<UIManuTechLevelFilterClass>(TargetAuxData, "AdditionalIterations");	// NAME 2 builder; was n
-	UIManuTechLevelFilterClass *iterations = (iterations_field && iterations_field->Is_Valid()) ? iterations_field : NULL;	// NAME 2 builder [iterations 2]
+	DeltaTemplate<UnknownB01394Enum> *validity = Unknown_Find_Set_Field<DeltaTemplate<UnknownB01394Enum> >(TargetAuxData, "Validity");	// NAME 2 builder
+
+	UIManuTechLevelFilterClass *iterations = Unknown_Find_Set_Field<UIManuTechLevelFilterClass>(TargetAuxData, "AdditionalIterations");	// NAME 2 builder
+
 	bool can_go;
 	bool can_stack;
 	can_go = validity && validity->Value == 13;
@@ -529,8 +529,8 @@ void UIRefineryClass::Unknown_5ED470()
 {
 	int pick = SelectedRow;
 	if (pick >= 0) {
-		AuxDataName name("KnownFormula");
-		UIManuListClass *list = Unknown_Find_Set_Field<UIManuListClass>(TargetAuxData, name);	// NAME 2 builder: the target's KnownFormula list, when set
+
+		UIManuListClass *list = Unknown_Find_Set_Field<UIManuListClass>(TargetAuxData, "KnownFormula");	// NAME 2 builder: the target's KnownFormula list, when set
 		if (list) {
 			Send_Item_ID(((FormulaEntryClass *)list->Children[pick])->Unknown1A8);
 		}

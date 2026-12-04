@@ -489,8 +489,8 @@ void UIManuClass::Unknown_60()
 	} else if (Unknown0BA4 != 0) {
 		bool done = false;
 		if (Unknown0BA4 == 1) {
-			AuxDataName name("ManufactureComponents");
-			UIManuComponentsClass *components = Unknown_Find_Changed_Field_By_Name<UIManuComponentsClass>((DeltaContainer *)TargetAuxData, name);	// NAME 2 builder
+
+			UIManuComponentsClass *components = Unknown_Find_Changed_Field_By_Name<UIManuComponentsClass>(TargetAuxData, "ManufactureComponents");	// NAME 2 builder
 			if (components) {
 				Unknown0BA4 = 0;
 				done = true;
@@ -507,8 +507,8 @@ void UIManuClass::Unknown_60()
 			}
 		}
 		if (Unknown0BA4 == 2) {
-			DeltaTemplate<UnknownB01394Enum> *validity;	// the name's scope ends before 0x5B3640: the client's frame 0x3C (its inlined 0x5B3580 name shares this block slot)  // NAME 2 builder
-			{ AuxDataName name("Validity"); validity = Unknown_Find_Set_Field<DeltaTemplate<UnknownB01394Enum> >((DeltaContainer *)TargetAuxData, name); }	// NAME 2 builder
+			DeltaTemplate<UnknownB01394Enum> *validity = Unknown_Find_Set_Field<DeltaTemplate<UnknownB01394Enum> >(TargetAuxData, "Validity");	// NAME 2 builder
+
 			if (Is_Validity_Attempt(validity->Value)) {
 				Unknown0BA4 = 0;
 				Unknown_5B1AF0(4, true, Unknown_B81880[1]);
@@ -673,8 +673,8 @@ void UIManuClass::Unknown_5B1C20(int level)
 		for (int i = 0; i < 10; i++) {
 			RowNameTexts[i]->Unknown4E4 = true;
 		}
-		AuxDataName name("KnownFormula");
-		UIManuListClass *list = Unknown_Find_Set_Field<UIManuListClass>((DeltaContainer *)TargetAuxData, name);	// NAME 2 builder
+
+		UIManuListClass *list = Unknown_Find_Set_Field<UIManuListClass>(TargetAuxData, "KnownFormula");	// NAME 2 builder
 
 
 
@@ -886,13 +886,13 @@ void UIManuClass::Clear_List()
 	Update_Scroll_Position();
 }
 
-// The find out of line as the client (0x5467F0) through two inline layers; the B98 test a switch (sub / dec); the dead size reads (D302 devices) send 0x5B2950 and the inlined checks' sizes out of line (five: one at case 0's end, four at case 1's; with Is_Valid / Is_Changed in the test none after Clear_List, KD: no other count or place of the 20 swept is exact)
+// The set find out of line as the client (0x5467F0); the B98 test a switch (sub / dec); the dead size reads (D302 devices) send 0x5B2950 and the inlined checks' sizes out of line (five: one at case 0's end, four at case 1's; with Is_Valid / Is_Changed in the test none after Clear_List, KD: no other count or place of the 20 swept is exact)
 void UIManuClass::Unknown_5B2BD0(bool force)
 {
 	if (!Unknown0BAD && CurrentLevel != 3) {
-		UIManuCategoriesClass *categories = Unknown_Manu_Raw_Field<UIManuCategoriesClass>(TargetAuxData, "PrimaryCategories");	// NAME 2 builder: the 'PrimaryCategories' field
+		UIManuCategoriesClass *categories = Unknown_Find_Set_Field<UIManuCategoriesClass>(TargetAuxData, "PrimaryCategories");	// NAME 2 builder: the 'PrimaryCategories' field, when set
 		unsigned int i;
-		if (categories && categories->Is_Valid() && (force || categories->Is_Changed())) {
+		if (categories && (force || categories->Is_Changed())) {
 			UIManuNodeClass *tree = (UIManuNodeClass *)categories;
 			Clear_List();
 			unsigned int count;
@@ -943,8 +943,8 @@ void UIManuClass::Unknown_5B2FE0()
 		int a = Unknown0B80[0];
 		int b = Unknown0B80[1];
 		int c = Unknown0B80[2];
-		AuxDataName name("PrimaryCategories");
-		UIManuCategoriesClass *categories = Unknown_Find_Set_List<UIManuCategoriesClass>((DeltaContainer *)TargetAuxData, name);
+
+		UIManuCategoriesClass *categories = Unknown_Find_Set_Field<UIManuCategoriesClass>(TargetAuxData, "PrimaryCategories");
 		if (categories) {
 			int id = ((UIManuNodeClass *)categories)->Unknown084[a]->Unknown1A8[b]->Unknown230[c]->Unknown1A8;
 			int player = Client->As_Space_Client()->PlayerID; ((ClientClass *)Client)->Send_Packet(&ManufactureSetItemCategoryPacketClass(player, id));
@@ -1112,12 +1112,12 @@ bool UIManuClass::Unknown_5B3D70(UIManuNodeClass *tree, int a, int b, int c)
 	return(true);
 }
 
-// NOT EXACT: inline budget (the find out of line as the client's, 0x5467F0, through two inline layers; the first two passes are 0x5B3B90 / 0x5B3CA0 inlined, calling 0x5B3CA0 / 0x5B3D70 as the client; left: the third pass's inlined 0x5B3D70, whose vector size the client calls out of line) (0x5B3E00)
+// NOT EXACT: inline budget (the find out of line as the client's, 0x5467F0; the first two passes are 0x5B3B90 / 0x5B3CA0 inlined, calling 0x5B3CA0 / 0x5B3D70 as the client; left: the third pass's inlined 0x5B3D70, whose vector size the client calls out of line) (0x5B3E00)
 void UIManuClass::Unknown_5B3E00()
 {
 
-	UIManuCategoriesClass *categories = Unknown_Manu_Raw_Field<UIManuCategoriesClass>(TargetAuxData, "PrimaryCategories");	// NAME 2 builder: the 'PrimaryCategories' field
-	if (!categories || !categories->Is_Valid()) {
+	UIManuCategoriesClass *categories = Unknown_Find_Set_Field<UIManuCategoriesClass>(TargetAuxData, "PrimaryCategories");	// NAME 2 builder: the 'PrimaryCategories' field, when set
+	if (!categories) {
 		return;
 	}
 	UIManuNodeClass *tree = (UIManuNodeClass *)categories;
@@ -1561,8 +1561,8 @@ static std::string Get_Validity_Message(int validity)	// NAME 3 agree qwen+sonne
 
 // @0x5B5320
 void UIManuClass::Unknown_5B5320()
-{		DeltaTemplate<UnknownB01394Enum> *validity = Unknown_Manu_Raw_Field<DeltaTemplate<UnknownB01394Enum> >(TargetAuxData, "Validity");	// NAME 2 builder: the 'Validity' field
-	if (validity && validity->Is_Changed()) {
+{	DeltaTemplate<UnknownB01394Enum> *validity = Unknown_Find_Changed_Field_By_Name<DeltaTemplate<UnknownB01394Enum> >(TargetAuxData, "Validity");	// NAME 2 builder: the 'Validity' field, when changed
+	if (validity) {
 		int value = validity->Value; std::string reason = Get_Validity_Message(value);
 		if (reason.length() && !Unknown0BB4) {
 			ClientClass *client = Client; std::string item = Get_Manufacture_Target_Name((DeltaContainer *)TargetAuxData, client);	// NAME 2 builder [client, item]
@@ -1571,19 +1571,19 @@ void UIManuClass::Unknown_5B5320()
 		}
 	}
 
-	MoneyType cost;		DeltaTemplate<MoneyType> *negotiated = Unknown_Manu_Raw_Field<DeltaTemplate<MoneyType> >(TargetAuxData, "NegotiatedCost");	// NAME 2 builder [negotiated 2]
-	if (negotiated && negotiated->Is_Changed()) {
+	MoneyType cost;	DeltaTemplate<MoneyType> *negotiated = Unknown_Find_Changed_Field_By_Name<DeltaTemplate<MoneyType> >(TargetAuxData, "NegotiatedCost");	// NAME 2 builder [negotiated 2]
+	if (negotiated) {
 		cost = negotiated->Value;
 		Unknown_5B1AF0(1, true, cost.Amount_As_Text(false).c_str());
 	}
-		DeltaTemplate<float> *minimum_field = Unknown_Manu_Raw_Field<DeltaTemplate<float> >(TargetAuxData, "MinimumQuality");	// NAME 2 builder; was min_f
-	DeltaTemplate<float> *min = (minimum_field && minimum_field->Is_Changed()) ? minimum_field : NULL;	// NAME 2 builder [min 2]
+	DeltaTemplate<float> *min = Unknown_Find_Changed_Field_By_Name<DeltaTemplate<float> >(TargetAuxData, "MinimumQuality");	// NAME 2 builder [min 2]
 
-		DeltaTemplate<float> *maximum_field = Unknown_Manu_Raw_Field<DeltaTemplate<float> >(TargetAuxData, "MaximumQuality");	// NAME 2 builder; was max_f
-	DeltaTemplate<float> *max = (maximum_field && maximum_field->Is_Changed()) ? maximum_field : NULL;	// NAME 2 builder [max 2]
 
-		DeltaTemplate<float> *expected_field = Unknown_Manu_Raw_Field<DeltaTemplate<float> >(TargetAuxData, "ExpectedQuality");	// NAME 2 builder; was expected_f
-	DeltaTemplate<float> *expected = (expected_field && expected_field->Is_Changed()) ? expected_field : NULL;	// NAME 2 builder [expected 2]
+	DeltaTemplate<float> *max = Unknown_Find_Changed_Field_By_Name<DeltaTemplate<float> >(TargetAuxData, "MaximumQuality");	// NAME 2 builder [max 2]
+
+
+	DeltaTemplate<float> *expected = Unknown_Find_Changed_Field_By_Name<DeltaTemplate<float> >(TargetAuxData, "ExpectedQuality");	// NAME 2 builder [expected 2]
+
 
 
 
@@ -1648,8 +1648,8 @@ void UIManuClass::Unknown_5B5320()
 		}
 		Unknown_5B1AF0(3, true, text);
 	}
-		UIManuTechLevelFilterClass *filter = Unknown_Manu_Raw_Field<UIManuTechLevelFilterClass>(TargetAuxData, "TechLevelFilterBitfield");	// NAME 2 builder: the 'TechLevelFilterBitfield' field
-	if (filter && filter->Is_Changed()) {
+	UIManuTechLevelFilterClass *filter = Unknown_Find_Changed_Field_By_Name<UIManuTechLevelFilterClass>(TargetAuxData, "TechLevelFilterBitfield");	// NAME 2 builder: the 'TechLevelFilterBitfield' field, when changed
+	if (filter) {
 		int bits = filter->Value; for (int i = 1; i < 10; i++) {
 			Set_Tech_Level_Filter(i, (bits & (1 << (i - 1))) != 0, 1);
 		}

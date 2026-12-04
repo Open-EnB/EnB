@@ -432,21 +432,20 @@ void PlayerTradeInterface::Enable_Buttons(bool on)
 	}
 }
 
-// Whether the object's field changed (above 1: LookupClass's test, or the money field's own). Client-evidenced layers: 0x5E37F0 builds each AuxDataName as a named local (lea) only when the test before it in the ||/&& chain fails, after the object's Find_Object; written out (a temporary per test, the finds of auxdata.h) 0x5E37F0 is lost (D20)
-static inline bool Is_Field_Changed(ClientObjectClass *object, const char *field) { AuxDataName name(field); return(((DeltaContainer *)object->AuxData)->Get_Lookup()->Is_Changed(name)); }	// NAME 3 agree qwen+sonnet; was Unknown_Changed: neutral (D10)
-static inline bool Is_Money_Changed(ClientObjectClass *object, const char *field) { DeltaContainer *aux = (DeltaContainer *)object->AuxData; AuxDataName name(field); DeltaTemplate<MoneyType> *t = Unknown_Find_Field<DeltaTemplate<MoneyType> >(aux, name); return(t && t->Is_Changed()); }	// NAME 3 agree qwen+sonnet [aux 2, object 2, field 2, name 2, t 1]; was Unknown_Changed_Money: neutral (D10)
-
-// 0x5E37F0
+// 0x5E37F0: the avatar's trade fields changed (its lookup's test), else the partner's TradeMoney (the client reads the partner's root before it builds the name)
 void PlayerTradeInterface::Unknown_5E37F0()
 {
 	ClientClass *sclient = Client->As_Space_Client();
 	ClientObjectClass *avatar = sclient->Get_Avatar();
 	if (avatar && avatar->AuxData) {
-		if (Is_Field_Changed(avatar, "Inventory.PlayerTrade") || Is_Field_Changed(avatar, "TradeMoney")) {
+		if (((DeltaContainer *)avatar->AuxData)->Get_Lookup()->Is_Changed("Inventory.PlayerTrade") || ((DeltaContainer *)avatar->AuxData)->Get_Lookup()->Is_Changed("TradeMoney")) {
 			int id = Client->TradePartnerID; sclient->Send_Packet(&ActionPacketClass(sclient->AvatarID, 0x17, id, 0));	// NAME 2 builder: the client's TradePartnerID
 			Unknown_5E3340();
-		} else if (Client->Find_Object(Client->TradePartnerID) && Is_Money_Changed(Client->Find_Object(Client->TradePartnerID), "TradeMoney")) {
-			Unknown_5E3340();
+		} else if (Client->Find_Object(Client->TradePartnerID)) {
+			DeltaContainer *other = (DeltaContainer *)Client->Find_Object(Client->TradePartnerID)->AuxData;	// NAME 2 builder: as Unknown_5E3340
+			if (Unknown_Find_Changed_Field_By_Name<DeltaTemplate<MoneyType> >(other, "TradeMoney")) {
+				Unknown_5E3340();
+			}
 		}
 	}
 }
