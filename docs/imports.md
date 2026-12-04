@@ -1799,7 +1799,7 @@ Base copy: reconstructed. Headers: 724 from reconstructed.
 | shared/lookup_table.cpp | reconstructed | 91 | 0 | - | - | - |  |
 | main/main.cpp | reconstructed | 15 | 0 | - | - | - |  |
 | main/main_client.cpp | reconstructed | 0 | 0 | - | - | - |  |
-| client/mainview.cpp | reconstructed | 129 | 0 | - | - | - |  |
+| client/mainview.cpp | reconstructed | 132 | 0 | - | - | - |  |
 | client/manufacturing_category_ui_util.cpp | reconstructed | 13 | 0 | - | - | - |  |
 | common/manufacturing_defs.cpp | reconstructed | 32 | 0 | - | - | - |  |
 | client/map_pip.cpp | reconstructed | 23 | 0 | - | - | - |  |
