@@ -34,7 +34,6 @@ public:
 	void Update_Credits(bool all);						// 0x547C20 ('Credits: %s')  // NAME 3 agree qwen+sonnet [all 3 agree]; was Unknown_547C20: neutral
 	void Update_Rank(bool all);						// 0x547E40 (the rank; G_ASSERT 'avatar' line 382)  // NAME 3 agree qwen+sonnet [all 3 agree]; was Unknown_547E40: neutral
 	void Update_XP_Debt(bool all);						// 0x547FD0 ('XP Debt: %d')  // NAME 3 agree qwen+sonnet [all 3 agree]; was Unknown_547FD0: neutral
-	DeltaTemplate<MoneyType> *Find_Money(DeltaContainer *aux); DeltaTemplate<int> *Find_XP_Debt(DeltaContainer *aux);	// (inline, ui_attrb.cpp: the set Money / XPDebt field, 0x547C20 / 0x547FD0's valid branches)  // NAME 2 builder [Find_Money 2 builder, aux 2 builder, Find_XP_Debt 2 builder, aux 2 builder]: what they return
 	RefCountPtr<RenderObjClass> TabMesh;				// +0x84 (the tab's mesh: the constructor's)	// NAME 3 agree qwen+sonnet; was Unknown84
 	RefCountPtr<RenderObjClass> InterfaceMesh;			// +0x88 ('TSI12A')  // NAME 3 agree qwen+sonnet: as pdaint.h's
 	ExperienceBarsClass *Experience;						// +0x8C (0x58C450, 0x28 bytes)  // NAME 3 agree qwen+sonnet: as pdaint.h's

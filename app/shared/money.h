@@ -32,7 +32,7 @@ public:
 
 	// money.cpp 0x4F00C0: the amount in decimal; with commas, a ',' between every three digits ("29,597,354")
 	std::string Amount_As_Text(bool commas) const;  // NAME 2 [Amount_As_Text]: what it does (the length of the placeholder it replaces: the symbol pads)
-
+	void Set(const MoneyType &that) { Amount = that.Amount; }	// NAME 2 builder [that 1]: copies another MoneyType's amount
 
 	unsigned int Units_Affordable(float price_per_unit) const;	// NAME 3 agree qwen+sonnet; was Divide: describes what it does
 	unsigned int Units_Affordable(const MoneyType &price_per_unit) const;	// NAME 3 agree qwen+sonnet [price_per_unit 2]; was Divide: describes what it does

@@ -394,7 +394,7 @@ void PlayerTradeInterface::Unknown_5E3210(const char *name, bool visible, const 
 	font->Set_Hidden(!visible);
 }
 
-// The money lookups: auxdata.h's set find; 0x5E3340's TradeMoney site still by string (on the set find ours inlines it where the client calls 0x5466A0 out of line, res 56: one inline call is missing between that find and the CRED2 text, not yet found)
+// The money lookups: auxdata.h's set find with the literal at both of 0x5E3340's sites; the found value goes into the local through MoneyType::Set (money.h: the inline call the client's count shows after each find, N1 2026-12-03; with the plain assignment ours inlines the TradeMoney find where the client calls 0x5466A0 out of line, res 56)
 
 
 
@@ -404,14 +404,14 @@ void PlayerTradeInterface::Unknown_5E3340()
 	MoneyType money;	// NAME 2 builder
 	DeltaContainer *aux = (DeltaContainer *)Client->As_Space_Client()->AuxData;
 	DeltaTemplate<MoneyType> *t = Unknown_Find_Set_Field<DeltaTemplate<MoneyType> >(aux, "Money");	// NAME 1 neutral
-	if (t) money = t->Get_Value();
+	if (t) money.Set(t->Get_Value());
 	Unknown_5E3210("CREDITS_TRADE00", true, money.Amount_As_Text(false).c_str());
 	Unknown_5E3210("CRED1_TRADE00", true, Unknown0E0.Amount_As_Text(false).c_str());
 	if (Client->Find_Object(Client->TradePartnerID)) {
 		money = MoneyType();
 		DeltaContainer *other = (DeltaContainer *)Client->Find_Object(Client->TradePartnerID)->AuxData;	// NAME 2 builder: holds (DeltaContainer *)Client->Find_Object(Client->TradePartnerID)->AuxData
-		t = Unknown_Find_Set_Field_By_String<DeltaTemplate<MoneyType> >(other, "TradeMoney");
-		if (t) money = t->Get_Value();
+		t = Unknown_Find_Set_Field<DeltaTemplate<MoneyType> >(other, "TradeMoney");
+		if (t) money.Set(t->Get_Value());
 		Unknown_5E3210("CRED2_TRADE00", true, money.Amount_As_Text(false).c_str());
 	}
 }
