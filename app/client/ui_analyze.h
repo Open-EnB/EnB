@@ -39,9 +39,9 @@ public:
 	void Unknown_545610();								// 0x545610 ('Validity', 'Mode')
 	void Start_Analysis();								// 0x5458B0: the analysis started (key 5)	// NAME 3 agree qwen+sonnet; was Unknown_5458B0
 	void Unknown_544C50(int index, bool show, const char *text);	// 0x544C50 (FAIL_IF '!font', l.483): a text set and shown (as ui_manu.cpp's 0x5B1AF0)  // NAME 1 [index, show, text]: neutral
-	void Unknown_545D30();								// 0x545D30: MANUFACTURE_ACTION 126 of 0 sent, the category columns hidden
+	void Unknown_545D30();								// 0x545D30: MANUFACTURE_ACTION 126 of 0 sent, the category columns hidden  // NAME 1 neutral: button 6's ('ICON_INV') action and Deactivate's first step; what action 0 asks of the server is not shown (tryname: Cancel_Analysis, Stop_Analysis, Reset miss)
 	void Unknown_545E40();								// 0x545E40: the category icons set to the item's 'CurrentItemCategory'
-	void Unknown_546000();								// 0x546000: the category columns and their icons hidden
+	void Hide_Categories();								// 0x546000: the category columns and their icons hidden  // NAME 2 builder; was Unknown_546000 (tryname: Hide_Categories, Hide_Category_Buttons, Clear_Categories miss)
 	void Show_Failure_Message();								// 0x546090: the item's 'FailureMessage' shown	// NAME 3 agree qwen+sonnet; was Unknown_546090
 	void Update_Category_Icons(int a, int b, int c) { Unknown_5461C0(0, a, -1, -1); Unknown_5461C0(1, a, b, -1); Unknown_5461C0(2, a, b, c); }	// (inline: 0x545E40's one call after its last find; ui_manu.h's Update_Category_Icons, its sister screen's, is the same kind, C15)	// NAME 2 builder [a 2, b 2, c 2]: the three columns' icons for the pick (as ui_manu.cpp's Update_Category_Icon per level)
 	void Disable_Go() { Buttons[5]->Enable(false); Unknown_544C50(1, true, ""); }	// (inline: 0x545610's early exit and Start_Analysis's tail, the same two statements; with it 0x545610 needs no dead read, F4 p7)	// NAME 2 builder: the go button off and its text cleared

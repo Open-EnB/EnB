@@ -571,7 +571,7 @@ void UIAnalyzeClass::Unknown_545610()
 {
 	Buttons[6]->Enable(true);
 	Buttons[1]->Enable(true);
-	Unknown_546000();
+	Hide_Categories();
 
 
 
@@ -635,7 +635,7 @@ void UIAnalyzeClass::Start_Analysis()
 		}
 	}
 	Client->Send_Packet(&ManufactureActionPacketClass(Client->As_Space_Client()->Get_Unknown1138(), 2));
-	Unknown_546000();
+	Hide_Categories();
 	Disable_Go();
 
 }
@@ -645,7 +645,7 @@ void UIAnalyzeClass::Unknown_545D30()
 {
 	int player = Client->As_Space_Client()->Get_Unknown1138();	// NAME 2 builder: the player's id for the packet (through client.h's accessor, as the file's other packets; with the direct read Deactivate's inline copy of this function expands 0x546000 too, F4 p6)
 	Client->Send_Packet(&ManufactureActionPacketClass(player, 0));
-	Unknown_546000();
+	Hide_Categories();
 
 
 
@@ -681,7 +681,7 @@ void UIAnalyzeClass::Unknown_545E40()
 
 
 // @0x546000
-void UIAnalyzeClass::Unknown_546000()
+void UIAnalyzeClass::Hide_Categories()
 {
 	Buttons[2]->Unknown_8C(true);
 	Buttons[3]->Unknown_8C(true);
