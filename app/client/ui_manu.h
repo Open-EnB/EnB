@@ -110,9 +110,9 @@ public:
 	void Unknown_5B4680();								// 0x5B4680: the picks set to the item's 'CurrentItemCategory'
 	void Unknown_5B4850();								// 0x5B4850: MANUFACTURE_ACTION 126 of 0 sent, the go button dimmed (0x5B1AF0 inlined twice)
 	void Set_Selection(int level1, int level2, int level3) { Unknown0B80[0] = level1; Unknown0B80[1] = level2; Unknown0B80[2] = level3; }	// (inline in 0x5B4680) the pick on each of the three levels  // NAME 2 builder [level1 2, level2 2, level3 2]: what it sets
-	UIManuListClass *Get_Previous_Attempts();	// (inline) the target's 'PreviousAttempts' list, when set  // NAME 2 builder
-	UIManuListClass *Get_Known_Formulas();	// (inline) the target's 'KnownFormula' list, when set  // NAME 2 builder
-	UIManuListClass *Get_Current_List();				// (inline in 0x5B1ED0 / 0x5B3850) the previous attempts, else the known formulas  // NAME 3 agree qwen+sonnet; was Unknown_Get_List: neutral (D10)
+	DeltaContainer *Get_Target_Aux_Data() { return(TargetAuxData); }	// (inline in 0x5B3850) the aux data the lists are found in; measured, not attested: one inline call between the two finds of 0x5B3850 (after the first, or in the second's arguments) sends the first find's Cast out of line as the client's 0x5B7260 (none: both inline); at the other finds of the file it costs pairs (0x5B5320, 0x5B4B10), so only there  // device (D302): inline-helper, holds 0x5B3850, 0x5B1ED0  // NAME 2 builder
+	void Clear_All_Picks() { for (int i = 0; i < 4; i++) { Unknown0B80[i] = -1; } }	// (inline in 0x5B2820, 0x5B3640) no pick on the three levels nor in the list; in 0x5B3640 it is the one inline call between the two 'PreviousAttempts' finds that the client's code needs (the loop written out there: the first Cast inline)  // NAME 2 builder [i 1]
+	void Update_Buttons_And_Go_Button() { Update_Buttons(); Unknown_5B4850(); }	// (inline in 0x5B3640) the two calls that end 0x5B3640 (and 0x5B1C20, written out there); measured, not attested: exactly one inline call after 0x5B3640's second find sends that find's Cast out of line as the client's (none: inline; two: the whole find called)  // device (D302): inline-helper, holds 0x5B3640  // NAME 2 builder
 	void Unknown_5B39B0(int item_id);	// NAME 3 agree qwen+sonnet [item_id]
 	void Unknown_5B3E00();								// 0x5B3E00 ('PrimaryCategories')
 	void Unknown_5B4B10();								// 0x5B4B10: the cost and quality texts (lines 1473-1495)					// 0x5B39B0: MANUFACTURE_ITEM_ID 123 sent  // NAME 2 [item_id]: the packet's ItemID

@@ -475,7 +475,7 @@ void UIManuClass::Unknown_54()
 	Initialize();
 }
 
-// NOT EXACT: inline budget (0x5B3640's two dead finds are called out of line in its inlined copy here; without them only registers differ) (0x5B1230)
+// NOT EXACT: inline budget (in its inlined 0x5B3640 the client calls the first 'PreviousAttempts' set find 0x5B6DB0 out of line, ours that find's 0x5B70C0 with the set test inline; two register pairs before it) (0x5B1230)
 void UIManuClass::Unknown_60()
 {
 	Unknown_5B5320();
@@ -542,7 +542,7 @@ slider:
 	}
 }
 
-// NOT EXACT: inline budget (in the inlined 0x5B1ED0 the client calls both finds out of line, 0x5B70C0) (0x5B16C0)
+// NOT EXACT: inline budget (in its inlined 0x5B3640 the client calls the first 'PreviousAttempts' set find 0x5B6DB0 and the second site's 0x5B3580 out of line, ours inlines one level more at each; the inlined 0x5B1ED0 before it is the client's) (0x5B16C0)
 bool UIManuClass::Process_Input(int key)
 {
 	if (Unknown0BA8 != 0.0f) {
@@ -674,7 +674,7 @@ void UIManuClass::Unknown_5B1C20(int level)
 			RowNameTexts[i]->Unknown4E4 = true;
 		}
 
-		UIManuListClass *list = Get_Known_Formulas();	// NAME 2 builder
+		UIManuListClass *list = Unknown_Find_Set_Field<UIManuListClass>(TargetAuxData, "KnownFormula");	// NAME 2 builder: the target's 'KnownFormula' list, when set
 
 
 
@@ -690,16 +690,16 @@ void UIManuClass::Unknown_5B1C20(int level)
 }
 
 
-template<class C> inline C *Unknown_Find_Set_List(DeltaContainer *root, const AuxDataName &name) { C *t = Unknown_Find_Field<C>(root, name); return((t && t->Is_Valid()) ? t : NULL); }	// NAME 1 neutral [root 2, name 2, t 1]: neutral (D10)  device (D302): inline-layer, holds 0x5B1ED0, 0x5B3850, 0x5B3640: a conditional-expression copy of auxdata.h's set find (0x5B6DB0 is that template's UIManuListClass copy, its line-155 assert: AH); every list site of the file goes through it; auxdata.h's if form here, or a no-argument list getter over it, with or without an entry accessor after it, loses 0x5B3640, 0x5B1ED0, 0x5B3850 (B4d l1-l6, B4e e1-e2)
-inline UIManuListClass *UIManuClass::Get_Previous_Attempts() { return(Unknown_Find_Set_List<UIManuListClass>(TargetAuxData, "PreviousAttempts")); }	// one inline level over Get_Current_List's 'KnownFormula' find, so 0x5B3850 calls only its Cast out of line (0x5B7260), as the client; was the device Unknown_Find_Valid_List(field) (B4d, identical code)
-inline UIManuListClass *UIManuClass::Get_Known_Formulas() { return(Unknown_Find_Set_List<UIManuListClass>(TargetAuxData, "KnownFormula")); }
-inline UIManuListClass *UIManuClass::Get_Current_List()
-{
-	if (Unknown0BAD) {
-		return(Get_Previous_Attempts());
-	} else {
-		return(Unknown_Find_Set_List<UIManuListClass>(TargetAuxData, "KnownFormula")); }
-}
+
+
+
+
+
+
+
+
+
+
 
 // 0x5B1ED0
 void UIManuClass::Unknown_5B1ED0(int row)
@@ -819,9 +819,9 @@ void UIManuClass::Unknown_5B2820()
 	Update_Filter_Buttons();
 
 
-	for (int j = 0; j < 4; j++) {
-		Unknown0B80[j] = -1;
-	}
+	Clear_All_Picks();
+
+
 	ListSlider->Set_Range(0, 10.0f, true);
 	Update_Scroll_Position();
 }
@@ -994,7 +994,7 @@ void UIManuClass::Unknown_5B3260(UIManuListClass *list)
 void UIManuClass::Update_Previous_Attempts(bool force)
 {
 	if (Unknown0BAD) {
-		UIManuListClass *list = Unknown_Find_Set_List<UIManuListClass>(TargetAuxData, "PreviousAttempts");	// NAME 2 builder: the 'PreviousAttempts' list, when set
+		UIManuListClass *list = Unknown_Find_Set_Field<UIManuListClass>(TargetAuxData, "PreviousAttempts");	// NAME 2 builder: the 'PreviousAttempts' list, when set
 
 		if (list && (force || list->Is_Changed())) {
 			Unknown_5B3260(list);
@@ -1002,28 +1002,28 @@ void UIManuClass::Update_Previous_Attempts(bool force)
 	}
 }
 
-// 0x5B3640 both finds are 0x5B3580(true) inlined (the first's Unknown0BAD test folds after the store); one dead find at the end (root NULL: no code, a D302 device; two before 0x5B3580 read Is_Changed, KD: 0 or 2 not exact) sends both Casts out of line as the client's 0x5B7260
+// 0x5B3640 the first 'PreviousAttempts' find written out (no force nor Unknown0BAD test in the client's code either way), the second 0x5B3580(true) inlined; both Casts out of line as the client's 0x5B7260 with one inline call between the finds (Clear_All_Picks, 0x5B2820's loop) and one after the second (Update_Buttons_And_Go_Button, a marked device): F3 b3-b6, no other count is exact. In its copies in 0x5B1230 / 0x5B16C0 the client cuts one level more (the set find 0x5B6DB0 called)
 void UIManuClass::Show_Previous_Attempts(bool all)
 {
 	if (!Unknown0BAD) {
 		PendingItemId = -1;
 	}
 	Unknown0BAD = true;
-	Update_Previous_Attempts(true);
-
-
-
+	UIManuListClass *list = Unknown_Find_Set_Field<UIManuListClass>(TargetAuxData, "PreviousAttempts");	// NAME 2 builder: the 'PreviousAttempts' list, when set
+	if (list) {
+		Unknown_5B3260(list);
+	}
 	Update_Filter_Buttons();
 	if (all) {
-		for (int i = 0; i < 4; i++) {
-			Unknown0B80[i] = -1;
-		}
+		Clear_All_Picks();
+
+
 	} else {
 		Unknown0B80[3] = -1;
 	}
 	Update_Previous_Attempts(true);
-	Update_Buttons();
-	Unknown_5B4850(); Unknown_Find_Field<UIManuListClass>(NULL, *(AuxDataName *)this);	// device (D302): dead find, holds 0x5B3640 (nested / != NULL tests in the inlined 0x5B3580 do not replace it, D1)
+	Update_Buttons_And_Go_Button();
+
 }
 
 // 0x5B3850
@@ -1031,9 +1031,9 @@ void UIManuClass::Unknown_5B3850()
 {
 	int pick = Unknown0B80[3];
 	if (pick >= 0) {
-		UIManuListClass *list = Get_Current_List();
+		UIManuListClass *list; if (Unknown0BAD) { list = Unknown_Find_Set_Field<UIManuListClass>(Get_Target_Aux_Data(), "PreviousAttempts"); } else { list = Unknown_Find_Set_Field<UIManuListClass>(Get_Target_Aux_Data(), "KnownFormula"); }	// NAME 2 builder: the list shown, when set
 		if (list) {
-			Unknown_5B39B0(((FormulaEntryClass *)list->Children[pick])->Unknown1A8);
+			Unknown_5B39B0(((KnownFormulaData *)list->Children[pick])->ItemID.Get_Value());
 		}
 	}
 }
