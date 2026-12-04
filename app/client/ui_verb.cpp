@@ -161,9 +161,9 @@ bool VerbInterface::Process_Input(int event)
 				SoundLibrary::Play_2D_Sound("SR_scifielectronic40.wav", 2);
 				break;
 			case VERB_LAND:
-				client->Send_Packet(&ActionPacketClass(client->Get_Avatar_ID(), 0x1D, Get_Target()->Get_Game_ID(), 0));
+				client->Send_Packet(&ActionPacketClass(client->Get_Avatar_ID(), 0x1D, Get_Object()->Get_Game_ID(), 0));
 				client->CameraManager->Unknown_79B2B0(8);
-				client->LandTargetID = Get_Target()->Get_Game_ID();
+				client->LandTargetID = Get_Object()->Get_Game_ID();
 				SoundLibrary::Play_2D_Sound("Landing_Init", 2);
 				client->Get_Ship()->Unknown_6FC950(true);
 				client->Get_Ship()->Stop_Warp_Effects();
@@ -173,7 +173,7 @@ bool VerbInterface::Process_Input(int event)
 				SoundLibrary::Play_2D_Sound("SR_scifielectronic40.wav", 2);
 				break;
 			case VERB_GROUP:
-				client->Send_Packet(&ActionPacketClass(client->Get_Avatar_ID(), 10, Get_Target()->Get_Game_ID(), 0));
+				client->Send_Packet(&ActionPacketClass(client->Get_Avatar_ID(), 10, Get_Object()->Get_Game_ID(), 0));
 				SoundLibrary::Play_2D_Sound("SR_scifielectronic40.wav", 2);
 				break;
 			case VERB_MESSAGE:
@@ -181,11 +181,11 @@ bool VerbInterface::Process_Input(int event)
 				SoundLibrary::Play_2D_Sound("message_1.wav", 2);
 				break;
 			case VERB_TRADE:
-				if (client->Get_Avatar_ID() == Get_Target()->Get_Game_ID()) {
+				if (client->Get_Avatar_ID() == Get_Object()->Get_Game_ID()) {
 					client->Unknown_74D990(0x11, "Cannot trade with yourself.", 0);
 					SoundLibrary::Play_2D_Sound("SR_scifielectronic40.wav", 2);
 				} else if (!client->Is_In_Space() && client->MainView != NULL && client->MainView->Unknown1E4 != NULL && !client->MainView->Unknown1E4->Is_Active()) {
-					client->Send_Packet(&ActionPacketClass(client->Get_Avatar_ID(), 0x14, Get_Target()->Get_Game_ID(), 0));
+					client->Send_Packet(&ActionPacketClass(client->Get_Avatar_ID(), 0x14, Get_Object()->Get_Game_ID(), 0));
 					SoundLibrary::Play_2D_Sound("SR_scifielectronic40.wav", 2);
 				}
 				break;
@@ -194,31 +194,31 @@ bool VerbInterface::Process_Input(int event)
 				SoundLibrary::Play_2D_Sound("SR_scifielectronic40.wav", 2);
 				break;
 			case VERB_DOCK:
-				client->Send_Packet(&ActionPacketClass(client->Get_Avatar_ID(), 0x1C, Get_Target()->Get_Game_ID(), 0));
+				client->Send_Packet(&ActionPacketClass(client->Get_Avatar_ID(), 0x1C, Get_Object()->Get_Game_ID(), 0));
 				client->Get_Ship()->Stop_Warp_Effects();
 				break;
 			case VERB_PROSPECT:
-				client->Send_Packet(&ActionPacketClass(client->Get_Avatar_ID(), 0x11, Get_Target()->Get_Game_ID(), 0));
+				client->Send_Packet(&ActionPacketClass(client->Get_Avatar_ID(), 0x11, Get_Object()->Get_Game_ID(), 0));
 				SoundLibrary::Play_2D_Sound("SR_scifielectronic40.wav", 2);
 				break;
 			case VERB_GATE:
 				{
 					bool on = !client->CameraManager->Is_State_Allowed(3);
-					client->Send_Packet(&ActionPacketClass(client->Get_Avatar_ID(), 0x12, Get_Target()->Get_Game_ID(), on));
+					client->Send_Packet(&ActionPacketClass(client->Get_Avatar_ID(), 0x12, Get_Object()->Get_Game_ID(), on));
 				}
 				SoundLibrary::Play_2D_Sound("SR_scifielectronic40.wav", 2);
 				client->Get_Ship()->Stop_Warp_Effects();
 				break;
 			case VERB_REGISTER:
-				client->Send_Packet(&ActionPacketClass(client->Get_Avatar_ID(), 0x19, Get_Target()->Get_Game_ID(), 0));
+				client->Send_Packet(&ActionPacketClass(client->Get_Avatar_ID(), 0x19, Get_Object()->Get_Game_ID(), 0));
 				SoundLibrary::Play_2D_Sound("SR_scifielectronic40.wav", 2);
 				break;
 			case VERB_JUMPSTART:
-				client->Send_Packet(&ActionPacketClass(client->Get_Avatar_ID(), 0x1A, Get_Target()->Get_Game_ID(), 0));
+				client->Send_Packet(&ActionPacketClass(client->Get_Avatar_ID(), 0x1A, Get_Object()->Get_Game_ID(), 0));
 				SoundLibrary::Play_2D_Sound("SR_scifielectronic40.wav", 2);
 				break;
 			case VERB_FOLLOW:
-				if (Get_Target() != NULL && Get_Target()->Get_Game_ID() == client->Get_Avatar_ID()) {
+				if (Get_Object() != NULL && Get_Object()->Get_Game_ID() == client->Get_Avatar_ID()) {
 					client->Unknown_74D990(0x11, "Cannot autofollow self.", 0);
 				} else {
 					client->Send_Packet(&MovementPacketClass(client->Get_Avatar_ID(), 0xC));

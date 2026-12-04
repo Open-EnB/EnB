@@ -260,16 +260,16 @@ void KernelClass::Remove_Running(KernelTaskClass *)
 // 0x4436C0: WinMain's loop.
 int KernelClass::Run()
 {
-	while (Process_Messages() && Run_One_Cycle() && Is_Running()) {
+	while (Process_Messages_And_Input() && Run_One_Cycle() && Is_Running()) {
 	}
 	return 0;
 }
 
 // 0x443710: the window messages (WM_QUIT sets Quit), then one input event: the kernel's keys
 // first; the event goes on unless a task has the focus and Handle_Key didn't take it.
-bool KernelClass::Process_Messages()
+bool KernelClass::Process_Messages_And_Input()
 {
-	Pump_Messages();
+	Process_Messages();
 	Process_Input();
 	return true;
 }
@@ -516,7 +516,7 @@ bool KernelClass::Handle_Key(KernelEventClass *event)
 }
 
 // 0x443E90
-void KernelClass::Pump_Messages()
+void KernelClass::Process_Messages()
 {
 	MSG msg;
 	while (PeekMessage(&msg, NULL, 0, 0, PM_NOREMOVE)) {

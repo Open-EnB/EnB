@@ -170,10 +170,10 @@ void UIHullDamageQuadrantClass::Set(float damage, bool immediate)
 {
 	damage = damage * 0.4f - 0.55f;
 	if (immediate) {
-		Offset.Set_Value(damage, true);
+		Offset.Set(damage, true);
 	} else {
 		if (Last != damage) {
-			Offset.Set_Target(damage, 0.0001f);
+			Offset.Set_Desired(damage, 0.0001f);
 		}
 	}
 	Last = damage;

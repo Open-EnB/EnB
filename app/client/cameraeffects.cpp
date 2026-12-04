@@ -278,8 +278,8 @@ UnknownAFFE64Class::UnknownAFFE64Class(CameraEffectsClass *owner, const Vector3 
 		Unknown08.Normalize();
 		Unknown08 *= 12.0f;
 	}
-	Unknown14.Set_Value(0.0f, true);
-	Unknown14.Set_Target(1.0f, 0.0015f);
+	Unknown14.Set(0.0f, true);
+	Unknown14.Set_Desired(1.0f, 0.0015f);
 }
 
 // 0x6E37F0
@@ -287,7 +287,7 @@ UnknownAFFE84Class::UnknownAFFE84Class(CameraEffectsClass *owner, float damage) 
 {
 
 	if (damage <= 0.0f) {
-		Unknown0C.Set_Value(0.0f, true);
+		Unknown0C.Set(0.0f, true);
 		return;
 	}
 	SpaceClientClass *client = Owner->Client;
@@ -320,8 +320,8 @@ UnknownAFFE84Class::UnknownAFFE84Class(CameraEffectsClass *owner, float damage) 
 	if (Unknown08 > 0.0f) {
 		float time = (Unknown08 + 1.0f) * 0.5f;
 		float rate = 1.0f / (time * 1000.0f);
-		Unknown0C.Set_Value(1.0f, true);
-		Unknown0C.Set_Target(0.0f, rate);
+		Unknown0C.Set(1.0f, true);
+		Unknown0C.Set_Desired(0.0f, rate);
 		Unknown08 = Unknown08 * 0.12f;
 	}
 }
@@ -364,8 +364,8 @@ bool UnknownAFFE84Class::Unknown_00()
 // 0x6E3C70
 UnknownAFFE70Class::UnknownAFFE70Class(CameraEffectsClass *owner, float amount) : CameraEffectClass(owner), Unknown08(amount)
 {
-	Unknown0C.Set_Value(0.0f, true);
-	Unknown0C.Set_Target(1.0f, 0.001f);
+	Unknown0C.Set(0.0f, true);
+	Unknown0C.Set_Desired(1.0f, 0.001f);
 }
 
 // 0x6E3D30

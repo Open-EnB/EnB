@@ -11,10 +11,10 @@ class AccelClass	// NAME 3 agree qwen+sonnet: the pair's type name "AccelClass" 
 {
 public:
 	AccelClass();														// 0x498C10	// NAME 3 agree qwen+sonnet
-	void Set_Target(float target, float accel);					// 0x498C30  // NAME 2: what it does
-	void Set_Target(float target);									// 0x498CC0  // NAME 2: what it does
-	void Set_Value(float value, bool stop);						// 0x498D40  // NAME 3 agree qwen+sonnet: what it does
-	void Adjust_Target(float delta, float accel, float max);	// 0x498D80  // NAME 2: what it does
+	void Set_Desired(float target, float accel);					// 0x498C30  // NAME 5 thunk confirmed [target 2 builder, accel 2 builder]; was Set_Target
+	void Set_Desired(float target);									// 0x498CC0  // NAME 5 thunk confirmed [target 2 builder]; was Set_Target
+	void Set(float value, bool stop);								// 0x498D40  // NAME 5 thunk probable [value 2 builder, stop 2 builder]; was Set_Value
+	void Adjust_Desired(float delta, float accel, float max);	// 0x498D80  // NAME 5 thunk confirmed [delta 2 builder, accel 2 builder, max 2 builder]; was Adjust_Target
 	float Update(float time);											// 0x498E00  // NAME 3 agree qwen+sonnet: what it does
 	float Get_Value(float time) { return !IsActive ? Current : Update(time); }	// NAME 3 agree qwen+sonnet: what it does
 	float Get_Current() const { return Current; }	// NAME 2: what it does

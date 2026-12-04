@@ -25,7 +25,7 @@ Bar3DClass::Bar3DClass(float r0, float g0, float b0, float a0, float r1, float g
 	Rate(rate * 0.001f)
 {
 	if (percent < 0) percent = 0; else if (percent > 1) percent = 1;
-	Percent.Set_Value(percent, true);
+	Percent.Set(percent, true);
 
 	VertexMaterialClass *material0 = new VertexMaterialClass;
 	material0->Set_Diffuse(0, 0, 0);

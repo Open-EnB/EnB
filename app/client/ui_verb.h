@@ -51,7 +51,7 @@ public:
 
 	void Unknown_658F40(const std::set<VerbEnum> *verbs);	// 0x658F40 (for each verb Add_Verb)  // NAME 3 agree qwen+sonnet [verbs]: VERB_LIST's field
 	void Unknown_659010(const std::set<VerbEnum> *adds, const std::set<VerbEnum> *drops);	// 0x659010 (drops first: each one's button disabled; then adds as 0x658F40)  // NAME 1 [adds, drops]: VERB_UPDATE's fields
-	ClientObjectClass *Get_Target() { return(Object); }	// NAME 3 agree qwen+sonnet: what it does
+	ClientObjectClass *Get_Object() { return(Object); }	// NAME 2 builder; was Get_Target: GClass's slot +0x48 is Get_Target (thunk order), which this would override with another return type
 	UIVerbButtonClass *Find_Button(VerbEnum verb);		// 0x6591F0  // NAME 3 agree qwen+sonnet: what it does
 	void Add_Verb_Button(VerbEnum verb);						// 0x659240 (makes the button if there is none)	// NAME 5 thunk probable; was Add_Verb
 	void Update_Verb(VerbEnum verb);					// 0x659710 (G_ASSERT 'vb')  // NAME 2: what it does

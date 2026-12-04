@@ -79,7 +79,7 @@ ShortcutGadgetsInterface::~ShortcutGadgetsInterface()
 void ShortcutGadgetsInterface::Set_UI(const RefCountPtr<ShortcutInterface> &ui)
 {
 	if (ShortcutUI) {
-		Delete_All();
+		Delete_Shortcuts();
 	}
 	ShortcutUI = ui;
 	if (ShortcutUI) {
@@ -92,7 +92,7 @@ void ShortcutGadgetsInterface::Clear_UI()
 {
 	if (ShortcutUI) {
 		Init_Name(ShortcutUI->Client);
-		Delete_All();
+		Delete_Shortcuts();
 		ShortcutUI = NULL;
 	}
 }
@@ -107,7 +107,7 @@ int ShortcutGadgetsInterface::Get_State()
 }
 
 // @0x613F80
-bool ShortcutGadgetsInterface::Restore()
+bool ShortcutGadgetsInterface::Restore_Shortcuts()
 {
 
 
@@ -250,7 +250,7 @@ inline void ShortcutGadgetsInterface::Delete_Gadgets()
 }
 
 // @0x614730
-void ShortcutGadgetsInterface::Delete_All()
+void ShortcutGadgetsInterface::Delete_Shortcuts()
 {
 	Build(SavedShortcuts);
 	Save(SavedShortcuts);

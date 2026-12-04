@@ -101,7 +101,7 @@ void SlotDataShortcutInterface::Update(SlotDataClass *slotdata)
 	bool add = Updated || !ShortcutBeenCreated;
 	Updated = true;
 	if (state == STATE_NOT_RESTORED) {
-		bool restored = Restore();
+		bool restored = Restore_Shortcuts();	// NAME 2 builder
 
 
 

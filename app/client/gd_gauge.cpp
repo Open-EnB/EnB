@@ -182,7 +182,7 @@ bool TrailGaugeGadgetClass::Set_Value(float value)
 		if (current > Trail.Value) {
 			TrailAccel.Set(current, current, GAUGE_TRAIL_ACCEL);
 		} else {
-			TrailAccel.Set_Target(current, GAUGE_TRAIL_ACCEL);
+			TrailAccel.Set_Desired(current, GAUGE_TRAIL_ACCEL);
 		}
 	}
 	if (Trail.Gauge) {

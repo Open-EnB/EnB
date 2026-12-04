@@ -7,11 +7,11 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 
 | Score | Meaning | Names | Of them in the old form |
 |---|---|---|---|
-| 5 | the client names it (a string, RTTI, an assert, `__FILE__`, the thunk order) | 1828 | 647 |
+| 5 | the client names it (a string, RTTI, an assert, `__FILE__`, the thunk order) | 1836 | 647 |
 | 4 | unused | 0 | 0 |
-| 3 | two models agree, and the name follows the conventions | 6304 | 0 |
-| 2 | one namer's description of what it is or does | 7275 | 3213 |
-| 1 | does not describe: a placeholder, a filler name (untagged declarations score 1 too: declcensus.py) | 18521 | 5148 |
+| 3 | two models agree, and the name follows the conventions | 6302 | 0 |
+| 2 | one namer's description of what it is or does | 7279 | 3206 |
+| 1 | does not describe: a placeholder, a filler name (untagged declarations score 1 too: declcensus.py) | 18519 | 5148 |
 
 ## For review (score 3 and below)
 
@@ -17420,7 +17420,6 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `unknown2` | `app/shared/gclass.cpp:77` | untagged neutral name |
 | 1 | `Unknown_3C` | `app/shared/gclass.cpp:87` | untagged neutral name |
 | 1 | `Unknown_40` | `app/shared/gclass.cpp:104` | untagged neutral name |
-| 1 | `Unknown_48` | `app/shared/gclass.cpp:342` | untagged neutral name |
 | 1 | `Unknown_18` | `app/shared/gclass.cpp:348` | untagged neutral name |
 | 1 | `Unknown_4A20A0` | `app/shared/gclass.cpp:358` | untagged neutral name |
 | 1 | `GClassTargetNode` | `app/shared/gclass.h:30` | neutral (D10): the target as the value, the targeting GClass as the context |
@@ -17462,7 +17461,6 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown_40` | `app/shared/gclass.h:80` | untagged neutral name |
 | 1 | `node` | `app/shared/gclass.h:81` | what it does with it |
 | 1 | `Unknown_44` | `app/shared/gclass.h:81` | untagged neutral name |
-| 1 | `Unknown_48` | `app/shared/gclass.h:82` | untagged neutral name |
 | 1 | `Unknown_4A17B0` | `app/shared/gclass.h:86` | neutral (D10): its address |
 | 1 | `Unknown_4A20A0` | `app/shared/gclass.h:87` | neutral (D10): its address |
 | 1 | `_Nodes` | `app/shared/gclass.h:88` | neutral (D10) |
@@ -22620,13 +22618,11 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `key` | `app/client/ui_scut_gadgets.h:46` | what it fills |
 | 2 | `key` | `app/client/ui_scut_gadgets.h:47` | what it is given |
 | 2 | `Get_State` | `app/client/ui_scut_gadgets.h:50` | builder: the FAIL_IF's |
-| 2 | `Restore` | `app/client/ui_scut_gadgets.h:51` | what it does |
 | 2 | `Restore` | `app/client/ui_scut_gadgets.h:52` | what it does |
 | 2 | `slot` | `app/client/ui_scut_gadgets.h:53` | builder: parameter of Create_Shortcut |
 | 2 | `button` | `app/client/ui_scut_gadgets.h:53` | builder: parameter of Create_Shortcut |
 | 2 | `Delete_Shortcut` | `app/client/ui_scut_gadgets.h:54` | what it does |
 | 2 | `scut` | `app/client/ui_scut_gadgets.h:54` | builder: the FAIL_IF's |
-| 2 | `Delete_All` | `app/client/ui_scut_gadgets.h:55` | what it does |
 | 2 | `Clean` | `app/client/ui_scut_gadgets.h:57` | what it does |
 | 2 | `Load` | `app/client/ui_scut_gadgets.h:58` | what it does |
 | 2 | `Save` | `app/client/ui_scut_gadgets.h:59` | what it does |
@@ -22708,6 +22704,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `Activate` | `app/client/ui_slot_info.h:25` | d24: override of the NAME 5 virtual |
 | 2 | `Peek_Slot_Data` | `app/client/ui_slot_info.h:29` | d24: override of the NAME 5 virtual |
 | 2 | `_ActiveInterface` | `app/client/ui_slot_info.h:35` | builder: the asserts' |
+| 2 | `restored` | `app/client/ui_slot_scut.cpp:104` | builder |
 | 2 | `slot_render` | `app/client/ui_slot_scut.cpp:253` | builder |
 | 2 | `slot_render` | `app/client/ui_slot_scut.cpp:274` | builder |
 | 2 | `name` | `app/client/ui_slot_scut.h:26` | builder: parameter of slot_interface |
@@ -22879,6 +22876,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `Start_Flash` | `app/client/ui_verb.h:30` | what it does |
 | 2 | `Stop_Flash` | `app/client/ui_verb.h:31` | what it does |
 | 2 | `Process_Input` | `app/client/ui_verb.h:48` | d24: override of the NAME 5 virtual |
+| 2 | `Get_Object` | `app/client/ui_verb.h:54` | builder; was Get_Target: GClass's slot +0x48 is Get_Target (thunk order), which this would override with another return type |
 | 2 | `Update_Verb` | `app/client/ui_verb.h:57` | what it does |
 | 2 | `camera` | `app/client/uiview.cpp:233` | builder: the view's camera (slot +0x54) |
 | 2 | `uiview.h` | `app/client/uiview.h:15` | d24: the header of uiview.cpp (its __FILE__ 'e:\build\beta\G\app\Client\uiview.cpp') |
@@ -23513,7 +23511,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `Is_Up` | `app/kernel/kernel.h:43` | what it returns |
 | 2 | `Yield_Focus` | `app/kernel/kernel.h:69` | 'LoginTask: yielding focus.' |
 | 2 | `Shutdown` | `app/kernel/kernel.h:92` | the tasks' Shutdown, all |
-| 2 | `Process_Messages` | `app/kernel/kernel.h:93` | what it does |
+| 2 | `Process_Messages_And_Input` | `app/kernel/kernel.h:93` | builder; was Process_Messages: that name is the message loop's (0x443E90) by the thunk order; this one's missed 557 candidates |
 | 2 | `Is_Running` | `app/kernel/kernel.h:95` | what it does |
 | 2 | `Handle_Key` | `app/kernel/kernel.h:96` | what it does |
 | 2 | `Get_Instance` | `app/kernel/kernel.h:98` | returns the instance (assert 'Instance == NULL') |
@@ -23522,7 +23520,6 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `Get_Focus` | `app/kernel/kernel.h:106` | what it does |
 | 2 | `Next_Focus` | `app/kernel/kernel.h:107` | what it does |
 | 2 | `order` | `app/kernel/kernel.h:109` | what it does |
-| 2 | `Pump_Messages` | `app/kernel/kernel.h:110` | what it does |
 | 2 | `main.h` | `app/main/main.h:4` | builder: named after main.cpp, the file that defines these |
 | 2 | `VersionStruct` | `app/main/unknown_445560.h:9` | builder: parameter of major |
 | 2 | `NotePacketClass::Process_Packet` | `app/packets/clientstub.cpp:250` | builder |
@@ -24199,9 +24196,14 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `MobReactionType` | `app/packets/relationship.h:18` | what it holds, after the client's MOB_REACTION_COUNT |
 | 2 | `IsAttacking` | `app/packets/relationship.h:34` | gen: the client's Print text 'IsAttacking=' |
 | 2 | `accel.h` | `app/shared/accel.h:6` | d24: by convention from accel.cpp (D24) |
-| 2 | `Set_Target` | `app/shared/accel.h:14` | what it does |
-| 2 | `Set_Target` | `app/shared/accel.h:15` | what it does |
-| 2 | `Adjust_Target` | `app/shared/accel.h:17` | what it does |
+| 2 | `target` | `app/shared/accel.h:14` | builder: parameter of Set_Desired |
+| 2 | `accel` | `app/shared/accel.h:14` | builder: parameter of Set_Desired |
+| 2 | `target` | `app/shared/accel.h:15` | builder: parameter of Set_Desired |
+| 2 | `value` | `app/shared/accel.h:16` | builder: parameter of Set |
+| 2 | `stop` | `app/shared/accel.h:16` | builder: parameter of Set |
+| 2 | `delta` | `app/shared/accel.h:17` | builder: parameter of Adjust_Desired |
+| 2 | `accel` | `app/shared/accel.h:17` | builder: parameter of Adjust_Desired |
+| 2 | `max` | `app/shared/accel.h:17` | builder: parameter of Adjust_Desired |
 | 2 | `Get_Current` | `app/shared/accel.h:20` | what it does |
 | 2 | `Update_Changed` | `app/shared/accel.h:21` | what it does |
 | 2 | `Set` | `app/shared/accel.h:23` | what it does |
@@ -29923,7 +29925,6 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 3 | `HasFlashed` | `app/client/ui_verb.h:34` | agree qwen+sonnet; was Flashed: what it holds |
 | 3 | `set_target` | `app/client/ui_verb.h:49` | agree: parameter of Set_Client_Object |
 | 3 | `verbs` | `app/client/ui_verb.h:52` | agree qwen+sonnet: VERB_LIST's field |
-| 3 | `Get_Target` | `app/client/ui_verb.h:54` | agree qwen+sonnet: what it does |
 | 3 | `Find_Button` | `app/client/ui_verb.h:55` | agree qwen+sonnet: what it does |
 | 3 | `Clear_Buttons` | `app/client/ui_verb.h:58` | agree qwen+sonnet: what it does |
 | 3 | `Mesh` | `app/client/ui_verb.h:60` | agree qwen+sonnet; was InterfaceMesh: ui_group.cpp's |
@@ -31184,7 +31185,6 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 3 | `Reaction` | `app/packets/relationship.h:33` | agree qwen+sonnet: (2 gen) / the client's Print text 'Reaction=' |
 | 3 | `AccelClass` | `app/shared/accel.h:10` | agree qwen+sonnet: the pair's type name "AccelClass" (kv_encoder.cpp's string) |
 | 3 | `AccelClass` | `app/shared/accel.h:13` | agree qwen+sonnet |
-| 3 | `Set_Value` | `app/shared/accel.h:16` | agree qwen+sonnet: what it does |
 | 3 | `Update` | `app/shared/accel.h:18` | agree qwen+sonnet: what it does |
 | 3 | `Get_Value` | `app/shared/accel.h:19` | agree qwen+sonnet: what it does |
 | 3 | `Reset` | `app/shared/accel.h:22` | agree qwen+sonnet: what it does |
@@ -32134,8 +32134,8 @@ The thunk order: retail's decorated name hashes into its slot of LINK's thunk ta
 | thunk A | 361 |
 | thunk B | 4 |
 | thunk C | 29 |
-| thunk confirmed | 201 |
-| thunk probable | 226 |
+| thunk confirmed | 204 |
+| thunk probable | 231 |
 | thunk probable (ClientClass 0x728300 hits too) | 1 |
 | thunk probable (slot 0x40EE67, bucket 8133, 5 candidates tried) | 1 |
 
@@ -32302,6 +32302,7 @@ The thunk order: retail's decorated name hashes into its slot of LINK's thunk ta
 | probable | `Get_Orbital_Clip_Planes` | `app/client/sclient.h:559` |
 | probable | `Get_Orbital_Clip_Planes` | `app/client/sclient.h:773` |
 | probable | `Get_Ship` | `app/client/client.h:124` |
+| probable | `Get_Target` | `app/shared/gclass.h:82` |
 | probable | `Get_Target_Object` | `app/client/sclient.h:546` |
 | probable | `Get_Type` | `app/client/co_subtypes.h:35` |
 | probable | `Get_Type` | `app/shared/dynamic_obj.h:40` |
@@ -32311,6 +32312,8 @@ The thunk order: retail's decorated name hashes into its slot of LINK's thunk ta
 | probable | `Has_Imparted_Motion` | `app/packets/pkupdate.h:131` |
 | probable | `Has_Rot_Y` | `app/packets/pkupdate.h:127` |
 | probable | `Has_Rot_Z` | `app/packets/pkupdate.h:129` |
+| probable | `IAEXXZ` | `app/client/ui_scut_gadgets.h:55` |
+| probable | `IAEXXZ` | `app/kernel/kernel.h:110` |
 | probable | `Is_Double_Clicked` | `app/client/gadget.h:109` |
 | probable | `Is_Error` | `app/shared/expr/expr_lexer_impl.h:32` |
 | probable | `Is_Error` | `app/shared/expr/expr_math_lexer.h:42` |
@@ -32369,9 +32372,11 @@ The thunk order: retail's decorated name hashes into its slot of LINK's thunk ta
 | probable | `Render` | `app/client/sclient.h:891` |
 | probable | `Render_Main_Scene` | `app/client/sclient.h:564` |
 | probable | `Render_Stars` | `app/client/sclient.h:563` |
+| probable | `Restore_Shortcuts` | `app/client/ui_scut_gadgets.h:51` |
 | probable | `Scroll_Down` | `app/client/ui_chat_window.h:64` |
 | probable | `Scroll_Up` | `app/client/ui_chat_window.h:63` |
 | probable | `Scroll_Up` | `app/client/ui_shard.h:32` |
+| probable | `Set` | `app/shared/accel.h:16` |
 | probable | `Set_Avoidance` | `app/shared/px_wrapper.h:47` |
 | probable | `Set_Beard_Color` | `app/client/avatar.h:182` |
 | probable | `Set_Current_Color` | `app/client/ui_shipcust.h:104` |
