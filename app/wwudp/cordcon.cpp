@@ -968,7 +968,7 @@ bool CordCon::examinePacket(unsigned char *data, int datalen)
 
 
 static inline int Read_Byte(const unsigned char *in, unsigned char *value) { *value = *in; return 1; }	// NAME 3 agree qwen+sonnet; was Cord_Get_Byte: what it does, as Cord_Get_Small (inlined only: the client has no copy and no name)
-// 0x851AE0 NOT EXACT: register (residue 19, attempts.py show 0x851AE0; explain.py's relocation row is flush through its thunk 0x406B54; behaviour the client's, the file's notes)
+// 0x851AE0 NOT EXACT: register (residue 14: the ack-loop preheader and the Encrypt_Data / examinePacket argument loads; the last three ReceiveList loops read Length(), as wlib's length(); attempts.py show 0x851AE0; explain.py's relocation row is flush through its thunk 0x406B54; behaviour the client's, the file's notes)
 bool CordCon::handlePacket(unsigned char *data, int datalen)
 {
 	WWPROFILE("CordCon::handlePacket");
@@ -1234,7 +1234,7 @@ bool CordCon::handlePacket(unsigned char *data, int datalen)
 				c->Expected++;
 			}
 			bool next = false;
-			for (i = 0; i < c->ReceiveList.Entries; i++) {
+			for (i = 0; i < c->ReceiveList.Length(); i++) {
 				c->ReceiveList.getPointer(&msg, i); if (msg->Seq == c->Expected && msg->Time != 0) {
 					next = true;
 					break;
@@ -1246,7 +1246,7 @@ bool CordCon::handlePacket(unsigned char *data, int datalen)
 			c->Expected++;
 		}
 		if (isfrag && found && first == seq) {
-			for (i = 0; i < c->ReceiveList.Entries; i++) {
+			for (i = 0; i < c->ReceiveList.Length(); i++) {
 				c->ReceiveList.getPointer(&msg, i); if (msg->Seq == first) {
 					msg->Fragments[frag] = 1;
 					memcpy(msg->Data + frag * CORD_FRAGMENT_SIZE, data + pos, len);
@@ -1273,7 +1273,7 @@ bool CordCon::handlePacket(unsigned char *data, int datalen)
 		}
 		if (isfrag) {
 			int target = -1;
-			for (i = 0; i < c->ReceiveList.Entries; i++) {
+			for (i = 0; i < c->ReceiveList.Length(); i++) {
 				c->ReceiveList.getPointer(&msg, i); if (msg->Seq == first) {
 					target = (int)i;
 					break;
