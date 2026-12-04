@@ -138,12 +138,12 @@ void EmoteDataClass::Unknown_7E6860()
 
 
 		PositionalStateClass *state = Peek_Client_Object()->PositionalState;
-		PositionalStateClass *inner = state->Unknown_28();
+		PositionalStateClass *inner = state->Get_Old_State();	// NAME 2 builder: the state under the client-side one
 		if (inner != 0) {
 			base = inner->Get_Current_Transform(Peek_Client()->CurrentTime);
 		}
 		Matrix3D result = base * tm;
-		((Unknown718D70Class *)state)->Unknown_30(Peek_Client()->CurrentTime, result);
+		((ClientSideProceduralPositionalStateClass *)state)->Set_Current_Transform(Peek_Client()->CurrentTime, result);
 		if (Sound) {
 			Sound->Set_Transform(result);
 		}
@@ -292,14 +292,14 @@ void EmoteDataClass::Unknown_7E7780()
 				return;
 		}
 	}
-	Peek_Client_Object()->PositionalState = new Unknown718D70Class(Peek_Client()->CurrentTime, tm, state);
+	Peek_Client_Object()->PositionalState = new ClientSideProceduralPositionalStateClass(Peek_Client()->CurrentTime, tm, state);
 }
 
 void EmoteDataClass::Unknown_7E79D0()
 {
 	PositionalStateClass *state = Peek_Client_Object()->PositionalState;
 	if (state != 0 && state->Get_Type() == PositionalStateClass::CLIENT_SIDE_PROCEDURAL) {
-		Peek_Client_Object()->PositionalState = Peek_Client_Object()->PositionalState->Unknown_28();
+		Peek_Client_Object()->PositionalState = Peek_Client_Object()->PositionalState->Get_Old_State();
 		delete state;
 	}
 }
@@ -342,5 +342,5 @@ bool EmoteDataClass::Unknown_7E7A70()
 **	The asserts' text names co.h's positional state: 'Peek_Client_Object()->PositionalState' and
 **	'Peek_Client_Object()->PositionalState->Get_Type() != PositionalStateClass::CLIENT_SIDE_PROCEDURAL'
 **	(PositionalStateClass, ClientObjectClass::PositionalState +0x98, the type slot +0x04 and type 14,
-**	postate.h's Unknown718D70Class; named there from these texts).
+**	postate.h's ClientSideProceduralPositionalStateClass; named there from these texts).
 */

@@ -1558,38 +1558,38 @@
  },
  {
   "address": "0x6F2D40",
-  "symbol": "?Unknown_18@PositionalStateClass@@UAE?AVVector3@@I@Z",
-  "evidence": "thunk order (AP2, run 2026-12-04): PositionalStateClass's virtuals Get_Current_Transform / _Position / _Velocity / _Rotation_Rate, Predict_Position, Predict_Transform, each taking an unsigned int time: nine slots of ConstantPositionalStateClass, ShipPositionalStateClass and the base hit only so (the six names together < 1e-9)",
-  "replaces": "?Unknown_18@PositionalStateClass@@UAE?AVVector3@@H@Z"
+  "symbol": "?Get_Current_Desired_Rotation@PositionalStateClass@@UAE?AVVector3@@I@Z",
+  "evidence": "thunk order (AP2, run 2026-12-04): Get_Current_Desired_Rotation lands in its slots' near parts (memtest.py; the declaration's tag has the figures) Earlier: co.h's positional state renamed from emote_data.cpp's FAIL_IF texts 0xBA147C / 0xBA1404 ('PositionalState', 'Get_Type() != PositionalStateClass::CLIENT_SIDE_PROCEDURAL'; S9A 2026-11-15)",
+  "replaces": "?Unknown_18@PositionalStateClass@@UAE?AVVector3@@I@Z"
  },
  {
   "address": "0x6F2D70",
   "symbol": "?Predict_Position@PositionalStateClass@@UAE?AVVector3@@I@Z",
-  "evidence": "thunk order (AP2, run 2026-12-04): PositionalStateClass's virtuals Get_Current_Transform / _Position / _Velocity / _Rotation_Rate, Predict_Position, Predict_Transform, each taking an unsigned int time: nine slots of ConstantPositionalStateClass, ShipPositionalStateClass and the base hit only so (the six names together < 1e-9)",
+  "evidence": "thunk order (AP2, run 2026-12-04): PositionalStateClass's virtuals Get_Current_Transform / _Position / _Velocity / _Rotation_Rate, Predict_Position, Predict_Transform, each taking an unsigned int time: nine slots of ConstantPositionalStateClass, ShipPositionalStateClass and the base hit only so (the six names together < 1e-9) Earlier: co.h's positional state renamed from emote_data.cpp's FAIL_IF texts 0xBA147C / 0xBA1404 ('PositionalState', 'Get_Type() != PositionalStateClass::CLIENT_SIDE_PROCEDURAL'; S9A 2026-11-15)",
   "replaces": "?Unknown_1C@PositionalStateClass@@UAE?AVVector3@@H@Z"
  },
  {
   "address": "0x6F2DA0",
   "symbol": "?Predict_Transform@PositionalStateClass@@UAE?AVMatrix3D@@I@Z",
-  "evidence": "thunk order (AP2, run 2026-12-04): PositionalStateClass's virtuals Get_Current_Transform / _Position / _Velocity / _Rotation_Rate, Predict_Position, Predict_Transform, each taking an unsigned int time: nine slots of ConstantPositionalStateClass, ShipPositionalStateClass and the base hit only so (the six names together < 1e-9)",
+  "evidence": "thunk order (AP2, run 2026-12-04): PositionalStateClass's virtuals Get_Current_Transform / _Position / _Velocity / _Rotation_Rate, Predict_Position, Predict_Transform, each taking an unsigned int time: nine slots of ConstantPositionalStateClass, ShipPositionalStateClass and the base hit only so (the six names together < 1e-9) Earlier: co.h's positional state renamed from emote_data.cpp's FAIL_IF texts 0xBA147C / 0xBA1404 ('PositionalState', 'Get_Type() != PositionalStateClass::CLIENT_SIDE_PROCEDURAL'; S9A 2026-11-15)",
   "replaces": "?Unknown_20@PositionalStateClass@@UAE?AVMatrix3D@@H@Z"
  },
  {
   "address": "0x6F2DD0",
   "symbol": "?Set_Old_State@PositionalStateClass@@UAEXPAV1@@Z",
-  "evidence": "thunk order (AP2, run 2026-12-04): 1 hit of 28 names tried, chance 0.0034",
+  "evidence": "thunk order (AP2, run 2026-12-04): 1 hit of 28 names tried, chance 0.0034 Earlier: co.h's positional state renamed from emote_data.cpp's FAIL_IF texts 0xBA147C / 0xBA1404 ('PositionalState', 'Get_Type() != PositionalStateClass::CLIENT_SIDE_PROCEDURAL'; S9A 2026-11-15)",
   "replaces": "?Unknown_24@PositionalStateClass@@UAEXPAV1@@Z"
  },
  {
   "address": "0x6F2DF0",
-  "symbol": "?Unknown_28@PositionalStateClass@@UAEPAV1@XZ",
-  "evidence": "co.h's positional state renamed from emote_data.cpp's FAIL_IF texts 0xBA147C / 0xBA1404 ('PositionalState', 'Get_Type() != PositionalStateClass::CLIENT_SIDE_PROCEDURAL'; S9A 2026-11-15)",
-  "replaces": "?Unknown_28@Unknown98Class@@UAEPAV1@XZ"
+  "symbol": "?Get_Old_State@PositionalStateClass@@UAEPAV1@XZ",
+  "evidence": "thunk order (AP2, run 2026-12-04): Get_Old_State lands in its slots' near parts (memtest.py; the declaration's tag has the figures) Earlier: co.h's positional state renamed from emote_data.cpp's FAIL_IF texts 0xBA147C / 0xBA1404 ('PositionalState', 'Get_Type() != PositionalStateClass::CLIENT_SIDE_PROCEDURAL'; S9A 2026-11-15)",
+  "replaces": "?Unknown_28@PositionalStateClass@@UAEPAV1@XZ"
  },
  {
   "address": "0x6F2E10",
   "symbol": "?Is_Client_Side@PositionalStateClass@@UAE_NXZ",
-  "evidence": "thunk order (AP2, run 2026-12-04): 1 hit of 25 names tried, chance 0.008",
+  "evidence": "thunk order (AP2, run 2026-12-04): 1 hit of 25 names tried, chance 0.008 Earlier: co.h's positional state renamed from emote_data.cpp's FAIL_IF texts 0xBA147C / 0xBA1404 ('PositionalState', 'Get_Type() != PositionalStateClass::CLIENT_SIDE_PROCEDURAL'; S9A 2026-11-15)",
   "replaces": "?Unknown_2C@PositionalStateClass@@UAE_NXZ"
  },
  {
@@ -1660,27 +1660,27 @@
  },
  {
   "address": "0x718160",
-  "symbol": "??0Unknown718160Class@@QAE@VVector3@@0MIPAVPositionalStateClass@@@Z",
-  "evidence": "thunk order (AP2, run 2026-12-04): the positional states take an unsigned int time: ShipPositionalStateClass's constructor is on the order only so (bucket 4134 between its neighbours' 4132 and 4138; int gives 8121), its Update(unsigned int, AdvancedPositionalUpdatePacketClass *) hits 0x716140's slot (2 forms tried, chance 0.0007), as PositionalStateClass's and StateNode's virtuals do",
-  "replaces": "??0Unknown718160Class@@QAE@VVector3@@0MHPAVPositionalStateClass@@@Z"
+  "symbol": "??0ClientSideLinearPositionalStateClass@@QAE@VVector3@@0MIPAVPositionalStateClass@@@Z",
+  "evidence": "thunk order (AP2, run 2026-12-04): the class's retail name: its constructors, destructors and attested virtuals land in their slots' near parts under it (classtest.py: 3 to 9 slots per class, one candidate of 1,409 to 4,446; chance < 1e-6 per class) Earlier: co.h's positional state renamed from emote_data.cpp's FAIL_IF texts 0xBA147C / 0xBA1404 ('PositionalState', 'Get_Type() != PositionalStateClass::CLIENT_SIDE_PROCEDURAL'; S9A 2026-11-15)",
+  "replaces": "??0Unknown718160Class@@QAE@VVector3@@0MIPAVPositionalStateClass@@@Z"
  },
  {
   "address": "0x7182A0",
-  "symbol": "?Unknown_28@Unknown718160Class@@UAEPAVPositionalStateClass@@XZ",
-  "evidence": "co.h's positional state renamed from emote_data.cpp's FAIL_IF texts 0xBA147C / 0xBA1404 ('PositionalState', 'Get_Type() != PositionalStateClass::CLIENT_SIDE_PROCEDURAL'; S9A 2026-11-15)",
-  "replaces": "?Unknown_28@Unknown718160Class@@UAEPAVUnknown98Class@@XZ"
+  "symbol": "?Get_Old_State@ClientSideLinearPositionalStateClass@@UAEPAVPositionalStateClass@@XZ",
+  "evidence": "thunk order (AP2, run 2026-12-04): Get_Old_State lands in its slots' near parts (memtest.py; the declaration's tag has the figures) Earlier: co.h's positional state renamed from emote_data.cpp's FAIL_IF texts 0xBA147C / 0xBA1404 ('PositionalState', 'Get_Type() != PositionalStateClass::CLIENT_SIDE_PROCEDURAL'; S9A 2026-11-15)",
+  "replaces": "?Unknown_28@ClientSideLinearPositionalStateClass@@UAEPAVPositionalStateClass@@XZ"
  },
  {
   "address": "0x7182C0",
-  "symbol": "?Set_Old_State@Unknown718160Class@@UAEXPAVPositionalStateClass@@@Z",
-  "evidence": "override of PositionalStateClass::Set_Old_State 0x6F2DD0 (thunk order, AP2, run 2026-12-04)",
-  "replaces": "?Unknown_24@Unknown718160Class@@UAEXPAVPositionalStateClass@@@Z"
+  "symbol": "?Set_Old_State@ClientSideLinearPositionalStateClass@@UAEXPAVPositionalStateClass@@@Z",
+  "evidence": "thunk order (AP2, run 2026-12-04): the class's retail name: its constructors, destructors and attested virtuals land in their slots' near parts under it (classtest.py: 3 to 9 slots per class, one candidate of 1,409 to 4,446; chance < 1e-6 per class) Earlier: co.h's positional state renamed from emote_data.cpp's FAIL_IF texts 0xBA147C / 0xBA1404 ('PositionalState', 'Get_Type() != PositionalStateClass::CLIENT_SIDE_PROCEDURAL'; S9A 2026-11-15)",
+  "replaces": "?Set_Old_State@Unknown718160Class@@UAEXPAVPositionalStateClass@@@Z"
  },
  {
   "address": "0x718350",
-  "symbol": "?Get_Type@Unknown718160Class@@UAEHXZ",
-  "evidence": "co.h's positional state renamed from emote_data.cpp's FAIL_IF texts 0xBA147C / 0xBA1404 ('PositionalState', 'Get_Type() != PositionalStateClass::CLIENT_SIDE_PROCEDURAL'; S9A 2026-11-15)",
-  "replaces": "?Unknown_04@Unknown718160Class@@UAEHXZ"
+  "symbol": "?Get_Type@ClientSideLinearPositionalStateClass@@UAEHXZ",
+  "evidence": "thunk order (AP2, run 2026-12-04): the class's retail name: its constructors, destructors and attested virtuals land in their slots' near parts under it (classtest.py: 3 to 9 slots per class, one candidate of 1,409 to 4,446; chance < 1e-6 per class) Earlier: co.h's positional state renamed from emote_data.cpp's FAIL_IF texts 0xBA147C / 0xBA1404 ('PositionalState', 'Get_Type() != PositionalStateClass::CLIENT_SIDE_PROCEDURAL'; S9A 2026-11-15)",
+  "replaces": "?Get_Type@Unknown718160Class@@UAEHXZ"
  },
  {
   "address": "0x718510",
@@ -1708,27 +1708,27 @@
  },
  {
   "address": "0x718D70",
-  "symbol": "??0Unknown718D70Class@@QAE@IABVMatrix3D@@PAVPositionalStateClass@@@Z",
-  "evidence": "thunk order (AP2, run 2026-12-04): the positional states take an unsigned int time: ShipPositionalStateClass's constructor is on the order only so (bucket 4134 between its neighbours' 4132 and 4138; int gives 8121), its Update(unsigned int, AdvancedPositionalUpdatePacketClass *) hits 0x716140's slot (2 forms tried, chance 0.0007), as PositionalStateClass's and StateNode's virtuals do",
-  "replaces": "??0Unknown718D70Class@@QAE@HABVMatrix3D@@PAVPositionalStateClass@@@Z"
+  "symbol": "??0ClientSideProceduralPositionalStateClass@@QAE@IABVMatrix3D@@PAVPositionalStateClass@@@Z",
+  "evidence": "thunk order (AP2, run 2026-12-04): the class's retail name: its constructors, destructors and attested virtuals land in their slots' near parts under it (classtest.py: 3 to 9 slots per class, one candidate of 1,409 to 4,446; chance < 1e-6 per class) Earlier: co.h's positional state renamed from emote_data.cpp's FAIL_IF texts 0xBA147C / 0xBA1404 ('PositionalState', 'Get_Type() != PositionalStateClass::CLIENT_SIDE_PROCEDURAL'; S9A 2026-11-15)",
+  "replaces": "??0Unknown718D70Class@@QAE@IABVMatrix3D@@PAVPositionalStateClass@@@Z"
  },
  {
   "address": "0x718E60",
-  "symbol": "?Unknown_28@Unknown718D70Class@@UAEPAVPositionalStateClass@@XZ",
-  "evidence": "co.h's positional state renamed from emote_data.cpp's FAIL_IF texts 0xBA147C / 0xBA1404 ('PositionalState', 'Get_Type() != PositionalStateClass::CLIENT_SIDE_PROCEDURAL'; S9A 2026-11-15)",
-  "replaces": "?Unknown_28@Unknown718D70Class@@UAEPAVUnknown98Class@@XZ"
+  "symbol": "?Get_Old_State@ClientSideProceduralPositionalStateClass@@UAEPAVPositionalStateClass@@XZ",
+  "evidence": "thunk order (AP2, run 2026-12-04): Get_Old_State lands in its slots' near parts (memtest.py; the declaration's tag has the figures) Earlier: co.h's positional state renamed from emote_data.cpp's FAIL_IF texts 0xBA147C / 0xBA1404 ('PositionalState', 'Get_Type() != PositionalStateClass::CLIENT_SIDE_PROCEDURAL'; S9A 2026-11-15)",
+  "replaces": "?Unknown_28@ClientSideProceduralPositionalStateClass@@UAEPAVPositionalStateClass@@XZ"
  },
  {
   "address": "0x718E80",
-  "symbol": "?Set_Old_State@Unknown718D70Class@@UAEXPAVPositionalStateClass@@@Z",
-  "evidence": "override of PositionalStateClass::Set_Old_State 0x6F2DD0 (thunk order, AP2, run 2026-12-04)",
-  "replaces": "?Unknown_24@Unknown718D70Class@@UAEXPAVPositionalStateClass@@@Z"
+  "symbol": "?Set_Old_State@ClientSideProceduralPositionalStateClass@@UAEXPAVPositionalStateClass@@@Z",
+  "evidence": "thunk order (AP2, run 2026-12-04): the class's retail name: its constructors, destructors and attested virtuals land in their slots' near parts under it (classtest.py: 3 to 9 slots per class, one candidate of 1,409 to 4,446; chance < 1e-6 per class) Earlier: co.h's positional state renamed from emote_data.cpp's FAIL_IF texts 0xBA147C / 0xBA1404 ('PositionalState', 'Get_Type() != PositionalStateClass::CLIENT_SIDE_PROCEDURAL'; S9A 2026-11-15)",
+  "replaces": "?Set_Old_State@Unknown718D70Class@@UAEXPAVPositionalStateClass@@@Z"
  },
  {
   "address": "0x718F10",
-  "symbol": "?Get_Type@Unknown718D70Class@@UAEHXZ",
-  "evidence": "co.h's positional state renamed from emote_data.cpp's FAIL_IF texts 0xBA147C / 0xBA1404 ('PositionalState', 'Get_Type() != PositionalStateClass::CLIENT_SIDE_PROCEDURAL'; S9A 2026-11-15)",
-  "replaces": "?Unknown_04@Unknown718D70Class@@UAEHXZ"
+  "symbol": "?Get_Type@ClientSideProceduralPositionalStateClass@@UAEHXZ",
+  "evidence": "thunk order (AP2, run 2026-12-04): the class's retail name: its constructors, destructors and attested virtuals land in their slots' near parts under it (classtest.py: 3 to 9 slots per class, one candidate of 1,409 to 4,446; chance < 1e-6 per class) Earlier: co.h's positional state renamed from emote_data.cpp's FAIL_IF texts 0xBA147C / 0xBA1404 ('PositionalState', 'Get_Type() != PositionalStateClass::CLIENT_SIDE_PROCEDURAL'; S9A 2026-11-15)",
+  "replaces": "?Get_Type@Unknown718D70Class@@UAEHXZ"
  },
  {
   "address": "0x7192A0",
@@ -10521,7 +10521,7 @@
  {
   "address": "0x70F100",
   "symbol": "?Get_Velocity@StateNode@@UAE?AVVector3@@I@Z",
-  "evidence": "thunk order (AP2, run 2026-12-04): StateNode's virtuals take an unsigned int time: Get_Position 0x70F040, Get_Orientation 0x70F090, Get_Speed 0x70F150 and Get_Rotation_Rate 0x70F180 hit their slots only so (joint chance ~2e-11), Set_Motion is on the order with it; Get_State: FormationNode's 0x714410 hits (chance 0.011)",
+  "evidence": "thunk order (AP2, run 2026-12-04): StateNode's virtuals take an unsigned int time: Get_Position 0x70F040, Get_Orientation 0x70F090, Get_Speed 0x70F150 and Get_Rotation_Rate 0x70F180 hit their slots only so (joint chance ~2e-11), Set_Motion is on the order with it; Get_State: FormationNode's 0x714410 hits (chance 0.011) Earlier: the virtual family renamed from n2m1 singles (thunk order probable, D290 (b) checks passed); R6 2026-11-28, symbols_named replaces row for the source rename",
   "replaces": "?Get_Velocity@StateNode@@UAE?AVVector3@@H@Z",
   "kind": "function"
  },
@@ -12049,7 +12049,7 @@
  {
   "address": "0x445590",
   "symbol": "?Get_Build_Date@@YAPBDXZ",
-  "evidence": "thunk order (namevote 2026-11-29: probable; AP2, run 2026-12-04: const char * as its four siblings, the bucket is the same either way)",
+  "evidence": "thunk order (namevote 2026-11-29: probable; AP2, run 2026-12-04: const char * as its four siblings, the bucket is the same either way) Earlier: thunk-order name (binary.md 5.11): the 2026-11-29 name census hash hit, run 2026-11-29 BB2; was Unknown_445590",
   "replaces": "?Get_Build_Date@@YAPADXZ"
  },
  {
@@ -14723,207 +14723,207 @@
  },
  {
   "address": "0x70F250",
-  "symbol": "??0SimpleNodeClass@@QAE@PAVSimplePositionalUpdatePacketClass@@@Z",
-  "evidence": "agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was Unknown70F250Class::Unknown70F250Class",
-  "replaces": "??0Unknown70F250Class@@QAE@PAVSimplePositionalUpdatePacketClass@@@Z"
+  "symbol": "??0LinearNode@@QAE@PAVSimplePositionalUpdatePacketClass@@@Z",
+  "evidence": "thunk order (AP2, run 2026-12-04): the class's retail name: its constructors, destructors and attested virtuals land in their slots' near parts under it (classtest.py: 3 to 9 slots per class, one candidate of 1,409 to 4,446; chance < 1e-6 per class) Earlier: agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was Unknown70F250Class::Unknown70F250Class",
+  "replaces": "??0SimpleNodeClass@@QAE@PAVSimplePositionalUpdatePacketClass@@@Z"
  },
  {
   "address": "0x70F350",
-  "symbol": "??_GSimpleNodeClass@@UAEPAXI@Z",
-  "evidence": "agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was Unknown70F250Class::scalar deleting dtor",
-  "replaces": "??_GUnknown70F250Class@@UAEPAXI@Z"
+  "symbol": "??_GLinearNode@@UAEPAXI@Z",
+  "evidence": "thunk order (AP2, run 2026-12-04): the class's retail name: its constructors, destructors and attested virtuals land in their slots' near parts under it (classtest.py: 3 to 9 slots per class, one candidate of 1,409 to 4,446; chance < 1e-6 per class) Earlier: agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was Unknown70F250Class::scalar deleting dtor",
+  "replaces": "??_GSimpleNodeClass@@UAEPAXI@Z"
  },
  {
   "address": "0x70F380",
-  "symbol": "??1SimpleNodeClass@@UAE@XZ",
-  "evidence": "agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was Unknown70F250Class::~Unknown70F250Class",
-  "replaces": "??1Unknown70F250Class@@UAE@XZ"
+  "symbol": "??1LinearNode@@UAE@XZ",
+  "evidence": "thunk order (AP2, run 2026-12-04): the class's retail name: its constructors, destructors and attested virtuals land in their slots' near parts under it (classtest.py: 3 to 9 slots per class, one candidate of 1,409 to 4,446; chance < 1e-6 per class) Earlier: agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was Unknown70F250Class::~Unknown70F250Class",
+  "replaces": "??1SimpleNodeClass@@UAE@XZ"
  },
  {
   "address": "0x70F3A0",
-  "symbol": "?Get_State@SimpleNodeClass@@UAEXIPAVVector3@@PAVQuaternion@@0PAM0_N@Z",
-  "evidence": "thunk order (AP2, run 2026-12-04): StateNode's virtuals take an unsigned int time: Get_Position 0x70F040, Get_Orientation 0x70F090, Get_Speed 0x70F150 and Get_Rotation_Rate 0x70F180 hit their slots only so (joint chance ~2e-11), Set_Motion is on the order with it; Get_State: FormationNode's 0x714410 hits (chance 0.011)",
-  "replaces": "?Unknown_1C@SimpleNodeClass@@UAEXHPAVVector3@@PAVQuaternion@@0PAM0_N@Z"
+  "symbol": "?Get_State@LinearNode@@UAEXIPAVVector3@@PAVQuaternion@@0PAM0_N@Z",
+  "evidence": "thunk order (AP2, run 2026-12-04): the class's retail name: its constructors, destructors and attested virtuals land in their slots' near parts under it (classtest.py: 3 to 9 slots per class, one candidate of 1,409 to 4,446; chance < 1e-6 per class) Earlier: agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was Unknown70F250Class::Unknown_1C",
+  "replaces": "?Get_State@SimpleNodeClass@@UAEXIPAVVector3@@PAVQuaternion@@0PAM0_N@Z"
  },
  {
   "address": "0x70F4C0",
-  "symbol": "?Unknown_18@SimpleNodeClass@@UAE?AVVector3@@I@Z",
-  "evidence": "thunk order (AP2, run 2026-12-04): StateNode's virtuals take an unsigned int time: Get_Position 0x70F040, Get_Orientation 0x70F090, Get_Speed 0x70F150 and Get_Rotation_Rate 0x70F180 hit their slots only so (joint chance ~2e-11), Set_Motion is on the order with it; Get_State: FormationNode's 0x714410 hits (chance 0.011)",
-  "replaces": "?Unknown_18@SimpleNodeClass@@UAE?AVVector3@@H@Z"
+  "symbol": "?Get_Desired_Rotation@LinearNode@@UAE?AVVector3@@I@Z",
+  "evidence": "thunk order (AP2, run 2026-12-04): Get_Desired_Rotation lands in its slots' near parts (memtest.py; the declaration's tag has the figures) Earlier: agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was Unknown70F250Class::Unknown_18",
+  "replaces": "?Unknown_18@LinearNode@@UAE?AVVector3@@I@Z"
  },
  {
   "address": "0x710110",
-  "symbol": "??0AdvancedNodeClass@@QAE@PAVAdvancedPositionalUpdatePacketClass@@@Z",
-  "evidence": "agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was Unknown710110Class::Unknown710110Class",
-  "replaces": "??0Unknown710110Class@@QAE@PAVAdvancedPositionalUpdatePacketClass@@@Z"
+  "symbol": "??0ShipNode@@QAE@PAVAdvancedPositionalUpdatePacketClass@@@Z",
+  "evidence": "thunk order (AP2, run 2026-12-04): the class's retail name: its constructors, destructors and attested virtuals land in their slots' near parts under it (classtest.py: 3 to 9 slots per class, one candidate of 1,409 to 4,446; chance < 1e-6 per class) Earlier: agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was Unknown710110Class::Unknown710110Class",
+  "replaces": "??0AdvancedNodeClass@@QAE@PAVAdvancedPositionalUpdatePacketClass@@@Z"
  },
  {
   "address": "0x7101E0",
-  "symbol": "??_GAdvancedNodeClass@@UAEPAXI@Z",
-  "evidence": "agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was Unknown710110Class::scalar deleting dtor",
-  "replaces": "??_GUnknown710110Class@@UAEPAXI@Z"
+  "symbol": "??_GShipNode@@UAEPAXI@Z",
+  "evidence": "thunk order (AP2, run 2026-12-04): the class's retail name: its constructors, destructors and attested virtuals land in their slots' near parts under it (classtest.py: 3 to 9 slots per class, one candidate of 1,409 to 4,446; chance < 1e-6 per class) Earlier: agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was Unknown710110Class::scalar deleting dtor",
+  "replaces": "??_GAdvancedNodeClass@@UAEPAXI@Z"
  },
  {
   "address": "0x710210",
-  "symbol": "??1AdvancedNodeClass@@UAE@XZ",
-  "evidence": "agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was Unknown710110Class::~Unknown710110Class",
-  "replaces": "??1Unknown710110Class@@UAE@XZ"
+  "symbol": "??1ShipNode@@UAE@XZ",
+  "evidence": "thunk order (AP2, run 2026-12-04): the class's retail name: its constructors, destructors and attested virtuals land in their slots' near parts under it (classtest.py: 3 to 9 slots per class, one candidate of 1,409 to 4,446; chance < 1e-6 per class) Earlier: agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was Unknown710110Class::~Unknown710110Class",
+  "replaces": "??1AdvancedNodeClass@@UAE@XZ"
  },
  {
   "address": "0x710230",
-  "symbol": "??0AdvancedNodeClass@@QAE@XZ",
-  "evidence": "agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was Unknown710110Class::Unknown710110Class",
-  "replaces": "??0Unknown710110Class@@QAE@XZ"
+  "symbol": "??0ShipNode@@QAE@XZ",
+  "evidence": "thunk order (AP2, run 2026-12-04): the class's retail name: its constructors, destructors and attested virtuals land in their slots' near parts under it (classtest.py: 3 to 9 slots per class, one candidate of 1,409 to 4,446; chance < 1e-6 per class) Earlier: agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was Unknown710110Class::Unknown710110Class",
+  "replaces": "??0AdvancedNodeClass@@QAE@XZ"
  },
  {
   "address": "0x710260",
-  "symbol": "?Unknown_710260@AdvancedNodeClass@@QAEPAVStateNode@@XZ",
-  "evidence": "agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was Unknown710110Class::Unknown_710260",
-  "replaces": "?Unknown_710260@Unknown710110Class@@QAEPAVStateNode@@XZ"
+  "symbol": "?Unknown_710260@ShipNode@@QAEPAVStateNode@@XZ",
+  "evidence": "thunk order (AP2, run 2026-12-04): the class's retail name: its constructors, destructors and attested virtuals land in their slots' near parts under it (classtest.py: 3 to 9 slots per class, one candidate of 1,409 to 4,446; chance < 1e-6 per class) Earlier: agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was Unknown710110Class::Unknown_710260",
+  "replaces": "?Unknown_710260@AdvancedNodeClass@@QAEPAVStateNode@@XZ"
  },
  {
   "address": "0x7102B0",
-  "symbol": "?Set_Motion@AdvancedNodeClass@@UAEXIPAM000@Z",
-  "evidence": "agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was Unknown710110Class::Set_Motion",
-  "replaces": "?Set_Motion@Unknown710110Class@@UAEXHPAM000@Z"
+  "symbol": "?Set_Motion@ShipNode@@UAEXIPAM000@Z",
+  "evidence": "thunk order (AP2, run 2026-12-04): the class's retail name: its constructors, destructors and attested virtuals land in their slots' near parts under it (classtest.py: 3 to 9 slots per class, one candidate of 1,409 to 4,446; chance < 1e-6 per class) Earlier: agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was Unknown710110Class::Set_Motion",
+  "replaces": "?Set_Motion@AdvancedNodeClass@@UAEXIPAM000@Z"
  },
  {
   "address": "0x710410",
-  "symbol": "?End_Tilt@AdvancedNodeClass@@UAEXIM@Z",
-  "evidence": "thunk order (AP2, run 2026-12-04): StateNode's virtuals take an unsigned int time: Get_Position 0x70F040, Get_Orientation 0x70F090, Get_Speed 0x70F150 and Get_Rotation_Rate 0x70F180 hit their slots only so (joint chance ~2e-11), Set_Motion is on the order with it; Get_State: FormationNode's 0x714410 hits (chance 0.011)",
-  "replaces": "?End_Tilt@AdvancedNodeClass@@UAEXHM@Z"
+  "symbol": "?End_Tilt@ShipNode@@UAEXIM@Z",
+  "evidence": "thunk order (AP2, run 2026-12-04): the class's retail name: its constructors, destructors and attested virtuals land in their slots' near parts under it (classtest.py: 3 to 9 slots per class, one candidate of 1,409 to 4,446; chance < 1e-6 per class) Earlier: agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was Unknown710110Class::End_Tilt",
+  "replaces": "?End_Tilt@AdvancedNodeClass@@UAEXIM@Z"
  },
  {
   "address": "0x7104A0",
-  "symbol": "?Unknown_7104A0@AdvancedNodeClass@@QAE_NXZ",
-  "evidence": "agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was Unknown710110Class::Unknown_7104A0",
-  "replaces": "?Unknown_7104A0@Unknown710110Class@@QAE_NXZ"
+  "symbol": "?Unknown_7104A0@ShipNode@@QAE_NXZ",
+  "evidence": "thunk order (AP2, run 2026-12-04): the class's retail name: its constructors, destructors and attested virtuals land in their slots' near parts under it (classtest.py: 3 to 9 slots per class, one candidate of 1,409 to 4,446; chance < 1e-6 per class) Earlier: agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was Unknown710110Class::Unknown_7104A0",
+  "replaces": "?Unknown_7104A0@AdvancedNodeClass@@QAE_NXZ"
  },
  {
   "address": "0x7109D0",
-  "symbol": "??_GAdvancedMotionClass@@UAEPAXI@Z",
-  "evidence": "agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was Unknown710530Class::scalar deleting dtor",
-  "replaces": "??_GUnknown710530Class@@UAEPAXI@Z"
+  "symbol": "??_GShipState@@UAEPAXI@Z",
+  "evidence": "thunk order (AP2, run 2026-12-04): the class's retail name: its constructors, destructors and attested virtuals land in their slots' near parts under it (classtest.py: 3 to 9 slots per class, one candidate of 1,409 to 4,446; chance < 1e-6 per class) Earlier: agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was Unknown710530Class::scalar deleting dtor",
+  "replaces": "??_GAdvancedMotionClass@@UAEPAXI@Z"
  },
  {
   "address": "0x710A00",
-  "symbol": "??1AdvancedMotionClass@@UAE@XZ",
-  "evidence": "agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was Unknown710530Class::~Unknown710530Class",
-  "replaces": "??1Unknown710530Class@@UAE@XZ"
+  "symbol": "??1ShipState@@UAE@XZ",
+  "evidence": "thunk order (AP2, run 2026-12-04): the class's retail name: its constructors, destructors and attested virtuals land in their slots' near parts under it (classtest.py: 3 to 9 slots per class, one candidate of 1,409 to 4,446; chance < 1e-6 per class) Earlier: agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was Unknown710530Class::~Unknown710530Class",
+  "replaces": "??1AdvancedMotionClass@@UAE@XZ"
  },
  {
   "address": "0x710A20",
-  "symbol": "?Unknown_08@AdvancedMotionClass@@UAEXXZ",
-  "evidence": "agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was Unknown710530Class::Unknown_08",
-  "replaces": "?Unknown_08@Unknown710530Class@@UAEXXZ"
+  "symbol": "?Tick@ShipState@@UAEXXZ",
+  "evidence": "thunk order (AP2, run 2026-12-04): Tick lands in its slots' near parts (memtest.py; the declaration's tag has the figures) Earlier: agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was Unknown710530Class::Unknown_08",
+  "replaces": "?Unknown_08@ShipState@@UAEXXZ"
  },
  {
   "address": "0x711050",
-  "symbol": "?Unknown_711050@AdvancedMotionClass@@QAEXXZ",
-  "evidence": "agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was Unknown710530Class::Unknown_711050",
-  "replaces": "?Unknown_711050@Unknown710530Class@@QAEXXZ"
+  "symbol": "?Unknown_711050@ShipState@@QAEXXZ",
+  "evidence": "thunk order (AP2, run 2026-12-04): the class's retail name: its constructors, destructors and attested virtuals land in their slots' near parts under it (classtest.py: 3 to 9 slots per class, one candidate of 1,409 to 4,446; chance < 1e-6 per class) Earlier: agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was Unknown710530Class::Unknown_711050",
+  "replaces": "?Unknown_711050@AdvancedMotionClass@@QAEXXZ"
  },
  {
   "address": "0x711490",
-  "symbol": "?Unknown_711490@AdvancedMotionClass@@QAE_NXZ",
-  "evidence": "agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was Unknown710530Class::Unknown_711490",
-  "replaces": "?Unknown_711490@Unknown710530Class@@QAE_NXZ"
+  "symbol": "?Unknown_711490@ShipState@@QAE_NXZ",
+  "evidence": "thunk order (AP2, run 2026-12-04): the class's retail name: its constructors, destructors and attested virtuals land in their slots' near parts under it (classtest.py: 3 to 9 slots per class, one candidate of 1,409 to 4,446; chance < 1e-6 per class) Earlier: agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was Unknown710530Class::Unknown_711490",
+  "replaces": "?Unknown_711490@AdvancedMotionClass@@QAE_NXZ"
  },
  {
   "address": "0x711520",
-  "symbol": "?Unknown_04@AdvancedMotionClass@@UAEXI@Z",
-  "evidence": "agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was Unknown710530Class::Unknown_04",
-  "replaces": "?Unknown_04@Unknown710530Class@@UAEXI@Z"
+  "symbol": "?Update@ShipState@@UAEXI@Z",
+  "evidence": "thunk order (AP2, run 2026-12-04): Update lands in its slots' near parts (memtest.py; the declaration's tag has the figures) Earlier: agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was Unknown710530Class::Unknown_04",
+  "replaces": "?Unknown_04@ShipState@@UAEXI@Z"
  },
  {
   "address": "0x7115F0",
-  "symbol": "?Unknown_0C@AdvancedMotionClass@@UAEPAVUnknown710030Class@@XZ",
-  "evidence": "agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was Unknown710530Class::Unknown_0C",
-  "replaces": "?Unknown_0C@Unknown710530Class@@UAEPAVUnknown710030Class@@XZ"
+  "symbol": "?Clone@ShipState@@UAEPAVSimState@@XZ",
+  "evidence": "thunk order (AP2, run 2026-12-04): Clone lands in its slots' near parts (memtest.py; the declaration's tag has the figures) Earlier: agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was Unknown710530Class::Unknown_0C",
+  "replaces": "?Unknown_0C@ShipState@@UAEPAVSimState@@XZ"
  },
  {
   "address": "0x7117A0",
-  "symbol": "?Unknown_10@AdvancedMotionClass@@UAEPAVMatrix3D@@XZ",
-  "evidence": "agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was Unknown710530Class::Unknown_10",
-  "replaces": "?Unknown_10@Unknown710530Class@@UAEPAVMatrix3D@@XZ"
+  "symbol": "?Get_Matrix@ShipState@@UAEAAVMatrix3D@@XZ",
+  "evidence": "thunk order (AP2, run 2026-12-04): Get_Matrix lands in its slots' near parts (memtest.py; the declaration's tag has the figures) Earlier: agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was Unknown710530Class::Unknown_10",
+  "replaces": "?Unknown_10@ShipState@@UAEPAVMatrix3D@@XZ"
  },
  {
   "address": "0x7117D0",
-  "symbol": "?Unknown_14@AdvancedMotionClass@@UAE?AVVector3@@XZ",
-  "evidence": "agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was Unknown710530Class::Unknown_14",
-  "replaces": "?Unknown_14@Unknown710530Class@@UAE?AVVector3@@XZ"
+  "symbol": "?Get_Velocity@ShipState@@UAE?AVVector3@@XZ",
+  "evidence": "thunk order (AP2, run 2026-12-04): Get_Velocity lands in its slots' near parts (memtest.py; the declaration's tag has the figures) Earlier: agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was Unknown710530Class::Unknown_14",
+  "replaces": "?Unknown_14@ShipState@@UAE?AVVector3@@XZ"
  },
  {
   "address": "0x711930",
-  "symbol": "?Unknown_18@AdvancedMotionClass@@UAEMXZ",
-  "evidence": "agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was Unknown710530Class::Unknown_18",
-  "replaces": "?Unknown_18@Unknown710530Class@@UAEMXZ"
+  "symbol": "?Get_Speed@ShipState@@UAEMXZ",
+  "evidence": "thunk order (AP2, run 2026-12-04): Get_Speed lands in its slots' near parts (memtest.py; the declaration's tag has the figures) Earlier: agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was Unknown710530Class::Unknown_18",
+  "replaces": "?Unknown_18@ShipState@@UAEMXZ"
  },
  {
   "address": "0x711950",
-  "symbol": "?Unknown_1C@AdvancedMotionClass@@UAE?AVVector3@@XZ",
-  "evidence": "agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was Unknown710530Class::Unknown_1C",
-  "replaces": "?Unknown_1C@Unknown710530Class@@UAE?AVVector3@@XZ"
+  "symbol": "?Get_Rotation_Rate@ShipState@@UAE?AVVector3@@XZ",
+  "evidence": "thunk order (AP2, run 2026-12-04): Get_Rotation_Rate lands in its slots' near parts (memtest.py; the declaration's tag has the figures) Earlier: agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was Unknown710530Class::Unknown_1C",
+  "replaces": "?Unknown_1C@ShipState@@UAE?AVVector3@@XZ"
  },
  {
   "address": "0x711980",
-  "symbol": "?Unknown_20@AdvancedMotionClass@@UAE?AVVector3@@XZ",
-  "evidence": "agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was Unknown710530Class::Unknown_20",
-  "replaces": "?Unknown_20@Unknown710530Class@@UAE?AVVector3@@XZ"
+  "symbol": "?Get_Desired_Rotation@ShipState@@UBE?AVVector3@@XZ",
+  "evidence": "thunk order (AP2, run 2026-12-04): Get_Desired_Rotation lands in its slots' near parts (memtest.py; the declaration's tag has the figures) Earlier: agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was Unknown710530Class::Unknown_20",
+  "replaces": "?Unknown_20@ShipState@@UAE?AVVector3@@XZ"
  },
  {
   "address": "0x7119B0",
-  "symbol": "??0HermiteBlendNodeClass@@QAE@PAVStateNode@@0II@Z",
-  "evidence": "agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was Unknown7119B0Class::Unknown7119B0Class",
-  "replaces": "??0Unknown7119B0Class@@QAE@PAVStateNode@@0II@Z"
+  "symbol": "??0HermiteNode@@QAE@PAVStateNode@@0II@Z",
+  "evidence": "thunk order (AP2, run 2026-12-04): the class's retail name: its constructors, destructors and attested virtuals land in their slots' near parts under it (classtest.py: 3 to 9 slots per class, one candidate of 1,409 to 4,446; chance < 1e-6 per class) Earlier: agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was Unknown7119B0Class::Unknown7119B0Class",
+  "replaces": "??0HermiteBlendNodeClass@@QAE@PAVStateNode@@0II@Z"
  },
  {
   "address": "0x711C50",
-  "symbol": "??_GHermiteBlendNodeClass@@UAEPAXI@Z",
-  "evidence": "agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was Unknown7119B0Class::scalar deleting dtor",
-  "replaces": "??_GUnknown7119B0Class@@UAEPAXI@Z"
+  "symbol": "??_GHermiteNode@@UAEPAXI@Z",
+  "evidence": "thunk order (AP2, run 2026-12-04): the class's retail name: its constructors, destructors and attested virtuals land in their slots' near parts under it (classtest.py: 3 to 9 slots per class, one candidate of 1,409 to 4,446; chance < 1e-6 per class) Earlier: agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was Unknown7119B0Class::scalar deleting dtor",
+  "replaces": "??_GHermiteBlendNodeClass@@UAEPAXI@Z"
  },
  {
   "address": "0x711C80",
-  "symbol": "??1HermiteBlendNodeClass@@UAE@XZ",
-  "evidence": "agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was Unknown7119B0Class::~Unknown7119B0Class",
-  "replaces": "??1Unknown7119B0Class@@UAE@XZ"
+  "symbol": "??1HermiteNode@@UAE@XZ",
+  "evidence": "thunk order (AP2, run 2026-12-04): the class's retail name: its constructors, destructors and attested virtuals land in their slots' near parts under it (classtest.py: 3 to 9 slots per class, one candidate of 1,409 to 4,446; chance < 1e-6 per class) Earlier: agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was Unknown7119B0Class::~Unknown7119B0Class",
+  "replaces": "??1HermiteBlendNodeClass@@UAE@XZ"
  },
  {
   "address": "0x711D10",
-  "symbol": "?Unknown_28@HermiteBlendNodeClass@@UAEPAVStateNode@@I@Z",
-  "evidence": "thunk order (AP2, run 2026-12-04): StateNode's virtuals take an unsigned int time: Get_Position 0x70F040, Get_Orientation 0x70F090, Get_Speed 0x70F150 and Get_Rotation_Rate 0x70F180 hit their slots only so (joint chance ~2e-11), Set_Motion is on the order with it; Get_State: FormationNode's 0x714410 hits (chance 0.011)",
-  "replaces": "?Unknown_28@HermiteBlendNodeClass@@UAEPAVStateNode@@H@Z"
+  "symbol": "?Compact@HermiteNode@@UAEPAVStateNode@@I@Z",
+  "evidence": "thunk order (AP2, run 2026-12-04): with StateNode's 0x70F300 and LerpNode's 0x712D60, joint ~1e-9 Earlier: agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was Unknown7119B0Class::Unknown_28",
+  "replaces": "?Unknown_28@HermiteNode@@UAEPAVStateNode@@I@Z"
  },
  {
   "address": "0x711D60",
-  "symbol": "?Get_State@HermiteBlendNodeClass@@UAEXIPAVVector3@@PAVQuaternion@@0PAM0_N@Z",
-  "evidence": "thunk order (AP2, run 2026-12-04): StateNode's virtuals take an unsigned int time: Get_Position 0x70F040, Get_Orientation 0x70F090, Get_Speed 0x70F150 and Get_Rotation_Rate 0x70F180 hit their slots only so (joint chance ~2e-11), Set_Motion is on the order with it; Get_State: FormationNode's 0x714410 hits (chance 0.011)",
-  "replaces": "?Unknown_1C@HermiteBlendNodeClass@@UAEXHPAVVector3@@PAVQuaternion@@0PAM0_N@Z"
+  "symbol": "?Get_State@HermiteNode@@UAEXIPAVVector3@@PAVQuaternion@@0PAM0_N@Z",
+  "evidence": "thunk order (AP2, run 2026-12-04): the class's retail name: its constructors, destructors and attested virtuals land in their slots' near parts under it (classtest.py: 3 to 9 slots per class, one candidate of 1,409 to 4,446; chance < 1e-6 per class) Earlier: agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was Unknown7119B0Class::Unknown_1C",
+  "replaces": "?Get_State@HermiteBlendNodeClass@@UAEXIPAVVector3@@PAVQuaternion@@0PAM0_N@Z"
  },
  {
   "address": "0x7120A0",
-  "symbol": "?Unknown_18@HermiteBlendNodeClass@@UAE?AVVector3@@I@Z",
-  "evidence": "thunk order (AP2, run 2026-12-04): StateNode's virtuals take an unsigned int time: Get_Position 0x70F040, Get_Orientation 0x70F090, Get_Speed 0x70F150 and Get_Rotation_Rate 0x70F180 hit their slots only so (joint chance ~2e-11), Set_Motion is on the order with it; Get_State: FormationNode's 0x714410 hits (chance 0.011)",
-  "replaces": "?Unknown_18@HermiteBlendNodeClass@@UAE?AVVector3@@H@Z"
+  "symbol": "?Get_Desired_Rotation@HermiteNode@@UAE?AVVector3@@I@Z",
+  "evidence": "thunk order (AP2, run 2026-12-04): Get_Desired_Rotation lands in its slots' near parts (memtest.py; the declaration's tag has the figures) Earlier: agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was Unknown7119B0Class::Unknown_18",
+  "replaces": "?Unknown_18@HermiteNode@@UAE?AVVector3@@I@Z"
  },
  {
   "address": "0x7120F0",
-  "symbol": "?Set_Motion@HermiteBlendNodeClass@@UAEXIPAM000@Z",
-  "evidence": "agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was Unknown7119B0Class::Set_Motion",
-  "replaces": "?Set_Motion@Unknown7119B0Class@@UAEXHPAM000@Z"
+  "symbol": "?Set_Motion@HermiteNode@@UAEXIPAM000@Z",
+  "evidence": "thunk order (AP2, run 2026-12-04): the class's retail name: its constructors, destructors and attested virtuals land in their slots' near parts under it (classtest.py: 3 to 9 slots per class, one candidate of 1,409 to 4,446; chance < 1e-6 per class) Earlier: agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was Unknown7119B0Class::Set_Motion",
+  "replaces": "?Set_Motion@HermiteBlendNodeClass@@UAEXIPAM000@Z"
  },
  {
   "address": "0x712170",
-  "symbol": "?Unknown_712170@HermiteBlendNodeClass@@QAEXHPAVVector3@@0@Z",
-  "evidence": "agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was Unknown7119B0Class::Unknown_712170",
-  "replaces": "?Unknown_712170@Unknown7119B0Class@@QAEXHPAVVector3@@0@Z"
+  "symbol": "?Unknown_712170@HermiteNode@@QAEXHPAVVector3@@0@Z",
+  "evidence": "thunk order (AP2, run 2026-12-04): the class's retail name: its constructors, destructors and attested virtuals land in their slots' near parts under it (classtest.py: 3 to 9 slots per class, one candidate of 1,409 to 4,446; chance < 1e-6 per class) Earlier: agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was Unknown7119B0Class::Unknown_712170",
+  "replaces": "?Unknown_712170@HermiteBlendNodeClass@@QAEXHPAVVector3@@0@Z"
  },
  {
   "address": "0x712480",
-  "symbol": "?Restart_Blend@HermiteBlendNodeClass@@QAEXH@Z",
-  "evidence": "agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was Unknown7119B0Class::Unknown_712480",
-  "replaces": "?Unknown_712480@Unknown7119B0Class@@QAEXH@Z"
+  "symbol": "?Restart_Blend@HermiteNode@@QAEXH@Z",
+  "evidence": "thunk order (AP2, run 2026-12-04): the class's retail name: its constructors, destructors and attested virtuals land in their slots' near parts under it (classtest.py: 3 to 9 slots per class, one candidate of 1,409 to 4,446; chance < 1e-6 per class) Earlier: agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was Unknown7119B0Class::Unknown_712480",
+  "replaces": "?Restart_Blend@HermiteBlendNodeClass@@QAEXH@Z"
  },
  {
   "address": "0x712DB0",
@@ -14946,14 +14946,14 @@
  {
   "address": "0x712FA0",
   "symbol": "?Get_State@CachedBlendNodeClass@@UAEXIPAVVector3@@PAVQuaternion@@0PAM0_N@Z",
-  "evidence": "thunk order (AP2, run 2026-12-04): StateNode's virtuals take an unsigned int time: Get_Position 0x70F040, Get_Orientation 0x70F090, Get_Speed 0x70F150 and Get_Rotation_Rate 0x70F180 hit their slots only so (joint chance ~2e-11), Set_Motion is on the order with it; Get_State: FormationNode's 0x714410 hits (chance 0.011)",
+  "evidence": "thunk order (AP2, run 2026-12-04): StateNode's virtuals take an unsigned int time: Get_Position 0x70F040, Get_Orientation 0x70F090, Get_Speed 0x70F150 and Get_Rotation_Rate 0x70F180 hit their slots only so (joint chance ~2e-11), Set_Motion is on the order with it; Get_State: FormationNode's 0x714410 hits (chance 0.011) Earlier: agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was Unknown712DB0Class::Unknown_1C",
   "replaces": "?Unknown_1C@CachedBlendNodeClass@@UAEXHPAVVector3@@PAVQuaternion@@0PAM0_N@Z"
  },
  {
   "address": "0x7132A0",
-  "symbol": "?Unknown_18@CachedBlendNodeClass@@UAE?AVVector3@@I@Z",
-  "evidence": "thunk order (AP2, run 2026-12-04): StateNode's virtuals take an unsigned int time: Get_Position 0x70F040, Get_Orientation 0x70F090, Get_Speed 0x70F150 and Get_Rotation_Rate 0x70F180 hit their slots only so (joint chance ~2e-11), Set_Motion is on the order with it; Get_State: FormationNode's 0x714410 hits (chance 0.011)",
-  "replaces": "?Unknown_18@CachedBlendNodeClass@@UAE?AVVector3@@H@Z"
+  "symbol": "?Get_Desired_Rotation@CachedBlendNodeClass@@UAE?AVVector3@@I@Z",
+  "evidence": "thunk order (AP2, run 2026-12-04): Get_Desired_Rotation lands in its slots' near parts (memtest.py; the declaration's tag has the figures) Earlier: agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was Unknown712DB0Class::Unknown_18",
+  "replaces": "?Unknown_18@CachedBlendNodeClass@@UAE?AVVector3@@I@Z"
  },
  {
   "address": "0x7132F0",
@@ -14970,92 +14970,92 @@
  {
   "address": "0x713450",
   "symbol": "?End_Tilt@CachedBlendNodeClass@@UAEXIM@Z",
-  "evidence": "thunk order (AP2, run 2026-12-04): StateNode's virtuals take an unsigned int time: Get_Position 0x70F040, Get_Orientation 0x70F090, Get_Speed 0x70F150 and Get_Rotation_Rate 0x70F180 hit their slots only so (joint chance ~2e-11), Set_Motion is on the order with it; Get_State: FormationNode's 0x714410 hits (chance 0.011)",
+  "evidence": "thunk order (AP2, run 2026-12-04): StateNode's virtuals take an unsigned int time: Get_Position 0x70F040, Get_Orientation 0x70F090, Get_Speed 0x70F150 and Get_Rotation_Rate 0x70F180 hit their slots only so (joint chance ~2e-11), Set_Motion is on the order with it; Get_State: FormationNode's 0x714410 hits (chance 0.011) Earlier: agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was Unknown712DB0Class::End_Tilt",
   "replaces": "?End_Tilt@CachedBlendNodeClass@@UAEXHM@Z"
  },
  {
   "address": "0x713520",
-  "symbol": "??0PlanetOrbitNodeClass@@QAE@PAVPlanetPositionalUpdatePacketClass@@PAVClientClass@@@Z",
-  "evidence": "agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was Unknown713520Class::Unknown713520Class",
-  "replaces": "??0Unknown713520Class@@QAE@PAVPlanetPositionalUpdatePacketClass@@PAVClientClass@@@Z"
+  "symbol": "??0PlanetNode@@QAE@PAVPlanetPositionalUpdatePacketClass@@PAVClientClass@@@Z",
+  "evidence": "thunk order (AP2, run 2026-12-04): the class's retail name: its constructors, destructors and attested virtuals land in their slots' near parts under it (classtest.py: 3 to 9 slots per class, one candidate of 1,409 to 4,446; chance < 1e-6 per class) Earlier: agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was Unknown713520Class::Unknown713520Class",
+  "replaces": "??0PlanetOrbitNodeClass@@QAE@PAVPlanetPositionalUpdatePacketClass@@PAVClientClass@@@Z"
  },
  {
   "address": "0x7135A0",
-  "symbol": "??_GPlanetOrbitNodeClass@@UAEPAXI@Z",
-  "evidence": "agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was Unknown713520Class::scalar deleting dtor",
-  "replaces": "??_GUnknown713520Class@@UAEPAXI@Z"
+  "symbol": "??_GPlanetNode@@UAEPAXI@Z",
+  "evidence": "thunk order (AP2, run 2026-12-04): the class's retail name: its constructors, destructors and attested virtuals land in their slots' near parts under it (classtest.py: 3 to 9 slots per class, one candidate of 1,409 to 4,446; chance < 1e-6 per class) Earlier: agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was Unknown713520Class::scalar deleting dtor",
+  "replaces": "??_GPlanetOrbitNodeClass@@UAEPAXI@Z"
  },
  {
   "address": "0x7135D0",
-  "symbol": "??1PlanetOrbitNodeClass@@UAE@XZ",
-  "evidence": "agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was Unknown713520Class::~Unknown713520Class",
-  "replaces": "??1Unknown713520Class@@UAE@XZ"
+  "symbol": "??1PlanetNode@@UAE@XZ",
+  "evidence": "thunk order (AP2, run 2026-12-04): the class's retail name: its constructors, destructors and attested virtuals land in their slots' near parts under it (classtest.py: 3 to 9 slots per class, one candidate of 1,409 to 4,446; chance < 1e-6 per class) Earlier: agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was Unknown713520Class::~Unknown713520Class",
+  "replaces": "??1PlanetOrbitNodeClass@@UAE@XZ"
  },
  {
   "address": "0x7135F0",
-  "symbol": "?Get_Orbit_Center@PlanetOrbitNodeClass@@QAE_NHHPAVVector3@@@Z",
-  "evidence": "agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was Unknown713520Class::Unknown_7135F0",
-  "replaces": "?Unknown_7135F0@Unknown713520Class@@QAE_NHHPAVVector3@@@Z"
+  "symbol": "?Get_Orbit_Center@PlanetNode@@QAE_NHHPAVVector3@@@Z",
+  "evidence": "thunk order (AP2, run 2026-12-04): the class's retail name: its constructors, destructors and attested virtuals land in their slots' near parts under it (classtest.py: 3 to 9 slots per class, one candidate of 1,409 to 4,446; chance < 1e-6 per class) Earlier: agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was Unknown713520Class::Unknown_7135F0",
+  "replaces": "?Get_Orbit_Center@PlanetOrbitNodeClass@@QAE_NHHPAVVector3@@@Z"
  },
  {
   "address": "0x713670",
-  "symbol": "?Get_State@PlanetOrbitNodeClass@@UAEXIPAVVector3@@PAVQuaternion@@0PAM0_N@Z",
-  "evidence": "thunk order (AP2, run 2026-12-04): StateNode's virtuals take an unsigned int time: Get_Position 0x70F040, Get_Orientation 0x70F090, Get_Speed 0x70F150 and Get_Rotation_Rate 0x70F180 hit their slots only so (joint chance ~2e-11), Set_Motion is on the order with it; Get_State: FormationNode's 0x714410 hits (chance 0.011)",
-  "replaces": "?Unknown_1C@PlanetOrbitNodeClass@@UAEXHPAVVector3@@PAVQuaternion@@0PAM0_N@Z"
+  "symbol": "?Get_State@PlanetNode@@UAEXIPAVVector3@@PAVQuaternion@@0PAM0_N@Z",
+  "evidence": "thunk order (AP2, run 2026-12-04): the class's retail name: its constructors, destructors and attested virtuals land in their slots' near parts under it (classtest.py: 3 to 9 slots per class, one candidate of 1,409 to 4,446; chance < 1e-6 per class) Earlier: agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was Unknown713520Class::Unknown_1C",
+  "replaces": "?Get_State@PlanetOrbitNodeClass@@UAEXIPAVVector3@@PAVQuaternion@@0PAM0_N@Z"
  },
  {
   "address": "0x713ED0",
-  "symbol": "?Unknown_1C@ComponentMotionClass@@UAE?AVVector3@@XZ",
-  "evidence": "agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was Unknown713D70Class::Unknown_1C",
-  "replaces": "?Unknown_1C@Unknown713D70Class@@UAE?AVVector3@@XZ"
+  "symbol": "?Get_Rotation_Rate@ComponentState@@UAE?AVVector3@@XZ",
+  "evidence": "thunk order (AP2, run 2026-12-04): Get_Rotation_Rate lands in its slots' near parts (memtest.py; the declaration's tag has the figures) Earlier: agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was Unknown713D70Class::Unknown_1C",
+  "replaces": "?Unknown_1C@ComponentState@@UAE?AVVector3@@XZ"
  },
  {
   "address": "0x713F00",
-  "symbol": "??_GComponentMotionClass@@UAEPAXI@Z",
-  "evidence": "agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was Unknown713D70Class::scalar deleting dtor",
-  "replaces": "??_GUnknown713D70Class@@UAEPAXI@Z"
+  "symbol": "??_GComponentState@@UAEPAXI@Z",
+  "evidence": "thunk order (AP2, run 2026-12-04): the class's retail name: its constructors, destructors and attested virtuals land in their slots' near parts under it (classtest.py: 3 to 9 slots per class, one candidate of 1,409 to 4,446; chance < 1e-6 per class) Earlier: agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was Unknown713D70Class::scalar deleting dtor",
+  "replaces": "??_GComponentMotionClass@@UAEPAXI@Z"
  },
  {
   "address": "0x713F30",
-  "symbol": "??0ComponentMotionClass@@QAE@ABV0@@Z",
-  "evidence": "agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was Unknown713D70Class::Unknown713D70Class",
-  "replaces": "??0Unknown713D70Class@@QAE@ABV0@@Z"
+  "symbol": "??0ComponentState@@QAE@ABV0@@Z",
+  "evidence": "thunk order (AP2, run 2026-12-04): the class's retail name: its constructors, destructors and attested virtuals land in their slots' near parts under it (classtest.py: 3 to 9 slots per class, one candidate of 1,409 to 4,446; chance < 1e-6 per class) Earlier: agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was Unknown713D70Class::Unknown713D70Class",
+  "replaces": "??0ComponentMotionClass@@QAE@ABV0@@Z"
  },
  {
   "address": "0x713FF0",
-  "symbol": "??1ComponentMotionClass@@UAE@XZ",
-  "evidence": "agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was Unknown713D70Class::~Unknown713D70Class",
-  "replaces": "??1Unknown713D70Class@@UAE@XZ"
+  "symbol": "??1ComponentState@@UAE@XZ",
+  "evidence": "thunk order (AP2, run 2026-12-04): the class's retail name: its constructors, destructors and attested virtuals land in their slots' near parts under it (classtest.py: 3 to 9 slots per class, one candidate of 1,409 to 4,446; chance < 1e-6 per class) Earlier: agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was Unknown713D70Class::~Unknown713D70Class",
+  "replaces": "??1ComponentMotionClass@@UAE@XZ"
  },
  {
   "address": "0x714010",
-  "symbol": "?Unknown_0C@ComponentMotionClass@@UAEPAVUnknown710030Class@@XZ",
-  "evidence": "agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was Unknown713D70Class::Unknown_0C",
-  "replaces": "?Unknown_0C@Unknown713D70Class@@UAEPAVUnknown710030Class@@XZ"
+  "symbol": "?Clone@ComponentState@@UAEPAVSimState@@XZ",
+  "evidence": "thunk order (AP2, run 2026-12-04): Clone lands in its slots' near parts (memtest.py; the declaration's tag has the figures) Earlier: agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was Unknown713D70Class::Unknown_0C",
+  "replaces": "?Unknown_0C@ComponentState@@UAEPAVSimState@@XZ"
  },
  {
   "address": "0x7141D0",
-  "symbol": "?Unknown_08@ComponentMotionClass@@UAEXXZ",
-  "evidence": "agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was Unknown713D70Class::Unknown_08",
-  "replaces": "?Unknown_08@Unknown713D70Class@@UAEXXZ"
+  "symbol": "?Tick@ComponentState@@UAEXXZ",
+  "evidence": "thunk order (AP2, run 2026-12-04): Tick lands in its slots' near parts (memtest.py; the declaration's tag has the figures) Earlier: agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was Unknown713D70Class::Unknown_08",
+  "replaces": "?Unknown_08@ComponentState@@UAEXXZ"
  },
  {
   "address": "0x714250",
-  "symbol": "?Unknown_10@ComponentMotionClass@@UAEPAVMatrix3D@@XZ",
-  "evidence": "agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was Unknown713D70Class::Unknown_10",
-  "replaces": "?Unknown_10@Unknown713D70Class@@UAEPAVMatrix3D@@XZ"
+  "symbol": "?Get_Matrix@ComponentState@@UAEAAVMatrix3D@@XZ",
+  "evidence": "thunk order (AP2, run 2026-12-04): Get_Matrix lands in its slots' near parts (memtest.py; the declaration's tag has the figures) Earlier: agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was Unknown713D70Class::Unknown_10",
+  "replaces": "?Unknown_10@ComponentState@@UAEPAVMatrix3D@@XZ"
  },
  {
   "address": "0x714270",
-  "symbol": "?Unknown_18@ComponentMotionClass@@UAEMXZ",
-  "evidence": "agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was Unknown713D70Class::Unknown_18",
-  "replaces": "?Unknown_18@Unknown713D70Class@@UAEMXZ"
+  "symbol": "?Get_Speed@ComponentState@@UAEMXZ",
+  "evidence": "thunk order (AP2, run 2026-12-04): Get_Speed lands in its slots' near parts (memtest.py; the declaration's tag has the figures) Earlier: agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was Unknown713D70Class::Unknown_18",
+  "replaces": "?Unknown_18@ComponentState@@UAEMXZ"
  },
  {
   "address": "0x7142C0",
-  "symbol": "?Unknown_14@ComponentMotionClass@@UAE?AVVector3@@XZ",
-  "evidence": "agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was Unknown713D70Class::Unknown_14",
-  "replaces": "?Unknown_14@Unknown713D70Class@@UAE?AVVector3@@XZ"
+  "symbol": "?Get_Velocity@ComponentState@@UAE?AVVector3@@XZ",
+  "evidence": "thunk order (AP2, run 2026-12-04): Get_Velocity lands in its slots' near parts (memtest.py; the declaration's tag has the figures) Earlier: agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was Unknown713D70Class::Unknown_14",
+  "replaces": "?Unknown_14@ComponentState@@UAE?AVVector3@@XZ"
  },
  {
   "address": "0x75F750",
@@ -15222,30 +15222,30 @@
  },
  {
   "address": "0xB02364",
-  "symbol": "??_7SimpleNodeClass@@6B@",
-  "evidence": "agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was ??_7Unknown70F250Class@@6B@",
-  "replaces": "??_7Unknown70F250Class@@6B@",
+  "symbol": "??_7LinearNode@@6B@",
+  "evidence": "thunk order (AP2, run 2026-12-04): the class's retail name: its constructors, destructors and attested virtuals land in their slots' near parts under it (classtest.py: 3 to 9 slots per class, one candidate of 1,409 to 4,446; chance < 1e-6 per class) Earlier: agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was ??_7Unknown70F250Class@@6B@",
+  "replaces": "??_7SimpleNodeClass@@6B@",
   "kind": "vtable"
  },
  {
   "address": "0xB0242C",
-  "symbol": "??_7AdvancedNodeClass@@6B@",
-  "evidence": "agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was ??_7Unknown710110Class@@6B@",
-  "replaces": "??_7Unknown710110Class@@6B@",
+  "symbol": "??_7ShipNode@@6B@",
+  "evidence": "thunk order (AP2, run 2026-12-04): the class's retail name: its constructors, destructors and attested virtuals land in their slots' near parts under it (classtest.py: 3 to 9 slots per class, one candidate of 1,409 to 4,446; chance < 1e-6 per class) Earlier: agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was ??_7Unknown710110Class@@6B@",
+  "replaces": "??_7AdvancedNodeClass@@6B@",
   "kind": "vtable"
  },
  {
   "address": "0xB02480",
-  "symbol": "??_7AdvancedMotionClass@@6B@",
-  "evidence": "agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was ??_7Unknown710530Class@@6B@",
-  "replaces": "??_7Unknown710530Class@@6B@",
+  "symbol": "??_7ShipState@@6B@",
+  "evidence": "thunk order (AP2, run 2026-12-04): the class's retail name: its constructors, destructors and attested virtuals land in their slots' near parts under it (classtest.py: 3 to 9 slots per class, one candidate of 1,409 to 4,446; chance < 1e-6 per class) Earlier: agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was ??_7Unknown710530Class@@6B@",
+  "replaces": "??_7AdvancedMotionClass@@6B@",
   "kind": "vtable"
  },
  {
   "address": "0xB024C0",
-  "symbol": "??_7HermiteBlendNodeClass@@6B@",
-  "evidence": "agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was ??_7Unknown7119B0Class@@6B@",
-  "replaces": "??_7Unknown7119B0Class@@6B@",
+  "symbol": "??_7HermiteNode@@6B@",
+  "evidence": "thunk order (AP2, run 2026-12-04): the class's retail name: its constructors, destructors and attested virtuals land in their slots' near parts under it (classtest.py: 3 to 9 slots per class, one candidate of 1,409 to 4,446; chance < 1e-6 per class) Earlier: agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was ??_7Unknown7119B0Class@@6B@",
+  "replaces": "??_7HermiteBlendNodeClass@@6B@",
   "kind": "vtable"
  },
  {
@@ -15257,16 +15257,16 @@
  },
  {
   "address": "0xB02560",
-  "symbol": "??_7PlanetOrbitNodeClass@@6B@",
-  "evidence": "agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was ??_7Unknown713520Class@@6B@",
-  "replaces": "??_7Unknown713520Class@@6B@",
+  "symbol": "??_7PlanetNode@@6B@",
+  "evidence": "thunk order (AP2, run 2026-12-04): the class's retail name: its constructors, destructors and attested virtuals land in their slots' near parts under it (classtest.py: 3 to 9 slots per class, one candidate of 1,409 to 4,446; chance < 1e-6 per class) Earlier: agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was ??_7Unknown713520Class@@6B@",
+  "replaces": "??_7PlanetOrbitNodeClass@@6B@",
   "kind": "vtable"
  },
  {
   "address": "0xB025FC",
-  "symbol": "??_7ComponentMotionClass@@6B@",
-  "evidence": "agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was ??_7Unknown713D70Class@@6B@",
-  "replaces": "??_7Unknown713D70Class@@6B@",
+  "symbol": "??_7ComponentState@@6B@",
+  "evidence": "thunk order (AP2, run 2026-12-04): the class's retail name: its constructors, destructors and attested virtuals land in their slots' near parts under it (classtest.py: 3 to 9 slots per class, one candidate of 1,409 to 4,446; chance < 1e-6 per class) Earlier: agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was ??_7Unknown713D70Class@@6B@",
+  "replaces": "??_7ComponentMotionClass@@6B@",
   "kind": "vtable"
  },
  {
@@ -15726,61 +15726,61 @@
  {
   "address": "0x714A10",
   "symbol": "?Get_Current_Transform@ForwardingPositionalStateClass@@UAE?AVMatrix3D@@I@Z",
-  "evidence": "thunk order (AP2, run 2026-12-04): PositionalStateClass's virtuals Get_Current_Transform / _Position / _Velocity / _Rotation_Rate, Predict_Position, Predict_Transform, each taking an unsigned int time: nine slots of ConstantPositionalStateClass, ShipPositionalStateClass and the base hit only so (the six names together < 1e-9)",
+  "evidence": "thunk order (AP2, run 2026-12-04): PositionalStateClass's virtuals Get_Current_Transform / _Position / _Velocity / _Rotation_Rate, Predict_Position, Predict_Transform, each taking an unsigned int time: nine slots of ConstantPositionalStateClass, ShipPositionalStateClass and the base hit only so (the six names together < 1e-9) Earlier: agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was UnknownB026ECClass::Unknown_08",
   "replaces": "?Unknown_08@ForwardingPositionalStateClass@@UAE?AVMatrix3D@@H@Z"
  },
  {
   "address": "0x714A60",
   "symbol": "?Get_Current_Position@ForwardingPositionalStateClass@@UAE?AVVector3@@I@Z",
-  "evidence": "thunk order (AP2, run 2026-12-04): PositionalStateClass's virtuals Get_Current_Transform / _Position / _Velocity / _Rotation_Rate, Predict_Position, Predict_Transform, each taking an unsigned int time: nine slots of ConstantPositionalStateClass, ShipPositionalStateClass and the base hit only so (the six names together < 1e-9)",
+  "evidence": "thunk order (AP2, run 2026-12-04): PositionalStateClass's virtuals Get_Current_Transform / _Position / _Velocity / _Rotation_Rate, Predict_Position, Predict_Transform, each taking an unsigned int time: nine slots of ConstantPositionalStateClass, ShipPositionalStateClass and the base hit only so (the six names together < 1e-9) Earlier: agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was UnknownB026ECClass::Unknown_0C",
   "replaces": "?Unknown_0C@ForwardingPositionalStateClass@@UAE?AVVector3@@H@Z"
  },
  {
   "address": "0x714AB0",
   "symbol": "?Get_Current_Velocity@ForwardingPositionalStateClass@@UAE?AVVector3@@I@Z",
-  "evidence": "thunk order (AP2, run 2026-12-04): PositionalStateClass's virtuals Get_Current_Transform / _Position / _Velocity / _Rotation_Rate, Predict_Position, Predict_Transform, each taking an unsigned int time: nine slots of ConstantPositionalStateClass, ShipPositionalStateClass and the base hit only so (the six names together < 1e-9)",
+  "evidence": "thunk order (AP2, run 2026-12-04): PositionalStateClass's virtuals Get_Current_Transform / _Position / _Velocity / _Rotation_Rate, Predict_Position, Predict_Transform, each taking an unsigned int time: nine slots of ConstantPositionalStateClass, ShipPositionalStateClass and the base hit only so (the six names together < 1e-9) Earlier: agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was UnknownB026ECClass::Unknown_10",
   "replaces": "?Unknown_10@ForwardingPositionalStateClass@@UAE?AVVector3@@H@Z"
  },
  {
   "address": "0x714B00",
   "symbol": "?Get_Current_Rotation_Rate@ForwardingPositionalStateClass@@UAE?AVVector3@@I@Z",
-  "evidence": "thunk order (AP2, run 2026-12-04): PositionalStateClass's virtuals Get_Current_Transform / _Position / _Velocity / _Rotation_Rate, Predict_Position, Predict_Transform, each taking an unsigned int time: nine slots of ConstantPositionalStateClass, ShipPositionalStateClass and the base hit only so (the six names together < 1e-9)",
+  "evidence": "thunk order (AP2, run 2026-12-04): PositionalStateClass's virtuals Get_Current_Transform / _Position / _Velocity / _Rotation_Rate, Predict_Position, Predict_Transform, each taking an unsigned int time: nine slots of ConstantPositionalStateClass, ShipPositionalStateClass and the base hit only so (the six names together < 1e-9) Earlier: agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was UnknownB026ECClass::Unknown_14",
   "replaces": "?Unknown_14@ForwardingPositionalStateClass@@UAE?AVVector3@@H@Z"
  },
  {
   "address": "0x714E10",
   "symbol": "?Get_Transform@Unknown714E10Struct@@QAE?AVMatrix3D@@I@Z",
-  "evidence": "thunk order (AP2, run 2026-12-04): the positional states take an unsigned int time: ShipPositionalStateClass's constructor is on the order only so (bucket 4134 between its neighbours' 4132 and 4138; int gives 8121), its Update(unsigned int, AdvancedPositionalUpdatePacketClass *) hits 0x716140's slot (2 forms tried, chance 0.0007), as PositionalStateClass's and StateNode's virtuals do",
+  "evidence": "thunk order (AP2, run 2026-12-04): the positional states take an unsigned int time: ShipPositionalStateClass's constructor is on the order only so (bucket 4134 between its neighbours' 4132 and 4138; int gives 8121), its Update(unsigned int, AdvancedPositionalUpdatePacketClass *) hits 0x716140's slot (2 forms tried, chance 0.0007), as PositionalStateClass's and StateNode's virtuals do Earlier: agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was Unknown714E10Struct::Unknown_714E10",
   "replaces": "?Get_Transform@Unknown714E10Struct@@QAE?AVMatrix3D@@H@Z"
  },
  {
   "address": "0x714FE0",
   "symbol": "?Get_Velocity@Unknown714E10Struct@@QAE?AVVector3@@I@Z",
-  "evidence": "thunk order (AP2, run 2026-12-04): the positional states take an unsigned int time: ShipPositionalStateClass's constructor is on the order only so (bucket 4134 between its neighbours' 4132 and 4138; int gives 8121), its Update(unsigned int, AdvancedPositionalUpdatePacketClass *) hits 0x716140's slot (2 forms tried, chance 0.0007), as PositionalStateClass's and StateNode's virtuals do",
+  "evidence": "thunk order (AP2, run 2026-12-04): the positional states take an unsigned int time: ShipPositionalStateClass's constructor is on the order only so (bucket 4134 between its neighbours' 4132 and 4138; int gives 8121), its Update(unsigned int, AdvancedPositionalUpdatePacketClass *) hits 0x716140's slot (2 forms tried, chance 0.0007), as PositionalStateClass's and StateNode's virtuals do Earlier: agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was Unknown714E10Struct::Unknown_714FE0",
   "replaces": "?Get_Velocity@Unknown714E10Struct@@QAE?AVVector3@@H@Z"
  },
  {
   "address": "0x715010",
   "symbol": "?Set_Transform@Unknown714E10Struct@@QAEXIABVMatrix3D@@@Z",
-  "evidence": "thunk order (AP2, run 2026-12-04): the positional states take an unsigned int time: ShipPositionalStateClass's constructor is on the order only so (bucket 4134 between its neighbours' 4132 and 4138; int gives 8121), its Update(unsigned int, AdvancedPositionalUpdatePacketClass *) hits 0x716140's slot (2 forms tried, chance 0.0007), as PositionalStateClass's and StateNode's virtuals do",
+  "evidence": "thunk order (AP2, run 2026-12-04): the positional states take an unsigned int time: ShipPositionalStateClass's constructor is on the order only so (bucket 4134 between its neighbours' 4132 and 4138; int gives 8121), its Update(unsigned int, AdvancedPositionalUpdatePacketClass *) hits 0x716140's slot (2 forms tried, chance 0.0007), as PositionalStateClass's and StateNode's virtuals do Earlier: agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was Unknown714E10Struct::Unknown_715010",
   "replaces": "?Set_Transform@Unknown714E10Struct@@QAEXHABVMatrix3D@@@Z"
  },
  {
   "address": "0x715090",
   "symbol": "?Set_Position@Unknown714E10Struct@@QAEXIABVVector3@@@Z",
-  "evidence": "thunk order (AP2, run 2026-12-04): the positional states take an unsigned int time: ShipPositionalStateClass's constructor is on the order only so (bucket 4134 between its neighbours' 4132 and 4138; int gives 8121), its Update(unsigned int, AdvancedPositionalUpdatePacketClass *) hits 0x716140's slot (2 forms tried, chance 0.0007), as PositionalStateClass's and StateNode's virtuals do",
+  "evidence": "thunk order (AP2, run 2026-12-04): the positional states take an unsigned int time: ShipPositionalStateClass's constructor is on the order only so (bucket 4134 between its neighbours' 4132 and 4138; int gives 8121), its Update(unsigned int, AdvancedPositionalUpdatePacketClass *) hits 0x716140's slot (2 forms tried, chance 0.0007), as PositionalStateClass's and StateNode's virtuals do Earlier: agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was Unknown714E10Struct::Unknown_715090",
   "replaces": "?Set_Position@Unknown714E10Struct@@QAEXHABVVector3@@@Z"
  },
  {
   "address": "0x7150C0",
   "symbol": "?Set_Orientation@Unknown714E10Struct@@QAEXIABVQuaternion@@@Z",
-  "evidence": "thunk order (AP2, run 2026-12-04): the positional states take an unsigned int time: ShipPositionalStateClass's constructor is on the order only so (bucket 4134 between its neighbours' 4132 and 4138; int gives 8121), its Update(unsigned int, AdvancedPositionalUpdatePacketClass *) hits 0x716140's slot (2 forms tried, chance 0.0007), as PositionalStateClass's and StateNode's virtuals do",
+  "evidence": "thunk order (AP2, run 2026-12-04): the positional states take an unsigned int time: ShipPositionalStateClass's constructor is on the order only so (bucket 4134 between its neighbours' 4132 and 4138; int gives 8121), its Update(unsigned int, AdvancedPositionalUpdatePacketClass *) hits 0x716140's slot (2 forms tried, chance 0.0007), as PositionalStateClass's and StateNode's virtuals do Earlier: agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was Unknown714E10Struct::Unknown_7150C0",
   "replaces": "?Set_Orientation@Unknown714E10Struct@@QAEXHABVQuaternion@@@Z"
  },
  {
   "address": "0x7150F0",
   "symbol": "?Set_Velocity@Unknown714E10Struct@@QAEXIABVVector3@@@Z",
-  "evidence": "thunk order (AP2, run 2026-12-04): the positional states take an unsigned int time: ShipPositionalStateClass's constructor is on the order only so (bucket 4134 between its neighbours' 4132 and 4138; int gives 8121), its Update(unsigned int, AdvancedPositionalUpdatePacketClass *) hits 0x716140's slot (2 forms tried, chance 0.0007), as PositionalStateClass's and StateNode's virtuals do",
+  "evidence": "thunk order (AP2, run 2026-12-04): the positional states take an unsigned int time: ShipPositionalStateClass's constructor is on the order only so (bucket 4134 between its neighbours' 4132 and 4138; int gives 8121), its Update(unsigned int, AdvancedPositionalUpdatePacketClass *) hits 0x716140's slot (2 forms tried, chance 0.0007), as PositionalStateClass's and StateNode's virtuals do Earlier: agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was Unknown714E10Struct::Unknown_7150F0",
   "replaces": "?Set_Velocity@Unknown714E10Struct@@QAEXHABVVector3@@@Z"
  },
  {
@@ -15816,25 +15816,25 @@
  {
   "address": "0x715390",
   "symbol": "?Get_Current_Position@RelativePositionalStateClass@@UAE?AVVector3@@I@Z",
-  "evidence": "thunk order (AP2, run 2026-12-04): PositionalStateClass's virtuals Get_Current_Transform / _Position / _Velocity / _Rotation_Rate, Predict_Position, Predict_Transform, each taking an unsigned int time: nine slots of ConstantPositionalStateClass, ShipPositionalStateClass and the base hit only so (the six names together < 1e-9)",
+  "evidence": "thunk order (AP2, run 2026-12-04): PositionalStateClass's virtuals Get_Current_Transform / _Position / _Velocity / _Rotation_Rate, Predict_Position, Predict_Transform, each taking an unsigned int time: nine slots of ConstantPositionalStateClass, ShipPositionalStateClass and the base hit only so (the six names together < 1e-9) Earlier: agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was Unknown715270Class::Unknown_0C",
   "replaces": "?Unknown_0C@RelativePositionalStateClass@@UAE?AVVector3@@H@Z"
  },
  {
   "address": "0x715450",
   "symbol": "?Get_Current_Transform@RelativePositionalStateClass@@UAE?AVMatrix3D@@I@Z",
-  "evidence": "thunk order (AP2, run 2026-12-04): PositionalStateClass's virtuals Get_Current_Transform / _Position / _Velocity / _Rotation_Rate, Predict_Position, Predict_Transform, each taking an unsigned int time: nine slots of ConstantPositionalStateClass, ShipPositionalStateClass and the base hit only so (the six names together < 1e-9)",
+  "evidence": "thunk order (AP2, run 2026-12-04): PositionalStateClass's virtuals Get_Current_Transform / _Position / _Velocity / _Rotation_Rate, Predict_Position, Predict_Transform, each taking an unsigned int time: nine slots of ConstantPositionalStateClass, ShipPositionalStateClass and the base hit only so (the six names together < 1e-9) Earlier: agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was Unknown715270Class::Unknown_08",
   "replaces": "?Unknown_08@RelativePositionalStateClass@@UAE?AVMatrix3D@@H@Z"
  },
  {
   "address": "0x715510",
   "symbol": "?Get_Current_Velocity@RelativePositionalStateClass@@UAE?AVVector3@@I@Z",
-  "evidence": "thunk order (AP2, run 2026-12-04): PositionalStateClass's virtuals Get_Current_Transform / _Position / _Velocity / _Rotation_Rate, Predict_Position, Predict_Transform, each taking an unsigned int time: nine slots of ConstantPositionalStateClass, ShipPositionalStateClass and the base hit only so (the six names together < 1e-9)",
+  "evidence": "thunk order (AP2, run 2026-12-04): PositionalStateClass's virtuals Get_Current_Transform / _Position / _Velocity / _Rotation_Rate, Predict_Position, Predict_Transform, each taking an unsigned int time: nine slots of ConstantPositionalStateClass, ShipPositionalStateClass and the base hit only so (the six names together < 1e-9) Earlier: agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was Unknown715270Class::Unknown_10",
   "replaces": "?Unknown_10@RelativePositionalStateClass@@UAE?AVVector3@@H@Z"
  },
  {
   "address": "0x715580",
   "symbol": "?Predict_Position@RelativePositionalStateClass@@UAE?AVVector3@@I@Z",
-  "evidence": "thunk order (AP2, run 2026-12-04): PositionalStateClass's virtuals Get_Current_Transform / _Position / _Velocity / _Rotation_Rate, Predict_Position, Predict_Transform, each taking an unsigned int time: nine slots of ConstantPositionalStateClass, ShipPositionalStateClass and the base hit only so (the six names together < 1e-9)",
+  "evidence": "thunk order (AP2, run 2026-12-04): PositionalStateClass's virtuals Get_Current_Transform / _Position / _Velocity / _Rotation_Rate, Predict_Position, Predict_Transform, each taking an unsigned int time: nine slots of ConstantPositionalStateClass, ShipPositionalStateClass and the base hit only so (the six names together < 1e-9) Earlier: agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was Unknown715270Class::Unknown_1C",
   "replaces": "?Unknown_1C@RelativePositionalStateClass@@UAE?AVVector3@@H@Z"
  },
  {
@@ -15869,57 +15869,57 @@
  },
  {
   "address": "0x717010",
-  "symbol": "??0PlayerPositionalStateClass@@QAE@IPAVAdvancedPositionalUpdatePacketClass@@@Z",
-  "evidence": "thunk order (AP2, run 2026-12-04): the positional states take an unsigned int time: ShipPositionalStateClass's constructor is on the order only so (bucket 4134 between its neighbours' 4132 and 4138; int gives 8121), its Update(unsigned int, AdvancedPositionalUpdatePacketClass *) hits 0x716140's slot (2 forms tried, chance 0.0007), as PositionalStateClass's and StateNode's virtuals do",
-  "replaces": "??0PlayerPositionalStateClass@@QAE@HPAVAdvancedPositionalUpdatePacketClass@@@Z"
+  "symbol": "??0AvatarPositionalStateClass@@QAE@IPAVAdvancedPositionalUpdatePacketClass@@@Z",
+  "evidence": "thunk order (AP2, run 2026-12-04): the class's retail name: its constructors, destructors and attested virtuals land in their slots' near parts under it (classtest.py: 3 to 9 slots per class, one candidate of 1,409 to 4,446; chance < 1e-6 per class) Earlier: agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was Unknown717010Class::Unknown717010Class",
+  "replaces": "??0PlayerPositionalStateClass@@QAE@IPAVAdvancedPositionalUpdatePacketClass@@@Z"
  },
  {
   "address": "0x7170F0",
-  "symbol": "?Get_Type@PlayerPositionalStateClass@@UAEHXZ",
-  "evidence": "agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was Unknown717010Class::Get_Type",
-  "replaces": "?Get_Type@Unknown717010Class@@UAEHXZ"
+  "symbol": "?Get_Type@AvatarPositionalStateClass@@UAEHXZ",
+  "evidence": "thunk order (AP2, run 2026-12-04): the class's retail name: its constructors, destructors and attested virtuals land in their slots' near parts under it (classtest.py: 3 to 9 slots per class, one candidate of 1,409 to 4,446; chance < 1e-6 per class)",
+  "replaces": "?Get_Type@PlayerPositionalStateClass@@UAEHXZ"
  },
  {
   "address": "0x717110",
-  "symbol": "??_GPlayerPositionalStateClass@@UAEPAXI@Z",
-  "evidence": "agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was Unknown717010Class::scalar deleting dtor",
-  "replaces": "??_GUnknown717010Class@@UAEPAXI@Z"
+  "symbol": "??_GAvatarPositionalStateClass@@UAEPAXI@Z",
+  "evidence": "thunk order (AP2, run 2026-12-04): the class's retail name: its constructors, destructors and attested virtuals land in their slots' near parts under it (classtest.py: 3 to 9 slots per class, one candidate of 1,409 to 4,446; chance < 1e-6 per class) Earlier: agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was Unknown717010Class::scalar deleting dtor",
+  "replaces": "??_GPlayerPositionalStateClass@@UAEPAXI@Z"
  },
  {
   "address": "0x717140",
-  "symbol": "??1PlayerPositionalStateClass@@UAE@XZ",
-  "evidence": "agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was Unknown717010Class::~Unknown717010Class",
-  "replaces": "??1Unknown717010Class@@UAE@XZ"
+  "symbol": "??1AvatarPositionalStateClass@@UAE@XZ",
+  "evidence": "thunk order (AP2, run 2026-12-04): the class's retail name: its constructors, destructors and attested virtuals land in their slots' near parts under it (classtest.py: 3 to 9 slots per class, one candidate of 1,409 to 4,446; chance < 1e-6 per class) Earlier: agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was Unknown717010Class::~Unknown717010Class",
+  "replaces": "??1PlayerPositionalStateClass@@UAE@XZ"
  },
  {
   "address": "0x7171C0",
-  "symbol": "??0PlayerPositionalStateClass@@QAE@PAVSpaceClientClass@@PAVFormationPositionalUpdatePacketClass@@@Z",
-  "evidence": "agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was Unknown717010Class::Unknown717010Class",
-  "replaces": "??0Unknown717010Class@@QAE@PAVSpaceClientClass@@PAVFormationPositionalUpdatePacketClass@@@Z"
+  "symbol": "??0AvatarPositionalStateClass@@QAE@PAVSpaceClientClass@@PAVFormationPositionalUpdatePacketClass@@@Z",
+  "evidence": "thunk order (AP2, run 2026-12-04): the class's retail name: its constructors, destructors and attested virtuals land in their slots' near parts under it (classtest.py: 3 to 9 slots per class, one candidate of 1,409 to 4,446; chance < 1e-6 per class) Earlier: agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was Unknown717010Class::Unknown717010Class",
+  "replaces": "??0PlayerPositionalStateClass@@QAE@PAVSpaceClientClass@@PAVFormationPositionalUpdatePacketClass@@@Z"
  },
  {
   "address": "0x717290",
-  "symbol": "?Unknown_717290@PlayerPositionalStateClass@@QAEXPAVAdvancedPositionalUpdatePacketClass@@I@Z",
-  "evidence": "thunk order (AP2, run 2026-12-04): the positional states take an unsigned int time: ShipPositionalStateClass's constructor is on the order only so (bucket 4134 between its neighbours' 4132 and 4138; int gives 8121), its Update(unsigned int, AdvancedPositionalUpdatePacketClass *) hits 0x716140's slot (2 forms tried, chance 0.0007), as PositionalStateClass's and StateNode's virtuals do",
-  "replaces": "?Unknown_717290@PlayerPositionalStateClass@@QAEXPAVAdvancedPositionalUpdatePacketClass@@H@Z"
+  "symbol": "?Unknown_717290@AvatarPositionalStateClass@@QAEXPAVAdvancedPositionalUpdatePacketClass@@I@Z",
+  "evidence": "thunk order (AP2, run 2026-12-04): the class's retail name: its constructors, destructors and attested virtuals land in their slots' near parts under it (classtest.py: 3 to 9 slots per class, one candidate of 1,409 to 4,446; chance < 1e-6 per class) Earlier: agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was Unknown717010Class::Unknown_717290",
+  "replaces": "?Unknown_717290@PlayerPositionalStateClass@@QAEXPAVAdvancedPositionalUpdatePacketClass@@I@Z"
  },
  {
   "address": "0x717400",
-  "symbol": "?Unknown_717400@PlayerPositionalStateClass@@QAEXPAVFormationPositionalUpdatePacketClass@@PAVSpaceClientClass@@@Z",
-  "evidence": "agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was Unknown717010Class::Unknown_717400",
-  "replaces": "?Unknown_717400@Unknown717010Class@@QAEXPAVFormationPositionalUpdatePacketClass@@PAVSpaceClientClass@@@Z"
+  "symbol": "?Unknown_717400@AvatarPositionalStateClass@@QAEXPAVFormationPositionalUpdatePacketClass@@PAVSpaceClientClass@@@Z",
+  "evidence": "thunk order (AP2, run 2026-12-04): the class's retail name: its constructors, destructors and attested virtuals land in their slots' near parts under it (classtest.py: 3 to 9 slots per class, one candidate of 1,409 to 4,446; chance < 1e-6 per class) Earlier: agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was Unknown717010Class::Unknown_717400",
+  "replaces": "?Unknown_717400@PlayerPositionalStateClass@@QAEXPAVFormationPositionalUpdatePacketClass@@PAVSpaceClientClass@@@Z"
  },
  {
   "address": "0x717CC0",
-  "symbol": "?Unknown_34@PlayerPositionalStateClass@@UAEXIPAVAdvancedPositionalUpdatePacketClass@@I@Z",
-  "evidence": "thunk order (AP2, run 2026-12-04): the positional states take an unsigned int time: ShipPositionalStateClass's constructor is on the order only so (bucket 4134 between its neighbours' 4132 and 4138; int gives 8121), its Update(unsigned int, AdvancedPositionalUpdatePacketClass *) hits 0x716140's slot (2 forms tried, chance 0.0007), as PositionalStateClass's and StateNode's virtuals do",
-  "replaces": "?Unknown_34@PlayerPositionalStateClass@@UAEXHPAVAdvancedPositionalUpdatePacketClass@@I@Z"
+  "symbol": "?Unknown_34@AvatarPositionalStateClass@@UAEXIPAVAdvancedPositionalUpdatePacketClass@@I@Z",
+  "evidence": "thunk order (AP2, run 2026-12-04): the class's retail name: its constructors, destructors and attested virtuals land in their slots' near parts under it (classtest.py: 3 to 9 slots per class, one candidate of 1,409 to 4,446; chance < 1e-6 per class) Earlier: agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was Unknown717010Class::Unknown_34",
+  "replaces": "?Unknown_34@PlayerPositionalStateClass@@UAEXIPAVAdvancedPositionalUpdatePacketClass@@I@Z"
  },
  {
   "address": "0x717ED0",
-  "symbol": "?Unknown_38@PlayerPositionalStateClass@@UAEII@Z",
-  "evidence": "thunk order (AP2, run 2026-12-04): the positional states take an unsigned int time: ShipPositionalStateClass's constructor is on the order only so (bucket 4134 between its neighbours' 4132 and 4138; int gives 8121), its Update(unsigned int, AdvancedPositionalUpdatePacketClass *) hits 0x716140's slot (2 forms tried, chance 0.0007), as PositionalStateClass's and StateNode's virtuals do",
-  "replaces": "?Unknown_38@PlayerPositionalStateClass@@UAEIH@Z"
+  "symbol": "?Unknown_38@AvatarPositionalStateClass@@UAEII@Z",
+  "evidence": "thunk order (AP2, run 2026-12-04): the class's retail name: its constructors, destructors and attested virtuals land in their slots' near parts under it (classtest.py: 3 to 9 slots per class, one candidate of 1,409 to 4,446; chance < 1e-6 per class) Earlier: agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was Unknown717010Class::Unknown_38",
+  "replaces": "?Unknown_38@PlayerPositionalStateClass@@UAEII@Z"
  },
  {
   "address": "0x717EF0",
@@ -15953,75 +15953,75 @@
  },
  {
   "address": "0x718510",
-  "symbol": "??0SplinePositionalStateClass@@QAE@HHVVector3@@0PAVPositionalStateClass@@@Z",
-  "evidence": "agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was Unknown718510Class::Unknown718510Class",
-  "replaces": "??0Unknown718510Class@@QAE@HHVVector3@@0PAVPositionalStateClass@@@Z"
+  "symbol": "??0ClientSideHermitePositionalStateClass@@QAE@IIVVector3@@0PAVPositionalStateClass@@@Z",
+  "evidence": "thunk order (AP2, run 2026-12-04): the constructor hits its slot under the class's retail name only with unsigned times (int misses by 2917 buckets)",
+  "replaces": "??0ClientSideHermitePositionalStateClass@@QAE@HHVVector3@@0PAVPositionalStateClass@@@Z"
  },
  {
   "address": "0x718650",
-  "symbol": "?Unknown_28@SplinePositionalStateClass@@UAEPAVPositionalStateClass@@XZ",
-  "evidence": "agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was Unknown718510Class::Unknown_28",
-  "replaces": "?Unknown_28@Unknown718510Class@@UAEPAVPositionalStateClass@@XZ"
+  "symbol": "?Get_Old_State@ClientSideHermitePositionalStateClass@@UAEPAVPositionalStateClass@@XZ",
+  "evidence": "thunk order (AP2, run 2026-12-04): Get_Old_State lands in its slots' near parts (memtest.py; the declaration's tag has the figures)",
+  "replaces": "?Unknown_28@ClientSideHermitePositionalStateClass@@UAEPAVPositionalStateClass@@XZ"
  },
  {
   "address": "0x718670",
-  "symbol": "?Set_Old_State@SplinePositionalStateClass@@UAEXPAVPositionalStateClass@@@Z",
-  "evidence": "override of PositionalStateClass::Set_Old_State 0x6F2DD0 (thunk order, AP2, run 2026-12-04)",
-  "replaces": "?Unknown_24@SplinePositionalStateClass@@UAEXPAVPositionalStateClass@@@Z"
+  "symbol": "?Set_Old_State@ClientSideHermitePositionalStateClass@@UAEXPAVPositionalStateClass@@@Z",
+  "evidence": "thunk order (AP2, run 2026-12-04): the class's retail name: its constructors, destructors and attested virtuals land in their slots' near parts under it (classtest.py: 3 to 9 slots per class, one candidate of 1,409 to 4,446; chance < 1e-6 per class)",
+  "replaces": "?Set_Old_State@SplinePositionalStateClass@@UAEXPAVPositionalStateClass@@@Z"
  },
  {
   "address": "0x718690",
-  "symbol": "?Is_Client_Side@SplinePositionalStateClass@@UAE_NXZ",
-  "evidence": "override of PositionalStateClass::Is_Client_Side 0x6F2E10 (thunk order, AP2, run 2026-12-04)",
-  "replaces": "?Unknown_2C@SplinePositionalStateClass@@UAE_NXZ"
+  "symbol": "?Is_Client_Side@ClientSideHermitePositionalStateClass@@UAE_NXZ",
+  "evidence": "thunk order (AP2, run 2026-12-04): the class's retail name: its constructors, destructors and attested virtuals land in their slots' near parts under it (classtest.py: 3 to 9 slots per class, one candidate of 1,409 to 4,446; chance < 1e-6 per class) Earlier: agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was Unknown718510Class::Unknown_2C",
+  "replaces": "?Is_Client_Side@SplinePositionalStateClass@@UAE_NXZ"
  },
  {
   "address": "0x7186B0",
-  "symbol": "?Unknown_30@SplinePositionalStateClass@@UAEPAVHermiteSpline3DClass@@XZ",
-  "evidence": "agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was Unknown718510Class::Unknown_30",
-  "replaces": "?Unknown_30@Unknown718510Class@@UAEPAVHermiteSpline3DClass@@XZ"
+  "symbol": "?Get_Spline@ClientSideHermitePositionalStateClass@@UAEPAVHermiteSpline3DClass@@XZ",
+  "evidence": "thunk order (AP2, run 2026-12-04): Get_Spline lands in its slots' near parts (memtest.py; the declaration's tag has the figures) Earlier: agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was Unknown718510Class::Unknown_30",
+  "replaces": "?Unknown_30@ClientSideHermitePositionalStateClass@@UAEPAVHermiteSpline3DClass@@XZ"
  },
  {
   "address": "0x718770",
-  "symbol": "??_GSplinePositionalStateClass@@UAEPAXI@Z",
-  "evidence": "agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was Unknown718510Class::scalar deleting dtor",
-  "replaces": "??_GUnknown718510Class@@UAEPAXI@Z"
+  "symbol": "??_GClientSideHermitePositionalStateClass@@UAEPAXI@Z",
+  "evidence": "thunk order (AP2, run 2026-12-04): the class's retail name: its constructors, destructors and attested virtuals land in their slots' near parts under it (classtest.py: 3 to 9 slots per class, one candidate of 1,409 to 4,446; chance < 1e-6 per class) Earlier: agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was Unknown718510Class::scalar deleting dtor",
+  "replaces": "??_GSplinePositionalStateClass@@UAEPAXI@Z"
  },
  {
   "address": "0x7187A0",
-  "symbol": "??1SplinePositionalStateClass@@UAE@XZ",
-  "evidence": "agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was Unknown718510Class::~Unknown718510Class",
-  "replaces": "??1Unknown718510Class@@UAE@XZ"
+  "symbol": "??1ClientSideHermitePositionalStateClass@@UAE@XZ",
+  "evidence": "thunk order (AP2, run 2026-12-04): the class's retail name: its constructors, destructors and attested virtuals land in their slots' near parts under it (classtest.py: 3 to 9 slots per class, one candidate of 1,409 to 4,446; chance < 1e-6 per class) Earlier: agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was Unknown718510Class::~Unknown718510Class",
+  "replaces": "??1SplinePositionalStateClass@@UAE@XZ"
  },
  {
   "address": "0x718810",
-  "symbol": "?Get_Type@SplinePositionalStateClass@@UAEHXZ",
-  "evidence": "agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was Unknown718510Class::Get_Type",
-  "replaces": "?Get_Type@Unknown718510Class@@UAEHXZ"
+  "symbol": "?Get_Type@ClientSideHermitePositionalStateClass@@UAEHXZ",
+  "evidence": "thunk order (AP2, run 2026-12-04): the class's retail name: its constructors, destructors and attested virtuals land in their slots' near parts under it (classtest.py: 3 to 9 slots per class, one candidate of 1,409 to 4,446; chance < 1e-6 per class)",
+  "replaces": "?Get_Type@SplinePositionalStateClass@@UAEHXZ"
  },
  {
   "address": "0x718830",
-  "symbol": "?Get_Current_Transform@SplinePositionalStateClass@@UAE?AVMatrix3D@@I@Z",
-  "evidence": "thunk order (AP2, run 2026-12-04): PositionalStateClass's virtuals Get_Current_Transform / _Position / _Velocity / _Rotation_Rate, Predict_Position, Predict_Transform, each taking an unsigned int time: nine slots of ConstantPositionalStateClass, ShipPositionalStateClass and the base hit only so (the six names together < 1e-9)",
-  "replaces": "?Unknown_08@SplinePositionalStateClass@@UAE?AVMatrix3D@@H@Z"
+  "symbol": "?Get_Current_Transform@ClientSideHermitePositionalStateClass@@UAE?AVMatrix3D@@I@Z",
+  "evidence": "thunk order (AP2, run 2026-12-04): the class's retail name: its constructors, destructors and attested virtuals land in their slots' near parts under it (classtest.py: 3 to 9 slots per class, one candidate of 1,409 to 4,446; chance < 1e-6 per class) Earlier: agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was Unknown718510Class::Unknown_08",
+  "replaces": "?Get_Current_Transform@SplinePositionalStateClass@@UAE?AVMatrix3D@@I@Z"
  },
  {
   "address": "0x718C40",
-  "symbol": "?Get_Current_Position@SplinePositionalStateClass@@UAE?AVVector3@@I@Z",
-  "evidence": "thunk order (AP2, run 2026-12-04): PositionalStateClass's virtuals Get_Current_Transform / _Position / _Velocity / _Rotation_Rate, Predict_Position, Predict_Transform, each taking an unsigned int time: nine slots of ConstantPositionalStateClass, ShipPositionalStateClass and the base hit only so (the six names together < 1e-9)",
-  "replaces": "?Unknown_0C@SplinePositionalStateClass@@UAE?AVVector3@@H@Z"
+  "symbol": "?Get_Current_Position@ClientSideHermitePositionalStateClass@@UAE?AVVector3@@I@Z",
+  "evidence": "thunk order (AP2, run 2026-12-04): the class's retail name: its constructors, destructors and attested virtuals land in their slots' near parts under it (classtest.py: 3 to 9 slots per class, one candidate of 1,409 to 4,446; chance < 1e-6 per class) Earlier: agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was Unknown718510Class::Unknown_0C",
+  "replaces": "?Get_Current_Position@SplinePositionalStateClass@@UAE?AVVector3@@I@Z"
  },
  {
   "address": "0x718CC0",
-  "symbol": "?Get_Current_Velocity@SplinePositionalStateClass@@UAE?AVVector3@@I@Z",
-  "evidence": "thunk order (AP2, run 2026-12-04): PositionalStateClass's virtuals Get_Current_Transform / _Position / _Velocity / _Rotation_Rate, Predict_Position, Predict_Transform, each taking an unsigned int time: nine slots of ConstantPositionalStateClass, ShipPositionalStateClass and the base hit only so (the six names together < 1e-9)",
-  "replaces": "?Unknown_10@SplinePositionalStateClass@@UAE?AVVector3@@H@Z"
+  "symbol": "?Get_Current_Velocity@ClientSideHermitePositionalStateClass@@UAE?AVVector3@@I@Z",
+  "evidence": "thunk order (AP2, run 2026-12-04): the class's retail name: its constructors, destructors and attested virtuals land in their slots' near parts under it (classtest.py: 3 to 9 slots per class, one candidate of 1,409 to 4,446; chance < 1e-6 per class) Earlier: agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was Unknown718510Class::Unknown_10",
+  "replaces": "?Get_Current_Velocity@SplinePositionalStateClass@@UAE?AVVector3@@I@Z"
  },
  {
   "address": "0x718D40",
-  "symbol": "?Get_Current_Rotation_Rate@SplinePositionalStateClass@@UAE?AVVector3@@I@Z",
-  "evidence": "thunk order (AP2, run 2026-12-04): PositionalStateClass's virtuals Get_Current_Transform / _Position / _Velocity / _Rotation_Rate, Predict_Position, Predict_Transform, each taking an unsigned int time: nine slots of ConstantPositionalStateClass, ShipPositionalStateClass and the base hit only so (the six names together < 1e-9)",
-  "replaces": "?Unknown_14@SplinePositionalStateClass@@UAE?AVVector3@@H@Z"
+  "symbol": "?Get_Current_Rotation_Rate@ClientSideHermitePositionalStateClass@@UAE?AVVector3@@I@Z",
+  "evidence": "thunk order (AP2, run 2026-12-04): the class's retail name: its constructors, destructors and attested virtuals land in their slots' near parts under it (classtest.py: 3 to 9 slots per class, one candidate of 1,409 to 4,446; chance < 1e-6 per class) Earlier: agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was Unknown718510Class::Unknown_14",
+  "replaces": "?Get_Current_Rotation_Rate@SplinePositionalStateClass@@UAE?AVVector3@@I@Z"
  },
  {
   "address": "0x7192A0",
@@ -16032,7 +16032,7 @@
  {
   "address": "0x719380",
   "symbol": "?Is_Client_Side@BonePositionalStateClass@@UAE_NXZ",
-  "evidence": "override of PositionalStateClass::Is_Client_Side 0x6F2E10 (thunk order, AP2, run 2026-12-04)",
+  "evidence": "override of PositionalStateClass::Is_Client_Side 0x6F2E10 (thunk order, AP2, run 2026-12-04) Earlier: agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was Unknown7192A0Class::Unknown_2C",
   "replaces": "?Unknown_2C@BonePositionalStateClass@@UAE_NXZ"
  },
  {
@@ -16056,25 +16056,25 @@
  {
   "address": "0x719410",
   "symbol": "?Get_Current_Transform@BonePositionalStateClass@@UAE?AVMatrix3D@@I@Z",
-  "evidence": "thunk order (AP2, run 2026-12-04): PositionalStateClass's virtuals Get_Current_Transform / _Position / _Velocity / _Rotation_Rate, Predict_Position, Predict_Transform, each taking an unsigned int time: nine slots of ConstantPositionalStateClass, ShipPositionalStateClass and the base hit only so (the six names together < 1e-9)",
+  "evidence": "thunk order (AP2, run 2026-12-04): PositionalStateClass's virtuals Get_Current_Transform / _Position / _Velocity / _Rotation_Rate, Predict_Position, Predict_Transform, each taking an unsigned int time: nine slots of ConstantPositionalStateClass, ShipPositionalStateClass and the base hit only so (the six names together < 1e-9) Earlier: agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was Unknown7192A0Class::Unknown_08",
   "replaces": "?Unknown_08@BonePositionalStateClass@@UAE?AVMatrix3D@@H@Z"
  },
  {
   "address": "0x719550",
   "symbol": "?Get_Current_Position@BonePositionalStateClass@@UAE?AVVector3@@I@Z",
-  "evidence": "thunk order (AP2, run 2026-12-04): PositionalStateClass's virtuals Get_Current_Transform / _Position / _Velocity / _Rotation_Rate, Predict_Position, Predict_Transform, each taking an unsigned int time: nine slots of ConstantPositionalStateClass, ShipPositionalStateClass and the base hit only so (the six names together < 1e-9)",
+  "evidence": "thunk order (AP2, run 2026-12-04): PositionalStateClass's virtuals Get_Current_Transform / _Position / _Velocity / _Rotation_Rate, Predict_Position, Predict_Transform, each taking an unsigned int time: nine slots of ConstantPositionalStateClass, ShipPositionalStateClass and the base hit only so (the six names together < 1e-9) Earlier: agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was Unknown7192A0Class::Unknown_0C",
   "replaces": "?Unknown_0C@BonePositionalStateClass@@UAE?AVVector3@@H@Z"
  },
  {
   "address": "0x7195E0",
   "symbol": "?Get_Current_Velocity@BonePositionalStateClass@@UAE?AVVector3@@I@Z",
-  "evidence": "thunk order (AP2, run 2026-12-04): PositionalStateClass's virtuals Get_Current_Transform / _Position / _Velocity / _Rotation_Rate, Predict_Position, Predict_Transform, each taking an unsigned int time: nine slots of ConstantPositionalStateClass, ShipPositionalStateClass and the base hit only so (the six names together < 1e-9)",
+  "evidence": "thunk order (AP2, run 2026-12-04): PositionalStateClass's virtuals Get_Current_Transform / _Position / _Velocity / _Rotation_Rate, Predict_Position, Predict_Transform, each taking an unsigned int time: nine slots of ConstantPositionalStateClass, ShipPositionalStateClass and the base hit only so (the six names together < 1e-9) Earlier: agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was Unknown7192A0Class::Unknown_10",
   "replaces": "?Unknown_10@BonePositionalStateClass@@UAE?AVVector3@@H@Z"
  },
  {
   "address": "0x719610",
   "symbol": "?Get_Current_Rotation_Rate@BonePositionalStateClass@@UAE?AVVector3@@I@Z",
-  "evidence": "thunk order (AP2, run 2026-12-04): PositionalStateClass's virtuals Get_Current_Transform / _Position / _Velocity / _Rotation_Rate, Predict_Position, Predict_Transform, each taking an unsigned int time: nine slots of ConstantPositionalStateClass, ShipPositionalStateClass and the base hit only so (the six names together < 1e-9)",
+  "evidence": "thunk order (AP2, run 2026-12-04): PositionalStateClass's virtuals Get_Current_Transform / _Position / _Velocity / _Rotation_Rate, Predict_Position, Predict_Transform, each taking an unsigned int time: nine slots of ConstantPositionalStateClass, ShipPositionalStateClass and the base hit only so (the six names together < 1e-9) Earlier: agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was Unknown7192A0Class::Unknown_14",
   "replaces": "?Unknown_14@BonePositionalStateClass@@UAE?AVVector3@@H@Z"
  },
  {
@@ -16214,9 +16214,9 @@
  },
  {
   "address": "0xB028A4",
-  "symbol": "??_7PlayerPositionalStateClass@@6B@",
-  "evidence": "agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was ??_7Unknown717010Class@@6B@",
-  "replaces": "??_7Unknown717010Class@@6B@",
+  "symbol": "??_7AvatarPositionalStateClass@@6B@",
+  "evidence": "thunk order (AP2, run 2026-12-04): the class's retail name: its constructors, destructors and attested virtuals land in their slots' near parts under it (classtest.py: 3 to 9 slots per class, one candidate of 1,409 to 4,446; chance < 1e-6 per class) Earlier: agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was ??_7Unknown717010Class@@6B@",
+  "replaces": "??_7PlayerPositionalStateClass@@6B@",
   "kind": "vtable"
  },
  {
@@ -16228,9 +16228,9 @@
  },
  {
   "address": "0xB029C0",
-  "symbol": "??_7SplinePositionalStateClass@@6B@",
-  "evidence": "agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was ??_7Unknown718510Class@@6B@",
-  "replaces": "??_7Unknown718510Class@@6B@",
+  "symbol": "??_7ClientSideHermitePositionalStateClass@@6B@",
+  "evidence": "thunk order (AP2, run 2026-12-04): the class's retail name: its constructors, destructors and attested virtuals land in their slots' near parts under it (classtest.py: 3 to 9 slots per class, one candidate of 1,409 to 4,446; chance < 1e-6 per class) Earlier: agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was ??_7Unknown718510Class@@6B@",
+  "replaces": "??_7SplinePositionalStateClass@@6B@",
   "kind": "vtable"
  },
  {
@@ -20988,13 +20988,13 @@
  {
   "address": "0x6E74B0",
   "symbol": "?Set_Scene@EffectClass@@QAEXPAVSceneClass@@@Z",
-  "evidence": "thunk order (SL / AP2, run 2026-12-04): the plain rename hits the near part, chance 0.0037; stores the SceneClass * at +0x4C (AP4C, run 2026-11-30)",
+  "evidence": "thunk order (SL / AP2, run 2026-12-04): the plain rename hits the near part, chance 0.0037; stores the SceneClass * at +0x4C (AP4C, run 2026-11-30) Earlier: retyped by AP4C (run 2026-11-30, audit item #4 follow-up): same address; Add_Effect hands its two arguments to the effect's scene / camera setters (0x6E74B0 stores the SceneClass * at +0x4C, 0x6E6ED0 the CameraClass * at +0x50), its callers pass the views' scene / camera slots",
   "replaces": "?Unknown_6E74B0@EffectClass@@QAEXPAVSceneClass@@@Z"
  },
  {
   "address": "0x6E6ED0",
   "symbol": "?Set_Camera@EffectClass@@QAEXPAVCameraClass@@@Z",
-  "evidence": "thunk order (SL / AP2, run 2026-12-04): the plain rename hits the near part, chance 0.0024; stores the CameraClass * at +0x50 (AP4C, run 2026-11-30)",
+  "evidence": "thunk order (SL / AP2, run 2026-12-04): the plain rename hits the near part, chance 0.0024; stores the CameraClass * at +0x50 (AP4C, run 2026-11-30) Earlier: retyped by AP4C (run 2026-11-30, audit item #4 follow-up): same address; Add_Effect hands its two arguments to the effect's scene / camera setters (0x6E74B0 stores the SceneClass * at +0x4C, 0x6E6ED0 the CameraClass * at +0x50), its callers pass the views' scene / camera slots",
   "replaces": "?Unknown_6E6ED0@EffectClass@@QAEXPAVCameraClass@@@Z"
  },
  {
@@ -21438,7 +21438,7 @@
  {
   "address": "0x6889F0",
   "symbol": "?Get_Aux_Data@InvDataClass@@MAEPAVAuxDataClass@@XZ",
-  "evidence": "thunk order (SL / AP2, run 2026-12-04): with SkillDataClass's 0x6A4EE0, joint chance 8.4e-7",
+  "evidence": "thunk order (SL / AP2, run 2026-12-04): with SkillDataClass's 0x6A4EE0, joint chance 8.4e-7 Earlier: C29 (run 2026-12-03 eve): auxdata.h's finds, rtti.h's cast and the lookup class under the client's names and signatures (T1's thunk order test: Find / Find_Valid return const T * from an AuxDataClass * root, safe_cast a free template, DeltaLookup::Is_Valid); the source's name of the same function",
   "replaces": "?Unknown_1C@InvDataClass@@UAEPAVAuxDataClass@@XZ"
  },
  {
@@ -21456,7 +21456,7 @@
  {
   "address": "0x6A4EE0",
   "symbol": "?Get_Aux_Data@SkillDataClass@@MAEPAVAuxDataClass@@XZ",
-  "evidence": "thunk order (SL / AP2, run 2026-12-04): protected virtual Get_Aux_Data hits here and at InvDataClass's 0x6889F0, joint chance 8.4e-7; public misses",
+  "evidence": "thunk order (SL / AP2, run 2026-12-04): protected virtual Get_Aux_Data hits here and at InvDataClass's 0x6889F0, joint chance 8.4e-7; public misses Earlier: C29 (run 2026-12-03 eve): auxdata.h's finds, rtti.h's cast and the lookup class under the client's names and signatures (T1's thunk order test: Find / Find_Valid return const T * from an AuxDataClass * root, safe_cast a free template, DeltaLookup::Is_Valid); the source's name of the same function",
   "replaces": "?Unknown_1C@SkillDataClass@@UAEPAVAuxDataClass@@XZ"
  },
  {
@@ -21485,9 +21485,9 @@
  },
  {
   "address": "0x7179A0",
-  "symbol": "?Unknown_7179A0@PlayerPositionalStateClass@@QAEXPAVVector2@@PAVAuxDataClass@@I_N2@Z",
-  "evidence": "thunk order (AP2, run 2026-12-04): the positional states take an unsigned int time: ShipPositionalStateClass's constructor is on the order only so (bucket 4134 between its neighbours' 4132 and 4138; int gives 8121), its Update(unsigned int, AdvancedPositionalUpdatePacketClass *) hits 0x716140's slot (2 forms tried, chance 0.0007), as PositionalStateClass's and StateNode's virtuals do",
-  "replaces": "?Unknown_7179A0@PlayerPositionalStateClass@@QAEXPAVVector2@@PAVAuxDataClass@@H_N2@Z"
+  "symbol": "?Unknown_7179A0@AvatarPositionalStateClass@@QAEXPAVVector2@@PAVAuxDataClass@@I_N2@Z",
+  "evidence": "thunk order (AP2, run 2026-12-04): the class's retail name: its constructors, destructors and attested virtuals land in their slots' near parts under it (classtest.py: 3 to 9 slots per class, one candidate of 1,409 to 4,446; chance < 1e-6 per class) Earlier: C29 (run 2026-12-03 eve): auxdata.h's finds, rtti.h's cast and the lookup class under the client's names and signatures (T1's thunk order test: Find / Find_Valid return const T * from an AuxDataClass * root, safe_cast a free template, DeltaLookup::Is_Valid); the source's name of the same function",
+  "replaces": "?Unknown_7179A0@PlayerPositionalStateClass@@QAEXPAVVector2@@PAVAuxDataClass@@I_N2@Z"
  },
  {
   "address": "0x7C30E0",
@@ -21509,9 +21509,9 @@
  },
  {
   "address": "0x717430",
-  "symbol": "?Unknown_717430@PlayerPositionalStateClass@@QAEXPAVVector2@@PAVAuxDataClass@@IPAM2PAH_N@Z",
-  "evidence": "thunk order (AP2, run 2026-12-04): the positional states take an unsigned int time: ShipPositionalStateClass's constructor is on the order only so (bucket 4134 between its neighbours' 4132 and 4138; int gives 8121), its Update(unsigned int, AdvancedPositionalUpdatePacketClass *) hits 0x716140's slot (2 forms tried, chance 0.0007), as PositionalStateClass's and StateNode's virtuals do",
-  "replaces": "?Unknown_717430@PlayerPositionalStateClass@@QAEXPAVVector2@@PAVAuxDataClass@@HPAM2PAH_N@Z"
+  "symbol": "?Unknown_717430@AvatarPositionalStateClass@@QAEXPAVVector2@@PAVAuxDataClass@@IPAM2PAH_N@Z",
+  "evidence": "thunk order (AP2, run 2026-12-04): the class's retail name: its constructors, destructors and attested virtuals land in their slots' near parts under it (classtest.py: 3 to 9 slots per class, one candidate of 1,409 to 4,446; chance < 1e-6 per class) Earlier: C29 (run 2026-12-03 eve): auxdata.h's finds, rtti.h's cast and the lookup class under the client's names and signatures (T1's thunk order test: Find / Find_Valid return const T * from an AuxDataClass * root, safe_cast a free template, DeltaLookup::Is_Valid); the source's name of the same function",
+  "replaces": "?Unknown_717430@PlayerPositionalStateClass@@QAEXPAVVector2@@PAVAuxDataClass@@IPAM2PAH_N@Z"
  },
  {
   "address": "0x546000",
@@ -22711,57 +22711,57 @@
  },
  {
   "address": "0x70F2D0",
-  "symbol": "?Unknown_18@StateNode@@UAE?AVVector3@@I@Z",
-  "evidence": "thunk order (AP2, run 2026-12-04): StateNode's virtuals take an unsigned int time: Get_Position 0x70F040, Get_Orientation 0x70F090, Get_Speed 0x70F150 and Get_Rotation_Rate 0x70F180 hit their slots only so (joint chance ~2e-11), Set_Motion is on the order with it; Get_State: FormationNode's 0x714410 hits (chance 0.011)",
-  "replaces": "?Unknown_18@StateNode@@UAE?AVVector3@@H@Z"
+  "symbol": "?Get_Desired_Rotation@StateNode@@UAE?AVVector3@@I@Z",
+  "evidence": "thunk order (AP2, run 2026-12-04): Get_Desired_Rotation lands in its slots' near parts (memtest.py; the declaration's tag has the figures)",
+  "replaces": "?Unknown_18@StateNode@@UAE?AVVector3@@I@Z"
  },
  {
   "address": "0x70F300",
-  "symbol": "?Unknown_28@StateNode@@UAEPAV1@I@Z",
-  "evidence": "thunk order (AP2, run 2026-12-04): StateNode's virtuals take an unsigned int time: Get_Position 0x70F040, Get_Orientation 0x70F090, Get_Speed 0x70F150 and Get_Rotation_Rate 0x70F180 hit their slots only so (joint chance ~2e-11), Set_Motion is on the order with it; Get_State: FormationNode's 0x714410 hits (chance 0.011)",
-  "replaces": "?Unknown_28@StateNode@@UAEPAV1@H@Z"
+  "symbol": "?Compact@StateNode@@UAEPAV1@I@Z",
+  "evidence": "thunk order (AP2, run 2026-12-04): Compact(unsigned int) hits here (82 names tried: 0.03) and at HermiteNode's 0x711D10 and LerpNode's 0x712D60 (2 of 2): joint ~1e-9",
+  "replaces": "?Unknown_28@StateNode@@UAEPAV1@I@Z"
  },
  {
   "address": "0x70F630",
-  "symbol": "?Get_State@Unknown70F4F0Class@@UAEXIPAVVector3@@PAVQuaternion@@0PAM0_N@Z",
-  "evidence": "thunk order (AP2, run 2026-12-04): StateNode's virtuals take an unsigned int time: Get_Position 0x70F040, Get_Orientation 0x70F090, Get_Speed 0x70F150 and Get_Rotation_Rate 0x70F180 hit their slots only so (joint chance ~2e-11), Set_Motion is on the order with it; Get_State: FormationNode's 0x714410 hits (chance 0.011)",
-  "replaces": "?Unknown_1C@Unknown70F4F0Class@@UAEXHPAVVector3@@PAVQuaternion@@0PAM0_N@Z"
+  "symbol": "?Get_State@SimulationNode@@UAEXIPAVVector3@@PAVQuaternion@@0PAM0_N@Z",
+  "evidence": "thunk order (AP2, run 2026-12-04): the class's retail name: its constructors, destructors and attested virtuals land in their slots' near parts under it (classtest.py: 3 to 9 slots per class, one candidate of 1,409 to 4,446; chance < 1e-6 per class)",
+  "replaces": "?Get_State@Unknown70F4F0Class@@UAEXIPAVVector3@@PAVQuaternion@@0PAM0_N@Z"
  },
  {
   "address": "0x70FFE0",
-  "symbol": "?Unknown_18@Unknown70F4F0Class@@UAE?AVVector3@@I@Z",
-  "evidence": "thunk order (AP2, run 2026-12-04): StateNode's virtuals take an unsigned int time: Get_Position 0x70F040, Get_Orientation 0x70F090, Get_Speed 0x70F150 and Get_Rotation_Rate 0x70F180 hit their slots only so (joint chance ~2e-11), Set_Motion is on the order with it; Get_State: FormationNode's 0x714410 hits (chance 0.011)",
-  "replaces": "?Unknown_18@Unknown70F4F0Class@@UAE?AVVector3@@H@Z"
+  "symbol": "?Get_Desired_Rotation@SimulationNode@@UAE?AVVector3@@I@Z",
+  "evidence": "thunk order (AP2, run 2026-12-04): Get_Desired_Rotation lands in its slots' near parts (memtest.py; the declaration's tag has the figures)",
+  "replaces": "?Unknown_18@SimulationNode@@UAE?AVVector3@@I@Z"
  },
  {
   "address": "0x712780",
-  "symbol": "?Get_State@Unknown7125F0Class@@UAEXIPAVVector3@@PAVQuaternion@@0PAM0_N@Z",
-  "evidence": "thunk order (AP2, run 2026-12-04): StateNode's virtuals take an unsigned int time: Get_Position 0x70F040, Get_Orientation 0x70F090, Get_Speed 0x70F150 and Get_Rotation_Rate 0x70F180 hit their slots only so (joint chance ~2e-11), Set_Motion is on the order with it; Get_State: FormationNode's 0x714410 hits (chance 0.011)",
-  "replaces": "?Unknown_1C@Unknown7125F0Class@@UAEXHPAVVector3@@PAVQuaternion@@0PAM0_N@Z"
+  "symbol": "?Get_State@LerpNode@@UAEXIPAVVector3@@PAVQuaternion@@0PAM0_N@Z",
+  "evidence": "thunk order (AP2, run 2026-12-04): the class's retail name: its constructors, destructors and attested virtuals land in their slots' near parts under it (classtest.py: 3 to 9 slots per class, one candidate of 1,409 to 4,446; chance < 1e-6 per class)",
+  "replaces": "?Get_State@Unknown7125F0Class@@UAEXIPAVVector3@@PAVQuaternion@@0PAM0_N@Z"
  },
  {
   "address": "0x712C10",
-  "symbol": "?Unknown_18@Unknown7125F0Class@@UAE?AVVector3@@I@Z",
-  "evidence": "thunk order (AP2, run 2026-12-04): StateNode's virtuals take an unsigned int time: Get_Position 0x70F040, Get_Orientation 0x70F090, Get_Speed 0x70F150 and Get_Rotation_Rate 0x70F180 hit their slots only so (joint chance ~2e-11), Set_Motion is on the order with it; Get_State: FormationNode's 0x714410 hits (chance 0.011)",
-  "replaces": "?Unknown_18@Unknown7125F0Class@@UAE?AVVector3@@H@Z"
+  "symbol": "?Get_Desired_Rotation@LerpNode@@UAE?AVVector3@@I@Z",
+  "evidence": "thunk order (AP2, run 2026-12-04): Get_Desired_Rotation lands in its slots' near parts (memtest.py; the declaration's tag has the figures)",
+  "replaces": "?Unknown_18@LerpNode@@UAE?AVVector3@@I@Z"
  },
  {
   "address": "0x712CF0",
-  "symbol": "?End_Tilt@Unknown7125F0Class@@UAEXIM@Z",
-  "evidence": "thunk order (AP2, run 2026-12-04): StateNode's virtuals take an unsigned int time: Get_Position 0x70F040, Get_Orientation 0x70F090, Get_Speed 0x70F150 and Get_Rotation_Rate 0x70F180 hit their slots only so (joint chance ~2e-11), Set_Motion is on the order with it; Get_State: FormationNode's 0x714410 hits (chance 0.011)",
-  "replaces": "?End_Tilt@Unknown7125F0Class@@UAEXHM@Z"
+  "symbol": "?End_Tilt@LerpNode@@UAEXIM@Z",
+  "evidence": "thunk order (AP2, run 2026-12-04): the class's retail name: its constructors, destructors and attested virtuals land in their slots' near parts under it (classtest.py: 3 to 9 slots per class, one candidate of 1,409 to 4,446; chance < 1e-6 per class)",
+  "replaces": "?End_Tilt@Unknown7125F0Class@@UAEXIM@Z"
  },
  {
   "address": "0x712D60",
-  "symbol": "?Unknown_28@Unknown7125F0Class@@UAEPAVStateNode@@I@Z",
-  "evidence": "thunk order (AP2, run 2026-12-04): StateNode's virtuals take an unsigned int time: Get_Position 0x70F040, Get_Orientation 0x70F090, Get_Speed 0x70F150 and Get_Rotation_Rate 0x70F180 hit their slots only so (joint chance ~2e-11), Set_Motion is on the order with it; Get_State: FormationNode's 0x714410 hits (chance 0.011)",
-  "replaces": "?Unknown_28@Unknown7125F0Class@@UAEPAVStateNode@@H@Z"
+  "symbol": "?Compact@LerpNode@@UAEPAVStateNode@@I@Z",
+  "evidence": "thunk order (AP2, run 2026-12-04): with StateNode's 0x70F300 and HermiteNode's 0x711D10, joint ~1e-9",
+  "replaces": "?Unknown_28@LerpNode@@UAEPAVStateNode@@I@Z"
  },
  {
   "address": "0x713C30",
-  "symbol": "?Get_State@Unknown713B00Class@@UAEXIPAVVector3@@PAVQuaternion@@0PAM0_N@Z",
-  "evidence": "thunk order (AP2, run 2026-12-04): StateNode's virtuals take an unsigned int time: Get_Position 0x70F040, Get_Orientation 0x70F090, Get_Speed 0x70F150 and Get_Rotation_Rate 0x70F180 hit their slots only so (joint chance ~2e-11), Set_Motion is on the order with it; Get_State: FormationNode's 0x714410 hits (chance 0.011)",
-  "replaces": "?Unknown_1C@Unknown713B00Class@@UAEXHPAVVector3@@PAVQuaternion@@0PAM0_N@Z"
+  "symbol": "?Get_State@DelayNode@@UAEXIPAVVector3@@PAVQuaternion@@0PAM0_N@Z",
+  "evidence": "thunk order (AP2, run 2026-12-04): the class's retail name: its constructors, destructors and attested virtuals land in their slots' near parts under it (classtest.py: 3 to 9 slots per class, one candidate of 1,409 to 4,446; chance < 1e-6 per class)",
+  "replaces": "?Get_State@Unknown713B00Class@@UAEXIPAVVector3@@PAVQuaternion@@0PAM0_N@Z"
  },
  {
   "address": "0x714410",
@@ -22849,9 +22849,9 @@
  },
  {
   "address": "0x7158F0",
-  "symbol": "?Unknown_18@UnknownB027A0Class@@UAE?AVVector3@@I@Z",
-  "evidence": "thunk order (AP2, run 2026-12-04): PositionalStateClass's virtuals Get_Current_Transform / _Position / _Velocity / _Rotation_Rate, Predict_Position, Predict_Transform, each taking an unsigned int time: nine slots of ConstantPositionalStateClass, ShipPositionalStateClass and the base hit only so (the six names together < 1e-9)",
-  "replaces": "?Unknown_18@UnknownB027A0Class@@UAE?AVVector3@@H@Z"
+  "symbol": "?Get_Current_Desired_Rotation@UnknownB027A0Class@@UAE?AVVector3@@I@Z",
+  "evidence": "thunk order (AP2, run 2026-12-04): Get_Current_Desired_Rotation lands in its slots' near parts (memtest.py; the declaration's tag has the figures)",
+  "replaces": "?Unknown_18@UnknownB027A0Class@@UAE?AVVector3@@I@Z"
  },
  {
   "address": "0x715930",
@@ -22903,63 +22903,63 @@
  },
  {
   "address": "0x718370",
-  "symbol": "?Get_Current_Transform@Unknown718160Class@@UAE?AVMatrix3D@@I@Z",
-  "evidence": "thunk order (AP2, run 2026-12-04): PositionalStateClass's virtuals Get_Current_Transform / _Position / _Velocity / _Rotation_Rate, Predict_Position, Predict_Transform, each taking an unsigned int time: nine slots of ConstantPositionalStateClass, ShipPositionalStateClass and the base hit only so (the six names together < 1e-9)",
-  "replaces": "?Unknown_08@Unknown718160Class@@UAE?AVMatrix3D@@H@Z"
+  "symbol": "?Get_Current_Transform@ClientSideLinearPositionalStateClass@@UAE?AVMatrix3D@@I@Z",
+  "evidence": "thunk order (AP2, run 2026-12-04): the class's retail name: its constructors, destructors and attested virtuals land in their slots' near parts under it (classtest.py: 3 to 9 slots per class, one candidate of 1,409 to 4,446; chance < 1e-6 per class)",
+  "replaces": "?Get_Current_Transform@Unknown718160Class@@UAE?AVMatrix3D@@I@Z"
  },
  {
   "address": "0x718410",
-  "symbol": "?Get_Current_Position@Unknown718160Class@@UAE?AVVector3@@I@Z",
-  "evidence": "thunk order (AP2, run 2026-12-04): PositionalStateClass's virtuals Get_Current_Transform / _Position / _Velocity / _Rotation_Rate, Predict_Position, Predict_Transform, each taking an unsigned int time: nine slots of ConstantPositionalStateClass, ShipPositionalStateClass and the base hit only so (the six names together < 1e-9)",
-  "replaces": "?Unknown_0C@Unknown718160Class@@UAE?AVVector3@@H@Z"
+  "symbol": "?Get_Current_Position@ClientSideLinearPositionalStateClass@@UAE?AVVector3@@I@Z",
+  "evidence": "thunk order (AP2, run 2026-12-04): the class's retail name: its constructors, destructors and attested virtuals land in their slots' near parts under it (classtest.py: 3 to 9 slots per class, one candidate of 1,409 to 4,446; chance < 1e-6 per class)",
+  "replaces": "?Get_Current_Position@Unknown718160Class@@UAE?AVVector3@@I@Z"
  },
  {
   "address": "0x7184A0",
-  "symbol": "?Get_Current_Velocity@Unknown718160Class@@UAE?AVVector3@@I@Z",
-  "evidence": "thunk order (AP2, run 2026-12-04): PositionalStateClass's virtuals Get_Current_Transform / _Position / _Velocity / _Rotation_Rate, Predict_Position, Predict_Transform, each taking an unsigned int time: nine slots of ConstantPositionalStateClass, ShipPositionalStateClass and the base hit only so (the six names together < 1e-9)",
-  "replaces": "?Unknown_10@Unknown718160Class@@UAE?AVVector3@@H@Z"
+  "symbol": "?Get_Current_Velocity@ClientSideLinearPositionalStateClass@@UAE?AVVector3@@I@Z",
+  "evidence": "thunk order (AP2, run 2026-12-04): the class's retail name: its constructors, destructors and attested virtuals land in their slots' near parts under it (classtest.py: 3 to 9 slots per class, one candidate of 1,409 to 4,446; chance < 1e-6 per class)",
+  "replaces": "?Get_Current_Velocity@Unknown718160Class@@UAE?AVVector3@@I@Z"
  },
  {
   "address": "0x7184E0",
-  "symbol": "?Get_Current_Rotation_Rate@Unknown718160Class@@UAE?AVVector3@@I@Z",
-  "evidence": "thunk order (AP2, run 2026-12-04): PositionalStateClass's virtuals Get_Current_Transform / _Position / _Velocity / _Rotation_Rate, Predict_Position, Predict_Transform, each taking an unsigned int time: nine slots of ConstantPositionalStateClass, ShipPositionalStateClass and the base hit only so (the six names together < 1e-9)",
-  "replaces": "?Unknown_14@Unknown718160Class@@UAE?AVVector3@@H@Z"
+  "symbol": "?Get_Current_Rotation_Rate@ClientSideLinearPositionalStateClass@@UAE?AVVector3@@I@Z",
+  "evidence": "thunk order (AP2, run 2026-12-04): the class's retail name: its constructors, destructors and attested virtuals land in their slots' near parts under it (classtest.py: 3 to 9 slots per class, one candidate of 1,409 to 4,446; chance < 1e-6 per class)",
+  "replaces": "?Get_Current_Rotation_Rate@Unknown718160Class@@UAE?AVVector3@@I@Z"
  },
  {
   "address": "0x718F30",
-  "symbol": "?Get_Current_Transform@Unknown718D70Class@@UAE?AVMatrix3D@@I@Z",
-  "evidence": "thunk order (AP2, run 2026-12-04): PositionalStateClass's virtuals Get_Current_Transform / _Position / _Velocity / _Rotation_Rate, Predict_Position, Predict_Transform, each taking an unsigned int time: nine slots of ConstantPositionalStateClass, ShipPositionalStateClass and the base hit only so (the six names together < 1e-9)",
-  "replaces": "?Unknown_08@Unknown718D70Class@@UAE?AVMatrix3D@@H@Z"
+  "symbol": "?Get_Current_Transform@ClientSideProceduralPositionalStateClass@@UAE?AVMatrix3D@@I@Z",
+  "evidence": "thunk order (AP2, run 2026-12-04): the class's retail name: its constructors, destructors and attested virtuals land in their slots' near parts under it (classtest.py: 3 to 9 slots per class, one candidate of 1,409 to 4,446; chance < 1e-6 per class)",
+  "replaces": "?Get_Current_Transform@Unknown718D70Class@@UAE?AVMatrix3D@@I@Z"
  },
  {
   "address": "0x718FA0",
-  "symbol": "?Get_Current_Position@Unknown718D70Class@@UAE?AVVector3@@I@Z",
-  "evidence": "thunk order (AP2, run 2026-12-04): PositionalStateClass's virtuals Get_Current_Transform / _Position / _Velocity / _Rotation_Rate, Predict_Position, Predict_Transform, each taking an unsigned int time: nine slots of ConstantPositionalStateClass, ShipPositionalStateClass and the base hit only so (the six names together < 1e-9)",
-  "replaces": "?Unknown_0C@Unknown718D70Class@@UAE?AVVector3@@H@Z"
+  "symbol": "?Get_Current_Position@ClientSideProceduralPositionalStateClass@@UAE?AVVector3@@I@Z",
+  "evidence": "thunk order (AP2, run 2026-12-04): the class's retail name: its constructors, destructors and attested virtuals land in their slots' near parts under it (classtest.py: 3 to 9 slots per class, one candidate of 1,409 to 4,446; chance < 1e-6 per class)",
+  "replaces": "?Get_Current_Position@Unknown718D70Class@@UAE?AVVector3@@I@Z"
  },
  {
   "address": "0x718FD0",
-  "symbol": "?Get_Current_Velocity@Unknown718D70Class@@UAE?AVVector3@@I@Z",
-  "evidence": "thunk order (AP2, run 2026-12-04): PositionalStateClass's virtuals Get_Current_Transform / _Position / _Velocity / _Rotation_Rate, Predict_Position, Predict_Transform, each taking an unsigned int time: nine slots of ConstantPositionalStateClass, ShipPositionalStateClass and the base hit only so (the six names together < 1e-9)",
-  "replaces": "?Unknown_10@Unknown718D70Class@@UAE?AVVector3@@H@Z"
+  "symbol": "?Get_Current_Velocity@ClientSideProceduralPositionalStateClass@@UAE?AVVector3@@I@Z",
+  "evidence": "thunk order (AP2, run 2026-12-04): the class's retail name: its constructors, destructors and attested virtuals land in their slots' near parts under it (classtest.py: 3 to 9 slots per class, one candidate of 1,409 to 4,446; chance < 1e-6 per class)",
+  "replaces": "?Get_Current_Velocity@Unknown718D70Class@@UAE?AVVector3@@I@Z"
  },
  {
   "address": "0x7190E0",
-  "symbol": "?Get_Current_Rotation_Rate@Unknown718D70Class@@UAE?AVVector3@@I@Z",
-  "evidence": "thunk order (AP2, run 2026-12-04): PositionalStateClass's virtuals Get_Current_Transform / _Position / _Velocity / _Rotation_Rate, Predict_Position, Predict_Transform, each taking an unsigned int time: nine slots of ConstantPositionalStateClass, ShipPositionalStateClass and the base hit only so (the six names together < 1e-9)",
-  "replaces": "?Unknown_14@Unknown718D70Class@@UAE?AVVector3@@H@Z"
+  "symbol": "?Get_Current_Rotation_Rate@ClientSideProceduralPositionalStateClass@@UAE?AVVector3@@I@Z",
+  "evidence": "thunk order (AP2, run 2026-12-04): the class's retail name: its constructors, destructors and attested virtuals land in their slots' near parts under it (classtest.py: 3 to 9 slots per class, one candidate of 1,409 to 4,446; chance < 1e-6 per class)",
+  "replaces": "?Get_Current_Rotation_Rate@Unknown718D70Class@@UAE?AVVector3@@I@Z"
  },
  {
   "address": "0x7182E0",
-  "symbol": "?Is_Client_Side@Unknown718160Class@@UAE_NXZ",
-  "evidence": "override of PositionalStateClass::Is_Client_Side 0x6F2E10 (thunk order, AP2, run 2026-12-04)",
-  "replaces": "?Unknown_2C@Unknown718160Class@@UAE_NXZ"
+  "symbol": "?Is_Client_Side@ClientSideLinearPositionalStateClass@@UAE_NXZ",
+  "evidence": "thunk order (AP2, run 2026-12-04): the class's retail name: its constructors, destructors and attested virtuals land in their slots' near parts under it (classtest.py: 3 to 9 slots per class, one candidate of 1,409 to 4,446; chance < 1e-6 per class)",
+  "replaces": "?Is_Client_Side@Unknown718160Class@@UAE_NXZ"
  },
  {
   "address": "0x718EA0",
-  "symbol": "?Is_Client_Side@Unknown718D70Class@@UAE_NXZ",
-  "evidence": "override of PositionalStateClass::Is_Client_Side 0x6F2E10 (thunk order, AP2, run 2026-12-04)",
-  "replaces": "?Unknown_2C@Unknown718D70Class@@UAE_NXZ"
+  "symbol": "?Is_Client_Side@ClientSideProceduralPositionalStateClass@@UAE_NXZ",
+  "evidence": "thunk order (AP2, run 2026-12-04): the class's retail name: its constructors, destructors and attested virtuals land in their slots' near parts under it (classtest.py: 3 to 9 slots per class, one candidate of 1,409 to 4,446; chance < 1e-6 per class)",
+  "replaces": "?Is_Client_Side@Unknown718D70Class@@UAE_NXZ"
  },
  {
   "address": "0x715EF0",
@@ -23011,9 +23011,9 @@
  },
  {
   "address": "0x7191C0",
-  "symbol": "?Unknown_30@Unknown718D70Class@@UAEXIABVMatrix3D@@@Z",
-  "evidence": "thunk order (AP2, run 2026-12-04): the positional states take an unsigned int time: ShipPositionalStateClass's constructor is on the order only so (bucket 4134 between its neighbours' 4132 and 4138; int gives 8121), its Update(unsigned int, AdvancedPositionalUpdatePacketClass *) hits 0x716140's slot (2 forms tried, chance 0.0007), as PositionalStateClass's and StateNode's virtuals do",
-  "replaces": "?Unknown_30@Unknown718D70Class@@UAEXHABVMatrix3D@@@Z"
+  "symbol": "?Set_Current_Transform@ClientSideProceduralPositionalStateClass@@UAEXIABVMatrix3D@@@Z",
+  "evidence": "thunk order (AP2, run 2026-12-04): Set_Current_Transform lands in its slots' near parts (memtest.py; the declaration's tag has the figures)",
+  "replaces": "?Unknown_30@ClientSideProceduralPositionalStateClass@@UAEXIABVMatrix3D@@@Z"
  },
  {
   "address": "0x714F40",
@@ -23026,5 +23026,179 @@
   "symbol": "?Unknown_7151D0@Unknown714E10Struct@@QAE?AVVector3@@I@Z",
   "evidence": "thunk order (AP2, run 2026-12-04): the positional states take an unsigned int time: ShipPositionalStateClass's constructor is on the order only so (bucket 4134 between its neighbours' 4132 and 4138; int gives 8121), its Update(unsigned int, AdvancedPositionalUpdatePacketClass *) hits 0x716140's slot (2 forms tried, chance 0.0007), as PositionalStateClass's and StateNode's virtuals do",
   "replaces": "?Unknown_7151D0@Unknown714E10Struct@@QAE?AVVector3@@H@Z"
+ },
+ {
+  "address": "0x710050",
+  "symbol": "?Get_Desired_Rotation@SimState@@UBE?AVVector3@@XZ",
+  "evidence": "thunk order (AP2, run 2026-12-04): Get_Desired_Rotation lands in its slots' near parts (memtest.py; the declaration's tag has the figures)",
+  "replaces": "?Unknown_20@SimState@@UAE?AVVector3@@XZ"
+ },
+ {
+  "address": "0x7100E0",
+  "symbol": "?Update@SimState@@UAEXI@Z",
+  "evidence": "thunk order (AP2, run 2026-12-04): Update lands in its slots' near parts (memtest.py; the declaration's tag has the figures)",
+  "replaces": "?Unknown_04@SimState@@UAEXI@Z"
+ },
+ {
+  "address": "0x712C60",
+  "symbol": "?Set_Motion@LerpNode@@UAEXIPAM000@Z",
+  "evidence": "thunk order (AP2, run 2026-12-04): the class's retail name: its constructors, destructors and attested virtuals land in their slots' near parts under it (classtest.py: 3 to 9 slots per class, one candidate of 1,409 to 4,446; chance < 1e-6 per class)",
+  "replaces": "?Set_Motion@Unknown7125F0Class@@UAEXIPAM000@Z"
+ },
+ {
+  "address": "0x7140E0",
+  "symbol": "?Get_Tractor_Pull@ComponentState@@QAE_NPAVVector3@@@Z",
+  "evidence": "thunk order (AP2, run 2026-12-04): the class's retail name: its constructors, destructors and attested virtuals land in their slots' near parts under it (classtest.py: 3 to 9 slots per class, one candidate of 1,409 to 4,446; chance < 1e-6 per class)",
+  "replaces": "?Get_Tractor_Pull@ComponentMotionClass@@QAE_NPAVVector3@@@Z"
+ },
+ {
+  "address": "0x70F4F0",
+  "symbol": "??0SimulationNode@@QAE@XZ",
+  "evidence": "thunk order (AP2, run 2026-12-04): the class's retail name: its constructors, destructors and attested virtuals land in their slots' near parts under it (classtest.py: 3 to 9 slots per class, one candidate of 1,409 to 4,446; chance < 1e-6 per class)",
+  "replaces": "??0Unknown70F4F0Class@@QAE@XZ"
+ },
+ {
+  "address": "0x70F520",
+  "symbol": "??_GSimulationNode@@UAEPAXI@Z",
+  "evidence": "thunk order (AP2, run 2026-12-04): the class's retail name: its constructors, destructors and attested virtuals land in their slots' near parts under it (classtest.py: 3 to 9 slots per class, one candidate of 1,409 to 4,446; chance < 1e-6 per class)",
+  "replaces": "??_GUnknown70F4F0Class@@UAEPAXI@Z"
+ },
+ {
+  "address": "0x70F550",
+  "symbol": "??1SimulationNode@@UAE@XZ",
+  "evidence": "thunk order (AP2, run 2026-12-04): the class's retail name: its constructors, destructors and attested virtuals land in their slots' near parts under it (classtest.py: 3 to 9 slots per class, one candidate of 1,409 to 4,446; chance < 1e-6 per class)",
+  "replaces": "??1Unknown70F4F0Class@@UAE@XZ"
+ },
+ {
+  "address": "0x710030",
+  "symbol": "??0SimState@@QAE@XZ",
+  "evidence": "thunk order (AP2, run 2026-12-04): the class's retail name: its constructors, destructors and attested virtuals land in their slots' near parts under it (classtest.py: 3 to 9 slots per class, one candidate of 1,409 to 4,446; chance < 1e-6 per class)",
+  "replaces": "??0Unknown710030Class@@QAE@XZ"
+ },
+ {
+  "address": "0x710080",
+  "symbol": "??_GSimState@@UAEPAXI@Z",
+  "evidence": "thunk order (AP2, run 2026-12-04): the class's retail name: its constructors, destructors and attested virtuals land in their slots' near parts under it (classtest.py: 3 to 9 slots per class, one candidate of 1,409 to 4,446; chance < 1e-6 per class)",
+  "replaces": "??_GUnknown710030Class@@UAEPAXI@Z"
+ },
+ {
+  "address": "0x7100B0",
+  "symbol": "??0SimState@@QAE@ABV0@@Z",
+  "evidence": "thunk order (AP2, run 2026-12-04): the class's retail name: its constructors, destructors and attested virtuals land in their slots' near parts under it (classtest.py: 3 to 9 slots per class, one candidate of 1,409 to 4,446; chance < 1e-6 per class)",
+  "replaces": "??0Unknown710030Class@@QAE@ABV0@@Z"
+ },
+ {
+  "address": "0x710530",
+  "symbol": "??0ShipState@@QAE@PAVAdvancedPositionalUpdatePacketClass@@@Z",
+  "evidence": "thunk order (AP2, run 2026-12-04): the class's retail name: its constructors, destructors and attested virtuals land in their slots' near parts under it (classtest.py: 3 to 9 slots per class, one candidate of 1,409 to 4,446; chance < 1e-6 per class)",
+  "replaces": "??0AdvancedMotionClass@@QAE@PAVAdvancedPositionalUpdatePacketClass@@@Z"
+ },
+ {
+  "address": "0x7109B0",
+  "symbol": "??1SimState@@UAE@XZ",
+  "evidence": "thunk order (AP2, run 2026-12-04): the class's retail name: its constructors, destructors and attested virtuals land in their slots' near parts under it (classtest.py: 3 to 9 slots per class, one candidate of 1,409 to 4,446; chance < 1e-6 per class)",
+  "replaces": "??1Unknown710030Class@@UAE@XZ"
+ },
+ {
+  "address": "0x7125F0",
+  "symbol": "??0LerpNode@@QAE@PAVStateNode@@0II@Z",
+  "evidence": "thunk order (AP2, run 2026-12-04): the class's retail name: its constructors, destructors and attested virtuals land in their slots' near parts under it (classtest.py: 3 to 9 slots per class, one candidate of 1,409 to 4,446; chance < 1e-6 per class)",
+  "replaces": "??0Unknown7125F0Class@@QAE@PAVStateNode@@0II@Z"
+ },
+ {
+  "address": "0x7126C0",
+  "symbol": "??_GLerpNode@@UAEPAXI@Z",
+  "evidence": "thunk order (AP2, run 2026-12-04): the class's retail name: its constructors, destructors and attested virtuals land in their slots' near parts under it (classtest.py: 3 to 9 slots per class, one candidate of 1,409 to 4,446; chance < 1e-6 per class)",
+  "replaces": "??_GUnknown7125F0Class@@UAEPAXI@Z"
+ },
+ {
+  "address": "0x7126F0",
+  "symbol": "??1LerpNode@@UAE@XZ",
+  "evidence": "thunk order (AP2, run 2026-12-04): the class's retail name: its constructors, destructors and attested virtuals land in their slots' near parts under it (classtest.py: 3 to 9 slots per class, one candidate of 1,409 to 4,446; chance < 1e-6 per class)",
+  "replaces": "??1Unknown7125F0Class@@UAE@XZ"
+ },
+ {
+  "address": "0x713B00",
+  "symbol": "??0DelayNode@@QAE@PAVStateNode@@H@Z",
+  "evidence": "thunk order (AP2, run 2026-12-04): the class's retail name: its constructors, destructors and attested virtuals land in their slots' near parts under it (classtest.py: 3 to 9 slots per class, one candidate of 1,409 to 4,446; chance < 1e-6 per class)",
+  "replaces": "??0Unknown713B00Class@@QAE@PAVStateNode@@H@Z"
+ },
+ {
+  "address": "0x713B90",
+  "symbol": "??_GDelayNode@@UAEPAXI@Z",
+  "evidence": "thunk order (AP2, run 2026-12-04): the class's retail name: its constructors, destructors and attested virtuals land in their slots' near parts under it (classtest.py: 3 to 9 slots per class, one candidate of 1,409 to 4,446; chance < 1e-6 per class)",
+  "replaces": "??_GUnknown713B00Class@@UAEPAXI@Z"
+ },
+ {
+  "address": "0x713BC0",
+  "symbol": "??1DelayNode@@UAE@XZ",
+  "evidence": "thunk order (AP2, run 2026-12-04): the class's retail name: its constructors, destructors and attested virtuals land in their slots' near parts under it (classtest.py: 3 to 9 slots per class, one candidate of 1,409 to 4,446; chance < 1e-6 per class)",
+  "replaces": "??1Unknown713B00Class@@UAE@XZ"
+ },
+ {
+  "address": "0x718300",
+  "symbol": "??_GClientSideLinearPositionalStateClass@@UAEPAXI@Z",
+  "evidence": "thunk order (AP2, run 2026-12-04): the class's retail name: its constructors, destructors and attested virtuals land in their slots' near parts under it (classtest.py: 3 to 9 slots per class, one candidate of 1,409 to 4,446; chance < 1e-6 per class)",
+  "replaces": "??_GUnknown718160Class@@UAEPAXI@Z"
+ },
+ {
+  "address": "0x718330",
+  "symbol": "??1ClientSideLinearPositionalStateClass@@UAE@XZ",
+  "evidence": "thunk order (AP2, run 2026-12-04): the class's retail name: its constructors, destructors and attested virtuals land in their slots' near parts under it (classtest.py: 3 to 9 slots per class, one candidate of 1,409 to 4,446; chance < 1e-6 per class)",
+  "replaces": "??1Unknown718160Class@@UAE@XZ"
+ },
+ {
+  "address": "0x718EC0",
+  "symbol": "??_GClientSideProceduralPositionalStateClass@@UAEPAXI@Z",
+  "evidence": "thunk order (AP2, run 2026-12-04): the class's retail name: its constructors, destructors and attested virtuals land in their slots' near parts under it (classtest.py: 3 to 9 slots per class, one candidate of 1,409 to 4,446; chance < 1e-6 per class)",
+  "replaces": "??_GUnknown718D70Class@@UAEPAXI@Z"
+ },
+ {
+  "address": "0x718EF0",
+  "symbol": "??1ClientSideProceduralPositionalStateClass@@UAE@XZ",
+  "evidence": "thunk order (AP2, run 2026-12-04): the class's retail name: its constructors, destructors and attested virtuals land in their slots' near parts under it (classtest.py: 3 to 9 slots per class, one candidate of 1,409 to 4,446; chance < 1e-6 per class)",
+  "replaces": "??1Unknown718D70Class@@UAE@XZ"
+ },
+ {
+  "address": "0xB023CC",
+  "symbol": "??_7SimulationNode@@6B@",
+  "evidence": "thunk order (AP2, run 2026-12-04): the class's retail name: its constructors, destructors and attested virtuals land in their slots' near parts under it (classtest.py: 3 to 9 slots per class, one candidate of 1,409 to 4,446; chance < 1e-6 per class)",
+  "kind": "vtable",
+  "replaces": "??_7Unknown70F4F0Class@@6B@"
+ },
+ {
+  "address": "0xB02400",
+  "symbol": "??_7SimState@@6B@",
+  "evidence": "thunk order (AP2, run 2026-12-04): the class's retail name: its constructors, destructors and attested virtuals land in their slots' near parts under it (classtest.py: 3 to 9 slots per class, one candidate of 1,409 to 4,446; chance < 1e-6 per class)",
+  "kind": "vtable",
+  "replaces": "??_7Unknown710030Class@@6B@"
+ },
+ {
+  "address": "0xB024F8",
+  "symbol": "??_7LerpNode@@6B@",
+  "evidence": "thunk order (AP2, run 2026-12-04): the class's retail name: its constructors, destructors and attested virtuals land in their slots' near parts under it (classtest.py: 3 to 9 slots per class, one candidate of 1,409 to 4,446; chance < 1e-6 per class)",
+  "kind": "vtable",
+  "replaces": "??_7Unknown7125F0Class@@6B@"
+ },
+ {
+  "address": "0xB02594",
+  "symbol": "??_7DelayNode@@6B@",
+  "evidence": "thunk order (AP2, run 2026-12-04): the class's retail name: its constructors, destructors and attested virtuals land in their slots' near parts under it (classtest.py: 3 to 9 slots per class, one candidate of 1,409 to 4,446; chance < 1e-6 per class)",
+  "kind": "vtable",
+  "replaces": "??_7Unknown713B00Class@@6B@"
+ },
+ {
+  "address": "0xB0292C",
+  "symbol": "??_7ClientSideLinearPositionalStateClass@@6B@",
+  "evidence": "thunk order (AP2, run 2026-12-04): the class's retail name: its constructors, destructors and attested virtuals land in their slots' near parts under it (classtest.py: 3 to 9 slots per class, one candidate of 1,409 to 4,446; chance < 1e-6 per class)",
+  "kind": "vtable",
+  "replaces": "??_7Unknown718160Class@@6B@"
+ },
+ {
+  "address": "0xB02A00",
+  "symbol": "??_7ClientSideProceduralPositionalStateClass@@6B@",
+  "evidence": "thunk order (AP2, run 2026-12-04): the class's retail name: its constructors, destructors and attested virtuals land in their slots' near parts under it (classtest.py: 3 to 9 slots per class, one candidate of 1,409 to 4,446; chance < 1e-6 per class)",
+  "kind": "vtable",
+  "replaces": "??_7Unknown718D70Class@@6B@"
  }
 ]

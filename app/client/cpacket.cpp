@@ -422,24 +422,24 @@ bool AdvancedPositionalUpdatePacketClass::Process_Packet(void *instance)
 				requests = 0;
 			}
 			if (object->PositionalState && Positional_State(object->PositionalState)->Get_Type() == 4) {
-				PlayerPositionalStateClass *motion = (PlayerPositionalStateClass *)object->PositionalState; motion->Unknown_717290(this, sclient->CurrentTime);
+				AvatarPositionalStateClass *motion = (AvatarPositionalStateClass *)object->PositionalState; motion->Unknown_717290(this, sclient->CurrentTime);	// NAME 2 builder: the object's avatar state
 			} else if (object->PositionalState && Positional_State(object->PositionalState)->Is_Client_Side()) {
-				PositionalStateClass *state = object->PositionalState->Unknown_28();
+				PositionalStateClass *state = object->PositionalState->Get_Old_State();	// NAME 2 builder: the state under a client-side one
 				if (state && state->Get_Type() == 4) {
-					((PlayerPositionalStateClass *)state)->Unknown_717290(this, sclient->CurrentTime);
+					((AvatarPositionalStateClass *)state)->Unknown_717290(this, sclient->CurrentTime);
 				} else {
 					delete state;
-					object->PositionalState->Set_Old_State(new PlayerPositionalStateClass(sclient->CurrentTime, this));
+					object->PositionalState->Set_Old_State(new AvatarPositionalStateClass(sclient->CurrentTime, this));
 				}
 			} else {
 				delete object->PositionalState;
-				object->PositionalState = new PlayerPositionalStateClass(sclient->CurrentTime, this);
+				object->PositionalState = new AvatarPositionalStateClass(sclient->CurrentTime, this);
 			} return(true);
 		} else {
 			if (object->PositionalState && object->PositionalState->Get_Type() == 8) {
 				ShipPositionalStateClass *ship = (ShipPositionalStateClass *)object->PositionalState; ship->Update(sclient->CurrentTime, this);	// NAME 2 builder: the object's ship state
 			} else if (object->PositionalState && object->PositionalState->Is_Client_Side()) {
-				PositionalStateClass *state = object->PositionalState->Unknown_28();
+				PositionalStateClass *state = object->PositionalState->Get_Old_State();	// NAME 2 builder: the state under a client-side one
 				if (state && state->Get_Type() == 8) {
 					((ShipPositionalStateClass *)state)->Update(sclient->CurrentTime, this);
 				} else {
@@ -1154,24 +1154,24 @@ bool FormationPositionalUpdatePacketClass::Process_Packet(void *instance)
 				requests = 0;
 			}
 			if (object->PositionalState && object->PositionalState->Get_Type() == 4) {
-				((PlayerPositionalStateClass *)object->PositionalState)->Unknown_717400(this, sclient);
+				((AvatarPositionalStateClass *)object->PositionalState)->Unknown_717400(this, sclient);
 			} else if (object->PositionalState && object->PositionalState->Is_Client_Side()) {
-				PositionalStateClass *state = object->PositionalState->Unknown_28();
+				PositionalStateClass *state = object->PositionalState->Get_Old_State();	// NAME 2 builder: the state under a client-side one
 				if (state && state->Get_Type() == 4) {
-					((PlayerPositionalStateClass *)state)->Unknown_717400(this, sclient);
+					((AvatarPositionalStateClass *)state)->Unknown_717400(this, sclient);
 				} else {
 					delete state;
-					object->PositionalState->Set_Old_State(new PlayerPositionalStateClass(sclient, this));
+					object->PositionalState->Set_Old_State(new AvatarPositionalStateClass(sclient, this));
 				}
 			} else {
 				delete object->PositionalState;
-				object->PositionalState = new PlayerPositionalStateClass(sclient, this);
+				object->PositionalState = new AvatarPositionalStateClass(sclient, this);
 			} return(true);
 		} else {
 			if (object->PositionalState && object->PositionalState->Get_Type() == 8) {
 				((ShipPositionalStateClass *)object->PositionalState)->Unknown_716220(sclient, this);
 			} else if (object->PositionalState && object->PositionalState->Is_Client_Side()) {
-				PositionalStateClass *state = object->PositionalState->Unknown_28();
+				PositionalStateClass *state = object->PositionalState->Get_Old_State();	// NAME 2 builder: the state under a client-side one
 				if (state && state->Get_Type() == 8) {
 					((ShipPositionalStateClass *)state)->Unknown_716220(sclient, this);
 				} else {

@@ -78,7 +78,7 @@ public:
 	virtual Vector3 Get_Current_Position(unsigned int time);		// +0x0C 0x715800  // NAME 5 thunk confirmed [time 2 builder]; was Unknown_0C: the base's
 	virtual Vector3 Get_Current_Velocity(unsigned int time);		// +0x10 0x715850  // NAME 5 thunk confirmed [time 2 builder]; was Unknown_10: the base's
 	virtual Vector3 Get_Current_Rotation_Rate(unsigned int time);		// +0x14 0x7158A0  // NAME 5 thunk confirmed [time 2 builder]; was Unknown_14: the base's
-	virtual Vector3 Unknown_18(unsigned int time);		// +0x18 0x7158F0  // NAME 1 neutral [time 2 builder]: unsigned as its family
+	virtual Vector3 Get_Current_Desired_Rotation(unsigned int time);		// +0x18 0x7158F0  // NAME 5 thunk probable [time 2 builder]; was Unknown_18: the base's note; unsigned as its family
 	virtual Vector3 Predict_Position(unsigned int time);		// +0x1C 0x715930  // NAME 5 thunk confirmed [time 2 builder]; was Unknown_1C: the base's
 	virtual Matrix3D Predict_Transform(unsigned int time);		// +0x20 0x7159C0  // NAME 5 thunk confirmed [time 2 builder]; was Unknown_20: the base's
 
@@ -184,13 +184,13 @@ public:
 };
 
 // Type 4, ADVANCED_POSITIONAL_UPDATE 62's state for the player's own object (vtable 0xB028A4, 0x28 bytes)
-class PlayerPositionalStateClass : public ShipPositionalStateClass	// NAME 3 agree qwen+sonnet; was Unknown717010Class: neutral (D10)
+class AvatarPositionalStateClass : public ShipPositionalStateClass	// NAME 5 thunk A; was PlayerPositionalStateClass: its constructors, destructors and attested virtuals land in their thunk slots under this name, 3 of 6 slots (classtest.py, AP2, run 2026-12-04)
 {
 public:
-	PlayerPositionalStateClass(unsigned int time, AdvancedPositionalUpdatePacketClass *packet);	// 0x717010  // NAME 2 builder [time 2 builder, packet 1 neutral]: what the handler passes
-	PlayerPositionalStateClass(SpaceClientClass *client, FormationPositionalUpdatePacketClass *packet);	// 0x7171C0  // NAME 1 [client, packet]: what the handler passes
+	AvatarPositionalStateClass(unsigned int time, AdvancedPositionalUpdatePacketClass *packet);	// 0x717010  // NAME 2 builder [time 2 builder, packet 1 neutral]: what the handler passes
+	AvatarPositionalStateClass(SpaceClientClass *client, FormationPositionalUpdatePacketClass *packet);	// 0x7171C0  // NAME 1 [client, packet]: what the handler passes
 	void Unknown_717290(AdvancedPositionalUpdatePacketClass *packet, unsigned int time);	// 0x717290  // NAME 1 neutral [packet 1 neutral, time 2 builder]: what the handler passes
-	void Unknown_717400(FormationPositionalUpdatePacketClass *packet, SpaceClientClass *client);	// 0x717400  // NAME 1 [packet, client]: what the handler passes
+	void Unknown_717400(FormationPositionalUpdatePacketClass *packet, SpaceClientClass *client);	// 0x717400  // NAME 1 neutral [packet 1, client 1]: what the handler passes
 	void Unknown_717430(Vector2 *zband, AuxDataClass *aux_data, unsigned int time, float *turn, float *tilt, int *move_direction, bool fixed_speed);	// 0x717430 (sclient.cpp's input; '*move_direction == 0' on line 977)  // NAME 1 neutral [zband 2, aux_data 1, time 1, turn 1, tilt 1, move_direction 5 assert, fixed_speed 1]: sclient.cpp passes &ZBand (unread); '*move_direction == 0' is the client's assert
 	void Unknown_7179A0(Vector2 *zband, AuxDataClass *aux_data, unsigned int time, bool level, bool auto_level);	// 0x7179A0 (sclient.cpp's input: 0x745B20 ...)  // NAME 1 neutral [zband 2, aux_data 1, time 1, level 1, auto_level 1]: sclient.cpp passes &ZBand (unread)
 
@@ -205,15 +205,15 @@ public:
 
 // Type 12, a straight move from Start to End at Speed from StartTime (vtable 0xB0292C, 0x34 bytes); it holds
 // a second state (+0x24). co.cpp's 0x6F4C20 treats types 12-14 alike
-class Unknown718160Class : public PositionalStateClass	// NAME 1: neutral (D10)
+class ClientSideLinearPositionalStateClass : public PositionalStateClass	// NAME 5 thunk A; was Unknown718160Class: its constructors, destructors and attested virtuals land in their thunk slots under this name, 9 of 11 slots (classtest.py, AP2, run 2026-12-04)
 {
 public:
-	Unknown718160Class(Vector3 start, Vector3 end, float speed, unsigned int time, PositionalStateClass *state);	// 0x718160  // NAME 1 neutral [start 2 builder, end 2 builder, speed 2 builder, time 2 builder, state 2 builder]: the members they set
+	ClientSideLinearPositionalStateClass(Vector3 start, Vector3 end, float speed, unsigned int time, PositionalStateClass *state);	// 0x718160  // NAME 1 neutral [start 2 builder, end 2 builder, speed 2 builder, time 2 builder, state 2 builder]: the members they set
 
-	virtual PositionalStateClass *Unknown_28() { return(State); }			// +0x28 0x7182A0
+	virtual PositionalStateClass *Get_Old_State() { return(State); }			// +0x28 0x7182A0  // NAME 5 thunk confirmed; was Unknown_28: the base's note
 	virtual void Set_Old_State(PositionalStateClass *state) { State = state; }	// +0x24 0x7182C0  // NAME 5 thunk probable [state 2 builder]; was Unknown_24: the base's
 	virtual bool Is_Client_Side() { return(true); }						// +0x2C 0x7182E0  // NAME 5 thunk probable; was Unknown_2C: the base's
-	virtual int Get_Type();					// +0x04 0x718350 (12)
+	virtual int Get_Type();					// +0x04 0x718350 (12)  // NAME 5 assert: the base's
 	virtual Matrix3D Get_Current_Transform(unsigned int time);		// +0x08 0x718370 (looking at End)  // NAME 5 thunk confirmed [time 2 builder]; was Unknown_08: the base's
 	virtual Vector3 Get_Current_Position(unsigned int time);		// +0x0C 0x718410 (the position at that time)  // NAME 5 thunk confirmed [time 2 builder]; was Unknown_0C: the base's
 	virtual Vector3 Get_Current_Velocity(unsigned int time);		// +0x10 0x7184A0 (the velocity)  // NAME 5 thunk confirmed [time 2 builder]; was Unknown_10: the base's
@@ -229,20 +229,20 @@ public:
 
 // Type 14, a transform set from outside (vtable 0xB02A00, 0x70 bytes): the last two transforms and their
 // times give the velocity and the spin; it holds a second state (+0x04)
-class Unknown718D70Class : public PositionalStateClass	// NAME 1: neutral (D10)
+class ClientSideProceduralPositionalStateClass : public PositionalStateClass	// NAME 5 thunk A; was Unknown718D70Class: its constructors, destructors and attested virtuals land in their thunk slots under this name, 9 of 11 slots (classtest.py, AP2, run 2026-12-04)
 {
 public:
-	Unknown718D70Class(unsigned int time, const Matrix3D &transform, PositionalStateClass *state);	// 0x718D70  // NAME 1 neutral [time 2 builder, transform 2 builder, state 2 builder]: the members they set
+	ClientSideProceduralPositionalStateClass(unsigned int time, const Matrix3D &transform, PositionalStateClass *state);	// 0x718D70  // NAME 1 neutral [time 2 builder, transform 2 builder, state 2 builder]: the members they set
 
-	virtual PositionalStateClass *Unknown_28() { return(State); }			// +0x28 0x718E60
+	virtual PositionalStateClass *Get_Old_State() { return(State); }			// +0x28 0x718E60  // NAME 5 thunk confirmed; was Unknown_28: the base's note
 	virtual void Set_Old_State(PositionalStateClass *state) { State = state; }	// +0x24 0x718E80  // NAME 5 thunk probable [state 2 builder]; was Unknown_24: the base's
 	virtual bool Is_Client_Side() { return(true); }						// +0x2C 0x718EA0  // NAME 5 thunk probable; was Unknown_2C: the base's
-	virtual int Get_Type();					// +0x04 0x718F10 (14)
+	virtual int Get_Type();					// +0x04 0x718F10 (14)  // NAME 5 assert: the base's
 	virtual Matrix3D Get_Current_Transform(unsigned int time);		// +0x08 0x718F30 (Transform)  // NAME 5 thunk confirmed [time 2 builder]; was Unknown_08: the base's
 	virtual Vector3 Get_Current_Position(unsigned int time);		// +0x0C 0x718FA0 (Transform's translation)  // NAME 5 thunk confirmed [time 2 builder]; was Unknown_0C: the base's
 	virtual Vector3 Get_Current_Velocity(unsigned int time);		// +0x10 0x718FD0 (the velocity)  // NAME 5 thunk confirmed [time 2 builder]; was Unknown_10: the base's
 	virtual Vector3 Get_Current_Rotation_Rate(unsigned int time);		// +0x14 0x7190E0 (the spin)  // NAME 5 thunk confirmed [time 2 builder]; was Unknown_14: the base's
-	virtual void Unknown_30(unsigned int time, const Matrix3D &transform);	// +0x30 0x7191C0 (the new transform)  // NAME 1 neutral [time 2 builder, transform 2 builder]: the members it sets
+	virtual void Set_Current_Transform(unsigned int time, const Matrix3D &transform);	// +0x30 0x7191C0 (the new transform)  // NAME 5 thunk probable [time 2 builder, transform 2 builder]; was Unknown_30: hits its slot 0x7191C0 (24 names x 2 forms, chance 0.018; AP2, run 2026-12-04); the members it sets
 
 	PositionalStateClass *State;			// +0x04  // NAME 2: what it holds
 	int Time;						// +0x08  // NAME 2: what it holds
@@ -294,17 +294,17 @@ public:
 // Type 13, a move along a Hermite spline from StartTime to EndTime, its up vector turning from StartUp
 // to EndUp (vtable 0xB029C0, 0x30 bytes); it holds a second state (+0x28)
 class HermiteSpline3DClass;
-class SplinePositionalStateClass : public PositionalStateClass	// NAME 3 agree qwen+sonnet; was Unknown718510Class: neutral (D10)
+class ClientSideHermitePositionalStateClass : public PositionalStateClass	// NAME 5 thunk A; was SplinePositionalStateClass: its constructors, destructors and attested virtuals land in their thunk slots under this name, 7 of 11 slots, the constructor with unsigned times (classtest.py, AP2, run 2026-12-04)
 {
 public:
-	SplinePositionalStateClass(int start_time, int end_time, Vector3 start_up, Vector3 end_up, PositionalStateClass *state);	// 0x718510  // NAME 2 [start_time, end_time, start_up, end_up, state]: the members they set
-	virtual ~SplinePositionalStateClass();				// 0x7187A0 (deletes the spline)
+	ClientSideHermitePositionalStateClass(unsigned int start_time, unsigned int end_time, Vector3 start_up, Vector3 end_up, PositionalStateClass *state);	// 0x718510  // NAME 5 thunk confirmed [start_time 2 builder, end_time 2 builder, start_up 2 builder, end_up 2 builder, state 2 builder]: the members they set; the unsigned times: the constructor hits its slot only so
+	virtual ~ClientSideHermitePositionalStateClass();				// 0x7187A0 (deletes the spline)  // NAME 5 thunk A: the class's name
 
-	virtual PositionalStateClass *Unknown_28() { return(State); }			// +0x28 0x718650
+	virtual PositionalStateClass *Get_Old_State() { return(State); }			// +0x28 0x718650  // NAME 5 thunk confirmed; was Unknown_28: the base's note
 	virtual void Set_Old_State(PositionalStateClass *state) { State = state; }	// +0x24 0x718670  // NAME 5 thunk probable [state 2 builder]; was Unknown_24: the base's
 	virtual bool Is_Client_Side() { return(true); }						// +0x2C 0x718690  // NAME 5 thunk probable; was Unknown_2C: the base's
-	virtual HermiteSpline3DClass *Unknown_30() { return(Spline); }	// +0x30 0x7186B0 (the caller adds the keys)
-	virtual int Get_Type();					// +0x04 0x718810 (13)
+	virtual HermiteSpline3DClass *Get_Spline() { return(Spline); }	// +0x30 0x7186B0 (the caller adds the keys)  // NAME 5 thunk probable; was Unknown_30: hits its slot 0x7186B0 (7 names x 2 forms, chance 0.004; AP2, run 2026-12-04)
+	virtual int Get_Type();					// +0x04 0x718810 (13)  // NAME 5 assert: the base's
 	virtual Matrix3D Get_Current_Transform(unsigned int time);		// +0x08 0x718830 (along the velocity, the up vector slerped)  // NAME 5 thunk confirmed [time 2 builder]; was Unknown_08: the base's
 	virtual Vector3 Get_Current_Position(unsigned int time);		// +0x0C 0x718C40 (the spline at that time)  // NAME 5 thunk confirmed [time 2 builder]; was Unknown_0C: the base's
 	virtual Vector3 Get_Current_Velocity(unsigned int time);		// +0x10 0x718CC0 (its derivative)  // NAME 5 thunk confirmed [time 2 builder]; was Unknown_10: the base's

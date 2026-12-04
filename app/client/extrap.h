@@ -41,19 +41,19 @@ public:
 	virtual Vector3 Get_Velocity(unsigned int time);	// +0x0C 0x70F100 (Get_State's velocity)  // NAME 5 thunk probable [time 2 builder]: binary.md 5.11; unsigned as its family (Get_Position's note)
 	virtual float Get_Speed(unsigned int time);		// +0x10 0x70F150 (Get_State's speed)  // NAME 5 thunk confirmed [time 2 builder]; was Unknown_10: Get_Position's note
 	virtual Vector3 Get_Rotation_Rate(unsigned int time);	// +0x14 0x70F180 (Get_State's rotation rate)  // NAME 5 thunk confirmed [time 2 builder]; was Unknown_14: Get_Position's note (SL's row, run 2026-12-04)
-	virtual Vector3 Unknown_18(unsigned int time) { return(Vector3(0.0f, 0.0f, 0.0f)); }	// +0x18 0x70F2D0  // NAME 1 neutral [time 2 builder]: unsigned as its family (Get_Position's note)
+	virtual Vector3 Get_Desired_Rotation(unsigned int time) { return(Vector3(0.0f, 0.0f, 0.0f)); }	// +0x18 0x70F2D0  // NAME 5 thunk confirmed [time 2 builder]; was Unknown_18: hits at 5 of the 7 slots tried (0x70F2D0 0x70F4C0 0x70FFE0 0x7120A0 0x712C10; 5 names x 2 forms: chance < 1e-12; AP2, run 2026-12-04); what SimulationNode returns is its state's Get_Desired_Rotation; unsigned as its family (Get_Position's note)
 	virtual void Get_State(unsigned int time, Vector3 *position, Quaternion *orientation, Vector3 *velocity, float *speed, Vector3 *rotrate, bool predict) = 0;	// +0x1C (pure)  // NAME 5 thunk probable [time 2 builder, position 5 assert, orientation 5 assert, velocity 5 assert, speed 5 assert, rotrate 5 assert, predict 2 builder]; was Unknown_1C: predict: true from PositionalStateClass's Predict_Position / Predict_Transform, false from its Get_Current_* readers; FormationNode's 0x714410 hits with the unsigned time (6 names tried, 6 forms: chance 0.011; the other overrides' classes carry no retail name); the client's asserts 'position->Is_Valid()' ... (0x70F630)
 	virtual void Set_Motion(unsigned int time, float *speed, float *acceleration, float *turn_rate, float *tilt_rate);	// +0x20 0x70F1D0 (the base asserts)  // NAME 2 builder: the client's assert text  // NAME 2 [time, speed, acceleration, turn_rate, tilt_rate]: the aux fields postate's 0x717430 reads for them  // NAME 5: thunk order probable, binary.md 5.11
 	virtual void End_Tilt(unsigned int time, float rate);	// +0x24 0x70F210 (the base asserts)  // NAME 5 assert [time 2 builder, rate 2 builder]: the client's assert text; time, rate: what postate's 0x7179A0 passes; unsigned as its family (Get_Position's note)
-	virtual StateNode *Unknown_28(unsigned int time) { return(this); }	// +0x28 0x70F300 (the node to use from now on: a blend returns its end node once it is over)  // NAME 1 neutral [time 2 builder]: unsigned as its family (Get_Position's note)
+	virtual StateNode *Compact(unsigned int time) { return(this); }	// +0x28 0x70F300 (the node to use from now on: a blend returns its end node once it is over)  // NAME 5 thunk confirmed [time 2 builder]; was Unknown_28: hits here and at HermiteNode's 0x711D10 and LerpNode's 0x712D60 (82 names tried at the first slot: 0.03, then 2 of 2: joint ~1e-9; AP2, run 2026-12-04)
 };
 
 // A node moving at a constant velocity from a simple positional update (vtable 0xB02364, 0x30 bytes)
-class SimpleNodeClass : public StateNode	// NAME 3 agree qwen+sonnet; was Unknown70F250Class: neutral (D10)
+class LinearNode : public StateNode	// NAME 5 thunk A; was SimpleNodeClass: its constructors, destructors and attested virtuals land in their thunk slots under this name, 4 of 5 slots (classtest.py, AP2, run 2026-12-04)
 {
 public:
-	SimpleNodeClass(SimplePositionalUpdatePacketClass *packet);	// 0x70F250  // NAME 1 [packet]: what postate's state passes
-	virtual Vector3 Unknown_18(unsigned int time) { return(Vector3(0.0f, 0.0f, 0.0f)); }	// +0x18 0x70F4C0  // NAME 1 neutral [time 2 builder]: as the base's
+	LinearNode(SimplePositionalUpdatePacketClass *packet);	// 0x70F250  // NAME 5 thunk A [packet 1]: the class's name; what postate's state passes
+	virtual Vector3 Get_Desired_Rotation(unsigned int time) { return(Vector3(0.0f, 0.0f, 0.0f)); }	// +0x18 0x70F4C0  // NAME 5 thunk confirmed [time 2 builder]; was Unknown_18: the base's note; as the base's
 	virtual void Get_State(unsigned int time, Vector3 *position, Quaternion *orientation, Vector3 *velocity, float *speed, Vector3 *rotrate, bool predict);	// +0x1C 0x70F3A0  // NAME 5 thunk probable [time 2 builder, position 5 assert, orientation 5 assert, velocity 5 assert, speed 5 assert, rotrate 5 assert, predict 2 builder]; was Unknown_1C: as the base's
 
 	int Time;					// +0x04 (the packet's TimeStamp; signed: Get_State's fild)  // NAME 2: what it holds
@@ -63,42 +63,42 @@ public:
 };
 
 // The motion objects the advanced and component nodes step (vtable 0xB02400, 8 bytes)
-class Unknown710030Class	// NAME 1: neutral (D10)
+class SimState	// NAME 5 thunk A; was Unknown710030Class: its constructors, destructors and attested virtuals land in their thunk slots under this name, 3 of 5 slots (classtest.py, AP2, run 2026-12-04)
 {
 public:
-	Unknown710030Class();	// 0x710030
-	Unknown710030Class(const Unknown710030Class &other);	// 0x7100B0  // NAME 2 [other]: a copy
-	virtual ~Unknown710030Class() {}	// 0x710080 (scalar deleting), 0x7109B0
-	virtual void Unknown_04(unsigned int time);	// +0x04 0x7100E0 (steps until Time reaches time)  // NAME 2 [time]: what it compares with Time
-	virtual void Unknown_08() = 0;	// +0x08 (one step)
-	virtual Unknown710030Class *Unknown_0C() = 0;	// +0x0C (a copy: 0x710260)
-	virtual Matrix3D *Unknown_10() = 0;	// +0x10 (the transform)
-	virtual Vector3 Unknown_14() = 0;	// +0x14 (one step's move)
-	virtual float Unknown_18() = 0;	// +0x18 (the speed)
-	virtual Vector3 Unknown_1C() = 0;	// +0x1C
-	virtual Vector3 Unknown_20() { return(Vector3(0.0f, 0.0f, 0.0f)); }	// +0x20 0x710050
+	SimState();	// 0x710030  // NAME 5 thunk A: the class's name
+	SimState(const SimState &other);	// 0x7100B0  // NAME 5 thunk A [other 2]: the class's name; a copy
+	virtual ~SimState() {}	// 0x710080 (scalar deleting), 0x7109B0  // NAME 5 thunk A: the class's name
+	virtual void Update(unsigned int time);	// +0x04 0x7100E0 (steps until Time reaches time)  // NAME 5 thunk confirmed [time 2 builder]; was Unknown_04: hits at SimState 0x7100E0 and ShipState 0x711520 (2 of 2; 38 names x 2 forms, 0.05 expected at one slot: joint ~2e-5; AP2, run 2026-12-04); what it compares with Time
+	virtual void Tick() = 0;	// +0x08 (one step)  // NAME 5 thunk confirmed; was Unknown_08: hits at ShipState 0x710A20 and ComponentState 0x7141D0 (2 of 2; 30 names x 2 forms: joint ~2e-5; AP2, run 2026-12-04)
+	virtual SimState *Clone() = 0;	// +0x0C (a copy: 0x710260)  // NAME 5 thunk confirmed; was Unknown_0C: hits at 0x7115F0 and 0x714010 (2 of 2; 18 names x 2 forms: joint ~5e-6; AP2, run 2026-12-04)
+	virtual Matrix3D &Get_Matrix() = 0;	// +0x10 (the transform)  // NAME 5 thunk confirmed; was Unknown_10: hits at 0x7117A0 and 0x714250 only with the Matrix3D & return (2 of 2; 10 names x 6 forms: joint ~1e-5; AP2, run 2026-12-04)
+	virtual Vector3 Get_Velocity() = 0;	// +0x14 (one step's move)  // NAME 5 thunk confirmed; was Unknown_14: hits at 0x7117D0 and 0x7142C0 (2 of 2; 14 names x 2 forms: joint ~6e-6; AP2, run 2026-12-04)
+	virtual float Get_Speed() = 0;	// +0x18 (the speed)  // NAME 5 thunk confirmed; was Unknown_18: hits at 0x711930 and 0x714270 (2 of 2; 8 names x 2 forms: joint ~3e-6; AP2, run 2026-12-04)
+	virtual Vector3 Get_Rotation_Rate() = 0;	// +0x1C  // NAME 5 thunk confirmed; was Unknown_1C: hits at 0x711950 and 0x713ED0 (2 of 2; 10 names x 2 forms: joint ~4e-6; AP2, run 2026-12-04)
+	virtual Vector3 Get_Desired_Rotation() const { return(Vector3(0.0f, 0.0f, 0.0f)); }	// +0x20 0x710050  // NAME 5 thunk confirmed; was Unknown_20: hits at SimState 0x710050 and ShipState 0x711980 only as a const method (2 of 2; 46 names x 2 forms: joint ~2e-5; AP2, run 2026-12-04)
 
-	unsigned int Time;	// +0x04  // NAME 2: what Unknown_04 compares
+	unsigned int Time;	// +0x04  // NAME 2: what Update compares
 };
 
 // The advanced node's motion object (vtable 0xB02480, 0xA0 bytes): an advanced positional update stepped every 100 ms
-class AdvancedMotionClass : public Unknown710030Class	// NAME 3 agree qwen+sonnet; was Unknown710530Class: neutral (D10)
+class ShipState : public SimState	// NAME 5 thunk A; was AdvancedMotionClass: its constructors, destructors and attested virtuals land in their thunk slots under this name, 3 of 4 slots (classtest.py, AP2, run 2026-12-04)
 {
 public:
-	AdvancedMotionClass(AdvancedPositionalUpdatePacketClass *packet);	// 0x710530  // NAME 1 [packet]: what 0x710110 passes
-	virtual void Unknown_04(unsigned int time);	// +0x04 0x711520  // NAME 2 [time]: as the base's
-	virtual void Unknown_08();	// +0x08 0x710A20
-	virtual Unknown710030Class *Unknown_0C();	// +0x0C 0x7115F0
-	virtual Matrix3D *Unknown_10();	// +0x10 0x7117A0
-	virtual Vector3 Unknown_14();	// +0x14 0x7117D0
-	virtual float Unknown_18();	// +0x18 0x711930
-	virtual Vector3 Unknown_1C();	// +0x1C 0x711950
-	virtual Vector3 Unknown_20();	// +0x20 0x711980
-	bool Unknown_711490();	// 0x711490 (inlined in 0x7104A0 and 0x711520)
-	void Unknown_711050();	// 0x711050 (one step back: 0x711520 when Time is past the time asked)
+	ShipState(AdvancedPositionalUpdatePacketClass *packet);	// 0x710530  // NAME 5 thunk A [packet 1]: the class's name; what 0x710110 passes
+	virtual void Update(unsigned int time);	// +0x04 0x711520  // NAME 5 thunk confirmed [time 2 builder]; was Unknown_04: the base's note; as the base's
+	virtual void Tick();	// +0x08 0x710A20  // NAME 5 thunk confirmed; was Unknown_08: the base's note
+	virtual SimState *Clone();	// +0x0C 0x7115F0  // NAME 5 thunk confirmed; was Unknown_0C: the base's note
+	virtual Matrix3D &Get_Matrix();	// +0x10 0x7117A0  // NAME 5 thunk confirmed; was Unknown_10: the base's note
+	virtual Vector3 Get_Velocity();	// +0x14 0x7117D0  // NAME 5 thunk confirmed; was Unknown_14: the base's note
+	virtual float Get_Speed();	// +0x18 0x711930  // NAME 5 thunk confirmed; was Unknown_18: the base's note
+	virtual Vector3 Get_Rotation_Rate();	// +0x1C 0x711950  // NAME 5 thunk confirmed; was Unknown_1C: the base's note
+	virtual Vector3 Get_Desired_Rotation() const;	// +0x20 0x711980  // NAME 5 thunk confirmed; was Unknown_20: the base's note
+	bool Unknown_711490();	// 0x711490 (inlined in 0x7104A0 and 0x711520)  // NAME 1 neutral
+	void Unknown_711050();	// 0x711050 (one step back: 0x711520 when Time is past the time asked)  // NAME 1 neutral
 
 	Matrix3D Transform;		// +0x08 (Build_Matrix3D of the packet's Orientation, at its Position)  // NAME 2: what it holds
-	float Speed;			// +0x38 (the packet's CurrentSpeed * 100)  // NAME 2: what Unknown_18 returns
+	float Speed;			// +0x38 (the packet's CurrentSpeed * 100)  // NAME 2: what Get_Speed returns
 	float Unknown3C;		// +0x3C (the packet's SetSpeed * 100)
 	bool Unknown40;			// +0x40 (Unknown3C differs from Speed)
 	float Unknown44;		// +0x44 (the acceleration towards Unknown3C)
@@ -125,17 +125,17 @@ public:
 };
 
 // The component node's motion object (vtable 0xB025FC, 0x54 bytes)
-class ComponentMotionClass : public Unknown710030Class	// NAME 3 agree qwen+sonnet; was Unknown713D70Class: neutral (D10)
+class ComponentState : public SimState	// NAME 5 thunk A; was ComponentMotionClass: its constructors, destructors and attested virtuals land in their thunk slots under this name, 3 of 4 slots (classtest.py, AP2, run 2026-12-04)
 {
 public:
-	ComponentMotionClass(ComponentPositionalUpdatePacketClass *packet, ClientClass *client);	// 0x713D70  // NAME 1 [packet, client]: what 0x713C80 passes
-	ComponentMotionClass(const ComponentMotionClass &other);	// 0x713F30 (inlined in Unknown_0C)  // NAME 2 [other]: a copy
-	virtual void Unknown_08();	// +0x08 0x7141D0
-	virtual Unknown710030Class *Unknown_0C();	// +0x0C 0x714010
-	virtual Matrix3D *Unknown_10();	// +0x10 0x714250
-	virtual Vector3 Unknown_14();	// +0x14 0x7142C0
-	virtual float Unknown_18();	// +0x18 0x714270
-	virtual Vector3 Unknown_1C();	// +0x1C 0x713ED0
+	ComponentState(ComponentPositionalUpdatePacketClass *packet, ClientClass *client);	// 0x713D70  // NAME 5 thunk A [packet 1, client 1]: the class's name; what 0x713C80 passes
+	ComponentState(const ComponentState &other);	// 0x713F30 (inlined in Clone)  // NAME 5 thunk A [other 2]: the class's name; a copy
+	virtual void Tick();	// +0x08 0x7141D0  // NAME 5 thunk confirmed; was Unknown_08: the base's note
+	virtual SimState *Clone();	// +0x0C 0x714010  // NAME 5 thunk confirmed; was Unknown_0C: the base's note
+	virtual Matrix3D &Get_Matrix();	// +0x10 0x714250  // NAME 5 thunk confirmed; was Unknown_10: the base's note
+	virtual Vector3 Get_Velocity();	// +0x14 0x7142C0  // NAME 5 thunk confirmed; was Unknown_14: the base's note
+	virtual float Get_Speed();	// +0x18 0x714270  // NAME 5 thunk confirmed; was Unknown_18: the base's note
+	virtual Vector3 Get_Rotation_Rate();	// +0x1C 0x713ED0  // NAME 5 thunk confirmed; was Unknown_1C: the base's note
 	bool Get_Tractor_Pull(Vector3 *result);	// 0x7140E0 (the tractor's pull)  // NAME 3 agree qwen+sonnet [result 1 neutral]; was Unknown_7140E0: neutral
 
 	Matrix3D Transform;		// +0x08 (Build_Matrix3D of the packet's Orientation, at its Position)  // NAME 2: what it holds
@@ -147,50 +147,50 @@ public:
 };
 
 // The base of the nodes that step motion objects (vtable 0xB023CC, 0x14 bytes)
-class Unknown70F4F0Class : public StateNode	// NAME 1: neutral (D10)
+class SimulationNode : public StateNode	// NAME 5 thunk A; was Unknown70F4F0Class: its constructors, destructors and attested virtuals land in their thunk slots under this name, 4 of 5 slots (classtest.py, AP2, run 2026-12-04)
 {
 public:
-	Unknown70F4F0Class();	// 0x70F4F0
-	virtual ~Unknown70F4F0Class();	// 0x70F550 (0x70F520 scalar deleting)
-	virtual Vector3 Unknown_18(unsigned int time);	// +0x18 0x70FFE0  // NAME 1 neutral [time 2 builder]: as the base's
+	SimulationNode();	// 0x70F4F0  // NAME 5 thunk A: the class's name
+	virtual ~SimulationNode();	// 0x70F550 (0x70F520 scalar deleting)  // NAME 5 thunk A: the class's name
+	virtual Vector3 Get_Desired_Rotation(unsigned int time);	// +0x18 0x70FFE0  // NAME 5 thunk confirmed [time 2 builder]; was Unknown_18: the base's note; as the base's
 	virtual void Get_State(unsigned int time, Vector3 *position, Quaternion *orientation, Vector3 *velocity, float *speed, Vector3 *rotrate, bool predict);	// +0x1C 0x70F630  // NAME 5 thunk probable [time 2 builder, position 5 assert, orientation 5 assert, velocity 5 assert, speed 5 assert, rotrate 5 assert, predict 2 builder]; was Unknown_1C: as the base's
 
-	Unknown710030Class *Current;	// +0x04  // NAME 2 builder: the client's assert 'Current' (0x710110)
-	Unknown710030Class *Unknown08;	// +0x08 (asked before Current by Unknown_18)
-	Unknown710030Class *Unknown0C;	// +0x0C
-	Unknown710030Class *Unknown10;	// +0x10
+	SimState *Current;	// +0x04  // NAME 2 builder: the client's assert 'Current' (0x710110)
+	SimState *Unknown08;	// +0x08 (asked before Current by Get_Desired_Rotation)  // NAME 1 neutral
+	SimState *Unknown0C;	// +0x0C  // NAME 1 neutral
+	SimState *Unknown10;	// +0x10  // NAME 1 neutral
 };
 
 // The advanced node (vtable 0xB0242C, 0x14 bytes): one motion object from an advanced positional update
-class AdvancedNodeClass : public Unknown70F4F0Class	// NAME 3 agree qwen+sonnet; was Unknown710110Class: neutral (D10)
+class ShipNode : public SimulationNode	// NAME 5 thunk A; was AdvancedNodeClass: its constructors, destructors and attested virtuals land in their thunk slots under this name, 5 of 7 slots (classtest.py, AP2, run 2026-12-04)
 {
 public:
-	AdvancedNodeClass();	// 0x710230 (inlined in 0x710260)
-	AdvancedNodeClass(AdvancedPositionalUpdatePacketClass *packet);	// 0x710110  // NAME 1 [packet]: what postate's state passes
-	virtual void Set_Motion(unsigned int time, float *speed, float *acceleration, float *turn_rate, float *tilt_rate);	// +0x20 0x7102B0  // NAME 2: as the base's
+	ShipNode();	// 0x710230 (inlined in 0x710260)  // NAME 5 thunk A: the class's name
+	ShipNode(AdvancedPositionalUpdatePacketClass *packet);	// 0x710110  // NAME 5 thunk A [packet 1]: the class's name; what postate's state passes
+	virtual void Set_Motion(unsigned int time, float *speed, float *acceleration, float *turn_rate, float *tilt_rate);	// +0x20 0x7102B0  // NAME 5 assert [time 2, speed 2, acceleration 2, turn_rate 2, tilt_rate 2]: as the base's
 	virtual void End_Tilt(unsigned int time, float rate);	// +0x24 0x710410  // NAME 5 assert [time 2 builder, rate 2 builder]: as the base's
-	bool Unknown_7104A0();	// 0x7104A0 (Current's 0x711490)
-	StateNode *Unknown_710260();	// 0x710260 (a new node on a copy of Current; postate's 0x7179A0 continues from it)
+	bool Unknown_7104A0();	// 0x7104A0 (Current's 0x711490)  // NAME 1 neutral
+	StateNode *Unknown_710260();	// 0x710260 (a new node on a copy of Current; postate's 0x7179A0 continues from it)  // NAME 1 neutral
 };
 
 // The component node (vtable 0xB025C8, 0x14 bytes)
-class ComponentNode : public Unknown70F4F0Class  // NAME 5: thunk order A, binary.md 5.11
+class ComponentNode : public SimulationNode  // NAME 5: thunk order A, binary.md 5.11
 {
 public:
 	ComponentNode(ComponentPositionalUpdatePacketClass *packet, ClientClass *client);	// 0x713C80  // NAME 1 [packet, client]: what postate's state passes
 };
 
 // A blend from one node to another between two times (vtable 0xB024C0, 0x78 bytes)
-class HermiteBlendNodeClass : public StateNode	// NAME 3 agree qwen+sonnet; was Unknown7119B0Class: neutral (D10)
+class HermiteNode : public StateNode	// NAME 5 thunk A; was HermiteBlendNodeClass: its constructors, destructors and attested virtuals land in their thunk slots under this name, 5 of 6 slots (classtest.py, AP2, run 2026-12-04)
 {
 public:
-	HermiteBlendNodeClass(StateNode *start, StateNode *end, unsigned int start_time, unsigned int end_time);	// 0x7119B0 (type 8's change of course)  // NAME 2 builder [start, end, start_time, end_time]: the client's asserts 'StartState && EndState', 'EndTime >= StartTime'
-	virtual ~HermiteBlendNodeClass();	// 0x711C80 (0x711C50 scalar deleting)
-	virtual Vector3 Unknown_18(unsigned int time);	// +0x18 0x7120A0  // NAME 1 neutral [time 2 builder]: as the base's
+	HermiteNode(StateNode *start, StateNode *end, unsigned int start_time, unsigned int end_time);	// 0x7119B0 (type 8's change of course)  // NAME 5 thunk A [start 2, end 2, start_time 2, end_time 2]: the class's name; the client's asserts 'StartState && EndState', 'EndTime >= StartTime'
+	virtual ~HermiteNode();	// 0x711C80 (0x711C50 scalar deleting)  // NAME 5 thunk A: the class's name
+	virtual Vector3 Get_Desired_Rotation(unsigned int time);	// +0x18 0x7120A0  // NAME 5 thunk confirmed [time 2 builder]; was Unknown_18: the base's note; as the base's
 	virtual void Get_State(unsigned int time, Vector3 *position, Quaternion *orientation, Vector3 *velocity, float *speed, Vector3 *rotrate, bool predict);	// +0x1C 0x711D60  // NAME 5 thunk probable [time 2 builder, position 5 assert, orientation 5 assert, velocity 5 assert, speed 5 assert, rotrate 5 assert, predict 2 builder]; was Unknown_1C: as the base's
-	virtual void Set_Motion(unsigned int time, float *speed, float *acceleration, float *turn_rate, float *tilt_rate);	// +0x20 0x7120F0  // NAME 2: as the base's
-	virtual StateNode *Unknown_28(unsigned int time);	// +0x28 0x711D10  // NAME 1 neutral [time 2 builder]: as the base's
-	void Unknown_712170(int time, Vector3 *position, Vector3 *velocity);	// 0x712170 (the Hermite curve's point and tangent; 'time >= StartTime && time <= EndTime')  // NAME 2 builder [time]: the client's assert  // NAME 2 [position, velocity]: what Unknown_1C does with them
+	virtual void Set_Motion(unsigned int time, float *speed, float *acceleration, float *turn_rate, float *tilt_rate);	// +0x20 0x7120F0  // NAME 5 assert [time 2, speed 2, acceleration 2, turn_rate 2, tilt_rate 2]: as the base's
+	virtual StateNode *Compact(unsigned int time);	// +0x28 0x711D10  // NAME 5 thunk confirmed [time 2 builder]; was Unknown_28: the base's note
+	void Unknown_712170(int time, Vector3 *position, Vector3 *velocity);	// 0x712170 (the Hermite curve's point and tangent; 'time >= StartTime && time <= EndTime')  // NAME 1 neutral [time 2, position 2, velocity 2]: the client's assert; what Get_State does with them
 	void Restart_Blend(int time);	// 0x712480 (a new start at time: Set_Motion's)  // NAME 3 agree qwen+sonnet [time 2 builder]; was Unknown_712480: what Set_Motion passes
 
 	StateNode *StartState;		// +0x04  // NAME 2 builder: the client's assert 'StartState && EndState'
@@ -207,16 +207,16 @@ public:
 };
 
 // A blend from one node to another between two times (vtable 0xB024F8, 0x14 bytes)
-class Unknown7125F0Class : public StateNode	// NAME 1: neutral (D10)
+class LerpNode : public StateNode	// NAME 5 thunk A; was Unknown7125F0Class: its constructors, destructors and attested virtuals land in their thunk slots under this name, 6 of 7 slots (classtest.py, AP2, run 2026-12-04)
 {
 public:
-	Unknown7125F0Class(StateNode *start, StateNode *end, unsigned int start_time, unsigned int end_time);	// 0x7125F0 (type 3's update: the old and the new, from the packet's time for 2 s)  // NAME 2 builder [start, end, start_time, end_time]: the client's asserts 'StartState && EndState', 'EndTime >= StartTime'
-	virtual ~Unknown7125F0Class();	// 0x7126F0 (0x7126C0 scalar deleting)
-	virtual Vector3 Unknown_18(unsigned int time);	// +0x18 0x712C10  // NAME 1 neutral [time 2 builder]: as the base's
+	LerpNode(StateNode *start, StateNode *end, unsigned int start_time, unsigned int end_time);	// 0x7125F0 (type 3's update: the old and the new, from the packet's time for 2 s)  // NAME 5 thunk A [start 2, end 2, start_time 2, end_time 2]: the class's name; the client's asserts 'StartState && EndState', 'EndTime >= StartTime'
+	virtual ~LerpNode();	// 0x7126F0 (0x7126C0 scalar deleting)  // NAME 5 thunk A: the class's name
+	virtual Vector3 Get_Desired_Rotation(unsigned int time);	// +0x18 0x712C10  // NAME 5 thunk confirmed [time 2 builder]; was Unknown_18: the base's note; as the base's
 	virtual void Get_State(unsigned int time, Vector3 *position, Quaternion *orientation, Vector3 *velocity, float *speed, Vector3 *rotrate, bool predict);	// +0x1C 0x712780  // NAME 5 thunk probable [time 2 builder, position 5 assert, orientation 5 assert, velocity 5 assert, speed 5 assert, rotrate 5 assert, predict 2 builder]; was Unknown_1C: as the base's
-	virtual void Set_Motion(unsigned int time, float *speed, float *acceleration, float *turn_rate, float *tilt_rate);	// +0x20 0x712C60  // NAME 2: as the base's
+	virtual void Set_Motion(unsigned int time, float *speed, float *acceleration, float *turn_rate, float *tilt_rate);	// +0x20 0x712C60  // NAME 5 assert [time 2, speed 2, acceleration 2, turn_rate 2, tilt_rate 2]: as the base's
 	virtual void End_Tilt(unsigned int time, float rate);	// +0x24 0x712CF0  // NAME 5 assert [time 2 builder, rate 2 builder]: as the base's
-	virtual StateNode *Unknown_28(unsigned int time);	// +0x28 0x712D60  // NAME 1 neutral [time 2 builder]: as the base's
+	virtual StateNode *Compact(unsigned int time);	// +0x28 0x712D60  // NAME 5 thunk confirmed [time 2 builder]; was Unknown_28: the base's note
 
 	StateNode *StartState;		// +0x04  // NAME 2 builder: the client's assert 'StartState && EndState'
 	StateNode *EndState;		// +0x08  // NAME 2 builder: as StartState
@@ -234,26 +234,26 @@ struct Unknown712DB0Struct	// NAME 1: neutral (D10)
 	Vector3 RotationRate;		// +0x2C  // NAME 3 agree qwen+sonnet; was RotRate: Get_State's rotrate
 };
 
-// Unknown7125F0Class with both nodes' states kept at the two times (vtable 0xB0252C, 0x84 bytes)
-class CachedBlendNodeClass : public Unknown7125F0Class	// NAME 3 agree qwen+sonnet; was Unknown712DB0Class: neutral (D10)
+// LerpNode with both nodes' states kept at the two times (vtable 0xB0252C, 0x84 bytes)
+class CachedBlendNodeClass : public LerpNode	// NAME 3 agree qwen+sonnet; was Unknown712DB0Class: neutral (D10)
 {
 public:
 	CachedBlendNodeClass(StateNode *start, StateNode *end, unsigned int start_time, unsigned int end_time);	// 0x712DB0  // NAME 2 [start, end, start_time, end_time]: as the base's
-	virtual Vector3 Unknown_18(unsigned int time);	// +0x18 0x7132A0  // NAME 1 neutral [time 2 builder]: as the base's
+	virtual Vector3 Get_Desired_Rotation(unsigned int time);	// +0x18 0x7132A0  // NAME 5 thunk confirmed [time 2 builder]; was Unknown_18: the base's note; as the base's
 	virtual void Get_State(unsigned int time, Vector3 *position, Quaternion *orientation, Vector3 *velocity, float *speed, Vector3 *rotrate, bool predict);	// +0x1C 0x712FA0  // NAME 5 thunk probable [time 2 builder, position 5 assert, orientation 5 assert, velocity 5 assert, speed 5 assert, rotrate 5 assert, predict 2 builder]; was Unknown_1C: as the base's
-	virtual void Set_Motion(unsigned int time, float *speed, float *acceleration, float *turn_rate, float *tilt_rate);	// +0x20 0x713370  // NAME 2: as the base's
+	virtual void Set_Motion(unsigned int time, float *speed, float *acceleration, float *turn_rate, float *tilt_rate);	// +0x20 0x713370  // NAME 5 assert [time 2, speed 2, acceleration 2, turn_rate 2, tilt_rate 2]: as the base's
 	virtual void End_Tilt(unsigned int time, float rate);	// +0x24 0x713450  // NAME 5 assert [time 2 builder, rate 2 builder]: as the base's
-	void Unknown_7132F0(unsigned int start_time, unsigned int end_time);	// 0x7132F0 (takes both states again)  // NAME 2 [start_time, end_time]: the members it sets
+	void Unknown_7132F0(unsigned int start_time, unsigned int end_time);	// 0x7132F0 (takes both states again)  // NAME 1 neutral [start_time 2, end_time 2]: the members it sets
 
 	Unknown712DB0Struct Start;	// +0x14 (StartState at StartTime)  // NAME 2: what it holds
 	Unknown712DB0Struct End;	// +0x4C (EndState at EndTime)  // NAME 2: what it holds
 };
 
 // A planet's orbit (vtable 0xB02560, 0x34 bytes)
-class PlanetOrbitNodeClass : public StateNode	// NAME 3 agree qwen+sonnet; was Unknown713520Class: neutral (D10)
+class PlanetNode : public StateNode	// NAME 5 thunk A; was PlanetOrbitNodeClass: its constructors, destructors and attested virtuals land in their thunk slots under this name, 4 of 5 slots (classtest.py, AP2, run 2026-12-04)
 {
 public:
-	PlanetOrbitNodeClass(PlanetPositionalUpdatePacketClass *packet, ClientClass *client);	// 0x713520  // NAME 1 [packet, client]: what postate's state passes
+	PlanetNode(PlanetPositionalUpdatePacketClass *packet, ClientClass *client);	// 0x713520  // NAME 5 thunk A [packet 1, client 1]: the class's name; what postate's state passes
 	virtual void Get_State(unsigned int time, Vector3 *position, Quaternion *orientation, Vector3 *velocity, float *speed, Vector3 *rotrate, bool predict);	// +0x1C 0x713670  // NAME 5 thunk probable [time 2 builder, position 5 assert, orientation 5 assert, velocity 5 assert, speed 5 assert, rotrate 5 assert, predict 2 builder]; was Unknown_1C: as the base's
 	bool Get_Orbit_Center(int time, int unknown, Vector3 *result);	// 0x7135F0 (the orbit object's position; no callers in the client)  // NAME 3 agree qwen+sonnet [time 1 neutral, unknown 1 neutral, result 1 neutral]; was Unknown_7135F0: neutral
 
@@ -270,11 +270,11 @@ public:
 };
 
 // A node seen through another at a time offset (vtable 0xB02594, 0x0C bytes)
-class Unknown713B00Class : public StateNode	// NAME 1: neutral (D10)
+class DelayNode : public StateNode	// NAME 5 thunk A; was Unknown713B00Class: its constructors, destructors and attested virtuals land in their thunk slots under this name, 4 of 5 slots (classtest.py, AP2, run 2026-12-04)
 {
 public:
-	Unknown713B00Class(StateNode *state, int offset);	// 0x713B00 (no callers in the client)  // NAME 1 [state, offset]: neutral
-	virtual ~Unknown713B00Class();	// 0x713BC0 (0x713B90 scalar deleting)
+	DelayNode(StateNode *state, int offset);	// 0x713B00 (no callers in the client)  // NAME 5 thunk A [state 1, offset 1]: the class's name; neutral
+	virtual ~DelayNode();	// 0x713BC0 (0x713B90 scalar deleting)  // NAME 5 thunk A: the class's name
 	virtual void Get_State(unsigned int time, Vector3 *position, Quaternion *orientation, Vector3 *velocity, float *speed, Vector3 *rotrate, bool predict);	// +0x1C 0x713C30  // NAME 5 thunk probable [time 2 builder, position 5 assert, orientation 5 assert, velocity 5 assert, speed 5 assert, rotrate 5 assert, predict 2 builder]; was Unknown_1C: as the base's
 
 	StateNode *State;	// +0x04  // NAME 3 agree qwen+sonnet: neutral

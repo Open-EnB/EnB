@@ -134,7 +134,7 @@ void TakeoffCameraControllerClass::Unknown_08(Vector3 *pos, Quaternion *rot, int
 		Vector3 p = Lerp(Unknown24, Unknown30, t);
 		tm.Set_Translation(p);
 		if (ship->PositionalState->Get_Type() == PositionalStateClass::CLIENT_SIDE_PROCEDURAL) {
-			((Unknown718D70Class *)ship->PositionalState)->Unknown_30(Client->CurrentTime, tm);
+			((ClientSideProceduralPositionalStateClass *)ship->PositionalState)->Set_Current_Transform(Client->CurrentTime, tm);
 
 
 		}
@@ -158,7 +158,7 @@ void TakeoffCameraControllerClass::Unknown_08(Vector3 *pos, Quaternion *rot, int
 		Vector3 p; Lerp(Unknown30, Unknown18, t, &p);
 		tm.Set_Translation(p);
 		if (ship->PositionalState->Get_Type() == PositionalStateClass::CLIENT_SIDE_PROCEDURAL) {
-			((Unknown718D70Class *)ship->PositionalState)->Unknown_30(Client->CurrentTime, tm);
+			((ClientSideProceduralPositionalStateClass *)ship->PositionalState)->Set_Current_Transform(Client->CurrentTime, tm);
 
 
 		}
@@ -192,7 +192,7 @@ void TakeoffCameraControllerClass::Stop()
 	}
 	PositionalStateClass *state = ship->PositionalState;
 	if (state && state->Is_Client_Side()) {
-		ship->PositionalState = state->Unknown_28();
+		ship->PositionalState = state->Get_Old_State();
 		delete state;
 	}
 	EffectClass *effect = Client->Get_Effect(Unknown14);
@@ -269,7 +269,7 @@ void TakeoffCameraControllerClass::Unknown_796920()
 	Unknown0C->Set_Target_ID(Client->AvatarID);
 	Unknown0C->Start();
 
-	ship->PositionalState = new Unknown718D70Class(Client->CurrentTime, ship->Unknown_28(true), ship->PositionalState);
+	ship->PositionalState = new ClientSideProceduralPositionalStateClass(Client->CurrentTime, ship->Unknown_28(true), ship->PositionalState);
 }
 
 /*

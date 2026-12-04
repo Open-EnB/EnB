@@ -805,7 +805,7 @@ float ClientObjectClass::Unknown_6F4290()
 {
 	if (Unknown_6F5A40()) return(0.0f);
 	int id = Client->CurrentTime;
-	Vector3 facing = PositionalState->Unknown_18(id);
+	Vector3 facing = PositionalState->Get_Current_Desired_Rotation(id);	// NAME 2 builder
 	float heading = facing.Z;
 	if (facing.Z < 0.0f) heading = facing.Z + 6.28318548f;
 	Vector3 rotation = PositionalState->Get_Current_Rotation_Rate(id);	// NAME 2 builder: the rotation rate

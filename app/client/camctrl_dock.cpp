@@ -111,7 +111,7 @@ void DockCameraControllerClass::Stop()
 	}
 	PositionalStateClass *state = ship->PositionalState;
 	if (state && state->Is_Client_Side()) {
-		ship->PositionalState = state->Unknown_28();
+		ship->PositionalState = state->Get_Old_State();
 		delete state;
 	}
 	Clear_Flag(0);
@@ -272,7 +272,7 @@ void DockCameraControllerClass::Unknown_792750()
 	Unknown0C->Set_World_Up(true);
 	Unknown0C->Set_Target_ID(Client->AvatarID);
 	Unknown0C->Start();
-	ship->PositionalState = new Unknown718160Class(start, end, speed, Client->CurrentTime, ship->PositionalState);
+	ship->PositionalState = new ClientSideLinearPositionalStateClass(start, end, speed, Client->CurrentTime, ship->PositionalState);
 }
 
 /*

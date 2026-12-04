@@ -7,11 +7,11 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 
 | Score | Meaning | Names | Of them in the old form |
 |---|---|---|---|
-| 5 | the client names it (a string, RTTI, an assert, `__FILE__`, the thunk order) | 2272 | 645 |
+| 5 | the client names it (a string, RTTI, an assert, `__FILE__`, the thunk order) | 2354 | 645 |
 | 4 | unused | 0 | 0 |
-| 3 | two models agree, and the name follows the conventions | 6288 | 0 |
-| 2 | one namer's description of what it is or does | 7581 | 3103 |
-| 1 | does not describe: a placeholder, a filler name (untagged declarations score 1 too: declcensus.py) | 18212 | 5040 |
+| 3 | two models agree, and the name follows the conventions | 6280 | 0 |
+| 2 | one namer's description of what it is or does | 7629 | 3085 |
+| 1 | does not describe: a placeholder, a filler name (untagged declarations score 1 too: declcensus.py) | 18157 | 5023 |
 
 ## For review (score 3 and below)
 
@@ -742,11 +742,9 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown_08` | `app/client/camctrl_dock.cpp:59` | untagged neutral name |
 | 1 | `Unknown_79B2B0` | `app/client/camctrl_dock.cpp:69` | untagged neutral name |
 | 1 | `Unknown100` | `app/client/camctrl_dock.cpp:71` | untagged neutral name |
-| 1 | `Unknown_28` | `app/client/camctrl_dock.cpp:114` | untagged neutral name |
 | 1 | `Unknown_7009A0` | `app/client/camctrl_dock.cpp:152` | untagged neutral name |
 | 1 | `Unknown_24` | `app/client/camctrl_dock.cpp:158` | untagged neutral name |
 | 1 | `Unknown_79B6B0` | `app/client/camctrl_dock.cpp:161` | untagged neutral name |
-| 1 | `Unknown718160Class` | `app/client/camctrl_dock.cpp:275` | untagged neutral name |
 | 1 | `Unknown_08` | `app/client/camctrl_dock.h:17` | untagged neutral name |
 | 1 | `Unknown_14` | `app/client/camctrl_dock.h:19` | untagged neutral name |
 | 1 | `Unknown_792750` | `app/client/camctrl_dock.h:20` | untagged neutral name |
@@ -780,12 +778,10 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown_7C` | `app/client/camctrl_land.cpp:77` | untagged neutral name |
 | 1 | `Unknown_08` | `app/client/camctrl_land.cpp:81` | untagged neutral name |
 | 1 | `Unknown_79B2B0` | `app/client/camctrl_land.cpp:85` | untagged neutral name |
-| 1 | `Unknown_28` | `app/client/camctrl_land.cpp:102` | untagged neutral name |
 | 1 | `Unknown_6E6E30` | `app/client/camctrl_land.cpp:107` | untagged neutral name |
 | 1 | `Unknown_24` | `app/client/camctrl_land.cpp:124` | untagged neutral name |
 | 1 | `Unknown08` | `app/client/camctrl_land.cpp:138` | untagged neutral name |
 | 1 | `Set_Unknown38` | `app/client/camctrl_land.cpp:139` | untagged neutral name |
-| 1 | `Unknown_30` | `app/client/camctrl_land.cpp:147` | untagged neutral name |
 | 1 | `CameraModule79C4A0Class` | `app/client/camctrl_land.h:12` | neutral (D10) |
 | 1 | `Unknown08` | `app/client/camctrl_land.h:20` | untagged neutral name |
 | 1 | `Unknown38` | `app/client/camctrl_land.h:21` | untagged neutral name |
@@ -807,9 +803,8 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown_7C` | `app/client/camctrl_pland.cpp:80` | untagged neutral name |
 | 1 | `Unknown_08` | `app/client/camctrl_pland.cpp:84` | untagged neutral name |
 | 1 | `Unknown_79B2B0` | `app/client/camctrl_pland.cpp:88` | untagged neutral name |
-| 1 | `Unknown_28` | `app/client/camctrl_pland.cpp:105` | untagged neutral name |
 | 1 | `Unknown_6E6E30` | `app/client/camctrl_pland.cpp:110` | untagged neutral name |
-| 1 | `Unknown_30` | `app/client/camctrl_pland.cpp:167` | untagged neutral name |
+| 1 | `Unknown_28` | `app/client/camctrl_pland.cpp:143` | untagged neutral name |
 | 1 | `Unknown_08` | `app/client/camctrl_pland.h:17` | untagged neutral name |
 | 1 | `Unknown_14` | `app/client/camctrl_pland.h:19` | untagged neutral name |
 | 1 | `Unknown_794A90` | `app/client/camctrl_pland.h:20` | untagged neutral name |
@@ -840,7 +835,6 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown_B05038` | `app/client/camctrl_stargate.cpp:79` | neutral (D10): client .rdata 0xB05038 |
 | 1 | `Unknown_79B2B0` | `app/client/camctrl_stargate.cpp:84` | untagged neutral name |
 | 1 | `Unknown_28` | `app/client/camctrl_stargate.cpp:115` | untagged neutral name |
-| 1 | `Unknown718160Class` | `app/client/camctrl_stargate.cpp:188` | untagged neutral name |
 | 1 | `Unknown_08` | `app/client/camctrl_stargate.h:17` | untagged neutral name |
 | 1 | `Unknown0C` | `app/client/camctrl_stargate.h:21` | untagged neutral name |
 | 1 | `Unknown10` | `app/client/camctrl_stargate.h:22` | untagged neutral name |
@@ -859,14 +853,12 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown_79B6B0` | `app/client/camctrl_takeoff.cpp:123` | untagged neutral name |
 | 1 | `Unknown24` | `app/client/camctrl_takeoff.cpp:134` | untagged neutral name |
 | 1 | `Unknown30` | `app/client/camctrl_takeoff.cpp:134` | untagged neutral name |
-| 1 | `Unknown718D70Class` | `app/client/camctrl_takeoff.cpp:137` | untagged neutral name |
-| 1 | `Unknown_30` | `app/client/camctrl_takeoff.cpp:137` | untagged neutral name |
 | 1 | `Unknown18` | `app/client/camctrl_takeoff.cpp:145` | untagged neutral name |
 | 1 | `Unknown_79B2B0` | `app/client/camctrl_takeoff.cpp:166` | untagged neutral name |
-| 1 | `Unknown_28` | `app/client/camctrl_takeoff.cpp:195` | untagged neutral name |
 | 1 | `Unknown_6E6E30` | `app/client/camctrl_takeoff.cpp:200` | untagged neutral name |
 | 1 | `Unknown_14` | `app/client/camctrl_takeoff.cpp:205` | untagged neutral name |
 | 1 | `Unknown_24` | `app/client/camctrl_takeoff.cpp:222` | untagged neutral name |
+| 1 | `Unknown_28` | `app/client/camctrl_takeoff.cpp:224` | untagged neutral name |
 | 1 | `Unknown_08` | `app/client/camctrl_takeoff.h:18` | untagged neutral name |
 | 1 | `Unknown_14` | `app/client/camctrl_takeoff.h:20` | untagged neutral name |
 | 1 | `Unknown_796920` | `app/client/camctrl_takeoff.h:21` | untagged neutral name |
@@ -1476,7 +1468,6 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `ClientObjectClass::Unknown_2C` | `app/client/co.cpp:787` | neutral: virtual slot +0x2C, the state's Unknown_10 at the current time (a position?), use not shown |
 | 1 | `Unknown8CClass` | `app/client/co.cpp:793` | untagged neutral name |
 | 1 | `Unknown_6F5090` | `app/client/co.cpp:793` | untagged neutral name |
-| 1 | `Unknown_18` | `app/client/co.cpp:808` | untagged neutral name |
 | 1 | `Unknown_6F51D0` | `app/client/co.cpp:860` | neutral: a placeholder kept; the parameters are 0x6F5140's |
 | 1 | `ClientObjectClass::Unknown_1C` | `app/client/co.cpp:863` | neutral: virtual slot +0x1C, forwards to the aux data's slot +0x20, use not shown |
 | 1 | `Unknown_6F5140` | `app/client/co.cpp:871` | untagged neutral name |
@@ -1529,6 +1520,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown_6E6E30` | `app/client/co.cpp:1609` | untagged neutral name |
 | 1 | `Unknown_6FC950` | `app/client/co.cpp:1664` | untagged neutral name |
 | 1 | `Unknown_6FCB20` | `app/client/co.cpp:1717` | untagged neutral name |
+| 1 | `Unknown_18` | `app/client/co.cpp:1723` | untagged neutral name |
 | 1 | `Unknown_6FED30` | `app/client/co.cpp:1749` | untagged neutral name |
 | 1 | `Unknown_74D950` | `app/client/co.cpp:1751` | untagged neutral name |
 | 1 | `Unknown_6FD310` | `app/client/co.cpp:1780` | untagged neutral name |
@@ -1583,8 +1575,6 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown70E2E0Class` | `app/client/co.h:47` | untagged neutral name |
 | 1 | `object` | `app/client/co.h:49` | neutral |
 | 1 | `Unknown_731FA0` | `app/client/co.h:49` | untagged neutral name |
-| 1 | `Unknown_18` | `app/client/co.h:85` | neutral: unsigned as its family |
-| 1 | `Unknown_28` | `app/client/co.h:89` | untagged neutral name |
 | 1 | `UnknownB006B8Class` | `app/client/co.h:94` | neutral (D10), named by its vtable |
 | 1 | `model` | `app/client/co.h:104` | co.cpp passes the model, 1 or 2, and 0 |
 | 1 | `state` | `app/client/co.h:104` | co.cpp passes the model, 1 or 2, and 0 |
@@ -1615,6 +1605,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `parent` | `app/client/co.h:126` | what 0x7257F0 passes |
 | 1 | `slot` | `app/client/co.h:126` | what 0x7257F0 passes |
 | 1 | `child_slot` | `app/client/co.h:126` | what 0x7257F0 passes |
+| 1 | `Unknown_18` | `app/client/co.h:126` | untagged neutral name |
 | 1 | `BufferStruct` | `app/client/co.h:132` | neutral (D10) |
 | 1 | `ElementStruct` | `app/client/co.h:133` | neutral (D10) |
 | 1 | `Unknown34` | `app/client/co.h:136` | untagged neutral name |
@@ -1628,6 +1619,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown_1C` | `app/client/co.h:164` | untagged neutral name |
 | 1 | `Unknown_20` | `app/client/co.h:165` | untagged neutral name |
 | 1 | `Unknown_24` | `app/client/co.h:166` | untagged neutral name |
+| 1 | `Unknown_28` | `app/client/co.h:167` | untagged neutral name |
 | 1 | `Unknown_2C` | `app/client/co.h:168` | untagged neutral name |
 | 1 | `value` | `app/client/co.h:170` | neutral: parameter of Set_Radius |
 | 1 | `Unknown_3C` | `app/client/co.h:172` | untagged neutral name |
@@ -1902,7 +1894,6 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Positional_State` | `app/client/cpacket.cpp:402` | neutral (D10): a codeless identity layer (0x5EB2F0's form) on 0x734130's first two state reads |
 | 1 | `requests` | `app/client/cpacket.cpp:419` | what it counts |
 | 1 | `Unknown_717290` | `app/client/cpacket.cpp:425` | untagged neutral name |
-| 1 | `Unknown_28` | `app/client/cpacket.cpp:427` | untagged neutral name |
 | 1 | `Unknown_718080` | `app/client/cpacket.cpp:590` | untagged neutral name |
 | 1 | `Unknown_6E9490` | `app/client/cpacket.cpp:614` | untagged neutral name |
 | 1 | `Unknown_64` | `app/client/cpacket.cpp:625` | untagged neutral name |
@@ -2501,9 +2492,6 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown_7E7780` | `app/client/emote_data.cpp:101` | untagged neutral name |
 | 1 | `Unknown_6F5A40` | `app/client/emote_data.cpp:105` | untagged neutral name |
 | 1 | `Unknown_7E7620` | `app/client/emote_data.cpp:132` | untagged neutral name |
-| 1 | `Unknown_28` | `app/client/emote_data.cpp:141` | untagged neutral name |
-| 1 | `Unknown718D70Class` | `app/client/emote_data.cpp:146` | untagged neutral name |
-| 1 | `Unknown_30` | `app/client/emote_data.cpp:146` | untagged neutral name |
 | 1 | `Unknown_18` | `app/client/emote_data.cpp:219` | untagged neutral name |
 | 1 | `Unknown_79B2B0` | `app/client/emote_data.cpp:220` | untagged neutral name |
 | 1 | `Unknown_7E7A70` | `app/client/emote_data.cpp:312` | untagged neutral name |
@@ -2547,19 +2535,9 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown10` | `app/client/env_map_manager.h:49` | neutral (D10) |
 | 1 | `Unknown_Debug_Print` | `app/client/extrap.cpp:239` | untagged neutral name |
 | 1 | `Unknown_Debug_Printf` | `app/client/extrap.cpp:247` | untagged neutral name |
-| 1 | `Unknown70F4F0Class` | `app/client/extrap.cpp:280` | untagged neutral name |
 | 1 | `Unknown08` | `app/client/extrap.cpp:282` | untagged neutral name |
 | 1 | `Unknown0C` | `app/client/extrap.cpp:283` | untagged neutral name |
 | 1 | `Unknown10` | `app/client/extrap.cpp:284` | untagged neutral name |
-| 1 | `Unknown710030Class` | `app/client/extrap.cpp:313` | untagged neutral name |
-| 1 | `Unknown_0C` | `app/client/extrap.cpp:318` | untagged neutral name |
-| 1 | `Unknown_04` | `app/client/extrap.cpp:326` | untagged neutral name |
-| 1 | `Unknown_10` | `app/client/extrap.cpp:328` | untagged neutral name |
-| 1 | `Unknown_14` | `app/client/extrap.cpp:358` | untagged neutral name |
-| 1 | `Unknown_18` | `app/client/extrap.cpp:364` | untagged neutral name |
-| 1 | `Unknown_1C` | `app/client/extrap.cpp:370` | untagged neutral name |
-| 1 | `Unknown_20` | `app/client/extrap.cpp:447` | untagged neutral name |
-| 1 | `Unknown_08` | `app/client/extrap.cpp:465` | untagged neutral name |
 | 1 | `Unknown_710260` | `app/client/extrap.cpp:766` | untagged neutral name |
 | 1 | `Unknown3C` | `app/client/extrap.cpp:773` | untagged neutral name |
 | 1 | `Unknown40` | `app/client/extrap.cpp:783` | untagged neutral name |
@@ -2589,30 +2567,16 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown34` | `app/client/extrap.cpp:1208` | untagged neutral name |
 | 1 | `Unknown74` | `app/client/extrap.cpp:1216` | untagged neutral name |
 | 1 | `Unknown75` | `app/client/extrap.cpp:1222` | untagged neutral name |
-| 1 | `Unknown_28` | `app/client/extrap.cpp:1226` | untagged neutral name |
 | 1 | `Unknown_712170` | `app/client/extrap.cpp:1292` | untagged neutral name |
-| 1 | `Unknown7125F0Class` | `app/client/extrap.cpp:1426` | untagged neutral name |
 | 1 | `Unknown_7132F0` | `app/client/extrap.cpp:1556` | untagged neutral name |
 | 1 | `unknown` | `app/client/extrap.cpp:1719` | untagged neutral name |
-| 1 | `Unknown713B00Class` | `app/client/extrap.cpp:1795` | untagged neutral name |
 | 1 | `x` | `app/client/extrap.cpp:1859` | neutral: parameter of Negate_Float |
 | 1 | `s` | `app/client/extrap.cpp:1868` | neutral |
 | 1 | `Unknown18` | `app/client/extrap.cpp:1912` | untagged neutral name |
-| 1 | `Unknown_18` | `app/client/extrap.h:44` | neutral: unsigned as its family (Get_Position's note) |
-| 1 | `Unknown_28` | `app/client/extrap.h:48` | neutral: unsigned as its family (Get_Position's note) |
-| 1 | `packet` | `app/client/extrap.h:55` | what postate's state passes |
-| 1 | `Unknown_18` | `app/client/extrap.h:56` | neutral: as the base's |
-| 1 | `Unknown710030Class` | `app/client/extrap.h:66` | neutral (D10) |
-| 1 | `Unknown_04` | `app/client/extrap.h:72` | untagged neutral name |
-| 1 | `Unknown_08` | `app/client/extrap.h:73` | untagged neutral name |
-| 1 | `Unknown_0C` | `app/client/extrap.h:74` | untagged neutral name |
-| 1 | `Unknown_10` | `app/client/extrap.h:75` | untagged neutral name |
-| 1 | `Unknown_14` | `app/client/extrap.h:76` | untagged neutral name |
-| 1 | `Unknown_1C` | `app/client/extrap.h:78` | untagged neutral name |
-| 1 | `Unknown_20` | `app/client/extrap.h:79` | untagged neutral name |
-| 1 | `packet` | `app/client/extrap.h:88` | what 0x710110 passes |
-| 1 | `Unknown_711490` | `app/client/extrap.h:97` | untagged neutral name |
-| 1 | `Unknown_711050` | `app/client/extrap.h:98` | untagged neutral name |
+| 1 | `packet` | `app/client/extrap.h:55` | neutral: parameter of LinearNode |
+| 1 | `packet` | `app/client/extrap.h:88` | neutral: parameter of ShipState |
+| 1 | `Unknown_711490` | `app/client/extrap.h:97` | neutral |
+| 1 | `Unknown_711050` | `app/client/extrap.h:98` | neutral |
 | 1 | `Unknown3C` | `app/client/extrap.h:102` | untagged neutral name |
 | 1 | `Unknown40` | `app/client/extrap.h:103` | untagged neutral name |
 | 1 | `Unknown44` | `app/client/extrap.h:104` | untagged neutral name |
@@ -2633,41 +2597,32 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown94` | `app/client/extrap.h:122` | untagged neutral name |
 | 1 | `Unknown98` | `app/client/extrap.h:123` | untagged neutral name |
 | 1 | `Unknown9C` | `app/client/extrap.h:124` | untagged neutral name |
-| 1 | `packet` | `app/client/extrap.h:131` | what 0x713C80 passes |
-| 1 | `client` | `app/client/extrap.h:131` | what 0x713C80 passes |
+| 1 | `packet` | `app/client/extrap.h:131` | neutral: parameter of ComponentState |
+| 1 | `client` | `app/client/extrap.h:131` | neutral: parameter of ComponentState |
 | 1 | `result` | `app/client/extrap.h:139` | neutral: parameter of Get_Tractor_Pull |
-| 1 | `Unknown70F4F0Class` | `app/client/extrap.h:150` | neutral (D10) |
-| 1 | `Unknown_18` | `app/client/extrap.h:155` | neutral: as the base's |
-| 1 | `Unknown08` | `app/client/extrap.h:159` | untagged neutral name |
-| 1 | `Unknown0C` | `app/client/extrap.h:160` | untagged neutral name |
-| 1 | `Unknown10` | `app/client/extrap.h:161` | untagged neutral name |
-| 1 | `packet` | `app/client/extrap.h:169` | what postate's state passes |
-| 1 | `Unknown_7104A0` | `app/client/extrap.h:172` | untagged neutral name |
-| 1 | `Unknown_710260` | `app/client/extrap.h:173` | untagged neutral name |
+| 1 | `Unknown08` | `app/client/extrap.h:159` | neutral |
+| 1 | `Unknown0C` | `app/client/extrap.h:160` | neutral |
+| 1 | `Unknown10` | `app/client/extrap.h:161` | neutral |
+| 1 | `packet` | `app/client/extrap.h:169` | neutral: parameter of ShipNode |
+| 1 | `Unknown_7104A0` | `app/client/extrap.h:172` | neutral |
+| 1 | `Unknown_710260` | `app/client/extrap.h:173` | neutral |
 | 1 | `packet` | `app/client/extrap.h:180` | what postate's state passes |
 | 1 | `client` | `app/client/extrap.h:180` | what postate's state passes |
-| 1 | `Unknown_18` | `app/client/extrap.h:189` | neutral: as the base's |
-| 1 | `Unknown_28` | `app/client/extrap.h:192` | neutral: as the base's |
-| 1 | `Unknown_712170` | `app/client/extrap.h:193` | untagged neutral name |
+| 1 | `Unknown_712170` | `app/client/extrap.h:193` | neutral: the client's assert; what Get_State does with them |
 | 1 | `Unknown14` | `app/client/extrap.h:198` | untagged neutral name |
 | 1 | `Unknown28` | `app/client/extrap.h:201` | untagged neutral name |
 | 1 | `Unknown34` | `app/client/extrap.h:202` | untagged neutral name |
 | 1 | `Unknown74` | `app/client/extrap.h:205` | untagged neutral name |
 | 1 | `Unknown75` | `app/client/extrap.h:206` | neutral |
-| 1 | `Unknown7125F0Class` | `app/client/extrap.h:210` | neutral (D10) |
-| 1 | `Unknown_18` | `app/client/extrap.h:215` | neutral: as the base's |
-| 1 | `Unknown_28` | `app/client/extrap.h:219` | neutral: as the base's |
 | 1 | `Unknown712DB0Struct` | `app/client/extrap.h:228` | neutral (D10) |
-| 1 | `Unknown_18` | `app/client/extrap.h:242` | neutral: as the base's |
-| 1 | `Unknown_7132F0` | `app/client/extrap.h:246` | untagged neutral name |
-| 1 | `packet` | `app/client/extrap.h:256` | what postate's state passes |
-| 1 | `client` | `app/client/extrap.h:256` | what postate's state passes |
+| 1 | `Unknown_7132F0` | `app/client/extrap.h:246` | neutral: the members it sets |
+| 1 | `packet` | `app/client/extrap.h:256` | neutral: parameter of PlanetNode |
+| 1 | `client` | `app/client/extrap.h:256` | neutral: parameter of PlanetNode |
 | 1 | `time` | `app/client/extrap.h:258` | neutral: parameter of Get_Orbit_Center |
 | 1 | `unknown` | `app/client/extrap.h:258` | neutral: parameter of Get_Orbit_Center |
 | 1 | `result` | `app/client/extrap.h:258` | neutral: parameter of Get_Orbit_Center |
-| 1 | `Unknown713B00Class` | `app/client/extrap.h:273` | neutral (D10) |
-| 1 | `state` | `app/client/extrap.h:276` | neutral |
-| 1 | `offset` | `app/client/extrap.h:276` | neutral |
+| 1 | `state` | `app/client/extrap.h:276` | neutral: parameter of DelayNode |
+| 1 | `offset` | `app/client/extrap.h:276` | neutral: parameter of DelayNode |
 | 1 | `client` | `app/client/extrap.h:288` | what postate's state passes |
 | 1 | `packet` | `app/client/extrap.h:288` | what postate's state passes |
 | 1 | `Unknown18` | `app/client/extrap.h:296` | untagged neutral name |
@@ -5067,10 +5022,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown_7151D0` | `app/client/postate.cpp:153` | untagged neutral name |
 | 1 | `Unknown_715360` | `app/client/postate.cpp:171` | untagged neutral name |
 | 1 | `UnknownB027A0Class` | `app/client/postate.cpp:215` | untagged neutral name |
-| 1 | `Unknown_28` | `app/client/postate.cpp:233` | untagged neutral name |
-| 1 | `Unknown_18` | `app/client/postate.cpp:267` | untagged neutral name |
 | 1 | `Unknown_715C20` | `app/client/postate.cpp:301` | untagged neutral name |
-| 1 | `Unknown7125F0Class` | `app/client/postate.cpp:305` | untagged neutral name |
 | 1 | `Unknown_30` | `app/client/postate.cpp:337` | untagged neutral name |
 | 1 | `UnknownLerpStruct` | `app/client/postate.cpp:341` | untagged neutral name |
 | 1 | `Unknown_716220` | `app/client/postate.cpp:346` | untagged neutral name |
@@ -5094,15 +5046,12 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `t` | `app/client/postate.cpp:1019` | neutral: the field the aux lookup found (named by its type) |
 | 1 | `r` | `app/client/postate.cpp:1022` | neutral: the rate field the aux lookup found |
 | 1 | `Unknown_718080` | `app/client/postate.cpp:1091` | untagged neutral name |
-| 1 | `Unknown718160Class` | `app/client/postate.cpp:1100` | untagged neutral name |
 | 1 | `x` | `app/client/postate.cpp:1167` | neutral |
 | 1 | `t` | `app/client/postate.cpp:1169` | neutral |
-| 1 | `Unknown718D70Class` | `app/client/postate.cpp:1204` | untagged neutral name |
 | 1 | `state` | `app/client/postate.h:42` | neutral |
 | 1 | `packet` | `app/client/postate.h:57` | what the handler passes |
 | 1 | `packet` | `app/client/postate.h:58` | neutral: parameter of Update |
 | 1 | `UnknownB027A0Class` | `app/client/postate.h:71` | neutral (D10), named by its vtable |
-| 1 | `Unknown_18` | `app/client/postate.h:81` | neutral: unsigned as its family |
 | 1 | `packet` | `app/client/postate.h:92` | what the handler passes |
 | 1 | `packet` | `app/client/postate.h:93` | what the handler passes |
 | 1 | `Unknown_715C20` | `app/client/postate.h:93` | untagged neutral name |
@@ -5139,14 +5088,14 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `packet` | `app/client/postate.h:179` | neutral: parameter of Unknown_34 |
 | 1 | `duration` | `app/client/postate.h:179` | neutral: parameter of Unknown_34 |
 | 1 | `Unknown_38` | `app/client/postate.h:180` | neutral: as Unknown_08's |
-| 1 | `packet` | `app/client/postate.h:190` | neutral: parameter of PlayerPositionalStateClass |
+| 1 | `packet` | `app/client/postate.h:190` | neutral: parameter of AvatarPositionalStateClass |
 | 1 | `client` | `app/client/postate.h:191` | what the handler passes |
 | 1 | `packet` | `app/client/postate.h:191` | what the handler passes |
 | 1 | `Unknown_717290` | `app/client/postate.h:192` | neutral: what the handler passes |
 | 1 | `packet` | `app/client/postate.h:192` | neutral: parameter of Unknown_717290 |
-| 1 | `packet` | `app/client/postate.h:193` | what the handler passes |
-| 1 | `client` | `app/client/postate.h:193` | what the handler passes |
-| 1 | `Unknown_717400` | `app/client/postate.h:193` | untagged neutral name |
+| 1 | `Unknown_717400` | `app/client/postate.h:193` | neutral: what the handler passes |
+| 1 | `packet` | `app/client/postate.h:193` | neutral: parameter of Unknown_717400 |
+| 1 | `client` | `app/client/postate.h:193` | neutral: parameter of Unknown_717400 |
 | 1 | `Unknown_717430` | `app/client/postate.h:194` | neutral: sclient.cpp passes &ZBand (unread); '*move_direction == 0' is the client's assert |
 | 1 | `aux_data` | `app/client/postate.h:194` | neutral: parameter of Unknown_717430 |
 | 1 | `time` | `app/client/postate.h:194` | neutral: parameter of Unknown_717430 |
@@ -5163,12 +5112,8 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `duration` | `app/client/postate.h:198` | neutral: parameter of Unknown_34 |
 | 1 | `Unknown_38` | `app/client/postate.h:199` | neutral: as the base's |
 | 1 | `Unknown24` | `app/client/postate.h:203` | untagged neutral name |
-| 1 | `Unknown718160Class` | `app/client/postate.h:208` | neutral (D10) |
-| 1 | `Unknown718160Class` | `app/client/postate.h:211` | neutral: the members they set |
-| 1 | `Unknown_28` | `app/client/postate.h:213` | untagged neutral name |
-| 1 | `Unknown718D70Class` | `app/client/postate.h:232` | neutral (D10) |
-| 1 | `Unknown718D70Class` | `app/client/postate.h:235` | neutral: the members they set |
-| 1 | `Unknown_30` | `app/client/postate.h:245` | neutral: the members it sets |
+| 1 | `ClientSideLinearPositionalStateClass` | `app/client/postate.h:211` | neutral: the members they set |
+| 1 | `ClientSideProceduralPositionalStateClass` | `app/client/postate.h:235` | neutral: the members they set |
 | 1 | `Unknown_715360` | `app/client/postate.h:279` | untagged neutral name |
 | 1 | `Unknown714E10Struct` | `app/client/postate.h:324` | neutral (D10) |
 | 1 | `Unknown_714F40` | `app/client/postate.h:327` | neutral: as the states' |
@@ -18577,12 +18522,16 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `camctrl_entersector.h` | `app/client/camctrl_entersector.h:3` | d24: header name from camctrl_entersector.cpp (D24) |
 | 2 | `Start` | `app/client/camctrl_entersector.h:16` | d24: override of the NAME 5 virtual |
 | 2 | `Stop` | `app/client/camctrl_entersector.h:18` | d24: override of the NAME 5 virtual |
+| 2 | `state` | `app/client/camctrl_land.cpp:146` | builder: the landing's state |
+| 2 | `spline` | `app/client/camctrl_land.cpp:147` | builder: its spline |
 | 2 | `camctrl_land.h` | `app/client/camctrl_land.h:3` | d24: header name from camctrl_land.cpp (D24) |
 | 2 | `value` | `app/client/camctrl_land.h:22` | builder: parameter of Set_Unknown38 |
 | 2 | `Set_Axis` | `app/client/camctrl_land.h:24` | builder: what it sets, after the member |
 | 2 | `axis` | `app/client/camctrl_land.h:24` | builder: parameter of Set_Axis |
 | 2 | `tm` | `app/client/camctrl_pland.cpp:22` | builder: parameter of Unknown_Rotate |
 | 2 | `v` | `app/client/camctrl_pland.cpp:22` | builder: parameter of Unknown_Rotate |
+| 2 | `state` | `app/client/camctrl_pland.cpp:166` | builder: the landing's state |
+| 2 | `spline` | `app/client/camctrl_pland.cpp:167` | builder: its spline |
 | 2 | `camctrl_pland.h` | `app/client/camctrl_pland.h:3` | d24: header name from camctrl_pland.cpp (D24) |
 | 2 | `camctrl_rescue.h` | `app/client/camctrl_rescue.h:3` | d24: header name from camctrl_rescue.cpp (D24) |
 | 2 | `Start` | `app/client/camctrl_rescue.h:16` | d24: override of the NAME 5 virtual |
@@ -18805,6 +18754,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `tm` | `app/client/co.cpp:487` | builder: the transform now |
 | 2 | `changed` | `app/client/co.cpp:553` | builder: whether the X / Y clamp moved the position |
 | 2 | `pos` | `app/client/co.cpp:741` | builder: the position now |
+| 2 | `facing` | `app/client/co.cpp:808` | builder |
 | 2 | `rotation` | `app/client/co.cpp:811` | builder: the rotation rate |
 | 2 | `axis` | `app/client/co.cpp:814` | builder: the transform's X axis |
 | 2 | `co.cpp` | `app/client/co.cpp:841` | the class id the handlers test |
@@ -18858,7 +18808,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `time` | `app/client/co.h:82` | builder: parameter of Get_Current_Position |
 | 2 | `time` | `app/client/co.h:83` | builder: parameter of Get_Current_Velocity |
 | 2 | `time` | `app/client/co.h:84` | builder: parameter of Get_Current_Rotation_Rate |
-| 2 | `time` | `app/client/co.h:85` | builder: parameter of Unknown_18 |
+| 2 | `time` | `app/client/co.h:85` | builder: parameter of Get_Current_Desired_Rotation |
 | 2 | `time` | `app/client/co.h:86` | builder: parameter of Predict_Position |
 | 2 | `time` | `app/client/co.h:87` | builder: parameter of Predict_Transform |
 | 2 | `state` | `app/client/co.h:88` | builder: parameter of Set_Old_State |
@@ -18979,7 +18929,12 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `Register_Key` | `app/client/control_keys_manager.h:164` | describes what it does |
 | 2 | `Reset_Keys` | `app/client/control_keys_manager.h:166` | describes what it does |
 | 2 | `cpacket.cpp` | `app/client/cpacket.cpp:75` | the class id the handlers test |
+| 2 | `motion` | `app/client/cpacket.cpp:425` | builder: the object's avatar state |
+| 2 | `state` | `app/client/cpacket.cpp:427` | builder: the state under a client-side one |
 | 2 | `ship` | `app/client/cpacket.cpp:440` | builder: the object's ship state |
+| 2 | `state` | `app/client/cpacket.cpp:442` | builder: the state under a client-side one |
+| 2 | `state` | `app/client/cpacket.cpp:1159` | builder: the state under a client-side one |
+| 2 | `state` | `app/client/cpacket.cpp:1174` | builder: the state under a client-side one |
 | 2 | `track` | `app/client/cpacket.cpp:1288` | builder |
 | 2 | `client_sent` | `app/client/cpacket.cpp:1348` | builder: the packet's ClientSent (+0xC) widened |
 | 2 | `debug` | `app/client/cpacket.cpp:1358` | builder: the client's DebugMode read into a local |
@@ -19239,6 +19194,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `ChangeTime` | `app/client/eff_seek.h:90` | builder: the constructor's FAIL_IF 'ChangeTime < 100' |
 | 2 | `MaxErrorDist` | `app/client/eff_seek.h:92` | builder: the constructor's FAIL_IF 'MaxErrorDist < 0.0f' |
 | 2 | `Curve` | `app/client/eff_seek.h:93` | what it is |
+| 2 | `inner` | `app/client/emote_data.cpp:141` | builder: the state under the client-side one |
 | 2 | `emote_data.h` | `app/client/emote_data.h:14` | d24: header name assumed from the client's emote_data.cpp |
 | 2 | `Sound` | `app/client/emote_data.h:46` | what it holds |
 | 2 | `_Instances` | `app/client/enbdazzle.cpp:18` | builder: the FAIL_IF's |
@@ -19250,8 +19206,25 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `Name` | `app/client/env_map_manager.h:37` | what it holds |
 | 2 | `Load` | `app/client/env_map_manager.h:45` | what it does |
 | 2 | `INI` | `app/client/env_map_manager.h:50` | what it is |
+| 2 | `motion` | `app/client/extrap.cpp:313` | builder: the state stepped |
 | 2 | `next` | `app/client/extrap.cpp:378` | builder: the cached next step |
-| 2 | `Set_Target_Speed` | `app/client/extrap.cpp:773` | what it stores |
+| 2 | `start_vector` | `app/client/extrap.cpp:388` | builder |
+| 2 | `end_vector` | `app/client/extrap.cpp:389` | builder |
+| 2 | `start` | `app/client/extrap.cpp:402` | builder |
+| 2 | `end` | `app/client/extrap.cpp:403` | builder |
+| 2 | `start_vector` | `app/client/extrap.cpp:410` | builder |
+| 2 | `end_vector` | `app/client/extrap.cpp:411` | builder |
+| 2 | `start` | `app/client/extrap.cpp:419` | builder |
+| 2 | `end` | `app/client/extrap.cpp:420` | builder |
+| 2 | `start_vector` | `app/client/extrap.cpp:428` | builder |
+| 2 | `end_vector` | `app/client/extrap.cpp:429` | builder |
+| 2 | `motion` | `app/client/extrap.cpp:440` | builder: the state asked |
+| 2 | `node` | `app/client/extrap.cpp:768` | builder: the new node |
+| 2 | `Set_Target_Speed` | `app/client/extrap.cpp:773` | builder: what it stores |
+| 2 | `motion` | `app/client/extrap.cpp:773` | builder: parameter of Set_Target_Speed |
+| 2 | `speed` | `app/client/extrap.cpp:773` | builder: parameter of Set_Target_Speed |
+| 2 | `motion` | `app/client/extrap.cpp:778` | builder: Current as the ship's state |
+| 2 | `motion` | `app/client/extrap.cpp:808` | builder: Current as the ship's state |
 | 2 | `imparted` | `app/client/extrap.cpp:846` | what it holds |
 | 2 | `Negate_Float` | `app/client/extrap.cpp:1859` | 0x7140E0's fchs right after the speed's fld (an inline layer; -x schedules it after the leas) |
 | 2 | `transform` | `app/client/extrap.cpp:1941` | builder: the leader's transform |
@@ -19263,7 +19236,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `time` | `app/client/extrap.h:41` | builder: parameter of Get_Velocity |
 | 2 | `time` | `app/client/extrap.h:42` | builder: parameter of Get_Speed |
 | 2 | `time` | `app/client/extrap.h:43` | builder: parameter of Get_Rotation_Rate |
-| 2 | `time` | `app/client/extrap.h:44` | builder: parameter of Unknown_18 |
+| 2 | `time` | `app/client/extrap.h:44` | builder: parameter of Get_Desired_Rotation |
 | 2 | `time` | `app/client/extrap.h:45` | builder: parameter of Get_State |
 | 2 | `predict` | `app/client/extrap.h:45` | builder: parameter of Get_State |
 | 2 | `Set_Motion` | `app/client/extrap.h:46` | builder: the client's assert text |
@@ -19274,59 +19247,71 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `tilt_rate` | `app/client/extrap.h:46` | the aux fields postate's 0x717430 reads for them |
 | 2 | `time` | `app/client/extrap.h:47` | builder: parameter of End_Tilt |
 | 2 | `rate` | `app/client/extrap.h:47` | builder: parameter of End_Tilt |
-| 2 | `time` | `app/client/extrap.h:48` | builder: parameter of Unknown_28 |
-| 2 | `time` | `app/client/extrap.h:56` | builder: parameter of Unknown_18 |
+| 2 | `time` | `app/client/extrap.h:48` | builder: parameter of Compact |
+| 2 | `time` | `app/client/extrap.h:56` | builder: parameter of Get_Desired_Rotation |
 | 2 | `time` | `app/client/extrap.h:57` | builder: parameter of Get_State |
 | 2 | `predict` | `app/client/extrap.h:57` | builder: parameter of Get_State |
 | 2 | `Time` | `app/client/extrap.h:59` | what it holds |
 | 2 | `Position` | `app/client/extrap.h:60` | the packet's Position |
 | 2 | `Orientation` | `app/client/extrap.h:61` | the packet's Orientation |
 | 2 | `Velocity` | `app/client/extrap.h:62` | the packet's Velocity |
-| 2 | `other` | `app/client/extrap.h:70` | a copy |
-| 2 | `time` | `app/client/extrap.h:72` | what it compares with Time |
-| 2 | `Time` | `app/client/extrap.h:81` | what Unknown_04 compares |
-| 2 | `time` | `app/client/extrap.h:89` | as the base's |
+| 2 | `other` | `app/client/extrap.h:70` | builder: parameter of SimState |
+| 2 | `time` | `app/client/extrap.h:72` | builder: parameter of Update |
+| 2 | `Time` | `app/client/extrap.h:81` | what Update compares |
+| 2 | `time` | `app/client/extrap.h:89` | builder: parameter of Update |
 | 2 | `Transform` | `app/client/extrap.h:100` | what it holds |
-| 2 | `Speed` | `app/client/extrap.h:101` | what Unknown_18 returns |
-| 2 | `other` | `app/client/extrap.h:132` | a copy |
+| 2 | `Speed` | `app/client/extrap.h:101` | what Get_Speed returns |
+| 2 | `other` | `app/client/extrap.h:132` | builder: parameter of ComponentState |
 | 2 | `Transform` | `app/client/extrap.h:141` | what it holds |
 | 2 | `Velocity` | `app/client/extrap.h:142` | what it holds |
 | 2 | `Client` | `app/client/extrap.h:146` | what the node passes |
-| 2 | `time` | `app/client/extrap.h:155` | builder: parameter of Unknown_18 |
+| 2 | `time` | `app/client/extrap.h:155` | builder: parameter of Get_Desired_Rotation |
 | 2 | `time` | `app/client/extrap.h:156` | builder: parameter of Get_State |
 | 2 | `predict` | `app/client/extrap.h:156` | builder: parameter of Get_State |
 | 2 | `Current` | `app/client/extrap.h:158` | builder: the client's assert 'Current' (0x710110) |
-| 2 | `Set_Motion` | `app/client/extrap.h:170` | as the base's |
+| 2 | `time` | `app/client/extrap.h:170` | builder: parameter of Set_Motion |
+| 2 | `speed` | `app/client/extrap.h:170` | builder: parameter of Set_Motion |
+| 2 | `acceleration` | `app/client/extrap.h:170` | builder: parameter of Set_Motion |
+| 2 | `turn_rate` | `app/client/extrap.h:170` | builder: parameter of Set_Motion |
+| 2 | `tilt_rate` | `app/client/extrap.h:170` | builder: parameter of Set_Motion |
 | 2 | `time` | `app/client/extrap.h:171` | builder: parameter of End_Tilt |
 | 2 | `rate` | `app/client/extrap.h:171` | builder: parameter of End_Tilt |
-| 2 | `start` | `app/client/extrap.h:187` | builder: the client's asserts 'StartState && EndState', 'EndTime >= StartTime' |
-| 2 | `end` | `app/client/extrap.h:187` | builder: the client's asserts 'StartState && EndState', 'EndTime >= StartTime' |
-| 2 | `start_time` | `app/client/extrap.h:187` | builder: the client's asserts 'StartState && EndState', 'EndTime >= StartTime' |
-| 2 | `end_time` | `app/client/extrap.h:187` | builder: the client's asserts 'StartState && EndState', 'EndTime >= StartTime' |
-| 2 | `time` | `app/client/extrap.h:189` | builder: parameter of Unknown_18 |
+| 2 | `start` | `app/client/extrap.h:187` | builder: parameter of HermiteNode |
+| 2 | `end` | `app/client/extrap.h:187` | builder: parameter of HermiteNode |
+| 2 | `start_time` | `app/client/extrap.h:187` | builder: parameter of HermiteNode |
+| 2 | `end_time` | `app/client/extrap.h:187` | builder: parameter of HermiteNode |
+| 2 | `time` | `app/client/extrap.h:189` | builder: parameter of Get_Desired_Rotation |
 | 2 | `time` | `app/client/extrap.h:190` | builder: parameter of Get_State |
 | 2 | `predict` | `app/client/extrap.h:190` | builder: parameter of Get_State |
-| 2 | `Set_Motion` | `app/client/extrap.h:191` | as the base's |
-| 2 | `time` | `app/client/extrap.h:192` | builder: parameter of Unknown_28 |
-| 2 | `time` | `app/client/extrap.h:193` | builder: the client's assert |
-| 2 | `position` | `app/client/extrap.h:193` | what Unknown_1C does with them |
-| 2 | `velocity` | `app/client/extrap.h:193` | what Unknown_1C does with them |
+| 2 | `time` | `app/client/extrap.h:191` | builder: parameter of Set_Motion |
+| 2 | `speed` | `app/client/extrap.h:191` | builder: parameter of Set_Motion |
+| 2 | `acceleration` | `app/client/extrap.h:191` | builder: parameter of Set_Motion |
+| 2 | `turn_rate` | `app/client/extrap.h:191` | builder: parameter of Set_Motion |
+| 2 | `tilt_rate` | `app/client/extrap.h:191` | builder: parameter of Set_Motion |
+| 2 | `time` | `app/client/extrap.h:192` | builder: parameter of Compact |
+| 2 | `time` | `app/client/extrap.h:193` | builder: parameter of Unknown_712170 |
+| 2 | `position` | `app/client/extrap.h:193` | builder: parameter of Unknown_712170 |
+| 2 | `velocity` | `app/client/extrap.h:193` | builder: parameter of Unknown_712170 |
 | 2 | `time` | `app/client/extrap.h:194` | builder: parameter of Restart_Blend |
 | 2 | `StartState` | `app/client/extrap.h:196` | builder: the client's assert 'StartState && EndState' |
 | 2 | `StartTime` | `app/client/extrap.h:199` | builder: the client's assert 'EndTime >= StartTime' |
 | 2 | `EndState` | `app/client/extrap.h:200` | builder: as StartState |
 | 2 | `EndTime` | `app/client/extrap.h:203` | builder: as StartTime |
-| 2 | `start` | `app/client/extrap.h:213` | builder: the client's asserts 'StartState && EndState', 'EndTime >= StartTime' |
-| 2 | `end` | `app/client/extrap.h:213` | builder: the client's asserts 'StartState && EndState', 'EndTime >= StartTime' |
-| 2 | `start_time` | `app/client/extrap.h:213` | builder: the client's asserts 'StartState && EndState', 'EndTime >= StartTime' |
-| 2 | `end_time` | `app/client/extrap.h:213` | builder: the client's asserts 'StartState && EndState', 'EndTime >= StartTime' |
-| 2 | `time` | `app/client/extrap.h:215` | builder: parameter of Unknown_18 |
+| 2 | `start` | `app/client/extrap.h:213` | builder: parameter of LerpNode |
+| 2 | `end` | `app/client/extrap.h:213` | builder: parameter of LerpNode |
+| 2 | `start_time` | `app/client/extrap.h:213` | builder: parameter of LerpNode |
+| 2 | `end_time` | `app/client/extrap.h:213` | builder: parameter of LerpNode |
+| 2 | `time` | `app/client/extrap.h:215` | builder: parameter of Get_Desired_Rotation |
 | 2 | `time` | `app/client/extrap.h:216` | builder: parameter of Get_State |
 | 2 | `predict` | `app/client/extrap.h:216` | builder: parameter of Get_State |
-| 2 | `Set_Motion` | `app/client/extrap.h:217` | as the base's |
+| 2 | `time` | `app/client/extrap.h:217` | builder: parameter of Set_Motion |
+| 2 | `speed` | `app/client/extrap.h:217` | builder: parameter of Set_Motion |
+| 2 | `acceleration` | `app/client/extrap.h:217` | builder: parameter of Set_Motion |
+| 2 | `turn_rate` | `app/client/extrap.h:217` | builder: parameter of Set_Motion |
+| 2 | `tilt_rate` | `app/client/extrap.h:217` | builder: parameter of Set_Motion |
 | 2 | `time` | `app/client/extrap.h:218` | builder: parameter of End_Tilt |
 | 2 | `rate` | `app/client/extrap.h:218` | builder: parameter of End_Tilt |
-| 2 | `time` | `app/client/extrap.h:219` | builder: parameter of Unknown_28 |
+| 2 | `time` | `app/client/extrap.h:219` | builder: parameter of Compact |
 | 2 | `StartState` | `app/client/extrap.h:221` | builder: the client's assert 'StartState && EndState' |
 | 2 | `EndState` | `app/client/extrap.h:222` | builder: as StartState |
 | 2 | `StartTime` | `app/client/extrap.h:223` | builder: the client's assert 'EndTime >= StartTime' |
@@ -19339,14 +19324,18 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `end` | `app/client/extrap.h:241` | as the base's |
 | 2 | `start_time` | `app/client/extrap.h:241` | as the base's |
 | 2 | `end_time` | `app/client/extrap.h:241` | as the base's |
-| 2 | `time` | `app/client/extrap.h:242` | builder: parameter of Unknown_18 |
+| 2 | `time` | `app/client/extrap.h:242` | builder: parameter of Get_Desired_Rotation |
 | 2 | `time` | `app/client/extrap.h:243` | builder: parameter of Get_State |
 | 2 | `predict` | `app/client/extrap.h:243` | builder: parameter of Get_State |
-| 2 | `Set_Motion` | `app/client/extrap.h:244` | as the base's |
+| 2 | `time` | `app/client/extrap.h:244` | builder: parameter of Set_Motion |
+| 2 | `speed` | `app/client/extrap.h:244` | builder: parameter of Set_Motion |
+| 2 | `acceleration` | `app/client/extrap.h:244` | builder: parameter of Set_Motion |
+| 2 | `turn_rate` | `app/client/extrap.h:244` | builder: parameter of Set_Motion |
+| 2 | `tilt_rate` | `app/client/extrap.h:244` | builder: parameter of Set_Motion |
 | 2 | `time` | `app/client/extrap.h:245` | builder: parameter of End_Tilt |
 | 2 | `rate` | `app/client/extrap.h:245` | builder: parameter of End_Tilt |
-| 2 | `start_time` | `app/client/extrap.h:246` | the members it sets |
-| 2 | `end_time` | `app/client/extrap.h:246` | the members it sets |
+| 2 | `start_time` | `app/client/extrap.h:246` | builder: parameter of Unknown_7132F0 |
+| 2 | `end_time` | `app/client/extrap.h:246` | builder: parameter of Unknown_7132F0 |
 | 2 | `Start` | `app/client/extrap.h:248` | what it holds |
 | 2 | `End` | `app/client/extrap.h:249` | what it holds |
 | 2 | `time` | `app/client/extrap.h:257` | builder: parameter of Get_State |
@@ -20352,8 +20341,12 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `View` | `app/client/pip_scene.h:47` | the FAIL_IF's '!view' |
 | 2 | `elapsed` | `app/client/postate.cpp:116` | builder: the time since Time |
 | 2 | `elapsed` | `app/client/postate.cpp:155` | builder: the time since Time |
+| 2 | `next` | `app/client/postate.cpp:444` | builder: the node from the packet |
 | 2 | `start` | `app/client/postate.cpp:446` | builder: the blend's start time |
+| 2 | `next` | `app/client/postate.cpp:997` | builder: the node continued from |
+| 2 | `next` | `app/client/postate.cpp:1029` | builder: the node continued from |
 | 2 | `start` | `app/client/postate.cpp:1067` | builder: the blend's start time |
+| 2 | `next` | `app/client/postate.cpp:1069` | builder: the node from the packet |
 | 2 | `position` | `app/client/postate.cpp:1166` | builder: the position now |
 | 2 | `postate.h` | `app/client/postate.h:18` | d24: header name assumed from the client's postate.cpp |
 | 2 | `time` | `app/client/postate.h:45` | builder: parameter of Get_Current_Transform |
@@ -20371,7 +20364,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `time` | `app/client/postate.h:78` | builder: parameter of Get_Current_Position |
 | 2 | `time` | `app/client/postate.h:79` | builder: parameter of Get_Current_Velocity |
 | 2 | `time` | `app/client/postate.h:80` | builder: parameter of Get_Current_Rotation_Rate |
-| 2 | `time` | `app/client/postate.h:81` | builder: parameter of Unknown_18 |
+| 2 | `time` | `app/client/postate.h:81` | builder: parameter of Get_Current_Desired_Rotation |
 | 2 | `time` | `app/client/postate.h:82` | builder: parameter of Predict_Position |
 | 2 | `time` | `app/client/postate.h:83` | builder: parameter of Predict_Transform |
 | 2 | `Extrap` | `app/client/postate.h:85` | an extrap.cpp object |
@@ -20406,8 +20399,8 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `time` | `app/client/postate.h:178` | builder: parameter of Unknown_30 |
 | 2 | `time` | `app/client/postate.h:179` | builder: parameter of Unknown_34 |
 | 2 | `time` | `app/client/postate.h:180` | builder: parameter of Unknown_38 |
-| 2 | `PlayerPositionalStateClass` | `app/client/postate.h:190` | builder: what the handler passes |
-| 2 | `time` | `app/client/postate.h:190` | builder: parameter of PlayerPositionalStateClass |
+| 2 | `AvatarPositionalStateClass` | `app/client/postate.h:190` | builder: what the handler passes |
+| 2 | `time` | `app/client/postate.h:190` | builder: parameter of AvatarPositionalStateClass |
 | 2 | `time` | `app/client/postate.h:192` | builder: parameter of Unknown_717290 |
 | 2 | `zband` | `app/client/postate.h:194` | builder: parameter of Unknown_717430 |
 | 2 | `zband` | `app/client/postate.h:195` | builder: parameter of Unknown_7179A0 |
@@ -20416,11 +20409,11 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `Set_Input_Pending` | `app/client/postate.h:202` | builder; was Unknown20: the setter is inline (no thunk slot), provisional: 0x7179A0 needs exactly one inline call after its lookups, and this is the member all four stores of the file write |
 | 2 | `pending` | `app/client/postate.h:202` | builder; was Unknown20: the setter is inline (no thunk slot), provisional: 0x7179A0 needs exactly one inline call after its lookups, and this is the member all four stores of the file write |
 | 2 | `InputPending` | `app/client/postate.h:202` | builder; was Unknown20: the setter is inline (no thunk slot), provisional: 0x7179A0 needs exactly one inline call after its lookups, and this is the member all four stores of the file write |
-| 2 | `start` | `app/client/postate.h:211` | builder: parameter of Unknown718160Class |
-| 2 | `end` | `app/client/postate.h:211` | builder: parameter of Unknown718160Class |
-| 2 | `speed` | `app/client/postate.h:211` | builder: parameter of Unknown718160Class |
-| 2 | `time` | `app/client/postate.h:211` | builder: parameter of Unknown718160Class |
-| 2 | `state` | `app/client/postate.h:211` | builder: parameter of Unknown718160Class |
+| 2 | `start` | `app/client/postate.h:211` | builder: parameter of ClientSideLinearPositionalStateClass |
+| 2 | `end` | `app/client/postate.h:211` | builder: parameter of ClientSideLinearPositionalStateClass |
+| 2 | `speed` | `app/client/postate.h:211` | builder: parameter of ClientSideLinearPositionalStateClass |
+| 2 | `time` | `app/client/postate.h:211` | builder: parameter of ClientSideLinearPositionalStateClass |
+| 2 | `state` | `app/client/postate.h:211` | builder: parameter of ClientSideLinearPositionalStateClass |
 | 2 | `state` | `app/client/postate.h:214` | builder: parameter of Set_Old_State |
 | 2 | `time` | `app/client/postate.h:217` | builder: parameter of Get_Current_Transform |
 | 2 | `time` | `app/client/postate.h:218` | builder: parameter of Get_Current_Position |
@@ -20429,16 +20422,16 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `End` | `app/client/postate.h:223` | what it holds |
 | 2 | `StartTime` | `app/client/postate.h:225` | what it holds |
 | 2 | `State` | `app/client/postate.h:226` | what it holds |
-| 2 | `time` | `app/client/postate.h:235` | builder: parameter of Unknown718D70Class |
-| 2 | `transform` | `app/client/postate.h:235` | builder: parameter of Unknown718D70Class |
-| 2 | `state` | `app/client/postate.h:235` | builder: parameter of Unknown718D70Class |
+| 2 | `time` | `app/client/postate.h:235` | builder: parameter of ClientSideProceduralPositionalStateClass |
+| 2 | `transform` | `app/client/postate.h:235` | builder: parameter of ClientSideProceduralPositionalStateClass |
+| 2 | `state` | `app/client/postate.h:235` | builder: parameter of ClientSideProceduralPositionalStateClass |
 | 2 | `state` | `app/client/postate.h:238` | builder: parameter of Set_Old_State |
 | 2 | `time` | `app/client/postate.h:241` | builder: parameter of Get_Current_Transform |
 | 2 | `time` | `app/client/postate.h:242` | builder: parameter of Get_Current_Position |
 | 2 | `time` | `app/client/postate.h:243` | builder: parameter of Get_Current_Velocity |
 | 2 | `time` | `app/client/postate.h:244` | builder: parameter of Get_Current_Rotation_Rate |
-| 2 | `time` | `app/client/postate.h:245` | builder: parameter of Unknown_30 |
-| 2 | `transform` | `app/client/postate.h:245` | builder: parameter of Unknown_30 |
+| 2 | `time` | `app/client/postate.h:245` | builder: parameter of Set_Current_Transform |
+| 2 | `transform` | `app/client/postate.h:245` | builder: parameter of Set_Current_Transform |
 | 2 | `State` | `app/client/postate.h:247` | what it holds |
 | 2 | `Time` | `app/client/postate.h:248` | what it holds |
 | 2 | `Transform` | `app/client/postate.h:250` | what it holds |
@@ -20461,11 +20454,11 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `Client` | `app/client/postate.h:287` | what it holds |
 | 2 | `Orientation` | `app/client/postate.h:290` | what it holds |
 | 2 | `Position` | `app/client/postate.h:291` | what it holds |
-| 2 | `start_time` | `app/client/postate.h:300` | the members they set |
-| 2 | `end_time` | `app/client/postate.h:300` | the members they set |
-| 2 | `start_up` | `app/client/postate.h:300` | the members they set |
-| 2 | `end_up` | `app/client/postate.h:300` | the members they set |
-| 2 | `state` | `app/client/postate.h:300` | the members they set |
+| 2 | `start_time` | `app/client/postate.h:300` | builder: parameter of ClientSideHermitePositionalStateClass |
+| 2 | `end_time` | `app/client/postate.h:300` | builder: parameter of ClientSideHermitePositionalStateClass |
+| 2 | `start_up` | `app/client/postate.h:300` | builder: parameter of ClientSideHermitePositionalStateClass |
+| 2 | `end_up` | `app/client/postate.h:300` | builder: parameter of ClientSideHermitePositionalStateClass |
+| 2 | `state` | `app/client/postate.h:300` | builder: parameter of ClientSideHermitePositionalStateClass |
 | 2 | `state` | `app/client/postate.h:304` | builder: parameter of Set_Old_State |
 | 2 | `time` | `app/client/postate.h:308` | builder: parameter of Get_Current_Transform |
 | 2 | `time` | `app/client/postate.h:309` | builder: parameter of Get_Current_Position |
@@ -26556,22 +26549,16 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 3 | `color` | `app/client/enbscene.h:38` | agree qwen+sonnet: what Update passes |
 | 3 | `Cast_Box` | `app/client/enbscene.h:39` | agree qwen+sonnet; was Unknown_75FB00: what 0x7998B0 passes |
 | 3 | `EnvMapManagerClass` | `app/client/env_map_manager.h:41` | agree qwen+sonnet; was EnvironmentMapManagerClass: (2 d24) / by convention (D24) from the client's env_map_manager.cpp |
-| 3 | `SimpleNodeClass` | `app/client/extrap.h:52` | agree qwen+sonnet; was Unknown70F250Class: neutral (D10) |
-| 3 | `AdvancedMotionClass` | `app/client/extrap.h:85` | agree qwen+sonnet; was Unknown710530Class: neutral (D10) |
 | 3 | `CurrentTilt` | `app/client/extrap.h:110` | agree qwen+sonnet; was Unknown5C |
 | 3 | `ImpartedDecay` | `app/client/extrap.h:115` | agree qwen+sonnet; was Unknown78 |
 | 3 | `ImpartedSpinDecay` | `app/client/extrap.h:118` | agree qwen+sonnet; was Unknown84 |
-| 3 | `ComponentMotionClass` | `app/client/extrap.h:128` | agree qwen+sonnet; was Unknown713D70Class: neutral (D10) |
 | 3 | `Get_Tractor_Pull` | `app/client/extrap.h:139` | agree qwen+sonnet; was Unknown_7140E0: neutral |
 | 3 | `ImpartedDecay` | `app/client/extrap.h:143` | agree qwen+sonnet: what it holds |
 | 3 | `TractorSpeed` | `app/client/extrap.h:144` | agree qwen+sonnet: what it holds |
 | 3 | `TractorID` | `app/client/extrap.h:145` | agree qwen+sonnet: the packet's TractorID |
-| 3 | `AdvancedNodeClass` | `app/client/extrap.h:165` | agree qwen+sonnet; was Unknown710110Class: neutral (D10) |
-| 3 | `HermiteBlendNodeClass` | `app/client/extrap.h:184` | agree qwen+sonnet; was Unknown7119B0Class: neutral (D10) |
 | 3 | `Restart_Blend` | `app/client/extrap.h:194` | agree qwen+sonnet; was Unknown_712480: what Set_Motion passes |
 | 3 | `RotationRate` | `app/client/extrap.h:234` | agree qwen+sonnet; was RotRate: Get_State's rotrate |
 | 3 | `CachedBlendNodeClass` | `app/client/extrap.h:238` | agree qwen+sonnet; was Unknown712DB0Class: neutral (D10) |
-| 3 | `PlanetOrbitNodeClass` | `app/client/extrap.h:253` | agree qwen+sonnet; was Unknown713520Class: neutral (D10) |
 | 3 | `Get_Orbit_Center` | `app/client/extrap.h:258` | agree qwen+sonnet; was Unknown_7135F0: neutral |
 | 3 | `OrbitID` | `app/client/extrap.h:263` | agree qwen+sonnet: the packet's OrbitID |
 | 3 | `OrbitDistance` | `app/client/extrap.h:264` | agree qwen+sonnet; was OrbitDist: the packet's OrbitDist |
@@ -27702,7 +27689,6 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 3 | `EndValue` | `app/client/postate.h:146` | agree qwen+sonnet: what it holds |
 | 3 | `UpdatePeriodLerp` | `app/client/postate.h:182` | agree qwen+sonnet; was Period: what it holds |
 | 3 | `IsPlayer` | `app/client/postate.h:183` | agree qwen+sonnet; was Unknown18 |
-| 3 | `PlayerPositionalStateClass` | `app/client/postate.h:187` | agree qwen+sonnet; was Unknown717010Class: neutral (D10) |
 | 3 | `MovementID` | `app/client/postate.h:201` | agree qwen+sonnet: the packet's MovementID |
 | 3 | `Start` | `app/client/postate.h:222` | agree qwen+sonnet: what it holds |
 | 3 | `Speed` | `app/client/postate.h:224` | agree qwen+sonnet: what it holds |
@@ -27714,7 +27700,6 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 3 | `RelativePositionalStateClass` | `app/client/postate.h:275` | agree qwen+sonnet; was Unknown715270Class: neutral (D10) |
 | 3 | `GameID` | `app/client/postate.h:288` | agree qwen+sonnet: what Find_Object takes |
 | 3 | `Offset` | `app/client/postate.h:289` | agree qwen+sonnet: what it holds |
-| 3 | `SplinePositionalStateClass` | `app/client/postate.h:297` | agree qwen+sonnet; was Unknown718510Class: neutral (D10) |
 | 3 | `Spline` | `app/client/postate.h:313` | agree qwen+sonnet: what it holds |
 | 3 | `StartUp` | `app/client/postate.h:316` | agree qwen+sonnet: what 0x718830 does with it |
 | 3 | `EndUp` | `app/client/postate.h:317` | agree qwen+sonnet: what 0x718830 does with it |
@@ -32107,16 +32092,16 @@ The thunk order: retail's decorated name hashes into its slot of LINK's thunk ta
 
 | Evidence | Names |
 |---|---|
-| assert | 91 |
+| assert | 100 |
 | kind not stated (old form) | 645 |
 | rtti | 2 |
 | string | 284 |
 | thunk | 34 |
-| thunk A | 361 |
+| thunk A | 394 |
 | thunk B | 4 |
 | thunk C | 29 |
-| thunk confirmed | 518 |
-| thunk probable | 302 |
+| thunk confirmed | 554 |
+| thunk probable | 306 |
 | thunk probable (ClientClass 0x728300 hits too) | 1 |
 | thunk probable (slot 0x40EE67, bucket 8133, 5 candidates tried) | 1 |
 
@@ -32260,6 +32245,8 @@ The thunk order: retail's decorated name hashes into its slot of LINK's thunk ta
 | probable | `Get_Avatar_Object` | `app/client/sclient.h:944` |
 | probable | `Get_Bone_Transform` | `app/client/ui_mesh.h:46` |
 | probable | `Get_Bone_Transform` | `app/client/ui_mesh.h:47` |
+| probable | `Get_Current_Desired_Rotation` | `app/client/co.h:85` |
+| probable | `Get_Current_Desired_Rotation` | `app/client/postate.h:81` |
 | probable | `Get_Debris_Mode` | `app/client/sclient.h:591` |
 | probable | `Get_Description` | `app/client/personality.h:43` |
 | probable | `Get_Duration` | `app/shared/rs_track.h:45` |
@@ -32296,6 +32283,7 @@ The thunk order: retail's decorated name hashes into its slot of LINK's thunk ta
 | probable | `Get_Render_State` | `app/shared/rs_track.h:51` |
 | probable | `Get_Ship` | `app/client/client.h:124` |
 | probable | `Get_Size` | `app/shared/spln_db.h:158` |
+| probable | `Get_Spline` | `app/client/postate.h:306` |
 | probable | `Get_State` | `app/client/extrap.h:45` |
 | probable | `Get_State` | `app/client/extrap.h:57` |
 | probable | `Get_State` | `app/client/extrap.h:156` |
@@ -32416,6 +32404,7 @@ The thunk order: retail's decorated name hashes into its slot of LINK's thunk ta
 | probable | `Set_Beard_Color` | `app/client/avatar.h:182` |
 | probable | `Set_Camera` | `app/client/eff_o.h:60` |
 | probable | `Set_Current_Color` | `app/client/ui_shipcust.h:104` |
+| probable | `Set_Current_Transform` | `app/client/postate.h:245` |
 | probable | `Set_Cursor_Position` | `app/common/stredit.h:39` |
 | probable | `Set_Debris_Mode` | `app/client/sclient.h:590` |
 | probable | `Set_Emissive` | `app/client/ui_mesh.h:37` |

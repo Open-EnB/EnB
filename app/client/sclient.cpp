@@ -2365,7 +2365,7 @@ void SpaceClientClass::Unknown_745AA0(float *turn, float *tilt, int *move_direct
 {
 	ClientObjectClass *avatar = Get_Avatar();	// NAME 2 builder
 	if (avatar && avatar->PositionalState->Get_Type() == 4) {
-		PlayerPositionalStateClass *state = (PlayerPositionalStateClass *)avatar->PositionalState; state->Unknown_717430(&ZBand, avatar->AuxData, CurrentTime, turn, tilt, move_direction, fixed_speed);	// NAME 2 builder [state]
+		AvatarPositionalStateClass *state = (AvatarPositionalStateClass *)avatar->PositionalState; state->Unknown_717430(&ZBand, avatar->AuxData, CurrentTime, turn, tilt, move_direction, fixed_speed);	// NAME 2 builder [state]
 	}
 }
 
@@ -2374,7 +2374,7 @@ void SpaceClientClass::Unknown_745B20(bool level, bool auto_level)	// NAME 1 neu
 {
 	ClientObjectClass *avatar = Get_Avatar();	// NAME 2 builder
 	if (avatar && avatar->PositionalState->Get_Type() == 4) {
-		PlayerPositionalStateClass *state = (PlayerPositionalStateClass *)avatar->PositionalState; state->Unknown_7179A0(&ZBand, avatar->AuxData, CurrentTime, level, auto_level);	// NAME 2 builder [state]
+		AvatarPositionalStateClass *state = (AvatarPositionalStateClass *)avatar->PositionalState; state->Unknown_7179A0(&ZBand, avatar->AuxData, CurrentTime, level, auto_level);	// NAME 2 builder [state]
 	}
 }
 
@@ -2403,7 +2403,7 @@ void SpaceClientClass::Unknown_745D50(float turn, float tilt)	// NAME 1 neutral:
 {
 	ClientObjectClass *avatar = Get_Avatar();	// NAME 2 builder
 	if (avatar && avatar->PositionalState->Get_Type() == 4) {
-		((PlayerPositionalStateClass *)avatar->PositionalState)->Unknown_717430(&ZBand, avatar->AuxData, CurrentTime, &turn, &tilt, NULL, false);
+		((AvatarPositionalStateClass *)avatar->PositionalState)->Unknown_717430(&ZBand, avatar->AuxData, CurrentTime, &turn, &tilt, NULL, false);
 	}
 }
 
@@ -2412,7 +2412,7 @@ void SpaceClientClass::Unknown_745DD0()	// NAME 1 neutral: a placeholder kept (s
 {
 	ClientObjectClass *avatar = Get_Avatar();	// NAME 2 builder
 	if (avatar && avatar->PositionalState->Get_Type() == 4) {
-		((PlayerPositionalStateClass *)avatar->PositionalState)->Unknown_7179A0(&ZBand, avatar->AuxData, CurrentTime, true, true);
+		((AvatarPositionalStateClass *)avatar->PositionalState)->Unknown_7179A0(&ZBand, avatar->AuxData, CurrentTime, true, true);
 	}
 }
 

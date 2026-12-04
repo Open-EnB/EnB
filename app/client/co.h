@@ -77,16 +77,16 @@ class PositionalStateClass							// NAME 5: emote_data.cpp's FAIL_IF text 0xBA14
 {
 public:
 	virtual ~PositionalStateClass() {}				// 0x6F2FB0 (scalar deleting), 0x6F2F90
-	enum { CLIENT_SIDE_PROCEDURAL = 14 }; virtual int Get_Type() = 0;	// +0x04 the state's type; NAME 5 (Get_Type, CLIENT_SIDE_PROCEDURAL = 14, Unknown718D70Class's): the FAIL_IF text 0xBA1404 against the client's cmp eax, 0xE
+	enum { CLIENT_SIDE_PROCEDURAL = 14 }; virtual int Get_Type() = 0;	// +0x04 the state's type  // NAME 5 assert [Get_Type, CLIENT_SIDE_PROCEDURAL]: CLIENT_SIDE_PROCEDURAL = 14 is ClientSideProceduralPositionalStateClass's; the FAIL_IF text 0xBA1404 against the client's cmp eax, 0xE
 	virtual Matrix3D Get_Current_Transform(unsigned int time) = 0;	// NAME 5 thunk confirmed [time 2 builder]; was Unknown_08: the family (AP2, run 2026-12-04): Get_Current_Transform, Get_Current_Velocity and Get_Current_Rotation_Rate hit at ConstantPositionalStateClass's and ShipPositionalStateClass's slots, Get_Current_Position at the ship's, Predict_Position at two slots, Predict_Transform at one, each only with `unsigned int` (46 to 67 names tried per slot, 6 forms: a name at two slots by chance ~2e-4, the six together < 1e-9)
 	virtual Vector3 Get_Current_Position(unsigned int time) = 0;	// NAME 5 thunk confirmed [time 2 builder]; was Unknown_0C: Get_Current_Transform's note
 	virtual Vector3 Get_Current_Velocity(unsigned int time) = 0;	// +0x10 0x6F5050 passes the client's +0x10BC  // NAME 5 thunk confirmed [time 2 builder]; was Unknown_10: Get_Current_Transform's note
 	virtual Vector3 Get_Current_Rotation_Rate(unsigned int time) = 0;	// +0x14 0x6F3ED0 passes the client's +0x10BC  // NAME 5 thunk confirmed [time 2 builder]; was Unknown_14: Get_Current_Transform's note
-	virtual Vector3 Unknown_18(unsigned int time) { return(Vector3(0.0f, 0.0f, 0.0f)); }	// +0x18 0x6F2D40  // NAME 1 neutral [time 2 builder]: unsigned as its family
+	virtual Vector3 Get_Current_Desired_Rotation(unsigned int time) { return(Vector3(0.0f, 0.0f, 0.0f)); }	// +0x18 0x6F2D40  // NAME 5 thunk probable [time 2 builder]; was Unknown_18: hits its slot (13 names x 2 forms, chance 0.005; AP2, run 2026-12-04), after the nodes' Get_Desired_Rotation, which the extrapolating state returns; unsigned as its family
 	virtual Vector3 Predict_Position(unsigned int time) { return(Get_Current_Position(time)); }		// +0x1C 0x6F2D70  // NAME 5 thunk confirmed [time 2 builder]; was Unknown_1C: Get_Current_Transform's note
 	virtual Matrix3D Predict_Transform(unsigned int time) { return(Get_Current_Transform(time)); }		// +0x20 0x6F2DA0  // NAME 5 thunk confirmed [time 2 builder]; was Unknown_20: Get_Current_Transform's note
 	virtual void Set_Old_State(PositionalStateClass *state) {}							// +0x24 0x6F2DD0  // NAME 5 thunk probable [state 2 builder]; was Unknown_24: 1 hit of 28 names tried, chance 0.0034 (AP2, run 2026-12-04); cpacket.cpp hands a wrapping state the new ship state
-	virtual PositionalStateClass *Unknown_28() { return(0); }						// +0x28 0x6F2DF0
+	virtual PositionalStateClass *Get_Old_State() { return(0); }						// +0x28 0x6F2DF0  // NAME 5 thunk confirmed; was Unknown_28: hits at the three wrapping states' 0x7182A0, 0x718650 and 0x718E60 (3 of 4 slots; 67 names x 2 forms: chance < 1e-8; AP2, run 2026-12-04); Set_Old_State's reader
 	virtual bool Is_Client_Side() { return(false); }								// +0x2C 0x6F2E10  // NAME 5 thunk probable; was Unknown_2C: 1 hit of 25 names tried, chance 0.008 (AP2, run 2026-12-04); true in the states that wrap another (CLIENT_SIDE_PROCEDURAL's family)
 };
 
