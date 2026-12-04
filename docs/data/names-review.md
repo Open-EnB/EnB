@@ -7,11 +7,11 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 
 | Score | Meaning | Names | Of them in the old form |
 |---|---|---|---|
-| 5 | the client names it (a string, RTTI, an assert, `__FILE__`, the thunk order) | 1818 | 661 |
+| 5 | the client names it (a string, RTTI, an assert, `__FILE__`, the thunk order) | 1814 | 647 |
 | 4 | unused | 0 | 0 |
-| 3 | two models agree, and the name follows the conventions | 6311 | 0 |
-| 2 | one namer's description of what it is or does | 7120 | 3218 |
-| 1 | does not describe: a placeholder, a filler name (untagged declarations score 1 too: declcensus.py) | 18616 | 5168 |
+| 3 | two models agree, and the name follows the conventions | 6307 | 0 |
+| 2 | one namer's description of what it is or does | 7173 | 3218 |
+| 1 | does not describe: a placeholder, a filler name (untagged declarations score 1 too: declcensus.py) | 18594 | 5152 |
 
 ## For review (score 3 and below)
 
@@ -1505,7 +1505,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown_6F51D0` | `app/client/co.cpp:885` | neutral: a placeholder kept (the prototype above scores the parameters) |
 | 1 | `Unknown_764030` | `app/client/co.cpp:910` | untagged neutral name |
 | 1 | `Unknown_460880` | `app/client/co.cpp:917` | untagged neutral name |
-| 1 | `Unknown_78` | `app/client/co.cpp:926` | untagged neutral name |
+| 1 | `robj` | `app/client/co.cpp:926` | neutral: a filler kept (the model the asset manager made) |
 | 1 | `Unknown_6F5850` | `app/client/co.cpp:1001` | untagged neutral name |
 | 1 | `Unknown_6F5880` | `app/client/co.cpp:1008` | untagged neutral name |
 | 1 | `Unknown_6F5A60` | `app/client/co.cpp:1055` | untagged neutral name |
@@ -1552,7 +1552,6 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown_6E6E30` | `app/client/co.cpp:1609` | untagged neutral name |
 | 1 | `Unknown_6FC950` | `app/client/co.cpp:1664` | untagged neutral name |
 | 1 | `Unknown_6FCB20` | `app/client/co.cpp:1717` | untagged neutral name |
-| 1 | `Unknown_6FEAC0` | `app/client/co.cpp:1748` | untagged neutral name |
 | 1 | `Unknown_6FED30` | `app/client/co.cpp:1749` | untagged neutral name |
 | 1 | `Unknown_74D950` | `app/client/co.cpp:1751` | untagged neutral name |
 | 1 | `Unknown_6FD310` | `app/client/co.cpp:1780` | untagged neutral name |
@@ -1741,7 +1740,6 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown_6FE1E0` | `app/client/co.h:256` | untagged neutral name |
 | 1 | `Unknown8CClass` | `app/client/co.h:257` | untagged neutral name |
 | 1 | `Unknown_6F5090` | `app/client/co.h:257` | untagged neutral name |
-| 1 | `Unknown_6FEAC0` | `app/client/co.h:259` | neutral: a placeholder kept (not testable against the thunk order; Reset_Damage_State proposed) |
 | 1 | `Unknown_7009A0` | `app/client/co.h:260` | untagged neutral name |
 | 1 | `Unknown_6FEEE0` | `app/client/co.h:262` | untagged neutral name |
 | 1 | `Unknown_6FCB70` | `app/client/co.h:264` | untagged neutral name |
@@ -2361,9 +2359,8 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown_6EB590` | `app/client/eff_o.cpp:1447` | neutral: a placeholder kept (eff_o.h's declaration scores the parameters) |
 | 1 | `Unknown_6EB850` | `app/client/eff_o.cpp:1470` | neutral: a placeholder kept (eff_o.h's declaration scores the parameters) |
 | 1 | `Unknown_6EB9B0` | `app/client/eff_o.cpp:1494` | neutral: a placeholder kept (eff_o.h's declaration scores the parameters) |
-| 1 | `robj` | `app/client/eff_o.cpp:1506` | neutral: a filler kept (the swatch model); the cast is interim, until the asset manager takes the Vector3 |
+| 1 | `robj` | `app/client/eff_o.cpp:1506` | neutral: a filler kept (the swatch model) |
 | 1 | `robj` | `app/client/eff_o.cpp:1506` | neutral: parameter of robj |
-| 1 | `Unknown_78` | `app/client/eff_o.cpp:1506` | untagged neutral name |
 | 1 | `Unknown_6EC570` | `app/client/eff_o.cpp:1636` | neutral: a placeholder kept (eff_o.h's declaration scores the parameters) |
 | 1 | `Unknown_6EC7D0` | `app/client/eff_o.cpp:1655` | neutral: a placeholder kept (eff_o.h's declaration scores the parameters) |
 | 1 | `Unknown_6EC950` | `app/client/eff_o.cpp:1691` | neutral: a placeholder kept (eff_o.h's declaration scores the parameters) |
@@ -14999,7 +14996,6 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown_82EF50` | `app/client/unknown_82ecb0.h:15` | neutral (D10) |
 | 1 | `all` | `app/client/unknown_82ecb0.h:16` | neutral (D10) |
 | 1 | `Unknown_82EF70` | `app/client/unknown_82ecb0.h:16` | untagged neutral name |
-| 1 | `all` | `app/client/unknown_82ecb0.h:17` | neutral: parameter of Load_Recolored_Texture_From_INI |
 | 1 | `all` | `app/client/unknown_82ecb0.h:18` | neutral (D10) |
 | 1 | `Unknown_82F090` | `app/client/unknown_82ecb0.h:18` | untagged neutral name |
 | 1 | `Unknown_8B3F60` | `app/client/unknown_8b3e70.cpp:44` | neutral placeholder (D10) |
@@ -17436,21 +17432,10 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown_48E9D0` | `app/shared/enbassetmgr.cpp:29` | neutral (D10) |
 | 1 | `robj` | `app/shared/enbassetmgr.cpp:29` | neutral (D10) |
 | 1 | `robj` | `app/shared/enbassetmgr.cpp:30` | neutral: parameter of Remove_Plt_Meshes |
-| 1 | `Unknown_48CF90` | `app/shared/enbassetmgr.cpp:299` | untagged neutral name |
-| 1 | `Unknown_48CAF0` | `app/shared/enbassetmgr.cpp:367` | untagged neutral name |
 | 1 | `Unknown_48ECA0` | `app/shared/enbassetmgr.cpp:661` | untagged neutral name |
-| 1 | `Unknown_78` | `app/shared/enbassetmgr.h:28` | compatibility alias for Create_Render_Obj |
-| 1 | `name` | `app/shared/enbassetmgr.h:37` | what it passes on |
-| 1 | `mip` | `app/shared/enbassetmgr.h:37` | what it passes on |
-| 1 | `Unknown_48CF90` | `app/shared/enbassetmgr.h:38` | neutral (D10) |
-| 1 | `name` | `app/shared/enbassetmgr.h:38` | neutral (D10) |
-| 1 | `hsv` | `app/shared/enbassetmgr.h:38` | neutral (D10) |
-| 1 | `Unknown_48CAF0` | `app/shared/enbassetmgr.h:39` | neutral (D10) |
-| 1 | `texture` | `app/shared/enbassetmgr.h:39` | neutral (D10) |
-| 1 | `hsv` | `app/shared/enbassetmgr.h:39` | neutral (D10) |
-| 1 | `Unknown_48ECA0` | `app/shared/enbassetmgr.h:46` | neutral (D10) |
-| 1 | `textures` | `app/shared/enbassetmgr.h:46` | neutral (D10) |
-| 1 | `count` | `app/shared/enbassetmgr.h:46` | neutral (D10) |
+| 1 | `Unknown_48ECA0` | `app/shared/enbassetmgr.h:44` | neutral (D10) |
+| 1 | `textures` | `app/shared/enbassetmgr.h:44` | neutral (D10) |
+| 1 | `count` | `app/shared/enbassetmgr.h:44` | neutral (D10) |
 | 1 | `Unknown4E8700Class` | `app/shared/event.cpp:87` | neutral (D10), static ActiveIterators wrapper (0x4E86C0/0x4E8700) |
 | 1 | `Unknown_08` | `app/shared/fp_ita.cpp:169` | untagged neutral name |
 | 1 | `FpBaseClass` | `app/shared/fp_ita.h:25` | neutral (D10), the base of the fp_*.cpp classes |
@@ -18021,9 +18006,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown_34` | `app/shared/rs.h:48` | untagged neutral name |
 | 1 | `Unknown_38` | `app/shared/rs.h:49` | untagged neutral name |
 | 1 | `Unknown_3C` | `app/shared/rs.h:50` | neutral (D10) |
-| 1 | `scale` | `app/shared/rs.h:51` | what the asset manager's Unknown_78 takes |
-| 1 | `hsv` | `app/shared/rs.h:51` | what the asset manager's Unknown_78 takes |
-| 1 | `Unknown_40` | `app/shared/rs.h:51` | untagged neutral name |
+| 1 | `Unknown_40` | `app/shared/rs.h:51` | neutral: a placeholder kept; the parameters are what the asset manager's Create_Render_Obj takes |
 | 1 | `Unknown_44` | `app/shared/rs.h:52` | untagged neutral name |
 | 1 | `Unknown_48` | `app/shared/rs.h:53` | untagged neutral name |
 | 1 | `Unknown_457E10` | `app/shared/rs.h:54` | neutral (D10) |
@@ -18217,9 +18200,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `section` | `app/shared/rs_track.h:29` | neutral |
 | 1 | `factory` | `app/shared/rs_track.h:29` | neutral |
 | 1 | `source` | `app/shared/rs_track.h:30` | neutral |
-| 1 | `scale` | `app/shared/rs_track.h:33` | what 0x45FFB0 passes |
-| 1 | `hsv` | `app/shared/rs_track.h:33` | what 0x45FFB0 passes |
-| 1 | `Unknown_04` | `app/shared/rs_track.h:33` | untagged neutral name |
+| 1 | `Unknown_04` | `app/shared/rs_track.h:33` | neutral: a placeholder kept; the parameters are what 0x45FFB0 passes |
 | 1 | `ini` | `app/shared/rs_track.h:35` | neutral: parameter of Get_ID |
 | 1 | `section` | `app/shared/rs_track.h:35` | neutral: parameter of Get_ID |
 | 1 | `Unknown_45A300` | `app/shared/rs_track.h:36` | untagged neutral name |
@@ -18286,7 +18267,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown_14` | `app/shared/rs_track.h:104` | untagged neutral name |
 | 1 | `Unknown_18` | `app/shared/rs_track.h:105` | untagged neutral name |
 | 1 | `Unknown_30` | `app/shared/rs_track.h:108` | untagged neutral name |
-| 1 | `Unknown_40` | `app/shared/rs_track.h:109` | untagged neutral name |
+| 1 | `Unknown_40` | `app/shared/rs_track.h:109` | neutral: a placeholder kept (rs.h's slot) |
 | 1 | `NextID` | `app/shared/rs_track.h:116` | after NextRenderState |
 | 1 | `bone_path` | `app/shared/rs_track.h:125` | what 0x458B20 passes on |
 | 1 | `arg` | `app/shared/rs_track.h:125` | what 0x458B20 passes on |
@@ -18308,9 +18289,6 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown_4C` | `app/shared/rs_track.h:173` | untagged neutral name |
 | 1 | `message` | `app/shared/rs_track.h:190` | the key |
 | 1 | `list` | `app/shared/rs_track.h:207` | neutral |
-| 1 | `list` | `app/shared/rs_track.h:208` | what 0x6F51D0 passes |
-| 1 | `scale` | `app/shared/rs_track.h:208` | what 0x6F51D0 passes |
-| 1 | `hsv` | `app/shared/rs_track.h:208` | what 0x6F51D0 passes |
 | 1 | `arg` | `app/shared/rs_track.h:275` | neutral |
 | 1 | `Unknown_1C4` | `app/shared/rs_track.h:275` | untagged neutral name |
 | 1 | `state` | `app/shared/rs_track.h:277` | neutral: parameter of Set_Current_State |
@@ -19208,8 +19186,9 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `scale` | `app/client/co.cpp:860` | builder: parameter of Unknown_6F51D0 |
 | 2 | `hsv_shift` | `app/client/co.cpp:860` | builder: parameter of Unknown_6F51D0 |
 | 2 | `sclient` | `app/client/co.cpp:873` | builder: the client as its space client, NULL without one |
-| 2 | `hsv` | `app/client/co.cpp:886` | builder: the hue shift as the float triple the render-state, asset-manager and segmented-line loaders below still take (interim: their parameters are float * until that chain is retyped) |
 | 2 | `ini` | `app/client/co.cpp:887` | builder: basset.ini's sections |
+| 2 | `list` | `app/client/co.cpp:910` | builder: the render-state list of the RSLID section and the track model made of it |
+| 2 | `track` | `app/client/co.cpp:910` | builder: the render-state list of the RSLID section and the track model made of it |
 | 2 | `type` | `app/client/co.cpp:1215` | builder: parameter of ClientObjectClass::Unknown_Create_Aux_Root |
 | 2 | `player` | `app/client/co.cpp:1476` | builder: the object is the player's own ship (type 1, the client's avatar id) |
 | 2 | `stats` | `app/client/co.cpp:1517` | builder |
@@ -19276,6 +19255,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `color` | `app/client/co.h:243` | what it receives |
 | 2 | `Is_Rescue_Beacon_Active` | `app/client/co.h:248` | builder: the field it reads (thunk miss); was Unknown_700860 |
 | 2 | `visible` | `app/client/co.h:251` | what it toggles |
+| 2 | `Reset_Damage_State` | `app/client/co.h:259` | builder; was Unknown_6FEAC0 (no thunk slot: not testable against the thunk order) |
 | 2 | `on` | `app/client/co.h:260` | what it tests |
 | 2 | `force` | `app/client/co.h:260` | what it tests |
 | 2 | `model` | `app/client/co.h:263` | what CREATE passes |
@@ -22224,6 +22204,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `primary` | `app/client/ui_manu_util.h:19` | builder: the asserts' |
 | 2 | `category` | `app/client/ui_manu_util.h:19` | builder: the asserts' |
 | 2 | `IDs` | `app/client/ui_manu_util.h:24` | what it holds |
+| 2 | `track` | `app/client/ui_mesh.cpp:41` | builder: the track model made of the render-state list |
 | 2 | `proc` | `app/client/ui_mesh.cpp:197` | builder |
 | 2 | `Peek_Object` | `app/client/ui_mesh.h:34` | builder: the assert's |
 | 2 | `anim_name` | `app/client/ui_mesh.h:40` | 0x5DCD20's FAIL_IF |
@@ -23038,6 +23019,12 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `callback` | `app/client/unknown_7dfed0.h:28` | builder: parameter of Slot13 |
 | 2 | `Is_Checked` | `app/client/unknown_7e7e00.h:32` | builder: what it tells |
 | 2 | `Checked` | `app/client/unknown_7e7e00.h:33` | what 0x7E8030 sets |
+| 2 | `ini` | `app/client/unknown_82ecb0.cpp:52` | builder: parameter of Load_Recolored_Texture_From_INI |
+| 2 | `section` | `app/client/unknown_82ecb0.cpp:52` | builder: parameter of Load_Recolored_Texture_From_INI |
+| 2 | `hsv` | `app/client/unknown_82ecb0.cpp:52` | builder: parameter of Load_Recolored_Texture_From_INI |
+| 2 | `ini` | `app/client/unknown_82ecb0.h:17` | builder: parameter of Load_Recolored_Texture_From_INI |
+| 2 | `section` | `app/client/unknown_82ecb0.h:17` | builder: parameter of Load_Recolored_Texture_From_INI |
+| 2 | `hsv` | `app/client/unknown_82ecb0.h:17` | builder: parameter of Load_Recolored_Texture_From_INI |
 | 2 | `ThreadInformation` | `app/client/unknown_8b5450.cpp:10` | net7: EA matchbot wlib/threadfac.cpp |
 | 2 | `Result` | `app/client/unknown_authlogin.h:27` | the assert's kr; tested >= 0 |
 | 2 | `IComponentFactoryClass` | `app/client/unknown_authlogin.h:38` | authFactory (the assert) |
@@ -24798,7 +24785,40 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `DurationClass` | `app/shared/duration.h:218` | d24: by convention (D24) from the client's file duration.h (D37) |
 | 2 | `Get_Proximity_Object` | `app/shared/dynamic_obj.h:86` | builder: what it returns |
 | 2 | `AABoxClass` | `app/shared/dynamic_obj.h:89` | builder: 6 dwords returned by value; type a guess |
-| 2 | `AssetManager` | `app/shared/enbassetmgr.h:48` | builder: 0xBDADC0, scriptedmovie.cpp's G_ASSERT 'AssetManager' (0x802D30) |
+| 2 | `newtex` | `app/shared/enbassetmgr.cpp:299` | builder: the recoloured texture (EA's local name in W3DAssetManager.cpp) |
+| 2 | `newtex` | `app/shared/enbassetmgr.cpp:370` | builder: the recoloured texture (EA's local name in W3DAssetManager.cpp) |
+| 2 | `newtex` | `app/shared/enbassetmgr.cpp:467` | builder: the recoloured texture (EA's local name in W3DAssetManager.cpp) |
+| 2 | `newtex` | `app/shared/enbassetmgr.cpp:496` | builder: the recoloured texture (EA's local name in W3DAssetManager.cpp) |
+| 2 | `newtex` | `app/shared/enbassetmgr.cpp:524` | builder: the recoloured texture (EA's local name in W3DAssetManager.cpp) |
+| 2 | `vmat` | `app/shared/enbassetmgr.h:32` | builder: parameter of Recolor_Vertex_Material |
+| 2 | `hsv_shift` | `app/shared/enbassetmgr.h:32` | builder: parameter of Recolor_Vertex_Material |
+| 2 | `color` | `app/shared/enbassetmgr.h:33` | builder: parameter of Recolor_Vertices |
+| 2 | `count` | `app/shared/enbassetmgr.h:33` | builder: parameter of Recolor_Vertices |
+| 2 | `hsv_shift` | `app/shared/enbassetmgr.h:33` | builder: parameter of Recolor_Vertices |
+| 2 | `texture` | `app/shared/enbassetmgr.h:34` | builder: parameter of Recolor_Texture_One_Time |
+| 2 | `hsv_shift` | `app/shared/enbassetmgr.h:34` | builder: parameter of Recolor_Texture_One_Time |
+| 2 | `Get_Texture` | `app/shared/enbassetmgr.h:35` | builder: what it does; the thunk order misses with this signature (Recolor_Texture / Get_Texture, with and without mip): the name or the last parameter is not the client's |
+| 2 | `name` | `app/shared/enbassetmgr.h:35` | builder: parameter of Get_Texture |
+| 2 | `hsv_shift` | `app/shared/enbassetmgr.h:35` | builder: parameter of Get_Texture |
+| 2 | `mip` | `app/shared/enbassetmgr.h:35` | builder: parameter of Get_Texture |
+| 2 | `name` | `app/shared/enbassetmgr.h:36` | builder: parameter of NULL |
+| 2 | `hsv_shift` | `app/shared/enbassetmgr.h:36` | builder: parameter of NULL |
+| 2 | `Recolor_Texture` | `app/shared/enbassetmgr.h:37` | builder; was Unknown_48CAF0: EA's WW3DAssetManager member with this job; the thunk order: in the slot's wide window only |
+| 2 | `texture` | `app/shared/enbassetmgr.h:37` | builder: parameter of Recolor_Texture |
+| 2 | `hsv_shift` | `app/shared/enbassetmgr.h:37` | builder: parameter of Recolor_Texture |
+| 2 | `robj` | `app/shared/enbassetmgr.h:38` | builder: parameter of Recolor_Mesh |
+| 2 | `hsv_shift` | `app/shared/enbassetmgr.h:38` | builder: parameter of Recolor_Mesh |
+| 2 | `robj` | `app/shared/enbassetmgr.h:39` | builder: parameter of Recolor_HLOD |
+| 2 | `hsv_shift` | `app/shared/enbassetmgr.h:39` | builder: parameter of Recolor_HLOD |
+| 2 | `robj` | `app/shared/enbassetmgr.h:40` | builder: parameter of Recolor_ParticleEmitter |
+| 2 | `hsv_shift` | `app/shared/enbassetmgr.h:40` | builder: parameter of Recolor_ParticleEmitter |
+| 2 | `robj` | `app/shared/enbassetmgr.h:41` | builder: parameter of Recolor_Sphere |
+| 2 | `hsv_shift` | `app/shared/enbassetmgr.h:41` | builder: parameter of Recolor_Sphere |
+| 2 | `robj` | `app/shared/enbassetmgr.h:42` | builder: parameter of Recolor_Ring |
+| 2 | `hsv_shift` | `app/shared/enbassetmgr.h:42` | builder: parameter of Recolor_Ring |
+| 2 | `robj` | `app/shared/enbassetmgr.h:43` | builder: parameter of Recolor_Asset |
+| 2 | `hsv_shift` | `app/shared/enbassetmgr.h:43` | builder: parameter of Recolor_Asset |
+| 2 | `AssetManager` | `app/shared/enbassetmgr.h:46` | builder: 0xBDADC0, scriptedmovie.cpp's G_ASSERT 'AssetManager' (0x802D30) |
 | 2 | `event.h` | `app/shared/event.h:6` | d24: by convention from event.cpp (D24) |
 | 2 | `Event` | `app/shared/event.h:12` | what Subject::Send_Event hands each Listener (never dereferenced in event.cpp) |
 | 2 | `Subject` | `app/shared/event.h:13` | the client's asserts "Is_Subject(s)", "Data->Subjects" |
@@ -25361,6 +25381,8 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `rinfo` | `app/shared/rs.h:45` | builder: parameter of Unknown_28 |
 | 2 | `owner` | `app/shared/rs.h:46` | builder: parameter of Unknown_2C |
 | 2 | `rinfo` | `app/shared/rs.h:46` | builder: parameter of Unknown_2C |
+| 2 | `scale` | `app/shared/rs.h:51` | builder: parameter of Unknown_40 |
+| 2 | `hsv` | `app/shared/rs.h:51` | builder: parameter of Unknown_40 |
 | 2 | `Is_Enabled` | `app/shared/rs.h:68` | rs_list.cpp's assert 'state->Is_Enabled()' (lines 198, 215, 226) |
 | 2 | `Test_Flag` | `app/shared/rs.h:73` | builder: rs_robj.cpp's assert text |
 | 2 | `Get_Source_Filename` | `app/shared/rs.h:74` | rs_robj.cpp's assert text (0x45EF80 loads it when the model is missing) |
@@ -25379,6 +25401,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `Owner` | `app/shared/rs_proj_sup.h:34` | what it points at |
 | 2 | `Owner` | `app/shared/rs_proj_sup.h:50` | what it points at |
 | 2 | `rs_robj.cpp` | `app/shared/rs_robj.cpp:19` | RsTrackClass::Class_ID |
+| 2 | `newrobj` | `app/shared/rs_robj.cpp:415` | builder: the model made again at the scale and shift |
 | 2 | `flags` | `app/shared/rs_track.cpp:23` | source state flags |
 | 2 | `flags` | `app/shared/rs_track.cpp:47` | destination state flags |
 | 2 | `state` | `app/shared/rs_track.cpp:400` | builder: parameter of RsTrackClass::Unknown_1D0 |
@@ -25393,9 +25416,13 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `message` | `app/shared/rs_track.cpp:1140` | builder: parameter of RsTrackClass::Unknown_1D4 |
 | 2 | `sound` | `app/shared/rs_track.cpp:1140` | builder: parameter of RsTrackClass::Unknown_1D4 |
 | 2 | `RenderStateListClass` | `app/shared/rs_track.h:26` | the member RenderStateList of rs_track.cpp's assert |
+| 2 | `scale` | `app/shared/rs_track.h:33` | builder: parameter of Unknown_04 |
+| 2 | `hsv` | `app/shared/rs_track.h:33` | builder: parameter of Unknown_04 |
 | 2 | `Head` | `app/shared/rs_track.h:76` | the list walk |
 | 2 | `Current` | `app/shared/rs_track.h:78` | Peek_Render_Object's state |
 | 2 | `Source` | `app/shared/rs_track.h:79` | what Clone passes on |
+| 2 | `scale` | `app/shared/rs_track.h:109` | builder: parameter of Unknown_40 |
+| 2 | `hsv` | `app/shared/rs_track.h:109` | builder: parameter of Unknown_40 |
 | 2 | `RenderObjName` | `app/shared/rs_track.h:112` | the asserts' text |
 | 2 | `RenderObj` | `app/shared/rs_track.h:113` | the asserts' text |
 | 2 | `NextRenderState` | `app/shared/rs_track.h:117` | the assert's text |
@@ -25404,6 +25431,10 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `owner` | `app/shared/rs_track.h:154` | builder: parameter of Unknown_2C |
 | 2 | `rinfo` | `app/shared/rs_track.h:154` | builder: parameter of Unknown_2C |
 | 2 | `RsTrackClass` | `app/shared/rs_track.h:204` | d24: class-from-file (D24) for app\shared\rs_track.cpp |
+| 2 | `RsTrackClass` | `app/shared/rs_track.h:208` | builder: the parameters are what 0x6F51D0 passes |
+| 2 | `list` | `app/shared/rs_track.h:208` | builder: parameter of RsTrackClass |
+| 2 | `scale` | `app/shared/rs_track.h:208` | builder: parameter of RsTrackClass |
+| 2 | `hsv` | `app/shared/rs_track.h:208` | builder: parameter of RsTrackClass |
 | 2 | `state` | `app/shared/rs_track.h:278` | builder: parameter of Unknown_1D0 |
 | 2 | `bone_path` | `app/shared/rs_track.h:278` | builder: parameter of Unknown_1D0 |
 | 2 | `robj` | `app/shared/rs_track.h:278` | builder: parameter of Unknown_1D0 |
@@ -25415,7 +25446,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `def` | `app/shared/rs_track.h:296` | builder: parameter of Create_Projection_Source |
 | 2 | `manager` | `app/shared/rs_track.h:296` | builder: parameter of Create_Projection_Source |
 | 2 | `Remove_Culling_Object` | `app/shared/rs_track.h:301` | builder |
-| 2 | `Line` | `app/shared/segline_create.h:25` | builder: the FAIL_IF '!Line' |
+| 2 | `Line` | `app/shared/segline_create.h:24` | builder: the FAIL_IF '!Line' |
 | 2 | `Random` | `app/shared/selector.cpp:9` | the generator every selector rolls (0xBE3538, its initialiser 0x49FA80) |
 | 2 | `selector.h` | `app/shared/selector.h:4` | builder: provisional header name for selector.cpp |
 | 2 | `Select` | `app/shared/selector.h:21` | what it does |
@@ -30180,6 +30211,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 3 | `checked` | `app/client/unknown_7e7e00.h:30` | agree: parameter of Set_Checked |
 | 3 | `Update_Texture` | `app/client/unknown_7e7e00.h:31` | agree qwen+sonnet; was Unknown_7E8050 |
 | 3 | `LightAttenuationTypeNames` | `app/client/unknown_82ecb0.cpp:15` | agree qwen+sonnet; was Unknown_BA89C8: neutral (D10) |
+| 3 | `Load_Recolored_Texture_From_INI` | `app/client/unknown_82ecb0.cpp:52` | agree qwen+sonnet: the score of the header line |
 | 3 | `Load_Recolored_Texture_From_INI` | `app/client/unknown_82ecb0.h:17` | agree qwen+sonnet; was Unknown_82F000: neutral (D10) |
 | 3 | `crc32_table` | `app/client/unknown_8b3e70.cpp:8` | agree qwen+sonnet: CRC-32 table at 0xBF43E4 |
 | 3 | `Crc32TableBuilt` | `app/client/unknown_8b3e70.cpp:9` | agree qwen+sonnet; was crc32_made: CRC-32 init flag at 0xBF47E4 |
@@ -31384,11 +31416,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 3 | `value` | `app/shared/dynamic_obj.h:82` | agree qwen+sonnet: as PxWrapper's |
 | 3 | `value` | `app/shared/dynamic_obj.h:83` | agree qwen+sonnet: as PxWrapper's |
 | 3 | `Remove_Plt_Meshes` | `app/shared/enbassetmgr.cpp:30` | agree qwen+sonnet; was Unknown_48E620: neutral (D10) |
-| 3 | `ENBAssetManager::Recolor_Sphere` | `app/shared/enbassetmgr.cpp:477` | agree qwen+sonnet: EA hueshift style for CLASSID_SPHERE |
-| 3 | `ENBAssetManager::Recolor_Ring` | `app/shared/enbassetmgr.cpp:505` | agree qwen+sonnet: EA hueshift style for CLASSID_RING |
-| 3 | `robj` | `app/shared/enbassetmgr.h:30` | agree qwen+sonnet: its profile string |
-| 3 | `Recolor_Sphere` | `app/shared/enbassetmgr.h:43` | agree qwen+sonnet: EA hueshift style for CLASSID_SPHERE |
-| 3 | `Recolor_Ring` | `app/shared/enbassetmgr.h:44` | agree qwen+sonnet: EA hueshift style for CLASSID_RING |
+| 3 | `robj` | `app/shared/enbassetmgr.h:28` | agree qwen+sonnet: its profile string |
 | 3 | `EventListenerData` | `app/shared/event.cpp:7` | agree qwen+sonnet; was ListenerData: the heap block behind Listener::Data (assert "Data->Subjects.size() != 0") |
 | 3 | `EventSubjectData` | `app/shared/event.cpp:12` | agree qwen+sonnet; was SubjectData: the heap block behind Subject::Data (assert "find_result == Data->Listeners.end()") |
 | 3 | `ActiveIterators` | `app/shared/event.cpp:90` | agree qwen+sonnet: the iterators of the Send_Event calls in progress (0xBE5610), fixed up by Remove_Listener and ~Subject |
@@ -31851,7 +31879,6 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 3 | `create` | `app/shared/segline_create.h:17` | agree qwen+sonnet: neutral |
 | 3 | `Set_Line` | `app/shared/segline_create.h:20` | agree qwen+sonnet; was Unknown_498350: neutral (D10) |
 | 3 | `Load_From_INI` | `app/shared/segline_create.h:21` | agree qwen+sonnet; was Unknown_4983A0: EA's Recolor argument |
-| 3 | `Load_From_INI` | `app/shared/segline_create.h:22` | agree qwen+sonnet; was Unknown_4983A0 |
 | 3 | `DependentSelectorClass` | `app/shared/selector.cpp:12` | agree qwen+sonnet: (2 d24) / the client's 'Dependent' (0x49FAB0), Westwood style (D24) |
 | 3 | `DependentSelectorClass` | `app/shared/selector.cpp:15` | agree qwen+sonnet |
 | 3 | `Get_Type` | `app/shared/selector.cpp:18` | agree qwen+sonnet |
@@ -32074,7 +32101,7 @@ The thunk order: retail's decorated name hashes into its slot of LINK's thunk ta
 | Evidence | Names |
 |---|---|
 | assert | 32 |
-| kind not stated (old form) | 661 |
+| kind not stated (old form) | 647 |
 | rtti | 2 |
 | string | 284 |
 | thunk | 25 |
@@ -32082,7 +32109,7 @@ The thunk order: retail's decorated name hashes into its slot of LINK's thunk ta
 | thunk B | 4 |
 | thunk C | 29 |
 | thunk confirmed | 201 |
-| thunk probable | 216 |
+| thunk probable | 226 |
 | thunk probable (ClientClass 0x728300 hits too) | 1 |
 | thunk probable (slot 0x40EE67, bucket 8133, 5 candidates tried) | 1 |
 
@@ -32261,6 +32288,7 @@ The thunk order: retail's decorated name hashes into its slot of LINK's thunk ta
 | probable | `Is_Ship` | `app/client/co.h:211` |
 | probable | `Is_Targetable` | `app/client/co.h:210` |
 | probable | `Load_Default_Palette` | `app/client/deffont.h:29` |
+| probable | `NULL` | `app/shared/enbassetmgr.h:36` |
 | probable | `On_Change` | `app/shared/auxdata/delta.h:96` |
 | probable | `On_Enter` | `app/shared/px_callback_accurate.h:62` |
 | probable | `On_Frame_Update` | `app/audio/soundlib.h:92` |
@@ -32285,6 +32313,15 @@ The thunk order: retail's decorated name hashes into its slot of LINK's thunk ta
 | probable | `Queue_Set_Hidden` | `app/client/ui_mesh.h:63` |
 | probable | `Queue_Speech` | `app/client/charview.h:156` |
 | probable | `Quit` | `app/client/tasks/tsk_login.h:114` |
+| probable | `Recolor_Asset` | `app/shared/enbassetmgr.h:43` |
+| probable | `Recolor_HLOD` | `app/shared/enbassetmgr.h:39` |
+| probable | `Recolor_Mesh` | `app/shared/enbassetmgr.h:38` |
+| probable | `Recolor_ParticleEmitter` | `app/shared/enbassetmgr.h:40` |
+| probable | `Recolor_Ring` | `app/shared/enbassetmgr.h:42` |
+| probable | `Recolor_Sphere` | `app/shared/enbassetmgr.h:41` |
+| probable | `Recolor_Texture_One_Time` | `app/shared/enbassetmgr.h:34` |
+| probable | `Recolor_Vertex_Material` | `app/shared/enbassetmgr.h:32` |
+| probable | `Recolor_Vertices` | `app/shared/enbassetmgr.h:33` |
 | probable | `Release_Pipes` | `app/common/memconn.h:59` |
 | probable | `Remove_Dead_Connections` | `app/common/connect.h:190` |
 | probable | `Remove_Effect` | `app/client/client.h:131` |
