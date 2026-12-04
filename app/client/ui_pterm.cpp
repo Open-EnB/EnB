@@ -195,7 +195,7 @@ void UIPTermClass::Show_Page(int page)
 **	The object runs from the constructor 0x5DDCA0 (after ui_proc.cpp's thunks 0x5DDC80 / 0x5DDC90) through the
 **	guarded <string> initialiser 0x5DE690 and the adjustor thunks 0x5DE6C0 / 0x5DE6D0; the mesh animation it plays
 **	(0x5DE6E0-0x5DE88A) is compiled apart, unknown_5de6e0.cpp (none of it is inlined here). Tables 0xAF5FB4 /
-**	0xAF5FA8 / 0xAF5F9C over unknown_5bb250.h's base: the destructor, +0x54 (the pages), +0x58 open, +0x5C close,
+**	0xAF5FA8 / 0xAF5F9C over ui_mesh_interface.h's base: the destructor, +0x54 (the pages), +0x58 open, +0x5C close,
 **	+0x60 every frame, +0x68 the buttons, +0x7C. Nothing in the client makes a UIPTermClass (no reference to the
 **	constructor 0x5DDCA0 or its tables outside it).
 **

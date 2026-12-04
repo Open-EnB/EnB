@@ -338,7 +338,7 @@ class IncapacitanceDetailsPacket;
 class UIMeshClass;
 // The interface base of the mesh windows (MeshInterfaceClass, 0xAC bytes; constructors 0x5BB320 / 0x5BB250): moved to its own
 // header (interim placement, D137), included here where its view stood, for ui_cpit.h and ui_talkt.h below
-#include "unknown_5bb250.h"
+#include "ui_mesh_interface.h"
 
 
 

@@ -1,8 +1,8 @@
-// Earth & Beyond client (reconstruction): app\client\unknown_6b2460.h, the GM tools' mission log window (its
+// Earth & Beyond client (reconstruction): app\client\ui_gm_view_missions.h, the GM tools' mission log window (its
 // model 'tsi27a', 'fa_tsi27a.ini': 'Mission Log', 'Reset', 'Reset All'). No string names the file (no asserts):
-// unknown_6b2460.cpp and this header are provisional names (NAME 1, D137).
-#ifndef UNKNOWN_6B2460_H  // NAME 1 [unknown_6b2460.h]: provisional header name
-#define UNKNOWN_6B2460_H
+// ui_gm_view_missions.cpp and this header are provisional names (NAME 1, D137).
+#ifndef UI_GM_VIEW_MISSIONS_H  // NAME 2 builder [ui_gm_view_missions.h]; was unknown_6b2460.h: by convention from its class GMViewMissionsInterfaceClass (thunk order) and its place in retail's object order (between ui_gm_edit_inv and user_click_indicator)
+#define UI_GM_VIEW_MISSIONS_H
 
 #include <string>
 #include <vector>
@@ -48,4 +48,4 @@ public:
 	std::vector<std::string> Items;						// +0xF8 the list (0x6B3340 copies the packet's strings)  // NAME 3 agree qwen+sonnet: neutral
 };
 
-#endif // UNKNOWN_6B2460_H
+#endif // UI_GM_VIEW_MISSIONS_H

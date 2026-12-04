@@ -9,7 +9,7 @@
 #ifndef __UNKNOWN_5B7AB0_H  // NAME 1 [unknown_5b7ab0.h]: interim placement (D137)
 #define __UNKNOWN_5B7AB0_H
 
-#include "unknown_5bb250.h"
+#include "ui_mesh_interface.h"
 
 // the interface object of the view at SpaceClientClass +0x1358 (0xAC bytes, tables 0xAF30A8 / 0xAF309C / 0xAF3090): the mesh
 // mu01 and its five option buttons MU01A.OPTION1..5 (ids 1..5), with the animations mu01a.mu01-idl / -on / -o1..o5

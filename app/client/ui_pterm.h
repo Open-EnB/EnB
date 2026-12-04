@@ -14,7 +14,7 @@
 #ifndef UI_PTERM_H  // NAME 1 [ui_pterm.h]: provisional header name for ui_pterm.cpp
 #define UI_PTERM_H
 
-#include "unknown_5bb250.h"
+#include "ui_mesh_interface.h"
 
 class UIViewClass;
 class ButtonGadgetClass;

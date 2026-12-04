@@ -1,10 +1,10 @@
-// Earth & Beyond client (reconstruction): app\client\unknown_586240.h, the space lights panel (its model 'light01a',
+// Earth & Beyond client (reconstruction): app\client\ui_debug_light.h, the space lights panel (its model 'light01a',
 // 'fa_light01a.ini'): the editor of the sector's light rig (OrbitalManagerClass's [LIGHTS] / [PICKER], light_sector%04d.ini).
-// No string names the file: unknown_586240.cpp and this header are interim names (D137), the object 0x586240-0x587530
+// No string names the file: ui_debug_light.cpp and this header are interim names (D137), the object 0x586240-0x587530
 // (its guarded <string> id 0x5874F0 and the two deleting-destructor thunks after it; ViewUnknown34MessageStruct's
 // constructor 0x587540 opens the message box's object).
-#ifndef UNKNOWN_586240_H  // NAME 1 [unknown_586240.h]: interim header name (D137)
-#define UNKNOWN_586240_H
+#ifndef UI_DEBUG_LIGHT_H  // NAME 2 builder [ui_debug_light.h]; was unknown_586240.h: by convention from its class DebugLightInterface (thunk order) and its place in retail's object order (between ui_cpit_inv and ui_dynamicwindow)
+#define UI_DEBUG_LIGHT_H
 
 #include "ui_chat_panel_base.h"
 #include "vector3.h"
@@ -46,4 +46,4 @@ public:
 	Vector3 Offset[5];									// +0x170 ([LIGHTS] X, Y, Z, kept 0.95 up: the sliders' range 0 .. 1.9)  // NAME 3 agree qwen+sonnet: neutral
 };
 
-#endif // UNKNOWN_586240_H
+#endif // UI_DEBUG_LIGHT_H

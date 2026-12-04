@@ -1,7 +1,7 @@
 {
  "ambiguous": [],
  "copy": "reconstructed",
- "description": "Unknown5BB320Class's object 0x5BB250-0x5BB6D0 (between ui_mesh.obj and ui_mfd.obj; no __FILE__ string or assert, file name PROVISIONAL, D137): the two constructors, the destructor, slots +0x58 / +0x5C / +0x60 / +0x7C and the gadget calls 0x5BB4F0 / 0x5BB520 from the client's code, L3",
+ "description": "Unknown5BB320Class's object 0x5BB250-0x5BB6D0 (between ui_mesh.obj and ui_mfd.obj; no __FILE__ string or assert, file name PROVISIONAL, D137): the two constructors, the destructor, slots +0x58 / +0x5C / +0x60 / +0x7C and the gadget calls 0x5BB4F0 / 0x5BB520 from the client's code, L3 Named after its thunk-order class MeshInterfaceClass by convention (D289; was unknown_5bb250; between ui_mesh and ui_mfd in retail's object order).",
  "expected": {},
  "in_tree": [
   "0x42B320",
@@ -43,7 +43,7 @@
   "0x5BB6C0"
  ],
  "merged": [],
- "name": "client/unknown_5bb250.cpp",
+ "name": "client/ui_mesh_interface.cpp",
  "shared": [
   "0x42B320",
   "0x42F250",

@@ -1,9 +1,9 @@
-// Earth & Beyond client (reconstruction): app\client\unknown_5bb250.cpp, the mesh windows' interface base (interim
+// Earth & Beyond client (reconstruction): app\client\ui_mesh_interface.cpp, the mesh windows' interface base (interim
 // placement, D137: the client's object has no __FILE__ string; file name provisional, NAME 1). Notes at the end of the file.
 
 #include "sclient.h"
 #include "local_interface_sort.h"
-#include "unknown_5bb250.h"
+#include "ui_mesh_interface.h"
 
 // 0x5BB250
 MeshInterfaceClass::MeshInterfaceClass(UIMeshClass *mesh, UIViewClass *view, const LayerClass &layer) :  // NAME 5 thunk confirmed

@@ -1,8 +1,8 @@
-// Earth & Beyond client (reconstruction): app\client\unknown_6af220.h, the GM tools' player inventory window (its
+// Earth & Beyond client (reconstruction): app\client\ui_gm_edit_inv.h, the GM tools' player inventory window (its
 // model 'tsi27a', 'fa_tsi27a.ini': 'Inventory', 'Remove', 'Remove All'). No string names the file (no asserts):
-// unknown_6af220.cpp and this header are provisional names (NAME 1, D137).
-#ifndef UNKNOWN_6AF220_H  // NAME 1 [unknown_6af220.h]: provisional header name
-#define UNKNOWN_6AF220_H
+// ui_gm_edit_inv.cpp and this header are provisional names (NAME 1, D137).
+#ifndef UI_GM_EDIT_INV_H  // NAME 2 builder [ui_gm_edit_inv.h]; was unknown_6af220.h: by convention from its class GMEditInvInterfaceClass (thunk order) and its place in retail's object order (between tutorial_manager and user_click_indicator)
+#define UI_GM_EDIT_INV_H
 
 #include <string>
 #include <vector>
@@ -51,4 +51,4 @@ public:
 	std::vector<std::string> Items;						// +0x108 the list (0x6B09D0 copies the packet's strings)  // NAME 3 agree qwen+sonnet: neutral
 };
 
-#endif // UNKNOWN_6AF220_H
+#endif // UI_GM_EDIT_INV_H

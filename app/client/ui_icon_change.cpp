@@ -1,7 +1,7 @@
-// Earth & Beyond client (reconstruction): app\client\unknown_59dea0.cpp, the founders window ('founders00a').
+// Earth & Beyond client (reconstruction): app\client\ui_icon_change.cpp, the founders window ('founders00a').
 // No string names the file (no asserts): the name is an interim one (D137). Notes at the end.
 #include <string.h>
-#include "unknown_59dea0.h"
+#include "ui_icon_change.h"
 #include "client.h"
 #include "gadget.h"
 #include "gd_uimesh.h"

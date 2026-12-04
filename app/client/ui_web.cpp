@@ -1,6 +1,6 @@
-// Earth & Beyond client (reconstruction): unknown_65a020.cpp (PROVISIONAL, D137). Notes at the end of the file.
+// Earth & Beyond client (reconstruction): ui_web.cpp (PROVISIONAL, D137). Notes at the end of the file.
 #include <string.h>
-#include "unknown_65a020.h"
+#include "ui_web.h"
 #include "sbaseview.h"
 #include "gadget.h"
 #include "gd_uiback.h"

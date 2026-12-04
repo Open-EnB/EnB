@@ -1,8 +1,8 @@
-// Earth & Beyond client (reconstruction): app\client\unknown_5bb250.h, the interface base over a mesh and a layer (the
+// Earth & Beyond client (reconstruction): app\client\ui_mesh_interface.h, the interface base over a mesh and a layer (the
 // object 0x5BB250-0x5BB6D0 between ui_mesh.cpp and ui_mfd.cpp; it has no assert, so the client names neither the file
 // nor the class: interim placement, D137, NAME 1). Moved out of sclient.h (L3, run 2026-11-10b); sclient.h includes it.
-#ifndef UNKNOWN_5BB250_H  // NAME 1 [unknown_5bb250.h]: provisional name (D137): the client's file sorts between ui_mesh.cpp and ui_mfd.cpp
-#define UNKNOWN_5BB250_H
+#ifndef UI_MESH_INTERFACE_H  // NAME 2 builder [ui_mesh_interface.h]; was unknown_5bb250.h: by convention from its class MeshInterfaceClass (thunk order) and its place in retail's object order (between ui_mesh and ui_mfd)
+#define UI_MESH_INTERFACE_H
 
 #include "intrface.h"
 #include "layer.h"
@@ -37,4 +37,4 @@ public:
 	LayerClass Layer;									// +0x88 (0x24 bytes, to +0xAC: LayerClass::LayerClass in the constructors; the gadgets are made over it)  // NAME 2: what it is
 };
 
-#endif // UNKNOWN_5BB250_H
+#endif // UI_MESH_INTERFACE_H

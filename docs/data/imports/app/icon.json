@@ -1,0 +1,15 @@
+{
+ "ambiguous": [],
+ "copy": "reconstructed",
+ "description": "RECONSTRUCTED from client.exe 0x685E80-0x685FF4 (after fontsys_cursor.cpp, whose __FILE__ 0xB8FD0C its 'UserData' / 'ToolTip' strings follow): acticon.cpp's ActionClass base, an INI section's ToolTip / UserData / Texture (table 0xAFC788); no __FILE__ in the object, class and file names provisional Named after its thunk-order class IconClass by convention (D289; was unknown_685e80; between fontsys_cursor and intrlist in retail's object order).",
+ "expected": {},
+ "in_tree": [
+  "0x685E80",
+  "0x685F40",
+  "0x685F90",
+  "0x685FD0",
+  "0x685FF0"
+ ],
+ "merged": [],
+ "name": "client/icon.cpp"
+}

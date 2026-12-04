@@ -7,7 +7,7 @@
 
 #include <string>
 #include <vector>
-#include "unknown_5bb250.h"
+#include "ui_mesh_interface.h"
 #include "..\..\wwlib\ref_ptr.h"
 
 class AvatarDescriptionClass;

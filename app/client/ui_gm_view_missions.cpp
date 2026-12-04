@@ -1,10 +1,10 @@
-// Earth & Beyond client (reconstruction): app\client\unknown_6b2460.cpp, the GM tools' mission log window
+// Earth & Beyond client (reconstruction): app\client\ui_gm_view_missions.cpp, the GM tools' mission log window
 // ('tsi27a'). No string names the file (no asserts): the name is provisional (NAME 1, D137). Notes at the end.
 #include <stdio.h>
 #include <string.h>
 #include <string>
 #include <vector>
-#include "unknown_6b2460.h"
+#include "ui_gm_view_missions.h"
 #include "client.h"
 #include "gadget.h"
 #include "gd_robj.h"
@@ -292,9 +292,9 @@ void GMViewMissionsInterfaceClass::Clear_List()
 /*
 **	Notes.
 **	Object 0x6B2460-0x6B3A8F: the constructor 0x6B2460 opens it, this window's adjustor thunks 0x6B3A70 / 0x6B3A80
-**	close it (user_click_indicator.cpp's 0x6B3A90 follows; the sibling window unknown_6af220.cpp, GM_EDIT_PLAYER_
+**	close it (user_click_indicator.cpp's 0x6B3A90 follows; the sibling window ui_gm_edit_inv.cpp, GM_EDIT_PLAYER_
 **	INVENTORY's, precedes it). cpacket.cpp's 0x73F1F0 makes it for GM_VIEW_MISSION_LOG 235 (it includes this
-**	window's header). The base is ChatPanelUIBase (0x56D280, 40 slots); the layout is unknown_6af220.cpp's without
+**	window's header). The base is ChatPanelUIBase (0x56D280, 40 slots); the layout is ui_gm_edit_inv.cpp's without
 **	its map of headings. 0x6B35F0 reads Items[Selected + Top] although 0x6B3240 already stores Top plus the row in
 **	Selected: the client's own code, kept.
 */

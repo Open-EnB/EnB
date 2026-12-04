@@ -2,8 +2,8 @@
 #pragma once
 #endif
 
-#ifndef __UNKNOWN_685E80_H  // NAME 1: PROVISIONAL, the object's first address (no __FILE__ in it)
-#define __UNKNOWN_685E80_H
+#ifndef __ICON_H  // NAME 2 builder [icon.h]; was unknown_685e80.h: by convention from its class IconClass (thunk order) and its place in retail's object order (between fontsys_cursor and intrlist)
+#define __ICON_H
 
 class INIClass;
 class TextureClass;

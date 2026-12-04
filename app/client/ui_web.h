@@ -1,8 +1,8 @@
-// Earth & Beyond client (reconstruction): app\client\unknown_65a020.h, the starbase's web window over the mesh 'JWEB00'
+// Earth & Beyond client (reconstruction): app\client\ui_web.h, the starbase's web window over the mesh 'JWEB00'
 // (the object 0x65A020-0x65A6C0 between ui_verb.cpp and uiview.cpp; it has no assert, so the client names neither the
 // file nor the class: interim placement, D137, NAME 1). Laid out from the constructor 0x65A020 (NF65, 2026-11-17).
-#ifndef UNKNOWN_65A020_H  // NAME 1 [unknown_65a020.h]: provisional name (D137): the client's file sorts between ui_verb.cpp and uiview.cpp
-#define UNKNOWN_65A020_H
+#ifndef UI_WEB_H  // NAME 2 builder [ui_web.h]; was unknown_65a020.h: by convention from its class WebInterface (thunk order) and its place in retail's object order (between ui_verb and uiview)
+#define UI_WEB_H
 
 #include "sclient.h"
 
@@ -26,4 +26,4 @@ public:
 	int Unknown0B4;										// +0x0B4 frames until the browser opens (slot +0x58 sets 20)
 };
 
-#endif // UNKNOWN_65A020_H
+#endif // UI_WEB_H

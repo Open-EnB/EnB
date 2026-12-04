@@ -1,7 +1,7 @@
 {
  "ambiguous": [],
  "copy": "reconstructed",
- "description": "RECONSTRUCTED: the GM tools' player inventory window ('tsi27a'), object 0x6AF220-0x6B245F between tutorial_manager and user_click_indicator; no string names the file (provisional name, D137); class laid out from the constructor 0x6AF220 and the destructor 0x6AF810 over ChatPanelUIBase",
+ "description": "RECONSTRUCTED: the GM tools' player inventory window ('tsi27a'), object 0x6AF220-0x6B245F between tutorial_manager and user_click_indicator; no string names the file (provisional name, D137); class laid out from the constructor 0x6AF220 and the destructor 0x6AF810 over ChatPanelUIBase Named after its thunk-order class GMEditInvInterfaceClass by convention (D289; was unknown_6af220; between tutorial_manager and user_click_indicator in retail's object order).",
  "expected": {},
  "in_tree": [
   "0x42A6C0",
@@ -101,7 +101,7 @@
   "0x6B2450"
  ],
  "merged": [],
- "name": "client/unknown_6af220.cpp",
+ "name": "client/ui_gm_edit_inv.cpp",
  "shared": [
   "0x42A6C0",
   "0x42A820",

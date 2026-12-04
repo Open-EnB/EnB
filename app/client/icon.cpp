@@ -1,6 +1,6 @@
 // Earth & Beyond client (reconstruction): an unnamed INI-section object at 0x685E80 (PROVISIONAL). Notes at the end of the file.
 #include <stdlib.h>
-#include "unknown_685e80.h"
+#include "icon.h"
 #include "..\..\wwlib\ini.h"
 #include "..\shared\enbassetmgr.h"		// AssetManager (0xBDADC0: the client's 0x685EEB reads it, not WW3DAssetManager::TheInstance 0xBFAEE0)
 #include "..\..\ww3d2\texture.h"

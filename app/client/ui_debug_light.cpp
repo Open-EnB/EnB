@@ -1,7 +1,7 @@
-// Earth & Beyond client (reconstruction): app\client\unknown_586240.cpp, the space lights panel ('light01a').
+// Earth & Beyond client (reconstruction): app\client\ui_debug_light.cpp, the space lights panel ('light01a').
 // No string names the file (no asserts): the name is an interim one (D137). Notes at the end.
 #include <string.h>
-#include "unknown_586240.h"
+#include "ui_debug_light.h"
 #include "ui_chat_panel.h"
 #include "client.h"
 #include "gadget.h"
@@ -318,7 +318,7 @@ void DebugLightInterface::Set_Pull_Position(Vector3 point)
 }
 
 /*
-**	Reconstruction notes (unknown_586240.cpp, client 0x586240-0x587530)
+**	Reconstruction notes (ui_debug_light.cpp, client 0x586240-0x587530)
 **
 **	The object: the constructor 0x586240 opens it (unknown_585920.cpp's pull helpers and 0x5860B0 before it carry no
 **	object boundary of their own: interim placements, D137); its guarded <string> id initialiser 0x5874F0 and the two

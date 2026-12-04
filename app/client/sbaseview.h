@@ -214,7 +214,7 @@ class StarbaseShipCustomizeInterface;	// ui_ship_cust.h: the starbase view's +0x
 class StarbaseAvatarCreationInterface;	// ui_avatar_cust.h: the starbase view's +0x19C (RECUSTOMIZE_AVATAR_START 131: 0x551C40; 0x69F8F0 case 14: 0x54B7B0, 0x3D0 bytes; the client's RTTI 0xB7AC88)
 class RefineryInterface;	// ui_refinery.h: the starbase view's +0x184 (0x69F8F0 case 5: 0x5EB810, 0xB08 bytes; 'TSM03A')
 class UIAnalyzeClass;	// ui_analyze.h: the starbase view's +0x188 (0x69F8F0 case 6: 0x5435D0, 0x11C bytes; 'FA_TSM02A.INI')
-#include "unknown_65a020.h"	// WebInterface: the starbase view's +0x198, the web window (0x69F8F0 case 9: 0x65A020, 0xB8 bytes; 'JWEB00')
+#include "ui_web.h"	// WebInterface: the starbase view's +0x198, the web window (0x69F8F0 case 9: 0x65A020, 0xB8 bytes; 'JWEB00')
 class ManufacturingInterface;	// ui_manu.h: the starbase view's +0x18C (0x69F8F0 case 7: 0x5AFA00)
 
 // ui_jobs.cpp's job board window JobsInterface (the view's +0x194; 0x1F8 bytes): ui_jobs.h. The view below (SpaceClientClass

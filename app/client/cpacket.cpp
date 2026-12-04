@@ -3349,8 +3349,8 @@ bool GuildRankNamesSectorPacket::Process_Packet(void *instance)
 #include "..\packets\pkgmviewmissionlog.h"
 #include "..\packets\pkgmeditplayerinventory.h"
 // the GM tools' interfaces the GM packets make (InterfaceMemberClass objects; their files unknown), declared as far as the handlers call them
-#include "unknown_6b2460.h"	// the GM tools' mission log window (GM_VIEW_MISSION_LOG 235 makes it)
-#include "unknown_6af220.h"	// the GM tools' player inventory window (GM_EDIT_PLAYER_INVENTORY 234 makes it)
+#include "ui_gm_view_missions.h"	// the GM tools' mission log window (GM_VIEW_MISSION_LOG 235 makes it)
+#include "ui_gm_edit_inv.h"	// the GM tools' player inventory window (GM_EDIT_PLAYER_INVENTORY 234 makes it)
 // 0x73EEF0
 bool GuildGMRenameConfirmSectorPacket::Process_Packet(void *instance)
 {	WWPROFILE("GuildGMRenameConfirmSectorPacket::Process_Packet"); SpaceClientClass *sclient = (SpaceClientClass *)instance;	// (one line: the FAIL_IF sits on the client's line 3357)

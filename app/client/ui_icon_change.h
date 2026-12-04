@@ -1,7 +1,7 @@
-// Earth & Beyond client (reconstruction): app\client\unknown_59dea0.h, the founders window (its model 'founders00a',
-// 'fa_founders00a.ini'). No string names the file: the name is an interim one (D137). Notes in unknown_59dea0.cpp.
-#ifndef UNKNOWN_59DEA0_H  // NAME 1 [unknown_59dea0.h]: neutral (D137)
-#define UNKNOWN_59DEA0_H
+// Earth & Beyond client (reconstruction): app\client\ui_icon_change.h, the founders window (its model 'founders00a',
+// 'fa_founders00a.ini'). No string names the file: the name is an interim one (D137). Notes in ui_icon_change.cpp.
+#ifndef UI_ICON_CHANGE_H  // NAME 2 builder [ui_icon_change.h]; was unknown_59dea0.h: by convention from its class IconChangeInterface (thunk order) and its place in retail's object order (between ui_hot_keys and ui_interrupt)
+#define UI_ICON_CHANGE_H
 
 #include "ui_chat_panel_base.h"
 
@@ -19,4 +19,4 @@ public:
 	GadgetClass *Buttons[2];							// +0xA0 'yes', 'no'  // NAME 3 agree qwen+sonnet: what they are
 };
 
-#endif // UNKNOWN_59DEA0_H
+#endif // UI_ICON_CHANGE_H

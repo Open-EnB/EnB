@@ -1580,7 +1580,7 @@ static void Test_Recustomize(SpaceClientClass *client)
 // makes its GM interface (new, constructors 0x6AF220 / 0x6B2460: stand-ins here that give the object a table whose
 // slots +0x54 and +0x7C record), loads it (+0x54), opens it over the starbase view when SpaceClientClass 0x744B60 says so, else
 // the main view (+0x7C(view, 1)), then hands it the packet's int and strings (0x6B09D0 / 0x6B3340).
-// Stay stand-ins: unknown_6b2460.h / unknown_6af220.h's classes have virtuals, so their constructors here would emit the real vtables.
+// Stay stand-ins: ui_gm_view_missions.h / ui_gm_edit_inv.h's classes have virtuals, so their constructors here would emit the real vtables.
 class GMViewMissionsInterfaceClass : public InterfaceMemberClass { public: GMViewMissionsInterfaceClass(SpaceClientClass *client); void Set_Mission_List(int unknown, std::vector<std::string> *strings); char Unknown84[0x108 - 0x84]; };
 class GMEditInvInterfaceClass : public InterfaceMemberClass { public: GMEditInvInterfaceClass(SpaceClientClass *client); void Set_Inventory(int unknown, std::vector<std::string> *strings); char Unknown84[0x118 - 0x84]; };
 static std::string GM_Log;

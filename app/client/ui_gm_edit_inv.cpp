@@ -1,11 +1,11 @@
-// Earth & Beyond client (reconstruction): app\client\unknown_6af220.cpp, the GM tools' player inventory window
+// Earth & Beyond client (reconstruction): app\client\ui_gm_edit_inv.cpp, the GM tools' player inventory window
 // ('tsi27a'). No string names the file (no asserts): the name is provisional (NAME 1, D137). Notes at the end.
 #include <stdio.h>
 #include <string.h>
 #include <string>
 #include <vector>
 #include <map>
-#include "unknown_6af220.h"
+#include "ui_gm_edit_inv.h"
 #include "client.h"
 #include "gadget.h"
 #include "gd_robj.h"

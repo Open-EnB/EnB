@@ -10,7 +10,7 @@
 #include "..\..\wwlib\ini.h"
 
 class UIViewClass;			// sclient.h (uiview.cpp's view)
-class MeshInterfaceClass;	// unknown_5bb250.h (the mesh windows' interface base)
+class MeshInterfaceClass;	// ui_mesh_interface.h (the mesh windows' interface base)
 
 // The test window (0xE8 bytes, tables 0xAF8DF4 / 0xAF8DE8 / 0xAF8DDC): on activation it reads the ini named by
 // '-UITEST_CODE' (fontcode.ini, else fontart.ini), loads the string files 'load0', 'load1', ... of the section named

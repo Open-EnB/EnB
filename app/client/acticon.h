@@ -18,7 +18,7 @@
 #define ACTICON_H
 
 #include "unknown_671300.h"
-#include "unknown_685e80.h"
+#include "icon.h"
 #include "..\..\wwlib\ref_ptr.h"
 
 class WarpButtonClass : public Unknown_671300Class  // NAME 3 agree qwen+sonnet; was ActIconClass: (2 d24) / class-from-file (D24) for app\Client\acticon.cpp

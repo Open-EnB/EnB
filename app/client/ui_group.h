@@ -11,7 +11,7 @@ class GadgetClass;			// gadget.cpp's
 class ButtonGadgetClass;	// gd_uimesh.h's (the formation buttons at +0xC0, the members' buttons; deleted through gadget.h's 0x65EED0)
 class GroupInterface; class DeltaGroupContainer;
 
-// (The interface base, MeshInterfaceClass, is in unknown_5bb250.h, which sclient.h includes: D137)
+// (The interface base, MeshInterfaceClass, is in ui_mesh_interface.h, which sclient.h includes: D137)
 class UIPowerClass;
 // What a member's +0x2C points to: ui_power.h's UIPowerClass (constructor 0x5DBFC0)
 

@@ -1,14 +1,14 @@
 // Earth & Beyond client (reconstruction)
 /*
 **	This file is a reconstruction from the retail client.exe (SHA-256 249f8524...51c4).
-**	Original location: unknown (PROVISIONAL, D137: a neutral name; notes in unknown_5dd960.cpp)
+**	Original location: unknown (PROVISIONAL, D137: a neutral name; notes in ui_pship.cpp)
 **
 **	A display over PlayerMFDInterface (ui_mfd.h) with three buttons 'face_button', 'target_button' and
 **	'orient_button' (ids 6 / 7 / 8), each of which only says it is not implemented. Tables 0xAF5E60 / 0xAF5E54 /
 **	0xAF5E48 / 0xAF5E34; nothing in the client makes one.
 */
-#ifndef UNKNOWN_5DD960_H  // NAME 1 [unknown_5dd960.h]: neutral (D137)
-#define UNKNOWN_5DD960_H
+#ifndef UI_PSHIP_H  // NAME 2 builder [ui_pship.h]; was unknown_5dd960.h: by convention from its class PlayerShipInterface (thunk order) and its place in retail's object order (between ui_proc and ui_pterm)
+#define UI_PSHIP_H
 
 #include "ui_mfd.h"
 
