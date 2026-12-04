@@ -7,11 +7,11 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 
 | Score | Meaning | Names | Of them in the old form |
 |---|---|---|---|
-| 5 | the client names it (a string, RTTI, an assert, `__FILE__`, the thunk order) | 3592 | 644 |
+| 5 | the client names it (a string, RTTI, an assert, `__FILE__`, the thunk order) | 3634 | 644 |
 | 4 | unused | 0 | 0 |
-| 3 | two models agree, and the name follows the conventions | 6169 | 0 |
-| 2 | one namer's description of what it is or does | 9100 | 3052 |
-| 1 | does not describe: a placeholder, a filler name (untagged declarations score 1 too: declcensus.py) | 17498 | 4788 |
+| 3 | two models agree, and the name follows the conventions | 6156 | 0 |
+| 2 | one namer's description of what it is or does | 9108 | 3052 |
+| 1 | does not describe: a placeholder, a filler name (untagged declarations score 1 too: declcensus.py) | 17479 | 4785 |
 
 ## For review (score 3 and below)
 
@@ -2012,7 +2012,6 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown_74DFF0` | `app/client/cpacket.cpp:3313` | untagged neutral name |
 | 1 | `Unknown_7517E0` | `app/client/cpacket.cpp:3333` | untagged neutral name |
 | 1 | `Unknown_751850` | `app/client/cpacket.cpp:3345` | untagged neutral name |
-| 1 | `Unknown6B2460Class` | `app/client/cpacket.cpp:3374` | untagged neutral name |
 | 1 | `Unknown_751460` | `app/client/cpacket.cpp:3413` | untagged neutral name |
 | 1 | `Unknown1A4` | `app/client/cpacket.cpp:3426` | untagged neutral name |
 | 1 | `Unknown1A8` | `app/client/cpacket.cpp:3426` | untagged neutral name |
@@ -11383,7 +11382,6 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown578` | `app/client/ui_registration.cpp:552` | untagged neutral name |
 | 1 | `Unknown34` | `app/client/ui_registration.cpp:553` | untagged neutral name |
 | 1 | `Unknown_6D0A70` | `app/client/ui_registration.cpp:556` | untagged neutral name |
-| 1 | `Unknown_5F2990` | `app/client/ui_registration.cpp:565` | untagged neutral name |
 | 1 | `Unknown_5F2A80` | `app/client/ui_registration.cpp:566` | untagged neutral name |
 | 1 | `Unknown_5FB0C0` | `app/client/ui_registration.cpp:633` | untagged neutral name |
 | 1 | `Unknown88` | `app/client/ui_registration.cpp:641` | untagged neutral name |
@@ -11610,7 +11608,6 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown_5F1940` | `app/client/ui_registration.h:176` | untagged neutral name |
 | 1 | `Unknown_5F2280` | `app/client/ui_registration.h:177` | untagged neutral name |
 | 1 | `on` | `app/client/ui_registration.h:178` | the gadgets' slot +0x40 |
-| 1 | `Unknown_5F2990` | `app/client/ui_registration.h:178` | untagged neutral name |
 | 1 | `on` | `app/client/ui_registration.h:179` | neutral |
 | 1 | `except` | `app/client/ui_registration.h:179` | neutral |
 | 1 | `Unknown_5F2A80` | `app/client/ui_registration.h:179` | untagged neutral name |
@@ -11989,7 +11986,6 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown_61F690` | `app/client/ui_ship_cust.cpp:725` | untagged neutral name |
 | 1 | `Unknown_69F440` | `app/client/ui_ship_cust.cpp:727` | untagged neutral name |
 | 1 | `Unknown34` | `app/client/ui_ship_cust.cpp:729` | untagged neutral name |
-| 1 | `Unknown_61AC20` | `app/client/ui_ship_cust.cpp:731` | untagged neutral name |
 | 1 | `Unknown_61AD30` | `app/client/ui_ship_cust.cpp:763` | untagged neutral name |
 | 1 | `Unknown_61ADA0` | `app/client/ui_ship_cust.cpp:772` | untagged neutral name |
 | 1 | `Unknown_496AE0` | `app/client/ui_ship_cust.cpp:775` | untagged neutral name |
@@ -12038,7 +12034,6 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `view` | `app/client/ui_ship_cust.h:50` | as ui_avatar_cust.cpp's |
 | 1 | `layer` | `app/client/ui_ship_cust.h:50` | as ui_avatar_cust.cpp's |
 | 1 | `Unknown_61A4D0` | `app/client/ui_ship_cust.h:55` | untagged neutral name |
-| 1 | `Unknown_61AC20` | `app/client/ui_ship_cust.h:56` | untagged neutral name |
 | 1 | `style` | `app/client/ui_ship_cust.h:57` | neutral: parameter of on |
 | 1 | `Unknown_61AD30` | `app/client/ui_ship_cust.h:57` | untagged neutral name |
 | 1 | `all` | `app/client/ui_ship_cust.h:58` | neutral: parameter of id |
@@ -13430,49 +13425,35 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown_B91B80` | `app/client/unknown_6af220.cpp:21` | neutral (D10) |
 | 1 | `Unknown_8C` | `app/client/unknown_6af220.cpp:72` | untagged neutral name |
 | 1 | `Unknown2C_0A` | `app/client/unknown_6af220.cpp:76` | untagged neutral name |
-| 1 | `Unknown_6B1000` | `app/client/unknown_6af220.cpp:96` | untagged neutral name |
-| 1 | `Unknown_6B0940` | `app/client/unknown_6af220.cpp:99` | untagged neutral name |
 | 1 | `Unknown_66C360` | `app/client/unknown_6af220.cpp:101` | untagged neutral name |
 | 1 | `Unknown_66FD80` | `app/client/unknown_6af220.cpp:179` | untagged neutral name |
 | 1 | `Unknown_42ECF0` | `app/client/unknown_6af220.cpp:228` | untagged neutral name |
 | 1 | `unknown` | `app/client/unknown_6af220.cpp:275` | untagged neutral name |
+| 1 | `GMEditInvInterfaceClass::Unknown_6B1000` | `app/client/unknown_6af220.cpp:312` | neutral |
 | 1 | `unknown_6af220.h` | `app/client/unknown_6af220.h:4` | provisional header name |
 | 1 | `view` | `app/client/unknown_6af220.h:28` | neutral: parameter of Change_View |
 | 1 | `arg` | `app/client/unknown_6af220.h:28` | neutral: parameter of Change_View |
-| 1 | `count` | `app/client/unknown_6af220.h:29` | neutral: parameter of Set_Slider_Range |
+| 1 | `count` | `app/client/unknown_6af220.h:29` | neutral: parameter of it |
 | 1 | `index` | `app/client/unknown_6af220.h:31` | neutral: parameter of Is_Heading |
-| 1 | `row` | `app/client/unknown_6af220.h:35` | neutral: parameter of Select_Row |
-| 1 | `on` | `app/client/unknown_6af220.h:36` | neutral |
-| 1 | `Unknown_6B0940` | `app/client/unknown_6af220.h:36` | untagged neutral name |
+| 1 | `row` | `app/client/unknown_6af220.h:35` | neutral: parameter of heading |
 | 1 | `unknown` | `app/client/unknown_6af220.h:37` | neutral: parameter of Set_Inventory |
 | 1 | `strings` | `app/client/unknown_6af220.h:37` | neutral: parameter of Set_Inventory |
 | 1 | `unknown` | `app/client/unknown_6af220.h:40` | neutral: parameter of Refresh_List |
 | 1 | `Unknown_6B1000` | `app/client/unknown_6af220.h:41` | untagged neutral name |
 | 1 | `Names` | `app/client/unknown_6af220.h:43` | neutral |
 | 1 | `Unknown_B91C40` | `app/client/unknown_6b2460.cpp:20` | neutral (D10) |
-| 1 | `Unknown6B2460Class` | `app/client/unknown_6b2460.cpp:23` | untagged neutral name |
 | 1 | `Unknown_8C` | `app/client/unknown_6b2460.cpp:68` | untagged neutral name |
 | 1 | `Unknown2C_0A` | `app/client/unknown_6b2460.cpp:72` | untagged neutral name |
-| 1 | `Unknown_6B32B0` | `app/client/unknown_6b2460.cpp:95` | untagged neutral name |
 | 1 | `Unknown_66C360` | `app/client/unknown_6b2460.cpp:97` | untagged neutral name |
-| 1 | `Unknown_6B2FE0` | `app/client/unknown_6b2460.cpp:116` | untagged neutral name |
-| 1 | `Unknown_6B31A0` | `app/client/unknown_6b2460.cpp:117` | untagged neutral name |
-| 1 | `Unknown_6B3030` | `app/client/unknown_6b2460.cpp:172` | untagged neutral name |
 | 1 | `Unknown_66FD80` | `app/client/unknown_6b2460.cpp:174` | untagged neutral name |
-| 1 | `Unknown_6B30D0` | `app/client/unknown_6b2460.cpp:193` | untagged neutral name |
+| 1 | `GMViewMissionsInterfaceClass::Unknown_6B30D0` | `app/client/unknown_6b2460.cpp:193` | neutral |
 | 1 | `Unknown_42ECF0` | `app/client/unknown_6b2460.cpp:206` | untagged neutral name |
 | 1 | `unknown` | `app/client/unknown_6b2460.cpp:248` | untagged neutral name |
-| 1 | `Unknown_6B38B0` | `app/client/unknown_6b2460.cpp:252` | untagged neutral name |
+| 1 | `GMViewMissionsInterfaceClass::Unknown_6B38B0` | `app/client/unknown_6b2460.cpp:279` | neutral |
 | 1 | `unknown_6b2460.h` | `app/client/unknown_6b2460.h:4` | provisional header name |
-| 1 | `Unknown6B2460Class` | `app/client/unknown_6b2460.h:17` | neutral (D10), as cpacket.cpp's handler 0x73F1F0 names it |
 | 1 | `view` | `app/client/unknown_6b2460.h:27` | neutral: parameter of Change_View |
 | 1 | `arg` | `app/client/unknown_6b2460.h:27` | neutral: parameter of Change_View |
-| 1 | `Unknown_6B2FE0` | `app/client/unknown_6b2460.h:29` | untagged neutral name |
-| 1 | `Unknown_6B3030` | `app/client/unknown_6b2460.h:30` | untagged neutral name |
 | 1 | `Unknown_6B30D0` | `app/client/unknown_6b2460.h:31` | untagged neutral name |
-| 1 | `Unknown_6B31A0` | `app/client/unknown_6b2460.h:32` | untagged neutral name |
-| 1 | `on` | `app/client/unknown_6b2460.h:34` | neutral |
-| 1 | `Unknown_6B32B0` | `app/client/unknown_6b2460.h:34` | untagged neutral name |
 | 1 | `unknown` | `app/client/unknown_6b2460.h:35` | neutral: parameter of Set_Mission_List |
 | 1 | `strings` | `app/client/unknown_6b2460.h:35` | neutral: parameter of Set_Mission_List |
 | 1 | `unknown` | `app/client/unknown_6b2460.h:38` | neutral |
@@ -18309,6 +18290,10 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `e4` | `app/client/cpacket.cpp:2862` | builder |
 | 2 | `e4` | `app/client/cpacket.cpp:2865` | builder |
 | 2 | `e8` | `app/client/cpacket.cpp:2865` | builder: parameter of e4 |
+| 2 | `ui` | `app/client/cpacket.cpp:3374` | builder |
+| 2 | `ui` | `app/client/cpacket.cpp:3374` | builder: parameter of ui |
+| 2 | `ui` | `app/client/cpacket.cpp:3394` | builder |
+| 2 | `ui` | `app/client/cpacket.cpp:3394` | builder: parameter of ui |
 | 2 | `ship_ui` | `app/client/cpacket.cpp:3423` | builder: what it holds |
 | 2 | `avatar_ui` | `app/client/cpacket.cpp:3436` | builder: what it holds |
 | 2 | `starbase` | `app/client/cpacket.cpp:3448` | builder: what it holds |
@@ -22436,10 +22421,14 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `section` | `app/client/unknown_685e80.h:16` | builder: parameter of IconClass |
 | 2 | `Get_Texture` | `app/client/unknown_685e80.h:19` | WW3D's Get_ / Peek_ convention for what it does |
 | 2 | `Peek_Texture` | `app/client/unknown_685e80.h:20` | WW3D's Get_ / Peek_ convention for what it does |
+| 2 | `client` | `app/client/unknown_6af220.h:21` | builder: parameter of GMEditInvInterfaceClass |
 | 2 | `Activate` | `app/client/unknown_6af220.h:24` | d24: override of the NAME 5 virtual |
 | 2 | `Process_Input` | `app/client/unknown_6af220.h:27` | d24: InterfaceMemberClass's / override of the NAME 5 virtual |
+| 2 | `on` | `app/client/unknown_6af220.h:36` | builder: parameter of selected |
+| 2 | `client` | `app/client/unknown_6b2460.h:20` | builder: parameter of GMViewMissionsInterfaceClass |
 | 2 | `Activate` | `app/client/unknown_6b2460.h:23` | d24: override of the NAME 5 virtual |
 | 2 | `Process_Input` | `app/client/unknown_6b2460.h:26` | d24: InterfaceMemberClass's / override of the NAME 5 virtual |
+| 2 | `on` | `app/client/unknown_6b2460.h:34` | builder: parameter of selected |
 | 2 | `Pass` | `app/client/unknown_6bb7e0.h:20` | what it holds |
 | 2 | `Random_Letter` | `app/client/unknown_6ca0c0.cpp:28` | random ASCII alphanumeric for FONT_EFFECT_RANDLETTER (0x6CA070) |
 | 2 | `buffer` | `app/client/unknown_6ca0c0.cpp:217` | builder: the text 0x6D8DC0 prints |
@@ -30323,7 +30312,6 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 3 | `Key` | `app/client/ui_ship_cust.h:38` | agree qwen+sonnet: as ui_shipcust.h's |
 | 3 | `Group` | `app/client/ui_ship_cust.h:39` | agree qwen+sonnet: as ui_shipcust.h's |
 | 3 | `key` | `app/client/ui_ship_cust.h:54` | agree: parameter of Process_Input |
-| 3 | `on` | `app/client/ui_ship_cust.h:56` | agree qwen+sonnet: neutral |
 | 3 | `on` | `app/client/ui_ship_cust.h:57` | agree qwen+sonnet: neutral |
 | 3 | `id` | `app/client/ui_ship_cust.h:58` | agree qwen+sonnet: as ui_shipcust.h's |
 | 3 | `group` | `app/client/ui_ship_cust.h:58` | agree qwen+sonnet: as ui_shipcust.h's |
@@ -30731,19 +30719,11 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 3 | `Type` | `app/client/unknown_686010.h:27` | agree qwen+sonnet: neutral |
 | 3 | `Frame` | `app/client/unknown_686010.h:28` | agree qwen+sonnet: what they draw |
 | 3 | `Bar` | `app/client/unknown_686010.h:29` | agree qwen+sonnet: what it draws |
-| 3 | `GMInventoryWindowClass` | `app/client/unknown_6af220.h:18` | agree qwen+sonnet; was Unknown6AF220Class: neutral (D10), as cpacket.cpp's handler 0x73F2E0 names it |
-| 3 | `client` | `app/client/unknown_6af220.h:21` | agree qwen+sonnet: ChatPanelUIBase's |
 | 3 | `key` | `app/client/unknown_6af220.h:27` | agree: parameter of Process_Input |
-| 3 | `Set_Slider_Range` | `app/client/unknown_6af220.h:29` | agree qwen+sonnet; was Unknown_6B02C0: neutral |
-| 3 | `Update_Scroll` | `app/client/unknown_6af220.h:30` | agree qwen+sonnet; was Unknown_6B0340 |
 | 3 | `Is_Heading` | `app/client/unknown_6af220.h:31` | agree qwen+sonnet; was Unknown_6B0390: neutral |
-| 3 | `Update_Rows` | `app/client/unknown_6af220.h:32` | agree qwen+sonnet; was Unknown_6B0460 |
 | 3 | `Reset_Selection` | `app/client/unknown_6af220.h:33` | agree qwen+sonnet; was Unknown_6B05F0 |
-| 3 | `Update_Highlights` | `app/client/unknown_6af220.h:34` | agree qwen+sonnet; was Unknown_6B06C0 |
-| 3 | `Select_Row` | `app/client/unknown_6af220.h:35` | agree qwen+sonnet; was Unknown_6B0820: neutral |
 | 3 | `Set_Inventory` | `app/client/unknown_6af220.h:37` | agree qwen+sonnet; was Unknown_6B09D0: what the handler passes |
 | 3 | `Remove_Selected` | `app/client/unknown_6af220.h:38` | agree qwen+sonnet; was Unknown_6B0C80 |
-| 3 | `Remove_All` | `app/client/unknown_6af220.h:39` | agree qwen+sonnet; was Unknown_6B0E90 |
 | 3 | `Refresh_List` | `app/client/unknown_6af220.h:40` | agree qwen+sonnet; was Unknown_6B0F30: neutral |
 | 3 | `Slider` | `app/client/unknown_6af220.h:44` | agree qwen+sonnet: neutral |
 | 3 | `Top` | `app/client/unknown_6af220.h:45` | agree qwen+sonnet: neutral |
@@ -30753,15 +30733,11 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 3 | `RowTexts` | `app/client/unknown_6af220.h:49` | agree qwen+sonnet: neutral |
 | 3 | `PlayerID` | `app/client/unknown_6af220.h:50` | agree qwen+sonnet; was Unknown104 |
 | 3 | `Items` | `app/client/unknown_6af220.h:51` | agree qwen+sonnet: neutral |
-| 3 | `client` | `app/client/unknown_6b2460.h:20` | agree qwen+sonnet: ChatPanelUIBase's |
 | 3 | `key` | `app/client/unknown_6b2460.h:26` | agree: parameter of Process_Input |
-| 3 | `Set_Slider_Range` | `app/client/unknown_6b2460.h:28` | agree qwen+sonnet; was Unknown_6B2F60: neutral |
-| 3 | `count` | `app/client/unknown_6b2460.h:28` | agree: parameter of Set_Slider_Range |
-| 3 | `Select_Row` | `app/client/unknown_6b2460.h:33` | agree qwen+sonnet; was Unknown_6B3240: neutral |
-| 3 | `row` | `app/client/unknown_6b2460.h:33` | agree: parameter of Select_Row |
+| 3 | `count` | `app/client/unknown_6b2460.h:28` | agree: parameter of shown |
+| 3 | `row` | `app/client/unknown_6b2460.h:33` | agree: parameter of on |
 | 3 | `Set_Mission_List` | `app/client/unknown_6b2460.h:35` | agree qwen+sonnet; was Unknown_6B3340: what the handler passes |
 | 3 | `Reset_Selected_Mission` | `app/client/unknown_6b2460.h:36` | agree qwen+sonnet; was Unknown_6B35F0 |
-| 3 | `Reset_All_Missions` | `app/client/unknown_6b2460.h:37` | agree qwen+sonnet; was Unknown_6B3810 |
 | 3 | `Clear_List` | `app/client/unknown_6b2460.h:39` | agree qwen+sonnet; was Unknown_6B3980 |
 | 3 | `Slider` | `app/client/unknown_6b2460.h:41` | agree qwen+sonnet: neutral |
 | 3 | `Top` | `app/client/unknown_6b2460.h:42` | agree qwen+sonnet: neutral |
@@ -32801,10 +32777,10 @@ The thunk order: retail's decorated name hashes into its slot of LINK's thunk ta
 | thunk A | 393 |
 | thunk B | 4 |
 | thunk C | 29 |
-| thunk confirmed | 1651 |
+| thunk confirmed | 1685 |
 | thunk confirmed agree qwen+sonnet | 1 |
 | thunk confirmed builder | 3 |
-| thunk probable | 434 |
+| thunk probable | 442 |
 | thunk probable (ClientClass 0x728300 hits too) | 1 |
 | thunk probable (slot 0x40EE67, bucket 8133, 5 candidates tried) | 1 |
 | thunk probable agree qwen+sonnet | 9 |
@@ -32997,6 +32973,10 @@ The thunk order: retail's decorated name hashes into its slot of LINK's thunk ta
 | probable | `Flash_Max_Arrow` | `app/client/gd_slider.h:43` |
 | probable | `Flash_Min_Arrow` | `app/client/gd_slider.h:42` |
 | probable | `FormationNode` | `app/client/extrap.h:288` |
+| probable | `GMEditInvInterfaceClass::Remove_All` | `app/client/unknown_6af220.cpp:296` |
+| probable | `GMEditInvInterfaceClass::Update_Highlights` | `app/client/unknown_6af220.cpp:223` |
+| probable | `GMViewMissionsInterfaceClass::Remove_All` | `app/client/unknown_6b2460.cpp:270` |
+| probable | `GMViewMissionsInterfaceClass::Update_Highlights` | `app/client/unknown_6b2460.cpp:202` |
 | probable | `GadgetSliderEvent` | `app/client/gd_slider.cpp:211` |
 | probable | `GadgetSliderEvent` | `app/client/gd_slider.cpp:212` |
 | probable | `GadgetSliderEvent::GadgetSliderEvent` | `app/client/gd_slider.cpp:609` |
@@ -33297,8 +33277,12 @@ The thunk order: retail's decorated name hashes into its slot of LINK's thunk ta
 | probable | `bytes` | `app/packets/pkflag.h:29` |
 | probable | `client` | `app/client/postate.h:163` |
 | probable | `client` | `app/client/postate.h:191` |
+| probable | `closed` | `app/client/unknown_6af220.h:39` |
+| probable | `closed` | `app/client/unknown_6b2460.h:37` |
 | probable | `gadget` | `app/client/dynamic_window_move.cpp:34` |
 | probable | `in` | `app/audio/musicmanager.h:35` |
+| probable | `lit` | `app/client/unknown_6af220.h:34` |
+| probable | `lit` | `app/client/unknown_6b2460.h:32` |
 | probable | `manager` | `app/client/dynamic_window_toggle.h:50` |
 | probable | `module` | `app/client/camctrl_emote.h:19` |
 | probable | `none` | `app/client/ui_trade.h:40` |
