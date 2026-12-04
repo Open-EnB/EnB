@@ -485,14 +485,14 @@ void UIAnalyzeClass::Unknown_544C50(int index, bool show, const char *text)
 	font->Set_Hidden(!show);
 }
 
-// 0x544D80: all three finds through auxdata.h's Unknown_Find_Set_Field with two dead reads of 0x544C50's accessor before copy 3 (D272): NegotiatedCost/Critical out of line, Success Cast out of line, copies 1-2 FAIL_IF releases out, copy 3's inline
+// 0x544D80: all three finds through auxdata.h's Unknown_Find_Set_Field: NegotiatedCost / Critical out of line, the Success find inline with its Cast out of line, copies 1-2's FAIL_IF releases out of line, copy 3's inline. The cost and the critical value through Get_Value() (as 0x545190's four), the success value read directly: with Get_Value() at that read no count or place of inline calls gives the client's find / Cast / find (F4 e5: 84 forms). One inline call is still missing between the critical find and the last text call (it was two before the critical value's Get_Value()): the dead read stands for it (0, 2 or more there, or the same one after the text call, lose the function)
 // @0x544D80
 void UIAnalyzeClass::Unknown_544D80()
 {
 	MoneyType cost;	// NAME 2 builder
 	DeltaTemplate<MoneyType> *negotiated = Unknown_Find_Set_Field<DeltaTemplate<MoneyType> >(TargetAuxData, "NegotiatedCost");	// NAME 2 builder
 	if (negotiated) {
-		cost = negotiated->Value;
+		cost = negotiated->Get_Value();
 	}
 	Unknown_544C50(3, true, cost.Amount_As_Text(false).c_str());
 	char text[32];
@@ -506,8 +506,8 @@ void UIAnalyzeClass::Unknown_544D80()
 	float critical = 0;
 	DeltaTemplate<float> *critical_probability = Unknown_Find_Set_Field<DeltaTemplate<float> >(TargetAuxData, "CriticalSuccessProbability");  // NAME 2 builder
 	if (critical_probability) {
-		critical = critical_probability->Value * 100.0f;
-	} InterfaceMesh->Peek_Mesh_Object(); InterfaceMesh->Peek_Mesh_Object();
+		critical = critical_probability->Get_Value() * 100.0f;
+	} InterfaceMesh->Peek_Mesh_Object();	// device (D302): dead-read x1, holds 0x544D80
 	sprintf(text, "%1.0f%%", critical);
 	Unknown_544C50(5, true, text);
 }
