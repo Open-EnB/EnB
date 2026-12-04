@@ -54,7 +54,7 @@
 
 // 0x5E1BE0
 PlayerTradeInterface::PlayerTradeInterface(SpaceClientClass *client) :
-	Unknown5BB320Class(new UIMeshClass("TRADE00A", 1), client),
+	MeshInterfaceClass(new UIMeshClass("TRADE00A", 1), client),
 	PlayerPIP(NULL),
 	OtherPIP(NULL),
 	State(UI_CLOSED),
@@ -101,10 +101,10 @@ static const char *Unknown_B850C4[] = { NULL, "CANCEL_TRADE00", "CONFIRM_TRADE00
 class UIPTradeCreditsGadgetClass : public UIBackGadget	// NAME 3 agree qwen+sonnet: neutral (D10)
 {
 public:
-	UIPTradeCreditsGadgetClass(const RefCountPtr<RenderObjClass> &model, RefCountPtr<UIStringEntryClass> credits);	// 0x5E3F40  // NAME 3 agree qwen+sonnet [model 1 neutral, credits 1 neutral]: what the set-up passes
+	UIPTradeCreditsGadgetClass(const RefCountPtr<RenderObjClass> &model, RefCountPtr<StringEntryInterface> credits);	// 0x5E3F40  // NAME 3 agree qwen+sonnet [model 1 neutral, credits 1 neutral]: what the set-up passes
 	virtual bool Unknown_34(KernelEventClass *event, float x, float y, unsigned int mask);	// +0x34 0x5E3EF0 (the base's, false while the credits entry is Active)  // NAME 1 [event, x, y, mask]: the base's
 
-	RefCountPtr<UIStringEntryClass> Credits;		// +0x60	// NAME 3 agree qwen+sonnet; was Unknown60
+	RefCountPtr<StringEntryInterface> Credits;		// +0x60	// NAME 3 agree qwen+sonnet; was Unknown60
 };
 
 
@@ -137,7 +137,7 @@ void PlayerTradeInterface::Unknown_54()
 	Unknown0B0 = Create_Get(new UIInvRobjStripClass(sclient, InterfaceMesh->Peek_Object(), 6, "TRADE00A.X%02d", 16));
 	Unknown0B0->Set_Parent(this);
 	Unknown0B0->Unknown_54();
-	CreditsEntry = Create_Get(new UIStringEntryClass(sclient, 0, 9));
+	CreditsEntry = Create_Get(new StringEntryInterface(sclient, 0, 9));
 	CreditsEntry->Unknown_54();
 	CreditsEntry->Unknown_64A270("Enter Amount of Credits");
 	GadgetClass *credits = new UIPTradeCreditsGadgetClass(Create_Peek(InterfaceMesh->Unknown_5E26D0()), CreditsEntry);
@@ -177,7 +177,7 @@ void PlayerTradeInterface::Activate()
 		PDAWasOpen = sclient->PDAWindow->Open_Window(false);
 		PlayerPIP->Initialize(sclient, Create_NEW(InterfaceMesh->Get_Sub_Object_By_Name("AVATAR_YOU")), 0);
 		OtherPIP->Initialize(sclient, Create_NEW(InterfaceMesh->Get_Sub_Object_By_Name("AVATAR_THEM")), 0);
-		Unknown5BB320Class::Activate();
+		MeshInterfaceClass::Activate();
 		Unknown_5E3340();
 		RefCountPtr<FontSys> font = Create_Peek(TheFontManager->Get_Style("PLAYER_NAME_TRADE00", InterfaceMesh->Peek_Object()));
 		int id = Client->AvatarID; RefCountPtr<AvatarClass> avatar = Create_NEW(sclient->Get_Avatar_Object(id));	// NAME 2 builder [id, avatar]: id the client's AvatarID, avatar holds Create_NEW(sclient->Get_Avatar_Object(id))
@@ -211,7 +211,7 @@ void PlayerTradeInterface::Deactivate()
 		}
 		Unknown_5E2F70(false);
 		Unknown_5E3050(false);
-		Unknown5BB320Class::Deactivate();
+		MeshInterfaceClass::Deactivate();
 		PlayerPIP->Unknown_7E4350();
 		OtherPIP->Unknown_7E4350();
 	}
@@ -225,7 +225,7 @@ void PlayerTradeInterface::Unknown_60()
 	Unknown_5E37F0();
 	PlayerPIP->Update_Avatar(0, Client->AvatarID, 0);
 	OtherPIP->Update_Avatar(0, Client->TradePartnerID, 0);
-	Unknown5BB320Class::Unknown_60();
+	MeshInterfaceClass::Unknown_60();
 	if (CloseTimer > 0.0f) {
 		CloseTimer -= WW3D::Get_Frame_Time() * 0.001f;
 		if (CloseTimer < 0.0f) {
@@ -274,7 +274,7 @@ void PlayerTradeInterface::Unknown_7C(UIViewClass *view, bool arg)
 	if (CreditsEntry) CreditsEntry->Unknown_7C(view, false);
 	if (Unknown0AC) Unknown0AC->Unknown_7C(view, arg);
 	if (Unknown0B0) Unknown0B0->Unknown_7C(view, arg);
-	Unknown5BB320Class::Unknown_7C(view, arg);
+	MeshInterfaceClass::Unknown_7C(view, arg);
 }
 
 // 0x5E3050
@@ -505,7 +505,7 @@ bool UIPTradeCreditsGadgetClass::Unknown_34(KernelEventClass *event, float x, fl
 }
 
 // 0x5E3F40
-UIPTradeCreditsGadgetClass::UIPTradeCreditsGadgetClass(const RefCountPtr<RenderObjClass> &model, RefCountPtr<UIStringEntryClass> credits) :
+UIPTradeCreditsGadgetClass::UIPTradeCreditsGadgetClass(const RefCountPtr<RenderObjClass> &model, RefCountPtr<StringEntryInterface> credits) :
 	UIBackGadget(model)
 {
 	Credits = credits;

@@ -20,7 +20,7 @@ public:
 	virtual void Activate();							// +0x58 0x5EADD0  // NAME 2 d24: override of the NAME 5 virtual
 	virtual void Deactivate();							// +0x5C 0x5EAEA0	// NAME 5 thunk confirmed; was Unknown_5C: override of the slot the rows name (0x40182F, 0x403D5A, 0x40508D)
 	virtual void Unknown_60();							// +0x60 0x5EAEC0 (every frame: the text box; enter joins)
-	virtual bool Process_Input(int button_id);					// +0x68 0x5EAF30 (1 exit; 2 the text box; 3 cancel; 4 join)  // NAME 2 d24 [button_id 3 agree]: InterfaceClass's / override of the NAME 5 virtual
+	virtual bool Process_Input(int button_id);					// +0x68 0x5EAF30 (1 exit; 2 the text box; 3 cancel; 4 join)  // NAME 2 d24 [button_id 3 agree]: InterfaceMemberClass's / override of the NAME 5 virtual
 	void Set_Font_Text(RefCountPtr<FontSys> font, const char *text);	// 0x5EB0B0  // NAME 3 agree qwen+sonnet [font 3 agree, text 1 neutral]; was Unknown_5EB0B0: neutral
 	void Unknown_5EB140();								// 0x5EB140 (the title and the message per state)
 	void Unknown_5EB2F0();								// 0x5EB2F0 (chat request 7 for the channel left, 6 for the one typed)

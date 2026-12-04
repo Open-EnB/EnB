@@ -24,7 +24,7 @@ class UIPTPplClass;
 class MeshAnimationClass;
 
 // The petition terminal (0xD8 bytes, tables 0xAF5FB4 / 0xAF5FA8 / 0xAF5F9C; nothing in the client makes one)
-class UIPTermClass : public Unknown5BB320Class	// NAME 3 agree qwen+sonnet: class-from-file (D24) for the provisional ui_pterm.cpp ('fa_pterm.ini')
+class UIPTermClass : public MeshInterfaceClass	// NAME 3 agree qwen+sonnet: class-from-file (D24) for the provisional ui_pterm.cpp ('fa_pterm.ini')
 {
 public:
 	enum { MAX_BUTTONS = 5 };							// NAME 3 agree qwen+sonnet: the constructor's loop (buttons 1..4)
@@ -36,7 +36,7 @@ public:
 	virtual void Deactivate();							// 0x5DE350 (closes)	// NAME 5 thunk confirmed; was Unknown_5C: override of the slot the rows name (0x40182F, 0x403D5A, 0x40508D)
 	virtual void Unknown_60();							// 0x5DE410 (every frame)
 	virtual bool Process_Input(int key);					// 0x5DE480 (the buttons: 1..3 a page, 4 exit)  // NAME 2 d24: override of the NAME 5 virtual
-	virtual void Unknown_7C(UIViewClass *view, bool arg);	// 0x5DE1C0 (InterfaceClass's, then the pages')  // NAME 1 [view, arg]: InterfaceClass's
+	virtual void Unknown_7C(UIViewClass *view, bool arg);	// 0x5DE1C0 (InterfaceMemberClass's, then the pages')  // NAME 1 neutral [view 1, arg 1]: InterfaceMemberClass's
 	void Show_Page(int page);						// 0x5DE500: a page shown ('MISSIONS_PTERM', 'NEWS_PTERM', 'PEOPLE_PTERM')  // NAME 3 agree qwen+sonnet [page 3 agree]; was Unknown_5DE500: neutral
 
 	int CurrentPage;										// +0xAC (the page shown: 0 none, 1 missions, 2 news, 3 people)	// NAME 3 agree qwen+sonnet; was Unknown0AC

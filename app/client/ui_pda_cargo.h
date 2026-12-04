@@ -5,7 +5,7 @@
 #define UI_PDA_CARGO_H
 
 #include <string>
-#include "ui_inv.h"		// UIInvClass, ui_inv.cpp's inventory window base
+#include "ui_inv.h"		// InventoryInterface, ui_inv.cpp's inventory window base
 #include "..\..\wwlib\ref_ptr.h"
 
 class SpaceClientClass;
@@ -18,7 +18,7 @@ class PDAInterface;		// pdaint.h's PDA
 // The cargo window (0x10C bytes, tables 0xAF4AD4 / 0xAF4AC8 / 0xAF4ABC; pdaint.cpp's set-up 0x693230 makes it: the key
 // 'Cargo', the PDA's window 0): the 'TSI04A' mesh, twelve slots 'TSI04A.C%02d', five buttons, the filter combo box and
 // the slider; the sort and the filter in the options 'Inv_Sort_Cargo', 'Inv_Sort_Cargo_Reverse', 'Inv_Filter_Cargo'
-class PDACargoInterface : public UIInvClass  // NAME 5 thunk C: binary.md 5.11
+class PDACargoInterface : public InventoryInterface  // NAME 5 thunk C: binary.md 5.11
 {
 public:
 	enum { NUM_BUTTONS = 5 };							// NAME 3 agree qwen+sonnet: the set-up's loop over 0xB83820 (gadgets 13..17)
@@ -28,11 +28,11 @@ public:
 	virtual void Activate();							// +0x58 0x5D03E0 (FAIL_IFs '!InterfaceMesh' l.184, '!Get_Client()' l.185, '!sc' l.187)  // NAME 2 d24: override of the NAME 5 virtual
 	virtual void Deactivate();							// +0x5C 0x5D05E0 (the options saved, the combo's, the base's)	// NAME 5 thunk confirmed; was Unknown_5C: override of the slot the rows name (0x40182F, 0x403D5A, 0x40508D)
 	virtual void Unknown_60();							// +0x60 0x5D09B0 (every frame: the credits when changed, the combo's, the base's)
-	virtual bool Process_Input(int key);					// +0x68 0x5D0620 (the buttons 13..17, the filter 20 / 21)  // NAME 2 d24 [key 3 agree]: InterfaceClass's / override of the NAME 5 virtual
-	virtual void Unknown_7C(UIViewClass *view, bool arg);	// +0x7C 0x5D09E0 (the base's and the combo's onto a new view)  // NAME 1 [view, arg]: InterfaceClass's
+	virtual bool Process_Input(int key);					// +0x68 0x5D0620 (the buttons 13..17, the filter 20 / 21)  // NAME 2 d24 [key 3 agree]: InterfaceMemberClass's / override of the NAME 5 virtual
+	virtual void Unknown_7C(UIViewClass *view, bool arg);	// +0x7C 0x5D09E0 (the base's and the combo's onto a new view)  // NAME 1 [view, arg]: InterfaceMemberClass's
 	void Unknown_5D0A20(bool on);						// 0x5D0A20 (0x695DC0: the base's +0xB8 bit 0)  // NAME 1 [on]: neutral
 	void Update_Credits(bool all);						// 0x5D0A50 (the 'Credits' text; all: whatever changed)  // NAME 3 agree qwen+sonnet [all 3 agree]; was Unknown_5D0A50: as ui_attrb.cpp's 0x547C20
-	// (Get_Client: InterfaceClass's inline; the FAIL_IF '!Get_Client()')
+	// (Get_Client: InterfaceMemberClass's inline; the FAIL_IF '!Get_Client()')
 	void Unknown_5D0D20(bool reverse);					// 0x5D0D20 (the next sort, or the order reversed: 'Inv_Sort%d_Name', the INVENTORY_SORT packet)  // NAME 3 agree qwen+sonnet [reverse]: what it toggles
 
 	PDAInterface *PDA;								// +0xD0 (the constructor's)  // NAME 2: what it is

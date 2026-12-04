@@ -1,4 +1,4 @@
-// Earth & Beyond client (reconstruction): app\shared\timer_manager.cpp, TimerManager (client 0x4A0C40-0x4A0F9B). Notes at the end.
+// Earth & Beyond client (reconstruction): app\shared\timer_manager.cpp, TimerManagerClass (client 0x4A0C40-0x4A0F9B). Notes at the end.
 #include <windows.h>
 #include <mmsystem.h>
 #include "timer_manager.h"
@@ -19,7 +19,7 @@ static unsigned int Unknown_BE39F4;	// 0xBE39F4 (.bss, just before uvcontrl.cpp'
 
 
 // 0x4A0C40
-TimerManager::TimerManager() : Callbacks(NULL)
+TimerManagerClass::TimerManagerClass() : Callbacks(NULL)
 {
 	Callbacks = new CallbackManager;
 	G_ASSERT(Callbacks);
@@ -27,7 +27,7 @@ TimerManager::TimerManager() : Callbacks(NULL)
 
 
 // 0x4A0CE0
-TimerManager::~TimerManager()
+TimerManagerClass::~TimerManagerClass()
 {
 	G_ASSERT(Callbacks);
 	delete Callbacks;
@@ -35,7 +35,7 @@ TimerManager::~TimerManager()
 }
 
 // 0x4A0D30
-unsigned int TimerManager::Get_Time()
+unsigned int TimerManagerClass::Get_Time()
 {
 	return(timeGetTime());
 }
@@ -45,7 +45,7 @@ unsigned int TimerManager::Get_Time()
 
 
 // 0x4A0D50
-bool TimerManager::Add(unsigned int delay, TimerClientClass *t)
+bool TimerManagerClass::Add(unsigned int delay, TimerClientClass *t)  // NAME 2 builder [delay 2, t 2]
 {
 	FAIL_IF(!t) {
 		return(false);
@@ -60,7 +60,7 @@ bool TimerManager::Add(unsigned int delay, TimerClientClass *t)
 
 
 // 0x4A0DE0
-bool TimerManager::Remove(TimerClientClass *t)
+bool TimerManagerClass::Remove(TimerClientClass *t)  // NAME 2 builder [t 2]
 {
 	FAIL_IF(!t) {
 		return(false);
@@ -69,7 +69,7 @@ bool TimerManager::Remove(TimerClientClass *t)
 }
 
 // 0x4A0E20
-void TimerManager::Process()
+void TimerManagerClass::Process()
 {
 	while (Callbacks->Process(timeGetTime())) {
 	}
@@ -93,9 +93,9 @@ unsigned int Unknown_4A0F90()	// NAME 1: neutral (D10)
 **	0xBE39F8). The asserts sit on the client's lines 25 and 32 ('Callbacks'), 50 and 65 ('!t'). Every function is
 **	byte-exact (appfile.py match, 2026-11-13); Get_Time 0x4A0D30 (jmp [timeGetTime]), the counter and the vcall
 **	thunk are too short to search for and match at their markers only. Nothing in the client calls any of them
-**	(each has an incremental-link thunk, no thunk is referenced): TimerManager is linked but unused.
+**	(each has an incremental-link thunk, no thunk is referenced): TimerManagerClass is linked but unused.
 **
-**	Names: Callbacks is the assert text, t the FAIL_IFs' '!t'; TimerManager follows the file's name; the rest are
+**	Names: Callbacks is the assert text, t the FAIL_IFs' '!t'; TimerManagerClass follows the file's name; the rest are
 **	neutral (NAME tags in the header).
 **
 **	The forms the bytes asked for: the constructor clears Callbacks before the new (the initializer list); Execute

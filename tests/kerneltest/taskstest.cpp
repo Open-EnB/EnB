@@ -158,7 +158,7 @@ void ClientLegoImplClass::Shutdown_Bone_Maps(void) { fprintf(Out, "free assets\n
 
 static LoginTaskClass *Login;
 bool LoginTaskClass::Accept_Focus() { fprintf(Out, "login accepts focus\n"); return true; }
-TicketClass::TicketClass(int) {}
+CharacterTicketClass::CharacterTicketClass(int) {}
 CharacterInfoClass::CharacterInfoClass() {}
 CharacterInfoClass::~CharacterInfoClass() {}
 AvatarDescriptionClass::AvatarDescriptionClass() {}
@@ -188,10 +188,10 @@ void ShipCustomizationDesc::Set_Profession(int) {}
 bool LoginGalaxyClass::Write(LinearBuffer *) { return true; }
 bool LoginGalaxyClass::Read(LinearBuffer *) { return true; }
 int LoginGalaxyClass::Get_Encoded_Size() { return 0; }
-TicketClass::~TicketClass() {}
-bool TicketClass::Write(LinearBuffer *) { return true; }
-bool TicketClass::Read(LinearBuffer *) { return true; }
-int TicketClass::Get_Encoded_Size() { return 0; }
+CharacterTicketClass::~CharacterTicketClass() {}
+bool CharacterTicketClass::Write(LinearBuffer *) { return true; }
+bool CharacterTicketClass::Read(LinearBuffer *) { return true; }
+int CharacterTicketClass::Get_Encoded_Size() { return 0; }
 LoginTaskClass::LoginTaskClass(int mode) : Ticket(0)
 {
 	Login = this;

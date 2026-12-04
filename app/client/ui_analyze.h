@@ -23,7 +23,7 @@ enum
 
 // ui_analyze.cpp's analysis window (0x11C bytes, tables 0xAEF120 / 0xAEF114 / 0xAEF108; constructor 0x5435D0, made by
 // sbaseview.cpp's 0x69F8F0 case 6; laid out from the constructor; as far as this file's rebuilt functions use it)
-class UIAnalyzeClass : public Unknown5BB320Class	// NAME 3 agree qwen+sonnet: (2 d24) / class-from-file (D24) for app\client\ui_analyze.cpp
+class UIAnalyzeClass : public MeshInterfaceClass	// NAME 3 agree qwen+sonnet: (2 d24) / class-from-file (D24) for app\client\ui_analyze.cpp
 {
 public:
 	UIAnalyzeClass(StarbaseViewClass *view, const LayerClass &layer);	// 0x5435D0 (0x11C bytes: sbaseview.cpp's 0x69F8F0 case 6)  // NAME 3 agree qwen+sonnet [view 1 neutral, layer 1 neutral]: as ui_manu.cpp's
@@ -32,8 +32,8 @@ public:
 	virtual void Activate();							// 0x544090  // NAME 2 d24: override of the NAME 5 virtual
 	virtual void Deactivate();							// 0x544270	// NAME 5 thunk confirmed; was Unknown_5C: override of the slot the rows name (0x40182F, 0x403D5A, 0x40508D)
 	virtual void Unknown_60();							// 0x5443F0 (the result shown when the attempt ends)
-	virtual bool Process_Input(int key);					// 0x544BB0  // NAME 2 d24 [key 3 agree]: InterfaceClass's / override of the NAME 5 virtual
-	virtual void Unknown_7C(UIViewClass *view, bool arg);	// 0x544020 (InterfaceClass's, then the three sub-windows')  // NAME 1 [view, arg]: InterfaceClass's
+	virtual bool Process_Input(int key);					// 0x544BB0  // NAME 2 d24 [key 3 agree]: InterfaceMemberClass's / override of the NAME 5 virtual
+	virtual void Unknown_7C(UIViewClass *view, bool arg);	// 0x544020 (InterfaceMemberClass's, then the three sub-windows')  // NAME 1 neutral [view 1, arg 1]: InterfaceMemberClass's
 	void Unknown_544D80();								// 0x544D80: the cost and probability texts
 	void Update_Changed_Texts();								// 0x545190: the cost and probability texts as they change, the 'Validity' message	// NAME 3 agree qwen+sonnet; was Unknown_545190
 	void Unknown_545610();								// 0x545610 ('Validity', 'Mode')

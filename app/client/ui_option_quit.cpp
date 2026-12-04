@@ -30,7 +30,7 @@ static const char *Unknown_B83608[5] = { NULL, "cancel_opt02a", "Quit_opt02a", "
 
 
 // 0x5CE700
-UIOptionQuitClass::UIOptionQuitClass(SpaceClientClass *client, bool mode) :
+OptionQuitInterface::OptionQuitInterface(SpaceClientClass *client, bool mode) :
 	ChatPanelUIBase(client),
 	Mode(mode)
 {
@@ -38,15 +38,15 @@ UIOptionQuitClass::UIOptionQuitClass(SpaceClientClass *client, bool mode) :
 }
 
 // 0x5CE7A0
-UIOptionQuitClass::~UIOptionQuitClass()
+OptionQuitInterface::~OptionQuitInterface()
 {
 	if (Active) {
-		InterfaceClass::Deactivate();
+		InterfaceMemberClass::Deactivate();
 	}
 }
 
 // 0x5CE830
-void UIOptionQuitClass::Unknown_54()
+void OptionQuitInterface::Unknown_54()
 {
 	if (Load_Interface_Mesh("opt02a", "fa_opt02a.ini")) {
 		for (int i = 0; i < 5; i++) {
@@ -62,7 +62,7 @@ void UIOptionQuitClass::Unknown_54()
 }
 
 // 0x5CE9C0
-void UIOptionQuitClass::Activate()
+void OptionQuitInterface::Activate()
 {
 	if (!Active) {
 		InterfaceSortScopeClass sort_scope(this);	// NAME 3 agree qwen+sonnet; was sort: neutral (D10)
@@ -72,15 +72,15 @@ void UIOptionQuitClass::Activate()
 }
 
 // 0x5CEAE0
-void UIOptionQuitClass::Deactivate()
+void OptionQuitInterface::Deactivate()
 {
 	if (Active) {
-		InterfaceClass::Deactivate();
+		InterfaceMemberClass::Deactivate();
 	}
 }
 
 // 0x5CEB00
-bool UIOptionQuitClass::Process_Input(int key)
+bool OptionQuitInterface::Process_Input(int key)
 {
 	SpaceClientClass *space_client = Client->As_Space_Client();	// NAME 3 agree qwen+sonnet; was sclient: neutral (D10)
 	ChatPanelInterface *chat_panel = space_client->ChatPanel.Peek();	// NAME 3 agree qwen+sonnet; was chat: neutral (D10)
@@ -123,16 +123,16 @@ bool UIOptionQuitClass::Process_Input(int key)
 }
 
 // 0x5CEC30
-void UIOptionQuitClass::Unknown_7C(UIViewClass *view, bool arg)
+void OptionQuitInterface::Unknown_7C(UIViewClass *view, bool arg)  // NAME 1 neutral
 {
 	if (View != view) {
-		InterfaceClass::Unknown_7C(view, arg);
+		InterfaceMemberClass::Unknown_7C(view, arg);
 		Update_Note_Visibility();
 	}
 }
 
 // 0x5CEC70
-void UIOptionQuitClass::Unknown_5CEC70(bool on)
+void OptionQuitInterface::Unknown_5CEC70(bool on)  // NAME 1 neutral
 {
 	for (int i = 0; i < 5; i++) {
 		if (Buttons[i]) {
@@ -142,7 +142,7 @@ void UIOptionQuitClass::Unknown_5CEC70(bool on)
 }
 
 // 0x5CECB0
-void UIOptionQuitClass::Update_Note_Visibility()
+void OptionQuitInterface::Update_Note_Visibility()
 {
 	RefCountPtr<FontSys> note = TheFontManager->Unknown_6D2700("Note_opt02a", InterfaceMesh);	// NAME 1: neutral (D10)
 	SpaceClientClass *space_client = Client->As_Space_Client();	// NAME 3 agree qwen+sonnet; was sclient: neutral (D10)

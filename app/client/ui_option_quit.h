@@ -7,16 +7,16 @@
 #include "ui_chat_panel_base.h"
 
 // The quit page (0xB8 bytes, tables 0xAF4814 / 0xAF4808 / 0xAF47FC): the chat panel's request 2
-class UIOptionQuitClass : public ChatPanelUIBase	// NAME 3 agree qwen+sonnet: neutral, after its tooltips' section 'UI_OPTION_QUIT'
+class OptionQuitInterface : public ChatPanelUIBase  // NAME 5 thunk confirmed; was UIOptionQuitClass: 8 of 9 slots land, chance 7.7e-19 (FS 2026-12-04)
 {
 public:
-	UIOptionQuitClass(SpaceClientClass *client, bool mode);		// 0x5CE700 (deleting 0x5CE770)  // NAME 3 agree qwen+sonnet [client 1 neutral, mode 1 neutral]: what it does with them
-	virtual ~UIOptionQuitClass();						// 0x5CE7A0
-	virtual void Unknown_54();							// +0x54 0x5CE830 ('opt02a': the five buttons, the texts; Escape_Text, Q, C, L)
+	OptionQuitInterface(SpaceClientClass *client, bool mode);		// 0x5CE700 (deleting 0x5CE770)  // NAME 3 agree qwen+sonnet [client 1 neutral, mode 1 neutral]: what it does with them
+	virtual ~OptionQuitInterface();						// 0x5CE7A0  // NAME 5 thunk confirmed
+	virtual void Unknown_54();							// +0x54 0x5CE830 ('opt02a': the five buttons, the texts; Escape_Text, Q, C, L)  // NAME 1 neutral
 	virtual void Activate();							// +0x58 0x5CE9C0 (the base's, then 0x5CECB0, when not Active)  // NAME 2 d24: override of the NAME 5 virtual
-	virtual void Deactivate();							// +0x5C 0x5CEAE0 (InterfaceClass's when Active)	// NAME 5 thunk confirmed; was Unknown_5C: override of the slot the rows name (0x40182F, 0x403D5A, 0x40508D)
-	virtual bool Process_Input(int key);					// +0x68 0x5CEB00 (1 exit; 2 cancel: the chat panel's page 1 unless Mode; 3-5 the options saved and SpaceClientClass's 0x74BB50: desktop, character select, login)  // NAME 2 d24 [key 3 agree]: InterfaceClass's / override of the NAME 5 virtual
-	virtual void Unknown_7C(UIViewClass *view, bool arg);	// +0x7C 0x5CEC30 (InterfaceClass's and 0x5CECB0 when the view changes)  // NAME 1 [view, arg]: InterfaceClass's
+	virtual void Deactivate();							// +0x5C 0x5CEAE0 (InterfaceMemberClass's when Active)	// NAME 5 thunk confirmed; was Unknown_5C: override of the slot the rows name (0x40182F, 0x403D5A, 0x40508D)
+	virtual bool Process_Input(int key);					// +0x68 0x5CEB00 (1 exit; 2 cancel: the chat panel's page 1 unless Mode; 3-5 the options saved and SpaceClientClass's 0x74BB50: desktop, character select, login)  // NAME 2 d24 [key 3 agree]: InterfaceMemberClass's / override of the NAME 5 virtual
+	virtual void Unknown_7C(UIViewClass *view, bool arg);	// +0x7C 0x5CEC30 (InterfaceMemberClass's and 0x5CECB0 when the view changes)  // NAME 1 neutral [view 1, arg 1]: InterfaceMemberClass's
 	void Unknown_5CEC70(bool on);						// 0x5CEC70 (every button's slot +0x40; nothing calls it)  // NAME 1 [on]: GadgetClass's
 	void Update_Note_Visibility();								// 0x5CECB0 (the text 'Note_opt02a' hidden by SpaceClientClass's 0x744B60; inlined into 0x5CE9C0)	// NAME 3 agree qwen+sonnet; was Unknown_5CECB0
 

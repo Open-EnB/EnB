@@ -110,7 +110,7 @@ void GMInventoryWindowClass::Deactivate()
 	if (Active) {
 		Unknown_6B0940(false);
 		Unknown_6B1000();
-		InterfaceClass::Deactivate();
+		InterfaceMemberClass::Deactivate();
 	}
 }
 
@@ -157,7 +157,7 @@ bool GMInventoryWindowClass::Process_Input(int key)
 void GMInventoryWindowClass::Unknown_7C(UIViewClass *view, bool arg)
 {
 	if (View != view) {
-		InterfaceClass::Unknown_7C(view, arg);
+		InterfaceMemberClass::Unknown_7C(view, arg);
 	}
 }
 

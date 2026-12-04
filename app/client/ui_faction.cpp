@@ -18,7 +18,7 @@
 #include "..\shared\g_assert.h"
 #include "cfaction_database.h"
 #include "ui_faction.h"
-// (the FAIL_IFs' InterfaceMesh is the interface base's +0x84, Unknown5BB320Class::InterfaceMesh: sclient.h)
+// (the FAIL_IFs' InterfaceMesh is the interface base's +0x84, MeshInterfaceClass::InterfaceMesh: sclient.h)
 
 #include "..\shared\auth_product.h"
 
@@ -39,7 +39,7 @@
 
 
 
-#include "gd_gauge.h"	// GaugeGadgetClass (the love / hate bars)
+#include "gd_gauge.h"	// GaugeGadget (the love / hate bars)
 // The faction buttons (0x7C bytes, tables 0xAF1820; 0x58D400 makes six): the faction's name and two gauges
 class Unknown58E210Class : public ButtonGadgetClass  // NAME 1: neutral (D10)
 {
@@ -50,12 +50,12 @@ public:
 	void Set_Faction(const std::string &faction, float reaction);	// 0x58E740 (the faction's name, the reaction / 10000 on the two gauges)  // NAME 3 agree qwen+sonnet [faction 1 neutral, reaction 1 neutral]; was Unknown_58E740: neutral
 
 	std::string FactionName;								// +0x64 (the faction: what 0x58EFC0 takes)	// NAME 3 agree qwen+sonnet; was Unknown64
-	GaugeGadgetClass *LoveBar;						// +0x74 ('LOVE_BAR%02d')	// NAME 3 agree qwen+sonnet; was Unknown74
-	GaugeGadgetClass *HateBar;						// +0x78 ('HATE_BAR%02d')	// NAME 3 agree qwen+sonnet; was Unknown78
+	GaugeGadget *LoveBar;						// +0x74 ('LOVE_BAR%02d')	// NAME 3 agree qwen+sonnet; was Unknown74
+	GaugeGadget *HateBar;						// +0x78 ('HATE_BAR%02d')	// NAME 3 agree qwen+sonnet; was Unknown78
 };
 // 0x58D080
 FactionInterface::FactionInterface(SpaceClientClass *client) :
-	Unknown5BB320Class(new UIMeshClass("tsi30a", 2), client),
+	MeshInterfaceClass(new UIMeshClass("tsi30a", 2), client),
 	Slider(NULL),
 	UnknownC0(0),
 	SelectedFaction(-1)
@@ -83,7 +83,7 @@ FactionInterface::~FactionInterface()
 void FactionInterface::Unknown_7C(UIViewClass *view, bool arg)
 {
 	FactionPanel->Unknown_7C(view, false);
-	Unknown5BB320Class::Unknown_7C(view, arg);
+	MeshInterfaceClass::Unknown_7C(view, arg);
 }
 
 
@@ -162,7 +162,7 @@ void FactionInterface::Activate()
 	if (!Active) {
 		InterfaceSortScopeClass sort(this);
 		Unknown_58DC20(true);
-		Unknown5BB320Class::Activate();
+		MeshInterfaceClass::Activate();
 	}
 }
 
@@ -171,7 +171,7 @@ void FactionInterface::Deactivate()
 {
 	if (Active) {
 		FactionPanel->Deactivate();
-		Unknown5BB320Class::Deactivate();
+		MeshInterfaceClass::Deactivate();
 	}
 }
 
@@ -185,7 +185,7 @@ void FactionInterface::Unknown_60()
 	FAIL_IF(!ad_player) return;
 
 	Unknown_58DC20(false);
-	Unknown5BB320Class::Unknown_60();
+	MeshInterfaceClass::Unknown_60();
 }
 
 // 0x58DB30
@@ -344,10 +344,10 @@ Unknown58E210Class::Unknown58E210Class(UIMeshClass *uimesh, int index) :
 	Set_Render_Obj(sobj.Peek());
 
 	sprintf(name, "LOVE_BAR%02d", index);
-	LoveBar = new GaugeGadgetClass(robj.Peek(), name);
+	LoveBar = new GaugeGadget(robj.Peek(), name);
 	LoveBar->Force_Value(0);
 	sprintf(name, "HATE_BAR%02d", index);
-	HateBar = new GaugeGadgetClass(robj.Peek(), name);
+	HateBar = new GaugeGadget(robj.Peek(), name);
 	HateBar->Force_Value(0);
 
 	sprintf(name, "NAME%02d_TSI30A", index);

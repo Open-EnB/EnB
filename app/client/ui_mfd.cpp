@@ -44,7 +44,7 @@ static const char *UIMFDButtonNames[] = {	// NAME 2: what it holds
 };
 
 MFDInterface::MFDInterface(UIViewClass *view, RenderObjClass *robj, const LayerClass &layer, int flag) :
-	InterfaceClass(view, layer.Scene),
+	InterfaceMemberClass(view, layer.Scene),
 	Unknown9C(flag),
 	RObj(NULL),
 	Layer(layer),
@@ -255,14 +255,14 @@ MFDInterface::~MFDInterface()
 void MFDInterface::Activate()
 {
 	InterfaceSortScopeClass sort(this);
-	InterfaceClass::Activate();
+	InterfaceMemberClass::Activate();
 	CurrentItemIndex = 0;
 	Unknown_5BCB30();
 }
 
 void MFDInterface::Deactivate()
 {
-	InterfaceClass::Deactivate();
+	InterfaceMemberClass::Deactivate();
 	Items[CurrentItemIndex]->Unknown_0C();
 	CurrentItemIndex = 0;
 }

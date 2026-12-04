@@ -36,7 +36,7 @@
 
 // The SignalMap (0x4F9740 / 0x4F98D0), as far as the interfaces connect to it
 // (the signal map: unknown_signalbase.h's SignalMap, its Add / Remove)
-SignalMap &InterfaceClass::Get_Signal_Map()	// 0x540A20: the interfaces' own signal map, the function-local static 0xBE5AF0 (ui_chat_panel.cpp, ui_chat_window.cpp, ui_option_font.cpp)
+SignalMap &InterfaceMemberClass::Get_Signal_Map()	// 0x540A20: the interfaces' own signal map, the function-local static 0xBE5AF0 (ui_chat_panel.cpp, ui_chat_window.cpp, ui_option_font.cpp)
 {
 	static SignalMap _map;
 	return(_map);
@@ -64,7 +64,7 @@ SignalMap &InterfaceClass::Get_Signal_Map()	// 0x540A20: the interfaces' own sig
 
 
 
-InterfaceClass::InterfaceClass(UIViewClass *view, SceneClass *scene) :
+InterfaceMemberClass::InterfaceMemberClass(UIViewClass *view, SceneClass *scene) :
 	Client(NULL),
 	Scene(scene),
 	View(view),
@@ -91,14 +91,14 @@ InterfaceClass::InterfaceClass(UIViewClass *view, SceneClass *scene) :
 	} else {
 		Client = NULL;
 	}
-	GadgetClass::Get_Signal_Map().Add((void *)this, this, &InterfaceClass::On_Gadget_Group_To_Front);
+	GadgetClass::Get_Signal_Map().Add((void *)this, this, &InterfaceMemberClass::On_Gadget_Group_To_Front);
 }
 
-void InterfaceClass::Unknown_60()
+void InterfaceMemberClass::Unknown_60()
 {
 }
 
-InterfaceClass::InterfaceClass(ClientClass *client) :
+InterfaceMemberClass::InterfaceMemberClass(ClientClass *client) :
 	Client(client),
 	Scene(0),
 	View(NULL),
@@ -109,7 +109,7 @@ InterfaceClass::InterfaceClass(ClientClass *client) :
 	PartialDeactivatedGadget(NULL)
 {
 	Unknown70 = new InterfaceKeyHandlerClass(this);
-	GadgetClass::Get_Signal_Map().Add((void *)this, this, &InterfaceClass::On_Gadget_Group_To_Front);
+	GadgetClass::Get_Signal_Map().Add((void *)this, this, &InterfaceMemberClass::On_Gadget_Group_To_Front);
 }
 
 
@@ -136,7 +136,7 @@ InterfaceClass::InterfaceClass(ClientClass *client) :
 
 
 
-InterfaceClass::~InterfaceClass()
+InterfaceMemberClass::~InterfaceMemberClass()
 {
 	G_ASSERT(!View);
 	if (Active) {
@@ -147,7 +147,7 @@ InterfaceClass::~InterfaceClass()
 		Scene->Release_Ref();
 		Scene = 0;
 	}
-	GadgetClass::Get_Signal_Map().Remove((void *)this, this, &InterfaceClass::On_Gadget_Group_To_Front, GadgetGroupToFrontEvent(NULL));
+	GadgetClass::Get_Signal_Map().Remove((void *)this, this, &InterfaceMemberClass::On_Gadget_Group_To_Front, GadgetGroupToFrontEvent(NULL));
 }
 
 
@@ -172,7 +172,7 @@ InterfaceClass::~InterfaceClass()
 
 
 
-void InterfaceClass::Activate()
+void InterfaceMemberClass::Activate()
 {
 	G_ASSERT(!PartialDeactivatedGadget);
 	if (!Active && View && Scene) {
@@ -197,7 +197,7 @@ void InterfaceClass::Activate()
 		ControlKeysManager *manager = ControlKeysManager::Get((SpaceClientClass *)(Client ? Client->As_Space_Client() : 0));	// NAME 2 builder: holds ControlKeysManager::Get((SpaceClientClass *)(Client ? Client->As_Space_Client() : 0))
 		Add_Keys(manager);
 		if (manager) {
-			ControlKeysManager::Get_Signal_Map().Add(manager, this, &InterfaceClass::On_Keys_Saved);
+			ControlKeysManager::Get_Signal_Map().Add(manager, this, &InterfaceMemberClass::On_Keys_Saved);
 		}
 		KeyList.Activate(View->Get_Unknown04(), Unknown70, this);
 		Active = true;
@@ -221,14 +221,14 @@ void InterfaceClass::Activate()
 
 
 
-void InterfaceClass::Deactivate()
+void InterfaceMemberClass::Deactivate()
 {
 	G_ASSERT(!PartialDeactivatedGadget);
 	if (Active) {
 		ControlKeysManager *manager = ControlKeysManager::Get((SpaceClientClass *)(Client ? Client->As_Space_Client() : 0));	// NAME 2 builder: holds ControlKeysManager::Get((SpaceClientClass *)(Client ? Client->As_Space_Client() : 0))
 		KeyList.Deactivate(View->Get_Unknown04(), this);
 		if (manager) {
-			ControlKeysManager::Get_Signal_Map().Remove(manager, this, &InterfaceClass::On_Keys_Saved, KeysSavedEvent());
+			ControlKeysManager::Get_Signal_Map().Remove(manager, this, &InterfaceMemberClass::On_Keys_Saved, KeysSavedEvent());
 		}
 		Remove_Control_Keys(manager);
 		Unknown64.Unknown_6872A0(View->Get_Unknown04(), Unknown78);
@@ -264,7 +264,7 @@ void InterfaceClass::Deactivate()
 
 
 // (arg is a bool: the client tests it as a byte; intrface.h and its eight overriders say so, P-UI-3)
-void InterfaceClass::Unknown_7C(UIViewClass *view, bool arg)
+void InterfaceMemberClass::Unknown_7C(UIViewClass *view, bool arg)  // NAME 1 neutral
 {
 	if (view == View) {
 		if (View && arg) {
@@ -275,7 +275,7 @@ void InterfaceClass::Unknown_7C(UIViewClass *view, bool arg)
 	if (Active) {
 		Deactivate();
 	}
-	RefCountPtr<InterfaceClass> keep = Create_Peek(this);
+	RefCountPtr<InterfaceMemberClass> keep = Create_Peek(this);  // NAME 2 builder
 	if (View) {
 		InterfaceSceneClass *scene = (InterfaceSceneClass *)View->Unknown_50();	// NAME 3 agree qwen+sonnet
 		InterfaceStaticSortListClass *ssl = scene ? scene->SSL : NULL;
@@ -315,7 +315,7 @@ void InterfaceClass::Unknown_7C(UIViewClass *view, bool arg)
 
 
 
-void InterfaceClass::Partial_Deactivate()
+void InterfaceMemberClass::Partial_Deactivate()
 {
 	FAIL_IF(PartialDeactivatedGadget) return;
 	FAIL_IF(!Active) return;
@@ -327,7 +327,7 @@ void InterfaceClass::Partial_Deactivate()
 
 
 // 0x541690
-void InterfaceClass::Unknown_84()
+void InterfaceMemberClass::Unknown_84()
 {
 	FAIL_IF(!PartialDeactivatedGadget) return;
 	FAIL_IF(!Active) return;
@@ -341,7 +341,7 @@ void InterfaceClass::Unknown_84()
 	PartialDeactivatedGadget = NULL;
 }
 
-void InterfaceClass::Set_Parent(InterfaceClass *parent)
+void InterfaceMemberClass::Set_Parent(InterfaceMemberClass *parent)
 {
 	if (parent) {
 		Unknown78 = parent->Unknown78;
@@ -350,7 +350,7 @@ void InterfaceClass::Set_Parent(InterfaceClass *parent)
 	Unknown78 = this;
 }
 
-InterfaceStaticSortListClass *InterfaceClass::Get_Static_Sort_List()
+InterfaceStaticSortListClass *InterfaceMemberClass::Get_Static_Sort_List()
 {
 	if (!View) {
 		return(NULL);
@@ -396,7 +396,7 @@ InterfaceStaticSortListClass *InterfaceClass::Get_Static_Sort_List()
 
 
 
-void InterfaceClass::On_Keys_Saved(KeysSavedEvent *event, ControlKeysManager *key_manager)
+void InterfaceMemberClass::On_Keys_Saved(KeysSavedEvent *event, ControlKeysManager *key_manager)
 {
 	FAIL_IF(!key_manager) return;
 	KeyList.Deactivate(View->Get_Unknown04(), this);
@@ -416,7 +416,7 @@ void InterfaceClass::On_Keys_Saved(KeysSavedEvent *event, ControlKeysManager *ke
 
 
 
-void InterfaceClass::On_Gadget_Group_To_Front(GadgetGroupToFrontEvent *event, void *sender)
+void InterfaceMemberClass::On_Gadget_Group_To_Front(GadgetGroupToFrontEvent *event, void *sender)
 {
 	if (sender != this) {
 		return;
@@ -440,7 +440,7 @@ void InterfaceClass::On_Gadget_Group_To_Front(GadgetGroupToFrontEvent *event, vo
 
 
 
-void InterfaceClass::Bring_To_Front()
+void InterfaceMemberClass::Bring_To_Front()
 {
 	InterfaceSceneClass *scene = View ? (InterfaceSceneClass *)View->Unknown_50() : NULL;	// NAME 3 agree qwen+sonnet
 	InterfaceStaticSortListClass *ssl = scene ? scene->SSL : NULL;
@@ -450,13 +450,13 @@ void InterfaceClass::Bring_To_Front()
 
 
 // 0x541980
-InterfaceSortScopeClass::InterfaceSortScopeClass(InterfaceClass *ui) :
+InterfaceSortScopeClass::InterfaceSortScopeClass(InterfaceMemberClass *ui) :  // NAME 2 builder
 	LocalInterfaceSort(ui)
 {
 }
 
 // 0x5419B0
-InterfaceSortScopeClass::InterfaceSortScopeClass(const RefCountPtr<InterfaceClass> &ui) :
+InterfaceSortScopeClass::InterfaceSortScopeClass(const RefCountPtr<InterfaceMemberClass> &ui) :  // NAME 2 builder
 	LocalInterfaceSort(ui.Peek())
 {
 }
@@ -480,6 +480,6 @@ InterfaceSortScopeClass::InterfaceSortScopeClass(const RefCountPtr<InterfaceClas
 **
 **	The class: the callbacks' RTTI names it InterfaceMemberClass (SignalBaseClass::MemberCallback<void,
 **	InterfaceMemberClass, ..., GadgetGroupToFrontEvent> and <ControlKeysManager, InterfaceMemberClass, ...,
-**	KeysSavedEvent>, both over `this`): kept as InterfaceClass here (intrface.h's, used by every window) until the
+**	KeysSavedEvent>, both over `this`): kept as InterfaceMemberClass here (intrface.h's, used by every window) until the
 **	rename is decided.
 */

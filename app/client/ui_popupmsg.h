@@ -26,7 +26,7 @@ class GadgetClass;
 
 
 // The end screen (0xD4 bytes, tables 0xAF5B70 / 0xAF5B64 / 0xAF5B58; charview.cpp's 0x679160 makes it for mode 0)
-class Unknown5DB670InterfaceClass : public InterfaceClass	// NAME 1: neutral (D10): charview.cpp's
+class Unknown5DB670InterfaceClass : public InterfaceMemberClass	// NAME 1: neutral (D10): charview.cpp's
 {
 public:
 	Unknown5DB670InterfaceClass(UIViewClass *view, LayerClass *layer);	// 0x5DB670  // NAME 1 [view, layer]: as LoginInterface's

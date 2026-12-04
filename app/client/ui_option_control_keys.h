@@ -18,16 +18,16 @@ struct KeyMappingStruct;		// control_keys_manager.h's
 // The controls page (0x1B0 bytes, tables 0xAF43EC / 0xAF43E0 / 0xAF43D4): the chat panel's request 8 (the options'
 // 'Control' button). Eleven rows of key definitions under a slider, each with its name, its hard-coded key or its two
 // mapped keys (buttons: a click lets the key-press gadget take the next key); six buttons pick the set shown.
-class UIOptionControlKeysClass : public ChatPanelUIBase	// NAME 3 agree qwen+sonnet: neutral, after its file and tooltips' section 'UI_OPTION_CONTROL_KEYS'
+class OptionControlKeysInterface : public ChatPanelUIBase  // NAME 5 thunk confirmed; was UIOptionControlKeysClass: 8 of 14 slots land, chance 5.2e-17 (FS 2026-12-04)
 {
 public:
-	UIOptionControlKeysClass(SpaceClientClass *client, bool mode);	// 0x5CA010 (deleting 0x5CA180)  // NAME 3 agree qwen+sonnet [client 1 neutral, mode 1 neutral]: what it does with them
-	virtual ~UIOptionControlKeysClass();				// 0x5CA1B0
-	virtual void Unknown_54();							// +0x54 0x5CA330 ('tsi31a': the buttons, the rows, the slider, the key-press gadget, Escape_Text)
+	OptionControlKeysInterface(SpaceClientClass *client, bool mode);	// 0x5CA010 (deleting 0x5CA180)  // NAME 3 agree qwen+sonnet [client 1 neutral, mode 1 neutral]: what it does with them
+	virtual ~OptionControlKeysInterface();				// 0x5CA1B0  // NAME 5 thunk confirmed
+	virtual void Unknown_54();							// +0x54 0x5CA330 ('tsi31a': the buttons, the rows, the slider, the key-press gadget, Escape_Text)  // NAME 1 neutral
 	virtual void Activate();							// +0x58 0x5CA910 (FAIL_IF '!key_manager'; the base's when not Active)  // NAME 2 d24: override of the NAME 5 virtual
-	virtual void Deactivate();							// +0x5C 0x5CA980 (the dialog box closed; InterfaceClass's when Active)	// NAME 5 thunk confirmed; was Unknown_5C: override of the slot the rows name (0x40182F, 0x403D5A, 0x40508D)
-	virtual void Unknown_60();							// +0x60 0x5CB000 (the key taken, checked and set; the dialog box's answer)
-	virtual bool Process_Input(int key);					// +0x68 0x5CA9F0 (1 exit, 2 cancel, 3 ok; 4 / 5 the default sets; 6-11 the sets; 13 the slider; 15-36 the keys)  // NAME 2 d24 [key 3 agree]: InterfaceClass's / override of the NAME 5 virtual
+	virtual void Deactivate();							// +0x5C 0x5CA980 (the dialog box closed; InterfaceMemberClass's when Active)	// NAME 5 thunk confirmed; was Unknown_5C: override of the slot the rows name (0x40182F, 0x403D5A, 0x40508D)
+	virtual void Unknown_60();							// +0x60 0x5CB000 (the key taken, checked and set; the dialog box's answer)  // NAME 1 neutral
+	virtual bool Process_Input(int key);					// +0x68 0x5CA9F0 (1 exit, 2 cancel, 3 ok; 4 / 5 the default sets; 6-11 the sets; 13 the slider; 15-36 the keys)  // NAME 2 d24 [key 3 agree]: InterfaceMemberClass's / override of the NAME 5 virtual
 
 	void Set_Context(int context);						// 0x5CB8F0 (FAIL_IF '!key_manager': the mappings of one set, the slider reset)  // NAME 3 agree qwen+sonnet [context, Set_Context 1 neutral]: ControlKeyDefStruct's
 	void Refresh();										// 0x5CB9D0 (the rows from the slider's position: FAIL_IF '!KeyName[lp]' ...)  // NAME 3 agree qwen+sonnet: neutral
@@ -49,7 +49,7 @@ public:
 	bool EditPrimary;									// +0x174 (true: its first key; false: its second)  // NAME 2: what it holds
 	RefCountPtr<ViewUnknown34Class> DialogBoxUI;		// +0x178  // NAME 2 builder: the FAIL_IF '!DialogBoxUI'
 	const char *DialogBoxID;							// +0x17C  // NAME 2 builder: the FAIL_IF '!DialogBoxID'
-	bool Mode;											// +0x180 (the constructor's; false: ok and cancel go back to the chat panel's page 1)  // NAME 3 agree qwen+sonnet: as UIOptionCheckClass's
+	bool Mode;											// +0x180 (the constructor's; false: ok and cancel go back to the chat panel's page 1)  // NAME 3 agree qwen+sonnet: as OptionCheckInterface's
 	GadgetClass *Buttons[CONTROL_KEYS_ROWS];			// +0x184 'exit', 'BUTTON03', 'BUTTON00'-'BUTTON02', 'TOP_BUTTON00'-'05' (ids 1-11)  // NAME 2: what they are
 };
 

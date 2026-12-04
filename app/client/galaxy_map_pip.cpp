@@ -83,11 +83,11 @@ GalaxyMapPIPClass::~GalaxyMapPIPClass()
 // @0x53F6F0
 GadgetClass *GalaxyMapPIPClass::Unknown_18()
 {
-	return(new GadgetGalaxyMapClass(this));
+	return(new GalaxyMapGadgetClass(this));
 }
 
 // @0x53F770
-bool GalaxyMapPIPClass::Unknown_04(const RefCountPtr<InterfaceClass> &iface_ptr, const RefCountPtr<RenderObjClass> &vp, int arg)
+bool GalaxyMapPIPClass::Unknown_04(const RefCountPtr<InterfaceMemberClass> &iface_ptr, const RefCountPtr<RenderObjClass> &vp, int arg)
 {
 	if (!MapPIPClass::Unknown_04(iface_ptr, vp, arg)) {
 		return(false);

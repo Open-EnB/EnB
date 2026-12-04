@@ -5,7 +5,7 @@
 **	0x669680 names it, line 69; gd_gauge.cpp's asserts are '!obj_name[size]' l.65 / l.157 and '!Current.Gauge' l.101)
 **
 **	The gauge gadgets: a bar of a screen's model whose texture is scrolled to a value of 0..1.
-**	GaugeGadgetClass (table 0xAFA1AC, 43 slots, 0x6C bytes, constructor 0x669570): the model gadget without a scene
+**	GaugeGadget (table 0xAFA1AC, 43 slots, 0x6C bytes, constructor 0x669570): the model gadget without a scene
 **	(gd_uimesh.h) over the mesh's sub-object named by sprintf(format, 0), with slots +0xA4 / +0xA8 that set the
 **	value. TrailGaugeGadgetClass (table 0xAFA280, 0x88 bytes, constructor 0x669A30) adds the sub-object
 **	sprintf(format, 1): a second bar that runs after the first one's value (an AccelClass).
@@ -74,11 +74,11 @@ struct GaugeBarStruct  // NAME 1: neutral (D10): what it holds
 };
 
 // A gauge (0x6C bytes, table 0xAFA1AC): ui_faction.cpp's love / hate bars, skill_render.cpp's 'REACTOR_BAR1'
-class GaugeGadgetClass : public UIMeshGadgetClass	// NAME 2 d24: class-from-file (D24) for app\Client\gd_gauge.cpp
+class GaugeGadget : public UIMeshGadgetClass  // NAME 5 thunk confirmed; was GaugeGadgetClass: 3 of 6 slots land, chance 6e-07 (FS 2026-12-04)
 {
 public:
-	GaugeGadgetClass(RenderObjClass *mesh, const char *format);	// 0x669570 (the sub-object sprintf(format, 0), or the mesh itself without a format)  // NAME 1 [mesh, format]: what it does with them
-	virtual ~GaugeGadgetClass();						// +0x00 0x6696E0 (deleting 0x6696B0)
+	GaugeGadget(RenderObjClass *mesh, const char *format);	// 0x669570 (the sub-object sprintf(format, 0), or the mesh itself without a format)  // NAME 5 thunk confirmed [mesh 2, format 2]
+	virtual ~GaugeGadget();						// +0x00 0x6696E0 (deleting 0x6696B0)  // NAME 5 thunk confirmed
 	virtual RenderObjClass *Unknown_24(Vector3 *position, float *frame, bool indicator);	// +0x24 0x669760 (the base's, only with the indicator)  // NAME 1 [position, frame, indicator]: the base's
 	virtual void Set_Render_Obj(RenderObjClass *robj);	// +0x94 0x669790 (G_ASSERT '!Current.Gauge' l.101: the bar's UV controller made, the value 0)  // NAME 3 agree qwen+sonnet [robj]: the base's
 	virtual bool Set_Value(float value);				// +0xA4 0x6698C0 (clamped to 0..1; false without a bar or when it is the value already)  // NAME 2: what it does; NAME 1 [value]: what it stores
@@ -90,7 +90,7 @@ public:
 };
 
 // A gauge with a second bar that follows the value (0x88 bytes, table 0xAFA280): ui_power.cpp's three
-class TrailGaugeGadgetClass : public GaugeGadgetClass	// NAME 3 agree qwen+sonnet: neutral (D10): what the second bar does
+class TrailGaugeGadgetClass : public GaugeGadget	// NAME 3 agree qwen+sonnet: neutral (D10): what the second bar does
 {
 public:
 	TrailGaugeGadgetClass(RenderObjClass *mesh, const char *format);	// 0x669A30 (G_ASSERT '!obj_name[size]' l.157: the sub-object sprintf(format, 1))  // NAME 3 agree qwen+sonnet [mesh 1 neutral, format 1 neutral]: the base's

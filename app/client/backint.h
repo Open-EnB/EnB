@@ -14,15 +14,15 @@ class SimpleSceneClass;
 // backint.cpp's interface (0x8C bytes, tables 0xAEE924 / 0xAEE918 / 0xAEE90C): the backdrop (the main view's +0x1DC
 // over its +0x110 scene, the scripted movie view's skybox over its background scene). It keeps a model in its scene,
 // the override's when it has one, else the backdrop's, and moves it onto the view's camera every frame.
-class BackInterfaceClass : public InterfaceClass	// NAME 2: the member's name 'BackInterface' (the scripted movie's asserts, 0x804800) and the file's
+class BackgroundInt : public InterfaceMemberClass  // NAME 5 thunk confirmed; was BackInterfaceClass: 6 of 7 slots land, chance 3.4e-09 (FS 2026-12-04)
 {
 public:
-	BackInterfaceClass(UIViewClass *view, SimpleSceneClass *scene);	// 0x53AA30  // NAME 1 [view, scene]: what 0x50C690 / 0x804800 pass
-	virtual ~BackInterfaceClass();										// 0x53AAB0 (deleting 0x53AA80)
-	virtual void Unknown_54();											// 0x53AB80: the backdrop's NULL object
+	BackgroundInt(UIViewClass *view, SimpleSceneClass *scene);	// 0x53AA30  // NAME 5 thunk confirmed [view 2, scene 2]
+	virtual ~BackgroundInt();										// 0x53AAB0 (deleting 0x53AA80)  // NAME 5 thunk confirmed
+	virtual void Unknown_54();											// 0x53AB80: the backdrop's NULL object  // NAME 1 neutral
 	virtual void Activate();											// 0x53AC00: the shown model into the scene, after the base's  // NAME 2 d24: override of the NAME 5 virtual
 	virtual void Deactivate();											// 0x53AC40: the shown model out, then the base's	// NAME 5 thunk confirmed; was Unknown_5C: override of the slot the rows name (0x40182F, 0x403D5A, 0x40508D)
-	virtual void Unknown_60();											// 0x53AE30: the shown model to the camera's position
+	virtual void Unknown_60();											// 0x53AE30: the shown model to the camera's position  // NAME 1 neutral
 	virtual void Unknown_88(RenderObjClass *robj);						// 0x53AC80: the backdrop model (G_ASSERT 'robj')  // NAME 3 agree qwen+sonnet [robj]: the assert's
 	virtual void Unknown_8C(RenderObjClass *robj);						// 0x53AD40: the override model (NULL: back to the backdrop)  // NAME 3 agree qwen+sonnet [robj]: as +0x88's
 	RenderObjClass *Backdrop;											// +0x84  // NAME 3 agree qwen+sonnet: what 0x513540 hands it

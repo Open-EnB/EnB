@@ -13,28 +13,28 @@
 class GadgetSlider;
 
 // The chat channel list window (0x110 bytes, tables 0xAF699C / 0xAF6990 / 0xAF6984)
-class UIRadioListClass : public ChatPanelUIBase	// NAME 1: neutral, after the window's lists
+class RadioListInterface : public ChatPanelUIBase  // NAME 5 thunk confirmed; was UIRadioListClass: 8 of 12 slots land, chance 2.8e-18 (FS 2026-12-04)
 {
 public:
-	UIRadioListClass(SpaceClientClass *client, int state);		// 0x5E7500 (deleting 0x5E7680)  // NAME 1 [client, state]: what the members hold
-	virtual ~UIRadioListClass();						// 0x5E76B0
-	virtual void Unknown_54();							// +0x54 0x5E78B0 ('cht02': the buttons 'EXIT', 'BUTTON01', 'BUTTON02', the rows 'NAME00'-'NAME06')
+	RadioListInterface(SpaceClientClass *client, int state);		// 0x5E7500 (deleting 0x5E7680)  // NAME 5 thunk confirmed [client 2, state 2]
+	virtual ~RadioListInterface();						// 0x5E76B0  // NAME 5 thunk confirmed
+	virtual void Unknown_54();							// +0x54 0x5E78B0 ('cht02': the buttons 'EXIT', 'BUTTON01', 'BUTTON02', the rows 'NAME00'-'NAME06')  // NAME 1 neutral
 	virtual void Activate();							// +0x58 0x5E7AD0 (activated: the lists emptied, the list requested)  // NAME 2 d24: override of the NAME 5 virtual
 	virtual void Deactivate();							// +0x5C 0x5E7C80	// NAME 5 thunk confirmed; was Unknown_5C: override of the slot the rows name (0x40182F, 0x403D5A, 0x40508D)
-	virtual void Unknown_60();							// +0x60 0x5E7DA0 (every frame: the slider, the rows under the pointer or selected lit)
-	virtual bool Process_Input(int key);					// +0x68 0x5E7E60 (1 exit; 2, 3 the buttons: 0x5E85F0; 5-11 the rows: 0x5E8580)  // NAME 1 [key]: InterfaceClass's  // NAME 2 d24: override of the NAME 5 virtual
+	virtual void Unknown_60();							// +0x60 0x5E7DA0 (every frame: the slider, the rows under the pointer or selected lit)  // NAME 1 neutral
+	virtual bool Process_Input(int key);					// +0x68 0x5E7E60 (1 exit; 2, 3 the buttons: 0x5E85F0; 5-11 the rows: 0x5E8580)  // NAME 1 [key]: InterfaceMemberClass's  // NAME 2 d24: override of the NAME 5 virtual
 	void Unknown_5E7F90(int count);						// 0x5E7F90 (the slider over count rows, 7 shown)  // NAME 1 [count]: neutral
 	void Update_Top();								// 0x5E8000 (Top from the slider's value; the rows refreshed when it moved)	// NAME 3 agree qwen+sonnet; was Unknown_5E8000
-	void Unknown_5E8040();								// 0x5E8040 (the rows from Top)
+	void Unknown_5E8040();								// 0x5E8040 (the rows from Top)  // NAME 1 neutral
 	void Clear_Names();								// 0x5E80E0 (Names emptied)	// NAME 3 agree qwen+sonnet; was Unknown_5E80E0
-	void Unknown_5E81A0();								// 0x5E81A0 (Unknown0C0 emptied)
-	void Unknown_5E8240();								// 0x5E8240 (Names rebuilt from Unknown0C0, sorted)
-	void Unknown_5E84F0();								// 0x5E84F0 (the rows under the pointer or selected lit)
+	void Unknown_5E81A0();								// 0x5E81A0 (Unknown0C0 emptied)  // NAME 1 neutral
+	void Unknown_5E8240();								// 0x5E8240 (Names rebuilt from Unknown0C0, sorted)  // NAME 1 neutral
+	void Unknown_5E84F0();								// 0x5E84F0 (the rows under the pointer or selected lit)  // NAME 1 neutral
 	void Unknown_5E8580(int index);						// 0x5E8580 (a row clicked: BUTTON01 on)  // NAME 1 [index]: neutral
 	void Unknown_5E85F0(int key);						// 0x5E85F0 (the buttons per state: join the selected channel, private, OK)  // NAME 1 [key]: what 0x5E7E60 passes
 	void Unknown_5E8860(bool on);						// 0x5E8860 (the buttons and rows' slot +0x40)  // NAME 1 [on]: GadgetClass's
 	void Request_List();								// 0x5E8930 (chat request 25 or 27 per state)	// NAME 3 agree qwen+sonnet; was Unknown_5E8930
-	void Unknown_5E8C20();								// 0x5E8C20 (the title and the buttons' texts per state)
+	void Unknown_5E8C20();								// 0x5E8C20 (the title and the buttons' texts per state)  // NAME 1 neutral
 	void Set_Channel_List(int state, std::vector<std::string> names);	// 0x5E8E30 (cpacket.cpp: CLIENT_CHAT_LIST 164, the list for state)  // NAME 3 agree qwen+sonnet [state 1 neutral, names 1 neutral]; was Unknown_5E8E30: neutral
 	void Unknown_5E8FF0(int state, std::string name);	// 0x5E8FF0 (cpacket.cpp: CLIENT_CHAT_EVENT 165, one added)  // NAME 3 agree qwen+sonnet [name, state 1 neutral]: neutral
 	void Unknown_5E9160(int state, std::string name);	// 0x5E9160 (cpacket.cpp: CLIENT_CHAT_EVENT 165, one removed)  // NAME 3 agree qwen+sonnet [name, state 1 neutral]: neutral

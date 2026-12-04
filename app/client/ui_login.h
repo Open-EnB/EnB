@@ -17,7 +17,7 @@ class UnknownTextGadgetClass;
 class CharacterViewClass;
 typedef CharacterViewClass LoginViewClass;	// NAME 3 agree qwen+sonnet: neutral (D10)
 
-class LoginInterface : public InterfaceClass	// NAME 5: the client's RTTI (0xB817A8: SignalBaseClass::MemberCallback<GadgetClass,LoginInterface,...>)
+class LoginInterface : public InterfaceMemberClass	// NAME 5: the client's RTTI (0xB817A8: SignalBaseClass::MemberCallback<GadgetClass,LoginInterface,...>)
 {
 public:
 	LoginInterface(UIViewClass *view, LayerClass *layer);	// 0x5ACB80 (charview.cpp's 0x679160: the view and its +0x74)  // NAME 1 [view, layer, LoginInterface 5 rtti]: what 0x679160 passes

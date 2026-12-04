@@ -49,7 +49,7 @@ struct UITreeMLineStruct  // NAME 1: neutral (D10)
 };
 
 // The tree (0xF8 bytes, tables 0xAF9110 / 0xAF9104 / 0xAF90F8)
-class UITreeMClass : public InterfaceClass	// NAME 2 d24: class-from-file (D24) for app\Client\ui_treem.cpp
+class UITreeMClass : public InterfaceMemberClass	// NAME 2 d24: class-from-file (D24) for app\Client\ui_treem.cpp
 {
 public:
 	UITreeMClass(UIMeshClass &mesh, UIViewClass *view, LayerClass *layer, const char *format, bool owns_strings);	// 0x654860 (ret 0x14)  // NAME 1 [view, layer, format, owns_strings]: what it does with them; [mesh] the assert's

@@ -106,7 +106,7 @@ void Unknown6B2460Class::Deactivate()
 	if (Active) {
 		Unknown_6B32B0(false);
 		Clear_List();
-		InterfaceClass::Deactivate();
+		InterfaceMemberClass::Deactivate();
 	}
 }
 
@@ -152,7 +152,7 @@ bool Unknown6B2460Class::Process_Input(int key)
 void Unknown6B2460Class::Unknown_7C(UIViewClass *view, bool arg)
 {
 	if (View != view) {
-		InterfaceClass::Unknown_7C(view, arg);
+		InterfaceMemberClass::Unknown_7C(view, arg);
 	}
 }
 

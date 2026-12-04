@@ -599,7 +599,7 @@ void GroupMemberInfoClass::Clear_Symbol()
 
 // 0x593BD0
 GroupInterface::GroupInterface(SpaceClientClass *client) :
-	Unknown5BB320Class(new UIMeshClass("TSI03A", true), client),
+	MeshInterfaceClass(new UIMeshClass("TSI03A", true), client),
 	Members(0),
 	Unknown0E8(NULL),
 	Unknown0EC(0),
@@ -640,10 +640,10 @@ GroupInterface::~GroupInterface()
 
 
 // 0x594040
-// (the view through InterfaceClass::Get_View(): the client's registers for 0x6870E0 / 0x5BB4F0's arguments)
+// (the view through InterfaceMemberClass::Get_View(): the client's registers for 0x6870E0 / 0x5BB4F0's arguments)
 void GroupInterface::Unknown_54()
 {
-	SymbolChatUI = Create_NEW(new UISymbolChatClass(Client->As_Space_Client()));
+	SymbolChatUI = Create_NEW(new SymbolChatInterface(Client->As_Space_Client()));
 	SymbolChatUI->Unknown_54();
 	SymbolChatUI->Unknown_64B2C0();
 	Unknown0E8 = new UIGroupUnknownE8Class(this);
@@ -701,12 +701,12 @@ void GroupInterface::Unknown_60()
 			ButtonGadgetClass **buttons = FormationButtons;
 			(*buttons)->IsSelected = false;
 			(*buttons)->Stop_Flashing();
-			Unknown5BB320Class::Unknown_60();
+			MeshInterfaceClass::Unknown_60();
 			return;
 		}
 		FormationButtons[0]->Start_Flashing(0, NULL);
 	}
-	Unknown5BB320Class::Unknown_60();
+	MeshInterfaceClass::Unknown_60();
 }
 
 
@@ -1001,7 +1001,7 @@ bool GroupInterface::Process_Input(int key)
 void GroupInterface::Unknown_7C(UIViewClass *view, bool arg)
 {
 	if (View != view) {
-		Unknown5BB320Class::Unknown_7C(view, arg);
+		MeshInterfaceClass::Unknown_7C(view, arg);
 		SymbolChatUI->Unknown_7C(view, 0);
 	}
 }
@@ -1017,7 +1017,7 @@ void GroupInterface::Unknown_5954C0()
 	}
 }
 // 0x595530
-// (the view through InterfaceClass::Get_View() at each read: the client's expansion of 0x593790 and its out-of-line calls)
+// (the view through InterfaceMemberClass::Get_View() at each read: the client's expansion of 0x593790 and its out-of-line calls)
 void GroupInterface::Unknown_595530()
 {
 	Partial_Deactivate();
@@ -1437,14 +1437,14 @@ void GroupInterface::Unknown_597080(const char *text, const char *name, int inde
 		for (std::vector<GroupMemberInfoClass *>::iterator it = Members.begin(); it != Members.end(); it++, i++) {  // NAME 2 builder
 			GroupMemberInfoClass *member = *it;  // NAME 2 builder
 			if (name == member->Name) {	// (name on the left: the client loads it first with any headers; the other way round the order follows the symbol count)
-				InterfaceClass::Deactivate();
+				InterfaceMemberClass::Deactivate();
 				member->Unknown1D = (index != 0);
 				member->Show_Symbol(text, 5.0f, i);
 				if (member->SymbolButton) {
 					member->SymbolButton->Unknown_28(&Layer);
 					Unknown_5BB4F0(member->SymbolButton);
 				}
-				InterfaceClass::Activate();
+				InterfaceMemberClass::Activate();
 				SoundLibrary::Play_2D_Sound("symbol_chat_1.wav", 2);
 				return;
 			}
@@ -1526,7 +1526,7 @@ void GroupInterface::Unknown_5975D0()
 
 
 // 0x597650
-// (the view through InterfaceClass::Get_View() at each read: the client's Active test in cl and the pointer read again)
+// (the view through InterfaceMemberClass::Get_View() at each read: the client's Active test in cl and the pointer read again)
 void GroupInterface::Unknown_597650()
 {
 	if (!Get_View()->Get_Unknown34()->Is_Active()) return;

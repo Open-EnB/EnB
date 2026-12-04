@@ -13,7 +13,7 @@
 
 
 // 0x6A4500 (no callers: the functions below inline it; the client emits it last)
-void ShortcutRangeGaugeClass::Stop_Sound()
+void ShortcutRangeGauge::Stop_Sound()
 {
 	if (Sound) {
 		Sound->Stop(1);
@@ -38,7 +38,7 @@ void ShortcutRangeGaugeClass::Stop_Sound()
 
 
 // 0x6A3D60
-ShortcutRangeGaugeClass::ShortcutRangeGaugeClass(RenderObjClass *robj) :
+ShortcutRangeGauge::ShortcutRangeGauge(RenderObjClass *robj) :
 	Unknown04(NULL),
 	Frame(-1),
 	Angle(0),
@@ -56,7 +56,7 @@ ShortcutRangeGaugeClass::ShortcutRangeGaugeClass(RenderObjClass *robj) :
 }
 
 // 0x6A3F10
-ShortcutRangeGaugeClass::~ShortcutRangeGaugeClass()
+ShortcutRangeGauge::~ShortcutRangeGauge()
 {
 	delete Unknown04;
 	Unknown04 = NULL;
@@ -66,7 +66,7 @@ ShortcutRangeGaugeClass::~ShortcutRangeGaugeClass()
 
 // NOT EXACT: functional from the pseudocode (D64); the turn's product takes 1 - distance / range before the frame time (6 rows)
 // 0x6A4020
-void ShortcutRangeGaugeClass::Update(float distance, float range, int state, bool arg)
+void ShortcutRangeGauge::Update(float distance, float range, int state, bool arg)
 {
 	if (!Unknown04) return;
 	float double_range = range * 2;
@@ -111,7 +111,7 @@ void ShortcutRangeGaugeClass::Update(float distance, float range, int state, boo
 	}
 }
 // 0x6A43D0
-void ShortcutRangeGaugeClass::Unknown_6A43D0(int mode)
+void ShortcutRangeGauge::Unknown_6A43D0(int mode)
 {
 	if (SoundMode != mode) {
 		Stop_Sound();

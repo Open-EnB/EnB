@@ -66,7 +66,7 @@ static const char *CargoFilterNames[] = {	// NAME 3 agree qwen+sonnet: neutral (
 // the dead FilterName.size() (D272, no bytes) sends FilterName("")'s _Eos out of line and inlines the Get_String assignment's, as the client (the vault's 0x656FF0)
 // 0x5CF9B0
 PDACargoInterface::PDACargoInterface(SpaceClientClass *client, PDAInterface *pda) :	// NAME 5 thunk C
-	UIInvClass(client, 10),
+	InventoryInterface(client, 10),
 	PDA(pda),
 	Slider(NULL),
 	SortIndex(0),
@@ -113,7 +113,7 @@ PDACargoInterface::~PDACargoInterface()	// NAME 5 thunk C
 // 0x5CFE40
 void PDACargoInterface::Unknown_54()	// NAME 1 neutral
 {
-	UIInvClass::Unknown_54();
+	InventoryInterface::Unknown_54();
 	InterfaceMesh = Create_Get(WW3DAssetManager::Get_Instance()->Create_Render_Obj("TSI04A"));
 	FAIL_IF(!InterfaceMesh) return;
 	TheFontManager->Add(InterfaceMesh.Peek());
@@ -209,7 +209,7 @@ void PDACargoInterface::Deactivate()
 			OptionManagerClass::Instance->Save();
 		}
 		Filter->Deactivate();
-		UIInvClass::Deactivate();
+		InventoryInterface::Deactivate();
 	}
 }
 
@@ -246,7 +246,7 @@ bool PDACargoInterface::Process_Input(int key)
 		case 21:
 			break;
 		default:
-			return(UIInvClass::Process_Input(key));
+			return(InventoryInterface::Process_Input(key));
 	}
 	SoundLibrary::Play_2D_Sound("TextClick03.wav", 2);
 	FilterName = Filter->Get_Selected_Text();
@@ -268,7 +268,7 @@ void PDACargoInterface::Unknown_60()	// NAME 1 neutral
 {
 	Update_Credits(false);
 	Filter->Unknown_60();
-	UIInvClass::Unknown_60();
+	InventoryInterface::Unknown_60();
 }
 
 
@@ -276,7 +276,7 @@ void PDACargoInterface::Unknown_60()	// NAME 1 neutral
 void PDACargoInterface::Unknown_7C(UIViewClass *view, bool arg)	// NAME 1 neutral
 {
 	if (View != view) {
-		UIInvClass::Unknown_7C(view, arg);
+		InventoryInterface::Unknown_7C(view, arg);
 		if (Filter) {
 			Filter->Unknown_7C(view, arg);
 		}

@@ -11,14 +11,14 @@ class SkillDataClass;	// skill_data.h's (what 0x62D710 returns; ui_attrb_skills.
 
 // ui_skills.cpp's window (0xBC bytes, constructor 0x62D1F0, destructor 0x62D300 (deleting 0x62D240)): the slots of the
 // avatar's skills; the attributes tab (ui_attrb_skills.h) is over it
-class SkillsInterfaceClass : public SlotDataInterface	// NAME 3 agree qwen+sonnet; was UISkillsClass: (2 d24) / class-from-file (D24) for app\Client\ui_skills.cpp
+class SkillsInterface : public SlotDataInterface  // NAME 5 thunk confirmed; was SkillsInterfaceClass: 5 of 8 slots land, chance 4.7e-10 (FS 2026-12-04)
 {
 public:
-	SkillsInterfaceClass(SpaceClientClass *client);						// 0x62D1F0  // NAME 3 agree qwen+sonnet [client]: as SlotDataInterface's
-	virtual ~SkillsInterfaceClass();							// 0x62D300 (deleting 0x62D240)
-	virtual void Unknown_54();							// 0x62D330 (the base's, then the shortcut bar)
-	virtual SlotDataClass *Unknown_88();				// +0x88 0x62D270 (a new SkillDataClass)
-	virtual InterfaceClass *Unknown_94() { return(this); }	// +0x94 0x5497A0 (inline: emitted with the attributes tab's table)
+	SkillsInterface(SpaceClientClass *client);						// 0x62D1F0  // NAME 5 thunk confirmed [client 2]
+	virtual ~SkillsInterface();							// 0x62D300 (deleting 0x62D240)  // NAME 5 thunk confirmed
+	virtual void Unknown_54();							// 0x62D330 (the base's, then the shortcut bar)  // NAME 1 neutral
+	virtual SlotDataClass *Unknown_88();				// +0x88 0x62D270 (a new SkillDataClass)  // NAME 1 neutral
+	virtual InterfaceMemberClass *Unknown_94() { return(this); }	// +0x94 0x5497A0 (inline: emitted with the attributes tab's table)  // NAME 1 neutral
 	virtual bool Unknown_98(SlotDataGadget *gadget, KernelEventClass *event, unsigned int mask);	// +0x98 0x62D360 ('TextClick03.wav'; FAIL_IFs l.224 / 227 through 0x62D960)  // NAME 3 agree qwen+sonnet [gadget, event 1 neutral, mask 1 neutral]: the base's
 	virtual bool Unknown_9C(int slot, bool arg);		// +0x9C 0x62DC00 (the skill has an ability at its level)  // NAME 1 [slot, arg]: the base's
 	virtual bool Unknown_A0(SlotDataGadget *gadget);	// +0xA0 0x62D540 (FAIL_IF '!skill_info' l.148)  // NAME 3 agree qwen+sonnet [gadget]: the base's

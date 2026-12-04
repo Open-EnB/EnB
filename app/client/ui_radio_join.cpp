@@ -36,7 +36,7 @@ UIRadioJoinClass::UIRadioJoinClass(SpaceClientClass *client, int state) :
 UIRadioJoinClass::~UIRadioJoinClass()
 {
 	if (Active) {
-		InterfaceClass::Deactivate();
+		InterfaceMemberClass::Deactivate();
 	}
 }
 
@@ -74,7 +74,7 @@ void UIRadioJoinClass::Activate()
 void UIRadioJoinClass::Deactivate()
 {
 	if (Active) {
-		InterfaceClass::Deactivate();
+		InterfaceMemberClass::Deactivate();
 	}
 }
 

@@ -7,7 +7,7 @@
 
 #include <vector>
 #include <string>
-#include "ui_inv.h"		// UIInvClass, ui_inv.cpp's inventory window base
+#include "ui_inv.h"		// InventoryInterface, ui_inv.cpp's inventory window base
 #include "pip_scene.h"	// PipSceneClass, the ship's PIP's base
 #include "gadget.h"
 #include "gd_ship_equip_pip.h"	// GadgetShipEquipPipClass, the ship's PIP's gadget
@@ -36,7 +36,7 @@ struct UnknownMountSlotStruct	// NAME 1: neutral (D10)
 // The equipment window (0x154 bytes, tables 0xAF4C74 / 0xAF4C68 / 0xAF4C5C; pdaint.cpp's set-up 0x693230 makes it: the key
 // 'Equipment', the PDA's window 1): the 'tsi07a' mesh, six weapon, six device and three component slots, the stats panel,
 // the ship's PIP and its name
-class UIPdaEquipClass : public UIInvClass	// NAME 3 agree qwen+sonnet: (2 d24) / class-from-file (D24) for app\Client\ui_pda_equip.cpp
+class UIPdaEquipClass : public InventoryInterface	// NAME 3 agree qwen+sonnet: (2 d24) / class-from-file (D24) for app\Client\ui_pda_equip.cpp
 {
 public:
 	enum { NUM_WEAPONS = 6, NUM_DEVICES = 6, NUM_COMPONENTS = 3, NUM_FRAMES = 15 };	// NAME 3 agree qwen+sonnet [NUM_FRAMES, NUM_WEAPONS 1 neutral, NUM_DEVICES 1 neutral, NUM_COMPONENTS 1 neutral]: the set-up's loops ('w%02d', 's%02d', 'c%02d')
@@ -47,14 +47,14 @@ public:
 	virtual void Activate();							// +0x58 0x5D1CA0 (FAIL_IF '!InterfaceMesh' l.221, G_ASSERT 'attach' l.235)  // NAME 2 d24: override of the NAME 5 virtual
 	virtual void Deactivate();							// +0x5C 0x5D20E0 (FAIL_IF '!InterfaceMesh' l.260)	// NAME 5 thunk confirmed; was Unknown_5C: override of the slot the rows name (0x40182F, 0x403D5A, 0x40508D)
 	virtual void Unknown_60();							// +0x60 0x5D2150 (every frame)
-	virtual bool Process_Input(int key);					// +0x68 0x5D2180 (FAIL_IF '!InterfaceMesh' l.277: 16 the stats, 17 exit)  // NAME 2 d24 [key 3 agree]: InterfaceClass's / override of the NAME 5 virtual
-	virtual void Unknown_7C(UIViewClass *view, bool arg);	// +0x7C 0x5D1C60 (the base's, the ship's attach point)  // NAME 1 [view, arg]: InterfaceClass's
+	virtual bool Process_Input(int key);					// +0x68 0x5D2180 (FAIL_IF '!InterfaceMesh' l.277: 16 the stats, 17 exit)  // NAME 2 d24 [key 3 agree]: InterfaceMemberClass's / override of the NAME 5 virtual
+	virtual void Unknown_7C(UIViewClass *view, bool arg);	// +0x7C 0x5D1C60 (the base's, the ship's attach point)  // NAME 1 neutral [view 1, arg 1]: InterfaceMemberClass's
 	virtual void Unknown_A4(std::string &name, int index, int bttn_idx);	// +0xA4 0x5D2850 (G_ASSERT l.417: 'WEAPON_SLOT', 'SYSTEM_SLOT' and '_%d', 'ENGINE_SLOT', 'POWER_SLOT', 'SHIELD_SLOT')  // NAME 2 builder [bttn_idx]: the assert's; NAME 1 [name, index]: the base's
 	virtual void Unknown_B0();							// +0xB0 0x5D2210 (FAIL_IFs l.298, 340, 344, 363, 367, 373, 386: the mounts onto the buttons, the future slots)
 	void Unknown_5D2B90();								// 0x5D2B90 (the ship's model into the PIP)
 	void Load_Mounts();								// 0x5D2C50 (FAIL_IF '!Get_Client()' l.451: Mounts from 'Inventory.Mounts')	// NAME 3 agree qwen+sonnet; was Unknown_5D2C50
 	void Clear_Mounts();								// 0x5D2EB0 (Mounts deleted and emptied; no caller: inlined into 0x5D1A00 and 0x5D2C50)	// NAME 3 agree qwen+sonnet; was Unknown_5D2EB0
-	// (Get_Client: InterfaceClass's inline; the FAIL_IF '!Get_Client()')
+	// (Get_Client: InterfaceMemberClass's inline; the FAIL_IF '!Get_Client()')
 
 	RefCountPtr<RenderObjClass> InterfaceMesh;			// +0xD0 ('tsi07a'; FAIL_IF '!InterfaceMesh')  // NAME 2 builder: the FAIL_IF's
 	ShipEquipPipClass *ShipPip;						// +0xD4 (the ship's PIP)  // NAME 3 agree qwen+sonnet: what it shows

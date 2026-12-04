@@ -19,11 +19,11 @@
 
 
 
-SlotInfoInterfaceClass *SlotInfoInterfaceClass::_ActiveInterface = NULL;	// 0xBE5E5C  // NAME 2 builder: the asserts' '_ActiveInterface'
+SlotInfoInterface *SlotInfoInterface::_ActiveInterface = NULL;	// 0xBE5E5C  // NAME 2 builder: the asserts' '_ActiveInterface'
 
 // 0x62FDF0
-SlotInfoInterfaceClass::SlotInfoInterfaceClass(ClientClass *client, const char *name) :	// NAME 2 builder: the class's constructor (the header's tag)
-	DynamicWindowInterfaceClass(client, name, 8),
+SlotInfoInterface::SlotInfoInterface(ClientClass *client, const char *name) :	// NAME 2 builder: the class's constructor (the header's tag)
+	DynamicWindowInterface(client, name, 8),
 	UnknownAC(0)
 {
 	Get_Main_Gadget()->Set_Sort_Order(-1);
@@ -78,7 +78,7 @@ SlotInfoInterfaceClass::SlotInfoInterfaceClass(ClientClass *client, const char *
 
 
 // 0x62FEC0
-SlotInfoInterfaceClass::~SlotInfoInterfaceClass()
+SlotInfoInterface::~SlotInfoInterface()
 {
 	FAIL_IF(Is_Active()) {
 		Deactivate();
@@ -106,7 +106,7 @@ SlotInfoInterfaceClass::~SlotInfoInterfaceClass()
 
 
 // 0x62FFB0
-void SlotInfoInterfaceClass::Activate()
+void SlotInfoInterface::Activate()
 {
 	if (!Active) {
 		if (_ActiveInterface) {
@@ -114,7 +114,7 @@ void SlotInfoInterfaceClass::Activate()
 			_ActiveInterface->Deactivate();
 		}
 		_ActiveInterface = this;
-		DynamicWindowInterfaceClass::Activate();
+		DynamicWindowInterface::Activate();
 	}
 }
 
@@ -122,18 +122,18 @@ void SlotInfoInterfaceClass::Activate()
 
 
 // 0x630020
-void SlotInfoInterfaceClass::Deactivate()
+void SlotInfoInterface::Deactivate()
 {
 	if (Active) {
 		G_ASSERT(this == _ActiveInterface);
 		_ActiveInterface = NULL;
-		DynamicWindowInterfaceClass::Deactivate();
+		DynamicWindowInterface::Deactivate();
 	}
 }
 
 // 0x630070
 
-bool SlotInfoInterfaceClass::Show_Slot_Info(UIViewClass *view, int slot, bool a, bool b)
+bool SlotInfoInterface::Show_Slot_Info(UIViewClass *view, int slot, bool a, bool b)
 {
 	if (Active) {
 		if (UnknownAC == slot) {
@@ -239,7 +239,7 @@ bool SlotInfoInterfaceClass::Show_Slot_Info(UIViewClass *view, int slot, bool a,
 
 
 // 0x630280
-SlotInfoInterfaceClass *Create_Slot_Info(SpaceClientClass *client, SlotDataClass *slot_data)
+SlotInfoInterface *Create_Slot_Info(SpaceClientClass *client, SlotDataClass *slot_data)  // NAME 2 builder
 {
 	InvDataClass *inv = slot_data->Unknown_10();
 	if (inv) {
@@ -247,7 +247,7 @@ SlotInfoInterfaceClass *Create_Slot_Info(SpaceClientClass *client, SlotDataClass
 	}
 	SkillDataClass *skill = slot_data->Unknown_14();
 	if (skill) {
-		return(new SkillInfoInterfaceClass(client, skill));
+		return(new SkillInfoInterface(client, skill));
 	}
 	G_ASSERT(false);
 	return(NULL);

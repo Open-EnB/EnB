@@ -21,7 +21,7 @@
 
 class FontSys;
 class InvDataClass;
-class ShortcutRangeGaugeClass;	// shortcut_range_gauge.h
+class ShortcutRangeGauge;	// shortcut_range_gauge.h
 class ItemTemplateClass;	// client.h's item template
 
 class InventoryRenderClass : public SlotDataRenderClass  // NAME 5: thunk order A, binary.md 5.11
@@ -83,7 +83,7 @@ public:
 	RefCountPtr<RenderObjClass> ValidityIndicator;	// +0x60  // NAME 2 builder: 0x68DCC0's assert
 	RefCountPtr<RenderObjClass> WrongTargetTypeIndicator;	// +0x64 ('item_noskill')  // NAME 2: skill_render.cpp's, same model
 	RefCountPtr<RenderObjClass> RechargeIndicator;	// +0x68  // NAME 2 builder: 0x68DCC0's assert
-	ShortcutRangeGaugeClass *RangeGauge;											// +0x6C (destructor 0x6A3F10)	// NAME 3 agree qwen+sonnet; was Unknown6C
+	ShortcutRangeGauge *RangeGauge;											// +0x6C (destructor 0x6A3F10)	// NAME 3 agree qwen+sonnet; was Unknown6C
 	float Unknown70;														// +0x70 (the range)
 	float Distance;														// +0x74 (-1)	// NAME 3 agree qwen+sonnet; was Unknown74
 	DurationClass ReadyTime;												// +0x78	// NAME 3 agree qwen+sonnet; was Unknown78

@@ -18,11 +18,11 @@ class UIItemExaminationOptionsClass;
 class InvDataClass;
 
 // From dynamic_window_move.cpp (not in the tree yet)
-GadgetClass *Unknown_51A9C0(DynamicWindowInterfaceClass *window);									// 0x51A9C0 (dynamic_window_move.cpp: the window's move gadget)  // NAME 1 [window]: neutral
+GadgetClass *Unknown_51A9C0(DynamicWindowInterface *window);									// 0x51A9C0 (dynamic_window_move.cpp: the window's move gadget)  // NAME 1 neutral [window 1]: neutral
 
 // The item examination window (0xDC bytes; tables 0xAEE2C8 / 0xAEE2BC / 0xAEE2B0 / 0xAEE298; ui_slot_info.cpp's
 // 0x630280 makes it)
-class ItemExaminationInterface : public SlotInfoInterfaceClass  // NAME 5: thunk order A, binary.md 5.11
+class ItemExaminationInterface : public SlotInfoInterface  // NAME 5: thunk order A, binary.md 5.11
 {
 public:
 	ItemExaminationInterface(ClientClass *client, const RefCountPtr<InvDataClass> &item);	// 0x531660  // NAME 2 builder [client 1, item 1]: neutral
@@ -31,8 +31,8 @@ public:
 	virtual void Activate();																// 0x5324D0  // NAME 5: thunk order probable, binary.md 5.11
 	virtual void Deactivate();																// 0x532500 (the panels cleared)	// NAME 5 thunk confirmed; was Unknown_5C: (D10)
 	virtual void Unknown_60();																// 0x5325C0 (the base's)  // NAME 1: neutral (D10)
-	virtual bool Process_Input(int key);														// 0x5325E0 (key 1 closes)  // NAME 1 [key]: InterfaceClass's  // NAME 2 d24: override of the NAME 5 virtual
-	virtual void Unknown_7C(UIViewClass *view, bool arg);									// 0x532610 (the base's)  // NAME 1 [view, arg]: InterfaceClass's
+	virtual bool Process_Input(int key);														// 0x5325E0 (key 1 closes)  // NAME 1 [key]: InterfaceMemberClass's  // NAME 2 d24: override of the NAME 5 virtual
+	virtual void Unknown_7C(UIViewClass *view, bool arg);									// 0x532610 (the base's)  // NAME 1 neutral [view 1, arg 1]: InterfaceMemberClass's
 	virtual SlotDataClass *Peek_Slot_Data();													// 0x532460 (Item)  // NAME 5: thunk order probable, binary.md 5.11
 	virtual bool Unknown_94();																// 0x532640 (FAIL_IF 'State != UI_CLOSED', '!client', '!space_client')  // NAME 1: neutral (D10)
 

@@ -59,7 +59,7 @@
 
 
 
-// The starbase view's +0x70 scene: unknown_761c80.h's Unknown761C80Class. The starbase interface gives its avatars
+// The starbase view's +0x70 scene: unknown_761c80.h's LightSceneClass. The starbase interface gives its avatars
 // and ships a light environment of their own (Add_Light_Environment 0x7621A0) and sets the environments' fill
 // intensity and ambient (Set_Fill_Intensity 0x762920, Set_Ambient_Color 0x762940) from the room's lights.
 // (These lines keep the file's line count: the asserts below sit on the client's __LINE__.)
@@ -117,7 +117,7 @@ inline int StarbaseInterface::Unknown_Kind() { int c = 1; if (RoomInfo->Unknown0
 inline StarbaseInfoClass *StarbaseInterface::Get_Info() { return(UnknownB0->Info); }	// device (D302): inline-helper, holds 0x6333E0 0x6366A0 0x640810 0x642740
 // 0x6333E0
 StarbaseInterface::StarbaseInterface(UIViewClass *view, LayerClass *layer, int index, const char *name) :
-	Unknown5BB320Class(new UIMeshClass(name, 1), view, *layer),
+	MeshInterfaceClass(new UIMeshClass(name, 1), view, *layer),
 	Room(index),
 	UnknownB0((StarbaseViewClass *)view),
 	RoomInfo(NULL),
@@ -497,7 +497,7 @@ void StarbaseInterface::Unknown_640F30(int index, float range)
 // 0x638FF0
 void StarbaseInterface::Unknown_7C(UIViewClass *view, bool arg)
 {
-	InterfaceClass::Unknown_7C(view, arg);
+	InterfaceMemberClass::Unknown_7C(view, arg);
 	Unknown1F8->Unknown_7C(view, false);
 }
 
@@ -1426,7 +1426,7 @@ void StarbaseInterface::Deactivate()
 			break;
 	}
 	Client->As_Space_Client()->Unknown_744560(view);
-	Unknown5BB320Class::Deactivate();
+	MeshInterfaceClass::Deactivate();
 	Unknown_63C890();
 }
 
@@ -1456,7 +1456,7 @@ void StarbaseInterface::Unknown_60()
 	Unknown_63B310();
 	Unknown_63AC60();
 	Unknown_63C590();
-	Unknown5BB320Class::Unknown_60();
+	MeshInterfaceClass::Unknown_60();
 	Unknown_6390A0();
 	Unknown_63FCB0();
 	SpaceClientClass *sclient = Client->As_Space_Client();	// NAME 2 builder
@@ -1622,7 +1622,7 @@ static inline void Unknown_Show_Ship(StarbaseInterface *ui, RenderObjClass *ship
 void StarbaseInterface::Activate()
 {
 	InterfaceSortScopeClass scope(this);
-	Unknown5BB320Class::Activate();
+	MeshInterfaceClass::Activate();
 	Unknown1F8->Unknown_7C(Get_View(), false);
 	int column = Get_Info()->Style;
 	EnvMapManagerClass *env = Client->As_Space_Client()->EnvironmentMapManager; env->Unknown_760770(100000, true);	// NAME 1 neutral: restates EnvMapManagerClass
@@ -2762,7 +2762,7 @@ void StarbaseInterface::Unknown_63C890()
 void StarbaseInterface::Unknown_63CA50(int id, const Matrix3D &transform, int flags)
 {
 	InterfaceSortScopeClass scope(this);
-	Unknown5BB320Class::Deactivate();
+	MeshInterfaceClass::Deactivate();
 	SpaceClientClass *sclient = Client->As_Space_Client();	// NAME 2 builder
 	UIStarbaseUnknownCCClass *savatar = new UIStarbaseUnknownCCClass;
 	savatar->Unknown00 = id;
@@ -2795,7 +2795,7 @@ void StarbaseInterface::Unknown_63CA50(int id, const Matrix3D &transform, int fl
 	Unknown64.Unknown_6870E0(savatar->Unknown14, id + 100, View, true, true);
 	((SceneClass *)UnknownB0->Unknown70.Peek())->Add_Render_Object(savatar->Avatar.Peek());
 	UnknownB0->Unknown70.Peek()->Add_Light_Environment(savatar->Avatar.Peek());
-	Unknown5BB320Class::Activate();
+	MeshInterfaceClass::Activate();
 	if (flags & 0x40) {
 		savatar->Avatar->Unknown_7896B0(2);
 	}
@@ -2829,7 +2829,7 @@ void StarbaseInterface::Unknown_63CA50(int id, const Matrix3D &transform, int fl
 // 0x63D060
 void StarbaseInterface::Unknown_63D060(unsigned int id)
 {
-	Unknown5BB320Class::Deactivate();
+	MeshInterfaceClass::Deactivate();
 	UIStarbaseUnknownD4Map::iterator it;	// NAME 2 builder
 	it = UnknownD4.find(id);
 	if (it != UnknownD4.end()) {
@@ -2844,7 +2844,7 @@ void StarbaseInterface::Unknown_63D060(unsigned int id)
 		}
 		UnknownD4.erase(id);
 	}
-	Unknown5BB320Class::Activate();
+	MeshInterfaceClass::Activate();
 }
 
 
@@ -3471,7 +3471,7 @@ void StarbaseInterface::Unknown_63FCB0()
 void StarbaseInterface::Unknown_640360()
 {
 	if (Unknown18C) {
-		Unknown5BB320Class::Deactivate();
+		MeshInterfaceClass::Deactivate();
 		if (Unknown180) {
 			Unknown64.Remove_Gadget(Unknown180);
 			GadgetClass::Destroy(Unknown180);
@@ -3503,7 +3503,7 @@ void StarbaseInterface::Unknown_640360()
 			Unknown180->Unknown2C_0A = true;
 			Unknown64.Unknown_6870E0(Unknown180, 1, View, true, true);
 		}
-		Unknown5BB320Class::Activate();
+		MeshInterfaceClass::Activate();
 		Unknown18C = false;
 	} else if (Unknown184) {
 		Matrix3D tm = InterfaceMesh->Peek_Object()->Get_Bone_Transform("ship");
@@ -3970,7 +3970,7 @@ void StarbaseInterface::Unknown_641FA0()
 {
 	int i;
 	if (UnknownC0.D->Avatar) {
-		Unknown5BB320Class::Deactivate();
+		MeshInterfaceClass::Deactivate();
 		for (i = 0; i < 4; i++) {
 			GadgetClass *gadget = Unknown118[i];
 			UNKNOWN_DISTANCE(gadget)
@@ -3996,7 +3996,7 @@ void StarbaseInterface::Unknown_641FA0()
 			GadgetClass *gadget = savatar->Unknown14;
 			UNKNOWN_DISTANCE_2(gadget)
 		}
-		Unknown5BB320Class::Activate();
+		MeshInterfaceClass::Activate();
 	}
 }
 

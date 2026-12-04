@@ -49,8 +49,8 @@ static const char *Unknown_B7967C[] = { "Credits_tsm02a", "Go_tsm02a", "inv_tsm0
 static const char *Unknown_B796A8[] = { "Analyzing Target", "Dismantling Target", "Critical Success!", "Attempt Succeeded", "Attempt Failed.  Item Damaged", "Attempt Failed", "Formula Added", "Target Dismantled", "Analyze", "Dismantle", "Retry", "Success:", "Critical:", "Recover One:", "Recover All:" };	// NAME 1: neutral (D10)
 static const float Unknown_AEF0EC = 2.0f;			// NAME 1: neutral (D10): what 0x546090 stores (read from .rdata)
 
-// The control keys event slot +0x54 registers (0x10 bytes) and what InterfaceClass +0x4C is (as ui_manu.cpp's)
-#include "control_key_list.h"	// ControlKeyListClass: InterfaceClass +0x4C (Add 0x721E60, Remove 0x721EF0), keyed by kernel.h's KernelEventClass
+// The control keys event slot +0x54 registers (0x10 bytes) and what InterfaceMemberClass +0x4C is (as ui_manu.cpp's)
+#include "control_key_list.h"	// ControlKeyListClass: InterfaceMemberClass +0x4C (Add 0x721E60, Remove 0x721EF0), keyed by kernel.h's KernelEventClass
 
 
 
@@ -80,7 +80,7 @@ static const float Unknown_AEF0EC = 2.0f;			// NAME 1: neutral (D10): what 0x546
 
 // @0x5435D0
 UIAnalyzeClass::UIAnalyzeClass(StarbaseViewClass *view, const LayerClass &layer) :
-	Unknown5BB320Class(new UIMeshClass("TSM02A", true), (UIViewClass *)view, layer),
+	MeshInterfaceClass(new UIMeshClass("TSM02A", true), (UIViewClass *)view, layer),
 	Unknown0AC(layer),
 	Unknown0D0(view),
 	State(UI_CLOSED),
@@ -165,7 +165,7 @@ void UIAnalyzeClass::Unknown_54()
 // @0x544020
 void UIAnalyzeClass::Unknown_7C(UIViewClass *view, bool arg)
 {
-	InterfaceClass::Unknown_7C(view, arg);
+	InterfaceMemberClass::Unknown_7C(view, arg);
 	if (Unknown0D4) {
 		Unknown0D4->Unknown_7C(view, arg);
 	}
@@ -192,7 +192,7 @@ void UIAnalyzeClass::Activate()
 		Unknown0D4->Activate();
 		ResultStrip->Activate();
 		OverStrip->Activate();
-		Unknown5BB320Class::Activate();
+		MeshInterfaceClass::Activate();
 		Unknown_544D80();
 		ClientObjectClass *target = Client->As_Space_Client()->Unknown_74BF80();
 		if (target) {
@@ -222,7 +222,7 @@ void UIAnalyzeClass::Deactivate()
 			sclient->PDAWindow->Unknown_695A00(0, 1);
 		}
 		TheFontManager->Remove(InterfaceMesh->Peek_Mesh_Object());
-		Unknown5BB320Class::Deactivate();
+		MeshInterfaceClass::Deactivate();
 		sclient->Unknown_744560(0x1A);
 	}
 }
@@ -397,7 +397,7 @@ void UIAnalyzeClass::Unknown_60()
 		Unknown_545610();
 		Show_Failure_Message();
 	} }
-	Unknown5BB320Class::Unknown_60();	// (the two dead Peek_Mesh_Object() reads that stood here went when the four ChangeState tests became Is_Valid / Is_Changed: the member calls spend that budget; 1-3 here lose 0x5443F0, KD)
+	MeshInterfaceClass::Unknown_60();	// (the two dead Peek_Mesh_Object() reads that stood here went when the four ChangeState tests became Is_Valid / Is_Changed: the member calls spend that budget; 1-3 here lose 0x5443F0, KD)
 }
 
 // @0x544BB0

@@ -100,8 +100,8 @@
 
 
 
-// The control keys event the constructor registers (0x10 bytes) and what InterfaceClass +0x4C is (as ui_manu.cpp's)
-#include "control_key_list.h"	// ControlKeyListClass: InterfaceClass +0x4C (Add 0x721E60, Remove 0x721EF0), keyed by kernel.h's KernelEventClass
+// The control keys event the constructor registers (0x10 bytes) and what InterfaceMemberClass +0x4C is (as ui_manu.cpp's)
+#include "control_key_list.h"	// ControlKeyListClass: InterfaceMemberClass +0x4C (Add 0x721E60, Remove 0x721EF0), keyed by kernel.h's KernelEventClass
 
 
 
@@ -292,7 +292,7 @@ class LoginTaskClass;
 
 // 0x55C650
 AvatarSelectionInterface::AvatarSelectionInterface(UIViewClass *view, LayerClass &layer) :	// a reference: retail's ...@PAVUIViewClass@@AAVLayerClass@@@Z (thunk order, IM3 / N1)
-	InterfaceClass(view, layer.Peek_Scene()),
+	InterfaceMemberClass(view, layer.Peek_Scene()),
 	CharacterView(NULL), LoginTask(NULL), Unknown08C(0), SelectedSlot(-1),
 	Unknown094(false), Unknown095(false), Unknown096(false), Unknown097(false), Unknown098(false),
 	DeleteCountdown(0), Unknown0F0(0), Unknown0F4(-1),
@@ -782,7 +782,7 @@ void AvatarSelectionInterface::Unknown_55E370(bool active)
 	G_ASSERT(chars);
 	TheDX8MeshRenderer.Invalidate();
 	if (!active) {
-		InterfaceClass::Deactivate();
+		InterfaceMemberClass::Deactivate();
 	}
 	for (int i = 0; i < 5; i++) {
 		if (!SlotUsed[i]) {
@@ -819,7 +819,7 @@ void AvatarSelectionInterface::Unknown_55E370(bool active)
 		}
 	}
 	if (!active) {
-		InterfaceClass::Activate();
+		InterfaceMemberClass::Activate();
 	}
 }
 
@@ -1177,7 +1177,7 @@ void AvatarSelectionInterface::Unknown_55F760()
 	Unknown64.Unknown_6870E0(ReferralEditBox, 4, View, 1, 0);
 	KeyList.Add(KernelEventClass(0x0D), (void *)2);
 	KeyList.Add(KernelEventClass(0x1B), (void *)1);
-	InterfaceClass::Activate();
+	InterfaceMemberClass::Activate();
 	Activate();
 }
 
@@ -1219,7 +1219,7 @@ void AvatarSelectionInterface::Unknown_55FBB0()
 	KeyList.Remove(KernelEventClass(0x1B));
 	KeyList.Add(KernelEventClass(0x0D), (void *)7);
 	KeyList.Add(KernelEventClass(0x1B), (void *)10);
-	InterfaceClass::Activate();
+	InterfaceMemberClass::Activate();
 	Activate();
 }
 
@@ -1270,8 +1270,8 @@ void AvatarSelectionInterface::Unknown_55FE50(bool enabled)
 **
 **	The character select window, AvatarSelectionInterface (the client's RTTI: the type name of its
 **	FlashingGadgetEvent callback, 0xB7C068, sits in this file's literals), charview.cpp's step 2 (0x679160).
-**	Its base is intrface.cpp's InterfaceClass (the constructor calls 0x540A90 itself and puts no mesh at
-**	+0x84, so not sclient.h's Unknown5BB320Class). The file's code starts at the constructor 0x55C650:
+**	Its base is intrface.cpp's InterfaceMemberClass (the constructor calls 0x540A90 itself and puts no mesh at
+**	+0x84, so not sclient.h's MeshInterfaceClass). The file's code starts at the constructor 0x55C650:
 **	0x55C490-0x55C640 before it are ui_avatr.cpp's (0x55C630 / 0x55C640 the adjustor thunks into
 **	AvatarCreationInterface's deleting destructor).
 **

@@ -10,7 +10,7 @@
 #include <vector>
 #include <list>
 #include "ui_chat_panel.h"
-#include "ui_guild_list.h"	// UIGuildListClass: the guild list window (the window's +0xBC)
+#include "ui_guild_list.h"	// GuildListInterface: the guild list window (the window's +0xBC)
 #include "sclient.h"
 #include "gadget.h"
 #include "gd_slider.h"
@@ -34,7 +34,7 @@ public:
 	std::string Location;								// +0x10 ('LOCATION%02d_TSI35a'; '(offline)')  // NAME 3 agree qwen+sonnet: its style's
 };
 
-#include "ui_guild.h"	// UIGuildClass, the guild window (its declaration, moved out of this file for cpacket.cpp and sclient.cpp)
+#include "ui_guild.h"	// GuildInterface, the guild window (its declaration, moved out of this file for cpacket.cpp and sclient.cpp)
 
 
 
@@ -122,7 +122,7 @@ static inline void Delete_Member(UIGuildMemberClass *member)	// NAME 3 agree qwe
 static const char *ButtonModels[13] = { "EXIT", "Recruit", "Remove", "Promote", "Demote", "Disband", "Tag", "Message", "Public", "Private", "Leave", "Contributions", "ShowStats" };	// NAME 3 agree qwen+sonnet; was Unknown_BA7ED8: neutral (D10)
 
 // 0x819420
-UIGuildClass::UIGuildClass(SpaceClientClass *client) :
+GuildInterface::GuildInterface(SpaceClientClass *client) :
 	ChatPanelUIBase(client),
 	Slider(NULL),
 	Top(0),
@@ -146,7 +146,7 @@ UIGuildClass::UIGuildClass(SpaceClientClass *client) :
 }
 
 // 0x8196D0
-UIGuildClass::~UIGuildClass()
+GuildInterface::~GuildInterface()
 {
 	GuildListWindow = NULL;
 	LongEntry = NULL;
@@ -158,7 +158,7 @@ UIGuildClass::~UIGuildClass()
 }
 
 // 0x8199F0
-void UIGuildClass::Unknown_54()
+void GuildInterface::Unknown_54()
 {
 	if (Load_Interface_Mesh("tsi35a", "fa_tsi35a.ini")) {
 		int i;
@@ -174,12 +174,12 @@ void UIGuildClass::Unknown_54()
 			NameFonts[i] = Create_Peek(TheFontManager->Get_Style(Format_String("name%02d_TSI35a", i).c_str(), Interface_Mesh()));
 			LocationFonts[i] = Create_Peek(TheFontManager->Get_Style(Format_String("LOCATION%02d_TSI35a", i).c_str(), Interface_Mesh()));
 		}
-		GuildListWindow = Create_Get(new UIGuildListClass(Client->As_Space_Client()));
+		GuildListWindow = Create_Get(new GuildListInterface(Client->As_Space_Client()));
 		GuildListWindow->Unknown_54();
-		LongEntry = Create_Get(new UIStringEntryClass(Client->As_Space_Client(), 2, 0xFE));
+		LongEntry = Create_Get(new StringEntryInterface(Client->As_Space_Client(), 2, 0xFE));
 		LongEntry->Unknown_54();
 		LongEntry->ConvertText = false;
-		ShortEntry = Create_Get(new UIStringEntryClass(Client->As_Space_Client(), 1, 0x14));
+		ShortEntry = Create_Get(new StringEntryInterface(Client->As_Space_Client(), 1, 0x14));
 		ShortEntry->Unknown_54();
 		ShortEntry->ConvertText = true;
 		Slider = Add_Slider(0x17, 0);
@@ -190,7 +190,7 @@ void UIGuildClass::Unknown_54()
 
 // D272: the six dead Unknown0CC.size() reads after the list call are not the client's: with clear()'s layer they spend the inline budget so the vector's erase 0x81DA90 and the list's ??_G 0x81AD50 are called as in the client
 // 0x819FB0
-void UIGuildClass::Activate()
+void GuildInterface::Activate()
 {
 	if (!Is_Active()) {
 		ChatPanelUIBase::Activate();
@@ -223,18 +223,18 @@ void UIGuildClass::Activate()
 }
 
 // 0x81A200
-void UIGuildClass::Deactivate()
+void GuildInterface::Deactivate()
 {
 	if (Active) {
 		Update_Buttons(false);
 		Clear_Members();
 		Unknown_81AE10();
-		InterfaceClass::Deactivate();
+		InterfaceMemberClass::Deactivate();
 	}
 }
 
 // 0x81A330
-void UIGuildClass::Unknown_60()
+void GuildInterface::Unknown_60()
 {
 	Unknown_81AB50();
 	Unknown_81B350();
@@ -254,7 +254,7 @@ void UIGuildClass::Unknown_60()
 
 // D130: the dead Unknown0CC.size() read after the row click is not the client's: it spends the inline budget so the inlined 0x81B3F0's name assign calls _Eos / _Tidy / _Grow out of line as in the client
 // 0x81A420
-bool UIGuildClass::Process_Input(int key)
+bool GuildInterface::Process_Input(int key)
 {
 	switch (key) {
 		case 1:
@@ -332,7 +332,7 @@ bool UIGuildClass::Process_Input(int key)
 }
 
 // 0x81AA50
-void UIGuildClass::Unknown_7C(UIViewClass *view, bool arg)
+void GuildInterface::Unknown_7C(UIViewClass *view, bool arg)  // NAME 1 neutral
 {
 	if (View != view) {
 		if (GuildListWindow) {
@@ -344,19 +344,19 @@ void UIGuildClass::Unknown_7C(UIViewClass *view, bool arg)
 		if (ShortEntry) {
 			ShortEntry->Unknown_7C(view, false);
 		}
-		InterfaceClass::Unknown_7C(view, arg);
+		InterfaceMemberClass::Unknown_7C(view, arg);
 	}
 }
 
 // 0x81AAD0
-void UIGuildClass::Unknown_81AAD0(int count)
+void GuildInterface::Unknown_81AAD0(int count)  // NAME 1 neutral
 {
 	Slider->Set_Range((float)count, 7.0f, true);
 	Unknown_81AB50();
 }
 
 // 0x81AB50
-void UIGuildClass::Unknown_81AB50()
+void GuildInterface::Unknown_81AB50()
 {
 	int top = (int)Slider->Value;
 	if (Top != top) {
@@ -367,7 +367,7 @@ void UIGuildClass::Unknown_81AB50()
 }
 
 // 0x81ABA0
-void UIGuildClass::Refresh_Rows()
+void GuildInterface::Refresh_Rows()
 {
 	for (int i = 0; i < 7; i++) {
 		unsigned int index = Top + i;	// NAME 3 agree qwen+sonnet
@@ -384,7 +384,7 @@ void UIGuildClass::Refresh_Rows()
 }
 
 // 0x81AC90
-void UIGuildClass::Clear_Members()
+void GuildInterface::Clear_Members()
 {
 	std::vector<UIGuildMemberClass *>::iterator it;
 	for (it = SortedMembers.begin(); it != SortedMembers.end(); it++) {
@@ -394,7 +394,7 @@ void UIGuildClass::Clear_Members()
 }
 
 // 0x81AE10
-void UIGuildClass::Unknown_81AE10()
+void GuildInterface::Unknown_81AE10()
 {
 	std::list<UIGuildMemberClass *>::iterator it;
 	for (it = Unknown0DC.begin(); it != Unknown0DC.end(); ++it) {
@@ -404,7 +404,7 @@ void UIGuildClass::Unknown_81AE10()
 }
 
 // 0x81AEB0
-void UIGuildClass::Unknown_81AEB0()
+void GuildInterface::Unknown_81AEB0()
 {
 	Clear_Members();
 	for (std::list<UIGuildMemberClass *>::iterator node = Unknown0DC.begin(); node != Unknown0DC.end(); node++) {
@@ -459,7 +459,7 @@ void UIGuildClass::Unknown_81AEB0()
 }
 
 // 0x81B350
-void UIGuildClass::Unknown_81B350()
+void GuildInterface::Unknown_81B350()
 {
 	float x;
 	float y;
@@ -476,7 +476,7 @@ void UIGuildClass::Unknown_81B350()
 }
 
 // 0x81B3F0
-void UIGuildClass::Select_Row(int index)
+void GuildInterface::Select_Row(int index)
 {
 	Selection = Top + index;
 	if (Selection >= 0 && Selection < (int)SortedMembers.size()) {
@@ -486,7 +486,7 @@ void UIGuildClass::Select_Row(int index)
 }
 
 // 0x81B610
-void UIGuildClass::Unknown_81B610(int key)
+void GuildInterface::Unknown_81B610(int key)  // NAME 1 neutral
 {
 	if (Selection >= 0 && Selection < (int)SortedMembers.size()) {
 		std::string name = SortedMembers[Selection]->Name;
@@ -511,7 +511,7 @@ void UIGuildClass::Unknown_81B610(int key)
 }
 
 // 0x81BA60
-void UIGuildClass::Update_Buttons(bool on)
+void GuildInterface::Update_Buttons(bool on)
 {
 	int i;
 	for (i = 0; i < 13; i++) {
@@ -559,19 +559,19 @@ void UIGuildClass::Update_Buttons(bool on)
 }
 
 // 0x81BF40
-void UIGuildClass::Request_Member_List()
+void GuildInterface::Request_Member_List()
 {
 	Client->Send_Packet(&ClientChatPacketClass(Client->Get_Avatar_ID(), "/gc list all", 3, NULL));
 }
 
 // 0x81BFD0
-void UIGuildClass::Request_Rank_Names()
+void GuildInterface::Request_Rank_Names()
 {
 	Client->Send_Packet(&GuildRankNamesRequestClientPacket(Client->Get_Avatar_ID()));
 }
 
 // 0x81C060
-void UIGuildClass::Add_List_Lines(std::vector<std::string> lines)
+void GuildInterface::Add_List_Lines(std::vector<std::string> lines)
 {
 	if (GuildListWindow->Is_Active()) {
 		GuildListWindow->Add_Lines(lines);
@@ -579,7 +579,7 @@ void UIGuildClass::Add_List_Lines(std::vector<std::string> lines)
 }
 
 // 0x81C1F0
-void UIGuildClass::Set_List_Lines(std::vector<std::string> lines)
+void GuildInterface::Set_List_Lines(std::vector<std::string> lines)
 {
 	if (!GuildListWindow->Is_Active()) {
 		GuildListWindow->Activate();
@@ -591,7 +591,7 @@ void UIGuildClass::Set_List_Lines(std::vector<std::string> lines)
 // deleting destructor (0x81AD80 + operator delete) with the list's clear() a call, as the client's
 // 0x81C380 (sclient.cpp 0x74DFF0, guild message type 3): the members rebuilt from the lines (0x81D290 parses each
 // into its name and location), then sorted (0x81AEB0), the buttons (0x81BA60) and the rows (0x81ABA0)
-void UIGuildClass::Unknown_81C380(std::vector<std::string> lines)
+void GuildInterface::Unknown_81C380(std::vector<std::string> lines)
 {
 	Unknown_81AE10();
 	for (std::vector<std::string>::iterator it = lines.begin(); it != lines.end(); it++) {
@@ -605,7 +605,7 @@ void UIGuildClass::Unknown_81C380(std::vector<std::string> lines)
 }
 
 // 0x81C5E0
-void UIGuildClass::Set_Rank_Rights(int rights, int unknown1, int unknown2, int unknown3)
+void GuildInterface::Set_Rank_Rights(int rights, int unknown1, int unknown2, int unknown3)  // NAME 2 builder [unknown1 2, unknown2 2, unknown3 2]
 {
 	RankRights = rights;
 	PromoteLimit = unknown1;
@@ -615,14 +615,14 @@ void UIGuildClass::Set_Rank_Rights(int rights, int unknown1, int unknown2, int u
 }
 
 // 0x81C630 (sclient.cpp 0x751850: GUILD_RANK_NAMES_SECTOR 211's rank names; vector::operator= inline)
-void UIGuildClass::Set_Rank_Names(std::vector<GuildRankNameStruct> &ranks)
+void GuildInterface::Set_Rank_Names(std::vector<GuildRankNameStruct> &ranks)
 {
 	RankNames = ranks;
 	Update_Buttons(true);
 }
 
 // 0x81C930
-int UIGuildClass::Get_Rank_Number(std::string rank)
+int GuildInterface::Get_Rank_Number(std::string rank)
 {
 	if (RankNames.size() == 0) {
 		return(0);
@@ -637,9 +637,9 @@ int UIGuildClass::Get_Rank_Number(std::string rank)
 }
 
 // 0x81CB90
-void UIGuildClass::Unknown_81CB90()
+void GuildInterface::Unknown_81CB90()
 {
-	RefCountPtr<UIStringEntryClass> entry;
+	RefCountPtr<StringEntryInterface> entry;  // NAME 2 builder
 	if (ShortEntry && ShortEntry->Active) {
 		entry = ShortEntry;
 	} else if (LongEntry && LongEntry->Active) {
@@ -680,7 +680,7 @@ void UIGuildClass::Unknown_81CB90()
 }
 
 // 0x81D130
-void UIGuildClass::Request_All_Contributions()
+void GuildInterface::Request_All_Contributions()
 {
 	for (int i = 0; i < (int)SortedMembers.size(); i++) {
 		Client->Send_Packet(&ClientChatPacketClass(Client->Get_Avatar_ID(), (char *)Format_String("/gc contributions %s", SortedMembers[i]->Name.c_str()).c_str(), 3, NULL));
@@ -688,7 +688,7 @@ void UIGuildClass::Request_All_Contributions()
 }
 
 // 0x81D290 (0x81C380): a member line's first token (a word or a "quoted string") is the name, the rest the location
-void UIGuildClass::Parse_Member_Line(std::string line, std::string &name, std::string &location)
+void GuildInterface::Parse_Member_Line(std::string line, std::string &name, std::string &location)  // NAME 2 builder
 {
 	const char *next = line.begin();
 	if (!String_Get_Token(next, line.end(), &name, &next)) {
@@ -698,7 +698,7 @@ void UIGuildClass::Parse_Member_Line(std::string line, std::string &name, std::s
 }
 
 // 0x81D500 (no caller): the guild list window's slot +0x5C while it is active in state 1 or 2, as slot +0x60's
-void UIGuildClass::Unknown_81D500()
+void GuildInterface::Unknown_81D500()
 {
 	if (Client->As_Space_Client()->Is_Guilded() && GuildListWindow && GuildListWindow->Active) {
 		if (GuildListWindow->State == 1) {

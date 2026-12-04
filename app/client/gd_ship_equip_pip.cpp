@@ -5,7 +5,7 @@
 #include "..\kernel\kernel.h"
 
 GadgetShipEquipPipClass::GadgetShipEquipPipClass(ShipEquipPipClass *pip) :
-	GadgetPipSceneClass(pip),
+	PIPSceneGadget(pip),
 	ShipPIP(pip),
 	Point(0.0f, 0.0f)
 {
@@ -21,7 +21,7 @@ bool GadgetShipEquipPipClass::Is_Over(float x, float y)
 {
 	Point.X = x;
 	Point.Y = y;
-	return(GadgetPipSceneClass::Is_Over(x, y));
+	return(PIPSceneGadget::Is_Over(x, y));
 }
 
 
@@ -61,7 +61,7 @@ bool GadgetShipEquipPipClass::Unknown_2C(KernelEventClass *event, float x, float
 	FAIL_IF(!ShipPIP) return(false);
 	if (Is_Enabled()) {
 		if (mask & 0x11) {
-			GadgetPipSceneClass::Unknown_2C(event, x, y, mask);
+			PIPSceneGadget::Unknown_2C(event, x, y, mask);
 			Unknown_68();
 			if (mask & 1) {
 				Set_Cursor(0x18);
@@ -72,14 +72,14 @@ bool GadgetShipEquipPipClass::Unknown_2C(KernelEventClass *event, float x, float
 			return(true);
 		}
 		if (((mask & 4) && Unknown_BE5F24 == this) || ((mask & 0x40) && Unknown_BE5F28 == this)) {
-			GadgetPipSceneClass::Unknown_2C(event, x, y, mask);
+			PIPSceneGadget::Unknown_2C(event, x, y, mask);
 			Unknown_6C();
 			Set_Cursor(2);
 			WrapPointer = false;
 			return(true);
 		}
 		if (((mask & 2) && Unknown_BE5F24 == this) || ((mask & 0x20) && Unknown_BE5F28 == this)) {
-			GadgetPipSceneClass::Unknown_2C(event, x, y, mask);
+			PIPSceneGadget::Unknown_2C(event, x, y, mask);
 			if (mask & 2) {
 				Unknown_66DE10();
 			} else {
@@ -88,7 +88,7 @@ bool GadgetShipEquipPipClass::Unknown_2C(KernelEventClass *event, float x, float
 			return(true);
 		}
 		if ((mask & 8) && Unknown_BE5F24) {
-			GadgetPipSceneClass::Unknown_2C(event, x, y, mask);
+			PIPSceneGadget::Unknown_2C(event, x, y, mask);
 			return(true);
 		}
 
@@ -123,7 +123,7 @@ bool GadgetShipEquipPipClass::Unknown_2C(KernelEventClass *event, float x, float
 					G_ASSERT(false);
 					return(false);
 			}
-			GadgetPipSceneClass::Unknown_2C(event, x, y, mask);
+			PIPSceneGadget::Unknown_2C(event, x, y, mask);
 			return(true);
 		}
 	}

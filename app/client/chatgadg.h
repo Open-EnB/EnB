@@ -43,7 +43,7 @@ public:
 	bool Reply_To_Target();												// 0x65E840 (FAIL_IF '!sclient', '!chatpanel': a reply to the target's owner, its '[...]' cut)	// NAME 3 agree qwen+sonnet; was Unknown_65E840
 	void Unknown_65EBF0(char *print, int s_size, int &cursorpos, bool &insert);	// 0x65EBF0 (G_ASSERT 's_size > 10', 'print': the text to draw, no prompt)  // NAME 5 [print, s_size]: the asserts'; NAME 1 [cursorpos, insert]: what 0x571470 does with them
 
-	ClientClass *Client;												// +0x44 (the constructor's: slot +0x18 gives the sclient)  // NAME 3 agree qwen+sonnet: neutral (D10), as InterfaceClass's +0x40
+	ClientClass *Client;												// +0x44 (the constructor's: slot +0x18 gives the sclient)  // NAME 3 agree qwen+sonnet: neutral (D10), as InterfaceMemberClass's +0x40
 	char *History[10];													// +0x48 (the lines sent, Get_String's copies; the destructor deletes them)  // NAME 3 agree qwen+sonnet: what it holds
 	int HistoryNext;													// +0x70 (where the next line goes)  // NAME 2: what it holds
 	int HistoryIndex;													// +0x74 (the line up / down shows)  // NAME 3 agree qwen+sonnet: what it holds

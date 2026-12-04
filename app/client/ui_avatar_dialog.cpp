@@ -31,8 +31,8 @@ static const char *Unknown_B7AD28[11] = { "not used", "MORE", "SKILL", "TRADE", 
 static const char *Unknown_B7AD54[10] = { "More_TLI01A_AV", "Skill_TLI01A_AV", "Trade_TLI01A_AV", NULL, "WRAP_Answer00_TLI01A_AV", "WRAP_Answer01_TLI01A_AV", "WRAP_Answer02_TLI01A_AV", "WRAP_Answer03_TLI01A_AV", "WRAP_Answer04_TLI01A_AV", NULL };	// NAME 1: neutral (D10)
 
 // 0x551FB0
-AvatarDialogClass::AvatarDialogClass(SpaceClientClass *client) :
-	Unknown5BB320Class(new UIMeshClass("TLI01A", true), client),
+AvatarDialogInterface::AvatarDialogInterface(SpaceClientClass *client) :  // NAME 5 thunk confirmed
+	MeshInterfaceClass(new UIMeshClass("TLI01A", true), client),
 	Pip(NULL),
 	State(UI_CLOSED),
 	Answer(-1),
@@ -80,7 +80,7 @@ AvatarDialogClass::AvatarDialogClass(SpaceClientClass *client) :
 
 
 // 0x552310
-AvatarDialogClass::~AvatarDialogClass()
+AvatarDialogInterface::~AvatarDialogInterface()
 {
 	G_ASSERT(State == UI_CLOSED);
 	delete Pip;
@@ -104,7 +104,7 @@ AvatarDialogClass::~AvatarDialogClass()
 
 
 // 0x5524F0
-void AvatarDialogClass::Unknown_54()
+void AvatarDialogInterface::Unknown_54()
 {
 	for (int id = 1; id < 10; id++) {
 		RefCountPtr<RenderObjClass> robj = Create_Get(InterfaceMesh->Peek_Object()->Get_Sub_Object_By_Name(Unknown_B7AD28[id]));	// NAME 3 agree qwen+sonnet
@@ -139,7 +139,7 @@ void AvatarDialogClass::Unknown_54()
 
 // NOT EXACT: register (the client keeps this in edi and the button pointer / the space client in esi, ours the other way round; tried: an early return, a 5-based loop, a button pointer, the space client declared first)
 // 0x552980
-void AvatarDialogClass::Activate()
+void AvatarDialogInterface::Activate()
 {
 	if (State == UI_CLOSED) {
 		InterfaceSortScopeClass scope(this);
@@ -167,32 +167,32 @@ void AvatarDialogClass::Activate()
 		SoundLibrary::Play_2D_Sound("message_1.wav", 2);
 		Buttons[1]->Enable(false);
 		Buttons[1]->Unknown_8C(true);
-		Unknown5BB320Class::Activate();
+		MeshInterfaceClass::Activate();
 	}
 }
 
 // 0x552C20
-void AvatarDialogClass::Deactivate()
+void AvatarDialogInterface::Deactivate()
 {
 	if (State == UI_OPEN) {
 		State = UI_CLOSED;
-		Unknown5BB320Class::Deactivate();
+		MeshInterfaceClass::Deactivate();
 		Pip->Unknown_7E4350();
 	}
 }
 
 // 0x552C60
-void AvatarDialogClass::Unknown_60()
+void AvatarDialogInterface::Unknown_60()
 {
 	Pip->Update_Avatar(NULL, 0, AvatarRObj.Peek());
 	if (Unknown0E0 && Pip->Avatar->Unknown220) {
 		Deactivate();
 	}
-	Unknown5BB320Class::Unknown_60();
+	MeshInterfaceClass::Unknown_60();
 }
 
 // 0x552CD0
-bool AvatarDialogClass::Process_Input(int key)
+bool AvatarDialogInterface::Process_Input(int key)
 {
 	SpaceClientClass *sclient = Client->As_Space_Client();	// NAME 2 builder: the space client (As_Space_Client)
 	switch (key) {
@@ -214,7 +214,7 @@ bool AvatarDialogClass::Process_Input(int key)
 }
 
 // 0x552D90
-void AvatarDialogClass::Select_Answer(int answer)
+void AvatarDialogInterface::Select_Answer(int answer)
 {
 	Answer = answer;
 	for (int i = 0; i < NUM_ANSWERS; i++) {
@@ -298,7 +298,7 @@ void AvatarDialogClass::Select_Answer(int answer)
 
 
 // 0x552FC0
-void AvatarDialogClass::Unknown_552FC0(AvatarDescriptionClass *desc)
+void AvatarDialogInterface::Unknown_552FC0(AvatarDescriptionClass *desc)  // NAME 1 neutral
 {
 	AvatarRObj = Create_NEW(new AvatarClass(desc, 1, 0, Client->As_Space_Client()->Peek_Environment_Map_Manager()));
 	FAIL_IF(!AvatarRObj) return;
@@ -321,7 +321,7 @@ void AvatarDialogClass::Unknown_552FC0(AvatarDescriptionClass *desc)
 }
 
 // 0x553370
-void AvatarDialogClass::Set_Text(std::string text)
+void AvatarDialogInterface::Set_Text(std::string text)
 {
 	Text = text;
 	RefCountPtr<RenderObjClass> talk = Create_Get(InterfaceMesh->Get_Sub_Object_By_Name("TALK00"));
@@ -346,7 +346,7 @@ void AvatarDialogClass::Set_Text(std::string text)
 
 
 // 0x553500
-void AvatarDialogClass::Set_Answers(std::vector<std::string> lines)
+void AvatarDialogInterface::Set_Answers(std::vector<std::string> lines)
 {
 	int num = lines.size();
 	FAIL_IF(num > NUM_ANSWERS) num = NUM_ANSWERS;
@@ -365,7 +365,7 @@ void AvatarDialogClass::Set_Answers(std::vector<std::string> lines)
 
 
 // 0x5537A0
-void AvatarDialogClass::Set_Replies(std::vector<std::string> lines)
+void AvatarDialogInterface::Set_Replies(std::vector<std::string> lines)
 {
 	int num = lines.size();
 	FAIL_IF(num > NUM_ANSWERS) num = NUM_ANSWERS;
@@ -378,7 +378,7 @@ void AvatarDialogClass::Set_Replies(std::vector<std::string> lines)
 }
 
 // 0x553A40
-int AvatarDialogClass::Get_Answer()
+int AvatarDialogInterface::Get_Answer()
 {
 	return(Answer);
 }
@@ -390,6 +390,6 @@ int AvatarDialogClass::Get_Answer()
 **	answer arrays' vector constructor iterator), the slots and functions in the client's order, then the out-of-line
 **	std::string::c_str 0x553A60 (0x552D90's), RefCountPtr<FontSys>'s default constructor 0x553A80 (the Talk array's
 **	iterator) and the adjustor thunks 0x553AD0 / 0x553AE0 of the second and third tables. The ui_analyze.cpp pattern
-**	(Unknown5BB320Class, the buttons over the model's sub-objects, State); the PIP as ui_petition_avatar_pip.cpp's.
+**	(MeshInterfaceClass, the buttons over the model's sub-objects, State); the PIP as ui_petition_avatar_pip.cpp's.
 **	The incapacitance packet (ui_cpit.cpp's 0x584690) gives the avatar, its text, the answers and the replies.
 */

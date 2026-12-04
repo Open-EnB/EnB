@@ -16,16 +16,16 @@ class ButtonGadgetClass;	// gd_uimesh.h's
 // ui_ping.cpp's ping window (0xC0 bytes; the cockpit's 0x693230 makes it, tables 0xAF5768 / 0xAF575C / 0xAF5750):
 // the 'TSI05C' mesh with its 'color' button lit by the round trip time, the efficiency text, and a dialog box of
 // three rows (latency, data volume, efficiency) shown by key 1
-class PingInterface : public InterfaceClass  // NAME 5: thunk order A, binary.md 5.11
+class PingInterface : public InterfaceMemberClass  // NAME 5: thunk order A, binary.md 5.11
 {
 public:
-	PingInterface(ClientClass *client);		// 0x5D7630 (0xC0 bytes)  // NAME 2 builder [client 3 agree qwen+sonnet]: InterfaceClass's
+	PingInterface(ClientClass *client);		// 0x5D7630 (0xC0 bytes)  // NAME 2 builder [client 3 agree qwen+sonnet]: InterfaceMemberClass's
 	virtual ~PingInterface();								// 0x5D7A00 (deleting 0x5D79D0)
 	virtual void Unknown_54();							// +0x54 0x5D7D60 (the mesh, its gadgets, the texts)
 	virtual void Activate();							// +0x58 0x5D83D0 (activated: the texts updated)	// NAME 5 thunk probable: override of the NAME 5 virtual
 	virtual void Deactivate();							// +0x5C 0x5D8460 (deactivated: the dialog box taken off)	// NAME 5 thunk confirmed; was Unknown_5C
 	virtual void Unknown_60();							// +0x60 0x5D84A0 (every frame: the texts once a second)
-	virtual bool Process_Input(int key);					// +0x68 0x5D8510 (key 1: the dialog box on / off)  // NAME 2 d24 [key 3 agree]: InterfaceClass's / override of the NAME 5 virtual
+	virtual bool Process_Input(int key);					// +0x68 0x5D8510 (key 1: the dialog box on / off)  // NAME 2 d24 [key 3 agree]: InterfaceMemberClass's / override of the NAME 5 virtual
 	void Unknown_5D85B0();								// 0x5D85B0 (the connection's stats: FAIL_IF '!client' line 256, 'NET_STATS' lines 265-271)
 
 	RefCountPtr<RenderObjClass> Mesh;					// +0x84 ('TSI05C')  // NAME 3 agree qwen+sonnet: neutral

@@ -39,7 +39,7 @@
 
 
 
-GadgetPipSceneClass::GadgetPipSceneClass(PIPSceneClass *pip) :
+PIPSceneGadget::PIPSceneGadget(PIPSceneClass *pip) :
 	GadgetClass(0x1077),
 	PIPScene(pip),
 	Position(0.0f, 0.0f),
@@ -51,7 +51,7 @@ GadgetPipSceneClass::GadgetPipSceneClass(PIPSceneClass *pip) :
 }
 
 
-GadgetPipSceneClass::~GadgetPipSceneClass()
+PIPSceneGadget::~PIPSceneGadget()
 {
 	PIPScene = NULL;
 }
@@ -59,7 +59,7 @@ GadgetPipSceneClass::~GadgetPipSceneClass()
 
 
 
-bool GadgetPipSceneClass::Is_Over(float x, float y)
+bool PIPSceneGadget::Is_Over(float x, float y)
 {
 	FAIL_IF(!PIPScene) return(false);
 	if (!Is_Enabled()) {
@@ -91,7 +91,7 @@ bool GadgetPipSceneClass::Is_Over(float x, float y)
 }
 
 
-bool GadgetPipSceneClass::Wrap_Pointer()
+bool PIPSceneGadget::Wrap_Pointer()
 {
 	float x;
 	float y;
@@ -142,7 +142,7 @@ bool GadgetPipSceneClass::Wrap_Pointer()
 
 
 
-void GadgetPipSceneClass::Set_Cursor(int cursor)
+void PIPSceneGadget::Set_Cursor(int cursor)
 {
 	FAIL_IF(!PIPScene) return;
 	FAIL_IF(!PIPScene->Peek_Client()) return;

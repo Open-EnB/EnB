@@ -1,7 +1,7 @@
 // Earth & Beyond client (reconstruction): app\client\ui_talkt.cpp's talk tree (0x180 bytes; table 0xAF8B4C / 0xAF8B40 /
 // 0xAF8B34; client 0x64B6E0-0x64EF40). sclient.h includes it after the class's base. SpaceClientClass's +0x1298 holds it or
 // ui_talkt_space.cpp's (derived) +0x129C; the starbase view's +0x190 is one (0x69F8F0 hands &+0x190 straight to 0x74C9D0).
-// Base: 0x64B6E0 calls 0x5BB320, and the slots +0x88 / +0x8C of its table are Unknown5BB320Class's 0x543750 / 0x543770.
+// Base: 0x64B6E0 calls 0x5BB320, and the slots +0x88 / +0x8C of its table are MeshInterfaceClass's 0x543750 / 0x543770.
 #ifndef UI_TALKT_H
 #define UI_TALKT_H
 
@@ -11,9 +11,9 @@ class ButtonGadgetClass;
 class FontSys;
 class FontSplitStringClass;
 class AudibleSoundClass;
-class TradeInterfaceClass;
+class TradeInterface;
 class DynamicWindowClass;
-class TalkTreeInterface : public Unknown5BB320Class  // NAME 5: thunk order A, binary.md 5.11
+class TalkTreeInterface : public MeshInterfaceClass  // NAME 5: thunk order A, binary.md 5.11
 {
 public:
 	TalkTreeInterface(SpaceClientClass *client, int mode);	// 0x64B6E0 (the starbase view's 0x69F8F0 passes its client and 1; ui_talkt_space.cpp's 0x64F310 its client and 0)  // NAME 3 agree qwen+sonnet [client, mode 2 builder]: neutral / indexes the meshes 'TLI00A' / 'TLI02A'
@@ -40,7 +40,7 @@ public:
 	void Unknown_64DB20(bool restart);			// 0x64DB20: the next page of NPC lines  // NAME 3 agree qwen+sonnet [restart]: what it does
 	bool Unknown_64DD50();						// 0x64DD50: fills NPCLines, true when a line was shown
 	bool Unknown_64DF80(bool clear);			// 0x64DF80: fills the answers, true when there are any  // NAME 3 agree qwen+sonnet [clear]: what it does
-	void Unknown_64E370(const RefCountPtr<InterfaceClass> &ui, bool quit);	// 0x64E370 (G_ASSERT '!ActiveUI')  // NAME 3 agree qwen+sonnet [quit, ui 1 neutral]: what +0x160, +0x164 get
+	void Unknown_64E370(const RefCountPtr<InterfaceMemberClass> &ui, bool quit);	// 0x64E370 (G_ASSERT '!ActiveUI')  // NAME 3 agree qwen+sonnet [ui 1, quit 2]: what +0x160, +0x164 get
 	void Unknown_64E430(bool quit);				// 0x64E430: the trade window  // NAME 3 agree qwen+sonnet [quit]: what +0x164 gets
 	void Unknown_64E640();						// 0x64E640: the speech stopped, NpcSoundFileName emptied
 	void Unknown_64E7A0();						// 0x64E7A0: the full answer's window follows the mouse-over answer
@@ -64,8 +64,8 @@ public:
 	bool Unknown150;							// +0x150: Unknown154 to send (SELECT_TALK_TREE 85)
 	int SelectedResponse;								// +0x154: the Selection to send	// NAME 3 agree qwen+sonnet; was Unknown154
 	int QuitAction;								// +0x158: Quit_Talk_Tree when below 0	// NAME 3 agree qwen+sonnet; was Unknown158
-	RefCountPtr<TradeInterfaceClass> TradeWindow;			// +0x15C  // NAME 3 agree qwen+sonnet; was TradeUI: what it holds (0x650560)
-	RefCountPtr<InterfaceClass> ActiveUI;		// +0x160  // NAME 2 builder: the asserts' '!ActiveUI'
+	RefCountPtr<TradeInterface> TradeWindow;			// +0x15C  // NAME 3 agree qwen+sonnet; was TradeUI: what it holds (0x650560)
+	RefCountPtr<InterfaceMemberClass> ActiveUI;		// +0x160  // NAME 2 builder: the asserts' '!ActiveUI'
 	bool Unknown164;							// +0x164
 	RefCountPtr<DynamicWindowClass> Unknown168;	// +0x168 ('TALK_TREE_WINDOW')
 	bool Unknown16C[5];							// +0x16C: the answer was cut, by answer

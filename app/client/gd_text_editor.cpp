@@ -116,7 +116,7 @@ void Unknown_671300Class::Unknown_671740(bool on, float speed)
 	Unknown_66C360();
 }
 // @0x671790
-TextEditorGadget::TextEditorGadget(InterfaceClass *iface, const RefCountPtr<RenderObjClass> &model, const char *font, GadgetSlider *slider, int maxlen, const char *text) :
+TextEditorGadget::TextEditorGadget(InterfaceMemberClass *iface, const RefCountPtr<RenderObjClass> &model, const char *font, GadgetSlider *slider, int maxlen, const char *text) :  // NAME 2 builder [slider 2]
 	RenderObjGadgetClass(NULL, 0x105),
 	Unknown60(true),
 	Edit(NULL),

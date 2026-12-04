@@ -87,7 +87,7 @@
 static const char *Unknown_B79F04[] = { "", "", "Improved", "Advanced", "Expert", "Super", "Ultra", "Master", "Extreme", "Awesome" };	// NAME 1: neutral (D10)
 // @0x5482B0
 SkillPanelClass::SkillPanelClass(SpaceClientClass *client) :
-	Unknown5BB320Class(new UIMeshClass("TSI12C", 1), client),
+	MeshInterfaceClass(new UIMeshClass("TSI12C", 1), client),
 	UnknownAC(0),
 	UnknownB0(0),
 	UpgradeButton(NULL),

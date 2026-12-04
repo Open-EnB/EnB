@@ -213,7 +213,7 @@ void RenderObjGadgetClass::Unknown_78()
 	}
 }
 
-void RenderObjGadgetClass::Unknown_54(GadgetListManagerClass *manager, InterfaceClass *iface)
+void RenderObjGadgetClass::Unknown_54(GadgetListManagerClass *manager, InterfaceMemberClass *iface)
 {
 	Unknown_74();
 	GadgetClass::Unknown_54(manager, iface);

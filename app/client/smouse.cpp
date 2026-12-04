@@ -291,7 +291,7 @@ bool LoginUnknown18Class::End_Drag(SMouseDragClass *drag)
 **	declaration order (VC6 schedules the -1s first), the destructor and 0x5153B0 release the model in
 **	place (Release_Model's reference moved the load through eax), 0x515080 takes the cursor (ret 4) and
 **	reads +0x0C; 0x515320 (4 bytes) returns the cursor. Unbuilt: the views' defaults before 0x514FE0
-**	(next to mainview.cpp's), the unreferenced InterfaceClass subclass 0x515640 (table 0xAED2B4: slots
+**	(next to mainview.cpp's), the unreferenced InterfaceMemberClass subclass 0x515640 (table 0xAED2B4: slots
 **	+0x58 / +0x5C / +0x60 0x515840 / 0x515930 / 0x515980, destructor 0x5157A0) whose table pulls
 **	intrface.h's inline defaults 0x515690-0x515750 into this object.
 */

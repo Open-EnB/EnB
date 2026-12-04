@@ -22,7 +22,7 @@
 
 class SignalMap;
 class LayerClass;
-class InterfaceClass;
+class InterfaceMemberClass;
 class GadgetListManagerClass;
 class RenderObjClass;
 class UserClickIndicatorClass;
@@ -82,7 +82,7 @@ public:
 	virtual void Set_Owner(GadgetClass *owner) { Owner = owner; }		// +0x48 0x50AA40  // NAME 3 agree qwen+sonnet: neutral (D10): the member it sets
 	virtual GadgetClass *Get_Owner() { return(Owner); }					// +0x4C 0x50AA60  // NAME 3 agree qwen+sonnet: neutral (D10): the member it returns
 	virtual void Unknown_50() {}										// +0x50 0x50AA80
-	virtual void Unknown_54(GadgetListManagerClass *manager, InterfaceClass *iface);	// +0x54 0x6600F0 (FAIL_IF '!manager': onto the manager, 0x661700; 'InList')  // NAME 2 [manager]: the FAIL_IF's; NAME 1 [iface]: what intrface.cpp passes (its +0x78)
+	virtual void Unknown_54(GadgetListManagerClass *manager, InterfaceMemberClass *iface);	// +0x54 0x6600F0 (FAIL_IF '!manager': onto the manager, 0x661700; 'InList')  // NAME 2 builder [manager 2, iface 2]: the FAIL_IF's
 	virtual void Unknown_58(GadgetListManagerClass *manager);			// +0x58 0x660140 (FAIL_IF '!manager': off the manager, 0x6617E0)  // NAME 2 [manager]: the FAIL_IF's
 	virtual int Get_Id() { return(Id); }								// +0x5C 0x50AAA0  // NAME 3 agree qwen+sonnet: neutral (D10): the member it returns
 	virtual bool Is_Enabled() const { return(Enabled); }					// +0x60 0x50AAC0 (bit 5 of +0x2C: slot +0x40's)  // NAME 2 builder: gd_key_press.cpp's FAIL_IF 'Is_Enabled()' l.135, where it calls this slot  // NAME 5: thunk order probable, binary.md 5.11
@@ -107,7 +107,7 @@ public:
 	void Stop_Flashing();												// 0x6607D0 (the flash stopped, FlashingGadgetEvent)	// NAME 5 thunk probable; was Unknown_6607D0
 	void Update_Flash_Transform();												// 0x6608F0 (the flash's clone to the model's transform)	// NAME 5 thunk probable; was Unknown_6608F0
 	bool Is_Double_Clicked();												// 0x660940	// NAME 5 thunk probable; was Is_Unknown2C_00: (D10)
-	InterfaceClass *Get_Interface() { return(Unknown08); }				// (inline: gadget_list_manager.cpp's 0x661BB0 copies it)  // NAME 3 agree qwen+sonnet: neutral (D10): what it returns
+	InterfaceMemberClass *Get_Interface() { return(Unknown08); }				// (inline: gadget_list_manager.cpp's 0x661BB0 copies it)  // NAME 3 agree qwen+sonnet: neutral (D10): what it returns
 	bool Is_Mouse_Over() { return(Unknown2C_02); }					// (inline: gadget_list_manager.cpp's 0x661AA0)  // NAME 3 agree qwen+sonnet; was Is_Unknown2C_02: neutral (D10)
 	bool Is_Unknown2C_04() { return(Unknown2C_04); }					// (inline: 0x661AA0)  // NAME 1: neutral (D10)
 	bool Is_Unknown2C_06() { return(Unknown2C_06); }					// (inline: tooltip.cpp's 0x6AB5B0 / 0x6AB930, the short delay)  // NAME 1: neutral (D10)
@@ -119,7 +119,7 @@ public:
 	void Update_Flash();												// 0x6609A0 (FAIL_IF '!Flash': the flash's frame)	// NAME 3 agree qwen+sonnet; was Unknown_6609A0
 
 	int Id;																// +0x04 (from the counter 0xB8C9E0; slot +0x5C)  // NAME 2: what slot +0x2C writes into the event
-	InterfaceClass *Unknown08;											// +0x08 (slot +0x54's interface; 0x65F780 emits GadgetGroupToFrontEvent with it)
+	InterfaceMemberClass *Unknown08;											// +0x08 (slot +0x54's interface; 0x65F780 emits GadgetGroupToFrontEvent with it)  // NAME 2 builder
 	int Unknown0C;														// +0x0C (0x65FFA0 / 0x65FFC0)
 	unsigned int Mask;													// +0x10 (the constructor's; slot +0x34 masks with it)  // NAME 1: neutral (D10)
 	char *Unknown14;													// +0x14 (the tooltip's text: 0x65EFB0, 0x65F2D0; 0x65F320 returns it)
@@ -174,9 +174,9 @@ public:
 class GadgetGroupToFrontEvent  // NAME 5: the client's RTTI .?AVGadgetGroupToFrontEvent@@
 {
 public:
-	GadgetGroupToFrontEvent(InterfaceClass *iface) : Interface(iface) {}	// NAME 1 [iface]: neutral
+	GadgetGroupToFrontEvent(InterfaceMemberClass *iface) : Interface(iface) {}  // NAME 1 neutral [iface 1]: neutral
 
-	InterfaceClass *Interface;											// +0x00  // NAME 1: neutral (D10)
+	InterfaceMemberClass *Interface;											// +0x00  // NAME 1: neutral (D10)
 };
 
 extern GadgetClass *Unknown_BE5F24;										// 0xBE5F24 (held by the first button: slot +0x68)  // NAME 1: neutral (D10)

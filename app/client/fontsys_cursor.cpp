@@ -16,12 +16,12 @@
 
 #include "..\shared\unknown_4a1590.h"
 
-RefCountPtr<FontSysCursor> Unknown_685680(InterfaceClass *iface, const RefCountPtr<RenderObjClass> &unknown)
+RefCountPtr<FontSysCursor> Unknown_685680(InterfaceMemberClass *iface, const RefCountPtr<RenderObjClass> &unknown)  // NAME 1 neutral
 {
 	return Create_NEW(new FontSysCursor(iface, unknown));
 }
 
-FontSysCursor::FontSysCursor(InterfaceClass *iface, const RefCountPtr<RenderObjClass> &unknown) :
+FontSysCursor::FontSysCursor(InterfaceMemberClass *iface, const RefCountPtr<RenderObjClass> &unknown) :  // NAME 2 builder
 	Rectangle3DClass(Vector4(0, 0.7f, 0.1f, 0.5f), Vector4(0, 0, 1, 1)),
 	Scene(NULL),
 	Interface(iface)

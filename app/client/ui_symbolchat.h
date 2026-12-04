@@ -28,19 +28,19 @@ struct UISymbolChatOptionStruct	// NAME 1: neutral (D10)
 // ui_symbolchat.cpp's symbol chat menu, the group window's +0xAC (0xAC bytes, the group window's 0x594040 makes it;
 // tables 0xAF8A08 / 0xAF89FC / 0xAF89F0): SYMBOL_CHAT_WINDOW with a SYMBOL_CHAT_SECTION for each of the GENERIC, TEAM
 // and CONTEXT symbols of 'symbolchatdef.ini' ('fc_symbolchat.ini' its text)
-class UISymbolChatClass : public InterfaceClass	// NAME 2: the FAIL_IF's '!SymbolChatUI'
+class SymbolChatInterface : public InterfaceMemberClass  // NAME 5 thunk confirmed; was UISymbolChatClass: 8 of 9 slots land, chance 6.4e-19 (FS 2026-12-04)
 {
 public:
-	UISymbolChatClass(SpaceClientClass *client);				// 0x64A480 (0x594040)  // NAME 3 agree qwen+sonnet [client]; was sclient: what 0x594040 passes
-	virtual ~UISymbolChatClass();						// +0x00 0x64A7D0 (deleting 0x64A7A0)
+	SymbolChatInterface(SpaceClientClass *client);				// 0x64A480 (0x594040)  // NAME 5 thunk confirmed [client 2]; was sclient
+	virtual ~SymbolChatInterface();						// +0x00 0x64A7D0 (deleting 0x64A7A0)  // NAME 5 thunk confirmed
 	virtual void Activate();							// +0x58 0x64B050 (opened at the pointer, 'fontclick.wav')  // NAME 2 d24: override of the NAME 5 virtual
 	virtual void Deactivate();							// +0x5C 0x64B180	// NAME 5 thunk confirmed; was Unknown_5C: override of the slot the rows name (0x40182F, 0x403D5A, 0x40508D)
-	virtual void Unknown_60();							// +0x60 0x64B230 (closed by a click outside it)
-	virtual bool Process_Input(int key);					// +0x68 0x64B1C0 (a symbol chosen: kept in +0x84)  // NAME 1 [key]: InterfaceClass's  // NAME 2 d24: override of the NAME 5 virtual
-	virtual void Unknown_7C(UIViewClass *view, bool arg);	// +0x7C 0x64B200 (only onto another view)  // NAME 1 [view, arg]: InterfaceClass's
-	void Unknown_64A9B0();								// 0x64A9B0 (the symbols of 'symbolchatdef.ini' made)
-	void Unknown_64AF80();								// 0x64AF80 (the symbols removed)
-	void Unknown_64B2C0();								// 0x64B2C0 (the symbols rebuilt unless open; 0x594040, after its slot +0x54)
+	virtual void Unknown_60();							// +0x60 0x64B230 (closed by a click outside it)  // NAME 1 neutral
+	virtual bool Process_Input(int key);					// +0x68 0x64B1C0 (a symbol chosen: kept in +0x84)  // NAME 1 [key]: InterfaceMemberClass's  // NAME 2 d24: override of the NAME 5 virtual
+	virtual void Unknown_7C(UIViewClass *view, bool arg);	// +0x7C 0x64B200 (only onto another view)  // NAME 1 neutral [view 1, arg 1]: InterfaceMemberClass's
+	void Unknown_64A9B0();								// 0x64A9B0 (the symbols of 'symbolchatdef.ini' made)  // NAME 1 neutral
+	void Unknown_64AF80();								// 0x64AF80 (the symbols removed)  // NAME 1 neutral
+	void Unknown_64B2C0();								// 0x64B2C0 (the symbols rebuilt unless open; 0x594040, after its slot +0x54)  // NAME 1 neutral
 	int Get_Selected_Symbol(char *text, bool *leader);		// 0x64B2F0: the symbol picked, as text, and whether the leader sent it (0x596DB0)  // NAME 3 agree qwen+sonnet [text 1 neutral, leader 1 neutral]; was Unknown_64B2F0: what 0x596DB0 hands on
 	int Unknown84;										// +0x84 (the symbol chosen: 0x64B1C0)
 	RefCountPtr<DynamicWindowClass> Window;				// +0x88 (SYMBOL_CHAT_WINDOW)

@@ -35,7 +35,7 @@
 #include "..\..\ww3d2\ww3d.h"	// WW3D::Get_Frame_Time / Get_Sync_Time (0xBFAE3C / 0xBFAE40: WW3D::SyncTime / PreviousSyncTime, written by WW3D::Sync 0x918200, read inline)
 
 // gadget.cpp's gadget, gd_slider.cpp's slider, the buttons (gd_uimesh.h's ButtonGadgetClass) and the
-// check buttons (unknown_7e7e00.h's CheckBoxGadgetClass)
+// check buttons (unknown_7e7e00.h's CheckGadgetClass)
 #include "gadget.h"
 #include "gd_slider.h"
 #include "unknown_7e7e00.h"
@@ -91,8 +91,8 @@ static unsigned int MaxFilterRequests = 9;					// NAME 3 agree qwen+sonnet; was 
 static const float Unknown_AF2D18 = 1.0f;				// NAME 1: neutral (D10): what 0x5B3A70 stores (read from .rdata)
 
 
-UIManuClass::UIManuClass(StarbaseViewClass *view, const LayerClass &layer) :
-	Unknown5BB320Class(new UIMeshClass("TSM01A", true), (UIViewClass *)view, layer),
+ManufacturingInterface::ManufacturingInterface(StarbaseViewClass *view, const LayerClass &layer) :  // NAME 5 thunk confirmed
+	MeshInterfaceClass(new UIMeshClass("TSM01A", true), (UIViewClass *)view, layer),
 	StarbaseView(view),
 	ListSlider(NULL),
 	FirstRow(0),
@@ -133,7 +133,7 @@ UIManuClass::UIManuClass(StarbaseViewClass *view, const LayerClass &layer) :
 
 
 // NOT EXACT 0x5AFCD0: register (the loop's two pointers in edi / ebp the other way round)
-UIManuClass::~UIManuClass()
+ManufacturingInterface::~ManufacturingInterface()
 {
 	G_ASSERT(State == UI_CLOSED);
 	for (int i = 0; i < 3; i++) {
@@ -150,8 +150,8 @@ UIManuClass::~UIManuClass()
 	Unknown_BE67BC->Unload("FA_TSM01A.INI");
 }
 
-// The control keys event slot +0x54 registers (0x10 bytes) and what InterfaceClass +0x4C is, as far as this file calls it
-#include "control_key_list.h"	// ControlKeyListClass: InterfaceClass +0x4C (Add 0x721E60, Remove 0x721EF0), keyed by kernel.h's KernelEventClass
+// The control keys event slot +0x54 registers (0x10 bytes) and what InterfaceMemberClass +0x4C is, as far as this file calls it
+#include "control_key_list.h"	// ControlKeyListClass: InterfaceMemberClass +0x4C (Add 0x721E60, Remove 0x721EF0), keyed by kernel.h's KernelEventClass
 
 
 
@@ -195,9 +195,9 @@ static int Unknown_B818A8[] = { 18, 23, 28 };			// NAME 1: neutral (D10): the co
 
 
 // 0x5B0B40
-void UIManuClass::Unknown_7C(UIViewClass *view, bool arg)
+void ManufacturingInterface::Unknown_7C(UIViewClass *view, bool arg)  // NAME 1 neutral
 {
-	InterfaceClass::Unknown_7C(view, arg);
+	InterfaceMemberClass::Unknown_7C(view, arg);
 	if (Unknown0B4) {
 		Unknown0B4->Unknown_7C(view, arg);
 	}
@@ -219,7 +219,7 @@ void UIManuClass::Unknown_7C(UIViewClass *view, bool arg)
 
 
 
-void UIManuClass::Activate()
+void ManufacturingInterface::Activate()
 {
 	SpaceClientClass *sclient = Client->As_Space_Client();
 	int player_id; ((ClientClass *)Client)->Send_Packet(&ManufactureItemCatagoryPacketClass(player_id = sclient->PlayerID, 1));	// NAME 3 agree qwen+sonnet: neutral (D10)
@@ -252,7 +252,7 @@ void UIManuClass::Activate()
 		Unknown0B4->Activate();
 		ResultStrip->Activate();
 		OverStrip->Activate();
-		Unknown5BB320Class::Activate();
+		MeshInterfaceClass::Activate();
 		ClientObjectClass *target = Client->As_Space_Client()->Unknown_74BF80();
 		if (target) {
 			TargetAuxData = target->AuxData;
@@ -267,7 +267,7 @@ void UIManuClass::Activate()
 }
 
 // (the player id through client.h's Get_Unknown1138(), the accessor 0x74EDB0 reads; BD3, was an inline helper of this file)
-void UIManuClass::Deactivate()
+void ManufacturingInterface::Deactivate()
 {
 	State = UI_CLOSED;
 	StarbaseView->Unknown_69DC60();
@@ -283,7 +283,7 @@ void UIManuClass::Deactivate()
 	}
 	TargetAuxData = 0;
 	TheFontManager->Remove(InterfaceMesh->Peek_Mesh_Object());
-	Unknown5BB320Class::Deactivate();
+	MeshInterfaceClass::Deactivate();
 	sclient->Unknown_744560(0x18);
 	for (int i = 0; i < 10; i++) {
 		if (RowNameTexts[i]) {
@@ -295,7 +295,7 @@ void UIManuClass::Deactivate()
 	}
 }
 
-// (the check button, 0x7E7E70: unknown_7e7e00.h's CheckBoxGadgetClass)
+// (the check button, 0x7E7E70: unknown_7e7e00.h's CheckGadgetClass)
 
 
 
@@ -310,36 +310,36 @@ void UIManuClass::Deactivate()
 
 // The tech level filter buttons: one per level (0x70 bytes, table 0xAF2DF8) and the "all levels" one (0x6C bytes,
 // table 0xAF2EBC), made by 0x5B6410; a toggle calls the window back
-class UIManuTechLevelButtonClass : public CheckBoxGadgetClass	// NAME 1: neutral (D10)
+class UIManuTechLevelButtonClass : public CheckGadgetClass	// NAME 1: neutral (D10)
 {
 public:
-	UIManuTechLevelButtonClass(RenderObjClass *robj, LayerClass *layer, UIManuClass *owner, int tech_level) : CheckBoxGadgetClass(robj, *layer, 0x55), Owner(owner), TechLevel(tech_level) {}	// NAME 1 [robj, layer, owner]: neutral; NAME 2 builder [tech_level]: the FAIL_IF's
+	UIManuTechLevelButtonClass(RenderObjClass *robj, LayerClass *layer, ManufacturingInterface *owner, int tech_level) : CheckGadgetClass(robj, *layer, 0x55), Owner(owner), TechLevel(tech_level) {}  // NAME 1 neutral [robj 1, layer 1, owner 1, tech_level 2]: neutral
 	virtual bool Unknown_2C(KernelEventClass *event, float x, float y, unsigned int mask)	// +0x2C 0x5B6680: 0x5B67C0 when it toggled (inline: emitted after 0x5B6410)
 	{
-		bool result = CheckBoxGadgetClass::Unknown_2C(event, x, y, mask);
+		bool result = CheckGadgetClass::Unknown_2C(event, x, y, mask);  // NAME 2 builder
 		if (result) {
 			Owner->Set_Tech_Level_Filter(TechLevel, Checked, USER_INPUT);
 		}
 		return(result);
 	}
 
-	UIManuClass *Owner;									// +0x68  // NAME 3 agree qwen+sonnet: what it holds
+	ManufacturingInterface *Owner;									// +0x68  // NAME 3 agree qwen+sonnet: what it holds
 	int TechLevel;										// +0x6C (1..9)  // NAME 3 agree qwen+sonnet: the FAIL_IF's
 };
-class UIManuAllLevelsButtonClass : public CheckBoxGadgetClass	// NAME 1: neutral (D10)
+class UIManuAllLevelsButtonClass : public CheckGadgetClass	// NAME 1: neutral (D10)
 {
 public:
-	UIManuAllLevelsButtonClass(RenderObjClass *robj, LayerClass *layer, UIManuClass *owner) : CheckBoxGadgetClass(robj, *layer, 0x55), Owner(owner) {}	// NAME 1 [robj, layer, owner]: neutral
+	UIManuAllLevelsButtonClass(RenderObjClass *robj, LayerClass *layer, ManufacturingInterface *owner) : CheckGadgetClass(robj, *layer, 0x55), Owner(owner) {}  // NAME 1 neutral [robj 1, layer 1, owner 1]: neutral
 	virtual bool Unknown_2C(KernelEventClass *event, float x, float y, unsigned int mask)	// +0x2C 0x5B6720: 0x5B6A80 when it toggled (inline: emitted after 0x5B6410)
 	{
-		bool result = CheckBoxGadgetClass::Unknown_2C(event, x, y, mask);
+		bool result = CheckGadgetClass::Unknown_2C(event, x, y, mask);  // NAME 2 builder
 		if (result) {
 			Owner->Unknown_5B6A80(Checked, USER_INPUT);
 		}
 		return(result);
 	}
 
-	UIManuClass *Owner;									// +0x68  // NAME 3 agree qwen+sonnet: what it holds
+	ManufacturingInterface *Owner;									// +0x68  // NAME 3 agree qwen+sonnet: what it holds
 };
 
 #include "..\shared\ro_funcs.h"
@@ -393,7 +393,7 @@ static const char *Unknown_B81880[] = { "Manufacturing Target", "Attempt Succeed
 // (the set-field find by an AuxDataName: auxdata.h's Find_Valid; BD3, was this file's copy Unknown_Find_Valid)
 template<class C> inline const C *Find_Set_Target_Field(AuxDataClass *root, const AuxDataName &name) { return(Find_Valid<C>(root, name)); }	// one template level over auxdata.h's set find, for 0x5B4B10's ExpectedQuality find alone: the client calls that find (0x4138E0) out of line although the MinimumQuality / MaximumQuality finds right before it are inline, which this file compiles only with the fourth find one level deeper (direct: res 56; one diagnostic read more after it: res 16). What the level is in the client is not attested  // device (D302): inline-helper, holds 0x5B4B10  // NAME 2 builder [root 2, name 2]; was Unknown_Find_Valid over Unknown_Find_Valid_Field (two levels, the name built inside)
 // 0x5AFFC0
-void UIManuClass::Unknown_54()
+void ManufacturingInterface::Unknown_54()
 {
 	for (int id = 1; id < 7; id++) { ButtonGadgetClass *&button = Unknown0CC[id];
 		RefCountPtr<RenderObjClass> robj = Create_Get(InterfaceMesh->Peek_Object()->Get_Sub_Object_By_Name(Unknown_B81850[id - 1]));
@@ -476,7 +476,7 @@ void UIManuClass::Unknown_54()
 }
 
 // NOT EXACT: inline budget (in its inlined 0x5B3640 the client calls the first 'PreviousAttempts' set find 0x5B6DB0 out of line, ours that find's 0x5B70C0 with the set test inline; two register pairs before it) (0x5B1230)
-void UIManuClass::Unknown_60()
+void ManufacturingInterface::Unknown_60()
 {
 	Unknown_5B5320();
 	if (Unknown0BA8 != 0.0f) {
@@ -529,7 +529,7 @@ refresh:
 	Update_Buttons();
 slider:
 	Update_Scroll_Position();
-	Unknown5BB320Class::Unknown_60();
+	MeshInterfaceClass::Unknown_60();
 	for (int i = 0; i < 3; i++) {
 		CategoryColumns[i]->Unknown_5B7880();
 	}
@@ -543,7 +543,7 @@ slider:
 }
 
 // NOT EXACT: inline budget (in its inlined 0x5B3640 the client calls the first 'PreviousAttempts' set find 0x5B6DB0 and the second site's 0x5B3580 out of line, ours inlines one level more at each; the inlined 0x5B1ED0 before it is the client's) (0x5B16C0)
-bool UIManuClass::Process_Input(int key)
+bool ManufacturingInterface::Process_Input(int key)
 {
 	if (Unknown0BA8 != 0.0f) {
 		return(true);
@@ -645,7 +645,7 @@ bool UIManuClass::Process_Input(int key)
 
 
 // 0x5B1AF0
-void UIManuClass::Unknown_5B1AF0(int index, bool show, const char *text)
+void ManufacturingInterface::Unknown_5B1AF0(int index, bool show, const char *text)  // NAME 1 neutral
 {
 	int i = index; const char *name = Unknown_B81868[i]; RefCountPtr<FontSys> font = Create_Peek(TheFontManager->Get_Style(name, InterfaceMesh->Peek_Mesh_Object()));	// the index local: the same code out of line, but its inline copies in 0x5B5320 / 0x5B4850 load the name first as the client's
 	FAIL_IF(!font) return;
@@ -654,7 +654,7 @@ void UIManuClass::Unknown_5B1AF0(int index, bool show, const char *text)
 }
 
 // 0x5B1C20
-void UIManuClass::Unknown_5B1C20(int level)
+void ManufacturingInterface::Unknown_5B1C20(int level)  // NAME 1 neutral
 {
 	Unknown0BAD = false;
 	Clear_List();
@@ -702,7 +702,7 @@ void UIManuClass::Unknown_5B1C20(int level)
 
 
 // 0x5B1ED0
-void UIManuClass::Unknown_5B1ED0(int row)
+void ManufacturingInterface::Unknown_5B1ED0(int row)  // NAME 1 neutral
 {
 	if (ListCount != 0 && row < ListCount && CurrentLevel == 3) {
 		Unknown0B80[CurrentLevel] = FirstRow + row;
@@ -717,7 +717,7 @@ void UIManuClass::Unknown_5B1ED0(int row)
 }
 
 // 0x5B2060
-void UIManuClass::Unknown_5B2060(int index)
+void ManufacturingInterface::Unknown_5B2060(int index)  // NAME 1 neutral
 {
 	if (CurrentLevel < 3) {
 		if (CategoryColumns[CurrentLevel]->Buttons[index]->Is_Enabled()) {
@@ -738,7 +738,7 @@ void UIManuClass::Unknown_5B2060(int index)
 }
 
 // 0x5B21A0
-void UIManuClass::Highlight_Row(int row)
+void ManufacturingInterface::Highlight_Row(int row)
 {
 	if (Unknown0B80[CurrentLevel] == FirstRow + row) {
 		RowNameTexts[row]->Set_Has_Focus(true);
@@ -750,7 +750,7 @@ void UIManuClass::Highlight_Row(int row)
 }
 
 // 0x5B2230
-void UIManuClass::Unknown_5B2230()
+void ManufacturingInterface::Unknown_5B2230()
 {
 	if (TargetAuxData) {
 		if (CurrentLevel == 3) {
@@ -783,7 +783,7 @@ void UIManuClass::Unknown_5B2230()
 }
 
 // The 'Validity' set find (auxdata.h's), its find out of line as the client (0x5465C0); both branches end in Unknown0CC[1]'s slot +0x40 (0x5B271A)
-void UIManuClass::Update_Buttons()
+void ManufacturingInterface::Update_Buttons()
 {
 	RefCountPtr<FontSys> go;
 	for (int i = 0; i < 3; i++) {
@@ -813,7 +813,7 @@ void UIManuClass::Update_Buttons()
 }
 
 // 0x5B2820
-void UIManuClass::Unknown_5B2820()
+void ManufacturingInterface::Unknown_5B2820()
 {
 	CurrentLevel = -1;
 	Update_Filter_Buttons();
@@ -827,14 +827,14 @@ void UIManuClass::Unknown_5B2820()
 }
 
 // 0x5B28E0
-void UIManuClass::Set_Slider_Top(int top)
+void ManufacturingInterface::Set_Slider_Top(int top)
 {
 	ListSlider->Set_Range((float)top, 10.0f, true);
 	Update_Scroll_Position();
 }
 
 // 0x5B2950
-void UIManuClass::Update_Scroll_Position()
+void ManufacturingInterface::Update_Scroll_Position()
 {
 	int top = (int)ListSlider->Value;
 	if (FirstRow != top) {
@@ -844,7 +844,7 @@ void UIManuClass::Update_Scroll_Position()
 }
 
 // 0x5B2990
-void UIManuClass::Scroll_To_Pick()
+void ManufacturingInterface::Scroll_To_Pick()
 {
 	GadgetSlider *slider = ListSlider;
 	int top = (int)slider->Value;
@@ -862,7 +862,7 @@ void UIManuClass::Scroll_To_Pick()
 }
 
 // 0x5B2A80
-void UIManuClass::Unknown_5B2A80(char *name, char *text, int index)
+void ManufacturingInterface::Unknown_5B2A80(char *name, char *text, int index)  // NAME 1 neutral
 {
 	const char *entry;
 	if (index >= ListCount || (entry = ListNames[index]) == NULL) {
@@ -875,7 +875,7 @@ void UIManuClass::Unknown_5B2A80(char *name, char *text, int index)
 }
 
 // 0x5B2B40
-void UIManuClass::Clear_List()
+void ManufacturingInterface::Clear_List()
 {
 	for (unsigned int i = 0; i < 500; i++) {
 		ListNames[i] = "";
@@ -887,7 +887,7 @@ void UIManuClass::Clear_List()
 }
 
 // The set find out of line as the client (0x5467F0); the B98 test a switch (sub / dec); the dead size reads (D302 devices) send 0x5B2950 and the inlined checks' sizes out of line (five: one at case 0's end, four at case 1's; with Is_Valid / Is_Changed in the test none after Clear_List, KD: no other count or place of the 20 swept is exact)
-void UIManuClass::Unknown_5B2BD0(bool force)
+void ManufacturingInterface::Unknown_5B2BD0(bool force)  // NAME 1 neutral [force 2]
 {
 	if (!Unknown0BAD && CurrentLevel != 3) {
 		const UIManuCategoriesClass *categories = Find_Valid<UIManuCategoriesClass>(TargetAuxData, "PrimaryCategories");	// NAME 2 builder: the 'PrimaryCategories' field, when set
@@ -925,7 +925,7 @@ void UIManuClass::Unknown_5B2BD0(bool force)
 }
 
 // 0x5B2F20: the 'KnownFormula' list through auxdata.h's changed find (inlined into 0x5B5320, whose only call the client makes out of line)
-void UIManuClass::Unknown_5B2F20()
+void ManufacturingInterface::Unknown_5B2F20()
 {
 	if (!Unknown0BAD && CurrentLevel == 3) {
 
@@ -937,7 +937,7 @@ void UIManuClass::Unknown_5B2F20()
 }
 
 // NOT EXACT: order (the find and its out-of-line Cast 0x5B72B0 as the client's through the set test; the client loads Client and its vtable while it walks to the item id) (0x5B2FE0)
-void UIManuClass::Unknown_5B2FE0()
+void ManufacturingInterface::Unknown_5B2FE0()
 {
 	if (CurrentLevel == 3) {
 		int a = Unknown0B80[0];
@@ -956,7 +956,7 @@ void UIManuClass::Unknown_5B2FE0()
 }
 
 // 0x5B3260
-void UIManuClass::Unknown_5B3260(const UIManuListClass *list)
+void ManufacturingInterface::Unknown_5B3260(const UIManuListClass *list)
 {
 	int i = 0;
 	int pick = -1;
@@ -991,7 +991,7 @@ void UIManuClass::Unknown_5B3260(const UIManuListClass *list)
 }
 
 // 0x5B3580
-void UIManuClass::Update_Previous_Attempts(bool force)
+void ManufacturingInterface::Update_Previous_Attempts(bool force)
 {
 	if (Unknown0BAD) {
 		const UIManuListClass *list = Find_Valid<UIManuListClass>(TargetAuxData, "PreviousAttempts");	// NAME 2 builder: the 'PreviousAttempts' list, when set
@@ -1003,7 +1003,7 @@ void UIManuClass::Update_Previous_Attempts(bool force)
 }
 
 // 0x5B3640 the first 'PreviousAttempts' find written out (no force nor Unknown0BAD test in the client's code either way), the second 0x5B3580(true) inlined; both Casts out of line as the client's 0x5B7260 with one inline call between the finds (Clear_All_Picks, 0x5B2820's loop) and one after the second (Update_Buttons_And_Go_Button, a marked device): F3 b3-b6, no other count is exact. In its copies in 0x5B1230 / 0x5B16C0 the client cuts one level more (the set find 0x5B6DB0 called)
-void UIManuClass::Show_Previous_Attempts(bool all)
+void ManufacturingInterface::Show_Previous_Attempts(bool all)
 {
 	if (!Unknown0BAD) {
 		PendingItemId = -1;
@@ -1027,7 +1027,7 @@ void UIManuClass::Show_Previous_Attempts(bool all)
 }
 
 // 0x5B3850
-void UIManuClass::Unknown_5B3850()
+void ManufacturingInterface::Unknown_5B3850()
 {
 	int pick = Unknown0B80[3];
 	if (pick >= 0) {
@@ -1039,7 +1039,7 @@ void UIManuClass::Unknown_5B3850()
 }
 
 // 0x5B39B0
-void UIManuClass::Unknown_5B39B0(int item_id)
+void ManufacturingInterface::Unknown_5B39B0(int item_id)  // NAME 1 neutral
 {
 	if (item_id != -1) {
 		int player = Client->As_Space_Client()->PlayerID;
@@ -1050,7 +1050,7 @@ void UIManuClass::Unknown_5B39B0(int item_id)
 }
 
 // 0x5B3A70
-void UIManuClass::Start_Manufacture()
+void ManufacturingInterface::Start_Manufacture()
 {
 	if (Unknown0B80[3] >= 0) {
 		int player = Client->As_Space_Client()->PlayerID;
@@ -1068,7 +1068,7 @@ void UIManuClass::Start_Manufacture()
 }
 
 // 0x5B3B90
-bool UIManuClass::Is_Category_Empty(UIManuNodeClass *tree, int a)
+bool ManufacturingInterface::Is_Category_Empty(UIManuNodeClass *tree, int a)
 {
 	if (tree) {
 		UIManuLevel1Class *level1 = tree->Unknown084[a];
@@ -1083,7 +1083,7 @@ bool UIManuClass::Is_Category_Empty(UIManuNodeClass *tree, int a)
 }
 
 // 0x5B3CA0
-bool UIManuClass::Is_Subcategory_Empty(UIManuNodeClass *tree, int a, int b)
+bool ManufacturingInterface::Is_Subcategory_Empty(UIManuNodeClass *tree, int a, int b)
 {
 	if (tree) {
 		UIManuLevel2Class *level2 = tree->Unknown084[a]->Unknown1A8[b];
@@ -1098,7 +1098,7 @@ bool UIManuClass::Is_Subcategory_Empty(UIManuNodeClass *tree, int a, int b)
 }
 
 // 0x5B3D70
-bool UIManuClass::Unknown_5B3D70(UIManuNodeClass *tree, int a, int b, int c)
+bool ManufacturingInterface::Unknown_5B3D70(UIManuNodeClass *tree, int a, int b, int c)  // NAME 1 neutral
 {
 	if (tree) {
 		UIManuItemClass *item = tree->Unknown084[a]->Unknown1A8[b]->Unknown230[c];
@@ -1113,7 +1113,7 @@ bool UIManuClass::Unknown_5B3D70(UIManuNodeClass *tree, int a, int b, int c)
 }
 
 // NOT EXACT: inline budget (the find out of line as the client's, 0x5467F0; the first two passes are 0x5B3B90 / 0x5B3CA0 inlined, calling 0x5B3CA0 / 0x5B3D70 as the client; left: the third pass's inlined 0x5B3D70, whose vector size the client calls out of line) (0x5B3E00)
-void UIManuClass::Unknown_5B3E00()
+void ManufacturingInterface::Unknown_5B3E00()
 {
 
 	const UIManuCategoriesClass *categories = Find_Valid<UIManuCategoriesClass>(TargetAuxData, "PrimaryCategories");	// NAME 2 builder: the 'PrimaryCategories' field, when set
@@ -1196,7 +1196,7 @@ void UIManuClass::Unknown_5B3E00()
 }
 
 // 0x5B42F0
-void UIManuClass::Update_Category_Icon(int level)
+void ManufacturingInterface::Update_Category_Icon(int level)
 {
 	char name[64];
 	char file[64];
@@ -1249,8 +1249,8 @@ void UIManuClass::Update_Category_Icon(int level)
 	}
 }
 
-// The set finds (auxdata.h's), out of line as the client's; the picks and the three icons through UIManuClass's inline Set_Selection and Update_Category_Icons, as ui_analyze's sister screen 0x545E40 (0x5B4680)
-void UIManuClass::Unknown_5B4680()
+// The set finds (auxdata.h's), out of line as the client's; the picks and the three icons through ManufacturingInterface's inline Set_Selection and Update_Category_Icons, as ui_analyze's sister screen 0x545E40 (0x5B4680)
+void ManufacturingInterface::Unknown_5B4680()
 {
 	const UIManuCurrentCategoryClass *current = Find_Valid<UIManuCurrentCategoryClass>(TargetAuxData, "CurrentItemCategory");	// NAME 2 builder: the 'CurrentItemCategory' field, when set
 	if (current) {
@@ -1281,7 +1281,7 @@ void UIManuClass::Unknown_5B4680()
 
 
 // 0x5B4850
-void UIManuClass::Unknown_5B4850()
+void ManufacturingInterface::Unknown_5B4850()
 {
 	int player = Client->As_Space_Client()->PlayerID;
 	((ClientClass *)Client)->Send_Packet(&ManufactureActionPacketClass(player, 0));
@@ -1292,7 +1292,7 @@ void UIManuClass::Unknown_5B4850()
 	Unknown_5B1AF0(3, true, "");
 }
 
-inline bool UIManuClass::Unknown_All_Levels_Checked()
+inline bool ManufacturingInterface::Unknown_All_Levels_Checked()
 {
 	int i;
 	for (i = 1; i < NUM_TECH_LEVEL_FILTER_CHECK_BUTTONS; i++) {
@@ -1449,7 +1449,7 @@ inline bool UIManuClass::Unknown_All_Levels_Checked()
 
 
 // 0x5B4B10 the five fields on auxdata.h's set find with the literal (the client's three name slots {NegotiatedCost, MinimumQuality} {MaximumQuality} {ExpectedQuality, TechLevelFilterBitfield} are those of five function-level temporaries), the values through Get_Value(); the client calls the first and the fourth find out of line (0x4138E0): the first by its place, the fourth through Find_Set_Target_Field (a marked device). F3 c1-c4
-void UIManuClass::Unknown_5B4B10()
+void ManufacturingInterface::Unknown_5B4B10()  // NAME 1 neutral
 {
 	MoneyType cost;	// NAME 2 builder
 	const DeltaMoney *negotiated = Find_Valid<DeltaMoney>(TargetAuxData, "NegotiatedCost");	// NAME 2 builder
@@ -1560,7 +1560,7 @@ static std::string Get_Validity_Message(int validity)	// NAME 3 agree qwen+sonne
 }
 
 // @0x5B5320
-void UIManuClass::Unknown_5B5320()
+void ManufacturingInterface::Unknown_5B5320()
 {	const DeltaTemplate<UnknownB01394Enum> *validity = Find_Changed<DeltaTemplate<UnknownB01394Enum> >(TargetAuxData, "Validity");	// NAME 2 builder: the 'Validity' field, when changed
 	if (validity) {
 		int value = validity->Get_Value(); std::string reason = Get_Validity_Message(value);	// NAME 2 builder [value, reason]
@@ -1717,16 +1717,16 @@ void UIManuClass::Unknown_5B5320()
 
 
 // 0x5B6410
-CheckBoxGadgetClass *UIManuClass::Create_Tech_Level_Button(int id, const char *bttn_name, int tech_level, bool plain)
+CheckGadgetClass *ManufacturingInterface::Create_Tech_Level_Button(int id, const char *bttn_name, int tech_level, bool plain)
 {
 	FAIL_IF(!bttn_name || !*bttn_name) return(NULL);
 
 	RefCountPtr<RenderObjClass> robj = Create_Get(InterfaceMesh->Peek_Object()->Get_Sub_Object_By_Name(bttn_name));
 	FAIL_IF(!robj) return(NULL);
 	Unknown_496AE0(robj.Peek(), 0);
-	CheckBoxGadgetClass *button;
+	CheckGadgetClass *button;  // NAME 2 builder
 	if (plain) {
-		button = new CheckBoxGadgetClass(robj.Peek(), Layer, 0);
+		button = new CheckGadgetClass(robj.Peek(), Layer, 0);
 	} else if (tech_level == NUM_TECH_LEVEL_FILTER_CHECK_BUTTONS) {
 		button = new UIManuAllLevelsButtonClass(robj.Peek(), &Layer, this);
 	} else {
@@ -1741,7 +1741,7 @@ CheckBoxGadgetClass *UIManuClass::Create_Tech_Level_Button(int id, const char *b
 
 
 
-void UIManuClass::Set_Tech_Level_Filter(int tech_level, bool on, int source)
+void ManufacturingInterface::Set_Tech_Level_Filter(int tech_level, bool on, int source)
 {
 	FAIL_IF(tech_level < 1 || tech_level >= NUM_TECH_LEVEL_FILTER_CHECK_BUTTONS) return;
 	bool checked = TechLevelFilters[tech_level - 1].OnButton->Checked;
@@ -1790,7 +1790,7 @@ void UIManuClass::Set_Tech_Level_Filter(int tech_level, bool on, int source)
 
 
 // 0x5B6A80
-void UIManuClass::Unknown_5B6A80(bool on, int source)
+void ManufacturingInterface::Unknown_5B6A80(bool on, int source)  // NAME 1 neutral
 {
 	if (source == USER_INPUT) {
 		int player = ((ClientClass *)Client)->PlayerID;
@@ -1814,7 +1814,7 @@ void UIManuClass::Unknown_5B6A80(bool on, int source)
 }
 
 // 0x5B6CA0
-void UIManuClass::Update_Filter_Buttons()
+void ManufacturingInterface::Update_Filter_Buttons()
 {
 	bool on = (!Unknown0BAD && CurrentLevel == 3 && FilterRequestCount <= MaxFilterRequests) ? true : false;
 	for (int i = 0; i < 10; i++) {
@@ -1829,7 +1829,7 @@ void UIManuClass::Update_Filter_Buttons()
 
 
 // 0x5B6D30
-void UIManuClass::Unknown_5B6D30()
+void ManufacturingInterface::Unknown_5B6D30()
 {
 	FAIL_IF(!Client) return;
 	FAIL_IF(!Client->As_Space_Client()) return;
@@ -1841,8 +1841,8 @@ void UIManuClass::Unknown_5B6D30()
 **
 **	This file is a reconstruction from the retail client.exe (SHA-256 249f8524...51c4). Original location:
 **	e:\build\beta\G\app\Client\ui_manu.cpp (its __FILE__). Client 0x5AFA00-0x5B6D8E: the manufacturing window
-**	UIManuClass (ui_manu.h), over sclient.h's interface base Unknown5BB320Class through its second constructor
-**	0x5BB250 (a view and a layer). The constructor's three tables 0xAF2D4C / 0xAF2D40 / 0xAF2D34 are InterfaceClass's
+**	ManufacturingInterface (ui_manu.h), over sclient.h's interface base MeshInterfaceClass through its second constructor
+**	0x5BB250 (a view and a layer). The constructor's three tables 0xAF2D4C / 0xAF2D40 / 0xAF2D34 are InterfaceMemberClass's
 **	three (slots +0x54 0x5AFFC0, +0x58 0x5B0BB0, +0x5C 0x5B10A0, +0x60 0x5B1230, +0x68 0x5B16C0, +0x7C 0x5B0B40).
 **
 **	The asserts sit on the client's lines (D25): 'State == UI_CLOSED' 138, '!font' 651 (0x5B1AF0, inlined in five

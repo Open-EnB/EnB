@@ -1,7 +1,7 @@
 // Earth & Beyond client (reconstruction): app\Client\ui_talkt.cpp (the client's __FILE__ 0xB8BC9C). Notes at the end.
 #include <stdio.h>
 #include <string>
-#include "ui_trade.h"	// TradeInterfaceClass (0x650560; before sclient.h: pdaint.h first)
+#include "ui_trade.h"	// TradeInterface (0x650560; before sclient.h: pdaint.h first)
 #include "rendobj.h"
 #include "layer.h"
 #include "aabox.h"
@@ -43,7 +43,7 @@
 #include "..\shared\unknown_4a1590.h"
 #include "..\input\input.h"	// Clear_Input_Queue (0x42EB20)
 #include "..\shared\ro_funcs.h"	// Unknown_497300 (ro_funcs.cpp)
-#include "control_key_list.h"	// ControlKeyListClass: InterfaceClass +0x4C (Add 0x721E60, Remove 0x721EF0), keyed by kernel.h's KernelEventClass
+#include "control_key_list.h"	// ControlKeyListClass: InterfaceMemberClass +0x4C (Add 0x721E60, Remove 0x721EF0), keyed by kernel.h's KernelEventClass
 
 
 
@@ -67,7 +67,7 @@ inline bool Is_Hovered_Front(GadgetClass *gadget) { return((bool)(gadget->Is_Mou
 
 // NOT EXACT: 0x64B6E0 (the constructor: the +0x174 stores scheduled after the fill's setup)
 TalkTreeInterface::TalkTreeInterface(SpaceClientClass *client, int mode) :
-	Unknown5BB320Class(new UIMeshClass(Mesh_Names[mode], 1), client),
+	MeshInterfaceClass(new UIMeshClass(Mesh_Names[mode], 1), client),
 	Mode(mode),
 	IniFileName(NULL),
 	NPCLineWidth(0),
@@ -280,7 +280,7 @@ void TalkTreeInterface::Activate()
 			Unknown_64EDC0(true);
 		}
 		QuitAction = 0;
-		Unknown5BB320Class::Activate();
+		MeshInterfaceClass::Activate();
 	}
 }
 
@@ -339,7 +339,7 @@ void TalkTreeInterface::Deactivate()
 	Unknown_64E640();
 	Unknown_64D100();
 	if (Is_Active()) {
-		Unknown5BB320Class::Deactivate();
+		MeshInterfaceClass::Deactivate();
 	}
 }
 
@@ -350,7 +350,7 @@ void TalkTreeInterface::Unknown_7C(UIViewClass *view, bool arg)
 		if (TradeWindow) {
 			TradeWindow->Unknown_7C(view, false);
 		}
-		Unknown5BB320Class::Unknown_7C(view, arg);
+		MeshInterfaceClass::Unknown_7C(view, arg);
 	}
 }
 
@@ -618,7 +618,7 @@ bool TalkTreeInterface::Process_Input(int event_id)
 // 0x64D770; D272: the two dead NpcSoundFileName.max_size() reads before the erase are not the client's: a budget device, with them the erase's nested _Grow calls max_size out of line as the client does (one read changes nothing, four send more out)
 void TalkTreeInterface::Unknown_60()
 {
-	Unknown5BB320Class::Unknown_60();
+	MeshInterfaceClass::Unknown_60();
 	if (Unknown150) {
 		int response = SelectedResponse;
 		Unknown150 = false;
@@ -798,7 +798,7 @@ bool TalkTreeInterface::Unknown_64DF80(bool clear)
 }
 
 // 0x64E370
-void TalkTreeInterface::Unknown_64E370(const RefCountPtr<InterfaceClass> &ui, bool quit)
+void TalkTreeInterface::Unknown_64E370(const RefCountPtr<InterfaceMemberClass> &ui, bool quit)  // NAME 1 neutral
 {
 	if (!Active) {
 		Activate();
@@ -820,7 +820,7 @@ void TalkTreeInterface::Unknown_64E370(const RefCountPtr<InterfaceClass> &ui, bo
 void TalkTreeInterface::Unknown_64E430(bool quit)
 {
 	if (!TradeWindow) {
-		TradeWindow = Create_NEW(new TradeInterfaceClass(Client->As_Space_Client()));
+		TradeWindow = Create_NEW(new TradeInterface(Client->As_Space_Client()));
 		TradeWindow->Unknown_54();
 	}
 	Unknown_64E370(TradeWindow, quit);
@@ -931,7 +931,7 @@ void TalkTreeInterface::Unknown_64EDC0(bool more_text)
 bool TalkTreeInterface::Unknown_64EEA0()
 {
 	if (ActiveUI) {
-		return(ActiveUI.Peek() == (InterfaceClass *)TradeWindow.Peek());
+		return(ActiveUI.Peek() == (InterfaceMemberClass *)TradeWindow.Peek());
 	}
 	return(false);
 }
@@ -953,5 +953,5 @@ void TalkTreeInterface::Unknown_64EED0()
 ** 0x64B6E0 to the response vector's destructor 0x64EF40 and its COMDATs; ui_talkt_space.cpp follows at 0x64F310.
 ** Line 267's FAIL_IF '!NPCName' and line 812's G_ASSERT '!ActiveUI' occur twice: 0x64C7B0 and 0x64E370 inlined in their callers.
 ** Member names come from the asserts where they have one ('Buttons[BTTN_MORE]', 'NPCLines[lp]', 'NPCSpeechHandle', 'ActiveUI',
-** 'Responses'); TradeInterfaceClass is ui_trade.h's (0x650560; the local stand-in retired 2026-11-14, O23).
+** 'Responses'); TradeInterface is ui_trade.h's (0x650560; the local stand-in retired 2026-11-14, O23).
 */

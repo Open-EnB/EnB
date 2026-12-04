@@ -11,21 +11,21 @@
 class UnknownTextGadgetClass;
 
 // The private channel's password window (0xC4 bytes, tables 0xAF683C / 0xAF6830 / 0xAF6824)
-class UIRadioEntryClass : public ChatPanelUIBase	// NAME 3 agree qwen+sonnet: (2 d24) / class-from-file (D24) for app\client\ui_radio_entry.cpp
+class RadioEntryInterface : public ChatPanelUIBase  // NAME 5 thunk confirmed; was UIRadioEntryClass: 7 of 8 slots land, chance 6.8e-16 (FS 2026-12-04)
 {
 public:
-	UIRadioEntryClass(SpaceClientClass *client, int state);		// 0x5E6290 (deleting 0x5E6300)  // NAME 3 agree qwen+sonnet [client 1 neutral, state 1 neutral]: what the members hold
-	virtual ~UIRadioEntryClass();						// 0x5E6330
-	virtual void Unknown_54();							// +0x54 0x5E63C0 ('cht04': the buttons 'EXIT', 'TEXT_FIELD00', 'TEXT_FIELD01', 'BUTTON02', 'BUTTON03', the text boxes)
+	RadioEntryInterface(SpaceClientClass *client, int state);		// 0x5E6290 (deleting 0x5E6300)  // NAME 3 agree qwen+sonnet [client 1 neutral, state 1 neutral]: what the members hold
+	virtual ~RadioEntryInterface();						// 0x5E6330  // NAME 5 thunk confirmed
+	virtual void Unknown_54();							// +0x54 0x5E63C0 ('cht04': the buttons 'EXIT', 'TEXT_FIELD00', 'TEXT_FIELD01', 'BUTTON02', 'BUTTON03', the text boxes)  // NAME 1 neutral
 	virtual void Activate();							// +0x58 0x5E6610  // NAME 2 d24: override of the NAME 5 virtual
 	virtual void Deactivate();							// +0x5C 0x5E66E0	// NAME 5 thunk confirmed; was Unknown_5C: override of the slot the rows name (0x40182F, 0x403D5A, 0x40508D)
-	virtual void Unknown_60();							// +0x60 0x5E6700 (every frame: the text boxes; enter moves on, then sends)
-	virtual bool Process_Input(int key);					// +0x68 0x5E6840 (1 exit; 2, 3 the text boxes; 4 cancel; 5 OK: 0x5E6A20)  // NAME 2 d24 [key 3 agree]: InterfaceClass's / override of the NAME 5 virtual
+	virtual void Unknown_60();							// +0x60 0x5E6700 (every frame: the text boxes; enter moves on, then sends)  // NAME 1 neutral
+	virtual bool Process_Input(int key);					// +0x68 0x5E6840 (1 exit; 2, 3 the text boxes; 4 cancel; 5 OK: 0x5E6A20)  // NAME 2 d24 [key 3 agree]: InterfaceMemberClass's / override of the NAME 5 virtual
 	void Unknown_5E6A20(int key);						// 0x5E6A20 (cancel or OK per state)  // NAME 3 agree qwen+sonnet [key]: what 0x5E6840 passes
 	void Unknown_5E6B10(RefCountPtr<FontSys> font, const char *text);	// 0x5E6B10  // NAME 3 agree qwen+sonnet [font, text 1 neutral]: neutral
-	void Unknown_5E6BA0();								// 0x5E6BA0 (the title, the message and the boxes' labels per state)
-	void Unknown_5E6EC0();								// 0x5E6EC0 (chat request 6: the channel and the password typed)
-	void Unknown_5E70A0();								// 0x5E70A0 (chat request 22: the new password, both boxes equal)
+	void Unknown_5E6BA0();								// 0x5E6BA0 (the title, the message and the boxes' labels per state)  // NAME 1 neutral
+	void Unknown_5E6EC0();								// 0x5E6EC0 (chat request 6: the channel and the password typed)  // NAME 1 neutral
+	void Unknown_5E70A0();								// 0x5E70A0 (chat request 22: the new password, both boxes equal)  // NAME 1 neutral
 
 	int State;											// +0xA0 (0 the channel needs a password, 1 the password was wrong, 2 create one)  // NAME 3 agree qwen+sonnet: neutral (D10)
 	UnknownTextGadgetClass *PasswordGadget;					// +0xA4 'TEXTFIELD00_Cht04' (id 7)  // NAME 5: the assert's

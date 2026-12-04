@@ -13,7 +13,7 @@ class GadgetClass;			// gadget.cpp's
 class GadgetSlider;			// gd_slider.h's
 class FontSys;				// fontmanager.h's
 class ClientObjectClass;	// co.h's
-class UIStringEntryClass;	// sclient.h's: the text entry (ui_ptrade.cpp's credits entry; here 'Ignore Player')
+class StringEntryInterface;	// sclient.h's: the text entry (ui_ptrade.cpp's credits entry; here 'Ignore Player')
 
 // ui_playeropt.cpp's player options window: the ignore list (0x114 bytes; constructor 0x5D8C40 over
 // ui_chat_panel_base.cpp's 0x56D280, destructor 0x5D8E90, tables 0xAF58B0 / 0xAF58A4 / 0xAF5898)
@@ -26,8 +26,8 @@ public:
 	virtual void Activate();							// +0x58 0x5D9410 (activated: both lists emptied, request 0x17 sent, the buttons on)  // NAME 5: thunk order probable, binary.md 5.11
 	virtual void Deactivate();							// +0x5C 0x5D9610 (deactivated: the buttons off, both lists emptied)	// NAME 5 thunk confirmed; was Unknown_5C
 	virtual void Unknown_60();							// +0x60 0x5D9730 (every frame)
-	virtual bool Process_Input(int key);					// +0x68 0x5D9870 (the buttons 1-4, the rows 6-12)  // NAME 2 d24 [key 3 agree]: InterfaceClass's / override of the NAME 5 virtual
-	virtual void Unknown_7C(UIViewClass *view, bool arg);	// +0x7C 0x5D99F0 (the entry moved too)  // NAME 1 [view, arg]: InterfaceClass's
+	virtual bool Process_Input(int key);					// +0x68 0x5D9870 (the buttons 1-4, the rows 6-12)  // NAME 2 d24 [key 3 agree]: InterfaceMemberClass's / override of the NAME 5 virtual
+	virtual void Unknown_7C(UIViewClass *view, bool arg);	// +0x7C 0x5D99F0 (the entry moved too)  // NAME 1 neutral [view 1, arg 1]: InterfaceMemberClass's
 	void Unknown_5D9A40(int count);						// 0x5D9A40 (the slider over count rows, 7 shown)  // NAME 3 agree qwen+sonnet [count]: neutral
 	void Unknown_5D9AC0();								// 0x5D9AC0 (Top from the slider's value; the rows refreshed when it moved)
 	void Unknown_5D9B10();								// 0x5D9B10 (the rows from Top)
@@ -50,7 +50,7 @@ public:
 	GadgetSlider *Slider;								// +0xA0 (0xE)  // NAME 3 agree qwen+sonnet: neutral
 	int Top;											// +0xA4 (the first row's index: the slider's value)  // NAME 3 agree qwen+sonnet: as ui_friends.h's
 	int Selection;										// +0xA8 (-1 from the constructor)  // NAME 2 builder: the assert's
-	RefCountPtr<UIStringEntryClass> IgnoreEntry;		// +0xAC ('Ignore Player')	// NAME 3 agree qwen+sonnet; was Unknown0AC
+	RefCountPtr<StringEntryInterface> IgnoreEntry;		// +0xAC ('Ignore Player')	// NAME 3 agree qwen+sonnet; was Unknown0AC
 	std::vector<std::string> SortedNames;				// +0xB0 the names, sorted (the assert's 'list_size')	// NAME 3 agree qwen+sonnet; was Unknown0B0
 	std::list<std::string> Unknown0C0;					// +0xC0 the names as received
 	GadgetClass *ButtonGadgets[4];							// +0xCC the buttons ('exit', 'button01' .. 'button03', ids 1-4)	// NAME 3 agree qwen+sonnet; was Unknown0CC

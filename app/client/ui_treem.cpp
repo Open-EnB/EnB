@@ -54,7 +54,7 @@
 
 
 UITreeMClass::UITreeMClass(UIMeshClass &mesh, UIViewClass *view, LayerClass *layer, const char *format, bool owns_strings) :
-	InterfaceClass(view, layer->Scene),
+	InterfaceMemberClass(view, layer->Scene),
 	Lines(16),
 	Opened(NULL),
 	TopIndex(0),
@@ -168,7 +168,7 @@ void UITreeMClass::Activate()
 		InterfaceSortScopeClass sort(this);
 		Refresh();
 		Update_Scroll_Bar();
-		InterfaceClass::Activate();
+		InterfaceMemberClass::Activate();
 	}
 }
 
@@ -176,7 +176,7 @@ void UITreeMClass::Activate()
 void UITreeMClass::Deactivate()
 {
 	if (Active) {
-		InterfaceClass::Deactivate();
+		InterfaceMemberClass::Deactivate();
 	}
 }
 

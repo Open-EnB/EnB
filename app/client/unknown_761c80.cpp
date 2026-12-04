@@ -9,7 +9,7 @@
 #include "camera.h"
 
 // @0x761C80
-Unknown761C80Class::Unknown761C80Class() :
+LightSceneClass::LightSceneClass() :
 	Light(NULL),
 	DefaultLightEnvironment(NULL),
 	FillIntensity(0.5f),
@@ -29,7 +29,7 @@ Unknown761C80Class::Unknown761C80Class() :
 }
 
 // @0x761F70
-Unknown761C80Class::~Unknown761C80Class()
+LightSceneClass::~LightSceneClass()
 {
 	if (Light) {
 		Light->Release_Ref();
@@ -47,7 +47,7 @@ Unknown761C80Class::~Unknown761C80Class()
 }
 
 // @0x7621A0
-void Unknown761C80Class::Add_Light_Environment(RenderObjClass *obj)
+void LightSceneClass::Add_Light_Environment(RenderObjClass *obj)  // NAME 2 builder [obj 2]
 {
 	LightEnvironmentClass *env = new LightEnvironmentClass;
 	env->Set_Fill_Intensity(0.66f);
@@ -55,7 +55,7 @@ void Unknown761C80Class::Add_Light_Environment(RenderObjClass *obj)
 }
 
 // @0x7623D0
-void Unknown761C80Class::Add_Render_Object(RenderObjClass *obj)
+void LightSceneClass::Add_Render_Object(RenderObjClass *obj)
 {
 	SceneClass::Add_Render_Object(obj);
 	RenderList.Add(obj);
@@ -64,14 +64,14 @@ void Unknown761C80Class::Add_Render_Object(RenderObjClass *obj)
 // @0x762410
 
 
-void Unknown761C80Class::Remove_Render_Object(RenderObjClass *obj) {
+void LightSceneClass::Remove_Render_Object(RenderObjClass *obj) {
 	SimpleSceneClass::Remove_Render_Object(obj);
 	LightEnvironmentClass *env = Get_Light_Environment(obj); if (env != NULL) { delete env;
 		LightEnvironmentMap.erase(obj); LightEnvironmentMap.size(); }
 }
 
 // @0x762520
-void Unknown761C80Class::Customized_Render(RenderInfoClass &rinfo)
+void LightSceneClass::Customized_Render(RenderInfoClass &rinfo)
 {
 	if (!Visibility_Checked) {
 		Visibility_Check(&rinfo.Camera);
@@ -114,7 +114,7 @@ void Unknown761C80Class::Customized_Render(RenderInfoClass &rinfo)
 }
 
 // @0x762790
-LightEnvironmentClass *Unknown761C80Class::Get_Light_Environment(RenderObjClass *obj)
+LightEnvironmentClass *LightSceneClass::Get_Light_Environment(RenderObjClass *obj)  // NAME 2 builder [obj 2]
 {
 	std::hash_map<RenderObjClass *, LightEnvironmentClass *>::const_iterator it = LightEnvironmentMap.find(obj);
 	if (it == LightEnvironmentMap.end()) {
@@ -124,7 +124,7 @@ LightEnvironmentClass *Unknown761C80Class::Get_Light_Environment(RenderObjClass 
 }
 
 // @0x762800
-void Unknown761C80Class::Remove_Light_Environment(RenderObjClass *obj)
+void LightSceneClass::Remove_Light_Environment(RenderObjClass *obj)  // NAME 2 builder [obj 2]
 {
 	LightEnvironmentClass *env = Get_Light_Environment(obj);
 	if (env != NULL) {
@@ -134,13 +134,13 @@ void Unknown761C80Class::Remove_Light_Environment(RenderObjClass *obj)
 }
 
 // @0x762920
-void Unknown761C80Class::Set_Fill_Intensity(float intensity)
+void LightSceneClass::Set_Fill_Intensity(float intensity)  // NAME 2 builder [intensity 2]
 {
 	FillIntensity = intensity;
 }
 
 // @0x762940
-void Unknown761C80Class::Set_Ambient_Color(const Vector3 &color)
+void LightSceneClass::Set_Ambient_Color(const Vector3 &color)  // NAME 2 builder [color 2]
 {
 	AmbientColor = color;
 }

@@ -19,7 +19,7 @@ public:
 	virtual ~UIPetitionAvatarPipClass();				// 0x5D41D0
 	virtual void Unknown_54();							// +0x54 0x5D4310 (FAIL_IF '!Interface_Mesh()', G_ASSERT 'avatar_vp': the avatar 'Megan' and its PIP over 'Avatar')
 	virtual void Activate();							// +0x58 0x5D45D0 (the base's, then the PIP shows the avatar)  // NAME 2 d24: override of the NAME 5 virtual
-	virtual void Deactivate();							// +0x5C 0x5D42E0 (InterfaceClass's, then the PIP's model off)	// NAME 5 thunk confirmed; was Unknown_5C: override of the slot the rows name (0x40182F, 0x403D5A, 0x40508D)
+	virtual void Deactivate();							// +0x5C 0x5D42E0 (InterfaceMemberClass's, then the PIP's model off)	// NAME 5 thunk confirmed; was Unknown_5C: override of the slot the rows name (0x40182F, 0x403D5A, 0x40508D)
 	virtual void Unknown_60();							// +0x60 0x5D4660 (the PIP shows the avatar)
 
 	RefCountPtr<AvatarClass> Avatar;		// +0xA0 (the avatar 'Megan' Unknown_54 makes)  // NAME 3 agree qwen+sonnet: what it holds

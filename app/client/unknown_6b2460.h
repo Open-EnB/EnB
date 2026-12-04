@@ -23,8 +23,8 @@ public:
 	virtual void Activate();							// +0x58 0x6B2AB0 (activated: the list emptied, the buttons on)  // NAME 2 d24: override of the NAME 5 virtual
 	virtual void Deactivate();							// +0x5C 0x6B2C30 (deactivated: the buttons off, the list emptied)	// NAME 5 thunk confirmed; was Unknown_5C: override of the slot the rows name (0x40182F, 0x403D5A, 0x40508D)
 	virtual void Unknown_60();							// +0x60 0x6B2D10 (every frame: the slider, the rows lit)
-	virtual bool Process_Input(int key);					// +0x68 0x6B2DF0 (1 exit; 2 'Reset'; 3 'Reset All'; 6-12 the rows)  // NAME 2 d24 [key 3 agree]: InterfaceClass's / override of the NAME 5 virtual
-	virtual void Unknown_7C(UIViewClass *view, bool arg);	// +0x7C 0x6B2F30  // NAME 1 [view, arg]: InterfaceClass's
+	virtual bool Process_Input(int key);					// +0x68 0x6B2DF0 (1 exit; 2 'Reset'; 3 'Reset All'; 6-12 the rows)  // NAME 2 d24 [key 3 agree]: InterfaceMemberClass's / override of the NAME 5 virtual
+	virtual void Unknown_7C(UIViewClass *view, bool arg);	// +0x7C 0x6B2F30  // NAME 1 neutral [view 1, arg 1]: InterfaceMemberClass's
 	void Set_Slider_Range(int count);						// 0x6B2F60 (no caller, expanded: the slider over count rows, 7 shown)  // NAME 3 agree qwen+sonnet [count 3 agree]; was Unknown_6B2F60: neutral
 	void Unknown_6B2FE0();								// 0x6B2FE0 (no caller, expanded: Top from the slider's value; the rows refreshed when it moved)
 	void Unknown_6B3030();								// 0x6B3030 (the rows from Top)

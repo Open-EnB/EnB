@@ -115,8 +115,8 @@
 
 
 
-// The control keys event (0x10 bytes) and InterfaceClass +0x4C, as ui_manu.cpp declares them
-#include "control_key_list.h"	// ControlKeyListClass: InterfaceClass +0x4C (Add 0x721E60, Remove 0x721EF0), keyed by kernel.h's KernelEventClass
+// The control keys event (0x10 bytes) and InterfaceMemberClass +0x4C, as ui_manu.cpp declares them
+#include "control_key_list.h"	// ControlKeyListClass: InterfaceMemberClass +0x4C (Add 0x721E60, Remove 0x721EF0), keyed by kernel.h's KernelEventClass
 
 
 
@@ -288,7 +288,7 @@ static const char *Unknown_B8111C[] = { "BUTTON01_FE13A", "BUTTON02_FE13A", "BUT
 // NOT EXACT 0x5ACB80: scheduling (the client clears the buttons in the member stores' run, ours before it, and
 // loads the model's address before the font manager for Add)
 LoginInterface::LoginInterface(UIViewClass *view, LayerClass *layer) :
-	InterfaceClass(view, layer->Peek_Scene()),
+	InterfaceMemberClass(view, layer->Peek_Scene()),
 	CharacterView(NULL),
 	Task(NULL),
 	AccountMenuStep(0),
@@ -795,7 +795,7 @@ void LoginInterface::Unknown_5AE590()
 		Unknown64.Unknown_6870E0(AccountButtons[i], i + 1, View, 1, 0);
 	}
 	Unknown_5AE8E0(true);
-	InterfaceClass::Activate();
+	InterfaceMemberClass::Activate();
 	Activate();
 }
 
@@ -826,7 +826,7 @@ void LoginInterface::Unknown_5AE7F0()
 	G_ASSERT(AccountMenu);
 	model->Remove_Sub_Object(AccountMenu.Peek());
 	AccountMenu = NULL;
-	InterfaceClass::Activate();
+	InterfaceMemberClass::Activate();
 	Activate();
 }
 
@@ -919,7 +919,7 @@ void LoginInterface::Unknown_5AEA60()
 **	Reconstruction notes (app\Client\ui_login.cpp, the login screen: charview.cpp's 0x679160 makes it for step 1).
 **
 **	The class is LoginInterface (the client's RTTI: its FlashingGadgetEvent callback's type name 0xB817A8,
-**	SignalBaseClass::MemberCallback<GadgetClass,LoginInterface,...>), 0xDC bytes over intrface.cpp's InterfaceClass
+**	SignalBaseClass::MemberCallback<GadgetClass,LoginInterface,...>), 0xDC bytes over intrface.cpp's InterfaceMemberClass
 **	(the constructor calls 0x540A90 directly), tables 0xAF2BF0 / 0xAF2BE4 / 0xAF2BD8; its own slots are the
 **	destructor, +0x60 (0x5AD540, every frame) and +0x68 (0x5AD610, the buttons). The object runs from the constructor
 **	0x5ACB80 (after the adjustor thunks 0x5ACB60 / 0x5ACB70 of the file before) to the PermStringInit static at

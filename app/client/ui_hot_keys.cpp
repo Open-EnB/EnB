@@ -24,18 +24,18 @@
 inline unsigned Unknown_Avatar_ID(ClientClass *client) { return(client->AvatarID); }	// NAME 1 neutral [client 2 builder]: (D10), as ui_cpit.cpp's
 
 // @0x59C6F0
-HotKeysInterfaceClass::HotKeysInterfaceClass(SpaceClientClass *client) :
-	InterfaceClass(client)
+HotKeysInterface::HotKeysInterface(SpaceClientClass *client) :  // NAME 5 thunk confirmed
+	InterfaceMemberClass(client)
 {
 }
 
 // @0x59C760
-HotKeysInterfaceClass::~HotKeysInterfaceClass()
+HotKeysInterface::~HotKeysInterface()
 {
 }
 
 // @0x59C790
-void HotKeysInterfaceClass::Add_Keys(ControlKeysManager *manager)
+void HotKeysInterface::Add_Keys(ControlKeysManager *manager)
 {
 	manager->Add_Keys_To_List(&KeyList, "Autofollow", (void *)0, 0);
 	manager->Add_Keys_To_List(&KeyList, "Fire All Weapons", (void *)1, 0);
@@ -58,7 +58,7 @@ void HotKeysInterfaceClass::Add_Keys(ControlKeysManager *manager)
 }
 
 // @0x59D180
-void HotKeysInterfaceClass::Remove_Control_Keys(ControlKeysManager *manager)
+void HotKeysInterface::Remove_Control_Keys(ControlKeysManager *manager)
 {
 	manager->Remove_Keys_From_List(&KeyList, "Autofollow", 0);
 	manager->Remove_Keys_From_List(&KeyList, "Fire All Weapons", 0);
@@ -81,7 +81,7 @@ void HotKeysInterfaceClass::Remove_Control_Keys(ControlKeysManager *manager)
 }
 
 // @0x59DB10
-bool HotKeysInterfaceClass::Process_Input(int key)
+bool HotKeysInterface::Process_Input(int key)
 {
 
 

@@ -48,7 +48,7 @@ static const char *Option_Names[2][12] = {	// NAME 3 agree qwen+sonnet; was Unkn
 
 
 // 0x5C9910
-UIOptionCheckClass::UIOptionCheckClass(SpaceClientClass *client, int page, bool mode) :
+OptionCheckInterface::OptionCheckInterface(SpaceClientClass *client, int page, bool mode) :
 	ChatPanelUIBase(client),
 	Page(page),
 	Mode(mode)
@@ -58,15 +58,15 @@ UIOptionCheckClass::UIOptionCheckClass(SpaceClientClass *client, int page, bool 
 }
 
 // 0x5C99C0
-UIOptionCheckClass::~UIOptionCheckClass()
+OptionCheckInterface::~OptionCheckInterface()
 {
 	if (Active) {
-		InterfaceClass::Deactivate();
+		InterfaceMemberClass::Deactivate();
 	}
 }
 
 // 0x5C9A50
-void UIOptionCheckClass::Unknown_54()
+void OptionCheckInterface::Unknown_54()
 {
 	if (Load_Interface_Mesh("opt03a", Unknown_B82D78[Page])) {
 		int i;
@@ -92,7 +92,7 @@ void UIOptionCheckClass::Unknown_54()
 }
 
 // 0x5C9C00
-void UIOptionCheckClass::Activate()
+void OptionCheckInterface::Activate()
 {
 	if (!Active) {
 		InterfaceSortScopeClass sort(this);	// NAME 1: neutral (D10)
@@ -102,15 +102,15 @@ void UIOptionCheckClass::Activate()
 }
 
 // 0x5C9CE0
-void UIOptionCheckClass::Deactivate()
+void OptionCheckInterface::Deactivate()
 {
 	if (Active) {
-		InterfaceClass::Deactivate();
+		InterfaceMemberClass::Deactivate();
 	}
 }
 
 // 0x5C9D00
-bool UIOptionCheckClass::Process_Input(int key)
+bool OptionCheckInterface::Process_Input(int key)
 {
 	SpaceClientClass *sclient = Client->As_Space_Client();	// NAME 1: neutral (D10)
 	ChatPanelInterface *chat = sclient->ChatPanel.Peek();	// NAME 1: neutral (D10)
@@ -147,7 +147,7 @@ bool UIOptionCheckClass::Process_Input(int key)
 }
 
 // 0x5C9E40
-void UIOptionCheckClass::Unknown_5C9E40(bool on)
+void OptionCheckInterface::Unknown_5C9E40(bool on)  // NAME 1 neutral
 {
 	int i;
 	for (i = 0; i < 3; i++) {
@@ -163,7 +163,7 @@ void UIOptionCheckClass::Unknown_5C9E40(bool on)
 }
 
 // 0x5C9EB0
-void UIOptionCheckClass::Unknown_5C9EB0()
+void OptionCheckInterface::Unknown_5C9EB0()
 {
 	OptionManagerClass *options = OptionManagerClass::Instance;	// NAME 3 agree qwen+sonnet: neutral (D10)
 	for (int i = 0; i < 12; i++) {
@@ -177,7 +177,7 @@ void UIOptionCheckClass::Unknown_5C9EB0()
 }
 
 // 0x5C9F20
-void UIOptionCheckClass::Unknown_5C9F20()
+void OptionCheckInterface::Unknown_5C9F20()
 {
 	OptionManagerClass *options = OptionManagerClass::Instance;	// NAME 3 agree qwen+sonnet: neutral (D10)
 	for (int i = 0; i < 12; i++) {

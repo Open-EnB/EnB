@@ -57,14 +57,14 @@ class UIPowerClass;	// ui_power.h's power gauges (+0xD0, constructor 0x5DBFC0)
 
 
 // The hulk (+0xC8) and harvest (+0xCC) windows (0xE4 bytes, constructor 0x5850E0 with 2 / 4): ui_cpit_inv.h's (O15)
-class UICpitInvClass;
+class CockpitInventoryInterface;
 
 
 
 
 
 
-#include "ui_avatar_dialog.h"	// AvatarDialogClass: what +0xE0 holds (0x1B4 bytes, constructor 0x551FB0; the incapacitance question)
+#include "ui_avatar_dialog.h"	// AvatarDialogInterface: what +0xE0 holds (0x1B4 bytes, constructor 0x551FB0; the incapacitance question)
 
 
 
@@ -83,7 +83,7 @@ class ShortcutInterface;
 void Get_Lock_States(SpaceClientClass *sclient, bool *lock_speed, bool *lock_orient);	// 0x57D6C0 (cdecl; the cockpit's 0x5806E0, the view's 0x6B58A0): the avatar's LockSpeed / LockOrient (G_ASSERT 'sclient' l.132)  // NAME 3 agree qwen+sonnet [sclient 1 neutral, lock_speed 1 neutral, lock_orient 1 neutral]; was Unknown_57D6C0: what they hold
 
 // ui_cpit.cpp's cockpit interface (the main view's +0x1D0; 0x178 bytes, tables 0xAF0CFC / 0xAF0CF0 / 0xAF0CE4)
-class CockpitInterface : public Unknown5BB320Class  // NAME 5: thunk order A, binary.md 5.11
+class CockpitInterface : public MeshInterfaceClass  // NAME 5: thunk order A, binary.md 5.11
 {
 public:
 	CockpitInterface(MainViewClass *view, const LayerClass &layer);	// 0x57D830 (0x178 bytes; the main view's 0x50C690)  // NAME 1 [view, layer]: what 0x50C690 passes
@@ -96,7 +96,7 @@ public:
 	virtual void Add_Keys(ControlKeysManager *manager);	// 0x57F240 (FAIL_IF '!manager' l.623)  // NAME 3 agree qwen+sonnet [manager 2 builder]; was Unknown_70: the FAIL_IF's
 	virtual void Remove_Control_Keys(ControlKeysManager *manager);	// 0x57FCC0 (FAIL_IF '!manager' l.647)	// NAME 5 thunk confirmed [manager 2]; was Set_Control_Keys: override of the NAME 5 virtual
 	virtual void Unknown_7C(UIViewClass *view, bool arg);	// 0x57F010  // NAME 1 [view, arg]: the base's
-	void Unknown_581CE0(InterfaceClass *ui);			// 0x581CE0 (FAIL_IF '!current_harvestable' l.1169, G_ASSERT 'false' l.1177)  // NAME 3 agree qwen+sonnet [ui]: what it compares
+	void Unknown_581CE0(InterfaceMemberClass *ui);			// 0x581CE0 (FAIL_IF '!current_harvestable' l.1169, G_ASSERT 'false' l.1177)  // NAME 3 agree qwen+sonnet [ui 2]: what it compares
 	void Unknown_581E60();								// 0x581E60 (FAIL_IF '!current_target' l.1188)
 	void Unknown_581F90(ClientObjectClass *hulk);		// 0x581F90 (cpacket.cpp: LOOT_HULK_PERMISSION 140; FAIL_IFs l.1194 / 1197, G_ASSERT 'HulkUI' l.1208)  // NAME 2 builder [hulk]: the FAIL_IF's
 	void Unknown_582070();								// 0x582070: the hulk let go
@@ -123,13 +123,13 @@ public:
 	ThrustButtonClass *ReverseButton;							// +0xBC 'REVERSE'	// NAME 3 agree qwen+sonnet; was Unknown0BC
 	Unknown_671300Class *Unknown0C0;							// +0xC0 'LEFT'
 	Unknown_671300Class *Unknown0C4;							// +0xC4 'RIGHT'
-	InterfaceClass *HulkUI;								// +0xC8 (0xE4 bytes, 0x5850E0; G_ASSERT 'HulkUI' l.1208)  // NAME 2 builder: the assert's
-	InterfaceClass *HarvestUI;							// +0xCC (0xE4 bytes, 0x5850E0: the harvesting window)	// NAME 3 agree qwen+sonnet; was Unknown0CC
+	InterfaceMemberClass *HulkUI;								// +0xC8 (0xE4 bytes, 0x5850E0; G_ASSERT 'HulkUI' l.1208)  // NAME 2 builder: the assert's
+	InterfaceMemberClass *HarvestUI;							// +0xCC (0xE4 bytes, 0x5850E0: the harvesting window)	// NAME 3 agree qwen+sonnet; was Unknown0CC
 	UIPowerClass *Unknown0D0;						// +0xD0 (0x28 bytes, 0x5DBFC0: ui_power.h)
 	ScannerInterface *Scan;									// +0xD4 (0x1B0 bytes, 0x60D800; the main view's 0x5136A0 returns it, 0x513630 calls 0x60E540 on it)  // NAME 2 d24: its file's (ui_scan.cpp)
 	int Unknown0D8;										// +0xD8
 	ShortcutInterface *UnknownDC;								// +0xDC (0xB8 bytes, 0x610570; the main view's 0x514400 returns it)
-	RefCountPtr<AvatarDialogClass> IncapacitanceDialog;				// +0xE0 (0x1B4 bytes, 0x551FB0)	// NAME 3 agree qwen+sonnet; was Unknown0E0
+	RefCountPtr<AvatarDialogInterface> IncapacitanceDialog;				// +0xE0 (0x1B4 bytes, 0x551FB0)	// NAME 3 agree qwen+sonnet; was Unknown0E0
 	bool IncapacitanceDialogPending;									// +0xE4 (0x584A20 clears it)	// NAME 3 agree qwen+sonnet; was Unknown0E4
 	int Unknown0E8;										// +0xE8
 	char Unknown0EC[0xF4 - 0xEC];						// +0xEC

@@ -8,30 +8,30 @@
 #include "..\..\ww3d2\scene.h"
 #include "..\shared\auth_product.h"
 // 0x53AA30
-BackInterfaceClass::BackInterfaceClass(UIViewClass *view, SimpleSceneClass *scene) :
-	InterfaceClass(view, scene),
+BackgroundInt::BackgroundInt(UIViewClass *view, SimpleSceneClass *scene) :  // NAME 5 thunk confirmed
+	InterfaceMemberClass(view, scene),
 	Backdrop(NULL),
 	Override(NULL)
 {
 }
 
 // 0x53AAB0
-BackInterfaceClass::~BackInterfaceClass()
+BackgroundInt::~BackgroundInt()
 {
 	REF_PTR_RELEASE(Backdrop);
 	REF_PTR_RELEASE(Override);
 }
 
 // 0x53AB80
-void BackInterfaceClass::Unknown_54()
+void BackgroundInt::Unknown_54()
 {
 	Backdrop = new Null3DObjClass("NULL");
 }
 
 // 0x53AC00
-void BackInterfaceClass::Activate()
+void BackgroundInt::Activate()
 {
-	InterfaceClass::Activate();
+	InterfaceMemberClass::Activate();
 	RenderObjClass *robj = Override;	// NAME 3 agree qwen+sonnet
 	if (robj == NULL) {
 		robj = Backdrop;
@@ -40,14 +40,14 @@ void BackInterfaceClass::Activate()
 }
 
 // 0x53AC40
-void BackInterfaceClass::Deactivate()
+void BackgroundInt::Deactivate()
 {
 	if (Override) {
 		Override->Remove();
 	} else {
 		Backdrop->Remove();
 	}
-	InterfaceClass::Deactivate();
+	InterfaceMemberClass::Deactivate();
 }
 
 
@@ -76,7 +76,7 @@ void BackInterfaceClass::Deactivate()
 
 
 // 0x53AC80
-void BackInterfaceClass::Unknown_88(RenderObjClass *robj)
+void BackgroundInt::Unknown_88(RenderObjClass *robj)  // NAME 1 neutral
 {
 	G_ASSERT(robj);
 	if (Backdrop) {
@@ -93,7 +93,7 @@ void BackInterfaceClass::Unknown_88(RenderObjClass *robj)
 }
 
 // 0x53AD40
-void BackInterfaceClass::Unknown_8C(RenderObjClass *robj)
+void BackgroundInt::Unknown_8C(RenderObjClass *robj)  // NAME 1 neutral
 {
 	if (robj) {
 		if (Override) {
@@ -120,7 +120,7 @@ void BackInterfaceClass::Unknown_8C(RenderObjClass *robj)
 
 
 // 0x53AE30
-void BackInterfaceClass::Unknown_60()
+void BackgroundInt::Unknown_60()
 {
 	FAIL_IF(!Get_View()) return;
 	CameraClass *camera = Get_View()->Unknown_58();

@@ -41,8 +41,8 @@
 
 
 
-// The control keys event (0x10 bytes) and InterfaceClass +0x4C, as ui_login.cpp declares them
-#include "control_key_list.h"	// ControlKeyListClass: InterfaceClass +0x4C (Add 0x721E60, Remove 0x721EF0), keyed by kernel.h's KernelEventClass
+// The control keys event (0x10 bytes) and InterfaceMemberClass +0x4C, as ui_login.cpp declares them
+#include "control_key_list.h"	// ControlKeyListClass: InterfaceMemberClass +0x4C (Add 0x721E60, Remove 0x721EF0), keyed by kernel.h's KernelEventClass
 
 
 
@@ -92,7 +92,7 @@ static const char *Site_URLs[NUM_SITES] = {	// NAME 3 agree qwen+sonnet; was Unk
 
 // 0x5DB670
 Unknown5DB670InterfaceClass::Unknown5DB670InterfaceClass(UIViewClass *view, LayerClass *layer) :
-	InterfaceClass(view, layer->Peek_Scene()),
+	InterfaceMemberClass(view, layer->Peek_Scene()),
 	Layer(*layer),
 	Task(NULL),
 	CharacterView(NULL),
@@ -134,7 +134,7 @@ void Unknown5DB670InterfaceClass::Unknown_7C(UIViewClass *view, bool arg)
 	if (View) {
 		Model->Remove();
 	}
-	InterfaceClass::Unknown_7C(view, arg);
+	InterfaceMemberClass::Unknown_7C(view, arg);
 	if (View) {
 		Model->Add(Layer.Peek_Scene());
 	}
@@ -205,7 +205,7 @@ const char *Unknown5DB670InterfaceClass::Get_Site_URL(int site)
 **	CHARACTER_POPUP_MESSAGE).
 **
 **	The class has no RTTI (no callback type names it): Unknown5DB670InterfaceClass, charview.cpp's neutral name, 0xD4
-**	bytes over intrface.cpp's InterfaceClass (the constructor calls 0x540A90 directly), tables 0xAF5B70 / 0xAF5B64 /
+**	bytes over intrface.cpp's InterfaceMemberClass (the constructor calls 0x540A90 directly), tables 0xAF5B70 / 0xAF5B64 /
 **	0xAF5B58; its own slots are the destructor, +0x60 (0x5DBB70, every frame: 'Exit in %d sec', the exit after 30
 **	seconds), +0x68 (0x5DBD00, the buttons) and +0x7C (0x5DBB00). The screen loads 'end_screen00' with its seven
 **	buttons ('logo00' .. 'logo04', 'ebweb', 'exit'; 1-6 open a site's page through the settings store, 7 exits).

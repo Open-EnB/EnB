@@ -39,8 +39,8 @@ UIChatReplyListOptionStruct::~UIChatReplyListOptionStruct()
 }
 
 // 0x56E2A0
-UIChatReplyListClass::UIChatReplyListClass(SpaceClientClass *client) :
-	InterfaceClass(client),
+ChatReplyInterface::ChatReplyInterface(SpaceClientClass *client) :  // NAME 5 thunk confirmed
+	InterfaceMemberClass(client),
 	Unknown84(0),
 	Window(NULL),
 	Section(NULL),
@@ -57,10 +57,10 @@ UIChatReplyListClass::UIChatReplyListClass(SpaceClientClass *client) :
 }
 
 // 0x56E5A0
-UIChatReplyListClass::~UIChatReplyListClass()
+ChatReplyInterface::~ChatReplyInterface()
 {
 	if (Active) {
-		InterfaceClass::Deactivate();
+		InterfaceMemberClass::Deactivate();
 		Window->Remove_From_Scene();
 	}
 	Clear_Options();
@@ -81,7 +81,7 @@ UIChatReplyListClass::~UIChatReplyListClass()
 }
 
 // 0x56E7F0
-void UIChatReplyListClass::Build_Options(std::list<std::string> &names, int arg)
+void ChatReplyInterface::Build_Options(std::list<std::string> &names, int arg)
 {
 	int i = 1;
 	for (std::list<std::string>::iterator it = names.begin(); it != names.end(); it++) {
@@ -103,7 +103,7 @@ void UIChatReplyListClass::Build_Options(std::list<std::string> &names, int arg)
 }
 
 // 0x56EC50
-void UIChatReplyListClass::Clear_Options()
+void ChatReplyInterface::Clear_Options()
 {
 	for (std::vector<UIChatReplyListOptionStruct *>::iterator it = Options.begin(); it != Options.end(); it++) {
 		UIChatReplyListOptionStruct *option = *it;
@@ -117,7 +117,7 @@ void UIChatReplyListClass::Clear_Options()
 }
 
 // 0x56ED10
-void UIChatReplyListClass::Activate()
+void ChatReplyInterface::Activate()
 {
 	if (!Active) {
 		InterfaceSortScopeClass scope(this);
@@ -128,22 +128,22 @@ void UIChatReplyListClass::Activate()
 		y = 240.0f - y * 480.0f;
 		Window->Set_Center(Vector2(x, y));
 		Window->Add_To_Scene((SceneClass *)View->Unknown_50());
-		InterfaceClass::Activate();
+		InterfaceMemberClass::Activate();
 		SoundLibrary::Play_2D_Sound("fontclick.wav", 2);
 	}
 }
 
 // 0x56EE40
-void UIChatReplyListClass::Deactivate()
+void ChatReplyInterface::Deactivate()
 {
 	if (Active) {
-		InterfaceClass::Deactivate();
+		InterfaceMemberClass::Deactivate();
 		Window->Remove_From_Scene();
 	}
 }
 
 // 0x56EE70
-bool UIChatReplyListClass::Process_Input(int key)
+bool ChatReplyInterface::Process_Input(int key)
 {
 	if (key) {
 		Unknown84 = key;
@@ -154,12 +154,12 @@ bool UIChatReplyListClass::Process_Input(int key)
 }
 
 // 0x56EEB0
-void UIChatReplyListClass::Unknown_56EEB0()
+void ChatReplyInterface::Unknown_56EEB0()
 {
 }
 
 // 0x56EED0
-void UIChatReplyListClass::Unknown_56EED0(std::list<std::string> &names, int arg)
+void ChatReplyInterface::Unknown_56EED0(std::list<std::string> &names, int arg)  // NAME 1 neutral
 {
 	if (!Active) {
 		Clear_Options();
@@ -168,7 +168,7 @@ void UIChatReplyListClass::Unknown_56EED0(std::list<std::string> &names, int arg
 }
 
 // 0x56EFB0
-int UIChatReplyListClass::Get_Selected_Index()
+int ChatReplyInterface::Get_Selected_Index()
 {
 	int option = Unknown84;
 	Unknown84 = 0;

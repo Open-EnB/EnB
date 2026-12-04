@@ -50,7 +50,7 @@ PopupBrowserInterface::~PopupBrowserInterface()
 {
 	if (Active) {
 		Unknown_7CA2D0()->Unknown_7CB240(BrowserID);
-		InterfaceClass::Deactivate();
+		InterfaceMemberClass::Deactivate();
 		Client->As_Space_Client()->Mouse->Unknown_515400();
 	}
 }
@@ -106,7 +106,7 @@ void PopupBrowserInterface::Deactivate()
 {
 	if (Active) {
 		Unknown_7CA2D0()->Unknown_7CB240(BrowserID);
-		InterfaceClass::Deactivate();
+		InterfaceMemberClass::Deactivate();
 		Client->As_Space_Client()->Mouse->Unknown_515400();
 	}
 }

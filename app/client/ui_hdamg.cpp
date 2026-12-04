@@ -191,7 +191,7 @@ void UIHullDamageQuadrantClass::Set(float damage, bool immediate)
 **
 **	- The object: the constructor 0x59BF30 opens it (0x59BF20 is int3 padding after the previous object), the out-of-line
 **	  safe_cast<DeltaArray<float> > 0x59C670 (rtti.h's COMDAT) and the guarded ctype initialiser
-**	  0x59C640 close it; 0x59C6F0 (an InterfaceClass constructor's caller, tables 0xAF20B8..0xAF20D0) is the next object.
+**	  0x59C640 close it; 0x59C6F0 (an InterfaceMemberClass constructor's caller, tables 0xAF20B8..0xAF20D0) is the next object.
 **	- No client function calls the constructor, the destructor, Set_Object or the table 0xAF2028 (one slot, 0x59C190):
 **	  the class is compiled but unused in the retail client. The names are from what the code does (NAME 2).
 **	- Each quadrant finds two sub objects of the model by name ('rt' / 'rb', 'br' / 'bl', 'lb' / 'lt', 'tl' / 'tr'), the

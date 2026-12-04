@@ -39,7 +39,7 @@ UISpaceLightsClass::~UISpaceLightsClass()
 	delete Pull;
 	Pull = NULL;
 	if (Active) {
-		InterfaceClass::Deactivate();
+		InterfaceMemberClass::Deactivate();
 	}
 }
 
@@ -97,7 +97,7 @@ void UISpaceLightsClass::Activate()
 void UISpaceLightsClass::Deactivate()
 {
 	if (Active) {
-		InterfaceClass::Deactivate();
+		InterfaceMemberClass::Deactivate();
 	}
 }
 
@@ -326,14 +326,14 @@ void UISpaceLightsClass::Set_Pull_Position(Vector3 point)
 **	inline constructor, the message box's object. No string names the file and no caller of the constructor exists
 **	(a debug panel, as ui_starbase.cpp's lights panel 0x646170, whose code this one shares almost line for line).
 **
-**	Its data: the buttons' model names 0xB7EB9C and texts 0xB7EBBC; the five lights are OrbitalManager's [LIGHTS]
+**	Its data: the buttons' model names 0xB7EB9C and texts 0xB7EBBC; the five lights are OrbitalManagerClass's [LIGHTS]
 **	KEY, RKEY, CAMERA, RCAMERA, AMBIENT (the texts 'key_light01a' .. 'ambient_light01a'), read and written through
-**	the main view's OrbitalManager (+0x140; OrbitalManager 0x4F37C0 / 0x4F50D0 / 0x4F5100 / 0x4F5140 / 0x4F5160 /
+**	the main view's OrbitalManagerClass (+0x140; OrbitalManagerClass 0x4F37C0 / 0x4F50D0 / 0x4F5100 / 0x4F5140 / 0x4F5160 /
 **	0x4F51A0 / 0x4F51C0, 'save': 0x4F3EF0 writes light_sector%04d.ini). The offsets are kept 0.95 up so the sliders
 **	(0 .. 1.9) can go below zero.
 **
 **	Forms that matter: 0x586940 copies the Vector4 into a local and assigns its members one by one; 0x586B90 holds
-**	the light's index in a local for both OrbitalManager calls, with named Vector4 / Vector3 locals (temporaries
+**	the light's index in a local for both OrbitalManagerClass calls, with named Vector4 / Vector3 locals (temporaries
 **	share one slot, the client's frame has both); 0x586D90's slider range is an if / else (a ternary makes a float
 **	temporary). 0x586F60 clamps with WWMath::Min / Max, y declared before x, and builds its Vector2 with the
 **	(x, y) constructor (member stores schedule &Color[Current] before 1.0f - point.Y).

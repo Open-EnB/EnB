@@ -40,8 +40,8 @@ public:
 };
 
 // 0x62B930
-SkillInfoInterfaceClass::SkillInfoInterfaceClass(ClientClass *client, SkillDataClass *skill) :	// NAME 2 builder: the class's constructor (the header's tag)
-	SlotInfoInterfaceClass(client, "SKILL_INFO_MAIN"),
+SkillInfoInterface::SkillInfoInterface(ClientClass *client, SkillDataClass *skill) :	// NAME 2 builder: the class's constructor (the header's tag)
+	SlotInfoInterface(client, "SKILL_INFO_MAIN"),
 	UnknownB0(NULL),
 	SkillData(skill)
 {
@@ -50,7 +50,7 @@ SkillInfoInterfaceClass::SkillInfoInterfaceClass(ClientClass *client, SkillDataC
 }
 
 // 0x62BA70
-SkillInfoInterfaceClass::~SkillInfoInterfaceClass()
+SkillInfoInterface::~SkillInfoInterface()
 {
 	Clear_Abilities();
 
@@ -65,7 +65,7 @@ SkillInfoInterfaceClass::~SkillInfoInterfaceClass()
 }
 
 // 0x62BC40
-bool SkillInfoInterfaceClass::Unknown_94()
+bool SkillInfoInterface::Unknown_94()
 {
 	Clear_Abilities();
 
@@ -131,7 +131,7 @@ bool SkillInfoInterfaceClass::Unknown_94()
 }
 
 // 0x62C500
-SlotDataClass *SkillInfoInterfaceClass::Peek_Slot_Data()
+SlotDataClass *SkillInfoInterface::Peek_Slot_Data()
 {
 	return((SlotDataClass *)SkillData);
 }
@@ -150,7 +150,7 @@ SlotDataClass *SkillInfoInterfaceClass::Peek_Slot_Data()
 
 
 // 0x62C520
-void SkillInfoInterfaceClass::Activate()
+void SkillInfoInterface::Activate()
 {
 	InterfaceSortScopeClass scope(this);
 	int bone = 0;	// NAME 1 [bone, size, box]: neutral
@@ -165,7 +165,7 @@ void SkillInfoInterfaceClass::Activate()
 	const AABoxClass &box = scut_robj->Get_Bounding_Box();
 	Set_Position(Vector2(box.Center.X - box.Extent.X + size.X * 0.5f, size.Y * 0.5f + box.Extent.Y + box.Center.Y));
 	UnknownA8 = false;
-	SlotInfoInterfaceClass::Activate();
+	SlotInfoInterface::Activate();
 	for (std::vector<UISkillInfoAbilityClass *>::iterator it = UnknownBC.begin(); it != UnknownBC.end(); ++it) {
 		UISkillInfoAbilityClass *ability = *it;
 		if (bone == 0) {
@@ -196,15 +196,15 @@ void SkillInfoInterfaceClass::Activate()
 
 
 // 0x62C8E0
-void SkillInfoInterfaceClass::Deactivate()
+void SkillInfoInterface::Deactivate()
 {
 	Set_Gadget(NULL);
 	if (Active) {
-		SlotInfoInterfaceClass::Deactivate();
+		SlotInfoInterface::Deactivate();
 	}
 }
 // 0x62C910
-bool SkillInfoInterfaceClass::Process_Input(int key)
+bool SkillInfoInterface::Process_Input(int key)
 {
 	FAIL_IF(!SkillRender) return false;
 	unsigned int index = key - 1;	// NAME 3 agree qwen+sonnet: neutral
@@ -213,30 +213,30 @@ bool SkillInfoInterfaceClass::Process_Input(int key)
 		Deactivate();
 		return true;
 	}
-	return SlotInfoInterfaceClass::Process_Input(key);
+	return SlotInfoInterface::Process_Input(key);
 }
 
 // 0x62C9B0
-void SkillInfoInterfaceClass::Unknown_60()
+void SkillInfoInterface::Unknown_60()
 {
 	if (UnknownB0) {
 		UnknownA8 = !UnknownB0->Unknown2C_02;
 	}
-	SlotInfoInterfaceClass::Unknown_60();
+	SlotInfoInterface::Unknown_60();
 }
 
 
 
 
 // 0x62C9E0
-SkillDataClass *SkillInfoInterfaceClass::Get_Skill_Data()
+SkillDataClass *SkillInfoInterface::Get_Skill_Data()
 {
 	FAIL_IF(!SkillData) return NULL;
 	return(SkillData->Unknown_14());
 }
 
 // 0x62CA20
-bool SkillInfoInterfaceClass::Set_Gadget(SlotDataGadget *gadget)
+bool SkillInfoInterface::Set_Gadget(SlotDataGadget *gadget)
 {
 	if (gadget) {
 		SkillRender = Create_Peek(Unknown_6A7380(gadget));
@@ -257,7 +257,7 @@ bool SkillInfoInterfaceClass::Set_Gadget(SlotDataGadget *gadget)
 }
 
 // 0x62CBB0
-void SkillInfoInterfaceClass::Clear_Abilities()
+void SkillInfoInterface::Clear_Abilities()
 {
 	Unknown_58ADA0();
 	Remove_All(true);

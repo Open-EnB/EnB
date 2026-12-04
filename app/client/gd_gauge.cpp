@@ -52,7 +52,7 @@ const int GAUGE_OBJ_NAME_SIZE = 32;	// NAME 3 agree qwen+sonnet: neutral (D10): 
 
 
 
-GaugeGadgetClass::GaugeGadgetClass(RenderObjClass *mesh, const char *format) :
+GaugeGadget::GaugeGadget(RenderObjClass *mesh, const char *format) :  // NAME 5 thunk confirmed
 	UIMeshGadgetClass(NULL, 0),
 	Exists(false)
 {
@@ -75,14 +75,14 @@ GaugeGadgetClass::GaugeGadgetClass(RenderObjClass *mesh, const char *format) :
 }
 
 
-GaugeGadgetClass::~GaugeGadgetClass()
+GaugeGadget::~GaugeGadget()
 {
 	delete Current.Gauge;
 	Current.Gauge = NULL;
 }
 
 
-RenderObjClass *GaugeGadgetClass::Unknown_24(Vector3 *position, float *frame, bool indicator)
+RenderObjClass *GaugeGadget::Unknown_24(Vector3 *position, float *frame, bool indicator)  // NAME 1 neutral
 {
 	if (!indicator) {
 		return(NULL);
@@ -92,7 +92,7 @@ RenderObjClass *GaugeGadgetClass::Unknown_24(Vector3 *position, float *frame, bo
 
 
 
-void GaugeGadgetClass::Set_Render_Obj(RenderObjClass *robj)
+void GaugeGadget::Set_Render_Obj(RenderObjClass *robj)  // NAME 2 builder
 {
 	UIMeshGadgetClass::Set_Render_Obj(robj);
 	if (robj) {
@@ -110,7 +110,7 @@ void GaugeGadgetClass::Set_Render_Obj(RenderObjClass *robj)
 }
 
 
-bool GaugeGadgetClass::Set_Value(float value)
+bool GaugeGadget::Set_Value(float value)
 {
 	if (!Exists) {
 		return(false);
@@ -129,7 +129,7 @@ bool GaugeGadgetClass::Set_Value(float value)
 }
 
 
-float GaugeGadgetClass::Force_Value(float value)
+float GaugeGadget::Force_Value(float value)
 {
 	if (value < 0.0f) {
 		value = 0.0f;
@@ -146,7 +146,7 @@ float GaugeGadgetClass::Force_Value(float value)
 
 
 TrailGaugeGadgetClass::TrailGaugeGadgetClass(RenderObjClass *mesh, const char *format) :
-	GaugeGadgetClass(mesh, format),
+	GaugeGadget(mesh, format),
 	TrailOffset(0.0f)
 {
 	if (Exists) {
@@ -176,7 +176,7 @@ TrailGaugeGadgetClass::~TrailGaugeGadgetClass()
 
 bool TrailGaugeGadgetClass::Set_Value(float value)
 {
-	bool changed = GaugeGadgetClass::Set_Value(value);
+	bool changed = GaugeGadget::Set_Value(value);  // NAME 2 builder
 	float current = Get_Value();
 	if (changed) {
 		if (current > Trail.Value) {
@@ -203,7 +203,7 @@ bool TrailGaugeGadgetClass::Set_Value(float value)
 
 float TrailGaugeGadgetClass::Force_Value(float value)
 {
-	value = GaugeGadgetClass::Force_Value(value);
+	value = GaugeGadget::Force_Value(value);
 	if (Trail.Gauge) {
 		TrailAccel.Set(value, value, GAUGE_TRAIL_ACCEL);
 		Trail.Gauge->Set_UV_Offset(Vector2(0.0f, value * GAUGE_FULL_OFFSET));
@@ -217,7 +217,7 @@ float TrailGaugeGadgetClass::Force_Value(float value)
 **	Original location: e:\build\beta\G\app\Client\gd_gauge.cpp (the client's own string: the asserts
 **	'!obj_name[size]' l.65 / l.157 and '!Current.Gauge' l.101)
 **
-**	The gauge gadgets (gd_gauge.h): 0x669570-0x669FA0, tables 0xAFA1AC (GaugeGadgetClass) and 0xAFA280
+**	The gauge gadgets (gd_gauge.h): 0x669570-0x669FA0, tables 0xAFA1AC (GaugeGadget) and 0xAFA280
 **	(TrailGaugeGadgetClass). 0x669680 between the first constructor and its destructor is gd_gauge.h's
 **	~GaugeBarStruct (the assert '!Gauge', gd_gauge.h l.69), emitted here for the constructors' unwinding.
 */

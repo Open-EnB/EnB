@@ -21,7 +21,7 @@
 
 // 0x5603E0
 BioInterface::BioInterface(SpaceClientClass *client) :
-	Unknown5BB320Class(new UIMeshClass("TSI10A", 2), client),
+	MeshInterfaceClass(new UIMeshClass("TSI10A", 2), client),
 	Slider(NULL)
 {
 	Unknown_BE67BC->Load("fa_bio.ini");
@@ -52,7 +52,7 @@ void BioInterface::Activate()
 {
 	if (!Active) {
 		TheFontManager->Add(InterfaceMesh->Peek_Mesh_Object());
-		Unknown5BB320Class::Activate();
+		MeshInterfaceClass::Activate();
 	}
 }
 
@@ -61,14 +61,14 @@ void BioInterface::Deactivate()
 {
 	if (Active) {
 		TheFontManager->Remove(InterfaceMesh->Peek_Mesh_Object());
-		Unknown5BB320Class::Deactivate();
+		MeshInterfaceClass::Deactivate();
 	}
 }
 
 // 0x5607E0
 void BioInterface::Unknown_60()
 {
-	Unknown5BB320Class::Unknown_60();
+	MeshInterfaceClass::Unknown_60();
 }
 
 // 0x560800

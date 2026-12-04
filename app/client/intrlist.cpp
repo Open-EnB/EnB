@@ -30,8 +30,8 @@ struct InterfaceGadgetEntryStruct  // NAME 3 agree qwen+sonnet; was InterfaceUnk
 	bool OwnsGadget;				// +0x0D	// NAME 3 agree qwen+sonnet; was Unknown0D
 	InterfaceGadgetEntryStruct(GadgetClass *gadget, int data, UIViewClass *view, bool active, bool unknown);	// 0x686920
 	~InterfaceGadgetEntryStruct();											// 0x686960: the gadget destroyed unless Unknown0D
-	void Activate(InputDispatcherClass *dispatcher, RefCountClass *handler, InterfaceClass *parent);	// 0x686990: InterfaceUnknown64Class::Activate's step  // NAME 3 agree qwen+sonnet; was Unknown_686990: neutral (D10)
-	void Deactivate(InputDispatcherClass *dispatcher, InterfaceClass *parent);	// 0x686A60: Unknown_6872A0's step  // NAME 3 agree qwen+sonnet; was Unknown_686A60: neutral (D10)
+	void Activate(InputDispatcherClass *dispatcher, RefCountClass *handler, InterfaceMemberClass *parent);	// 0x686990: InterfaceUnknown64Class::Activate's step  // NAME 3 agree qwen+sonnet [dispatcher 2, handler 2, parent 2]; was Unknown_686990: neutral (D10)
+	void Deactivate(InputDispatcherClass *dispatcher, InterfaceMemberClass *parent);	// 0x686A60: Unknown_6872A0's step  // NAME 3 agree qwen+sonnet [dispatcher 2, parent 2]; was Unknown_686A60: neutral (D10)
 	void Set_View(UIViewClass *view, LayerClass *layer);						// 0x686B20: Unknown_687360's step  // NAME 3 agree qwen+sonnet: what it does
 };
 InterfaceRenderObjEntryStruct::InterfaceRenderObjEntryStruct(RenderObjClass *robj, SceneClass *scene) : RObj(NULL), Scene(NULL) { REF_PTR_SET(RObj, robj); REF_PTR_SET(Scene, scene); }
@@ -84,7 +84,7 @@ InterfaceGadgetEntryStruct::~InterfaceGadgetEntryStruct()
 
 
 
-void InterfaceGadgetEntryStruct::Activate(InputDispatcherClass *dispatcher, RefCountClass *handler, InterfaceClass *parent)
+void InterfaceGadgetEntryStruct::Activate(InputDispatcherClass *dispatcher, RefCountClass *handler, InterfaceMemberClass *parent)  // NAME 2 builder [dispatcher 2, handler 2, parent 2]
 { FAIL_IF(!View) return; if (Active) { Gadget->Unknown_54(View->Unknown2C, parent); if (Data != 0) { KernelEventClass event((unsigned short)Gadget->Get_Id()); dispatcher->Unknown_429AF0(&event, (InputActionClass *)handler, Data, parent); } } }
 
 
@@ -94,7 +94,7 @@ void InterfaceGadgetEntryStruct::Activate(InputDispatcherClass *dispatcher, RefC
 
 
 
-void InterfaceGadgetEntryStruct::Deactivate(InputDispatcherClass *dispatcher, InterfaceClass *parent)
+void InterfaceGadgetEntryStruct::Deactivate(InputDispatcherClass *dispatcher, InterfaceMemberClass *parent)  // NAME 2 builder [dispatcher 2, parent 2]
 {
 	FAIL_IF(!View) return;
 	if (Active) {
@@ -158,9 +158,9 @@ void InterfaceUnknown64Class::Remove_Gadget(GadgetClass *gadget)
 	}
 }
 // @0x6871D0
-void InterfaceUnknown64Class::Activate(InputDispatcherClass *dispatcher, RefCountClass *handler, InterfaceClass *parent) { for (InterfaceUnknown64NodeStruct *node = (InterfaceUnknown64NodeStruct *)List.Head(); node != NULL; node = node->Next) { node->Data->Activate(dispatcher, handler, parent); } }
+void InterfaceUnknown64Class::Activate(InputDispatcherClass *dispatcher, RefCountClass *handler, InterfaceMemberClass *parent) { for (InterfaceUnknown64NodeStruct *node = (InterfaceUnknown64NodeStruct *)List.Head(); node != NULL; node = node->Next) { node->Data->Activate(dispatcher, handler, parent); } }  // NAME 2 builder [node 2]
 // @0x6872A0
-void InterfaceUnknown64Class::Unknown_6872A0(InputDispatcherClass *dispatcher, InterfaceClass *parent)
+void InterfaceUnknown64Class::Unknown_6872A0(InputDispatcherClass *dispatcher, InterfaceMemberClass *parent)  // NAME 1 neutral
 {
 	for (InterfaceUnknown64NodeStruct *node = (InterfaceUnknown64NodeStruct *)List.Head(); node != NULL; node = node->Next) {
 		node->Data->Deactivate(dispatcher, parent);

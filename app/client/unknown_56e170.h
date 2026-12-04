@@ -28,17 +28,17 @@ struct UIChatReplyListOptionStruct	// NAME 1: neutral (D10)
 // The reply list at the chat panel's +0x1E8 (0xA4 bytes, the panel's 0x5629E0 makes it; tables 0xAF024C / 0xAF0240 /
 // 0xAF0234): SYMBOL_CHAT_WINDOW with one SYMBOL_CHAT_SECTION, a SYMBOL_CHAT_OPTION row for each name handed in; the
 // same shape as ui_starbase.cpp's symbol chat menu (UIStarbaseUnknown1F8Class)
-class UIChatReplyListClass : public InterfaceClass	// NAME 1: neutral (D10)
+class ChatReplyInterface : public InterfaceMemberClass  // NAME 5 thunk confirmed; was UIChatReplyListClass: 8 of 11 slots land, chance 6.5e-15 (FS 2026-12-04)
 {
 public:
-	UIChatReplyListClass(SpaceClientClass *client);				// 0x56E2A0  // NAME 3 agree qwen+sonnet [client]: what 0x5629E0 passes
-	virtual ~UIChatReplyListClass();					// +0x00 0x56E5A0 (deleting 0x56E570)
+	ChatReplyInterface(SpaceClientClass *client);				// 0x56E2A0  // NAME 5 thunk confirmed [client 2]
+	virtual ~ChatReplyInterface();					// +0x00 0x56E5A0 (deleting 0x56E570)  // NAME 5 thunk confirmed
 	virtual void Activate();							// +0x58 0x56ED10 (opened at the pointer, 'fontclick.wav')  // NAME 2 d24: override of the NAME 5 virtual
 	virtual void Deactivate();							// +0x5C 0x56EE40	// NAME 5 thunk confirmed; was Unknown_5C: override of the slot the rows name (0x40182F, 0x403D5A, 0x40508D)
-	virtual bool Process_Input(int key);					// +0x68 0x56EE70 (a row chosen: kept in +0x84)  // NAME 2 d24 [key 3 agree]: InterfaceClass's / override of the NAME 5 virtual
+	virtual bool Process_Input(int key);					// +0x68 0x56EE70 (a row chosen: kept in +0x84)  // NAME 2 d24 [key 3 agree]: InterfaceMemberClass's / override of the NAME 5 virtual
 	void Build_Options(std::list<std::string> &names, int arg);	// 0x56E7F0 (a row for each name)  // NAME 3 agree qwen+sonnet [names 1 neutral, arg 1 neutral]; was Unknown_56E7F0: what 0x56EED0 passes
 	void Clear_Options();								// 0x56EC50 (the rows removed; uncalled out of line)	// NAME 3 agree qwen+sonnet; was Unknown_56EC50
-	void Unknown_56EEB0();								// 0x56EEB0 (empty; no caller)
+	void Unknown_56EEB0();								// 0x56EEB0 (empty; no caller)  // NAME 1 neutral
 	void Unknown_56EED0(std::list<std::string> &names, int arg);	// 0x56EED0 (the rows rebuilt unless open; the panel's 0x567540)  // NAME 1 [names, arg]: what 0x567540 passes
 	int Get_Selected_Index();								// 0x56EFB0 (the row chosen (1-based), cleared; 0 for none; the panel's 0x567760)	// NAME 3 agree qwen+sonnet; was Unknown_56EFB0
 	int Unknown84;										// +0x84 (the row chosen: 0x56EE70)

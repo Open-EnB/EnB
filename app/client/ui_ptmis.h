@@ -33,7 +33,7 @@ struct UIPTMisRowStruct  // NAME 1: neutral (D10)
 };
 
 // The missions page (0xD4 bytes, tables 0xAF6100 / 0xAF60F4 / 0xAF60E8)
-class UIPTMisClass : public InterfaceClass	// NAME 3 agree qwen+sonnet: (2 d24) / class-from-file (D24) for app\Client\ui_ptmis.cpp
+class UIPTMisClass : public InterfaceMemberClass	// NAME 3 agree qwen+sonnet: (2 d24) / class-from-file (D24) for app\Client\ui_ptmis.cpp
 {
 public:
 	UIPTMisClass(UIViewClass *view, LayerClass *layer);	// 0x5DE8A0  // NAME 3 agree qwen+sonnet [view 1 neutral, layer 1 neutral]: as LoginInterface's

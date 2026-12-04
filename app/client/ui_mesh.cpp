@@ -564,7 +564,7 @@ void UIMeshClass::Unknown_5BA460(int arg)
 
 // Reconstruction notes (UM1, 2026-11-07)
 // - The object: after ui_manu_util.cpp's <string> initialiser 0x5B80D0 and the two adjustor thunks 0x5B8100 / 0x5B8110 (into
-//   0x5B7B70, ui_manu_util's), up to its own initialiser 0x5BB220; Unknown5BB320Class 0x5BB250 follows.
+//   0x5B7B70, ui_manu_util's), up to its own initialiser 0x5BB220; MeshInterfaceClass 0x5BB250 follows.
 // - UIMeshClass derives from observer.cpp's ObserverSubjectClass at +0x04: the destructor calls ~ObserverSubjectClass 0x49E950 through a
 //   null-checked this + 4 (a member gave a plain call and a different frame).
 // - 0x5BA480-0x5BB1B0 are the wwlib templates this file instantiates (SList<GadgetClass>, DataNode / List of UIProcessClass,

@@ -22,7 +22,7 @@ static const char *Unknown_B84C30[UIPTermClass::MAX_BUTTONS] = { "not used", "TL
 
 // 0x5DDCA0
 UIPTermClass::UIPTermClass(UIViewClass *view, LayerClass *layer) :
-	Unknown5BB320Class(new UIMeshClass("TLI10A", 2), view, *layer),
+	MeshInterfaceClass(new UIMeshClass("TLI10A", 2), view, *layer),
 	CurrentPage(0),
 	OpenAnimation(NULL),
 	ExitPressed(false)
@@ -56,7 +56,7 @@ UIPTermClass::~UIPTermClass()
 // 0x5DE030
 void UIPTermClass::Unknown_54()
 {
-	InterfaceClass::Unknown_54();
+	InterfaceMemberClass::Unknown_54();
 	NewsPage = new UIPTNewClass(View, &Layer);
 	NewsPage->Unknown_54();
 	View->Unknown_6B4940(NewsPage);
@@ -71,7 +71,7 @@ void UIPTermClass::Unknown_54()
 // 0x5DE1C0
 void UIPTermClass::Unknown_7C(UIViewClass *view, bool arg)
 {
-	InterfaceClass::Unknown_7C(view, arg);
+	InterfaceMemberClass::Unknown_7C(view, arg);
 	NewsPage->Unknown_7C(view, false);
 	MissionsPage->Unknown_7C(view, false);
 	PeoplePage->Unknown_7C(view, false);
@@ -88,7 +88,7 @@ void UIPTermClass::Activate()
 		OpenAnimation = new MeshAnimationClass("icl01a", Layer.Scene);
 		OpenAnimation->Start();
 		Show_Page(1);
-		InterfaceClass::Activate();
+		InterfaceMemberClass::Activate();
 	}
 }
 
@@ -97,10 +97,10 @@ void UIPTermClass::Deactivate()
 {
 	if (Active) {
 		if (CurrentPage == 0) {
-			InterfaceClass::Deactivate();
+			InterfaceMemberClass::Deactivate();
 		} else {
 			Show_Page(0);
-			Unknown5BB320Class::Deactivate();
+			MeshInterfaceClass::Deactivate();
 		}
 		TheFontManager->Remove(InterfaceMesh->Peek_Mesh_Object());
 		SoundLibrary::Play_2D_Sound("SN_SCIFI_TEXT_CLICK_2.wav", 2);
@@ -117,10 +117,10 @@ void UIPTermClass::Unknown_60()
 	if (CurrentPage == 0) {
 		Show_Page(1);
 		if (CurrentPage == 0) return;
-		InterfaceClass::Deactivate();
-		Unknown5BB320Class::Activate();
+		InterfaceMemberClass::Deactivate();
+		MeshInterfaceClass::Activate();
 	}
-	Unknown5BB320Class::Unknown_60();
+	MeshInterfaceClass::Unknown_60();
 }
 
 // 0x5DE480

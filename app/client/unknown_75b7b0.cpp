@@ -95,6 +95,6 @@ void Unknown_75BB50(RenderObjClass *obj, float phase)
 ** The object: no __FILE__ or assert; client 0x75B7B0-0x75BD68, after sound_manager.cpp's deque helpers (0x75B740) and
 ** before decal.cpp (0x75BE00). The planets' day / night: a 'plt' model's 'plt_dn' textures take a linear-offset
 ** mapper whose U offset is the planet's phase (0..1). 0x75B8F0 computes the phase from the angle, about the world Z
-** axis, between the sun direction and the planet-to-camera direction; 0x75B7B0 sets a given phase. OrbitalManager
+** axis, between the sun direction and the planet-to-camera direction; 0x75B7B0 sets a given phase. OrbitalManagerClass
 ** 0x4F45A0 calls both; enbscene.cpp 0x75F690 calls 0x75B8F0 for each planet in its scene list.
 */

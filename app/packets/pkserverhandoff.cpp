@@ -2,7 +2,7 @@
 #include "pkserverhandoff.h"
 #include <stdio.h>
 #include "..\shared\auth_product.h"
-ServerHandoffPacketClass::ServerHandoffPacketClass(const TicketClass &ticket, const std::string &source_sector,
+ServerHandoffPacketClass::ServerHandoffPacketClass(const CharacterTicketClass &ticket, const std::string &source_sector,  // NAME 2 builder [ticket 2, source_sector 2]
 	const std::string &source_system, const std::string &name, const std::string &system) :
 	Ticket(ticket),
 	Source_Sector(source_sector),

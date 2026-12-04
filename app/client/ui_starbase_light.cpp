@@ -59,7 +59,7 @@
 
 
 
-// The starbase view's +0x70 scene: unknown_761c80.h's Unknown761C80Class. The starbase interface gives its avatars
+// The starbase view's +0x70 scene: unknown_761c80.h's LightSceneClass. The starbase interface gives its avatars
 // and ships a light environment of their own (Add_Light_Environment 0x7621A0) and sets the environments' fill
 // intensity and ambient (Set_Fill_Intensity 0x762920, Set_Ambient_Color 0x762940) from the room's lights.
 // (These lines keep the file's line count: the asserts below sit on the client's __LINE__.)
@@ -175,7 +175,7 @@ public:
 	virtual void Activate();							// +0x58 0x6466F0 (activated: the starbase, its lights, light 0)	// NAME 5 thunk probable: override of the NAME 5 virtual
 	virtual void Deactivate();							// +0x5C 0x6467B0	// NAME 5 thunk confirmed; was Unknown_5C
 	virtual void Unknown_60();							// +0x60 0x6467E0 (every frame: the sliders, the pad)
-	virtual bool Process_Input(int key);					// +0x68 0x646810 (the panel's keys 1-6)  // NAME 2 d24 [key 3 agree]: InterfaceClass's / override of the NAME 5 virtual
+	virtual bool Process_Input(int key);					// +0x68 0x646810 (the panel's keys 1-6)  // NAME 2 d24 [key 3 agree]: InterfaceMemberClass's / override of the NAME 5 virtual
 	void Unknown_646940();								// 0x646940
 	void Read_Lights();								// 0x646A00 (the lights read)	// NAME 3 agree qwen+sonnet; was Unknown_646A00
 	void Unknown_646E00();								// 0x646E00 (key 2)
@@ -232,7 +232,7 @@ StarbaseLightInterface::StarbaseLightInterface(SpaceClientClass *client) :
 StarbaseLightInterface::~StarbaseLightInterface()
 {
 	if (Active) {
-		InterfaceClass::Deactivate();
+		InterfaceMemberClass::Deactivate();
 		Starbase->Unknown_640F10();
 	}
 }
@@ -307,7 +307,7 @@ void StarbaseLightInterface::Activate()
 void StarbaseLightInterface::Deactivate()
 {
 	if (Active) {
-		InterfaceClass::Deactivate();
+		InterfaceMemberClass::Deactivate();
 		Starbase->Unknown_640F10();
 	}
 }

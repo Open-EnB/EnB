@@ -40,8 +40,8 @@
 
 
 #include "..\shared\auth_product.h"
-// The control keys (0x10 bytes) and InterfaceClass +0x4C's list, as ui_login.cpp declares them
-#include "control_key_list.h"	// ControlKeyListClass: InterfaceClass +0x4C (Add 0x721E60, Remove 0x721EF0), keyed by kernel.h's KernelEventClass
+// The control keys (0x10 bytes) and InterfaceMemberClass +0x4C's list, as ui_login.cpp declares them
+#include "control_key_list.h"	// ControlKeyListClass: InterfaceMemberClass +0x4C (Add 0x721E60, Remove 0x721EF0), keyed by kernel.h's KernelEventClass
 
 
 
@@ -531,7 +531,7 @@ void Unknown620D20Class::Release_Models()
 // the three models' init-list stores, Selected_Decal through a ShipCustomizationDesc pointer (ui_ship_cust.cpp's form), the +0x3A4 accessor and View read directly at the calls: the client's registers
 // @0x622180
 ShipCustomizeInterface::ShipCustomizeInterface(UIViewClass *view, LayerClass *layer, int unknown, bool unknown2) :
-	InterfaceClass(view, layer->Peek_Scene()),
+	InterfaceMemberClass(view, layer->Peek_Scene()),
 	CharacterView(NULL),
 	LoginTask(NULL),
 	Unknown210(false),
@@ -610,7 +610,7 @@ ShipCustomizeInterface::ShipCustomizeInterface(UIViewClass *view, LayerClass *la
 ShipCustomizeInterface::~ShipCustomizeInterface()
 {
 	Deactivate();
-	InterfaceClass::Deactivate();
+	InterfaceMemberClass::Deactivate();
 	ShipPreview->Unknown_80();
 	ShipPreview->Unknown_80C180();
 	Unknown64.Remove_Gadget(ShipPreview);
@@ -1671,7 +1671,7 @@ void ShipCustomizeInterface::Set_Page(int page)
 {
 	InterfaceSortScopeClass sort(this);
 	Deactivate();
-	InterfaceClass::Deactivate();
+	InterfaceMemberClass::Deactivate();
 	Unknown_624D00();
 	if (FontsLoaded) {
 		TheFontManager->Remove(CharacterView->Peek_Model());
@@ -1861,7 +1861,7 @@ void ShipCustomizeInterface::Set_Page(int page)
 
 
 
-	InterfaceClass::Activate();
+	InterfaceMemberClass::Activate();
 	Activate();
 	TheDX8MeshRenderer.Invalidate(); Gadgets.size();	// device (D302): dead-read, holds 0x625A60; dead read (D272): with case 2's four and case 3's three (0x624D00's loop-test begin() out of line as the client's)
 }

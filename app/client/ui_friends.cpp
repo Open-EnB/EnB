@@ -60,7 +60,7 @@ FriendsInfoClass::FriendsInfoClass(std::string name, std::string location)
 static const char *Unknown_B7F268[] = { "exit", "add", "remove", "add_target", "send_message", "name", "status", "add_group" };	// NAME 1: neutral (D10)
 
 // 0x58F210
-UIFriendsClass::UIFriendsClass(SpaceClientClass *client) :
+FriendsInterface::FriendsInterface(SpaceClientClass *client) :
 	ChatPanelUIBase(client),
 	Slider(NULL),
 	Top(0),
@@ -85,7 +85,7 @@ UIFriendsClass::UIFriendsClass(SpaceClientClass *client) :
 
 // BoolOptionStruct's Get_Value / Set_Value load the option's value first, as the client (the dead Unknown0B0.Peek() reads once here are not needed since 2026-12-04, DV2)
 // 0x58F450
-UIFriendsClass::~UIFriendsClass()
+FriendsInterface::~FriendsInterface()
 {
 	Unknown0B0->Deactivate();
 	Unknown0B0 = NULL;
@@ -104,7 +104,7 @@ UIFriendsClass::~UIFriendsClass()
 }
 
 // 0x58F6B0
-void UIFriendsClass::Unknown_54()
+void FriendsInterface::Unknown_54()
 {
 	if (Load_Interface_Mesh("tsi28a", "fa_tsi28a.ini")) {
 		int i;
@@ -130,7 +130,7 @@ void UIFriendsClass::Unknown_54()
 		CheckButtons[1]->Set_Checked(RestrictedStatus);
 		Slider = Add_Slider(0x15, 0);
 		Slider->Attach(InterfaceMesh, 0, 0);
-		Unknown0B0 = Create_Get(new UIStringEntryClass(Client->As_Space_Client(), 1, 0x14));
+		Unknown0B0 = Create_Get(new StringEntryInterface(Client->As_Space_Client(), 1, 0x14));
 		Unknown0B0->Unknown_54();
 		Unknown0B0->ConvertText = true;
 		Unknown0B0->Unknown_64A270("Friend Player");
@@ -145,7 +145,7 @@ void UIFriendsClass::Unknown_54()
 
 // The vector's clear() (one layer over erase) with eight dead Unknown0B0.Peek() reads (D272; 8-12 exact, swept; the fewest kept, BD1): the erase 0x592640 out of line as the client; 0x591350 inline (the packet destroyed before 0x591030)
 // 0x58FBA0
-void UIFriendsClass::Activate()
+void FriendsInterface::Activate()
 {
 	if (!Is_Active()) {
 		InterfaceSortScopeClass sort(this);
@@ -169,18 +169,18 @@ void UIFriendsClass::Activate()
 }
 
 // 0x58FDD0
-void UIFriendsClass::Deactivate()
+void FriendsInterface::Deactivate()
 {
 	if (Active) {
 		Set_Buttons_Enabled(false);
 		Clear_Players_Info();
 		Unknown_590810();
-		InterfaceClass::Deactivate();
+		InterfaceMemberClass::Deactivate();
 	}
 }
 
 // 0x58FF00
-void UIFriendsClass::Unknown_60()
+void FriendsInterface::Unknown_60()
 {
 	if (Unknown0AE) {
 		Unknown0AE = false;
@@ -205,7 +205,7 @@ void UIFriendsClass::Unknown_60()
 }
 
 // 0x590020
-bool UIFriendsClass::Process_Input(int key)
+bool FriendsInterface::Process_Input(int key)
 {
 	switch (key) {
 		case 1:
@@ -279,26 +279,26 @@ bool UIFriendsClass::Process_Input(int key)
 }
 
 // 0x590430
-void UIFriendsClass::Unknown_7C(UIViewClass *view, bool arg)
+void FriendsInterface::Unknown_7C(UIViewClass *view, bool arg)  // NAME 1 neutral
 {
 	if (View != view) {
 		if (Unknown0B0) {
 			Unknown0B0->Unknown_7C(view, false);
 		}
 		Unknown0AE = true;
-		InterfaceClass::Unknown_7C(view, arg);
+		InterfaceMemberClass::Unknown_7C(view, arg);
 	}
 }
 
 // 0x590480
-void UIFriendsClass::Set_Slider_Range(int count)
+void FriendsInterface::Set_Slider_Range(int count)
 {
 	Slider->Set_Range((float)count, 7.0f, true);
 	Unknown_590500();
 }
 
 // 0x590500
-void UIFriendsClass::Unknown_590500()
+void FriendsInterface::Unknown_590500()
 {
 	int top = (int)Slider->Value;
 	if (Top != top) {
@@ -309,7 +309,7 @@ void UIFriendsClass::Unknown_590500()
 }
 
 // 0x590550
-void UIFriendsClass::Refresh_Rows()
+void FriendsInterface::Refresh_Rows()
 {
 	for (int i = 0; i < 7; i++) {
 		unsigned int index = Top + i;
@@ -336,7 +336,7 @@ void UIFriendsClass::Refresh_Rows()
 }
 
 // 0x5906C0
-void UIFriendsClass::Clear_Players_Info()
+void FriendsInterface::Clear_Players_Info()
 {
 	std::vector<FriendsInfoClass *>::iterator it;
 	for (it = PlayersInfo.begin(); it != PlayersInfo.end(); it++) {
@@ -346,7 +346,7 @@ void UIFriendsClass::Clear_Players_Info()
 }
 
 // 0x590810
-void UIFriendsClass::Unknown_590810()
+void FriendsInterface::Unknown_590810()
 {
 	std::list<FriendsInfoClass *>::iterator it;
 	for (it = Unknown0C4.begin(); it != Unknown0C4.end(); ++it) {
@@ -356,7 +356,7 @@ void UIFriendsClass::Unknown_590810()
 }
 
 // 0x5908B0
-void UIFriendsClass::Unknown_5908B0()
+void FriendsInterface::Unknown_5908B0()
 {
 	Clear_Players_Info();
 
@@ -394,7 +394,7 @@ void UIFriendsClass::Unknown_5908B0()
 }
 
 // 0x590C70
-void UIFriendsClass::Unknown_590C70()
+void FriendsInterface::Unknown_590C70()
 {
 	float x;
 	float y;
@@ -421,7 +421,7 @@ void UIFriendsClass::Unknown_590C70()
 
 
 // 0x590DB0
-void UIFriendsClass::Unknown_590DB0(int index)
+void FriendsInterface::Unknown_590DB0(int index)  // NAME 1 neutral
 {
 	if (index >= 0 && index < 7) {
 		int size = PlayersInfo.size();
@@ -440,7 +440,7 @@ void UIFriendsClass::Unknown_590DB0(int index)
 
 
 // 0x590E50
-void UIFriendsClass::Unknown_590E50()
+void FriendsInterface::Unknown_590E50()
 {
 	if (Unknown0B0.Peek() != NULL && Unknown0B0->Is_Active()) {
 		int state = Unknown0B0->Unknown_64A220();
@@ -458,7 +458,7 @@ void UIFriendsClass::Unknown_590E50()
 }
 
 // 0x591030
-void UIFriendsClass::Set_Buttons_Enabled(bool on)
+void FriendsInterface::Set_Buttons_Enabled(bool on)
 {
 	int i;
 	for (i = 0; i < 8; i++) {
@@ -580,7 +580,7 @@ void UIFriendsClass::Set_Buttons_Enabled(bool on)
 
 
 // 0x5910D0
-void UIFriendsClass::Remove_Selected_Friend()
+void FriendsInterface::Remove_Selected_Friend()
 {
 	int list_size = PlayersInfo.size();
 	FAIL_IF(Selection < 0 || Selection >= list_size) return;
@@ -592,7 +592,7 @@ void UIFriendsClass::Remove_Selected_Friend()
 }
 
 // 0x591350
-void UIFriendsClass::Request_Friend_List()
+void FriendsInterface::Request_Friend_List()
 {
 	int id = Client->PlayerID;	// NAME 2 builder: the client's PlayerID
 	ClientChatRequestPacketClass packet(0x18, id);
@@ -603,7 +603,7 @@ void UIFriendsClass::Request_Friend_List()
 
 // Both iterators declared first and set in the for's init (the client's names iterator in edi, the location at a stacked offset); ++it in 0x590810 keeps its list ++ inline
 // 0x5913E0
-void UIFriendsClass::Unknown_5913E0(std::vector<std::string> names, std::vector<std::string> locations)
+void FriendsInterface::Unknown_5913E0(std::vector<std::string> names, std::vector<std::string> locations)  // NAME 1 neutral
 {
 	int player_list_size = names.size();
 	int location_list_size = locations.size();
@@ -618,7 +618,7 @@ void UIFriendsClass::Unknown_5913E0(std::vector<std::string> names, std::vector<
 }
 
 // 0x5916B0
-void UIFriendsClass::Add_Friend(std::string name, std::string location)
+void FriendsInterface::Add_Friend(std::string name, std::string location)
 {
 	Unknown0C4.push_back(new FriendsInfoClass(name, location));
 	Unknown_5908B0();
@@ -626,7 +626,7 @@ void UIFriendsClass::Add_Friend(std::string name, std::string location)
 }
 
 // 0x591880
-void UIFriendsClass::Remove_Friend(std::string name)
+void FriendsInterface::Remove_Friend(std::string name)
 {
 	for (std::list<FriendsInfoClass *>::iterator it = Unknown0C4.begin(); it != Unknown0C4.end(); it++) {
 		FriendsInfoClass *info = *it;
@@ -641,12 +641,12 @@ void UIFriendsClass::Remove_Friend(std::string name)
 }
 
 // 0x591A30
-void UIFriendsClass::Add_Target_As_Friend()
+void FriendsInterface::Add_Target_As_Friend()
 {
 	SpaceClientClass *sclient = Client->As_Space_Client();
 	ClientObjectClass *target;
 	if (!sclient->Is_In_Space() && sclient && sclient->MainView && (target = sclient->MainView->Get_Target_Object()) != NULL && target->Unknown_6F5A40()) {
-		// (the packet sent through InterfaceClass's inline Get_Client(): with the id read through Get_Unknown1138() it keeps the name's _Tidy(false) out of line, as in the client; D10, in place of a dead PlayersInfo.size())
+		// (the packet sent through InterfaceMemberClass's inline Get_Client(): with the id read through Get_Unknown1138() it keeps the name's _Tidy(false) out of line, as in the client; D10, in place of a dead PlayersInfo.size())
 		std::string name;
 		target->Get_Name(name);
 		int id = Client->Get_Unknown1138();	// NAME 2 builder: the player id the request packet carries
@@ -663,7 +663,7 @@ void UIFriendsClass::Add_Target_As_Friend()
 // without the invented one-level find and its dead read); the member's name read through delta_string.h's inline Get() keeps the name's _Eos out of line as in the client (NX7: it stands for the dead PlayersInfo.size() the loop held it with, D272)
 
 // 0x591C30
-void UIFriendsClass::Unknown_591C30()
+void FriendsInterface::Unknown_591C30()
 {
 	AuxDataClass *aux = (AuxDataClass *)Client->As_Space_Client()->AuxData;	// NAME 2 builder: the space client's AuxData, the player root
 
@@ -707,7 +707,7 @@ void UIFriendsClass::Unknown_591C30()
 
 
 // 0x591EE0
-void UIFriendsClass::Chat_With_Selected()
+void FriendsInterface::Chat_With_Selected()
 {
 	FAIL_IF(Selection < 0 || Selection >= (int)PlayersInfo.size()) return;
 
@@ -730,7 +730,7 @@ void UIFriendsClass::Chat_With_Selected()
 }
 
 // 0x592090
-void UIFriendsClass::Unknown_592090()
+void FriendsInterface::Unknown_592090()
 {
 	SpaceClientClass *sclient = Client->As_Space_Client();
 	SpaceClientClass *space = Client->As_Space_Client();
@@ -748,7 +748,7 @@ void UIFriendsClass::Unknown_592090()
 }
 
 // 0x592150
-ClientObjectClass *UIFriendsClass::Get_Target_Player()
+ClientObjectClass *FriendsInterface::Get_Target_Player()
 {
 	SpaceClientClass *sclient = Client->As_Space_Client();
 	if (sclient->Is_In_Space()) {

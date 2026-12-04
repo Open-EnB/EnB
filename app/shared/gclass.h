@@ -5,7 +5,7 @@
 **	__FILE__ is 'e:\build\beta\G\app\shared\gclass.cpp'; the client holds no string of this header)
 **
 **	GClass (the client's RTTI .?AVGClass@@: SignalMap::emit<GClass, TargetChangeEvent>): the base of
-**	the UI's interfaces (intrface.h's InterfaceClass) and of whatever can target or be targeted. Two
+**	the UI's interfaces (intrface.h's InterfaceMemberClass) and of whatever can target or be targeted. Two
 **	one-pointer bases (tables 0xAEAB48, 3 slots, and 0xAEAB3C, 2 slots), table 0xAEAAD8 (21 slots) and
 **	0xAEAACC, 0x38 bytes: +0x08 the flags (1: in the dirty list), +0x0C, +0x10 the SignalMap its target
 **	changes are emitted on. A target is held through a node (ContextDataNode<GClass *, GClass *>: the

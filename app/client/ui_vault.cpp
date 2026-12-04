@@ -60,7 +60,7 @@ static const char *VaultFilterNames[] = {	// NAME 3 agree qwen+sonnet: neutral (
 // the dead FilterName.size() (D272, no bytes) sends FilterName("")'s _Eos out of line and inlines the Get_String assignment's, as the client
 // 0x656FF0
 VaultInterface::VaultInterface(SpaceClientClass *client) :
-	UIInvClass(client, 17),
+	InventoryInterface(client, 17),
 	SortIndex(0),
 	SortReverse(false), FilterName("")
 {
@@ -110,7 +110,7 @@ VaultInterface::~VaultInterface()	// NAME 5 thunk C
 // 0x657430
 void VaultInterface::Unknown_54()	// NAME 1 neutral
 {
-	UIInvClass::Unknown_54();
+	InventoryInterface::Unknown_54();
 	InterfaceMesh = Create_Get(WW3DAssetManager::Get_Instance()->Create_Render_Obj("VAULT00"));
 	FAIL_IF(!InterfaceMesh) return;
 	TheFontManager->Add(InterfaceMesh.Peek());
@@ -175,7 +175,7 @@ void VaultInterface::Activate()
 {
 	FAIL_IF(!InterfaceMesh) return;
 	if (!Active) {
-		UIInvClass::Activate();
+		InventoryInterface::Activate();
 		Filter->Activate();
 		Client->As_Space_Client()->GadgetList->Has_Gadgets(this);
 	}
@@ -189,7 +189,7 @@ void VaultInterface::Deactivate()
 			OptionManagerClass::Instance->Save();
 		}
 		Filter->Deactivate();
-		UIInvClass::Deactivate();
+		InventoryInterface::Deactivate();
 	}
 }
 
@@ -197,14 +197,14 @@ void VaultInterface::Deactivate()
 void VaultInterface::Unknown_60()	// NAME 1 neutral
 {
 	Filter->Unknown_60();
-	UIInvClass::Unknown_60();
+	InventoryInterface::Unknown_60();
 }
 
 // 0x657A60
 void VaultInterface::Unknown_7C(UIViewClass *view, bool arg)	// NAME 1 neutral
 {
 	if (View != view) {
-		UIInvClass::Unknown_7C(view, arg);
+		InventoryInterface::Unknown_7C(view, arg);
 		if (Filter) {
 			Filter->Unknown_7C(view, arg);
 		}
@@ -235,7 +235,7 @@ bool VaultInterface::Process_Input(int key)
 		case 43:
 			break;
 		default:
-			return(UIInvClass::Process_Input(key));
+			return(InventoryInterface::Process_Input(key));
 	}
 	SoundLibrary::Play_2D_Sound("TextClick03.wav", 2);
 	FilterName = Filter->Get_Selected_Text();

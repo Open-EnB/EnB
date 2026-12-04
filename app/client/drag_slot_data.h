@@ -13,13 +13,13 @@ class SlotDataRenderClass;	// slot_data_render.h's (reference counted)
 
 // drag_slot_data.cpp's drag of a slot window's slot (0x24 bytes; ui_slot_data.cpp's 0x62DF90 news it as the window's
 // SlotDrag): the dragged slot's render follows the pointer
-class SlotDragClass : public SMouseDragClass	// NAME 3 agree qwen+sonnet; was DragSlotDataClass: (2 d24) / class-from-file (D24) for app\Client\drag_slot_data.cpp
+class DragSlotDataClass : public SMouseDragClass  // NAME 5 thunk confirmed; was SlotDragClass: 5 of 8 slots land, chance 1.9e-07 (FS 2026-12-04)
 {
 public:
-	SlotDragClass(SpaceClientClass *client, SlotDataRenderClass *render);	// 0x6851B0 (FAIL_IF '!SlotRender' l.64)  // NAME 1 [client, render]: what 0x62DF90 passes
-	virtual ~SlotDragClass();						// +0x00 0x6852F0 (deleting 0x6852C0)
-	virtual bool Drop();								// +0x08 0x685570 ('TextClick02.wav')
-	virtual bool Cancel();								// +0x0C 0x6855A0 (FAIL_IF '!SlotRender' l.196)
+	DragSlotDataClass(SpaceClientClass *client, SlotDataRenderClass *render);	// 0x6851B0 (FAIL_IF '!SlotRender' l.64)  // NAME 5 thunk confirmed [client 2, render 2]
+	virtual ~DragSlotDataClass();						// +0x00 0x6852F0 (deleting 0x6852C0)  // NAME 5 thunk confirmed
+	virtual bool Drop();								// +0x08 0x685570 ('TextClick02.wav')  // NAME 2 builder
+	virtual bool Cancel();								// +0x0C 0x6855A0 (FAIL_IF '!SlotRender' l.196)  // NAME 2 builder
 	virtual bool Update(float x, float y);				// +0x10 0x685380 (FAIL_IFs '!SlotRender' l.99, '!scene' l.113; 'SR_ziprollover02.wav')  // NAME 1 [x, y]: the base's
 	void Unknown_685500(int slot, int mode, bool arg);	// 0x685500 (FAIL_IF '!SlotRender' l.155: the base's Begin, the slot into the render)  // NAME 1 [slot, mode, arg]: what ui_inv.cpp's 0x5A05B0 passes
 	int Get_Slot();										// 0x685610 (FAIL_IF '!SlotRender' l.210)  // NAME 2 builder: ui_skills.cpp's assert 'from_slot != SlotDrag->Get_Slot()'

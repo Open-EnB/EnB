@@ -332,7 +332,7 @@ void TextGadgetClass::Unknown_74(bool on)
 
 
 
-UnknownTextGadgetClass::UnknownTextGadgetClass(InterfaceClass *iface, int length, const char *string_name, RenderObjClass *model, unsigned int flags, const char *chars) :
+UnknownTextGadgetClass::UnknownTextGadgetClass(InterfaceMemberClass *iface, int length, const char *string_name, RenderObjClass *model, unsigned int flags, const char *chars) :  // NAME 1 neutral [iface 2, length 2, model 2, flags 2, chars 2]
 	TextGadgetClass(length, flags, chars),
 	Text(NULL),
 	Model(Unknown_497300(model)),

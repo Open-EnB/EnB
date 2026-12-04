@@ -16,7 +16,7 @@
 #include "..\input\input.h"	// Unknown_42EC60
 inline bool Is_Cockpit_Moving(MainViewClass *view) { CockpitInterface *cpit = view->Cpit; if (cpit != NULL) return(cpit->Unknown144 != 0); return(false); }	// (inline: the bool the client tests with setne)  // NAME 3 agree qwen+sonnet; was Unknown_Cpit_Moving: neutral (D10)
 inline UnknownAFE0B8Class::UnknownAFE0B8Class() : Unknown04(-1), Unknown08(-1), CellWidth(0.03125f), CellHeight(0.03125f) { G_ASSERT(CellWidth > 0.0f); }	// NAME 1: neutral (D10): the class's
-ViewButtonClass::ViewButtonClass(int x, int y, int width, int height, MainViewClass *view) :
+ViewButton::ViewButton(int x, int y, int width, int height, MainViewClass *view) :
 	RectangleGadgetClass(x, y, width, height, 0xFF),
 	View(view),
 	ThrottleRightMouse(true),
@@ -30,7 +30,7 @@ ViewButtonClass::ViewButtonClass(int x, int y, int width, int height, MainViewCl
 	Unknown4C = new UnknownAFE0B8Class;
 	ThrottleRightMouse = OptionManagerClass::Instance->Get_Bool("Cpit_ThrottleRightMouse");
 }
-ViewButtonClass::~ViewButtonClass()
+ViewButton::~ViewButton()
 {
 	BoolOptionStruct *option = OptionManagerClass::Instance->Find_Bool("Cpit_ThrottleRightMouse");
 	if (option) option->Set_Value(ThrottleRightMouse);
@@ -158,7 +158,7 @@ ViewButtonClass::~ViewButtonClass()
 
 
 
-bool ViewButtonClass::Unknown_2C(KernelEventClass *event, float x, float y, unsigned int mask)
+bool ViewButton::Unknown_2C(KernelEventClass *event, float x, float y, unsigned int mask)  // NAME 1 neutral
 {
 	if (!(Mask & mask)) return(false);
 	SpaceClientClass *sclient = View->Client;
@@ -248,7 +248,7 @@ bool ViewButtonClass::Unknown_2C(KernelEventClass *event, float x, float y, unsi
 	return(true);
 }
 
-bool ViewButtonClass::Unknown_34(KernelEventClass *event, float x, float y, unsigned int mask)
+bool ViewButton::Unknown_34(KernelEventClass *event, float x, float y, unsigned int mask)  // NAME 1 neutral
 {
 	bool result = GadgetClass::Unknown_34(event, x, y, mask);
 	if (!result && (mask & 0x44)) {
@@ -258,7 +258,7 @@ bool ViewButtonClass::Unknown_34(KernelEventClass *event, float x, float y, unsi
 	return(result);
 }
 
-bool ViewButtonClass::Unknown_6B5E90()
+bool ViewButton::Unknown_6B5E90()
 {
 	if (ThrottleRightMouse) {
 		CockpitInterface *cpit = View->Cpit;

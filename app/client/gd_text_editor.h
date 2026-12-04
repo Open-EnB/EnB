@@ -20,7 +20,7 @@
 class FontSys;
 class FontSplitStringClass;
 class GadgetSlider;
-class InterfaceClass;
+class InterfaceMemberClass;
 class SpaceClientClass;
 class StringEditClass;
 class FontSysCursor;
@@ -29,7 +29,7 @@ class FontSysCursor;
 class TextEditorGadget : public RenderObjGadgetClass  // NAME 5: thunk order A, binary.md 5.11
 {
 public:
-	TextEditorGadget(InterfaceClass *iface, const RefCountPtr<RenderObjClass> &model, const char *font, GadgetSlider *slider, int maxlen, const char *text);	// 0x671790  // NAME 1 [iface, model, font, maxlen, text]: what the windows pass; NAME 2 builder [slider]: the FAIL_IF's
+	TextEditorGadget(InterfaceMemberClass *iface, const RefCountPtr<RenderObjClass> &model, const char *font, GadgetSlider *slider, int maxlen, const char *text);	// 0x671790  // NAME 1 neutral [iface 1, model 1, font 1, maxlen 1, text 1, slider 2]: what the windows pass
 	virtual ~TextEditorGadget();					// +0x00 0x671B30 (deleting 0x671B00)
 	virtual bool Unknown_2C(KernelEventClass *event, float x, float y, unsigned int mask);	// +0x2C 0x672120 (the clicks and keys)  // NAME 1 [event, x, y, mask]: the base's
 	virtual bool Is_Over(float x, float y);			// +0x30 0x6720A0  // NAME 1 [x, y]: the base's  // NAME 5: thunk order confirmed, binary.md 5.11

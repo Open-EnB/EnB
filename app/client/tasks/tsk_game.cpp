@@ -53,7 +53,7 @@ ClientTaskClass::~ClientTaskClass()
 
 
 // 0x766350
-bool ClientTaskClass::Init(KernelClass *kernel, TicketClass *ticket, const std::string &login_key, unsigned long address)
+bool ClientTaskClass::Init(KernelClass *kernel, CharacterTicketClass *ticket, const std::string &login_key, unsigned long address)  // NAME 2 builder [kernel 2, ticket 2]
 {
 	G_ASSERT(kernel && ticket);
 	if (kernel == NULL || ticket == NULL) {

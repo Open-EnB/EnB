@@ -13,8 +13,8 @@
 
 
 // 0x64F790
-UITestClass::UITestClass(UIViewClass *view, const LayerClass &layer) :
-	InterfaceClass(view, layer.Scene),
+TestInterfaceClass::TestInterfaceClass(UIViewClass *view, const LayerClass &layer) :  // NAME 5 thunk confirmed
+	InterfaceMemberClass(view, layer.Scene),
 	Windows(5),
 	Files(3),
 	Layer(layer)
@@ -22,7 +22,7 @@ UITestClass::UITestClass(UIViewClass *view, const LayerClass &layer) :
 }
 
 // 0x64F990 (the deleting destructor 0x64F920)
-UITestClass::~UITestClass()
+TestInterfaceClass::~TestInterfaceClass()
 {
 	int count = Windows.Count();
 	for (int i = 0; i < count; i++) {
@@ -31,12 +31,12 @@ UITestClass::~UITestClass()
 }
 
 // 0x64FB10
-void UITestClass::Unknown_54()
+void TestInterfaceClass::Unknown_54()
 {
 }
 
 // 0x64FB30
-void UITestClass::Activate()
+void TestInterfaceClass::Activate()
 {
 	char section[256];
 	char value[256];
@@ -69,7 +69,7 @@ void UITestClass::Activate()
 				break;
 			}
 			UIMeshClass *mesh = new UIMeshClass(value, 1);
-			Windows.Add(new Unknown5BB320Class(mesh, View, Layer));
+			Windows.Add(new MeshInterfaceClass(mesh, View, Layer));
 			Windows[i]->Unknown_54();
 			Windows[i]->Activate();
 			View->Unknown_6B4940(Windows[i]);
@@ -80,7 +80,7 @@ void UITestClass::Activate()
 }
 
 // 0x64FF10
-void UITestClass::Deactivate()
+void TestInterfaceClass::Deactivate()
 {
 	Ini.Clear();
 	while (Windows.Count()) {
@@ -96,7 +96,7 @@ void UITestClass::Deactivate()
 }
 
 // 0x650040
-void UITestClass::Unknown_60()
+void TestInterfaceClass::Unknown_60()
 {
 	for (int i = 0; i < Windows.Count(); i++) {
 		Windows[i]->Unknown_60();
@@ -104,7 +104,7 @@ void UITestClass::Unknown_60()
 }
 
 // 0x650080
-bool UITestClass::Process_Input(int key)
+bool TestInterfaceClass::Process_Input(int key)
 {
 	return(false);
 }
@@ -115,7 +115,7 @@ bool UITestClass::Process_Input(int key)
 **	ui_trade.cpp's object opens at 0x650510 with permstr.h's PermStringInit static (0xBE5E70; atexit 0x650540),
 **	then its constructor 0x650560. No PermStringInit static here, so the file does not include permstr.h; the
 **	guarded <string> initialiser 0x6504C0 (through sclient.h) is this object's. After the eight functions above come
-**	the instances of DynamicVectorClass<Unknown5BB320Class *> (tables 0xAF8E98 / VectorClass's 0xAF8EB4, both without
+**	the instances of DynamicVectorClass<MeshInterfaceClass *> (tables 0xAF8E98 / VectorClass's 0xAF8EB4, both without
 **	RTTI names: this object emits them first): 0x64F950, 0x6500A0-0x650490; the adjustor thunks 0x6504F0 (+0x04) and
 **	0x650500 (+0x38) of the deleting destructor close it. Unknown_58's loops are while (true) (for (;;) gave a
 **	rotated loop) and its counter is declared after the sort scope (ebp's zero is set there).

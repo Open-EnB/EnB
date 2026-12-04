@@ -43,7 +43,7 @@
 
 
 // 0x5608D0
-BuffInterface::BuffInterface(UIViewClass *view, const LayerClass &layer) : Unknown5BB320Class(new UIMeshClass("TSI02A", 1), view, layer), IsShown(0)
+BuffInterface::BuffInterface(UIViewClass *view, const LayerClass &layer) : MeshInterfaceClass(new UIMeshClass("TSI02A", 1), view, layer), IsShown(0)  // NAME 2 builder
 {
 	SortMode = 2;
 	Unknown_BE67BC->Load("fc_buff.ini");
@@ -62,7 +62,7 @@ BuffInterface::~BuffInterface()
 void BuffInterface::Activate()
 {
 	if (IsShown == 0) {
-		Unknown5BB320Class::Activate();
+		MeshInterfaceClass::Activate();
 		IsShown = 1;
 	}
 }
@@ -71,7 +71,7 @@ void BuffInterface::Activate()
 void BuffInterface::Deactivate()
 {
 	if (IsShown == 1) {
-		Unknown5BB320Class::Deactivate();
+		MeshInterfaceClass::Deactivate();
 		IsShown = 0;
 	}
 }
@@ -80,7 +80,7 @@ void BuffInterface::Deactivate()
 void BuffInterface::Unknown_60()
 {
 	Update_Buffs();
-	Unknown5BB320Class::Unknown_60();
+	MeshInterfaceClass::Unknown_60();
 }
 
 // 0x560BC0
@@ -132,7 +132,7 @@ void BuffInterface::Add_Buff(const char *type, const BuffDataClass &info, int sl
 	BuffInfoClass *buffinfo = BuffDatabaseClass::Instance->Find(type);
 	FAIL_IF(!buffinfo) return;
 
-	InterfaceClass::Deactivate();
+	InterfaceMemberClass::Deactivate();
 
 	const char *asset = buffinfo->Asset;
 	RenderObjClass *buff_obj = WW3DAssetManager::Get_Instance()->Create_Render_Obj(asset);
@@ -149,20 +149,20 @@ void BuffInterface::Add_Buff(const char *type, const BuffDataClass &info, int sl
 		BuffTable[slot]->Unknown_666440(buffinfo->IsGoodBuff);
 		Play_Buff_Sound(buffinfo->IsGoodBuff);
 	}
-	InterfaceClass::Activate();
+	InterfaceMemberClass::Activate();
 }
 
 // 0x560FA0
 void BuffInterface::Remove_Buff(int slot)
 {
 	if (BuffTable[slot]) {
-		InterfaceClass::Deactivate();
+		InterfaceMemberClass::Deactivate();
 		RenderObjClass *robj = BuffTable[slot]->Peek_Render_Obj();
 		InterfaceMesh->Peek_Object()->Remove_Sub_Object(robj);
 		Unknown64.Remove_Gadget(BuffTable[slot]);
 		GadgetClass::Destroy(BuffTable[slot]);
 		BuffTable[slot] = NULL;
-		InterfaceClass::Activate();
+		InterfaceMemberClass::Activate();
 	}
 }
 

@@ -7,14 +7,14 @@
 #include "..\shared\g_assert.h"
 
 // 0x5D7370
-UIPetitionStuckClass::UIPetitionStuckClass(SpaceClientClass *client, int unknown0B4) :
-	UIPetitionEntryClass(client),
+PetitionStuckInterface::PetitionStuckInterface(SpaceClientClass *client, int unknown0B4) :
+	PetitionEntryInterface(client),
 	Unknown0B4(unknown0B4)
 {
 }
 
 // 0x5D73F0
-UIPetitionStuckClass::~UIPetitionStuckClass()
+PetitionStuckInterface::~PetitionStuckInterface()
 {
 }
 
@@ -41,7 +41,7 @@ UIPetitionStuckClass::~UIPetitionStuckClass()
 
 
 // 0x5D7420
-bool UIPetitionStuckClass::Unknown_A0()
+bool PetitionStuckInterface::Unknown_A0()
 {
 	FAIL_IF(!Get_Client()) return(false);
 	std::string subject;

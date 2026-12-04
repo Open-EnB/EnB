@@ -6,7 +6,7 @@
 **
 **	debris.cpp's DebrisFieldClass: the space dust drawn around the camera (0x108 bytes, tables 0xAFE714 / 0xAFE6FC /
 **	0xAFE6F8), one point group or one line group over share buffers of Count entries; debrsint.cpp's
-**	DebrisInterfaceClass makes one per settings.ini Debris%02d section.
+**	DebrisInt makes one per settings.ini Debris%02d section.
 */
 
 #if defined(_MSC_VER)

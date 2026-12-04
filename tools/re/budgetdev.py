@@ -1592,7 +1592,7 @@ EVIDENCE = {   # (file, function): (evidence kind, client evidence) named by a c
     ('app/client/ui_group.cpp', 'Get_Group_Member'): ('shape at 5 sites',
         "inlined five times in 0x596770 (exact); its comment says no dead read (the client's inline cut)"),
     ('app/client/ui_ping.cpp', 'UIPing_Peek_Model'): ('shape at 3 sites', "inlined three times in 0x5D85B0 (exact)"),
-    ('app/client/ui_trade.cpp', 'TradeInterfaceClass::Close_Box'): ('shape at 10 sites',
+    ('app/client/ui_trade.cpp', 'TradeInterface::Close_Box'): ('shape at 10 sites',
         "inlined in 0x651470, eight times in 0x651830 and in 0x651DB0 (all exact)"),
     # T3's rows left without evidence (D26, run 2026-12-03-day): Get_Tractor_Target_ID and Get_Ship_ID (one site each,
     # no out-of-line copy, no client name) are marked devices; Get_Slot_Data is the interface's accessor

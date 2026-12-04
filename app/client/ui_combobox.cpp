@@ -121,8 +121,8 @@ void UIComboBoxTextClass::Set_Hover_Only(bool on)
 
 // (the dead Label.c_str() after the style's assign spends the inline budget: the label's assign called, the style's stopping at _Grow, as the client's; D272)
 // 0x5786C0
-UIComboBoxClass::UIComboBoxClass(InterfaceClass *owner, LayerClass *layer, RenderObjClass *model, const char *name, int select_key, int toggle_key, int width, int max_rows, const char *style) :
-	InterfaceClass(owner->Get_View(), layer->Peek_Scene()),
+UIComboBoxClass::UIComboBoxClass(InterfaceMemberClass *owner, LayerClass *layer, RenderObjClass *model, const char *name, int select_key, int toggle_key, int width, int max_rows, const char *style) :  // NAME 2 builder
+	InterfaceMemberClass(owner->Get_View(), layer->Peek_Scene()),
 	AttachBone(0),
 	Model(model),
 	Style(""),
@@ -147,13 +147,13 @@ UIComboBoxClass::UIComboBoxClass(InterfaceClass *owner, LayerClass *layer, Rende
 	}
 	AttachBone = Model->Get_Bone_Index(name);
 	Init(NULL);
-	InterfaceClass::Activate();
+	InterfaceMemberClass::Activate();
 }
 
 // Init gets the client, not the owner (0x578C6A pushes [esp+0x28], the second parameter; A4's args audit, 2026-11-26)
 // 0x5789E0
-UIComboBoxClass::UIComboBoxClass(InterfaceClass *owner, SpaceClientClass *client, RenderObjClass *model, const char *name, int select_key, int toggle_key, int width, int max_rows, const char *style) :
-	InterfaceClass(client),
+UIComboBoxClass::UIComboBoxClass(InterfaceMemberClass *owner, SpaceClientClass *client, RenderObjClass *model, const char *name, int select_key, int toggle_key, int width, int max_rows, const char *style) :  // NAME 2 builder
+	InterfaceMemberClass(client),
 	AttachBone(0),
 	Model(model),
 	Style(""),
@@ -182,7 +182,7 @@ UIComboBoxClass::UIComboBoxClass(InterfaceClass *owner, SpaceClientClass *client
 // 0x578D50
 UIComboBoxClass::~UIComboBoxClass()
 {
-	InterfaceClass::Deactivate();
+	InterfaceMemberClass::Deactivate();
 	Clear_Items();
 	Model->Remove_Sub_Objects_From_Bone(AttachBone);
 	if (Slider) {
@@ -290,13 +290,13 @@ void UIComboBoxClass::Init(SpaceClientClass *client)
 // 0x579D80
 void UIComboBoxClass::Activate()
 {
-	InterfaceClass::Activate();
+	InterfaceMemberClass::Activate();
 }
 
 // 0x579DA0
 void UIComboBoxClass::Deactivate()
 {
-	InterfaceClass::Deactivate();
+	InterfaceMemberClass::Deactivate();
 }
 
 
@@ -316,7 +316,7 @@ void UIComboBoxClass::Unknown_60() {
 // 0x57A030
 void UIComboBoxClass::Unknown_7C(UIViewClass *view, bool arg)
 {
-	InterfaceClass::Unknown_7C(view, arg);
+	InterfaceMemberClass::Unknown_7C(view, arg);
 }
 
 // NOT EXACT: register (9 rows: the client computes Select's index in edx and copies it to edi for Get_Item_Text; ours uses edi throughout); one dead Items.size() (D272) after the second Toggle_Drop_Down calls Scroll_To_Selected 0x57B2F0 and size() as the client

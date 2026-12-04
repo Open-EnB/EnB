@@ -22,7 +22,7 @@
 class GlobalTicketPacketClass : public VirtualPacketClass  // NAME 3 agree qwen+sonnet: Net-7's opcode name GLOBAL_TICKET (the Net-7 opcode table), the client's Print text 'Global Ticket'
 {
 public:
-	GlobalTicketPacketClass(int status, const TicketClass &ticket);	// 0x867520	// NAME 3 agree qwen+sonnet
+	GlobalTicketPacketClass(int status, const CharacterTicketClass &ticket);	// 0x867520  // NAME 3 agree qwen+sonnet [status 2, ticket 2]
 	GlobalTicketPacketClass(PacketClass *raw);	// 0x867650
 	virtual PacketClass *Encode();	// +0x04 0x867710  // NAME 5: thunk order confirmed, binary.md 5.11
 	virtual bool Process_Packet(void *client);	// +0x08 0x76B730 (tsk_login.cpp)
@@ -30,7 +30,7 @@ public:
 	virtual int Get_Debug_String(char *buffer, int len);	// +0x10 0x867800  // NAME 5 thunk confirmed [buffer 2, len 2]; was Print
 
 	int Status;	// +0x0C  // NAME 1: tsk_login.cpp's 'Got the global ticket: %d'
-	TicketClass Ticket;	// +0x10 (through PacketClass's Add / Get of its wire interface)  // NAME 1: copied to the login task's Ticket
+	CharacterTicketClass Ticket;	// +0x10 (through PacketClass's Add / Get of its wire interface)  // NAME 1: copied to the login task's Ticket
 };
 
 #endif

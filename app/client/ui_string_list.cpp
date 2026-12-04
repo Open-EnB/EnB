@@ -31,8 +31,8 @@
 
 
 
-UIStringListClass::UIStringListClass(UIMeshClass *mesh, UIViewClass *view, LayerClass *layer, const char *format, bool owns_strings, int unknown) :
-	InterfaceClass(view, layer->Scene),
+StringListInterfaceClass::StringListInterfaceClass(UIMeshClass *mesh, UIViewClass *view, LayerClass *layer, const char *format, bool owns_strings, int unknown) :
+	InterfaceMemberClass(view, layer->Scene),
 	TopIndex(0),
 	Unknown0B8(0),
 	OwnsStrings(owns_strings),
@@ -68,7 +68,7 @@ UIStringListClass::UIStringListClass(UIMeshClass *mesh, UIViewClass *view, Layer
 }
 
 
-UIStringListClass::~UIStringListClass()
+StringListInterfaceClass::~StringListInterfaceClass()
 {
 	Shown.clear();
 
@@ -92,7 +92,7 @@ UIStringListClass::~UIStringListClass()
 
 
 
-void UIStringListClass::Clear()
+void StringListInterfaceClass::Clear()
 {
 	for (std::vector<UIStringListItemStruct *>::iterator it = Items.begin(); it != Items.end(); it++) {
 		if (OwnsStrings) {
@@ -105,20 +105,20 @@ void UIStringListClass::Clear()
 }
 
 
-void UIStringListClass::Unknown_54()
+void StringListInterfaceClass::Unknown_54()
 {
 }
 
 
 
 
-void UIStringListClass::Set_Dirty()
+void StringListInterfaceClass::Set_Dirty()
 {
 	Dirty = true;
 }
 
 
-void UIStringListClass::Add(int id, const char *string)
+void StringListInterfaceClass::Add(int id, const char *string)  // NAME 2 builder [id 2, string 2]
 {
 	char *copy;
 	if (OwnsStrings) {
@@ -136,31 +136,31 @@ void UIStringListClass::Add(int id, const char *string)
 
 
 
-void UIStringListClass::Activate()
+void StringListInterfaceClass::Activate()
 {
 	if (!Active) {
 		Refresh();
 		Update_Scroll_Bar();
-		InterfaceClass::Activate();
+		InterfaceMemberClass::Activate();
 	}
 }
 
 
-void UIStringListClass::Deactivate()
+void StringListInterfaceClass::Deactivate()
 {
 	if (Active) {
-		InterfaceClass::Deactivate();
+		InterfaceMemberClass::Deactivate();
 	}
 }
 
 
-void UIStringListClass::Unknown_60()
+void StringListInterfaceClass::Unknown_60()
 {
 	Refresh();
 }
 
 
-bool UIStringListClass::Process_Input(int key)
+bool StringListInterfaceClass::Process_Input(int key)  // NAME 2 builder [key 2]
 {
 	switch (key) {
 		case 1:
@@ -182,7 +182,7 @@ bool UIStringListClass::Process_Input(int key)
 	return(false);
 }
 
-bool UIStringListClass::Refresh()
+bool StringListInterfaceClass::Refresh()
 {
 	if (!Dirty) {
 		return(false);
@@ -231,7 +231,7 @@ bool UIStringListClass::Refresh()
 
 
 
-int UIStringListClass::Find(int id)
+int StringListInterfaceClass::Find(int id)  // NAME 2 builder [id 2]
 {
 	std::vector<UIStringListItemStruct *>::iterator iterator;
 	for (iterator = Items.begin(); iterator != Items.end(); iterator++) {
@@ -245,7 +245,7 @@ int UIStringListClass::Find(int id)
 
 
 // (an inline helper: Add and Unknown_58 inline it; 0x649090 is the wrapper below)
-inline void UIStringListClass::Update_Scroll_Bar()
+inline void StringListInterfaceClass::Update_Scroll_Bar()
 {
 	if (ScrollBar->Unknown0B0 != 0) {
 		ScrollBar->Set_Range(ScrollBar->Unknown0AC, 0, ScrollBar->Unknown0B4);
@@ -265,7 +265,7 @@ inline void UIStringListClass::Update_Scroll_Bar()
 }
 
 
-void UIStringListClass::Unknown_649090()
+void StringListInterfaceClass::Unknown_649090()
 {
 	Update_Scroll_Bar();
 }

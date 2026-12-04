@@ -20,7 +20,7 @@
 static const char *Unknown_B853D0[5] = { "EXIT", "TEXT_FIELD00", "TEXT_FIELD01", "BUTTON02", "BUTTON03" };	// NAME 1: neutral (D10)
 
 // 0x5E6290
-UIRadioEntryClass::UIRadioEntryClass(SpaceClientClass *client, int state) :
+RadioEntryInterface::RadioEntryInterface(SpaceClientClass *client, int state) :
 	ChatPanelUIBase(client),
 	State(state),
 	PasswordGadget(NULL),
@@ -30,15 +30,15 @@ UIRadioEntryClass::UIRadioEntryClass(SpaceClientClass *client, int state) :
 }
 
 // 0x5E6330
-UIRadioEntryClass::~UIRadioEntryClass()
+RadioEntryInterface::~RadioEntryInterface()
 {
 	if (Active) {
-		InterfaceClass::Deactivate();
+		InterfaceMemberClass::Deactivate();
 	}
 }
 
 // 0x5E63C0
-void UIRadioEntryClass::Unknown_54()
+void RadioEntryInterface::Unknown_54()
 {
 	if (Load_Interface_Mesh("cht04", "cht04.ini")) {
 		for (int i = 0; i < 5; i++) {
@@ -64,7 +64,7 @@ void UIRadioEntryClass::Unknown_54()
 }
 
 // 0x5E6610
-void UIRadioEntryClass::Activate()
+void RadioEntryInterface::Activate()
 {
 	if (!Active) {
 		InterfaceSortScopeClass sort(this);	// NAME 3 agree qwen+sonnet: neutral (D10)
@@ -81,15 +81,15 @@ void UIRadioEntryClass::Activate()
 }
 
 // 0x5E66E0
-void UIRadioEntryClass::Deactivate()
+void RadioEntryInterface::Deactivate()
 {
 	if (Active) {
-		InterfaceClass::Deactivate();
+		InterfaceMemberClass::Deactivate();
 	}
 }
 
 // 0x5E6700
-void UIRadioEntryClass::Unknown_60()
+void RadioEntryInterface::Unknown_60()
 {
 	if (PasswordGadget) {
 		PasswordGadget->Update();
@@ -123,7 +123,7 @@ void UIRadioEntryClass::Unknown_60()
 }
 
 // 0x5E6840
-bool UIRadioEntryClass::Process_Input(int key)
+bool RadioEntryInterface::Process_Input(int key)
 {
 	switch (key) {
 		case 1:
@@ -179,7 +179,7 @@ bool UIRadioEntryClass::Process_Input(int key)
 }
 
 // 0x5E6A20
-void UIRadioEntryClass::Unknown_5E6A20(int key)
+void RadioEntryInterface::Unknown_5E6A20(int key)  // NAME 1 neutral
 {
 	SpaceClientClass *sclient = Client->As_Space_Client();	// NAME 3 agree qwen+sonnet: neutral (D10)
 	ChatPanelInterface *chat = sclient->ChatPanel.Peek();	// NAME 3 agree qwen+sonnet: neutral (D10)
@@ -213,7 +213,7 @@ void UIRadioEntryClass::Unknown_5E6A20(int key)
 }
 
 // 0x5E6B10
-void UIRadioEntryClass::Unknown_5E6B10(RefCountPtr<FontSys> font, const char *text)
+void RadioEntryInterface::Unknown_5E6B10(RefCountPtr<FontSys> font, const char *text)  // NAME 1 neutral
 {
 	if (font) {
 		font->Change_Text(text, 0);
@@ -221,7 +221,7 @@ void UIRadioEntryClass::Unknown_5E6B10(RefCountPtr<FontSys> font, const char *te
 }
 
 // 0x5E6BA0
-void UIRadioEntryClass::Unknown_5E6BA0()
+void RadioEntryInterface::Unknown_5E6BA0()
 {
 	RefCountPtr<FontSys> title = Create_Peek(TheFontManager->Get_Style("TITLE01_Cht04", Interface_Mesh()));	// NAME 1: neutral (D10)
 	RefCountPtr<FontSys> password = Create_Peek(TheFontManager->Get_Style("PASSWORD_Cht04", Interface_Mesh()));	// NAME 1: neutral (D10)
@@ -250,7 +250,7 @@ void UIRadioEntryClass::Unknown_5E6BA0()
 }
 
 // 0x5E6EC0
-void UIRadioEntryClass::Unknown_5E6EC0()
+void RadioEntryInterface::Unknown_5E6EC0()
 {
 	SpaceClientClass *sclient = Client->As_Space_Client();	// NAME 3 agree qwen+sonnet: neutral (D10)
 	ChatPanelInterface *chat = sclient->ChatPanel.Peek();	// NAME 3 agree qwen+sonnet: neutral (D10)
@@ -294,7 +294,7 @@ void UIRadioEntryClass::Unknown_5E6EC0()
 
 
 // 0x5E70A0
-void UIRadioEntryClass::Unknown_5E70A0()
+void RadioEntryInterface::Unknown_5E70A0()
 {
 
 
@@ -330,7 +330,7 @@ void UIRadioEntryClass::Unknown_5E70A0()
 **	Object 0x5E6290-0x5E74FF: the constructor 0x5E6290 opens it, after the 'cht05' window's adjustor thunks
 **	0x5E6270 / 0x5E6280; this window's adjustor thunks 0x5E74E0 / 0x5E74F0 close it and the 'cht02' window's
 **	constructor 0x5E7500 follows. 0x5E7480 is RefCountPtr<FontSys>'s copy constructor, emitted in this object.
-**	ui_chat_panel.cpp's 0x566AF0 makes it (states 0-2) through this header (UIRadioEntryClass). Get_Text returns a copy
+**	ui_chat_panel.cpp's 0x566AF0 makes it (states 0-2) through this header (RadioEntryInterface). Get_Text returns a copy
 **	the client never deletes (three in 0x5E70A0, one in 0x5E6EC0). Requests: 6 joins the channel with the password
 **	(Unknown34), 22 (0x16) sets the new channel's password.
 */

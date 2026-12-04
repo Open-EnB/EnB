@@ -137,7 +137,7 @@ void UIGroupFindClass::Deactivate()
 	if (Active) {
 		Clear_Players_Info();
 		Unknown_599E60();
-		InterfaceClass::Deactivate();
+		InterfaceMemberClass::Deactivate();
 
 
 

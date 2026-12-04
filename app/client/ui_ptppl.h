@@ -36,7 +36,7 @@ struct UIPTPplRowStruct  // NAME 1: neutral (D10)
 };
 
 // The people page (0xE4 bytes, tables 0xAF6388 / 0xAF637C / 0xAF6370)
-class UIPTPplClass : public InterfaceClass	// NAME 2 d24: class-from-file (D24) for app\Client\ui_ptppl.cpp
+class UIPTPplClass : public InterfaceMemberClass	// NAME 2 d24: class-from-file (D24) for app\Client\ui_ptppl.cpp
 {
 public:
 	UIPTPplClass(UIViewClass *view, LayerClass *layer);	// 0x5E09D0  // NAME 1 [view, layer]: as LoginInterface's

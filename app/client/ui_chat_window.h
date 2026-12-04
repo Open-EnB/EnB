@@ -12,7 +12,7 @@ class FontSys;					// fontmanager.h's (not included here: ui_chat_panel.cpp decl
 class FontSysCursor;			// fontsys_cursor.h's
 class ButtonGadgetClass;		// gd_uimesh.h's
 class ChatWindowClass;			// chat_window.h's
-class ChatHistoryClass;		// unknown_67d430.h's: the chat panel's ring of chat lines (+0x13C)
+class ChatHistoryManager;		// unknown_67d430.h's: the chat panel's ring of chat lines (+0x13C)
 class ChatGadgetClass;		// chatgadg.cpp's text entry (0x80 bytes, constructor 0x65BFD0): the chat panel's +0x140
 struct Unknown67D430EntryStruct;
 
@@ -42,7 +42,7 @@ struct ChatWinStruct : public ChatViewportStruct	// NAME 1: neutral (D10)
 class ChatWindowInterface : public ChatPanelUIBase	// NAME 5: the client's RTTI (.?AVChatWindowInterface@@ 0xB7D3E0, the Sender_Type of the callback table 0xAEFFF8 and of 0x570390's emit): the assert's 'ChatInt'
 {
 public:
-	ChatWindowInterface(SpaceClientClass *client, ChatHistoryClass *history, ChatGadgetClass *edit);	// 0x56F420  // NAME 2 builder [history]: the asserts' ChatHistory; NAME 1 [client, edit]: neutral
+	ChatWindowInterface(SpaceClientClass *client, ChatHistoryManager *history, ChatGadgetClass *edit);	// 0x56F420  // NAME 2 builder [history 2, client 2, edit 2]: the asserts' ChatHistory
 	virtual ~ChatWindowInterface();						// 0x56F560 (deleting 0x56F530)
 	virtual void Unknown_54();							// +0x54 0x56F780 (G_ASSERT '!Interface_Mesh()' l.119: the set-up)
 	virtual void Activate();							// +0x58 0x5701C0 (activated)	// NAME 5 thunk probable: override of the NAME 5 virtual
@@ -78,7 +78,7 @@ public:
 
 	void Unknown_571A70(ChatViewportStruct *vp);		// 0x571A70 (FAIL_IF '!vp' l.625: the rectangle from the bones)  // NAME 2 builder [vp]: the FAIL_IF's
 
-	ChatHistoryClass *ChatHistory;					// +0xA0  // NAME 3 agree qwen+sonnet: the assert's '!ChatHistory'
+	ChatHistoryManager *ChatHistory;					// +0xA0  // NAME 3 agree qwen+sonnet: the assert's '!ChatHistory'
 	ChatGadgetClass *EntryGadget;						// +0xA4 (the text entry; the gadget 7)	// NAME 3 agree qwen+sonnet; was UnknownA4
 	std::vector<ChatWinStruct *> ChatWindows;			// +0xA8  // NAME 3 agree qwen+sonnet: the assert's '!ChatWindows.empty()'
 	RefCountPtr<FontSys> UnknownB8;						// +0xB8 ('Chat_Line': the entry's text)

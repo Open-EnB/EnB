@@ -735,7 +735,7 @@ void GadgetClass::Set_Last_Sort_Group(bool on)
 	LastSortGroup = on;
 }
 
-void GadgetClass::Unknown_54(GadgetListManagerClass *manager, InterfaceClass *iface)
+void GadgetClass::Unknown_54(GadgetListManagerClass *manager, InterfaceMemberClass *iface)  // NAME 1 neutral [iface 2]
 {
 	FAIL_IF(!manager) return;
 	Unknown08 = iface;

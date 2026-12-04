@@ -56,7 +56,7 @@ public:
 	virtual void Activate();							// 0x60E1E0	// NAME 5 thunk probable: override of the NAME 5 virtual
 	virtual void Deactivate();							// 0x60E2C0	// NAME 5 thunk confirmed; was Unknown_5C
 	virtual void Unknown_60();							// 0x60E480
-	virtual bool Process_Input(int key);					// 0x60E300 (ids 6 / 7: the previous / next target)  // NAME 2 [key]: InterfaceClass's  // NAME 2 d24: override of the NAME 5 virtual
+	virtual bool Process_Input(int key);					// 0x60E300 (ids 6 / 7: the previous / next target)  // NAME 2 [key]: InterfaceMemberClass's  // NAME 2 d24: override of the NAME 5 virtual
 	virtual void Unknown_88(ClientObjectClass *object);	// +0x88 0x60E580  // NAME 2 [object]: MFDInterface's
 	virtual void Unknown_Watch_0C() { Unknown_88(0); }	// second base's +0x0C
 
@@ -68,7 +68,7 @@ public:
 	void Unknown_60F1A0(bool arg);						// 0x60F1A0 (0x60E480 passes 0, 0x60E580 1)  // NAME 1 [arg]: neutral
 	void Create_Mesh();									// (inline in 0x60D8D0: G_ASSERT '!UIMesh' l.270)  // NAME 2: what it does
 	ClientObjectClass *Peek_Object() { return(Object); }	// (inline: 0x60ED10's FAIL_IF 'object != Peek_Object()')  // NAME 2 builder: the FAIL_IF's
-	// (Get_Client: InterfaceClass's inline; 0x60F1A0's FAIL_IF '!Get_Client()', as FactionInterface's)
+	// (Get_Client: InterfaceMemberClass's inline; 0x60F1A0's FAIL_IF '!Get_Client()', as FactionInterface's)
 	TargetSelectClass *Get_Targeting();					// 0x60F110 (out of line, no caller; inline in 0x60E300: FAIL_IFs '!Client', '!sclient', '!ts' l.733-739)  // NAME 3 agree qwen+sonnet: what it returns
 	SpaceClientClass *Get_Space_Client();						// 0x60ECF0 (no caller: Client's As_Space_Client)  // NAME 3 agree qwen+sonnet: what it returns
 

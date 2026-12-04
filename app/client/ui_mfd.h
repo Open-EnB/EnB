@@ -60,7 +60,7 @@ struct UIMFDValueStruct	// NAME 1: neutral (D10)
 
 // The multi-function display (0x188 bytes, tables 0xAF3544 / 0xAF3538 / 0xAF352C / 0xAF3518; constructor 0x5BB720, destructor
 // 0x5BC2E0; 'fc_mfd.ini'): watches the target object through its second base; slot +0x90 is pure (0xAF35D4 _purecall)
-class MFDInterface : public InterfaceClass, public ObjectWatchClass  // NAME 5: thunk order A, binary.md 5.11
+class MFDInterface : public InterfaceMemberClass, public ObjectWatchClass  // NAME 5: thunk order A, binary.md 5.11
 {
 public:
 	// One of the two value lines (0x48 bytes, the constructor's loop)
@@ -78,7 +78,7 @@ public:
 	virtual void Activate();							// 0x5BC510	// NAME 5 thunk probable: override of the NAME 5 virtual
 	virtual void Deactivate();							// 0x5BC5A0	// NAME 5 thunk confirmed; was Unknown_5C
 	virtual void Unknown_60();							// 0x5BC940
-	virtual bool Process_Input(int key);					// 0x5BC5E0  // NAME 2 [key]: InterfaceClass's  // NAME 2 d24: override of the NAME 5 virtual
+	virtual bool Process_Input(int key);					// 0x5BC5E0  // NAME 2 [key]: InterfaceMemberClass's  // NAME 2 d24: override of the NAME 5 virtual
 	virtual void Unknown_88(ClientObjectClass *object);	// +0x88 0x5BC9E0 ('0 == monitor'; slot +0x0C of the second base calls it with 0)  // NAME 2 [object]: what it holds
 	virtual int Unknown_8C() { return(5); }				// +0x8C 0x5BBB30
 	virtual void Unknown_90() = 0;						// +0x90 (0x5BE860 / 0x5BECF0: the two lines' types for the object)

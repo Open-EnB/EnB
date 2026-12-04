@@ -8,8 +8,8 @@
 #include "..\shared\g_assert.h"
 #include "..\shared\auth_product.h"
 // 0x53D250
-DebrisInterfaceClass::DebrisInterfaceClass(UIViewClass *view, SimpleSceneClass *scene, INIClass &ini) :
-	InterfaceClass(view, (SceneClass *)scene),
+DebrisInt::DebrisInt(UIViewClass *view, SimpleSceneClass *scene, INIClass &ini) :
+	InterfaceMemberClass(view, (SceneClass *)scene),
 	Mode(0)
 {
 	char section[256];
@@ -70,7 +70,7 @@ DebrisInterfaceClass::DebrisInterfaceClass(UIViewClass *view, SimpleSceneClass *
 }
 
 // 0x53D840
-DebrisInterfaceClass::~DebrisInterfaceClass()
+DebrisInt::~DebrisInt()
 {
 	int count = Fields.Count(); for (int i = 0; i < count; i++) {
 		if (Fields[i]) {
@@ -81,21 +81,21 @@ DebrisInterfaceClass::~DebrisInterfaceClass()
 }
 
 // 0x53D960
-void DebrisInterfaceClass::Activate()
+void DebrisInt::Activate()
 {
 	Fields[Mode]->Add(Peek_Scene());
-	InterfaceClass::Activate();
+	InterfaceMemberClass::Activate();
 }
 
 // 0x53D9A0
-void DebrisInterfaceClass::Deactivate()
+void DebrisInt::Deactivate()
 {
-	InterfaceClass::Deactivate();
+	InterfaceMemberClass::Deactivate();
 	Fields[Mode]->Remove();
 }
 
 // 0x53D9D0
-void DebrisInterfaceClass::Unknown_60()
+void DebrisInt::Unknown_60()
 {
 }
 
@@ -149,7 +149,7 @@ void DebrisInterfaceClass::Unknown_60()
 
 
 // 0x53D9F0
-bool DebrisInterfaceClass::Process_Input(int key)
+bool DebrisInt::Process_Input(int key)
 {
 	DebrisFieldClass *field = Fields[Mode];
 	switch (key) {
@@ -249,7 +249,7 @@ bool DebrisInterfaceClass::Process_Input(int key)
 	return(true);
 }
 // 0x53DDE0
-void DebrisInterfaceClass::Unknown_6C(INIClass &ini)
+void DebrisInt::Unknown_6C(INIClass &ini)  // NAME 1 neutral
 {
 	char section[256];
 	int count = Fields.Count(); for (int i = 0; i < count; i++) {
@@ -269,7 +269,7 @@ void DebrisInterfaceClass::Unknown_6C(INIClass &ini)
 }
 
 // 0x53DFB0
-void DebrisInterfaceClass::Set_Mode(unsigned mode)
+void DebrisInt::Set_Mode(unsigned mode)
 {
 	unsigned last = Fields.Count() - 1;
 	if (mode >= last) {
@@ -285,7 +285,7 @@ void DebrisInterfaceClass::Set_Mode(unsigned mode)
 }
 
 // 0x53E030
-void DebrisInterfaceClass::Set_Density(float value)
+void DebrisInt::Set_Density(float value)
 {
 	DebrisFieldClass *field = Fields[Mode];
 	if (value < 0.0f) {
@@ -298,19 +298,19 @@ void DebrisInterfaceClass::Set_Density(float value)
 }
 
 // 0x53E0B0
-float DebrisInterfaceClass::Unknown_53E0B0()
+float DebrisInt::Unknown_53E0B0()
 {
 	return(Fields[Mode]->UnknownC8);
 }
 
 // 0x53E0E0
-float DebrisInterfaceClass::Get_Spacing()
+float DebrisInt::Get_Spacing()
 {
 	return(Fields[Mode]->Spacing);
 }
 
 // 0x53E110
-void DebrisInterfaceClass::Set_Spacing(float spacing)
+void DebrisInt::Set_Spacing(float spacing)  // NAME 2 builder [spacing 2]
 {
 	Fields[Mode]->Spacing = (1.0f > spacing) ? 1.0f : spacing;
 
@@ -319,13 +319,13 @@ void DebrisInterfaceClass::Set_Spacing(float spacing)
 }
 
 // 0x53E160
-float DebrisInterfaceClass::Get_Size()
+float DebrisInt::Get_Size()
 {
 	return(Fields[Mode]->Size);
 }
 
 // 0x53E190
-void DebrisInterfaceClass::Set_Size(float size)
+void DebrisInt::Set_Size(float size)  // NAME 2 builder [size 2]
 {
 	Fields[Mode]->Size = (0.0f > size) ? 0.0f : size;
 
@@ -334,38 +334,38 @@ void DebrisInterfaceClass::Set_Size(float size)
 }
 
 // 0x53E1E0
-void DebrisInterfaceClass::Get_Color(Vector3 &color)
+void DebrisInt::Get_Color(Vector3 &color)  // NAME 2 builder [color 2]
 {
 	DebrisFieldClass *field = Fields[Mode];
 	color.X = field->Color.X; color.Y = field->Color.Y; color.Z = field->Color.Z;
 }
 
 // 0x53E220
-void DebrisInterfaceClass::Set_Color(const Vector3 &color)
+void DebrisInt::Set_Color(const Vector3 &color)  // NAME 2 builder [color 2]
 {
 	Fields[Mode]->Set_Color(color.X, color.Y, color.Z);
 }
 
 // 0x53E260
-float DebrisInterfaceClass::Get_Alpha()
+float DebrisInt::Get_Alpha()
 {
 	return(Fields[Mode]->Alpha);
 }
 
 // 0x53E290
-void DebrisInterfaceClass::Set_Alpha(float alpha)
+void DebrisInt::Set_Alpha(float alpha)  // NAME 2 builder [alpha 2]
 {
 	Fields[Mode]->Alpha = alpha;
 }
 
 // 0x53E2C0
-float DebrisInterfaceClass::Get_Min_Dist()
+float DebrisInt::Get_Min_Dist()
 {
 	return(Fields[Mode]->MinDist);
 }
 
 // 0x53E2F0
-void DebrisInterfaceClass::Set_Min_Dist(float min_dist) {
+void DebrisInt::Set_Min_Dist(float min_dist) {  // NAME 2 builder [min_dist 2]
 	if (min_dist < 0.0f) {
 		min_dist = 0.0f;
 	}
@@ -385,13 +385,13 @@ void DebrisInterfaceClass::Set_Min_Dist(float min_dist) {
 }
 
 // 0x53E3C0
-float DebrisInterfaceClass::Get_Max_Dist()
+float DebrisInt::Get_Max_Dist()
 {
 	return(Fields[Mode]->MaxDist);
 }
 
 // 0x53E3F0
-void DebrisInterfaceClass::Set_Max_Dist(float max_dist)
+void DebrisInt::Set_Max_Dist(float max_dist)  // NAME 2 builder [max_dist 2]
 {
 	if (max_dist < 1.0f) {
 		max_dist = 1.0f;
@@ -405,19 +405,19 @@ void DebrisInterfaceClass::Set_Max_Dist(float max_dist)
 }
 
 // 0x53E470
-void DebrisInterfaceClass::Update_Wind(const Vector3 &offset)
+void DebrisInt::Update_Wind(const Vector3 &offset)
 {
 	Fields[Mode]->Set_Wind_Offset(offset);
 }
 
 // 0x53E4A0
-float DebrisInterfaceClass::Get_Blur_Time()
+float DebrisInt::Get_Blur_Time()
 {
 	return(Fields[Mode]->BlurTime);
 }
 
 // 0x53E4D0
-void DebrisInterfaceClass::Set_Blur_Time(float blur_time)
+void DebrisInt::Set_Blur_Time(float blur_time)  // NAME 2 builder [blur_time 2]
 {
 	Fields[Mode]->BlurTime = blur_time;
 }
@@ -429,6 +429,6 @@ void DebrisInterfaceClass::Set_Blur_Time(float blur_time)
 **	destructor 0x53D7D0, DynamicVectorClass<DebrisFieldClass *>'s destructor 0x53D800, the destructor 0x53D840, slots
 **	+0x58 / +0x5C / +0x60 / +0x68 / +0x6C, the accessors 0x53DFB0-0x53E4D0 (what the main view's 0x513CD0-0x513F30
 **	forward), the vector's instances 0x53E500-0x53E8F0 and the closing thunks 0x53E950 / 0x53E960 (no <string> static).
-**	The class name follows the file (D24), as backint.cpp's BackInterfaceClass; the fields are debris.cpp's
+**	The class name follows the file (D24), as backint.cpp's BackgroundInt; the fields are debris.cpp's
 **	DebrisFieldClass (its profile name 'DebrisFieldClass::Render', its constructor 0x6B8F20 takes the Debris%02d keys).
 */

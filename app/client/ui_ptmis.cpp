@@ -61,7 +61,7 @@
 
 // 0x5DE8A0
 UIPTMisClass::UIPTMisClass(UIViewClass *view, LayerClass *layer) :
-	InterfaceClass(view, layer->Peek_Scene()),
+	InterfaceMemberClass(view, layer->Peek_Scene()),
 	Layer(*layer),
 	ScrollBar(NULL),
 	SelectedMission(-1),
@@ -145,7 +145,7 @@ void UIPTMisClass::Activate()
 		TheFontManager->Add(DescScreen);
 		Create_Rows();
 		Create_Buttons();
-		InterfaceClass::Activate();
+		InterfaceMemberClass::Activate();
 		Select_Mission(-1);
 	}
 }
@@ -162,7 +162,7 @@ void UIPTMisClass::Deactivate()
 			delete *it;
 		}
 		Rows.clear();
-		InterfaceClass::Deactivate();
+		InterfaceMemberClass::Deactivate();
 	}
 }
 
@@ -255,7 +255,7 @@ void UIPTMisClass::Unknown_5DF410()
 **	'DescScreen' 'TLI06A') name the file and the two screens; the class name is class-from-file (D24), as
 **	ui_ptrade.cpp's PlayerTradeInterface. The object runs from the constructor 0x5DE8A0 (after ui_pterm.cpp's last function
 **	0x5DE880) through the adjustor thunks 0x5DF950 / 0x5DF960; ui_ptnew.cpp's constructor follows at 0x5DF970.
-**	Its own slots (tables 0xAF6100 / 0xAF60F4 / 0xAF60E8 over InterfaceClass): the destructor, +0x54 (0x5DECF0,
+**	Its own slots (tables 0xAF6100 / 0xAF60F4 / 0xAF60E8 over InterfaceMemberClass): the destructor, +0x54 (0x5DECF0,
 **	the base's body emitted as the class's own), +0x58 open, +0x5C close, +0x60 empty, +0x68 the buttons.
 **	std::vector<UIPTMisRowStruct *> gives the template copies 0x5DF620 (~vector, the constructor's unwind),
 **	0x5DF660 (_Destroy) and 0x5DF680 (insert, push_back's). The guarded <string> initialiser 0x5DF920 ends

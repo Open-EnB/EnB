@@ -19,7 +19,7 @@
 
 // 0x53E970
 FrameInterfaceClass::FrameInterfaceClass(UIViewClass *view, SimpleSceneClass *scene) :
-	InterfaceClass(view, (SceneClass *)scene),
+	InterfaceMemberClass(view, (SceneClass *)scene),
 	FrameRate(0.0f),
 	MinFrameRate(99.4f),
 	MaxFrameRate(0.0f)
@@ -40,13 +40,13 @@ void FrameInterfaceClass::Unknown_54()
 // 0x53EAC0
 void FrameInterfaceClass::Activate()
 {
-	InterfaceClass::Activate();
+	InterfaceMemberClass::Activate();
 }
 
 // 0x53EAE0
 void FrameInterfaceClass::Deactivate()
 {
-	InterfaceClass::Deactivate();
+	InterfaceMemberClass::Deactivate();
 }
 
 

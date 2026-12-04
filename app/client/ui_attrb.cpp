@@ -110,8 +110,8 @@
 
 
 // @0x546A80
-AttributesPanelClass::AttributesPanelClass(SpaceClientClass *client, RefCountPtr<RenderObjClass> &mesh) :
-	InterfaceClass(client),
+AttributesInterface::AttributesInterface(SpaceClientClass *client, RefCountPtr<RenderObjClass> &mesh) :  // NAME 5 thunk confirmed
+	InterfaceMemberClass(client),
 	TabMesh(mesh),
 	Experience(NULL),
 	AvatarPip(NULL),
@@ -120,12 +120,12 @@ AttributesPanelClass::AttributesPanelClass(SpaceClientClass *client, RefCountPtr
 }
 
 // @0x546B50
-AttributesPanelClass::~AttributesPanelClass()
+AttributesInterface::~AttributesInterface()
 {
 	if (Active) {
 		InterfaceMesh->Remove();
 		AvatarPip->Unknown_7E4350();
-		InterfaceClass::Deactivate();
+		InterfaceMemberClass::Deactivate();
 	}
 	if (Experience) {
 		Experience->Remove_Bars();
@@ -141,7 +141,7 @@ AttributesPanelClass::~AttributesPanelClass()
 }
 
 // @0x546DD0
-void AttributesPanelClass::Unknown_54()
+void AttributesInterface::Unknown_54()
 {
 	InterfaceMesh = Create_NEW(WW3DAssetManager::Get_Instance()->Create_Render_Obj("TSI12A"));
 	Unknown_BE67BC->Load("fa_att.ini");
@@ -161,16 +161,16 @@ void AttributesPanelClass::Unknown_54()
 }
 
 // @0x5472C0
-void AttributesPanelClass::Unknown_7C(UIViewClass *view, bool arg)
+void AttributesInterface::Unknown_7C(UIViewClass *view, bool arg)  // NAME 1 neutral
 {
-	InterfaceClass::Unknown_7C(view, arg);
+	InterfaceMemberClass::Unknown_7C(view, arg);
 }
 
 // @0x5472F0
-void AttributesPanelClass::Activate()
+void AttributesInterface::Activate()
 {
 	if (!Active) {
-		InterfaceClass::Activate();
+		InterfaceMemberClass::Activate();
 		TabMesh->Add_Sub_Object_To_Bone(InterfaceMesh.Peek(), "CHAR_ATTRIB");
 		Unknown_547570();
 		Update_Levels(true);
@@ -181,17 +181,17 @@ void AttributesPanelClass::Activate()
 }
 
 // @0x547370
-void AttributesPanelClass::Deactivate()
+void AttributesInterface::Deactivate()
 {
 	if (Active) {
 		InterfaceMesh->Remove();
 		AvatarPip->Unknown_7E4350();
-		InterfaceClass::Deactivate();
+		InterfaceMemberClass::Deactivate();
 	}
 }
 
 // @0x5473B0
-void AttributesPanelClass::Unknown_5473B0()
+void AttributesInterface::Unknown_5473B0()
 {
 	if (!UnknownAC) {
 		AvatarPip->Update_Avatar(NULL, Client->AvatarID, NULL);
@@ -199,7 +199,7 @@ void AttributesPanelClass::Unknown_5473B0()
 }
 
 // @0x5473F0
-void AttributesPanelClass::Unknown_60()
+void AttributesInterface::Unknown_60()
 {
 	if (UnknownAC) {
 		UnknownAC = false;
@@ -215,13 +215,13 @@ void AttributesPanelClass::Unknown_60()
 }
 
 // @0x547550
-bool AttributesPanelClass::Process_Input(int key)
+bool AttributesInterface::Process_Input(int key)
 {
 	return(false);
 }
 
 // @0x547570
-void AttributesPanelClass::Unknown_547570()
+void AttributesInterface::Unknown_547570()
 {
 	if (SkillNamesDatabase::Max_Skill()) {
 		AvatarClass *avatar = Client->As_Space_Client()->Unknown_74C840(Client->Get_Avatar_ID());	// NAME 2 builder: holds Client->As_Space_Client()->Unknown_74C840(Client->Get_Avatar_ID())
@@ -253,7 +253,7 @@ void AttributesPanelClass::Unknown_547570()
 }
 
 // @0x547730
-int AttributesPanelClass::Set_Level_Text(const DeltaTemplate<int> *field, const char *style)
+int AttributesInterface::Set_Level_Text(const DeltaTemplate<int> *field, const char *style)
 {
 	int value = field ? field->Value : -1;
 	char text[256];
@@ -264,7 +264,7 @@ int AttributesPanelClass::Set_Level_Text(const DeltaTemplate<int> *field, const 
 }
 
 // @0x5477C0
-void AttributesPanelClass::Update_Levels(bool all)
+void AttributesInterface::Update_Levels(bool all)
 {
 	AuxDataClass *aux = (AuxDataClass *)Get_Client()->As_Space_Client()->AuxData;	// NAME 2 builder: the space client's aux data root
 	bool changed = false;
@@ -327,7 +327,7 @@ void AttributesPanelClass::Update_Levels(bool all)
 
 
 // @0x547C20
-void AttributesPanelClass::Update_Credits(bool all)
+void AttributesInterface::Update_Credits(bool all)
 {
 	AuxDataClass *aux = (AuxDataClass *)Client->As_Space_Client()->AuxData;	// NAME 2 builder
 	MoneyType money;	// NAME 2 builder
@@ -376,7 +376,7 @@ void AttributesPanelClass::Update_Credits(bool all)
 
 
 // @0x547E40
-void AttributesPanelClass::Update_Rank(bool all)
+void AttributesInterface::Update_Rank(bool all)
 {
 	ClientObjectClass *avatar = Client->Get_Avatar();
 	G_ASSERT(avatar);
@@ -394,7 +394,7 @@ void AttributesPanelClass::Update_Rank(bool all)
 
 
 // @0x547FD0
-void AttributesPanelClass::Update_XP_Debt(bool all)
+void AttributesInterface::Update_XP_Debt(bool all)
 {
 	AuxDataClass *aux = (AuxDataClass *)Get_Client()->As_Space_Client()->AuxData;	// NAME 2 builder: the space client's aux data root
 	const DeltaTemplate<int> *debt;  // NAME 2 builder
@@ -418,8 +418,8 @@ void AttributesPanelClass::Update_XP_Debt(bool all)
 **	Notes (AT2, 2026-11-06)
 **
 **	The client's object ui_attrb.obj runs 0x546A80-0x54962F (after ui_analyze.obj, before ui_attrb_skills.obj 0x549640):
-**	two classes. First the attributes panel at ui_attrb_skills.cpp's +0xC0 (AttributesPanelClass, 0xB0 bytes; AT3,
-**	2026-11-08): the constructor 0x546A80 (InterfaceClass through the __INTRFACE_MEMBERS constructor 0x540D30), the
+**	two classes. First the attributes panel at ui_attrb_skills.cpp's +0xC0 (AttributesInterface, 0xB0 bytes; AT3,
+**	2026-11-08): the constructor 0x546A80 (InterfaceMemberClass through the __INTRFACE_MEMBERS constructor 0x540D30), the
 **	deleting destructor 0x546B20, the destructor 0x546B50 (the slot +0x5C body written out: the client does not call it),
 **	slots +0x54 0x546DD0, +0x7C 0x5472C0, +0x58 0x5472F0, +0x5C 0x547370, +0x60 0x5473F0, +0x68 0x547550, 0x5473B0, 0x547570
 **	(G_ASSERT 'avatar' line 237; the avatar's AvatarDescriptionClass is its +0xF8), 0x547730 (inlined in 0x5477C0, emitted for

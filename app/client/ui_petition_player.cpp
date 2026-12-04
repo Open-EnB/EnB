@@ -15,7 +15,7 @@ static const char *Unknown_B84118[7] = { NULL, "BAD_NAME_hsi04a", "CHAT_HARASS_h
 static const char *Unknown_B84134[7] = { "EXIT", "NAME", "HARASS", "GAME", "SPAM", "CHEATING", NULL };	// NAME 1: neutral (D10)
 
 // 0x5D5740
-UIPetitionPlayerClass::UIPetitionPlayerClass(SpaceClientClass *client) :
+PetitionPlayerInterface::PetitionPlayerInterface(SpaceClientClass *client) :
 	UIPetitionAvatarPipClass(client)
 {
 	memset(Buttons, 0, sizeof(Buttons));
@@ -24,12 +24,12 @@ UIPetitionPlayerClass::UIPetitionPlayerClass(SpaceClientClass *client) :
 }
 
 // 0x5D57E0
-UIPetitionPlayerClass::~UIPetitionPlayerClass()
+PetitionPlayerInterface::~PetitionPlayerInterface()
 {
 }
 
 // 0x5D5880
-void UIPetitionPlayerClass::Unknown_54()
+void PetitionPlayerInterface::Unknown_54()
 {
 	if (Load_Interface_Mesh("hsi04a", "fa_hsi04a.ini")) {
 		for (int i = 1; i < 7; i++) {
@@ -52,19 +52,19 @@ void UIPetitionPlayerClass::Unknown_54()
 }
 
 // 0x5D5A50
-void UIPetitionPlayerClass::Activate()
+void PetitionPlayerInterface::Activate()
 {
 	UIPetitionAvatarPipClass::Activate();
 }
 
 // 0x5D5A70
-void UIPetitionPlayerClass::Deactivate()
+void PetitionPlayerInterface::Deactivate()
 {
 	UIPetitionAvatarPipClass::Deactivate();
 }
 
 // 0x5D5A90
-void UIPetitionPlayerClass::Unknown_60()
+void PetitionPlayerInterface::Unknown_60()
 {
 	if (Page && Page->Closed) {
 		Page->Unknown_7C(NULL, 0);
@@ -79,12 +79,12 @@ void UIPetitionPlayerClass::Unknown_60()
 }
 
 // 0x5D5B50
-void UIPetitionPlayerClass::Unknown_64()
+void PetitionPlayerInterface::Unknown_64()
 {
 }
 
 // 0x5D5B70
-bool UIPetitionPlayerClass::Process_Input(int key)
+bool PetitionPlayerInterface::Process_Input(int key)
 {
 	int type;	// NAME 1: neutral (D10)
 	switch (key) {
@@ -130,7 +130,7 @@ bool UIPetitionPlayerClass::Process_Input(int key)
 		default:
 			return(false);
 	}
-	Page = Create_Get(new UIPetitionPlayerEntryClass(Client->As_Space_Client(), type));
+	Page = Create_Get(new PetitionPlayerEntryInterface(Client->As_Space_Client(), type));
 	Page->Set_Parent(this);
 	Page->Unknown_54();
 	Page->Unknown_88(InterfaceMesh, "TRANS_BONE");
@@ -140,16 +140,16 @@ bool UIPetitionPlayerClass::Process_Input(int key)
 }
 
 // 0x5D5EC0
-void UIPetitionPlayerClass::Unknown_7C(UIViewClass *view, bool arg)
+void PetitionPlayerInterface::Unknown_7C(UIViewClass *view, bool arg)  // NAME 1 neutral
 {
-	InterfaceClass::Unknown_7C(view, arg);
+	InterfaceMemberClass::Unknown_7C(view, arg);
 	if (Page) {
 		Page->Unknown_7C(view, arg);
 	}
 }
 
 // 0x5D5F00
-void UIPetitionPlayerClass::Unknown_5D5F00(int key)
+void PetitionPlayerInterface::Unknown_5D5F00(int key)  // NAME 1 neutral
 {
 	for (int i = 2; i <= 6; i++) {
 		Buttons[i]->Enable(i == key);
@@ -157,7 +157,7 @@ void UIPetitionPlayerClass::Unknown_5D5F00(int key)
 }
 
 // 0x5D5F40
-void UIPetitionPlayerClass::Unknown_5D5F40()
+void PetitionPlayerInterface::Unknown_5D5F40()
 {
 	for (int i = 2; i < 7; i++) {
 		Buttons[i]->Enable(true);
@@ -167,7 +167,7 @@ void UIPetitionPlayerClass::Unknown_5D5F40()
 /*
 **	Notes.
 **	Object 0x5D5740-0x5D6027: the constructor 0x5D5740, the deleting destructor 0x5D57B0, the functions in the client's
-**	order, Create_Get<UIPetitionPlayerEntryClass> 0x5D5F70, ~RefCountPtr<UIPetitionPlayerEntryClass> 0x5D5FA0 (the
+**	order, Create_Get<PetitionPlayerEntryInterface> 0x5D5F70, ~RefCountPtr<PetitionPlayerEntryInterface> 0x5D5FA0 (the
 **	unwind's), the guarded std::ctype<unsigned short>::id initialiser (the object's <string>), then the adjustor thunks
 **	0x5D6010 / 0x5D6020; ui_petition_entry.cpp's 0x5D5730 precedes it, ui_petition_player_entry.cpp's 0x5D6030 follows.
 **	No string names the file: the name follows the tooltips' section 'UI_PETITION_PLAYER' and the link order. The

@@ -164,7 +164,7 @@ void __cdecl Unknown_5FAE90(RegistrationInterface *self, const char *format, ...
 
 // 0xB8139C: the account site's address, a literal in 0x5F2280 (it pushes the address; a static pointer is a load)
 
-#include "control_key_list.h"	// ControlKeyListClass: InterfaceClass +0x4C (Add 0x721E60), keyed by kernel.h's KernelEventClass
+#include "control_key_list.h"	// ControlKeyListClass: InterfaceMemberClass +0x4C (Add 0x721E60), keyed by kernel.h's KernelEventClass
 
 
 
@@ -284,7 +284,7 @@ static inline SubsInterfaceClass *Get_Unknown1AC()  // NAME 1 [Get_Unknown1AC]: 
 
 // @0x5EF0B0 (the mode switch as the client lays it out (cmp 3 / je to the end block); the flags +0xC4..+0xCA a member struct with its own constructor (the client loads +0xD0 / +0xD4 / +0xD8's values before the +0xBC store); a dead UnknownD8 read, D272, and the view read through intrface.h's inline Get_View(): NX7, it stands for the second dead read)
 RegistrationInterface::RegistrationInterface(UIViewClass *view, LayerClass *layer, int mode) :
-	InterfaceClass(view, layer->Peek_Scene()),
+	InterfaceMemberClass(view, layer->Peek_Scene()),
 	Unknown98(""),
 	Unknown9C(""),
 	UnknownA0(""),
@@ -401,7 +401,7 @@ void RegistrationInterface::Unknown_5F1660()
 	Unknown1B4 = NULL;
 	SubsInterfaceClass::Unknown_7CF190();
 	Deactivate();
-	InterfaceClass::Deactivate();
+	InterfaceMemberClass::Deactivate();
 	Unknown_5F3600();
 	UnknownBC->Remove_Narrator();
 	UnknownBC->Unknown_67A9B0(0);
@@ -1267,11 +1267,11 @@ void RegistrationInterface::Unknown_5F3600()
 void RegistrationInterface::Unknown_5F3770(int state)
 {
 	Deactivate();
-	InterfaceClass::Deactivate();
+	InterfaceMemberClass::Deactivate();
 	Unknown_5F3600();
 	if (state == 0x18) {
 		UnknownD4 = 0x18;
-		InterfaceClass::Activate();
+		InterfaceMemberClass::Activate();
 		Activate();
 		TheDX8MeshRenderer.Invalidate();
 		return;
@@ -1810,7 +1810,7 @@ void RegistrationInterface::Unknown_5F3770(int state)
 			Unknown_5F2B20(6, "RIGHT_BUTTON", "RIGHT_BUTTON_RG_X3", 0, 0, false);
 			break;
 	}
-	InterfaceClass::Activate();
+	InterfaceMemberClass::Activate();
 	Activate();
 	TheDX8MeshRenderer.Invalidate(); return; UnknownD8.begin(); UnknownD8.begin(); UnknownD8.begin(); UnknownD8.begin();  // device (D302): dead-read x4 after the return, holds 0x5F3770 0x604E70 0x604F50 with line 1733 (D272: nested budget for case 0xC 0x6092D0 cuts)
 }
@@ -4391,7 +4391,7 @@ void RegistrationInterface::Unknown_603B20()
 **	- 0x5FB540: space stripper string helper (byte-exact, 401 bytes).
 **
 **	Builder reg, 2026-11-04:
-**	- RegistrationInterface is an InterfaceClass with a second base at +0x84 (the constructor 0x5EF0B0 stores
+**	- RegistrationInterface is an InterfaceMemberClass with a second base at +0x84 (the constructor 0x5EF0B0 stores
 **	  0xAF7184 there, then the final table 0xAF6FF4, whose slot 0 is the adjustor 0x4297A0 'sub ecx, 0x84' to the
 **	  deleting destructor 0x5F06C0): RegistrationCallbackClass, three empty slots overridden with 0x600000 /
 **	  0x5FB950 / 0x5FB9F0, which run with this at +0x84.

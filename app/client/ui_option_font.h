@@ -10,7 +10,7 @@
 
 class FontSys;
 class GadgetSlider;
-class CheckBoxGadgetClass;	// unknown_7e7e00.h's check box (0x7E8030: checked or not; +0x64)
+class CheckGadgetClass;	// unknown_7e7e00.h's check box (0x7E8030: checked or not; +0x64)
 
 #define OPTION_FONT_SLIDERS	5	// NAME 1: neutral (D10): 'slider_text_opt_font_%02d' / 'track%02d' 00-04 (ids 6-10)
 
@@ -39,13 +39,13 @@ public:
 	virtual void Activate();							// +0x58 0x5CCFC0 (the base's)  // NAME 2 d24: override of the NAME 5 virtual
 	virtual void Deactivate();							// +0x5C 0x5CCFE0 (ok: the fonts kept; else set back; the event sent)	// NAME 5 thunk confirmed; was Unknown_5C: override of the slot the rows name (0x40182F, 0x403D5A, 0x40508D)
 	virtual void Unknown_60();							// +0x60 0x5CD720 (empty)
-	virtual bool Process_Input(int key);					// +0x68 0x5CD0C0 (1 exit, 2 ok, 3 cancel, 4 the defaults; 6-10 the sliders; 12 the check box)  // NAME 1 [key]: InterfaceClass's  // NAME 2 d24: override of the NAME 5 virtual
+	virtual bool Process_Input(int key);					// +0x68 0x5CD0C0 (1 exit, 2 ok, 3 cancel, 4 the defaults; 6-10 the sliders; 12 the check box)  // NAME 1 [key]: InterfaceMemberClass's  // NAME 2 d24: override of the NAME 5 virtual
 	virtual void Unknown_9C();							// +0x9C 0x5CD740 (the window moved: the sliders laid out again)
 
 	void Update_Slider(int index, bool init);			// 0x5CD780 (FAIL_IF '!::fontDatabase', '!slider': one slider and its text from the font shown)  // NAME 1 [Update_Slider, index, init]: what it does
 	void Apply_To_All();								// 0x5CDCC0 (the font shown's settings onto the others)  // NAME 3 agree qwen+sonnet: what it does
 
-	CheckBoxGadgetClass *SameCheck;					// +0xA0 'check00' (id 12: every font the same)  // NAME 2: what it does
+	CheckGadgetClass *SameCheck;					// +0xA0 'check00' (id 12: every font the same)  // NAME 2: what it does
 	GadgetClass *Buttons[4];							// +0xA4 'exit', 'ok', 'cancel', 'resolution' (ids 1-4)  // NAME 3 agree qwen+sonnet: what they are
 	GadgetSlider *Sliders[OPTION_FONT_SLIDERS];			// +0xB4 (ids 6-10)  // NAME 3 agree qwen+sonnet: what they are
 	RefCountPtr<RenderObjClass> SliderTracks[OPTION_FONT_SLIDERS];	// +0xC8 'track%02d'  // NAME 3 agree qwen+sonnet; was Tracks: the sub-objects' names

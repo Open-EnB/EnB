@@ -9,7 +9,7 @@
 
 class RenderObjClass;
 class LayerClass;
-class InterfaceClass;
+class InterfaceMemberClass;
 class ClientObjectClass;
 class UIPowerGaugeClass;	// ui_power.cpp's (over gd_gauge.h's gauge)
 
@@ -17,11 +17,11 @@ class UIPowerGaugeClass;	// ui_power.cpp's (over gd_gauge.h's gauge)
 // them from its EnergyPercent / ShieldPercent / HullPoints every frame
 // The parent's holder: a plain base declared first (the constructor stores Parent before the watcher's vtable and
 // node, 0x5DBFE3); VC6 lays the polymorphic watcher out first, so Parent sits at +0x18 (ui_experience.cpp's twin)
-class UnknownPowerParentClass { public: UnknownPowerParentClass(InterfaceClass *parent) : Parent(parent) {} InterfaceClass *Parent; };	// NAME 3 agree qwen+sonnet [Parent, UnknownPowerParentClass 1 neutral]: neutral (D10)
+class UnknownPowerParentClass { public: UnknownPowerParentClass(InterfaceMemberClass *parent) : Parent(parent) {} InterfaceMemberClass *Parent; };  // NAME 3 agree qwen+sonnet [UnknownPowerParentClass 1, Parent 2, parent 2]: neutral (D10)
 class UIPowerClass : public UnknownPowerParentClass, public ObjectWatchClass	// NAME 3 agree qwen+sonnet: neutral (D10), from the tooltips' section UI_POWER
 {
 public:
-	UIPowerClass(RenderObjClass *mesh, LayerClass *layer, InterfaceClass *parent, int arg);	// 0x5DBFC0 ('reactor_bar%d', 'shield_bar%d', 'hull_bar%d')  // NAME 3 agree qwen+sonnet [mesh 1 neutral, layer 1 neutral, parent 1 neutral, arg 1 neutral]: what the set-ups pass
+	UIPowerClass(RenderObjClass *mesh, LayerClass *layer, InterfaceMemberClass *parent, int arg);	// 0x5DBFC0 ('reactor_bar%d', 'shield_bar%d', 'hull_bar%d')  // NAME 3 agree qwen+sonnet [mesh 1 neutral, layer 1 neutral, parent 1 neutral, arg 1 neutral]: what the set-ups pass
 	virtual ~UIPowerClass();							// +0x00 0x5DC2C0 (deleting 0x5DC290)
 	virtual void Unknown_08(ClientObjectClass *object);	// +0x08 0x5DC470 (the gauges emptied, then the base's)  // NAME 3 agree qwen+sonnet [object]: the base's
 	virtual void Unknown_Watch_0C();					// +0x0C 0x5DC450 (the gauges emptied)

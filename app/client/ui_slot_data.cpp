@@ -25,7 +25,7 @@
 
 
 #include "..\shared\auth_product.h"
-#include "drag_slot_data.h"	// SlotDragClass (+0xA0)
+#include "drag_slot_data.h"	// DragSlotDataClass (+0xA0)
 
 
 
@@ -37,7 +37,7 @@
 
 
 
-#include "ui_slot_info.h"	// SlotInfoInterfaceClass (+0x9C) and Create_Slot_Info 0x630280
+#include "ui_slot_info.h"	// SlotInfoInterface (+0x9C) and Create_Slot_Info 0x630280
 
 
 
@@ -82,7 +82,7 @@
 
 // 0x62DD20
 SlotDataInterface::SlotDataInterface(UIViewClass *view, SceneClass *scene) :	// NAME 1 neutral [view 1, scene 2]: the header's
-	InterfaceClass(view, scene),
+	InterfaceMemberClass(view, scene),
 	ShortcutUI(NULL),
 	Buttons(0),
 	SlotData(NULL),
@@ -109,7 +109,7 @@ bool SlotDataInterface::Unknown_9C(int slot, bool arg)
 // 0x62DE80
 
 SlotDataInterface::SlotDataInterface(SpaceClientClass *client) :
-	InterfaceClass(client),
+	InterfaceMemberClass(client),
 	ShortcutUI(NULL),
 	Buttons(0),
 	SlotData(NULL),
@@ -145,11 +145,11 @@ static inline void Unknown_Destroy_Buttons(SlotDataInterface *window)	// device 
 // 0x62DF90
 void SlotDataInterface::Unknown_54()
 {
-	InterfaceClass::Unknown_54();
+	InterfaceMemberClass::Unknown_54();
 	G_ASSERT(!SlotData);
 	SlotData = Unknown_88();
 	SlotDataRenderClass *render = Unknown_6A90A0(2, this, NULL);	// NAME 2 builder
-	SlotDrag = new SlotDragClass(Client->As_Space_Client(), render);
+	SlotDrag = new DragSlotDataClass(Client->As_Space_Client(), render);
 	if (render) {
 		render->Release_Ref();
 	}
@@ -253,7 +253,7 @@ void SlotDataInterface::Unknown_7C(UIViewClass *view, bool arg)
 		if (ShortcutUI) {
 			ShortcutUI->Clear_UI();
 		}
-		InterfaceClass::Unknown_7C(view, arg);
+		InterfaceMemberClass::Unknown_7C(view, arg);
 		if (SlotInfo) {
 			SlotInfo->Unknown_7C(NULL, false);
 		}
@@ -267,14 +267,14 @@ void SlotDataInterface::Unknown_7C(UIViewClass *view, bool arg)
 			SlotData->Unknown_6A7860();
 		}
 	} else {
-		InterfaceClass::Unknown_7C(view, arg);
+		InterfaceMemberClass::Unknown_7C(view, arg);
 	}
 }
 
 // 0x62E7C0
 void SlotDataInterface::Activate()
 {
-	InterfaceClass::Activate();
+	InterfaceMemberClass::Activate();
 	if (!Unknown_94()) {
 		SlotData->Unknown_6A7860();
 	}
@@ -287,7 +287,7 @@ void SlotDataInterface::Deactivate()
 	SlotDrag->Cancel();
 	SelectedSlot = -1;
 	Unknown_C8();
-	InterfaceClass::Deactivate();
+	InterfaceMemberClass::Deactivate();
 }
 
 // 0x62E850
@@ -857,7 +857,7 @@ void SlotDataInterface::Set_Filter(const char *name)
 **	the vector helpers 0x62F7A0-0x62FB00 and the callback's members 0x62FB40-0x62FD60 come with it. The class name is
 **	the client's RTTI (MemberCallback<SlotDataClass, SlotDataInterface, ...>), as ui_slot_scut.h's declaration has it.
 **	MessageCount from the pseudocode, the asserts on the client's lines; the functions so marked (D64) are
-**	functional only. 0x62DD20 (a second constructor, over InterfaceClass's (view, unknown)) has no caller found.
+**	functional only. 0x62DD20 (a second constructor, over InterfaceMemberClass's (view, unknown)) has no caller found.
 **	2026-11-17 (U1): the destructor 0x62E320 exact: the buttons' loop and clear() in a file-local inline
 **	(Unknown_Destroy_Buttons) with size() through one more layer (Get_Button_Count), and the callback taken off
 **	through SignalMap::Remove (as ui_avatar_cust.cpp's 0x54BAB0): the client's out-of-line size 0x62F7E0, copy 0x62FB00,

@@ -112,7 +112,7 @@ void Unknown_74CA90(const char *ini);					// 0x74CA90 (sclient.cpp's attributed 
 // The interface objects Init creates (each file's constructor before its first assert; kernel-map-step9.md
 // 9f's interface base not rebuilt). The reference-counted ones keep their count in a second base at +0x38
 // (RefCountPtr's release reads +0x3C and calls +0x38's slot 0; Shutdown releases the raw pointers so)
-// (InterfaceClass, their base, is in intrface.h; pdaint.cpp's PDAInterface in sclient.h: the main view reads the PDA)
+// (InterfaceMemberClass, their base, is in intrface.h; pdaint.cpp's PDAInterface in sclient.h: the main view reads the PDA)
 
 #include "camera_manager.h"
 #include "..\packets\pktriggeremote.h"			// TriggerEmotePacketClass (TRIGGER_EMOTE 161): the emotes (0x747C70)
@@ -127,7 +127,7 @@ typedef char Unknown_RefCountPtr_Size[sizeof(RefCountPtr<RefCountClass>)];	// NA
 // the view at +0x135C, as far as 0x742530 reads it (its class unknown)
 // (the stand-in SClientUnknown135CViewClass went, 2026-12-02: 0x742530 reads StarbaseViewClass::PTrade; a line keeps the asserts' __LINE__)	// NAME 1: neutral (D10)
 
-#include "ui_guild.h"	// UIGuildClass, the guild window (the chat panel's +0xE0): 0x750210's callers call 0x81BF40
+#include "ui_guild.h"	// GuildInterface, the guild window (the chat panel's +0xE0): 0x750210's callers call 0x81BF40
 
 
 
@@ -433,7 +433,7 @@ void SpaceClientClass::Init()
 	PDAWindow = new PDAInterface(this);
 	PDAWindow->Unknown_54();
 	Bridge = new BridgeInterface(this);
-	HotKeys = new HotKeysInterfaceClass(this);
+	HotKeys = new HotKeysInterface(this);
 	MainView = new MainViewClass(Task);
 	MainView->Init();
 	MainView->Init_Interface();
@@ -4641,7 +4641,7 @@ void SpaceClientClass::Unknown_74DFF0(int color, const char *text, int message_t
 	bool to_guild = false;
 	std::vector<std::string> lines;
 	lines.clear();	// (the windows' Is_Active() tests below spend what an inline layer here did: the client's erase call out of line)
-	UIGuildClass *guild = NULL;
+	GuildInterface *guild = NULL;  // NAME 2 builder
 	if (ChatPanel && (guild = ChatPanel->UnknownE0) != NULL && guild->Is_Active()) {
 		if (message_type == 3 || message_type == 2) to_guild = true;
 		if (message_type == 4) return;
@@ -4670,13 +4670,13 @@ void SpaceClientClass::Unknown_74DFF0(int color, const char *text, int message_t
 		if (message_type == 3) {
 			guild->Unknown_81C380(lines);
 		} else if (message_type == 2) {
-			if (((InterfaceClass *)guild->GuildListWindow.Peek())->Is_Active()) guild->Add_List_Lines(lines);	// (ui_guild_list.h not included: it brings ui_chat_panel.h)
+			if (((InterfaceMemberClass *)guild->GuildListWindow.Peek())->Is_Active()) guild->Add_List_Lines(lines);	// (ui_guild_list.h not included: it brings ui_chat_panel.h)
 			else guild->Set_List_Lines(lines);
 		}
 	} else if (ChatPanel) {
 		for (const int *type = Unknown_B03208; type < Unknown_B03208 + sizeof(Unknown_B03208) / sizeof(Unknown_B03208[0]); type++) {	// NAME 2 builder [type 2]: the guild message type tested
 			if (*type == message_type) {
-				UIGuildClass *panel = ChatPanel->UnknownE0;
+				GuildInterface *panel = ChatPanel->UnknownE0;  // NAME 2 builder
 				if (panel && panel->Active && Is_Guilded()) panel->Request_Member_List();
 				break;
 			}
@@ -4911,7 +4911,7 @@ void SpaceClientClass::Unknown_74EDB0()
 		dialog->Deactivate();
 	}
 	if (changed && ChatPanel) {
-		UIGuildClass *panel = ChatPanel->UnknownE0;
+		GuildInterface *panel = ChatPanel->UnknownE0;  // NAME 2 builder
 		if (panel && panel->Active && Is_Guilded()) {
 			panel->Request_Member_List();
 		}
@@ -5092,7 +5092,7 @@ void SpaceClientClass::Unknown_750210()	// NAME 1 neutral: a placeholder kept (s
 	Unknown_74FA30();
 	Unknown_74FEC0();
 	if (ChatPanel) {
-		UIGuildClass *panel = ChatPanel->UnknownE0;	// NAME 2 builder
+		GuildInterface *panel = ChatPanel->UnknownE0;	// NAME 2 builder
 		if (panel && panel->Active && Is_Guilded()) {
 			panel->Request_Member_List();
 		}
@@ -5427,7 +5427,7 @@ void SpaceClientClass::Unknown_751660()
 void SpaceClientClass::Unknown_7517E0(int a, int b, int c, int d)
 {
 	if (ChatPanel) {
-		UIGuildClass *panel = ChatPanel->UnknownE0;
+		GuildInterface *panel = ChatPanel->UnknownE0;  // NAME 2 builder
 		if (panel && panel->Active && Is_Guilded()) {
 			panel->Set_Rank_Rights(a, b, c, d);
 		}
@@ -5438,7 +5438,7 @@ void SpaceClientClass::Unknown_7517E0(int a, int b, int c, int d)
 void SpaceClientClass::Unknown_751850(std::vector<GuildRankNameStruct> &ranks)
 {
 	if (ChatPanel) {
-		UIGuildClass *panel = ChatPanel->UnknownE0;
+		GuildInterface *panel = ChatPanel->UnknownE0;  // NAME 2 builder
 		if (panel && panel->Active && Is_Guilded()) {
 			panel->Set_Rank_Names(ranks);
 		}

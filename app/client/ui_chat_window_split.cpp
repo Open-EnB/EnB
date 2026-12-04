@@ -14,7 +14,7 @@
 static const char *ModelNames[] = { "tsi05f", "tsi05d", "tsi05e" };	// 0xB7D938 (the kinds' models: slot +0x98's names, the animations '<model>.<model>-1' / '-2')  // NAME 3 agree qwen+sonnet; was Unknown_B7D938: neutral (D10)
 
 // 0x571F00
-ChatWindowSplitInterface::ChatWindowSplitInterface(SpaceClientClass *client, ChatHistoryClass *history, ChatGadgetClass *edit, int kind) :
+ChatWindowSplitInterface::ChatWindowSplitInterface(SpaceClientClass *client, ChatHistoryManager *history, ChatGadgetClass *edit, int kind) :  // NAME 2 builder
 	ChatWindowInterface(client, history, edit),
 	Kind(kind),
 	UnknownEC(NULL),

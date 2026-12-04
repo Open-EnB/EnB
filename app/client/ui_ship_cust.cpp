@@ -40,8 +40,8 @@
 
 
 #include "..\input\input.h"	// Unknown_42ECF0 / Unknown_42EC60 (input.cpp)
-// The control keys (0x10 bytes) and InterfaceClass +0x4C's list, as ui_shipcust.cpp declares them
-#include "control_key_list.h"	// ControlKeyListClass: InterfaceClass +0x4C (Add 0x721E60, Remove 0x721EF0), keyed by kernel.h's KernelEventClass
+// The control keys (0x10 bytes) and InterfaceMemberClass +0x4C's list, as ui_shipcust.cpp declares them
+#include "control_key_list.h"	// ControlKeyListClass: InterfaceMemberClass +0x4C (Add 0x721E60, Remove 0x721EF0), keyed by kernel.h's KernelEventClass
 
 
 
@@ -121,7 +121,7 @@ typedef SignalBaseClass::MemberCallback<GadgetClass, StarbaseShipCustomizeInterf
 
 // @0x6181B0
 StarbaseShipCustomizeInterface::StarbaseShipCustomizeInterface(UIViewClass *view, LayerClass &layer) :	// a reference: retail's ...@PAVUIViewClass@@AAVLayerClass@@@Z (thunk order, IM3 / N1)
-	Unknown5BB320Class(new UIMeshClass("BUY_SHIP01", 1), view, layer),
+	MeshInterfaceClass(new UIMeshClass("BUY_SHIP01", 1), view, layer),
 	SBaseView(view->Unknown_30()),
 	Unknown234(false),
 	Unknown235(false),
@@ -237,7 +237,7 @@ void StarbaseShipCustomizeInterface::Unknown_60()
 	Unknown_61DF80();
 	Unknown_61B170();
 	Unknown_61E8E0(0);
-	Unknown5BB320Class::Unknown_60();
+	MeshInterfaceClass::Unknown_60();
 }
 
 
@@ -2194,7 +2194,7 @@ void StarbaseShipCustomizeInterface::Unknown_61E880(const char *name)
 // Its window: the constructor 0x6181B0 ('BUY_SHIP01', called from sbaseview.cpp's 0x69F8F0), the settings'
 // constructor 0x618500 (shipcust_desc.h's inline; this object's out-of-line copy is the constructor's ??_H target),
 // the deleting destructor 0x618540, the map's destructor 0x618570, the destructor 0x6186A0, decal.h's 0x618A50 /
-// 0x618C10, slot +0x54 0x618CA0 (InterfaceClass's after-construction call, not a constructor), the part's
+// 0x618C10, slot +0x54 0x618CA0 (InterfaceMemberClass's after-construction call, not a constructor), the part's
 // constructor 0x6191F0, decal.h's 0x619280, the part's assignment 0x619320, then the class's functions from 0x6193A0
 // to 0x61F690, the map's template copies 0x61F760-0x620B30 and the static initialiser 0x620CA0.
 // The members follow the constructor 0x6181B0 (its stores) and the destructor's EH states (+0x240, the map, +0x304,

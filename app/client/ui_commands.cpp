@@ -21,7 +21,7 @@
 static const char *Unknown_B7E4D4[2] = { "exit", "add" };	// NAME 1: neutral (D10)
 
 // @0x57BAD0
-UICommandsClass::UICommandsClass(SpaceClientClass *client) :
+CommandsInterface::CommandsInterface(SpaceClientClass *client) :  // NAME 5 thunk confirmed
 	ChatPanelUIBase(client),
 	Slider(NULL),
 	Top(0),
@@ -31,7 +31,7 @@ UICommandsClass::UICommandsClass(SpaceClientClass *client) :
 }
 
 // @0x57BBE0
-UICommandsClass::~UICommandsClass()
+CommandsInterface::~CommandsInterface()
 {
 	Deactivate();
 	if (Slider != NULL) {
@@ -41,7 +41,7 @@ UICommandsClass::~UICommandsClass()
 }
 
 // @0x57BE50
-void UICommandsClass::Unknown_54()
+void CommandsInterface::Unknown_54()
 {
 	if (Load_Interface_Mesh("tsi29a", "fa_tsi29a.ini")) {
 		int i;
@@ -65,7 +65,7 @@ void UICommandsClass::Unknown_54()
 }
 
 // @0x57C080
-void UICommandsClass::Activate()
+void CommandsInterface::Activate()
 {
 	if (!Active) {
 		ChatPanelUIBase::Activate();
@@ -79,23 +79,23 @@ void UICommandsClass::Activate()
 }
 
 // @0x57C1C0
-void UICommandsClass::Deactivate()
+void CommandsInterface::Deactivate()
 {
 	if (Active) {
 		Unknown_57CB20(false);
-		InterfaceClass::Deactivate();
+		InterfaceMemberClass::Deactivate();
 	}
 }
 
 // @0x57C210
-void UICommandsClass::Unknown_60()
+void CommandsInterface::Unknown_60()
 {
 	Update_Top_Row();
 	Update_Selection_Highlight();
 }
 
 // @0x57C320
-bool UICommandsClass::Process_Input(int key)
+bool CommandsInterface::Process_Input(int key)
 {
 	switch (key) {
 		case 1:
@@ -119,15 +119,15 @@ bool UICommandsClass::Process_Input(int key)
 }
 
 // @0x57C450
-void UICommandsClass::Unknown_7C(UIViewClass *view, bool arg)
+void CommandsInterface::Unknown_7C(UIViewClass *view, bool arg)  // NAME 1 neutral
 {
 	if (View != view) {
-		InterfaceClass::Unknown_7C(view, arg);
+		InterfaceMemberClass::Unknown_7C(view, arg);
 	}
 }
 
 // @0x57C480
-void UICommandsClass::Load_Commands()
+void CommandsInterface::Load_Commands()
 {
 	Commands.clear();
 	INIClass ini("slash_commands.ini");
@@ -159,14 +159,14 @@ void UICommandsClass::Load_Commands()
 }
 
 // @0x57C8B0
-void UICommandsClass::Set_Slider_Range(int count)
+void CommandsInterface::Set_Slider_Range(int count)
 {
 	Slider->Set_Range((float)count, 7.0f, true);
 	Update_Top_Row();
 }
 
 // @0x57C980
-void UICommandsClass::Update_Top_Row()
+void CommandsInterface::Update_Top_Row()
 {
 	int value = (int)Slider->Value;
 	if (Top != value) {
@@ -176,7 +176,7 @@ void UICommandsClass::Update_Top_Row()
 }
 
 // @0x57CA20
-void UICommandsClass::Update_Selection_Highlight()
+void CommandsInterface::Update_Selection_Highlight()
 {
 	float x, y;
 	Unknown_42ECF0(&x, &y);
@@ -190,7 +190,7 @@ void UICommandsClass::Update_Selection_Highlight()
 }
 
 // @0x57CAA0
-void UICommandsClass::Update_Row_Texts()
+void CommandsInterface::Update_Row_Texts()
 {
 	for (int i = 0; i < 7; i++) {
 		unsigned int index = Top + i;
@@ -203,7 +203,7 @@ void UICommandsClass::Update_Row_Texts()
 }
 
 // @0x57CB20
-void UICommandsClass::Unknown_57CB20(bool on)
+void CommandsInterface::Unknown_57CB20(bool on)  // NAME 1 neutral
 {
 	for (int i = 0; i < 2; i++) {
 		if (Buttons[i] != NULL) {
@@ -213,7 +213,7 @@ void UICommandsClass::Unknown_57CB20(bool on)
 }
 
 // @0x57CB60
-void UICommandsClass::Unknown_57CB60(int row)
+void CommandsInterface::Unknown_57CB60(int row)  // NAME 1 neutral
 {
 	Selected = Top + row;
 	if ((unsigned int)Selected < Commands.size()) {

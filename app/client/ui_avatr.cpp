@@ -451,7 +451,7 @@ typedef SignalBaseClass::MemberCallback<GadgetClass, AvatarCreationInterface, vo
 
 
 
-#include "control_key_list.h"	// ControlKeyListClass: InterfaceClass +0x4C (Add 0x721E60, Remove 0x721EF0), keyed by kernel.h's KernelEventClass
+#include "control_key_list.h"	// ControlKeyListClass: InterfaceMemberClass +0x4C (Add 0x721E60, Remove 0x721EF0), keyed by kernel.h's KernelEventClass
 
 
 
@@ -473,7 +473,7 @@ static int UIAvatrEnvMaps[3] = { 100003, 100004, 100002 };	// 0xB7B128: the envi
 // 0x5543C0 / 0x554478; the +0x1BC pair's inline constructor holds the AvatarDescriptionClass this / EH state after +0x1C0 as the client
 // 0x553AF0
 AvatarCreationInterface::AvatarCreationInterface(UIViewClass *view, LayerClass *layer, bool keep) :
-	InterfaceClass(view, layer->Peek_Scene()),
+	InterfaceMemberClass(view, layer->Peek_Scene()),
 	Unknown084((UIMeshClass *)layer),
 	Unknown088(3),
 	Unknown08C(NULL),
@@ -1389,7 +1389,7 @@ void AvatarCreationInterface::Unknown_Set_Palette(const char *name)
 **	needs its own empty destructor (the client resets the base vtable 0xAEDB58 after Remove).
 **	TK14 (claim #122): 0x5571D0 (0x554D60's first half, written out again in 0x554D60: a call from
 **	0x554D60 is not inlined, 0.29), 0x5598A0 and 0x5598D0 (the shared gadgets shown / hidden) exact.
-**	The window's vtable 0xAEF9BC: +0x60 is 0x554D60 and +0x68 0x554E80 (InterfaceClass's Unknown_60 /
+**	The window's vtable 0xAEF9BC: +0x60 is 0x554D60 and +0x68 0x554E80 (InterfaceMemberClass's Unknown_60 /
 **	Unknown_68 overridden; declared plain members here so far).
 **	0x55AFD0 (the gender text: an if / else of two Change_Text calls, the ?: form loses 0.78) and
 **	0x55B540 (the head's scale, WWMath::Max / Min) exact.

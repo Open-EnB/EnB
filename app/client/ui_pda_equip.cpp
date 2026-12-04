@@ -40,7 +40,7 @@ static Vector2i Unknown_BE5D28(0x100, 0x100);	// 0xBE5D28 (0x5D10A0), as starmap
 #include "..\shared\auxdata\delta_numbering.h"	// 0x5D32D0 numbers the int field's and the slot array's globals
 // @0x5D10C0
 UIPdaEquipClass::UIPdaEquipClass(SpaceClientClass *client) :
-	UIInvClass(client, 11),
+	InventoryInterface(client, 11),
 	ShipPip(NULL),
 	Unknown124(0), Unknown128(0), Unknown12C(0), Unknown130(0), Unknown134(0), Unknown138(0), Unknown13C(0), Unknown140(0), Unknown144(0),
 	StatsDisplay(NULL),
@@ -105,7 +105,7 @@ UIPdaEquipClass::UIPdaEquipClass(SpaceClientClass *client) :
 void UIPdaEquipClass::Unknown_54()
 {
 	InterfaceSortScopeClass scope(this);
-	UIInvClass::Unknown_54();
+	InventoryInterface::Unknown_54();
 	InterfaceMesh = Create_Get(WW3DAssetManager::Get_Instance()->Create_Render_Obj("tsi07a"));
 	FAIL_IF(!InterfaceMesh) return;
 	bool failed = false;
@@ -187,7 +187,7 @@ UIPdaEquipClass::~UIPdaEquipClass()
 // @0x5D1C60
 void UIPdaEquipClass::Unknown_7C(UIViewClass *view, bool arg)
 {
-	UIInvClass::Unknown_7C(view, arg);
+	InventoryInterface::Unknown_7C(view, arg);
 	InterfaceMesh->Get_Sub_Object_By_Name("ship");
 }
 
@@ -258,14 +258,14 @@ void UIPdaEquipClass::Activate()
 void UIPdaEquipClass::Deactivate()
 {
 	FAIL_IF(!InterfaceMesh) return;
-	if (Active) { ShipPip->Hide(); UIInvClass::Deactivate(); }
+	if (Active) { ShipPip->Hide(); InventoryInterface::Deactivate(); }
 }
 
 
 // @0x5D2150
 void UIPdaEquipClass::Unknown_60()
 {
-	UIInvClass::Unknown_60();
+	InventoryInterface::Unknown_60();
 	StatsDisplay->Unknown_6A34E0(false);
 	Unknown_5D2B90();
 }
@@ -281,7 +281,7 @@ template <class T> static inline void Close_PDA_Of(T *space) { space->PDAWindow-
 			Close_PDA_Of(Get_Client()->As_Space_Client());
 			return(true);
 		case 0xFFF: break;
-		default: return(UIInvClass::Process_Input(key));
+		default: return(InventoryInterface::Process_Input(key));
 	}
 	return(true);
 }

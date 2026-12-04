@@ -23,13 +23,13 @@
 class ButtonGadgetClass;	// gd_uimesh.h's (+0xC0)
 class ManagedFontClass;		// fontmanager.h's (+0xC4)
 
-class FactionPanelInterface : public Unknown5BB320Class  // NAME 5 thunk C: binary.md 5.11
+class FactionPanelInterface : public MeshInterfaceClass  // NAME 5 thunk C: binary.md 5.11
 {
 public:
 	FactionPanelInterface(SpaceClientClass *client);				// 0x58EB50 (0xC8 bytes)  // NAME 3 agree qwen+sonnet [client]: as BioInterface's
 	virtual ~FactionPanelInterface();						// 0x58ECB0 (deleting 0x58EC80, its thunk 0x58F080)  // NAME 5 thunk C: binary.md 5.11
 	virtual void Unknown_54();							// +0x54 0x58EDC0 (the exit button and the back gadget; G_ASSERT 'WrapGroup')
-	virtual bool Process_Input(int key);					// +0x68 0x58EF80 (key 1: a sound and Unknown_5C)  // NAME 1 [key]: InterfaceClass's  // NAME 2 d24: override of the NAME 5 virtual
+	virtual bool Process_Input(int key);					// +0x68 0x58EF80 (key 1: a sound and Unknown_5C)  // NAME 1 [key]: InterfaceMemberClass's  // NAME 2 d24: override of the NAME 5 virtual
 
 	void Set_Faction(const std::string &faction);		// 0x58EFC0 (the faction's name and description, then Unknown_58)  // NAME 1 [Set_Faction, faction]: what it does
 

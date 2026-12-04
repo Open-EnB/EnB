@@ -6,28 +6,28 @@
 #include "unknown_5bb250.h"
 
 // 0x5BB250
-Unknown5BB320Class::Unknown5BB320Class(UIMeshClass *mesh, UIViewClass *view, const LayerClass &layer) :
-	InterfaceClass(view, layer.Peek_Scene()),
+MeshInterfaceClass::MeshInterfaceClass(UIMeshClass *mesh, UIViewClass *view, const LayerClass &layer) :  // NAME 5 thunk confirmed
+	InterfaceMemberClass(view, layer.Peek_Scene()),
 	InterfaceMesh(mesh),
 	Layer(layer)
 {
 }
 
 // 0x5BB320
-Unknown5BB320Class::Unknown5BB320Class(UIMeshClass *mesh, SpaceClientClass *client) :
-	InterfaceClass(client),
+MeshInterfaceClass::MeshInterfaceClass(UIMeshClass *mesh, SpaceClientClass *client) :  // NAME 5 thunk confirmed
+	InterfaceMemberClass(client),
 	InterfaceMesh(mesh)
 {
 }
 
 // 0x5BB3B0 (the deleting destructor 0x5BB2F0)
-Unknown5BB320Class::~Unknown5BB320Class()
+MeshInterfaceClass::~MeshInterfaceClass()
 {
 	delete InterfaceMesh;
 }
 
 // 0x5BB470
-void Unknown5BB320Class::Unknown_7C(UIViewClass *view, bool arg)
+void MeshInterfaceClass::Unknown_7C(UIViewClass *view, bool arg)  // NAME 1 neutral
 {
 	if (view) {
 		Layer.Set_Scene((SceneClass *)view->Unknown_50());
@@ -36,41 +36,41 @@ void Unknown5BB320Class::Unknown_7C(UIViewClass *view, bool arg)
 		Layer.Set_Scene(NULL);
 		Layer.Set_Camera(NULL);
 	}
-	InterfaceClass::Unknown_7C(view, arg);
+	InterfaceMemberClass::Unknown_7C(view, arg);
 }
 
 // 0x5BB4F0
-void Unknown5BB320Class::Unknown_5BB4F0(GadgetClass *gadget)
+void MeshInterfaceClass::Unknown_5BB4F0(GadgetClass *gadget)  // NAME 1 neutral
 {
 	InterfaceMesh->Add_Gadget(gadget);
 }
 
 // 0x5BB520
-void Unknown5BB320Class::Unknown_5BB520(GadgetClass *gadget)
+void MeshInterfaceClass::Unknown_5BB520(GadgetClass *gadget)  // NAME 1 neutral
 {
 	InterfaceMesh->Remove_Gadget(gadget);
 }
 
 // 0x5BB550
-void Unknown5BB320Class::Activate()
+void MeshInterfaceClass::Activate()
 {
 	InterfaceSortScopeClass sort(this);
 
 	InterfaceMesh->Unknown_5B9290((SimpleSceneClass *)Layer.Peek_Scene());
-	InterfaceClass::Activate();
+	InterfaceMemberClass::Activate();
 }
 
 // 0x5BB5E0
-void Unknown5BB320Class::Deactivate()
+void MeshInterfaceClass::Deactivate()
 {
 	InterfaceSortScopeClass sort(this);
 
 	InterfaceMesh->Unknown_5B92B0();
-	InterfaceClass::Deactivate();
+	InterfaceMemberClass::Deactivate();
 }
 
 // 0x5BB660
-void Unknown5BB320Class::Unknown_60()
+void MeshInterfaceClass::Unknown_60()
 {
 	InterfaceMesh->Process();
 }

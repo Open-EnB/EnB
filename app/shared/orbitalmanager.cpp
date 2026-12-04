@@ -40,7 +40,7 @@ public:
 	OrbitalObject();									// 0x4F28A0
 	~OrbitalObject();									// 0x4F2930
 	static OrbitalObject *Create(INIClass &ini, const char *section, ClientClass *client);	// 0x4F2960  // NAME 1 [Create, ini, section, client]: neutral
-	void Update(CameraClass *camera, float time);		// 0x4F2CB0  // NAME 1 [camera, time]: what OrbitalManager::Update passes
+	void Update(CameraClass *camera, float time);		// 0x4F2CB0  // NAME 1 neutral [camera 1, time 1]: what OrbitalManagerClass::Update passes
 
 	RenderObjClass *Object;								// +0x00  // NAME 3 agree qwen+sonnet: the client's assert 'orb->Object'
 	float StartAngle;									// +0x04  // NAME 3 agree qwen+sonnet: the INI key
@@ -198,7 +198,7 @@ void OrbitalObject::Update(CameraClass *camera, float time)
 }
 
 
-OrbitalManager::OrbitalManager(SpaceClientClass *client, MainViewOrbitalCallbackClass *callback) :
+OrbitalManagerClass::OrbitalManagerClass(SpaceClientClass *client, MainViewOrbitalCallbackClass *callback) :
 	Client(client),
 	ViewInterface(callback)
 {
@@ -289,7 +289,7 @@ OrbitalManager::OrbitalManager(SpaceClientClass *client, MainViewOrbitalCallback
 
 
 
-void OrbitalManager::Unknown_4F3310()
+void OrbitalManagerClass::Unknown_4F3310()
 {
 	G_ASSERT(ViewInterface);
 	SimpleSceneClass *scene = ViewInterface->Unknown_00();
@@ -331,7 +331,7 @@ void OrbitalManager::Unknown_4F3310()
 
 
 
-void OrbitalManager::Load_Orbitals(INIClass &ini)
+void OrbitalManagerClass::Load_Orbitals(INIClass &ini)
 {
 	G_ASSERT(ViewInterface);
 	SimpleSceneClass *OrbitalScene = ViewInterface->Unknown_00();
@@ -385,7 +385,7 @@ void OrbitalManager::Load_Orbitals(INIClass &ini)
 
 
 
-bool OrbitalManager::Load_Lights(INIClass *ini)
+bool OrbitalManagerClass::Load_Lights(INIClass *ini)
 {
 	G_ASSERT(ViewInterface);
 	char filename[64];
@@ -403,7 +403,7 @@ bool OrbitalManager::Load_Lights(INIClass *ini)
 }
 
 
-void OrbitalManager::Unknown_4F38E0(INIClass &ini)
+void OrbitalManagerClass::Unknown_4F38E0(INIClass &ini)  // NAME 1 neutral
 {
 	LightColors[0].X = ini.Get_Float("LIGHTS", "KEYR", 0);
 	LightColors[0].Y = ini.Get_Float("LIGHTS", "KEYG", 0);
@@ -455,7 +455,7 @@ void OrbitalManager::Unknown_4F38E0(INIClass &ini)
 }
 
 
-void OrbitalManager::Unknown_4F3EF0()
+void OrbitalManagerClass::Unknown_4F3EF0()
 {
 	INIClass ini;
 	ini.Put_Float("LIGHTS", "KEYR", LightColors[0].X);
@@ -513,9 +513,9 @@ void OrbitalManager::Unknown_4F3EF0()
 
 
 // @0x4F45A0
-void OrbitalManager::Update(CameraClass *camera, float time, bool planet)
+void OrbitalManagerClass::Update(CameraClass *camera, float time, bool planet)  // NAME 2 builder
 {
-	WWPROFILE("OrbitalManager::Update");
+	WWPROFILE("OrbitalManagerClass::Update");
 	std::vector<OrbitalObject *>::iterator it;
 	for (it = Orbitals.begin(); it != Orbitals.end(); it++) {
 		(*it)->Update(camera, time);
@@ -722,7 +722,7 @@ void OrbitalManager::Update(CameraClass *camera, float time, bool planet)
 
 
 
-OrbitalManager::~OrbitalManager()
+OrbitalManagerClass::~OrbitalManagerClass()
 {
 	Unknown_4F3310();
 	G_ASSERT(ViewInterface);
@@ -731,7 +731,7 @@ OrbitalManager::~OrbitalManager()
 }
 
 
-float OrbitalManager::Unknown_4F5090(RenderObjClass *obj)
+float OrbitalManagerClass::Unknown_4F5090(RenderObjClass *obj)  // NAME 1 neutral
 {
 	for (std::vector<OrbitalObject *>::iterator it = Orbitals.begin(); it != Orbitals.end(); it++) {
 		OrbitalObject *orb = *it;
@@ -743,37 +743,37 @@ float OrbitalManager::Unknown_4F5090(RenderObjClass *obj)
 }
 
 
-const Vector4 &OrbitalManager::Get_Light_Color(int index)
+const Vector4 &OrbitalManagerClass::Get_Light_Color(int index)
 {
 	return(LightColors[index]);
 }
 
 
-void OrbitalManager::Set_Light_Color(int index, const Vector4 &value)
+void OrbitalManagerClass::Set_Light_Color(int index, const Vector4 &value)
 {
 	LightColors[index] = value;
 }
 
 
-const Vector3 &OrbitalManager::Get_Light_Offset(int index)
+const Vector3 &OrbitalManagerClass::Get_Light_Offset(int index)
 {
 	return(UnknownD8[index]);
 }
 
 
-void OrbitalManager::Set_Light_Offset(int index, const Vector3 &value)
+void OrbitalManagerClass::Set_Light_Offset(int index, const Vector3 &value)
 {
 	UnknownD8[index] = value;
 }
 
 
-const Vector3 &OrbitalManager::Unknown_4F51A0(int index)
+const Vector3 &OrbitalManagerClass::Unknown_4F51A0(int index)  // NAME 1 neutral
 {
 	return(Unknown114[index]);
 }
 
 
-void OrbitalManager::Unknown_4F51C0(int index, const Vector3 &value)
+void OrbitalManagerClass::Unknown_4F51C0(int index, const Vector3 &value)  // NAME 1 neutral
 {
 	Unknown114[index] = value;
 }
@@ -783,7 +783,7 @@ void OrbitalManager::Unknown_4F51C0(int index, const Vector3 &value)
 **	The client's window 0x4F28A0-0x4F51C0 (__FILE__ 0xB759A0 'e:\build\beta\G\app\shared\orbitalmanager.cpp';
 **	asserts 'orb->Object' l.131, 'ViewInterface' l.294 / 336 / 390 / 728, 'OrbitalScene' l.338), then its
 **	vector<OrbitalObject *> instantiations 0x4F5200 (destructor), 0x4F5240 (_Destroy), 0x4F5260 (insert),
-**	0x4F5500 (copy). Profile labels 'OrbitalObject::Update', 'OrbitalManager::Update' (WWPROFILE, as cordmgr.cpp).
+**	0x4F5500 (copy). Profile labels 'OrbitalObject::Update', 'OrbitalManagerClass::Update' (WWPROFILE, as cordmgr.cpp).
 **	The INI keys of orbital%04d.ini's [ORBITALS] / [ORBITAL%3.3d] and light_sector%04d.ini's [LIGHTS] / [PICKER]
 **	name the members. 0x4F3EF0 writes [LIGHTS] / [PICKER] back to light_sector%04d.ini (the light editor 0x586800).
 */

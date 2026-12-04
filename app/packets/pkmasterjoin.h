@@ -22,7 +22,7 @@
 class MasterJoinPacketClass : public VirtualPacketClass  // NAME 3 agree qwen+sonnet: Net-7's opcode name MASTER_JOIN (the Net-7 opcode table), the client's Print text 'Master Join'
 {
 public:
-	MasterJoinPacketClass(const TicketClass &ticket);	// 0x8974C0	// NAME 3 agree qwen+sonnet
+	MasterJoinPacketClass(const CharacterTicketClass &ticket);	// 0x8974C0  // NAME 3 agree qwen+sonnet [ticket 2]
 	MasterJoinPacketClass(PacketClass *raw);	// 0x897590
 	virtual ~MasterJoinPacketClass();	// +0x00 0x897560 / 0x897650
 	virtual PacketClass *Encode();	// +0x04 0x8976C0  // NAME 5: thunk order confirmed, binary.md 5.11
@@ -31,7 +31,7 @@ public:
 	virtual int Get_Debug_String(char *buffer, int len);	// +0x10 0x8977A0  // NAME 5 thunk confirmed [buffer 2, len 2]; was Print
 
 	int Unknown0C;	// +0x0C (never set)  // NAME 1: neutral (D10)
-	TicketClass Ticket;	// +0x10 (through PacketClass's Add / Get of its wire interface)  // NAME 3 agree qwen+sonnet: what it holds
+	CharacterTicketClass Ticket;	// +0x10 (through PacketClass's Add / Get of its wire interface)  // NAME 3 agree qwen+sonnet: what it holds
 	int Unknown58;	// +0x58 (0; not in the message)  // NAME 1: neutral (D10)
 	int Unknown5C;	// +0x5C (never set: the class is 0x60 bytes)  // NAME 1: neutral (D10)
 };

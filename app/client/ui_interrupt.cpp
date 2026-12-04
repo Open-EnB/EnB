@@ -16,7 +16,7 @@
 inline bool operator > (const DurationClass &a, const DurationClass &b) { return(a.Time > b.Time); }
 inline DurationClass Millisecond(int ms) { return(DurationClass((__int64)ms)); }	// NAME 2 builder: the assert's
 
-// (the view through InterfaceClass::Get_View(): the client loads the bar into edx and the view into ecx for 0x6870E0)
+// (the view through InterfaceMemberClass::Get_View(): the client loads the bar into edx and the view into ecx for 0x6870E0)
 // @0x59E2C0
 Unknown59E2C0Class::Unknown59E2C0Class(RenderObjClass *robj, LayerClass *layer, ScannerInterface *owner, ClientObjectClass *object, int unknown) :
 	Unknown59E2C0OwnerClass(owner),

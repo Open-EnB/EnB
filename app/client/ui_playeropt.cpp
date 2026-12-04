@@ -79,7 +79,7 @@ void PlayerOptionsInterface::Unknown_54()
 		}
 		Slider = Add_Slider(0xE, 0);
 		Slider->Attach(InterfaceMesh, 0, 0);
-		IgnoreEntry = Create_Get(new UIStringEntryClass(Client->As_Space_Client(), 1, 0x14));
+		IgnoreEntry = Create_Get(new StringEntryInterface(Client->As_Space_Client(), 1, 0x14));
 		IgnoreEntry->Unknown_54();
 		IgnoreEntry->ConvertText = true;
 		IgnoreEntry->Unknown_64A270("Ignore Player");
@@ -112,7 +112,7 @@ void PlayerOptionsInterface::Deactivate()
 		Enable_Buttons(false);
 		Unknown_5D9BB0();
 		Unknown_5D9C70();
-		InterfaceClass::Deactivate();
+		InterfaceMemberClass::Deactivate();
 	}
 }
 
@@ -168,7 +168,7 @@ void PlayerOptionsInterface::Unknown_7C(UIViewClass *view, bool arg)
 		if (IgnoreEntry) {
 			IgnoreEntry->Unknown_7C(view, false);
 		}
-		InterfaceClass::Unknown_7C(view, arg);
+		InterfaceMemberClass::Unknown_7C(view, arg);
 	}
 }
 

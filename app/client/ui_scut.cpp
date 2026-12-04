@@ -109,7 +109,7 @@ public:
 
 
 ShortcutInterface::ShortcutInterface(UIViewClass *view, LayerClass *layer) :
-	Unknown5BB320Class(new UIMeshClass("tsi01a_short", 2), view, *layer),
+	MeshInterfaceClass(new UIMeshClass("tsi01a_short", 2), view, *layer),
 	UnknownB4(false)
 {
 	for (int lp = 0; lp < NUM_SHORTCUT_BARS; lp++) {
@@ -179,7 +179,7 @@ void ShortcutInterface::Unknown_60()
 			}
 		}
 	}
-	Unknown5BB320Class::Unknown_60();
+	MeshInterfaceClass::Unknown_60();
 }
 
 
@@ -1022,7 +1022,7 @@ void UIScutBankGadgetClass::Set_Group(int num)
 **	This file is a reconstruction from the retail client.exe (SHA-256 249f8524...51c4).
 **	Original location: e:\build\beta\G\app\Client\ui_scut.cpp (the client's __FILE__ string).
 **
-**	The shortcut bars (ui_scut.h's ShortcutInterface, the cockpit's +0xDC; 0xB8 bytes over Unknown5BB320Class, the
+**	The shortcut bars (ui_scut.h's ShortcutInterface, the cockpit's +0xDC; 0xB8 bytes over MeshInterfaceClass, the
 **	tsi01a_short mesh and fc_scut.ini's texts): two bars (UIScutBarClass, 0x58 bytes), each with three proxy
 **	buttons (gd_scut_proxy.h's UIScutProxyGadgetClass, 'bttn_%d_%02d') over two groups of three shortcuts, a bank toggle (UIScutBankGadgetClass,
 **	'bank_%d', its group models 'bank_%d_%d') and the 'Use Slot %d' control keys (the first ids from 2, three a set,

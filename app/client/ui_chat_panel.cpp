@@ -61,13 +61,13 @@
 #include "local_interface_sort.h"	// InterfaceSortScopeClass (0x541980 / 0x6E18B0)
 #include <time.h>
 #include "rawfile.h"	// RawFileClass: 0x563760's chat.log (the function-local static 0xBE5B48)
-#include "unknown_67d430.h"	// ChatHistoryClass: the history at +0x13C (0x563760 adds to it)
+#include "unknown_67d430.h"	// ChatHistoryManager: the history at +0x13C (0x563760 adds to it)
 
 
 
 
 
-#include "unknown_56e170.h"	// UIChatReplyListClass: the reply list at the panel's +0x1E8 (0x56E2A0, 0x56EED0, 0x56EFB0)
+#include "unknown_56e170.h"	// ChatReplyInterface: the reply list at the panel's +0x1E8 (0x56E2A0, 0x56EED0, 0x56EFB0)
 
 
 
@@ -140,17 +140,17 @@ static const char *AvatarEmoteTable[][3] = { { "Agree", "Agree", "/agree" }, { "
 
 
 
-#include "ui_option_main.h"	// UIOptionMainClass (0x5CE240, 0xC0 bytes: request 1)
-#include "ui_option_quit.h"	// UIOptionQuitClass (0x5CE700, 0xB8 bytes: request 2)
-#include "ui_option_check.h"	// UIOptionCheckClass (0x5C9910, 0xE4 bytes: requests 3, 4)
-#include "ui_option_slider.h"	// UIOptionSliderClass (0x5CEDD0, 0xE4 bytes: requests 5-7)
-#include "ui_option_control_keys.h"	// UIOptionControlKeysClass (0x5CA010, 0x1B0 bytes: request 8)
-#include "ui_option_account.h"	// UIOptionAccountClass (0x5C8870, 0xAC bytes: requests 9, 10)
+#include "ui_option_main.h"	// OptionMainInterface (0x5CE240, 0xC0 bytes: request 1)
+#include "ui_option_quit.h"	// OptionQuitInterface (0x5CE700, 0xB8 bytes: request 2)
+#include "ui_option_check.h"	// OptionCheckInterface (0x5C9910, 0xE4 bytes: requests 3, 4)
+#include "ui_option_slider.h"	// OptionSliderInterface (0x5CEDD0, 0xE4 bytes: requests 5-7)
+#include "ui_option_control_keys.h"	// OptionControlKeysInterface (0x5CA010, 0x1B0 bytes: request 8)
+#include "ui_option_account.h"	// OptionAccountInterface (0x5C8870, 0xAC bytes: requests 9, 10)
 
-#include "ui_radio_main.h"	// UIRadioMainClass (0x5E9410, 0xC4 bytes: 0x566AF0's requests 1, 2, 5, 8: a state and a channel)
+#include "ui_radio_main.h"	// RadioMainInterface (0x5E9410, 0xC4 bytes: 0x566AF0's requests 1, 2, 5, 8: a state and a channel)
 #include "ui_radio_join.h"	// UIRadioJoinClass (0x5EAB40, 0xBC bytes: requests 3, 4)
-#include "ui_radio_entry.h"	// UIRadioEntryClass (0x5E6290, 0xC4 bytes: requests 6, 7, 9)
-#include "ui_radio_admin.h"	// UIRadioAdminClass (0x5E4160, 0x11C bytes: request 10, kept at +0xE8 too)
+#include "ui_radio_entry.h"	// RadioEntryInterface (0x5E6290, 0xC4 bytes: requests 6, 7, 9)
+#include "ui_radio_admin.h"	// RadioAdminInterface (0x5E4160, 0x11C bytes: request 10, kept at +0xE8 too)
 
 // pdaint.cpp's PDA (SpaceClientClass +0x1284, 0x565F80 calls it): pdaint.h, through sclient.h (the local stand-in went)
 
@@ -247,13 +247,13 @@ ChatPanelInterface::ChatPanelInterface(SpaceClientClass *client) :
 
 
 // The windows 0x569A00 opens from the combos (each over the window base; stored at +0xF8)
-#include "ui_option_channel.h"	// UIOptionChannelClass (0x5C8DB0, 0x104 bytes: 'Set Channels')
+#include "ui_option_channel.h"	// OptionChannelInterface (0x5C8DB0, 0x104 bytes: 'Set Channels')
 #include "ui_playeropt.h"	// UIPlayerOptClass (0x5D8C40, 0x114 bytes: 'Ignore List', kept at +0xD8)
-#include "ui_groupopt.h"	// UIGroupOptClass (0x59AD10, 0xD4 bytes: 'Find / Leave')
-#include "ui_friends.h"	// UIFriendsClass (0x58F210, 0x14C bytes: 'Friends List', kept at +0xDC)
-#include "ui_guild.h"	// UIGuildClass (0x819420, 0x190 bytes: 'Guild Info', kept at +0xE0)
-#include "ui_commands.h"	// UICommandsClass (0x57BAD0, 0xFC bytes: 'Commands')
-#include "ui_petition.h"	// UIPetitionClass (0x5D33B0, 0xCC bytes: 'Get Help')
+#include "ui_groupopt.h"	// GroupOptionsInterface (0x59AD10, 0xD4 bytes: 'Find / Leave')
+#include "ui_friends.h"	// FriendsInterface (0x58F210, 0x14C bytes: 'Friends List', kept at +0xDC)
+#include "ui_guild.h"	// GuildInterface (0x819420, 0x190 bytes: 'Guild Info', kept at +0xE0)
+#include "ui_commands.h"	// CommandsInterface (0x57BAD0, 0xFC bytes: 'Commands')
+#include "ui_petition.h"	// PetitionInterface (0x5D33B0, 0xCC bytes: 'Get Help')
 #include "ui_log.h"	// UILogClass: ui_log.cpp's log book (0x5AAE40, 0xCC bytes: 'Captain's Log')
 #include "..\packets\pkchatstream.h"	// AvatarEmotePacketClass (0x87DEC0: the avatar's emotes)
 #include "camera_manager.h"	// CameraManagerClass (SClient +0x12A8; 0x79B600 before the ship's emotes)
@@ -481,11 +481,11 @@ void ChatPanelInterface::Unknown_54()
 		if (Buttons[2]) Buttons[2]->Unknown_65FFC0(-1, Buttons[6]);
 	}
 	Show_Message_Button(false, NULL);
-	ReplyList = Create_Get((InterfaceClass *)new UIChatReplyListClass(Client->As_Space_Client()));
+	ReplyList = Create_Get((InterfaceMemberClass *)new ChatReplyInterface(Client->As_Space_Client()));
 	ReplyList->Unknown_54();
 	AvatarPip = new AvatarPipClass;
 	Show_Avatar_Name(false);
-	ChatHistory = new ChatHistoryClass(200);
+	ChatHistory = new ChatHistoryManager(200);
 	ChatGadget = new ChatGadgetClass(Client);
 	Unknown_56C0C0();
 	DefaultChannel = OptionManagerClass::Instance->Get_Int("Chat_Default_Channel");
@@ -515,7 +515,7 @@ void ChatPanelInterface::Deactivate()
 {
 	if (ActiveCombo) ActiveCombo = NULL;
 	ChatInt->Deactivate();
-	InterfaceClass::Deactivate();
+	InterfaceMemberClass::Deactivate();
 }
 
 
@@ -618,7 +618,7 @@ void ChatPanelInterface::Unknown_7C(UIViewClass *view, bool arg)
 {
 	if (View != view) {
 		InterfaceSortScopeClass sort(this);
-		InterfaceClass::Unknown_7C(view, arg);
+		InterfaceMemberClass::Unknown_7C(view, arg);
 		if (UnknownF0) UnknownF0->Unknown_7C(view, 0);
 		if (ChatInt) ChatInt->Unknown_7C(view, 1);
 		if (UnknownF8) UnknownF8->Unknown_7C(view, 0);
@@ -1107,38 +1107,38 @@ void ChatPanelInterface::Unknown_565F80()
 	if (!Unknown108) return;
 	switch (Unknown108) {
 		case 1:
-			OptionsWindow = Create_Get((ChatPanelUIBase *)new UIOptionMainClass(Client->As_Space_Client()));
+			OptionsWindow = Create_Get((ChatPanelUIBase *)new OptionMainInterface(Client->As_Space_Client()));
 			break;
 		case 2:
-			OptionsWindow = Create_Get((ChatPanelUIBase *)new UIOptionQuitClass(Client->As_Space_Client(), 1));
+			OptionsWindow = Create_Get((ChatPanelUIBase *)new OptionQuitInterface(Client->As_Space_Client(), 1));
 			break;
 		case 3:
-			OptionsWindow = Create_Get((ChatPanelUIBase *)new UIOptionCheckClass(Client->As_Space_Client(), 0, 0));
+			OptionsWindow = Create_Get((ChatPanelUIBase *)new OptionCheckInterface(Client->As_Space_Client(), 0, 0));
 			break;
 		case 4:
-			OptionsWindow = Create_Get((ChatPanelUIBase *)new UIOptionCheckClass(Client->As_Space_Client(), 1, 0));
+			OptionsWindow = Create_Get((ChatPanelUIBase *)new OptionCheckInterface(Client->As_Space_Client(), 1, 0));
 			break;
 		case 5:
 			if (Unknown10C) {
-				OptionsWindow = Create_Get((ChatPanelUIBase *)new UIOptionSliderClass(Client->As_Space_Client(), 0, 0));
+				OptionsWindow = Create_Get((ChatPanelUIBase *)new OptionSliderInterface(Client->As_Space_Client(), 0, 0));
 			} else {
-				OptionsWindow = Create_Get((ChatPanelUIBase *)new UIOptionSliderClass(Client->As_Space_Client(), 0, 1));
+				OptionsWindow = Create_Get((ChatPanelUIBase *)new OptionSliderInterface(Client->As_Space_Client(), 0, 1));
 			}
 			break;
 		case 6:
-			OptionsWindow = Create_Get((ChatPanelUIBase *)new UIOptionSliderClass(Client->As_Space_Client(), 1, 0));
+			OptionsWindow = Create_Get((ChatPanelUIBase *)new OptionSliderInterface(Client->As_Space_Client(), 1, 0));
 			break;
 		case 7:
-			OptionsWindow = Create_Get((ChatPanelUIBase *)new UIOptionSliderClass(Client->As_Space_Client(), 2, 0));
+			OptionsWindow = Create_Get((ChatPanelUIBase *)new OptionSliderInterface(Client->As_Space_Client(), 2, 0));
 			break;
 		case 8:
-			OptionsWindow = Create_Get((ChatPanelUIBase *)new UIOptionControlKeysClass(Client->As_Space_Client(), 0));
+			OptionsWindow = Create_Get((ChatPanelUIBase *)new OptionControlKeysInterface(Client->As_Space_Client(), 0));
 			break;
 		case 9:
-			OptionsWindow = Create_Get((ChatPanelUIBase *)new UIOptionAccountClass(Client->As_Space_Client(), 0));
+			OptionsWindow = Create_Get((ChatPanelUIBase *)new OptionAccountInterface(Client->As_Space_Client(), 0));
 			break;
 		case 10:
-			OptionsWindow = Create_Get((ChatPanelUIBase *)new UIOptionAccountClass(Client->As_Space_Client(), 1));
+			OptionsWindow = Create_Get((ChatPanelUIBase *)new OptionAccountInterface(Client->As_Space_Client(), 1));
 			break;
 		case 11:
 			if (!Unknown_7CA2D0()->Get_Unknown34()) {
@@ -1168,10 +1168,10 @@ void ChatPanelInterface::Unknown_566AF0()
 	if (!UnknownFC) return;
 	switch (UnknownFC) {
 		case 1:
-			UnknownF8 = Create_Get((ChatPanelUIBase *)new UIRadioMainClass(Client->As_Space_Client(), 0, PrivateChannelName));
+			UnknownF8 = Create_Get((ChatPanelUIBase *)new RadioMainInterface(Client->As_Space_Client(), 0, PrivateChannelName));
 			break;
 		case 2:
-			UnknownF8 = Create_Get((ChatPanelUIBase *)new UIRadioMainClass(Client->As_Space_Client(), 1, ""));
+			UnknownF8 = Create_Get((ChatPanelUIBase *)new RadioMainInterface(Client->As_Space_Client(), 1, ""));
 			break;
 		case 3:
 			UnknownF8 = Create_Get((ChatPanelUIBase *)new UIRadioJoinClass(Client->As_Space_Client(), 0));
@@ -1180,23 +1180,23 @@ void ChatPanelInterface::Unknown_566AF0()
 			UnknownF8 = Create_Get((ChatPanelUIBase *)new UIRadioJoinClass(Client->As_Space_Client(), 1));
 			break;
 		case 5:
-			UnknownF8 = Create_Get((ChatPanelUIBase *)new UIRadioMainClass(Client->As_Space_Client(), 2, ""));
+			UnknownF8 = Create_Get((ChatPanelUIBase *)new RadioMainInterface(Client->As_Space_Client(), 2, ""));
 			break;
 		case 6:
-			UnknownF8 = Create_Get((ChatPanelUIBase *)new UIRadioEntryClass(Client->As_Space_Client(), 0));
+			UnknownF8 = Create_Get((ChatPanelUIBase *)new RadioEntryInterface(Client->As_Space_Client(), 0));
 			break;
 		case 7:
-			UnknownF8 = Create_Get((ChatPanelUIBase *)new UIRadioEntryClass(Client->As_Space_Client(), 1));
+			UnknownF8 = Create_Get((ChatPanelUIBase *)new RadioEntryInterface(Client->As_Space_Client(), 1));
 			break;
 		case 8:
-			UnknownF8 = Create_Get((ChatPanelUIBase *)new UIRadioMainClass(Client->As_Space_Client(), 3, Unknown_5682C0()));
+			UnknownF8 = Create_Get((ChatPanelUIBase *)new RadioMainInterface(Client->As_Space_Client(), 3, Unknown_5682C0()));
 			break;
 		case 9:
-			UnknownF8 = Create_Get((ChatPanelUIBase *)new UIRadioEntryClass(Client->As_Space_Client(), 2));
+			UnknownF8 = Create_Get((ChatPanelUIBase *)new RadioEntryInterface(Client->As_Space_Client(), 2));
 			break;
 		case 10:
-			UnknownF8 = Create_Get((ChatPanelUIBase *)new UIRadioAdminClass(Client->As_Space_Client()));
-			UnknownE8 = (UIRadioAdminClass *)UnknownF8.Peek();
+			UnknownF8 = Create_Get((ChatPanelUIBase *)new RadioAdminInterface(Client->As_Space_Client()));
+			UnknownE8 = (RadioAdminInterface *)UnknownF8.Peek();
 			break;
 	}
 	if (UnknownF8) {
@@ -1222,7 +1222,7 @@ bool ChatPanelInterface::Unknown_567540(int arg)
 				count++;
 			}
 			if (count) {
-				((UIChatReplyListClass *)ReplyList.Peek())->Unknown_56EED0(names, ReplyListMode);
+				((ChatReplyInterface *)ReplyList.Peek())->Unknown_56EED0(names, ReplyListMode);
 				ReplyList->Activate();
 				return(true);
 			}
@@ -1237,7 +1237,7 @@ bool ChatPanelInterface::Unknown_567540(int arg)
 void ChatPanelInterface::Unknown_567760()
 {
 	if (ReplyList->Is_Active()) {
-		int index = ((UIChatReplyListClass *)ReplyList.Peek())->Get_Selected_Index();
+		int index = ((ChatReplyInterface *)ReplyList.Peek())->Get_Selected_Index();  // NAME 2 builder
 		if (index != 0) {
 			if (index > 0) {
 				Set_Reply_Target(index - 1);
@@ -1371,7 +1371,7 @@ void ChatPanelInterface::Unknown_5685C0()
 {
 	if (UnknownF8) {
 		if (Unknown10D) {
-			InterfaceClass::Get_Signal_Map().Remove((OptionFontInterface *)UnknownF8.Peek(), this, &ChatPanelInterface::Unknown_56C7B0, OptionFontInterfaceEvent());
+			InterfaceMemberClass::Get_Signal_Map().Remove((OptionFontInterface *)UnknownF8.Peek(), this, &ChatPanelInterface::Unknown_56C7B0, OptionFontInterfaceEvent());
 			Unknown10D = false;
 		}
 		UnknownF8->Unknown_7C(NULL, 0);
@@ -1995,14 +1995,14 @@ void ChatPanelInterface::Unknown_569A00()
 	if (avatar) gender = avatar->Get_Desc()->Gender;
 	if (!strcmp(text.c_str(), "Set Channels")) {
 		Unknown_5685C0();
-		UnknownF8 = Create_Get((ChatPanelUIBase *)new UIOptionChannelClass(Client->As_Space_Client(), 1));
+		UnknownF8 = Create_Get((ChatPanelUIBase *)new OptionChannelInterface(Client->As_Space_Client(), 1));
 		UnknownF8->Unknown_54();
 		UnknownF8->Unknown_7C(View, 1);
 		return;
 	}
 	if (!strcmp(text.c_str(), "Set Messages")) {
 		Unknown_5685C0();
-		UnknownF8 = Create_Get((ChatPanelUIBase *)new UIOptionCheckClass(Client->As_Space_Client(), 0, 1));
+		UnknownF8 = Create_Get((ChatPanelUIBase *)new OptionCheckInterface(Client->As_Space_Client(), 0, 1));
 		UnknownF8->Unknown_54();
 		UnknownF8->Unknown_7C(View, 1);
 		return;
@@ -2021,7 +2021,7 @@ void ChatPanelInterface::Unknown_569A00()
 	}
 	if (!strcmp(text.c_str(), "Private Channel")) {
 		Unknown_5685C0();
-		UnknownF8 = Create_Get((ChatPanelUIBase *)new UIRadioMainClass(Client->As_Space_Client(), 0, PrivateChannelName));
+		UnknownF8 = Create_Get((ChatPanelUIBase *)new RadioMainInterface(Client->As_Space_Client(), 0, PrivateChannelName));
 		UnknownF8->Unknown_54();
 		UnknownF8->Unknown_7C(View, 1);
 		return;
@@ -2030,55 +2030,55 @@ void ChatPanelInterface::Unknown_569A00()
 		sclient->Unknown_74D990(0x13, "Not implemented at this time", 0);
 	} else if (!strcmp(text.c_str(), "Find / Leave")) {
 		Unknown_5685C0();
-		UnknownF8 = Create_Get((ChatPanelUIBase *)new UIGroupOptClass(Client->As_Space_Client()));
+		UnknownF8 = Create_Get((ChatPanelUIBase *)new GroupOptionsInterface(Client->As_Space_Client()));
 		UnknownF8->Unknown_54();
 		UnknownF8->Unknown_7C(View, 1);
 		return;
 	} else if (!strcmp(text.c_str(), "Friends List")) {
 		Unknown_5685C0();
-		UnknownF8 = Create_Get((ChatPanelUIBase *)new UIFriendsClass(Client->As_Space_Client()));
+		UnknownF8 = Create_Get((ChatPanelUIBase *)new FriendsInterface(Client->As_Space_Client()));
 		UnknownF8->Unknown_54();
 		UnknownF8->Unknown_7C(View, 1);
-		UnknownDC = (UIFriendsClass *)UnknownF8.Peek();
+		UnknownDC = (FriendsInterface *)UnknownF8.Peek();
 		return;
 	} else if (!strcmp(text.c_str(), "Guild Info")) {
 		Unknown_5685C0();
-		UnknownF8 = Create_Get((ChatPanelUIBase *)new UIGuildClass(Client->As_Space_Client()));
+		UnknownF8 = Create_Get((ChatPanelUIBase *)new GuildInterface(Client->As_Space_Client()));
 		UnknownF8->Unknown_54();
 		UnknownF8->Unknown_7C(View, 1);
-		UnknownE0 = (UIGuildClass *)UnknownF8.Peek();
+		UnknownE0 = (GuildInterface *)UnknownF8.Peek();
 		return;
 	} else if (!strcmp(text.c_str(), "Camera")) {
 		Unknown_5685C0();
-		UnknownF8 = Create_Get((ChatPanelUIBase *)new UIOptionCheckClass(Client->As_Space_Client(), 1, 1));
+		UnknownF8 = Create_Get((ChatPanelUIBase *)new OptionCheckInterface(Client->As_Space_Client(), 1, 1));
 		UnknownF8->Unknown_54();
 		UnknownF8->Unknown_7C(View, 1);
 		return;
 	} else if (!strcmp(text.c_str(), "Control")) {
 		Unknown_5685C0();
 		Unknown10C = false;
-		UnknownF8 = Create_Get((ChatPanelUIBase *)new UIOptionControlKeysClass(Client->As_Space_Client(), 1));
+		UnknownF8 = Create_Get((ChatPanelUIBase *)new OptionControlKeysInterface(Client->As_Space_Client(), 1));
 		UnknownF8->Unknown_54();
 		UnknownF8->Unknown_7C(View, 1);
 		return;
 	} else if (!strcmp(text.c_str(), "Interface")) {
 		Unknown_5685C0();
 		Unknown10C = false;
-		UnknownF8 = Create_Get((ChatPanelUIBase *)new UIOptionSliderClass(Client->As_Space_Client(), 2, 1));
+		UnknownF8 = Create_Get((ChatPanelUIBase *)new OptionSliderInterface(Client->As_Space_Client(), 2, 1));
 		UnknownF8->Unknown_54();
 		UnknownF8->Unknown_7C(View, 1);
 		return;
 	} else if (!strcmp(text.c_str(), "Graphics")) {
 		Unknown_5685C0();
 		Unknown10C = false;
-		UnknownF8 = Create_Get((ChatPanelUIBase *)new UIOptionSliderClass(Client->As_Space_Client(), 0, 1));
+		UnknownF8 = Create_Get((ChatPanelUIBase *)new OptionSliderInterface(Client->As_Space_Client(), 0, 1));
 		UnknownF8->Unknown_54();
 		UnknownF8->Unknown_7C(View, 1);
 		return;
 	} else if (!strcmp(text.c_str(), "Sound")) {
 		Unknown_5685C0();
 		Unknown10C = false;
-		UnknownF8 = Create_Get((ChatPanelUIBase *)new UIOptionSliderClass(Client->As_Space_Client(), 1, 1));
+		UnknownF8 = Create_Get((ChatPanelUIBase *)new OptionSliderInterface(Client->As_Space_Client(), 1, 1));
 		UnknownF8->Unknown_54();
 		UnknownF8->Unknown_7C(View, 1);
 		return;
@@ -2105,13 +2105,13 @@ void ChatPanelInterface::Unknown_569A00()
 		return;
 	} else if (!strcmp(text.c_str(), "Commands")) {
 		Unknown_5685C0();
-		UnknownF8 = Create_Get((ChatPanelUIBase *)new UICommandsClass(Client->As_Space_Client()));
+		UnknownF8 = Create_Get((ChatPanelUIBase *)new CommandsInterface(Client->As_Space_Client()));
 		UnknownF8->Unknown_54();
 		UnknownF8->Unknown_7C(View, 1);
 		return;
 	} else if (!strcmp(text.c_str(), "Get Help")) {
 		Unknown_5685C0();
-		UnknownF8 = Create_Get((ChatPanelUIBase *)new UIPetitionClass(Client->As_Space_Client()));
+		UnknownF8 = Create_Get((ChatPanelUIBase *)new PetitionInterface(Client->As_Space_Client()));
 		UnknownF8->Unknown_54();
 		UnknownF8->Unknown_7C(View, 1);
 		return;
@@ -2379,7 +2379,7 @@ void ChatPanelInterface::Unknown_56C0C0()
 }
 
 
-// The old window goes through 0x56C6A0 (inlined: its Remove and operator=(NULL) 0x56CD50 out of line, &ChatInt in edi); the windows' client through InterfaceClass::Get_Client()
+// The old window goes through 0x56C6A0 (inlined: its Remove and operator=(NULL) 0x56CD50 out of line, &ChatInt in edi); the windows' client through InterfaceMemberClass::Get_Client()
 // 0x56C180
 void ChatPanelInterface::Set_Chat_Window(int window)
 {
@@ -2407,7 +2407,7 @@ void ChatPanelInterface::Set_Chat_Window(int window)
 	}
 	if (ChatInt) {
 
-		InterfaceClass::Get_Signal_Map().Add(ChatInt.Peek(), this, &ChatPanelInterface::Unknown_56C730);
+		InterfaceMemberClass::Get_Signal_Map().Add(ChatInt.Peek(), this, &ChatPanelInterface::Unknown_56C730);
 		ChatInt->Set_Parent(this);
 		ChatInt->Unknown_54();
 		ChatInt->Unknown_7C(View, active);
@@ -2428,7 +2428,7 @@ void ChatPanelInterface::Set_Chat_Window(int window)
 void ChatPanelInterface::Unknown_56C6A0()
 {
 	if (ChatInt) {
-		InterfaceClass::Get_Signal_Map().Remove(ChatInt.Peek(), this, &ChatPanelInterface::Unknown_56C730, ChatWindowInterfaceEvent());
+		InterfaceMemberClass::Get_Signal_Map().Remove(ChatInt.Peek(), this, &ChatPanelInterface::Unknown_56C730, ChatWindowInterfaceEvent());
 		ChatInt->Unknown_7C(NULL, 0);
 		ChatInt = NULL;
 	}
@@ -2469,7 +2469,7 @@ void ChatPanelInterface::Unknown_56C7E0()
 	UnknownF8->Unknown_54();
 	UnknownF8->Unknown_7C(View, 1);
 	Unknown10D = true;
-	InterfaceClass::Get_Signal_Map().Add((OptionFontInterface *)UnknownF8.Peek(), this, &ChatPanelInterface::Unknown_56C7B0);
+	InterfaceMemberClass::Get_Signal_Map().Add((OptionFontInterface *)UnknownF8.Peek(), this, &ChatPanelInterface::Unknown_56C7B0);
 }
 
 
@@ -2478,7 +2478,7 @@ void ChatPanelInterface::Unknown_56C7E0()
 ** Reconstruction notes (CH1, 2026-10-31)
 **
 ** The chat panel: SpaceClientClass::Init news it (0x561DD0, 0x268 bytes) over ui_chat_panel_base.cpp's class (0x56D280, 0xA0
-** bytes: InterfaceClass and five members of its own). Its table 0xAEFF1C: the destructor 0x562410, slots +0x54
+** bytes: InterfaceMemberClass and five members of its own). Its table 0xAEFF1C: the destructor 0x562410, slots +0x54
 ** 0x5629E0, +0x58 0x562F50, +0x5C 0x563060, +0x60 0x5630B0, +0x64 0x563260 (empty), +0x68 0x563280, +0x70 / +0x74 the
 ** control keys, +0x7C 0x563620; +0x88 / +0x8C / +0x98 the base's, +0x90 / +0x94 / +0x9C the base's inline defaults
 ** (0x5623B0 / 0x5623D0 / 0x5623F0, emitted with this file's table).

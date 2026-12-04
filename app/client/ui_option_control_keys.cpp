@@ -47,7 +47,7 @@ static const char *Unknown_B82F58[CONTROL_KEYS_ROWS] = { "exit", "BUTTON03", "BU
 static int Button_Width;								// 0xBE5D1C (Set_Key_Text: the buttons' width, measured once)  // NAME 3 agree qwen+sonnet; was Unknown_BE5D1C: neutral (D10)
 
 // 0x5CA010
-UIOptionControlKeysClass::UIOptionControlKeysClass(SpaceClientClass *client, bool mode) :
+OptionControlKeysInterface::OptionControlKeysInterface(SpaceClientClass *client, bool mode) :
 	ChatPanelUIBase(client),
 	Context(0),
 	Slider(NULL),
@@ -64,7 +64,7 @@ UIOptionControlKeysClass::UIOptionControlKeysClass(SpaceClientClass *client, boo
 }
 
 // 0x5CA1B0
-UIOptionControlKeysClass::~UIOptionControlKeysClass()
+OptionControlKeysInterface::~OptionControlKeysInterface()
 {
 	Slider = NULL;
 	KeyPress = NULL;
@@ -77,7 +77,7 @@ UIOptionControlKeysClass::~UIOptionControlKeysClass()
 }
 
 // 0x5CA330
-void UIOptionControlKeysClass::Unknown_54()
+void OptionControlKeysInterface::Unknown_54()
 {
 	if (Load_Interface_Mesh("tsi31a", "tsi31a.ini")) {
 		KeyList.Add(KernelEventClass(0x1B), (void *)1);
@@ -113,7 +113,7 @@ void UIOptionControlKeysClass::Unknown_54()
 		KeyPress = new KeyPressGadget;
 		Unknown64.Unknown_6870E0(KeyPress, 14, View, true, false);
 		Add_Back_Gadget(0, Vector3(0.0f, 0.0f, 0.0f));
-		InterfaceClass::Unknown_54();
+		InterfaceMemberClass::Unknown_54();
 		Set_Context(0);
 	}
 }
@@ -161,7 +161,7 @@ void UIOptionControlKeysClass::Unknown_54()
 
 
 // 0x5CA910
-void UIOptionControlKeysClass::Activate()
+void OptionControlKeysInterface::Activate()
 {
 	if (!Active) {
 		ControlKeysManager *key_manager = ControlKeysManager::Get(Client->As_Space_Client());	// NAME 2 builder: holds ControlKeysManager::Get(Client->As_Space_Client())
@@ -171,7 +171,7 @@ void UIOptionControlKeysClass::Activate()
 }
 
 // 0x5CA980
-void UIOptionControlKeysClass::Deactivate()
+void OptionControlKeysInterface::Deactivate()
 {
 	if (Active) {
 		if (DialogBoxUI) {
@@ -179,12 +179,12 @@ void UIOptionControlKeysClass::Deactivate()
 			DialogBoxUI = NULL;
 			DialogBoxID = NULL;
 		}
-		InterfaceClass::Deactivate();
+		InterfaceMemberClass::Deactivate();
 	}
 }
 // The row first and the button by it, and the font in a local: the client's lea eax for the row and its Create_Peek temp in eax
 // 0x5CA9F0
-bool UIOptionControlKeysClass::Process_Input(int key)
+bool OptionControlKeysInterface::Process_Input(int key)
 {
 	if (DialogBoxUI) return(true);
 
@@ -317,7 +317,7 @@ bool UIOptionControlKeysClass::Process_Input(int key)
 
 
 // 0x5CB000
-void UIOptionControlKeysClass::Unknown_60()
+void OptionControlKeysInterface::Unknown_60()
 {
 	if (EditKey && !DialogBoxUI && !KeyPress->Is_Enabled()) {
 		ControlKeysManager *key_manager = ControlKeysManager::Get(Client->As_Space_Client());	// NAME 2 builder: holds ControlKeysManager::Get(Client->As_Space_Client())
@@ -463,7 +463,7 @@ void UIOptionControlKeysClass::Unknown_60()
 
 
 // 0x5CB8F0
-void UIOptionControlKeysClass::Set_Context(int context)
+void OptionControlKeysInterface::Set_Context(int context)
 {
 	ControlKeysManager *key_manager = ControlKeysManager::Get(Client->As_Space_Client());	// NAME 2 builder: holds ControlKeysManager::Get(Client->As_Space_Client())
 	FAIL_IF(!key_manager) return;
@@ -501,7 +501,7 @@ void UIOptionControlKeysClass::Set_Context(int context)
 
 
 // 0x5CB9D0
-void UIOptionControlKeysClass::Refresh()
+void OptionControlKeysInterface::Refresh()
 {
 	std::vector<KeyMappingStruct *>::iterator keys_it = CurrentKeys.begin();
 	TopRow = (int)Slider->Get_Value();
@@ -550,7 +550,7 @@ void UIOptionControlKeysClass::Refresh()
 
 
 // 0x5CBCC0
-int UIOptionControlKeysClass::Key_To_Context(int key)
+int OptionControlKeysInterface::Key_To_Context(int key)  // NAME 2 builder
 {
 	switch (key) {
 		case 6: return(0);
@@ -565,7 +565,7 @@ int UIOptionControlKeysClass::Key_To_Context(int key)
 	}
 }
 // 0x5CBD50
-int UIOptionControlKeysClass::Context_To_Key(int context)
+int OptionControlKeysInterface::Context_To_Key(int context)  // NAME 2 builder
 {
 	switch (context) {
 		case 0: return(6);
@@ -581,7 +581,7 @@ int UIOptionControlKeysClass::Context_To_Key(int context)
 }
 
 // 0x5CBDE0
-bool UIOptionControlKeysClass::Show_Dialog_Box(const char *dialog_name, const char *text)
+bool OptionControlKeysInterface::Show_Dialog_Box(const char *dialog_name, const char *text)  // NAME 2 builder
 {
 	FAIL_IF(!dialog_name) return(false);
 
@@ -601,7 +601,7 @@ bool UIOptionControlKeysClass::Show_Dialog_Box(const char *dialog_name, const ch
 
 // Exact with three dead c_str() reads (D130, marked): two leave the copy constructor's _Tidy inlined (attempts.py show 0x5CC030)
 // 0x5CC030
-void UIOptionControlKeysClass::Set_Key_Text(GadgetClass *bttn, const std::string &text)
+void OptionControlKeysInterface::Set_Key_Text(GadgetClass *bttn, const std::string &text)  // NAME 2 builder
 {
 	FAIL_IF(!bttn) return;
 

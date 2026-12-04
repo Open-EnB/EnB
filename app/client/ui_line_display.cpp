@@ -158,7 +158,7 @@ void LineDisplayStringStruct::Show(int on)
 
 
 LineDisplayInterface::LineDisplayInterface(ClientClass *client) :	// NAME 2 builder [client 2 builder]: the class's constructor
-	InterfaceClass(0, 0),
+	InterfaceMemberClass(0, 0),
 	Current(0),
 	HistoryIndex(-1),
 	HistoryMode(false),
@@ -237,14 +237,14 @@ void LineDisplayInterface::Unknown_54()
 void LineDisplayInterface::Activate()
 {
 	MissionsInitialized = false;
-	InterfaceClass::Activate();
+	InterfaceMemberClass::Activate();
 }
 
 
 void LineDisplayInterface::Deactivate()
 {
 	Clear();
-	InterfaceClass::Deactivate();
+	InterfaceMemberClass::Deactivate();
 }
 
 
@@ -612,7 +612,7 @@ void LineDisplayInterface::Unknown_7C(UIViewClass *view, bool unknown2)
 		LineDisplayStringStruct *string = (*s).second;
 		string->Get_Text()->Set_Position(offset);
 	}
-	InterfaceClass::Unknown_7C(view, unknown2);
+	InterfaceMemberClass::Unknown_7C(view, unknown2);
 }
 
 

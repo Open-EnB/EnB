@@ -2,7 +2,7 @@
 #include "pkmasterjoin.h"
 #include <stdio.h>
 #include "..\shared\auth_product.h"
-MasterJoinPacketClass::MasterJoinPacketClass(const TicketClass &ticket) :
+MasterJoinPacketClass::MasterJoinPacketClass(const CharacterTicketClass &ticket) :  // NAME 2 builder [ticket 2]
 	Ticket(ticket),
 	Unknown58(0)
 {
@@ -42,6 +42,6 @@ int MasterJoinPacketClass::Get_Debug_String(char *buffer, int)  // NAME 5 thunk 
 **
 **	* Client 0x8974C0-0x8977D0 (0x897490 is the previous object's guarded static, 0xC416FC; this one's is
 **	  0x8977D0): MASTER_JOIN 53, written by hand (builder P6, 2026-10-27): the login ticket
-**	  (unknown_login_data.h's TicketClass) through PacketClass's Get / Add of its wire interface.
+**	  (unknown_login_data.h's CharacterTicketClass) through PacketClass's Get / Add of its wire interface.
 **	* The file name is provisional (no assert names it).
 */

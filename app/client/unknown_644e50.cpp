@@ -59,7 +59,7 @@
 
 
 
-// The starbase view's +0x70 scene: unknown_761c80.h's Unknown761C80Class. The starbase interface gives its avatars
+// The starbase view's +0x70 scene: unknown_761c80.h's LightSceneClass. The starbase interface gives its avatars
 // and ships a light environment of their own (Add_Light_Environment 0x7621A0) and sets the environments' fill
 // intensity and ambient (Set_Fill_Intensity 0x762920, Set_Ambient_Color 0x762940) from the room's lights.
 // (These lines keep the file's line count: the asserts below sit on the client's __LINE__.)
@@ -165,7 +165,7 @@ UIStarbaseSymbolChatOptionStruct::~UIStarbaseSymbolChatOptionStruct()
 // The gadget made over the window's raw pointer (Window.Peek()), as the chat reply list 0x56E2A0
 // 0x644F80
 UIStarbaseUnknown1F8Class::UIStarbaseUnknown1F8Class(SpaceClientClass *sclient) :
-	InterfaceClass((ClientClass *)sclient),
+	InterfaceMemberClass((ClientClass *)sclient),
 	Unknown84(0),
 	Window(NULL),
 	Section(NULL),
@@ -188,7 +188,7 @@ UIStarbaseUnknown1F8Class::UIStarbaseUnknown1F8Class(SpaceClientClass *sclient) 
 UIStarbaseUnknown1F8Class::~UIStarbaseUnknown1F8Class()
 {
 	if (Active) {
-		InterfaceClass::Deactivate();
+		InterfaceMemberClass::Deactivate();
 		Window->Remove_From_Scene();
 	}
 	Remove_Options();
@@ -291,7 +291,7 @@ void UIStarbaseUnknown1F8Class::Activate()
 		y = 240.0f - y * 480.0f;
 		Window->Set_Center(Vector2(x, y));
 		Window->Add_To_Scene(View->Unknown_50());
-		InterfaceClass::Activate();
+		InterfaceMemberClass::Activate();
 		SoundLibrary::Play_2D_Sound("fontclick.wav", 2);
 	}
 }
@@ -300,7 +300,7 @@ void UIStarbaseUnknown1F8Class::Activate()
 void UIStarbaseUnknown1F8Class::Deactivate()
 {
 	if (Active) {
-		InterfaceClass::Deactivate();
+		InterfaceMemberClass::Deactivate();
 		Window->Remove_From_Scene();
 	}
 }

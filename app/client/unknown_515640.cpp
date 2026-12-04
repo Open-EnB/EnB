@@ -5,7 +5,7 @@
 
 // @0x515640
 HeightGaugeInterfaceClass::HeightGaugeInterfaceClass(UIViewClass *view, SceneClass *scene) :
-	InterfaceClass(view, scene),
+	InterfaceMemberClass(view, scene),
 	Gauge(NULL)
 {
 }
@@ -23,7 +23,7 @@ HeightGaugeInterfaceClass::~HeightGaugeInterfaceClass()
 void HeightGaugeInterfaceClass::Activate()
 {
 	Gauge = new GaugeClass(View, Vector4(0.0f, 0.6f, 0.0f, 1.0f), Vector2(0.96f, 0.1f), Vector2(0.03f, 0.3f), 1, 2.4f);
-	InterfaceClass::Activate();
+	InterfaceMemberClass::Activate();
 }
 
 // @0x515930
@@ -33,7 +33,7 @@ void HeightGaugeInterfaceClass::Deactivate()
 		delete Gauge;
 		Gauge = NULL;
 	}
-	InterfaceClass::Deactivate();
+	InterfaceMemberClass::Deactivate();
 }
 
 // @0x515980

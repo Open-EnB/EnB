@@ -17,12 +17,12 @@ class SlotDataClass;			// slot_data.h's (+0x98)
 class SlotDataEventDataChange;	// slot_data.h's (the signal's event)
 struct KernelEventClass;
 class ShortcutGadgetsInterface;		// ui_scut_gadgets.h's (+0x84)
-class SlotDragClass;		// drag_slot_data.cpp's (+0xA0)
-class SlotInfoInterfaceClass;			// ui_slot_info.h's (+0x9C)
+class DragSlotDataClass;		// drag_slot_data.cpp's (+0xA0)
+class SlotInfoInterface;			// ui_slot_info.h's (+0x9C)
 
 // ui_slot_data.cpp's slot window (0xBC bytes, constructors 0x62DE80 / 0x62DD20, destructor 0x62E320 (deleting 0x62DE50);
 // tables 0xAF7F5C / 0xAF7F50 / 0xAF7F44; slots +0x88, +0xA4 and +0xA8 are _purecall)
-class SlotDataInterface : public InterfaceClass	// NAME 5: the client's RTTI (MemberCallback<SlotDataClass, SlotDataInterface, ...>)
+class SlotDataInterface : public InterfaceMemberClass	// NAME 5: the client's RTTI (MemberCallback<SlotDataClass, SlotDataInterface, ...>)
 {
 public:
 // (the stand-in build's empty-window constructor went with it, 2026-11-21)
@@ -30,19 +30,19 @@ public:
 
 
 	SlotDataInterface(SpaceClientClass *client);					// 0x62DE80  // NAME 1 [client]: neutral
-	SlotDataInterface(UIViewClass *view, SceneClass *scene);	// 0x62DD20 (no caller found)  // NAME 1 neutral [view 1, scene 2]: InterfaceClass's (scene was int unknown)
+	SlotDataInterface(UIViewClass *view, SceneClass *scene);	// 0x62DD20 (no caller found)  // NAME 1 neutral [view 1, scene 2]: InterfaceMemberClass's (scene was int unknown)
 	virtual ~SlotDataInterface();						// 0x62E320
 	virtual void Unknown_54();							// 0x62DF90 (FAIL_IF '!SlotData' l.149, G_ASSERT 'SelectedHilight' l.160)
 	virtual void Activate();							// 0x62E7C0  // NAME 2 d24: override of the NAME 5 virtual
 	virtual void Deactivate();							// 0x62E800	// NAME 5 thunk confirmed; was Unknown_5C: override of the slot the rows name (0x40182F, 0x403D5A, 0x40508D)
 	virtual void Unknown_60();							// 0x62E870
 	virtual void Unknown_64();							// 0x62E890
-	virtual bool Process_Input(int key);					// 0x62E850 (true)  // NAME 1 [key]: InterfaceClass's  // NAME 2 d24: override of the NAME 5 virtual
-	virtual void Unknown_7C(UIViewClass *view, bool arg);	// 0x62E660  // NAME 1 [view, arg]: InterfaceClass's
+	virtual bool Process_Input(int key);					// 0x62E850 (true)  // NAME 1 [key]: InterfaceMemberClass's  // NAME 2 d24: override of the NAME 5 virtual
+	virtual void Unknown_7C(UIViewClass *view, bool arg);	// 0x62E660  // NAME 1 neutral [view 1, arg 1]: InterfaceMemberClass's
 	virtual SlotDataClass *Unknown_88() = 0;			// +0x88 (ui_inv.cpp's 0x59FA00: a new InvDataClass; ui_skills.cpp's 0x62D270)
-	virtual InterfaceClass *Unknown_8C() { return(this); }	// +0x8C 0x549760 (inline)
-	virtual InterfaceClass *Unknown_90() { return(NULL); }	// +0x90 0x549780 (inline: the inventory windows' answer, slot_data_render.cpp's factory)
-	virtual InterfaceClass *Unknown_94() { return(NULL); }	// +0x94 0x585160 (inline: the skill windows' answer, slot_data_render.cpp's factory)
+	virtual InterfaceMemberClass *Unknown_8C() { return(this); }	// +0x8C 0x549760 (inline)  // NAME 1 neutral
+	virtual InterfaceMemberClass *Unknown_90() { return(NULL); }	// +0x90 0x549780 (inline: the inventory windows' answer, slot_data_render.cpp's factory)  // NAME 1 neutral
+	virtual InterfaceMemberClass *Unknown_94() { return(NULL); }	// +0x94 0x585160 (inline: the skill windows' answer, slot_data_render.cpp's factory)  // NAME 1 neutral
 	virtual bool Unknown_98(SlotDataGadget *gadget, KernelEventClass *event, unsigned int mask);	// +0x98 0x62E8B0 (a right press: the slot's information)  // NAME 1 neutral [gadget 2 builder, event 2 builder, mask 1 neutral]: what SlotDataGadget's 0x670B20 passes
 	virtual bool Unknown_9C(int slot, bool arg);		// +0x9C 0x62DE30 (false)  // NAME 1 [slot, arg]: what ui_inv.cpp's 0x59FA80 does with them
 	virtual bool Unknown_A0(SlotDataGadget *gadget) { return(true); }	// +0xA0 0x585180 (inline)  // NAME 1 [gadget]: what 0x62E8B0 passes
@@ -73,8 +73,8 @@ public:
 	std::vector<SlotDataGadget *> Buttons;		// +0x88 (the slots' gadgets: the trade window's 0x652890 reads 0..4 as '!bttn')  // NAME 2 builder: the FAIL_IF 'idx >= Buttons.size()'
 	SlotDataClass *Get_Slot_Data() { return(SlotData); }	// (ui_slot_scut.cpp: an inline layer with no code of its own)  // NAME 2 builder: what it returns
 	SlotDataClass *SlotData;							// +0x98 (referenced; FAIL_IF '!SlotData' l.149)  // NAME 2 builder: the FAIL_IF's
-	SlotInfoInterfaceClass *SlotInfo;							// +0x9C (referenced: ui_slot_info.cpp's 0x630280 makes it)  // NAME 3 agree qwen+sonnet; was Unknown9C: neutral (D10)
-	SlotDragClass *SlotDrag;						// +0xA0 (0x62DF90 news it, drag_slot_data.cpp's 0x6851B0)  // NAME 3 agree qwen+sonnet: ui_skills.cpp's assert 'from_slot != SlotDrag->Get_Slot()'
+	SlotInfoInterface *SlotInfo;							// +0x9C (referenced: ui_slot_info.cpp's 0x630280 makes it)  // NAME 3 agree qwen+sonnet; was Unknown9C: neutral (D10)
+	DragSlotDataClass *SlotDrag;						// +0xA0 (0x62DF90 news it, drag_slot_data.cpp's 0x6851B0)  // NAME 3 agree qwen+sonnet: ui_skills.cpp's assert 'from_slot != SlotDrag->Get_Slot()'
 	RenderObjClass *SelectedHilight;					// +0xA4 ('select01', referenced)  // NAME 2 builder: the G_ASSERT's
 	int UnknownA8;										// +0xA8 (the first slot shown)  // NAME 1: neutral (D10)
 	int VisibleButtons;									// +0xAC  // NAME 2 builder: the FAIL_IFs '(VisibleButtons % notch_size) != 0'

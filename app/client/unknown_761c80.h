@@ -19,16 +19,16 @@ class RenderInfoClass;
 // objects given a light environment (Add_Light_Environment) are lit by it: reset to the object's position and
 // AmbientColor each frame, with every light of the scene's LightList; the others share DefaultLightEnvironment
 // (a white ambient Light only).
-class Unknown761C80Class : public SimpleSceneClass	// NAME 1: neutral (D10)
+class LightSceneClass : public SimpleSceneClass  // NAME 5 thunk confirmed; was Unknown761C80Class: 7 of 12 slots land, chance 4.6e-13 (FS 2026-12-04)
 {
 public:
-	Unknown761C80Class();								// 0x761C80
-	virtual ~Unknown761C80Class();						// 0x761F70
+	LightSceneClass();								// 0x761C80  // NAME 5 thunk confirmed
+	virtual ~LightSceneClass();						// 0x761F70  // NAME 5 thunk confirmed
 
 	virtual int Get_Scene_ID() const { return(0x10001); }	// +0x08 0x761E90
 
-	virtual void Add_Render_Object(RenderObjClass *obj);		// +0x0C 0x7623D0
-	virtual void Remove_Render_Object(RenderObjClass *obj);		// +0x10 0x762410 (its light environment deleted)
+	virtual void Add_Render_Object(RenderObjClass *obj);		// +0x0C 0x7623D0  // NAME 2 builder [obj 2]
+	virtual void Remove_Render_Object(RenderObjClass *obj);		// +0x10 0x762410 (its light environment deleted)  // NAME 2 builder [obj 2]
 
 	void Add_Light_Environment(RenderObjClass *obj);			// 0x7621A0 (ui_starbase.cpp: the avatars and ships)  // NAME 2: what it does
 	LightEnvironmentClass *Get_Light_Environment(RenderObjClass *obj);	// 0x762790 (no caller)  // NAME 3 agree qwen+sonnet; was Peek_Light_Environment: what it does
@@ -37,7 +37,7 @@ public:
 	void Set_Ambient_Color(const Vector3 &color);		// 0x762940 (each environment's scene ambient)  // NAME 3 agree qwen+sonnet; was Set_Environment_Ambient: what it does
 
 protected:
-	virtual void Customized_Render(RenderInfoClass &rinfo);	// +0x50 0x762520
+	virtual void Customized_Render(RenderInfoClass &rinfo);	// +0x50 0x762520  // NAME 2 builder [rinfo 2]
 
 	LightClass *Light;									// +0x98 (white ambient, DefaultLightEnvironment's light)  // NAME 2: its type
 	LightEnvironmentClass *DefaultLightEnvironment;		// +0x9C  // NAME 3 agree qwen+sonnet: what it holds

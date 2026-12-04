@@ -37,16 +37,16 @@ public:
 	float CellHeight;									// +0x10 (1/32: a cell's height)	// NAME 3 agree qwen+sonnet; was Unknown10
 };
 
-class ViewButtonClass : public RectangleGadgetClass	// NAME 3 agree qwen+sonnet: (2 d24) / class-from-file (D24) for viewbttn.cpp
+class ViewButton : public RectangleGadgetClass  // NAME 5 thunk confirmed; was ViewButtonClass: 3 of 3 slots land, chance 7.2e-08 (FS 2026-12-04)
 {
 public:
-	ViewButtonClass(int x, int y, int width, int height, MainViewClass *view);	// 0x6B56A0 (mask 0xFF)  // NAME 3 agree qwen+sonnet [x 1 neutral, y 1 neutral, width 1 neutral, height 1 neutral, view 1 neutral]: what the cockpit passes (0, 0, 640, 480)
-	virtual ~ViewButtonClass();							// +0x00 0x6B5800 (the option saved; 0x6B57D0)
+	ViewButton(int x, int y, int width, int height, MainViewClass *view);	// 0x6B56A0 (mask 0xFF)  // NAME 3 agree qwen+sonnet [x 1 neutral, y 1 neutral, width 1 neutral, height 1 neutral, view 1 neutral]: what the cockpit passes (0, 0, 640, 480)
+	virtual ~ViewButton();							// +0x00 0x6B5800 (the option saved; 0x6B57D0)  // NAME 5 thunk confirmed
 	virtual GadgetClass *Unknown_18() { return(this); }	// +0x18 0x6B57B0
 	virtual bool Unknown_2C(KernelEventClass *event, float x, float y, unsigned int mask);	// +0x2C 0x6B58A0 (FAIL_IF '!targeting' l.237)  // NAME 1 [event, x, y, mask]: GadgetClass's
 	virtual bool Unknown_34(KernelEventClass *event, float x, float y, unsigned int mask);	// +0x34 0x6B5E40 (the base's; unanswered, mask 0x44 to slot +0x2C)  // NAME 1 [event, x, y, mask]: GadgetClass's
 
-	bool Unknown_6B5E90();								// 0x6B5E90 (no caller: no throttle, or the cockpit's +0x144 set)
+	bool Unknown_6B5E90();								// 0x6B5E90 (no caller: no throttle, or the cockpit's +0x144 set)  // NAME 1 neutral
 
 	int Unknown40;										// +0x40 (the constructor leaves it)
 	MainViewClass *View;								// +0x44 (its client +0x4C, radar +0x80, cockpit +0x1D0)  // NAME 2: what it holds

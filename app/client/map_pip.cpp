@@ -100,10 +100,10 @@ MapPIPClass::~MapPIPClass()
 
 
 
-bool MapPIPClass::Unknown_04(const RefCountPtr<InterfaceClass> &iface, const RefCountPtr<RenderObjClass> &vp, int arg)
+bool MapPIPClass::Unknown_04(const RefCountPtr<InterfaceMemberClass> &iface, const RefCountPtr<RenderObjClass> &vp, int arg)  // NAME 1 neutral [arg 1]
 {
 	FAIL_IF(Interface) return(false);
-	InterfaceClass *iface_ptr = iface.Peek(); FAIL_IF(!iface_ptr) return(false);
+	InterfaceMemberClass *iface_ptr = iface.Peek(); FAIL_IF(!iface_ptr) return(false);  // NAME 2 builder
 	FAIL_IF(iface_ptr->Is_Active()) return(false);
 	FAIL_IF(!vp) return(false);
 
@@ -117,7 +117,7 @@ bool MapPIPClass::Unknown_04(const RefCountPtr<InterfaceClass> &iface, const Ref
 
 
 
-	ViewportGadget = (GadgetPipSceneClass *)Unknown_18();
+	ViewportGadget = (PIPSceneGadget *)Unknown_18();
 	FAIL_IF(!ViewportGadget) return(false);
 	Unknown_14();
 	SortLevel = vp->Get_Sort_Level() - 1;

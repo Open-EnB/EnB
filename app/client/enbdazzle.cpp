@@ -91,7 +91,7 @@ bool operator < (const DazzleOccluderStruct &a, const DazzleOccluderStruct &b)
 float MainViewDazzleHandlerClass::Compute_Dazzle_Visibility(RenderInfoClass &rinfo, DazzleRenderObjClass *dazzle, const Vector3 &point) const
 {
 	MainViewClass *view = Client->MainView;
-	OrbitalManager *orbitals = view->Orbitals;
+	OrbitalManagerClass *orbitals = view->Orbitals;  // NAME 2 builder
 	RenderObjClass *top = dazzle;
 	while (top->Get_Container() != NULL) {
 		top = top->Get_Container();

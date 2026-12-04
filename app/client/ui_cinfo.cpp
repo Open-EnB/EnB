@@ -54,7 +54,7 @@ static const char *MenuNames[] = { "ATTRIBUTES_MENU", "MISSIONS_MENU", "FACTION_
 
 // 0x5734D0
 CharacterInfoInterface::CharacterInfoInterface(SpaceClientClass *client) :
-	Unknown5BB320Class(new UIMeshClass("TSI15A", 2), client),
+	MeshInterfaceClass(new UIMeshClass("TSI15A", 2), client),
 	CurrentTab(0),
 	PendingTab(1)
 {
@@ -83,7 +83,7 @@ CharacterInfoInterface::~CharacterInfoInterface()
 // 0x5738B0
 void CharacterInfoInterface::Unknown_54()
 {
-	InterfaceClass::Unknown_54();
+	InterfaceMemberClass::Unknown_54();
 	AttributesTab = Create_NEW(new AttributeSkillsInterface(Client->As_Space_Client()));
 	AttributesTab->Set_Parent(this);
 	AttributesTab->Unknown_54();
@@ -101,7 +101,7 @@ void CharacterInfoInterface::Unknown_54()
 // 0x573C70
 void CharacterInfoInterface::Unknown_7C(UIViewClass *view, bool arg)
 {
-	Unknown5BB320Class::Unknown_7C(view, arg);
+	MeshInterfaceClass::Unknown_7C(view, arg);
 	AttributesTab->Unknown_7C(view, false);
 	MissionTab->Unknown_7C(view, false);
 	FactionTab->Unknown_7C(view, false);
@@ -112,7 +112,7 @@ void CharacterInfoInterface::Unknown_7C(UIViewClass *view, bool arg)
 void CharacterInfoInterface::Activate()
 {
 	if (!Active) {
-		Unknown5BB320Class::Activate();
+		MeshInterfaceClass::Activate();
 		TheFontManager->Add(InterfaceMesh->InterfaceMesh);
 		Unknown_573E80(PendingTab);
 		Buttons[4]->Enable(true);
@@ -126,14 +126,14 @@ void CharacterInfoInterface::Deactivate()
 		PendingTab = CurrentTab;
 		Unknown_573E80(0);
 		TheFontManager->Remove(InterfaceMesh->InterfaceMesh);
-		Unknown5BB320Class::Deactivate();
+		MeshInterfaceClass::Deactivate();
 	}
 }
 
 // 0x573DA0
 void CharacterInfoInterface::Unknown_60()
 {
-	Unknown5BB320Class::Unknown_60();
+	MeshInterfaceClass::Unknown_60();
 }
 
 // 0x573DC0

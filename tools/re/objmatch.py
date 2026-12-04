@@ -264,7 +264,7 @@ USE_FUNCLET_FOLDED = True
 # (notexact_funclet_targets)
 USE_FUNCLET_NOTEXACT = True
 # CR2: a symbol the funclets reach at several client addresses (a template with several copies in client.exe:
-# ~RefCountPtr<InterfaceClass> at 0x541A10, 0x54B570, 0x56CE00, 0x643BA0) is, for one object, the one address
+# ~RefCountPtr<InterfaceMemberClass> at 0x541A10, 0x54B570, 0x56CE00, 0x643BA0) is, for one object, the one address
 # that object's own matching funclets reach (the funclet round only; like P-CGP-1's obj_called)
 USE_FUNCLET_OWN = True
 # CR5 (run 2026-11-16): a not-exact parent whose whole unwind map matches several client FuncInfos takes the one

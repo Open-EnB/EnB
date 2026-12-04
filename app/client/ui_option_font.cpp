@@ -170,11 +170,11 @@ void OptionFontInterface::Unknown_54()
 			Sliders[k]->Attach(InterfaceMesh, true, k);
 			char track_name[32];						// NAME 3 agree qwen+sonnet: neutral (D10)
 			_snprintf(track_name, sizeof(track_name), "track%02d", k);
-			SliderTracks[k] = Create_Get(InterfaceMesh->Get_Sub_Object_By_Name(track_name)); if (0) { RefCountPtr<RenderObjClass> track = Create_Get(InterfaceMesh->Get_Sub_Object_By_Name(track_name)); track->Set_Hidden(true); }	// NAME 2 builder: track: a stand-in for the compiled-out block (the client's unwind map, FuncInfo of 0x5CC9D0, keeps its object's NULL-action state 4 -> 0; UIOptionSliderClass::Unknown_54 hides a track this way)
+			SliderTracks[k] = Create_Get(InterfaceMesh->Get_Sub_Object_By_Name(track_name)); if (0) { RefCountPtr<RenderObjClass> track = Create_Get(InterfaceMesh->Get_Sub_Object_By_Name(track_name)); track->Set_Hidden(true); }	// NAME 2 builder: track: a stand-in for the compiled-out block (the client's unwind map, FuncInfo of 0x5CC9D0, keeps its object's NULL-action state 4 -> 0; OptionSliderInterface::Unknown_54 hides a track this way)
 			Update_Slider(k, true);
 		}
 		Add_Back_Gadget(1, Vector3(0.0f, 0.0f, 0.0f));
-		InterfaceClass::Unknown_54();
+		InterfaceMemberClass::Unknown_54();
 	}
 }
 
@@ -187,7 +187,7 @@ void OptionFontInterface::Activate()
 // 0x5CCFE0
 void OptionFontInterface::Deactivate()
 {
-	InterfaceClass::Deactivate();
+	InterfaceMemberClass::Deactivate();
 	if (OkPressed) {
 		fontDatabase->Unknown_6C49C0();
 		return;
@@ -195,7 +195,7 @@ void OptionFontInterface::Deactivate()
 	for (unsigned int i = 0; i < FontNames.size(); i++) {
 		fontDatabase->Set_Font(FontNames[i].c_str(), Settings[i].Index, Settings[i].Scale, Settings[i].Spacing, Settings[i].Unknown98, false);
 	}
-	InterfaceClass::Get_Signal_Map().emit(this, OptionFontInterfaceEvent());
+	InterfaceMemberClass::Get_Signal_Map().emit(this, OptionFontInterfaceEvent());
 }
 
 // 0x5CD0C0
@@ -221,13 +221,13 @@ bool OptionFontInterface::Process_Input(int key)
 			if (SameCheck->Checked) {
 				Apply_To_All();
 			}
-			InterfaceClass::Get_Signal_Map().emit(this, OptionFontInterfaceEvent());
+			InterfaceMemberClass::Get_Signal_Map().emit(this, OptionFontInterfaceEvent());
 			return(false); }
 		case 12:
 			Update_Slider(0, false);
 			if (SameCheck->Checked) {
 				Apply_To_All();
-				InterfaceClass::Get_Signal_Map().emit(this, OptionFontInterfaceEvent());
+				InterfaceMemberClass::Get_Signal_Map().emit(this, OptionFontInterfaceEvent());
 			}
 			return(false);
 		case 6: {
@@ -249,7 +249,7 @@ bool OptionFontInterface::Process_Input(int key)
 				fontDatabase->Set_Font(FontNames[Selected].c_str(), index, 16777215.0f, 0xFFFFFF, 0xFFFFFF, false);
 			}
 			Update_Slider(1, false);
-			InterfaceClass::Get_Signal_Map().emit(this, OptionFontInterfaceEvent());
+			InterfaceMemberClass::Get_Signal_Map().emit(this, OptionFontInterfaceEvent());
 			return(false);
 		}
 		case 8: {
@@ -262,7 +262,7 @@ bool OptionFontInterface::Process_Input(int key)
 				fontDatabase->Set_Font(FontNames[Selected].c_str(), 0xFFFFFF, scale, 0xFFFFFF, 0xFFFFFF, false);
 			}
 			Update_Slider(2, false);
-			InterfaceClass::Get_Signal_Map().emit(this, OptionFontInterfaceEvent());
+			InterfaceMemberClass::Get_Signal_Map().emit(this, OptionFontInterfaceEvent());
 			return(false);
 		}
 		case 9: {
@@ -275,7 +275,7 @@ bool OptionFontInterface::Process_Input(int key)
 				fontDatabase->Set_Font(FontNames[Selected].c_str(), 0xFFFFFF, 16777215.0f, spacing - 3, 0xFFFFFF, false);
 			}
 			Update_Slider(3, false);
-			InterfaceClass::Get_Signal_Map().emit(this, OptionFontInterfaceEvent());
+			InterfaceMemberClass::Get_Signal_Map().emit(this, OptionFontInterfaceEvent());
 			return(false);
 		}
 		case 10: {
@@ -288,7 +288,7 @@ bool OptionFontInterface::Process_Input(int key)
 				fontDatabase->Set_Font(FontNames[Selected].c_str(), 0xFFFFFF, 16777215.0f, 0xFFFFFF, value - 12, false);
 			}
 			Update_Slider(4, false);
-			InterfaceClass::Get_Signal_Map().emit(this, OptionFontInterfaceEvent());
+			InterfaceMemberClass::Get_Signal_Map().emit(this, OptionFontInterfaceEvent());
 			return(false);
 		}
 	}

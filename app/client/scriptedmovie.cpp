@@ -135,7 +135,7 @@ static const float Unknown_B07C60 = 1.0f;	// NAME 1: neutral (D10)
 #include "shiputils.h"	// Set_Engine_Glow, Update_Damage_Particles, 0x80E8C0, 0x80EFF0, 0x80FF20
 #include "..\input\input.h"	// Unknown_42ECF0 (0x42ECF0)
 
-// the skybox's interface: backint.cpp's BackInterfaceClass (backint.h, through sclient.h)
+// the skybox's interface: backint.cpp's BackgroundInt (backint.h, through sclient.h)
 
 
 
@@ -1543,7 +1543,7 @@ bool ScriptedMovieViewClass::Create_Skybox(ScriptedMovieLineClass *params)
 
 	G_ASSERT(BackgroundScene);
 	BackgroundScene->Set_Fog_Enable(false);
-	BackInterface = new BackInterfaceClass(this, BackgroundScene);
+	BackInterface = new BackgroundInt(this, BackgroundScene);
 
 
 	G_ASSERT(BackInterface);
@@ -1627,7 +1627,7 @@ bool ScriptedMovieViewClass::Create_Orbital(ScriptedMovieLineClass *params)
 {
 
 	G_ASSERT(OrbitalManager == NULL);
-	OrbitalManager = new ::OrbitalManager((SpaceClientClass *)Get_Client(), (MainViewOrbitalCallbackClass *)new ScriptedMovieOrbitalCallbackClass(this));
+	OrbitalManager = new ::OrbitalManagerClass((SpaceClientClass *)Get_Client(), (MainViewOrbitalCallbackClass *)new ScriptedMovieOrbitalCallbackClass(this));
 
 	G_ASSERT(OrbitalManager != NULL);
 	G_ASSERT(OrbitalScene == NULL);

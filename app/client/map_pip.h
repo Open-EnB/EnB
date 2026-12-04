@@ -23,14 +23,14 @@
 #include "pip_scene.h"
 
 class SpaceClientClass;
-class InterfaceClass;
+class InterfaceMemberClass;
 class SimpleSceneClass;
 class CameraClass;
 class RenderObjClass;
 class UIViewClass;
 class StarmapPIPLineClass;
 
-// The gadget a map PIP makes in slot +0x18: gd_pip_scene.h's GadgetPipSceneClass (0x66ACE0)
+// The gadget a map PIP makes in slot +0x18: gd_pip_scene.h's PIPSceneGadget (0x66ACE0)
 #include "gd_pip_scene.h"
 
 
@@ -46,7 +46,7 @@ class MapPIPClass : public PIPSceneClass  // NAME 5: thunk order A, binary.md 5.
 public:
 	MapPIPClass(SpaceClientClass *client, bool arg);				// 0x6927C0 (arg: the two 0x118-byte objects at +0x48 / +0x4C)  // NAME 1 [client, arg]: neutral
 	virtual ~MapPIPClass();								// +0x00 0x692A60 (deleting 0x692A30)
-	virtual bool Unknown_04(const RefCountPtr<InterfaceClass> &iface, const RefCountPtr<RenderObjClass> &vp, int arg);	// +0x04 0x692B30 (FAIL_IF 'Interface', '!iface_ptr', '!vp', '!view', '!ViewportGadget'; arg: the gadget's id in the interface)  // NAME 2 [iface, vp]: the FAIL_IFs' iface_ptr is its Peek  // NAME 1 [arg]: neutral
+	virtual bool Unknown_04(const RefCountPtr<InterfaceMemberClass> &iface, const RefCountPtr<RenderObjClass> &vp, int arg);	// +0x04 0x692B30 (FAIL_IF 'Interface', '!iface_ptr', '!vp', '!view', '!ViewportGadget'; arg: the gadget's id in the interface)  // NAME 2 builder [iface 2, vp 2, arg 1]: the FAIL_IFs' iface_ptr is its Peek
 	virtual bool Unknown_08();							// +0x08 0x692D40 (FAIL_IF 'ViewportGadget')
 	virtual bool Unknown_0C(bool on);					// +0x0C 0x692E00 (FAIL_IF '!Interface')  // NAME 3 agree qwen+sonnet [on]: neutral
 	virtual bool Update_Viewport(const RefCountPtr<RenderObjClass> &vp);	// +0x10 0x692EF0 (0x53F770 passes the vp)	// NAME 5 thunk confirmed [vp 2]; was Unknown_10
@@ -60,8 +60,8 @@ public:
 	bool Is_Active();								// 0x693040 (+0x40; 0x7C8C20, 0x7C8DB0, 0x7C8E50, 0x7C91A0)  // NAME 5 thunk probable; was Unknown_693040: chance 0.0027 (SL, run 2026-12-04)
 
 	SpaceClientClass *Client;									// +0x34 (0x6927C0's client)  // NAME 3 agree qwen+sonnet: neutral (D10): what it holds
-	GadgetPipSceneClass *ViewportGadget;				// +0x38  // NAME 2 builder: the FAIL_IF's
-	RefCountPtr<InterfaceClass> Interface;				// +0x3C  // NAME 3 agree qwen+sonnet: the FAIL_IF's
+	PIPSceneGadget *ViewportGadget;				// +0x38  // NAME 2 builder: the FAIL_IF's
+	RefCountPtr<InterfaceMemberClass> Interface;				// +0x3C  // NAME 3 agree qwen+sonnet: the FAIL_IF's
 	bool Unknown40;										// +0x40
 	int SortLevel;										// +0x44	// NAME 3 agree qwen+sonnet; was Unknown44
 	RefCountPtr<StarmapPIPLineClass> Unknown48;		// +0x48 (arg's: 0x7C3AC0)

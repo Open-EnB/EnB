@@ -26,22 +26,22 @@ static const char *Unknown_B834D4[8] = { NULL, "Camera_opt01a", "Control_opt01a"
 
 
 // 0x5CE240
-UIOptionMainClass::UIOptionMainClass(SpaceClientClass *client) :
+OptionMainInterface::OptionMainInterface(SpaceClientClass *client) :  // NAME 2 builder [client 2]
 	ChatPanelUIBase(client)
 {
 	memset(Buttons, 0, sizeof(Buttons));
 }
 
 // 0x5CE2C0
-UIOptionMainClass::~UIOptionMainClass()
+OptionMainInterface::~OptionMainInterface()
 {
 	if (Active) {
-		InterfaceClass::Deactivate();
+		InterfaceMemberClass::Deactivate();
 	}
 }
 
 // 0x5CE350
-void UIOptionMainClass::Unknown_54()
+void OptionMainInterface::Unknown_54()
 {
 	if (Load_Interface_Mesh("opt01a", "fa_opt01a.ini")) {
 		for (int i = 0; i < 8; i++) {
@@ -54,7 +54,7 @@ void UIOptionMainClass::Unknown_54()
 }
 
 // 0x5CE460
-void UIOptionMainClass::Activate()
+void OptionMainInterface::Activate()
 {
 	if (!Active) {
 		ChatPanelUIBase::Activate();
@@ -62,15 +62,15 @@ void UIOptionMainClass::Activate()
 }
 
 // 0x5CE480
-void UIOptionMainClass::Deactivate()
+void OptionMainInterface::Deactivate()
 {
 	if (Active) {
-		InterfaceClass::Deactivate();
+		InterfaceMemberClass::Deactivate();
 	}
 }
 
 // 0x5CE4A0
-bool UIOptionMainClass::Process_Input(int button_id)
+bool OptionMainInterface::Process_Input(int button_id)
 {
 	SpaceClientClass *space_client = Client->As_Space_Client();	// NAME 3 agree qwen+sonnet; was sclient: neutral (D10)
 	ChatPanelInterface *chat_panel = space_client->ChatPanel.Peek();	// NAME 3 agree qwen+sonnet; was chat: neutral (D10)
@@ -121,7 +121,7 @@ bool UIOptionMainClass::Process_Input(int button_id)
 }
 
 // 0x5CE670
-void UIOptionMainClass::Unknown_5CE670(bool on)
+void OptionMainInterface::Unknown_5CE670(bool on)  // NAME 1 neutral
 {
 	for (int i = 0; i < 8; i++) {
 		if (Buttons[i]) {

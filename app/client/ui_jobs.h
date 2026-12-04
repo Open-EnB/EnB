@@ -46,34 +46,34 @@ struct UIJobsRowStruct	// NAME 1: neutral (D10)
 
 // ui_jobs.cpp's job board window (0x1F8 bytes, tables 0xAF27E4 / 0xAF27D8 / 0xAF27CC; made by 0x69F8F0, sbaseview.cpp,
 // case 8: the starbase view's +0x194)
-class UIJobsClass : public Unknown5BB320Class	// NAME 3 agree qwen+sonnet: (2 d24) / class-from-file (D24) for app\client\ui_jobs.cpp
+class JobsInterface : public MeshInterfaceClass  // NAME 5 thunk confirmed; was UIJobsClass: 9 of 22 slots land, chance 2.6e-18 (FS 2026-12-04)
 {
 public:
-	UIJobsClass(SpaceClientClass *client);						// 0x5A1170 (the starbase view's 0x69F8F0, case 8)  // NAME 3 agree qwen+sonnet [client 3 agree]: what 0x69F8F0 passes
-	virtual ~UIJobsClass();								// 0x5A1540 (G_ASSERT 'State == UI_CLOSED', l.98; deleting 0x5A1510)
-	virtual void Unknown_54();							// 0x5A1760
+	JobsInterface(SpaceClientClass *client);						// 0x5A1170 (the starbase view's 0x69F8F0, case 8)  // NAME 3 agree qwen+sonnet [client 3 agree]: what 0x69F8F0 passes
+	virtual ~JobsInterface();								// 0x5A1540 (G_ASSERT 'State == UI_CLOSED', l.98; deleting 0x5A1510)  // NAME 5 thunk confirmed
+	virtual void Unknown_54();							// 0x5A1760  // NAME 1 neutral
 	virtual void Activate();							// 0x5A2050  // NAME 2 d24: override of the NAME 5 virtual
 	virtual void Deactivate();							// 0x5A2480	// NAME 5 thunk confirmed; was Unknown_5C: override of the slot the rows name (0x40182F, 0x403D5A, 0x40508D)
-	virtual void Unknown_60();							// 0x5A2560
-	virtual bool Process_Input(int key);					// 0x5A25B0  // NAME 2 d24 [key 3 agree]: InterfaceClass's / override of the NAME 5 virtual
-	virtual void Unknown_7C(UIViewClass *view, bool arg);	// 0x5A2010  // NAME 1 [view, arg]: InterfaceClass's
+	virtual void Unknown_60();							// 0x5A2560  // NAME 1 neutral
+	virtual bool Process_Input(int key);					// 0x5A25B0  // NAME 2 d24 [key 3 agree]: InterfaceMemberClass's / override of the NAME 5 virtual
+	virtual void Unknown_7C(UIViewClass *view, bool arg);	// 0x5A2010  // NAME 1 neutral [view 1, arg 1]: InterfaceMemberClass's
 	void Select_Row(int row);						// 0x5A2730: row picked (FAIL_IFs l.358 / l.359), its description asked for  // NAME 3 agree qwen+sonnet [row 3 agree]; was Unknown_5A2730: neutral
 	void Set_Description_Text(int index, bool show, const char *text);	// 0x5A2900 (FAIL_IF '!font', l.380; no caller)  // NAME 3 agree qwen+sonnet [index 1 neutral, show 1 neutral, text 1 neutral]; was Unknown_5A2900: as ui_manu.cpp's 0x5B1AF0
 	void Set_Sort_Column(int column);					// 0x5A2A30: the sort column picked (again: the order turned round)  // NAME 3 agree qwen+sonnet [column 3 agree]; was Unknown_5A2A30: neutral
 	int Compare_Jobs(UIJobsInfoStruct *a, UIJobsInfoStruct *b, int column);	// 0x5A2AA0: a against b on column  // NAME 3 agree qwen+sonnet [a 1 neutral, b 1 neutral, column 3 agree]; was Unknown_5A2AA0: neutral
-	void Unknown_5A2C50();								// 0x5A2C50: the jobs of the category, sorted, into JobInfo
+	void Unknown_5A2C50();								// 0x5A2C50: the jobs of the category, sorted, into JobInfo  // NAME 1 neutral
 	void Highlight_Row(int row);						// 0x5A2FB0: the row's texts highlighted when it is the pick  // NAME 3 agree qwen+sonnet [row 3 agree]; was Unknown_5A2FB0: neutral
 	void Refresh_Rows();								// 0x5A3090: the rows refilled	// NAME 3 agree qwen+sonnet; was Unknown_5A3090
-	void Unknown_5A3240();								// 0x5A3240: the buttons by the pick
-	void Unknown_5A32B0();								// 0x5A32B0: the slider to the top, the texts and the rows emptied
+	void Unknown_5A3240();								// 0x5A3240: the buttons by the pick  // NAME 1 neutral
+	void Unknown_5A32B0();								// 0x5A32B0: the slider to the top, the texts and the rows emptied  // NAME 1 neutral
 	void Set_Slider_Range(int count);						// 0x5A3390: the slider over count rows  // NAME 3 agree qwen+sonnet [count 3 agree]; was Unknown_5A3390: neutral
 	void Update_Scroll_Position();								// 0x5A3400: the first row from the slider (the rows refilled when it moved)	// NAME 3 agree qwen+sonnet; was Unknown_5A3400
 	void Unknown_5A3440(int category);					// 0x5A3440: a category picked ('COMBAT JOBS' / 'TRADE JOBS' / 'EXPLORE JOBS')  // NAME 3 agree qwen+sonnet [category]: neutral
 	void Accept_Job();								// 0x5A36F0: the pick accepted (StarbaseReqPacketClass 8)	// NAME 3 agree qwen+sonnet; was Unknown_5A36F0
 	void Clear_Job_Info();								// 0x5A37D0: JobInfo emptied	// NAME 3 agree qwen+sonnet; was Unknown_5A37D0
-	void Unknown_5A3890();								// 0x5A3890: the job list emptied
+	void Unknown_5A3890();								// 0x5A3890: the job list emptied  // NAME 1 neutral
 	void Unknown_5A3930(const char *title, const char *detail, const char *item);	// 0x5A3930: the description's texts  // NAME 1 [title, detail, item]: neutral
-	void Unknown_5A3AF0();								// 0x5A3AF0: the list rebuilt for the category
+	void Unknown_5A3AF0();								// 0x5A3AF0: the list rebuilt for the category  // NAME 1 neutral
 	void Unknown_5A3BC0(JobListPacketClass *packet);	// 0x5A3BC0 (JOB_LIST 147)  // NAME 3 agree qwen+sonnet [packet]: the handler's packet
 	void On_Job_Description(JobDescriptionPacketClass *packet);	// 0x5A3F10 (JOB_DESCRIPTION 148)  // NAME 3 agree qwen+sonnet [packet 3 agree]; was Unknown_5A3F10: the handler's packet
 	void On_Job_Accept_Reply(JobAcceptReplyPacketClass *packet);	// 0x5A3FB0 (JOB_ACCEPT_REPLY 150; FAIL_IF '!jobtitle', l.826)  // NAME 3 agree qwen+sonnet [packet 3 agree]; was Unknown_5A3FB0: the handler's packet

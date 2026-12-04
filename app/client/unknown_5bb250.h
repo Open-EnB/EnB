@@ -13,21 +13,21 @@ class SpaceClientClass;
 class GadgetClass;
 
 // The base of every window drawn as an animated mesh (0xAC bytes; the cockpit, the group window, the PDA pages, the
-// starbase windows: 30 constructors call 0x5BB250 / 0x5BB320): intrface.cpp's InterfaceClass, a UIMeshClass it owns and
-// the layer its gadgets are made over. Tables 0xAF3390 (36 slots: InterfaceClass's 34 and +0x88 / +0x8C), 0xAF3384
+// starbase windows: 30 constructors call 0x5BB250 / 0x5BB320): intrface.cpp's InterfaceMemberClass, a UIMeshClass it owns and
+// the layer its gadgets are made over. Tables 0xAF3390 (36 slots: InterfaceMemberClass's 34 and +0x88 / +0x8C), 0xAF3384
 // (GClass's second base at +0x04, the adjustor 0x5BB6B0) and 0xAF3378 (the RefCountClass at +0x38, the adjustor 0x5BB6C0).
-// The slots it does not override are InterfaceClass's (intrface.h). The layout and every slot are settled from the
+// The slots it does not override are InterfaceMemberClass's (intrface.h). The layout and every slot are settled from the
 // twelve functions and the 30 derived tables; a derived window only includes this header.
-class Unknown5BB320Class : public InterfaceClass	// NAME 1: neutral (D10)
+class MeshInterfaceClass : public InterfaceMemberClass  // NAME 5 thunk confirmed; was Unknown5BB320Class: 6 of 8 slots land, chance 4.4e-09 (FS 2026-12-04)
 {
 public:
-	Unknown5BB320Class(UIMeshClass *mesh, SpaceClientClass *client);	// 0x5BB320 (the mesh at +0x84, the client to 0x540D30)  // NAME 1 [mesh, client]: what 0x593BD0 passes
-	Unknown5BB320Class(UIMeshClass *mesh, UIViewClass *view, const LayerClass &layer);	// 0x5BB250 (the view and the layer's scene to 0x540A90, the layer copied)  // NAME 1 [mesh, view, layer]: what 0x57D830 passes
-	virtual ~Unknown5BB320Class();						// +0x00 0x5BB3B0 (deletes the mesh; the deleting destructor 0x5BB2F0)
-	virtual void Activate();							// +0x58 0x5BB550 (activates: the mesh's model into the layer's scene, then InterfaceClass's, under a sort scope)  // NAME 2 d24: override of the NAME 5 virtual
-	virtual void Deactivate();							// +0x5C 0x5BB5E0 (deactivates: the model out of its scene, then InterfaceClass's; the group window's destructor calls it first)	// NAME 5 thunk confirmed; was Unknown_5C: override of the slot the rows name (0x40182F, 0x403D5A, 0x40508D)
-	virtual void Unknown_60();							// +0x60 0x5BB660 (every frame: the mesh's processes, 0x5B9410; InterfaceClass's is not called)
-	virtual void Unknown_7C(UIViewClass *view, bool arg);	// +0x7C 0x5BB470 (the layer onto the view's scene and camera, or off them, then InterfaceClass's)  // NAME 1 [view, arg]: InterfaceClass's
+	MeshInterfaceClass(UIMeshClass *mesh, SpaceClientClass *client);	// 0x5BB320 (the mesh at +0x84, the client to 0x540D30)  // NAME 5 thunk confirmed [mesh 2, client 2]
+	MeshInterfaceClass(UIMeshClass *mesh, UIViewClass *view, const LayerClass &layer);	// 0x5BB250 (the view and the layer's scene to 0x540A90, the layer copied)  // NAME 5 thunk confirmed [mesh 2, view 2, layer 2]
+	virtual ~MeshInterfaceClass();						// +0x00 0x5BB3B0 (deletes the mesh; the deleting destructor 0x5BB2F0)  // NAME 5 thunk confirmed
+	virtual void Activate();							// +0x58 0x5BB550 (activates: the mesh's model into the layer's scene, then InterfaceMemberClass's, under a sort scope)  // NAME 2 d24: override of the NAME 5 virtual
+	virtual void Deactivate();							// +0x5C 0x5BB5E0 (deactivates: the model out of its scene, then InterfaceMemberClass's; the group window's destructor calls it first)	// NAME 5 thunk confirmed; was Unknown_5C: override of the slot the rows name (0x40182F, 0x403D5A, 0x40508D)
+	virtual void Unknown_60();							// +0x60 0x5BB660 (every frame: the mesh's processes, 0x5B9410; InterfaceMemberClass's is not called)  // NAME 1 neutral
+	virtual void Unknown_7C(UIViewClass *view, bool arg);	// +0x7C 0x5BB470 (the layer onto the view's scene and camera, or off them, then InterfaceMemberClass's)  // NAME 1 neutral [view 1, arg 1]: InterfaceMemberClass's
 	virtual void Unknown_88() {}						// +0x88 0x543750 (inline: emitted in ui_analyze.cpp, the first object that makes one; only the starbase window overrides it, 0x638CB0)
 	virtual void Unknown_8C() {}						// +0x8C 0x543770 (inline, as +0x88; the starbase window's 0x638DA0)
 	void Unknown_5BB4F0(GadgetClass *gadget);			// 0x5BB4F0 (onto the mesh's gadgets, 0x5B99C0)  // NAME 3 agree qwen+sonnet [gadget]: what 0x594040 passes

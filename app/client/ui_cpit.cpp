@@ -21,7 +21,7 @@
 #include "control_keys_manager.h"
 #include "fontmanager.h"	// FontSys, FontManagerClass (0xBE67C4) and fontdatabase.h's FontStringFilesClass (0xBE67BC)
 #include "ui_power.h"		// UIPowerClass (+0xD0)
-#include "ui_cpit_inv.h"	// UICpitInvClass (+0xC8 / +0xCC)
+#include "ui_cpit_inv.h"	// CockpitInventoryInterface (+0xC8 / +0xCC)
 #include "..\shared\auxdata\delta_numbering.h"
 #include "..\shared\auth_product.h"
 
@@ -202,14 +202,14 @@ void Get_Lock_States(SpaceClientClass *sclient, bool *lock_speed, bool *lock_ori
 
 
 // gadget.cpp's and view.cpp's gadgets the set-up makes, as far as it makes them
-#include "viewbttn.h"	// ViewButtonClass, 0x6B56A0: viewbttn.cpp's gadget (+0xAC)
+#include "viewbttn.h"	// ViewButton, 0x6B56A0: viewbttn.cpp's gadget (+0xAC)
 #include "ctrngadg.h"	// CockpitCameraGadgetClass (0x50A850, 0x50 bytes)
 
 
 
 // 0x57D830
 CockpitInterface::CockpitInterface(MainViewClass *view, const LayerClass &layer) :
-	Unknown5BB320Class(new UIMeshClass("TSI01A", true), view, layer),
+	MeshInterfaceClass(new UIMeshClass("TSI01A", true), view, layer),
 	ViewButton(NULL),
 	WarpButton(NULL),
 	ThrottleButton(NULL),
@@ -288,7 +288,7 @@ void CockpitInterface::Unknown_54()
 
 	G_ASSERT(View->As_Main_View());
 	SpeedDisplay = TheFontManager->Get_Style("SpeedDisplay", InterfaceMesh->Peek_Object());
-	ViewButton = new ViewButtonClass(0, 0, 640, 480, (MainViewClass *)View->As_Main_View());
+	ViewButton = new class ViewButton(0, 0, 640, 480, (MainViewClass *)View->As_Main_View());
 	Unknown64.Unknown_6870E0(ViewButton, 0x48, View, 1, 1);
 	ViewButton->Set_Last_Sort_Group(true);
 	ViewButton->Set_Sort_Order(1000);
@@ -298,10 +298,10 @@ void CockpitInterface::Unknown_54()
 	gadget->Unknown_65FFC0(-1, ViewButton);
 	Unknown64.Unknown_6870E0(gadget, 0x4D, View, 1, 0);
 	SpaceClientClass *sclient = Client->As_Space_Client();	// NAME 2 builder: the space client (As_Space_Client)
-	HulkUI = new UICpitInvClass(this, sclient, 2);
+	HulkUI = new CockpitInventoryInterface(this, sclient, 2);
 	HulkUI->Unknown_54();
 	HulkUI->Unknown_7C(View, 0);
-	HarvestUI = new UICpitInvClass(this, sclient, 4);
+	HarvestUI = new CockpitInventoryInterface(this, sclient, 4);
 	HarvestUI->Unknown_54();
 	HarvestUI->Unknown_7C(View, 0);
 	Scan = new ScannerInterface(View->As_Main_View(), &Layer);
@@ -312,7 +312,7 @@ void CockpitInterface::Unknown_54()
 	UnknownDC->Set_Parent(this);
 	UnknownDC->Unknown_54();
 	View->Unknown_6B4940(UnknownDC);
-	IncapacitanceDialog = Create_NEW(new AvatarDialogClass(sclient));
+	IncapacitanceDialog = Create_NEW(new AvatarDialogInterface(sclient));
 	IncapacitanceDialog->Unknown_54();
 	IncapacitanceDialog->Unknown_7C(View, 0);
 
@@ -429,7 +429,7 @@ CockpitInterface::~CockpitInterface()
 // 0x57F010
 void CockpitInterface::Unknown_7C(UIViewClass *view, bool arg)
 {
-	Unknown5BB320Class::Unknown_7C(view, arg);
+	MeshInterfaceClass::Unknown_7C(view, arg);
 	HulkUI->Unknown_7C(view, 0);
 	HarvestUI->Unknown_7C(view, 0);
 	UnknownDC->Unknown_7C(view, arg);
@@ -447,7 +447,7 @@ void CockpitInterface::Activate()
 		UnknownDC->Activate();
 		Scan->Activate();
 		Unknown_584110();
-		Unknown5BB320Class::Activate();
+		MeshInterfaceClass::Activate();
 		LocalInterfaceSort view_sort(View, 0);
 		Unknown0B0->Add(Layer.Peek_Scene());
 	}
@@ -464,7 +464,7 @@ void CockpitInterface::Deactivate()
 		HarvestUI->Deactivate();
 		UnknownDC->Deactivate();
 		Scan->Deactivate();
-		Unknown5BB320Class::Deactivate();
+		MeshInterfaceClass::Deactivate();
 		IsActive = 0;
 	}
 }
@@ -1121,7 +1121,7 @@ void CockpitInterface::Unknown_60()
 		}
 	}
 	Unknown_584110();
-	Unknown5BB320Class::Unknown_60();
+	MeshInterfaceClass::Unknown_60();
 }
 
 
@@ -1156,7 +1156,7 @@ void CockpitInterface::Unknown_60()
 
 
 // 0x581CE0: a window of the cockpit's closed
-void CockpitInterface::Unknown_581CE0(InterfaceClass *ui)
+void CockpitInterface::Unknown_581CE0(InterfaceMemberClass *ui)  // NAME 1 neutral
 {
 	if (ui == HulkUI) {
 		Unknown_582070();
@@ -1429,7 +1429,7 @@ void CockpitInterface::Update_Avatar_State(ClientObjectClass *avatar)
 	Vector3 velocity = avatar->Unknown_2C(); char text[8];
 	float speed = velocity.Length() * 1000.0f;
 	if (Vector3::Dot_Product(velocity, avatar->Unknown_28(true).Get_X_Vector()) < 0.0f) speed = -speed;
-	if (Unknown144 == 1 || Unknown144 == 3 || ((ViewButtonClass *)ViewButton)->IsMovingForward) {
+	if (Unknown144 == 1 || Unknown144 == 3 || ((class ViewButton *)ViewButton)->IsMovingForward) {
 		Unknown16C->Set_Hidden(false);
 	} else {
 		Unknown16C->Set_Hidden(true);
@@ -2112,7 +2112,7 @@ void UICpitHarvestWatchClass::Unknown_Watch_0C()
 **	This file is a reconstruction from the retail client.exe (SHA-256 249f8524...51c4).
 **	Original location: e:\build\beta\G\app\Client\ui_cpit.cpp (its __FILE__)
 **
-**	The cockpit interface (ui_cpit.h's CockpitInterface, the main view's +0x1D0; 0x178 bytes over Unknown5BB320Class,
+**	The cockpit interface (ui_cpit.h's CockpitInterface, the main view's +0x1D0; 0x178 bytes over MeshInterfaceClass,
 **	the TSI01A mesh and fc_cpit.ini's texts): the warp, throttle, reverse and turn buttons, the hulk and harvest
 **	windows (+0xC8 / +0xCC), the scanner (+0xD4), ui_scut.cpp's window (+0xDC), the incapacitance question
 **	(+0xE0), two watchers of the looted hulk and the harvested object (+0xF4 / +0x110), the damage texts

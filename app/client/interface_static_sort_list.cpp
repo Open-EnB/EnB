@@ -280,7 +280,7 @@ void InterfaceStaticSortListClass::Render(const RefCountPtr<SceneClass> &scene, 
 
 
 // 0x6DB380
-void InterfaceStaticSortListClass::Add_Interface(InterfaceClass *ui)
+void InterfaceStaticSortListClass::Add_Interface(InterfaceMemberClass *ui)  // NAME 2 builder [ui 2]
 {
 	FAIL_IF(!ui) return;
 	InterfaceVector.size();  // dead read: spends the inline budget, so erase(it) stays out of line as in the client
@@ -315,7 +315,7 @@ void InterfaceStaticSortListClass::Add_Interface(InterfaceClass *ui)
 
 
 // 0x6DB6D0
-void InterfaceStaticSortListClass::Remove_Interface(InterfaceClass *ui)
+void InterfaceStaticSortListClass::Remove_Interface(InterfaceMemberClass *ui)  // NAME 2 builder [ui 2]
 {
 	FAIL_IF(!ui) return;
 
@@ -374,7 +374,7 @@ void InterfaceStaticSortListClass::Remove_Interface(InterfaceClass *ui)
 
 
 // 0x6DB950
-void InterfaceStaticSortListClass::Interface_To_Front(InterfaceClass *ui)
+void InterfaceStaticSortListClass::Interface_To_Front(InterfaceMemberClass *ui)  // NAME 2 builder [ui 2]
 {
 	FAIL_IF(!ui) return;
 	int i;
@@ -429,9 +429,9 @@ void InterfaceStaticSortListClass::Interface_To_Front(InterfaceClass *ui)
 
 
 // 0x6DBC00
-InterfaceClass *InterfaceStaticSortListClass::Set_Current_Interface(InterfaceClass *ui)
+InterfaceMemberClass *InterfaceStaticSortListClass::Set_Current_Interface(InterfaceMemberClass *ui)  // NAME 2 builder [ui 2]
 {
-	InterfaceClass *old = CurrentInterface ? CurrentInterface->Interface : NULL;
+	InterfaceMemberClass *old = CurrentInterface ? CurrentInterface->Interface : NULL;  // NAME 2 builder
 	if (old == ui) return old; {
 		CurrentInterface = NULL;
 		if (ui != NULL) {
@@ -445,16 +445,16 @@ InterfaceClass *InterfaceStaticSortListClass::Set_Current_Interface(InterfaceCla
 	return old;
 }
 
-InterfaceClass *InterfaceStaticSortListClass::Set_Current_Front()
+InterfaceMemberClass *InterfaceStaticSortListClass::Set_Current_Front()
 {
-	InterfaceClass *old = CurrentInterface ? CurrentInterface->Interface : NULL;
+	InterfaceMemberClass *old = CurrentInterface ? CurrentInterface->Interface : NULL;  // NAME 2 builder
 	CurrentInterface = FrontInterface;
 	return old;
 }
 
-InterfaceClass *InterfaceStaticSortListClass::Set_Current_Back()
+InterfaceMemberClass *InterfaceStaticSortListClass::Set_Current_Back()
 {
-	InterfaceClass *old = CurrentInterface ? CurrentInterface->Interface : NULL;
+	InterfaceMemberClass *old = CurrentInterface ? CurrentInterface->Interface : NULL;  // NAME 2 builder
 	CurrentInterface = BackInterface;
 	return old;
 }
@@ -618,7 +618,7 @@ bool InterfaceStaticSortListClass::Remove_PIP_Scene(const RefCountPtr<SimpleScen
 
 
 // 0x6DC5F0
-InterfaceClass *InterfaceStaticSortListClass::Find_Interface(RenderObjClass *robj)
+InterfaceMemberClass *InterfaceStaticSortListClass::Find_Interface(RenderObjClass *robj)  // NAME 2 builder [robj 2]
 {
 	if (Unknown_BE67E0) {
 		LastInterface = FrontInterface;

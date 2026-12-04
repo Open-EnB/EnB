@@ -70,7 +70,7 @@ public:
 };
 
 // ui_scut.cpp's interface (0xB8 bytes, constructor 0x610570, tables 0xAF73D8 / 0xAF73CC / 0xAF73C0)
-class ShortcutInterface : public Unknown5BB320Class  // NAME 5: thunk order A, binary.md 5.11
+class ShortcutInterface : public MeshInterfaceClass  // NAME 5: thunk order A, binary.md 5.11
 {
 public:
 	ControlKeyListClass *Get_Key_List() { return(&KeyList); }	// (inline: the bars' 0x611300 / 0x611710 pass the key list through it, the owner in ecx / edx and its + 0x4C in the same register)  // NAME 2 builder: what it returns, after the member

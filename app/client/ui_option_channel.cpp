@@ -70,7 +70,7 @@ static const char *Unknown_B82CAC[21] = {	// NAME 1: neutral (D10)
 
 
 // 0x5C8DB0
-UIOptionChannelClass::UIOptionChannelClass(SpaceClientClass *client, bool mode) :
+OptionChannelInterface::OptionChannelInterface(SpaceClientClass *client, bool mode) :
 	ChatPanelUIBase(client),
 	Mode(mode)
 {
@@ -79,15 +79,15 @@ UIOptionChannelClass::UIOptionChannelClass(SpaceClientClass *client, bool mode) 
 }
 
 // 0x5C8E60
-UIOptionChannelClass::~UIOptionChannelClass()
+OptionChannelInterface::~OptionChannelInterface()
 {
 	if (Active) {
-		InterfaceClass::Deactivate();
+		InterfaceMemberClass::Deactivate();
 	}
 }
 
 // 0x5C8EF0
-void UIOptionChannelClass::Unknown_54()
+void OptionChannelInterface::Unknown_54()
 {
 	if (Load_Interface_Mesh("opt06a", "fa_opt06a.ini")) {
 		int i;
@@ -110,7 +110,7 @@ void UIOptionChannelClass::Unknown_54()
 }
 
 // 0x5C9070
-void UIOptionChannelClass::Activate()
+void OptionChannelInterface::Activate()
 {
 	if (!Active) {
 		InterfaceSortScopeClass sort(this);	// NAME 3 agree qwen+sonnet: neutral (D10)
@@ -120,15 +120,15 @@ void UIOptionChannelClass::Activate()
 }
 
 // 0x5C9150
-void UIOptionChannelClass::Deactivate()
+void OptionChannelInterface::Deactivate()
 {
 	if (Active) {
-		InterfaceClass::Deactivate();
+		InterfaceMemberClass::Deactivate();
 	}
 }
 
 // 0x5C9170
-bool UIOptionChannelClass::Process_Input(int key)
+bool OptionChannelInterface::Process_Input(int key)
 {
 	SpaceClientClass *sclient = Client->As_Space_Client();	// NAME 3 agree qwen+sonnet: neutral (D10)
 	ChatPanelInterface *chat = sclient->ChatPanel.Peek();	// NAME 3 agree qwen+sonnet: neutral (D10)
@@ -166,7 +166,7 @@ bool UIOptionChannelClass::Process_Input(int key)
 }
 
 // 0x5C92D0
-void UIOptionChannelClass::Unknown_5C92D0(bool on)
+void OptionChannelInterface::Unknown_5C92D0(bool on)  // NAME 1 neutral
 {
 	int i;
 	for (i = 0; i < 3; i++) {
@@ -182,7 +182,7 @@ void UIOptionChannelClass::Unknown_5C92D0(bool on)
 }
 
 // 0x5C9340
-void UIOptionChannelClass::Unknown_5C9340()
+void OptionChannelInterface::Unknown_5C9340()
 {
 	OptionManagerClass *options = OptionManagerClass::Instance;	// NAME 3 agree qwen+sonnet: neutral (D10)
 	for (int i = 0; i < 21; i++) {
@@ -196,7 +196,7 @@ void UIOptionChannelClass::Unknown_5C9340()
 }
 
 // 0x5C93B0
-void UIOptionChannelClass::Unknown_5C93B0()
+void OptionChannelInterface::Unknown_5C93B0()
 {
 	OptionManagerClass *options = OptionManagerClass::Instance;	// NAME 3 agree qwen+sonnet: neutral (D10)
 	for (int i = 0; i < 21; i++) {
@@ -224,7 +224,7 @@ void UIOptionChannelClass::Unknown_5C93B0()
 }
 
 // 0x5C9580
-void UIOptionChannelClass::Join_Channel(std::string channel)
+void OptionChannelInterface::Join_Channel(std::string channel)
 {
 	int id = Client->PlayerID;	// NAME 1: neutral (D10)
 	ClientChatRequestPacketClass packet(6, id);
@@ -234,7 +234,7 @@ void UIOptionChannelClass::Join_Channel(std::string channel)
 }
 
 // 0x5C9740
-void UIOptionChannelClass::Leave_Channel(std::string channel)
+void OptionChannelInterface::Leave_Channel(std::string channel)
 {
 	int id = Client->PlayerID;	// NAME 1: neutral (D10)
 	ClientChatRequestPacketClass packet(7, id);

@@ -6,11 +6,11 @@
 #include "..\shared\g_assert.h"
 
 // 0x51A820
-RefCountPtr<DynamicWindowMoveTargetClass> DynamicWindowMoveTargetClass::Create(DynamicWindowInterfaceClass *window)
+RefCountPtr<DynamicWindowMoveTargetClass> DynamicWindowMoveTargetClass::Create(DynamicWindowInterface *window)  // NAME 2 builder [window 2]
 {
 	return(Create_NEW(new DynamicWindowMoveTargetClass(window)));
 }
-DynamicWindowMoveTargetClass::DynamicWindowMoveTargetClass(DynamicWindowInterfaceClass *window) : Window(window) {}
+DynamicWindowMoveTargetClass::DynamicWindowMoveTargetClass(DynamicWindowInterface *window) : Window(window) {}  // NAME 2 builder
 // 0x51A940
 void DynamicWindowMoveTargetClass::Set_Position(const Vector3 &position)
 {
@@ -27,7 +27,7 @@ Vector3 DynamicWindowMoveTargetClass::Get_Position()
 }
 
 // 0x51A9C0
-GadgetClass *Unknown_51A9C0(DynamicWindowInterfaceClass *window)
+GadgetClass *Unknown_51A9C0(DynamicWindowInterface *window)  // NAME 1 neutral
 {
 	RefCountPtr<RenderObjClass> robj = window->Get_Render_Object();
 	RefCountPtr<Unknown_AFB794Class> move = DynamicWindowMoveTargetClass::Create(window);

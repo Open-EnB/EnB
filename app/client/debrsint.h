@@ -50,20 +50,20 @@ class TextureClass;
 // debrsint.cpp's interface (0xA4 bytes, tables 0xAEEB6C / 0xAEEB60 / 0xAEEB54): the main view's +0x138, over its
 // +0x10C scene. It reads settings.ini's Debris00, Debris01... sections into one debris field each, shows the one
 // the mode picks, and the main view forwards the debug keys and the field's settings to it (0x513CD0-0x513F30).
-class DebrisInterfaceClass : public InterfaceClass	// NAME 3 agree qwen+sonnet: (2 d24) / class-from-file (D24) for debrsint.cpp, as backint.cpp's BackInterfaceClass
+class DebrisInt : public InterfaceMemberClass  // NAME 5 thunk confirmed; was DebrisInterfaceClass: 17 of 25 slots land, chance 1.5e-40 (FS 2026-12-04)
 {
 public:
-	DebrisInterfaceClass(UIViewClass *view, SimpleSceneClass *scene, INIClass &ini);	// 0x53D250  // NAME 3 agree qwen+sonnet [view 1 neutral, scene 1 neutral, ini 3 agree]: what 0x50C690 passes
-	virtual ~DebrisInterfaceClass();					// 0x53D840 (deleting 0x53D7D0)
+	DebrisInt(UIViewClass *view, SimpleSceneClass *scene, INIClass &ini);	// 0x53D250  // NAME 3 agree qwen+sonnet [view 1 neutral, scene 1 neutral, ini 3 agree]: what 0x50C690 passes
+	virtual ~DebrisInt();					// 0x53D840 (deleting 0x53D7D0)  // NAME 5 thunk confirmed
 	virtual void Activate();							// +0x58 0x53D960: the shown field into the scene, then the base's  // NAME 2 d24: override of the NAME 5 virtual
 	virtual void Deactivate();							// +0x5C 0x53D9A0: the base's, then the shown field out	// NAME 5 thunk confirmed; was Unknown_5C: override of the slot the rows name (0x40182F, 0x403D5A, 0x40508D)
-	virtual void Unknown_60();							// +0x60 0x53D9D0 (empty)
-	virtual bool Process_Input(int key);					// +0x68 0x53D9F0: the debug keys 0-11 (G_ASSERTs on lines 198 / 223 / 246)  // NAME 2 d24 [key 3 agree]: InterfaceClass's / override of the NAME 5 virtual
-	virtual void Unknown_6C(INIClass &ini);				// +0x6C 0x53DDE0: the fields back into Debris%02d  // NAME 3 agree qwen+sonnet [ini]: InterfaceClass's
+	virtual void Unknown_60();							// +0x60 0x53D9D0 (empty)  // NAME 1 neutral
+	virtual bool Process_Input(int key);					// +0x68 0x53D9F0: the debug keys 0-11 (G_ASSERTs on lines 198 / 223 / 246)  // NAME 2 d24 [key 3 agree]: InterfaceMemberClass's / override of the NAME 5 virtual
+	virtual void Unknown_6C(INIClass &ini);				// +0x6C 0x53DDE0: the fields back into Debris%02d  // NAME 3 agree qwen+sonnet [ini 2]: InterfaceMemberClass's
 
 	void Set_Mode(unsigned mode);						// 0x53DFB0 (SpaceClientClass's DebrisMode, through the main view's 0x513CD0)  // NAME 3 agree qwen+sonnet [mode 2 builder]: what it sets / DebrisMode
 	void Set_Density(float value);					// 0x53E030 (the shown field's +0xC8, 0..1)  // NAME 3 agree qwen+sonnet [value 3 agree]; was Unknown_53E030: neutral
-	float Unknown_53E0B0();								// 0x53E0B0 (the shown field's +0xC8)
+	float Unknown_53E0B0();								// 0x53E0B0 (the shown field's +0xC8)  // NAME 1 neutral
 	float Get_Spacing();								// 0x53E0E0  // NAME 3 agree qwen+sonnet: the field it reads
 	void Set_Spacing(float spacing);					// 0x53E110 (at least 1)  // NAME 2: the field it sets
 	float Get_Size();									// 0x53E160  // NAME 3 agree qwen+sonnet: the field it reads

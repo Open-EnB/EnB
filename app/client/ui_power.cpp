@@ -32,7 +32,7 @@ public:
 
 
 // @0x5DBFC0  (Parent through the plain base first; the gauges' flag and the parent's view and gadgets through their inline accessors: GenericNode() goes out of line as the client's)
-UIPowerClass::UIPowerClass(RenderObjClass *mesh, LayerClass *layer, InterfaceClass *parent, int arg) :
+UIPowerClass::UIPowerClass(RenderObjClass *mesh, LayerClass *layer, InterfaceMemberClass *parent, int arg) :
 	UnknownPowerParentClass(parent),
 	EnergyGauge(NULL),
 	ShieldGauge(NULL),

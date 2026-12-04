@@ -24,7 +24,7 @@ FoundersWindowClass::FoundersWindowClass(SpaceClientClass *client) :
 // @0x59DF20
 FoundersWindowClass::~FoundersWindowClass()
 {
-	InterfaceClass::Deactivate();
+	InterfaceMemberClass::Deactivate();
 }
 
 // @0x59DFA0
@@ -71,7 +71,7 @@ bool FoundersWindowClass::Process_Input(int key)
 **   'fa_founders00a.ini' 0xB802BC, '/founder enable' 0xB802D4.
 ** - Nothing in the client constructs it (no caller of 0x59DEA0 or of its thunk): a window left in.
 ** - Its tables are its neighbours' (ui_option_quit.cpp's pattern): its own slots +0x00, +0x54 and +0x68; the destructor
-**   calls InterfaceClass::Deactivate unconditionally (ui_option_quit.cpp's tests Active first).
+**   calls InterfaceMemberClass::Deactivate unconditionally (ui_option_quit.cpp's tests Active first).
 ** - The matcher's window for 0x59E110 runs to 0x59E220 (the initialiser's start is not a verified one): its 192 bytes
 **   are the client's.
 */

@@ -22,7 +22,7 @@ static const char *Button_Models[2] = { "exit", "button01" };	// NAME 3 agree qw
 static const char *Button_Tooltips[2] = { "EXIT", "CLOSE" };	// NAME 3 agree qwen+sonnet; was Unknown_BA8210: neutral (D10)
 
 // 0x81E030
-UIGuildListClass::UIGuildListClass(SpaceClientClass *client) :
+GuildListInterface::GuildListInterface(SpaceClientClass *client) :
 	ChatPanelUIBase(client),
 	Slider(NULL),
 	Top(0),
@@ -36,7 +36,7 @@ UIGuildListClass::UIGuildListClass(SpaceClientClass *client) :
 }
 
 // 0x81E1E0
-UIGuildListClass::~UIGuildListClass()
+GuildListInterface::~GuildListInterface()
 {
 	Deactivate();
 	if (Slider) {
@@ -45,7 +45,7 @@ UIGuildListClass::~UIGuildListClass()
 }
 
 // 0x81E3E0
-void UIGuildListClass::Unknown_54()
+void GuildListInterface::Unknown_54()
 {
 	if (Load_Interface_Mesh("tsi36a", "fa_tsi36a.ini")) {
 		int i;
@@ -65,7 +65,7 @@ void UIGuildListClass::Unknown_54()
 }
 
 // 0x81E5C0
-void UIGuildListClass::Activate()
+void GuildListInterface::Activate()
 {
 	if (!Is_Active()) {
 		ChatPanelUIBase::Activate();
@@ -82,25 +82,25 @@ void UIGuildListClass::Activate()
 }
 
 // 0x81E770
-void UIGuildListClass::Deactivate()
+void GuildListInterface::Deactivate()
 {
 	if (Is_Active()) {
 		State = 0;
 		Unknown_81EC50(false);
 		Clear_Lines();
-		InterfaceClass::Deactivate();
+		InterfaceMemberClass::Deactivate();
 	}
 }
 
 // 0x81E860
-void UIGuildListClass::Unknown_60()
+void GuildListInterface::Unknown_60()
 {
 	Unknown_81EA70();
 	Slider->Unknown_66FD80(false);
 }
 
 // 0x81E920
-bool UIGuildListClass::Process_Input(int key)
+bool GuildListInterface::Process_Input(int key)
 {
 	if (key > 0 && key <= 2) {
 		SoundLibrary::Play_2D_Sound("Roll_Select02b.wav", 2);
@@ -111,22 +111,22 @@ bool UIGuildListClass::Process_Input(int key)
 }
 
 // 0x81E970
-void UIGuildListClass::Unknown_7C(UIViewClass *view, bool arg)
+void GuildListInterface::Unknown_7C(UIViewClass *view, bool arg)  // NAME 1 neutral
 {
 	if (View != view) {
-		InterfaceClass::Unknown_7C(view, arg);
+		InterfaceMemberClass::Unknown_7C(view, arg);
 	}
 }
 
 // 0x81E9A0
-void UIGuildListClass::Unknown_81E9A0(int count)
+void GuildListInterface::Unknown_81E9A0(int count)  // NAME 1 neutral
 {
 	Slider->Set_Range((float)count, 9.0f, true);
 	Unknown_81EA70();
 }
 
 // 0x81EA70
-void UIGuildListClass::Unknown_81EA70()
+void GuildListInterface::Unknown_81EA70()
 {
 	int top = (int)Slider->Value;
 	if (Top != top) {
@@ -136,7 +136,7 @@ void UIGuildListClass::Unknown_81EA70()
 }
 
 // 0x81EB10
-void UIGuildListClass::Refresh_Rows()
+void GuildListInterface::Refresh_Rows()
 {
 	for (int i = 0; i < 9; i++) {
 		unsigned int index = Top + i;
@@ -149,13 +149,13 @@ void UIGuildListClass::Refresh_Rows()
 }
 
 // 0x81EB90
-void UIGuildListClass::Clear_Lines()
+void GuildListInterface::Clear_Lines()
 {
 	Lines.clear();
 }
 
 // 0x81EC50
-void UIGuildListClass::Unknown_81EC50(bool on)
+void GuildListInterface::Unknown_81EC50(bool on)  // NAME 1 neutral
 {
 	for (int i = 0; i < 2; i++) {
 		if (Buttons[i]) {
@@ -165,7 +165,7 @@ void UIGuildListClass::Unknown_81EC50(bool on)
 }
 
 // 0x81EC90
-void UIGuildListClass::Add_Lines(std::vector<std::string> lines)
+void GuildListInterface::Add_Lines(std::vector<std::string> lines)
 {
 	std::vector<std::string>::iterator it;
 	for (it = lines.begin(); it != lines.end(); it++) {
@@ -176,7 +176,7 @@ void UIGuildListClass::Add_Lines(std::vector<std::string> lines)
 }
 
 // 0x81EEA0
-void UIGuildListClass::Set_Lines(std::vector<std::string> lines)
+void GuildListInterface::Set_Lines(std::vector<std::string> lines)
 {
 	Lines.clear();
 	std::vector<std::string>::iterator it;

@@ -55,9 +55,9 @@ enum { SCENE_ID_INTERFACE = SceneClass::SCENE_ID_LAST + 1 };	// InterfaceSceneCl
 
 
 // 0x6E0E80
-static void Peek_Back(RefCountPtr<InterfaceClass> &dest, InterfaceStaticSortListClass *list) { dest = Create_Peek(list->Set_Current_Back()); }
-static void Peek_End(RefCountPtr<InterfaceClass> &dest, InterfaceStaticSortListClass *list, bool front) {	// NAME 3 agree qwen+sonnet [front]
-	if (front) { dest = Create_Peek(list->Set_Current_Front()); } else { Peek_Back(dest, list); } } LocalInterfaceSort::LocalInterfaceSort(InterfaceClass *ui) : SortList(NULL) {
+static void Peek_Back(RefCountPtr<InterfaceMemberClass> &dest, InterfaceStaticSortListClass *list) { dest = Create_Peek(list->Set_Current_Back()); }  // NAME 2 builder [dest 2, list 2]
+static void Peek_End(RefCountPtr<InterfaceMemberClass> &dest, InterfaceStaticSortListClass *list, bool front) {  // NAME 3 agree qwen+sonnet [front 2, dest 2, list 2]
+	if (front) { dest = Create_Peek(list->Set_Current_Front()); } else { Peek_Back(dest, list); } } LocalInterfaceSort::LocalInterfaceSort(InterfaceMemberClass *ui) : SortList(NULL) {  // NAME 2 builder
 	FAIL_IF(!ui) return;
 	ui = ui->Unknown78;
 	FAIL_IF(!ui) return;
@@ -181,6 +181,6 @@ void LocalInterfaceSort::Change_Current_Position(bool front)
 **	intrface.cpp's); 0x6E1940-0x6E2280 are not yet. SCENE_ID_INTERFACE is InterfaceSceneClass's scene id
 **	(0x10000, SceneClass::SCENE_ID_LAST + 1), named from the FAIL_IFs' text.
 **
-**	0x6E0E80: the client's case 2 calls RefCountPtr<InterfaceClass>'s assignment out of line (0x6B55D0) where
+**	0x6E0E80: the client's case 2 calls RefCountPtr<InterfaceMemberClass>'s assignment out of line (0x6B55D0) where
 **	cases 0 and 1 inline it.
 */

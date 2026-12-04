@@ -31,7 +31,7 @@
 
 // 0x5C73B0
 UIMountClass::UIMountClass(SpaceClientClass *client, CameraClass *camera, int kind, int unused) :
-	UIInvClass(client, kind),
+	InventoryInterface(client, kind),
 	Camera(camera),
 	Model(0),
 	CameraDistance(-1.0f),
@@ -48,7 +48,7 @@ UIMountClass::UIMountClass(SpaceClientClass *client, CameraClass *camera, int ki
 // 0x5C74A0
 void UIMountClass::Unknown_54()
 {
-	UIInvClass::Unknown_54();
+	InventoryInterface::Unknown_54();
 	Build_Mount_Points();
 }
 
@@ -67,7 +67,7 @@ void UIMountClass::Activate()
 	Build_Mount_Points();
 	if (Built) {
 		Shown = false;
-		UIInvClass::Activate();
+		InventoryInterface::Activate();
 	}
 }
 
@@ -75,7 +75,7 @@ void UIMountClass::Activate()
 void UIMountClass::Deactivate()
 {
 	Hide();
-	UIInvClass::Deactivate();
+	InventoryInterface::Deactivate();
 }
 
 

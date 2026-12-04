@@ -22,7 +22,7 @@ class FontSys;
 // as the cockpit's +0xE0). Buttons 1-3 'MORE' / 'SKILL' / 'TRADE' (off), 4 'EXIT', 5-9 'ANSWER00'-'ANSWER04'; the
 // avatar's text wraps over the six 'Talk%02d_TLI01A_AV' lines. ui_cpit.cpp's 0x584690 fills it from the incapacitance
 // packet (0x552FC0, 0x553370, 0x553500, 0x5537A0, slot +0x58) and reads the answer (0x553A40).
-class AvatarDialogClass : public Unknown5BB320Class	// NAME 3 agree qwen+sonnet; was UIAvatarDialogClass: (2 d24) / class-from-file (D24) for ui_avatar_dialog.cpp
+class AvatarDialogInterface : public MeshInterfaceClass  // NAME 5 thunk confirmed; was AvatarDialogClass: 8 of 13 slots land, chance 1.1e-17 (FS 2026-12-04)
 {
 public:
 	enum
@@ -32,13 +32,13 @@ public:
 		NUM_ANSWERS = 5									// (the FAIL_IFs 'num > NUM_ANSWERS')  // NAME 2 builder: the FAIL_IFs'
 	};
 
-	AvatarDialogClass(SpaceClientClass *client);				// 0x551FB0 (deleting 0x5522B0)  // NAME 3 agree qwen+sonnet [client]: what ui_cpit.cpp passes
-	virtual ~AvatarDialogClass();						// 0x552310 (G_ASSERT 'State == UI_CLOSED' l.85)
-	virtual void Unknown_54();							// +0x54 0x5524F0 (G_ASSERT 'font' l.117: the buttons, the six text lines, the back gadget, the PIP)
+	AvatarDialogInterface(SpaceClientClass *client);				// 0x551FB0 (deleting 0x5522B0)  // NAME 5 thunk confirmed [client 2]
+	virtual ~AvatarDialogInterface();						// 0x552310 (G_ASSERT 'State == UI_CLOSED' l.85)  // NAME 5 thunk confirmed
+	virtual void Unknown_54();							// +0x54 0x5524F0 (G_ASSERT 'font' l.117: the buttons, the six text lines, the back gadget, the PIP)  // NAME 1 neutral
 	virtual void Activate();							// +0x58 0x552980 (opens: the answers shown, the avatar in the PIP over 'PICTURE', 'message_1.wav')  // NAME 2 d24: override of the NAME 5 virtual
 	virtual void Deactivate();							// +0x5C 0x552C20 (closes; the PIP's model off)	// NAME 5 thunk confirmed; was Unknown_5C: override of the slot the rows name (0x40182F, 0x403D5A, 0x40508D)
-	virtual void Unknown_60();							// +0x60 0x552C60 (the PIP every frame; closes once the answered avatar is done)
-	virtual bool Process_Input(int key);					// +0x68 0x552CD0 (1 / 4 close, 5-9 the answers)  // NAME 2 d24 [key 3 agree]: InterfaceClass's / override of the NAME 5 virtual
+	virtual void Unknown_60();							// +0x60 0x552C60 (the PIP every frame; closes once the answered avatar is done)  // NAME 1 neutral
+	virtual bool Process_Input(int key);					// +0x68 0x552CD0 (1 / 4 close, 5-9 the answers)  // NAME 2 d24 [key 3 agree]: InterfaceMemberClass's / override of the NAME 5 virtual
 
 	void Select_Answer(int answer);					// 0x552D90 (an answer chosen: its reply said, or closed)  // NAME 3 agree qwen+sonnet [answer 3 agree]; was Unknown_552D90: what it holds
 	void Unknown_552FC0(AvatarDescriptionClass *desc);			// 0x552FC0 (FAIL_IF '!AvatarRObj' l.304, '!font' l.310 / l.319: the avatar and its name)  // NAME 1 [desc]: what 0x584690 passes

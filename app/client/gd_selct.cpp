@@ -20,7 +20,7 @@
 
 
 
-SelectGadgetClass::SelectGadgetClass(UIViewClass *view, int max) :
+SelectionGadgetClass::SelectionGadgetClass(UIViewClass *view, int max) :  // NAME 5 thunk confirmed
 	RectangleGadgetClass(0, 0, 1, 1, 0x1FF),
 	Finished(false),
 	Armed(false),
@@ -54,7 +54,7 @@ SelectGadgetClass::SelectGadgetClass(UIViewClass *view, int max) :
 }
 
 
-SelectGadgetClass::~SelectGadgetClass()
+SelectionGadgetClass::~SelectionGadgetClass()
 {
 	Enable(false);
 	delete Edit;
@@ -71,13 +71,13 @@ SelectGadgetClass::~SelectGadgetClass()
 }
 
 
-bool SelectGadgetClass::Is_Over(float x, float y)
+bool SelectionGadgetClass::Is_Over(float x, float y)
 {
 	return(Enabled && !Finished);
 }
 
 // 0x66D1E0
-bool SelectGadgetClass::Unknown_2C(KernelEventClass *event, float x, float y, unsigned int mask)
+bool SelectionGadgetClass::Unknown_2C(KernelEventClass *event, float x, float y, unsigned int mask)  // NAME 1 neutral
 {
 	if (!Enabled || Finished) {
 		return(false);
@@ -337,7 +337,7 @@ bool SelectGadgetClass::Unknown_2C(KernelEventClass *event, float x, float y, un
 
 
 
-void SelectGadgetClass::Enable(bool on)
+void SelectionGadgetClass::Enable(bool on)
 {
 	if (on) {
 		Finished = false;

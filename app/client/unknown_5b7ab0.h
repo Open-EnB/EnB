@@ -13,7 +13,7 @@
 
 // the interface object of the view at SpaceClientClass +0x1358 (0xAC bytes, tables 0xAF30A8 / 0xAF309C / 0xAF3090): the mesh
 // mu01 and its five option buttons MU01A.OPTION1..5 (ids 1..5), with the animations mu01a.mu01-idl / -on / -o1..o5
-class MenuInterfaceClass : public Unknown5BB320Class	// NAME 3 agree qwen+sonnet; was Unknown5B7AB0Class: neutral (D10)
+class MenuInterfaceClass : public MeshInterfaceClass	// NAME 3 agree qwen+sonnet; was Unknown5B7AB0Class: neutral (D10)
 {
 public:
 	MenuInterfaceClass(UIViewClass *view, const LayerClass &layer);	// 0x5B7AB0 (0x514E70 passes its view and a layer of the base's +0x1C / +0x20; the mesh made after the base)  // NAME 1 [view, layer]: what 0x514E70 passes
@@ -22,7 +22,7 @@ public:
 	virtual void Activate();							// +0x58 0x5B7EE0 (the base's under a sort scope, then the idle and on animations)  // NAME 2 d24: override of the NAME 5 virtual
 	virtual void Deactivate();							// +0x5C 0x5B7FA0 (the base's)	// NAME 5 thunk confirmed; was Unknown_5C: override of the slot the rows name (0x40182F, 0x403D5A, 0x40508D)
 	virtual void Unknown_60();							// +0x60 0x5B80B0 (the base's)
-	virtual bool Process_Input(int key);					// +0x68 0x5B7FC0 (keys 1..5: that option's animation, then the on one; false)  // NAME 1 [key]: InterfaceClass's  // NAME 2 d24: override of the NAME 5 virtual
+	virtual bool Process_Input(int key);					// +0x68 0x5B7FC0 (keys 1..5: that option's animation, then the on one; false)  // NAME 1 [key]: InterfaceMemberClass's  // NAME 2 d24: override of the NAME 5 virtual
 };
 
 #endif //__UNKNOWN_5B7AB0_H

@@ -15,10 +15,10 @@ class GadgetSlider;			// gd_slider.h's
 
 class AvatarPipClass;		// avatar_pip.h's (the panel's +0x110)
 class PlayerOptionsInterface;		// ui_playeropt.h's (the panel's +0xD8)
-class UIFriendsClass;		// ui_friends.h's (+0xDC)
-class UIGuildClass;			// ui_guild.cpp's (+0xE0)
-class UIRadioListClass;		// ui_radio_list.h's (+0xE4)
-class UIRadioAdminClass;		// ui_radio_admin.h's (+0xE8)
+class FriendsInterface;		// ui_friends.h's (+0xDC)
+class GuildInterface;			// ui_guild.cpp's (+0xE0)
+class RadioListInterface;		// ui_radio_list.h's (+0xE4)
+class RadioAdminInterface;		// ui_radio_admin.h's (+0xE8)
 
 #include "ui_combobox.h"	// UIComboBoxClass: the panel's combos (Combo[]; was UIChatComboClass, P-TG4-1)
 
@@ -106,12 +106,12 @@ public:
 	RefCountPtr<UIComboBoxClass> Combos[NUM_COMBO];				// +0xC0 (NUM_COMBO, the assert's)  // NAME 3 agree qwen+sonnet; was Combo: the assert's NUM_COMBO
 	RefCountPtr<UIComboBoxClass> ActiveCombo;				// +0xD4: the combo shown (0x5698F0)	// NAME 3 agree qwen+sonnet; was UnknownD4
 	PlayerOptionsInterface *UnknownD8;									// +0xD8 (the +0xF8 window's parts: 0x5685C0 clears +0xD8..+0xEC)
-	UIFriendsClass *UnknownDC;									// +0xDC
-	UIGuildClass *UnknownE0;									// +0xE0
-	UIRadioListClass *UnknownE4;									// +0xE4
-	UIRadioAdminClass *UnknownE8;									// +0xE8
+	FriendsInterface *UnknownDC;									// +0xDC  // NAME 2 builder
+	GuildInterface *UnknownE0;									// +0xE0  // NAME 2 builder
+	RadioListInterface *UnknownE4;									// +0xE4  // NAME 2 builder
+	RadioAdminInterface *UnknownE8;									// +0xE8  // NAME 2 builder
 	ChatPanelUIBase *UnknownEC;							// +0xEC  // NAME 1 neutral: the window last opened, UnknownF8.Peek() or OptionsWindow.Peek() (was void *)
-	RefCountPtr<InterfaceClass> UnknownF0;							// +0xF0
+	RefCountPtr<InterfaceMemberClass> UnknownF0;							// +0xF0  // NAME 2 builder
 	bool UnknownF4;										// +0xF4
 	RefCountPtr<ChatPanelUIBase> UnknownF8;		// +0xF8
 	RefCountPtr<ChatPanelUIBase> Get_UnknownF8() { return(UnknownF8); }	// 0x739690 (out of line in cpacket.cpp's object, after FIND_MEMBER 83, the first caller)  // NAME 1: neutral (D10): the member it returns
@@ -129,7 +129,7 @@ public:
 	std::string AvatarName;								// +0x124	// NAME 3 agree qwen+sonnet; was Unknown124
 	int Unknown134;										// +0x134 (the chat window's kind, 'DefaultChatWindow')
 	RefCountPtr<ChatWindowInterface> ChatInt;				// +0x138  // NAME 2 builder: the assert's 'ChatInt.Peek()'
-	ChatHistoryClass *ChatHistory;							// +0x13C	// NAME 3 agree qwen+sonnet; was Unknown13C
+	ChatHistoryManager *ChatHistory;							// +0x13C	// NAME 3 agree qwen+sonnet; was Unknown13C
 	ChatGadgetClass *ChatGadget;							// +0x140	// NAME 3 agree qwen+sonnet; was Unknown140
 	int DefaultChannel;										// +0x144 (the default channel)	// NAME 3 agree qwen+sonnet; was Unknown144
 	int Unknown148;										// +0x148
@@ -139,7 +139,7 @@ public:
 	std::string Unknown158[3];							// +0x158
 	std::string ReplyNames[5];							// +0x188	// NAME 3 agree qwen+sonnet; was Unknown188
 	std::string Unknown1D8;								// +0x1D8
-	RefCountPtr<InterfaceClass> ReplyList;							// +0x1E8	// NAME 3 agree qwen+sonnet; was Unknown1E8
+	RefCountPtr<InterfaceMemberClass> ReplyList;							// +0x1E8	// NAME 3 agree qwen+sonnet; was Unknown1E8
 	int ReplyListMode;										// +0x1EC	// NAME 3 agree qwen+sonnet; was Unknown1EC
 	bool Unknown1F0;									// +0x1F0
 	std::string Unknown1F4;								// +0x1F4

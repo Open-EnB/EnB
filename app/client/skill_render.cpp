@@ -21,8 +21,8 @@ struct UnknownDurationSum { UnknownDurationSum(__int64 v) : Value(v) {} UnknownD
 
 
 // gd_gauge.cpp's gauge (ui_faction.cpp's), shortcut_range_gauge.cpp's
-#include "gd_gauge.h"	// GaugeGadgetClass (0x669570)
-#include "shortcut_range_gauge.h"	// ShortcutRangeGaugeClass (0x6A3D60)
+#include "gd_gauge.h"	// GaugeGadget (0x669570)
+#include "shortcut_range_gauge.h"	// ShortcutRangeGauge (0x6A3D60)
 
 // skill_ability_names.cpp's, skillnam.cpp's, slot_data_render.cpp's, ro_funcs.cpp's, distance_calc_client.cpp's
 #include "skill_ability_names.h"	// Unknown815320Struct, SkillAbilitiesStruct, SkillAbilityNamesDatabase
@@ -46,7 +46,7 @@ SkillRenderClass::SkillRenderClass() :
 	Unknown58(false)
 {
 	ActiveIndicator = Create_NEW(WW3DAssetManager::Get_Instance()->Create_Render_Obj("itemon01"));
-	Unknown30 = new GaugeGadgetClass(ActiveIndicator.Peek(), "REACTOR_BAR1");
+	Unknown30 = new GaugeGadget(ActiveIndicator.Peek(), "REACTOR_BAR1");
 }
 
 // 0x6A6070
@@ -117,7 +117,7 @@ bool SkillRenderClass::Init(SlotDataClass *sd, RenderObjClass *robj)
 
 	RenderObjClass *render_object = Mesh;
 	FAIL_IF(!render_object) return(false);
-	RangeGauge = new ShortcutRangeGaugeClass(render_object);
+	RangeGauge = new ShortcutRangeGauge(render_object);
 	return(true);
 }
 

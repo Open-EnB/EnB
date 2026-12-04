@@ -78,7 +78,7 @@ public:
 };
 
 // The character view: charview.cpp's CharacterViewClass (charview.h; its +0x1B4 is the mode's screen, an
-// intrface.cpp InterfaceClass)
+// intrface.cpp InterfaceMemberClass)
 #include "..\charview.h"
 
 
@@ -150,7 +150,7 @@ public:
 	ConnectionClass *GlobalConnection;					// +0x2C (the asserts 'GlobalConnection')
 	bool Connected;									// +0x30	// NAME 3 agree qwen+sonnet; was Unknown0030
 	int Unknown0034;									// +0x34
-	TicketClass Ticket;									// +0x38 NAME 1: handed to ClientTaskClass::Init (step 16)
+	CharacterTicketClass Ticket;									// +0x38 NAME 1: handed to ClientTaskClass::Init (step 16)  // NAME 2 builder
 	CharacterInfoClass Characters[5];					// +0x80 NAME 1: the character list's slots (Selected indexes them)	// NAME 2 builder
 	AvatarDescriptionClass AvatarDescs[5];				// +0x350	// NAME 3 agree qwen+sonnet; was Unknown0350
 	ShipCustomizationDesc ShipDescs[5];				// +0x88C	// NAME 3 agree qwen+sonnet; was Unknown088C

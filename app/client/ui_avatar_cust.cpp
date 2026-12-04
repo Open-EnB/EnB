@@ -385,7 +385,7 @@ typedef SignalBaseClass::MemberCallback<GadgetClass, StarbaseAvatarCreationInter
 
 // 0x54B7B0
 StarbaseAvatarCreationInterface::StarbaseAvatarCreationInterface(UIViewClass *view, LayerClass &layer) :	// a reference: retail's ...@PAVUIViewClass@@AAVLayerClass@@@Z (thunk order, IM3 / N1)
-	Unknown5BB320Class(new UIMeshClass("buy_avatar00", -1), view, layer),
+	MeshInterfaceClass(new UIMeshClass("buy_avatar00", -1), view, layer),
 	Unknown0AC(&layer),
 	Unknown0B0(3),
 	StarbaseView(view->Unknown_30()),
@@ -557,7 +557,7 @@ void StarbaseAvatarCreationInterface::Unknown_60()
 	Unknown_550A10();
 	ShipPip->Unknown_78();
 	((AvatarClass *)ShipPip->Unknown054.Peek())->Unknown_1C4();
-	Unknown5BB320Class::Unknown_60();
+	MeshInterfaceClass::Unknown_60();
 }
 
 // The cases in the client's body order (jump table 0x54D430 by address: 1, 2, 0xD, 0xE, 3, 8, 0x10 .. 0x1B,
@@ -956,7 +956,7 @@ void StarbaseAvatarCreationInterface::Unknown_54EAD0(int dir)
 	Unknown_551BF0();
 }
 
-// (both avatar ids go through InterfaceClass::Get_Client and Get_Avatar_ID(): read plainly the ids take ecx / edx where the client reuses eax and ecx)
+// (both avatar ids go through InterfaceMemberClass::Get_Client and Get_Avatar_ID(): read plainly the ids take ecx / edx where the client reuses eax and ecx)
 // 0x54EC30
 void StarbaseAvatarCreationInterface::Unknown_54EC30()
 {
@@ -2361,7 +2361,7 @@ void StarbaseAvatarCreationInterface::Unknown_551C80()
 **	atexit 0x54B790): 0x54B370 is ui_attrb_skills.cpp's (its FAIL_IF, line 577), and 0x54B740 / 0x54B750 are
 **	adjustor thunks to 0x549800 (ui_attrb_skills.cpp's class); the constructor 0x54B7B0 ('buy_avatar00') and
 **	the destructor 0x54BAB0 follow.
-**	2026-11-04 (UAC): the window's base is Unknown5BB320Class (the mesh at +0x84, the layer at +0xAC); exact
+**	2026-11-04 (UAC): the window's base is MeshInterfaceClass (the mesh at +0x84, the layer at +0xAC); exact
 **	since: the constructor 0x54B7B0, the deleting destructor 0x54BA80 and its thunks 0x551F90 / 0x551FA0, the
 **	per-frame 0x54CAE0 (0x54E610 inlined), 0x54D720 (the palette texture), 0x54D8A0 / 0x54DA50 (the colour and
 **	head pulls made), 0x54DC20 (a mode's gadgets shown), 0x54EEC0 (the choosers made), 0x54FAA0 (the colour pull

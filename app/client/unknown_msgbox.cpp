@@ -24,8 +24,8 @@
 #include <string.h>
 #include <stdio.h>
 
-// InterfaceClass +0x4C's key list (control_key_list.cpp): as ui_avsel.cpp's
-#include "control_key_list.h"	// ControlKeyListClass: InterfaceClass +0x4C (Add 0x721E60, Remove 0x721EF0), keyed by kernel.h's KernelEventClass
+// InterfaceMemberClass +0x4C's key list (control_key_list.cpp): as ui_avsel.cpp's
+#include "control_key_list.h"	// ControlKeyListClass: InterfaceMemberClass +0x4C (Add 0x721E60, Remove 0x721EF0), keyed by kernel.h's KernelEventClass
 #include "..\shared\ro_funcs.h"	// Unknown_497240
 #include "unknown_msgbox.h"	// its own: Unknown_589CA0
 
@@ -51,7 +51,7 @@ ViewUnknown34MessageStruct::~ViewUnknown34MessageStruct()
 
 // 0x5875C0
 ViewUnknown34Class::ViewUnknown34Class(UIViewClass *view, const LayerClass &layer) :
-	InterfaceClass(view, layer.Peek_Scene()),
+	InterfaceMemberClass(view, layer.Peek_Scene()),
 	HasOptions(false),
 	FollowMouse(false),
 	HideOnKey(false),
@@ -226,7 +226,7 @@ void ViewUnknown34Class::Activate()
 		if (HTML) {
 			BrowserDelay = 3;
 		}
-		InterfaceClass::Activate();
+		InterfaceMemberClass::Activate();
 	}
 }
 
@@ -234,7 +234,7 @@ void ViewUnknown34Class::Activate()
 void ViewUnknown34Class::Deactivate()
 {
 	if (Active) {
-		InterfaceClass::Deactivate();
+		InterfaceMemberClass::Deactivate();
 		if (HTML) {
 			Unknown_7CA2D0()->Unknown_7CB240(7);
 		}

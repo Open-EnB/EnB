@@ -7,7 +7,7 @@
 **	The gadget over the star map window's PIP (starmap_pip.cpp's slot +0x18 news it): gd_pip_scene.h's gadget with
 **	the star map's PIP (G_ASSERT 'StarmapPIP'); the first button over an object targets it, elsewhere centres the
 **	map on the pointer, a drag with the first button pans the map, with the second zooms it. Table 0xB05F54 (29
-**	slots: GadgetPipSceneClass's, +0x2C its own), constructor 0x7B4700, 0x50 bytes.
+**	slots: PIPSceneGadget's, +0x2C its own), constructor 0x7B4700, 0x50 bytes.
 */
 
 #if defined(_MSC_VER)
@@ -21,7 +21,7 @@
 
 class StarmapPIPClass;	// starmap_pip.h's: the star map's PIP
 
-class GadgetStarmapClass : public GadgetPipSceneClass  // NAME 2: class-from-file (D24) for app\client\gd_starmap.cpp, as gd_pip_scene.cpp's GadgetPipSceneClass
+class GadgetStarmapClass : public PIPSceneGadget  // NAME 2: class-from-file (D24) for app\client\gd_starmap.cpp, as gd_pip_scene.cpp's PIPSceneGadget
 {
 public:
 	GadgetStarmapClass(StarmapPIPClass *pip);			// 0x7B4700 (G_ASSERT 'StarmapPIP' l.60)  // NAME 3 agree qwen+sonnet [pip]: the base's

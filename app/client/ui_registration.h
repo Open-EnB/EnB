@@ -75,7 +75,7 @@ struct RegistrationButtonStruct  // NAME 1 [RegistrationButtonStruct]: neutral (
 	bool InFrame;				// +0x15: in the frame model, not the page's  // NAME 1 [InFrame]: 0x5F2990's model choice
 };
 
-class RegistrationInterface : public InterfaceClass, public RegistrationCallbackClass  // the constructor 0x5EF0B0: InterfaceClass, then the table 0xAF7184 at +0x84
+class RegistrationInterface : public InterfaceMemberClass, public RegistrationCallbackClass  // the constructor 0x5EF0B0: InterfaceMemberClass, then the table 0xAF7184 at +0x84  // NAME 2 builder
 {
 public:
 	RegistrationInterface(UIViewClass *view, LayerClass *layer, int mode);	// 0x5EF0B0 (charview.cpp's modes 9-12 pass 3, 20, 3, 0)  // NAME 1 [mode]: neutral

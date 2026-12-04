@@ -35,7 +35,7 @@
 
 
 
-enum { UISTARMAP_PTR_SIZE = sizeof(RefCountPtr<StarmapInterface>) };	// (instantiates its friends: Create_Peek(this) is 0x7C9620, converted to the slot's RefCountPtr<InterfaceClass>)
+enum { UISTARMAP_PTR_SIZE = sizeof(RefCountPtr<StarmapInterface>) };	// (instantiates its friends: Create_Peek(this) is 0x7C9620, converted to the slot's RefCountPtr<InterfaceMemberClass>)  // NAME 2 builder
 
 // The window's buttons, ids 1.. (0xB9F8B8)
 static const char *Unknown_B9F8B8[] = { "EXIT", "SECTOR_BTTN", "RESIZE_BTTN", "QUESTION_BTTN", "CENTER_BTTN", "XYZ_BTTN", "LABEL_BTTN" };	// NAME 1: neutral (D10)
@@ -77,9 +77,9 @@ static const char *Unknown_B9F8B8[] = { "EXIT", "SECTOR_BTTN", "RESIZE_BTTN", "Q
 
 
 
-// (0x58B160 is ui_dynamicwindow.h's DynamicWindowInterfaceClass::Add_Text, cdecl)
+// (0x58B160 is ui_dynamicwindow.h's DynamicWindowInterface::Add_Text, cdecl)
 
-inline void StarmapInterface::Show_How_To(const RefCountPtr<DynamicWindowInterfaceClass> &window, const Vector3 &position)
+inline void StarmapInterface::Show_How_To(const RefCountPtr<DynamicWindowInterface> &window, const Vector3 &position)  // NAME 2 builder [window 2, position 2]
 {
 	window->Set_Position(Vector2(0.0f, 0.0f));
 	Vector2 size = window->MainWindow->Get_Size();
@@ -89,7 +89,7 @@ inline void StarmapInterface::Show_How_To(const RefCountPtr<DynamicWindowInterfa
 
 // @0x7C63D0
 StarmapInterface::StarmapInterface(SpaceClientClass *client) :
-	InterfaceClass(client),
+	InterfaceMemberClass(client),
 	CurrentFrame(0),
 	MaxFrame(0),
 	MinFrame(0),
@@ -251,7 +251,7 @@ void StarmapInterface::Unknown_54()
 	}
 	Unknown64.Unknown_6870E0(new BoundedUIBackGadget(InterfaceMesh), 9, View, 1, 0);
 	Unknown_7C8E00(Get_Min_Frame());
-	StarmapHowToWindow = Create_Get(new DynamicWindowInterfaceClass(Client, "STARMAP_HOW_TO", 2));
+	StarmapHowToWindow = Create_Get(new DynamicWindowInterface(Client, "STARMAP_HOW_TO", 2));
 	StarmapHowToWindow->Add_Text("STARMAP_HOW_TO", 0, 0x10, "Starmap Click Controls:");
 	StarmapHowToWindow->Add_Text("STARMAP_HOW_TO", 1, 0x10, "   -Left click an object icon to select warp destination");
 	StarmapHowToWindow->Add_Text("STARMAP_HOW_TO", 2, 0x10, "   -Right click on map to center location");
@@ -261,7 +261,7 @@ void StarmapInterface::Unknown_54()
 	StarmapHowToWindow->Add_Text("STARMAP_HOW_TO", 6, 0x10, "   -Right drag on map to zoom in and out");
 	StarmapHowToWindow->UnknownA8 = false;
 	StarmapHowToWindow->Unknown_7C(View, false);
-	GalaxyMapHowToWindow = Create_Get(new DynamicWindowInterfaceClass(Client, "STARMAP_HOW_TO", 2));
+	GalaxyMapHowToWindow = Create_Get(new DynamicWindowInterface(Client, "STARMAP_HOW_TO", 2));
 	GalaxyMapHowToWindow->Add_Text("STARMAP_HOW_TO", 0, 0x10, "Galaxy Map Click Controls:");
 	GalaxyMapHowToWindow->Add_Text("STARMAP_HOW_TO", 1, 0x10, "   -Left click anywhere to zoom to a location");
 	GalaxyMapHowToWindow->Add_Text("STARMAP_HOW_TO", 2, 0x10, "   -Right click anywhere to zoom out from a location");
@@ -332,14 +332,14 @@ void StarmapInterface::Activate()
 	}
 	ResizeUp->Set_Hidden(Maximized);
 	ResizeDown->Set_Hidden(!Maximized);
-	InterfaceClass::Activate();
+	InterfaceMemberClass::Activate();
 	Unknown_7C8E50(true);
 }
 
 // @0x7C8440
 void StarmapInterface::Deactivate()
 {
-	InterfaceClass::Deactivate();
+	InterfaceMemberClass::Deactivate();
 	StarmapHowToWindow->Deactivate();
 	GalaxyMapHowToWindow->Deactivate();
 	Unknown_7C94C0(false);

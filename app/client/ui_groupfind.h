@@ -49,7 +49,7 @@ public:
 	virtual void Activate();							// +0x58 0x599660 (activated: both lists emptied, the slider reset)  // NAME 2 d24: override of the NAME 5 virtual
 	virtual void Deactivate();							// +0x5C 0x599880 (deactivated: both lists emptied)	// NAME 5 thunk confirmed; was Unknown_5C: override of the slot the rows name (0x40182F, 0x403D5A, 0x40508D)
 	virtual void Unknown_60();							// +0x60 0x5999F0 (every frame: the rows lit, the slider)
-	virtual bool Process_Input(int key);					// +0x68 0x599A30 (1 exit, 2-4 the sorts, 6-13 the rows)  // NAME 2 d24 [key 3 agree]: InterfaceClass's / override of the NAME 5 virtual
+	virtual bool Process_Input(int key);					// +0x68 0x599A30 (1 exit, 2-4 the sorts, 6-13 the rows)  // NAME 2 d24 [key 3 agree]: InterfaceMemberClass's / override of the NAME 5 virtual
 	void Set_Slider_Range(int count);						// 0x599B10 (the slider over count rows, 8 shown)  // NAME 3 agree qwen+sonnet [count 3 agree]; was Unknown_599B10: neutral
 	void Unknown_599B80();								// 0x599B80 (Top from the slider's value; the rows refreshed when it moved)
 	void Refresh_Rows();								// 0x599BC0 (the rows from Top)	// NAME 3 agree qwen+sonnet; was Unknown_599BC0

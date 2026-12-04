@@ -17,22 +17,22 @@
 
 
 // 0x5D6080
-UIPetitionPlayerEntryClass::UIPetitionPlayerEntryClass(SpaceClientClass *client, int unknown0B8) :
-	UIPetitionEntryClass(client),
+PetitionPlayerEntryInterface::PetitionPlayerEntryInterface(SpaceClientClass *client, int unknown0B8) :  // NAME 5 thunk confirmed
+	PetitionEntryInterface(client),
 	Unknown0B8(unknown0B8)
 {
 }
 
 // 0x5D6100
-UIPetitionPlayerEntryClass::~UIPetitionPlayerEntryClass()
+PetitionPlayerEntryInterface::~PetitionPlayerEntryInterface()
 {
 	PlayerName = NULL;
 }
 
 // 0x5D61E0
-void UIPetitionPlayerEntryClass::Unknown_54()
+void PetitionPlayerEntryInterface::Unknown_54()
 {
-	UIPetitionEntryClass::Unknown_54();
+	PetitionEntryInterface::Unknown_54();
 	PlayerName = Create_NEW(new UIPetitionPlayerNameClass(Client->As_Space_Client()));
 	PlayerName->Set_Parent(this);
 	PlayerName->Unknown_54();
@@ -43,31 +43,31 @@ void UIPetitionPlayerEntryClass::Unknown_54()
 }
 
 // 0x5D6370
-void UIPetitionPlayerEntryClass::Unknown_88(const RefCountPtr<RenderObjClass> &robj, const char *bone_name)
+void PetitionPlayerEntryInterface::Unknown_88(const RefCountPtr<RenderObjClass> &robj, const char *bone_name)
 {
 	PlayerName->Unknown_88(robj, bone_name);
 	ChatPanelUIBase::Unknown_88(PlayerName->InterfaceMesh, "TRANS_BONE");
 }
 
 // 0x5D63C0
-void UIPetitionPlayerEntryClass::Unknown_8C(const RefCountPtr<RenderObjClass> &robj)
+void PetitionPlayerEntryInterface::Unknown_8C(const RefCountPtr<RenderObjClass> &robj)
 {
 	PlayerName->Unknown_8C(robj);
 	ChatPanelUIBase::Unknown_8C(PlayerName->InterfaceMesh);
 }
 
 // 0x5D6400
-void UIPetitionPlayerEntryClass::Unknown_7C(UIViewClass *view, bool arg)
+void PetitionPlayerEntryInterface::Unknown_7C(UIViewClass *view, bool arg)  // NAME 1 neutral
 {
 	PlayerName->Unknown_7C(view, 0);
-	InterfaceClass::Unknown_7C(view, arg);
+	InterfaceMemberClass::Unknown_7C(view, arg);
 }
 
 // 0x5D6440
-void UIPetitionPlayerEntryClass::Activate()
+void PetitionPlayerEntryInterface::Activate()
 {
 	if (!Active) {
-		UIPetitionEntryClass::Activate();
+		PetitionEntryInterface::Activate();
 		if (Active) {
 			PlayerName->Activate();
 		}
@@ -75,10 +75,10 @@ void UIPetitionPlayerEntryClass::Activate()
 }
 
 // 0x5D6480
-void UIPetitionPlayerEntryClass::Deactivate()
+void PetitionPlayerEntryInterface::Deactivate()
 {
 	if (Active) {
-		UIPetitionEntryClass::Deactivate();
+		PetitionEntryInterface::Deactivate();
 		if (!Active) {
 			PlayerName->Deactivate();
 		}
@@ -173,7 +173,7 @@ void UIPetitionPlayerEntryClass::Deactivate()
 
 
 // 0x5D64C0
-void UIPetitionPlayerEntryClass::Unknown_60()
+void PetitionPlayerEntryInterface::Unknown_60()
 {
 	if (Confirm) {
 		int choice = Confirm->Unknown_5890B0("PETITION_PLAYER_ENTRY_NO_DATA");	// NAME 2 builder: the assert's
@@ -182,20 +182,20 @@ void UIPetitionPlayerEntryClass::Unknown_60()
 			Close_Dialog();
 		}
 	}
-	UIPetitionEntryClass::Unknown_60();
+	PetitionEntryInterface::Unknown_60();
 }
 
 
 
 // 0x5D6530
-void UIPetitionPlayerEntryClass::Unknown_64()
+void PetitionPlayerEntryInterface::Unknown_64()
 {
-	UIPetitionEntryClass::Unknown_64();
+	PetitionEntryInterface::Unknown_64();
 }
 
 
 // 0x5D6550
-bool UIPetitionPlayerEntryClass::Unknown_A0()
+bool PetitionPlayerEntryInterface::Unknown_A0()
 {
 	FAIL_IF(!Get_Client()) return(false);
 	std::string names;	// NAME 3 agree qwen+sonnet: neutral (D10)
@@ -211,26 +211,26 @@ bool UIPetitionPlayerEntryClass::Unknown_A0()
 }
 
 // 0x5D6840
-bool UIPetitionPlayerEntryClass::Show_Dialog(const char *type)
+bool PetitionPlayerEntryInterface::Show_Dialog(const char *type)
 {
-	return(UIPetitionEntryClass::Show_Dialog(type) ? true : false);
+	return(PetitionEntryInterface::Show_Dialog(type) ? true : false);
 }
 
 // 0x5D6870
-bool UIPetitionPlayerEntryClass::Close_Dialog()
+bool PetitionPlayerEntryInterface::Close_Dialog()
 {
-	return(UIPetitionEntryClass::Close_Dialog());
+	return(PetitionEntryInterface::Close_Dialog());
 }
 
 // 0x5D6890
-bool UIPetitionPlayerEntryClass::Has_Text(bool warn)
+bool PetitionPlayerEntryInterface::Has_Text(bool warn)
 {
 	std::string names;	// NAME 3 agree qwen+sonnet: neutral (D10)
 	if (!PlayerName->Get_Names(names)) {
 		if (warn) Show_Dialog("PETITION_PLAYER_ENTRY_NO_DATA");
 		return(false);
 	}
-	return(UIPetitionEntryClass::Has_Text(warn));
+	return(PetitionEntryInterface::Has_Text(warn));
 }
 
 
@@ -343,7 +343,7 @@ bool UIPetitionPlayerNameClass::Get_Names(std::string &names)
 {
 	if (!NameEditor->TextChanged) return(false);
 	names = NameEditor->Get_Text();
-	if (!UIPetitionEntryClass::Has_Printable(names.c_str(), 2)) {
+	if (!PetitionEntryInterface::Has_Printable(names.c_str(), 2)) {
 		names.erase();
 	}
 	return(names.length() != 0);

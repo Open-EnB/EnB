@@ -29,8 +29,8 @@
 static const char *Unknown_B8C58C[] = { "exit", "exit_button" };	// NAME 1: neutral (D10)
 
 // @0x65A020
-Unknown65A020Class::Unknown65A020Class(SpaceClientClass *client) :
-	Unknown5BB320Class(new UIMeshClass("JWEB00", true), client),
+WebInterface::WebInterface(SpaceClientClass *client) :  // NAME 5 thunk confirmed
+	MeshInterfaceClass(new UIMeshClass("JWEB00", true), client),
 	Unknown0B4(0)
 {
 	memset(Unknown0AC, 0, sizeof(Unknown0AC));
@@ -39,7 +39,7 @@ Unknown65A020Class::Unknown65A020Class(SpaceClientClass *client) :
 }
 
 // @0x65A160
-Unknown65A020Class::~Unknown65A020Class()
+WebInterface::~WebInterface()
 {
 	Deactivate();
 	TheFontManager->Remove(InterfaceMesh->Peek_Mesh_Object());
@@ -47,7 +47,7 @@ Unknown65A020Class::~Unknown65A020Class()
 }
 
 // @0x65A250
-void Unknown65A020Class::Unknown_54()
+void WebInterface::Unknown_54()
 {
 	for (int id = 0; id < 2; id++) {
 		RefCountPtr<RenderObjClass> robj = Create_Get(InterfaceMesh->Peek_Object()->Get_Sub_Object_By_Name(Unknown_B8C58C[id]));
@@ -65,35 +65,35 @@ void Unknown65A020Class::Unknown_54()
 }
 
 // @0x65A4A0
-void Unknown65A020Class::Activate()
+void WebInterface::Activate()
 {
 	Client->As_Space_Client()->Mouse->Unknown_5153B0();
 	Unknown0B4 = 20;
-	Unknown5BB320Class::Activate();
+	MeshInterfaceClass::Activate();
 }
 
 // @0x65A4E0
-void Unknown65A020Class::Deactivate()
+void WebInterface::Deactivate()
 {
 	if (Unknown_7CA2D0()->Unknown_7CA570(BROWSER_PIT)) {
 		Unknown_7CA2D0()->Unknown_7CB240(BROWSER_PIT);
 	}
-	Unknown5BB320Class::Deactivate();
+	MeshInterfaceClass::Deactivate();
 	Client->As_Space_Client()->Mouse->Unknown_515400();
 }
 
 // @0x65A530
-void Unknown65A020Class::Unknown_60()
+void WebInterface::Unknown_60()
 {
 	if (Unknown0B4 && --Unknown0B4 == 0) {
 		RefCountPtr<RenderObjClass> browser = Create_Get(InterfaceMesh->Peek_Object()->Get_Sub_Object_By_Name("BROWSER"));
 		Unknown_7CA2D0()->Open_Browser(BROWSER_PIT, browser.Peek(), NULL);
 	}
-	Unknown5BB320Class::Unknown_60();
+	MeshInterfaceClass::Unknown_60();
 }
 
 // @0x65A620
-bool Unknown65A020Class::Process_Input(int key)
+bool WebInterface::Process_Input(int key)
 {
 	if (key > 0 && key <= 2) {
 		SoundLibrary::Play_2D_Sound("INTERFACE_MenuSlide01C.wav", 2);
@@ -112,8 +112,8 @@ bool Unknown65A020Class::Process_Input(int key)
 **	  follows at 0x65A6C0. Its data: the button names 0xB8C58C, 'FA_JWEB00.INI' 0xB8C598, 'JWEB00' 0xB8C5A8,
 **	  'Box01' 0xB8C5B0. No assert or string names the file; by link order it sorts between ui_verb.cpp and
 **	  uiview.cpp (the mesh 'JWEB00' suggests ui_web.cpp, not taken without the client's own name).
-**	* The sibling is ui_jobs.cpp's UIJobsClass (mesh 'JNEWS00'): the same slots overridden (+0x54, +0x58, +0x5C,
-**	  +0x60, +0x68) over Unknown5BB320Class.
+**	* The sibling is ui_jobs.cpp's JobsInterface (mesh 'JNEWS00'): the same slots overridden (+0x54, +0x58, +0x5C,
+**	  +0x60, +0x68) over MeshInterfaceClass.
 **	* The destructor's body is slot +0x5C's (the browser shut, the base's +0x5C, the mouse released): a virtual
 **	  call in a destructor binds statically and inlines.
 **	* The browser is the settings store's id 3 (tsk_game.h's BROWSER_PIT; Net-7's URL 'http://www.net-7.org/browser').

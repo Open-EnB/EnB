@@ -2076,7 +2076,7 @@ bool JobListPacketClass::Process_Packet(void *instance)
 	WWPROFILE("JobListPacketClass::Process_Packet()");
 	SpaceClientClass *sclient = (SpaceClientClass *)((ClientClass *)instance)->As_Space_Client();
 	if (sclient->StarbaseView) {
-		RefCountPtr<UIJobsClass> jobs = sclient->StarbaseView->Get_Jobs();	// NAME 2 builder: what it holds
+		RefCountPtr<JobsInterface> jobs = sclient->StarbaseView->Get_Jobs();	// NAME 2 builder: what it holds
 		if (jobs) {
 			jobs->Unknown_5A3BC0(this);
 		}
@@ -2090,7 +2090,7 @@ bool JobDescriptionPacketClass::Process_Packet(void *instance)
 	WWPROFILE("JobDescriptionPacketClass::Process_Packet()");
 	SpaceClientClass *sclient = (SpaceClientClass *)((ClientClass *)instance)->As_Space_Client();
 	if (sclient->StarbaseView) {
-		RefCountPtr<UIJobsClass> jobs = sclient->StarbaseView->Get_Jobs();	// NAME 2 builder: what it holds
+		RefCountPtr<JobsInterface> jobs = sclient->StarbaseView->Get_Jobs();	// NAME 2 builder: what it holds
 		if (jobs) {
 			jobs->On_Job_Description(this);
 		}
@@ -2104,7 +2104,7 @@ bool JobDeletePacketClass::Process_Packet(void *instance)
 	WWPROFILE("JobDeletePacketClass::Process_Packet()");
 	SpaceClientClass *sclient = (SpaceClientClass *)((ClientClass *)instance)->As_Space_Client();
 	if (sclient->StarbaseView) {
-		RefCountPtr<UIJobsClass> jobs = sclient->StarbaseView->Get_Jobs();	// NAME 2 builder: what it holds
+		RefCountPtr<JobsInterface> jobs = sclient->StarbaseView->Get_Jobs();	// NAME 2 builder: what it holds
 		if (jobs) {
 			jobs->On_Job_Delete(JobID);
 		}
@@ -2118,7 +2118,7 @@ bool JobAcceptReplyPacketClass::Process_Packet(void *instance)
 	WWPROFILE("JobAcceptReplyPacketClass::Process_Packet()");
 	SpaceClientClass *sclient = (SpaceClientClass *)((ClientClass *)instance)->As_Space_Client();
 	if (sclient->StarbaseView) {
-		RefCountPtr<UIJobsClass> jobs = sclient->StarbaseView->Get_Jobs();	// NAME 2 builder: what it holds
+		RefCountPtr<JobsInterface> jobs = sclient->StarbaseView->Get_Jobs();	// NAME 2 builder: what it holds
 		if (jobs) {
 			jobs->On_Job_Accept_Reply(this);
 		}
@@ -2416,7 +2416,7 @@ bool NoteListPacketClass::Process_Packet(void *instance)
 #include "ui_radio_list.h"
 #include "ui_radio_admin.h"
 
-#include "ui_guild.h"	// UIGuildClass, the guild window (the chat panel's +0xE0): CLIENT_CHAT_EVENT 165 calls 0x81BF40 on 'guild'
+#include "ui_guild.h"	// GuildInterface, the guild window (the chat panel's +0xE0): CLIENT_CHAT_EVENT 165 calls 0x81BF40 on 'guild'
 
 
 
@@ -2478,7 +2478,7 @@ bool NoteListPacketClass::Process_Packet(void *instance)
 #include "..\packets\pkmessagechatstream.h"
 #include "..\packets\pktrade.h"
 // The chat panel's +0xF8 window FIND_MEMBER 83 reaches through slot +0x90: ui_groupopt.cpp's (0x59AE90 returns it), whose GroupFindWindow is ui_groupfind.cpp's list
-#include "ui_groupopt.h"	// UIGroupOptClass (ui_chat_panel.cpp's 0x569A00 opens it for 'Find / Leave'); ui_groupfind.h's UIGroupFindClass (its 0x59A400 while it is active)
+#include "ui_groupopt.h"	// GroupOptionsInterface (ui_chat_panel.cpp's 0x569A00 opens it for 'Find / Leave'); ui_groupfind.h's UIGroupFindClass (its 0x59A400 while it is active)
 
 
 
@@ -2510,12 +2510,12 @@ bool ClientChatEventPacketClass::Process_Packet(void *instance)
 	if (!panel) return(true);
 
 
-	UIRadioListClass *e4 = panel->UnknownE4;
-	UIRadioAdminClass *e8 = panel->UnknownE8;
+	RadioListInterface *e4 = panel->UnknownE4;  // NAME 2 builder
+	RadioAdminInterface *e8 = panel->UnknownE8;  // NAME 2 builder
 	std::string channel(Unknown44);
 	unsigned pos = channel.find('`');
 	if (pos != std::string::npos) channel.resize(pos);
-	const char *from = Unknown24.c_str(); PlayerOptionsInterface *d8 = panel->UnknownD8; UIFriendsClass *dc = panel->UnknownDC;  // NAME 2 builder [from, d8, dc]: the sender (Unknown24) and the panel members they copy (+0xD8, +0xDC)
+	const char *from = Unknown24.c_str(); PlayerOptionsInterface *d8 = panel->UnknownD8; FriendsInterface *dc = panel->UnknownDC;  // NAME 2 builder [from, d8, dc]: the sender (Unknown24) and the panel members they copy (+0xD8, +0xDC)
 	const char *name = Unknown14.c_str();
 	const char *target = Unknown34.c_str();
 	const char *chan = channel.c_str();
@@ -2817,7 +2817,7 @@ bool FindMemberPacketClass::Process_Packet(void *instance)
 	SpaceClientClass *sclient = (SpaceClientClass *)((ClientClass *)instance)->As_Space_Client();
 	ChatPanelInterface *panel = sclient->ChatPanel.Peek();
 	if (panel == NULL || panel->Get_UnknownF8() == NULL) return(true);
-	UIGroupOptClass *find = panel->Get_UnknownF8().Peek()->Unknown_90();	// NAME 2 builder: the group window found
+	GroupOptionsInterface *find = panel->Get_UnknownF8().Peek()->Unknown_90();	// NAME 2 builder: the group window found
 	if (!find) return(true);
 	if (find->GroupFindWindow && find->GroupFindWindow->Is_Active()) {
 		find->GroupFindWindow->Unknown_59A400(this);
@@ -2853,16 +2853,16 @@ bool ClientChatListPacketClass::Process_Packet(void *instance)
 	if (!panel) return(true); Unknown20.size(); Unknown20.size(); Unknown20.size(); Unknown20.size(); Unknown20.size(); Unknown20.size(); Unknown20.size(); Unknown20.size();
 	switch (Unknown0C) {
 		case 0: {
-			UIFriendsClass *friends = panel->UnknownDC; if (friends) { friends->Unknown_5913E0(Unknown20, Unknown30); goto done; } }
+			FriendsInterface *friends = panel->UnknownDC; if (friends) { friends->Unknown_5913E0(Unknown20, Unknown30); goto done; } }  // NAME 2 builder
 			break;
 		case 1: {
 			PlayerOptionsInterface *d8 = panel->UnknownD8; if (d8) { d8->Unknown_5DA600(Unknown20); goto done; } }
 			break;
 		case 3: {
-			UIRadioListClass *e4 = panel->UnknownE4; if (e4 && e4->State == 0) { e4->Set_Channel_List(0, Unknown20); goto done; } }
+			RadioListInterface *e4 = panel->UnknownE4; if (e4 && e4->State == 0) { e4->Set_Channel_List(0, Unknown20); goto done; } }  // NAME 2 builder
 			break;
 		case 2: {
-			UIRadioListClass *e4 = panel->UnknownE4; UIRadioAdminClass *e8 = panel->UnknownE8; if (e4 && e4->State == 1) { e4->Set_Channel_List(1, Unknown20); goto done; }
+			RadioListInterface *e4 = panel->UnknownE4; RadioAdminInterface *e8 = panel->UnknownE8; if (e4 && e4->State == 1) { e4->Set_Channel_List(1, Unknown20); goto done; }  // NAME 2 builder [e8 2]
 			if (e8) { e8->Set_Member_List(Unknown20); goto done; } }
 			break;
 		default:
@@ -3348,7 +3348,7 @@ bool GuildRankNamesSectorPacket::Process_Packet(void *instance)
 
 #include "..\packets\pkgmviewmissionlog.h"
 #include "..\packets\pkgmeditplayerinventory.h"
-// the GM tools' interfaces the GM packets make (InterfaceClass objects; their files unknown), declared as far as the handlers call them
+// the GM tools' interfaces the GM packets make (InterfaceMemberClass objects; their files unknown), declared as far as the handlers call them
 #include "unknown_6b2460.h"	// the GM tools' mission log window (GM_VIEW_MISSION_LOG 235 makes it)
 #include "unknown_6af220.h"	// the GM tools' player inventory window (GM_EDIT_PLAYER_INVENTORY 234 makes it)
 // 0x73EEF0

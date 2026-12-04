@@ -112,7 +112,7 @@ public:
 	virtual void Process_Packets() = 0;					// +0x0C (SpaceClientClass: 'SpaceClientClass::Process_Packets')  // NAME 3 agree qwen+sonnet: SpaceClientClass's string names its override
 	virtual void Process_Messages() = 0;						// +0x10  // NAME 2 d24: override of the NAME 5 virtual
 	virtual int Do_Frame(bool focused) = 0;				// +0x14: ClientTaskClass::Sector, 0 .. 5  // NAME 2: what SpaceClientClass's does  // NAME 1 [focused]: Is_Focused()
-	virtual SpaceClientClass *As_Space_Client() { return(0); }			// +0x18 0x7268E0 (the windows' InterfaceClass::Client calls it for the space client)  // NAME 5: the client's FAIL_IF '!client->As_Space_Client()' (0xBA78A0; P-G2-1)
+	virtual SpaceClientClass *As_Space_Client() { return(0); }			// +0x18 0x7268E0 (the windows' InterfaceMemberClass::Client calls it for the space client)  // NAME 5: the client's FAIL_IF '!client->As_Space_Client()' (0xBA78A0; P-G2-1)
 	virtual MovieClientClass *Unknown_1C() { return(0); }	// +0x1C 0x726900  // NAME 1 neutral: MovieClientClass's 0x7EC550 returns itself (was int)
 	virtual int Unknown_20() { return(0); }				// +0x20 0x726920
 	unsigned Get_Avatar_ID() { return(AvatarID); }	// (inlined: verbmanager.cpp 0x81F560 / 0x81F610 / 0x81F6A0's eax)  // NAME 3 agree qwen+sonnet: what it does

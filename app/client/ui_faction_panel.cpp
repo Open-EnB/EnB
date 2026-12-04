@@ -17,7 +17,7 @@
 
 
 FactionPanelInterface::FactionPanelInterface(SpaceClientClass *client) :  // NAME 5 thunk C: binary.md 5.11
-	Unknown5BB320Class(new UIMeshClass("TSI30B", 1), client),
+	MeshInterfaceClass(new UIMeshClass("TSI30B", 1), client),
 	UnknownBC(0),
 	ExitButton(NULL),
 	WrapGroup(NULL)

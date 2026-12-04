@@ -70,13 +70,13 @@ struct ShipCustGadgetStruct	// NAME 1: neutral (D10)
 // insignia, name.
 // Its second base, at +0x084, is the description being edited (CONFIRM copies it to the view's +0x244): the
 // destructor 0x622B90 null-checks this before running ~Unknown620D20Class inline, as for a base, not a member.
-class ShipCustomizeInterface : public InterfaceClass, public Unknown620D20Class	// NAME 5: the client's RTTI
+class ShipCustomizeInterface : public InterfaceMemberClass, public Unknown620D20Class	// NAME 5: the client's RTTI
 {
 public:
 	ShipCustomizeInterface(UIViewClass *view, LayerClass *layer, int unknown, bool unknown2);	// 0x622180 (charview.cpp's 0x679160: the mode before was 5, 0; unknown2 a bool: the client tests it as a byte, mov al,[esp+0x50]; test al,al)  // NAME 1 [view, layer, unknown, unknown2]: as charview.cpp's
 	virtual ~ShipCustomizeInterface();				// 0x622B90 (0x622A30 the deleting one)
 	virtual void Unknown_60();						// +0x60 0x622FC0 (every frame)
-	virtual bool Process_Input(int key);				// +0x68 0x623080 (the events)  // NAME 2 d24 [key 3 agree]: InterfaceClass's / override of the NAME 5 virtual
+	virtual bool Process_Input(int key);				// +0x68 0x623080 (the events)  // NAME 2 d24 [key 3 agree]: InterfaceMemberClass's / override of the NAME 5 virtual
 	virtual bool Unknown_78(GlobalErrorPacketClass *packet);				// +0x78 0x6288C0 (the global error packet: 'BAD SHIP NAME')  // NAME 1 [packet 2]: a GlobalErrorPacketClass *, LoginTaskClass::Handle_Global_Error 0x76B000 passes it
 
 	void Unknown_624270();							// 0x624270 (the frame: held buttons, a tab change, leaving; G_ASSERT l.1223)

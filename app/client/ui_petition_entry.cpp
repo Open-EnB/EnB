@@ -21,7 +21,7 @@ static const char *Unknown_B83EC8[4] = { "EXIT_BUTTON", "BACK", "SUBMIT", "Entry
 static const char *Unknown_B83EDC[4] = { "BACK_hsi02a", "SUBMIT_hsi02a", NULL, NULL };		// NAME 1: neutral (D10)
 
 // 0x5D46E0
-UIPetitionEntryClass::UIPetitionEntryClass(SpaceClientClass *client) :
+PetitionEntryInterface::PetitionEntryInterface(SpaceClientClass *client) :
 	ChatPanelUIBase(client),
 	Slider(NULL),
 	SubjectEditor(NULL),
@@ -31,7 +31,7 @@ UIPetitionEntryClass::UIPetitionEntryClass(SpaceClientClass *client) :
 }
 
 // 0x5D47A0
-UIPetitionEntryClass::~UIPetitionEntryClass()
+PetitionEntryInterface::~PetitionEntryInterface()
 {
 	GadgetClass::Destroy(SubjectEditor);
 	SubjectEditor = NULL;
@@ -43,7 +43,7 @@ UIPetitionEntryClass::~UIPetitionEntryClass()
 
 // NOT EXACT: register (the two UnknownTextGadgetClass setters give the client's one load per call; left: the Entry_Field00 Create_Get's vtable / result registers, the UnknownTextGadgetClass constructor's flags / model registers, the first Unknown_6870E0's view in eax (client edx); GV3)
 // 0x5D4890
-void UIPetitionEntryClass::Unknown_54()
+void PetitionEntryInterface::Unknown_54()
 {
 	if (Load_Interface_Mesh("hsi02a", "fa_hsi02a.ini")) {
 		for (int i = 1; i < 5; i++) {
@@ -72,16 +72,16 @@ void UIPetitionEntryClass::Unknown_54()
 }
 
 // 0x5D4C20
-void UIPetitionEntryClass::Activate()
+void PetitionEntryInterface::Activate()
 {
 	Pending = 0;
 	ChatPanelUIBase::Activate();
 }
 
 // 0x5D4C40
-void UIPetitionEntryClass::Deactivate()
+void PetitionEntryInterface::Deactivate()
 {
-	InterfaceClass::Deactivate();
+	InterfaceMemberClass::Deactivate();
 }
 
 
@@ -151,7 +151,7 @@ void UIPetitionEntryClass::Deactivate()
 
 
 // 0x5D4C60
-void UIPetitionEntryClass::Unknown_60()
+void PetitionEntryInterface::Unknown_60()
 {
 	FAIL_IF(!SubjectEditor) return;
 	DetailsEditor->Update();
@@ -192,12 +192,12 @@ void UIPetitionEntryClass::Unknown_60()
 }
 
 // 0x5D4DC0
-void UIPetitionEntryClass::Unknown_64()
+void PetitionEntryInterface::Unknown_64()
 {
 }
 
 // 0x5D4DE0
-bool UIPetitionEntryClass::Process_Input(int key)
+bool PetitionEntryInterface::Process_Input(int key)
 {
 	if (Confirm) return(true);
 	switch (key) {
@@ -239,7 +239,7 @@ bool UIPetitionEntryClass::Process_Input(int key)
 }
 
 // 0x5D4F60
-void UIPetitionEntryClass::Unknown_94()
+void PetitionEntryInterface::Unknown_94()
 {
 	if (Has_Text(false)) {
 		if (Show_Dialog("PETITION_ENTRY_CANCEL")) {
@@ -252,7 +252,7 @@ void UIPetitionEntryClass::Unknown_94()
 }
 
 // 0x5D4FD0
-bool UIPetitionEntryClass::Has_Text(bool warn)
+bool PetitionEntryInterface::Has_Text(bool warn)
 {
 	if (!DetailsEditor->Unknown60 && SubjectEditor->TextChanged) {
 		std::string text = DetailsEditor->Get_Text();	// NAME 3 agree qwen+sonnet: neutral (D10)
@@ -270,14 +270,14 @@ bool UIPetitionEntryClass::Has_Text(bool warn)
 }
 
 // 0x5D5200
-void UIPetitionEntryClass::Get_Text(std::string &subject, std::string &details)
+void PetitionEntryInterface::Get_Text(std::string &subject, std::string &details)
 {
 	subject = SubjectEditor->Get_Text();
 	details = DetailsEditor->Get_Text();
 }
 
 // 0x5D53E0
-bool UIPetitionEntryClass::Show_Dialog(const char *type)
+bool PetitionEntryInterface::Show_Dialog(const char *type)
 {
 	if (Confirm) return(false);
 	LayerClass layer((SceneClass *)View->Unknown_50(), (CameraClass *)View->Unknown_54());
@@ -327,7 +327,7 @@ bool UIPetitionEntryClass::Show_Dialog(const char *type)
 
 
 // 0x5D55E0
-bool UIPetitionEntryClass::Close_Dialog()
+bool PetitionEntryInterface::Close_Dialog()
 {
 	FAIL_IF(!Confirm) return(false);
 	Confirm->Unknown_7C(NULL, 0);
@@ -337,7 +337,7 @@ bool UIPetitionEntryClass::Close_Dialog()
 }
 
 // 0x5D5670
-bool UIPetitionEntryClass::Has_Printable(const char *text, unsigned int count)
+bool PetitionEntryInterface::Has_Printable(const char *text, unsigned int count)
 {
 	if (!text && !*text) return(false);
 	unsigned int found = 0;	// NAME 3 agree qwen+sonnet: neutral (D10)

@@ -28,13 +28,13 @@
 #include "ui_buff.h"
 #include "ui_ship_cust.h"	// ShipUI (+0x1A0)
 #include "avatar.h"	// CharacterViewAvatarClass (0x69DC80 / 0x69DFC0)
-#include "ui_manu.h"	// UIManuClass (+0x18C, 0x69F8F0)
+#include "ui_manu.h"	// ManufacturingInterface (+0x18C, 0x69F8F0)
 #include "ui_chat_panel.h"	// SClient's ChatPanel (0x69F8F0)
 #include "..\packets\pkstarbasetow.h"	// StarbaseRequestPacketClass (0x69F8F0)
 #include "ini.h"	// INIClass (the lights loader 0x6A0590)
 // the +0x70 scene (0xC8 bytes, constructor 0x761C80; 0x69B5E0 sets its ambient light)
-#include "unknown_761c80.h"	// Unknown761C80Class
-#include "ui_refinery.h"	// UIRefineryClass (+0x184, 0x69F8F0)
+#include "unknown_761c80.h"	// LightSceneClass
+#include "ui_refinery.h"	// RefineryInterface (+0x184, 0x69F8F0)
 #include "ui_analyze.h"	// UIAnalyzeClass (+0x188, 0x69F8F0: the dismantling window)
 
 #include "sbase_info.h"	// StarbaseInfoClass (+0x1B4; LOUNGE_NPC 0x6A0FD0, 0x6A2120)
@@ -130,7 +130,7 @@ void StarbaseViewClass::Init()
 	UIViewClass::Init();
 	LocalInterfaceSort sort(this, true);
 	Unknown68 = new ScriptedMovieViewerSettingsStruct;
-	Unknown70 = Create_NEW(new Unknown761C80Class);
+	Unknown70 = Create_NEW(new LightSceneClass);
 	Unknown70->Set_Ambient_Light(Vector3(0.5f, 0.5f, 0.5f));
 	Unknown6C = Create_NEW(new CameraClass);
 	Unknown6C->Set_Position(Vector3(0.0f, 0.0f, 100.0f));
@@ -289,7 +289,7 @@ int StarbaseViewClass::Render(bool on)
 // the client reads these through inline functions: as plain member reads 0x69C8F0 loads them in another order
 inline unsigned Unknown_Avatar_ID(SpaceClientClass *client) { return(((ClientClass *)client->As_Space_Client())->AvatarID); }	// NAME 1 neutral [client 2 builder]: (D10), as ui_cpit.cpp's
 inline int Unknown_1134(SpaceClientClass *client) { return(client->TradePartnerID); }	// NAME 1: neutral (D10)
-inline UIMeshClass *Unknown_84(Unknown5BB320Class *starbase) { return(starbase->InterfaceMesh); }	// NAME 1 neutral [starbase 1]: the starbase's InterfaceMesh (was int)
+inline UIMeshClass *Unknown_84(MeshInterfaceClass *starbase) { return(starbase->InterfaceMesh); }	// NAME 1 neutral [starbase 1]: the starbase's InterfaceMesh (was int)
 
 // 0x69C8F0: the base's frame, then the talk interface's choice, the pending view change, the sounds, the trade
 // and the group window
@@ -1039,7 +1039,7 @@ void StarbaseViewClass::Unknown_69F8F0(int type, int arg)
 	switch (type) {
 		case 5:
 			if (!Refinery) {
-				Refinery = Create_Get(new UIRefineryClass(this, *Unknown7C));	// (ui_refinery.h)
+				Refinery = Create_Get(new RefineryInterface(this, *Unknown7C));	// (ui_refinery.h)
 				Refinery->Unknown_54();
 				Unknown_6B4940(Refinery.Peek());
 				Refinery->Activate();
@@ -1061,7 +1061,7 @@ void StarbaseViewClass::Unknown_69F8F0(int type, int arg)
 			break;
 		case 7:
 			if (!Manufacturing) {
-				Manufacturing = Create_Get(new UIManuClass(this, *Unknown7C));
+				Manufacturing = Create_Get(new ManufacturingInterface(this, *Unknown7C));
 				Manufacturing->Unknown_54();
 				Unknown_6B4940(Manufacturing.Peek());
 				Manufacturing->Activate();
@@ -1088,7 +1088,7 @@ void StarbaseViewClass::Unknown_69F8F0(int type, int arg)
 		}
 		case 8:
 			if (!Jobs) {
-				Jobs = Create_Get(new UIJobsClass(Client->As_Space_Client()));
+				Jobs = Create_Get(new JobsInterface(Client->As_Space_Client()));
 				Jobs->Unknown_54();
 				Jobs->Unknown_7C(this, true);
 				Client->As_Space_Client()->Unknown_74CA70();
@@ -1106,7 +1106,7 @@ void StarbaseViewClass::Unknown_69F8F0(int type, int arg)
 				client->ChatPanel->Unknown_568690();
 			}
 			if (!Unknown198) {
-				Unknown198 = Create_Get(new Unknown65A020Class(Client->As_Space_Client()));
+				Unknown198 = Create_Get(new WebInterface(Client->As_Space_Client()));
 				Unknown198->Unknown_54();
 				Unknown198->Unknown_7C(this, true);
 				Client->As_Space_Client()->Unknown_74CA70();

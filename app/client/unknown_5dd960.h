@@ -25,7 +25,7 @@ public:
 	virtual void Activate();							// 0x5DDB20  // NAME 2 d24: override of the NAME 5 virtual
 	virtual void Deactivate();							// 0x5DDB40	// NAME 5 thunk confirmed; was Unknown_5C: override of the slot the rows name (0x40182F, 0x403D5A, 0x40508D)
 	virtual void Unknown_60();							// 0x5DDC20
-	virtual bool Process_Input(int key);					// 0x5DDB60 (ids 6 / 7 / 8: facing, tracking, orient)  // NAME 2 [key]: InterfaceClass's  // NAME 2 d24: override of the NAME 5 virtual
+	virtual bool Process_Input(int key);					// 0x5DDB60 (ids 6 / 7 / 8: facing, tracking, orient)  // NAME 2 [key]: InterfaceMemberClass's  // NAME 2 d24: override of the NAME 5 virtual
 	virtual int Unknown_8C() { return(10); }			// +0x8C 0x5DDA90
 
 	GadgetClass *Buttons[4];							// +0x188 (the constructor's [1..3]: face, target, orient)  // NAME 3 agree qwen+sonnet: what it holds

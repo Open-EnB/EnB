@@ -201,7 +201,7 @@ void MainViewClass::Init()
 	StarScene->Set_Fog_Enable(false);
 	Scene->Set_Fog_Enable(false);
 	Unknown118->Set_Fog_Enable(false);
-	Orbitals = new OrbitalManager(Get_Client(), new MainViewOrbitalCallbackClass(this));
+	Orbitals = new OrbitalManagerClass(Get_Client(), new MainViewOrbitalCallbackClass(this));
 	for (int i = 0; i < 4; i++) {
 		Unknown144[i] = Create_NEW(new LightClass(LightClass::DIRECTIONAL));
 		Unknown144[i]->Set_Ambient(Vector3(0.0f, 0.0f, 0.0f));
@@ -322,11 +322,11 @@ void MainViewClass::Init_Interface()
 	Unknown1E4 = new PlayerTradeInterface(Client);
 	Unknown1E4->Unknown_54();
 	Unknown1E4->Unknown_7C(this, 0);
-	BackInterface = new BackInterfaceClass(this, Unknown110);
+	BackInterface = new BackgroundInt(this, Unknown110);
 	BackInterface->Unknown_54();
 	BackInterface->Activate();
 	Unknown_6B4940(BackInterface);
-	Debris = new DebrisInterfaceClass(this, Scene, settings_ini);
+	Debris = new DebrisInt(this, Scene, settings_ini);
 	Debris->Unknown_54();
 	Debris->Activate();
 	Unknown_6B4940(Debris);
@@ -2374,7 +2374,7 @@ void MainViewClass::Unknown_18(bool arg)
 **	97 functions, appfile.py show app\client\mainview.cpp). The zone loader 0x5137F0 sits on the
 **	client's FAIL_IF lines 1974 / 1981 / 1983 (the lines above are left empty for the functions not yet rebuilt), with its
 **	neighbour 0x513B90 (gas%04d.ini's wind) after it, and 0x513700 (the stars, orbital%04d.ini) before it (HN2:
-**	clienttest's fake main view carries a StarField and an OrbitalManager for it).
+**	clienttest's fake main view carries a StarField and an OrbitalManagerClass for it).
 **	Client->Unknown_18() is ClientClass's slot +0x18 (0 in the base, 0x7268E0); SpaceClientClass's override returns the
 **	SpaceClientClass ('!sclient'). Its +0x1320 byte is LandClass::Create_Land's flag.
 **

@@ -7,7 +7,7 @@
 #include "gd_slider.h"		// GadgetSlider
 #include "..\..\wwlib\ref_ptr.h"	// RefCountPtr (SlotData)
 
-class UIInvClass;			// ui_inv.h's inventory window
+class InventoryInterface;			// ui_inv.h's inventory window
 class SlotDataClass;		// slot_data.h's
 class SlotDataEventDataChange;	// slot_data.h's (the signal's event)
 
@@ -16,7 +16,7 @@ class SlotDataEventDataChange;	// slot_data.h's (the signal's event)
 class GadgetInvSlider : public GadgetSlider	// NAME 5: the client's RTTI (the receiver of the callback 0xAFA3D8: MemberCallback<SlotDataClass, GadgetInvSlider, ...>)
 {
 public:
-	GadgetInvSlider(UIInvClass *inventory, LayerClass *layer);	// 0x669FB0 (FAIL_IFs '!Inventory' l.34, '!SlotData' l.37)  // NAME 2 builder [inventory]: the FAIL_IF's; NAME 1 [layer]: GadgetSlider's
+	GadgetInvSlider(InventoryInterface *inventory, LayerClass *layer);	// 0x669FB0 (FAIL_IFs '!Inventory' l.34, '!SlotData' l.37)  // NAME 2 builder [inventory 2, layer 2]: the FAIL_IF's
 	virtual ~GadgetInvSlider();						// +0x00 0x66A190 (deleting 0x66A160)
 	virtual bool Is_Over(float x, float y);			// +0x30 0x66A280 (the count refreshed, then the base's)  // NAME 1 [x, y]: GadgetClass's  // NAME 2 d24: override of the NAME 5 virtual
 	virtual void Set_Value(float val, bool arg2);		// +0xA4 0x66A2B0 (the base's, then the inventory scrolled: 0x62E940)  // NAME 1 [val, arg2]: GadgetSlider's  // NAME 2 d24: override of the NAME 5 virtual
@@ -25,7 +25,7 @@ public:
 	void Unknown_66A4E0(SlotDataEventDataChange *event, SlotDataClass *slot_data);	// 0x66A4E0 (FAIL_IF '!event' l.127: the signal's callback)  // NAME 3 agree qwen+sonnet [event, slot_data 1 neutral]: the FAIL_IF's / as ui_slot_data.cpp's
 	bool Is_Attached() { return(SliderObject.Peek() != NULL); }	// (inline: the FAIL_IFs '!Is_Attached()')  // NAME 2 builder: the FAIL_IFs'
 
-	UIInvClass *Inventory;								// +0x128 (FAIL_IF '!Inventory')  // NAME 2 builder: the FAIL_IF's
+	InventoryInterface *Inventory;								// +0x128 (FAIL_IF '!Inventory')  // NAME 2 builder: the FAIL_IF's
 	RefCountPtr<SlotDataClass> SlotData;				// +0x12C (the inventory's +0x98 through Create_Peek 0x66A530; FAIL_IF '!SlotData')  // NAME 3 agree qwen+sonnet: the FAIL_IF's
 	int SlotsPerNotch;									// +0x130 (FAIL_IF 'SlotsPerNotch <= 0')  // NAME 2 builder: the FAIL_IF's
 	int VisibleNotches;									// +0x134 (FAIL_IF 'VisibleNotches <= 0')  // NAME 2 builder: the FAIL_IF's

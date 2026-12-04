@@ -19,7 +19,7 @@
 #include "aux_player.h"	// the player's constructors (0x5C6F10 numbers them; <stdio.h> through aux_roots.h), before ui_missn.h
 #include "ui_missn.h"
 #include "..\shared\auxdata\auxdata.h"
-// (the FAIL_IFs' InterfaceMesh is the interface base's +0x84, Unknown5BB320Class::InterfaceMesh: sclient.h)
+// (the FAIL_IFs' InterfaceMesh is the interface base's +0x84, MeshInterfaceClass::InterfaceMesh: sclient.h)
 
 #include "aux_roots_types.h"				// DeltaMissionClass (after auxdata.h, as ui_buff.cpp)
 
@@ -52,7 +52,7 @@
 
 // 0x5C4170
 MissionInterface::MissionInterface(SpaceClientClass *client) :
-	Unknown5BB320Class(new UIMeshClass("TSI22A", 2), client),
+	MeshInterfaceClass(new UIMeshClass("TSI22A", 2), client),
 	DescriptionPanel(NULL),
 	StandardBttnTexture(NULL),
 	SelectedBttnTexture(NULL),
@@ -89,7 +89,7 @@ void MissionInterface::Unknown_7C(UIViewClass *view, bool arg)
 		UnknownC4->Unknown_7C(NULL, false);
 		REF_PTR_RELEASE(UnknownC4);
 	}
-	Unknown5BB320Class::Unknown_7C(view, arg);
+	MeshInterfaceClass::Unknown_7C(view, arg);
 	if (View) {
 		LayerClass layer((SceneClass *)View->Unknown_50(), (CameraClass *)View->Unknown_54());
 		UnknownC4 = new ViewUnknown34Class(View, layer);
@@ -123,7 +123,7 @@ void MissionInterface::Unknown_54()
 	FAIL_IF(!DescriptionPanel) return;
 
 	DescriptionPanel->Set_Hidden(true);
-	Unknown58.Add_Render_Object(DescriptionPanel, NULL);	// (InterfaceClass +0x58)
+	Unknown58.Add_Render_Object(DescriptionPanel, NULL);	// (InterfaceMemberClass +0x58)
 	TheFontManager->Add(InterfaceMesh->Peek_Mesh_Object());
 	TheFontManager->Add(DescriptionPanel);
 
@@ -189,7 +189,7 @@ void MissionInterface::Activate()
 {
 	if (!Active) {
 		InterfaceSortScopeClass sort(this);
-		Unknown5BB320Class::Activate();
+		MeshInterfaceClass::Activate();
 		UnknownBC = 0;
 		Unknown_5C5330(true);
 	}
@@ -203,7 +203,7 @@ void MissionInterface::Deactivate()
 			UnknownC4->Deactivate();
 		}
 		Select_Mission(-1);
-		Unknown5BB320Class::Deactivate();
+		MeshInterfaceClass::Deactivate();
 	}
 }
 
@@ -253,7 +253,7 @@ void MissionInterface::Unknown_60()
 		}
 	}
 	Unknown_5C6610();
-	Unknown5BB320Class::Unknown_60();
+	MeshInterfaceClass::Unknown_60();
 }
 
 // 0x5C4EA0

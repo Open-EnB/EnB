@@ -55,7 +55,7 @@ inline ChatWinStruct::~ChatWinStruct()
 }
 
 // 0x56F420
-ChatWindowInterface::ChatWindowInterface(SpaceClientClass *client, ChatHistoryClass *history, ChatGadgetClass *edit) :
+ChatWindowInterface::ChatWindowInterface(SpaceClientClass *client, ChatHistoryManager *history, ChatGadgetClass *edit) :  // NAME 2 builder [client 2, edit 2]
 	ChatPanelUIBase(client),
 	ChatHistory(history),
 	EntryGadget(edit),
@@ -240,13 +240,13 @@ void ChatWindowInterface::Deactivate()
 	EntryGadget->Enable(false);
 	if (UnknownB8->Peek_Scene()) UnknownB8->Remove();
 	EntryCursor->Hide();
-	InterfaceClass::Deactivate();
+	InterfaceMemberClass::Deactivate();
 }
 
 // 0x570260
 void ChatWindowInterface::Unknown_7C(UIViewClass *view, bool arg)
 {
-	InterfaceClass::Unknown_7C(view, arg);
+	InterfaceMemberClass::Unknown_7C(view, arg);
 	for (std::vector<ChatWinStruct *>::iterator it = ChatWindows.begin(); it != ChatWindows.end(); it++) {
 		ChatWinStruct *chat_win = *it; SceneClass * const &scene = Scene; chat_win->ChatWindow->Change_Scene(Create_Peek(scene));	// NAME 1 neutral [chat_win, scene]: neutral (D10)
 	}
@@ -293,7 +293,7 @@ bool ChatWindowInterface::Process_Input(int key)
 {
 	switch (key) {
 		case 1:
-			InterfaceClass::Get_Signal_Map().emit(this, ChatWindowInterfaceEvent(1));
+			InterfaceMemberClass::Get_Signal_Map().emit(this, ChatWindowInterfaceEvent(1));
 			break;
 		case 2:
 			Page_Up(1, 0);

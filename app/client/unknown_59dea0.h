@@ -14,7 +14,7 @@ public:
 	FoundersWindowClass(SpaceClientClass *client);				// 0x59DEA0 (deleting 0x59DEF0)  // NAME 3 agree qwen+sonnet [client]: the base's
 	virtual ~FoundersWindowClass();						// 0x59DF20
 	virtual void Unknown_54();							// +0x54 0x59DFA0 ('founders00a': the two buttons)
-	virtual bool Process_Input(int key);					// +0x68 0x59E110 (1 'yes': '/founder enable'; 2 'no')  // NAME 1 [key]: InterfaceClass's  // NAME 2 d24: override of the NAME 5 virtual
+	virtual bool Process_Input(int key);					// +0x68 0x59E110 (1 'yes': '/founder enable'; 2 'no')  // NAME 1 [key]: InterfaceMemberClass's  // NAME 2 d24: override of the NAME 5 virtual
 
 	GadgetClass *Buttons[2];							// +0xA0 'yes', 'no'  // NAME 3 agree qwen+sonnet: what they are
 };

@@ -17,8 +17,8 @@
 
 #include "slot_data_render.h"
 
-class GaugeGadgetClass;	// gd_gauge.h
-class ShortcutRangeGaugeClass;	// shortcut_range_gauge.h
+class GaugeGadget;	// gd_gauge.h
+class ShortcutRangeGauge;	// shortcut_range_gauge.h
 class SkillDataClass;
 class SlotDataGadget;
 
@@ -45,13 +45,13 @@ public:
 	void Set_Indicator(bool on, const RefCountPtr<RenderObjClass> &robj);	// 0x6A73C0 (onto or off the container)  // NAME 3 agree qwen+sonnet [on 1 neutral, robj 1 neutral]; was Unknown_6A73C0: neutral
 
 	RefCountPtr<RenderObjClass> ActiveIndicator;								// +0x2C ('itemon01')	// NAME 3 agree qwen+sonnet; was Unknown2C
-	GaugeGadgetClass *Unknown30;										// +0x30 (the 'REACTOR_BAR1' gauge)
+	GaugeGadget *Unknown30;										// +0x30 (the 'REACTOR_BAR1' gauge)  // NAME 2 builder
 	int Ability;														// +0x34 (the ability; -1)	// NAME 3 agree qwen+sonnet; was Unknown34
 	int SlotType;														// +0x38 (0 and 1: shortcuts, 2: the skill list)	// NAME 3 agree qwen+sonnet; was Unknown38
 	RefCountPtr<RenderObjClass> ValidityIndicator;						// +0x3C ('item_dark')  // NAME 2 builder: its assert
 	RefCountPtr<RenderObjClass> WrongTargetTypeIndicator;				// +0x40 ('item_noskill')  // NAME 2 builder: its assert
 	RefCountPtr<RenderObjClass> RechargeIndicator;						// +0x44 ('item_timer')  // NAME 2 builder: its assert
-	ShortcutRangeGaugeClass *RangeGauge;										// +0x48 (the range gauge)	// NAME 3 agree qwen+sonnet; was Unknown48
+	ShortcutRangeGauge *RangeGauge;										// +0x48 (the range gauge)	// NAME 3 agree qwen+sonnet; was Unknown48
 	float TargetDistance;													// +0x4C (the target's distance; -1)	// NAME 3 agree qwen+sonnet; was Unknown4C
 	float AbilityRange;													// +0x50 (the ability's range)	// NAME 3 agree qwen+sonnet; was Unknown50
 	unsigned int LastFlags;												// +0x54 (the flags last shown)	// NAME 3 agree qwen+sonnet; was Unknown54

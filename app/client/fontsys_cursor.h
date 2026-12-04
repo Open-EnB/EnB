@@ -22,13 +22,13 @@
 #include "..\..\wwlib\ref_ptr.h"
 #include "..\..\ww3d2\scene.h"
 
-class InterfaceClass;
+class InterfaceMemberClass;
 class FontSys;
 
 class FontSysCursor : public Rectangle3DClass  // NAME 5: thunk order A, binary.md 5.11; NAME 1 [FontSysCursor]: neutral (D10): what it is
 {
 public:
-	FontSysCursor(InterfaceClass *iface, const RefCountPtr<RenderObjClass> &unknown);	// 0x685860 (inlined in 0x685680; ret 8, unknown unused)  // NAME 3 agree qwen+sonnet [iface, unknown 1 neutral]: what it stores; neutral
+	FontSysCursor(InterfaceMemberClass *iface, const RefCountPtr<RenderObjClass> &unknown);	// 0x685860 (inlined in 0x685680; ret 8, unknown unused)  // NAME 3 agree qwen+sonnet [unknown 1, iface 2]: what it stores; neutral
 	private: virtual ~FontSysCursor(); public:														// 0x685960  // NAME 5: thunk order confirmed, binary.md 5.11
 
 	void Set_Scene(const RefCountPtr<SceneClass> &scene);						// 0x685A30 (taken out of its scene; the scene it is drawn into)  // NAME 3 agree qwen+sonnet [scene 3 agree]; was Unknown_685A30: what 0x6AB0F0 passes
@@ -36,9 +36,9 @@ public:
 	void Hide();															// 0x685DD0 (hidden: out of its scene)  // NAME 5: thunk order probable, binary.md 5.11
 
 	RefCountPtr<SceneClass> Scene;													// +0xF4  // NAME 3 agree qwen+sonnet: what it holds
-	InterfaceClass *Interface;															// +0xF8: for the sort scope (local_interface_sort.cpp's 0x6E0E80)  // NAME 3 agree qwen+sonnet; was Iface: what it holds
+	InterfaceMemberClass *Interface;															// +0xF8: for the sort scope (local_interface_sort.cpp's 0x6E0E80)  // NAME 3 agree qwen+sonnet; was Iface: what it holds
 };
 
-RefCountPtr<FontSysCursor> Unknown_685680(InterfaceClass *iface, const RefCountPtr<RenderObjClass> &unknown = NULL);	// 0x685680 (cdecl; the new cursor; unknown unused)  // NAME 3 agree qwen+sonnet [iface, unknown 1 neutral]: what 0x6AA810 passes
+RefCountPtr<FontSysCursor> Unknown_685680(InterfaceMemberClass *iface, const RefCountPtr<RenderObjClass> &unknown = NULL);	// 0x685680 (cdecl; the new cursor; unknown unused)  // NAME 3 agree qwen+sonnet [unknown 1, iface 2]: what 0x6AA810 passes
 
 #endif

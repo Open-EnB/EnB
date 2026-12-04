@@ -21,7 +21,7 @@ public:
 	virtual void Unknown_54();							// +0x54 0x5AB030 ('log00a', 'fa_log00a.ini': the buttons, the slider, the editor, the page entry)	// NAME 1 neutral
 	virtual void Activate();							// +0x58 0x5AB3F0 (activated: the page from the options, loaded)  // NAME 2 d24: override of the NAME 5 virtual
 	virtual void Unknown_60();							// +0x60 0x5AB510 (every frame)	// NAME 1 neutral
-	virtual bool Process_Input(int key);					// +0x68 0x5AB720 (the buttons 1-5, the editor 7, the entry's 8 and the slider 9)  // NAME 1 [key]: InterfaceClass's  // NAME 2 d24: override of the NAME 5 virtual
+	virtual bool Process_Input(int key);					// +0x68 0x5AB720 (the buttons 1-5, the editor 7, the entry's 8 and the slider 9)  // NAME 1 [key]: InterfaceMemberClass's  // NAME 2 d24: override of the NAME 5 virtual
 	void Previous_Page();								// 0x5AB9E0  // NAME 3 agree qwen+sonnet: what it does
 	void Next_Page();									// 0x5AB8B0  // NAME 3 agree qwen+sonnet: what it does
 	void Insert_Date_Stamp();									// 0x5ABB10 ('%B %d, %Y: ' at the cursor)  // NAME 3 agree qwen+sonnet; was Insert_Date: what it does

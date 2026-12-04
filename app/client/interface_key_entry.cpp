@@ -12,13 +12,13 @@ InterfaceKeyEntryStruct::InterfaceKeyEntryStruct(const KernelEventClass &event, 
 }
 
 // 0x721CC0
-void InterfaceKeyEntryStruct::Activate(InputDispatcherClass *dispatcher, RefCountClass *handler, InterfaceClass *iface)
+void InterfaceKeyEntryStruct::Activate(InputDispatcherClass *dispatcher, RefCountClass *handler, InterfaceMemberClass *iface)
 {
 	dispatcher->Unknown_429AF0(&Event, (InputActionClass *)handler, Data, iface);
 }
 
 // 0x721CF0
-void InterfaceKeyEntryStruct::Deactivate(InputDispatcherClass *dispatcher, InterfaceClass *iface)
+void InterfaceKeyEntryStruct::Deactivate(InputDispatcherClass *dispatcher, InterfaceMemberClass *iface)
 {
 	dispatcher->Unknown_429D90(&Event, iface);
 }

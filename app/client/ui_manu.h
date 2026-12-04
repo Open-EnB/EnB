@@ -8,12 +8,12 @@
 #include "ui_inv.h"		// UIInvRobjStripClass, the strips of slots
 #include "..\shared\duration.h"
 class GadgetClass;			// gadget.cpp's
-class CheckBoxGadgetClass;	// the check buttons (the tech level filters at +0x11C)
+class CheckGadgetClass;	// the check buttons (the tech level filters at +0x11C)
 class FontSys;		// fontmanager.h's text objects (+0x16C, +0x194)
 class StarbaseViewClass;		// sbaseview.cpp's starbase view (+0xAC)
 class GadgetSlider;	// gd_slider.cpp's slider (+0xB0)
 class DeltaContainer;
-class UIManuClass;
+class ManufacturingInterface;
 class UIManuListClass;		// a formula list of the target item's aux data
 class AuxDataName;
 
@@ -23,8 +23,8 @@ class AuxDataName;
 // One tech level filter (8 bytes, ten at +0x11C: levels 1..9, then all)
 struct UIManuRowStruct	// NAME 1: neutral (D10)
 {
-	CheckBoxGadgetClass *OnButton;						// +0x00 'T_LEV_ON_%02d' (slots +0x40 / +0x8C)  // NAME 3 agree qwen+sonnet; was Gadget: what it holds
-	CheckBoxGadgetClass *OffGadget;					// +0x04 'T_LEV_OFF_%02d'	// NAME 3 agree qwen+sonnet; was Unknown04
+	CheckGadgetClass *OnButton;						// +0x00 'T_LEV_ON_%02d' (slots +0x40 / +0x8C)  // NAME 3 agree qwen+sonnet; was Gadget: what it holds
+	CheckGadgetClass *OffGadget;					// +0x04 'T_LEV_OFF_%02d'	// NAME 3 agree qwen+sonnet; was Unknown04
 };
 
 // The levels of the category tree that 0x5B3B90 / 0x5B3CA0 / 0x5B3D70 walk, as far as they read them
@@ -74,58 +74,58 @@ enum
 
 // ui_manu.cpp's manufacturing window (0xBC8 bytes, tables 0xAF2D4C / 0xAF2D40 / 0xAF2D34; made by 0x69F8F0, sbaseview.cpp)
 // (natural alignment: the __int64 at +0xBB8 rounds the size up to 0xBC8, 0x69F8F0's new; no #pragma pack)
-class UIManuClass : public Unknown5BB320Class	// NAME 2 d24: class-from-file (D24) for app\client\ui_manu.cpp
+class ManufacturingInterface : public MeshInterfaceClass  // NAME 5 thunk confirmed; was UIManuClass: 6 of 21 slots land, chance 2.6e-10 (FS 2026-12-04)
 {
 public:
-	UIManuClass(StarbaseViewClass *view, const LayerClass &layer);	// 0x5AFA00 (0xBC8 bytes: 0x69F8F0's new)  // NAME 1 [view, layer]: what 0x69F8F0 passes
-	virtual ~UIManuClass();								// 0x5AFCD0 (slot 0x5AFCA0)
-	virtual void Unknown_54();							// 0x5AFFC0
+	ManufacturingInterface(StarbaseViewClass *view, const LayerClass &layer);	// 0x5AFA00 (0xBC8 bytes: 0x69F8F0's new)  // NAME 5 thunk confirmed [view 2, layer 2]
+	virtual ~ManufacturingInterface();								// 0x5AFCD0 (slot 0x5AFCA0)  // NAME 5 thunk confirmed
+	virtual void Unknown_54();							// 0x5AFFC0  // NAME 1 neutral
 	virtual void Activate();							// 0x5B0BB0  // NAME 2 d24: override of the NAME 5 virtual
 	virtual void Deactivate();							// 0x5B10A0	// NAME 5 thunk confirmed; was Unknown_5C: override of the slot the rows name (0x40182F, 0x403D5A, 0x40508D)
-	virtual void Unknown_60();							// 0x5B1230
-	virtual bool Process_Input(int key);					// 0x5B16C0  // NAME 1 [key]: InterfaceClass's  // NAME 2 d24: override of the NAME 5 virtual
-	virtual void Unknown_7C(UIViewClass *view, bool arg);	// 0x5B0B40 (InterfaceClass's, then the three sub-windows')  // NAME 1 [view, arg]: InterfaceClass's
+	virtual void Unknown_60();							// 0x5B1230  // NAME 1 neutral
+	virtual bool Process_Input(int key);					// 0x5B16C0  // NAME 1 [key]: InterfaceMemberClass's  // NAME 2 d24: override of the NAME 5 virtual
+	virtual void Unknown_7C(UIViewClass *view, bool arg);	// 0x5B0B40 (InterfaceMemberClass's, then the three sub-windows')  // NAME 1 neutral [view 1, arg 1]: InterfaceMemberClass's
 	void Unknown_5B1AF0(int index, bool show, const char *text);	// 0x5B1AF0 (FAIL_IF '!font', l.651): a text of Unknown_B81868 set and shown  // NAME 1 [index, show, text]: neutral
 	void Unknown_5B1C20(int level);						// 0x5B1C20: level picked again: the known formulas (G_ASSERT 'list', l.685)  // NAME 1 [level]: neutral; NAME 2 builder [list]: the assert's
 	void Unknown_5B1ED0(int row);						// 0x5B1ED0: row picked on level 3, its item id asked for  // NAME 1 [row]: neutral
 	void Unknown_5B2060(int index);						// 0x5B2060: entry index of the current level picked, the next level shown  // NAME 1 [index]: neutral
 	void Highlight_Row(int row);						// 0x5B21A0: the row's two texts highlighted when it is the current level's pick  // NAME 3 agree qwen+sonnet [row 1 neutral]; was Unknown_5B21A0: neutral
-	void Unknown_5B2230();								// 0x5B2230: the rows refilled (level 3: names; else the category buttons)
-	void Unknown_5B2820();								// 0x5B2820: no level, no picks, the slider to the top
+	void Unknown_5B2230();								// 0x5B2230: the rows refilled (level 3: names; else the category buttons)  // NAME 1 neutral
+	void Unknown_5B2820();								// 0x5B2820: no level, no picks, the slider to the top  // NAME 1 neutral
 	void Set_Slider_Top(int top);						// 0x5B28E0: the slider to row top  // NAME 3 agree qwen+sonnet [top 1 neutral]; was Unknown_5B28E0: neutral
 	void Update_Scroll_Position();								// 0x5B2950: the first row from the slider (the rows refilled when it moved)	// NAME 3 agree qwen+sonnet; was Unknown_5B2950
 	void Scroll_To_Pick();								// 0x5B2990: the slider moved to show the level 3 pick	// NAME 3 agree qwen+sonnet; was Unknown_5B2990
 	void Unknown_5B2A80(char *name, char *text, int index);	// 0x5B2A80: list entry index's name, else ""  // NAME 1 [name, text, index]: neutral
 	void Clear_List();								// 0x5B2B40: the list emptied	// NAME 3 agree qwen+sonnet; was Unknown_5B2B40
 	void Unknown_5B2BD0(bool arg);						// 0x5B2BD0 ('PrimaryCategories')  // NAME 1 [arg]: what 0x5B2060 passes
-	void Unknown_5B2FE0();								// 0x5B2FE0 ('PrimaryCategories')
+	void Unknown_5B2FE0();								// 0x5B2FE0 ('PrimaryCategories')  // NAME 1 neutral
 	void Update_Buttons();								// 0x5B2480: the category columns and the go button by the item's 'Validity' (0x5B1AF0 inlined twice)	// NAME 3 agree qwen+sonnet; was Unknown_5B2480
 	void Update_Category_Icon(int level);						// 0x5B42F0: the icon of a category column  // NAME 3 agree qwen+sonnet [level 1 neutral]; was Unknown_5B42F0: neutral
-	void Unknown_5B2F20();								// 0x5B2F20: the known formulas listed (level 3)
+	void Unknown_5B2F20();								// 0x5B2F20: the known formulas listed (level 3)  // NAME 1 neutral
 	void Unknown_5B3260(const UIManuListClass *list);			// 0x5B3260: the list filled from a formula list  // NAME 1 neutral [list 1]: (D10); not testable against the thunk order (the class has no anchor)
 	void Update_Previous_Attempts(bool force);					// 0x5B3580: the previous attempts listed  // NAME 3 agree qwen+sonnet [force 1 neutral]; was Unknown_5B3580: neutral
 	void Show_Previous_Attempts(bool all);						// 0x5B3640: to the previous attempts  // NAME 3 agree qwen+sonnet [all 1 neutral]; was Unknown_5B3640: neutral
-	void Unknown_5B3850();								// 0x5B3850: the level 3 pick's item id asked for
-	void Unknown_5B5320();								// 0x5B5320: the target's texts (lines 1517-1646)
-	void Unknown_5B4680();								// 0x5B4680: the picks set to the item's 'CurrentItemCategory'
-	void Unknown_5B4850();								// 0x5B4850: MANUFACTURE_ACTION 126 of 0 sent, the go button dimmed (0x5B1AF0 inlined twice)
+	void Unknown_5B3850();								// 0x5B3850: the level 3 pick's item id asked for  // NAME 1 neutral
+	void Unknown_5B5320();								// 0x5B5320: the target's texts (lines 1517-1646)  // NAME 1 neutral
+	void Unknown_5B4680();								// 0x5B4680: the picks set to the item's 'CurrentItemCategory'  // NAME 1 neutral
+	void Unknown_5B4850();								// 0x5B4850: MANUFACTURE_ACTION 126 of 0 sent, the go button dimmed (0x5B1AF0 inlined twice)  // NAME 1 neutral
 	void Set_Selection(int level1, int level2, int level3) { Unknown0B80[0] = level1; Unknown0B80[1] = level2; Unknown0B80[2] = level3; }	// (inline in 0x5B4680) the pick on each of the three levels  // NAME 2 builder [level1 2, level2 2, level3 2]: what it sets
 	AuxDataClass *Get_Target_Aux_Data() { return(TargetAuxData); }	// (inline in 0x5B3850) the aux data the lists are found in; measured, not attested: one inline call between the two finds of 0x5B3850 (after the first, or in the second's arguments) sends the first find's Cast out of line as the client's 0x5B7260 (none: both inline); at the other finds of the file it costs pairs (0x5B5320, 0x5B4B10), so only there, and only at the second find ("KnownFormula": the first reads TargetAuxData, identical code)  // device (D302): inline-helper, holds 0x5B3850, 0x5B1ED0  // NAME 2 builder
 	void Clear_All_Picks() { for (int i = 0; i < 4; i++) { Unknown0B80[i] = -1; } }	// (inline in 0x5B2820, 0x5B3640) no pick on the three levels nor in the list; in 0x5B3640 it is the one inline call between the two 'PreviousAttempts' finds that the client's code needs (the loop written out there: the first Cast inline)  // NAME 2 builder [i 1]
 	void Update_Buttons_And_Go_Button() { Update_Buttons(); Unknown_5B4850(); }	// (inline in 0x5B3640) the two calls that end 0x5B3640 (and 0x5B1C20, written out there); measured, not attested: exactly one inline call after 0x5B3640's second find sends that find's Cast out of line as the client's (none: inline; two: the whole find called)  // device (D302): inline-helper, holds 0x5B3640  // NAME 2 builder
 	void Unknown_5B39B0(int item_id);	// NAME 3 agree qwen+sonnet [item_id]
-	void Unknown_5B3E00();								// 0x5B3E00 ('PrimaryCategories')
+	void Unknown_5B3E00();								// 0x5B3E00 ('PrimaryCategories')  // NAME 1 neutral
 	void Unknown_5B4B10();								// 0x5B4B10: the cost and quality texts (lines 1473-1495)					// 0x5B39B0: MANUFACTURE_ITEM_ID 123 sent  // NAME 2 [item_id]: the packet's ItemID
 	void Start_Manufacture();								// 0x5B3A70: MANUFACTURE_ACTION 126 of 2 sent for the level 3 pick	// NAME 3 agree qwen+sonnet; was Unknown_5B3A70
 	bool Is_Category_Empty(UIManuNodeClass *tree, int a);	// 0x5B3B90: no item under the primary category a is flagged  // NAME 3 agree qwen+sonnet [tree 1 neutral, a 1 neutral]; was Unknown_5B3B90: neutral
 	bool Is_Subcategory_Empty(UIManuNodeClass *tree, int a, int b);	// 0x5B3CA0: the same under a / b  // NAME 3 agree qwen+sonnet [tree 1 neutral, a 1 neutral, b 1 neutral]; was Unknown_5B3CA0: neutral
 	bool Unknown_5B3D70(UIManuNodeClass *tree, int a, int b, int c);	// 0x5B3D70: the same for a / b / c  // NAME 1 [tree, a, b, c]: neutral
-	CheckBoxGadgetClass *Create_Tech_Level_Button(int id, const char *bttn_name, int tech_level, bool plain);	// 0x5B6410: a check button over the mesh's sub-object (FAIL_IFs '!bttn_name || !*bttn_name' l.1722, '!robj' l.1725)  // NAME 3 agree qwen+sonnet [bttn_name 2 builder, id 1 neutral, tech_level 1 neutral, plain 1 neutral]; was Unknown_5B6410: the FAIL_IF's / neutral
+	CheckGadgetClass *Create_Tech_Level_Button(int id, const char *bttn_name, int tech_level, bool plain);	// 0x5B6410: a check button over the mesh's sub-object (FAIL_IFs '!bttn_name || !*bttn_name' l.1722, '!robj' l.1725)  // NAME 3 agree qwen+sonnet [bttn_name 2 builder, id 1 neutral, tech_level 1 neutral, plain 1 neutral]; was Unknown_5B6410: the FAIL_IF's / neutral
 	bool Unknown_All_Levels_Checked();					// (inline in 0x5B67C0) every tech level filter checked  // NAME 1: neutral (D10)
 	void Set_Tech_Level_Filter(int tech_level, bool on, int source);	// 0x5B67C0: a tech level filter set (FAIL_IF l.1746, G_ASSERT 'source != USER_INPUT' l.1755)  // NAME 3 agree qwen+sonnet [tech_level 2 builder, source 3 agree, on 1 neutral]; was Unknown_5B67C0: the asserts' / neutral
 	void Unknown_5B6A80(bool on, int source);			// 0x5B6A80: every tech level filter set (G_ASSERT l.1808)  // NAME 3 agree qwen+sonnet [source, on 1 neutral]: the assert's / neutral
 	void Update_Filter_Buttons();								// 0x5B6CA0: the rows enabled at level 3 when nothing is pending	// NAME 3 agree qwen+sonnet; was Unknown_5B6CA0
-	void Unknown_5B6D30();								// 0x5B6D30: the filter request warning (FAIL_IFs '!Client' l.1834, '!Client->As_Space_Client()' l.1835)
+	void Unknown_5B6D30();								// 0x5B6D30: the filter request warning (FAIL_IFs '!Client' l.1834, '!Client->As_Space_Client()' l.1835)  // NAME 1 neutral
 	void Update_Category_Icons() { Update_Category_Icon(0); Update_Category_Icon(1); Update_Category_Icon(2); }	// (inline in 0x5B4680) the three columns' icons  // NAME 2 builder: what it does
 	StarbaseViewClass *StarbaseView;							// +0x0AC (the constructor's view)	// NAME 3 agree qwen+sonnet; was Unknown0AC
 	GadgetSlider *ListSlider;						// +0x0B0 (the list's slider: its +0xD4 the first row)	// NAME 3 agree qwen+sonnet; was Unknown0B0

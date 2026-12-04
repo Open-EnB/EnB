@@ -33,7 +33,7 @@ struct UIPTNewRowStruct  // NAME 1: neutral (D10)
 };
 
 // The news page (0xD4 bytes, tables 0xAF6244 / 0xAF6238 / 0xAF622C)
-class UIPTNewClass : public InterfaceClass	// NAME 2 d24: class-from-file (D24) for app\Client\ui_ptnew.cpp
+class UIPTNewClass : public InterfaceMemberClass	// NAME 2 d24: class-from-file (D24) for app\Client\ui_ptnew.cpp
 {
 public:
 	UIPTNewClass(UIViewClass *view, LayerClass *layer);	// 0x5DF970  // NAME 1 [view, layer]: as LoginInterface's
