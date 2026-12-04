@@ -2140,7 +2140,7 @@ void StarbaseShipCustomizeInterface::Unknown_61F1D0()
 	client->Send_Packet(&StarbaseReqPacketClass(id, 11, 0));
 }
 
-// NOT EXACT: inline-budget (explain.py's field-offset row is the copy's stores in another order; behaviour the client's, FN 2026-12-04; residue 101, 0.59, since its dead read went (D302); with it 0.78: the second copy's ShipCustPartClass::operator= 0x619320 out of line)
+// NOT EXACT: register-only (residue 5: the first style loop's esi / edi swapped; the environment map's client read through Unknown65B810ViewClass::Get_Client() spends the one unit after the second copy that sends its ShipCustPartClass::operator= 0x619320 out of line, as D6's removed dead read did; IB 2026-12-04)
 // @0x61F250
 void StarbaseShipCustomizeInterface::Unknown_61F250(ShipCustomizationDesc *desc, ShipRecustomizationCostClass *cost, int a, int b, int c, int d)	// NAME 1 neutral
 {
@@ -2156,7 +2156,7 @@ void StarbaseShipCustomizeInterface::Unknown_61F250(ShipCustomizationDesc *desc,
 	}
 	RecustomizationCost = *cost;
 	Unknown_61AFC0();
-	Unknown_6211D0(SBaseView->Client->Peek_Environment_Map_Manager());
+	Unknown_6211D0(SBaseView->Get_Client()->Peek_Environment_Map_Manager());
 	Unknown_61F180();
 	Unknown_621390(Unknown318, DecalLibrary);
 	Unknown_61F180();
