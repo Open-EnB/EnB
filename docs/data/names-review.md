@@ -9,9 +9,9 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 |---|---|---|---|
 | 5 | the client names it (a string, RTTI, an assert, `__FILE__`, the thunk order) | 3634 | 644 |
 | 4 | unused | 0 | 0 |
-| 3 | two models agree, and the name follows the conventions | 6156 | 0 |
-| 2 | one namer's description of what it is or does | 9108 | 3052 |
-| 1 | does not describe: a placeholder, a filler name (untagged declarations score 1 too: declcensus.py) | 17479 | 4785 |
+| 3 | two models agree, and the name follows the conventions | 6155 | 0 |
+| 2 | one namer's description of what it is or does | 9110 | 3052 |
+| 1 | does not describe: a placeholder, a filler name (untagged declarations score 1 too: declcensus.py) | 17480 | 4785 |
 
 ## For review (score 3 and below)
 
@@ -2750,6 +2750,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `object` | `app/client/fontsys.h:66` | neutral (D10) |
 | 1 | `Unknown_6D6390` | `app/client/fontsys.h:67` | neutral (D10) |
 | 1 | `unknown` | `app/client/fontsys.h:69` | neutral (D10) |
+| 1 | `i` | `app/client/fontsys.h:73` | neutral: parameter of Clear_Revealed_Letters |
 | 1 | `Unknown_6D5140` | `app/client/fontsys.h:75` | neutral (D10) |
 | 1 | `Unknown_6CE7D0` | `app/client/fontsys.h:76` | neutral (D10) |
 | 1 | `Unknown_6D5A80` | `app/client/fontsys.h:78` | neutral (D10) |
@@ -13520,7 +13521,6 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown270` | `app/client/unknown_6cce60.cpp:163` | untagged neutral name |
 | 1 | `Unknown_6CDAB0` | `app/client/unknown_6cce60.cpp:225` | untagged neutral name |
 | 1 | `Unknown2F4` | `app/client/unknown_6cce60.cpp:232` | untagged neutral name |
-| 1 | `Unknown4C5` | `app/client/unknown_6cce60.cpp:268` | untagged neutral name |
 | 1 | `UnknownFontSys254Struct` | `app/client/unknown_6cce60.cpp:271` | neutral (D10): FontSys +0x254..+0x2B0 as the sub-object the client resets through its own pointer (the stores 0x6D5170 repeats in this order; as this-> members VC6 keeps Change_Text's seven loads / stores below the earlier member stores); provisional view until fontsys.h holds it |
 | 1 | `Reset` | `app/client/unknown_6cce60.cpp:271` | neutral (D10): FontSys +0x254..+0x2B0 as the sub-object the client resets through its own pointer (the stores 0x6D5170 repeats in this order; as this-> members VC6 keeps Change_Text's seven loads / stores below the earlier member stores); provisional view until fontsys.h holds it |
 | 1 | `Unknown00` | `app/client/unknown_6cce60.cpp:271` | untagged neutral name |
@@ -13529,6 +13529,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown20` | `app/client/unknown_6cce60.cpp:271` | untagged neutral name |
 | 1 | `Unknown0C` | `app/client/unknown_6cce60.cpp:272` | untagged neutral name |
 | 1 | `unknown` | `app/client/unknown_6cce60.cpp:277` | untagged neutral name |
+| 1 | `Unknown4C5` | `app/client/unknown_6cce60.cpp:286` | untagged neutral name |
 | 1 | `Unknown470` | `app/client/unknown_6cce60.cpp:299` | untagged neutral name |
 | 1 | `Unknown444` | `app/client/unknown_6cce60.cpp:314` | untagged neutral name |
 | 1 | `Unknown_6CE4E0` | `app/client/unknown_6cce60.cpp:407` | untagged neutral name |
@@ -22438,6 +22439,8 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `EffectInfoStruct::EffectType` | `app/client/unknown_6ca0c0.h:7` | the client's ini words |
 | 2 | `EffectInfoStruct::Direction` | `app/client/unknown_6ca0c0.h:33` | the client's ini words |
 | 2 | `font` | `app/client/unknown_6cce60.cpp:67` | builder |
+| 2 | `font` | `app/client/unknown_6cce60.cpp:333` | builder: the font it prints with |
+| 2 | `font` | `app/client/unknown_6cce60.cpp:333` | builder: parameter of font |
 | 2 | `Class_ID` | `app/client/unknown_6e1ab0.h:32` | E&B's class id |
 | 2 | `CosSize` | `app/client/unknown_7196c0.h:15` | builder: the G_ASSERT's 'cos_occluder_size' |
 | 2 | `Info` | `app/client/unknown_7196c0.h:20` | InfoCount's |
@@ -30751,7 +30754,6 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 3 | `Add_Pass` | `app/client/unknown_6bb7e0.h:30` | agree qwen+sonnet; was Unknown_6BB8E0: what Unknown_18 passes |
 | 3 | `Remove_Pass` | `app/client/unknown_6bb7e0.h:31` | agree qwen+sonnet; was Unknown_6BBA20: what Unknown_20 passes |
 | 3 | `PassList` | `app/client/unknown_6bb7e0.h:33` | agree qwen+sonnet; was Passes: what it holds |
-| 3 | `Print_Text` | `app/client/unknown_6cce60.cpp:264` | agree qwen+sonnet: what it does |
 | 3 | `Set_Opaque_Color` | `app/client/unknown_6cce60.cpp:272` | agree qwen+sonnet: what it does; the colour and its alpha through one pointer (the client schedules the alpha store above the three fstp: one base, no alias) |
 | 3 | `Set_Color` | `app/client/unknown_6e1ab0.h:33` | agree qwen+sonnet: what it does |
 | 3 | `Set_Size` | `app/client/unknown_6e1ab0.h:34` | agree qwen+sonnet: what it does |
