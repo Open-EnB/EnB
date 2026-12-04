@@ -156,9 +156,9 @@ void UIRadioJoinClass::Unknown_5EB140()
 			break;
 	}
 }
-static inline const std::string &Channel_Text(const std::string &text) { return(text); }	// not the client's: a codeless layer (D272) after the final temporary's constructor, as string1 / string2 have their operator= after theirs: its _Tidy is called and its assign inlines as the client's
+
 // 0x5EB2F0
-// the final chat string: the char* temporary, passed through Channel_Text
+// the final chat string: the char* temporary; the pending flag through Set_Request_Pending (an inline unit after it)
 void UIRadioJoinClass::Unknown_5EB2F0()
 {
 	SpaceClientClass *sclient = Client->As_Space_Client();	// NAME 1: neutral (D10)
@@ -178,8 +178,8 @@ void UIRadioJoinClass::Unknown_5EB2F0()
 	packet.Unknown24 = std::string(Entry->Get_Text());
 	packet.Unknown34 = std::string("");
 	Client->Send_Packet(&packet);
-	chat->Unknown_5680B0(Channel_Text(std::string(Entry->Get_Text())));
-	chat->RequestPending = true;
+	chat->Unknown_5680B0(std::string(Entry->Get_Text()));
+	chat->Set_Request_Pending(true);
 }
 
 /*

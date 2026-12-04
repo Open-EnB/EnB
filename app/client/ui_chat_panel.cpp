@@ -1292,13 +1292,13 @@ void ChatPanelInterface::Unknown_5679A0(int event, const std::string &channel, c
 			UnknownFC = 8;
 			SoundLibrary::Play_2D_Sound("success_1.wav", 2);
 			Unknown224 = true;
-			RequestPending = false;
+			Set_Request_Pending(false);
 			break;
 		case 7:
 			if (strcmp(PrivateChannelName.c_str(), channel.c_str()) != 0) Unknown224 = false;
 			if (flag) {
 				SoundLibrary::Play_2D_Sound("success_1.wav", 2);
-				RequestPending = false;
+				Set_Request_Pending(false);
 			}
 			break;
 		case 8:
@@ -1324,14 +1324,14 @@ void ChatPanelInterface::On_Chat_Error(int code)
 	switch (code) {
 		case 12:
 			Set_Window(6);
-			RequestPending = false;
+			Set_Request_Pending(false);
 			return;
 		case 13:
 			Set_Window(7);
 			break;
 		case 2:
 			Set_Window(4);
-			Unknown_5680B0(std::string("")); ChannelList.size(); ChannelList.size();	// device (D302): dead-read, holds 0x567DF0 (two of three left with Set_Window)
+			Unknown_5680B0(std::string("")); ChannelList.size();	// device (D302): dead-read, holds 0x567DF0 (one of three left with Set_Window and Set_Request_Pending)
 			break;
 		case 10:
 			Set_Window(3);
@@ -1341,7 +1341,7 @@ void ChatPanelInterface::On_Chat_Error(int code)
 			return;
 	}
 	SoundLibrary::Play_2D_Sound("cost.wav", 2);
-	RequestPending = false;
+	Set_Request_Pending(false);
 }
 
 // 0x5680B0
