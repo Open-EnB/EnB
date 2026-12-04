@@ -66,9 +66,9 @@ static const float Unknown_AEF0EC = 2.0f;			// NAME 1: neutral (D10): what 0x546
 // 'Validity': ManufacturingLabAuxData's DeltaTemplate<UnknownB01394Enum> (aux_roots.h; its per-class global 0xC41640)
 
 
-// The field if it is set, else NULL, through two inline layers: with them the client's finds 0x546780 / 0x5467F0 stay out of line in 0x545E40 (the root copied after the AuxDataName: the client's registers; IB1) // device (D302): inline-layer x2, holds 0x5458B0 0x545E40
-template<class C> inline C *Unknown_Find_Valid_Field(DeltaContainer *const &root, const char *name) { AuxDataName n(name); DeltaContainer *r = root; C *t = Unknown_Find_Field<C>(r, n); if (t && t->Is_Valid()) return(t); return(NULL); }	// NAME 1: neutral (D10)  // NAME 1 [root, name, n, r, t]: neutral
-template<class C> inline C *Unknown_Find_Valid(DeltaContainer *const &root, const char *name) { return(Unknown_Find_Valid_Field<C>(root, name)); }	// NAME 1: neutral (D10)  // NAME 1 [root, name]: neutral
+
+
+
 
 // 'Mode': ManufacturingLabAuxData's DeltaTemplate<UnknownB013ECEnum> (aux_roots.h; its per-class global 0xC41634)
 
@@ -653,23 +653,21 @@ void UIAnalyzeClass::Unknown_545D30()
 	CategoryIcons[2]->Set_Hidden(true);
 }
 
-// The finds through Unknown_Find_Valid (two inline layers, the file's top): out of line as the client's // device (D302): inline-layer x2, holds 0x545E40
+// 0x545E40: both finds through Unknown_Find_Set_Field (out of line as the client's 0x546780 / 0x5467F0), the values through Get_Value(), the three icons through the class's inline Update_Category_Icons
 // @0x545E40
 void UIAnalyzeClass::Unknown_545E40()
 {
-	DeltaTemplate<UnknownB0122CEnum> *current = Unknown_Find_Valid<DeltaTemplate<UnknownB0122CEnum> >(TargetAuxData, "CurrentItemCategory");  // NAME 2 builder
+	DeltaTemplate<UnknownB0122CEnum> *current = Unknown_Find_Set_Field<DeltaTemplate<UnknownB0122CEnum> >(TargetAuxData, "CurrentItemCategory");  // NAME 2 builder
 	if (current) {
-		DeltaItemArrayClass<DeltaPrimaryCategoryClass> *categories = Unknown_Find_Valid<DeltaItemArrayClass<DeltaPrimaryCategoryClass> >(TargetAuxData, "PrimaryCategories");	// NAME 2 builder: the PrimaryCategories field
+		DeltaItemArrayClass<DeltaPrimaryCategoryClass> *categories = Unknown_Find_Set_Field<DeltaItemArrayClass<DeltaPrimaryCategoryClass> >(TargetAuxData, "PrimaryCategories");	// NAME 2 builder: the PrimaryCategories field
 		if (categories) {
 			for (unsigned int a = 0; a < categories->Children.size(); a++) {
 				DeltaPrimaryCategoryClass *primary = (DeltaPrimaryCategoryClass *)categories->Children[a];
 				for (unsigned int b = 0; b < primary->Categories.Children.size(); b++) {
 					ItemCategoryData *category = (ItemCategoryData *)primary->Categories.Children[b];  // NAME 2 builder
 					for (unsigned int c = 0; c < category->Subcategories.Children.size(); c++) {
-						if (current->Value == ((ItemSubcategoryData *)category->Subcategories.Children[c])->ID.Value) {
-							Unknown_5461C0(0, a, -1, -1);
-							Unknown_5461C0(1, a, b, -1);
-							Unknown_5461C0(2, a, b, c);
+						if (current->Get_Value() == ((ItemSubcategoryData *)category->Subcategories.Children[c])->ID.Get_Value()) {
+							Update_Category_Icons(a, b, c);
 							return;
 						}
 					}

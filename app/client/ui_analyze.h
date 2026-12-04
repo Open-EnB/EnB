@@ -43,6 +43,7 @@ public:
 	void Unknown_545E40();								// 0x545E40: the category icons set to the item's 'CurrentItemCategory'
 	void Unknown_546000();								// 0x546000: the category columns and their icons hidden
 	void Show_Failure_Message();								// 0x546090: the item's 'FailureMessage' shown	// NAME 3 agree qwen+sonnet; was Unknown_546090
+	void Update_Category_Icons(int a, int b, int c) { Unknown_5461C0(0, a, -1, -1); Unknown_5461C0(1, a, b, -1); Unknown_5461C0(2, a, b, c); }	// device (D302): inline-helper, holds 0x545E40 (provisional, C13: the one inline call 0x545E40 lacks after its last find; ui_manu's sister 0x5B4680 lacks two, its picks setter and its icons update)	// NAME 2 builder [a 2, b 2, c 2]: the three columns' icons for the pick (as ui_manu.cpp's Update_Category_Icon per level)
 	void Unknown_5461C0(int level, int a, int b, int c);	// 0x5461C0: the icon of a category column (as ui_manu.cpp's 0x5B42F0)  // NAME 1 [level, a, b, c]: neutral
 
 	LayerClass Unknown0AC;								// +0x0AC (the constructor's layer)
