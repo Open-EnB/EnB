@@ -265,10 +265,10 @@ void FontSys::Update_Effect(EffectInfoStruct *effect)
 						}
 					}
 				} else {
-					float extent = attach->Get_Bounding_Box().Extent.X;
+					AABoxClass bounds; bounds.Extent.X = attach->Get_Bounding_Box().Extent.X;	// NAME 2 builder: the attached sub-object's box; the client's 24-byte slot at [esp+0x24]: only Extent.X (0x30) is written (0x6CAE6B) and read (0x6CAE74); CYCLE's half shares the Center half
 					float width, height;
 					style->Unknown_6D5B10(width, height);
-					int box = (int)(extent * 1.9f);
+					int box = (int)(bounds.Extent.X * 1.9f);	// NAME 2 builder: the box's width on screen, 1.9 times its X extent
 					float box_width = (float)box;
 					if (width > box_width) {
 						float move = step / style->Unknown4DC;
@@ -295,17 +295,15 @@ void FontSys::Update_Effect(EffectInfoStruct *effect)
 		// toward Info.Target (screen fractions), relative to the object's position
 		style->Unknown4C5 = false;
 		float step = (float)delta * effect->Speed * 0.02f;
-		float x, y;
+		float x, y; Vector3 pos;	// NAME 2 builder [x, y, pos]: the way left to the target, and where the text is; the client keeps y in pos.Y ([esp+0x40]) in both arms and reads Get_Position's result through eax (0x6CB00B)
 		if (style->UseAbsolutePosition) {
-			x = style->Unknown464[0];
-			y = style->Unknown464[1];
+			pos.X = style->Unknown464.X;
+			pos.Y = style->Unknown464.Y;
 		} else {
-			Vector3 pos = style->Get_Position();
-			x = pos.X;
-			y = pos.Y;
+			pos = style->Get_Position();
 		}
-		x = style->Info.Target.X * 640.0f - x;
-		y = style->Info.Target.Y * 480.0f - y;
+		x = style->Info.Target.X * 640.0f - pos.X;
+		y = style->Info.Target.Y * 480.0f - pos.Y;
 		if (style->Position.X == x && style->Position.Y == y) {
 			Set_Complete(true);
 			return;
@@ -696,6 +694,19 @@ void FontSys::Update_Effect(EffectInfoStruct *effect)
 **	fontmanager.h types as floats what this function reads and writes so: CurrentColor.Unknown0C (alpha), TargetColor.Color
 **	(0..1), ScrollDistance (SCROLL's distance), Unknown488 (SHAKE's offset). 0x6CE4E0 (the font switch) is in unknown_6cce60.cpp.
 **
+**	FO (run 2026-12-04): the frame is the client's 0x38 (was 0x2C; masked 27 -> 24, raw 260 -> 26, the unwind funclets
+**	equal): SCROLL LEFT's box is an AABoxClass local whose Extent.X alone is written, the lone slot at [esp+0x30] of a
+**	24-byte object at 0x24 (0x6CAE6B / 0x6CAE74; a whole copy has the frame too but its two Vector3 copy expansions
+**	turn CYCLE's X sum, 0x6CB82A: 30; a Vector3 extent shares MOVE's slot and leaves 0x2C); MOVE's position is a
+**	Vector3 set per arm: X / Y from Unknown464 (y kept at pos.Y, [esp+0x40], 0x6CAFF9), or assigned from Get_Position,
+**	whose temporary VC6 packs onto pos itself (lea edx, [esp+0x3c]; fld [eax]; the Y copied onto itself, 0x6CB010).
+**	Left (24): r43 / r46 / r49 13 (below), DOWN's wipe compares 5, three scheduled movs (0x6CBEBB, 0x6CC089, 0x6CC40B).
+**	RANDLETTER's appends (r43 / r46 / r49): the client's four random-order sites share one tail from cmp bl, [m_NullChar]
+**	(0x6CA9B1; a memory compare, where the unmerged RIGHT / LEFT sites reload al first: the merge is made before codegen)
+**	and store [buf + len] at the three later sites, [len + buf] at the first and in the RIGHT / LEFT loops; ours stores
+**	[len + buf] at all six in every form tried (about 150: locals live or dead, char locals and copies, references,
+**	pointers, inline layers, codeless expansions, continue / else-if / flag loop bodies). The order is state, not
+**	spelling: in the exact Split_Four 0x6C2A10 the one site flips with a second char variable, and again at four live ints.
 **	SB (run 2026-12-04): the +0x404 stores through FontSys::Set_Complete(bool), an inline member beside Is_Complete (264 -> 85;
 **	through style-> 87, only the true stores 99, only the false ones 168); the file-local Rebuild_Texture written out at its
 **	three sites and STRETCH's "..." through Append_Ellipsis (both the same bytes). STAY's reveal reset through
