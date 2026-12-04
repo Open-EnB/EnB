@@ -4756,10 +4756,10 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown_BE7C70` | `app/client/mousetbl.h:26` | neutral (D10) |
 | 1 | `Unknown_7228C0` | `app/client/mousetbl.h:28` | neutral (D10) |
 | 1 | `Unknown_723150` | `app/client/mousetbl.h:29` | neutral (D10) |
-| 1 | `Unknown_7EE690` | `app/client/mv3dsnd.cpp:225` | untagged neutral name |
-| 1 | `Unknown_7EDAD0` | `app/client/mv3dsnd.cpp:229` | untagged neutral name |
-| 1 | `Unknown_7EE700` | `app/client/mv3dsnd.cpp:234` | untagged neutral name |
-| 1 | `Unknown_7EDB60` | `app/client/mv3dsnd.cpp:238` | untagged neutral name |
+| 1 | `Unknown_7EE690` | `app/client/mv3dsnd.cpp:180` | untagged neutral name |
+| 1 | `Unknown_7EDAD0` | `app/client/mv3dsnd.cpp:184` | untagged neutral name |
+| 1 | `Unknown_7EE700` | `app/client/mv3dsnd.cpp:189` | untagged neutral name |
+| 1 | `Unknown_7EDB60` | `app/client/mv3dsnd.cpp:193` | untagged neutral name |
 | 1 | `Delimiters` | `app/client/mv3dview.cpp:26` | strtok's |
 | 1 | `TestSection` | `app/client/mv3dview.cpp:27` | what it holds |
 | 1 | `Movies` | `app/client/mv3dview.cpp:28` | what it holds |
@@ -19613,7 +19613,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `Self` | `app/client/mouse_targeting.h:38` | 0x7B7880 records its priority apart |
 | 2 | `Mouse` | `app/client/mouse_targeting.h:41` | what it holds |
 | 2 | `TargetPriority` | `app/client/mouse_targeting.h:43` | what it holds |
-| 2 | `entry_section` | `app/client/mv3dsnd.cpp:155` | builder: the section name built as section "\\" entry; 248 bytes from the client frame (slots 0x4C / 0x144) |
+| 2 | `entry_section` | `app/client/mv3dsnd.cpp:110` | builder: the section name built as section "\\" entry; 248 bytes from the client frame (slots 0x4C / 0x144) |
 | 2 | `MeshSoundClass` | `app/client/mv3dview.h:30` | d24: class-from-file (D24) for meshsnd.cpp |
 | 2 | `mesh` | `app/client/mv3dview.h:35` | builder: parameter of Start |
 | 2 | `Set_Start_Frame` | `app/client/mv3dview.h:39` | builder: StartFrame's setter |
