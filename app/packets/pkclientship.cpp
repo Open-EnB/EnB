@@ -24,7 +24,7 @@ int ClientShipPacketClass::Get_Data_Size()
 	return(sizeof(ShipID));
 }
 
-int ClientShipPacketClass::Print(char *buffer, int)
+int ClientShipPacketClass::Get_Debug_String(char *buffer, int)  // NAME 5 thunk confirmed [buffer 2]; was Print
 {
 	return(sprintf(buffer, "%s {ShipID=%d}", "Client_Ship", ShipID));
 }

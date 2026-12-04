@@ -43,7 +43,7 @@ int GMDestroyItemRequestPacketClass::Get_Data_Size()
 	return(ItemName.length() + 1 + sizeof(Unknown0C) + sizeof(int));
 }
 
-int GMDestroyItemRequestPacketClass::Print(char *buffer, int)
+int GMDestroyItemRequestPacketClass::Get_Debug_String(char *buffer, int)  // NAME 5 thunk confirmed [buffer 2]; was Print
 {
 	return(sprintf(buffer, "GM Destroy Item { Item Name = %s }", ItemName.c_str()));
 }

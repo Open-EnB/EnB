@@ -30,7 +30,7 @@ int AvatarDescPacketClass::Get_Data_Size()
 	return(sizeof(GameID) + sizeof(Desc));
 }
 
-int AvatarDescPacketClass::Print(char *buffer, int)
+int AvatarDescPacketClass::Get_Debug_String(char *buffer, int)  // NAME 5 thunk confirmed [buffer 2]; was Print
 {
 	return(sprintf(buffer, "%s {GameID=%d AvatarName=%s}", "Avatar Description", GameID, Desc.First_Name));
 }

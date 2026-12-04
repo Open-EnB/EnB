@@ -27,7 +27,7 @@ public:
 	virtual PacketClass *Encode();	// +0x04 0x863A50  // NAME 5: thunk order confirmed, binary.md 5.11
 	virtual bool Process_Packet(void *client);	// +0x08 0x869360 (clientstub.cpp)
 	virtual int Get_Data_Size();	// +0x0C 0x863B80
-	virtual int Print(char *buffer, int len);	// +0x10 0x863BB0
+	virtual int Get_Debug_String(char *buffer, int len);	// +0x10 0x863BB0  // NAME 5 thunk confirmed [buffer 2, len 2]; was Print
 	virtual int Get_Type();	// +0x28 0x863B60  // NAME 2: as TaskStartPacketClass's
 
 	char *Data;	// +0x0C (DataSize bytes: a message's header and payload)  // NAME 2: what it holds
@@ -49,7 +49,7 @@ public:
 	virtual PacketClass *Encode();	// +0x04 0x863ED0  // NAME 5: thunk order confirmed, binary.md 5.11
 	virtual bool Process_Packet(void *client);	// +0x08 0x869390 (clientstub.cpp)
 	virtual int Get_Data_Size();	// +0x0C 0x864000
-	virtual int Print(char *buffer, int len);	// +0x10 0x864030
+	virtual int Get_Debug_String(char *buffer, int len);	// +0x10 0x864030  // NAME 5 thunk confirmed [buffer 2, len 2]; was Print
 	virtual int Get_Type();	// +0x28 0x863FE0  // NAME 2: as TaskStartPacketClass's
 
 	char *Data;	// +0x0C (DataSize bytes: a message's header and payload)  // NAME 2: what it holds

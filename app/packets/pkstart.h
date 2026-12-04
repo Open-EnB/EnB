@@ -27,7 +27,7 @@ public:
 	virtual PacketClass *Encode();	// +0x04 0x8A6730  // NAME 5: thunk order confirmed, binary.md 5.11
 	virtual bool Process_Packet(void *client);	// +0x08 0x733440 (cpacket.cpp, register-only residue)
 	virtual int Get_Data_Size();	// +0x0C 0x8A67F0
-	virtual int Print(char *buffer, int len);	// +0x10 0x8A6810
+	virtual int Get_Debug_String(char *buffer, int len);	// +0x10 0x8A6810  // NAME 5 thunk confirmed [buffer 2, len 2]; was Print
 	int Get_Player_ID() { return(PlayerID); }	// (inline: Process_Packet 0x733440 reads the id through it, the client's eax before the START_ACK temporary)  // NAME 2 builder: what it returns, after the member
 
 	int PlayerID;	// +0x0C  // NAME 3 agree qwen+sonnet: (2 gen) / the client's Print text 'PlayerID='
@@ -42,7 +42,7 @@ public:
 	virtual PacketClass *Encode();	// +0x04 0x8A6940  // NAME 5: thunk order confirmed, binary.md 5.11
 	virtual bool Process_Packet(void *client);	// +0x08 0x867B90 (clientstub.cpp l.29)
 	virtual int Get_Data_Size();	// +0x0C 0x8A6A00
-	virtual int Print(char *buffer, int len);	// +0x10 0x8A6A20
+	virtual int Get_Debug_String(char *buffer, int len);	// +0x10 0x8A6A20  // NAME 5 thunk confirmed [buffer 2, len 2]; was Print
 
 	int PlayerID;	// +0x0C  // NAME 3 agree qwen+sonnet: (2 gen) / the client's Print text 'PlayerID='
 };

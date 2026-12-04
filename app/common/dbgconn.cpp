@@ -85,7 +85,7 @@ VirtualPacketClass *DebugConnection::Receive_Packet()
 int DebugConnection::Describe(VirtualPacketClass *packet, const char *label)
 {
 	int len = sprintf(Buffer, "%8s\t", label);
-	return(len + packet->Print(Buffer + len, 0x800 - len));
+	return(len + packet->Get_Debug_String(Buffer + len, 0x800 - len));
 }
 
 int DebugConnection::Describe(PacketClass *packet, const char *label)
@@ -127,7 +127,7 @@ int TimedLogConnectionClass::Describe(VirtualPacketClass *packet, const char *la
 	unsigned int now = Get_Milliseconds();
 	int len = Format_Time(Buffer, now - StartTime);
 	len += sprintf(Buffer + len, "\t%8s\t%8u\t%4d\t", label, packet->Serial, packet->Get_Data_Size() + 4);
-	len += packet->Print(Buffer + len, 0x800 - len);
+	len += packet->Get_Debug_String(Buffer + len, 0x800 - len);
 	return(len + sprintf(Buffer + len, "\t time=%u", now));
 }
 
@@ -314,7 +314,7 @@ bool PacketStatsConnection::Send_Packet(VirtualPacketClass *packet)
 	if (packet != 0) {
 		char text[0x800];
 		text[0] = 0;
-		packet->Print(text, 0x7FF);
+		packet->Get_Debug_String(text, 0x7FF);
 		text[0x7FF] = 0;
 		char *name = strtok(text, "{");
 		Record_Sent(name, packet->Get_Data_Size() + 4);
@@ -330,7 +330,7 @@ VirtualPacketClass *PacketStatsConnection::Receive_Packet()
 	}
 	char text[0x800];
 	text[0] = 0;
-	packet->Print(text, 0x7FF);
+	packet->Get_Debug_String(text, 0x7FF);
 	text[0x7FF] = 0;
 	char *name = strtok(text, "{");
 	Record_Received(name, packet->Get_Data_Size() + 4);

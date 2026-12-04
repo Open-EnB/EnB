@@ -30,7 +30,7 @@ int GameEditorAddPacketClass::Get_Data_Size()
 	return(sizeof(GameID) + sizeof(Type) + sizeof(Radius));
 }
 
-int GameEditorAddPacketClass::Print(char *buffer, int)
+int GameEditorAddPacketClass::Get_Debug_String(char *buffer, int)  // NAME 5 thunk confirmed [buffer 2]; was Print
 {
 	return(sprintf(buffer, "%s {GameID=%d Type=%d Radius=%f}", "GameEditorAdd", GameID, Type, Radius));
 }

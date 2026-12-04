@@ -66,7 +66,7 @@ int FindMemberPacketClass::Get_Data_Size()
 	return(size);
 }
 
-int FindMemberPacketClass::Print(char *buffer, int len)
+int FindMemberPacketClass::Get_Debug_String(char *buffer, int len)  // NAME 5 thunk confirmed [buffer 2, len 2]; was Print
 {
 	return(_snprintf(buffer, len, "%s {NumPlayers=%d}", NumPlayers));
 }

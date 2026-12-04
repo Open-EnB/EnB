@@ -91,7 +91,7 @@ int ChatProxyLoginPacketClass::Get_Data_Size()
 	return(Get_Size_Strings(Unknown58) + size);
 }
 
-int ChatProxyLoginPacketClass::Print(char *buffer, int len)
+int ChatProxyLoginPacketClass::Get_Debug_String(char *buffer, int len)  // NAME 5 thunk confirmed [buffer 2, len 2]; was Print
 {
 	return(_snprintf(buffer, len, "ChatProxyLoginPacketClass"));
 }
@@ -183,7 +183,7 @@ void ChatProxyRequestPacketClass::Add_Unknown64(const std::string &string)
 	Unknown64.push_back(string);
 }
 
-int ChatProxyRequestPacketClass::Print(char *buffer, int len)
+int ChatProxyRequestPacketClass::Get_Debug_String(char *buffer, int len)  // NAME 5 thunk confirmed [buffer 2, len 2]; was Print
 {
 	return(_snprintf(buffer, len, "ChatProxyRequestPacketClass"));
 }
@@ -211,7 +211,7 @@ int ChatProxyResponsePacketClass::Get_Data_Size()
 	return(sizeof(Unknown0C) + sizeof(Unknown10));
 }
 
-int ChatProxyResponsePacketClass::Print(char *buffer, int len)
+int ChatProxyResponsePacketClass::Get_Debug_String(char *buffer, int len)  // NAME 5 thunk confirmed [buffer 2, len 2]; was Print
 {
 	return(_snprintf(buffer, len, "ChatProxyResponsePacketClass"));
 }
@@ -291,7 +291,7 @@ void ChatProxyResponseListPacketClass::Add_Unknown40(const std::string &string)
 	Unknown40.push_back(string);
 }
 
-int ChatProxyResponseListPacketClass::Print(char *buffer, int len)
+int ChatProxyResponseListPacketClass::Get_Debug_String(char *buffer, int len)  // NAME 5 thunk confirmed [buffer 2, len 2]; was Print
 {
 	return(_snprintf(buffer, len, "ChatProxyResponseListPacketClass"));
 }
@@ -378,7 +378,7 @@ int ChatProxyEventPacketClass::Get_Data_Size()
 	return(Size + size + sizeof(Size));
 }
 
-int ChatProxyEventPacketClass::Print(char *buffer, int len)
+int ChatProxyEventPacketClass::Get_Debug_String(char *buffer, int len)  // NAME 5 thunk confirmed [buffer 2, len 2]; was Print
 {
 	return(_snprintf(buffer, len, "ChatProxyEventPacketClass"));
 }

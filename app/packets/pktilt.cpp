@@ -26,7 +26,7 @@ int TiltPacketClass::Get_Data_Size()
 	return(sizeof(GameID) + sizeof(Intensity));
 }
 
-int TiltPacketClass::Print(char *buffer, int)
+int TiltPacketClass::Get_Debug_String(char *buffer, int)  // NAME 5 thunk confirmed [buffer 2]; was Print
 {
 	return(sprintf(buffer, "%s {GameID=%d Intensity=%f}", "Tilt", GameID, Intensity));
 }

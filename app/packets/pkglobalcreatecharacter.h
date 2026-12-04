@@ -29,7 +29,7 @@ public:
 	virtual PacketClass *Encode();	// +0x04 0x864610  // NAME 5: thunk order confirmed, binary.md 5.11
 	virtual bool Process_Packet(void *client);	// +0x08 0x868880 (clientstub.cpp l.236)
 	virtual int Get_Data_Size();	// +0x0C 0x864720
-	virtual int Print(char *buffer, int len);	// +0x10 0x864750
+	virtual int Get_Debug_String(char *buffer, int len);	// +0x10 0x864750  // NAME 5 thunk confirmed [buffer 2, len 2]; was Print
 
 	int Galaxy;	// +0x0C  // NAME 1: the login task's galaxy ID
 	int Slot;	// +0x10  // NAME 1: the login task's selected slot

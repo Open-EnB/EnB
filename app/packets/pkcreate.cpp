@@ -37,7 +37,7 @@ int CreatePacketClass::Get_Data_Size()
 	return(sizeof(GameID) + sizeof(Scale) + sizeof(BaseAsset) + sizeof(Type) + sizeof(HSV));
 }
 
-int CreatePacketClass::Print(char *buffer, int)
+int CreatePacketClass::Get_Debug_String(char *buffer, int)  // NAME 5 thunk confirmed [buffer 2]; was Print
 {
 	return(sprintf(buffer, "%s {GameID=%d Scale=%f BaseAsset=%hd Type=%d HSV=%f %f %f}", "Create", GameID, Scale, BaseAsset, Type, HSV[0], HSV[1], HSV[2]));
 }

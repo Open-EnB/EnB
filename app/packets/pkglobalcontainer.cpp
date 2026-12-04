@@ -78,7 +78,7 @@ int GlobalContainerRequestPacketClass::Get_Data_Size()
 	return(size + DataSize);
 }
 
-int GlobalContainerRequestPacketClass::Print(char *buffer, int)
+int GlobalContainerRequestPacketClass::Get_Debug_String(char *buffer, int)  // NAME 5 thunk confirmed [buffer 2]; was Print
 {
 	return(sprintf(buffer, "%s", "GlobalContainerRequest"));
 }
@@ -151,7 +151,7 @@ int GlobalContainerResponsePacketClass::Get_Data_Size()
 	return(size + DataSize);
 }
 
-int GlobalContainerResponsePacketClass::Print(char *buffer, int)
+int GlobalContainerResponsePacketClass::Get_Debug_String(char *buffer, int)  // NAME 5 thunk confirmed [buffer 2]; was Print
 {
 	return(sprintf(buffer, "%s", "GlobalContainerResponse"));
 }

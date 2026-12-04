@@ -41,7 +41,7 @@ int GadgetPacketClass::Get_Data_Size()
 	return(Size + sizeof(Size) + sizeof(Function));
 }
 
-int GadgetPacketClass::Print(char *buffer, int)
+int GadgetPacketClass::Get_Debug_String(char *buffer, int)  // NAME 5 thunk confirmed [buffer 2]; was Print
 {
 	char name[128];
 	short count = Size;

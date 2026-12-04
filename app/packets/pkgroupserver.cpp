@@ -101,7 +101,7 @@ int Packet_00ADClass::Get_Data_Size()
 	return(Get_Size(Unknown10) + sizeof(Unknown0C));
 }
 
-int Packet_00ADClass::Print(char *buffer, int)
+int Packet_00ADClass::Get_Debug_String(char *buffer, int)  // NAME 5 thunk confirmed [buffer 2]; was Print
 {
 	return(sprintf(buffer, "%s", "GroupServerLoginPacketClass"));
 }
@@ -141,7 +141,7 @@ int GroupServerRequestPacketClass::Get_Data_Size()
 	return(sizeof(Unknown0C) + sizeof(Unknown10) + sizeof(Unknown18) + sizeof(Unknown20));
 }
 
-int GroupServerRequestPacketClass::Print(char *buffer, int)
+int GroupServerRequestPacketClass::Get_Debug_String(char *buffer, int)  // NAME 5 thunk confirmed [buffer 2]; was Print
 {
 	return(sprintf(buffer, "%s", "GroupServerRequestPacketClass"));
 }
@@ -169,7 +169,7 @@ int GroupServerResponsePacketClass::Get_Data_Size()
 	return(sizeof(Unknown0C) + sizeof(Unknown10));
 }
 
-int GroupServerResponsePacketClass::Print(char *buffer, int)
+int GroupServerResponsePacketClass::Get_Debug_String(char *buffer, int)  // NAME 5 thunk confirmed [buffer 2]; was Print
 {
 	return(sprintf(buffer, "%s", "GroupServerResponsePacketClass"));
 }
@@ -209,7 +209,7 @@ int GroupServerCreatePacketClass::Get_Data_Size()
 	return(Get_Size(Unknown18) + Get_Size(Unknown28) + sizeof(Unknown10) + sizeof(Unknown38) + sizeof(Unknown3C));
 }
 
-int GroupServerCreatePacketClass::Print(char *buffer, int)
+int GroupServerCreatePacketClass::Get_Debug_String(char *buffer, int)  // NAME 5 thunk confirmed [buffer 2]; was Print
 {
 	return(sprintf(buffer, "%s", "GroupServerCreatePacketClass"));
 }
@@ -257,7 +257,7 @@ int GroupServerUpdatePacketClass::Get_Data_Size()
 	return(Get_Size(Unknown18) + sizeof(Unknown10) + sizeof(Unknown38) + sizeof(Unknown3C));
 }
 
-int GroupServerUpdatePacketClass::Print(char *buffer, int)
+int GroupServerUpdatePacketClass::Get_Debug_String(char *buffer, int)  // NAME 5 thunk confirmed [buffer 2]; was Print
 {
 	return(sprintf(buffer, "%s", "GroupServerUpdatePacketClass"));
 }

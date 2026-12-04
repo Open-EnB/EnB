@@ -27,7 +27,7 @@ public:
 	virtual PacketClass *Encode();	// +0x04 0x8B1710  // NAME 5: thunk order confirmed, binary.md 5.11
 	virtual bool Process_Packet(void *client);	// +0x08 0x868AF0 (clientstub.cpp l.275)
 	virtual int Get_Data_Size();	// +0x0C 0x8B17E0
-	virtual int Print(char *buffer, int len);	// +0x10 0x8B1800
+	virtual int Get_Debug_String(char *buffer, int len);	// +0x10 0x8B1800  // NAME 5 thunk confirmed [buffer 2, len 2]; was Print
 
 	int Major;	// +0x0C  // NAME 3 agree qwen+sonnet: (2 gen) / the client's Print text 'Major='
 	int Minor;	// +0x10  // NAME 3 agree qwen+sonnet: (2 gen) / the client's Print text 'Minor='
@@ -42,7 +42,7 @@ public:
 	virtual PacketClass *Encode();	// +0x04 0x8B1960  // NAME 5: thunk order confirmed, binary.md 5.11
 	virtual bool Process_Packet(void *client);	// +0x08 0x76B8A0 (tsk_login.cpp)
 	virtual int Get_Data_Size();	// +0x0C 0x8B1A20
-	virtual int Print(char *buffer, int len);	// +0x10 0x8B1A40
+	virtual int Get_Debug_String(char *buffer, int len);	// +0x10 0x8B1A40  // NAME 5 thunk confirmed [buffer 2, len 2]; was Print
 
 	int Status;	// +0x0C  // NAME 3 agree qwen+sonnet: (2 gen) / the client's Print text 'Status='
 };

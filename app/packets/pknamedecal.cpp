@@ -44,7 +44,7 @@ int DecalPacketClass::Get_Data_Size()
 	return(sizeof(GameID) + sizeof(short) + Decals.size() * sizeof(DecalStruct));
 }
 
-int DecalPacketClass::Print(char *buffer, int)
+int DecalPacketClass::Get_Debug_String(char *buffer, int)  // NAME 5 thunk confirmed [buffer 2]; was Print
 {
 	return(sprintf(buffer, "%s {GameID=%d NumDecals=%d}", "Decal", GameID, Decals.size()));
 }
@@ -77,7 +77,7 @@ int NameDecalPacketClass::Get_Data_Size()
 	return(sizeof(GameID) + sizeof(Name) + sizeof(ColorRGB));
 }
 
-int NameDecalPacketClass::Print(char *buffer, int)
+int NameDecalPacketClass::Get_Debug_String(char *buffer, int)  // NAME 5 thunk confirmed [buffer 2]; was Print
 {
 	return(sprintf(buffer, "%s {GameID=%d Name=%s RGB=%f %f %f}", "NameDecal", GameID, Name, ColorRGB[0], ColorRGB[1], ColorRGB[2]));
 }

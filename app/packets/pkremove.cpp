@@ -25,7 +25,7 @@ int RemovePacketClass::Get_Data_Size()
 	return(sizeof(GameID));
 }
 
-int RemovePacketClass::Print(char *buffer, int)
+int RemovePacketClass::Get_Debug_String(char *buffer, int)  // NAME 5 thunk confirmed [buffer 2]; was Print
 {
 	return(sprintf(buffer, "%s {GameID=%d}", "Remove", GameID));
 }

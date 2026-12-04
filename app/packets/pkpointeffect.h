@@ -29,7 +29,7 @@ public:
 	virtual PacketClass *Encode();	// +0x04 0x882B40  // NAME 5: thunk order confirmed, binary.md 5.11
 	virtual bool Process_Packet(void *client);	// +0x08 0x734DF0 (cpacket.cpp)
 	virtual int Get_Data_Size();	// +0x0C 0x883060
-	virtual int Print(char *buffer, int len);	// +0x10 0x883250
+	virtual int Get_Debug_String(char *buffer, int len);	// +0x10 0x883250  // NAME 5 thunk confirmed [buffer 2, len 2]; was Print
 	virtual int Get_Channel() { return(Channel); }	// +0x18 0x8828C0
 	virtual int Get_Flag_Count();	// +0x28 0x883230 (7)
 
@@ -55,7 +55,7 @@ public:
 	virtual PacketClass *Encode();	// +0x04 0x8835C0  // NAME 5: thunk order confirmed, binary.md 5.11
 	virtual bool Process_Packet(void *client);	// +0x08 0x735000 (cpacket.cpp)
 	virtual int Get_Data_Size();	// +0x0C 0x8836E0
-	virtual int Print(char *buffer, int len);	// +0x10 0x883700
+	virtual int Get_Debug_String(char *buffer, int len);	// +0x10 0x883700  // NAME 5 thunk confirmed [buffer 2, len 2]; was Print
 
 	int EffectID;	// +0x0C  // NAME 2 gen: the client's Print text 'EffectID='
 	int TimeStamp;	// +0x10  // NAME 2 gen: the client's Print text 'TimeStamp='
@@ -75,7 +75,7 @@ public:
 	virtual PacketClass *Encode();	// +0x04 0x883DD0  // NAME 5: thunk order confirmed, binary.md 5.11
 	virtual bool Process_Packet(void *client);	// +0x08 0x735280 (cpacket.cpp)
 	virtual int Get_Data_Size();	// +0x0C 0x884020
-	virtual int Print(char *buffer, int len);	// +0x10 0x884410
+	virtual int Get_Debug_String(char *buffer, int len);	// +0x10 0x884410  // NAME 5 thunk confirmed [buffer 2, len 2]; was Print
 	virtual int Get_Channel() { return(Channel); }	// +0x18 0x8839A0
 	virtual int Get_Flag_Count();	// +0x28 0x8843F0 (12)
 
@@ -108,7 +108,7 @@ public:
 	virtual PacketClass *Encode();	// +0x04 0x8849E0  // NAME 5: thunk order confirmed, binary.md 5.11
 	virtual bool Process_Packet(void *client);	// +0x08 0x735520 (cpacket.cpp)
 	virtual int Get_Data_Size();	// +0x0C 0x884BC0
-	virtual int Print(char *buffer, int len);	// +0x10 0x884C80
+	virtual int Get_Debug_String(char *buffer, int len);	// +0x10 0x884C80  // NAME 5 thunk confirmed [buffer 2, len 2]; was Print
 	virtual int Get_Channel() { return(Channel); }	// +0x18 0x8846D0
 
 	int EffectID;	// +0x0C  // NAME 2 gen: the client's Print text 'EffectID='
@@ -136,7 +136,7 @@ public:
 	virtual PacketClass *Encode();	// +0x04 0x8851E0  // NAME 5: thunk order confirmed, binary.md 5.11
 	virtual bool Process_Packet(void *client);	// +0x08 0x735B00 (cpacket.cpp)
 	virtual int Get_Data_Size();	// +0x0C 0x8853A0
-	virtual int Print(char *buffer, int len);	// +0x10 0x885460
+	virtual int Get_Debug_String(char *buffer, int len);	// +0x10 0x885460  // NAME 5 thunk confirmed [buffer 2, len 2]; was Print
 	virtual int Get_Channel() { return(Channel); }	// +0x18 0x884F00
 
 	int EffectID;	// +0x0C  // NAME 2 gen: the client's Print text 'EffectID='
@@ -161,7 +161,7 @@ public:
 	virtual PacketClass *Encode();	// +0x04 0x8859B0  // NAME 5: thunk order confirmed, binary.md 5.11
 	virtual bool Process_Packet(void *client);	// +0x08 0x735880 (cpacket.cpp)
 	virtual int Get_Data_Size();	// +0x0C 0x885BB0
-	virtual int Print(char *buffer, int len);	// +0x10 0x885C70
+	virtual int Get_Debug_String(char *buffer, int len);	// +0x10 0x885C70  // NAME 5 thunk confirmed [buffer 2, len 2]; was Print
 	virtual int Get_Channel() { return(Channel); }	// +0x18 0x885690
 
 	int EffectID;	// +0x0C  // NAME 2 gen: the client's Print text 'EffectID='
@@ -190,7 +190,7 @@ public:
 	virtual PacketClass *Encode();	// +0x04 0x885EC0  // NAME 5: thunk order confirmed, binary.md 5.11
 	virtual bool Process_Packet(void *client);	// +0x08 0x735D50 (cpacket.cpp)
 	virtual int Get_Data_Size();	// +0x0C 0x885F80
-	virtual int Print(char *buffer, int len);	// +0x10 0x885FA0
+	virtual int Get_Debug_String(char *buffer, int len);	// +0x10 0x885FA0  // NAME 5 thunk confirmed [buffer 2, len 2]; was Print
 	virtual int Get_Channel() { return(Channel); }	// +0x18 0x885DC0
 
 	int EffectID;	// +0x0C  // NAME 2 gen: the client's Print text 'EffectID='

@@ -28,7 +28,7 @@ int InitRenderStatePacketClass::Get_Data_Size()
 	return(sizeof(GameID) + sizeof(RenderStateID) + sizeof(LinkID));
 }
 
-int InitRenderStatePacketClass::Print(char *buffer, int)
+int InitRenderStatePacketClass::Get_Debug_String(char *buffer, int)  // NAME 5 thunk confirmed [buffer 2]; was Print
 {
 	return(sprintf(buffer, "%s {GameID=%d RenderStateID=%u, LinkID=%u}", "Initialize_Render_State", GameID, RenderStateID, LinkID));
 }
@@ -57,7 +57,7 @@ int ActivateRenderStatePacketClass::Get_Data_Size()
 	return(sizeof(GameID) + sizeof(RenderStateID));
 }
 
-int ActivateRenderStatePacketClass::Print(char *buffer, int)
+int ActivateRenderStatePacketClass::Get_Debug_String(char *buffer, int)  // NAME 5 thunk confirmed [buffer 2]; was Print
 {
 	return(sprintf(buffer, "%s {GameID=%d RenderStateID=%u}", "Activate_Render_State", GameID, RenderStateID));
 }
@@ -86,7 +86,7 @@ int ActivateNextRenderStateOncePacketClass::Get_Data_Size()
 	return(sizeof(GameID) + sizeof(RenderStateID));
 }
 
-int ActivateNextRenderStateOncePacketClass::Print(char *buffer, int)
+int ActivateNextRenderStateOncePacketClass::Get_Debug_String(char *buffer, int)  // NAME 5 thunk confirmed [buffer 2]; was Print
 {
 	return(sprintf(buffer, "%s {GameID=%d RenderStateID=%u}", "Activate_Next_Render_State_Once", GameID, RenderStateID));
 }
@@ -115,7 +115,7 @@ int DeactivateRenderStatePacketClass::Get_Data_Size()
 	return(sizeof(GameID) + sizeof(RenderStateID));
 }
 
-int DeactivateRenderStatePacketClass::Print(char *buffer, int)
+int DeactivateRenderStatePacketClass::Get_Debug_String(char *buffer, int)  // NAME 5 thunk confirmed [buffer 2]; was Print
 {
 	return(sprintf(buffer, "%s {GameID=%d RenderStateID=%u}", "Deactivate_Render_State", GameID, RenderStateID));
 }

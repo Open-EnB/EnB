@@ -32,7 +32,7 @@ int CameraControlPacketClass::Get_Data_Size()
 	return(sizeof(Message) + sizeof(GameID));
 }
 
-int CameraControlPacketClass::Print(char *buffer, int)
+int CameraControlPacketClass::Get_Debug_String(char *buffer, int)  // NAME 5 thunk confirmed [buffer 2]; was Print
 {
 	return(sprintf(buffer, "%s { Message=%d GameID=%d}", "CameraControl", Message, GameID));
 }

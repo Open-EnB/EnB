@@ -28,7 +28,7 @@ public:
 	virtual PacketClass *Encode();	// +0x04 0x876FA0  // NAME 5: thunk order confirmed, binary.md 5.11
 	virtual bool Process_Packet(void *client);	// +0x08 0x7364C0 (cpacket.cpp)
 	virtual int Get_Data_Size();	// +0x0C 0x877080
-	virtual int Print(char *buffer, int len);	// +0x10 0x8770A0
+	virtual int Get_Debug_String(char *buffer, int len);	// +0x10 0x8770A0  // NAME 5 thunk confirmed [buffer 2, len 2]; was Print
 	virtual int Get_Channel() { return(Channel); }	// +0x18 0x876E00
 	virtual int Get_Type() { return(27); }	// +0x28 0x876E20  // NAME 2: what it returns (the opcode), as MessageLinePacketClass's
 	virtual const char *Get_Name() { return("Aux_Data"); }	// +0x2C 0x876E40  // NAME 2: what it returns (Print's '%s {')

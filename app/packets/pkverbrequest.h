@@ -30,7 +30,7 @@ public:
 	virtual PacketClass *Encode();	// +0x04 0x8AEC00  // NAME 5: thunk order confirmed, binary.md 5.11
 	virtual bool Process_Packet(void *client);	// +0x08 0x868010 (clientstub.cpp l.101)
 	virtual int Get_Data_Size();	// +0x0C 0x8AED00
-	virtual int Print(char *buffer, int len);	// +0x10 0x8AED20
+	virtual int Get_Debug_String(char *buffer, int len);	// +0x10 0x8AED20  // NAME 5 thunk confirmed [buffer 2, len 2]; was Print
 	virtual int Get_Type();	// +0x28 0x8AECE0  // NAME 2: what it returns (the opcode Build sends), as MessageLinePacketClass's
 
 	int SubjectID;	// +0x0C  // NAME 3 agree qwen+sonnet: (2 gen) / the client's Print text 'SubjectID='
@@ -48,7 +48,7 @@ public:
 	virtual PacketClass *Encode();	// +0x04 0x8AF550  // NAME 5: thunk order confirmed, binary.md 5.11
 	virtual bool Process_Packet(void *client);	// +0x08 0x7387F0 (cpacket.cpp)
 	virtual int Get_Data_Size();	// +0x0C 0x8AF6B0
-	virtual int Print(char *buffer, int len);	// +0x10 0x8AF6D0
+	virtual int Get_Debug_String(char *buffer, int len);	// +0x10 0x8AF6D0  // NAME 5 thunk confirmed [buffer 2, len 2]; was Print
 	virtual int Get_Type() { return(91); }	// +0x28 0x8AF690
 
 	int GameID;	// +0x0C (network order)  // NAME 2 gen: the client's Print text 'GameID='
@@ -64,7 +64,7 @@ public:
 	virtual PacketClass *Encode();	// +0x04 0x8AFF40  // NAME 5: thunk order confirmed, binary.md 5.11
 	virtual bool Process_Packet(void *client);	// +0x08 0x7388B0 (cpacket.cpp)
 	virtual int Get_Data_Size();	// +0x0C 0x8B0130
-	virtual int Print(char *buffer, int len);	// +0x10 0x8B0150
+	virtual int Get_Debug_String(char *buffer, int len);	// +0x10 0x8B0150  // NAME 5 thunk confirmed [buffer 2, len 2]; was Print
 	virtual int Get_Type() { return(92); }	// +0x28 0x8B0110
 
 	int GameID;	// +0x0C (network order)  // NAME 2 gen: the client's Print text 'GameID='

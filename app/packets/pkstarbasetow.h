@@ -29,7 +29,7 @@ public:
 	virtual PacketClass *Encode();	// +0x04 0x8A2EB0  // NAME 5: thunk order confirmed, binary.md 5.11
 	virtual bool Process_Packet(void *client);	// +0x08 0x867F80 (clientstub.cpp l.92)
 	virtual int Get_Data_Size();	// +0x0C 0x8A2F90
-	virtual int Print(char *buffer, int len);	// +0x10 0x8A2FB0
+	virtual int Get_Debug_String(char *buffer, int len);	// +0x10 0x8A2FB0  // NAME 5 thunk confirmed [buffer 2, len 2]; was Print
 
 	int PlayerID;	// +0x0C  // NAME 3 agree qwen+sonnet: (2 gen) / the client's Print text 'PlayerID='
 	int StarbaseID;	// +0x10  // NAME 2 gen: the client's Print text 'StarbaseID='
@@ -46,7 +46,7 @@ public:
 	virtual PacketClass *Encode();	// +0x04 0x8A3150  // NAME 5: thunk order confirmed, binary.md 5.11
 	virtual bool Process_Packet(void *client);	// +0x08 0x7381C0 (cpacket.cpp)
 	virtual int Get_Data_Size();	// +0x0C 0x8A3230
-	virtual int Print(char *buffer, int len);	// +0x10 0x8A3250
+	virtual int Get_Debug_String(char *buffer, int len);	// +0x10 0x8A3250  // NAME 5 thunk confirmed [buffer 2, len 2]; was Print
 
 	int StarbaseID;	// +0x0C  // NAME 2 gen: the client's Print text 'StarbaseID='
 	unsigned char Action;	// +0x10  // NAME 2 gen: the client's Print text 'Action='
@@ -62,7 +62,7 @@ public:
 	virtual PacketClass *Encode();	// +0x04 0x8A3450  // NAME 5: thunk order confirmed, binary.md 5.11
 	virtual bool Process_Packet(void *client);	// +0x08 0x738330 (cpacket.cpp)
 	virtual int Get_Data_Size();	// +0x0C 0x8A3560
-	virtual int Print(char *buffer, int len);	// +0x10 0x8A3580
+	virtual int Get_Debug_String(char *buffer, int len);	// +0x10 0x8A3580  // NAME 5 thunk confirmed [buffer 2, len 2]; was Print
 
 	int StarbaseID1;	// +0x0C  // NAME 3 agree qwen+sonnet: (2 gen) / the client's Print text 'StarbaseID1='
 	int StarbaseID2;	// +0x10  // NAME 3 agree qwen+sonnet: (2 gen) / the client's Print text 'StarbaseID2='

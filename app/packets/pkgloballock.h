@@ -28,7 +28,7 @@ public:
 	virtual PacketClass *Encode() = 0;	// +0x04 _purecall  // NAME 2 d24: override of the NAME 5 virtual Encode
 	virtual bool Process_Packet(void *client) = 0;	// +0x08 _purecall
 	virtual int Get_Data_Size();	// +0x0C 0x865570
-	virtual int Print(char *buffer, int len) = 0;	// +0x10 _purecall
+	virtual int Get_Debug_String(char *buffer, int len) = 0;	// +0x10 _purecall  // NAME 5 thunk confirmed [buffer 2, len 2]; was Print
 	virtual void Unknown_28(PacketClass *raw);	// +0x28 0x865530: Adds the base's members  // NAME 1: neutral (D10)
 
 	__int64 Unknown10;	// +0x10
@@ -44,7 +44,7 @@ public:
 	virtual PacketClass *Encode();	// +0x04 0x865710  // NAME 5: thunk order probable, binary.md 5.11
 	virtual bool Process_Packet(void *client);	// +0x08 0x8694E0 (clientstub.cpp l.434)
 	virtual int Get_Data_Size();	// +0x0C 0x8657E0
-	virtual int Print(char *buffer, int len);	// +0x10 0x865800
+	virtual int Get_Debug_String(char *buffer, int len);	// +0x10 0x865800  // NAME 5 thunk confirmed [buffer 2, len 2]; was Print
 
 	int Unknown20;	// +0x20
 };
@@ -58,7 +58,7 @@ public:
 	virtual PacketClass *Encode();	// +0x04 0x8659B0  // NAME 5: thunk order confirmed, binary.md 5.11
 	virtual bool Process_Packet(void *client);	// +0x08 0x869510 (clientstub.cpp l.437)
 	virtual int Get_Data_Size();	// +0x0C 0x865A80
-	virtual int Print(char *buffer, int len);	// +0x10 0x865AA0
+	virtual int Get_Debug_String(char *buffer, int len);	// +0x10 0x865AA0  // NAME 5 thunk confirmed [buffer 2, len 2]; was Print
 
 	int Unknown20;	// +0x20
 };
@@ -72,7 +72,7 @@ public:
 	virtual PacketClass *Encode();	// +0x04 0x865C10  // NAME 5: thunk order confirmed, binary.md 5.11
 	virtual bool Process_Packet(void *client);	// +0x08 0x869540 (clientstub.cpp l.440)
 	virtual int Get_Data_Size();	// +0x0C 0x865CE0
-	virtual int Print(char *buffer, int len);	// +0x10 0x865D00
+	virtual int Get_Debug_String(char *buffer, int len);	// +0x10 0x865D00  // NAME 5 thunk confirmed [buffer 2, len 2]; was Print
 };
 
 #endif

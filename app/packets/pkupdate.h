@@ -28,7 +28,7 @@ public:
 	virtual PacketClass *Encode();	// +0x04 0x8ABCB0  // NAME 5: thunk order confirmed, binary.md 5.11
 	virtual bool Process_Packet(void *client);	// +0x08 0x733C80 (cpacket.cpp)
 	virtual int Get_Data_Size();	// +0x0C 0x8ABDB0
-	virtual int Print(char *buffer, int len);	// +0x10 0x8ABDD0
+	virtual int Get_Debug_String(char *buffer, int len);	// +0x10 0x8ABDD0  // NAME 5 thunk confirmed [buffer 2, len 2]; was Print
 	virtual int Get_Channel() { return(Channel); }	// +0x18 0x8ABB60  // NAME 5 thunk confirmed: existing client method, on order
 	virtual int Get_Priority() { return(Priority); }	// +0x1C 0x8ABB80  // NAME 5 thunk confirmed: existing client method, on order
 	virtual int Get_Type();	// +0x28 0x8ABD90  // NAME 2: what it returns (the opcode Build sends), as MessageLinePacketClass's
@@ -50,7 +50,7 @@ public:
 	virtual PacketClass *Encode();	// +0x04 0x8AC3E0  // NAME 5: thunk order confirmed, binary.md 5.11
 	virtual bool Process_Packet(void *client);	// +0x08 0x733DC0 (cpacket.cpp)  // NAME 5 thunk confirmed [client 2]: the base slot +0x08 (tryname on order)
 	virtual int Get_Data_Size();	// +0x0C 0x8AC510
-	virtual int Print(char *buffer, int len);	// +0x10 0x8AC530
+	virtual int Get_Debug_String(char *buffer, int len);	// +0x10 0x8AC530  // NAME 5 thunk confirmed [buffer 2, len 2]; was Print
 	virtual int Get_Channel() { return(Channel); }	// +0x18 0x8ABE90
 	virtual int Get_Priority() { return(Priority); }	// +0x1C 0x8ABEB0
 	virtual bool Is_Reliable() { return(false); }	// +0x20 0x8ABED0
@@ -74,7 +74,7 @@ public:
 	virtual PacketClass *Encode();	// +0x04 0x8AE2E0  // NAME 5: thunk order confirmed, binary.md 5.11
 	virtual bool Process_Packet(void *client);	// +0x08 0x734BF0 (cpacket.cpp)
 	virtual int Get_Data_Size();	// +0x0C 0x8AE370
-	virtual int Print(char *buffer, int len);	// +0x10 0x8AE3D0
+	virtual int Get_Debug_String(char *buffer, int len);	// +0x10 0x8AE3D0  // NAME 5 thunk confirmed [buffer 2, len 2]; was Print
 	protected: virtual int Get_Type(); public:	// +0x28 0x8AE350
 
 	int Print_Extra(char *buffer, int len);	// 0x8AE390 (Print's second half, inlined there)  // NAME 3 agree qwen+sonnet; was Print_Tractor: what it prints
@@ -94,7 +94,7 @@ public:
 	virtual PacketClass *Encode();	// +0x04 0x8AE690  // NAME 5: thunk order confirmed, binary.md 5.11
 	virtual bool Process_Packet(void *client);	// +0x08 0x734740 (cpacket.cpp)
 	virtual int Get_Data_Size();	// +0x0C 0x8AE770
-	virtual int Print(char *buffer, int len);	// +0x10 0x8AE790
+	virtual int Get_Debug_String(char *buffer, int len);	// +0x10 0x8AE790  // NAME 5 thunk confirmed [buffer 2, len 2]; was Print
 
 	int GameID;	// +0x0C  // NAME 2 gen: the client's Print text 'GameID='
 	int LeaderID;	// +0x10  // NAME 3 agree qwen+sonnet: (2 gen) / the client's Print text 'LeaderID='
@@ -112,7 +112,7 @@ public:
 	virtual PacketClass *Encode();	// +0x04 0x8AD000  // NAME 5: thunk order confirmed, binary.md 5.11
 	virtual bool Process_Packet(void *client);	// +0x08 0x734130 (cpacket.cpp)  // NAME 5 thunk confirmed [client 2]: the base slot +0x08 (tryname on order)
 	virtual int Get_Data_Size();	// +0x0C 0x8AD9A0
-	virtual int Print(char *buffer, int len);	// +0x10 0x8AD9F0
+	virtual int Get_Debug_String(char *buffer, int len);	// +0x10 0x8AD9F0  // NAME 5 thunk confirmed [buffer 2, len 2]; was Print
 	virtual int Get_Channel() { return(Channel); }	// +0x18 0x8AC960
 	virtual int Get_Priority() { return(Priority); }	// +0x1C 0x8AC980
 	virtual bool Is_Reliable() { return(false); }	// +0x20 0x8AC9A0
@@ -163,7 +163,7 @@ public:
 	virtual PacketClass *Encode();	// +0x04 0x8ADF10  // NAME 5: thunk order confirmed, binary.md 5.11
 	virtual bool Process_Packet(void *client);	// +0x08 0x734A40 (cpacket.cpp)
 	virtual int Get_Data_Size();	// +0x0C 0x8AE090
-	virtual int Print(char *buffer, int len);	// +0x10 0x8AE0B0
+	virtual int Get_Debug_String(char *buffer, int len);	// +0x10 0x8AE0B0  // NAME 5 thunk confirmed [buffer 2, len 2]; was Print
 	virtual int Get_Channel() { return(-1); }	// +0x18 0x8ADD80
 	virtual int Get_Type();	// +0x28 0x8AE070  // NAME 2: what it returns (the opcode Build sends), as MessageLinePacketClass's
 

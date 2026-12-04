@@ -56,7 +56,7 @@ public:
 	virtual PacketClass *Encode();	// +0x04 0x8A8BC0  // NAME 5: thunk order confirmed, binary.md 5.11
 	virtual bool Process_Packet(void *client);	// +0x08 0x868400 (clientstub.cpp)
 	virtual int Get_Data_Size();	// +0x0C 0x8A8CB0
-	virtual int Print(char *buffer, int len);	// +0x10 0x8A8CD0
+	virtual int Get_Debug_String(char *buffer, int len);	// +0x10 0x8A8CD0  // NAME 5 thunk confirmed [buffer 2, len 2]; was Print
 	virtual int Get_Type();	// +0x28 0x8A8C90  // NAME 2: as TaskStartPacketClass's
 
 	Unknown1388Struct Data;	// +0x0C  // NAME 2: what it holds
@@ -71,7 +71,7 @@ public:
 	virtual PacketClass *Encode();	// +0x04 0x8A8EF0  // NAME 5: thunk order confirmed, binary.md 5.11
 	virtual bool Process_Packet(void *client);	// +0x08 0x868430 (clientstub.cpp)
 	virtual int Get_Data_Size();	// +0x0C 0x8A8FE0
-	virtual int Print(char *buffer, int len);	// +0x10 0x8A9000
+	virtual int Get_Debug_String(char *buffer, int len);	// +0x10 0x8A9000  // NAME 5 thunk confirmed [buffer 2, len 2]; was Print
 	virtual int Get_Type();	// +0x28 0x8A8FC0  // NAME 2: as TaskStartPacketClass's
 
 	Unknown1389Struct Data;	// +0x0C  // NAME 2: what it holds
@@ -86,7 +86,7 @@ public:
 	virtual PacketClass *Encode();	// +0x04 0x8A9170  // NAME 5: thunk order confirmed, binary.md 5.11
 	virtual bool Process_Packet(void *client);	// +0x08 0x868460 (clientstub.cpp l.170)
 	virtual int Get_Data_Size();	// +0x0C 0x8A9260
-	virtual int Print(char *buffer, int len);	// +0x10 0x8A9280
+	virtual int Get_Debug_String(char *buffer, int len);	// +0x10 0x8A9280  // NAME 5 thunk confirmed [buffer 2, len 2]; was Print
 	virtual int Get_Type();	// +0x28 0x8A9240  // NAME 2: what it returns (the opcode Build sends), as MessageLinePacketClass's
 
 	int Type;	// +0x0C  // NAME 2 gen: the client's Print text 'Type='
@@ -102,7 +102,7 @@ public:
 	virtual PacketClass *Encode();	// +0x04 0x8A9400  // NAME 5: thunk order confirmed, binary.md 5.11
 	virtual bool Process_Packet(void *client);	// +0x08 0x868490 (clientstub.cpp l.173)
 	virtual int Get_Data_Size();	// +0x0C 0x8A94F0
-	virtual int Print(char *buffer, int len);	// +0x10 0x8A9510
+	virtual int Get_Debug_String(char *buffer, int len);	// +0x10 0x8A9510  // NAME 5 thunk confirmed [buffer 2, len 2]; was Print
 	virtual int Get_Type();	// +0x28 0x8A94D0  // NAME 2: what it returns (the opcode Build sends), as MessageLinePacketClass's
 
 	int Type;	// +0x0C  // NAME 2 gen: the client's Print text 'Type='
@@ -116,7 +116,7 @@ public:
 	TaskRequestPacketClass(int type, int num);	// 0x8A9550 (TaskStartPacketClass's inlined)
 	TaskRequestPacketClass(PacketClass *raw);	// 0x8A95F0 (TaskStartPacketClass's inlined)
 	virtual bool Process_Packet(void *client);	// +0x08 0x8684C0 (clientstub.cpp)
-	virtual int Print(char *buffer, int len);	// +0x10 0x8A96D0
+	virtual int Get_Debug_String(char *buffer, int len);	// +0x10 0x8A96D0  // NAME 5 thunk confirmed [buffer 2, len 2]; was Print
 	virtual int Get_Type();	// +0x28 0x8A96B0  // NAME 2: as TaskStartPacketClass's
 
 	int Unknown14;	// +0x14 (zeroed; not sent)
@@ -132,7 +132,7 @@ public:
 	virtual PacketClass *Encode();	// +0x04 0x8A9910  // NAME 5: thunk order confirmed, binary.md 5.11
 	virtual bool Process_Packet(void *client);	// +0x08 0x8684F0 (clientstub.cpp)
 	virtual int Get_Data_Size();	// +0x0C 0x8A9A20
-	virtual int Print(char *buffer, int len);	// +0x10 0x8A9A40
+	virtual int Get_Debug_String(char *buffer, int len);	// +0x10 0x8A9A40  // NAME 5 thunk confirmed [buffer 2, len 2]; was Print
 	virtual int Get_Type();	// +0x28 0x8A9A00  // NAME 2: as TaskStartPacketClass's
 
 	int Ip;	// +0x0C (4 bytes as they are)  // NAME 2 gen: the client's Print text 'Ip='
@@ -148,7 +148,7 @@ public:
 	TaskPongPacketClass(unsigned long ip, unsigned short port);	// 0x8A9A80 (TaskPingPacketClass's with "" inlined)  // NAME 5: thunk order probable, binary.md 5.11
 	TaskPongPacketClass(PacketClass *raw);	// 0x8A9BB0 (TaskPingPacketClass's inlined)
 	virtual bool Process_Packet(void *client);	// +0x08 0x868520 (clientstub.cpp)
-	virtual int Print(char *buffer, int len);	// +0x10 0x8A9CB0
+	virtual int Get_Debug_String(char *buffer, int len);	// +0x10 0x8A9CB0  // NAME 5 thunk confirmed [buffer 2, len 2]; was Print
 	virtual int Get_Type();	// +0x28 0x8A9C90  // NAME 2: as TaskStartPacketClass's
 };
 
@@ -162,7 +162,7 @@ public:
 	virtual PacketClass *Encode();	// +0x04 0x8AA050  // NAME 5: thunk order confirmed, binary.md 5.11
 	virtual bool Process_Packet(void *client);	// +0x08 0x868550 (clientstub.cpp)
 	virtual int Get_Data_Size();	// +0x0C 0x8AA1B0
-	virtual int Print(char *buffer, int len);	// +0x10 0x8AA1F0
+	virtual int Get_Debug_String(char *buffer, int len);	// +0x10 0x8AA1F0  // NAME 5 thunk confirmed [buffer 2, len 2]; was Print
 	virtual int Get_Type();	// +0x28 0x8AA190  // NAME 2: as TaskStartPacketClass's
 
 	char *Name;	// +0x0C (nstrdup'd; sent as a string)  // NAME 2 gen: the client's Print text 'Name=' and assert 'name && account'
@@ -185,7 +185,7 @@ public:
 	virtual PacketClass *Encode();	// +0x04 0x8AA670  // NAME 5: thunk order confirmed, binary.md 5.11
 	virtual bool Process_Packet(void *client);	// +0x08 0x868580 (clientstub.cpp)
 	virtual int Get_Data_Size();	// +0x0C 0x8AA780
-	virtual int Print(char *buffer, int len);	// +0x10 0x8AA7B0
+	virtual int Get_Debug_String(char *buffer, int len);	// +0x10 0x8AA7B0  // NAME 5 thunk confirmed [buffer 2, len 2]; was Print
 	virtual int Get_Type();	// +0x28 0x8AA760  // NAME 2: as TaskStartPacketClass's
 
 	std::list<Unknown1389Struct> List;	// +0x0C (a 4-byte count, then the entries as they are)  // NAME 2: what it holds
@@ -200,7 +200,7 @@ public:
 	virtual PacketClass *Encode();	// +0x04 0x8AA8B0  // NAME 5: thunk order confirmed, binary.md 5.11
 	virtual bool Process_Packet(void *client);	// +0x08 0x8685B0 (clientstub.cpp l.191)
 	virtual int Get_Data_Size();	// +0x0C 0x8AA970
-	virtual int Print(char *buffer, int len);	// +0x10 0x8AA990
+	virtual int Get_Debug_String(char *buffer, int len);	// +0x10 0x8AA990  // NAME 5 thunk confirmed [buffer 2, len 2]; was Print
 	virtual int Get_Type();	// +0x28 0x8AA950  // NAME 2: what it returns (the opcode Build sends), as MessageLinePacketClass's
 
 };

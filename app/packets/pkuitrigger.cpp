@@ -26,7 +26,7 @@ int UITriggerPacketClass::Get_Data_Size()
 	return(sizeof(ID) + sizeof(Action));
 }
 
-int UITriggerPacketClass::Print(char *buffer, int)
+int UITriggerPacketClass::Get_Debug_String(char *buffer, int)  // NAME 5 thunk confirmed [buffer 2]; was Print
 {
 	return(sprintf(buffer, "%s {ID=%d Action=%d }", "UITrigger", ID, Action));
 }

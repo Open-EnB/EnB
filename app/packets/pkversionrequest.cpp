@@ -26,7 +26,7 @@ int VersionRequestPacketClass::Get_Data_Size()
 	return(sizeof(Major) + sizeof(Minor));
 }
 
-int VersionRequestPacketClass::Print(char *buffer, int len)
+int VersionRequestPacketClass::Get_Debug_String(char *buffer, int len)  // NAME 5 thunk confirmed [buffer 2, len 2]; was Print
 {
 	return(_snprintf(buffer, len, "VersionRequest { Major=%d Minor=%d }", Major, Minor));
 }
@@ -52,7 +52,7 @@ int VersionResponsePacketClass::Get_Data_Size()
 	return(sizeof(Status));
 }
 
-int VersionResponsePacketClass::Print(char *buffer, int len)
+int VersionResponsePacketClass::Get_Debug_String(char *buffer, int len)  // NAME 5 thunk confirmed [buffer 2, len 2]; was Print
 {
 	return(_snprintf(buffer, len, "VersionResponse { Status=%d }", Status));
 }

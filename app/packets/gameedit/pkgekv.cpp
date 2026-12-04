@@ -55,7 +55,7 @@ int Packet_7535Class::Get_Data_Size()
 	return(Size + sizeof(GameID) + sizeof(Subscribe) + sizeof(Size));
 }
 
-int Packet_7535Class::Print(char *buffer, int)
+int Packet_7535Class::Get_Debug_String(char *buffer, int)  // NAME 5 thunk confirmed [buffer 2]; was Print
 {
 	return(sprintf(buffer, "%s {GameID=%d Subscribe=%s Keys=%s}", "GameEditorRequestKeyValues", GameID, Subscribe ? "yes" : "no", Data));
 }
@@ -82,7 +82,7 @@ int Packet_7536Class::Get_Data_Size()
 	return(sizeof(GameID));
 }
 
-int Packet_7536Class::Print(char *buffer, int)
+int Packet_7536Class::Get_Debug_String(char *buffer, int)  // NAME 5 thunk confirmed [buffer 2]; was Print
 {
 	return(sprintf(buffer, "%s {GameID=%d}", "GameEditorCancelKeyValues", GameID));
 }
@@ -145,7 +145,7 @@ int GameEditorKVUpdatePacketClass::Get_Data_Size()
 	return(Size + sizeof(GameID) + sizeof(Size));
 }
 
-int GameEditorKVUpdatePacketClass::Print(char *buffer, int)
+int GameEditorKVUpdatePacketClass::Get_Debug_String(char *buffer, int)  // NAME 5 thunk confirmed [buffer 2]; was Print
 {
 	return(sprintf(buffer, "%s {GameID=%d}", "GameEditorUpdateKeyValues", GameID));
 }
@@ -204,7 +204,7 @@ int GameEditorKVModifyPacketClass::Get_Data_Size()
 	return(Size + sizeof(GameID) + sizeof(Size));
 }
 
-int GameEditorKVModifyPacketClass::Print(char *buffer, int)
+int GameEditorKVModifyPacketClass::Get_Debug_String(char *buffer, int)  // NAME 5 thunk confirmed [buffer 2]; was Print
 {
 	return(sprintf(buffer, "%s {GameID=%d}", "GameEditorModifyKeyValues", GameID));
 }

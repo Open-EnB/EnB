@@ -37,7 +37,7 @@ int GalaxyMapPacketClass::Get_Data_Size()
 	return(sizeof(Type) + sizeof(Size) + Size);
 }
 
-int GalaxyMapPacketClass::Print(char *buffer, int)
+int GalaxyMapPacketClass::Get_Debug_String(char *buffer, int)  // NAME 5 thunk confirmed [buffer 2]; was Print
 {
 	return(sprintf(buffer, "%s {Type=%d Size=%d Channel(PlayerID)=%d Data=%0.40s}", "GalaxyMapPacketClass", Type, Size, Channel, Data));
 }

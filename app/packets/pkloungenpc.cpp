@@ -122,7 +122,7 @@ int LoungeNPCPacketClass::Get_Data_Size()
 	return(size);
 }
 
-int LoungeNPCPacketClass::Print(char *buffer, int)
+int LoungeNPCPacketClass::Get_Debug_String(char *buffer, int)  // NAME 5 thunk confirmed [buffer 2]; was Print
 {
 	return(sprintf(buffer, "%s", "LoungeNPC"));
 }

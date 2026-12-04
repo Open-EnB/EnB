@@ -733,7 +733,7 @@ static void Check_Debug(const char *what, int id, int idx, int user)
 	if (packet) {
 		char text[256];
 		memset(text, 0, sizeof(text));
-		packet->Print(text, sizeof(text) - 1);
+		packet->Get_Debug_String(text, sizeof(text) - 1);
 		Trace("  parsed back: %s", text);
 	}
 	delete packet;

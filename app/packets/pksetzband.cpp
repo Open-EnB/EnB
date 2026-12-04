@@ -26,7 +26,7 @@ int SetZBandPacketClass::Get_Data_Size()
 	return(sizeof(Min) + sizeof(Max));
 }
 
-int SetZBandPacketClass::Print(char *buffer, int)
+int SetZBandPacketClass::Get_Debug_String(char *buffer, int)  // NAME 5 thunk confirmed [buffer 2]; was Print
 {
 	return(sprintf(buffer, "%s {Min=%f Max=%f}", "Set_ZBand", Min, Max));
 }
@@ -54,7 +54,7 @@ int SetBBoxPacketClass::Get_Data_Size()
 	return(sizeof(XMin) + sizeof(XMax));
 }
 
-int SetBBoxPacketClass::Print(char *buffer, int)
+int SetBBoxPacketClass::Get_Debug_String(char *buffer, int)  // NAME 5 thunk confirmed [buffer 2]; was Print
 {
 	return(sprintf(buffer, "%s {XMin=%f YMin=%f XMax=%f YMax=%f}", "Set_BBox", XMin[0], XMin[1], XMax[0], XMax[1]));
 }

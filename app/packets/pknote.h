@@ -26,7 +26,7 @@ public:
 	virtual PacketClass *Encode();	// +0x04 0x89F0A0  // NAME 2 d24: override of the NAME 5 virtual Encode
 	virtual bool Process_Packet(void *client);	// +0x08 0x868970 (clientstub.cpp)
 	virtual int Get_Data_Size();	// +0x0C 0x89F170
-	virtual int Print(char *buffer, int len);	// +0x10 0x89F190
+	virtual int Get_Debug_String(char *buffer, int len);	// +0x10 0x89F190  // NAME 5 thunk confirmed [buffer 2, len 2]; was Print
 
 	__int64 Unknown10;	// +0x10
 	__int64 Unknown18;	// +0x18

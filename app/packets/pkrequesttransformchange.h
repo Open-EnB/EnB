@@ -29,7 +29,7 @@ public:
 	virtual PacketClass *Encode();	// +0x04 0x8A2990  // NAME 5: thunk order confirmed, binary.md 5.11
 	virtual bool Process_Packet(void *client);	// +0x08 0x867EC0 (clientstub.cpp l.80)
 	virtual int Get_Data_Size();	// +0x0C 0x8A2A80
-	virtual int Print(char *buffer, int len);	// +0x10 0x8A2AA0
+	virtual int Get_Debug_String(char *buffer, int len);	// +0x10 0x8A2AA0  // NAME 5 thunk confirmed [buffer 2, len 2]; was Print
 
 	int PlayerID;	// +0x0C  // NAME 3 agree qwen+sonnet: (2 gen) / the client's Print text 'PlayerID='
 	int GameID;	// +0x10  // NAME 3 agree qwen+sonnet: (2 gen) / the client's Print text 'GameID='

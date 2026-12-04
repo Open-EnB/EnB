@@ -50,7 +50,7 @@ int GameEditorAssetMappingPacketClass::Get_Data_Size()
 	return(Size + sizeof(Size));
 }
 
-int GameEditorAssetMappingPacketClass::Print(char *buffer, int)
+int GameEditorAssetMappingPacketClass::Get_Debug_String(char *buffer, int)  // NAME 5 thunk confirmed [buffer 2]; was Print
 {
 	return(sprintf(buffer, "%s {mappings...}", "GameEditorAssetMapping"));
 }

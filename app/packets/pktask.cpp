@@ -106,7 +106,7 @@ int TaskHelloPacketClass::Get_Data_Size()
 	return(sizeof(Data));
 }
 
-int TaskHelloPacketClass::Print(char *buffer, int)
+int TaskHelloPacketClass::Get_Debug_String(char *buffer, int)  // NAME 5 thunk confirmed [buffer 2]; was Print
 {
 	return(sprintf(buffer, "%s", "Task Hello"));
 }
@@ -138,7 +138,7 @@ int SectorHelloPacketClass::Get_Data_Size()
 	return(sizeof(Data));
 }
 
-int SectorHelloPacketClass::Print(char *buffer, int)
+int SectorHelloPacketClass::Get_Debug_String(char *buffer, int)  // NAME 5 thunk confirmed [buffer 2]; was Print
 {
 	return(sprintf(buffer, "%s", "Sector Hello"));
 }
@@ -171,7 +171,7 @@ int TaskStartPacketClass::Get_Data_Size()
 	return(sizeof(Type) + sizeof(Num));
 }
 
-int TaskStartPacketClass::Print(char *buffer, int)
+int TaskStartPacketClass::Get_Debug_String(char *buffer, int)  // NAME 5 thunk confirmed [buffer 2]; was Print
 {
 	return(sprintf(buffer, "%s {Type=%d Num=%d}", "Task Start", Type, Num));
 }
@@ -204,7 +204,7 @@ int TaskStopPacketClass::Get_Data_Size()
 	return(sizeof(Type) + sizeof(Num));
 }
 
-int TaskStopPacketClass::Print(char *buffer, int)
+int TaskStopPacketClass::Get_Debug_String(char *buffer, int)  // NAME 5 thunk confirmed [buffer 2]; was Print
 {
 	return(sprintf(buffer, "%s {Type=%d Num=%d}", "Task Stop", Type, Num));
 }
@@ -226,7 +226,7 @@ int TaskRequestPacketClass::Get_Type()
 	return(5004);
 }
 
-int TaskRequestPacketClass::Print(char *buffer, int)
+int TaskRequestPacketClass::Get_Debug_String(char *buffer, int)  // NAME 5 thunk confirmed [buffer 2]; was Print
 {
 	return(sprintf(buffer, "%s {Type=%d Num=%d}", "Task Request", Type, Num));
 }
@@ -274,7 +274,7 @@ int TaskPingPacketClass::Get_Data_Size()
 	return(Size + sizeof(Ip) + sizeof(Port) + sizeof(Size));
 }
 
-int TaskPingPacketClass::Print(char *buffer, int)
+int TaskPingPacketClass::Get_Debug_String(char *buffer, int)  // NAME 5 thunk confirmed [buffer 2]; was Print
 {
 	return(sprintf(buffer, "%s {Ip=%x Port=%hx}", "Task Ping", Ip, Port));
 }
@@ -294,7 +294,7 @@ int TaskPongPacketClass::Get_Type()
 	return(5006);
 }
 
-int TaskPongPacketClass::Print(char *buffer, int)
+int TaskPongPacketClass::Get_Debug_String(char *buffer, int)  // NAME 5 thunk confirmed [buffer 2]; was Print
 {
 	return(sprintf(buffer, "%s {Ip=%x Port=%hx}", "Task Pong", Ip, Port));
 }
@@ -473,7 +473,7 @@ int PlayerStatusPacketClass::Get_Data_Size()
 	return(strlen(Account) + strlen(Name) + 2 * (sizeof(int) + 1) + sizeof(CharacterObjectID) + sizeof(AccountID) + sizeof(Ip) + sizeof(Port) + sizeof(Sector) + sizeof(Status) + sizeof(Unknown38));
 }
 
-int PlayerStatusPacketClass::Print(char *buffer, int)
+int PlayerStatusPacketClass::Get_Debug_String(char *buffer, int)  // NAME 5 thunk confirmed [buffer 2]; was Print
 {
 	char object_id[32];
 	char account_id[32];
@@ -520,7 +520,7 @@ int SectorListPacketClass::Get_Data_Size()
 	return(List.size() * sizeof(Unknown1389Struct) + sizeof(int));
 }
 
-int SectorListPacketClass::Print(char *buffer, int)
+int SectorListPacketClass::Get_Debug_String(char *buffer, int)  // NAME 5 thunk confirmed [buffer 2]; was Print
 {
 	return(sprintf(buffer, "%s", "SectorList"));
 }
@@ -549,7 +549,7 @@ int RequestSectorListPacket::Get_Data_Size()
 	return(0);
 }
 
-int RequestSectorListPacket::Print(char *buffer, int)
+int RequestSectorListPacket::Get_Debug_String(char *buffer, int)  // NAME 5 thunk confirmed [buffer 2]; was Print
 {
 	return(sprintf(buffer, "%s", "Request Sector List"));
 }

@@ -50,7 +50,7 @@ int MessageStringPacketClass::Get_Data_Size()
 	return(sizeof(Size) + sizeof(Color) + Size);
 }
 
-int MessageStringPacketClass::Print(char *buffer, int)
+int MessageStringPacketClass::Get_Debug_String(char *buffer, int)  // NAME 5 thunk confirmed [buffer 2]; was Print
 {
 	char text[128];
 	short len = Size;

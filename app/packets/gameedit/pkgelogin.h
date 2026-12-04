@@ -27,7 +27,7 @@ public:
 	virtual PacketClass *Encode();	// +0x04 0x85F370  // NAME 5: thunk order confirmed, binary.md 5.11
 	virtual bool Process_Packet(void *client);	// +0x08 0x867F20 (clientstub.cpp l.86)
 	virtual int Get_Data_Size();	// +0x0C 0x85F430
-	virtual int Print(char *buffer, int len);	// +0x10 0x85F450
+	virtual int Get_Debug_String(char *buffer, int len);	// +0x10 0x85F450  // NAME 5 thunk confirmed [buffer 2, len 2]; was Print
 
 	int EditorProtocolVersion;	// +0x0C  // NAME 2 gen: the client's Print text 'EditorProtocolVersion='
 };
@@ -40,7 +40,7 @@ public:
 	virtual PacketClass *Encode();	// +0x04 0x85F510  // NAME 5: thunk order confirmed, binary.md 5.11
 	virtual bool Process_Packet(void *client);	// +0x08 0x868190 (clientstub.cpp l.125)
 	virtual int Get_Data_Size();	// +0x0C 0x85F5A0
-	virtual int Print(char *buffer, int len);	// +0x10 0x85F5C0
+	virtual int Get_Debug_String(char *buffer, int len);	// +0x10 0x85F5C0  // NAME 5 thunk confirmed [buffer 2, len 2]; was Print
 
 };
 // 0x7543 (30019, not in the packet switch: sent only): vtable 0xB08FD8, constructor 0x85F660, 0x10 bytes
@@ -52,7 +52,7 @@ public:
 	virtual PacketClass *Encode();	// +0x04 0x85F710  // NAME 5: thunk order confirmed, binary.md 5.11
 	virtual bool Process_Packet(void *client);	// +0x08 0x85F820
 	virtual int Get_Data_Size();	// +0x0C 0x85F7D0
-	virtual int Print(char *buffer, int len);	// +0x10 0x85F7F0
+	virtual int Get_Debug_String(char *buffer, int len);	// +0x10 0x85F7F0  // NAME 5 thunk confirmed [buffer 2, len 2]; was Print
 
 	unsigned int ServerProtocolVersion;	// +0x0C (4 bytes as they are)  // NAME 2 gen: the client's Print text 'ServerProtocolVersion='
 };

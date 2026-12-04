@@ -29,7 +29,7 @@ public:
 	virtual PacketClass *Encode();	// +0x04 0x85D000  // NAME 5: thunk order confirmed, binary.md 5.11
 	virtual bool Process_Packet(void *client);	// +0x08 0x868040 (clientstub.cpp l.104)
 	virtual int Get_Data_Size();	// +0x0C 0x85D110
-	virtual int Print(char *buffer, int len);	// +0x10 0x85D140
+	virtual int Get_Debug_String(char *buffer, int len);	// +0x10 0x85D140  // NAME 5 thunk confirmed [buffer 2, len 2]; was Print
 	virtual bool Unknown_28(void *a);	// +0x28 0x868070 (clientstub.cpp l.107)  // NAME 1: neutral (D10)
 
 	int Unknown0C;	// +0x0C  // NAME 1: neutral (D10)

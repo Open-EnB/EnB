@@ -29,7 +29,7 @@ public:
 	virtual PacketClass *Encode();	// +0x04 0x8947F0  // NAME 5: thunk order confirmed, binary.md 5.11
 	virtual bool Process_Packet(void *client);	// +0x08 0x737CB0 (cpacket.cpp)
 	virtual int Get_Data_Size();	// +0x0C 0x8948E0
-	virtual int Print(char *buffer, int len);	// +0x10 0x894950
+	virtual int Get_Debug_String(char *buffer, int len);	// +0x10 0x894950  // NAME 5 thunk confirmed [buffer 2, len 2]; was Print
 
 	int Unknown0C;	// +0x0C (never set)  // NAME 1: neutral (D10)
 	TicketClass Ticket;	// +0x10 (through PacketClass's Add / Get of its wire interface; Print's 'Dest Sector' its +0x18)  // NAME 3 agree qwen+sonnet: what it holds

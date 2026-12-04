@@ -28,7 +28,7 @@ int UseInventoryPacketClass::Get_Data_Size()
 	return(sizeof(GameID) + sizeof(Inventory) + sizeof(Slot));
 }
 
-int UseInventoryPacketClass::Print(char *buffer, int)
+int UseInventoryPacketClass::Get_Debug_String(char *buffer, int)  // NAME 5 thunk confirmed [buffer 2]; was Print
 {
 	return(sprintf(buffer, "%s {GameID=%d Inventory=%d Slot=%d}", "Use inventory item", GameID, Inventory, Slot));
 }

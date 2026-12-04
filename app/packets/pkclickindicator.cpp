@@ -26,7 +26,7 @@ int ClickIndicatorPacketClass::Get_Data_Size()
 	return(sizeof(TurnOn) + sizeof(ObjID));
 }
 
-int ClickIndicatorPacketClass::Print(char *buffer, int)
+int ClickIndicatorPacketClass::Get_Debug_String(char *buffer, int)  // NAME 5 thunk confirmed [buffer 2]; was Print
 {
 	return(sprintf(buffer, "Click Indicator Packet {TurnOn=%d ObjID=%d}", TurnOn, ObjID));
 }

@@ -25,7 +25,7 @@ public:
 	ClientRedirectPacketClass(int sector, int ip, unsigned short port);	// 0x8A1500
 	ClientRedirectPacketClass(PacketClass *raw);	// 0x8A1590
 	virtual bool Process_Packet(void *client);	// +0x08 0x766FC0 (tsk_game.cpp)
-	virtual int Print(char *buffer, int len);	// +0x10 0x8A15E0
+	virtual int Get_Debug_String(char *buffer, int len);	// +0x10 0x8A15E0  // NAME 5 thunk confirmed [buffer 2, len 2]; was Print
 	virtual int Get_Type();	// +0x28 0x8A15C0
 };
 

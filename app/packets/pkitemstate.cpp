@@ -32,7 +32,7 @@ int ItemStatePacketClass::Get_Data_Size()
 	return(sizeof(ID) + sizeof(State) + sizeof(BoolVal) + sizeof(Inventory) + sizeof(Slot));
 }
 
-int ItemStatePacketClass::Print(char *buffer, int)
+int ItemStatePacketClass::Get_Debug_String(char *buffer, int)  // NAME 5 thunk confirmed [buffer 2]; was Print
 {
 	return(sprintf(buffer, "%s {ID=%d Inventory=%d Slot=%d State=%d BoolVal=%d}", "ItemStates", ID, Inventory, Slot, State, BoolVal));
 }

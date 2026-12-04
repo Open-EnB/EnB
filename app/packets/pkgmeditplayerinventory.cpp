@@ -46,7 +46,7 @@ int GMEditPlayerInventoryPacketClass::Get_Data_Size()
 	return(size);
 }
 
-int GMEditPlayerInventoryPacketClass::Print(char *buffer, int)
+int GMEditPlayerInventoryPacketClass::Get_Debug_String(char *buffer, int)  // NAME 5 thunk confirmed [buffer 2]; was Print
 {
 	return(sprintf(buffer, "%s", "GM Edit Player Inventory"));
 }

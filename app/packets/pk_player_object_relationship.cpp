@@ -37,7 +37,7 @@ int PlayerObjectRelationshipPacket::Get_Data_Size()
 	return(sizeof(ObjectID) + sizeof(Relationship.Reaction) + sizeof(Relationship.IsAttacking));
 }
 
-int PlayerObjectRelationshipPacket::Print(char *buffer, int)
+int PlayerObjectRelationshipPacket::Get_Debug_String(char *buffer, int)  // NAME 5 thunk confirmed [buffer 2]; was Print
 {
 	char reaction[128];
 	char is_attacking[32];
@@ -91,7 +91,7 @@ std::string Unknown_8743C0(const ReactionUpdateStruct &reaction)  // NAME 1: neu
 	return(std::string(text));
 }
 
-int PlayerObjectReactionUpdatePacket::Print(char *buffer, int len)
+int PlayerObjectReactionUpdatePacket::Get_Debug_String(char *buffer, int len)  // NAME 5 thunk confirmed [buffer 2, len 2]; was Print
 {
 	std::string text("");
 	for (std::vector<ReactionUpdateStruct>::iterator it = Reactions.begin(); it != Reactions.end(); ++it) {
@@ -208,7 +208,7 @@ int PlayerObjectIsAttackingUpdatePacket::Get_Data_Size()
 	return(sizeof(Attacking) + sizeof(int) + Attackers.size() * sizeof(int));
 }
 
-int PlayerObjectIsAttackingUpdatePacket::Print(char *buffer, int)
+int PlayerObjectIsAttackingUpdatePacket::Get_Debug_String(char *buffer, int)  // NAME 5 thunk confirmed [buffer 2]; was Print
 {
 	char attacking[16];
 	Value_To_String(attacking, sizeof(attacking), Attacking);

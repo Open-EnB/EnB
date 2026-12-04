@@ -41,7 +41,7 @@ int GlobalPlayerStatusPacketClass::Get_Data_Size()
 	return(sizeof(Unknown0C) + sizeof(Unknown10) + sizeof(Unknown58) + sizeof(Unknown60) + sizeof(Unknown64));
 }
 
-int GlobalPlayerStatusPacketClass::Print(char *buffer, int)
+int GlobalPlayerStatusPacketClass::Get_Debug_String(char *buffer, int)  // NAME 5 thunk confirmed [buffer 2]; was Print
 {
 	return(sprintf(buffer, "%s", "GlobalPlayerStatus"));
 }

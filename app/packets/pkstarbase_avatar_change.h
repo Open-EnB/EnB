@@ -28,7 +28,7 @@ public:
 	virtual PacketClass *Encode();	// +0x04 0x8A37A0  // NAME 2 d24: override of the NAME 5 virtual Encode
 	virtual bool Process_Packet(void *client);	// +0x08 0x868B50 (clientstub.cpp l.281)
 	virtual int Get_Data_Size();	// +0x0C 0x8A38C0
-	virtual int Print(char *buffer, int len);	// +0x10 0x8A38E0
+	virtual int Get_Debug_String(char *buffer, int len);	// +0x10 0x8A38E0  // NAME 5 thunk confirmed [buffer 2, len 2]; was Print
 
 	int AvatarID;	// +0x0C  // NAME 2 gen: the client's Print text 'AvatarID='
 	int RoomType;	// +0x10  // NAME 3 agree qwen+sonnet: (2 gen) / the client's Print text 'RoomType='
@@ -48,7 +48,7 @@ public:
 	virtual PacketClass *Encode();	// +0x04 0x8A3B30  // NAME 5: thunk order confirmed, binary.md 5.11
 	virtual bool Process_Packet(void *client);	// +0x08 0x73A9F0 (cpacket.cpp, register-only residue)
 	virtual int Get_Data_Size();	// +0x0C 0x8A3C50
-	virtual int Print(char *buffer, int len);	// +0x10 0x8A3C70
+	virtual int Get_Debug_String(char *buffer, int len);	// +0x10 0x8A3C70  // NAME 5 thunk confirmed [buffer 2, len 2]; was Print
 	virtual int Get_Channel() { return(AvatarID); }	// +0x18 0x8A39D0
 
 	int AvatarID;	// +0x0C  // NAME 2 gen: the client's Print text 'AvatarID='
@@ -69,7 +69,7 @@ public:
 	virtual PacketClass *Encode();	// +0x04 0x8A3E20  // NAME 5: thunk order confirmed, binary.md 5.11
 	virtual bool Process_Packet(void *client);	// +0x08 0x868B80 (clientstub.cpp l.284)
 	virtual int Get_Data_Size();	// +0x0C 0x8A3F00
-	virtual int Print(char *buffer, int len);	// +0x10 0x8A3F20
+	virtual int Get_Debug_String(char *buffer, int len);	// +0x10 0x8A3F20  // NAME 5 thunk confirmed [buffer 2, len 2]; was Print
 
 	int AvatarID;	// +0x0C  // NAME 2 gen: the client's Print text 'AvatarID='
 	int NewRoom;	// +0x10  // NAME 2 gen: the client's Print text 'NewRoom='
@@ -85,7 +85,7 @@ public:
 	virtual PacketClass *Encode();	// +0x04 0x8A40E0  // NAME 5: thunk order confirmed, binary.md 5.11
 	virtual bool Process_Packet(void *client);	// +0x08 0x73AB50 (cpacket.cpp)
 	virtual int Get_Data_Size();	// +0x0C 0x8A41C0
-	virtual int Print(char *buffer, int len);	// +0x10 0x8A41E0
+	virtual int Get_Debug_String(char *buffer, int len);	// +0x10 0x8A41E0  // NAME 5 thunk confirmed [buffer 2, len 2]; was Print
 	virtual int Get_Channel() { return(AvatarID); }	// +0x18 0x8A3FB0
 
 	int AvatarID;	// +0x0C  // NAME 2 gen: the client's Print text 'AvatarID='

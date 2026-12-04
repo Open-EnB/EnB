@@ -43,7 +43,7 @@ int MessageChatstreamPacketClass::Get_Data_Size()
 	return(sizeof(Chatsize) + sizeof(Color) + sizeof(ShipID) + Chatsize);
 }
 
-int MessageChatstreamPacketClass::Print(char *buffer, int)
+int MessageChatstreamPacketClass::Get_Debug_String(char *buffer, int)  // NAME 5 thunk confirmed [buffer 2]; was Print
 {
 	ChatStreamClass stream(ChatString, Chatsize);
 	char text[512] = "";

@@ -75,7 +75,7 @@ int GlobalErrorPacketClass::Get_Data_Size()
 	return(Message.length() + 1 + sizeof(Unknown0C) + sizeof(Error));
 }
 
-int GlobalErrorPacketClass::Print(char *buffer, int)
+int GlobalErrorPacketClass::Get_Debug_String(char *buffer, int)  // NAME 5 thunk confirmed [buffer 2]; was Print
 {
 	return(sprintf(buffer, "%s", "Global Error"));
 }

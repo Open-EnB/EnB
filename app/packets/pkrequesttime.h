@@ -26,7 +26,7 @@ public:
 	virtual PacketClass *Encode();	// +0x04 0x8AAE70  // NAME 5: thunk order confirmed, binary.md 5.11
 	virtual bool Process_Packet(void *client);	// +0x08 0x867AD0 (clientstub.cpp l.17)
 	virtual int Get_Data_Size();	// +0x0C 0x8AAF40
-	virtual int Print(char *buffer, int len);	// +0x10 0x8AAF60
+	virtual int Get_Debug_String(char *buffer, int len);	// +0x10 0x8AAF60  // NAME 5 thunk confirmed [buffer 2, len 2]; was Print
 	virtual int Get_Priority() { return(63); }	// +0x1C 0x8AAD90
 
 	unsigned int TimeSent;	// +0x0C (Build stamps it: Get_Milliseconds)  // NAME 2 gen: the client's Print text 'TimeSent='
@@ -42,7 +42,7 @@ public:
 	virtual PacketClass *Encode();	// +0x04 0x8AB120  // NAME 5: thunk order confirmed, binary.md 5.11
 	virtual bool Process_Packet(void *client);	// +0x08 0x737960 (cpacket.cpp, shape residue)
 	virtual int Get_Data_Size();	// +0x0C 0x8AB200
-	virtual int Print(char *buffer, int len);	// +0x10 0x8AB220
+	virtual int Get_Debug_String(char *buffer, int len);	// +0x10 0x8AB220  // NAME 5 thunk confirmed [buffer 2, len 2]; was Print
 	virtual int Get_Priority() { return(63); }	// +0x1C 0x8AAFF0
 
 	unsigned int ClientSent;	// +0x0C  // NAME 2 gen: the client's Print text 'ClientSent='

@@ -30,7 +30,7 @@ int StarbaseReqPacketClass::Get_Data_Size()
 	return(sizeof(PlayerID) + sizeof(StarbaseID) + sizeof(Action));
 }
 
-int StarbaseReqPacketClass::Print(char *buffer, int)
+int StarbaseReqPacketClass::Get_Debug_String(char *buffer, int)  // NAME 5 thunk confirmed [buffer 2]; was Print
 {
 	return(sprintf(buffer, "%s {PlayerID=%d StarbaseID=%d Action=%d}", "Starbase_Request", PlayerID, StarbaseID, Action));
 }
@@ -63,7 +63,7 @@ int StarbaseSetPacketClass::Get_Data_Size()
 	return(sizeof(StarbaseID) + sizeof(Action) + sizeof(ExitMode));
 }
 
-int StarbaseSetPacketClass::Print(char *buffer, int)
+int StarbaseSetPacketClass::Get_Debug_String(char *buffer, int)  // NAME 5 thunk confirmed [buffer 2]; was Print
 {
 	return(sprintf(buffer, "%s {StarbaseID=%d Action=%d ExitMode=%s}", "Starbase_Set", StarbaseID, Action, Sector_Type_To_String(ExitMode)));
 }
@@ -99,7 +99,7 @@ int StarbaseTowPacketClass::Get_Data_Size()
 	return(sizeof(StarbaseID1) + sizeof(StarbaseID2) + sizeof(StarbaseID3) + sizeof(TowCost1) + sizeof(TowCost2) + sizeof(TowCost3));
 }
 
-int StarbaseTowPacketClass::Print(char *buffer, int)
+int StarbaseTowPacketClass::Get_Debug_String(char *buffer, int)  // NAME 5 thunk confirmed [buffer 2]; was Print
 {
 	return(sprintf(buffer, "%s {StarbaseID1=%d) {StarbaseID2=%d) {StarbaseID3=%d) (TowCost1=%d) (TowCost2=%d) (TowCost3=%d)", "Starbase Tow", StarbaseID1, StarbaseID2, StarbaseID3, TowCost1, TowCost2, TowCost3));
 }

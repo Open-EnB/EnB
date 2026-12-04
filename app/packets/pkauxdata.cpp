@@ -40,7 +40,7 @@ int AuxDataPacketClass::Get_Data_Size()
 	return(sizeof(GameID) + sizeof(Size) + Size);
 }
 
-int AuxDataPacketClass::Print(char *buffer, int)
+int AuxDataPacketClass::Get_Debug_String(char *buffer, int)  // NAME 5 thunk confirmed [buffer 2]; was Print
 {
 	const char *name = Get_Name();
 	int flags = *(int *)Data;

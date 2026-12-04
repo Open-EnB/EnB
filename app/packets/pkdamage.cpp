@@ -34,7 +34,7 @@ int DamagePacketClass::Get_Data_Size()
 	return(sizeof(Damage) + sizeof(Modifer) + sizeof(Type) + sizeof(Inflicted) + sizeof(Source) + sizeof(Victim));
 }
 
-int DamagePacketClass::Print(char *buffer, int len)
+int DamagePacketClass::Get_Debug_String(char *buffer, int len)  // NAME 5 thunk confirmed [buffer 2, len 2]; was Print
 {
 	return(_snprintf(buffer, len, "Client Damage Packet {Damage=%f Modifer=%f Type=%d Inflicted=%d Source=%d Victim=%d}", Damage, Modifer, Type, Inflicted, Source, Victim));
 }

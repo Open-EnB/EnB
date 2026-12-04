@@ -45,7 +45,7 @@ int ColorizationPacketClass::Get_Data_Size()
 	return(sizeof(GameID) + sizeof(short) + Regions.size() * sizeof(ColorizationRegionStruct));
 }
 
-int ColorizationPacketClass::Print(char *buffer, int)
+int ColorizationPacketClass::Get_Debug_String(char *buffer, int)  // NAME 5 thunk confirmed [buffer 2]; was Print
 {
 	return(sprintf(buffer, "%s {GameID=%d NumRegions=%d}", "Colorization", GameID, Regions.size()));
 }

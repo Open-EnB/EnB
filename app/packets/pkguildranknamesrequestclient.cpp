@@ -32,7 +32,7 @@ int GuildSimpleSectorClientPacket::Get_Data_Size()
 	return(sizeof(Type) + PacketClass::Get_Size(OptionalParam));
 }
 
-int GuildSimpleSectorClientPacket::Print(char *buffer, int len)
+int GuildSimpleSectorClientPacket::Get_Debug_String(char *buffer, int len)  // NAME 5 thunk confirmed [buffer 2, len 2]; was Print
 {
 	return(_snprintf(buffer, len, "GuildSimpleSectorClientPacket {Type=%d OptionalParam=%s}", Type, OptionalParam.c_str()));
 }
@@ -66,7 +66,7 @@ int GuildSimpleClientSectorPacket::Get_Data_Size()
 	return(sizeof(Type) + sizeof(PlayerID) + PacketClass::Get_Size(OptionalParam));
 }
 
-int GuildSimpleClientSectorPacket::Print(char *buffer, int len)
+int GuildSimpleClientSectorPacket::Get_Debug_String(char *buffer, int len)  // NAME 5 thunk confirmed [buffer 2, len 2]; was Print
 {
 	return(_snprintf(buffer, len, "GuildSimpleClientSectorPacket {Type=%d PlayerID=%d OptionalParam=%s}", Type, PlayerID, OptionalParam.c_str()));
 }
@@ -101,7 +101,7 @@ int GuildLeaderAcceptClientPacket::Get_Data_Size()
 	return(PacketClass::Get_Size(GuildName) + sizeof(PlayerID) + sizeof(Accept));
 }
 
-int GuildLeaderAcceptClientPacket::Print(char *buffer, int len)
+int GuildLeaderAcceptClientPacket::Get_Debug_String(char *buffer, int len)  // NAME 5 thunk confirmed [buffer 2, len 2]; was Print
 {
 	return(_snprintf(buffer, len, "GuildLeaderAcceptClient {PlayerID=%d GuildName=%s Accept=%s}", PlayerID, GuildName.c_str(), Accept ? "true" : "false"));
 }
@@ -133,7 +133,7 @@ int GuildRecruitConfirmSectorPacket::Get_Data_Size()
 	return(PacketClass::Get_Size(InviterName) + PacketClass::Get_Size(GuildName));
 }
 
-int GuildRecruitConfirmSectorPacket::Print(char *buffer, int len)
+int GuildRecruitConfirmSectorPacket::Get_Debug_String(char *buffer, int len)  // NAME 5 thunk confirmed [buffer 2, len 2]; was Print
 {
 	return(_snprintf(buffer, len, "GuildRecruitConfirmSector {InviterName=%s GuildName=%s}", InviterName.c_str(), GuildName.c_str()));
 }
@@ -165,7 +165,7 @@ int GuildRecruitAcceptClientPacket::Get_Data_Size()
 	return(sizeof(PlayerID) + sizeof(Accept));
 }
 
-int GuildRecruitAcceptClientPacket::Print(char *buffer, int len)
+int GuildRecruitAcceptClientPacket::Get_Debug_String(char *buffer, int len)  // NAME 5 thunk confirmed [buffer 2, len 2]; was Print
 {
 	return(_snprintf(buffer, len, "GuildRecruitAcceptClient {PlayerID=%d Accept=%s}", PlayerID, Accept ? "true" : "false"));
 }
@@ -199,7 +199,7 @@ int GuildMessageSectorPacket::Get_Data_Size()
 	return(sizeof(MessageType) + PacketClass::Get_Size(OtherName) + PacketClass::Get_Size(GuildName));
 }
 
-int GuildMessageSectorPacket::Print(char *buffer, int len)
+int GuildMessageSectorPacket::Get_Debug_String(char *buffer, int len)  // NAME 5 thunk confirmed [buffer 2, len 2]; was Print
 {
 	return(_snprintf(buffer, len, "GuildMessageSector {MessageType=%d OtherName=%s GuildName=%s}", MessageType, OtherName.c_str(), GuildName.c_str()));
 }
@@ -234,7 +234,7 @@ int GuildPlayerPermissionsPacket::Get_Data_Size()
 	return(sizeof(int) + sizeof(Unknown10) + sizeof(Unknown14) + sizeof(Unknown18));
 }
 
-int GuildPlayerPermissionsPacket::Print(char *buffer, int len)
+int GuildPlayerPermissionsPacket::Get_Debug_String(char *buffer, int len)  // NAME 5 thunk confirmed [buffer 2, len 2]; was Print
 {
 	return(_snprintf(buffer, len, "GuildPlayerPermissionsPacket {Permissions}"));
 }
@@ -260,7 +260,7 @@ int GuildRankNamesRequestClientPacket::Get_Data_Size()
 	return(sizeof(PlayerID));
 }
 
-int GuildRankNamesRequestClientPacket::Print(char *buffer, int len)
+int GuildRankNamesRequestClientPacket::Get_Debug_String(char *buffer, int len)  // NAME 5 thunk confirmed [buffer 2, len 2]; was Print
 {
 	return(_snprintf(buffer, len, "GuildRankNamesRequestClient {PlayerID=%d}", PlayerID));
 }
@@ -303,7 +303,7 @@ int GuildRankNamesSectorPacket::Get_Data_Size()
 	return(size);
 }
 
-int GuildRankNamesSectorPacket::Print(char *buffer, int len)
+int GuildRankNamesSectorPacket::Get_Debug_String(char *buffer, int len)  // NAME 5 thunk confirmed [buffer 2, len 2]; was Print
 {
 	return(_snprintf(buffer, len, "GuildRankNamesSector {}"));
 }
@@ -343,7 +343,7 @@ int GuildGMRenameConfirmSectorPacket::Get_Data_Size()
 	return(PacketClass::Get_Size(OldGuildName) + PacketClass::Get_Size(NewGuildName));
 }
 
-int GuildGMRenameConfirmSectorPacket::Print(char *buffer, int len)
+int GuildGMRenameConfirmSectorPacket::Get_Debug_String(char *buffer, int len)  // NAME 5 thunk confirmed [buffer 2, len 2]; was Print
 {
 	return(_snprintf(buffer, len, "GuildGMRenameConfirmSector {OldGuildName=%s NewGuildName=%s}", OldGuildName.c_str(), NewGuildName.c_str()));
 }

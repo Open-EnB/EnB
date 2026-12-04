@@ -29,7 +29,7 @@ public:
 	virtual PacketClass *Encode();	// +0x04 0x89B460  // NAME 2 d24: override of the NAME 5 virtual Encode
 	virtual bool Process_Packet(void *client);	// +0x08 0x868670 (clientstub.cpp l.203)
 	virtual int Get_Data_Size();	// +0x0C 0x89B530
-	virtual int Print(char *buffer, int len);	// +0x10 0x89B550
+	virtual int Get_Debug_String(char *buffer, int len);	// +0x10 0x89B550  // NAME 5 thunk confirmed [buffer 2, len 2]; was Print
 
 	int player;	// +0x0C (network order)  // NAME 2 gen: the client's Print text 'player='
 	int Mode;	// +0x10 (network order; UnknownB013ECEnum, manufacturing_defs.h)  // NAME 2 gen: the client's Print text 'Mode = '
@@ -44,7 +44,7 @@ public:
 	virtual PacketClass *Encode();	// +0x04 0x89B6C0  // NAME 5: thunk order confirmed, binary.md 5.11
 	virtual bool Process_Packet(void *client);	// +0x08 0x8686A0 (clientstub.cpp l.206)
 	virtual int Get_Data_Size();	// +0x0C 0x89B790
-	virtual int Print(char *buffer, int len);	// +0x10 0x89B7B0
+	virtual int Get_Debug_String(char *buffer, int len);	// +0x10 0x89B7B0  // NAME 5 thunk confirmed [buffer 2, len 2]; was Print
 
 	int player;	// +0x0C  // NAME 2 gen: the client's Print text 'player='
 	int Category;	// +0x10  // NAME 3 agree qwen+sonnet: (2 gen) / the client's Print text 'Category='
@@ -59,7 +59,7 @@ public:
 	virtual PacketClass *Encode();	// +0x04 0x89B900  // NAME 5: thunk order confirmed, binary.md 5.11
 	virtual bool Process_Packet(void *client);	// +0x08 0x8686D0 (clientstub.cpp l.209)
 	virtual int Get_Data_Size();	// +0x0C 0x89B9D0
-	virtual int Print(char *buffer, int len);	// +0x10 0x89B9F0
+	virtual int Get_Debug_String(char *buffer, int len);	// +0x10 0x89B9F0  // NAME 5 thunk confirmed [buffer 2, len 2]; was Print
 
 	int player;	// +0x0C  // NAME 2 gen: the client's Print text 'player='
 	int ItemID;	// +0x10  // NAME 2 gen: the client's Print text 'ItemID='
@@ -74,7 +74,7 @@ public:
 	virtual PacketClass *Encode();	// +0x04 0x89BB40  // NAME 5: thunk order confirmed, binary.md 5.11
 	virtual bool Process_Packet(void *client);	// +0x08 0x868700 (clientstub.cpp l.212)
 	virtual int Get_Data_Size();	// +0x0C 0x89BC10
-	virtual int Print(char *buffer, int len);	// +0x10 0x89BC30
+	virtual int Get_Debug_String(char *buffer, int len);	// +0x10 0x89BC30  // NAME 5 thunk confirmed [buffer 2, len 2]; was Print
 
 	int player;	// +0x0C  // NAME 2 gen: the client's Print text 'player='
 	int ItemID;	// +0x10  // NAME 2 gen: the client's Print text 'ItemID='
@@ -89,7 +89,7 @@ public:
 	virtual PacketClass *Encode();	// +0x04 0x89BDC0  // NAME 2 d24: override of the NAME 5 virtual Encode
 	virtual bool Process_Packet(void *client);	// +0x08 0x868730 (clientstub.cpp l.215)
 	virtual int Get_Data_Size();	// +0x0C 0x89BE90
-	virtual int Print(char *buffer, int len);	// +0x10 0x89BEB0
+	virtual int Get_Debug_String(char *buffer, int len);	// +0x10 0x89BEB0  // NAME 5 thunk confirmed [buffer 2, len 2]; was Print
 
 	int player;	// +0x0C  // NAME 2 gen: the client's Print text 'player='
 	int CargoSlotID;	// +0x10  // NAME 3 agree qwen+sonnet: (2 gen) / the client's Print text 'CargoSlotID='
@@ -105,7 +105,7 @@ public:
 	virtual PacketClass *Encode();	// +0x04 0x89C010  // NAME 5: thunk order confirmed, binary.md 5.11
 	virtual bool Process_Packet(void *client);	// +0x08 0x868760 (clientstub.cpp l.218)
 	virtual int Get_Data_Size();	// +0x0C 0x89C0E0
-	virtual int Print(char *buffer, int len);	// +0x10 0x89C100
+	virtual int Get_Debug_String(char *buffer, int len);	// +0x10 0x89C100  // NAME 5 thunk confirmed [buffer 2, len 2]; was Print
 
 	int player;	// +0x0C  // NAME 2 gen: the client's Print text 'player='
 	int ActionID;	// +0x10  // NAME 3 agree qwen+sonnet: (2 gen) / the client's Print text 'ActionID='
@@ -120,7 +120,7 @@ public:
 	virtual PacketClass *Encode();	// +0x04 0x89C250  // NAME 5: thunk order confirmed, binary.md 5.11
 	virtual bool Process_Packet(void *client);	// +0x08 0x739330 (cpacket.cpp)
 	virtual int Get_Data_Size();	// +0x0C 0x89C310
-	virtual int Print(char *buffer, int len);	// +0x10 0x89C330
+	virtual int Get_Debug_String(char *buffer, int len);	// +0x10 0x89C330  // NAME 5 thunk confirmed [buffer 2, len 2]; was Print
 
 	int ManufactureID;	// +0x0C  // NAME 3 agree qwen+sonnet: (2 gen) / the client's Print text 'ManufactureID='
 };
@@ -134,7 +134,7 @@ public:
 	virtual PacketClass *Encode();	// +0x04 0x89C4A0  // NAME 5: thunk order confirmed, binary.md 5.11
 	virtual bool Process_Packet(void *client);	// +0x08 0x868790 (clientstub.cpp)
 	virtual int Get_Data_Size();	// +0x0C 0x89C580
-	virtual int Print(char *buffer, int len);	// +0x10 0x89C5A0 (its format has three conversions for two values, as the client's)
+	virtual int Get_Debug_String(char *buffer, int len);	// +0x10 0x89C5A0 (its format has three conversions for two values, as the client's)  // NAME 5 thunk confirmed [buffer 2, len 2]; was Print
 
 	int Player;	// +0x0C (network order)  // NAME 3 agree qwen+sonnet: (2 gen) / the client's Print text 'player='
 	bool Mode;	// +0x10 (true by default)  // NAME 2 gen: the client's Print text 'Mode = '

@@ -33,7 +33,7 @@ int CreateAttachmentPacketClass::Get_Data_Size()
 	return(sizeof(Parent_ID) + sizeof(Child_ID) + sizeof(Unknown18));
 }
 
-int CreateAttachmentPacketClass::Print(char *buffer, int)
+int CreateAttachmentPacketClass::Get_Debug_String(char *buffer, int)  // NAME 5 thunk confirmed [buffer 2]; was Print
 {
 	return(sprintf(buffer, "%s { Parent_ID=%d Child_ID=%d }", "Create Attachment", Parent_ID, Child_ID));
 }

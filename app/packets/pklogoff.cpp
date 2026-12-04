@@ -27,7 +27,7 @@ int LogoffPacketClass::Get_Data_Size()
 	return(sizeof(PlayerID));
 }
 
-int LogoffPacketClass::Print(char *buffer, int)
+int LogoffPacketClass::Get_Debug_String(char *buffer, int)  // NAME 5 thunk confirmed [buffer 2]; was Print
 {
 	return(sprintf(buffer, "%s {PlayerID=%d}", "Logoff", PlayerID));
 }
@@ -57,7 +57,7 @@ int LogoffRequestPacketClass::Get_Data_Size()
 	return(sizeof(PlayerID));
 }
 
-int LogoffRequestPacketClass::Print(char *buffer, int len)
+int LogoffRequestPacketClass::Get_Debug_String(char *buffer, int len)  // NAME 5 thunk confirmed [buffer 2, len 2]; was Print
 {
 	return(_snprintf(buffer, len, "Logoff Request {PlayerID=%d}", PlayerID));
 }
@@ -85,7 +85,7 @@ int LogoffConfirmationPacketClass::Get_Data_Size()
 	return(0);
 }
 
-int LogoffConfirmationPacketClass::Print(char *buffer, int len)
+int LogoffConfirmationPacketClass::Get_Debug_String(char *buffer, int len)  // NAME 5 thunk confirmed [buffer 2, len 2]; was Print
 {
 	return(_snprintf(buffer, len, "Logoff Confirmation"));
 }
@@ -113,7 +113,7 @@ int Packet_00BBClass::Get_Data_Size()
 	return(0);
 }
 
-int Packet_00BBClass::Print(char *buffer, int len)
+int Packet_00BBClass::Get_Debug_String(char *buffer, int len)  // NAME 5 thunk confirmed [buffer 2, len 2]; was Print
 {
 	return(_snprintf(buffer, len, "Logoff Confirmation"));
 }

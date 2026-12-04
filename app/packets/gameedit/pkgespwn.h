@@ -27,7 +27,7 @@ public:
 	virtual PacketClass *Encode();	// +0x04 0x862560  // NAME 2 d24: override of the NAME 5 virtual Encode
 	virtual bool Process_Packet(void *client);	// +0x08 0x868370 (clientstub.cpp)
 	virtual int Get_Data_Size();	// +0x0C 0x862630
-	virtual int Print(char *buffer, int len);	// +0x10 0x862650
+	virtual int Get_Debug_String(char *buffer, int len);	// +0x10 0x862650  // NAME 5 thunk confirmed [buffer 2, len 2]; was Print
 
 	int Size;	// +0x0C (4 bytes as they are; the text's with its 0)  // NAME 2: what it holds
 	char *Data;	// +0x10  // NAME 2 builder: the client's assert 'Data' and Print text 'SpawnLocationTemplateName='
@@ -44,7 +44,7 @@ public:
 	virtual PacketClass *Encode();	// +0x04 0x862820  // NAME 5: thunk order confirmed, binary.md 5.11
 	virtual bool Process_Packet(void *client);	// +0x08 0x862950
 	virtual int Get_Data_Size();	// +0x0C 0x862900
-	virtual int Print(char *buffer, int len);	// +0x10 0x862920
+	virtual int Get_Debug_String(char *buffer, int len);	// +0x10 0x862920  // NAME 5 thunk confirmed [buffer 2, len 2]; was Print
 
 	char *Data;	// +0x0C (Size bytes; printed as a string)  // NAME 2 builder: the client's assert 'Data' and Print text 'DefaultValues='
 	int Size;	// +0x10 (4 bytes as they are)  // NAME 2: what it holds

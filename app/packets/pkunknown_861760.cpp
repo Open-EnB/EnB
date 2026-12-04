@@ -35,7 +35,7 @@ int GameEditorPositionalUpdatePacketClass::Get_Data_Size()
 	return(sizeof(GameID) + sizeof(Quaternion) + sizeof(Vector3));
 }
 
-int GameEditorPositionalUpdatePacketClass::Print(char *buffer, int)
+int GameEditorPositionalUpdatePacketClass::Get_Debug_String(char *buffer, int)  // NAME 5 thunk confirmed [buffer 2]; was Print
 {
 	return(sprintf(buffer, "%s {GameID=%d}", "GameEditorPositionalUpdate", GameID));
 }

@@ -30,7 +30,7 @@ public:
 	virtual PacketClass *Encode();	// +0x04 0x8A0040  // NAME 5: thunk order confirmed, binary.md 5.11
 	virtual bool Process_Packet(void *client);	// +0x08 0x73F4B0 (cpacket.cpp)
 	virtual int Get_Data_Size();	// +0x0C 0x8A0160
-	virtual int Print(char *buffer, int len);	// +0x10 0x8A01A0
+	virtual int Get_Debug_String(char *buffer, int len);	// +0x10 0x8A01A0  // NAME 5 thunk confirmed [buffer 2, len 2]; was Print
 
 	ShipCustomizationDesc Desc;	// +0x0C  // NAME 2: what it holds
 	ShipRecustomizationCostClass Cost;	// +0x16C  // NAME 2: what it holds (its class's file)
@@ -51,7 +51,7 @@ public:
 	virtual PacketClass *Encode();	// +0x04 0x8A05F0  // NAME 5: thunk order confirmed, binary.md 5.11
 	virtual bool Process_Packet(void *client);	// +0x08 0x869630 (clientstub.cpp l.455)
 	virtual int Get_Data_Size();	// +0x0C 0x8A06C0
-	virtual int Print(char *buffer, int len);	// +0x10 0x8A06E0
+	virtual int Get_Debug_String(char *buffer, int len);	// +0x10 0x8A06E0  // NAME 5 thunk confirmed [buffer 2, len 2]; was Print
 
 	ShipCustomizationDesc Desc;	// +0x0C  // NAME 2: what it holds
 	int Unknown16C;	// +0x16C  // NAME 1: neutral (D10)
@@ -67,7 +67,7 @@ public:
 	virtual PacketClass *Encode();	// +0x04 0x8A08C0  // NAME 5: thunk order confirmed, binary.md 5.11
 	virtual bool Process_Packet(void *client);	// +0x08 0x73F570 (cpacket.cpp)
 	virtual int Get_Data_Size();	// +0x0C 0x8A0990
-	virtual int Print(char *buffer, int len);	// +0x10 0x8A09B0
+	virtual int Get_Debug_String(char *buffer, int len);	// +0x10 0x8A09B0  // NAME 5 thunk confirmed [buffer 2, len 2]; was Print
 
 	RecustomizationCostClass Cost;	// +0x0C  // NAME 2: what it holds (its class's file)
 	int Unknown48;	// +0x48  // NAME 1: neutral (D10)
@@ -83,7 +83,7 @@ public:
 	virtual PacketClass *Encode();	// +0x04 0x8A0E00  // NAME 5: thunk order confirmed, binary.md 5.11
 	virtual bool Process_Packet(void *client);	// +0x08 0x869660 (clientstub.cpp l.458)
 	virtual int Get_Data_Size();	// +0x0C 0x8A0ED0
-	virtual int Print(char *buffer, int len);	// +0x10 0x8A0EF0
+	virtual int Get_Debug_String(char *buffer, int len);	// +0x10 0x8A0EF0  // NAME 5 thunk confirmed [buffer 2, len 2]; was Print
 
 	AvatarDescriptionClass Desc;	// +0x0C  // NAME 2: what it holds
 	int Unknown118;	// +0x118  // NAME 1: neutral (D10)
@@ -99,7 +99,7 @@ public:
 	virtual PacketClass *Encode();	// +0x04 0x8A13B0  // NAME 5: thunk order confirmed, binary.md 5.11
 	virtual bool Process_Packet(void *client);	// +0x08 0x73F5F0 (cpacket.cpp)
 	virtual int Get_Data_Size();	// +0x0C 0x8A1480
-	virtual int Print(char *buffer, int len);	// +0x10 0x8A14A0
+	virtual int Get_Debug_String(char *buffer, int len);	// +0x10 0x8A14A0  // NAME 5 thunk confirmed [buffer 2, len 2]; was Print
 
 	AvatarDescriptionClass Desc;	// +0x0C  // NAME 2: what it holds
 	int Unknown118;	// +0x118  // NAME 1: neutral (D10)

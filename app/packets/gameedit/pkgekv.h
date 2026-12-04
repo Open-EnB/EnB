@@ -28,7 +28,7 @@ public:
 	virtual PacketClass *Encode();	// +0x04 0x85E8A0  // NAME 2 d24: override of the NAME 5 virtual Encode
 	virtual bool Process_Packet(void *client);	// +0x08 0x868100 (clientstub.cpp)
 	virtual int Get_Data_Size();	// +0x0C 0x85E990
-	virtual int Print(char *buffer, int len);	// +0x10 0x85E9B0
+	virtual int Get_Debug_String(char *buffer, int len);	// +0x10 0x85E9B0  // NAME 5 thunk confirmed [buffer 2, len 2]; was Print
 
 	int GameID;	// +0x0C  // NAME 2 gen: the client's Print text 'GameID='
 	int Subscribe;	// +0x10 (0 or 1, sent as 4 bytes)  // NAME 3 agree qwen+sonnet: (2 gen) / the client's Print text 'Subscribe='
@@ -46,7 +46,7 @@ public:
 	virtual PacketClass *Encode();	// +0x04 0x85EB20  // NAME 2 d24: override of the NAME 5 virtual Encode
 	virtual bool Process_Packet(void *client);	// +0x08 0x868130 (clientstub.cpp l.119)
 	virtual int Get_Data_Size();	// +0x0C 0x85EBE0
-	virtual int Print(char *buffer, int len);	// +0x10 0x85EC00
+	virtual int Get_Debug_String(char *buffer, int len);	// +0x10 0x85EC00  // NAME 5 thunk confirmed [buffer 2, len 2]; was Print
 
 	int GameID;	// +0x0C  // NAME 2 gen: the client's Print text 'GameID='
 };
@@ -61,7 +61,7 @@ public:
 	virtual PacketClass *Encode();	// +0x04 0x85EDE0  // NAME 5: thunk order confirmed, binary.md 5.11
 	virtual bool Process_Packet(void *client);	// +0x08 0x85EF20
 	virtual int Get_Data_Size();	// +0x0C 0x85EED0
-	virtual int Print(char *buffer, int len);	// +0x10 0x85EEF0
+	virtual int Get_Debug_String(char *buffer, int len);	// +0x10 0x85EEF0  // NAME 5 thunk confirmed [buffer 2, len 2]; was Print
 
 	int GameID;	// +0x0C  // NAME 2 gen: the client's Print text 'GameID='
 	char *Data;	// +0x10 (Size bytes: the key values)  // NAME 2 builder: the client's assert 'Data'
@@ -79,7 +79,7 @@ public:
 	virtual PacketClass *Encode();	// +0x04 0x85F0F0  // NAME 5: thunk order confirmed, binary.md 5.11
 	virtual bool Process_Packet(void *client);	// +0x08 0x868160 (clientstub.cpp)
 	virtual int Get_Data_Size();	// +0x0C 0x85F1D0
-	virtual int Print(char *buffer, int len);	// +0x10 0x85F1F0
+	virtual int Get_Debug_String(char *buffer, int len);	// +0x10 0x85F1F0  // NAME 5 thunk confirmed [buffer 2, len 2]; was Print
 
 	int GameID;	// +0x0C  // NAME 2 gen: the client's Print text 'GameID='
 	char *Data;	// +0x10 (Size bytes: the key values)  // NAME 2 builder: the client's assert 'Data'

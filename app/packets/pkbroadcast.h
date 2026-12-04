@@ -27,7 +27,7 @@ public:
 	virtual PacketClass *Encode();	// +0x04 0x877E80  // NAME 5: thunk order confirmed, binary.md 5.11
 	virtual bool Process_Packet(void *client);	// +0x08 0x868610 (clientstub.cpp l.197)
 	virtual int Get_Data_Size();	// +0x0C 0x877F60
-	virtual int Print(char *buffer, int len);	// +0x10 0x877F80
+	virtual int Get_Debug_String(char *buffer, int len);	// +0x10 0x877F80  // NAME 5 thunk confirmed [buffer 2, len 2]; was Print
 	virtual int Get_Priority() { return(0); }	// +0x1C 0x877D20
 
 	char *String;	// +0x0C (Size bytes, the text and its 0)  // NAME 2 gen: the client's Print text 'String='

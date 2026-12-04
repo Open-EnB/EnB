@@ -22,7 +22,7 @@ int ReferralPointsAvailablePacketClass::Get_Data_Size()
 	return(sizeof(PointsTotal) + sizeof(PointsSpent));
 }
 
-int ReferralPointsAvailablePacketClass::Print(char *buffer, int)
+int ReferralPointsAvailablePacketClass::Get_Debug_String(char *buffer, int)  // NAME 5 thunk confirmed [buffer 2]; was Print
 {
 	return(sprintf(buffer, "%s : PointsTotal=%d  PointsSpent=%d", "ReferralPointsAvailablePacketClass", PointsTotal, PointsSpent));
 }

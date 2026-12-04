@@ -39,7 +39,7 @@ int BroadcastPacketClass::Get_Data_Size()
 	return(sizeof(Size) + sizeof(Unknown14) + Size);
 }
 
-int BroadcastPacketClass::Print(char *buffer, int)
+int BroadcastPacketClass::Get_Debug_String(char *buffer, int)  // NAME 5 thunk confirmed [buffer 2]; was Print
 {
 	char text[128];
 	short len = Size;

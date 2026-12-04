@@ -45,7 +45,7 @@ int GlobalLockRequestPacketClass::Get_Data_Size()
 	return(GlobalLockBasePacketClass::Get_Data_Size() + sizeof(Unknown20));
 }
 
-int GlobalLockRequestPacketClass::Print(char *buffer, int)
+int GlobalLockRequestPacketClass::Get_Debug_String(char *buffer, int)  // NAME 5 thunk confirmed [buffer 2]; was Print
 {
 	return(sprintf(buffer, "%s", "GlobalLockRequest"));
 }
@@ -72,7 +72,7 @@ int GlobalLockResponsePacketClass::Get_Data_Size()
 	return(GlobalLockBasePacketClass::Get_Data_Size() + sizeof(Unknown20));
 }
 
-int GlobalLockResponsePacketClass::Print(char *buffer, int)
+int GlobalLockResponsePacketClass::Get_Debug_String(char *buffer, int)  // NAME 5 thunk confirmed [buffer 2]; was Print
 {
 	return(sprintf(buffer, "%s", "GlobalLockResponse"));
 }
@@ -97,7 +97,7 @@ int GlobalLockReleasePacketClass::Get_Data_Size()
 	return(GlobalLockBasePacketClass::Get_Data_Size());
 }
 
-int GlobalLockReleasePacketClass::Print(char *buffer, int)
+int GlobalLockReleasePacketClass::Get_Debug_String(char *buffer, int)  // NAME 5 thunk confirmed [buffer 2]; was Print
 {
 	return(sprintf(buffer, "%s", "GlobalLockRelease"));
 }

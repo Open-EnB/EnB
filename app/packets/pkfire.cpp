@@ -27,7 +27,7 @@ int FirePacketClass::Get_Data_Size()
 	return(sizeof(GameID) + sizeof(Slot));
 }
 
-int FirePacketClass::Print(char *buffer, int)
+int FirePacketClass::Get_Debug_String(char *buffer, int)  // NAME 5 thunk confirmed [buffer 2]; was Print
 {
 	const char *name = Get_Name();
 	return(sprintf(buffer, "%s {GameID=%d Slot=%d}", name, GameID, Slot));

@@ -58,7 +58,7 @@ int GameEditorRequestSpawnDefaultsPacketClass::Get_Data_Size()
 	return(Size + sizeof(Size));
 }
 
-int GameEditorRequestSpawnDefaultsPacketClass::Print(char *buffer, int)
+int GameEditorRequestSpawnDefaultsPacketClass::Get_Debug_String(char *buffer, int)  // NAME 5 thunk confirmed [buffer 2]; was Print
 {
 	return(sprintf(buffer, "%s {SpawnLocationTemplateName=%s}", "GameEditorRequestSpawnDefaults", Data));
 }
@@ -117,7 +117,7 @@ int GameEditorSpawnDefaultsPacketClass::Get_Data_Size()
 	return(Size + sizeof(Size));
 }
 
-int GameEditorSpawnDefaultsPacketClass::Print(char *buffer, int)
+int GameEditorSpawnDefaultsPacketClass::Get_Debug_String(char *buffer, int)  // NAME 5 thunk confirmed [buffer 2]; was Print
 {
 	return(sprintf(buffer, "%s {DefaultValues=%s}", "GameEditorSpawnDefaults", Data));
 }

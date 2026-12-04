@@ -39,7 +39,7 @@ int ConstantPositionalUpdatePacketClass::Get_Data_Size()
 	return(sizeof(GameID) + sizeof(Position) + sizeof(Orientation));
 }
 
-int ConstantPositionalUpdatePacketClass::Print(char *buffer, int)
+int ConstantPositionalUpdatePacketClass::Get_Debug_String(char *buffer, int)  // NAME 5 thunk confirmed [buffer 2]; was Print
 {
 	return(sprintf(buffer, "%s {GameID=%d Position={%f %f %f}}", "Constant_Positional_Update", GameID, Position.X, Position.Y, Position.Z));
 }
@@ -118,7 +118,7 @@ int SimplePositionalUpdatePacketClass::Get_Data_Size()
 	return(sizeof(GameID) + sizeof(TimeStamp) + sizeof(Position) + sizeof(Orientation) + sizeof(Velocity));
 }
 
-int SimplePositionalUpdatePacketClass::Print(char *buffer, int)
+int SimplePositionalUpdatePacketClass::Get_Debug_String(char *buffer, int)  // NAME 5 thunk confirmed [buffer 2]; was Print
 {
 	return(sprintf(buffer, "%s {GameID=%d TimeStamp=%u Position={%f %f %f} Velocity={%f %f %f}}", "Simple_Positional_Update", GameID, TimeStamp,
 		Position.X, Position.Y, Position.Z, Velocity.X, Velocity.Y, Velocity.Z));
@@ -423,7 +423,7 @@ int AdvancedPositionalUpdatePacketClass::Get_Flag_Count()
 	return(9);
 }
 
-int AdvancedPositionalUpdatePacketClass::Print(char *buffer, int)
+int AdvancedPositionalUpdatePacketClass::Get_Debug_String(char *buffer, int)  // NAME 5 thunk confirmed [buffer 2]; was Print
 {
 	return(sprintf(buffer, "%s {GameID=%d TimeStamp=%u Position={%f %f %f} Orientation={%f %f %f %f} CurrentSpeed=%f SetSpeed=%f Acceleration=%f RotY=%f DesiredY=%f RotZ=%f DesiredZ=%f ImpartedVelocity={%f %f %f) ImpartedSpin=%f ImpartedRoll=%f ImpartedPitch=%f MovementID=%u UpdatePeriod=%u}", "Advanced_Positional_Update",
 		GameID, TimeStamp, Position.X, Position.Y, Position.Z, Orientation.X, Orientation.Y, Orientation.Z, Orientation.W,
@@ -495,7 +495,7 @@ int PlanetPositionalUpdatePacketClass::Get_Data_Size()
 	return(sizeof(GameID) + sizeof(TimeStamp) + sizeof(Position) + sizeof(OrbitID) + sizeof(OrbitDist) + sizeof(OrbitAngle) + sizeof(OrbitRate) + sizeof(RotateAngle) + sizeof(RotateRate) + sizeof(TiltAngle));
 }
 
-int PlanetPositionalUpdatePacketClass::Print(char *buffer, int)
+int PlanetPositionalUpdatePacketClass::Get_Debug_String(char *buffer, int)  // NAME 5 thunk confirmed [buffer 2]; was Print
 {
 	return(sprintf(buffer, "%s {GameID=%d TimeStamp=%u OrbitID=%d OrbitDist=%f OrbitAngle=%f OrbitRate=%f RotateAngle=%f RotateRate=%f TiltAngle=%f}", "Planet_Positional_Update", GameID, TimeStamp, OrbitID, OrbitDist, OrbitAngle, OrbitRate, RotateAngle, RotateRate, TiltAngle));
 }
@@ -546,7 +546,7 @@ int ComponentPositionalUpdatePacketClass::Print_Extra(char *buffer, int)
 	return(sprintf(buffer, " ImpartedDecay=%f TractorSpeed=%f TractorID=%d TractorEffectID=%d", ImpartedDecay, TractorSpeed, TractorID, TractorEffectID));
 }
 
-int ComponentPositionalUpdatePacketClass::Print(char *buffer, int)
+int ComponentPositionalUpdatePacketClass::Get_Debug_String(char *buffer, int)  // NAME 5 thunk confirmed [buffer 2]; was Print
 {
 	strcpy(buffer, "Component_Positional_Update");
 	int len = strlen("Component_Positional_Update");
@@ -586,7 +586,7 @@ int FormationPositionalUpdatePacketClass::Get_Data_Size()
 	return(sizeof(GameID) + sizeof(LeaderID) + sizeof(Offset));
 }
 
-int FormationPositionalUpdatePacketClass::Print(char *buffer, int)
+int FormationPositionalUpdatePacketClass::Get_Debug_String(char *buffer, int)  // NAME 5 thunk confirmed [buffer 2]; was Print
 {
 	return(sprintf(buffer, "%s {GameID=%d LeaderID=%d Offset={%f %f %f}}", "FormationPositionalUpdate", GameID, LeaderID, Offset.X, Offset.Y, Offset.Z));
 }

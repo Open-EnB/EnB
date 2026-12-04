@@ -25,7 +25,7 @@ int ClientAvatarPacketClass::Get_Data_Size()
 	return(sizeof(AvatarID));
 }
 
-int ClientAvatarPacketClass::Print(char *buffer, int)
+int ClientAvatarPacketClass::Get_Debug_String(char *buffer, int)  // NAME 5 thunk confirmed [buffer 2]; was Print
 {
 	return(sprintf(buffer, "%s {AvatarID=%d}", "Client_Avatar", AvatarID));
 }

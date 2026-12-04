@@ -38,7 +38,7 @@ public:
 	virtual PacketClass *Encode();	// +0x04 0x875B70  // NAME 5: thunk order confirmed, binary.md 5.11
 	virtual bool Process_Packet(void *client);	// +0x08 0x733A50 (cpacket.cpp)
 	virtual int Get_Data_Size();	// +0x0C 0x875CA0
-	virtual int Print(char *buffer, int len);	// +0x10 0x875CF0
+	virtual int Get_Debug_String(char *buffer, int len);	// +0x10 0x875CF0  // NAME 5 thunk confirmed [buffer 2, len 2]; was Print
 	virtual int Get_Channel() { return(Channel); }	// +0x18 0x875570
 
 	void Add(const std::string &name, int value);	// 0x875910  // NAME 2: what it does

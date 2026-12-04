@@ -28,7 +28,7 @@ public:
 	virtual PacketClass *Encode();	// +0x04 0x864EB0  // NAME 5: thunk order confirmed, binary.md 5.11
 	virtual bool Process_Packet(void *client);	// +0x08 0x76B4A0 (tsk_login.cpp)
 	virtual int Get_Data_Size();	// +0x0C 0x864FA0
-	virtual int Print(char *buffer, int len);	// +0x10 0x864FC0
+	virtual int Get_Debug_String(char *buffer, int len);	// +0x10 0x864FC0  // NAME 5 thunk confirmed [buffer 2, len 2]; was Print
 
 	int Unknown0C;	// +0x0C (network order)
 	int Error;	// +0x10 (network order; an index of GlobalErrorStrings)  // NAME 3 agree qwen+sonnet: the log 'GlobalErrorPacketClass recv: %d : %d : %s' (tsk_login.cpp)

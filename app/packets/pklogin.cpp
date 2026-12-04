@@ -53,7 +53,7 @@ int LoginPacketClass::Get_Data_Size()
 	return(((Unknown_PacketDataClass &)Ticket).Get_Encoded_Size() + sizeof(TimeSent) + sizeof(Name) + sizeof(UnknownA4));
 }
 
-int LoginPacketClass::Print(char *buffer, int)
+int LoginPacketClass::Get_Debug_String(char *buffer, int)  // NAME 5 thunk confirmed [buffer 2]; was Print
 {
 	return(sprintf(buffer, "%s {TimeSent=%u TimeReceived=%u}", "Login", TimeSent, TimeReceived));
 }

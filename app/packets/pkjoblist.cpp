@@ -94,7 +94,7 @@ int JobListPacketClass::Get_Data_Size()
 	return(size);
 }
 
-int JobListPacketClass::Print(char *buffer, int len)
+int JobListPacketClass::Get_Debug_String(char *buffer, int len)  // NAME 5 thunk confirmed [buffer 2, len 2]; was Print
 {
 	return(_snprintf(buffer, len, "%s", "JobList"));
 }
@@ -180,7 +180,7 @@ int JobDescriptionPacketClass::Get_Data_Size()
 	return(strlen(Description) + strlen(Title) + 2 + sizeof(JobID) + sizeof(StillAvail));
 }
 
-int JobDescriptionPacketClass::Print(char *buffer, int len)
+int JobDescriptionPacketClass::Get_Debug_String(char *buffer, int len)  // NAME 5 thunk confirmed [buffer 2, len 2]; was Print
 {
 	return(_snprintf(buffer, len, "%s {JobID: %u StillAvail: %s Title: %s Description: %s}", "JobDescription", JobID, StillAvail ? "yes" : "no", Title, Description));
 }
@@ -206,7 +206,7 @@ int JobDeletePacketClass::Get_Data_Size()
 	return(sizeof(JobID));
 }
 
-int JobDeletePacketClass::Print(char *buffer, int len)
+int JobDeletePacketClass::Get_Debug_String(char *buffer, int len)  // NAME 5 thunk confirmed [buffer 2, len 2]; was Print
 {
 	return(_snprintf(buffer, len, "%s {JobID: %u}", "JobDelete", JobID));
 }
@@ -236,7 +236,7 @@ int JobAcceptReplyPacketClass::Get_Data_Size()
 	return(sizeof(JobID) + sizeof(AcceptStatus) + sizeof(SecondsRemaining));
 }
 
-int JobAcceptReplyPacketClass::Print(char *buffer, int len)
+int JobAcceptReplyPacketClass::Get_Debug_String(char *buffer, int len)  // NAME 5 thunk confirmed [buffer 2, len 2]; was Print
 {
 	return(_snprintf(buffer, len, "%s {JobID: %u AcceptStatus: %d SecondsRemaining: %u}", "JobAcceptReply", JobID, AcceptStatus, SecondsRemaining));
 }

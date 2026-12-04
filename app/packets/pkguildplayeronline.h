@@ -42,7 +42,7 @@ public:
 	virtual PacketClass *Encode();	// +0x04 0x88EF60  // NAME 5: thunk order confirmed, binary.md 5.11
 	virtual bool Process_Packet(void *client);	// +0x08 0x8692A0 (clientstub.cpp)
 	virtual int Get_Data_Size();	// +0x0C 0x88F030
-	virtual int Print(char *buffer, int len);	// +0x10 0x88F050 (its AccountID= shows PlayerID, as the client's)
+	virtual int Get_Debug_String(char *buffer, int len);	// +0x10 0x88F050 (its AccountID= shows PlayerID, as the client's)  // NAME 5 thunk confirmed [buffer 2, len 2]; was Print
 
 	__int64 PlayerID;	// +0x10  // NAME 2 gen: the client's Print text 'PlayerID='
 	std::string PlayerName;	// +0x18  // NAME 3 agree qwen+sonnet: (2 gen) / the client's Print text 'PlayerName='
@@ -59,7 +59,7 @@ public:
 	virtual PacketClass *Encode();	// +0x04 0x891BD0  // NAME 5: thunk order confirmed, binary.md 5.11
 	virtual bool Process_Packet(void *client);	// +0x08 0x869150 (clientstub.cpp)
 	virtual int Get_Data_Size();	// +0x0C 0x891CE0
-	virtual int Print(char *buffer, int len);	// +0x10 0x891D20
+	virtual int Get_Debug_String(char *buffer, int len);	// +0x10 0x891D20  // NAME 5 thunk confirmed [buffer 2, len 2]; was Print
 
 	__int64 PlayerID;	// +0x10  // NAME 2 gen: the client's Print text 'PlayerID='
 	int Unknown18;	// +0x18 (4 bytes as they are; not printed)
@@ -79,7 +79,7 @@ public:
 	virtual PacketClass *Encode();	// +0x04 0x88F3C0  // NAME 5: thunk order confirmed, binary.md 5.11
 	virtual bool Process_Packet(void *client);	// +0x08 0x868F40 (clientstub.cpp)
 	virtual int Get_Data_Size();	// +0x0C 0x88F490
-	virtual int Print(char *buffer, int len);	// +0x10 0x88F4B0
+	virtual int Get_Debug_String(char *buffer, int len);	// +0x10 0x88F4B0  // NAME 5 thunk confirmed [buffer 2, len 2]; was Print
 
 	int Type;	// +0x0C (4 bytes as they are)  // NAME 2 gen: the client's Print text 'Type='
 	__int64 PlayerID;	// +0x10  // NAME 2 gen: the client's Print text 'PlayerID='
@@ -96,7 +96,7 @@ public:
 	virtual PacketClass *Encode();	// +0x04 0x88F800  // NAME 5: thunk order confirmed, binary.md 5.11
 	virtual bool Process_Packet(void *client);	// +0x08 0x868FA0 (clientstub.cpp)
 	virtual int Get_Data_Size();	// +0x0C 0x88F8D0
-	virtual int Print(char *buffer, int len);	// +0x10 0x88F8F0
+	virtual int Get_Debug_String(char *buffer, int len);	// +0x10 0x88F8F0  // NAME 5 thunk confirmed [buffer 2, len 2]; was Print
 
 	int Type;	// +0x0C (4 bytes as they are)  // NAME 2 gen: the client's Print text 'Type='
 	__int64 PlayerID;	// +0x10  // NAME 2 gen: the client's Print text 'PlayerID='
@@ -112,7 +112,7 @@ public:
 	virtual PacketClass *Encode();	// +0x04 0x88FAE0  // NAME 5: thunk order confirmed, binary.md 5.11
 	virtual bool Process_Packet(void *client);	// +0x08 0x868FD0 (clientstub.cpp)
 	virtual int Get_Data_Size();	// +0x0C 0x88FBC0
-	virtual int Print(char *buffer, int len);	// +0x10 0x88FBE0
+	virtual int Get_Debug_String(char *buffer, int len);	// +0x10 0x88FBE0  // NAME 5 thunk confirmed [buffer 2, len 2]; was Print
 
 	__int64 PlayerID;	// +0x10  // NAME 2 gen: the client's Print text 'PlayerID='
 	int Contrib;	// +0x18 (4 bytes as they are)  // NAME 3 agree qwen+sonnet: (2 gen) / the client's Print text 'Contrib='
@@ -129,7 +129,7 @@ public:
 	virtual PacketClass *Encode();	// +0x04 0x8901B0  // NAME 5: thunk order confirmed, binary.md 5.11
 	virtual bool Process_Packet(void *client);	// +0x08 0x869000 (clientstub.cpp)
 	virtual int Get_Data_Size();	// +0x0C 0x8902D0
-	virtual int Print(char *buffer, int len);	// +0x10 0x890320
+	virtual int Get_Debug_String(char *buffer, int len);	// +0x10 0x890320  // NAME 5 thunk confirmed [buffer 2, len 2]; was Print
 
 	__int64 Leader;	// +0x10  // NAME 3 agree qwen+sonnet: (2 gen) / the client's Print text 'Leader='
 	std::vector<__int64> Founders;	// +0x18 (a network-order count, then each)  // NAME 3 agree qwen+sonnet: (2 gen) / the client's Print text 'Founders['
@@ -146,7 +146,7 @@ public:
 	virtual PacketClass *Encode();	// +0x04 0x890680  // NAME 5: thunk order confirmed, binary.md 5.11
 	virtual bool Process_Packet(void *client);	// +0x08 0x869060 (clientstub.cpp)
 	virtual int Get_Data_Size();	// +0x0C 0x890750
-	virtual int Print(char *buffer, int len);	// +0x10 0x890770
+	virtual int Get_Debug_String(char *buffer, int len);	// +0x10 0x890770  // NAME 5 thunk confirmed [buffer 2, len 2]; was Print
 
 	__int64 PlayerID;	// +0x10  // NAME 2 gen: the client's Print text 'PlayerID='
 	std::string GuildName;	// +0x18  // NAME 2 gen: the client's Print text 'GuildName='
@@ -163,7 +163,7 @@ public:
 	virtual PacketClass *Encode();	// +0x04 0x890B80  // NAME 5: thunk order confirmed, binary.md 5.11
 	virtual bool Process_Packet(void *client);	// +0x08 0x869090 (clientstub.cpp)
 	virtual int Get_Data_Size();	// +0x0C 0x890C50
-	virtual int Print(char *buffer, int len);	// +0x10 0x890C90
+	virtual int Get_Debug_String(char *buffer, int len);	// +0x10 0x890C90  // NAME 5 thunk confirmed [buffer 2, len 2]; was Print
 
 	__int64 PlayerID;	// +0x10  // NAME 2 gen: the client's Print text 'PlayerID='
 	std::string InviterName;	// +0x18  // NAME 2 gen: the client's Print text 'InviterName='
@@ -180,7 +180,7 @@ public:
 	virtual PacketClass *Encode();	// +0x04 0x8910C0  // NAME 5: thunk order confirmed, binary.md 5.11
 	virtual bool Process_Packet(void *client);	// +0x08 0x8690F0 (clientstub.cpp)
 	virtual int Get_Data_Size();	// +0x0C 0x8911A0
-	virtual int Print(char *buffer, int len);	// +0x10 0x8911E0
+	virtual int Get_Debug_String(char *buffer, int len);	// +0x10 0x8911E0  // NAME 5 thunk confirmed [buffer 2, len 2]; was Print
 
 	__int64 PlayerID;	// +0x10  // NAME 2 gen: the client's Print text 'PlayerID='
 	std::string InviterName;	// +0x18  // NAME 2 gen: the client's Print text 'InviterName='
@@ -198,7 +198,7 @@ public:
 	virtual PacketClass *Encode();	// +0x04 0x891630  // NAME 5: thunk order confirmed, binary.md 5.11
 	virtual bool Process_Packet(void *client);	// +0x08 0x869120 (clientstub.cpp)
 	virtual int Get_Data_Size();	// +0x0C 0x891710
-	virtual int Print(char *buffer, int len);	// +0x10 0x891750
+	virtual int Get_Debug_String(char *buffer, int len);	// +0x10 0x891750  // NAME 5 thunk confirmed [buffer 2, len 2]; was Print
 
 	__int64 PlayerID;	// +0x10  // NAME 2 gen: the client's Print text 'PlayerID='
 	int MessageType;	// +0x18 (4 bytes as they are)  // NAME 3 agree qwen+sonnet: (2 gen) / the client's Print text 'MessageType='
@@ -215,7 +215,7 @@ public:
 	virtual PacketClass *Encode();	// +0x04 0x891F80  // NAME 5: thunk order confirmed, binary.md 5.11
 	virtual bool Process_Packet(void *client);	// +0x08 0x869180 (clientstub.cpp)
 	virtual int Get_Data_Size();	// +0x0C 0x892070
-	virtual int Print(char *buffer, int len);	// +0x10 0x892090
+	virtual int Get_Debug_String(char *buffer, int len);	// +0x10 0x892090  // NAME 5 thunk confirmed [buffer 2, len 2]; was Print
 
 	__int64 PlayerID;	// +0x10  // NAME 2 gen: the client's Print text 'PlayerID='
 	Unknown_GuildPermissionsEnum Unknown18;	// +0x18 (network order)
@@ -233,7 +233,7 @@ public:
 	virtual PacketClass *Encode();	// +0x04 0x8928E0  // NAME 5: thunk order confirmed, binary.md 5.11
 	virtual bool Process_Packet(void *client);	// +0x08 0x869210 (clientstub.cpp)
 	virtual int Get_Data_Size();	// +0x0C 0x892A20
-	virtual int Print(char *buffer, int len);	// +0x10 0x892A90
+	virtual int Get_Debug_String(char *buffer, int len);	// +0x10 0x892A90  // NAME 5 thunk confirmed [buffer 2, len 2]; was Print
 
 	void Add(const std::string &name, int rank);	// 0x892AE0  // NAME 2: what it does (as GuildRankNamesSectorPacket's)
 
@@ -250,7 +250,7 @@ public:
 	virtual PacketClass *Encode();	// +0x04 0x892210  // NAME 5: thunk order confirmed, binary.md 5.11
 	virtual bool Process_Packet(void *client);	// +0x08 0x8691E0 (clientstub.cpp)
 	virtual int Get_Data_Size();	// +0x0C 0x8922D0
-	virtual int Print(char *buffer, int len);	// +0x10 0x8922F0
+	virtual int Get_Debug_String(char *buffer, int len);	// +0x10 0x8922F0  // NAME 5 thunk confirmed [buffer 2, len 2]; was Print
 
 	__int64 PlayerID;	// +0x10  // NAME 2 gen: the client's Print text 'PlayerID='
 };
@@ -265,7 +265,7 @@ public:
 	virtual PacketClass *Encode();	// +0x04 0x892F90  // NAME 5: thunk order confirmed, binary.md 5.11
 	virtual bool Process_Packet(void *client);	// +0x08 0x869240 (clientstub.cpp)
 	virtual int Get_Data_Size();	// +0x0C 0x893060
-	virtual int Print(char *buffer, int len);	// +0x10 0x8930A0
+	virtual int Get_Debug_String(char *buffer, int len);	// +0x10 0x8930A0  // NAME 5 thunk confirmed [buffer 2, len 2]; was Print
 
 	__int64 PlayerID;	// +0x10  // NAME 2 gen: the client's Print text 'PlayerID='
 	std::string OldGuildName;	// +0x18  // NAME 2 gen: the client's Print text 'OldGuildName='
@@ -282,7 +282,7 @@ public:
 	virtual PacketClass *Encode();	// +0x04 0x8934A0  // NAME 2 d24: override of the NAME 5 virtual Encode
 	virtual bool Process_Packet(void *client);	// +0x08 0x869270 (clientstub.cpp)
 	virtual int Get_Data_Size();	// +0x0C 0x893570
-	virtual int Print(char *buffer, int len);	// +0x10 0x8935B0
+	virtual int Get_Debug_String(char *buffer, int len);	// +0x10 0x8935B0  // NAME 5 thunk confirmed [buffer 2, len 2]; was Print
 
 	__int64 PlayerID;	// +0x10  // NAME 2 gen: the client's Print text 'PlayerID='
 	std::string OldGuildName;	// +0x18  // NAME 2 gen: the client's Print text 'OldGuildName='
@@ -298,7 +298,7 @@ public:
 	virtual PacketClass *Encode();	// +0x04 0x8937F0  // NAME 5: thunk order confirmed, binary.md 5.11
 	virtual bool Process_Packet(void *client);	// +0x08 0x8692D0 (clientstub.cpp)
 	virtual int Get_Data_Size();	// +0x0C 0x8938D0
-	virtual int Print(char *buffer, int len);	// +0x10 0x8938F0
+	virtual int Get_Debug_String(char *buffer, int len);	// +0x10 0x8938F0  // NAME 5 thunk confirmed [buffer 2, len 2]; was Print
 
 	__int64 PlayerID;	// +0x10  // NAME 2 gen: the client's Print text 'PlayerID='
 	int Slot;	// +0x18 (network order)  // NAME 2 gen: the client's Print text 'Slot='
@@ -315,7 +315,7 @@ public:
 	virtual PacketClass *Encode();	// +0x04 0x893B50  // NAME 5: thunk order confirmed, binary.md 5.11
 	virtual bool Process_Packet(void *client);	// +0x08 0x869300 (clientstub.cpp)
 	virtual int Get_Data_Size();	// +0x0C 0x893C30
-	virtual int Print(char *buffer, int len);	// +0x10 0x893C50
+	virtual int Get_Debug_String(char *buffer, int len);	// +0x10 0x893C50  // NAME 5 thunk confirmed [buffer 2, len 2]; was Print
 
 	__int64 PlayerID;	// +0x10  // NAME 2 gen: the client's Print text 'PlayerID='
 	int Slot;	// +0x18 (network order)  // NAME 2 gen: the client's Print text 'Slot='
@@ -335,7 +335,7 @@ public:
 	virtual PacketClass *Encode();	// +0x04 0x894050  // NAME 5: thunk order confirmed, binary.md 5.11
 	virtual bool Process_Packet(void *client);	// +0x08 0x869330 (clientstub.cpp)
 	virtual int Get_Data_Size();	// +0x0C 0x894130
-	virtual int Print(char *buffer, int len);	// +0x10 0x894180
+	virtual int Get_Debug_String(char *buffer, int len);	// +0x10 0x894180  // NAME 5 thunk confirmed [buffer 2, len 2]; was Print
 
 	__int64 PlayerID;	// +0x10  // NAME 2 gen: the client's Print text 'PlayerID='
 	MoneyType NumCredits;	// +0x18 (8 bytes, through MoneyPacketDataClass)  // NAME 2 gen: the client's Print text 'NumCredits='

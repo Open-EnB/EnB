@@ -78,7 +78,7 @@ int ServerParametersPacketClass::Get_Data_Size()
 	return(sizeof(ZBandMin) + sizeof(ZBandMax) + sizeof(Min) + sizeof(Max) + sizeof(FogNear) + sizeof(FogFar) + sizeof(DebrisMode) + sizeof(LightBackdrop) + sizeof(FogBackdrop) + sizeof(SwapBackdrop) + sizeof(BackdropFogNear) + sizeof(BackdropFogFar) + sizeof(MaxTilt) + sizeof(AutoLevel) + sizeof(ImpulseRate) + sizeof(DecayVelocity) + sizeof(DecaySpin) + sizeof(BackdropBaseAsset) + sizeof(SectorNum));
 }
 
-int ServerParametersPacketClass::Print(char *buffer, int)
+int ServerParametersPacketClass::Get_Debug_String(char *buffer, int)  // NAME 5 thunk confirmed [buffer 2]; was Print
 {
 	return(sprintf(buffer, "%s { ZBandMin=%f ZBandMax=%f XMin=%f YMin = %f XMax = %f YMax = %f FogNear=%f FogFar=%f DebrisMode=%d LightBackdrop=%s FogBackdrop=%s SwapBackdrop=%s BackdropFogNear=%f BackdropFogFar=%f MaxTilt=%f AutoLevel=%s ImpulseRate=%f DecayVelocity=%f DecaySpin=%f BackdropBaseAsset=%hd SectorNum=%u}", "Server_Parameters",
 		ZBandMin, ZBandMax, Min.X, Min.Y, Max.X, Max.Y, FogNear, FogFar, DebrisMode,

@@ -38,7 +38,7 @@ int NoteListPacketClass::Get_Data_Size()
 	return(Notes.size() * sizeof(NoteListEntryStruct));
 }
 
-int NoteListPacketClass::Print(char *buffer, int)
+int NoteListPacketClass::Get_Debug_String(char *buffer, int)  // NAME 5 thunk confirmed [buffer 2]; was Print
 {
 	return(sprintf(buffer, "NoteList:"));
 }
@@ -92,7 +92,7 @@ int NoteContentPacketClass::Get_Data_Size()
 	return(PacketClass::Get_Size(Unknown54) + sizeof(Unknown0C) + sizeof(Unknown10));
 }
 
-int NoteContentPacketClass::Print(char *buffer, int)
+int NoteContentPacketClass::Get_Debug_String(char *buffer, int)  // NAME 5 thunk confirmed [buffer 2]; was Print
 {
 	return(sprintf(buffer, "NoteContent:"));
 }

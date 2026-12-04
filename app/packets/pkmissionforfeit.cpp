@@ -26,7 +26,7 @@ int MissionForfeitPacketClass::Get_Data_Size()
 	return(sizeof(playerid) + sizeof(ID));
 }
 
-int MissionForfeitPacketClass::Print(char *buffer, int)
+int MissionForfeitPacketClass::Get_Debug_String(char *buffer, int)  // NAME 5 thunk confirmed [buffer 2]; was Print
 {
 	return(sprintf(buffer, "Mission Forfeit request {playerid=%d} Internal Mission ID = %d", playerid, ID));
 }
@@ -54,7 +54,7 @@ int MissionDismissPacketClass::Get_Data_Size()
 	return(sizeof(playerid) + sizeof(ID));
 }
 
-int MissionDismissPacketClass::Print(char *buffer, int)
+int MissionDismissPacketClass::Get_Debug_String(char *buffer, int)  // NAME 5 thunk confirmed [buffer 2]; was Print
 {
 	return(sprintf(buffer, "Mission Dismiss request {playerid=%d} Internal Mission ID = %d", playerid, ID));
 }

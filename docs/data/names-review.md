@@ -7,10 +7,10 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 
 | Score | Meaning | Names | Of them in the old form |
 |---|---|---|---|
-| 5 | the client names it (a string, RTTI, an assert, `__FILE__`, the thunk order) | 2355 | 645 |
+| 5 | the client names it (a string, RTTI, an assert, `__FILE__`, the thunk order) | 2902 | 645 |
 | 4 | unused | 0 | 0 |
 | 3 | two models agree, and the name follows the conventions | 6280 | 0 |
-| 2 | one namer's description of what it is or does | 7630 | 3085 |
+| 2 | one namer's description of what it is or does | 8513 | 3081 |
 | 1 | does not describe: a placeholder, a filler name (untagged declarations score 1 too: declcensus.py) | 18155 | 5023 |
 
 ## For review (score 3 and below)
@@ -23316,68 +23316,152 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `main.h` | `app/main/main.h:4` | builder: named after main.cpp, the file that defines these |
 | 2 | `VersionStruct` | `app/main/unknown_445560.h:9` | builder: parameter of major |
 | 2 | `NotePacketClass::Process_Packet` | `app/packets/clientstub.cpp:250` | builder |
+| 2 | `buffer` | `app/packets/gameedit/pkgeadd.cpp:33` | builder: parameter of GameEditorAddPacketClass::Get_Debug_String |
 | 2 | `pkgeadd.h` | `app/packets/gameedit/pkgeadd.h:15` | d24: by convention from its class GameEditorAddPacketClass (thunk order) and its place in retail's object order (before pkgeaset) |
+| 2 | `buffer` | `app/packets/gameedit/pkgeadd.h:29` | builder: parameter of Get_Debug_String |
+| 2 | `len` | `app/packets/gameedit/pkgeadd.h:29` | builder: parameter of Get_Debug_String |
 | 2 | `Type` | `app/packets/gameedit/pkgeadd.h:32` | gen: the client's Print text 'Type=' |
+| 2 | `buffer` | `app/packets/gameedit/pkgeaset.cpp:53` | builder: parameter of GameEditorAssetMappingPacketClass::Get_Debug_String |
 | 2 | `pkgeaset.h` | `app/packets/gameedit/pkgeaset.h:15` | d24: the header of the client's gameedit\pkgeaset.cpp |
+| 2 | `buffer` | `app/packets/gameedit/pkgeaset.h:30` | builder: parameter of Get_Debug_String |
+| 2 | `len` | `app/packets/gameedit/pkgeaset.h:30` | builder: parameter of Get_Debug_String |
 | 2 | `Data` | `app/packets/gameedit/pkgeaset.h:32` | builder: the client's assert 'Data' |
 | 2 | `Size` | `app/packets/gameedit/pkgeaset.h:33` | what it holds |
+| 2 | `buffer` | `app/packets/gameedit/pkgeclon.cpp:43` | builder: parameter of GameEditorClonePacketClass::Get_Debug_String |
+| 2 | `buffer` | `app/packets/gameedit/pkgeclon.cpp:127` | builder: parameter of GameEditorCloneResponsePacketClass::Get_Debug_String |
 | 2 | `pkgeclon.h` | `app/packets/gameedit/pkgeclon.h:15` | d24: the header of the client's gameedit\pkgeclon.cpp |
+| 2 | `buffer` | `app/packets/gameedit/pkgeclon.h:30` | builder: parameter of Get_Debug_String |
+| 2 | `len` | `app/packets/gameedit/pkgeclon.h:30` | builder: parameter of Get_Debug_String |
 | 2 | `NewNameSize` | `app/packets/gameedit/pkgeclon.h:34` | what it holds |
+| 2 | `buffer` | `app/packets/gameedit/pkgeclon.h:48` | builder: parameter of Get_Debug_String |
+| 2 | `len` | `app/packets/gameedit/pkgeclon.h:48` | builder: parameter of Get_Debug_String |
 | 2 | `CloneSuccess` | `app/packets/gameedit/pkgeclon.h:50` | gen: the client's Print text 'CloneSuccess=' |
 | 2 | `Size` | `app/packets/gameedit/pkgeclon.h:53` | gen: the client's Print text 'Size=' |
 | 2 | `ErrorMsg` | `app/packets/gameedit/pkgeclon.h:54` | builder: the client's assert 'ErrorMsg' and Print text 'ErrorMsg=' |
+| 2 | `buffer` | `app/packets/gameedit/pkgekv.cpp:58` | builder: parameter of Packet_7535Class::Get_Debug_String |
+| 2 | `buffer` | `app/packets/gameedit/pkgekv.cpp:85` | builder: parameter of Packet_7536Class::Get_Debug_String |
+| 2 | `buffer` | `app/packets/gameedit/pkgekv.cpp:148` | builder: parameter of GameEditorKVUpdatePacketClass::Get_Debug_String |
+| 2 | `buffer` | `app/packets/gameedit/pkgekv.cpp:207` | builder: parameter of GameEditorKVModifyPacketClass::Get_Debug_String |
 | 2 | `pkgekv.h` | `app/packets/gameedit/pkgekv.h:16` | d24: the header of the client's gameedit\pkgekv.cpp |
 | 2 | `Encode` | `app/packets/gameedit/pkgekv.h:28` | d24: override of the NAME 5 virtual Encode |
+| 2 | `buffer` | `app/packets/gameedit/pkgekv.h:31` | builder: parameter of Get_Debug_String |
+| 2 | `len` | `app/packets/gameedit/pkgekv.h:31` | builder: parameter of Get_Debug_String |
 | 2 | `GameID` | `app/packets/gameedit/pkgekv.h:33` | gen: the client's Print text 'GameID=' |
 | 2 | `Size` | `app/packets/gameedit/pkgekv.h:35` | what it holds |
 | 2 | `Data` | `app/packets/gameedit/pkgekv.h:36` | builder: the client's assert 'Data' and Print text 'Keys=' |
 | 2 | `Owned` | `app/packets/gameedit/pkgekv.h:37` | what it means, as MessageStringPacketClass's |
 | 2 | `Encode` | `app/packets/gameedit/pkgekv.h:46` | d24: override of the NAME 5 virtual Encode |
+| 2 | `buffer` | `app/packets/gameedit/pkgekv.h:49` | builder: parameter of Get_Debug_String |
+| 2 | `len` | `app/packets/gameedit/pkgekv.h:49` | builder: parameter of Get_Debug_String |
 | 2 | `GameID` | `app/packets/gameedit/pkgekv.h:51` | gen: the client's Print text 'GameID=' |
+| 2 | `buffer` | `app/packets/gameedit/pkgekv.h:64` | builder: parameter of Get_Debug_String |
+| 2 | `len` | `app/packets/gameedit/pkgekv.h:64` | builder: parameter of Get_Debug_String |
 | 2 | `GameID` | `app/packets/gameedit/pkgekv.h:66` | gen: the client's Print text 'GameID=' |
 | 2 | `Data` | `app/packets/gameedit/pkgekv.h:67` | builder: the client's assert 'Data' |
 | 2 | `Size` | `app/packets/gameedit/pkgekv.h:68` | what it holds |
 | 2 | `Owned` | `app/packets/gameedit/pkgekv.h:69` | what it means, as MessageStringPacketClass's |
+| 2 | `buffer` | `app/packets/gameedit/pkgekv.h:82` | builder: parameter of Get_Debug_String |
+| 2 | `len` | `app/packets/gameedit/pkgekv.h:82` | builder: parameter of Get_Debug_String |
 | 2 | `GameID` | `app/packets/gameedit/pkgekv.h:84` | gen: the client's Print text 'GameID=' |
 | 2 | `Data` | `app/packets/gameedit/pkgekv.h:85` | builder: the client's assert 'Data' |
 | 2 | `Size` | `app/packets/gameedit/pkgekv.h:86` | what it holds |
 | 2 | `Owned` | `app/packets/gameedit/pkgekv.h:87` | what it means, as MessageStringPacketClass's |
+| 2 | `buffer` | `app/packets/gameedit/pkgelogin.cpp:27` | builder: parameter of GameEditorLoginPacketClass::Get_Debug_String |
+| 2 | `buffer` | `app/packets/gameedit/pkgelogin.cpp:47` | builder: parameter of GameEditorLogoutPacketClass::Get_Debug_String |
+| 2 | `buffer` | `app/packets/gameedit/pkgelogin.cpp:73` | builder: parameter of GameEditorProtocolVersionPacketClass::Get_Debug_String |
 | 2 | `pkgelogin.h` | `app/packets/gameedit/pkgelogin.h:16` | d24: by convention from its class GameEditorLogin / Logout / ProtocolVersion (thunk order) and its place in retail's object order (between pkgekv and pkgeobj); full words, not the folder's 8-character style (the user's call, 2026-11-28) |
+| 2 | `buffer` | `app/packets/gameedit/pkgelogin.h:30` | builder: parameter of Get_Debug_String |
+| 2 | `len` | `app/packets/gameedit/pkgelogin.h:30` | builder: parameter of Get_Debug_String |
 | 2 | `EditorProtocolVersion` | `app/packets/gameedit/pkgelogin.h:32` | gen: the client's Print text 'EditorProtocolVersion=' |
+| 2 | `buffer` | `app/packets/gameedit/pkgelogin.h:43` | builder: parameter of Get_Debug_String |
+| 2 | `len` | `app/packets/gameedit/pkgelogin.h:43` | builder: parameter of Get_Debug_String |
+| 2 | `buffer` | `app/packets/gameedit/pkgelogin.h:55` | builder: parameter of Get_Debug_String |
+| 2 | `len` | `app/packets/gameedit/pkgelogin.h:55` | builder: parameter of Get_Debug_String |
 | 2 | `ServerProtocolVersion` | `app/packets/gameedit/pkgelogin.h:57` | gen: the client's Print text 'ServerProtocolVersion=' |
+| 2 | `buffer` | `app/packets/gameedit/pkgeobj.cpp:47` | builder: parameter of GameEditorCreateFinalPacketClass::Get_Debug_String |
+| 2 | `buffer` | `app/packets/gameedit/pkgeobj.cpp:102` | builder: parameter of GameEditorCreateEmptyPacketClass::Get_Debug_String |
+| 2 | `buffer` | `app/packets/gameedit/pkgeobj.cpp:126` | builder: parameter of GameEditorCreateCancelPacketClass::Get_Debug_String |
+| 2 | `buffer` | `app/packets/gameedit/pkgeobj.cpp:152` | builder: parameter of GameEditorDeletePacketClass::Get_Debug_String |
+| 2 | `buffer` | `app/packets/gameedit/pkgeobj.cpp:178` | builder: parameter of GameEditorMovePacketClass::Get_Debug_String |
+| 2 | `buffer` | `app/packets/gameedit/pkgeobj.cpp:273` | builder: parameter of GameEditorTemplateCategoriesPacketClass::Get_Debug_String |
+| 2 | `buffer` | `app/packets/gameedit/pkgeobj.cpp:336` | builder: parameter of GameEditorRequestTemplateListPacketClass::Get_Debug_String |
+| 2 | `buffer` | `app/packets/gameedit/pkgeobj.cpp:391` | builder: parameter of GameEditorTemplateListPacketClass::Get_Debug_String |
 | 2 | `pkgeobj.h` | `app/packets/gameedit/pkgeobj.h:16` | d24: the header of the client's gameedit\pkgeobj.cpp |
+| 2 | `buffer` | `app/packets/gameedit/pkgeobj.h:32` | builder: parameter of Get_Debug_String |
+| 2 | `len` | `app/packets/gameedit/pkgeobj.h:32` | builder: parameter of Get_Debug_String |
 | 2 | `Size` | `app/packets/gameedit/pkgeobj.h:34` | what it holds |
 | 2 | `Data` | `app/packets/gameedit/pkgeobj.h:35` | builder: the client's assert 'Data' |
 | 2 | `Owned` | `app/packets/gameedit/pkgeobj.h:36` | what it means, as MessageStringPacketClass's |
+| 2 | `buffer` | `app/packets/gameedit/pkgeobj.h:49` | builder: parameter of Get_Debug_String |
+| 2 | `len` | `app/packets/gameedit/pkgeobj.h:49` | builder: parameter of Get_Debug_String |
 | 2 | `Size` | `app/packets/gameedit/pkgeobj.h:51` | what it holds |
 | 2 | `Data` | `app/packets/gameedit/pkgeobj.h:52` | builder: the client's assert 'Data' |
 | 2 | `Owned` | `app/packets/gameedit/pkgeobj.h:53` | what it means, as MessageStringPacketClass's |
+| 2 | `buffer` | `app/packets/gameedit/pkgeobj.h:65` | builder: parameter of Get_Debug_String |
+| 2 | `len` | `app/packets/gameedit/pkgeobj.h:65` | builder: parameter of Get_Debug_String |
+| 2 | `buffer` | `app/packets/gameedit/pkgeobj.h:78` | builder: parameter of Get_Debug_String |
+| 2 | `len` | `app/packets/gameedit/pkgeobj.h:78` | builder: parameter of Get_Debug_String |
 | 2 | `GameID` | `app/packets/gameedit/pkgeobj.h:80` | gen: the client's Print text 'GameID=' |
+| 2 | `buffer` | `app/packets/gameedit/pkgeobj.h:92` | builder: parameter of Get_Debug_String |
+| 2 | `len` | `app/packets/gameedit/pkgeobj.h:92` | builder: parameter of Get_Debug_String |
 | 2 | `GameID` | `app/packets/gameedit/pkgeobj.h:94` | gen: the client's Print text 'GameID=' |
+| 2 | `buffer` | `app/packets/gameedit/pkgeobj.h:108` | builder: parameter of Get_Debug_String |
+| 2 | `len` | `app/packets/gameedit/pkgeobj.h:108` | builder: parameter of Get_Debug_String |
 | 2 | `Data` | `app/packets/gameedit/pkgeobj.h:110` | builder: the client's assert 'Data' |
 | 2 | `Size` | `app/packets/gameedit/pkgeobj.h:111` | what it holds |
 | 2 | `Owned` | `app/packets/gameedit/pkgeobj.h:112` | what it means, as MessageStringPacketClass's |
+| 2 | `buffer` | `app/packets/gameedit/pkgeobj.h:125` | builder: parameter of Get_Debug_String |
+| 2 | `len` | `app/packets/gameedit/pkgeobj.h:125` | builder: parameter of Get_Debug_String |
 | 2 | `Size` | `app/packets/gameedit/pkgeobj.h:127` | what it holds |
 | 2 | `Data` | `app/packets/gameedit/pkgeobj.h:128` | builder: the client's assert 'Data' |
 | 2 | `Owned` | `app/packets/gameedit/pkgeobj.h:129` | what it means, as MessageStringPacketClass's |
+| 2 | `buffer` | `app/packets/gameedit/pkgeobj.h:142` | builder: parameter of Get_Debug_String |
+| 2 | `len` | `app/packets/gameedit/pkgeobj.h:142` | builder: parameter of Get_Debug_String |
 | 2 | `Data` | `app/packets/gameedit/pkgeobj.h:144` | builder: the client's assert 'Data' |
 | 2 | `Size` | `app/packets/gameedit/pkgeobj.h:145` | what it holds |
 | 2 | `Owned` | `app/packets/gameedit/pkgeobj.h:146` | what it means, as MessageStringPacketClass's |
+| 2 | `buffer` | `app/packets/gameedit/pkgeplan.cpp:27` | builder: parameter of GameEditorRequestPlanetUnitTypesPacketClass::Get_Debug_String |
+| 2 | `buffer` | `app/packets/gameedit/pkgeplan.cpp:96` | builder: parameter of GameEditorPlanetUnitTypesPacketClass::Get_Debug_String |
+| 2 | `buffer` | `app/packets/gameedit/pkgeplan.cpp:128` | builder: parameter of GameEditorRequestPlanetUnitDetailsPacketClass::Get_Debug_String |
+| 2 | `buffer` | `app/packets/gameedit/pkgeplan.cpp:209` | builder: parameter of GameEditorPlanetUnitDetailsPacketClass::Get_Debug_String |
 | 2 | `pkgeplan.h` | `app/packets/gameedit/pkgeplan.h:16` | d24: the header of the client's gameedit\pkgeplan.cpp |
+| 2 | `buffer` | `app/packets/gameedit/pkgeplan.h:30` | builder: parameter of Get_Debug_String |
+| 2 | `len` | `app/packets/gameedit/pkgeplan.h:30` | builder: parameter of Get_Debug_String |
+| 2 | `buffer` | `app/packets/gameedit/pkgeplan.h:43` | builder: parameter of Get_Debug_String |
+| 2 | `len` | `app/packets/gameedit/pkgeplan.h:43` | builder: parameter of Get_Debug_String |
 | 2 | `Data` | `app/packets/gameedit/pkgeplan.h:45` | builder: the client's assert 'Data' and Print text 'Types=' |
 | 2 | `Size` | `app/packets/gameedit/pkgeplan.h:46` | what it holds |
 | 2 | `Owned` | `app/packets/gameedit/pkgeplan.h:47` | what it means, as MessageStringPacketClass's |
+| 2 | `buffer` | `app/packets/gameedit/pkgeplan.h:59` | builder: parameter of Get_Debug_String |
+| 2 | `len` | `app/packets/gameedit/pkgeplan.h:59` | builder: parameter of Get_Debug_String |
+| 2 | `buffer` | `app/packets/gameedit/pkgeplan.h:74` | builder: parameter of Get_Debug_String |
+| 2 | `len` | `app/packets/gameedit/pkgeplan.h:74` | builder: parameter of Get_Debug_String |
 | 2 | `Data` | `app/packets/gameedit/pkgeplan.h:76` | builder: the client's assert 'Data' and Print text 'Details=' |
 | 2 | `Size` | `app/packets/gameedit/pkgeplan.h:77` | what it holds |
 | 2 | `Owned` | `app/packets/gameedit/pkgeplan.h:78` | what it means, as MessageStringPacketClass's |
+| 2 | `buffer` | `app/packets/gameedit/pkgeremove.cpp:26` | builder: parameter of GameEditorRemovePacketClass::Get_Debug_String |
 | 2 | `pkgeremove.h` | `app/packets/gameedit/pkgeremove.h:15` | d24: by convention from its class GameEditorRemovePacketClass (thunk order) and its place in retail's object order (between pkgeplan and pkgesave); full words, not the folder's 8-character style (the user's call, 2026-11-28) |
+| 2 | `buffer` | `app/packets/gameedit/pkgeremove.h:29` | builder: parameter of Get_Debug_String |
+| 2 | `len` | `app/packets/gameedit/pkgeremove.h:29` | builder: parameter of Get_Debug_String |
+| 2 | `buffer` | `app/packets/gameedit/pkgesave.cpp:27` | builder: parameter of GameEditorSaveSectorPacketClass::Get_Debug_String |
+| 2 | `buffer` | `app/packets/gameedit/pkgesave.cpp:102` | builder: parameter of GameEditorSectorSavedPacketClass::Get_Debug_String |
 | 2 | `pkgesave.h` | `app/packets/gameedit/pkgesave.h:15` | d24: the header of the client's gameedit\pkgesave.cpp |
+| 2 | `buffer` | `app/packets/gameedit/pkgesave.h:29` | builder: parameter of Get_Debug_String |
+| 2 | `len` | `app/packets/gameedit/pkgesave.h:29` | builder: parameter of Get_Debug_String |
+| 2 | `buffer` | `app/packets/gameedit/pkgesave.h:43` | builder: parameter of Get_Debug_String |
+| 2 | `len` | `app/packets/gameedit/pkgesave.h:43` | builder: parameter of Get_Debug_String |
 | 2 | `Length` | `app/packets/gameedit/pkgesave.h:46` | what it holds |
+| 2 | `buffer` | `app/packets/gameedit/pkgespwn.cpp:61` | builder: parameter of GameEditorRequestSpawnDefaultsPacketClass::Get_Debug_String |
+| 2 | `buffer` | `app/packets/gameedit/pkgespwn.cpp:120` | builder: parameter of GameEditorSpawnDefaultsPacketClass::Get_Debug_String |
 | 2 | `pkgespwn.h` | `app/packets/gameedit/pkgespwn.h:15` | d24: the header of the client's gameedit\pkgespwn.cpp |
 | 2 | `Encode` | `app/packets/gameedit/pkgespwn.h:27` | d24: override of the NAME 5 virtual Encode |
+| 2 | `buffer` | `app/packets/gameedit/pkgespwn.h:30` | builder: parameter of Get_Debug_String |
+| 2 | `len` | `app/packets/gameedit/pkgespwn.h:30` | builder: parameter of Get_Debug_String |
 | 2 | `Size` | `app/packets/gameedit/pkgespwn.h:32` | what it holds |
 | 2 | `Data` | `app/packets/gameedit/pkgespwn.h:33` | builder: the client's assert 'Data' and Print text 'SpawnLocationTemplateName=' |
 | 2 | `Owned` | `app/packets/gameedit/pkgespwn.h:34` | what it means, as MessageStringPacketClass's |
+| 2 | `buffer` | `app/packets/gameedit/pkgespwn.h:47` | builder: parameter of Get_Debug_String |
+| 2 | `len` | `app/packets/gameedit/pkgespwn.h:47` | builder: parameter of Get_Debug_String |
 | 2 | `Data` | `app/packets/gameedit/pkgespwn.h:49` | builder: the client's assert 'Data' and Print text 'DefaultValues=' |
 | 2 | `Size` | `app/packets/gameedit/pkgespwn.h:50` | what it holds |
 | 2 | `Owned` | `app/packets/gameedit/pkgespwn.h:51` | what it means, as MessageStringPacketClass's |
@@ -23412,20 +23496,24 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `Get_Size` | `app/packets/pk.h:95` | builder |
 | 2 | `str` | `app/packets/pk.h:95` | builder: parameter of Get_Size |
 | 2 | `Get_Data_Size` | `app/packets/pk.h:112` | what it returns |
-| 2 | `Print` | `app/packets/pk.h:113` | what it does |
-| 2 | `Get_Channel` | `app/packets/pk.h:115` | Send_Packet's use (udpconn.cpp) |
-| 2 | `Get_Priority` | `app/packets/pk.h:116` | Send_Packet's use |
-| 2 | `Is_Reliable` | `app/packets/pk.h:117` | Send_Packet's use |
+| 2 | `buffer` | `app/packets/pk.h:113` | builder: parameter of Get_Debug_String |
+| 2 | `len` | `app/packets/pk.h:113` | builder: parameter of Get_Debug_String |
 | 2 | `Connection` | `app/packets/pk.h:120` | what it holds |
 | 2 | `Serial` | `app/packets/pk.h:121` | what it holds |
 | 2 | `Next_Serial` | `app/packets/pk.h:122` | what it holds |
 | 2 | `buffer` | `app/packets/pk.h:127` | builder: parameter of Unknown_Create_Packet |
 | 2 | `raw` | `app/packets/pk.h:130` | builder: parameter of Unknown_869790 |
+| 2 | `buffer` | `app/packets/pk_player_object_relationship.cpp:40` | builder: parameter of PlayerObjectRelationshipPacket::Get_Debug_String |
+| 2 | `buffer` | `app/packets/pk_player_object_relationship.cpp:94` | builder: parameter of PlayerObjectReactionUpdatePacket::Get_Debug_String |
+| 2 | `len` | `app/packets/pk_player_object_relationship.cpp:94` | builder: parameter of PlayerObjectReactionUpdatePacket::Get_Debug_String |
 | 2 | `Cur` | `app/packets/pk_player_object_relationship.cpp:166` | what it holds |
 | 2 | `End` | `app/packets/pk_player_object_relationship.cpp:167` | what it holds |
+| 2 | `buffer` | `app/packets/pk_player_object_relationship.cpp:211` | builder: parameter of PlayerObjectIsAttackingUpdatePacket::Get_Debug_String |
 | 2 | `Cur` | `app/packets/pk_player_object_relationship.cpp:258` | what it holds |
 | 2 | `End` | `app/packets/pk_player_object_relationship.cpp:259` | what it holds |
 | 2 | `pk_player_object_relationship.h` | `app/packets/pk_player_object_relationship.h:17` | builder: after the client's .cpp (D57) |
+| 2 | `buffer` | `app/packets/pk_player_object_relationship.h:34` | builder: parameter of Get_Debug_String |
+| 2 | `len` | `app/packets/pk_player_object_relationship.h:34` | builder: parameter of Get_Debug_String |
 | 2 | `ObjectID` | `app/packets/pk_player_object_relationship.h:38` | gen: the client's Print text 'ObjectID=' |
 | 2 | `Priority` | `app/packets/pk_player_object_relationship.h:40` | Get_Priority returns it |
 | 2 | `ObjectID` | `app/packets/pk_player_object_relationship.h:50` | as RELATIONSHIP 137's ObjectID (Print's ' %d=%s') |
@@ -23435,93 +23523,250 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `Is_Done` | `app/packets/pk_player_object_relationship.h:66` | builder: the client's FAIL_IF text 'Is_Done()' |
 | 2 | `Get` | `app/packets/pk_player_object_relationship.h:67` | what it does |
 | 2 | `Next` | `app/packets/pk_player_object_relationship.h:68` | what it does |
+| 2 | `buffer` | `app/packets/pk_player_object_relationship.h:80` | builder: parameter of Get_Debug_String |
+| 2 | `len` | `app/packets/pk_player_object_relationship.h:80` | builder: parameter of Get_Debug_String |
 | 2 | `Add_Reaction` | `app/packets/pk_player_object_relationship.h:83` | what it does |
 | 2 | `Get_Iterator` | `app/packets/pk_player_object_relationship.h:84` | what it returns |
 | 2 | `Priority` | `app/packets/pk_player_object_relationship.h:87` | Get_Priority returns it |
+| 2 | `buffer` | `app/packets/pk_player_object_relationship.h:99` | builder: parameter of Get_Debug_String |
+| 2 | `len` | `app/packets/pk_player_object_relationship.h:99` | builder: parameter of Get_Debug_String |
 | 2 | `Get_Iterator` | `app/packets/pk_player_object_relationship.h:103` | what it returns |
 | 2 | `Attacking` | `app/packets/pk_player_object_relationship.h:105` | gen: the client's Print text 'Attacking=' |
 | 2 | `Attackers` | `app/packets/pk_player_object_relationship.h:106` | what it holds |
 | 2 | `Priority` | `app/packets/pk_player_object_relationship.h:107` | Get_Priority returns it |
+| 2 | `buffer` | `app/packets/pk_sub_parts.cpp:93` | builder: parameter of SubPartsPacket::Get_Debug_String |
 | 2 | `pk_sub_parts.h` | `app/packets/pk_sub_parts.h:16` | d24: by convention from the client's pk_sub_parts.cpp (D24) |
 | 2 | `SubPartStruct` | `app/packets/pk_sub_parts.h:24` | what it holds (the assert's 'SubParts') |
 | 2 | `Name` | `app/packets/pk_sub_parts.h:28` | what it holds |
+| 2 | `buffer` | `app/packets/pk_sub_parts.h:41` | builder: parameter of Get_Debug_String |
+| 2 | `len` | `app/packets/pk_sub_parts.h:41` | builder: parameter of Get_Debug_String |
 | 2 | `Add` | `app/packets/pk_sub_parts.h:44` | what it does |
 | 2 | `Get_Count` | `app/packets/pk_sub_parts.h:45` | what it returns |
 | 2 | `Get` | `app/packets/pk_sub_parts.h:46` | what it returns |
+| 2 | `buffer` | `app/packets/pkaction.cpp:36` | builder: parameter of ActionPacketClass::Get_Debug_String |
+| 2 | `buffer` | `app/packets/pkaction.cpp:72` | builder: parameter of Action2PacketClass::Get_Debug_String |
+| 2 | `buffer` | `app/packets/pkaction.h:31` | builder: parameter of Get_Debug_String |
+| 2 | `len` | `app/packets/pkaction.h:31` | builder: parameter of Get_Debug_String |
 | 2 | `Action2PacketClass` | `app/packets/pkaction.h:40` | Net-7's opcode name ACTION2 (the Net-7 opcode table; no structure check) |
 | 2 | `Encode` | `app/packets/pkaction.h:45` | d24: override of the NAME 5 virtual Encode |
+| 2 | `buffer` | `app/packets/pkaction.h:48` | builder: parameter of Get_Debug_String |
+| 2 | `len` | `app/packets/pkaction.h:48` | builder: parameter of Get_Debug_String |
+| 2 | `buffer` | `app/packets/pkauxdata.cpp:43` | builder: parameter of AuxDataPacketClass::Get_Debug_String |
+| 2 | `buffer` | `app/packets/pkauxdata.h:31` | builder: parameter of Get_Debug_String |
+| 2 | `len` | `app/packets/pkauxdata.h:31` | builder: parameter of Get_Debug_String |
 | 2 | `Get_Type` | `app/packets/pkauxdata.h:33` | what it returns (the opcode), as MessageLinePacketClass's |
 | 2 | `Get_Name` | `app/packets/pkauxdata.h:34` | what it returns (Print's '%s {') |
 | 2 | `Size` | `app/packets/pkauxdata.h:37` | gen: the client's Print text 'Size=' |
 | 2 | `Data` | `app/packets/pkauxdata.h:38` | what it holds |
+| 2 | `buffer` | `app/packets/pkbroadcast.cpp:42` | builder: parameter of BroadcastPacketClass::Get_Debug_String |
 | 2 | `pkbroadcast.h` | `app/packets/pkbroadcast.h:15` | d24: by convention from its class BroadcastPacketClass (thunk order) and its place in retail's object order (between the avatar packets and pkcameracontrol) |
+| 2 | `buffer` | `app/packets/pkbroadcast.h:30` | builder: parameter of Get_Debug_String |
+| 2 | `len` | `app/packets/pkbroadcast.h:30` | builder: parameter of Get_Debug_String |
 | 2 | `String` | `app/packets/pkbroadcast.h:33` | gen: the client's Print text 'String=' |
 | 2 | `Size` | `app/packets/pkbroadcast.h:34` | gen: the client's Print text 'Size=' |
+| 2 | `buffer` | `app/packets/pkcameracontrol.cpp:35` | builder: parameter of CameraControlPacketClass::Get_Debug_String |
+| 2 | `buffer` | `app/packets/pkcameracontrol.h:30` | builder: parameter of Get_Debug_String |
+| 2 | `len` | `app/packets/pkcameracontrol.h:30` | builder: parameter of Get_Debug_String |
 | 2 | `Get_Type` | `app/packets/pkcameracontrol.h:32` | what it returns (the opcode Build sends), as MessageLinePacketClass's |
+| 2 | `buffer` | `app/packets/pkchangebaseasset.cpp:35` | builder: parameter of ChangeBaseAssetPacketClass::Get_Debug_String |
+| 2 | `buffer` | `app/packets/pkchangebaseasset.h:31` | builder: parameter of Get_Debug_String |
+| 2 | `len` | `app/packets/pkchangebaseasset.h:31` | builder: parameter of Get_Debug_String |
+| 2 | `buffer` | `app/packets/pkchatbasicrequest.cpp:38` | builder: parameter of ChatBasicRequestPacketClass::Get_Debug_String |
+| 2 | `len` | `app/packets/pkchatbasicrequest.cpp:38` | builder: parameter of ChatBasicRequestPacketClass::Get_Debug_String |
 | 2 | `pkchatbasicrequest.h` | `app/packets/pkchatbasicrequest.h:16` | d24: by convention from its class ChatBasicRequestPacketClass (thunk order) and its place in retail's object order (after pkclientchat) |
+| 2 | `buffer` | `app/packets/pkchatbasicrequest.h:31` | builder: parameter of Get_Debug_String |
+| 2 | `len` | `app/packets/pkchatbasicrequest.h:31` | builder: parameter of Get_Debug_String |
+| 2 | `buffer` | `app/packets/pkchatproxy.cpp:94` | builder: parameter of ChatProxyLoginPacketClass::Get_Debug_String |
+| 2 | `len` | `app/packets/pkchatproxy.cpp:94` | builder: parameter of ChatProxyLoginPacketClass::Get_Debug_String |
+| 2 | `buffer` | `app/packets/pkchatproxy.cpp:186` | builder: parameter of ChatProxyRequestPacketClass::Get_Debug_String |
+| 2 | `len` | `app/packets/pkchatproxy.cpp:186` | builder: parameter of ChatProxyRequestPacketClass::Get_Debug_String |
+| 2 | `buffer` | `app/packets/pkchatproxy.cpp:214` | builder: parameter of ChatProxyResponsePacketClass::Get_Debug_String |
+| 2 | `len` | `app/packets/pkchatproxy.cpp:214` | builder: parameter of ChatProxyResponsePacketClass::Get_Debug_String |
+| 2 | `buffer` | `app/packets/pkchatproxy.cpp:294` | builder: parameter of ChatProxyResponseListPacketClass::Get_Debug_String |
+| 2 | `len` | `app/packets/pkchatproxy.cpp:294` | builder: parameter of ChatProxyResponseListPacketClass::Get_Debug_String |
+| 2 | `buffer` | `app/packets/pkchatproxy.cpp:381` | builder: parameter of ChatProxyEventPacketClass::Get_Debug_String |
+| 2 | `len` | `app/packets/pkchatproxy.cpp:381` | builder: parameter of ChatProxyEventPacketClass::Get_Debug_String |
 | 2 | `pkchatproxy.h` | `app/packets/pkchatproxy.h:16` | d24: by convention from its class ChatProxy... (5) (thunk order) and its place in retail's object order (after pkchatbasicrequest) |
+| 2 | `buffer` | `app/packets/pkchatproxy.h:33` | builder: parameter of Get_Debug_String |
+| 2 | `len` | `app/packets/pkchatproxy.h:33` | builder: parameter of Get_Debug_String |
+| 2 | `buffer` | `app/packets/pkchatproxy.h:56` | builder: parameter of Get_Debug_String |
+| 2 | `len` | `app/packets/pkchatproxy.h:56` | builder: parameter of Get_Debug_String |
 | 2 | `Data` | `app/packets/pkchatproxy.h:68` | what it holds |
 | 2 | `Size` | `app/packets/pkchatproxy.h:69` | what it holds |
 | 2 | `Owned` | `app/packets/pkchatproxy.h:70` | what it means |
+| 2 | `buffer` | `app/packets/pkchatproxy.h:82` | builder: parameter of Get_Debug_String |
+| 2 | `len` | `app/packets/pkchatproxy.h:82` | builder: parameter of Get_Debug_String |
+| 2 | `buffer` | `app/packets/pkchatproxy.h:97` | builder: parameter of Get_Debug_String |
+| 2 | `len` | `app/packets/pkchatproxy.h:97` | builder: parameter of Get_Debug_String |
+| 2 | `buffer` | `app/packets/pkchatproxy.h:119` | builder: parameter of Get_Debug_String |
+| 2 | `len` | `app/packets/pkchatproxy.h:119` | builder: parameter of Get_Debug_String |
 | 2 | `Data` | `app/packets/pkchatproxy.h:131` | what it holds |
 | 2 | `Size` | `app/packets/pkchatproxy.h:132` | what it holds |
 | 2 | `Owned` | `app/packets/pkchatproxy.h:133` | what it means |
+| 2 | `buffer` | `app/packets/pkchatstream.cpp:72` | builder: parameter of ChatstreamPacketClass::Get_Debug_String |
 | 2 | `pkchatstream.h` | `app/packets/pkchatstream.h:15` | d24: by convention from its class ChatstreamPacketClass (thunk order) and its place in retail's object order (after pkchatproxy) |
+| 2 | `buffer` | `app/packets/pkchatstream.h:31` | builder: parameter of Get_Debug_String |
+| 2 | `len` | `app/packets/pkchatstream.h:31` | builder: parameter of Get_Debug_String |
 | 2 | `Type` | `app/packets/pkchatstream.h:36` | gen: the client's Print text 'Type=' |
 | 2 | `ChatString` | `app/packets/pkchatstream.h:37` | gen: the client's Print text 'ChatString=' |
 | 2 | `ChatSize` | `app/packets/pkchatstream.h:38` | gen: the client's Print text 'ChatSize=' |
 | 2 | `TargetNameSize` | `app/packets/pkchatstream.h:40` | what it holds |
 | 2 | `Owned` | `app/packets/pkchatstream.h:41` | what it means, as MessageStringPacketClass's |
+| 2 | `buffer` | `app/packets/pkclickindicator.cpp:29` | builder: parameter of ClickIndicatorPacketClass::Get_Debug_String |
+| 2 | `buffer` | `app/packets/pkclickindicator.h:30` | builder: parameter of Get_Debug_String |
+| 2 | `len` | `app/packets/pkclickindicator.h:30` | builder: parameter of Get_Debug_String |
 | 2 | `ObjID` | `app/packets/pkclickindicator.h:34` | gen: the client's Print text 'ObjID=' |
+| 2 | `buffer` | `app/packets/pkclientavatar.cpp:28` | builder: parameter of ClientAvatarPacketClass::Get_Debug_String |
+| 2 | `buffer` | `app/packets/pkclientavatar.h:30` | builder: parameter of Get_Debug_String |
+| 2 | `len` | `app/packets/pkclientavatar.h:30` | builder: parameter of Get_Debug_String |
+| 2 | `buffer` | `app/packets/pkclientchat.cpp:83` | builder: parameter of ClientChatPacketClass::Get_Debug_String |
+| 2 | `buffer` | `app/packets/pkclientchat.cpp:162` | builder: parameter of ClientChatRequestPacketClass::Get_Debug_String |
+| 2 | `len` | `app/packets/pkclientchat.cpp:162` | builder: parameter of ClientChatRequestPacketClass::Get_Debug_String |
+| 2 | `buffer` | `app/packets/pkclientchat.cpp:238` | builder: parameter of ClientChatEventPacketClass::Get_Debug_String |
+| 2 | `len` | `app/packets/pkclientchat.cpp:238` | builder: parameter of ClientChatEventPacketClass::Get_Debug_String |
+| 2 | `buffer` | `app/packets/pkclientchat.cpp:316` | builder: parameter of ClientChatListPacketClass::Get_Debug_String |
+| 2 | `len` | `app/packets/pkclientchat.cpp:316` | builder: parameter of ClientChatListPacketClass::Get_Debug_String |
+| 2 | `buffer` | `app/packets/pkclientchat.cpp:362` | builder: parameter of ClientChatErrorPacketClass::Get_Debug_String |
+| 2 | `len` | `app/packets/pkclientchat.cpp:362` | builder: parameter of ClientChatErrorPacketClass::Get_Debug_String |
+| 2 | `buffer` | `app/packets/pkclientchat.h:32` | builder: parameter of Get_Debug_String |
+| 2 | `len` | `app/packets/pkclientchat.h:32` | builder: parameter of Get_Debug_String |
 | 2 | `String` | `app/packets/pkclientchat.h:37` | gen: the client's Print text 'String=' |
 | 2 | `Size` | `app/packets/pkclientchat.h:38` | gen: the client's Print text 'Size=' |
 | 2 | `Type` | `app/packets/pkclientchat.h:39` | gen: the client's Print text 'Type=' |
 | 2 | `Target` | `app/packets/pkclientchat.h:40` | gen: the client's Print text 'Target=' |
 | 2 | `Owned` | `app/packets/pkclientchat.h:42` | what it means |
+| 2 | `buffer` | `app/packets/pkclientchat.h:55` | builder: parameter of Get_Debug_String |
+| 2 | `len` | `app/packets/pkclientchat.h:55` | builder: parameter of Get_Debug_String |
+| 2 | `buffer` | `app/packets/pkclientchat.h:80` | builder: parameter of Get_Debug_String |
+| 2 | `len` | `app/packets/pkclientchat.h:80` | builder: parameter of Get_Debug_String |
+| 2 | `buffer` | `app/packets/pkclientchat.h:108` | builder: parameter of Get_Debug_String |
+| 2 | `len` | `app/packets/pkclientchat.h:108` | builder: parameter of Get_Debug_String |
+| 2 | `buffer` | `app/packets/pkclientchat.h:128` | builder: parameter of Get_Debug_String |
+| 2 | `len` | `app/packets/pkclientchat.h:128` | builder: parameter of Get_Debug_String |
+| 2 | `buffer` | `app/packets/pkclientship.cpp:27` | builder: parameter of ClientShipPacketClass::Get_Debug_String |
+| 2 | `buffer` | `app/packets/pkclientship.h:30` | builder: parameter of Get_Debug_String |
+| 2 | `len` | `app/packets/pkclientship.h:30` | builder: parameter of Get_Debug_String |
 | 2 | `ShipID` | `app/packets/pkclientship.h:32` | gen: the client's Print text 'ShipID=' |
+| 2 | `buffer` | `app/packets/pkcolorization.cpp:48` | builder: parameter of ColorizationPacketClass::Get_Debug_String |
+| 2 | `buffer` | `app/packets/pkcolorization.h:47` | builder: parameter of Get_Debug_String |
+| 2 | `len` | `app/packets/pkcolorization.h:47` | builder: parameter of Get_Debug_String |
+| 2 | `buffer` | `app/packets/pkconfirmedaction.cpp:38` | builder: parameter of ConfirmedActionOfferPacket::Get_Debug_String |
+| 2 | `len` | `app/packets/pkconfirmedaction.cpp:38` | builder: parameter of ConfirmedActionOfferPacket::Get_Debug_String |
+| 2 | `buffer` | `app/packets/pkconfirmedaction.cpp:72` | builder: parameter of ConfirmedActionTimeoutPacket::Get_Debug_String |
+| 2 | `len` | `app/packets/pkconfirmedaction.cpp:72` | builder: parameter of ConfirmedActionTimeoutPacket::Get_Debug_String |
+| 2 | `buffer` | `app/packets/pkconfirmedaction.cpp:111` | builder: parameter of ConfirmedActionResponsePacket::Get_Debug_String |
+| 2 | `len` | `app/packets/pkconfirmedaction.cpp:111` | builder: parameter of ConfirmedActionResponsePacket::Get_Debug_String |
+| 2 | `buffer` | `app/packets/pkconfirmedaction.h:35` | builder: parameter of Get_Debug_String |
+| 2 | `len` | `app/packets/pkconfirmedaction.h:35` | builder: parameter of Get_Debug_String |
 | 2 | `ID` | `app/packets/pkconfirmedaction.h:37` | gen: the client's Print text 'ID=' |
 | 2 | `Message` | `app/packets/pkconfirmedaction.h:38` | gen: the client's Print text 'Message=' |
 | 2 | `Type` | `app/packets/pkconfirmedaction.h:39` | gen: the client's Print text 'Type=' |
+| 2 | `buffer` | `app/packets/pkconfirmedaction.h:51` | builder: parameter of Get_Debug_String |
+| 2 | `len` | `app/packets/pkconfirmedaction.h:51` | builder: parameter of Get_Debug_String |
 | 2 | `ID` | `app/packets/pkconfirmedaction.h:53` | gen: the client's Print text 'ID=' |
 | 2 | `Type` | `app/packets/pkconfirmedaction.h:54` | gen: the client's Print text 'Type=' |
+| 2 | `buffer` | `app/packets/pkconfirmedaction.h:66` | builder: parameter of Get_Debug_String |
+| 2 | `len` | `app/packets/pkconfirmedaction.h:66` | builder: parameter of Get_Debug_String |
 | 2 | `ID` | `app/packets/pkconfirmedaction.h:69` | gen: the client's Print text 'ID=' |
+| 2 | `buffer` | `app/packets/pkcreate.cpp:40` | builder: parameter of CreatePacketClass::Get_Debug_String |
+| 2 | `buffer` | `app/packets/pkcreate.h:31` | builder: parameter of Get_Debug_String |
+| 2 | `len` | `app/packets/pkcreate.h:31` | builder: parameter of Get_Debug_String |
 | 2 | `Type` | `app/packets/pkcreate.h:37` | gen: the client's Print text 'Type=' |
 | 2 | `HSV` | `app/packets/pkcreate.h:39` | gen: the client's Print text 'HSV=' |
+| 2 | `buffer` | `app/packets/pkcreateattachment.cpp:36` | builder: parameter of CreateAttachmentPacketClass::Get_Debug_String |
+| 2 | `buffer` | `app/packets/pkcreateattachment.h:30` | builder: parameter of Get_Debug_String |
+| 2 | `len` | `app/packets/pkcreateattachment.h:30` | builder: parameter of Get_Debug_String |
 | 2 | `name` | `app/packets/pkcreatecharacter.cpp:22` | builder: parameter of CreateCharacterPacketClass::CreateCharacterPacketClass |
 | 2 | `desc` | `app/packets/pkcreatecharacter.cpp:22` | builder: parameter of CreateCharacterPacketClass::CreateCharacterPacketClass |
 | 2 | `ship` | `app/packets/pkcreatecharacter.cpp:22` | builder: parameter of CreateCharacterPacketClass::CreateCharacterPacketClass |
+| 2 | `buffer` | `app/packets/pkcreatecharacter.cpp:60` | builder: parameter of CreateCharacterPacketClass::Get_Debug_String |
 | 2 | `pkcreatecharacter` | `app/packets/pkcreatecharacter.h:15` | provisional, pk + its class's Print text 'Create Character' |
 | 2 | `name` | `app/packets/pkcreatecharacter.h:28` | builder: parameter of CreateCharacterPacketClass |
 | 2 | `desc` | `app/packets/pkcreatecharacter.h:28` | builder: parameter of CreateCharacterPacketClass |
 | 2 | `ship` | `app/packets/pkcreatecharacter.h:28` | builder: parameter of CreateCharacterPacketClass |
+| 2 | `buffer` | `app/packets/pkcreatecharacter.h:32` | builder: parameter of Get_Debug_String |
+| 2 | `len` | `app/packets/pkcreatecharacter.h:32` | builder: parameter of Get_Debug_String |
 | 2 | `Desc` | `app/packets/pkcreatecharacter.h:40` | what it holds |
 | 2 | `Ship` | `app/packets/pkcreatecharacter.h:41` | what it holds |
+| 2 | `buffer` | `app/packets/pkcta_request.cpp:35` | builder: parameter of CTARequestPacketClass::Get_Debug_String |
+| 2 | `len` | `app/packets/pkcta_request.cpp:35` | builder: parameter of CTARequestPacketClass::Get_Debug_String |
+| 2 | `buffer` | `app/packets/pkcta_request.cpp:66` | builder: parameter of CTAResponsePacketClass::Get_Debug_String |
+| 2 | `len` | `app/packets/pkcta_request.cpp:66` | builder: parameter of CTAResponsePacketClass::Get_Debug_String |
+| 2 | `buffer` | `app/packets/pkcta_request.h:30` | builder: parameter of Get_Debug_String |
+| 2 | `len` | `app/packets/pkcta_request.h:30` | builder: parameter of Get_Debug_String |
 | 2 | `AvatarID` | `app/packets/pkcta_request.h:32` | gen: the client's Print text 'AvatarID=' |
 | 2 | `RequestType` | `app/packets/pkcta_request.h:34` | gen: the client's Print text 'RequestType=' |
+| 2 | `buffer` | `app/packets/pkcta_request.h:46` | builder: parameter of Get_Debug_String |
+| 2 | `len` | `app/packets/pkcta_request.h:46` | builder: parameter of Get_Debug_String |
 | 2 | `AvatarID` | `app/packets/pkcta_request.h:49` | gen: the client's Print text 'AvatarID=' |
 | 2 | `RequestType` | `app/packets/pkcta_request.h:50` | gen: the client's Print text 'RequestType=' |
+| 2 | `buffer` | `app/packets/pkdamage.cpp:37` | builder: parameter of DamagePacketClass::Get_Debug_String |
+| 2 | `len` | `app/packets/pkdamage.cpp:37` | builder: parameter of DamagePacketClass::Get_Debug_String |
 | 2 | `client` | `app/packets/pkdamage.h:28` | builder: parameter of Process_Packet |
+| 2 | `buffer` | `app/packets/pkdamage.h:30` | builder: parameter of Get_Debug_String |
+| 2 | `len` | `app/packets/pkdamage.h:30` | builder: parameter of Get_Debug_String |
 | 2 | `Modifer` | `app/packets/pkdamage.h:33` | gen: the client's Print text 'Modifer=' |
 | 2 | `Type` | `app/packets/pkdamage.h:34` | gen: the client's Print text 'Type=' |
+| 2 | `buffer` | `app/packets/pkdebug.cpp:81` | builder: parameter of DebugPacketClass::Get_Debug_String |
 | 2 | `pkdebug.h` | `app/packets/pkdebug.h:16` | d24: by convention from the client's pkdebug.cpp (D24) |
+| 2 | `buffer` | `app/packets/pkdebug.h:30` | builder: parameter of Get_Debug_String |
+| 2 | `len` | `app/packets/pkdebug.h:30` | builder: parameter of Get_Debug_String |
+| 2 | `buffer` | `app/packets/pkdeletecharacter.cpp:37` | builder: parameter of DeleteCharacterPacketClass::Get_Debug_String |
 | 2 | `pkdeletecharacter.h` | `app/packets/pkdeletecharacter.h:16` | d24: by convention from its class DeleteCharacterPacketClass (thunk order) and its place in retail's object order (after pkcreatecharacter) |
+| 2 | `buffer` | `app/packets/pkdeletecharacter.h:30` | builder: parameter of Get_Debug_String |
+| 2 | `len` | `app/packets/pkdeletecharacter.h:30` | builder: parameter of Get_Debug_String |
+| 2 | `buffer` | `app/packets/pkdialog.cpp:42` | builder: parameter of DialogPacketClass::Get_Debug_String |
+| 2 | `buffer` | `app/packets/pkdialog.h:30` | builder: parameter of Get_Debug_String |
+| 2 | `len` | `app/packets/pkdialog.h:30` | builder: parameter of Get_Debug_String |
 | 2 | `String` | `app/packets/pkdialog.h:34` | gen: the client's Print text 'String=' |
 | 2 | `Type` | `app/packets/pkdialog.h:35` | gen: the client's Print text 'Type=' |
 | 2 | `Size` | `app/packets/pkdialog.h:36` | gen: the client's Print text 'Size=' |
+| 2 | `buffer` | `app/packets/pkdirlock.cpp:62` | builder: parameter of DirLockRequestPacketClass::Get_Debug_String |
+| 2 | `buffer` | `app/packets/pkdirlock.cpp:90` | builder: parameter of DirLockResponseSectorPacketClass::Get_Debug_String |
+| 2 | `buffer` | `app/packets/pkdirlock.cpp:119` | builder: parameter of DirLockResponseGlobalPacketClass::Get_Debug_String |
+| 2 | `buffer` | `app/packets/pkdirlock.cpp:144` | builder: parameter of DirLockReleasePacketClass::Get_Debug_String |
 | 2 | `DirLockPacketClass` | `app/packets/pkdirlock.h:30` | d24: by convention from its derived classes' Print texts 'DirLock...' |
 | 2 | `Encode` | `app/packets/pkdirlock.h:36` | d24: override of the NAME 5 virtual Encode |
+| 2 | `buffer` | `app/packets/pkdirlock.h:39` | builder: parameter of Get_Debug_String |
+| 2 | `len` | `app/packets/pkdirlock.h:39` | builder: parameter of Get_Debug_String |
+| 2 | `buffer` | `app/packets/pkdirlock.h:58` | builder: parameter of Get_Debug_String |
+| 2 | `len` | `app/packets/pkdirlock.h:58` | builder: parameter of Get_Debug_String |
+| 2 | `buffer` | `app/packets/pkdirlock.h:70` | builder: parameter of Get_Debug_String |
+| 2 | `len` | `app/packets/pkdirlock.h:70` | builder: parameter of Get_Debug_String |
+| 2 | `buffer` | `app/packets/pkdirlock.h:84` | builder: parameter of Get_Debug_String |
+| 2 | `len` | `app/packets/pkdirlock.h:84` | builder: parameter of Get_Debug_String |
+| 2 | `buffer` | `app/packets/pkdirlock.h:99` | builder: parameter of Get_Debug_String |
+| 2 | `len` | `app/packets/pkdirlock.h:99` | builder: parameter of Get_Debug_String |
+| 2 | `buffer` | `app/packets/pkequipuse.cpp:31` | builder: parameter of UseInventoryPacketClass::Get_Debug_String |
 | 2 | `game_id` | `app/packets/pkequipuse.h:26` | builder: the Print text's fields |
 | 2 | `inventory` | `app/packets/pkequipuse.h:26` | builder: the Print text's fields |
 | 2 | `slot` | `app/packets/pkequipuse.h:26` | builder: the Print text's fields |
+| 2 | `buffer` | `app/packets/pkequipuse.h:30` | builder: parameter of Get_Debug_String |
+| 2 | `len` | `app/packets/pkequipuse.h:30` | builder: parameter of Get_Debug_String |
 | 2 | `GameID` | `app/packets/pkequipuse.h:33` | gen: the client's Print text 'GameID=' |
 | 2 | `Slot` | `app/packets/pkequipuse.h:35` | gen: the client's Print text 'Slot=' |
+| 2 | `buffer` | `app/packets/pkfindmember.cpp:69` | builder: parameter of FindMemberPacketClass::Get_Debug_String |
+| 2 | `len` | `app/packets/pkfindmember.cpp:69` | builder: parameter of FindMemberPacketClass::Get_Debug_String |
 | 2 | `pkfindmember.h` | `app/packets/pkfindmember.h:15` | d24: the header of the client's pkfindmember.cpp |
+| 2 | `buffer` | `app/packets/pkfindmember.h:40` | builder: parameter of Get_Debug_String |
+| 2 | `len` | `app/packets/pkfindmember.h:40` | builder: parameter of Get_Debug_String |
 | 2 | `Add_Player` | `app/packets/pkfindmember.h:42` | what it does |
+| 2 | `buffer` | `app/packets/pkfindplayerrequest.cpp:37` | builder: parameter of FindPlayerRequestPacketClass::Get_Debug_String |
+| 2 | `len` | `app/packets/pkfindplayerrequest.cpp:37` | builder: parameter of FindPlayerRequestPacketClass::Get_Debug_String |
+| 2 | `buffer` | `app/packets/pkfindplayerrequest.cpp:77` | builder: parameter of FindPlayerResponsePacketClass::Get_Debug_String |
+| 2 | `len` | `app/packets/pkfindplayerrequest.cpp:77` | builder: parameter of FindPlayerResponsePacketClass::Get_Debug_String |
 | 2 | `FindPlayerRequestPacketClass` | `app/packets/pkfindplayerrequest.h:23` | builder: the client's Print label 'FindPlayerRequest' |
+| 2 | `buffer` | `app/packets/pkfindplayerrequest.h:31` | builder: parameter of Get_Debug_String |
+| 2 | `len` | `app/packets/pkfindplayerrequest.h:31` | builder: parameter of Get_Debug_String |
 | 2 | `Name` | `app/packets/pkfindplayerrequest.h:34` | a player name copied with the bounded strcpy |
 | 2 | `FindPlayerResponsePacketClass` | `app/packets/pkfindplayerrequest.h:39` | builder: the client's Print label 'FindPlayerResponse' |
+| 2 | `buffer` | `app/packets/pkfindplayerrequest.h:47` | builder: parameter of Get_Debug_String |
+| 2 | `len` | `app/packets/pkfindplayerrequest.h:47` | builder: parameter of Get_Debug_String |
 | 2 | `Name` | `app/packets/pkfindplayerrequest.h:50` | a player name copied with the bounded strcpy |
+| 2 | `buffer` | `app/packets/pkfire.cpp:30` | builder: parameter of FirePacketClass::Get_Debug_String |
 | 2 | `FirePacketClass` | `app/packets/pkfire.h:22` | builder: the client's Get_Name 'Fire' |
+| 2 | `buffer` | `app/packets/pkfire.h:30` | builder: parameter of Get_Debug_String |
+| 2 | `len` | `app/packets/pkfire.h:30` | builder: parameter of Get_Debug_String |
 | 2 | `Get_Type` | `app/packets/pkfire.h:32` | what the derived classes' return (their opcode) |
 | 2 | `Get_Name` | `app/packets/pkfire.h:34` | what the derived classes' return (a name) |
 | 2 | `Slot` | `app/packets/pkfire.h:37` | gen: the client's Print text 'Slot=' |
@@ -23533,7 +23778,10 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `Get_Flagged` | `app/packets/pkflag.h:35` | what it does |
 | 2 | `Flagged_Size` | `app/packets/pkflag.h:36` | what it returns |
 | 2 | `Set_Flag` | `app/packets/pkflag.h:37` | what it does |
+| 2 | `buffer` | `app/packets/pkgadget.cpp:44` | builder: parameter of GadgetPacketClass::Get_Debug_String |
 | 2 | `GadgetPacketClass` | `app/packets/pkgadget.h:21` | gen: the client's Print text 'Gadget Control' |
+| 2 | `buffer` | `app/packets/pkgadget.h:30` | builder: parameter of Get_Debug_String |
+| 2 | `len` | `app/packets/pkgadget.h:30` | builder: parameter of Get_Debug_String |
 | 2 | `Get_Type` | `app/packets/pkgadget.h:33` | what it returns (the opcode Build sends), as SuperLinePacketClass's |
 | 2 | `x8879D0` | `app/packets/pkgadget.h:34` | what it returns (Print's name), as MessageLinePacketClass's |
 | 2 | `are` | `app/packets/pkgadget.h:36` | gen: the client's Print text 'Function=' |
@@ -23543,6 +23791,9 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `Encode` | `app/packets/pkgadget.h:48` | d24: override of the NAME 5 virtual Encode |
 | 2 | `Get_Type` | `app/packets/pkgadget.h:51` | as GadgetPacketClass's |
 | 2 | `Get_Name` | `app/packets/pkgadget.h:52` | as GadgetPacketClass's |
+| 2 | `buffer` | `app/packets/pkgalaxymap.cpp:40` | builder: parameter of GalaxyMapPacketClass::Get_Debug_String |
+| 2 | `buffer` | `app/packets/pkgalaxymap.h:31` | builder: parameter of Get_Debug_String |
+| 2 | `len` | `app/packets/pkgalaxymap.h:31` | builder: parameter of Get_Debug_String |
 | 2 | `Get_Type` | `app/packets/pkgalaxymap.h:33` | what it returns (the opcode Build sends), as MessageLinePacketClass's |
 | 2 | `Type` | `app/packets/pkgalaxymap.h:35` | gen: the client's Print text 'Type=' |
 | 2 | `Data` | `app/packets/pkgalaxymap.h:36` | gen: the client's Print text 'Data=' |
@@ -23550,15 +23801,27 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `GalaxyMapRequestPacketClass` | `app/packets/pkgalaxymap.h:42` | Net-7's opcode name GALAXY_MAP_REQUEST (the Net-7 opcode table; no structure check) |
 | 2 | `Encode` | `app/packets/pkgalaxymap.h:47` | d24: override of the NAME 5 virtual Encode |
 | 2 | `GlobalAvatarListPacketClass::GlobalAvatarListPacketClass` | `app/packets/pkglobalavatarlist.cpp:5` | builder |
+| 2 | `buffer` | `app/packets/pkglobalavatarlist.cpp:72` | builder: parameter of GlobalAvatarListPacketClass::Get_Debug_String |
 | 2 | `GlobalAvatarListPacketClass` | `app/packets/pkglobalavatarlist.h:28` | builder: what they hold |
+| 2 | `buffer` | `app/packets/pkglobalavatarlist.h:34` | builder: parameter of Get_Debug_String |
+| 2 | `len` | `app/packets/pkglobalavatarlist.h:34` | builder: parameter of Get_Debug_String |
+| 2 | `buffer` | `app/packets/pkglobalconnect.cpp:38` | builder: parameter of GlobalConnectPacketClass::Get_Debug_String |
+| 2 | `buffer` | `app/packets/pkglobalconnect.h:30` | builder: parameter of Get_Debug_String |
+| 2 | `len` | `app/packets/pkglobalconnect.h:30` | builder: parameter of Get_Debug_String |
+| 2 | `buffer` | `app/packets/pkglobalcontainer.cpp:81` | builder: parameter of GlobalContainerRequestPacketClass::Get_Debug_String |
+| 2 | `buffer` | `app/packets/pkglobalcontainer.cpp:154` | builder: parameter of GlobalContainerResponsePacketClass::Get_Debug_String |
 | 2 | `pkglobalcontainer.h` | `app/packets/pkglobalcontainer.h:15` | d24: by convention from its class GlobalContainerRequest / Response (thunk order) and its place in retail's object order (between pkglobalconnect and pkglobalcreatecharacter) |
 | 2 | `string` | `app/packets/pkglobalcontainer.h:24` | builder: parameter of GlobalContainerRequestPacketClass |
 | 2 | `packet` | `app/packets/pkglobalcontainer.h:24` | builder: parameter of GlobalContainerRequestPacketClass |
+| 2 | `buffer` | `app/packets/pkglobalcontainer.h:30` | builder: parameter of Get_Debug_String |
+| 2 | `len` | `app/packets/pkglobalcontainer.h:30` | builder: parameter of Get_Debug_String |
 | 2 | `Get_Type` | `app/packets/pkglobalcontainer.h:31` | as TaskStartPacketClass's |
 | 2 | `Data` | `app/packets/pkglobalcontainer.h:33` | what it holds |
 | 2 | `DataSize` | `app/packets/pkglobalcontainer.h:34` | what it holds |
 | 2 | `string` | `app/packets/pkglobalcontainer.h:46` | builder: parameter of GlobalContainerResponsePacketClass |
 | 2 | `packet` | `app/packets/pkglobalcontainer.h:46` | builder: parameter of GlobalContainerResponsePacketClass |
+| 2 | `buffer` | `app/packets/pkglobalcontainer.h:52` | builder: parameter of Get_Debug_String |
+| 2 | `len` | `app/packets/pkglobalcontainer.h:52` | builder: parameter of Get_Debug_String |
 | 2 | `Get_Type` | `app/packets/pkglobalcontainer.h:53` | as TaskStartPacketClass's |
 | 2 | `Data` | `app/packets/pkglobalcontainer.h:55` | what it holds |
 | 2 | `DataSize` | `app/packets/pkglobalcontainer.h:56` | what it holds |
@@ -23566,80 +23829,229 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `name` | `app/packets/pkglobalcreatecharacter.cpp:9` | builder: parameter of GlobalCreateCharacterPacketClass::GlobalCreateCharacterPacketClass |
 | 2 | `desc` | `app/packets/pkglobalcreatecharacter.cpp:9` | builder: parameter of GlobalCreateCharacterPacketClass::GlobalCreateCharacterPacketClass |
 | 2 | `ship` | `app/packets/pkglobalcreatecharacter.cpp:9` | builder: parameter of GlobalCreateCharacterPacketClass::GlobalCreateCharacterPacketClass |
+| 2 | `buffer` | `app/packets/pkglobalcreatecharacter.cpp:60` | builder: parameter of GlobalCreateCharacterPacketClass::Get_Debug_String |
 | 2 | `GlobalCreateCharacterPacketClass` | `app/packets/pkglobalcreatecharacter.h:26` | builder: what the login task passes |
 | 2 | `name` | `app/packets/pkglobalcreatecharacter.h:26` | builder: parameter of GlobalCreateCharacterPacketClass |
 | 2 | `desc` | `app/packets/pkglobalcreatecharacter.h:26` | builder: parameter of GlobalCreateCharacterPacketClass |
 | 2 | `ship` | `app/packets/pkglobalcreatecharacter.h:26` | builder: parameter of GlobalCreateCharacterPacketClass |
+| 2 | `buffer` | `app/packets/pkglobalcreatecharacter.h:32` | builder: parameter of Get_Debug_String |
+| 2 | `len` | `app/packets/pkglobalcreatecharacter.h:32` | builder: parameter of Get_Debug_String |
 | 2 | `Desc` | `app/packets/pkglobalcreatecharacter.h:38` | what it holds |
 | 2 | `Ship` | `app/packets/pkglobalcreatecharacter.h:39` | what it holds |
 | 2 | `GlobalDeleteCharacterPacketClass::~GlobalDeleteCharacterPacketClass` | `app/packets/pkglobaldeletecharacter.cpp:17` | builder: the class's destructor |
+| 2 | `buffer` | `app/packets/pkglobaldeletecharacter.cpp:33` | builder: parameter of GlobalDeleteCharacterPacketClass::Get_Debug_String |
 | 2 | `GlobalDeleteCharacterPacketClass` | `app/packets/pkglobaldeletecharacter.h:26` | builder: the class's destructor |
+| 2 | `buffer` | `app/packets/pkglobaldeletecharacter.h:30` | builder: parameter of Get_Debug_String |
+| 2 | `len` | `app/packets/pkglobaldeletecharacter.h:30` | builder: parameter of Get_Debug_String |
+| 2 | `buffer` | `app/packets/pkglobalerror.cpp:78` | builder: parameter of GlobalErrorPacketClass::Get_Debug_String |
+| 2 | `buffer` | `app/packets/pkglobalerror.h:31` | builder: parameter of Get_Debug_String |
+| 2 | `len` | `app/packets/pkglobalerror.h:31` | builder: parameter of Get_Debug_String |
+| 2 | `buffer` | `app/packets/pkglobalhello.cpp:50` | builder: parameter of GlobalHelloPacketClass::Get_Debug_String |
 | 2 | `pkglobalhello.h` | `app/packets/pkglobalhello.h:16` | d24: by convention from its class GlobalHelloPacketClass (thunk order) and its place in retail's object order (between pkglobalerror and pkgloballock) |
 | 2 | `GlobalHelloPacketClass` | `app/packets/pkglobalhello.h:25` | the stores (no caller left) |
+| 2 | `buffer` | `app/packets/pkglobalhello.h:30` | builder: parameter of Get_Debug_String |
+| 2 | `len` | `app/packets/pkglobalhello.h:30` | builder: parameter of Get_Debug_String |
 | 2 | `Get_Type` | `app/packets/pkglobalhello.h:31` | what it returns (the opcode Build sends), as MessageLinePacketClass's |
+| 2 | `buffer` | `app/packets/pkgloballock.cpp:48` | builder: parameter of GlobalLockRequestPacketClass::Get_Debug_String |
+| 2 | `buffer` | `app/packets/pkgloballock.cpp:75` | builder: parameter of GlobalLockResponsePacketClass::Get_Debug_String |
+| 2 | `buffer` | `app/packets/pkgloballock.cpp:100` | builder: parameter of GlobalLockReleasePacketClass::Get_Debug_String |
 | 2 | `Encode` | `app/packets/pkgloballock.h:28` | d24: override of the NAME 5 virtual Encode |
+| 2 | `buffer` | `app/packets/pkgloballock.h:31` | builder: parameter of Get_Debug_String |
+| 2 | `len` | `app/packets/pkgloballock.h:31` | builder: parameter of Get_Debug_String |
+| 2 | `buffer` | `app/packets/pkgloballock.h:47` | builder: parameter of Get_Debug_String |
+| 2 | `len` | `app/packets/pkgloballock.h:47` | builder: parameter of Get_Debug_String |
+| 2 | `buffer` | `app/packets/pkgloballock.h:61` | builder: parameter of Get_Debug_String |
+| 2 | `len` | `app/packets/pkgloballock.h:61` | builder: parameter of Get_Debug_String |
+| 2 | `buffer` | `app/packets/pkgloballock.h:75` | builder: parameter of Get_Debug_String |
+| 2 | `len` | `app/packets/pkgloballock.h:75` | builder: parameter of Get_Debug_String |
+| 2 | `buffer` | `app/packets/pkgloballogin.cpp:65` | builder: parameter of GlobalLoginPacketClass::Get_Debug_String |
+| 2 | `buffer` | `app/packets/pkgloballogin.h:50` | builder: parameter of Get_Debug_String |
+| 2 | `len` | `app/packets/pkgloballogin.h:50` | builder: parameter of Get_Debug_String |
 | 2 | `Get_Referral_Points` | `app/packets/pkgloballogin.h:53` | what it returns |
+| 2 | `buffer` | `app/packets/pkglobalplayerstatus.cpp:44` | builder: parameter of GlobalPlayerStatusPacketClass::Get_Debug_String |
 | 2 | `pkglobalplayerstatus.h` | `app/packets/pkglobalplayerstatus.h:16` | d24: by convention from its class GlobalPlayerStatusPacketClass (thunk order) and its place in retail's object order (after pkgloballogin) |
 | 2 | `GlobalPlayerStatusPacketClass` | `app/packets/pkglobalplayerstatus.h:25` | the stores (no caller left) |
+| 2 | `buffer` | `app/packets/pkglobalplayerstatus.h:30` | builder: parameter of Get_Debug_String |
+| 2 | `len` | `app/packets/pkglobalplayerstatus.h:30` | builder: parameter of Get_Debug_String |
 | 2 | `Get_Type` | `app/packets/pkglobalplayerstatus.h:31` | what it returns (the opcode Build sends), as MessageLinePacketClass's |
+| 2 | `buffer` | `app/packets/pkglobalsetreferrer.cpp:30` | builder: parameter of GlobalSetReferrerPacketClass::Get_Debug_String |
+| 2 | `buffer` | `app/packets/pkglobalsetreferrer.cpp:53` | builder: parameter of GlobalSetReferrerResponsePacketClass::Get_Debug_String |
 | 2 | `pkglobalsetreferrer.h` | `app/packets/pkglobalsetreferrer.h:15` | d24: by convention from its class GlobalSetReferrer / Response (thunk order) and its place in retail's object order (before pkglobalticket) |
+| 2 | `buffer` | `app/packets/pkglobalsetreferrer.h:31` | builder: parameter of Get_Debug_String |
+| 2 | `len` | `app/packets/pkglobalsetreferrer.h:31` | builder: parameter of Get_Debug_String |
 | 2 | `Name` | `app/packets/pkglobalsetreferrer.h:33` | the client's Print text 'ReferrerName=' |
+| 2 | `buffer` | `app/packets/pkglobalsetreferrer.h:45` | builder: parameter of Get_Debug_String |
+| 2 | `len` | `app/packets/pkglobalsetreferrer.h:45` | builder: parameter of Get_Debug_String |
 | 2 | `Result` | `app/packets/pkglobalsetreferrer.h:47` | gen: the client's Print text 'Result=' |
+| 2 | `buffer` | `app/packets/pkglobalticket.cpp:31` | builder: parameter of GlobalTicketPacketClass::Get_Debug_String |
+| 2 | `buffer` | `app/packets/pkglobalticket.h:30` | builder: parameter of Get_Debug_String |
+| 2 | `len` | `app/packets/pkglobalticket.h:30` | builder: parameter of Get_Debug_String |
+| 2 | `buffer` | `app/packets/pkglobalticketrequest.cpp:28` | builder: parameter of GlobalTicketRequestPacketClass::Get_Debug_String |
+| 2 | `buffer` | `app/packets/pkglobalticketrequest.h:30` | builder: parameter of Get_Debug_String |
+| 2 | `len` | `app/packets/pkglobalticketrequest.h:30` | builder: parameter of Get_Debug_String |
+| 2 | `buffer` | `app/packets/pkgmdestroyitem.cpp:46` | builder: parameter of GMDestroyItemRequestPacketClass::Get_Debug_String |
+| 2 | `buffer` | `app/packets/pkgmdestroyitem.h:30` | builder: parameter of Get_Debug_String |
+| 2 | `len` | `app/packets/pkgmdestroyitem.h:30` | builder: parameter of Get_Debug_String |
+| 2 | `buffer` | `app/packets/pkgmeditplayerinventory.cpp:49` | builder: parameter of GMEditPlayerInventoryPacketClass::Get_Debug_String |
 | 2 | `Encode` | `app/packets/pkgmeditplayerinventory.h:28` | d24: override of the NAME 5 virtual Encode |
+| 2 | `buffer` | `app/packets/pkgmeditplayerinventory.h:31` | builder: parameter of Get_Debug_String |
+| 2 | `len` | `app/packets/pkgmeditplayerinventory.h:31` | builder: parameter of Get_Debug_String |
+| 2 | `buffer` | `app/packets/pkgmresetmission.cpp:46` | builder: parameter of GMResetMissionRequestPacketClass::Get_Debug_String |
+| 2 | `buffer` | `app/packets/pkgmresetmission.h:30` | builder: parameter of Get_Debug_String |
+| 2 | `len` | `app/packets/pkgmresetmission.h:30` | builder: parameter of Get_Debug_String |
+| 2 | `buffer` | `app/packets/pkgmviewmissionlog.cpp:49` | builder: parameter of GMViewMissionLogPacketClass::Get_Debug_String |
 | 2 | `GMViewMissionLogPacketClass` | `app/packets/pkgmviewmissionlog.h:22` | gen: the client's Print text 'GM View Mission Log' |
 | 2 | `Encode` | `app/packets/pkgmviewmissionlog.h:28` | d24: override of the NAME 5 virtual Encode |
+| 2 | `buffer` | `app/packets/pkgmviewmissionlog.h:31` | builder: parameter of Get_Debug_String |
+| 2 | `len` | `app/packets/pkgmviewmissionlog.h:31` | builder: parameter of Get_Debug_String |
 | 2 | `Strings` | `app/packets/pkgmviewmissionlog.h:34` | what it holds |
+| 2 | `buffer` | `app/packets/pkgpsrequest.cpp:55` | builder: parameter of GPSRequestPacketClass::Get_Debug_String |
+| 2 | `len` | `app/packets/pkgpsrequest.cpp:55` | builder: parameter of GPSRequestPacketClass::Get_Debug_String |
+| 2 | `buffer` | `app/packets/pkgpsrequest.cpp:112` | builder: parameter of GPSResponsePacketClass::Get_Debug_String |
+| 2 | `len` | `app/packets/pkgpsrequest.cpp:112` | builder: parameter of GPSResponsePacketClass::Get_Debug_String |
+| 2 | `buffer` | `app/packets/pkgpsrequest.h:30` | builder: parameter of Get_Debug_String |
+| 2 | `len` | `app/packets/pkgpsrequest.h:30` | builder: parameter of Get_Debug_String |
+| 2 | `buffer` | `app/packets/pkgpsrequest.h:49` | builder: parameter of Get_Debug_String |
+| 2 | `len` | `app/packets/pkgpsrequest.h:49` | builder: parameter of Get_Debug_String |
+| 2 | `buffer` | `app/packets/pkgroup.cpp:53` | builder: parameter of GroupPacketClass::Get_Debug_String |
+| 2 | `buffer` | `app/packets/pkgroup.h:31` | builder: parameter of Get_Debug_String |
+| 2 | `len` | `app/packets/pkgroup.h:31` | builder: parameter of Get_Debug_String |
 | 2 | `String` | `app/packets/pkgroup.h:35` | gen: the client's Print text 'String=' |
 | 2 | `Size` | `app/packets/pkgroup.h:36` | gen: the client's Print text 'Size=' |
 | 2 | `Type` | `app/packets/pkgroup.h:37` | gen: the client's Print text 'Type=' |
 | 2 | `Owned` | `app/packets/pkgroup.h:38` | what it means |
+| 2 | `buffer` | `app/packets/pkgroupserver.cpp:104` | builder: parameter of Packet_00ADClass::Get_Debug_String |
+| 2 | `buffer` | `app/packets/pkgroupserver.cpp:144` | builder: parameter of GroupServerRequestPacketClass::Get_Debug_String |
+| 2 | `buffer` | `app/packets/pkgroupserver.cpp:172` | builder: parameter of GroupServerResponsePacketClass::Get_Debug_String |
+| 2 | `buffer` | `app/packets/pkgroupserver.cpp:212` | builder: parameter of GroupServerCreatePacketClass::Get_Debug_String |
+| 2 | `buffer` | `app/packets/pkgroupserver.cpp:260` | builder: parameter of GroupServerUpdatePacketClass::Get_Debug_String |
 | 2 | `pkgroupserver.h` | `app/packets/pkgroupserver.h:16` | d24: by convention from its class GroupServer... (4) (thunk order) and its place in retail's object order (between pkgroup and the guild packets) |
 | 2 | `Get_Size` | `app/packets/pkgroupserver.h:44` | what it returns |
 | 2 | `Read` | `app/packets/pkgroupserver.h:46` | what it does |
 | 2 | `Encode` | `app/packets/pkgroupserver.h:58` | d24: override of the NAME 5 virtual Encode |
+| 2 | `buffer` | `app/packets/pkgroupserver.h:61` | builder: parameter of Get_Debug_String |
+| 2 | `len` | `app/packets/pkgroupserver.h:61` | builder: parameter of Get_Debug_String |
+| 2 | `buffer` | `app/packets/pkgroupserver.h:76` | builder: parameter of Get_Debug_String |
+| 2 | `len` | `app/packets/pkgroupserver.h:76` | builder: parameter of Get_Debug_String |
+| 2 | `buffer` | `app/packets/pkgroupserver.h:93` | builder: parameter of Get_Debug_String |
+| 2 | `len` | `app/packets/pkgroupserver.h:93` | builder: parameter of Get_Debug_String |
+| 2 | `buffer` | `app/packets/pkgroupserver.h:108` | builder: parameter of Get_Debug_String |
+| 2 | `len` | `app/packets/pkgroupserver.h:108` | builder: parameter of Get_Debug_String |
+| 2 | `buffer` | `app/packets/pkgroupserver.h:129` | builder: parameter of Get_Debug_String |
+| 2 | `len` | `app/packets/pkgroupserver.h:129` | builder: parameter of Get_Debug_String |
+| 2 | `buffer` | `app/packets/pkguildplayeronline.cpp:37` | builder: parameter of GuildPlayerOnlineSectorPacket::Get_Debug_String |
+| 2 | `len` | `app/packets/pkguildplayeronline.cpp:37` | builder: parameter of GuildPlayerOnlineSectorPacket::Get_Debug_String |
+| 2 | `buffer` | `app/packets/pkguildplayeronline.cpp:85` | builder: parameter of GuildStatusUpdatePacket::Get_Debug_String |
+| 2 | `len` | `app/packets/pkguildplayeronline.cpp:85` | builder: parameter of GuildStatusUpdatePacket::Get_Debug_String |
+| 2 | `buffer` | `app/packets/pkguildplayeronline.cpp:126` | builder: parameter of GuildSimpleGuildSectorPacket::Get_Debug_String |
+| 2 | `len` | `app/packets/pkguildplayeronline.cpp:126` | builder: parameter of GuildSimpleGuildSectorPacket::Get_Debug_String |
+| 2 | `buffer` | `app/packets/pkguildplayeronline.cpp:164` | builder: parameter of GuildSimpleSectorGuildPacket::Get_Debug_String |
+| 2 | `len` | `app/packets/pkguildplayeronline.cpp:164` | builder: parameter of GuildSimpleSectorGuildPacket::Get_Debug_String |
+| 2 | `buffer` | `app/packets/pkguildplayeronline.cpp:198` | builder: parameter of GuildAdjustContribPacket::Get_Debug_String |
+| 2 | `len` | `app/packets/pkguildplayeronline.cpp:198` | builder: parameter of GuildAdjustContribPacket::Get_Debug_String |
+| 2 | `buffer` | `app/packets/pkguildplayeronline.cpp:246` | builder: parameter of GuildBeginCreationPacket::Get_Debug_String |
+| 2 | `len` | `app/packets/pkguildplayeronline.cpp:246` | builder: parameter of GuildBeginCreationPacket::Get_Debug_String |
+| 2 | `buffer` | `app/packets/pkguildplayeronline.cpp:284` | builder: parameter of GuildLeaderAcceptSectorPacket::Get_Debug_String |
+| 2 | `len` | `app/packets/pkguildplayeronline.cpp:284` | builder: parameter of GuildLeaderAcceptSectorPacket::Get_Debug_String |
+| 2 | `buffer` | `app/packets/pkguildplayeronline.cpp:322` | builder: parameter of GuildRecruitConfirmGuildPacket::Get_Debug_String |
+| 2 | `len` | `app/packets/pkguildplayeronline.cpp:322` | builder: parameter of GuildRecruitConfirmGuildPacket::Get_Debug_String |
+| 2 | `buffer` | `app/packets/pkguildplayeronline.cpp:363` | builder: parameter of GuildRecruitAcceptSectorPacket::Get_Debug_String |
+| 2 | `len` | `app/packets/pkguildplayeronline.cpp:363` | builder: parameter of GuildRecruitAcceptSectorPacket::Get_Debug_String |
+| 2 | `buffer` | `app/packets/pkguildplayeronline.cpp:404` | builder: parameter of GuildMessageGuildPacket::Get_Debug_String |
+| 2 | `len` | `app/packets/pkguildplayeronline.cpp:404` | builder: parameter of GuildMessageGuildPacket::Get_Debug_String |
+| 2 | `buffer` | `app/packets/pkguildplayeronline.cpp:447` | builder: parameter of GuildPermissionsPacket::Get_Debug_String |
+| 2 | `len` | `app/packets/pkguildplayeronline.cpp:447` | builder: parameter of GuildPermissionsPacket::Get_Debug_String |
+| 2 | `buffer` | `app/packets/pkguildplayeronline.cpp:495` | builder: parameter of GuildRankNamesGuildPacket::Get_Debug_String |
+| 2 | `len` | `app/packets/pkguildplayeronline.cpp:495` | builder: parameter of GuildRankNamesGuildPacket::Get_Debug_String |
+| 2 | `buffer` | `app/packets/pkguildplayeronline.cpp:531` | builder: parameter of GuildRankNamesRequestSectorPacket::Get_Debug_String |
+| 2 | `len` | `app/packets/pkguildplayeronline.cpp:531` | builder: parameter of GuildRankNamesRequestSectorPacket::Get_Debug_String |
+| 2 | `buffer` | `app/packets/pkguildplayeronline.cpp:569` | builder: parameter of GuildGMRenameConfirmGuildPacket::Get_Debug_String |
+| 2 | `len` | `app/packets/pkguildplayeronline.cpp:569` | builder: parameter of GuildGMRenameConfirmGuildPacket::Get_Debug_String |
+| 2 | `buffer` | `app/packets/pkguildplayeronline.cpp:607` | builder: parameter of GuildGMRenameAcceptSectorPacket::Get_Debug_String |
+| 2 | `len` | `app/packets/pkguildplayeronline.cpp:607` | builder: parameter of GuildGMRenameAcceptSectorPacket::Get_Debug_String |
+| 2 | `buffer` | `app/packets/pkguildplayeronline.cpp:644` | builder: parameter of GuildDeletePlayerPacket::Get_Debug_String |
+| 2 | `len` | `app/packets/pkguildplayeronline.cpp:644` | builder: parameter of GuildDeletePlayerPacket::Get_Debug_String |
+| 2 | `buffer` | `app/packets/pkguildplayeronline.cpp:686` | builder: parameter of GuildPlayerInfoDeletedPacket::Get_Debug_String |
+| 2 | `len` | `app/packets/pkguildplayeronline.cpp:686` | builder: parameter of GuildPlayerInfoDeletedPacket::Get_Debug_String |
 | 2 | `GuildDeductFeePacket::GuildDeductFeePacket` | `app/packets/pkguildplayeronline.cpp:693` | builder |
 | 2 | `player_id` | `app/packets/pkguildplayeronline.cpp:693` | builder: parameter of GuildDeductFeePacket::GuildDeductFeePacket |
 | 2 | `num_credits` | `app/packets/pkguildplayeronline.cpp:693` | builder: parameter of GuildDeductFeePacket::GuildDeductFeePacket |
 | 2 | `description` | `app/packets/pkguildplayeronline.cpp:693` | builder: parameter of GuildDeductFeePacket::GuildDeductFeePacket |
+| 2 | `buffer` | `app/packets/pkguildplayeronline.cpp:730` | builder: parameter of GuildDeductFeePacket::Get_Debug_String |
+| 2 | `len` | `app/packets/pkguildplayeronline.cpp:730` | builder: parameter of GuildDeductFeePacket::Get_Debug_String |
+| 2 | `buffer` | `app/packets/pkguildplayeronline.h:45` | builder: parameter of Get_Debug_String |
+| 2 | `len` | `app/packets/pkguildplayeronline.h:45` | builder: parameter of Get_Debug_String |
 | 2 | `PlayerID` | `app/packets/pkguildplayeronline.h:47` | gen: the client's Print text 'PlayerID=' |
 | 2 | `AccountID` | `app/packets/pkguildplayeronline.h:49` | gen: the client's Print text 'AccountID=' |
+| 2 | `buffer` | `app/packets/pkguildplayeronline.h:62` | builder: parameter of Get_Debug_String |
+| 2 | `len` | `app/packets/pkguildplayeronline.h:62` | builder: parameter of Get_Debug_String |
 | 2 | `PlayerID` | `app/packets/pkguildplayeronline.h:64` | gen: the client's Print text 'PlayerID=' |
 | 2 | `NewGuildName` | `app/packets/pkguildplayeronline.h:69` | gen: the client's Print text 'NewGuildName=' |
+| 2 | `buffer` | `app/packets/pkguildplayeronline.h:82` | builder: parameter of Get_Debug_String |
+| 2 | `len` | `app/packets/pkguildplayeronline.h:82` | builder: parameter of Get_Debug_String |
 | 2 | `Type` | `app/packets/pkguildplayeronline.h:84` | gen: the client's Print text 'Type=' |
 | 2 | `PlayerID` | `app/packets/pkguildplayeronline.h:85` | gen: the client's Print text 'PlayerID=' |
 | 2 | `OptionalParam` | `app/packets/pkguildplayeronline.h:86` | gen: the client's Print text 'OptionalParam=' |
+| 2 | `buffer` | `app/packets/pkguildplayeronline.h:99` | builder: parameter of Get_Debug_String |
+| 2 | `len` | `app/packets/pkguildplayeronline.h:99` | builder: parameter of Get_Debug_String |
 | 2 | `Type` | `app/packets/pkguildplayeronline.h:101` | gen: the client's Print text 'Type=' |
 | 2 | `PlayerID` | `app/packets/pkguildplayeronline.h:102` | gen: the client's Print text 'PlayerID=' |
 | 2 | `OptionalParam` | `app/packets/pkguildplayeronline.h:103` | gen: the client's Print text 'OptionalParam=' |
+| 2 | `buffer` | `app/packets/pkguildplayeronline.h:115` | builder: parameter of Get_Debug_String |
+| 2 | `len` | `app/packets/pkguildplayeronline.h:115` | builder: parameter of Get_Debug_String |
 | 2 | `PlayerID` | `app/packets/pkguildplayeronline.h:117` | gen: the client's Print text 'PlayerID=' |
+| 2 | `buffer` | `app/packets/pkguildplayeronline.h:132` | builder: parameter of Get_Debug_String |
+| 2 | `len` | `app/packets/pkguildplayeronline.h:132` | builder: parameter of Get_Debug_String |
 | 2 | `GuildName` | `app/packets/pkguildplayeronline.h:136` | gen: the client's Print text 'GuildName=' |
+| 2 | `buffer` | `app/packets/pkguildplayeronline.h:149` | builder: parameter of Get_Debug_String |
+| 2 | `len` | `app/packets/pkguildplayeronline.h:149` | builder: parameter of Get_Debug_String |
 | 2 | `PlayerID` | `app/packets/pkguildplayeronline.h:151` | gen: the client's Print text 'PlayerID=' |
 | 2 | `GuildName` | `app/packets/pkguildplayeronline.h:152` | gen: the client's Print text 'GuildName=' |
 | 2 | `Accept` | `app/packets/pkguildplayeronline.h:153` | gen: the client's Print text 'Accept=' |
+| 2 | `buffer` | `app/packets/pkguildplayeronline.h:166` | builder: parameter of Get_Debug_String |
+| 2 | `len` | `app/packets/pkguildplayeronline.h:166` | builder: parameter of Get_Debug_String |
 | 2 | `PlayerID` | `app/packets/pkguildplayeronline.h:168` | gen: the client's Print text 'PlayerID=' |
 | 2 | `InviterName` | `app/packets/pkguildplayeronline.h:169` | gen: the client's Print text 'InviterName=' |
 | 2 | `GuildName` | `app/packets/pkguildplayeronline.h:170` | gen: the client's Print text 'GuildName=' |
+| 2 | `buffer` | `app/packets/pkguildplayeronline.h:183` | builder: parameter of Get_Debug_String |
+| 2 | `len` | `app/packets/pkguildplayeronline.h:183` | builder: parameter of Get_Debug_String |
 | 2 | `PlayerID` | `app/packets/pkguildplayeronline.h:185` | gen: the client's Print text 'PlayerID=' |
 | 2 | `InviterName` | `app/packets/pkguildplayeronline.h:186` | gen: the client's Print text 'InviterName=' |
 | 2 | `GuildName` | `app/packets/pkguildplayeronline.h:187` | gen: the client's Print text 'GuildName=' |
 | 2 | `Accept` | `app/packets/pkguildplayeronline.h:188` | gen: the client's Print text 'Accept=' |
+| 2 | `buffer` | `app/packets/pkguildplayeronline.h:201` | builder: parameter of Get_Debug_String |
+| 2 | `len` | `app/packets/pkguildplayeronline.h:201` | builder: parameter of Get_Debug_String |
 | 2 | `PlayerID` | `app/packets/pkguildplayeronline.h:203` | gen: the client's Print text 'PlayerID=' |
 | 2 | `GuildName` | `app/packets/pkguildplayeronline.h:206` | gen: the client's Print text 'GuildName=' |
+| 2 | `buffer` | `app/packets/pkguildplayeronline.h:218` | builder: parameter of Get_Debug_String |
+| 2 | `len` | `app/packets/pkguildplayeronline.h:218` | builder: parameter of Get_Debug_String |
 | 2 | `PlayerID` | `app/packets/pkguildplayeronline.h:220` | gen: the client's Print text 'PlayerID=' |
+| 2 | `buffer` | `app/packets/pkguildplayeronline.h:236` | builder: parameter of Get_Debug_String |
+| 2 | `len` | `app/packets/pkguildplayeronline.h:236` | builder: parameter of Get_Debug_String |
 | 2 | `Add` | `app/packets/pkguildplayeronline.h:238` | what it does (as GuildRankNamesSectorPacket's) |
 | 2 | `PlayerID` | `app/packets/pkguildplayeronline.h:240` | gen: the client's Print text 'PlayerID=' |
+| 2 | `buffer` | `app/packets/pkguildplayeronline.h:253` | builder: parameter of Get_Debug_String |
+| 2 | `len` | `app/packets/pkguildplayeronline.h:253` | builder: parameter of Get_Debug_String |
 | 2 | `PlayerID` | `app/packets/pkguildplayeronline.h:255` | gen: the client's Print text 'PlayerID=' |
+| 2 | `buffer` | `app/packets/pkguildplayeronline.h:268` | builder: parameter of Get_Debug_String |
+| 2 | `len` | `app/packets/pkguildplayeronline.h:268` | builder: parameter of Get_Debug_String |
 | 2 | `PlayerID` | `app/packets/pkguildplayeronline.h:270` | gen: the client's Print text 'PlayerID=' |
 | 2 | `OldGuildName` | `app/packets/pkguildplayeronline.h:271` | gen: the client's Print text 'OldGuildName=' |
 | 2 | `NewGuildName` | `app/packets/pkguildplayeronline.h:272` | gen: the client's Print text 'NewGuildName=' |
 | 2 | `Encode` | `app/packets/pkguildplayeronline.h:282` | d24: override of the NAME 5 virtual Encode |
+| 2 | `buffer` | `app/packets/pkguildplayeronline.h:285` | builder: parameter of Get_Debug_String |
+| 2 | `len` | `app/packets/pkguildplayeronline.h:285` | builder: parameter of Get_Debug_String |
 | 2 | `PlayerID` | `app/packets/pkguildplayeronline.h:287` | gen: the client's Print text 'PlayerID=' |
 | 2 | `OldGuildName` | `app/packets/pkguildplayeronline.h:288` | gen: the client's Print text 'OldGuildName=' |
 | 2 | `NewGuildName` | `app/packets/pkguildplayeronline.h:289` | gen: the client's Print text 'NewGuildName=' |
+| 2 | `buffer` | `app/packets/pkguildplayeronline.h:301` | builder: parameter of Get_Debug_String |
+| 2 | `len` | `app/packets/pkguildplayeronline.h:301` | builder: parameter of Get_Debug_String |
 | 2 | `PlayerID` | `app/packets/pkguildplayeronline.h:303` | gen: the client's Print text 'PlayerID=' |
 | 2 | `Slot` | `app/packets/pkguildplayeronline.h:304` | gen: the client's Print text 'Slot=' |
 | 2 | `AccountName` | `app/packets/pkguildplayeronline.h:305` | gen: the client's Print text 'AccountName=' |
 | 2 | `AccountID` | `app/packets/pkguildplayeronline.h:306` | gen: the client's Print text 'AccountID=' |
+| 2 | `buffer` | `app/packets/pkguildplayeronline.h:318` | builder: parameter of Get_Debug_String |
+| 2 | `len` | `app/packets/pkguildplayeronline.h:318` | builder: parameter of Get_Debug_String |
 | 2 | `PlayerID` | `app/packets/pkguildplayeronline.h:320` | gen: the client's Print text 'PlayerID=' |
 | 2 | `Slot` | `app/packets/pkguildplayeronline.h:321` | gen: the client's Print text 'Slot=' |
 | 2 | `AccountName` | `app/packets/pkguildplayeronline.h:322` | gen: the client's Print text 'AccountName=' |
@@ -23648,66 +24060,196 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `player_id` | `app/packets/pkguildplayeronline.h:332` | builder: parameter of GuildDeductFeePacket |
 | 2 | `num_credits` | `app/packets/pkguildplayeronline.h:332` | builder: parameter of GuildDeductFeePacket |
 | 2 | `description` | `app/packets/pkguildplayeronline.h:332` | builder: parameter of GuildDeductFeePacket |
+| 2 | `buffer` | `app/packets/pkguildplayeronline.h:338` | builder: parameter of Get_Debug_String |
+| 2 | `len` | `app/packets/pkguildplayeronline.h:338` | builder: parameter of Get_Debug_String |
 | 2 | `PlayerID` | `app/packets/pkguildplayeronline.h:340` | gen: the client's Print text 'PlayerID=' |
 | 2 | `NumCredits` | `app/packets/pkguildplayeronline.h:341` | gen: the client's Print text 'NumCredits=' |
+| 2 | `buffer` | `app/packets/pkguildranknamesrequestclient.cpp:35` | builder: parameter of GuildSimpleSectorClientPacket::Get_Debug_String |
+| 2 | `len` | `app/packets/pkguildranknamesrequestclient.cpp:35` | builder: parameter of GuildSimpleSectorClientPacket::Get_Debug_String |
+| 2 | `buffer` | `app/packets/pkguildranknamesrequestclient.cpp:69` | builder: parameter of GuildSimpleClientSectorPacket::Get_Debug_String |
+| 2 | `len` | `app/packets/pkguildranknamesrequestclient.cpp:69` | builder: parameter of GuildSimpleClientSectorPacket::Get_Debug_String |
+| 2 | `buffer` | `app/packets/pkguildranknamesrequestclient.cpp:104` | builder: parameter of GuildLeaderAcceptClientPacket::Get_Debug_String |
+| 2 | `len` | `app/packets/pkguildranknamesrequestclient.cpp:104` | builder: parameter of GuildLeaderAcceptClientPacket::Get_Debug_String |
+| 2 | `buffer` | `app/packets/pkguildranknamesrequestclient.cpp:136` | builder: parameter of GuildRecruitConfirmSectorPacket::Get_Debug_String |
+| 2 | `len` | `app/packets/pkguildranknamesrequestclient.cpp:136` | builder: parameter of GuildRecruitConfirmSectorPacket::Get_Debug_String |
+| 2 | `buffer` | `app/packets/pkguildranknamesrequestclient.cpp:168` | builder: parameter of GuildRecruitAcceptClientPacket::Get_Debug_String |
+| 2 | `len` | `app/packets/pkguildranknamesrequestclient.cpp:168` | builder: parameter of GuildRecruitAcceptClientPacket::Get_Debug_String |
+| 2 | `buffer` | `app/packets/pkguildranknamesrequestclient.cpp:202` | builder: parameter of GuildMessageSectorPacket::Get_Debug_String |
+| 2 | `len` | `app/packets/pkguildranknamesrequestclient.cpp:202` | builder: parameter of GuildMessageSectorPacket::Get_Debug_String |
+| 2 | `buffer` | `app/packets/pkguildranknamesrequestclient.cpp:237` | builder: parameter of GuildPlayerPermissionsPacket::Get_Debug_String |
+| 2 | `len` | `app/packets/pkguildranknamesrequestclient.cpp:237` | builder: parameter of GuildPlayerPermissionsPacket::Get_Debug_String |
+| 2 | `buffer` | `app/packets/pkguildranknamesrequestclient.cpp:263` | builder: parameter of GuildRankNamesRequestClientPacket::Get_Debug_String |
+| 2 | `len` | `app/packets/pkguildranknamesrequestclient.cpp:263` | builder: parameter of GuildRankNamesRequestClientPacket::Get_Debug_String |
+| 2 | `buffer` | `app/packets/pkguildranknamesrequestclient.cpp:306` | builder: parameter of GuildRankNamesSectorPacket::Get_Debug_String |
+| 2 | `len` | `app/packets/pkguildranknamesrequestclient.cpp:306` | builder: parameter of GuildRankNamesSectorPacket::Get_Debug_String |
+| 2 | `buffer` | `app/packets/pkguildranknamesrequestclient.cpp:346` | builder: parameter of GuildGMRenameConfirmSectorPacket::Get_Debug_String |
+| 2 | `len` | `app/packets/pkguildranknamesrequestclient.cpp:346` | builder: parameter of GuildGMRenameConfirmSectorPacket::Get_Debug_String |
 | 2 | `GuildSimpleSectorClientPacket` | `app/packets/pkguildranknamesrequestclient.h:33` | the stores (no caller left) |
+| 2 | `buffer` | `app/packets/pkguildranknamesrequestclient.h:39` | builder: parameter of Get_Debug_String |
+| 2 | `len` | `app/packets/pkguildranknamesrequestclient.h:39` | builder: parameter of Get_Debug_String |
 | 2 | `Type` | `app/packets/pkguildranknamesrequestclient.h:41` | gen: the client's Print text 'Type=' |
 | 2 | `OptionalParam` | `app/packets/pkguildranknamesrequestclient.h:42` | gen: the client's Print text 'OptionalParam=' |
+| 2 | `buffer` | `app/packets/pkguildranknamesrequestclient.h:55` | builder: parameter of Get_Debug_String |
+| 2 | `len` | `app/packets/pkguildranknamesrequestclient.h:55` | builder: parameter of Get_Debug_String |
 | 2 | `Type` | `app/packets/pkguildranknamesrequestclient.h:57` | gen: the client's Print text 'Type=' |
 | 2 | `PlayerID` | `app/packets/pkguildranknamesrequestclient.h:58` | gen: the client's Print text 'PlayerID=' |
 | 2 | `OptionalParam` | `app/packets/pkguildranknamesrequestclient.h:59` | gen: the client's Print text 'OptionalParam=' |
+| 2 | `buffer` | `app/packets/pkguildranknamesrequestclient.h:72` | builder: parameter of Get_Debug_String |
+| 2 | `len` | `app/packets/pkguildranknamesrequestclient.h:72` | builder: parameter of Get_Debug_String |
 | 2 | `PlayerID` | `app/packets/pkguildranknamesrequestclient.h:74` | gen: the client's Print text 'PlayerID=' |
 | 2 | `GuildName` | `app/packets/pkguildranknamesrequestclient.h:75` | gen: the client's Print text 'GuildName=' |
 | 2 | `Accept` | `app/packets/pkguildranknamesrequestclient.h:76` | gen: the client's Print text 'Accept=' |
+| 2 | `buffer` | `app/packets/pkguildranknamesrequestclient.h:89` | builder: parameter of Get_Debug_String |
+| 2 | `len` | `app/packets/pkguildranknamesrequestclient.h:89` | builder: parameter of Get_Debug_String |
 | 2 | `GuildName` | `app/packets/pkguildranknamesrequestclient.h:92` | gen: the client's Print text 'GuildName=' |
+| 2 | `buffer` | `app/packets/pkguildranknamesrequestclient.h:105` | builder: parameter of Get_Debug_String |
+| 2 | `len` | `app/packets/pkguildranknamesrequestclient.h:105` | builder: parameter of Get_Debug_String |
 | 2 | `PlayerID` | `app/packets/pkguildranknamesrequestclient.h:107` | gen: the client's Print text 'PlayerID=' |
 | 2 | `Accept` | `app/packets/pkguildranknamesrequestclient.h:108` | gen: the client's Print text 'Accept=' |
+| 2 | `buffer` | `app/packets/pkguildranknamesrequestclient.h:121` | builder: parameter of Get_Debug_String |
+| 2 | `len` | `app/packets/pkguildranknamesrequestclient.h:121` | builder: parameter of Get_Debug_String |
 | 2 | `OtherName` | `app/packets/pkguildranknamesrequestclient.h:124` | gen: the client's Print text 'OtherName=' |
 | 2 | `GuildName` | `app/packets/pkguildranknamesrequestclient.h:125` | gen: the client's Print text 'GuildName=' |
+| 2 | `buffer` | `app/packets/pkguildranknamesrequestclient.h:137` | builder: parameter of Get_Debug_String |
+| 2 | `len` | `app/packets/pkguildranknamesrequestclient.h:137` | builder: parameter of Get_Debug_String |
+| 2 | `buffer` | `app/packets/pkguildranknamesrequestclient.h:154` | builder: parameter of Get_Debug_String |
+| 2 | `len` | `app/packets/pkguildranknamesrequestclient.h:154` | builder: parameter of Get_Debug_String |
 | 2 | `PlayerID` | `app/packets/pkguildranknamesrequestclient.h:156` | gen: the client's Print text 'PlayerID=' |
 | 2 | `GuildRankNameStruct` | `app/packets/pkguildranknamesrequestclient.h:160` | what it holds (GuildRankNamesSector's entries) |
 | 2 | `Rank` | `app/packets/pkguildranknamesrequestclient.h:164` | what it holds |
 | 2 | `Name` | `app/packets/pkguildranknamesrequestclient.h:165` | what it holds |
+| 2 | `buffer` | `app/packets/pkguildranknamesrequestclient.h:177` | builder: parameter of Get_Debug_String |
+| 2 | `len` | `app/packets/pkguildranknamesrequestclient.h:177` | builder: parameter of Get_Debug_String |
 | 2 | `Add` | `app/packets/pkguildranknamesrequestclient.h:179` | what it does |
+| 2 | `buffer` | `app/packets/pkguildranknamesrequestclient.h:194` | builder: parameter of Get_Debug_String |
+| 2 | `len` | `app/packets/pkguildranknamesrequestclient.h:194` | builder: parameter of Get_Debug_String |
+| 2 | `buffer` | `app/packets/pkhullupgrade.cpp:29` | builder: parameter of HullUpgradePacketClass::Get_Debug_String |
+| 2 | `len` | `app/packets/pkhullupgrade.cpp:29` | builder: parameter of HullUpgradePacketClass::Get_Debug_String |
+| 2 | `buffer` | `app/packets/pkhullupgrade.h:30` | builder: parameter of Get_Debug_String |
+| 2 | `len` | `app/packets/pkhullupgrade.h:30` | builder: parameter of Get_Debug_String |
+| 2 | `buffer` | `app/packets/pkincapacitancerequest.cpp:29` | builder: parameter of IncapacitanceDetailsRequestPacket::Get_Debug_String |
+| 2 | `len` | `app/packets/pkincapacitancerequest.cpp:29` | builder: parameter of IncapacitanceDetailsRequestPacket::Get_Debug_String |
+| 2 | `buffer` | `app/packets/pkincapacitancerequest.cpp:57` | builder: parameter of IncapacitanceDistressBeaconPacket::Get_Debug_String |
+| 2 | `len` | `app/packets/pkincapacitancerequest.cpp:57` | builder: parameter of IncapacitanceDistressBeaconPacket::Get_Debug_String |
+| 2 | `buffer` | `app/packets/pkincapacitancerequest.cpp:86` | builder: parameter of Packet_008FClass::Get_Debug_String |
+| 2 | `len` | `app/packets/pkincapacitancerequest.cpp:86` | builder: parameter of Packet_008FClass::Get_Debug_String |
 | 2 | `x872E30` | `app/packets/pkincapacitancerequest.cpp:119` | what it does |
+| 2 | `buffer` | `app/packets/pkincapacitancerequest.cpp:148` | builder: parameter of IncapacitanceDetailsPacket::Get_Debug_String |
+| 2 | `len` | `app/packets/pkincapacitancerequest.cpp:148` | builder: parameter of IncapacitanceDetailsPacket::Get_Debug_String |
+| 2 | `buffer` | `app/packets/pkincapacitancerequest.cpp:177` | builder: parameter of IncapacitanceRescueConfirmationPacket::Get_Debug_String |
+| 2 | `len` | `app/packets/pkincapacitancerequest.cpp:177` | builder: parameter of IncapacitanceRescueConfirmationPacket::Get_Debug_String |
+| 2 | `buffer` | `app/packets/pkincapacitancerequest.h:31` | builder: parameter of Get_Debug_String |
+| 2 | `len` | `app/packets/pkincapacitancerequest.h:31` | builder: parameter of Get_Debug_String |
 | 2 | `GameID` | `app/packets/pkincapacitancerequest.h:33` | gen: the client's Print text 'GameID=' |
+| 2 | `buffer` | `app/packets/pkincapacitancerequest.h:45` | builder: parameter of Get_Debug_String |
+| 2 | `len` | `app/packets/pkincapacitancerequest.h:45` | builder: parameter of Get_Debug_String |
 | 2 | `GameID` | `app/packets/pkincapacitancerequest.h:47` | gen: the client's Print text 'GameID=' |
 | 2 | `On` | `app/packets/pkincapacitancerequest.h:48` | gen: the client's Print text 'On=' |
 | 2 | `Encode` | `app/packets/pkincapacitancerequest.h:57` | d24: override of the NAME 5 virtual Encode |
+| 2 | `buffer` | `app/packets/pkincapacitancerequest.h:60` | builder: parameter of Get_Debug_String |
+| 2 | `len` | `app/packets/pkincapacitancerequest.h:60` | builder: parameter of Get_Debug_String |
 | 2 | `GameID` | `app/packets/pkincapacitancerequest.h:62` | gen: the client's Print text 'GameID=' |
+| 2 | `buffer` | `app/packets/pkincapacitancerequest.h:75` | builder: parameter of Get_Debug_String |
+| 2 | `len` | `app/packets/pkincapacitancerequest.h:75` | builder: parameter of Get_Debug_String |
 | 2 | `Desc` | `app/packets/pkincapacitancerequest.h:78` | what it holds |
+| 2 | `buffer` | `app/packets/pkincapacitancerequest.h:97` | builder: parameter of Get_Debug_String |
+| 2 | `len` | `app/packets/pkincapacitancerequest.h:97` | builder: parameter of Get_Debug_String |
+| 2 | `buffer` | `app/packets/pkinitrenderstate.cpp:31` | builder: parameter of InitRenderStatePacketClass::Get_Debug_String |
+| 2 | `buffer` | `app/packets/pkinitrenderstate.cpp:60` | builder: parameter of ActivateRenderStatePacketClass::Get_Debug_String |
+| 2 | `buffer` | `app/packets/pkinitrenderstate.cpp:89` | builder: parameter of ActivateNextRenderStateOncePacketClass::Get_Debug_String |
+| 2 | `buffer` | `app/packets/pkinitrenderstate.cpp:118` | builder: parameter of DeactivateRenderStatePacketClass::Get_Debug_String |
+| 2 | `buffer` | `app/packets/pkinitrenderstate.h:30` | builder: parameter of Get_Debug_String |
+| 2 | `len` | `app/packets/pkinitrenderstate.h:30` | builder: parameter of Get_Debug_String |
 | 2 | `GameID` | `app/packets/pkinitrenderstate.h:33` | gen: the client's Print text 'GameID=' |
 | 2 | `RenderStateID` | `app/packets/pkinitrenderstate.h:34` | gen: the client's Print text 'RenderStateID=' |
+| 2 | `buffer` | `app/packets/pkinitrenderstate.h:48` | builder: parameter of Get_Debug_String |
+| 2 | `len` | `app/packets/pkinitrenderstate.h:48` | builder: parameter of Get_Debug_String |
 | 2 | `GameID` | `app/packets/pkinitrenderstate.h:51` | gen: the client's Print text 'GameID=' |
 | 2 | `RenderStateID` | `app/packets/pkinitrenderstate.h:52` | gen: the client's Print text 'RenderStateID=' |
+| 2 | `buffer` | `app/packets/pkinitrenderstate.h:65` | builder: parameter of Get_Debug_String |
+| 2 | `len` | `app/packets/pkinitrenderstate.h:65` | builder: parameter of Get_Debug_String |
 | 2 | `GameID` | `app/packets/pkinitrenderstate.h:68` | gen: the client's Print text 'GameID=' |
 | 2 | `RenderStateID` | `app/packets/pkinitrenderstate.h:69` | gen: the client's Print text 'RenderStateID=' |
+| 2 | `buffer` | `app/packets/pkinitrenderstate.h:82` | builder: parameter of Get_Debug_String |
+| 2 | `len` | `app/packets/pkinitrenderstate.h:82` | builder: parameter of Get_Debug_String |
 | 2 | `GameID` | `app/packets/pkinitrenderstate.h:85` | gen: the client's Print text 'GameID=' |
 | 2 | `RenderStateID` | `app/packets/pkinitrenderstate.h:86` | gen: the client's Print text 'RenderStateID=' |
+| 2 | `buffer` | `app/packets/pkinventorymove.cpp:47` | builder: parameter of InvPacketClass::Get_Debug_String |
+| 2 | `buffer` | `app/packets/pkinventorymove.cpp:93` | builder: parameter of InvSortPacketClass::Get_Debug_String |
+| 2 | `buffer` | `app/packets/pkinventorymove.h:35` | builder: parameter of Get_Debug_String |
+| 2 | `len` | `app/packets/pkinventorymove.h:35` | builder: parameter of Get_Debug_String |
 | 2 | `ID` | `app/packets/pkinventorymove.h:37` | gen: the client's Print text 'ID=' |
 | 2 | `FromInv` | `app/packets/pkinventorymove.h:38` | gen: the client's Print text 'FromInv=' |
 | 2 | `ToInv` | `app/packets/pkinventorymove.h:40` | gen: the client's Print text 'ToInv=' |
 | 2 | `Num` | `app/packets/pkinventorymove.h:42` | gen: the client's Print text 'Num=' |
+| 2 | `buffer` | `app/packets/pkinventorymove.h:54` | builder: parameter of Get_Debug_String |
+| 2 | `len` | `app/packets/pkinventorymove.h:54` | builder: parameter of Get_Debug_String |
 | 2 | `ID` | `app/packets/pkinventorymove.h:56` | gen: the client's Print text 'ID=' |
 | 2 | `TargetInv` | `app/packets/pkinventorymove.h:57` | gen: the client's Print text 'TargetInv=' |
+| 2 | `buffer` | `app/packets/pkitemba.cpp:103` | builder: parameter of ItemBasePacketClass::Get_Debug_String |
+| 2 | `len` | `app/packets/pkitemba.cpp:103` | builder: parameter of ItemBasePacketClass::Get_Debug_String |
+| 2 | `buffer` | `app/packets/pkitemba.h:36` | builder: parameter of Get_Debug_String |
+| 2 | `len` | `app/packets/pkitemba.h:36` | builder: parameter of Get_Debug_String |
 | 2 | `Name` | `app/packets/pkitemba.h:44` | gen: the client's Print text 'Name=' |
 | 2 | `Cost` | `app/packets/pkitemba.h:47` | gen: the client's Print text 'Cost=' |
 | 2 | `Info` | `app/packets/pkitemba.h:54` | builder: the client's FAIL_IF '!Info' |
+| 2 | `buffer` | `app/packets/pkitemstate.cpp:35` | builder: parameter of ItemStatePacketClass::Get_Debug_String |
+| 2 | `buffer` | `app/packets/pkitemstate.h:30` | builder: parameter of Get_Debug_String |
+| 2 | `len` | `app/packets/pkitemstate.h:30` | builder: parameter of Get_Debug_String |
 | 2 | `ID` | `app/packets/pkitemstate.h:32` | gen: the client's Print text 'ID=' |
 | 2 | `BoolVal` | `app/packets/pkitemstate.h:34` | gen: the client's Print text 'BoolVal=' |
 | 2 | `Slot` | `app/packets/pkitemstate.h:36` | gen: the client's Print text 'Slot=' |
+| 2 | `buffer` | `app/packets/pkjoblist.cpp:97` | builder: parameter of JobListPacketClass::Get_Debug_String |
+| 2 | `len` | `app/packets/pkjoblist.cpp:97` | builder: parameter of JobListPacketClass::Get_Debug_String |
+| 2 | `buffer` | `app/packets/pkjoblist.cpp:183` | builder: parameter of JobDescriptionPacketClass::Get_Debug_String |
+| 2 | `len` | `app/packets/pkjoblist.cpp:183` | builder: parameter of JobDescriptionPacketClass::Get_Debug_String |
+| 2 | `buffer` | `app/packets/pkjoblist.cpp:209` | builder: parameter of JobDeletePacketClass::Get_Debug_String |
+| 2 | `len` | `app/packets/pkjoblist.cpp:209` | builder: parameter of JobDeletePacketClass::Get_Debug_String |
+| 2 | `buffer` | `app/packets/pkjoblist.cpp:239` | builder: parameter of JobAcceptReplyPacketClass::Get_Debug_String |
+| 2 | `len` | `app/packets/pkjoblist.cpp:239` | builder: parameter of JobAcceptReplyPacketClass::Get_Debug_String |
+| 2 | `buffer` | `app/packets/pkjoblist.h:44` | builder: parameter of Get_Debug_String |
+| 2 | `len` | `app/packets/pkjoblist.h:44` | builder: parameter of Get_Debug_String |
 | 2 | `Add` | `app/packets/pkjoblist.h:46` | builder: what it does |
 | 2 | `JobList` | `app/packets/pkjoblist.h:49` | what it holds |
+| 2 | `buffer` | `app/packets/pkjoblist.h:62` | builder: parameter of Get_Debug_String |
+| 2 | `len` | `app/packets/pkjoblist.h:62` | builder: parameter of Get_Debug_String |
 | 2 | `JobID` | `app/packets/pkjoblist.h:64` | gen: the client's Print text 'JobID:' |
 | 2 | `StillAvail` | `app/packets/pkjoblist.h:65` | gen: the client's Print text 'StillAvail:' |
+| 2 | `buffer` | `app/packets/pkjoblist.h:79` | builder: parameter of Get_Debug_String |
+| 2 | `len` | `app/packets/pkjoblist.h:79` | builder: parameter of Get_Debug_String |
 | 2 | `JobID` | `app/packets/pkjoblist.h:81` | gen: the client's Print text 'JobID=' |
+| 2 | `buffer` | `app/packets/pkjoblist.h:93` | builder: parameter of Get_Debug_String |
+| 2 | `len` | `app/packets/pkjoblist.h:93` | builder: parameter of Get_Debug_String |
 | 2 | `JobID` | `app/packets/pkjoblist.h:95` | gen: the client's Print text 'JobID=' |
+| 2 | `buffer` | `app/packets/pklogin.cpp:56` | builder: parameter of LoginPacketClass::Get_Debug_String |
+| 2 | `buffer` | `app/packets/pklogin.h:31` | builder: parameter of Get_Debug_String |
+| 2 | `len` | `app/packets/pklogin.h:31` | builder: parameter of Get_Debug_String |
 | 2 | `TimeSent` | `app/packets/pklogin.h:35` | gen: the client's Print text 'TimeSent=' |
 | 2 | `TimeReceived` | `app/packets/pklogin.h:36` | gen: the client's Print text 'TimeReceived=' |
+| 2 | `buffer` | `app/packets/pklogoff.cpp:30` | builder: parameter of LogoffPacketClass::Get_Debug_String |
+| 2 | `buffer` | `app/packets/pklogoff.cpp:60` | builder: parameter of LogoffRequestPacketClass::Get_Debug_String |
+| 2 | `len` | `app/packets/pklogoff.cpp:60` | builder: parameter of LogoffRequestPacketClass::Get_Debug_String |
+| 2 | `buffer` | `app/packets/pklogoff.cpp:88` | builder: parameter of LogoffConfirmationPacketClass::Get_Debug_String |
+| 2 | `len` | `app/packets/pklogoff.cpp:88` | builder: parameter of LogoffConfirmationPacketClass::Get_Debug_String |
+| 2 | `buffer` | `app/packets/pklogoff.cpp:116` | builder: parameter of Packet_00BBClass::Get_Debug_String |
+| 2 | `len` | `app/packets/pklogoff.cpp:116` | builder: parameter of Packet_00BBClass::Get_Debug_String |
 | 2 | `pklogoff.h` | `app/packets/pklogoff.h:15` | the file's name assumed from its classes and its place in the link order |
+| 2 | `buffer` | `app/packets/pklogoff.h:30` | builder: parameter of Get_Debug_String |
+| 2 | `len` | `app/packets/pklogoff.h:30` | builder: parameter of Get_Debug_String |
 | 2 | `PlayerID` | `app/packets/pklogoff.h:33` | gen: the client's Print text 'PlayerID=%d' |
+| 2 | `buffer` | `app/packets/pklogoff.h:45` | builder: parameter of Get_Debug_String |
+| 2 | `len` | `app/packets/pklogoff.h:45` | builder: parameter of Get_Debug_String |
 | 2 | `PlayerID` | `app/packets/pklogoff.h:47` | gen: the client's Print text 'PlayerID=%d' |
+| 2 | `buffer` | `app/packets/pklogoff.h:60` | builder: parameter of Get_Debug_String |
+| 2 | `len` | `app/packets/pklogoff.h:60` | builder: parameter of Get_Debug_String |
 | 2 | `Encode` | `app/packets/pklogoff.h:70` | d24: override of the NAME 5 virtual Encode |
+| 2 | `buffer` | `app/packets/pklogoff.h:73` | builder: parameter of Get_Debug_String |
+| 2 | `len` | `app/packets/pklogoff.h:73` | builder: parameter of Get_Debug_String |
+| 2 | `buffer` | `app/packets/pkloothulkpermission.cpp:28` | builder: parameter of LootHulkPermissionPacketClass::Get_Debug_String |
+| 2 | `len` | `app/packets/pkloothulkpermission.cpp:28` | builder: parameter of LootHulkPermissionPacketClass::Get_Debug_String |
+| 2 | `buffer` | `app/packets/pkloothulkpermission.h:30` | builder: parameter of Get_Debug_String |
+| 2 | `len` | `app/packets/pkloothulkpermission.h:30` | builder: parameter of Get_Debug_String |
+| 2 | `buffer` | `app/packets/pkloungenpc.cpp:125` | builder: parameter of LoungeNPCPacketClass::Get_Debug_String |
 | 2 | `LoungeNPCRoomStruct` | `app/packets/pkloungenpc.h:25` | what 0x6987A0 (sbase_info.cpp) makes of an entry |
 | 2 | `RoomType` | `app/packets/pkloungenpc.h:27` | what 0x6987A0 reads it as |
 | 2 | `LoungeNPCFacilityStruct` | `app/packets/pkloungenpc.h:35` | what 0x6987A0 (sbase_info.cpp) makes of an entry |
@@ -23718,63 +24260,164 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `Text` | `app/packets/pkloungenpc.h:51` | what it holds |
 | 2 | `Length` | `app/packets/pkloungenpc.h:52` | what it holds |
 | 2 | `Desc` | `app/packets/pkloungenpc.h:53` | what it holds |
+| 2 | `buffer` | `app/packets/pkloungenpc.h:66` | builder: parameter of Get_Debug_String |
+| 2 | `len` | `app/packets/pkloungenpc.h:66` | builder: parameter of Get_Debug_String |
 | 2 | `Add_Facility` | `app/packets/pkloungenpc.h:70` | what it does |
 | 2 | `NPCs` | `app/packets/pkloungenpc.h:76` | what 0x6987A0 makes of them |
+| 2 | `buffer` | `app/packets/pkmanufactureitemcatagorypacket.cpp:28` | builder: parameter of ManufactureItemCatagoryPacketClass::Get_Debug_String |
+| 2 | `buffer` | `app/packets/pkmanufactureitemcatagorypacket.cpp:58` | builder: parameter of ManufactureSetItemCategoryPacketClass::Get_Debug_String |
+| 2 | `buffer` | `app/packets/pkmanufactureitemcatagorypacket.cpp:86` | builder: parameter of ManufactureSetItemIDPacketClass::Get_Debug_String |
+| 2 | `buffer` | `app/packets/pkmanufactureitemcatagorypacket.cpp:114` | builder: parameter of RefinerySetItemIDPacketClass::Get_Debug_String |
+| 2 | `buffer` | `app/packets/pkmanufactureitemcatagorypacket.cpp:144` | builder: parameter of Packet_007DClass::Get_Debug_String |
+| 2 | `buffer` | `app/packets/pkmanufactureitemcatagorypacket.cpp:172` | builder: parameter of ManufactureActionPacketClass::Get_Debug_String |
+| 2 | `buffer` | `app/packets/pkmanufactureitemcatagorypacket.cpp:199` | builder: parameter of ManufactureSetPacketClass::Get_Debug_String |
+| 2 | `buffer` | `app/packets/pkmanufactureitemcatagorypacket.cpp:235` | builder: parameter of ManufactureSetTechLevelFilterPacketClass::Get_Debug_String |
 | 2 | `ManufactureItemCatagoryPacketClass` | `app/packets/pkmanufactureitemcatagorypacket.h:24` | Net-7's opcode name MANUFACTURE_ITEM_CATAGORY (the Net-7 opcode table; no structure check) |
 | 2 | `Encode` | `app/packets/pkmanufactureitemcatagorypacket.h:29` | d24: override of the NAME 5 virtual Encode |
+| 2 | `buffer` | `app/packets/pkmanufactureitemcatagorypacket.h:32` | builder: parameter of Get_Debug_String |
+| 2 | `len` | `app/packets/pkmanufactureitemcatagorypacket.h:32` | builder: parameter of Get_Debug_String |
 | 2 | `player` | `app/packets/pkmanufactureitemcatagorypacket.h:34` | gen: the client's Print text 'player=' |
 | 2 | `Mode` | `app/packets/pkmanufactureitemcatagorypacket.h:35` | gen: the client's Print text 'Mode = ' |
+| 2 | `buffer` | `app/packets/pkmanufactureitemcatagorypacket.h:47` | builder: parameter of Get_Debug_String |
+| 2 | `len` | `app/packets/pkmanufactureitemcatagorypacket.h:47` | builder: parameter of Get_Debug_String |
 | 2 | `player` | `app/packets/pkmanufactureitemcatagorypacket.h:49` | gen: the client's Print text 'player=' |
+| 2 | `buffer` | `app/packets/pkmanufactureitemcatagorypacket.h:62` | builder: parameter of Get_Debug_String |
+| 2 | `len` | `app/packets/pkmanufactureitemcatagorypacket.h:62` | builder: parameter of Get_Debug_String |
 | 2 | `player` | `app/packets/pkmanufactureitemcatagorypacket.h:64` | gen: the client's Print text 'player=' |
 | 2 | `ItemID` | `app/packets/pkmanufactureitemcatagorypacket.h:65` | gen: the client's Print text 'ItemID=' |
+| 2 | `buffer` | `app/packets/pkmanufactureitemcatagorypacket.h:77` | builder: parameter of Get_Debug_String |
+| 2 | `len` | `app/packets/pkmanufactureitemcatagorypacket.h:77` | builder: parameter of Get_Debug_String |
 | 2 | `player` | `app/packets/pkmanufactureitemcatagorypacket.h:79` | gen: the client's Print text 'player=' |
 | 2 | `ItemID` | `app/packets/pkmanufactureitemcatagorypacket.h:80` | gen: the client's Print text 'ItemID=' |
 | 2 | `Encode` | `app/packets/pkmanufactureitemcatagorypacket.h:89` | d24: override of the NAME 5 virtual Encode |
+| 2 | `buffer` | `app/packets/pkmanufactureitemcatagorypacket.h:92` | builder: parameter of Get_Debug_String |
+| 2 | `len` | `app/packets/pkmanufactureitemcatagorypacket.h:92` | builder: parameter of Get_Debug_String |
 | 2 | `player` | `app/packets/pkmanufactureitemcatagorypacket.h:94` | gen: the client's Print text 'player=' |
 | 2 | `VaultSlotID` | `app/packets/pkmanufactureitemcatagorypacket.h:96` | gen: the client's Print text 'VaultSlotID=' |
 | 2 | `ManufactureActionPacketClass` | `app/packets/pkmanufactureitemcatagorypacket.h:100` | Net-7's opcode name MANUFACTURE_ACTION (the Net-7 opcode table; no structure check) |
+| 2 | `buffer` | `app/packets/pkmanufactureitemcatagorypacket.h:108` | builder: parameter of Get_Debug_String |
+| 2 | `len` | `app/packets/pkmanufactureitemcatagorypacket.h:108` | builder: parameter of Get_Debug_String |
 | 2 | `player` | `app/packets/pkmanufactureitemcatagorypacket.h:110` | gen: the client's Print text 'player=' |
+| 2 | `buffer` | `app/packets/pkmanufactureitemcatagorypacket.h:123` | builder: parameter of Get_Debug_String |
+| 2 | `len` | `app/packets/pkmanufactureitemcatagorypacket.h:123` | builder: parameter of Get_Debug_String |
+| 2 | `buffer` | `app/packets/pkmanufactureitemcatagorypacket.h:137` | builder: parameter of Get_Debug_String |
+| 2 | `len` | `app/packets/pkmanufactureitemcatagorypacket.h:137` | builder: parameter of Get_Debug_String |
 | 2 | `Mode` | `app/packets/pkmanufactureitemcatagorypacket.h:140` | gen: the client's Print text 'Mode = ' |
+| 2 | `buffer` | `app/packets/pkmasterjoin.cpp:34` | builder: parameter of MasterJoinPacketClass::Get_Debug_String |
+| 2 | `buffer` | `app/packets/pkmasterjoin.h:31` | builder: parameter of Get_Debug_String |
+| 2 | `len` | `app/packets/pkmasterjoin.h:31` | builder: parameter of Get_Debug_String |
+| 2 | `buffer` | `app/packets/pkmessagechatstream.cpp:46` | builder: parameter of MessageChatstreamPacketClass::Get_Debug_String |
+| 2 | `buffer` | `app/packets/pkmessagechatstream.h:31` | builder: parameter of Get_Debug_String |
+| 2 | `len` | `app/packets/pkmessagechatstream.h:31` | builder: parameter of Get_Debug_String |
 | 2 | `Owned` | `app/packets/pkmessagechatstream.h:39` | what it means, as MessageStringPacketClass's |
+| 2 | `buffer` | `app/packets/pkmessageline.cpp:56` | builder: parameter of MessageLinePacketClass::Get_Debug_String |
+| 2 | `buffer` | `app/packets/pkmessageline.cpp:85` | builder: parameter of ClearMessageLinePacketClass::Get_Debug_String |
+| 2 | `buffer` | `app/packets/pkmessageline.cpp:119` | builder: parameter of SuperLinePacketClass::Get_Debug_String |
 | 2 | `MessageLinePacketClass` | `app/packets/pkmessageline.h:24` | d24: by convention from its derived classes PriorityMessageLinePacketClass, QueueMessageLinePacketClass, PushMessageLinePacketClass |
+| 2 | `buffer` | `app/packets/pkmessageline.h:32` | builder: parameter of x89DAF0 |
+| 2 | `len` | `app/packets/pkmessageline.h:32` | builder: parameter of x89DAF0 |
 | 2 | `Get_Type` | `app/packets/pkmessageline.h:35` | what the derived classes' return (their opcode) |
 | 2 | `Get_Name` | `app/packets/pkmessageline.h:36` | what the derived classes' return (a name) |
 | 2 | `Get_String` | `app/packets/pkmessageline.h:37` | what it returns |
 | 2 | `Get_Time_MS` | `app/packets/pkmessageline.h:38` | what it returns |
 | 2 | `String` | `app/packets/pkmessageline.h:42` | gen: the client's Print text 'String=' |
 | 2 | `TimeMS` | `app/packets/pkmessageline.h:44` | gen: the client's Print text 'TimeMS=' |
+| 2 | `buffer` | `app/packets/pkmessageline.h:90` | builder: parameter of Get_Debug_String |
+| 2 | `len` | `app/packets/pkmessageline.h:90` | builder: parameter of Get_Debug_String |
+| 2 | `buffer` | `app/packets/pkmessageline.h:105` | builder: parameter of Get_Debug_String |
+| 2 | `len` | `app/packets/pkmessageline.h:105` | builder: parameter of Get_Debug_String |
 | 2 | `Get_Type` | `app/packets/pkmessageline.h:108` | what it returns (the opcode Build sends), as MessageLinePacketClass's |
 | 2 | `Get_String` | `app/packets/pkmessageline.h:109` | what it returns |
 | 2 | `String` | `app/packets/pkmessageline.h:111` | gen: the client's Print text 'String=' |
+| 2 | `buffer` | `app/packets/pkmessagestring.cpp:53` | builder: parameter of MessageStringPacketClass::Get_Debug_String |
+| 2 | `buffer` | `app/packets/pkmessagestring.h:31` | builder: parameter of Get_Debug_String |
+| 2 | `len` | `app/packets/pkmessagestring.h:31` | builder: parameter of Get_Debug_String |
 | 2 | `String` | `app/packets/pkmessagestring.h:35` | gen: the client's Print text 'String=' |
 | 2 | `Size` | `app/packets/pkmessagestring.h:36` | gen: the client's Print text 'Size=' |
 | 2 | `Owned` | `app/packets/pkmessagestring.h:38` | what it means |
+| 2 | `buffer` | `app/packets/pkmessagetime.cpp:30` | builder: parameter of MessageTimePacketClass::Get_Debug_String |
+| 2 | `buffer` | `app/packets/pkmessagetime.h:30` | builder: parameter of Get_Debug_String |
+| 2 | `len` | `app/packets/pkmessagetime.h:30` | builder: parameter of Get_Debug_String |
 | 2 | `Time` | `app/packets/pkmessagetime.h:34` | gen: the client's Print text 'Time=' |
+| 2 | `buffer` | `app/packets/pkmissionforfeit.cpp:29` | builder: parameter of MissionForfeitPacketClass::Get_Debug_String |
+| 2 | `buffer` | `app/packets/pkmissionforfeit.cpp:57` | builder: parameter of MissionDismissPacketClass::Get_Debug_String |
+| 2 | `buffer` | `app/packets/pkmissionforfeit.h:30` | builder: parameter of Get_Debug_String |
+| 2 | `len` | `app/packets/pkmissionforfeit.h:30` | builder: parameter of Get_Debug_String |
 | 2 | `playerid` | `app/packets/pkmissionforfeit.h:32` | gen: the client's Print text 'playerid=' |
 | 2 | `ID` | `app/packets/pkmissionforfeit.h:33` | gen: the client's Print text 'ID=' |
+| 2 | `buffer` | `app/packets/pkmissionforfeit.h:45` | builder: parameter of Get_Debug_String |
+| 2 | `len` | `app/packets/pkmissionforfeit.h:45` | builder: parameter of Get_Debug_String |
 | 2 | `playerid` | `app/packets/pkmissionforfeit.h:47` | gen: the client's Print text 'playerid=' |
 | 2 | `ID` | `app/packets/pkmissionforfeit.h:48` | gen: the client's Print text 'ID=' |
+| 2 | `buffer` | `app/packets/pkmodechange.cpp:32` | builder: parameter of ModeChangePacketClass::Get_Debug_String |
+| 2 | `buffer` | `app/packets/pkmodechange.h:29` | builder: parameter of Get_Debug_String |
+| 2 | `len` | `app/packets/pkmodechange.h:29` | builder: parameter of Get_Debug_String |
 | 2 | `Mode` | `app/packets/pkmodechange.h:33` | gen: the client's Print text 'Mode=' |
 | 2 | `ModeRequestNames` | `app/packets/pkmoderequest.cpp:5` | what it holds |
+| 2 | `buffer` | `app/packets/pkmoderequest.cpp:32` | builder: parameter of ModeRequestPacketClass::Get_Debug_String |
+| 2 | `buffer` | `app/packets/pkmoderequest.h:29` | builder: parameter of Get_Debug_String |
+| 2 | `len` | `app/packets/pkmoderequest.h:29` | builder: parameter of Get_Debug_String |
 | 2 | `Mode` | `app/packets/pkmoderequest.h:33` | gen: the client's Print text 'Mode=' |
+| 2 | `buffer` | `app/packets/pkmove.cpp:47` | builder: parameter of MovementPacketClass::Get_Debug_String |
+| 2 | `buffer` | `app/packets/pkmove.h:29` | builder: parameter of Get_Debug_String |
+| 2 | `len` | `app/packets/pkmove.h:29` | builder: parameter of Get_Debug_String |
+| 2 | `buffer` | `app/packets/pknamedecal.cpp:47` | builder: parameter of DecalPacketClass::Get_Debug_String |
+| 2 | `buffer` | `app/packets/pknamedecal.cpp:80` | builder: parameter of NameDecalPacketClass::Get_Debug_String |
+| 2 | `buffer` | `app/packets/pknamedecal.h:43` | builder: parameter of Get_Debug_String |
+| 2 | `len` | `app/packets/pknamedecal.h:43` | builder: parameter of Get_Debug_String |
 | 2 | `GameID` | `app/packets/pknamedecal.h:46` | gen: the client's Print text 'GameID=' |
+| 2 | `buffer` | `app/packets/pknamedecal.h:60` | builder: parameter of Get_Debug_String |
+| 2 | `len` | `app/packets/pknamedecal.h:60` | builder: parameter of Get_Debug_String |
 | 2 | `GameID` | `app/packets/pknamedecal.h:63` | gen: the client's Print text 'GameID=' |
 | 2 | `Name` | `app/packets/pknamedecal.h:64` | gen: the client's Print text 'Name=' |
 | 2 | `ColorRGB` | `app/packets/pknamedecal.h:65` | the client's Print text 'RGB=' (RGB itself is windows.h's macro: udpreplay's one-TU build) |
+| 2 | `buffer` | `app/packets/pknavdelete.cpp:48` | builder: parameter of NavigationPacketClass::Get_Debug_String |
+| 2 | `buffer` | `app/packets/pknavdelete.cpp:75` | builder: parameter of NavDeletePacketClass::Get_Debug_String |
+| 2 | `buffer` | `app/packets/pknavdelete.h:30` | builder: parameter of Get_Debug_String |
+| 2 | `len` | `app/packets/pknavdelete.h:30` | builder: parameter of Get_Debug_String |
 | 2 | `GameID` | `app/packets/pknavdelete.h:33` | gen: the client's Print text 'GameID=' |
 | 2 | `PlayerHasVisited` | `app/packets/pknavdelete.h:35` | gen: the client's Print text 'PlayerHasVisited=' |
+| 2 | `buffer` | `app/packets/pknavdelete.h:50` | builder: parameter of Get_Debug_String |
+| 2 | `len` | `app/packets/pknavdelete.h:50` | builder: parameter of Get_Debug_String |
 | 2 | `GameID` | `app/packets/pknavdelete.h:53` | gen: the client's Print text 'GameID=' |
 | 2 | `raw` | `app/packets/pknote.cpp:13` | builder: parameter of NotePacketClass::NotePacketClass |
 | 2 | `NotePacketClass::Get_Data_Size` | `app/packets/pknote.cpp:31` | builder |
-| 2 | `NotePacketClass::Print` | `app/packets/pknote.cpp:36` | builder |
-| 2 | `buffer` | `app/packets/pknote.cpp:36` | builder: parameter of NotePacketClass::Print |
+| 2 | `buffer` | `app/packets/pknote.cpp:36` | builder: parameter of NotePacketClass::Get_Debug_String |
 | 2 | `raw` | `app/packets/pknote.h:25` | builder: parameter of NotePacketClass |
 | 2 | `Encode` | `app/packets/pknote.h:26` | d24: override of the NAME 5 virtual Encode |
+| 2 | `buffer` | `app/packets/pknote.h:29` | builder: parameter of Get_Debug_String |
+| 2 | `len` | `app/packets/pknote.h:29` | builder: parameter of Get_Debug_String |
+| 2 | `buffer` | `app/packets/pknotelist.cpp:41` | builder: parameter of NoteListPacketClass::Get_Debug_String |
+| 2 | `buffer` | `app/packets/pknotelist.cpp:95` | builder: parameter of NoteContentPacketClass::Get_Debug_String |
+| 2 | `buffer` | `app/packets/pknotelist.h:43` | builder: parameter of Get_Debug_String |
+| 2 | `len` | `app/packets/pknotelist.h:43` | builder: parameter of Get_Debug_String |
 | 2 | `Add_Note` | `app/packets/pknotelist.h:44` | what it does |
+| 2 | `buffer` | `app/packets/pknotelist.h:59` | builder: parameter of Get_Debug_String |
+| 2 | `len` | `app/packets/pknotelist.h:59` | builder: parameter of Get_Debug_String |
+| 2 | `buffer` | `app/packets/pkopeninterface.cpp:29` | builder: parameter of OpenInterfacePacketClass::Get_Debug_String |
+| 2 | `len` | `app/packets/pkopeninterface.cpp:29` | builder: parameter of OpenInterfacePacketClass::Get_Debug_String |
+| 2 | `buffer` | `app/packets/pkopeninterface.h:30` | builder: parameter of Get_Debug_String |
+| 2 | `len` | `app/packets/pkopeninterface.h:30` | builder: parameter of Get_Debug_String |
+| 2 | `buffer` | `app/packets/pkoption.cpp:33` | builder: parameter of OptionPacketClass::Get_Debug_String |
+| 2 | `len` | `app/packets/pkoption.cpp:33` | builder: parameter of OptionPacketClass::Get_Debug_String |
 | 2 | `game_id` | `app/packets/pkoption.h:25` | builder: parameter of OptionPacketClass |
 | 2 | `option_type` | `app/packets/pkoption.h:25` | builder: parameter of OptionPacketClass |
 | 2 | `option_var` | `app/packets/pkoption.h:25` | builder: parameter of OptionPacketClass |
+| 2 | `buffer` | `app/packets/pkoption.h:30` | builder: parameter of Get_Debug_String |
+| 2 | `len` | `app/packets/pkoption.h:30` | builder: parameter of Get_Debug_String |
 | 2 | `OptionVar` | `app/packets/pkoption.h:34` | gen: the client's Print text 'OptionVar=' |
+| 2 | `buffer` | `app/packets/pkpetitionstuck.cpp:54` | builder: parameter of PetitionPacketClass::Get_Debug_String |
+| 2 | `buffer` | `app/packets/pkpetitionstuck.h:30` | builder: parameter of Get_Debug_String |
+| 2 | `len` | `app/packets/pkpetitionstuck.h:30` | builder: parameter of Get_Debug_String |
+| 2 | `buffer` | `app/packets/pkpointeffect.cpp:102` | builder: parameter of ObjectEffectPacketClass::Get_Debug_String |
+| 2 | `buffer` | `app/packets/pkpointeffect.cpp:151` | builder: parameter of PointEffectPacketClass::Get_Debug_String |
+| 2 | `buffer` | `app/packets/pkpointeffect.cpp:287` | builder: parameter of ObjectToObjectEffectPacketClass::Get_Debug_String |
+| 2 | `buffer` | `app/packets/pkpointeffect.cpp:358` | builder: parameter of ObjectToEffectEffectPacketClass::Get_Debug_String |
+| 2 | `buffer` | `app/packets/pkpointeffect.cpp:420` | builder: parameter of ObjectToPointEffectPacketClass::Get_Debug_String |
+| 2 | `buffer` | `app/packets/pkpointeffect.cpp:494` | builder: parameter of ObjectToObjectDurationLinkedEffectPacketClass::Get_Debug_String |
+| 2 | `buffer` | `app/packets/pkpointeffect.cpp:522` | builder: parameter of RemoveEffectPacketClass::Get_Debug_String |
+| 2 | `buffer` | `app/packets/pkpointeffect.h:32` | builder: parameter of Get_Debug_String |
+| 2 | `len` | `app/packets/pkpointeffect.h:32` | builder: parameter of Get_Debug_String |
 | 2 | `Get_Size` | `app/packets/pkpointeffect.h:36` | what it returns |
 | 2 | `sent` | `app/packets/pkpointeffect.h:37` | what it returns |
 | 2 | `EffectID` | `app/packets/pkpointeffect.h:39` | gen: the client's Print text 'EffectID=' |
@@ -23784,12 +24427,16 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `Scale` | `app/packets/pkpointeffect.h:44` | gen: the client's Print text 'Scale=' |
 | 2 | `HSVShift` | `app/packets/pkpointeffect.h:45` | gen: the client's Print text 'HSVShift=' |
 | 2 | `Channel` | `app/packets/pkpointeffect.h:46` | Get_Channel returns it |
+| 2 | `buffer` | `app/packets/pkpointeffect.h:58` | builder: parameter of Get_Debug_String |
+| 2 | `len` | `app/packets/pkpointeffect.h:58` | builder: parameter of Get_Debug_String |
 | 2 | `EffectID` | `app/packets/pkpointeffect.h:60` | gen: the client's Print text 'EffectID=' |
 | 2 | `TimeStamp` | `app/packets/pkpointeffect.h:61` | gen: the client's Print text 'TimeStamp=' |
 | 2 | `Duration` | `app/packets/pkpointeffect.h:63` | gen: the client's Print text 'Duration=' |
 | 2 | `EffectDescID` | `app/packets/pkpointeffect.h:64` | gen: the client's Print text 'EffectDescID=' |
 | 2 | `Scale` | `app/packets/pkpointeffect.h:65` | gen: the client's Print text 'Scale=' |
 | 2 | `HSVShift` | `app/packets/pkpointeffect.h:66` | gen: the client's Print text 'HSVShift=' |
+| 2 | `buffer` | `app/packets/pkpointeffect.h:78` | builder: parameter of Get_Debug_String |
+| 2 | `len` | `app/packets/pkpointeffect.h:78` | builder: parameter of Get_Debug_String |
 | 2 | `Get_Size` | `app/packets/pkpointeffect.h:82` | what it returns |
 | 2 | `Get_Flags` | `app/packets/pkpointeffect.h:83` | what it returns |
 | 2 | `EffectID` | `app/packets/pkpointeffect.h:85` | gen: the client's Print text 'EffectID=' |
@@ -23805,6 +24452,8 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `HSVShift` | `app/packets/pkpointeffect.h:97` | gen: the client's Print text 'HSVShift=' |
 | 2 | `Speedup` | `app/packets/pkpointeffect.h:98` | gen: the client's Print text 'Speedup=' |
 | 2 | `Channel` | `app/packets/pkpointeffect.h:99` | Get_Channel returns it |
+| 2 | `buffer` | `app/packets/pkpointeffect.h:111` | builder: parameter of Get_Debug_String |
+| 2 | `len` | `app/packets/pkpointeffect.h:111` | builder: parameter of Get_Debug_String |
 | 2 | `EffectID` | `app/packets/pkpointeffect.h:114` | gen: the client's Print text 'EffectID=' |
 | 2 | `TimeStamp` | `app/packets/pkpointeffect.h:115` | gen: the client's Print text 'TimeStamp=' |
 | 2 | `SourceGameID` | `app/packets/pkpointeffect.h:116` | gen: the client's Print text 'SourceGameID=' |
@@ -23817,6 +24466,8 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `HSVShift` | `app/packets/pkpointeffect.h:125` | gen: the client's Print text 'HSVShift=' |
 | 2 | `Speedup` | `app/packets/pkpointeffect.h:126` | gen: the client's Print text 'Speedup=' |
 | 2 | `Channel` | `app/packets/pkpointeffect.h:127` | Get_Channel returns it |
+| 2 | `buffer` | `app/packets/pkpointeffect.h:139` | builder: parameter of Get_Debug_String |
+| 2 | `len` | `app/packets/pkpointeffect.h:139` | builder: parameter of Get_Debug_String |
 | 2 | `EffectID` | `app/packets/pkpointeffect.h:142` | gen: the client's Print text 'EffectID=' |
 | 2 | `TimeStamp` | `app/packets/pkpointeffect.h:143` | gen: the client's Print text 'TimeStamp=' |
 | 2 | `SourceGameID` | `app/packets/pkpointeffect.h:144` | gen: the client's Print text 'SourceGameID=' |
@@ -23827,6 +24478,8 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `HSVShift` | `app/packets/pkpointeffect.h:150` | gen: the client's Print text 'HSVShift=' |
 | 2 | `Speedup` | `app/packets/pkpointeffect.h:151` | gen: the client's Print text 'Speedup=' |
 | 2 | `Channel` | `app/packets/pkpointeffect.h:152` | Get_Channel returns it |
+| 2 | `buffer` | `app/packets/pkpointeffect.h:164` | builder: parameter of Get_Debug_String |
+| 2 | `len` | `app/packets/pkpointeffect.h:164` | builder: parameter of Get_Debug_String |
 | 2 | `EffectID` | `app/packets/pkpointeffect.h:167` | gen: the client's Print text 'EffectID=' |
 | 2 | `TimeStamp` | `app/packets/pkpointeffect.h:168` | gen: the client's Print text 'TimeStamp=' |
 | 2 | `SourceGameID` | `app/packets/pkpointeffect.h:169` | gen: the client's Print text 'SourceGameID=' |
@@ -23839,131 +24492,326 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `HSVShift` | `app/packets/pkpointeffect.h:179` | gen: the client's Print text 'HSVShift=' |
 | 2 | `Speedup` | `app/packets/pkpointeffect.h:180` | gen: the client's Print text 'Speedup=' |
 | 2 | `Channel` | `app/packets/pkpointeffect.h:181` | Get_Channel returns it |
+| 2 | `buffer` | `app/packets/pkpointeffect.h:193` | builder: parameter of Get_Debug_String |
+| 2 | `len` | `app/packets/pkpointeffect.h:193` | builder: parameter of Get_Debug_String |
 | 2 | `EffectID` | `app/packets/pkpointeffect.h:196` | gen: the client's Print text 'EffectID=' |
 | 2 | `desc` | `app/packets/pkrecustomize.cpp:18` | builder: parameter of RecustomizeShipStartPacketClass::RecustomizeShipStartPacketClass |
 | 2 | `cost` | `app/packets/pkrecustomize.cpp:18` | builder: parameter of RecustomizeShipStartPacketClass::RecustomizeShipStartPacketClass |
+| 2 | `buffer` | `app/packets/pkrecustomize.cpp:50` | builder: parameter of RecustomizeShipStartPacketClass::Get_Debug_String |
 | 2 | `desc` | `app/packets/pkrecustomize.cpp:64` | builder: parameter of RecustomizeShipDonePacketClass::RecustomizeShipDonePacketClass |
+| 2 | `buffer` | `app/packets/pkrecustomize.cpp:83` | builder: parameter of RecustomizeShipDonePacketClass::Get_Debug_String |
+| 2 | `buffer` | `app/packets/pkrecustomize.cpp:118` | builder: parameter of RecustomizeAvatarStartPacketClass::Get_Debug_String |
+| 2 | `buffer` | `app/packets/pkrecustomize.cpp:149` | builder: parameter of RecustomizeAvatarDonePacketClass::Get_Debug_String |
+| 2 | `buffer` | `app/packets/pkrecustomize.cpp:180` | builder: parameter of RecustomizeAvatarUpdatePacketClass::Get_Debug_String |
 | 2 | `desc` | `app/packets/pkrecustomize.h:28` | builder: parameter of RecustomizeShipStartPacketClass |
 | 2 | `cost` | `app/packets/pkrecustomize.h:28` | builder: parameter of RecustomizeShipStartPacketClass |
+| 2 | `buffer` | `app/packets/pkrecustomize.h:33` | builder: parameter of Get_Debug_String |
+| 2 | `len` | `app/packets/pkrecustomize.h:33` | builder: parameter of Get_Debug_String |
 | 2 | `Desc` | `app/packets/pkrecustomize.h:35` | what it holds |
 | 2 | `Cost` | `app/packets/pkrecustomize.h:36` | what it holds (its class's file) |
 | 2 | `desc` | `app/packets/pkrecustomize.h:49` | builder: parameter of RecustomizeShipDonePacketClass |
+| 2 | `buffer` | `app/packets/pkrecustomize.h:54` | builder: parameter of Get_Debug_String |
+| 2 | `len` | `app/packets/pkrecustomize.h:54` | builder: parameter of Get_Debug_String |
 | 2 | `Desc` | `app/packets/pkrecustomize.h:56` | what it holds |
+| 2 | `buffer` | `app/packets/pkrecustomize.h:70` | builder: parameter of Get_Debug_String |
+| 2 | `len` | `app/packets/pkrecustomize.h:70` | builder: parameter of Get_Debug_String |
 | 2 | `Cost` | `app/packets/pkrecustomize.h:72` | what it holds (its class's file) |
+| 2 | `buffer` | `app/packets/pkrecustomize.h:86` | builder: parameter of Get_Debug_String |
+| 2 | `len` | `app/packets/pkrecustomize.h:86` | builder: parameter of Get_Debug_String |
 | 2 | `Desc` | `app/packets/pkrecustomize.h:88` | what it holds |
+| 2 | `buffer` | `app/packets/pkrecustomize.h:102` | builder: parameter of Get_Debug_String |
+| 2 | `len` | `app/packets/pkrecustomize.h:102` | builder: parameter of Get_Debug_String |
 | 2 | `Desc` | `app/packets/pkrecustomize.h:104` | what it holds |
+| 2 | `buffer` | `app/packets/pkreferralpointsavailable.cpp:25` | builder: parameter of ReferralPointsAvailablePacketClass::Get_Debug_String |
+| 2 | `buffer` | `app/packets/pkreferralpointsavailable.h:29` | builder: parameter of Get_Debug_String |
+| 2 | `len` | `app/packets/pkreferralpointsavailable.h:29` | builder: parameter of Get_Debug_String |
 | 2 | `PointsTotal` | `app/packets/pkreferralpointsavailable.h:31` | gen: the client's Print text 'PointsTotal=' |
 | 2 | `PointsSpent` | `app/packets/pkreferralpointsavailable.h:32` | gen: the client's Print text 'PointsSpent=' |
+| 2 | `buffer` | `app/packets/pkregistrationresult.cpp:37` | builder: parameter of RegistrationResultPacketClass::Get_Debug_String |
 | 2 | `pkregistrationresult.h` | `app/packets/pkregistrationresult.h:15` | d24: by convention from its class RegistrationResultPacketClass (thunk order) and its place in retail's object order (after pkdeletecharacter, before gameedit) |
+| 2 | `buffer` | `app/packets/pkregistrationresult.h:29` | builder: parameter of Get_Debug_String |
+| 2 | `len` | `app/packets/pkregistrationresult.h:29` | builder: parameter of Get_Debug_String |
+| 2 | `buffer` | `app/packets/pkremove.cpp:28` | builder: parameter of RemovePacketClass::Get_Debug_String |
+| 2 | `buffer` | `app/packets/pkremove.h:30` | builder: parameter of Get_Debug_String |
+| 2 | `len` | `app/packets/pkremove.h:30` | builder: parameter of Get_Debug_String |
+| 2 | `buffer` | `app/packets/pkrequesttarget.cpp:29` | builder: parameter of RequestTargetPacketClass::Get_Debug_String |
+| 2 | `buffer` | `app/packets/pkrequesttarget.cpp:57` | builder: parameter of RequestTargetTargetPacketClass::Get_Debug_String |
+| 2 | `buffer` | `app/packets/pkrequesttarget.cpp:85` | builder: parameter of SetTargetPacketClass::Get_Debug_String |
+| 2 | `buffer` | `app/packets/pkrequesttarget.h:30` | builder: parameter of Get_Debug_String |
+| 2 | `len` | `app/packets/pkrequesttarget.h:30` | builder: parameter of Get_Debug_String |
 | 2 | `GameID` | `app/packets/pkrequesttarget.h:33` | gen: the client's Print text 'GameID=' |
 | 2 | `TargetID` | `app/packets/pkrequesttarget.h:34` | gen: the client's Print text 'TargetID=' |
+| 2 | `buffer` | `app/packets/pkrequesttarget.h:46` | builder: parameter of Get_Debug_String |
+| 2 | `len` | `app/packets/pkrequesttarget.h:46` | builder: parameter of Get_Debug_String |
 | 2 | `GameID` | `app/packets/pkrequesttarget.h:49` | gen: the client's Print text 'GameID=' |
 | 2 | `TargetID` | `app/packets/pkrequesttarget.h:50` | gen: the client's Print text 'TargetID=' |
+| 2 | `buffer` | `app/packets/pkrequesttarget.h:62` | builder: parameter of Get_Debug_String |
+| 2 | `len` | `app/packets/pkrequesttarget.h:62` | builder: parameter of Get_Debug_String |
 | 2 | `TargetID` | `app/packets/pkrequesttarget.h:64` | gen: the client's Print text 'TargetID=' |
+| 2 | `buffer` | `app/packets/pkrequesttime.cpp:31` | builder: parameter of RequestTimePacketClass::Get_Debug_String |
+| 2 | `buffer` | `app/packets/pkrequesttime.cpp:67` | builder: parameter of SetClientTimePacketClass::Get_Debug_String |
+| 2 | `buffer` | `app/packets/pkrequesttime.h:29` | builder: parameter of Get_Debug_String |
+| 2 | `len` | `app/packets/pkrequesttime.h:29` | builder: parameter of Get_Debug_String |
 | 2 | `TimeSent` | `app/packets/pkrequesttime.h:32` | gen: the client's Print text 'TimeSent=' |
 | 2 | `TimeReceived` | `app/packets/pkrequesttime.h:33` | gen: the client's Print text 'TimeReceived=' |
+| 2 | `buffer` | `app/packets/pkrequesttime.h:45` | builder: parameter of Get_Debug_String |
+| 2 | `len` | `app/packets/pkrequesttime.h:45` | builder: parameter of Get_Debug_String |
 | 2 | `ClientSent` | `app/packets/pkrequesttime.h:48` | gen: the client's Print text 'ClientSent=' |
 | 2 | `ServerReceived` | `app/packets/pkrequesttime.h:49` | gen: the client's Print text 'ServerReceived=' |
 | 2 | `ServerSent` | `app/packets/pkrequesttime.h:50` | gen: the client's Print text 'ServerSent=' |
 | 2 | `ClientReceived` | `app/packets/pkrequesttime.h:51` | gen: the client's Print text 'ClientReceived=' |
+| 2 | `buffer` | `app/packets/pkrequesttransformchange.cpp:36` | builder: parameter of RequestTransformChangePacketClass::Get_Debug_String |
+| 2 | `buffer` | `app/packets/pkrequesttransformchange.h:32` | builder: parameter of Get_Debug_String |
+| 2 | `len` | `app/packets/pkrequesttransformchange.h:32` | builder: parameter of Get_Debug_String |
+| 2 | `buffer` | `app/packets/pkrequestversion.cpp:25` | builder: parameter of RequestVersionPacketClass::Get_Debug_String |
 | 2 | `pkrequestversion.h` | `app/packets/pkrequestversion.h:16` | d24: by convention from its class RequestVersionPacketClass (thunk order) and its place in retail's object order (after pkrequesttransformchange) |
+| 2 | `buffer` | `app/packets/pkrequestversion.h:30` | builder: parameter of Get_Debug_String |
+| 2 | `len` | `app/packets/pkrequestversion.h:30` | builder: parameter of Get_Debug_String |
+| 2 | `buffer` | `app/packets/pkserverhandoff.cpp:42` | builder: parameter of ServerHandoffPacketClass::Get_Debug_String |
+| 2 | `buffer` | `app/packets/pkserverhandoff.h:32` | builder: parameter of Get_Debug_String |
+| 2 | `len` | `app/packets/pkserverhandoff.h:32` | builder: parameter of Get_Debug_String |
 | 2 | `Name` | `app/packets/pkserverhandoff.h:38` | gen: the client's Print text 'Name=' |
+| 2 | `buffer` | `app/packets/pkserverparameters.cpp:81` | builder: parameter of ServerParametersPacketClass::Get_Debug_String |
+| 2 | `buffer` | `app/packets/pkserverparameters.h:30` | builder: parameter of Get_Debug_String |
+| 2 | `len` | `app/packets/pkserverparameters.h:30` | builder: parameter of Get_Debug_String |
 | 2 | `Min` | `app/packets/pkserverparameters.h:34` | gen: the client's Print text 'XMin= / YMin =' |
 | 2 | `Max` | `app/packets/pkserverparameters.h:35` | gen: the client's Print text 'XMax = / YMax =' |
+| 2 | `buffer` | `app/packets/pkserverready.cpp:33` | builder: parameter of ServerReadyPacketClass::Get_Debug_String |
+| 2 | `buffer` | `app/packets/pkserverready.h:29` | builder: parameter of Get_Debug_String |
+| 2 | `len` | `app/packets/pkserverready.h:29` | builder: parameter of Get_Debug_String |
 | 2 | `Sector` | `app/packets/pkserverready.h:32` | gen: the client's Print text 'Sector=' |
 | 2 | `IP` | `app/packets/pkserverready.h:33` | gen: the client's Print text 'IP=' |
 | 2 | `Port` | `app/packets/pkserverready.h:34` | gen: the client's Print text 'Port=' |
+| 2 | `buffer` | `app/packets/pkserverredirect.cpp:21` | builder: parameter of ClientRedirectPacketClass::Get_Debug_String |
+| 2 | `buffer` | `app/packets/pkserverredirect.h:28` | builder: parameter of Get_Debug_String |
+| 2 | `len` | `app/packets/pkserverredirect.h:28` | builder: parameter of Get_Debug_String |
+| 2 | `buffer` | `app/packets/pkserverstop.cpp:25` | builder: parameter of ServerStopPacketClass::Get_Debug_String |
 | 2 | `pkserverstop.h` | `app/packets/pkserverstop.h:16` | d24: by convention from its class ServerStopPacketClass (thunk order) and its place in retail's object order (between pkserverready and pkstart) |
+| 2 | `buffer` | `app/packets/pkserverstop.h:30` | builder: parameter of Get_Debug_String |
+| 2 | `len` | `app/packets/pkserverstop.h:30` | builder: parameter of Get_Debug_String |
+| 2 | `buffer` | `app/packets/pksetclienttype.cpp:27` | builder: parameter of SetClientTypePacketClass::Get_Debug_String |
+| 2 | `buffer` | `app/packets/pksetclienttype.h:31` | builder: parameter of Get_Debug_String |
+| 2 | `len` | `app/packets/pksetclienttype.h:31` | builder: parameter of Get_Debug_String |
 | 2 | `Type` | `app/packets/pksetclienttype.h:33` | gen: the client's Print text 'Type=' |
+| 2 | `buffer` | `app/packets/pksetzband.cpp:29` | builder: parameter of SetZBandPacketClass::Get_Debug_String |
+| 2 | `buffer` | `app/packets/pksetzband.cpp:57` | builder: parameter of SetBBoxPacketClass::Get_Debug_String |
+| 2 | `buffer` | `app/packets/pksetzband.h:31` | builder: parameter of Get_Debug_String |
+| 2 | `len` | `app/packets/pksetzband.h:31` | builder: parameter of Get_Debug_String |
 | 2 | `Min` | `app/packets/pksetzband.h:33` | gen: the client's Print text 'Min=' |
 | 2 | `Max` | `app/packets/pksetzband.h:34` | gen: the client's Print text 'Max=' |
+| 2 | `buffer` | `app/packets/pksetzband.h:46` | builder: parameter of Get_Debug_String |
+| 2 | `len` | `app/packets/pksetzband.h:46` | builder: parameter of Get_Debug_String |
 | 2 | `XMin` | `app/packets/pksetzband.h:48` | gen: the client's Print text 'XMin=' |
 | 2 | `XMax` | `app/packets/pksetzband.h:49` | gen: the client's Print text 'XMax=' |
+| 2 | `buffer` | `app/packets/pkskill.cpp:31` | builder: parameter of SkillPacketClass::Get_Debug_String |
+| 2 | `buffer` | `app/packets/pkskill.cpp:61` | builder: parameter of SkillAbilityPacketClass::Get_Debug_String |
 | 2 | `SkillPacketClass` | `app/packets/pkskill.h:22` | gen: the client's Print text 'Skill {' and the VirtualPacketClass convention |
+| 2 | `buffer` | `app/packets/pkskill.h:30` | builder: parameter of Get_Debug_String |
+| 2 | `len` | `app/packets/pkskill.h:30` | builder: parameter of Get_Debug_String |
 | 2 | `GameID` | `app/packets/pkskill.h:32` | gen: the client's Print text 'GameID=' |
 | 2 | `Action` | `app/packets/pkskill.h:33` | gen: the client's Print text 'Action=' |
+| 2 | `buffer` | `app/packets/pkskill.h:46` | builder: parameter of Get_Debug_String |
+| 2 | `len` | `app/packets/pkskill.h:46` | builder: parameter of Get_Debug_String |
 | 2 | `GameID` | `app/packets/pkskill.h:48` | gen: the client's Print text 'GameID=' |
 | 2 | `Action` | `app/packets/pkskill.h:49` | gen: the client's Print text 'Action=' |
+| 2 | `buffer` | `app/packets/pkskillstringrq.cpp:29` | builder: parameter of SkillStringRqPacketClass::Get_Debug_String |
 | 2 | `SkillStringRqPacketClass` | `app/packets/pkskillstringrq.h:22` | Net-7's opcode name SKILL_STRING_RQ (the Net-7 opcode table; no structure check) |
 | 2 | `Encode` | `app/packets/pkskillstringrq.h:27` | d24: override of the NAME 5 virtual Encode |
+| 2 | `buffer` | `app/packets/pkskillstringrq.h:30` | builder: parameter of Get_Debug_String |
+| 2 | `len` | `app/packets/pkskillstringrq.h:30` | builder: parameter of Get_Debug_String |
+| 2 | `buffer` | `app/packets/pksoundcommand.cpp:51` | builder: parameter of SoundPacketClass::Get_Debug_String |
+| 2 | `buffer` | `app/packets/pksoundcommand.cpp:79` | builder: parameter of SoundCommandPacketClass::Get_Debug_String |
+| 2 | `buffer` | `app/packets/pksoundcommand.h:31` | builder: parameter of Get_Debug_String |
+| 2 | `len` | `app/packets/pksoundcommand.h:31` | builder: parameter of Get_Debug_String |
 | 2 | `Length` | `app/packets/pksoundcommand.h:34` | what it holds |
 | 2 | `Channel` | `app/packets/pksoundcommand.h:35` | gen: the client's Print text 'Channel=' |
+| 2 | `buffer` | `app/packets/pksoundcommand.h:48` | builder: parameter of Get_Debug_String |
+| 2 | `len` | `app/packets/pksoundcommand.h:48` | builder: parameter of Get_Debug_String |
 | 2 | `Channel` | `app/packets/pksoundcommand.h:51` | gen: the client's Print text 'Channel=' |
+| 2 | `buffer` | `app/packets/pkspendreferralpoint.cpp:36` | builder: parameter of SpendReferralPointPacketClass::Get_Debug_String |
 | 2 | `pkspendreferralpoint.h` | `app/packets/pkspendreferralpoint.h:16` | d24: by convention from its class SpendReferralPointPacketClass (thunk order) and its place in retail's object order (between pksoundcommand and pkspline) |
+| 2 | `buffer` | `app/packets/pkspendreferralpoint.h:31` | builder: parameter of Get_Debug_String |
+| 2 | `len` | `app/packets/pkspendreferralpoint.h:31` | builder: parameter of Get_Debug_String |
 | 2 | `Get_Type` | `app/packets/pkspendreferralpoint.h:32` | what it returns (the opcode Build sends), as MessageLinePacketClass's |
+| 2 | `buffer` | `app/packets/pkspline.cpp:38` | builder: parameter of SplinePacketClass::Get_Debug_String |
 | 2 | `Encode` | `app/packets/pkspline.h:29` | d24: override of the NAME 5 virtual Encode |
+| 2 | `buffer` | `app/packets/pkspline.h:32` | builder: parameter of Get_Debug_String |
+| 2 | `len` | `app/packets/pkspline.h:32` | builder: parameter of Get_Debug_String |
 | 2 | `Blocksize` | `app/packets/pkspline.h:34` | gen: the client's Print text 'Blocksize=' |
 | 2 | `Block` | `app/packets/pkspline.h:35` | what it holds |
+| 2 | `buffer` | `app/packets/pkstarbase_avatar_change.cpp:41` | builder: parameter of Starbase_Avatar_ChangePacketClass::Get_Debug_String |
+| 2 | `len` | `app/packets/pkstarbase_avatar_change.cpp:41` | builder: parameter of Starbase_Avatar_ChangePacketClass::Get_Debug_String |
+| 2 | `buffer` | `app/packets/pkstarbase_avatar_change.cpp:80` | builder: parameter of StarbaseAvatarUpdatePacketClass::Get_Debug_String |
+| 2 | `len` | `app/packets/pkstarbase_avatar_change.cpp:80` | builder: parameter of StarbaseAvatarUpdatePacketClass::Get_Debug_String |
+| 2 | `buffer` | `app/packets/pkstarbase_avatar_change.cpp:110` | builder: parameter of StarbaseAvatarRoomChangePacketClass::Get_Debug_String |
+| 2 | `len` | `app/packets/pkstarbase_avatar_change.cpp:110` | builder: parameter of StarbaseAvatarRoomChangePacketClass::Get_Debug_String |
+| 2 | `buffer` | `app/packets/pkstarbase_avatar_change.cpp:140` | builder: parameter of StarbaseAvatarRoomUpdatePacketClass::Get_Debug_String |
+| 2 | `len` | `app/packets/pkstarbase_avatar_change.cpp:140` | builder: parameter of StarbaseAvatarRoomUpdatePacketClass::Get_Debug_String |
 | 2 | `Starbase_Avatar_ChangePacketClass` | `app/packets/pkstarbase_avatar_change.h:23` | gen: the client's Print text 'Starbase_Avatar_Change {' and the VirtualPacketClass convention |
 | 2 | `Encode` | `app/packets/pkstarbase_avatar_change.h:28` | d24: override of the NAME 5 virtual Encode |
+| 2 | `buffer` | `app/packets/pkstarbase_avatar_change.h:31` | builder: parameter of Get_Debug_String |
+| 2 | `len` | `app/packets/pkstarbase_avatar_change.h:31` | builder: parameter of Get_Debug_String |
 | 2 | `AvatarID` | `app/packets/pkstarbase_avatar_change.h:33` | gen: the client's Print text 'AvatarID=' |
 | 2 | `Orient` | `app/packets/pkstarbase_avatar_change.h:35` | gen: the client's Print text 'Orient=' |
 | 2 | `ActionFlag` | `app/packets/pkstarbase_avatar_change.h:39` | gen: the client's Print text 'ActionFlag=' |
+| 2 | `buffer` | `app/packets/pkstarbase_avatar_change.h:51` | builder: parameter of Get_Debug_String |
+| 2 | `len` | `app/packets/pkstarbase_avatar_change.h:51` | builder: parameter of Get_Debug_String |
 | 2 | `AvatarID` | `app/packets/pkstarbase_avatar_change.h:54` | gen: the client's Print text 'AvatarID=' |
 | 2 | `Orient` | `app/packets/pkstarbase_avatar_change.h:55` | gen: the client's Print text 'Orient=' |
 | 2 | `ActionFlag` | `app/packets/pkstarbase_avatar_change.h:59` | gen: the client's Print text 'ActionFlag=' |
 | 2 | `Room` | `app/packets/pkstarbase_avatar_change.h:60` | gen: the client's Print text 'Room=' |
+| 2 | `buffer` | `app/packets/pkstarbase_avatar_change.h:72` | builder: parameter of Get_Debug_String |
+| 2 | `len` | `app/packets/pkstarbase_avatar_change.h:72` | builder: parameter of Get_Debug_String |
 | 2 | `AvatarID` | `app/packets/pkstarbase_avatar_change.h:74` | gen: the client's Print text 'AvatarID=' |
 | 2 | `NewRoom` | `app/packets/pkstarbase_avatar_change.h:75` | gen: the client's Print text 'NewRoom=' |
 | 2 | `OldRoom` | `app/packets/pkstarbase_avatar_change.h:76` | gen: the client's Print text 'OldRoom=' |
+| 2 | `buffer` | `app/packets/pkstarbase_avatar_change.h:88` | builder: parameter of Get_Debug_String |
+| 2 | `len` | `app/packets/pkstarbase_avatar_change.h:88` | builder: parameter of Get_Debug_String |
 | 2 | `AvatarID` | `app/packets/pkstarbase_avatar_change.h:91` | gen: the client's Print text 'AvatarID=' |
 | 2 | `NewRoom` | `app/packets/pkstarbase_avatar_change.h:92` | gen: the client's Print text 'NewRoom=' |
 | 2 | `OldRoom` | `app/packets/pkstarbase_avatar_change.h:93` | gen: the client's Print text 'OldRoom=' |
+| 2 | `buffer` | `app/packets/pkstarbasetow.cpp:33` | builder: parameter of StarbaseReqPacketClass::Get_Debug_String |
+| 2 | `buffer` | `app/packets/pkstarbasetow.cpp:66` | builder: parameter of StarbaseSetPacketClass::Get_Debug_String |
+| 2 | `buffer` | `app/packets/pkstarbasetow.cpp:102` | builder: parameter of StarbaseTowPacketClass::Get_Debug_String |
+| 2 | `buffer` | `app/packets/pkstarbasetow.h:32` | builder: parameter of Get_Debug_String |
+| 2 | `len` | `app/packets/pkstarbasetow.h:32` | builder: parameter of Get_Debug_String |
 | 2 | `StarbaseID` | `app/packets/pkstarbasetow.h:35` | gen: the client's Print text 'StarbaseID=' |
 | 2 | `Action` | `app/packets/pkstarbasetow.h:36` | gen: the client's Print text 'Action=' (callers pass 0..11) |
+| 2 | `buffer` | `app/packets/pkstarbasetow.h:49` | builder: parameter of Get_Debug_String |
+| 2 | `len` | `app/packets/pkstarbasetow.h:49` | builder: parameter of Get_Debug_String |
 | 2 | `StarbaseID` | `app/packets/pkstarbasetow.h:51` | gen: the client's Print text 'StarbaseID=' |
 | 2 | `Action` | `app/packets/pkstarbasetow.h:52` | gen: the client's Print text 'Action=' |
+| 2 | `buffer` | `app/packets/pkstarbasetow.h:65` | builder: parameter of Get_Debug_String |
+| 2 | `len` | `app/packets/pkstarbasetow.h:65` | builder: parameter of Get_Debug_String |
+| 2 | `buffer` | `app/packets/pkstart.cpp:27` | builder: parameter of StartPacketClass::Get_Debug_String |
+| 2 | `buffer` | `app/packets/pkstart.cpp:53` | builder: parameter of StartAckPacketClass::Get_Debug_String |
+| 2 | `buffer` | `app/packets/pkstart.h:30` | builder: parameter of Get_Debug_String |
+| 2 | `len` | `app/packets/pkstart.h:30` | builder: parameter of Get_Debug_String |
 | 2 | `Get_Player_ID` | `app/packets/pkstart.h:31` | builder: what it returns, after the member |
 | 2 | `StartAckPacketClass` | `app/packets/pkstart.h:37` | Net-7's opcode name START_ACK (the Net-7 opcode table; no structure check) |
+| 2 | `buffer` | `app/packets/pkstart.h:45` | builder: parameter of Get_Debug_String |
+| 2 | `len` | `app/packets/pkstart.h:45` | builder: parameter of Get_Debug_String |
+| 2 | `buffer` | `app/packets/pktalktreeaction.cpp:68` | builder: parameter of TalkTreePacketClass::Get_Debug_String |
+| 2 | `buffer` | `app/packets/pktalktreeaction.cpp:95` | builder: parameter of TalkTreeActionPacketClass::Get_Debug_String |
+| 2 | `buffer` | `app/packets/pktalktreeaction.cpp:124` | builder: parameter of SelectTalkTreePacketClass::Get_Debug_String |
 | 2 | `TalkTreeResponseStruct` | `app/packets/pktalktreeaction.h:24` | Print's 'NumResponses' counts them |
 | 2 | `Text` | `app/packets/pktalktreeaction.h:29` | what it holds |
+| 2 | `buffer` | `app/packets/pktalktreeaction.h:42` | builder: parameter of Get_Debug_String |
+| 2 | `len` | `app/packets/pktalktreeaction.h:42` | builder: parameter of Get_Debug_String |
 | 2 | `Swap_Responses` | `app/packets/pktalktreeaction.h:46` | what it does |
 | 2 | `NPCSay` | `app/packets/pktalktreeaction.h:48` | gen: the client's Print text 'NPCSay=' |
 | 2 | `NPCSoundFileName` | `app/packets/pktalktreeaction.h:49` | gen: the client's Print text 'NPCSoundFileName' |
+| 2 | `buffer` | `app/packets/pktalktreeaction.h:62` | builder: parameter of Get_Debug_String |
+| 2 | `len` | `app/packets/pktalktreeaction.h:62` | builder: parameter of Get_Debug_String |
 | 2 | `Action` | `app/packets/pktalktreeaction.h:64` | gen: the client's Print text 'Action=' |
 | 2 | `SelectTalkTreePacketClass` | `app/packets/pktalktreeaction.h:68` | Net-7's opcode name SELECT_TALK_TREE (the Net-7 opcode table; no structure check) |
 | 2 | `player_id` | `app/packets/pktalktreeaction.h:71` | the members |
 | 2 | `selection` | `app/packets/pktalktreeaction.h:71` | the members |
+| 2 | `buffer` | `app/packets/pktalktreeaction.h:76` | builder: parameter of Get_Debug_String |
+| 2 | `len` | `app/packets/pktalktreeaction.h:76` | builder: parameter of Get_Debug_String |
+| 2 | `buffer` | `app/packets/pktask.cpp:109` | builder: parameter of TaskHelloPacketClass::Get_Debug_String |
+| 2 | `buffer` | `app/packets/pktask.cpp:141` | builder: parameter of SectorHelloPacketClass::Get_Debug_String |
+| 2 | `buffer` | `app/packets/pktask.cpp:174` | builder: parameter of TaskStartPacketClass::Get_Debug_String |
+| 2 | `buffer` | `app/packets/pktask.cpp:207` | builder: parameter of TaskStopPacketClass::Get_Debug_String |
+| 2 | `buffer` | `app/packets/pktask.cpp:229` | builder: parameter of TaskRequestPacketClass::Get_Debug_String |
+| 2 | `buffer` | `app/packets/pktask.cpp:277` | builder: parameter of TaskPingPacketClass::Get_Debug_String |
+| 2 | `buffer` | `app/packets/pktask.cpp:297` | builder: parameter of TaskPongPacketClass::Get_Debug_String |
+| 2 | `buffer` | `app/packets/pktask.cpp:476` | builder: parameter of PlayerStatusPacketClass::Get_Debug_String |
+| 2 | `buffer` | `app/packets/pktask.cpp:523` | builder: parameter of SectorListPacketClass::Get_Debug_String |
+| 2 | `buffer` | `app/packets/pktask.cpp:552` | builder: parameter of RequestSectorListPacket::Get_Debug_String |
+| 2 | `buffer` | `app/packets/pktask.h:59` | builder: parameter of Get_Debug_String |
+| 2 | `len` | `app/packets/pktask.h:59` | builder: parameter of Get_Debug_String |
 | 2 | `Get_Type` | `app/packets/pktask.h:60` | as TaskStartPacketClass's |
 | 2 | `Data` | `app/packets/pktask.h:62` | what it holds |
+| 2 | `buffer` | `app/packets/pktask.h:74` | builder: parameter of Get_Debug_String |
+| 2 | `len` | `app/packets/pktask.h:74` | builder: parameter of Get_Debug_String |
 | 2 | `Get_Type` | `app/packets/pktask.h:75` | as TaskStartPacketClass's |
 | 2 | `Data` | `app/packets/pktask.h:77` | what it holds |
+| 2 | `buffer` | `app/packets/pktask.h:89` | builder: parameter of Get_Debug_String |
+| 2 | `len` | `app/packets/pktask.h:89` | builder: parameter of Get_Debug_String |
 | 2 | `Get_Type` | `app/packets/pktask.h:90` | what it returns (the opcode Build sends), as MessageLinePacketClass's |
 | 2 | `Type` | `app/packets/pktask.h:92` | gen: the client's Print text 'Type=' |
 | 2 | `Num` | `app/packets/pktask.h:93` | gen: the client's Print text 'Num=' |
+| 2 | `buffer` | `app/packets/pktask.h:105` | builder: parameter of Get_Debug_String |
+| 2 | `len` | `app/packets/pktask.h:105` | builder: parameter of Get_Debug_String |
 | 2 | `Get_Type` | `app/packets/pktask.h:106` | what it returns (the opcode Build sends), as MessageLinePacketClass's |
 | 2 | `Type` | `app/packets/pktask.h:108` | gen: the client's Print text 'Type=' |
 | 2 | `Num` | `app/packets/pktask.h:109` | gen: the client's Print text 'Num=' |
+| 2 | `buffer` | `app/packets/pktask.h:119` | builder: parameter of Get_Debug_String |
+| 2 | `len` | `app/packets/pktask.h:119` | builder: parameter of Get_Debug_String |
 | 2 | `Get_Type` | `app/packets/pktask.h:120` | as TaskStartPacketClass's |
+| 2 | `buffer` | `app/packets/pktask.h:135` | builder: parameter of Get_Debug_String |
+| 2 | `len` | `app/packets/pktask.h:135` | builder: parameter of Get_Debug_String |
 | 2 | `Get_Type` | `app/packets/pktask.h:136` | as TaskStartPacketClass's |
 | 2 | `Ip` | `app/packets/pktask.h:138` | gen: the client's Print text 'Ip=' |
 | 2 | `Port` | `app/packets/pktask.h:139` | gen: the client's Print text 'Port=' |
 | 2 | `Size` | `app/packets/pktask.h:141` | what it holds |
+| 2 | `buffer` | `app/packets/pktask.h:151` | builder: parameter of Get_Debug_String |
+| 2 | `len` | `app/packets/pktask.h:151` | builder: parameter of Get_Debug_String |
 | 2 | `Get_Type` | `app/packets/pktask.h:152` | as TaskStartPacketClass's |
+| 2 | `buffer` | `app/packets/pktask.h:165` | builder: parameter of Get_Debug_String |
+| 2 | `len` | `app/packets/pktask.h:165` | builder: parameter of Get_Debug_String |
 | 2 | `Get_Type` | `app/packets/pktask.h:166` | as TaskStartPacketClass's |
 | 2 | `Name` | `app/packets/pktask.h:168` | gen: the client's Print text 'Name=' and assert 'name && account' |
 | 2 | `CharacterObjectID` | `app/packets/pktask.h:169` | gen: the client's Print text 'CharacterObjectID=' |
 | 2 | `Ip` | `app/packets/pktask.h:172` | gen: the client's Print text 'Ip=' |
 | 2 | `Port` | `app/packets/pktask.h:173` | gen: the client's Print text 'Port=' |
 | 2 | `Sector` | `app/packets/pktask.h:174` | gen: the client's Print text 'Sector=' |
+| 2 | `buffer` | `app/packets/pktask.h:188` | builder: parameter of Get_Debug_String |
+| 2 | `len` | `app/packets/pktask.h:188` | builder: parameter of Get_Debug_String |
 | 2 | `Get_Type` | `app/packets/pktask.h:189` | as TaskStartPacketClass's |
 | 2 | `List` | `app/packets/pktask.h:191` | what it holds |
+| 2 | `buffer` | `app/packets/pktask.h:203` | builder: parameter of Get_Debug_String |
+| 2 | `len` | `app/packets/pktask.h:203` | builder: parameter of Get_Debug_String |
 | 2 | `Get_Type` | `app/packets/pktask.h:204` | what it returns (the opcode Build sends), as MessageLinePacketClass's |
+| 2 | `buffer` | `app/packets/pktilt.cpp:29` | builder: parameter of TiltPacketClass::Get_Debug_String |
+| 2 | `buffer` | `app/packets/pktilt.h:30` | builder: parameter of Get_Debug_String |
+| 2 | `len` | `app/packets/pktilt.h:30` | builder: parameter of Get_Debug_String |
+| 2 | `buffer` | `app/packets/pktrade.cpp:29` | builder: parameter of TradePacketClass::Get_Debug_String |
 | 2 | `TradePacketClass` | `app/packets/pktrade.h:25` | the stores (no caller left) |
+| 2 | `buffer` | `app/packets/pktrade.h:30` | builder: parameter of Get_Debug_String |
+| 2 | `len` | `app/packets/pktrade.h:30` | builder: parameter of Get_Debug_String |
 | 2 | `Type` | `app/packets/pktrade.h:35` | gen: the client's Print text 'Type=' |
+| 2 | `buffer` | `app/packets/pktriggeremote.cpp:40` | builder: parameter of TriggerEmotePacketClass::Get_Debug_String |
+| 2 | `buffer` | `app/packets/pktriggeremote.cpp:74` | builder: parameter of NotifyEmotePacketClass::Get_Debug_String |
+| 2 | `buffer` | `app/packets/pktriggeremote.h:52` | builder: parameter of Get_Debug_String |
+| 2 | `len` | `app/packets/pktriggeremote.h:52` | builder: parameter of Get_Debug_String |
 | 2 | `Emote` | `app/packets/pktriggeremote.h:56` | gen: the client's Print text 'Emote=' |
+| 2 | `buffer` | `app/packets/pktriggeremote.h:68` | builder: parameter of Get_Debug_String |
+| 2 | `len` | `app/packets/pktriggeremote.h:68` | builder: parameter of Get_Debug_String |
 | 2 | `Emote` | `app/packets/pktriggeremote.h:72` | gen: the client's Print text 'Emote=' |
+| 2 | `buffer` | `app/packets/pkturn.cpp:29` | builder: parameter of TurnPacketClass::Get_Debug_String |
+| 2 | `buffer` | `app/packets/pkturn.h:30` | builder: parameter of Get_Debug_String |
+| 2 | `len` | `app/packets/pkturn.h:30` | builder: parameter of Get_Debug_String |
 | 2 | `Intensity` | `app/packets/pkturn.h:34` | gen: the client's Print text 'Intensity=' |
+| 2 | `buffer` | `app/packets/pkuitrigger.cpp:29` | builder: parameter of UITriggerPacketClass::Get_Debug_String |
+| 2 | `buffer` | `app/packets/pkuitrigger.h:30` | builder: parameter of Get_Debug_String |
+| 2 | `len` | `app/packets/pkuitrigger.h:30` | builder: parameter of Get_Debug_String |
 | 2 | `ID` | `app/packets/pkuitrigger.h:32` | gen: the client's Print text 'ID=' |
+| 2 | `buffer` | `app/packets/pkunknown_861760.cpp:38` | builder: parameter of GameEditorPositionalUpdatePacketClass::Get_Debug_String |
 | 2 | `Encode` | `app/packets/pkunknown_861760.h:27` | d24: override of the NAME 5 virtual Encode |
+| 2 | `buffer` | `app/packets/pkunknown_861760.h:30` | builder: parameter of Get_Debug_String |
+| 2 | `len` | `app/packets/pkunknown_861760.h:30` | builder: parameter of Get_Debug_String |
+| 2 | `buffer` | `app/packets/pkunknown_867010.cpp:33` | builder: parameter of Packet_00B3Class::Get_Debug_String |
 | 2 | `Packet_00B3Class` | `app/packets/pkunknown_867010.h:25` | the stores (no caller left) |
 | 2 | `Encode` | `app/packets/pkunknown_867010.h:28` | d24: override of the NAME 5 virtual Encode |
+| 2 | `buffer` | `app/packets/pkunknown_867010.h:31` | builder: parameter of Get_Debug_String |
+| 2 | `len` | `app/packets/pkunknown_867010.h:31` | builder: parameter of Get_Debug_String |
 | 2 | `Name` | `app/packets/pkunknown_867010.h:35` | gen: the client's Print text 'Name=' |
 | 2 | `MoneyPacketDataClass` | `app/packets/pkunknown_873a00.h:26` | builder |
 | 2 | `money` | `app/packets/pkunknown_873a00.h:26` | builder: parameter of MoneyPacketDataClass |
 | 2 | `Money` | `app/packets/pkunknown_873a00.h:31` | what it points at |
+| 2 | `buffer` | `app/packets/pkunknown_877640.cpp:33` | builder: parameter of AvatarDescPacketClass::Get_Debug_String |
+| 2 | `buffer` | `app/packets/pkunknown_877640.h:30` | builder: parameter of Get_Debug_String |
+| 2 | `len` | `app/packets/pkunknown_877640.h:30` | builder: parameter of Get_Debug_String |
 | 2 | `Desc` | `app/packets/pkunknown_877640.h:34` | what it holds |
 | 2 | `FLAG_EPSILON` | `app/packets/pkupdate.cpp:7` | what it is |
+| 2 | `buffer` | `app/packets/pkupdate.cpp:42` | builder: parameter of ConstantPositionalUpdatePacketClass::Get_Debug_String |
+| 2 | `buffer` | `app/packets/pkupdate.cpp:121` | builder: parameter of SimplePositionalUpdatePacketClass::Get_Debug_String |
+| 2 | `buffer` | `app/packets/pkupdate.cpp:426` | builder: parameter of AdvancedPositionalUpdatePacketClass::Get_Debug_String |
+| 2 | `buffer` | `app/packets/pkupdate.cpp:498` | builder: parameter of PlanetPositionalUpdatePacketClass::Get_Debug_String |
+| 2 | `buffer` | `app/packets/pkupdate.cpp:549` | builder: parameter of ComponentPositionalUpdatePacketClass::Get_Debug_String |
+| 2 | `buffer` | `app/packets/pkupdate.cpp:589` | builder: parameter of FormationPositionalUpdatePacketClass::Get_Debug_String |
 | 2 | `ConstantPositionalUpdatePacketClass` | `app/packets/pkupdate.h:24` | builder: constant position/orientation update packet |
 | 2 | `ConstantPositionalUpdatePacketClass` | `app/packets/pkupdate.h:27` | builder: constructors |
 | 2 | `priority` | `app/packets/pkupdate.h:27` | builder: parameter of ConstantPositionalUpdatePacketClass |
@@ -23971,12 +24819,16 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `pos` | `app/packets/pkupdate.h:27` | builder: parameter of ConstantPositionalUpdatePacketClass |
 | 2 | `orient` | `app/packets/pkupdate.h:27` | builder: parameter of ConstantPositionalUpdatePacketClass |
 | 2 | `raw` | `app/packets/pkupdate.h:27` | builder: parameter of ConstantPositionalUpdatePacketClass |
+| 2 | `buffer` | `app/packets/pkupdate.h:31` | builder: parameter of Get_Debug_String |
+| 2 | `len` | `app/packets/pkupdate.h:31` | builder: parameter of Get_Debug_String |
 | 2 | `Get_Type` | `app/packets/pkupdate.h:34` | what it returns (the opcode Build sends), as MessageLinePacketClass's |
 | 2 | `Orientation` | `app/packets/pkupdate.h:38` | builder; was Unknown1C: quaternion copied into the positional transform |
 | 2 | `Channel` | `app/packets/pkupdate.h:39` | builder; was Unknown2C: Get_Channel result |
 | 2 | `Priority` | `app/packets/pkupdate.h:40` | builder; was Unknown30: Get_Priority result |
 | 2 | `SimplePositionalUpdatePacketClass` | `app/packets/pkupdate.h:44` | gen: the client's Print text 'Simple_Positional_Update' |
 | 2 | `client` | `app/packets/pkupdate.h:51` | builder: parameter of Process_Packet |
+| 2 | `buffer` | `app/packets/pkupdate.h:53` | builder: parameter of Get_Debug_String |
+| 2 | `len` | `app/packets/pkupdate.h:53` | builder: parameter of Get_Debug_String |
 | 2 | `Get_Type` | `app/packets/pkupdate.h:57` | what it returns (the opcode Build sends), as MessageLinePacketClass's |
 | 2 | `GameID` | `app/packets/pkupdate.h:59` | gen: the client's Print text 'GameID=' |
 | 2 | `TimeStamp` | `app/packets/pkupdate.h:60` | gen: the client's Print text 'TimeStamp=' |
@@ -23984,9 +24836,15 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `Orientation` | `app/packets/pkupdate.h:62` | builder: the client's assert 'Orientation.Is_Valid()' |
 | 2 | `Channel` | `app/packets/pkupdate.h:64` | Get_Channel returns it |
 | 2 | `Priority` | `app/packets/pkupdate.h:65` | Get_Priority returns it |
+| 2 | `buffer` | `app/packets/pkupdate.h:77` | builder: parameter of Get_Debug_String |
+| 2 | `len` | `app/packets/pkupdate.h:77` | builder: parameter of Get_Debug_String |
+| 2 | `buffer` | `app/packets/pkupdate.h:97` | builder: parameter of Get_Debug_String |
+| 2 | `len` | `app/packets/pkupdate.h:97` | builder: parameter of Get_Debug_String |
 | 2 | `GameID` | `app/packets/pkupdate.h:99` | gen: the client's Print text 'GameID=' |
 | 2 | `Channel` | `app/packets/pkupdate.h:102` | what it holds, as 8's |
 | 2 | `client` | `app/packets/pkupdate.h:113` | builder: parameter of Process_Packet |
+| 2 | `buffer` | `app/packets/pkupdate.h:115` | builder: parameter of Get_Debug_String |
+| 2 | `len` | `app/packets/pkupdate.h:115` | builder: parameter of Get_Debug_String |
 | 2 | `Get_Type` | `app/packets/pkupdate.h:120` | what it returns (the opcode Build sends), as MessageLinePacketClass's |
 | 2 | `Get_Size` | `app/packets/pkupdate.h:122` | what it returns |
 | 2 | `GameID` | `app/packets/pkupdate.h:136` | gen: the client's Print text 'GameID=' |
@@ -24005,15 +24863,40 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `rotate_angle` | `app/packets/pkupdate.h:161` | the members they set |
 | 2 | `rotate_rate` | `app/packets/pkupdate.h:161` | the members they set |
 | 2 | `tilt_angle` | `app/packets/pkupdate.h:161` | the members they set |
+| 2 | `buffer` | `app/packets/pkupdate.h:166` | builder: parameter of Get_Debug_String |
+| 2 | `len` | `app/packets/pkupdate.h:166` | builder: parameter of Get_Debug_String |
 | 2 | `Get_Type` | `app/packets/pkupdate.h:168` | what it returns (the opcode Build sends), as MessageLinePacketClass's |
 | 2 | `GameID` | `app/packets/pkupdate.h:170` | gen: the client's Print text 'GameID=' |
 | 2 | `TimeStamp` | `app/packets/pkupdate.h:171` | gen: the client's Print text 'TimeStamp=' |
 | 2 | `Position` | `app/packets/pkupdate.h:172` | AdvancedPositionalUpdatePacketClass's Position at the same offset |
+| 2 | `buffer` | `app/packets/pkverbrequest.cpp:35` | builder: parameter of VerbRequestPacketClass::Get_Debug_String |
+| 2 | `buffer` | `app/packets/pkverbrequest.cpp:106` | builder: parameter of VerbListPacketClass::Get_Debug_String |
+| 2 | `buffer` | `app/packets/pkverbrequest.cpp:142` | builder: parameter of VerbUpdatePacketClass::Get_Debug_String |
+| 2 | `buffer` | `app/packets/pkverbrequest.h:33` | builder: parameter of Get_Debug_String |
+| 2 | `len` | `app/packets/pkverbrequest.h:33` | builder: parameter of Get_Debug_String |
 | 2 | `Get_Type` | `app/packets/pkverbrequest.h:34` | what it returns (the opcode Build sends), as MessageLinePacketClass's |
+| 2 | `buffer` | `app/packets/pkverbrequest.h:51` | builder: parameter of Get_Debug_String |
+| 2 | `len` | `app/packets/pkverbrequest.h:51` | builder: parameter of Get_Debug_String |
 | 2 | `GameID` | `app/packets/pkverbrequest.h:54` | gen: the client's Print text 'GameID=' |
+| 2 | `buffer` | `app/packets/pkverbrequest.h:67` | builder: parameter of Get_Debug_String |
+| 2 | `len` | `app/packets/pkverbrequest.h:67` | builder: parameter of Get_Debug_String |
 | 2 | `GameID` | `app/packets/pkverbrequest.h:70` | gen: the client's Print text 'GameID=' |
 | 2 | `Adds` | `app/packets/pkverbrequest.h:72` | gen: the client's Print text 'Adds=' |
+| 2 | `buffer` | `app/packets/pkversionrequest.cpp:29` | builder: parameter of VersionRequestPacketClass::Get_Debug_String |
+| 2 | `len` | `app/packets/pkversionrequest.cpp:29` | builder: parameter of VersionRequestPacketClass::Get_Debug_String |
+| 2 | `buffer` | `app/packets/pkversionrequest.cpp:55` | builder: parameter of VersionResponsePacketClass::Get_Debug_String |
+| 2 | `len` | `app/packets/pkversionrequest.cpp:55` | builder: parameter of VersionResponsePacketClass::Get_Debug_String |
+| 2 | `buffer` | `app/packets/pkversionrequest.h:30` | builder: parameter of Get_Debug_String |
+| 2 | `len` | `app/packets/pkversionrequest.h:30` | builder: parameter of Get_Debug_String |
+| 2 | `buffer` | `app/packets/pkversionrequest.h:45` | builder: parameter of Get_Debug_String |
+| 2 | `len` | `app/packets/pkversionrequest.h:45` | builder: parameter of Get_Debug_String |
+| 2 | `buffer` | `app/packets/pkwarpindex.cpp:40` | builder: parameter of WarpPacketClass::Get_Debug_String |
+| 2 | `buffer` | `app/packets/pkwarpindex.cpp:68` | builder: parameter of WarpIndexPacketClass::Get_Debug_String |
+| 2 | `buffer` | `app/packets/pkwarpindex.h:32` | builder: parameter of Get_Debug_String |
+| 2 | `len` | `app/packets/pkwarpindex.h:32` | builder: parameter of Get_Debug_String |
 | 2 | `List` | `app/packets/pkwarpindex.h:35` | gen: the client's Print text 'NavigationListSize=' |
+| 2 | `buffer` | `app/packets/pkwarpindex.h:47` | builder: parameter of Get_Debug_String |
+| 2 | `len` | `app/packets/pkwarpindex.h:47` | builder: parameter of Get_Debug_String |
 | 2 | `MobReactionType` | `app/packets/relationship.h:18` | what it holds, after the client's MOB_REACTION_COUNT |
 | 2 | `IsAttacking` | `app/packets/relationship.h:34` | gen: the client's Print text 'IsAttacking=' |
 | 2 | `accel.h` | `app/shared/accel.h:6` | d24: by convention from accel.cpp (D24) |
@@ -32099,7 +32982,7 @@ The thunk order: retail's decorated name hashes into its slot of LINK's thunk ta
 | thunk A | 394 |
 | thunk B | 4 |
 | thunk C | 29 |
-| thunk confirmed | 554 |
+| thunk confirmed | 1101 |
 | thunk probable | 307 |
 | thunk probable (ClientClass 0x728300 hits too) | 1 |
 | thunk probable (slot 0x40EE67, bucket 8133, 5 candidates tried) | 1 |

@@ -99,7 +99,7 @@ int ObjectEffectPacketClass::Get_Flag_Count()
 	return(7);
 }
 
-int ObjectEffectPacketClass::Print(char *buffer, int)
+int ObjectEffectPacketClass::Get_Debug_String(char *buffer, int)  // NAME 5 thunk confirmed [buffer 2]; was Print
 {
 	return(sprintf(buffer, "%s {EffectID=%d TimeStamp=%u GameID=%d Duration=%hd EffectDescID=%hdw Scale=%f HSVShift=%f %f %f}", "Object_Effect", EffectID, TimeStamp, GameID, Duration, EffectDescID, Scale, HSVShift.X, HSVShift.Y, HSVShift.Z));
 }
@@ -148,7 +148,7 @@ int PointEffectPacketClass::Get_Data_Size()
 	return(sizeof(EffectID) + sizeof(TimeStamp) + sizeof(Location) + sizeof(Duration) + sizeof(EffectDescID) + sizeof(Scale) + sizeof(HSVShift));
 }
 
-int PointEffectPacketClass::Print(char *buffer, int)
+int PointEffectPacketClass::Get_Debug_String(char *buffer, int)  // NAME 5 thunk confirmed [buffer 2]; was Print
 {
 	return(sprintf(buffer, "%s {EffectID=%d TimeStamp=%u Location=%f %f %f Duration=%hd EffectDescID=%hd Scale=%f HSVShift=%f %f %f}", "Point_Effect", EffectID, TimeStamp, Location.X, Location.Y, Location.Z, Duration, EffectDescID, Scale, HSVShift.X, HSVShift.Y, HSVShift.Z));
 }
@@ -284,7 +284,7 @@ int ObjectToObjectEffectPacketClass::Get_Flag_Count()
 	return(12);
 }
 
-int ObjectToObjectEffectPacketClass::Print(char *buffer, int)
+int ObjectToObjectEffectPacketClass::Get_Debug_String(char *buffer, int)  // NAME 5 thunk confirmed [buffer 2]; was Print
 {
 	return(sprintf(buffer, "%s {EffectID=%d TimeStamp=%u SourceGameID=%d TargetGameID=%d Duration=%hd EffectDescID=%hd OutsideTargetRadius=%d TargetOffset=%f %f %f Scale=%f HSVShift=%f %f %f Speedup=%f}", "Object_To_Object_Effect",
 		EffectID, TimeStamp, SourceGameID, TargetGameID, Duration, EffectDescID, OutsideTargetRadius, TargetOffset.X, TargetOffset.Y, TargetOffset.Z, Scale, HSVShift.X, HSVShift.Y, HSVShift.Z, Speedup));
@@ -355,7 +355,7 @@ int ObjectToEffectEffectPacketClass::Get_Data_Size()
 	return(PacketClass::Get_Size(name.c_str()) + sizeof(EffectID) + sizeof(TimeStamp) + sizeof(SourceGameID) + sizeof(TargetGameID) + sizeof(Duration) + sizeof(EffectDescID) + sizeof(TargetOffset) + sizeof(Unknown34) + sizeof(Unknown36) + sizeof(Scale) + sizeof(HSVShift) + sizeof(Speedup));
 }
 
-int ObjectToEffectEffectPacketClass::Print(char *buffer, int)
+int ObjectToEffectEffectPacketClass::Get_Debug_String(char *buffer, int)  // NAME 5 thunk confirmed [buffer 2]; was Print
 {
 	return(sprintf(buffer, "%s {EffectID=%d TimeStamp=%u SourceGameID=%d TargetGameID=%d Duration=%hd EffectDescID=%hd TargetOffset=%f %f %f Scale=%f HSVShift=%f %f %f Speedup=%f}", "Object_To_Effect_Effect",
 		EffectID, TimeStamp, SourceGameID, TargetGameID, Duration, EffectDescID, TargetOffset.X, TargetOffset.Y, TargetOffset.Z, Scale, HSVShift.X, HSVShift.Y, HSVShift.Z, Speedup));
@@ -417,7 +417,7 @@ int ObjectToPointEffectPacketClass::Get_Data_Size()
 	return(PacketClass::Get_Size(name.c_str()) + sizeof(EffectID) + sizeof(TimeStamp) + sizeof(SourceGameID) + sizeof(TargetPoint) + sizeof(Duration) + sizeof(EffectDescID) + sizeof(Scale) + sizeof(HSVShift) + sizeof(Speedup));
 }
 
-int ObjectToPointEffectPacketClass::Print(char *buffer, int)
+int ObjectToPointEffectPacketClass::Get_Debug_String(char *buffer, int)  // NAME 5 thunk confirmed [buffer 2]; was Print
 {
 	return(sprintf(buffer, "%s {EffectID=%d TimeStamp=%u SourceGameID=%d TargetPoint={...} Duration=%hd EffectDescID=%hd Scale=%f HSVShift=%f %f %f Speedup=%f}", "Object_To_Point_Effect",
 		EffectID, TimeStamp, SourceGameID, Duration, EffectDescID, Scale, HSVShift.X, HSVShift.Y, HSVShift.Z, Speedup));
@@ -491,7 +491,7 @@ int ObjectToObjectDurationLinkedEffectPacketClass::Get_Data_Size()
 	return(PacketClass::Get_Size(name.c_str()) + sizeof(EffectID) + sizeof(TimeStamp) + sizeof(SourceGameID) + sizeof(TargetGameID) + sizeof(DurationLinkedEffectDescID) + sizeof(EffectDescID) + sizeof(TargetOffset) + sizeof(Unknown34) + sizeof(Unknown36) + sizeof(OutsideTargetRadius) + sizeof(Scale) + sizeof(HSVShift) + sizeof(Speedup));
 }
 
-int ObjectToObjectDurationLinkedEffectPacketClass::Print(char *buffer, int)
+int ObjectToObjectDurationLinkedEffectPacketClass::Get_Debug_String(char *buffer, int)  // NAME 5 thunk confirmed [buffer 2]; was Print
 {
 	return(sprintf(buffer, "%s {EffectID=%d TimeStamp=%u SourceGameID=%d TargetGameID=%d DurationLinkedEffectDescID=%hd EffectDescID=%hd OutsideTargetRadius=%d TargetOffset=%f %f %f Scale=%f HSVShift=%f %f %f Speedup=%f}", "Object_To_Object_Duration_Linked_Effect",
 		EffectID, TimeStamp, SourceGameID, TargetGameID, DurationLinkedEffectDescID, EffectDescID, OutsideTargetRadius, TargetOffset.X, TargetOffset.Y, TargetOffset.Z, Scale, HSVShift.X, HSVShift.Y, HSVShift.Z, Speedup));
@@ -519,7 +519,7 @@ int RemoveEffectPacketClass::Get_Data_Size()
 	return(sizeof(EffectID));
 }
 
-int RemoveEffectPacketClass::Print(char *buffer, int)
+int RemoveEffectPacketClass::Get_Debug_String(char *buffer, int)  // NAME 5 thunk confirmed [buffer 2]; was Print
 {
 	return(sprintf(buffer, "%s {EffectID=%d}", "Remove_Effect", EffectID));
 }

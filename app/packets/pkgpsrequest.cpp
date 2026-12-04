@@ -52,7 +52,7 @@ int GPSRequestPacketClass::Get_Data_Size()
 	return(PacketClass::Get_Size(Unknown18) + size + sizeof(Unknown1C));
 }
 
-int GPSRequestPacketClass::Print(char *buffer, int len)
+int GPSRequestPacketClass::Get_Debug_String(char *buffer, int len)  // NAME 5 thunk confirmed [buffer 2, len 2]; was Print
 {
 	return(_snprintf(buffer, len, "%s", "GPSRequest"));
 }
@@ -109,7 +109,7 @@ int GPSResponsePacketClass::Get_Data_Size()
 	return(PacketClass::Get_Size(Unknown18) + size + sizeof(Unknown1C) + sizeof(Unknown20));
 }
 
-int GPSResponsePacketClass::Print(char *buffer, int len)
+int GPSResponsePacketClass::Get_Debug_String(char *buffer, int len)  // NAME 5 thunk confirmed [buffer 2, len 2]; was Print
 {
 	return(_snprintf(buffer, len, "%s", "GPSResponse"));
 }

@@ -28,7 +28,7 @@ int GlobalTicketPacketClass::Get_Data_Size()
 	return(((Unknown_PacketDataClass &)Ticket).Get_Encoded_Size() + sizeof(int));
 }
 
-int GlobalTicketPacketClass::Print(char *buffer, int)
+int GlobalTicketPacketClass::Get_Debug_String(char *buffer, int)  // NAME 5 thunk confirmed [buffer 2]; was Print
 {
 	return(sprintf(buffer, "Global Ticket"));
 }

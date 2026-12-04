@@ -36,7 +36,7 @@ public:
 	virtual PacketClass *Encode();	// +0x04 0x88C000  // NAME 5: thunk order confirmed, binary.md 5.11
 	virtual bool Process_Packet(void *client);	// +0x08 0x73DD00 (cpacket.cpp)
 	virtual int Get_Data_Size();	// +0x0C 0x88C0D0
-	virtual int Print(char *buffer, int len);	// +0x10 0x88C0F0
+	virtual int Get_Debug_String(char *buffer, int len);	// +0x10 0x88C0F0  // NAME 5 thunk confirmed [buffer 2, len 2]; was Print
 
 	int Type;	// +0x0C  // NAME 2 gen: the client's Print text 'Type='
 	std::string OptionalParam;	// +0x10  // NAME 2 gen: the client's Print text 'OptionalParam='
@@ -52,7 +52,7 @@ public:
 	virtual PacketClass *Encode();	// +0x04 0x88C410  // NAME 5: thunk order confirmed, binary.md 5.11
 	virtual bool Process_Packet(void *client);	// +0x08 0x868F70 (clientstub.cpp l.347)
 	virtual int Get_Data_Size();	// +0x0C 0x88C4E0
-	virtual int Print(char *buffer, int len);	// +0x10 0x88C500
+	virtual int Get_Debug_String(char *buffer, int len);	// +0x10 0x88C500  // NAME 5 thunk confirmed [buffer 2, len 2]; was Print
 
 	int Type;	// +0x0C  // NAME 2 gen: the client's Print text 'Type='
 	int PlayerID;	// +0x10  // NAME 2 gen: the client's Print text 'PlayerID='
@@ -69,7 +69,7 @@ public:
 	virtual PacketClass *Encode();	// +0x04 0x88C820  // NAME 5: thunk order confirmed, binary.md 5.11
 	virtual bool Process_Packet(void *client);	// +0x08 0x869030 (clientstub.cpp l.359)
 	virtual int Get_Data_Size();	// +0x0C 0x88C8F0
-	virtual int Print(char *buffer, int len);	// +0x10 0x88C910
+	virtual int Get_Debug_String(char *buffer, int len);	// +0x10 0x88C910  // NAME 5 thunk confirmed [buffer 2, len 2]; was Print
 
 	int PlayerID;	// +0x0C (network order)  // NAME 2 gen: the client's Print text 'PlayerID='
 	std::string GuildName;	// +0x10  // NAME 2 gen: the client's Print text 'GuildName='
@@ -86,7 +86,7 @@ public:
 	virtual PacketClass *Encode();	// +0x04 0x88CCE0  // NAME 5: thunk order confirmed, binary.md 5.11
 	virtual bool Process_Packet(void *client);	// +0x08 0x73E720 (cpacket.cpp)
 	virtual int Get_Data_Size();	// +0x0C 0x88CDB0
-	virtual int Print(char *buffer, int len);	// +0x10 0x88CDE0
+	virtual int Get_Debug_String(char *buffer, int len);	// +0x10 0x88CDE0  // NAME 5 thunk confirmed [buffer 2, len 2]; was Print
 
 	std::string InviterName;	// +0x0C  // NAME 3 agree qwen+sonnet: (2 gen) / the client's Print text 'InviterName='
 	std::string GuildName;	// +0x1C  // NAME 2 gen: the client's Print text 'GuildName='
@@ -102,7 +102,7 @@ public:
 	virtual PacketClass *Encode();	// +0x04 0x88CF70  // NAME 5: thunk order confirmed, binary.md 5.11
 	virtual bool Process_Packet(void *client);	// +0x08 0x8690C0 (clientstub.cpp l.368)
 	virtual int Get_Data_Size();	// +0x0C 0x88D040
-	virtual int Print(char *buffer, int len);	// +0x10 0x88D060
+	virtual int Get_Debug_String(char *buffer, int len);	// +0x10 0x88D060  // NAME 5 thunk confirmed [buffer 2, len 2]; was Print
 
 	int PlayerID;	// +0x0C (network order)  // NAME 2 gen: the client's Print text 'PlayerID='
 	bool Accept;	// +0x10  // NAME 2 gen: the client's Print text 'Accept='
@@ -118,7 +118,7 @@ public:
 	virtual PacketClass *Encode();	// +0x04 0x88D430  // NAME 5: thunk order confirmed, binary.md 5.11
 	virtual bool Process_Packet(void *client);	// +0x08 0x73E9E0 (cpacket.cpp)
 	virtual int Get_Data_Size();	// +0x0C 0x88D500
-	virtual int Print(char *buffer, int len);	// +0x10 0x88D540
+	virtual int Get_Debug_String(char *buffer, int len);	// +0x10 0x88D540  // NAME 5 thunk confirmed [buffer 2, len 2]; was Print
 
 	int MessageType;	// +0x0C  // NAME 3 agree qwen+sonnet: (2 gen) / the client's Print text 'MessageType='
 	std::string OtherName;	// +0x10  // NAME 2 gen: the client's Print text 'OtherName='
@@ -134,7 +134,7 @@ public:
 	virtual PacketClass *Encode();	// +0x04 0x88D710  // NAME 5: thunk order confirmed, binary.md 5.11
 	virtual bool Process_Packet(void *client);	// +0x08 0x73ED40 (cpacket.cpp)
 	virtual int Get_Data_Size();	// +0x0C 0x88D800
-	virtual int Print(char *buffer, int len);	// +0x10 0x88D820 ('GuildPlayerPermissionsPacket {Permissions}')
+	virtual int Get_Debug_String(char *buffer, int len);	// +0x10 0x88D820 ('GuildPlayerPermissionsPacket {Permissions}')  // NAME 5 thunk confirmed [buffer 2, len 2]; was Print
 
 	GuildPermissionEnum Unknown0C;	// +0x0C (network order)
 	int Unknown10;	// +0x10 (network order)
@@ -151,7 +151,7 @@ public:
 	virtual PacketClass *Encode();	// +0x04 0x88D950  // NAME 5: thunk order confirmed, binary.md 5.11
 	virtual bool Process_Packet(void *client);	// +0x08 0x8691B0 (clientstub.cpp l.383)
 	virtual int Get_Data_Size();	// +0x0C 0x88DA10
-	virtual int Print(char *buffer, int len);	// +0x10 0x88DA30
+	virtual int Get_Debug_String(char *buffer, int len);	// +0x10 0x88DA30  // NAME 5 thunk confirmed [buffer 2, len 2]; was Print
 
 	int PlayerID;	// +0x0C  // NAME 2 gen: the client's Print text 'PlayerID='
 };
@@ -174,7 +174,7 @@ public:
 	virtual PacketClass *Encode();	// +0x04 0x88E080  // NAME 5: thunk order confirmed, binary.md 5.11
 	virtual bool Process_Packet(void *client);	// +0x08 0x73EE20 (cpacket.cpp)
 	virtual int Get_Data_Size();	// +0x0C 0x88E1B0
-	virtual int Print(char *buffer, int len);	// +0x10 0x88E220
+	virtual int Get_Debug_String(char *buffer, int len);	// +0x10 0x88E220  // NAME 5 thunk confirmed [buffer 2, len 2]; was Print
 
 	void Add(const std::string &name, int rank);	// 0x88E250  // NAME 2: what it does
 
@@ -191,7 +191,7 @@ public:
 	virtual PacketClass *Encode();	// +0x04 0x88E6F0  // NAME 5: thunk order confirmed, binary.md 5.11
 	virtual bool Process_Packet(void *client);	// +0x08 0x73EEF0 (cpacket.cpp)
 	virtual int Get_Data_Size();	// +0x0C 0x88E7C0
-	virtual int Print(char *buffer, int len);	// +0x10 0x88E7F0
+	virtual int Get_Debug_String(char *buffer, int len);	// +0x10 0x88E7F0  // NAME 5 thunk confirmed [buffer 2, len 2]; was Print
 
 	std::string OldGuildName;	// +0x0C  // NAME 3 agree qwen+sonnet: (2 gen) / the client's Print text 'OldGuildName='
 	std::string NewGuildName;	// +0x1C  // NAME 3 agree qwen+sonnet: (2 gen) / the client's Print text 'NewGuildName='

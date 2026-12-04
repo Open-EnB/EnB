@@ -26,7 +26,7 @@ int OpenInterfacePacketClass::Get_Data_Size()
 	return(sizeof(UIChange) + sizeof(UIType));
 }
 
-int OpenInterfacePacketClass::Print(char *buffer, int len)
+int OpenInterfacePacketClass::Get_Debug_String(char *buffer, int len)  // NAME 5 thunk confirmed [buffer 2, len 2]; was Print
 {
 	return(_snprintf(buffer, len, "%s {UIChange=%d UIType=%d}", "Open_Interface", UIChange, UIType));
 }

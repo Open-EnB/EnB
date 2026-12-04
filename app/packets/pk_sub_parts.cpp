@@ -90,7 +90,7 @@ int SubPartsPacket::Get_Data_Size()
 	return(size);
 }
 
-int SubPartsPacket::Print(char *buffer, int)
+int SubPartsPacket::Get_Debug_String(char *buffer, int)  // NAME 5 thunk confirmed [buffer 2]; was Print
 {
 	return(sprintf(buffer, "Sub Parts {GameID=%d Count=%d}", GameID, SubParts.size()));
 }

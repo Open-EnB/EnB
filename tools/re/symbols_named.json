@@ -18041,8 +18041,8 @@
  },
  {
   "address": "0x861AB0",
-  "symbol": "?Print@GameEditorPositionalUpdatePacketClass@@UAEHPADH@Z",
-  "evidence": "agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was Packet_7532Class::Print",
+  "symbol": "?Get_Debug_String@GameEditorPositionalUpdatePacketClass@@UAEHPADH@Z",
+  "evidence": "thunk-order name Get_Debug_String(char *, int) (binary.md 5.11): 248 of the 271 packet slots land, one name among 3.6M x 8 signatures; Print with any of 2.2M two-argument signatures: 0 (run 2026-12-04 PK); was GameEditorPositionalUpdatePacketClass::Print; earlier: agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was Packet_7532Class::Print",
   "replaces": "?Print@Packet_7532Class@@UAEHPADH@Z"
  },
  {
@@ -21714,8 +21714,8 @@
  },
  {
   "address": "0x52B2A0",
-  "symbol": "?Print@VirtualPacketClass@@UAEHPADH@Z",
-  "evidence": "thunk-order class name VirtualPacketClass (binary.md 5.11): 16 of 41 slots, 0.013 expected by chance, run 2026-12-04 TA; was UnknownPacketBaseClass::Print",
+  "symbol": "?Get_Debug_String@VirtualPacketClass@@UAEHPADH@Z",
+  "evidence": "thunk-order name Get_Debug_String(char *, int) (binary.md 5.11): 248 of the 271 packet slots land, one name among 3.6M x 8 signatures; Print with any of 2.2M two-argument signatures: 0 (run 2026-12-04 PK); was VirtualPacketClass::Print; earlier: thunk-order class name VirtualPacketClass (binary.md 5.11): 16 of 41 slots, 0.013 expected by chance, run 2026-12-04 TA; was UnknownPacketBaseClass::Print",
   "replaces": "?Print@UnknownPacketBaseClass@@UAEHPADH@Z"
  },
  {
@@ -23200,5 +23200,1613 @@
   "evidence": "thunk order (AP2, run 2026-12-04): the class's retail name: its constructors, destructors and attested virtuals land in their slots' near parts under it (classtest.py: 3 to 9 slots per class, one candidate of 1,409 to 4,446; chance < 1e-6 per class)",
   "kind": "vtable",
   "replaces": "??_7Unknown718D70Class@@6B@"
+ },
+ {
+  "address": "0x85D140",
+  "symbol": "?Get_Debug_String@CreateCharacterPacketClass@@UAEHPADH@Z",
+  "evidence": "thunk-order name Get_Debug_String(char *, int) (binary.md 5.11): 248 of the 271 packet slots land, one name among 3.6M x 8 signatures; Print with any of 2.2M two-argument signatures: 0 (run 2026-12-04 PK); was CreateCharacterPacketClass::Print",
+  "replaces": "?Print@CreateCharacterPacketClass@@UAEHPADH@Z"
+ },
+ {
+  "address": "0x85D450",
+  "symbol": "?Get_Debug_String@DeleteCharacterPacketClass@@UAEHPADH@Z",
+  "evidence": "thunk-order name Get_Debug_String(char *, int) (binary.md 5.11): 248 of the 271 packet slots land, one name among 3.6M x 8 signatures; Print with any of 2.2M two-argument signatures: 0 (run 2026-12-04 PK); was DeleteCharacterPacketClass::Print",
+  "replaces": "?Print@DeleteCharacterPacketClass@@UAEHPADH@Z"
+ },
+ {
+  "address": "0x85D750",
+  "symbol": "?Get_Debug_String@RegistrationResultPacketClass@@UAEHPADH@Z",
+  "evidence": "thunk-order name Get_Debug_String(char *, int) (binary.md 5.11): 248 of the 271 packet slots land, one name among 3.6M x 8 signatures; Print with any of 2.2M two-argument signatures: 0 (run 2026-12-04 PK); was RegistrationResultPacketClass::Print",
+  "replaces": "?Print@RegistrationResultPacketClass@@UAEHPADH@Z"
+ },
+ {
+  "address": "0x85DA10",
+  "symbol": "?Get_Debug_String@GameEditorAddPacketClass@@UAEHPADH@Z",
+  "evidence": "thunk-order name Get_Debug_String(char *, int) (binary.md 5.11): 248 of the 271 packet slots land, one name among 3.6M x 8 signatures; Print with any of 2.2M two-argument signatures: 0 (run 2026-12-04 PK); was GameEditorAddPacketClass::Print",
+  "replaces": "?Print@GameEditorAddPacketClass@@UAEHPADH@Z"
+ },
+ {
+  "address": "0x85DDB0",
+  "symbol": "?Get_Debug_String@GameEditorAssetMappingPacketClass@@UAEHPADH@Z",
+  "evidence": "thunk-order name Get_Debug_String(char *, int) (binary.md 5.11): 248 of the 271 packet slots land, one name among 3.6M x 8 signatures; Print with any of 2.2M two-argument signatures: 0 (run 2026-12-04 PK); was GameEditorAssetMappingPacketClass::Print",
+  "replaces": "?Print@GameEditorAssetMappingPacketClass@@UAEHPADH@Z"
+ },
+ {
+  "address": "0x85E190",
+  "symbol": "?Get_Debug_String@GameEditorClonePacketClass@@UAEHPADH@Z",
+  "evidence": "thunk-order name Get_Debug_String(char *, int) (binary.md 5.11): 248 of the 271 packet slots land, one name among 3.6M x 8 signatures; Print with any of 2.2M two-argument signatures: 0 (run 2026-12-04 PK); was GameEditorClonePacketClass::Print",
+  "replaces": "?Print@GameEditorClonePacketClass@@UAEHPADH@Z"
+ },
+ {
+  "address": "0x85E580",
+  "symbol": "?Get_Debug_String@GameEditorCloneResponsePacketClass@@UAEHPADH@Z",
+  "evidence": "thunk-order name Get_Debug_String(char *, int) (binary.md 5.11): 248 of the 271 packet slots land, one name among 3.6M x 8 signatures; Print with any of 2.2M two-argument signatures: 0 (run 2026-12-04 PK); was GameEditorCloneResponsePacketClass::Print",
+  "replaces": "?Print@GameEditorCloneResponsePacketClass@@UAEHPADH@Z"
+ },
+ {
+  "address": "0x85E9B0",
+  "symbol": "?Get_Debug_String@Packet_7535Class@@UAEHPADH@Z",
+  "evidence": "thunk-order name Get_Debug_String(char *, int) (binary.md 5.11): 248 of the 271 packet slots land, one name among 3.6M x 8 signatures; Print with any of 2.2M two-argument signatures: 0 (run 2026-12-04 PK); was Packet_7535Class::Print",
+  "replaces": "?Print@Packet_7535Class@@UAEHPADH@Z"
+ },
+ {
+  "address": "0x85EC00",
+  "symbol": "?Get_Debug_String@Packet_7536Class@@UAEHPADH@Z",
+  "evidence": "thunk-order name Get_Debug_String(char *, int) (binary.md 5.11): 248 of the 271 packet slots land, one name among 3.6M x 8 signatures; Print with any of 2.2M two-argument signatures: 0 (run 2026-12-04 PK); was Packet_7536Class::Print",
+  "replaces": "?Print@Packet_7536Class@@UAEHPADH@Z"
+ },
+ {
+  "address": "0x85EEF0",
+  "symbol": "?Get_Debug_String@GameEditorKVUpdatePacketClass@@UAEHPADH@Z",
+  "evidence": "thunk-order name Get_Debug_String(char *, int) (binary.md 5.11): 248 of the 271 packet slots land, one name among 3.6M x 8 signatures; Print with any of 2.2M two-argument signatures: 0 (run 2026-12-04 PK); was GameEditorKVUpdatePacketClass::Print",
+  "replaces": "?Print@GameEditorKVUpdatePacketClass@@UAEHPADH@Z"
+ },
+ {
+  "address": "0x85F1F0",
+  "symbol": "?Get_Debug_String@GameEditorKVModifyPacketClass@@UAEHPADH@Z",
+  "evidence": "thunk-order name Get_Debug_String(char *, int) (binary.md 5.11): 248 of the 271 packet slots land, one name among 3.6M x 8 signatures; Print with any of 2.2M two-argument signatures: 0 (run 2026-12-04 PK); was GameEditorKVModifyPacketClass::Print",
+  "replaces": "?Print@GameEditorKVModifyPacketClass@@UAEHPADH@Z"
+ },
+ {
+  "address": "0x85F450",
+  "symbol": "?Get_Debug_String@GameEditorLoginPacketClass@@UAEHPADH@Z",
+  "evidence": "thunk-order name Get_Debug_String(char *, int) (binary.md 5.11): 248 of the 271 packet slots land, one name among 3.6M x 8 signatures; Print with any of 2.2M two-argument signatures: 0 (run 2026-12-04 PK); was GameEditorLoginPacketClass::Print",
+  "replaces": "?Print@GameEditorLoginPacketClass@@UAEHPADH@Z"
+ },
+ {
+  "address": "0x85F5C0",
+  "symbol": "?Get_Debug_String@GameEditorLogoutPacketClass@@UAEHPADH@Z",
+  "evidence": "thunk-order name Get_Debug_String(char *, int) (binary.md 5.11): 248 of the 271 packet slots land, one name among 3.6M x 8 signatures; Print with any of 2.2M two-argument signatures: 0 (run 2026-12-04 PK); was GameEditorLogoutPacketClass::Print",
+  "replaces": "?Print@GameEditorLogoutPacketClass@@UAEHPADH@Z"
+ },
+ {
+  "address": "0x85F7F0",
+  "symbol": "?Get_Debug_String@GameEditorProtocolVersionPacketClass@@UAEHPADH@Z",
+  "evidence": "thunk-order name Get_Debug_String(char *, int) (binary.md 5.11): 248 of the 271 packet slots land, one name among 3.6M x 8 signatures; Print with any of 2.2M two-argument signatures: 0 (run 2026-12-04 PK); was GameEditorProtocolVersionPacketClass::Print",
+  "replaces": "?Print@GameEditorProtocolVersionPacketClass@@UAEHPADH@Z"
+ },
+ {
+  "address": "0x85FB00",
+  "symbol": "?Get_Debug_String@GameEditorCreateFinalPacketClass@@UAEHPADH@Z",
+  "evidence": "thunk-order name Get_Debug_String(char *, int) (binary.md 5.11): 248 of the 271 packet slots land, one name among 3.6M x 8 signatures; Print with any of 2.2M two-argument signatures: 0 (run 2026-12-04 PK); was GameEditorCreateFinalPacketClass::Print",
+  "replaces": "?Print@GameEditorCreateFinalPacketClass@@UAEHPADH@Z"
+ },
+ {
+  "address": "0x85FDC0",
+  "symbol": "?Get_Debug_String@GameEditorCreateEmptyPacketClass@@UAEHPADH@Z",
+  "evidence": "thunk-order name Get_Debug_String(char *, int) (binary.md 5.11): 248 of the 271 packet slots land, one name among 3.6M x 8 signatures; Print with any of 2.2M two-argument signatures: 0 (run 2026-12-04 PK); was GameEditorCreateEmptyPacketClass::Print",
+  "replaces": "?Print@GameEditorCreateEmptyPacketClass@@UAEHPADH@Z"
+ },
+ {
+  "address": "0x85FF70",
+  "symbol": "?Get_Debug_String@GameEditorCreateCancelPacketClass@@UAEHPADH@Z",
+  "evidence": "thunk-order name Get_Debug_String(char *, int) (binary.md 5.11): 248 of the 271 packet slots land, one name among 3.6M x 8 signatures; Print with any of 2.2M two-argument signatures: 0 (run 2026-12-04 PK); was GameEditorCreateCancelPacketClass::Print",
+  "replaces": "?Print@GameEditorCreateCancelPacketClass@@UAEHPADH@Z"
+ },
+ {
+  "address": "0x8601A0",
+  "symbol": "?Get_Debug_String@GameEditorDeletePacketClass@@UAEHPADH@Z",
+  "evidence": "thunk-order name Get_Debug_String(char *, int) (binary.md 5.11): 248 of the 271 packet slots land, one name among 3.6M x 8 signatures; Print with any of 2.2M two-argument signatures: 0 (run 2026-12-04 PK); was GameEditorDeletePacketClass::Print",
+  "replaces": "?Print@GameEditorDeletePacketClass@@UAEHPADH@Z"
+ },
+ {
+  "address": "0x860450",
+  "symbol": "?Get_Debug_String@GameEditorMovePacketClass@@UAEHPADH@Z",
+  "evidence": "thunk-order name Get_Debug_String(char *, int) (binary.md 5.11): 248 of the 271 packet slots land, one name among 3.6M x 8 signatures; Print with any of 2.2M two-argument signatures: 0 (run 2026-12-04 PK); was GameEditorMovePacketClass::Print",
+  "replaces": "?Print@GameEditorMovePacketClass@@UAEHPADH@Z"
+ },
+ {
+  "address": "0x860710",
+  "symbol": "?Get_Debug_String@GameEditorTemplateCategoriesPacketClass@@UAEHPADH@Z",
+  "evidence": "thunk-order name Get_Debug_String(char *, int) (binary.md 5.11): 248 of the 271 packet slots land, one name among 3.6M x 8 signatures; Print with any of 2.2M two-argument signatures: 0 (run 2026-12-04 PK); was GameEditorTemplateCategoriesPacketClass::Print",
+  "replaces": "?Print@GameEditorTemplateCategoriesPacketClass@@UAEHPADH@Z"
+ },
+ {
+  "address": "0x8609F0",
+  "symbol": "?Get_Debug_String@GameEditorRequestTemplateListPacketClass@@UAEHPADH@Z",
+  "evidence": "thunk-order name Get_Debug_String(char *, int) (binary.md 5.11): 248 of the 271 packet slots land, one name among 3.6M x 8 signatures; Print with any of 2.2M two-argument signatures: 0 (run 2026-12-04 PK); was GameEditorRequestTemplateListPacketClass::Print",
+  "replaces": "?Print@GameEditorRequestTemplateListPacketClass@@UAEHPADH@Z"
+ },
+ {
+  "address": "0x860CB0",
+  "symbol": "?Get_Debug_String@GameEditorTemplateListPacketClass@@UAEHPADH@Z",
+  "evidence": "thunk-order name Get_Debug_String(char *, int) (binary.md 5.11): 248 of the 271 packet slots land, one name among 3.6M x 8 signatures; Print with any of 2.2M two-argument signatures: 0 (run 2026-12-04 PK); was GameEditorTemplateListPacketClass::Print",
+  "replaces": "?Print@GameEditorTemplateListPacketClass@@UAEHPADH@Z"
+ },
+ {
+  "address": "0x860EB0",
+  "symbol": "?Get_Debug_String@GameEditorRequestPlanetUnitTypesPacketClass@@UAEHPADH@Z",
+  "evidence": "thunk-order name Get_Debug_String(char *, int) (binary.md 5.11): 248 of the 271 packet slots land, one name among 3.6M x 8 signatures; Print with any of 2.2M two-argument signatures: 0 (run 2026-12-04 PK); was GameEditorRequestPlanetUnitTypesPacketClass::Print",
+  "replaces": "?Print@GameEditorRequestPlanetUnitTypesPacketClass@@UAEHPADH@Z"
+ },
+ {
+  "address": "0x8611A0",
+  "symbol": "?Get_Debug_String@GameEditorPlanetUnitTypesPacketClass@@UAEHPADH@Z",
+  "evidence": "thunk-order name Get_Debug_String(char *, int) (binary.md 5.11): 248 of the 271 packet slots land, one name among 3.6M x 8 signatures; Print with any of 2.2M two-argument signatures: 0 (run 2026-12-04 PK); was GameEditorPlanetUnitTypesPacketClass::Print",
+  "replaces": "?Print@GameEditorPlanetUnitTypesPacketClass@@UAEHPADH@Z"
+ },
+ {
+  "address": "0x8613F0",
+  "symbol": "?Get_Debug_String@GameEditorRequestPlanetUnitDetailsPacketClass@@UAEHPADH@Z",
+  "evidence": "thunk-order name Get_Debug_String(char *, int) (binary.md 5.11): 248 of the 271 packet slots land, one name among 3.6M x 8 signatures; Print with any of 2.2M two-argument signatures: 0 (run 2026-12-04 PK); was GameEditorRequestPlanetUnitDetailsPacketClass::Print",
+  "replaces": "?Print@GameEditorRequestPlanetUnitDetailsPacketClass@@UAEHPADH@Z"
+ },
+ {
+  "address": "0x8616E0",
+  "symbol": "?Get_Debug_String@GameEditorPlanetUnitDetailsPacketClass@@UAEHPADH@Z",
+  "evidence": "thunk-order name Get_Debug_String(char *, int) (binary.md 5.11): 248 of the 271 packet slots land, one name among 3.6M x 8 signatures; Print with any of 2.2M two-argument signatures: 0 (run 2026-12-04 PK); was GameEditorPlanetUnitDetailsPacketClass::Print",
+  "replaces": "?Print@GameEditorPlanetUnitDetailsPacketClass@@UAEHPADH@Z"
+ },
+ {
+  "address": "0x861D30",
+  "symbol": "?Get_Debug_String@GameEditorRemovePacketClass@@UAEHPADH@Z",
+  "evidence": "thunk-order name Get_Debug_String(char *, int) (binary.md 5.11): 248 of the 271 packet slots land, one name among 3.6M x 8 signatures; Print with any of 2.2M two-argument signatures: 0 (run 2026-12-04 PK); was GameEditorRemovePacketClass::Print",
+  "replaces": "?Print@GameEditorRemovePacketClass@@UAEHPADH@Z"
+ },
+ {
+  "address": "0x861F30",
+  "symbol": "?Get_Debug_String@GameEditorSaveSectorPacketClass@@UAEHPADH@Z",
+  "evidence": "thunk-order name Get_Debug_String(char *, int) (binary.md 5.11): 248 of the 271 packet slots land, one name among 3.6M x 8 signatures; Print with any of 2.2M two-argument signatures: 0 (run 2026-12-04 PK); was GameEditorSaveSectorPacketClass::Print",
+  "replaces": "?Print@GameEditorSaveSectorPacketClass@@UAEHPADH@Z"
+ },
+ {
+  "address": "0x8622C0",
+  "symbol": "?Get_Debug_String@GameEditorSectorSavedPacketClass@@UAEHPADH@Z",
+  "evidence": "thunk-order name Get_Debug_String(char *, int) (binary.md 5.11): 248 of the 271 packet slots land, one name among 3.6M x 8 signatures; Print with any of 2.2M two-argument signatures: 0 (run 2026-12-04 PK); was GameEditorSectorSavedPacketClass::Print",
+  "replaces": "?Print@GameEditorSectorSavedPacketClass@@UAEHPADH@Z"
+ },
+ {
+  "address": "0x862650",
+  "symbol": "?Get_Debug_String@GameEditorRequestSpawnDefaultsPacketClass@@UAEHPADH@Z",
+  "evidence": "thunk-order name Get_Debug_String(char *, int) (binary.md 5.11): 248 of the 271 packet slots land, one name among 3.6M x 8 signatures; Print with any of 2.2M two-argument signatures: 0 (run 2026-12-04 PK); was GameEditorRequestSpawnDefaultsPacketClass::Print",
+  "replaces": "?Print@GameEditorRequestSpawnDefaultsPacketClass@@UAEHPADH@Z"
+ },
+ {
+  "address": "0x862920",
+  "symbol": "?Get_Debug_String@GameEditorSpawnDefaultsPacketClass@@UAEHPADH@Z",
+  "evidence": "thunk-order name Get_Debug_String(char *, int) (binary.md 5.11): 248 of the 271 packet slots land, one name among 3.6M x 8 signatures; Print with any of 2.2M two-argument signatures: 0 (run 2026-12-04 PK); was GameEditorSpawnDefaultsPacketClass::Print",
+  "replaces": "?Print@GameEditorSpawnDefaultsPacketClass@@UAEHPADH@Z"
+ },
+ {
+  "address": "0x863330",
+  "symbol": "?Get_Debug_String@GlobalAvatarListPacketClass@@UAEHPADH@Z",
+  "evidence": "thunk-order name Get_Debug_String(char *, int) (binary.md 5.11): 248 of the 271 packet slots land, one name among 3.6M x 8 signatures; Print with any of 2.2M two-argument signatures: 0 (run 2026-12-04 PK); was GlobalAvatarListPacketClass::Print",
+  "replaces": "?Print@GlobalAvatarListPacketClass@@UAEHPADH@Z"
+ },
+ {
+  "address": "0x8636C0",
+  "symbol": "?Get_Debug_String@GlobalConnectPacketClass@@UAEHPADH@Z",
+  "evidence": "thunk-order name Get_Debug_String(char *, int) (binary.md 5.11): 248 of the 271 packet slots land, one name among 3.6M x 8 signatures; Print with any of 2.2M two-argument signatures: 0 (run 2026-12-04 PK); was GlobalConnectPacketClass::Print",
+  "replaces": "?Print@GlobalConnectPacketClass@@UAEHPADH@Z"
+ },
+ {
+  "address": "0x863BB0",
+  "symbol": "?Get_Debug_String@GlobalContainerRequestPacketClass@@UAEHPADH@Z",
+  "evidence": "thunk-order name Get_Debug_String(char *, int) (binary.md 5.11): 248 of the 271 packet slots land, one name among 3.6M x 8 signatures; Print with any of 2.2M two-argument signatures: 0 (run 2026-12-04 PK); was GlobalContainerRequestPacketClass::Print",
+  "replaces": "?Print@GlobalContainerRequestPacketClass@@UAEHPADH@Z"
+ },
+ {
+  "address": "0x864030",
+  "symbol": "?Get_Debug_String@GlobalContainerResponsePacketClass@@UAEHPADH@Z",
+  "evidence": "thunk-order name Get_Debug_String(char *, int) (binary.md 5.11): 248 of the 271 packet slots land, one name among 3.6M x 8 signatures; Print with any of 2.2M two-argument signatures: 0 (run 2026-12-04 PK); was GlobalContainerResponsePacketClass::Print",
+  "replaces": "?Print@GlobalContainerResponsePacketClass@@UAEHPADH@Z"
+ },
+ {
+  "address": "0x864750",
+  "symbol": "?Get_Debug_String@GlobalCreateCharacterPacketClass@@UAEHPADH@Z",
+  "evidence": "thunk-order name Get_Debug_String(char *, int) (binary.md 5.11): 248 of the 271 packet slots land, one name among 3.6M x 8 signatures; Print with any of 2.2M two-argument signatures: 0 (run 2026-12-04 PK); was GlobalCreateCharacterPacketClass::Print",
+  "replaces": "?Print@GlobalCreateCharacterPacketClass@@UAEHPADH@Z"
+ },
+ {
+  "address": "0x8649B0",
+  "symbol": "?Get_Debug_String@GlobalDeleteCharacterPacketClass@@UAEHPADH@Z",
+  "evidence": "thunk-order name Get_Debug_String(char *, int) (binary.md 5.11): 248 of the 271 packet slots land, one name among 3.6M x 8 signatures; Print with any of 2.2M two-argument signatures: 0 (run 2026-12-04 PK); was GlobalDeleteCharacterPacketClass::Print",
+  "replaces": "?Print@GlobalDeleteCharacterPacketClass@@UAEHPADH@Z"
+ },
+ {
+  "address": "0x864FC0",
+  "symbol": "?Get_Debug_String@GlobalErrorPacketClass@@UAEHPADH@Z",
+  "evidence": "thunk-order name Get_Debug_String(char *, int) (binary.md 5.11): 248 of the 271 packet slots land, one name among 3.6M x 8 signatures; Print with any of 2.2M two-argument signatures: 0 (run 2026-12-04 PK); was GlobalErrorPacketClass::Print",
+  "replaces": "?Print@GlobalErrorPacketClass@@UAEHPADH@Z"
+ },
+ {
+  "address": "0x865390",
+  "symbol": "?Get_Debug_String@GlobalHelloPacketClass@@UAEHPADH@Z",
+  "evidence": "thunk-order name Get_Debug_String(char *, int) (binary.md 5.11): 248 of the 271 packet slots land, one name among 3.6M x 8 signatures; Print with any of 2.2M two-argument signatures: 0 (run 2026-12-04 PK); was GlobalHelloPacketClass::Print",
+  "replaces": "?Print@GlobalHelloPacketClass@@UAEHPADH@Z"
+ },
+ {
+  "address": "0x865800",
+  "symbol": "?Get_Debug_String@GlobalLockRequestPacketClass@@UAEHPADH@Z",
+  "evidence": "thunk-order name Get_Debug_String(char *, int) (binary.md 5.11): 248 of the 271 packet slots land, one name among 3.6M x 8 signatures; Print with any of 2.2M two-argument signatures: 0 (run 2026-12-04 PK); was GlobalLockRequestPacketClass::Print",
+  "replaces": "?Print@GlobalLockRequestPacketClass@@UAEHPADH@Z"
+ },
+ {
+  "address": "0x865AA0",
+  "symbol": "?Get_Debug_String@GlobalLockResponsePacketClass@@UAEHPADH@Z",
+  "evidence": "thunk-order name Get_Debug_String(char *, int) (binary.md 5.11): 248 of the 271 packet slots land, one name among 3.6M x 8 signatures; Print with any of 2.2M two-argument signatures: 0 (run 2026-12-04 PK); was GlobalLockResponsePacketClass::Print",
+  "replaces": "?Print@GlobalLockResponsePacketClass@@UAEHPADH@Z"
+ },
+ {
+  "address": "0x865D00",
+  "symbol": "?Get_Debug_String@GlobalLockReleasePacketClass@@UAEHPADH@Z",
+  "evidence": "thunk-order name Get_Debug_String(char *, int) (binary.md 5.11): 248 of the 271 packet slots land, one name among 3.6M x 8 signatures; Print with any of 2.2M two-argument signatures: 0 (run 2026-12-04 PK); was GlobalLockReleasePacketClass::Print",
+  "replaces": "?Print@GlobalLockReleasePacketClass@@UAEHPADH@Z"
+ },
+ {
+  "address": "0x866640",
+  "symbol": "?Get_Debug_String@GlobalLoginPacketClass@@UAEHPADH@Z",
+  "evidence": "thunk-order name Get_Debug_String(char *, int) (binary.md 5.11): 248 of the 271 packet slots land, one name among 3.6M x 8 signatures; Print with any of 2.2M two-argument signatures: 0 (run 2026-12-04 PK); was GlobalLoginPacketClass::Print",
+  "replaces": "?Print@GlobalLoginPacketClass@@UAEHPADH@Z"
+ },
+ {
+  "address": "0x866A60",
+  "symbol": "?Get_Debug_String@GlobalPlayerStatusPacketClass@@UAEHPADH@Z",
+  "evidence": "thunk-order name Get_Debug_String(char *, int) (binary.md 5.11): 248 of the 271 packet slots land, one name among 3.6M x 8 signatures; Print with any of 2.2M two-argument signatures: 0 (run 2026-12-04 PK); was GlobalPlayerStatusPacketClass::Print",
+  "replaces": "?Print@GlobalPlayerStatusPacketClass@@UAEHPADH@Z"
+ },
+ {
+  "address": "0x866DA0",
+  "symbol": "?Get_Debug_String@GlobalSetReferrerPacketClass@@UAEHPADH@Z",
+  "evidence": "thunk-order name Get_Debug_String(char *, int) (binary.md 5.11): 248 of the 271 packet slots land, one name among 3.6M x 8 signatures; Print with any of 2.2M two-argument signatures: 0 (run 2026-12-04 PK); was GlobalSetReferrerPacketClass::Print",
+  "replaces": "?Print@GlobalSetReferrerPacketClass@@UAEHPADH@Z"
+ },
+ {
+  "address": "0x866FB0",
+  "symbol": "?Get_Debug_String@GlobalSetReferrerResponsePacketClass@@UAEHPADH@Z",
+  "evidence": "thunk-order name Get_Debug_String(char *, int) (binary.md 5.11): 248 of the 271 packet slots land, one name among 3.6M x 8 signatures; Print with any of 2.2M two-argument signatures: 0 (run 2026-12-04 PK); was GlobalSetReferrerResponsePacketClass::Print",
+  "replaces": "?Print@GlobalSetReferrerResponsePacketClass@@UAEHPADH@Z"
+ },
+ {
+  "address": "0x8674B0",
+  "symbol": "?Get_Debug_String@Packet_00B3Class@@UAEHPADH@Z",
+  "evidence": "thunk-order name Get_Debug_String(char *, int) (binary.md 5.11): 248 of the 271 packet slots land, one name among 3.6M x 8 signatures; Print with any of 2.2M two-argument signatures: 0 (run 2026-12-04 PK); was Packet_00B3Class::Print",
+  "replaces": "?Print@Packet_00B3Class@@UAEHPADH@Z"
+ },
+ {
+  "address": "0x867800",
+  "symbol": "?Get_Debug_String@GlobalTicketPacketClass@@UAEHPADH@Z",
+  "evidence": "thunk-order name Get_Debug_String(char *, int) (binary.md 5.11): 248 of the 271 packet slots land, one name among 3.6M x 8 signatures; Print with any of 2.2M two-argument signatures: 0 (run 2026-12-04 PK); was GlobalTicketPacketClass::Print",
+  "replaces": "?Print@GlobalTicketPacketClass@@UAEHPADH@Z"
+ },
+ {
+  "address": "0x867A40",
+  "symbol": "?Get_Debug_String@GlobalTicketRequestPacketClass@@UAEHPADH@Z",
+  "evidence": "thunk-order name Get_Debug_String(char *, int) (binary.md 5.11): 248 of the 271 packet slots land, one name among 3.6M x 8 signatures; Print with any of 2.2M two-argument signatures: 0 (run 2026-12-04 PK); was GlobalTicketRequestPacketClass::Print",
+  "replaces": "?Print@GlobalTicketRequestPacketClass@@UAEHPADH@Z"
+ },
+ {
+  "address": "0x86F2E0",
+  "symbol": "?Get_Debug_String@CTARequestPacketClass@@UAEHPADH@Z",
+  "evidence": "thunk-order name Get_Debug_String(char *, int) (binary.md 5.11): 248 of the 271 packet slots land, one name among 3.6M x 8 signatures; Print with any of 2.2M two-argument signatures: 0 (run 2026-12-04 PK); was CTARequestPacketClass::Print",
+  "replaces": "?Print@CTARequestPacketClass@@UAEHPADH@Z"
+ },
+ {
+  "address": "0x86F5B0",
+  "symbol": "?Get_Debug_String@CTAResponsePacketClass@@UAEHPADH@Z",
+  "evidence": "thunk-order name Get_Debug_String(char *, int) (binary.md 5.11): 248 of the 271 packet slots land, one name among 3.6M x 8 signatures; Print with any of 2.2M two-argument signatures: 0 (run 2026-12-04 PK); was CTAResponsePacketClass::Print",
+  "replaces": "?Print@CTAResponsePacketClass@@UAEHPADH@Z"
+ },
+ {
+  "address": "0x86FCA0",
+  "symbol": "?Get_Debug_String@GMEditPlayerInventoryPacketClass@@UAEHPADH@Z",
+  "evidence": "thunk-order name Get_Debug_String(char *, int) (binary.md 5.11): 248 of the 271 packet slots land, one name among 3.6M x 8 signatures; Print with any of 2.2M two-argument signatures: 0 (run 2026-12-04 PK); was GMEditPlayerInventoryPacketClass::Print",
+  "replaces": "?Print@GMEditPlayerInventoryPacketClass@@UAEHPADH@Z"
+ },
+ {
+  "address": "0x870370",
+  "symbol": "?Get_Debug_String@GMViewMissionLogPacketClass@@UAEHPADH@Z",
+  "evidence": "thunk-order name Get_Debug_String(char *, int) (binary.md 5.11): 248 of the 271 packet slots land, one name among 3.6M x 8 signatures; Print with any of 2.2M two-argument signatures: 0 (run 2026-12-04 PK); was GMViewMissionLogPacketClass::Print",
+  "replaces": "?Print@GMViewMissionLogPacketClass@@UAEHPADH@Z"
+ },
+ {
+  "address": "0x870900",
+  "symbol": "?Get_Debug_String@ConfirmedActionOfferPacket@@UAEHPADH@Z",
+  "evidence": "thunk-order name Get_Debug_String(char *, int) (binary.md 5.11): 248 of the 271 packet slots land, one name among 3.6M x 8 signatures; Print with any of 2.2M two-argument signatures: 0 (run 2026-12-04 PK); was ConfirmedActionOfferPacket::Print",
+  "replaces": "?Print@ConfirmedActionOfferPacket@@UAEHPADH@Z"
+ },
+ {
+  "address": "0x870B90",
+  "symbol": "?Get_Debug_String@ConfirmedActionTimeoutPacket@@UAEHPADH@Z",
+  "evidence": "thunk-order name Get_Debug_String(char *, int) (binary.md 5.11): 248 of the 271 packet slots land, one name among 3.6M x 8 signatures; Print with any of 2.2M two-argument signatures: 0 (run 2026-12-04 PK); was ConfirmedActionTimeoutPacket::Print",
+  "replaces": "?Print@ConfirmedActionTimeoutPacket@@UAEHPADH@Z"
+ },
+ {
+  "address": "0x870E20",
+  "symbol": "?Get_Debug_String@ConfirmedActionResponsePacket@@UAEHPADH@Z",
+  "evidence": "thunk-order name Get_Debug_String(char *, int) (binary.md 5.11): 248 of the 271 packet slots land, one name among 3.6M x 8 signatures; Print with any of 2.2M two-argument signatures: 0 (run 2026-12-04 PK); was ConfirmedActionResponsePacket::Print",
+  "replaces": "?Print@ConfirmedActionResponsePacket@@UAEHPADH@Z"
+ },
+ {
+  "address": "0x8711E0",
+  "symbol": "?Get_Debug_String@GalaxyMapPacketClass@@UAEHPADH@Z",
+  "evidence": "thunk-order name Get_Debug_String(char *, int) (binary.md 5.11): 248 of the 271 packet slots land, one name among 3.6M x 8 signatures; Print with any of 2.2M two-argument signatures: 0 (run 2026-12-04 PK); was GalaxyMapPacketClass::Print",
+  "replaces": "?Print@GalaxyMapPacketClass@@UAEHPADH@Z"
+ },
+ {
+  "address": "0x8719C0",
+  "symbol": "?Get_Debug_String@GMDestroyItemRequestPacketClass@@UAEHPADH@Z",
+  "evidence": "thunk-order name Get_Debug_String(char *, int) (binary.md 5.11): 248 of the 271 packet slots land, one name among 3.6M x 8 signatures; Print with any of 2.2M two-argument signatures: 0 (run 2026-12-04 PK); was GMDestroyItemRequestPacketClass::Print",
+  "replaces": "?Print@GMDestroyItemRequestPacketClass@@UAEHPADH@Z"
+ },
+ {
+  "address": "0x871F00",
+  "symbol": "?Get_Debug_String@GMResetMissionRequestPacketClass@@UAEHPADH@Z",
+  "evidence": "thunk-order name Get_Debug_String(char *, int) (binary.md 5.11): 248 of the 271 packet slots land, one name among 3.6M x 8 signatures; Print with any of 2.2M two-argument signatures: 0 (run 2026-12-04 PK); was GMResetMissionRequestPacketClass::Print",
+  "replaces": "?Print@GMResetMissionRequestPacketClass@@UAEHPADH@Z"
+ },
+ {
+  "address": "0x872150",
+  "symbol": "?Get_Debug_String@IncapacitanceDetailsRequestPacket@@UAEHPADH@Z",
+  "evidence": "thunk-order name Get_Debug_String(char *, int) (binary.md 5.11): 248 of the 271 packet slots land, one name among 3.6M x 8 signatures; Print with any of 2.2M two-argument signatures: 0 (run 2026-12-04 PK); was IncapacitanceDetailsRequestPacket::Print",
+  "replaces": "?Print@IncapacitanceDetailsRequestPacket@@UAEHPADH@Z"
+ },
+ {
+  "address": "0x872390",
+  "symbol": "?Get_Debug_String@IncapacitanceDistressBeaconPacket@@UAEHPADH@Z",
+  "evidence": "thunk-order name Get_Debug_String(char *, int) (binary.md 5.11): 248 of the 271 packet slots land, one name among 3.6M x 8 signatures; Print with any of 2.2M two-argument signatures: 0 (run 2026-12-04 PK); was IncapacitanceDistressBeaconPacket::Print",
+  "replaces": "?Print@IncapacitanceDistressBeaconPacket@@UAEHPADH@Z"
+ },
+ {
+  "address": "0x8725C0",
+  "symbol": "?Get_Debug_String@Packet_008FClass@@UAEHPADH@Z",
+  "evidence": "thunk-order name Get_Debug_String(char *, int) (binary.md 5.11): 248 of the 271 packet slots land, one name among 3.6M x 8 signatures; Print with any of 2.2M two-argument signatures: 0 (run 2026-12-04 PK); was Packet_008FClass::Print",
+  "replaces": "?Print@Packet_008FClass@@UAEHPADH@Z"
+ },
+ {
+  "address": "0x873230",
+  "symbol": "?Get_Debug_String@IncapacitanceDetailsPacket@@UAEHPADH@Z",
+  "evidence": "thunk-order name Get_Debug_String(char *, int) (binary.md 5.11): 248 of the 271 packet slots land, one name among 3.6M x 8 signatures; Print with any of 2.2M two-argument signatures: 0 (run 2026-12-04 PK); was IncapacitanceDetailsPacket::Print",
+  "replaces": "?Print@IncapacitanceDetailsPacket@@UAEHPADH@Z"
+ },
+ {
+  "address": "0x873740",
+  "symbol": "?Get_Debug_String@IncapacitanceRescueConfirmationPacket@@UAEHPADH@Z",
+  "evidence": "thunk-order name Get_Debug_String(char *, int) (binary.md 5.11): 248 of the 271 packet slots land, one name among 3.6M x 8 signatures; Print with any of 2.2M two-argument signatures: 0 (run 2026-12-04 PK); was IncapacitanceRescueConfirmationPacket::Print",
+  "replaces": "?Print@IncapacitanceRescueConfirmationPacket@@UAEHPADH@Z"
+ },
+ {
+  "address": "0x8739A0",
+  "symbol": "?Get_Debug_String@LootHulkPermissionPacketClass@@UAEHPADH@Z",
+  "evidence": "thunk-order name Get_Debug_String(char *, int) (binary.md 5.11): 248 of the 271 packet slots land, one name among 3.6M x 8 signatures; Print with any of 2.2M two-argument signatures: 0 (run 2026-12-04 PK); was LootHulkPermissionPacketClass::Print",
+  "replaces": "?Print@LootHulkPermissionPacketClass@@UAEHPADH@Z"
+ },
+ {
+  "address": "0x873E10",
+  "symbol": "?Get_Debug_String@PlayerObjectRelationshipPacket@@UAEHPADH@Z",
+  "evidence": "thunk-order name Get_Debug_String(char *, int) (binary.md 5.11): 248 of the 271 packet slots land, one name among 3.6M x 8 signatures; Print with any of 2.2M two-argument signatures: 0 (run 2026-12-04 PK); was PlayerObjectRelationshipPacket::Print",
+  "replaces": "?Print@PlayerObjectRelationshipPacket@@UAEHPADH@Z"
+ },
+ {
+  "address": "0x874530",
+  "symbol": "?Get_Debug_String@PlayerObjectReactionUpdatePacket@@UAEHPADH@Z",
+  "evidence": "thunk-order name Get_Debug_String(char *, int) (binary.md 5.11): 248 of the 271 packet slots land, one name among 3.6M x 8 signatures; Print with any of 2.2M two-argument signatures: 0 (run 2026-12-04 PK); was PlayerObjectReactionUpdatePacket::Print",
+  "replaces": "?Print@PlayerObjectReactionUpdatePacket@@UAEHPADH@Z"
+ },
+ {
+  "address": "0x875020",
+  "symbol": "?Get_Debug_String@PlayerObjectIsAttackingUpdatePacket@@UAEHPADH@Z",
+  "evidence": "thunk-order name Get_Debug_String(char *, int) (binary.md 5.11): 248 of the 271 packet slots land, one name among 3.6M x 8 signatures; Print with any of 2.2M two-argument signatures: 0 (run 2026-12-04 PK); was PlayerObjectIsAttackingUpdatePacket::Print",
+  "replaces": "?Print@PlayerObjectIsAttackingUpdatePacket@@UAEHPADH@Z"
+ },
+ {
+  "address": "0x875CF0",
+  "symbol": "?Get_Debug_String@SubPartsPacket@@UAEHPADH@Z",
+  "evidence": "thunk-order name Get_Debug_String(char *, int) (binary.md 5.11): 248 of the 271 packet slots land, one name among 3.6M x 8 signatures; Print with any of 2.2M two-argument signatures: 0 (run 2026-12-04 PK); was SubPartsPacket::Print",
+  "replaces": "?Print@SubPartsPacket@@UAEHPADH@Z"
+ },
+ {
+  "address": "0x8765D0",
+  "symbol": "?Get_Debug_String@ActionPacketClass@@UAEHPADH@Z",
+  "evidence": "thunk-order name Get_Debug_String(char *, int) (binary.md 5.11): 248 of the 271 packet slots land, one name among 3.6M x 8 signatures; Print with any of 2.2M two-argument signatures: 0 (run 2026-12-04 PK); was ActionPacketClass::Print",
+  "replaces": "?Print@ActionPacketClass@@UAEHPADH@Z"
+ },
+ {
+  "address": "0x876980",
+  "symbol": "?Get_Debug_String@Action2PacketClass@@UAEHPADH@Z",
+  "evidence": "thunk-order name Get_Debug_String(char *, int) (binary.md 5.11): 248 of the 271 packet slots land, one name among 3.6M x 8 signatures; Print with any of 2.2M two-argument signatures: 0 (run 2026-12-04 PK); was Action2PacketClass::Print",
+  "replaces": "?Print@Action2PacketClass@@UAEHPADH@Z"
+ },
+ {
+  "address": "0x876CC0",
+  "symbol": "?Get_Debug_String@CreateAttachmentPacketClass@@UAEHPADH@Z",
+  "evidence": "thunk-order name Get_Debug_String(char *, int) (binary.md 5.11): 248 of the 271 packet slots land, one name among 3.6M x 8 signatures; Print with any of 2.2M two-argument signatures: 0 (run 2026-12-04 PK); was CreateAttachmentPacketClass::Print",
+  "replaces": "?Print@CreateAttachmentPacketClass@@UAEHPADH@Z"
+ },
+ {
+  "address": "0x8770A0",
+  "symbol": "?Get_Debug_String@AuxDataPacketClass@@UAEHPADH@Z",
+  "evidence": "thunk-order name Get_Debug_String(char *, int) (binary.md 5.11): 248 of the 271 packet slots land, one name among 3.6M x 8 signatures; Print with any of 2.2M two-argument signatures: 0 (run 2026-12-04 PK); was AuxDataPacketClass::Print",
+  "replaces": "?Print@AuxDataPacketClass@@UAEHPADH@Z"
+ },
+ {
+  "address": "0x8775E0",
+  "symbol": "?Get_Debug_String@ClientAvatarPacketClass@@UAEHPADH@Z",
+  "evidence": "thunk-order name Get_Debug_String(char *, int) (binary.md 5.11): 248 of the 271 packet slots land, one name among 3.6M x 8 signatures; Print with any of 2.2M two-argument signatures: 0 (run 2026-12-04 PK); was ClientAvatarPacketClass::Print",
+  "replaces": "?Print@ClientAvatarPacketClass@@UAEHPADH@Z"
+ },
+ {
+  "address": "0x877C10",
+  "symbol": "?Get_Debug_String@AvatarDescPacketClass@@UAEHPADH@Z",
+  "evidence": "thunk-order name Get_Debug_String(char *, int) (binary.md 5.11): 248 of the 271 packet slots land, one name among 3.6M x 8 signatures; Print with any of 2.2M two-argument signatures: 0 (run 2026-12-04 PK); was AvatarDescPacketClass::Print",
+  "replaces": "?Print@AvatarDescPacketClass@@UAEHPADH@Z"
+ },
+ {
+  "address": "0x877F80",
+  "symbol": "?Get_Debug_String@BroadcastPacketClass@@UAEHPADH@Z",
+  "evidence": "thunk-order name Get_Debug_String(char *, int) (binary.md 5.11): 248 of the 271 packet slots land, one name among 3.6M x 8 signatures; Print with any of 2.2M two-argument signatures: 0 (run 2026-12-04 PK); was BroadcastPacketClass::Print",
+  "replaces": "?Print@BroadcastPacketClass@@UAEHPADH@Z"
+ },
+ {
+  "address": "0x878210",
+  "symbol": "?Get_Debug_String@ReferralPointsAvailablePacketClass@@UAEHPADH@Z",
+  "evidence": "thunk-order name Get_Debug_String(char *, int) (binary.md 5.11): 248 of the 271 packet slots land, one name among 3.6M x 8 signatures; Print with any of 2.2M two-argument signatures: 0 (run 2026-12-04 PK); was ReferralPointsAvailablePacketClass::Print",
+  "replaces": "?Print@ReferralPointsAvailablePacketClass@@UAEHPADH@Z"
+ },
+ {
+  "address": "0x878560",
+  "symbol": "?Get_Debug_String@CameraControlPacketClass@@UAEHPADH@Z",
+  "evidence": "thunk-order name Get_Debug_String(char *, int) (binary.md 5.11): 248 of the 271 packet slots land, one name among 3.6M x 8 signatures; Print with any of 2.2M two-argument signatures: 0 (run 2026-12-04 PK); was CameraControlPacketClass::Print",
+  "replaces": "?Print@CameraControlPacketClass@@UAEHPADH@Z"
+ },
+ {
+  "address": "0x8789B0",
+  "symbol": "?Get_Debug_String@ClientChatPacketClass@@UAEHPADH@Z",
+  "evidence": "thunk-order name Get_Debug_String(char *, int) (binary.md 5.11): 248 of the 271 packet slots land, one name among 3.6M x 8 signatures; Print with any of 2.2M two-argument signatures: 0 (run 2026-12-04 PK); was ClientChatPacketClass::Print",
+  "replaces": "?Print@ClientChatPacketClass@@UAEHPADH@Z"
+ },
+ {
+  "address": "0x878F30",
+  "symbol": "?Get_Debug_String@ClientChatRequestPacketClass@@UAEHPADH@Z",
+  "evidence": "thunk-order name Get_Debug_String(char *, int) (binary.md 5.11): 248 of the 271 packet slots land, one name among 3.6M x 8 signatures; Print with any of 2.2M two-argument signatures: 0 (run 2026-12-04 PK); was ClientChatRequestPacketClass::Print",
+  "replaces": "?Print@ClientChatRequestPacketClass@@UAEHPADH@Z"
+ },
+ {
+  "address": "0x8795F0",
+  "symbol": "?Get_Debug_String@ClientChatEventPacketClass@@UAEHPADH@Z",
+  "evidence": "thunk-order name Get_Debug_String(char *, int) (binary.md 5.11): 248 of the 271 packet slots land, one name among 3.6M x 8 signatures; Print with any of 2.2M two-argument signatures: 0 (run 2026-12-04 PK); was ClientChatEventPacketClass::Print",
+  "replaces": "?Print@ClientChatEventPacketClass@@UAEHPADH@Z"
+ },
+ {
+  "address": "0x87A220",
+  "symbol": "?Get_Debug_String@ClientChatListPacketClass@@UAEHPADH@Z",
+  "evidence": "thunk-order name Get_Debug_String(char *, int) (binary.md 5.11): 248 of the 271 packet slots land, one name among 3.6M x 8 signatures; Print with any of 2.2M two-argument signatures: 0 (run 2026-12-04 PK); was ClientChatListPacketClass::Print",
+  "replaces": "?Print@ClientChatListPacketClass@@UAEHPADH@Z"
+ },
+ {
+  "address": "0x87A8E0",
+  "symbol": "?Get_Debug_String@ClientChatErrorPacketClass@@UAEHPADH@Z",
+  "evidence": "thunk-order name Get_Debug_String(char *, int) (binary.md 5.11): 248 of the 271 packet slots land, one name among 3.6M x 8 signatures; Print with any of 2.2M two-argument signatures: 0 (run 2026-12-04 PK); was ClientChatErrorPacketClass::Print",
+  "replaces": "?Print@ClientChatErrorPacketClass@@UAEHPADH@Z"
+ },
+ {
+  "address": "0x87AC70",
+  "symbol": "?Get_Debug_String@ChatBasicRequestPacketClass@@UAEHPADH@Z",
+  "evidence": "thunk-order name Get_Debug_String(char *, int) (binary.md 5.11): 248 of the 271 packet slots land, one name among 3.6M x 8 signatures; Print with any of 2.2M two-argument signatures: 0 (run 2026-12-04 PK); was ChatBasicRequestPacketClass::Print",
+  "replaces": "?Print@ChatBasicRequestPacketClass@@UAEHPADH@Z"
+ },
+ {
+  "address": "0x87B640",
+  "symbol": "?Get_Debug_String@ChatProxyLoginPacketClass@@UAEHPADH@Z",
+  "evidence": "thunk-order name Get_Debug_String(char *, int) (binary.md 5.11): 248 of the 271 packet slots land, one name among 3.6M x 8 signatures; Print with any of 2.2M two-argument signatures: 0 (run 2026-12-04 PK); was ChatProxyLoginPacketClass::Print",
+  "replaces": "?Print@ChatProxyLoginPacketClass@@UAEHPADH@Z"
+ },
+ {
+  "address": "0x87C160",
+  "symbol": "?Get_Debug_String@ChatProxyRequestPacketClass@@UAEHPADH@Z",
+  "evidence": "thunk-order name Get_Debug_String(char *, int) (binary.md 5.11): 248 of the 271 packet slots land, one name among 3.6M x 8 signatures; Print with any of 2.2M two-argument signatures: 0 (run 2026-12-04 PK); was ChatProxyRequestPacketClass::Print",
+  "replaces": "?Print@ChatProxyRequestPacketClass@@UAEHPADH@Z"
+ },
+ {
+  "address": "0x87C3C0",
+  "symbol": "?Get_Debug_String@ChatProxyResponsePacketClass@@UAEHPADH@Z",
+  "evidence": "thunk-order name Get_Debug_String(char *, int) (binary.md 5.11): 248 of the 271 packet slots land, one name among 3.6M x 8 signatures; Print with any of 2.2M two-argument signatures: 0 (run 2026-12-04 PK); was ChatProxyResponsePacketClass::Print",
+  "replaces": "?Print@ChatProxyResponsePacketClass@@UAEHPADH@Z"
+ },
+ {
+  "address": "0x87D150",
+  "symbol": "?Get_Debug_String@ChatProxyResponseListPacketClass@@UAEHPADH@Z",
+  "evidence": "thunk-order name Get_Debug_String(char *, int) (binary.md 5.11): 248 of the 271 packet slots land, one name among 3.6M x 8 signatures; Print with any of 2.2M two-argument signatures: 0 (run 2026-12-04 PK); was ChatProxyResponseListPacketClass::Print",
+  "replaces": "?Print@ChatProxyResponseListPacketClass@@UAEHPADH@Z"
+ },
+ {
+  "address": "0x87DA90",
+  "symbol": "?Get_Debug_String@ChatProxyEventPacketClass@@UAEHPADH@Z",
+  "evidence": "thunk-order name Get_Debug_String(char *, int) (binary.md 5.11): 248 of the 271 packet slots land, one name among 3.6M x 8 signatures; Print with any of 2.2M two-argument signatures: 0 (run 2026-12-04 PK); was ChatProxyEventPacketClass::Print",
+  "replaces": "?Print@ChatProxyEventPacketClass@@UAEHPADH@Z"
+ },
+ {
+  "address": "0x87E2E0",
+  "symbol": "?Get_Debug_String@ChatstreamPacketClass@@UAEHPADH@Z",
+  "evidence": "thunk-order name Get_Debug_String(char *, int) (binary.md 5.11): 248 of the 271 packet slots land, one name among 3.6M x 8 signatures; Print with any of 2.2M two-argument signatures: 0 (run 2026-12-04 PK); was ChatstreamPacketClass::Print",
+  "replaces": "?Print@ChatstreamPacketClass@@UAEHPADH@Z"
+ },
+ {
+  "address": "0x87E730",
+  "symbol": "?Get_Debug_String@ChangeBaseAssetPacketClass@@UAEHPADH@Z",
+  "evidence": "thunk-order name Get_Debug_String(char *, int) (binary.md 5.11): 248 of the 271 packet slots land, one name among 3.6M x 8 signatures; Print with any of 2.2M two-argument signatures: 0 (run 2026-12-04 PK); was ChangeBaseAssetPacketClass::Print",
+  "replaces": "?Print@ChangeBaseAssetPacketClass@@UAEHPADH@Z"
+ },
+ {
+  "address": "0x87EA00",
+  "symbol": "?Get_Debug_String@ClickIndicatorPacketClass@@UAEHPADH@Z",
+  "evidence": "thunk-order name Get_Debug_String(char *, int) (binary.md 5.11): 248 of the 271 packet slots land, one name among 3.6M x 8 signatures; Print with any of 2.2M two-argument signatures: 0 (run 2026-12-04 PK); was ClickIndicatorPacketClass::Print",
+  "replaces": "?Print@ClickIndicatorPacketClass@@UAEHPADH@Z"
+ },
+ {
+  "address": "0x87EE60",
+  "symbol": "?Get_Debug_String@NoteListPacketClass@@UAEHPADH@Z",
+  "evidence": "thunk-order name Get_Debug_String(char *, int) (binary.md 5.11): 248 of the 271 packet slots land, one name among 3.6M x 8 signatures; Print with any of 2.2M two-argument signatures: 0 (run 2026-12-04 PK); was NoteListPacketClass::Print",
+  "replaces": "?Print@NoteListPacketClass@@UAEHPADH@Z"
+ },
+ {
+  "address": "0x87F200",
+  "symbol": "?Get_Debug_String@NoteContentPacketClass@@UAEHPADH@Z",
+  "evidence": "thunk-order name Get_Debug_String(char *, int) (binary.md 5.11): 248 of the 271 packet slots land, one name among 3.6M x 8 signatures; Print with any of 2.2M two-argument signatures: 0 (run 2026-12-04 PK); was NoteContentPacketClass::Print",
+  "replaces": "?Print@NoteContentPacketClass@@UAEHPADH@Z"
+ },
+ {
+  "address": "0x87F8A0",
+  "symbol": "?Get_Debug_String@ColorizationPacketClass@@UAEHPADH@Z",
+  "evidence": "thunk-order name Get_Debug_String(char *, int) (binary.md 5.11): 248 of the 271 packet slots land, one name among 3.6M x 8 signatures; Print with any of 2.2M two-argument signatures: 0 (run 2026-12-04 PK); was ColorizationPacketClass::Print",
+  "replaces": "?Print@ColorizationPacketClass@@UAEHPADH@Z"
+ },
+ {
+  "address": "0x87FC50",
+  "symbol": "?Get_Debug_String@CreatePacketClass@@UAEHPADH@Z",
+  "evidence": "thunk-order name Get_Debug_String(char *, int) (binary.md 5.11): 248 of the 271 packet slots land, one name among 3.6M x 8 signatures; Print with any of 2.2M two-argument signatures: 0 (run 2026-12-04 PK); was CreatePacketClass::Print",
+  "replaces": "?Print@CreatePacketClass@@UAEHPADH@Z"
+ },
+ {
+  "address": "0x87FEF0",
+  "symbol": "?Get_Debug_String@SetClientTypePacketClass@@UAEHPADH@Z",
+  "evidence": "thunk-order name Get_Debug_String(char *, int) (binary.md 5.11): 248 of the 271 packet slots land, one name among 3.6M x 8 signatures; Print with any of 2.2M two-argument signatures: 0 (run 2026-12-04 PK); was SetClientTypePacketClass::Print",
+  "replaces": "?Print@SetClientTypePacketClass@@UAEHPADH@Z"
+ },
+ {
+  "address": "0x880240",
+  "symbol": "?Get_Debug_String@DamagePacketClass@@UAEHPADH@Z",
+  "evidence": "thunk-order name Get_Debug_String(char *, int) (binary.md 5.11): 248 of the 271 packet slots land, one name among 3.6M x 8 signatures; Print with any of 2.2M two-argument signatures: 0 (run 2026-12-04 PK); was DamagePacketClass::Print",
+  "replaces": "?Print@DamagePacketClass@@UAEHPADH@Z"
+ },
+ {
+  "address": "0x880500",
+  "symbol": "?Get_Debug_String@DebugPacketClass@@UAEHPADH@Z",
+  "evidence": "thunk-order name Get_Debug_String(char *, int) (binary.md 5.11): 248 of the 271 packet slots land, one name among 3.6M x 8 signatures; Print with any of 2.2M two-argument signatures: 0 (run 2026-12-04 PK); was DebugPacketClass::Print",
+  "replaces": "?Print@DebugPacketClass@@UAEHPADH@Z"
+ },
+ {
+  "address": "0x880D50",
+  "symbol": "?Get_Debug_String@DecalPacketClass@@UAEHPADH@Z",
+  "evidence": "thunk-order name Get_Debug_String(char *, int) (binary.md 5.11): 248 of the 271 packet slots land, one name among 3.6M x 8 signatures; Print with any of 2.2M two-argument signatures: 0 (run 2026-12-04 PK); was DecalPacketClass::Print",
+  "replaces": "?Print@DecalPacketClass@@UAEHPADH@Z"
+ },
+ {
+  "address": "0x8810A0",
+  "symbol": "?Get_Debug_String@NameDecalPacketClass@@UAEHPADH@Z",
+  "evidence": "thunk-order name Get_Debug_String(char *, int) (binary.md 5.11): 248 of the 271 packet slots land, one name among 3.6M x 8 signatures; Print with any of 2.2M two-argument signatures: 0 (run 2026-12-04 PK); was NameDecalPacketClass::Print",
+  "replaces": "?Print@NameDecalPacketClass@@UAEHPADH@Z"
+ },
+ {
+  "address": "0x881620",
+  "symbol": "?Get_Debug_String@DialogPacketClass@@UAEHPADH@Z",
+  "evidence": "thunk-order name Get_Debug_String(char *, int) (binary.md 5.11): 248 of the 271 packet slots land, one name among 3.6M x 8 signatures; Print with any of 2.2M two-argument signatures: 0 (run 2026-12-04 PK); was DialogPacketClass::Print",
+  "replaces": "?Print@DialogPacketClass@@UAEHPADH@Z"
+ },
+ {
+  "address": "0x881C30",
+  "symbol": "?Get_Debug_String@DirLockRequestPacketClass@@UAEHPADH@Z",
+  "evidence": "thunk-order name Get_Debug_String(char *, int) (binary.md 5.11): 248 of the 271 packet slots land, one name among 3.6M x 8 signatures; Print with any of 2.2M two-argument signatures: 0 (run 2026-12-04 PK); was DirLockRequestPacketClass::Print",
+  "replaces": "?Print@DirLockRequestPacketClass@@UAEHPADH@Z"
+ },
+ {
+  "address": "0x881F90",
+  "symbol": "?Get_Debug_String@DirLockResponseSectorPacketClass@@UAEHPADH@Z",
+  "evidence": "thunk-order name Get_Debug_String(char *, int) (binary.md 5.11): 248 of the 271 packet slots land, one name among 3.6M x 8 signatures; Print with any of 2.2M two-argument signatures: 0 (run 2026-12-04 PK); was DirLockResponseSectorPacketClass::Print",
+  "replaces": "?Print@DirLockResponseSectorPacketClass@@UAEHPADH@Z"
+ },
+ {
+  "address": "0x882320",
+  "symbol": "?Get_Debug_String@DirLockResponseGlobalPacketClass@@UAEHPADH@Z",
+  "evidence": "thunk-order name Get_Debug_String(char *, int) (binary.md 5.11): 248 of the 271 packet slots land, one name among 3.6M x 8 signatures; Print with any of 2.2M two-argument signatures: 0 (run 2026-12-04 PK); was DirLockResponseGlobalPacketClass::Print",
+  "replaces": "?Print@DirLockResponseGlobalPacketClass@@UAEHPADH@Z"
+ },
+ {
+  "address": "0x882650",
+  "symbol": "?Get_Debug_String@DirLockReleasePacketClass@@UAEHPADH@Z",
+  "evidence": "thunk-order name Get_Debug_String(char *, int) (binary.md 5.11): 248 of the 271 packet slots land, one name among 3.6M x 8 signatures; Print with any of 2.2M two-argument signatures: 0 (run 2026-12-04 PK); was DirLockReleasePacketClass::Print",
+  "replaces": "?Print@DirLockReleasePacketClass@@UAEHPADH@Z"
+ },
+ {
+  "address": "0x883250",
+  "symbol": "?Get_Debug_String@ObjectEffectPacketClass@@UAEHPADH@Z",
+  "evidence": "thunk-order name Get_Debug_String(char *, int) (binary.md 5.11): 248 of the 271 packet slots land, one name among 3.6M x 8 signatures; Print with any of 2.2M two-argument signatures: 0 (run 2026-12-04 PK); was ObjectEffectPacketClass::Print",
+  "replaces": "?Print@ObjectEffectPacketClass@@UAEHPADH@Z"
+ },
+ {
+  "address": "0x883700",
+  "symbol": "?Get_Debug_String@PointEffectPacketClass@@UAEHPADH@Z",
+  "evidence": "thunk-order name Get_Debug_String(char *, int) (binary.md 5.11): 248 of the 271 packet slots land, one name among 3.6M x 8 signatures; Print with any of 2.2M two-argument signatures: 0 (run 2026-12-04 PK); was PointEffectPacketClass::Print",
+  "replaces": "?Print@PointEffectPacketClass@@UAEHPADH@Z"
+ },
+ {
+  "address": "0x884410",
+  "symbol": "?Get_Debug_String@ObjectToObjectEffectPacketClass@@UAEHPADH@Z",
+  "evidence": "thunk-order name Get_Debug_String(char *, int) (binary.md 5.11): 248 of the 271 packet slots land, one name among 3.6M x 8 signatures; Print with any of 2.2M two-argument signatures: 0 (run 2026-12-04 PK); was ObjectToObjectEffectPacketClass::Print",
+  "replaces": "?Print@ObjectToObjectEffectPacketClass@@UAEHPADH@Z"
+ },
+ {
+  "address": "0x884C80",
+  "symbol": "?Get_Debug_String@ObjectToEffectEffectPacketClass@@UAEHPADH@Z",
+  "evidence": "thunk-order name Get_Debug_String(char *, int) (binary.md 5.11): 248 of the 271 packet slots land, one name among 3.6M x 8 signatures; Print with any of 2.2M two-argument signatures: 0 (run 2026-12-04 PK); was ObjectToEffectEffectPacketClass::Print",
+  "replaces": "?Print@ObjectToEffectEffectPacketClass@@UAEHPADH@Z"
+ },
+ {
+  "address": "0x885460",
+  "symbol": "?Get_Debug_String@ObjectToPointEffectPacketClass@@UAEHPADH@Z",
+  "evidence": "thunk-order name Get_Debug_String(char *, int) (binary.md 5.11): 248 of the 271 packet slots land, one name among 3.6M x 8 signatures; Print with any of 2.2M two-argument signatures: 0 (run 2026-12-04 PK); was ObjectToPointEffectPacketClass::Print",
+  "replaces": "?Print@ObjectToPointEffectPacketClass@@UAEHPADH@Z"
+ },
+ {
+  "address": "0x885C70",
+  "symbol": "?Get_Debug_String@ObjectToObjectDurationLinkedEffectPacketClass@@UAEHPADH@Z",
+  "evidence": "thunk-order name Get_Debug_String(char *, int) (binary.md 5.11): 248 of the 271 packet slots land, one name among 3.6M x 8 signatures; Print with any of 2.2M two-argument signatures: 0 (run 2026-12-04 PK); was ObjectToObjectDurationLinkedEffectPacketClass::Print",
+  "replaces": "?Print@ObjectToObjectDurationLinkedEffectPacketClass@@UAEHPADH@Z"
+ },
+ {
+  "address": "0x885FA0",
+  "symbol": "?Get_Debug_String@RemoveEffectPacketClass@@UAEHPADH@Z",
+  "evidence": "thunk-order name Get_Debug_String(char *, int) (binary.md 5.11): 248 of the 271 packet slots land, one name among 3.6M x 8 signatures; Print with any of 2.2M two-argument signatures: 0 (run 2026-12-04 PK); was RemoveEffectPacketClass::Print",
+  "replaces": "?Print@RemoveEffectPacketClass@@UAEHPADH@Z"
+ },
+ {
+  "address": "0x886230",
+  "symbol": "?Get_Debug_String@TriggerEmotePacketClass@@UAEHPADH@Z",
+  "evidence": "thunk-order name Get_Debug_String(char *, int) (binary.md 5.11): 248 of the 271 packet slots land, one name among 3.6M x 8 signatures; Print with any of 2.2M two-argument signatures: 0 (run 2026-12-04 PK); was TriggerEmotePacketClass::Print",
+  "replaces": "?Print@TriggerEmotePacketClass@@UAEHPADH@Z"
+ },
+ {
+  "address": "0x886510",
+  "symbol": "?Get_Debug_String@NotifyEmotePacketClass@@UAEHPADH@Z",
+  "evidence": "thunk-order name Get_Debug_String(char *, int) (binary.md 5.11): 248 of the 271 packet slots land, one name among 3.6M x 8 signatures; Print with any of 2.2M two-argument signatures: 0 (run 2026-12-04 PK); was NotifyEmotePacketClass::Print",
+  "replaces": "?Print@NotifyEmotePacketClass@@UAEHPADH@Z"
+ },
+ {
+  "address": "0x886B30",
+  "symbol": "?Get_Debug_String@FindMemberPacketClass@@UAEHPADH@Z",
+  "evidence": "thunk-order name Get_Debug_String(char *, int) (binary.md 5.11): 248 of the 271 packet slots land, one name among 3.6M x 8 signatures; Print with any of 2.2M two-argument signatures: 0 (run 2026-12-04 PK); was FindMemberPacketClass::Print",
+  "replaces": "?Print@FindMemberPacketClass@@UAEHPADH@Z"
+ },
+ {
+  "address": "0x886F30",
+  "symbol": "?Get_Debug_String@FindPlayerRequestPacketClass@@UAEHPADH@Z",
+  "evidence": "thunk-order name Get_Debug_String(char *, int) (binary.md 5.11): 248 of the 271 packet slots land, one name among 3.6M x 8 signatures; Print with any of 2.2M two-argument signatures: 0 (run 2026-12-04 PK); was FindPlayerRequestPacketClass::Print",
+  "replaces": "?Print@FindPlayerRequestPacketClass@@UAEHPADH@Z"
+ },
+ {
+  "address": "0x887230",
+  "symbol": "?Get_Debug_String@FindPlayerResponsePacketClass@@UAEHPADH@Z",
+  "evidence": "thunk-order name Get_Debug_String(char *, int) (binary.md 5.11): 248 of the 271 packet slots land, one name among 3.6M x 8 signatures; Print with any of 2.2M two-argument signatures: 0 (run 2026-12-04 PK); was FindPlayerResponsePacketClass::Print",
+  "replaces": "?Print@FindPlayerResponsePacketClass@@UAEHPADH@Z"
+ },
+ {
+  "address": "0x887500",
+  "symbol": "?Get_Debug_String@FirePacketClass@@UAEHPADH@Z",
+  "evidence": "thunk-order name Get_Debug_String(char *, int) (binary.md 5.11): 248 of the 271 packet slots land, one name among 3.6M x 8 signatures; Print with any of 2.2M two-argument signatures: 0 (run 2026-12-04 PK); was FirePacketClass::Print",
+  "replaces": "?Print@FirePacketClass@@UAEHPADH@Z"
+ },
+ {
+  "address": "0x887C30",
+  "symbol": "?Get_Debug_String@GadgetPacketClass@@UAEHPADH@Z",
+  "evidence": "thunk-order name Get_Debug_String(char *, int) (binary.md 5.11): 248 of the 271 packet slots land, one name among 3.6M x 8 signatures; Print with any of 2.2M two-argument signatures: 0 (run 2026-12-04 PK); was GadgetPacketClass::Print",
+  "replaces": "?Print@GadgetPacketClass@@UAEHPADH@Z"
+ },
+ {
+  "address": "0x888290",
+  "symbol": "?Get_Debug_String@GPSRequestPacketClass@@UAEHPADH@Z",
+  "evidence": "thunk-order name Get_Debug_String(char *, int) (binary.md 5.11): 248 of the 271 packet slots land, one name among 3.6M x 8 signatures; Print with any of 2.2M two-argument signatures: 0 (run 2026-12-04 PK); was GPSRequestPacketClass::Print",
+  "replaces": "?Print@GPSRequestPacketClass@@UAEHPADH@Z"
+ },
+ {
+  "address": "0x888640",
+  "symbol": "?Get_Debug_String@GPSResponsePacketClass@@UAEHPADH@Z",
+  "evidence": "thunk-order name Get_Debug_String(char *, int) (binary.md 5.11): 248 of the 271 packet slots land, one name among 3.6M x 8 signatures; Print with any of 2.2M two-argument signatures: 0 (run 2026-12-04 PK); was GPSResponsePacketClass::Print",
+  "replaces": "?Print@GPSResponsePacketClass@@UAEHPADH@Z"
+ },
+ {
+  "address": "0x888AA0",
+  "symbol": "?Get_Debug_String@GroupPacketClass@@UAEHPADH@Z",
+  "evidence": "thunk-order name Get_Debug_String(char *, int) (binary.md 5.11): 248 of the 271 packet slots land, one name among 3.6M x 8 signatures; Print with any of 2.2M two-argument signatures: 0 (run 2026-12-04 PK); was GroupPacketClass::Print",
+  "replaces": "?Print@GroupPacketClass@@UAEHPADH@Z"
+ },
+ {
+  "address": "0x889840",
+  "symbol": "?Get_Debug_String@Packet_00ADClass@@UAEHPADH@Z",
+  "evidence": "thunk-order name Get_Debug_String(char *, int) (binary.md 5.11): 248 of the 271 packet slots land, one name among 3.6M x 8 signatures; Print with any of 2.2M two-argument signatures: 0 (run 2026-12-04 PK); was Packet_00ADClass::Print",
+  "replaces": "?Print@Packet_00ADClass@@UAEHPADH@Z"
+ },
+ {
+  "address": "0x889B10",
+  "symbol": "?Get_Debug_String@GroupServerRequestPacketClass@@UAEHPADH@Z",
+  "evidence": "thunk-order name Get_Debug_String(char *, int) (binary.md 5.11): 248 of the 271 packet slots land, one name among 3.6M x 8 signatures; Print with any of 2.2M two-argument signatures: 0 (run 2026-12-04 PK); was GroupServerRequestPacketClass::Print",
+  "replaces": "?Print@GroupServerRequestPacketClass@@UAEHPADH@Z"
+ },
+ {
+  "address": "0x889D70",
+  "symbol": "?Get_Debug_String@GroupServerResponsePacketClass@@UAEHPADH@Z",
+  "evidence": "thunk-order name Get_Debug_String(char *, int) (binary.md 5.11): 248 of the 271 packet slots land, one name among 3.6M x 8 signatures; Print with any of 2.2M two-argument signatures: 0 (run 2026-12-04 PK); was GroupServerResponsePacketClass::Print",
+  "replaces": "?Print@GroupServerResponsePacketClass@@UAEHPADH@Z"
+ },
+ {
+  "address": "0x88A530",
+  "symbol": "?Get_Debug_String@GroupServerCreatePacketClass@@UAEHPADH@Z",
+  "evidence": "thunk-order name Get_Debug_String(char *, int) (binary.md 5.11): 248 of the 271 packet slots land, one name among 3.6M x 8 signatures; Print with any of 2.2M two-argument signatures: 0 (run 2026-12-04 PK); was GroupServerCreatePacketClass::Print",
+  "replaces": "?Print@GroupServerCreatePacketClass@@UAEHPADH@Z"
+ },
+ {
+  "address": "0x88AE70",
+  "symbol": "?Get_Debug_String@GroupServerUpdatePacketClass@@UAEHPADH@Z",
+  "evidence": "thunk-order name Get_Debug_String(char *, int) (binary.md 5.11): 248 of the 271 packet slots land, one name among 3.6M x 8 signatures; Print with any of 2.2M two-argument signatures: 0 (run 2026-12-04 PK); was GroupServerUpdatePacketClass::Print",
+  "replaces": "?Print@GroupServerUpdatePacketClass@@UAEHPADH@Z"
+ },
+ {
+  "address": "0x88C0F0",
+  "symbol": "?Get_Debug_String@GuildSimpleSectorClientPacket@@UAEHPADH@Z",
+  "evidence": "thunk-order name Get_Debug_String(char *, int) (binary.md 5.11): 248 of the 271 packet slots land, one name among 3.6M x 8 signatures; Print with any of 2.2M two-argument signatures: 0 (run 2026-12-04 PK); was GuildSimpleSectorClientPacket::Print",
+  "replaces": "?Print@GuildSimpleSectorClientPacket@@UAEHPADH@Z"
+ },
+ {
+  "address": "0x88C500",
+  "symbol": "?Get_Debug_String@GuildSimpleClientSectorPacket@@UAEHPADH@Z",
+  "evidence": "thunk-order name Get_Debug_String(char *, int) (binary.md 5.11): 248 of the 271 packet slots land, one name among 3.6M x 8 signatures; Print with any of 2.2M two-argument signatures: 0 (run 2026-12-04 PK); was GuildSimpleClientSectorPacket::Print",
+  "replaces": "?Print@GuildSimpleClientSectorPacket@@UAEHPADH@Z"
+ },
+ {
+  "address": "0x88C910",
+  "symbol": "?Get_Debug_String@GuildLeaderAcceptClientPacket@@UAEHPADH@Z",
+  "evidence": "thunk-order name Get_Debug_String(char *, int) (binary.md 5.11): 248 of the 271 packet slots land, one name among 3.6M x 8 signatures; Print with any of 2.2M two-argument signatures: 0 (run 2026-12-04 PK); was GuildLeaderAcceptClientPacket::Print",
+  "replaces": "?Print@GuildLeaderAcceptClientPacket@@UAEHPADH@Z"
+ },
+ {
+  "address": "0x88CDE0",
+  "symbol": "?Get_Debug_String@GuildRecruitConfirmSectorPacket@@UAEHPADH@Z",
+  "evidence": "thunk-order name Get_Debug_String(char *, int) (binary.md 5.11): 248 of the 271 packet slots land, one name among 3.6M x 8 signatures; Print with any of 2.2M two-argument signatures: 0 (run 2026-12-04 PK); was GuildRecruitConfirmSectorPacket::Print",
+  "replaces": "?Print@GuildRecruitConfirmSectorPacket@@UAEHPADH@Z"
+ },
+ {
+  "address": "0x88D060",
+  "symbol": "?Get_Debug_String@GuildRecruitAcceptClientPacket@@UAEHPADH@Z",
+  "evidence": "thunk-order name Get_Debug_String(char *, int) (binary.md 5.11): 248 of the 271 packet slots land, one name among 3.6M x 8 signatures; Print with any of 2.2M two-argument signatures: 0 (run 2026-12-04 PK); was GuildRecruitAcceptClientPacket::Print",
+  "replaces": "?Print@GuildRecruitAcceptClientPacket@@UAEHPADH@Z"
+ },
+ {
+  "address": "0x88D540",
+  "symbol": "?Get_Debug_String@GuildMessageSectorPacket@@UAEHPADH@Z",
+  "evidence": "thunk-order name Get_Debug_String(char *, int) (binary.md 5.11): 248 of the 271 packet slots land, one name among 3.6M x 8 signatures; Print with any of 2.2M two-argument signatures: 0 (run 2026-12-04 PK); was GuildMessageSectorPacket::Print",
+  "replaces": "?Print@GuildMessageSectorPacket@@UAEHPADH@Z"
+ },
+ {
+  "address": "0x88D820",
+  "symbol": "?Get_Debug_String@GuildPlayerPermissionsPacket@@UAEHPADH@Z",
+  "evidence": "thunk-order name Get_Debug_String(char *, int) (binary.md 5.11): 248 of the 271 packet slots land, one name among 3.6M x 8 signatures; Print with any of 2.2M two-argument signatures: 0 (run 2026-12-04 PK); was GuildPlayerPermissionsPacket::Print",
+  "replaces": "?Print@GuildPlayerPermissionsPacket@@UAEHPADH@Z"
+ },
+ {
+  "address": "0x88DA30",
+  "symbol": "?Get_Debug_String@GuildRankNamesRequestClientPacket@@UAEHPADH@Z",
+  "evidence": "thunk-order name Get_Debug_String(char *, int) (binary.md 5.11): 248 of the 271 packet slots land, one name among 3.6M x 8 signatures; Print with any of 2.2M two-argument signatures: 0 (run 2026-12-04 PK); was GuildRankNamesRequestClientPacket::Print",
+  "replaces": "?Print@GuildRankNamesRequestClientPacket@@UAEHPADH@Z"
+ },
+ {
+  "address": "0x88E220",
+  "symbol": "?Get_Debug_String@GuildRankNamesSectorPacket@@UAEHPADH@Z",
+  "evidence": "thunk-order name Get_Debug_String(char *, int) (binary.md 5.11): 248 of the 271 packet slots land, one name among 3.6M x 8 signatures; Print with any of 2.2M two-argument signatures: 0 (run 2026-12-04 PK); was GuildRankNamesSectorPacket::Print",
+  "replaces": "?Print@GuildRankNamesSectorPacket@@UAEHPADH@Z"
+ },
+ {
+  "address": "0x88E7F0",
+  "symbol": "?Get_Debug_String@GuildGMRenameConfirmSectorPacket@@UAEHPADH@Z",
+  "evidence": "thunk-order name Get_Debug_String(char *, int) (binary.md 5.11): 248 of the 271 packet slots land, one name among 3.6M x 8 signatures; Print with any of 2.2M two-argument signatures: 0 (run 2026-12-04 PK); was GuildGMRenameConfirmSectorPacket::Print",
+  "replaces": "?Print@GuildGMRenameConfirmSectorPacket@@UAEHPADH@Z"
+ },
+ {
+  "address": "0x88F050",
+  "symbol": "?Get_Debug_String@GuildPlayerOnlineSectorPacket@@UAEHPADH@Z",
+  "evidence": "thunk-order name Get_Debug_String(char *, int) (binary.md 5.11): 248 of the 271 packet slots land, one name among 3.6M x 8 signatures; Print with any of 2.2M two-argument signatures: 0 (run 2026-12-04 PK); was GuildPlayerOnlineSectorPacket::Print",
+  "replaces": "?Print@GuildPlayerOnlineSectorPacket@@UAEHPADH@Z"
+ },
+ {
+  "address": "0x88F4B0",
+  "symbol": "?Get_Debug_String@GuildSimpleGuildSectorPacket@@UAEHPADH@Z",
+  "evidence": "thunk-order name Get_Debug_String(char *, int) (binary.md 5.11): 248 of the 271 packet slots land, one name among 3.6M x 8 signatures; Print with any of 2.2M two-argument signatures: 0 (run 2026-12-04 PK); was GuildSimpleGuildSectorPacket::Print",
+  "replaces": "?Print@GuildSimpleGuildSectorPacket@@UAEHPADH@Z"
+ },
+ {
+  "address": "0x88F8F0",
+  "symbol": "?Get_Debug_String@GuildSimpleSectorGuildPacket@@UAEHPADH@Z",
+  "evidence": "thunk-order name Get_Debug_String(char *, int) (binary.md 5.11): 248 of the 271 packet slots land, one name among 3.6M x 8 signatures; Print with any of 2.2M two-argument signatures: 0 (run 2026-12-04 PK); was GuildSimpleSectorGuildPacket::Print",
+  "replaces": "?Print@GuildSimpleSectorGuildPacket@@UAEHPADH@Z"
+ },
+ {
+  "address": "0x88FBE0",
+  "symbol": "?Get_Debug_String@GuildAdjustContribPacket@@UAEHPADH@Z",
+  "evidence": "thunk-order name Get_Debug_String(char *, int) (binary.md 5.11): 248 of the 271 packet slots land, one name among 3.6M x 8 signatures; Print with any of 2.2M two-argument signatures: 0 (run 2026-12-04 PK); was GuildAdjustContribPacket::Print",
+  "replaces": "?Print@GuildAdjustContribPacket@@UAEHPADH@Z"
+ },
+ {
+  "address": "0x890320",
+  "symbol": "?Get_Debug_String@GuildBeginCreationPacket@@UAEHPADH@Z",
+  "evidence": "thunk-order name Get_Debug_String(char *, int) (binary.md 5.11): 248 of the 271 packet slots land, one name among 3.6M x 8 signatures; Print with any of 2.2M two-argument signatures: 0 (run 2026-12-04 PK); was GuildBeginCreationPacket::Print",
+  "replaces": "?Print@GuildBeginCreationPacket@@UAEHPADH@Z"
+ },
+ {
+  "address": "0x890770",
+  "symbol": "?Get_Debug_String@GuildLeaderAcceptSectorPacket@@UAEHPADH@Z",
+  "evidence": "thunk-order name Get_Debug_String(char *, int) (binary.md 5.11): 248 of the 271 packet slots land, one name among 3.6M x 8 signatures; Print with any of 2.2M two-argument signatures: 0 (run 2026-12-04 PK); was GuildLeaderAcceptSectorPacket::Print",
+  "replaces": "?Print@GuildLeaderAcceptSectorPacket@@UAEHPADH@Z"
+ },
+ {
+  "address": "0x890C90",
+  "symbol": "?Get_Debug_String@GuildRecruitConfirmGuildPacket@@UAEHPADH@Z",
+  "evidence": "thunk-order name Get_Debug_String(char *, int) (binary.md 5.11): 248 of the 271 packet slots land, one name among 3.6M x 8 signatures; Print with any of 2.2M two-argument signatures: 0 (run 2026-12-04 PK); was GuildRecruitConfirmGuildPacket::Print",
+  "replaces": "?Print@GuildRecruitConfirmGuildPacket@@UAEHPADH@Z"
+ },
+ {
+  "address": "0x8911E0",
+  "symbol": "?Get_Debug_String@GuildRecruitAcceptSectorPacket@@UAEHPADH@Z",
+  "evidence": "thunk-order name Get_Debug_String(char *, int) (binary.md 5.11): 248 of the 271 packet slots land, one name among 3.6M x 8 signatures; Print with any of 2.2M two-argument signatures: 0 (run 2026-12-04 PK); was GuildRecruitAcceptSectorPacket::Print",
+  "replaces": "?Print@GuildRecruitAcceptSectorPacket@@UAEHPADH@Z"
+ },
+ {
+  "address": "0x891750",
+  "symbol": "?Get_Debug_String@GuildMessageGuildPacket@@UAEHPADH@Z",
+  "evidence": "thunk-order name Get_Debug_String(char *, int) (binary.md 5.11): 248 of the 271 packet slots land, one name among 3.6M x 8 signatures; Print with any of 2.2M two-argument signatures: 0 (run 2026-12-04 PK); was GuildMessageGuildPacket::Print",
+  "replaces": "?Print@GuildMessageGuildPacket@@UAEHPADH@Z"
+ },
+ {
+  "address": "0x891D20",
+  "symbol": "?Get_Debug_String@GuildStatusUpdatePacket@@UAEHPADH@Z",
+  "evidence": "thunk-order name Get_Debug_String(char *, int) (binary.md 5.11): 248 of the 271 packet slots land, one name among 3.6M x 8 signatures; Print with any of 2.2M two-argument signatures: 0 (run 2026-12-04 PK); was GuildStatusUpdatePacket::Print",
+  "replaces": "?Print@GuildStatusUpdatePacket@@UAEHPADH@Z"
+ },
+ {
+  "address": "0x892090",
+  "symbol": "?Get_Debug_String@GuildPermissionsPacket@@UAEHPADH@Z",
+  "evidence": "thunk-order name Get_Debug_String(char *, int) (binary.md 5.11): 248 of the 271 packet slots land, one name among 3.6M x 8 signatures; Print with any of 2.2M two-argument signatures: 0 (run 2026-12-04 PK); was GuildPermissionsPacket::Print",
+  "replaces": "?Print@GuildPermissionsPacket@@UAEHPADH@Z"
+ },
+ {
+  "address": "0x8922F0",
+  "symbol": "?Get_Debug_String@GuildRankNamesRequestSectorPacket@@UAEHPADH@Z",
+  "evidence": "thunk-order name Get_Debug_String(char *, int) (binary.md 5.11): 248 of the 271 packet slots land, one name among 3.6M x 8 signatures; Print with any of 2.2M two-argument signatures: 0 (run 2026-12-04 PK); was GuildRankNamesRequestSectorPacket::Print",
+  "replaces": "?Print@GuildRankNamesRequestSectorPacket@@UAEHPADH@Z"
+ },
+ {
+  "address": "0x892A90",
+  "symbol": "?Get_Debug_String@GuildRankNamesGuildPacket@@UAEHPADH@Z",
+  "evidence": "thunk-order name Get_Debug_String(char *, int) (binary.md 5.11): 248 of the 271 packet slots land, one name among 3.6M x 8 signatures; Print with any of 2.2M two-argument signatures: 0 (run 2026-12-04 PK); was GuildRankNamesGuildPacket::Print",
+  "replaces": "?Print@GuildRankNamesGuildPacket@@UAEHPADH@Z"
+ },
+ {
+  "address": "0x8930A0",
+  "symbol": "?Get_Debug_String@GuildGMRenameConfirmGuildPacket@@UAEHPADH@Z",
+  "evidence": "thunk-order name Get_Debug_String(char *, int) (binary.md 5.11): 248 of the 271 packet slots land, one name among 3.6M x 8 signatures; Print with any of 2.2M two-argument signatures: 0 (run 2026-12-04 PK); was GuildGMRenameConfirmGuildPacket::Print",
+  "replaces": "?Print@GuildGMRenameConfirmGuildPacket@@UAEHPADH@Z"
+ },
+ {
+  "address": "0x8935B0",
+  "symbol": "?Get_Debug_String@GuildGMRenameAcceptSectorPacket@@UAEHPADH@Z",
+  "evidence": "thunk-order name Get_Debug_String(char *, int) (binary.md 5.11): 248 of the 271 packet slots land, one name among 3.6M x 8 signatures; Print with any of 2.2M two-argument signatures: 0 (run 2026-12-04 PK); was GuildGMRenameAcceptSectorPacket::Print",
+  "replaces": "?Print@GuildGMRenameAcceptSectorPacket@@UAEHPADH@Z"
+ },
+ {
+  "address": "0x8938F0",
+  "symbol": "?Get_Debug_String@GuildDeletePlayerPacket@@UAEHPADH@Z",
+  "evidence": "thunk-order name Get_Debug_String(char *, int) (binary.md 5.11): 248 of the 271 packet slots land, one name among 3.6M x 8 signatures; Print with any of 2.2M two-argument signatures: 0 (run 2026-12-04 PK); was GuildDeletePlayerPacket::Print",
+  "replaces": "?Print@GuildDeletePlayerPacket@@UAEHPADH@Z"
+ },
+ {
+  "address": "0x893C50",
+  "symbol": "?Get_Debug_String@GuildPlayerInfoDeletedPacket@@UAEHPADH@Z",
+  "evidence": "thunk-order name Get_Debug_String(char *, int) (binary.md 5.11): 248 of the 271 packet slots land, one name among 3.6M x 8 signatures; Print with any of 2.2M two-argument signatures: 0 (run 2026-12-04 PK); was GuildPlayerInfoDeletedPacket::Print",
+  "replaces": "?Print@GuildPlayerInfoDeletedPacket@@UAEHPADH@Z"
+ },
+ {
+  "address": "0x894180",
+  "symbol": "?Get_Debug_String@GuildDeductFeePacket@@UAEHPADH@Z",
+  "evidence": "thunk-order name Get_Debug_String(char *, int) (binary.md 5.11): 248 of the 271 packet slots land, one name among 3.6M x 8 signatures; Print with any of 2.2M two-argument signatures: 0 (run 2026-12-04 PK); was GuildDeductFeePacket::Print",
+  "replaces": "?Print@GuildDeductFeePacket@@UAEHPADH@Z"
+ },
+ {
+  "address": "0x894950",
+  "symbol": "?Get_Debug_String@ServerHandoffPacketClass@@UAEHPADH@Z",
+  "evidence": "thunk-order name Get_Debug_String(char *, int) (binary.md 5.11): 248 of the 271 packet slots land, one name among 3.6M x 8 signatures; Print with any of 2.2M two-argument signatures: 0 (run 2026-12-04 PK); was ServerHandoffPacketClass::Print",
+  "replaces": "?Print@ServerHandoffPacketClass@@UAEHPADH@Z"
+ },
+ {
+  "address": "0x894C30",
+  "symbol": "?Get_Debug_String@HullUpgradePacketClass@@UAEHPADH@Z",
+  "evidence": "thunk-order name Get_Debug_String(char *, int) (binary.md 5.11): 248 of the 271 packet slots land, one name among 3.6M x 8 signatures; Print with any of 2.2M two-argument signatures: 0 (run 2026-12-04 PK); was HullUpgradePacketClass::Print",
+  "replaces": "?Print@HullUpgradePacketClass@@UAEHPADH@Z"
+ },
+ {
+  "address": "0x894F70",
+  "symbol": "?Get_Debug_String@InvPacketClass@@UAEHPADH@Z",
+  "evidence": "thunk-order name Get_Debug_String(char *, int) (binary.md 5.11): 248 of the 271 packet slots land, one name among 3.6M x 8 signatures; Print with any of 2.2M two-argument signatures: 0 (run 2026-12-04 PK); was InvPacketClass::Print",
+  "replaces": "?Print@InvPacketClass@@UAEHPADH@Z"
+ },
+ {
+  "address": "0x895280",
+  "symbol": "?Get_Debug_String@InvSortPacketClass@@UAEHPADH@Z",
+  "evidence": "thunk-order name Get_Debug_String(char *, int) (binary.md 5.11): 248 of the 271 packet slots land, one name among 3.6M x 8 signatures; Print with any of 2.2M two-argument signatures: 0 (run 2026-12-04 PK); was InvSortPacketClass::Print",
+  "replaces": "?Print@InvSortPacketClass@@UAEHPADH@Z"
+ },
+ {
+  "address": "0x895B40",
+  "symbol": "?Get_Debug_String@ItemBasePacketClass@@UAEHPADH@Z",
+  "evidence": "thunk-order name Get_Debug_String(char *, int) (binary.md 5.11): 248 of the 271 packet slots land, one name among 3.6M x 8 signatures; Print with any of 2.2M two-argument signatures: 0 (run 2026-12-04 PK); was ItemBasePacketClass::Print",
+  "replaces": "?Print@ItemBasePacketClass@@UAEHPADH@Z"
+ },
+ {
+  "address": "0x895E80",
+  "symbol": "?Get_Debug_String@ItemStatePacketClass@@UAEHPADH@Z",
+  "evidence": "thunk-order name Get_Debug_String(char *, int) (binary.md 5.11): 248 of the 271 packet slots land, one name among 3.6M x 8 signatures; Print with any of 2.2M two-argument signatures: 0 (run 2026-12-04 PK); was ItemStatePacketClass::Print",
+  "replaces": "?Print@ItemStatePacketClass@@UAEHPADH@Z"
+ },
+ {
+  "address": "0x896680",
+  "symbol": "?Get_Debug_String@JobListPacketClass@@UAEHPADH@Z",
+  "evidence": "thunk-order name Get_Debug_String(char *, int) (binary.md 5.11): 248 of the 271 packet slots land, one name among 3.6M x 8 signatures; Print with any of 2.2M two-argument signatures: 0 (run 2026-12-04 PK); was JobListPacketClass::Print",
+  "replaces": "?Print@JobListPacketClass@@UAEHPADH@Z"
+ },
+ {
+  "address": "0x896C30",
+  "symbol": "?Get_Debug_String@JobDescriptionPacketClass@@UAEHPADH@Z",
+  "evidence": "thunk-order name Get_Debug_String(char *, int) (binary.md 5.11): 248 of the 271 packet slots land, one name among 3.6M x 8 signatures; Print with any of 2.2M two-argument signatures: 0 (run 2026-12-04 PK); was JobDescriptionPacketClass::Print",
+  "replaces": "?Print@JobDescriptionPacketClass@@UAEHPADH@Z"
+ },
+ {
+  "address": "0x896E80",
+  "symbol": "?Get_Debug_String@JobDeletePacketClass@@UAEHPADH@Z",
+  "evidence": "thunk-order name Get_Debug_String(char *, int) (binary.md 5.11): 248 of the 271 packet slots land, one name among 3.6M x 8 signatures; Print with any of 2.2M two-argument signatures: 0 (run 2026-12-04 PK); was JobDeletePacketClass::Print",
+  "replaces": "?Print@JobDeletePacketClass@@UAEHPADH@Z"
+ },
+ {
+  "address": "0x897120",
+  "symbol": "?Get_Debug_String@JobAcceptReplyPacketClass@@UAEHPADH@Z",
+  "evidence": "thunk-order name Get_Debug_String(char *, int) (binary.md 5.11): 248 of the 271 packet slots land, one name among 3.6M x 8 signatures; Print with any of 2.2M two-argument signatures: 0 (run 2026-12-04 PK); was JobAcceptReplyPacketClass::Print",
+  "replaces": "?Print@JobAcceptReplyPacketClass@@UAEHPADH@Z"
+ },
+ {
+  "address": "0x8977A0",
+  "symbol": "?Get_Debug_String@MasterJoinPacketClass@@UAEHPADH@Z",
+  "evidence": "thunk-order name Get_Debug_String(char *, int) (binary.md 5.11): 248 of the 271 packet slots land, one name among 3.6M x 8 signatures; Print with any of 2.2M two-argument signatures: 0 (run 2026-12-04 PK); was MasterJoinPacketClass::Print",
+  "replaces": "?Print@MasterJoinPacketClass@@UAEHPADH@Z"
+ },
+ {
+  "address": "0x8984C0",
+  "symbol": "?Get_Debug_String@LoungeNPCPacketClass@@UAEHPADH@Z",
+  "evidence": "thunk-order name Get_Debug_String(char *, int) (binary.md 5.11): 248 of the 271 packet slots land, one name among 3.6M x 8 signatures; Print with any of 2.2M two-argument signatures: 0 (run 2026-12-04 PK); was LoungeNPCPacketClass::Print",
+  "replaces": "?Print@LoungeNPCPacketClass@@UAEHPADH@Z"
+ },
+ {
+  "address": "0x89AAC0",
+  "symbol": "?Get_Debug_String@LoginPacketClass@@UAEHPADH@Z",
+  "evidence": "thunk-order name Get_Debug_String(char *, int) (binary.md 5.11): 248 of the 271 packet slots land, one name among 3.6M x 8 signatures; Print with any of 2.2M two-argument signatures: 0 (run 2026-12-04 PK); was LoginPacketClass::Print",
+  "replaces": "?Print@LoginPacketClass@@UAEHPADH@Z"
+ },
+ {
+  "address": "0x89AD50",
+  "symbol": "?Get_Debug_String@LogoffPacketClass@@UAEHPADH@Z",
+  "evidence": "thunk-order name Get_Debug_String(char *, int) (binary.md 5.11): 248 of the 271 packet slots land, one name among 3.6M x 8 signatures; Print with any of 2.2M two-argument signatures: 0 (run 2026-12-04 PK); was LogoffPacketClass::Print",
+  "replaces": "?Print@LogoffPacketClass@@UAEHPADH@Z"
+ },
+ {
+  "address": "0x89AF60",
+  "symbol": "?Get_Debug_String@LogoffRequestPacketClass@@UAEHPADH@Z",
+  "evidence": "thunk-order name Get_Debug_String(char *, int) (binary.md 5.11): 248 of the 271 packet slots land, one name among 3.6M x 8 signatures; Print with any of 2.2M two-argument signatures: 0 (run 2026-12-04 PK); was LogoffRequestPacketClass::Print",
+  "replaces": "?Print@LogoffRequestPacketClass@@UAEHPADH@Z"
+ },
+ {
+  "address": "0x89B110",
+  "symbol": "?Get_Debug_String@LogoffConfirmationPacketClass@@UAEHPADH@Z",
+  "evidence": "thunk-order name Get_Debug_String(char *, int) (binary.md 5.11): 248 of the 271 packet slots land, one name among 3.6M x 8 signatures; Print with any of 2.2M two-argument signatures: 0 (run 2026-12-04 PK); was LogoffConfirmationPacketClass::Print",
+  "replaces": "?Print@LogoffConfirmationPacketClass@@UAEHPADH@Z"
+ },
+ {
+  "address": "0x89B2C0",
+  "symbol": "?Get_Debug_String@Packet_00BBClass@@UAEHPADH@Z",
+  "evidence": "thunk-order name Get_Debug_String(char *, int) (binary.md 5.11): 248 of the 271 packet slots land, one name among 3.6M x 8 signatures; Print with any of 2.2M two-argument signatures: 0 (run 2026-12-04 PK); was Packet_00BBClass::Print",
+  "replaces": "?Print@Packet_00BBClass@@UAEHPADH@Z"
+ },
+ {
+  "address": "0x89B550",
+  "symbol": "?Get_Debug_String@ManufactureItemCatagoryPacketClass@@UAEHPADH@Z",
+  "evidence": "thunk-order name Get_Debug_String(char *, int) (binary.md 5.11): 248 of the 271 packet slots land, one name among 3.6M x 8 signatures; Print with any of 2.2M two-argument signatures: 0 (run 2026-12-04 PK); was ManufactureItemCatagoryPacketClass::Print",
+  "replaces": "?Print@ManufactureItemCatagoryPacketClass@@UAEHPADH@Z"
+ },
+ {
+  "address": "0x89B7B0",
+  "symbol": "?Get_Debug_String@ManufactureSetItemCategoryPacketClass@@UAEHPADH@Z",
+  "evidence": "thunk-order name Get_Debug_String(char *, int) (binary.md 5.11): 248 of the 271 packet slots land, one name among 3.6M x 8 signatures; Print with any of 2.2M two-argument signatures: 0 (run 2026-12-04 PK); was ManufactureSetItemCategoryPacketClass::Print",
+  "replaces": "?Print@ManufactureSetItemCategoryPacketClass@@UAEHPADH@Z"
+ },
+ {
+  "address": "0x89B9F0",
+  "symbol": "?Get_Debug_String@ManufactureSetItemIDPacketClass@@UAEHPADH@Z",
+  "evidence": "thunk-order name Get_Debug_String(char *, int) (binary.md 5.11): 248 of the 271 packet slots land, one name among 3.6M x 8 signatures; Print with any of 2.2M two-argument signatures: 0 (run 2026-12-04 PK); was ManufactureSetItemIDPacketClass::Print",
+  "replaces": "?Print@ManufactureSetItemIDPacketClass@@UAEHPADH@Z"
+ },
+ {
+  "address": "0x89BC30",
+  "symbol": "?Get_Debug_String@RefinerySetItemIDPacketClass@@UAEHPADH@Z",
+  "evidence": "thunk-order name Get_Debug_String(char *, int) (binary.md 5.11): 248 of the 271 packet slots land, one name among 3.6M x 8 signatures; Print with any of 2.2M two-argument signatures: 0 (run 2026-12-04 PK); was RefinerySetItemIDPacketClass::Print",
+  "replaces": "?Print@RefinerySetItemIDPacketClass@@UAEHPADH@Z"
+ },
+ {
+  "address": "0x89BEB0",
+  "symbol": "?Get_Debug_String@Packet_007DClass@@UAEHPADH@Z",
+  "evidence": "thunk-order name Get_Debug_String(char *, int) (binary.md 5.11): 248 of the 271 packet slots land, one name among 3.6M x 8 signatures; Print with any of 2.2M two-argument signatures: 0 (run 2026-12-04 PK); was Packet_007DClass::Print",
+  "replaces": "?Print@Packet_007DClass@@UAEHPADH@Z"
+ },
+ {
+  "address": "0x89C100",
+  "symbol": "?Get_Debug_String@ManufactureActionPacketClass@@UAEHPADH@Z",
+  "evidence": "thunk-order name Get_Debug_String(char *, int) (binary.md 5.11): 248 of the 271 packet slots land, one name among 3.6M x 8 signatures; Print with any of 2.2M two-argument signatures: 0 (run 2026-12-04 PK); was ManufactureActionPacketClass::Print",
+  "replaces": "?Print@ManufactureActionPacketClass@@UAEHPADH@Z"
+ },
+ {
+  "address": "0x89C330",
+  "symbol": "?Get_Debug_String@ManufactureSetPacketClass@@UAEHPADH@Z",
+  "evidence": "thunk-order name Get_Debug_String(char *, int) (binary.md 5.11): 248 of the 271 packet slots land, one name among 3.6M x 8 signatures; Print with any of 2.2M two-argument signatures: 0 (run 2026-12-04 PK); was ManufactureSetPacketClass::Print",
+  "replaces": "?Print@ManufactureSetPacketClass@@UAEHPADH@Z"
+ },
+ {
+  "address": "0x89C5A0",
+  "symbol": "?Get_Debug_String@ManufactureSetTechLevelFilterPacketClass@@UAEHPADH@Z",
+  "evidence": "thunk-order name Get_Debug_String(char *, int) (binary.md 5.11): 248 of the 271 packet slots land, one name among 3.6M x 8 signatures; Print with any of 2.2M two-argument signatures: 0 (run 2026-12-04 PK); was ManufactureSetTechLevelFilterPacketClass::Print",
+  "replaces": "?Print@ManufactureSetTechLevelFilterPacketClass@@UAEHPADH@Z"
+ },
+ {
+  "address": "0x89C850",
+  "symbol": "?Get_Debug_String@MissionForfeitPacketClass@@UAEHPADH@Z",
+  "evidence": "thunk-order name Get_Debug_String(char *, int) (binary.md 5.11): 248 of the 271 packet slots land, one name among 3.6M x 8 signatures; Print with any of 2.2M two-argument signatures: 0 (run 2026-12-04 PK); was MissionForfeitPacketClass::Print",
+  "replaces": "?Print@MissionForfeitPacketClass@@UAEHPADH@Z"
+ },
+ {
+  "address": "0x89CA90",
+  "symbol": "?Get_Debug_String@MissionDismissPacketClass@@UAEHPADH@Z",
+  "evidence": "thunk-order name Get_Debug_String(char *, int) (binary.md 5.11): 248 of the 271 packet slots land, one name among 3.6M x 8 signatures; Print with any of 2.2M two-argument signatures: 0 (run 2026-12-04 PK); was MissionDismissPacketClass::Print",
+  "replaces": "?Print@MissionDismissPacketClass@@UAEHPADH@Z"
+ },
+ {
+  "address": "0x89CD40",
+  "symbol": "?Get_Debug_String@ModeChangePacketClass@@UAEHPADH@Z",
+  "evidence": "thunk-order name Get_Debug_String(char *, int) (binary.md 5.11): 248 of the 271 packet slots land, one name among 3.6M x 8 signatures; Print with any of 2.2M two-argument signatures: 0 (run 2026-12-04 PK); was ModeChangePacketClass::Print",
+  "replaces": "?Print@ModeChangePacketClass@@UAEHPADH@Z"
+ },
+ {
+  "address": "0x89D000",
+  "symbol": "?Get_Debug_String@ModeRequestPacketClass@@UAEHPADH@Z",
+  "evidence": "thunk-order name Get_Debug_String(char *, int) (binary.md 5.11): 248 of the 271 packet slots land, one name among 3.6M x 8 signatures; Print with any of 2.2M two-argument signatures: 0 (run 2026-12-04 PK); was ModeRequestPacketClass::Print",
+  "replaces": "?Print@ModeRequestPacketClass@@UAEHPADH@Z"
+ },
+ {
+  "address": "0x89D2A0",
+  "symbol": "?Get_Debug_String@MovementPacketClass@@UAEHPADH@Z",
+  "evidence": "thunk-order name Get_Debug_String(char *, int) (binary.md 5.11): 248 of the 271 packet slots land, one name among 3.6M x 8 signatures; Print with any of 2.2M two-argument signatures: 0 (run 2026-12-04 PK); was MovementPacketClass::Print",
+  "replaces": "?Print@MovementPacketClass@@UAEHPADH@Z"
+ },
+ {
+  "address": "0x89D620",
+  "symbol": "?Get_Debug_String@MessageChatstreamPacketClass@@UAEHPADH@Z",
+  "evidence": "thunk-order name Get_Debug_String(char *, int) (binary.md 5.11): 248 of the 271 packet slots land, one name among 3.6M x 8 signatures; Print with any of 2.2M two-argument signatures: 0 (run 2026-12-04 PK); was MessageChatstreamPacketClass::Print",
+  "replaces": "?Print@MessageChatstreamPacketClass@@UAEHPADH@Z"
+ },
+ {
+  "address": "0x89DD60",
+  "symbol": "?Get_Debug_String@ClearMessageLinePacketClass@@UAEHPADH@Z",
+  "evidence": "thunk-order name Get_Debug_String(char *, int) (binary.md 5.11): 248 of the 271 packet slots land, one name among 3.6M x 8 signatures; Print with any of 2.2M two-argument signatures: 0 (run 2026-12-04 PK); was ClearMessageLinePacketClass::Print",
+  "replaces": "?Print@ClearMessageLinePacketClass@@UAEHPADH@Z"
+ },
+ {
+  "address": "0x89E080",
+  "symbol": "?Get_Debug_String@SuperLinePacketClass@@UAEHPADH@Z",
+  "evidence": "thunk-order name Get_Debug_String(char *, int) (binary.md 5.11): 248 of the 271 packet slots land, one name among 3.6M x 8 signatures; Print with any of 2.2M two-argument signatures: 0 (run 2026-12-04 PK); was SuperLinePacketClass::Print",
+  "replaces": "?Print@SuperLinePacketClass@@UAEHPADH@Z"
+ },
+ {
+  "address": "0x89E520",
+  "symbol": "?Get_Debug_String@MessageStringPacketClass@@UAEHPADH@Z",
+  "evidence": "thunk-order name Get_Debug_String(char *, int) (binary.md 5.11): 248 of the 271 packet slots land, one name among 3.6M x 8 signatures; Print with any of 2.2M two-argument signatures: 0 (run 2026-12-04 PK); was MessageStringPacketClass::Print",
+  "replaces": "?Print@MessageStringPacketClass@@UAEHPADH@Z"
+ },
+ {
+  "address": "0x89E850",
+  "symbol": "?Get_Debug_String@MessageTimePacketClass@@UAEHPADH@Z",
+  "evidence": "thunk-order name Get_Debug_String(char *, int) (binary.md 5.11): 248 of the 271 packet slots land, one name among 3.6M x 8 signatures; Print with any of 2.2M two-argument signatures: 0 (run 2026-12-04 PK); was MessageTimePacketClass::Print",
+  "replaces": "?Print@MessageTimePacketClass@@UAEHPADH@Z"
+ },
+ {
+  "address": "0x89EBF0",
+  "symbol": "?Get_Debug_String@NavigationPacketClass@@UAEHPADH@Z",
+  "evidence": "thunk-order name Get_Debug_String(char *, int) (binary.md 5.11): 248 of the 271 packet slots land, one name among 3.6M x 8 signatures; Print with any of 2.2M two-argument signatures: 0 (run 2026-12-04 PK); was NavigationPacketClass::Print",
+  "replaces": "?Print@NavigationPacketClass@@UAEHPADH@Z"
+ },
+ {
+  "address": "0x89EEC0",
+  "symbol": "?Get_Debug_String@NavDeletePacketClass@@UAEHPADH@Z",
+  "evidence": "thunk-order name Get_Debug_String(char *, int) (binary.md 5.11): 248 of the 271 packet slots land, one name among 3.6M x 8 signatures; Print with any of 2.2M two-argument signatures: 0 (run 2026-12-04 PK); was NavDeletePacketClass::Print",
+  "replaces": "?Print@NavDeletePacketClass@@UAEHPADH@Z"
+ },
+ {
+  "address": "0x89F190",
+  "symbol": "?Get_Debug_String@NotePacketClass@@UAEHPADH@Z",
+  "evidence": "thunk-order name Get_Debug_String(char *, int) (binary.md 5.11): 248 of the 271 packet slots land, one name among 3.6M x 8 signatures; Print with any of 2.2M two-argument signatures: 0 (run 2026-12-04 PK); was NotePacketClass::Print",
+  "replaces": "?Print@NotePacketClass@@UAEHPADH@Z"
+ },
+ {
+  "address": "0x89F420",
+  "symbol": "?Get_Debug_String@OpenInterfacePacketClass@@UAEHPADH@Z",
+  "evidence": "thunk-order name Get_Debug_String(char *, int) (binary.md 5.11): 248 of the 271 packet slots land, one name among 3.6M x 8 signatures; Print with any of 2.2M two-argument signatures: 0 (run 2026-12-04 PK); was OpenInterfacePacketClass::Print",
+  "replaces": "?Print@OpenInterfacePacketClass@@UAEHPADH@Z"
+ },
+ {
+  "address": "0x89F6D0",
+  "symbol": "?Get_Debug_String@OptionPacketClass@@UAEHPADH@Z",
+  "evidence": "thunk-order name Get_Debug_String(char *, int) (binary.md 5.11): 248 of the 271 packet slots land, one name among 3.6M x 8 signatures; Print with any of 2.2M two-argument signatures: 0 (run 2026-12-04 PK); was OptionPacketClass::Print",
+  "replaces": "?Print@OptionPacketClass@@UAEHPADH@Z"
+ },
+ {
+  "address": "0x89FAE0",
+  "symbol": "?Get_Debug_String@PetitionPacketClass@@UAEHPADH@Z",
+  "evidence": "thunk-order name Get_Debug_String(char *, int) (binary.md 5.11): 248 of the 271 packet slots land, one name among 3.6M x 8 signatures; Print with any of 2.2M two-argument signatures: 0 (run 2026-12-04 PK); was PetitionPacketClass::Print",
+  "replaces": "?Print@PetitionPacketClass@@UAEHPADH@Z"
+ },
+ {
+  "address": "0x8A01A0",
+  "symbol": "?Get_Debug_String@RecustomizeShipStartPacketClass@@UAEHPADH@Z",
+  "evidence": "thunk-order name Get_Debug_String(char *, int) (binary.md 5.11): 248 of the 271 packet slots land, one name among 3.6M x 8 signatures; Print with any of 2.2M two-argument signatures: 0 (run 2026-12-04 PK); was RecustomizeShipStartPacketClass::Print",
+  "replaces": "?Print@RecustomizeShipStartPacketClass@@UAEHPADH@Z"
+ },
+ {
+  "address": "0x8A06E0",
+  "symbol": "?Get_Debug_String@RecustomizeShipDonePacketClass@@UAEHPADH@Z",
+  "evidence": "thunk-order name Get_Debug_String(char *, int) (binary.md 5.11): 248 of the 271 packet slots land, one name among 3.6M x 8 signatures; Print with any of 2.2M two-argument signatures: 0 (run 2026-12-04 PK); was RecustomizeShipDonePacketClass::Print",
+  "replaces": "?Print@RecustomizeShipDonePacketClass@@UAEHPADH@Z"
+ },
+ {
+  "address": "0x8A09B0",
+  "symbol": "?Get_Debug_String@RecustomizeAvatarStartPacketClass@@UAEHPADH@Z",
+  "evidence": "thunk-order name Get_Debug_String(char *, int) (binary.md 5.11): 248 of the 271 packet slots land, one name among 3.6M x 8 signatures; Print with any of 2.2M two-argument signatures: 0 (run 2026-12-04 PK); was RecustomizeAvatarStartPacketClass::Print",
+  "replaces": "?Print@RecustomizeAvatarStartPacketClass@@UAEHPADH@Z"
+ },
+ {
+  "address": "0x8A0EF0",
+  "symbol": "?Get_Debug_String@RecustomizeAvatarDonePacketClass@@UAEHPADH@Z",
+  "evidence": "thunk-order name Get_Debug_String(char *, int) (binary.md 5.11): 248 of the 271 packet slots land, one name among 3.6M x 8 signatures; Print with any of 2.2M two-argument signatures: 0 (run 2026-12-04 PK); was RecustomizeAvatarDonePacketClass::Print",
+  "replaces": "?Print@RecustomizeAvatarDonePacketClass@@UAEHPADH@Z"
+ },
+ {
+  "address": "0x8A14A0",
+  "symbol": "?Get_Debug_String@RecustomizeAvatarUpdatePacketClass@@UAEHPADH@Z",
+  "evidence": "thunk-order name Get_Debug_String(char *, int) (binary.md 5.11): 248 of the 271 packet slots land, one name among 3.6M x 8 signatures; Print with any of 2.2M two-argument signatures: 0 (run 2026-12-04 PK); was RecustomizeAvatarUpdatePacketClass::Print",
+  "replaces": "?Print@RecustomizeAvatarUpdatePacketClass@@UAEHPADH@Z"
+ },
+ {
+  "address": "0x8A15E0",
+  "symbol": "?Get_Debug_String@ClientRedirectPacketClass@@UAEHPADH@Z",
+  "evidence": "thunk-order name Get_Debug_String(char *, int) (binary.md 5.11): 248 of the 271 packet slots land, one name among 3.6M x 8 signatures; Print with any of 2.2M two-argument signatures: 0 (run 2026-12-04 PK); was ClientRedirectPacketClass::Print",
+  "replaces": "?Print@ClientRedirectPacketClass@@UAEHPADH@Z"
+ },
+ {
+  "address": "0x8A18F0",
+  "symbol": "?Get_Debug_String@RemovePacketClass@@UAEHPADH@Z",
+  "evidence": "thunk-order name Get_Debug_String(char *, int) (binary.md 5.11): 248 of the 271 packet slots land, one name among 3.6M x 8 signatures; Print with any of 2.2M two-argument signatures: 0 (run 2026-12-04 PK); was RemovePacketClass::Print",
+  "replaces": "?Print@RemovePacketClass@@UAEHPADH@Z"
+ },
+ {
+  "address": "0x8A1C20",
+  "symbol": "?Get_Debug_String@InitRenderStatePacketClass@@UAEHPADH@Z",
+  "evidence": "thunk-order name Get_Debug_String(char *, int) (binary.md 5.11): 248 of the 271 packet slots land, one name among 3.6M x 8 signatures; Print with any of 2.2M two-argument signatures: 0 (run 2026-12-04 PK); was InitRenderStatePacketClass::Print",
+  "replaces": "?Print@InitRenderStatePacketClass@@UAEHPADH@Z"
+ },
+ {
+  "address": "0x8A1F00",
+  "symbol": "?Get_Debug_String@ActivateRenderStatePacketClass@@UAEHPADH@Z",
+  "evidence": "thunk-order name Get_Debug_String(char *, int) (binary.md 5.11): 248 of the 271 packet slots land, one name among 3.6M x 8 signatures; Print with any of 2.2M two-argument signatures: 0 (run 2026-12-04 PK); was ActivateRenderStatePacketClass::Print",
+  "replaces": "?Print@ActivateRenderStatePacketClass@@UAEHPADH@Z"
+ },
+ {
+  "address": "0x8A21E0",
+  "symbol": "?Get_Debug_String@ActivateNextRenderStateOncePacketClass@@UAEHPADH@Z",
+  "evidence": "thunk-order name Get_Debug_String(char *, int) (binary.md 5.11): 248 of the 271 packet slots land, one name among 3.6M x 8 signatures; Print with any of 2.2M two-argument signatures: 0 (run 2026-12-04 PK); was ActivateNextRenderStateOncePacketClass::Print",
+  "replaces": "?Print@ActivateNextRenderStateOncePacketClass@@UAEHPADH@Z"
+ },
+ {
+  "address": "0x8A24C0",
+  "symbol": "?Get_Debug_String@DeactivateRenderStatePacketClass@@UAEHPADH@Z",
+  "evidence": "thunk-order name Get_Debug_String(char *, int) (binary.md 5.11): 248 of the 271 packet slots land, one name among 3.6M x 8 signatures; Print with any of 2.2M two-argument signatures: 0 (run 2026-12-04 PK); was DeactivateRenderStatePacketClass::Print",
+  "replaces": "?Print@DeactivateRenderStatePacketClass@@UAEHPADH@Z"
+ },
+ {
+  "address": "0x8A2740",
+  "symbol": "?Get_Debug_String@SkillStringRqPacketClass@@UAEHPADH@Z",
+  "evidence": "thunk-order name Get_Debug_String(char *, int) (binary.md 5.11): 248 of the 271 packet slots land, one name among 3.6M x 8 signatures; Print with any of 2.2M two-argument signatures: 0 (run 2026-12-04 PK); was SkillStringRqPacketClass::Print",
+  "replaces": "?Print@SkillStringRqPacketClass@@UAEHPADH@Z"
+ },
+ {
+  "address": "0x8A2AA0",
+  "symbol": "?Get_Debug_String@RequestTransformChangePacketClass@@UAEHPADH@Z",
+  "evidence": "thunk-order name Get_Debug_String(char *, int) (binary.md 5.11): 248 of the 271 packet slots land, one name among 3.6M x 8 signatures; Print with any of 2.2M two-argument signatures: 0 (run 2026-12-04 PK); was RequestTransformChangePacketClass::Print",
+  "replaces": "?Print@RequestTransformChangePacketClass@@UAEHPADH@Z"
+ },
+ {
+  "address": "0x8A2D10",
+  "symbol": "?Get_Debug_String@RequestVersionPacketClass@@UAEHPADH@Z",
+  "evidence": "thunk-order name Get_Debug_String(char *, int) (binary.md 5.11): 248 of the 271 packet slots land, one name among 3.6M x 8 signatures; Print with any of 2.2M two-argument signatures: 0 (run 2026-12-04 PK); was RequestVersionPacketClass::Print",
+  "replaces": "?Print@RequestVersionPacketClass@@UAEHPADH@Z"
+ },
+ {
+  "address": "0x8A2FB0",
+  "symbol": "?Get_Debug_String@StarbaseReqPacketClass@@UAEHPADH@Z",
+  "evidence": "thunk-order name Get_Debug_String(char *, int) (binary.md 5.11): 248 of the 271 packet slots land, one name among 3.6M x 8 signatures; Print with any of 2.2M two-argument signatures: 0 (run 2026-12-04 PK); was StarbaseReqPacketClass::Print",
+  "replaces": "?Print@StarbaseReqPacketClass@@UAEHPADH@Z"
+ },
+ {
+  "address": "0x8A3250",
+  "symbol": "?Get_Debug_String@StarbaseSetPacketClass@@UAEHPADH@Z",
+  "evidence": "thunk-order name Get_Debug_String(char *, int) (binary.md 5.11): 248 of the 271 packet slots land, one name among 3.6M x 8 signatures; Print with any of 2.2M two-argument signatures: 0 (run 2026-12-04 PK); was StarbaseSetPacketClass::Print",
+  "replaces": "?Print@StarbaseSetPacketClass@@UAEHPADH@Z"
+ },
+ {
+  "address": "0x8A3580",
+  "symbol": "?Get_Debug_String@StarbaseTowPacketClass@@UAEHPADH@Z",
+  "evidence": "thunk-order name Get_Debug_String(char *, int) (binary.md 5.11): 248 of the 271 packet slots land, one name among 3.6M x 8 signatures; Print with any of 2.2M two-argument signatures: 0 (run 2026-12-04 PK); was StarbaseTowPacketClass::Print",
+  "replaces": "?Print@StarbaseTowPacketClass@@UAEHPADH@Z"
+ },
+ {
+  "address": "0x8A38E0",
+  "symbol": "?Get_Debug_String@Starbase_Avatar_ChangePacketClass@@UAEHPADH@Z",
+  "evidence": "thunk-order name Get_Debug_String(char *, int) (binary.md 5.11): 248 of the 271 packet slots land, one name among 3.6M x 8 signatures; Print with any of 2.2M two-argument signatures: 0 (run 2026-12-04 PK); was Starbase_Avatar_ChangePacketClass::Print",
+  "replaces": "?Print@Starbase_Avatar_ChangePacketClass@@UAEHPADH@Z"
+ },
+ {
+  "address": "0x8A3C70",
+  "symbol": "?Get_Debug_String@StarbaseAvatarUpdatePacketClass@@UAEHPADH@Z",
+  "evidence": "thunk-order name Get_Debug_String(char *, int) (binary.md 5.11): 248 of the 271 packet slots land, one name among 3.6M x 8 signatures; Print with any of 2.2M two-argument signatures: 0 (run 2026-12-04 PK); was StarbaseAvatarUpdatePacketClass::Print",
+  "replaces": "?Print@StarbaseAvatarUpdatePacketClass@@UAEHPADH@Z"
+ },
+ {
+  "address": "0x8A3F20",
+  "symbol": "?Get_Debug_String@StarbaseAvatarRoomChangePacketClass@@UAEHPADH@Z",
+  "evidence": "thunk-order name Get_Debug_String(char *, int) (binary.md 5.11): 248 of the 271 packet slots land, one name among 3.6M x 8 signatures; Print with any of 2.2M two-argument signatures: 0 (run 2026-12-04 PK); was StarbaseAvatarRoomChangePacketClass::Print",
+  "replaces": "?Print@StarbaseAvatarRoomChangePacketClass@@UAEHPADH@Z"
+ },
+ {
+  "address": "0x8A41E0",
+  "symbol": "?Get_Debug_String@StarbaseAvatarRoomUpdatePacketClass@@UAEHPADH@Z",
+  "evidence": "thunk-order name Get_Debug_String(char *, int) (binary.md 5.11): 248 of the 271 packet slots land, one name among 3.6M x 8 signatures; Print with any of 2.2M two-argument signatures: 0 (run 2026-12-04 PK); was StarbaseAvatarRoomUpdatePacketClass::Print",
+  "replaces": "?Print@StarbaseAvatarRoomUpdatePacketClass@@UAEHPADH@Z"
+ },
+ {
+  "address": "0x8A4480",
+  "symbol": "?Get_Debug_String@SetZBandPacketClass@@UAEHPADH@Z",
+  "evidence": "thunk-order name Get_Debug_String(char *, int) (binary.md 5.11): 248 of the 271 packet slots land, one name among 3.6M x 8 signatures; Print with any of 2.2M two-argument signatures: 0 (run 2026-12-04 PK); was SetZBandPacketClass::Print",
+  "replaces": "?Print@SetZBandPacketClass@@UAEHPADH@Z"
+ },
+ {
+  "address": "0x8A4710",
+  "symbol": "?Get_Debug_String@SetBBoxPacketClass@@UAEHPADH@Z",
+  "evidence": "thunk-order name Get_Debug_String(char *, int) (binary.md 5.11): 248 of the 271 packet slots land, one name among 3.6M x 8 signatures; Print with any of 2.2M two-argument signatures: 0 (run 2026-12-04 PK); was SetBBoxPacketClass::Print",
+  "replaces": "?Print@SetBBoxPacketClass@@UAEHPADH@Z"
+ },
+ {
+  "address": "0x8A4990",
+  "symbol": "?Get_Debug_String@ClientShipPacketClass@@UAEHPADH@Z",
+  "evidence": "thunk-order name Get_Debug_String(char *, int) (binary.md 5.11): 248 of the 271 packet slots land, one name among 3.6M x 8 signatures; Print with any of 2.2M two-argument signatures: 0 (run 2026-12-04 PK); was ClientShipPacketClass::Print",
+  "replaces": "?Print@ClientShipPacketClass@@UAEHPADH@Z"
+ },
+ {
+  "address": "0x8A4C30",
+  "symbol": "?Get_Debug_String@SkillPacketClass@@UAEHPADH@Z",
+  "evidence": "thunk-order name Get_Debug_String(char *, int) (binary.md 5.11): 248 of the 271 packet slots land, one name among 3.6M x 8 signatures; Print with any of 2.2M two-argument signatures: 0 (run 2026-12-04 PK); was SkillPacketClass::Print",
+  "replaces": "?Print@SkillPacketClass@@UAEHPADH@Z"
+ },
+ {
+  "address": "0x8A4EB0",
+  "symbol": "?Get_Debug_String@SkillAbilityPacketClass@@UAEHPADH@Z",
+  "evidence": "thunk-order name Get_Debug_String(char *, int) (binary.md 5.11): 248 of the 271 packet slots land, one name among 3.6M x 8 signatures; Print with any of 2.2M two-argument signatures: 0 (run 2026-12-04 PK); was SkillAbilityPacketClass::Print",
+  "replaces": "?Print@SkillAbilityPacketClass@@UAEHPADH@Z"
+ },
+ {
+  "address": "0x8A5240",
+  "symbol": "?Get_Debug_String@SoundPacketClass@@UAEHPADH@Z",
+  "evidence": "thunk-order name Get_Debug_String(char *, int) (binary.md 5.11): 248 of the 271 packet slots land, one name among 3.6M x 8 signatures; Print with any of 2.2M two-argument signatures: 0 (run 2026-12-04 PK); was SoundPacketClass::Print",
+  "replaces": "?Print@SoundPacketClass@@UAEHPADH@Z"
+ },
+ {
+  "address": "0x8A54B0",
+  "symbol": "?Get_Debug_String@SoundCommandPacketClass@@UAEHPADH@Z",
+  "evidence": "thunk-order name Get_Debug_String(char *, int) (binary.md 5.11): 248 of the 271 packet slots land, one name among 3.6M x 8 signatures; Print with any of 2.2M two-argument signatures: 0 (run 2026-12-04 PK); was SoundCommandPacketClass::Print",
+  "replaces": "?Print@SoundCommandPacketClass@@UAEHPADH@Z"
+ },
+ {
+  "address": "0x8A5740",
+  "symbol": "?Get_Debug_String@SpendReferralPointPacketClass@@UAEHPADH@Z",
+  "evidence": "thunk-order name Get_Debug_String(char *, int) (binary.md 5.11): 248 of the 271 packet slots land, one name among 3.6M x 8 signatures; Print with any of 2.2M two-argument signatures: 0 (run 2026-12-04 PK); was SpendReferralPointPacketClass::Print",
+  "replaces": "?Print@SpendReferralPointPacketClass@@UAEHPADH@Z"
+ },
+ {
+  "address": "0x8A5A50",
+  "symbol": "?Get_Debug_String@SplinePacketClass@@UAEHPADH@Z",
+  "evidence": "thunk-order name Get_Debug_String(char *, int) (binary.md 5.11): 248 of the 271 packet slots land, one name among 3.6M x 8 signatures; Print with any of 2.2M two-argument signatures: 0 (run 2026-12-04 PK); was SplinePacketClass::Print",
+  "replaces": "?Print@SplinePacketClass@@UAEHPADH@Z"
+ },
+ {
+  "address": "0x8A5FD0",
+  "symbol": "?Get_Debug_String@ServerParametersPacketClass@@UAEHPADH@Z",
+  "evidence": "thunk-order name Get_Debug_String(char *, int) (binary.md 5.11): 248 of the 271 packet slots land, one name among 3.6M x 8 signatures; Print with any of 2.2M two-argument signatures: 0 (run 2026-12-04 PK); was ServerParametersPacketClass::Print",
+  "replaces": "?Print@ServerParametersPacketClass@@UAEHPADH@Z"
+ },
+ {
+  "address": "0x8A63C0",
+  "symbol": "?Get_Debug_String@ServerReadyPacketClass@@UAEHPADH@Z",
+  "evidence": "thunk-order name Get_Debug_String(char *, int) (binary.md 5.11): 248 of the 271 packet slots land, one name among 3.6M x 8 signatures; Print with any of 2.2M two-argument signatures: 0 (run 2026-12-04 PK); was ServerReadyPacketClass::Print",
+  "replaces": "?Print@ServerReadyPacketClass@@UAEHPADH@Z"
+ },
+ {
+  "address": "0x8A65B0",
+  "symbol": "?Get_Debug_String@ServerStopPacketClass@@UAEHPADH@Z",
+  "evidence": "thunk-order name Get_Debug_String(char *, int) (binary.md 5.11): 248 of the 271 packet slots land, one name among 3.6M x 8 signatures; Print with any of 2.2M two-argument signatures: 0 (run 2026-12-04 PK); was ServerStopPacketClass::Print",
+  "replaces": "?Print@ServerStopPacketClass@@UAEHPADH@Z"
+ },
+ {
+  "address": "0x8A6810",
+  "symbol": "?Get_Debug_String@StartPacketClass@@UAEHPADH@Z",
+  "evidence": "thunk-order name Get_Debug_String(char *, int) (binary.md 5.11): 248 of the 271 packet slots land, one name among 3.6M x 8 signatures; Print with any of 2.2M two-argument signatures: 0 (run 2026-12-04 PK); was StartPacketClass::Print",
+  "replaces": "?Print@StartPacketClass@@UAEHPADH@Z"
+ },
+ {
+  "address": "0x8A6A20",
+  "symbol": "?Get_Debug_String@StartAckPacketClass@@UAEHPADH@Z",
+  "evidence": "thunk-order name Get_Debug_String(char *, int) (binary.md 5.11): 248 of the 271 packet slots land, one name among 3.6M x 8 signatures; Print with any of 2.2M two-argument signatures: 0 (run 2026-12-04 PK); was StartAckPacketClass::Print",
+  "replaces": "?Print@StartAckPacketClass@@UAEHPADH@Z"
+ },
+ {
+  "address": "0x8A7340",
+  "symbol": "?Get_Debug_String@TalkTreePacketClass@@UAEHPADH@Z",
+  "evidence": "thunk-order name Get_Debug_String(char *, int) (binary.md 5.11): 248 of the 271 packet slots land, one name among 3.6M x 8 signatures; Print with any of 2.2M two-argument signatures: 0 (run 2026-12-04 PK); was TalkTreePacketClass::Print",
+  "replaces": "?Print@TalkTreePacketClass@@UAEHPADH@Z"
+ },
+ {
+  "address": "0x8A75C0",
+  "symbol": "?Get_Debug_String@TalkTreeActionPacketClass@@UAEHPADH@Z",
+  "evidence": "thunk-order name Get_Debug_String(char *, int) (binary.md 5.11): 248 of the 271 packet slots land, one name among 3.6M x 8 signatures; Print with any of 2.2M two-argument signatures: 0 (run 2026-12-04 PK); was TalkTreeActionPacketClass::Print",
+  "replaces": "?Print@TalkTreeActionPacketClass@@UAEHPADH@Z"
+ },
+ {
+  "address": "0x8A7800",
+  "symbol": "?Get_Debug_String@SelectTalkTreePacketClass@@UAEHPADH@Z",
+  "evidence": "thunk-order name Get_Debug_String(char *, int) (binary.md 5.11): 248 of the 271 packet slots land, one name among 3.6M x 8 signatures; Print with any of 2.2M two-argument signatures: 0 (run 2026-12-04 PK); was SelectTalkTreePacketClass::Print",
+  "replaces": "?Print@SelectTalkTreePacketClass@@UAEHPADH@Z"
+ },
+ {
+  "address": "0x8A80D0",
+  "symbol": "?Get_Debug_String@RequestTargetPacketClass@@UAEHPADH@Z",
+  "evidence": "thunk-order name Get_Debug_String(char *, int) (binary.md 5.11): 248 of the 271 packet slots land, one name among 3.6M x 8 signatures; Print with any of 2.2M two-argument signatures: 0 (run 2026-12-04 PK); was RequestTargetPacketClass::Print",
+  "replaces": "?Print@RequestTargetPacketClass@@UAEHPADH@Z"
+ },
+ {
+  "address": "0x8A8340",
+  "symbol": "?Get_Debug_String@RequestTargetTargetPacketClass@@UAEHPADH@Z",
+  "evidence": "thunk-order name Get_Debug_String(char *, int) (binary.md 5.11): 248 of the 271 packet slots land, one name among 3.6M x 8 signatures; Print with any of 2.2M two-argument signatures: 0 (run 2026-12-04 PK); was RequestTargetTargetPacketClass::Print",
+  "replaces": "?Print@RequestTargetTargetPacketClass@@UAEHPADH@Z"
+ },
+ {
+  "address": "0x8A85B0",
+  "symbol": "?Get_Debug_String@SetTargetPacketClass@@UAEHPADH@Z",
+  "evidence": "thunk-order name Get_Debug_String(char *, int) (binary.md 5.11): 248 of the 271 packet slots land, one name among 3.6M x 8 signatures; Print with any of 2.2M two-argument signatures: 0 (run 2026-12-04 PK); was SetTargetPacketClass::Print",
+  "replaces": "?Print@SetTargetPacketClass@@UAEHPADH@Z"
+ },
+ {
+  "address": "0x8A8CD0",
+  "symbol": "?Get_Debug_String@TaskHelloPacketClass@@UAEHPADH@Z",
+  "evidence": "thunk-order name Get_Debug_String(char *, int) (binary.md 5.11): 248 of the 271 packet slots land, one name among 3.6M x 8 signatures; Print with any of 2.2M two-argument signatures: 0 (run 2026-12-04 PK); was TaskHelloPacketClass::Print",
+  "replaces": "?Print@TaskHelloPacketClass@@UAEHPADH@Z"
+ },
+ {
+  "address": "0x8A9000",
+  "symbol": "?Get_Debug_String@SectorHelloPacketClass@@UAEHPADH@Z",
+  "evidence": "thunk-order name Get_Debug_String(char *, int) (binary.md 5.11): 248 of the 271 packet slots land, one name among 3.6M x 8 signatures; Print with any of 2.2M two-argument signatures: 0 (run 2026-12-04 PK); was SectorHelloPacketClass::Print",
+  "replaces": "?Print@SectorHelloPacketClass@@UAEHPADH@Z"
+ },
+ {
+  "address": "0x8A9280",
+  "symbol": "?Get_Debug_String@TaskStartPacketClass@@UAEHPADH@Z",
+  "evidence": "thunk-order name Get_Debug_String(char *, int) (binary.md 5.11): 248 of the 271 packet slots land, one name among 3.6M x 8 signatures; Print with any of 2.2M two-argument signatures: 0 (run 2026-12-04 PK); was TaskStartPacketClass::Print",
+  "replaces": "?Print@TaskStartPacketClass@@UAEHPADH@Z"
+ },
+ {
+  "address": "0x8A9510",
+  "symbol": "?Get_Debug_String@TaskStopPacketClass@@UAEHPADH@Z",
+  "evidence": "thunk-order name Get_Debug_String(char *, int) (binary.md 5.11): 248 of the 271 packet slots land, one name among 3.6M x 8 signatures; Print with any of 2.2M two-argument signatures: 0 (run 2026-12-04 PK); was TaskStopPacketClass::Print",
+  "replaces": "?Print@TaskStopPacketClass@@UAEHPADH@Z"
+ },
+ {
+  "address": "0x8A96D0",
+  "symbol": "?Get_Debug_String@TaskRequestPacketClass@@UAEHPADH@Z",
+  "evidence": "thunk-order name Get_Debug_String(char *, int) (binary.md 5.11): 248 of the 271 packet slots land, one name among 3.6M x 8 signatures; Print with any of 2.2M two-argument signatures: 0 (run 2026-12-04 PK); was TaskRequestPacketClass::Print",
+  "replaces": "?Print@TaskRequestPacketClass@@UAEHPADH@Z"
+ },
+ {
+  "address": "0x8A9A40",
+  "symbol": "?Get_Debug_String@TaskPingPacketClass@@UAEHPADH@Z",
+  "evidence": "thunk-order name Get_Debug_String(char *, int) (binary.md 5.11): 248 of the 271 packet slots land, one name among 3.6M x 8 signatures; Print with any of 2.2M two-argument signatures: 0 (run 2026-12-04 PK); was TaskPingPacketClass::Print",
+  "replaces": "?Print@TaskPingPacketClass@@UAEHPADH@Z"
+ },
+ {
+  "address": "0x8A9CB0",
+  "symbol": "?Get_Debug_String@TaskPongPacketClass@@UAEHPADH@Z",
+  "evidence": "thunk-order name Get_Debug_String(char *, int) (binary.md 5.11): 248 of the 271 packet slots land, one name among 3.6M x 8 signatures; Print with any of 2.2M two-argument signatures: 0 (run 2026-12-04 PK); was TaskPongPacketClass::Print",
+  "replaces": "?Print@TaskPongPacketClass@@UAEHPADH@Z"
+ },
+ {
+  "address": "0x8AA1F0",
+  "symbol": "?Get_Debug_String@PlayerStatusPacketClass@@UAEHPADH@Z",
+  "evidence": "thunk-order name Get_Debug_String(char *, int) (binary.md 5.11): 248 of the 271 packet slots land, one name among 3.6M x 8 signatures; Print with any of 2.2M two-argument signatures: 0 (run 2026-12-04 PK); was PlayerStatusPacketClass::Print",
+  "replaces": "?Print@PlayerStatusPacketClass@@UAEHPADH@Z"
+ },
+ {
+  "address": "0x8AA7B0",
+  "symbol": "?Get_Debug_String@SectorListPacketClass@@UAEHPADH@Z",
+  "evidence": "thunk-order name Get_Debug_String(char *, int) (binary.md 5.11): 248 of the 271 packet slots land, one name among 3.6M x 8 signatures; Print with any of 2.2M two-argument signatures: 0 (run 2026-12-04 PK); was SectorListPacketClass::Print",
+  "replaces": "?Print@SectorListPacketClass@@UAEHPADH@Z"
+ },
+ {
+  "address": "0x8AA990",
+  "symbol": "?Get_Debug_String@RequestSectorListPacket@@UAEHPADH@Z",
+  "evidence": "thunk-order name Get_Debug_String(char *, int) (binary.md 5.11): 248 of the 271 packet slots land, one name among 3.6M x 8 signatures; Print with any of 2.2M two-argument signatures: 0 (run 2026-12-04 PK); was RequestSectorListPacket::Print",
+  "replaces": "?Print@RequestSectorListPacket@@UAEHPADH@Z"
+ },
+ {
+  "address": "0x8AACE0",
+  "symbol": "?Get_Debug_String@TiltPacketClass@@UAEHPADH@Z",
+  "evidence": "thunk-order name Get_Debug_String(char *, int) (binary.md 5.11): 248 of the 271 packet slots land, one name among 3.6M x 8 signatures; Print with any of 2.2M two-argument signatures: 0 (run 2026-12-04 PK); was TiltPacketClass::Print",
+  "replaces": "?Print@TiltPacketClass@@UAEHPADH@Z"
+ },
+ {
+  "address": "0x8AAF60",
+  "symbol": "?Get_Debug_String@RequestTimePacketClass@@UAEHPADH@Z",
+  "evidence": "thunk-order name Get_Debug_String(char *, int) (binary.md 5.11): 248 of the 271 packet slots land, one name among 3.6M x 8 signatures; Print with any of 2.2M two-argument signatures: 0 (run 2026-12-04 PK); was RequestTimePacketClass::Print",
+  "replaces": "?Print@RequestTimePacketClass@@UAEHPADH@Z"
+ },
+ {
+  "address": "0x8AB220",
+  "symbol": "?Get_Debug_String@SetClientTimePacketClass@@UAEHPADH@Z",
+  "evidence": "thunk-order name Get_Debug_String(char *, int) (binary.md 5.11): 248 of the 271 packet slots land, one name among 3.6M x 8 signatures; Print with any of 2.2M two-argument signatures: 0 (run 2026-12-04 PK); was SetClientTimePacketClass::Print",
+  "replaces": "?Print@SetClientTimePacketClass@@UAEHPADH@Z"
+ },
+ {
+  "address": "0x8AB500",
+  "symbol": "?Get_Debug_String@TradePacketClass@@UAEHPADH@Z",
+  "evidence": "thunk-order name Get_Debug_String(char *, int) (binary.md 5.11): 248 of the 271 packet slots land, one name among 3.6M x 8 signatures; Print with any of 2.2M two-argument signatures: 0 (run 2026-12-04 PK); was TradePacketClass::Print",
+  "replaces": "?Print@TradePacketClass@@UAEHPADH@Z"
+ },
+ {
+  "address": "0x8AB790",
+  "symbol": "?Get_Debug_String@TurnPacketClass@@UAEHPADH@Z",
+  "evidence": "thunk-order name Get_Debug_String(char *, int) (binary.md 5.11): 248 of the 271 packet slots land, one name among 3.6M x 8 signatures; Print with any of 2.2M two-argument signatures: 0 (run 2026-12-04 PK); was TurnPacketClass::Print",
+  "replaces": "?Print@TurnPacketClass@@UAEHPADH@Z"
+ },
+ {
+  "address": "0x8ABA10",
+  "symbol": "?Get_Debug_String@UITriggerPacketClass@@UAEHPADH@Z",
+  "evidence": "thunk-order name Get_Debug_String(char *, int) (binary.md 5.11): 248 of the 271 packet slots land, one name among 3.6M x 8 signatures; Print with any of 2.2M two-argument signatures: 0 (run 2026-12-04 PK); was UITriggerPacketClass::Print",
+  "replaces": "?Print@UITriggerPacketClass@@UAEHPADH@Z"
+ },
+ {
+  "address": "0x8ABDD0",
+  "symbol": "?Get_Debug_String@ConstantPositionalUpdatePacketClass@@UAEHPADH@Z",
+  "evidence": "thunk-order name Get_Debug_String(char *, int) (binary.md 5.11): 248 of the 271 packet slots land, one name among 3.6M x 8 signatures; Print with any of 2.2M two-argument signatures: 0 (run 2026-12-04 PK); was ConstantPositionalUpdatePacketClass::Print",
+  "replaces": "?Print@ConstantPositionalUpdatePacketClass@@UAEHPADH@Z"
+ },
+ {
+  "address": "0x8AC530",
+  "symbol": "?Get_Debug_String@SimplePositionalUpdatePacketClass@@UAEHPADH@Z",
+  "evidence": "thunk-order name Get_Debug_String(char *, int) (binary.md 5.11): 248 of the 271 packet slots land, one name among 3.6M x 8 signatures; Print with any of 2.2M two-argument signatures: 0 (run 2026-12-04 PK); was SimplePositionalUpdatePacketClass::Print",
+  "replaces": "?Print@SimplePositionalUpdatePacketClass@@UAEHPADH@Z"
+ },
+ {
+  "address": "0x8AD9F0",
+  "symbol": "?Get_Debug_String@AdvancedPositionalUpdatePacketClass@@UAEHPADH@Z",
+  "evidence": "thunk-order name Get_Debug_String(char *, int) (binary.md 5.11): 248 of the 271 packet slots land, one name among 3.6M x 8 signatures; Print with any of 2.2M two-argument signatures: 0 (run 2026-12-04 PK); was AdvancedPositionalUpdatePacketClass::Print",
+  "replaces": "?Print@AdvancedPositionalUpdatePacketClass@@UAEHPADH@Z"
+ },
+ {
+  "address": "0x8AE0B0",
+  "symbol": "?Get_Debug_String@PlanetPositionalUpdatePacketClass@@UAEHPADH@Z",
+  "evidence": "thunk-order name Get_Debug_String(char *, int) (binary.md 5.11): 248 of the 271 packet slots land, one name among 3.6M x 8 signatures; Print with any of 2.2M two-argument signatures: 0 (run 2026-12-04 PK); was PlanetPositionalUpdatePacketClass::Print",
+  "replaces": "?Print@PlanetPositionalUpdatePacketClass@@UAEHPADH@Z"
+ },
+ {
+  "address": "0x8AE3D0",
+  "symbol": "?Get_Debug_String@ComponentPositionalUpdatePacketClass@@UAEHPADH@Z",
+  "evidence": "thunk-order name Get_Debug_String(char *, int) (binary.md 5.11): 248 of the 271 packet slots land, one name among 3.6M x 8 signatures; Print with any of 2.2M two-argument signatures: 0 (run 2026-12-04 PK); was ComponentPositionalUpdatePacketClass::Print",
+  "replaces": "?Print@ComponentPositionalUpdatePacketClass@@UAEHPADH@Z"
+ },
+ {
+  "address": "0x8AE790",
+  "symbol": "?Get_Debug_String@FormationPositionalUpdatePacketClass@@UAEHPADH@Z",
+  "evidence": "thunk-order name Get_Debug_String(char *, int) (binary.md 5.11): 248 of the 271 packet slots land, one name among 3.6M x 8 signatures; Print with any of 2.2M two-argument signatures: 0 (run 2026-12-04 PK); was FormationPositionalUpdatePacketClass::Print",
+  "replaces": "?Print@FormationPositionalUpdatePacketClass@@UAEHPADH@Z"
+ },
+ {
+  "address": "0x8AEA70",
+  "symbol": "?Get_Debug_String@UseInventoryPacketClass@@UAEHPADH@Z",
+  "evidence": "thunk-order name Get_Debug_String(char *, int) (binary.md 5.11): 248 of the 271 packet slots land, one name among 3.6M x 8 signatures; Print with any of 2.2M two-argument signatures: 0 (run 2026-12-04 PK); was UseInventoryPacketClass::Print",
+  "replaces": "?Print@UseInventoryPacketClass@@UAEHPADH@Z"
+ },
+ {
+  "address": "0x8AED20",
+  "symbol": "?Get_Debug_String@VerbRequestPacketClass@@UAEHPADH@Z",
+  "evidence": "thunk-order name Get_Debug_String(char *, int) (binary.md 5.11): 248 of the 271 packet slots land, one name among 3.6M x 8 signatures; Print with any of 2.2M two-argument signatures: 0 (run 2026-12-04 PK); was VerbRequestPacketClass::Print",
+  "replaces": "?Print@VerbRequestPacketClass@@UAEHPADH@Z"
+ },
+ {
+  "address": "0x8AF6D0",
+  "symbol": "?Get_Debug_String@VerbListPacketClass@@UAEHPADH@Z",
+  "evidence": "thunk-order name Get_Debug_String(char *, int) (binary.md 5.11): 248 of the 271 packet slots land, one name among 3.6M x 8 signatures; Print with any of 2.2M two-argument signatures: 0 (run 2026-12-04 PK); was VerbListPacketClass::Print",
+  "replaces": "?Print@VerbListPacketClass@@UAEHPADH@Z"
+ },
+ {
+  "address": "0x8B0150",
+  "symbol": "?Get_Debug_String@VerbUpdatePacketClass@@UAEHPADH@Z",
+  "evidence": "thunk-order name Get_Debug_String(char *, int) (binary.md 5.11): 248 of the 271 packet slots land, one name among 3.6M x 8 signatures; Print with any of 2.2M two-argument signatures: 0 (run 2026-12-04 PK); was VerbUpdatePacketClass::Print",
+  "replaces": "?Print@VerbUpdatePacketClass@@UAEHPADH@Z"
+ },
+ {
+  "address": "0x8B1800",
+  "symbol": "?Get_Debug_String@VersionRequestPacketClass@@UAEHPADH@Z",
+  "evidence": "thunk-order name Get_Debug_String(char *, int) (binary.md 5.11): 248 of the 271 packet slots land, one name among 3.6M x 8 signatures; Print with any of 2.2M two-argument signatures: 0 (run 2026-12-04 PK); was VersionRequestPacketClass::Print",
+  "replaces": "?Print@VersionRequestPacketClass@@UAEHPADH@Z"
+ },
+ {
+  "address": "0x8B1A40",
+  "symbol": "?Get_Debug_String@VersionResponsePacketClass@@UAEHPADH@Z",
+  "evidence": "thunk-order name Get_Debug_String(char *, int) (binary.md 5.11): 248 of the 271 packet slots land, one name among 3.6M x 8 signatures; Print with any of 2.2M two-argument signatures: 0 (run 2026-12-04 PK); was VersionResponsePacketClass::Print",
+  "replaces": "?Print@VersionResponsePacketClass@@UAEHPADH@Z"
+ },
+ {
+  "address": "0x8B1DE0",
+  "symbol": "?Get_Debug_String@WarpPacketClass@@UAEHPADH@Z",
+  "evidence": "thunk-order name Get_Debug_String(char *, int) (binary.md 5.11): 248 of the 271 packet slots land, one name among 3.6M x 8 signatures; Print with any of 2.2M two-argument signatures: 0 (run 2026-12-04 PK); was WarpPacketClass::Print",
+  "replaces": "?Print@WarpPacketClass@@UAEHPADH@Z"
+ },
+ {
+  "address": "0x8B2020",
+  "symbol": "?Get_Debug_String@WarpIndexPacketClass@@UAEHPADH@Z",
+  "evidence": "thunk-order name Get_Debug_String(char *, int) (binary.md 5.11): 248 of the 271 packet slots land, one name among 3.6M x 8 signatures; Print with any of 2.2M two-argument signatures: 0 (run 2026-12-04 PK); was WarpIndexPacketClass::Print",
+  "replaces": "?Print@WarpIndexPacketClass@@UAEHPADH@Z"
  }
 ]

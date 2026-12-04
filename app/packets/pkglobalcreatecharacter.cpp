@@ -57,7 +57,7 @@ int GlobalCreateCharacterPacketClass::Get_Data_Size()
 	return(((Unknown_PacketDataClass &)Ship).Get_Encoded_Size() + 0x159);
 }
 
-int GlobalCreateCharacterPacketClass::Print(char *buffer, int)
+int GlobalCreateCharacterPacketClass::Get_Debug_String(char *buffer, int)  // NAME 5 thunk confirmed [buffer 2]; was Print
 {
 	return(sprintf(buffer, "%s", "Global Create Character"));
 }

@@ -34,7 +34,7 @@ int DeleteCharacterPacketClass::Get_Data_Size()
 	return(sizeof(Unknown10) + sizeof(Unknown18) + sizeof(Unknown1C) + sizeof(Unknown60));
 }
 
-int DeleteCharacterPacketClass::Print(char *buffer, int)
+int DeleteCharacterPacketClass::Get_Debug_String(char *buffer, int)  // NAME 5 thunk confirmed [buffer 2]; was Print
 {
 	return(sprintf(buffer, "%s", "Delete Character"));
 }

@@ -69,7 +69,7 @@ int ChatstreamPacketClass::Get_Data_Size()
 	return(TargetNameSize + sizeof(GameID) + sizeof(Type) + sizeof(ChatSize) + sizeof(TargetNameSize) + ChatSize);
 }
 
-int ChatstreamPacketClass::Print(char *buffer, int)
+int ChatstreamPacketClass::Get_Debug_String(char *buffer, int)  // NAME 5 thunk confirmed [buffer 2]; was Print
 {
 	ChatStreamClass stream(ChatString, ChatSize);
 	char text[512] = "";

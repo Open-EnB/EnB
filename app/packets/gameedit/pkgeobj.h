@@ -29,7 +29,7 @@ public:
 	virtual PacketClass *Encode();	// +0x04 0x85FA10  // NAME 5: thunk order confirmed, binary.md 5.11
 	virtual bool Process_Packet(void *client);	// +0x08 0x8681C0 (clientstub.cpp)
 	virtual int Get_Data_Size();	// +0x0C 0x85FAE0
-	virtual int Print(char *buffer, int len);	// +0x10 0x85FB00
+	virtual int Get_Debug_String(char *buffer, int len);	// +0x10 0x85FB00  // NAME 5 thunk confirmed [buffer 2, len 2]; was Print
 
 	int Size;	// +0x0C (4 bytes as they are)  // NAME 2: what it holds
 	char *Data;	// +0x10 (Size bytes; printed as a string)  // NAME 2 builder: the client's assert 'Data'
@@ -46,7 +46,7 @@ public:
 	virtual PacketClass *Encode();	// +0x04 0x85FCD0  // NAME 5: thunk order confirmed, binary.md 5.11
 	virtual bool Process_Packet(void *client);	// +0x08 0x8681F0 (clientstub.cpp)
 	virtual int Get_Data_Size();	// +0x0C 0x85FDA0
-	virtual int Print(char *buffer, int len);	// +0x10 0x85FDC0
+	virtual int Get_Debug_String(char *buffer, int len);	// +0x10 0x85FDC0  // NAME 5 thunk confirmed [buffer 2, len 2]; was Print
 
 	int Size;	// +0x0C (4 bytes as they are)  // NAME 2: what it holds
 	char *Data;	// +0x10 (Size bytes; printed as a string)  // NAME 2 builder: the client's assert 'Data'
@@ -62,7 +62,7 @@ public:
 	virtual PacketClass *Encode();	// +0x04 0x85FEC0  // NAME 5: thunk order confirmed, binary.md 5.11
 	virtual bool Process_Packet(void *client);	// +0x08 0x868220 (clientstub.cpp l.134)
 	virtual int Get_Data_Size();	// +0x0C 0x85FF50
-	virtual int Print(char *buffer, int len);	// +0x10 0x85FF70
+	virtual int Get_Debug_String(char *buffer, int len);	// +0x10 0x85FF70  // NAME 5 thunk confirmed [buffer 2, len 2]; was Print
 
 };
 
@@ -75,7 +75,7 @@ public:
 	virtual PacketClass *Encode();	// +0x04 0x8600C0  // NAME 5: thunk order confirmed, binary.md 5.11
 	virtual bool Process_Packet(void *client);	// +0x08 0x868250 (clientstub.cpp l.137)
 	virtual int Get_Data_Size();	// +0x0C 0x860180
-	virtual int Print(char *buffer, int len);	// +0x10 0x8601A0
+	virtual int Get_Debug_String(char *buffer, int len);	// +0x10 0x8601A0  // NAME 5 thunk confirmed [buffer 2, len 2]; was Print
 
 	int GameID;	// +0x0C  // NAME 2 gen: the client's Print text 'GameID='
 };
@@ -89,7 +89,7 @@ public:
 	virtual PacketClass *Encode();	// +0x04 0x860360  // NAME 5: thunk order confirmed, binary.md 5.11
 	virtual bool Process_Packet(void *client);	// +0x08 0x868280 (clientstub.cpp l.140)
 	virtual int Get_Data_Size();	// +0x0C 0x860430
-	virtual int Print(char *buffer, int len);	// +0x10 0x860450
+	virtual int Get_Debug_String(char *buffer, int len);	// +0x10 0x860450  // NAME 5 thunk confirmed [buffer 2, len 2]; was Print
 
 	int GameID;	// +0x0C  // NAME 2 gen: the client's Print text 'GameID='
 	Matrix3D Transform;	// +0x10 (sent as its 48 bytes; the value constructor copies it through Matrix3D's copy constructor)  // NAME 3 agree qwen+sonnet: GameEditorMove's new transform
@@ -105,7 +105,7 @@ public:
 	virtual PacketClass *Encode();	// +0x04 0x860620  // NAME 5: thunk order confirmed, binary.md 5.11
 	virtual bool Process_Packet(void *client);	// +0x08 0x860740
 	virtual int Get_Data_Size();	// +0x0C 0x8606F0
-	virtual int Print(char *buffer, int len);	// +0x10 0x860710
+	virtual int Get_Debug_String(char *buffer, int len);	// +0x10 0x860710  // NAME 5 thunk confirmed [buffer 2, len 2]; was Print
 
 	char *Data;	// +0x0C (Size bytes; printed as a string)  // NAME 2 builder: the client's assert 'Data'
 	int Size;	// +0x10 (4 bytes as they are)  // NAME 2: what it holds
@@ -122,7 +122,7 @@ public:
 	virtual PacketClass *Encode();	// +0x04 0x860900  // NAME 5: thunk order confirmed, binary.md 5.11
 	virtual bool Process_Packet(void *client);	// +0x08 0x8682B0 (clientstub.cpp)
 	virtual int Get_Data_Size();	// +0x0C 0x8609D0
-	virtual int Print(char *buffer, int len);	// +0x10 0x8609F0
+	virtual int Get_Debug_String(char *buffer, int len);	// +0x10 0x8609F0  // NAME 5 thunk confirmed [buffer 2, len 2]; was Print
 
 	int Size;	// +0x0C (4 bytes as they are)  // NAME 2: what it holds
 	char *Data;	// +0x10 (Size bytes; printed as a string)  // NAME 2 builder: the client's assert 'Data'
@@ -139,7 +139,7 @@ public:
 	virtual PacketClass *Encode();	// +0x04 0x860BC0  // NAME 5: thunk order confirmed, binary.md 5.11
 	virtual bool Process_Packet(void *client);	// +0x08 0x860CE0
 	virtual int Get_Data_Size();	// +0x0C 0x860C90
-	virtual int Print(char *buffer, int len);	// +0x10 0x860CB0
+	virtual int Get_Debug_String(char *buffer, int len);	// +0x10 0x860CB0  // NAME 5 thunk confirmed [buffer 2, len 2]; was Print
 
 	char *Data;	// +0x0C (Size bytes; printed as a string)  // NAME 2 builder: the client's assert 'Data'
 	int Size;	// +0x10 (4 bytes as they are)  // NAME 2: what it holds

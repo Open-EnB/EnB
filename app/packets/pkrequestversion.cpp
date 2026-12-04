@@ -22,7 +22,7 @@ int RequestVersionPacketClass::Get_Data_Size()
 	return(0);
 }
 
-int RequestVersionPacketClass::Print(char *buffer, int)
+int RequestVersionPacketClass::Get_Debug_String(char *buffer, int)  // NAME 5 thunk confirmed [buffer 2]; was Print
 {
 	return(sprintf(buffer, "%s", "Request_Version"));
 }

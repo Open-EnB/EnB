@@ -28,7 +28,7 @@ public:
 	virtual PacketClass *Encode();	// +0x04 0x8764C0  // NAME 5: thunk order confirmed, binary.md 5.11
 	virtual bool Process_Packet(void *client);	// +0x08 0x867DD0 (clientstub.cpp l.65)
 	virtual int Get_Data_Size();	// +0x0C 0x8765B0
-	virtual int Print(char *buffer, int len);	// +0x10 0x8765D0
+	virtual int Get_Debug_String(char *buffer, int len);	// +0x10 0x8765D0  // NAME 5 thunk confirmed [buffer 2, len 2]; was Print
 
 	int GameID;	// +0x0C  // NAME 3 agree qwen+sonnet: (2 gen) / the client's Print text 'GameID='
 	int Action;	// +0x10  // NAME 3 agree qwen+sonnet: (2 gen) / the client's Print text 'Action='
@@ -45,7 +45,7 @@ public:
 	virtual PacketClass *Encode();	// +0x04 0x876880  // NAME 2 d24: override of the NAME 5 virtual Encode
 	virtual bool Process_Packet(void *client);	// +0x08 0x867E00 (clientstub.cpp l.68)
 	virtual int Get_Data_Size();	// +0x0C 0x876960
-	virtual int Print(char *buffer, int len);	// +0x10 0x876980
+	virtual int Get_Debug_String(char *buffer, int len);	// +0x10 0x876980  // NAME 5 thunk confirmed [buffer 2, len 2]; was Print
 
 	int GameID;	// +0x0C (network order)  // NAME 3 agree qwen+sonnet: (2 gen) / the client's Print text 'GameID='
 	int Action;	// +0x10 (network order)  // NAME 3 agree qwen+sonnet: (2 gen) / the client's Print text 'Action='

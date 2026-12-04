@@ -27,7 +27,7 @@ public:
 	virtual PacketClass *Encode();	// +0x04 0x8A4B30  // NAME 5: thunk order confirmed, binary.md 5.11
 	virtual bool Process_Packet(void *client);	// +0x08 0x867E30 (clientstub.cpp l.71)
 	virtual int Get_Data_Size();	// +0x0C 0x8A4C10
-	virtual int Print(char *buffer, int len);	// +0x10 0x8A4C30
+	virtual int Get_Debug_String(char *buffer, int len);	// +0x10 0x8A4C30  // NAME 5 thunk confirmed [buffer 2, len 2]; was Print
 
 	int GameID;	// +0x0C  // NAME 2 gen: the client's Print text 'GameID='
 	int Action;	// +0x10  // NAME 2 gen: the client's Print text 'Action='
@@ -43,7 +43,7 @@ public:
 	virtual PacketClass *Encode();	// +0x04 0x8A4DB0  // NAME 5: thunk order confirmed, binary.md 5.11
 	virtual bool Process_Packet(void *client);	// +0x08 0x867E60 (clientstub.cpp l.74)
 	virtual int Get_Data_Size();	// +0x0C 0x8A4E90
-	virtual int Print(char *buffer, int len);	// +0x10 0x8A4EB0
+	virtual int Get_Debug_String(char *buffer, int len);	// +0x10 0x8A4EB0  // NAME 5 thunk confirmed [buffer 2, len 2]; was Print
 
 	int GameID;	// +0x0C  // NAME 2 gen: the client's Print text 'GameID='
 	int Action;	// +0x10  // NAME 2 gen: the client's Print text 'Action='

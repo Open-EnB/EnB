@@ -32,7 +32,7 @@ int VerbRequestPacketClass::Get_Data_Size()
 	return(sizeof(SubjectID) + sizeof(ObjectID) + sizeof(Action));
 }
 
-int VerbRequestPacketClass::Print(char *buffer, int)
+int VerbRequestPacketClass::Get_Debug_String(char *buffer, int)  // NAME 5 thunk confirmed [buffer 2]; was Print
 {
 	return(sprintf(buffer, "%s { SubjectID=%d ObjectID=%d Action=%d}", "VerbRequest", SubjectID, ObjectID, Action));
 }
@@ -103,7 +103,7 @@ int VerbListPacketClass::Get_Data_Size()
 	return(Verbs.size() * sizeof(VerbEnum) + sizeof(GameID) + sizeof(int));
 }
 
-int VerbListPacketClass::Print(char *buffer, int)
+int VerbListPacketClass::Get_Debug_String(char *buffer, int)  // NAME 5 thunk confirmed [buffer 2]; was Print
 {
 	std::string verbs;
 	Append_Verbs(verbs, Verbs);
@@ -139,7 +139,7 @@ int VerbUpdatePacketClass::Get_Data_Size()
 	return((Adds.size() + Drops.size()) * sizeof(VerbEnum) + sizeof(GameID) + sizeof(int) + sizeof(int));
 }
 
-int VerbUpdatePacketClass::Print(char *buffer, int)
+int VerbUpdatePacketClass::Get_Debug_String(char *buffer, int)  // NAME 5 thunk confirmed [buffer 2]; was Print
 {
 	std::string drops;
 	std::string adds;

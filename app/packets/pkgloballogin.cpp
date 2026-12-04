@@ -62,7 +62,7 @@ int GlobalLoginPacketClass::Get_Data_Size()
 		sizeof(Total_Referral_Points) + sizeof(Spent_Referral_Points));
 }
 
-int GlobalLoginPacketClass::Print(char *buffer, int)
+int GlobalLoginPacketClass::Get_Debug_String(char *buffer, int)  // NAME 5 thunk confirmed [buffer 2]; was Print
 {
 	return(sprintf(buffer, "%s : EACustomer=%s  EATicket=%s  MetricsID=%s  LKey=%s  EMail=%s  Alias=%s  EntitlementExpiry=%s  "
 		"CreateTime=%ld  ApprovalCode=%s  ApprovalMessage=%s  ReferralAvailable=%s  TotalReferralPoints=%d  SpentReferralPoints=%d",

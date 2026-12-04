@@ -24,7 +24,7 @@ int StartPacketClass::Get_Data_Size()
 	return(sizeof(PlayerID));
 }
 
-int StartPacketClass::Print(char *buffer, int)
+int StartPacketClass::Get_Debug_String(char *buffer, int)  // NAME 5 thunk confirmed [buffer 2]; was Print
 {
 	return(sprintf(buffer, "%s {PlayerID=%d}", "Start", PlayerID));
 }
@@ -50,7 +50,7 @@ int StartAckPacketClass::Get_Data_Size()
 	return(sizeof(PlayerID));
 }
 
-int StartAckPacketClass::Print(char *buffer, int)
+int StartAckPacketClass::Get_Debug_String(char *buffer, int)  // NAME 5 thunk confirmed [buffer 2]; was Print
 {
 	return(sprintf(buffer, "%s {PlayerID=%d}", "StartAck", PlayerID));
 }

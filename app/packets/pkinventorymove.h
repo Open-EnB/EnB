@@ -32,7 +32,7 @@ public:
 	virtual PacketClass *Encode();	// +0x04 0x894E30  // NAME 5: thunk order confirmed, binary.md 5.11
 	virtual bool Process_Packet(void *client);	// +0x08 0x867D10 (clientstub.cpp l.53)
 	virtual int Get_Data_Size();	// +0x0C 0x894F50
-	virtual int Print(char *buffer, int len);	// +0x10 0x894F70
+	virtual int Get_Debug_String(char *buffer, int len);	// +0x10 0x894F70  // NAME 5 thunk confirmed [buffer 2, len 2]; was Print
 
 	int ID;	// +0x0C (network order)  // NAME 2 gen: the client's Print text 'ID='
 	InventoryEnum FromInv;	// +0x10  // NAME 2 gen: the client's Print text 'FromInv='
@@ -51,7 +51,7 @@ public:
 	virtual PacketClass *Encode();	// +0x04 0x895150  // NAME 5: thunk order confirmed, binary.md 5.11
 	virtual bool Process_Packet(void *client);	// +0x08 0x867D40 (clientstub.cpp l.56)
 	virtual int Get_Data_Size();	// +0x0C 0x895260
-	virtual int Print(char *buffer, int len);	// +0x10 0x895280
+	virtual int Get_Debug_String(char *buffer, int len);	// +0x10 0x895280  // NAME 5 thunk confirmed [buffer 2, len 2]; was Print
 
 	int ID;	// +0x0C (network order)  // NAME 2 gen: the client's Print text 'ID='
 	InventoryEnum TargetInv;	// +0x10  // NAME 2 gen: the client's Print text 'TargetInv='

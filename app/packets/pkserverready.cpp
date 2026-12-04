@@ -30,7 +30,7 @@ int ServerReadyPacketClass::Get_Data_Size()
 	return(sizeof(Sector) + sizeof(IP) + sizeof(Port));
 }
 
-int ServerReadyPacketClass::Print(char *buffer, int)
+int ServerReadyPacketClass::Get_Debug_String(char *buffer, int)  // NAME 5 thunk confirmed [buffer 2]; was Print
 {
 	return(sprintf(buffer, "%s {Sector=%d IP=%x Port=%hd}", "Server_Ready", Sector, IP, Port));
 }

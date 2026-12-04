@@ -51,7 +51,7 @@ int PetitionPacketClass::Get_Data_Size()
 	return(strlen(PlayerList) + strlen(Complaint) + strlen(Subject) + 3 + sizeof(GameID) + sizeof(GameID2));
 }
 
-int PetitionPacketClass::Print(char *buffer, int)
+int PetitionPacketClass::Get_Debug_String(char *buffer, int)  // NAME 5 thunk confirmed [buffer 2]; was Print
 {
 	return(sprintf(buffer, "PetitionStuck {GameID=%d GameID=%d Subject = %0.20s Complaint = %0.20s PlayerList = %0.20s}", GameID, GameID2, Subject, Complaint, PlayerList));
 }

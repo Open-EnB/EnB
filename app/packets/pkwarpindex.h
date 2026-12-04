@@ -29,7 +29,7 @@ public:
 	virtual PacketClass *Encode();	// +0x04 0x8B1CF0  // NAME 5: thunk order confirmed, binary.md 5.11
 	virtual bool Process_Packet(void *client);	// +0x08 0x868B20 (clientstub.cpp l.278)
 	virtual int Get_Data_Size();	// +0x0C 0x8B1DC0
-	virtual int Print(char *buffer, int len);	// +0x10 0x8B1DE0
+	virtual int Get_Debug_String(char *buffer, int len);	// +0x10 0x8B1DE0  // NAME 5 thunk confirmed [buffer 2, len 2]; was Print
 
 	int PlayerID;	// +0x0C  // NAME 3 agree qwen+sonnet: (2 gen) / the client's Print text 'PlayerID='
 	NavigationListClass *List;	// +0x10 (unknown_navlist.h)  // NAME 2 gen: the client's Print text 'NavigationListSize='
@@ -44,7 +44,7 @@ public:
 	virtual PacketClass *Encode();	// +0x04 0x8B1F40  // NAME 5: thunk order confirmed, binary.md 5.11
 	virtual bool Process_Packet(void *client);	// +0x08 0x73A7F0 (cpacket.cpp)
 	virtual int Get_Data_Size();	// +0x0C 0x8B2000
-	virtual int Print(char *buffer, int len);	// +0x10 0x8B2020
+	virtual int Get_Debug_String(char *buffer, int len);	// +0x10 0x8B2020  // NAME 5 thunk confirmed [buffer 2, len 2]; was Print
 
 	int Index;	// +0x0C  // NAME 3 agree qwen+sonnet: (2 gen) / the client's Print text 'Index='
 };

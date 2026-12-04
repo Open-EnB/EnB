@@ -26,7 +26,7 @@ int SkillStringRqPacketClass::Get_Data_Size()
 	return(sizeof(PlayerID) + sizeof(Request));
 }
 
-int SkillStringRqPacketClass::Print(char *buffer, int)
+int SkillStringRqPacketClass::Get_Debug_String(char *buffer, int)  // NAME 5 thunk confirmed [buffer 2]; was Print
 {
 	return(sprintf(buffer, "%s {PlayerID=%d Request=%d}", "Request_Skill_Strinsg", PlayerID, Request));
 }

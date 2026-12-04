@@ -27,7 +27,7 @@ public:
 	virtual PacketClass *Encode();	// +0x04 0x89EAE0  // NAME 5: thunk order confirmed, binary.md 5.11
 	virtual bool Process_Packet(void *client);	// +0x08 0x73A600 (cpacket.cpp)
 	virtual int Get_Data_Size();	// +0x0C 0x89EBD0
-	virtual int Print(char *buffer, int len);	// +0x10 0x89EBF0
+	virtual int Get_Debug_String(char *buffer, int len);	// +0x10 0x89EBF0  // NAME 5 thunk confirmed [buffer 2, len 2]; was Print
 	virtual int Get_Channel() { return(Channel); }	// +0x18 0x89E980
 
 	int GameID;	// +0x0C  // NAME 2 gen: the client's Print text 'GameID='
@@ -47,7 +47,7 @@ public:
 	virtual PacketClass *Encode();	// +0x04 0x89EDE0  // NAME 5: thunk order confirmed, binary.md 5.11
 	virtual bool Process_Packet(void *client);	// +0x08 0x73A710 (cpacket.cpp)
 	virtual int Get_Data_Size();	// +0x0C 0x89EEA0
-	virtual int Print(char *buffer, int len);	// +0x10 0x89EEC0
+	virtual int Get_Debug_String(char *buffer, int len);	// +0x10 0x89EEC0  // NAME 5 thunk confirmed [buffer 2, len 2]; was Print
 	virtual int Get_Channel() { return(Channel); }	// +0x18 0x89ECE0
 
 	int GameID;	// +0x0C  // NAME 2 gen: the client's Print text 'GameID='

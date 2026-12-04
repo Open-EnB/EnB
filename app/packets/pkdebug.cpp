@@ -78,7 +78,7 @@ int DebugPacketClass::Get_Data_Size()
 
 
 
-int DebugPacketClass::Print(char *buffer, int)
+int DebugPacketClass::Get_Debug_String(char *buffer, int)  // NAME 5 thunk confirmed [buffer 2]; was Print
 {
 	char *command = "unknown";
 	G_ASSERT(DebugIdx >= 0 && DebugIdx < label_count);

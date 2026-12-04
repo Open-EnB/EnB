@@ -23,7 +23,7 @@ int GameEditorRemovePacketClass::Get_Data_Size()
 	return(sizeof(GameID));
 }
 
-int GameEditorRemovePacketClass::Print(char *buffer, int)
+int GameEditorRemovePacketClass::Get_Debug_String(char *buffer, int)  // NAME 5 thunk confirmed [buffer 2]; was Print
 {
 	return(sprintf(buffer, "%s {GameID=%d}", "GameEditorRemove", GameID));
 }

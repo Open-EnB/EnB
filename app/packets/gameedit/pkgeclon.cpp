@@ -40,7 +40,7 @@ int GameEditorClonePacketClass::Get_Data_Size()
 	return(NewNameSize + sizeof(GameID) + sizeof(Transform) + sizeof(NewNameSize));
 }
 
-int GameEditorClonePacketClass::Print(char *buffer, int)
+int GameEditorClonePacketClass::Get_Debug_String(char *buffer, int)  // NAME 5 thunk confirmed [buffer 2]; was Print
 {
 	return(sprintf(buffer, "%s {GameID=%d, NewName=%s}", "GameEditorClone", GameID, NewName));
 }
@@ -124,7 +124,7 @@ int GameEditorCloneResponsePacketClass::Get_Data_Size()
 	return(size + 13);
 }
 
-int GameEditorCloneResponsePacketClass::Print(char *buffer, int)
+int GameEditorCloneResponsePacketClass::Get_Debug_String(char *buffer, int)  // NAME 5 thunk confirmed [buffer 2]; was Print
 {
 	return(sprintf(buffer, "%s {CloneSuccess=%s, OriginalGameID=%d, CloneGameID=%d, Size=%d, ErrorMsg=%s}", "GameEditorCloneResponse",
 		CloneSuccess ? "true" : "false", OriginalGameID, CloneGameID, Size, ErrorMsg ? ErrorMsg : "NULL"));

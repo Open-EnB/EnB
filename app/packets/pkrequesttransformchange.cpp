@@ -33,7 +33,7 @@ int RequestTransformChangePacketClass::Get_Data_Size()
 	return(sizeof(PlayerID) + sizeof(GameID) + sizeof(Position) + sizeof(Orientation) + sizeof(Velocity));
 }
 
-int RequestTransformChangePacketClass::Print(char *buffer, int)
+int RequestTransformChangePacketClass::Get_Debug_String(char *buffer, int)  // NAME 5 thunk confirmed [buffer 2]; was Print
 {
 	return(sprintf(buffer, "%s {PlayerID=%d GameID=%d Position={%f %f %f} Orientation={%f %f %f %f} Velocity={%f %f %f}}", "Request_Transform_Change", PlayerID, GameID, Position[0], Position[1], Position[2], Orientation[0], Orientation[1], Orientation[2], Orientation[3], Velocity[0], Velocity[1], Velocity[2]));
 }

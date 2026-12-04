@@ -27,7 +27,7 @@ public:
 	virtual PacketClass *Encode();	// +0x04 0x8AE970  // NAME 5: thunk order confirmed, binary.md 5.11
 	virtual bool Process_Packet(void *client);	// +0x08 0x867C80 (clientstub.cpp l.44)
 	virtual int Get_Data_Size();	// +0x0C 0x8AEA50
-	virtual int Print(char *buffer, int len);	// +0x10 0x8AEA70
+	virtual int Get_Debug_String(char *buffer, int len);	// +0x10 0x8AEA70  // NAME 5 thunk confirmed [buffer 2, len 2]; was Print
 	virtual int Get_Priority() { return(127); }	// +0x1C 0x8AE860
 
 	int GameID;	// +0x0C  // NAME 2 gen: the client's Print text 'GameID='

@@ -30,7 +30,7 @@ int OptionPacketClass::Get_Data_Size()
 	return(sizeof(GameID) + sizeof(OptionType) + sizeof(OptionVar));
 }
 
-int OptionPacketClass::Print(char *buffer, int len)
+int OptionPacketClass::Get_Debug_String(char *buffer, int len)  // NAME 5 thunk confirmed [buffer 2, len 2]; was Print
 {
 	return(_snprintf(buffer, len, "%s {GameID=%d OptionType=%d OptionVar=%d}", "Option", GameID, OptionType, OptionVar));
 }

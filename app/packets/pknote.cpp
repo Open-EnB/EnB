@@ -33,7 +33,7 @@ int NotePacketClass::Get_Data_Size()  // NAME 2 builder
 	return(sizeof(Unknown10) + sizeof(Unknown18));
 }
 
-int NotePacketClass::Print(char *buffer, int)  // NAME 2 builder [buffer 2]
+int NotePacketClass::Get_Debug_String(char *buffer, int)  // NAME 5 thunk confirmed [buffer 2]; was Print
 {
 	return(sprintf(buffer, "Note:"));
 }

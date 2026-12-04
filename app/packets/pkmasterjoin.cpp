@@ -31,7 +31,7 @@ int MasterJoinPacketClass::Get_Data_Size()
 	return(((Unknown_PacketDataClass &)Ticket).Get_Encoded_Size());
 }
 
-int MasterJoinPacketClass::Print(char *buffer, int)
+int MasterJoinPacketClass::Get_Debug_String(char *buffer, int)  // NAME 5 thunk confirmed [buffer 2]; was Print
 {
 	return(sprintf(buffer, "%s", "Master_Join"));
 }

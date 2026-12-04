@@ -45,7 +45,7 @@ int NavigationPacketClass::Get_Data_Size()
 	return(sizeof(GameID) + sizeof(Signature) + sizeof(PlayerHasVisited) + sizeof(NavType) + sizeof(IsHuge));
 }
 
-int NavigationPacketClass::Print(char *buffer, int)
+int NavigationPacketClass::Get_Debug_String(char *buffer, int)  // NAME 5 thunk confirmed [buffer 2]; was Print
 {
 	return(sprintf(buffer, "%s {GameID=%d Signature=%f PlayerHasVisited=%d NavType=%d IsHuge=%d }", "NavigationPacketClass", GameID, Signature, PlayerHasVisited, NavType, IsHuge));
 }
@@ -72,7 +72,7 @@ int NavDeletePacketClass::Get_Data_Size()
 	return(sizeof(GameID));
 }
 
-int NavDeletePacketClass::Print(char *buffer, int)
+int NavDeletePacketClass::Get_Debug_String(char *buffer, int)  // NAME 5 thunk confirmed [buffer 2]; was Print
 {
 	return(sprintf(buffer, "%s {GameID=%d}", "NavDeletePacketClass", GameID));
 }

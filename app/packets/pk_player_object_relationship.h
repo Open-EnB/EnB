@@ -31,7 +31,7 @@ public:
 	virtual PacketClass *Encode();	// +0x04 0x873D10  // NAME 5: thunk order confirmed, binary.md 5.11
 	virtual bool Process_Packet(void *client);	// +0x08 0x7398E0 (cpacket.cpp)
 	virtual int Get_Data_Size();	// +0x0C 0x873DF0
-	virtual int Print(char *buffer, int len);	// +0x10 0x873E10
+	virtual int Get_Debug_String(char *buffer, int len);	// +0x10 0x873E10  // NAME 5 thunk confirmed [buffer 2, len 2]; was Print
 	virtual int Get_Channel() { return(Channel); }	// +0x18 0x873BC0
 	virtual int Get_Priority() { return(Priority); }	// +0x1C 0x873BA0
 
@@ -77,7 +77,7 @@ public:
 	virtual PacketClass *Encode();	// +0x04 0x874270  // NAME 5: thunk order confirmed, binary.md 5.11
 	virtual bool Process_Packet(void *client);	// +0x08 0x7399D0 (cpacket.cpp)
 	virtual int Get_Data_Size();	// +0x0C 0x874380
-	virtual int Print(char *buffer, int len);	// +0x10 0x874530
+	virtual int Get_Debug_String(char *buffer, int len);	// +0x10 0x874530  // NAME 5 thunk confirmed [buffer 2, len 2]; was Print
 	virtual int Get_Priority() { return(Priority); }	// +0x1C 0x873EE0
 
 	void Add_Reaction(int object_id, MobReactionType reaction);	// 0x874790 (push_back)  // NAME 2: what it does
@@ -96,7 +96,7 @@ public:
 	virtual PacketClass *Encode();	// +0x04 0x874ED0  // NAME 5: thunk order confirmed, binary.md 5.11
 	virtual bool Process_Packet(void *client);	// +0x08 0x739AC0 (cpacket.cpp)
 	virtual int Get_Data_Size();	// +0x0C 0x874FE0
-	virtual int Print(char *buffer, int len);	// +0x10 0x875020
+	virtual int Get_Debug_String(char *buffer, int len);	// +0x10 0x875020  // NAME 5 thunk confirmed [buffer 2, len 2]; was Print
 	virtual int Get_Priority() { return(Priority); }	// +0x1C 0x874B50
 
 	void Add_Attacker(unsigned long id);	// 0x875060 (push_back)  // NAME 3 agree qwen+sonnet: what it does

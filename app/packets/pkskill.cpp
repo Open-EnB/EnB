@@ -28,7 +28,7 @@ int SkillPacketClass::Get_Data_Size()
 	return(sizeof(GameID) + sizeof(Action) + sizeof(SkillIndex));
 }
 
-int SkillPacketClass::Print(char *buffer, int)
+int SkillPacketClass::Get_Debug_String(char *buffer, int)  // NAME 5 thunk confirmed [buffer 2]; was Print
 {
 	return(sprintf(buffer, "Skill {GameID=%d Action=%d, SkillIndex=%d}", GameID, Action, SkillIndex));
 }
@@ -58,7 +58,7 @@ int SkillAbilityPacketClass::Get_Data_Size()
 	return(sizeof(GameID) + sizeof(Action) + sizeof(AbilityIndex));
 }
 
-int SkillAbilityPacketClass::Print(char *buffer, int)
+int SkillAbilityPacketClass::Get_Debug_String(char *buffer, int)  // NAME 5 thunk confirmed [buffer 2]; was Print
 {
 	return(sprintf(buffer, "Skill {GameID=%d Action=%d, AbilityIndex=%d}", GameID, Action, AbilityIndex));
 }

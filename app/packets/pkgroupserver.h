@@ -58,7 +58,7 @@ public:
 	virtual PacketClass *Encode();	// +0x04 0x889740  // NAME 2 d24: override of the NAME 5 virtual Encode
 	virtual bool Process_Packet(void *client);	// +0x08 0x868E50 (clientstub.cpp)
 	virtual int Get_Data_Size();	// +0x0C 0x889820
-	virtual int Print(char *buffer, int len);	// +0x10 0x889840
+	virtual int Get_Debug_String(char *buffer, int len);	// +0x10 0x889840  // NAME 5 thunk confirmed [buffer 2, len 2]; was Print
 
 	int Unknown0C;	// +0x0C (network order)
 	GroupServerEntryStruct Unknown10;	// +0x10
@@ -73,7 +73,7 @@ public:
 	virtual PacketClass *Encode();	// +0x04 0x889A10  // NAME 5: thunk order confirmed, binary.md 5.11
 	virtual bool Process_Packet(void *client);	// +0x08 0x868E80 (clientstub.cpp l.332)
 	virtual int Get_Data_Size();	// +0x0C 0x889AF0
-	virtual int Print(char *buffer, int len);	// +0x10 0x889B10
+	virtual int Get_Debug_String(char *buffer, int len);	// +0x10 0x889B10  // NAME 5 thunk confirmed [buffer 2, len 2]; was Print
 
 	int Unknown0C;	// +0x0C (in network order)
 	int Unknown10;	// +0x10
@@ -90,7 +90,7 @@ public:
 	virtual PacketClass *Encode();	// +0x04 0x889C80  // NAME 5: thunk order probable, binary.md 5.11
 	virtual bool Process_Packet(void *client);	// +0x08 0x868EB0 (clientstub.cpp l.335)
 	virtual int Get_Data_Size();	// +0x0C 0x889D50
-	virtual int Print(char *buffer, int len);	// +0x10 0x889D70
+	virtual int Get_Debug_String(char *buffer, int len);	// +0x10 0x889D70  // NAME 5 thunk confirmed [buffer 2, len 2]; was Print
 
 	int Unknown0C;	// +0x0C
 	int Unknown10;	// +0x10
@@ -105,7 +105,7 @@ public:
 	virtual PacketClass *Encode();	// +0x04 0x88A2F0  // NAME 5: thunk order confirmed, binary.md 5.11
 	virtual bool Process_Packet(void *client);	// +0x08 0x868EE0 (clientstub.cpp l.338)
 	virtual int Get_Data_Size();	// +0x0C 0x88A4B0
-	virtual int Print(char *buffer, int len);	// +0x10 0x88A530
+	virtual int Get_Debug_String(char *buffer, int len);	// +0x10 0x88A530  // NAME 5 thunk confirmed [buffer 2, len 2]; was Print
 
 	void Add_Unknown18(const GroupServerEntryStruct &entry);	// 0x88A560 (push_back)  // NAME 1: neutral (D10)
 	void Add_Unknown28(const GroupServerEntryStruct &entry);	// 0x88A780 (push_back)  // NAME 1: neutral (D10)
@@ -126,7 +126,7 @@ public:
 	virtual PacketClass *Encode();	// +0x04 0x88AD40  // NAME 5: thunk order confirmed, binary.md 5.11
 	virtual bool Process_Packet(void *client);	// +0x08 0x868F10 (clientstub.cpp l.341)
 	virtual int Get_Data_Size();	// +0x0C 0x88AE50
-	virtual int Print(char *buffer, int len);	// +0x10 0x88AE70
+	virtual int Get_Debug_String(char *buffer, int len);	// +0x10 0x88AE70  // NAME 5 thunk confirmed [buffer 2, len 2]; was Print
 
 	void Set_Unknown18(const GroupServerEntryStruct &entry);	// 0x88AEA0 (no caller left in the client)  // NAME 1: neutral (D10)
 

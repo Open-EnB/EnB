@@ -33,7 +33,7 @@ int SpendReferralPointPacketClass::Get_Data_Size()
 	return(sizeof(Unknown0C));
 }
 
-int SpendReferralPointPacketClass::Print(char *buffer, int)
+int SpendReferralPointPacketClass::Get_Debug_String(char *buffer, int)  // NAME 5 thunk confirmed [buffer 2]; was Print
 {
 	return(sprintf(buffer, "%s", "SpendReferralPoint"));
 }

@@ -27,7 +27,7 @@ public:
 	virtual PacketClass *Encode();	// +0x04 0x8A2650  // NAME 2 d24: override of the NAME 5 virtual Encode
 	virtual bool Process_Packet(void *client);	// +0x08 0x867FE0 (clientstub.cpp l.98)
 	virtual int Get_Data_Size();	// +0x0C 0x8A2720
-	virtual int Print(char *buffer, int len);	// +0x10 0x8A2740
+	virtual int Get_Debug_String(char *buffer, int len);	// +0x10 0x8A2740  // NAME 5 thunk confirmed [buffer 2, len 2]; was Print
 
 	int PlayerID;	// +0x0C  // NAME 3 agree qwen+sonnet: (2 gen) / the client's Print text 'PlayerID='
 	int Request;	// +0x10  // NAME 3 agree qwen+sonnet: (2 gen) / the client's Print text 'Request='

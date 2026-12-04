@@ -27,7 +27,7 @@ public:
 	virtual PacketClass *Encode();	// +0x04 0x8A1810  // NAME 5: thunk order confirmed, binary.md 5.11
 	virtual bool Process_Packet(void *client);	// +0x08 0x7362F0 (cpacket.cpp)
 	virtual int Get_Data_Size();	// +0x0C 0x8A18D0
-	virtual int Print(char *buffer, int len);	// +0x10 0x8A18F0
+	virtual int Get_Debug_String(char *buffer, int len);	// +0x10 0x8A18F0  // NAME 5 thunk confirmed [buffer 2, len 2]; was Print
 	virtual int Get_Channel() { return(Channel); }	// +0x18 0x8A16F0
 	virtual bool Is_Final() { return(true); }	// +0x24 0x8A1710  // NAME 5 thunk confirmed; was Close_Channel
 

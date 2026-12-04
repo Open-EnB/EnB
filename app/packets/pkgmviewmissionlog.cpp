@@ -46,7 +46,7 @@ int GMViewMissionLogPacketClass::Get_Data_Size()
 	return(size);
 }
 
-int GMViewMissionLogPacketClass::Print(char *buffer, int)
+int GMViewMissionLogPacketClass::Get_Debug_String(char *buffer, int)  // NAME 5 thunk confirmed [buffer 2]; was Print
 {
 	return(sprintf(buffer, "%s", "GM View Mission Log"));
 }

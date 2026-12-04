@@ -29,7 +29,7 @@ int ModeRequestPacketClass::Get_Data_Size()
 	return(sizeof(Unknown0C) + sizeof(Mode));
 }
 
-int ModeRequestPacketClass::Print(char *buffer, int)
+int ModeRequestPacketClass::Get_Debug_String(char *buffer, int)  // NAME 5 thunk confirmed [buffer 2]; was Print
 {
 	char *mode = ModeRequestNames[Mode];
 	return(sprintf(buffer, "%s {Mode=%s}", "Mode Request", mode));

@@ -27,7 +27,7 @@ public:
 	virtual PacketClass *Encode();	// +0x04 0x85E080  // NAME 5: thunk order confirmed, binary.md 5.11
 	virtual bool Process_Packet(void *client);	// +0x08 0x8680D0 (clientstub.cpp)
 	virtual int Get_Data_Size();	// +0x0C 0x85E170
-	virtual int Print(char *buffer, int len);	// +0x10 0x85E190
+	virtual int Get_Debug_String(char *buffer, int len);	// +0x10 0x85E190  // NAME 5 thunk confirmed [buffer 2, len 2]; was Print
 
 	int GameID;	// +0x0C (4 bytes as they are)  // NAME 3 agree qwen+sonnet: (2 gen) / the client's Print text 'GameID='
 	Matrix3D Transform;	// +0x10 (0x30 bytes as they are)  // NAME 3 agree qwen+sonnet: what it holds (twelve floats, copied whole)
@@ -45,7 +45,7 @@ public:
 	virtual PacketClass *Encode();	// +0x04 0x85E440  // NAME 5: thunk order confirmed, binary.md 5.11
 	virtual bool Process_Packet(void *client);	// +0x08 0x85E5F0
 	virtual int Get_Data_Size();	// +0x0C 0x85E560
-	virtual int Print(char *buffer, int len);	// +0x10 0x85E580
+	virtual int Get_Debug_String(char *buffer, int len);	// +0x10 0x85E580  // NAME 5 thunk confirmed [buffer 2, len 2]; was Print
 
 	bool CloneSuccess;	// +0x0C  // NAME 2 gen: the client's Print text 'CloneSuccess='
 	int OriginalGameID;	// +0x10  // NAME 3 agree qwen+sonnet: (2 gen) / the client's Print text 'OriginalGameID='

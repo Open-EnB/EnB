@@ -25,7 +25,7 @@ int LootHulkPermissionPacketClass::Get_Data_Size()
 	return(sizeof(HulkGameID));
 }
 
-int LootHulkPermissionPacketClass::Print(char *buffer, int len)
+int LootHulkPermissionPacketClass::Get_Debug_String(char *buffer, int len)  // NAME 5 thunk confirmed [buffer 2, len 2]; was Print
 {
 	return(_snprintf(buffer, len, "Loot Hulk Permission {HulkGameID=%d}", HulkGameID));
 }

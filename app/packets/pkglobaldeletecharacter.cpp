@@ -30,7 +30,7 @@ int GlobalDeleteCharacterPacketClass::Get_Data_Size()
 	return(sizeof(Unknown0C));
 }
 
-int GlobalDeleteCharacterPacketClass::Print(char *buffer, int)
+int GlobalDeleteCharacterPacketClass::Get_Debug_String(char *buffer, int)  // NAME 5 thunk confirmed [buffer 2]; was Print
 {
 	return(sprintf(buffer, "%s", "Global Delete Character"));
 }

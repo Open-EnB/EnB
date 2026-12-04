@@ -53,7 +53,7 @@ int MessageLinePacketClass::Get_Data_Size()
 	return(strlen(String) + 1 + strlen(Ephemeral_Type) + 1 + sizeof(TimeMS) + sizeof(Display_Priority));
 }
 
-int MessageLinePacketClass::Print(char *buffer, int)
+int MessageLinePacketClass::Get_Debug_String(char *buffer, int)  // NAME 5 thunk confirmed [buffer 2]; was Print
 {
 	char type[128];
 	char string[128];
@@ -82,7 +82,7 @@ int ClearMessageLinePacketClass::Get_Data_Size()
 	return(0);
 }
 
-int ClearMessageLinePacketClass::Print(char *buffer, int)
+int ClearMessageLinePacketClass::Get_Debug_String(char *buffer, int)  // NAME 5 thunk confirmed [buffer 2]; was Print
 {
 	return(sprintf(buffer, "ClearMessageLine {}"));
 }
@@ -116,7 +116,7 @@ int SuperLinePacketClass::Get_Data_Size()
 	return(strlen(String) + 1);
 }
 
-int SuperLinePacketClass::Print(char *buffer, int)
+int SuperLinePacketClass::Get_Debug_String(char *buffer, int)  // NAME 5 thunk confirmed [buffer 2]; was Print
 {
 	char string[128];
 	strncpy(string, String, sizeof(string));

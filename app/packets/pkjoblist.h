@@ -41,7 +41,7 @@ public:
 	virtual PacketClass *Encode();	// +0x04 0x896430  // NAME 5: thunk order confirmed, binary.md 5.11
 	virtual bool Process_Packet(void *client);	// +0x08 0x73A210 (cpacket.cpp)
 	virtual int Get_Data_Size();	// +0x0C 0x896600
-	virtual int Print(char *buffer, int len);	// +0x10 0x896680
+	virtual int Get_Debug_String(char *buffer, int len);	// +0x10 0x896680  // NAME 5 thunk confirmed [buffer 2, len 2]; was Print
 
 	void Add(int job_id, int category, const char *title, int level, const char *sponsor, int unknown08, const char *reward);	// 0x8966B0  // NAME 2 builder [sponsor 3 agree, level 3 agree, category 3 agree, job_id 3 agree, reward 3 agree, title 3 agree]: what it does
 
@@ -59,7 +59,7 @@ public:
 	virtual PacketClass *Encode();	// +0x04 0x896AE0  // NAME 5: thunk order confirmed, binary.md 5.11
 	virtual bool Process_Packet(void *client);	// +0x08 0x73A330 (cpacket.cpp)
 	virtual int Get_Data_Size();	// +0x0C 0x896BC0
-	virtual int Print(char *buffer, int len);	// +0x10 0x896C30
+	virtual int Get_Debug_String(char *buffer, int len);	// +0x10 0x896C30  // NAME 5 thunk confirmed [buffer 2, len 2]; was Print
 
 	unsigned int JobID;	// +0x0C (4 bytes as they are)  // NAME 2 gen: the client's Print text 'JobID:'
 	bool StillAvail;	// +0x10 (1 byte as it is)  // NAME 2 gen: the client's Print text 'StillAvail:'
@@ -76,7 +76,7 @@ public:
 	virtual PacketClass *Encode();	// +0x04 0x896DA0  // NAME 5: thunk order confirmed, binary.md 5.11
 	virtual bool Process_Packet(void *client);	// +0x08 0x73A420 (cpacket.cpp)
 	virtual int Get_Data_Size();	// +0x0C 0x896E60
-	virtual int Print(char *buffer, int len);	// +0x10 0x896E80
+	virtual int Get_Debug_String(char *buffer, int len);	// +0x10 0x896E80  // NAME 5 thunk confirmed [buffer 2, len 2]; was Print
 
 	int JobID;	// +0x0C  // NAME 2 gen: the client's Print text 'JobID='
 };
@@ -90,7 +90,7 @@ public:
 	virtual PacketClass *Encode();	// +0x04 0x897020  // NAME 5: thunk order confirmed, binary.md 5.11
 	virtual bool Process_Packet(void *client);	// +0x08 0x73A510 (cpacket.cpp)
 	virtual int Get_Data_Size();	// +0x0C 0x897100
-	virtual int Print(char *buffer, int len);	// +0x10 0x897120
+	virtual int Get_Debug_String(char *buffer, int len);	// +0x10 0x897120  // NAME 5 thunk confirmed [buffer 2, len 2]; was Print
 
 	int JobID;	// +0x0C  // NAME 2 gen: the client's Print text 'JobID='
 	int AcceptStatus;	// +0x10  // NAME 3 agree qwen+sonnet: (2 gen) / the client's Print text 'AcceptStatus='

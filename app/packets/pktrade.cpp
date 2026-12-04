@@ -26,7 +26,7 @@ int TradePacketClass::Get_Data_Size()
 	return(sizeof(PartnerID) + sizeof(Type));
 }
 
-int TradePacketClass::Print(char *buffer, int)
+int TradePacketClass::Get_Debug_String(char *buffer, int)  // NAME 5 thunk confirmed [buffer 2]; was Print
 {
 	return(sprintf(buffer, "Trade_Action {PartnerID=%d Type=%d}", PartnerID, Type));
 }

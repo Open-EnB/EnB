@@ -24,7 +24,7 @@ int GameEditorRequestPlanetUnitTypesPacketClass::Get_Data_Size()
 	return(0);
 }
 
-int GameEditorRequestPlanetUnitTypesPacketClass::Print(char *buffer, int)
+int GameEditorRequestPlanetUnitTypesPacketClass::Get_Debug_String(char *buffer, int)  // NAME 5 thunk confirmed [buffer 2]; was Print
 {
 	strcpy(buffer, "GameEditorRequestPlanetUnitTypes {NO DATA}");
 	return(strlen(buffer));
@@ -93,7 +93,7 @@ int GameEditorPlanetUnitTypesPacketClass::Get_Data_Size()
 	return(Size + sizeof(Size));
 }
 
-int GameEditorPlanetUnitTypesPacketClass::Print(char *buffer, int)
+int GameEditorPlanetUnitTypesPacketClass::Get_Debug_String(char *buffer, int)  // NAME 5 thunk confirmed [buffer 2]; was Print
 {
 	return(sprintf(buffer, "%s {Types=%s}", "GameEditorPlanetUnitTypes", Data));
 }
@@ -125,7 +125,7 @@ int GameEditorRequestPlanetUnitDetailsPacketClass::Get_Data_Size()
 	return(sizeof(UnitType));
 }
 
-int GameEditorRequestPlanetUnitDetailsPacketClass::Print(char *buffer, int)
+int GameEditorRequestPlanetUnitDetailsPacketClass::Get_Debug_String(char *buffer, int)  // NAME 5 thunk confirmed [buffer 2]; was Print
 {
 	return(sprintf(buffer, "%s {UnitType=%d}", "GameEditorRequestPlanetUnitDetails", UnitType));
 }
@@ -206,7 +206,7 @@ int GameEditorPlanetUnitDetailsPacketClass::Get_Data_Size()
 	return(Size + sizeof(Size));
 }
 
-int GameEditorPlanetUnitDetailsPacketClass::Print(char *buffer, int)
+int GameEditorPlanetUnitDetailsPacketClass::Get_Debug_String(char *buffer, int)  // NAME 5 thunk confirmed [buffer 2]; was Print
 {
 	return(sprintf(buffer, "%s {Details=%s}", "GameEditorPlanetUnitDetails", Data));
 }

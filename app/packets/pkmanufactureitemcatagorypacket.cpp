@@ -25,7 +25,7 @@ int ManufactureItemCatagoryPacketClass::Get_Data_Size()
 	return(sizeof(player) + sizeof(Mode));
 }
 
-int ManufactureItemCatagoryPacketClass::Print(char *buffer, int)
+int ManufactureItemCatagoryPacketClass::Get_Debug_String(char *buffer, int)  // NAME 5 thunk confirmed [buffer 2]; was Print
 {
 	char mode[128];
 	return(sprintf(buffer, "Manufacture Item Category request {player=%d} Mode = %s", player, Value_To_String(mode, sizeof(mode) - 1, (UnknownB013ECEnum)Mode)));
@@ -55,7 +55,7 @@ int ManufactureSetItemCategoryPacketClass::Get_Data_Size()
 	return(sizeof(player) + sizeof(Category));
 }
 
-int ManufactureSetItemCategoryPacketClass::Print(char *buffer, int)
+int ManufactureSetItemCategoryPacketClass::Get_Debug_String(char *buffer, int)  // NAME 5 thunk confirmed [buffer 2]; was Print
 {
 	return(sprintf(buffer, "Manufacture Item Category request {player=%d} Category = %d", player, Category));
 }
@@ -83,7 +83,7 @@ int ManufactureSetItemIDPacketClass::Get_Data_Size()
 	return(sizeof(player) + sizeof(ItemID));
 }
 
-int ManufactureSetItemIDPacketClass::Print(char *buffer, int)
+int ManufactureSetItemIDPacketClass::Get_Debug_String(char *buffer, int)  // NAME 5 thunk confirmed [buffer 2]; was Print
 {
 	return(sprintf(buffer, "Manufacture Set ItemID {player=%d} ItemID = %d", player, ItemID));
 }
@@ -111,7 +111,7 @@ int RefinerySetItemIDPacketClass::Get_Data_Size()
 	return(sizeof(player) + sizeof(ItemID));
 }
 
-int RefinerySetItemIDPacketClass::Print(char *buffer, int)
+int RefinerySetItemIDPacketClass::Get_Debug_String(char *buffer, int)  // NAME 5 thunk confirmed [buffer 2]; was Print
 {
 	return(sprintf(buffer, "Refinery Set ItemID {player=%d} ItemID = %d", player, ItemID));
 }
@@ -141,7 +141,7 @@ int Packet_007DClass::Get_Data_Size()
 	return(sizeof(player) + sizeof(CargoSlotID) + sizeof(VaultSlotID));
 }
 
-int Packet_007DClass::Print(char *buffer, int)
+int Packet_007DClass::Get_Debug_String(char *buffer, int)  // NAME 5 thunk confirmed [buffer 2]; was Print
 {
 	return(sprintf(buffer, "Manufacture Set SlotID {player=%d} CargoSlotID = %d VaultSlotID = %d", player, CargoSlotID, VaultSlotID));
 }
@@ -169,7 +169,7 @@ int ManufactureActionPacketClass::Get_Data_Size()
 	return(sizeof(player) + sizeof(ActionID));
 }
 
-int ManufactureActionPacketClass::Print(char *buffer, int)
+int ManufactureActionPacketClass::Get_Debug_String(char *buffer, int)  // NAME 5 thunk confirmed [buffer 2]; was Print
 {
 	return(sprintf(buffer, "Manufacture Action {player=%d} ActionID = %d", player, ActionID));
 }
@@ -196,7 +196,7 @@ int ManufactureSetPacketClass::Get_Data_Size()
 	return(sizeof(ManufactureID));
 }
 
-int ManufactureSetPacketClass::Print(char *buffer, int)
+int ManufactureSetPacketClass::Get_Debug_String(char *buffer, int)  // NAME 5 thunk confirmed [buffer 2]; was Print
 {
 	return(sprintf(buffer, "Manufacture Set ManufactureID = %d", ManufactureID));
 }
@@ -232,7 +232,7 @@ int ManufactureSetTechLevelFilterPacketClass::Get_Data_Size()
 	return(sizeof(Player) + sizeof(Mode) + sizeof(BitField));
 }
 
-int ManufactureSetTechLevelFilterPacketClass::Print(char *buffer, int)
+int ManufactureSetTechLevelFilterPacketClass::Get_Debug_String(char *buffer, int)  // NAME 5 thunk confirmed [buffer 2]; was Print
 {
 	char text[128];
 	return(sprintf(buffer, "Manufacture Tech Level Filter request {player=%d} Mode = %s BitField = %u", Player, Value_To_String(text, sizeof(text) - 1, Mode), BitField));

@@ -38,7 +38,7 @@ int Starbase_Avatar_ChangePacketClass::Get_Data_Size()
 	return(sizeof(AvatarID) + sizeof(RoomType) + sizeof(Orient) + sizeof(Unknown18) + sizeof(Unknown1C) + sizeof(Unknown20) + sizeof(ActionFlag));
 }
 
-int Starbase_Avatar_ChangePacketClass::Print(char *buffer, int len)
+int Starbase_Avatar_ChangePacketClass::Get_Debug_String(char *buffer, int len)  // NAME 5 thunk confirmed [buffer 2, len 2]; was Print
 {
 	return(_snprintf(buffer, len, "Starbase_Avatar_Change {AvatarID=%d RoomType=%d Orient=%f Position=(%f,%f,%f) ActionFlag=%d}", AvatarID, RoomType, Orient, Unknown18, Unknown1C, Unknown20, ActionFlag));
 }
@@ -77,7 +77,7 @@ int StarbaseAvatarUpdatePacketClass::Get_Data_Size()
 	return(sizeof(AvatarID) + sizeof(Orient) + sizeof(Unknown14) + sizeof(Unknown18) + sizeof(Unknown1C) + sizeof(ActionFlag) + sizeof(Room));
 }
 
-int StarbaseAvatarUpdatePacketClass::Print(char *buffer, int len)
+int StarbaseAvatarUpdatePacketClass::Get_Debug_String(char *buffer, int len)  // NAME 5 thunk confirmed [buffer 2, len 2]; was Print
 {
 	return(_snprintf(buffer, len, "Starbase_Avatar_Change {AvatarID=%d Orient=%f Position=(%f,%f,%f) ActionFlag=%d Room=%d}", AvatarID, Orient, Unknown14, Unknown18, Unknown1C, ActionFlag, Room));
 }
@@ -107,7 +107,7 @@ int StarbaseAvatarRoomChangePacketClass::Get_Data_Size()
 	return(sizeof(AvatarID) + sizeof(NewRoom) + sizeof(OldRoom));
 }
 
-int StarbaseAvatarRoomChangePacketClass::Print(char *buffer, int len)
+int StarbaseAvatarRoomChangePacketClass::Get_Debug_String(char *buffer, int len)  // NAME 5 thunk confirmed [buffer 2, len 2]; was Print
 {
 	return(_snprintf(buffer, len, "Starbase_Room_Change {AvatarID=%d NewRoom=%d OldRoom=%d}", AvatarID, NewRoom, OldRoom));
 }
@@ -137,7 +137,7 @@ int StarbaseAvatarRoomUpdatePacketClass::Get_Data_Size()
 	return(sizeof(AvatarID) + sizeof(NewRoom) + sizeof(OldRoom));
 }
 
-int StarbaseAvatarRoomUpdatePacketClass::Print(char *buffer, int len)
+int StarbaseAvatarRoomUpdatePacketClass::Get_Debug_String(char *buffer, int len)  // NAME 5 thunk confirmed [buffer 2, len 2]; was Print
 {
 	return(_snprintf(buffer, len, "Starbase_Room_Update {AvatarID=%d NewRoom=%d OldRoom=%d}", AvatarID, NewRoom, OldRoom));
 }

@@ -44,7 +44,7 @@ int GameEditorCreateFinalPacketClass::Get_Data_Size()
 	return(Size + sizeof(Size));
 }
 
-int GameEditorCreateFinalPacketClass::Print(char *buffer, int)
+int GameEditorCreateFinalPacketClass::Get_Debug_String(char *buffer, int)  // NAME 5 thunk confirmed [buffer 2]; was Print
 {
 	return(sprintf(buffer, "%s {%s}", "GameEditorCreateFinal", Data));
 }
@@ -99,7 +99,7 @@ int GameEditorCreateEmptyPacketClass::Get_Data_Size()
 	return(Size + sizeof(Size));
 }
 
-int GameEditorCreateEmptyPacketClass::Print(char *buffer, int)
+int GameEditorCreateEmptyPacketClass::Get_Debug_String(char *buffer, int)  // NAME 5 thunk confirmed [buffer 2]; was Print
 {
 	return(sprintf(buffer, "%s {%s}", "GameEditorCreateEmpty", Data));
 }
@@ -123,7 +123,7 @@ int GameEditorCreateCancelPacketClass::Get_Data_Size()
 	return(0);
 }
 
-int GameEditorCreateCancelPacketClass::Print(char *buffer, int)
+int GameEditorCreateCancelPacketClass::Get_Debug_String(char *buffer, int)  // NAME 5 thunk confirmed [buffer 2]; was Print
 {
 	return(sprintf(buffer, "%s", "GameEditorCreateCancel"));
 }
@@ -149,7 +149,7 @@ int GameEditorDeletePacketClass::Get_Data_Size()
 	return(sizeof(GameID));
 }
 
-int GameEditorDeletePacketClass::Print(char *buffer, int)
+int GameEditorDeletePacketClass::Get_Debug_String(char *buffer, int)  // NAME 5 thunk confirmed [buffer 2]; was Print
 {
 	return(sprintf(buffer, "%s {GameID=%d}", "GameEditorDelete", GameID));
 }
@@ -175,7 +175,7 @@ int GameEditorMovePacketClass::Get_Data_Size()
 	return(sizeof(GameID) + sizeof(Transform));
 }
 
-int GameEditorMovePacketClass::Print(char *buffer, int)
+int GameEditorMovePacketClass::Get_Debug_String(char *buffer, int)  // NAME 5 thunk confirmed [buffer 2]; was Print
 {
 	return(sprintf(buffer, "%s {GameID=%d}", "GameEditorMove", GameID));
 }
@@ -270,7 +270,7 @@ int GameEditorTemplateCategoriesPacketClass::Get_Data_Size()
 	return(Size + sizeof(Size));
 }
 
-int GameEditorTemplateCategoriesPacketClass::Print(char *buffer, int)
+int GameEditorTemplateCategoriesPacketClass::Get_Debug_String(char *buffer, int)  // NAME 5 thunk confirmed [buffer 2]; was Print
 {
 	return(sprintf(buffer, "%s {%s}", "GameEditorTemplateCategories", Data));
 }
@@ -333,7 +333,7 @@ int GameEditorRequestTemplateListPacketClass::Get_Data_Size()
 	return(Size + sizeof(Size));
 }
 
-int GameEditorRequestTemplateListPacketClass::Print(char *buffer, int)
+int GameEditorRequestTemplateListPacketClass::Get_Debug_String(char *buffer, int)  // NAME 5 thunk confirmed [buffer 2]; was Print
 {
 	return(sprintf(buffer, "%s {%s}", "GameEditorRequestTemplateList", Data));
 }
@@ -388,7 +388,7 @@ int GameEditorTemplateListPacketClass::Get_Data_Size()
 	return(Size + sizeof(Size));
 }
 
-int GameEditorTemplateListPacketClass::Print(char *buffer, int)
+int GameEditorTemplateListPacketClass::Get_Debug_String(char *buffer, int)  // NAME 5 thunk confirmed [buffer 2]; was Print
 {
 	return(sprintf(buffer, "%s {%s}", "GameEditorTemplateList", Data));
 }

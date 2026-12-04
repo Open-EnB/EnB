@@ -47,7 +47,7 @@ int GlobalHelloPacketClass::Get_Data_Size()
 	return(sizeof(Unknown0C) + sizeof(Unknown10) + sizeof(Unknown14) + sizeof(Unknown18) + sizeof(Unknown5C) + sizeof(Unknown60) + sizeof(Unknown64));
 }
 
-int GlobalHelloPacketClass::Print(char *buffer, int)
+int GlobalHelloPacketClass::Get_Debug_String(char *buffer, int)  // NAME 5 thunk confirmed [buffer 2]; was Print
 {
 	return(sprintf(buffer, "%s", "Global Hello"));
 }

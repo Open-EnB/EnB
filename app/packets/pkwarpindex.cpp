@@ -37,7 +37,7 @@ int WarpPacketClass::Get_Data_Size()
 	return(List->Get_Data_Size() + sizeof(PlayerID));
 }
 
-int WarpPacketClass::Print(char *buffer, int)
+int WarpPacketClass::Get_Debug_String(char *buffer, int)  // NAME 5 thunk confirmed [buffer 2]; was Print
 {
 	return(sprintf(buffer, "%s {PlayerID=%d NavigationListSize=%d }", "Warp", PlayerID, List->Get_Data_Size()));
 }
@@ -65,7 +65,7 @@ int WarpIndexPacketClass::Get_Data_Size()
 	return(sizeof(Index));
 }
 
-int WarpIndexPacketClass::Print(char *buffer, int)
+int WarpIndexPacketClass::Get_Debug_String(char *buffer, int)  // NAME 5 thunk confirmed [buffer 2]; was Print
 {
 	return(sprintf(buffer, "%s {Index=%d}", "Warp_Index", Index));
 }

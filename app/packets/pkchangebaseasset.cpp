@@ -32,7 +32,7 @@ int ChangeBaseAssetPacketClass::Get_Data_Size()
 	return(sizeof(GameID) + sizeof(BaseAsset) + sizeof(Scale) + sizeof(HSVShift));
 }
 
-int ChangeBaseAssetPacketClass::Print(char *buffer, int)
+int ChangeBaseAssetPacketClass::Get_Debug_String(char *buffer, int)  // NAME 5 thunk confirmed [buffer 2]; was Print
 {
 	return(sprintf(buffer, "%s {GameID=%d BaseAsset=%d Scale=%g HSVShift=(%g,%g,%g)}", "Change_Base_Asset", GameID, BaseAsset, Scale, HSVShift[0], HSVShift[1], HSVShift[2]));
 }

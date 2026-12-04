@@ -30,7 +30,7 @@ int Packet_00B3Class::Get_Data_Size()
 	return(Name.length() + 1);
 }
 
-int Packet_00B3Class::Print(char *buffer, int)
+int Packet_00B3Class::Get_Debug_String(char *buffer, int)  // NAME 5 thunk confirmed [buffer 2]; was Print
 {
 	return(sprintf(buffer, "%s {Name=%s}", "ShipName_Validate", Name.c_str()));
 }

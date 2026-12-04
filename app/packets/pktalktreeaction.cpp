@@ -65,7 +65,7 @@ int TalkTreePacketClass::Get_Data_Size()
 	return(size);
 }
 
-int TalkTreePacketClass::Print(char *buffer, int)
+int TalkTreePacketClass::Get_Debug_String(char *buffer, int)  // NAME 5 thunk confirmed [buffer 2]; was Print
 {
 	return(sprintf(buffer, "%s {NumResponses=%d NPCSay=%s NPCSoundFileName%s}", "TalkTreePacket", Responses.size(),
 		NPCSay.c_str(), NPCSoundFileName.c_str()));
@@ -92,7 +92,7 @@ int TalkTreeActionPacketClass::Get_Data_Size()
 	return(sizeof(Action));
 }
 
-int TalkTreeActionPacketClass::Print(char *buffer, int)
+int TalkTreeActionPacketClass::Get_Debug_String(char *buffer, int)  // NAME 5 thunk confirmed [buffer 2]; was Print
 {
 	return(sprintf(buffer, "%s {Action=%d}", "TalkTreeActionPacket", Action));
 }
@@ -121,7 +121,7 @@ int SelectTalkTreePacketClass::Get_Data_Size()
 	return(sizeof(PlayerID) + sizeof(Selection));
 }
 
-int SelectTalkTreePacketClass::Print(char *buffer, int)
+int SelectTalkTreePacketClass::Get_Debug_String(char *buffer, int)  // NAME 5 thunk confirmed [buffer 2]; was Print
 {
 	return(sprintf(buffer, "%s {PlayerID=%d Selection=%d}", "SELECT_TALK_TREE", PlayerID, Selection));
 }

@@ -40,7 +40,7 @@ public:
 	virtual PacketClass *Encode();	// +0x04 0x87ED50  // NAME 5: thunk order probable, binary.md 5.11
 	virtual bool Process_Packet(void *client);	// +0x08 0x73AE40 (cpacket.cpp)
 	virtual int Get_Data_Size();	// +0x0C 0x87EE40 (0x4C a note: 3 bytes more than Build adds, D95(a))
-	virtual int Print(char *buffer, int len);	// +0x10 0x87EE60 ('NoteList:')
+	virtual int Get_Debug_String(char *buffer, int len);	// +0x10 0x87EE60 ('NoteList:')  // NAME 5 thunk confirmed [buffer 2, len 2]; was Print
 	bool Add_Note(int unknown00, long unknown04, const char *unknown08);	// 0x87EE90: up to 16 notes  // NAME 2: what it does
 
 	std::list<NoteListEntryStruct> Notes;	// +0x0C (the allocator byte; +0x10 the head node, +0x14 the size)  // NAME 3 agree qwen+sonnet: what it holds
@@ -56,7 +56,7 @@ public:
 	virtual PacketClass *Encode();	// +0x04 0x87F110  // NAME 5: thunk order confirmed, binary.md 5.11
 	virtual bool Process_Packet(void *client);	// +0x08 0x73AF80 (cpacket.cpp)
 	virtual int Get_Data_Size();	// +0x0C 0x87F1E0
-	virtual int Print(char *buffer, int len);	// +0x10 0x87F200 ('NoteContent:')
+	virtual int Get_Debug_String(char *buffer, int len);	// +0x10 0x87F200 ('NoteContent:')  // NAME 5 thunk confirmed [buffer 2, len 2]; was Print
 
 	int Unknown0C;	// +0x0C (network order)
 	char Unknown10[0x41];	// +0x10 (65 bytes as they are)

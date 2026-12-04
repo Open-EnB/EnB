@@ -47,7 +47,7 @@ int RecustomizeShipStartPacketClass::Get_Data_Size()
 	return(size);
 }
 
-int RecustomizeShipStartPacketClass::Print(char *buffer, int)
+int RecustomizeShipStartPacketClass::Get_Debug_String(char *buffer, int)  // NAME 5 thunk confirmed [buffer 2]; was Print
 {
 	return(sprintf(buffer, "%s", "Recustomize Ship Start"));
 }
@@ -80,7 +80,7 @@ int RecustomizeShipDonePacketClass::Get_Data_Size()
 	return(((Unknown_PacketDataClass &)Desc).Get_Encoded_Size() + 4);
 }
 
-int RecustomizeShipDonePacketClass::Print(char *buffer, int)
+int RecustomizeShipDonePacketClass::Get_Debug_String(char *buffer, int)  // NAME 5 thunk confirmed [buffer 2]; was Print
 {
 	return(sprintf(buffer, "%s", "Recustomize Ship Done"));
 }
@@ -115,7 +115,7 @@ int RecustomizeAvatarStartPacketClass::Get_Data_Size()
 	return(((Unknown_PacketDataClass &)Cost).Get_Encoded_Size() + 4);
 }
 
-int RecustomizeAvatarStartPacketClass::Print(char *buffer, int)
+int RecustomizeAvatarStartPacketClass::Get_Debug_String(char *buffer, int)  // NAME 5 thunk confirmed [buffer 2]; was Print
 {
 	return(sprintf(buffer, "%s", "Recustomize Avatar Start"));
 }
@@ -146,7 +146,7 @@ int RecustomizeAvatarDonePacketClass::Get_Data_Size()
 	return(((Unknown_PacketDataClass &)Desc).Get_Encoded_Size() + 4);
 }
 
-int RecustomizeAvatarDonePacketClass::Print(char *buffer, int)
+int RecustomizeAvatarDonePacketClass::Get_Debug_String(char *buffer, int)  // NAME 5 thunk confirmed [buffer 2]; was Print
 {
 	return(sprintf(buffer, "%s", "Recustomize Avatar Done"));
 }
@@ -177,7 +177,7 @@ int RecustomizeAvatarUpdatePacketClass::Get_Data_Size()
 	return(((Unknown_PacketDataClass &)Desc).Get_Encoded_Size() + 4);
 }
 
-int RecustomizeAvatarUpdatePacketClass::Print(char *buffer, int)
+int RecustomizeAvatarUpdatePacketClass::Get_Debug_String(char *buffer, int)  // NAME 5 thunk confirmed [buffer 2]; was Print
 {
 	return(sprintf(buffer, "%s", "Recustomize Avatar Update"));
 }

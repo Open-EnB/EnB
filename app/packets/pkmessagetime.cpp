@@ -27,7 +27,7 @@ int MessageTimePacketClass::Get_Data_Size()
 	return(sizeof(Color) + sizeof(Time));
 }
 
-int MessageTimePacketClass::Print(char *buffer, int)
+int MessageTimePacketClass::Get_Debug_String(char *buffer, int)  // NAME 5 thunk confirmed [buffer 2]; was Print
 {
 	return(sprintf(buffer, "%s {Time=%s Color=%d}", "Message_Time", ctime(&Time), Color));
 }

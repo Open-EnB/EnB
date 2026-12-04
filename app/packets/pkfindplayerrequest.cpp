@@ -34,7 +34,7 @@ int FindPlayerRequestPacketClass::Get_Data_Size()
 	return(sizeof(Unknown0C) + sizeof(Name) + sizeof(int));
 }
 
-int FindPlayerRequestPacketClass::Print(char *buffer, int len)
+int FindPlayerRequestPacketClass::Get_Debug_String(char *buffer, int len)  // NAME 5 thunk confirmed [buffer 2, len 2]; was Print
 {
 	return(_snprintf(buffer, len, "%s", "FindPlayerRequest"));
 }
@@ -74,7 +74,7 @@ int FindPlayerResponsePacketClass::Get_Data_Size()
 	return(sizeof(Unknown0C) + sizeof(Name) + sizeof(int) + sizeof(Unknown54));
 }
 
-int FindPlayerResponsePacketClass::Print(char *buffer, int len)
+int FindPlayerResponsePacketClass::Get_Debug_String(char *buffer, int len)  // NAME 5 thunk confirmed [buffer 2, len 2]; was Print
 {
 	return(_snprintf(buffer, len, "%s", "FindPlayerResponse"));
 }

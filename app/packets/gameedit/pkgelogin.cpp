@@ -24,7 +24,7 @@ int GameEditorLoginPacketClass::Get_Data_Size()
 	return(sizeof(EditorProtocolVersion));
 }
 
-int GameEditorLoginPacketClass::Print(char *buffer, int)
+int GameEditorLoginPacketClass::Get_Debug_String(char *buffer, int)  // NAME 5 thunk confirmed [buffer 2]; was Print
 {
 	return(sprintf(buffer, "%s {EditorProtocolVersion=%u}", "GameEditorLogin", EditorProtocolVersion));
 }
@@ -44,7 +44,7 @@ int GameEditorLogoutPacketClass::Get_Data_Size()
 	return(0);
 }
 
-int GameEditorLogoutPacketClass::Print(char *buffer, int)
+int GameEditorLogoutPacketClass::Get_Debug_String(char *buffer, int)  // NAME 5 thunk confirmed [buffer 2]; was Print
 {
 	return(sprintf(buffer, "%s", "GameEditorLogout"));
 }
@@ -70,7 +70,7 @@ int GameEditorProtocolVersionPacketClass::Get_Data_Size()
 	return(sizeof(ServerProtocolVersion));
 }
 
-int GameEditorProtocolVersionPacketClass::Print(char *buffer, int)
+int GameEditorProtocolVersionPacketClass::Get_Debug_String(char *buffer, int)  // NAME 5 thunk confirmed [buffer 2]; was Print
 {
 	return(sprintf(buffer, "%s {ServerProtocolVersion=%u}", "GameEditorProtocolVersion", ServerProtocolVersion));
 }

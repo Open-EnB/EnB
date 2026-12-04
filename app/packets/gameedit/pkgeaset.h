@@ -27,7 +27,7 @@ public:
 	virtual PacketClass *Encode();	// +0x04 0x85DCB0  // NAME 5: thunk order confirmed, binary.md 5.11
 	virtual bool Process_Packet(void *client);	// +0x08 0x85DDE0
 	virtual int Get_Data_Size();	// +0x0C 0x85DD90
-	virtual int Print(char *buffer, int len);	// +0x10 0x85DDB0
+	virtual int Get_Debug_String(char *buffer, int len);	// +0x10 0x85DDB0  // NAME 5 thunk confirmed [buffer 2, len 2]; was Print
 
 	char *Data;	// +0x0C (the mappings' text)  // NAME 2 builder: the client's assert 'Data'
 	int Size;	// +0x10 (4 bytes as they are; the text's with its 0)  // NAME 2: what it holds

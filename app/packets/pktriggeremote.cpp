@@ -37,7 +37,7 @@ int TriggerEmotePacketClass::Get_Data_Size()
 	return(sizeof(GameID) + sizeof(Emote));
 }
 
-int TriggerEmotePacketClass::Print(char *buffer, int)
+int TriggerEmotePacketClass::Get_Debug_String(char *buffer, int)  // NAME 5 thunk confirmed [buffer 2]; was Print
 {
 	char *emote = EmoteNames[Emote];
 	return(sprintf(buffer, "%s {GameID=%d Emote=%s}", "TriggerEmote", GameID, emote));
@@ -71,7 +71,7 @@ int NotifyEmotePacketClass::Get_Data_Size()
 	return(sizeof(GameID) + sizeof(Emote));
 }
 
-int NotifyEmotePacketClass::Print(char *buffer, int)
+int NotifyEmotePacketClass::Get_Debug_String(char *buffer, int)  // NAME 5 thunk confirmed [buffer 2]; was Print
 {
 	char *emote = EmoteNames[Emote];
 	return(sprintf(buffer, "%s {GameID=%d Emote=%s}", "NotifyEmote", GameID, emote));

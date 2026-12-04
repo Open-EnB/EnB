@@ -100,7 +100,7 @@ int ItemBasePacketClass::Get_Data_Size()
 		+ sizeof(TechLevel) + sizeof(Cost) + sizeof(MaxStack) + sizeof(EffectUsage) + sizeof(Flags) + Info->Get_Size());
 }
 
-int ItemBasePacketClass::Print(char *buffer, int len)
+int ItemBasePacketClass::Get_Debug_String(char *buffer, int len)  // NAME 5 thunk confirmed [buffer 2, len 2]; was Print
 {
 	int n = _snprintf(buffer, len, "%s {ItemTemplateID=%d Category=%d Subcategory=%d ItemType=%d Name=%0.64s Cost=%d MaxStack=%d TechLevel=%d EffectUsage=%d  GameBasset=%d IconBaseAsset=%hd Flags=%x}",
 		"Item_Base", ItemTemplateID, Category, Subcategory, ItemType, Name.c_str(), Cost, MaxStack, TechLevel, EffectUsage, GameBasset, IconBaseAsset, Flags);

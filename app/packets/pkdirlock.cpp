@@ -59,7 +59,7 @@ int DirLockRequestPacketClass::Get_Data_Size()
 	return(DirLockPacketClass::Get_Data_Size());
 }
 
-int DirLockRequestPacketClass::Print(char *buffer, int)
+int DirLockRequestPacketClass::Get_Debug_String(char *buffer, int)  // NAME 5 thunk confirmed [buffer 2]; was Print
 {
 	return(sprintf(buffer, "%s", "DirLockRequest"));
 }
@@ -87,7 +87,7 @@ int DirLockResponseSectorPacketClass::Get_Data_Size()
 	return(DirLockPacketClass::Get_Data_Size() + sizeof(Unknown30));
 }
 
-int DirLockResponseSectorPacketClass::Print(char *buffer, int)
+int DirLockResponseSectorPacketClass::Get_Debug_String(char *buffer, int)  // NAME 5 thunk confirmed [buffer 2]; was Print
 {
 	return(sprintf(buffer, "%s", "DirLockResponseSector"));
 }
@@ -116,7 +116,7 @@ int DirLockResponseGlobalPacketClass::Get_Data_Size()
 	return(DirLockPacketClass::Get_Data_Size() + sizeof(Unknown30) + sizeof(Unknown34));
 }
 
-int DirLockResponseGlobalPacketClass::Print(char *buffer, int)
+int DirLockResponseGlobalPacketClass::Get_Debug_String(char *buffer, int)  // NAME 5 thunk confirmed [buffer 2]; was Print
 {
 	return(sprintf(buffer, "%s", "DirLockResponseGlobal"));
 }
@@ -141,7 +141,7 @@ int DirLockReleasePacketClass::Get_Data_Size()
 	return(DirLockPacketClass::Get_Data_Size());
 }
 
-int DirLockReleasePacketClass::Print(char *buffer, int)
+int DirLockReleasePacketClass::Get_Debug_String(char *buffer, int)  // NAME 5 thunk confirmed [buffer 2]; was Print
 {
 	return(sprintf(buffer, "%s", "DirLockRelease"));
 }

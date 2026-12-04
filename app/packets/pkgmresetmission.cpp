@@ -43,7 +43,7 @@ int GMResetMissionRequestPacketClass::Get_Data_Size()
 	return(MissionName.length() + 1 + sizeof(Unknown0C) + sizeof(int));
 }
 
-int GMResetMissionRequestPacketClass::Print(char *buffer, int)
+int GMResetMissionRequestPacketClass::Get_Debug_String(char *buffer, int)  // NAME 5 thunk confirmed [buffer 2]; was Print
 {
 	return(sprintf(buffer, "GM Reset Mission { Mission Name = %s }", MissionName.c_str()));
 }

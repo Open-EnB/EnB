@@ -80,7 +80,7 @@ int ClientChatPacketClass::Get_Data_Size()
 	return(sizeof(GameID) + sizeof(Type) + sizeof(Size) + Size + sizeof(TargetSize) + TargetSize);
 }
 
-int ClientChatPacketClass::Print(char *buffer, int)
+int ClientChatPacketClass::Get_Debug_String(char *buffer, int)  // NAME 5 thunk confirmed [buffer 2]; was Print
 {
 	char *type = ChatTypeNames[Type];
 	char text[128];
@@ -159,7 +159,7 @@ int ClientChatRequestPacketClass::Get_Data_Size()
 	return(size + sizeof(Unknown48) + Unknown48);
 }
 
-int ClientChatRequestPacketClass::Print(char *buffer, int len)
+int ClientChatRequestPacketClass::Get_Debug_String(char *buffer, int len)  // NAME 5 thunk confirmed [buffer 2, len 2]; was Print
 {
 	return(_snprintf(buffer, len, "ClientChatRequestPacketClass"));
 }
@@ -235,7 +235,7 @@ int ClientChatEventPacketClass::Get_Data_Size()
 	return(size + sizeof(Unknown78) + Unknown78);
 }
 
-int ClientChatEventPacketClass::Print(char *buffer, int len)
+int ClientChatEventPacketClass::Get_Debug_String(char *buffer, int len)  // NAME 5 thunk confirmed [buffer 2, len 2]; was Print
 {
 	return(_snprintf(buffer, len, "ClientChatEventPacketClass"));
 }
@@ -313,7 +313,7 @@ void ClientChatListPacketClass::Add_Unknown30(const std::string &name)
 	Unknown30.push_back(name);
 }
 
-int ClientChatListPacketClass::Print(char *buffer, int len)
+int ClientChatListPacketClass::Get_Debug_String(char *buffer, int len)  // NAME 5 thunk confirmed [buffer 2, len 2]; was Print
 {
 	return(_snprintf(buffer, len, "ClientChatListPacketClass"));
 }
@@ -359,7 +359,7 @@ int ClientChatErrorPacketClass::Get_Data_Size()
 	return(size + PacketClass::Get_Size(Unknown34));
 }
 
-int ClientChatErrorPacketClass::Print(char *buffer, int len)
+int ClientChatErrorPacketClass::Get_Debug_String(char *buffer, int len)  // NAME 5 thunk confirmed [buffer 2, len 2]; was Print
 {
 	return(_snprintf(buffer, len, "ClientChatErrorPacketClass"));
 }

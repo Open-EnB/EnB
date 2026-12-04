@@ -24,7 +24,7 @@ int GameEditorSaveSectorPacketClass::Get_Data_Size()
 	return(0);
 }
 
-int GameEditorSaveSectorPacketClass::Print(char *buffer, int)
+int GameEditorSaveSectorPacketClass::Get_Debug_String(char *buffer, int)  // NAME 5 thunk confirmed [buffer 2]; was Print
 {
 	strcpy(buffer, "GameEditorSaveSector {NO DATA}");
 	return(strlen(buffer));
@@ -99,7 +99,7 @@ int GameEditorSectorSavedPacketClass::Get_Data_Size()
 	return(Length + sizeof(Success) + sizeof(Length));
 }
 
-int GameEditorSectorSavedPacketClass::Print(char *buffer, int)
+int GameEditorSectorSavedPacketClass::Get_Debug_String(char *buffer, int)  // NAME 5 thunk confirmed [buffer 2]; was Print
 {
 	return(sprintf(buffer, "%s {Success=%s,Message=%s}", "GameEditorSectorSaved", Success ? "true" : "false", Message));
 }

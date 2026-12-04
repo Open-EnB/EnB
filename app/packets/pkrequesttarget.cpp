@@ -26,7 +26,7 @@ int RequestTargetPacketClass::Get_Data_Size()
 	return(sizeof(GameID) + sizeof(TargetID));
 }
 
-int RequestTargetPacketClass::Print(char *buffer, int)
+int RequestTargetPacketClass::Get_Debug_String(char *buffer, int)  // NAME 5 thunk confirmed [buffer 2]; was Print
 {
 	return(sprintf(buffer, "%s {GameID=%d TargetID=%d}", "Request_Target", GameID, TargetID));
 }
@@ -54,7 +54,7 @@ int RequestTargetTargetPacketClass::Get_Data_Size()
 	return(sizeof(GameID) + sizeof(TargetID));
 }
 
-int RequestTargetTargetPacketClass::Print(char *buffer, int)
+int RequestTargetTargetPacketClass::Get_Debug_String(char *buffer, int)  // NAME 5 thunk confirmed [buffer 2]; was Print
 {
 	return(sprintf(buffer, "%s {GameID=%d TargetID=%d}", "Request_Target_Target", GameID, TargetID));
 }
@@ -82,7 +82,7 @@ int SetTargetPacketClass::Get_Data_Size()
 	return(sizeof(TargetID) + sizeof(Unknown10));
 }
 
-int SetTargetPacketClass::Print(char *buffer, int)
+int SetTargetPacketClass::Get_Debug_String(char *buffer, int)  // NAME 5 thunk confirmed [buffer 2]; was Print
 {
 	return(sprintf(buffer, "%s {TargetID=%d}", "Set_Target", TargetID));
 }

@@ -39,7 +39,7 @@ int ServerHandoffPacketClass::Get_Data_Size()
 		PacketClass::Get_Size(Source_System) + PacketClass::Get_Size(Name) + PacketClass::Get_Size(System));
 }
 
-int ServerHandoffPacketClass::Print(char *buffer, int)
+int ServerHandoffPacketClass::Get_Debug_String(char *buffer, int)  // NAME 5 thunk confirmed [buffer 2]; was Print
 {
 	return(sprintf(buffer, "%s", "Server_Handoff { Dest Sector=%d  Name=%s  System=%s --- Source Sector=%s  Source System=%s}",
 		Ticket.Unknown18, Name.c_str(), System.c_str(), Source_Sector.c_str(), Source_System.c_str()));

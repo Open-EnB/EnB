@@ -29,7 +29,7 @@ public:
 	virtual PacketClass *Encode();	// +0x04 0x8A5960  // NAME 2 d24: override of the NAME 5 virtual Encode
 	virtual bool Process_Packet(void *client);	// +0x08 0x737C10 (cpacket.cpp)
 	virtual int Get_Data_Size();	// +0x0C 0x8A5A30
-	virtual int Print(char *buffer, int len);	// +0x10 0x8A5A50
+	virtual int Get_Debug_String(char *buffer, int len);	// +0x10 0x8A5A50  // NAME 5 thunk confirmed [buffer 2, len 2]; was Print
 
 	int Blocksize;	// +0x0C (4 bytes as they are)  // NAME 2 gen: the client's Print text 'Blocksize='
 	char *Block;	// +0x10 (new'd; SplineDatabaseClass::Pack's entries)  // NAME 2: what it holds

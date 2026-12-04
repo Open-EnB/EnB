@@ -27,7 +27,7 @@ int GlobalSetReferrerPacketClass::Get_Data_Size()
 }
 
 // The client hands sprintf the string object itself (its four words), not its text
-int GlobalSetReferrerPacketClass::Print(char *buffer, int)
+int GlobalSetReferrerPacketClass::Get_Debug_String(char *buffer, int)  // NAME 5 thunk confirmed [buffer 2]; was Print
 {
 	return(sprintf(buffer, "%s : ReferrerName=%s", "Global SetReferrer", Name));
 }
@@ -50,7 +50,7 @@ int GlobalSetReferrerResponsePacketClass::Get_Data_Size()
 	return(sizeof(Result));
 }
 
-int GlobalSetReferrerResponsePacketClass::Print(char *buffer, int)
+int GlobalSetReferrerResponsePacketClass::Get_Debug_String(char *buffer, int)  // NAME 5 thunk confirmed [buffer 2]; was Print
 {
 	return(sprintf(buffer, "%s : Result=%d", "Global SetReferrerResponse", Result));
 }

@@ -27,7 +27,7 @@ public:
 	virtual PacketClass *Encode();	// +0x04 0x8A1B20  // NAME 5: thunk order confirmed, binary.md 5.11
 	virtual bool Process_Packet(void *client);	// +0x08 0x737610 (cpacket.cpp)
 	virtual int Get_Data_Size();	// +0x0C 0x8A1C00
-	virtual int Print(char *buffer, int len);	// +0x10 0x8A1C20
+	virtual int Get_Debug_String(char *buffer, int len);	// +0x10 0x8A1C20  // NAME 5 thunk confirmed [buffer 2, len 2]; was Print
 	virtual int Get_Channel() { return(Channel); }	// +0x18 0x8A19F0
 
 	int GameID;	// +0x0C  // NAME 2 gen: the client's Print text 'GameID='
@@ -45,7 +45,7 @@ public:
 	virtual PacketClass *Encode();	// +0x04 0x8A1E10  // NAME 5: thunk order confirmed, binary.md 5.11
 	virtual bool Process_Packet(void *client);	// +0x08 0x7376F0 (cpacket.cpp)
 	virtual int Get_Data_Size();	// +0x0C 0x8A1EE0
-	virtual int Print(char *buffer, int len);	// +0x10 0x8A1F00
+	virtual int Get_Debug_String(char *buffer, int len);	// +0x10 0x8A1F00  // NAME 5 thunk confirmed [buffer 2, len 2]; was Print
 	virtual int Get_Channel() { return(Unknown14); }	// +0x18 0x8A1D00
 
 	int GameID;	// +0x0C  // NAME 2 gen: the client's Print text 'GameID='
@@ -62,7 +62,7 @@ public:
 	virtual PacketClass *Encode();	// +0x04 0x8A20F0  // NAME 5: thunk order confirmed, binary.md 5.11
 	virtual bool Process_Packet(void *client);	// +0x08 0x7377C0 (cpacket.cpp)
 	virtual int Get_Data_Size();	// +0x0C 0x8A21C0
-	virtual int Print(char *buffer, int len);	// +0x10 0x8A21E0
+	virtual int Get_Debug_String(char *buffer, int len);	// +0x10 0x8A21E0  // NAME 5 thunk confirmed [buffer 2, len 2]; was Print
 	virtual int Get_Channel() { return(Unknown14); }	// +0x18 0x8A1FE0
 
 	int GameID;	// +0x0C  // NAME 2 gen: the client's Print text 'GameID='
@@ -79,7 +79,7 @@ public:
 	virtual PacketClass *Encode();	// +0x04 0x8A23D0  // NAME 5: thunk order confirmed, binary.md 5.11
 	virtual bool Process_Packet(void *client);	// +0x08 0x737890 (cpacket.cpp)
 	virtual int Get_Data_Size();	// +0x0C 0x8A24A0
-	virtual int Print(char *buffer, int len);	// +0x10 0x8A24C0
+	virtual int Get_Debug_String(char *buffer, int len);	// +0x10 0x8A24C0  // NAME 5 thunk confirmed [buffer 2, len 2]; was Print
 	virtual int Get_Channel() { return(Unknown14); }	// +0x18 0x8A22C0
 
 	int GameID;	// +0x0C  // NAME 2 gen: the client's Print text 'GameID='

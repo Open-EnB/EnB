@@ -27,7 +27,7 @@ public:
 	virtual PacketClass *Encode();					// +0x04 0x89AC70  // NAME 5: thunk order confirmed, binary.md 5.11
 	virtual bool Process_Packet(void *client);			// +0x08 0x867B00 (clientstub.cpp l.20)
 	virtual int Get_Data_Size();						// +0x0C 0x89AD30
-	virtual int Print(char *buffer, int len);			// +0x10 0x89AD50
+	virtual int Get_Debug_String(char *buffer, int len);			// +0x10 0x89AD50  // NAME 5 thunk confirmed [buffer 2, len 2]; was Print
 	virtual bool Is_Final() { return(true); }		// +0x24 0x89AB70  // NAME 5 thunk confirmed; was Close_Channel
 
 	int PlayerID;	// +0x0C  // NAME 2 gen: the client's Print text 'PlayerID=%d'
@@ -42,7 +42,7 @@ public:
 	virtual PacketClass *Encode();					// +0x04 0x89AE80  // NAME 5: thunk order confirmed, binary.md 5.11
 	virtual bool Process_Packet(void *client);			// +0x08 0x867B30 (clientstub.cpp l.23)
 	virtual int Get_Data_Size();						// +0x0C 0x89AF40
-	virtual int Print(char *buffer, int len);			// +0x10 0x89AF60
+	virtual int Get_Debug_String(char *buffer, int len);			// +0x10 0x89AF60  // NAME 5 thunk confirmed [buffer 2, len 2]; was Print
 
 	int PlayerID;	// +0x0C  // NAME 2 gen: the client's Print text 'PlayerID=%d'
 };
@@ -57,7 +57,7 @@ public:
 	virtual PacketClass *Encode();					// +0x04 0x89B060  // NAME 5: thunk order confirmed, binary.md 5.11
 	virtual bool Process_Packet(void *client);			// +0x08 0x7333B0 (cpacket.cpp)
 	virtual int Get_Data_Size();						// +0x0C 0x89B0F0
-	virtual int Print(char *buffer, int len);			// +0x10 0x89B110
+	virtual int Get_Debug_String(char *buffer, int len);			// +0x10 0x89B110  // NAME 5 thunk confirmed [buffer 2, len 2]; was Print
 };
 
 // opcode 187 (0x00BB, ?): vtable 0xB0B0D4, constructor 0x89B1D0, 0xC bytes; its Print text is 186's
@@ -70,7 +70,7 @@ public:
 	virtual PacketClass *Encode();					// +0x04 0x89B210  // NAME 2 d24: override of the NAME 5 virtual Encode
 	virtual bool Process_Packet(void *client);			// +0x08 0x867B60 (clientstub.cpp l.26)
 	virtual int Get_Data_Size();						// +0x0C 0x89B2A0
-	virtual int Print(char *buffer, int len);			// +0x10 0x89B2C0
+	virtual int Get_Debug_String(char *buffer, int len);			// +0x10 0x89B2C0  // NAME 5 thunk confirmed [buffer 2, len 2]; was Print
 	virtual bool Is_Final();						// +0x24 0x89B2F0  // NAME 5 thunk confirmed; was Close_Channel
 };
 

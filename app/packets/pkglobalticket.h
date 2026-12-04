@@ -27,7 +27,7 @@ public:
 	virtual PacketClass *Encode();	// +0x04 0x867710  // NAME 5: thunk order confirmed, binary.md 5.11
 	virtual bool Process_Packet(void *client);	// +0x08 0x76B730 (tsk_login.cpp)
 	virtual int Get_Data_Size();	// +0x0C 0x8677E0
-	virtual int Print(char *buffer, int len);	// +0x10 0x867800
+	virtual int Get_Debug_String(char *buffer, int len);	// +0x10 0x867800  // NAME 5 thunk confirmed [buffer 2, len 2]; was Print
 
 	int Status;	// +0x0C  // NAME 1: tsk_login.cpp's 'Got the global ticket: %d'
 	TicketClass Ticket;	// +0x10 (through PacketClass's Add / Get of its wire interface)  // NAME 1: copied to the login task's Ticket

@@ -39,7 +39,7 @@ public:
 	virtual PacketClass *Encode();	// +0x04 0x8A7180  // NAME 5: thunk order confirmed, binary.md 5.11
 	virtual bool Process_Packet(void *client);	// +0x08 0x738670 (cpacket.cpp)
 	virtual int Get_Data_Size();	// +0x0C 0x8A7300
-	virtual int Print(char *buffer, int len);	// +0x10 0x8A7340
+	virtual int Get_Debug_String(char *buffer, int len);	// +0x10 0x8A7340  // NAME 5 thunk confirmed [buffer 2, len 2]; was Print
 	virtual int Get_Priority() { return(0); }	// +0x1C 0x8A6B70
 
 	void Add_Response(int unknown00, const std::string &text);	// 0x8A6BC0 (push_back)  // NAME 3 agree qwen+sonnet: what it does
@@ -59,7 +59,7 @@ public:
 	virtual PacketClass *Encode();	// +0x04 0x8A74E0  // NAME 5: thunk order confirmed, binary.md 5.11
 	virtual bool Process_Packet(void *client);	// +0x08 0x738730 (cpacket.cpp)
 	virtual int Get_Data_Size();	// +0x0C 0x8A75A0
-	virtual int Print(char *buffer, int len);	// +0x10 0x8A75C0
+	virtual int Get_Debug_String(char *buffer, int len);	// +0x10 0x8A75C0  // NAME 5 thunk confirmed [buffer 2, len 2]; was Print
 
 	int Action;	// +0x0C  // NAME 2 gen: the client's Print text 'Action='
 };
@@ -73,7 +73,7 @@ public:
 	virtual PacketClass *Encode();	// +0x04 0x8A7710  // NAME 5: thunk order confirmed, binary.md 5.11
 	virtual bool Process_Packet(void *client);	// +0x08 0x867FB0 (clientstub.cpp l.95)
 	virtual int Get_Data_Size();	// +0x0C 0x8A77E0
-	virtual int Print(char *buffer, int len);	// +0x10 0x8A7800
+	virtual int Get_Debug_String(char *buffer, int len);	// +0x10 0x8A7800  // NAME 5 thunk confirmed [buffer 2, len 2]; was Print
 
 	int PlayerID;	// +0x0C  // NAME 3 agree qwen+sonnet: (2 gen) / the client's Print text 'PlayerID='
 	char Selection;	// +0x10  // NAME 3 agree qwen+sonnet: (2 gen) / the client's Print text 'Selection='
