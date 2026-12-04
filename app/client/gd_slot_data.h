@@ -73,7 +73,7 @@ public:
 class SlotDataShortcutGadget : public SlotDataGadget  // NAME 5: thunk order A, binary.md 5.11
 {
 public:
-	SlotDataShortcutGadget(SlotDataInterface *slot_iface, SlotDataRenderClass *slot_render, LayerClass *layer);	// 0x670E30  // NAME 5 thunk A [slot_iface 2 builder, slot_render 2 builder, layer 3 agree]: the class's; layer what slot +0x28 takes
+	SlotDataShortcutGadget(SlotDataInterface *slot_iface, SlotDataRenderClass *slot_render, LayerClass &layer);	// 0x670E30  // NAME 5 thunk probable [slot_iface 2 builder, slot_render 2 builder, layer 3 agree]: the class's; layer what slot +0x28 takes
 	protected: virtual ~SlotDataShortcutGadget() {} public:									// +0x00 0x670F70 (deleting 0x670F40)  // NAME 5: thunk order confirmed, binary.md 5.11
 	virtual void On_Destroy();											// +0x04 0x671050 (off its shortcut bar)	// NAME 5 thunk confirmed; was Unknown_04: override of the slot the rows name (0x40173A)
 	virtual void Unknown_7C(int arg);									// +0x7C 0x671090 (ShortcutOwner set)  // NAME 1 [arg]: the base's

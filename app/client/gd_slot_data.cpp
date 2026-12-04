@@ -289,11 +289,11 @@ Vector3 SlotDataGadget::Unknown_A0()
 
 
 
-SlotDataShortcutGadget::SlotDataShortcutGadget(SlotDataInterface *slot_iface, SlotDataRenderClass *slot_render, LayerClass *layer) :	// NAME 5 thunk A [slot_iface 2 builder, slot_render 2 builder, layer 3 agree]: the class's; as the header's
+SlotDataShortcutGadget::SlotDataShortcutGadget(SlotDataInterface *slot_iface, SlotDataRenderClass *slot_render, LayerClass &layer) :	// NAME 5 thunk A [slot_iface 2 builder, slot_render 2 builder, layer 3 agree]: the class's; as the header's
 	SlotDataGadget(slot_iface, slot_render),
 	ShortcutOwner(NULL)
 {
-	RenderObjGadgetClass::Unknown_28(layer);
+	RenderObjGadgetClass::Unknown_28(&layer);
 	FAIL_IF(!SlotRender) return;
 	SlotRender->Unknown_6A8EC0();
 }

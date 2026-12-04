@@ -32,7 +32,7 @@ public:
 	MusicManagerClass();					// 0x439E40 (G_ASSERT 'MusicINI', l.83; 'music.ini' loaded)	// NAME 3 agree qwen+sonnet
 	~MusicManagerClass();					// 0x43A040 (l.114)
 	void Load_Themes(int race);				// 0x43A1F0 (l.141-205): [Global]'s fades and silences, then the themes of race (and of race 8)  // NAME 3 agree qwen+sonnet [race 1 neutral]; was Load_INI: what it does / what the themes' Race is compared with
-	void Set_Music_Type(int type);			// 0x43ACE0: the old kind's list faded out, the new one's faded in  // NAME 3 agree qwen+sonnet: what it does
+	private: void Set_Music_Type(int type); public:			// 0x43ACE0: the old kind's list faded out, the new one's faded in  // NAME 5 thunk probable [type 2]: what it does
 	void Stop();							// 0x43AD70 (SpaceClientClass's Shutdown, before the delete): every list reset, the sector music stopped  // NAME 2: what it does
 	void Fade_Out();						// 0x43ADF0 (CAMERA_CONTROL 146's case 5, after the 'Docking_Init' sound): the current list faded out over 2000 ms  // NAME 3 agree qwen+sonnet: what it does
 	void Update(int type, int level, int race, int theme_race);	// 0x43AE30 ('-NOMUSIC'; 0x744690 passes 0, 0, 0, 8 while loading, 0x74BFB0 every frame)  // NAME 3 agree qwen+sonnet [level 1 neutral, race 1 neutral, theme_race 1 neutral]: what it does / what LevelAvailable, Load_INI and 0x43B1C0 get

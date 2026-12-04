@@ -289,9 +289,9 @@ float CeilingLookupTable::Lookup(float index) const
 	return upper.Value;
 }
 
-RefCountPtr<LookupTableClass> ClosestValueLookupTable::Create(INISection *section)
+RefCountPtr<LookupTableClass> ClosestValueLookupTable::Create(INISection &section)
 {
-	RefCountPtr<ClosestValueLookupTable> table = Create_NEW(new ClosestValueLookupTable(section));
+	RefCountPtr<ClosestValueLookupTable> table = Create_NEW(new ClosestValueLookupTable(&section));	// NAME 2: what it holds
 	return table;
 }
 
@@ -416,7 +416,7 @@ RefCountPtr<LookupTableClass> LookupTableClass::Create(const std::string &type, 
 	} else if (stricmp(type.c_str(), "ceiling") == 0) {
 		return CeilingLookupTable::Create(*section);
 	} else if (stricmp(type.c_str(), "closest") == 0) {
-		return ClosestValueLookupTable::Create(section);
+		return ClosestValueLookupTable::Create(*section);
 	} else if (stricmp(type.c_str(), "interpolated") == 0) {
 		return InterpolatedLookupTableClass::Create(section);
 	}

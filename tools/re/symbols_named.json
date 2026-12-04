@@ -25218,5 +25218,95 @@
   "symbol": "??0ClientItemPropertyClass@@IAE@XZ",
   "evidence": "thunk order (AS from S2, run 2026-12-04): protected (IAE) non-virtual ctor / dtor, 8 of 800 slots, family chance 1.1e-10 (proven)",
   "replaces": "??0ClientItemPropertyClass@@QAE@XZ"
+ },
+ {
+  "address": "0x4381E0",
+  "symbol": "?Stop@MusicListClass@@AAEXXZ",
+  "evidence": "S2-D probable: private (access Q>A hit, thunk slot)",
+  "replaces": "?Stop@MusicListClass@@QAEXXZ"
+ },
+ {
+  "address": "0x43ACE0",
+  "symbol": "?Set_Music_Type@MusicManagerClass@@AAEXH@Z",
+  "evidence": "S2-D probable: private (access Q>A hit)",
+  "replaces": "?Set_Music_Type@MusicManagerClass@@QAEXH@Z"
+ },
+ {
+  "address": "0x492200",
+  "symbol": "?Release_Projector_Resources@ProjectionManagerClass@@IAEXXZ",
+  "evidence": "S2-D probable: protected (access Q>I hit)",
+  "replaces": "?Release_Projector_Resources@ProjectionManagerClass@@QAEXXZ"
+ },
+ {
+  "address": "0x4D5F10",
+  "symbol": "?Find_Info@AttributeDirectory@@AAEPAVAttributeInfo@@PBD@Z",
+  "evidence": "S2-D probable: private (access Q>A hit)",
+  "replaces": "?Find_Info@AttributeDirectory@@QAEPAVAttributeInfo@@PBD@Z"
+ },
+ {
+  "address": "0x797740",
+  "symbol": "?Restart@TractorCameraControllerClass@@IAEXXZ",
+  "evidence": "S2-D probable: protected (access Q>I hit)",
+  "replaces": "?Restart@TractorCameraControllerClass@@QAEXXZ"
+ },
+ {
+  "address": "0x887680",
+  "symbol": "?Write_Flags@FlagPacketClass@@IAEXPAVPacketClass@@I@Z",
+  "evidence": "S2-D probable: protected (access Q>I hit)",
+  "replaces": "?Write_Flags@FlagPacketClass@@QAEXPAVPacketClass@@I@Z"
+ },
+ {
+  "address": "0x6E0AC0",
+  "symbol": "?Update_Cached_Bounding_Volumes@LineBoxClass@@EBEXXZ",
+  "evidence": "S2-D probable: private virtual const (access U>E hit)",
+  "replaces": "?Update_Cached_Bounding_Volumes@LineBoxClass@@UBEXXZ"
+ },
+ {
+  "address": "0x8AD6C0",
+  "symbol": "?Has_Set_Speed@AdvancedPositionalUpdatePacketClass@@QBE_NXZ",
+  "evidence": "S2-D probable: const (A>B hit)",
+  "replaces": "?Has_Set_Speed@AdvancedPositionalUpdatePacketClass@@QAE_NXZ"
+ },
+ {
+  "address": "0x4C50F0",
+  "symbol": "?Has_Token@ExprLexerImpl@@UBE_NXZ",
+  "evidence": "S2-D probable: const virtual (A>B hit)",
+  "replaces": "?Has_Token@ExprLexerImpl@@UAE_NXZ"
+ },
+ {
+  "address": "0x4869C0",
+  "symbol": "?Get_First_Name@SplineDatabaseClass@@QAEPADXZ",
+  "evidence": "S2-D probable: returns char * (ptrcv ret PB>PA, class family 2 / 2)",
+  "replaces": "?Get_First_Name@SplineDatabaseClass@@QAEPBDXZ"
+ },
+ {
+  "address": "0x486A40",
+  "symbol": "?Get_Next_Name@SplineDatabaseClass@@QAEPADXZ",
+  "evidence": "S2-D probable: returns char * (ptrcv ret PB>PA, class family 2 / 2)",
+  "replaces": "?Get_Next_Name@SplineDatabaseClass@@QAEPBDXZ"
+ },
+ {
+  "address": "0x670E30",
+  "symbol": "??0SlotDataShortcutGadget@@QAE@PAVSlotDataInterface@@PAVSlotDataRenderClass@@AAVLayerClass@@@Z",
+  "evidence": "S2-D probable: LayerClass & (ptrref arg PA>AA hit)",
+  "replaces": "??0SlotDataShortcutGadget@@QAE@PAVSlotDataInterface@@PAVSlotDataRenderClass@@PAVLayerClass@@@Z"
+ },
+ {
+  "address": "0x4EE2A0",
+  "symbol": "?Create@ClosestValueLookupTable@@SA?AV?$RefCountPtr@VLookupTableClass@@@@AAUINISection@@@Z",
+  "evidence": "S2-D probable: INISection & (ptrref arg PA>AA hit)",
+  "replaces": "?Create@ClosestValueLookupTable@@SA?AV?$RefCountPtr@VLookupTableClass@@@@PAUINISection@@@Z"
+ },
+ {
+  "address": "0x53B040",
+  "symbol": "??0BridgeInterface@@QAE@PAVSpaceClientClass@@@Z",
+  "evidence": "S2-B proven: SpaceClientClass * (ctor family 4 / 27, 7.2e-11)",
+  "replaces": "??0BridgeInterface@@QAE@PAVClientClass@@@Z"
+ },
+ {
+  "address": "0x435610",
+  "symbol": "?Update@AmbientSoundManagerClass@@QAEXIABVMatrix3D@@@Z",
+  "evidence": "S2-D probable: unsigned time (int arg H>I hit)",
+  "replaces": "?Update@AmbientSoundManagerClass@@QAEXHABVMatrix3D@@@Z"
  }
 ]

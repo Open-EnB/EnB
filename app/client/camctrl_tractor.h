@@ -17,7 +17,7 @@ public:
 	virtual void Unknown_08(Vector3 *pos, Quaternion *rot, int *mode, int *target);	// +0x08 0x7974D0
 	virtual void Stop();							// +0x0C 0x797720  // NAME 2 d24: override of the NAME 5 virtual
 	void Update_Phase();								// 0x797570 (the phases)	// NAME 3 agree qwen+sonnet; was Unknown_797570
-	void Restart();								// 0x797740 (stop and start again; inlined in the update)	// NAME 3 agree qwen+sonnet; was Unknown_797740
+	protected: void Restart(); public:								// 0x797740 (stop and start again; inlined in the update)	// NAME 5 thunk probable; was Unknown_797740
 	void Place_Module();								// 0x797770 (places the module)	// NAME 3 agree qwen+sonnet; was Unknown_797770
 
 	WarpCameraModuleClass *Unknown0C;					// +0x0C (0x79C8E0's module)

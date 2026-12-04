@@ -26,7 +26,7 @@ public:
 	void Queue_Random_Component(MusicThemeClass *musictheme);	// 0x437920 (FAIL_IF 'musictheme == NULL', l.97): one of its components, picked at random, queued as a theme  // NAME 3 agree qwen+sonnet; was Add_Theme: what it does
 	int Update(int fade_in);				// 0x437C30 (G_ASSERT 'Music == NULL', l.160): the next component started when the sound has ended; 1, 2 or 3 tells MusicManagerClass::Update to queue themes or to start a silence  // NAME 1 [fade_in]: what Fade_In gets; NAME 2: what it does
 	void Check_Fade_Out();					// 0x438070: the sound faded out as it nears its end  // NAME 3 agree qwen+sonnet; was Update_Fade_Out: what it does
-	void Stop();							// 0x4381E0: the sound stopped and released  // NAME 2: what it does
+	private: void Stop(); public:							// 0x4381E0: the sound stopped and released  // NAME 5 thunk probable: what it does
 	void Fade_Out(int time);				// 0x438230: the sound faded out and released, the front theme dropped  // NAME 3 agree qwen+sonnet: what it does
 	void Fade_In(int time);					// 0x438430  // NAME 3 agree qwen+sonnet: what it does
 	void Reset();							// 0x438460: the sound stopped, the queue emptied  // NAME 3 agree qwen+sonnet: what it does

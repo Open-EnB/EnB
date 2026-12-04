@@ -354,7 +354,7 @@ bool AdvancedPositionalUpdatePacketClass::Has_Current_Speed() const
 	return(CurrentSpeed != 0.0f);
 }
 
-bool AdvancedPositionalUpdatePacketClass::Has_Set_Speed()
+bool AdvancedPositionalUpdatePacketClass::Has_Set_Speed() const
 {
 	return(fabs(SetSpeed - CurrentSpeed) >= WWMATH_EPSILON);
 }

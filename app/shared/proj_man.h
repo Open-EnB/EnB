@@ -130,7 +130,7 @@ public:
 	ProjectionManagerClass(void);
 	virtual ~ProjectionManagerClass(void);
 
-	void							Release_Projector_Resources(void);				// 0x492200  // NAME 2: Renegade's PhysicsSceneClass method
+	protected: void							Release_Projector_Resources(void); public:				// 0x492200  // NAME 5 thunk probable: Renegade's PhysicsSceneClass method
 	CameraClass *				Get_Shadow_Camera(void);							// 0x492290  // NAME 3 agree qwen+sonnet: Renegade's (shadow_cam)
 	VertexMaterialClass *	Get_Shadow_Material(void);							// 0x492380  // NAME 3 agree qwen+sonnet: Renegade's Get_Shadow_Material_Pass, without the pass
 	ShaderClass					Get_Shadow_Shader(void);							// 0x492470  // NAME 3 agree qwen+sonnet: Renegade's Get_Shadow_Material_Pass's shader

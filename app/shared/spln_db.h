@@ -142,8 +142,8 @@ public:
 	bool						Get_Key_Name(unsigned int index, char **name);
 	bool						Remove_Key_Name(unsigned int index);
 // NAME 2: the entries' names in list order, hidden ones only with ShowHidden (0x4869C0, 0x486A40)
-	const char *			Get_First_Name(void);	// NAME 3 agree qwen+sonnet
-	const char *			Get_Next_Name(void);
+	char *			Get_First_Name(void);	// NAME 5 thunk probable
+	char *			Get_Next_Name(void);	// NAME 5 thunk probable
 // NAME 2: polls the mailslot and reloads when an editor wrote to it (0x486AD0)
 	bool						Check_Mailslot(void);	// NAME 5 thunk probable; was Update
 // NAME 2: lookups by key (0x486C40, 0x486CE0), by curve (0x486C90)

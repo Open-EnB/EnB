@@ -13,7 +13,7 @@
 #include "..\..\wwlib\ref_ptr.h"
 #include "..\audio\bridgesounds.h"
 
-class ClientClass;
+class ClientClass; class SpaceClientClass;
 class UIMeshClass;
 class CameraClass;
 class SimpleSceneClass;
@@ -31,7 +31,7 @@ class GadgetClass;
 class BridgeInterface : public ObserverClass	// NAME 5: the client's RTTI (the receiver in MemberCallback<GadgetClass, BridgeInterface, void (BridgeInterface::*)(FlashingGadgetEvent *, GadgetClass *), FlashingGadgetEvent>, the type descriptor 0xB78F28)
 {
 public:
-	BridgeInterface(ClientClass *client);				// 0x53B040  // NAME 3 agree qwen+sonnet [client]: the member's
+	BridgeInterface(SpaceClientClass *client);				// 0x53B040  // NAME 5 thunk confirmed [client 2]: the member's
 	~BridgeInterface();									// 0x53B380
 	virtual void Unknown_00(ObserverSubjectClass *subject, void *event);	// +0x00 0x53B500: the mesh's animation started (1: the camera back to the main bone), ended (3: the view reached) or else (the mesh's flag bit 0 cleared)
 	void Set_Avatar(AvatarDescriptionClass *desc);				// 0x53B7A0 (0x74C3B0: the player's own avatar arrived): the race's bridge model and a second avatar of that description for the chair  // NAME 1: what it does; [desc]: what it is

@@ -122,7 +122,7 @@ public:
 	int Get_Size(unsigned int flags);	// 0x8AD220 (the payload's bytes for these flags)  // NAME 2: what it returns
 	unsigned int Get_Flags();	// 0x8AD300 (the bit of each field that differs from its default)  // NAME 3 agree qwen+sonnet: what it returns
 	bool Has_Current_Speed() const;	// 0x8AD690 (flag 0; inlined in Get_Flags)  // NAME 3 agree qwen+sonnet: what it tests
-	bool Has_Set_Speed();	// 0x8AD6C0 (flag 1)  // NAME 3 agree qwen+sonnet: what it tests
+	bool Has_Set_Speed() const;	// 0x8AD6C0 (flag 1)  // NAME 5 thunk probable: what it tests
 	bool Has_Acceleration() const;	// 0x8AD6F0 (flag 2)  // NAME 3 agree qwen+sonnet: what it tests
 	bool Has_Rot_Y();	// 0x8AD730 (flag 3)	// NAME 5 thunk probable; was Has_RotY: what it tests
 	bool Has_Desired_Y();	// 0x8AD760 (flag 4: not the default, +-pi by RotY's sign)  // NAME 5: thunk order probable, binary.md 5.11

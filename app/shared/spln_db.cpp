@@ -1034,7 +1034,7 @@ bool SplineDatabaseClass::Remove_Key_Name(unsigned int index)
 	return true;
 }
 
-const char *SplineDatabaseClass::Get_First_Name(void)
+char *SplineDatabaseClass::Get_First_Name(void)
 {
 	for (CurrentNode = Entries.First_Valid(); CurrentNode != NULL; CurrentNode = CurrentNode->Next_Valid()) {
 		SplineEntryClass *entry = CurrentNode->Get();
@@ -1045,7 +1045,7 @@ const char *SplineDatabaseClass::Get_First_Name(void)
 	return NULL;
 }
 
-const char *SplineDatabaseClass::Get_Next_Name(void)
+char *SplineDatabaseClass::Get_Next_Name(void)
 {
 	if (CurrentNode != NULL) {
 		for (CurrentNode = CurrentNode->Next_Valid(); CurrentNode != NULL; CurrentNode = CurrentNode->Next_Valid()) {

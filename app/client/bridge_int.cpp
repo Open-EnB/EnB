@@ -51,7 +51,7 @@ static Matrix3D BridgeTransform(true);	// 0xBE5AA8: the bridge model's orientati
 
 
 // 0x53B040
-BridgeInterface::BridgeInterface(ClientClass *client) :
+BridgeInterface::BridgeInterface(SpaceClientClass *client) :
 	Client(client),
 	Mesh(NULL),
 	BridgeName(NULL),

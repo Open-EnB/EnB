@@ -72,7 +72,7 @@ public:
 	void Add_Random_Sound(int channel, const char *name, int min_delay, int max_delay, float min_pan, float max_pan, bool positional);	// 0x434C60 (l.266)  // NAME 2: what it does
 	void Add_Random_Sound(int channel, const char *name, int min_delay, int max_delay, RenderObjClass *rendobj, const char *bone_name);	// 0x434FD0 (l.305)  // NAME 2: what it does
 	void Play_Ambient_Sounds(int channel, int fade_out, int time);	// 0x435390 (l.346): the playing sounds faded out, channel's looping sounds started, its random sounds scheduled from time
-	void Update(int time, const Matrix3D &tm);	// 0x435610 (l.403): the random sounds that are due started, the positional ones at tm  // NAME 2: what it does
+	void Update(unsigned time, const Matrix3D &tm);	// 0x435610 (l.403): the random sounds that are due started, the positional ones at tm  // NAME 5 thunk probable [time 2, tm 2]: what it does
 	void Update(int time);					// 0x435AE0 (l.449): the same for a place with 2-D random sounds only  // NAME 2: what it does
 	void Update_Playing_Sounds(int time);	// 0x435E50: finished sounds dropped; a pending channel started once the others are silent  // NAME 2: what it does
 	void Set_Pending_Channel(int channel);	// 0x435F80: channel started by the next update, after the playing sounds end  // NAME 2: what it does

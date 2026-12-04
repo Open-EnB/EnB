@@ -42,7 +42,7 @@ public:
 	virtual void Notify_Removed(SceneClass *scene);								// 0x6E0940
 	virtual void Get_Obj_Space_Bounding_Sphere(SphereClass &sphere) const;		// 0x6E0970
 	virtual void Get_Obj_Space_Bounding_Box(AABoxClass &box) const;				// 0x6E0A30
-	virtual void Update_Cached_Bounding_Volumes() const;						// 0x6E0AC0
+	private: virtual void Update_Cached_Bounding_Volumes() const; public:						// 0x6E0AC0	// NAME 5 thunk probable
 
 	virtual int Get_Num_Lines() const { return NumLines; }						// 0x6DFF80 (slot 113)  // NAME 3 agree qwen+sonnet: the assert's 'NumLines'
 	virtual Line3DClass *Get_Line(int index);									// 0x6E0C50 (slot 114: add-refed)  // NAME 3 agree qwen+sonnet: what it returns

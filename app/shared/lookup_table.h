@@ -102,7 +102,7 @@ public:
 	ClosestValueLookupTable(INISection *section) : SampledLookupTableClass(section) {}
 	virtual float Lookup(float index) const;														// 0x4EE380  // NAME 5: thunk order confirmed, binary.md 5.11
 
-	static RefCountPtr<LookupTableClass> Create(INISection *section);					// 0x4EE2A0  // NAME 2: what it does
+	static RefCountPtr<LookupTableClass> Create(INISection &section);					// 0x4EE2A0  // NAME 5 thunk probable [section 2]: what it does
 };
 
 // Type=interpolated: linear between the samples around the index (vtable 0xAEC7E8)
