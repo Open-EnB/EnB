@@ -63,7 +63,7 @@ public:
 	void Unknown_53FE30();								// 0x53FE30 (loads the background and the grid)
 	void Unknown_5404E0(bool arg);						// 0x5404E0  // NAME 1 [arg]: neutral
 	void Unknown_5406A0(const SphereClass &sphere, float angle);	// 0x5406A0 (where the ease goes)  // NAME 2 [sphere]: Center, then Radius / tan(fov / 2)  // NAME 1 [angle]: what it does with it
-
+	GalaxyMapRendererClass *Get_Renderer() { return(Renderer); }	// (inline)  // NAME 2 builder: what it returns
 	bool Debug;											// +0x50 (-GALAXY_MAP_DEBUG)  // NAME 2: the command line's
 	GalaxyMapRendererClass *Renderer;						// +0x54  // NAME 3 agree qwen+sonnet; was Render: what it holds
 	GalaxyMapFocalPoint FocalPoint;				// +0x58 (the camera's, this frame)  // NAME 2: what it holds

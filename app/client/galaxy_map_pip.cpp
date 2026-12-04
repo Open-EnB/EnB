@@ -404,19 +404,19 @@ void GalaxyMapPIPClass::Unknown_53FE30()
 	GalaxyBackground->Set_Transform(tm);
 }
 
-// 0x5404E0: auxdata.h's set find, the value through Get_Value() and the caller's own Is_Valid() test (the inline calls that put Cast out of line, as the client's)
+// 0x5404E0: auxdata.h's set find, the value through Get_Value(), the renderer through the inline Get_Renderer() (provisional: the one inline call after the site that puts Cast out of line, as the client's; Set_Ease(-1.0f) gives the same bytes)
 // @0x5404E0
 void GalaxyMapPIPClass::Unknown_5404E0(bool arg)
 {
-	Renderer->Unknown_7A7070(false);
+	Get_Renderer()->Unknown_7A7070(false);
 	PlayerAuxDataClass *aux = Client->As_Space_Client()->AuxData;	// NAME 2 builder: the space client's AuxData
 	if (aux) {
 		DeltaTemplate<int> *sector = Unknown_Find_Set_Field<DeltaTemplate<int> >((DeltaContainer *)aux, "SectorNum");  // NAME 2 builder
-		if (sector && sector->Is_Valid()) {
-			Renderer->Set_Home_Sector(sector->Get_Value());
+		if (sector) {
+			Get_Renderer()->Set_Home_Sector(sector->Get_Value());
 		}
 	}
-	SphereClass v; Renderer->Get_Home_Bounds(v);
+	SphereClass v; Get_Renderer()->Get_Home_Bounds(v);	// NAME 2 builder: the home bounds
 	Unknown_5406A0(v, Unknown_B79240);
 	if (arg) {
 		Ease = -1.0f;
