@@ -1618,7 +1618,7 @@ Base copy: reconstructed. Headers: 724 from reconstructed.
 | client/client_lego_impl.cpp | reconstructed | 162 | 0 | - | - | - |  |
 | client/client_lego_root.cpp | reconstructed | 36 | 0 | - | - | - |  |
 | packets/clientstub.cpp | reconstructed | 152 | 0 | - | - | - |  |
-| client/co.cpp | reconstructed | 641 | 0 | - | - | - |  |
+| client/co.cpp | reconstructed | 640 | 0 | - | - | - |  |
 | client/co_data.cpp | reconstructed | 9 | 0 | - | - | - |  |
 | client/co_player_relationship.cpp | reconstructed | 73 | 0 | - | - | - |  |
 | client/co_subtype_base.cpp | reconstructed | 61 | 0 | - | - | - |  |
