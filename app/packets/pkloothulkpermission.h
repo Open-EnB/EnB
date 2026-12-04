@@ -19,7 +19,7 @@
 #include "pk.h"
 
 // opcode 140 (0x008C, LOOT_HULK_PERMISSION): vtable 0xB09AE4, constructor 0x873830, 0x10 bytes
-class LootHulkPermissionPacketClass : public UnknownPacketBaseClass
+class LootHulkPermissionPacketClass : public VirtualPacketClass
 {
 public:
 	LootHulkPermissionPacketClass(int hulk_game_id);	// 0x8737A0

@@ -199,7 +199,7 @@ static void Hook_Get_Ticks()
 
 // The packets whose raw constructor isn't rebuilt (pk_stubs.cpp, generated): the factory still makes
 // them; the harness never hands one to a handler (Opcode_Table's Handler 0 / 2 go to the recording packet)
-void Conn_Record(UnknownPacketBaseClass *packet, PacketClass *)
+void Conn_Record(VirtualPacketClass *packet, PacketClass *)
 {
 	packet->Connection = 0;
 	packet->Serial = 0;
@@ -538,7 +538,7 @@ static const char *Opcode_Name(int opcode, int *handler)
 
 // What the harness hands Process_Packets for an opcode it doesn't drive: counts and accepts it
 static std::map<int, int> Recorded;
-class RecordingPacketClass : public UnknownPacketBaseClass
+class RecordingPacketClass : public VirtualPacketClass
 {
 public:
 	RecordingPacketClass(int opcode, int size) : Opcode(opcode), Size(size), Refuse(opcode == REFUSE_OPCODE ? 2 : 0) { Serial = 0; }
@@ -599,7 +599,7 @@ public:
 		Sent.push_back(m);
 		return(true);
 	}
-	virtual bool Send_Packet(UnknownPacketBaseClass *packet)
+	virtual bool Send_Packet(VirtualPacketClass *packet)
 	{
 		PacketClass *raw = packet->Encode();
 		if (raw == 0) {
@@ -610,7 +610,7 @@ public:
 		delete raw;
 		return(ok);
 	}
-	virtual UnknownPacketBaseClass *Receive()
+	virtual VirtualPacketClass *Receive()
 	{
 		if (Incoming.empty()) {
 			return(0);
@@ -621,7 +621,7 @@ public:
 		int opcode = *(unsigned short *)&m[2];
 		int handler;
 		const char *name = Opcode_Name(opcode, &handler);
-		UnknownPacketBaseClass *packet;
+		VirtualPacketClass *packet;
 		if (handler == 1) {
 			Trace("msg %d %s (%d) size %d: cpacket.cpp's handler", Received, name, opcode, (int)m.size());
 			packet = Unknown_Create_Packet(&m[0]);
@@ -928,7 +928,7 @@ static void Test_Packets(SpaceClientClass *client, const char *path)
 // ------------------------------------------------------------------------- (4) a positional packet to the model
 
 // The message a packet's Build gives (what the server would send)
-static std::vector<unsigned char> Built_Message(UnknownPacketBaseClass *packet)
+static std::vector<unsigned char> Built_Message(VirtualPacketClass *packet)
 {
 	PacketClass *raw = packet->Encode();
 	std::vector<unsigned char> m;

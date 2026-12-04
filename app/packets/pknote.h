@@ -18,7 +18,7 @@
 #include "pk.h"
 
 // opcode 108 (0x006C, ?): vtable 0xB0B504, constructor 0x89EFC0, 0x28 bytes
-class NotePacketClass : public UnknownPacketBaseClass  // NAME 5 thunk A: binary.md 5.11
+class NotePacketClass : public VirtualPacketClass  // NAME 5 thunk A: binary.md 5.11
 {
 public:
 	NotePacketClass(__int64 unknown10, __int64 unknown18);	// 0x89EF20  // NAME 5 thunk A [unknown10 1, unknown18 1]: binary.md 5.11

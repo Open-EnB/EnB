@@ -23,7 +23,7 @@
 #include "relationship.h"	// MobReactionType, RelationshipClass
 
 // opcode 137 (0x0089, RELATIONSHIP): vtable 0xB09B14, constructor 0x873C30, 0x20 bytes
-class PlayerObjectRelationshipPacket : public UnknownPacketBaseClass
+class PlayerObjectRelationshipPacket : public VirtualPacketClass
 {
 public:
 	PlayerObjectRelationshipPacket(int object_id, int channel, const RelationshipClass &relationship, int priority);	// 0x873AE0
@@ -38,7 +38,7 @@ public:
 	int ObjectID;	// +0x0C (-1 by default)  // NAME 2 gen: the client's Print text 'ObjectID='
 	RelationshipClass Relationship;	// +0x10  // NAME 3 agree qwen+sonnet: what it holds
 	int Priority;	// +0x18 (-63 by default; not read from the message)  // NAME 2: Get_Priority returns it
-	int Channel;	// +0x1C (UnknownPacketBaseClass::Unknown_14 of ObjectID; -1 by default)  // NAME 3 agree qwen+sonnet: Get_Channel returns it
+	int Channel;	// +0x1C (VirtualPacketClass::Unknown_14 of ObjectID; -1 by default)  // NAME 3 agree qwen+sonnet: Get_Channel returns it
 };
 
 // One reaction of opcode 138: 8 bytes (the id in network order, the reaction as its 4 bytes)
@@ -69,7 +69,7 @@ public:
 };
 
 // opcode 138 (0x008A, ?): vtable 0xB09B44, constructor 0x873F70, 0x20 bytes
-class PlayerObjectReactionUpdatePacket : public UnknownPacketBaseClass
+class PlayerObjectReactionUpdatePacket : public VirtualPacketClass
 {
 public:
 	PlayerObjectReactionUpdatePacket(int priority);	// 0x873E90
@@ -88,7 +88,7 @@ public:
 };
 
 // opcode 139 (0x008B, ATTACKER_UPDATES): vtable 0xB09B94, constructor 0x874BE0, 0x24 bytes
-class PlayerObjectIsAttackingUpdatePacket : public UnknownPacketBaseClass
+class PlayerObjectIsAttackingUpdatePacket : public VirtualPacketClass
 {
 public:
 	PlayerObjectIsAttackingUpdatePacket(bool attacking, int priority);	// 0x874AE0

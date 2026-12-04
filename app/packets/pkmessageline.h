@@ -21,7 +21,7 @@
 
 // the base of PriorityMessageLinePacketClass, QueueMessageLinePacketClass, PushMessageLinePacketClass
 // (opcodes 32-34, below): vtable 0xB0B3A4, constructor 0x89D8A0, 0x1C bytes
-class MessageLinePacketClass : public UnknownPacketBaseClass  // NAME 2 d24: by convention from its derived classes PriorityMessageLinePacketClass, QueueMessageLinePacketClass, PushMessageLinePacketClass
+class MessageLinePacketClass : public VirtualPacketClass  // NAME 2 d24: by convention from its derived classes PriorityMessageLinePacketClass, QueueMessageLinePacketClass, PushMessageLinePacketClass
 {
 public:
 	MessageLinePacketClass(char *string, char *ephemeral_type, __int64 time_ms, int display_priority);	// 0x89D760
@@ -79,7 +79,7 @@ public:
 
 
 // opcode 36 (0x0024, ?): vtable 0xB0B3E0, constructor 0x89DC60, 0xC bytes
-class ClearMessageLinePacketClass : public UnknownPacketBaseClass
+class ClearMessageLinePacketClass : public VirtualPacketClass
 {
 public:
 	ClearMessageLinePacketClass();	// 0x89DBB0
@@ -93,7 +93,7 @@ public:
 };
 
 // opcode 35 (0x0023, ?): vtable 0xB0B410, constructor 0x89DEB0, 0x10 bytes
-class SuperLinePacketClass : public UnknownPacketBaseClass
+class SuperLinePacketClass : public VirtualPacketClass
 {
 public:
 	SuperLinePacketClass(char *string);	// 0x89DD90 (a copy: nstrdup)

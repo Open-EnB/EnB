@@ -445,7 +445,7 @@ void LoginTaskClass::Run()
 void LoginTaskClass::Process_Packets()
 {
 	if (GlobalConnection) {
-		UnknownPacketBaseClass *packet;
+		VirtualPacketClass *packet;
 		while ((packet = GlobalConnection->Receive()) != NULL) {
 			packet->Process_Packet(this);
 			delete packet;

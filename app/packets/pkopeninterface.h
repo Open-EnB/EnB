@@ -19,7 +19,7 @@
 #include "pk.h"
 
 // opcode 102 (0x0066, OPEN_INTERFACE): vtable 0xB0B534, constructor 0x89F290, 0x14 bytes
-class OpenInterfacePacketClass : public UnknownPacketBaseClass
+class OpenInterfacePacketClass : public VirtualPacketClass
 {
 public:
 	OpenInterfacePacketClass(int ui_change, int ui_type);	// 0x89F1F0

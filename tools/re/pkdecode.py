@@ -4,7 +4,7 @@
     python tools/re/pkemit.py [--write] ...     drafts the files from it (app/packets/pk*.cpp / .h)
 
 A class is drafted when every part decodes:
-  * the constructor from the raw message: UnknownPacketBaseClass's inline constructor, zero stores to members
+  * the constructor from the raw message: VirtualPacketClass's inline constructor, zero stores to members
     (the initialiser list) and PacketClass::Get calls on members;
   * Build: `new PacketClass(opcode, Get_Data_Size())` and Add calls on members;
   * Get_Data_Size: a constant;
@@ -110,7 +110,7 @@ def is_trivial_dtor(f):
 
 
 def is_trivial_dtor_call(sdd):
-    """The scalar deleting destructor calls a destructor that only stores UnknownPacketBaseClass's vtable."""
+    """The scalar deleting destructor calls a destructor that only stores VirtualPacketClass's vtable."""
     for ins in code(sdd):
         if ins.mnemonic == 'call' and isimm(ins.op_str):
             return is_trivial_dtor(resolve(imm(ins.op_str)))
@@ -979,7 +979,7 @@ def main():
             if not (lo <= r['ctor'] < hi):
                 continue
             allc.append(r['op'])
-            if r['inline'] or r['op'] not in names or names[r['op']][1] != 'UnknownPacketBaseClass':
+            if r['inline'] or r['op'] not in names or names[r['op']][1] != 'VirtualPacketClass':
                 continue
             nm, base, tags = names[r['op']]
             try:

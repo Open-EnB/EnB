@@ -30,7 +30,7 @@ struct TalkTreeResponseStruct  // NAME 2: Print's 'NumResponses' counts them
 };
 
 // opcode 84 (0x0054, TALK_TREE): vtable 0xB0BC60, constructor 0x8A6CA0, 0x3C bytes
-class TalkTreePacketClass : public UnknownPacketBaseClass  // NAME 3 agree qwen+sonnet: (2 gen) / the client's Print text 'TalkTreePacket'
+class TalkTreePacketClass : public VirtualPacketClass  // NAME 3 agree qwen+sonnet: (2 gen) / the client's Print text 'TalkTreePacket'
 {
 public:
 	TalkTreePacketClass(const std::string &npc_say, const std::string &npc_sound_file_name);	// 0x8A6A80	// NAME 3 agree qwen+sonnet
@@ -51,7 +51,7 @@ public:
 };
 
 // opcode 86 (0x0056, TALK_TREE_ACTION): vtable 0xB0BC90, constructor 0x8A7430, 0x10 bytes
-class TalkTreeActionPacketClass : public UnknownPacketBaseClass
+class TalkTreeActionPacketClass : public VirtualPacketClass
 {
 public:
 	TalkTreeActionPacketClass(int action);	// 0x8A73C0
@@ -65,7 +65,7 @@ public:
 };
 
 // opcode 85 (0x0055, SELECT_TALK_TREE): vtable 0xB0BCC0, constructor 0x8A7670, 0x14 bytes
-class SelectTalkTreePacketClass : public UnknownPacketBaseClass  // NAME 2: Net-7's opcode name SELECT_TALK_TREE (the Net-7 opcode table; no structure check)
+class SelectTalkTreePacketClass : public VirtualPacketClass  // NAME 2: Net-7's opcode name SELECT_TALK_TREE (the Net-7 opcode table; no structure check)
 {
 public:
 	SelectTalkTreePacketClass(int player_id, int selection);	// 0x8A75F0 (the UI's 0x64C8D0, 0x64D770)  // NAME 2 [player_id, selection]: the members

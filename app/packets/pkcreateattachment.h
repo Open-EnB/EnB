@@ -19,7 +19,7 @@
 #include "pk.h"
 
 // opcode 74 (0x004A, CREATE_ATTACHMENT): vtable 0xB09C74, constructor 0x876B30, 0x20 bytes
-class CreateAttachmentPacketClass : public UnknownPacketBaseClass	// NAME 3 agree qwen+sonnet
+class CreateAttachmentPacketClass : public VirtualPacketClass	// NAME 3 agree qwen+sonnet
 {
 public:
 	CreateAttachmentPacketClass(int unknown0c, int parent_id, int child_id, int unknown18);	// 0x876A20  // NAME 3 agree qwen+sonnet: the stores (no caller left)

@@ -88,5 +88,5 @@ int NavDeletePacketClass::Print(char *buffer, int)
 **	* The file name is provisional (provisional, pk + its first named class's name).
 **	* Opcode 153 (NAVIGATION) and NavDelete's value constructor written by hand (builder P3,
 **	  2026-10-26), 6 of 6 exact in appfile.py match: the value constructors set the channel from
-**	  UnknownPacketBaseClass::Unknown_14 of their game_id argument after the initialiser's -1.
+**	  VirtualPacketClass::Unknown_14 of their game_id argument after the initialiser's -1.
 */

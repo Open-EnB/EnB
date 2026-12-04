@@ -20,7 +20,7 @@
 class Vector3;
 
 // opcode 157 (0x009D, STARBASE_AVATAR_CHANGE): vtable 0xB0B8F8, constructor 0x8A36B0, 0x28 bytes
-class Starbase_Avatar_ChangePacketClass : public UnknownPacketBaseClass  // NAME 2 gen: the client's Print text 'Starbase_Avatar_Change {' and the UnknownPacketBaseClass convention
+class Starbase_Avatar_ChangePacketClass : public VirtualPacketClass  // NAME 2 gen: the client's Print text 'Starbase_Avatar_Change {' and the VirtualPacketClass convention
 {
 public:
 	Starbase_Avatar_ChangePacketClass(int avatar_id, int room_type, float orient, Vector3 *position, int action_flag);	// 0x8A3600 (ui_starbase.cpp 0x63E2B0 sends it)  // NAME 1 [avatar_id, room_type, orient, position, action_flag]: the fields'
@@ -40,7 +40,7 @@ public:
 };
 
 // opcode 158 (0x009E, STARBASE_AVATAR_CHANGE): vtable 0xB0B928, constructor 0x8A3A40, 0x28 bytes
-class StarbaseAvatarUpdatePacketClass : public UnknownPacketBaseClass
+class StarbaseAvatarUpdatePacketClass : public VirtualPacketClass
 {
 public:
 	StarbaseAvatarUpdatePacketClass(int avatar_id, float orient, Vector3 *position, int action_flag, int room);	// 0x8A3950  // NAME 1 [avatar_id, orient, position, action_flag, room]: the fields'
@@ -61,7 +61,7 @@ public:
 };
 
 // opcode 159 (0x009F, STARBASE_ROOM_CHANGE): vtable 0xB0B958, constructor 0x8A3D60, 0x18 bytes
-class StarbaseAvatarRoomChangePacketClass : public UnknownPacketBaseClass  // NAME 5: thunk order A, binary.md 5.11
+class StarbaseAvatarRoomChangePacketClass : public VirtualPacketClass  // NAME 5: thunk order A, binary.md 5.11
 {
 public:
 	StarbaseAvatarRoomChangePacketClass(int avatar_id, int new_room, int old_room);	// 0x8A3CE0
@@ -77,7 +77,7 @@ public:
 };
 
 // opcode 160 (0x00A0, STARBASE_ROOM_CHANGE): vtable 0xB0B988, constructor 0x8A4020, 0x18 bytes
-class StarbaseAvatarRoomUpdatePacketClass : public UnknownPacketBaseClass
+class StarbaseAvatarRoomUpdatePacketClass : public VirtualPacketClass
 {
 public:
 	StarbaseAvatarRoomUpdatePacketClass(int avatar_id, int new_room, int old_room);	// 0x8A3F60

@@ -54,7 +54,7 @@ struct LoungeNPCNPCStruct  // NAME 2: what 0x6987A0 (sbase_info.cpp) makes of an
 };
 
 // opcode 82 (0x0052, LOUNGE_NPC): vtable 0xB0AFE4, constructor 0x8978D0, 0x40 bytes
-class LoungeNPCPacketClass : public UnknownPacketBaseClass  // NAME 3 agree qwen+sonnet: Net-7's opcode name LOUNGE_NPC (the Net-7 opcode table), the client's Print text 'LoungeNPC'
+class LoungeNPCPacketClass : public VirtualPacketClass  // NAME 3 agree qwen+sonnet: Net-7's opcode name LOUNGE_NPC (the Net-7 opcode table), the client's Print text 'LoungeNPC'
 {
 public:
 	LoungeNPCPacketClass(int style);	// 0x897800	// NAME 3 agree qwen+sonnet

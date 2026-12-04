@@ -38,7 +38,7 @@ struct LoginTicketInfoClass	// NAME 1: what it holds
 };
 
 // opcode 118 (0x0076, ?): vtable 0xB095C4, constructor 0x866050, 0xC0 bytes
-class GlobalLoginPacketClass : public UnknownPacketBaseClass  // NAME 3 agree qwen+sonnet: tsk_login.cpp's log 'GlobalLoginPacketClass recv' (the client's Print text 'Global Login')
+class GlobalLoginPacketClass : public VirtualPacketClass  // NAME 3 agree qwen+sonnet: tsk_login.cpp's log 'GlobalLoginPacketClass recv' (the client's Print text 'Global Login')
 {
 public:
 	GlobalLoginPacketClass(const LoginTicketInfoClass &info, bool referral_available, int total_referral_points, int spent_referral_points);	// 0x865D60	// NAME 3 agree qwen+sonnet

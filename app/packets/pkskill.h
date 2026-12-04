@@ -19,7 +19,7 @@
 #include "pk.h"
 
 // opcode 87 (0x0057, SKILL_UP): vtable 0xB0BA48, constructor 0x8A4A70, 0x18 bytes
-class SkillPacketClass : public UnknownPacketBaseClass  // NAME 2 gen: the client's Print text 'Skill {' and the UnknownPacketBaseClass convention
+class SkillPacketClass : public VirtualPacketClass  // NAME 2 gen: the client's Print text 'Skill {' and the VirtualPacketClass convention
 {
 public:
 	SkillPacketClass(int game_id, int action, int skill_index);	// 0x8A49F0
@@ -35,7 +35,7 @@ public:
 };
 
 // opcode 88 (0x0058, SKILL_ABILITY): vtable 0xB0BA78, constructor 0x8A4CF0, 0x18 bytes
-class SkillAbilityPacketClass : public UnknownPacketBaseClass  // NAME 5: thunk order A, binary.md 5.11
+class SkillAbilityPacketClass : public VirtualPacketClass  // NAME 5: thunk order A, binary.md 5.11
 {
 public:
 	SkillAbilityPacketClass(int game_id, int action, int ability_index);	// 0x8A4C70

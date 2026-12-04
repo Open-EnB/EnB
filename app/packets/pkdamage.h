@@ -19,7 +19,7 @@
 #include "pk.h"
 
 // opcode 100 (0x0064, CLIENT_DAMAGE): vtable 0xB0A1A0, constructor 0x880030, 0x24 bytes
-class DamagePacketClass : public UnknownPacketBaseClass
+class DamagePacketClass : public VirtualPacketClass
 {
 public:
 	DamagePacketClass(float damage, float modifer, int type, int inflicted, int source, int victim);	// 0x87FF60

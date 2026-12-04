@@ -20,7 +20,7 @@
 class SplineEntryClass;
 
 // opcode 56 (0x0038, ?): vtable 0xB0BB3C, constructor 0x8A5870, 0x14 bytes
-class SplinePacketClass : public UnknownPacketBaseClass  // NAME 3 agree qwen+sonnet: (2 gen) / the client's Print text 'Spline {'
+class SplinePacketClass : public VirtualPacketClass  // NAME 3 agree qwen+sonnet: (2 gen) / the client's Print text 'Spline {'
 {
 public:
 	SplinePacketClass(int count, SplineEntryClass **entries);	// 0x8A57A0	// NAME 3 agree qwen+sonnet

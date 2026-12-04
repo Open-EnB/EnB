@@ -88,5 +88,5 @@ int FindPlayerResponsePacketClass::Print(char *buffer, int len)
 **	  P10, 2026-10-27). No assert names the file: pk + the first class's Print label, provisional (D10).
 **	* Both classes carry a 0x41-byte name (Get reads 0x41 bytes and clears the last; the value constructors
 **	  copy at most 0x40 with the bounded strcpy 0x4A1590) and a bool sent and received as an int.
-**	* The implicit destructors: the object holds UnknownPacketBaseClass's destructor copies 0x886E10 / 0x887100.
+**	* The implicit destructors: the object holds VirtualPacketClass's destructor copies 0x886E10 / 0x887100.
 */

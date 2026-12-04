@@ -19,7 +19,7 @@
 #include "pk.h"
 
 // opcode 41 (0x0029, ITEM_STATE): vtable 0xB0AEC4, constructor 0x895CA0, 0x18 bytes
-class ItemStatePacketClass : public UnknownPacketBaseClass  // NAME 3 agree qwen+sonnet: Net-7's opcode name ITEM_STATE (the Net-7 opcode table; no structure check)
+class ItemStatePacketClass : public VirtualPacketClass  // NAME 3 agree qwen+sonnet: Net-7's opcode name ITEM_STATE (the Net-7 opcode table; no structure check)
 {
 public:
 	ItemStatePacketClass(int id, int inventory, int slot, int state, bool bool_val);	// 0x895C00 (the auto fire option 0x52B160)  // NAME 3 agree qwen+sonnet [id 1 neutral, inventory 1 neutral, slot 1 neutral, state 1 neutral, bool_val 1 neutral]: the members'

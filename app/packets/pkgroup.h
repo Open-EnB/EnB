@@ -18,7 +18,7 @@
 #include "pk.h"
 
 // opcode 30 (0x001E, GROUP): vtable 0xB0A734, constructor 0x888890, 0x14 bytes
-class GroupPacketClass : public UnknownPacketBaseClass
+class GroupPacketClass : public VirtualPacketClass
 {
 public:
 	GroupPacketClass(unsigned char type, char *text);	// 0x8886A0 (String is text's, not copied)

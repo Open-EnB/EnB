@@ -35,10 +35,10 @@ struct GroupServerEntryStruct  // NAME 1: neutral (D10): what it holds
 	__int64 Unknown18;	// +0x18  // NAME 1: neutral (D10)
 };
 
-// The group-server packets' base (vtable 0xB0A794: UnknownPacketBaseClass's defaults; its implicit destructor 0x889520 /
+// The group-server packets' base (vtable 0xB0A794: VirtualPacketClass's defaults; its implicit destructor 0x889520 /
 // 0x8895B0 out of line here): opcodes 173, 176 and 177. Its helpers read and write the entries (they don't
 // use this; 176's constructor calls Read through its packet)
-class Unknown_B0A794PacketClass : public UnknownPacketBaseClass  // NAME 1: neutral (D10): its vtable
+class Unknown_B0A794PacketClass : public VirtualPacketClass  // NAME 1: neutral (D10): its vtable
 {
 public:
 	int Get_Size(const GroupServerEntryStruct &entry);	// 0x888E10  // NAME 2: what it returns
@@ -65,7 +65,7 @@ public:
 };
 
 // opcode 174 (0x00AE, ?): vtable 0xB0A7C4, constructor 0x889940, 0x28 bytes
-class GroupServerRequestPacketClass : public UnknownPacketBaseClass  // NAME 5: thunk order A, binary.md 5.11
+class GroupServerRequestPacketClass : public VirtualPacketClass  // NAME 5: thunk order A, binary.md 5.11
 {
 public:
 	GroupServerRequestPacketClass(int unknown0c, int unknown10, __int64 unknown18, __int64 unknown20);	// 0x889870
@@ -82,7 +82,7 @@ public:
 };
 
 // opcode 175 (0x00AF, ?): vtable 0xB0A7F4, constructor 0x889BE0, 0x14 bytes
-class GroupServerResponsePacketClass : public UnknownPacketBaseClass  // NAME 5: thunk order A, binary.md 5.11
+class GroupServerResponsePacketClass : public VirtualPacketClass  // NAME 5: thunk order A, binary.md 5.11
 {
 public:
 	GroupServerResponsePacketClass(int unknown0_c, int unknown10);	// 0x889B40

@@ -19,7 +19,7 @@
 #include "pk.h"
 
 // opcode 153 (0x0099, NAVIGATION): vtable 0xB0B4A4, constructor 0x89E9F0, 0x24 bytes
-class NavigationPacketClass : public UnknownPacketBaseClass
+class NavigationPacketClass : public VirtualPacketClass
 {
 public:
 	NavigationPacketClass(int game_id, float signature, bool player_has_visited, int nav_type, bool is_huge);	// 0x89E8C0
@@ -35,11 +35,11 @@ public:
 	bool PlayerHasVisited;	// +0x14  // NAME 2 gen: the client's Print text 'PlayerHasVisited='
 	int NavType;	// +0x18 (-1 by default)  // NAME 3 agree qwen+sonnet: (2 gen) / the client's Print text 'NavType='
 	bool IsHuge;	// +0x1C  // NAME 3 agree qwen+sonnet: (2 gen) / the client's Print text 'IsHuge='
-	int Channel;	// +0x20 (UnknownPacketBaseClass::Unknown_14 of GameID; not read from the message)  // NAME 3 agree qwen+sonnet: Get_Channel returns it
+	int Channel;	// +0x20 (VirtualPacketClass::Unknown_14 of GameID; not read from the message)  // NAME 3 agree qwen+sonnet: Get_Channel returns it
 };
 
 // opcode 154 (0x009A, ?): vtable 0xB0B4D4, constructor 0x89ED50, 0x14 bytes
-class NavDeletePacketClass : public UnknownPacketBaseClass
+class NavDeletePacketClass : public VirtualPacketClass
 {
 public:
 	NavDeletePacketClass(int game_id);	// 0x89EC40

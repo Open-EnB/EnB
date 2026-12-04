@@ -409,10 +409,10 @@ INIClass &NetworkINIClass::Get_Network_INI()
 
 
 // ForwardingConnectionClass (vtable 0xB08590): every slot passes to the wrapped connection
-UnknownPacketBaseClass *ForwardingConnectionClass::Receive()
+VirtualPacketClass *ForwardingConnectionClass::Receive()
 {
 	if (Connection == 0) return(0);
-	UnknownPacketBaseClass *packet = Connection->Receive();
+	VirtualPacketClass *packet = Connection->Receive();
 	if (packet != 0) packet->Connection = this;
 	return(packet);
 }
@@ -431,7 +431,7 @@ BufferedConnectionClass::BufferedConnectionClass(ConnectionClass *connection) :
 }
 
 bool ForwardingConnectionClass::Send_Message(PacketClass *packet) { return(Connection->Send_Message(packet)); }
-bool ForwardingConnectionClass::Send_Packet(UnknownPacketBaseClass *packet) { return(Connection->Send_Packet(packet)); }
+bool ForwardingConnectionClass::Send_Packet(VirtualPacketClass *packet) { return(Connection->Send_Packet(packet)); }
 unsigned int ForwardingConnectionClass::Get_Address() { if (Connection != 0) return(Connection->Get_Address()); return(0); }
 void ForwardingConnectionClass::Set_Unknown04(bool on) { if (Connection != 0) Connection->Set_Unknown04(on); }
 bool ForwardingConnectionClass::Get_Unknown04() { if (Connection != 0) return(Connection->Get_Unknown04()); return(false); }
@@ -455,7 +455,7 @@ BufferedConnectionClass::~BufferedConnectionClass()
 	}
 }
 
-UnknownPacketBaseClass *BufferedConnectionClass::Peek()
+VirtualPacketClass *BufferedConnectionClass::Peek()
 {
 	if (Last_Packet != 0) return(Last_Packet);
 	Last_Packet = ForwardingConnectionClass::Receive();
@@ -463,9 +463,9 @@ UnknownPacketBaseClass *BufferedConnectionClass::Peek()
 
 }
 
-UnknownPacketBaseClass *BufferedConnectionClass::Receive()
+VirtualPacketClass *BufferedConnectionClass::Receive()
 {
-	UnknownPacketBaseClass *packet = Peek();
+	VirtualPacketClass *packet = Peek();
 	if (packet == 0) return(0);
 	G_ASSERT(Last_Packet);
 	Last_Packet = 0;
@@ -606,7 +606,7 @@ void ConnectionManagerClass::Accept_Connections(std::list<ConnectionClass *> *ac
 
 
 
-UnknownPacketBaseClass *ConnectionManagerClass::Peek(bool next)
+VirtualPacketClass *ConnectionManagerClass::Peek(bool next)
 {
 	int count = Connections.size();
 	for (int i = 0; i < count; i++) {
@@ -615,7 +615,7 @@ UnknownPacketBaseClass *ConnectionManagerClass::Peek(bool next)
 		else index = (LastIndex + i) % count;
 		ConnectionEntryClass &entry = Connections[index];
 		if (!entry.Marked && !entry.Connection->Is_Dead()) {
-			UnknownPacketBaseClass *packet = entry.Connection->Peek();
+			VirtualPacketClass *packet = entry.Connection->Peek();
 			if (packet != 0) {
 				LastIndex = index;
 				CurrentConnection = entry.Connection;
@@ -628,18 +628,18 @@ UnknownPacketBaseClass *ConnectionManagerClass::Peek(bool next)
 
 
 
-UnknownPacketBaseClass *ConnectionManagerClass::Get_Packet(bool next)
+VirtualPacketClass *ConnectionManagerClass::Get_Packet(bool next)
 {
-	UnknownPacketBaseClass *retval = Peek(next);
+	VirtualPacketClass *retval = Peek(next);
 	if (retval == 0) {
 		return(0);
 	}
-	UnknownPacketBaseClass *testpacket = Connections[LastIndex].Connection->Receive();
+	VirtualPacketClass *testpacket = Connections[LastIndex].Connection->Receive();
 	G_ASSERT(retval == testpacket);
 	return(retval);
 }
 
-UnknownPacketBaseClass *ConnectionManagerClass::Receive()
+VirtualPacketClass *ConnectionManagerClass::Receive()
 {
 	if (LastIndex < (int)Connections.size()) {
 		ConnectionEntryClass &entry = Connections[LastIndex];
@@ -648,7 +648,7 @@ UnknownPacketBaseClass *ConnectionManagerClass::Receive()
 	return(0);
 }
 
-int ConnectionManagerClass::Broadcast(UnknownPacketBaseClass *packet)
+int ConnectionManagerClass::Broadcast(VirtualPacketClass *packet)
 {
 	int count = 0;
 	for (std::vector<ConnectionEntryClass>::iterator it = Connections.begin(); it != Connections.end(); it++) {
@@ -660,7 +660,7 @@ int ConnectionManagerClass::Broadcast(UnknownPacketBaseClass *packet)
 	return(count);
 }
 
-bool ConnectionManagerClass::Mark(UnknownPacketBaseClass *packet)
+bool ConnectionManagerClass::Mark(VirtualPacketClass *packet)
 {
 	int count = Connections.size();
 	for (int i = 0; i < count; i++) {
@@ -915,13 +915,13 @@ ConnectionManagerClass *Create_Connection_Manager(const char *server_type)
 }
 
 // 0x8232C0 (too short to count)
-bool NullConnectionClass::Send_Packet(UnknownPacketBaseClass *packet) { return(true); }
+bool NullConnectionClass::Send_Packet(VirtualPacketClass *packet) { return(true); }
 
 // 0x8232E0 (too short to count)
 bool NullConnectionClass::Send_Message(PacketClass *packet) { return(true); }
 
 // 0x823300 (too short to count)
-UnknownPacketBaseClass *NullConnectionClass::Receive() { return(NULL); }
+VirtualPacketClass *NullConnectionClass::Receive() { return(NULL); }
 
 
 
@@ -1041,7 +1041,7 @@ bool StreamConnectionClass::Write_Message(PacketClass *packet)
 }
 
 
-bool StreamConnectionClass::Send_Packet(UnknownPacketBaseClass *packet)
+bool StreamConnectionClass::Send_Packet(VirtualPacketClass *packet)
 {
 	PacketClass *raw = packet->Encode();
 	bool ok = Write_Message(raw);
@@ -1079,7 +1079,7 @@ bool StreamConnectionClass::Message_Ready()
 }
 
 
-UnknownPacketBaseClass *StreamConnectionClass::Receive()
+VirtualPacketClass *StreamConnectionClass::Receive()
 {
 	if (Ring.Get_Free() > 0x80) {
 		Fill();
@@ -1102,7 +1102,7 @@ UnknownPacketBaseClass *StreamConnectionClass::Receive()
 	*(PacketHeaderClass *)buffer = Header;
 	int bytes = Ring.Read(buffer + sizeof(Header), readbytes);
 	G_ASSERT(readbytes == bytes);
-	UnknownPacketBaseClass *packet = Unknown_Create_Packet(buffer);
+	VirtualPacketClass *packet = Unknown_Create_Packet(buffer);
 	delete buffer;
 	if (packet) {
 		packet->Connection = this;

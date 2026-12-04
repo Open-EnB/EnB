@@ -670,7 +670,7 @@ void SpaceClientClass::Process_Packets()
 {
 	WWPROFILE("SClient::Process_Packets");
 
-	UnknownPacketBaseClass *packet;
+	VirtualPacketClass *packet;
 	while ((packet = ((BufferedConnectionClass *)Connection)->Peek()) != NULL) {
 		if (Task->Has_Focus() && LoadingView->IsLoading) {
 			LoadingView->Render(true);
@@ -5882,7 +5882,7 @@ void SpaceClientClass::Unknown_755600()
 **	setter out of line from the movie views (0x74BC20-0x74BF00), as the client does (workflow.md 3.1: the
 **	budget counts loops in an inlined callee). The movie callback stores its vtable before Client: a body
 **	assignment, not an initialiser.
-**	cpacket.cpp's handlers are UnknownPacketBaseClass's slot +0x08 (Process_Packet(SpaceClientClass *)): Process_Packets
+**	cpacket.cpp's handlers are VirtualPacketClass's slot +0x08 (Process_Packet(SpaceClientClass *)): Process_Packets
 **	peeks the connection (BufferedConnectionClass +0x34), hands the packet to its handler and, when that
 **	returns true, takes it off the connection (+0x0C) and deletes it; false leaves it for the next frame.
 **	0x750260 under D165's FAIL_IF (the && form, cheaper for the inline budget): a dead

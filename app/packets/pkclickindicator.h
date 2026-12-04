@@ -19,7 +19,7 @@
 #include "pk.h"
 
 // opcode 105 (0x0069, ?): vtable 0xB0A080, constructor 0x87E870, 0x14 bytes
-class ClickIndicatorPacketClass : public UnknownPacketBaseClass	// NAME 3 agree qwen+sonnet
+class ClickIndicatorPacketClass : public VirtualPacketClass	// NAME 3 agree qwen+sonnet
 {
 public:
 	ClickIndicatorPacketClass(bool turn_on, int obj_id);	// 0x87E7D0  // NAME 3 agree qwen+sonnet: the stores (no caller left)

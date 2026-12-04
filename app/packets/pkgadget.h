@@ -18,7 +18,7 @@
 #include "pk.h"
 
 // opcode 103 (0x0067, ?): vtable 0xB0A65C, constructor 0x887A20, 0x18 bytes
-class GadgetPacketClass : public UnknownPacketBaseClass  // NAME 2 gen: the client's Print text 'Gadget Control'
+class GadgetPacketClass : public VirtualPacketClass  // NAME 2 gen: the client's Print text 'Gadget Control'
 {
 public:
 	GadgetPacketClass(int function, char *name);	// 0x887900 (Name not copied, not owned)

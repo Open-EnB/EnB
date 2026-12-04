@@ -32,7 +32,7 @@ struct JobStruct  // NAME 1: neutral (D10): what it holds
 };
 
 // opcode 147 (0x0093, JOB_LIST): vtable 0xB0AEF4, constructor 0x895F80, 0x20 bytes
-class JobListPacketClass : public UnknownPacketBaseClass  // NAME 3 agree qwen+sonnet: (2 gen) / the client's Print text 'JobList'
+class JobListPacketClass : public VirtualPacketClass  // NAME 3 agree qwen+sonnet: (2 gen) / the client's Print text 'JobList'
 {
 public:
 	JobListPacketClass();	// 0x895F00	// NAME 3 agree qwen+sonnet
@@ -50,7 +50,7 @@ public:
 };
 
 // opcode 148 (0x0094, JOB_DESCRIPTION): vtable 0xB0AF24, constructor 0x8969C0, 0x1C bytes
-class JobDescriptionPacketClass : public UnknownPacketBaseClass  // NAME 3 agree qwen+sonnet: (2 gen) / the client's Print text 'JobDescription' and FAIL_IF '!Title || !Description'
+class JobDescriptionPacketClass : public VirtualPacketClass  // NAME 3 agree qwen+sonnet: (2 gen) / the client's Print text 'JobDescription' and FAIL_IF '!Title || !Description'
 {
 public:
 	JobDescriptionPacketClass(unsigned int job_id, bool still_avail, const char *title, const char *description);	// 0x8968D0	// NAME 3 agree qwen+sonnet
@@ -68,7 +68,7 @@ public:
 };
 
 // opcode 149 (0x0095, JOB_DELETE): vtable 0xB0AF54, constructor 0x896D10, 0x10 bytes
-class JobDeletePacketClass : public UnknownPacketBaseClass
+class JobDeletePacketClass : public VirtualPacketClass
 {
 public:
 	JobDeletePacketClass(int job_id);	// 0x896C80
@@ -82,7 +82,7 @@ public:
 };
 
 // opcode 150 (0x0096, JOB_ACCEPT_REPLY): vtable 0xB0AF84, constructor 0x896F60, 0x18 bytes
-class JobAcceptReplyPacketClass : public UnknownPacketBaseClass
+class JobAcceptReplyPacketClass : public VirtualPacketClass
 {
 public:
 	JobAcceptReplyPacketClass(int job_id, int accept_status, int seconds_remaining);	// 0x896EC0

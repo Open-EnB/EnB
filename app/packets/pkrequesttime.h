@@ -18,7 +18,7 @@
 #include "pk.h"
 
 // opcode 68 (0x0044, REQUEST_TIME): vtable 0xB0BFB8, constructor 0x8AADE0, 0x14 bytes
-class RequestTimePacketClass : public UnknownPacketBaseClass  // NAME 3 agree qwen+sonnet: Net-7's opcode name REQUEST_TIME (the Net-7 opcode table; no structure check)
+class RequestTimePacketClass : public VirtualPacketClass  // NAME 3 agree qwen+sonnet: Net-7's opcode name REQUEST_TIME (the Net-7 opcode table; no structure check)
 {
 public:
 	RequestTimePacketClass();	// 0x8AAD50	// NAME 3 agree qwen+sonnet
@@ -34,7 +34,7 @@ public:
 };
 
 // opcode 52 (0x0034, CLIENT_SET_TIME): vtable 0xB0BFE8, constructor 0x8AB060, 0x1C bytes
-class SetClientTimePacketClass : public UnknownPacketBaseClass
+class SetClientTimePacketClass : public VirtualPacketClass
 {
 public:
 	SetClientTimePacketClass(unsigned int client_sent, unsigned int server_received);	// 0x8AAFA0

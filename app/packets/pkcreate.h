@@ -20,7 +20,7 @@
 #include "vector3.h"
 
 // opcode 4 (0x0004, CREATE): vtable 0xB0A140, constructor 0x87FA70, 0x28 bytes
-class CreatePacketClass : public UnknownPacketBaseClass	// NAME 3 agree qwen+sonnet
+class CreatePacketClass : public VirtualPacketClass	// NAME 3 agree qwen+sonnet
 {
 public:
 	CreatePacketClass(int game_id, short base_asset, char type, float scale, int unknown, const Vector3 &hsv, int channel);	// 0x87F920  // NAME 3 agree qwen+sonnet: the stores (no caller left)

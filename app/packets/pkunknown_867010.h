@@ -19,7 +19,7 @@
 #include "pk.h"
 
 // opcode 179 (0x00B3, ?): vtable 0xB09658, constructor 0x867250, 0x20 bytes
-class Packet_00B3Class : public UnknownPacketBaseClass  // NAME 1: neutral (D10): opcode 0x00B3
+class Packet_00B3Class : public VirtualPacketClass  // NAME 1: neutral (D10): opcode 0x00B3
 {
 public:
 	Packet_00B3Class(const char *name);	// 0x867010  // NAME 2: the stores (no caller left)

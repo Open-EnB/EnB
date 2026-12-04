@@ -58,7 +58,7 @@ def decl(cls, ctors):
     m = cls['members']
     out = ['// opcode %d (0x%04X, %s): vtable 0x%X, constructor 0x%X, 0x%X bytes' % (
         cls['op'], cls['op'], cls['opname'], cls['vt'], cls['ctor'], cls['size'])]
-    out.append('class %s : public UnknownPacketBaseClass%s' % (cls['name'], class_name_tag(cls)))
+    out.append('class %s : public VirtualPacketClass%s' % (cls['name'], class_name_tag(cls)))
     out += ['{', 'public:']
     for f, sig, _ in ctors:
         out.append('\t%s(%s);\t// 0x%X' % (cls['name'], sig, f))

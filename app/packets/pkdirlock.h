@@ -27,7 +27,7 @@ struct Unknown_DirLockStruct
 
 // the base of DirLockRequestPacketClass, DirLockResponseSectorPacketClass, DirLockResponseGlobalPacketClass,
 // DirLockReleasePacketClass: vtable 0xB0A290, constructors 0x8816D0 / 0x8817C0 (inlined in the derived ones)
-class DirLockPacketClass : public UnknownPacketBaseClass  // NAME 2 d24: by convention from its derived classes' Print texts 'DirLock...'
+class DirLockPacketClass : public VirtualPacketClass  // NAME 2 d24: by convention from its derived classes' Print texts 'DirLock...'
 {
 public:
 	DirLockPacketClass(int a, const char *name, __int64 b, Unknown_DirLockStruct c, int d);	// 0x8816D0

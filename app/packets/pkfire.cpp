@@ -43,6 +43,6 @@ int FirePacketClass::Print(char *buffer, int)
 **	* Build takes the opcode from the virtual Get_Type, so FireEquipped 22 (Get_Name 'FireEquipped', 0x1C
 **	  bytes) shares the raw constructor, Build, Get_Data_Size and Print; its inline members are compiled
 **	  in pk.cpp's object (0x86E5D0-0x86E630), where the packet switch constructs it.
-**	* The scalar deleting destructor 0x887340 calls UnknownPacketBaseClass's destructor copy 0x7242C0 (the linker's
+**	* The scalar deleting destructor 0x887340 calls VirtualPacketClass's destructor copy 0x7242C0 (the linker's
 **	  pick of the COMDAT): the implicit destructor.
 */

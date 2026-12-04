@@ -19,7 +19,7 @@
 #include "pk.h"
 
 // opcode 55 (0x0037, CLIENT_AVATAR): vtable 0xB09D1C, constructor 0x877470, 0x14 bytes
-class ClientAvatarPacketClass : public UnknownPacketBaseClass	// NAME 3 agree qwen+sonnet
+class ClientAvatarPacketClass : public VirtualPacketClass	// NAME 3 agree qwen+sonnet
 {
 public:
 	ClientAvatarPacketClass(int avatar_id);	// 0x877370  // NAME 3 agree qwen+sonnet: the stores (no caller left)

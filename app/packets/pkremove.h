@@ -19,7 +19,7 @@
 #include "pk.h"
 
 // opcode 7 (0x0007, REMOVE): vtable 0xB0B6E8, constructor 0x8A1780, 0x14 bytes
-class RemovePacketClass : public UnknownPacketBaseClass	// NAME 3 agree qwen+sonnet
+class RemovePacketClass : public VirtualPacketClass	// NAME 3 agree qwen+sonnet
 {
 public:
 	RemovePacketClass(int game_id, int channel);	// 0x8A1660  // NAME 3 agree qwen+sonnet: the stores (no caller left)

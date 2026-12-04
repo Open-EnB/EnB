@@ -18,7 +18,7 @@
 #include "pk.h"
 
 // opcode 3 (0x0003, LOGOFF): vtable 0xB0B044, constructor 0x89ABE0, 0x10 bytes
-class LogoffPacketClass : public UnknownPacketBaseClass  // NAME 3 agree qwen+sonnet: (2 gen) / the client's Print text 'Logoff' and the UnknownPacketBaseClass convention
+class LogoffPacketClass : public VirtualPacketClass  // NAME 3 agree qwen+sonnet: (2 gen) / the client's Print text 'Logoff' and the VirtualPacketClass convention
 {
 public:
 	LogoffPacketClass(int player_id);					// 0x89AB30	// NAME 3 agree qwen+sonnet
@@ -34,7 +34,7 @@ public:
 };
 
 // opcode 185 (0x00B9, LOGOFF_REQUEST): vtable 0xB0B074, constructor 0x89ADF0, 0x10 bytes
-class LogoffRequestPacketClass : public UnknownPacketBaseClass  // NAME 3 agree qwen+sonnet: (2 gen) / the client's Print text 'Logoff Request {' and the UnknownPacketBaseClass convention
+class LogoffRequestPacketClass : public VirtualPacketClass  // NAME 3 agree qwen+sonnet: (2 gen) / the client's Print text 'Logoff Request {' and the VirtualPacketClass convention
 {
 public:
 	LogoffRequestPacketClass(int player_id);			// 0x89AD80	// NAME 3 agree qwen+sonnet
@@ -48,7 +48,7 @@ public:
 };
 
 // opcode 186 (0x00BA, LOGOFF_CONFIRMATION): vtable 0xB0B0A4, constructor 0x89B020, 0xC bytes
-class LogoffConfirmationPacketClass : public UnknownPacketBaseClass
+class LogoffConfirmationPacketClass : public VirtualPacketClass
 {
 public:
 	LogoffConfirmationPacketClass();					// 0x89AF90
@@ -61,7 +61,7 @@ public:
 };
 
 // opcode 187 (0x00BB, ?): vtable 0xB0B0D4, constructor 0x89B1D0, 0xC bytes; its Print text is 186's
-class Packet_00BBClass : public UnknownPacketBaseClass  // NAME 1: neutral (D10): opcode 0x00BB
+class Packet_00BBClass : public VirtualPacketClass  // NAME 1: neutral (D10): opcode 0x00BB
 {
 public:
 	Packet_00BBClass();									// 0x89B140

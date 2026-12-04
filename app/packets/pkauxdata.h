@@ -19,7 +19,7 @@
 #include "pk.h"
 
 // opcode 27 (0x001B, AUX_DATA): vtable 0xB09CA4, constructor 0x876E90, 0x1C bytes
-class AuxDataPacketClass : public UnknownPacketBaseClass
+class AuxDataPacketClass : public VirtualPacketClass
 {
 public:
 	AuxDataPacketClass(int game_id, const void *data, int size);	// 0x876D30
@@ -36,7 +36,7 @@ public:
 	int GameID;	// +0x0C  // NAME 3 agree qwen+sonnet: (2 gen) / the client's Print text 'GameID='
 	short Size;	// +0x10  // NAME 2 gen: the client's Print text 'Size='
 	char *Data;	// +0x14 (new[] Size bytes; Print shows its first dword as 'Flags=')  // NAME 2: what it holds
-	int Channel;	// +0x18 (UnknownPacketBaseClass::Unknown_14 of GameID; not read from the message)  // NAME 3 agree qwen+sonnet: Get_Channel returns it
+	int Channel;	// +0x18 (VirtualPacketClass::Unknown_14 of GameID; not read from the message)  // NAME 3 agree qwen+sonnet: Get_Channel returns it
 };
 
 // opcode 28 (0x001C, PLAYER_VAR_AUX_DATA): vtable 0xB09CE0, constructor 0x877230, 0x1C bytes

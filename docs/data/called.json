@@ -2976,7 +2976,7 @@
 "data:?Network_INI@NetworkINIClass@@2VINIClass@@A": [
 "0xBE8EA8"
 ],
-"data:?Next_Serial@UnknownPacketBaseClass@@2HA": [
+"data:?Next_Serial@VirtualPacketClass@@2HA": [
 "0xBF4128"
 ],
 "data:?OutCacheInvalid@BandwidthAccountingClass@@2_NA": [

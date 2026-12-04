@@ -19,7 +19,7 @@
 #include "pk.h"
 
 // opcode 151 (0x0097, GALAXY_MAP): vtable 0xB0992C, constructor 0x870FD0, 0x1C bytes
-class GalaxyMapPacketClass : public UnknownPacketBaseClass
+class GalaxyMapPacketClass : public VirtualPacketClass
 {
 public:
 	GalaxyMapPacketClass(int type, LinearBuffer &buffer, int channel);	// 0x870E90

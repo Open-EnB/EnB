@@ -110,7 +110,7 @@ int GlobalLockReleasePacketClass::Print(char *buffer, int)
 **	  0xC416FC, atexit 0x42B320). MessageCount by hand from the client (builder P, 2026-10-26): three packet
 **	  classes over one base the factory never makes (vtable 0xB094F4: Build, Process_Packet and Print
 **	  pure; +0x28 adds the base's members), as pkdirlock.cpp's. Every destructor is implicit (only
-**	  UnknownPacketBaseClass's vtable stored).
+**	  VirtualPacketClass's vtable stored).
 **	* The file name and the class names are provisional: the Print texts give only 'GlobalLockRequest',
 **	  'GlobalLockResponse', 'GlobalLockRelease'.
 */

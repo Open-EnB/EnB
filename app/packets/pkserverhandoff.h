@@ -20,7 +20,7 @@
 #include <string>
 
 // opcode 58 (0x003A, SERVER_HANDOFF): vtable 0xB0ADD4, constructor 0x8946B0, 0x98 bytes
-class ServerHandoffPacketClass : public UnknownPacketBaseClass  // NAME 3 agree qwen+sonnet: (2 gen) / the client's Print text 'Server_Handoff'
+class ServerHandoffPacketClass : public VirtualPacketClass  // NAME 3 agree qwen+sonnet: (2 gen) / the client's Print text 'Server_Handoff'
 {
 public:
 	ServerHandoffPacketClass(const TicketClass &ticket, const std::string &source_sector, const std::string &source_system,

@@ -22,7 +22,7 @@
 #include <list>
 
 // opcode 112 (0x0070, GLOBAL_AVATAR_LIST): vtable 0xB09368, constructor 0x862D90, 0x20 bytes
-class GlobalAvatarListPacketClass : public UnknownPacketBaseClass  // NAME 3 agree qwen+sonnet: Net-7's opcode name GLOBAL_AVATAR_LIST (the Net-7 opcode table), the client's Print text 'Avatar List'
+class GlobalAvatarListPacketClass : public VirtualPacketClass  // NAME 3 agree qwen+sonnet: Net-7's opcode name GLOBAL_AVATAR_LIST (the Net-7 opcode table), the client's Print text 'Avatar List'
 {
 public:
 	GlobalAvatarListPacketClass(CharacterInfoClass *characters, AvatarDescriptionClass *avatars, const std::list<LoginGalaxyClass> *galaxies);	// 0x8629A0  // NAME 2 builder [characters 1, avatars 1, galaxies 1]: what they hold

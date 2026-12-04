@@ -18,7 +18,7 @@
 #include "pk.h"
 
 // opcode 188 (0x00BC, CTA_REQUEST): vtable 0xB097DC, constructor 0x86F0F0, 0x18 bytes
-class CTARequestPacketClass : public UnknownPacketBaseClass  // NAME 5: thunk order A, binary.md 5.11
+class CTARequestPacketClass : public VirtualPacketClass  // NAME 5: thunk order A, binary.md 5.11
 {
 public:
 	CTARequestPacketClass(int avatar_id, int target_id, int request_type);	// 0x86F070
@@ -35,7 +35,7 @@ public:
 };
 
 // opcode 189 (0x00BD, CTA_RESPONSE): vtable 0xB0980C, constructor 0x86F3C0, 0x18 bytes
-class CTAResponsePacketClass : public UnknownPacketBaseClass
+class CTAResponsePacketClass : public VirtualPacketClass
 {
 public:
 	CTAResponsePacketClass(int avatar_id, int request_type, bool success);	// 0x86F320

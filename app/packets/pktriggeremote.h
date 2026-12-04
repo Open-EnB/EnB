@@ -41,7 +41,7 @@ static char *EmoteSounds[] = {	// NAME 3 agree qwen+sonnet: what it holds (Emote
 };
 
 // opcode 161 (0x00A1, TRIGGER_EMOTE): vtable 0xB0A52C, constructor 0x8860A0, 0x14 bytes
-class TriggerEmotePacketClass : public UnknownPacketBaseClass  // NAME 3 agree qwen+sonnet: Net-7's opcode name TRIGGER_EMOTE (the Net-7 opcode table; no structure check)
+class TriggerEmotePacketClass : public VirtualPacketClass  // NAME 3 agree qwen+sonnet: Net-7's opcode name TRIGGER_EMOTE (the Net-7 opcode table; no structure check)
 {
 public:
 	TriggerEmotePacketClass(int game_id, int emote);	// 0x886000	// NAME 3 agree qwen+sonnet
@@ -57,7 +57,7 @@ public:
 };
 
 // opcode 162 (0x00A2, NOTIFY_EMOTE): vtable 0xB0A55C, constructor 0x886380, 0x18 bytes
-class NotifyEmotePacketClass : public UnknownPacketBaseClass  // NAME 3 agree qwen+sonnet: Net-7's opcode name NOTIFY_EMOTE (the Net-7 opcode table; no structure check)
+class NotifyEmotePacketClass : public VirtualPacketClass  // NAME 3 agree qwen+sonnet: Net-7's opcode name NOTIFY_EMOTE (the Net-7 opcode table; no structure check)
 {
 public:
 	NotifyEmotePacketClass(int game_id, int emote);	// 0x886270	// NAME 3 agree qwen+sonnet
@@ -70,7 +70,7 @@ public:
 
 	int GameID;	// +0x0C (network order)  // NAME 3 agree qwen+sonnet: (2 gen) / the client's Print text 'GameID='
 	int Emote;	// +0x10 (EmoteNames' index)  // NAME 2 gen: the client's Print text 'Emote='
-	int Channel;	// +0x14 (UnknownPacketBaseClass::Unknown_14 of the game id; -1 when received)  // NAME 3 agree qwen+sonnet: Get_Channel returns it
+	int Channel;	// +0x14 (VirtualPacketClass::Unknown_14 of the game id; -1 when received)  // NAME 3 agree qwen+sonnet: Get_Channel returns it
 };
 
 #endif

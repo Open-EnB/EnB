@@ -21,7 +21,7 @@
 #include "quat.h"
 
 // opcode 67 (0x0043, REQUEST_TRANSFORM_CHANGE): vtable 0xB0B808, constructor 0x8A28C0, 0x3C bytes
-class RequestTransformChangePacketClass : public UnknownPacketBaseClass  // NAME 3 agree qwen+sonnet: Net-7's opcode name REQUEST_TRANSFORM_CHANGE (the Net-7 opcode table; no structure check)
+class RequestTransformChangePacketClass : public VirtualPacketClass  // NAME 3 agree qwen+sonnet: Net-7's opcode name REQUEST_TRANSFORM_CHANGE (the Net-7 opcode table; no structure check)
 {
 public:
 	RequestTransformChangePacketClass(int player_id, int game_id, const Vector3 &position, const Quaternion &orientation, const Vector3 &velocity);	// 0x8A27B0  // NAME 3 agree qwen+sonnet: the stores (no caller left)

@@ -61,7 +61,7 @@ bool LogConnectionClass::Send_Message(PacketClass *packet)
 	return(Connection->Send_Message(packet));
 }
 
-bool LogConnectionClass::Send_Packet(UnknownPacketBaseClass *packet)
+bool LogConnectionClass::Send_Packet(VirtualPacketClass *packet)
 {
 	if (File != 0) {
 		Describe(packet, "Sent");
@@ -71,9 +71,9 @@ bool LogConnectionClass::Send_Packet(UnknownPacketBaseClass *packet)
 	return(Connection->Send_Packet(packet));
 }
 
-UnknownPacketBaseClass *LogConnectionClass::Receive()
+VirtualPacketClass *LogConnectionClass::Receive()
 {
-	UnknownPacketBaseClass *packet = ForwardingConnectionClass::Receive();
+	VirtualPacketClass *packet = ForwardingConnectionClass::Receive();
 	if (packet != 0 && File != 0) {
 		Describe(packet, "Received");
 		fprintf(File, "%s\n", Buffer);
@@ -82,7 +82,7 @@ UnknownPacketBaseClass *LogConnectionClass::Receive()
 	return(packet);
 }
 
-int LogConnectionClass::Describe(UnknownPacketBaseClass *packet, const char *label)
+int LogConnectionClass::Describe(VirtualPacketClass *packet, const char *label)
 {
 	int len = sprintf(Buffer, "%8s\t", label);
 	return(len + packet->Print(Buffer + len, 0x800 - len));
@@ -122,7 +122,7 @@ int TimedLogConnectionClass::Format_Time(char *buffer, unsigned int ms)
 	unsigned int minutes = ms / 60000; ms %= 60000; return(sprintf(buffer, "%02u:%02u.%03u", minutes, ms / 1000, ms % 1000));
 }
 
-int TimedLogConnectionClass::Describe(UnknownPacketBaseClass *packet, const char *label)
+int TimedLogConnectionClass::Describe(VirtualPacketClass *packet, const char *label)
 {
 	unsigned int now = Get_Milliseconds();
 	int len = Format_Time(Buffer, now - StartTime);
@@ -163,15 +163,15 @@ bool RateConnectionClass::Send_Message(PacketClass *packet)
 	return(Connection->Send_Message(packet));
 }
 
-bool RateConnectionClass::Send_Packet(UnknownPacketBaseClass *packet)
+bool RateConnectionClass::Send_Packet(VirtualPacketClass *packet)
 {
 	Count(packet->Get_Data_Size() + 4, Out);
 	return(Connection->Send_Packet(packet));
 }
 
-UnknownPacketBaseClass *RateConnectionClass::Receive()
+VirtualPacketClass *RateConnectionClass::Receive()
 {
-	UnknownPacketBaseClass *packet = ForwardingConnectionClass::Receive();
+	VirtualPacketClass *packet = ForwardingConnectionClass::Receive();
 	if (packet == 0) {
 		return(0);
 	}
@@ -309,7 +309,7 @@ bool PacketStatsConnection::Send_Message(PacketClass *packet)
 	return(Connection->Send_Message(packet));
 }
 
-bool PacketStatsConnection::Send_Packet(UnknownPacketBaseClass *packet)
+bool PacketStatsConnection::Send_Packet(VirtualPacketClass *packet)
 {
 	if (packet != 0) {
 		char text[0x800];
@@ -322,9 +322,9 @@ bool PacketStatsConnection::Send_Packet(UnknownPacketBaseClass *packet)
 	return(Connection->Send_Packet(packet));
 }
 
-UnknownPacketBaseClass *PacketStatsConnection::Receive()
+VirtualPacketClass *PacketStatsConnection::Receive()
 {
-	UnknownPacketBaseClass *packet = ForwardingConnectionClass::Receive();
+	VirtualPacketClass *packet = ForwardingConnectionClass::Receive();
 	if (packet == 0) {
 		return(0);
 	}

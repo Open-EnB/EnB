@@ -19,7 +19,7 @@
 #include "pk.h"
 
 // opcode 146 (0x0092, CAMERA_CONTROL): vtable 0xB09DDC, constructor 0x878390, 0x18 bytes
-class CameraControlPacketClass : public UnknownPacketBaseClass	// NAME 3 agree qwen+sonnet
+class CameraControlPacketClass : public VirtualPacketClass	// NAME 3 agree qwen+sonnet
 {
 public:
 	CameraControlPacketClass(int message, int game_id);	// 0x878280  // NAME 3 agree qwen+sonnet: the stores (no caller left)

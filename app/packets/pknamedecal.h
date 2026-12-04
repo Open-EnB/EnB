@@ -32,7 +32,7 @@ struct DecalStruct  // NAME 1: neutral (D10), the packet's 'NumDecals'
 };
 
 // opcode 16 (0x0010, DECAL): vtable 0xB0A200, constructor 0x8807B0, 0x24 bytes
-class DecalPacketClass : public UnknownPacketBaseClass
+class DecalPacketClass : public VirtualPacketClass
 {
 public:
 	DecalPacketClass(int game_id, const std::vector<DecalStruct> &decals);	// 0x8805C0
@@ -45,11 +45,11 @@ public:
 
 	int GameID;	// +0x0C  // NAME 2 gen: the client's Print text 'GameID='
 	std::vector<DecalStruct> Decals;	// +0x10 (a short count, then the decals)  // NAME 3 agree qwen+sonnet: (2 gen) / the client's Print text 'NumDecals='
-	int Channel;	// +0x20 (UnknownPacketBaseClass::Unknown_14 of GameID; not read from the message)  // NAME 3 agree qwen+sonnet: Get_Channel returns it
+	int Channel;	// +0x20 (VirtualPacketClass::Unknown_14 of GameID; not read from the message)  // NAME 3 agree qwen+sonnet: Get_Channel returns it
 };
 
 // opcode 178 (0x00B2, NAME_DECAL): vtable 0xB0A230, constructor 0x880EE0, 0x40 bytes
-class NameDecalPacketClass : public UnknownPacketBaseClass	// NAME 3 agree qwen+sonnet
+class NameDecalPacketClass : public VirtualPacketClass	// NAME 3 agree qwen+sonnet
 {
 public:
 	NameDecalPacketClass(int game_id, const char *name, const Vector3 &rgb);	// 0x880DA0  // NAME 3 agree qwen+sonnet: the stores (no caller left)

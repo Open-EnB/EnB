@@ -20,7 +20,7 @@
 #include "..\shared\shipcust_desc.h"
 
 // opcode 72 (0x0048, ?): vtable 0xB08D64, constructor 0x85C5F0, 0x2E0 bytes
-class CreateCharacterPacketClass : public UnknownPacketBaseClass  // NAME 3 agree qwen+sonnet: (2 gen) / the client's Print text 'Create Character' (opcode 0x0048)
+class CreateCharacterPacketClass : public VirtualPacketClass  // NAME 3 agree qwen+sonnet: (2 gen) / the client's Print text 'Create Character' (opcode 0x0048)
 {
 public:
 	CreateCharacterPacketClass(PacketClass *raw);	// 0x85C5F0	// NAME 3 agree qwen+sonnet

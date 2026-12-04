@@ -19,7 +19,7 @@
 #include "pk.h"
 
 // opcode 18 (0x0012, TURN): vtable 0xB0C048, constructor 0x8AB600, 0x14 bytes
-class TurnPacketClass : public UnknownPacketBaseClass  // NAME 3 agree qwen+sonnet: Net-7's opcode name TURN (the Net-7 opcode table; no structure check)
+class TurnPacketClass : public VirtualPacketClass  // NAME 3 agree qwen+sonnet: Net-7's opcode name TURN (the Net-7 opcode table; no structure check)
 {
 public:
 	TurnPacketClass(int game_id, float intensity);	// 0x8AB560	// NAME 3 agree qwen+sonnet

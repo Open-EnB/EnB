@@ -210,7 +210,7 @@ void ClientTaskClass::Wait_For_Redirect()
 	}
 
 	if (Master_Connection && !Master_Connection->Is_Dead()) {
-		UnknownPacketBaseClass *packet = Master_Connection->Receive();
+		VirtualPacketClass *packet = Master_Connection->Receive();
 		if (packet) {
 			packet->Process_Packet(this);
 			delete packet;

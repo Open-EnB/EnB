@@ -19,7 +19,7 @@
 #include "..\shared\avatar_desc.h"
 
 // opcode 97 (0x0061, AVATAR_DESCRIPTION): vtable 0xB09D4C, constructor 0x877A60, 0x120 bytes
-class AvatarDescPacketClass : public UnknownPacketBaseClass
+class AvatarDescPacketClass : public VirtualPacketClass
 {
 public:
 	AvatarDescPacketClass(int game_id, const AvatarDescriptionClass *desc);	// 0x877640 (Desc a copy, when given)
@@ -32,7 +32,7 @@ public:
 
 	int GameID;	// +0x0C (4 bytes as they are)  // NAME 3 agree qwen+sonnet: (2 gen) / the client's Print text 'GameID='
 	AvatarDescriptionClass Desc;	// +0x10 (through PacketClass's Add / Get of its wire interface)  // NAME 2: what it holds
-	int Channel;	// +0x11C (UnknownPacketBaseClass::Unknown_14 of GameID; not read from the message)  // NAME 3 agree qwen+sonnet: Get_Channel returns it
+	int Channel;	// +0x11C (VirtualPacketClass::Unknown_14 of GameID; not read from the message)  // NAME 3 agree qwen+sonnet: Get_Channel returns it
 };
 
 #endif

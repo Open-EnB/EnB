@@ -20,7 +20,7 @@
 #include "..\shared\avatar_desc.h"
 
 // opcode 141 (0x008D, INCAPACITANCE_REQUEST): vtable 0xB099F4, constructor 0x871FE0, 0x10 bytes
-class IncapacitanceDetailsRequestPacket : public UnknownPacketBaseClass  // NAME 5: thunk order A, binary.md 5.11
+class IncapacitanceDetailsRequestPacket : public VirtualPacketClass  // NAME 5: thunk order A, binary.md 5.11
 {
 public:
 	IncapacitanceDetailsRequestPacket(int game_id);	// 0x871F70
@@ -34,7 +34,7 @@ public:
 };
 
 // opcode 142 (0x008E, ?): vtable 0xB09A24, constructor 0x872200, 0x14 bytes
-class IncapacitanceDistressBeaconPacket : public UnknownPacketBaseClass  // NAME 5: thunk order A, binary.md 5.11
+class IncapacitanceDistressBeaconPacket : public VirtualPacketClass  // NAME 5: thunk order A, binary.md 5.11
 {
 public:
 	IncapacitanceDistressBeaconPacket(int game_id, bool on);	// 0x872180
@@ -49,7 +49,7 @@ public:
 };
 
 // opcode 143 (0x008F, ?): vtable 0xB09A54, constructor 0x872450, 0x10 bytes
-class Packet_008FClass : public UnknownPacketBaseClass  // NAME 1: neutral (D10): opcode 0x008F
+class Packet_008FClass : public VirtualPacketClass  // NAME 1: neutral (D10): opcode 0x008F
 {
 public:
 	Packet_008FClass(int game_id);	// 0x8723E0
@@ -63,7 +63,7 @@ public:
 };
 
 // opcode 144 (0x0090, ?): vtable 0xB09A84, constructor 0x872A80, 0x198 bytes
-class IncapacitanceDetailsPacket : public UnknownPacketBaseClass  // NAME 3 agree qwen+sonnet: (2 gen) / the client's Print text 'Incapacitance Details' (kept from pk_classes.h)
+class IncapacitanceDetailsPacket : public VirtualPacketClass  // NAME 3 agree qwen+sonnet: (2 gen) / the client's Print text 'Incapacitance Details' (kept from pk_classes.h)
 {
 public:
 	IncapacitanceDetailsPacket(const std::string &unknown0C, const AvatarDescriptionClass &desc, const std::string &unknown128, const std::string &unknown138, const std::string &unknown148, const std::string &unknown158, const std::string &unknown168, const std::string &unknown178, const std::string &unknown188);	// 0x8725F0	// NAME 3 agree qwen+sonnet
@@ -86,7 +86,7 @@ public:
 };
 
 // opcode 145 (0x0091, ?): vtable 0xB09AB4, constructor 0x8734E0, 0x1C bytes
-class IncapacitanceRescueConfirmationPacket : public UnknownPacketBaseClass
+class IncapacitanceRescueConfirmationPacket : public VirtualPacketClass
 {
 public:
 	IncapacitanceRescueConfirmationPacket(const std::string &unknown);	// 0x873260  // NAME 1 [unknown]: neutral (D10)

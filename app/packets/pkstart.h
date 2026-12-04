@@ -19,7 +19,7 @@
 #include "pk.h"
 
 // opcode 5 (0x0005, START): vtable 0xB0BC00, constructor 0x8A66A0, 0x10 bytes
-class StartPacketClass : public UnknownPacketBaseClass	// NAME 3 agree qwen+sonnet
+class StartPacketClass : public VirtualPacketClass	// NAME 3 agree qwen+sonnet
 {
 public:
 	StartPacketClass(int unknown, int player_id);	// 0x8A6610  // NAME 3 agree qwen+sonnet: the stores (no caller left)
@@ -34,7 +34,7 @@ public:
 };
 
 // opcode 6 (0x0006, START_ACK): vtable 0xB0BC30, constructor 0x8A68B0, 0x10 bytes
-class StartAckPacketClass : public UnknownPacketBaseClass  // NAME 2: Net-7's opcode name START_ACK (the Net-7 opcode table; no structure check)
+class StartAckPacketClass : public VirtualPacketClass  // NAME 2: Net-7's opcode name START_ACK (the Net-7 opcode table; no structure check)
 {
 public:
 	StartAckPacketClass(int player_id);	// 0x8A6840

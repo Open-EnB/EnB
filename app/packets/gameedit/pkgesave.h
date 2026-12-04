@@ -18,7 +18,7 @@
 #include "..\pk.h"
 
 // opcode 30027 (0x754B, ?): vtable 0xB092A8, constructor 0x861E20, 0xC bytes
-class GameEditorSaveSectorPacketClass : public UnknownPacketBaseClass  // NAME 3 agree qwen+sonnet: (2 gen) / the client's Print text 'GameEditorSaveSector {' and the UnknownPacketBaseClass convention
+class GameEditorSaveSectorPacketClass : public VirtualPacketClass  // NAME 3 agree qwen+sonnet: (2 gen) / the client's Print text 'GameEditorSaveSector {' and the VirtualPacketClass convention
 {
 public:
 	GameEditorSaveSectorPacketClass();	// 0x861DB0	// NAME 3 agree qwen+sonnet
@@ -31,7 +31,7 @@ public:
 
 // opcode 30028 (0x754C, ?), sent by the server only (not in the packet switch: Process_Packet returns
 // true here): vtable 0xB092D8, 0x18 bytes
-class GameEditorSectorSavedPacketClass : public UnknownPacketBaseClass  // NAME 3 agree qwen+sonnet: (2 gen) / the client's Print text 'GameEditorSectorSaved' and the UnknownPacketBaseClass convention
+class GameEditorSectorSavedPacketClass : public VirtualPacketClass  // NAME 3 agree qwen+sonnet: (2 gen) / the client's Print text 'GameEditorSectorSaved' and the VirtualPacketClass convention
 {
 public:
 	GameEditorSectorSavedPacketClass(bool success, const char *message);	// 0x861F80	// NAME 3 agree qwen+sonnet

@@ -19,7 +19,7 @@
 #include "pk.h"
 
 // opcode 21 (0x0015, ?): vtable 0xB0A61C, constructor 0x887370, 0x14 bytes
-class FirePacketClass : public UnknownPacketBaseClass  // NAME 2 builder: the client's Get_Name 'Fire'
+class FirePacketClass : public VirtualPacketClass  // NAME 2 builder: the client's Get_Name 'Fire'
 {
 public:
 	FirePacketClass(int game_id, char slot);	// 0x887290

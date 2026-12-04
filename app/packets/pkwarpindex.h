@@ -20,7 +20,7 @@
 class NavigationListClass;
 
 // opcode 155 (0x009B, WARP): vtable 0xB0C330, constructor 0x8B1BA0, 0x14 bytes
-class WarpPacketClass : public UnknownPacketBaseClass  // NAME 3 agree qwen+sonnet: Net-7's opcode name WARP (the Net-7 opcode table; no structure check)
+class WarpPacketClass : public VirtualPacketClass  // NAME 3 agree qwen+sonnet: Net-7's opcode name WARP (the Net-7 opcode table; no structure check)
 {
 public:
 	WarpPacketClass(int player_id, const NavigationListClass &list);	// 0x8B1AA0	// NAME 3 agree qwen+sonnet
@@ -36,7 +36,7 @@ public:
 };
 
 // opcode 156 (0x009C, WARP_INDEX): vtable 0xB0C360, constructor 0x8B1EB0, 0x10 bytes
-class WarpIndexPacketClass : public UnknownPacketBaseClass
+class WarpIndexPacketClass : public VirtualPacketClass
 {
 public:
 	WarpIndexPacketClass(int index);	// 0x8B1E20

@@ -19,7 +19,7 @@
 #include "..\pk.h"
 
 // opcode 30023 (0x7547, ?): vtable 0xB09188, constructor 0x860DA0, 0xC bytes
-class GameEditorRequestPlanetUnitTypesPacketClass : public UnknownPacketBaseClass  // NAME 3 agree qwen+sonnet: (2 gen) / the client's Print text 'GameEditorRequestPlanetUnitTypes {' and the UnknownPacketBaseClass convention
+class GameEditorRequestPlanetUnitTypesPacketClass : public VirtualPacketClass  // NAME 3 agree qwen+sonnet: (2 gen) / the client's Print text 'GameEditorRequestPlanetUnitTypes {' and the VirtualPacketClass convention
 {
 public:
 	GameEditorRequestPlanetUnitTypesPacketClass();	// 0x860D30	// NAME 3 agree qwen+sonnet
@@ -31,7 +31,7 @@ public:
 };
 
 // 0x7548 (30024, not in the packet switch: sent only): vtable 0xB091B8, constructor 0x860F80, 0x18 bytes
-class GameEditorPlanetUnitTypesPacketClass : public UnknownPacketBaseClass  // NAME 5: thunk order A, binary.md 5.11
+class GameEditorPlanetUnitTypesPacketClass : public VirtualPacketClass  // NAME 5: thunk order A, binary.md 5.11
 {
 public:
 	GameEditorPlanetUnitTypesPacketClass(char *data, int size);	// 0x860F00 (Data is the caller's, not copied)
@@ -48,7 +48,7 @@ public:
 };
 
 // opcode 30025 (0x7549, ?): vtable 0xB091E8, constructor 0x861260, 0x10 bytes
-class GameEditorRequestPlanetUnitDetailsPacketClass : public UnknownPacketBaseClass  // NAME 5: thunk order A, binary.md 5.11
+class GameEditorRequestPlanetUnitDetailsPacketClass : public VirtualPacketClass  // NAME 5: thunk order A, binary.md 5.11
 {
 public:
 	GameEditorRequestPlanetUnitDetailsPacketClass(int unit_type);	// 0x8611F0
@@ -62,7 +62,7 @@ public:
 };
 
 // 0x754A (30026, not in the packet switch: sent only): vtable 0xB09218, constructor 0x8614A0, 0x18 bytes
-class GameEditorPlanetUnitDetailsPacketClass : public UnknownPacketBaseClass  // NAME 5: thunk order A, binary.md 5.11
+class GameEditorPlanetUnitDetailsPacketClass : public VirtualPacketClass  // NAME 5: thunk order A, binary.md 5.11
 {
 public:
 	GameEditorPlanetUnitDetailsPacketClass(char *data, int size);	// 0x861420 (Data is the caller's, not copied)

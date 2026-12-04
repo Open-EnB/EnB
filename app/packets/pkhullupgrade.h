@@ -19,7 +19,7 @@
 #include "pk.h"
 
 // opcode 89 (0x0059, ?): vtable 0xB0AE04, constructor 0x894AA0, 0x14 bytes
-class HullUpgradePacketClass : public UnknownPacketBaseClass
+class HullUpgradePacketClass : public VirtualPacketClass
 {
 public:
 	HullUpgradePacketClass(int ship_id, int hull_upgrade_level);	// 0x894A00

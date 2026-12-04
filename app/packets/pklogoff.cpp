@@ -132,7 +132,7 @@ bool Packet_00BBClass::Close_Channel()
 **	  linked in alphabetical order (pk_player_object_relationship.cpp 0x874790, pk_sub_parts.cpp
 **	  0x875910, pkdebug.cpp 0x880340, pkfindmember.cpp 0x886640, pkjoblist.cpp 0x895F50, pktask.cpp
 **	  0x8A9BB0, pkupdate.cpp 0x8ABED0) and the four classes aren't in that order among themselves.
-**	* UnknownPacketBaseClass's constructor (pk.h) is in every constructor here: the serial number reloaded
+**	* VirtualPacketClass's constructor (pk.h) is in every constructor here: the serial number reloaded
 **	  after its store, the base vtable's store dropped; the members set in the initialiser list
 **	  (body assignments come after the vtable's store).
 **	* Build: `new PacketClass(opcode, Get_Data_Size())`, the size read through the vtable after

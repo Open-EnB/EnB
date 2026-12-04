@@ -36,7 +36,7 @@ typedef std::pair<ColorizationHalfStruct, ColorizationHalfStruct> ColorizationRe
 
 
 // opcode 17 (0x0011, COLORIZATION): vtable 0xB0A110, constructor 0x87F510, 0x24 bytes
-class ColorizationPacketClass : public UnknownPacketBaseClass
+class ColorizationPacketClass : public VirtualPacketClass
 {
 public:
 	ColorizationPacketClass(int game_id, const std::vector<ColorizationRegionStruct> &regions);	// 0x87F320
@@ -49,7 +49,7 @@ public:
 
 	int GameID;	// +0x0C  // NAME 3 agree qwen+sonnet: (2 gen) / the client's Print text 'GameID='
 	std::vector<ColorizationRegionStruct> Regions;	// +0x10 (a short count, then the regions)  // NAME 3 agree qwen+sonnet: (2 gen) / the client's Print text 'NumRegions='
-	int Channel;	// +0x20 (UnknownPacketBaseClass::Unknown_14 of GameID; not read from the message)  // NAME 3 agree qwen+sonnet: Get_Channel returns it
+	int Channel;	// +0x20 (VirtualPacketClass::Unknown_14 of GameID; not read from the message)  // NAME 3 agree qwen+sonnet: Get_Channel returns it
 };
 
 #endif

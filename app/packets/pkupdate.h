@@ -21,7 +21,7 @@
 #include "quat.h"
 
 // opcode 64 (0x0040, CONSTANT_POSITIONAL_UPDATE): vtable 0xB0C0B4, constructor 0x8ABBF0, 0x34 bytes
-class ConstantPositionalUpdatePacketClass : public UnknownPacketBaseClass // NAME 2 builder: constant position/orientation update packet
+class ConstantPositionalUpdatePacketClass : public VirtualPacketClass // NAME 2 builder: constant position/orientation update packet
 {
 public:
 	ConstantPositionalUpdatePacketClass(int priority, int game_id, const Vector3 &pos, const Quaternion &orient); ConstantPositionalUpdatePacketClass(PacketClass *raw);	// 0x8ABA80 value / 0x8ABBF0 raw  // NAME 2 builder [priority 2 builder, game_id 2 builder, pos 2 builder, orient 2 builder, raw 2 builder]: constructors
@@ -41,7 +41,7 @@ public:
 };
 
 // opcode 8 (0x0008, SIMPLE_POSITIONAL_UDPATE): vtable 0xB0C0E8, constructor 0x8AC1B0, 0x44 bytes
-class SimplePositionalUpdatePacketClass : public UnknownPacketBaseClass  // NAME 2 gen: the client's Print text 'Simple_Positional_Update'
+class SimplePositionalUpdatePacketClass : public VirtualPacketClass  // NAME 2 gen: the client's Print text 'Simple_Positional_Update'
 {
 public:
 	protected: SimplePositionalUpdatePacketClass(); public:	// 0x8ABE20
@@ -61,7 +61,7 @@ public:
 	Vector3 Position;	// +0x14  // NAME 2 builder: the client's assert 'Position.Is_Valid()'
 	Quaternion Orientation;	// +0x20  // NAME 2 builder: the client's assert 'Orientation.Is_Valid()'
 	Vector3 Velocity;	// +0x30  // NAME 3 agree qwen+sonnet: the client's assert 'Velocity.Is_Valid()'
-	int Channel;	// +0x3C (UnknownPacketBaseClass::Unknown_14 of GameID in the value constructor; not in the message)  // NAME 2: Get_Channel returns it
+	int Channel;	// +0x3C (VirtualPacketClass::Unknown_14 of GameID in the value constructor; not in the message)  // NAME 2: Get_Channel returns it
 	int Priority;	// +0x40 (not in the message)  // NAME 2: Get_Priority returns it
 };
 
@@ -86,7 +86,7 @@ public:
 };
 
 // opcode 65 (0x0041, FORMATION_POSITIONAL_UPDATE): vtable 0xB0C1D4, constructor 0x8AE5C0, 0x24 bytes
-class FormationPositionalUpdatePacketClass : public UnknownPacketBaseClass  // NAME 3 agree qwen+sonnet: (2 gen) / the client's Print text 'FormationPositionalUpdate'
+class FormationPositionalUpdatePacketClass : public VirtualPacketClass  // NAME 3 agree qwen+sonnet: (2 gen) / the client's Print text 'FormationPositionalUpdate'
 {
 public:
 	FormationPositionalUpdatePacketClass(int game_id, int leader_id, const Vector3 &offset);	// 0x8AE4B0	// NAME 3 agree qwen+sonnet
@@ -99,7 +99,7 @@ public:
 	int GameID;	// +0x0C  // NAME 2 gen: the client's Print text 'GameID='
 	int LeaderID;	// +0x10  // NAME 3 agree qwen+sonnet: (2 gen) / the client's Print text 'LeaderID='
 	Vector3 Offset;	// +0x14  // NAME 3 agree qwen+sonnet: (2 gen) / the client's Print text 'Offset='
-	int Channel;	// +0x20 (UnknownPacketBaseClass::Unknown_14 of GameID in the value constructor; not in the message)  // NAME 2: what it holds, as 8's
+	int Channel;	// +0x20 (VirtualPacketClass::Unknown_14 of GameID in the value constructor; not in the message)  // NAME 2: what it holds, as 8's
 };
 
 // opcode 62 (0x003E, ADVANCED_POSITIONAL_UPDATE): vtable 0xB0C11C, constructor 0x8ACAB0, 0x74 bytes
@@ -150,12 +150,12 @@ public:
 	float ImpartedPitch;	// +0x60 (flag 7) (named by the client's assert)
 	unsigned int MovementID;	// +0x64  // NAME 3 agree qwen+sonnet: (2 gen) / the client's Print text 'MovementID='
 	unsigned int UpdatePeriod;	// +0x68 (flag 8; 500 by default)  // NAME 3 agree qwen+sonnet: (2 gen) / the client's Print text 'UpdatePeriod='
-	int Channel;	// +0x6C (UnknownPacketBaseClass::Unknown_14 of GameID; not read from the message)  // NAME 2: Get_Channel returns it
+	int Channel;	// +0x6C (VirtualPacketClass::Unknown_14 of GameID; not read from the message)  // NAME 2: Get_Channel returns it
 	int Priority;	// +0x70 (not read from the message)  // NAME 2: Get_Priority returns it
 };
 
 // opcode 63 (0x003F, PLANET_POSITIONAL_UPDATE): vtable 0xB0C16C, constructor 0x8ADDF0, 0x3C bytes
-class PlanetPositionalUpdatePacketClass : public UnknownPacketBaseClass
+class PlanetPositionalUpdatePacketClass : public VirtualPacketClass
 {
 public:
 	PlanetPositionalUpdatePacketClass(int game_id, unsigned int time_stamp, const Vector3 &position, int orbit_id, float orbit_dist, float orbit_angle, float orbit_rate, float rotate_angle, float rotate_rate, float tilt_angle);	// 0x8ADCC0 (never called)  // NAME 2 [game_id, time_stamp, position, orbit_id, orbit_dist, orbit_angle, orbit_rate, rotate_angle, rotate_rate, tilt_angle]: the members they set

@@ -22,7 +22,7 @@
 #include "circbuff.h"
 #include <vector>
 #include <list>
-class UnknownPacketBaseClass;
+class VirtualPacketClass;
 class PacketClass;
 
 // The connection base class (constructor 0x820F90, destructor 0x820FE0, 0x08 bytes). The inline
@@ -33,8 +33,8 @@ public:
 	ConnectionClass();												// 0x820F90
 	virtual ~ConnectionClass();										// +0x00 0x820FB0 / 0x820FE0
 	virtual bool Send_Message(PacketClass *packet) = 0;			// +0x04  // NAME 2: what it does
-	virtual bool Send_Packet(UnknownPacketBaseClass *packet) = 0;				// +0x08 (Build, then +0x04)  // NAME 2: what it does
-	virtual UnknownPacketBaseClass *Receive() = 0;								// +0x0C: the next whole message as a packet, or NULL  // NAME 2: what it does
+	virtual bool Send_Packet(VirtualPacketClass *packet) = 0;				// +0x08 (Build, then +0x04)  // NAME 2: what it does
+	virtual VirtualPacketClass *Receive() = 0;								// +0x0C: the next whole message as a packet, or NULL  // NAME 2: what it does
 	virtual unsigned int Get_Address() { return(0); }				// +0x10 0x726AF0 (UDP: the CordCon's address)  // NAME 2: what UDP's returns
 	virtual bool Connect(bool wait) { return(true); }				// +0x14 0x726B10  // NAME 2: what UDP's does
 	virtual bool Is_Connected() { return(true); }					// +0x18 0x726B30  // NAME 2: what UDP's does
@@ -55,8 +55,8 @@ class ForwardingConnectionClass : public ConnectionClass	// NAME 1: describes wh
 public:
 	virtual ~ForwardingConnectionClass() { delete Connection; Connection = 0; }	// +0x00 0x821E40 / 0x821E70 (inline: dbgconn.cpp's destructors inline it, 0x825170 / 0x8251A0)
 	virtual bool Send_Message(PacketClass *packet);				// +0x04 0x821CD0
-	virtual bool Send_Packet(UnknownPacketBaseClass *packet);					// +0x08 0x821CF0
-	virtual UnknownPacketBaseClass *Receive();									// +0x0C 0x821BB0: the packet's connection is the wrapper
+	virtual bool Send_Packet(VirtualPacketClass *packet);					// +0x08 0x821CF0
+	virtual VirtualPacketClass *Receive();									// +0x0C 0x821BB0: the packet's connection is the wrapper
 	virtual unsigned int Get_Address();								// +0x10 0x821D10
 	virtual bool Connect(bool wait);								// +0x14 0x821D80
 	virtual bool Is_Connected();									// +0x18 0x821DB0
@@ -85,8 +85,8 @@ public:
 	StreamConnectionClass();										// 0x823320
 	virtual ~StreamConnectionClass();								// +0x00 0x8233B0 / 0x8233E0
 	virtual bool Send_Message(PacketClass *packet);				// +0x04 0x823570
-	virtual bool Send_Packet(UnknownPacketBaseClass *packet);					// +0x08 0x8234D0
-	virtual UnknownPacketBaseClass *Receive();									// +0x0C 0x8236D0
+	virtual bool Send_Packet(VirtualPacketClass *packet);					// +0x08 0x8234D0
+	virtual VirtualPacketClass *Receive();									// +0x0C 0x8236D0
 	virtual bool Is_Dead();											// +0x20 0x8238C0
 	virtual int Transport_Write(const void *data, int len) = 0;		// +0x34: the bytes written  // NAME 2: what TCP's does
 	virtual int Transport_Read(void *buffer, int len) = 0;			// +0x38: the bytes read  // NAME 2: what TCP's does
@@ -107,11 +107,11 @@ class BufferedConnectionClass : public ForwardingConnectionClass  // NAME 5: thu
 public:
 	BufferedConnectionClass(ConnectionClass *connection);				// 0x821C30
 	virtual ~BufferedConnectionClass();									// +0x00 0x821EF0 / 0x821F20
-	virtual UnknownPacketBaseClass *Receive();									// +0x0C 0x821FF0: Peek, then clear
+	virtual VirtualPacketClass *Receive();									// +0x0C 0x821FF0: Peek, then clear
 	virtual bool Is_Dead();											// +0x20 0x822040
-	virtual UnknownPacketBaseClass *Peek();									// +0x34 0x821FB0  // NAME 2: what it does
+	virtual VirtualPacketClass *Peek();									// +0x34 0x821FB0  // NAME 2: what it does
 
-	UnknownPacketBaseClass *Last_Packet;	// +0x0C (the assert l.470 names it)
+	VirtualPacketClass *Last_Packet;	// +0x0C (the assert l.470 names it)
 };
 
 // The do-nothing connection (vtable 0xB02D3C, emitted in client.cpp, 0x08 bytes): what the client
@@ -120,8 +120,8 @@ class NullConnectionClass : public ConnectionClass	// NAME 3 agree qwen+sonnet: 
 {
 public:
 	virtual bool Send_Message(PacketClass *packet);				// +0x04 0x8232E0: true
-	virtual bool Send_Packet(UnknownPacketBaseClass *packet);					// +0x08 0x8232C0: true
-	virtual UnknownPacketBaseClass *Receive();									// +0x0C 0x823300: NULL
+	virtual bool Send_Packet(VirtualPacketClass *packet);					// +0x08 0x8232C0: true
+	virtual VirtualPacketClass *Receive();									// +0x0C 0x823300: NULL
 };
 
 // The manager's listener (+0x24; the destructor 0x8220E0 stops it, 0x822200 asks its port)
@@ -171,11 +171,11 @@ class ConnectionManagerClass	// NAME 1 [ConnectionManager]: the client's log str
 public:
 	ConnectionManagerClass();										// 0x822070
 	virtual ~ConnectionManagerClass();								// +0x00 0x8220B0 / 0x8220E0
-	virtual UnknownPacketBaseClass *Peek(bool next);							// +0x04 0x8223D0  // NAME 2: what it does
-	virtual UnknownPacketBaseClass *Get_Packet(bool next);						// +0x08 0x822490  // NAME 2: what it does
-	virtual UnknownPacketBaseClass *Receive();									// +0x0C 0x822500  // NAME 2: what it does
-	virtual int Broadcast(UnknownPacketBaseClass *packet);						// +0x10 0x822550  // NAME 3 agree qwen+sonnet: what it does
-	virtual bool Mark(UnknownPacketBaseClass *packet);							// +0x14 0x8225C0  // NAME 2: what it does
+	virtual VirtualPacketClass *Peek(bool next);							// +0x04 0x8223D0  // NAME 2: what it does
+	virtual VirtualPacketClass *Get_Packet(bool next);						// +0x08 0x822490  // NAME 2: what it does
+	virtual VirtualPacketClass *Receive();									// +0x0C 0x822500  // NAME 2: what it does
+	virtual int Broadcast(VirtualPacketClass *packet);						// +0x10 0x822550  // NAME 3 agree qwen+sonnet: what it does
+	virtual bool Mark(VirtualPacketClass *packet);							// +0x14 0x8225C0  // NAME 2: what it does
 	virtual void Clear_Marks();										// +0x18 0x822630  // NAME 3 agree qwen+sonnet: what it does
 
 	unsigned short Get_Port();										// 0x822200: the listener's  // NAME 2: what it does

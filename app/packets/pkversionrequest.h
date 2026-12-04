@@ -19,7 +19,7 @@
 #include "pk.h"
 
 // opcode 0 (0x0000, VERSION_REQUEST): vtable 0xB0C2D0, constructor 0x8B1670, 0x14 bytes
-class VersionRequestPacketClass : public UnknownPacketBaseClass  // NAME 3 agree qwen+sonnet: (2 gen) / the client's Print text 'VersionRequest {' and the UnknownPacketBaseClass convention
+class VersionRequestPacketClass : public VirtualPacketClass  // NAME 3 agree qwen+sonnet: (2 gen) / the client's Print text 'VersionRequest {' and the VirtualPacketClass convention
 {
 public:
 	VersionRequestPacketClass(int major, int minor);	// 0x8B15F0	// NAME 3 agree qwen+sonnet
@@ -34,7 +34,7 @@ public:
 };
 
 // opcode 1 (0x0001, VERSION_RESPONSE): vtable 0xB0C300, constructor 0x8B18D0, 0x10 bytes
-class VersionResponsePacketClass : public UnknownPacketBaseClass  // NAME 3 agree qwen+sonnet: (2 gen) / the client's Print text 'VersionResponse {' and the UnknownPacketBaseClass convention
+class VersionResponsePacketClass : public VirtualPacketClass  // NAME 3 agree qwen+sonnet: (2 gen) / the client's Print text 'VersionResponse {' and the VirtualPacketClass convention
 {
 public:
 	VersionResponsePacketClass(int status);	// 0x8B1840	// NAME 3 agree qwen+sonnet

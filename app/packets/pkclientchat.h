@@ -20,7 +20,7 @@
 #include <vector>
 
 // opcode 51 (0x0033, CLIENT_CHAT): vtable 0xB09E10, constructor 0x8786E0, 0x20 bytes
-class ClientChatPacketClass : public UnknownPacketBaseClass  // NAME 3 agree qwen+sonnet: Net-7's opcode name CLIENT_CHAT (the Net-7 opcode table; no structure check)
+class ClientChatPacketClass : public VirtualPacketClass  // NAME 3 agree qwen+sonnet: Net-7's opcode name CLIENT_CHAT (the Net-7 opcode table; no structure check)
 {
 public:
 	ClientChatPacketClass(int game_id, char *string, char type, char *target);	// 0x8785D0 (the strings not copied)	// NAME 3 agree qwen+sonnet
@@ -43,7 +43,7 @@ public:
 };
 
 // opcode 163 (0x00A3, CLIENT_CHAT_REQUEST): vtable 0xB09E40, constructor 0x878B10, 0x50 bytes
-class ClientChatRequestPacketClass : public UnknownPacketBaseClass  // NAME 3 agree qwen+sonnet: Net-7's opcode name CLIENT_CHAT_REQUEST (the Net-7 opcode table; no structure check)
+class ClientChatRequestPacketClass : public VirtualPacketClass  // NAME 3 agree qwen+sonnet: Net-7's opcode name CLIENT_CHAT_REQUEST (the Net-7 opcode table; no structure check)
 {
 public:
 	ClientChatRequestPacketClass(int unknown10, int unknown0c);	// 0x878A50	// NAME 3 agree qwen+sonnet
@@ -68,7 +68,7 @@ public:
 };
 
 // opcode 165 (0x00A5, CLIENT_CHAT_EVENT): vtable 0xB09E70, constructor 0x8790B0, 0x80 bytes
-class ClientChatEventPacketClass : public UnknownPacketBaseClass
+class ClientChatEventPacketClass : public VirtualPacketClass
 {
 public:
 	ClientChatEventPacketClass(int unknown0c);	// 0x878F60
@@ -97,7 +97,7 @@ public:
 };
 
 // opcode 164 (0x00A4, CLIENT_CHAT_LIST): vtable 0xB09EA0, constructor 0x879850, 0x40 bytes
-class ClientChatListPacketClass : public UnknownPacketBaseClass
+class ClientChatListPacketClass : public VirtualPacketClass
 {
 public:
 	ClientChatListPacketClass(int unknown0c, const std::string &unknown10);	// 0x879620
@@ -117,7 +117,7 @@ public:
 };
 
 // opcode 166 (0x00A6, CLIENT_CHAT_ERROR): vtable 0xB09ED0, constructor 0x87A560, 0x44 bytes
-class ClientChatErrorPacketClass : public UnknownPacketBaseClass
+class ClientChatErrorPacketClass : public VirtualPacketClass
 {
 public:
 	ClientChatErrorPacketClass(int unknown0c);	// 0x87A250

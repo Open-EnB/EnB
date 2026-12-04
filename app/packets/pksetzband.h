@@ -20,7 +20,7 @@
 #include "vector2.h"
 
 // opcode 42 (0x002A, SET_ZBAND): vtable 0xB0B9B8, constructor 0x8A42F0, 0x14 bytes
-class SetZBandPacketClass : public UnknownPacketBaseClass
+class SetZBandPacketClass : public VirtualPacketClass
 {
 public:
 	SetZBandPacketClass(float min, float max);	// 0x8A4250
@@ -35,7 +35,7 @@ public:
 };
 
 // opcode 43 (0x002B, SET_BBOX): vtable 0xB0B9E8, constructor 0x8A4580, 0x1C bytes
-class SetBBoxPacketClass : public UnknownPacketBaseClass	// NAME 3 agree qwen+sonnet
+class SetBBoxPacketClass : public VirtualPacketClass	// NAME 3 agree qwen+sonnet
 {
 public:
 	SetBBoxPacketClass(const Vector2 &min, const Vector2 &max);	// 0x8A44C0  // NAME 3 agree qwen+sonnet: the stores (no caller left)

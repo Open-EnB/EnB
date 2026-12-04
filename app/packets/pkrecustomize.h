@@ -21,7 +21,7 @@
 #include "..\common\recustomization_cost.h"	// the costs RECUSTOMIZE_AVATAR_START / _SHIP_START carry
 
 // opcode 129 (0x0081, RECUSTOMIZE_SHIP_START): vtable 0xB0B5C4, constructor 0x89FB50, 0x1B4 bytes
-class RecustomizeShipStartPacketClass : public UnknownPacketBaseClass  // NAME 3 agree qwen+sonnet: Net-7's opcode name RECUSTOMIZE_SHIP_START (the Net-7 opcode table), the client's Print text 'Recustomize Ship Start'
+class RecustomizeShipStartPacketClass : public VirtualPacketClass  // NAME 3 agree qwen+sonnet: Net-7's opcode name RECUSTOMIZE_SHIP_START (the Net-7 opcode table), the client's Print text 'Recustomize Ship Start'
 {
 public:
 	RecustomizeShipStartPacketClass(PacketClass *raw);	// 0x89FB50	// NAME 3 agree qwen+sonnet
@@ -42,7 +42,7 @@ public:
 };
 
 // opcode 130 (0x0082, RECUSTOMIZE_SHIP_DONE): vtable 0xB0B5F4, constructor 0x8A01D0, 0x170 bytes
-class RecustomizeShipDonePacketClass : public UnknownPacketBaseClass  // NAME 3 agree qwen+sonnet: Net-7's opcode name RECUSTOMIZE_SHIP_DONE (the Net-7 opcode table), the client's Print text 'Recustomize Ship Done'
+class RecustomizeShipDonePacketClass : public VirtualPacketClass  // NAME 3 agree qwen+sonnet: Net-7's opcode name RECUSTOMIZE_SHIP_DONE (the Net-7 opcode table), the client's Print text 'Recustomize Ship Done'
 {
 public:
 	RecustomizeShipDonePacketClass(PacketClass *raw);	// 0x8A01D0	// NAME 3 agree qwen+sonnet
@@ -58,7 +58,7 @@ public:
 };
 
 // opcode 131 (0x0083, RECUSTOMIZE_AVATAR_START): vtable 0xB0B624, constructor 0x8A0710, 0x4C bytes
-class RecustomizeAvatarStartPacketClass : public UnknownPacketBaseClass  // NAME 3 agree qwen+sonnet: Net-7's opcode name RECUSTOMIZE_AVATAR_START (the Net-7 opcode table), the client's Print text 'Recustomize Avatar Start'
+class RecustomizeAvatarStartPacketClass : public VirtualPacketClass  // NAME 3 agree qwen+sonnet: Net-7's opcode name RECUSTOMIZE_AVATAR_START (the Net-7 opcode table), the client's Print text 'Recustomize Avatar Start'
 {
 public:
 	RecustomizeAvatarStartPacketClass(PacketClass *raw);	// 0x8A0710	// NAME 3 agree qwen+sonnet
@@ -74,7 +74,7 @@ public:
 };
 
 // opcode 132 (0x0084, RECUSTOMIZE_AVATAR_DONE): vtable 0xB0B654, constructor 0x8A09E0, 0x11C bytes
-class RecustomizeAvatarDonePacketClass : public UnknownPacketBaseClass  // NAME 3 agree qwen+sonnet: Net-7's opcode name RECUSTOMIZE_AVATAR_DONE (the Net-7 opcode table), the client's Print text 'Recustomize Avatar Done'
+class RecustomizeAvatarDonePacketClass : public VirtualPacketClass  // NAME 3 agree qwen+sonnet: Net-7's opcode name RECUSTOMIZE_AVATAR_DONE (the Net-7 opcode table), the client's Print text 'Recustomize Avatar Done'
 {
 public:
 	RecustomizeAvatarDonePacketClass(PacketClass *raw);	// 0x8A09E0	// NAME 3 agree qwen+sonnet
@@ -90,7 +90,7 @@ public:
 };
 
 // opcode 133 (0x0085, RECUSTOMIZE_AVATAR_UPDATE): vtable 0xB0B684, constructor 0x8A0F20, 0x11C bytes
-class RecustomizeAvatarUpdatePacketClass : public UnknownPacketBaseClass  // NAME 3 agree qwen+sonnet: Net-7's opcode name RECUSTOMIZE_AVATAR_UPDATE (the Net-7 opcode table), the client's Print text 'Recustomize Avatar Update'
+class RecustomizeAvatarUpdatePacketClass : public VirtualPacketClass  // NAME 3 agree qwen+sonnet: Net-7's opcode name RECUSTOMIZE_AVATAR_UPDATE (the Net-7 opcode table), the client's Print text 'Recustomize Avatar Update'
 {
 public:
 	RecustomizeAvatarUpdatePacketClass(PacketClass *raw);	// 0x8A0F20	// NAME 3 agree qwen+sonnet

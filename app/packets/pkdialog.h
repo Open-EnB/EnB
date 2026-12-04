@@ -18,7 +18,7 @@
 #include "pk.h"
 
 // opcode 98 (0x0062, ?): vtable 0xB0A260, constructor 0x881410, 0x18 bytes
-class DialogPacketClass : public UnknownPacketBaseClass
+class DialogPacketClass : public VirtualPacketClass
 {
 public:
 	DialogPacketClass(int type, char *text);	// 0x881300

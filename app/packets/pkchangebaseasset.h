@@ -20,7 +20,7 @@
 #include "vector3.h"
 
 // opcode 38 (0x0026, CHANGE_BASE_ASSET): vtable 0xB0A050, constructor 0x87E560, 0x28 bytes
-class ChangeBaseAssetPacketClass : public UnknownPacketBaseClass	// NAME 3 agree qwen+sonnet
+class ChangeBaseAssetPacketClass : public VirtualPacketClass	// NAME 3 agree qwen+sonnet
 {
 public:
 	ChangeBaseAssetPacketClass(int game_id, int base_asset, float scale, const Vector3 &hsv_shift);	// 0x87E420  // NAME 3 agree qwen+sonnet: the stores (no caller left)

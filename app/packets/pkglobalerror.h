@@ -19,7 +19,7 @@
 #include <string>
 
 // opcode 117 (0x0075, GLOBAL_ERROR): vtable 0xB09490, constructor 0x864C90, 0x24 bytes
-class GlobalErrorPacketClass : public UnknownPacketBaseClass  // NAME 3 agree qwen+sonnet: the client's log 'GlobalErrorPacketClass recv: %d : %d : %s' (tsk_login.cpp)
+class GlobalErrorPacketClass : public VirtualPacketClass  // NAME 3 agree qwen+sonnet: the client's log 'GlobalErrorPacketClass recv: %d : %d : %s' (tsk_login.cpp)
 {
 public:
 	GlobalErrorPacketClass(int unknown0c, int error, const char *message);	// 0x864A10 (no message: the error's text, GlobalErrorStrings)	// NAME 3 agree qwen+sonnet

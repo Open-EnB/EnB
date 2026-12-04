@@ -19,7 +19,7 @@
 #include "pk.h"
 
 // opcode 71 (0x0047, CLIENT_SHIP): vtable 0xB0BA18, constructor 0x8A4820, 0x10 bytes
-class ClientShipPacketClass : public UnknownPacketBaseClass
+class ClientShipPacketClass : public VirtualPacketClass
 {
 public:
 	ClientShipPacketClass(int ship_id);	// 0x8A4790

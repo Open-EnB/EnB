@@ -19,7 +19,7 @@
 #include <vector>
 
 // opcode 235 (0x00EB, ?): vtable 0xB0986C, constructor 0x86FD00, 0x20 bytes
-class GMViewMissionLogPacketClass : public UnknownPacketBaseClass  // NAME 2 gen: the client's Print text 'GM View Mission Log'
+class GMViewMissionLogPacketClass : public VirtualPacketClass  // NAME 2 gen: the client's Print text 'GM View Mission Log'
 {
 public:
 	GMViewMissionLogPacketClass(int unknown0c, const std::vector<std::string> &strings);	// 0x86FF40

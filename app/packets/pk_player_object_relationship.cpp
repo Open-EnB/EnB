@@ -271,7 +271,7 @@ AttackerUpdateIteratorClass *PlayerObjectIsAttackingUpdatePacket::Get_Iterator()
 **	* The client's file (its FAIL_IFs on lines 159 and 251 name it), 0x873AE0-0x8754A0 (the object ends
 **	  with the guarded static every <string> includer has, 0xC416FC). Opcode 137 (RELATIONSHIP) written
 **	  by hand (builder P3, 2026-10-26), 5 of 5 exact in appfile.py match: the value constructor calls
-**	  UnknownPacketBaseClass::Unknown_14 in its initialiser list (the own vtable is stored after the call), the raw
+**	  VirtualPacketClass::Unknown_14 in its initialiser list (the own vtable is stored after the call), the raw
 **	  one constructs RelationshipClass out of line (0x848C80) and reads ObjectID through Get(int &).
 **	  Print's conversions are faction_and_reputation.cpp's (0x835890) and strconv_lib.cpp's (0x4A30A0),
 **	  both not rebuilt: stubs/app_stubs.cpp stands in for them and for RelationshipClass's constructor.

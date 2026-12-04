@@ -19,7 +19,7 @@
 #include "..\shared\unknown_login_data.h"
 
 // opcode 111 (0x006F, GLOBAL_TICKET): vtable 0xB09688, constructor 0x867650, 0x58 bytes
-class GlobalTicketPacketClass : public UnknownPacketBaseClass  // NAME 3 agree qwen+sonnet: Net-7's opcode name GLOBAL_TICKET (the Net-7 opcode table), the client's Print text 'Global Ticket'
+class GlobalTicketPacketClass : public VirtualPacketClass  // NAME 3 agree qwen+sonnet: Net-7's opcode name GLOBAL_TICKET (the Net-7 opcode table), the client's Print text 'Global Ticket'
 {
 public:
 	GlobalTicketPacketClass(int status, const TicketClass &ticket);	// 0x867520	// NAME 3 agree qwen+sonnet

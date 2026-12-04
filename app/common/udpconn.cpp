@@ -508,7 +508,7 @@ bool UDPConnectionClass::Send_Message(PacketClass *packet)
 
 
 
-bool UDPConnectionClass::Send_Packet(UnknownPacketBaseClass *source)
+bool UDPConnectionClass::Send_Packet(VirtualPacketClass *source)
 {
 	PacketClass *packet = source->Encode();
 	FAIL_IF(packet->Header.Size > UDP_DATABUFFER_SIZE) {
@@ -524,7 +524,7 @@ bool UDPConnectionClass::Send_Packet(UnknownPacketBaseClass *source)
 }
 
 
-UnknownPacketBaseClass *UDPConnectionClass::Receive()
+VirtualPacketClass *UDPConnectionClass::Receive()
 {
 	if (Con == 0) {
 		return(0);
@@ -553,7 +553,7 @@ UnknownPacketBaseClass *UDPConnectionClass::Receive()
 	if (!got) {
 		return(0);
 	}
-	UnknownPacketBaseClass *packet = Unknown_Create_Packet(Buffer);
+	VirtualPacketClass *packet = Unknown_Create_Packet(Buffer);
 	if (packet == 0) {
 		return(0);
 	}

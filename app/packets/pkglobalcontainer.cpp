@@ -4,7 +4,7 @@
 #include <stdio.h>
 #include <string.h>
 #include "..\shared\auth_product.h"
-GlobalContainerRequestPacketClass::GlobalContainerRequestPacketClass(__int64 unknown18, const char *string, __int64 unknown28, int unknown30, UnknownPacketBaseClass *packet) :
+GlobalContainerRequestPacketClass::GlobalContainerRequestPacketClass(__int64 unknown18, const char *string, __int64 unknown28, int unknown30, VirtualPacketClass *packet) :
 	Data(NULL),
 	DataSize(0),
 	Unknown18(unknown18),
@@ -83,7 +83,7 @@ int GlobalContainerRequestPacketClass::Print(char *buffer, int)
 	return(sprintf(buffer, "%s", "GlobalContainerRequest"));
 }
 
-GlobalContainerResponsePacketClass::GlobalContainerResponsePacketClass(__int64 unknown18, const char *string, __int64 unknown28, int unknown30, UnknownPacketBaseClass *packet) :
+GlobalContainerResponsePacketClass::GlobalContainerResponsePacketClass(__int64 unknown18, const char *string, __int64 unknown28, int unknown30, VirtualPacketClass *packet) :
 	Data(NULL),
 	DataSize(0),
 	Unknown18(unknown18),

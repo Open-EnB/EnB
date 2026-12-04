@@ -19,7 +19,7 @@
 #include <vector>
 
 // opcode 234 (0x00EA, ?): vtable 0xB0983C, constructor 0x86F630, 0x20 bytes
-class GMEditPlayerInventoryPacketClass : public UnknownPacketBaseClass  // NAME 3 agree qwen+sonnet: (2 gen) / the client's Print text 'GM Edit Player Inventory'
+class GMEditPlayerInventoryPacketClass : public VirtualPacketClass  // NAME 3 agree qwen+sonnet: (2 gen) / the client's Print text 'GM Edit Player Inventory'
 {
 public:
 	GMEditPlayerInventoryPacketClass(int unknown0c, const std::vector<std::string> &strings);	// 0x86F870	// NAME 3 agree qwen+sonnet

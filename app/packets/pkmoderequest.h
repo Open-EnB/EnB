@@ -18,7 +18,7 @@
 #include "pk.h"
 
 // opcode 75 (0x004B, ?): vtable 0xB0B314, constructor 0x89CE70, 0x14 bytes
-class ModeRequestPacketClass : public UnknownPacketBaseClass  // NAME 5: thunk order A, binary.md 5.11
+class ModeRequestPacketClass : public VirtualPacketClass  // NAME 5: thunk order A, binary.md 5.11
 {
 public:
 	ModeRequestPacketClass(int unknown0c, int mode);	// 0x89CDB0

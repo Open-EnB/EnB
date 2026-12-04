@@ -19,7 +19,7 @@
 #include "pk.h"
 
 // opcode 31 (0x001F, TRADE): vtable 0xB0C018, constructor 0x8AB370, 0x14 bytes
-class TradePacketClass : public UnknownPacketBaseClass
+class TradePacketClass : public VirtualPacketClass
 {
 public:
 	TradePacketClass(bool type, int partner_id);	// 0x8AB290  // NAME 2: the stores (no caller left)

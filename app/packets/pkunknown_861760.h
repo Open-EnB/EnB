@@ -19,7 +19,7 @@
 #include "matrix3d.h"
 
 // 0x7532 (30002, not in the packet switch: sent only): vtable 0xB09248, constructor 0x861830, 0x40 bytes
-class GameEditorPositionalUpdatePacketClass : public UnknownPacketBaseClass  // NAME 3 agree qwen+sonnet; was Packet_7532Class: neutral (D10): opcode 0x7532 (Print 'GameEditorPositionalUpdate')
+class GameEditorPositionalUpdatePacketClass : public VirtualPacketClass  // NAME 3 agree qwen+sonnet; was Packet_7532Class: neutral (D10): opcode 0x7532 (Print 'GameEditorPositionalUpdate')
 {
 public:
 	GameEditorPositionalUpdatePacketClass(int game_id, const Matrix3D &transform);	// 0x861760

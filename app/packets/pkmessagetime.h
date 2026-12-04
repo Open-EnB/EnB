@@ -19,7 +19,7 @@
 #include <time.h>
 
 // opcode 96 (0x0060, ?): vtable 0xB0B474, constructor 0x89E6A0, 0x14 bytes
-class MessageTimePacketClass : public UnknownPacketBaseClass
+class MessageTimePacketClass : public VirtualPacketClass
 {
 public:
 	MessageTimePacketClass(unsigned char color, time_t time);	// 0x89E5E0

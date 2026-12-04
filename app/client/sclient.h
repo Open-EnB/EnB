@@ -8,7 +8,7 @@
 **	the client's options SpaceClientOptionsClass (soptions.h, vtable 0xB0323C) at +0x1150. The layout is the
 **	constructor's, the destructor's and Init's (docs/kernel-map-step9.md 2.2, D90 9d); the members'
 **	classes are named after the file of their constructor where it is known (D24), declared as far as
-**	sclient.cpp uses them. cpacket.cpp's handlers are the packets' Process_Packet(SpaceClientClass *) (UnknownPacketBaseClass
+**	sclient.cpp uses them. cpacket.cpp's handlers are the packets' Process_Packet(SpaceClientClass *) (VirtualPacketClass
 **	slot +0x08), called by Process_Packets.
 */
 

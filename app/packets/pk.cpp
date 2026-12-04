@@ -10,7 +10,7 @@
 
 
 
-UnknownPacketBaseClass *Unknown_Create_Packet(void *buffer)
+VirtualPacketClass *Unknown_Create_Packet(void *buffer)
 {
 	PacketClass raw(buffer);
 	return(Unknown_869790(&raw));
@@ -18,9 +18,9 @@ UnknownPacketBaseClass *Unknown_Create_Packet(void *buffer)
 
 // BEGIN pkclasses.py (generated: the switch 0x869790; do not edit by hand)
 
-UnknownPacketBaseClass *Unknown_869790(PacketClass *raw)
+VirtualPacketClass *Unknown_869790(PacketClass *raw)
 {
-	UnknownPacketBaseClass *packet;
+	VirtualPacketClass *packet;
 	switch (raw->Header.Opcode) {
 		case 0:
 			packet = new VersionRequestPacketClass(raw);
@@ -1339,7 +1339,7 @@ int PacketClass::Get_Size(const char *str)
 
 
 
-int UnknownPacketBaseClass::Unknown_14(int a, int b)
+int VirtualPacketClass::Unknown_14(int a, int b)
 {
 	G_ASSERT(0);
 	return(0);
@@ -1361,6 +1361,6 @@ int UnknownPacketBaseClass::Unknown_14(int a, int b)
 **	  'PriorityMessage', 'QueueMessage', 'PushMessage'), and the static after 0x86F010.
 */
 
-// The packets' serial numbers (UnknownPacketBaseClass's constructor, inline in every packet's): 0xBF4128,
+// The packets' serial numbers (VirtualPacketClass's constructor, inline in every packet's): 0xBF4128,
 // here after the notes so no assert moves (D25).
-int UnknownPacketBaseClass::Next_Serial;
+int VirtualPacketClass::Next_Serial;
