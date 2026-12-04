@@ -38,10 +38,10 @@ void RenderStateEffectClass::Unknown_18()
 		RenderObjClass *robj = SourceObject->Get_Render_Object();
 		if (robj) {
 			if (robj->Class_ID() == 0x10001) {
-				RsTrackClass *track = (RsTrackClass *)robj;
+				RenderStateTrackerClass *track = (RenderStateTrackerClass *)robj;	// NAME 2 builder
 				switch (ActionType) {
 					case 0:
-						if (track->Unknown_460810(RenderStateID) && Is_Flag_Set(9)) {
+						if (track->Is_Render_State_Activated(RenderStateID) && Is_Flag_Set(9)) {
 							track->Deactivate_Render_State(RenderStateID);
 						}
 						track->Activate_Render_State(RenderStateID);
@@ -53,7 +53,7 @@ void RenderStateEffectClass::Unknown_18()
 						track->Unknown_4605A0(RenderStateID, ActionTime);
 						break;
 					case 3:
-						if (track->Unknown_460810(RenderStateID) && Is_Flag_Set(9)) {
+						if (track->Is_Render_State_Activated(RenderStateID) && Is_Flag_Set(9)) {
 							track->Deactivate_Render_State(RenderStateID);
 						}
 						track->Unknown_4605E0(RenderStateID, ActionTime);

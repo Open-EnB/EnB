@@ -357,7 +357,7 @@ AuxDataClass *ClientObjectClass::Unknown_Create_Aux_Root(int type, int)
 // Each model is a real RenderObjClass (ww3d2's slots; the ones co.cpp and the handlers call log): numbered in
 // the order made, deleted when its last reference goes. Ship models (NAME ship...) have the bones ~FL ~FR ~BL ~BR
 // that 0x6F3810 hangs the six part models on; a NAME rs_... is an rs_track model (Class_ID 0x10001: the render-
-// state handlers call RsTrackClass; the client's rs_track models come from an RSLID section, whose RsTrackClass
+// state handlers call RenderStateTrackerClass; the client's rs_track models come from an RSLID section, whose RenderStateTrackerClass
 // constructor 0x45FFB0 isn't rebuilt).
 #include "assetmgr.h"
 // Stays a stand-in: enbassetmgr.h's class would need its constructor and slots linked (enbassetmgr.obj); the fake derives from this view.

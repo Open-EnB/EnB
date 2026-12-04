@@ -19,7 +19,7 @@ RenderStateLinkClass::~RenderStateLinkClass()
 {
 }
 
-void RenderStateLinkClass::Unknown_08(RsTrackClass *owner, int link_id)
+void RenderStateLinkClass::Unknown_08(RenderStateTrackerClass *owner, int link_id)
 {
 	if (LinkID != link_id) {
 		if (Is_Enabled() && Link != NULL && Link->Is_Enabled()) {
@@ -48,7 +48,7 @@ RenderObjClass *RenderStateLinkClass::Peek_Render_Object() const
 	return(NULL);
 }
 
-void RenderStateLinkClass::Unknown_14(RsTrackClass *owner)
+void RenderStateLinkClass::Unknown_14(RenderStateTrackerClass *owner)
 {
 	Unknown_457E10();
 }

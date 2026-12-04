@@ -4,7 +4,7 @@
 **	Original location: e:\build\beta\G\app\shared\rs_proj_sup.cpp (its assert, line 58); client
 **	0x45D9E0-0x45E0B6 and the inline copies after it. Notes at the end.
 **
-**	The projector support of the render-state tracks (RsTrackClass): a projector caster that casts
+**	The projector support of the render-state tracks (RenderStateTrackerClass): a projector caster that casts
 **	its track's current model as a shadow, and a projector receiver the projectors land on, which
 **	pushes their material passes around the track's render. Both are declared in rs_proj_sup.h
 **	(PROVISIONAL name, D137); their bases are proj_man.h's ProjectionSourceClass / ProjectionTargetClass.
@@ -15,7 +15,7 @@
 #include "..\shared\g_assert.h"
 
 // @0x45D9E0
-ProjectionCasterClass::ProjectionCasterClass(RsTrackClass *owner, ProjectionDefClass *def, ProjectionManagerClass *manager) :
+ProjectionCasterClass::ProjectionCasterClass(RenderStateTrackerClass *owner, ProjectionDefClass *def, ProjectionManagerClass *manager) :
 	ProjectionSourceClass((owner->Flags & 0x80) != 0, def, manager),
 	Owner(owner)
 {
@@ -41,7 +41,7 @@ uint32 ProjectionCasterClass::Get_Type_ID(void)
 }
 
 // @0x45DC80
-Unknown45DC80Class::Unknown45DC80Class(RsTrackClass *owner, CullableClass *cull, int a) :
+Unknown45DC80Class::Unknown45DC80Class(RenderStateTrackerClass *owner, CullableClass *cull, int a) :
 	ProjectionTargetClass(cull, a),
 	Owner(owner)
 {
@@ -102,5 +102,5 @@ void *Unknown45DC80Class::Get_Projection_Object_ID(void)
 **	push 0xCF). The caster's base constructor releases ProjectionDef before taking def: the client's
 **	optimizer drops that release (the member is NULL) but keeps the unwind states it adds (state 2 before
 **	Create_Projection). The receiver's destructor is declared (the client stores its vtables first).
-**	UseBlob is bit 7 of RsTrackClass::Flags ((x & 0x80) != 0 gives the client's shr al, 7).
+**	UseBlob is bit 7 of RenderStateTrackerClass::Flags ((x & 0x80) != 0 gives the client's shr al, 7).
 */

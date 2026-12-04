@@ -16,7 +16,7 @@
 #include "..\..\wwlib\nstrdup.h"
 #include "..\shared\g_assert.h"
 
-#define RSTRACK_CLASSID	0x10001	// NAME 2: RsTrackClass::Class_ID
+#define RSTRACK_CLASSID	0x10001	// NAME 2: RenderStateTrackerClass::Class_ID
 
 // E&B's asset manager (WW3DAssetManager::Get_Instance()): its first own slot makes a model at a scale and HSV shift
 #include "enbassetmgr.h"
@@ -92,7 +92,7 @@ RenderStateRenderObjClass::RenderStateRenderObjClass(const RenderStateListClass 
 				G_ASSERT(0);
 			} else {
 				if (RenderObj->Class_ID() == RSTRACK_CLASSID) {
-					((RsTrackClass *)RenderObj)->Unknown_1C4((int)UserData);
+					((RenderStateTrackerClass *)RenderObj)->Unknown_1C4((int)UserData);
 				}
 				if (Test_Flag(11)) {
 					WW3DAssetManager::Get_Instance()->Remove_Prototype(RenderObjName);
@@ -148,7 +148,7 @@ RenderStateRenderObjClass::RenderStateRenderObjClass(const RenderStateListClass 
 	if (Test_Flag(8) && !Test_Flag(10)) {
 		RenderObj = robj->Clone();
 		if (RenderObj->Class_ID() == RSTRACK_CLASSID) {
-			((RsTrackClass *)RenderObj)->Unknown_1C4((int)UserData);
+			((RenderStateTrackerClass *)RenderObj)->Unknown_1C4((int)UserData);
 		}
 
 
@@ -192,7 +192,7 @@ RenderStateRenderObjClass::RenderStateRenderObjClass(const RenderStateListClass 
 		if (robj != NULL) {
 			RenderObj = robj->Clone();
 			if (RenderObj->Class_ID() == RSTRACK_CLASSID) {
-				((RsTrackClass *)RenderObj)->Unknown_1C4((int)UserData);
+				((RenderStateTrackerClass *)RenderObj)->Unknown_1C4((int)UserData);
 			}
 			Flags |= (1 << RS_DATA_PRESENT);
 		} else {
@@ -244,7 +244,7 @@ void RenderStateRenderObjClass::Set_User_Data(void *value, bool recursive)
 }
 
 // 0x45ECD0: the time, and on to the next state when it is up
-void RenderStateRenderObjClass::Unknown_30(RsTrackClass *owner, float seconds)
+void RenderStateRenderObjClass::Unknown_30(RenderStateTrackerClass *owner, float seconds)
 {
 	seconds += ActiveTime;
 	ActiveTime = seconds;
@@ -291,7 +291,7 @@ RenderObjClass *RenderStateRenderObjClass::Peek_Render_Object() const
 }
 
 // 0x45EE50: activation: the model shown, its animation reset, the owner switched to it
-void RenderStateRenderObjClass::Unknown_14(RsTrackClass *owner)
+void RenderStateRenderObjClass::Unknown_14(RenderStateTrackerClass *owner)
 {
 	Unknown_457E10();
 	RenderObjClass *robj = Peek_Render_Object();
@@ -305,7 +305,7 @@ void RenderStateRenderObjClass::Unknown_14(RsTrackClass *owner)
 }
 
 // 0x45EED0: deactivation: the model hidden
-void RenderStateRenderObjClass::Unknown_18(RsTrackClass *owner)
+void RenderStateRenderObjClass::Unknown_18(RenderStateTrackerClass *owner)
 {
 	Unknown_457E90();
 	RenderObjClass *robj = Peek_Render_Object();
@@ -390,7 +390,7 @@ bool RenderStateRenderObjClass::Unknown_10()
 		}
 	}
 	if (RenderObj->Class_ID() == RSTRACK_CLASSID) {
-		((RsTrackClass *)RenderObj)->Unknown_1C4((int)UserData);
+		((RenderStateTrackerClass *)RenderObj)->Unknown_1C4((int)UserData);
 	}
 	if (Test_Flag(11)) {
 		WW3DAssetManager::Get_Instance()->Remove_Prototype(RenderObjName);

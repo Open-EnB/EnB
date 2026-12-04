@@ -1285,7 +1285,7 @@ bool InitRenderStatePacketClass::Process_Packet(void *instance)
 	SpaceClientClass *sclient = (SpaceClientClass *)instance;
 	ClientObjectClass *object = sclient->Find_Object(GameID);
 	if (object && object->RenderObject->Class_ID() == RSTRACK_CLASSID) {
-		RsTrackClass *track = (RsTrackClass *)object->RenderObject;
+		RenderStateTrackerClass *track = (RenderStateTrackerClass *)object->RenderObject;	// NAME 2 builder
 		track->Unknown_460880(RenderStateID, LinkID);
 	}
 	return(true);
@@ -1298,7 +1298,7 @@ bool ActivateRenderStatePacketClass::Process_Packet(void *instance)
 	SpaceClientClass *sclient = (SpaceClientClass *)instance;
 	ClientObjectClass *object = sclient->Find_Object(GameID);
 	if (object && object->RenderObject->Class_ID() == RSTRACK_CLASSID) {
-		((RsTrackClass *)object->RenderObject)->Activate_Render_State(RenderStateID);
+		((RenderStateTrackerClass *)object->RenderObject)->Activate_Render_State(RenderStateID);
 	}
 	return(true);
 }
@@ -1310,7 +1310,7 @@ bool ActivateNextRenderStateOncePacketClass::Process_Packet(void *instance)
 	SpaceClientClass *sclient = (SpaceClientClass *)instance;
 	ClientObjectClass *object = sclient->Find_Object(GameID);
 	if (object && object->RenderObject->Class_ID() == RSTRACK_CLASSID) {
-		((RsTrackClass *)object->RenderObject)->Activate_Next_Render_State(RenderStateID);
+		((RenderStateTrackerClass *)object->RenderObject)->Activate_Next_Render_State(RenderStateID);
 	}
 	return(true);
 }
@@ -1322,7 +1322,7 @@ bool DeactivateRenderStatePacketClass::Process_Packet(void *instance)
 	SpaceClientClass *sclient = (SpaceClientClass *)instance;
 	ClientObjectClass *object = sclient->Find_Object(GameID);
 	if (object && object->RenderObject->Class_ID() == RSTRACK_CLASSID) {
-		((RsTrackClass *)object->RenderObject)->Deactivate_Render_State(RenderStateID);
+		((RenderStateTrackerClass *)object->RenderObject)->Deactivate_Render_State(RenderStateID);
 	}
 	return(true);
 }

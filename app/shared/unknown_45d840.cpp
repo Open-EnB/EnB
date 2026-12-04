@@ -28,7 +28,7 @@ RenderStateMessageClass::~RenderStateMessageClass()
 }
 
 // 0x45D9B0: activated, the state hands itself and its message to the owner
-void RenderStateMessageClass::Unknown_14(RsTrackClass *owner)
+void RenderStateMessageClass::Unknown_14(RenderStateTrackerClass *owner)
 {
 	owner->Unknown_1D8(this, Message);
 }
@@ -39,5 +39,5 @@ void RenderStateMessageClass::Unknown_14(RsTrackClass *owner)
 ** rs.ini's TYPE 'message' (rs_list.cpp's 0x45B1E0 / 0x45B280). A file of its own: rs_list.cpp's maker 0x45B1E0
 ** calls the constructor through its incremental-link thunk instead of inlining it, the code sits after rs_list.cpp's
 ** template copies (0x45CA00-0x45D820), and its vtable 0xAE8050 after rs_list.cpp's last one (0xAE8034).
-** RsTrackClass::Unknown_1D8 takes the state as an int (rs_track.h's declaration).
+** RenderStateTrackerClass::Unknown_1D8 takes the state as an int (rs_track.h's declaration).
 */

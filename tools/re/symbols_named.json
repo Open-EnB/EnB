@@ -877,7 +877,7 @@
  },
  {
   "address": "0x458670",
-  "symbol": "?Unknown_38@RenderStateClass@@UAEXPAVRsTrackClass@@@Z",
+  "symbol": "?Unknown_38@RenderStateClass@@UAEXPAVRenderStateTrackerClass@@@Z",
   "evidence": "RenderStateClass's slot +0x38 (empty, ret 4): rs_hanim.cpp's override 0x459FE0 takes an RsTrackClass * (it calls RsTrackClass::Unknown_462180 on it) and rs_list.cpp's 0x45A9F0 passes the owner; retyped from int (RH1, 2026-11-08)",
   "replaces": "?Unknown_38@RenderStateClass@@UAEXH@Z"
  },
@@ -895,15 +895,15 @@
  },
  {
   "address": "0x4605A0",
-  "symbol": "?Unknown_4605A0@RsTrackClass@@QAEXHM@Z",
+  "symbol": "?Unknown_4605A0@RenderStateTrackerClass@@QAEXHM@Z",
   "evidence": "RsTrackClass::Unknown_4605A0 passes its second argument on to the state's float slot +0x44 unconverted; retyped from int (RH1, 2026-11-08)",
-  "replaces": "?Unknown_4605A0@RsTrackClass@@QAEXHH@Z"
+  "replaces": "?Unknown_4605A0@RenderStateTrackerClass@@QAEXHH@Z"
  },
  {
   "address": "0x4605E0",
-  "symbol": "?Unknown_4605E0@RsTrackClass@@QAEXHM@Z",
+  "symbol": "?Unknown_4605E0@RenderStateTrackerClass@@QAEXHM@Z",
   "evidence": "RsTrackClass::Unknown_4605E0 passes its second argument on to the state's float slot +0x48 unconverted; retyped from int (RH1, 2026-11-08)",
-  "replaces": "?Unknown_4605E0@RsTrackClass@@QAEXHH@Z"
+  "replaces": "?Unknown_4605E0@RenderStateTrackerClass@@QAEXHH@Z"
  },
  {
   "address": "0x4A4E10",
@@ -3595,15 +3595,15 @@
  },
  {
   "address": "0x45D9E0",
-  "symbol": "??0Unknown45D9E0Class@@QAE@PAVRsTrackClass@@PAVProjectionDefClass@@PAVProjectionManagerClass@@@Z",
+  "symbol": "??0Unknown45D9E0Class@@QAE@PAVRenderStateTrackerClass@@PAVProjectionDefClass@@PAVProjectionManagerClass@@@Z",
   "evidence": "byte-exact here in the tree's objects (verify 2026-11-17); the exact name it replaces matches no object since the source's retype (stale-name scan .work/sn/stale_scan.py, SN, 2026-11-17)",
-  "replaces": "??0Unknown45D9E0Class@@QAE@PAVRsTrackClass@@HH@Z"
+  "replaces": "??0Unknown45D9E0Class@@QAE@PAVRenderStateTrackerClass@@HH@Z"
  },
  {
   "address": "0x462470",
-  "symbol": "?Unknown_462470@RsTrackClass@@QAEXPAVProjectionDefClass@@PAVProjectionManagerClass@@@Z",
+  "symbol": "?Unknown_462470@RenderStateTrackerClass@@QAEXPAVProjectionDefClass@@PAVProjectionManagerClass@@@Z",
   "evidence": "byte-exact here in the tree's objects (verify 2026-11-17); the exact name it replaces matches no object since the source's retype (stale-name scan .work/sn/stale_scan.py, SN, 2026-11-17)",
-  "replaces": "?Unknown_462470@RsTrackClass@@QAEXHH@Z"
+  "replaces": "?Unknown_462470@RenderStateTrackerClass@@QAEXHH@Z"
  },
  {
   "address": "0x532BA0",
@@ -14201,21 +14201,21 @@
  },
  {
   "address": "0x4604D0",
-  "symbol": "?Activate_Render_State@RsTrackClass@@QAEXH@Z",
+  "symbol": "?Activate_Render_State@RenderStateTrackerClass@@QAEXH@Z",
   "evidence": "agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was RsTrackClass::Unknown_4604D0",
-  "replaces": "?Unknown_4604D0@RsTrackClass@@QAEXH@Z"
+  "replaces": "?Unknown_4604D0@RenderStateTrackerClass@@QAEXH@Z"
  },
  {
   "address": "0x460780",
-  "symbol": "?Deactivate_Render_State@RsTrackClass@@QAEXH@Z",
+  "symbol": "?Deactivate_Render_State@RenderStateTrackerClass@@QAEXH@Z",
   "evidence": "agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was RsTrackClass::Unknown_460780",
-  "replaces": "?Unknown_460780@RsTrackClass@@QAEXH@Z"
+  "replaces": "?Unknown_460780@RenderStateTrackerClass@@QAEXH@Z"
  },
  {
   "address": "0x460850",
-  "symbol": "?Activate_Next_Render_State@RsTrackClass@@QAEXH@Z",
+  "symbol": "?Activate_Next_Render_State@RenderStateTrackerClass@@QAEXH@Z",
   "evidence": "agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was RsTrackClass::Unknown_460850",
-  "replaces": "?Unknown_460850@RsTrackClass@@QAEXH@Z"
+  "replaces": "?Unknown_460850@RenderStateTrackerClass@@QAEXH@Z"
  },
  {
   "address": "0x58AA40",
@@ -19679,15 +19679,15 @@
  },
  {
   "address": "0x459030",
-  "symbol": "?Unknown_14@RenderStateEffectPassClass@@UAEXPAVRsTrackClass@@@Z",
+  "symbol": "?Unknown_14@RenderStateEffectPassClass@@UAEXPAVRenderStateTrackerClass@@@Z",
   "evidence": "agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was Unknown458C10Class::Unknown_14",
-  "replaces": "?Unknown_14@Unknown458C10Class@@UAEXPAVRsTrackClass@@@Z"
+  "replaces": "?Unknown_14@Unknown458C10Class@@UAEXPAVRenderStateTrackerClass@@@Z"
  },
  {
   "address": "0x459060",
-  "symbol": "?Unknown_18@RenderStateEffectPassClass@@UAEXPAVRsTrackClass@@@Z",
+  "symbol": "?Unknown_18@RenderStateEffectPassClass@@UAEXPAVRenderStateTrackerClass@@@Z",
   "evidence": "agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was Unknown458C10Class::Unknown_18",
-  "replaces": "?Unknown_18@Unknown458C10Class@@UAEXPAVRsTrackClass@@@Z"
+  "replaces": "?Unknown_18@Unknown458C10Class@@UAEXPAVRenderStateTrackerClass@@@Z"
  },
  {
   "address": "0x459080",
@@ -19739,15 +19739,15 @@
  },
  {
   "address": "0x459440",
-  "symbol": "?Unknown_18@RenderStateScrollingEffectPassClass@@UAEXPAVRsTrackClass@@@Z",
+  "symbol": "?Unknown_18@RenderStateScrollingEffectPassClass@@UAEXPAVRenderStateTrackerClass@@@Z",
   "evidence": "agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was Unknown4591A0Class::Unknown_18",
-  "replaces": "?Unknown_18@Unknown4591A0Class@@UAEXPAVRsTrackClass@@@Z"
+  "replaces": "?Unknown_18@Unknown4591A0Class@@UAEXPAVRenderStateTrackerClass@@@Z"
  },
  {
   "address": "0x459470",
-  "symbol": "?Unknown_30@RenderStateScrollingEffectPassClass@@UAEXPAVRsTrackClass@@M@Z",
+  "symbol": "?Unknown_30@RenderStateScrollingEffectPassClass@@UAEXPAVRenderStateTrackerClass@@M@Z",
   "evidence": "agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was Unknown4591A0Class::Unknown_30",
-  "replaces": "?Unknown_30@Unknown4591A0Class@@UAEXPAVRsTrackClass@@M@Z"
+  "replaces": "?Unknown_30@Unknown4591A0Class@@UAEXPAVRenderStateTrackerClass@@M@Z"
  },
  {
   "address": "0x459590",
@@ -19799,9 +19799,9 @@
  },
  {
   "address": "0x45A1D0",
-  "symbol": "?Unknown_08@RenderStateLinkClass@@UAEXPAVRsTrackClass@@H@Z",
+  "symbol": "?Unknown_08@RenderStateLinkClass@@UAEXPAVRenderStateTrackerClass@@H@Z",
   "evidence": "agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was Unknown45A090Class::Unknown_08",
-  "replaces": "?Unknown_08@Unknown45A090Class@@UAEXPAVRsTrackClass@@H@Z"
+  "replaces": "?Unknown_08@Unknown45A090Class@@UAEXPAVRenderStateTrackerClass@@H@Z"
  },
  {
   "address": "0x45A270",
@@ -19811,9 +19811,9 @@
  },
  {
   "address": "0x45A290",
-  "symbol": "?Unknown_14@RenderStateLinkClass@@UAEXPAVRsTrackClass@@@Z",
+  "symbol": "?Unknown_14@RenderStateLinkClass@@UAEXPAVRenderStateTrackerClass@@@Z",
   "evidence": "agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was Unknown45A090Class::Unknown_14",
-  "replaces": "?Unknown_14@Unknown45A090Class@@UAEXPAVRsTrackClass@@@Z"
+  "replaces": "?Unknown_14@Unknown45A090Class@@UAEXPAVRenderStateTrackerClass@@@Z"
  },
  {
   "address": "0x45A6F0",
@@ -19853,15 +19853,15 @@
  },
  {
   "address": "0x45D9B0",
-  "symbol": "?Unknown_14@RenderStateMessageClass@@UAEXPAVRsTrackClass@@@Z",
+  "symbol": "?Unknown_14@RenderStateMessageClass@@UAEXPAVRenderStateTrackerClass@@@Z",
   "evidence": "agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was Unknown45D840Class::Unknown_14",
-  "replaces": "?Unknown_14@Unknown45D840Class@@UAEXPAVRsTrackClass@@@Z"
+  "replaces": "?Unknown_14@Unknown45D840Class@@UAEXPAVRenderStateTrackerClass@@@Z"
  },
  {
   "address": "0x45D9E0",
-  "symbol": "??0ProjectionCasterClass@@QAE@PAVRsTrackClass@@PAVProjectionDefClass@@PAVProjectionManagerClass@@@Z",
+  "symbol": "??0ProjectionCasterClass@@QAE@PAVRenderStateTrackerClass@@PAVProjectionDefClass@@PAVProjectionManagerClass@@@Z",
   "evidence": "agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was Unknown45D9E0Class::Unknown45D9E0Class",
-  "replaces": "??0Unknown45D9E0Class@@QAE@PAVRsTrackClass@@PAVProjectionDefClass@@PAVProjectionManagerClass@@@Z"
+  "replaces": "??0Unknown45D9E0Class@@QAE@PAVRenderStateTrackerClass@@PAVProjectionDefClass@@PAVProjectionManagerClass@@@Z"
  },
  {
   "address": "0x45DAB0",
@@ -19907,63 +19907,63 @@
  },
  {
   "address": "0x460260",
-  "symbol": "?Set_Render_Object@RsTrackClass@@QAEXPAVRenderObjClass@@@Z",
+  "symbol": "?Set_Render_Object@RenderStateTrackerClass@@QAEXPAVRenderObjClass@@@Z",
   "evidence": "agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was RsTrackClass::Unknown_460260",
-  "replaces": "?Unknown_460260@RsTrackClass@@QAEXPAVRenderObjClass@@@Z"
+  "replaces": "?Unknown_460260@RenderStateTrackerClass@@QAEXPAVRenderObjClass@@@Z"
  },
  {
   "address": "0x460410",
-  "symbol": "?Clone_Render_Object@RsTrackClass@@QAEPAVRenderObjClass@@XZ",
+  "symbol": "?Clone_Render_Object@RenderStateTrackerClass@@QAEPAVRenderObjClass@@XZ",
   "evidence": "agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was RsTrackClass::Unknown_460410",
-  "replaces": "?Unknown_460410@RsTrackClass@@QAEPAVRenderObjClass@@XZ"
+  "replaces": "?Unknown_460410@RenderStateTrackerClass@@QAEPAVRenderObjClass@@XZ"
  },
  {
   "address": "0x460440",
-  "symbol": "?Activate_State_Chain@RsTrackClass@@QAEXPAVRenderStateClass@@H@Z",
+  "symbol": "?Activate_Render_State@RenderStateTrackerClass@@QAEXPAVRenderStateClass@@H@Z",
   "evidence": "agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was RsTrackClass::Unknown_460440",
-  "replaces": "?Unknown_460440@RsTrackClass@@QAEXPAVRenderStateClass@@H@Z"
+  "replaces": "?Unknown_460440@RenderStateTrackerClass@@QAEXPAVRenderStateClass@@H@Z"
  },
  {
   "address": "0x460940",
-  "symbol": "?Set_Current_State@RsTrackClass@@UAEXPAVRenderStateClass@@PAVRenderObjClass@@@Z",
+  "symbol": "?Set_Current_State@RenderStateTrackerClass@@UAEXPAVRenderStateClass@@PAVRenderObjClass@@@Z",
   "evidence": "agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was RsTrackClass::Unknown_1CC",
-  "replaces": "?Unknown_1CC@RsTrackClass@@UAEXPAVRenderStateClass@@PAVRenderObjClass@@@Z"
+  "replaces": "?Unknown_1CC@RenderStateTrackerClass@@UAEXPAVRenderStateClass@@PAVRenderObjClass@@@Z"
  },
  {
   "address": "0x460E80",
-  "symbol": "?Update_Animation@RsTrackClass@@UAE_NXZ",
+  "symbol": "?Update_Animation@RenderStateTrackerClass@@UAE_NXZ",
   "evidence": "agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was RsTrackClass::Unknown_1C8",
-  "replaces": "?Unknown_1C8@RsTrackClass@@UAE_NXZ"
+  "replaces": "?Unknown_1C8@RenderStateTrackerClass@@UAE_NXZ"
  },
  {
   "address": "0x462180",
-  "symbol": "?Add_Anim_Combo_Data@RsTrackClass@@QAEXPAVHAnimComboDataClass@@@Z",
+  "symbol": "?Add_Anim_Combo_Data@RenderStateTrackerClass@@QAEXPAVHAnimComboDataClass@@@Z",
   "evidence": "agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was RsTrackClass::Unknown_462180",
-  "replaces": "?Unknown_462180@RsTrackClass@@QAEXPAVHAnimComboDataClass@@@Z"
+  "replaces": "?Unknown_462180@RenderStateTrackerClass@@QAEXPAVHAnimComboDataClass@@@Z"
  },
  {
   "address": "0x462470",
-  "symbol": "?Create_Projection_Source@RsTrackClass@@QAEXPAVProjectionDefClass@@PAVProjectionManagerClass@@@Z",
+  "symbol": "?Create_Projection_Source@RenderStateTrackerClass@@QAEXPAVProjectionDefClass@@PAVProjectionManagerClass@@@Z",
   "evidence": "agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was RsTrackClass::Unknown_462470",
-  "replaces": "?Unknown_462470@RsTrackClass@@QAEXPAVProjectionDefClass@@PAVProjectionManagerClass@@@Z"
+  "replaces": "?Unknown_462470@RenderStateTrackerClass@@QAEXPAVProjectionDefClass@@PAVProjectionManagerClass@@@Z"
  },
  {
   "address": "0x462610",
-  "symbol": "?Remove_Projection_Source@RsTrackClass@@QAEXXZ",
+  "symbol": "?Remove_Projection_Source@RenderStateTrackerClass@@QAEXXZ",
   "evidence": "agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was RsTrackClass::Unknown_462610",
-  "replaces": "?Unknown_462610@RsTrackClass@@QAEXXZ"
+  "replaces": "?Unknown_462610@RenderStateTrackerClass@@QAEXXZ"
  },
  {
   "address": "0x462650",
-  "symbol": "?Remove_Projection_Target@RsTrackClass@@QAEXXZ",
+  "symbol": "?Remove_Projection_Target@RenderStateTrackerClass@@QAEXXZ",
   "evidence": "agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was RsTrackClass::Unknown_462650",
-  "replaces": "?Unknown_462650@RsTrackClass@@QAEXXZ"
+  "replaces": "?Unknown_462650@RenderStateTrackerClass@@QAEXXZ"
  },
  {
   "address": "0x462690",
-  "symbol": "?Create_Culling_Object@RsTrackClass@@QAEXXZ",
+  "symbol": "?Create_Culling_Object@RenderStateTrackerClass@@QAEXXZ",
   "evidence": "agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was RsTrackClass::Unknown_462690",
-  "replaces": "?Unknown_462690@RsTrackClass@@QAEXXZ"
+  "replaces": "?Unknown_462690@RenderStateTrackerClass@@QAEXXZ"
  },
  {
   "address": "0x47DE10",
@@ -20711,45 +20711,45 @@
  },
  {
   "address": "0x458610",
-  "symbol": "?Unknown_28@RenderStateClass@@UAEXPAVRsTrackClass@@AAVRenderInfoClass@@@Z",
+  "symbol": "?Unknown_28@RenderStateClass@@UAEXPAVRenderStateTrackerClass@@AAVRenderInfoClass@@@Z",
   "evidence": "--apply",
   "replaces": "?Unknown_28@RenderStateClass@@UAEXHH@Z"
  },
  {
   "address": "0x458630",
-  "symbol": "?Unknown_2C@RenderStateClass@@UAEXPAVRsTrackClass@@AAVRenderInfoClass@@@Z",
+  "symbol": "?Unknown_2C@RenderStateClass@@UAEXPAVRenderStateTrackerClass@@AAVRenderInfoClass@@@Z",
   "evidence": "--apply",
   "replaces": "?Unknown_2C@RenderStateClass@@UAEXHH@Z"
  },
  {
   "address": "0x459080",
-  "symbol": "?Unknown_28@RenderStateEffectPassClass@@UAEXPAVRsTrackClass@@AAVRenderInfoClass@@@Z",
+  "symbol": "?Unknown_28@RenderStateEffectPassClass@@UAEXPAVRenderStateTrackerClass@@AAVRenderInfoClass@@@Z",
   "evidence": "--apply",
   "replaces": "?Unknown_28@RenderStateEffectPassClass@@UAEXHH@Z"
  },
  {
   "address": "0x4590F0",
-  "symbol": "?Unknown_2C@RenderStateEffectPassClass@@UAEXPAVRsTrackClass@@AAVRenderInfoClass@@@Z",
+  "symbol": "?Unknown_2C@RenderStateEffectPassClass@@UAEXPAVRenderStateTrackerClass@@AAVRenderInfoClass@@@Z",
   "evidence": "--apply",
   "replaces": "?Unknown_2C@RenderStateEffectPassClass@@UAEXHH@Z"
  },
  {
   "address": "0x4609C0",
-  "symbol": "?Unknown_1D0@RsTrackClass@@UAE_NPAVRenderStateClass@@PBDPAVRenderObjClass@@H@Z",
+  "symbol": "?Unknown_1D0@RenderStateTrackerClass@@UAE_NPAVRenderStateClass@@PBDPAVRenderObjClass@@H@Z",
   "evidence": "--apply",
-  "replaces": "?Unknown_1D0@RsTrackClass@@UAE_NHPBDPAVRenderObjClass@@H@Z"
+  "replaces": "?Unknown_1D0@RenderStateTrackerClass@@UAE_NHPBDPAVRenderObjClass@@H@Z"
  },
  {
   "address": "0x460BA0",
-  "symbol": "?Unknown_1D8@RsTrackClass@@UAEXPAVRenderStateClass@@H@Z",
+  "symbol": "?Unknown_1D8@RenderStateTrackerClass@@UAEXPAVRenderStateClass@@H@Z",
   "evidence": "--apply",
-  "replaces": "?Unknown_1D8@RsTrackClass@@UAEXHH@Z"
+  "replaces": "?Unknown_1D8@RenderStateTrackerClass@@UAEXHH@Z"
  },
  {
   "address": "0x462070",
-  "symbol": "?Unknown_1D4@RsTrackClass@@UAEXPAVRenderStateClass@@HPAVSound3DClass@@@Z",
+  "symbol": "?Unknown_1D4@RenderStateTrackerClass@@UAEXPAVRenderStateClass@@HPAVSound3DClass@@@Z",
   "evidence": "--apply",
-  "replaces": "?Unknown_1D4@RsTrackClass@@UAEXHHH@Z"
+  "replaces": "?Unknown_1D4@RenderStateTrackerClass@@UAEXHHH@Z"
  },
  {
   "address": "0x515640",
@@ -21119,9 +21119,9 @@
  },
  {
   "address": "0x45FFB0",
-  "symbol": "??0RsTrackClass@@QAE@PAVRenderStateListClass@@MABVVector3@@@Z",
+  "symbol": "??0RenderStateTrackerClass@@QAE@ABVRenderStateListClass@@MABVVector3@@@Z",
   "evidence": "retyped with the HSV chain (F5 run 2026-12-03, C39: the shift is a const Vector3 & from 0x6F5140 down to the asset manager's thunk-proven members); same address (not on the thunk order in either form)",
-  "replaces": "??0RsTrackClass@@QAE@PAVRenderStateListClass@@MPAM@Z"
+  "replaces": "??0RenderStateTrackerClass@@QAE@PAVRenderStateListClass@@MPAM@Z"
  },
  {
   "address": "0x82F000",
@@ -22456,5 +22456,41 @@
   "symbol": "?Clone@RenderStateSoundClass@@UBEPAVRenderStateClass@@PBVRenderStateListClass@@@Z",
   "evidence": "the thunk order (binary.md 5.11): RenderState*::Clone(const RenderStateListClass *) const hashes into the near part of 6 of the 7 overrides' slots, chance 3.3e-19 (run 2026-12-04, SL families.md / AP1)",
   "replaces": "?Unknown_04@RenderStateSoundClass@@UAEPAVRenderStateClass@@PAVRenderStateListClass@@@Z"
+ },
+ {
+  "address": "0x45FDA0",
+  "symbol": "??0RenderStateTrackerClass@@QAE@ABVRenderStateListClass@@@Z",
+  "evidence": "the thunk order (binary.md 5.11): this decorated name hashes into its slot's near part, the old one does not (run 2026-12-04, AP1 trk.py: 6 hits among 20 slots' small candidate lists, 0.12 expected by chance)",
+  "replaces": "??0RenderStateTrackerClass@@QAE@PAVRenderStateListClass@@@Z"
+ },
+ {
+  "address": "0x460710",
+  "symbol": "?Deactivate_Render_State@RenderStateTrackerClass@@QAEXPAVRenderStateClass@@H@Z",
+  "evidence": "the thunk order (binary.md 5.11): this decorated name hashes into its slot's near part, the old one does not (run 2026-12-04, AP1 trk.py: 6 hits among 20 slots' small candidate lists, 0.12 expected by chance)",
+  "replaces": "?Unknown_460710@RenderStateTrackerClass@@QAEXPAVRenderStateClass@@H@Z"
+ },
+ {
+  "address": "0x460810",
+  "symbol": "?Is_Render_State_Activated@RenderStateTrackerClass@@QAE_NH@Z",
+  "evidence": "the thunk order (binary.md 5.11): this decorated name hashes into its slot's near part, the old one does not (run 2026-12-04, AP1 trk.py: 6 hits among 20 slots' small candidate lists, 0.12 expected by chance)",
+  "replaces": "?Unknown_460810@RenderStateTrackerClass@@QAE_NH@Z"
+ },
+ {
+  "address": "0x461910",
+  "symbol": "?Update_Cached_Bounding_Volumes@RenderStateTrackerClass@@MBEXXZ",
+  "evidence": "the thunk order (binary.md 5.11): this decorated name hashes into its slot's near part, the old one does not (run 2026-12-04, AP1 trk.py: 6 hits among 20 slots' small candidate lists, 0.12 expected by chance)",
+  "replaces": "?Update_Cached_Bounding_Volumes@RenderStateTrackerClass@@UBEXXZ"
+ },
+ {
+  "address": "0x461A90",
+  "symbol": "?Update_Sub_Object_Transforms@RenderStateTrackerClass@@MAEXXZ",
+  "evidence": "the thunk order (binary.md 5.11): this decorated name hashes into its slot's near part, the old one does not (run 2026-12-04, AP1 trk.py: 6 hits among 20 slots' small candidate lists, 0.12 expected by chance)",
+  "replaces": "?Update_Sub_Object_Transforms@RenderStateTrackerClass@@UAEXXZ"
+ },
+ {
+  "address": "0x461D60",
+  "symbol": "?Remove_Sub_Object@RenderStateTrackerClass@@QAEHPAVRenderObjClass@@PBD@Z",
+  "evidence": "the thunk order (binary.md 5.11): this decorated name hashes into its slot's near part, the old one does not (run 2026-12-04, AP1 trk.py: 6 hits among 20 slots' small candidate lists, 0.12 expected by chance)",
+  "replaces": "?Unknown_461D60@RenderStateTrackerClass@@QAEHPAVRenderObjClass@@PBD@Z"
  }
 ]

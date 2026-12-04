@@ -62,20 +62,20 @@ RenderStateClass *RenderStateEffectPassClass::Clone(const RenderStateListClass *
 }
 
 // @0x459030
-void RenderStateEffectPassClass::Unknown_14(RsTrackClass *owner)
+void RenderStateEffectPassClass::Unknown_14(RenderStateTrackerClass *owner)
 {
 	Unknown_457E10();
 	Flags &= ~0x80;
 }
 
 // @0x459060
-void RenderStateEffectPassClass::Unknown_18(RsTrackClass *owner)
+void RenderStateEffectPassClass::Unknown_18(RenderStateTrackerClass *owner)
 {
 	Unknown_457E90();
 }
 
 // @0x459080
-void RenderStateEffectPassClass::Unknown_28(RsTrackClass *owner, RenderInfoClass &rinfo)	// NAME 1 neutral [owner 2, rinfo 2]: the header's
+void RenderStateEffectPassClass::Unknown_28(RenderStateTrackerClass *owner, RenderInfoClass &rinfo)	// NAME 1 neutral [owner 2, rinfo 2]: the header's
 {
 
 	rinfo.Push_Material_Pass(MaterialPass);
@@ -85,7 +85,7 @@ void RenderStateEffectPassClass::Unknown_28(RsTrackClass *owner, RenderInfoClass
 }
 
 // @0x4590F0
-void RenderStateEffectPassClass::Unknown_2C(RsTrackClass *owner, RenderInfoClass &rinfo)	// NAME 1 neutral [owner 2, rinfo 2]: the header's
+void RenderStateEffectPassClass::Unknown_2C(RenderStateTrackerClass *owner, RenderInfoClass &rinfo)	// NAME 1 neutral [owner 2, rinfo 2]: the header's
 {
 
 	rinfo.Pop_Override_Flags();
@@ -145,7 +145,7 @@ RenderStateScrollingEffectPassClass::RenderStateScrollingEffectPassClass(RenderS
 }
 
 // @0x459440
-void RenderStateScrollingEffectPassClass::Unknown_18(RsTrackClass *owner)
+void RenderStateScrollingEffectPassClass::Unknown_18(RenderStateTrackerClass *owner)
 {
 	Unknown_457E90();
 	CurrentTime = 0.0f;
@@ -256,7 +256,7 @@ RenderStateClass *RenderStateScrollingEffectPassClass::Get_Next_Render_State()
 }
 
 // @0x459470
-void RenderStateScrollingEffectPassClass::Unknown_30(RsTrackClass *owner, float seconds)
+void RenderStateScrollingEffectPassClass::Unknown_30(RenderStateTrackerClass *owner, float seconds)
 {
 	float new_time = CurrentTime + seconds * TimeRate;
 	if (new_time >= 1.0f) {

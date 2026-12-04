@@ -77,7 +77,7 @@ void RenderStateBoneClass::Set_Bone_Name(const char *bone_path)
 }
 
 // 0x458B20: activation: the model onto the owner's bone path
-void RenderStateBoneClass::Unknown_14(RsTrackClass *owner)
+void RenderStateBoneClass::Unknown_14(RenderStateTrackerClass *owner)
 {
 	Unknown_457E10();
 	RenderObjClass *robj = Peek_Render_Object();
@@ -88,18 +88,18 @@ void RenderStateBoneClass::Unknown_14(RsTrackClass *owner)
 }
 
 // 0x458B70: deactivation: hidden, off the bone path
-void RenderStateBoneClass::Unknown_18(RsTrackClass *owner)
+void RenderStateBoneClass::Unknown_18(RenderStateTrackerClass *owner)
 {
 	Unknown_457E90();
 	RenderObjClass *robj = Peek_Render_Object();
 	if (robj != NULL) {
 		robj->Set_Hidden(true);
-		owner->Unknown_461D60(robj, BonePath);
+		owner->Remove_Sub_Object(robj, BonePath);
 	}
 }
 
 // 0x458BC0
-void RenderStateBoneClass::Unknown_1C(RsTrackClass *owner)
+void RenderStateBoneClass::Unknown_1C(RenderStateTrackerClass *owner)
 {
 	Unknown_457E10();
 	RenderObjClass *robj = Peek_Render_Object();
@@ -116,6 +116,6 @@ void RenderStateBoneClass::Unknown_1C(RsTrackClass *owner)
 **	constructor they call: by model name 0x45E5F0, by render object 0x45E880), the copy constructor
 **	0x458810 and the clone 0x458970 (vtable +0x04, new 0x4C bytes), the destructor 0x458A60, 0x458AE0, and
 **	the vtable 0xAE7D58's +0x14 / +0x18 / +0x1C (0x458B20 / 0x458B70 / 0x458BC0): activation shows the
-**	model (Set_Hidden(false)) and hands it to RsTrackClass::Unknown_1D0 with the bone path +0x44 and
-**	+0x48; deactivation hides it and takes it off the path (RsTrackClass::Unknown_461D60).
+**	model (Set_Hidden(false)) and hands it to RenderStateTrackerClass::Unknown_1D0 with the bone path +0x44 and
+**	+0x48; deactivation hides it and takes it off the path (RenderStateTrackerClass::Remove_Sub_Object).
 */

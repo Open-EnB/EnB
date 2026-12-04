@@ -192,7 +192,7 @@ RenderStateClass *RenderStateListClass::Get_Render_State(int id)
 
 
 // 0x45A870
-void RenderStateListClass::Unknown_45A870(RsTrackClass *owner, float seconds)
+void RenderStateListClass::Unknown_45A870(RenderStateTrackerClass *owner, float seconds)
 {
 	for (RenderStateClass *state = ActiveStates.First_Valid(); state != NULL; state = state->Next_Valid()) {
 		G_ASSERT(state->Is_Enabled());
@@ -209,7 +209,7 @@ void RenderStateListClass::Unknown_45A870(RsTrackClass *owner, float seconds)
 
 
 // 0x45A8F0
-void RenderStateListClass::Unknown_45A8F0(RsTrackClass *owner, RenderInfoClass &rinfo)
+void RenderStateListClass::Unknown_45A8F0(RenderStateTrackerClass *owner, RenderInfoClass &rinfo)
 {
 	for (RenderStateClass *state = ActiveStates.First_Valid(); state != NULL; state = state->Next_Valid()) {
 		G_ASSERT(state->Is_Enabled());
@@ -220,7 +220,7 @@ void RenderStateListClass::Unknown_45A8F0(RsTrackClass *owner, RenderInfoClass &
 
 
 // 0x45A970
-void RenderStateListClass::Unknown_45A970(RsTrackClass *owner, RenderInfoClass &rinfo)
+void RenderStateListClass::Unknown_45A970(RenderStateTrackerClass *owner, RenderInfoClass &rinfo)
 {
 	for (RenderStateClass *state = ActiveStates.First_Valid(); state != NULL; state = state->Next_Valid()) {
 		G_ASSERT(state->Is_Enabled());
@@ -229,7 +229,7 @@ void RenderStateListClass::Unknown_45A970(RsTrackClass *owner, RenderInfoClass &
 }
 
 // 0x45A9F0
-void RenderStateListClass::Unknown_45A9F0(RsTrackClass *owner)
+void RenderStateListClass::Unknown_45A9F0(RenderStateTrackerClass *owner)
 {
 	for (RenderStateClass *state = ActiveStates.First_Valid(); state != NULL; state = state->Next_Valid()) {
 		state->Unknown_38(owner);

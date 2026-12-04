@@ -44,14 +44,14 @@ RenderStateSoundClass::~RenderStateSoundClass()
 	}
 }
 
-void RenderStateSoundClass::Unknown_14(RsTrackClass *owner)
+void RenderStateSoundClass::Unknown_14(RenderStateTrackerClass *owner)
 {
 	Unknown_457E10();
 	Unknown_45FB40();
 	owner->Unknown_1D4(this, Message, Sound);
 }
 
-void RenderStateSoundClass::Unknown_18(RsTrackClass *owner)
+void RenderStateSoundClass::Unknown_18(RenderStateTrackerClass *owner)
 {
 	if (!Test_Flag(3)) {
 		Unknown_45FA30();
@@ -130,7 +130,7 @@ void RenderStateSoundClass::Unknown_45FB40()
 	Unknown38 = false;
 }
 
-void RenderStateSoundClass::Unknown_30(RsTrackClass *owner, float seconds)
+void RenderStateSoundClass::Unknown_30(RenderStateTrackerClass *owner, float seconds)
 {
 	if (Sound != NULL) {
 		if (!Unknown38) {
@@ -157,10 +157,10 @@ void RenderStateSoundClass::Unknown_30(RsTrackClass *owner, float seconds)
 ** rs_sound.cpp: reconstruction notes
 **
 ** The client's window 0x45F390-0x45FD9F, between rs_robj.cpp (ends 0x45F343) and rs_track.cpp (starts
-** 0x45FDA0, RsTrackClass's constructor): the 'sound' render state, vtable 0xAE821C (slots +0x00 0x45F4A0,
+** 0x45FDA0, RenderStateTrackerClass's constructor): the 'sound' render state, vtable 0xAE821C (slots +0x00 0x45F4A0,
 ** +0x04 0x45F5B0, +0x0C 0x45FAA0, +0x10 0x45FB10, +0x14 0x45F7D0, +0x18 0x45F810, +0x30 0x45FC50; +0x08 and
 ** the rest are RenderStateClass's). It derives from the message state (unknown_45d840.cpp: its constructors
-** 0x45D840 / 0x45D8C0, its destructor 0x45D990) and hands RsTrackClass::Unknown_1D4 itself, the message and
+** 0x45D840 / 0x45D8C0, its destructor 0x45D990) and hands RenderStateTrackerClass::Unknown_1D4 itself, the message and
 ** the sound when activated. No assert, no __FILE__ string: the directory is known (app\shared, between two
 ** of its files), the name is neutral (D10, D137); the alphabetical link order of app\shared puts it between
 ** rs_robj.cpp and rs_track.cpp (rs_sound.cpp would fit, unconfirmed). 0x45FA30 has no caller: inlined

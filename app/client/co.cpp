@@ -907,7 +907,7 @@ static RenderObjClass *Unknown_6F51D0(int base_asset, ClientClass *client, float
 		if (rslid == -1 || client == NULL) {
 			return(AssetManager->Create_Render_Obj("missing"));
 		}
-		RenderStateListClass *list = (RenderStateListClass *)client->RSLRegistry->Unknown_764030(rslid);	RsTrackClass *track = new RsTrackClass(list, scale, hsv_shift);	// NAME 2 builder [list, track]: the render-state list of the RSLID section and the track model made of it
+		RenderStateListClass *list = (RenderStateListClass *)client->RSLRegistry->Unknown_764030(rslid);	RenderStateTrackerClass *track = new RenderStateTrackerClass(*list, scale, hsv_shift);	// NAME 2 builder [list, track]: the render-state list of the RSLID section and the track model made of it
 		int link_id = ini.Get_Int(section, "LINKID", -1);
 		int rs_id = ini.Get_Int(section, "RSID", -1);
 		if (link_id == -1) {
@@ -2406,7 +2406,7 @@ void ClientObjectClass::Unknown_6FF1D0()
 			else state = 0;
 			if (Unknown148 != state) {
 				Unknown148 = state;
-				((RsTrackClass *)RenderObject)->Activate_Render_State(state);
+				((RenderStateTrackerClass *)RenderObject)->Activate_Render_State(state);
 			}
 		}
 	}

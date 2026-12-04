@@ -185,18 +185,18 @@ void RenderStateClass::Set_User_Data(void *value, bool recursive)
 }
 
 // 0x4582E0
-void RenderStateClass::Unknown_18(RsTrackClass *owner)
+void RenderStateClass::Unknown_18(RenderStateTrackerClass *owner)
 {
 	Unknown_457E90();
 }
 
 // 0x458330
-void RenderStateClass::Unknown_1C(RsTrackClass *owner)
+void RenderStateClass::Unknown_1C(RenderStateTrackerClass *owner)
 {
 }
 
 // 0x458350
-void RenderStateClass::Unknown_30(RsTrackClass *owner, float seconds)
+void RenderStateClass::Unknown_30(RenderStateTrackerClass *owner, float seconds)
 {
 }
 
@@ -283,13 +283,13 @@ void RenderStateClass::Unknown_458460(int flag)
 }
 
 // 0x4584B0
-void RenderStateClass::Unknown_4584B0(RsTrackClass *owner, float seconds, RenderStateClass *next)
+void RenderStateClass::Unknown_4584B0(RenderStateTrackerClass *owner, float seconds, RenderStateClass *next)
 {
 	if (Flags & 0x6C) {
 		Flags |= 0x80;
 	}
 	if (Flags & 0x2A) {
-		owner->Unknown_460710(this, 50);
+		owner->Deactivate_Render_State(this, 50);
 	}
 	if (Flags & 0x01) {
 		owner->Flags |= 1;
@@ -298,7 +298,7 @@ void RenderStateClass::Unknown_4584B0(RsTrackClass *owner, float seconds, Render
 		Flags &= ~0x20;
 		if (next != NULL) {
 			next->Unknown_34(seconds);
-			owner->Activate_State_Chain(next, 50);
+			owner->Activate_Render_State(next, 50);
 		}
 	}
 }
