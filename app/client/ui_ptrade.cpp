@@ -394,7 +394,7 @@ void PlayerTradeInterface::Unknown_5E3210(const char *name, bool visible, const 
 	font->Set_Hidden(!visible);
 }
 
-// The money field's lookups: auxdata.h's set find by string (two inline layers over the find: the client's find 0x5466A0 stays out of line)
+// The money lookups: auxdata.h's set find; 0x5E3340's TradeMoney site still by string (on the implicit name ours inlines that second find where the client calls 0x5466A0 out of line: res 56)
 
 
 

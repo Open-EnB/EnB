@@ -929,7 +929,7 @@ void UIManuClass::Unknown_5B2F20()
 {
 	if (!Unknown0BAD && CurrentLevel == 3) {
 
-		UIManuListClass *list = Unknown_Find_Changed_Field_By_Name<UIManuListClass>(TargetAuxData, "KnownFormula");
+		UIManuListClass *list = Unknown_Find_Changed_Field_By_Name<UIManuListClass>(TargetAuxData, "KnownFormula");	// NAME 2 builder
 		if (list) {
 			Unknown_5B3260(list);
 		}
@@ -944,7 +944,7 @@ void UIManuClass::Unknown_5B2FE0()
 		int b = Unknown0B80[1];
 		int c = Unknown0B80[2];
 
-		UIManuCategoriesClass *categories = Unknown_Find_Set_Field<UIManuCategoriesClass>(TargetAuxData, "PrimaryCategories");
+		UIManuCategoriesClass *categories = Unknown_Find_Set_Field<UIManuCategoriesClass>(TargetAuxData, "PrimaryCategories");	// NAME 2 builder
 		if (categories) {
 			int id = ((UIManuNodeClass *)categories)->Unknown084[a]->Unknown1A8[b]->Unknown230[c]->Unknown1A8;
 			int player = Client->As_Space_Client()->PlayerID; ((ClientClass *)Client)->Send_Packet(&ManufactureSetItemCategoryPacketClass(player, id));
@@ -1563,7 +1563,7 @@ static std::string Get_Validity_Message(int validity)	// NAME 3 agree qwen+sonne
 void UIManuClass::Unknown_5B5320()
 {	DeltaTemplate<UnknownB01394Enum> *validity = Unknown_Find_Changed_Field_By_Name<DeltaTemplate<UnknownB01394Enum> >(TargetAuxData, "Validity");	// NAME 2 builder: the 'Validity' field, when changed
 	if (validity) {
-		int value = validity->Get_Value(); std::string reason = Get_Validity_Message(value);
+		int value = validity->Get_Value(); std::string reason = Get_Validity_Message(value);	// NAME 2 builder [value, reason]
 		if (reason.length() && !Unknown0BB4) {
 			ClientClass *client = Client; std::string item = Get_Manufacture_Target_Name((DeltaContainer *)TargetAuxData, client);	// NAME 2 builder [client, item]
 			std::string message = "Unable to create " + item + std::string(". ") + reason + ".";
@@ -1589,8 +1589,8 @@ void UIManuClass::Unknown_5B5320()
 
 	char text[32];
 	if (min && max) {
-		float min_quality = min->Get_Value();
-		float max_quality = max->Get_Value();
+		float min_quality = min->Get_Value();	// NAME 5 assert ('min_quality < 0.0f', 0x5B4B10's FAIL_IF text)
+		float max_quality = max->Get_Value();	// NAME 5 assert ('max_quality > 3.0f', 0x5B4B10's FAIL_IF text)
 		if (min_quality != -1.0f && max_quality != -1.0f) {
 
 
@@ -1637,7 +1637,7 @@ void UIManuClass::Unknown_5B5320()
 	}
 
 	if (expected) {
-		float expected_quality = expected->Get_Value();
+		float expected_quality = expected->Get_Value();	// NAME 5 assert ('expected_quality < 0.0f', the FAIL_IF below)
 		if (expected_quality == -1.0f) {
 			strcpy(text, Unknown_B81880[2]);
 		} else {
@@ -1650,7 +1650,7 @@ void UIManuClass::Unknown_5B5320()
 	}
 	UIManuTechLevelFilterClass *filter = Unknown_Find_Changed_Field_By_Name<UIManuTechLevelFilterClass>(TargetAuxData, "TechLevelFilterBitfield");	// NAME 2 builder: the 'TechLevelFilterBitfield' field, when changed
 	if (filter) {
-		int bits = filter->Get_Value(); for (int i = 1; i < 10; i++) {
+		int bits = filter->Get_Value(); for (int i = 1; i < 10; i++) {	// NAME 2 builder [bits, i]
 			Set_Tech_Level_Filter(i, (bits & (1 << (i - 1))) != 0, 1);
 		}
 	}

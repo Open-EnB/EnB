@@ -262,7 +262,7 @@ void UIRefineryClass::Unknown_60()
 		if (Unknown0AF0 == 3) {
 
 			DeltaTemplate<UnknownB01394Enum> *validity = Unknown_Find_Set_Field<DeltaTemplate<UnknownB01394Enum> >(TargetAuxData, "Validity");	// NAME 2 builder
-			int value = validity->Get_Value();
+			int value = validity->Get_Value();	// NAME 2 builder
 			if (Is_Validity_Attempt((UnknownB01394Enum)value)) {
 				Unknown0AF0 = 0;
 				Set_Text(4, true, Unknown_B85C60[1]);
@@ -618,7 +618,7 @@ void UIRefineryClass::Unknown_5EDA10(UIManuListClass *list)
 void UIRefineryClass::Unknown_5EDCC0()
 {
 	MoneyType credits;	// NAME 2 builder
-	DeltaContainer *aux = (DeltaContainer *)Client->As_Space_Client()->AuxData; DeltaTemplate<MoneyType> *money = Unknown_Find_Set_Field<DeltaTemplate<MoneyType> >(aux, "Money");	// NAME 2 builder [aux]
+	DeltaContainer *aux = (DeltaContainer *)Client->As_Space_Client()->AuxData; DeltaTemplate<MoneyType> *money = Unknown_Find_Set_Field<DeltaTemplate<MoneyType> >(aux, "Money");	// NAME 2 builder [aux, money]
 	if (money) {
 		credits = money->Get_Value();
 	}
@@ -639,7 +639,7 @@ void UIRefineryClass::Unknown_5EDFD0()
 {
 	DeltaTemplate<UnknownB01394Enum> *validity = Unknown_Find_Changed_Field_By_Name<DeltaTemplate<UnknownB01394Enum> >(TargetAuxData, "Validity");	// NAME 2 builder
 	if (validity) {
-		int value; std::string reason = Unknown_5EE7F0(value = validity->Get_Value());
+		int value; std::string reason = Unknown_5EE7F0(value = validity->Get_Value());	// NAME 2 builder [value, reason]
 		if (reason.length()) {
 			if (Unknown0B05) {
 				SelectedRow = -1;
