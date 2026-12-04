@@ -269,7 +269,7 @@ void TargetReticleClass::Update(const Vector3 &pos, float size)
 		if (aux != NULL) {
 
 
-			DeltaInterpolator *percent = Unknown_Find_Set_Field_By_String<DeltaInterpolator>(aux, "ShieldPercent");	// NAME 2 builder: the set ShieldPercent field (auxdata.h's set find by string: the find out of line, 0x5BF2B0, as the client)
+			DeltaInterpolator *percent = Unknown_Find_Set_Field<DeltaInterpolator>(aux, "ShieldPercent");	// NAME 2 builder: the set ShieldPercent field (auxdata.h's set find: the find out of line, 0x5BF2B0, as the client)
 			if (percent != NULL) {
 				SpaceClientClass *c = Client; shield = percent->Get_Value(DurationClass(c->CurrentTime));  // NAME 1 neutral: a one-letter alias of Client
 			}
@@ -299,9 +299,9 @@ void TargetReticleClass::Update(const Vector3 &pos, float size)
 
 			RefCountPtr<FontSys> label = gdata->NameLabel;
 			RefCountPtr<FontSys> alt_label = gdata->GuildLabel;
-			RefCountPtr<FontSys> shown = !alt_label->SoundEnabled ? label : alt_label;
+			RefCountPtr<FontSys> shown = !alt_label->Is_Shown() ? label : alt_label;  // NAME 2 builder: the label shown
 
-			int *to_justify = Text->Info.Justify; int j0 = shown->Info.Justify[0]; int j1 = shown->Info.Justify[1]; to_justify[0] = j0; to_justify[1] = j1;
+			int j0 = shown->Get_Justify(0); int j1 = shown->Get_Justify(1); Text->Set_Justify(j0, j1);  // NAME 2 builder [j0, j1]: the label's two justify values
 
 			float text_width, text_height;
 			Text->Unknown_6D5B10(text_width, text_height);
@@ -353,7 +353,7 @@ void TargetReticleClass::Set_Client_Object(ClientObjectClass *co)
 **	arguments). The one known user is gutter_radar.cpp's 0x7B6BD0 (two of them, 0x44 bytes each).
 **
 **	Forms the bytes decide (Update): the 4.0f added between the two floor calls (width's fadd before height's floor); -480.0f
-**	kept apart from the + 240.0f (one expression folds to 240 - 480 * y); Justify's copy through to_justify, with [0] written
-**	first in the source and the client loading [1] first; the ShieldPercent find through two inline layers (IB2:
-**	they replace the 16 dead no-code finds this file had, D130; same code).
+**	kept apart from the + 240.0f (one expression folds to 240 - 480 * y); the label's two justify values read into locals before
+**	Set_Justify (the client loads [1] first); the ShieldPercent find with the literal, and the three inline accessors
+**	after it (Is_Shown, Get_Justify twice) that put its find out of line, as the client's.
 */

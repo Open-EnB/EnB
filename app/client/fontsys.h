@@ -69,7 +69,7 @@ public:
 	void Update_Text(int unknown);										// 0x6D64C0: the client's profile label 'FontSys::Update_Text'; int: it reads the argument as a dword and compares it with 1 (0x6D6500)  // NAME 2 builder: the client's label; NAME 1 [unknown]: neutral (D10)
 	void Set_Color(const Vector3 &color) { CurrentColor.Color = color; TargetColor = CurrentColor; }	// inlined in 0x6D10B0  // NAME 3 agree qwen+sonnet: describes what it does
 	void Set_Alpha(float value) { Unknown2F4[2] = value; Unknown4C5 = false; }	// inline (ui_login.cpp, ui_avsel.cpp: a button's text 1.0, or 0.33 when off)  // NAME 3 agree qwen+sonnet; was Unknown_Set_2FC: neutral (D10), as ui_manu.cpp's
-
+	bool Is_Shown() { return(SoundEnabled); }							// (inline: Set_Hidden's flag, off while hidden; target_reticle.cpp's 0x7C5690 picks its label by it)  // NAME 2 builder: what it tells
 	void Unknown_6D5140();	// 0x6D5140: its +0x38 virtual, then Release_Ref  // NAME 1 [Unknown_6D5140]: neutral (D10)
 	void Unknown_6CE7D0(int unknown);										// 0x6CE7D0  // NAME 1 [Unknown_6CE7D0]: neutral (D10)
 	void Change_Text(const char *text, int unknown);						// 0x6CDBC0: the client's profile label 'FontSys::Change_Text'  // NAME 2 builder: the client's label
@@ -97,7 +97,7 @@ public:
 	void Switch_Font();													// 0x6CE4B0: FontIndex = 1 - FontIndex, then 0x6CE4E0 with it (no caller in the client)  // NAME 5 thunk probable (slot 0x40EE67, bucket 8133, 5 candidates tried)
 	void Unknown_6CE4E0(int font_index);								// 0x6CE4E0: the font set to Info.FontType[font_index] (clamped to 0..1) and the text rebuilt (SWITCH / REVERT; not yet reconstructed)  // NAME 1 [Unknown_6CE4E0, font_index]: neutral (D10)
 	void __cdecl Set_Text(int unknown, const char *format, ...);	// 0x6CE420: the text from a format (ui_missn.cpp's 0x5C5AC0 passes 0, ui_line_display.cpp's slot +0x60 2)  // NAME 3 agree qwen+sonnet [unknown 1 neutral, format 1 neutral]; was Unknown_6CE420: neutral (D10)
-
+	int Get_Justify(int i) { return(Info.Justify[i]); }					// (inline: target_reticle.cpp's 0x7C5690 copies a label's two into Set_Justify)  // NAME 2 builder [Get_Justify, i]: Set_Justify's pair, one at a time
 	StringInfo Info;	// +0xF4: its string template (0x6D0A70 copies it; +0xF4 its name, what 0x6D10B0 compares)  // NAME 2 [Info]: what it holds
 	ColorInfoStruct *Colors[2];											// +0x1E0: Info.Color's two (FontDatabaseClass::Find_Color; the second defaults to the first, 0x6D5170)  // NAME 2: what 0x6D5170 stores
 	EffectInfoStruct *Effects[6][4];									// +0x1E8: Info's six effect lists (EffectOn ... EffectTriggered) found by name (0x6D5170)  // NAME 3 agree qwen+sonnet: what 0x6D5170 stores
