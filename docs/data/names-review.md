@@ -10,8 +10,8 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 5 | the client names it (a string, RTTI, an assert, `__FILE__`, the thunk order) | 1818 | 661 |
 | 4 | unused | 0 | 0 |
 | 3 | two models agree, and the name follows the conventions | 6313 | 0 |
-| 2 | one namer's description of what it is or does | 6977 | 3222 |
-| 1 | does not describe: a placeholder, a filler name (untagged declarations score 1 too: declcensus.py) | 18646 | 5182 |
+| 2 | one namer's description of what it is or does | 6980 | 3222 |
+| 1 | does not describe: a placeholder, a filler name (untagged declarations score 1 too: declcensus.py) | 18644 | 5182 |
 
 ## For review (score 3 and below)
 
@@ -5161,7 +5161,6 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown_7166A0` | `app/client/postate.cpp:400` | untagged neutral name |
 | 1 | `Unknown_38` | `app/client/postate.cpp:432` | untagged neutral name |
 | 1 | `Unknown_34` | `app/client/postate.cpp:434` | untagged neutral name |
-| 1 | `Unknown20` | `app/client/postate.cpp:535` | untagged neutral name |
 | 1 | `Unknown24` | `app/client/postate.cpp:536` | untagged neutral name |
 | 1 | `Unknown_717290` | `app/client/postate.cpp:550` | untagged neutral name |
 | 1 | `Unknown_717400` | `app/client/postate.cpp:579` | untagged neutral name |
@@ -5270,7 +5269,6 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `time` | `app/client/postate.h:198` | as the base's |
 | 1 | `packet` | `app/client/postate.h:198` | as the base's |
 | 1 | `duration` | `app/client/postate.h:198` | as the base's |
-| 1 | `Unknown20` | `app/client/postate.h:202` | untagged neutral name |
 | 1 | `Unknown24` | `app/client/postate.h:203` | untagged neutral name |
 | 1 | `Unknown718160Class` | `app/client/postate.h:208` | neutral (D10) |
 | 1 | `Unknown_28` | `app/client/postate.h:213` | untagged neutral name |
@@ -20628,6 +20626,9 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `zband` | `app/client/postate.h:194` | builder: parameter of Unknown_717430 |
 | 2 | `zband` | `app/client/postate.h:195` | builder: parameter of Unknown_7179A0 |
 | 2 | `time` | `app/client/postate.h:199` | as the base's |
+| 2 | `Set_Input_Pending` | `app/client/postate.h:202` | builder; was Unknown20: the setter is inline (no thunk slot), provisional: 0x7179A0 needs exactly one inline call after its lookups, and this is the member all four stores of the file write |
+| 2 | `pending` | `app/client/postate.h:202` | builder; was Unknown20: the setter is inline (no thunk slot), provisional: 0x7179A0 needs exactly one inline call after its lookups, and this is the member all four stores of the file write |
+| 2 | `InputPending` | `app/client/postate.h:202` | builder; was Unknown20: the setter is inline (no thunk slot), provisional: 0x7179A0 needs exactly one inline call after its lookups, and this is the member all four stores of the file write |
 | 2 | `start` | `app/client/postate.h:211` | the members they set |
 | 2 | `end` | `app/client/postate.h:211` | the members they set |
 | 2 | `speed` | `app/client/postate.h:211` | the members they set |
