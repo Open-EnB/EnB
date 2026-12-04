@@ -7,7 +7,7 @@ comment. The function is the next signature after a comment at column 0, otherwi
 above the line (best effort: check the line). Regenerate with `python tools/re/notexact.py`;
 edit the comments in the code, not this file.
 
-188 entries in 105 files.
+187 entries in 104 files.
 
 | File:line | Function | Form | Comment |
 |---|---|---|---|
@@ -127,7 +127,6 @@ edit the comments in the code, not this file.
 | `app/client/unknown_62a7c0.cpp:99` | `ShieldGadgetClass::Set_Shield_Fill` | mention | NOT EXACT: 0x62AA20 (0x62ADE0 inlined with 0.0f; the client keeps the folded -0.29f in one float temporary, ours stores immediates; tried a local offset, a float-returning helper: both exact elsewhere, no change here). |
 | `app/client/unknown_6ca0c0.cpp:51` | `FontSys::Update_Effect` | marker | NOT EXACT 0x6CA0C0: worked toward the client's bytes (FX1 / FX, runs 2026-11-20 and -21; FS 2026-11-22; B1 2026-11-27: the clamps and products read from the compares, notes at the end): case order, branch senses, the "..." layer (RANDLETTER / STAY; fontsys.h's Append_Ellipsis since C63), STAY's buffer local (pushed to 0x6D8DC0 and String_Pixel_Width, 0x6CC3B8 / 0x6CC3D3) |
 | `app/client/unknown_6cce60.cpp:183` | `FontSys::Trigger_Effect` | marker | NOT EXACT: registers (D64; attempts.csv): the cases in the client's body order, the clamp in its shape (the copy in the else arm); VC6 gives the clamped slot edi and index ebp, the client the reverse (0x6CD950) |
-| `app/client/unknown_75b7b0.cpp:29` | `Update_Planet_Phase_From_Sun` | marker | NOT EXACT: shape (explain.py, masked residue 4): the cosine goes through a float slot where the client keeps it on the x87 stack across the sign test. The sums are the client's (FN 2026-12-04, a behaviour fix): the length (Z2 + Y2) + X2 and the dot (Y + X) + Z, where Length() / Dot_Product gave (Y2 + X2) + Z2 and (Z + Y) + X (another rounding); the statement sums give the association, operator[] t... |
 | `app/client/unknown_7979a0.cpp:178` | `WarpCameraControllerClass::Unknown_7981B0` | marker | NOT EXACT: 0x7981B0 (every instruction is the client's once stack offsets are masked, and every row of both matrix products sums (M2Z + M1Y) + M0X as the client; row 2 of frame * one loads M22 / M21 before one.Z / one.Y where the client loads the vector first, a commutative operand order only) 0x7981B0 |
 | `app/client/unknown_7979a0.cpp:285` | `WarpCameraControllerClass::Unknown_7987F0` | mention | NOT EXACT (0x7981B0); WWMath::Sin / Cos, matrix * vector and member reloads follow the client (P2). 0x798570 and 0x7987F0 exact: Vector3::Scale(Vector3(1,2,2)) / (1,1.25,1.25) gives the client's matrix product order. |
 | `app/client/unknown_79c8e0.cpp:20` | `WarpCameraModuleClass::Update_Camera` | marker | NOT EXACT: shape (16 masked rows, was 184: the first product after each Inv_Sqrt comes out fld st(0); fmul mem where the client has fld mem; fmul st(1), and two stores schedule apart; attempts.csv) |
