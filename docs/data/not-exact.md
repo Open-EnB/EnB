@@ -7,7 +7,7 @@ comment. The function is the next signature after a comment at column 0, otherwi
 above the line (best effort: check the line). Regenerate with `python tools/re/notexact.py`;
 edit the comments in the code, not this file.
 
-191 entries in 107 files.
+189 entries in 106 files.
 
 | File:line | Function | Form | Comment |
 |---|---|---|---|
@@ -19,8 +19,6 @@ edit the comments in the code, not this file.
 | `app/client/cammod_chase.h:30` | `?` | marker | NOT EXACT 0x79BFC0 // NAME 1 neutral [des_quat 2, des_pos 2, obj 2]: the parameters after its FAIL_IFs; what the function is for is not settled |
 | `app/client/chat_window.cpp:299` | `ChatWindowClass::Resize_Fonts` | marker | NOT EXACT 0x67F7F0: registers only, res 46 (max_lines / old_size take ebp / ebx, the client ebx / ebp; so our loop keeps max_lines in ebp and makes index * 4 after the slot test, where the client divides by max_lines' slot, gives ebp to the font and tests [index4 + first]) |
 | `app/client/chatgadg.cpp:470` | `ChatGadgetClass::Unknown_65DE90` | marker | NOT EXACT: shape (residue 47, N31 2026-12-02): the client keeps the activation block in line in case 1 (je to the shared return); VC6 puts ours after the default's last goto |
-| `app/client/co.cpp:2326` | `ClientObjectClass::Get_Name` | marker | NOT EXACT: inline-budget (the client also calls rtti.h's cast 0x5469C0 at the type-1 arm's two lookups and the assign's max_size / _Eos; ours inlines them; a dead read after the assign sends the assign's out but Name's whole Find_Field with them) |
-| `app/client/co.cpp:2609` | `ClientObjectClass::Get_Display_Name` | marker | NOT EXACT: branch (two jump targets: the first lookup's valid exit of each arm passes the join's test eax where the client jumps past it, 0x6FF7FC / 0x6FF868; all else identical, the frame slots included) |
 | `app/client/co_data.h:55` | `?` | marker | NOT EXACT 0x79E300: register-only (the type name in edi and the type's map in esi where the client's 0x79E300 has esi and |
 | `app/client/co_data.h:56` | `?` | mention | NOT EXACT 0x79E8B0 alike: the gutter's). The dead Get_Game_ID read is not the client's (D130): with |
 | `app/client/co_data.h:57` | `?` | mention | NOT EXACT 0x79EC90 alike: the starmap's; the type map's (n, hash, equal) constructor |
