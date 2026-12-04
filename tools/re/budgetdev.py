@@ -340,7 +340,8 @@ ACC = (r'(?:size|max_size|length|c_str|data|empty|begin|end|rbegin|rend|front|ba
        r'Count|Length|Length2|Num_Records|Num_Refs)')   # Num_Records / Num_Refs: T3's repeats (C24)
 DEAD_ACCESS = re.compile(r'^(?:[A-Za-z_(*][\w\s.\->\[\]()*&:<>,]*?(?:\.|->))?' + ACC + r'\s*\(\s*\)$')
 DEAD_TRAITS = re.compile(r'^std\s*::\s*char_traits\s*<\s*\w+\s*>\s*::\s*length$')
-DEAD_FIND = re.compile(r'^Unknown_Find_\w+\s*(?:<.*>\s*)?\(.*\)$|^[\w.\->\[\]]+(?:\.|->)find\s*\(.*\)$')
+DEAD_FIND = re.compile(r'^Unknown_Find_\w+\s*(?:<.*>\s*)?\(.*\)$|^[\w.\->\[\]]+(?:\.|->)find\s*\(.*\)$'
+                       r'|^(?:::)?(?:Find|Find_Valid|Find_Changed|Unknown_Get_Set_Field)\s*<.*>\s*\(.*\)$')   # auxdata.h's finds under the client's names (C29)
 DEAD_MEMBER = re.compile(r'^\(?\s*\*?\s*\w+(?:\s*\[[^\[\]]*\])*\s*\)?(?:\s*(?:\.|->)\s*\w+(?:\s*\[[^\[\]]*\])*)+$')
 VOLATILE_CAST = re.compile(r'\*\s*\(\s*(?:const\s+)?[\w:<>]+(?:\s*\*)*\s*(?:const\s+)?volatile\b[\s*]*\*\s*\)\s*&|'
                            r'\*\s*\(\s*volatile\s+(?:const\s+)?[\w:<>]+(?:\s+\w+)?[\s*]*\*\s*\)\s*&')
@@ -1102,6 +1103,31 @@ def rename_ids(text, mapping):
     return re.sub(r'\b[A-Za-z_]\w*\b', lambda m: mapping.get(m.group(0), m.group(0)), text)
 
 
+def follow_renamed_holders(old_rows, new_rows):
+    """Give old_rows' devices the new name of a function renamed in place (C29, run 2026-12-03: LookupClass::Is_Set ->
+    DeltaLookup::Is_Valid read as two devices added). A holder known by name only (no address) that the new side
+    no longer has is a rename when exactly one holder new on the new side carries the same devices: same kinds,
+    same lines (a rename moves no line), same text. Anything else stays what it was: added."""
+    def groups(rows):
+        out = {}
+        for r in rows:
+            if not r['address'] and r['function'] and r['found'].startswith('code'):
+                out.setdefault(r['function'], []).append(r)
+        return out
+
+    def shape(rows):
+        return sorted((r['kind'], tuple(r['lines']), tuple(r.get('items') or [' '.join(r['source'].split())])) for r in rows)
+
+    old, new = groups(old_rows), groups(new_rows)
+    gone = {h: shape(rs) for h, rs in old.items() if h not in new}
+    came = {h: shape(rs) for h, rs in new.items() if h not in old}
+    for h, sh in gone.items():
+        same = [h2 for h2, sh2 in came.items() if sh2 == sh]
+        if len(same) == 1 and sum(1 for sh2 in gone.values() if sh2 == sh) == 1:
+            for r in old[h]:
+                r['function'] = same[0]
+
+
 def cmd_check(a):
     """Exit 1 when app/ gained a dead-code device (CHECK_FAIL kinds) between --since and --to (default: the
     repo's working tree); CHECK_NOTE kinds are printed as notes. Each changed file is scanned at both revisions."""
@@ -1124,6 +1150,7 @@ def cmd_check(a):
         old, new = rename_ids(old.replace('\r\n', '\n'), renames), rename_ids(new.replace('\r\n', '\n'), renames)
         o = scan_text(old, rel, known, set(), sizes) if old else []
         n = scan_text(new, rel, known, set(), sizes)
+        follow_renamed_holders(o, n)
         for d in added_devices(o, n, CHECK_FAIL):   # a device in a function of the EVIDENCE table (a coordinator's call) is the client's own code: a note
             (evident if d[5] and all(evidence_of(r) for r in d[5]) else fails).append(d)
         notes += added_devices(o, n, CHECK_NOTE)
