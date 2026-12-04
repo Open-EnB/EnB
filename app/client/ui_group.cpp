@@ -1841,7 +1841,7 @@ void GroupInterface::Unknown_598200(bool on)
 void GroupInterface::Unknown_5982A0(int avatar_id)
 {
 	if (!Unknown0F1) {
-		int index = Get_Member_Slot(avatar_id);
+		int index = Get_Member_Slot(avatar_id);	// NAME 2 builder: the member's slot, -1 when not in the group
 		if (index != -1) {
 			if (index < (int)Members.size()) {
 				GroupMemberInfoClass *member = Members[index];  // NAME 2 builder

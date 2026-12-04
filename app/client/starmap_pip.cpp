@@ -1319,7 +1319,7 @@ void StarmapPIPClass::Update_Labels(bool force)
 			continue;
 		}
 		bool flag = false;
-		bool grouped = Is_Group_Member(co);
+		bool grouped = Is_Group_Member(co);	// NAME 2 builder: the object is in the avatar's group
 		bool player = co->Unknown_6F5A40();
 		bool avatar = Client->Get_Avatar_ID() == co->Get_Game_ID();
 		std::string name("");
