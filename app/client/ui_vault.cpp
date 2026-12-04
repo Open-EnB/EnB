@@ -57,18 +57,18 @@ static const char *VaultFilterNames[] = {	// NAME 3 agree qwen+sonnet: neutral (
 	NULL
 };
 
-// the dead FilterName.size() (D272, no bytes) sends FilterName("")'s _Eos out of line and inlines the Get_String assignment's, as the client
+// the option manager through its inline Get_Instance() spends the unit that sends FilterName("")'s _Eos out of line and inlines the Get_String assignment's, as the client (one unit anywhere between the two sites)
 // 0x656FF0
 VaultInterface::VaultInterface(SpaceClientClass *client) :
 	InventoryInterface(client, 17),
 	SortIndex(0),
 	SortReverse(false), FilterName("")
 {
-	FilterName.size();
+
 	for (int i = 0; i < NUM_BUTTONS; i++) {
 		Buttons3[i] = NULL;
 	}
-	OptionManagerClass *options = OptionManagerClass::Instance; if (options) {
+	OptionManagerClass *options = OptionManagerClass::Get_Instance(); if (options) {	// NAME 2 builder: what it holds
 		SortIndex = options->Get_Bool("Inv_Sort_Vault");
 		SortReverse = options->Get_Bool("Inv_Sort_Vault_Reverse");
 		FilterName = options->Get_String("Inv_Filter_Vault");
@@ -300,7 +300,7 @@ void VaultInterface::Change_Sort(bool reverse)
 **	its own deleting destructor 0x6572C0 (the second and third tables), and ui_verb.cpp's constructor 0x6580B0 opens
 **	the next object. The cargo window's sibling (ui_pda_cargo.cpp): the same members from +0xD0 without the PDA, three
 **	buttons, a slider made and handed to the gadget list without a member.
-**	The constructor: a dead FilterName.size() at the body's top swaps which string site calls _Eos (D272; 22 -> 0 masked,
+**	The constructor: OptionManagerClass::Get_Instance() (one inline unit, NI) swaps which string site calls _Eos (22 -> 0 masked,
 **	2026-11-24; the cargo window's 0x5CF9B0 has the same swap). Not exact (attempts.csv): Unknown_54's
 **	button loop bumps its two pointers in the other order (as 0x5CFE40). Unknown_68's late pushes (shrink-wrapping) came
 **	with the filter's tail nested in `if (FilterName.size() != 0)` (an early return there pushed them at entry);

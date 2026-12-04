@@ -63,7 +63,7 @@ static const char *CargoFilterNames[] = {	// NAME 3 agree qwen+sonnet: neutral (
 	NULL
 };
 
-// the dead FilterName.size() (D272, no bytes) sends FilterName("")'s _Eos out of line and inlines the Get_String assignment's, as the client (the vault's 0x656FF0)
+// the option manager through its inline Get_Instance() spends the unit that sends FilterName("")'s _Eos out of line and inlines the Get_String assignment's, as the client (one unit anywhere between the two sites)
 // 0x5CF9B0
 PDACargoInterface::PDACargoInterface(SpaceClientClass *client, PDAInterface *pda) :	// NAME 5 thunk C
 	InventoryInterface(client, 10),
@@ -72,11 +72,11 @@ PDACargoInterface::PDACargoInterface(SpaceClientClass *client, PDAInterface *pda
 	SortIndex(0),
 	SortReverse(false), FilterName("")
 {
-	FilterName.size();
+
 	for (int i = 0; i < NUM_BUTTONS; i++) {
 		Buttons5[i] = NULL;
 	}
-	OptionManagerClass *options = OptionManagerClass::Instance; if (options) {
+	OptionManagerClass *options = OptionManagerClass::Get_Instance(); if (options) {	// NAME 2 builder: what it holds
 		SortIndex = options->Get_Bool("Inv_Sort_Cargo");
 		SortReverse = options->Get_Bool("Inv_Sort_Cargo_Reverse");
 		FilterName = options->Get_String("Inv_Filter_Cargo");
