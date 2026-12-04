@@ -282,10 +282,10 @@ slider:
 	Unknown5BB320Class::Unknown_60();
 }
 
-// @0x5EC990
+// @0x5EC990: an unhandled key goes to the base's inline Process_Input (InterfaceClass's 0x5156D0: false); the client spends that inline call, without it the inlined Select_Row's 0x5ED470 inlines the Cast the client calls (0x5B7260)
 bool UIRefineryClass::Process_Input(int key)
 {
-	Unknown_Find_Field<DeltaTemplate<int> >(NULL, *(AuxDataName *)this); Unknown_Find_Field<DeltaTemplate<int> >(NULL, *(AuxDataName *)this); Unknown_Find_Field<DeltaTemplate<int> >(NULL, *(AuxDataName *)this);	// device (D302): dead-find x3, holds 0x5EC990 0x5B7260; not the client's (D130): dead finds spending the inline budget the client spent (its inlined 0x5ECCE0 calls the Cast out of line; with 0x5ED470's find through auxdata.h's Unknown_Find_Set_Field, 3 and no fewer, BD1)
+
 	if (Unknown0AF4 != 0.0f) {
 		return(true);
 	}
@@ -319,7 +319,7 @@ bool UIRefineryClass::Process_Input(int key)
 			Refine_Stack();
 			return(true);
 	}
-	return(false);
+	return(Unknown5BB320Class::Process_Input(key));
 }
 
 
