@@ -1,16 +1,16 @@
 #include "unknown_45a090.h"
 
-RenderStateLinkClass::RenderStateLinkClass(RenderStateListClass *list, int id, int link_id, unsigned int flags) :
+RenderStateLinkClass::RenderStateLinkClass(const RenderStateListClass *list, int id, int link_id, unsigned int flags) :
 	RenderStateClass(list, id, link_id, flags)
 {
 }
 
-RenderStateLinkClass::RenderStateLinkClass(RenderStateListClass *list, const RenderStateLinkClass &source) :
+RenderStateLinkClass::RenderStateLinkClass(const RenderStateListClass *list, const RenderStateLinkClass &source) :
 	RenderStateClass(list, source)
 {
 }
 
-RenderStateClass *RenderStateLinkClass::Unknown_04(RenderStateListClass *list)
+RenderStateClass *RenderStateLinkClass::Clone(const RenderStateListClass *list) const
 {
 	return(new RenderStateLinkClass(list, *this));
 }

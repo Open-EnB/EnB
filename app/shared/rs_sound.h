@@ -17,7 +17,7 @@ public:
 	RenderStateSoundClass(const RenderStateListClass *list, int id, int link_id, unsigned int flags, const char *sound, int message);	// 0x45F390  // NAME 5 thunk [sound 3 agree]: thunk order confirmed, binary.md 5.11
 	RenderStateSoundClass(const RenderStateListClass *list, const RenderStateSoundClass &source);	// 0x45F4D0  // NAME 5: thunk order confirmed, binary.md 5.11
 	virtual ~RenderStateSoundClass();									// 0x45F6C0 (deleting 0x45F4A0)
-	virtual RenderStateClass *Unknown_04(RenderStateListClass *list);	// +0x04 0x45F5B0
+	virtual RenderStateClass *Clone(const RenderStateListClass *list) const;	// +0x04 0x45F5B0	// NAME 5 thunk confirmed [list 2]; was Unknown_04
 	virtual void Release_Data();										// +0x0C 0x45FAA0 (stops the sound)	// NAME 5 thunk confirmed; was Unknown_0C
 	virtual bool Unknown_10();										// +0x10 0x45FB10 (starts it: true when it plays)
 	virtual void Unknown_14(RsTrackClass *owner);					// +0x14 0x45F7D0

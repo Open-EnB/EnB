@@ -33,7 +33,7 @@ public:
 	RenderStateClass(const RenderStateListClass *list, int id, int link_id, unsigned int flags);	// 0x457B60 (rs_robj.cpp's constructors call it)  // NAME 3 agree qwen+sonnet [list 3 agree, id 1 neutral, link_id 1 neutral, flags 1 neutral]: the members they set
 	RenderStateClass(const RenderStateListClass *list, const RenderStateClass &source);	// 0x457BE0 (the derived states' copies)  // NAME 3 agree qwen+sonnet [list, source 1 neutral]: neutral
 	virtual ~RenderStateClass();									// 0x457D20 (deleting 0x457BB0)
-	virtual RenderStateClass *Unknown_04(RenderStateListClass *list) = 0;	// +0x04 (pure: E&B's _purecall 0x9CCD10; 0x458970 clones into list)  // NAME 3 agree qwen+sonnet [list]: neutral
+	virtual RenderStateClass *Clone(const RenderStateListClass *list) const = 0;	// +0x04 (pure: E&B's _purecall 0x9CCD10; 0x458970 clones into list)  // NAME 5 thunk confirmed [list 2]; was Unknown_04: 6 of 7 overrides hit with the const method and the const parameter (3.3e-19)
 	virtual void Unknown_08(RsTrackClass *owner, int link_id) {}	// +0x08 0x458590 (INIT_RENDER_STATE 47)  // NAME 3 agree qwen+sonnet [owner, link_id 1 neutral]: neutral; what 0x460880 passes
 	virtual void Release_Data() {}									// +0x0C 0x4585B0	// NAME 5 thunk confirmed; was Unknown_0C: (D10)
 	virtual bool Unknown_10() { return(true); }						// +0x10 0x4585D0 (the loader thread 0x458150 runs it)  // NAME 1: neutral (D10)

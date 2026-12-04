@@ -27,23 +27,25 @@ class RenderStateListClass	// NAME 2: the member RenderStateList of rs_track.cpp
 {
 public:
 	RenderStateListClass(INIClass &ini, const char *section, Unknown45C430Class *factory);	// 0x45BE40 (rs.ini's '<n>' entries: RST_ flags, then '<n>\STATE<i>' sections)  // NAME 1 [ini, section, factory]: neutral
-	RenderStateListClass(RenderStateListClass *source);				// 0x45C1B0  // NAME 1 [source]: neutral
+	RenderStateListClass(const RenderStateListClass &source);	// 0x45C1B0	// NAME 5 thunk probable [source 1]: the copy constructor lands on the order (the pointer forms miss)
 	RenderStateListClass();											// 0x45C270
 	virtual ~RenderStateListClass();								// +0x00 0x45C310 (deleting 0x45C0B0)
 	virtual void Unknown_04(float scale, const Vector3 &hsv);		// +0x04 0x45C990  // NAME 1 neutral [scale 2, hsv 2]: a placeholder kept; the parameters are what 0x45FFB0 passes
 	// the INI readers (this unused; 0x45A2D0-0x45A6F0, inlined into their callers too)
-	int Get_ID(INIClass &ini, const char *section);		// 0x45A2D0 ('ID', -1)	// NAME 5 thunk probable [ini 1, section 1]; was Unknown_45A2D0
-	int Unknown_45A300(INIClass &ini, const char *section, char *buffer);	// 0x45A300 ('FILE')  // NAME 3 agree qwen+sonnet [buffer]: neutral
 	void Unknown_45A340(const char *filename);						// 0x45A340 (the asset manager loads it)  // NAME 3 agree qwen+sonnet [filename]: neutral
-	int Unknown_45A370(INIClass &ini, const char *section, char *buffer);	// 0x45A370 ('OBJECT')	// NAME 3 agree qwen+sonnet [buffer]
-	int Unknown_45A3B0(INIClass &ini, const char *section, char *anim, char *suffix);	// 0x45A3B0 ('ANIM', 'SUFFIX'; strlen(anim))  // NAME 1 [anim, suffix]: the keys
-	int Unknown_45A430(INIClass &ini, const char *section, char *buffer);	// 0x45A430 ('BONE')	// NAME 3 agree qwen+sonnet [buffer]
+protected:
+	int Get_ID(INIClass &ini, const char *section);		// 0x45A2D0 ('ID', -1)	// NAME 5 thunk probable [ini 1, section 1]; was Unknown_45A2D0
+	int Get_File(INIClass &ini, const char *section, char buffer[]);	// 0x45A300 ('FILE')  // NAME 5 thunk confirmed [ini 1, section 1, buffer 2]; was Unknown_45A300: with Get_Object, Get_Bone and Get_Anim, protected and an array parameter (QAD)
+	int Get_Object(INIClass &ini, const char *section, char buffer[]);	// 0x45A370 ('OBJECT')	// NAME 5 thunk confirmed [ini 1, section 1, buffer 2]; was Unknown_45A370
+	int Get_Anim(INIClass &ini, const char *section, char anim[], char suffix[]);	// 0x45A3B0 ('ANIM', 'SUFFIX'; strlen(anim))  // NAME 5 thunk confirmed [ini 1, section 1, anim 1, suffix 1]; was Unknown_45A3B0: the keys
+	int Get_Bone(INIClass &ini, const char *section, char buffer[]);	// 0x45A430 ('BONE')	// NAME 5 thunk confirmed [ini 1, section 1, buffer 2]; was Unknown_45A430
 	int Get_Next(INIClass &ini, const char *section);		// 0x45A470 ('NEXT', -1)	// NAME 5 thunk probable; was Unknown_45A470
 	int Get_Link(INIClass &ini, const char *section);		// 0x45A4A0 ('LINK', -1)	// NAME 5 thunk probable; was Unknown_45A4A0
-	int Unknown_45A4D0(INIClass &ini, const char *section);		// 0x45A4D0 ('MESSAGE', 0)
-	protected: float Get_Duration(INIClass &ini, const char *section); public:		// 0x45A500 ('DURATION', 0)  // NAME 5: thunk order probable, binary.md 5.11
+	unsigned long Get_Message(INIClass &ini, const char *section);		// 0x45A4D0 ('MESSAGE', 0)	// NAME 5 thunk probable [ini 1, section 1]; was Unknown_45A4D0: protected, unsigned long (the makers take the message as unsigned long too)
+	float Get_Duration(INIClass &ini, const char *section);		// 0x45A500 ('DURATION', 0)  // NAME 5 thunk probable [ini 1, section 1]: thunk order probable, binary.md 5.11
 	unsigned int Get_Flags(INIClass &ini, const char *section);	// 0x45A530 (the RS_ flags)	// NAME 5 thunk probable; was Unknown_45A530
 	char *Get_Init_String(INIClass &ini, const char *section);		// 0x45A6F0 ('INITSTR', allocated)	// NAME 3 agree qwen+sonnet; was Unknown_45A6F0
+public:
 	RenderStateClass *Unknown_45A720(int id);						// 0x45A720  // NAME 1 [id]: neutral
 	RenderStateClass *Unknown_45A750(int id);						// 0x45A750  // NAME 1 [id]: neutral
 	RenderStateClass *Get_Render_State(int id);						// 0x45A7E0 (rs_robj.cpp's NextRenderState and source state)  // NAME 3 agree qwen+sonnet [id 1 neutral]; was Unknown_45A7E0: neutral
@@ -53,21 +55,21 @@ public:
 	void Unknown_45A9F0(RsTrackClass *owner);						// 0x45A9F0  // NAME 1 [owner]: neutral
 	void Unknown_45AA40(void *value, bool recursive);				// 0x45AA40  // NAME 1 [value, recursive]: Set_User_Data's
 	// the state makers, one pair per rs.ini TYPE (0x45C430's dispatch)
-	RenderStateClass *Unknown_45AA80(int id, int link_id, unsigned int flags, const char *name, int next_id, float duration);	// 0x45AA80 ('object': rs_robj.cpp's state)
-	RenderStateClass *Unknown_45AB20(INIClass &ini, const char *section, int id);	// 0x45AB20 ('object')
-	RenderStateClass *Unknown_45ACD0(int id, int link_id, unsigned int flags, const char *anim, const char *suffix, int next_id, HAnimComboDataClass *combo);	// 0x45ACD0 ('anim': rs_hanim.h's state 0x4596A0)  // NAME 1 [anim, suffix, combo]: the keys
-	RenderStateClass *Unknown_45AD90(INIClass &ini, const char *section, int id);	// 0x45AD90 ('anim')
-	RenderStateClass *Unknown_45B1E0(int id, int link_id, unsigned int flags, int message);	// 0x45B1E0 ('message': RenderStateMessageClass)  // NAME 1 [message]: the key
-	RenderStateClass *Unknown_45B280(INIClass &ini, const char *section, int id);	// 0x45B280 ('message')
-	RenderStateClass *Unknown_45B300(int id, int link_id, unsigned int flags);	// 0x45B300 ('link': 0x45A090's state)
-	RenderStateClass *Unknown_45B390(INIClass &ini, const char *section, int id);	// 0x45B390 ('link')
-	RenderStateClass *Unknown_45B3E0(int id, int link_id, unsigned int flags, int message, const char *sound);	// 0x45B3E0 ('sound': 0x45F390's state)  // NAME 1 [sound]: the key
-	RenderStateClass *Unknown_45B480(INIClass &ini, const char *section, int id);	// 0x45B480 ('sound')
+	RenderStateClass *Add_Render_State_Render_Obj(int id, int link_id, unsigned int flags, char *name, int next_id, float duration);	// 0x45AA80 ('object': rs_robj.cpp's state)	// NAME 5 thunk confirmed [id 1, link_id 1, flags 1, name 1, next_id 1, duration 1]; was Unknown_45AA80: the overload of the INI maker's name, char *name
+	RenderStateClass *Add_Render_State_Render_Obj(INIClass &ini, const char *section, int id);	// 0x45AB20 ('object')	// NAME 5 thunk confirmed [ini 1, section 1, id 1]; was Unknown_45AB20: the seven INI makers land together (Add_Render_State_<type>)
+	RenderStateClass *Add_Render_State_HAnim(int id, int link_id, unsigned int flags, char *anim, char *suffix, int next_id, HAnimComboDataClass *combo);	// 0x45ACD0 ('anim': rs_hanim.h's state 0x4596A0)  // NAME 5 thunk confirmed [id 1, link_id 1, flags 1, anim 1, suffix 1, next_id 1, combo 1]; was Unknown_45ACD0: the keys
+	RenderStateClass *Add_Render_State_HAnim(INIClass &ini, const char *section, int id);	// 0x45AD90 ('anim')	// NAME 5 thunk confirmed [ini 1, section 1, id 1]; was Unknown_45AD90
+	RenderStateClass *Add_Render_State_Message(int id, int link_id, unsigned int flags, unsigned long message);	// 0x45B1E0 ('message': RenderStateMessageClass)  // NAME 5 thunk confirmed [id 1, link_id 1, flags 1, message 1]; was Unknown_45B1E0: the key
+	RenderStateClass *Add_Render_State_Message(INIClass &ini, const char *section, int id);	// 0x45B280 ('message')	// NAME 5 thunk confirmed [ini 1, section 1, id 1]; was Unknown_45B280
+	RenderStateClass *Add_Render_State_Link(int id, int link_id, unsigned int flags);	// 0x45B300 ('link': 0x45A090's state)	// NAME 5 thunk confirmed [id 1, link_id 1, flags 1]; was Unknown_45B300
+	RenderStateClass *Add_Render_State_Link(INIClass &ini, const char *section, int id);	// 0x45B390 ('link')	// NAME 5 thunk confirmed [ini 1, section 1, id 1]; was Unknown_45B390
+	RenderStateClass *Add_Render_State_Sound(int id, int link_id, unsigned int flags, unsigned long message, char *sound);	// 0x45B3E0 ('sound': 0x45F390's state)  // NAME 5 thunk confirmed [id 1, link_id 1, flags 1, message 1, sound 1]; was Unknown_45B3E0: the key
+	RenderStateClass *Add_Render_State_Sound(INIClass &ini, const char *section, int id);	// 0x45B480 ('sound')	// NAME 5 thunk confirmed [ini 1, section 1, id 1]; was Unknown_45B480
 	RenderStateClass *Create_Effect_Pass_State(const char *filename, int link_id, unsigned int flags, int id, int next_id);	// 0x45B550 ('effect_pass': reads the file's Effect_Pass_Description)  // NAME 3 agree qwen+sonnet [filename 3 agree]; was Unknown_45B550: the key
-	RenderStateClass *Unknown_45B990(INIClass &ini, const char *section, int id);	// 0x45B990 ('effect_pass')
-	RenderStateClass *Unknown_45BAB0(int id, int link_id, unsigned int flags, const char *name, int next_id, float duration, const char *bone, int message);	// 0x45BAB0 ('bone': RenderStateBoneClass by name)
-	RenderStateClass *Unknown_45BB70(int id, int link_id, unsigned int flags, RenderObjClass *robj, int next_id, float duration, const char *bone, int message);	// 0x45BB70 (no caller: by model)
-	RenderStateClass *Unknown_45BC30(INIClass &ini, const char *section, int id);	// 0x45BC30 ('bone')
+	RenderStateClass *Add_Render_State_Effect_Pass(INIClass &ini, const char *section, int id);	// 0x45B990 ('effect_pass')	// NAME 5 thunk confirmed [ini 1, section 1, id 1]; was Unknown_45B990
+	RenderStateClass *Add_Render_State_Bone(int id, int link_id, unsigned int flags, char *name, int next_id, float duration, char *bone, unsigned long message);	// 0x45BAB0 ('bone': RenderStateBoneClass by name)	// NAME 5 thunk confirmed [id 1, link_id 1, flags 1, name 1, next_id 1, duration 1, bone 1, message 1]; was Unknown_45BAB0
+	RenderStateClass *Add_Render_State_Bone(int id, int link_id, unsigned int flags, RenderObjClass *robj, int next_id, float duration, char *bone, unsigned long message);	// 0x45BB70 (no caller: by model)	// NAME 5 thunk confirmed [id 1, link_id 1, flags 1, robj 1, next_id 1, duration 1, bone 1, message 1]; was Unknown_45BB70
+	RenderStateClass *Add_Render_State_Bone(INIClass &ini, const char *section, int id);	// 0x45BC30 ('bone')	// NAME 5 thunk confirmed [ini 1, section 1, id 1]; was Unknown_45BC30
 	void Unknown_45C8B0();											// 0x45C8B0 (no caller: every state's Unknown_0C)  // NAME 1: neutral (D10)
 	void Unknown_45C8E0(int id);									// 0x45C8E0 (no caller: one state's Unknown_0C)
 	void Unknown_45C920();											// 0x45C920 (no caller: every state's Unknown_10)
@@ -94,11 +96,11 @@ extern Unknown45C430Class TheRenderStateFactory;							// 0xBDC0A0 (rs_list.cpp;
 class RenderStateRenderObjClass : public RenderStateClass  // NAME 5: thunk order A, binary.md 5.11
 {
 public:
-	RenderStateRenderObjClass(const RenderStateListClass *list, int id, int link_id, unsigned int flags, const char *name, int next_id, float duration);	// 0x45E5F0  // NAME 1 [name, next_id, duration]: the members they set
+	RenderStateRenderObjClass(const RenderStateListClass *list, int id, int link_id, unsigned int flags, char *name, int next_id, float duration);	// 0x45E5F0  // NAME 5 thunk probable [list 2, id 1, link_id 1, flags 1, name 1, next_id 1, duration 1]: lands on the order with char *name (the members they set)
 	RenderStateRenderObjClass(const RenderStateListClass *list, int id, int link_id, unsigned int flags, RenderObjClass *robj, int next_id, float duration);	// 0x45E880  // NAME 5: thunk order confirmed, binary.md 5.11
 	RenderStateRenderObjClass(const RenderStateListClass *list, const RenderStateRenderObjClass &source);	// 0x45E9F0  // NAME 5: thunk order confirmed, binary.md 5.11
 	virtual ~RenderStateRenderObjClass();									// 0x45EC00 (deleting 0x45E850)
-	virtual RenderStateClass *Unknown_04(RenderStateListClass *list);	// +0x04 0x45EB70
+	virtual RenderStateClass *Clone(const RenderStateListClass *list) const;	// +0x04 0x45EB70	// NAME 5 thunk confirmed [list 2]; was Unknown_04
 	virtual void Release_Data();										// +0x0C 0x45EF10 (drops a model it can load again)	// NAME 5 thunk confirmed; was Unknown_0C: (D10)
 	virtual bool Unknown_10();										// +0x10 0x45EF80 (loads the model)  // NAME 1: neutral (D10)
 	virtual void Unknown_14(RsTrackClass *owner);					// +0x14 0x45EE50
@@ -122,11 +124,11 @@ public:
 class RenderStateBoneClass : public RenderStateRenderObjClass  // NAME 5: thunk order A, binary.md 5.11
 {
 public:
-	RenderStateBoneClass(const RenderStateListClass *list, int id, int link_id, unsigned int flags, const char *name, int next_id, float duration, const char *bone_path, int arg);	// 0x458710  // NAME 1 [bone_path, arg]: what 0x458B20 passes on
-	RenderStateBoneClass(const RenderStateListClass *list, int id, int link_id, unsigned int flags, RenderObjClass *robj, int next_id, float duration, const char *bone_path, int arg);	// 0x4588A0
+	RenderStateBoneClass(const RenderStateListClass *list, int id, int link_id, unsigned int flags, char *name, int next_id, float duration, char *bone_path, unsigned long arg);	// 0x458710  // NAME 5 thunk probable [list 2, id 1, link_id 1, flags 1, name 1, next_id 1, duration 1, bone_path 1, arg 1]: lands on the order with char * strings and an unsigned long message (what 0x458B20 passes on)
+	RenderStateBoneClass(const RenderStateListClass *list, int id, int link_id, unsigned int flags, RenderObjClass *robj, int next_id, float duration, char *bone_path, unsigned long arg);	// 0x4588A0	// NAME 5 thunk probable [list 2, id 1, link_id 1, flags 1, robj 1, next_id 1, duration 1, bone_path 1, arg 1]: lands on the order with char *bone_path (the last type is open at the tail: int, unsigned int and unsigned long all land; unsigned long as 0x458710)
 	RenderStateBoneClass(const RenderStateListClass *list, const RenderStateBoneClass &source);	// 0x458810  // NAME 5: thunk order probable, binary.md 5.11
 	virtual ~RenderStateBoneClass();									// 0x458A60 (deleting 0x4587E0)
-	virtual RenderStateClass *Unknown_04(RenderStateListClass *list);	// +0x04 0x458970
+	virtual RenderStateClass *Clone(const RenderStateListClass *list) const;	// +0x04 0x458970	// NAME 5 thunk confirmed [list 2]; was Unknown_04
 	virtual void Unknown_14(RsTrackClass *owner);					// +0x14 0x458B20
 	virtual void Unknown_18(RsTrackClass *owner);					// +0x18 0x458B70
 	virtual void Unknown_1C(RsTrackClass *owner);					// +0x1C 0x458BC0
@@ -144,16 +146,16 @@ class MaterialPassClass;
 class RenderStateEffectPassClass : public RenderStateClass	// NAME 3 agree qwen+sonnet; was Unknown458C10Class: neutral (D10); rs.ini TYPE 'effect_pass' (rs_eff_p.cpp, 0x34 bytes; the client's debug text names it RenderStateEffectPassClass)
 {
 public:
-	RenderStateEffectPassClass(RenderStateListClass *list, int id, int link_id, unsigned int flags, bool two_sided, bool hidden, const char *texture, bool a, bool b, ShaderClass shader);	// 0x458C10  // NAME 1 [two_sided, hidden, texture, a, b, shader]: rs_list.cpp's keys
-	RenderStateEffectPassClass(RenderStateListClass *list, const RenderStateEffectPassClass &source);	// 0x458DD0
+	RenderStateEffectPassClass(const RenderStateListClass *list, int id, int link_id, unsigned int flags, bool two_sided, bool hidden, char *texture, bool a, bool b, ShaderClass shader);	// 0x458C10  // NAME 5 thunk probable [list 2, id 1, link_id 1, flags 1, two_sided 1, hidden 1, texture 1, a 1, b 1, shader 1]: lands on the order with the const list and char *texture (rs_list.cpp's keys)
+	RenderStateEffectPassClass(const RenderStateListClass *list, const RenderStateEffectPassClass &source);	// 0x458DD0	// NAME 5 thunk probable [list 2, source 1]: lands on the order with the const list
 	virtual ~RenderStateEffectPassClass();									// 0x458F10 (deleting 0x458DA0)
-	virtual RenderStateClass *Unknown_04(RenderStateListClass *list);	// +0x04 0x458FA0
+	virtual RenderStateClass *Clone(const RenderStateListClass *list) const;	// +0x04 0x458FA0	// NAME 5 thunk confirmed [list 2]; was Unknown_04
 	virtual void Unknown_14(RsTrackClass *owner);					// +0x14 0x459030
 	virtual void Unknown_18(RsTrackClass *owner);					// +0x18 0x459060
 	virtual void Unknown_28(RsTrackClass *owner, RenderInfoClass &rinfo);	// +0x28 0x459080  // NAME 1 neutral [owner 2, rinfo 2]: RenderStateClass's
 	virtual void Unknown_2C(RsTrackClass *owner, RenderInfoClass &rinfo);	// +0x2C 0x4590F0  // NAME 1 neutral [owner 2, rinfo 2]: RenderStateClass's
-	void Unknown_459120(TextureMapperClass *mapper);				// 0x459120  // NAME 3 agree qwen+sonnet [mapper]: what rs_list.cpp hands it
-	TextureMapperClass *Unknown_459170();							// 0x459170
+	void Set_Mapper(TextureMapperClass *mapper);	// 0x459120  // NAME 5 thunk probable [mapper 2]; was Unknown_459120: what rs_list.cpp hands it
+	TextureMapperClass *Get_Mapper();	// 0x459170	// NAME 5 thunk probable; was Unknown_459170
 
 	MaterialPassClass *MaterialPass;								// +0x2C
 	bool TwoSided;													// +0x30
@@ -163,7 +165,7 @@ public:
 class RenderStateScrollingEffectPassClass : public RenderStateEffectPassClass	// NAME 3 agree qwen+sonnet; was Unknown4591A0Class: neutral (D10); rs_eff_p.cpp
 {
 public:
-	RenderStateScrollingEffectPassClass(RenderStateListClass *list, int id, int link_id, unsigned int flags, int next_id, bool two_sided, bool hidden, const char *texture, int a, int b, ShaderClass shader, float cycle_time, float start_v, float end_v);
+	RenderStateScrollingEffectPassClass(RenderStateListClass *list, int id, int link_id, unsigned int flags, int next_id, bool two_sided, bool hidden, char *texture, int a, int b, ShaderClass shader, float cycle_time, float start_v, float end_v);	// 0x4591A0	// NAME 1 neutral [list 2, id 1, link_id 1, flags 1, next_id 1, two_sided 2, hidden 2, texture 2, a 1, b 1, shader 2, cycle_time 2, start_v 2, end_v 2]: the class name is a vote (the constructor misses the order under it); texture is char * as the base constructor takes it
 	RenderStateScrollingEffectPassClass(RenderStateListClass *list, const RenderStateScrollingEffectPassClass &source);
 	virtual ~RenderStateScrollingEffectPassClass();
 	virtual void Unknown_18(RsTrackClass *owner);
@@ -190,7 +192,7 @@ public:
 	RenderStateMessageClass(const RenderStateListClass *list, int id, int link_id, unsigned int flags, int message);	// 0x45D840  // NAME 1 [message]: the key
 	RenderStateMessageClass(const RenderStateListClass *list, const RenderStateMessageClass &source);	// 0x45D8C0
 	virtual ~RenderStateMessageClass();									// 0x45D990 (deleting 0x45D890)
-	virtual RenderStateClass *Unknown_04(RenderStateListClass *list);	// +0x04 0x45D900
+	virtual RenderStateClass *Clone(const RenderStateListClass *list) const;	// +0x04 0x45D900	// NAME 5 thunk confirmed [list 2]; was Unknown_04: the override of RenderStateClass::Clone (its own slot misses: the class name is a vote, not the client's)
 	virtual void Unknown_14(RsTrackClass *owner);					// +0x14 0x45D9B0
 	// (the bodies are inline at the end of rs_list.cpp: emitted after its templates, the maker 0x45B1E0 calls the constructor)
 

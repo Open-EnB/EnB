@@ -11,7 +11,7 @@
 
 
 // @0x458C10
-RenderStateEffectPassClass::RenderStateEffectPassClass(RenderStateListClass *list, int id, int link_id, unsigned int flags, bool two_sided, bool hidden, const char *texture, bool a, bool b, ShaderClass shader) :
+RenderStateEffectPassClass::RenderStateEffectPassClass(const RenderStateListClass *list, int id, int link_id, unsigned int flags, bool two_sided, bool hidden, char *texture, bool a, bool b, ShaderClass shader) :
 	RenderStateClass(list, id, link_id, flags),
 	MaterialPass(new MaterialPassClass()),
 	TwoSided(two_sided),
@@ -32,7 +32,7 @@ RenderStateEffectPassClass::RenderStateEffectPassClass(RenderStateListClass *lis
 }
 
 // @0x458DD0
-RenderStateEffectPassClass::RenderStateEffectPassClass(RenderStateListClass *list, const RenderStateEffectPassClass &source) :
+RenderStateEffectPassClass::RenderStateEffectPassClass(const RenderStateListClass *list, const RenderStateEffectPassClass &source) :
 	RenderStateClass(list, source),
 	MaterialPass(new MaterialPassClass()),
 	TwoSided(source.TwoSided),
@@ -56,7 +56,7 @@ RenderStateEffectPassClass::~RenderStateEffectPassClass()
 }
 
 // @0x458FA0
-RenderStateClass *RenderStateEffectPassClass::Unknown_04(RenderStateListClass *list)
+RenderStateClass *RenderStateEffectPassClass::Clone(const RenderStateListClass *list) const
 {
 	return new RenderStateEffectPassClass(list, *this);
 }
@@ -93,19 +93,19 @@ void RenderStateEffectPassClass::Unknown_2C(RsTrackClass *owner, RenderInfoClass
 }
 
 // @0x459120
-void RenderStateEffectPassClass::Unknown_459120(TextureMapperClass *mapper)
+void RenderStateEffectPassClass::Set_Mapper(TextureMapperClass *mapper)
 {
 	MaterialPass->Peek_Material()->Set_Mapper(mapper);
 }
 
 // @0x459170
-TextureMapperClass *RenderStateEffectPassClass::Unknown_459170()
+TextureMapperClass *RenderStateEffectPassClass::Get_Mapper()
 {
 	return MaterialPass->Peek_Material()->Get_Mapper();
 }
 
 // @0x4591A0
-RenderStateScrollingEffectPassClass::RenderStateScrollingEffectPassClass(RenderStateListClass *list, int id, int link_id, unsigned int flags, int next_id, bool two_sided, bool hidden, const char *texture, int a, int b, ShaderClass shader, float cycle_time, float start_v, float end_v) :
+RenderStateScrollingEffectPassClass::RenderStateScrollingEffectPassClass(RenderStateListClass *list, int id, int link_id, unsigned int flags, int next_id, bool two_sided, bool hidden, char *texture, int a, int b, ShaderClass shader, float cycle_time, float start_v, float end_v) :
 	RenderStateEffectPassClass(list, id, link_id, flags, two_sided, hidden, texture, 1, 1, shader),
 	CurrentTime(0.0f),
 	NextID(next_id),

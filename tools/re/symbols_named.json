@@ -22198,5 +22198,263 @@
   "symbol": "?Get_Member_Slot@GroupInterface@@QAEHH@Z",
   "evidence": "thunk order (D290, builder GM 2026-12-04, tryname.py): `?Get_Member_Slot@GroupInterface@@AAEHH@Z` hashes into the slot's near part; 3 names x 6 forms tried, chance 0.0066; the tree declares it public (QAE)",
   "replaces": "?Unknown_596040@GroupInterface@@QAEHH@Z"
+ },
+ {
+  "address": "0x458710",
+  "symbol": "??0RenderStateBoneClass@@QAE@PBVRenderStateListClass@@HHIPADHM1K@Z",
+  "evidence": "the thunk order (binary.md 5.11): the constructor hashes into its slot's near part with the const list pointer / char * strings / the copy by const reference (run 2026-12-04, AP1 ctors.py / ctorv.py)",
+  "replaces": "??0RenderStateBoneClass@@QAE@PBVRenderStateListClass@@HHIPBDHM1H@Z"
+ },
+ {
+  "address": "0x4588A0",
+  "symbol": "??0RenderStateBoneClass@@QAE@PBVRenderStateListClass@@HHIPAVRenderObjClass@@HMPADK@Z",
+  "evidence": "the thunk order (binary.md 5.11): the constructor hashes into its slot's near part with the const list pointer / char * strings / the copy by const reference (run 2026-12-04, AP1 ctors.py / ctorv.py)",
+  "replaces": "??0RenderStateBoneClass@@QAE@PBVRenderStateListClass@@HHIPAVRenderObjClass@@HMPBDH@Z"
+ },
+ {
+  "address": "0x458970",
+  "symbol": "?Clone@RenderStateBoneClass@@UBEPAVRenderStateClass@@PBVRenderStateListClass@@@Z",
+  "evidence": "the thunk order (binary.md 5.11): RenderState*::Clone(const RenderStateListClass *) const hashes into the near part of 6 of the 7 overrides' slots, chance 3.3e-19 (run 2026-12-04, SL families.md / AP1)",
+  "replaces": "?Unknown_04@RenderStateBoneClass@@UAEPAVRenderStateClass@@PAVRenderStateListClass@@@Z"
+ },
+ {
+  "address": "0x458C10",
+  "symbol": "??0RenderStateEffectPassClass@@QAE@PBVRenderStateListClass@@HHI_N1PAD11VShaderClass@@@Z",
+  "evidence": "the thunk order (binary.md 5.11): the constructor hashes into its slot's near part with the const list pointer / char * strings / the copy by const reference (run 2026-12-04, AP1 ctors.py / ctorv.py)",
+  "replaces": "??0RenderStateEffectPassClass@@QAE@PAVRenderStateListClass@@HHI_N1PBD11VShaderClass@@@Z"
+ },
+ {
+  "address": "0x458DD0",
+  "symbol": "??0RenderStateEffectPassClass@@QAE@PBVRenderStateListClass@@ABV0@@Z",
+  "evidence": "the thunk order (binary.md 5.11): the constructor hashes into its slot's near part with the const list pointer / char * strings / the copy by const reference (run 2026-12-04, AP1 ctors.py / ctorv.py)",
+  "replaces": "??0RenderStateEffectPassClass@@QAE@PAVRenderStateListClass@@ABV0@@Z"
+ },
+ {
+  "address": "0x458FA0",
+  "symbol": "?Clone@RenderStateEffectPassClass@@UBEPAVRenderStateClass@@PBVRenderStateListClass@@@Z",
+  "evidence": "the thunk order (binary.md 5.11): RenderState*::Clone(const RenderStateListClass *) const hashes into the near part of 6 of the 7 overrides' slots, chance 3.3e-19 (run 2026-12-04, SL families.md / AP1)",
+  "replaces": "?Unknown_04@RenderStateEffectPassClass@@UAEPAVRenderStateClass@@PAVRenderStateListClass@@@Z"
+ },
+ {
+  "address": "0x459120",
+  "symbol": "?Set_Mapper@RenderStateEffectPassClass@@QAEXPAVTextureMapperClass@@@Z",
+  "evidence": "the thunk order (binary.md 5.11): the plain rename hashes into the slot's near part (run 2026-12-04, SL hits.tsv, chance 0.002)",
+  "replaces": "?Unknown_459120@RenderStateEffectPassClass@@QAEXPAVTextureMapperClass@@@Z"
+ },
+ {
+  "address": "0x459170",
+  "symbol": "?Get_Mapper@RenderStateEffectPassClass@@QAEPAVTextureMapperClass@@XZ",
+  "evidence": "the thunk order (binary.md 5.11): the plain rename hashes into the slot's near part (run 2026-12-04, SL hits.tsv, chance 0.002)",
+  "replaces": "?Unknown_459170@RenderStateEffectPassClass@@QAEPAVTextureMapperClass@@XZ"
+ },
+ {
+  "address": "0x4591A0",
+  "symbol": "??0RenderStateScrollingEffectPassClass@@QAE@PAVRenderStateListClass@@HHIH_N1PADHHVShaderClass@@MMM@Z",
+  "evidence": "the thunk order (binary.md 5.11): the constructor hashes into its slot's near part with the const list pointer / char * strings / the copy by const reference (run 2026-12-04, AP1 ctors.py / ctorv.py)",
+  "replaces": "??0RenderStateScrollingEffectPassClass@@QAE@PAVRenderStateListClass@@HHIH_N1PBDHHVShaderClass@@MMM@Z"
+ },
+ {
+  "address": "0x4596A0",
+  "symbol": "??0RenderStateHAnimClass@@QAE@PBVRenderStateListClass@@HHIPAD1HPAVHAnimComboDataClass@@@Z",
+  "evidence": "the thunk order (binary.md 5.11): the constructor hashes into its slot's near part with the const list pointer / char * strings / the copy by const reference (run 2026-12-04, AP1 ctors.py / ctorv.py)",
+  "replaces": "??0RenderStateHAnimClass@@QAE@PBVRenderStateListClass@@HHIPBD1HPAVHAnimComboDataClass@@@Z"
+ },
+ {
+  "address": "0x4598B0",
+  "symbol": "?Clone@RenderStateHAnimClass@@UBEPAVRenderStateClass@@PBVRenderStateListClass@@@Z",
+  "evidence": "the thunk order (binary.md 5.11): RenderState*::Clone(const RenderStateListClass *) const hashes into the near part of 6 of the 7 overrides' slots, chance 3.3e-19 (run 2026-12-04, SL families.md / AP1)",
+  "replaces": "?Unknown_04@RenderStateHAnimClass@@UAEPAVRenderStateClass@@PAVRenderStateListClass@@@Z"
+ },
+ {
+  "address": "0x45A090",
+  "symbol": "??0RenderStateLinkClass@@QAE@PBVRenderStateListClass@@HHI@Z",
+  "evidence": "the thunk order (binary.md 5.11): the constructor hashes into its slot's near part with the const list pointer / char * strings / the copy by const reference (run 2026-12-04, AP1 ctors.py / ctorv.py)",
+  "replaces": "??0RenderStateLinkClass@@QAE@PAVRenderStateListClass@@HHI@Z"
+ },
+ {
+  "address": "0x45A100",
+  "symbol": "??0RenderStateLinkClass@@QAE@PBVRenderStateListClass@@ABV0@@Z",
+  "evidence": "the thunk order (binary.md 5.11): the constructor hashes into its slot's near part with the const list pointer / char * strings / the copy by const reference (run 2026-12-04, AP1 ctors.py / ctorv.py)",
+  "replaces": "??0RenderStateLinkClass@@QAE@PAVRenderStateListClass@@ABV0@@Z"
+ },
+ {
+  "address": "0x45A130",
+  "symbol": "?Clone@RenderStateLinkClass@@UBEPAVRenderStateClass@@PBVRenderStateListClass@@@Z",
+  "evidence": "the thunk order (binary.md 5.11): RenderState*::Clone(const RenderStateListClass *) const hashes into the near part of 6 of the 7 overrides' slots, chance 3.3e-19 (run 2026-12-04, SL families.md / AP1)",
+  "replaces": "?Unknown_04@RenderStateLinkClass@@UAEPAVRenderStateClass@@PAVRenderStateListClass@@@Z"
+ },
+ {
+  "address": "0x45A2D0",
+  "symbol": "?Get_ID@RenderStateListClass@@IAEHAAVINIClass@@PBD@Z",
+  "evidence": "the thunk order (binary.md 5.11): the INI readers hash into their slots' near parts as protected members with an array parameter (QAD), Get_Message returning unsigned long (run 2026-12-04, AP1 tails.py)",
+  "replaces": "?Get_ID@RenderStateListClass@@QAEHAAVINIClass@@PBD@Z"
+ },
+ {
+  "address": "0x45A300",
+  "symbol": "?Get_File@RenderStateListClass@@IAEHAAVINIClass@@PBDQAD@Z",
+  "evidence": "the thunk order (binary.md 5.11): the INI readers hash into their slots' near parts as protected members with an array parameter (QAD), Get_Message returning unsigned long (run 2026-12-04, AP1 tails.py)",
+  "replaces": "?Unknown_45A300@RenderStateListClass@@QAEHAAVINIClass@@PBDPAD@Z"
+ },
+ {
+  "address": "0x45A370",
+  "symbol": "?Get_Object@RenderStateListClass@@IAEHAAVINIClass@@PBDQAD@Z",
+  "evidence": "the thunk order (binary.md 5.11): the INI readers hash into their slots' near parts as protected members with an array parameter (QAD), Get_Message returning unsigned long (run 2026-12-04, AP1 tails.py)",
+  "replaces": "?Unknown_45A370@RenderStateListClass@@QAEHAAVINIClass@@PBDPAD@Z"
+ },
+ {
+  "address": "0x45A3B0",
+  "symbol": "?Get_Anim@RenderStateListClass@@IAEHAAVINIClass@@PBDQAD2@Z",
+  "evidence": "the thunk order (binary.md 5.11): the INI readers hash into their slots' near parts as protected members with an array parameter (QAD), Get_Message returning unsigned long (run 2026-12-04, AP1 tails.py)",
+  "replaces": "?Unknown_45A3B0@RenderStateListClass@@QAEHAAVINIClass@@PBDPAD2@Z"
+ },
+ {
+  "address": "0x45A430",
+  "symbol": "?Get_Bone@RenderStateListClass@@IAEHAAVINIClass@@PBDQAD@Z",
+  "evidence": "the thunk order (binary.md 5.11): the INI readers hash into their slots' near parts as protected members with an array parameter (QAD), Get_Message returning unsigned long (run 2026-12-04, AP1 tails.py)",
+  "replaces": "?Unknown_45A430@RenderStateListClass@@QAEHAAVINIClass@@PBDPAD@Z"
+ },
+ {
+  "address": "0x45A470",
+  "symbol": "?Get_Next@RenderStateListClass@@IAEHAAVINIClass@@PBD@Z",
+  "evidence": "the thunk order (binary.md 5.11): the INI readers hash into their slots' near parts as protected members with an array parameter (QAD), Get_Message returning unsigned long (run 2026-12-04, AP1 tails.py)",
+  "replaces": "?Get_Next@RenderStateListClass@@QAEHAAVINIClass@@PBD@Z"
+ },
+ {
+  "address": "0x45A4A0",
+  "symbol": "?Get_Link@RenderStateListClass@@IAEHAAVINIClass@@PBD@Z",
+  "evidence": "the thunk order (binary.md 5.11): the INI readers hash into their slots' near parts as protected members with an array parameter (QAD), Get_Message returning unsigned long (run 2026-12-04, AP1 tails.py)",
+  "replaces": "?Get_Link@RenderStateListClass@@QAEHAAVINIClass@@PBD@Z"
+ },
+ {
+  "address": "0x45A4D0",
+  "symbol": "?Get_Message@RenderStateListClass@@IAEKAAVINIClass@@PBD@Z",
+  "evidence": "the thunk order (binary.md 5.11): the INI readers hash into their slots' near parts as protected members with an array parameter (QAD), Get_Message returning unsigned long (run 2026-12-04, AP1 tails.py)",
+  "replaces": "?Unknown_45A4D0@RenderStateListClass@@QAEHAAVINIClass@@PBD@Z"
+ },
+ {
+  "address": "0x45A530",
+  "symbol": "?Get_Flags@RenderStateListClass@@IAEIAAVINIClass@@PBD@Z",
+  "evidence": "the thunk order (binary.md 5.11): the INI readers hash into their slots' near parts as protected members with an array parameter (QAD), Get_Message returning unsigned long (run 2026-12-04, AP1 tails.py)",
+  "replaces": "?Get_Flags@RenderStateListClass@@QAEIAAVINIClass@@PBD@Z"
+ },
+ {
+  "address": "0x45A6F0",
+  "symbol": "?Get_Init_String@RenderStateListClass@@IAEPADAAVINIClass@@PBD@Z",
+  "evidence": "the thunk order (binary.md 5.11): the INI readers hash into their slots' near parts as protected members with an array parameter (QAD), Get_Message returning unsigned long (run 2026-12-04, AP1 tails.py)",
+  "replaces": "?Get_Init_String@RenderStateListClass@@QAEPADAAVINIClass@@PBD@Z"
+ },
+ {
+  "address": "0x45AA80",
+  "symbol": "?Add_Render_State_Render_Obj@RenderStateListClass@@QAEPAVRenderStateClass@@HHIPADHM@Z",
+  "evidence": "the thunk order (binary.md 5.11): the seven INI makers hash into their slots' near parts as Add_Render_State_<type>(INIClass &, const char *, int) and the direct makers as their overloads with char * strings and an unsigned long message (run 2026-12-04, AP1 makers.py / direct.py)",
+  "replaces": "?Unknown_45AA80@RenderStateListClass@@QAEPAVRenderStateClass@@HHIPBDHM@Z"
+ },
+ {
+  "address": "0x45AB20",
+  "symbol": "?Add_Render_State_Render_Obj@RenderStateListClass@@QAEPAVRenderStateClass@@AAVINIClass@@PBDH@Z",
+  "evidence": "the thunk order (binary.md 5.11): the seven INI makers hash into their slots' near parts as Add_Render_State_<type>(INIClass &, const char *, int) and the direct makers as their overloads with char * strings and an unsigned long message (run 2026-12-04, AP1 makers.py / direct.py)",
+  "replaces": "?Unknown_45AB20@RenderStateListClass@@QAEPAVRenderStateClass@@AAVINIClass@@PBDH@Z"
+ },
+ {
+  "address": "0x45ACD0",
+  "symbol": "?Add_Render_State_HAnim@RenderStateListClass@@QAEPAVRenderStateClass@@HHIPAD0HPAVHAnimComboDataClass@@@Z",
+  "evidence": "the thunk order (binary.md 5.11): the seven INI makers hash into their slots' near parts as Add_Render_State_<type>(INIClass &, const char *, int) and the direct makers as their overloads with char * strings and an unsigned long message (run 2026-12-04, AP1 makers.py / direct.py)",
+  "replaces": "?Unknown_45ACD0@RenderStateListClass@@QAEPAVRenderStateClass@@HHIPBD0HPAVHAnimComboDataClass@@@Z"
+ },
+ {
+  "address": "0x45AD90",
+  "symbol": "?Add_Render_State_HAnim@RenderStateListClass@@QAEPAVRenderStateClass@@AAVINIClass@@PBDH@Z",
+  "evidence": "the thunk order (binary.md 5.11): the seven INI makers hash into their slots' near parts as Add_Render_State_<type>(INIClass &, const char *, int) and the direct makers as their overloads with char * strings and an unsigned long message (run 2026-12-04, AP1 makers.py / direct.py)",
+  "replaces": "?Unknown_45AD90@RenderStateListClass@@QAEPAVRenderStateClass@@AAVINIClass@@PBDH@Z"
+ },
+ {
+  "address": "0x45B1E0",
+  "symbol": "?Add_Render_State_Message@RenderStateListClass@@QAEPAVRenderStateClass@@HHIK@Z",
+  "evidence": "the thunk order (binary.md 5.11): the seven INI makers hash into their slots' near parts as Add_Render_State_<type>(INIClass &, const char *, int) and the direct makers as their overloads with char * strings and an unsigned long message (run 2026-12-04, AP1 makers.py / direct.py)",
+  "replaces": "?Unknown_45B1E0@RenderStateListClass@@QAEPAVRenderStateClass@@HHIH@Z"
+ },
+ {
+  "address": "0x45B280",
+  "symbol": "?Add_Render_State_Message@RenderStateListClass@@QAEPAVRenderStateClass@@AAVINIClass@@PBDH@Z",
+  "evidence": "the thunk order (binary.md 5.11): the seven INI makers hash into their slots' near parts as Add_Render_State_<type>(INIClass &, const char *, int) and the direct makers as their overloads with char * strings and an unsigned long message (run 2026-12-04, AP1 makers.py / direct.py)",
+  "replaces": "?Unknown_45B280@RenderStateListClass@@QAEPAVRenderStateClass@@AAVINIClass@@PBDH@Z"
+ },
+ {
+  "address": "0x45B300",
+  "symbol": "?Add_Render_State_Link@RenderStateListClass@@QAEPAVRenderStateClass@@HHI@Z",
+  "evidence": "the thunk order (binary.md 5.11): the seven INI makers hash into their slots' near parts as Add_Render_State_<type>(INIClass &, const char *, int) and the direct makers as their overloads with char * strings and an unsigned long message (run 2026-12-04, AP1 makers.py / direct.py)",
+  "replaces": "?Unknown_45B300@RenderStateListClass@@QAEPAVRenderStateClass@@HHI@Z"
+ },
+ {
+  "address": "0x45B390",
+  "symbol": "?Add_Render_State_Link@RenderStateListClass@@QAEPAVRenderStateClass@@AAVINIClass@@PBDH@Z",
+  "evidence": "the thunk order (binary.md 5.11): the seven INI makers hash into their slots' near parts as Add_Render_State_<type>(INIClass &, const char *, int) and the direct makers as their overloads with char * strings and an unsigned long message (run 2026-12-04, AP1 makers.py / direct.py)",
+  "replaces": "?Unknown_45B390@RenderStateListClass@@QAEPAVRenderStateClass@@AAVINIClass@@PBDH@Z"
+ },
+ {
+  "address": "0x45B3E0",
+  "symbol": "?Add_Render_State_Sound@RenderStateListClass@@QAEPAVRenderStateClass@@HHIKPAD@Z",
+  "evidence": "the thunk order (binary.md 5.11): the seven INI makers hash into their slots' near parts as Add_Render_State_<type>(INIClass &, const char *, int) and the direct makers as their overloads with char * strings and an unsigned long message (run 2026-12-04, AP1 makers.py / direct.py)",
+  "replaces": "?Unknown_45B3E0@RenderStateListClass@@QAEPAVRenderStateClass@@HHIHPBD@Z"
+ },
+ {
+  "address": "0x45B480",
+  "symbol": "?Add_Render_State_Sound@RenderStateListClass@@QAEPAVRenderStateClass@@AAVINIClass@@PBDH@Z",
+  "evidence": "the thunk order (binary.md 5.11): the seven INI makers hash into their slots' near parts as Add_Render_State_<type>(INIClass &, const char *, int) and the direct makers as their overloads with char * strings and an unsigned long message (run 2026-12-04, AP1 makers.py / direct.py)",
+  "replaces": "?Unknown_45B480@RenderStateListClass@@QAEPAVRenderStateClass@@AAVINIClass@@PBDH@Z"
+ },
+ {
+  "address": "0x45B990",
+  "symbol": "?Add_Render_State_Effect_Pass@RenderStateListClass@@QAEPAVRenderStateClass@@AAVINIClass@@PBDH@Z",
+  "evidence": "the thunk order (binary.md 5.11): the seven INI makers hash into their slots' near parts as Add_Render_State_<type>(INIClass &, const char *, int) and the direct makers as their overloads with char * strings and an unsigned long message (run 2026-12-04, AP1 makers.py / direct.py)",
+  "replaces": "?Unknown_45B990@RenderStateListClass@@QAEPAVRenderStateClass@@AAVINIClass@@PBDH@Z"
+ },
+ {
+  "address": "0x45BAB0",
+  "symbol": "?Add_Render_State_Bone@RenderStateListClass@@QAEPAVRenderStateClass@@HHIPADHM0K@Z",
+  "evidence": "the thunk order (binary.md 5.11): the seven INI makers hash into their slots' near parts as Add_Render_State_<type>(INIClass &, const char *, int) and the direct makers as their overloads with char * strings and an unsigned long message (run 2026-12-04, AP1 makers.py / direct.py)",
+  "replaces": "?Unknown_45BAB0@RenderStateListClass@@QAEPAVRenderStateClass@@HHIPBDHM0H@Z"
+ },
+ {
+  "address": "0x45BB70",
+  "symbol": "?Add_Render_State_Bone@RenderStateListClass@@QAEPAVRenderStateClass@@HHIPAVRenderObjClass@@HMPADK@Z",
+  "evidence": "the thunk order (binary.md 5.11): the seven INI makers hash into their slots' near parts as Add_Render_State_<type>(INIClass &, const char *, int) and the direct makers as their overloads with char * strings and an unsigned long message (run 2026-12-04, AP1 makers.py / direct.py)",
+  "replaces": "?Unknown_45BB70@RenderStateListClass@@QAEPAVRenderStateClass@@HHIPAVRenderObjClass@@HMPBDH@Z"
+ },
+ {
+  "address": "0x45BC30",
+  "symbol": "?Add_Render_State_Bone@RenderStateListClass@@QAEPAVRenderStateClass@@AAVINIClass@@PBDH@Z",
+  "evidence": "the thunk order (binary.md 5.11): the seven INI makers hash into their slots' near parts as Add_Render_State_<type>(INIClass &, const char *, int) and the direct makers as their overloads with char * strings and an unsigned long message (run 2026-12-04, AP1 makers.py / direct.py)",
+  "replaces": "?Unknown_45BC30@RenderStateListClass@@QAEPAVRenderStateClass@@AAVINIClass@@PBDH@Z"
+ },
+ {
+  "address": "0x45C1B0",
+  "symbol": "??0RenderStateListClass@@QAE@ABV0@@Z",
+  "evidence": "the thunk order (binary.md 5.11): the constructor hashes into its slot's near part with the const list pointer / char * strings / the copy by const reference (run 2026-12-04, AP1 ctors.py / ctorv.py)",
+  "replaces": "??0RenderStateListClass@@QAE@PAV0@@Z"
+ },
+ {
+  "address": "0x45D900",
+  "symbol": "?Clone@RenderStateMessageClass@@UBEPAVRenderStateClass@@PBVRenderStateListClass@@@Z",
+  "evidence": "the thunk order (binary.md 5.11): RenderState*::Clone(const RenderStateListClass *) const hashes into the near part of 6 of the 7 overrides' slots, chance 3.3e-19 (run 2026-12-04, SL families.md / AP1)",
+  "replaces": "?Unknown_04@RenderStateMessageClass@@UAEPAVRenderStateClass@@PAVRenderStateListClass@@@Z"
+ },
+ {
+  "address": "0x45E5F0",
+  "symbol": "??0RenderStateRenderObjClass@@QAE@PBVRenderStateListClass@@HHIPADHM@Z",
+  "evidence": "the thunk order (binary.md 5.11): the constructor hashes into its slot's near part with the const list pointer / char * strings / the copy by const reference (run 2026-12-04, AP1 ctors.py / ctorv.py)",
+  "replaces": "??0RenderStateRenderObjClass@@QAE@PBVRenderStateListClass@@HHIPBDHM@Z"
+ },
+ {
+  "address": "0x45EB70",
+  "symbol": "?Clone@RenderStateRenderObjClass@@UBEPAVRenderStateClass@@PBVRenderStateListClass@@@Z",
+  "evidence": "the thunk order (binary.md 5.11): RenderState*::Clone(const RenderStateListClass *) const hashes into the near part of 6 of the 7 overrides' slots, chance 3.3e-19 (run 2026-12-04, SL families.md / AP1)",
+  "replaces": "?Unknown_04@RenderStateRenderObjClass@@UAEPAVRenderStateClass@@PAVRenderStateListClass@@@Z"
+ },
+ {
+  "address": "0x45F5B0",
+  "symbol": "?Clone@RenderStateSoundClass@@UBEPAVRenderStateClass@@PBVRenderStateListClass@@@Z",
+  "evidence": "the thunk order (binary.md 5.11): RenderState*::Clone(const RenderStateListClass *) const hashes into the near part of 6 of the 7 overrides' slots, chance 3.3e-19 (run 2026-12-04, SL families.md / AP1)",
+  "replaces": "?Unknown_04@RenderStateSoundClass@@UAEPAVRenderStateClass@@PAVRenderStateListClass@@@Z"
  }
 ]

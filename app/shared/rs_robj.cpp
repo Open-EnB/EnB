@@ -75,7 +75,7 @@ static void Unknown_45E550(RenderObjClass *robj)	// NAME 1 [Unknown_45E550, robj
 
 
 // 0x45E5F0 (deleting destructor 0x45E850)
-RenderStateRenderObjClass::RenderStateRenderObjClass(const RenderStateListClass *list, int id, int link_id, unsigned int flags, const char *name, int next_id, float duration) :
+RenderStateRenderObjClass::RenderStateRenderObjClass(const RenderStateListClass *list, int id, int link_id, unsigned int flags, char *name, int next_id, float duration) :
 	RenderStateClass(list, id, link_id, flags),
 	RenderObjName(NULL),
 	RenderObj(NULL),
@@ -219,7 +219,7 @@ RenderStateRenderObjClass::RenderStateRenderObjClass(const RenderStateListClass 
 }
 
 // 0x45EB70: the copy into another list
-RenderStateClass *RenderStateRenderObjClass::Unknown_04(RenderStateListClass *list)
+RenderStateClass *RenderStateRenderObjClass::Clone(const RenderStateListClass *list) const
 {
 	return(new RenderStateRenderObjClass(list, *this));
 }

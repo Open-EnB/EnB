@@ -29,7 +29,7 @@ RenderStateSoundClass::RenderStateSoundClass(const RenderStateListClass *list, c
 	}
 }
 
-RenderStateClass *RenderStateSoundClass::Unknown_04(RenderStateListClass *list)
+RenderStateClass *RenderStateSoundClass::Clone(const RenderStateListClass *list) const
 {
 	return(new RenderStateSoundClass(list, *this));
 }

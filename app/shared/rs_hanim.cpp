@@ -31,7 +31,7 @@
 
 
 
-RenderStateHAnimClass::RenderStateHAnimClass(const RenderStateListClass *list, int id, int link_id, unsigned int flags, const char *hAnimName, const char *suffix, int next_id, HAnimComboDataClass *combo) :
+RenderStateHAnimClass::RenderStateHAnimClass(const RenderStateListClass *list, int id, int link_id, unsigned int flags, char *hAnimName, char *suffix, int next_id, HAnimComboDataClass *combo) :
 	RenderStateClass(list, id, link_id, flags),
 	Combo(true),
 	NextID(next_id),
@@ -60,7 +60,7 @@ RenderStateHAnimClass::RenderStateHAnimClass(const RenderStateListClass *list, c
 	Combo.Copy(&source.Combo);
 }
 
-RenderStateClass *RenderStateHAnimClass::Unknown_04(RenderStateListClass *list)
+RenderStateClass *RenderStateHAnimClass::Clone(const RenderStateListClass *list) const
 {
 	return(new RenderStateHAnimClass(list, *this));
 }

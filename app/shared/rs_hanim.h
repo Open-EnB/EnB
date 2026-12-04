@@ -17,10 +17,10 @@ class HTreeClass;
 class RenderStateHAnimClass : public RenderStateClass  // NAME 5: thunk order A, binary.md 5.11
 {
 public:
-	RenderStateHAnimClass(const RenderStateListClass *list, int id, int link_id, unsigned int flags, const char *hAnimName, const char *suffix, int next_id, HAnimComboDataClass *combo);	// 0x4596A0  // NAME 3 agree qwen+sonnet [hAnimName, suffix 1 neutral, next_id 1 neutral, combo 1 neutral]: the assert's text / rs_list.cpp's keys
+	RenderStateHAnimClass(const RenderStateListClass *list, int id, int link_id, unsigned int flags, char *hAnimName, char *suffix, int next_id, HAnimComboDataClass *combo);	// 0x4596A0  // NAME 5 thunk probable [list 2, id 1, link_id 1, flags 1, hAnimName 5 assert, suffix 1, next_id 1, combo 1]: the constructor lands on the order with the const list and char * strings (the assert's text / rs_list.cpp's keys)
 	RenderStateHAnimClass(const RenderStateListClass *list, const RenderStateHAnimClass &source);	// 0x4597E0  // NAME 5: thunk order probable, binary.md 5.11
 	virtual ~RenderStateHAnimClass();									// 0x459940 (deleting 0x4597B0)
-	virtual RenderStateClass *Unknown_04(RenderStateListClass *list);	// +0x04 0x4598B0
+	virtual RenderStateClass *Clone(const RenderStateListClass *list) const;	// +0x04 0x4598B0	// NAME 5 thunk confirmed [list 2]; was Unknown_04
 	virtual void Unknown_14(RsTrackClass *owner);					// +0x14 0x459D50 (finds the animation for the owner's model)
 	virtual void Unknown_18(RsTrackClass *owner);					// +0x18 0x459FA0
 	virtual void Unknown_30(RsTrackClass *owner, float seconds);	// +0x30 0x459B10 (steps the frame)

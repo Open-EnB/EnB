@@ -17,7 +17,7 @@ RenderStateMessageClass::RenderStateMessageClass(const RenderStateListClass *lis
 }
 
 // 0x45D900
-RenderStateClass *RenderStateMessageClass::Unknown_04(RenderStateListClass *list)
+RenderStateClass *RenderStateMessageClass::Clone(const RenderStateListClass *list) const
 {
 	return(new RenderStateMessageClass(list, *this));
 }

@@ -17,7 +17,7 @@
 #include "..\..\wwlib\nstrdup.h"
 
 // 0x458710 (deleting destructor 0x4587E0)
-RenderStateBoneClass::RenderStateBoneClass(const RenderStateListClass *list, int id, int link_id, unsigned int flags, const char *name, int next_id, float duration, const char *bone_path, int arg) :
+RenderStateBoneClass::RenderStateBoneClass(const RenderStateListClass *list, int id, int link_id, unsigned int flags, char *name, int next_id, float duration, char *bone_path, unsigned long arg) :
 	RenderStateRenderObjClass(list, id, link_id, flags, name, next_id, duration),
 	Unknown48(arg)
 {
@@ -41,7 +41,7 @@ RenderStateBoneClass::RenderStateBoneClass(const RenderStateListClass *list, con
 }
 
 // 0x4588A0
-RenderStateBoneClass::RenderStateBoneClass(const RenderStateListClass *list, int id, int link_id, unsigned int flags, RenderObjClass *robj, int next_id, float duration, const char *bone_path, int arg) :
+RenderStateBoneClass::RenderStateBoneClass(const RenderStateListClass *list, int id, int link_id, unsigned int flags, RenderObjClass *robj, int next_id, float duration, char *bone_path, unsigned long arg) :
 	RenderStateRenderObjClass(list, id, link_id, flags, robj, next_id, duration),
 	Unknown48(arg)
 {
@@ -53,7 +53,7 @@ RenderStateBoneClass::RenderStateBoneClass(const RenderStateListClass *list, int
 }
 
 // 0x458970: the copy into another list
-RenderStateClass *RenderStateBoneClass::Unknown_04(RenderStateListClass *list)
+RenderStateClass *RenderStateBoneClass::Clone(const RenderStateListClass *list) const
 {
 	return(new RenderStateBoneClass(list, *this));
 }
