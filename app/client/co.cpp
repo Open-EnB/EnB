@@ -2320,17 +2320,17 @@ void ClientObjectClass::Unknown_6FEF70(SubPartsPacket *packet)
 
 
 
-// (Get_Name 0x6FF4B0 and Get_Display_Name 0x6FF7A0 each pick Name or Owner with auxdata.h's set find, one call per field: each implicit AuxDataName takes its own slot, the client's four)
+// (Get_Name 0x6FF4B0 and Get_Display_Name 0x6FF7A0 pick Name or Owner, Owner first for type 1, in one conditional expression on the inline Unknown_6F5A40(): the client tests the type with its movsx / dec / je, and the four implicit AuxDataName temporaries of the one full expression take a slot each (the client's four, frame 0xD0 in Get_Name; an if / else on it gives the same code with the arms' slots shared, frame 0x68, and a switch (Type) one inline call fewer: Get_Name's assign then inlines its last _Eos, which the client calls))
 
 
-// 0x6FF4B0 the object's name: Name, else Owner (Owner first for type 1), else "Unknown"  // NOT EXACT: inline-budget, res 4 (the name read through DeltaString::Get() as Get_Display_Name's: the finds, Casts and the inlined assign as the client's; ours inlines the assign's last _Eos, the client calls it: one inline call short. The pick as an if on the inline Unknown_6F5A40() gives the code but shares the arms' AuxDataName slots, frame 0x68 against 0xD0; B1 w5-w5d)
+// 0x6FF4B0 the object's name: Name, else Owner (Owner first for type 1), else "Unknown" (the name read through DeltaString::Get(), as Get_Display_Name's)
 void ClientObjectClass::Get_Name(std::string &name)
 {
 	DeltaString *t;	// NAME 1 neutral [t 1]: the set field
-	switch (Type) {
-		default: t = Unknown_Find_Set_Field<DeltaString>((DeltaContainer *)AuxData, "Name"); if (!t) t = Unknown_Find_Set_Field<DeltaString>((DeltaContainer *)AuxData, "Owner"); break;
-		case 1: t = Unknown_Find_Set_Field<DeltaString>((DeltaContainer *)AuxData, "Owner"); if (!t) t = Unknown_Find_Set_Field<DeltaString>((DeltaContainer *)AuxData, "Name"); break;
-	}
+	!Unknown_6F5A40() ? ((t = Unknown_Find_Set_Field<DeltaString>((DeltaContainer *)AuxData, "Name")) || (t = Unknown_Find_Set_Field<DeltaString>((DeltaContainer *)AuxData, "Owner"))) : ((t = Unknown_Find_Set_Field<DeltaString>((DeltaContainer *)AuxData, "Owner")) || (t = Unknown_Find_Set_Field<DeltaString>((DeltaContainer *)AuxData, "Name")));
+
+
+
 	name = t ? t->Get() : "Unknown";
 
 
@@ -2606,14 +2606,14 @@ void ClientObjectClass::Unknown_7009A0(bool on, bool force)
 }
 
 
-// 0x6FF7A0 the name label: the object's name, behind its Title or Rank for a type other than 0 (the Name / Owner pick written in, as Get_Name's)
+// 0x6FF7A0 the name label: the object's name, behind its Title or Rank for a type other than 0 (the Name / Owner pick as Get_Name's)
 void ClientObjectClass::Get_Display_Name(std::string &text)
 {
 	DeltaString *t;	// NAME 1 neutral [t 1]: the set field
-	switch (Type) {
-		default: t = Unknown_Find_Set_Field<DeltaString>((DeltaContainer *)AuxData, "Name"); if (!t) t = Unknown_Find_Set_Field<DeltaString>((DeltaContainer *)AuxData, "Owner"); break;
-		case 1: t = Unknown_Find_Set_Field<DeltaString>((DeltaContainer *)AuxData, "Owner"); if (!t) t = Unknown_Find_Set_Field<DeltaString>((DeltaContainer *)AuxData, "Name"); break;
-	}
+	!Unknown_6F5A40() ? ((t = Unknown_Find_Set_Field<DeltaString>((DeltaContainer *)AuxData, "Name")) || (t = Unknown_Find_Set_Field<DeltaString>((DeltaContainer *)AuxData, "Owner"))) : ((t = Unknown_Find_Set_Field<DeltaString>((DeltaContainer *)AuxData, "Owner")) || (t = Unknown_Find_Set_Field<DeltaString>((DeltaContainer *)AuxData, "Name")));
+
+
+
 	const char *name = t ? t->Get() : "Unknown";	// NAME 2 builder: the picked Name / Owner text
 	if (Type == 0) {
 		text = std::string(name);
