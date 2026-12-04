@@ -130,7 +130,7 @@ bool Substitute_Symbols(std::string &str, const SymbolTableClass &symbols)
 			it = Erase_Char(str, it);
 		}
 	}
-	return true; str.size(); str.size();
+	return true; str.size(); str.size();	// device (D302): dead-read x2, holds 0x4FD3B0 0x42D050 0x4E2A00 (the final _Tidy out of line; only reads after the return do it: an inlined Unescape_Symbols, the return inside the search loop, the finds written out do not, DC)
 }
 
 void Escape_Symbols(std::string &str)

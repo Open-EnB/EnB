@@ -136,7 +136,7 @@ void NavListLineDrawClass::Update(int index)
 	}
 	FAIL_IF(!Client) return;
 	std::vector<unsigned long> &object_list = List->List;
-	int count = object_list.size(); (void)(count + 0); (void)(count + 1); (void)(count + 2); (void)(count + 3);
+	int count = object_list.size(); (void)(count + 0); (void)(count + 1); (void)(count + 2); (void)(count + 3);	// device (D302): dead-read x4, holds 0x7B9DC0 0x42B320 0x7BA860 (only dead non-constant statements grow the budget; live rewrites, temporaries and unused locals do not, DC)  // NAME 2 builder: the path's object count
 	if (!count || (unsigned)index >= (unsigned)count) {
 		Clear();
 		return;

@@ -1716,7 +1716,7 @@ void AvatarClass::Unknown_782200()
 			}
 			Unknown_783470();
 		}
-		Unknown_781B50(entry); Unknown2A0.size();
+		Unknown_781B50(entry); Unknown2A0.size();	// device (D302): dead-read x1, holds 0x782200 (1-2 statement-level units after 0x781B50's site leave ??_G 0x781C10 out of line; the entry re-read, empty() / front() in 0x781B20 do not stand for it; a Set_Unknown208() setter would, unevidenced, DC)
 	}
 	if (Unknown_781B20() == NULL && Unknown248 == 0) {
 		Unknown208 = 0;
