@@ -503,16 +503,16 @@ void ShardInterface::Unknown_617660(bool named)
 }
 
 
-// The four dead size() reads spend VC6's inline budget so that clear()'s erase and insert(at, 1, x) stay out of
-// line (0x617F70, 0x617B70) as in the client (workflow.md 3.1: 4 or 5 reads match, 2-3 or 6 do not).
+// The one-element insert(at, x) spends two units of VC6's inline budget, two dead size() reads the other two (the final
+// ~list's it++ and erase(it) out of line as the client; 0 or 1 read: 17; any place in the function, NI 2026-12-04).
 // @0x6176F0
 void ShardInterface::Unknown_6176F0()
 {
 	SortedGalaxies.clear();
-	SortedGalaxies.size();
-	SortedGalaxies.size();
-	SortedGalaxies.size();
-	SortedGalaxies.size();
+	SortedGalaxies.size(); SortedGalaxies.size();	// device (D302): dead-read x2, holds 0x6176F0
+
+
+
 	std::list<LoginGalaxyClass> galaxies(LoginTask->Galaxies);
 	for (std::list<LoginGalaxyClass>::iterator it = galaxies.begin(); it != galaxies.end(); it++) {
 		LoginGalaxyClass galaxy = *it;
@@ -522,7 +522,7 @@ void ShardInterface::Unknown_6176F0()
 		}
 		LoginGalaxyClass entry(galaxy);
 		if (entry.Unknown5C != 0) {
-			SortedGalaxies.insert(at, 1, entry);
+			SortedGalaxies.insert(at, entry);
 		}
 	}
 	Unknown_616DA0();
