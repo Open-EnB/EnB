@@ -138,7 +138,7 @@ struct UnknownLerpStruct	// NAME 1: neutral (D10)
 		return(StartValue + (int)((float)(time - StartTime) / (float)(EndTime - StartTime) * (int)(EndValue - StartValue)));
 	}
 
-	void Change(unsigned int time, unsigned int value);	// (inline in 0x716140: from the value at that time, 2 ms a unit)  // NAME 2 [Change, time, value]: what it does
+	void Change(unsigned int time, unsigned int value);	// (inline in 0x716140: from the value at that time, 2 ms a unit)  // NAME 1 neutral [Change 2 builder, time 2 builder, value 2 builder]: what it does
 
 	unsigned int StartTime;		// +0x00  // NAME 2: what it holds
 	unsigned int StartValue;	// +0x04  // NAME 3 agree qwen+sonnet: what it holds
@@ -159,14 +159,14 @@ inline void UnknownLerpStruct::Change(unsigned int time, unsigned int value)
 class ShipPositionalStateClass : public UnknownB027A0Class  // NAME 5: thunk order A, binary.md 5.11
 {
 public:
-	ShipPositionalStateClass(int time, AdvancedPositionalUpdatePacketClass *packet);	// 0x715EF0  // NAME 1 [time, packet]: what the handler passes
+	ShipPositionalStateClass(unsigned int time, AdvancedPositionalUpdatePacketClass *packet);	// 0x715EF0  // NAME 5 thunk confirmed [time 2 builder, packet 1 neutral]: the unsigned time: the constructor is on the thunk order only so (bucket 4134 between 4132 and 4138; int gives 8121); what the handler passes
 	ShipPositionalStateClass(SpaceClientClass *client, FormationPositionalUpdatePacketClass *packet);	// 0x716080  // NAME 1 [client, packet]: what the handler passes
-	void Unknown_716140(int time, AdvancedPositionalUpdatePacketClass *packet);	// 0x716140  // NAME 1 [time, packet]: what the handler passes
+	void Update(unsigned int time, AdvancedPositionalUpdatePacketClass *packet);	// 0x716140  // NAME 5 thunk probable [time 2 builder, packet 1 neutral]; was Unknown_716140: hits with the unsigned time (2 forms tried, chance 0.0007; AP2, run 2026-12-04); what the handler passes
 	void Unknown_716220(SpaceClientClass *client, FormationPositionalUpdatePacketClass *packet);	// 0x716220  // NAME 1 [client, packet]: what the handler passes
-	bool Unknown_716390(AdvancedPositionalUpdatePacketClass *packet, StateNode *extrap, int time, int other_time);	// 0x716390  // NAME 1 [packet, extrap, time, other_time]: neutral
-	bool Unknown_716400(StateNode *extrap, int time, int other_time);	// 0x716400  // NAME 1 [extrap, time, other_time]: neutral
-	bool Unknown_7165D0(AdvancedPositionalUpdatePacketClass *packet, StateNode *extrap, unsigned int time, unsigned int other_time);	// 0x7165D0  // NAME 1 [packet, extrap, time, other_time]: neutral
-	bool Unknown_7166A0(StateNode *extrap, int time, int other_time);	// 0x7166A0  // NAME 1 [extrap, time, other_time]: neutral
+	bool Unknown_716390(AdvancedPositionalUpdatePacketClass *packet, StateNode *extrap, unsigned int time, unsigned int other_time);	// 0x716390  // NAME 1 neutral [packet 1 neutral, extrap 1 neutral, time 2 builder, other_time 2 builder]: neutral
+	bool Unknown_716400(StateNode *extrap, unsigned int time, unsigned int other_time);	// 0x716400  // NAME 1 neutral [extrap 1 neutral, time 2 builder, other_time 2 builder]: neutral
+	bool Unknown_7165D0(AdvancedPositionalUpdatePacketClass *packet, StateNode *extrap, unsigned int time, unsigned int other_time);	// 0x7165D0  // NAME 1 neutral [packet 1 neutral, extrap 1 neutral, time 2 builder, other_time 2 builder]: neutral
+	bool Unknown_7166A0(StateNode *extrap, unsigned int time, unsigned int other_time);	// 0x7166A0  // NAME 1 neutral [extrap 1 neutral, time 2 builder, other_time 2 builder]: neutral
 
 	virtual int Get_Type() { return(8); }		// +0x04 0x715FB0
 	virtual Matrix3D Get_Current_Transform(unsigned int time);		// +0x08 0x716CA0  // NAME 5 thunk confirmed [time 2 builder]; was Unknown_08: the base's
@@ -175,9 +175,9 @@ public:
 	virtual Vector3 Get_Current_Rotation_Rate(unsigned int time);		// +0x14 0x716C30  // NAME 5 thunk confirmed [time 2 builder]; was Unknown_14: the base's
 	virtual Vector3 Predict_Position(unsigned int time);		// +0x1C 0x716DC0  // NAME 5 thunk confirmed [time 2 builder]; was Unknown_1C: the base's
 	virtual Matrix3D Predict_Transform(unsigned int time);		// +0x20 0x716E60  // NAME 5 thunk confirmed [time 2 builder]; was Unknown_20: the base's
-	virtual void Unknown_30(int time, AdvancedPositionalUpdatePacketClass *packet);	// +0x30 0x716760  // NAME 1 [time, packet]: what 0x716140 passes
-	virtual void Unknown_34(int time, AdvancedPositionalUpdatePacketClass *packet, unsigned int duration);	// +0x34 0x7168A0  // NAME 1 [time, packet, duration]: neutral (0, 500 or 5000)
-	virtual unsigned int Unknown_38(int time);	// +0x38 0x716F70 (the update period at that time)  // NAME 2 [time]: as Unknown_08's
+	virtual void Unknown_30(unsigned int time, AdvancedPositionalUpdatePacketClass *packet);	// +0x30 0x716760  // NAME 1 neutral [time 2 builder, packet 1 neutral]: what 0x716140 passes
+	virtual void Unknown_34(unsigned int time, AdvancedPositionalUpdatePacketClass *packet, unsigned int duration);	// +0x34 0x7168A0  // NAME 1 neutral [time 2 builder, packet 1 neutral, duration 1 neutral]: neutral (0, 500 or 5000)
+	virtual unsigned int Unknown_38(unsigned int time);	// +0x38 0x716F70 (the update period at that time)  // NAME 1 neutral [time 2 builder]: as Unknown_08's
 
 	UnknownLerpStruct UpdatePeriodLerp;					// +0x08 (0 to the packets' UpdatePeriod)  // NAME 3 agree qwen+sonnet; was Period: what it holds
 	bool IsPlayer;								// +0x18 (true in type 4)	// NAME 3 agree qwen+sonnet; was Unknown18
@@ -187,16 +187,16 @@ public:
 class PlayerPositionalStateClass : public ShipPositionalStateClass	// NAME 3 agree qwen+sonnet; was Unknown717010Class: neutral (D10)
 {
 public:
-	PlayerPositionalStateClass(int time, AdvancedPositionalUpdatePacketClass *packet);	// 0x717010  // NAME 1 [time, packet]: what the handler passes
+	PlayerPositionalStateClass(unsigned int time, AdvancedPositionalUpdatePacketClass *packet);	// 0x717010  // NAME 2 builder [time 2 builder, packet 1 neutral]: what the handler passes
 	PlayerPositionalStateClass(SpaceClientClass *client, FormationPositionalUpdatePacketClass *packet);	// 0x7171C0  // NAME 1 [client, packet]: what the handler passes
-	void Unknown_717290(AdvancedPositionalUpdatePacketClass *packet, int time);	// 0x717290  // NAME 1 [packet, time]: what the handler passes
+	void Unknown_717290(AdvancedPositionalUpdatePacketClass *packet, unsigned int time);	// 0x717290  // NAME 1 neutral [packet 1 neutral, time 2 builder]: what the handler passes
 	void Unknown_717400(FormationPositionalUpdatePacketClass *packet, SpaceClientClass *client);	// 0x717400  // NAME 1 [packet, client]: what the handler passes
-	void Unknown_717430(Vector2 *zband, AuxDataClass *aux_data, int time, float *turn, float *tilt, int *move_direction, bool fixed_speed);	// 0x717430 (sclient.cpp's input; '*move_direction == 0' on line 977)  // NAME 1 neutral [zband 2, aux_data 1, time 1, turn 1, tilt 1, move_direction 5 assert, fixed_speed 1]: sclient.cpp passes &ZBand (unread); '*move_direction == 0' is the client's assert
-	void Unknown_7179A0(Vector2 *zband, AuxDataClass *aux_data, int time, bool level, bool auto_level);	// 0x7179A0 (sclient.cpp's input: 0x745B20 ...)  // NAME 1 neutral [zband 2, aux_data 1, time 1, level 1, auto_level 1]: sclient.cpp passes &ZBand (unread)
+	void Unknown_717430(Vector2 *zband, AuxDataClass *aux_data, unsigned int time, float *turn, float *tilt, int *move_direction, bool fixed_speed);	// 0x717430 (sclient.cpp's input; '*move_direction == 0' on line 977)  // NAME 1 neutral [zband 2, aux_data 1, time 1, turn 1, tilt 1, move_direction 5 assert, fixed_speed 1]: sclient.cpp passes &ZBand (unread); '*move_direction == 0' is the client's assert
+	void Unknown_7179A0(Vector2 *zband, AuxDataClass *aux_data, unsigned int time, bool level, bool auto_level);	// 0x7179A0 (sclient.cpp's input: 0x745B20 ...)  // NAME 1 neutral [zband 2, aux_data 1, time 1, level 1, auto_level 1]: sclient.cpp passes &ZBand (unread)
 
 	virtual int Get_Type() { return(4); }		// +0x04 0x7170F0
-	virtual void Unknown_34(int time, AdvancedPositionalUpdatePacketClass *packet, unsigned int duration);	// +0x34 0x717CC0  // NAME 1 [time, packet, duration]: as the base's
-	virtual unsigned int Unknown_38(int time);	// +0x38 0x717ED0 (0)  // NAME 2 [time]: as the base's
+	virtual void Unknown_34(unsigned int time, AdvancedPositionalUpdatePacketClass *packet, unsigned int duration);	// +0x34 0x717CC0  // NAME 1 neutral [time 2 builder, packet 1 neutral, duration 1 neutral]: as the base's
+	virtual unsigned int Unknown_38(unsigned int time);	// +0x38 0x717ED0 (0)  // NAME 1 neutral [time 2 builder]: as the base's
 
 	unsigned int MovementID;					// +0x1C (the packet's)  // NAME 3 agree qwen+sonnet: the packet's MovementID
 	void Set_Input_Pending(bool pending) { InputPending = pending; } bool InputPending;	// +0x20 (set by the two input steps 0x717430 / 0x7179A0, which raise MovementID; cleared when 0x717290 takes a server update; while set, an update with a lower MovementID is dropped)  // NAME 2 builder [Set_Input_Pending, pending, InputPending]; was Unknown20: the setter is inline (no thunk slot), provisional: 0x7179A0 needs exactly one inline call after its lookups, and this is the member all four stores of the file write
@@ -208,7 +208,7 @@ public:
 class Unknown718160Class : public PositionalStateClass	// NAME 1: neutral (D10)
 {
 public:
-	Unknown718160Class(Vector3 start, Vector3 end, float speed, int time, PositionalStateClass *state);	// 0x718160  // NAME 2 [start, end, speed, time, state]: the members they set
+	Unknown718160Class(Vector3 start, Vector3 end, float speed, unsigned int time, PositionalStateClass *state);	// 0x718160  // NAME 1 neutral [start 2 builder, end 2 builder, speed 2 builder, time 2 builder, state 2 builder]: the members they set
 
 	virtual PositionalStateClass *Unknown_28() { return(State); }			// +0x28 0x7182A0
 	virtual void Set_Old_State(PositionalStateClass *state) { State = state; }	// +0x24 0x7182C0  // NAME 5 thunk probable [state 2 builder]; was Unknown_24: the base's
@@ -232,7 +232,7 @@ public:
 class Unknown718D70Class : public PositionalStateClass	// NAME 1: neutral (D10)
 {
 public:
-	Unknown718D70Class(int time, const Matrix3D &transform, PositionalStateClass *state);	// 0x718D70  // NAME 2 [time, transform, state]: the members they set
+	Unknown718D70Class(unsigned int time, const Matrix3D &transform, PositionalStateClass *state);	// 0x718D70  // NAME 1 neutral [time 2 builder, transform 2 builder, state 2 builder]: the members they set
 
 	virtual PositionalStateClass *Unknown_28() { return(State); }			// +0x28 0x718E60
 	virtual void Set_Old_State(PositionalStateClass *state) { State = state; }	// +0x24 0x718E80  // NAME 5 thunk probable [state 2 builder]; was Unknown_24: the base's
@@ -242,7 +242,7 @@ public:
 	virtual Vector3 Get_Current_Position(unsigned int time);		// +0x0C 0x718FA0 (Transform's translation)  // NAME 5 thunk confirmed [time 2 builder]; was Unknown_0C: the base's
 	virtual Vector3 Get_Current_Velocity(unsigned int time);		// +0x10 0x718FD0 (the velocity)  // NAME 5 thunk confirmed [time 2 builder]; was Unknown_10: the base's
 	virtual Vector3 Get_Current_Rotation_Rate(unsigned int time);		// +0x14 0x7190E0 (the spin)  // NAME 5 thunk confirmed [time 2 builder]; was Unknown_14: the base's
-	virtual void Unknown_30(int time, const Matrix3D &transform);	// +0x30 0x7191C0 (the new transform)  // NAME 2 [time, transform]: the members it sets
+	virtual void Unknown_30(unsigned int time, const Matrix3D &transform);	// +0x30 0x7191C0 (the new transform)  // NAME 1 neutral [time 2 builder, transform 2 builder]: the members it sets
 
 	PositionalStateClass *State;			// +0x04  // NAME 2: what it holds
 	int Time;						// +0x08  // NAME 2: what it holds
@@ -323,14 +323,14 @@ public:
 // and no caller found in the client: 0x714E10-0x7151D0 are its members, out of line in postate.cpp)
 struct Unknown714E10Struct	// NAME 1: neutral (D10)
 {
-	Matrix3D Get_Transform(int time);			// 0x714E10 (the orientation at the position at that time)  // NAME 3 agree qwen+sonnet [time 2 builder]; was Unknown_714E10: as the states'
-	Vector3 Unknown_714F40(int time);			// 0x714F40 (the position at that time)  // NAME 2 [time]: as the states'
-	Vector3 Get_Velocity(int time);			// 0x714FE0 (Velocity)  // NAME 3 agree qwen+sonnet [time 2 builder]; was Unknown_714FE0: as the states'
-	void Set_Transform(int time, const Matrix3D &transform);	// 0x715010  // NAME 3 agree qwen+sonnet [transform 2 builder, time 2 builder]; was Unknown_715010: the members it sets
-	void Set_Position(int time, const Vector3 &position);	// 0x715090  // NAME 3 agree qwen+sonnet [time 2 builder, position 2 builder]; was Unknown_715090: the members it sets
-	void Set_Orientation(int time, const Quaternion &orientation);	// 0x7150C0  // NAME 3 agree qwen+sonnet [time 2 builder, orientation 2 builder]; was Unknown_7150C0: the members it sets
-	void Set_Velocity(int time, const Vector3 &velocity);	// 0x7150F0 (from the position at that time)  // NAME 3 agree qwen+sonnet [time 2 builder, velocity 2 builder]; was Unknown_7150F0: the members it sets
-	Vector3 Unknown_7151D0(int time);			// 0x7151D0 (the same code as 0x714F40)  // NAME 2 [time]: as the states'
+	Matrix3D Get_Transform(unsigned int time);			// 0x714E10 (the orientation at the position at that time)  // NAME 3 agree qwen+sonnet [time 2 builder]; was Unknown_714E10: as the states'
+	Vector3 Unknown_714F40(unsigned int time);			// 0x714F40 (the position at that time)  // NAME 1 neutral [time 2 builder]: as the states'
+	Vector3 Get_Velocity(unsigned int time);			// 0x714FE0 (Velocity)  // NAME 3 agree qwen+sonnet [time 2 builder]; was Unknown_714FE0: as the states'
+	void Set_Transform(unsigned int time, const Matrix3D &transform);	// 0x715010  // NAME 3 agree qwen+sonnet [transform 2 builder, time 2 builder]; was Unknown_715010: the members it sets
+	void Set_Position(unsigned int time, const Vector3 &position);	// 0x715090  // NAME 3 agree qwen+sonnet [time 2 builder, position 2 builder]; was Unknown_715090: the members it sets
+	void Set_Orientation(unsigned int time, const Quaternion &orientation);	// 0x7150C0  // NAME 3 agree qwen+sonnet [time 2 builder, orientation 2 builder]; was Unknown_7150C0: the members it sets
+	void Set_Velocity(unsigned int time, const Vector3 &velocity);	// 0x7150F0 (from the position at that time)  // NAME 3 agree qwen+sonnet [time 2 builder, velocity 2 builder]; was Unknown_7150F0: the members it sets
+	Vector3 Unknown_7151D0(unsigned int time);			// 0x7151D0 (the same code as 0x714F40)  // NAME 1 neutral [time 2 builder]: as the states'
 
 	int Unknown00;					// +0x00
 	Quaternion Orientation;			// +0x04  // NAME 2: what it holds

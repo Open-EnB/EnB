@@ -437,11 +437,11 @@ bool AdvancedPositionalUpdatePacketClass::Process_Packet(void *instance)
 			} return(true);
 		} else {
 			if (object->PositionalState && object->PositionalState->Get_Type() == 8) {
-				ShipPositionalStateClass *ship = (ShipPositionalStateClass *)object->PositionalState; ship->Unknown_716140(sclient->CurrentTime, this);
+				ShipPositionalStateClass *ship = (ShipPositionalStateClass *)object->PositionalState; ship->Update(sclient->CurrentTime, this);	// NAME 2 builder: the object's ship state
 			} else if (object->PositionalState && object->PositionalState->Is_Client_Side()) {
 				PositionalStateClass *state = object->PositionalState->Unknown_28();
 				if (state && state->Get_Type() == 8) {
-					((ShipPositionalStateClass *)state)->Unknown_716140(sclient->CurrentTime, this);
+					((ShipPositionalStateClass *)state)->Update(sclient->CurrentTime, this);
 				} else {
 					delete state;
 					object->PositionalState->Set_Old_State(new ShipPositionalStateClass(sclient->CurrentTime, this));

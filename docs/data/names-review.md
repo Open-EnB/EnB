@@ -7,11 +7,11 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 
 | Score | Meaning | Names | Of them in the old form |
 |---|---|---|---|
-| 5 | the client names it (a string, RTTI, an assert, `__FILE__`, the thunk order) | 2270 | 645 |
+| 5 | the client names it (a string, RTTI, an assert, `__FILE__`, the thunk order) | 2272 | 645 |
 | 4 | unused | 0 | 0 |
 | 3 | two models agree, and the name follows the conventions | 6288 | 0 |
-| 2 | one namer's description of what it is or does | 7560 | 3120 |
-| 1 | does not describe: a placeholder, a filler name (untagged declarations score 1 too: declcensus.py) | 18223 | 5070 |
+| 2 | one namer's description of what it is or does | 7581 | 3103 |
+| 1 | does not describe: a placeholder, a filler name (untagged declarations score 1 too: declcensus.py) | 18212 | 5040 |
 
 ## For review (score 3 and below)
 
@@ -1903,7 +1903,6 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `requests` | `app/client/cpacket.cpp:419` | what it counts |
 | 1 | `Unknown_717290` | `app/client/cpacket.cpp:425` | untagged neutral name |
 | 1 | `Unknown_28` | `app/client/cpacket.cpp:427` | untagged neutral name |
-| 1 | `Unknown_716140` | `app/client/cpacket.cpp:440` | untagged neutral name |
 | 1 | `Unknown_718080` | `app/client/cpacket.cpp:590` | untagged neutral name |
 | 1 | `Unknown_6E9490` | `app/client/cpacket.cpp:614` | untagged neutral name |
 | 1 | `Unknown_64` | `app/client/cpacket.cpp:625` | untagged neutral name |
@@ -5072,7 +5071,6 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown_18` | `app/client/postate.cpp:267` | untagged neutral name |
 | 1 | `Unknown_715C20` | `app/client/postate.cpp:301` | untagged neutral name |
 | 1 | `Unknown7125F0Class` | `app/client/postate.cpp:305` | untagged neutral name |
-| 1 | `Unknown_716140` | `app/client/postate.cpp:334` | untagged neutral name |
 | 1 | `Unknown_30` | `app/client/postate.cpp:337` | untagged neutral name |
 | 1 | `UnknownLerpStruct` | `app/client/postate.cpp:341` | untagged neutral name |
 | 1 | `Unknown_716220` | `app/client/postate.cpp:346` | untagged neutral name |
@@ -5098,6 +5096,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown_718080` | `app/client/postate.cpp:1091` | untagged neutral name |
 | 1 | `Unknown718160Class` | `app/client/postate.cpp:1100` | untagged neutral name |
 | 1 | `x` | `app/client/postate.cpp:1167` | neutral |
+| 1 | `t` | `app/client/postate.cpp:1169` | neutral |
 | 1 | `Unknown718D70Class` | `app/client/postate.cpp:1204` | untagged neutral name |
 | 1 | `state` | `app/client/postate.h:42` | neutral |
 | 1 | `packet` | `app/client/postate.h:57` | what the handler passes |
@@ -5116,49 +5115,35 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `client` | `app/client/postate.h:115` | what the handler passes |
 | 1 | `Unknown_718080` | `app/client/postate.h:115` | untagged neutral name |
 | 1 | `UnknownLerpStruct` | `app/client/postate.h:125` | neutral (D10) |
-| 1 | `time` | `app/client/postate.h:162` | what the handler passes |
-| 1 | `packet` | `app/client/postate.h:162` | what the handler passes |
+| 1 | `Change` | `app/client/postate.h:141` | neutral: what it does |
+| 1 | `packet` | `app/client/postate.h:162` | neutral: parameter of ShipPositionalStateClass |
 | 1 | `client` | `app/client/postate.h:163` | what the handler passes |
 | 1 | `packet` | `app/client/postate.h:163` | what the handler passes |
-| 1 | `time` | `app/client/postate.h:164` | what the handler passes |
-| 1 | `packet` | `app/client/postate.h:164` | what the handler passes |
-| 1 | `Unknown_716140` | `app/client/postate.h:164` | untagged neutral name |
+| 1 | `packet` | `app/client/postate.h:164` | neutral: parameter of Update |
 | 1 | `client` | `app/client/postate.h:165` | what the handler passes |
 | 1 | `packet` | `app/client/postate.h:165` | what the handler passes |
 | 1 | `Unknown_716220` | `app/client/postate.h:165` | untagged neutral name |
-| 1 | `packet` | `app/client/postate.h:166` | neutral |
-| 1 | `extrap` | `app/client/postate.h:166` | neutral |
-| 1 | `time` | `app/client/postate.h:166` | neutral |
-| 1 | `other_time` | `app/client/postate.h:166` | neutral |
-| 1 | `Unknown_716390` | `app/client/postate.h:166` | untagged neutral name |
-| 1 | `extrap` | `app/client/postate.h:167` | neutral |
-| 1 | `time` | `app/client/postate.h:167` | neutral |
-| 1 | `other_time` | `app/client/postate.h:167` | neutral |
-| 1 | `Unknown_716400` | `app/client/postate.h:167` | untagged neutral name |
-| 1 | `packet` | `app/client/postate.h:168` | neutral |
-| 1 | `extrap` | `app/client/postate.h:168` | neutral |
-| 1 | `time` | `app/client/postate.h:168` | neutral |
-| 1 | `other_time` | `app/client/postate.h:168` | neutral |
-| 1 | `Unknown_7165D0` | `app/client/postate.h:168` | untagged neutral name |
-| 1 | `extrap` | `app/client/postate.h:169` | neutral |
-| 1 | `time` | `app/client/postate.h:169` | neutral |
-| 1 | `other_time` | `app/client/postate.h:169` | neutral |
-| 1 | `Unknown_7166A0` | `app/client/postate.h:169` | untagged neutral name |
-| 1 | `time` | `app/client/postate.h:178` | what 0x716140 passes |
-| 1 | `packet` | `app/client/postate.h:178` | what 0x716140 passes |
-| 1 | `Unknown_30` | `app/client/postate.h:178` | untagged neutral name |
-| 1 | `time` | `app/client/postate.h:179` | neutral (0, 500 or 5000) |
-| 1 | `packet` | `app/client/postate.h:179` | neutral (0, 500 or 5000) |
-| 1 | `duration` | `app/client/postate.h:179` | neutral (0, 500 or 5000) |
-| 1 | `Unknown_34` | `app/client/postate.h:179` | untagged neutral name |
-| 1 | `Unknown_38` | `app/client/postate.h:180` | untagged neutral name |
-| 1 | `time` | `app/client/postate.h:190` | what the handler passes |
-| 1 | `packet` | `app/client/postate.h:190` | what the handler passes |
+| 1 | `Unknown_716390` | `app/client/postate.h:166` | neutral: neutral |
+| 1 | `packet` | `app/client/postate.h:166` | neutral: parameter of Unknown_716390 |
+| 1 | `extrap` | `app/client/postate.h:166` | neutral: parameter of Unknown_716390 |
+| 1 | `Unknown_716400` | `app/client/postate.h:167` | neutral: neutral |
+| 1 | `extrap` | `app/client/postate.h:167` | neutral: parameter of Unknown_716400 |
+| 1 | `Unknown_7165D0` | `app/client/postate.h:168` | neutral: neutral |
+| 1 | `packet` | `app/client/postate.h:168` | neutral: parameter of Unknown_7165D0 |
+| 1 | `extrap` | `app/client/postate.h:168` | neutral: parameter of Unknown_7165D0 |
+| 1 | `Unknown_7166A0` | `app/client/postate.h:169` | neutral: neutral |
+| 1 | `extrap` | `app/client/postate.h:169` | neutral: parameter of Unknown_7166A0 |
+| 1 | `Unknown_30` | `app/client/postate.h:178` | neutral: what 0x716140 passes |
+| 1 | `packet` | `app/client/postate.h:178` | neutral: parameter of Unknown_30 |
+| 1 | `Unknown_34` | `app/client/postate.h:179` | neutral: neutral (0, 500 or 5000) |
+| 1 | `packet` | `app/client/postate.h:179` | neutral: parameter of Unknown_34 |
+| 1 | `duration` | `app/client/postate.h:179` | neutral: parameter of Unknown_34 |
+| 1 | `Unknown_38` | `app/client/postate.h:180` | neutral: as Unknown_08's |
+| 1 | `packet` | `app/client/postate.h:190` | neutral: parameter of PlayerPositionalStateClass |
 | 1 | `client` | `app/client/postate.h:191` | what the handler passes |
 | 1 | `packet` | `app/client/postate.h:191` | what the handler passes |
-| 1 | `packet` | `app/client/postate.h:192` | what the handler passes |
-| 1 | `time` | `app/client/postate.h:192` | what the handler passes |
-| 1 | `Unknown_717290` | `app/client/postate.h:192` | untagged neutral name |
+| 1 | `Unknown_717290` | `app/client/postate.h:192` | neutral: what the handler passes |
+| 1 | `packet` | `app/client/postate.h:192` | neutral: parameter of Unknown_717290 |
 | 1 | `packet` | `app/client/postate.h:193` | what the handler passes |
 | 1 | `client` | `app/client/postate.h:193` | what the handler passes |
 | 1 | `Unknown_717400` | `app/client/postate.h:193` | untagged neutral name |
@@ -5173,17 +5158,21 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `time` | `app/client/postate.h:195` | neutral: parameter of Unknown_7179A0 |
 | 1 | `level` | `app/client/postate.h:195` | neutral: parameter of Unknown_7179A0 |
 | 1 | `auto_level` | `app/client/postate.h:195` | neutral: parameter of Unknown_7179A0 |
-| 1 | `time` | `app/client/postate.h:198` | as the base's |
-| 1 | `packet` | `app/client/postate.h:198` | as the base's |
-| 1 | `duration` | `app/client/postate.h:198` | as the base's |
+| 1 | `Unknown_34` | `app/client/postate.h:198` | neutral: as the base's |
+| 1 | `packet` | `app/client/postate.h:198` | neutral: parameter of Unknown_34 |
+| 1 | `duration` | `app/client/postate.h:198` | neutral: parameter of Unknown_34 |
+| 1 | `Unknown_38` | `app/client/postate.h:199` | neutral: as the base's |
 | 1 | `Unknown24` | `app/client/postate.h:203` | untagged neutral name |
 | 1 | `Unknown718160Class` | `app/client/postate.h:208` | neutral (D10) |
+| 1 | `Unknown718160Class` | `app/client/postate.h:211` | neutral: the members they set |
 | 1 | `Unknown_28` | `app/client/postate.h:213` | untagged neutral name |
 | 1 | `Unknown718D70Class` | `app/client/postate.h:232` | neutral (D10) |
+| 1 | `Unknown718D70Class` | `app/client/postate.h:235` | neutral: the members they set |
+| 1 | `Unknown_30` | `app/client/postate.h:245` | neutral: the members it sets |
 | 1 | `Unknown_715360` | `app/client/postate.h:279` | untagged neutral name |
 | 1 | `Unknown714E10Struct` | `app/client/postate.h:324` | neutral (D10) |
-| 1 | `Unknown_714F40` | `app/client/postate.h:327` | untagged neutral name |
-| 1 | `Unknown_7151D0` | `app/client/postate.h:333` | untagged neutral name |
+| 1 | `Unknown_714F40` | `app/client/postate.h:327` | neutral: as the states' |
+| 1 | `Unknown_7151D0` | `app/client/postate.h:333` | neutral: as the states' |
 | 1 | `Unknown00` | `app/client/postate.h:335` | untagged neutral name |
 | 1 | `Unknown_7633E0` | `app/client/proj_decal_manager.cpp:49` | untagged neutral name |
 | 1 | `Unknown_7633E0` | `app/client/proj_decal_manager.h:36` | untagged neutral name |
@@ -18990,6 +18979,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `Register_Key` | `app/client/control_keys_manager.h:164` | describes what it does |
 | 2 | `Reset_Keys` | `app/client/control_keys_manager.h:166` | describes what it does |
 | 2 | `cpacket.cpp` | `app/client/cpacket.cpp:75` | the class id the handlers test |
+| 2 | `ship` | `app/client/cpacket.cpp:440` | builder: the object's ship state |
 | 2 | `track` | `app/client/cpacket.cpp:1288` | builder |
 | 2 | `client_sent` | `app/client/cpacket.cpp:1348` | builder: the packet's ClientSent (+0xC) widened |
 | 2 | `debug` | `app/client/cpacket.cpp:1358` | builder: the client's DebugMode read into a local |
@@ -20360,6 +20350,10 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `view` | `app/client/pip_scene.h:37` | builder: parameter of Add_To_View |
 | 2 | `Peek_Client` | `app/client/pip_scene.h:40` | builder: the FAIL_IF's |
 | 2 | `View` | `app/client/pip_scene.h:47` | the FAIL_IF's '!view' |
+| 2 | `elapsed` | `app/client/postate.cpp:116` | builder: the time since Time |
+| 2 | `elapsed` | `app/client/postate.cpp:155` | builder: the time since Time |
+| 2 | `start` | `app/client/postate.cpp:446` | builder: the blend's start time |
+| 2 | `start` | `app/client/postate.cpp:1067` | builder: the blend's start time |
 | 2 | `position` | `app/client/postate.cpp:1166` | builder: the position now |
 | 2 | `postate.h` | `app/client/postate.h:18` | d24: header name assumed from the client's postate.cpp |
 | 2 | `time` | `app/client/postate.h:45` | builder: parameter of Get_Current_Transform |
@@ -20388,29 +20382,45 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `end_value` | `app/client/postate.h:128` | the members |
 | 2 | `Get` | `app/client/postate.h:130` | what it does |
 | 2 | `time` | `app/client/postate.h:130` | what it does |
-| 2 | `Change` | `app/client/postate.h:141` | what it does |
-| 2 | `time` | `app/client/postate.h:141` | what it does |
-| 2 | `value` | `app/client/postate.h:141` | what it does |
+| 2 | `Change` | `app/client/postate.h:141` | builder: parameter of Change |
+| 2 | `time` | `app/client/postate.h:141` | builder: parameter of Change |
+| 2 | `value` | `app/client/postate.h:141` | builder: parameter of Change |
 | 2 | `StartTime` | `app/client/postate.h:143` | what it holds |
 | 2 | `EndTime` | `app/client/postate.h:145` | what it holds |
+| 2 | `time` | `app/client/postate.h:162` | builder: parameter of ShipPositionalStateClass |
+| 2 | `time` | `app/client/postate.h:164` | builder: parameter of Update |
+| 2 | `time` | `app/client/postate.h:166` | builder: parameter of Unknown_716390 |
+| 2 | `other_time` | `app/client/postate.h:166` | builder: parameter of Unknown_716390 |
+| 2 | `time` | `app/client/postate.h:167` | builder: parameter of Unknown_716400 |
+| 2 | `other_time` | `app/client/postate.h:167` | builder: parameter of Unknown_716400 |
+| 2 | `time` | `app/client/postate.h:168` | builder: parameter of Unknown_7165D0 |
+| 2 | `other_time` | `app/client/postate.h:168` | builder: parameter of Unknown_7165D0 |
+| 2 | `time` | `app/client/postate.h:169` | builder: parameter of Unknown_7166A0 |
+| 2 | `other_time` | `app/client/postate.h:169` | builder: parameter of Unknown_7166A0 |
 | 2 | `time` | `app/client/postate.h:172` | builder: parameter of Get_Current_Transform |
 | 2 | `time` | `app/client/postate.h:173` | builder: parameter of Get_Current_Position |
 | 2 | `time` | `app/client/postate.h:174` | builder: parameter of Get_Current_Velocity |
 | 2 | `time` | `app/client/postate.h:175` | builder: parameter of Get_Current_Rotation_Rate |
 | 2 | `time` | `app/client/postate.h:176` | builder: parameter of Predict_Position |
 | 2 | `time` | `app/client/postate.h:177` | builder: parameter of Predict_Transform |
-| 2 | `time` | `app/client/postate.h:180` | as Unknown_08's |
+| 2 | `time` | `app/client/postate.h:178` | builder: parameter of Unknown_30 |
+| 2 | `time` | `app/client/postate.h:179` | builder: parameter of Unknown_34 |
+| 2 | `time` | `app/client/postate.h:180` | builder: parameter of Unknown_38 |
+| 2 | `PlayerPositionalStateClass` | `app/client/postate.h:190` | builder: what the handler passes |
+| 2 | `time` | `app/client/postate.h:190` | builder: parameter of PlayerPositionalStateClass |
+| 2 | `time` | `app/client/postate.h:192` | builder: parameter of Unknown_717290 |
 | 2 | `zband` | `app/client/postate.h:194` | builder: parameter of Unknown_717430 |
 | 2 | `zband` | `app/client/postate.h:195` | builder: parameter of Unknown_7179A0 |
-| 2 | `time` | `app/client/postate.h:199` | as the base's |
+| 2 | `time` | `app/client/postate.h:198` | builder: parameter of Unknown_34 |
+| 2 | `time` | `app/client/postate.h:199` | builder: parameter of Unknown_38 |
 | 2 | `Set_Input_Pending` | `app/client/postate.h:202` | builder; was Unknown20: the setter is inline (no thunk slot), provisional: 0x7179A0 needs exactly one inline call after its lookups, and this is the member all four stores of the file write |
 | 2 | `pending` | `app/client/postate.h:202` | builder; was Unknown20: the setter is inline (no thunk slot), provisional: 0x7179A0 needs exactly one inline call after its lookups, and this is the member all four stores of the file write |
 | 2 | `InputPending` | `app/client/postate.h:202` | builder; was Unknown20: the setter is inline (no thunk slot), provisional: 0x7179A0 needs exactly one inline call after its lookups, and this is the member all four stores of the file write |
-| 2 | `start` | `app/client/postate.h:211` | the members they set |
-| 2 | `end` | `app/client/postate.h:211` | the members they set |
-| 2 | `speed` | `app/client/postate.h:211` | the members they set |
-| 2 | `time` | `app/client/postate.h:211` | the members they set |
-| 2 | `state` | `app/client/postate.h:211` | the members they set |
+| 2 | `start` | `app/client/postate.h:211` | builder: parameter of Unknown718160Class |
+| 2 | `end` | `app/client/postate.h:211` | builder: parameter of Unknown718160Class |
+| 2 | `speed` | `app/client/postate.h:211` | builder: parameter of Unknown718160Class |
+| 2 | `time` | `app/client/postate.h:211` | builder: parameter of Unknown718160Class |
+| 2 | `state` | `app/client/postate.h:211` | builder: parameter of Unknown718160Class |
 | 2 | `state` | `app/client/postate.h:214` | builder: parameter of Set_Old_State |
 | 2 | `time` | `app/client/postate.h:217` | builder: parameter of Get_Current_Transform |
 | 2 | `time` | `app/client/postate.h:218` | builder: parameter of Get_Current_Position |
@@ -20419,16 +20429,16 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `End` | `app/client/postate.h:223` | what it holds |
 | 2 | `StartTime` | `app/client/postate.h:225` | what it holds |
 | 2 | `State` | `app/client/postate.h:226` | what it holds |
-| 2 | `time` | `app/client/postate.h:235` | the members they set |
-| 2 | `transform` | `app/client/postate.h:235` | the members they set |
-| 2 | `state` | `app/client/postate.h:235` | the members they set |
+| 2 | `time` | `app/client/postate.h:235` | builder: parameter of Unknown718D70Class |
+| 2 | `transform` | `app/client/postate.h:235` | builder: parameter of Unknown718D70Class |
+| 2 | `state` | `app/client/postate.h:235` | builder: parameter of Unknown718D70Class |
 | 2 | `state` | `app/client/postate.h:238` | builder: parameter of Set_Old_State |
 | 2 | `time` | `app/client/postate.h:241` | builder: parameter of Get_Current_Transform |
 | 2 | `time` | `app/client/postate.h:242` | builder: parameter of Get_Current_Position |
 | 2 | `time` | `app/client/postate.h:243` | builder: parameter of Get_Current_Velocity |
 | 2 | `time` | `app/client/postate.h:244` | builder: parameter of Get_Current_Rotation_Rate |
-| 2 | `time` | `app/client/postate.h:245` | the members it sets |
-| 2 | `transform` | `app/client/postate.h:245` | the members it sets |
+| 2 | `time` | `app/client/postate.h:245` | builder: parameter of Unknown_30 |
+| 2 | `transform` | `app/client/postate.h:245` | builder: parameter of Unknown_30 |
 | 2 | `State` | `app/client/postate.h:247` | what it holds |
 | 2 | `Time` | `app/client/postate.h:248` | what it holds |
 | 2 | `Transform` | `app/client/postate.h:250` | what it holds |
@@ -20466,7 +20476,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `State` | `app/client/postate.h:318` | what it holds |
 | 2 | `Rate` | `app/client/postate.h:319` | what it holds |
 | 2 | `time` | `app/client/postate.h:326` | builder: parameter of Get_Transform |
-| 2 | `time` | `app/client/postate.h:327` | as the states' |
+| 2 | `time` | `app/client/postate.h:327` | builder: parameter of Unknown_714F40 |
 | 2 | `time` | `app/client/postate.h:328` | builder: parameter of Get_Velocity |
 | 2 | `transform` | `app/client/postate.h:329` | builder: parameter of Set_Transform |
 | 2 | `time` | `app/client/postate.h:329` | builder: parameter of Set_Transform |
@@ -20476,7 +20486,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `orientation` | `app/client/postate.h:331` | builder: parameter of Set_Orientation |
 | 2 | `time` | `app/client/postate.h:332` | builder: parameter of Set_Velocity |
 | 2 | `velocity` | `app/client/postate.h:332` | builder: parameter of Set_Velocity |
-| 2 | `time` | `app/client/postate.h:333` | as the states' |
+| 2 | `time` | `app/client/postate.h:333` | builder: parameter of Unknown_7151D0 |
 | 2 | `Orientation` | `app/client/postate.h:336` | what it holds |
 | 2 | `Position` | `app/client/postate.h:337` | what it holds |
 | 2 | `Time` | `app/client/postate.h:339` | what it holds |
@@ -32105,8 +32115,8 @@ The thunk order: retail's decorated name hashes into its slot of LINK's thunk ta
 | thunk A | 361 |
 | thunk B | 4 |
 | thunk C | 29 |
-| thunk confirmed | 517 |
-| thunk probable | 301 |
+| thunk confirmed | 518 |
+| thunk probable | 302 |
 | thunk probable (ClientClass 0x728300 hits too) | 1 |
 | thunk probable (slot 0x40EE67, bucket 8133, 5 candidates tried) | 1 |
 
@@ -32458,6 +32468,7 @@ The thunk order: retail's decorated name hashes into its slot of LINK's thunk ta
 | probable | `Update` | `app/client/gd_text_editor.h:46` |
 | probable | `Update` | `app/client/postate.h:58` |
 | probable | `Update` | `app/client/postate.h:103` |
+| probable | `Update` | `app/client/postate.h:164` |
 | probable | `Update_Arrows` | `app/client/ui_shard.h:31` |
 | probable | `Update_Avatar` | `app/client/ui_talkt_space.h:20` |
 | probable | `Update_Avoidance` | `app/shared/px_wrapper.h:49` |

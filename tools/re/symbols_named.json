@@ -1660,9 +1660,9 @@
  },
  {
   "address": "0x718160",
-  "symbol": "??0Unknown718160Class@@QAE@VVector3@@0MHPAVPositionalStateClass@@@Z",
-  "evidence": "co.h's positional state renamed from emote_data.cpp's FAIL_IF texts 0xBA147C / 0xBA1404 ('PositionalState', 'Get_Type() != PositionalStateClass::CLIENT_SIDE_PROCEDURAL'; S9A 2026-11-15)",
-  "replaces": "??0Unknown718160Class@@QAE@VVector3@@0MHPAVUnknown98Class@@@Z"
+  "symbol": "??0Unknown718160Class@@QAE@VVector3@@0MIPAVPositionalStateClass@@@Z",
+  "evidence": "thunk order (AP2, run 2026-12-04): the positional states take an unsigned int time: ShipPositionalStateClass's constructor is on the order only so (bucket 4134 between its neighbours' 4132 and 4138; int gives 8121), its Update(unsigned int, AdvancedPositionalUpdatePacketClass *) hits 0x716140's slot (2 forms tried, chance 0.0007), as PositionalStateClass's and StateNode's virtuals do",
+  "replaces": "??0Unknown718160Class@@QAE@VVector3@@0MHPAVPositionalStateClass@@@Z"
  },
  {
   "address": "0x7182A0",
@@ -1708,9 +1708,9 @@
  },
  {
   "address": "0x718D70",
-  "symbol": "??0Unknown718D70Class@@QAE@HABVMatrix3D@@PAVPositionalStateClass@@@Z",
-  "evidence": "co.h's positional state renamed from emote_data.cpp's FAIL_IF texts 0xBA147C / 0xBA1404 ('PositionalState', 'Get_Type() != PositionalStateClass::CLIENT_SIDE_PROCEDURAL'; S9A 2026-11-15)",
-  "replaces": "??0Unknown718D70Class@@QAE@HABVMatrix3D@@PAVUnknown98Class@@@Z"
+  "symbol": "??0Unknown718D70Class@@QAE@IABVMatrix3D@@PAVPositionalStateClass@@@Z",
+  "evidence": "thunk order (AP2, run 2026-12-04): the positional states take an unsigned int time: ShipPositionalStateClass's constructor is on the order only so (bucket 4134 between its neighbours' 4132 and 4138; int gives 8121), its Update(unsigned int, AdvancedPositionalUpdatePacketClass *) hits 0x716140's slot (2 forms tried, chance 0.0007), as PositionalStateClass's and StateNode's virtuals do",
+  "replaces": "??0Unknown718D70Class@@QAE@HABVMatrix3D@@PAVPositionalStateClass@@@Z"
  },
  {
   "address": "0x718E60",
@@ -15749,39 +15749,39 @@
  },
  {
   "address": "0x714E10",
-  "symbol": "?Get_Transform@Unknown714E10Struct@@QAE?AVMatrix3D@@H@Z",
-  "evidence": "agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was Unknown714E10Struct::Unknown_714E10",
-  "replaces": "?Unknown_714E10@Unknown714E10Struct@@QAE?AVMatrix3D@@H@Z"
+  "symbol": "?Get_Transform@Unknown714E10Struct@@QAE?AVMatrix3D@@I@Z",
+  "evidence": "thunk order (AP2, run 2026-12-04): the positional states take an unsigned int time: ShipPositionalStateClass's constructor is on the order only so (bucket 4134 between its neighbours' 4132 and 4138; int gives 8121), its Update(unsigned int, AdvancedPositionalUpdatePacketClass *) hits 0x716140's slot (2 forms tried, chance 0.0007), as PositionalStateClass's and StateNode's virtuals do",
+  "replaces": "?Get_Transform@Unknown714E10Struct@@QAE?AVMatrix3D@@H@Z"
  },
  {
   "address": "0x714FE0",
-  "symbol": "?Get_Velocity@Unknown714E10Struct@@QAE?AVVector3@@H@Z",
-  "evidence": "agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was Unknown714E10Struct::Unknown_714FE0",
-  "replaces": "?Unknown_714FE0@Unknown714E10Struct@@QAE?AVVector3@@H@Z"
+  "symbol": "?Get_Velocity@Unknown714E10Struct@@QAE?AVVector3@@I@Z",
+  "evidence": "thunk order (AP2, run 2026-12-04): the positional states take an unsigned int time: ShipPositionalStateClass's constructor is on the order only so (bucket 4134 between its neighbours' 4132 and 4138; int gives 8121), its Update(unsigned int, AdvancedPositionalUpdatePacketClass *) hits 0x716140's slot (2 forms tried, chance 0.0007), as PositionalStateClass's and StateNode's virtuals do",
+  "replaces": "?Get_Velocity@Unknown714E10Struct@@QAE?AVVector3@@H@Z"
  },
  {
   "address": "0x715010",
-  "symbol": "?Set_Transform@Unknown714E10Struct@@QAEXHABVMatrix3D@@@Z",
-  "evidence": "agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was Unknown714E10Struct::Unknown_715010",
-  "replaces": "?Unknown_715010@Unknown714E10Struct@@QAEXHABVMatrix3D@@@Z"
+  "symbol": "?Set_Transform@Unknown714E10Struct@@QAEXIABVMatrix3D@@@Z",
+  "evidence": "thunk order (AP2, run 2026-12-04): the positional states take an unsigned int time: ShipPositionalStateClass's constructor is on the order only so (bucket 4134 between its neighbours' 4132 and 4138; int gives 8121), its Update(unsigned int, AdvancedPositionalUpdatePacketClass *) hits 0x716140's slot (2 forms tried, chance 0.0007), as PositionalStateClass's and StateNode's virtuals do",
+  "replaces": "?Set_Transform@Unknown714E10Struct@@QAEXHABVMatrix3D@@@Z"
  },
  {
   "address": "0x715090",
-  "symbol": "?Set_Position@Unknown714E10Struct@@QAEXHABVVector3@@@Z",
-  "evidence": "agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was Unknown714E10Struct::Unknown_715090",
-  "replaces": "?Unknown_715090@Unknown714E10Struct@@QAEXHABVVector3@@@Z"
+  "symbol": "?Set_Position@Unknown714E10Struct@@QAEXIABVVector3@@@Z",
+  "evidence": "thunk order (AP2, run 2026-12-04): the positional states take an unsigned int time: ShipPositionalStateClass's constructor is on the order only so (bucket 4134 between its neighbours' 4132 and 4138; int gives 8121), its Update(unsigned int, AdvancedPositionalUpdatePacketClass *) hits 0x716140's slot (2 forms tried, chance 0.0007), as PositionalStateClass's and StateNode's virtuals do",
+  "replaces": "?Set_Position@Unknown714E10Struct@@QAEXHABVVector3@@@Z"
  },
  {
   "address": "0x7150C0",
-  "symbol": "?Set_Orientation@Unknown714E10Struct@@QAEXHABVQuaternion@@@Z",
-  "evidence": "agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was Unknown714E10Struct::Unknown_7150C0",
-  "replaces": "?Unknown_7150C0@Unknown714E10Struct@@QAEXHABVQuaternion@@@Z"
+  "symbol": "?Set_Orientation@Unknown714E10Struct@@QAEXIABVQuaternion@@@Z",
+  "evidence": "thunk order (AP2, run 2026-12-04): the positional states take an unsigned int time: ShipPositionalStateClass's constructor is on the order only so (bucket 4134 between its neighbours' 4132 and 4138; int gives 8121), its Update(unsigned int, AdvancedPositionalUpdatePacketClass *) hits 0x716140's slot (2 forms tried, chance 0.0007), as PositionalStateClass's and StateNode's virtuals do",
+  "replaces": "?Set_Orientation@Unknown714E10Struct@@QAEXHABVQuaternion@@@Z"
  },
  {
   "address": "0x7150F0",
-  "symbol": "?Set_Velocity@Unknown714E10Struct@@QAEXHABVVector3@@@Z",
-  "evidence": "agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was Unknown714E10Struct::Unknown_7150F0",
-  "replaces": "?Unknown_7150F0@Unknown714E10Struct@@QAEXHABVVector3@@@Z"
+  "symbol": "?Set_Velocity@Unknown714E10Struct@@QAEXIABVVector3@@@Z",
+  "evidence": "thunk order (AP2, run 2026-12-04): the positional states take an unsigned int time: ShipPositionalStateClass's constructor is on the order only so (bucket 4134 between its neighbours' 4132 and 4138; int gives 8121), its Update(unsigned int, AdvancedPositionalUpdatePacketClass *) hits 0x716140's slot (2 forms tried, chance 0.0007), as PositionalStateClass's and StateNode's virtuals do",
+  "replaces": "?Set_Velocity@Unknown714E10Struct@@QAEXHABVVector3@@@Z"
  },
  {
   "address": "0x715270",
@@ -15869,9 +15869,9 @@
  },
  {
   "address": "0x717010",
-  "symbol": "??0PlayerPositionalStateClass@@QAE@HPAVAdvancedPositionalUpdatePacketClass@@@Z",
-  "evidence": "agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was Unknown717010Class::Unknown717010Class",
-  "replaces": "??0Unknown717010Class@@QAE@HPAVAdvancedPositionalUpdatePacketClass@@@Z"
+  "symbol": "??0PlayerPositionalStateClass@@QAE@IPAVAdvancedPositionalUpdatePacketClass@@@Z",
+  "evidence": "thunk order (AP2, run 2026-12-04): the positional states take an unsigned int time: ShipPositionalStateClass's constructor is on the order only so (bucket 4134 between its neighbours' 4132 and 4138; int gives 8121), its Update(unsigned int, AdvancedPositionalUpdatePacketClass *) hits 0x716140's slot (2 forms tried, chance 0.0007), as PositionalStateClass's and StateNode's virtuals do",
+  "replaces": "??0PlayerPositionalStateClass@@QAE@HPAVAdvancedPositionalUpdatePacketClass@@@Z"
  },
  {
   "address": "0x7170F0",
@@ -15899,9 +15899,9 @@
  },
  {
   "address": "0x717290",
-  "symbol": "?Unknown_717290@PlayerPositionalStateClass@@QAEXPAVAdvancedPositionalUpdatePacketClass@@H@Z",
-  "evidence": "agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was Unknown717010Class::Unknown_717290",
-  "replaces": "?Unknown_717290@Unknown717010Class@@QAEXPAVAdvancedPositionalUpdatePacketClass@@H@Z"
+  "symbol": "?Unknown_717290@PlayerPositionalStateClass@@QAEXPAVAdvancedPositionalUpdatePacketClass@@I@Z",
+  "evidence": "thunk order (AP2, run 2026-12-04): the positional states take an unsigned int time: ShipPositionalStateClass's constructor is on the order only so (bucket 4134 between its neighbours' 4132 and 4138; int gives 8121), its Update(unsigned int, AdvancedPositionalUpdatePacketClass *) hits 0x716140's slot (2 forms tried, chance 0.0007), as PositionalStateClass's and StateNode's virtuals do",
+  "replaces": "?Unknown_717290@PlayerPositionalStateClass@@QAEXPAVAdvancedPositionalUpdatePacketClass@@H@Z"
  },
  {
   "address": "0x717400",
@@ -15911,15 +15911,15 @@
  },
  {
   "address": "0x717CC0",
-  "symbol": "?Unknown_34@PlayerPositionalStateClass@@UAEXHPAVAdvancedPositionalUpdatePacketClass@@I@Z",
-  "evidence": "agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was Unknown717010Class::Unknown_34",
-  "replaces": "?Unknown_34@Unknown717010Class@@UAEXHPAVAdvancedPositionalUpdatePacketClass@@I@Z"
+  "symbol": "?Unknown_34@PlayerPositionalStateClass@@UAEXIPAVAdvancedPositionalUpdatePacketClass@@I@Z",
+  "evidence": "thunk order (AP2, run 2026-12-04): the positional states take an unsigned int time: ShipPositionalStateClass's constructor is on the order only so (bucket 4134 between its neighbours' 4132 and 4138; int gives 8121), its Update(unsigned int, AdvancedPositionalUpdatePacketClass *) hits 0x716140's slot (2 forms tried, chance 0.0007), as PositionalStateClass's and StateNode's virtuals do",
+  "replaces": "?Unknown_34@PlayerPositionalStateClass@@UAEXHPAVAdvancedPositionalUpdatePacketClass@@I@Z"
  },
  {
   "address": "0x717ED0",
-  "symbol": "?Unknown_38@PlayerPositionalStateClass@@UAEIH@Z",
-  "evidence": "agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was Unknown717010Class::Unknown_38",
-  "replaces": "?Unknown_38@Unknown717010Class@@UAEIH@Z"
+  "symbol": "?Unknown_38@PlayerPositionalStateClass@@UAEII@Z",
+  "evidence": "thunk order (AP2, run 2026-12-04): the positional states take an unsigned int time: ShipPositionalStateClass's constructor is on the order only so (bucket 4134 between its neighbours' 4132 and 4138; int gives 8121), its Update(unsigned int, AdvancedPositionalUpdatePacketClass *) hits 0x716140's slot (2 forms tried, chance 0.0007), as PositionalStateClass's and StateNode's virtuals do",
+  "replaces": "?Unknown_38@PlayerPositionalStateClass@@UAEIH@Z"
  },
  {
   "address": "0x717EF0",
@@ -21485,9 +21485,9 @@
  },
  {
   "address": "0x7179A0",
-  "symbol": "?Unknown_7179A0@PlayerPositionalStateClass@@QAEXPAVVector2@@PAVAuxDataClass@@H_N2@Z",
-  "evidence": "C29 (run 2026-12-03 eve): auxdata.h's finds, rtti.h's cast and the lookup class under the client's names and signatures (T1's thunk order test: Find / Find_Valid return const T * from an AuxDataClass * root, safe_cast a free template, DeltaLookup::Is_Valid); the source's name of the same function",
-  "replaces": "?Unknown_7179A0@PlayerPositionalStateClass@@QAEXPAVVector2@@PAVDeltaContainer@@H_N2@Z"
+  "symbol": "?Unknown_7179A0@PlayerPositionalStateClass@@QAEXPAVVector2@@PAVAuxDataClass@@I_N2@Z",
+  "evidence": "thunk order (AP2, run 2026-12-04): the positional states take an unsigned int time: ShipPositionalStateClass's constructor is on the order only so (bucket 4134 between its neighbours' 4132 and 4138; int gives 8121), its Update(unsigned int, AdvancedPositionalUpdatePacketClass *) hits 0x716140's slot (2 forms tried, chance 0.0007), as PositionalStateClass's and StateNode's virtuals do",
+  "replaces": "?Unknown_7179A0@PlayerPositionalStateClass@@QAEXPAVVector2@@PAVAuxDataClass@@H_N2@Z"
  },
  {
   "address": "0x7C30E0",
@@ -21509,9 +21509,9 @@
  },
  {
   "address": "0x717430",
-  "symbol": "?Unknown_717430@PlayerPositionalStateClass@@QAEXPAVVector2@@PAVAuxDataClass@@HPAM2PAH_N@Z",
-  "evidence": "C29 (run 2026-12-03 eve): auxdata.h's finds, rtti.h's cast and the lookup class under the client's names and signatures (T1's thunk order test: Find / Find_Valid return const T * from an AuxDataClass * root, safe_cast a free template, DeltaLookup::Is_Valid); the source's name of the same function",
-  "replaces": "?Unknown_717430@PlayerPositionalStateClass@@QAEXPAVVector2@@PAVDeltaContainer@@HPAM2PAH_N@Z"
+  "symbol": "?Unknown_717430@PlayerPositionalStateClass@@QAEXPAVVector2@@PAVAuxDataClass@@IPAM2PAH_N@Z",
+  "evidence": "thunk order (AP2, run 2026-12-04): the positional states take an unsigned int time: ShipPositionalStateClass's constructor is on the order only so (bucket 4134 between its neighbours' 4132 and 4138; int gives 8121), its Update(unsigned int, AdvancedPositionalUpdatePacketClass *) hits 0x716140's slot (2 forms tried, chance 0.0007), as PositionalStateClass's and StateNode's virtuals do",
+  "replaces": "?Unknown_717430@PlayerPositionalStateClass@@QAEXPAVVector2@@PAVAuxDataClass@@HPAM2PAH_N@Z"
  },
  {
   "address": "0x546000",
@@ -22960,5 +22960,71 @@
   "symbol": "?Is_Client_Side@Unknown718D70Class@@UAE_NXZ",
   "evidence": "override of PositionalStateClass::Is_Client_Side 0x6F2E10 (thunk order, AP2, run 2026-12-04)",
   "replaces": "?Unknown_2C@Unknown718D70Class@@UAE_NXZ"
+ },
+ {
+  "address": "0x715EF0",
+  "symbol": "??0ShipPositionalStateClass@@QAE@IPAVAdvancedPositionalUpdatePacketClass@@@Z",
+  "evidence": "thunk order (AP2, run 2026-12-04): the positional states take an unsigned int time: ShipPositionalStateClass's constructor is on the order only so (bucket 4134 between its neighbours' 4132 and 4138; int gives 8121), its Update(unsigned int, AdvancedPositionalUpdatePacketClass *) hits 0x716140's slot (2 forms tried, chance 0.0007), as PositionalStateClass's and StateNode's virtuals do",
+  "replaces": "??0ShipPositionalStateClass@@QAE@HPAVAdvancedPositionalUpdatePacketClass@@@Z"
+ },
+ {
+  "address": "0x716140",
+  "symbol": "?Update@ShipPositionalStateClass@@QAEXIPAVAdvancedPositionalUpdatePacketClass@@@Z",
+  "evidence": "thunk order (AP2, run 2026-12-04): the positional states take an unsigned int time: ShipPositionalStateClass's constructor is on the order only so (bucket 4134 between its neighbours' 4132 and 4138; int gives 8121), its Update(unsigned int, AdvancedPositionalUpdatePacketClass *) hits 0x716140's slot (2 forms tried, chance 0.0007), as PositionalStateClass's and StateNode's virtuals do",
+  "replaces": "?Unknown_716140@ShipPositionalStateClass@@QAEXHPAVAdvancedPositionalUpdatePacketClass@@@Z"
+ },
+ {
+  "address": "0x716390",
+  "symbol": "?Unknown_716390@ShipPositionalStateClass@@QAE_NPAVAdvancedPositionalUpdatePacketClass@@PAVStateNode@@II@Z",
+  "evidence": "thunk order (AP2, run 2026-12-04): the positional states take an unsigned int time: ShipPositionalStateClass's constructor is on the order only so (bucket 4134 between its neighbours' 4132 and 4138; int gives 8121), its Update(unsigned int, AdvancedPositionalUpdatePacketClass *) hits 0x716140's slot (2 forms tried, chance 0.0007), as PositionalStateClass's and StateNode's virtuals do",
+  "replaces": "?Unknown_716390@ShipPositionalStateClass@@QAE_NPAVAdvancedPositionalUpdatePacketClass@@PAVStateNode@@HH@Z"
+ },
+ {
+  "address": "0x716400",
+  "symbol": "?Unknown_716400@ShipPositionalStateClass@@QAE_NPAVStateNode@@II@Z",
+  "evidence": "thunk order (AP2, run 2026-12-04): the positional states take an unsigned int time: ShipPositionalStateClass's constructor is on the order only so (bucket 4134 between its neighbours' 4132 and 4138; int gives 8121), its Update(unsigned int, AdvancedPositionalUpdatePacketClass *) hits 0x716140's slot (2 forms tried, chance 0.0007), as PositionalStateClass's and StateNode's virtuals do",
+  "replaces": "?Unknown_716400@ShipPositionalStateClass@@QAE_NPAVStateNode@@HH@Z"
+ },
+ {
+  "address": "0x7166A0",
+  "symbol": "?Unknown_7166A0@ShipPositionalStateClass@@QAE_NPAVStateNode@@II@Z",
+  "evidence": "thunk order (AP2, run 2026-12-04): the positional states take an unsigned int time: ShipPositionalStateClass's constructor is on the order only so (bucket 4134 between its neighbours' 4132 and 4138; int gives 8121), its Update(unsigned int, AdvancedPositionalUpdatePacketClass *) hits 0x716140's slot (2 forms tried, chance 0.0007), as PositionalStateClass's and StateNode's virtuals do",
+  "replaces": "?Unknown_7166A0@ShipPositionalStateClass@@QAE_NPAVStateNode@@HH@Z"
+ },
+ {
+  "address": "0x716760",
+  "symbol": "?Unknown_30@ShipPositionalStateClass@@UAEXIPAVAdvancedPositionalUpdatePacketClass@@@Z",
+  "evidence": "thunk order (AP2, run 2026-12-04): the positional states take an unsigned int time: ShipPositionalStateClass's constructor is on the order only so (bucket 4134 between its neighbours' 4132 and 4138; int gives 8121), its Update(unsigned int, AdvancedPositionalUpdatePacketClass *) hits 0x716140's slot (2 forms tried, chance 0.0007), as PositionalStateClass's and StateNode's virtuals do",
+  "replaces": "?Unknown_30@ShipPositionalStateClass@@UAEXHPAVAdvancedPositionalUpdatePacketClass@@@Z"
+ },
+ {
+  "address": "0x7168A0",
+  "symbol": "?Unknown_34@ShipPositionalStateClass@@UAEXIPAVAdvancedPositionalUpdatePacketClass@@I@Z",
+  "evidence": "thunk order (AP2, run 2026-12-04): the positional states take an unsigned int time: ShipPositionalStateClass's constructor is on the order only so (bucket 4134 between its neighbours' 4132 and 4138; int gives 8121), its Update(unsigned int, AdvancedPositionalUpdatePacketClass *) hits 0x716140's slot (2 forms tried, chance 0.0007), as PositionalStateClass's and StateNode's virtuals do",
+  "replaces": "?Unknown_34@ShipPositionalStateClass@@UAEXHPAVAdvancedPositionalUpdatePacketClass@@I@Z"
+ },
+ {
+  "address": "0x716F70",
+  "symbol": "?Unknown_38@ShipPositionalStateClass@@UAEII@Z",
+  "evidence": "thunk order (AP2, run 2026-12-04): the positional states take an unsigned int time: ShipPositionalStateClass's constructor is on the order only so (bucket 4134 between its neighbours' 4132 and 4138; int gives 8121), its Update(unsigned int, AdvancedPositionalUpdatePacketClass *) hits 0x716140's slot (2 forms tried, chance 0.0007), as PositionalStateClass's and StateNode's virtuals do",
+  "replaces": "?Unknown_38@ShipPositionalStateClass@@UAEIH@Z"
+ },
+ {
+  "address": "0x7191C0",
+  "symbol": "?Unknown_30@Unknown718D70Class@@UAEXIABVMatrix3D@@@Z",
+  "evidence": "thunk order (AP2, run 2026-12-04): the positional states take an unsigned int time: ShipPositionalStateClass's constructor is on the order only so (bucket 4134 between its neighbours' 4132 and 4138; int gives 8121), its Update(unsigned int, AdvancedPositionalUpdatePacketClass *) hits 0x716140's slot (2 forms tried, chance 0.0007), as PositionalStateClass's and StateNode's virtuals do",
+  "replaces": "?Unknown_30@Unknown718D70Class@@UAEXHABVMatrix3D@@@Z"
+ },
+ {
+  "address": "0x714F40",
+  "symbol": "?Unknown_714F40@Unknown714E10Struct@@QAE?AVVector3@@I@Z",
+  "evidence": "thunk order (AP2, run 2026-12-04): the positional states take an unsigned int time: ShipPositionalStateClass's constructor is on the order only so (bucket 4134 between its neighbours' 4132 and 4138; int gives 8121), its Update(unsigned int, AdvancedPositionalUpdatePacketClass *) hits 0x716140's slot (2 forms tried, chance 0.0007), as PositionalStateClass's and StateNode's virtuals do",
+  "replaces": "?Unknown_714F40@Unknown714E10Struct@@QAE?AVVector3@@H@Z"
+ },
+ {
+  "address": "0x7151D0",
+  "symbol": "?Unknown_7151D0@Unknown714E10Struct@@QAE?AVVector3@@I@Z",
+  "evidence": "thunk order (AP2, run 2026-12-04): the positional states take an unsigned int time: ShipPositionalStateClass's constructor is on the order only so (bucket 4134 between its neighbours' 4132 and 4138; int gives 8121), its Update(unsigned int, AdvancedPositionalUpdatePacketClass *) hits 0x716140's slot (2 forms tried, chance 0.0007), as PositionalStateClass's and StateNode's virtuals do",
+  "replaces": "?Unknown_7151D0@Unknown714E10Struct@@QAE?AVVector3@@H@Z"
  }
 ]
