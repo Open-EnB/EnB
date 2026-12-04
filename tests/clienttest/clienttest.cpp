@@ -497,7 +497,7 @@ static SpaceClientClass *The_Client = 0;
 static ClientObjectClass *New_Object(unsigned id)
 {
 	ClientObjectClass *object = new TestObjectClass(The_Client, id);
-	object->AuxData = Fake_Aux;		// (the constructor's own aux root is the same)
+	{ void *root = Fake_Aux; memcpy(&object->AuxData, &root, sizeof(root)); }	// (the constructor's own aux root is the same; written as a pointer's bytes: the member's type is co.h's business)
 	// the constructor's default state (type 0, identity) stays: Process_AI's per-frame update (4) asks every
 	// object's state for its matrix
 	object->RenderObject = (RenderObjClass *)((id & 1) ? &Track_Model : &Fake_Model);
