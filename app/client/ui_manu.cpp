@@ -994,7 +994,7 @@ void UIManuClass::Unknown_5B3260(UIManuListClass *list)
 void UIManuClass::Update_Previous_Attempts(bool force)
 {
 	if (Unknown0BAD) {
-		UIManuListClass *list = Unknown_Find_Set_List<UIManuListClass>(TargetAuxData, "PreviousAttempts");
+		UIManuListClass *list = Unknown_Find_Set_List<UIManuListClass>(TargetAuxData, "PreviousAttempts");	// NAME 2 builder: the 'PreviousAttempts' list, when set
 
 		if (list && (force || list->Is_Changed())) {
 			Unknown_5B3260(list);
