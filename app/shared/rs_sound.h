@@ -20,8 +20,8 @@ public:
 	virtual RenderStateClass *Clone(const RenderStateListClass *list) const;	// +0x04 0x45F5B0	// NAME 5 thunk confirmed [list 2]; was Unknown_04
 	virtual void Release_Data();										// +0x0C 0x45FAA0 (stops the sound)	// NAME 5 thunk confirmed; was Unknown_0C
 	virtual bool Unknown_10();										// +0x10 0x45FB10 (starts it: true when it plays)
-	virtual void Unknown_14(RenderStateTrackerClass *owner);					// +0x14 0x45F7D0	// NAME 1 neutral [owner 2]
-	virtual void Unknown_18(RenderStateTrackerClass *owner);					// +0x18 0x45F810	// NAME 1 neutral [owner 2]
+	virtual void Set_Render_State(RenderStateTrackerClass *owner);					// +0x14 0x45F7D0	// NAME 5 thunk confirmed [owner 2]; was Unknown_14
+	virtual void Reset_Render_State(RenderStateTrackerClass *owner);					// +0x18 0x45F810	// NAME 5 thunk confirmed [owner 2]; was Unknown_18
 	virtual void Unknown_30(RenderStateTrackerClass *owner, float seconds);	// +0x30 0x45FC50	// NAME 1 neutral [owner 2, seconds 2]
 	void Set_Sound(const char *sound);							// 0x45F890 (a new sound name, started)	// NAME 5 thunk probable [sound 3 agree]; was Unknown_45F890
 	void Set_Sound_Name(const char *sound);							// 0x45F960 (a new sound name)  // NAME 3 agree qwen+sonnet [sound 3 agree]; was Unknown_45F960: the key

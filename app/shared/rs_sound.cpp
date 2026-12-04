@@ -44,18 +44,18 @@ RenderStateSoundClass::~RenderStateSoundClass()
 	}
 }
 
-void RenderStateSoundClass::Unknown_14(RenderStateTrackerClass *owner)
+void RenderStateSoundClass::Set_Render_State(RenderStateTrackerClass *owner)
 {
 	Unknown_457E10();
 	Unknown_45FB40();
 	owner->Unknown_1D4(this, Message, Sound);
 }
 
-void RenderStateSoundClass::Unknown_18(RenderStateTrackerClass *owner)
+void RenderStateSoundClass::Reset_Render_State(RenderStateTrackerClass *owner)
 {
 	if (!Test_Flag(3)) {
 		Unknown_45FA30();
-		RenderStateClass::Unknown_18(owner);
+		RenderStateClass::Reset_Render_State(owner);
 	}
 }
 

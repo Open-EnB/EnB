@@ -21,8 +21,8 @@ public:
 	RenderStateHAnimClass(const RenderStateListClass *list, const RenderStateHAnimClass &source);	// 0x4597E0  // NAME 5: thunk order probable, binary.md 5.11
 	virtual ~RenderStateHAnimClass();									// 0x459940 (deleting 0x4597B0)
 	virtual RenderStateClass *Clone(const RenderStateListClass *list) const;	// +0x04 0x4598B0	// NAME 5 thunk confirmed [list 2]; was Unknown_04
-	virtual void Unknown_14(RenderStateTrackerClass *owner);					// +0x14 0x459D50 (finds the animation for the owner's model)	// NAME 1 neutral [owner 2]
-	virtual void Unknown_18(RenderStateTrackerClass *owner);					// +0x18 0x459FA0	// NAME 1 neutral [owner 2]
+	virtual void Set_Render_State(RenderStateTrackerClass *owner);					// +0x14 0x459D50 (finds the animation for the owner's model)	// NAME 5 thunk confirmed [owner 2]; was Unknown_14
+	virtual void Reset_Render_State(RenderStateTrackerClass *owner);					// +0x18 0x459FA0	// NAME 5 thunk confirmed [owner 2]; was Unknown_18
 	virtual void Unknown_30(RenderStateTrackerClass *owner, float seconds);	// +0x30 0x459B10 (steps the frame)	// NAME 1 neutral [owner 2, seconds 2]
 	virtual void Unknown_34(float seconds);							// +0x34 0x459D20
 	virtual void Unknown_38(RenderStateTrackerClass *owner);					// +0x38 0x459FE0 (hands the combo channel to the owner)	// NAME 1 neutral [owner 2]

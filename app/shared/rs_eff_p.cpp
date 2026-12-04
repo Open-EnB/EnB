@@ -62,20 +62,20 @@ RenderStateClass *RenderStateEffectPassClass::Clone(const RenderStateListClass *
 }
 
 // @0x459030
-void RenderStateEffectPassClass::Unknown_14(RenderStateTrackerClass *owner)
+void RenderStateEffectPassClass::Set_Render_State(RenderStateTrackerClass *owner)
 {
 	Unknown_457E10();
 	Flags &= ~0x80;
 }
 
 // @0x459060
-void RenderStateEffectPassClass::Unknown_18(RenderStateTrackerClass *owner)
+void RenderStateEffectPassClass::Reset_Render_State(RenderStateTrackerClass *owner)
 {
 	Unknown_457E90();
 }
 
 // @0x459080
-void RenderStateEffectPassClass::Unknown_28(RenderStateTrackerClass *owner, RenderInfoClass &rinfo)	// NAME 1 neutral [owner 2, rinfo 2]: the header's
+void RenderStateEffectPassClass::Pre_Render(RenderStateTrackerClass *owner, RenderInfoClass &rinfo)	// NAME 1 neutral [owner 2, rinfo 2]: the header's
 {
 
 	rinfo.Push_Material_Pass(MaterialPass);
@@ -85,7 +85,7 @@ void RenderStateEffectPassClass::Unknown_28(RenderStateTrackerClass *owner, Rend
 }
 
 // @0x4590F0
-void RenderStateEffectPassClass::Unknown_2C(RenderStateTrackerClass *owner, RenderInfoClass &rinfo)	// NAME 1 neutral [owner 2, rinfo 2]: the header's
+void RenderStateEffectPassClass::Post_Render(RenderStateTrackerClass *owner, RenderInfoClass &rinfo)	// NAME 1 neutral [owner 2, rinfo 2]: the header's
 {
 
 	rinfo.Pop_Override_Flags();
@@ -145,7 +145,7 @@ RenderStateScrollingEffectPassClass::RenderStateScrollingEffectPassClass(RenderS
 }
 
 // @0x459440
-void RenderStateScrollingEffectPassClass::Unknown_18(RenderStateTrackerClass *owner)
+void RenderStateScrollingEffectPassClass::Reset_Render_State(RenderStateTrackerClass *owner)
 {
 	Unknown_457E90();
 	CurrentTime = 0.0f;
@@ -249,7 +249,7 @@ RenderStateClass *RenderStateScrollingEffectPassClass::Get_Next_Render_State()
 		return NULL;
 	}
 	if (NextRenderState == NULL) {
-		NextRenderState = List->Get_Render_State(NextID);
+		NextRenderState = (RenderStateClass *)Get_Render_State_List()->Get_Render_State(NextID);
 		G_ASSERT(NextRenderState);
 	}
 	return NextRenderState;

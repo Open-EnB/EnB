@@ -46,12 +46,12 @@ protected:
 	unsigned int Get_Flags(INIClass &ini, const char *section);	// 0x45A530 (the RS_ flags)	// NAME 5 thunk probable; was Unknown_45A530
 	char *Get_Init_String(INIClass &ini, const char *section);		// 0x45A6F0 ('INITSTR', allocated)	// NAME 3 agree qwen+sonnet; was Unknown_45A6F0
 public:
-	RenderStateClass *Unknown_45A720(int id);						// 0x45A720  // NAME 1 [id]: neutral
-	RenderStateClass *Unknown_45A750(int id);						// 0x45A750  // NAME 1 [id]: neutral
-	RenderStateClass *Get_Render_State(int id);						// 0x45A7E0 (rs_robj.cpp's NextRenderState and source state)  // NAME 3 agree qwen+sonnet [id 1 neutral]; was Unknown_45A7E0: neutral
+	RenderStateClass *Peek_Render_State(int id);					// 0x45A720  // NAME 5 thunk probable [id 2]; was Unknown_45A720: the state of this list by its ID
+	RenderStateClass *Get_Render_State(int id);						// 0x45A750  // NAME 5 thunk probable [id 2]; was Unknown_45A750: the state, cloned from the source list when this list has none
+	const RenderStateClass *Get_Render_State(int id) const;			// 0x45A7E0 (rs_robj.cpp's NextRenderState and source state)  // NAME 5 thunk probable [id 2]: the const overload (same body as 0x45A750), a const state returned; the non-const forms miss
 	void Unknown_45A870(RenderStateTrackerClass *owner, float seconds);		// 0x45A870	// NAME 1 neutral [owner 1, seconds 1]: neutral; WW3D's frame time in s
-	void Unknown_45A8F0(RenderStateTrackerClass *owner, RenderInfoClass &rinfo);	// 0x45A8F0	// NAME 1 neutral [owner 1, rinfo 1]: neutral
-	void Unknown_45A970(RenderStateTrackerClass *owner, RenderInfoClass &rinfo);	// 0x45A970	// NAME 1 neutral [owner 1, rinfo 1]: neutral
+	void Pre_Render(RenderStateTrackerClass *owner, RenderInfoClass &rinfo);	// 0x45A8F0	// NAME 5 thunk confirmed [owner 2, rinfo 2]; was Unknown_45A8F0: every active state's Pre_Render
+	void Post_Render(RenderStateTrackerClass *owner, RenderInfoClass &rinfo);	// 0x45A970	// NAME 5 thunk confirmed [owner 2, rinfo 2]; was Unknown_45A970: every active state's Post_Render
 	void Unknown_45A9F0(RenderStateTrackerClass *owner);						// 0x45A9F0	// NAME 1 neutral [owner 1]: neutral
 	void Unknown_45AA40(void *value, bool recursive);				// 0x45AA40  // NAME 1 [value, recursive]: Set_User_Data's
 	// the state makers, one pair per rs.ini TYPE (0x45C430's dispatch)
@@ -78,7 +78,7 @@ public:
 	RenderStateClass *Head;											// +0x04  // NAME 2: the list walk
 	List<RenderStateClass *> ActiveStates;								// +0x08 (the active states 0x457E10 adds at the tail)  // NAME 3 agree qwen+sonnet; was Unknown08: neutral (D10)
 	RenderStateClass *Current;										// +0x24  // NAME 2: Peek_Render_Object's state
-	RenderStateListClass *Source;									// +0x28  // NAME 2: what Clone passes on
+	const RenderStateListClass *Source;							// +0x28  // NAME 2 builder: the list this one was copied from (the copy constructor takes it by const reference; the states are cloned from it on demand)
 	unsigned char Flags;										// +0x2C (rs.ini's RST_ flags)  // NAME 3 agree qwen+sonnet; was Unknown2C: neutral (D10)
 };
 
@@ -103,8 +103,8 @@ public:
 	virtual RenderStateClass *Clone(const RenderStateListClass *list) const;	// +0x04 0x45EB70	// NAME 5 thunk confirmed [list 2]; was Unknown_04
 	virtual void Release_Data();										// +0x0C 0x45EF10 (drops a model it can load again)	// NAME 5 thunk confirmed; was Unknown_0C: (D10)
 	virtual bool Unknown_10();										// +0x10 0x45EF80 (loads the model)  // NAME 1: neutral (D10)
-	virtual void Unknown_14(RenderStateTrackerClass *owner);					// +0x14 0x45EE50	// NAME 1 neutral [owner 2]
-	virtual void Unknown_18(RenderStateTrackerClass *owner);					// +0x18 0x45EED0	// NAME 1 neutral [owner 2]
+	virtual void Set_Render_State(RenderStateTrackerClass *owner);					// +0x14 0x45EE50	// NAME 5 thunk confirmed [owner 2]; was Unknown_14
+	virtual void Reset_Render_State(RenderStateTrackerClass *owner);					// +0x18 0x45EED0	// NAME 5 thunk confirmed [owner 2]; was Unknown_18
 	virtual RenderObjClass *Peek_Render_Object() const;					// +0x20 0x45EDC0  // NAME 5: thunk order probable, binary.md 5.11
 	virtual void Set_User_Data(void *value, bool recursive);			// +0x24 0x45EC90	// NAME 5 thunk confirmed; was Unknown_24
 	virtual void Unknown_30(RenderStateTrackerClass *owner, float seconds);	// +0x30 0x45ECD0	// NAME 1 neutral [owner 2, seconds 2]
@@ -129,8 +129,8 @@ public:
 	RenderStateBoneClass(const RenderStateListClass *list, const RenderStateBoneClass &source);	// 0x458810  // NAME 5: thunk order probable, binary.md 5.11
 	virtual ~RenderStateBoneClass();									// 0x458A60 (deleting 0x4587E0)
 	virtual RenderStateClass *Clone(const RenderStateListClass *list) const;	// +0x04 0x458970	// NAME 5 thunk confirmed [list 2]; was Unknown_04
-	virtual void Unknown_14(RenderStateTrackerClass *owner);					// +0x14 0x458B20	// NAME 1 neutral [owner 2]
-	virtual void Unknown_18(RenderStateTrackerClass *owner);					// +0x18 0x458B70	// NAME 1 neutral [owner 2]
+	virtual void Set_Render_State(RenderStateTrackerClass *owner);					// +0x14 0x458B20	// NAME 5 thunk confirmed [owner 2]; was Unknown_14
+	virtual void Reset_Render_State(RenderStateTrackerClass *owner);					// +0x18 0x458B70	// NAME 5 thunk confirmed [owner 2]; was Unknown_18
 	virtual void Unknown_1C(RenderStateTrackerClass *owner);					// +0x1C 0x458BC0	// NAME 1 neutral [owner 2]
 	protected: void Set_Bone_Name(const char *bone_path); public:						// 0x458AE0  // NAME 1 [bone_path]: neutral  // NAME 5: thunk order probable, binary.md 5.11
 
@@ -150,10 +150,10 @@ public:
 	RenderStateEffectPassClass(const RenderStateListClass *list, const RenderStateEffectPassClass &source);	// 0x458DD0	// NAME 5 thunk probable [list 2, source 1]: lands on the order with the const list
 	virtual ~RenderStateEffectPassClass();									// 0x458F10 (deleting 0x458DA0)
 	virtual RenderStateClass *Clone(const RenderStateListClass *list) const;	// +0x04 0x458FA0	// NAME 5 thunk confirmed [list 2]; was Unknown_04
-	virtual void Unknown_14(RenderStateTrackerClass *owner);					// +0x14 0x459030	// NAME 1 neutral [owner 2]
-	virtual void Unknown_18(RenderStateTrackerClass *owner);					// +0x18 0x459060	// NAME 1 neutral [owner 2]
-	virtual void Unknown_28(RenderStateTrackerClass *owner, RenderInfoClass &rinfo);	// +0x28 0x459080  // NAME 1 neutral [owner 2, rinfo 2]: RenderStateClass's
-	virtual void Unknown_2C(RenderStateTrackerClass *owner, RenderInfoClass &rinfo);	// +0x2C 0x4590F0  // NAME 1 neutral [owner 2, rinfo 2]: RenderStateClass's
+	virtual void Set_Render_State(RenderStateTrackerClass *owner);					// +0x14 0x459030	// NAME 5 thunk confirmed [owner 2]; was Unknown_14
+	virtual void Reset_Render_State(RenderStateTrackerClass *owner);					// +0x18 0x459060	// NAME 5 thunk confirmed [owner 2]; was Unknown_18
+	virtual void Pre_Render(RenderStateTrackerClass *owner, RenderInfoClass &rinfo);	// +0x28 0x459080  // NAME 5 thunk confirmed [owner 2, rinfo 2]; was Unknown_28: RenderStateClass's
+	virtual void Post_Render(RenderStateTrackerClass *owner, RenderInfoClass &rinfo);	// +0x2C 0x4590F0  // NAME 5 thunk confirmed [owner 2, rinfo 2]; was Unknown_2C: RenderStateClass's
 	void Set_Mapper(TextureMapperClass *mapper);	// 0x459120  // NAME 5 thunk probable [mapper 2]; was Unknown_459120: what rs_list.cpp hands it
 	TextureMapperClass *Get_Mapper();	// 0x459170	// NAME 5 thunk probable; was Unknown_459170
 
@@ -168,7 +168,7 @@ public:
 	RenderStateScrollingEffectPassClass(RenderStateListClass *list, int id, int link_id, unsigned int flags, int next_id, bool two_sided, bool hidden, char *texture, int a, int b, ShaderClass shader, float cycle_time, float start_v, float end_v);	// 0x4591A0	// NAME 1 neutral [list 2, id 1, link_id 1, flags 1, next_id 1, two_sided 2, hidden 2, texture 2, a 1, b 1, shader 2, cycle_time 2, start_v 2, end_v 2]: the class name is a vote (the constructor misses the order under it); texture is char * as the base constructor takes it
 	RenderStateScrollingEffectPassClass(RenderStateListClass *list, const RenderStateScrollingEffectPassClass &source);
 	virtual ~RenderStateScrollingEffectPassClass();
-	virtual void Unknown_18(RenderStateTrackerClass *owner);	// NAME 1 neutral [owner 2]
+	virtual void Reset_Render_State(RenderStateTrackerClass *owner);	// NAME 5 thunk confirmed [owner 2]; was Unknown_18
 	virtual void Unknown_30(RenderStateTrackerClass *owner, float seconds);	// NAME 1 neutral [owner 2, seconds 2]
 	virtual void Unknown_34(float seconds);
 	virtual void Unknown_3C();
@@ -193,7 +193,7 @@ public:
 	RenderStateMessageClass(const RenderStateListClass *list, const RenderStateMessageClass &source);	// 0x45D8C0
 	virtual ~RenderStateMessageClass();									// 0x45D990 (deleting 0x45D890)
 	virtual RenderStateClass *Clone(const RenderStateListClass *list) const;	// +0x04 0x45D900	// NAME 5 thunk confirmed [list 2]; was Unknown_04: the override of RenderStateClass::Clone (its own slot misses: the class name is a vote, not the client's)
-	virtual void Unknown_14(RenderStateTrackerClass *owner);					// +0x14 0x45D9B0	// NAME 1 neutral [owner 2]
+	virtual void Set_Render_State(RenderStateTrackerClass *owner);					// +0x14 0x45D9B0	// NAME 5 thunk confirmed [owner 2]; was Unknown_14
 	// (the bodies are inline at the end of rs_list.cpp: emitted after its templates, the maker 0x45B1E0 calls the constructor)
 
 	int Message;													// +0x2C  // NAME 3 agree qwen+sonnet: rs.ini's MESSAGE

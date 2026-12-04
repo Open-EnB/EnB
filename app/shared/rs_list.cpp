@@ -108,7 +108,7 @@ char *RenderStateListClass::Get_Init_String(INIClass &ini, const char *section)
 }
 
 // 0x45A720
-RenderStateClass *RenderStateListClass::Unknown_45A720(int id)
+RenderStateClass *RenderStateListClass::Peek_Render_State(int id)
 {
 	for (RenderStateClass *state = Head; state != NULL; state = state->Next) {
 		if (state->ID == id) {
@@ -119,10 +119,10 @@ RenderStateClass *RenderStateListClass::Unknown_45A720(int id)
 }
 
 // 0x45A750
-RenderStateClass *RenderStateListClass::Unknown_45A750(int id)
+RenderStateClass *RenderStateListClass::Get_Render_State(int id)
 {
 	if (id != -1) {
-		RenderStateClass *state = Unknown_45A720(id);
+		RenderStateClass *state = Peek_Render_State(id);	// NAME 2 builder
 		if (state != NULL) {
 			return(state);
 		}
@@ -141,10 +141,10 @@ RenderStateClass *RenderStateListClass::Unknown_45A750(int id)
 }
 
 // 0x45A7E0
-RenderStateClass *RenderStateListClass::Get_Render_State(int id)
+const RenderStateClass *RenderStateListClass::Get_Render_State(int id) const
 {
 	if (id != -1) {
-		RenderStateClass *state = Unknown_45A720(id);
+		RenderStateClass *state = ((RenderStateListClass *)this)->Peek_Render_State(id);	// NAME 2 builder
 		if (state != NULL) {
 			return(state);
 		}
@@ -153,7 +153,7 @@ RenderStateClass *RenderStateListClass::Get_Render_State(int id)
 				if (source->ID == id) {
 					source->Unknown_10();
 					state = source->Clone(this);
-					state->Add_To_List(this);
+					state->Add_To_List((RenderStateListClass *)this);
 					return(state);
 				}
 			}
@@ -209,22 +209,22 @@ void RenderStateListClass::Unknown_45A870(RenderStateTrackerClass *owner, float 
 
 
 // 0x45A8F0
-void RenderStateListClass::Unknown_45A8F0(RenderStateTrackerClass *owner, RenderInfoClass &rinfo)
+void RenderStateListClass::Pre_Render(RenderStateTrackerClass *owner, RenderInfoClass &rinfo)
 {
 	for (RenderStateClass *state = ActiveStates.First_Valid(); state != NULL; state = state->Next_Valid()) {
 		G_ASSERT(state->Is_Enabled());
-		state->Unknown_28(owner, rinfo);
+		state->Pre_Render(owner, rinfo);
 	}
 }
 
 
 
 // 0x45A970
-void RenderStateListClass::Unknown_45A970(RenderStateTrackerClass *owner, RenderInfoClass &rinfo)
+void RenderStateListClass::Post_Render(RenderStateTrackerClass *owner, RenderInfoClass &rinfo)
 {
 	for (RenderStateClass *state = ActiveStates.First_Valid(); state != NULL; state = state->Next_Valid()) {
 		G_ASSERT(state->Is_Enabled());
-		state->Unknown_2C(owner, rinfo);
+		state->Post_Render(owner, rinfo);
 	}
 }
 
@@ -744,7 +744,7 @@ RenderStateListClass::RenderStateListClass(INIClass &ini, const char *section, U
 RenderStateListClass::RenderStateListClass(const RenderStateListClass &source) :
 	Head(NULL),
 	Current(NULL),
-	Source((RenderStateListClass *)&source),
+	Source(&source),
 	Flags(source.Flags)
 {
 }
@@ -811,7 +811,7 @@ void RenderStateListClass::Unknown_45C8B0()
 // 0x45C8E0
 void RenderStateListClass::Unknown_45C8E0(int id)
 {
-	RenderStateClass *state = Unknown_45A720(id);
+	RenderStateClass *state = Peek_Render_State(id);	// NAME 2 builder
 	if (state != NULL) {
 		state->Release_Data();
 	}
@@ -828,7 +828,7 @@ void RenderStateListClass::Unknown_45C920()
 // 0x45C950
 void RenderStateListClass::Unknown_45C950(int id)
 {
-	RenderStateClass *state = Unknown_45A720(id);
+	RenderStateClass *state = Peek_Render_State(id);	// NAME 2 builder
 	if (state != NULL) {
 		state->Unknown_10();
 	}

@@ -19,11 +19,11 @@ RenderStateLinkClass::~RenderStateLinkClass()
 {
 }
 
-void RenderStateLinkClass::Unknown_08(RenderStateTrackerClass *owner, int link_id)
+void RenderStateLinkClass::Set_Link(RenderStateTrackerClass *owner, int link_id)
 {
 	if (LinkID != link_id) {
 		if (Is_Enabled() && Link != NULL && Link->Is_Enabled()) {
-			Link->Unknown_18(owner);
+			Link->Reset_Render_State(owner);
 		}
 		LinkID = link_id;
 		Link = NULL;
@@ -31,10 +31,10 @@ void RenderStateLinkClass::Unknown_08(RenderStateTrackerClass *owner, int link_i
 		if (Link != NULL) {
 			if (Is_Enabled()) {
 				if (!Link->Is_Enabled()) {
-					Link->Unknown_14(owner);
+					Link->Set_Render_State(owner);
 				}
 			} else if (Link->Is_Enabled()) {
-				Link->Unknown_18(owner);
+				Link->Reset_Render_State(owner);
 			}
 		}
 	}
@@ -48,7 +48,7 @@ RenderObjClass *RenderStateLinkClass::Peek_Render_Object() const
 	return(NULL);
 }
 
-void RenderStateLinkClass::Unknown_14(RenderStateTrackerClass *owner)
+void RenderStateLinkClass::Set_Render_State(RenderStateTrackerClass *owner)
 {
 	Unknown_457E10();
 }

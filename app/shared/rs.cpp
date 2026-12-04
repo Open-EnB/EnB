@@ -104,7 +104,7 @@ void RenderStateClass::Add_To_List(RenderStateListClass *list)
 void RenderStateClass::Unknown_458010()
 {
 	if (LinkID != -1) {
-		Link = List->Unknown_45A750(LinkID);
+		Link = List->Get_Render_State(LinkID);
 	}
 }
 
@@ -185,7 +185,7 @@ void RenderStateClass::Set_User_Data(void *value, bool recursive)
 }
 
 // 0x4582E0
-void RenderStateClass::Unknown_18(RenderStateTrackerClass *owner)
+void RenderStateClass::Reset_Render_State(RenderStateTrackerClass *owner)
 {
 	Unknown_457E90();
 }

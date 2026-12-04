@@ -189,7 +189,7 @@ void RenderStateTrackerClass::Activate_Render_State(RenderStateClass *state, int
 		return;
 	}
 	G_ASSERT(state->Get_Render_State_List() == &RenderStateList);
-	state->Unknown_14(this);
+	state->Set_Render_State(this);
 	if (state->LinkID == -1) {
 		return;
 	}
@@ -236,7 +236,7 @@ void RenderStateTrackerClass::Activate_Render_State(int render_state_id)
 		G_ASSERT(Peek_Render_Object());
 		Peek_Render_Object()->Set_Hidden(false);
 	} else {
-		RenderStateClass *state = RenderStateList.Unknown_45A750(render_state_id);
+		RenderStateClass *state = RenderStateList.Get_Render_State(render_state_id);	// NAME 2 builder
 		if (state != NULL && !state->Is_Enabled()) {
 			Activate_Render_State(state, 50);
 			StateChanged = true;
@@ -248,7 +248,7 @@ void RenderStateTrackerClass::Activate_Render_State(int render_state_id)
 void RenderStateTrackerClass::Unknown_4605A0(int render_state_id, float seconds)
 {
 	if (render_state_id != -1) {
-		RenderStateClass *state = RenderStateList.Unknown_45A720(render_state_id);
+		RenderStateClass *state = RenderStateList.Peek_Render_State(render_state_id);	// NAME 2 builder
 		if (state != NULL) {
 			state->Unknown_44(seconds);
 		}
@@ -259,7 +259,7 @@ void RenderStateTrackerClass::Unknown_4605A0(int render_state_id, float seconds)
 void RenderStateTrackerClass::Unknown_4605E0(int render_state_id, float seconds)
 {
 	if (render_state_id != -1) {
-		RenderStateClass *state = RenderStateList.Unknown_45A720(render_state_id);
+		RenderStateClass *state = RenderStateList.Peek_Render_State(render_state_id);	// NAME 2 builder
 		if (state != NULL) {
 			Activate_Render_State(render_state_id);
 			state->Unknown_48(seconds);
@@ -288,7 +288,7 @@ void RenderStateTrackerClass::Deactivate_Render_State(RenderStateClass *state, i
 		return;
 	}
 	G_ASSERT(state->Get_Render_State_List() == &RenderStateList);
-	state->Unknown_18(this);
+	state->Reset_Render_State(this);
 	if (state->Link != NULL) {
 		Deactivate_Render_State(state->Link, depth);
 	}
@@ -298,7 +298,7 @@ void RenderStateTrackerClass::Deactivate_Render_State(RenderStateClass *state, i
 void RenderStateTrackerClass::Deactivate_Render_State(int render_state_id)
 {
 	if (render_state_id != -1) {
-		RenderStateClass *state = RenderStateList.Unknown_45A720(render_state_id);
+		RenderStateClass *state = RenderStateList.Peek_Render_State(render_state_id);	// NAME 2 builder
 		if (state != NULL) {
 			Deactivate_Render_State(state, 50);
 			StateChanged = true;
@@ -310,7 +310,7 @@ void RenderStateTrackerClass::Deactivate_Render_State(int render_state_id)
 bool RenderStateTrackerClass::Is_Render_State_Activated(int render_state_id)
 {
 	if (render_state_id != -1) {
-		RenderStateClass *state = RenderStateList.Unknown_45A720(render_state_id);
+		RenderStateClass *state = RenderStateList.Peek_Render_State(render_state_id);	// NAME 2 builder
 		if (state != NULL) {
 			return(state->Is_Enabled());
 		}
@@ -321,7 +321,7 @@ bool RenderStateTrackerClass::Is_Render_State_Activated(int render_state_id)
 // 0x460850
 void RenderStateTrackerClass::Activate_Next_Render_State(int render_state_id)
 {
-	RenderStateClass *state = RenderStateList.Unknown_45A750(render_state_id);
+	RenderStateClass *state = RenderStateList.Get_Render_State(render_state_id);	// NAME 2 builder
 	if (state != NULL) {
 		state->Unknown_3C();
 	}
@@ -330,14 +330,14 @@ void RenderStateTrackerClass::Activate_Next_Render_State(int render_state_id)
 // 0x460880
 void RenderStateTrackerClass::Unknown_460880(int render_state_id, int link_id)
 {
-	RenderStateClass *state = RenderStateList.Unknown_45A750(render_state_id);
+	RenderStateClass *state = RenderStateList.Get_Render_State(render_state_id);	// NAME 2 builder
 	if (state != NULL) {
 		bool active = false;
 		if (state->Is_Enabled()) {
 			Deactivate_Render_State(state, 50);
 			active = true;
 		}
-		state->Unknown_08(this, link_id);
+		state->Set_Link(this, link_id);
 		if (active) {
 			Activate_Render_State(state, 50);
 		}
@@ -349,7 +349,7 @@ void RenderStateTrackerClass::Set_Current_State(RenderStateClass *state, RenderO
 {
 	Set_Render_Object(robj);
 	if (RenderStateList.Current != NULL) {
-		RenderStateList.Current->Unknown_18(this);
+		RenderStateList.Current->Reset_Render_State(this);
 	}
 	RenderStateListClass *list = &RenderStateList;
 	list->Current = state;
@@ -478,12 +478,12 @@ RenderStateTrackerClass::~RenderStateTrackerClass()
 {
 	for (RenderStateClass *state = RenderStateList.Head; state != NULL; state = state->Next) {
 		RenderStateClass *current = RenderStateList.Current;	if (state != current) {	// NAME 2 builder: current: the list's current state (a named local: the client's unwind funclet for PersistClass reads its temporary at [ebp-0x30], three slots past ours without the three)
-			state->Unknown_18(this);
+			state->Reset_Render_State(this);
 		}
 	}
 	if (RenderStateList.Current != NULL) {
 		Set_Render_Object(NULL);
-		RenderStateClass *current = RenderStateList.Current;	current->Unknown_18(this);	// NAME 2 builder: current: the list's current state, a named local as the walk's
+		RenderStateClass *current = RenderStateList.Current;	current->Reset_Render_State(this);	// NAME 2 builder: current: the list's current state, a named local as the walk's
 	}
 	if (AnimCombo != NULL) {
 		HAnimComboClass *anim = AnimCombo;	delete anim;	// NAME 2 builder: anim: the combo deleted, a named local as the walk's current
@@ -540,7 +540,7 @@ void RenderStateTrackerClass::Render(RenderInfoClass &rinfo)
 	RenderObjClass *robj = Peek_Render_Object();
 	if (robj != NULL && !robj->Is_Hidden()) {
 		Validate_Transform();
-		RenderStateList.Unknown_45A8F0(this, rinfo);
+		RenderStateList.Pre_Render(this, rinfo);
 		if (ProjectionTarget != NULL) {
 			ProjectionTarget->Unknown_45DFC0(rinfo);
 		}
@@ -548,7 +548,7 @@ void RenderStateTrackerClass::Render(RenderInfoClass &rinfo)
 		if (ProjectionTarget != NULL) {
 			ProjectionTarget->Unknown_45E030(rinfo);
 		}
-		RenderStateList.Unknown_45A970(this, rinfo);
+		RenderStateList.Post_Render(this, rinfo);
 	}
 }
 

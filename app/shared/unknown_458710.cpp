@@ -77,7 +77,7 @@ void RenderStateBoneClass::Set_Bone_Name(const char *bone_path)
 }
 
 // 0x458B20: activation: the model onto the owner's bone path
-void RenderStateBoneClass::Unknown_14(RenderStateTrackerClass *owner)
+void RenderStateBoneClass::Set_Render_State(RenderStateTrackerClass *owner)
 {
 	Unknown_457E10();
 	RenderObjClass *robj = Peek_Render_Object();
@@ -88,7 +88,7 @@ void RenderStateBoneClass::Unknown_14(RenderStateTrackerClass *owner)
 }
 
 // 0x458B70: deactivation: hidden, off the bone path
-void RenderStateBoneClass::Unknown_18(RenderStateTrackerClass *owner)
+void RenderStateBoneClass::Reset_Render_State(RenderStateTrackerClass *owner)
 {
 	Unknown_457E90();
 	RenderObjClass *robj = Peek_Render_Object();

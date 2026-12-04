@@ -81,7 +81,7 @@ RenderStateClass *RenderStateHAnimClass::Get_Next_Render_State()
 		return(NULL);
 	}
 	if (NextRenderState == NULL) {
-		NextRenderState = List->Get_Render_State(NextID);
+		NextRenderState = (RenderStateClass *)Get_Render_State_List()->Get_Render_State(NextID);
 		G_ASSERT(NextRenderState);
 	}
 	return(NextRenderState);
@@ -190,7 +190,7 @@ void RenderStateHAnimClass::Unknown_34(float seconds)
 
 
 
-void RenderStateHAnimClass::Unknown_14(RenderStateTrackerClass *owner)
+void RenderStateHAnimClass::Set_Render_State(RenderStateTrackerClass *owner)
 {
 	Unknown_457E10();
 	Unknown58 = -1.0f;
@@ -231,7 +231,7 @@ void RenderStateHAnimClass::Unknown_14(RenderStateTrackerClass *owner)
 	owner->Flags &= ~2;
 }
 
-void RenderStateHAnimClass::Unknown_18(RenderStateTrackerClass *owner)
+void RenderStateHAnimClass::Reset_Render_State(RenderStateTrackerClass *owner)
 {
 	Unknown_457E90();
 	Unknown58 = -1.0f;

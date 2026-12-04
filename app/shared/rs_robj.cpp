@@ -259,8 +259,8 @@ void RenderStateRenderObjClass::Unknown_30(RenderStateTrackerClass *owner, float
 RenderStateClass *RenderStateRenderObjClass::Get_Next_Render_State()
 {
 	if (NextRenderState == NULL) {
-		RenderStateListClass *list = List;
-		NextRenderState = list->Get_Render_State(NextID);
+		const RenderStateListClass *list = Get_Render_State_List();	// NAME 2 builder
+		NextRenderState = (RenderStateClass *)list->Get_Render_State(NextID);
 		G_ASSERT(NextRenderState);
 	}
 	return(NextRenderState);
@@ -291,7 +291,7 @@ RenderObjClass *RenderStateRenderObjClass::Peek_Render_Object() const
 }
 
 // 0x45EE50: activation: the model shown, its animation reset, the owner switched to it
-void RenderStateRenderObjClass::Unknown_14(RenderStateTrackerClass *owner)
+void RenderStateRenderObjClass::Set_Render_State(RenderStateTrackerClass *owner)
 {
 	Unknown_457E10();
 	RenderObjClass *robj = Peek_Render_Object();
@@ -305,7 +305,7 @@ void RenderStateRenderObjClass::Unknown_14(RenderStateTrackerClass *owner)
 }
 
 // 0x45EED0: deactivation: the model hidden
-void RenderStateRenderObjClass::Unknown_18(RenderStateTrackerClass *owner)
+void RenderStateRenderObjClass::Reset_Render_State(RenderStateTrackerClass *owner)
 {
 	Unknown_457E90();
 	RenderObjClass *robj = Peek_Render_Object();
@@ -350,9 +350,9 @@ bool RenderStateRenderObjClass::Unknown_10()
 	if (Test_Flag(RS_DATA_PRESENT)) {
 		return(true);
 	}
-	RenderStateListClass *list = List;
+	const RenderStateListClass *list = Get_Render_State_List();	// NAME 2 builder
 	if (list->Source != NULL) {
-		RenderStateClass *state = list->Source->Get_Render_State(ID);
+		const RenderStateClass *state = list->Source->Get_Render_State(ID);	// NAME 2 builder: the source list's state of this ID
 		G_ASSERT(state);
 		RenderObj = state->Peek_Render_Object();
 		G_ASSERT(RenderObj);

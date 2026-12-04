@@ -19679,13 +19679,13 @@
  },
  {
   "address": "0x459030",
-  "symbol": "?Unknown_14@RenderStateEffectPassClass@@UAEXPAVRenderStateTrackerClass@@@Z",
+  "symbol": "?Set_Render_State@RenderStateEffectPassClass@@UAEXPAVRenderStateTrackerClass@@@Z",
   "evidence": "agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was Unknown458C10Class::Unknown_14",
   "replaces": "?Unknown_14@Unknown458C10Class@@UAEXPAVRenderStateTrackerClass@@@Z"
  },
  {
   "address": "0x459060",
-  "symbol": "?Unknown_18@RenderStateEffectPassClass@@UAEXPAVRenderStateTrackerClass@@@Z",
+  "symbol": "?Reset_Render_State@RenderStateEffectPassClass@@UAEXPAVRenderStateTrackerClass@@@Z",
   "evidence": "agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was Unknown458C10Class::Unknown_18",
   "replaces": "?Unknown_18@Unknown458C10Class@@UAEXPAVRenderStateTrackerClass@@@Z"
  },
@@ -19739,7 +19739,7 @@
  },
  {
   "address": "0x459440",
-  "symbol": "?Unknown_18@RenderStateScrollingEffectPassClass@@UAEXPAVRenderStateTrackerClass@@@Z",
+  "symbol": "?Reset_Render_State@RenderStateScrollingEffectPassClass@@UAEXPAVRenderStateTrackerClass@@@Z",
   "evidence": "agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was Unknown4591A0Class::Unknown_18",
   "replaces": "?Unknown_18@Unknown4591A0Class@@UAEXPAVRenderStateTrackerClass@@@Z"
  },
@@ -19799,7 +19799,7 @@
  },
  {
   "address": "0x45A1D0",
-  "symbol": "?Unknown_08@RenderStateLinkClass@@UAEXPAVRenderStateTrackerClass@@H@Z",
+  "symbol": "?Set_Link@RenderStateLinkClass@@UAEXPAVRenderStateTrackerClass@@H@Z",
   "evidence": "agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was Unknown45A090Class::Unknown_08",
   "replaces": "?Unknown_08@Unknown45A090Class@@UAEXPAVRenderStateTrackerClass@@H@Z"
  },
@@ -19811,7 +19811,7 @@
  },
  {
   "address": "0x45A290",
-  "symbol": "?Unknown_14@RenderStateLinkClass@@UAEXPAVRenderStateTrackerClass@@@Z",
+  "symbol": "?Set_Render_State@RenderStateLinkClass@@UAEXPAVRenderStateTrackerClass@@@Z",
   "evidence": "agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was Unknown45A090Class::Unknown_14",
   "replaces": "?Unknown_14@Unknown45A090Class@@UAEXPAVRenderStateTrackerClass@@@Z"
  },
@@ -19853,7 +19853,7 @@
  },
  {
   "address": "0x45D9B0",
-  "symbol": "?Unknown_14@RenderStateMessageClass@@UAEXPAVRenderStateTrackerClass@@@Z",
+  "symbol": "?Set_Render_State@RenderStateMessageClass@@UAEXPAVRenderStateTrackerClass@@@Z",
   "evidence": "agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was Unknown45D840Class::Unknown_14",
   "replaces": "?Unknown_14@Unknown45D840Class@@UAEXPAVRenderStateTrackerClass@@@Z"
  },
@@ -20711,25 +20711,25 @@
  },
  {
   "address": "0x458610",
-  "symbol": "?Unknown_28@RenderStateClass@@UAEXPAVRenderStateTrackerClass@@AAVRenderInfoClass@@@Z",
+  "symbol": "?Pre_Render@RenderStateClass@@UAEXPAVRenderStateTrackerClass@@AAVRenderInfoClass@@@Z",
   "evidence": "--apply",
   "replaces": "?Unknown_28@RenderStateClass@@UAEXHH@Z"
  },
  {
   "address": "0x458630",
-  "symbol": "?Unknown_2C@RenderStateClass@@UAEXPAVRenderStateTrackerClass@@AAVRenderInfoClass@@@Z",
+  "symbol": "?Post_Render@RenderStateClass@@UAEXPAVRenderStateTrackerClass@@AAVRenderInfoClass@@@Z",
   "evidence": "--apply",
   "replaces": "?Unknown_2C@RenderStateClass@@UAEXHH@Z"
  },
  {
   "address": "0x459080",
-  "symbol": "?Unknown_28@RenderStateEffectPassClass@@UAEXPAVRenderStateTrackerClass@@AAVRenderInfoClass@@@Z",
+  "symbol": "?Pre_Render@RenderStateEffectPassClass@@UAEXPAVRenderStateTrackerClass@@AAVRenderInfoClass@@@Z",
   "evidence": "--apply",
   "replaces": "?Unknown_28@RenderStateEffectPassClass@@UAEXHH@Z"
  },
  {
   "address": "0x4590F0",
-  "symbol": "?Unknown_2C@RenderStateEffectPassClass@@UAEXPAVRenderStateTrackerClass@@AAVRenderInfoClass@@@Z",
+  "symbol": "?Post_Render@RenderStateEffectPassClass@@UAEXPAVRenderStateTrackerClass@@AAVRenderInfoClass@@@Z",
   "evidence": "--apply",
   "replaces": "?Unknown_2C@RenderStateEffectPassClass@@UAEXHH@Z"
  },
@@ -22492,5 +22492,95 @@
   "symbol": "?Remove_Sub_Object@RenderStateTrackerClass@@QAEHPAVRenderObjClass@@PBD@Z",
   "evidence": "the thunk order (binary.md 5.11): this decorated name hashes into its slot's near part, the old one does not (run 2026-12-04, AP1 trk.py: 6 hits among 20 slots' small candidate lists, 0.12 expected by chance)",
   "replaces": "?Unknown_461D60@RenderStateTrackerClass@@QAEHPAVRenderObjClass@@PBD@Z"
+ },
+ {
+  "address": "0x4582E0",
+  "symbol": "?Reset_Render_State@RenderStateClass@@UAEXPAVRenderStateTrackerClass@@@Z",
+  "evidence": "thunk order (binary.md 5.11): the render states' virtuals Set_Render_State 7 of 7 slots, Reset_Render_State 5 of 8, Pre_Render / Post_Render 2 of 2 each with the list's callers of the same names, Set_Link 2 of 3; the list's Peek_Render_State and the Get_Render_State pair (const overload returning a const state) one slot each (AP1, run 2026-12-04)",
+  "replaces": "?Unknown_18@RenderStateClass@@UAEXPAVRenderStateTrackerClass@@@Z"
+ },
+ {
+  "address": "0x458590",
+  "symbol": "?Set_Link@RenderStateClass@@UAEXPAVRenderStateTrackerClass@@H@Z",
+  "evidence": "thunk order (binary.md 5.11): the render states' virtuals Set_Render_State 7 of 7 slots, Reset_Render_State 5 of 8, Pre_Render / Post_Render 2 of 2 each with the list's callers of the same names, Set_Link 2 of 3; the list's Peek_Render_State and the Get_Render_State pair (const overload returning a const state) one slot each (AP1, run 2026-12-04)",
+  "replaces": "?Unknown_08@RenderStateClass@@UAEXPAVRenderStateTrackerClass@@H@Z"
+ },
+ {
+  "address": "0x458B20",
+  "symbol": "?Set_Render_State@RenderStateBoneClass@@UAEXPAVRenderStateTrackerClass@@@Z",
+  "evidence": "thunk order (binary.md 5.11): the render states' virtuals Set_Render_State 7 of 7 slots, Reset_Render_State 5 of 8, Pre_Render / Post_Render 2 of 2 each with the list's callers of the same names, Set_Link 2 of 3; the list's Peek_Render_State and the Get_Render_State pair (const overload returning a const state) one slot each (AP1, run 2026-12-04)",
+  "replaces": "?Unknown_14@RenderStateBoneClass@@UAEXPAVRenderStateTrackerClass@@@Z"
+ },
+ {
+  "address": "0x458B70",
+  "symbol": "?Reset_Render_State@RenderStateBoneClass@@UAEXPAVRenderStateTrackerClass@@@Z",
+  "evidence": "thunk order (binary.md 5.11): the render states' virtuals Set_Render_State 7 of 7 slots, Reset_Render_State 5 of 8, Pre_Render / Post_Render 2 of 2 each with the list's callers of the same names, Set_Link 2 of 3; the list's Peek_Render_State and the Get_Render_State pair (const overload returning a const state) one slot each (AP1, run 2026-12-04)",
+  "replaces": "?Unknown_18@RenderStateBoneClass@@UAEXPAVRenderStateTrackerClass@@@Z"
+ },
+ {
+  "address": "0x459D50",
+  "symbol": "?Set_Render_State@RenderStateHAnimClass@@UAEXPAVRenderStateTrackerClass@@@Z",
+  "evidence": "thunk order (binary.md 5.11): the render states' virtuals Set_Render_State 7 of 7 slots, Reset_Render_State 5 of 8, Pre_Render / Post_Render 2 of 2 each with the list's callers of the same names, Set_Link 2 of 3; the list's Peek_Render_State and the Get_Render_State pair (const overload returning a const state) one slot each (AP1, run 2026-12-04)",
+  "replaces": "?Unknown_14@RenderStateHAnimClass@@UAEXPAVRenderStateTrackerClass@@@Z"
+ },
+ {
+  "address": "0x459FA0",
+  "symbol": "?Reset_Render_State@RenderStateHAnimClass@@UAEXPAVRenderStateTrackerClass@@@Z",
+  "evidence": "thunk order (binary.md 5.11): the render states' virtuals Set_Render_State 7 of 7 slots, Reset_Render_State 5 of 8, Pre_Render / Post_Render 2 of 2 each with the list's callers of the same names, Set_Link 2 of 3; the list's Peek_Render_State and the Get_Render_State pair (const overload returning a const state) one slot each (AP1, run 2026-12-04)",
+  "replaces": "?Unknown_18@RenderStateHAnimClass@@UAEXPAVRenderStateTrackerClass@@@Z"
+ },
+ {
+  "address": "0x45A720",
+  "symbol": "?Peek_Render_State@RenderStateListClass@@QAEPAVRenderStateClass@@H@Z",
+  "evidence": "thunk order (binary.md 5.11): the render states' virtuals Set_Render_State 7 of 7 slots, Reset_Render_State 5 of 8, Pre_Render / Post_Render 2 of 2 each with the list's callers of the same names, Set_Link 2 of 3; the list's Peek_Render_State and the Get_Render_State pair (const overload returning a const state) one slot each (AP1, run 2026-12-04)",
+  "replaces": "?Unknown_45A720@RenderStateListClass@@QAEPAVRenderStateClass@@H@Z"
+ },
+ {
+  "address": "0x45A750",
+  "symbol": "?Get_Render_State@RenderStateListClass@@QAEPAVRenderStateClass@@H@Z",
+  "evidence": "thunk order (binary.md 5.11): the render states' virtuals Set_Render_State 7 of 7 slots, Reset_Render_State 5 of 8, Pre_Render / Post_Render 2 of 2 each with the list's callers of the same names, Set_Link 2 of 3; the list's Peek_Render_State and the Get_Render_State pair (const overload returning a const state) one slot each (AP1, run 2026-12-04)",
+  "replaces": "?Unknown_45A750@RenderStateListClass@@QAEPAVRenderStateClass@@H@Z"
+ },
+ {
+  "address": "0x45A7E0",
+  "symbol": "?Get_Render_State@RenderStateListClass@@QBEPBVRenderStateClass@@H@Z",
+  "evidence": "thunk order (binary.md 5.11): the render states' virtuals Set_Render_State 7 of 7 slots, Reset_Render_State 5 of 8, Pre_Render / Post_Render 2 of 2 each with the list's callers of the same names, Set_Link 2 of 3; the list's Peek_Render_State and the Get_Render_State pair (const overload returning a const state) one slot each (AP1, run 2026-12-04)",
+  "replaces": "?Get_Render_State@RenderStateListClass@@QAEPAVRenderStateClass@@H@Z"
+ },
+ {
+  "address": "0x45A8F0",
+  "symbol": "?Pre_Render@RenderStateListClass@@QAEXPAVRenderStateTrackerClass@@AAVRenderInfoClass@@@Z",
+  "evidence": "thunk order (binary.md 5.11): the render states' virtuals Set_Render_State 7 of 7 slots, Reset_Render_State 5 of 8, Pre_Render / Post_Render 2 of 2 each with the list's callers of the same names, Set_Link 2 of 3; the list's Peek_Render_State and the Get_Render_State pair (const overload returning a const state) one slot each (AP1, run 2026-12-04)",
+  "replaces": "?Unknown_45A8F0@RenderStateListClass@@QAEXPAVRenderStateTrackerClass@@AAVRenderInfoClass@@@Z"
+ },
+ {
+  "address": "0x45A970",
+  "symbol": "?Post_Render@RenderStateListClass@@QAEXPAVRenderStateTrackerClass@@AAVRenderInfoClass@@@Z",
+  "evidence": "thunk order (binary.md 5.11): the render states' virtuals Set_Render_State 7 of 7 slots, Reset_Render_State 5 of 8, Pre_Render / Post_Render 2 of 2 each with the list's callers of the same names, Set_Link 2 of 3; the list's Peek_Render_State and the Get_Render_State pair (const overload returning a const state) one slot each (AP1, run 2026-12-04)",
+  "replaces": "?Unknown_45A970@RenderStateListClass@@QAEXPAVRenderStateTrackerClass@@AAVRenderInfoClass@@@Z"
+ },
+ {
+  "address": "0x45EE50",
+  "symbol": "?Set_Render_State@RenderStateRenderObjClass@@UAEXPAVRenderStateTrackerClass@@@Z",
+  "evidence": "thunk order (binary.md 5.11): the render states' virtuals Set_Render_State 7 of 7 slots, Reset_Render_State 5 of 8, Pre_Render / Post_Render 2 of 2 each with the list's callers of the same names, Set_Link 2 of 3; the list's Peek_Render_State and the Get_Render_State pair (const overload returning a const state) one slot each (AP1, run 2026-12-04)",
+  "replaces": "?Unknown_14@RenderStateRenderObjClass@@UAEXPAVRenderStateTrackerClass@@@Z"
+ },
+ {
+  "address": "0x45EED0",
+  "symbol": "?Reset_Render_State@RenderStateRenderObjClass@@UAEXPAVRenderStateTrackerClass@@@Z",
+  "evidence": "thunk order (binary.md 5.11): the render states' virtuals Set_Render_State 7 of 7 slots, Reset_Render_State 5 of 8, Pre_Render / Post_Render 2 of 2 each with the list's callers of the same names, Set_Link 2 of 3; the list's Peek_Render_State and the Get_Render_State pair (const overload returning a const state) one slot each (AP1, run 2026-12-04)",
+  "replaces": "?Unknown_18@RenderStateRenderObjClass@@UAEXPAVRenderStateTrackerClass@@@Z"
+ },
+ {
+  "address": "0x45F7D0",
+  "symbol": "?Set_Render_State@RenderStateSoundClass@@UAEXPAVRenderStateTrackerClass@@@Z",
+  "evidence": "thunk order (binary.md 5.11): the render states' virtuals Set_Render_State 7 of 7 slots, Reset_Render_State 5 of 8, Pre_Render / Post_Render 2 of 2 each with the list's callers of the same names, Set_Link 2 of 3; the list's Peek_Render_State and the Get_Render_State pair (const overload returning a const state) one slot each (AP1, run 2026-12-04)",
+  "replaces": "?Unknown_14@RenderStateSoundClass@@UAEXPAVRenderStateTrackerClass@@@Z"
+ },
+ {
+  "address": "0x45F810",
+  "symbol": "?Reset_Render_State@RenderStateSoundClass@@UAEXPAVRenderStateTrackerClass@@@Z",
+  "evidence": "thunk order (binary.md 5.11): the render states' virtuals Set_Render_State 7 of 7 slots, Reset_Render_State 5 of 8, Pre_Render / Post_Render 2 of 2 each with the list's callers of the same names, Set_Link 2 of 3; the list's Peek_Render_State and the Get_Render_State pair (const overload returning a const state) one slot each (AP1, run 2026-12-04)",
+  "replaces": "?Unknown_18@RenderStateSoundClass@@UAEXPAVRenderStateTrackerClass@@@Z"
  }
 ]
