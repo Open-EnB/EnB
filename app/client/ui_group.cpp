@@ -1735,14 +1735,14 @@ void GroupInterface::Unknown_597D10()
 
 
 
-// 0x597E40's GroupInfo lookups: auxdata.h's find, NULL unless set (+0x70); the dead Children.size() reads (6 / 4 / 3, D272) spend the
-// inline budget so A's two sites call the find out of line (0x5927E0) and B / C's sites rtti.h's cast (0x598D80) as the client
-template<class C> inline C *Unknown_Group_FieldA(DeltaContainer *root, const AuxDataName &name) { root->Children.size(); root->Children.size(); root->Children.size(); root->Children.size(); root->Children.size(); root->Children.size(); C *t = Unknown_Find_Field<C>(root, name); return((t && t->Is_Valid()) ? t : NULL); }	// device (D302): inline-helper + dead-read x6, holds 0x597E40  // NAME 1 neutral [root 2, name 2, t 1]: neutral (D10)
-template<class C> inline C *Unknown_Group_FieldB(DeltaContainer *root, const AuxDataName &name) { root->Children.size(); root->Children.size(); root->Children.size(); root->Children.size(); C *t = Unknown_Find_Field<C>(root, name); return((t && t->Is_Valid()) ? t : NULL); }	// device (D302): inline-helper + dead-read x4, holds 0x597E40  // NAME 1 neutral [root 2, name 2, t 1]: neutral (D10)
-template<class C> inline C *Unknown_Group_FieldC(DeltaContainer *root, const AuxDataName &name) { root->Children.size(); root->Children.size(); root->Children.size(); C *t = Unknown_Find_Field<C>(root, name); return((t && t->Is_Valid()) ? t : NULL); }	// device (D302): inline-helper + dead-read x3, holds 0x597E40  // NAME 1 neutral [root 2, name 2, t 1]: neutral (D10)
-
-
-
+// the space client's GroupInfo field when it is set, else NULL: 0x597E40 walks Client, the space client, its AuxData and
+// the set find four times over (inline: with it the first two sites call the find out of line, the last two the cast, as the client)
+inline DeltaGroupContainer *GroupInterface::Get_Group_Info()
+{
+	DeltaContainer *aux = (DeltaContainer *)Get_Client()->As_Space_Client()->AuxData;	// NAME 2 builder: the space client's AuxData
+	if (!aux) return(NULL);
+	return(Unknown_Find_Set_Field<DeltaGroupContainer>(aux, "GroupInfo"));
+}
 
 
 // 0x597E40
@@ -1766,11 +1766,8 @@ void GroupInterface::Set_Formation_Buttons_Visible(bool value)
 	if (sclient->Is_Group_Leader()) {
 		FormationButtons[3]->Enable(false);
 		FormationButtons[4]->Enable(false);
-		DeltaContainer *aux = (DeltaContainer *)Client->As_Space_Client()->AuxData;	// NAME 2 builder: the space client's AuxData
-		if (aux) {
-			DeltaGroupContainer *group = Unknown_Group_FieldA<DeltaGroupContainer>(aux, "GroupInfo");  // NAME 2 builder
-			if (group && group->Formation.Value) return;
-		}
+		DeltaGroupContainer *group = Get_Group_Info();  // NAME 2 builder
+		if (group && group->Formation.Get_Value()) return;
 		FormationButtons[5]->Enable(false);
 		return;
 	}
@@ -1778,27 +1775,30 @@ void GroupInterface::Set_Formation_Buttons_Visible(bool value)
 	FormationButtons[6]->Enable(false);
 	FormationButtons[8]->Enable(false);
 	FormationButtons[7]->Enable(false);
-	DeltaContainer *aux = (DeltaContainer *)Client->As_Space_Client()->AuxData;	// NAME 2 builder: the space client's AuxData
-	DeltaGroupContainer *group;  // NAME 2 builder
-	if (!aux || !(group = Unknown_Group_FieldA<DeltaGroupContainer>(aux, "GroupInfo")) || !group->Formation.Value) {
+	DeltaGroupContainer *group = Get_Group_Info();  // NAME 2 builder
+	if (!group || !group->Formation.Get_Value()) {
 		FormationButtons[4]->Enable(false);
 	}
-	aux = (DeltaContainer *)Client->As_Space_Client()->AuxData;
-	if (aux) {
-		DeltaGroupContainer *info = Unknown_Group_FieldB<DeltaGroupContainer>(aux, "GroupInfo");  // NAME 2 builder
-		if (info && info->Formation.Value) goto set;
-	}
-	aux = (DeltaContainer *)Client->As_Space_Client()->AuxData;
-	if (aux) {
-		DeltaGroupContainer *named = Unknown_Group_FieldC<DeltaGroupContainer>(aux, "GroupInfo");  // NAME 2 builder
-		if (named) {
-			const char *formation = named->FormationName.String;
-			if (stricmp(formation, "")) return;
-		}
-	}
+	group = Get_Group_Info();
+	if (group && group->Formation.Get_Value()) goto set;
+	group = Get_Group_Info();
+	if (group && stricmp(group->FormationName.Get(), "")) return;
 set:
 	FormationButtons[3]->Enable(false);
 }
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 
