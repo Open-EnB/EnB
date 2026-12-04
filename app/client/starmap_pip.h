@@ -100,7 +100,7 @@ public:
 	void Set_Coords_Mode(int mode);						// 0x7C2060 (the coordinates' fonts in or out of the interface's scene)  // NAME 3 agree qwen+sonnet [mode 3 agree]; was Unknown_7C2060: what it stores
 	void Add_Label(unsigned id, std::string name, int type);	// 0x7C2340 (a label for the object id; 0x7C2850)  // NAME 3 agree qwen+sonnet [id 1 neutral, name 1 neutral, type 1 neutral]; was Unknown_7C2340: what it does with them
 	void Update_Labels(bool force);					// 0x7C2850 (the labels)  // NAME 3 agree qwen+sonnet [force 3 agree]; was Unknown_7C2850: neutral
-	bool Is_Grouped(ClientObjectClass *co);				// 0x7C2760 (no caller: the object is one of the avatar's group's five members; 0x7C2850 expands it inline)  // NAME 2: what it does
+	bool Is_Group_Member(ClientObjectClass *co);				// 0x7C2760 (no caller: the object is one of the avatar's group's five members; 0x7C2850 expands it inline)  (private in the client: the thunk order's `AAE`)  // NAME 5 thunk probable [co 2]; was Is_Grouped
 	void Clear_Paths();								// 0x7C2D30 (0x7C8E50)	// NAME 5 thunk probable; was Unknown_7C2D30
 
 	bool Unknown50;										// +0x50 (0x7C0D70 clears it)

@@ -104,13 +104,13 @@ public:
 	void Add_Member(const std::string &name, int id, int position);	// 0x596130 (FAIL_IFs 'Get_Member(name) != Members.end()' 1165, 'Members.size() >= MAX_VISIBLE_GROUP_MEMBERS' 1168)  // NAME 3 agree qwen+sonnet [position 3 agree, id 3 agree]: what it does / neutral
 	void Remove_Member(const std::string &name);			// 0x596390 (Get_Member, then 0x596560)  // NAME 3 agree qwen+sonnet: what it does
 	std::vector<GroupMemberInfoClass *>::iterator Remove_Member(const std::vector<GroupMemberInfoClass *>::iterator &it);	// 0x596560 (FAIL_IF 'it == Members.end()' 1198)  // NAME 3 agree qwen+sonnet [it 2 builder]: what it does / the FAIL_IF's
-	int Unknown_596040(int id);					// 0x596040: the index of the member with that ID, else -1  // NAME 3 agree qwen+sonnet [id]: what it compares
+	int Get_Member_Slot(int id);					// 0x596040: the index of the member with that ID, else -1 (private in the client: the thunk order's `AAEHH`)  // NAME 5 thunk probable [id 3 agree]; was Unknown_596040
 	void Unknown_597000(bool on);						// 0x597000: each member's four gadgets' slot +0x40  // NAME 3 agree qwen+sonnet [on]: neutral
 	int Get_Main_Sort_Level(RefCountPtr<RenderObjClass> model);	// 0x597200: the sort level of the model's 'main' sub-object, else 0	// NAME 5 thunk probable [model 3 agree]; was Unknown_597200
 	void Unknown_597310(RefCountPtr<RenderObjClass> model, bool raise);	// 0x597310: the hull / shield bars sorted 2 / 1 above or below the model's 'main'  // NAME 3 agree qwen+sonnet [model, raise 1 neutral]: neutral
 	void Unknown_5975D0();								// 0x5975D0: the leave / disband question ('GROUP_LEAVE')
-	bool Unknown_5979A0();								// 0x5979A0: GroupInfo.FormationName is set
-	bool Unknown_597A60();								// 0x597A60: GroupInfo.Formation is not 0
+	bool Is_Formation_Available();						// 0x5979A0: GroupInfo.FormationName is set (private in the client: the thunk order's `AAE_NXZ`)	// NAME 5 thunk probable; was Unknown_5979A0
+	bool Is_In_Formation();								// 0x597A60: GroupInfo.Formation is not 0 (private in the client: the thunk order's `AAE_NXZ`)	// NAME 5 thunk probable; was Unknown_597A60
 	void Unknown_597080(const char *text, const char *name, int index);	// 0x597080 (CLIENT_CHAT_EVENT 165: a 'group' message '<S>n name`text')  // NAME 1 [text, name, index]: the message's parts
 	void Unknown_597820(unsigned id);					// 0x597820 (a ClientGroupEvent of true)  // NAME 3 agree qwen+sonnet [id]: what Find_Object gets
 	void Unknown_5978A0(unsigned id);					// 0x5978A0 (the same)  // NAME 3 agree qwen+sonnet [id]: what Find_Object gets
@@ -123,7 +123,7 @@ public:
 	void Unknown_5981B0();								// 0x5981B0 (cpacket.cpp: CTA_RESPONSE 189's request type 14, when the player doesn't lead the group)
 	void Unknown_598200(bool on);						// 0x598200 (CTA_RESPONSE 189's type 15 passes true)  // NAME 3 agree qwen+sonnet [on]: what the handler passes
 	void Unknown_5982A0(int avatar_id);					// 0x5982A0 (CTA_RESPONSE 189's type 17)  // NAME 3 agree qwen+sonnet [avatar_id]: the packet's AvatarID
-	const DeltaGroupContainer *Get_Group_Info();						// (inline, ui_group.cpp: the space client's set GroupInfo field, 0x597E40's four lookups)  // NAME 2 builder: what it returns
+	const DeltaGroupContainer *Get_Group_Info();						// (inline, ui_group.cpp: the space client's set GroupInfo field, the last three of 0x597E40's four lookups; the first is Is_In_Formation() itself. Measured, not attested: with the predicates at those three sites too the find's inline cut lands on other sites, res 20-55; three more inline calls between the second and third test: res 13)  // device (D302): inline-helper, holds 0x597E40  // NAME 2 builder: what it returns
 	RefCountPtr<UISymbolChatClass> SymbolChatUI;			// +0xAC (FAIL_IF '!SymbolChatUI'; 0x594040 makes it, 0xAC bytes, 0x64A480)  // NAME 2 builder: the FAIL_IF's
 	std::vector<GroupMemberInfoClass *> Members;			// +0xB0 (constructed with a count of 0)  // NAME 2 builder [Members]: the asserts'
 	ButtonGadgetClass *FormationButtons[9];							// +0xC0 the formation buttons (0x594040)	// NAME 3 agree qwen+sonnet; was Unknown0C0

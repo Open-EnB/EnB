@@ -22174,5 +22174,29 @@
   "symbol": "?Update_Verbs@VerbInterface@@QAEXABV?$set@W4VerbEnum@@U?$less@W4VerbEnum@@@std@@V?$allocator@W4VerbEnum@@@3@@std@@0@Z",
   "evidence": "run 2026-12-04 AP3 (SL G6): the thunk order (binary.md 5.11): slot 0x4119BE near part with both parameters const references, agreed name in the class family, chance 0.021",
   "replaces": "?Unknown_659010@VerbInterface@@QAEXPBV?$set@W4VerbEnum@@U?$less@W4VerbEnum@@@std@@V?$allocator@W4VerbEnum@@@3@@std@@0@Z"
+ },
+ {
+  "address": "0x5979A0",
+  "symbol": "?Is_Formation_Available@GroupInterface@@QAE_NXZ",
+  "evidence": "thunk order (D290, tryname.py 2026-12-04, builder GM): the name hashes into the slot's near part as a private member (`AAE_NXZ`, as the sibling Is_Group_Leader 0x597B00); the tree declares it public (QAE); 9 names x 6 forms tried, chance 0.017",
+  "replaces": "?Unknown_5979A0@GroupInterface@@QAE_NXZ"
+ },
+ {
+  "address": "0x597A60",
+  "symbol": "?Is_In_Formation@GroupInterface@@QAE_NXZ",
+  "evidence": "thunk order (D290, tryname.py 2026-12-04, builder GM): the name hashes into the slot's near part as a private member (`AAE_NXZ`, as the sibling Is_Group_Leader 0x597B00); the tree declares it public (QAE); 19 names x 6 forms tried, chance 0.04",
+  "replaces": "?Unknown_597A60@GroupInterface@@QAE_NXZ"
+ },
+ {
+  "address": "0x7C2760",
+  "symbol": "?Is_Group_Member@StarmapPIPClass@@QAE_NPAVClientObjectClass@@@Z",
+  "evidence": "thunk order (D290, builder GM 2026-12-04, tn.py): `?Is_Group_Member@StarmapPIPClass@@AAE_NPAVClientObjectClass@@@Z` hashes into the slot's near part (bucket 10081 in 10078..10082, window 10076..10082); 3 names x 6 access / const forms tried, chance 0.0055; the tree declares it public (QAE)",
+  "replaces": "?Is_Grouped@StarmapPIPClass@@QAE_NPAVClientObjectClass@@@Z"
+ },
+ {
+  "address": "0x596040",
+  "symbol": "?Get_Member_Slot@GroupInterface@@QAEHH@Z",
+  "evidence": "thunk order (D290, builder GM 2026-12-04, tryname.py): `?Get_Member_Slot@GroupInterface@@AAEHH@Z` hashes into the slot's near part; 3 names x 6 forms tried, chance 0.0066; the tree declares it public (QAE)",
+  "replaces": "?Unknown_596040@GroupInterface@@QAEHH@Z"
  }
 ]

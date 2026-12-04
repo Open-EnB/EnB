@@ -893,11 +893,11 @@ bool GroupInterface::Process_Input(int key)
 			return(true);
 		case 47:
 			if (modifier || !sclient->Is_In_Group() || sclient->Is_Group_Leader()) return(true);
-			if (!Unknown_597A60() && Unknown_5979A0()) {
+			if (!Is_In_Formation() && Is_Formation_Available()) {
 				Set_Formation_Buttons_Visible(false);
 
 				ClientClass *c = Client; Client->Send_Packet(&CTARequestPacketClass(c->Get_Avatar_ID(), 0, 7));	// NAME 2 builder: the client
-			} else if (Unknown_597A60()) {
+			} else if (Is_In_Formation()) {
 
 				Set_Formation_Buttons_Visible(false);
 
@@ -1118,7 +1118,7 @@ void GroupInterface::Unknown_595530()
 	Unknown_84();
 }
 // 0x596040
-int GroupInterface::Unknown_596040(int id)
+int GroupInterface::Get_Member_Slot(int id)
 {
 	for (unsigned int i = 0; i < Members.size(); i++) {
 		if (Members[i]->ID == id) {
@@ -1604,7 +1604,7 @@ void GroupInterface::Emit_Group_Event(unsigned int id, bool value)
 
 
 // 0x5979A0
-bool GroupInterface::Unknown_5979A0()
+bool GroupInterface::Is_Formation_Available()
 {
 	SpaceClientClass *sclient = Client->As_Space_Client();	// NAME 2 builder: the space client (As_Space_Client)
 	AuxDataClass *aux = (AuxDataClass *)sclient->AuxData;	// NAME 2 builder: the space client's AuxData, the player root
@@ -1622,7 +1622,7 @@ bool GroupInterface::Unknown_5979A0()
 
 
 // 0x597A60
-bool GroupInterface::Unknown_597A60()
+bool GroupInterface::Is_In_Formation()
 {
 	SpaceClientClass *sclient = Client->As_Space_Client();	// NAME 2 builder: the space client (As_Space_Client)
 	AuxDataClass *aux = (AuxDataClass *)sclient->AuxData;	// NAME 2 builder: the space client's AuxData, the player root
@@ -1766,7 +1766,7 @@ void GroupInterface::Set_Formation_Buttons_Visible(bool value)
 	if (sclient->Is_Group_Leader()) {
 		FormationButtons[3]->Enable(false);
 		FormationButtons[4]->Enable(false);
-		if (Unknown_597A60()) return;	// the file's own predicate, inlined as at 0x5946D0 (it has no caller in the client): identical code to the Get_Group_Info form here (GM m11)
+		if (Is_In_Formation()) return;	// the file's own predicate, inlined as at 0x5946D0 (it has no caller in the client): identical code to the Get_Group_Info form here (GM m11)
 
 		FormationButtons[5]->Enable(false);
 		return;
@@ -1841,7 +1841,7 @@ void GroupInterface::Unknown_598200(bool on)
 void GroupInterface::Unknown_5982A0(int avatar_id)
 {
 	if (!Unknown0F1) {
-		int index = Unknown_596040(avatar_id);
+		int index = Get_Member_Slot(avatar_id);
 		if (index != -1) {
 			if (index < (int)Members.size()) {
 				GroupMemberInfoClass *member = Members[index];  // NAME 2 builder

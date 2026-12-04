@@ -1268,11 +1268,11 @@ void Unknown_7C3220Class::Set_Name(std::string name)
 
 #include "..\shared\auxdata\auxdata.h"
 #include "aux_group.h"					// DeltaGroupContainer (0x7C2850)
-// The set GroupInfo field: a layer of its own (with the find in Is_Grouped itself, Is_Grouped's id and member locals stop its expansion in 0x7C2850, whose Find_Set_Field 0x7C30E0 is out of line); Is_Grouped's Get_Game_ID() and Get_Value() send Cast out of line in 0x7C2760, as the client's.
+// The set GroupInfo field: a layer of its own (with the find in Is_Group_Member itself, Is_Group_Member's id and member locals stop its expansion in 0x7C2850, whose Find_Set_Field 0x7C30E0 is out of line); Is_Group_Member's Get_Game_ID() and Get_Value() send Cast out of line in 0x7C2760, as the client's.
 
-static const DeltaGroupContainer *Get_Group_Info(AuxDataClass *aux) { return(Find_Valid<DeltaGroupContainer>(aux, "GroupInfo")); }	// NAME 3 agree qwen+sonnet [aux 2]; was Find_Group: describes what it does
+static const DeltaGroupContainer *Get_Group_Info(AuxDataClass *aux) { return(Find_Valid<DeltaGroupContainer>(aux, "GroupInfo")); }	// device (D302): inline-helper, holds 0x7C2850 0x7C2760 0x7C30E0 (one codeless level over the set find; GM 2026-12-04: without it and the member through Get_Item 0x7C2850 holds and 0x7C2760 inlines its safe_cast, res 5; one more statement in Is_Group_Member and 0x7C2850 stops inlining it; the same level as the space client's inline member with the NULL test: 0x7C2760 exact, 0x7C2850 res 49; not a house form of the find: target_find 0x7C43A0 loses under it)	// NAME 3 agree qwen+sonnet [aux 2]; was Find_Group: describes what it does
 // @0x7C2760
-bool StarmapPIPClass::Is_Grouped(ClientObjectClass *co)
+bool StarmapPIPClass::Is_Group_Member(ClientObjectClass *co)
 {
 	if (co->Unknown_6F5A40()) {
 		AuxDataClass *aux = (AuxDataClass *)((SpaceClientClass *)Client->As_Space_Client())->AuxData;	// NAME 2 builder: the space client's AuxData, the player root
@@ -1290,7 +1290,7 @@ bool StarmapPIPClass::Is_Grouped(ClientObjectClass *co)
 	return(false);
 }
 
-// Is_Grouped is expanded here (its AuxDataName and Find_Set_Field 0x7C30E0 out of line through Get_Group_Info, the bool in
+// Is_Group_Member is expanded here (its AuxDataName and Find_Set_Field 0x7C30E0 out of line through Get_Group_Info, the bool in
 // the dead force slot); its id and member locals give the client's registers in the expanded loop (the Items base
 // in edi, the element in ecx). attempts.py show 0x7C2850
 // @0x7C2850
@@ -1319,7 +1319,7 @@ void StarmapPIPClass::Update_Labels(bool force)
 			continue;
 		}
 		bool flag = false;
-		bool grouped = Is_Grouped(co);
+		bool grouped = Is_Group_Member(co);
 		bool player = co->Unknown_6F5A40();
 		bool avatar = Client->Get_Avatar_ID() == co->Get_Game_ID();
 		std::string name("");
@@ -1377,7 +1377,7 @@ void StarmapPIPClass::Clear_Paths()
 **	0x7C1350, 0x7C1510, 0x7C1770, 0x7C1A90, 0x7C1B70, 0x7C1C30, 0x7C1C50, 0x7C2280, 0x7C2340, 0x7C25B0, 0x7C2D30, 0x7C3220, 0x7C3720,
 **	0x7C3830, 0x7C3A90. Not exact (D64, functional; attempts.csv): 0x7C0260 now exact (MapPIPClass's slot +0x20 took an
 **	int, the client tests a byte), 0x7C0440 (the else block's store order), 0x7C0C80 now exact (its max is a
-**	double compare, O5), 0x7C2060 now exact (the scene through InterfaceClass's Peek_Scene(), FX3); 0x7C2850 exact (Get_Group_Info, Is_Grouped's locals); 0x7C2760 exact (Find_Set_Field's instance spelled out with four dead reads). 0x7C1770 exact with t.Y * diff.Y written diff.Y * t.Y
+**	double compare, O5), 0x7C2060 now exact (the scene through InterfaceClass's Peek_Scene(), FX3); 0x7C2850 exact (Get_Group_Info, Is_Group_Member's locals); 0x7C2760 exact (Find_Set_Field's instance spelled out with four dead reads). 0x7C1770 exact with t.Y * diff.Y written diff.Y * t.Y
 **	(the operand order picks the slots; +0x68..+0x70 is one Vector3, copied whole). Not rebuilt: 0x7C2DA0-0x7C30E0 (template instances; the POC and
 **	clienttest get them from generated stubs).
 */
