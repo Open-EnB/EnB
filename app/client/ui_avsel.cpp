@@ -1045,13 +1045,13 @@ void AvatarSelectionInterface::Unknown_55F140()
 	}
 	FontSys *textptr = TheFontManager->Get_Style("fe12_Race_Title", CharacterView->Peek_Model());
 	FAIL_IF(!textptr) return;
-	int race = Avatars[SelectedSlot]->Desc.Race;
+	int race = Avatars[SelectedSlot]->Get_Desc()->Race;	// NAME 2 builder: the avatar description's Race
 	textptr->Change_Text(Unknown_B7B928[race], 0);
 
 
 	textptr = TheFontManager->Get_Style("fe12_Prof_Title", CharacterView->Peek_Model());
 	FAIL_IF(!textptr) return;
-	textptr->Change_Text(Unknown_B7B934[Avatars[SelectedSlot]->Desc.Profession + race * 3], 0);
+	textptr->Change_Text(Unknown_B7B934[Avatars[SelectedSlot]->Get_Desc()->Profession + race * 3], 0);
 
 
 
@@ -1082,8 +1082,8 @@ void AvatarSelectionInterface::Unknown_55F140()
 
 
 	std::list<LoginGalaxyClass> galaxies = LoginTask->Galaxies;
-	galaxies.size();	// dead reads: they spend the inline budget the client spends here, so the FAIL_IF's ~list
-	galaxies.size();	// inlines erase(first, last) and calls it++ 0x5601B0 / erase(it) 0x560160 out of line
+	galaxies.size();	// device (D302): dead-read x1, holds 0x560160 0x5601B0 (it spends the budget so the FAIL_IF's ~list inlines
+				// erase(first, last) and calls it++ 0x5601B0 / erase(it) 0x560160 out of line; the race / profession through Get_Desc() are the other read's, code-identical, AV)
 	textptr = TheFontManager->Get_Style("fe12_Server_Title", CharacterView->Peek_Model());
 	FAIL_IF(!textptr) return;
 	textptr->Change_Text("", 0);
