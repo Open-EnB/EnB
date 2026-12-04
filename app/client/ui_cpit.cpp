@@ -118,7 +118,7 @@
 
 
 // 0x57D6C0 (also the view's 0x6B58A0): the avatar's LockSpeed / LockOrient, where it has them
-// (the five dead Children.size() reads after the LockSpeed find spend the inline budget: its Cast 0x584FF0 called out of line, LockOrient's inlined, as the client's; D272)
+// (the values through Get_Value(); the LockSpeed find's Cast 0x584FF0 called out of line, LockOrient's inlined, as the client's)
 void Get_Lock_States(SpaceClientClass *sclient, bool *lock_speed, bool *lock_orient)
 {
 	if (!sclient) {
@@ -137,12 +137,12 @@ void Get_Lock_States(SpaceClientClass *sclient, bool *lock_speed, bool *lock_ori
 		{
 
 			DeltaTemplate<bool> *t = Unknown_Find_Set_Field<DeltaTemplate<bool> >((DeltaContainer *)avatar->AuxData, "LockSpeed");  // NAME 1 neutral: the field the aux lookup found (named by its type)
-			if (t) *lock_speed = t->Value; ((DeltaContainer *)avatar->AuxData)->Children.size(); ((DeltaContainer *)avatar->AuxData)->Children.size(); ((DeltaContainer *)avatar->AuxData)->Children.size(); ((DeltaContainer *)avatar->AuxData)->Children.size(); ((DeltaContainer *)avatar->AuxData)->Children.size();	// device (D302): dead-read x5, holds 0x57D6C0 0x5806E0
+			if (t) *lock_speed = t->Get_Value(); ((DeltaContainer *)avatar->AuxData)->Children.size();	// device (D302): dead-read x1, holds 0x57D6C0 (it lacks one inline call: with none its first Cast inlines)
 		}
 		{
 
 			DeltaTemplate<bool> *t = Unknown_Find_Set_Field<DeltaTemplate<bool> >((DeltaContainer *)avatar->AuxData, "LockOrient");  // NAME 1 neutral: the field the aux lookup found (named by its type)
-			if (t) *lock_orient = t->Value;
+			if (t) *lock_orient = t->Get_Value();
 		}
 	}
 }
@@ -695,10 +695,10 @@ void CockpitInterface::Remove_Control_Keys(ControlKeysManager *manager)
 
 
 
-template<class C> inline C *Unknown_Cpit_Find_Set_Field(DeltaContainer *root, const AuxDataName &name) { return(Unknown_Find_Set_Field<C>(root, name)); }	// device (D302): inline-helper, holds 0x5821C0 (without it res 9)  // NAME 1 neutral [root 2, name 2]: neutral (D10), auxdata.h's set find through one more layer (was a local copy of it, Unknown_Cpit_Find_Set_Field2, the same code); 0x584000: its expansions call the find (0x5806E0) or the set-field layer (0x5821C0) out of line
+
 
 // 0x5806E0: the steering keys (the client's key ids 2 .. 21; 0x48, 0x4B .. 0x4E taken, others not)
-// (the cases break to one return(true), the client's single 0x58123F; the inner switches list case 3 first, the client's EH state order; the seven dead Peeks after the case 12 engine test spend the inline budget so their 0x584000 copies call the find out of line, 0x546710, as the client's: D272)
+// (the cases break to one return(true), the client's single 0x58123F; the inner switches list case 3 first, the client's EH state order; the case 12 engine test's 0x584000 copy calls the find out of line, 0x546710, as the client's)
 bool CockpitInterface::Process_Input(int key)
 {
 	SpaceClientClass *sclient = (SpaceClientClass *)Client;
@@ -785,7 +785,7 @@ bool CockpitInterface::Process_Input(int key)
 			} break;
 		case 12:
 			if (lock_speed) break;
-			if (!Unknown_584000(true)) break; Unknown16C.Peek(); Unknown16C.Peek(); Unknown16C.Peek(); Unknown16C.Peek(); Unknown16C.Peek(); Unknown16C.Peek(); Unknown16C.Peek();	// device (D302): dead-read x7, holds 0x5806E0
+			if (!Unknown_584000(true)) break;
 			switch (Unknown144) {
 				case 3:
 					Client->Send_Packet(&MovementPacketClass(Client->Get_Avatar_ID(), 4));
@@ -1247,47 +1247,47 @@ void CockpitInterface::Unknown_582190(ClientObjectClass *object, int arg)
 
 
 
-// 0x5821C0's inline copy of 0x584000 with one dead Unknown16C.Peek() after the set-field find so 0x546710 stays out of line (+0x70 test inline) and 0x5806E0 keeps Unknown_584000
-inline bool Unknown_Cpit_Engine(CockpitInterface *cpit) { SpaceClientClass *sclient = (SpaceClientClass *)cpit->Client; ClientObjectClass *avatar = sclient->Get_Avatar(); if (!avatar) return(false); if (!avatar->AuxData) return(false); DeltaTemplate<float> *t = Unknown_Find_Set_Field<DeltaTemplate<float> >((DeltaContainer *)avatar->AuxData, "MaxSpeed"); cpit->Unknown16C.Peek(); bool ok = (t && t->Value != 0.0f); if (!ok) { sclient->Unknown_74D990(17, "Engine unavailable. Please wait.", 0); return(false); } return(true); }	// device (D302): inline-helper (a copy of 0x584000) + dead-read x1, holds 0x5821C0  // NAME 3 agree qwen+sonnet [cpit 2 builder, avatar, Unknown_Cpit_Engine 1 neutral, sclient 1 neutral, name 1 neutral, t 1 neutral, ok 1 neutral]: neutral (D10)
-// auxdata.h's find with the AuxDataName built here: set (+0x70), or changed since (+0x70
-// above 1), else NULL. 0x5821C0's copies call the Casts out of line as the client's (0x546970, 0x584FF0, 0x531590, 0x585040)
-template<class C> inline C *Unknown_Find_Valid(DeltaContainer *root, const char *name)	// device (D302): inline-layer, holds 0x5821C0  // NAME 1: neutral (D10), as ui_attrb.cpp's
-{
-	AuxDataName n(name);
-	C *t = Unknown_Find_Field<C>(root, n);
-	return((t && t->Is_Valid()) ? t : NULL);
-}
+// 0x5821C0's inline copy of 0x584000
+inline bool Unknown_Cpit_Engine(CockpitInterface *cpit) { SpaceClientClass *sclient = (SpaceClientClass *)cpit->Client; ClientObjectClass *avatar = sclient->Get_Avatar(); if (!avatar) return(false); if (!avatar->AuxData) return(false); DeltaTemplate<float> *t = Unknown_Find_Set_Field<DeltaTemplate<float> >((DeltaContainer *)avatar->AuxData, "MaxSpeed"); bool ok = (t && t->Get_Value() != 0.0f); if (!ok) { sclient->Unknown_74D990(17, "Engine unavailable. Please wait.", 0); return(false); } return(true); }	// device (D302): inline-helper (a copy of 0x584000) + dead-read x1, holds 0x5821C0  // NAME 3 agree qwen+sonnet [cpit 2 builder, avatar, Unknown_Cpit_Engine 1 neutral, sclient 1 neutral, name 1 neutral, t 1 neutral, ok 1 neutral]: neutral (D10)
 
 
 
 
 
-template<class C> inline C *Unknown_Find_Changed_Field(DeltaContainer *root, const char *name)	// NAME 1: neutral (D10)
-{
-	AuxDataName n(name);
-	C *t = Unknown_Find_Field<C>(root, n);
-	return((t && t->Is_Changed()) ? t : NULL);
 
-}
-template<class C> inline C *Unknown_Find_Changed(DeltaContainer *root, const char *name)	// device (D302): inline-layer, holds 0x5821C0  // NAME 1: neutral (D10), as ui_attrb.cpp's
-{
-	return(Unknown_Find_Changed_Field<C>(root, name));
-}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 // 0x5821C0: the warp button's state from the avatar's aux data, the throttle lights and the speed display (slot +0x60)
-// (cases 3 / 1 pass "WarpTriggerTime" implicitly to Unknown_Cpit_Find_Set_Field's const AuxDataName & so VC6 allocates temporary slots -0xB8 / -0x84 with lea ecx; the dead Unknown16C.Peek() in Unknown_Cpit_Engine keeps 0x546710 and every Cast but the last two out of line: D272; the four dead Children.size() reads beside WarpAvailable / WarpTriggerTime held nothing and are gone, D302 (d), as is the WARP_DONE case's Get_View() read, now View itself)
+// (the house form: auxdata.h's set / changed finds with the name a temporary and the fields' values through Get_Value(); the WarpAvailable / PrivateWarpState picks are if / else statements, the client builds one name for both arms)
 void CockpitInterface::Update_Avatar_State(ClientObjectClass *avatar)
 {
 	DeltaContainer *aux = (DeltaContainer *)avatar->AuxData;
 	{
 		DeltaTemplate<float> *max_speed = Unknown_Find_Changed_Field_By_Name<DeltaTemplate<float> >(aux, "MaxSpeed");	// one layer: 0x585090 numbers T<float> before T<int> (Cast<float> instantiated a layer above int's)  // NAME 2 builder
-		DeltaTemplate<bool> *lock_speed = Unknown_Find_Changed<DeltaTemplate<bool> >(aux, "LockSpeed");  // NAME 2 builder
+		DeltaTemplate<bool> *lock_speed = Unknown_Find_Changed_Field_By_Name<DeltaTemplate<bool> >(aux, "LockSpeed");  // NAME 2 builder
 		if (max_speed || lock_speed) {
 			if (max_speed && !lock_speed) {
-				lock_speed = Unknown_Find_Valid<DeltaTemplate<bool> >(aux, "LockSpeed");
+				lock_speed = Unknown_Find_Set_Field<DeltaTemplate<bool> >(aux, "LockSpeed");
 			}
 			bool engine = Unknown_Cpit_Engine(this);
-			bool locked = lock_speed ? lock_speed->Value : false;
+			bool locked = lock_speed ? lock_speed->Get_Value() : false;	// NAME 2 builder: the speed lock's value (false without the field)
 			bool on = engine && !locked;	// NAME 3 agree qwen+sonnet
 			ThrottleButton->Enable(on);
 			ReverseButton->Enable(on);
@@ -1297,9 +1297,9 @@ void CockpitInterface::Update_Avatar_State(ClientObjectClass *avatar)
 		}
 	}
 	{
-		DeltaTemplate<bool> *lock_orient = Unknown_Find_Changed<DeltaTemplate<bool> >(aux, "LockOrient");  // NAME 2 builder
+		DeltaTemplate<bool> *lock_orient = Unknown_Find_Changed_Field_By_Name<DeltaTemplate<bool> >(aux, "LockOrient");  // NAME 2 builder
 		if (lock_orient) {
-			if (lock_orient->Value) {
+			if (lock_orient->Get_Value()) {
 				Unknown0C0->Enable(0);
 				Unknown0C4->Enable(0);
 			} else {
@@ -1334,16 +1334,18 @@ void CockpitInterface::Update_Avatar_State(ClientObjectClass *avatar)
 		Unknown_5845A0();
 	} else {
 		{
-			DeltaTemplate<int> *warp = Unknown13E ? Unknown_Find_Valid<DeltaTemplate<int> >(aux, "WarpAvailable") : Unknown_Find_Changed<DeltaTemplate<int> >(aux, "WarpAvailable");  // NAME 2 builder
+			DeltaTemplate<int> *warp;  // NAME 2 builder
+			if (Unknown13E) warp = Unknown_Find_Set_Field<DeltaTemplate<int> >(aux, "WarpAvailable");
+			else warp = Unknown_Find_Changed_Field_By_Name<DeltaTemplate<int> >(aux, "WarpAvailable");
 			if (warp) {
-				if (warp->Value == 2) {
+				if (warp->Get_Value() == 2) {
 					WarpAvailable = true;
 					WarpButton->Enable(1);
 					GadgetClass::Set_Tooltip(WarpButton, "UI_CPIT", "WARP");
 				} else {
 					WarpAvailable = false;
 					WarpButton->Enable(0);
-					if (warp->Value == 1) GadgetClass::Set_Tooltip(WarpButton, "UI_CPIT", "NO_WARP");
+					if (warp->Get_Value() == 1) GadgetClass::Set_Tooltip(WarpButton, "UI_CPIT", "NO_WARP");
 					else GadgetClass::Set_Tooltip(WarpButton, "UI_CPIT", "CANNOT_WARP");
 				}
 
@@ -1351,9 +1353,11 @@ void CockpitInterface::Update_Avatar_State(ClientObjectClass *avatar)
 			}
 		}
 		{
-			DeltaTemplate<int> *state = Unknown13E ? Unknown_Find_Valid<DeltaTemplate<int> >(aux, "PrivateWarpState") : Unknown_Find_Changed<DeltaTemplate<int> >(aux, "PrivateWarpState");  // NAME 2 builder
+			DeltaTemplate<int> *state;  // NAME 2 builder
+			if (Unknown13E) state = Unknown_Find_Set_Field<DeltaTemplate<int> >(aux, "PrivateWarpState");
+			else state = Unknown_Find_Changed_Field_By_Name<DeltaTemplate<int> >(aux, "PrivateWarpState");
 			if (state) {
-				switch (state->Value) {
+				switch (state->Get_Value()) {
 					case 0:
 						if (WarpAvailable) {
 							WarpButton->Enable(1);
@@ -1363,7 +1367,7 @@ void CockpitInterface::Update_Avatar_State(ClientObjectClass *avatar)
 							WarpButton->Enable(0);
 							Unknown_5845A0();
 							DeltaTemplate<int> *warp = Unknown_Find_Set_Field<DeltaTemplate<int> >(aux, "WarpAvailable");	// NAME 2 builder: the WarpAvailable field (set)
-							if (warp && warp->Value == 1) {
+							if (warp && warp->Get_Value() == 1) {
 								GadgetClass::Set_Tooltip(WarpButton, "UI_CPIT", "NO_WARP");
 							} else {
 								GadgetClass::Set_Tooltip(WarpButton, "UI_CPIT", "CANNOT_WARP");
@@ -1390,8 +1394,8 @@ void CockpitInterface::Update_Avatar_State(ClientObjectClass *avatar)
 						WarpButton->Enable(0);
 						Unknown_5845A0();
 						GadgetClass::Set_Tooltip(WarpButton, "UI_CPIT", "WARP_WAIT");
-						DeltaTemplate<DurationClass> *time = Unknown_Cpit_Find_Set_Field<DeltaTemplate<DurationClass> >(aux, "WarpTriggerTime");  // NAME 2 builder
-						if (time) WarpButton->Set_State(4, time->Value.Get());
+						DeltaTemplate<DurationClass> *time = Unknown_Find_Set_Field<DeltaTemplate<DurationClass> >(aux, "WarpTriggerTime");  // NAME 2 builder
+						if (time) WarpButton->Set_State(4, time->Get_Value().Get());
 						WarpButton->Set_Alpha(0);
 						SpaceClientClass *client = Client->As_Space_Client();	// NAME 2 builder: the space client (As_Space_Client)
 						if (client && client->Bridge) client->Bridge->On_Warp_Wait();
@@ -1401,8 +1405,8 @@ void CockpitInterface::Update_Avatar_State(ClientObjectClass *avatar)
 					case 1:
 					{
 						GadgetClass::Set_Tooltip(WarpButton, "UI_CPIT", "WARP_DONE");
-						DeltaTemplate<DurationClass> *time = Unknown_Cpit_Find_Set_Field<DeltaTemplate<DurationClass> >(aux, "WarpTriggerTime");  // NAME 2 builder
-						if (time) WarpButton->Set_State(1, time->Value.Get());
+						DeltaTemplate<DurationClass> *time = Unknown_Find_Set_Field<DeltaTemplate<DurationClass> >(aux, "WarpTriggerTime");  // NAME 2 builder
+						if (time) WarpButton->Set_State(1, time->Get_Value().Get());
 						WarpButton->Set_Alpha(0);
 						break;
 					}
@@ -1450,7 +1454,7 @@ void CockpitInterface::Update_Avatar_State(ClientObjectClass *avatar)
 	if (Unknown144 == 1 || Unknown144 == 3) {
 		DeltaTemplate<float> *t = Unknown_Find_Set_Field<DeltaTemplate<float> >(aux, "MaxSpeed");	// NAME 1 neutral [t 1]: the MaxSpeed field, a filler
 		if (!t) return;
-		if (t->Value * 0.99f < speed) {
+		if (t->Get_Value() * 0.99f < speed) {
 			if (ThrottleButton->Unknown80 == 0) ThrottleButton->Unknown_674120(1);
 			SpeedDisplay->Set_Has_Focus(1);
 			return;
@@ -1458,7 +1462,7 @@ void CockpitInterface::Update_Avatar_State(ClientObjectClass *avatar)
 	} else if (Unknown144 == 2 || Unknown144 == 4) {
 		DeltaTemplate<float> *t = Unknown_Find_Set_Field<DeltaTemplate<float> >(aux, "MinSpeed");	// NAME 1 neutral [t 1]: the MinSpeed field, a filler
 		if (!t) return;
-		if (t->Value * 0.99f > speed) {
+		if (t->Get_Value() * 0.99f > speed) {
 			if (ReverseButton->Unknown80 == 0) ReverseButton->Unknown_674120(1);
 			SpeedDisplay->Set_Has_Focus(1);
 			return;
@@ -1471,10 +1475,6 @@ void CockpitInterface::Update_Avatar_State(ClientObjectClass *avatar)
 
 
 }
-
-
-
-
 
 
 
@@ -1923,7 +1923,7 @@ bool CockpitInterface::Unknown_584000(bool report)
 	if (!avatar->AuxData) return(false);
 
 	DeltaTemplate<float> *t = Unknown_Find_Set_Field<DeltaTemplate<float> >((DeltaContainer *)avatar->AuxData, "MaxSpeed");  // NAME 1 neutral: the field the aux lookup found (named by its type)
-	bool ok = (t && t->Value != 0.0f);
+	bool ok = (t && t->Get_Value() != 0.0f);	// NAME 2 builder: the engine has a non-zero MaxSpeed
 	if (!ok) {
 		if (report) sclient->Unknown_74D990(17, "Engine unavailable. Please wait.", 0);
 		return(false);

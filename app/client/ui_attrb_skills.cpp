@@ -175,9 +175,9 @@ void AttributeSkillsInterface::Unknown_54()
 
 #include "..\shared\auxdata\auxdata.h"
 #include "aux_skill.h"				// (after auxdata.h, as ui_buff.cpp)
-// The set and changed fields through auxdata.h's finds by string (Unknown_Find_Set_Field_By_String, Unknown_Find_Changed_Field_By_String): the find is called out of line in both branches, as the client's
+// The set and changed fields through auxdata.h's finds, the name a temporary; the value through Get_Value() and the panel's flag through Is_Active(): the find is called out of line in both branches, as the client's
 
-// (was this file's Unknown_Find_Changed_Field over Unknown_Find_Changed_Field_Inner: auxdata.h's changed find by string has the same layers)
+
 // 0x54A640
 // The text and the font in the found block (if (points) { ... }): the client's frame (0x54) shares one AuxDataName slot between the finds and puts the font in arg's slot
 void AttributeSkillsInterface::Update_Skill_Points(bool arg)
@@ -185,20 +185,20 @@ void AttributeSkillsInterface::Update_Skill_Points(bool arg)
 	DeltaContainer *aux_data = (DeltaContainer *)Client->As_Space_Client()->AuxData;
 	DeltaTemplate<int> *points;  // NAME 2 builder
 	if (arg) {
-		points = Unknown_Find_Set_Field_By_String<DeltaTemplate<int> >(aux_data, "RPGInfo.SkillPoints");
+		points = Unknown_Find_Set_Field<DeltaTemplate<int> >(aux_data, "RPGInfo.SkillPoints");
 	} else {
-		points = Unknown_Find_Changed_Field_By_String<DeltaTemplate<int> >(aux_data, "RPGInfo.SkillPoints");
+		points = Unknown_Find_Changed_Field_By_Name<DeltaTemplate<int> >(aux_data, "RPGInfo.SkillPoints");
 	}
 	if (points) {
 
-		SkillPoints = points->Value;
+		SkillPoints = points->Get_Value();
 		char text[32];
 		_snprintf(text, 32, "%d", SkillPoints);
 		RefCountPtr<FontSys> font = Create_Peek(TheFontManager->Get_Style("SKILL_VAL_ATT", InterfaceMesh.Peek()));
 		if (font) {
 			font->Change_Text(text, 0);
 		}
-		if (UnknownFC->Active && SelectedSkill >= 0) {
+		if (UnknownFC->Is_Active() && SelectedSkill >= 0) {
 			Unknown_54B400();
 
 
