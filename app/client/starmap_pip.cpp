@@ -1268,9 +1268,9 @@ void Unknown_7C3220Class::Set_Name(std::string name)
 
 #include "..\shared\auxdata\auxdata.h"
 #include "aux_group.h"					// DeltaGroupContainer (0x7C2850)
-// The set GroupInfo field: a layer of its own (with the AuxDataName and the find in Is_Grouped itself, Is_Grouped's id and member locals stop its expansion in 0x7C2850); Find_Set_Field's instance 0x7C30E0 spelled out here, its four dead reads (D272) send Cast out of line in 0x7C2760 only.
-template<> inline DeltaContainer *Unknown_Find_Set_Field<DeltaContainer>(DeltaContainer *root, const AuxDataName &name) { DeltaContainer *t = Unknown_Find_Field<DeltaContainer>(root, name); root->Children.size(); root->Children.size(); root->Children.size(); root->Children.size(); if (t) { if (t->Is_Valid()) { return(t); } } return(NULL); }	// NAME 2 builder [t 1]
-static DeltaGroupContainer *Get_Group_Info(DeltaContainer *aux) { AuxDataName name("GroupInfo"); return((DeltaGroupContainer *)Unknown_Find_Set_Field<DeltaContainer>(aux, name)); }	// NAME 3 agree qwen+sonnet [aux 2, name 2]; was Find_Group: describes what it does
+// The set GroupInfo field: a layer of its own (with the find in Is_Grouped itself, Is_Grouped's id and member locals stop its expansion in 0x7C2850, whose Find_Set_Field 0x7C30E0 is out of line); Is_Grouped's Get_Game_ID() and Get_Value() send Cast out of line in 0x7C2760, as the client's.
+
+static DeltaGroupContainer *Get_Group_Info(DeltaContainer *aux) { return((DeltaGroupContainer *)Unknown_Find_Set_Field<DeltaContainer>(aux, "GroupInfo")); }	// NAME 3 agree qwen+sonnet [aux 2]; was Find_Group: describes what it does
 // @0x7C2760
 bool StarmapPIPClass::Is_Grouped(ClientObjectClass *co)
 {
@@ -1279,8 +1279,8 @@ bool StarmapPIPClass::Is_Grouped(ClientObjectClass *co)
 		if (aux) {
 			DeltaGroupContainer *group = Get_Group_Info(aux);  // NAME 2 builder
 			if (group) {
-				unsigned id = co->GameID; for (int i = 0; i < 5; i++) {
-					DeltaGroupMember *member = (DeltaGroupMember *)group->Members.Children[i]; if (id == member->GameID.Value) {
+				unsigned id = co->Get_Game_ID(); for (int i = 0; i < 5; i++) {	// NAME 2 builder [id, i]: the object's game id, the member slot
+					DeltaGroupMember *member = (DeltaGroupMember *)group->Members.Children[i]; if (id == member->GameID.Get_Value()) {	// NAME 2 builder: the group member in slot i
 						return(true);
 					}
 				}

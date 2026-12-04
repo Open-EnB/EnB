@@ -32,15 +32,15 @@ static const float Unknown_AEEE48[19] = {
 	0.2f, 0.8f, 0.9f, 1.0f, 1.0f, 1.0f, 0.9f, 0.6f, 0.4f, 0.1f, 0.05f
 };
 
-// 0x5404E0: two-layer find with two dead Children.size() reads (D272) puts Cast out of line and matches sector->Value directly
-template<class C> static inline C *Unknown_Find_Inner(DeltaContainer *root, const AuxDataName &name)	// NAME 1: neutral (D10), as co.cpp's
-{
-	C *t = Unknown_Find_Field<C>(root, name);
-	if (!t) return(NULL); return(t);
-}
+
+
+
+
+
+
 
 // (the constructor reads the galaxy map through the inline SpaceClientClass::Get_Galaxy_Map)
-template<class C> inline C *Unknown_Find_Valid(DeltaContainer *root, const AuxDataName &name) { C *t = Unknown_Find_Inner<C>(root, name); root->Children.size(); if (!t || !t->Is_Valid()) return(NULL); return(t); }	// NAME 1 neutral [t 1]: neutral (D10): avatar_pip.cpp's
+
 
 // @0x53F390
 GalaxyMapPIPClass::GalaxyMapPIPClass(SpaceClientClass *client) :
@@ -163,8 +163,8 @@ void GalaxyMapPIPClass::Unknown_53F9E0()
 	}
 	PlayerAuxDataClass *aux = Client->As_Space_Client()->AuxData;	// NAME 2 builder: the space client's AuxData
 	if (aux) {
-		DeltaTemplate<int> *sector = Unknown_Find_Field<DeltaTemplate<int> >((DeltaContainer *)aux, "SectorNum");  // NAME 2 builder
-		if (sector && sector->Is_Changed()) {
+		DeltaTemplate<int> *sector = Unknown_Find_Changed_Field_By_Name<DeltaTemplate<int> >((DeltaContainer *)aux, "SectorNum");  // NAME 2 builder
+		if (sector) {
 			Unknown_5404E0(false);
 		}
 	}
@@ -404,16 +404,16 @@ void GalaxyMapPIPClass::Unknown_53FE30()
 	GalaxyBackground->Set_Transform(tm);
 }
 
-// 0x5404E0 exact via Unknown_Find_Inner + two dead Children.size() reads (D272) and direct sector->Value
+// 0x5404E0: auxdata.h's set find, the value through Get_Value() and the caller's own Is_Valid() test (the inline calls that put Cast out of line, as the client's)
 // @0x5404E0
 void GalaxyMapPIPClass::Unknown_5404E0(bool arg)
 {
 	Renderer->Unknown_7A7070(false);
 	PlayerAuxDataClass *aux = Client->As_Space_Client()->AuxData;	// NAME 2 builder: the space client's AuxData
 	if (aux) {
-		DeltaTemplate<int> *sector = Unknown_Find_Valid<DeltaTemplate<int> >((DeltaContainer *)aux, "SectorNum");  // NAME 2 builder
-		if (sector) {
-			Renderer->Set_Home_Sector(sector->Value);
+		DeltaTemplate<int> *sector = Unknown_Find_Set_Field<DeltaTemplate<int> >((DeltaContainer *)aux, "SectorNum");  // NAME 2 builder
+		if (sector && sector->Is_Valid()) {
+			Renderer->Set_Home_Sector(sector->Get_Value());
 		}
 	}
 	SphereClass v; Renderer->Get_Home_Bounds(v);

@@ -1405,7 +1405,7 @@ void MainViewClass::Set_Camera(CameraClass *camera)
 }
 
 
-// 0x512400 (exact: every lookup one call through auxdata.h's finds with the field's name as a literal; the TargetGameID changed test through its changed find, as the client's [+0x70] above 1; Find_Object through the client local and the no-target scanner through a local (the client's registers); seven dead ChatPanel.Peek() at the end spend the budget as the client, D272: 7-9 exact under verify's compile, 5-6 and 10 not)
+// 0x512400 (exact: every lookup one call through auxdata.h's finds with the field's name as a literal; the TargetGameID changed test through its changed find, as the client's [+0x70] above 1; Find_Object through the client local and the no-target scanner through a local (the client's registers); the found fields read through DeltaTemplate's Get_Value(); four dead ChatPanel.Peek() at the end spend the rest of the budget as the client, D272)
 void MainViewClass::Unknown_512400()
 {
 	if (!Cpit || !Cpit->Scan) return;
@@ -1428,7 +1428,7 @@ void MainViewClass::Unknown_512400()
 			G_ASSERT(targeting);
 		}
 	}
-	if (current_id == (unsigned)target->Value) return;
+	if (current_id == (unsigned)target->Get_Value()) return;
 	DeltaString *threat_data_assessment = Unknown_Find_Set_Field<DeltaString>((DeltaContainer *)avatar->AuxData, "TargetThreat");	// NAME 2 builder
 	DeltaString *threat_data_sound = Unknown_Find_Set_Field<DeltaString>((DeltaContainer *)avatar->AuxData, "TargetThreatSound");	// NAME 2 builder
 	DeltaTemplate<int> *threat_mob_level = Unknown_Find_Set_Field<DeltaTemplate<int> >((DeltaContainer *)avatar->AuxData, "TargetThreatLevel");	// NAME 2 builder
@@ -1449,8 +1449,8 @@ void MainViewClass::Unknown_512400()
 	int level = -1;
 	if (threat_data_assessment) assessment = threat_data_assessment->Get();
 	if (threat_data_sound) sound = threat_data_sound->Get();
-	if (threat_mob_level) level = threat_mob_level->Value;
-	ClientObjectClass *co = client->Find_Object(target->Value);
+	if (threat_mob_level) level = threat_mob_level->Get_Value();
+	ClientObjectClass *co = client->Find_Object(target->Get_Value());	// NAME 2 builder: the targeted object
 	if (!co) {
 		client->ChatPanel->Unknown_563910(0, false);
 		if (Radar) Radar->Set_Target(NULL);
@@ -1465,7 +1465,7 @@ void MainViewClass::Unknown_512400()
 		}
 	}
 	if (Radar) Radar->Set_Target(co);
-	if (Cpit) Cpit->Scan->Unknown_60E540(co, assessment, sound, level); client->ChatPanel.Peek(); client->ChatPanel.Peek(); client->ChatPanel.Peek(); client->ChatPanel.Peek(); client->ChatPanel.Peek(); client->ChatPanel.Peek(); client->ChatPanel.Peek();	// device (D302): dead-read x7, holds 0x512400 client->ChatPanel.Peek(); client->ChatPanel.Peek();
+	if (Cpit) Cpit->Scan->Unknown_60E540(co, assessment, sound, level); client->ChatPanel.Peek(); client->ChatPanel.Peek(); client->ChatPanel.Peek(); client->ChatPanel.Peek();	// device (D302): dead-read x4, holds 0x512400 client->ChatPanel.Peek(); client->ChatPanel.Peek();
 }
 
 

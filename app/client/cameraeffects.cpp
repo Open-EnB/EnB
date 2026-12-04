@@ -285,7 +285,7 @@ UnknownAFFE64Class::UnknownAFFE64Class(CameraEffectsClass *owner, const Vector3 
 // 0x6E37F0
 UnknownAFFE84Class::UnknownAFFE84Class(CameraEffectsClass *owner, float damage) : CameraEffectClass(owner)
 {
-	Unknown_Find_Field<DeltaTemplate<float> >(NULL, *(AuxDataName *)this); Unknown_Find_Field<DeltaTemplate<float> >(NULL, *(AuxDataName *)this);	// dead finds (D130; not the client's): they spend VC6's inline budget, so the two finds' casts stay out of line as the client's (with one, 0x6E37F0 is not exact)
+
 	if (damage <= 0.0f) {
 		Unknown0C.Set_Value(0.0f, true);
 		return;
@@ -304,18 +304,18 @@ UnknownAFFE84Class::UnknownAFFE84Class(CameraEffectsClass *owner, float damage) 
 
 	DeltaInterpolator *percent = Unknown_Find_Set_Field<DeltaInterpolator>(aux, "ShieldPercent");	// NAME 2 builder: the 'ShieldPercent' field
 	float power;
-	if (max_power) power = max_power->Value;
+	if (max_power) power = max_power->Get_Value();
 	else power = damage * 4.0f;
 	float shield;
 	if (percent) shield = percent->Get_Value(DurationClass(client->CurrentTime));
 	else shield = 1.0f;
 	float low = shield * power * 0.15f;
 	float high = shield * power * 0.8f;
-	if (damage < low) {
-		damage = low;
-	} else if (damage > high) {
-		damage = high;
-	}
+	damage = WWMath::Clamp(damage, low, high);
+
+
+
+
 	Unknown08 = (damage - low) / (high - low);
 	if (Unknown08 > 0.0f) {
 		float time = (Unknown08 + 1.0f) * 0.5f;
