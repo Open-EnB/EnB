@@ -1405,7 +1405,7 @@ void MainViewClass::Set_Camera(CameraClass *camera)
 }
 
 
-// 0x512400 (exact: every lookup one call through auxdata.h's finds with the field's name as a literal; the TargetGameID changed test through its changed find, as the client's [+0x70] above 1; Find_Object through the client local and the no-target scanner through a local (the client's registers); the found fields read through DeltaTemplate's Get_Value(); four dead ChatPanel.Peek() at the end spend the rest of the budget as the client, D272)
+// 0x512400 (exact: every lookup one call through auxdata.h's finds with the field's name as a literal; the TargetGameID changed test through its changed find, as the client's [+0x70] above 1; Find_Object through the client local; the found fields read through DeltaTemplate's Get_Value(); both tails through 0x513630 inlined, its scanner through a local (the client's register at the no-target tail))
 void MainViewClass::Unknown_512400()
 {
 	if (!Cpit || !Cpit->Scan) return;
@@ -1453,8 +1453,8 @@ void MainViewClass::Unknown_512400()
 	ClientObjectClass *co = client->Find_Object(target->Get_Value());	// NAME 2 builder: the targeted object
 	if (!co) {
 		client->ChatPanel->Unknown_563910(0, false);
-		if (Radar) Radar->Set_Target(NULL);
-		if (Cpit) { ScannerInterface *scan = Cpit->Scan; scan->Unknown_60E540(NULL, assessment, sound, -1); }
+		Unknown_513630(NULL, assessment, sound, -1);
+
 		return;
 	}
 	if (co != Get_Target_Object() && client->ChatPanel.Peek()) {
@@ -1464,8 +1464,8 @@ void MainViewClass::Unknown_512400()
 			client->ChatPanel->Unknown_563910(0, false);
 		}
 	}
-	if (Radar) Radar->Set_Target(co);
-	if (Cpit) Cpit->Scan->Unknown_60E540(co, assessment, sound, level); client->ChatPanel.Peek(); client->ChatPanel.Peek(); client->ChatPanel.Peek(); client->ChatPanel.Peek();	// device (D302): dead-read x4, holds 0x512400 client->ChatPanel.Peek(); client->ChatPanel.Peek();
+	Unknown_513630(co, assessment, sound, level);
+	// (both tails are 0x513630, the radar's and the scanner's target, inlined: the two calls after the finds' sites that put them out of line, as the client's)
 }
 
 
@@ -1922,7 +1922,7 @@ void MainViewClass::Unknown_513600(RenderObjClass *skybox) { BackInterface->Unkn
 void MainViewClass::Unknown_513630(ClientObjectClass *target, const std::string &assessment, const std::string &sound, int level)
 {
 	if (Radar) Radar->Set_Target(target);
-	if (Cpit) Cpit->Scan->Unknown_60E540(target, assessment, sound, level);
+	if (Cpit) { ScannerInterface *scan = Cpit->Scan; scan->Unknown_60E540(target, assessment, sound, level); }	// NAME 2 builder: the cockpit's scanner (a local: the client's register at 0x512400's no-object tail)
 }
 
 ScannerInterface *MainViewClass::Unknown_5136A0()
