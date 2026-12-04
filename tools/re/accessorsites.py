@@ -282,9 +282,10 @@ class Index(object):
                     self._method(head, s[i + 1:e], s, start, rel, owner)
                 # enums, function bodies at file scope, initializers: skipped
                 i = e + 1
-                if re.match(r'\s*;', s[i:i + 50]) or '=' in head:
+                init = '=' in head and '(' not in head      # an initializer; a default argument or operator= is a function head
+                if re.match(r'\s*;', s[i:i + 50]) or init:
                     j = s.find(';', i)
-                    if '=' in head and j >= 0:
+                    if init and j >= 0:
                         i = j
                 start = i
                 continue
