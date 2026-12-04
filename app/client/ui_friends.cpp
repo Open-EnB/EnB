@@ -83,13 +83,13 @@ UIFriendsClass::UIFriendsClass(SpaceClientClass *client) :
 	}
 }
 
-// The four dead Unknown0B0.Peek() after the inlined slot +0x5C spend the inline budget: 0x591030 / 0x5906C0 / 0x590810 called out of line, as the client's (D272); BoolOptionStruct's Get_Value / Set_Value load the option's value first, as the client
+// BoolOptionStruct's Get_Value / Set_Value load the option's value first, as the client (the dead Unknown0B0.Peek() reads once here are not needed since 2026-12-04, DV2)
 // 0x58F450
 UIFriendsClass::~UIFriendsClass()
 {
 	Unknown0B0->Deactivate();
 	Unknown0B0 = NULL;
-	Deactivate(); Unknown0B0.Peek(); Unknown0B0.Peek();	// device (D302): dead-read x2, holds 0x58F450 0x58FBA0 (Deactivate's test through intrface.h's Is_Active() or Unknown0B0.Clear() do not stand for them, D10)
+	Deactivate();
 	if (Slider) {
 		Slider->Attach(RefCountPtr<RenderObjClass>(), 0, 0);
 	}
