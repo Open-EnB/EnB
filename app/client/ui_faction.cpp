@@ -227,7 +227,7 @@ bool FactionInterface::Process_Input(int key)
 
 
 // 0x58DC20
-// NOT EXACT: masked 154 (50 with two dead Faction.Items.size() at the end, removed under D302; attempts.py 0x58DC20); register (the client keeps the reputation in esi and its frame slot after the order's, +0x28; this keeps it in ebx, at +0x14; the rest is the client's, including the tail call made a jump)
+// (exact: the element reads through DeltaItemArrayClass::Get_Item, the slider through its inline Get_Value(), listed zeroed before shown; attempts.py 0x58DC20)
 void FactionInterface::Unknown_58DC20(bool arg)
 {
 	FAIL_IF(!Get_Client()) return;
@@ -247,15 +247,15 @@ void FactionInterface::Unknown_58DC20(bool arg)
 
 	const char *affiliation = reputation->Affiliation.Get(); AffiliationFont->Change_Text(affiliation, 0);	// NAME 2 [affiliation]: what it holds
 	int count = reputation->Faction.Items.size();	// NAME 2 builder
-	int shown = 0;
 	int listed = 0;
+	int shown = 0;	// NAME 2 builder: the buttons filled so far
 	int order = 0;
 	for (int i = 0; i < count; i++) {
 		int index = -1;
 		while (index < 0) {
 			if (order >= 22) break;
 			for (int j = 0; j < count; j++) {
-				if (((DeltaFaction *)reputation->Faction.Items[j])->Order.Value == order) {
+				if (reputation->Faction.Get_Item(j)->Order.Value == order) {
 					index = j;
 					break;
 				}
@@ -263,11 +263,11 @@ void FactionInterface::Unknown_58DC20(bool arg)
 			order++;
 		}
 		if (index < 0) break;
-		const char *name = ((DeltaFaction *)reputation->Faction.Items[index])->Name.Get();	// NAME 2 builder
+		const char *name = reputation->Faction.Get_Item(index)->Name.Get();	// NAME 2 builder
 		if (name && *name) {
 			listed++;
 			if (i >= UnknownC0 && shown < 6) {
-				float reaction = ((DeltaFaction *)reputation->Faction.Items[index])->Reaction.Value;	// NAME 2 builder
+				float reaction = reputation->Faction.Get_Item(index)->Reaction.Value;	// NAME 2 builder
 				FactionButtons[shown]->Set_Faction(name, reaction);
 				FactionButtons[shown]->Enable(true);
 				char text[32];
@@ -287,7 +287,7 @@ void FactionInterface::Unknown_58DC20(bool arg)
 		return;
 	}
 	Slider->Set_Range((float)listed, 6.0f, true);
-	if ((int)Slider->Value != UnknownC0) {
+	if ((int)Slider->Get_Value() != UnknownC0) {
 		Slider->Set_Value((float)UnknownC0, false);
 	}
 
