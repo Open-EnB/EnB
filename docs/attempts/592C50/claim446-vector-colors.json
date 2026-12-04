@@ -1,0 +1,1285 @@
+{
+  "format": "claim446-source-replay-v1",
+  "claim": 446,
+  "address": "0x592C50",
+  "base_revision": "e7c0c94792ad2617fe173abeec13f28d7e6eb82c",
+  "path": "app/client/ui_group.cpp",
+  "base_sha256": "8a23de8f10b965a2912cceafec4e375887905137cf2e5b852908627e2e157be1",
+  "client_sha256": "249f852496f341c00361be95b66e7c0becc2c39e7cba026f9227e38b602651c4",
+  "toolchain": "Visual C++ 6.0 SP4, canonical app defines/includes and source alias, /nologo /c /MT /W3 /O2 /Ob2 /GX /FAs",
+  "replay": "Start each source independently from the stated revision. Split UTF-8 with LF endings retained, apply edits in reverse line order after verifying the old lines, and verify the input SHA-256. A repeated build names its source record.",
+  "sources": [
+    {
+      "name": "assigned-ship-reference",
+      "input_sha256": "0b1994da0cadcceed1be6414e410a00d0a4e502143c9a8aa3437aef890335bb8",
+      "hypothesis": "Bind the used result of RefCountPtr::operator=, which returns a const reference to the existing left-hand array entry. Read that entry for the member-ship setup and later bone binding. The temporary still dies at the semicolon. Keep the first-element access in the position-zero branch as written in the control. This distinguishes RHS storage in a real value-producing assignment from the immediate-release owner test.",
+      "edits": [
+        {
+          "line": 270,
+          "old": "\t\t\t\t\tShipModels[position] = Create_NEW(WW3DAssetManager::Get_Instance()->Create_Render_Obj(\"tsi03a_ShipSml\"));\n\t\t\t\t\tUnknown_496AE0(ShipModels[position].Peek(), 0);\n",
+          "new": "\t\t\t\t\tconst RefCountPtr<RenderObjClass> &ship = (ShipModels[position] = Create_NEW(WW3DAssetManager::Get_Instance()->Create_Render_Obj(\"tsi03a_ShipSml\")));\n\t\t\t\t\tUnknown_496AE0(ship.Peek(), 0);\n"
+        },
+        {
+          "line": 275,
+          "old": "\t\t\t\t\t\tUnknown_496110(ShipModels[position].Peek(), 1.0f, 1.0f, 1.0f);\n",
+          "new": "\t\t\t\t\t\tUnknown_496110(ship.Peek(), 1.0f, 1.0f, 1.0f);\n"
+        },
+        {
+          "line": 278,
+          "old": "\t\t\t\t\tFormationModel->Add_Sub_Object_To_Bone(ShipModels[position].Peek(), bone);\n",
+          "new": "\t\t\t\t\tFormationModel->Add_Sub_Object_To_Bone(ship.Peek(), bone);\n"
+        }
+      ]
+    },
+    {
+      "name": "attach-formation-ship",
+      "input_sha256": "794f60a5f3c9a0827302517d200c31d7d9bce17cae5f9eb495f181611de9555e",
+      "hypothesis": "C2\u2019s broad alias at ordinary calls contains the last-created RCP together with bone and model. Each ship's trailing formatting and attachment naturally form one operation which can own its real 64-byte bone buffer in an inline callee, after the RCP dies. Read both current member pointers after formatting just as the caller does. Two handwritten per-site arrays historically gave a larger frame; shared inline operation ownership is new.",
+      "edits": [
+        {
+          "line": 224,
+          "old": "",
+          "new": "static inline void Attach_Formation_Ship(UIGroupUnknownE8Class *formation, int position)\n{\n\tchar bone[64];\n\t_snprintf(bone, sizeof(bone), \"ship_bone%02d\", position);\n\tformation->FormationModel->Add_Sub_Object_To_Bone(formation->ShipModels[position].Peek(), bone);\n}\n\n"
+        },
+        {
+          "line": 254,
+          "old": "\t\t\tchar bone[64];\n",
+          "new": ""
+        },
+        {
+          "line": 264,
+          "old": "\t\t\t\t_snprintf(bone, sizeof(bone), \"ship_bone%02d\", position);\n\t\t\t\tFormationModel->Add_Sub_Object_To_Bone(ShipModels[position].Peek(), bone);\n",
+          "new": "\t\t\t\tAttach_Formation_Ship(this, position);\n"
+        },
+        {
+          "line": 277,
+          "old": "\t\t\t\t\t_snprintf(bone, sizeof(bone), \"ship_bone%02d\", position);\n\t\t\t\t\tFormationModel->Add_Sub_Object_To_Bone(ShipModels[position].Peek(), bone);\n",
+          "new": "\t\t\t\t\tAttach_Formation_Ship(this, position);\n"
+        },
+        {
+          "line": 284,
+          "old": "\n\n\n\n",
+          "new": ""
+        }
+      ]
+    },
+    {
+      "name": "bounded-group-name",
+      "input_sha256": "34255c11e5e725bba74593e979ee918065fb1d26ce010def2be7122b5948bdf0",
+      "hypothesis": "The fourth size-4 EH object differs, but a separate 52-byte temporary is allocated between the first and second owners. Give the real AuxDataName key its own lookup block, as the header's by-string accessor uses a named key, while the group result explicitly outlives that block. Test if its allocation changes the greedy ordering without extending any lifetime past a render call.",
+      "edits": [
+        {
+          "line": 237,
+          "old": "\tDeltaGroupContainer *group = Unknown_Find_Set_Field<DeltaGroupContainer>(aux, \"GroupInfo\");\t// NAME 2 builder: the set GroupInfo field (auxdata.h's set find: the find out of line, 0x5927E0, as the client)\n",
+          "new": "\tDeltaGroupContainer *group;\n\t{\n\t\tAuxDataName field(\"GroupInfo\");\n\t\tgroup = Unknown_Find_Set_Field<DeltaGroupContainer>(aux, field);\n\t}\t// NAME 2 builder: the set GroupInfo field (auxdata.h's set find: the find out of line, 0x5927E0, as the client)\n"
+        },
+        {
+          "line": 284,
+          "old": "\n\n\n\n",
+          "new": ""
+        }
+      ]
+    },
+    {
+      "name": "conditional-lookup",
+      "input_sha256": "5592243ff948b716f71515a31887c98444a95770a21eac5501a94588f539d52b",
+      "hypothesis": "Lookup precedes rendering in C++ expression order while still evaluating exactly once on the nonnull aux path. The branch may thread the two tests to keep the default arm first in text, with the group result's spill born before the first ownership temporary, as in the old reversed-arm frame control.",
+      "edits": [
+        {
+          "line": 231,
+          "old": "",
+          "new": "\tDeltaGroupContainer *group = aux ? Unknown_Find_Set_Field<DeltaGroupContainer>(aux, \"GroupInfo\") : NULL;\n"
+        },
+        {
+          "line": 237,
+          "old": "\tDeltaGroupContainer *group = Unknown_Find_Set_Field<DeltaGroupContainer>(aux, \"GroupInfo\");\t// NAME 2 builder: the set GroupInfo field (auxdata.h's set find: the find out of line, 0x5927E0, as the client)\n",
+          "new": "\t\t// NAME 2 builder: the set GroupInfo field (auxdata.h's set find: the find out of line, 0x5927E0, as the client)\n"
+        },
+        {
+          "line": 284,
+          "old": "\n",
+          "new": ""
+        }
+      ]
+    },
+    {
+      "name": "control",
+      "input_sha256": "8a23de8f10b965a2912cceafec4e375887905137cf2e5b852908627e2e157be1",
+      "hypothesis": "Unchanged e7c0 startup control to bind temporary occurrence names to actual native homes.",
+      "edits": []
+    },
+    {
+      "name": "formatted-bone-argument",
+      "input_sha256": "c58eeb7250f6c6b1d2e18191b550b64f7683ef3d8be1d63df2b8c96f7aff19a5",
+      "hypothesis": "The retail call uses the formatted bone name as its argument. Return the actual caller buffer from a formatting operation and pass that result directly into Add_Sub_Object_To_Bone. This makes the buffer pointer escape from the final inlined operation into the caller at both sites without allocating a second array. Verify the canonical compiler formats before reading the two member pointers, as the binary does.",
+      "edits": [
+        {
+          "line": 224,
+          "old": "",
+          "new": "static inline const char *Formation_Bone_Name(char (&bone)[64], int position)\n{\n\t_snprintf(bone, sizeof(bone), \"ship_bone%02d\", position);\n\treturn bone;\n}\n\n"
+        },
+        {
+          "line": 264,
+          "old": "\t\t\t\t_snprintf(bone, sizeof(bone), \"ship_bone%02d\", position);\n\t\t\t\tFormationModel->Add_Sub_Object_To_Bone(ShipModels[position].Peek(), bone);\n",
+          "new": "\t\t\t\tFormationModel->Add_Sub_Object_To_Bone(ShipModels[position].Peek(), Formation_Bone_Name(bone, position));\n"
+        },
+        {
+          "line": 277,
+          "old": "\t\t\t\t\t_snprintf(bone, sizeof(bone), \"ship_bone%02d\", position);\n\t\t\t\t\tFormationModel->Add_Sub_Object_To_Bone(ShipModels[position].Peek(), bone);\n",
+          "new": "\t\t\t\t\tFormationModel->Add_Sub_Object_To_Bone(ShipModels[position].Peek(), Formation_Bone_Name(bone, position));\n"
+        },
+        {
+          "line": 284,
+          "old": "\n\n\n\n",
+          "new": ""
+        }
+      ]
+    },
+    {
+      "name": "forward-created-object",
+      "input_sha256": "273daa9b9c1fe710476e7a9c60cef205d398335e95c8e673524790e6e996476c",
+      "hypothesis": "Use the project\u2019s Create_NEW factory return idiom (e.g. fontsys_cursor.cpp) to forward the caller\u2019s return object through a common creation operation. The assignment and its full-expression cleanup stay in the caller at each of the four original sites. Unlike the previous output-reference function, the factory needs no independent local owner or destruction.",
+      "edits": [
+        {
+          "line": 224,
+          "old": "",
+          "new": "static inline RefCountPtr<RenderObjClass> Create_Formation_Object(const char *name)\n{\n\treturn Create_NEW(WW3DAssetManager::Get_Instance()->Create_Render_Obj(name));\n}\n\n"
+        },
+        {
+          "line": 232,
+          "old": "\t\tFormationModel = Create_NEW(WW3DAssetManager::Get_Instance()->Create_Render_Obj(\"tsi03a_form0\"));\n",
+          "new": "\t\tFormationModel = Create_Formation_Object(\"tsi03a_form0\");\n"
+        },
+        {
+          "line": 251,
+          "old": "\t\tFormationModel = Create_NEW(WW3DAssetManager::Get_Instance()->Create_Render_Obj(model));\n",
+          "new": "\t\tFormationModel = Create_Formation_Object(model);\n"
+        },
+        {
+          "line": 257,
+          "old": "\t\t\t\tShipModels[position] = Create_NEW(WW3DAssetManager::Get_Instance()->Create_Render_Obj(\"tsi03a_ShipLrg\"));\n",
+          "new": "\t\t\t\tShipModels[position] = Create_Formation_Object(\"tsi03a_ShipLrg\");\n"
+        },
+        {
+          "line": 270,
+          "old": "\t\t\t\t\tShipModels[position] = Create_NEW(WW3DAssetManager::Get_Instance()->Create_Render_Obj(\"tsi03a_ShipSml\"));\n",
+          "new": "\t\t\t\t\tShipModels[position] = Create_Formation_Object(\"tsi03a_ShipSml\");\n"
+        },
+        {
+          "line": 284,
+          "old": "\n\n\n\n\n",
+          "new": ""
+        }
+      ]
+    },
+    {
+      "name": "group-condition",
+      "input_sha256": "24c524a0d7915758a7e57937d768d843b4cef38e68436114bf5ec7d84168f2ed",
+      "hypothesis": "Place the group-result initialization directly in the condition. The spill inherits its inlined find's t name and is live through the loop. This condition scope ties the provisional and accepted result to the same branch before all three in-group births.",
+      "edits": [
+        {
+          "line": 237,
+          "old": "\tDeltaGroupContainer *group = Unknown_Find_Set_Field<DeltaGroupContainer>(aux, \"GroupInfo\");\t// NAME 2 builder: the set GroupInfo field (auxdata.h's set find: the find out of line, 0x5927E0, as the client)\n\tif (group) { int formation = 0;\t// NAME 2 builder [formation 2]\n",
+          "new": "\tif (DeltaGroupContainer *group = Unknown_Find_Set_Field<DeltaGroupContainer>(aux, \"GroupInfo\")) {\t// NAME 2 builder: the set GroupInfo field (auxdata.h's set find: the find out of line, 0x5927E0, as the client)\n\tint formation = 0;\t// NAME 2 builder [formation 2]\n"
+        }
+      ]
+    },
+    {
+      "name": "guard-group-and-formation",
+      "input_sha256": "9c38eba465666edbb707a2ee9e1385458fe70b6592c50b6853f7b9453c4c93d2",
+      "hypothesis": "Returning immediately on missing GroupInfo makes all three subsequent births part of the main path. Returning on zero formation keeps the ship-building block bounded after successful model setup. This tests a flattened ownership path while maintaining the expected no-aux code order, and keeps the address-taken bone at ship stage.",
+      "edits": [
+        {
+          "line": 238,
+          "old": "\tif (group) { int formation = 0;\t// NAME 2 builder [formation 2]\n",
+          "new": "\tif (!group) return;\n\tint formation = 0;\t// NAME 2 builder [formation 2]\n"
+        },
+        {
+          "line": 253,
+          "old": "\t\tif (formation) {\n",
+          "new": "\t\tif (!formation) return;\n\t\t{\n"
+        },
+        {
+          "line": 282,
+          "old": "\t}\n",
+          "new": ""
+        },
+        {
+          "line": 284,
+          "old": "\n",
+          "new": ""
+        }
+      ]
+    },
+    {
+      "name": "load-assignment",
+      "input_sha256": "acd33543d0bfe3378d93ae27c0b1b093169b8c3b965b96fd0852e676019371e0",
+      "hypothesis": "Let the same inline asset-loading operation own the Create_NEW result at all four sites. Its instantiation, member assignment and immediate destruction remain together. An inline callee changes who allocates these temporaries across a loop.",
+      "edits": [
+        {
+          "line": 224,
+          "old": "",
+          "new": "static inline void Load_Formation_Object(RefCountPtr<RenderObjClass> &dest, const char *name)\n{\n\tdest = Create_NEW(WW3DAssetManager::Get_Instance()->Create_Render_Obj(name));\n}\n\n"
+        },
+        {
+          "line": 232,
+          "old": "\t\tFormationModel = Create_NEW(WW3DAssetManager::Get_Instance()->Create_Render_Obj(\"tsi03a_form0\"));\n",
+          "new": "\t\tLoad_Formation_Object(FormationModel, \"tsi03a_form0\");\n"
+        },
+        {
+          "line": 251,
+          "old": "\t\tFormationModel = Create_NEW(WW3DAssetManager::Get_Instance()->Create_Render_Obj(model));\n",
+          "new": "\t\tLoad_Formation_Object(FormationModel, model);\n"
+        },
+        {
+          "line": 257,
+          "old": "\t\t\t\tShipModels[position] = Create_NEW(WW3DAssetManager::Get_Instance()->Create_Render_Obj(\"tsi03a_ShipLrg\"));\n",
+          "new": "\t\t\t\tLoad_Formation_Object(ShipModels[position], \"tsi03a_ShipLrg\");\n"
+        },
+        {
+          "line": 270,
+          "old": "\t\t\t\t\tShipModels[position] = Create_NEW(WW3DAssetManager::Get_Instance()->Create_Render_Obj(\"tsi03a_ShipSml\"));\n",
+          "new": "\t\t\t\t\tLoad_Formation_Object(ShipModels[position], \"tsi03a_ShipSml\");\n"
+        },
+        {
+          "line": 284,
+          "old": "\n\n\n\n\n",
+          "new": ""
+        }
+      ]
+    },
+    {
+      "name": "lookup-or-default",
+      "input_sha256": "7d9fb8707a7fb043c7eade16e9e13c2069b11e8f40d5f2c8601d1f4ce7da384c",
+      "hypothesis": "In FX1 reversing the entire if/else compacted the slots but moved rendering before the default. Split only the lookup and default into the two arms, with group model construction after their join and default returning. This puts the group spill's source birth ahead of the first model temporary without moving group rendering before it.",
+      "edits": [
+        {
+          "line": 231,
+          "old": "\tif (!aux) {\n",
+          "new": "\tDeltaGroupContainer *group;\n\tif (aux) {\n\t\tgroup = Unknown_Find_Set_Field<DeltaGroupContainer>(aux, \"GroupInfo\");\n\t} else {\n"
+        },
+        {
+          "line": 237,
+          "old": "\tDeltaGroupContainer *group = Unknown_Find_Set_Field<DeltaGroupContainer>(aux, \"GroupInfo\");\t// NAME 2 builder: the set GroupInfo field (auxdata.h's set find: the find out of line, 0x5927E0, as the client)\n",
+          "new": ""
+        },
+        {
+          "line": 284,
+          "old": "\n\n",
+          "new": ""
+        }
+      ]
+    },
+    {
+      "name": "loop-owner",
+      "input_sha256": "a29a4893504b1d7dc31a1a168c8a318122bca7fa681bee17f975acb0896dbd3e",
+      "hypothesis": "Keep a named owner only across assignment to the member ship. Its destructor runs before the first color/display call as the original full expression does. Naming this distinct loop owner can change the return-slot sharing opportunity.",
+      "edits": [
+        {
+          "line": 270,
+          "old": "\t\t\t\t\tShipModels[position] = Create_NEW(WW3DAssetManager::Get_Instance()->Create_Render_Obj(\"tsi03a_ShipSml\"));\n",
+          "new": "\t\t\t\t\t{ RefCountPtr<RenderObjClass> ship = Create_NEW(WW3DAssetManager::Get_Instance()->Create_Render_Obj(\"tsi03a_ShipSml\")); ShipModels[position] = ship; }\n"
+        }
+      ]
+    },
+    {
+      "name": "outer-lookup-result",
+      "input_sha256": "e42f2dedcacad8e99a9c91cd2062bdc3d6495c9c2aad68dcc5c2422569a70f59",
+      "hypothesis": "The sibling lookup makes t a real caller-owned stack slot. Use the actual lookup result as group and test it directly. Declare the caller-owned group across both model paths, so its scope encloses the default Create_NEW as well as all other owners (the header helper's own t escaped earlier group declaration experiments).",
+      "edits": [
+        {
+          "line": 223,
+          "old": "\n",
+          "new": "template<class C> inline C *Unknown_Find_Aux_Field(DeltaContainer *const &root, const char *name) { AuxDataName n(name); DeltaContainer *r = root; return(Unknown_Find_Field<C>(r, n)); } template<class C> inline C *Find_Aux(DeltaContainer *const &root, const char *name) { return(Unknown_Find_Aux_Field<C>(root, name)); } static inline DeltaGroupMember *Get_Group_Member(DeltaGroupContainer *g, int i) { return((DeltaGroupMember *)g->Members.Children[i]); }\t// device (D302): inline-helper x2, holds 0x596770 0x598920 (Unknown_Find_Aux_Field, Find_Aux; Get_Group_Member is the client's shape at six sites)\t// NAME 3 agree qwen+sonnet [root 2, name 2, n 1, r 1, Find_Aux 2, Get_Group_Member 2, g 1, i 1, root 2, name 2]; was Unknown_Find_Aux: neutral (D10): auxdata.h's find through two inline layers (ui_manu.cpp's form): out of line as the client in both branches; Get_Group_Member: the group's i-th member through one inline layer (0x596770's second loop: the client's inline cut, no dead read)\n"
+        },
+        {
+          "line": 231,
+          "old": "",
+          "new": "\tDeltaGroupContainer *group;\n"
+        },
+        {
+          "line": 237,
+          "old": "\tDeltaGroupContainer *group = Unknown_Find_Set_Field<DeltaGroupContainer>(aux, \"GroupInfo\");\t// NAME 2 builder: the set GroupInfo field (auxdata.h's set find: the find out of line, 0x5927E0, as the client)\n\tif (group) { int formation = 0;\t// NAME 2 builder [formation 2]\n",
+          "new": "\tgroup = Find_Aux<DeltaGroupContainer>(aux, \"GroupInfo\");\t// NAME 2 builder: the set GroupInfo field (auxdata.h's set find: the find out of line, 0x5927E0, as the client)\n\tif (group && group->Is_Valid()) { int formation = 0;\t// NAME 2 builder [formation 2]\n"
+        },
+        {
+          "line": 268,
+          "old": "\t\t\t\tDeltaGroupMember *member = (DeltaGroupMember *)group->Members.Children[i]; position = member->Position.Value;\n",
+          "new": "\t\t\t\tDeltaGroupMember *member = Get_Group_Member(group, i); position = member->Position.Value;\n"
+        },
+        {
+          "line": 284,
+          "old": "\n",
+          "new": ""
+        },
+        {
+          "line": 1253,
+          "old": "template<class C> inline C *Unknown_Find_Aux_Field(DeltaContainer *const &root, const char *name) { AuxDataName n(name); DeltaContainer *r = root; return(Unknown_Find_Field<C>(r, n)); } template<class C> inline C *Find_Aux(DeltaContainer *const &root, const char *name) { return(Unknown_Find_Aux_Field<C>(root, name)); } static inline DeltaGroupMember *Get_Group_Member(DeltaGroupContainer *g, int i) { return((DeltaGroupMember *)g->Members.Children[i]); }\t// device (D302): inline-helper x2, holds 0x596770 0x598920 (Unknown_Find_Aux_Field, Find_Aux; Get_Group_Member is the client's shape at six sites)\t// NAME 3 agree qwen+sonnet [root 2, name 2, n 1, r 1, Find_Aux 2, Get_Group_Member 2, g 1, i 1, root 2, name 2]; was Unknown_Find_Aux: neutral (D10): auxdata.h's find through two inline layers (ui_manu.cpp's form): out of line as the client in both branches; Get_Group_Member: the group's i-th member through one inline layer (0x596770's second loop: the client's inline cut, no dead read)\n",
+          "new": "\n"
+        }
+      ]
+    },
+    {
+      "name": "positive-group-first",
+      "input_sha256": "6d718f177d9e5b5bc44580c2a3bf97f8665fd2a7deff496e835ea7fbe9eaab0b",
+      "hypothesis": "Diagnostic reproduction of the historical positive-order FX1 observation, whose source and object are missing. Capture C2's live/conflict sets for if(aux){group}else{default} to identify why it reportedly joins early in-group and loop owners. Keep all reads, calls, checks, release ordering; do not retain the reordered native layout.",
+      "edits": [
+        {
+          "line": 231,
+          "old": "\tif (!aux) {\n\t\tFormationModel = Create_NEW(WW3DAssetManager::Get_Instance()->Create_Render_Obj(\"tsi03a_form0\"));\n\t\tUnknown_496AE0(FormationModel.Peek(), 1);\n\t\tFormationModel->Set_Hidden(1);\n\t\treturn;\n\t}\n\tDeltaGroupContainer *group = Unknown_Find_Set_Field<DeltaGroupContainer>(aux, \"GroupInfo\");\t// NAME 2 builder: the set GroupInfo field (auxdata.h's set find: the find out of line, 0x5927E0, as the client)\n\tif (group) { int formation = 0;\t// NAME 2 builder [formation 2]\n\t\tif (group->Formation.Value) {\n\t\t\tconst char *name = group->FormationName.String;\n\t\t\tif (!stricmp(name, \"Slot Back\")) {\n\t\t\t\tformation = 1;\n\t\t\t} else if (!stricmp(name, \"Block\")) {\n\t\t\t\tformation = 2;\n\t\t\t} else if (!stricmp(name, \"Pipe\")) {\n\t\t\t\tformation = 3;\n",
+          "new": "\tif (aux) {\n\t\tDeltaGroupContainer *group = Unknown_Find_Set_Field<DeltaGroupContainer>(aux, \"GroupInfo\");\t// NAME 2 builder: the set GroupInfo field (auxdata.h's set find: the find out of line, 0x5927E0, as the client)\n\t\tif (group) { int formation = 0;\t// NAME 2 builder [formation 2]\n\t\t\tif (group->Formation.Value) {\n\t\t\t\tconst char *name = group->FormationName.String;\n\t\t\t\tif (!stricmp(name, \"Slot Back\")) {\n\t\t\t\t\tformation = 1;\n\t\t\t\t} else if (!stricmp(name, \"Block\")) {\n\t\t\t\t\tformation = 2;\n\t\t\t\t} else if (!stricmp(name, \"Pipe\")) {\n\t\t\t\t\tformation = 3;\n\t\t\t\t}\n"
+        },
+        {
+          "line": 248,
+          "old": "\t\t}\n\t\tchar model[64];\t// NAME 3 agree qwen+sonnet\n\t\t_snprintf(model, sizeof(model), \"tsi03a_form%d\", formation);\n\t\tFormationModel = Create_NEW(WW3DAssetManager::Get_Instance()->Create_Render_Obj(model));\n\t\tUnknown_496AE0(FormationModel.Peek(), 1);\n\t\tif (formation) {\n\t\t\tchar bone[64];\n\t\t\tint position = group->Position.Value;\n\t\t\tif (position >= 0) {\n\t\t\t\tShipModels[position] = Create_NEW(WW3DAssetManager::Get_Instance()->Create_Render_Obj(\"tsi03a_ShipLrg\"));\n\t\t\t\tUnknown_496AE0(ShipModels[position].Peek(), 0);\n\t\t\t\tif (position == 0) {\n\t\t\t\t\tUnknown_496110(ShipModels[0].Peek(), 1.0f, 0.6f, 0.0f);\n\t\t\t\t} else {\n\t\t\t\t\tUnknown_496110(ShipModels[position].Peek(), 1.0f, 1.0f, 1.0f);\n\t\t\t\t}\n\t\t\t\t_snprintf(bone, sizeof(bone), \"ship_bone%02d\", position);\n\t\t\t\tFormationModel->Add_Sub_Object_To_Bone(ShipModels[position].Peek(), bone);\n\t\t\t}\n\t\t\tfor (int i = 0; i < 5; i++) {\n\t\t\t\tDeltaGroupMember *member = (DeltaGroupMember *)group->Members.Children[i]; position = member->Position.Value;\n",
+          "new": "\t\t\tchar model[64];\t// NAME 3 agree qwen+sonnet\n\t\t\t_snprintf(model, sizeof(model), \"tsi03a_form%d\", formation);\n\t\t\tFormationModel = Create_NEW(WW3DAssetManager::Get_Instance()->Create_Render_Obj(model));\n\t\t\tUnknown_496AE0(FormationModel.Peek(), 1);\n\t\t\tif (formation) {\n\t\t\t\tchar bone[64];\n\t\t\t\tint position = group->Position.Value;\n"
+        },
+        {
+          "line": 270,
+          "old": "\t\t\t\t\tShipModels[position] = Create_NEW(WW3DAssetManager::Get_Instance()->Create_Render_Obj(\"tsi03a_ShipSml\"));\n",
+          "new": "\t\t\t\t\tShipModels[position] = Create_NEW(WW3DAssetManager::Get_Instance()->Create_Render_Obj(\"tsi03a_ShipLrg\"));\n"
+        },
+        {
+          "line": 280,
+          "old": "",
+          "new": "\t\t\t\tfor (int i = 0; i < 5; i++) {\n\t\t\t\t\tDeltaGroupMember *member = (DeltaGroupMember *)group->Members.Children[i]; position = member->Position.Value;\n\t\t\t\t\tif (position >= 0) {\n\t\t\t\t\t\tShipModels[position] = Create_NEW(WW3DAssetManager::Get_Instance()->Create_Render_Obj(\"tsi03a_ShipSml\"));\n\t\t\t\t\t\tUnknown_496AE0(ShipModels[position].Peek(), 0);\n\t\t\t\t\t\tif (position == 0) {\n\t\t\t\t\t\t\tUnknown_496110(ShipModels[0].Peek(), 1.0f, 0.6f, 0.0f);\n\t\t\t\t\t\t} else {\n\t\t\t\t\t\t\tUnknown_496110(ShipModels[position].Peek(), 1.0f, 1.0f, 1.0f);\n\t\t\t\t\t\t}\n\t\t\t\t\t\t_snprintf(bone, sizeof(bone), \"ship_bone%02d\", position);\n\t\t\t\t\t\tFormationModel->Add_Sub_Object_To_Bone(ShipModels[position].Peek(), bone);\n\t\t\t\t\t}\n\t\t\t\t}\n"
+        },
+        {
+          "line": 282,
+          "old": "",
+          "new": "\t} else {\n\t\tFormationModel = Create_NEW(WW3DAssetManager::Get_Instance()->Create_Render_Obj(\"tsi03a_form0\"));\n\t\tUnknown_496AE0(FormationModel.Peek(), 1);\n\t\tFormationModel->Set_Hidden(1);\n"
+        }
+      ]
+    },
+    {
+      "name": "reference-to-created-ship",
+      "input_sha256": "77429e2bdf6acc378c8fd6befd6ee4b1b8b2e405d62986a8829ff775dae241c0",
+      "hypothesis": "The baseline C2 conflict table separates the unnamed loop owner from all three earlier results. Bind the returned temporary as a const reference, precisely through assignment in a closed block. This preserves use of the callee's returned reference address while exposing its C++ lifetime end ahead of display callbacks; directly initializing a named owning object previously changed register/assignment code.",
+      "edits": [
+        {
+          "line": 270,
+          "old": "\t\t\t\t\tShipModels[position] = Create_NEW(WW3DAssetManager::Get_Instance()->Create_Render_Obj(\"tsi03a_ShipSml\"));\n",
+          "new": "\t\t\t\t\t{\n\t\t\t\t\t\tconst RefCountPtr<RenderObjClass> &created = Create_NEW(WW3DAssetManager::Get_Instance()->Create_Render_Obj(\"tsi03a_ShipSml\"));\n\t\t\t\t\t\tShipModels[position] = created;\n\t\t\t\t\t}\n"
+        },
+        {
+          "line": 284,
+          "old": "\n\n\n",
+          "new": ""
+        }
+      ]
+    },
+    {
+      "name": "root-final",
+      "input_sha256": "c439fb21c57664f1b282ae1105aad914d536a6f31089c23eceb405eb6da72bc6",
+      "hypothesis": "Independent coordinator final candidate: genuine Vector3 highlight colors, marker blanked in place and declaration tags; preserve all assertion lines.",
+      "edits": [
+        {
+          "line": 225,
+          "old": "// NOT EXACT: register / frame (residue 3: the client keeps one temporary's slot for all five Create_NEW results and compares group / ChangeState with the zero in ebx; ours gives the loop's its own slot and tests)\n",
+          "new": "\n"
+        },
+        {
+          "line": 240,
+          "old": "\t\t\tconst char *name = group->FormationName.String;\n",
+          "new": "\t\t\tconst char *name = group->FormationName.String;\t// NAME 2 builder: formation name\n"
+        },
+        {
+          "line": 254,
+          "old": "\t\t\tchar bone[64];\n\t\t\tint position = group->Position.Value;\n",
+          "new": "\t\t\tchar bone[64];\t// NAME 2 builder: attachment bone name\n\t\t\tint position = group->Position.Value;\t// NAME 2 builder: formation slot\n"
+        },
+        {
+          "line": 260,
+          "old": "\t\t\t\t\tUnknown_496110(ShipModels[0].Peek(), 1.0f, 0.6f, 0.0f);\n",
+          "new": "\t\t\t\t\tconst Vector3 color(1.0f, 0.6f, 0.0f);\t// NAME 2 builder: ship highlight RGB\n\t\t\t\t\tUnknown_496110(ShipModels[0].Peek(), color.X, color.Y, color.Z);\n"
+        },
+        {
+          "line": 262,
+          "old": "\t\t\t\t\tUnknown_496110(ShipModels[position].Peek(), 1.0f, 1.0f, 1.0f);\n",
+          "new": "\t\t\t\t\tconst Vector3 color(1.0f, 1.0f, 1.0f);\t// NAME 2 builder: ship highlight RGB\n\t\t\t\t\tUnknown_496110(ShipModels[position].Peek(), color.X, color.Y, color.Z);\n"
+        },
+        {
+          "line": 267,
+          "old": "\t\t\tfor (int i = 0; i < 5; i++) {\n\t\t\t\tDeltaGroupMember *member = (DeltaGroupMember *)group->Members.Children[i]; position = member->Position.Value;\n",
+          "new": "\t\t\tfor (int i = 0; i < 5; i++) {\t// NAME 2 builder [i 2]: group member index\n\t\t\t\tDeltaGroupMember *member = (DeltaGroupMember *)group->Members.Children[i]; position = member->Position.Value;\t// NAME 2 builder: group member\n"
+        },
+        {
+          "line": 273,
+          "old": "\t\t\t\t\t\tUnknown_496110(ShipModels[0].Peek(), 1.0f, 0.6f, 0.0f);\n",
+          "new": "\t\t\t\t\t\tconst Vector3 color(1.0f, 0.6f, 0.0f);\t// NAME 2 builder: ship highlight RGB\n\t\t\t\t\t\tUnknown_496110(ShipModels[0].Peek(), color.X, color.Y, color.Z);\n"
+        },
+        {
+          "line": 275,
+          "old": "\t\t\t\t\t\tUnknown_496110(ShipModels[position].Peek(), 1.0f, 1.0f, 1.0f);\n",
+          "new": "\t\t\t\t\t\tconst Vector3 color(1.0f, 1.0f, 1.0f);\t// NAME 2 builder: ship highlight RGB\n\t\t\t\t\t\tUnknown_496110(ShipModels[position].Peek(), color.X, color.Y, color.Z);\n"
+        },
+        {
+          "line": 284,
+          "old": "\n\n\n\n",
+          "new": ""
+        }
+      ],
+      "classification": "Coordinator's successful source after blanking the old marker and adding name evidence; same functional form as ship-highlight-color."
+    },
+    {
+      "name": "separate-asset-call",
+      "input_sha256": "2c216833ffaed36cf603832d962c8698fae2a65a8015d970ddd9414087e78b48",
+      "hypothesis": "The auxiliary-test block lists the loop owner as an indirect use even before creation. Separate the virtual asset call from the full-expression that passes the return slot to Create_NEW. Using its actual raw result in the following assignment changes which call C1 sees inside that expression without changing call order, ownership, or native receivers.",
+      "edits": [
+        {
+          "line": 270,
+          "old": "\t\t\t\t\tShipModels[position] = Create_NEW(WW3DAssetManager::Get_Instance()->Create_Render_Obj(\"tsi03a_ShipSml\"));\n",
+          "new": "\t\t\t\t\tRenderObjClass *render_obj = WW3DAssetManager::Get_Instance()->Create_Render_Obj(\"tsi03a_ShipSml\");\n\t\t\t\t\tShipModels[position] = Create_NEW(render_obj);\n"
+        },
+        {
+          "line": 284,
+          "old": "\n",
+          "new": ""
+        }
+      ]
+    },
+    {
+      "name": "shared-attachment-buffer",
+      "input_sha256": "36b2a19490f936cb6253a19703cafc6342ed9f72bd0972e48f951e2a1982a0cb",
+      "hypothesis": "The attachment leaf coalesced all four created owners and preserved all 334 instruction rows up to stack operands, but its two inlined 64-byte local arrays failed to share. Supply the one caller-owned bone buffer seen in the original client via an array reference so its actual size is available to _snprintf. Preserve the leaf's formatting and member lookup ordering.",
+      "edits": [
+        {
+          "line": 224,
+          "old": "",
+          "new": "static inline void Attach_Formation_Ship(UIGroupUnknownE8Class *formation, int position, char (&bone)[64])\n{\n\t_snprintf(bone, sizeof(bone), \"ship_bone%02d\", position);\n\tformation->FormationModel->Add_Sub_Object_To_Bone(formation->ShipModels[position].Peek(), bone);\n}\n\n"
+        },
+        {
+          "line": 264,
+          "old": "\t\t\t\t_snprintf(bone, sizeof(bone), \"ship_bone%02d\", position);\n\t\t\t\tFormationModel->Add_Sub_Object_To_Bone(ShipModels[position].Peek(), bone);\n",
+          "new": "\t\t\t\tAttach_Formation_Ship(this, position, bone);\n"
+        },
+        {
+          "line": 277,
+          "old": "\t\t\t\t\t_snprintf(bone, sizeof(bone), \"ship_bone%02d\", position);\n\t\t\t\t\tFormationModel->Add_Sub_Object_To_Bone(ShipModels[position].Peek(), bone);\n",
+          "new": "\t\t\t\t\tAttach_Formation_Ship(this, position, bone);\n"
+        },
+        {
+          "line": 284,
+          "old": "\n\n\n\n",
+          "new": ""
+        }
+      ]
+    },
+    {
+      "name": "ship-highlight-color",
+      "input_sha256": "5199b493994fa1955c37de4fea98d88a48603fbf2f2e166152dce6802514588e",
+      "hypothesis": "Use the actual orange/white highlight as a local Vector3, feeding its three channels to Unknown_496110 as the same callee is used in ui_skill_info.cpp. This creates a meaningful C++ object after the ship reference cleanup. Its inline constructor and three constant channel reads can be scalarized to the native pushes, while its lexical scope may displace the loop owner in C2\u2019s deferred call alias descriptor. Preserve both branches and do not add a dummy local.",
+      "edits": [
+        {
+          "line": 260,
+          "old": "\t\t\t\t\tUnknown_496110(ShipModels[0].Peek(), 1.0f, 0.6f, 0.0f);\n",
+          "new": "\t\t\t\t\tconst Vector3 color(1.0f, 0.6f, 0.0f);\n\t\t\t\t\tUnknown_496110(ShipModels[0].Peek(), color.X, color.Y, color.Z);\n"
+        },
+        {
+          "line": 262,
+          "old": "\t\t\t\t\tUnknown_496110(ShipModels[position].Peek(), 1.0f, 1.0f, 1.0f);\n",
+          "new": "\t\t\t\t\tconst Vector3 color(1.0f, 1.0f, 1.0f);\n\t\t\t\t\tUnknown_496110(ShipModels[position].Peek(), color.X, color.Y, color.Z);\n"
+        },
+        {
+          "line": 273,
+          "old": "\t\t\t\t\t\tUnknown_496110(ShipModels[0].Peek(), 1.0f, 0.6f, 0.0f);\n",
+          "new": "\t\t\t\t\t\tconst Vector3 color(1.0f, 0.6f, 0.0f);\n\t\t\t\t\t\tUnknown_496110(ShipModels[0].Peek(), color.X, color.Y, color.Z);\n"
+        },
+        {
+          "line": 275,
+          "old": "\t\t\t\t\t\tUnknown_496110(ShipModels[position].Peek(), 1.0f, 1.0f, 1.0f);\n",
+          "new": "\t\t\t\t\t\tconst Vector3 color(1.0f, 1.0f, 1.0f);\n\t\t\t\t\t\tUnknown_496110(ShipModels[position].Peek(), color.X, color.Y, color.Z);\n"
+        },
+        {
+          "line": 284,
+          "old": "\n\n\n\n",
+          "new": ""
+        }
+      ]
+    },
+    {
+      "name": "ship-slot-setter",
+      "input_sha256": "d87e319b5a98bf2b89e219b8979674d365e729124a501df6779af1ebbeea1bc6",
+      "hypothesis": "The entire creating/assigning helper cannot inline because it owns a destructor-bearing temporary. The actual two ship-installation operations can instead take the caller-created owner by const reference (the RefCountPtr.h setter idiom) and assign it into the appropriate existing member slot. This changes how the returned reference escapes to the assignment while leaving the temporary's cleanup in the caller.",
+      "edits": [
+        {
+          "line": 224,
+          "old": "",
+          "new": "static inline void Set_Formation_Ship(UIGroupUnknownE8Class *formation, int position, const RefCountPtr<RenderObjClass> &ship)\n{\n\tformation->ShipModels[position] = ship;\n}\n\n"
+        },
+        {
+          "line": 257,
+          "old": "\t\t\t\tShipModels[position] = Create_NEW(WW3DAssetManager::Get_Instance()->Create_Render_Obj(\"tsi03a_ShipLrg\"));\n",
+          "new": "\t\t\t\tSet_Formation_Ship(this, position, Create_NEW(WW3DAssetManager::Get_Instance()->Create_Render_Obj(\"tsi03a_ShipLrg\")));\n"
+        },
+        {
+          "line": 270,
+          "old": "\t\t\t\t\tShipModels[position] = Create_NEW(WW3DAssetManager::Get_Instance()->Create_Render_Obj(\"tsi03a_ShipSml\"));\n",
+          "new": "\t\t\t\t\tSet_Formation_Ship(this, position, Create_NEW(WW3DAssetManager::Get_Instance()->Create_Render_Obj(\"tsi03a_ShipSml\")));\n"
+        },
+        {
+          "line": 284,
+          "old": "\n\n\n\n\n",
+          "new": ""
+        }
+      ]
+    },
+    {
+      "name": "sibling-group-lookup",
+      "input_sha256": "f1764087839dd1e39acace6471e7b3b0654362629daa329b1d5d977d9966cfb3",
+      "hypothesis": "Use the lookup, caller-side validity predicate and member getter spelled together in exact 0x596770. Making the lookup result caller-owned may change the t slot across the loop while preserving lookup and Get_Render_Obj call targets. Move the existing helper definition line intact ahead of both users.",
+      "edits": [
+        {
+          "line": 223,
+          "old": "\n",
+          "new": "template<class C> inline C *Unknown_Find_Aux_Field(DeltaContainer *const &root, const char *name) { AuxDataName n(name); DeltaContainer *r = root; return(Unknown_Find_Field<C>(r, n)); } template<class C> inline C *Find_Aux(DeltaContainer *const &root, const char *name) { return(Unknown_Find_Aux_Field<C>(root, name)); } static inline DeltaGroupMember *Get_Group_Member(DeltaGroupContainer *g, int i) { return((DeltaGroupMember *)g->Members.Children[i]); }\t// device (D302): inline-helper x2, holds 0x596770 0x598920 (Unknown_Find_Aux_Field, Find_Aux; Get_Group_Member is the client's shape at six sites)\t// NAME 3 agree qwen+sonnet [root 2, name 2, n 1, r 1, Find_Aux 2, Get_Group_Member 2, g 1, i 1, root 2, name 2]; was Unknown_Find_Aux: neutral (D10): auxdata.h's find through two inline layers (ui_manu.cpp's form): out of line as the client in both branches; Get_Group_Member: the group's i-th member through one inline layer (0x596770's second loop: the client's inline cut, no dead read)\n"
+        },
+        {
+          "line": 237,
+          "old": "\tDeltaGroupContainer *group = Unknown_Find_Set_Field<DeltaGroupContainer>(aux, \"GroupInfo\");\t// NAME 2 builder: the set GroupInfo field (auxdata.h's set find: the find out of line, 0x5927E0, as the client)\n",
+          "new": "\tDeltaGroupContainer *t = Find_Aux<DeltaGroupContainer>(aux, \"GroupInfo\");\n\tDeltaGroupContainer *group = (t && t->Is_Valid()) ? t : NULL;\t// NAME 2 builder: the set GroupInfo field (auxdata.h's set find: the find out of line, 0x5927E0, as the client)\n"
+        },
+        {
+          "line": 268,
+          "old": "\t\t\t\tDeltaGroupMember *member = (DeltaGroupMember *)group->Members.Children[i]; position = member->Position.Value;\n",
+          "new": "\t\t\t\tDeltaGroupMember *member = Get_Group_Member(group, i); position = member->Position.Value;\n"
+        },
+        {
+          "line": 284,
+          "old": "\n",
+          "new": ""
+        },
+        {
+          "line": 1253,
+          "old": "template<class C> inline C *Unknown_Find_Aux_Field(DeltaContainer *const &root, const char *name) { AuxDataName n(name); DeltaContainer *r = root; return(Unknown_Find_Field<C>(r, n)); } template<class C> inline C *Find_Aux(DeltaContainer *const &root, const char *name) { return(Unknown_Find_Aux_Field<C>(root, name)); } static inline DeltaGroupMember *Get_Group_Member(DeltaGroupContainer *g, int i) { return((DeltaGroupMember *)g->Members.Children[i]); }\t// device (D302): inline-helper x2, holds 0x596770 0x598920 (Unknown_Find_Aux_Field, Find_Aux; Get_Group_Member is the client's shape at six sites)\t// NAME 3 agree qwen+sonnet [root 2, name 2, n 1, r 1, Find_Aux 2, Get_Group_Member 2, g 1, i 1, root 2, name 2]; was Unknown_Find_Aux: neutral (D10): auxdata.h's find through two inline layers (ui_manu.cpp's form): out of line as the client in both branches; Get_Group_Member: the group's i-th member through one inline layer (0x596770's second loop: the client's inline cut, no dead read)\n",
+          "new": "\n"
+        }
+      ]
+    },
+    {
+      "name": "switch-aux-availability",
+      "input_sha256": "6e47adc16f15f1482420b1793a92cc6d8cd685a924680ec05d36a746eae22104",
+      "hypothesis": "The positive branch control stops the group and large owners conflicting with the loop, but VC6 lays it out before the default. Model both possible auxiliary-root states with explicit switch cases, group case first in source and no-root case second; test whether switch lowering lays out the lower case first while retaining the group-first lexical ownership.",
+      "edits": [
+        {
+          "line": 231,
+          "old": "\tif (!aux) {\n\t\tFormationModel = Create_NEW(WW3DAssetManager::Get_Instance()->Create_Render_Obj(\"tsi03a_form0\"));\n\t\tUnknown_496AE0(FormationModel.Peek(), 1);\n\t\tFormationModel->Set_Hidden(1);\n\t\treturn;\n\t}\n\tDeltaGroupContainer *group = Unknown_Find_Set_Field<DeltaGroupContainer>(aux, \"GroupInfo\");\t// NAME 2 builder: the set GroupInfo field (auxdata.h's set find: the find out of line, 0x5927E0, as the client)\n\tif (group) { int formation = 0;\t// NAME 2 builder [formation 2]\n\t\tif (group->Formation.Value) {\n\t\t\tconst char *name = group->FormationName.String;\n\t\t\tif (!stricmp(name, \"Slot Back\")) {\n\t\t\t\tformation = 1;\n\t\t\t} else if (!stricmp(name, \"Block\")) {\n\t\t\t\tformation = 2;\n\t\t\t} else if (!stricmp(name, \"Pipe\")) {\n\t\t\t\tformation = 3;\n",
+          "new": "\tswitch (aux != NULL) {\n\tcase 1: {\n\t\tDeltaGroupContainer *group = Unknown_Find_Set_Field<DeltaGroupContainer>(aux, \"GroupInfo\");\t// NAME 2 builder: the set GroupInfo field (auxdata.h's set find: the find out of line, 0x5927E0, as the client)\n\t\tif (group) { int formation = 0;\t// NAME 2 builder [formation 2]\n\t\t\tif (group->Formation.Value) {\n\t\t\t\tconst char *name = group->FormationName.String;\n\t\t\t\tif (!stricmp(name, \"Slot Back\")) {\n\t\t\t\t\tformation = 1;\n\t\t\t\t} else if (!stricmp(name, \"Block\")) {\n\t\t\t\t\tformation = 2;\n\t\t\t\t} else if (!stricmp(name, \"Pipe\")) {\n\t\t\t\t\tformation = 3;\n\t\t\t\t}\n"
+        },
+        {
+          "line": 248,
+          "old": "\t\t}\n\t\tchar model[64];\t// NAME 3 agree qwen+sonnet\n\t\t_snprintf(model, sizeof(model), \"tsi03a_form%d\", formation);\n\t\tFormationModel = Create_NEW(WW3DAssetManager::Get_Instance()->Create_Render_Obj(model));\n\t\tUnknown_496AE0(FormationModel.Peek(), 1);\n\t\tif (formation) {\n\t\t\tchar bone[64];\n\t\t\tint position = group->Position.Value;\n\t\t\tif (position >= 0) {\n\t\t\t\tShipModels[position] = Create_NEW(WW3DAssetManager::Get_Instance()->Create_Render_Obj(\"tsi03a_ShipLrg\"));\n\t\t\t\tUnknown_496AE0(ShipModels[position].Peek(), 0);\n\t\t\t\tif (position == 0) {\n\t\t\t\t\tUnknown_496110(ShipModels[0].Peek(), 1.0f, 0.6f, 0.0f);\n\t\t\t\t} else {\n\t\t\t\t\tUnknown_496110(ShipModels[position].Peek(), 1.0f, 1.0f, 1.0f);\n\t\t\t\t}\n\t\t\t\t_snprintf(bone, sizeof(bone), \"ship_bone%02d\", position);\n\t\t\t\tFormationModel->Add_Sub_Object_To_Bone(ShipModels[position].Peek(), bone);\n\t\t\t}\n\t\t\tfor (int i = 0; i < 5; i++) {\n\t\t\t\tDeltaGroupMember *member = (DeltaGroupMember *)group->Members.Children[i]; position = member->Position.Value;\n",
+          "new": "\t\t\tchar model[64];\t// NAME 3 agree qwen+sonnet\n\t\t\t_snprintf(model, sizeof(model), \"tsi03a_form%d\", formation);\n\t\t\tFormationModel = Create_NEW(WW3DAssetManager::Get_Instance()->Create_Render_Obj(model));\n\t\t\tUnknown_496AE0(FormationModel.Peek(), 1);\n\t\t\tif (formation) {\n\t\t\t\tchar bone[64];\n\t\t\t\tint position = group->Position.Value;\n"
+        },
+        {
+          "line": 270,
+          "old": "\t\t\t\t\tShipModels[position] = Create_NEW(WW3DAssetManager::Get_Instance()->Create_Render_Obj(\"tsi03a_ShipSml\"));\n",
+          "new": "\t\t\t\t\tShipModels[position] = Create_NEW(WW3DAssetManager::Get_Instance()->Create_Render_Obj(\"tsi03a_ShipLrg\"));\n"
+        },
+        {
+          "line": 280,
+          "old": "",
+          "new": "\t\t\t\tfor (int i = 0; i < 5; i++) {\n\t\t\t\t\tDeltaGroupMember *member = (DeltaGroupMember *)group->Members.Children[i]; position = member->Position.Value;\n\t\t\t\t\tif (position >= 0) {\n\t\t\t\t\t\tShipModels[position] = Create_NEW(WW3DAssetManager::Get_Instance()->Create_Render_Obj(\"tsi03a_ShipSml\"));\n\t\t\t\t\t\tUnknown_496AE0(ShipModels[position].Peek(), 0);\n\t\t\t\t\t\tif (position == 0) {\n\t\t\t\t\t\t\tUnknown_496110(ShipModels[0].Peek(), 1.0f, 0.6f, 0.0f);\n\t\t\t\t\t\t} else {\n\t\t\t\t\t\t\tUnknown_496110(ShipModels[position].Peek(), 1.0f, 1.0f, 1.0f);\n\t\t\t\t\t\t}\n\t\t\t\t\t\t_snprintf(bone, sizeof(bone), \"ship_bone%02d\", position);\n\t\t\t\t\t\tFormationModel->Add_Sub_Object_To_Bone(ShipModels[position].Peek(), bone);\n\t\t\t\t\t}\n\t\t\t\t}\n"
+        },
+        {
+          "line": 282,
+          "old": "",
+          "new": "\t\tbreak;\n\t}\n\tcase 0:\n\t\tFormationModel = Create_NEW(WW3DAssetManager::Get_Instance()->Create_Render_Obj(\"tsi03a_form0\"));\n\t\tUnknown_496AE0(FormationModel.Peek(), 1);\n\t\tFormationModel->Set_Hidden(1);\n\t\treturn;\n"
+        },
+        {
+          "line": 284,
+          "old": "\n\n\n\n",
+          "new": ""
+        }
+      ]
+    }
+  ],
+  "builds": [
+    {
+      "name": "assigned-ship-reference",
+      "source": "assigned-ship-reference",
+      "source_sha256": "0b1994da0cadcceed1be6414e410a00d0a4e502143c9a8aa3437aef890335bb8",
+      "response_sha256": "124ea309b7f260831ffdb64592d8a81f62aeb2efb55cafbe928561ca2eb7e754",
+      "object_sha256": "6f63694b6d813815d656c34acea3a0c00842a7aee6b7f7590591026e11bff0f2",
+      "instructions": 334,
+      "executable_bytes": 1047,
+      "frame": "0xc0",
+      "masked_differences": 0,
+      "raw_differences": 24,
+      "normalized_raw_sha256": "d2912b29a893716c0f5cabc039b40d8ddf31fb85d26cc0caf949fce2497b2b1e",
+      "normalized_masked_sha256": "06f2d2ff2cd573a2edd82782804b94797d476a0d508c8907b9bfbce359f69ffa",
+      "coff_body_sha256": "16d8edf38c78297eef6eb05bfd68bca3ecd9cf0a9d60ceb1362a2ec74d9aa3da",
+      "cleanup_homes": [
+        -204,
+        -204,
+        -204,
+        -200
+      ],
+      "classification": "changed functional source"
+    },
+    {
+      "name": "attach-formation-ship",
+      "source": "attach-formation-ship",
+      "source_sha256": "794f60a5f3c9a0827302517d200c31d7d9bce17cae5f9eb495f181611de9555e",
+      "response_sha256": "124ea309b7f260831ffdb64592d8a81f62aeb2efb55cafbe928561ca2eb7e754",
+      "object_sha256": "408595d790d887b623cfd78031b82945e375c4c33855327beb9a5401943f0986",
+      "instructions": 334,
+      "executable_bytes": 1053,
+      "frame": "0xfc",
+      "masked_differences": 0,
+      "raw_differences": 17,
+      "normalized_raw_sha256": "6bcce79f0d492c7d381bb8f5a76809855f04128b18cef37897d27fc056bd3afb",
+      "normalized_masked_sha256": "06f2d2ff2cd573a2edd82782804b94797d476a0d508c8907b9bfbce359f69ffa",
+      "coff_body_sha256": "348aecdaa5d2adc2621ffaf39f9f9c5bc28adc2a630b22033531801542332100",
+      "cleanup_homes": [
+        -264,
+        -264,
+        -264,
+        -264
+      ],
+      "classification": "changed functional source"
+    },
+    {
+      "name": "bounded-group-name",
+      "source": "bounded-group-name",
+      "source_sha256": "34255c11e5e725bba74593e979ee918065fb1d26ce010def2be7122b5948bdf0",
+      "response_sha256": "124ea309b7f260831ffdb64592d8a81f62aeb2efb55cafbe928561ca2eb7e754",
+      "object_sha256": "a82a26f262a4130e76afacb41c4bf8e69975b005f77beb6e93bdc29dd47a5407",
+      "instructions": 334,
+      "executable_bytes": 1047,
+      "frame": "0xc0",
+      "masked_differences": 0,
+      "raw_differences": 24,
+      "normalized_raw_sha256": "d2912b29a893716c0f5cabc039b40d8ddf31fb85d26cc0caf949fce2497b2b1e",
+      "normalized_masked_sha256": "06f2d2ff2cd573a2edd82782804b94797d476a0d508c8907b9bfbce359f69ffa",
+      "coff_body_sha256": "16d8edf38c78297eef6eb05bfd68bca3ecd9cf0a9d60ceb1362a2ec74d9aa3da",
+      "cleanup_homes": [
+        -204,
+        -204,
+        -204,
+        -200
+      ],
+      "classification": "changed functional source"
+    },
+    {
+      "name": "conditional-lookup",
+      "source": "conditional-lookup",
+      "source_sha256": "5592243ff948b716f71515a31887c98444a95770a21eac5501a94588f539d52b",
+      "response_sha256": "124ea309b7f260831ffdb64592d8a81f62aeb2efb55cafbe928561ca2eb7e754",
+      "object_sha256": "977a5b63f4595799448a54ee2855b0f613040e5a5bdf8744067a9263f2858c36",
+      "instructions": 341,
+      "executable_bytes": 1059,
+      "frame": "0xc0",
+      "masked_differences": 38,
+      "raw_differences": 62,
+      "normalized_raw_sha256": "83cf3ccba522119ec40389e7d9234ab110f6ccfdc91c811d371a74d3113c5f4f",
+      "normalized_masked_sha256": "cae8797c3295d41e9e500cb61ffe6c4ac0eabe4afbb619db54952e21e4f3c6f5",
+      "coff_body_sha256": "b0696e6c07495786b21be3afce64d4983a18eb12fc4eb90a2f1031caff87b565",
+      "cleanup_homes": [
+        -204,
+        -200,
+        -200,
+        -196
+      ],
+      "classification": "changed functional source"
+    },
+    {
+      "name": "control",
+      "source": "control",
+      "source_sha256": "8a23de8f10b965a2912cceafec4e375887905137cf2e5b852908627e2e157be1",
+      "response_sha256": "124ea309b7f260831ffdb64592d8a81f62aeb2efb55cafbe928561ca2eb7e754",
+      "object_sha256": "18622a88728da590d99ebb8f81230d2183551295c3c91a2b716d3099cbdfa885",
+      "instructions": 334,
+      "executable_bytes": 1047,
+      "frame": "0xc0",
+      "masked_differences": 0,
+      "raw_differences": 24,
+      "normalized_raw_sha256": "d2912b29a893716c0f5cabc039b40d8ddf31fb85d26cc0caf949fce2497b2b1e",
+      "normalized_masked_sha256": "06f2d2ff2cd573a2edd82782804b94797d476a0d508c8907b9bfbce359f69ffa",
+      "coff_body_sha256": "16d8edf38c78297eef6eb05bfd68bca3ecd9cf0a9d60ceb1362a2ec74d9aa3da",
+      "cleanup_homes": [
+        -204,
+        -204,
+        -204,
+        -200
+      ],
+      "classification": "unchanged baseline"
+    },
+    {
+      "name": "formatted-bone-argument",
+      "source": "formatted-bone-argument",
+      "source_sha256": "c58eeb7250f6c6b1d2e18191b550b64f7683ef3d8be1d63df2b8c96f7aff19a5",
+      "response_sha256": "124ea309b7f260831ffdb64592d8a81f62aeb2efb55cafbe928561ca2eb7e754",
+      "object_sha256": "15e999f79a6a373d3aed62aba38582716686b1d1ee15cd730cf3ef04a309cc8c",
+      "instructions": 334,
+      "executable_bytes": 1047,
+      "frame": "0xc0",
+      "masked_differences": 0,
+      "raw_differences": 24,
+      "normalized_raw_sha256": "d2912b29a893716c0f5cabc039b40d8ddf31fb85d26cc0caf949fce2497b2b1e",
+      "normalized_masked_sha256": "06f2d2ff2cd573a2edd82782804b94797d476a0d508c8907b9bfbce359f69ffa",
+      "coff_body_sha256": "16d8edf38c78297eef6eb05bfd68bca3ecd9cf0a9d60ceb1362a2ec74d9aa3da",
+      "cleanup_homes": [
+        -204,
+        -204,
+        -204,
+        -200
+      ],
+      "classification": "changed functional source"
+    },
+    {
+      "name": "forward-created-object",
+      "source": "forward-created-object",
+      "source_sha256": "273daa9b9c1fe710476e7a9c60cef205d398335e95c8e673524790e6e996476c",
+      "response_sha256": "124ea309b7f260831ffdb64592d8a81f62aeb2efb55cafbe928561ca2eb7e754",
+      "object_sha256": "5170e62e70c165c101ec591f94fb0070872781df9a7c14ebd22008cd828b8436",
+      "instructions": 317,
+      "executable_bytes": 996,
+      "frame": "0xc0",
+      "masked_differences": 31,
+      "raw_differences": 53,
+      "normalized_raw_sha256": "43fcb37a95e3ab9e1768b19c858188a39cea66fb4f7fe682f459fa0242d5d8c6",
+      "normalized_masked_sha256": "be3ac764bed8acba79005209b684f8969f5422ecdb0fca954fc8582ae88021d0",
+      "coff_body_sha256": "619f1393e5cbc3c391bbcafa74fea2691098aa7a6e1e6c1ff551740a1495f8b1",
+      "cleanup_homes": [
+        -204,
+        -204,
+        -204,
+        -200
+      ],
+      "classification": "changed functional source"
+    },
+    {
+      "name": "group-condition",
+      "source": "group-condition",
+      "source_sha256": "24c524a0d7915758a7e57937d768d843b4cef38e68436114bf5ec7d84168f2ed",
+      "response_sha256": "124ea309b7f260831ffdb64592d8a81f62aeb2efb55cafbe928561ca2eb7e754",
+      "object_sha256": "52e4729fe49d17331b644ebfaaa8c9fde4b28d95a4a9292368fc8f85af91a42a",
+      "instructions": 334,
+      "executable_bytes": 1047,
+      "frame": "0xc0",
+      "masked_differences": 0,
+      "raw_differences": 24,
+      "normalized_raw_sha256": "d2912b29a893716c0f5cabc039b40d8ddf31fb85d26cc0caf949fce2497b2b1e",
+      "normalized_masked_sha256": "06f2d2ff2cd573a2edd82782804b94797d476a0d508c8907b9bfbce359f69ffa",
+      "coff_body_sha256": "16d8edf38c78297eef6eb05bfd68bca3ecd9cf0a9d60ceb1362a2ec74d9aa3da",
+      "cleanup_homes": [
+        -204,
+        -204,
+        -204,
+        -200
+      ],
+      "classification": "changed functional source"
+    },
+    {
+      "name": "guard-group-and-formation",
+      "source": "guard-group-and-formation",
+      "source_sha256": "9c38eba465666edbb707a2ee9e1385458fe70b6592c50b6853f7b9453c4c93d2",
+      "response_sha256": "124ea309b7f260831ffdb64592d8a81f62aeb2efb55cafbe928561ca2eb7e754",
+      "object_sha256": "900cc2e5e37de413d7ea527c0bfae312d99476a3bc146df9a7aeb5a4bf55c128",
+      "instructions": 334,
+      "executable_bytes": 1047,
+      "frame": "0xc0",
+      "masked_differences": 0,
+      "raw_differences": 24,
+      "normalized_raw_sha256": "d2912b29a893716c0f5cabc039b40d8ddf31fb85d26cc0caf949fce2497b2b1e",
+      "normalized_masked_sha256": "06f2d2ff2cd573a2edd82782804b94797d476a0d508c8907b9bfbce359f69ffa",
+      "coff_body_sha256": "16d8edf38c78297eef6eb05bfd68bca3ecd9cf0a9d60ceb1362a2ec74d9aa3da",
+      "cleanup_homes": [
+        -204,
+        -204,
+        -204,
+        -200
+      ],
+      "classification": "changed functional source"
+    },
+    {
+      "name": "load-assignment",
+      "source": "load-assignment",
+      "source_sha256": "acd33543d0bfe3378d93ae27c0b1b093169b8c3b965b96fd0852e676019371e0",
+      "response_sha256": "124ea309b7f260831ffdb64592d8a81f62aeb2efb55cafbe928561ca2eb7e754",
+      "object_sha256": "94f4685a656cc404b93cc80a94fe93bd5f2728356903dd6c4d8e0e97eb0b2633",
+      "instructions": 211,
+      "executable_bytes": 649,
+      "frame": "0xbc",
+      "masked_differences": 279,
+      "raw_differences": 293,
+      "normalized_raw_sha256": "0a4fac0072fc26da5ac23fa45778adaa20bd79339ab5387d971080c7d639de6a",
+      "normalized_masked_sha256": "d543e5d8eef9431f41b4885ff5c3d6b4a8370e606b026be6b38ca60d606e5a1c",
+      "coff_body_sha256": "e83565a987cb80022f2f01dca8c426effa9a5014edda99a0b8756af04e7f5d6b",
+      "cleanup_homes": [],
+      "classification": "changed functional source"
+    },
+    {
+      "name": "lookup-or-default",
+      "source": "lookup-or-default",
+      "source_sha256": "7d9fb8707a7fb043c7eade16e9e13c2069b11e8f40d5f2c8601d1f4ce7da384c",
+      "response_sha256": "124ea309b7f260831ffdb64592d8a81f62aeb2efb55cafbe928561ca2eb7e754",
+      "object_sha256": "44ad25a9514fb48a280f278c3de0d2c274a323a7eb3b643d1e64dddffa37b0ba",
+      "instructions": 334,
+      "executable_bytes": 1047,
+      "frame": "0xc0",
+      "masked_differences": 100,
+      "raw_differences": 126,
+      "normalized_raw_sha256": "6cbe51b41bb69ac799e710430ea0210cc86733f886c241ed42a5ee74c5a576de",
+      "normalized_masked_sha256": "f8a82747deb575ce1611f41e62cb43d9674817a64385644800f09301590eb7c4",
+      "coff_body_sha256": "b3f0d7cc0ee6fdea7fb07a5dffc2ddef267ac8cb235b8b66181a37dfaebe34a6",
+      "cleanup_homes": [
+        -204,
+        -200,
+        -200,
+        -196
+      ],
+      "classification": "changed functional source"
+    },
+    {
+      "name": "loop-owner",
+      "source": "loop-owner",
+      "source_sha256": "a29a4893504b1d7dc31a1a168c8a318122bca7fa681bee17f975acb0896dbd3e",
+      "response_sha256": "124ea309b7f260831ffdb64592d8a81f62aeb2efb55cafbe928561ca2eb7e754",
+      "object_sha256": "fdc98def4c22480b29428c211835b866bb9b6b3c1412aa265e72368b68863abe",
+      "instructions": 333,
+      "executable_bytes": 1057,
+      "frame": "0xc0",
+      "masked_differences": 60,
+      "raw_differences": 69,
+      "normalized_raw_sha256": "1e3b26dac64d8211e9da116511d552b2d3870c38543a479c8bb2139a4d0c8d15",
+      "normalized_masked_sha256": "cc010554bbd90a2baa946ed3889f84b5880f42146cde084685c9a5b9316c47e2",
+      "coff_body_sha256": "8df1e4a0ba41f2ff2784163b73b31f8329244ede7e599114504c08798e4ffcfe",
+      "cleanup_homes": [
+        -200,
+        -196,
+        -196,
+        -204
+      ],
+      "classification": "changed functional source"
+    },
+    {
+      "name": "observe-attachment-buffers",
+      "source": "attach-formation-ship",
+      "source_sha256": "794f60a5f3c9a0827302517d200c31d7d9bce17cae5f9eb495f181611de9555e",
+      "response_sha256": "124ea309b7f260831ffdb64592d8a81f62aeb2efb55cafbe928561ca2eb7e754",
+      "object_sha256": "c458b84126c1f99d6f9610ab56f01afcd4ee3ca1b1d06652e7f67bc32d8ffd89",
+      "instructions": 334,
+      "executable_bytes": 1053,
+      "frame": "0xfc",
+      "masked_differences": 0,
+      "raw_differences": 17,
+      "normalized_raw_sha256": "6bcce79f0d492c7d381bb8f5a76809855f04128b18cef37897d27fc056bd3afb",
+      "normalized_masked_sha256": "06f2d2ff2cd573a2edd82782804b94797d476a0d508c8907b9bfbce359f69ffa",
+      "coff_body_sha256": "348aecdaa5d2adc2621ffaf39f9f9c5bc28adc2a630b22033531801542332100",
+      "cleanup_homes": [
+        -264,
+        -264,
+        -264,
+        -264
+      ],
+      "classification": "repeated observational compile"
+    },
+    {
+      "name": "observe-blocks-control",
+      "source": "control",
+      "source_sha256": "8a23de8f10b965a2912cceafec4e375887905137cf2e5b852908627e2e157be1",
+      "response_sha256": "124ea309b7f260831ffdb64592d8a81f62aeb2efb55cafbe928561ca2eb7e754",
+      "object_sha256": "49259a779773c55188237e3d78d95b2dad45485ad8733fc10eebe09c23b1adad",
+      "instructions": 334,
+      "executable_bytes": 1047,
+      "frame": "0xc0",
+      "masked_differences": 0,
+      "raw_differences": 24,
+      "normalized_raw_sha256": "d2912b29a893716c0f5cabc039b40d8ddf31fb85d26cc0caf949fce2497b2b1e",
+      "normalized_masked_sha256": "06f2d2ff2cd573a2edd82782804b94797d476a0d508c8907b9bfbce359f69ffa",
+      "coff_body_sha256": "16d8edf38c78297eef6eb05bfd68bca3ecd9cf0a9d60ceb1362a2ec74d9aa3da",
+      "cleanup_homes": [
+        -204,
+        -204,
+        -204,
+        -200
+      ],
+      "classification": "repeated observational compile"
+    },
+    {
+      "name": "observe-blocks-positive",
+      "source": "positive-group-first",
+      "source_sha256": "6d718f177d9e5b5bc44580c2a3bf97f8665fd2a7deff496e835ea7fbe9eaab0b",
+      "response_sha256": "124ea309b7f260831ffdb64592d8a81f62aeb2efb55cafbe928561ca2eb7e754",
+      "object_sha256": "6a12ebedd7a1465f10d462121f6107723db3a16f39524fd942b42f661f55091b",
+      "instructions": 335,
+      "executable_bytes": 1055,
+      "frame": "0xbc",
+      "masked_differences": 104,
+      "raw_differences": 104,
+      "normalized_raw_sha256": "c05ef79c7a2eb7069277aa635de3109359aeffbe7520f9ade6795cdc966540e3",
+      "normalized_masked_sha256": "85841fee7d5d64c13b859df60285c9595f4750055c4eef6dccbf6b60dbfca587",
+      "coff_body_sha256": "bab955387fdafbafaeea46b6a068699bd0444b963251c9fa19388e994edb5b8b",
+      "cleanup_homes": [
+        -200,
+        -200,
+        -200,
+        -196
+      ],
+      "classification": "repeated observational compile"
+    },
+    {
+      "name": "observe-control",
+      "source": "control",
+      "source_sha256": "8a23de8f10b965a2912cceafec4e375887905137cf2e5b852908627e2e157be1",
+      "response_sha256": "124ea309b7f260831ffdb64592d8a81f62aeb2efb55cafbe928561ca2eb7e754",
+      "object_sha256": "415bf71e4cfb1a90e9a5374ad8bae2594a8d10d4d133ad4b3bde45e8f5bb239e",
+      "instructions": 334,
+      "executable_bytes": 1047,
+      "frame": "0xc0",
+      "masked_differences": 0,
+      "raw_differences": 24,
+      "normalized_raw_sha256": "d2912b29a893716c0f5cabc039b40d8ddf31fb85d26cc0caf949fce2497b2b1e",
+      "normalized_masked_sha256": "06f2d2ff2cd573a2edd82782804b94797d476a0d508c8907b9bfbce359f69ffa",
+      "coff_body_sha256": "16d8edf38c78297eef6eb05bfd68bca3ecd9cf0a9d60ceb1362a2ec74d9aa3da",
+      "cleanup_homes": [
+        -204,
+        -204,
+        -204,
+        -200
+      ],
+      "classification": "repeated observational compile"
+    },
+    {
+      "name": "observe-deferred-class",
+      "source": "control",
+      "source_sha256": "8a23de8f10b965a2912cceafec4e375887905137cf2e5b852908627e2e157be1",
+      "response_sha256": "124ea309b7f260831ffdb64592d8a81f62aeb2efb55cafbe928561ca2eb7e754",
+      "object_sha256": "287907a5c0131c74b974c9b9ff261886de61f0122a155101534e0f6628f51426",
+      "instructions": 334,
+      "executable_bytes": 1047,
+      "frame": "0xc0",
+      "masked_differences": 0,
+      "raw_differences": 24,
+      "normalized_raw_sha256": "d2912b29a893716c0f5cabc039b40d8ddf31fb85d26cc0caf949fce2497b2b1e",
+      "normalized_masked_sha256": "06f2d2ff2cd573a2edd82782804b94797d476a0d508c8907b9bfbce359f69ffa",
+      "coff_body_sha256": "16d8edf38c78297eef6eb05bfd68bca3ecd9cf0a9d60ceb1362a2ec74d9aa3da",
+      "cleanup_homes": [
+        -204,
+        -204,
+        -204,
+        -200
+      ],
+      "classification": "repeated observational compile"
+    },
+    {
+      "name": "observe-wine-control",
+      "source": "control",
+      "source_sha256": "8a23de8f10b965a2912cceafec4e375887905137cf2e5b852908627e2e157be1",
+      "response_sha256": "124ea309b7f260831ffdb64592d8a81f62aeb2efb55cafbe928561ca2eb7e754",
+      "object_sha256": "c2c05022544e2edd603a2632044047c695b2e50781f2b0f1fc39ee3e33c0d39a",
+      "instructions": 334,
+      "executable_bytes": 1047,
+      "frame": "0xc0",
+      "masked_differences": 0,
+      "raw_differences": 24,
+      "normalized_raw_sha256": "d2912b29a893716c0f5cabc039b40d8ddf31fb85d26cc0caf949fce2497b2b1e",
+      "normalized_masked_sha256": "06f2d2ff2cd573a2edd82782804b94797d476a0d508c8907b9bfbce359f69ffa",
+      "coff_body_sha256": "16d8edf38c78297eef6eb05bfd68bca3ecd9cf0a9d60ceb1362a2ec74d9aa3da",
+      "cleanup_homes": [
+        -204,
+        -204,
+        -204,
+        -200
+      ],
+      "classification": "repeated observational compile"
+    },
+    {
+      "name": "outer-lookup-result",
+      "source": "outer-lookup-result",
+      "source_sha256": "e42f2dedcacad8e99a9c91cd2062bdc3d6495c9c2aad68dcc5c2422569a70f59",
+      "response_sha256": "124ea309b7f260831ffdb64592d8a81f62aeb2efb55cafbe928561ca2eb7e754",
+      "object_sha256": "f24399d2fa2c9a24ed30ccf73789ea674662b1cd6a643c6813faa7fe49b586d0",
+      "instructions": 334,
+      "executable_bytes": 1047,
+      "frame": "0xc0",
+      "masked_differences": 0,
+      "raw_differences": 24,
+      "normalized_raw_sha256": "d2912b29a893716c0f5cabc039b40d8ddf31fb85d26cc0caf949fce2497b2b1e",
+      "normalized_masked_sha256": "06f2d2ff2cd573a2edd82782804b94797d476a0d508c8907b9bfbce359f69ffa",
+      "coff_body_sha256": "16d8edf38c78297eef6eb05bfd68bca3ecd9cf0a9d60ceb1362a2ec74d9aa3da",
+      "cleanup_homes": [
+        -204,
+        -204,
+        -204,
+        -200
+      ],
+      "classification": "changed functional source"
+    },
+    {
+      "name": "positive-group-first",
+      "source": "positive-group-first",
+      "source_sha256": "6d718f177d9e5b5bc44580c2a3bf97f8665fd2a7deff496e835ea7fbe9eaab0b",
+      "response_sha256": "124ea309b7f260831ffdb64592d8a81f62aeb2efb55cafbe928561ca2eb7e754",
+      "object_sha256": "8bf43316de3808d578dbf56c9fbbae24bdf5e55943354769f3099c69398dbc96",
+      "instructions": 335,
+      "executable_bytes": 1055,
+      "frame": "0xbc",
+      "masked_differences": 104,
+      "raw_differences": 104,
+      "normalized_raw_sha256": "c05ef79c7a2eb7069277aa635de3109359aeffbe7520f9ade6795cdc966540e3",
+      "normalized_masked_sha256": "85841fee7d5d64c13b859df60285c9595f4750055c4eef6dccbf6b60dbfca587",
+      "coff_body_sha256": "bab955387fdafbafaeea46b6a068699bd0444b963251c9fa19388e994edb5b8b",
+      "cleanup_homes": [
+        -200,
+        -200,
+        -200,
+        -196
+      ],
+      "classification": "changed functional source"
+    },
+    {
+      "name": "reference-to-created-ship",
+      "source": "reference-to-created-ship",
+      "source_sha256": "77429e2bdf6acc378c8fd6befd6ee4b1b8b2e405d62986a8829ff775dae241c0",
+      "response_sha256": "124ea309b7f260831ffdb64592d8a81f62aeb2efb55cafbe928561ca2eb7e754",
+      "object_sha256": "3908d2ed160fbbcc7bf56fc1a0a7aef17c16a1aa6895465c25c43d30903c3ad1",
+      "instructions": 333,
+      "executable_bytes": 1057,
+      "frame": "0xc0",
+      "masked_differences": 60,
+      "raw_differences": 69,
+      "normalized_raw_sha256": "1e3b26dac64d8211e9da116511d552b2d3870c38543a479c8bb2139a4d0c8d15",
+      "normalized_masked_sha256": "cc010554bbd90a2baa946ed3889f84b5880f42146cde084685c9a5b9316c47e2",
+      "coff_body_sha256": "8df1e4a0ba41f2ff2784163b73b31f8329244ede7e599114504c08798e4ffcfe",
+      "cleanup_homes": [
+        -200,
+        -196,
+        -196,
+        -204
+      ],
+      "classification": "changed functional source"
+    },
+    {
+      "name": "root-control",
+      "source": "control",
+      "source_sha256": "8a23de8f10b965a2912cceafec4e375887905137cf2e5b852908627e2e157be1",
+      "response_sha256": "124ea309b7f260831ffdb64592d8a81f62aeb2efb55cafbe928561ca2eb7e754",
+      "object_sha256": "4736d804f9e40838f6acb7c1062c8f4dbaeb05494a9ae59ac71afdd77a146487",
+      "instructions": 334,
+      "executable_bytes": 1047,
+      "frame": "0xc0",
+      "masked_differences": 0,
+      "raw_differences": 24,
+      "normalized_raw_sha256": "d2912b29a893716c0f5cabc039b40d8ddf31fb85d26cc0caf949fce2497b2b1e",
+      "normalized_masked_sha256": "06f2d2ff2cd573a2edd82782804b94797d476a0d508c8907b9bfbce359f69ffa",
+      "coff_body_sha256": "16d8edf38c78297eef6eb05bfd68bca3ecd9cf0a9d60ceb1362a2ec74d9aa3da",
+      "cleanup_homes": [
+        -204,
+        -204,
+        -204,
+        -200
+      ],
+      "classification": "independent repeat of unchanged baseline"
+    },
+    {
+      "name": "root-final",
+      "source": "root-final",
+      "source_sha256": "c439fb21c57664f1b282ae1105aad914d536a6f31089c23eceb405eb6da72bc6",
+      "response_sha256": "124ea309b7f260831ffdb64592d8a81f62aeb2efb55cafbe928561ca2eb7e754",
+      "object_sha256": "f4c294168f9251aba584705b5a68a6481db9ab70ae960f19c9ee7ddd291b02d0",
+      "instructions": 334,
+      "executable_bytes": 1047,
+      "frame": "0xbc",
+      "masked_differences": 0,
+      "raw_differences": 0,
+      "normalized_raw_sha256": "b80f81869610a494694b8a9ef83970a55a192c135cc3069a1542ffa61e44f4f0",
+      "normalized_masked_sha256": "06f2d2ff2cd573a2edd82782804b94797d476a0d508c8907b9bfbce359f69ffa",
+      "coff_body_sha256": "919caca68523cbc29aba527de842400f3786aa7ea8e4a87ccf6c3ba0494aa613",
+      "cleanup_homes": [
+        -200,
+        -200,
+        -200,
+        -200
+      ],
+      "classification": "independent final compile after comment-only cleanup"
+    },
+    {
+      "name": "separate-asset-call",
+      "source": "separate-asset-call",
+      "source_sha256": "2c216833ffaed36cf603832d962c8698fae2a65a8015d970ddd9414087e78b48",
+      "response_sha256": "124ea309b7f260831ffdb64592d8a81f62aeb2efb55cafbe928561ca2eb7e754",
+      "object_sha256": "74d4e6d491e3c7959835f2b4ccb4c0a6742f757beb233d1dd80fbff50ae27535",
+      "instructions": 334,
+      "executable_bytes": 1047,
+      "frame": "0xc0",
+      "masked_differences": 0,
+      "raw_differences": 24,
+      "normalized_raw_sha256": "d2912b29a893716c0f5cabc039b40d8ddf31fb85d26cc0caf949fce2497b2b1e",
+      "normalized_masked_sha256": "06f2d2ff2cd573a2edd82782804b94797d476a0d508c8907b9bfbce359f69ffa",
+      "coff_body_sha256": "16d8edf38c78297eef6eb05bfd68bca3ecd9cf0a9d60ceb1362a2ec74d9aa3da",
+      "cleanup_homes": [
+        -204,
+        -204,
+        -204,
+        -200
+      ],
+      "classification": "changed functional source"
+    },
+    {
+      "name": "shared-attachment-buffer",
+      "source": "shared-attachment-buffer",
+      "source_sha256": "36b2a19490f936cb6253a19703cafc6342ed9f72bd0972e48f951e2a1982a0cb",
+      "response_sha256": "124ea309b7f260831ffdb64592d8a81f62aeb2efb55cafbe928561ca2eb7e754",
+      "object_sha256": "c5871121b558653b04695f3389a98c5986adfd19a07bafb7b6edc16be1bb9af0",
+      "instructions": 334,
+      "executable_bytes": 1047,
+      "frame": "0xc0",
+      "masked_differences": 0,
+      "raw_differences": 24,
+      "normalized_raw_sha256": "d2912b29a893716c0f5cabc039b40d8ddf31fb85d26cc0caf949fce2497b2b1e",
+      "normalized_masked_sha256": "06f2d2ff2cd573a2edd82782804b94797d476a0d508c8907b9bfbce359f69ffa",
+      "coff_body_sha256": "16d8edf38c78297eef6eb05bfd68bca3ecd9cf0a9d60ceb1362a2ec74d9aa3da",
+      "cleanup_homes": [
+        -204,
+        -204,
+        -204,
+        -200
+      ],
+      "classification": "changed functional source"
+    },
+    {
+      "name": "ship-highlight-color",
+      "source": "ship-highlight-color",
+      "source_sha256": "5199b493994fa1955c37de4fea98d88a48603fbf2f2e166152dce6802514588e",
+      "response_sha256": "124ea309b7f260831ffdb64592d8a81f62aeb2efb55cafbe928561ca2eb7e754",
+      "object_sha256": "b40da555fd0499bf833639aedde64413f8f770ddab71bff8fa873cb2f697bb96",
+      "instructions": 334,
+      "executable_bytes": 1047,
+      "frame": "0xbc",
+      "masked_differences": 0,
+      "raw_differences": 0,
+      "normalized_raw_sha256": "b80f81869610a494694b8a9ef83970a55a192c135cc3069a1542ffa61e44f4f0",
+      "normalized_masked_sha256": "06f2d2ff2cd573a2edd82782804b94797d476a0d508c8907b9bfbce359f69ffa",
+      "coff_body_sha256": "919caca68523cbc29aba527de842400f3786aa7ea8e4a87ccf6c3ba0494aa613",
+      "cleanup_homes": [
+        -200,
+        -200,
+        -200,
+        -200
+      ],
+      "classification": "changed functional source"
+    },
+    {
+      "name": "ship-slot-setter",
+      "source": "ship-slot-setter",
+      "source_sha256": "d87e319b5a98bf2b89e219b8979674d365e729124a501df6779af1ebbeea1bc6",
+      "response_sha256": "124ea309b7f260831ffdb64592d8a81f62aeb2efb55cafbe928561ca2eb7e754",
+      "object_sha256": "9dc1b97f0bd36a506ad8a2ff49407a0d0482e5677e6a1f27ac9531819e7a3a20",
+      "instructions": 322,
+      "executable_bytes": 1015,
+      "frame": "0xc0",
+      "masked_differences": 82,
+      "raw_differences": 207,
+      "normalized_raw_sha256": "0ecb82397665a68ba9e66879a7e4d12cd45360fdf572f7648d255d1973a87bb3",
+      "normalized_masked_sha256": "772f65154434a581eab711cc0ce73f8fbe1608510ddb0e1099c4fb3cd35a31a6",
+      "coff_body_sha256": "183447bca4fd99d4415e2a1457246aec5fdc120f3d1819489a44451d609dc565",
+      "cleanup_homes": [
+        -204,
+        -204,
+        -204,
+        -200
+      ],
+      "classification": "changed functional source"
+    },
+    {
+      "name": "sibling-group-lookup",
+      "source": "sibling-group-lookup",
+      "source_sha256": "f1764087839dd1e39acace6471e7b3b0654362629daa329b1d5d977d9966cfb3",
+      "response_sha256": "124ea309b7f260831ffdb64592d8a81f62aeb2efb55cafbe928561ca2eb7e754",
+      "object_sha256": "d25dff2433228063c9b37df614b39d285f1c764c051913d3ef898b30ece33ae5",
+      "instructions": 334,
+      "executable_bytes": 1047,
+      "frame": "0xc0",
+      "masked_differences": 0,
+      "raw_differences": 24,
+      "normalized_raw_sha256": "d2912b29a893716c0f5cabc039b40d8ddf31fb85d26cc0caf949fce2497b2b1e",
+      "normalized_masked_sha256": "06f2d2ff2cd573a2edd82782804b94797d476a0d508c8907b9bfbce359f69ffa",
+      "coff_body_sha256": "16d8edf38c78297eef6eb05bfd68bca3ecd9cf0a9d60ceb1362a2ec74d9aa3da",
+      "cleanup_homes": [
+        -204,
+        -204,
+        -204,
+        -200
+      ],
+      "classification": "changed functional source"
+    },
+    {
+      "name": "switch-aux-availability",
+      "source": "switch-aux-availability",
+      "source_sha256": "6e47adc16f15f1482420b1793a92cc6d8cd685a924680ec05d36a746eae22104",
+      "response_sha256": "124ea309b7f260831ffdb64592d8a81f62aeb2efb55cafbe928561ca2eb7e754",
+      "object_sha256": "79e7644dc3e0a52602364aac08ee6999ca05f57df80c6e87c2f0d67533eb195a",
+      "instructions": 342,
+      "executable_bytes": 1085,
+      "frame": "0xc8",
+      "masked_differences": 105,
+      "raw_differences": 128,
+      "normalized_raw_sha256": "46943b9b90f3e65bb87946edf2bc69658434d8bc6a4e7fb620b9f57b15f45fbe",
+      "normalized_masked_sha256": "8bb095f2583c5925cb6e077163627fac348cde6743af97460f76d0e7aef5b718",
+      "coff_body_sha256": "8f38e47b6b75c578c75455e492fc312b0e25ff6a7c410acd7864cbb5b6b56248",
+      "cleanup_homes": [
+        -200,
+        -204,
+        -208,
+        -212
+      ],
+      "classification": "changed functional source"
+    }
+  ],
+  "observation_limits": {
+    "observe-control": "Compiler succeeded; the initial Linux GDB wrapper had no allocator hits.",
+    "positive-group-first": "Compiler succeeded. Its first block reader encountered an inactive operand and the debugger detached. observe-blocks-positive captured the corrected graph and reproduced the same COFF apart from the timestamp.",
+    "prior_history": "68 forms reported in nine earlier rows. The old source patches are incomplete. These fresh records cover 27 worker and two subsequent coordinator compilations.",
+    "candidate": "ship-highlight-color gives all four creation owners EBP-200, frame BC, 334 instructions and zero raw/normalized differences. Local native audit validated full body and associated EH, 48 relocations, 119 prior TU pairs and all 387 section graphs."
+  },
+  "total_counts": {
+    "builds": 29,
+    "distinct_inputs": 22,
+    "unchanged_control_compilations": 6,
+    "changed_inputs": 21,
+    "repeated_compilations": 7,
+    "distinct_normalized_raw_bodies": 11,
+    "distinct_normalized_masked_bodies": 9,
+    "distinct_coff_bodies": 11,
+    "changed_functional_forms": 20,
+    "comment_only_final_forms": 1,
+    "worker_builds": 27,
+    "coordinator_builds": 2
+  },
+  "final_source_sha256": "c439fb21c57664f1b282ae1105aad914d536a6f31089c23eceb405eb6da72bc6",
+  "comparison": "The branch-local Vector3 holds the actual highlight color and supplies X/Y/Z to the same scalar highlight routine used by ui_skill_info.cpp. VC6 folded the color into the retail immediate arguments. The deferred call descriptor contained the two buffers and the color. The color needed no final stack slot, and all four owner temporaries shared EBP-200. The unchanged baseline descriptor included the loop owner, which conflicted with each earlier owner. This diagnoses VC6's behavior for these inputs. The source spellings are inferred.",
+  "independent_final_audit": {
+    "baseline_pairs": 119,
+    "final_pairs": 120,
+    "gains": [
+      "0x592C50"
+    ],
+    "losses": [],
+    "instructions": 334,
+    "body_bytes": 1047,
+    "alignment_nops": 9,
+    "body_relocations": 37,
+    "handler_and_cleanup_bytes": 54,
+    "handler_relocations": 6,
+    "funcinfo_and_map_bytes": 64,
+    "data_relocations": 5,
+    "all_relocation_addends": 0,
+    "prior_native_eh_functions": 19,
+    "identical_tu_section_reference_graphs": 387,
+    "cleanup_virtual_ebp_offsets": [
+      -200,
+      -200,
+      -200,
+      -200
+    ],
+    "predecessor_states": [
+      -1,
+      -1,
+      -1,
+      -1
+    ]
+  }
+}
