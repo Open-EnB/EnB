@@ -2323,7 +2323,7 @@ void ClientObjectClass::Unknown_6FEF70(SubPartsPacket *packet)
 // (Get_Name 0x6FF4B0 and Get_Display_Name 0x6FF7A0 each pick Name or Owner with auxdata.h's set find, one call per field: each implicit AuxDataName takes its own slot, the client's four)
 
 
-// 0x6FF4B0 the object's name: Name, else Owner (Owner first for type 1), else "Unknown"  // NOT EXACT: inline-budget (the four finds and their slots as the client's; the client calls the type-1 arm's last Cast 0x5469C0 out of line and inlines the string assign (max_size / _Xlen / _Tidy), ours inlines that Cast and calls the assign; was 37 rows with a file-local pick helper, now 72)
+// 0x6FF4B0 the object's name: Name, else Owner (Owner first for type 1), else "Unknown"  // NOT EXACT: inline-budget, res 4 (the name read through DeltaString::Get() as Get_Display_Name's: the finds, Casts and the inlined assign as the client's; ours inlines the assign's last _Eos, the client calls it: one inline call short. The pick as an if on the inline Unknown_6F5A40() gives the code but shares the arms' AuxDataName slots, frame 0x68 against 0xD0; B1 w5-w5d)
 void ClientObjectClass::Get_Name(std::string &name)
 {
 	DeltaString *t;	// NAME 1 neutral [t 1]: the set field
@@ -2331,7 +2331,7 @@ void ClientObjectClass::Get_Name(std::string &name)
 		default: t = Unknown_Find_Set_Field<DeltaString>((DeltaContainer *)AuxData, "Name"); if (!t) t = Unknown_Find_Set_Field<DeltaString>((DeltaContainer *)AuxData, "Owner"); break;
 		case 1: t = Unknown_Find_Set_Field<DeltaString>((DeltaContainer *)AuxData, "Owner"); if (!t) t = Unknown_Find_Set_Field<DeltaString>((DeltaContainer *)AuxData, "Name"); break;
 	}
-	name = t ? t->String : "Unknown";
+	name = t ? t->Get() : "Unknown";
 
 
 
@@ -2614,7 +2614,7 @@ void ClientObjectClass::Get_Display_Name(std::string &text)
 		default: t = Unknown_Find_Set_Field<DeltaString>((DeltaContainer *)AuxData, "Name"); if (!t) t = Unknown_Find_Set_Field<DeltaString>((DeltaContainer *)AuxData, "Owner"); break;
 		case 1: t = Unknown_Find_Set_Field<DeltaString>((DeltaContainer *)AuxData, "Owner"); if (!t) t = Unknown_Find_Set_Field<DeltaString>((DeltaContainer *)AuxData, "Name"); break;
 	}
-	const char *name = t ? t->String : "Unknown";
+	const char *name = t ? t->Get() : "Unknown";
 	if (Type == 0) {
 		text = std::string(name);
 	} else {
