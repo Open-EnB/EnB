@@ -7,6 +7,7 @@ Standard library and git only; no VMs, no verify (the regeneration step is stubb
 """
 import argparse
 import io
+import json
 import os
 import shutil
 import subprocess
@@ -172,6 +173,59 @@ class SinglePick(GitRepo):
         bo, why, took = self.pick([c])
         self.assertIn('src.txt', why)
         self.assertFalse(os.path.exists(os.path.join(bo, '.git', 'CHERRY_PICK_HEAD')))
+
+    def named_base(self):
+        rows = [{'address': f'0x40{i}000', 'symbol': f's{i}', 'evidence': 'e'} for i in range(1, 4)]
+        self.base = commit(self.root, 'named', **{'tools/re/symbols_named_dot_json': self.dump(rows)})
+        self.applied = []
+        old = wt.apply_named
+        wt.apply_named = lambda bo, log: self.applied.append(bo)
+        self.addCleanup(setattr, wt, 'apply_named', old)
+        return rows
+
+    @staticmethod
+    def dump(rows):
+        return json.dumps(rows, indent=1) + '\n'
+
+    def test_named_rows_merged(self):
+        # one row's symbol (branch) and evidence (target) changed, rows appended on both sides: a text conflict,
+        # merged row by row, then --apply-named
+        rows = self.named_base()
+        p = self.worktree('T')
+        mine = [rows[0], rows[1], dict(rows[2], symbol='m3')] + [{'address': '0x409000', 'symbol': 'm9', 'evidence': 'e'}]
+        c = commit(p, 'builder', **{'tools/re/symbols_named_dot_json': self.dump(mine)})
+        theirs = [rows[0], rows[1], dict(rows[2], evidence='t'), {'address': '0x408000', 'symbol': 't8', 'evidence': 'e'}]
+        commit(self.root, 'run', **{'tools/re/symbols_named_dot_json': self.dump(theirs)})
+        bo, why, took = self.pick([c])
+        self.assertIsNone(why)
+        got = json.loads(rd(os.path.join(bo, 'tools', 're', 'symbols_named.json')))
+        self.assertEqual([r['symbol'] for r in got], ['s1', 's2', 'm3', 't8', 'm9'])
+        self.assertEqual(self.applied, [bo])
+        self.assertEqual(took, set())
+
+    def test_named_row_changed_both_sides_refused(self):
+        rows = self.named_base()
+        p = self.worktree('T')
+        c = commit(p, 'builder', **{'tools/re/symbols_named_dot_json': self.dump([rows[0], dict(rows[1], symbol='m'),
+                                                                                    rows[2]])})
+        commit(self.root, 'run', **{'tools/re/symbols_named_dot_json': self.dump([rows[0], dict(rows[1], symbol='t'),
+                                                                                  rows[2]])})
+        bo, why, took = self.pick([c])
+        self.assertIn('symbols_named.json', why)
+        self.assertIn('0x402000', why)
+
+    def test_replaces_gate(self):
+        named = [{'address': '0x401000', 'symbol': 'a', 'evidence': 'e', 'replaces': 'old'}]
+        syms = [{'address': '0x401000', 'symbol': 'exact_a', 'source': 'exact'}]
+        base = commit(self.root, 'syms', **{'docs/data/symbols_dot_json': json.dumps(syms),
+                                            'tools/re/symbols_named_dot_json': '[]\n'})
+        self.assertIsNone(wt.replaces_gate(self.root, base))
+        commit(self.root, 'row', **{'tools/re/symbols_named_dot_json': self.dump(named)})
+        why = wt.replaces_gate(self.root, base)
+        self.assertIn('0x401000 a', why)
+        self.assertIn('exact_a (exact)', why)
+        commit(self.root, 'fix', **{'tools/re/symbols_named_dot_json': self.dump([dict(named[0], replaces='exact_a')])})
+        self.assertIsNone(wt.replaces_gate(self.root, base))
 
 
 def remove_args(name, **kw):

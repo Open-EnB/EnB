@@ -169,6 +169,8 @@ import pairs_cmp  # noqa: E402
 import linkgate  # noqa: E402
 import lockq  # noqa: E402
 import standins  # noqa: E402
+sys.path.insert(0, os.path.join(HERE, '..', 're'))
+import namedrows  # noqa: E402
 
 
 def _main_root():
@@ -201,6 +203,24 @@ GHIDRA = 'docs/data/ghidra_symbols.py'                 # symbols.py writes it wi
 GENERATED = (OLD_IMPORTS, *NAMES_OUT, 'docs/imports.md', *APP_INV, COVERAGE, CALLED, GHIDRA)
 # the rule (pipeline-plan §4 item 2): a conflict in any of them takes either side (wt.py: the target's), then the
 # file is regenerated: verify (shards of the touched libraries), report.py, names.py, notexact.py, app_inventory.py
+
+
+NAMED_JSON = namedrows.NAMED                            # hand-given names: merged row by row (namedrows.merge)
+SYMBOLS_JSON = namedrows.SYMBOLS                        # then symbols.py --apply-named rewrites it and GHIDRA
+NAMED_FILES = (NAMED_JSON, SYMBOLS_JSON)
+
+
+def apply_named(bo, log):
+    """symbols.py --apply-named in BO (after a named-rows merge), its outputs staged; None or the failure."""
+    if not os.path.exists(os.path.join(bo, 'tools', 're', 'symbols.py')):
+        return None
+    rc, tail = run_logged([sys.executable, 'tools/re/symbols.py', '--apply-named'], bo, log.name + '.named')
+    if rc:
+        return f'symbols.py --apply-named failed: {tail}'
+    git('add', '--', *[g for g in (SYMBOLS_JSON, GHIDRA) if os.path.exists(os.path.join(bo, *g.split('/')))],
+        cwd=bo)
+    log.write(f'  symbols.py --apply-named: {SYMBOLS_JSON} and {GHIDRA} rewritten from the merged rows\n')
+    return None
 
 
 def generated(p):
@@ -1136,10 +1156,19 @@ def stage_text(bo, path, text):
 def resolve_batch(bo, conflicted, log, took=None):
     """Resolve what D202 lets a batch resolve (also a single bring-over's pick and `rebase`: in both, the index's
     stage 2 is the target's side); returns (file, why) of the first conflict it can't, or None. TOOK (a set) gains
-    every generated file resolved, which the caller regenerates."""
+    every generated file resolved, which the caller regenerates. symbols_named.json is merged row by row
+    (namedrows.merge: refused only where both sides changed a row to different symbols), symbols.json takes the
+    target's side, and when either conflicted symbols.py --apply-named rewrites symbols.json and ghidra_symbols.py."""
     for p in conflicted:
-        if not generated(p) and p != ATTEMPTS and p not in DEFS:
+        if not generated(p) and p != ATTEMPTS and p not in DEFS and p not in NAMED_FILES:
             return p, 'not a generated or row file'
+    named = None
+    if NAMED_JSON in conflicted:
+        named, rows = namedrows.merge_text(blob(':1:' + NAMED_JSON, bo), blob(':2:' + NAMED_JSON, bo) or '[]',
+                                           blob(':3:' + NAMED_JSON, bo) or '[]')
+        if named is None:
+            return NAMED_JSON, ('rows changed on both sides to different symbols: ' + '; '.join(rows[:5])
+                                + (f' (+{len(rows) - 5} more)' if len(rows) > 5 else ''))
     union = {}
     for p in DEFS:
         if p in conflicted:
@@ -1156,6 +1185,9 @@ def resolve_batch(bo, conflicted, log, took=None):
         if p == ATTEMPTS:
             stage_text(bo, p, union_rows(blob(':1:' + p, bo), blob(':2:' + p, bo) or '', blob(':3:' + p, bo) or ''))
             log.write('  attempts.csv: both sides\' rows\n')
+        elif p == NAMED_JSON:
+            stage_text(bo, p, named)
+            log.write(f'  {p}: both sides\' rows merged row by row (the branch\'s changes win)\n')
         elif p in union:
             stage_text(bo, p, union[p])
             log.write(f'  {p}: both sides\' added lines, compiles\n')
@@ -1171,6 +1203,10 @@ def resolve_batch(bo, conflicted, log, took=None):
             log.write(f'  {p}: the target\'s side (regenerated later)\n')
         if took is not None and generated(p):
             took.add(p)
+    if set(NAMED_FILES) & set(conflicted):     # symbols.json took the target's side: the merged rows applied to it
+        why = apply_named(bo, log)
+        if why:
+            return SYMBOLS_JSON, why
     return None
 
 
@@ -1447,6 +1483,20 @@ def budget_gate(n, tip, old):
             f'added dead code (or the coordinator waives it with --skip-budget {n}), commit, rerun the preflight')
 
 
+def replaces_gate(path, since):
+    """namedrows.check on the rows of symbols_named.json changed since SINCE in the tree at PATH: a row whose
+    `replaces` is not the exact / vtable name symbols.json holds never applies (its short pairs drop); None or the
+    refusal with the rows listed."""
+    if not all(os.path.exists(os.path.join(path, *f.split('/'))) for f in NAMED_FILES):
+        return None
+    bad = namedrows.check_tree(path, since)
+    if not bad:
+        return None
+    return (f'{len(bad)} {NAMED_JSON} row(s) would not apply (`replaces` is not what {SYMBOLS_JSON} holds): '
+            + '; '.join(bad[:8]) + (' ...' if len(bad) > 8 else '')
+            + ': set each `replaces` to the held symbol, `symbols.py --apply-named`, commit, rerun the preflight')
+
+
 def preflight(a):
     """Every refusal of the landing decidable without compiling, run before the importer lock or a VM lease
     (TL1, run 2026-11-30). One line per branch naming who acts next; exits when any branch is refused.
@@ -1457,7 +1507,8 @@ def preflight(a):
     resolve_batch) in a scratch worktree .work/wt/<first>.<pid>.pf at TARGET (never the main tree), the loss rule
     on the branches' committed ledger records against TARGET's accepted corrections, the stand-in check
     (standin_gate), a dirty TARGET (batch) and the 3-way merge of TARGET's checked-out uncommitted copies
-    (merge_work). A batch picks its branches in order on one scratch: a branch that picks alone but not after the
+    (merge_work), the `replaces` check of the symbols_named.json rows each branch adds or changes (replaces_gate).
+    A batch picks its branches in order on one scratch: a branch that picks alone but not after the
     earlier ones is told apart from a conflict with TARGET. Not decidable here: the verify's pairs, the link check,
     TARGET moving during the landing."""
     batch = is_batch(a)
@@ -1577,6 +1628,9 @@ def preflight(a):
                               target)
                 if why:
                     probs[label].append(('builder', 'stand-ins: ' + why.replace('\n', ' | ')[:400]))
+                why = replaces_gate(pf, head0)
+                if why:
+                    probs[label].append(('builder', why))
         final = rev('HEAD', cwd=pf) if specs else old
         if final != old:
             paths = git('diff', '--name-only', '--no-renames', old, final).splitlines()
@@ -1782,6 +1836,9 @@ def regenerate_rebased(a, path, st):
     if res['lost_outright']:
         print(f'WARNING: against {st["onto"]} the branch loses {len(res["lost_outright"])} address(es) outright: '
               f'{res["lost_outright"][:20]}; a bring-over would refuse it')
+    why = replaces_gate(path, onto)
+    if why:
+        print(f'WARNING: {why}; a bring-over would refuse it')
     regen_and_commit(a, path, record_subject(f'of wt/{name} after rebasing it onto {st["onto"]} {onto[:9]}: '
                                              f'generated files regenerated, not merged', res),
                      target, onto, st['took'])

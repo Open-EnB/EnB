@@ -266,7 +266,11 @@ Landing and bring-over (the lander does the landing; these are what you see arou
   only). A rename in one branch breaks files landed meanwhile that call the old names: it shows as "N lost outright"
   after the rebase; grep the rebased tree for the old names. A rebase stopped at a conflict keeps its start-time base;
   generated-file conflicts stay UU until `--continue`; a rebase whose verify hit compile errors leaves the generated
-  files unregenerated; two branches' rows in tools/re/symbols_named.json conflict (abort the rebase cleanly).
+  files unregenerated.
+- **symbols_named.json conflicts and wrong `replaces` are wt.py's (no hand merge, no merge_named.py / check_replaces.py):**
+  rebase and bring-over merge its rows by address (`tools/re/namedrows.py`) and run `symbols.py --apply-named`; they
+  refuse only a row both sides renamed differently (listed: the later branch's builder picks one), and the preflight
+  refuses rows whose `replaces` is not what symbols.json holds (`namedrows.py check --since <base>` names them).
 - **After every landing that changes the client's behaviour run the end-to-end smoke set** (the checker: clienttest,
   udpreplay, `e2e.py run`); client checks build `--lib binkmovie` first. The link gate shows that the one client
   build links whole (no unresolved symbol, no stand-in object); only the e2e run shows what it does.
