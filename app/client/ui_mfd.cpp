@@ -712,7 +712,7 @@ void MFDInterface::Set_Same_Dir(UIMFDValueStruct &value)
 	}
 }
 
-// 0x5BDED0 exact: both finds through auxdata.h's Unknown_Find_Set_Field (the names temporaries), the target's client through ClientObjectClass::Get_Client() and Set_SP_Max's value through Get_Value(): the ShieldPercent find out of line as the client's (0x5BF2B0), Set_SP_Max's Cast<float> out of line
+// 0x5BDED0 exact: both finds through auxdata.h's Unknown_Find_Set_Field (the names temporaries), the target's client through ClientObjectClass::Get_Client() and Set_SP_Max's value through Get_Value(): the ShieldPercent find out of line as the client's (0x5BF2B0), Set_SP_Max's Cast<float> out of line; Set_SP_Max's store through UIMFDValueStruct::Set_Int (provisional, C26: one inline call after its find, the count the only evidence; Set_SP_Percent's and Set_Vel's stores take the setters too, Set_Dir's and this function's own product store do not: a struct inline first used in Set_Dir, before this function, spoils it)
 void MFDInterface::Set_SP_Cur(UIMFDValueStruct &value)
 {
 	UIMFDValueStruct max = value;
@@ -892,11 +892,9 @@ void MFDInterface::Set_SP_Percent(UIMFDValueStruct &value, bool as_float)
 			DurationClass time(value.Target->Get_Client()->CurrentTime);	// NAME 2 builder: the target's client time
 
 			if (as_float) {
-				value.Float = percent->Get_Value(time);
-				value.Flags |= 8;
+				value.Set_Float(percent->Get_Value(time));
 			} else {
-				value.Int = (int)(percent->Get_Value(time) * 100.0f);
-				value.Flags |= 4;
+				value.Set_Int((int)(percent->Get_Value(time) * 100.0f));
 			}
 		}
 	}
@@ -908,8 +906,7 @@ void MFDInterface::Set_SP_Max(UIMFDValueStruct &value)
 	if (aux != NULL) {
 		DeltaTemplate<float> *max = Unknown_Find_Set_Field<DeltaTemplate<float> >(aux, "MaxShieldPower");	// NAME 2 [max 2]: what it holds
 		if (max != NULL) {
-			value.Int = (int)max->Get_Value();
-			value.Flags |= 4;
+			value.Set_Int((int)max->Get_Value());
 		}
 	}
 }
@@ -929,8 +926,7 @@ void MFDInterface::Set_Race(UIMFDValueStruct &value)
 void MFDInterface::Set_Vel(UIMFDValueStruct &value)
 {
 	Vector3 velocity = value.Target->Unknown_2C();
-	value.Int = (int)(velocity.Length() * 1000.0f);
-	value.Flags |= 4;
+	value.Set_Int((int)(velocity.Length() * 1000.0f));
 }
 
 void MFDInterface::Set_Rel_Vel(UIMFDValueStruct &value)

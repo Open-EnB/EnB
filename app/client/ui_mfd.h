@@ -55,6 +55,8 @@ struct UIMFDValueStruct	// NAME 1: neutral (D10)
 			unsigned int IsFloat : 1;					// 8  // NAME 5: the client's assert 'per.IsFloat'
 		};
 	};
+	void Set_Int(int i) { Int = i; Flags |= 4; }		// (inline: store and flag, as the file's value lines do six times; C26)	// device (D302): inline-helper, holds 0x5BDED0 (provisional: the setter is not yet usable at Set_Dir / Set_SP_Cur's product store)	// NAME 2 builder [i 2]: what it stores
+	void Set_Float(float f) { Float = f; Flags |= 8; }	// (inline: Set_SP_Percent's float store, as Set_Int)	// device (D302): inline-helper, holds 0x5BDED0 (provisional: the setter is not yet usable at Set_Dir / Set_SP_Cur's product store)	// NAME 2 builder [f 2]: what it stores
 };
 
 // The multi-function display (0x188 bytes, tables 0xAF3544 / 0xAF3538 / 0xAF352C / 0xAF3518; constructor 0x5BB720, destructor
