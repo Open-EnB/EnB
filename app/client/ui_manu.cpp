@@ -690,15 +690,15 @@ void UIManuClass::Unknown_5B1C20(int level)
 }
 
 
-template<class C> inline C *Unknown_Find_Set_List(DeltaContainer *root, const AuxDataName &name) { C *t = Unknown_Find_Field<C>(root, name); return((t && t->Is_Valid()) ? t : NULL); }	// NAME 1 neutral [root 2, name 2, t 1]: neutral (D10): the set test as one conditional expression (0x5B3850's jumps go straight to the end; the if form loses 0x5B3640, 0x5B1ED0, 0x5B3850); out of line as the client's 0x5B6DB0
-inline UIManuListClass *UIManuClass::Unknown_Find_Valid_List(const char *field) { AuxDataName name(field); return(Unknown_Find_Set_List<UIManuListClass>((DeltaContainer *)TargetAuxData, name)); }	// the 'PreviousAttempts' list: one layer deeper than Get_Current_List's 'KnownFormula' find, so 0x5B3850 calls only its Cast out of line (0x5B7260), as the client	device (D302): inline-helper, holds 0x5B1ED0  // NAME 1 neutral [field 2, name 2]: neutral (D10)
+template<class C> inline C *Unknown_Find_Set_List(DeltaContainer *root, const AuxDataName &name) { C *t = Unknown_Find_Field<C>(root, name); return((t && t->Is_Valid()) ? t : NULL); }	// NAME 1 neutral [root 2, name 2, t 1]: neutral (D10): the set test as one conditional expression (0x5B3850's jumps go straight to the end; auxdata.h's if form here loses 0x5B3640, 0x5B1ED0, 0x5B3850, and auxdata.h's find spelled this way loses 0x5B4680 and 0x5B4B10: both shapes are the client's, B4d l2/l3); out of line as the client's 0x5B6DB0
+inline UIManuListClass *UIManuClass::Get_Previous_Attempts() { return(Unknown_Find_Set_List<UIManuListClass>(TargetAuxData, "PreviousAttempts")); }	// one inline level over Get_Current_List's 'KnownFormula' find, so 0x5B3850 calls only its Cast out of line (0x5B7260), as the client; was the device Unknown_Find_Valid_List(field) (B4d, identical code)
 
 inline UIManuListClass *UIManuClass::Get_Current_List()
 {
 	if (Unknown0BAD) {
-		return(Unknown_Find_Valid_List("PreviousAttempts"));
+		return(Get_Previous_Attempts());
 	} else {
-		AuxDataName name("KnownFormula"); return(Unknown_Find_Set_List<UIManuListClass>((DeltaContainer *)TargetAuxData, name)); }	// NAME 2 builder [name 2]
+		return(Unknown_Find_Set_List<UIManuListClass>(TargetAuxData, "KnownFormula")); }
 }
 
 // 0x5B1ED0
@@ -994,8 +994,8 @@ void UIManuClass::Unknown_5B3260(UIManuListClass *list)
 void UIManuClass::Update_Previous_Attempts(bool force)
 {
 	if (Unknown0BAD) {
-		AuxDataName name("PreviousAttempts");
-		UIManuListClass *list = Unknown_Find_Set_List<UIManuListClass>((DeltaContainer *)TargetAuxData, name);
+		UIManuListClass *list = Unknown_Find_Set_List<UIManuListClass>(TargetAuxData, "PreviousAttempts");
+
 		if (list && (force || list->Is_Changed())) {
 			Unknown_5B3260(list);
 		}
