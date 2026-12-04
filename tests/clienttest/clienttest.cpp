@@ -582,7 +582,7 @@ class MemoryConnectionClass : public ConnectionClass
 public:
 	MemoryConnectionClass() : Received(0) {}
 	virtual ~MemoryConnectionClass() { Trace("memory connection deleted"); }
-	virtual bool Send_Message(PacketClass *raw)
+	virtual bool Send_Packet(PacketClass *raw)
 	{
 		std::vector<unsigned char> m(raw->Header.Size < 4 ? 4 : raw->Header.Size);
 		memcpy(&m[0], &raw->Header, 4);
@@ -606,11 +606,11 @@ public:
 			Trace("sent: Build gave nothing");
 			return(false);
 		}
-		bool ok = Send_Message(raw);
+		bool ok = Send_Packet(raw);
 		delete raw;
 		return(ok);
 	}
-	virtual VirtualPacketClass *Receive()
+	virtual VirtualPacketClass *Receive_Packet()
 	{
 		if (Incoming.empty()) {
 			return(0);

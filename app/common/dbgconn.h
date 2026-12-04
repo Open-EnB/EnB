@@ -47,9 +47,9 @@ class LogConnectionClass : public ForwardingConnectionClass	// NAME 2: what it d
 public:
 	LogConnectionClass(ConnectionClass *connection, const char *name);	// 0x823F70
 	virtual ~LogConnectionClass();									// +0x00 0x824180 / 0x8241B0
-	virtual bool Send_Message(PacketClass *packet);				// +0x04 0x824270
-	virtual bool Send_Packet(VirtualPacketClass *packet);					// +0x08 0x8242E0
-	virtual VirtualPacketClass *Receive();									// +0x0C 0x824350
+	virtual bool Send_Packet(VirtualPacketClass *packet);					// +0x08 0x8242E0  // NAME 5 thunk confirmed [packet 2]
+	virtual bool Send_Packet(PacketClass *packet);				// +0x04 0x824270  // NAME 5 thunk confirmed [packet 2]; was Send_Message
+	virtual VirtualPacketClass *Receive_Packet();									// +0x0C 0x824350  // NAME 5 thunk confirmed; was Receive
 	virtual int Describe(VirtualPacketClass *packet, const char *label);	// +0x38 0x8243C0: the line into Buffer (overloads: slots in reverse order)  // NAME 2: what it does
 	virtual int Describe(PacketClass *packet, const char *label);	// +0x34 0x824410  // NAME 2: what it does
 
@@ -87,9 +87,9 @@ class RateConnectionClass : public ForwardingConnectionClass	// NAME 3 agree qwe
 public:
 	RateConnectionClass(ConnectionClass *connection);					// 0x824A90	// NAME 3 agree qwen+sonnet
 	// +0x00 0x824C00 / 0x824C50: the implicit destructor (no vtable store of its own)
-	virtual bool Send_Message(PacketClass *packet);					// +0x04 0x824CF0
-	virtual bool Send_Packet(VirtualPacketClass *packet);						// +0x08 0x824D90
-	virtual VirtualPacketClass *Receive();										// +0x0C 0x824E20
+	virtual bool Send_Packet(VirtualPacketClass *packet);						// +0x08 0x824D90  // NAME 5 thunk confirmed [packet 2]
+	virtual bool Send_Packet(PacketClass *packet);					// +0x04 0x824CF0  // NAME 5 thunk confirmed [packet 2]; was Send_Message
+	virtual VirtualPacketClass *Receive_Packet();										// +0x0C 0x824E20  // NAME 5 thunk confirmed; was Receive
 	virtual bool Get_Stats(float *out_rate, float *in_rate, float *c, float *d, float *e, float *f, int *g);	// +0x2C 0x824F50: the averages when the connection has none
 
 	void Count(int bytes, RateCounterStruct &counter);					// 0x824EC0 (inlined in the slots)  // NAME 2: what it does
@@ -104,9 +104,9 @@ class PacketStatsConnection : public ForwardingConnectionClass  // NAME 5: thunk
 public:
 	PacketStatsConnection(ConnectionClass *connection);					// 0x8250B0
 	virtual ~PacketStatsConnection();									// +0x00 0x825170 / 0x8251A0
-	virtual bool Send_Message(PacketClass *packet);					// +0x04 0x825220 (asserts: not counted)
-	virtual bool Send_Packet(VirtualPacketClass *packet);						// +0x08 0x825260
-	virtual VirtualPacketClass *Receive();										// +0x0C 0x825300
+	virtual bool Send_Packet(VirtualPacketClass *packet);						// +0x08 0x825260  // NAME 5 thunk confirmed [packet 2]
+	virtual bool Send_Packet(PacketClass *packet);					// +0x04 0x825220 (asserts: not counted)  // NAME 5 thunk confirmed [packet 2]; was Send_Message
+	virtual VirtualPacketClass *Receive_Packet();										// +0x0C 0x825300  // NAME 5 thunk confirmed; was Receive
 
 	static PacketStatsMap Packet_Stats;									// 0xBE9008, guard 0xBE9020 (the guarded atexit stub 0x823E70: a class static member)  // NAME 2: what it holds
 };

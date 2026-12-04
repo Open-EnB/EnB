@@ -671,14 +671,14 @@ void SpaceClientClass::Process_Packets()
 	WWPROFILE("SClient::Process_Packets");
 
 	VirtualPacketClass *packet;
-	while ((packet = ((BufferedConnectionClass *)Connection)->Peek()) != NULL) {
+	while ((packet = ((BufferedConnectionClass *)Connection)->Peek_Packet()) != NULL) {
 		if (Task->Has_Focus() && LoadingView->IsLoading) {
 			LoadingView->Render(true);
 		}
 		if (!packet->Process_Packet(this)) {
 			return;
 		}
-		delete Connection->Receive();
+		delete Connection->Receive_Packet();
 	}
 }
 

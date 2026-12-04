@@ -255,7 +255,7 @@ int Conn_Deliver(FILE *out, int n, const char *dir, const char *name, CordCon *c
 	int delivered = 0;
 	for (;;) {
 		int read_before = con->BytesRead_;
-		VirtualPacketClass *p = udp->Receive();
+		VirtualPacketClass *p = udp->Receive_Packet();
 		if (con->BytesRead_ != read_before && con->BytesRead_ - read_before < 4) {
 			Conn_Short++;
 			if (p) {
@@ -280,13 +280,13 @@ int Conn_Deliver(FILE *out, int n, const char *dir, const char *name, CordCon *c
 		}
 		PacketClass *raw = Build_Raw(sent);
 		Stream.Taken.clear();
-		if (!Stream.Send_Message(raw)) {
+		if (!Stream.Send_Packet(raw)) {
 			Conn_Errors++;
 		}
 		delete raw;
 		Delete_Packet(p);
 		for (int guard = 0; guard < 100000; guard++) {
-			VirtualPacketClass *q = Stream.Receive();
+			VirtualPacketClass *q = Stream.Receive_Packet();
 			if (q == 0) {
 				if (Stream.Pipe.empty() && Stream.Ring.Get_Used() == 0) {
 					break;

@@ -40,13 +40,13 @@ public:
 	virtual unsigned int Get_Address();								// +0x10 0x8299D0: the peer's address
 	virtual bool Connect(bool wait);								// +0x14 0x828F90
 	virtual bool Is_Connected();									// +0x18 0x829930
-	virtual bool Disconnect();										// +0x1C 0x829960
+	virtual bool Close();										// +0x1C 0x829960  // NAME 5 thunk confirmed; was Disconnect
 	virtual int Transport_Write(const void *data, int len);			// +0x34 0x829A30: RC4, then TCPCon::write
 	virtual int Transport_Read(void *buffer, int len);				// +0x38 0x829BC0: TCPCon::read, then RC4
 
 	bool Try_Connect();												// 0x8290A0: Connect without waiting  // NAME 2: what it does
 	bool Key_Exchange(bool wait, int *error);						// 0x829180: the RSA exchange, 'CONNECT RSA EXCH FAILED: %d : %d'  // NAME 2: what it does
-	void Close();													// 0x829A10: Disconnect through the vtable  // NAME 3 agree qwen+sonnet: describes what it does
+	void Close_Connection();										// 0x829A10: Close through the vtable (uncalled)  // NAME 2 builder; was Close: the virtual +0x1C is Close on the thunk order; 210 candidate names for this slot missed
 	void Set_Name_Unknown();										// 0x829E00 (no caller): Name = "unknown"  // NAME 1: what it does
 	static TCPMgr TCPManager;										// 0xBE9180 (initialiser 0x828A40; its atexit 0x828A70 is guarded: a static member)  // NAME 2: what it is
 	static std::set<class TCPListenerClass *> Listeners;			// 0xBE91A8 (initialiser 0x828AA0; atexit 0x828AE0 shares TCPManager's guard 0xBE95B8: the same class)  // NAME 2: what it holds

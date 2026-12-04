@@ -118,7 +118,7 @@ int Packet_00BBClass::Print(char *buffer, int len)
 	return(_snprintf(buffer, len, "Logoff Confirmation"));
 }
 
-bool Packet_00BBClass::Close_Channel()
+bool Packet_00BBClass::Is_Final()
 {
 	return(true);
 }

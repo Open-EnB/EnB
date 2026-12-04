@@ -51,14 +51,14 @@ LogConnectionClass::~LogConnectionClass()
 	}
 }
 
-bool LogConnectionClass::Send_Message(PacketClass *packet)
+bool LogConnectionClass::Send_Packet(PacketClass *packet)
 {
 	if (File != 0) {
 		Describe(packet, "Sent");
 		fprintf(File, "%s\n", Buffer);
 		fflush(File);
 	}
-	return(Connection->Send_Message(packet));
+	return(Connection->Send_Packet(packet));
 }
 
 bool LogConnectionClass::Send_Packet(VirtualPacketClass *packet)
@@ -71,9 +71,9 @@ bool LogConnectionClass::Send_Packet(VirtualPacketClass *packet)
 	return(Connection->Send_Packet(packet));
 }
 
-VirtualPacketClass *LogConnectionClass::Receive()
+VirtualPacketClass *LogConnectionClass::Receive_Packet()
 {
-	VirtualPacketClass *packet = ForwardingConnectionClass::Receive();
+	VirtualPacketClass *packet = ForwardingConnectionClass::Receive_Packet();
 	if (packet != 0 && File != 0) {
 		Describe(packet, "Received");
 		fprintf(File, "%s\n", Buffer);
@@ -157,10 +157,10 @@ RateConnectionClass::RateConnectionClass(ConnectionClass *connection) :
 
 
 
-bool RateConnectionClass::Send_Message(PacketClass *packet)
+bool RateConnectionClass::Send_Packet(PacketClass *packet)
 {
 	Count(packet->Header.Size, Out);
-	return(Connection->Send_Message(packet));
+	return(Connection->Send_Packet(packet));
 }
 
 bool RateConnectionClass::Send_Packet(VirtualPacketClass *packet)
@@ -169,9 +169,9 @@ bool RateConnectionClass::Send_Packet(VirtualPacketClass *packet)
 	return(Connection->Send_Packet(packet));
 }
 
-VirtualPacketClass *RateConnectionClass::Receive()
+VirtualPacketClass *RateConnectionClass::Receive_Packet()
 {
-	VirtualPacketClass *packet = ForwardingConnectionClass::Receive();
+	VirtualPacketClass *packet = ForwardingConnectionClass::Receive_Packet();
 	if (packet == 0) {
 		return(0);
 	}
@@ -302,11 +302,11 @@ PacketStatsConnection::~PacketStatsConnection()
 {
 }
 
-bool PacketStatsConnection::Send_Message(PacketClass *packet)
+bool PacketStatsConnection::Send_Packet(PacketClass *packet)
 {
 
 	G_ASSERT(0);
-	return(Connection->Send_Message(packet));
+	return(Connection->Send_Packet(packet));
 }
 
 bool PacketStatsConnection::Send_Packet(VirtualPacketClass *packet)
@@ -322,9 +322,9 @@ bool PacketStatsConnection::Send_Packet(VirtualPacketClass *packet)
 	return(Connection->Send_Packet(packet));
 }
 
-VirtualPacketClass *PacketStatsConnection::Receive()
+VirtualPacketClass *PacketStatsConnection::Receive_Packet()
 {
-	VirtualPacketClass *packet = ForwardingConnectionClass::Receive();
+	VirtualPacketClass *packet = ForwardingConnectionClass::Receive_Packet();
 	if (packet == 0) {
 		return(0);
 	}
@@ -378,8 +378,8 @@ void Record_Sent(const char *name, int bytes)
 **	  slots +0x04 / +0x08 / +0x0C, the two Describe overloads at +0x38 / +0x34, Get_Log_Directory),
 **	  the timed packet log 0x824540-0x824A20 (Format_Time last, a member: `ret 8`), the rate wrapper
 **	  0x824A90-0x825050 (two RateCounterStruct, each with average.h's AverageClass of samples);
-**	  the statistics wrapper's constructor (line 298), Send_Message (line 308), Send_Packet and
-**	  Receive 0x8250B0-0x825300; its counters Record_Received 0x825390 / Record_Sent 0x8255B0 (by the
+**	  the statistics wrapper's constructor (line 298), Send_Packet (line 308), Send_Packet and
+**	  Receive_Packet 0x8250B0-0x825300; its counters Record_Received 0x825390 / Record_Sent 0x8255B0 (by the
 **	  packet's printed name up to '{', in one SGI hash_map keyed by std::string, 0xBE9008, D87: its
 **	  initializer 0x823E40 and destructor 0x823EA0, the table's instances 0x8257D0-0x826470, the
 **	  string hash 0x42DB00). PacketStatsStruct's zeroing constructor is what makes the client's

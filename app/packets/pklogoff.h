@@ -28,7 +28,7 @@ public:
 	virtual bool Process_Packet(void *client);			// +0x08 0x867B00 (clientstub.cpp l.20)
 	virtual int Get_Data_Size();						// +0x0C 0x89AD30
 	virtual int Print(char *buffer, int len);			// +0x10 0x89AD50
-	virtual bool Close_Channel() { return(true); }		// +0x24 0x89AB70
+	virtual bool Is_Final() { return(true); }		// +0x24 0x89AB70
 
 	int PlayerID;	// +0x0C  // NAME 2 gen: the client's Print text 'PlayerID=%d'
 };
@@ -71,7 +71,7 @@ public:
 	virtual bool Process_Packet(void *client);			// +0x08 0x867B60 (clientstub.cpp l.26)
 	virtual int Get_Data_Size();						// +0x0C 0x89B2A0
 	virtual int Print(char *buffer, int len);			// +0x10 0x89B2C0
-	virtual bool Close_Channel();						// +0x24 0x89B2F0
+	virtual bool Is_Final();						// +0x24 0x89B2F0
 };
 
 #endif

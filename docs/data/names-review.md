@@ -7,11 +7,11 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 
 | Score | Meaning | Names | Of them in the old form |
 |---|---|---|---|
-| 5 | the client names it (a string, RTTI, an assert, `__FILE__`, the thunk order) | 1845 | 647 |
+| 5 | the client names it (a string, RTTI, an assert, `__FILE__`, the thunk order) | 1884 | 647 |
 | 4 | unused | 0 | 0 |
-| 3 | two models agree, and the name follows the conventions | 6302 | 0 |
-| 2 | one namer's description of what it is or does | 7277 | 3203 |
-| 1 | does not describe: a placeholder, a filler name (untagged declarations score 1 too: declcensus.py) | 18501 | 5148 |
+| 3 | two models agree, and the name follows the conventions | 6300 | 0 |
+| 2 | one namer's description of what it is or does | 7291 | 3195 |
+| 1 | does not describe: a placeholder, a filler name (untagged declarations score 1 too: declcensus.py) | 18356 | 5147 |
 
 ## For review (score 3 and below)
 
@@ -1360,12 +1360,10 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown_6E6ED0` | `app/client/client.cpp:245` | untagged neutral name |
 | 1 | `Add_Unknown86C` | `app/client/client.cpp:273` | untagged neutral name |
 | 1 | `Remove_Unknown86C` | `app/client/client.cpp:280` | untagged neutral name |
-| 1 | `UnknownPacketBaseClass` | `app/client/client.cpp:342` | untagged neutral name |
 | 1 | `Unknown_728180` | `app/client/client.cpp:348` | untagged neutral name |
 | 1 | `Unknown_Debug_Printf` | `app/client/client.cpp:358` | untagged neutral name |
 | 1 | `Unknown_7283F0` | `app/client/client.cpp:440` | untagged neutral name |
 | 1 | `Unknown_700400` | `app/client/client.cpp:444` | untagged neutral name |
-| 1 | `UnknownPacketBaseClass` | `app/client/client.h:34` | untagged neutral name |
 | 1 | `Unknown86CRecordClass` | `app/client/client.h:46` | neutral (D10) |
 | 1 | `UnknownAF0DD0Class` | `app/client/client.h:46` | untagged neutral name |
 | 1 | `client` | `app/client/client.h:49` | what CREATE passes |
@@ -5882,7 +5880,6 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown1E4` | `app/client/sclient.cpp:647` | untagged neutral name |
 | 1 | `Unknown_584A20` | `app/client/sclient.cpp:649` | untagged neutral name |
 | 1 | `Unknown_08` | `app/client/sclient.cpp:664` | untagged neutral name |
-| 1 | `UnknownPacketBaseClass` | `app/client/sclient.cpp:673` | untagged neutral name |
 | 1 | `Unknown_7429B0` | `app/client/sclient.cpp:744` | untagged neutral name |
 | 1 | `ViewUnknown34Class` | `app/client/sclient.cpp:753` | untagged neutral name |
 | 1 | `Get_Unknown34` | `app/client/sclient.cpp:753` | untagged neutral name |
@@ -7455,7 +7452,6 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown_82E1D0` | `app/client/tasks/tsk_game.cpp:124` | untagged neutral name |
 | 1 | `Unknown_5FADE0` | `app/client/tasks/tsk_game.cpp:129` | untagged neutral name |
 | 1 | `Unknown_Log` | `app/client/tasks/tsk_game.cpp:158` | untagged neutral name |
-| 1 | `UnknownPacketBaseClass` | `app/client/tasks/tsk_game.cpp:213` | untagged neutral name |
 | 1 | `Unknown_7CB6F0` | `app/client/tasks/tsk_game.cpp:267` | untagged neutral name |
 | 1 | `Unknown_64` | `app/client/tasks/tsk_game.cpp:290` | untagged neutral name |
 | 1 | `Init` | `app/client/tasks/tsk_game.h:50` | what they are |
@@ -7545,7 +7541,6 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown_76A370` | `app/client/tasks/tsk_login.cpp:408` | untagged neutral name |
 | 1 | `Unknown_7CA2D0` | `app/client/tasks/tsk_login.cpp:415` | untagged neutral name |
 | 1 | `Unknown_7CB6F0` | `app/client/tasks/tsk_login.cpp:415` | untagged neutral name |
-| 1 | `UnknownPacketBaseClass` | `app/client/tasks/tsk_login.cpp:448` | untagged neutral name |
 | 1 | `Unknown_50` | `app/client/tasks/tsk_login.cpp:458` | untagged neutral name |
 | 1 | `LoginTaskClass::Unknown_48` | `app/client/tasks/tsk_login.cpp:478` | neutral |
 | 1 | `a` | `app/client/tasks/tsk_login.cpp:478` | neutral: parameter of LoginTaskClass::Unknown_48 |
@@ -15146,7 +15141,6 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `special` | `app/common/color_common.h:23` | neutral: parameter of Validate_Decal_Index |
 | 1 | `Unknown04` | `app/common/connect.cpp:10` | untagged neutral name |
 | 1 | `Unknown_Debug_Begin_Step` | `app/common/connect.cpp:168` | untagged neutral name |
-| 1 | `UnknownPacketBaseClass` | `app/common/connect.cpp:412` | untagged neutral name |
 | 1 | `Set_Unknown04` | `app/common/connect.cpp:436` | untagged neutral name |
 | 1 | `Get_Unknown04` | `app/common/connect.cpp:437` | untagged neutral name |
 | 1 | `Unknown_30` | `app/common/connect.cpp:442` | untagged neutral name |
@@ -15156,7 +15150,6 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown_Debug_Printf` | `app/common/connect.cpp:884` | untagged neutral name |
 | 1 | `Unknown_Debug_Print` | `app/common/connect.cpp:904` | untagged neutral name |
 | 1 | `Unknown_Create_Packet` | `app/common/connect.cpp:1105` | untagged neutral name |
-| 1 | `UnknownPacketBaseClass` | `app/common/connect.h:25` | untagged neutral name |
 | 1 | `ConnectionClass` | `app/common/connect.h:30` | describes what it is (the client's name not found) |
 | 1 | `Set_Unknown04` | `app/common/connect.h:43` | untagged neutral name |
 | 1 | `Unknown04` | `app/common/connect.h:43` | untagged neutral name |
@@ -15170,9 +15163,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Set_Unknown05` | `app/common/connect.h:185` | untagged neutral name |
 | 1 | `Unknown1C` | `app/common/connect.h:197` | untagged neutral name |
 | 1 | `Open_Log` | `app/common/dbgconn.cpp:17` | what it does (no client copy: inlined at its one call) |
-| 1 | `UnknownPacketBaseClass` | `app/common/dbgconn.cpp:64` | untagged neutral name |
 | 1 | `Unknown2A` | `app/common/dbgconn.cpp:93` | untagged neutral name |
-| 1 | `UnknownPacketBaseClass` | `app/common/dbgconn.h:51` | untagged neutral name |
 | 1 | `Unknown_831E90` | `app/common/distance_calc.cpp:7` | untagged neutral name |
 | 1 | `distance` | `app/common/distance_calc.cpp:10` | neutral (D10) |
 | 1 | `distance` | `app/common/distance_calc.cpp:20` | neutral (D10) |
@@ -15382,13 +15373,11 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `UnknownB01394Enum` | `app/common/manufacturing_defs.h:26` | the value type of the leaf vtable 0xB01394 (its KVPair's Get_Type_Name 0x708970 says 'int'; no name in Net-7 or C#): an attempt's validity (names 0xBAEF44) |
 | 1 | `UnknownB013ECEnum` | `app/common/manufacturing_defs.h:28` | the value type of the leaf vtable 0xB013EC (its KVPair's Get_Type_Name 0x708800 says 'int'; no name in Net-7 or C#): the lab's mode (names 0xBAEF30) |
 | 1 | `bound` | `app/common/manufacturing_defs.h:51` | by analogy with MANUFACTURING_VALIDITY_COUNT |
-| 1 | `UnknownPacketBaseClass` | `app/common/memconn.cpp:26` | untagged neutral name |
 | 1 | `Unknown_869790` | `app/common/memconn.cpp:53` | untagged neutral name |
 | 1 | `Unknown_30` | `app/common/memconn.cpp:184` | untagged neutral name |
 | 1 | `MemoryMessageClass` | `app/common/memconn.h:26` | describes what it is |
 | 1 | `MemoryPipeClass` | `app/common/memconn.h:35` | describes what it is |
 | 1 | `MemoryConnectionClass` | `app/common/memconn.h:46` | after the file memconn.cpp |
-| 1 | `UnknownPacketBaseClass` | `app/common/memconn.h:52` | untagged neutral name |
 | 1 | `Unknown_30` | `app/common/memconn.h:57` | untagged neutral name |
 | 1 | `Unknown10` | `app/common/memconn.h:67` | untagged neutral name |
 | 1 | `MemoryServerClass` | `app/common/memconn.h:71` | describes what it is |
@@ -15548,13 +15537,11 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown_Ip` | `app/common/udpconn.cpp:126` | neutral: parameter of Unknown_Ip |
 | 1 | `Unknown_Port` | `app/common/udpconn.cpp:126` | neutral: parameter of Unknown_Ip |
 | 1 | `Get_Unknown04` | `app/common/udpconn.cpp:377` | untagged neutral name |
-| 1 | `UnknownPacketBaseClass` | `app/common/udpconn.cpp:511` | untagged neutral name |
 | 1 | `Unknown_Create_Packet` | `app/common/udpconn.cpp:556` | untagged neutral name |
 | 1 | `Unknown_82DCB0` | `app/common/udpconn.cpp:564` | no caller, no string |
 | 1 | `Unknown_82E1D0` | `app/common/udpconn.cpp:786` | untagged neutral name |
 | 1 | `UDPChannelKeyClass` | `app/common/udpconn.h:35` | describes what it is |
 | 1 | `UDPChannelClass` | `app/common/udpconn.h:44` | describes what it is |
-| 1 | `UnknownPacketBaseClass` | `app/common/udpconn.h:61` | untagged neutral name |
 | 1 | `Unknown_82DCB0` | `app/common/udpconn.h:75` | no caller, no string |
 | 1 | `Unknown_82E1D0` | `app/common/udpconn.h:103` | the CordMgr's pending messages (ClientTask::Run; tsk_game.h) |
 | 1 | `UsageSeparator` | `app/common/unknown_835040.cpp:12` | what it is |
@@ -15977,21 +15964,10 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown_445610` | `app/main/unknown_445560.h:17` | neutral (D10) |
 | 1 | `Unknown_4456C0` | `app/main/unknown_445560.h:18` | neutral (D10) |
 | 1 | `Unknown_28` | `app/packets/clientstub.cpp:106` | untagged neutral name |
-| 1 | `UnknownPacketBaseClass` | `app/packets/gameedit/pkgeadd.h:21` | untagged neutral name |
-| 1 | `UnknownPacketBaseClass` | `app/packets/gameedit/pkgeaset.h:21` | untagged neutral name |
-| 1 | `UnknownPacketBaseClass` | `app/packets/gameedit/pkgeclon.h:22` | untagged neutral name |
 | 1 | `Packet_7535Class` | `app/packets/gameedit/pkgekv.h:22` | neutral (D10): opcode 0x7535 (Print 'GameEditorRequestKeyValues') |
-| 1 | `UnknownPacketBaseClass` | `app/packets/gameedit/pkgekv.h:22` | untagged neutral name |
 | 1 | `Packet_7536Class` | `app/packets/gameedit/pkgekv.h:41` | neutral (D10): opcode 0x7536 |
-| 1 | `UnknownPacketBaseClass` | `app/packets/gameedit/pkgelogin.h:22` | untagged neutral name |
-| 1 | `UnknownPacketBaseClass` | `app/packets/gameedit/pkgeobj.h:23` | untagged neutral name |
-| 1 | `UnknownPacketBaseClass` | `app/packets/gameedit/pkgeplan.h:22` | untagged neutral name |
-| 1 | `UnknownPacketBaseClass` | `app/packets/gameedit/pkgeremove.h:21` | untagged neutral name |
-| 1 | `UnknownPacketBaseClass` | `app/packets/gameedit/pkgesave.h:21` | untagged neutral name |
-| 1 | `UnknownPacketBaseClass` | `app/packets/gameedit/pkgespwn.h:21` | untagged neutral name |
 | 1 | `packet_data.h` | `app/packets/packet_data.h:12` | neutral, what it declares (D10) |
 | 1 | `Unknown_PacketDataClass` | `app/packets/packet_data.h:18` | neutral placeholder (D10) |
-| 1 | `UnknownPacketBaseClass` | `app/packets/pk.cpp:13` | untagged neutral name |
 | 1 | `Unknown_Create_Packet` | `app/packets/pk.cpp:13` | untagged neutral name |
 | 1 | `Unknown_869790` | `app/packets/pk.cpp:16` | untagged neutral name |
 | 1 | `Unknown_PacketDataClass` | `app/packets/pk.cpp:1091` | untagged neutral name |
@@ -16002,7 +15978,6 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown_Set_Size` | `app/packets/pk.h:54` | untagged neutral name |
 | 1 | `Unknown2A` | `app/packets/pk.h:70` | untagged neutral name |
 | 1 | `Unknown_PacketDataClass` | `app/packets/pk.h:74` | untagged neutral name |
-| 1 | `UnknownPacketBaseClass` | `app/packets/pk.h:101` | neutral (D10): retail's PacketClass is the buffer class above (thunk order, 4 slots and 255 constructors' parameter); this base's retail name is not known (its slots are off the order) |
 | 1 | `Unknown_14` | `app/packets/pk.h:114` | untagged neutral name |
 | 1 | `Unknown_Create_Packet` | `app/packets/pk.h:127` | what it does |
 | 1 | `Unknown_869790` | `app/packets/pk.h:130` | neutral (D10) |
@@ -16011,42 +15986,34 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown_8743C0` | `app/packets/pk_player_object_relationship.cpp:85` | neutral (D10) |
 | 1 | `ReactionUpdateVectorIteratorClass` | `app/packets/pk_player_object_relationship.cpp:152` | neutral (D10): what it does |
 | 1 | `AttackerUpdateVectorIteratorClass` | `app/packets/pk_player_object_relationship.cpp:244` | neutral (D10): what it does |
-| 1 | `UnknownPacketBaseClass` | `app/packets/pk_player_object_relationship.h:26` | untagged neutral name |
 | 1 | `ReactionUpdateStruct` | `app/packets/pk_player_object_relationship.h:45` | neutral (D10): what it holds |
 | 1 | `ReactionUpdateIteratorClass` | `app/packets/pk_player_object_relationship.h:55` | neutral (D10): what it does |
 | 1 | `AttackerUpdateIteratorClass` | `app/packets/pk_player_object_relationship.h:63` | neutral (D10): what it does |
 | 1 | `Unknown_14` | `app/packets/pk_sub_parts.cpp:29` | untagged neutral name |
-| 1 | `UnknownPacketBaseClass` | `app/packets/pk_sub_parts.h:33` | untagged neutral name |
 | 1 | `unknown14` | `app/packets/pkaction.cpp:5` | untagged neutral name |
 | 1 | `unknown18` | `app/packets/pkaction.cpp:5` | untagged neutral name |
 | 1 | `Unknown14` | `app/packets/pkaction.cpp:8` | untagged neutral name |
 | 1 | `Unknown18` | `app/packets/pkaction.cpp:9` | untagged neutral name |
 | 1 | `pkaction` | `app/packets/pkaction.h:16` | provisional, pk + its first named class's name |
-| 1 | `UnknownPacketBaseClass` | `app/packets/pkaction.h:23` | untagged neutral name |
 | 1 | `unknown14` | `app/packets/pkaction.h:26` | untagged neutral name |
 | 1 | `unknown18` | `app/packets/pkaction.h:26` | untagged neutral name |
 | 1 | `Unknown14` | `app/packets/pkaction.h:35` | untagged neutral name |
 | 1 | `Unknown18` | `app/packets/pkaction.h:36` | untagged neutral name |
 | 1 | `Unknown_14` | `app/packets/pkauxdata.cpp:11` | untagged neutral name |
 | 1 | `pkauxdata` | `app/packets/pkauxdata.h:16` | provisional, pk + its first named class's name |
-| 1 | `UnknownPacketBaseClass` | `app/packets/pkauxdata.h:22` | untagged neutral name |
 | 1 | `unknown14` | `app/packets/pkbroadcast.cpp:7` | untagged neutral name |
 | 1 | `Unknown14` | `app/packets/pkbroadcast.cpp:8` | untagged neutral name |
-| 1 | `UnknownPacketBaseClass` | `app/packets/pkbroadcast.h:21` | untagged neutral name |
 | 1 | `unknown14` | `app/packets/pkbroadcast.h:24` | untagged neutral name |
 | 1 | `Unknown14` | `app/packets/pkbroadcast.h:35` | untagged neutral name |
 | 1 | `Unknown_14` | `app/packets/pkcameracontrol.cpp:8` | untagged neutral name |
 | 1 | `pkcameracontrol` | `app/packets/pkcameracontrol.h:16` | provisional, pk + its first named class's name |
-| 1 | `UnknownPacketBaseClass` | `app/packets/pkcameracontrol.h:22` | untagged neutral name |
 | 1 | `Unknown24` | `app/packets/pkchangebaseasset.cpp:9` | untagged neutral name |
 | 1 | `Unknown_14` | `app/packets/pkchangebaseasset.cpp:9` | untagged neutral name |
 | 1 | `pkchangebaseasset` | `app/packets/pkchangebaseasset.h:16` | provisional, pk + its first named class's name |
-| 1 | `UnknownPacketBaseClass` | `app/packets/pkchangebaseasset.h:23` | untagged neutral name |
 | 1 | `Unknown24` | `app/packets/pkchangebaseasset.h:32` | untagged neutral name |
 | 1 | `Unknown0C` | `app/packets/pkchatbasicrequest.cpp:6` | untagged neutral name |
 | 1 | `Unknown10` | `app/packets/pkchatbasicrequest.cpp:13` | untagged neutral name |
 | 1 | `Unknown20` | `app/packets/pkchatbasicrequest.cpp:14` | untagged neutral name |
-| 1 | `UnknownPacketBaseClass` | `app/packets/pkchatbasicrequest.h:22` | untagged neutral name |
 | 1 | `Unknown0C` | `app/packets/pkchatbasicrequest.h:33` | untagged neutral name |
 | 1 | `Unknown10` | `app/packets/pkchatbasicrequest.h:34` | untagged neutral name |
 | 1 | `Unknown20` | `app/packets/pkchatbasicrequest.h:35` | untagged neutral name |
@@ -16075,7 +16042,6 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown60` | `app/packets/pkchatproxy.cpp:326` | untagged neutral name |
 | 1 | `Unknown70` | `app/packets/pkchatproxy.cpp:327` | untagged neutral name |
 | 1 | `Add_Unknown0C` | `app/packets/pkchatproxy.cpp:386` | untagged neutral name |
-| 1 | `UnknownPacketBaseClass` | `app/packets/pkchatproxy.h:24` | untagged neutral name |
 | 1 | `Unknown0C` | `app/packets/pkchatproxy.h:35` | untagged neutral name |
 | 1 | `Unknown10` | `app/packets/pkchatproxy.h:36` | untagged neutral name |
 | 1 | `Unknown20` | `app/packets/pkchatproxy.h:37` | untagged neutral name |
@@ -16102,13 +16068,10 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown60` | `app/packets/pkchatproxy.h:129` | untagged neutral name |
 | 1 | `Unknown70` | `app/packets/pkchatproxy.h:130` | untagged neutral name |
 | 1 | `Unknown04` | `app/packets/pkchatstream.cpp:16` | untagged neutral name |
-| 1 | `UnknownPacketBaseClass` | `app/packets/pkchatstream.h:22` | untagged neutral name |
 | 1 | `pkclickindicator` | `app/packets/pkclickindicator.h:16` | provisional, pk + its first named class's name |
-| 1 | `UnknownPacketBaseClass` | `app/packets/pkclickindicator.h:22` | untagged neutral name |
 | 1 | `Unknown0D` | `app/packets/pkclickindicator.h:33` | untagged neutral name |
 | 1 | `Unknown_14` | `app/packets/pkclientavatar.cpp:8` | untagged neutral name |
 | 1 | `pkclientavatar` | `app/packets/pkclientavatar.h:16` | provisional, pk + its first named class's name |
-| 1 | `UnknownPacketBaseClass` | `app/packets/pkclientavatar.h:22` | untagged neutral name |
 | 1 | `unknown10` | `app/packets/pkclientchat.cpp:95` | untagged neutral name |
 | 1 | `unknown0c` | `app/packets/pkclientchat.cpp:95` | untagged neutral name |
 | 1 | `Unknown0C` | `app/packets/pkclientchat.cpp:96` | untagged neutral name |
@@ -16131,7 +16094,6 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Add_Unknown20` | `app/packets/pkclientchat.cpp:306` | untagged neutral name |
 | 1 | `Add_Unknown30` | `app/packets/pkclientchat.cpp:311` | untagged neutral name |
 | 1 | `pkclientchat` | `app/packets/pkclientchat.h:16` | provisional, pk + the object's chat classes (CLIENT_CHAT 51 first) |
-| 1 | `UnknownPacketBaseClass` | `app/packets/pkclientchat.h:23` | untagged neutral name |
 | 1 | `unknown10` | `app/packets/pkclientchat.h:49` | untagged neutral name |
 | 1 | `unknown0c` | `app/packets/pkclientchat.h:49` | untagged neutral name |
 | 1 | `stream` | `app/packets/pkclientchat.h:57` | what 0x65CCD0 passes |
@@ -16159,7 +16121,6 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Add_Unknown30` | `app/packets/pkclientchat.h:116` | neutral (D10) |
 | 1 | `name` | `app/packets/pkclientchat.h:116` | neutral (D10) |
 | 1 | `pkclientship` | `app/packets/pkclientship.h:16` | provisional, pk + its first named class's name |
-| 1 | `UnknownPacketBaseClass` | `app/packets/pkclientship.h:22` | untagged neutral name |
 | 1 | `Unknown_14` | `app/packets/pkcolorization.cpp:9` | untagged neutral name |
 | 1 | `Unknown00` | `app/packets/pkcolorization.cpp:20` | untagged neutral name |
 | 1 | `Unknown04` | `app/packets/pkcolorization.cpp:21` | untagged neutral name |
@@ -16167,15 +16128,12 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown00` | `app/packets/pkcolorization.h:28` | untagged neutral name |
 | 1 | `Unknown04` | `app/packets/pkcolorization.h:29` | untagged neutral name |
 | 1 | `ColorizationRegionStruct` | `app/packets/pkcolorization.h:32` | neutral packet-region alias; std::pair inferred from exact construction/copy callers |
-| 1 | `UnknownPacketBaseClass` | `app/packets/pkcolorization.h:39` | untagged neutral name |
 | 1 | `pkconfirmedaction` | `app/packets/pkconfirmedaction.h:15` | provisional, pk + its classes' common name |
 | 1 | `ConfirmedActionEnum` | `app/packets/pkconfirmedaction.h:21` | neutral placeholder (D10) |
 | 1 | `CONFIRMED_ACTION_NONE` | `app/packets/pkconfirmedaction.h:23` | neutral placeholder (D10) |
-| 1 | `UnknownPacketBaseClass` | `app/packets/pkconfirmedaction.h:27` | untagged neutral name |
 | 1 | `Unknown24` | `app/packets/pkcreate.cpp:9` | untagged neutral name |
 | 1 | `Unknown_14` | `app/packets/pkcreate.cpp:9` | untagged neutral name |
 | 1 | `pkcreate` | `app/packets/pkcreate.h:16` | provisional, pk + its first named class's name |
-| 1 | `UnknownPacketBaseClass` | `app/packets/pkcreate.h:23` | untagged neutral name |
 | 1 | `unknown` | `app/packets/pkcreate.h:26` | untagged neutral name |
 | 1 | `Unknown24` | `app/packets/pkcreate.h:32` | untagged neutral name |
 | 1 | `Unknown17` | `app/packets/pkcreate.h:38` | untagged neutral name |
@@ -16186,7 +16144,6 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown1C` | `app/packets/pkcreateattachment.cpp:12` | untagged neutral name |
 | 1 | `Unknown_14` | `app/packets/pkcreateattachment.cpp:12` | untagged neutral name |
 | 1 | `pkcreateattachment` | `app/packets/pkcreateattachment.h:16` | provisional, pk + its first named class's name |
-| 1 | `UnknownPacketBaseClass` | `app/packets/pkcreateattachment.h:22` | untagged neutral name |
 | 1 | `unknown0c` | `app/packets/pkcreateattachment.h:25` | untagged neutral name |
 | 1 | `unknown18` | `app/packets/pkcreateattachment.h:25` | untagged neutral name |
 | 1 | `Unknown1C` | `app/packets/pkcreateattachment.h:31` | untagged neutral name |
@@ -16205,7 +16162,6 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `unknown10` | `app/packets/pkcreatecharacter.cpp:22` | neutral: parameter of CreateCharacterPacketClass::CreateCharacterPacketClass |
 | 1 | `unknown60` | `app/packets/pkcreatecharacter.cpp:22` | neutral: parameter of CreateCharacterPacketClass::CreateCharacterPacketClass |
 | 1 | `unknown14` | `app/packets/pkcreatecharacter.cpp:22` | neutral: parameter of CreateCharacterPacketClass::CreateCharacterPacketClass |
-| 1 | `UnknownPacketBaseClass` | `app/packets/pkcreatecharacter.h:23` | untagged neutral name |
 | 1 | `CreateCharacterPacketClass` | `app/packets/pkcreatecharacter.h:28` | neutral |
 | 1 | `unknown0C` | `app/packets/pkcreatecharacter.h:28` | neutral: parameter of CreateCharacterPacketClass |
 | 1 | `unknown10` | `app/packets/pkcreatecharacter.h:28` | neutral: parameter of CreateCharacterPacketClass |
@@ -16220,10 +16176,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown2D8` | `app/packets/pkcreatecharacter.h:43` | neutral (D10) |
 | 1 | `Unknown2DC` | `app/packets/pkcreatecharacter.h:44` | neutral (D10) |
 | 1 | `pkcta_request` | `app/packets/pkcta_request.h:15` | provisional, pk + its first named class's name |
-| 1 | `UnknownPacketBaseClass` | `app/packets/pkcta_request.h:21` | untagged neutral name |
 | 1 | `pkdamage` | `app/packets/pkdamage.h:16` | provisional, pk + its first named class's name |
-| 1 | `UnknownPacketBaseClass` | `app/packets/pkdamage.h:22` | untagged neutral name |
-| 1 | `UnknownPacketBaseClass` | `app/packets/pkdebug.h:22` | untagged neutral name |
 | 1 | `unknown10` | `app/packets/pkdeletecharacter.cpp:6` | untagged neutral name |
 | 1 | `unknown18` | `app/packets/pkdeletecharacter.cpp:6` | untagged neutral name |
 | 1 | `unknown60` | `app/packets/pkdeletecharacter.cpp:6` | untagged neutral name |
@@ -16231,7 +16184,6 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown18` | `app/packets/pkdeletecharacter.cpp:8` | untagged neutral name |
 | 1 | `Unknown60` | `app/packets/pkdeletecharacter.cpp:9` | untagged neutral name |
 | 1 | `Unknown1C` | `app/packets/pkdeletecharacter.cpp:11` | untagged neutral name |
-| 1 | `UnknownPacketBaseClass` | `app/packets/pkdeletecharacter.h:22` | untagged neutral name |
 | 1 | `unknown10` | `app/packets/pkdeletecharacter.h:25` | untagged neutral name |
 | 1 | `unknown18` | `app/packets/pkdeletecharacter.h:25` | untagged neutral name |
 | 1 | `unknown60` | `app/packets/pkdeletecharacter.h:25` | untagged neutral name |
@@ -16242,7 +16194,6 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown5D` | `app/packets/pkdeletecharacter.h:36` | untagged neutral name |
 | 1 | `Unknown60` | `app/packets/pkdeletecharacter.h:37` | untagged neutral name |
 | 1 | `pkdialog` | `app/packets/pkdialog.h:15` | provisional, pk + its class's name |
-| 1 | `UnknownPacketBaseClass` | `app/packets/pkdialog.h:21` | untagged neutral name |
 | 1 | `Unknown_DirLockStruct` | `app/packets/pkdirlock.cpp:6` | untagged neutral name |
 | 1 | `Unknown0C` | `app/packets/pkdirlock.cpp:6` | untagged neutral name |
 | 1 | `Unknown10` | `app/packets/pkdirlock.cpp:6` | untagged neutral name |
@@ -16257,7 +16208,6 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown_DirLockStruct` | `app/packets/pkdirlock.h:22` | untagged neutral name |
 | 1 | `Unknown00` | `app/packets/pkdirlock.h:24` | untagged neutral name |
 | 1 | `Unknown04` | `app/packets/pkdirlock.h:25` | untagged neutral name |
-| 1 | `UnknownPacketBaseClass` | `app/packets/pkdirlock.h:30` | untagged neutral name |
 | 1 | `Unknown_28` | `app/packets/pkdirlock.h:40` | neutral (D10) |
 | 1 | `Unknown0C` | `app/packets/pkdirlock.h:42` | untagged neutral name |
 | 1 | `Unknown10` | `app/packets/pkdirlock.h:43` | untagged neutral name |
@@ -16267,7 +16217,6 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown30` | `app/packets/pkdirlock.h:72` | untagged neutral name |
 | 1 | `Unknown34` | `app/packets/pkdirlock.h:87` | untagged neutral name |
 | 1 | `pkequipuse` | `app/packets/pkequipuse.h:16` | provisional, pk + its first named class's name |
-| 1 | `UnknownPacketBaseClass` | `app/packets/pkequipuse.h:22` | untagged neutral name |
 | 1 | `unknown00` | `app/packets/pkfindmember.cpp:11` | untagged neutral name |
 | 1 | `unknown04` | `app/packets/pkfindmember.cpp:11` | untagged neutral name |
 | 1 | `unknown08` | `app/packets/pkfindmember.cpp:11` | untagged neutral name |
@@ -16279,7 +16228,6 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown04` | `app/packets/pkfindmember.h:25` | neutral (D10) |
 | 1 | `Unknown08` | `app/packets/pkfindmember.h:26` | neutral (D10) |
 | 1 | `Unknown0C` | `app/packets/pkfindmember.h:27` | neutral (D10) |
-| 1 | `UnknownPacketBaseClass` | `app/packets/pkfindmember.h:31` | untagged neutral name |
 | 1 | `unknown00` | `app/packets/pkfindmember.h:42` | untagged neutral name |
 | 1 | `unknown04` | `app/packets/pkfindmember.h:42` | untagged neutral name |
 | 1 | `unknown08` | `app/packets/pkfindmember.h:42` | untagged neutral name |
@@ -16291,7 +16239,6 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `unknown54` | `app/packets/pkfindplayerrequest.cpp:42` | untagged neutral name |
 | 1 | `Unknown54` | `app/packets/pkfindplayerrequest.cpp:45` | untagged neutral name |
 | 1 | `pkfindplayerrequest` | `app/packets/pkfindplayerrequest.h:15` | provisional, pk + its first class's name |
-| 1 | `UnknownPacketBaseClass` | `app/packets/pkfindplayerrequest.h:23` | untagged neutral name |
 | 1 | `unknown0c` | `app/packets/pkfindplayerrequest.h:26` | untagged neutral name |
 | 1 | `unknown51` | `app/packets/pkfindplayerrequest.h:26` | untagged neutral name |
 | 1 | `Unknown0C` | `app/packets/pkfindplayerrequest.h:33` | neutral (D10) |
@@ -16301,36 +16248,28 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown51` | `app/packets/pkfindplayerrequest.h:51` | neutral (D10) |
 | 1 | `Unknown54` | `app/packets/pkfindplayerrequest.h:52` | neutral (D10) |
 | 1 | `pkfire` | `app/packets/pkfire.h:16` | provisional, pk + its first class's name |
-| 1 | `UnknownPacketBaseClass` | `app/packets/pkfire.h:22` | untagged neutral name |
 | 1 | `Unknown_2C` | `app/packets/pkfire.h:33` | neutral (D10) |
 | 1 | `Unknown14` | `app/packets/pkfire.h:48` | neutral (D10) |
-| 1 | `UnknownPacketBaseClass` | `app/packets/pkflag.h:24` | untagged neutral name |
 | 1 | `unknown18` | `app/packets/pkgadget.cpp:55` | untagged neutral name |
 | 1 | `pkgadget` | `app/packets/pkgadget.h:15` | provisional, pk + its class's name |
-| 1 | `UnknownPacketBaseClass` | `app/packets/pkgadget.h:21` | untagged neutral name |
 | 1 | `Packet_0068Class` | `app/packets/pkgadget.h:43` | neutral (D10): opcode 0x0068 (Get_Name 'Request Gadget Control') |
 | 1 | `unknown18` | `app/packets/pkgadget.h:46` | untagged neutral name |
 | 1 | `Unknown1C` | `app/packets/pkgalaxymap.cpp:45` | untagged neutral name |
 | 1 | `pkgalaxymap` | `app/packets/pkgalaxymap.h:16` | provisional, pk + its first named class's name |
-| 1 | `UnknownPacketBaseClass` | `app/packets/pkgalaxymap.h:22` | untagged neutral name |
 | 1 | `Unknown1C` | `app/packets/pkgalaxymap.h:52` | untagged neutral name |
 | 1 | `Unknown_PacketDataClass` | `app/packets/pkglobalavatarlist.cpp:62` | untagged neutral name |
 | 1 | `pkglobalavatarlist` | `app/packets/pkglobalavatarlist.h:15` | provisional, pk + its first named class's name |
-| 1 | `UnknownPacketBaseClass` | `app/packets/pkglobalavatarlist.h:25` | untagged neutral name |
 | 1 | `characters` | `app/packets/pkglobalavatarlist.h:28` | neutral: parameter of GlobalAvatarListPacketClass |
 | 1 | `avatars` | `app/packets/pkglobalavatarlist.h:28` | neutral: parameter of GlobalAvatarListPacketClass |
 | 1 | `galaxies` | `app/packets/pkglobalavatarlist.h:28` | neutral: parameter of GlobalAvatarListPacketClass |
 | 1 | `pkglobalconnect` | `app/packets/pkglobalconnect.h:15` | provisional, pk + its class's name |
-| 1 | `UnknownPacketBaseClass` | `app/packets/pkglobalconnect.h:21` | untagged neutral name |
 | 1 | `unknown18` | `app/packets/pkglobalcontainer.cpp:7` | untagged neutral name |
 | 1 | `unknown28` | `app/packets/pkglobalcontainer.cpp:7` | untagged neutral name |
 | 1 | `unknown30` | `app/packets/pkglobalcontainer.cpp:7` | untagged neutral name |
-| 1 | `UnknownPacketBaseClass` | `app/packets/pkglobalcontainer.cpp:7` | untagged neutral name |
 | 1 | `Unknown18` | `app/packets/pkglobalcontainer.cpp:10` | untagged neutral name |
 | 1 | `Unknown28` | `app/packets/pkglobalcontainer.cpp:12` | untagged neutral name |
 | 1 | `Unknown30` | `app/packets/pkglobalcontainer.cpp:13` | untagged neutral name |
 | 1 | `Unknown34` | `app/packets/pkglobalcontainer.cpp:14` | untagged neutral name |
-| 1 | `UnknownPacketBaseClass` | `app/packets/pkglobalcontainer.h:21` | untagged neutral name |
 | 1 | `unknown18` | `app/packets/pkglobalcontainer.h:24` | untagged neutral name |
 | 1 | `unknown28` | `app/packets/pkglobalcontainer.h:24` | untagged neutral name |
 | 1 | `unknown30` | `app/packets/pkglobalcontainer.h:24` | untagged neutral name |
@@ -16344,7 +16283,6 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown14` | `app/packets/pkglobalcreatecharacter.cpp:12` | untagged neutral name |
 | 1 | `Unknown_PacketDataClass` | `app/packets/pkglobalcreatecharacter.cpp:57` | untagged neutral name |
 | 1 | `pkglobalcreatecharacter` | `app/packets/pkglobalcreatecharacter.h:15` | provisional, pk + its first named class's name |
-| 1 | `UnknownPacketBaseClass` | `app/packets/pkglobalcreatecharacter.h:23` | untagged neutral name |
 | 1 | `galaxy` | `app/packets/pkglobalcreatecharacter.h:26` | neutral: parameter of GlobalCreateCharacterPacketClass |
 | 1 | `slot` | `app/packets/pkglobalcreatecharacter.h:26` | neutral: parameter of GlobalCreateCharacterPacketClass |
 | 1 | `unknown` | `app/packets/pkglobalcreatecharacter.h:26` | neutral: parameter of GlobalCreateCharacterPacketClass |
@@ -16355,14 +16293,12 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown0C` | `app/packets/pkglobaldeletecharacter.cpp:7` | untagged neutral name |
 | 1 | `Unknown10` | `app/packets/pkglobaldeletecharacter.cpp:8` | untagged neutral name |
 | 1 | `pkglobaldeletecharacter` | `app/packets/pkglobaldeletecharacter.h:15` | provisional, pk + its first named class's name |
-| 1 | `UnknownPacketBaseClass` | `app/packets/pkglobaldeletecharacter.h:21` | untagged neutral name |
 | 1 | `Unknown0C` | `app/packets/pkglobaldeletecharacter.h:32` | untagged neutral name |
 | 1 | `Unknown10` | `app/packets/pkglobaldeletecharacter.h:33` | neutral (D10) |
 | 1 | `xBB25F0` | `app/packets/pkglobalerror.cpp:5` | what it holds |
 | 1 | `unknown0c` | `app/packets/pkglobalerror.cpp:28` | untagged neutral name |
 | 1 | `Unknown0C` | `app/packets/pkglobalerror.cpp:29` | untagged neutral name |
 | 1 | `pkglobalerror` | `app/packets/pkglobalerror.h:15` | provisional, pk + its class's name |
-| 1 | `UnknownPacketBaseClass` | `app/packets/pkglobalerror.h:22` | untagged neutral name |
 | 1 | `unknown0c` | `app/packets/pkglobalerror.h:25` | untagged neutral name |
 | 1 | `Unknown0C` | `app/packets/pkglobalerror.h:33` | untagged neutral name |
 | 1 | `unknown0c` | `app/packets/pkglobalhello.cpp:7` | untagged neutral name |
@@ -16379,7 +16315,6 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown60` | `app/packets/pkglobalhello.cpp:8` | untagged neutral name |
 | 1 | `Unknown64` | `app/packets/pkglobalhello.cpp:8` | untagged neutral name |
 | 1 | `Unknown18` | `app/packets/pkglobalhello.cpp:10` | untagged neutral name |
-| 1 | `UnknownPacketBaseClass` | `app/packets/pkglobalhello.h:22` | untagged neutral name |
 | 1 | `unknown0c` | `app/packets/pkglobalhello.h:25` | untagged neutral name |
 | 1 | `unknown10` | `app/packets/pkglobalhello.h:25` | untagged neutral name |
 | 1 | `unknown14` | `app/packets/pkglobalhello.h:25` | untagged neutral name |
@@ -16401,7 +16336,6 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown_28` | `app/packets/pkgloballock.cpp:15` | untagged neutral name |
 | 1 | `Unknown20` | `app/packets/pkgloballock.cpp:26` | untagged neutral name |
 | 1 | `pkgloballock` | `app/packets/pkgloballock.h:16` | provisional, pk + its classes' common name |
-| 1 | `UnknownPacketBaseClass` | `app/packets/pkgloballock.h:23` | untagged neutral name |
 | 1 | `Unknown_28` | `app/packets/pkgloballock.h:32` | neutral (D10) |
 | 1 | `Unknown10` | `app/packets/pkgloballock.h:34` | untagged neutral name |
 | 1 | `Unknown18` | `app/packets/pkgloballock.h:35` | untagged neutral name |
@@ -16410,7 +16344,6 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `pkgloballogin` | `app/packets/pkgloballogin.h:16` | provisional, pk + its first named class's name |
 | 1 | `LoginTicketInfoClass` | `app/packets/pkgloballogin.h:23` | what it holds |
 | 1 | `Unknown20` | `app/packets/pkgloballogin.h:25` | untagged neutral name |
-| 1 | `UnknownPacketBaseClass` | `app/packets/pkgloballogin.h:41` | untagged neutral name |
 | 1 | `Unknown0C` | `app/packets/pkgloballogin.h:55` | neutral (D10) |
 | 1 | `Unknown0BC` | `app/packets/pkgloballogin.h:61` | neutral (D10) |
 | 1 | `unknown0c` | `app/packets/pkglobalplayerstatus.cpp:7` | untagged neutral name |
@@ -16423,7 +16356,6 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown60` | `app/packets/pkglobalplayerstatus.cpp:8` | untagged neutral name |
 | 1 | `Unknown64` | `app/packets/pkglobalplayerstatus.cpp:8` | untagged neutral name |
 | 1 | `Unknown10` | `app/packets/pkglobalplayerstatus.cpp:10` | untagged neutral name |
-| 1 | `UnknownPacketBaseClass` | `app/packets/pkglobalplayerstatus.h:22` | untagged neutral name |
 | 1 | `unknown0c` | `app/packets/pkglobalplayerstatus.h:25` | untagged neutral name |
 | 1 | `unknown10` | `app/packets/pkglobalplayerstatus.h:25` | untagged neutral name |
 | 1 | `unknown58` | `app/packets/pkglobalplayerstatus.h:25` | untagged neutral name |
@@ -16436,18 +16368,15 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown60` | `app/packets/pkglobalplayerstatus.h:37` | untagged neutral name |
 | 1 | `Unknown64` | `app/packets/pkglobalplayerstatus.h:38` | untagged neutral name |
 | 1 | `Unknown1C` | `app/packets/pkglobalsetreferrer.cpp:7` | untagged neutral name |
-| 1 | `UnknownPacketBaseClass` | `app/packets/pkglobalsetreferrer.h:22` | untagged neutral name |
 | 1 | `Unknown1C` | `app/packets/pkglobalsetreferrer.h:34` | neutral (D10) |
 | 1 | `Unknown0E` | `app/packets/pkglobalsetreferrer.h:48` | untagged neutral name |
 | 1 | `Unknown_PacketDataClass` | `app/packets/pkglobalticket.cpp:28` | untagged neutral name |
 | 1 | `pkglobalticket` | `app/packets/pkglobalticket.h:15` | provisional, pk + its first named class's name |
-| 1 | `UnknownPacketBaseClass` | `app/packets/pkglobalticket.h:22` | untagged neutral name |
 | 1 | `Status` | `app/packets/pkglobalticket.h:32` | tsk_login.cpp's 'Got the global ticket: %d' |
 | 1 | `Ticket` | `app/packets/pkglobalticket.h:33` | copied to the login task's Ticket |
 | 1 | `unknown0_c` | `app/packets/pkglobalticketrequest.cpp:6` | untagged neutral name |
 | 1 | `Unknown0C` | `app/packets/pkglobalticketrequest.cpp:8` | untagged neutral name |
 | 1 | `pkglobalticketrequest` | `app/packets/pkglobalticketrequest.h:16` | provisional, pk + its first named class's name |
-| 1 | `UnknownPacketBaseClass` | `app/packets/pkglobalticketrequest.h:22` | untagged neutral name |
 | 1 | `unknown0_c` | `app/packets/pkglobalticketrequest.h:25` | untagged neutral name |
 | 1 | `Unknown0C` | `app/packets/pkglobalticketrequest.h:32` | untagged neutral name |
 | 1 | `Unknown0C` | `app/packets/pkgmdestroyitem.cpp:6` | untagged neutral name |
@@ -16455,7 +16384,6 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `unknown0c` | `app/packets/pkgmdestroyitem.cpp:18` | untagged neutral name |
 | 1 | `unknown20` | `app/packets/pkgmdestroyitem.cpp:18` | untagged neutral name |
 | 1 | `pkgmdestroyitem` | `app/packets/pkgmdestroyitem.h:15` | provisional, pk + its class's name |
-| 1 | `UnknownPacketBaseClass` | `app/packets/pkgmdestroyitem.h:21` | untagged neutral name |
 | 1 | `unknown0c` | `app/packets/pkgmdestroyitem.h:24` | untagged neutral name |
 | 1 | `unknown20` | `app/packets/pkgmdestroyitem.h:24` | untagged neutral name |
 | 1 | `Unknown0C` | `app/packets/pkgmdestroyitem.h:32` | untagged neutral name |
@@ -16463,7 +16391,6 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown0C` | `app/packets/pkgmeditplayerinventory.cpp:6` | untagged neutral name |
 | 1 | `unknown0c` | `app/packets/pkgmeditplayerinventory.cpp:18` | untagged neutral name |
 | 1 | `pkgmeditplayerinventory` | `app/packets/pkgmeditplayerinventory.h:15` | provisional, pk + its class's name |
-| 1 | `UnknownPacketBaseClass` | `app/packets/pkgmeditplayerinventory.h:22` | untagged neutral name |
 | 1 | `unknown0c` | `app/packets/pkgmeditplayerinventory.h:25` | untagged neutral name |
 | 1 | `Unknown0C` | `app/packets/pkgmeditplayerinventory.h:33` | untagged neutral name |
 | 1 | `Unknown0C` | `app/packets/pkgmresetmission.cpp:6` | untagged neutral name |
@@ -16471,7 +16398,6 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `unknown0c` | `app/packets/pkgmresetmission.cpp:18` | untagged neutral name |
 | 1 | `unknown20` | `app/packets/pkgmresetmission.cpp:18` | untagged neutral name |
 | 1 | `pkgmresetmission` | `app/packets/pkgmresetmission.h:15` | provisional, pk + its class's name |
-| 1 | `UnknownPacketBaseClass` | `app/packets/pkgmresetmission.h:21` | untagged neutral name |
 | 1 | `unknown0c` | `app/packets/pkgmresetmission.h:24` | untagged neutral name |
 | 1 | `unknown20` | `app/packets/pkgmresetmission.h:24` | untagged neutral name |
 | 1 | `Unknown0C` | `app/packets/pkgmresetmission.h:32` | untagged neutral name |
@@ -16479,7 +16405,6 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown0C` | `app/packets/pkgmviewmissionlog.cpp:6` | untagged neutral name |
 | 1 | `unknown0c` | `app/packets/pkgmviewmissionlog.cpp:18` | untagged neutral name |
 | 1 | `pkgmviewmissionlog` | `app/packets/pkgmviewmissionlog.h:15` | provisional, pk + its class's name |
-| 1 | `UnknownPacketBaseClass` | `app/packets/pkgmviewmissionlog.h:22` | untagged neutral name |
 | 1 | `unknown0c` | `app/packets/pkgmviewmissionlog.h:25` | untagged neutral name |
 | 1 | `Unknown0C` | `app/packets/pkgmviewmissionlog.h:33` | untagged neutral name |
 | 1 | `unknown0c` | `app/packets/pkgpsrequest.cpp:6` | untagged neutral name |
@@ -16495,7 +16420,6 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `unknown20` | `app/packets/pkgpsrequest.cpp:60` | untagged neutral name |
 | 1 | `Unknown20` | `app/packets/pkgpsrequest.cpp:62` | untagged neutral name |
 | 1 | `pkgpsrequest` | `app/packets/pkgpsrequest.h:15` | provisional, pk + its first class's name |
-| 1 | `UnknownPacketBaseClass` | `app/packets/pkgpsrequest.h:21` | untagged neutral name |
 | 1 | `unknown0c` | `app/packets/pkgpsrequest.h:24` | untagged neutral name |
 | 1 | `unknown10` | `app/packets/pkgpsrequest.h:24` | untagged neutral name |
 | 1 | `unknown14` | `app/packets/pkgpsrequest.h:24` | untagged neutral name |
@@ -16509,7 +16433,6 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `unknown20` | `app/packets/pkgpsrequest.h:43` | untagged neutral name |
 | 1 | `Unknown20` | `app/packets/pkgpsrequest.h:56` | untagged neutral name |
 | 1 | `pkgroup` | `app/packets/pkgroup.h:15` | provisional, pk + its class's name |
-| 1 | `UnknownPacketBaseClass` | `app/packets/pkgroup.h:21` | untagged neutral name |
 | 1 | `Unknown00` | `app/packets/pkgroupserver.cpp:6` | untagged neutral name |
 | 1 | `Unknown10` | `app/packets/pkgroupserver.cpp:7` | untagged neutral name |
 | 1 | `Unknown18` | `app/packets/pkgroupserver.cpp:8` | untagged neutral name |
@@ -16538,7 +16461,6 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown10` | `app/packets/pkgroupserver.h:34` | neutral (D10) |
 | 1 | `Unknown18` | `app/packets/pkgroupserver.h:35` | neutral (D10) |
 | 1 | `Unknown_B0A794PacketClass` | `app/packets/pkgroupserver.h:41` | neutral (D10): its vtable |
-| 1 | `UnknownPacketBaseClass` | `app/packets/pkgroupserver.h:41` | untagged neutral name |
 | 1 | `Packet_00ADClass` | `app/packets/pkgroupserver.h:53` | neutral (D10): opcode 0x00AD (its Print says 'GroupServerLoginPacketClass') |
 | 1 | `unknown0c` | `app/packets/pkgroupserver.h:56` | untagged neutral name |
 | 1 | `unknown20` | `app/packets/pkgroupserver.h:56` | untagged neutral name |
@@ -16568,7 +16490,6 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `pkguildplayeronline` | `app/packets/pkguildplayeronline.h:16` | provisional, pk + its first class's name |
 | 1 | `Unknown_GuildPermissionsEnum` | `app/packets/pkguildplayeronline.h:30` | neutral placeholder (D10) |
 | 1 | `UNKNOWN_GUILDPERMISSIONS_0` | `app/packets/pkguildplayeronline.h:32` | neutral placeholder (D10) |
-| 1 | `UnknownPacketBaseClass` | `app/packets/pkguildplayeronline.h:36` | untagged neutral name |
 | 1 | `unknown18` | `app/packets/pkguildplayeronline.h:56` | untagged neutral name |
 | 1 | `Unknown18` | `app/packets/pkguildplayeronline.h:65` | untagged neutral name |
 | 1 | `unknown1c` | `app/packets/pkguildplayeronline.h:213` | untagged neutral name |
@@ -16590,7 +16511,6 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown14` | `app/packets/pkguildranknamesrequestclient.cpp:207` | untagged neutral name |
 | 1 | `Unknown18` | `app/packets/pkguildranknamesrequestclient.cpp:207` | untagged neutral name |
 | 1 | `pkguildranknamesrequestclient` | `app/packets/pkguildranknamesrequestclient.h:16` | provisional, pk + its first named class's name |
-| 1 | `UnknownPacketBaseClass` | `app/packets/pkguildranknamesrequestclient.h:30` | untagged neutral name |
 | 1 | `type` | `app/packets/pkguildranknamesrequestclient.h:49` | its fields |
 | 1 | `player_id` | `app/packets/pkguildranknamesrequestclient.h:49` | its fields |
 | 1 | `optional_param` | `app/packets/pkguildranknamesrequestclient.h:49` | its fields |
@@ -16610,7 +16530,6 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `old_guild_name` | `app/packets/pkguildranknamesrequestclient.h:188` | its fields |
 | 1 | `new_guild_name` | `app/packets/pkguildranknamesrequestclient.h:188` | its fields |
 | 1 | `pkhullupgrade` | `app/packets/pkhullupgrade.h:16` | provisional, pk + its first named class's name |
-| 1 | `UnknownPacketBaseClass` | `app/packets/pkhullupgrade.h:22` | untagged neutral name |
 | 1 | `unknown0C` | `app/packets/pkincapacitancerequest.cpp:91` | untagged neutral name |
 | 1 | `unknown128` | `app/packets/pkincapacitancerequest.cpp:91` | untagged neutral name |
 | 1 | `unknown138` | `app/packets/pkincapacitancerequest.cpp:91` | untagged neutral name |
@@ -16630,7 +16549,6 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown_PacketDataClass` | `app/packets/pkincapacitancerequest.cpp:109` | untagged neutral name |
 | 1 | `unknown` | `app/packets/pkincapacitancerequest.cpp:153` | untagged neutral name |
 | 1 | `pkincapacitancerequest` | `app/packets/pkincapacitancerequest.h:16` | provisional, pk + its first named class's name |
-| 1 | `UnknownPacketBaseClass` | `app/packets/pkincapacitancerequest.h:23` | untagged neutral name |
 | 1 | `Packet_008FClass` | `app/packets/pkincapacitancerequest.h:52` | neutral (D10): opcode 0x008F |
 | 1 | `unknown0C` | `app/packets/pkincapacitancerequest.h:69` | untagged neutral name |
 | 1 | `unknown128` | `app/packets/pkincapacitancerequest.h:69` | untagged neutral name |
@@ -16652,7 +16570,6 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown_14` | `app/packets/pkinitrenderstate.cpp:7` | untagged neutral name |
 | 1 | `Unknown14` | `app/packets/pkinitrenderstate.cpp:38` | untagged neutral name |
 | 1 | `pkinitrenderstate` | `app/packets/pkinitrenderstate.h:16` | provisional, pk + its first named class's name |
-| 1 | `UnknownPacketBaseClass` | `app/packets/pkinitrenderstate.h:22` | untagged neutral name |
 | 1 | `game_id` | `app/packets/pkinitrenderstate.h:25` | its fields |
 | 1 | `render_state_id` | `app/packets/pkinitrenderstate.h:25` | its fields |
 | 1 | `link_id` | `app/packets/pkinitrenderstate.h:25` | its fields |
@@ -16666,18 +16583,15 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `pkinventorymove` | `app/packets/pkinventorymove.h:15` | provisional, pk + its first class's name |
 | 1 | `InventoryEnum` | `app/packets/pkinventorymove.h:21` | neutral placeholder (D10) |
 | 1 | `INVENTORY_NONE` | `app/packets/pkinventorymove.h:23` | neutral placeholder (D10) |
-| 1 | `UnknownPacketBaseClass` | `app/packets/pkinventorymove.h:27` | untagged neutral name |
 | 1 | `unknown30` | `app/packets/pkitemba.cpp:8` | untagged neutral name |
 | 1 | `unknown40` | `app/packets/pkitemba.cpp:8` | untagged neutral name |
 | 1 | `Unknown30` | `app/packets/pkitemba.cpp:15` | untagged neutral name |
 | 1 | `Unknown40` | `app/packets/pkitemba.cpp:16` | untagged neutral name |
-| 1 | `UnknownPacketBaseClass` | `app/packets/pkitemba.h:25` | untagged neutral name |
 | 1 | `unknown30` | `app/packets/pkitemba.h:30` | untagged neutral name |
 | 1 | `unknown40` | `app/packets/pkitemba.h:30` | untagged neutral name |
 | 1 | `Unknown30` | `app/packets/pkitemba.h:45` | untagged neutral name |
 | 1 | `Unknown40` | `app/packets/pkitemba.h:46` | untagged neutral name |
 | 1 | `pkitemstate` | `app/packets/pkitemstate.h:16` | provisional, pk + its first named class's name |
-| 1 | `UnknownPacketBaseClass` | `app/packets/pkitemstate.h:22` | untagged neutral name |
 | 1 | `id` | `app/packets/pkitemstate.h:25` | neutral: parameter of ItemStatePacketClass |
 | 1 | `inventory` | `app/packets/pkitemstate.h:25` | neutral: parameter of ItemStatePacketClass |
 | 1 | `slot` | `app/packets/pkitemstate.h:25` | neutral: parameter of ItemStatePacketClass |
@@ -16698,7 +16612,6 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown0C` | `app/packets/pkjoblist.h:28` | untagged neutral name |
 | 1 | `Unknown20` | `app/packets/pkjoblist.h:30` | untagged neutral name |
 | 1 | `Unknown30` | `app/packets/pkjoblist.h:31` | untagged neutral name |
-| 1 | `UnknownPacketBaseClass` | `app/packets/pkjoblist.h:35` | untagged neutral name |
 | 1 | `unknown08` | `app/packets/pkjoblist.h:46` | untagged neutral name |
 | 1 | `unknown` | `app/packets/pklogin.cpp:7` | untagged neutral name |
 | 1 | `UnknownA4` | `app/packets/pklogin.cpp:9` | untagged neutral name |
@@ -16707,7 +16620,6 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `UnknownB0` | `app/packets/pklogin.cpp:15` | untagged neutral name |
 | 1 | `Unknown_PacketDataClass` | `app/packets/pklogin.cpp:53` | untagged neutral name |
 | 1 | `pklogin` | `app/packets/pklogin.h:15` | provisional, pk + its first named class's name |
-| 1 | `UnknownPacketBaseClass` | `app/packets/pklogin.h:22` | untagged neutral name |
 | 1 | `name` | `app/packets/pklogin.h:25` | neutral: parameter of LoginPacketClass |
 | 1 | `unknown` | `app/packets/pklogin.h:25` | neutral: parameter of LoginPacketClass |
 | 1 | `Unknown0C` | `app/packets/pklogin.h:33` | neutral (D10) |
@@ -16716,10 +16628,8 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `UnknownAC` | `app/packets/pklogin.h:40` | neutral (D10) |
 | 1 | `UnknownB0` | `app/packets/pklogin.h:41` | neutral (D10) |
 | 1 | `UnknownB4` | `app/packets/pklogin.h:42` | neutral (D10) |
-| 1 | `UnknownPacketBaseClass` | `app/packets/pklogoff.h:21` | untagged neutral name |
 | 1 | `Packet_00BBClass` | `app/packets/pklogoff.h:64` | neutral (D10): opcode 0x00BB |
 | 1 | `pkloothulkpermission` | `app/packets/pkloothulkpermission.h:16` | provisional, pk + its first named class's name |
-| 1 | `UnknownPacketBaseClass` | `app/packets/pkloothulkpermission.h:22` | untagged neutral name |
 | 1 | `Unknown10` | `app/packets/pkloungenpc.cpp:22` | untagged neutral name |
 | 1 | `Unknown0C` | `app/packets/pkloungenpc.cpp:31` | untagged neutral name |
 | 1 | `Unknown08` | `app/packets/pkloungenpc.cpp:39` | untagged neutral name |
@@ -16729,42 +16639,31 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown0C` | `app/packets/pkloungenpc.h:40` | neutral (D10) |
 | 1 | `Unknown08` | `app/packets/pkloungenpc.h:48` | neutral (D10) |
 | 1 | `Unknown10` | `app/packets/pkloungenpc.h:50` | neutral (D10) |
-| 1 | `UnknownPacketBaseClass` | `app/packets/pkloungenpc.h:57` | untagged neutral name |
 | 1 | `UnknownB013ECEnum` | `app/packets/pkmanufactureitemcatagorypacket.cpp:31` | untagged neutral name |
 | 1 | `pkmanufactureitemcatagorypacket` | `app/packets/pkmanufactureitemcatagorypacket.h:15` | provisional, pk + its first named class's name |
-| 1 | `UnknownPacketBaseClass` | `app/packets/pkmanufactureitemcatagorypacket.h:24` | untagged neutral name |
 | 1 | `Packet_007DClass` | `app/packets/pkmanufactureitemcatagorypacket.h:84` | neutral (D10): opcode 0x007D |
 | 1 | `Unknown58` | `app/packets/pkmasterjoin.cpp:7` | untagged neutral name |
 | 1 | `Unknown_PacketDataClass` | `app/packets/pkmasterjoin.cpp:15` | untagged neutral name |
 | 1 | `pkmasterjoin` | `app/packets/pkmasterjoin.h:15` | provisional, pk + its first named class's name |
-| 1 | `UnknownPacketBaseClass` | `app/packets/pkmasterjoin.h:22` | untagged neutral name |
 | 1 | `Unknown0C` | `app/packets/pkmasterjoin.h:33` | neutral (D10) |
 | 1 | `Unknown58` | `app/packets/pkmasterjoin.h:35` | neutral (D10) |
 | 1 | `Unknown5C` | `app/packets/pkmasterjoin.h:36` | neutral (D10) |
 | 1 | `pkmessagechatstream` | `app/packets/pkmessagechatstream.h:15` | provisional, pk + its class's name |
-| 1 | `UnknownPacketBaseClass` | `app/packets/pkmessagechatstream.h:22` | untagged neutral name |
 | 1 | `pkmessageline` | `app/packets/pkmessageline.h:16` | provisional, pk + the object's MessageLinePacketClass |
-| 1 | `UnknownPacketBaseClass` | `app/packets/pkmessageline.h:24` | untagged neutral name |
 | 1 | `pkmessagestring` | `app/packets/pkmessagestring.h:15` | provisional, pk + its class's name |
-| 1 | `UnknownPacketBaseClass` | `app/packets/pkmessagestring.h:21` | untagged neutral name |
 | 1 | `pkmessagetime` | `app/packets/pkmessagetime.h:15` | provisional, pk + its Print text 'Message_Time' |
-| 1 | `UnknownPacketBaseClass` | `app/packets/pkmessagetime.h:22` | untagged neutral name |
 | 1 | `pkmissionforfeit` | `app/packets/pkmissionforfeit.h:16` | provisional, pk + its first named class's name |
-| 1 | `UnknownPacketBaseClass` | `app/packets/pkmissionforfeit.h:22` | untagged neutral name |
 | 1 | `unknown0c` | `app/packets/pkmodechange.cpp:7` | untagged neutral name |
 | 1 | `Unknown0C` | `app/packets/pkmodechange.cpp:8` | untagged neutral name |
 | 1 | `pkmodechange` | `app/packets/pkmodechange.h:15` | provisional, pk + its class's name |
-| 1 | `UnknownPacketBaseClass` | `app/packets/pkmodechange.h:21` | untagged neutral name |
 | 1 | `unknown0c` | `app/packets/pkmodechange.h:24` | untagged neutral name |
 | 1 | `Unknown0C` | `app/packets/pkmodechange.h:32` | untagged neutral name |
 | 1 | `unknown0c` | `app/packets/pkmoderequest.cpp:7` | untagged neutral name |
 | 1 | `Unknown0C` | `app/packets/pkmoderequest.cpp:8` | untagged neutral name |
 | 1 | `pkmoderequest` | `app/packets/pkmoderequest.h:15` | provisional, pk + its Print text 'Mode Request' |
-| 1 | `UnknownPacketBaseClass` | `app/packets/pkmoderequest.h:21` | untagged neutral name |
 | 1 | `unknown0c` | `app/packets/pkmoderequest.h:24` | untagged neutral name |
 | 1 | `Unknown0C` | `app/packets/pkmoderequest.h:32` | untagged neutral name |
 | 1 | `pkmove` | `app/packets/pkmove.h:15` | provisional, pk + its class's name |
-| 1 | `UnknownPacketBaseClass` | `app/packets/pkmove.h:21` | untagged neutral name |
 | 1 | `Unknown_14` | `app/packets/pknamedecal.cpp:10` | untagged neutral name |
 | 1 | `Unknown00` | `app/packets/pknamedecal.cpp:21` | untagged neutral name |
 | 1 | `Unknown04` | `app/packets/pknamedecal.cpp:22` | untagged neutral name |
@@ -16775,11 +16674,9 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown00` | `app/packets/pknamedecal.h:29` | untagged neutral name |
 | 1 | `Unknown04` | `app/packets/pknamedecal.h:30` | untagged neutral name |
 | 1 | `Unknown08` | `app/packets/pknamedecal.h:31` | untagged neutral name |
-| 1 | `UnknownPacketBaseClass` | `app/packets/pknamedecal.h:35` | untagged neutral name |
 | 1 | `Unknown3C` | `app/packets/pknamedecal.h:61` | untagged neutral name |
 | 1 | `Unknown_14` | `app/packets/pknavdelete.cpp:14` | untagged neutral name |
 | 1 | `pknavdelete` | `app/packets/pknavdelete.h:16` | provisional, pk + its first named class's name |
-| 1 | `UnknownPacketBaseClass` | `app/packets/pknavdelete.h:22` | untagged neutral name |
 | 1 | `unknown10` | `app/packets/pknote.cpp:5` | neutral: parameter of NotePacketClass::NotePacketClass |
 | 1 | `unknown18` | `app/packets/pknote.cpp:5` | neutral: parameter of NotePacketClass::NotePacketClass |
 | 1 | `Unknown10` | `app/packets/pknote.cpp:6` | untagged neutral name |
@@ -16787,7 +16684,6 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown20` | `app/packets/pknote.cpp:8` | untagged neutral name |
 | 1 | `Unknown24` | `app/packets/pknote.cpp:9` | untagged neutral name |
 | 1 | `pknote` | `app/packets/pknote.h:15` | provisional, pk + its Print text 'Note:' |
-| 1 | `UnknownPacketBaseClass` | `app/packets/pknote.h:21` | untagged neutral name |
 | 1 | `unknown10` | `app/packets/pknote.h:24` | neutral: parameter of NotePacketClass |
 | 1 | `unknown18` | `app/packets/pknote.h:24` | neutral: parameter of NotePacketClass |
 | 1 | `Unknown10` | `app/packets/pknote.h:31` | untagged neutral name |
@@ -16810,7 +16706,6 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown00` | `app/packets/pknotelist.h:28` | neutral (D10) |
 | 1 | `Unknown04` | `app/packets/pknotelist.h:29` | neutral (D10) |
 | 1 | `Unknown08` | `app/packets/pknotelist.h:30` | neutral (D10) |
-| 1 | `UnknownPacketBaseClass` | `app/packets/pknotelist.h:34` | untagged neutral name |
 | 1 | `unknown00` | `app/packets/pknotelist.h:44` | untagged neutral name |
 | 1 | `unknown04` | `app/packets/pknotelist.h:44` | untagged neutral name |
 | 1 | `unknown08` | `app/packets/pknotelist.h:44` | untagged neutral name |
@@ -16820,19 +16715,15 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown10` | `app/packets/pknotelist.h:62` | untagged neutral name |
 | 1 | `Unknown54` | `app/packets/pknotelist.h:63` | untagged neutral name |
 | 1 | `pkopeninterface` | `app/packets/pkopeninterface.h:16` | provisional, pk + its first named class's name |
-| 1 | `UnknownPacketBaseClass` | `app/packets/pkopeninterface.h:22` | untagged neutral name |
 | 1 | `pkoption` | `app/packets/pkoption.h:16` | provisional, pk + its first named class's name |
-| 1 | `UnknownPacketBaseClass` | `app/packets/pkoption.h:22` | untagged neutral name |
 | 1 | `Unknown15` | `app/packets/pkoption.h:35` | untagged neutral name |
 | 1 | `pkpetitionstuck` | `app/packets/pkpetitionstuck.h:15` | provisional, pk + its class's name |
-| 1 | `UnknownPacketBaseClass` | `app/packets/pkpetitionstuck.h:21` | untagged neutral name |
 | 1 | `Unknown_14` | `app/packets/pkpointeffect.cpp:23` | untagged neutral name |
 | 1 | `unknown34` | `app/packets/pkpointeffect.cpp:157` | untagged neutral name |
 | 1 | `unknown36` | `app/packets/pkpointeffect.cpp:157` | untagged neutral name |
 | 1 | `Unknown34` | `app/packets/pkpointeffect.cpp:165` | untagged neutral name |
 | 1 | `Unknown36` | `app/packets/pkpointeffect.cpp:166` | untagged neutral name |
 | 1 | `pkpointeffect` | `app/packets/pkpointeffect.h:15` | provisional, pk + its first named class's name |
-| 1 | `UnknownPacketBaseClass` | `app/packets/pkpointeffect.h:50` | untagged neutral name |
 | 1 | `unknown34` | `app/packets/pkpointeffect.h:73` | untagged neutral name |
 | 1 | `unknown36` | `app/packets/pkpointeffect.h:73` | untagged neutral name |
 | 1 | `Unknown34` | `app/packets/pkpointeffect.h:92` | untagged neutral name |
@@ -16857,7 +16748,6 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown118` | `app/packets/pkrecustomize.cpp:124` | untagged neutral name |
 | 1 | `unknown118` | `app/packets/pkrecustomize.cpp:130` | untagged neutral name |
 | 1 | `pkrecustomize` | `app/packets/pkrecustomize.h:15` | provisional, pk + what its classes share |
-| 1 | `UnknownPacketBaseClass` | `app/packets/pkrecustomize.h:24` | untagged neutral name |
 | 1 | `RecustomizeShipStartPacketClass` | `app/packets/pkrecustomize.h:28` | neutral |
 | 1 | `unknown1A0` | `app/packets/pkrecustomize.h:28` | neutral: parameter of RecustomizeShipStartPacketClass |
 | 1 | `unknown1A4` | `app/packets/pkrecustomize.h:28` | neutral: parameter of RecustomizeShipStartPacketClass |
@@ -16878,14 +16768,12 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown118` | `app/packets/pkrecustomize.h:89` | neutral (D10) |
 | 1 | `Unknown118` | `app/packets/pkrecustomize.h:105` | neutral (D10) |
 | 1 | `pkreferralpointsavailable` | `app/packets/pkreferralpointsavailable.h:16` | provisional, pk + its first named class's name |
-| 1 | `UnknownPacketBaseClass` | `app/packets/pkreferralpointsavailable.h:22` | untagged neutral name |
 | 1 | `unknown0c` | `app/packets/pkregistrationresult.cpp:6` | untagged neutral name |
 | 1 | `unknown10` | `app/packets/pkregistrationresult.cpp:6` | untagged neutral name |
 | 1 | `unknown58` | `app/packets/pkregistrationresult.cpp:6` | untagged neutral name |
 | 1 | `Unknown0C` | `app/packets/pkregistrationresult.cpp:7` | untagged neutral name |
 | 1 | `Unknown58` | `app/packets/pkregistrationresult.cpp:8` | untagged neutral name |
 | 1 | `Unknown10` | `app/packets/pkregistrationresult.cpp:10` | untagged neutral name |
-| 1 | `UnknownPacketBaseClass` | `app/packets/pkregistrationresult.h:21` | untagged neutral name |
 | 1 | `unknown0c` | `app/packets/pkregistrationresult.h:24` | untagged neutral name |
 | 1 | `unknown10` | `app/packets/pkregistrationresult.h:24` | untagged neutral name |
 | 1 | `unknown58` | `app/packets/pkregistrationresult.h:24` | untagged neutral name |
@@ -16894,54 +16782,37 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown58` | `app/packets/pkregistrationresult.h:33` | untagged neutral name |
 | 1 | `Unknown_14` | `app/packets/pkremove.cpp:8` | untagged neutral name |
 | 1 | `pkremove` | `app/packets/pkremove.h:16` | provisional, pk + its first named class's name |
-| 1 | `UnknownPacketBaseClass` | `app/packets/pkremove.h:22` | untagged neutral name |
 | 1 | `unknown10` | `app/packets/pkrequesttarget.cpp:62` | untagged neutral name |
 | 1 | `Unknown10` | `app/packets/pkrequesttarget.cpp:62` | untagged neutral name |
 | 1 | `pkrequesttarget` | `app/packets/pkrequesttarget.h:16` | provisional, pk + its first named class's name |
-| 1 | `UnknownPacketBaseClass` | `app/packets/pkrequesttarget.h:22` | untagged neutral name |
 | 1 | `unknown10` | `app/packets/pkrequesttarget.h:57` | untagged neutral name |
 | 1 | `Unknown10` | `app/packets/pkrequesttarget.h:65` | untagged neutral name |
 | 1 | `pkrequesttime` | `app/packets/pkrequesttime.h:15` | provisional, pk + its first class's name |
-| 1 | `UnknownPacketBaseClass` | `app/packets/pkrequesttime.h:21` | untagged neutral name |
 | 1 | `pkrequesttransformchange` | `app/packets/pkrequesttransformchange.h:16` | provisional, pk + its first named class's name |
-| 1 | `UnknownPacketBaseClass` | `app/packets/pkrequesttransformchange.h:24` | untagged neutral name |
-| 1 | `UnknownPacketBaseClass` | `app/packets/pkrequestversion.h:22` | untagged neutral name |
 | 1 | `Unknown_PacketDataClass` | `app/packets/pkserverhandoff.cpp:18` | untagged neutral name |
 | 1 | `Unknown18` | `app/packets/pkserverhandoff.cpp:45` | untagged neutral name |
 | 1 | `pkserverhandoff` | `app/packets/pkserverhandoff.h:15` | provisional, pk + its first named class's name |
-| 1 | `UnknownPacketBaseClass` | `app/packets/pkserverhandoff.h:23` | untagged neutral name |
 | 1 | `Unknown0C` | `app/packets/pkserverhandoff.h:34` | neutral (D10) |
 | 1 | `pkserverparameters` | `app/packets/pkserverparameters.h:15` | provisional, pk + its class's name |
-| 1 | `UnknownPacketBaseClass` | `app/packets/pkserverparameters.h:22` | untagged neutral name |
 | 1 | `pkserverready` | `app/packets/pkserverready.h:15` | provisional, pk + its Print text 'Server_Ready' |
-| 1 | `UnknownPacketBaseClass` | `app/packets/pkserverready.h:21` | untagged neutral name |
 | 1 | `pkserverredirect` | `app/packets/pkserverredirect.h:15` | provisional, pk + its first named class's name |
-| 1 | `UnknownPacketBaseClass` | `app/packets/pkserverstop.h:22` | untagged neutral name |
 | 1 | `pksetclienttype` | `app/packets/pksetclienttype.h:15` | provisional, pk + its class's name |
-| 1 | `UnknownPacketBaseClass` | `app/packets/pksetclienttype.h:23` | untagged neutral name |
 | 1 | `pksetzband` | `app/packets/pksetzband.h:16` | provisional, pk + its first named class's name |
-| 1 | `UnknownPacketBaseClass` | `app/packets/pksetzband.h:23` | untagged neutral name |
 | 1 | `pkskill` | `app/packets/pkskill.h:16` | provisional, pk + its first named class's name |
-| 1 | `UnknownPacketBaseClass` | `app/packets/pkskill.h:22` | untagged neutral name |
 | 1 | `pkskillstringrq` | `app/packets/pkskillstringrq.h:16` | provisional, pk + its first named class's name |
-| 1 | `UnknownPacketBaseClass` | `app/packets/pkskillstringrq.h:22` | untagged neutral name |
 | 1 | `pksoundcommand` | `app/packets/pksoundcommand.h:16` | provisional, pk + its first named class's name |
-| 1 | `UnknownPacketBaseClass` | `app/packets/pksoundcommand.h:22` | untagged neutral name |
 | 1 | `unknown0_c` | `app/packets/pkspendreferralpoint.cpp:6` | untagged neutral name |
 | 1 | `Unknown0C` | `app/packets/pkspendreferralpoint.cpp:6` | untagged neutral name |
 | 1 | `Unknown10` | `app/packets/pkspendreferralpoint.cpp:6` | untagged neutral name |
-| 1 | `UnknownPacketBaseClass` | `app/packets/pkspendreferralpoint.h:22` | untagged neutral name |
 | 1 | `unknown0_c` | `app/packets/pkspendreferralpoint.h:25` | untagged neutral name |
 | 1 | `Unknown0C` | `app/packets/pkspendreferralpoint.h:34` | untagged neutral name |
 | 1 | `Unknown10` | `app/packets/pkspendreferralpoint.h:35` | untagged neutral name |
 | 1 | `pkspline` | `app/packets/pkspline.h:15` | provisional, pk + its class's name |
-| 1 | `UnknownPacketBaseClass` | `app/packets/pkspline.h:23` | untagged neutral name |
 | 1 | `Unknown18` | `app/packets/pkstarbase_avatar_change.cpp:8` | untagged neutral name |
 | 1 | `Unknown1C` | `app/packets/pkstarbase_avatar_change.cpp:8` | untagged neutral name |
 | 1 | `Unknown20` | `app/packets/pkstarbase_avatar_change.cpp:8` | untagged neutral name |
 | 1 | `Unknown14` | `app/packets/pkstarbase_avatar_change.cpp:47` | untagged neutral name |
 | 1 | `pkstarbase_avatar_change` | `app/packets/pkstarbase_avatar_change.h:16` | provisional, pk + its first named class's name |
-| 1 | `UnknownPacketBaseClass` | `app/packets/pkstarbase_avatar_change.h:23` | untagged neutral name |
 | 1 | `avatar_id` | `app/packets/pkstarbase_avatar_change.h:26` | the fields' |
 | 1 | `room_type` | `app/packets/pkstarbase_avatar_change.h:26` | the fields' |
 | 1 | `orient` | `app/packets/pkstarbase_avatar_change.h:26` | the fields' |
@@ -16957,20 +16828,17 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `room` | `app/packets/pkstarbase_avatar_change.h:46` | the fields' |
 | 1 | `Unknown14` | `app/packets/pkstarbase_avatar_change.h:56` | untagged neutral name |
 | 1 | `pkstarbasetow` | `app/packets/pkstarbasetow.h:16` | provisional, pk + its first named class's name |
-| 1 | `UnknownPacketBaseClass` | `app/packets/pkstarbasetow.h:24` | untagged neutral name |
 | 1 | `player_id` | `app/packets/pkstarbasetow.h:27` | after the members they set |
 | 1 | `action` | `app/packets/pkstarbasetow.h:27` | after the members they set |
 | 1 | `starbase_id` | `app/packets/pkstarbasetow.h:27` | after the members they set |
 | 1 | `Unknown15` | `app/packets/pkstarbasetow.h:37` | untagged neutral name |
 | 1 | `pkstart` | `app/packets/pkstart.h:16` | provisional, pk + its first named class's name |
-| 1 | `UnknownPacketBaseClass` | `app/packets/pkstart.h:22` | untagged neutral name |
 | 1 | `unknown` | `app/packets/pkstart.h:25` | untagged neutral name |
 | 1 | `unknown00` | `app/packets/pktalktreeaction.cpp:11` | untagged neutral name |
 | 1 | `Unknown00` | `app/packets/pktalktreeaction.cpp:28` | untagged neutral name |
 | 1 | `pktalktreeaction` | `app/packets/pktalktreeaction.h:16` | provisional, pk + its first named class's name |
 | 1 | `unknown00` | `app/packets/pktalktreeaction.h:26` | untagged neutral name |
 | 1 | `Unknown00` | `app/packets/pktalktreeaction.h:28` | neutral (D10) |
-| 1 | `UnknownPacketBaseClass` | `app/packets/pktalktreeaction.h:33` | untagged neutral name |
 | 1 | `Unknown11` | `app/packets/pktalktreeaction.h:80` | untagged neutral name |
 | 1 | `Unknown1388Struct` | `app/packets/pktask.cpp:10` | untagged neutral name |
 | 1 | `Unknown00` | `app/packets/pktask.cpp:11` | untagged neutral name |
@@ -17012,46 +16880,33 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `unknown214` | `app/packets/pktask.h:42` | untagged neutral name |
 | 1 | `Unknown210` | `app/packets/pktask.h:46` | untagged neutral name |
 | 1 | `Unknown214` | `app/packets/pktask.h:47` | untagged neutral name |
-| 1 | `UnknownPacketBaseClass` | `app/packets/pktask.h:51` | untagged neutral name |
 | 1 | `Unknown14` | `app/packets/pktask.h:122` | untagged neutral name |
 | 1 | `unknown38` | `app/packets/pktask.h:159` | untagged neutral name |
 | 1 | `Unknown38` | `app/packets/pktask.h:176` | untagged neutral name |
 | 1 | `pktilt` | `app/packets/pktilt.h:16` | provisional, pk + its first named class's name |
-| 1 | `UnknownPacketBaseClass` | `app/packets/pktilt.h:22` | untagged neutral name |
 | 1 | `pktrade` | `app/packets/pktrade.h:16` | provisional, pk + its first named class's name |
-| 1 | `UnknownPacketBaseClass` | `app/packets/pktrade.h:22` | untagged neutral name |
 | 1 | `Unknown11` | `app/packets/pktrade.h:36` | untagged neutral name |
 | 1 | `Unknown_14` | `app/packets/pktriggeremote.cpp:51` | untagged neutral name |
 | 1 | `pktriggeremote` | `app/packets/pktriggeremote.h:15` | provisional, pk + its first class's name |
-| 1 | `UnknownPacketBaseClass` | `app/packets/pktriggeremote.h:44` | untagged neutral name |
 | 1 | `pkturn` | `app/packets/pkturn.h:16` | provisional, pk + its first named class's name |
-| 1 | `UnknownPacketBaseClass` | `app/packets/pkturn.h:22` | untagged neutral name |
 | 1 | `pkuitrigger` | `app/packets/pkuitrigger.h:16` | provisional, pk + its first named class's name |
-| 1 | `UnknownPacketBaseClass` | `app/packets/pkuitrigger.h:22` | untagged neutral name |
 | 1 | `pkunknown_861760` | `app/packets/pkunknown_861760.h:15` | provisional, neutral (D10): the object's first address |
-| 1 | `UnknownPacketBaseClass` | `app/packets/pkunknown_861760.h:22` | untagged neutral name |
 | 1 | `Unknown1C` | `app/packets/pkunknown_867010.cpp:10` | untagged neutral name |
 | 1 | `pkunknown_867010` | `app/packets/pkunknown_867010.h:16` | provisional, neutral (D10): the object's first address |
 | 1 | `Packet_00B3Class` | `app/packets/pkunknown_867010.h:22` | neutral (D10): opcode 0x00B3 |
-| 1 | `UnknownPacketBaseClass` | `app/packets/pkunknown_867010.h:22` | untagged neutral name |
 | 1 | `Unknown1C` | `app/packets/pkunknown_867010.h:36` | untagged neutral name |
 | 1 | `pkunknown_873a00` | `app/packets/pkunknown_873a00.h:15` | provisional, neutral (D10): the object's first address |
 | 1 | `Unknown_PacketDataClass` | `app/packets/pkunknown_873a00.h:23` | untagged neutral name |
 | 1 | `Unknown_14` | `app/packets/pkunknown_877640.cpp:8` | untagged neutral name |
 | 1 | `Unknown_PacketDataClass` | `app/packets/pkunknown_877640.cpp:17` | untagged neutral name |
 | 1 | `pkunknown_877640` | `app/packets/pkunknown_877640.h:15` | provisional, neutral (D10): the object's first address |
-| 1 | `UnknownPacketBaseClass` | `app/packets/pkunknown_877640.h:22` | untagged neutral name |
 | 1 | `Unknown_14` | `app/packets/pkupdate.cpp:13` | untagged neutral name |
-| 1 | `UnknownPacketBaseClass` | `app/packets/pkupdate.h:24` | untagged neutral name |
 | 1 | `pkverbrequest` | `app/packets/pkverbrequest.h:16` | provisional, pk + its first named class's name |
-| 1 | `UnknownPacketBaseClass` | `app/packets/pkverbrequest.h:25` | untagged neutral name |
 | 1 | `game_id` | `app/packets/pkverbrequest.h:62` | the members' |
 | 1 | `drops` | `app/packets/pkverbrequest.h:62` | the members' |
 | 1 | `adds` | `app/packets/pkverbrequest.h:62` | the members' |
 | 1 | `pkversionrequest` | `app/packets/pkversionrequest.h:16` | provisional, pk + its first named class's name |
-| 1 | `UnknownPacketBaseClass` | `app/packets/pkversionrequest.h:22` | untagged neutral name |
 | 1 | `pkwarpindex` | `app/packets/pkwarpindex.h:15` | provisional, pk + its first named class's name |
-| 1 | `UnknownPacketBaseClass` | `app/packets/pkwarpindex.h:23` | untagged neutral name |
 | 1 | `relationship.h` | `app/packets/relationship.h:13` | neutral, what it declares (D10) |
 | 1 | `Unknown1C` | `app/shared/attrib_dir_collective.cpp:33` | untagged neutral name |
 | 1 | `Unknown1C` | `app/shared/attrib_dir_collective.h:53` | neutral placeholder (D10) |
@@ -23066,23 +22921,26 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `Local_IP` | `app/common/connect.cpp:40` | what it holds |
 | 2 | `Is_Local` | `app/common/connect.cpp:42` | what it does |
 | 2 | `Get_Local_IP` | `app/common/connect.cpp:249` | what it does |
-| 2 | `Send_Message` | `app/common/connect.h:35` | what it does |
-| 2 | `Send_Packet` | `app/common/connect.h:36` | what it does |
-| 2 | `Receive` | `app/common/connect.h:37` | what it does |
+| 2 | `packet` | `app/common/connect.h:35` | builder: parameter of Send_Packet |
+| 2 | `packet` | `app/common/connect.h:36` | builder: parameter of Send_Packet |
 | 2 | `Get_Address` | `app/common/connect.h:38` | what UDP's returns |
 | 2 | `Connect` | `app/common/connect.h:39` | what UDP's does |
 | 2 | `Is_Connected` | `app/common/connect.h:40` | what UDP's does |
-| 2 | `Disconnect` | `app/common/connect.h:41` | what UDP's does |
 | 2 | `Is_Dead` | `app/common/connect.h:42` | what the stream's does |
 | 2 | `Get_Stats` | `app/common/connect.h:45` | what UDP's does |
+| 2 | `packet` | `app/common/connect.h:57` | builder: parameter of Send_Packet |
+| 2 | `packet` | `app/common/connect.h:58` | builder: parameter of Send_Packet |
 | 2 | `Connection` | `app/common/connect.h:70` | what it holds (the assert names the argument) |
+| 2 | `packet` | `app/common/connect.h:87` | builder: parameter of Send_Packet |
+| 2 | `packet` | `app/common/connect.h:88` | builder: parameter of Send_Packet |
 | 2 | `Transport_Write` | `app/common/connect.h:91` | what TCP's does |
 | 2 | `Transport_Read` | `app/common/connect.h:92` | what TCP's does |
 | 2 | `Write_Message` | `app/common/connect.h:94` | what it does |
 | 2 | `Message_Ready` | `app/common/connect.h:95` | what it does |
 | 2 | `Fill` | `app/common/connect.h:96` | what it does |
 | 2 | `Ring` | `app/common/connect.h:98` | what it is |
-| 2 | `Peek` | `app/common/connect.h:112` | what it does |
+| 2 | `packet` | `app/common/connect.h:122` | builder: parameter of Send_Packet |
+| 2 | `packet` | `app/common/connect.h:123` | builder: parameter of Send_Packet |
 | 2 | `Is_Listening` | `app/common/connect.h:132` | what it does |
 | 2 | `Get_Port` | `app/common/connect.h:133` | what it does |
 | 2 | `Listen` | `app/common/connect.h:134` | what it does |
@@ -23092,9 +22950,10 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `UDP` | `app/common/connect.h:154` | what it holds |
 | 2 | `Connection` | `app/common/connect.h:161` | what it holds |
 | 2 | `Marked` | `app/common/connect.h:162` | what it holds |
-| 2 | `Peek` | `app/common/connect.h:174` | what it does |
-| 2 | `Get_Packet` | `app/common/connect.h:175` | what it does |
+| 2 | `next` | `app/common/connect.h:174` | builder: parameter of Peek_Packet |
+| 2 | `next` | `app/common/connect.h:175` | builder: parameter of Receive_Packet |
 | 2 | `Receive` | `app/common/connect.h:176` | what it does |
+| 2 | `packet` | `app/common/connect.h:177` | builder: parameter of Send_Packet_To_All |
 | 2 | `Mark` | `app/common/connect.h:178` | what it does |
 | 2 | `Get_Port` | `app/common/connect.h:181` | what it does |
 | 2 | `Remove_Connection` | `app/common/connect.h:186` | what it does |
@@ -23110,6 +22969,8 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `i` | `app/common/dbgconn.cpp:361` | builder: the entry found |
 | 2 | `dbgconn.h` | `app/common/dbgconn.h:19` | d24: a .h paired with the client's dbgconn.cpp (D24) |
 | 2 | `LogConnectionClass` | `app/common/dbgconn.h:45` | what it does |
+| 2 | `packet` | `app/common/dbgconn.h:50` | builder: parameter of Send_Packet |
+| 2 | `packet` | `app/common/dbgconn.h:51` | builder: parameter of Send_Packet |
 | 2 | `Describe` | `app/common/dbgconn.h:53` | what it does |
 | 2 | `Describe` | `app/common/dbgconn.h:54` | what it does |
 | 2 | `File` | `app/common/dbgconn.h:56` | what it holds |
@@ -23119,9 +22980,13 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `Current` | `app/common/dbgconn.h:80` | what it holds |
 | 2 | `Time` | `app/common/dbgconn.h:81` | what it holds |
 | 2 | `Average` | `app/common/dbgconn.h:82` | what it holds |
+| 2 | `packet` | `app/common/dbgconn.h:90` | builder: parameter of Send_Packet |
+| 2 | `packet` | `app/common/dbgconn.h:91` | builder: parameter of Send_Packet |
 | 2 | `Count` | `app/common/dbgconn.h:95` | what it does |
 | 2 | `In` | `app/common/dbgconn.h:97` | what it holds |
 | 2 | `Out` | `app/common/dbgconn.h:98` | what it holds |
+| 2 | `packet` | `app/common/dbgconn.h:107` | builder: parameter of Send_Packet |
+| 2 | `packet` | `app/common/dbgconn.h:108` | builder: parameter of Send_Packet |
 | 2 | `Packet_Stats` | `app/common/dbgconn.h:111` | what it holds |
 | 2 | `distance_calc.h` | `app/common/distance_calc.h:17` | after distance_calc_client.cpp (PROVISIONAL, D137) |
 | 2 | `EffectDescriptionClass` | `app/common/effect_description.h:31` | the client's file effect_description.cpp |
@@ -23338,6 +23203,8 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `validity` | `app/common/manufacturing_defs.h:80` | builder: parameter of Is_Validity_Attempt |
 | 2 | `memconn.h` | `app/common/memconn.h:20` | d24: a .h paired with the client's memconn.cpp (D24) |
 | 2 | `Time` | `app/common/memconn.h:31` | what it holds |
+| 2 | `vp` | `app/common/memconn.h:51` | builder: parameter of Send_Packet |
+| 2 | `packet` | `app/common/memconn.h:52` | builder: parameter of Send_Packet |
 | 2 | `Set_Send_Delay` | `app/common/memconn.h:60` | what it does |
 | 2 | `Set_Recv_Delay` | `app/common/memconn.h:61` | what it does |
 | 2 | `Clear_Pipe` | `app/common/memconn.h:62` | what it does |
@@ -23384,6 +23251,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `tcpconn.h` | `app/common/tcpconn.h:18` | d24: header name assumed from the client's tcpconn.cpp |
 | 2 | `Try_Connect` | `app/common/tcpconn.h:47` | what it does |
 | 2 | `Key_Exchange` | `app/common/tcpconn.h:48` | what it does |
+| 2 | `Close_Connection` | `app/common/tcpconn.h:49` | builder; was Close: the virtual +0x1C is Close on the thunk order; 210 candidate names for this slot missed |
 | 2 | `TCPManager` | `app/common/tcpconn.h:51` | what it is |
 | 2 | `Listeners` | `app/common/tcpconn.h:52` | what it holds |
 | 2 | `Key` | `app/common/tcpconn.h:58` | what it holds |
@@ -23401,6 +23269,8 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `Channel` | `app/common/udpconn.h:37` | what it holds |
 | 2 | `Channel` | `app/common/udpconn.h:46` | the CordCon channel openc gave |
 | 2 | `Lock` | `app/common/udpconn.h:57` | what it guards |
+| 2 | `packet` | `app/common/udpconn.h:60` | builder: parameter of Send_Packet |
+| 2 | `packet` | `app/common/udpconn.h:61` | builder: parameter of Send_Packet |
 | 2 | `Try_Connect` | `app/common/udpconn.h:70` | what it does |
 | 2 | `Send_Data` | `app/common/udpconn.h:72` | what it does |
 | 2 | `Mgr` | `app/common/udpconn.h:117` | what it holds |
@@ -23580,7 +23450,6 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `Get_Channel` | `app/packets/pk.h:115` | Send_Packet's use (udpconn.cpp) |
 | 2 | `Get_Priority` | `app/packets/pk.h:116` | Send_Packet's use |
 | 2 | `Is_Reliable` | `app/packets/pk.h:117` | Send_Packet's use |
-| 2 | `Close_Channel` | `app/packets/pk.h:118` | Send_Packet's use |
 | 2 | `Connection` | `app/packets/pk.h:120` | what it holds |
 | 2 | `Serial` | `app/packets/pk.h:121` | what it holds |
 | 2 | `Next_Serial` | `app/packets/pk.h:122` | what it holds |
@@ -24038,7 +23907,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `Max` | `app/packets/pksetzband.h:34` | gen: the client's Print text 'Max=' |
 | 2 | `XMin` | `app/packets/pksetzband.h:48` | gen: the client's Print text 'XMin=' |
 | 2 | `XMax` | `app/packets/pksetzband.h:49` | gen: the client's Print text 'XMax=' |
-| 2 | `SkillPacketClass` | `app/packets/pkskill.h:22` | gen: the client's Print text 'Skill {' and the UnknownPacketBaseClass convention |
+| 2 | `SkillPacketClass` | `app/packets/pkskill.h:22` | gen: the client's Print text 'Skill {' and the VirtualPacketClass convention |
 | 2 | `GameID` | `app/packets/pkskill.h:32` | gen: the client's Print text 'GameID=' |
 | 2 | `Action` | `app/packets/pkskill.h:33` | gen: the client's Print text 'Action=' |
 | 2 | `GameID` | `app/packets/pkskill.h:48` | gen: the client's Print text 'GameID=' |
@@ -24053,7 +23922,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `Encode` | `app/packets/pkspline.h:29` | d24: override of the NAME 5 virtual Encode |
 | 2 | `Blocksize` | `app/packets/pkspline.h:34` | gen: the client's Print text 'Blocksize=' |
 | 2 | `Block` | `app/packets/pkspline.h:35` | what it holds |
-| 2 | `Starbase_Avatar_ChangePacketClass` | `app/packets/pkstarbase_avatar_change.h:23` | gen: the client's Print text 'Starbase_Avatar_Change {' and the UnknownPacketBaseClass convention |
+| 2 | `Starbase_Avatar_ChangePacketClass` | `app/packets/pkstarbase_avatar_change.h:23` | gen: the client's Print text 'Starbase_Avatar_Change {' and the VirtualPacketClass convention |
 | 2 | `Encode` | `app/packets/pkstarbase_avatar_change.h:28` | d24: override of the NAME 5 virtual Encode |
 | 2 | `AvatarID` | `app/packets/pkstarbase_avatar_change.h:33` | gen: the client's Print text 'AvatarID=' |
 | 2 | `Orient` | `app/packets/pkstarbase_avatar_change.h:35` | gen: the client's Print text 'Orient=' |
@@ -30337,7 +30206,6 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 3 | `NullConnectionClass` | `app/common/connect.h:119` | agree qwen+sonnet: what it does |
 | 3 | `CompositeListenerClass` | `app/common/connect.h:142` | agree qwen+sonnet: the client's log string |
 | 3 | `Memory` | `app/common/connect.h:155` | agree qwen+sonnet: what it holds |
-| 3 | `Broadcast` | `app/common/connect.h:177` | agree qwen+sonnet: what it does |
 | 3 | `Clear_Marks` | `app/common/connect.h:179` | agree qwen+sonnet: what it does |
 | 3 | `Set_Name` | `app/common/connect.h:182` | agree qwen+sonnet: what it does |
 | 3 | `Set_Listener` | `app/common/connect.h:183` | agree qwen+sonnet: what it does |
@@ -30548,7 +30416,6 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 3 | `TargetGeneratorFlagEntryStruct` | `app/common/target_generator_summary.cpp:65` | agree qwen+sonnet; was TargetGeneratorFlagStruct: neutral (D10) |
 | 3 | `Set_Blocking` | `app/common/tcpconn.cpp:19` | agree qwen+sonnet: what it does (no caller) |
 | 3 | `TCPConnectionClass::Get_Manager` | `app/common/tcpconn.cpp:578` | agree qwen+sonnet: what it returns |
-| 3 | `Close` | `app/common/tcpconn.h:49` | agree qwen+sonnet: describes what it does |
 | 3 | `Get_Manager` | `app/common/tcpconn.h:53` | agree qwen+sonnet: what it returns |
 | 3 | `Encrypt` | `app/common/tcpconn.h:57` | agree qwen+sonnet: what it holds |
 | 3 | `Get_Completed_Connection` | `app/common/tcpconn.h:79` | agree qwen+sonnet; was Pump_Pending: what it does |
@@ -30710,13 +30577,13 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 3 | `Subscribe` | `app/packets/gameedit/pkgekv.h:34` | agree qwen+sonnet: (2 gen) / the client's Print text 'Subscribe=' |
 | 3 | `transform` | `app/packets/gameedit/pkgeobj.h:87` | agree qwen+sonnet: what it is |
 | 3 | `Transform` | `app/packets/gameedit/pkgeobj.h:95` | agree qwen+sonnet: GameEditorMove's new transform |
-| 3 | `GameEditorRequestPlanetUnitTypesPacketClass` | `app/packets/gameedit/pkgeplan.h:22` | agree qwen+sonnet: (2 gen) / the client's Print text 'GameEditorRequestPlanetUnitTypes {' and the UnknownPacketBaseClass convention |
+| 3 | `GameEditorRequestPlanetUnitTypesPacketClass` | `app/packets/gameedit/pkgeplan.h:22` | agree qwen+sonnet: (2 gen) / the client's Print text 'GameEditorRequestPlanetUnitTypes {' and the VirtualPacketClass convention |
 | 3 | `GameEditorRequestPlanetUnitTypesPacketClass` | `app/packets/gameedit/pkgeplan.h:25` | agree qwen+sonnet |
 | 3 | `UnitType` | `app/packets/gameedit/pkgeplan.h:61` | agree qwen+sonnet: (2 gen) / the client's Print text 'UnitType=' |
 | 3 | `GameID` | `app/packets/gameedit/pkgeremove.h:31` | agree qwen+sonnet: (2 gen) / the client's Print text 'GameID=' |
-| 3 | `GameEditorSaveSectorPacketClass` | `app/packets/gameedit/pkgesave.h:21` | agree qwen+sonnet: (2 gen) / the client's Print text 'GameEditorSaveSector {' and the UnknownPacketBaseClass convention |
+| 3 | `GameEditorSaveSectorPacketClass` | `app/packets/gameedit/pkgesave.h:21` | agree qwen+sonnet: (2 gen) / the client's Print text 'GameEditorSaveSector {' and the VirtualPacketClass convention |
 | 3 | `GameEditorSaveSectorPacketClass` | `app/packets/gameedit/pkgesave.h:24` | agree qwen+sonnet |
-| 3 | `GameEditorSectorSavedPacketClass` | `app/packets/gameedit/pkgesave.h:34` | agree qwen+sonnet: (2 gen) / the client's Print text 'GameEditorSectorSaved' and the UnknownPacketBaseClass convention |
+| 3 | `GameEditorSectorSavedPacketClass` | `app/packets/gameedit/pkgesave.h:34` | agree qwen+sonnet: (2 gen) / the client's Print text 'GameEditorSectorSaved' and the VirtualPacketClass convention |
 | 3 | `GameEditorSectorSavedPacketClass` | `app/packets/gameedit/pkgesave.h:37` | agree qwen+sonnet |
 | 3 | `Success` | `app/packets/gameedit/pkgesave.h:45` | agree qwen+sonnet: (2 gen) / the client's Print text 'Success=' |
 | 3 | `Relationship` | `app/packets/pk_player_object_relationship.h:39` | agree qwen+sonnet: what it holds |
@@ -30925,9 +30792,9 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 3 | `LoginPacketClass` | `app/packets/pklogin.h:25` | agree qwen+sonnet: neutral (D10) |
 | 3 | `Ticket` | `app/packets/pklogin.h:34` | agree qwen+sonnet: what it holds |
 | 3 | `Name` | `app/packets/pklogin.h:37` | agree qwen+sonnet: neutral (D10) |
-| 3 | `LogoffPacketClass` | `app/packets/pklogoff.h:21` | agree qwen+sonnet: (2 gen) / the client's Print text 'Logoff' and the UnknownPacketBaseClass convention |
+| 3 | `LogoffPacketClass` | `app/packets/pklogoff.h:21` | agree qwen+sonnet: (2 gen) / the client's Print text 'Logoff' and the VirtualPacketClass convention |
 | 3 | `LogoffPacketClass` | `app/packets/pklogoff.h:24` | agree qwen+sonnet |
-| 3 | `LogoffRequestPacketClass` | `app/packets/pklogoff.h:37` | agree qwen+sonnet: (2 gen) / the client's Print text 'Logoff Request {' and the UnknownPacketBaseClass convention |
+| 3 | `LogoffRequestPacketClass` | `app/packets/pklogoff.h:37` | agree qwen+sonnet: (2 gen) / the client's Print text 'Logoff Request {' and the VirtualPacketClass convention |
 | 3 | `LogoffRequestPacketClass` | `app/packets/pklogoff.h:40` | agree qwen+sonnet |
 | 3 | `HulkGameID` | `app/packets/pkloothulkpermission.h:32` | agree qwen+sonnet: (2 gen) / the client's Print text 'HulkGameID=' |
 | 3 | `Flags` | `app/packets/pkloungenpc.h:28` | agree qwen+sonnet: what 0x6987A0 reads it as |
@@ -31149,11 +31016,11 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 3 | `VerbListPacketClass` | `app/packets/pkverbrequest.h:46` | agree qwen+sonnet |
 | 3 | `Verbs` | `app/packets/pkverbrequest.h:55` | agree qwen+sonnet: (2 gen) / the client's Print text 'Verbs=' |
 | 3 | `Drops` | `app/packets/pkverbrequest.h:71` | agree qwen+sonnet: (2 gen) / the client's Print text 'Drops=' (the first string it prints) |
-| 3 | `VersionRequestPacketClass` | `app/packets/pkversionrequest.h:22` | agree qwen+sonnet: (2 gen) / the client's Print text 'VersionRequest {' and the UnknownPacketBaseClass convention |
+| 3 | `VersionRequestPacketClass` | `app/packets/pkversionrequest.h:22` | agree qwen+sonnet: (2 gen) / the client's Print text 'VersionRequest {' and the VirtualPacketClass convention |
 | 3 | `VersionRequestPacketClass` | `app/packets/pkversionrequest.h:25` | agree qwen+sonnet |
 | 3 | `Major` | `app/packets/pkversionrequest.h:32` | agree qwen+sonnet: (2 gen) / the client's Print text 'Major=' |
 | 3 | `Minor` | `app/packets/pkversionrequest.h:33` | agree qwen+sonnet: (2 gen) / the client's Print text 'Minor=' |
-| 3 | `VersionResponsePacketClass` | `app/packets/pkversionrequest.h:37` | agree qwen+sonnet: (2 gen) / the client's Print text 'VersionResponse {' and the UnknownPacketBaseClass convention |
+| 3 | `VersionResponsePacketClass` | `app/packets/pkversionrequest.h:37` | agree qwen+sonnet: (2 gen) / the client's Print text 'VersionResponse {' and the VirtualPacketClass convention |
 | 3 | `VersionResponsePacketClass` | `app/packets/pkversionrequest.h:40` | agree qwen+sonnet |
 | 3 | `Status` | `app/packets/pkversionrequest.h:47` | agree qwen+sonnet: (2 gen) / the client's Print text 'Status=' |
 | 3 | `WarpPacketClass` | `app/packets/pkwarpindex.h:23` | agree qwen+sonnet: Net-7's opcode name WARP (the Net-7 opcode table; no structure check) |
@@ -32114,8 +31981,8 @@ The thunk order: retail's decorated name hashes into its slot of LINK's thunk ta
 | thunk A | 361 |
 | thunk B | 4 |
 | thunk C | 29 |
-| thunk confirmed | 210 |
-| thunk probable | 234 |
+| thunk confirmed | 245 |
+| thunk probable | 238 |
 | thunk probable (ClientClass 0x728300 hits too) | 1 |
 | thunk probable (slot 0x40EE67, bucket 8133, 5 candidates tried) | 1 |
 
@@ -32321,6 +32188,8 @@ The thunk order: retail's decorated name hashes into its slot of LINK's thunk ta
 | probable | `Peek_Client` | `app/client/co_data.h:41` |
 | probable | `Peek_Inv_Data` | `app/shared/auxdata/delta.h:84` |
 | probable | `Peek_Inv_Data` | `app/shared/auxdata/delta.h:128` |
+| probable | `Peek_Packet` | `app/common/connect.h:112` |
+| probable | `Peek_Packet` | `app/common/connect.h:174` |
 | probable | `Peek_Render_Object` | `app/shared/unknown_45a090.h:22` |
 | probable | `Play_Body_Animation` | `app/client/avatar.h:152` |
 | probable | `Play_Footstep_Sound` | `app/client/avatar.h:93` |
@@ -32333,6 +32202,7 @@ The thunk order: retail's decorated name hashes into its slot of LINK's thunk ta
 | probable | `Queue_Set_Hidden` | `app/client/ui_mesh.h:63` |
 | probable | `Queue_Speech` | `app/client/charview.h:156` |
 | probable | `Quit` | `app/client/tasks/tsk_login.h:114` |
+| probable | `Receive_Packet` | `app/common/connect.h:175` |
 | probable | `Recolor_Asset` | `app/shared/enbassetmgr.h:43` |
 | probable | `Recolor_HLOD` | `app/shared/enbassetmgr.h:39` |
 | probable | `Recolor_Mesh` | `app/shared/enbassetmgr.h:38` |
@@ -32358,6 +32228,7 @@ The thunk order: retail's decorated name hashes into its slot of LINK's thunk ta
 | probable | `Scroll_Down` | `app/client/ui_chat_window.h:64` |
 | probable | `Scroll_Up` | `app/client/ui_chat_window.h:63` |
 | probable | `Scroll_Up` | `app/client/ui_shard.h:32` |
+| probable | `Send_Packet_To_All` | `app/common/connect.h:177` |
 | probable | `Set` | `app/shared/accel.h:16` |
 | probable | `Set_Avoidance` | `app/shared/px_wrapper.h:47` |
 | probable | `Set_Beard_Color` | `app/client/avatar.h:182` |

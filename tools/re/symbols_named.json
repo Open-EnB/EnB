@@ -21738,7 +21738,7 @@
  },
  {
   "address": "0x52B330",
-  "symbol": "?Close_Channel@VirtualPacketClass@@UAE_NXZ",
+  "symbol": "?Is_Final@VirtualPacketClass@@UAE_NXZ",
   "evidence": "thunk-order class name VirtualPacketClass (binary.md 5.11): 16 of 41 slots, 0.013 expected by chance, run 2026-12-04 TA; was UnknownPacketBaseClass::Close_Channel",
   "replaces": "?Close_Channel@UnknownPacketBaseClass@@UAE_NXZ"
  },
@@ -21756,7 +21756,7 @@
  },
  {
   "address": "0x821BB0",
-  "symbol": "?Receive@ForwardingConnectionClass@@UAEPAVVirtualPacketClass@@XZ",
+  "symbol": "?Receive_Packet@ForwardingConnectionClass@@UAEPAVVirtualPacketClass@@XZ",
   "evidence": "thunk-order class name VirtualPacketClass (binary.md 5.11): 16 of 41 slots, 0.013 expected by chance, run 2026-12-04 TA; was ForwardingConnectionClass::Receive",
   "replaces": "?Receive@ForwardingConnectionClass@@UAEPAVUnknownPacketBaseClass@@XZ"
  },
@@ -21768,25 +21768,25 @@
  },
  {
   "address": "0x821FB0",
-  "symbol": "?Peek@BufferedConnectionClass@@UAEPAVVirtualPacketClass@@XZ",
+  "symbol": "?Peek_Packet@BufferedConnectionClass@@UAEPAVVirtualPacketClass@@XZ",
   "evidence": "thunk-order class name VirtualPacketClass (binary.md 5.11): 16 of 41 slots, 0.013 expected by chance, run 2026-12-04 TA; was BufferedConnectionClass::Peek",
   "replaces": "?Peek@BufferedConnectionClass@@UAEPAVUnknownPacketBaseClass@@XZ"
  },
  {
   "address": "0x821FF0",
-  "symbol": "?Receive@BufferedConnectionClass@@UAEPAVVirtualPacketClass@@XZ",
+  "symbol": "?Receive_Packet@BufferedConnectionClass@@UAEPAVVirtualPacketClass@@XZ",
   "evidence": "thunk-order class name VirtualPacketClass (binary.md 5.11): 16 of 41 slots, 0.013 expected by chance, run 2026-12-04 TA; was BufferedConnectionClass::Receive",
   "replaces": "?Receive@BufferedConnectionClass@@UAEPAVUnknownPacketBaseClass@@XZ"
  },
  {
   "address": "0x8223D0",
-  "symbol": "?Peek@ConnectionManagerClass@@UAEPAVVirtualPacketClass@@_N@Z",
+  "symbol": "?Peek_Packet@ConnectionManagerClass@@UAEPAVVirtualPacketClass@@_N@Z",
   "evidence": "thunk-order class name VirtualPacketClass (binary.md 5.11): 16 of 41 slots, 0.013 expected by chance, run 2026-12-04 TA; was ConnectionManagerClass::Peek",
   "replaces": "?Peek@ConnectionManagerClass@@UAEPAVUnknownPacketBaseClass@@_N@Z"
  },
  {
   "address": "0x822490",
-  "symbol": "?Get_Packet@ConnectionManagerClass@@UAEPAVVirtualPacketClass@@_N@Z",
+  "symbol": "?Receive_Packet@ConnectionManagerClass@@UAEPAVVirtualPacketClass@@_N@Z",
   "evidence": "thunk-order class name VirtualPacketClass (binary.md 5.11): 16 of 41 slots, 0.013 expected by chance, run 2026-12-04 TA; was ConnectionManagerClass::Get_Packet",
   "replaces": "?Get_Packet@ConnectionManagerClass@@UAEPAVUnknownPacketBaseClass@@_N@Z"
  },
@@ -21798,7 +21798,7 @@
  },
  {
   "address": "0x822550",
-  "symbol": "?Broadcast@ConnectionManagerClass@@UAEHPAVVirtualPacketClass@@@Z",
+  "symbol": "?Send_Packet_To_All@ConnectionManagerClass@@UAEHPAVVirtualPacketClass@@@Z",
   "evidence": "thunk-order class name VirtualPacketClass (binary.md 5.11): 16 of 41 slots, 0.013 expected by chance, run 2026-12-04 TA; was ConnectionManagerClass::Broadcast",
   "replaces": "?Broadcast@ConnectionManagerClass@@UAEHPAVUnknownPacketBaseClass@@@Z"
  },
@@ -21816,7 +21816,7 @@
  },
  {
   "address": "0x823300",
-  "symbol": "?Receive@NullConnectionClass@@UAEPAVVirtualPacketClass@@XZ",
+  "symbol": "?Receive_Packet@NullConnectionClass@@UAEPAVVirtualPacketClass@@XZ",
   "evidence": "thunk-order class name VirtualPacketClass (binary.md 5.11): 16 of 41 slots, 0.013 expected by chance, run 2026-12-04 TA; was NullConnectionClass::Receive",
   "replaces": "?Receive@NullConnectionClass@@UAEPAVUnknownPacketBaseClass@@XZ"
  },
@@ -21828,7 +21828,7 @@
  },
  {
   "address": "0x8236D0",
-  "symbol": "?Receive@StreamConnectionClass@@UAEPAVVirtualPacketClass@@XZ",
+  "symbol": "?Receive_Packet@StreamConnectionClass@@UAEPAVVirtualPacketClass@@XZ",
   "evidence": "thunk-order class name VirtualPacketClass (binary.md 5.11): 16 of 41 slots, 0.013 expected by chance, run 2026-12-04 TA; was StreamConnectionClass::Receive",
   "replaces": "?Receive@StreamConnectionClass@@UAEPAVUnknownPacketBaseClass@@XZ"
  },
@@ -21840,7 +21840,7 @@
  },
  {
   "address": "0x824350",
-  "symbol": "?Receive@LogConnectionClass@@UAEPAVVirtualPacketClass@@XZ",
+  "symbol": "?Receive_Packet@LogConnectionClass@@UAEPAVVirtualPacketClass@@XZ",
   "evidence": "thunk-order class name VirtualPacketClass (binary.md 5.11): 16 of 41 slots, 0.013 expected by chance, run 2026-12-04 TA; was LogConnectionClass::Receive",
   "replaces": "?Receive@LogConnectionClass@@UAEPAVUnknownPacketBaseClass@@XZ"
  },
@@ -21864,7 +21864,7 @@
  },
  {
   "address": "0x824E20",
-  "symbol": "?Receive@RateConnectionClass@@UAEPAVVirtualPacketClass@@XZ",
+  "symbol": "?Receive_Packet@RateConnectionClass@@UAEPAVVirtualPacketClass@@XZ",
   "evidence": "thunk-order class name VirtualPacketClass (binary.md 5.11): 16 of 41 slots, 0.013 expected by chance, run 2026-12-04 TA; was RateConnectionClass::Receive",
   "replaces": "?Receive@RateConnectionClass@@UAEPAVUnknownPacketBaseClass@@XZ"
  },
@@ -21876,7 +21876,7 @@
  },
  {
   "address": "0x825300",
-  "symbol": "?Receive@PacketStatsConnection@@UAEPAVVirtualPacketClass@@XZ",
+  "symbol": "?Receive_Packet@PacketStatsConnection@@UAEPAVVirtualPacketClass@@XZ",
   "evidence": "thunk-order class name VirtualPacketClass (binary.md 5.11): 16 of 41 slots, 0.013 expected by chance, run 2026-12-04 TA; was PacketStatsConnection::Receive",
   "replaces": "?Receive@PacketStatsConnection@@UAEPAVUnknownPacketBaseClass@@XZ"
  },
@@ -21888,7 +21888,7 @@
  },
  {
   "address": "0x8266A0",
-  "symbol": "?Receive@MemoryConnectionClass@@UAEPAVVirtualPacketClass@@XZ",
+  "symbol": "?Receive_Packet@MemoryConnectionClass@@UAEPAVVirtualPacketClass@@XZ",
   "evidence": "thunk-order class name VirtualPacketClass (binary.md 5.11): 16 of 41 slots, 0.013 expected by chance, run 2026-12-04 TA; was MemoryConnectionClass::Receive",
   "replaces": "?Receive@MemoryConnectionClass@@UAEPAVUnknownPacketBaseClass@@XZ"
  },
@@ -21900,7 +21900,7 @@
  },
  {
   "address": "0x82DB30",
-  "symbol": "?Receive@UDPConnectionClass@@UAEPAVVirtualPacketClass@@XZ",
+  "symbol": "?Receive_Packet@UDPConnectionClass@@UAEPAVVirtualPacketClass@@XZ",
   "evidence": "thunk-order class name VirtualPacketClass (binary.md 5.11): 16 of 41 slots, 0.013 expected by chance, run 2026-12-04 TA; was UDPConnectionClass::Receive",
   "replaces": "?Receive@UDPConnectionClass@@UAEPAVUnknownPacketBaseClass@@XZ"
  },
@@ -21940,5 +21940,107 @@
   "evidence": "thunk-order class name VirtualPacketClass (binary.md 5.11): 16 of 41 slots, 0.013 expected by chance, run 2026-12-04 TA; was ??_7UnknownPacketBaseClass@@6B@",
   "replaces": "??_7UnknownPacketBaseClass@@6B@",
   "kind": "vtable"
+ },
+ {
+  "address": "0x726B50",
+  "symbol": "?Close@ConnectionClass@@UAE_NXZ",
+  "evidence": "thunk-order method name (binary.md 5.11): the connection family's override groups, run 2026-12-04 TA (Send_Packet 5 of 5, Receive_Packet 6 of 6, Close 4 of 4; Peek_Packet, Receive_Packet(bool), Send_Packet_To_All, Is_Final probable); was ConnectionClass::Disconnect",
+  "replaces": "?Disconnect@ConnectionClass@@UAE_NXZ"
+ },
+ {
+  "address": "0x821CD0",
+  "symbol": "?Send_Packet@ForwardingConnectionClass@@UAE_NPAVPacketClass@@@Z",
+  "evidence": "thunk-order method name (binary.md 5.11): the connection family's override groups, run 2026-12-04 TA (Send_Packet 5 of 5, Receive_Packet 6 of 6, Close 4 of 4; Peek_Packet, Receive_Packet(bool), Send_Packet_To_All, Is_Final probable); was ForwardingConnectionClass::Send_Message",
+  "replaces": "?Send_Message@ForwardingConnectionClass@@UAE_NPAVPacketClass@@@Z"
+ },
+ {
+  "address": "0x821DD0",
+  "symbol": "?Close@ForwardingConnectionClass@@UAE_NXZ",
+  "evidence": "thunk-order method name (binary.md 5.11): the connection family's override groups, run 2026-12-04 TA (Send_Packet 5 of 5, Receive_Packet 6 of 6, Close 4 of 4; Peek_Packet, Receive_Packet(bool), Send_Packet_To_All, Is_Final probable); was ForwardingConnectionClass::Disconnect",
+  "replaces": "?Disconnect@ForwardingConnectionClass@@UAE_NXZ"
+ },
+ {
+  "address": "0x8232E0",
+  "symbol": "?Send_Packet@NullConnectionClass@@UAE_NPAVPacketClass@@@Z",
+  "evidence": "thunk-order method name (binary.md 5.11): the connection family's override groups, run 2026-12-04 TA (Send_Packet 5 of 5, Receive_Packet 6 of 6, Close 4 of 4; Peek_Packet, Receive_Packet(bool), Send_Packet_To_All, Is_Final probable); was NullConnectionClass::Send_Message",
+  "replaces": "?Send_Message@NullConnectionClass@@UAE_NPAVPacketClass@@@Z"
+ },
+ {
+  "address": "0x823570",
+  "symbol": "?Send_Packet@StreamConnectionClass@@UAE_NPAVPacketClass@@@Z",
+  "evidence": "thunk-order method name (binary.md 5.11): the connection family's override groups, run 2026-12-04 TA (Send_Packet 5 of 5, Receive_Packet 6 of 6, Close 4 of 4; Peek_Packet, Receive_Packet(bool), Send_Packet_To_All, Is_Final probable); was StreamConnectionClass::Send_Message",
+  "replaces": "?Send_Message@StreamConnectionClass@@UAE_NPAVPacketClass@@@Z"
+ },
+ {
+  "address": "0x824270",
+  "symbol": "?Send_Packet@LogConnectionClass@@UAE_NPAVPacketClass@@@Z",
+  "evidence": "thunk-order method name (binary.md 5.11): the connection family's override groups, run 2026-12-04 TA (Send_Packet 5 of 5, Receive_Packet 6 of 6, Close 4 of 4; Peek_Packet, Receive_Packet(bool), Send_Packet_To_All, Is_Final probable); was LogConnectionClass::Send_Message",
+  "replaces": "?Send_Message@LogConnectionClass@@UAE_NPAVPacketClass@@@Z"
+ },
+ {
+  "address": "0x824CF0",
+  "symbol": "?Send_Packet@RateConnectionClass@@UAE_NPAVPacketClass@@@Z",
+  "evidence": "thunk-order method name (binary.md 5.11): the connection family's override groups, run 2026-12-04 TA (Send_Packet 5 of 5, Receive_Packet 6 of 6, Close 4 of 4; Peek_Packet, Receive_Packet(bool), Send_Packet_To_All, Is_Final probable); was RateConnectionClass::Send_Message",
+  "replaces": "?Send_Message@RateConnectionClass@@UAE_NPAVPacketClass@@@Z"
+ },
+ {
+  "address": "0x825220",
+  "symbol": "?Send_Packet@PacketStatsConnection@@UAE_NPAVPacketClass@@@Z",
+  "evidence": "thunk-order method name (binary.md 5.11): the connection family's override groups, run 2026-12-04 TA (Send_Packet 5 of 5, Receive_Packet 6 of 6, Close 4 of 4; Peek_Packet, Receive_Packet(bool), Send_Packet_To_All, Is_Final probable); was PacketStatsConnection::Send_Message",
+  "replaces": "?Send_Message@PacketStatsConnection@@UAE_NPAVPacketClass@@@Z"
+ },
+ {
+  "address": "0x826550",
+  "symbol": "?Send_Packet@MemoryConnectionClass@@UAE_NPAVPacketClass@@@Z",
+  "evidence": "thunk-order method name (binary.md 5.11): the connection family's override groups, run 2026-12-04 TA (Send_Packet 5 of 5, Receive_Packet 6 of 6, Close 4 of 4; Peek_Packet, Receive_Packet(bool), Send_Packet_To_All, Is_Final probable); was MemoryConnectionClass::Send_Message",
+  "replaces": "?Send_Message@MemoryConnectionClass@@UAE_NPAVPacketClass@@@Z"
+ },
+ {
+  "address": "0x8267C0",
+  "symbol": "?Close@MemoryConnectionClass@@UAE_NXZ",
+  "evidence": "thunk-order method name (binary.md 5.11): the connection family's override groups, run 2026-12-04 TA (Send_Packet 5 of 5, Receive_Packet 6 of 6, Close 4 of 4; Peek_Packet, Receive_Packet(bool), Send_Packet_To_All, Is_Final probable); was MemoryConnectionClass::Disconnect",
+  "replaces": "?Disconnect@MemoryConnectionClass@@UAE_NXZ"
+ },
+ {
+  "address": "0x829960",
+  "symbol": "?Close@TCPConnectionClass@@UAE_NXZ",
+  "evidence": "thunk-order method name (binary.md 5.11): the connection family's override groups, run 2026-12-04 TA (Send_Packet 5 of 5, Receive_Packet 6 of 6, Close 4 of 4; Peek_Packet, Receive_Packet(bool), Send_Packet_To_All, Is_Final probable); was TCPConnectionClass::Disconnect",
+  "replaces": "?Disconnect@TCPConnectionClass@@UAE_NXZ"
+ },
+ {
+  "address": "0x829A10",
+  "symbol": "?Close_Connection@TCPConnectionClass@@QAEXXZ",
+  "evidence": "thunk-order method name (binary.md 5.11): the connection family's override groups, run 2026-12-04 TA (Send_Packet 5 of 5, Receive_Packet 6 of 6, Close 4 of 4; Peek_Packet, Receive_Packet(bool), Send_Packet_To_All, Is_Final probable); was TCPConnectionClass::Close",
+  "replaces": "?Close@TCPConnectionClass@@QAEXXZ"
+ },
+ {
+  "address": "0x82D3B0",
+  "symbol": "?Close@UDPConnectionClass@@UAE_NXZ",
+  "evidence": "thunk-order method name (binary.md 5.11): the connection family's override groups, run 2026-12-04 TA (Send_Packet 5 of 5, Receive_Packet 6 of 6, Close 4 of 4; Peek_Packet, Receive_Packet(bool), Send_Packet_To_All, Is_Final probable); was UDPConnectionClass::Disconnect",
+  "replaces": "?Disconnect@UDPConnectionClass@@UAE_NXZ"
+ },
+ {
+  "address": "0x82D980",
+  "symbol": "?Send_Packet@UDPConnectionClass@@UAE_NPAVPacketClass@@@Z",
+  "evidence": "thunk-order method name (binary.md 5.11): the connection family's override groups, run 2026-12-04 TA (Send_Packet 5 of 5, Receive_Packet 6 of 6, Close 4 of 4; Peek_Packet, Receive_Packet(bool), Send_Packet_To_All, Is_Final probable); was UDPConnectionClass::Send_Message",
+  "replaces": "?Send_Message@UDPConnectionClass@@UAE_NPAVPacketClass@@@Z"
+ },
+ {
+  "address": "0x89AB70",
+  "symbol": "?Is_Final@LogoffPacketClass@@UAE_NXZ",
+  "evidence": "thunk-order method name (binary.md 5.11): the connection family's override groups, run 2026-12-04 TA (Send_Packet 5 of 5, Receive_Packet 6 of 6, Close 4 of 4; Peek_Packet, Receive_Packet(bool), Send_Packet_To_All, Is_Final probable); was LogoffPacketClass::Close_Channel",
+  "replaces": "?Close_Channel@LogoffPacketClass@@UAE_NXZ"
+ },
+ {
+  "address": "0x89B2F0",
+  "symbol": "?Is_Final@Packet_00BBClass@@UAE_NXZ",
+  "evidence": "thunk-order method name (binary.md 5.11): the connection family's override groups, run 2026-12-04 TA (Send_Packet 5 of 5, Receive_Packet 6 of 6, Close 4 of 4; Peek_Packet, Receive_Packet(bool), Send_Packet_To_All, Is_Final probable); was Packet_00BBClass::Close_Channel",
+  "replaces": "?Close_Channel@Packet_00BBClass@@UAE_NXZ"
+ },
+ {
+  "address": "0x8A1710",
+  "symbol": "?Is_Final@RemovePacketClass@@UAE_NXZ",
+  "evidence": "thunk-order method name (binary.md 5.11): the connection family's override groups, run 2026-12-04 TA (Send_Packet 5 of 5, Receive_Packet 6 of 6, Close 4 of 4; Peek_Packet, Receive_Packet(bool), Send_Packet_To_All, Is_Final probable); was RemovePacketClass::Close_Channel",
+  "replaces": "?Close_Channel@RemovePacketClass@@UAE_NXZ"
  }
 ]

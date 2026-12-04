@@ -29,7 +29,7 @@ public:
 	virtual int Get_Data_Size();	// +0x0C 0x8A18D0
 	virtual int Print(char *buffer, int len);	// +0x10 0x8A18F0
 	virtual int Get_Channel() { return(Channel); }	// +0x18 0x8A16F0
-	virtual bool Close_Channel() { return(true); }	// +0x24 0x8A1710
+	virtual bool Is_Final() { return(true); }	// +0x24 0x8A1710
 
 	int GameID;	// +0x0C  // NAME 3 agree qwen+sonnet: (2 gen) / the client's Print text 'GameID='
 	int Channel;	// +0x10	// NAME 3 agree qwen+sonnet; was Unknown10

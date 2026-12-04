@@ -43,7 +43,7 @@ struct PacketHeaderClass	// NAME 1: describes what it is
 
 // A message built from a packet (VirtualPacketClass::Encode) or handed to the factory: 0x22C bytes (the
 // factory 0x8696C0 makes one on its stack). The payload is a LinearBuffer over the bytes after
-// the header; +0x20..+0x29 are the UDP connection's send parameters (Send_Message 0x82D980).
+// the header; +0x20..+0x29 are the UDP connection's send parameters (Send_Packet 0x82D980).
 class PacketClass  // NAME 5: thunk order A, binary.md 5.11
 {
 public:
@@ -115,7 +115,7 @@ public:
 	virtual int Get_Channel() { return(-1); }			// +0x18 0x52B2D0  // NAME 2: Send_Packet's use (udpconn.cpp)
 	virtual int Get_Priority() { return(0); }			// +0x1C 0x52B2F0  // NAME 2: Send_Packet's use
 	virtual bool Is_Reliable() { return(true); }		// +0x20 0x52B310  // NAME 2: Send_Packet's use
-	virtual bool Close_Channel() { return(false); }		// +0x24 0x52B330  // NAME 2: Send_Packet's use
+	virtual bool Is_Final() { return(false); }			// +0x24 0x52B330  // NAME 5 thunk confirmed; was Close_Channel: the base's and LogoffPacketClass's slots (52 candidates, 7e-6 expected by chance); the hashed channel is closed after the send
 
 	ConnectionClass *Connection;	// +0x04 the connection it came from (Receive sets it)  // NAME 2: what it holds
 	int Serial;						// +0x08 (the global 0xBF4128)  // NAME 2: what it holds

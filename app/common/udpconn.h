@@ -57,13 +57,13 @@ public:
 	static CritSec Lock;	// 0xBE96A0 (atexit 0x82C630, guarded: a static member)  // NAME 2: what it guards
 	UDPConnectionClass(CordCon *con, CordMgr *mgr);							// 0x82CBF0
 	virtual ~UDPConnectionClass();											// +0x00 0x82C950 / 0x82CDC0
-	virtual bool Send_Message(PacketClass *packet);					// +0x04 0x82D980
-	virtual bool Send_Packet(VirtualPacketClass *packet);						// +0x08 0x82DA20
-	virtual VirtualPacketClass *Receive();										// +0x0C 0x82DB30
+	virtual bool Send_Packet(VirtualPacketClass *packet);						// +0x08 0x82DA20  // NAME 5 thunk confirmed [packet 2]
+	virtual bool Send_Packet(PacketClass *packet);					// +0x04 0x82D980  // NAME 5 thunk confirmed [packet 2]; was Send_Message
+	virtual VirtualPacketClass *Receive_Packet();										// +0x0C 0x82DB30  // NAME 5 thunk confirmed; was Receive
 	virtual unsigned int Get_Address();									// +0x10 0x82D190: the CordCon's address
 	virtual bool Connect(bool wait);									// +0x14 0x82D1B0
 	virtual bool Is_Connected();										// +0x18 0x82D320
-	virtual bool Disconnect();											// +0x1C 0x82D3B0
+	virtual bool Close();											// +0x1C 0x82D3B0  // NAME 5 thunk confirmed; was Disconnect
 	virtual bool Is_Dead();												// +0x20 0x82D390
 	virtual bool Get_Stats(float *out_rate, float *in_rate, float *round_trip, float *window, float *in_flight, float *quality, int *idle);	// +0x2C 0x82D060
 
@@ -75,7 +75,7 @@ public:
 	void Unknown_82DCB0();											// 0x82DCB0: no caller (Name = "unknown")  // NAME 1 [Unknown_82DCB0]: no caller, no string
 
 	Dictionary<UDPChannelKeyClass, UDPChannelClass> Channels;	// +0x08 NAME 2: the hashed channels
-	RateClass InRate;		// +0x40 NAME 2: the bytes in (Receive's samples)
+	RateClass InRate;		// +0x40 NAME 2: the bytes in (Receive_Packet's samples)
 	RateClass OutRate;		// +0x54 NAME 2: the bytes out
 
 	int LastOut;					// +0x68 NAME 2: the CordCon's BytesSent_ at the last sample

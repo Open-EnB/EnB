@@ -446,7 +446,7 @@ void LoginTaskClass::Process_Packets()
 {
 	if (GlobalConnection) {
 		VirtualPacketClass *packet;
-		while ((packet = GlobalConnection->Receive()) != NULL) {
+		while ((packet = GlobalConnection->Receive_Packet()) != NULL) {
 			packet->Process_Packet(this);
 			delete packet;
 		}
@@ -921,7 +921,7 @@ bool LoginTaskClass::Unknown_64()
 void LoginTaskClass::Close_Global_Connection()
 {
 	if (GlobalConnection) {
-		GlobalConnection->Disconnect();
+		GlobalConnection->Close();
 		delete GlobalConnection;
 		GlobalConnection = NULL;
 		Connected = false;
