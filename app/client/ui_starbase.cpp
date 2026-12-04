@@ -2782,7 +2782,7 @@ void StarbaseInterface::Unknown_63CA50(int id, const Matrix3D &transform, int fl
 		// (Set_Color: +0x494's colour, then +0x4A4 copied from it)
 		savatar->Unknown34 = object->Get_Guild_Rank();
 	} else {
-		savatar->Unknown24 = ""; savatar->Avatar->Unknown318.size(); savatar->Avatar->Unknown318.size();	// device (D302): dead-read, holds 0x63CA50 (two; the client calls the string's assign out of line here; assign("") does not, D3)
+		savatar->Unknown24 = ""; savatar->Avatar->Unknown318.size();	// device (D302): dead-read, holds 0x63CA50 (one, with the closing Message_Info's two Get_Desc() arguments; the client calls the string's assign out of line here; assign("") does not, D3)
 	}
 	savatar->Unknown18 = flags;
 	if (flags & 1) savatar->Avatar->Unknown_784F60(true); else savatar->Avatar->Unknown_784F60(false);
@@ -2799,7 +2799,7 @@ void StarbaseInterface::Unknown_63CA50(int id, const Matrix3D &transform, int fl
 	if (flags & 0x40) {
 		savatar->Avatar->Unknown_7896B0(2);
 	}
-	Message_Info("Sbase", "", __FILE__, __LINE__, "(%s) Adding avatar %s in room %d", UnknownC0.D->Avatar->Desc.First_Name, savatar->Avatar->Desc.First_Name, Room);
+	Message_Info("Sbase", "", __FILE__, __LINE__, "(%s) Adding avatar %s in room %d", UnknownC0.D->Avatar->Get_Desc()->First_Name, savatar->Avatar->Get_Desc()->First_Name, Room);
 }
 
 
