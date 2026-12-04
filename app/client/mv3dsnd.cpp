@@ -112,36 +112,36 @@ Movie3DSoundClass::Movie3DSoundClass(INIClass &ini, const char *section)
 		strcat(entry_section, "\\");
 		strcat(entry_section, entry);
 		if (ini.Get_String(entry_section, "Name", "", entry, 255)) {
-			char bone[256];
+			char bone[256];	// NAME 5 string: the ini key "Bone"
 			ini.Get_String(entry_section, "Bone", "", bone, 255);
 			fps = ini.Get_Float(entry_section, "FPS", 15.0f);
-			float time = ini.Get_Float(entry_section, "Time", 0.0f);
-			float duration = ini.Get_Float(entry_section, "Duration", -1.0f);
-			float drop_off_radius = ini.Get_Float(entry_section, "DropOffRadius", -1.0f);
-			float volume = ini.Get_Float(entry_section, "Volume", -1.0f);
-			float priority = ini.Get_Float(entry_section, "Priority", -1.0f);
-			float pitch_speed = ini.Get_Float(entry_section, "PitchSpeed", -1.0f);
-			float pitch_change = ini.Get_Float(entry_section, "PitchChange", 1.0f);
-			int playback_rate = ini.Get_Int(entry_section, "PlaybackRate", 0);
+			float time = ini.Get_Float(entry_section, "Time", 0.0f);	// NAME 5 string: the ini key "Time"
+			float duration = ini.Get_Float(entry_section, "Duration", -1.0f);	// NAME 5 string: the ini key "Duration"
+			float drop_off_radius = ini.Get_Float(entry_section, "DropOffRadius", -1.0f);	// NAME 5 string: the ini key "DropOffRadius"
+			float volume = ini.Get_Float(entry_section, "Volume", -1.0f);	// NAME 5 string: the ini key "Volume"
+			float priority = ini.Get_Float(entry_section, "Priority", -1.0f);	// NAME 5 string: the ini key "Priority"
+			float pitch_speed = ini.Get_Float(entry_section, "PitchSpeed", -1.0f);	// NAME 5 string: the ini key "PitchSpeed"
+			float pitch_change = ini.Get_Float(entry_section, "PitchChange", 1.0f);	// NAME 5 string: the ini key "PitchChange"
+			int playback_rate = ini.Get_Int(entry_section, "PlaybackRate", 0);	// NAME 5 string: the ini key "PlaybackRate"
 			bool loop = ini.Get_Bool(entry_section, "Loop", time != 0.0f ? false : true);	// NAME 5 string: the ini key "Loop"
-			bool mono = ini.Get_Bool(entry_section, "Mono", false);
-			char anims[256];
+			bool mono = ini.Get_Bool(entry_section, "Mono", false);	// NAME 5 string: the ini key "Mono"
+			char anims[256];	// NAME 2 builder: the "Anim" key's list of animation ids
 			ini.Get_String(entry_section, "Anim", "1", anims, 255);
-			for (char *token = strtok(anims, ", 	"); token != NULL; token = strtok(NULL, ", 	")) {
-				int id = atoi(token);
-				MeshSoundListClass *list = Get_Sound_List(id);
+			for (char *token = strtok(anims, ", 	"); token != NULL; token = strtok(NULL, ", 	")) {	// NAME 2 builder
+				int id = atoi(token);	// NAME 2 builder: the animation id
+				MeshSoundListClass *list = Get_Sound_List(id);	// NAME 2 builder
 
 				if (list == NULL) {
 					list = new MeshSoundListClass;
 					Add(list, id);
 				}
-				char key[256];
+				char key[256];	// NAME 2 builder: the per-id key ("Time%d", "Duration%d")
 				sprintf(key, "Time%d", id);
-				int start = ini.Get_Float(entry_section, key, time) * fps;
+				int start = ini.Get_Float(entry_section, key, time) * fps;	// NAME 2 builder: the start frame
 				sprintf(key, "Duration%d", id);
-				float length = ini.Get_Float(entry_section, key, duration);
-				int end = (length > 0.0) ? length * fps + start : -1.0f;
-				MeshSoundClass *sound = new MeshSoundClass(entry, bone);
+				float length = ini.Get_Float(entry_section, key, duration);	// NAME 2 builder: the "Duration%d" seconds
+				int end = (length > 0.0) ? length * fps + start : -1.0f;	// NAME 2 builder: the end frame
+				MeshSoundClass *sound = new MeshSoundClass(entry, bone);	// NAME 2 builder
 				list->Sounds.Add_Head(&sound->Node);
 				sound->Set_Start_Frame(start);
 				if (end > 0.0f) {
