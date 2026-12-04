@@ -887,7 +887,7 @@ void MFDInterface::Set_SP_Percent(UIMFDValueStruct &value, bool as_float)
 	DeltaContainer *aux = (DeltaContainer *)value.Target->AuxData;
 	if (aux != NULL) {
 
-		DeltaInterpolator *percent = Unknown_Find_Set_Field<DeltaInterpolator>(aux, "ShieldPercent");
+		DeltaInterpolator *percent = Unknown_Find_Set_Field<DeltaInterpolator>(aux, "ShieldPercent");	// NAME 2 builder: the ShieldPercent field
 		if (percent != NULL) {
 			DurationClass time(value.Target->Get_Client()->CurrentTime);	// NAME 2 builder: the target's client time
 

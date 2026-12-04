@@ -347,7 +347,7 @@ void UIAnalyzeClass::Unknown_60()
 			Unknown_545610();
 			DeltaTemplate<UnknownB013ECEnum> *mode = Unknown_Find_Set_Field<DeltaTemplate<UnknownB013ECEnum> >(Unknown10C, "Mode");  // NAME 2 builder [mode_name, mode]
 			if (mode != NULL) {
-				bool analyze = mode->Get_Value() == 2;
+				bool analyze = mode->Get_Value() == 2;	// NAME 2 builder: whether the item's Mode is analysis (2)
 				const char *result = NULL;
 				const char *text;
 				const char *sound;
@@ -585,7 +585,7 @@ void UIAnalyzeClass::Unknown_545610()
 	}
 	const char *go = NULL;
 	DeltaTemplate<UnknownB013ECEnum> *mode = Unknown_Find_Set_Field<DeltaTemplate<UnknownB013ECEnum> >(Unknown10C, "Mode"); InterfaceMesh->Peek_Mesh_Object();  // NAME 2 builder	// device (D302): dead-read x1, holds 0x545610 (the Mode Cast 0x546920 out of line; by string under D29's header too)
-	bool analyze = (mode && mode->Get_Value() == 2);
+	bool analyze = (mode && mode->Get_Value() == 2);	// NAME 2 builder: whether the item's Mode is analysis (2)
 	if (analyze) {
 		Unknown_544C50(8, true, Unknown_B796A8[11]);
 		Unknown_544C50(9, true, Unknown_B796A8[12]);
@@ -698,7 +698,7 @@ void UIAnalyzeClass::Unknown_546000()
 // @0x546090
 void UIAnalyzeClass::Show_Failure_Message()
 {
-	DeltaString *failure = Unknown_Find_Set_Field<DeltaString>(Unknown10C, "FailureMessage");
+	DeltaString *failure = Unknown_Find_Set_Field<DeltaString>(Unknown10C, "FailureMessage");	// NAME 2 builder: the FailureMessage field
 	if (failure) {
 		if (strcmp(failure->Get(), "") != 0) {
 			Unknown_544C50(7, true, failure->Get());
