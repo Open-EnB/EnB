@@ -256,7 +256,7 @@ public:
 	void Unknown_6FE1E0();								// 0x6FE1E0 the damage state: the damage sounds of a type-1 object, the shield or hull and the four quadrants' levels (+0x104) into the model
 	Unknown8CClass *Unknown_6F5090();					// 0x6F5090 the +0x8C object, made on first use (0x73FDB0 asks for it)
 
-	void Unknown_6FEAC0();								// 0x6FEAC0 the damage state back to level 1 (no caller in the client: 0x6FCB70 calls it and inlines it)
+	void Unknown_6FEAC0();								// 0x6FEAC0 the damage state back to level 1 (no caller in the client: 0x6FCB70 calls it and inlines it)  // NAME 1 neutral: a placeholder kept (not testable against the thunk order; Reset_Damage_State proposed)
 	void Unknown_7009A0(bool on, bool force);			// 0x7009A0  // NAME 2 [on, force]: what it tests
 	void Get_Bounding_Sphere(SphereClass *sphere);			// 0x6FEC40 (FAIL_IF '!sphere', l.2232): the bounding sphere in slot +0x28's frame	// NAME 3 agree qwen+sonnet; was Unknown_6FEC40
 	void Unknown_6FEEE0(const RelationshipClass &relationship);	// 0x6FEEE0: sets +0x12C and emits PlayerObjectRelationshipChangeEvent
