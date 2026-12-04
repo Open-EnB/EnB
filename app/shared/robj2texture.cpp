@@ -51,7 +51,7 @@ RObj2Texture::~RObj2Texture()
 }
 
 // @0x497700
-// NOT EXACT (attempts.py 0x497700): slots only: the client's frame 0xA4 and instructions (masked 0: back assigned inside the copy block loads its surface after copy's), hidden / pitch, width and this / height in other stack slots (the blocks around the viewport, the back-buffer copy and the lock loop give the size)
+
 TextureClass *RObj2Texture::Render_TextureMap(RenderObjClass *robj, const SphereClass *sphere)
 {
 	WWPROFILE("RObj2Texture::Render_TextureMap");
@@ -124,37 +124,40 @@ TextureClass *RObj2Texture::Render_TextureMap(RenderObjClass *robj, const Sphere
 
 	SurfaceClass *back;	// NAME 2 builder
 	SurfaceClass *copy;
-	{
-		back = DX8Wrapper::_Get_DX8_Back_Buffer(0);
-		SurfaceClass::SurfaceDescription desc;
-		back->Get_Description(desc);
-		copy = new SurfaceClass(width, height, desc.Format);
-		RECT rect;
-		rect.right = width;
-		rect.left = 0;
-		rect.top = 0;
-		rect.bottom = height;
-		DX8Wrapper::_Copy_DX8_Rects(back->Peek_D3D_Surface(), &rect, 1, copy->Peek_D3D_Surface(), NULL);
-	}
-
-	SurfaceClass *surface = new SurfaceClass(width, height, WW3D_FORMAT_A8R8G8B8);
-	surface->Copy(0, 0, 0, 0, width, height, copy);
+	SurfaceClass *surface;
 	{
 		int pitch;
-		unsigned char *bits = (unsigned char *)surface->Lock(&pitch);
-		for (int y = 0; y < height; y++) {
-			unsigned char *pixel = bits;
-			for (int x = 0; x < width; x++) {
-				if (pixel[0] == 0 && pixel[1] == 0 && pixel[2] == 0) {
-					pixel[3] = 0;
-				} else {
-					pixel[3] = 0xFF;
-				}
-				pixel += 4;
-			}
-			bits += pitch;
+		{
+			back = DX8Wrapper::_Get_DX8_Back_Buffer(0);
+			SurfaceClass::SurfaceDescription desc;
+			back->Get_Description(desc);
+			copy = new SurfaceClass(width, height, desc.Format);
+			RECT rect;
+			rect.right = width;
+			rect.left = 0;
+			rect.top = 0;
+			rect.bottom = height;
+			DX8Wrapper::_Copy_DX8_Rects(back->Peek_D3D_Surface(), &rect, 1, copy->Peek_D3D_Surface(), NULL);
 		}
-		surface->Unlock();
+
+		surface = new SurfaceClass(width, height, WW3D_FORMAT_A8R8G8B8);
+		surface->Copy(0, 0, 0, 0, width, height, copy);
+		{
+			unsigned char *bits = (unsigned char *)surface->Lock(&pitch);
+			for (int y = 0; y < height; y++) {
+				unsigned char *pixel = bits;
+				for (int x = 0; x < width; x++) {
+					if (pixel[0] == 0 && pixel[1] == 0 && pixel[2] == 0) {
+						pixel[3] = 0;
+					} else {
+						pixel[3] = 0xFF;
+					}
+					pixel += 4;
+				}
+				bits += pitch;
+			}
+			surface->Unlock();
+		}
 	}
 
 	TextureClass *texture = new TextureClass(surface);
@@ -213,6 +216,6 @@ TextureClass *Create_Projector_Render_Target(int width, int height)
 ** - Render_TextureMap: the camera backs off along its own Z axis (Translate_Z: the client adds a 0.0f kept in memory
 **   to the X and Y translation, the identity's 0 * radius, and the radius itself to Z; light_tm's Translate_X / _Y
 **   are the same family), and the viewport is scaled member by member (the client's multiply order: Min.X, Max.X,
-**   Min.Y, Max.Y). NOT EXACT 0x497700: order-only, its stack slots in another order (the frame size comes from the blocks
-**   around the back-buffer copy and the lock loop).
+**   Min.Y, Max.Y). The block from the back-buffer copy through Unlock scopes the pitch so the two surface allocations
+**   use the same exception-cleanup slot as the scene and proxy allocations.
 */

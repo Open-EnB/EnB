@@ -231,6 +231,9 @@
 "??0TextureClass@@QAE@IIW4WW3DFormat@@W4MipCountType@@W4PoolType@TextureBaseClass@@_N@Z": [
 "0x94B240"
 ],
+"??0TextureClass@@QAE@PAVSurfaceClass@@W4MipCountType@@@Z": [
+"0x94B5B0"
+],
 "??0TextureClass@@QAE@PBD0W4MipCountType@@W4WW3DFormat@@_N@Z": [
 "0x94B3D0"
 ],
@@ -1214,6 +1217,9 @@
 "?Load_File@ArgvClass@@SA_NPBD@Z": [
 "0x9CFB00"
 ],
+"?Lock@SurfaceClass@@QAEPAXPAH@Z": [
+"0x94D780"
+],
 "?Log_DX8_ErrorCode@@YAXI@Z": [
 "0x921140"
 ],
@@ -1252,6 +1258,9 @@
 ],
 "?Next@WWProfileIterator@@QAEXXZ": [
 "0x9EB9D0"
+],
+"?Normalize_Coordinates@WW3D@@SAXHHAAM0@Z": [
+"0x918260"
 ],
 "?Normalize_Weights@HAnimComboClass@@QAE_NXZ": [
 "0x931970"
@@ -1910,6 +1919,9 @@
 "?Unknown_Restore_Device@WW3D@@SA?AW4WW3DErrorType@@XZ": [
 "0x9179D0"
 ],
+"?Unlock@SurfaceClass@@QAEXXZ": [
+"0x94D7E0"
+],
 "?Unregister_Thread_ID@@YAXKPAD@Z": [
 "0x9CE670"
 ],
@@ -1951,6 +1963,9 @@
 ],
 "?_Create_DX8_Texture@DX8Wrapper@@SAPAUIDirect3DTexture8@@PAUIDirect3DSurface8@@W4MipCountType@@@Z": [
 "0x925CC0"
+],
+"?_Get_DX8_Back_Buffer@DX8Wrapper@@SAPAVSurfaceClass@@I@Z": [
+"0x926720"
 ],
 "?_Get_Total_Locked_Surface_Count@TextureBaseClass@@SAHXZ": [
 "0x94C980"
