@@ -49,7 +49,7 @@ void VerbManagerClass::On_Verb_List(int game_id, const std::set<VerbEnum> *verbs
 	if (found != Windows.end()) {
 		WindowListType *windows = (*found).second;
 		for (WindowListType::iterator it = windows->begin(); it != windows->end(); it++) {
-			(*it)->Unknown_658F40(verbs);
+			(*it)->Set_Verbs(*verbs);
 			windows->erase(it);
 		}
 	}
@@ -62,7 +62,7 @@ void VerbManagerClass::On_Verb_Update(int game_id, const std::set<VerbEnum> *add
 	if (found != Windows.end()) {
 		WindowListType *windows = (*found).second;
 		for (WindowListType::const_iterator it = windows->begin(); it != windows->end(); it++) {	// NAME 2 builder: the walk over the game id's windows
-			(*it)->Unknown_659010(adds, drops);
+			(*it)->Update_Verbs(*adds, *drops);
 		}
 
 	}

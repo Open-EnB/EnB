@@ -298,7 +298,7 @@ void VerbInterface::Set_Client_Object(ClientObjectClass *set_target)
 }
 
 
-void VerbInterface::Unknown_658F40(const std::set<VerbEnum> *verbs)
+void VerbInterface::Set_Verbs(const std::set<VerbEnum> &verbs)
 {
 	bool is_active = Is_Active();
 
@@ -311,7 +311,7 @@ void VerbInterface::Unknown_658F40(const std::set<VerbEnum> *verbs)
 	if (is_active) {
 		Deactivate();
 	}
-	for (std::set<VerbEnum>::const_iterator it = verbs->begin(); it != verbs->end(); it++) {
+	for (std::set<VerbEnum>::const_iterator it = verbs.begin(); it != verbs.end(); it++) {	// NAME 2 builder: the walk over the set
 		Add_Verb_Button(*it);
 	}
 	if (is_active) {
@@ -320,20 +320,20 @@ void VerbInterface::Unknown_658F40(const std::set<VerbEnum> *verbs)
 }
 
 
-void VerbInterface::Unknown_659010(const std::set<VerbEnum> *adds, const std::set<VerbEnum> *drops)
+void VerbInterface::Update_Verbs(const std::set<VerbEnum> &adds, const std::set<VerbEnum> &drops)
 {
 	bool is_active = Is_Active();
 	if (is_active) {
 		Deactivate();
 	}
-	for (std::set<VerbEnum>::const_iterator it = drops->begin(); it != drops->end(); it++) {
+	for (std::set<VerbEnum>::const_iterator it = drops.begin(); it != drops.end(); it++) {	// NAME 2 builder: the walk over the set
 		int arg = (*it) & 0xFFFF;
 		if (arg == 0 || arg >= 0xFFFF) {
 			arg = 0xFFFF;
 		}
 		Update_Verb((VerbEnum)(Verb_Type(*it) + arg));
 	}
-	for (std::set<VerbEnum>::const_iterator it2 = adds->begin(); it2 != adds->end(); it2++) {
+	for (std::set<VerbEnum>::const_iterator it2 = adds.begin(); it2 != adds.end(); it2++) {	// NAME 2 builder: the walk over the set
 		Add_Verb_Button(*it2);
 	}
 	if (is_active) {

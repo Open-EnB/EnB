@@ -49,8 +49,8 @@ public:
 	virtual void Set_Client_Object(ClientObjectClass *set_target);	// +0x88 0x658C90 (the target; slot +0x0C of the second base calls it with 0)  // NAME 5 thunk [set_target 3 agree]: what it holds / thunk order probable, binary.md 5.11
 	virtual void Unknown_Watch_0C() { Set_Client_Object(NULL); }	// second base's +0x0C 0x658220
 
-	void Unknown_658F40(const std::set<VerbEnum> *verbs);	// 0x658F40 (for each verb Add_Verb)  // NAME 3 agree qwen+sonnet [verbs]: VERB_LIST's field
-	void Unknown_659010(const std::set<VerbEnum> *adds, const std::set<VerbEnum> *drops);	// 0x659010 (drops first: each one's button disabled; then adds as 0x658F40)  // NAME 1 [adds, drops]: VERB_UPDATE's fields
+	void Set_Verbs(const std::set<VerbEnum> &verbs);	// 0x658F40 (for each verb Add_Verb)  // NAME 5 thunk probable [verbs 3]; was Unknown_658F40 taking a pointer: the const reference hashes into the slot (chance 0.0024)
+	void Update_Verbs(const std::set<VerbEnum> &adds, const std::set<VerbEnum> &drops);	// 0x659010 (drops first: each one's button disabled; then adds as 0x658F40)  // NAME 5 thunk probable [adds 2, drops 2]; was Unknown_659010 taking pointers: VERB_UPDATE's fields, both const references (chance 0.021)
 	ClientObjectClass *Get_Object() { return(Object); }	// NAME 2 builder; was Get_Target: GClass's slot +0x48 is Get_Target (thunk order), which this would override with another return type
 	UIVerbButtonClass *Find_Button(VerbEnum verb);		// 0x6591F0  // NAME 3 agree qwen+sonnet: what it does
 	void Add_Verb_Button(VerbEnum verb);						// 0x659240 (makes the button if there is none)	// NAME 5 thunk probable; was Add_Verb

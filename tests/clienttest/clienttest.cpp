@@ -1391,11 +1391,11 @@ static int Verb_Calls = 0;
 static int Verb_Game_ID = 0;
 static std::set<VerbEnum> Verb_Set;
 // The verb manager is the real one (verbmanager.cpp); the window it hands the verbs to is a fake object whose
-// VerbInterface::Unknown_658F40 (ui_verb.cpp) is this stand-in, which records what the manager passed on.
-void VerbInterface::Unknown_658F40(const std::set<VerbEnum> *verbs)
+// VerbInterface::Set_Verbs (ui_verb.cpp) is this stand-in, which records what the manager passed on.
+void VerbInterface::Set_Verbs(const std::set<VerbEnum> &verbs)
 {
 	Verb_Calls++;
-	Verb_Set = *verbs;
+	Verb_Set = verbs;
 	Trace("stub VerbManagerClass::Unknown_81F780 %d, %d verbs", Verb_Game_ID, (int)Verb_Set.size());
 }
 

@@ -22162,5 +22162,17 @@
   "symbol": "?Describe@DebugConnection@@UAEHPAVPacketClass@@PBD@Z",
   "evidence": "thunk-order class name DebugConnection (binary.md 5.11): 6 of 8 slots, 9e-14 expected by chance among 1.86M names, run 2026-12-04 TA; was LogConnectionClass::Describe",
   "replaces": "?Describe@LogConnectionClass@@UAEHPAVPacketClass@@PBD@Z"
+ },
+ {
+  "address": "0x658F40",
+  "symbol": "?Set_Verbs@VerbInterface@@QAEXABV?$set@W4VerbEnum@@U?$less@W4VerbEnum@@@std@@V?$allocator@W4VerbEnum@@@3@@std@@@Z",
+  "evidence": "run 2026-12-04 AP3 (SL G6): the thunk order (binary.md 5.11): slot 0x410262 near part with the const reference (pointer > reference), agreed name, chance 0.0024",
+  "replaces": "?Unknown_658F40@VerbInterface@@QAEXPBV?$set@W4VerbEnum@@U?$less@W4VerbEnum@@@std@@V?$allocator@W4VerbEnum@@@3@@std@@@Z"
+ },
+ {
+  "address": "0x659010",
+  "symbol": "?Update_Verbs@VerbInterface@@QAEXABV?$set@W4VerbEnum@@U?$less@W4VerbEnum@@@std@@V?$allocator@W4VerbEnum@@@3@@std@@0@Z",
+  "evidence": "run 2026-12-04 AP3 (SL G6): the thunk order (binary.md 5.11): slot 0x4119BE near part with both parameters const references, agreed name in the class family, chance 0.021",
+  "replaces": "?Unknown_659010@VerbInterface@@QAEXPBV?$set@W4VerbEnum@@U?$less@W4VerbEnum@@@std@@V?$allocator@W4VerbEnum@@@3@@std@@0@Z"
  }
 ]

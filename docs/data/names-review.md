@@ -7,11 +7,11 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 
 | Score | Meaning | Names | Of them in the old form |
 |---|---|---|---|
-| 5 | the client names it (a string, RTTI, an assert, `__FILE__`, the thunk order) | 1978 | 647 |
+| 5 | the client names it (a string, RTTI, an assert, `__FILE__`, the thunk order) | 1980 | 647 |
 | 4 | unused | 0 | 0 |
 | 3 | two models agree, and the name follows the conventions | 6300 | 0 |
-| 2 | one namer's description of what it is or does | 7344 | 3188 |
-| 1 | does not describe: a placeholder, a filler name (untagged declarations score 1 too: declcensus.py) | 18361 | 5145 |
+| 2 | one namer's description of what it is or does | 7349 | 3188 |
+| 1 | does not describe: a placeholder, a filler name (untagged declarations score 1 too: declcensus.py) | 18353 | 5143 |
 
 ## For review (score 3 and below)
 
@@ -13839,8 +13839,6 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown1E4` | `app/client/ui_verb.cpp:187` | untagged neutral name |
 | 1 | `Unknown_81F6A0` | `app/client/ui_verb.cpp:270` | untagged neutral name |
 | 1 | `Unknown_81F610` | `app/client/ui_verb.cpp:294` | untagged neutral name |
-| 1 | `Unknown_658F40` | `app/client/ui_verb.cpp:301` | untagged neutral name |
-| 1 | `Unknown_659010` | `app/client/ui_verb.cpp:323` | untagged neutral name |
 | 1 | `Unknown_496AE0` | `app/client/ui_verb.cpp:402` | untagged neutral name |
 | 1 | `Unknown64` | `app/client/ui_verb.cpp:405` | untagged neutral name |
 | 1 | `Unknown_6870E0` | `app/client/ui_verb.cpp:405` | untagged neutral name |
@@ -13859,10 +13857,6 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown_54` | `app/client/ui_verb.h:44` | untagged neutral name |
 | 1 | `Unknown_60` | `app/client/ui_verb.h:47` | untagged neutral name |
 | 1 | `Unknown_Watch_0C` | `app/client/ui_verb.h:50` | untagged neutral name |
-| 1 | `Unknown_658F40` | `app/client/ui_verb.h:52` | untagged neutral name |
-| 1 | `adds` | `app/client/ui_verb.h:53` | VERB_UPDATE's fields |
-| 1 | `drops` | `app/client/ui_verb.h:53` | VERB_UPDATE's fields |
-| 1 | `Unknown_659010` | `app/client/ui_verb.h:53` | untagged neutral name |
 | 1 | `UnknownA0` | `app/client/ui_verb.h:61` | untagged neutral name |
 | 1 | `Unknown14` | `app/client/uiview.cpp:12` | untagged neutral name |
 | 1 | `Unknown18` | `app/client/uiview.cpp:13` | untagged neutral name |
@@ -15041,8 +15035,6 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown_81F560` | `app/client/verbmanager.cpp:25` | untagged neutral name |
 | 1 | `Unknown_81F610` | `app/client/verbmanager.cpp:32` | untagged neutral name |
 | 1 | `Unknown_81F6A0` | `app/client/verbmanager.cpp:39` | untagged neutral name |
-| 1 | `Unknown_658F40` | `app/client/verbmanager.cpp:52` | untagged neutral name |
-| 1 | `Unknown_659010` | `app/client/verbmanager.cpp:65` | untagged neutral name |
 | 1 | `game_id` | `app/client/verbmanager.h:24` | what 0x81F890 and the packet take |
 | 1 | `window` | `app/client/verbmanager.h:24` | what 0x81F890 and the packet take |
 | 1 | `Unknown_81F560` | `app/client/verbmanager.h:24` | untagged neutral name |
@@ -22717,11 +22709,16 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `Type` | `app/client/ui_verb.cpp:38` | what it holds |
 | 2 | `client` | `app/client/ui_verb.cpp:138` | builder: what it holds |
 | 2 | `old` | `app/client/ui_verb.cpp:265` | what it holds (the target before this call) |
+| 2 | `for` | `app/client/ui_verb.cpp:314` | builder: the walk over the set |
+| 2 | `for` | `app/client/ui_verb.cpp:329` | builder: the walk over the set |
+| 2 | `for` | `app/client/ui_verb.cpp:336` | builder: the walk over the set |
 | 2 | `buttons` | `app/client/ui_verb.cpp:440` | builder: parameter of Verb_Count |
 | 2 | `ui_verb.h` | `app/client/ui_verb.h:7` | d24: the header of ui_verb.cpp (the client's __FILE__ 0xB8C43C) |
 | 2 | `Start_Flash` | `app/client/ui_verb.h:30` | what it does |
 | 2 | `Stop_Flash` | `app/client/ui_verb.h:31` | what it does |
 | 2 | `Process_Input` | `app/client/ui_verb.h:48` | d24: override of the NAME 5 virtual |
+| 2 | `adds` | `app/client/ui_verb.h:53` | builder: parameter of Update_Verbs |
+| 2 | `drops` | `app/client/ui_verb.h:53` | builder: parameter of Update_Verbs |
 | 2 | `Get_Object` | `app/client/ui_verb.h:54` | builder; was Get_Target: GClass's slot +0x48 is Get_Target (thunk order), which this would override with another return type |
 | 2 | `Update_Verb` | `app/client/ui_verb.h:57` | what it does |
 | 2 | `camera` | `app/client/uiview.cpp:233` | builder: the view's camera (slot +0x54) |
@@ -29831,7 +29828,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 3 | `Get_Verb` | `app/client/ui_verb.h:29` | agree qwen+sonnet: what it does |
 | 3 | `HasFlashed` | `app/client/ui_verb.h:34` | agree qwen+sonnet; was Flashed: what it holds |
 | 3 | `set_target` | `app/client/ui_verb.h:49` | agree: parameter of Set_Client_Object |
-| 3 | `verbs` | `app/client/ui_verb.h:52` | agree qwen+sonnet: VERB_LIST's field |
+| 3 | `verbs` | `app/client/ui_verb.h:52` | agree: parameter of Set_Verbs |
 | 3 | `Find_Button` | `app/client/ui_verb.h:55` | agree qwen+sonnet: what it does |
 | 3 | `Clear_Buttons` | `app/client/ui_verb.h:58` | agree qwen+sonnet: what it does |
 | 3 | `Mesh` | `app/client/ui_verb.h:60` | agree qwen+sonnet; was InterfaceMesh: ui_group.cpp's |
@@ -32040,7 +32037,7 @@ The thunk order: retail's decorated name hashes into its slot of LINK's thunk ta
 | thunk B | 4 |
 | thunk C | 29 |
 | thunk confirmed | 339 |
-| thunk probable | 238 |
+| thunk probable | 240 |
 | thunk probable (ClientClass 0x728300 hits too) | 1 |
 | thunk probable (slot 0x40EE67, bucket 8133, 5 candidates tried) | 1 |
 
@@ -32317,6 +32314,7 @@ The thunk order: retail's decorated name hashes into its slot of LINK's thunk ta
 | probable | `Set_Value` | `app/shared/kv_pair.h:35` |
 | probable | `Set_Value` | `app/shared/kv_pair.h:86` |
 | probable | `Set_Value` | `app/shared/kv_pair_string.h:35` |
+| probable | `Set_Verbs` | `app/client/ui_verb.h:52` |
 | probable | `Show_Message_Button` | `app/client/ui_chat_panel.h:95` |
 | probable | `Start_Flashing` | `app/client/gadget.h:106` |
 | probable | `Stop_Flashing` | `app/client/gadget.h:107` |
@@ -32347,6 +32345,7 @@ The thunk order: retail's decorated name hashes into its slot of LINK's thunk ta
 | probable | `Update_Selection` | `app/client/ui_avsel.h:34` |
 | probable | `Update_Slider` | `app/client/chat_window.h:76` |
 | probable | `Update_Target_Button` | `app/client/ui_playeropt.h:46` |
+| probable | `Update_Verbs` | `app/client/ui_verb.h:53` |
 | probable | `Wrap_Text` | `app/client/textgadg.h:88` |
 | probable | `Zoom` | `app/client/galaxy_map_focal_point.h:37` |
 | probable | `module` | `app/client/camctrl_emote.h:19` |
