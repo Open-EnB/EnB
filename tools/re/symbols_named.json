@@ -21590,5 +21590,11 @@
   "symbol": "?safe_cast@@YAPAVDeltaMoney@@PAVDeltaItem@@@Z",
   "evidence": "C34 (run 2026-12-03 eve): the money field is the class DeltaMoney (AH's thunk order test: its constructor, destructor, Set, operator= and the Find / safe_cast copies of it sit on their slots, 6 of 6; none as DeltaTemplate<MoneyType>); the source's name of the same function",
   "replaces": "?safe_cast@@YAPAV?$DeltaTemplate@VMoneyType@@@@PAVDeltaItem@@@Z"
+ },
+ {
+  "address": "0x5B6DB0",
+  "symbol": "?Find_Valid@@YAPBVUIManuListClass@@PAVAuxDataClass@@ABVAuxDataName@@@Z",
+  "evidence": "ui_manu's list finds call auxdata.h's shared set find (0x5B6DB0 is its instantiation for UIManuListClass; the file-local Unknown_Find_Set_List is gone); the source's name of the same function",
+  "replaces": "?Unknown_Find_Set_List@@YAPAVUIManuListClass@@PAVDeltaContainer@@ABVAuxDataName@@@Z"
  }
 ]
