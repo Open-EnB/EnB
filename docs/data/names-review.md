@@ -10,8 +10,8 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 5 | the client names it (a string, RTTI, an assert, `__FILE__`, the thunk order) | 1818 | 661 |
 | 4 | unused | 0 | 0 |
 | 3 | two models agree, and the name follows the conventions | 6312 | 0 |
-| 2 | one namer's description of what it is or does | 7125 | 3218 |
-| 1 | does not describe: a placeholder, a filler name (untagged declarations score 1 too: declcensus.py) | 18632 | 5169 |
+| 2 | one namer's description of what it is or does | 7113 | 3218 |
+| 1 | does not describe: a placeholder, a filler name (untagged declarations score 1 too: declcensus.py) | 18626 | 5169 |
 
 ## For review (score 3 and below)
 
@@ -7845,6 +7845,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown_Find_Set_Field` | `app/client/ui_attrb.cpp:273` | untagged neutral name |
 | 1 | `Unknown_Find_Changed_Field_By_Name` | `app/client/ui_attrb.cpp:275` | untagged neutral name |
 | 1 | `Unknown_10` | `app/client/ui_attrb.cpp:311` | untagged neutral name |
+| 1 | `Unknown_Get_Set_Field` | `app/client/ui_attrb.cpp:336` | untagged neutral name |
 | 1 | `ui_attrb.h` | `app/client/ui_attrb.h:4` | provisional header name for ui_attrb.cpp |
 | 1 | `client` | `app/client/ui_attrb.h:22` | what 0x549AA0 passes |
 | 1 | `mesh` | `app/client/ui_attrb.h:22` | what 0x549AA0 passes |
@@ -7858,24 +7859,24 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown_547570` | `app/client/ui_attrb.h:31` | untagged neutral name |
 | 1 | `field` | `app/client/ui_attrb.h:32` | neutral: parameter of Set_Level_Text |
 | 1 | `style` | `app/client/ui_attrb.h:32` | neutral: parameter of Set_Level_Text |
-| 1 | `Unknown90` | `app/client/ui_attrb.h:41` | untagged neutral name |
-| 1 | `UnknownA4` | `app/client/ui_attrb.h:46` | untagged neutral name |
-| 1 | `UnknownAC` | `app/client/ui_attrb.h:48` | untagged neutral name |
-| 1 | `Unknown5BB320Class` | `app/client/ui_attrb.h:58` | untagged neutral name |
-| 1 | `client` | `app/client/ui_attrb.h:61` | as BioInterface's |
-| 1 | `key` | `app/client/ui_attrb.h:64` | InterfaceClass's |
-| 1 | `list` | `app/client/ui_attrb.h:65` | neutral: parameter of skill |
-| 1 | `index` | `app/client/ui_attrb.h:65` | neutral: parameter of skill |
-| 1 | `Unknown_548D60` | `app/client/ui_attrb.h:65` | untagged neutral name |
-| 1 | `UnknownB0` | `app/client/ui_attrb.h:69` | untagged neutral name |
-| 1 | `UnknownBC` | `app/client/ui_attrb.h:72` | untagged neutral name |
-| 1 | `UnknownC0` | `app/client/ui_attrb.h:73` | untagged neutral name |
-| 1 | `UnknownC4` | `app/client/ui_attrb.h:74` | untagged neutral name |
-| 1 | `UnknownC8` | `app/client/ui_attrb.h:75` | untagged neutral name |
-| 1 | `UnknownCC` | `app/client/ui_attrb.h:76` | untagged neutral name |
-| 1 | `UnknownD0` | `app/client/ui_attrb.h:77` | untagged neutral name |
-| 1 | `UnknownD4` | `app/client/ui_attrb.h:78` | untagged neutral name |
-| 1 | `UnknownD8` | `app/client/ui_attrb.h:79` | untagged neutral name |
+| 1 | `Unknown90` | `app/client/ui_attrb.h:40` | untagged neutral name |
+| 1 | `UnknownA4` | `app/client/ui_attrb.h:45` | untagged neutral name |
+| 1 | `UnknownAC` | `app/client/ui_attrb.h:47` | untagged neutral name |
+| 1 | `Unknown5BB320Class` | `app/client/ui_attrb.h:57` | untagged neutral name |
+| 1 | `client` | `app/client/ui_attrb.h:60` | as BioInterface's |
+| 1 | `key` | `app/client/ui_attrb.h:63` | InterfaceClass's |
+| 1 | `list` | `app/client/ui_attrb.h:64` | neutral: parameter of skill |
+| 1 | `index` | `app/client/ui_attrb.h:64` | neutral: parameter of skill |
+| 1 | `Unknown_548D60` | `app/client/ui_attrb.h:64` | untagged neutral name |
+| 1 | `UnknownB0` | `app/client/ui_attrb.h:68` | untagged neutral name |
+| 1 | `UnknownBC` | `app/client/ui_attrb.h:71` | untagged neutral name |
+| 1 | `UnknownC0` | `app/client/ui_attrb.h:72` | untagged neutral name |
+| 1 | `UnknownC4` | `app/client/ui_attrb.h:73` | untagged neutral name |
+| 1 | `UnknownC8` | `app/client/ui_attrb.h:74` | untagged neutral name |
+| 1 | `UnknownCC` | `app/client/ui_attrb.h:75` | untagged neutral name |
+| 1 | `UnknownD0` | `app/client/ui_attrb.h:76` | untagged neutral name |
+| 1 | `UnknownD4` | `app/client/ui_attrb.h:77` | untagged neutral name |
+| 1 | `UnknownD8` | `app/client/ui_attrb.h:78` | untagged neutral name |
 | 1 | `Unknown_B79F04` | `app/client/ui_attrb_skill_panel.cpp:87` | neutral (D10) |
 | 1 | `Unknown5BB320Class` | `app/client/ui_attrb_skill_panel.cpp:90` | untagged neutral name |
 | 1 | `UnknownAC` | `app/client/ui_attrb_skill_panel.cpp:91` | untagged neutral name |
@@ -11105,7 +11106,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `PDACargoInterface::Unknown_60` | `app/client/ui_pda_cargo.cpp:267` | neutral |
 | 1 | `PDACargoInterface::Unknown_7C` | `app/client/ui_pda_cargo.cpp:276` | neutral |
 | 1 | `PDACargoInterface::Unknown_5D0A20` | `app/client/ui_pda_cargo.cpp:288` | neutral |
-| 1 | `Unknown_Find_Set_Field_By_String` | `app/client/ui_pda_cargo.cpp:301` | untagged neutral name |
+| 1 | `Unknown_Get_Set_Field` | `app/client/ui_pda_cargo.cpp:301` | untagged neutral name |
 | 1 | `Unknown_Find_Changed_Field_By_Name` | `app/client/ui_pda_cargo.cpp:303` | untagged neutral name |
 | 1 | `PDACargoInterface::Unknown_5D0D20` | `app/client/ui_pda_cargo.cpp:317` | neutral |
 | 1 | `Unknown_74D990` | `app/client/ui_pda_cargo.cpp:340` | untagged neutral name |
@@ -11648,7 +11649,6 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown_5E3210` | `app/client/ui_ptrade.cpp:389` | untagged neutral name |
 | 1 | `t` | `app/client/ui_ptrade.cpp:406` | neutral |
 | 1 | `Unknown_Find_Set_Field` | `app/client/ui_ptrade.cpp:406` | untagged neutral name |
-| 1 | `Unknown_Find_Set_Field_By_String` | `app/client/ui_ptrade.cpp:413` | untagged neutral name |
 | 1 | `Unknown_Is_Field_Changed` | `app/client/ui_ptrade.cpp:446` | untagged neutral name |
 | 1 | `Unknown_64A220` | `app/client/ui_ptrade.cpp:458` | untagged neutral name |
 | 1 | `Unknown_64A240` | `app/client/ui_ptrade.cpp:461` | untagged neutral name |
@@ -17175,13 +17175,6 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown_Find_Changed_Field_By_Name` | `app/shared/auxdata/auxdata.h:171` | neutral: neutral (D10), the changed find |
 | 1 | `t` | `app/shared/auxdata/auxdata.h:173` | neutral |
 | 1 | `t` | `app/shared/auxdata/auxdata.h:173` | neutral: parameter of t |
-| 1 | `Unknown_Find_Field_By_String` | `app/shared/auxdata/auxdata.h:194` | neutral: neutral (D10), the find by string |
-| 1 | `Unknown_Find_Set_Field_By_String` | `app/shared/auxdata/auxdata.h:200` | neutral: neutral (D10), the set find by string |
-| 1 | `t` | `app/shared/auxdata/auxdata.h:202` | neutral |
-| 1 | `t` | `app/shared/auxdata/auxdata.h:202` | neutral: parameter of t |
-| 1 | `Unknown_Find_Changed_Field_By_String` | `app/shared/auxdata/auxdata.h:212` | neutral: neutral (D10), the changed find by string |
-| 1 | `t` | `app/shared/auxdata/auxdata.h:214` | neutral |
-| 1 | `t` | `app/shared/auxdata/auxdata.h:214` | neutral: parameter of t |
 | 1 | `DeltaUnknownGlobal` | `app/shared/auxdata/delta.cpp:5` | untagged neutral name |
 | 1 | `UnknownGlobal` | `app/shared/auxdata/delta.cpp:5` | untagged neutral name |
 | 1 | `Unknown78` | `app/shared/auxdata/delta.cpp:11` | untagged neutral name |
@@ -17691,6 +17684,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `scale` | `app/shared/money.cpp:131` | neutral: parameter of scale |
 | 1 | `scale` | `app/shared/money.cpp:138` | neutral: parameter of money |
 | 1 | `money` | `app/shared/money.cpp:138` | neutral: parameter of money |
+| 1 | `that` | `app/shared/money.h:35` | neutral: parameter of Set |
 | 1 | `money_operators.h` | `app/shared/money_operators.h:6` | provisional, money.cpp's stem and what it declares |
 | 1 | `money` | `app/shared/money_operators.h:11` | neutral: parameter of x4F04C0 |
 | 1 | `a` | `app/shared/money_operators.h:12` | neutral: parameter of x4F0500 |
@@ -21673,10 +21667,6 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `aux` | `app/client/ui_attrb.cpp:269` | builder: the space client's aux data root |
 | 2 | `field` | `app/client/ui_attrb.cpp:271` | builder |
 | 2 | `level` | `app/client/ui_attrb.cpp:300` | builder |
-| 2 | `AttributesPanelClass::Find_Money` | `app/client/ui_attrb.cpp:318` | builder: the space client's aux data root, as the caller's |
-| 2 | `aux` | `app/client/ui_attrb.cpp:318` | builder: parameter of AttributesPanelClass::Find_Money |
-| 2 | `AttributesPanelClass::Find_XP_Debt` | `app/client/ui_attrb.cpp:324` | builder: the space client's aux data root, as the caller's |
-| 2 | `aux` | `app/client/ui_attrb.cpp:324` | builder: parameter of AttributesPanelClass::Find_XP_Debt |
 | 2 | `money` | `app/client/ui_attrb.cpp:333` | builder |
 | 2 | `field` | `app/client/ui_attrb.cpp:334` | builder |
 | 2 | `rank` | `app/client/ui_attrb.cpp:384` | builder: the avatar's Rank field (set, or changed) |
@@ -21685,12 +21675,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `value` | `app/client/ui_attrb.cpp:408` | builder: the debt's value (0 without the field) |
 | 2 | `Activate` | `app/client/ui_attrb.h:26` | d24: override of the NAME 5 virtual |
 | 2 | `Process_Input` | `app/client/ui_attrb.h:30` | d24: override of the NAME 5 virtual |
-| 2 | `Find_Money` | `app/client/ui_attrb.h:37` | builder: what they return |
-| 2 | `Find_Money` | `app/client/ui_attrb.h:37` | builder: parameter of Find_Money |
-| 2 | `aux` | `app/client/ui_attrb.h:37` | builder: parameter of Find_Money |
-| 2 | `Find_XP_Debt` | `app/client/ui_attrb.h:37` | builder: parameter of Find_Money |
-| 2 | `aux` | `app/client/ui_attrb.h:37` | builder: parameter of Find_Money |
-| 2 | `Process_Input` | `app/client/ui_attrb.h:64` | d24: override of the NAME 5 virtual |
+| 2 | `Process_Input` | `app/client/ui_attrb.h:63` | d24: override of the NAME 5 virtual |
 | 2 | `id` | `app/client/ui_attrb_skill_panel.cpp:139` | builder: the client's AvatarID |
 | 2 | `info` | `app/client/ui_attrb_skill_panel.cpp:160` | builder: what it holds |
 | 2 | `level` | `app/client/ui_attrb_skill_panel.cpp:161` | builder: what it holds |
@@ -24351,13 +24336,9 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `Unknown_Is_Field_Changed` | `app/shared/auxdata/auxdata.h:185` | builder: whether the named field changed |
 | 2 | `root` | `app/shared/auxdata/auxdata.h:185` | builder: parameter of Unknown_Is_Field_Changed |
 | 2 | `name` | `app/shared/auxdata/auxdata.h:185` | builder: parameter of Unknown_Is_Field_Changed |
-| 2 | `root` | `app/shared/auxdata/auxdata.h:194` | builder: parameter of Unknown_Find_Field_By_String |
-| 2 | `string` | `app/shared/auxdata/auxdata.h:194` | builder: parameter of Unknown_Find_Field_By_String |
-| 2 | `name` | `app/shared/auxdata/auxdata.h:196` | builder |
-| 2 | `root` | `app/shared/auxdata/auxdata.h:200` | builder: parameter of Unknown_Find_Set_Field_By_String |
-| 2 | `string` | `app/shared/auxdata/auxdata.h:200` | builder: parameter of Unknown_Find_Set_Field_By_String |
-| 2 | `root` | `app/shared/auxdata/auxdata.h:212` | builder: parameter of Unknown_Find_Changed_Field_By_String |
-| 2 | `string` | `app/shared/auxdata/auxdata.h:212` | builder: parameter of Unknown_Find_Changed_Field_By_String |
+| 2 | `Unknown_Get_Set_Field` | `app/shared/auxdata/auxdata.h:199` | builder: the set find's result, one inline level up |
+| 2 | `root` | `app/shared/auxdata/auxdata.h:199` | builder: parameter of Unknown_Get_Set_Field |
+| 2 | `name` | `app/shared/auxdata/auxdata.h:199` | builder: parameter of Unknown_Get_Set_Field |
 | 2 | `bitset.h` | `app/shared/auxdata/bitset.h:16` | d24: header name assumed from the client's bitset.cpp |
 | 2 | `Swap` | `app/shared/auxdata/bitset.h:26` | describes what it does |
 | 2 | `Is_Set` | `app/shared/auxdata/bitset.h:30` | describes what it does |
@@ -25145,6 +25126,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `money.h` | `app/shared/money.h:17` | d24: header name assumed from the client's money.cpp |
 | 2 | `value` | `app/shared/money.h:30` | builder: parameter of MoneyType |
 | 2 | `Amount_As_Text` | `app/shared/money.h:34` | what it does (the length of the placeholder it replaces: the symbol pads) |
+| 2 | `Set` | `app/shared/money.h:35` | builder: copies another MoneyType's amount |
 | 2 | `price_per_unit` | `app/shared/money.h:38` | builder: parameter of Units_Affordable |
 | 2 | `Div` | `app/shared/money.h:39` | builder: describes what it does |
 | 2 | `divisor` | `app/shared/money.h:39` | builder: parameter of Div |
@@ -28289,20 +28271,20 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 3 | `all` | `app/client/ui_attrb.h:35` | agree: parameter of Update_Rank |
 | 3 | `Update_XP_Debt` | `app/client/ui_attrb.h:36` | agree qwen+sonnet; was Unknown_547FD0: neutral |
 | 3 | `all` | `app/client/ui_attrb.h:36` | agree: parameter of Update_XP_Debt |
-| 3 | `TabMesh` | `app/client/ui_attrb.h:38` | agree qwen+sonnet; was Unknown84 |
-| 3 | `InterfaceMesh` | `app/client/ui_attrb.h:39` | agree qwen+sonnet: as pdaint.h's |
-| 3 | `Experience` | `app/client/ui_attrb.h:40` | agree qwen+sonnet: as pdaint.h's |
-| 3 | `LevelFont` | `app/client/ui_attrb.h:42` | agree qwen+sonnet; was Unknown94 |
-| 3 | `ClassNameFont` | `app/client/ui_attrb.h:43` | agree qwen+sonnet; was Unknown98 |
-| 3 | `RankFont` | `app/client/ui_attrb.h:44` | agree qwen+sonnet; was Unknown9C |
-| 3 | `CreditsFont` | `app/client/ui_attrb.h:45` | agree qwen+sonnet; was UnknownA0 |
-| 3 | `AvatarPip` | `app/client/ui_attrb.h:47` | agree qwen+sonnet: its class's |
-| 3 | `SkillPanelClass` | `app/client/ui_attrb.h:58` | agree qwen+sonnet; was Unknown548D60Class: neutral (D10), as ui_attrb_skills.cpp's |
-| 3 | `skill` | `app/client/ui_attrb.h:65` | agree qwen+sonnet: as ui_attrb_skills.cpp's |
-| 3 | `Set_Upgrade_Enabled` | `app/client/ui_attrb.h:66` | agree qwen+sonnet; was Unknown_5494E0: neutral |
-| 3 | `on` | `app/client/ui_attrb.h:66` | agree: parameter of Set_Upgrade_Enabled |
-| 3 | `UpgradeButton` | `app/client/ui_attrb.h:70` | agree qwen+sonnet; was UnknownB4 |
-| 3 | `ExitButton` | `app/client/ui_attrb.h:71` | agree qwen+sonnet; was UnknownB8 |
+| 3 | `TabMesh` | `app/client/ui_attrb.h:37` | agree qwen+sonnet; was Unknown84 |
+| 3 | `InterfaceMesh` | `app/client/ui_attrb.h:38` | agree qwen+sonnet: as pdaint.h's |
+| 3 | `Experience` | `app/client/ui_attrb.h:39` | agree qwen+sonnet: as pdaint.h's |
+| 3 | `LevelFont` | `app/client/ui_attrb.h:41` | agree qwen+sonnet; was Unknown94 |
+| 3 | `ClassNameFont` | `app/client/ui_attrb.h:42` | agree qwen+sonnet; was Unknown98 |
+| 3 | `RankFont` | `app/client/ui_attrb.h:43` | agree qwen+sonnet; was Unknown9C |
+| 3 | `CreditsFont` | `app/client/ui_attrb.h:44` | agree qwen+sonnet; was UnknownA0 |
+| 3 | `AvatarPip` | `app/client/ui_attrb.h:46` | agree qwen+sonnet: its class's |
+| 3 | `SkillPanelClass` | `app/client/ui_attrb.h:57` | agree qwen+sonnet; was Unknown548D60Class: neutral (D10), as ui_attrb_skills.cpp's |
+| 3 | `skill` | `app/client/ui_attrb.h:64` | agree qwen+sonnet: as ui_attrb_skills.cpp's |
+| 3 | `Set_Upgrade_Enabled` | `app/client/ui_attrb.h:65` | agree qwen+sonnet; was Unknown_5494E0: neutral |
+| 3 | `on` | `app/client/ui_attrb.h:65` | agree: parameter of Set_Upgrade_Enabled |
+| 3 | `UpgradeButton` | `app/client/ui_attrb.h:69` | agree qwen+sonnet; was UnknownB4 |
+| 3 | `ExitButton` | `app/client/ui_attrb.h:70` | agree qwen+sonnet; was UnknownB8 |
 | 3 | `AttrbFontSys` | `app/client/ui_attrb_skill_panel.cpp:148` | agree qwen+sonnet: neutral (D10) |
 | 3 | `client` | `app/client/ui_attrb_skills.h:20` | agree qwen+sonnet: as BioInterface's |
 | 3 | `key` | `app/client/ui_attrb_skills.h:26` | agree: parameter of Process_Input |
