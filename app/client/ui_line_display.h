@@ -28,7 +28,7 @@
 #include "..\..\wwlib\ref_ptr.h"
 #include "intrface.h"
 
-class INIClass;
+class INIClass; class SpaceClientClass;
 class Vector3;
 
 // The text object of one STR-n section is fontmanager.h's FontSys (0x4E8 bytes, constructor 0x6D47C0)
@@ -76,7 +76,7 @@ struct LineDisplayLineStruct  // NAME 2: what it holds
 class LineDisplayInterface : public InterfaceMemberClass  // NAME 5: thunk order A, binary.md 5.11
 {
 public:
-	LineDisplayInterface(ClientClass *client);										// 0x5A5410  // NAME 2 builder [client 2 builder]: the class's constructor
+	LineDisplayInterface(SpaceClientClass *client);										// 0x5A5410  // NAME 5 thunk confirmed builder [client 2 builder]: the class's constructor: ctor takes SpaceClientClass *, family 3 of 17 (sigpass) / 4 of 27 (S2) slots, chance 7.2e-11
 	virtual ~LineDisplayInterface();															// 0x5A58A0
 	virtual void One_Time();																// 0x5A5DA0: loads ephemeral.ini and fc_line_display.ini  // NAME 5 thunk confirmed; was Unknown_54: 6 of 8 hierarchy slots land, chance 4.6e-9 (FS 2026-12-04); hash-identical to Use_Time: the code (the base calls the set-up slot +0x10, MFDInterface's is a set-up body) chooses
 	virtual void Activate();																// 0x5A6500  // NAME 2 d24: override of the NAME 5 virtual

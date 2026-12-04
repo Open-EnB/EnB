@@ -23,7 +23,7 @@ class GadgetClass;
 class AvatarCreationInterface : public InterfaceMemberClass	// NAME 2 builder: the client's RTTI (0xB7B848: SignalBaseClass::MemberCallback<GadgetClass,AvatarCreationInterface,...>)
 {
 public:
-	AvatarCreationInterface(UIViewClass *view, LayerClass *layer, bool keep);	// 0x553AF0 (charview.cpp's 0x679160, mode 4: keep 0)  // NAME 1 [view, layer, keep, AvatarCreationInterface 5 rtti]: neutral
+	AvatarCreationInterface(UIViewClass *view, LayerClass &layer, bool keep);	// 0x553AF0 (charview.cpp's 0x679160, mode 4: keep 0)  // NAME 5 thunk confirmed [view, layer, keep, AvatarCreationInterface 5 rtti]: neutral: ctor takes (UIViewClass *, LayerClass &), 3 of 12 slots, chance 3.1e-8
 	virtual ~AvatarCreationInterface();					// 0x554B50 (0x554B20 the deleting one)	// NAME 2 builder
 	virtual void Update_Render();							// +0x60 0x554D60 (every frame)  // NAME 5 thunk confirmed; was Unknown_60: 19 of 25 hierarchy slots land, chance 3.7e-20 (FS 2026-12-04); hash-identical to Kill_Clear_Gadget: the code (a per-frame update) chooses
 	virtual bool Process_Input(int key);					// +0x68 0x554E80 (the events: the gadgets' ids)  // NAME 1 [key]: InterfaceMemberClass's  // NAME 2 d24: override of the NAME 5 virtual

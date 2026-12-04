@@ -33988,5 +33988,215 @@
   "evidence": "thunk order (FS, run 2026-12-04): class DynamicWindowElementGadgetClass (was DynamicElementGadgetClass) lands in 4 of 5 slots, chance 2.1e-05 (probable)",
   "kind": "vtable",
   "replaces": "??_7DynamicElementGadgetClass@@6B@"
+ },
+ {
+  "address": "0x531660",
+  "symbol": "??0ItemExaminationInterface@@QAE@PAVSpaceClientClass@@ABV?$RefCountPtr@VInvDataClass@@@@@Z",
+  "evidence": "thunk order (AE from S2 / sigpass, run 2026-12-04): ctor takes SpaceClientClass *, family 3 of 17 (sigpass) / 4 of 27 (S2) slots, chance 7.2e-11 (proven)",
+  "replaces": "??0ItemExaminationInterface@@QAE@PAVClientClass@@ABV?$RefCountPtr@VInvDataClass@@@@@Z"
+ },
+ {
+  "address": "0x5A5410",
+  "symbol": "??0LineDisplayInterface@@QAE@PAVSpaceClientClass@@@Z",
+  "evidence": "thunk order (AE from S2 / sigpass, run 2026-12-04): ctor takes SpaceClientClass *, family 3 of 17 (sigpass) / 4 of 27 (S2) slots, chance 7.2e-11 (proven)",
+  "replaces": "??0LineDisplayInterface@@QAE@PAVClientClass@@@Z"
+ },
+ {
+  "address": "0x5D7630",
+  "symbol": "??0PingInterface@@QAE@PAVSpaceClientClass@@@Z",
+  "evidence": "thunk order (AE from S2 / sigpass, run 2026-12-04): ctor takes SpaceClientClass *, family 3 of 17 (sigpass) / 4 of 27 (S2) slots, chance 7.2e-11 (proven)",
+  "replaces": "??0PingInterface@@QAE@PAVClientClass@@@Z"
+ },
+ {
+  "address": "0x553AF0",
+  "symbol": "??0AvatarCreationInterface@@QAE@PAVUIViewClass@@AAVLayerClass@@_N@Z",
+  "evidence": "thunk order (AE from S2 / sigpass, run 2026-12-04): ctor takes (UIViewClass *, LayerClass &), 3 of 12 slots, chance 3.1e-8 (proven)",
+  "replaces": "??0AvatarCreationInterface@@QAE@PAVUIViewClass@@PAVLayerClass@@_N@Z"
+ },
+ {
+  "address": "0x574710",
+  "symbol": "??0ClassSelectInterface@@QAE@PAVUIViewClass@@AAVLayerClass@@@Z",
+  "evidence": "thunk order (AE from S2 / sigpass, run 2026-12-04): ctor takes (UIViewClass *, LayerClass &), 3 of 12 slots, chance 3.1e-8 (proven)",
+  "replaces": "??0ClassSelectInterface@@QAE@PAVUIViewClass@@PAVLayerClass@@@Z"
+ },
+ {
+  "address": "0x615A50",
+  "symbol": "??0ShardInterface@@QAE@PAVUIViewClass@@AAVLayerClass@@@Z",
+  "evidence": "thunk order (AE from S2 / sigpass, run 2026-12-04): ctor takes (UIViewClass *, LayerClass &), 3 of 12 slots, chance 3.1e-8 (proven)",
+  "replaces": "??0ShardInterface@@QAE@PAVUIViewClass@@PAVLayerClass@@@Z"
+ },
+ {
+  "address": "0x596040",
+  "symbol": "?Get_Member_Slot@GroupInterface@@AAEHH@Z",
+  "evidence": "thunk order (AE from S2 / sigpass, run 2026-12-04): GroupInterface private helpers, 4 of 5 off slots, chance 4.3e-14 (proven)",
+  "replaces": "?Get_Member_Slot@GroupInterface@@QAEHH@Z"
+ },
+ {
+  "address": "0x596560",
+  "symbol": "?Remove_Member@GroupInterface@@AAEPAPAVGroupMemberInfoClass@@ABQAPAV2@@Z",
+  "evidence": "thunk order (AE from S2 / sigpass, run 2026-12-04): GroupInterface private helpers, 4 of 5 off slots, chance 4.3e-14 (proven)",
+  "replaces": "?Remove_Member@GroupInterface@@QAEPAPAVGroupMemberInfoClass@@ABQAPAV2@@Z"
+ },
+ {
+  "address": "0x5979A0",
+  "symbol": "?Is_Formation_Available@GroupInterface@@AAE_NXZ",
+  "evidence": "thunk order (AE from S2 / sigpass, run 2026-12-04): GroupInterface private helpers, 4 of 5 off slots, chance 4.3e-14 (proven)",
+  "replaces": "?Is_Formation_Available@GroupInterface@@QAE_NXZ"
+ },
+ {
+  "address": "0x597A60",
+  "symbol": "?Is_In_Formation@GroupInterface@@AAE_NXZ",
+  "evidence": "thunk order (AE from S2 / sigpass, run 2026-12-04): GroupInterface private helpers, 4 of 5 off slots, chance 4.3e-14 (proven)",
+  "replaces": "?Is_In_Formation@GroupInterface@@QAE_NXZ"
+ },
+ {
+  "address": "0x65C970",
+  "symbol": "??1ChatGadgetClass@@MAE@XZ",
+  "evidence": "thunk order (AE from S2 / sigpass, run 2026-12-04): virtual protected dtor / ??_G family 21 of 896 slots, chance 1.0e-33 (proven)",
+  "replaces": "??1ChatGadgetClass@@UAE@XZ"
+ },
+ {
+  "address": "0x65C940",
+  "symbol": "??_GChatGadgetClass@@MAEPAXI@Z",
+  "evidence": "thunk order (AE from S2 / sigpass, run 2026-12-04): virtual protected dtor / ??_G family 21 of 896 slots, chance 1.0e-33 (proven)",
+  "replaces": "??_GChatGadgetClass@@UAEPAXI@Z"
+ },
+ {
+  "address": "0x66A190",
+  "symbol": "??1GadgetInvSlider@@MAE@XZ",
+  "evidence": "thunk order (AE from S2 / sigpass, run 2026-12-04): virtual protected dtor / ??_G family 21 of 896 slots, chance 1.0e-33 (proven)",
+  "replaces": "??1GadgetInvSlider@@UAE@XZ"
+ },
+ {
+  "address": "0x66A160",
+  "symbol": "??_GGadgetInvSlider@@MAEPAXI@Z",
+  "evidence": "thunk order (AE from S2 / sigpass, run 2026-12-04): virtual protected dtor / ??_G family 21 of 896 slots, chance 1.0e-33 (proven)",
+  "replaces": "??_GGadgetInvSlider@@UAEPAXI@Z"
+ },
+ {
+  "address": "0x62E320",
+  "symbol": "??1SlotDataInterface@@MAE@XZ",
+  "evidence": "thunk order (AE from S2 / sigpass, run 2026-12-04): virtual protected dtor / ??_G family 21 of 896 slots, chance 1.0e-33 (proven)",
+  "replaces": "??1SlotDataInterface@@UAE@XZ"
+ },
+ {
+  "address": "0x62DE50",
+  "symbol": "??_GSlotDataInterface@@MAEPAXI@Z",
+  "evidence": "thunk order (AE from S2 / sigpass, run 2026-12-04): virtual protected dtor / ??_G family 21 of 896 slots, chance 1.0e-33 (proven)",
+  "replaces": "??_GSlotDataInterface@@UAEPAXI@Z"
+ },
+ {
+  "address": "0x7E7FA0",
+  "symbol": "??1CheckGadgetClass@@MAE@XZ",
+  "evidence": "thunk order (AE from S2 / sigpass, run 2026-12-04): virtual protected dtor / ??_G family 21 of 896 slots, chance 1.0e-33 [no own hit: follows the ??_G / the access of the class] (proven)",
+  "replaces": "??1CheckGadgetClass@@UAE@XZ"
+ },
+ {
+  "address": "0x7E7EF0",
+  "symbol": "??_GCheckGadgetClass@@MAEPAXI@Z",
+  "evidence": "thunk order (AE from S2 / sigpass, run 2026-12-04): virtual protected dtor / ??_G family 21 of 896 slots, chance 1.0e-33 (proven)",
+  "replaces": "??_GCheckGadgetClass@@UAEPAXI@Z"
+ },
+ {
+  "address": "0x668EF0",
+  "symbol": "??1GalaxyMapGadgetClass@@MAE@XZ",
+  "evidence": "thunk order (AE from S2 / sigpass, run 2026-12-04): virtual protected dtor / ??_G family 21 of 896 slots, chance 1.0e-33 (proven)",
+  "replaces": "??1GalaxyMapGadgetClass@@UAE@XZ"
+ },
+ {
+  "address": "0x668EC0",
+  "symbol": "??_GGalaxyMapGadgetClass@@MAEPAXI@Z",
+  "evidence": "thunk order (AE from S2 / sigpass, run 2026-12-04): virtual protected dtor / ??_G family 21 of 896 slots, chance 1.0e-33 (proven)",
+  "replaces": "??_GGalaxyMapGadgetClass@@UAEPAXI@Z"
+ },
+ {
+  "address": "0x6696E0",
+  "symbol": "??1GaugeGadget@@MAE@XZ",
+  "evidence": "thunk order (AE from S2 / sigpass, run 2026-12-04): virtual protected dtor / ??_G family 21 of 896 slots, chance 1.0e-33 (proven)",
+  "replaces": "??1GaugeGadget@@UAE@XZ"
+ },
+ {
+  "address": "0x6696B0",
+  "symbol": "??_GGaugeGadget@@MAEPAXI@Z",
+  "evidence": "thunk order (AE from S2 / sigpass, run 2026-12-04): virtual protected dtor / ??_G family 21 of 896 slots, chance 1.0e-33 (proven)",
+  "replaces": "??_GGaugeGadget@@UAEPAXI@Z"
+ },
+ {
+  "address": "0x59F940",
+  "symbol": "??1InventoryInterface@@MAE@XZ",
+  "evidence": "thunk order (AE from S2 / sigpass, run 2026-12-04): virtual protected dtor / ??_G family 21 of 896 slots, chance 1.0e-33 (proven)",
+  "replaces": "??1InventoryInterface@@UAE@XZ"
+ },
+ {
+  "address": "0x59F440",
+  "symbol": "??_GInventoryInterface@@MAEPAXI@Z",
+  "evidence": "thunk order (AE from S2 / sigpass, run 2026-12-04): virtual protected dtor / ??_G family 21 of 896 slots, chance 1.0e-33 (proven)",
+  "replaces": "??_GInventoryInterface@@UAEPAXI@Z"
+ },
+ {
+  "address": "0x66ADD0",
+  "symbol": "??1PIPSceneGadget@@MAE@XZ",
+  "evidence": "thunk order (AE from S2 / sigpass, run 2026-12-04): virtual protected dtor / ??_G family 21 of 896 slots, chance 1.0e-33 (proven)",
+  "replaces": "??1PIPSceneGadget@@UAE@XZ"
+ },
+ {
+  "address": "0x66ADA0",
+  "symbol": "??_GPIPSceneGadget@@MAEPAXI@Z",
+  "evidence": "thunk order (AE from S2 / sigpass, run 2026-12-04): virtual protected dtor / ??_G family 21 of 896 slots, chance 1.0e-33 (proven)",
+  "replaces": "??_GPIPSceneGadget@@UAEPAXI@Z"
+ },
+ {
+  "address": "0x66D080",
+  "symbol": "??1SelectionGadgetClass@@MAE@XZ",
+  "evidence": "thunk order (AE from S2 / sigpass, run 2026-12-04): virtual protected dtor / ??_G family 21 of 896 slots, chance 1.0e-33 (proven)",
+  "replaces": "??1SelectionGadgetClass@@UAE@XZ"
+ },
+ {
+  "address": "0x66D050",
+  "symbol": "??_GSelectionGadgetClass@@MAEPAXI@Z",
+  "evidence": "thunk order (AE from S2 / sigpass, run 2026-12-04): virtual protected dtor / ??_G family 21 of 896 slots, chance 1.0e-33 (proven)",
+  "replaces": "??_GSelectionGadgetClass@@UAEPAXI@Z"
+ },
+ {
+  "address": "0x62BA70",
+  "symbol": "??1SkillInfoInterface@@MAE@XZ",
+  "evidence": "thunk order (AE from S2 / sigpass, run 2026-12-04): virtual protected dtor / ??_G family 21 of 896 slots, chance 1.0e-33 (proven)",
+  "replaces": "??1SkillInfoInterface@@UAE@XZ"
+ },
+ {
+  "address": "0x62BA40",
+  "symbol": "??_GSkillInfoInterface@@MAEPAXI@Z",
+  "evidence": "thunk order (AE from S2 / sigpass, run 2026-12-04): virtual protected dtor / ??_G family 21 of 896 slots, chance 1.0e-33 (proven)",
+  "replaces": "??_GSkillInfoInterface@@UAEPAXI@Z"
+ },
+ {
+  "address": "0x62FEC0",
+  "symbol": "??1SlotInfoInterface@@MAE@XZ",
+  "evidence": "thunk order (AE from S2 / sigpass, run 2026-12-04): virtual protected dtor / ??_G family 21 of 896 slots, chance 1.0e-33 (proven)",
+  "replaces": "??1SlotInfoInterface@@UAE@XZ"
+ },
+ {
+  "address": "0x62FE90",
+  "symbol": "??_GSlotInfoInterface@@MAEPAXI@Z",
+  "evidence": "thunk order (AE from S2 / sigpass, run 2026-12-04): virtual protected dtor / ??_G family 21 of 896 slots, chance 1.0e-33 (proven)",
+  "replaces": "??_GSlotInfoInterface@@UAEPAXI@Z"
+ },
+ {
+  "address": "0x62DE80",
+  "symbol": "??0SlotDataInterface@@IAE@PAVSpaceClientClass@@@Z",
+  "evidence": "thunk order (AE from S2 / sigpass, run 2026-12-04): protected ctor / dtor family (S2) 8 of 800 slots, chance 1.1e-10 (proven)",
+  "replaces": "??0SlotDataInterface@@QAE@PAVSpaceClientClass@@@Z"
+ },
+ {
+  "address": "0x4F5E90",
+  "symbol": "??0SafePtrBase@@IAE@XZ",
+  "evidence": "thunk order (AE from S2 / sigpass, run 2026-12-04): protected ctor / dtor family (S2) 8 of 800 slots, chance 1.1e-10 (proven)",
+  "replaces": "??0SafePtrBase@@QAE@XZ"
+ },
+ {
+  "address": "0x4F5EB0",
+  "symbol": "??1SafePtrBase@@IAE@XZ",
+  "evidence": "thunk order (AE from S2 / sigpass, run 2026-12-04): protected ctor / dtor family (S2) 8 of 800 slots, chance 1.1e-10 (proven)",
+  "replaces": "??1SafePtrBase@@QAE@XZ"
  }
 ]

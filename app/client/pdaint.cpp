@@ -78,7 +78,7 @@ void PDAInterface::One_Time()
 	Vault->One_Time();
 	Character = Create_NEW(new CharacterInfoInterface(client));
 	Character->One_Time();
-	Ping = Create_NEW(new PingInterface((ClientClass *)Get_Client()->As_Space_Client()));
+	Ping = Create_NEW(new PingInterface(Get_Client()->As_Space_Client()));
 	Ping->One_Time();
 	Starmap = Create_NEW(new StarmapInterface(client));
 	Starmap->One_Time();

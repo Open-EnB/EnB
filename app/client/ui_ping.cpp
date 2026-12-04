@@ -33,7 +33,7 @@ static const char *UIPingLabels[3] = {	// NAME 3 agree qwen+sonnet: neutral (D10
 };
 
 // 0x5D7630
-PingInterface::PingInterface(ClientClass *client) :	// NAME 2 builder: the class's constructor (the header's tag)
+PingInterface::PingInterface(SpaceClientClass *client) :	// NAME 2 builder: the class's constructor (the header's tag)
 	InterfaceMemberClass(client),
 	Button(NULL),
 	Unknown0AC(0),

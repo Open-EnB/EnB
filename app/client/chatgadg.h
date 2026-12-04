@@ -30,7 +30,7 @@ class ChatGadgetClass : public TextGadgetClass  // NAME 3 agree qwen+sonnet: (2 
 {
 public:
 	ChatGadgetClass(ClientClass *client);					// 0x65BFD0 (the 'chatgadg' keys registered on the first one; chat.ini loaded)  // NAME 3 agree qwen+sonnet [client 3 agree]: what ui_chat_panel.cpp passes
-	virtual ~ChatGadgetClass();											// +0x00 0x65C970 (deleting 0x65C940)
+	protected: virtual ~ChatGadgetClass(); public:											// +0x00 0x65C970 (deleting 0x65C940)  // NAME 5 thunk confirmed: virtual protected dtor / ??_G family 21 of 896 slots, chance 1.0e-33
 	virtual bool Unknown_2C(KernelEventClass *event, float x, float y, unsigned int mask);	// +0x2C 0x65CA10 (active: tab the channel, enter 0x65CCD0, escape, up / down the history, the rest to the text; idle: 0x65DE90)	// NAME 3 agree qwen+sonnet [event]
 
 	void Unknown_65CCD0();												// 0x65CCD0 (FAIL_IF '!sclient': the text sent on the chat panel's channel, kept in the history)

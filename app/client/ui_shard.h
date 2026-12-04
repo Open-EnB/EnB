@@ -21,7 +21,7 @@ class CharacterViewClass;
 class ShardInterface : public InterfaceMemberClass  // NAME 5: thunk order A, binary.md 5.11
 {
 public:
-	ShardInterface(UIViewClass *view, LayerClass *layer);	// 0x615A50 (charview.cpp's 0x679160, mode 5)  // NAME 1 [view, layer]: as LoginInterface's
+	ShardInterface(UIViewClass *view, LayerClass &layer);	// 0x615A50 (charview.cpp's 0x679160, mode 5)  // NAME 5 thunk confirmed [view 2 builder, layer 2 builder]: as LoginInterface's; ctor takes (UIViewClass *, LayerClass &), 3 of 12 slots, chance 3.1e-8
 	virtual ~ShardInterface();			// 0x616090 (0x616060 the deleting one)
 	virtual void Update_Render();						// +0x60 0x616220 (every frame)  // NAME 5 thunk confirmed; was Unknown_60: 19 of 25 hierarchy slots land, chance 3.7e-20 (FS 2026-12-04); hash-identical to Kill_Clear_Gadget: the code (a per-frame update) chooses
 	virtual bool Process_Input(int key);				// +0x68 0x6164E0 (the events)  // NAME 2 d24 [key 3 agree]: InterfaceMemberClass's / override of the NAME 5 virtual

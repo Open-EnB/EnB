@@ -29,9 +29,9 @@ public:
 
 
 
-	SlotDataInterface(SpaceClientClass *client);					// 0x62DE80  // NAME 1 [client]: neutral
+	protected: SlotDataInterface(SpaceClientClass *client); public:					// 0x62DE80  // NAME 5 thunk confirmed [client]: neutral: protected ctor / dtor family (S2) 8 of 800 slots, chance 1.1e-10
 	SlotDataInterface(UIViewClass *view, SceneClass *scene);	// 0x62DD20 (no caller found)  // NAME 1 neutral [view 1, scene 2]: InterfaceMemberClass's (scene was int unknown)
-	virtual ~SlotDataInterface();						// 0x62E320
+	protected: virtual ~SlotDataInterface(); public:						// 0x62E320  // NAME 5 thunk confirmed: virtual protected dtor / ??_G family 21 of 896 slots, chance 1.0e-33
 	virtual void One_Time();							// 0x62DF90 (FAIL_IF '!SlotData' l.149, G_ASSERT 'SelectedHilight' l.160)  // NAME 5 thunk confirmed; was Unknown_54: 6 of 8 hierarchy slots land, chance 4.6e-9 (FS 2026-12-04); hash-identical to Use_Time: the code (the base calls the set-up slot +0x10, MFDInterface's is a set-up body) chooses
 	virtual void Activate();							// 0x62E7C0  // NAME 2 d24: override of the NAME 5 virtual
 	virtual void Deactivate();							// 0x62E800	// NAME 5 thunk confirmed; was Unknown_5C: override of the slot the rows name (0x40182F, 0x403D5A, 0x40508D)

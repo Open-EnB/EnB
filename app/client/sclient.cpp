@@ -426,7 +426,7 @@ void SpaceClientClass::Init()
 	Mouse->Set_Cursor(2);
 	ChatPanel = Create_NEW(new ChatPanelInterface(this));
 	ChatPanel->One_Time();
-	LineDisplay = new LineDisplayInterface((ClientClass *)this);
+	LineDisplay = new LineDisplayInterface(this);
 	LineDisplay->One_Time();
 	GalaxyMap = new GalaxyMapClient;
 	Targeting = new TargetSelectClass(this);

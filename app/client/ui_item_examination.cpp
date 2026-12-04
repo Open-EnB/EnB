@@ -68,7 +68,7 @@ static Vector2 CloseButtonSize(16.0f, 16.0f);	// 0xBE5A50 (0x531630)  // NAME 3 
 
 
 
-ItemExaminationInterface::ItemExaminationInterface(ClientClass *client, const RefCountPtr<InvDataClass> &item) :	// NAME 2 builder: the class's constructor (the header's tag)
+ItemExaminationInterface::ItemExaminationInterface(SpaceClientClass *client, const RefCountPtr<InvDataClass> &item) :	// NAME 2 builder: the class's constructor (the header's tag)
 	SlotInfoInterface(client, "ITEM_EXAMINATION_MAIN"),
 	Item(item),
 	State(UI_CLOSED)

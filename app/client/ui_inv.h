@@ -26,7 +26,7 @@ public:
 
 
 	InventoryInterface(SpaceClientClass *client, int kind);				// 0x59F3D0 (the kind into +0xBC: the trade window passes 7)  // NAME 5 thunk confirmed [client 2, kind 2]
-	virtual ~InventoryInterface();								// 0x59F940 (deleting 0x59F440)  // NAME 5 thunk confirmed
+	protected: virtual ~InventoryInterface(); public:								// 0x59F940 (deleting 0x59F440)  // NAME 5 thunk confirmed
 	virtual void One_Time();							// 0x59F470 (InvType and the flags by the kind; G_ASSERT 'InvType != INV_NONE' l.306)  // NAME 5 thunk confirmed; was Unknown_54: 6 of 8 hierarchy slots land, chance 4.6e-9 (FS 2026-12-04); hash-identical to Use_Time: the code (the base calls the set-up slot +0x10, MFDInterface's is a set-up body) chooses
 	virtual void Deactivate();							// 0x59FD70 (the transaction cancelled, then the base's)	// NAME 5 thunk confirmed; was Unknown_5C: override of the slot the rows name (0x40182F, 0x403D5A, 0x40508D)
 	virtual void Update_Render();							// 0x59FDA0 (the transaction's steps)  // NAME 5 thunk confirmed; was Unknown_60: 19 of 25 hierarchy slots land, chance 3.7e-20 (FS 2026-12-04); hash-identical to Kill_Clear_Gadget: the code (a per-frame update) chooses

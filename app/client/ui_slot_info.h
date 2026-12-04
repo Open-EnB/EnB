@@ -21,7 +21,7 @@ class SlotInfoInterface : public DynamicWindowInterface  // NAME 5 thunk confirm
 {
 public:
 	SlotInfoInterface(ClientClass *client, const char *name);						// 0x62FDF0 (flags 8)  // NAME 2 builder [client 1, name 1]: the base's
-	virtual ~SlotInfoInterface();																// 0x62FEC0 (slot 0x62FE90)  // NAME 5 thunk confirmed
+	protected: virtual ~SlotInfoInterface(); public:																// 0x62FEC0 (slot 0x62FE90)  // NAME 5 thunk confirmed
 	virtual void Activate();																// 0x62FFB0 (G_ASSERT '_ActiveInterface != this')  // NAME 2 d24: override of the NAME 5 virtual
 	virtual void Deactivate();																// 0x630020 (G_ASSERT 'this == _ActiveInterface')	// NAME 5 thunk confirmed; was Unknown_5C: override of the slot the rows name (0x40182F, 0x403D5A, 0x40508D); (D10)
 	virtual int Unknown_88() { return(0); }													// +0x88 0x532150 (inline: emitted in ui_item_examination.cpp)  // NAME 1: neutral (D10)

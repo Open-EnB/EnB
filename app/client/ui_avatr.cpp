@@ -472,9 +472,9 @@ static int UIAvatrEnvMaps[3] = { 100003, 100004, 100002 };	// 0xB7B128: the envi
 // The tutorial lines through Get_Instance() and two dead Peek_Model() after the second palette site (D272) send both palette models' ~RefCountPtr out as
 // 0x5543C0 / 0x554478; the +0x1BC pair's inline constructor holds the AvatarDescriptionClass this / EH state after +0x1C0 as the client
 // 0x553AF0
-AvatarCreationInterface::AvatarCreationInterface(UIViewClass *view, LayerClass *layer, bool keep) :
-	InterfaceMemberClass(view, layer->Peek_Scene()),
-	Unknown084((UIMeshClass *)layer),
+AvatarCreationInterface::AvatarCreationInterface(UIViewClass *view, LayerClass &layer, bool keep) :
+	InterfaceMemberClass(view, layer.Peek_Scene()),
+	Unknown084((UIMeshClass *)&layer),
 	Unknown088(3),
 	Unknown08C(NULL),
 	Unknown090(NULL),
@@ -535,19 +535,19 @@ AvatarCreationInterface::AvatarCreationInterface(UIViewClass *view, LayerClass *
 	for (i = 0; i < 16; i++) {
 		RefCountPtr<RenderObjClass> sub = Create_Get(model->Get_Sub_Object_By_Name(UIAvatrParts[i].Button));
 		Unknown_496AE0(sub.Peek(), 0);
-		Unknown098[i] = new ButtonGadgetClass(sub.Peek(), *layer, 0x55, 3);
+		Unknown098[i] = new ButtonGadgetClass(sub.Peek(), layer, 0x55, 3);
 		Unknown64.Unknown_6870E0(Unknown098[i], i + 1, View, 1, 0);
 	}
 	for (i = 0; i < 19; i++) {
 		RefCountPtr<RenderObjClass> sub = Create_Get(model->Get_Sub_Object_By_Name(UIAvatrParts[i + 16].Button));
 		Unknown_496AE0(sub.Peek(), 0);
-		Unknown0D8[i] = new ButtonGadgetClass(sub.Peek(), *layer, 0x55, 3);
+		Unknown0D8[i] = new ButtonGadgetClass(sub.Peek(), layer, 0x55, 3);
 		Unknown64.Unknown_6870E0(Unknown0D8[i], i + 18, View, 1, 0);
 	}
 	for (i = 0; i < 15; i++) {
 		RefCountPtr<RenderObjClass> sub = Create_Get(model->Get_Sub_Object_By_Name(UIAvatrParts[i + 35].Button));
 		Unknown_496AE0(sub.Peek(), 0);
-		Unknown124[i] = new ButtonGadgetClass(sub.Peek(), *layer, 0x55, 3);
+		Unknown124[i] = new ButtonGadgetClass(sub.Peek(), layer, 0x55, 3);
 		Unknown64.Unknown_6870E0(Unknown124[i], i + 38, View, 1, 0);
 	}
 	{

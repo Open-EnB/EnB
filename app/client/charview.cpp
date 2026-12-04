@@ -266,13 +266,13 @@ void CharacterViewClass::Init_Interface()
 			CurrentInterface = new AvatarSelectionInterface(this, *Unknown074);
 			break;
 		case 3:
-			CurrentInterface = new Unknown574710InterfaceClass(this, Unknown074);
+			CurrentInterface = new Unknown574710InterfaceClass(this, *Unknown074);
 			break;
 		case 4:
-			CurrentInterface = new AvatarCreationInterface(this, Unknown074, 0);
+			CurrentInterface = new AvatarCreationInterface(this, *Unknown074, 0);
 			break;
 		case 5:
-			CurrentInterface = new ShardInterface(this, Unknown074);
+			CurrentInterface = new ShardInterface(this, *Unknown074);
 			break;
 		case 6:
 			CurrentInterface = new Unknown622180InterfaceClass(this, Unknown074, PreviousMode == 5, 0);

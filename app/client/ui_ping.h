@@ -7,7 +7,7 @@
 #include "intrface.h"
 #include "..\..\wwlib\ref_ptr.h"
 
-class RenderObjClass;		// ww3d2's
+class SpaceClientClass; class RenderObjClass;		// ww3d2's
 class FontSys;				// fontmanager.h's
 class DynamicWindowClass;	// dynamic_window_class.h's
 class Unknown51C800Class;	// unknown_51c800.h's
@@ -19,7 +19,7 @@ class ButtonGadgetClass;	// gd_uimesh.h's
 class PingInterface : public InterfaceMemberClass  // NAME 5: thunk order A, binary.md 5.11
 {
 public:
-	PingInterface(ClientClass *client);		// 0x5D7630 (0xC0 bytes)  // NAME 2 builder [client 3 agree qwen+sonnet]: InterfaceMemberClass's
+	PingInterface(SpaceClientClass *client);		// 0x5D7630 (0xC0 bytes)  // NAME 5 thunk confirmed builder [client 3 agree qwen+sonnet]: InterfaceMemberClass's: ctor takes SpaceClientClass *, family 3 of 17 (sigpass) / 4 of 27 (S2) slots, chance 7.2e-11
 	virtual ~PingInterface();								// 0x5D7A00 (deleting 0x5D79D0)
 	virtual void One_Time();							// +0x54 0x5D7D60 (the mesh, its gadgets, the texts)  // NAME 5 thunk confirmed; was Unknown_54: 6 of 8 hierarchy slots land, chance 4.6e-9 (FS 2026-12-04); hash-identical to Use_Time: the code (the base calls the set-up slot +0x10, MFDInterface's is a set-up body) chooses
 	virtual void Activate();							// +0x58 0x5D83D0 (activated: the texts updated)	// NAME 5 thunk probable: override of the NAME 5 virtual

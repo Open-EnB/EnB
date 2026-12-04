@@ -15,8 +15,8 @@ class SafePtrTargetClass;
 class SafePtrBase  // NAME 5 thunk probable; was SafePtrBaseClass: 2 of 3 slots land, chance 8.2e-5 (FS 2026-12-04)
 {
 public:
-	SafePtrBase(void);  // NAME 5 thunk probable
-	~SafePtrBase(void);  // NAME 5 thunk probable
+	protected: SafePtrBase(void); public:  // NAME 5 thunk probable
+	protected: ~SafePtrBase(void); public:  // NAME 5 thunk probable
 
 	void Set(SafePtrTargetClass *target); // NAME 3 agree qwen+sonnet: 0x4F5ED0 unlinks the old target, links the new one
 	SafePtrTargetClass *Get(void) const { return(m_target); } // NAME 1

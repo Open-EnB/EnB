@@ -17,7 +17,7 @@ class GadgetInvSlider : public GadgetSlider	// NAME 5: the client's RTTI (the re
 {
 public:
 	GadgetInvSlider(InventoryInterface *inventory, LayerClass *layer);	// 0x669FB0 (FAIL_IFs '!Inventory' l.34, '!SlotData' l.37)  // NAME 2 builder [inventory 2, layer 2]: the FAIL_IF's
-	virtual ~GadgetInvSlider();						// +0x00 0x66A190 (deleting 0x66A160)
+	protected: virtual ~GadgetInvSlider(); public:						// +0x00 0x66A190 (deleting 0x66A160)  // NAME 5 thunk confirmed: virtual protected dtor / ??_G family 21 of 896 slots, chance 1.0e-33
 	virtual bool Is_Over(float x, float y);			// +0x30 0x66A280 (the count refreshed, then the base's)  // NAME 1 [x, y]: GadgetClass's  // NAME 2 d24: override of the NAME 5 virtual
 	virtual void Set_Value(float val, bool arg2);		// +0xA4 0x66A2B0 (the base's, then the inventory scrolled: 0x62E940)  // NAME 1 [val, arg2]: GadgetSlider's  // NAME 2 d24: override of the NAME 5 virtual
 	void Unknown_66A300(int a, int b);					// 0x66A300 (FAIL_IFs '!Inventory' l.90, '!Is_Attached()' l.91: +0x130 / +0x134 by the slider's direction)  // NAME 1 [a, b]: neutral

@@ -103,14 +103,14 @@ public:
 	void Unknown_597BF0();								// 0x597BF0: the formation buttons shown, GRP_DISBAND / GRP_LEAVE
 	void Add_Member(const std::string &name, int id, int position);	// 0x596130 (FAIL_IFs 'Get_Member(name) != Members.end()' 1165, 'Members.size() >= MAX_VISIBLE_GROUP_MEMBERS' 1168)  // NAME 3 agree qwen+sonnet [position 3 agree, id 3 agree]: what it does / neutral
 	void Remove_Member(const std::string &name);			// 0x596390 (Get_Member, then 0x596560)  // NAME 3 agree qwen+sonnet: what it does
-	std::vector<GroupMemberInfoClass *>::iterator Remove_Member(const std::vector<GroupMemberInfoClass *>::iterator &it);	// 0x596560 (FAIL_IF 'it == Members.end()' 1198)  // NAME 3 agree qwen+sonnet [it 2 builder]: what it does / the FAIL_IF's
-	int Get_Member_Slot(int id);					// 0x596040: the index of the member with that ID, else -1 (private in the client: the thunk order's `AAEHH`)  // NAME 5 thunk probable [id 3 agree]; was Unknown_596040
+	private: std::vector<GroupMemberInfoClass *>::iterator Remove_Member(const std::vector<GroupMemberInfoClass *>::iterator &it); public:	// 0x596560 (FAIL_IF 'it == Members.end()' 1198)  // NAME 5 thunk confirmed agree qwen+sonnet [it 2 builder]: what it does / the FAIL_IF's: GroupInterface private helpers, 4 of 5 off slots, chance 4.3e-14
+	private: int Get_Member_Slot(int id); public:					// 0x596040: the index of the member with that ID, else -1 (private in the client: the thunk order's `AAEHH`)  // NAME 5 thunk probable [id 3 agree]; was Unknown_596040
 	void Unknown_597000(bool on);						// 0x597000: each member's four gadgets' slot +0x40  // NAME 3 agree qwen+sonnet [on]: neutral
 	int Get_Main_Sort_Level(RefCountPtr<RenderObjClass> model);	// 0x597200: the sort level of the model's 'main' sub-object, else 0	// NAME 5 thunk probable [model 3 agree]; was Unknown_597200
 	void Unknown_597310(RefCountPtr<RenderObjClass> model, bool raise);	// 0x597310: the hull / shield bars sorted 2 / 1 above or below the model's 'main'  // NAME 3 agree qwen+sonnet [model, raise 1 neutral]: neutral
 	void Unknown_5975D0();								// 0x5975D0: the leave / disband question ('GROUP_LEAVE')
-	bool Is_Formation_Available();						// 0x5979A0: GroupInfo.FormationName is set (private in the client: the thunk order's `AAE_NXZ`)	// NAME 5 thunk probable; was Unknown_5979A0
-	bool Is_In_Formation();								// 0x597A60: GroupInfo.Formation is not 0 (private in the client: the thunk order's `AAE_NXZ`)	// NAME 5 thunk probable; was Unknown_597A60
+	private: bool Is_Formation_Available(); public:						// 0x5979A0: GroupInfo.FormationName is set (private in the client: the thunk order's `AAE_NXZ`)	// NAME 5 thunk probable; was Unknown_5979A0
+	private: bool Is_In_Formation(); public:								// 0x597A60: GroupInfo.Formation is not 0 (private in the client: the thunk order's `AAE_NXZ`)	// NAME 5 thunk probable; was Unknown_597A60
 	void Unknown_597080(const char *text, const char *name, int index);	// 0x597080 (CLIENT_CHAT_EVENT 165: a 'group' message '<S>n name`text')  // NAME 1 [text, name, index]: the message's parts
 	void Unknown_597820(unsigned id);					// 0x597820 (a ClientGroupEvent of true)  // NAME 3 agree qwen+sonnet [id]: what Find_Object gets
 	void Unknown_5978A0(unsigned id);					// 0x5978A0 (the same)  // NAME 3 agree qwen+sonnet [id]: what Find_Object gets

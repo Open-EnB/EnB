@@ -78,7 +78,7 @@ class GaugeGadget : public UIMeshGadgetClass  // NAME 5 thunk confirmed; was Gau
 {
 public:
 	GaugeGadget(RenderObjClass *mesh, const char *format);	// 0x669570 (the sub-object sprintf(format, 0), or the mesh itself without a format)  // NAME 5 thunk confirmed [mesh 2, format 2]
-	virtual ~GaugeGadget();						// +0x00 0x6696E0 (deleting 0x6696B0)  // NAME 5 thunk confirmed
+	protected: virtual ~GaugeGadget(); public:						// +0x00 0x6696E0 (deleting 0x6696B0)  // NAME 5 thunk confirmed
 	virtual RenderObjClass *Unknown_24(Vector3 *position, float *frame, bool indicator);	// +0x24 0x669760 (the base's, only with the indicator)  // NAME 1 [position, frame, indicator]: the base's
 	virtual void Set_Render_Obj(RenderObjClass *robj);	// +0x94 0x669790 (G_ASSERT '!Current.Gauge' l.101: the bar's UV controller made, the value 0)  // NAME 3 agree qwen+sonnet [robj]: the base's
 	virtual bool Set_Value(float value);				// +0xA4 0x6698C0 (clamped to 0..1; false without a bar or when it is the value already)  // NAME 2: what it does; NAME 1 [value]: what it stores

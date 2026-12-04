@@ -25,7 +25,7 @@ class CheckGadgetClass : public ButtonGadgetClass  // NAME 5 thunk probable; was
 public:
 	CheckGadgetClass(RenderObjClass *robj, const LayerClass &layer, unsigned int flags);	// 0x7E7E70 (ButtonGadgetClass 0x675240 with mask 0x11; ui_manu.cpp's 0x5B6410 passes 0, or 0x55)  // NAME 3 agree qwen+sonnet [robj 1 neutral, layer 1 neutral, flags 1 neutral]: the base's
 	CheckGadgetClass(RenderObjClass *robj, unsigned int flags);	// 0x7E7F20 (ButtonGadgetClass 0x675310; ui_chat_panel_base.cpp's 0x56D6F0)  // NAME 1 [robj, flags]: the base's
-	virtual ~CheckGadgetClass();						// +0x00 0x7E7FA0 (deleting 0x7E7EF0)  // NAME 5 thunk probable
+	protected: virtual ~CheckGadgetClass(); public:						// +0x00 0x7E7FA0 (deleting 0x7E7EF0)  // NAME 5 thunk probable
 	virtual bool Unknown_2C(KernelEventClass *event, float x, float y, unsigned int mask);	// +0x2C 0x7E7FC0  // NAME 1 [event, x, y, mask]: the base's
 	void Set_Checked(bool checked);						// 0x7E8030 (Checked set, then 0x7E8050)  // NAME 3 agree qwen+sonnet [checked 3 agree]; was Unknown_7E8030: neutral
 	void Update_Texture();								// 0x7E8050 (the model's texture: 'if_check_on.tga' or 'if_check_off.tga')	// NAME 3 agree qwen+sonnet; was Unknown_7E8050

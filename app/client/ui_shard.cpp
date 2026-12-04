@@ -58,8 +58,8 @@ static char Unknown_BDA908[1];						// 0xBDA908 (.bss: an empty row's text)  // 
 
 
 // @0x615A50
-ShardInterface::ShardInterface(UIViewClass *view, LayerClass *layer) :
-	InterfaceMemberClass(view, layer->Peek_Scene()),
+ShardInterface::ShardInterface(UIViewClass *view, LayerClass &layer) :	// NAME 5 thunk confirmed [view 2 builder, layer 2 builder]: ctor takes (UIViewClass *, LayerClass &), 3 of 12 slots, chance 3.1e-8
+	InterfaceMemberClass(view, layer.Peek_Scene()),
 	CharacterView(NULL),
 	LoginTask(NULL),
 	FirstRow(0),
@@ -106,20 +106,20 @@ ShardInterface::ShardInterface(UIViewClass *view, LayerClass *layer) :
 	for (i = 0; i < 10; i++) {
 		RenderObjClass *sub = model->Get_Sub_Object_By_Name(Unknown_B8901C[i]);
 		Unknown_496AE0(sub, 0);
-		Buttons[i] = new ButtonGadgetClass(sub, *layer, 0x55, 3);
+		Buttons[i] = new ButtonGadgetClass(sub, layer, 0x55, 3);
 		Unknown64.Unknown_6870E0(Buttons[i], i + 1, View, 1, 1);
 		sub->Release_Ref();
 	}
 	for (i = 0; i < 2; i++) {
 		RenderObjClass *sub = model->Get_Sub_Object_By_Name(Arrow_Names[i]);
 		Unknown_496AE0(sub, 0);
-		Arrows[i] = new ButtonGadgetClass(sub, *layer, 0x55, 3);
+		Arrows[i] = new ButtonGadgetClass(sub, layer, 0x55, 3);
 		Unknown64.Unknown_6870E0(Arrows[i], i + 13, View, 1, 1);
 		sub->Release_Ref();
 	}
 	NameGadget = new UnknownTextGadgetClass(this, 0x14, "Name_fe02a", model, TextGadgetFlags | Unknown_B08CAC, 0);
 	NameGadget->Set_Text(Default_Name_Text, 0);
-	NameGadget->Unknown_28(layer);
+	NameGadget->Unknown_28(&layer);
 	Unknown64.Unknown_6870E0(NameGadget, 15, View, 1, 1);
 	KeyList.Add(KernelEventClass(0x1B), (void *)12);
 	KeyList.Add(KernelEventClass(0x0D), (void *)9);

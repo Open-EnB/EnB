@@ -25,7 +25,7 @@ GadgetClass *Unknown_51A9C0(DynamicWindowInterface *window);									// 0x51A9C0
 class ItemExaminationInterface : public SlotInfoInterface  // NAME 5: thunk order A, binary.md 5.11
 {
 public:
-	ItemExaminationInterface(ClientClass *client, const RefCountPtr<InvDataClass> &item);	// 0x531660  // NAME 2 builder [client 1, item 1]: neutral
+	ItemExaminationInterface(SpaceClientClass *client, const RefCountPtr<InvDataClass> &item);	// 0x531660  // NAME 5 thunk confirmed builder [client 1, item 1]: neutral: ctor takes SpaceClientClass *, family 3 of 17 (sigpass) / 4 of 27 (S2) slots, chance 7.2e-11
 	virtual ~ItemExaminationInterface();														// 0x5321C0 (deleting 0x532190)
 	virtual void One_Time();																// 0x532480 (Escape_Text into the key list)  // NAME 5 thunk confirmed; was Unknown_54: 6 of 8 hierarchy slots land, chance 4.6e-9 (FS 2026-12-04); hash-identical to Use_Time: the code (the base calls the set-up slot +0x10, MFDInterface's is a set-up body) chooses
 	virtual void Activate();																// 0x5324D0  // NAME 5: thunk order probable, binary.md 5.11

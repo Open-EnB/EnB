@@ -25,7 +25,7 @@ class GalaxyMapGadgetClass : public PIPSceneGadget  // NAME 5 thunk probable; wa
 {
 public:
 	GalaxyMapGadgetClass(GalaxyMapPIPClass *pip);		// 0x668E30 (G_ASSERT 'GalaxyMap' l.61)  // NAME 5 thunk probable [pip 2]
-	virtual ~GalaxyMapGadgetClass();					// +0x00 0x668EF0 (deleting 0x668EC0)  // NAME 5 thunk probable
+	protected: virtual ~GalaxyMapGadgetClass(); public:					// +0x00 0x668EF0 (deleting 0x668EC0)  // NAME 5 thunk probable
 	virtual bool Unknown_2C(KernelEventClass *event, float x, float y, unsigned int mask);	// +0x2C 0x668F20 (FAIL_IF '!GalaxyMap' l.76: buttons 1 / 5 hold the gadget; a click goes to the map, a drag pans or zooms)  // NAME 1 [event, x, y, mask]: GadgetClass's
 	virtual bool Is_Over(float x, float y);			// +0x30 0x6692B0 (the base's only)  // NAME 1 [x, y]: GadgetClass's  // NAME 2 d24: override of the NAME 5 virtual
 

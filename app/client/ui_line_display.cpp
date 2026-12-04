@@ -157,7 +157,7 @@ void LineDisplayStringStruct::Show(int on)
 
 
 
-LineDisplayInterface::LineDisplayInterface(ClientClass *client) :	// NAME 2 builder [client 2 builder]: the class's constructor
+LineDisplayInterface::LineDisplayInterface(SpaceClientClass *client) :	// NAME 2 builder [client 2 builder]: the class's constructor
 	InterfaceMemberClass(0, 0),
 	Current(0),
 	HistoryIndex(-1),
