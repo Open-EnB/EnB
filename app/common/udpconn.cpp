@@ -553,7 +553,7 @@ VirtualPacketClass *UDPConnectionClass::Receive_Packet()
 	if (!got) {
 		return(0);
 	}
-	VirtualPacketClass *packet = Unknown_Create_Packet(Buffer);
+	VirtualPacketClass *packet = Unknown_Create_Packet(Buffer);  // NAME 2 builder
 	if (packet == 0) {
 		return(0);
 	}

@@ -56,7 +56,7 @@ public:
 };
 
 // opcode 92 (0x005C, VERB_UPDATE): vtable 0xB0C29C, constructor 0x8AFD10, 0x30 bytes
-class VerbUpdatePacketClass : public VirtualPacketClass
+class VerbUpdatePacketClass : public VirtualPacketClass  // NAME 5 thunk confirmed
 {
 public:
 	VerbUpdatePacketClass(int game_id, const std::set<VerbEnum> &drops, const std::set<VerbEnum> &adds);	// 0x8AF8D0  // NAME 1 [game_id, drops, adds]: the members'

@@ -38,7 +38,7 @@ public:
 };
 
 // opcode 79 (0x004F, STARBASE_SET): vtable 0xB0B898, constructor 0x8A3090, 0x14 bytes
-class StarbaseSetPacketClass : public VirtualPacketClass
+class StarbaseSetPacketClass : public VirtualPacketClass  // NAME 5 thunk confirmed
 {
 public:
 	StarbaseSetPacketClass(unsigned char action, unsigned char exit_mode, int starbase_id);	// 0x8A2FF0
@@ -54,7 +54,7 @@ public:
 };
 
 // opcode 80 (0x0050, ?): vtable 0xB0B8C8, constructor 0x8A3370, 0x24 bytes
-class StarbaseTowPacketClass : public VirtualPacketClass
+class StarbaseTowPacketClass : public VirtualPacketClass  // NAME 5 thunk confirmed
 {
 public:
 	StarbaseTowPacketClass(int starbase_id1, int tow_cost1, int starbase_id2, int tow_cost2, int starbase_id3, int tow_cost3);	// 0x8A32A0

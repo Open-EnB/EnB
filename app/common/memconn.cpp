@@ -50,7 +50,7 @@ VirtualPacketClass *MemoryConnectionClass::Receive_Packet()
 		MemoryMessageClass &message = RecvPipe->Messages.front();
 		if (message.Time <= Get_Milliseconds()) {
 			message.Packet->Data.Seek(0);
-			VirtualPacketClass *packet = Unknown_869790(message.Packet);
+			VirtualPacketClass *packet = Unknown_869790(message.Packet);  // NAME 2 builder
 			packet->Connection = this;
 			delete message.Packet;
 			RecvPipe->Messages.pop_front();

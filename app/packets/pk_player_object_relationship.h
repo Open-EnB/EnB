@@ -23,7 +23,7 @@
 #include "relationship.h"	// MobReactionType, RelationshipClass
 
 // opcode 137 (0x0089, RELATIONSHIP): vtable 0xB09B14, constructor 0x873C30, 0x20 bytes
-class PlayerObjectRelationshipPacket : public VirtualPacketClass
+class PlayerObjectRelationshipPacket : public VirtualPacketClass  // NAME 5 thunk confirmed
 {
 public:
 	PlayerObjectRelationshipPacket(int object_id, int channel, const RelationshipClass &relationship, int priority);	// 0x873AE0
@@ -69,7 +69,7 @@ public:
 };
 
 // opcode 138 (0x008A, ?): vtable 0xB09B44, constructor 0x873F70, 0x20 bytes
-class PlayerObjectReactionUpdatePacket : public VirtualPacketClass
+class PlayerObjectReactionUpdatePacket : public VirtualPacketClass  // NAME 5 thunk confirmed
 {
 public:
 	PlayerObjectReactionUpdatePacket(int priority);	// 0x873E90
@@ -88,7 +88,7 @@ public:
 };
 
 // opcode 139 (0x008B, ATTACKER_UPDATES): vtable 0xB09B94, constructor 0x874BE0, 0x24 bytes
-class PlayerObjectIsAttackingUpdatePacket : public VirtualPacketClass
+class PlayerObjectIsAttackingUpdatePacket : public VirtualPacketClass  // NAME 5 thunk confirmed
 {
 public:
 	PlayerObjectIsAttackingUpdatePacket(bool attacking, int priority);	// 0x874AE0

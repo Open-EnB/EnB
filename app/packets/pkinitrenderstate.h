@@ -19,7 +19,7 @@
 #include "pk.h"
 
 // opcode 47 (0x002F, INIT_RENDER_STATE): vtable 0xB0B718, constructor 0x8A1A60, 0x1C bytes
-class InitRenderStatePacketClass : public VirtualPacketClass
+class InitRenderStatePacketClass : public VirtualPacketClass  // NAME 5 thunk confirmed
 {
 public:
 	InitRenderStatePacketClass(int game_id, int render_state_id, int link_id);	// 0x8A1950  // NAME 1 [game_id, render_state_id, link_id]: its fields
@@ -37,7 +37,7 @@ public:
 };
 
 // opcode 48 (0x0030, ACTIVATE_RENDER_STATE): vtable 0xB0B748, constructor 0x8A1D70, 0x18 bytes
-class ActivateRenderStatePacketClass : public VirtualPacketClass
+class ActivateRenderStatePacketClass : public VirtualPacketClass  // NAME 5 thunk confirmed
 {
 public:
 	ActivateRenderStatePacketClass(int game_id, int render_state_id);	// 0x8A1C60  // NAME 1 [game_id, render_state_id]: its fields
@@ -54,7 +54,7 @@ public:
 };
 
 // opcode 49 (0x0031, ACTIVATE_NEXT_RENDER_STATE): vtable 0xB0B778, constructor 0x8A2050, 0x18 bytes
-class ActivateNextRenderStateOncePacketClass : public VirtualPacketClass
+class ActivateNextRenderStateOncePacketClass : public VirtualPacketClass  // NAME 5 thunk confirmed
 {
 public:
 	ActivateNextRenderStateOncePacketClass(int game_id, int render_state_id);	// 0x8A1F40  // NAME 1 [game_id, render_state_id]: its fields
@@ -71,7 +71,7 @@ public:
 };
 
 // opcode 50 (0x0032, DEACTIVATE_RENDER_STATE): vtable 0xB0B7A8, constructor 0x8A2330, 0x18 bytes
-class DeactivateRenderStatePacketClass : public VirtualPacketClass
+class DeactivateRenderStatePacketClass : public VirtualPacketClass  // NAME 5 thunk confirmed
 {
 public:
 	DeactivateRenderStatePacketClass(int game_id, int render_state_id);	// 0x8A2220  // NAME 1 [game_id, render_state_id]: its fields

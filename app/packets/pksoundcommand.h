@@ -37,7 +37,7 @@ public:
 };
 
 // opcode 107 (0x006B, ?): vtable 0xB0BAD8, constructor 0x8A5320, 0x14 bytes
-class SoundCommandPacketClass : public VirtualPacketClass
+class SoundCommandPacketClass : public VirtualPacketClass  // NAME 5 thunk confirmed
 {
 public:
 	SoundCommandPacketClass(int command, int channel);	// 0x8A5280

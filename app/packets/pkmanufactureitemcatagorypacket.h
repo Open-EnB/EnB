@@ -112,7 +112,7 @@ public:
 };
 
 // opcode 127 (0x007F, MANUFACTURE_SET_MANUFACTURE_ID): vtable 0xB0B224, constructor 0x89C1C0, 0x10 bytes
-class ManufactureSetPacketClass : public VirtualPacketClass
+class ManufactureSetPacketClass : public VirtualPacketClass  // NAME 5 thunk confirmed
 {
 public:
 	ManufactureSetPacketClass(int manufacture_id);	// 0x89C130

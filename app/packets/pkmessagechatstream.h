@@ -19,7 +19,7 @@
 #include "..\shared\chat_edit_stream.h"	// the chat stream (0x4C4360-0x4C4962)
 
 // opcode 95 (0x005F, AVATAR_EMOTE_RESPONSE): vtable 0xB0B374, constructor 0x89D3F0, 0x1C bytes
-class MessageChatstreamPacketClass : public VirtualPacketClass
+class MessageChatstreamPacketClass : public VirtualPacketClass  // NAME 5 thunk confirmed
 {
 public:
 	MessageChatstreamPacketClass(unsigned char color, char *chat_string, short chatsize, int ship_id);	// 0x89D310 (ChatString is the caller's, not copied)

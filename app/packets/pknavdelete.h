@@ -19,7 +19,7 @@
 #include "pk.h"
 
 // opcode 153 (0x0099, NAVIGATION): vtable 0xB0B4A4, constructor 0x89E9F0, 0x24 bytes
-class NavigationPacketClass : public VirtualPacketClass
+class NavigationPacketClass : public VirtualPacketClass  // NAME 5 thunk confirmed
 {
 public:
 	NavigationPacketClass(int game_id, float signature, bool player_has_visited, int nav_type, bool is_huge);	// 0x89E8C0
@@ -39,7 +39,7 @@ public:
 };
 
 // opcode 154 (0x009A, ?): vtable 0xB0B4D4, constructor 0x89ED50, 0x14 bytes
-class NavDeletePacketClass : public VirtualPacketClass
+class NavDeletePacketClass : public VirtualPacketClass  // NAME 5 thunk confirmed
 {
 public:
 	NavDeletePacketClass(int game_id);	// 0x89EC40

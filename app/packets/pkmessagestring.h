@@ -18,7 +18,7 @@
 #include "pk.h"
 
 // opcode 29 (0x001D, MESSAGE_STRING): vtable 0xB0B444, constructor 0x89E310, 0x14 bytes
-class MessageStringPacketClass : public VirtualPacketClass
+class MessageStringPacketClass : public VirtualPacketClass  // NAME 5 thunk confirmed
 {
 public:
 	MessageStringPacketClass(unsigned char color, char *text);	// 0x89E120 (String is text's, not copied)

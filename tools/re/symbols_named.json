@@ -21834,19 +21834,19 @@
  },
  {
   "address": "0x8242E0",
-  "symbol": "?Send_Packet@LogConnectionClass@@UAE_NPAVVirtualPacketClass@@@Z",
+  "symbol": "?Send_Packet@DebugConnection@@UAE_NPAVVirtualPacketClass@@@Z",
   "evidence": "thunk-order class name VirtualPacketClass (binary.md 5.11): 16 of 41 slots, 0.013 expected by chance, run 2026-12-04 TA; was LogConnectionClass::Send_Packet",
   "replaces": "?Send_Packet@LogConnectionClass@@UAE_NPAVUnknownPacketBaseClass@@@Z"
  },
  {
   "address": "0x824350",
-  "symbol": "?Receive_Packet@LogConnectionClass@@UAEPAVVirtualPacketClass@@XZ",
+  "symbol": "?Receive_Packet@DebugConnection@@UAEPAVVirtualPacketClass@@XZ",
   "evidence": "thunk-order class name VirtualPacketClass (binary.md 5.11): 16 of 41 slots, 0.013 expected by chance, run 2026-12-04 TA; was LogConnectionClass::Receive",
   "replaces": "?Receive@LogConnectionClass@@UAEPAVUnknownPacketBaseClass@@XZ"
  },
  {
   "address": "0x8243C0",
-  "symbol": "?Describe@LogConnectionClass@@UAEHPAVVirtualPacketClass@@PBD@Z",
+  "symbol": "?Describe@DebugConnection@@UAEHPAVVirtualPacketClass@@PBD@Z",
   "evidence": "thunk-order class name VirtualPacketClass (binary.md 5.11): 16 of 41 slots, 0.013 expected by chance, run 2026-12-04 TA; was LogConnectionClass::Describe",
   "replaces": "?Describe@LogConnectionClass@@UAEHPAVUnknownPacketBaseClass@@PBD@Z"
  },
@@ -21973,7 +21973,7 @@
  },
  {
   "address": "0x824270",
-  "symbol": "?Send_Packet@LogConnectionClass@@UAE_NPAVPacketClass@@@Z",
+  "symbol": "?Send_Packet@DebugConnection@@UAE_NPAVPacketClass@@@Z",
   "evidence": "thunk-order method name (binary.md 5.11): the connection family's override groups, run 2026-12-04 TA (Send_Packet 5 of 5, Receive_Packet 6 of 6, Close 4 of 4; Peek_Packet, Receive_Packet(bool), Send_Packet_To_All, Is_Final probable); was LogConnectionClass::Send_Message",
   "replaces": "?Send_Message@LogConnectionClass@@UAE_NPAVPacketClass@@@Z"
  },
@@ -22156,5 +22156,11 @@
   "symbol": "?Get_Data@PacketClass@@QAEXPAPAD@Z",
   "evidence": "thunk-order name and signature (binary.md 5.11): PacketClass's Add_Data / Get_Data overload groups, run 2026-12-04 TA (Add_Data 7 of 8 testable slots, Get_Data 8 of 8; the scalars by pointer, the raw ones void); was PacketClass::Get",
   "replaces": "?Get@PacketClass@@QAEXPAPAD@Z"
+ },
+ {
+  "address": "0x824410",
+  "symbol": "?Describe@DebugConnection@@UAEHPAVPacketClass@@PBD@Z",
+  "evidence": "thunk-order class name DebugConnection (binary.md 5.11): 6 of 8 slots, 9e-14 expected by chance among 1.86M names, run 2026-12-04 TA; was LogConnectionClass::Describe",
+  "replaces": "?Describe@LogConnectionClass@@UAEHPAVPacketClass@@PBD@Z"
  }
 ]

@@ -31,7 +31,7 @@ struct NoteListEntryStruct  // NAME 1: neutral (D10): what it is
 };
 
 // opcode 183 (0x00B7, ?): vtable 0xB0A0B0, constructor 0x87EB30, 0x18 bytes
-class NoteListPacketClass : public VirtualPacketClass
+class NoteListPacketClass : public VirtualPacketClass  // NAME 5 thunk confirmed
 {
 public:
 	NoteListPacketClass();	// 0x87EA60
@@ -47,7 +47,7 @@ public:
 };
 
 // opcode 184 (0x00B8, ?): vtable 0xB0A0E0, constructor 0x87F020, 0x58 bytes
-class NoteContentPacketClass : public VirtualPacketClass
+class NoteContentPacketClass : public VirtualPacketClass  // NAME 5 thunk confirmed
 {
 public:
 	NoteContentPacketClass(long note_id, const char *unknown10, const char *unknown54);	// 0x87EF50	// NAME 3 agree qwen+sonnet [note_id]; was unknown0c

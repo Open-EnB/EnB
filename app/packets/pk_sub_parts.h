@@ -30,7 +30,7 @@ struct SubPartStruct  // NAME 2: what it holds (the assert's 'SubParts')
 };
 
 // opcode 180 (0x00B4, SUBPARTS): vtable 0xB09BE4, constructor 0x8756B0, 0x24 bytes
-class SubPartsPacket : public VirtualPacketClass
+class SubPartsPacket : public VirtualPacketClass  // NAME 5 thunk confirmed
 {
 public:
 	SubPartsPacket(int game_id);	// 0x8754D0

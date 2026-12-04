@@ -42,15 +42,15 @@ const char *Get_Log_Directory();	// NAME 3 agree qwen+sonnet: what it does
 
 // The packet log ('netlog': a 'Sent' / 'Received' line per message into <LogPath>nnn\<name>-nnn.log;
 // vtable 0xB086C4, constructor 0x823F70, 0x14 bytes)
-class LogConnectionClass : public ForwardingConnectionClass	// NAME 2: what it does
+class DebugConnection : public ForwardingConnectionClass	// NAME 5 thunk confirmed; was LogConnectionClass: 6 of its 8 slots land, alone among 1.86M dictionary names (9e-14 expected by chance; run 2026-12-04 TA)
 {
 public:
-	LogConnectionClass(ConnectionClass *connection, const char *name);	// 0x823F70
-	virtual ~LogConnectionClass();									// +0x00 0x824180 / 0x8241B0
+	DebugConnection(ConnectionClass *connection, const char *name);	// 0x823F70  // NAME 5 thunk confirmed [connection 2, name 2]
+	virtual ~DebugConnection();									// +0x00 0x824180 / 0x8241B0  // NAME 5 thunk confirmed
 	virtual bool Send_Packet(VirtualPacketClass *packet);					// +0x08 0x8242E0  // NAME 5 thunk confirmed [packet 2]
 	virtual bool Send_Packet(PacketClass *packet);				// +0x04 0x824270  // NAME 5 thunk confirmed [packet 2]; was Send_Message
 	virtual VirtualPacketClass *Receive_Packet();									// +0x0C 0x824350  // NAME 5 thunk confirmed; was Receive
-	virtual int Describe(VirtualPacketClass *packet, const char *label);	// +0x38 0x8243C0: the line into Buffer (overloads: slots in reverse order)  // NAME 2: what it does
+	virtual int Describe(VirtualPacketClass *packet, const char *label);	// +0x38 0x8243C0: the line into Buffer (overloads: slots in reverse order)  // NAME 2 builder [packet 2, label 2]: what it does
 	virtual int Describe(PacketClass *packet, const char *label);	// +0x34 0x824410  // NAME 2: what it does
 
 	FILE *File;		// +0x0C  // NAME 2: what it holds
@@ -59,11 +59,11 @@ public:
 
 // The packet log with the time since it opened (vtable 0xB0870C, constructor 0x824540, 0x18 bytes):
 // the manager's wrapper when its +0x1C flag is set
-class TimedLogConnectionClass : public LogConnectionClass	// NAME 2: what it does
+class TimedLogConnectionClass : public DebugConnection	// NAME 2: what it does
 {
 public:
 	TimedLogConnectionClass(ConnectionClass *connection, const char *name);	// 0x824540
-	virtual int Describe(VirtualPacketClass *packet, const char *label);	// +0x38 0x824860
+	virtual int Describe(VirtualPacketClass *packet, const char *label);	// +0x38 0x824860  // NAME 2 builder [packet 2, label 2]
 	virtual int Describe(PacketClass *packet, const char *label);	// +0x34 0x824950
 
 	int Format_Time(char *buffer, unsigned int ms);				// 0x824A20: mm:ss.mmm  // NAME 3 agree qwen+sonnet: what it does

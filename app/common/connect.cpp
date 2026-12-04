@@ -412,7 +412,7 @@ INIClass &NetworkINIClass::Get_Network_INI()
 VirtualPacketClass *ForwardingConnectionClass::Receive_Packet()
 {
 	if (Connection == 0) return(0);
-	VirtualPacketClass *packet = Connection->Receive_Packet();
+	VirtualPacketClass *packet = Connection->Receive_Packet();  // NAME 2 builder
 	if (packet != 0) packet->Connection = this;
 	return(packet);
 }
@@ -465,7 +465,7 @@ VirtualPacketClass *BufferedConnectionClass::Peek_Packet()
 
 VirtualPacketClass *BufferedConnectionClass::Receive_Packet()
 {
-	VirtualPacketClass *packet = Peek_Packet();
+	VirtualPacketClass *packet = Peek_Packet();  // NAME 2 builder
 	if (packet == 0) return(0);
 	G_ASSERT(Last_Packet);
 	Last_Packet = 0;
@@ -615,7 +615,7 @@ VirtualPacketClass *ConnectionManagerClass::Peek_Packet(bool next)
 		else index = (LastIndex + i) % count;
 		ConnectionEntryClass &entry = Connections[index];
 		if (!entry.Marked && !entry.Connection->Is_Dead()) {
-			VirtualPacketClass *packet = entry.Connection->Peek_Packet();
+			VirtualPacketClass *packet = entry.Connection->Peek_Packet();  // NAME 2 builder
 			if (packet != 0) {
 				LastIndex = index;
 				CurrentConnection = entry.Connection;
@@ -630,11 +630,11 @@ VirtualPacketClass *ConnectionManagerClass::Peek_Packet(bool next)
 
 VirtualPacketClass *ConnectionManagerClass::Receive_Packet(bool next)
 {
-	VirtualPacketClass *retval = Peek_Packet(next);
+	VirtualPacketClass *retval = Peek_Packet(next);  // NAME 2 builder
 	if (retval == 0) {
 		return(0);
 	}
-	VirtualPacketClass *testpacket = Connections[LastIndex].Connection->Receive_Packet();
+	VirtualPacketClass *testpacket = Connections[LastIndex].Connection->Receive_Packet();  // NAME 2 builder
 	G_ASSERT(retval == testpacket);
 	return(retval);
 }
@@ -1102,7 +1102,7 @@ VirtualPacketClass *StreamConnectionClass::Receive_Packet()
 	*(PacketHeaderClass *)buffer = Header;
 	int bytes = Ring.Read(buffer + sizeof(Header), readbytes);
 	G_ASSERT(readbytes == bytes);
-	VirtualPacketClass *packet = Unknown_Create_Packet(buffer);
+	VirtualPacketClass *packet = Unknown_Create_Packet(buffer);  // NAME 2 builder
 	delete buffer;
 	if (packet) {
 		packet->Connection = this;

@@ -32,7 +32,7 @@ struct DecalStruct  // NAME 1: neutral (D10), the packet's 'NumDecals'
 };
 
 // opcode 16 (0x0010, DECAL): vtable 0xB0A200, constructor 0x8807B0, 0x24 bytes
-class DecalPacketClass : public VirtualPacketClass
+class DecalPacketClass : public VirtualPacketClass  // NAME 5 thunk confirmed
 {
 public:
 	DecalPacketClass(int game_id, const std::vector<DecalStruct> &decals);	// 0x8805C0

@@ -19,7 +19,7 @@
 #include "pk.h"
 
 // opcode 27 (0x001B, AUX_DATA): vtable 0xB09CA4, constructor 0x876E90, 0x1C bytes
-class AuxDataPacketClass : public VirtualPacketClass
+class AuxDataPacketClass : public VirtualPacketClass  // NAME 5 thunk confirmed
 {
 public:
 	AuxDataPacketClass(int game_id, const void *data, int size);	// 0x876D30

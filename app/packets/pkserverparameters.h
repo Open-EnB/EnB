@@ -19,7 +19,7 @@
 #include "vector2.h"
 
 // opcode 66 (0x0042, SERVER_PARAMETERS): vtable 0xB0BB6C, constructor 0x8A5C10, 0x58 bytes
-class ServerParametersPacketClass : public VirtualPacketClass
+class ServerParametersPacketClass : public VirtualPacketClass  // NAME 5 thunk confirmed
 {
 public:
 	ServerParametersPacketClass(float zband_min, float zband_max, const Vector2 &min, const Vector2 &max, float fog_near, float fog_far, int debris_mode, bool light_backdrop, bool fog_backdrop, bool swap_backdrop, float backdrop_fog_near, float backdrop_fog_far, float max_tilt, bool auto_level, float impulse_rate, float decay_velocity, float decay_spin, short backdrop_base_asset, unsigned int sector_num);	// 0x8A5AB0

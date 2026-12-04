@@ -111,7 +111,7 @@ public:
 	virtual bool Is_Dead();											// +0x20 0x822040
 	virtual VirtualPacketClass *Peek_Packet();									// +0x34 0x821FB0  // NAME 5 thunk probable; was Peek
 
-	VirtualPacketClass *Last_Packet;	// +0x0C (the assert l.470 names it)
+	VirtualPacketClass *Last_Packet;	// +0x0C (the assert l.470 names it)  // NAME 2 builder
 };
 
 // The do-nothing connection (vtable 0xB02D3C, emitted in client.cpp, 0x08 bytes): what the client
@@ -175,7 +175,7 @@ public:
 	virtual VirtualPacketClass *Receive_Packet(bool next);						// +0x08 0x822490  // NAME 5 thunk probable [next 2]; was Get_Packet
 	virtual VirtualPacketClass *Receive();									// +0x0C 0x822500  // NAME 2: what it does
 	virtual int Send_Packet_To_All(VirtualPacketClass *packet);						// +0x10 0x822550  // NAME 5 thunk probable [packet 2]; was Broadcast
-	virtual bool Mark(VirtualPacketClass *packet);							// +0x14 0x8225C0  // NAME 2: what it does
+	virtual bool Mark(VirtualPacketClass *packet);							// +0x14 0x8225C0  // NAME 2 builder [packet 2]: what it does
 	virtual void Clear_Marks();										// +0x18 0x822630  // NAME 3 agree qwen+sonnet: what it does
 
 	unsigned short Get_Port();										// 0x822200: the listener's  // NAME 2: what it does

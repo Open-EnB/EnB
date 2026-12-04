@@ -19,7 +19,7 @@
 #include "..\shared\avatar_desc.h"
 
 // opcode 97 (0x0061, AVATAR_DESCRIPTION): vtable 0xB09D4C, constructor 0x877A60, 0x120 bytes
-class AvatarDescPacketClass : public VirtualPacketClass
+class AvatarDescPacketClass : public VirtualPacketClass  // NAME 5 thunk confirmed
 {
 public:
 	AvatarDescPacketClass(int game_id, const AvatarDescriptionClass *desc);	// 0x877640 (Desc a copy, when given)

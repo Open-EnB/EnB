@@ -68,7 +68,7 @@ public:
 };
 
 // opcode 149 (0x0095, JOB_DELETE): vtable 0xB0AF54, constructor 0x896D10, 0x10 bytes
-class JobDeletePacketClass : public VirtualPacketClass
+class JobDeletePacketClass : public VirtualPacketClass  // NAME 5 thunk confirmed
 {
 public:
 	JobDeletePacketClass(int job_id);	// 0x896C80
@@ -82,7 +82,7 @@ public:
 };
 
 // opcode 150 (0x0096, JOB_ACCEPT_REPLY): vtable 0xB0AF84, constructor 0x896F60, 0x18 bytes
-class JobAcceptReplyPacketClass : public VirtualPacketClass
+class JobAcceptReplyPacketClass : public VirtualPacketClass  // NAME 5 thunk confirmed
 {
 public:
 	JobAcceptReplyPacketClass(int job_id, int accept_status, int seconds_remaining);	// 0x896EC0

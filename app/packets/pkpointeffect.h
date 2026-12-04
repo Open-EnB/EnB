@@ -47,7 +47,7 @@ public:
 };
 
 // opcode 10 (0x000A, POINT_EFFECT): vtable 0xB0A408, constructor 0x8834D0, 0x34 bytes
-class PointEffectPacketClass : public VirtualPacketClass
+class PointEffectPacketClass : public VirtualPacketClass  // NAME 5 thunk confirmed
 {
 public:
 	PointEffectPacketClass(int effect_id, const DurationClass &time_stamp, const Vector3 &location, const DurationClass &duration, short effect_desc_id, float scale, const Vector3 &hsv_shift);	// 0x8832D0
@@ -100,7 +100,7 @@ public:
 };
 
 // opcode 12 (0x000C, ?): vtable 0xB0A46C, constructor 0x884790, 0x5C bytes
-class ObjectToEffectEffectPacketClass : public VirtualPacketClass
+class ObjectToEffectEffectPacketClass : public VirtualPacketClass  // NAME 5 thunk confirmed
 {
 public:
 	ObjectToEffectEffectPacketClass(int effect_id, const DurationClass &time_stamp, int source_game_id, const LegoIdentifierClass &source_lego, int target_game_id, const DurationClass &duration, short effect_desc_id, const Vector3 &target_offset, short unknown34, short unknown36, float scale, const Vector3 &hsv_shift, float speedup);	// 0x8844D0
@@ -128,7 +128,7 @@ public:
 };
 
 // opcode 13 (0x000D, ?): vtable 0xB0A49C, constructor 0x884FC0, 0x54 bytes
-class ObjectToPointEffectPacketClass : public VirtualPacketClass
+class ObjectToPointEffectPacketClass : public VirtualPacketClass  // NAME 5 thunk confirmed
 {
 public:
 	ObjectToPointEffectPacketClass(int effect_id, const DurationClass &time_stamp, int source_game_id, const LegoIdentifierClass &source_lego, const Vector3 &target_point, const DurationClass &duration, short effect_desc_id, float scale, const Vector3 &hsv_shift, float speedup);	// 0x884D20
@@ -153,7 +153,7 @@ public:
 };
 
 // opcode 14 (0x000E, OBJECT_TO_OBJECT_LINKED_EFFECT): vtable 0xB0A4CC, constructor 0x885750, 0x60 bytes
-class ObjectToObjectDurationLinkedEffectPacketClass : public VirtualPacketClass
+class ObjectToObjectDurationLinkedEffectPacketClass : public VirtualPacketClass  // NAME 5 thunk confirmed
 {
 public:
 	ObjectToObjectDurationLinkedEffectPacketClass(int effect_id, const DurationClass &time_stamp, int source_game_id, const LegoIdentifierClass &source_lego, int target_game_id, short duration_linked_effect_desc_id, short effect_desc_id, const Vector3 &target_offset, short unknown34, short unknown36, bool outside_target_radius, float scale, const Vector3 &hsv_shift, float speedup);	// 0x8854E0

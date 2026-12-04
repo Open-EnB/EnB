@@ -40,7 +40,7 @@ public:
 };
 
 // opcode 158 (0x009E, STARBASE_AVATAR_CHANGE): vtable 0xB0B928, constructor 0x8A3A40, 0x28 bytes
-class StarbaseAvatarUpdatePacketClass : public VirtualPacketClass
+class StarbaseAvatarUpdatePacketClass : public VirtualPacketClass  // NAME 5 thunk confirmed
 {
 public:
 	StarbaseAvatarUpdatePacketClass(int avatar_id, float orient, Vector3 *position, int action_flag, int room);	// 0x8A3950  // NAME 1 [avatar_id, orient, position, action_flag, room]: the fields'
@@ -77,7 +77,7 @@ public:
 };
 
 // opcode 160 (0x00A0, STARBASE_ROOM_CHANGE): vtable 0xB0B988, constructor 0x8A4020, 0x18 bytes
-class StarbaseAvatarRoomUpdatePacketClass : public VirtualPacketClass
+class StarbaseAvatarRoomUpdatePacketClass : public VirtualPacketClass  // NAME 5 thunk confirmed
 {
 public:
 	StarbaseAvatarRoomUpdatePacketClass(int avatar_id, int new_room, int old_room);	// 0x8A3F60

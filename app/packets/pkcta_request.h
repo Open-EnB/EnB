@@ -35,7 +35,7 @@ public:
 };
 
 // opcode 189 (0x00BD, CTA_RESPONSE): vtable 0xB0980C, constructor 0x86F3C0, 0x18 bytes
-class CTAResponsePacketClass : public VirtualPacketClass
+class CTAResponsePacketClass : public VirtualPacketClass  // NAME 5 thunk confirmed
 {
 public:
 	CTAResponsePacketClass(int avatar_id, int request_type, bool success);	// 0x86F320

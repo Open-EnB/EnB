@@ -86,7 +86,7 @@ public:
 };
 
 // opcode 145 (0x0091, ?): vtable 0xB09AB4, constructor 0x8734E0, 0x1C bytes
-class IncapacitanceRescueConfirmationPacket : public VirtualPacketClass
+class IncapacitanceRescueConfirmationPacket : public VirtualPacketClass  // NAME 5 thunk confirmed
 {
 public:
 	IncapacitanceRescueConfirmationPacket(const std::string &unknown);	// 0x873260  // NAME 1 [unknown]: neutral (D10)

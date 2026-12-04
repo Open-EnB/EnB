@@ -36,7 +36,7 @@ public:
 };
 
 // opcode 156 (0x009C, WARP_INDEX): vtable 0xB0C360, constructor 0x8B1EB0, 0x10 bytes
-class WarpIndexPacketClass : public VirtualPacketClass
+class WarpIndexPacketClass : public VirtualPacketClass  // NAME 5 thunk confirmed
 {
 public:
 	WarpIndexPacketClass(int index);	// 0x8B1E20

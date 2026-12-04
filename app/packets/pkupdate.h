@@ -155,7 +155,7 @@ public:
 };
 
 // opcode 63 (0x003F, PLANET_POSITIONAL_UPDATE): vtable 0xB0C16C, constructor 0x8ADDF0, 0x3C bytes
-class PlanetPositionalUpdatePacketClass : public VirtualPacketClass
+class PlanetPositionalUpdatePacketClass : public VirtualPacketClass  // NAME 5 thunk confirmed
 {
 public:
 	PlanetPositionalUpdatePacketClass(int game_id, unsigned int time_stamp, const Vector3 &position, int orbit_id, float orbit_dist, float orbit_angle, float orbit_rate, float rotate_angle, float rotate_rate, float tilt_angle);	// 0x8ADCC0 (never called)  // NAME 2 [game_id, time_stamp, position, orbit_id, orbit_dist, orbit_angle, orbit_rate, rotate_angle, rotate_rate, tilt_angle]: the members they set

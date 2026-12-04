@@ -18,7 +18,7 @@
 #include "pk.h"
 
 // opcode 76 (0x004C, ?): vtable 0xB0B2E4, constructor 0x89CBB0, 0x14 bytes
-class ModeChangePacketClass : public VirtualPacketClass
+class ModeChangePacketClass : public VirtualPacketClass  // NAME 5 thunk confirmed
 {
 public:
 	ModeChangePacketClass(int unknown0c, int mode);	// 0x89CAF0

@@ -28,8 +28,8 @@ static FILE *Open_Log(const char *name)	// NAME 1: what it does (no client copy:
 	return(fopen(path, "w"));
 }
 
-// LogConnectionClass (vtable 0xB086C4)
-LogConnectionClass::LogConnectionClass(ConnectionClass *connection, const char *name) :
+// DebugConnection (vtable 0xB086C4)
+DebugConnection::DebugConnection(ConnectionClass *connection, const char *name) :
 	ForwardingConnectionClass(connection),
 	File(0),
 	Buffer(0)
@@ -41,7 +41,7 @@ LogConnectionClass::LogConnectionClass(ConnectionClass *connection, const char *
 	File = Open_Log(name);
 }
 
-LogConnectionClass::~LogConnectionClass()
+DebugConnection::~DebugConnection()
 {
 	if (File != 0) {
 		fclose(File);
@@ -51,7 +51,7 @@ LogConnectionClass::~LogConnectionClass()
 	}
 }
 
-bool LogConnectionClass::Send_Packet(PacketClass *packet)
+bool DebugConnection::Send_Packet(PacketClass *packet)
 {
 	if (File != 0) {
 		Describe(packet, "Sent");
@@ -61,7 +61,7 @@ bool LogConnectionClass::Send_Packet(PacketClass *packet)
 	return(Connection->Send_Packet(packet));
 }
 
-bool LogConnectionClass::Send_Packet(VirtualPacketClass *packet)
+bool DebugConnection::Send_Packet(VirtualPacketClass *packet)
 {
 	if (File != 0) {
 		Describe(packet, "Sent");
@@ -71,9 +71,9 @@ bool LogConnectionClass::Send_Packet(VirtualPacketClass *packet)
 	return(Connection->Send_Packet(packet));
 }
 
-VirtualPacketClass *LogConnectionClass::Receive_Packet()
+VirtualPacketClass *DebugConnection::Receive_Packet()
 {
-	VirtualPacketClass *packet = ForwardingConnectionClass::Receive_Packet();
+	VirtualPacketClass *packet = ForwardingConnectionClass::Receive_Packet();  // NAME 2 builder
 	if (packet != 0 && File != 0) {
 		Describe(packet, "Received");
 		fprintf(File, "%s\n", Buffer);
@@ -82,13 +82,13 @@ VirtualPacketClass *LogConnectionClass::Receive_Packet()
 	return(packet);
 }
 
-int LogConnectionClass::Describe(VirtualPacketClass *packet, const char *label)
+int DebugConnection::Describe(VirtualPacketClass *packet, const char *label)
 {
 	int len = sprintf(Buffer, "%8s\t", label);
 	return(len + packet->Print(Buffer + len, 0x800 - len));
 }
 
-int LogConnectionClass::Describe(PacketClass *packet, const char *label)
+int DebugConnection::Describe(PacketClass *packet, const char *label)
 {
 	return(sprintf(Buffer, "%8s\t%s", label, packet->Unknown2A));
 }
@@ -111,7 +111,7 @@ done:
 
 // TimedLogConnectionClass (vtable 0xB0870C)
 TimedLogConnectionClass::TimedLogConnectionClass(ConnectionClass *connection, const char *name) :
-	LogConnectionClass(connection, name)
+	DebugConnection(connection, name)
 {
 	StartTime = Get_Milliseconds();
 }
@@ -171,7 +171,7 @@ bool RateConnectionClass::Send_Packet(VirtualPacketClass *packet)
 
 VirtualPacketClass *RateConnectionClass::Receive_Packet()
 {
-	VirtualPacketClass *packet = ForwardingConnectionClass::Receive_Packet();
+	VirtualPacketClass *packet = ForwardingConnectionClass::Receive_Packet();  // NAME 2 builder
 	if (packet == 0) {
 		return(0);
 	}
@@ -324,7 +324,7 @@ bool PacketStatsConnection::Send_Packet(VirtualPacketClass *packet)
 
 VirtualPacketClass *PacketStatsConnection::Receive_Packet()
 {
-	VirtualPacketClass *packet = ForwardingConnectionClass::Receive_Packet();
+	VirtualPacketClass *packet = ForwardingConnectionClass::Receive_Packet();  // NAME 2 builder
 	if (packet == 0) {
 		return(0);
 	}

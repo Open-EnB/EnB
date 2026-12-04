@@ -670,7 +670,7 @@ void SpaceClientClass::Process_Packets()
 {
 	WWPROFILE("SClient::Process_Packets");
 
-	VirtualPacketClass *packet;
+	VirtualPacketClass *packet;  // NAME 2 builder
 	while ((packet = ((BufferedConnectionClass *)Connection)->Peek_Packet()) != NULL) {
 		if (Task->Has_Focus() && LoadingView->IsLoading) {
 			LoadingView->Render(true);

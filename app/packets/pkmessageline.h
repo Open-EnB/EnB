@@ -79,7 +79,7 @@ public:
 
 
 // opcode 36 (0x0024, ?): vtable 0xB0B3E0, constructor 0x89DC60, 0xC bytes
-class ClearMessageLinePacketClass : public VirtualPacketClass
+class ClearMessageLinePacketClass : public VirtualPacketClass  // NAME 5 thunk confirmed
 {
 public:
 	ClearMessageLinePacketClass();	// 0x89DBB0
@@ -93,7 +93,7 @@ public:
 };
 
 // opcode 35 (0x0023, ?): vtable 0xB0B410, constructor 0x89DEB0, 0x10 bytes
-class SuperLinePacketClass : public VirtualPacketClass
+class SuperLinePacketClass : public VirtualPacketClass  // NAME 5 thunk confirmed
 {
 public:
 	SuperLinePacketClass(char *string);	// 0x89DD90 (a copy: nstrdup)

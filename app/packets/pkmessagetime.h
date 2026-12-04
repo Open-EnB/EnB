@@ -19,7 +19,7 @@
 #include <time.h>
 
 // opcode 96 (0x0060, ?): vtable 0xB0B474, constructor 0x89E6A0, 0x14 bytes
-class MessageTimePacketClass : public VirtualPacketClass
+class MessageTimePacketClass : public VirtualPacketClass  // NAME 5 thunk confirmed
 {
 public:
 	MessageTimePacketClass(unsigned char color, time_t time);	// 0x89E5E0

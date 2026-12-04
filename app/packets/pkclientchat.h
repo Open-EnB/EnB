@@ -68,7 +68,7 @@ public:
 };
 
 // opcode 165 (0x00A5, CLIENT_CHAT_EVENT): vtable 0xB09E70, constructor 0x8790B0, 0x80 bytes
-class ClientChatEventPacketClass : public VirtualPacketClass
+class ClientChatEventPacketClass : public VirtualPacketClass  // NAME 5 thunk confirmed
 {
 public:
 	ClientChatEventPacketClass(int unknown0c);	// 0x878F60
@@ -97,7 +97,7 @@ public:
 };
 
 // opcode 164 (0x00A4, CLIENT_CHAT_LIST): vtable 0xB09EA0, constructor 0x879850, 0x40 bytes
-class ClientChatListPacketClass : public VirtualPacketClass
+class ClientChatListPacketClass : public VirtualPacketClass  // NAME 5 thunk confirmed
 {
 public:
 	ClientChatListPacketClass(int unknown0c, const std::string &unknown10);	// 0x879620
@@ -117,7 +117,7 @@ public:
 };
 
 // opcode 166 (0x00A6, CLIENT_CHAT_ERROR): vtable 0xB09ED0, constructor 0x87A560, 0x44 bytes
-class ClientChatErrorPacketClass : public VirtualPacketClass
+class ClientChatErrorPacketClass : public VirtualPacketClass  // NAME 5 thunk confirmed
 {
 public:
 	ClientChatErrorPacketClass(int unknown0c);	// 0x87A250

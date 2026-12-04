@@ -51,7 +51,7 @@ public:
 };
 
 // opcode 25 (0x0019, SET_TARGET): vtable 0xB0BD50, constructor 0x8A8420, 0x14 bytes
-class SetTargetPacketClass : public VirtualPacketClass
+class SetTargetPacketClass : public VirtualPacketClass  // NAME 5 thunk confirmed
 {
 public:
 	SetTargetPacketClass(int target_id, int unknown10);	// 0x8A8380

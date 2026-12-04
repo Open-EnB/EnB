@@ -19,7 +19,7 @@
 #include "pk.h"
 
 // opcode 233 (0x00E9, ?): vtable 0xB09DAC, constructor 0x878030, 0x14 bytes
-class ReferralPointsAvailablePacketClass : public VirtualPacketClass
+class ReferralPointsAvailablePacketClass : public VirtualPacketClass  // NAME 5 thunk confirmed
 {
 public:
 	ReferralPointsAvailablePacketClass(PacketClass *raw);	// 0x878030

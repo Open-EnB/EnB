@@ -10,7 +10,7 @@
 
 
 
-VirtualPacketClass *Unknown_Create_Packet(void *buffer)
+VirtualPacketClass *Unknown_Create_Packet(void *buffer)  // NAME 1 neutral
 {
 	PacketClass raw(buffer);
 	return(Unknown_869790(&raw));
@@ -18,9 +18,9 @@ VirtualPacketClass *Unknown_Create_Packet(void *buffer)
 
 // BEGIN pkclasses.py (generated: the switch 0x869790; do not edit by hand)
 
-VirtualPacketClass *Unknown_869790(PacketClass *raw)
+VirtualPacketClass *Unknown_869790(PacketClass *raw)  // NAME 1 neutral
 {
-	VirtualPacketClass *packet;
+	VirtualPacketClass *packet;  // NAME 2 builder
 	switch (raw->Header.Opcode) {
 		case 0:
 			packet = new VersionRequestPacketClass(raw);

@@ -51,7 +51,7 @@ public:
 };
 
 // opcode 86 (0x0056, TALK_TREE_ACTION): vtable 0xB0BC90, constructor 0x8A7430, 0x10 bytes
-class TalkTreeActionPacketClass : public VirtualPacketClass
+class TalkTreeActionPacketClass : public VirtualPacketClass  // NAME 5 thunk confirmed
 {
 public:
 	TalkTreeActionPacketClass(int action);	// 0x8A73C0

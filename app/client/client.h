@@ -141,7 +141,7 @@ public:
 	void Connect();								// 0x727E10: network.ini's SectorServer (no caller in the client)	// NAME 5 thunk probable; was Open_Connection
 	void Connect(unsigned long ip, unsigned short port);	// 0x727F00: ClientTaskClass's redirect	// NAME 5 thunk probable; was Open_Connection
 	bool Get_Stats(float *a, float *b, float *c, float *d, float *e, float *f, int *g);	// 0x728100: the connection's  // NAME 2: what it does
-	bool Send_Packet(VirtualPacketClass *packet);				// 0x728150  // NAME 2: what it does
+	bool Send_Packet(VirtualPacketClass *packet);				// 0x728150  // NAME 2 builder [packet 2]: what it does
 	void Unknown_728180();								// 0x728180
 	void Debug_Dump_Texture_Data();						// 0x7281D0 (S: 'Debug_Dump_Texture_Data - not yet implemented')
 	bool Is_Guilded();								// 0x728300: Get_Ship()'s 0x6FFE90  // NAME 5 thunk probable; was Unknown_728300

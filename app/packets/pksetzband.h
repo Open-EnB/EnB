@@ -20,7 +20,7 @@
 #include "vector2.h"
 
 // opcode 42 (0x002A, SET_ZBAND): vtable 0xB0B9B8, constructor 0x8A42F0, 0x14 bytes
-class SetZBandPacketClass : public VirtualPacketClass
+class SetZBandPacketClass : public VirtualPacketClass  // NAME 5 thunk confirmed
 {
 public:
 	SetZBandPacketClass(float min, float max);	// 0x8A4250

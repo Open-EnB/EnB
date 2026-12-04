@@ -34,7 +34,7 @@ public:
 };
 
 // opcode 52 (0x0034, CLIENT_SET_TIME): vtable 0xB0BFE8, constructor 0x8AB060, 0x1C bytes
-class SetClientTimePacketClass : public VirtualPacketClass
+class SetClientTimePacketClass : public VirtualPacketClass  // NAME 5 thunk confirmed
 {
 public:
 	SetClientTimePacketClass(unsigned int client_sent, unsigned int server_received);	// 0x8AAFA0

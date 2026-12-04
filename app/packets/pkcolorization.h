@@ -36,7 +36,7 @@ typedef std::pair<ColorizationHalfStruct, ColorizationHalfStruct> ColorizationRe
 
 
 // opcode 17 (0x0011, COLORIZATION): vtable 0xB0A110, constructor 0x87F510, 0x24 bytes
-class ColorizationPacketClass : public VirtualPacketClass
+class ColorizationPacketClass : public VirtualPacketClass  // NAME 5 thunk confirmed
 {
 public:
 	ColorizationPacketClass(int game_id, const std::vector<ColorizationRegionStruct> &regions);	// 0x87F320
